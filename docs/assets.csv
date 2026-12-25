@@ -3833,20 +3833,14 @@ art/sounds/lab_files_panel.ogg,Made by tools/audio/lab_files.py,Made for Skyrise
 art/sounds/lab_files_shut.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
 art/sounds/lab_files_crowbar.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
 art/sounds/lab_files_gate.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
-art/sounds/lab_files_lamp_far.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
-art/sounds/lab_files_penny.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
-art/sounds/lab_files_penny_down.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
 art/sounds/lab_files_hum_tune.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
 art/sounds/lab_files_wind.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
 art/sounds/lab_files_balloon.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
 art/sounds/lab_files_gas.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
-art/sounds/lab_files_egg.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
-art/sounds/lab_files_egg_back.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
 art/sounds/lab_files_compasses.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
 art/sounds/lab_files_sash.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
 art/sounds/lab_files_spray.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
 art/sounds/lab_files_tin.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
-art/sounds/lab_files_hush.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
 art/sounds/lab_files_motor.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
 art/sounds/lab_files_motor_off.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
 art/sounds/lab_files_thread.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
@@ -3864,7 +3858,6 @@ art/sounds/lab_files_bolts.ogg,Made by tools/audio/lab_files.py,Made for Skyrise
 art/sounds/lab_files_stuck.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
 art/sounds/lab_files_lamp.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
 art/sounds/lab_files_model_hum.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
-art/sounds/lab_files_pip_on.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
 art/sounds/lab_files_last_drawer.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
 art/sounds/lab_files_stamp.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
 art/sounds/lab_files_globe.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
@@ -3872,9 +3865,8 @@ art/sounds/loop_lab_files_saucer.ogg,Made by tools/audio/lab_files.py,Made for S
 art/sounds/loop_lab_files_elsewhere.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_lab_files_projector.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_lab_files_tail.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
-art/sounds/loop_lab_files_red.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
 art/textures/lab_files/map.webp,Map drawn by tools/assets/lab_files.py from Natural Earth states and provinces,https://www.naturalearthdata.com/,Natural Earth; drawn for Skyrise,Public domain
-art/textures/lab_files/globe.webp,Drawn by tools/assets/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/textures/lab_files/globe.webp,Globe drawn by tools/assets/lab_files.py from Natural Earth land,https://www.naturalearthdata.com/,Natural Earth; drawn for Skyrise,Public domain
 art/textures/lab_files/stencils.png,Drawn by tools/assets/lab_files.py,Made for Skyrise,Skyrise,Own work
 art/voices/lab_files/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
 art/textures/lab_talks/prints.webp,"Signs, labels, wrappers, cards and pictures for the secret lab's interview room, observation room and canteen, drawn by tools/assets/lab_talks.py",Made for Skyrise,Skyrise,Own work
@@ -3932,3 +3924,4 @@ art/textures/lab_prints/photos_2.webp (gimbals),Gimbal Rig (1960). NASA,https://
 art/textures/lab_prints/photos_2.webp (launch),Bumper V-2 Launch (1950). NASA,https://images.nasa.gov/details/66p-0631,U.S. Army,Public domain (work of the US government)
 art/textures/lab_prints/photos_2.webp (manometers),Manometer Boards (1951). NASA,https://images.nasa.gov/details/GRC-1951-C-27175,NACA Lewis,Public domain (work of the US government)
 art/textures/lab_prints/photos_1.webp (reactor),"Reactor Control Room, Plum Brook (1961). NASA",https://images.nasa.gov/details/GRC-1961-C-55813,NASA Lewis,Public domain (work of the US government)
+art/sounds/lab_files_float.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work

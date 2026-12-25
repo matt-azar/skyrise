@@ -1,7 +1,7 @@
 extends LabFilesInside
-## The list of what is in the crates, in a crate, on the list. And the rubber stamp for it.
+## Blank inventory forms, the inventory itself and a rubber stamp.
 
-const WORDS: Array[String] = ["FOUND", "FOUND AGAIN", "SAME ONE", "NOT IN", "LUNCH"]
+const WORDS: Array[String] = ["RECEIVED", "WEIGHED", "CHECKED", "RETURNED", "FILED"]
 
 var _stamp: Node3D
 var _marks: Array[Label3D] = []

@@ -1,5 +1,5 @@
 extends LabFilesInside
-## The first of forty chairs, with its crate still round it. Sit down.
+## The first of the forty chairs that were tried for comfort. It can be sat in.
 
 var _seat: Seat
 

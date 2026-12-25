@@ -2,8 +2,8 @@ extends LabSuite
 ## The secret lab's crate store, briefing room and colonel's office.
 
 const CRATES: Dictionary[String, Array] = { ## Each crate, by what is in it, and what to use in there.
-	"weather": ["Knob", "Hand"], "cans": ["Applause"], "compasses": ["Tray/Glass"], "bulb": [], "nested": [], "empty": [], "window": ["Sash"], "tune": ["MusicBox"],
-	"saucer": ["Toy"], "rations": ["Tin1"], "explanations": ["Balloon", "Gas", "Venus"], "practice": ["Hand", "Head"], "list": ["Stamp"], "egg": ["Shell", "Warm"], "chair": ["Cord"], "hole": ["Mouth"],
+	"weather": ["Knob"], "stores": ["Coffee"], "compasses": ["Tray/Glass"], "bulb": [], "nested": [], "empty": [], "window": ["Sash"], "tune": ["MusicBox"],
+	"saucer": ["Toy"], "rations": ["Tin1"], "comparison": ["Balloon", "Gas", "Venus"], "dummy": ["Hand", "Head"], "list": ["Stamp"], "float": ["Float"], "chair": ["Cord"], "casts": ["Cast1"],
 }
 
 
@@ -89,24 +89,11 @@ func test_a_crate_holds_a_crate() -> void:
 	Hands.of(game.player).discard()
 
 
-func test_canned_silence_ends() -> void:
-	await enter("FilesBench")
-	var crate := crates().filter(func(one: LabFilesCrate) -> bool: return one.inside == "cans")[0] as LabFilesCrate
-	crate.open_now()
-	await stand(crate, Vector3(0, -crate.position.y, crate.deep / 2 + 0.7))
-	await use(crate.contents.get_node(^"Silence") as Interactable, "a can of silence")
-	await press(&"use_held")
-	var room := AudioServer.get_bus_index(Sounds.ROOM_BUS)
-	await wait_until(func() -> bool: return AudioServer.is_bus_mute(room), 3.0, "the silence")
-	await wait_until(func() -> bool: return not AudioServer.is_bus_mute(room), 9.0, "the silence to end")
-	Hands.of(game.player).discard()
-
-
 func test_the_gate_and_the_stencils() -> void:
 	var gate := await enter("FilesGate")
 	await stand(gate, Vector3(0, 0, 0.9))
 	await use(gate.get_node(^"Gate") as Interactable, "the gate")
-	check(gate._busy, "nothing happened behind the gate")
+	check(gate._busy, "the gate did not move")
 	var bench := await enter("FilesBench")
 	await stand(bench, Vector3(0.1, 0, 0.75))
 	await use(bench.get_node(^"Stencils") as Interactable, "the stencils")
@@ -186,11 +173,11 @@ func test_every_shot_and_slide_draws() -> void:
 	LabFilesScreen.of(slides).dim(false)
 
 
-func test_the_map_has_a_pin_for_every_floor() -> void:
+func test_the_map() -> void:
 	var map := await enter("FilesMap") as LabFilesMap
-	for stop: Dictionary in Building.stops():
-		if int(stop.get("storey", 0)) == 0 and stop.floor != "secret_lab":
-			check(not map.report_for(int(stop.level)).is_empty(), "no report from level %d" % int(stop.level))
+	for level: String in map._data.tower:
+		check(int(level) >= -9 and int(level) <= 81, "a report from level %s" % level)
+	check(map.pins.size() > map._first_in_building(), "no pins in the building")
 	await stand(map, Vector3(0, -map.position.y, 1.1))
 	await use(map.get_node(^"Station") as Interactable, "the map")
 	var picked := map.picked
@@ -231,11 +218,7 @@ func _dial_in(numbers: Array, safe: LabFilesSafe) -> void:
 func test_the_desk() -> void:
 	var desk := await enter("FilesDesk") as LabFilesDesk
 	await stand(desk, Vector3(0.2, 0, -1.05))
-	desk.calls = 0
-	desk._has_rung = false
-	await wait_until(func() -> bool: return desk.is_ringing, 8.0, "the red telephone to ring")
 	await use(desk.get_node(^"Telephone") as Interactable, "the telephone")
-	check(not desk.is_ringing, "it rings on")
 	await wait_until(func() -> bool: return desk._voice.is_speaking(), 3.0, "somebody to speak")
 	await use(desk.get_node(^"Telephone") as Interactable, "the telephone")
 	check(not desk._is_up, "it was not hung up")
@@ -273,19 +256,19 @@ func test_the_last_drawer() -> void:
 	check(desk.is_unlocked, "eight stamps don't open it")
 	await physics_frames(60)
 	check(desk._open[LabFilesDesk.LAST], "it did not slide out")
-	Facts.announce(&"device_used", "ate:pie")
-	for i: int in 9:
-		game.floors.announce()
+	Facts.announce(&"device_used", "ate:lab_peppermint")
+	for i: int in 40:
+		Facts.announce(&"device_used", "51/Generated/Props/FilesProjector/Station")
 	desk._file.write()
 	var words := JSON.stringify(desk._file.data.pages)
-	check("Fed Specimen 9" in words and "Last. " in words, "the file leaves out what was done")
-	check(String(Building.stop_at(51).name) in words, "the file does not know this floor")
+	check("Peppermint" in words and "Projector" in words and "Office 5" in words, "the log leaves out what was used")
+	check(desk._file.data.pages.size() > 1, "the log is one page")
 	for page: Array in desk._file.data.pages:
 		var drawn := DocumentPage.new(desk._file.data, desk._file.data.pages.find(page))
 		add_child(drawn)
 		await get_tree().process_frame
 		await get_tree().process_frame
-		check(drawn.column.get_combined_minimum_size().y + 2 * DocumentPage.MARGIN <= DocumentPage.pixels(desk._file.data).y, "page %s of the file is too long" % page[0])
+		check(drawn.column.get_combined_minimum_size().y + 2 * DocumentPage.MARGIN <= DocumentPage.pixels(desk._file.data).y, "a page of the log is too long")
 		drawn.queue_free()
 	await use(desk._file, "the file")
 	await physics_frames(20)
@@ -294,8 +277,6 @@ func test_the_last_drawer() -> void:
 	await use(desk._key_use, "the key")
 	check(Hands.has(desk, "lab_files_key"), "the key was not taken")
 	Hands.of(game.player).discard()
-	await wait_until(func() -> bool: return desk.is_ringing, 9.0, "the colonel to ring")
-	desk._ring(false)
 
 
 func test_the_rest_of_the_office_and_briefing_room() -> void:

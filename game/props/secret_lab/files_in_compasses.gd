@@ -1,8 +1,9 @@
 extends LabFilesInside
-## Twenty compasses in a tray. They agree with one another, and not with north.
+## Twenty compasses in a tray. They all point to the hangar.
 
 const ACROSS := 5
 const DOWN := 4
+const ARTICLE := Vector3(-8, 1.5, -8.6) ## Where it stands on this floor.
 
 var _needles: MultiMesh
 var _turns: PackedFloat32Array = []
@@ -44,15 +45,7 @@ func fill() -> void:
 	_point(1.0)
 	use("Tap the glass", Vector3(0.7, 0.12, 0.5), Vector3(0, 0.05, 0), func(_player: Player) -> void:
 		hear("lab_files_compasses", -8.0)
-		_shaken = 1.6
-		tell("They scatter, look about, and find you again."), tray).name = "Glass"
-
-
-func opened() -> void:
-	hear("lab_files_compasses", -14.0)
-	await get_tree().create_timer(1.2, false).timeout
-	if is_inside_tree() and is_seen():
-		tell("Every needle is pointing at you.")
+		_shaken = 1.6, tray).name = "Glass"
 
 
 func _process(delta: float) -> void:
@@ -62,9 +55,8 @@ func _process(delta: float) -> void:
 
 
 func _point(delta: float) -> void:
-	var player := LabFilesKit.player_of(self)
 	var tray := get_node(^"Tray") as Node3D
-	var to := tray.to_local(player.camera.global_position) if player != null else Vector3(0, 0, 1)
+	var to := tray.to_local(ARTICLE) if tray.is_inside_tree() else Vector3(0, 0, 1)
 	for i: int in _places.size():
 		var way := to - _places[i]
 		var wanted := atan2(-way.x, -way.z)

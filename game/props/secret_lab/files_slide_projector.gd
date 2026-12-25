@@ -31,7 +31,7 @@ func _ready() -> void:
 	art.box(Vector3(0.07, 0.03, 0.4), Vector3(0.09, 0.18, 0), "#4a453b r0.5")
 	for i: int in 4:
 		art.cylinder(0.012, 0.014, Vector3(0.1 if i % 2 else -0.1, 0.007, 0.13 if i < 2 else -0.13), "#1a1a1b r0.9", Vector3.ZERO, 10)
-	art.text("SIGHTINGS 1-11", 0.02, Vector3(0, 0.1, -0.1715), "#26282a r0.6", "sign", Vector3(0, 180, 0))
+	art.text("SIGHTINGS 1-7", 0.02, Vector3(0, 0.1, -0.1715), "#26282a r0.6", "sign", Vector3(0, 180, 0))
 	part(art.build(), Vector3.ZERO)
 	_tray = pivot(Vector3(0.09, 0.2, 0))
 	var slides := LabFilesArt.new()
@@ -49,7 +49,7 @@ func _ready() -> void:
 	_switch.name = "Lamp"
 	_next = handle("Next slide", Vector3(0.06, 0.05, 0.08), Vector3(0.0, 0.185, -0.15), func(_player: Player) -> void: turn(1))
 	_next.name = "Next"
-	_back = handle("Back one", Vector3(0.06, 0.05, 0.08), Vector3(0.07, 0.185, -0.15), func(_player: Player) -> void: turn(-1))
+	_back = handle("Previous slide", Vector3(0.06, 0.05, 0.08), Vector3(0.07, 0.185, -0.15), func(_player: Player) -> void: turn(-1))
 	_back.name = "Back"
 	_fan = loop("loop_slide_projector", Vector3.ZERO, -20.0, 8.0)
 	set_process(false)
@@ -84,7 +84,7 @@ func light(on: bool) -> void:
 		_fan.play()
 		_tell()
 		if not _screen.is_dim:
-			Captions.say(self, "Turn down the room, or it is hard to see.")
+			Captions.say(self, "Turn down the room lights to see the picture.")
 	else:
 		_fan.stop()
 		if _screen.showing == "slides":
@@ -117,7 +117,10 @@ func jump(to: int) -> void:
 
 
 func _tell() -> void:
-	_screen.voice.speak("lab_files/slide_%d" % (number + 1))
+	if number < LabFilesSlide.COUNT - 1:
+		_screen.voice.speak("lab_files/slide_%d" % (number + 1))
+	else:
+		_screen.voice.quiet()
 
 
 func _process(delta: float) -> void:

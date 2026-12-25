@@ -43,8 +43,8 @@ func lathe(outline: Array[Vector2], at: Vector3, material: String, turn := Vecto
 
 
 func tube(path: Array[Vector3], radius: float, material: String, sides := 8) -> void:
-	super(path, radius, material, mini(sides, 5 if radius < 0.006 else 8))
+	super(path, radius, material, mini(sides, 4 if radius < 0.006 else 6))
 
 
 static func _enough(radius: float, sides: int) -> int:
-	return mini(sides, 6 if radius < 0.007 else 10 if radius < 0.018 else 14 if radius < 0.04 else 20 if radius < 0.08 else 28)
+	return mini(sides, 5 if radius < 0.007 else 8 if radius < 0.018 else 10 if radius < 0.04 else 16 if radius < 0.08 else 24)

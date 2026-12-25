@@ -157,8 +157,8 @@ def folding_chair():
     seat, metal = "#9a8a68 r0.6", "#8b8672 r0.4 m0.5"
     p = [b(0.41, 0.022, 0.4, 0, 0.435, 0.02, seat, r=0.01), b(0.41, 0.17, 0.018, 0, 0.7, -0.205, seat, r=0.008, turn=[-10, 0, 0]), hit(0.36, 0.44, 0.34, 0, 0, 0)]
     for x in (-0.21, 0.21):
-        p += [tube([[0, 0.01, 0.23], [0, 0.44, -0.12], [0, 0.88, -0.235]], 0.0105, metal, x, sides=6), tube([[0, 0.01, -0.26], [0, 0.42, 0.13]], 0.0105, metal, x * 0.93, sides=6), b(0.03, 0.02, 0.04, x, 0, 0.23, RUBBER), b(0.03, 0.02, 0.04, x * 0.93, 0, -0.26, RUBBER)]
-    p += [tube([[-0.21, 0.88, -0.235], [0.21, 0.88, -0.235]], 0.0105, metal, sides=6), tube([[-0.2, 0.1, 0.16], [0.2, 0.1, 0.16]], 0.007, metal, sides=5), tube([[-0.19, 0.12, -0.17], [0.19, 0.12, -0.17]], 0.007, metal, sides=5)]
+        p += [tube([[0, 0.01, 0.23], [0, 0.44, -0.12], [0, 0.88, -0.235]], 0.0105, metal, x, sides=4), tube([[0, 0.01, -0.26], [0, 0.42, 0.13]], 0.0105, metal, x * 0.93, sides=4), b(0.03, 0.02, 0.04, x, 0, 0.23, RUBBER), b(0.03, 0.02, 0.04, x * 0.93, 0, -0.26, RUBBER)]
+    p += [tube([[-0.21, 0.88, -0.235], [0.21, 0.88, -0.235]], 0.0105, metal, sides=4), tube([[-0.2, 0.1, 0.16], [0.2, 0.1, 0.16]], 0.007, metal, sides=3), tube([[-0.19, 0.12, -0.17], [0.19, 0.12, -0.17]], 0.007, metal, sides=3)]
     return prop(p, seats=[{"at": [0, 0.457, 0.02], "size": [0.46, 0.92, 0.5]}])
 
 
@@ -197,10 +197,10 @@ def side_table(w=0.62, d=0.42):
 def film_rack():
     p = [b(0.9, 0.03, 0.4, 0, y, 0, "#7f7a60 r0.45 m0.2", r=0.006) for y in (0.08, 0.5, 0.92, 1.36)] + [b(0.03, 1.4, 0.4, k * 0.44, 0, 0, "#7f7a60 r0.45 m0.2", r=0.006) for k in (-1, 1)] + [b(0.88, 1.36, 0.012, 0, 0.03, -0.19, "#6b6751 r0.5 m0.2"), hit(0.9, 1.38, 0.38, 0, 0, -0.01)]
     tin = "#8d9091 r0.35 m0.75"
-    for level, y in enumerate((0.11, 0.53)): # Cans on edge that nobody has labeled
+    for level, y in enumerate((0.11, 0.53)): # Cans on edge
         for i in range(12):
             if (i * 7 + level * 3) % 9:
-                p.append(b(0.31, 0.034, 0.31, -0.37 + i * 0.066, y + 0.14, 0, tin if i % 4 else "#5f6468 r0.4 m0.7", turn=[0, 0, 90], shape="cylinder", sides=20))
+                p.append(b(0.31, 0.034, 0.31, -0.37 + i * 0.066, y + 0.14, 0, tin if i % 4 else "#5f6468 r0.4 m0.7", turn=[0, 0, 90], shape="cylinder", sides=10))
     return prop(p, script=S + "film_rack")
 
 
@@ -210,7 +210,7 @@ def flag_stand():
 
 
 def desk():
-    """The front, where a visitor stands, is +Z. Its drawers are on the other side."""
+    """The front is +Z. Its drawers are on the other side."""
     p = [b(1.7, 0.045, 0.86, 0, 0.72, 0, WALNUT, r=0.012, solid=True), b(1.62, 0.66, 0.025, 0, 0.05, 0.36, WALNUT), hit(1.6, 0.72, 0.5, 0, 0, 0.12)]
     for k in (-1, 1): # Pedestals, open at the back where the drawers go in
         p += [b(0.022, 0.66, 0.74, k * 0.79, 0.06, 0, WALNUT), b(0.022, 0.66, 0.74, k * 0.36, 0.06, 0, WALNUT), b(0.45, 0.02, 0.74, k * 0.575, 0.06, 0, WALNUT), b(0.45, 0.06, 0.7, k * 0.575, 0, 0, "#22170f r0.6"), s(0.43, 0.6, 0.42, k * 0.575, 0.08, 0.14, "#22170f r0.9")]
@@ -244,7 +244,7 @@ def couch():
     for k in (-1, 1):
         p += [b(0.18, 0.4, 0.76, k * 0.82, 0.2, 0.0, LEATHER, r=0.06), b(0.72, 0.15, 0.56, k * 0.37, 0.29, 0.08, LEATHER, r=0.045), *[cyl(0.045, 0.1, k * 0.78, 0, z, WALNUT) for z in (-0.3, 0.3)]]
         p += [sph(0.02, 0.02, 0.014, k * (0.13 + i * 0.22), 0.6, -0.208, BRASS, sides=6) for i in range(4)]
-    # A gray blanket, folded square, and a pillow. He has slept here.
+    # A gray blanket, folded square, and a pillow
     p += [b(0.4, 0.05, 0.46, -0.5, 0.44, 0.06, "#7c7a70 r0.95", r=0.02), b(0.402, 0.012, 0.05, -0.5, 0.48, 0.2, IVORY), b(0.36, 0.1, 0.3, -0.5, 0.49, 0.02, "#d8d2c0 r0.95", r=0.045)]
     return prop(p, seats=[{"at": [0.1, 0.44, 0.08], "size": [0.6, 0.95, 0.8]}, {"at": [0.58, 0.44, 0.08], "size": [0.4, 0.95, 0.8]}])
 
@@ -327,22 +327,22 @@ def place():
     n, so = [mid(q) for q in NORTH_KEEP], [mid(q) for q in SOUTH_KEEP]
     props = [P(f"files_{kind.removeprefix('lab_files_')}", kind, *CENTERS[kind]) for kind, _ in STILL] + [
         P("files_marks", "lab_files_marks", -14.7, 12.1),
-        opens("weather", n[0], shelf, north, 0, "51-012", "WEATHER, ONE DAY OF", "weather", small, "KEEP SHUT"),
-        opens("cans", n[1], shelf, north, 0, "53-310", "APPLAUSE, CANNED", "cans", small, "AND RELATED"),
-        opens("compasses", n[2], shelf, north, 0, "50-230", "COMPASSES (20)", "compasses", small, "WITHDRAWN"),
-        opens("bulb", n[3], shelf, north, 0, "47-019", "BULB, LIT", "bulb", small, "WAS LIT WHEN PACKED"),
-        opens("nested", n[4], shelf, north, 0, "47-001", "CRATE", "nested", small, "CONTENTS: CRATE"),
-        opens("empty", n[5], shelf, north, 0, "48-017", "NOTHING", "empty", small, "FRAGILE"),
-        opens("window", so[0], shelf, south, 180, "54-066", "WINDOW, ONE", "window", (0.96, 0.9, 0.6), "DO NOT LEAN OUT"),
-        opens("tune", so[1], shelf, south, 180, "47-088", "WHAT IT HUMMED", "tune", small, "WIND GENTLY"),
-        opens("saucer", so[2], shelf, south, 180, "52-009", "SAUCER, TIN", "saucer", small, "SAY SORRY TO BOY"),
-        opens("rations", so[3], shelf, south, 180, "55-140", "FOOD, GUESSES AT", "rations", small, "DELL: NOT FOOD"),
-        opens("explanations", so[4], shelf, south, 180, "56-002", "EXPLANATIONS, OFFICIAL", "explanations", (1.34, 0.8, 0.64), "USE ONE AT A TIME"),
-        opens("practice", so[5], shelf, south, 180, "57-551", "VISITOR, PRACTICE", "practice", (0.96, 0.92, 0.62), "BE POLITE"),
-        opens("list", so[6], shelf, south, 180, "62-199", "LIST OF CRATES", "list", (0.86, 0.6, 0.6), "INCLUDES THIS ONE"),
-        opens("egg", -16.48, EGG[1], EGG[2], 180, "49-104", "EGG", "egg", (0.92, 0.72, 0.58), "NOT OURS"),
-        opens("chair", -13.95, 0, 12.25, 90, "58-040", "CHAIR, 1 OF 40", "chair", (1.3, 1.62, 1.16), "FOR SITTING IN", angle=92),
-        opens("hole", -10.75, 0.12, 14.32, 180, "60-007", "HOLE, PORTABLE", "hole", (0.86, 0.56, 0.76), "OPEN SIDE UP", lid=True),
+        opens("weather", n[0], shelf, north, 0, "51-012", "MODEL, WEATHER", "weather", small, "KEEP LEVEL"),
+        opens("stores", n[1], shelf, north, 0, "53-310", "CANTEEN STORES", "stores", small, "KEEP DRY"),
+        opens("compasses", n[2], shelf, north, 0, "50-230", "COMPASSES (20)", "compasses", small, "MAGNETIC"),
+        opens("bulb", n[3], shelf, north, 0, "47-019", "LAMP, ELECTRIC", "bulb", small, "FRAGILE"),
+        opens("nested", n[4], shelf, north, 0, "47-001", "CRATES, SAMPLE", "nested", small, "5 SIZES"),
+        opens("empty", n[5], shelf, north, 0, "48-017", "EMPTY", "empty", small, "RETAIN FOR WEIGHING"),
+        opens("window", so[0], shelf, south, 180, "54-066", "WINDOW, SASH", "window", (0.96, 0.9, 0.6), "GLASS"),
+        opens("tune", so[1], shelf, south, 180, "47-088", "TONE, MUSIC BOX", "tune", small, "KEEP DRY"),
+        opens("saucer", so[2], shelf, south, 180, "52-009", "TOY, TIN", "saucer", small, "BRISTOW, OHIO"),
+        opens("rations", so[3], shelf, south, 180, "55-140", "CANNED FOOD", "rations", small, "CANTEEN"),
+        opens("comparison", so[4], shelf, south, 180, "56-002", "COMPARISON SET", "comparison", (1.34, 0.8, 0.64), "BALLOON, GAS, LAMP"),
+        opens("dummy", so[5], shelf, south, 180, "57-551", "DUMMY, TAILOR'S", "dummy", (0.96, 0.92, 0.62), "SIZE 40"),
+        opens("list", so[6], shelf, south, 180, "62-199", "FORMS, INVENTORY", "list", (0.86, 0.6, 0.6), "KEEP DRY"),
+        opens("float", -16.48, EGG[1], EGG[2], 180, "49-104", "FLOAT, GLASS", "float", (0.92, 0.72, 0.58), "PELL HARBOR, MAINE"),
+        opens("chair", -13.95, 0, 12.25, 90, "58-040", "CHAIR, 1 OF 40", "chair", (1.3, 1.62, 1.16), "THIS SIDE UP", angle=92),
+        opens("casts", -10.75, 0.12, 14.32, 180, "48-031", "CASTS, PLASTER", "casts", (0.86, 0.56, 0.76), "THIS SIDE UP", lid=True),
         P("files_crowbar_door", "lab_files_crowbar", -10.95, N, 0, y=1.42), P("files_crowbar_gate", "lab_files_crowbar", W, 12.0, 90, y=1.42),
         P("files_gate", "lab_files_gate", W, 10.96, 90), P("files_bench", "lab_files_bench", -9.92, 10.45, -90), P("files_stool", "lab_files_stool", -10.6, 10.75, 90),
         P("files_inventory", "document", -9.92, 11.03, -90, y=0.912, text="lab_files/inventory"),

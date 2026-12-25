@@ -8,6 +8,7 @@ var _key: Node3D
 var _whirr: AudioStreamPlayer3D
 var _flight := -1.0
 var _wound := 0
+var _toy_use: Interactable
 
 
 func fill() -> void:
@@ -23,7 +24,7 @@ func fill() -> void:
 	for i: int in 3:
 		var a := TAU * i / 3
 		art.cylinder(0.006, 0.03, Vector3(cos(a) * 0.06, -0.034, sin(a) * 0.06), "#a9adae r0.3 m0.85", Vector3.ZERO, 8)
-	art.text("PROPERTY OF GARY", 0.013, Vector3(0, 0.0775, 0.001), "#26303a r0.5", "hand", Vector3(-90, 0, 0))
+	art.text("GARY", 0.013, Vector3(0, 0.0775, 0.001), "#26303a r0.5", "hand", Vector3(-90, 0, 0))
 	crate.part(art.build(), Vector3.ZERO, _toy).visibility_range_end = 0
 	_key = crate.pivot(Vector3(0, -0.012, 0.128), _toy)
 	var key := LabFilesArt.new()
@@ -32,7 +33,7 @@ func fill() -> void:
 	key.lathe([Vector2(0.004, -0.002), Vector2(0.012, -0.002), Vector2(0.012, 0.002), Vector2(0.004, 0.002)], Vector3(0.011, 0, 0.032), "#b08d4a r0.35 m0.85", Vector3(90, 0, 0), 12)
 	crate.part(key.build(), Vector3.ZERO, _key)
 	_whirr = crate.loop("loop_lab_files_saucer", Vector3.ZERO, -8.0, 14.0, _toy)
-	use("Wind it up", Vector3(0.34, 0.16, 0.32), HOME + Vector3(0, 0.02, 0), func(_player: Player) -> void:
+	_toy_use = use("Wind the toy (1 of 3)", Vector3(0.34, 0.16, 0.32), HOME + Vector3(0, 0.02, 0), func(_player: Player) -> void:
 		if _flight >= 0.0:
 			return
 		_wound += 1
@@ -40,12 +41,14 @@ func fill() -> void:
 		create_tween().tween_property(_key, "rotation:z", _key.rotation.z + TAU, 0.6)
 		if _wound >= 3:
 			_wound = 0
+			_toy_use.prompt = "Wind the toy (1 of 3)"
 			await get_tree().create_timer(0.8, false).timeout
 			if crate.is_open:
 				_flight = 0.0
 				_whirr.play()
 		else:
-			tell("%d more." % (3 - _wound) if _wound < 2 else "Once more.")).name = "Toy"
+			_toy_use.prompt = "Wind the toy (%d of 3)" % (_wound + 1))
+	_toy_use.name = "Toy"
 
 
 func reach(on: bool) -> void:
@@ -69,7 +72,6 @@ func _process(delta: float) -> void:
 	if _flight >= 1.0:
 		_land()
 		hear("lab_files_tin", -8.0)
-		tell("It comes home by itself. Gary would be 22 by now.")
 		return
 	var out := smoothstep(0.0, 0.14, _flight) * (1.0 - smoothstep(0.86, 1.0, _flight))
 	var turn := maxf(_flight - 0.1, 0.0) * TAU * 2.5

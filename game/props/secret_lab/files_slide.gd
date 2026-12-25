@@ -1,8 +1,8 @@
 class_name LabFilesSlide
 extends Control
-## The colonel's eleven slides, in the colors of old slide film.
+## The colonel's seven slides, in the colors of old slide film. After the last there is only light.
 
-const COUNT := 11
+const COUNT := 8
 const SKY := Color("3f6f9a")
 const DUSK := Color("1d2a4a")
 const WHEAT := Color("c99a48")
@@ -88,42 +88,9 @@ func _slide_4() -> void:
 	_soft(Vector2(400, 170), 20, Color("fff2d0"))
 	draw_line(Vector2(376, 170), Vector2(424, 170), Color(1, 1, 1, 0.6), 1.5)
 	draw_line(Vector2(400, 146), Vector2(400, 194), Color(1, 1, 1, 0.6), 1.5)
-	draw_string(Lettering.font("hand"), Vector2(430, 140), "her again", HORIZONTAL_ALIGNMENT_LEFT, -1, 34, Color("ffd0c0"))
 
 
 func _slide_5() -> void:
-	draw_set_transform(size, PI)
-	_sky(Color("7aa0b8"), Color("e6e0cc"))
-	_field(330, Color("8a9a56"))
-	draw_line(Vector2(150, 334), Vector2(150, 214), Color("3a2a1c"), 12)
-	for p: Vector2 in [Vector2(150, 190), Vector2(116, 214), Vector2(188, 212), Vector2(150, 160)]:
-		draw_circle(p, 38, Color("4a6a34"))
-	draw_colored_polygon(PackedVector2Array([Vector2(430, 120), Vector2(520, 104), Vector2(560, 116), Vector2(520, 130), Vector2(450, 134)]), Color("4a4a50")) # Standing on nothing
-	draw_circle(Vector2(492, 88), 9, Color("2a2a30"))
-	draw_line(Vector2(492, 96), Vector2(492, 118), Color("2a2a30"), 9)
-
-
-func _slide_6() -> void:
-	draw_rect(Rect2(Vector2.ZERO, size), Color("8a6a44"))
-	for i: int in 6:
-		draw_rect(Rect2(0, i * 82, 640, 78), Color("9a7850") if i % 2 else Color("8f6e48"))
-	var body := PackedVector2Array()
-	for i: int in 30:
-		var a := TAU * i / 30.0
-		body.append(Vector2(300 + cos(a) * 190, 240 + sin(a) * 58 * (1.0 + 0.2 * cos(a))))
-	draw_colored_polygon(body, Color("7c8a5a"))
-	draw_colored_polygon(PackedVector2Array([Vector2(125, 240), Vector2(56, 186), Vector2(74, 240), Vector2(56, 296)]), Color("6a7448"))
-	for i: int in 26:
-		draw_circle(Vector2(150 + fmod(i * 53.0, 280), 212 + fmod(i * 17.0, 44)), 4, Color("3a3a24"))
-	draw_circle(Vector2(442, 230), 8, Color("f0e2a0"))
-	draw_circle(Vector2(442, 230), 4, Color.BLACK)
-	draw_line(Vector2(110, 340), Vector2(490, 340), Color("e8dca8"), 14)
-	for i: int in 20:
-		draw_line(Vector2(110 + i * 20, 334), Vector2(110 + i * 20, 342), Color("2a2016"), 2)
-	draw_string(Lettering.font("typed"), Vector2(500, 350), "19 in.", HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color("f4ecd0"))
-
-
-func _slide_7() -> void:
 	_sky(Color("c8b48a"), Color("f0d8a0"), 210)
 	draw_polygon(PackedVector2Array([Vector2(0, 210), Vector2(640, 210), Vector2(640, 480), Vector2(0, 480)]), PackedColorArray([WHEAT, WHEAT, WHEAT.darkened(0.3), WHEAT.darkened(0.3)]))
 	for i: int in 260: # Flat, all one way
@@ -136,7 +103,7 @@ func _slide_7() -> void:
 		draw_line(foot, foot + Vector2(2, -40), Color("7a5a22") if i % 3 else Color("e0b860"), 3)
 
 
-func _slide_8() -> void:
+func _slide_6() -> void:
 	_sky(Color("2a3450"), Color("c07a58"), 300)
 	_field(300, Color("8a6a34"))
 	var at := Vector2(330, 250)
@@ -153,7 +120,7 @@ func _slide_8() -> void:
 		draw_circle(at + Vector2(0, 0), 30.0 + i * 14.0, Color(0.74, 0.64, 1.0, 0.09))
 
 
-func _slide_9() -> void:
+func _slide_7() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color("b3a88c"))
 	draw_rect(Rect2(0, 402, 640, 78), Color("6a4a34"))
 	draw_rect(Rect2(206, 84, 228, 320), Color("4a463c"))
@@ -162,23 +129,3 @@ func _slide_9() -> void:
 	draw_rect(Rect2(462, 236, 26, 44), Color("d8d2be"))
 	draw_circle(Vector2(475, 258), 8, Color("ffb347"))
 	draw_string(Lettering.font("sign"), Vector2(206, 68), "51", HORIZONTAL_ALIGNMENT_CENTER, 228, 40, Color("3a362c"))
-
-
-## This room, from the back wall, with somebody in one of the chairs. Or a coat.
-func _slide_10() -> void:
-	draw_rect(Rect2(Vector2.ZERO, size), Color("6e6552"))
-	draw_colored_polygon(PackedVector2Array([Vector2(0, 480), Vector2(110, 320), Vector2(530, 320), Vector2(640, 480)]), Color("948a72"))
-	draw_rect(Rect2(110, 60, 420, 260), Color("a8a08a"))
-	draw_rect(Rect2(216, 88, 208, 156), Color("f2ecd8"))
-	draw_rect(Rect2(216, 88, 208, 156), Color.BLACK, false, 5)
-	for row: int in 3:
-		for i: int in 4:
-			var u := 1.3 + row * 0.6
-			var feet := Vector2(320 + [-1.95, -1.05, 1.05, 1.95][i] * (62 + row * 24), 340 + row * 52)
-			if row == 1 and i == 2:
-				draw_circle(feet + Vector2(0, -50) * u, 9.5 * u, Color("2c2622"))
-				draw_colored_polygon(PackedVector2Array([feet + Vector2(-17, -16) * u, feet + Vector2(-15, -36) * u, feet + Vector2(0, -42) * u, feet + Vector2(15, -36) * u, feet + Vector2(17, -16) * u]), Color("3a332c"))
-			for x: float in [-9.0, 9.0]:
-				draw_line(feet + Vector2(x * 1.1, 0) * u, feet + Vector2(x * 0.92, -40) * u, Color("55503e"), 1.8 * u)
-			draw_rect(Rect2(feet + Vector2(-9, -39) * u, Vector2(18, 9) * u), Color("a08e68"))
-			draw_rect(Rect2(feet + Vector2(-10, -23) * u, Vector2(20, 4) * u), Color("a08e68"))

@@ -28,10 +28,9 @@ def font(name, size):
 
 # Stencils: 8 across and 16 down, 256 by 64 dots each. files_stencils.gd picks them by number.
 NUMBERS = [f"{47 + i // 4}-{(i * 137 + 23) % 400:03}" for i in range(64)]
-WORDS = ["THIS SIDE UP", "ALSO THIS SIDE UP", "FRAGILE", "FRAGILE, PROBABLY", "DO NOT STACK", "STACKED ANYWAY", "KEEP DRY", "KEEP WARM", "KEEP TALKING TO", "NO HOOKS", "FORMS", "MORE FORMS", "FORMS, BLANK", "1 OF 1", "2 OF 1",
-         "WAS HUMMING", "NOT HUMMING", "CONTENTS KNOWN", "CONTENTS GUESSED", "DO NOT OPEN YET", "OPENED. SORRY.", "HEAVY ON TUESDAYS", "LIGHTER THAN 1951", "RETURN TO FIELD", "SPARE LIGHT BULBS", "CHAIRS (4)", "CHAIRS (6)", "TAPE MEASURES",
-         "WHEAT", "WHEAT, STANDING", "SAME AS CRATE 9", "CRATE 9", "GLASS", "GLASS?", "LISTEN FIRST", "FACE NORTH", "FACES NORTH", "SEE DR. VAIL", "SEE DR. OKAFOR", "DELL: NOT FOOD", "FOOD", "UP", "ANNEX", "PROPERTY OF U.S. ANNEX", "W & M", "NEVER MIND", "TWO MEN TO LIFT", "ONE MAN TO LIFT",
-         "HANDLE WITH INTEREST", "ASLEEP", "EMPTY", "FULL OF EMPTY", "MAGNETIC", "PRE-MAGNETIC", "LEFT SHOES", "GUEST TOWELS", "HAT, LARGE", "HOLD LEVEL", "DO NOT PUT DOWN", "REPLACED 1955", "SLOW", "KEEP SHUT", "SMELLS OF RAIN", "WEIGHED TWICE"]
+WORDS = ["THIS SIDE UP", "THIS SIDE UP", "FRAGILE", "FRAGILE", "DO NOT STACK", "STACK 3 HIGH", "KEEP DRY", "KEEP DRY", "KEEP UPRIGHT", "NO HOOKS", "FORMS", "FORMS", "FORMS, BLANK", "1 OF 2", "2 OF 2", "CHART PAPER",
+         "CHART PAPER", "GLASSWARE", "GLASSWARE", "DO NOT DROP", "OPENED 1951", "GROSS WT. 84 LB", "GROSS WT. 112 LB", "SOIL SAMPLES", "LIGHT BULBS", "CHAIRS (4)", "CHAIRS (6)", "TAPE MEASURES", "WHEAT, SAMPLES", "WHEAT, SAMPLES", "CABLE, 200 FT", "CABLE, 500 FT", "GLASS", "GLASS", "VACUUM TUBES", "VACUUM TUBES", "BATTERIES, DRY", "SEE DR. VAIL", "SEE DR. OKAFOR", "CANTEEN",
+         "CANTEEN", "UP", "ANNEX", "ANNEX", "W & M", "W & M", "TWO MEN TO LIFT", "TWO MEN TO LIFT", "HANDLE WITH CARE", "STEEL SHOT", "EMPTY", "EMPTY, RETURN", "MAGNETIC", "BRASS WEIGHTS", "SHOES, SAFETY", "TOWELS", "BLANKETS", "KEEP LEVEL", "KEEP LEVEL", "CHECKED 1955", "CHECKED 1959", "KEEP SHUT", "PLASTER", "PHOTO PLATES"]
 
 
 def stencils():
@@ -105,7 +104,7 @@ def board(states):
                 else:
                     pen.line(points + points[:1], fill=(122, 100, 70), width=2, joint="curve")
     pen.text((SPLIT / 2, 66), "SIGHTINGS, 1947 TO DATE", (70, 54, 38), font("sign", 44), anchor="mm")
-    pen.text((60, H - 62), "Weights and Measures, Annex.  One pin for one report.  Do not straighten the string.", (90, 74, 52), font("typed", 22), anchor="lm")
+    pen.text((60, H - 62), "Weights and Measures, Annex.  One pin for each report.  The string shows the order of dates.", (90, 74, 52), font("typed", 22), anchor="lm")
     # Folds
     fold = Image.new("L", (W, H), 0)
     lines = ImageDraw.Draw(fold)
@@ -119,7 +118,7 @@ def board(states):
     w, h = sheet.size
     pen.rectangle([8, 8, w - 9, h - 9], outline=(70, 80, 96), width=2)
     pen.text((w / 2, 40), "THIS BUILDING", (52, 62, 80), font("sign", 32), anchor="mm")
-    pen.text((w / 2, 70), "Most floors are not in use yet. Reports came in anyway.", (52, 62, 80), font("typed", 17), anchor="mm")
+    pen.text((w / 2, 70), "Reports received from tenants and contractors.", (52, 62, 80), font("typed", 17), anchor="mm")
     y = lambda level: (0.9 - (level + 9) / 90 * 0.79) * h
     left, right = w * 0.3, w * 0.7
     ink = (70, 84, 108)
@@ -147,36 +146,32 @@ def board(states):
     path.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
 
 
-def globe():
-    """Land and sea of nowhere, round both ways."""
+def globe(land):
+    """The world, in the colors of a printed globe."""
     w, h = 1024, 512
-    lon, lat = np.meshgrid(np.linspace(-math.pi, math.pi, w, endpoint=False), np.linspace(math.pi / 2, -math.pi / 2, h))
-    p = np.stack([np.cos(lat) * np.cos(lon), np.sin(lat), np.cos(lat) * np.sin(lon)])
-    land = np.zeros((h, w))
-    for octave in range(1, 7):
-        for _ in range(9):
-            way = dice.normal(size=3)
-            way /= np.linalg.norm(way)
-            land += np.sin(np.tensordot(way, p, 1) * 2.1 * 1.75 ** octave + dice.random() * 7) / 1.75 ** octave
-    land = (land - land.mean()) / land.std()
-    out = np.zeros((h, w, 3)) + np.array([142, 158, 160])
-    steps = [(0.42, (196, 178, 132)), (0.8, (184, 160, 112)), (1.25, (164, 132, 92)), (1.75, (138, 104, 76))]
-    for level, color in steps:
-        out[land > level] = color
-    edge = np.abs(land - 0.42) < 0.035
-    out[edge] = (92, 76, 58)
-    img = Image.fromarray((out * (0.95 + 0.1 * gaussian_filter(dice.random((h, w)), 1))[..., None]).clip(0, 255).astype("uint8"))
-    pen = ImageDraw.Draw(img)
+    big = Image.new("RGB", (w * 2, h * 2), (142, 158, 160))
+    pen = ImageDraw.Draw(big)
+    at = lambda q: ((q[0] + 180) / 360 * w * 2, (90 - q[1]) / 180 * h * 2)
+    for f in land["features"]:
+        g = f["geometry"]
+        for poly in g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]:
+            points = [at(q) for q in poly[0]]
+            pen.polygon(points, fill=(196, 178, 132))
+            pen.line(points + points[:1], fill=(92, 76, 58), width=3, joint="curve")
     for k in range(24):
-        pen.line([(k * w / 24, 0), (k * w / 24, h)], fill=(120, 128, 124), width=1)
+        pen.line([(k * w / 12, 0), (k * w / 12, h * 2)], fill=(120, 128, 124), width=2)
     for k in range(1, 12):
-        pen.line([(0, k * h / 12), (w, k * h / 12)], fill=(120, 128, 124), width=1)
-    for words, x, y, size in (("HERE?", 210, 180, 30), ("SEA, WE THINK", 620, 330, 24), ("DR. HALASZ HEARD SURF", 330, 300, 17), ("LIGHTS", 800, 150, 24), ("NOT TO SCALE. NOT TO ANYTHING.", 512, 440, 17)):
-        pen.text((x, y), words, (58, 46, 36), font("typed", size), anchor="mm")
+        pen.line([(0, k * h / 6), (w * 2, k * h / 6)], fill=(150, 90, 70) if k == 6 else (120, 128, 124), width=2)
+    img = big.resize((w, h), Image.LANCZOS)
+    grain = gaussian_filter(dice.random((h, w)), 1)
+    img = Image.fromarray((np.asarray(img) * (0.95 + 0.1 * grain)[..., None]).clip(0, 255).astype("uint8"))
+    pen = ImageDraw.Draw(img)
+    for words, lon, lat, size in (("PACIFIC OCEAN", -150, 8, 17), ("ATLANTIC OCEAN", -38, 32, 15), ("INDIAN OCEAN", 78, -22, 16), ("NORTH AMERICA", -102, 45, 13), ("SOUTH AMERICA", -59, -12, 12), ("AFRICA", 20, 8, 16), ("EUROPE", 24, 52, 12), ("ASIA", 95, 48, 20), ("AUSTRALIA", 134, -25, 12)):
+        pen.text(((lon + 180) / 360 * w, (90 - lat) / 180 * h), words, (58, 46, 36), font("sign", size), anchor="mm")
     img.save(OUT / "globe.webp", quality=88)
 
 
 OUT.mkdir(parents=True, exist_ok=True)
 stencils()
 board(json.loads(Path(sys.argv[1]).read_text()))
-globe()
+globe(json.loads(Path(sys.argv[2]).read_text()))

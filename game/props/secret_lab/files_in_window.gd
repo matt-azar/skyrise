@@ -1,5 +1,5 @@
 extends LabFilesInside
-## A sash window, packed upright. It looks out on somewhere that is not here.
+## A sash window, packed upright. There is a view through it.
 
 const PANE := Vector2(0.6, 0.62)
 
@@ -42,9 +42,7 @@ func fill() -> void:
 	_lift = use("Raise the window", Vector3(0.62, 0.36, 0.08), Vector3(0, 0.24, 0.0), func(_player: Player) -> void:
 		is_up = not is_up
 		hear("lab_files_sash", -7.0, 1.0 if is_up else 0.92)
-		_show(false)
-		if is_up:
-			tell("Cool air, and grass, or something like it. A long way off, somebody has left a light on."))
+		_show(false))
 	_lift.name = "Sash"
 	_show()
 

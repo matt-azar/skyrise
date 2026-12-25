@@ -1,7 +1,7 @@
 class_name LabFilesProjector
 extends Prop
 ## The Annex's 16 mm projector. Put the film on, thread it, run the motor, light the
-## lamp and turn down the room. Watching the last reel to its end stamps the card.
+## lamp and turn down the room. Watching it to its end stamps the card.
 
 const FILM := &"lab_files_film"
 const SIDE := 0.118 # The film runs in this plane, on the +X side.
@@ -14,12 +14,12 @@ const TAKE := Vector3(0.15, 0.52, -0.23)
 const LENS := Vector3(0.02, 0.27, 0.31)
 ## What the film passes, in order, and what threading each part is called.
 const STEPS: Array[Dictionary] = [
-	{"say": "Under the first sprocket", "path": [Vector3(0, 0.44, 0.2), Vector3(0, 0.385, 0.13), Vector3(0, 0.375, 0.1)]},
+	{"say": "Pass the film under the first sprocket", "path": [Vector3(0, 0.44, 0.2), Vector3(0, 0.385, 0.13), Vector3(0, 0.375, 0.1)]},
 	{"say": "Leave a loop above the gate", "path": [Vector3(0, 0.37, 0.12), Vector3(0, 0.395, 0.165), Vector3(0, 0.365, 0.195)]},
-	{"say": "Down through the gate", "path": [Vector3(0, 0.33, 0.19), Vector3(0, 0.27, 0.19), Vector3(0, 0.21, 0.19)]},
-	{"say": "And a loop below", "path": [Vector3(0, 0.165, 0.185), Vector3(0, 0.15, 0.15), Vector3(0, 0.175, 0.115)]},
-	{"say": "Round the sound drum", "path": [Vector3(0, 0.15, 0.06), Vector3(0, 0.115, 0.02), Vector3(0, 0.13, -0.03)]},
-	{"say": "Tail into the empty reel", "path": [Vector3(0, 0.2, -0.12), Vector3(0, 0.36, -0.2), Vector3(0, 0.42, -0.215)]},
+	{"say": "Pass the film through the gate", "path": [Vector3(0, 0.33, 0.19), Vector3(0, 0.27, 0.19), Vector3(0, 0.21, 0.19)]},
+	{"say": "Leave a loop below the gate", "path": [Vector3(0, 0.165, 0.185), Vector3(0, 0.15, 0.15), Vector3(0, 0.175, 0.115)]},
+	{"say": "Pass the film around the sound drum", "path": [Vector3(0, 0.15, 0.06), Vector3(0, 0.115, 0.02), Vector3(0, 0.13, -0.03)]},
+	{"say": "Fasten the end to the empty reel", "path": [Vector3(0, 0.2, -0.12), Vector3(0, 0.36, -0.2), Vector3(0, 0.42, -0.215)]},
 ]
 
 var is_loaded := false
@@ -66,11 +66,11 @@ func _ready() -> void:
 			thread())
 	_motor_switch = handle("Start the motor", Vector3(0.09, 0.08, 0.07), Vector3(-0.045, 0.1, -0.2), func(_player: Player) -> void: run(not motor))
 	_motor_switch.name = "Motor"
-	_lamp_switch = handle("Light the lamp", Vector3(0.09, 0.08, 0.07), Vector3(0.055, 0.1, -0.2), func(_player: Player) -> void: light(not is_lit))
+	_lamp_switch = handle("Turn on the lamp", Vector3(0.09, 0.08, 0.07), Vector3(0.055, 0.1, -0.2), func(_player: Player) -> void: light(not is_lit))
 	_lamp_switch.name = "Lamp"
 	_focus_ring = handle("Turn the focus", Vector3(0.09, 0.09, 0.09), LENS + Vector3(-0.02, 0, -0.02), func(_player: Player) -> void: _turn_focus())
 	_focus_ring.name = "Focus"
-	var dimmer := handle("Turn down the room", Vector3(0.09, 0.09, 0.09), Vector3(-0.25, 0.05, -0.17), func(_player: Player) -> void: _dim())
+	var dimmer := handle("Turn down the room lights", Vector3(0.09, 0.09, 0.09), Vector3(-0.25, 0.05, -0.17), func(_player: Player) -> void: _dim())
 	dimmer.name = "Dimmer"
 	_whirr = loop("loop_lab_files_projector", Vector3(0, 0.2, 0), -13.0, 12.0)
 	_tail = loop("loop_lab_files_tail", TAKE, -10.0, 12.0)
@@ -104,7 +104,7 @@ func _use_reel(player: Player) -> void:
 			_rewind()
 		return
 	if not Hands.has(self, FILM):
-		Captions.say(self, "It wants a film. There are some in the rack against the wall.")
+		Captions.say(self, "The projector is empty. The films are in the rack against the back wall.")
 		return
 	Hands.of(player).discard()
 	is_loaded = true
@@ -167,7 +167,7 @@ func light(on: bool) -> void:
 		_screen.film.show_at(at if threaded == STEPS.size() else LabFilesFilm.length())
 		_screen.throw("film", to_global(LENS))
 		if not _screen.is_dim:
-			Captions.say(self, "It is hard to see with the lights up.")
+			Captions.say(self, "Turn down the room lights to see the picture.")
 	elif _screen != null and _screen.showing == "film":
 		_screen.throw("")
 	_show()
@@ -193,7 +193,7 @@ func jump(to: float, lit := true, dim := true) -> void:
 func _dim() -> void:
 	if _screen != null:
 		_screen.dim(not _screen.is_dim)
-		(get_node(^"Dimmer") as Interactable).prompt = "Turn up the room" if _screen.is_dim else "Turn down the room"
+		(get_node(^"Dimmer") as Interactable).prompt = "Turn up the room lights" if _screen.is_dim else "Turn down the room lights"
 
 
 func _turn_focus() -> void:
@@ -260,7 +260,6 @@ func _process(delta: float) -> void:
 	_drawn += delta
 	if is_lit and _drawn >= 1.0 / FRAMES:
 		_drawn = fmod(_drawn, 1.0 / FRAMES)
-		_screen.film.sitting = _chair_of(LabFilesKit.player_of(self))
 		_screen.film.show_at(at)
 		_screen.paint.set_shader_parameter("frame", floorf(at * FRAMES))
 		_screen.refresh()
@@ -280,18 +279,7 @@ func _follow() -> void:
 				_screen.sound("lab_files_pip", LabFilesScreen.MIDDLE, -14.0)
 	if not _spoken and at >= float(shot.voice) and not String(shot.line).is_empty() and _screen != null:
 		_spoken = true
-		var line := String(shot.line)
-		if String(shot.id) == "room" and _chair_of(LabFilesKit.player_of(self)) == -2:
-			line = "lab_files/film_standing"
-		_screen.voice.speak(line)
-
-
-## Which chair the player is in: -2 for none, -1 for one that is not a folding chair.
-func _chair_of(player: Player) -> int:
-	if player == null or player.seat == null:
-		return -2
-	var chair := String(player.seat.get_parent().name)
-	return chair.trim_prefix("FilesChair").to_int() - 1 if chair.begins_with("FilesChair") else -1
+		_screen.voice.speak(String(shot.line))
 
 
 func _finish() -> void:
@@ -335,11 +323,11 @@ func _melt(delta: float) -> void:
 		set_process(motor)
 		light(false)
 		at = minf(at + 1.5, LabFilesFilm.length() - 0.1)
-		Captions.say(self, "The film has burned through. You splice it. That makes ten.")
+		Captions.say(self, "The film burned at the gate. It has been spliced.")
 
 
 func _hint() -> void:
-	_station.say_hint("[Space]  %s      [Esc]  Leave" % STEPS[threaded].say if threaded < STEPS.size() else "Threaded.")
+	_station.say_hint("[Space]  %s      [Esc]  Leave" % STEPS[threaded].say if threaded < STEPS.size() else "The film is threaded.")
 
 
 func _show() -> void:
@@ -352,7 +340,7 @@ func _show() -> void:
 	LabFilesKit.allow(_place, not is_loaded or ready_to_run and not motor and at > 0.0)
 	_place.prompt = "Rewind the film" if is_loaded else "Put the film on"
 	_motor_switch.prompt = "Stop the motor" if motor else "Start the motor"
-	_lamp_switch.prompt = "Put out the lamp" if is_lit else "Light the lamp"
+	_lamp_switch.prompt = "Turn off the lamp" if is_lit else "Turn on the lamp"
 	_glow.visible = is_lit
 	_wind()
 
@@ -428,7 +416,7 @@ func _build() -> void:
 static func reel_mesh() -> ArrayMesh:
 	var art := LabFilesArt.new()
 	for side: float in [-0.0105, 0.0105]:
-		art.add(Shapes.lathe(PackedVector2Array([Vector2(0.126, 0), Vector2(0.14, 0), Vector2(0.14, 0.0015), Vector2(0.126, 0.0015)]), null, 32), Vector3(side, 0, 0), TRIM, Vector3(0, 0, 90))
+		art.add(Shapes.lathe(PackedVector2Array([Vector2(0.126, 0), Vector2(0.14, 0), Vector2(0.14, 0.0015), Vector2(0.126, 0.0015)]), null, 20), Vector3(side, 0, 0), TRIM, Vector3(0, 0, 90))
 		art.cylinder(0.036, 0.0015, Vector3(side, 0, 0), TRIM, Vector3(0, 0, 90), 20)
 		for i: int in 5:
 			var a := 72.0 * i

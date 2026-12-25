@@ -1,7 +1,6 @@
 extends Prop
 ## The colonel's lectern: his notes, a microphone that is on, and a lamp over the page.
 
-var _is_live := false
 var _lit := true
 var _light: Interactable
 var _bulb: MeshInstance3D
@@ -31,7 +30,7 @@ func _ready() -> void:
 	var paper := LabFilesKit.document("speech", Vector3(-0.05, 1.127, 0.0), self, PI)
 	paper.rotation = Vector3(deg_to_rad(-14.0), PI, 0)
 	paper.name = "Speech"
-	handle("Speak into it", Vector3(0.11, 0.12, 0.16), Vector3(0.145, 1.35, 0.07), _speak).name = "Microphone"
+	handle("Tap the microphone", Vector3(0.11, 0.12, 0.16), Vector3(0.145, 1.35, 0.07), _speak).name = "Microphone"
 	_light = handle("Turn off the lamp", Vector3(0.32, 0.07, 0.08), Vector3(0, 1.27, 0.2), func(_player: Player) -> void:
 		_lit = not _lit
 		sound("lab_files_lamp", Vector3(0, 1.2, 0.2), -10.0, 1.2)
@@ -55,15 +54,8 @@ func _show() -> void:
 
 
 func _speak(_player: Player) -> void:
-	_is_live = not _is_live
-	if _is_live:
-		sound("lab_files_mic", Vector3(0.1, 1.9, 1.0), -4.0)
-		Captions.say(self, "It is on. The empty chairs give you their attention.")
-		return
 	_says += 1
-	if _says % 3 == 0:
-		sound("lab_files_feedback", Vector3(0.1, 1.9, 1.0), -12.0)
-		Captions.say(self, "It objects.")
+	if _says % 4 == 0:
+		sound("lab_files_feedback", Vector3(0.1, 1.9, 1.0), -14.0)
 	else:
-		sound("lab_files_breath", Vector3(0.1, 1.9, 1.0), -2.0)
-		Captions.say(self, ["You breathe. The room breathes a little after.", "You say nothing. It carries beautifully."][_says % 2])
+		sound("lab_files_mic", Vector3(0.1, 1.9, 1.0), -4.0, randf_range(0.97, 1.03))

@@ -1,5 +1,5 @@
 extends Prop
-## The Annex's flag: plain sand, with a door and a light. Nobody has ever saluted it on purpose.
+## The Annex's flag: plain sand, with a pale stripe.
 
 var _cloth: Node3D
 
@@ -31,5 +31,4 @@ func _ready() -> void:
 		var tween := create_tween().set_trans(Tween.TRANS_SINE)
 		tween.tween_property(_cloth, "rotation:y", 0.5, 0.35)
 		tween.tween_property(_cloth, "rotation:y", -0.25, 0.5)
-		tween.tween_property(_cloth, "rotation:y", 0.0, 0.6)
-		Captions.say(self, "A door, and a light beside it. There is no country on it.")).name = "Cloth"
+		tween.tween_property(_cloth, "rotation:y", 0.0, 0.6)).name = "Cloth"

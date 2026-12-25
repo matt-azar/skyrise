@@ -1,5 +1,5 @@
 extends LabFilesInside
-## What the Article hummed in its first week, copied onto a music box by Dr. Halasz.
+## The tone that the Article made in its first week, set on a music box by Dr. Halasz.
 
 const SECONDS := 17.5
 
@@ -21,7 +21,7 @@ func fill() -> void:
 	art.box(Vector3(0.24, 0.006, 0.07), Vector3(0, 0.222, -0.01), "#a9adae r0.25 m0.9")
 	for i: int in 24:
 		art.box(Vector3(0.0065, 0.003, 0.05), Vector3(-0.115 + i * 0.01, 0.222, 0.018 - 0.0006 * i), "#c3c7c8 r0.2 m0.9")
-	art.text("COPIED BY EAR.  I.H.  AUG 1947", 0.014, Vector3(0, 0.13, 0.1512), "#d9b766 r0.4", "typed")
+	art.text("TONE OF JULY 24, 1947.  I.H.", 0.014, Vector3(0, 0.13, 0.1512), "#d9b766 r0.4", "typed")
 	crate.part(art.build(), Vector3.ZERO, self)
 	_barrel = crate.pivot(Vector3(0, 0.222, 0.062), self)
 	var drum := LabFilesArt.new()
@@ -36,7 +36,7 @@ func fill() -> void:
 	handle_art.cylinder(0.009, 0.03, Vector3(0.042, 0.05, 0), "#e4dfcd r0.4", Vector3(0, 0, 90), 12)
 	crate.part(handle_art.build(), Vector3.ZERO, _crank)
 	_song = crate.loop("lab_files_hum_tune", Vector3(0, 0.25, 0.05), -4.0, 14.0, self)
-	use("Wind it", Vector3(0.46, 0.24, 0.3), Vector3(0.01, 0.17, 0.03), func(_player: Player) -> void:
+	use("Wind the music box", Vector3(0.46, 0.24, 0.3), Vector3(0.01, 0.17, 0.03), func(_player: Player) -> void:
 		if _left > 0.0:
 			_left = 0.0
 			_song.stop()
@@ -62,5 +62,3 @@ func _process(delta: float) -> void:
 	_left -= delta
 	_barrel.rotation.x += delta * 0.7 * clampf(_left / 4.0, 0.3, 1.0)
 	_crank.rotation.x -= delta * 1.2
-	if _left <= 0.0:
-		tell("It stops. It sounded like a question.")

@@ -7,100 +7,68 @@
   {
    "id": "title",
    "line": "lab_files/film_welcome",
-   "before": 2.2,
-   "after": 0.8
+   "before": 3.4,
+   "after": 1.2
   },
   {
-   "id": "walter",
-   "line": "lab_files/film_walter",
-   "before": 0.7,
-   "after": 0.7
+   "id": "arrive",
+   "line": "lab_files/film_arrive",
+   "before": 0.6,
+   "after": 0.9
+  },
+  {
+   "id": "security",
+   "line": "lab_files/film_security",
+   "before": 0.6,
+   "after": 0.9
+  },
+  {
+   "id": "tray",
+   "line": "lab_files/film_tray",
+   "before": 0.6,
+   "after": 0.9
   },
   {
    "id": "article",
    "line": "lab_files/film_article",
-   "before": 0.8,
-   "after": 0.8
-  },
-  {
-   "id": "polish",
-   "line": "lab_files/film_polish",
-   "before": 0.5,
-   "after": 0.8
+   "before": 1.6,
+   "after": 1.2
   },
   {
    "id": "measure",
    "line": "lab_files/film_measure",
-   "before": 0.5,
-   "after": 0.7
-  },
-  {
-   "id": "porch",
-   "line": "lab_files/film_porch",
    "before": 0.6,
-   "after": 1.0
+   "after": 0.9
   },
   {
-   "id": "ready",
-   "line": "lab_files/film_ready",
-   "before": 0.5,
-   "after": 0.7
-  },
-  {
-   "id": "rules",
-   "line": "lab_files/film_rules",
-   "before": 0.5,
-   "after": 0.8
-  },
-  {
-   "id": "home",
-   "line": "lab_files/film_home",
+   "id": "record",
+   "line": "lab_files/film_record",
    "before": 0.6,
-   "after": 1.4
+   "after": 0.9
   },
   {
-   "id": "card",
-   "seconds": 3.4
-  },
-  {
-   "id": "hello",
-   "line": "lab_files/film_hello",
-   "before": 0.9,
-   "after": 1.2
-  },
-  {
-   "id": "elevator",
-   "line": "lab_files/film_elevator",
+   "id": "close",
+   "line": "lab_files/film_close",
    "before": 0.6,
-   "after": 1.2
+   "after": 0.9
   },
   {
-   "id": "room",
-   "line": "lab_files/film_room",
-   "before": 0.9,
-   "after": 1.8
-  },
-  {
-   "id": "nobody",
-   "line": "lab_files/film_nobody",
-   "before": 1.2,
-   "after": 1.6
-  },
-  {
-   "id": "time",
-   "line": "lab_files/film_time",
+   "id": "lights",
+   "line": "lab_files/film_lights",
    "before": 0.8,
    "after": 1.6
   },
   {
-   "id": "last",
-   "line": "lab_files/film_last",
-   "before": 1.0,
-   "after": 2.6
+   "id": "empty_desk",
+   "seconds": 5.0
   },
   {
-   "id": "end",
-   "seconds": 4.0
+   "id": "empty_hangar",
+   "seconds": 6.0
+  },
+  {
+   "id": "empty_room",
+   "seconds": 7.0
   }
  ]
 }
