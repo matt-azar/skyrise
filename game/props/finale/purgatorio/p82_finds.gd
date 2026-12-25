@@ -3,6 +3,7 @@ extends Prop
 ## Things to come upon: a bell in the smoke that pushes it back while it sounds, a brazier with the last
 ## of the smoke, a bench at the edge, and a lark's nest. The lark goes up when the player comes near.
 
+const LAND := "res://art/models/finale_rock/%s.glb" ## Cut by tools/finale/p82_carved.py.
 const SMOKE := preload("res://game/props/finale/purgatorio/p82_thread.gdshader")
 const BELL := Vector3(3.75, 0, 8.4)
 const BRAZIER := Vector3(-8.3, 0, -25.4)
@@ -79,19 +80,17 @@ func _block(size: Vector3, at: Vector3, turn := 0.0) -> void:
 	add_child(solid)
 
 
-func _cut(size: Vector3) -> Mesh:
-	return Blocks.rounded_mesh(size, minf(size.x, minf(size.y, size.z)) * 0.12, "#ffffff")
+func _carved(id: String, parent: Node3D) -> MeshInstance3D:
+	var land := (load(LAND % id) as PackedScene).instantiate()
+	var mesh := (land.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).mesh
+	land.free()
+	return _shaped(mesh, Vector3.ZERO, P82People.marble(), parent)
 
 
 func _add_bell() -> void:
-	var marble := P82People.marble()
+	_carved("p82_bell", self).position = BELL
 	for side: float in [-1.0, 1.0]:
-		_shaped(_cut(Vector3(0.30, 0.22, 0.42)), BELL + Vector3(0, 0.11, side * 0.62), marble)
-		_shaped(_cut(Vector3(0.20, 2.1, 0.22)), BELL + Vector3(0, 1.2, side * 0.62), marble)
-		_shaped(_cut(Vector3(0.29, 0.14, 0.32)), BELL + Vector3(0, 2.30, side * 0.62), marble)
 		_block(Vector3(0.3, 2.4, 0.4), BELL + Vector3(0, 1.2, side * 0.62))
-	_shaped(_cut(Vector3(0.30, 0.22, 1.86)), BELL + Vector3(0, 2.47, 0), marble)
-	_shaped(_cut(Vector3(0.24, 0.13, 1.4)), BELL + Vector3(0, 2.64, 0), marble)
 	_bell = pivot(BELL + Vector3(0, 2.36, 0))
 	var bronze := FinaleFigures.stone(Color("#7c5a2c"), 0.36, 0.7, 0.05)
 	bronze.set_shader_parameter(&"shine", 0.35)
@@ -187,15 +186,11 @@ func _burn(slowly := false) -> void:
 
 
 func _add_bench() -> void:
-	var marble := P82People.marble()
-	marble.set_shader_parameter(&"color", Color("#8d8274"))
 	var turn := deg_to_rad(38.0)
 	var held := pivot(BENCH)
 	held.rotation.y = PI + turn
-	_shaped(_cut(Vector3(1.7, 0.12, 0.52)), Vector3(0, 0.42, 0), marble, held)
+	_carved("p82_bench", held)
 	for side: float in [-1.0, 1.0]:
-		_shaped(_cut(Vector3(0.16, 0.36, 0.44)), Vector3(side * 0.62, 0.18, 0), marble, held)
-		_shaped(_cut(Vector3(0.24, 0.07, 0.50)), Vector3(side * 0.62, 0.035, 0), marble, held)
 		var seat := Seat.new()
 		seat.size = Vector3(0.8, 0.9, 0.6)
 		seat.position = Vector3(side * 0.42, 0.49, 0)

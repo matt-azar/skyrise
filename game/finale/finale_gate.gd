@@ -18,6 +18,7 @@ extends Prop
 
 const MODEL := "res://art/models/finale_rock/%s.glb"
 const DARK := preload("res://game/finale/gate_dark.gdshader")
+const STAIR := preload("res://game/finale/gate_stair.gdshader") ## In Purgatorio: a stair in warm light.
 const WIDE := 1.4
 const TALL := 2.4
 const DEEP := 1.4
@@ -92,7 +93,9 @@ func _build() -> void:
 	quad.size = Vector2(WIDE + 0.1, TALL)
 	var dark := part(quad, Vector3(0, TALL / 2.0, -DEEP + 0.03))
 	var smoke := ShaderMaterial.new()
-	smoke.shader = DARK
+	smoke.shader = STAIR if kind == "purgatorio" else DARK
+	if kind == "purgatorio":
+		smoke.set_shader_parameter(&"up", 1.0 if is_way_on() else -1.0)
 	dark.material_override = smoke
 	if not is_way_on():
 		return
@@ -125,6 +128,6 @@ func _open(slowly: bool) -> void:
 	_solid.disabled = true
 	if slowly:
 		sound("finale_slab", Vector3(0, 0.4, 0), -5.0)
-		create_tween().tween_property(_slab, "position:y", -TALL - 0.02, SINKING).set_trans(Tween.TRANS_QUAD)
+		create_tween().tween_property(_slab, "position:y", -TALL - 0.3, SINKING).set_trans(Tween.TRANS_QUAD)
 	else:
-		_slab.position.y = -TALL - 0.02
+		_slab.position.y = -TALL - 0.3
