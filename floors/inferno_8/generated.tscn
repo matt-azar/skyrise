@@ -1,195 +1,131 @@
 [gd_scene format=3]
-; built from 0b720a5ec44b1985af64eb96dc702dbe as 537284e93fbfa013a4138df818b23a90
+; built from b556c418bfeb9dcf2efc1fcc86e90b0a as 0a67a44542925010ba3ccbc8e1a548f6
 
-[ext_resource type="PackedScene" path="res://game/props/generated/finale_gate.tscn" id="ext_1"]
-[ext_resource type="PackedScene" path="res://game/props/generated/finale_stand_in.tscn" id="ext_2"]
-
-[sub_resource type="StandardMaterial3D" id="paint_1fcee91832"]
-resource_name = "#3c3a39 r0.95"
-albedo_color = Color(0.23529412, 0.22745098, 0.22352941, 1)
-roughness = 0.95
-
-[sub_resource type="BoxMesh" id="box_1"]
-lightmap_size_hint = Vector2i(604, 370)
-material = SubResource("paint_1fcee91832")
-add_uv2 = true
-size = Vector3(36, 0.19999999, 24)
-
-[sub_resource type="BoxShape3D" id="box_5"]
-size = Vector3(36, 0.19999999, 24)
-
-[sub_resource type="StandardMaterial3D" id="paint_2b9ad74f7a"]
-resource_name = "#1c1b1b r1.0"
-albedo_color = Color(0.10980392, 0.105882354, 0.105882354, 1)
-
-[sub_resource type="BoxMesh" id="box_2"]
-lightmap_size_hint = Vector2i(604, 370)
-material = SubResource("paint_2b9ad74f7a")
-add_uv2 = true
-size = Vector3(36, 0.19999999, 24)
-
-[sub_resource type="StandardMaterial3D" id="paint_3ff14abe7a"]
-resource_name = "#4a4745 r0.95"
-albedo_color = Color(0.2901961, 0.2784314, 0.27058825, 1)
-roughness = 0.95
-
-[sub_resource type="BoxMesh" id="box_3"]
-lightmap_size_hint = Vector2i(367, 507)
-material = SubResource("paint_3ff14abe7a")
-add_uv2 = true
-size = Vector3(36.196, 7, 0.19999999)
-
-[sub_resource type="BoxShape3D" id="box_6"]
-size = Vector3(36.196, 7, 0.19999999)
-
-[sub_resource type="BoxMesh" id="box_4"]
-lightmap_size_hint = Vector2i(247, 387)
-material = SubResource("paint_3ff14abe7a")
-add_uv2 = true
-size = Vector3(24.196, 7, 0.19999999)
-
-[sub_resource type="BoxShape3D" id="box_7"]
-size = Vector3(24.196, 7, 0.19999999)
+[ext_resource type="PackedScene" path="res://game/props/generated/b17_cloak.tscn" id="ext_1"]
+[ext_resource type="PackedScene" path="res://game/props/generated/b17_find.tscn" id="ext_2"]
+[ext_resource type="PackedScene" path="res://game/props/generated/b17_lantern.tscn" id="ext_3"]
+[ext_resource type="PackedScene" path="res://game/props/generated/b17_monks.tscn" id="ext_4"]
+[ext_resource type="PackedScene" path="res://game/props/generated/b17_pit.tscn" id="ext_5"]
+[ext_resource type="PackedScene" path="res://game/props/generated/b17_ulysses.tscn" id="ext_6"]
+[ext_resource type="PackedScene" path="res://game/props/generated/finale_canto.tscn" id="ext_7"]
+[ext_resource type="PackedScene" path="res://game/props/generated/finale_gate.tscn" id="ext_8"]
+[ext_resource type="PackedScene" path="res://game/props/generated/finale_ground.tscn" id="ext_9"]
 
 [node name="Inferno8" type="Node3D" unique_id=1016289693]
 
 [node name="Rooms" type="Node3D" parent="." unique_id=1281596338]
 
-[node name="Hall" type="StaticBody3D" parent="Rooms" unique_id=1238986053]
-
-[node name="Floor" type="MeshInstance3D" parent="Rooms/Hall" unique_id=1186715062]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
-mesh = SubResource("box_1")
-
-[node name="FloorShape" type="CollisionShape3D" parent="Rooms/Hall" unique_id=1024228391]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
-shape = SubResource("box_5")
-
-[node name="Ceiling" type="MeshInstance3D" parent="Rooms/Hall" unique_id=1834416303]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.1, 0)
-mesh = SubResource("box_2")
-
-[node name="CeilingShape" type="CollisionShape3D" parent="Rooms/Hall" unique_id=1354851008]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.1, 0)
-shape = SubResource("box_5")
-
 [node name="Walls" type="Node3D" parent="." unique_id=1287019525]
-
-[node name="North" type="StaticBody3D" parent="Walls" unique_id=503309250]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -12)
-
-[node name="Part1" type="MeshInstance3D" parent="Walls/North" unique_id=239169529]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 3.5, 0)
-mesh = SubResource("box_3")
-
-[node name="Part1Shape" type="CollisionShape3D" parent="Walls/North" unique_id=1449916490]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 3.5, 0)
-shape = SubResource("box_6")
-
-[node name="South" type="StaticBody3D" parent="Walls" unique_id=509242122]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 12)
-
-[node name="Part1" type="MeshInstance3D" parent="Walls/South" unique_id=109464897]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 3.5, 0)
-mesh = SubResource("box_3")
-
-[node name="Part1Shape" type="CollisionShape3D" parent="Walls/South" unique_id=1161192082]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 3.5, 0)
-shape = SubResource("box_6")
-
-[node name="West" type="StaticBody3D" parent="Walls" unique_id=1837671706]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -18, 0, -12)
-
-[node name="Part1" type="MeshInstance3D" parent="Walls/West" unique_id=26989393]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3.5, 0)
-mesh = SubResource("box_4")
-
-[node name="Part1Shape" type="CollisionShape3D" parent="Walls/West" unique_id=771895970]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3.5, 0)
-shape = SubResource("box_7")
-
-[node name="East" type="StaticBody3D" parent="Walls" unique_id=1837020484]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18, 0, -12)
-
-[node name="Part1" type="MeshInstance3D" parent="Walls/East" unique_id=1726733051]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3.5, 0)
-mesh = SubResource("box_4")
-
-[node name="Part1Shape" type="CollisionShape3D" parent="Walls/East" unique_id=1174115468]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3.5, 0)
-shape = SubResource("box_7")
 
 [node name="Props" type="Node3D" parent="." unique_id=1279332406]
 
-[node name="Act" parent="Props" unique_id=2085531328 instance=ExtResource("ext_2")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 7)
+[node name="Ground" parent="Props" unique_id=812571767 instance=ExtResource("ext_9")]
 
-[node name="Back" parent="Props" unique_id=103090393 instance=ExtResource("ext_1")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -16.4, 0, 0)
+[node name="Pit" parent="Props" unique_id=2085547861 instance=ExtResource("ext_5")]
+
+[node name="Monks" parent="Props" unique_id=1268059664 instance=ExtResource("ext_4")]
+
+[node name="Back" parent="Props" unique_id=103090393 instance=ExtResource("ext_8")]
+transform = Transform3D(-0.93358046, 0, 0.35836792, 0, 1, 0, -0.35836792, 0, -0.93358046, -36.4102, 14, 94.8518)
 leads_to = -16
+stone = "#5f636b"
 
-[node name="On" parent="Props" unique_id=583800485 instance=ExtResource("ext_1")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 16.4, 0, 0)
+[node name="On" parent="Props" unique_id=583800485 instance=ExtResource("ext_8")]
+transform = Transform3D(0.30901697, 0, 0.95105654, 0, 1, 0, -0.95105654, 0, 0.30901697, 7.8938, -23.2, 2.5648)
 leads_to = -18
+stone = "#666a72"
+guards = false
+
+[node name="Act" parent="Props" unique_id=2085531328 instance=ExtResource("ext_1")]
+
+[node name="Canto18" parent="Props" unique_id=1655119526 instance=ExtResource("ext_7")]
+transform = Transform3D(0.9851093, 0, -0.171929, 0, 1, 0, 0.171929, 0, 0.9851093, 3.6057, 0, 98.3339)
+canto = 18
+stone = "#70757d"
+
+[node name="Canto19" parent="Props" unique_id=1655119527 instance=ExtResource("ext_7")]
+transform = Transform3D(0.9799247, 0, -0.19936804, 0, 1, 0, 0.19936804, 0, 0.9799247, 3.2671, -4.8, 74.8287)
+canto = 19
+stone = "#70757d"
+
+[node name="Canto20" parent="Props" unique_id=1655119551 instance=ExtResource("ext_7")]
+transform = Transform3D(0.98162717, 0, 0.190809, 0, 1, 0, -0.190809, 0, 0.98162717, -3.3076, -7.8, 63.1134)
+canto = 20
+stone = "#70757d"
+
+[node name="Canto21" parent="Props" unique_id=1655119552 instance=ExtResource("ext_7")]
+transform = Transform3D(0.9826128, 0, -0.18566662, 0, 1, 0, 0.18566662, 0, 0.9826128, 3.0451, -10.8, 52.8123)
+canto = 21
+stone = "#70757d"
+
+[node name="Canto22" parent="Props" unique_id=1655119553 instance=ExtResource("ext_7")]
+transform = Transform3D(0.9854079, 0, 0.1702095, 0, 1, 0, -0.1702095, 0, 0.9854079, -2.8123, -13.6, 38.2969)
+canto = 22
+stone = "#70757d"
+
+[node name="Canto23" parent="Props" unique_id=1655119554 instance=ExtResource("ext_7")]
+transform = Transform3D(0.97437006, 0, -0.22495103, 0, 1, 0, 0.22495103, 0, 0.97437006, 16.1621, -18.5, 31.7198)
+canto = 23
+stone = "#70757d"
+
+[node name="Canto24" parent="Props" unique_id=1655119555 instance=ExtResource("ext_7")]
+transform = Transform3D(0.95105654, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.95105654, 30.0209, -18.5, 18.7591)
+canto = 24
+stone = "#70757d"
+
+[node name="Canto25" parent="Props" unique_id=1655119556 instance=ExtResource("ext_7")]
+transform = Transform3D(0.3173047, 0, 0.94832367, 0, 1, 0, -0.94832367, 0, 0.3173047, 19.8617, -20.6, 3.6812)
+canto = 25
+stone = "#70757d"
+key_b = 0.3
+
+[node name="Canto26" parent="Props" unique_id=1655119557 instance=ExtResource("ext_7")]
+transform = Transform3D(0.30070582, 0, 0.95371693, 0, 1, 0, -0.95371693, 0, 0.30070582, 18.2322, -20.6, 8.6963)
+canto = 26
+stone = "#70757d"
+key_b = 0.3
+
+[node name="Canto27" parent="Props" unique_id=1655119558 instance=ExtResource("ext_7")]
+transform = Transform3D(0.5591929, 0, 0.82903755, 0, 1, 0, -0.82903755, 0, 0.5591929, 9.1194, -23.2, 6.1511)
+canto = 27
+stone = "#70757d"
+key_b = 0.2
+
+[node name="Canto28" parent="Props" unique_id=1655119559 instance=ExtResource("ext_7")]
+transform = Transform3D(0.034899496, 0, 0.99939084, 0, 1, 0, -0.99939084, 0, 0.034899496, 10.9933, -23.2, 0.3839)
+canto = 28
+stone = "#70757d"
+key_b = 0.2
+
+[node name="Canto29" parent="Props" unique_id=1655119560 instance=ExtResource("ext_7")]
+transform = Transform3D(0.79863554, 0, 0.601815, 0, 1, 0, -0.601815, 0, 0.79863554, 6.62, -23.2, 8.785)
+canto = 29
+stone = "#70757d"
+key_b = 0.2
+
+[node name="Canto30" parent="Props" unique_id=1655119584 instance=ExtResource("ext_7")]
+transform = Transform3D(-0.3746066, 0, 0.92718387, 0, 1, 0, -0.92718387, 0, -0.3746066, 10.199, -23.2, -4.1207)
+canto = 30
+stone = "#70757d"
+key_b = 0.0
+
+[node name="Horn" parent="Props" unique_id=103321759 instance=ExtResource("ext_2")]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -2.8052, -10.78, 53.5265)
+
+[node name="LooseStone" parent="Props" unique_id=1405140371 instance=ExtResource("ext_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.08, -10.6, 47.6)
+what = "stone"
+
+[node name="Flake" parent="Props" unique_id=1259636235 instance=ExtResource("ext_2")]
+transform = Transform3D(-0.8338858, 0, -0.5519371, 0, 1, 0, 0.5519371, 0, -0.8338858, 18.7659, -17.1, 28.3521)
+what = "flake"
+
+[node name="Ulysses" parent="Props" unique_id=1722727488 instance=ExtResource("ext_6")]
+transform = Transform3D(0.45399052, 0, 0.8910065, 0, 1, 0, -0.8910065, 0, 0.45399052, 14.7907, -28, 7.5362)
+
+[node name="Bertran" parent="Props" unique_id=524941718 instance=ExtResource("ext_3")]
+transform = Transform3D(-0.12186929, 0, 0.99254614, 0, 1, 0, -0.99254614, 0, -0.12186929, 11.5135, -23.2, -1.4137)
 
 [node name="Lights" type="Node3D" parent="." unique_id=1248269165]
 
-[node name="Light0" type="OmniLight3D" parent="Lights" unique_id=577811719]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 6.6, -6)
-light_color = Color(1, 0.6039216, 0.36078432, 1)
-light_energy = 5.72
-light_size = 0.3
-light_specular = 0.0
-light_bake_mode = 1
-omni_range = 14.0
-omni_attenuation = 0.8
-
-[node name="Light1" type="OmniLight3D" parent="Lights" unique_id=577811720]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 6.6, -6)
-light_color = Color(1, 0.6039216, 0.36078432, 1)
-light_energy = 5.72
-light_size = 0.3
-light_specular = 0.0
-light_bake_mode = 1
-omni_range = 14.0
-omni_attenuation = 0.8
-
-[node name="Light2" type="OmniLight3D" parent="Lights" unique_id=577811721]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 6.6, 7)
-light_color = Color(1, 0.6039216, 0.36078432, 1)
-light_energy = 5.72
-light_size = 0.3
-light_specular = 0.0
-light_bake_mode = 1
-omni_range = 14.0
-omni_attenuation = 0.8
-
-[node name="Light3" type="OmniLight3D" parent="Lights" unique_id=577811722]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 6.6, 7)
-light_color = Color(1, 0.6039216, 0.36078432, 1)
-light_energy = 5.72
-light_size = 0.3
-light_specular = 0.0
-light_bake_mode = 1
-omni_range = 14.0
-omni_attenuation = 0.8
-
-[node name="Light4" type="OmniLight3D" parent="Lights" unique_id=577811723]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.6, 8)
-light_color = Color(1, 0.6039216, 0.36078432, 1)
-light_energy = 5.72
-light_size = 0.3
-light_specular = 0.0
-light_bake_mode = 1
-omni_range = 14.0
-omni_attenuation = 0.8
-
 [node name="Reflections" type="Node3D" parent="." unique_id=1611438272]
-
-[node name="Hall" type="ReflectionProbe" parent="Reflections" unique_id=1009729875]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
-blend_distance = 0.2
-max_distance = 60.0
-size = Vector3(36.3, 7.3, 24.3)
-box_projection = true
-ambient_mode = 0

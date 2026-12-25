@@ -5940,3 +5940,17 @@ art/sounds/loop_b16_fire.ogg,Made by tools/audio/finale_b16.py,Made for Skyrise,
 art/sounds/loop_b16_flight.ogg,Made by tools/audio/finale_b16.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_b16_river.ogg,Made by tools/audio/finale_b16.py,Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/b16*.glb,"The land, trees, harpies, centaurs, Minotaur and Geryon of B16, carved by tools/finale/land/b16.py and b16_beasts.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b17_fire.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b17_monks.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b17_pit.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b17_pitch.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/b17_*.glb,"The land of B17 and the things in it, made by tools/finale/land/b17.py and tools/finale/b17_things.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b17_cloak_on.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_crash.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_creak_a.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_creak_b.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_flame_speaks.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_horn.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_leaf.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_plunge.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_scrape.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
