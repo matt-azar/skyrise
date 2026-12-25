@@ -106,7 +106,15 @@ class Flesh(Clay):
                 went[go] += np.clip(d, 1.2 * c, 14 * c)
             color[:, 1 + i] = seen * seen * (3 - 2 * seen)
         color[:, 3] = np.clip(hair(v), 0, 1) if hair is not None else 0
-        parts = [("part", v, n, color, f)]
+        # Teeth, wet flesh, ice and eyes are drawn as something else than skin.
+        inner = v[f].mean(1) - n[f].mean(1) * c * 0.6
+        kind = self.kind[tuple(np.clip(np.round((inner - self.low) / c).astype(int), 0, self.count - 1).T)] if hair is not None else np.zeros(len(f), int)
+        parts = []
+        for number, what in enumerate(("part", "bone", "flesh", "ice", "eye")):
+            mine = f[kind == number]
+            if len(mine):
+                used, back = np.unique(mine, return_inverse=True)
+                parts.append((what, v[used], n[used], color[used], back.reshape(-1, 3)))
         if not shell: # What the player walks against.
             sv, sf = fast_simplification.simplify(v, f, target_reduction=1 - 5000 / len(f), agg=6)
             sf = sf[sv[sf][:, :, 1].min(1) < 7]

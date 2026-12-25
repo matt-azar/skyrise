@@ -379,23 +379,77 @@ def read(name):
     return np.asarray(mesh.vertices, float).copy(), np.asarray(mesh.faces), tone
 
 
+def drape(v, f, tone, hem, wide, sag, folds, seed, highest=9.0, spill=0.0, faces=6000):
+    """Lays a sheet over somebody on their back, whose head is toward -Z and who lies on y = 0, from `hem` down to past the feet.
+    `sag` is how soon it falls between the high places. Gives everything that is still seen, as one mesh."""
+    import fast_simplification
+    from scipy.ndimage import gaussian_filter, map_coordinates
+    from figures import shade
+    cell = 0.0125
+    end = v[:, 2].max() + 0.13
+    x, z = np.arange(-wide - spill, wide + spill + cell, cell), np.arange(hem, end, cell)
+    points = np.concatenate([v[f].mean(1), v])
+    i, j = np.round((points[:, 0] - x[0]) / cell).astype(int), np.round((points[:, 2] - z[0]) / cell).astype(int)
+    ok = (i >= 0) & (i < len(x)) & (j >= 0) & (j < len(z))
+    under = np.zeros((len(x), len(z)))
+    np.maximum.at(under, (i[ok], j[ok]), np.minimum(points[ok, 1], highest))
+    from scipy.ndimage import grey_closing
+    under = grey_closing(under, 5)
+    h = under + 0.0
+    for _ in range(1500): # As a cloth that is pulled tight, and is held up by what lies under it.
+        q = np.pad(h, 1, mode="edge")
+        h = np.maximum(under + 0.010, (q[2:, 1:-1] + q[:-2, 1:-1] + q[1:-1, 2:] + q[1:-1, :-2]) / 4 - sag * cell ** 2)
+        h = np.maximum(h, 0.004)
+        h[:, -2:] = 0.004 # Tucked in at the feet.
+    h = gaussian_filter(h, 1.0)
+    gx, gz = np.meshgrid(x, z, indexing="ij")
+    free = np.clip((h - under) / 0.05, 0.28, 1) * np.clip(h / 0.05, 0.35, 1)
+    flat = np.column_stack([gx.ravel() * 1.0, 0 * gx.ravel(), gz.ravel() * 0.22])
+    turn = noise(flat, 0.30, seed, 2).reshape(gx.shape) * 5
+    ridge = lambda a: (1 - np.abs(np.sin(a))) ** 1.6
+    long_ = ridge(gx * folds + turn) * 0.7 + ridge(gx * folds * 1.9 + turn * 1.7 + 1) * 0.4
+    across = ridge(gz * 13 + 9 * np.abs(gx) + turn * 1.4) * np.clip(1 - np.abs(gx) / wide, 0, 1)
+    h = h + (0.040 * long_ + 0.011 * across) * free
+    h += 0.016 * np.exp(-((gz - hem - 0.012) / 0.018) ** 2) # The hem is turned back.
+    if not spill: # A robe ends below the top of the slab, so that it has an even edge.
+        h -= 0.04 * (1 - smooth(h, 0.005, 0.06))
+    px, py = gx.copy(), h
+    over = np.maximum(np.abs(gx) - wide, 0)
+    if spill:
+        px = np.sign(gx) * np.minimum(np.abs(gx), wide + (0.012 + 0.03 * long_) * np.clip(over * 12, 0, 1))
+        py = np.where(over > 0, h * np.clip(1 - over * 18, 0, 1) - over * (0.8 + 0.10 * np.sin(gz * 9 + seed) + 0.5 * noise(flat, 0.5, seed + 3, 2).reshape(gx.shape)), h)
+    ids = np.arange(gx.size).reshape(gx.shape)
+    quads = np.stack([ids[:-1, :-1], ids[:-1, 1:], ids[1:, 1:], ids[1:, :-1]], -1).reshape(-1, 4)
+    cv, cf = np.column_stack([px.ravel(), py.ravel(), gz.ravel()]), np.concatenate([quads[:, [0, 1, 2]], quads[:, [0, 2, 3]]])
+    if not spill:
+        cf = cf[(cv[cf][:, :, 1] > -0.02).any(1)]
+    cv, cf = fast_simplification.simplify(cv.astype(np.float32), cf.astype(np.int32), target_reduction=max(0, 1 - faces / len(cf)), agg=4)
+    cloth = trimesh.Trimesh(cv, cf, process=False)
+    cloth = trimesh.util.concatenate([one for one in cloth.split(only_watertight=False) if len(one.faces) > 60])
+    body = trimesh.Trimesh(v, f, process=False)
+    cover = map_coordinates(h, [(v[:, 0] - x[0]) / cell, (v[:, 2] - z[0]) / cell], order=1, mode="constant", cval=-9)
+    body.update_faces(~(v[:, 1] < cover + 0.004)[f].all(1))
+    shown = np.unique(body.faces)
+    body = trimesh.Trimesh(v[shown], np.searchsorted(shown, body.faces), process=False)
+    whole = trimesh.util.concatenate([body, cloth])
+    gray = np.asarray(shade(whole, [whole], np.arange(len(whole.vertices)) >= len(shown)))[:, 0]
+    gray[:len(shown)] = np.minimum(gray[:len(shown)], tone[shown] * 1.1)
+    return np.asarray(whole.vertices), np.asarray(whole.faces), gray
+
+
 def lying():
-    """The one on a lid, laid on its slab, and the sleepers, whose sheet falls over the edge of a shelf."""
+    """The one on a lid, in a long robe on the slab, and the sleepers, whose sheet falls over the edge of a shelf."""
     v, f, tone = read("b15_effigy")
-    v = v[:, [0, 1, 2]] * [-1, 1, -1] # Head to the south, as in the tomb.
-    v[:, 1] += 0.12 - np.percentile(v[:, 1], 2)
+    v[:, 1] -= np.percentile(v[:, 1], 2)
+    v, f, tone = drape(v, f, tone, v[:, 2].min() + 0.30, 0.40, 3.2, 20, 3, highest=0.25, faces=7000)
+    v = v * [-1, 1, -1] # Head to the south, as in the tomb.
+    v[:, 1] += 0.12
     v[:, 2] *= 1.12
     keep("effigy", v, f, tone, 0.0)
     v, f, tone = read("b15_asleep")
-    v[:, 1] -= 0.88
-    over = np.maximum(np.abs(v[:, 0]) - 0.40, 0)
-    v[:, 0] = np.sign(v[:, 0]) * np.minimum(np.abs(v[:, 0]), 0.40 + 0.02 * np.sin(v[:, 2] * 23) * (over > 0) + 0.05 * np.clip(over, 0, 0.2) * np.sin(v[:, 2] * 31 + 1))
-    v[:, 1] -= over
-    past = np.maximum(np.abs(v[:, 2]) - 0.90, 0)
-    v[:, 2] = np.sign(v[:, 2]) * np.minimum(np.abs(v[:, 2]), 0.90 + 0.04 * np.clip(past * 8, 0, 1))
-    v[:, 1] = np.where(v[:, 1] > 0, np.maximum(v[:, 1] - past * 2.0, 0.0), v[:, 1])
-    corner = v[f]
-    f = f[(np.abs(corner[:, :, 2]) < 0.99).all(1) & (corner[:, :, 1] > -0.17 - 0.03 * np.sin(corner[:, :, 2] * 9)).all(1)]
+    v[:, 1] -= np.percentile(v[:, 1], 1)
+    v[:, 2] -= (v[:, 2].min() + v[:, 2].max()) / 2 + 0.03
+    v, f, tone = drape(v, f, tone, v[:, 2].min() + 0.36, 0.40, 1.3, 15, 5, spill=0.20, faces=7000)
     keep("asleep", v[:, [2, 1, 0]] * [1, 1, -1], f, tone, 0.0)
 
 
@@ -407,6 +461,14 @@ def keep(name, v, f, tone, heat):
 
 
 if __name__ == "__main__":
+    if "--lying" in sys.argv: # Only these two, to look at.
+        from figures import look
+        lying()
+        for name, v, n, color, f in PARTS:
+            turn = v @ np.array([[1, 0, 0], [0, 0.5, 0.866], [0, -0.866, 0.5]]) if name == "effigy" else v
+            print(name, len(f), v.min(0).round(2), v.max(0).round(2))
+            look("thing_" + name, trimesh.Trimesh(turn, f, process=False), color[:, 0])
+        sys.exit()
     FIGURES = sculpt()
     BUST = figure_relief("b10_homer" if (ROOT / "art/models/finale_figures/b10_homer.glb").exists() else "standing_robed", 0.44, lowest=1.18, deep=0.4)
     low, high = (-0.72, -0.36, -1.34), (0.72, 1.02, 1.34)

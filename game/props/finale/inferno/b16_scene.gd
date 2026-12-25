@@ -16,7 +16,7 @@ const CELL := 5.0 # As in b16_fire.gdshaderinc.
 ## Kinds: color, second color, roughness, bark, grain.
 const LOOKS := {
 	"tree": [Color("#4d443d"), Color("#4d443d"), 0.9, 1.0, 0.55], "harpy": [Color("#8a7566"), Color("#3d312a"), 0.85, 0.35, 0.35], "centaur": [Color("#6b5a4e"), Color("#2a211d"), 0.7, 0.0, 0.25],
-	"minotaur": [Color("#5d4c42"), Color("#32261f"), 0.75, 0.0, 0.3], "boil": [Color("#86695c"), Color.BLACK, 0.6, 0.0, 0.25], "guide": [Color("#544b45"), Color.BLACK, 0.8, 0.0, 0.2], "": [Color("#8f8074"), Color.BLACK, 0.75, 0.0, 0.25]}
+	"minotaur": [Color("#54382c"), Color("#32261f"), 0.75, 0.0, 0.3], "boil": [Color("#86695c"), Color.BLACK, 0.6, 0.0, 0.25], "guide": [Color("#544b45"), Color.BLACK, 0.8, 0.0, 0.2], "": [Color("#8f8074"), Color.BLACK, 0.75, 0.0, 0.25]}
 
 
 class Crowd:
@@ -50,7 +50,9 @@ func _ready() -> void:
 	_read_ground(data.ground)
 	var ground := FinaleGround.of(self)
 	for model: String in ["b16_deep", "b16_shelf"]:
-		ground.material_of(model).set_shader_parameter(&"beds", 1.0 if model == "b16_deep" else 0.6)
+		ground.material_of(model).set_shader_parameter(&"beds", 1.0 if model == "b16_deep" else 0.7)
+	for model: String in ["b16_west", "b16_east", "b16_far"]:
+		ground.material_of(model).set_shader_parameter(&"beds", 0.9)
 	for model: String in ["b16", "b16_west", "b16_east", "b16_far", "b16_deep", "b16_shelf"]:
 		fire(ground.material_of(model))
 	await FloorManager.breathe(self)
@@ -167,6 +169,8 @@ func _people(crowds: Dictionary) -> void:
 		elif family in ["boil", "lie", "sit", "run"]:
 			plain = FinaleFigures.mesh("b16_%s_far" % kind)
 		var paint := stone(family, beast and family != "tree")
+		if family in ["lie", "sit", "run", "wheel", "capaneus", "usurer", "brunetto"]:
+			paint.set_shader_parameter(&"burnt", 1.0)
 		if family == "harpy":
 			for row: Array in crowds[kind]:
 				_harpies.append(_alone(row, fine, paint))
@@ -250,9 +254,9 @@ func height_at(x: float, z: float) -> float:
 func _solid(family: String, row: Array, parent: Node3D = null) -> void:
 	if family == "boil" and absf(float(row[0])) > 14.0:
 		return
-	var size: Vector2 = {"tree": Vector2(0.36, 3.0), "centaur": Vector2(0.55, 2.2), "minotaur": Vector2(1.0, 1.4), "lie": Vector2(0.4, 0.5), "sit": Vector2(0.38, 0.9), "boil": Vector2(0.28, 1.8)}.get(family, Vector2(0.3, 1.6))
+	var size: Vector2 = {"tree": Vector2(0.36, 3.0), "centaur": Vector2(0.55, 2.2), "minotaur": Vector2(0.75, 2.4), "lie": Vector2(0.4, 0.5), "sit": Vector2(0.38, 0.9), "boil": Vector2(0.28, 1.8)}.get(family, Vector2(0.3, 1.6))
 	var turned := Basis(Vector3.UP, deg_to_rad(row[3]))
-	for along: float in ({"centaur": [-1.1, 0.1], "minotaur": [-1.9, -0.4]} as Dictionary).get(family, [0.0]):
+	for along: float in ({"centaur": [-1.1, 0.1]} as Dictionary).get(family, [0.0]):
 		var solid := CollisionShape3D.new()
 		var shape := CylinderShape3D.new()
 		shape.radius = size.x * float(row[4])
@@ -373,10 +377,37 @@ func _smoke() -> void:
 	ball.rings = 16
 	_vault.shader = load(FOLDER % "vault") as Shader
 	_show(ball, _vault, Vector3(0, 0, -60)).sorting_offset = -200.0
-	var disc := PlaneMesh.new()
-	disc.size = Vector2.ONE * 270.0
 	_rings.shader = load(FOLDER % "rings") as Shader
-	_show(disc, _rings, RINGS_AT)
+	_show(B16Plan.model("rings"), _rings, RINGS_AT)
+	# What parts one ring from the next: steam from the river, dust in the light over the sand, and what comes up out of the abyss.
+	for row: Array in [[Vector3(0, 1.6, 7.0), Vector2(116, 7.5), Color(0.60, 0.10, 0.035), 0.42, 0.42], [Vector3(0, 2.6, -9.5), Vector2(124, 11), Color(1.0, 0.50, 0.21), 0.42, 0.50], [Vector3(0, 9.0, -70), Vector2(136, 34), Color(1.0, 0.42, 0.13), 0.50, 0.40]]:
+		var sheet := QuadMesh.new()
+		sheet.size = row[1]
+		var dust := ShaderMaterial.new()
+		dust.shader = MIST
+		dust.set_shader_parameter(&"color", row[2])
+		dust.set_shader_parameter(&"bright", row[3])
+		dust.set_shader_parameter(&"thick", row[4])
+		dust.set_shader_parameter(&"seed", float(row[0].z))
+		_show(sheet, dust, row[0])
+	# The wall round the way down is lit along its face, so that its columns stand out.
+	for x: float in [-11.0, 11.0]:
+		var glow := OmniLight3D.new()
+		glow.position = Vector3(B16Plan.SHELF_X + x, B16Plan.SHELF + 2.2, B16Plan.GATE_Z - 6.5)
+		glow.light_color = Color("#ff6a2c")
+		glow.light_energy = 7.0
+		glow.omni_range = 22.0
+		glow.omni_attenuation = 0.8
+		glow.light_specular = 0.2
+		add_child(glow)
+	# So that he can be seen who sits by the way down.
+	var beside := OmniLight3D.new()
+	beside.position = Vector3(1.2, 19.6, 55.6)
+	beside.light_color = Color("#ff8a4a")
+	beside.light_energy = 2.6
+	beside.omni_range = 7.5
+	beside.light_specular = 0.3
+	add_child(beside)
 	# Over the far sand, and where the water comes down.
 	for row: Array in [[Vector3(-34, 1.5, -58), Vector2(60, 9), 0.4, 0.35], [Vector3(36, 1.5, -66), Vector2(60, 9), -0.4, 0.35], [Vector3(0, 0, -150), Vector2(110, 16), 0.0, 0.5], [Vector3(7, -96, -74), Vector2(26, 60), 0.0, 0.3]]:
 		var quad := QuadMesh.new()
