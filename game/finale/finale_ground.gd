@@ -133,7 +133,7 @@ func _add_land(entry: Dictionary) -> void:
 		material.set_shader_parameter(&"second_normal", load(TEXTURES % [String(entry.get("second", rock)), "normal"]))
 	for id: String in ["tint", "second_tint"]:
 		material.set_shader_parameter(id, Color(String(entry.get(id, "#ffffff"))))
-	for id: String in ["meters", "second_meters", "depth", "bright", "roughness", "second_roughness", "shine"]:
+	for id: String in ["meters", "second_meters", "depth", "second_depth", "bright", "roughness", "second_roughness", "shine"]:
 		if entry.has(id):
 			material.set_shader_parameter(id, entry[id])
 	_materials[String(entry.model)] = material
