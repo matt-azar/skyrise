@@ -1,14 +1,232 @@
 [
 	{
-		"name": "inferno_4_hall",
+		"name": "inferno_4_start",
 		"level": -13,
 		"finale": true,
 		"at": [
-			-14,
-			1.67,
-			9
+			0,
+			3.87,
+			29.6
 		],
-		"yaw": -45,
-		"pitch": -4
+		"yaw": 0,
+		"pitch": 15
+	},
+	{
+		"name": "inferno_4_stairs",
+		"level": -13,
+		"finale": true,
+		"at": [
+			0.6,
+			2.5,
+			25.2
+		],
+		"yaw": 0,
+		"pitch": 12
+	},
+	{
+		"name": "inferno_4_canto",
+		"level": -13,
+		"finale": true,
+		"at": [
+			0.6,
+			3.87,
+			28.6
+		],
+		"yaw": 95,
+		"pitch": -6
+	},
+	{
+		"name": "inferno_4_weight",
+		"level": -13,
+		"finale": true,
+		"at": [
+			1.848,
+			1.67,
+			21.119
+		],
+		"yaw": -80,
+		"pitch": 0
+	},
+	{
+		"name": "inferno_4_push",
+		"level": -13,
+		"finale": true,
+		"at": [
+			2.195,
+			1.67,
+			20.885
+		],
+		"yaw": -90,
+		"pitch": 2
+	},
+	{
+		"name": "inferno_4_east",
+		"level": -13,
+		"finale": true,
+		"at": [
+			18.533,
+			1.67,
+			10.7
+		],
+		"yaw": -30,
+		"pitch": 6
+	},
+	{
+		"name": "inferno_4_across",
+		"level": -13,
+		"finale": true,
+		"at": [
+			20.587,
+			1.67,
+			0.719
+		],
+		"yaw": 68,
+		"pitch": 8
+	},
+	{
+		"name": "inferno_4_people",
+		"level": -13,
+		"finale": true,
+		"at": [
+			16.529,
+			1.67,
+			15.413
+		],
+		"yaw": -70,
+		"pitch": -2
+	},
+	{
+		"name": "inferno_4_west",
+		"level": -13,
+		"finale": true,
+		"at": [
+			-21.272,
+			1.67,
+			3.751
+		],
+		"yaw": 20,
+		"pitch": 4
+	},
+	{
+		"name": "inferno_4_clerks",
+		"level": -13,
+		"finale": true,
+		"at": [
+			-11.846,
+			1.67,
+			19.715
+		],
+		"yaw": 95,
+		"pitch": 2
+	},
+	{
+		"name": "inferno_4_middle",
+		"level": -13,
+		"finale": true,
+		"at": [
+			3.5,
+			1.67,
+			9.5
+		],
+		"yaw": 25,
+		"pitch": 30
+	},
+	{
+		"name": "inferno_4_meet",
+		"level": -13,
+		"finale": true,
+		"at": [
+			7.182,
+			1.67,
+			-19.734
+		],
+		"yaw": 75,
+		"pitch": 0
+	},
+	{
+		"name": "inferno_4_back",
+		"level": -13,
+		"finale": true,
+		"at": [
+			1.5,
+			1.67,
+			-24.5
+		],
+		"yaw": 180,
+		"pitch": 14
+	},
+	{
+		"name": "inferno_4_done",
+		"level": -13,
+		"finale": true,
+		"at": [
+			4.2,
+			1.67,
+			-19.759
+		],
+		"yaw": 62,
+		"pitch": -8,
+		"done": true
+	},
+	{
+		"name": "inferno_4_up",
+		"level": -13,
+		"finale": true,
+		"at": [
+			2.0,
+			1.67,
+			12.5
+		],
+		"yaw": 10,
+		"pitch": 58
+	},
+	{
+		"name": "inferno_4_face",
+		"level": -13,
+		"finale": true,
+		"at": [
+			-11.424,
+			1.67,
+			20.192
+		],
+		"yaw": -62,
+		"pitch": 0
+	},
+	{
+		"name": "inferno_4_scale",
+		"level": -13,
+		"finale": true,
+		"at": [
+			0.2,
+			1.67,
+			8.6
+		],
+		"yaw": -20,
+		"pitch": 8
+	},
+	{
+		"name": "inferno_4_chest",
+		"level": -13,
+		"finale": true,
+		"at": [
+			-5.9,
+			1.67,
+			5.0
+		],
+		"yaw": 50,
+		"pitch": -18
+	},
+	{
+		"name": "inferno_4_down",
+		"level": -13,
+		"finale": true,
+		"at": [
+			0,
+			1.67,
+			-18.4
+		],
+		"yaw": 0,
+		"pitch": -16,
+		"done": true
 	}
 ]

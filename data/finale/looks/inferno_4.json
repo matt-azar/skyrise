@@ -1,0 +1,65 @@
+{
+	"models": [
+		{
+			"model": "b13",
+			"meters": 4,
+			"rock": "basement_rock",
+			"second": "finale_coins",
+			"shader": "res://game/props/finale/inferno/b13_rock.gdshader",
+			"tint": "#f0e2cc",
+			"second_tint": "#e6e2b8",
+			"second_meters": 0.8,
+			"depth": 0.75,
+			"bright": 2.6,
+			"shine": 0.07
+		},
+		{
+			"model": "b13_high",
+			"meters": 7,
+			"solid": true,
+			"rock": "basement_rock",
+			"second": "finale_coins",
+			"shader": "res://game/props/finale/inferno/b13_rock.gdshader",
+			"tint": "#f0e2cc",
+			"second_tint": "#e6e2b8",
+			"second_meters": 0.8,
+			"depth": 0.75,
+			"bright": 2.6,
+			"shine": 0.07
+		}
+	],
+	"above": [
+		"#4a4a4c",
+		0.55
+	],
+	"below": [
+		"#5a4622",
+		0.35
+	],
+	"air": "#0a0704",
+	"key_a": {
+		"at": [
+			0,
+			44,
+			-16
+		],
+		"reach": 78,
+		"color": "#ffe2b4",
+		"energy": 19
+	},
+	"key_b": {
+		"at": [
+			0,
+			-2.4,
+			-30.2
+		],
+		"reach": 34,
+		"color": "#ffb04a",
+		"energy": 0
+	},
+	"fog": {
+		"color": "#4a3718",
+		"density": 0.008,
+		"energy": 0.4
+	}
+}

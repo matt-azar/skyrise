@@ -11,7 +11,8 @@ Each file in tools/finale/figures/ holds a dictionary FIGURES, and each entry ma
     "body": {"sex", "old", "weight", "muscle", "height"},   see Body in body.py
     "pose": {...},                                          see body.py
     "cloth": {"kind": "cloak" | "shroud", "length": 1.3},   or left out
-    "hair": True,                                           close, combed back
+    "hair": True | "tonsure",                               close, combed back, or with a shaven crown
+    "add": [function(body) -> trimesh.Trimesh],             things worn or held, placed by body.at and body.turned
     "cut": {"above": 1.0},                                  a bust, or somebody sunk in ice
     "faces": 6000,
   }
@@ -185,8 +186,8 @@ def drape(cloth, body, skin):
     return mesh
 
 
-def comb(mesh, body, posed):
-    """Hair: MakeHuman's plain cap of it, with locks combed into it."""
+def comb(mesh, body, posed, tonsure=False):
+    """Hair: MakeHuman's plain cap of it, with locks combed into it. A tonsure leaves out the crown."""
     ids = triangles("helper-hair")
     rest = trimesh.Trimesh(body.rest, ids, process=False)
     rest.remove_unreferenced_vertices()
@@ -204,6 +205,10 @@ def comb(mesh, body, posed):
     depth = np.clip((up + 0.12) / 0.1, 0, 1)
     hair.vertices = hair.vertices - hair.vertex_normals * (0.002 + 0.03 * (1 - depth))[:, None] + hair.vertex_normals * (lock * 0.0045)[:, None]
     keep = (up[hair.faces] > -0.125).all(1)
+    if tonsure:
+        top = first[first[:, 1].argmax()]
+        bald = np.linalg.norm(first - top - [0, 0, -0.02], axis=1) < 0.088
+        keep &= ~bald[hair.faces].all(1)
     hair.update_faces(keep)
     hair.remove_unreferenced_vertices()
     return hair
@@ -236,7 +241,7 @@ def make(name, how):
             joint[1] -= low
     pieces = [skin]
     if how.get("hair"):
-        pieces.append(comb(skin, body, posed))
+        pieces.append(comb(skin, body, posed, how["hair"] == "tonsure"))
     if "cloth" in how:
         surface = Skin(trimesh.util.concatenate(pieces) if how.get("hair") else skin)
         drapes = how["cloth"] if isinstance(how["cloth"], list) else [how["cloth"]]
@@ -249,6 +254,7 @@ def make(name, how):
             hidden = far < 0.014
             m.update_faces(~hidden[m.faces].all(1))
             m.remove_unreferenced_vertices()
+    pieces += [thing(body) for thing in how.get("add", [])]
     light = [shade(m, pieces) for m in pieces]
     whole = trimesh.util.concatenate(pieces)
     gray = np.concatenate(light)
@@ -321,8 +327,8 @@ def look(name, mesh, tone, size=640):
 
 
 def _one(job):
-    name, how, wants_look = job
-    *said, mesh, tone = make(name, how)
+    name, wants_look = job
+    *said, mesh, tone = make(name, all_[name])
     if wants_look:
         look(name, mesh, tone)
     return said
@@ -332,5 +338,5 @@ if __name__ == "__main__":
     all_ = figures()
     names = [a for a in sys.argv[1:] if not a.startswith("--")] or list(all_)
     with Pool(min(3, len(names))) as pool:
-        for made in pool.imap_unordered(_one, [(name, all_[name], "--look" in sys.argv) for name in names]):
+        for made in pool.imap_unordered(_one, [(name, "--look" in sys.argv) for name in names]):
             print(*made, flush=True)
