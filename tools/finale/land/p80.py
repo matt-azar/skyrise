@@ -41,6 +41,19 @@ def near_path(x, z, path):
     return best, high
 
 
+def inside(x, z, corners):
+    """How far a place is from the edge of a flat shape: less than 0 inside it."""
+    corners = np.array(corners, float)
+    best, odd = np.full(len(x), 1e9), np.zeros(len(x), bool)
+    for (ax, az), (bx, bz) in zip(corners, np.roll(corners, -1, 0)):
+        dx, dz = bx - ax, bz - az
+        t = np.clip(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz), 0, 1)
+        best = np.minimum(best, np.hypot(x - ax - t * dx, z - az - t * dz))
+        if az != bz:
+            odd ^= ((az > z) != (bz > z)) & (x < ax + (z - az) / dz * dx)
+    return np.where(odd, -best, best)
+
+
 def stairs(y, rise=0.16):
     """Worn steps instead of a ramp: treads that slope a little, with short fronts."""
     n = np.floor(y / rise)
@@ -238,6 +251,11 @@ def land(p):
         beside, there = near_path(x, z, np.array(piece))
         bank = np.minimum(bank, np.maximum((beside - 1.55) * 0.8 - 0.27 * np.maximum(there - y, 0), y - there))
     d = np.minimum(d, crags(p, bank, np.clip((far - 1.2) * 0.7, 0.05, 0.85), 2.4, 31, beds=0.9))
+    # No hollows that somebody could fall into: rubble between the path and the cliff, and inside its bend.
+    behind = inside(x, z, [(-8, 0.5), (-8, 5.2), (-9.6, 7.2), (-12.4, 10.2), (-13.6, 14), (-13.6, 18), (-26, 18), (-26, 0.5)])
+    d = np.minimum(d, np.maximum(behind, y - high + 0.25 - 0.3 * noise(p, 2.2, 33, 3) - 0.12 * np.minimum(far, 5)))
+    bend = inside(x, z, [(-3.0, 11.6), (-7.6, 14.6), (-11.6, 16.0), (-13.6, 14.0), (-12.4, 10.2), (-9.6, 7.2), (-7.0, 8.6)])
+    d = np.minimum(d, np.maximum(bend, y - 1.15 - 0.36 * np.maximum(-4 - x, 0) - 0.35 * noise(p, 1.8, 34, 3)))
     # Smooth stone round the gate, and the wall of the terrace.
     d = np.minimum(d, crags(p, portal_rock(p), 0.55, 2.8, 41))
     wall = np.maximum(np.maximum(out + 0.05, -0.3 - out - 1.5), np.maximum(np.maximum(s - 45.0, 1.8 - s), y - HIGH - 6.1))
