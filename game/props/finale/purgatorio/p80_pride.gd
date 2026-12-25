@@ -10,6 +10,7 @@ extends FinaleAct
 const RELIEF := preload("res://game/props/finale/purgatorio/p80_relief.gdshader")
 const FLOOR := preload("res://game/props/finale/purgatorio/p80_floor.gdshader")
 const GLOW := preload("res://game/props/finale/purgatorio/purgatorio_glow.gdshader")
+const SHADE := preload("res://game/props/finale/purgatorio/p80_shade.gdshader")
 const FRIEZE := "res://art/models/finale_rock/p80_frieze.glb"
 const PANELS := "res://art/models/finale_rock/p80_floor.glb"
 const PICTURE := "res://art/textures/finale_p80/%s.webp"
@@ -21,7 +22,9 @@ const LONG := 47.0
 const EDGE := 5.7
 const SOCKET := 45.3
 const FITS_WITHIN := 1.75 ## Meters from the empty place. There the stone goes in by itself.
-const STONES: Array[Vector3] = [Vector3(3.3, 3.0, 0.4), Vector3(1.9, 4.7, 1.9), Vector3(3.5, 4.85, 3.3), Vector3(4.6, 4.75, 5.0)] # s, out, turn.
+const STONES: Array[Vector3] = [Vector3(3.3, 3.0, 0.4), Vector3(1.9, 4.7, 1.9), Vector3(3.5, 4.6, 3.3), Vector3(4.6, 4.75, 5.0)] # s, out, turn.
+const LIES: Array[Vector4] = [Vector4(0.711, -0.290, -0.641, 0.254), Vector4(0.321, -0.532, -0.783, 0.233), Vector4(-0.310, 0.950, 0.030, 0.220), Vector4(0.608, -0.778, -0.160, 0.230)] ## Which way the flat side looks that each one lies on, and how far that is from its middle.
+const SUNK := 0.05 # Meters of it in the ground.
 const BENT: Array[Vector3] = [Vector3(7.4, 5.1, 0.0), Vector3(11.7, 5.2, 0.2), Vector3(16.0, 5.05, -0.1), Vector3(20.6, 5.2, 0.1), Vector3(25.1, 5.1, 0.0), Vector3(29.4, 5.2, -0.15), Vector3(33.9, 5.05, 0.1), Vector3(38.2, 5.15, 0.0), Vector3(42.4, 5.1, 0.15)]
 const BURDEN := 0.72 ## Walking speed under the stone, compared to without.
 const DAWN := {"high": "#11276a", "middle": "#3d62b4", "low": "#a59cc4", "band": "#ff6c30", "band_bright": 2.1, "band_high": 0.075, "bright": 0.8, "sun_way": [0.77, -0.05, 0.64], "sun_color": "#ffc27a", "sun_bright": 0.0,
@@ -37,9 +40,11 @@ var is_set := false ## The stone is in its place.
 
 var _held := -1 # Which stone.
 var _stones: Array[MeshInstance3D] = []
+var _shades: Array[MeshInstance3D] = [] # The dark at the foot of each.
 var _takes: Array[Interactable] = []
 var _solids: Array[CollisionShape3D] = []
 var _burden: Node3D # On the camera.
+var _rise: Tween # Of the stone, onto the back.
 var _relief: Array[ShaderMaterial] = []
 var _floor: Array[ShaderMaterial] = []
 var _place_glow: ShaderMaterial
@@ -98,6 +103,7 @@ func _build() -> void:
 func _show_done() -> void:
 	is_set = true
 	_stones[0].transform = _in_place(0)
+	_shades[0].hide()
 	_solids[0].disabled = true
 	_takes[0].enabled = false
 	_place_lamp.light_energy = 0.0
@@ -199,12 +205,21 @@ func _rock() -> ShaderMaterial:
 
 
 func _lay_stones() -> void:
+	var round_ := PlaneMesh.new()
+	round_.size = Vector2.ONE * 1.3
+	var dark := ShaderMaterial.new()
+	dark.shader = SHADE
 	for i: int in STONES.size():
-		var stone := part(P80Shore.thing("stone_%d" % i), on(STONES[i].x, STONES[i].y, 0.3))
-		stone.rotation.y = STONES[i].z
+		var stone := part(P80Shore.thing("stone_%d" % i), on(STONES[i].x, STONES[i].y, LIES[i].w - SUNK))
+		stone.basis = Basis(Vector3.UP, STONES[i].z) * Basis(Quaternion(Vector3(LIES[i].x, LIES[i].y, LIES[i].z).normalized(), Vector3.DOWN))
 		stone.visibility_range_end = 0.0
 		stone.material_override = _rock()
 		_stones.append(stone)
+		var shade := part(round_, Vector3.ZERO)
+		shade.material_override = dark
+		shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_shades.append(shade)
+		_lay_shade(i)
 		var solid := CollisionShape3D.new()
 		var shape := SphereShape3D.new()
 		shape.radius = 0.34
@@ -213,6 +228,16 @@ func _lay_stones() -> void:
 		add_child(solid)
 		_solids.append(solid)
 		_takes.append(handle("Take the stone on your back", Vector3(1.0, 0.8, 1.0), stone.position, take.bind(i)))
+
+
+## The carvings stand up a little over the ground.
+func _lay_shade(which: int) -> void:
+	var at := _stones[which].position
+	var here := along(at)
+	at.y = HIGH + (0.085 if here.x > 4.8 and here.x < 42.0 else 0.015)
+	_shades[which].position = at
+	_shades[which].set_instance_shader_parameter(&"dark", 1.0)
+	_shades[which].show()
 
 
 ## Those who carry theirs, "as to sustain a ceiling or a roof".
@@ -283,9 +308,10 @@ func take(who: Player, which: int) -> void:
 	_solids[which].disabled = true
 	_allow_taking(false)
 	var goal := to_local(who.global_position) + Vector3.UP * 1.55
-	var rise := create_tween()
-	rise.tween_property(_stones[which], "position", goal, 0.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-	rise.tween_callback(_load.bind(who))
+	_rise = create_tween()
+	_rise.tween_property(_stones[which], "position", goal, 0.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	_rise.parallel().tween_property(_shades[which], "instance_shader_parameters/dark", 0.0, 0.5)
+	_rise.tween_callback(_load.bind(who))
 	var down := create_tween()
 	down.tween_property(who, "bow", 1.0, 1.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	who.pace *= BURDEN
@@ -303,6 +329,7 @@ func _load(who: Player) -> void:
 	if not carrying:
 		return
 	_stones[_held].hide()
+	_shades[_held].hide()
 	_burden = Node3D.new()
 	who.camera.add_child(_burden)
 	var stone := MeshInstance3D.new()
@@ -328,11 +355,13 @@ func _unhandled_input(event: InputEvent) -> void:
 func put_down() -> void:
 	if not carrying:
 		return
+	_rise.kill() # Whoever lets go at once would leave it in the air.
 	var here := along(player_at())
 	var stone := _stones[_held]
-	stone.position = on(clampf(here.x + 0.95, 1.0, SOCKET - 1.0), clampf(here.y, 0.9, 4.6), 0.3)
+	stone.position = on(clampf(here.x + 0.95, 1.0, SOCKET - 1.0), clampf(here.y, 0.9, 4.6), LIES[_held].w - SUNK)
 	_free_back(1.4)
 	stone.show()
+	_lay_shade(_held)
 	_solids[_held].position = stone.position
 	_solids[_held].disabled = false
 	sound("finale_p80_set", stone.position, -4.0)

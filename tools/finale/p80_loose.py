@@ -4,6 +4,9 @@
 The doors of Peter's gate with their reliefs and keys, the three steps, stones to carry, the frame of the empty place
 at the end of the terrace, the pilot's boat, driftwood, a bent pine and plants. The points' red is how open they are.
 Their alpha is how much the wind moves them, turned round (1 stands still).
+
+  tools/finale/p80_loose.py          everything
+  tools/finale/p80_loose.py sparse   only the plants for the setting Low, p80_sparse.glb
 """
 import sys
 from pathlib import Path
@@ -124,7 +127,7 @@ def pine(seed):
     return wood, trimesh.Trimesh(np.array(points), faces, process=False), heads
 
 
-def blades(count, high, spread, wide, bend, seed, tuft=False):
+def blades(count, high, spread, wide, bend, seed, tuft=False, rows=5):
     """A tuft of leaves, each a bent strip. Alpha says how far up the leaf a point is."""
     rng = np.random.default_rng(seed)
     points, faces, colors, normals, n = [], [], [], [], 0
@@ -135,7 +138,6 @@ def blades(count, high, spread, wide, bend, seed, tuft=False):
         h = high * rng.uniform(0.6, 1.0)
         b = bend * rng.uniform(0.4, 1.3)
         side = np.cross(out, [0, 1, 0]) * wide * rng.uniform(0.7, 1.1)
-        rows = 5
         for k in range(rows):
             t = k / (rows - 1)
             c = root + out * b * h * t ** 2.2 + [0, h * t * (1 - 0.22 * b * t), 0]
@@ -149,9 +151,9 @@ def blades(count, high, spread, wide, bend, seed, tuft=False):
     return np.array(points), np.array(normals), np.array(colors), np.array(faces)
 
 
-def flower(petals, wide, high, seed):
+def flower(petals, wide, high, seed, rows=5):
     """A small flower on a stalk. Green in the colors is 0 on its petals."""
-    p, n, c, f = blades(5, high * 0.7, 0.02, 0.012, 0.7, seed)
+    p, n, c, f = blades(5, high * 0.7, 0.02, 0.012, 0.7, seed, rows=rows)
     points, faces, colors = list(p), list(f), [[a[0], 1, 1, a[3]] for a in c]
     normals = list(n)
     rng = np.random.default_rng(seed)
@@ -173,6 +175,18 @@ def flower(petals, wide, high, seed):
             normals += [np.array([0, 1.0, 0])] * 4
             faces += [[k, k + 1, k + 2], [k, k + 2, k + 3]]
     return np.array(points), np.array(normals), np.array(colors, float), np.array(faces)
+
+
+def sparse():
+    """The same plants for the setting Low, in the grass with a quarter of the triangles: fewer and wider leaves with one bend."""
+    parts = [("reeds", *blades(16, 1.25, 0.17, 0.021, 0.45, 1, rows=4)), ("grass", *blades(20, 0.25, 0.13, 0.0135, 0.9, 3, rows=3)),
+             ("grass_long", *blades(16, 0.43, 0.12, 0.013, 0.8, 4, rows=3)), ("flowers_a", *flower(5, 0.028, 0.17, 5, 3)), ("flowers_b", *flower(6, 0.024, 0.12, 6, 3))]
+    for k, (name, p, n, c, f) in enumerate(parts):
+        f = np.array([t for t in f if np.linalg.norm(np.cross(p[t[1]] - p[t[0]], p[t[2]] - p[t[0]])) > 1e-9]) # A tip has no width.
+        used, f = np.unique(f, return_inverse=True)
+        parts[k] = (name, p[used], n[used], c[used], f.reshape(-1, 3))
+        print(name, len(f.reshape(-1, 3)))
+    print(write("p80_sparse", parts) // 1024, "KB")
 
 
 def boat():
@@ -239,6 +253,8 @@ def driftwood(seed):
 
 
 if __name__ == "__main__":
+    if "sparse" in sys.argv: # Only the plants for Low, which needs nothing else.
+        sys.exit(sparse())
     # Who is on the doors: from the bottom, and an angel in each corner of the arch.
     left = [([("p80_bent_a", 60, 0.36, 0.0)], 0, 0, 0), ([("p80_widow", 70, 0.4, 0.0)], 0, 0, 0), ([("p80_mary", 30, 0.4, 0.0)], 0, 0, 0), ([("p80_singer_c", 30, 0.36, 0.0)], 0, 0, -0.02)]
     right = [([("p80_bent_b", -60, 0.36, 0.0)], 0, 0, 0), ([("p80_singer_d", -60, 0.38, 0.0)], 0, 0, 0), ([("p80_gabriel", -62, 0.285, 0.0)], 0, 0, 0), ([("p80_singer_a", -40, 0.33, 0.0)], 0, 0, -0.02)]
@@ -274,3 +290,4 @@ if __name__ == "__main__":
     PARTS.append(("flowers_a", *flower(5, 0.028, 0.17, 5)))
     PARTS.append(("flowers_b", *flower(8, 0.022, 0.12, 6)))
     print(write("p80_things", PARTS) // 1024, "KB")
+    sparse()
