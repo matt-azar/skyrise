@@ -60,6 +60,8 @@ func _ready() -> void:
 	_hang_doors()
 	await FloorManager.breathe(self)
 	crowd.shader = CROWD
+	FinaleFigures.carve(crowd)
+	crowd.set_shader_parameter(&"dust", Color(0.5, 0.5, 0.45, 0.1))
 	_stand(_data.waiting, crowd, _near)
 	_stand(_data.running, crowd, _near)
 	_raise_banner()
