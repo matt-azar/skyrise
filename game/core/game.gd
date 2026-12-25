@@ -284,7 +284,7 @@ func _pipelines() -> int:
 
 ## Below the street there is no city to draw and no sky to light things.
 func _on_floor_coming() -> void:
-	city_is_visible(floors.level > 0)
+	city_is_visible(floors.level > 0 and not Finale.includes(floors.level))
 
 
 func city_is_visible(now: bool) -> void:

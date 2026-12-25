@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 25ad744dbd8a4d8bc97c48acf7a7d999 as c96abfcc5a96c9deb0f8fb56af2beefa
+
+[ext_resource type="Script" path="res://game/props/hospital/children_blocks.gd" id="ext_1"]
+
+[node name="HospitalChildrenBlocks" type="StaticBody3D" unique_id=397433823]
+script = ExtResource("ext_1")

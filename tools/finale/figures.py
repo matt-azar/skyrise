@@ -67,8 +67,12 @@ class Skin:
 
     def nearest(self, p):
         """The place on the body closest to each point, and which way is out there."""
-        near = self.tree.query(p)[1]
-        return self.points[near], self.normals[near]
+        near = self.tree.query(p, distance_upper_bound=0.16)[1] # Looking farther takes much longer.
+        far = near == len(self.points)
+        near[far] = 0
+        places = self.points[near]
+        places[far] = 1e3
+        return places, self.normals[near]
 
 
 @numba.njit(cache=True)

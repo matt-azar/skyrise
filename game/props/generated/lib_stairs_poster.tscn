@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from e06596494974c7300312644613df0621 as af4539c7635bf367459a35aed4b58975
+
+[ext_resource type="Script" path="res://game/props/lib/stairs_poster.gd" id="ext_1"]
+
+[node name="LibStairsPoster" type="StaticBody3D" unique_id=1289781630]
+script = ExtResource("ext_1")

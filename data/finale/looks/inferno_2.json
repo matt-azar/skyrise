@@ -1,0 +1,45 @@
+{
+	"models": [
+		{
+			"model": "b11",
+			"rock": "basement_rock",
+			"tint": "#8d8794",
+			"meters": 5,
+			"depth": 1.4
+		}
+	],
+	"above": [
+		"#3a3350",
+		0.35
+	],
+	"below": [
+		"#1a1426",
+		0.3
+	],
+	"air": "#0b0814",
+	"key_a": {
+		"at": [
+			0,
+			34,
+			0
+		],
+		"reach": 60,
+		"color": "#b9a6ff",
+		"energy": 5
+	},
+	"key_b": {
+		"at": [
+			0,
+			-14,
+			0
+		],
+		"reach": 40,
+		"color": "#6a3fd0",
+		"energy": 3
+	},
+	"fog": {
+		"color": "#3b2f5c",
+		"density": 0.018,
+		"energy": 0.7
+	}
+}

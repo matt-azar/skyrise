@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c7ed1a4181d2f9b85531e791de35aa01 as 0ea2e2ddaf59781698abf5a3d2639a58
+
+[ext_resource type="Script" path="res://game/props/lib/hall_picture.gd" id="ext_1"]
+
+[node name="LibHallPicture" type="StaticBody3D" unique_id=1513310664]
+script = ExtResource("ext_1")

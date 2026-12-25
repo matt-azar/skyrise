@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from dd0ed8fa0858cfc271ee458baddeb106 as 21e21407eef333b1594b98a6b89f2d61
+
+[ext_resource type="Script" path="res://game/props/hospital/children_mobile.gd" id="ext_1"]
+
+[node name="HospitalChildrenMobile" type="StaticBody3D" unique_id=831020281]
+script = ExtResource("ext_1")

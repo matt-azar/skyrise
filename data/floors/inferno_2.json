@@ -2,26 +2,17 @@
   "$schema": "../schema/floor.schema.json",
   "id": "inferno_2",
   "underground": true,
-  "height": 7.0,
+  "height": 30,
   "rooms": [
-    {"id": "hall", "rect": [-18, -12, 18, 12], "floor": "#3c3a39 r0.95", "ceiling": "#1c1b1b r1.0"}
   ],
   "walls": [
-    {"id": "north", "from": [-18, -12], "to": [18, -12], "material": "#4a4745 r0.95"},
-    {"id": "south", "from": [-18, 12], "to": [18, 12], "material": "#4a4745 r0.95"},
-    {"id": "west", "from": [-18, -12], "to": [-18, 12], "material": "#4a4745 r0.95"},
-    {"id": "east", "from": [18, -12], "to": [18, 12], "material": "#4a4745 r0.95"}
   ],
   "props": [
-    {"id": "act", "kind": "finale_stand_in", "at": [0, 7], "yaw": 180},
-    {"id": "back", "kind": "finale_gate", "at": [-16.4, 0], "yaw": 90, "set": {"leads_to": -10}},
-    {"id": "on", "kind": "finale_gate", "at": [16.4, 0], "yaw": -90, "set": {"leads_to": -12}}
+    {"id": "ground", "kind": "finale_ground", "at": [0, 0]},
+    {"id": "back", "kind": "finale_gate", "at": [-13.8212, -6.4449], "y": -0.072, "yaw": 155, "set": {"leads_to": -10}},
+    {"id": "on", "kind": "finale_gate", "at": [10.9699, -10.5935], "y": -6.856, "yaw": 224, "set": {"leads_to": -12}},
+    {"id": "act", "kind": "b11_wind", "at": [0, 0]}
   ],
   "lights": [
-    {"id": "light_0", "at": [-10, -6], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#ff9a5c", "panel": false},
-    {"id": "light_1", "at": [10, -6], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#ff9a5c", "panel": false},
-    {"id": "light_2", "at": [-10, 7], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#ff9a5c", "panel": false},
-    {"id": "light_3", "at": [10, 7], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#ff9a5c", "panel": false},
-    {"id": "light_4", "at": [0, 8], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#ff9a5c", "panel": false}
   ]
 }

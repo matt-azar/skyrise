@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 6c2706992586e09bf5a00cd8a5a2572d as 1017a447cb4c21eb8d8934f9d5b542f8
+
+[ext_resource type="Script" path="res://game/props/lib/stacks_spectacles.gd" id="ext_1"]
+
+[node name="LibStacksSpectacles" type="StaticBody3D" unique_id=1269146715]
+script = ExtResource("ext_1")

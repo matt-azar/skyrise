@@ -63,6 +63,38 @@ def level(number, height, rooms, walls, props, lights, kinds=None, **more):
         path.write_text(path.read_text().replace(f'  "id": "{id}",\n', f'  "id": "{id}",\n' + "".join(f"  {json.dumps(k)}: {json.dumps(v)},\n" for k, v in flat.items()), 1))
 
 
+def look(number, models, above, below, key_a=None, key_b=None, fog=None, air="#000000", **more):
+    """The land, light and air of a level, for the prop `finale_ground`, which must be the first one.
+
+    models  [{"model": "b11", "rock": "basement_rock", "tint": "#8a8580", "second": "greenhouse_sand",
+              "meters": 3, "depth": 1, "roughness": 0.9, "shine": 0.5, "solid": True}, ...]
+            `model` is what tools/finale/rock.py carved. `rock` and `second` are folders in art/textures
+            with color.jpg and normal.jpg. The second shows where the land's `paint` is 0.
+    above, below    (color, energy) of the light from all around
+    key_a, key_b    {"at": [x, y, z], "reach": 40, "color": "#", "energy": 3} or {"sun": True, "at": way to it, ...}, the same
+                    places as in `carve`
+    fog     {"color", "density", "energy", "height", "height_density", "sky"}
+    more    "sky": a sky shader's path, "exposure", "glow"
+    """
+    made = {"models": models, "above": above, "below": below, "air": air, **more}
+    for name, value in (("key_a", key_a), ("key_b", key_b), ("fog", fog)):
+        if value:
+            made[name] = value
+    path = R / f"data/finale/looks/{entry(number)['floor']}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(made, indent="\t") + "\n")
+    return P("ground", "finale_ground", 0, 0)
+
+
+def looks(number, *views_):
+    """The pictures of a level: (name, (x, z), yaw, pitch, eye height or None, more). Yaw 0 looks north, 90 west."""
+    made = []
+    for name, at, yaw, pitch, *rest in views_:
+        eye, more = (list(rest) + [None, {}])[:2] if len(rest) < 2 else rest
+        made.append({"name": f"{entry(number)['floor']}_{name}", "level": number, "finale": True, "at": [at[0], eye or 1.67, at[1]], "yaw": yaw, "pitch": pitch, **(more or {})})
+    views(made, entry(number)["floor"] + "_")
+
+
 def plain(number, floor, wall_, ceiling, light, height=7.0, size=(-18, -12, 18, 12)):
     """A bare room to stand in for a level until it is built."""
     west, north, east, south = size
@@ -74,5 +106,6 @@ def plain(number, floor, wall_, ceiling, light, height=7.0, size=(-18, -12, 18, 
         props.append(gate(number, -1, (west + 1.6, 0), 90))
     if beside(number, 1) is not None:
         props.append(gate(number, 1, (east - 1.6, 0), -90))
+    looks(number, ("hall", (-14, 9), -45, -4))
     lights = [Lt(f"light_{i}", x, z, height - 0.4, (0.4, 0.4), 2.2, 14, light, panel=False) for i, (x, z) in enumerate([(-10, -6), (10, -6), (-10, 7), (10, 7), (0, 8)])]
     level(number, height, [room("hall", list(size), floor, ceiling)], walls, props, lights)

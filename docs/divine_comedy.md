@@ -58,6 +58,20 @@ The words are Longfellow's, exactly. `data/finale/poem.json` has all of it by pa
 
 It must hold 60 fps at 1080p on a GTX 1660 Ti, and still run on built-in Intel graphics. One floor's `light.res` stays under about 15 MB. Crowds are `MultiMesh`, far things have simpler versions or are painted, and at most two live lamps cast shadows. Fire, water, rain, wind and sky are shaders in `.gdshader` files. Reuse a material before making one. Nothing runs in `_process` while nobody is near.
 
+## Building a level
+
+B11 is the example. Read its files before starting: `tools/finale/land/b11.py`, `tools/finale/figures/b11.py`, `b11()` in `tools/floors/inferno.py` and `game/props/finale/inferno/b11_*`.
+
+1. **Land.** `tools/finale/land/<level>.py` describes the place as a distance function and calls `carve()` from `tools/finale/rock.py`. It takes some seconds, so try things. Rock, cliffs, ice, dunes, water beds, shells of marble and gold can all be made this way. Halls with straight lines, columns and carving are better built with `tools/cathedral/mesh.py`.
+2. **Light.** It is painted into the land by `carve()`, so there is no bake. A level has two key lights with soft shadows and light from above and below, set by `look()` in `tools/floors/finale_kit.py`, which also sets the fog, the air and the sky. `FinaleGround.of(self).shine("key_a", color, energy)` changes them while the player is there. Every shader of ours includes `game/finale/finale_light.gdshaderinc` and calls `finale_light()`, or it is not lit by them. Ordinary materials get the light from above only, and live lamps.
+3. **People.** `tools/finale/figures/<level>.py`, then `figures.py NAME --look`. `FinaleFigures.stone(...)` is their material.
+4. **Floor.** A function for the level in `tools/floors/<set>.py`: `look()`, the gates, the act, other props, `looks()` for its views, then `level()`. Rooms and walls can be left out where the land is the place.
+5. **Act**, in `game/props/finale/<set>/`.
+6. **Pictures.** `.claude/skills/cloud/picture.sh inferno_2` takes the level's views. Look at each one as a painter would, and go round again until it is as good as this can be. Compare it with Doré, Blake or di Paolo. Add `"done": true` to a view for the level after its act.
+7. **Test** the act the way a player does it.
+
+A player who falls out of the land is put back by the act, gently. Sound comes last, in `tools/audio/finale_<level>.py`.
+
 ## Inferno
 
 `tools/floors/inferno.py` writes the levels. Scripts are in `game/props/finale/inferno/` and start with their level, such as `b10_ferry.gd`. Tests are `tests/test_inferno.gd`.

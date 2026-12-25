@@ -13,9 +13,9 @@ out="$(realpath -m "${2:-$root/out/shots}")"
 mkdir -p "$root/out" && touch "$root/out/.gdignore"
 size="${SKYRISE_SIZE:-960x540}"
 # Starting on the views' own floor saves rendering the lobby first.
-level="$(python3 -c 'import json, sys
+read -r level finale <<<"$(python3 -c 'import json, sys
 views = [view for view in json.load(open(sys.argv[1]))["shots"] if any(part in view["name"] for part in sys.argv[2].split(","))]
-print(views[0]["level"] if views else 1)' "$root/data/views.json" "$1")"
+print(views[0]["level"] if views else 1, "--finale" if views and views[0].get("finale") else "")' "$root/data/views.json" "$1")"
 status=0
 log="$(mktemp)"
 trap 'rm -f "$log" "$log.pid"' EXIT
@@ -41,7 +41,7 @@ xvfb-run -a -s "-screen 0 ${size}x24" bash -c '
 	done
 	wait "$game"' _ "$log" \
 	"$godot" --path "$root" --audio-driver Dummy --resolution "$size" \
-	-- --new --level="$level" --quick --shots="$out" --only="$1" &
+	-- --new --level="$level" $finale --quick --shots="$out" --only="$1" &
 wait $! || status=$?
 grep -E '^shot |^shots:|^picture.sh:|SCRIPT ERROR|changed since' -A1 "$log" || true
 [[ $status -eq 0 ]] || tail -20 "$log" >&2
