@@ -165,7 +165,7 @@ func _raise_lucifer() -> void:
 				skin.set_shader_parameter(&"shine", 2.6 if part_ == "lucifer_head" else 1.3)
 				skin.set_shader_parameter(&"from_ice", FROM_ICE)
 				var made := body(part_, skin, under, not mirrored, MADE_OF[made_of])
-				made.lod_bias = 0.4 if part_ == "lucifer_head" else 0.6 # Nobody comes nearer to the head than twelve meters.
+				made.lod_bias = 0.4 if part_ == "lucifer_head" else 0.35 # Nobody comes nearer to the head than twelve meters.
 				if mirrored:
 					made.lod_bias = 0.2
 					made.visibility_range_begin = 30.0 # Nearer, the broken ice hides it.
@@ -184,7 +184,7 @@ func _raise_lucifer() -> void:
 		made.mesh = sail
 		made.material_override = paint_
 		made.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		made.lod_bias = 0.2 if mirrored else 1.1
+		made.lod_bias = 0.2 if mirrored else 0.8
 		made.custom_aabb = AABB(Vector3(-6, -32, -12), Vector3(48, 64, 24))
 		var turn := Basis(Vector3.UP, deg_to_rad(wing[2])) * Basis(Vector3.BACK, deg_to_rad(wing[1]))
 		var root: Vector3 = wing[0]
@@ -256,6 +256,7 @@ func _put_in_ice() -> void:
 			var crowd := FinaleFigures.crowd(name_, _transforms(patches[patch][name_]), under)
 			crowd.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			crowd.visibility_range_end = SEEN_FROM
+			crowd.lod_bias = 0.4
 			add_child(crowd)
 	var skins: Array[ShaderMaterial] = []
 	for color: Color in [Color("#8d8f98"), Color("#7e7a86")]: # Livid with cold.
@@ -270,7 +271,9 @@ func _put_in_ice() -> void:
 		_stop(place(row.slice(1)))
 	var n := 0
 	for name_: String in kinds:
-		add_child(FinaleFigures.crowd(name_, _transforms(kinds[name_]), skins[n % 2]))
+		var heads := FinaleFigures.crowd(name_, _transforms(kinds[name_]), skins[n % 2])
+		heads.lod_bias = 0.4 # One patch holds near ones and far ones.
+		add_child(heads)
 		n += 1
 	# Those the poem stops for.
 	var set_: Dictionary = data().set
