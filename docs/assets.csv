@@ -5904,3 +5904,13 @@ art/sounds/loop_b10_wind.ogg,"Wind in stone trees, made by tools/audio/finale_b1
 art/sounds/loop_b10_sighs.ogg,"Sighs of a crowd, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_b10_company.ogg,"A soft chord of open fifths, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/b10_*.glb,"The land, castle and boat of B10, carved by tools/finale/land/b10.py",Made for Skyrise,Skyrise,Own work
+art/textures/finale_b14/,Drawn by tools/finale/land/b14.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b14_answer.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b14_bell.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b14_boat_slide.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b14_kindle.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b14_rise.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b14_sink.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b14_touch.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b14_city.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b14_marsh.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyrise,Own work

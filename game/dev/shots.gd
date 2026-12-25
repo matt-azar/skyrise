@@ -65,6 +65,8 @@ func _ready() -> void:
 		camera.global_position = Vector3(view.at[0], view.at[1] + Building.elevation(level), view.at[2])
 		camera.fov = view.get("fov", 75.0)
 		camera.rotation_degrees = Vector3(view.pitch, view.yaw, 0)
+		if view.has("act"): # A method of the level's act and its arguments, to go to a moment of it.
+			FinaleAct.here(self).callv(view.act[0], (view.act as Array).slice(1))
 		if view.has("station"):
 			var station := game.floors.floor_root.get_node(NodePath(view.station)) as ActivityStation
 			if view.get("use", false):
