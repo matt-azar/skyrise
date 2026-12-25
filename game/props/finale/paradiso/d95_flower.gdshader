@@ -42,7 +42,8 @@ void fragment() {
 	if (is_through(at, eye)) {
 		discard;
 	}
-	vec3 n = normalize(facing);
+	vec3 n = length(facing) > 0.001 ? normalize(facing) : vec3(0.0, 1.0, 0.0);
+	vec4 part = clamp(tone, 0.0, 1.0);
 	n *= sign(dot(n, eye - at));
 	vec3 light = normalize(vec3(0.0, 0.7, 0.0) + normalize(MIDDLE + vec3(0.0, 8.0, 0.0) - at));
 	float front = dot(n, light) * 0.5 + 0.5;
@@ -52,11 +53,11 @@ void fragment() {
 	// The points' colors: r how open, g how much of it is petal, b how much is its heart, a how thin.
 	float vein = smoothstep(0.0, 0.35, abs(fract(UV.x * 5.0 + 0.5) - 0.5)) * 0.14 + 0.86;
 	vec3 throat = mix(petal * vec3(1.0, 0.8, 0.4) + vec3(0.12, 0.1, 0.0), petal, smoothstep(0.05, 0.55, UV.y));
-	vec3 color = mix(vec3(0.05, 0.15, 0.06), throat * vein, tone.g);
-	color = mix(color, vec3(1.8, 1.15, 0.3), tone.b);
-	float l = front * front * tone.r;
+	vec3 color = mix(vec3(0.05, 0.15, 0.06), throat * vein, part.g);
+	color = mix(color, vec3(1.8, 1.15, 0.3), part.b);
+	float l = front * front * part.r;
 	vec3 lit = color * mix(vec3(0.10, 0.13, 0.32), vec3(1.2, 1.1, 0.94), l);
-	lit += mix(vec3(0.16, 0.3, 0.05), petal * petal + petal * 0.25, tone.g) * through * mix(0.25, 0.75, tone.a);
+	lit += mix(vec3(0.16, 0.3, 0.05), petal * petal + petal * 0.25, part.g) * through * mix(0.25, 0.75, part.a);
 	lit *= 1.0 + touched * 1.2;
 	ALBEDO = mix(LAPIS * (0.12 + 0.4 * l), lit, smoothstep(0.0, 0.3, glory));
 }

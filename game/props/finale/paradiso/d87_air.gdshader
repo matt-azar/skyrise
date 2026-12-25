@@ -4,8 +4,12 @@ shader_type canvas_item;
 uniform float narrow : hint_range(0.0, 1.0) = 0.0;
 uniform float white : hint_range(0.0, 1.0) = 0.0;
 
-float chance(vec2 q) {
-	return fract(sin(dot(q, vec2(12.99, 78.23))) * 43758.55);
+// Worked out in whole numbers, so that neighboring cells agree on every card.
+float chance(vec2 p) {
+	uvec2 q = uvec2(ivec2(p)) * uvec2(1597334677u, 3812015801u);
+	uint n = (q.x ^ q.y) * 1597334677u;
+	n = (n ^ (n >> 15u)) * 2246822519u;
+	return float((n ^ (n >> 13u)) >> 8u) / 16777216.0;
 }
 
 float cloud(vec2 q) {
