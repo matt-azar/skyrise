@@ -3,9 +3,9 @@ class_name YellowLook
 
 const THING := preload("res://game/props/yellow/thing.gdshader")
 const STAINS := preload("res://art/textures/yellow/stains.webp")
-const SURFACES: Array[String] = ["wall", "carpet", "ceiling", "base", "trim", "steel", "putty", "black", "laminate", "oak", "paper", "cloth", "troffer"]
+const SURFACES: Array[String] = ["wall", "carpet", "ceiling", "base", "trim", "steel", "putty", "black", "laminate", "oak", "paper", "cloth", "rug", "troffer"]
 
-static var _made: Dictionary[int, ShaderMaterial] = {} # By the plain material each stands in for.
+static var _made: Dictionary[String, ShaderMaterial] = {} # By what each looks like.
 
 
 ## Every material that needs to be told about the light.
@@ -27,7 +27,7 @@ static func paint(color: Color, gloss := 0.1, glow := 0.0, face: Texture2D = nul
 	made.set_shader_parameter(&"glow", glow)
 	if face != null:
 		made.set_shader_parameter(&"face", face)
-	_made[made.get_instance_id()] = made
+	_made[str(made.get_instance_id())] = made
 	return made
 
 
@@ -59,11 +59,13 @@ static func _match(old: Material) -> ShaderMaterial:
 	var plain := old as StandardMaterial3D
 	if plain == null or plain.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED or plain.albedo_texture != null:
 		return null
-	var key := plain.get_instance_id()
+	var gloss := clampf((1.0 - plain.roughness) * 0.35 + plain.metallic * 0.45, 0.0, 0.8)
+	var glow := 0.0
+	if plain.emission_enabled: # Models keep a weak glow as a dark color.
+		glow = plain.emission_energy_multiplier * plain.emission.get_luminance() / maxf(plain.albedo_color.get_luminance(), 0.01)
+	var key := "%s %.2f %.2f" % [plain.albedo_color.to_html(), gloss, glow]
 	if not _made.has(key):
-		var gloss := clampf((1.0 - plain.roughness) * 0.35 + plain.metallic * 0.45, 0.0, 0.8)
-		var made := paint(plain.albedo_color, gloss, plain.emission_energy_multiplier if plain.emission_enabled else 0.0)
-		_made.erase(made.get_instance_id())
+		var made := paint(plain.albedo_color, gloss, glow)
+		_made.erase(str(made.get_instance_id()))
 		_made[key] = made
-		made.set_meta(&"plain", plain) # Kept, so its number is never used again.
 	return _made[key]

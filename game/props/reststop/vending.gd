@@ -79,6 +79,6 @@ func _show() -> void:
 		_can.queue_free()
 		_can = null
 	if not tray.is_empty():
-		_can = pivot(Vector3(-0.1, 0.40, 0.34))
+		_can = pivot(Vector3(-0.1, 0.372, 0.392))
 		_can.rotation.z = PI / 2.0
 		part(RestStopThings.whole(tray), Vector3(0, -0.06, 0), _can)

@@ -11,6 +11,7 @@ var _handle: Interactable
 
 func _ready() -> void:
 	remember()
+	piece("furniture/rack")
 	for i: int in FULL:
 		var one := pivot(Vector3(0, 0.12, -0.24 + i * 0.065))
 		YellowChair.folded_parts(one, Vector3.ZERO)

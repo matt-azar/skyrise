@@ -1,6 +1,8 @@
 extends Prop
-## A drinking fountain. The bowl is in the prop's data; `spout` is where the
+## A drinking fountain. The bowl is a model in the prop's data; `spout` is where the
 ## water comes from.
+
+const BUTTON := Vector3(0.09, -0.105, 0.172)
 
 @export var spout := Vector3(-0.09, 0.8, 0.2)
 
@@ -18,15 +20,15 @@ func _ready() -> void:
 		path.append(spout + Vector3(t * 0.17, t * (1.0 - t) * 0.34 - t * 0.035, 0))
 	_water = tube(path, 0.0055, "#d6ecf0 r0.04 a0.6")
 	_water.visible = false
-	_button = pivot(spout + Vector3(0.09, -0.06, 0.135))
-	cylinder(0.016, 0.02, Vector3.ZERO, SchoolKit.CHROME, _button).rotation.x = PI / 2.0
+	_button = pivot(spout + BUTTON)
+	part(SchoolKit.shape("walls/small", "Button"), Vector3.ZERO, _button)
 	handle("Drink", Vector3(0.36, 0.26, 0.34), spout + Vector3(0.09, 0, 0), func(_player: Player) -> void: run())
 
 
 func run() -> void:
 	_left = 2.6
 	_water.visible = true
-	_button.position.z = spout.z + 0.127
+	_button.position.z = spout.z + BUTTON.z - 0.007
 	sound("school_fountain_button", spout, -10.0)
 	if _hiss == null:
 		_hiss = loop("loop_school_fountain", spout, -12.0, 10.0)
@@ -42,4 +44,4 @@ func _process(delta: float) -> void:
 		set_process(false)
 		_water.visible = false
 		_hiss.stop()
-		_button.position.z = spout.z + 0.135
+		_button.position.z = spout.z + BUTTON.z

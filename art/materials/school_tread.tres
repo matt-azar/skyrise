@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/terrazzo/color.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/terrazzo/normal.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://art/textures/terrazzo/roughness.jpg" id="3"]
+
+[resource]
+resource_name = "school_tread"
+albedo_texture = ExtResource("1")
+albedo_color = Color(0.62, 0.68, 0.64, 1)
+normal_enabled = true
+normal_texture = ExtResource("2")
+normal_scale = 0.5
+roughness_texture = ExtResource("3")
+uv1_scale = Vector3(2.4, 2.4, 2.4)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 8.0
+uv1_world_triplanar = true

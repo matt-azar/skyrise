@@ -50,6 +50,12 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 - A floor can have several storeys. See "Floors with several storeys" below.
 - Plan coordinates are `[x, z]` in meters. +x is east, +z is south, and the elevator cab is at `[0, 0]`. Every floor leaves the same elevator opening in its wall at z = 1.3.
 
+## Sculpted models
+
+- `tools/blender/kit.py` makes models with Blender: bevels, spun and cut-out shapes, draped cloth, darkened seams. Its opening comment says how to install Blender as a Python module, and `tools/reststop/models/` has examples. It works in the cloud.
+- Color is kept in the points of the mesh, so everything of one roughness draws as one. Round the finishes to a few values.
+- Put the model in a prop's `models`, or take its nodes from a script when parts move, and give the prop solid boxes of `"none"` that fit what is seen. A gap that looks wide enough must let the player through, and an edge over about 0.08 m stops them unless it has an unseen slope beside it.
+
 ## Floors with several storeys
 
 All storeys are one scene, loaded once. The hotel is the example: a well through four storeys with stairs in it.
@@ -274,6 +280,8 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - `suburb` (70, 71): don't bake it, because its light is live and the hour changes. `house()` in `suburb.py` writes both houses. `SuburbTown.of(node)` holds the hour, lamps and `memory`. `SuburbStill` joins parts at load, so keep a part in a script variable if it moves.
 - `reststop` (72, 73): `RestStop.of(node)` holds the night, quarters and `memory`. Wet ground mirrors its `LAMPS` list, so move a lamp in both places.
 - `waiting` (74): `WaitingBureau` in `floor.tscn` holds the errand. Its forms, clerks and drawers are in `data/waiting.json`.
+- Their models are sculpted by `tools/<id>/models/*.py` with Blender. See "Sculpted models" below.
+- `reststop`'s motel props are in `reststop_motel.py`. The walls and sky are `night.gdshader`, which draws the land past the edges by where the eye looks, so anything seen out there is added in the shader.
 - `liminal_balloon` is on all six. Its `spots` are `[x, z, storey]`, and `tests/test_liminal.gd` checks there is room at each.
 
 ## Julius Caesar

@@ -34,9 +34,8 @@ func _ready() -> void:
 		cylinder(0.022, 0.05, Vector3(0, height - 0.42, 0), "#22211f r0.6")
 		shade = ball(0.04, Vector3(0, height - 0.48, 0), "light_panel")
 	else:
-		cylinder(0.09, 0.03, Vector3(0, height - 0.015, 0), "#e9e4d8 r0.4")
-		shade = lathe([Vector2(0, -0.075), Vector2(0.1, -0.06), Vector2(0.155, -0.02), Vector2(0.16, 0.0)], Vector3(0, height - 0.03, 0), "light_panel")
-		cylinder(0.012, 0.02, Vector3(0, height - 0.11, 0), "brass")
+		part(SuburbKit.mesh("furniture/small", "canopy"), Vector3(0, height, 0))
+		shade = part(SuburbKit.mesh("furniture/small", "dome"), Vector3(0, height, 0))
 	shade.material_override = _glow
 	shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	shade.visibility_range_end = 0.0
@@ -45,9 +44,9 @@ func _ready() -> void:
 	_day.omni_attenuation = 0.6
 	var plate := pivot(switch_at)
 	plate.rotation.y = deg_to_rad(switch_yaw)
-	rounded(Vector3(0.075, 0.118, 0.008), 0.003, Vector3(0, 0, 0.004), "#efe9dc r0.4", plate)
-	_toggle = pivot(Vector3(0, 0, 0.008), plate)
-	box(Vector3(0.012, 0.026, 0.014), Vector3(0, 0, 0.005), "#f8f4ea r0.35", _toggle)
+	part(SuburbKit.mesh("furniture/small", "plate"), Vector3.ZERO, plate)
+	_toggle = pivot(Vector3(0, 0, 0.004), plate)
+	part(SuburbKit.mesh("furniture/small", "toggle"), Vector3.ZERO, _toggle)
 	_switch = handle("Light", Vector3(0.16, 0.2, 0.06), Vector3(0, 0, 0.02), func(_player: Player) -> void:
 		sound("switch", switch_at, -12.0)
 		SuburbTown.of(self).turn_lamp(lamp_id, not SuburbTown.of(self).is_lit(lamp_id)), plate)

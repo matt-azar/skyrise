@@ -26,19 +26,7 @@ var _dirty := false
 func _ready() -> void:
 	remember()
 	_body = pivot(Vector3.ZERO)
-	const RED := "#b3322c r0.3 m0.1"
-	rounded(Vector3(0.5, 0.13, 0.62), 0.05, Vector3(0, 0.17, 0), RED, _body)
-	cylinder(0.12, 0.13, Vector3(0, 0.29, 0.02), "#2a2c30 r0.5", _body)
-	cylinder(0.09, 0.03, Vector3(0, 0.37, 0.02), "#d8d4c8 r0.4", _body)
-	rounded(Vector3(0.14, 0.07, 0.1), 0.02, Vector3(0.15, 0.27, 0.1), "#d8d4c8 r0.4", _body)
-	for side: float in [-1.0, 1.0]:
-		for z: float in [-0.24, 0.24]:
-			var wheel := cylinder(0.1, 0.05, Vector3(side * 0.27, 0.1, z), "#22242a r0.8", _body)
-			wheel.rotation.z = PI / 2.0
-			cylinder(0.045, 0.055, Vector3(side * 0.27, 0.1, z), "#d8d4c8 r0.4", _body).rotation.z = PI / 2.0
-	tube([Vector3(-0.2, 0.2, 0.26), Vector3(-0.2, 0.92, 0.72), Vector3(-0.14, 0.98, 0.76), Vector3(0.14, 0.98, 0.76), Vector3(0.2, 0.92, 0.72), Vector3(0.2, 0.2, 0.26)], 0.012, "#c8ccce r0.3 m0.8", _body)
-	tube([Vector3(-0.14, 0.98, 0.76), Vector3(0.14, 0.98, 0.76)], 0.017, "#22242a r0.8", _body)
-	box(Vector3(0.05, 0.018, 0.018), Vector3(-0.13, 0.4, 0.05), "#22242a r0.6", _body)
+	part(SuburbKit.mesh("street/mower", "mower"), Vector3.ZERO, _body)
 	_cord = handle("Pull the cord", Vector3(0.42, 0.26, 0.4), Vector3(0, 0.38, 0), func(_player: Player) -> void: pull(), _body)
 	_cord.name = "Cord"
 	_grip = handle("Push the mower", Vector3(0.5, 0.3, 0.26), Vector3(0, 0.94, 0.72), func(player: Player) -> void: take_hold(player), _body)

@@ -17,36 +17,17 @@ var _heard := false
 func _ready() -> void:
 	remember()
 	# The house.
-	for side: float in [-1.0, 1.0]:
-		box(Vector3(0.03, 0.55, 0.9), Vector3(side * 0.36, 0.3, 0), "#a3cdb4 r0.6")
-		var slope := box(Vector3(0.52, 0.03, 1.06), Vector3(side * 0.21, 0.72, 0), "#6d6a72 r0.9")
-		slope.rotation.z = -side * 0.62
-	box(Vector3(0.72, 0.55, 0.03), Vector3(0, 0.3, -0.44), "#a3cdb4 r0.6")
-	box(Vector3(0.72, 0.04, 0.9), Vector3(0, 0.03, 0), "#8d7352 r0.9")
-	var front := PackedVector2Array([Vector2(-0.375, 0), Vector2(-0.18, 0), Vector2(-0.18, 0.3)])
-	for i: int in range(1, 8):
-		var a := PI - PI * i / 8.0
-		front.append(Vector2(cos(a) * 0.18, 0.3 + sin(a) * 0.17))
-	front.append_array(PackedVector2Array([Vector2(0.18, 0.3), Vector2(0.18, 0), Vector2(0.375, 0), Vector2(0.375, 0.56), Vector2(0, 0.83), Vector2(-0.375, 0.56)]))
-	part(Shapes.prism(front, 0.03, Blocks.material("#a3cdb4 r0.6")), Vector3(0, 0.02, 0.44))
-	words(NAME, 0.075, Vector3(0, 0.6, 0.458), Color("#59463f"), "round")
-	rounded(Vector3(0.6, 0.06, 0.75), 0.03, Vector3(0, 0.08, 0), "#b5483c r0.95")
+	part(SuburbKit.mesh("street/yard", "doghouse"), Vector3.ZERO)
+	words(NAME, 0.075, Vector3(0, 0.605, 0.455), Color("#59463f"), "round")
 	# Bowl and leash.
-	lathe([Vector2(0.13, 0), Vector2(0.105, 0.075), Vector2(0.095, 0.075), Vector2(0.09, 0.02), Vector2(0, 0.02)], Vector3(0.75, 0.02, 0.5), "#c9d2d6 r0.3 m0.6")
+	part(SuburbKit.mesh("street/yard", "bowl"), Vector3(0.75, 0.01, 0.5))
 	_water = cylinder(0.092, 0.004, Vector3(0.75, 0.075, 0.5), "#86a5b0 r0.02")
 	handle("Dog bowl", Vector3(0.32, 0.2, 0.32), Vector3(0.75, 0.08, 0.5), _drink).name = "Bowl"
-	var coil: Array[Vector3] = []
-	for i: int in 46:
-		var a := i * 0.44
-		coil.append(Vector3(cos(a) * (0.1 + 0.002 * i), 0.03 + 0.0012 * i, sin(a) * (0.1 + 0.002 * i)) + Vector3(-0.75, 0, 0.55))
-	tube(coil, 0.008, "#8c2f2b r0.7")
+	part(SuburbKit.mesh("street/yard", "leash"), Vector3(-0.75, 0, 0.55))
 	handle("Pick up the leash", Vector3(0.36, 0.16, 0.36), Vector3(-0.75, 0.06, 0.55), func(player: Player) -> void:
 		sound("suburb_leash", Vector3(-0.75, 0.1, 0.55), -6.0)
 		var held := Held.new(&"suburb_leash", "Leash", Vector3(0.26, 0.06, 0.26))
-		var ring: Array[Vector3] = []
-		for i: int in 30:
-			ring.append(Vector3(cos(i * 0.5) * 0.11, 0.01 + 0.0012 * i, sin(i * 0.5) * 0.11))
-		part(Shapes.tube(PackedVector3Array(ring), 0.007, Blocks.material("#8c2f2b r0.7")), Vector3.ZERO, held)
+		part(SuburbKit.mesh("street/yard", "leash"), Vector3.ZERO, held)
 		held.verb = "Jingle"
 		held.on_use = func(_who: Player) -> void:
 			sound("suburb_leash", Vector3.ZERO, -6.0)

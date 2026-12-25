@@ -15,6 +15,8 @@ var is_ringing := false
 
 var _station: PropStation
 var _handset: Node3D
+var _cord: Office80Cord
+var _held := 0.0 # How far the handset is on its way to an ear.
 var _music: AudioStreamPlayer3D
 var _bell: AudioStreamPlayer3D
 var _voice: Voice
@@ -29,18 +31,13 @@ var _said := 0
 
 func _ready() -> void:
 	add_to_group(&"waiting_phones")
-	var dark := "#2a2520 r0.35"
 	_handset = pivot(REST)
-	part(WaitingKit.join([[Blocks.rounded_mesh(Vector3(0.034, 0.2, 0.03), 0.012, dark), WaitingKit.at(0, 0.1, 0.02)],
-		[Blocks.rounded_mesh(Vector3(0.05, 0.055, 0.045), 0.015, dark), WaitingKit.at(0, 0.18, 0.005)],
-		[Blocks.rounded_mesh(Vector3(0.05, 0.055, 0.045), 0.015, dark), WaitingKit.at(0, 0.02, 0.005)]]), Vector3.ZERO, _handset)
-	var keys: Array = []
+	part(WaitingKit.model("phone/handset", "handset"), Vector3.ZERO, _handset)
+	_cord = Office80Cord.add_to(self, "#2a2520")
+	_carry(0.0)
 	for i: int in 12:
-		var at := Vector3((i % 3 - 1) * 0.036, 0.475 - (i / 3) * 0.033, 0.095)
-		keys.append([Blocks.rounded_mesh(Vector3(0.027, 0.023, 0.012), 0.004, "#efe7d0 r0.4"), WaitingKit.at(at.x, at.y, at.z)])
-		words("123456789*0#"[i], 0.013, at + Vector3(0, 0, 0.0065), WaitingKit.INK, "sign")
-	keys.append([Blocks.rounded_mesh(Vector3(0.05, 0.03, 0.06), 0.008, "#b5a883 r0.4"), WaitingKit.at(-0.155, 0.5, 0.05)])
-	part(WaitingKit.join(keys), Vector3.ZERO)
+		var at := Vector3((i % 3 - 1) * 0.036, 0.475 - (i / 3) * 0.033, 0.1015)
+		words("123456789*0#"[i], 0.013, at, WaitingKit.INK, "sign")
 	words("FOR WINDOWS, PRESS 1-8", 0.0085, Vector3(0, 0.558, 0.0935), WaitingKit.INK, "sign")
 	_light = box(Vector3(0.05, 0.012, 0.006), Vector3(0, 0.535, 0.093), "#6a3a20 r0.4")
 	_station = station("Pick up the telephone", "", Vector3(0.46, 0.4, 0.2), Vector3(0, 0.46, 0.13), Vector3(0.0, 0.52, 0.52), Vector3(-0.02, 0.44, 0))
@@ -56,6 +53,16 @@ func _ready() -> void:
 	_voice.earshot = 2.5
 	_voice.said.connect(func(_id: String) -> void: _next())
 	FloorManager.when_complete(_join)
+
+
+## The handset between its hook, at 0, and an ear, at 1, with the cord after it.
+func _carry(to: float) -> void:
+	_held = to
+	_handset.transform = Transform3D(Basis.IDENTITY, REST).interpolate_with(Transform3D(Basis.from_euler(Vector3(0.2, 0.9, -0.35)), Vector3(-0.23, 0.45, 0.36)), to)
+	var plug := Vector3(-0.06, 0.288, 0.055)
+	var foot := _handset.transform * Vector3(0, -0.012, 0.03)
+	var slack := lerpf(0.2, 0.12, to)
+	_cord.bend(plug, plug + Vector3(0.0, -slack, 0.04), foot - _handset.basis.y * slack, foot)
 
 
 func _join() -> void:
@@ -84,7 +91,7 @@ func _lift() -> void:
 	for other: Node in get_tree().get_nodes_in_group(&"waiting_phones"):
 		other.call(&"_show")
 	sound("phone_lift", BODY, -8.0)
-	create_tween().tween_property(_handset, "transform", Transform3D(Basis.from_euler(Vector3(0.2, 0.9, -0.35)), Vector3(-0.23, 0.45, 0.36)), 0.35).set_trans(Tween.TRANS_SINE)
+	create_tween().tween_method(_carry, _held, 1.0, 0.35).set_trans(Tween.TRANS_SINE)
 	if called:
 		_talk(["w5_phone_hello", "w5_phone_ask"], _offer.bind(["Yes", "I'm not sure", "Which matter?"], _first_answer))
 	else:
@@ -104,7 +111,7 @@ func _hang_up() -> void:
 	_voice.quiet()
 	_music.stop()
 	sound("phone_hang", BODY, -7.0)
-	create_tween().tween_property(_handset, "transform", Transform3D(Basis.IDENTITY, REST), 0.3).set_trans(Tween.TRANS_SINE)
+	create_tween().tween_method(_carry, _held, 0.0, 0.3).set_trans(Tween.TRANS_SINE)
 	_show()
 
 

@@ -9,11 +9,8 @@ var _handle: Interactable
 
 func _ready() -> void:
 	_stamp = pivot(Vector3(0.12, 0.02, 0))
-	cylinder(0.014, 0.07, Vector3(0, 0.06, 0), "maple", _stamp)
-	ball(0.02, Vector3(0, 0.1, 0), "maple", _stamp)
-	rounded(Vector3(0.06, 0.03, 0.03), 0.004, Vector3(0, 0.015, 0), SchoolKit.STEEL, _stamp)
-	rounded(Vector3(0.11, 0.018, 0.08), 0.004, Vector3(0.12, 0.009, 0), "#2b2924 r0.5")
-	box(Vector3(0.09, 0.002, 0.06), Vector3(0.12, 0.019, 0), "#4a2f6b r0.9")
+	part(SchoolKit.shape("machines/machines", "Stamp"), Vector3.ZERO, _stamp)
+	part(SchoolKit.shape("machines/machines", "Pad"), Vector3(0.12, 0, 0))
 	part(SchoolKit.picture("sign_due", Vector2(0.14, 0.14)), Vector3(-0.12, 0.002, 0)).rotation.x = -PI / 2.0
 	_handle = handle("Stamp the date", Vector3(0.44, 0.16, 0.2), Vector3(0, 0.08, 0), func(_player: Player) -> void: stamp())
 

@@ -12,16 +12,11 @@ var _lamp: MeshInstance3D
 
 
 func _ready() -> void:
-	var weld := Office80Weld.new()
-	weld.box(Vector3(0.62, 0.42, 0.26), Vector3(0, 0.21, 0), "#3a3d40 r0.5", Vector3.ZERO, 0.012)
-	weld.box(Vector3(0.58, 0.2, 0.006), Vector3(0, 0.3, 0.131), "#c9c5b6 r0.4")
-	weld.box(Vector3(0.34, 0.13, 0.004), Vector3(-0.09, 0.3, 0.135), "#15171a r0.3")
+	part(AirportKit.mesh("rooms/furniture", "tape_deck"), Vector3.ZERO)
 	for i: int in 6:
 		var at := Vector3(-0.235 + i * 0.094, 0.1, 0.135)
-		weld.box(Vector3(0.05, 0.035, 0.016), at, "#efeadb r0.4", Vector3.ZERO, 0.005)
-		words(TRACKS[i][0], 0.0115, at + Vector3(0, -0.032, -0.001), Color("e9e4d4"), "sign").visibility_range_end = 3.0
+		words(TRACKS[i][0], 0.0115, at + Vector3(0, -0.032, 0.0008), Color("e9e4d4"), "sign").visibility_range_end = 3.0
 		handle("Play %s" % String(TRACKS[i][0]).to_lower(), Vector3(0.085, 0.1, 0.05), at, func(_player: Player) -> void: _play_track(i))
-	part(weld.done(), Vector3.ZERO)
 	for side: float in [-1.0, 1.0]:
 		var spool := pivot(Vector3(-0.09 + side * 0.075, 0.3, 0.139))
 		cylinder(0.042, 0.004, Vector3.ZERO, "#6b4a2e r0.5", spool).rotation.x = PI / 2.0

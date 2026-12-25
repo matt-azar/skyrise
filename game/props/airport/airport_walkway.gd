@@ -9,6 +9,7 @@ const RAIL := 0.62 # From the middle to each side.
 const WARN := 2.6 # Meters from the end.
 const WARNINGS: Array[String] = ["walkway_1", "walkway_2", "walkway_1", "walkway_3", "walkway_4"]
 
+## The frame in tools/airport/models/moving.py is made for this length.
 @export var length := 11.0
 
 var running := true
@@ -39,40 +40,34 @@ func _build() -> void:
 	var half := length / 2.0
 	var line := PackedVector3Array([Vector3(-half + 0.35, 0, 0), Vector3(half - 0.35, 0, 0)])
 	part(AirportKit.sweep(PackedVector2Array([Vector2(-WIDTH / 2, 0.012), Vector2(WIDTH / 2, 0.012)]), line, _belt), Vector3.ZERO).name = "Belt"
-	var weld := Office80Weld.new()
-	for end: float in [-1.0, 1.0]:
-		weld.box(Vector3(0.5, 0.016, WIDTH + 0.1), Vector3(end * (half - 0.2), 0.008, 0), AirportKit.STEEL)
-		weld.box(Vector3(0.05, 0.02, WIDTH), Vector3(end * (half - 0.42), 0.01, 0), AirportKit.YELLOW)
-		for groove: int in 5:
-			weld.box(Vector3(0.012, 0.0175, WIDTH), Vector3(end * (half - 0.08 - groove * 0.055), 0.00875, 0), AirportKit.DARK)
+	part(AirportKit.mesh("walkway/walkway", "frame"), Vector3.ZERO).name = "Frame"
+	var panes := Office80Weld.new()
+	var reach := half - 0.36
+	# The rubber rail turns down at each end and dives into the newel.
+	var path := PackedVector3Array()
+	for i: int in 13:
+		var a := PI / 2.0 + PI * i / 12.0
+		path.append(Vector3(-reach + cos(a) * 0.3, 0.62 + sin(a) * 0.3, 0))
+	path.reverse()
+	for i: int in 13:
+		var a := PI / 2.0 - PI * i / 12.0
+		path.append(Vector3(reach + cos(a) * 0.3, 0.62 + sin(a) * 0.3, 0))
+	part(_rail(path), Vector3.ZERO).name = "Rails"
 	for side: float in [-1.0, 1.0]:
-		weld.box(Vector3(length - 0.3, 0.2, 0.1), Vector3(0, 0.1, side * RAIL), AirportKit.STEEL)
-		weld.box(Vector3(length - 0.3, 0.03, 0.012), Vector3(0, 0.215, side * RAIL), AirportKit.DARK)
-		weld.box(Vector3(length - 0.5, 0.03, 0.05), Vector3(0, 0.885, side * RAIL), AirportKit.STEEL)
-		# The rubber rail turns down at each end and goes back underneath.
-		var path := PackedVector3Array()
-		var reach := half - 0.36
-		for i: int in 9:
-			var a := PI / 2.0 + PI * i / 8.0
-			path.append(Vector3(-reach + cos(a) * 0.3, 0.62 + sin(a) * 0.3, 0))
-		path.reverse()
-		for i: int in 9:
-			var a := PI / 2.0 - PI * i / 8.0
-			path.append(Vector3(reach + cos(a) * 0.3, 0.62 + sin(a) * 0.3, 0))
-		part(_rail(path, side * RAIL), Vector3.ZERO)
-		for post: float in [-1.0, 1.0]:
-			weld.cylinder(0.27, 0.05, Vector3(post * reach, 0.62, side * RAIL), AirportKit.STEEL, Vector3(90, 0, 0))
-			weld.box(Vector3(0.46, 0.45, 0.05), Vector3(post * (reach - 0.03), 0.4, side * RAIL), AirportKit.STEEL)
+		# The glass runs up to the rail and ends round, like it.
+		var outline := PackedVector2Array([Vector2(-reach, 0.21), Vector2(reach, 0.21)])
+		for i: int in 11:
+			var a := -PI / 2.0 + PI * i / 10.0
+			outline.append(Vector2(reach + cos(a) * 0.29, 0.62 + sin(a) * 0.29))
+		for i: int in 11:
+			var a := PI / 2.0 + PI * i / 10.0
+			outline.append(Vector2(-reach + cos(a) * 0.29, 0.62 + sin(a) * 0.29))
+		panes.place(Shapes.prism(outline, 0.012, Blocks.material("glass")), Transform3D(Basis.IDENTITY, Vector3(0, 0, side * RAIL)))
 		Blocks.add_shape(self, "Side", Vector3(length - 0.1, 0.92, 0.12), Vector3(0, 0.46, side * RAIL))
-	var still := part(weld.done(), Vector3.ZERO)
-	still.name = "Frame"
-	for side: float in [-1.0, 1.0]:
-		box(Vector3(length - 1.2, 0.66, 0.012), Vector3(0, 0.55, side * RAIL), "glass")
+	part(panes.done(), Vector3.ZERO).name = "Glass"
 	for end: float in [-1.0, 1.0]: # On the end that faces whoever steps on or off.
-		var at := Vector3(end * (half - 0.36), 0.62, -end * (RAIL + 0.036))
-		cylinder(0.06, 0.012, at, AirportKit.YELLOW).rotation.x = PI / 2.0
-		cylinder(0.034, 0.04, at, "#b8231c r0.3 g0.25").rotation.x = PI / 2.0
-		_buttons.append(handle("Stop the walkway", Vector3(0.22, 0.22, 0.12), at, func(_player: Player) -> void: toggle()))
+		var at := Vector3(end * reach, 0.27, -end * (RAIL + 0.08))
+		_buttons.append(handle("Stop the walkway", Vector3(0.22, 0.24, 0.12), at, func(_player: Player) -> void: toggle()))
 
 
 func _moving(kind: int, wide: float) -> ShaderMaterial:
@@ -83,37 +78,38 @@ func _moving(kind: int, wide: float) -> ShaderMaterial:
 	return material
 
 
-## A flat rubber band that follows an upright path, with its UV along it.
-func _rail(path: PackedVector3Array, z: float) -> ArrayMesh:
+## Two flat rubber bands that follow an upright path, one on each side, with their UV along it.
+func _rail(path: PackedVector3Array) -> ArrayMesh:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	tool.set_material(_hand)
-	var gone := 0.0
-	for i: int in path.size() - 1:
-		var a := path[i]
-		var b := path[i + 1]
-		var along := (b - a).normalized()
-		var out := Vector3(-along.y, along.x, 0)
-		var next := gone + a.distance_to(b)
-		var ways: Array[Vector3] = [out, out]
-		for j: int in 2: # Smooth round the bends.
-			var k := i + j
-			var smooth := (path[mini(k + 1, path.size() - 1)] - path[maxi(k - 1, 0)]).normalized()
-			ways[j] = Vector3(-smooth.y, smooth.x, 0)
-		var section: Array[Vector2] = [Vector2(-0.04, -0.012), Vector2(-0.04, 0.014), Vector2(-0.024, 0.03), Vector2(0.024, 0.03), Vector2(0.04, 0.014), Vector2(0.04, -0.012)]
-		for s: int in section.size() - 1:
-			var p := section[s]
-			var q := section[s + 1]
-			var face := Vector2(-(q.y - p.y), q.x - p.x).normalized()
-			var corners: Array[Vector3] = [a + ways[0] * p.y, a + ways[0] * q.y, b + ways[1] * q.y, b + ways[1] * p.y]
-			var across: Array[float] = [p.x, q.x, q.x, p.x]
-			var spots: Array[Vector2] = [Vector2(0.1 + p.x, gone), Vector2(0.1 + q.x, gone), Vector2(0.1 + q.x, next), Vector2(0.1 + p.x, next)]
-			var normals: Array[Vector3] = []
-			for c: int in 4:
-				normals.append((ways[0 if c < 2 else 1] * face.y + Vector3.BACK * face.x).normalized())
-				corners[c].z = z + across[c]
-			AirportKit.quad(tool, corners, normals, spots)
-		gone = next
+	for z: float in [-RAIL, RAIL]:
+		var gone := 0.0
+		for i: int in path.size() - 1:
+			var a := path[i]
+			var b := path[i + 1]
+			var along := (b - a).normalized()
+			var out := Vector3(-along.y, along.x, 0)
+			var next := gone + a.distance_to(b)
+			var ways: Array[Vector3] = [out, out]
+			for j: int in 2: # Smooth round the bends.
+				var k := i + j
+				var smooth := (path[mini(k + 1, path.size() - 1)] - path[maxi(k - 1, 0)]).normalized()
+				ways[j] = Vector3(-smooth.y, smooth.x, 0)
+			var section: Array[Vector2] = [Vector2(-0.04, -0.012), Vector2(-0.04, 0.014), Vector2(-0.024, 0.03), Vector2(0.024, 0.03), Vector2(0.04, 0.014), Vector2(0.04, -0.012)]
+			for s: int in section.size() - 1:
+				var p := section[s]
+				var q := section[s + 1]
+				var face := Vector2(-(q.y - p.y), q.x - p.x).normalized()
+				var corners: Array[Vector3] = [a + ways[0] * p.y, a + ways[0] * q.y, b + ways[1] * q.y, b + ways[1] * p.y]
+				var across: Array[float] = [p.x, q.x, q.x, p.x]
+				var spots: Array[Vector2] = [Vector2(0.1 + p.x, gone), Vector2(0.1 + q.x, gone), Vector2(0.1 + q.x, next), Vector2(0.1 + p.x, next)]
+				var normals: Array[Vector3] = []
+				for c: int in 4:
+					normals.append((ways[0 if c < 2 else 1] * face.y + Vector3.BACK * face.x).normalized())
+					corners[c].z = z + across[c]
+				AirportKit.quad(tool, corners, normals, spots)
+			gone = next
 	return tool.commit()
 
 

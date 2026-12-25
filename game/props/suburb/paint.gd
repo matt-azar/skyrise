@@ -15,12 +15,16 @@ var _wet := -1
 func _ready() -> void:
 	remember()
 	rounded(Vector3(1.2, 0.72, 0.03), 0.008, Vector3(0, 1.45, 0.015), "#f3f0e7 r0.6")
+	for y: float in [1.075, 1.825]: # A frame round the board.
+		rounded(Vector3(1.24, 0.03, 0.045), 0.006, Vector3(0, y, 0.0225), "#f3f0e7 r0.5")
+	for x: float in [-0.605, 0.605]:
+		rounded(Vector3(0.03, 0.75, 0.045), 0.006, Vector3(x, 1.45, 0.0225), "#f3f0e7 r0.5")
 	words("SIDING FOR NO. 8", 0.05, Vector3(0, 1.735, 0.032), Color("#2b2d33"), "sign")
 	for i: int in COLORS.size():
 		var x := (i - 1.5) * 0.28
 		var paint := "#" + (COLORS[i][1] as Color).to_html(false) + " r0.6"
 		for k: int in 4:
-			var lap := box(Vector3(0.22, 0.085, 0.012), Vector3(x, 1.3 + 0.08 * k, 0.04), paint)
+			var lap := rounded(Vector3(0.22, 0.085, 0.012), 0.003, Vector3(x, 1.3 + 0.08 * k, 0.04), paint)
 			lap.rotation.x = -0.09
 		words(String(COLORS[i][0]).to_upper(), 0.021, Vector3(x, 1.2, 0.032), Color("#2b2d33"), "sign_light")
 		handle("Choose %s" % COLORS[i][0], Vector3(0.24, 0.42, 0.08), Vector3(x, 1.4, 0.05), func(_player: Player) -> void: choose(i)).name = "Chip%d" % i

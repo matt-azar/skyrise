@@ -1,26 +1,7 @@
 [gd_scene format=3]
-; built from 8f19b34be2986c389f450940b701ef55 as 07a5f10edac264232130e3ab50f16da2
+; built from 1e9a74ae8713ec1906b97ed76b9d9e0e as 589e117f82b9485118010c53b81727fd
 
 [ext_resource type="Script" path="res://game/props/school/clock.gd" id="ext_1"]
 
-[sub_resource type="StandardMaterial3D" id="paint_cef056e8be"]
-resource_name = "#1d1e1d r0.5"
-albedo_color = Color(0.11372549, 0.11764706, 0.11372549, 1)
-roughness = 0.5
-
-[sub_resource type="CylinderMesh" id="box_1"]
-lightmap_size_hint = Vector2i(12, 7)
-material = SubResource("paint_cef056e8be")
-add_uv2 = true
-top_radius = 0.175
-bottom_radius = 0.175
-height = 0.045
-radial_segments = 32
-rings = 0
-
 [node name="SchoolClock" type="StaticBody3D" unique_id=1190528712]
 script = ExtResource("ext_1")
-
-[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.0225)
-mesh = SubResource("box_1")
