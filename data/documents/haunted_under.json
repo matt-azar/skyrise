@@ -6,9 +6,9 @@
       { "small": "City of New York, May 1, 1871", "center": true },
       { "line": true },
       { "text": "Sold to Josiah Merrow, undertaker: one lot on Merrow Lane, with the house on it, the lane in front of it, and all the earth beneath it, to whatever depth and at whatever height it may lie.", "points": 32 },
-      { "text": "Signed in the presence of the deceased.", "points": 32 },
+      { "text": "Signed in the presence of two witnesses.", "points": 32 },
       { "line": true },
-      { "hand": "They read this in 1927, after the hole was dug. So the ground had to come up with us. The dead too. I was told it cost more than the lobby.", "points": 42 },
+      { "hand": "The Tower Company read this in 1927, after the hole was dug. They had to bring up the ground with the house, and the crypt in it.", "points": 42 },
       { "hand": "A. M.", "points": 42 }
     ]]
   },
@@ -17,15 +17,15 @@
     "pages": [
       [
         { "title": "Sexton's Book", "center": true },
-        { "text": "The stone lady weeps from six until nobody is looking. Do not dust her. She takes it as an invitation.", "points": 40 },
-        { "text": "She has been trying to hand that lily to someone since 1874. Please take it. There are plenty of lids to lay it on.", "points": 40 },
-        { "text": "Bell coffin: ring it if you must. It will always want the last word.", "points": 40 }
+        { "text": "The stone woman was put in for the family in 1874. She is not always on her plinth.", "points": 40 },
+        { "text": "She holds out a lily to whoever is near. Take it from her and lay it on a tomb lid. She goes back afterward.", "points": 40 },
+        { "text": "Bell coffin: pull the cord and it rings back.", "points": 40 }
       ],
       [
         { "title": "Repairs", "center": true },
-        { "text": "Urns: IV III IV II, then III I II II. Slowly. One stone in that wall was never mortared.", "points": 40 },
-        { "text": "Font: rings for every footstep. If you stand still and it goes on ringing, you are not the sexton and it is not your business.", "points": 40 },
-        { "text": "Dug six feet down on Tuesday. Found the sixty-fourth floor. Filled it in again.", "points": 40 }
+        { "text": "Urns: IV III IV II, then III I II II. Ring them slowly. One stone in that wall was never mortared.", "points": 40 },
+        { "text": "Font: the water shakes at every footstep. The bowl is sound.", "points": 40 },
+        { "text": "Dug six feet down on Tuesday and came to the ceiling of the sixty-fourth floor. Filled it in again.", "points": 40 }
       ]
     ]
   },
@@ -34,15 +34,15 @@
     "pages": [
       [
         { "title": "Night Log", "center": true },
-        { "text": "Mon. All quiet. Fed the boiler. It said thank you. Told no one.", "points": 40 },
-        { "text": "Tue. It likes three good shovels, the draft open, and somebody to talk to.", "points": 40 },
-        { "text": "Wed. When it is warm the gas burns brighter in the whole cellar. Mr. Merrow walks with his collar down.", "points": 40 },
-        { "text": "Thu. Raked the ash. A ring, a key, a china hand. Put them on the shelf. One does not keep what will not burn.", "points": 40 }
+        { "text": "Mon. Quiet. Fed the boiler at 10, 2 and 5.", "points": 40 },
+        { "text": "Tue. It wants three good shovels and the draft open.", "points": 40 },
+        { "text": "Wed. When it is hot the gas burns brighter in the whole cellar. I do not know why.", "points": 40 },
+        { "text": "Thu. Raked the ash. A ring, a key, a china hand. Put them on the shelf.", "points": 40 }
       ],
       [
-        { "text": "Fri. Turned the wheel marked UPSTAIRS. Knocking went up the pipe, stopped on each floor, and somebody knocked back.", "points": 40 },
-        { "text": "Sat. The wash on the line has a figure in it again. It is only the hot air. It waved.", "points": 40 },
-        { "text": "Sun. Company says the building has steam heat and there is no boiler on 65, so there is no watchman on 65. I have written to ask who has been eating my sandwiches.", "points": 40 }
+        { "text": "Fri. Turned the wheel marked UPSTAIRS. The pipe knocked all the way up, one floor after another.", "points": 40 },
+        { "text": "Sat. Hot air from the furnace got into the nightgown on the line. Moved the line two feet.", "points": 40 },
+        { "text": "Sun. The company says the building has steam heat and there is no boiler on 65. I have written to say that there is.", "points": 40 }
       ]
     ]
   },
@@ -53,12 +53,12 @@
       { "small": "October 9, 1929. Two cents.", "center": true },
       { "line": true },
       { "title": "HOUSE PASSES 40TH FLOOR", "center": true, "points": 44 },
-      { "text": "The Merrow residence rose past the fortieth floor of the new tower on Tuesday, with the family's wash on the line and smoke at the chimney. Workmen removed their hats." },
-      { "text": "The builders, who had said the house would go, now say that this is what they meant." },
-      { "text": "Miss Adelaide Merrow, 68, was asked if she had any complaint. She said the milk was late." },
+      { "text": "The Merrow residence rose past the fortieth floor of the new tower on Tuesday, with the family's wash on the line and smoke at the chimney. Workmen stopped to watch." },
+      { "text": "The builders say the house will stand on the sixty-fifth floor when the frame is finished." },
+      { "text": "Miss Adelaide Merrow, 68, was asked if she had any complaint. She said that the milk had been late since August." },
       { "line": true },
-      { "title": "STREET MISSING", "points": 36 },
-      { "text": "Merrow Lane, between two better streets, has not been seen since the digging began. Anyone finding it is asked to leave it where it is." }
+      { "title": "MERROW LANE CLOSED", "points": 36 },
+      { "text": "Merrow Lane has been shut since the digging began and will not be opened again. Its last house was the Merrow residence." }
     ]]
   },
   "offer": {
@@ -66,11 +66,11 @@
     "pages": [[
       { "small": "March 3, 1927" },
       { "text": "Dear Miss Merrow,", "points": 29 },
-      { "text": "We have now bought every house on the block but yours. We offer $210,000. It is our last offer, and the house will go, with or without you.", "points": 29 },
-      { "text": "Yours in progress,\nThe Tower Company", "points": 29 },
+      { "text": "We have now bought every house on the block but yours. We offer $210,000. This is our last offer. Work on the site begins on May 1.", "points": 29 },
+      { "text": "Yours truly,\nThe Tower Company", "points": 29 },
       { "line": true },
-      { "hand": "Sirs, up will do nicely. A. M.", "points": 56 },
-      { "hand": "Buried in the coal, where nobody will look for it who is afraid of dirt.", "points": 40, "color": "5a3a2a" }
+      { "hand": "I will not sell. Build around it, or lift it. A. M.", "points": 56 },
+      { "hand": "Buried under the coal, April 1927.", "points": 40, "color": "5a3a2a" }
     ]]
   },
   "coal_bill": {
@@ -79,18 +79,18 @@
       { "title": "Pruitt & Daw, Coal", "center": true, "points": 46 },
       { "line": true },
       { "text": "1 1/2 tons, best anthracite, down the chute, every Tuesday until further notice.", "points": 32 },
-      { "text": "Carrying up 65 floors: no charge. We come by the street.", "points": 32 },
+      { "text": "Delivery at the street hatch: no charge.", "points": 32 },
       { "stamp": "PAID 1893" },
-      { "small": "Please keep the bird covered during delivery." }
+      { "small": "Please clear the hatch before delivery." }
     ]]
   },
   "lost": {
     "name": "a note on the ground", "style": "note", "size": [0.15, 0.2],
     "pages": [[
       { "text": "To whoever finds my suitcase:", "points": 58 },
-      { "text": "Keeping one hand on the wall does work, but somebody took it.", "points": 58 },
-      { "text": "Am going back for the chalk. The green light shows moths, and the moths know.", "points": 58 },
-      { "small": "Tuesday, I think" }
+      { "text": "Keep one hand on the wall and you will come to the way out in the end.", "points": 58 },
+      { "text": "I have gone back for the chalk. The green light shows moths painted on the walls, and they lead out.", "points": 58 },
+      { "small": "Tuesday" }
     ]]
   }
 }

@@ -1,7 +1,7 @@
 class_name HauntedWashing
 extends HauntedProp
 ## The washing on its line by the furnace. It dries in the furnace's heat, and
-## when nobody is looking the nightgown has somebody in it.
+## now and then hot air fills the nightgown.
 
 const HEIGHT := 2.32
 const SHADER := "cloth.gdshader"
@@ -24,7 +24,7 @@ func _ready() -> void:
 		var peg := box(Vector3(0.012, 0.07, 0.014), Vector3([-2.3, -1.2, -0.65, -0.25, 0.3, 0.52, 0.85, 1.3, 2.0][i], HEIGHT - 0.01, 0), "haunted_boards")
 		peg.rotation.z = 0.1 * sin(i * 3.0)
 	handle("Feel the washing", Vector3(3.8, 1.0, 0.16), Vector3(-0.2, HEIGHT - 0.6, 0), _on_felt)
-	HauntedHouse.behind_back(self, 5.0, Vector3(-0.45, HEIGHT - 0.6, 0), _dress)
+	HauntedHouse.behind_back(self, 90.0, Vector3(-0.45, HEIGHT - 0.6, 0), _dress)
 	FloorManager.when_complete(_listen)
 
 
@@ -52,9 +52,9 @@ func _on_felt(_player: Player) -> void:
 	if is_worn:
 		set_worn(false)
 		sound("curtain", Vector3(-0.45, HEIGHT - 0.6, 0), -12.0, 1.4)
-		Captions.say(self, "It is only hot air. It lets go of your hand.")
+		Captions.say(self, "The hot air goes out of the gown.")
 	else:
-		Captions.say(self, "Nearly dry. It has been nearly dry since 1931." if heat > 0.45 else "Cold and damp. The furnace wants feeding.")
+		Captions.say(self, "The washing is nearly dry." if heat > 0.45 else "The washing is cold and damp. The furnace is low.")
 
 
 func _hang(picture: String, size: Vector2, x: float, tint := Color(0.9, 0.87, 0.8)) -> ShaderMaterial:

@@ -14,7 +14,7 @@ func _cut(player: Player) -> void:
 	if Hands.has(self, MobyBowerMeasures.ROD):
 		Hands.of(player).discard()
 		sound("moby_bower_leaves", Vector3(0, 0.6, 0.2), -10.0)
-		Captions.say(self, "You give the rod back to the ground. It will take.", 3.0)
+		Captions.say(self, "You plant the rod again.", 3.0)
 		return
 	sound("moby_bower_cut", Vector3(0, 0.4, 0.2), -6.0)
 	sound("moby_bower_leaves", Vector3(0, 1.4, 0), -12.0, 1.1)

@@ -4,10 +4,9 @@ extends HauntedSleep
 ## empty hands you can listen.
 
 const MOUTH := Vector3(0, 1.15, 0.05)
-const HEARD: Array[String] = ["Cold air, coming up. It smells of soap and stone.", "Four floors down, something is being folded.", "You listen. You have the feeling it is listening back."]
+const HEARD: Array[String] = ["The air from the cellar smells of soap."]
 
 var _flap: Node3D
-var _voice: Voice
 var _times := 0
 var _busy := false
 
@@ -19,7 +18,6 @@ func _ready() -> void:
 	tube([Vector3(-0.06, 0.34, 0.012), Vector3(-0.05, 0.34, 0.04), Vector3(0.05, 0.34, 0.04), Vector3(0.06, 0.34, 0.012)] as Array[Vector3], 0.006, "haunted_brass", _flap)
 	fuse(_flap)
 	words("LINEN ONLY", 0.032, Vector3(0, 0.2, 0.019), Color("c8a860"), "deco", _flap)
-	_voice = Voice.add_to(self, MOUTH)
 	handle("Laundry chute", Vector3(0.48, 0.46, 0.12), MOUTH + Vector3(0, 0, 0.05), _on_used)
 
 
@@ -35,18 +33,15 @@ func _on_used(player: Player) -> void:
 	if hands.item != null:
 		var held := hands.give()
 		sound("hotel_chute", MOUTH, -6.0, 0.9)
-		Captions.say(self, "Down it goes. A long time later, it lands.")
+		Captions.say(self, "It lands in the cellar.")
 		if house() != null:
 			house().tell(&"chute", {"what": held.title})
 		if not await pause(1.9):
 			held.queue_free()
 			return
 		_land(held)
-	elif _times == 1:
-		_voice.speak(VOICES + "chute")
-		await pause(3.0)
 	else:
-		say_next(HEARD, _times if _times == 0 else _times - 1)
+		say_next(HEARD, 0)
 		await pause(1.6)
 	_times += 1 if empty else 0
 	if not is_inside_tree():

@@ -404,9 +404,9 @@ def place():
     light("study_east", 18.6, 0.8, 2.2, 0.8, 5)
 
     # The dining room
-    guests = [("north", 17.2, -5.72, 0, "couch_long", [(-0.78, "Brutus", "weak", "8c8371", "Water with a little wine in it. Brutus nods. He has not been sleeping."), (0, "Casca", "strong", "5a4a34", "Casca drinks it as though it were an insult, and holds out the cup."), (0.78, "Trebonius", "honey", "6d6f52", "Honey. Trebonius says he will be near Caesar all day.")]),
-              ("east", 19.12, -3.9, -90, "couch_short", [(-0.76, "Antony", "strong", "8a6a2c", "Antony's cup. It was his cup last night too."), (0.76, "Publius", "weak", "a89a7c", "Publius is old and came for the company.")]),
-              ("south", 17.2, -2.08, 180, "couch_long", [(-0.78, "Ligarius", "honey", "71523c", "Honey, for the ague. Ligarius says he feels much better this morning."), (0, "Metellus", "even", "5c6a74", "Half and half. Metellus is going to ask Caesar for something later."), (0.78, "Cinna", "even", "7d7a72", "Cinna says he is not the poet. Nobody asked.")])]
+    guests = [("north", 17.2, -5.72, 0, "couch_long", [(-0.78, "Brutus", "weak", "8c8371", "Brutus thanks you."), (0, "Casca", "strong", "5a4a34", "Casca empties the cup and holds it out for more."), (0.78, "Trebonius", "honey", "6d6f52", "Trebonius thanks you for the honey.")]),
+              ("east", 19.12, -3.9, -90, "couch_short", [(-0.76, "Antony", "strong", "8a6a2c", "Antony thanks you."), (0.76, "Publius", "weak", "a89a7c", "Publius thanks you.")]),
+              ("south", 17.2, -2.08, 180, "couch_long", [(-0.78, "Ligarius", "honey", "71523c", "Ligarius says that he feels better this morning."), (0, "Metellus", "even", "5c6a74", "Metellus thanks you."), (0.78, "Cinna", "even", "7d7a72", "Cinna thanks you.")])]
     for side, cx, cz, yaw, made, row in guests:
         put("couch_" + side, made, cx, cz, yaw)
         c, sn = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))

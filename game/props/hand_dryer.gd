@@ -1,5 +1,5 @@
 extends Prop
-## Warm air for as long as it feels like.
+## Blows warm air for six seconds.
 
 var _air: AudioStreamPlayer3D
 

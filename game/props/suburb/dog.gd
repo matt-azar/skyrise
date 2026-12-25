@@ -42,7 +42,7 @@ func _ready() -> void:
 	tube(coil, 0.008, "#8c2f2b r0.7")
 	handle("Pick up the leash", Vector3(0.36, 0.16, 0.36), Vector3(-0.75, 0.06, 0.55), func(player: Player) -> void:
 		sound("suburb_leash", Vector3(-0.75, 0.1, 0.55), -6.0)
-		var held := Held.new(&"suburb_leash", "Leash, warm at one end", Vector3(0.26, 0.06, 0.26))
+		var held := Held.new(&"suburb_leash", "Leash", Vector3(0.26, 0.06, 0.26))
 		var ring: Array[Vector3] = []
 		for i: int in 30:
 			ring.append(Vector3(cos(i * 0.5) * 0.11, 0.01 + 0.0012 * i, sin(i * 0.5) * 0.11))
@@ -50,7 +50,7 @@ func _ready() -> void:
 		held.verb = "Jingle"
 		held.on_use = func(_who: Player) -> void:
 			sound("suburb_leash", Vector3.ZERO, -6.0)
-			_wait = 1.2 # It knows that sound.
+			_wait = 1.2 # It barks at the leash.
 			_heard = true
 		Hands.of(player).take(held)).name = "Leash"
 	SuburbTown.of(self).whenever_unseen(self, 25.0, Vector3(0.75, 0.1, 0.5), func() -> void:
@@ -71,7 +71,7 @@ func _drink(player: Player) -> void:
 	var held := Hands.of(player).item
 	if full:
 		sound("ice_drop", Vector3(0.75, 0.1, 0.5), -16.0, 0.8)
-		Captions.say(self, "Full, and the water is moving.")
+		Captions.say(self, "The bowl is full.")
 	elif held != null and float(held.data.get("water", 0.0)) > 0.0:
 		held.data["water"] = 0.0
 		Hands.of(player).describe()
@@ -79,7 +79,7 @@ func _drink(player: Player) -> void:
 		_fill(true)
 	else:
 		sound("suburb_drip", Vector3(0.75, 0.1, 0.5), -10.0)
-		Captions.say(self, "Licked clean. It could use water from a tap.")
+		Captions.say(self, "The bowl is empty. It can be filled with water from a tap.")
 
 
 func _fill(now: bool) -> void:

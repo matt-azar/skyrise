@@ -1,6 +1,5 @@
 extends Prop
-## The house phone. Four buttons, and somebody answers. Staff are at their desks,
-## wherever those are.
+## The house phone. Four buttons, and somebody answers. The answers are recorded.
 
 var _station: PropStation
 var _receiver: Node3D

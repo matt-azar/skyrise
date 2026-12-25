@@ -1,14 +1,11 @@
 class_name HotelTypewriter
 extends HotelWriting
 ## A typewriter that types. The carriage steps along, the bell warns near the
-## end of a line and Enter throws the carriage back. Words left in it may have
-## an answer under them later. The typist sits at +Z.
+## end of a line and Enter throws the carriage back. The typist sits at +Z.
 
 const ROWS: Array[String] = ["1234567890-", "qwertyuiop", "asdfghjkl;", "zxcvbnm,.?"]
 const STRIKE := Vector3(0, 0.175, -0.028)
 const BELL_AT := 34
-## Seconds alone before somebody answers.
-const WAIT := 22.0
 
 var _carriage: Node3D
 var _paper: MeshInstance3D
@@ -19,9 +16,6 @@ var _letters := ""
 var _space: MeshInstance3D
 var _bar: Node3D
 var _slide: Tween
-var _owed := "" # What is still to be typed when nobody is looking.
-var _is_owed := false # The player wrote something that has no answer yet.
-var _alone := 0.0
 
 
 func _ready() -> void:
@@ -44,31 +38,12 @@ func _ready() -> void:
 	_station.field_of_view = 64.0
 	_station.pressed.connect(_on_pressed)
 	_station.began.connect(func() -> void:
-		_owed = ""
 		if not has_paper:
 			load_paper())
 	_station.finished.connect(func() -> void:
-		_slide_to(0.0, 0.3)
-		_is_owed = _is_owed and has_paper
-		_alone = 0.0
-		set_process(_is_owed))
+		_slide_to(0.0, 0.3))
 	_sheet_handle = handle("Take the paper out", Vector3(0.21, 0.14, 0.05), STRIKE + Vector3(0, 0.12, -0.06), take_sheet)
-	set_process(false)
 	_change_sheet()
-
-
-func capture() -> Variant:
-	if not _owed.is_empty(): # Finish the answer.
-		for letter: String in _owed:
-			HotelSheet.type(lines, letter, kind)
-		_owed = ""
-	return (super() as Dictionary).merged({"owed": _is_owed})
-
-
-func restore(state: Variant) -> void:
-	super(state)
-	_is_owed = state.get("owed", false)
-	set_process(_is_owed)
 
 
 func load_paper() -> void:
@@ -76,13 +51,6 @@ func load_paper() -> void:
 	lines = PackedStringArray([""])
 	sound("hotel_lib_ratchet", STRIKE, -8.0)
 	_change_sheet()
-
-
-func take_sheet(player: Player) -> void:
-	_is_owed = false
-	_owed = ""
-	set_process(false)
-	super(player)
 
 
 func _change_sheet() -> void:
@@ -107,7 +75,6 @@ func _feed() -> void:
 
 
 func _struck(letter: String, fitted: bool) -> void:
-	_is_owed = _station.in_use() or _is_owed
 	if not fitted:
 		sound("hotel_lib_piece", STRIKE, -14.0, 1.6)
 		return
@@ -176,60 +143,3 @@ func _make_keys() -> void:
 		_keys.multimesh.set_instance_transform(i, _homes[i])
 	add_child(_keys)
 	_space = rounded(Vector3(0.17, 0.008, 0.014), 0.003, Vector3(0, 0.041, 0.182), "#1a1b20 r0.25")
-
-
-# --- The answer
-
-
-func _process(delta: float) -> void:
-	if _station.in_use():
-		return
-	var hotel := Hotel.of(self)
-	if hotel != null and hotel.is_watched(to_global(STRIKE + Vector3(0, 0.08, 0))):
-		_alone = minf(_alone, WAIT - 1.5)
-		return
-	_alone += delta
-	if _alone < WAIT:
-		return
-	if _is_owed:
-		_is_owed = false
-		_owed = answer_to("\n".join(lines))
-		if not has_words():
-			_owed = ""
-	if _owed.is_empty():
-		_slide_to(0.0, 0.3)
-		set_process(false)
-		return
-	_alone = WAIT - (0.5 if _owed[0] == "\n" else randf_range(0.09, 0.2))
-	var letter := _owed[0]
-	_owed = _owed.substr(1)
-	if not type(letter):
-		_owed = ""
-
-
-## What somebody types under the player's words.
-static func answer_to(text: String) -> String:
-	var said := text.to_lower()
-	var reply := ""
-	for clue: Array in [
-		["ivy", "she is out. she left you\nthe high scores."],
-		["who are you", "the one who types second."],
-		["who", "only me. i was sitting here\nwhen you came in."],
-		["where", "one floor away. it is always\none floor away."],
-		["hello", "hello. you type very nicely."],
-		["hi ", "hello. you type very nicely."],
-		["chess", "i am not him. he does not\ntype."],
-		["help", "ring the bell at the desk.\ni will come down."],
-		["thank", "you are welcome. come up\nagain."],
-		["2508", "take a sweater."],
-		["love", "that is a good word. i have\nput it somewhere safe."],
-		["the quick brown fox", "he did. the dog has not\nforgotten."],
-		["?", "yes. but not on a weekday."],
-	]:
-		if said.contains(clue[0]):
-			reply = clue[1]
-			break
-	if reply.is_empty():
-		var others: Array[String] = ["i read this twice. i liked\nthe middle.", "you left before the end.", "that is what i would have\nput.", "please go on."]
-		reply = others[absi(hash(text)) % others.size()]
-	return "\n\n" + reply

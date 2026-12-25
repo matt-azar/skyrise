@@ -98,7 +98,7 @@ func glue() -> bool:
 		return false
 	if absf(angle) > FIT:
 		sound("museum_off_shell", CENTER, -12.0, 0.8)
-		Captions.say(self, "The edges don't meet.", 1.5)
+		Captions.say(self, "These edges don't match.", 1.5)
 		return false
 	var piece := _pieces[glued]
 	glued += 1
@@ -106,7 +106,7 @@ func glue() -> bool:
 	create_tween().set_trans(Tween.TRANS_SINE).tween_property(piece, "transform", home, 0.25)
 	sound("museum_off_shell", CENTER, -8.0, 1.1)
 	if glued == PIECES:
-		Captions.say(self, "Whole again, after about eight hundred years. It weighs almost nothing.")
+		Captions.say(self, "The egg is whole. The bird died out about a thousand years ago.")
 		sound("right", CENTER, -14.0)
 		_station.say_hint("The egg is mended")
 	else:

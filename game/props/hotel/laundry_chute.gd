@@ -6,6 +6,7 @@ extends Prop
 const GROUP := &"hotel_hamper"
 const MOUTH := Vector3(0, 2.35, 0)
 const FALLS_EVERY := 170.0
+const FEW := 2 # Another sheet comes down when there are fewer than this.
 
 ## True for the hamper at the bottom.
 @export var bottom := false
@@ -17,7 +18,6 @@ var _tween: Tween
 var _heap: Node3D
 var _heap_handle: Interactable
 var _until_next := 40.0
-var _listened := 0
 
 
 func _ready() -> void:
@@ -39,16 +39,16 @@ func _ready() -> void:
 		elif sheets > 0:
 			_pile(sheets - 1)
 			Hands.of(player).take(HotelSupply.make("sheet"))
-			Captions.say(self, ["Still warm.", "It smells of somebody's soap.", "Initials in the corner. Not anyone's you know."][sheets % 3])
+			Captions.say(self, "A used bed sheet.")
 		else:
-			Captions.say(self, "Empty. It won't be for long."))
+			Captions.say(self, "The hamper is empty."))
 	_pile(sheets)
 	var timer := Timer.new()
 	timer.wait_time = 5.0
 	timer.autostart = true
 	timer.timeout.connect(func() -> void:
 		_until_next -= 5.0
-		if _until_next <= 0.0 and sheets < 6 and HotelFood.is_near(self, 14.0):
+		if _until_next <= 0.0 and sheets < FEW and HotelFood.is_near(self, 14.0):
 			_until_next = FALLS_EVERY
 			arrive(HotelSupply.make("sheet")))
 	add_child(timer)
@@ -86,12 +86,11 @@ func _drop(player: Player) -> void:
 	sound("hotel_hatch", _flap.position, -10.0, 1.3)
 	var hands := Hands.of(player)
 	if hands.item == null:
-		Captions.say(self, ["Dark, and a long way down. Warm air comes up.", "Somebody is humming down there.", "The humming has stopped."][_listened % 3])
-		_listened += 1
+		Captions.say(self, "The chute goes down to the laundry.")
 		return
 	var held := hands.give()
 	sound("hotel_chute", _flap.position, -6.0)
-	Captions.say(self, "Down it goes." if held.id != &"tray" else "That was a tray. Down it goes.")
+	Captions.say(self, "It slides down to the laundry.")
 	await get_tree().create_timer(1.7, false).timeout
 	var hampers := get_tree().get_nodes_in_group(GROUP)
 	if hampers.is_empty():

@@ -12,7 +12,7 @@
     "lines": [
       "The last water towers",
       "Why elevators hum",
-      "A room with no view"
+      "Rooms without windows"
     ]
   },
   "pages": [
@@ -22,14 +22,14 @@
           "kicker": "In this issue"
         },
         {
-          "title": "Look up"
+          "title": "Contents"
         },
         {
           "list": [
             "2   The last water towers",
             "4   Why elevators hum",
             "5   Ask the super",
-            "6   A room with no view"
+            "6   Rooms without windows"
           ]
         },
         {
@@ -37,7 +37,7 @@
           "height": 380
         },
         {
-          "text": "Vantage is printed four times a year for people who live or work above the tenth floor. If you are reading it lower down, you are welcome too."
+          "text": "Vantage is published four times a year for people who live or work above the tenth floor. Subscriptions are $12 a year."
         }
       ]
     },
@@ -53,16 +53,16 @@
           "by": "Words by Ines Calloway"
         },
         {
-          "text": "Most people take them for ruins. They are not. Thousands of wooden tanks still stand on Manhattan roofs, and nearly all of them work every day."
+          "text": "Thousands of wooden water tanks still stand on the roofs of Manhattan, and nearly all of them are in use every day."
         },
         {
           "text": "City water arrives with enough push to climb about six floors. Above that, a building has to help. A pump fills the tank at night, and gravity does the rest."
         },
         {
-          "quote": "A good tank leaks for one day, then never again."
+          "quote": "A new tank leaks for about a day. After that it is tight."
         },
         {
-          "text": "The wood swells when it gets wet and seals itself. No glue, no paint. A tank lasts about thirty years."
+          "text": "The wood swells when it gets wet and closes the gaps, so no glue is needed. A tank lasts about thirty years."
         }
       ]
     },
@@ -73,10 +73,10 @@
           "height": 520
         },
         {
-          "text": "A crew of six can take down an old tank and raise a new one in a single day. By dinner it is filling. By morning nobody in the building knows it changed."
+          "text": "A crew of six can take down an old tank and raise a new one in a single day. It is filled overnight, and tenants usually have water again by morning."
         },
         {
-          "text": "I asked the foreman if he ever signs his work. He laughed. \"Inside,\" he said. \"Under the waterline. Where else?\""
+          "text": "The foreman told me his crew replaces about two hundred tanks a year. Most of the cedar comes from Oregon."
         }
       ]
     },
@@ -96,10 +96,10 @@
           "text": "An elevator car is balanced by a weight that is a little heavier than the car. When you ride up alone, the motor is mostly holding the weight back."
         },
         {
-          "text": "That is the hum. It is the sound of a machine working not to go too fast."
+          "text": "The hum comes from the motor and its brake, and it travels down the cables into the car."
         },
         {
-          "text": "Listen for the note. An empty car hums higher than a full one. If you are alone and it hums low, take the stairs."
+          "text": "If the hum changes suddenly, or you hear a scraping noise, tell the building. A worn guide shoe is cheap to replace."
         }
       ]
     },
@@ -112,7 +112,7 @@
           "title": "Your questions"
         },
         {
-          "quote": "There is a warm patch on my wall."
+          "quote": "There is a warm patch on my wall. What is it?"
         },
         {
           "text": "That is a hot water riser. Do not hang a painting there."
@@ -121,33 +121,33 @@
           "quote": "Which windows can I open?"
         },
         {
-          "text": "Above the tenth floor, none of them. Below it, ask first."
+          "text": "Above the tenth floor, none of them. Below it, check your lease."
         },
         {
-          "quote": "Somebody keeps leaving the lights on upstairs."
+          "quote": "The lights upstairs are on all night. Can I complain?"
         },
         {
-          "text": "We have looked into this. There is nobody upstairs. We have stopped looking into it."
+          "text": "Yes, to the managing agent. Many offices leave them on for the cleaners."
         }
       ]
     },
     {
       "blocks": [
         {
-          "kicker": "Last look"
+          "kicker": "Interiors"
         },
         {
-          "title": "A room with no view"
+          "title": "Rooms without windows"
         },
         {
           "art": "windows",
           "height": 450
         },
         {
-          "text": "Every tall building has one: a room in the core with no window at all. Ours has a chair, a lamp and a telephone. The lease describes it as \"storage.\""
+          "text": "Most tall buildings have rooms in the core with no windows at all. They are cheap to rent and stay the same temperature all year."
         },
         {
-          "text": "I sat there for an hour. It was the quietest hour I have had in New York."
+          "text": "Use two or three lamps in place of one ceiling light, and paint the wall opposite the door a pale color."
         }
       ]
     }

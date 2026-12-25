@@ -2,7 +2,7 @@ class_name MobyMastheadCorpusants
 extends Prop
 ## The links of the mainmast's lightning rod, brought to the gallery, and the corpusants
 ## that come to the yardarms and mastheads when somebody holds them. Once in a great
-## while they come by themselves.
+## while they come by themselves, and then without thunder or voices.
 
 ## The yards: which mast, height above the deck, half their length and how far ahead of the mast
 ## they hang. They follow YARDS in tools/assets/moby_ship_meshes.py, as do the masts.
@@ -27,7 +27,7 @@ var _hum: AudioStreamPlayer3D
 var _left := 0.0
 var _voice: Voice
 var _far: Voice
-var _next := 200.0
+var _next := 900.0
 var _lines := 0
 var _chain: Node3D
 var _was_burning := false
@@ -106,7 +106,7 @@ func _plan_place() -> Vector3:
 
 
 ## Lights them. They burn for a while and go out by themselves.
-func call_down(seconds := BURNS) -> void:
+func call_down(seconds := BURNS, thunder := true) -> void:
 	_left = maxf(_left, seconds)
 	if burning > 0.0:
 		return
@@ -114,7 +114,8 @@ func call_down(seconds := BURNS) -> void:
 	_flames.show()
 	_lamp.visible = true
 	_hum.play()
-	sound("moby_masthead_thunder", Vector3(4, 4, 12), -8.0)
+	if thunder:
+		sound("moby_masthead_thunder", Vector3(4, 4, 12), -8.0)
 	fact("moby_corpusants")
 
 
@@ -149,12 +150,11 @@ func _process(delta: float) -> void:
 	else:
 		_next -= delta
 		if _next <= 0.0:
-			_next = randf_range(260.0, 520.0)
+			_next = randf_range(900.0, 1800.0)
 			var player := get_viewport().get_camera_3d()
 			# By themselves, only for somebody up here or on the deck.
 			if player != null and player.global_position.distance_to(global_position) < 22.0 and player.global_position.z > 1.0 and player.global_position.y > global_position.y - 6.0:
-				call_down()
-				_far.speak("moby_masthead/corpusants")
+				call_down(BURNS, false)
 
 
 func _speak() -> void:

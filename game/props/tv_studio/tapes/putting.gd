@@ -121,7 +121,7 @@ func _roll(delta: float) -> void:
 			_speed = Vector2.ZERO
 			_ball.hide()
 			sound("tv_cup", Vector3(CUP.x, 0.05, 0), -4.0)
-			Captions.say(self, ["In.", "In again. The carpet leans that way.", "Three. Somebody claps, a floor away."][mini(_streak, 3) - 1])
+			Captions.say(self, "In." if _streak == 1 else "In. %d in a row." % _streak)
 			_rest = 0.0
 	else:
 		_rest += delta

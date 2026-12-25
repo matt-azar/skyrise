@@ -3,13 +3,8 @@
 
   tools/audio/haunted_under.py            Make everything
   tools/audio/haunted_under.py chime bell Only these
-
-The whispers are lines of speech with the voice taken out, so they need Kokoro
-(see voices.py). Without it they are left as they are.
 """
-import os
 import sys
-from pathlib import Path
 
 from synth import *
 
@@ -182,45 +177,12 @@ def knocker():
     return room(mix(1.0, *[(t, ring(240, WOOD, 0.25) + ring(900, METAL, 0.25) * 0.15, 1) for t in (0, 0.28, 0.56)]), 0.7, 0.35)
 
 
-WHISPERS = [
-    ("af_nicole", "This way. This way. No, not that way. Follow the moth. It knows the way out."),
-    ("bf_emma", "Who has the lantern? Did you bring the lantern? Hold it up, let us see you."),
-    ("am_onyx", "Seven in the family, and room for one more. Left, and left, and left again."),
-    ("bm_george", "Mind your step. We used to have a street here. We used to have such a view."),
-]
-
-
-def loop_whispers():
-    """Speech turned to breath: each line's loudness in twenty bands, given to noise."""
-    from kokoro_onnx import Kokoro
-    from scipy.signal import resample_poly
-    folder = Path(os.environ.get("KOKORO", Path.home() / ".cache/skyrise-tools"))
-    kokoro = Kokoro(str(folder / "kokoro-v1.0.onnx"), str(folder / "voices-v1.0.bin"))
-    n = 20.0
-    out = silence(n)
-    edges = np.geomspace(260, 9000, 21)
-    for i, (voice, words) in enumerate(WHISPERS):
-        said, rate = kokoro.create(words, voice=voice, speed=0.85, lang="en-us")
-        said = resample_poly(said, RATE, rate)
-        breath = np.zeros(len(said))
-        for low, high in zip(edges, edges[1:]):
-            loud = band(np.abs(band(said, low, high)), high=28)
-            breath += band(dice.uniform(-1, 1, len(said)), low, high) * np.maximum(loud, 0) * (1 + high / 2500)
-        breath /= np.max(np.abs(breath)) + 1e-9
-        out += mix(n, (i * 4.6 + 0.2, breath, 0.8))
-    return seamless(out, 0.6)
-
-
 def main():
     wanted = sys.argv[1:]
     for name, made in list(globals().items()):
         if callable(made) and getattr(made, "__module__", "") == "__main__" and name not in ("main", "grind", "thud") and (not wanted or name in wanted):
             file = "loop_haunted_under_" + name[5:] if name.startswith("loop_") else "haunted_under_" + name
-            try:
-                save(file, made(), 0.7)
-            except ImportError as problem:
-                print("left out", file, problem)
-                continue
+            save(file, made(), 0.7)
             print("made", file)
 
 

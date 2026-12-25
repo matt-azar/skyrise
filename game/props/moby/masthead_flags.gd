@@ -215,11 +215,11 @@ func _process(delta: float) -> void:
 			_tell = 7.0
 			sound("moby_masthead_hoist", SHIP_HEAD - Vector3(0, 2, 0), -6.0, 0.9)
 			if _station.in_use():
-				Captions.say(self, "The ship is answering.", 3.0)
+				Captions.say(self, "The ship is hoisting an answer.", 3.0)
 	if _tell > 0.0:
 		_tell -= delta
 		if _tell <= 0.0 and _station.in_use():
-			Captions.say(self, "She makes: “" + answer.replace("*", "") + ".”" if answer != "*" else "Her own flag, and nothing else.", 5.0)
+			Captions.say(self, "The ship’s answer: “" + answer.replace("*", "") + ".”" if answer != "*" else "The ship shows only her own flag.", 5.0)
 
 
 func _place() -> void:

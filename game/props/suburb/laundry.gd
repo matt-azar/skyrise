@@ -66,11 +66,11 @@ func _take(i: int, player: Player) -> void:
 	Blocks.add_mesh(held, "Cloth", Blocks.rounded_mesh(Vector3(0.28, 0.05, 0.22), 0.02, "#f1efe8 r0.95"), Vector3(0, 0.03, 0))
 	Blocks.add_mesh(held, "Collar", Blocks.rounded_mesh(Vector3(0.12, 0.02, 0.05), 0.008, "#e4e2da r0.95"), Vector3(0, 0.062, -0.06))
 	held.verb = "Smell"
-	held.on_use = func(_who: Player) -> void: Captions.say(self, "Soap. A little paint.")
+	held.on_use = func(_who: Player) -> void: Captions.say(self, "It smells of soap.")
 	Hands.of(player).take(held)
 
 
-## Somebody keeps up with the washing.
+## Hangs the shirts again.
 func _hang_again() -> void:
 	if _taken.is_empty() or SuburbTown.of(self).distance_to_player(self) < 5.0:
 		return

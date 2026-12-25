@@ -1,6 +1,6 @@
 extends Prop
 ## A freestanding wall of small doors, locks and bells. Each does what it looks
-## like, and what is behind each door is smaller than it should be.
+## like.
 
 ## Doors: name, hinge x, y, width, height, paint, sound, prompt.
 const DOORS: Array[Array] = [
@@ -30,7 +30,7 @@ func _ready() -> void:
 	remember()
 	for door: Array in DOORS:
 		_place_door(self, door, 0.0)
-	# Inside the creaking door is a smaller one, and inside that a smaller one still.
+	# Inside the creaking door is a smaller one, and inside that a smaller one.
 	_place_door(self, ["inner", -0.64, 0.7, 0.34, 0.68, "#e2d8c2 r0.4", "tv_foley_creak", "the smaller door"], -0.1)
 	_place_door(self, ["inmost", -0.58, 0.78, 0.22, 0.44, "#c9652a r0.4", "tv_foley_creak", "the smallest door"], -0.15)
 	_light_behind()
@@ -89,7 +89,7 @@ func _describe() -> void:
 
 
 func _light_behind() -> void:
-	# Pantry: three jars on a shelf. Shutter: a painted dusk with one lit window.
+	# Pantry: three jars on a shelf. Shutter: a painted dusk.
 	for i: int in 3:
 		cylinder(0.045, 0.13, Vector3(-1.3 + i * 0.13, 1.22, -0.03), ["#c79a3a r0.2", "#c9652a r0.2", "#2f6f73 r0.2"][i])
 		cylinder(0.047, 0.02, Vector3(-1.3 + i * 0.13, 1.29, -0.03), "#b08a45 r0.3 m1")

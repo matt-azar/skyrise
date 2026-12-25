@@ -44,7 +44,7 @@ func _ready() -> void:
 		if not _flying:
 			set_process(false))
 	words("A.V.          I.", 0.034, Vector3(-0.47, 1.93, 0.032), Color("d8d4c4"), "hand")
-	words("2", 0.07, Vector3(-0.405, 1.86, 0.032), Color("d8d4c4"), "hand") # Ivy has needed 2 for some time.
+	words("2", 0.07, Vector3(-0.405, 1.86, 0.032), Color("d8d4c4"), "hand")
 	_sum = words("", 0.07, Vector3(-0.535, 1.86, 0.032), Color("efeadb"), "hand")
 	_chalk = words("", 0.036, Vector3(0.47, 1.95, 0.032), Color("d8d4c4"), "hand")
 	_chalk.vertical_alignment = VERTICAL_ALIGNMENT_TOP
@@ -187,13 +187,13 @@ func _land(to: Vector2) -> void:
 	if left < 0:
 		left = _before
 		visits.append(0)
-		words_now += ". Too many. Back to %d." % left
+		words_now += ". That is too many. Back to %d." % left
 		while darts.size() < 3: # The visit is over.
 			darts.append([0.0, -9.0, 0])
 		_before = left
 	elif left == 0:
 		wins += 1
-		words_now += ". Out. Ivy still needs 2."
+		words_now += ". You are out, and the game is won."
 		visits.clear()
 		left = START
 		_before = START
@@ -204,7 +204,7 @@ func _land(to: Vector2) -> void:
 		words_now += ". That makes %d." % (_before - left)
 		_before = left
 	if points == 0 and words_now == "0":
-		words_now = "Nothing." if on_board else "The wall."
+		words_now = "No score." if on_board else "The dart hit the wall."
 	Captions.say(self, words_now, 1.8)
 	fact("penthouse.darts")
 	_show()

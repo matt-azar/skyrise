@@ -128,7 +128,7 @@
     {"id": "camera_mail", "kind": "security_camera", "at": [-9, -5.4], "y": 2.75, "yaw": 180, "set": {"feed": "Mail room", "order": 3, "pan": 36.0, "tilt": 20.0}},
     {"id": "camera_west", "kind": "security_camera", "at": [-8.4, 0.6], "y": 2.75, "yaw": -90, "set": {"feed": "West wing", "order": 4, "pan": -18.0, "tilt": 22.0}},
     {"id": "camera_east", "kind": "security_camera", "at": [8.4, 0.6], "y": 2.75, "yaw": 90, "set": {"feed": "East wing", "order": 5, "pan": 18.0, "tilt": 22.0}},
-    {"id": "camera_service", "kind": "security_camera", "at": [7.6, -6.2], "y": 2.75, "yaw": -90, "set": {"feed": "Service hall", "order": 6, "pan": -26.0, "tilt": 14.0, "stray": 6.0}},
+    {"id": "camera_service", "kind": "security_camera", "at": [7.6, -6.2], "y": 2.75, "yaw": -90, "set": {"feed": "Service hall", "order": 6, "pan": -26.0, "tilt": 14.0}},
     {"id": "piano", "kind": "grand_piano", "at": [-15, 10.5]},
     {"id": "news_kiosk", "kind": "news_kiosk", "at": [16.4, 10.5], "yaw": -90},
     {"id": "weighing_machine", "kind": "weighing_machine", "at": [-7, 1.86]},

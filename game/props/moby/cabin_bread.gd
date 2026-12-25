@@ -1,6 +1,6 @@
 class_name MobyCabinBread
 extends Prop
-## The bread barge. Its biscuits have been to sea before, and have passengers.
+## The bread barge. Its biscuits have weevils in them.
 ## The barge is the prop's boxes.
 
 @export var top := 1.08
@@ -33,8 +33,6 @@ func _take(player: Player) -> void:
 	Hands.of(player).take(held)
 	_taken += 1
 	sound("moby_cabin_plate", Vector3(0, top, 0), -14.0, 0.8)
-	if _taken == 1:
-		Captions.say(self, "It is heavier than it was. Something in it leans to one side.")
 
 
 func _use(player: Player, held: Held) -> void:
@@ -46,11 +44,11 @@ func _use(player: Player, held: Held) -> void:
 		await get_tree().create_timer(0.6, false).timeout
 		if is_inside_tree() and is_instance_valid(player):
 			Sounds.play(player, "moby_cabin_weevils", Vector3.UP * 0.9, -6.0)
-			Captions.say(self, ["Eleven weevils leave, in order of rank.", "Four weevils leave. The rest have paid through to Spring.", "One weevil comes out, looks at you, and goes back in."][(_taken - 1) % 3])
+			Captions.say(self, ["Eleven weevils fall out.", "Four weevils fall out.", "One weevil falls out."][(_taken - 1) % 3])
 		return
 	held.data.bites += 1
 	Sounds.play(player, "bite", Vector3.UP * 1.5, -6.0, 0.7)
 	held.scale = Vector3.ONE * (1.0 - 0.22 * int(held.data.bites))
 	if int(held.data.bites) >= 3:
 		Hands.of(player).discard()
-		Captions.say(self, "That was a year old, and is now yours.")
+		Captions.say(self, "It was dry and tasted of flour.")

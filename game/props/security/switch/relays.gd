@@ -1,5 +1,5 @@
 extends Prop
-## A rack of relays that clicks to itself. Press one and it clicks back.
+## A rack of relays. Press some and the rack repeats the clicks.
 
 @export var number := 1
 @export var sings := false
@@ -60,7 +60,7 @@ func set_power(id: String, on: bool) -> void:
 func _press(_player: Player) -> void:
 	sound("security_switch_relay", Vector3(randf_range(-0.3, 0.3), 1.3, 0.3), -2.0, randf_range(0.9, 1.1))
 	if not is_on:
-		Captions.say(self, "It clicks, and that is all. This rack has no fuse.")
+		Captions.say(self, "This rack has no power. Its fuse is out.")
 		return
 	_pressed += 1
 	_waiting += 1
@@ -70,6 +70,6 @@ func _press(_player: Player) -> void:
 		return
 	answered = _pressed
 	_pressed = 0
-	for i: int in answered + (1 if answered == 3 else 0):
+	for i: int in answered:
 		sound("security_switch_relay", Vector3(0, 1.7, 0.3), -5.0, 0.8)
 		await get_tree().create_timer(0.24, false).timeout

@@ -18,14 +18,14 @@ const PLACES: Dictionary[String, Array] = {
 	"fitness": ["gym", "disco", "road", "clouds"], "training": ["office", "corridor", "kitchen", "office"],
 }
 const PRAISE: Dictionary[String, Array] = {
-	"horror": ["\"I had to sit down.\"", "\"I slept with the store on.\"", "\"Nobody screamed. That was worse.\""],
-	"scifi": ["\"It takes place in the future.\"", "\"The buttons all light up.\"", "\"My eyes were open throughout.\""],
-	"romance": ["\"I called my sister.\"", "\"There was one kiss. It was fine.\"", "\"Bring soup.\""],
-	"action": ["\"So many doors kicked.\"", "\"The car is very good in it.\"", "\"I stood up twice.\""],
-	"comedy": ["\"I breathed out through my nose.\"", "\"My uncle is in it.\"", "\"Pants, at last.\""],
-	"family": ["\"The children sat still. Too still.\"", "\"Again. Again. Again.\"", "\"I also cried.\""],
-	"fitness": ["\"My knees have questions.\"", "\"I watched it lying down.\"", "\"Denise is right.\""],
-	"training": ["\"Required.\"", "\"Section four was my favorite.\"", "\"I am certified now.\""],
+	"horror": ["\"Very frightening.\"", "\"The best horror film this year.\"", "\"Do not watch it alone.\""],
+	"scifi": ["\"Exciting from start to finish.\"", "\"The effects are superb.\"", "\"Clever and well acted.\""],
+	"romance": ["\"A lovely film.\"", "\"Bring a handkerchief.\"", "\"Two fine performances.\""],
+	"action": ["\"Nonstop action.\"", "\"The chase is terrific.\"", "\"Hard to beat.\""],
+	"comedy": ["\"The funniest film of the year.\"", "\"I laughed all the way.\"", "\"Fun for everyone.\""],
+	"family": ["\"Our children loved it.\"", "\"Good songs.\"", "\"For the whole family.\""],
+	"fitness": ["\"Easy to follow.\"", "\"I do it every morning.\"", "\"Good for beginners.\""],
+	"training": ["\"Clear and useful.\"", "\"We show it to all new staff.\"", "\"Worth the time.\""],
 }
 
 enum Mode {EMPTY, PLAYING, PAUSED, FORWARD, BACK, LIVE}
@@ -128,15 +128,14 @@ func _draw() -> void:
 			if live != null:
 				draw_texture_rect(live, a, false, Color(0.75, 0.85, 0.8))
 			var now := Time.get_time_dict_from_system()
-			_osd("TUESDAY  %02d:%02d:%02d" % [now.hour, now.minute, now.second], Vector2(24, 340))
+			_osd("%02d:%02d:%02d" % [now.hour, now.minute, now.second], Vector2(24, 340))
 			_osd("CAM 4", Vector2(390, 40))
 			_noise(a, 5, 0.12)
 			return
 	if at >= length - 0.01 and mode != Mode.BACK:
 		draw_rect(a, Color("101014"))
 		Art.write(self, "THE END", "deco", 58, Vector2(240, 130), Color("f8efdc"))
-		Art.write(self, "Please rewind for the next person.", "serif", 26, Vector2(240, 200), Color("c8b8a0"))
-		Art.write(self, "There may be a next person.", "serif", 20, Vector2(240, 236), Color("7a7068"))
+		Art.write(self, "Please rewind this tape.", "serif", 26, Vector2(240, 200), Color("c8b8a0"))
 	elif not tape.has("film"):
 		_draw_trailer(a)
 	elif _film.stream == null:
@@ -170,7 +169,7 @@ func _draw_trailer(a: Rect2) -> void:
 		draw_rect(a, p[3])
 		for i: int in 5:
 			draw_arc(Vector2(240, 150), 92 - i * 16, t * (4 + i) + i, t * (4 + i) + i + 4.4, 32, p[4].lerp(p[2], i / 5.0), 9.0, true)
-		Art.write(self, "THIRD FLOOR PICTURES", "sign", 32, Vector2(240, 290), Color(p[4], clampf(t * 3.0, 0, 1)), 400)
+		Art.write(self, "MERIDIAN PICTURES", "sign", 32, Vector2(240, 290), Color(p[4], clampf(t * 3.0, 0, 1)), 400)
 	elif at < TITLE_FROM:
 		_draw_shot(a, p, int((at - SHOTS_FROM) / SHOT), fmod(at - SHOTS_FROM, SHOT))
 	elif at < END_FROM:
@@ -181,11 +180,11 @@ func _draw_trailer(a: Rect2) -> void:
 		Art.headline(self, tape.title, tape.font, Rect2(30, 22, 420, 130), p[4], p[3], 2, 0.2)
 		if t > 1.4:
 			draw_rect(Rect2(0, 312, 480, 48), p[3])
-			Art.write(self, "NOW ON A SHELF NEAR YOU", "sign", 26, Vector2(240, 336), p[4])
+			Art.write(self, "NOW ON VIDEO", "sign", 26, Vector2(240, 336), p[4])
 	else:
 		draw_rect(a, Color.BLACK)
-		Art.write(self, "This program was recorded", "typed", 24, Vector2(240, 160), Color("c8c0b0"))
-		Art.write(self, "in front of nobody.", "typed", 24, Vector2(240, 196), Color("c8c0b0"))
+		Art.write(self, "Distributed by", "typed", 24, Vector2(240, 160), Color("c8c0b0"))
+		Art.write(self, "Meridian Home Video", "typed", 24, Vector2(240, 196), Color("c8c0b0"))
 
 
 func _draw_shot(a: Rect2, p: PackedColorArray, number: int, t: float) -> void:
@@ -211,7 +210,7 @@ func _draw_shot(a: Rect2, p: PackedColorArray, number: int, t: float) -> void:
 			Art.star(self, star, Vector2(240, 95), 56, p, at)
 			var praise: Array = PRAISE[tape.section]
 			Art.paragraph(self, praise[_seed % praise.size()], "serif_bold", 34, Rect2(40, 178, 400, 110), p[4])
-			Art.write(self, "- somebody who was here", "serif", 22, Vector2(240, 306), Color("d8ccb8"))
+			Art.write(self, "- The Evening Post", "serif", 22, Vector2(240, 306), Color("d8ccb8"))
 		_: # Everyone at once.
 			Art.scene(self, _shots[3], a, p, at * 1.6, s)
 			for i: int in 6:

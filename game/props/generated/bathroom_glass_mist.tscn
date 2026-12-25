@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 16e976080c788e8c0e750df2fa0b27d0 as 2f677ddff4cfebdc2d1e182a4bcace32
+; built from f4ac918a40c1fb4daceed35d2885c138 as 2f677ddff4cfebdc2d1e182a4bcace32
 
 [ext_resource type="Script" path="res://game/props/penthouse/bedroom_fog.gd" id="ext_1"]
 

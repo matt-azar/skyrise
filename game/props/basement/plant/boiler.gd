@@ -99,7 +99,7 @@ func _build_door(side: int) -> void:
 	_doors.append(handle("Open fire door", Vector3(0.84, 0.66, 0.12), middle, func(_player: Player) -> void: _swing(side, not open[side]), hinge))
 	var mouth := handle("Look into the fire", Vector3(MOUTH.x, MOUTH.y, 0.06), Vector3(x, HIGH, 0.21), func(_player: Player) -> void:
 		if not feed(side):
-			Captions.say(self, "White hot at the back. It pulls at your sleeve." if fires[side] > 0.5 else "Burning low. It wants coal."))
+			Captions.say(self, "The fire is burning well." if fires[side] > 0.5 else "The fire is low. It needs coal."))
 	mouth.enabled = false
 	_feeds.append(mouth)
 
@@ -135,7 +135,7 @@ func _process(delta: float) -> void:
 			light += fires[side]
 			_beds[side].set_shader_parameter(&"strength", fires[side])
 		var loaded := Hands.has(self, "plant_coal") or (Hands.carried(self) is PlantShovel and (Hands.carried(self) as PlantShovel).full)
-		_feeds[side].prompt = "Throw it in" if loaded else "Look into the fire"
+		_feeds[side].prompt = "Throw in the coal" if loaded else "Look into the fire"
 	var flicker := 0.85 + 0.15 * sin(Time.get_ticks_msec() * 0.011 + number) * sin(Time.get_ticks_msec() * 0.0173)
 	_light.light_energy = lerpf(_light.light_energy, (1.3 + light * 3.0) * flicker, 1.0 - exp(-8.0 * delta))
 	_light.omni_range = 5.5 + light * 3.5

@@ -1,5 +1,5 @@
 extends Prop
-## Twelve lockers. Most are empty. Number 11 wants its key.
+## Twelve lockers. Number 11 needs its key.
 
 const DOOR := Vector2(0.37, 0.856)
 const NAMES: Array[String] = ["GUS", "BEA", "LEN", "RAY", "OTTO", "RUTH", "JUNE", "WALT", "SAL", "LEW", "IVY", ""]
@@ -77,7 +77,7 @@ func _use(_player: Player, i: int) -> void:
 	if i + 1 == LOCKED and not unlocked:
 		if not Hands.has(self, "bowling_key:11"):
 			sound("bowling_locked", _hinges[i].position + Vector3(0.3, 0.4, 0), -8.0)
-			Captions.say(self, "Locked. The only one that is.")
+			Captions.say(self, "This locker is locked.")
 			return
 		unlocked = true
 		Hands.of(_player).discard()
@@ -105,16 +105,16 @@ func _fill(i: int) -> void:
 			handle("Chalk your hands", Vector3(0.12, 0.12, 0.14), Vector3(0.02, 0.76, 0.04), func(player: Player) -> void:
 				dust.restart()
 				Sounds.play(player, "bowling_brush", Vector3(0, 1.2, 0), -14.0, 1.5)
-				Captions.say(self, "Better grip. Somebody else's fingerprints."), root)
+				Captions.say(self, "Your hands are dry now."), root)
 		4:
 			_bag(things, Vector3(0, 0.002, 0.01))
 			handle("Unzip the bag", Vector3(0.32, 0.3, 0.26), Vector3(0, 0.15, 0.02), func(player: Player) -> void:
 				Sounds.play(player, "bowling_paper", Vector3(0, 0.8, 0), -10.0, 0.7)
-				Captions.say(self, "No ball. The bag has kept its shape."), root)
+				Captions.say(self, "The bag is empty."), root)
 		5:
 			things.tube([Vector3(-0.13, 0.6, 0), Vector3(0, 0.655, 0), Vector3(0.13, 0.6, 0), Vector3(-0.13, 0.6, 0)], 0.0022, "chrome", 5)
 		6:
-			var photo := BowlingPicture.make("photo_pin_pals", Vector2(0.15, 0.122), "Look at the photograph", "First place, and it only took nine years.")
+			var photo := BowlingPicture.make("photo_pin_pals", Vector2(0.15, 0.122), "Look at the photograph", "Pin Pals, 1971. First place.")
 			root.add_child(photo)
 			photo.position = Vector3(-0.02, 0.42, -0.158)
 			photo.rotation.z = 0.05
@@ -128,7 +128,7 @@ func _fill(i: int) -> void:
 				things.rounded(Vector3(0.15, 0.022, 0.2 - fold * 0.008), 0.01, Vector3(0.07, 0.014 + fold * 0.023, 0.01), "#efe8d6 r0.95" if fold % 2 else "#d9cfb8 r0.95")
 			handle("Open the thermos", Vector3(0.1, 0.28, 0.1), Vector3(-0.09, 0.14, 0), func(player: Player) -> void:
 				Sounds.play(player, "slurp", Vector3(0, 1.4, 0), -12.0)
-				Captions.say(self, "Coffee. Still hot. Two sugars."), root)
+				Captions.say(self, "There is some cold coffee left."), root)
 		9:
 			things.lathe([Vector2(0, 0), Vector2(0.034, 0), Vector2(0.044, 0.13), Vector2(0.04, 0.15), Vector2(0.026, 0.178), Vector2(0.026, 0.186), Vector2(0.02, 0.19), Vector2(0.02, 0.215), Vector2(0, 0.218)], Vector3(0.06, 0.71, 0.0), "chrome")
 			for side: float in [-1.0, 1.0]:
@@ -148,7 +148,7 @@ func _fill(i: int) -> void:
 		12:
 			things.box(Vector3(0.16, 0.22, 0.004), Vector3(0, 0.44, -0.156), "#dfe6e8 r0.02 m1")
 			handle("Look in the mirror", Vector3(0.2, 0.26, 0.04), Vector3(0, 0.44, -0.14), func(_player: Player) -> void:
-				Captions.say(self, "The locker room, mostly."), root)
+				Captions.say(self, "The mirror needs cleaning."), root)
 	var made := things.build()
 	if made.get_surface_count() > 0:
 		part(made, Vector3.ZERO, root)
@@ -199,6 +199,6 @@ func _shirt(to: BowlingAssembly, name_on_it: String, main: String, trim: String,
 	for i: int in 5:
 		to.cylinder(0.0045, 0.003, Vector3(0.007, top - 0.085 - i * 0.068, 0.0402), "#b08a3c r0.28 m1", Vector3(90, 0, 0), 10)
 	to.text(name_on_it, 0.05, Vector3(0.08, top - 0.12, 0.0385), trim, "script")
-	if new: # Still has the store's tag on.
+	if new: # It still has the store's tag on.
 		to.tube([Vector3(-0.15, top - 0.16, 0.03), Vector3(-0.152, top - 0.2, 0.045)], 0.0008, "#efe8d6 r0.9", 4)
 		to.box(Vector3(0.028, 0.045, 0.001), Vector3(-0.152, top - 0.222, 0.046), "#efe8d6 r0.9", Vector3(0, 0, 6))

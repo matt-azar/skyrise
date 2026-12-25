@@ -16,7 +16,7 @@ static func build() -> Node3D:
 	Blocks.add_mesh(fan, "Stick", Blocks.box_mesh(Vector3(0.012, 0.2, 0.005), "#8d6a44 r0.8"), Vector3(0, 0.1, 0))
 	for way: float in [0.0, PI]:
 		var label := Label3D.new()
-		label.text = "MERROW\n& DAUGHTER\nKeep Cool" if way == 0.0 else "Think it over"
+		label.text = "MERROW\n& DAUGHTER\nUndertakers" if way == 0.0 else "With our\ncompliments"
 		label.font = Lettering.font("serif_bold")
 		label.font_size = 48
 		label.outline_size = 0

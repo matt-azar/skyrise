@@ -32,7 +32,7 @@ func _ready() -> void:
 	handle("Open the valve", Vector3(0.12, 0.12, 0.1), Vector3(-0.1, 0.86, 0.21), func(_player: Player) -> void:
 		create_tween().tween_property(_wheel, "rotation:z", _wheel.rotation.z + PI, 0.5)
 		if pressure < 4.0:
-			Captions.say(self, "Nothing left in the tank.")
+			Captions.say(self, "The tank is empty.")
 			return
 		sound("museum_lab_hiss", Vector3(-0.1, 0.86, 0.2), -10.0 + pressure * 0.06)
 		create_tween().tween_property(self, "pressure", 0.0, 1.5)

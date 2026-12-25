@@ -7,7 +7,7 @@
    "after": [
     "voice"
    ],
-   "note": "Counts the rooms. We come up one over.",
+   "note": "Night desk, downstairs.",
    "held": "watchman_held",
    "nodes": {
     "start": {
@@ -24,7 +24,7 @@
        "to": "filling"
       },
       {
-       "text": "Just somebody who picked up.",
+       "text": "I'm just answering the phones.",
        "to": "somebody"
       }
      ]
@@ -47,15 +47,15 @@
      ],
      "answers": [
       {
-       "text": "You can see me?",
+       "text": "What's in it?",
        "to": "see"
       },
       {
-       "text": "Is anyone else on there?",
+       "text": "Who sent it?",
        "to": "else"
       },
       {
-       "text": "Where did they all go?",
+       "text": "Has anyone else come for it?",
        "to": "gone"
       }
      ]
@@ -84,11 +84,11 @@
      ],
      "answers": [
       {
-       "text": "I'll wave.",
+       "text": "I'll come down.",
        "to": "yes"
       },
       {
-       "text": "Come up. Bring a cup.",
+       "text": "Could you send it up?",
        "to": "up"
       }
      ]
@@ -97,24 +97,24 @@
      "says": [
       "watchman_9"
      ],
-     "log": "Will wave. Tell him he's doing fine."
+     "log": "Tape delivery at the lobby desk. Sign for it before 6."
     },
     "up": {
      "says": [
       "watchman_10"
      ],
-     "log": "Wants a chair saved. Not that one."
+     "log": "Tape delivery coming up on the freight elevator."
     }
    }
   },
   {
    "id": "odette",
    "name": "Odette",
-   "place": "Didn't say",
+   "place": "Uptown",
    "after": [
     "record"
    ],
-   "note": "Wants a record. Don't promise a date.",
+   "note": "Record request.",
    "nodes": {
     "start": {
      "says": [
@@ -126,7 +126,7 @@
        "to": "notsee"
       },
       {
-       "text": "Who are the Alder Sisters?",
+       "text": "Who is Odile Farrow?",
        "to": "who"
       }
      ]
@@ -149,11 +149,11 @@
      ],
      "answers": [
       {
-       "text": "How does it go?",
+       "text": "Which side is it on?",
        "to": "sing"
       },
       {
-       "text": "How do you know it already?",
+       "text": "What's your sister's name?",
        "to": "how"
       },
       {
@@ -186,11 +186,11 @@
      ],
      "answers": [
       {
-       "text": "You're on the list.",
+       "text": "I'll read it out.",
        "to": "list"
       },
       {
-       "text": "What's today's date, where you are?",
+       "text": "It may be a while.",
        "to": "date"
       }
      ]
@@ -199,13 +199,13 @@
      "says": [
       "odette_9"
      ],
-     "log": "Nine Quiet Rooms, Alder Sisters. When it's out."
+     "log": "The Coat Check Waltz, Odile Farrow. For Frances, from Odette."
     },
     "date": {
      "says": [
       "odette_10"
      ],
-     "log": "Nine Quiet Rooms. Not out until spring. Which spring?"
+     "log": "The Coat Check Waltz, Odile Farrow. For Frances, before 2."
     }
    }
   },
@@ -216,16 +216,12 @@
    "after": [
     "bulletin"
    ],
-   "note": "Accounts. Still in the meeting.",
+   "note": "Accounts department.",
    "held": "gerald_held",
    "nodes": {
     "start": {
      "says": [
-      "gerald_1",
-      {
-       "if": "fact:floor_entered:30",
-       "say": "gerald_1b"
-      }
+      "gerald_1"
      ],
      "answers": [
       {
@@ -233,7 +229,7 @@
        "to": "radio"
       },
       {
-       "text": "What's the matter, Gerald?",
+       "text": "What can I do for you?",
        "to": "matter"
       }
      ]
@@ -250,11 +246,11 @@
      ],
      "answers": [
       {
-       "text": "Where did she go?",
+       "text": "How late will you be there?",
        "to": "where"
       },
       {
-       "text": "What was the most important thing?",
+       "text": "What do you like?",
        "to": "thing"
       }
      ]
@@ -281,12 +277,11 @@
        "to": "home"
       },
       {
-       "text": "Finish the sentence yourself.",
-       "to": "finish",
-       "echo": "ivy_echo_finish"
+       "text": "Good luck with March.",
+       "to": "finish"
       },
       {
-       "text": "Stay a little longer.",
+       "text": "I'll play an organ record.",
        "to": "stay"
       }
      ]
@@ -295,30 +290,30 @@
      "says": [
       "gerald_7"
      ],
-     "log": "Going home. Has trouble with the coats."
+     "log": "Accounts, 30. Wants piano, no singing."
     },
     "finish": {
      "says": [
       "gerald_8"
      ],
-     "log": "Finishing a sentence for Joan. Drafting."
+     "log": "Accounts, 30. Working until 2. Wants piano, no singing."
     },
     "stay": {
      "says": [
       "gerald_9"
      ],
-     "log": "Staying. Play him something without a clock in it."
+     "log": "Accounts, 30. Organ record for Joan."
     }
    }
   },
   {
    "id": "nell",
    "name": "Nell",
-   "place": "A bedroom",
+   "place": "At home, with her father",
    "after": [
     "drama"
    ],
-   "note": "Be nice.",
+   "note": "Age 7.",
    "held": "nell_held",
    "nodes": {
     "start": {
@@ -327,11 +322,11 @@
      ],
      "answers": [
       {
-       "text": "Can't you sleep?",
+       "text": "Why can't you sleep?",
        "to": "sleep"
       },
       {
-       "text": "Where are your parents?",
+       "text": "Do your parents know you're up?",
        "to": "parents"
       }
      ]
@@ -354,15 +349,15 @@
      ],
      "answers": [
       {
-       "text": "That's my window.",
+       "text": "That's our mast.",
        "to": "mine"
       },
       {
-       "text": "Count something longer.",
+       "text": "Try counting something.",
        "to": "longer"
       },
       {
-       "text": "Is anything scaring you?",
+       "text": "Is anything bothering you?",
        "to": "scared"
       }
      ]
@@ -373,11 +368,11 @@
      ],
      "answers": [
       {
-       "text": "What lady?",
+       "text": "He's right.",
        "to": "lady"
       },
       {
-       "text": "I'll wave now.",
+       "text": "The radio comes from there, too.",
        "to": "wave"
       }
      ]
@@ -412,14 +407,12 @@
      ],
      "answers": [
       {
-       "text": "Good night.",
-       "to": "night",
-       "echo": "ivy_echo_night"
+       "text": "Good night, Nell.",
+       "to": "night"
       },
       {
-       "text": "I'll leave the window on.",
-       "to": "light",
-       "echo": "ivy_echo_light"
+       "text": "I'll play you a music box.",
+       "to": "light"
       }
      ]
     },
@@ -427,25 +420,25 @@
      "says": [
       "nell_11"
      ],
-     "log": "Seven. Say good night on air. No name."
+     "log": "Nell, 7. Say good night to her on the air."
     },
     "light": {
      "says": [
       "nell_12"
      ],
-     "log": "Seven. Leave the light on. PLEASE leave it on."
+     "log": "Nell, 7. Play the Wilhelmina Tock record."
     }
    }
   },
   {
    "id": "roy",
    "name": "Roy",
-   "place": "The bridge",
+   "place": "Truck stop, eastbound",
    "after": [
     "record",
     "weather"
    ],
-   "note": "On a bridge. Same bridge as last year.",
+   "note": "Truck driver. Wants the weather.",
    "nodes": {
     "start": {
      "says": [
@@ -457,7 +450,7 @@
        "to": "where"
       },
       {
-       "text": "Where's here?",
+       "text": "Which bridge?",
        "to": "here"
       }
      ]
@@ -480,15 +473,15 @@
      ],
      "answers": [
       {
-       "text": "Can you see the other side?",
+       "text": "Fog until morning.",
        "to": "side"
       },
       {
-       "text": "Turn around, Roy.",
+       "text": "It should clear later.",
        "to": "turn"
       },
       {
-       "text": "What's under it?",
+       "text": "I don't have it here.",
        "to": "under"
       }
      ]
@@ -517,13 +510,12 @@
      ],
      "answers": [
       {
-       "text": "Pull over a while.",
+       "text": "Pull over if you get tired.",
        "to": "over"
       },
       {
-       "text": "Keep going. I'll keep talking.",
-       "to": "going",
-       "echo": "ivy_echo_talking"
+       "text": "I've got one for the road.",
+       "to": "going"
       }
      ]
     },
@@ -531,25 +523,25 @@
      "says": [
       "roy_9"
      ],
-     "log": "Pulled over. Ask who was in the other truck. No, don't."
+     "log": "Fog at the bridge, one lane closed. Pass it to News."
     },
     "going": {
      "says": [
       "roy_10"
      ],
-     "log": "Read him the weather. Any weather."
+     "log": "Play Night Road, Both Lanes. Fog at the bridge, one lane closed."
     }
    }
   },
   {
    "id": "lenny",
    "name": "Lenny Voss",
-   "place": "Caller nine",
+   "place": "Contest line",
    "after": [
     "cart",
     "record"
    ],
-   "note": "Contest. He is always nine.",
+   "note": "The giveaway. Count the calls.",
    "held": "lenny_held",
    "nodes": {
     "start": {
@@ -566,7 +558,7 @@
        "to": "nine"
       },
       {
-       "text": "Win what?",
+       "text": "What giveaway?",
        "to": "what"
       }
      ]
@@ -577,7 +569,7 @@
      ],
      "answers": [
       {
-       "text": "All right. You're caller ten!",
+       "text": "You're caller ten!",
        "to": "ten"
       },
       {
@@ -592,11 +584,11 @@
      ],
      "answers": [
       {
-       "text": "Call back in a second.",
+       "text": "Call back in a minute.",
        "to": "again"
       },
       {
-       "text": "There is no eight. It's only you.",
+       "text": "Try again tomorrow.",
        "to": "only"
       }
      ]
@@ -605,13 +597,13 @@
      "says": [
       "lenny_4"
      ],
-     "log": "Caller nine. Again."
+     "log": "Caller nine. No winner yet."
     },
     "only": {
      "says": [
       "lenny_5"
      ],
-     "log": "Caller nine. Asked who wins. Don't tell him."
+     "log": "Caller nine. Trying again tomorrow."
     },
     "ten": {
      "says": [
@@ -619,7 +611,7 @@
      ],
      "answers": [
       {
-       "text": "Let's hear the speech.",
+       "text": "Do you have room for it?",
        "to": "speech"
       },
       {
@@ -646,13 +638,12 @@
      ],
      "answers": [
       {
-       "text": "Enjoy the pies, Lenny.",
+       "text": "Yes. Bring somebody to help.",
        "to": "pies"
       },
       {
-       "text": "You could still call.",
-       "to": "still",
-       "echo": "ivy_echo_call"
+       "text": "Yes. What will you do with the pies?",
+       "to": "still"
       }
      ]
     },
@@ -660,25 +651,25 @@
      "says": [
       "lenny_10"
      ],
-     "log": "WINNER. Finally. Has nowhere to put it."
+     "log": "WINNER: Lenny Voss. Collecting on Saturday."
     },
     "still": {
      "says": [
       "lenny_11"
      ],
-     "log": "WINNER. Will call anyway."
+     "log": "WINNER: Lenny Voss. Has the voucher number."
     }
    }
   },
   {
    "id": "abbott",
    "name": "Mr. Abbott",
-   "place": "A hallway",
+   "place": "Riverside",
    "after": [
     "time",
     "bulletin"
    ],
-   "note": "Corrects the time. Let him.",
+   "note": "Calls about the time.",
    "nodes": {
     "start": {
      "says": [
@@ -690,7 +681,7 @@
        "to": "didnt"
       },
       {
-       "text": "What time is it?",
+       "text": "How far off were we?",
        "to": "what"
       }
      ]
@@ -707,11 +698,11 @@
      ],
      "answers": [
       {
-       "text": "Maybe your clock has stopped.",
+       "text": "Maybe your clock is fast.",
        "to": "stopped"
       },
       {
-       "text": "Eleven minutes to what?",
+       "text": "Which clock do you use?",
        "to": "to_what"
       }
      ]
@@ -734,11 +725,11 @@
      ],
      "answers": [
       {
-       "text": "It's still getting dark.",
+       "text": "What did he do about it?",
        "to": "still"
       },
       {
-       "text": "I'd rather not look.",
+       "text": "I'm sorry about that.",
        "to": "not"
       }
      ]
@@ -761,9 +752,8 @@
      ],
      "answers": [
       {
-       "text": "It's nearly time, Mr. Abbott.",
-       "to": "nearly",
-       "echo": "ivy_echo_nearly"
+       "text": "I'll set it tonight.",
+       "to": "nearly"
       },
       {
        "text": "I'll look into it.",
@@ -775,13 +765,13 @@
      "says": [
       "abbott_10"
      ],
-     "log": "Time is 11 minutes to. Do not argue."
+     "log": "Mr. Abbott. Studio clock is 40 seconds slow. Set it."
     },
     "look": {
      "says": [
       "abbott_11"
      ],
-     "log": "Time is 11 minutes to. Will put it in writing."
+     "log": "Mr. Abbott. Studio clock is 40 seconds slow. Have it cleaned."
     }
    }
   },
@@ -793,7 +783,7 @@
     "record",
     "voice"
    ],
-   "note": "Del's regular. Ask what's cooking.",
+   "note": "Regular. Ask what she's cooking.",
    "held": "marguerite_held",
    "nodes": {
     "start": {
@@ -802,7 +792,7 @@
      ],
      "answers": [
       {
-       "text": "Did you know him?",
+       "text": "Do you know him?",
        "to": "knew"
       },
       {
@@ -823,11 +813,11 @@
      ],
      "answers": [
       {
-       "text": "What were you really cooking?",
+       "text": "What are you cooking?",
        "to": "cook"
       },
       {
-       "text": "What was he like?",
+       "text": "What do you talk about?",
        "to": "like"
       },
       {
@@ -860,15 +850,15 @@
      ],
      "answers": [
       {
-       "text": "Who is she?",
+       "text": "Did it work?",
        "to": "who"
       },
       {
-       "text": "Should I answer it?",
+       "text": "Should I write it down?",
        "to": "should"
       },
       {
-       "text": "What are you cooking tonight?",
+       "text": "Shall I have him call you?",
        "to": "tonight"
       }
      ]
@@ -877,19 +867,19 @@
      "says": [
       "marguerite_8"
      ],
-     "log": "Knew Del. Ask her about the duck."
+     "log": "For Del: extra egg and day-old bread."
     },
     "should": {
      "says": [
       "marguerite_9"
      ],
-     "log": "Knew Del. Says he answered it."
+     "log": "For Del: six eggs, not five, and a slow oven."
     },
     "tonight": {
      "says": [
       "marguerite_10"
      ],
-     "log": "Tonight it was duck."
+     "log": "For Del: she tried the bread pudding. Will call Tuesday."
     }
    }
   },
@@ -900,7 +890,7 @@
    "after": [
     "cart"
    ],
-   "note": "Thinks we're Sal's. Take the order.",
+   "note": "Wants Sal's Pizza.",
    "nodes": {
     "start": {
      "says": [
@@ -908,26 +898,22 @@
      ],
      "answers": [
       {
-       "text": "You've got the wrong number.",
+       "text": "You have the wrong number.",
        "to": "wrong"
       },
       {
-       "text": "What do you want on the nothing?",
+       "text": "What do you want on the other half?",
        "to": "nothing"
       },
       {
-       "text": "Forty minutes.",
+       "text": "It'll be forty minutes.",
        "to": "forty"
       }
      ]
     },
     "wrong": {
      "says": [
-      "dot_2",
-      {
-       "if": "fact:floor_entered:3",
-       "say": "dot_2b"
-      }
+      "dot_2"
      ],
      "to": "really"
     },
@@ -953,7 +939,7 @@
        "to": "radio"
       },
       {
-       "text": "I'm the only one here.",
+       "text": "This isn't Sal's. Sorry.",
        "to": "only"
       }
      ]
@@ -968,12 +954,11 @@
      ],
      "answers": [
       {
-       "text": "Halflight, just past the end of the dial.",
-       "to": "dial",
-       "echo": "ivy_echo_dial"
+       "text": "Halflight, 108.3.",
+       "to": "dial"
       },
       {
-       "text": "Half mushroom, half nothing.",
+       "text": "I can't help with the pizza.",
        "to": "half"
       }
      ]
@@ -1002,11 +987,11 @@
      ],
      "answers": [
       {
-       "text": "Don't answer it.",
+       "text": "No, sorry.",
        "to": "dont"
       },
       {
-       "text": "Is it half nothing?",
+       "text": "No. Can I play you a song?",
        "to": "ishalf"
       }
      ]
@@ -1015,13 +1000,13 @@
      "says": [
       "dot_11"
      ],
-     "log": "Wrong number. Got her pizza anyway."
+     "log": "Wrong number. Wanted Sal's Pizza."
     },
     "ishalf": {
      "says": [
       "dot_12"
      ],
-     "log": "Wrong number. Half mushroom, half nothing."
+     "log": "Wrong number. Would like an accordion record."
     }
    }
   },
@@ -1033,7 +1018,7 @@
     "weather",
     "bulletin"
    ],
-   "note": "Lighthouse. Not on any map we have.",
+   "note": "Lighthouse. Forecast correction.",
    "nodes": {
     "start": {
      "says": [
@@ -1045,7 +1030,7 @@
        "to": "doing"
       },
       {
-       "text": "I've never heard of Point Harrow.",
+       "text": "Where is Point Harrow?",
        "to": "never"
       }
      ]
@@ -1066,11 +1051,11 @@
        "to": "anyone"
       },
       {
-       "text": "Keep the light on.",
+       "text": "Is the light working?",
        "to": "light"
       },
       {
-       "text": "What does it want?",
+       "text": "Do you need it tonight?",
        "to": "want"
       }
      ]
@@ -1118,18 +1103,18 @@
      "says": [
       "alden_9"
      ],
-     "log": "ADD TO WEATHER: Point Harrow, fog. He says it's fine."
+     "log": "ADD TO WEATHER: Point Harrow, fog."
     }
    }
   },
   {
    "id": "isobel",
    "name": "Isobel",
-   "place": "A house, she says",
+   "place": "Regent 4100",
    "after": [
     "drama"
    ],
-   "note": "Listens to the plays. Lives a little behind them.",
+   "note": "About the radio plays.",
    "nodes": {
     "start": {
      "says": [
@@ -1137,11 +1122,11 @@
      ],
      "answers": [
       {
-       "text": "How do you mean, ahead?",
+       "text": "Yes, in the next room.",
        "to": "mean"
       },
       {
-       "text": "I don't know how it ends.",
+       "text": "Which ones do you mean?",
        "to": "ends"
       }
      ]
@@ -1164,15 +1149,15 @@
      ],
      "answers": [
       {
-       "text": "I could stop the play.",
+       "text": "We have one of those.",
        "to": "stop"
       },
       {
-       "text": "Maybe it's a friend.",
+       "text": "What did you use for horses?",
        "to": "friend"
       },
       {
-       "text": "Give them a nice line.",
+       "text": "How did you do a fire?",
        "to": "line"
       }
      ]
@@ -1201,11 +1186,11 @@
      ],
      "answers": [
       {
-       "text": "Ask who it is.",
+       "text": "Yes. What's your number?",
        "to": "ask"
       },
       {
-       "text": "Turn the radio down first.",
+       "text": "I'll pass it on.",
        "to": "down"
       }
      ]
@@ -1214,25 +1199,25 @@
      "says": [
       "isobel_9"
      ],
-     "log": "Someone from the station called round. Who??"
+     "log": "Isobel Hart, Regent 4100. Worked in sound effects. Call her."
     },
     "down": {
      "says": [
       "isobel_10"
      ],
-     "log": "Lost her place. Leave the play on for her."
+     "log": "Isobel, a sound effects woman. Offered to help on the plays."
     }
    }
   },
   {
    "id": "fenn",
-   "name": "Fenn",
-   "place": "Long distance",
+   "name": "Corliss",
+   "place": "Alder Falls",
    "after": [
     "anyone",
     "voice"
    ],
-   "note": "Only says yes. Wait for the rest.",
+   "note": "Reception report.",
    "held": "fenn_held",
    "nodes": {
     "start": {
@@ -1241,15 +1226,15 @@
      ],
      "answers": [
       {
-       "text": "Yes, what?",
+       "text": "Yes, go ahead.",
        "to": "what"
       },
       {
-       "text": "Hello?",
+       "text": "Who's calling?",
        "to": "hello"
       },
       {
-       "text": "(Say nothing.)",
+       "text": "(Wait for the line to clear.)",
        "to": "quiet"
       }
      ]
@@ -1282,12 +1267,11 @@
        "to": "where"
       },
       {
-       "text": "Thank you for answering.",
-       "to": "thanks",
-       "echo": "ivy_echo_thanks"
+       "text": "Thank you for keeping track.",
+       "to": "thanks"
       },
       {
-       "text": "Are you the only one listening?",
+       "text": "What else can you hear?",
        "to": "only"
       }
      ]
@@ -1316,11 +1300,11 @@
      ],
      "answers": [
       {
-       "text": "Is anyone there?",
+       "text": "Yes. I'll put one in the mail.",
        "to": "ask"
       },
       {
-       "text": "Good night, Fenn.",
+       "text": "Good night, Corliss.",
        "to": "night"
       }
      ]
@@ -1329,254 +1313,15 @@
      "says": [
       "fenn_10"
      ],
-     "log": "YES."
+     "log": "Reception report, 310 miles. SEND CARD: Corliss, Alder Falls P.O."
     },
     "night": {
      "says": [
       "fenn_11"
      ],
-     "log": "Someone is there. Confirmed."
+     "log": "Reception report, 310 miles. Wants a card."
     }
    }
-  },
-  {
-   "id": "ivy",
-   "name": "Line 4",
-   "place": "Not connected",
-   "after": [],
-   "note": "DO NOT ANSWER.",
-   "nodes": {
-    "start": {
-     "says": [
-      "ivy_1"
-     ],
-     "answers": [
-      {
-       "text": "Who is this?",
-       "to": "who"
-      },
-      {
-       "text": "This line isn't connected.",
-       "to": "line"
-      },
-      {
-       "text": "(Say nothing.)",
-       "to": "nothing"
-      }
-     ]
-    },
-    "who": {
-     "says": [
-      "ivy_2"
-     ],
-     "to": "room"
-    },
-    "line": {
-     "says": [
-      "ivy_3"
-     ],
-     "to": "room"
-    },
-    "nothing": {
-     "says": [
-      "ivy_4"
-     ],
-     "to": "room"
-    },
-    "room": {
-     "says": [
-      "ivy_5",
-      {
-       "if": "dark",
-       "say": "ivy_6"
-      },
-      {
-       "if": "record",
-       "say": "ivy_7"
-      },
-      {
-       "if": "quiet",
-       "say": "ivy_8"
-      },
-      {
-       "if": "lamp",
-       "say": "ivy_9"
-      },
-      {
-       "if": "!lamp",
-       "say": "ivy_10"
-      },
-      {
-       "if": "door_open",
-       "say": "ivy_11"
-      },
-      {
-       "if": "!door_open",
-       "say": "ivy_12"
-      },
-      {
-       "if": "on_air",
-       "say": "ivy_13"
-      },
-      {
-       "if": "!seated",
-       "say": "ivy_14"
-      },
-      {
-       "if": "seated",
-       "say": "ivy_14b"
-      }
-     ],
-     "answers": [
-      {
-       "text": "Where are you?",
-       "to": "where",
-       "echo": "ivy_echo_where"
-      },
-      {
-       "text": "What do you want?",
-       "to": "want",
-       "echo": "ivy_echo_want"
-      },
-      {
-       "text": "I'm going to hang up.",
-       "to": "hang",
-       "echo": "ivy_echo_hang"
-      }
-     ]
-    },
-    "where": {
-     "says": [
-      "ivy_15"
-     ],
-     "to": "delay"
-    },
-    "want": {
-     "says": [
-      "ivy_16"
-     ],
-     "to": "delay"
-    },
-    "hang": {
-     "says": [
-      "ivy_17"
-     ],
-     "to": "delay"
-    },
-    "delay": {
-     "says": [
-      "ivy_18"
-     ],
-     "to": "echoes"
-    },
-    "echoes": {
-     "says": [],
-     "to": "last"
-    },
-    "last": {
-     "says": [
-      "ivy_19"
-     ],
-     "answers": [
-      {
-       "text": "Good night, Ivy.",
-       "to": "good"
-      },
-      {
-       "text": "(Put it down gently.)",
-       "to": "down"
-      }
-     ]
-    },
-    "good": {
-     "says": [
-      "ivy_20"
-     ],
-     "log": "no call. line is dead"
-    },
-    "down": {
-     "says": [
-      "ivy_21"
-     ],
-     "log": "no call. line is dead"
-    }
-   },
-   "line": 4
-  },
-  {
-   "id": "again",
-   "name": "Line 4",
-   "place": "Not connected",
-   "after": [],
-   "note": "DO NOT ANSWER.",
-   "nodes": {
-    "start": {
-     "says": [
-      "again_1",
-      {
-       "if": "dark",
-       "say": "again_2"
-      },
-      {
-       "if": "tape",
-       "say": "again_3"
-      },
-      {
-       "if": "holding",
-       "say": "again_4"
-      },
-      {
-       "if": "on_hold",
-       "say": "again_5"
-      },
-      {
-       "if": "!lamp",
-       "say": "again_6"
-      },
-      {
-       "if": "record",
-       "say": "again_7"
-      },
-      {
-       "if": "quiet",
-       "say": "again_8"
-      }
-     ],
-     "answers": [
-      {
-       "text": "Tell me something true.",
-       "to": "true"
-      },
-      {
-       "text": "Where's Del?",
-       "to": "del"
-      },
-      {
-       "text": "I just wanted to check.",
-       "to": "check"
-      }
-     ]
-    },
-    "true": {
-     "says": [
-      "again_9"
-     ],
-     "log": "line is dead. two cups"
-    },
-    "del": {
-     "says": [
-      "again_10"
-     ],
-     "log": "line is dead. he's on the air"
-    },
-    "check": {
-     "says": [
-      "again_11"
-     ],
-     "log": "line is dead. someone checked"
-    }
-   },
-   "line": 4
   }
  ]
 }

@@ -2,6 +2,8 @@
 """Paints the posters, boxes, cards and backdrops of the magic shop and the mall's grotto.
 
   tools/mall/magic_art.py      Writes art/textures/mall_magic_*.jpg
+
+Run tools/assets/vintage_posters.py after this: it hangs real posters over some of these.
 """
 import math
 import random
@@ -201,8 +203,8 @@ def perhaps():
     c.text("THE GREAT", 50, 15, 10, CREAM, "deco", 80)
     c.text("PERHAPS", 50, 29, 19, AMBER, "deco", 84, shade=DARK)
     c.box(0, 122, 100, 28, fill=DARK)
-    c.text("He might.", 50, 131, 11, CREAM, "script")
-    c.text("TWICE NIGHTLY, POSSIBLY", 50, 142, 5.5, AMBER, "sign", 84)
+    c.text("Magician", 50, 131, 11, CREAM, "script")
+    c.text("TWICE NIGHTLY", 50, 142, 5.5, AMBER, "sign", 84)
     frame(c, AMBER)
     return c
 
@@ -222,7 +224,7 @@ def vanish():
         c.oval(50, 80, r, r * 1.5, fill=tint)
     c.text("THE VANISHING", 50, 14, 11, CREAM, "deco", 86)
     c.text("CABINET", 50, 28, 17, AMBER, "deco", 86, shade=DARK)
-    c.text("Step in. Step out. Elsewhere.", 50, 136, 8, CREAM, "script", 86)
+    c.text("A stage illusion", 50, 136, 8, CREAM, "script", 86)
     frame(c, CREAM)
     return c
 
@@ -240,7 +242,7 @@ def cups():
     glove(c, 50, 68, 12, 180)
     c.text("CUPS", 50, 20, 24, CREAM, "deco", 84, shade=DARK)
     c.text("& BALL", 50, 40, 15, AMBER, "deco", 84, shade=DARK)
-    c.text("It is under one of them. Usually.", 50, 138, 7.5, CREAM, "script", 86)
+    c.text("Follow the ball", 50, 138, 7.5, CREAM, "script", 86)
     frame(c, CREAM)
     return c
 
@@ -266,7 +268,7 @@ def saw():
     c.text("and none the worse", 50, 34, 10, RED, "script", 80)
     c.box(0, 124, 100, 26, fill=PLUM)
     c.text("NO ASSISTANT REQUIRED", 50, 133, 9, CREAM, "bold", 86)
-    c.text("One will be found", 50, 143, 6.5, AMBER, "script", 86)
+    c.text("Tonight on stage", 50, 143, 6.5, AMBER, "script", 86)
     frame(c, PLUM)
     return c
 
@@ -288,7 +290,7 @@ def floats():
     glove(c, 86, 74, 10, -60)
     c.text("THE FLOATING", 50, 16, 12, CREAM, "deco", 86)
     c.text("TABLE", 50, 30, 18, PINK, "deco", 80, shade=DARK)
-    c.text("Now with less floor", 50, 134, 10, AMBER, "script", 86)
+    c.text("Tonight on stage", 50, 134, 10, AMBER, "script", 86)
     frame(c, PINK)
     return c
 
@@ -302,8 +304,8 @@ def wanted():
     c.text("WANTED", 50, 42, 17, RED, "serif_bold", 74)
     hat_up(c, 50, 104, 17, DARK, RED)
     c.oval(50, 76, 9, 6, fill="#e8e0d0", line=DARK, thick=0.6)
-    c.text("(your ears here)", 50, 65, 6.5, "#6a6258", "hand", 60)
-    c.text("Must like the dark.\nHours vary. So do you.", 50, 121, 8, DARK, "serif", 72)
+    c.text("(photo)", 50, 65, 6.5, "#6a6258", "hand", 60)
+    c.text("Evenings and weekends.\nCostume provided.", 50, 121, 8, DARK, "serif", 72)
     c.text("APPLY WITHIN THE HAT", 50, 135, 6, RED, "sign", 72)
     return c
 
@@ -320,8 +322,8 @@ def specs():
             c.oval(x, 66, r, fill=t)
     c.text("X-RAY", 50, 20, 25, WHITE, "bold", 84, shade=DARK)
     c.text("SPECS", 50, 40, 18, DARK, "bold", 84)
-    c.text("See what isn't there!", 50, 98, 11, WHITE, "script", 86, shade=DARK)
-    c.text("ONE SIZE FITS\nMOST HEADS", 50, 122, 9, DARK, "sign", 84)
+    c.text("Red and blue lenses", 50, 98, 11, WHITE, "script", 86, shade=DARK)
+    c.text("ONE SIZE\nFITS ALL", 50, 122, 9, DARK, "sign", 84)
     c.star(82, 112, 12, AMBER, 12, 0.75)
     c.text("NEW", 82, 112, 6, RED, "bold")
     return c
@@ -358,7 +360,7 @@ def nuts():
         c.oval(pts[-1][0] + 1.6, pts[-1][1] - 1.4, 1, fill=WHITE)
     c.text("PREMIUM MIXED", 50, 16, 12, WHITE, "round", 84)
     c.text("SURPRISES", 50, 29, 15, DARK, "round", 84)
-    c.text("May contain nuts. Doesn't.", 50, 141, 7, WHITE, "script", 84)
+    c.text("Three springs in every can", 50, 141, 7, WHITE, "script", 84)
     return c
 
 
@@ -370,9 +372,9 @@ def whoopee():
     c.poly([(44, 54), (40, 42), (60, 42), (56, 54)], "#d85a68")
     c.text("PFFT", 50, 78, 15, WHITE, "round", 40)
     c.text("THE CUSHION", 50, 16, 14, DARK, "bold", 84)
-    c.text("that started it all", 50, 30, 9, WHITE, "script", 84)
-    c.text("SELF-INFLATING. SELF-RESPECTING.", 50, 118, 6, DARK, "sign", 84)
-    c.text("Ask for it by sound", 50, 132, 9, WHITE, "script", 84)
+    c.text("rubber, 8 inches", 50, 30, 9, WHITE, "script", 84)
+    c.text("SELF-INFLATING", 50, 118, 6, DARK, "sign", 84)
+    c.text("Ask at the joke counter", 50, 132, 9, WHITE, "script", 84)
     return c
 
 
@@ -383,13 +385,13 @@ def showtimes():
         c.oval(i * 10, 40, 5.2, fill=RED)
         c.line([(i * 10 + 5, 0), (i * 10 + 5, 39)], "#7e1c22", 1)
     c.text("Today's Show", 50, 18, 15, CREAM, "script", 84)
-    for i, (hour, what) in enumerate((("2:00", "Vanished"), ("4:00", "Vanished"), ("6:00", "Vanished"), ("8:00", "You're on"))):
+    for i, (hour, what) in enumerate((("2:00", "Cards"), ("4:00", "The Cabinet"), ("6:00", "Cups & Ball"), ("8:00", "Full Show"))):
         y = 62 + i * 17
         c.text(hour, 28, y, 13, AMBER, "bold")
         c.text(what, 66, y, 10, CREAM if i < 3 else CYAN, "script", 50)
         if i < 3:
             c.line([(14, y + 1), (42, y - 1)], RED, 1.6)
-    c.text("ALL SEATS FREE. ALL SEATS EMPTY.", 50, 136, 5.5, CORAL, "sign", 84)
+    c.text("ALL SEATS FREE", 50, 136, 5.5, CORAL, "sign", 84)
     frame(c, AMBER)
     return c
 
@@ -405,7 +407,7 @@ def eye():
     c.box(0, 0, 100, 36, fill=DARK)
     c.text("THE HAND IS QUICKER", 50, 16, 11, CREAM, "deco", 88)
     c.text("than the eye", 50, 28, 10, PINK, "script", 80)
-    c.text("The eye is paid better.", 50, 126, 9.5, AMBER, "script", 86)
+    c.text("Try them all.", 50, 126, 9.5, AMBER, "script", 86)
     c.text("ILLUSIONS THIS WAY", 50, 139, 6, CREAM, "sign", 84)
     return c
 
@@ -454,7 +456,7 @@ def carton(words, ground, what):
         for x, yy in ((36, 74), (64, 74), (50, 58)):
             c.oval(x, yy, 17, line="#dfe6ee", thick=3)
     elif what == "none":
-        c.text("(shown actual size)", 50, 90, 7, "#8a8c94", "sign", 80)
+        c.text("30 FEET", 50, 90, 7, "#8a8c94", "sign", 80)
     elif what == "bell":
         c.poly([(34, 82), (40, 58), (50, 50), (60, 58), (66, 82)], GOLD)
         c.oval(50, 85, 4, fill=GOLD)
@@ -545,7 +547,7 @@ def see_it():
     c.box(38, 56, 16, 7, fill=DARK, r=2)
     c.line([(80, 60), (62, 104)], PINK, 5)
     c.poly([(59.5, 103), (64.5, 105), (60, 111)], DARK)
-    c.text("Saw nothing? Write that down too.", 50, 134, 7, PLUM, "sign", 86)
+    c.text("Leave reports at the office.", 50, 134, 7, PLUM, "sign", 86)
     return c
 
 
@@ -563,7 +565,7 @@ def escalators():
     c.box(0, 0, 100, 22, fill=DARK)
     c.text("RIDE SAFELY", 50, 11, 14, AMBER, "bold", 86)
     c.text("Hold the rail. Face forward.", 50, 129, 8, DARK, "sign", 88)
-    c.text("Do not count the steps. It changes.", 50, 141, 6.5, RED, "sign", 88)
+    c.text("Hold small children by the hand.", 50, 141, 6.5, RED, "sign", 88)
     return c
 
 
@@ -574,8 +576,8 @@ def loss():
         c.box(x - 10, 66, 20, 26, fill=(CORAL, CORAL, NAVY)[i], r=2, line=CORAL, thick=1)
     c.text("?", 76, 79, 16, CORAL, "bold")
     c.line([(8, 94), (92, 94)], AMBER, 2)
-    c.text("If it was here yesterday,\nit has somewhere to be.", 50, 116, 9, AMBER, "sign", 86)
-    c.text("COUNT EVERYTHING. TWICE. THEN GO HOME.", 50, 138, 5, CREAM, "sign", 84)
+    c.text("Check the shelves\nbefore you close.", 50, 116, 9, AMBER, "sign", 86)
+    c.text("REPORT MISSING STOCK TO THE OFFICE", 50, 138, 5, CREAM, "sign", 84)
     return c
 
 
@@ -594,7 +596,7 @@ def santa():
         c.oval(x, 72, 5, line=GOLD, thick=1.2)
     c.line([(49, 72), (51, 72)], GOLD, 1.2)
     c.line([(38, 82), (50, 79), (62, 82)], WHITE, 4)
-    c.text("He is somewhere in the building", 50, 112, 8.5, WHITE, "script", 86)
+    c.text("Every day until Christmas Eve", 50, 112, 8.5, WHITE, "script", 86)
     c.box(14, 122, 72, 16, fill=GREEN, r=3)
     c.text("PHOTOS WHILE YOU WAIT", 50, 130, 7, WHITE, "sign", 64)
     frame(c, WHITE)
@@ -613,9 +615,7 @@ def floors_map():
     c.line([(24, 32), (92, 32)], "#c8bca8", 0.8)
     c.line([(12, 41), (24, 32)], "#c8bca8", 0.8)
     c.oval(70, 48, 3, fill=RED)
-    c.oval(28, 104, 3, fill=RED)
-    c.text("and here", 40, 104, 6, RED, "hand")
-    c.text("Perpetua Galleria: 4 floors of it", 50, 143, 6.5, PLUM, "sign", 86)
+    c.text("Perpetua Galleria, levels 14 to 17", 50, 143, 6.5, PLUM, "sign", 86)
     return c
 
 
@@ -623,26 +623,15 @@ def month():
     c = poster("#7a5236")
     c.box(8, 6, 84, 14, fill=GOLD, r=2)
     c.text("EMPLOYEE OF THE MONTH", 50, 13, 7, DARK, "sign", 78)
-    names = ["Dale", "Ruth", "Dale", "The mop", "The mop", "Sal", "Up", "Down", "Ruth?", "Vent 4", "Nobody", "Nobody"]
+    names = ["Dale", "Ruth", "Dale", "Sal", "Ruth", "Sal", "Dale", "Dale", "Ruth", "Dale", "", ""]
     for i, name in enumerate(names):
         x, y = 8 + (i % 3) * 29, 24 + (i // 3) * 31
         c.box(x, y, 26, 28, fill=GOLD, r=1)
         c.box(x + 1.5, y + 1.5, 23, 19, fill=("#c8d4d8", "#e4d4c0", "#d8c8d8")[i % 3])
         mx, my = x + 13, y + 12
-        if name in ("Dale", "Ruth", "Sal", "Ruth?"):  # All three had their backs to the camera.
+        if name in ("Dale", "Ruth", "Sal"):  # All three had their backs to the camera.
             c.oval(mx, my - 2, 4.4, 5, fill={"D": "#4a3222", "R": "#a85a2a", "S": "#26262a"}[name[0]])
             c.poly([(mx - 8, y + 20.5), (mx - 6, my + 4), (mx + 6, my + 4), (mx + 8, y + 20.5)], TEAL)
-        elif name == "The mop":
-            c.line([(mx + 5, y + 3), (mx - 1, my + 3)], "#a87a48", 1.4)
-            for k in range(5):
-                c.line([(mx - 1, my + 3), (mx - 5 + k * 2, my + 7.5)], WHITE, 1.4)
-        elif name in ("Up", "Down"):
-            d = 1 if name == "Up" else -1
-            c.poly([(mx - 9 * d, my + 7), (mx + 9 * d, my - 6), (mx + 9 * d, my + 7)], PLUM)
-            c.line([(mx - 9 * d, my + 2), (mx + 9 * d, my - 10)], DARK, 1.4)
-        elif name == "Vent 4":
-            for k in range(4):
-                c.box(mx - 7, my - 6 + k * 3.4, 14, 1.8, fill="#707880")
         c.text(name, x + 13, y + 24.2, 5, DARK, "sign", 22)
     return c
 

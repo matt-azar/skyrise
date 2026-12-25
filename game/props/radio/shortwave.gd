@@ -12,7 +12,6 @@ const EDGE := 90.0 # Pixels on the dial left and right of the scales.
 const SWEEP_SECONDS := 15.0 # From one end of a band to the other.
 const FINE := 0.16
 const NOTE_SECONDS := 2.5
-const GHOST_SECONDS := 20.0
 const NEAR := 7.0
 const BUS_DUCK := -20.0
 const MORSE := {
@@ -55,7 +54,6 @@ var _light: OmniLight3D
 var _power: Interactable
 var _log: Document
 var _held_for := 0.0
-var _off_since := -1000.0
 var _air: RadioAir
 
 
@@ -138,9 +136,6 @@ func note_down(id: String) -> void:
 
 func _find_air() -> void:
 	_air = RadioAir.on(self)
-	if _air != null:
-		_air.carrier_changed.connect(func(now: bool) -> void:
-			_off_since = _now() if not now else -1000.0)
 
 
 func _on_pressed(event: InputEvent) -> void:
@@ -246,15 +241,11 @@ func _note(nearest: Dictionary, delta: float) -> void:
 ## Keeps the signal's program going. Returns false while it has nothing to say.
 func _run(one: Dictionary) -> bool:
 	if one.has("follow"):
-		var off := _air != null and not _air.carrier
-		if off and _now() - _off_since < GHOST_SECONDS:
+		if not _voice.follow(_air, one.follow):
 			return false
-		if _voice.follow(_air, one.follow, false):
-			_playing = one.id
-			_said = -1
-			return true
-		if not off or not one.has("items"):
-			return false
+		_playing = one.id
+		_said = -1
+		return true
 	_voice.pitch_scale = 1.0
 	var program := _program(one)
 	var total := 0.0
@@ -312,23 +303,9 @@ func _program(one: Dictionary) -> Array[Dictionary]:
 			entry.length = entry.stream.get_length()
 		elif item.has("morse"):
 			entry.merge(_morse(item.morse), true)
-		elif item.has("music"):
-			entry.stream = _record(made.size())
-			entry.length = entry.stream.get_length()
 		made.append(entry)
 	_programs[one.id] = made
 	return made
-
-
-## Something from the library, or the lonely piano if the shelves are bare.
-static func _record(number: int) -> AudioStream:
-	if FileAccess.file_exists("res://data/radio/records.json"):
-		var records: Array = RadioAir.data("records").get("records", [])
-		if not records.is_empty():
-			var path := "res://art/music/radio/%s.ogg" % records[(number * 7 + 3) % records.size()].slug
-			if ResourceLoader.exists(path):
-				return load(path) as AudioStream
-	return Sounds.stream("loop_radio_lonely")
 
 
 ## Slow hand-sent code, with a subtitle for each letter as it goes by.
@@ -449,7 +426,7 @@ func _paint_dial(canvas: Control) -> void:
 			canvas.draw_line(Vector2(x, y + 18), Vector2(x, y + (0 if big else 9)), ink, 3 if big else 2)
 			if big:
 				BackRoomArt.write(canvas, ("%.0f" if here.id == "vhf" else "%.1f") % value, Vector2(x, y - 18), 25, ink, "round")
-		if here.id == "vhf": # The printed scale stops here. The needle does not.
+		if here.id == "vhf": # The end of the broadcast band. 108.3 is just past it.
 			var last := lerpf(EDGE, size.x - EDGE, inverse_lerp(here.low, here.high, 108.0))
 			canvas.draw_line(Vector2(last, y - 34), Vector2(last, y + 26), Color("8a2410"), 5)
 	BackRoomArt.write(canvas, "TANAGER  EIGHT", Vector2(size.x / 2.0, 22), 21, Color("8a2410"), "round")
@@ -473,8 +450,6 @@ func _write_log() -> void:
 	(pages[0] as Array).append({"columns": listed, "points": 40})
 	if not extra.is_empty():
 		(pages[1] as Array).append({"columns": extra, "points": 40})
-	if found.size() == _signals.size():
-		(pages[1] as Array).append_array([{"gap": 16}, {"hand": "That's all of them. I had these in 1974.  - Ivy", "color": "a03028", "points": 44}])
 	_log.data["pages"] = pages
 	_log._draw_page()
 

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 271980b85e2cbab453722e12d1a6c7ef as 25840dd121f3795e0562ca13869390f1
+
+[ext_resource type="Script" path="res://game/props/casino/pool_chip.gd" id="ext_1"]
+
+[node name="CasinoPoolChip" type="StaticBody3D" unique_id=1454704047]
+script = ExtResource("ext_1")

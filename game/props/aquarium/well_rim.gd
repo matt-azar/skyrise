@@ -1,19 +1,12 @@
 extends Prop
 ## The rail around the Well, and what hangs on it. Nobody can fall in. Things
-## can, and they come back.
+## dropped in come back up by the gate.
 
 const SURFACE := -0.35
 const RETURN_SECONDS := 45.0
 const REEL := Vector3(-1.95, 1.12, 2.84)
 const HOOK := Vector3(1.42, 0.66, 2.93)
-const SOUNDINGS: Array[String] = [
-	"Forty-three meters. No bottom.",
-	"Forty-four meters. No bottom.",
-	"Sixty-one meters. No bottom.",
-	"The line has stopped. Something is holding it.",
-	"It has let go. Forty-three meters.",
-	"Forty-three meters. The weight came back polished.",
-]
+const SOUNDING := "The line is all out at 43 meters. It did not touch the bottom."
 
 var soundings := 0
 var ring_home := true
@@ -47,7 +40,6 @@ func _ready() -> void:
 	var sign_words := WellKit.new()
 	var face := Transform3D(Basis.IDENTITY, Vector3(0, 0.695, 2.885))
 	sign_words.words("DO NOT LEAN", 0.062, face, WellKit.PAINT)
-	sign_words.words("It leans back.", 0.036, face.translated_local(Vector3(0, -0.085, 0)), WellKit.BRASS, "serif")
 	part(sign_words.mesh(WellBell._paint()), Vector3.ZERO)
 	_ring = _make_ring(self)
 	_ring.transform = _on_hook()
@@ -104,7 +96,6 @@ func _on_sounded(_player: Player) -> void:
 	if _busy:
 		return
 	_busy = true
-	var held := soundings == 3
 	var speaker := loop("loop_aquarium_well_winch", REEL, -14.0)
 	speaker.pitch_scale = 1.6
 	speaker.play()
@@ -115,16 +106,10 @@ func _on_sounded(_player: Player) -> void:
 		_splash(Vector2(REEL.x, REEL.z - 0.35), 0.4)).set_delay(1.3)
 	tween.tween_callback(func() -> void:
 		speaker.stop()
-		Captions.say(self, SOUNDINGS[mini(soundings, SOUNDINGS.size() - 1)], 3.4)
+		Captions.say(self, SOUNDING, 3.4)
 		soundings += 1
 		fact("well_sounding"))
-	if held:
-		# The line draws tight, and gives a little.
-		for i: int in 3:
-			tween.tween_property(_reel, "rotation:x", -34.6, 0.25).set_delay(0.5)
-			tween.tween_property(_reel, "rotation:x", -34.0, 0.4)
-	else:
-		tween.tween_interval(1.8)
+	tween.tween_interval(1.8)
 	tween.tween_callback(speaker.play)
 	tween.tween_method(_pay_out, 7.0, 0.35, 3.8).set_trans(Tween.TRANS_SINE)
 	tween.parallel().tween_property(_reel, "rotation:x", 0.0, 3.8).set_trans(Tween.TRANS_SINE)
@@ -194,7 +179,7 @@ static func _sardine() -> ArrayMesh:
 
 
 func _on_listened(_player: Player) -> void:
-	sound("aquarium_well_song", Vector3(-0.95, -1.0, 3.3), 3.0, 1.35)
+	sound("aquarium_well_drip", Vector3(-0.95, -0.4, 3.3), 0.0, 0.8)
 	fact("well_drain")
 
 

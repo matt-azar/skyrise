@@ -69,7 +69,7 @@ func test_paper_keeps_what_is_put_on_it() -> void:
 	for when: Array in [[1927, 10, 8], [2000, 2, 29], [1999, 12, 31]]:
 		equal(ManagerLedger.date(ManagerLedger.day_number(when[0], when[1], when[2])), when, "a date there and back")
 	equal(ManagerLedger.entry(0)[0], "Sat Oct 8", "opening night")
-	equal(ManagerLedger.entry(ManagerLedger.nights() - 1)[4], "Not torn yet.", "tonight's line")
+	equal(ManagerLedger.entry(ManagerLedger.nights() - 1)[4], "Tonight.", "tonight's line")
 	var machine := _build("typewriter") as ManagerTypewriter
 	var before := machine.text
 	for letter: String in "x".repeat(ManagerTypewriter.WIDE + 2):

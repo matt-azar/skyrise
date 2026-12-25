@@ -55,7 +55,7 @@ func _use(player: Player) -> void:
 		hands.take(held)
 		sound("rome_capitol_wring", Vector3(0, 0.5, 0), -12.0, 1.1)
 	else:
-		Captions.say(self, "Somebody has already put the sponge back.", 3.0)
+		Captions.say(self, "The sponge is back in the basin.", 3.0)
 		_sponge.visible = true
 
 

@@ -14,7 +14,7 @@ func _ready() -> void:
 		_total += 1
 	BackRoomArt.add(self, PIXELS, Vector2(1.35, 1.65), Vector3(0, 0, 0.026), _paint, 0.12)
 	handle("Count the cameras", Vector3(1.35, 1.65, 0.05), Vector3(0, 0, 0.03), func(_player: Player) -> void:
-		Captions.say(self, "%d cameras, says the chart. Somebody has added: AND ONE MORE." % _total))
+		Captions.say(self, "There are %d cameras in the building." % _total))
 
 
 func _paint(on: Control) -> void:
@@ -23,7 +23,7 @@ func _paint(on: Control) -> void:
 	for i: int in 23:
 		on.draw_line(Vector2(0, i * 50), Vector2(900, i * 50), Color(1, 1, 1, 0.05), 2.0)
 		on.draw_line(Vector2(i * 50, 0), Vector2(i * 50, 1100), Color(1, 1, 1, 0.05), 2.0)
-	BackRoomArt.write(on, "THE BUILDING, BY EYES", Vector2(450, 56), 54, Color("e0a040"))
+	BackRoomArt.write(on, "CAMERAS BY FLOOR", Vector2(450, 56), 54, Color("e0a040"))
 	var levels: Array = _counts.keys()
 	levels.sort()
 	var step := 960.0 / maxi(levels.size(), 1)
@@ -32,7 +32,7 @@ func _paint(on: Control) -> void:
 		var stop := Building.stop_at(levels[i])
 		var points := mini(roundi(step * 0.72), 26)
 		BackRoomArt.write(on, str(stop.label), Vector2(56, y), points, Color("e0a040"))
-		BackRoomArt.write(on, String(stop.name).left(26), Vector2(92, y), points, ink, "sign_light", false)
+		BackRoomArt.write(on, Visited.name_of(stop).left(26), Vector2(92, y), points, ink, "sign_light", false)
 		on.draw_rect(Rect2(400, y - step * 0.42, 440, step * 0.84), Color(1, 1, 1, 0.07))
 		for eye: int in _counts[levels[i]]:
 			var at := Vector2(416 + eye * 24, y)

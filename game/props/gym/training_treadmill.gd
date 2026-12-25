@@ -1,24 +1,24 @@
 class_name GymTreadmill
 extends Prop
 ## A treadmill: the belt runs under you as fast as you ask, and past a point
-## faster than you can. The end one was left running, and somebody was just on it.
+## faster than you can. The end one still shows its last run.
 
 const TOP_SPEED := 14.0
 const TOO_FAST := 11.5
-const LEFT_AT := 2.6
 const MILE := 1609.34
 const CONSOLE := Vector3(0, 1.19, -0.69)
 const EYE := Vector3(0, 1.8, -0.02)
 ## The scenic route on the console's map, in bulbs, and what is passed on the way.
 const ROUTE: Array[Vector2i] = [Vector2i(3, 14), Vector2i(3, 9), Vector2i(12, 9), Vector2i(12, 2), Vector2i(26, 2), Vector2i(26, 7), Vector2i(36, 7), Vector2i(36, 14), Vector2i(3, 14)]
 const SIGHTS: Array[String] = [
-	"Out of the door, and left on Lantern Street.", "The Paragon is showing the same picture as last week.",
-	"Sixth and Quill. The man with the oranges waves.", "The park. Mind the dog.",
-	"Down the steps to the river walk.", "A ferry goes by with all its lights on and nobody on deck.",
-	"Back past the tower. One floor is lit.", "Home. You have not moved.",
+	"Left on Lantern Street.", "The Paragon Theater.",
+	"Sixth and Quill.", "The park, west gate.",
+	"The river walk.", "The ferry landing.",
+	"Lantern Street again.", "Back at the tower.",
 ]
 const ROUTE_MILES := 0.4
 
+## Shows the distance of whoever ran here last.
 @export var left_running := false
 
 ## Miles an hour, as asked and as it is.
@@ -67,23 +67,15 @@ func _ready() -> void:
 	_station.pressed.connect(_on_pressed)
 	_stop = handle("Stop the belt", Vector3(0.12, 0.12, 0.12), CONSOLE + Vector3(0.29, 0.02, 0.05), func(_player: Player) -> void:
 		sound("gym_training_lever", CONSOLE, -6.0, 1.2)
-		if left_running:
-			Captions.say(self, "0.99 miles. The rail is still warm.")
-			left_running = false
 		wanted = 0.0)
 	_stop.enabled = false
 	if left_running:
-		wanted = LEFT_AT
-		speed = LEFT_AT
 		miles = 0.99
-		handle("Feel the rail", Vector3(0.1, 0.1, 0.6), Vector3(-0.35, 1.0, -0.3), func(_player: Player) -> void:
-			Captions.say(self, "Warm, as if a hand had just let go." if left_running else "It has gone cold."))
 	_show()
-	set_process(left_running)
+	set_process(false)
 
 
 func _begin() -> void:
-	left_running = false
 	_back = 0.0
 	if wanted < 1.0:
 		wanted = 3.0
@@ -146,11 +138,11 @@ func _run(delta: float, meters: float) -> void:
 	_stride += meters / lerpf(0.68, 1.15, clampf(speed / 10.0, 0.0, 1.0))
 	if floori(_stride) != before:
 		sound("step_hard_%d" % randi_range(0, 7), Vector3(0, 0.2, 0), -13.0 + speed * 0.7, 0.85)
-	# Past what anyone can hold, the belt wins slowly, and then all at once.
+	# Past what anyone can hold, the runner slips back, slowly at first.
 	_back = maxf(_back + (speed - TOO_FAST) * 0.09 * delta * (1.0 + _back * 3.0), 0.0) if speed > TOO_FAST else maxf(_back - delta * 0.3, 0.0)
 	if _back > 0.62:
 		sound("gym_training_thud", Vector3(0, 0.2, 1.0), -2.0)
-		Captions.say(self, "The treadmill wins. It has had more practice.")
+		Captions.say(self, "You come off the back of the treadmill.")
 		_station.leave()
 		return
 	var bob := sin(_stride * PI)

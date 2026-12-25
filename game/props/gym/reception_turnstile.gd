@@ -56,7 +56,7 @@ func swipe() -> void:
 	else:
 		sound("beep", _lamp.position, -14.0, 0.6)
 		_light("#ff5030 r0.3 g2.5", 1.5)
-		Captions.say(self, "No card. It turns anyway.")
+		Captions.say(self, "You have no card. The arm is not locked.")
 
 
 func _light(color: String, seconds: float) -> void:

@@ -8,18 +8,18 @@ const PICTURES := "res://art/textures/mall_west15/"
 const FOLK := &"mall_w15_folk"
 ## Cameras other than the player's, whose view also counts as looking.
 const EYES := &"mall_w15_eyes"
-## Id, what it is called, and what the mirror brings to mind.
+## Id, what it is called, and its price tag.
 const HATS: Array[Array] = [
-	["fedora", "Gray fedora", "You look like you have a case."],
-	["boater", "Straw boater", "Ready to be punted somewhere."],
-	["bowler", "Bowler hat", "Several of you could stand in a field."],
-	["top", "Top hat", "The rabbit is not included."],
-	["beret", "Red beret", "It has opinions about the film."],
-	["cloche", "Pink cloche", "It is suddenly quite late in the evening."],
-	["sun", "Sun hat", "Shade for one, and for the chair beside."],
-	["bobble", "Bobble hat", "Somebody's grandmother is satisfied."],
-	["rain", "Rain hat", "The weather has been warned."],
-	["party", "Party hat", "It is the only one left from the pack."],
+	["fedora", "Gray fedora", "Wool felt, $24."],
+	["boater", "Straw boater", "Straw with a ribbon, $18."],
+	["bowler", "Bowler hat", "Hard felt, $28."],
+	["top", "Top hat", "Silk, $45."],
+	["beret", "Red beret", "Wool, $12."],
+	["cloche", "Pink cloche", "Wool felt, $22."],
+	["sun", "Sun hat", "Woven straw, $16."],
+	["bobble", "Bobble hat", "Hand-knitted, $9."],
+	["rain", "Rain hat", "Waxed cotton, $19."],
+	["party", "Party hat", "Paper, 50 cents."],
 ]
 
 ## The shoes the player has on, or empty for their own.

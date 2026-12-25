@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Records data/voices/office80_voice.json with real pauses, for comic timing.
+"""Records data/voices/office80_voice.json with real pauses.
 
   tools/audio/office80_voices.py             Record lines that are new or changed
   tools/audio/office80_voices.py --all       Record every line again

@@ -3,8 +3,8 @@ extends Prop
 
 const GAP := 0.125
 
-@export var names := "DEL|HALFLIGHT|NO. 2 DAD|IVY"
-@export var colors := "#b8532a|#e8dcc0|#1f4a4c|#f4f0e6"
+@export var names := "DEL|IVY|HALFLIGHT|NO. 1 DAD"
+@export var colors := "#b8532a|#f4f0e6|#e8dcc0|#1f4a4c"
 
 var _here: Array = []
 var _pegs: Array[Node3D] = []
@@ -39,7 +39,7 @@ func _on_used(player: Player, which: int) -> void:
 	var held := hands.item as BreakMug
 	if held != null and not _here[which]:
 		if held.data.words != names.split("|")[which]:
-			Captions.say(self, "That one isn't its hook.")
+			Captions.say(self, "That mug goes on another hook.")
 			return
 		hands.discard()
 		_here[which] = true

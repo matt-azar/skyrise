@@ -1,6 +1,6 @@
 extends Prop
-## A panel with a painting on hinges, and behind it the safe. What is inside was
-## left for whoever is present.
+## A panel with a painting on hinges, and behind it the safe. It holds the
+## building's policy, a cassette and a spare time card.
 
 const MIDDLE := Vector3(0, 1.5, 0.34)
 const DOOR := 0.42
@@ -23,7 +23,6 @@ var _bolts: Node3D
 var _station: PropStation
 var _tape: Node3D
 var _envelope: Node3D
-var _punched := ""
 var _shown := 0.0
 var _held_for := 0.0
 var _still := 0.0
@@ -45,14 +44,13 @@ func _ready() -> void:
 
 
 func capture() -> Variant:
-	return {"picture": picture_open, "unlocked": unlocked, "door": door_open, "punched": _punched}
+	return {"picture": picture_open, "unlocked": unlocked, "door": door_open}
 
 
 func restore(state: Variant) -> void:
 	picture_open = bool(state.get("picture", false))
 	unlocked = bool(state.get("unlocked", false))
 	door_open = bool(state.get("door", false)) and unlocked
-	_punched = String(state.get("punched", ""))
 	_pose(true)
 
 
@@ -94,7 +92,7 @@ func _make_door() -> void:
 	part(Shapes.prism(PackedVector2Array([Vector2(-0.005, 0.071), Vector2(0.005, 0.071), Vector2(0, 0.061)]), 0.003, Blocks.material("#f0ead8 r0.4")), middle + DIAL + Vector3(0, 0, 0.014), _door)
 	box(Vector3(0.12, 0.026, 0.002), middle + Vector3(0, 0.162, 0.053), Office80Brandt.PLAQUE, _door)
 	words("ALDERMAN SAFE CO.", 0.0105, middle + Vector3(0, 0.166, 0.0545), Office80Brandt.ENGRAVED, "serif_bold", _door)
-	words("Fire. Theft. Time.", 0.007, middle + Vector3(0, 0.1555, 0.0545), Office80Brandt.ENGRAVED, "serif", _door)
+	words("Fire and theft", 0.007, middle + Vector3(0, 0.1555, 0.0545), Office80Brandt.ENGRAVED, "serif", _door)
 	Office80Brandt.fuse(_door)
 
 	_dial = pivot(middle + DIAL + Vector3(0, 0, 0.012), _door)
@@ -149,7 +147,7 @@ func _make_inside() -> void:
 	_envelope.rotation = Vector3(-0.2, 0.12, 0.06)
 	rounded(Vector3(0.135, 0.095, 0.003), 0.001, Vector3.ZERO, "#e9dfc6 r0.9", _envelope)
 	part(Shapes.prism(PackedVector2Array([Vector2(-0.066, 0.047), Vector2(0.066, 0.047), Vector2(0, -0.002)]), 0.0006, Blocks.material("#dcd0b2 r0.9")), Vector3(0, 0, -0.002), _envelope)
-	var name_line := words("whoever is\npresent", 0.021, Vector3(0, 0, 0.0022), Office80Brandt.HAND, "hand", _envelope)
+	var name_line := words("spare\ntime card", 0.021, Vector3(0, 0, 0.0022), Office80Brandt.HAND, "hand", _envelope)
 	name_line.line_spacing = -18.0
 	handle("Open the envelope", Vector3(0.14, 0.1, 0.03), Vector3.ZERO, _open_envelope, _envelope)
 
@@ -178,27 +176,19 @@ func _take_tape(player: Player) -> void:
 
 
 func _open_envelope(player: Player) -> void:
-	if _punched.is_empty():
-		var now := Time.get_datetime_dict_from_system()
-		var days: Array[String] = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"]
-		var months: Array[String] = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
-		_punched = "%s %s %d|%d:%02d %s" % [days[now.weekday], months[int(now.month) - 1], now.day, (int(now.hour) + 11) % 12 + 1, now.minute, "AM" if int(now.hour) < 12 else "PM"]
-		Captions.say(self, "A time card, for today. Somebody already punched you in.")
 	sound("page", _envelope.position, -6.0)
-	var card := OfficePaper.make(time_card(_punched))
+	var card := OfficePaper.make(time_card())
 	card.title = "Time card"
-	card.data["time_card"] = _punched
 	Hands.of(player).take(card)
 
 
-static func time_card(punched: String) -> Dictionary:
+static func time_card() -> Dictionary:
 	return {"name": "time card", "style": "typed", "size": [0.1, 0.19], "pages": [[
 		{"title": "TIME CARD", "center": true}, {"small": "VESPER MUTUAL ASSURANCE CO.", "center": true}, {"line": true},
-		{"text": "Name", "points": 34}, {"hand": "whoever is present", "points": 74}, {"line": true},
+		{"text": "Name", "points": 34}, {"gap": 60}, {"line": true},
 		{"text": "Dept.  Records Division", "points": 38}, {"text": "No.  26", "points": 38}, {"gap": 24}, {"line": true},
-		{"text": punched.get_slice("|", 0), "points": 60}, {"gap": 10},
-		{"text": "IN      " + punched.get_slice("|", 1), "points": 60}, {"gap": 10}, {"text": "OUT", "points": 60}, {"gap": 40}, {"line": true},
-		{"small": "Employees who do not punch out are considered present."}, {"gap": 20}, {"hand": "Approved.  I.V.", "points": 64}]]}
+		{"text": "IN", "points": 60}, {"gap": 10}, {"text": "OUT", "points": 60}, {"gap": 40}, {"line": true},
+		{"small": "Employees must punch out before leaving the building."}]]}
 
 
 func _swing_picture() -> void:

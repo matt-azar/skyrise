@@ -68,6 +68,6 @@ func land() -> void:
 	boxes += 1
 	fact("gym_ring_steps")
 	if boxes == 1:
-		tell("That was a waltz. Go round again.", 3.0)
+		tell("That is one box step.", 3.0)
 	elif boxes == 4:
-		tell("You lead very well.", 3.0)
+		tell("That is four box steps.", 3.0)

@@ -3,6 +3,8 @@
 
 Every brand, slogan and place is invented, and only the fonts in art/fonts are used.
 Run it from anywhere. It needs pillow and numpy.
+
+Run tools/assets/vintage_posters.py after this: it hangs real posters over some of these.
 """
 import calendar
 import math
@@ -129,7 +131,6 @@ def teamwork(s):
     s.fade(40, 580, "#e9c98c", "#b06a3c")
     for i, c in enumerate(["#a7623f", "#7d4433", "#4f2c29"]):
         s.shape([(0, 420 + i * 50), *[(x, 390 + i * 50 + 26 * math.sin(x / 70 + i * 2)) for x in range(0, 660, 10)], (640, 600), (0, 600)], c)
-    # Five carry the cabinet, and there are six shadows.
     s.rect(130, 316, 380, 74, "#2a1c18", 5)
     for i in range(3):
         s.rect(140 + i * 124, 326, 112, 54, "#46302a", 3)
@@ -139,8 +140,8 @@ def teamwork(s):
         person(s, x, 506, 116, "#1c1214")
         s.line([(x - 13, 424), (x - 16, 388)], "#1c1214", 9)
         s.line([(x + 13, 424), (x + 16, 388)], "#1c1214", 9)
-    for i in range(6):
-        s.disc(150 + i * 78, 512, 30, "#2f1a1a", 5)
+    for i in range(5):
+        s.disc(165 + i * 78, 512, 30, "#2f1a1a", 5)
 
 
 def almost_friday():
@@ -193,7 +194,7 @@ def lift():
     for k in (-1, 1):
         s.line([(500 - 32, 300 - 32 * k), (500 + 32, 300 + 32 * k)], "#a32a1c", 12)
     s.line([(465, 560), (490, 590), (540, 525)], "#1e6b43", 12)
-    s.text("Not with your back.\nNot after 6 PM. Not alone.", 770, 34, "sign", INK)
+    s.text("Keep your back straight.\nAsk for help with heavy boxes.", 770, 34, "sign", INK)
     s.text("BUILDING SERVICES   FORM 118", 855, 17, "sign", TEAL)
     s.save("lift")
 
@@ -213,7 +214,7 @@ def hatch():
         for i in range(3):
             y = 660 - i * 120
             s.shape([(x - 34, y), (x, y - 44), (x + 34, y), (x + 14, y), (x + 14, y + 40), (x - 14, y + 40), (x - 14, y)], TEAL)
-    s.text("An open tube breathes in.", 838, 40, "sign", INK)
+    s.text("The tubes lose pressure when it is open.", 838, 40, "sign", INK)
     s.save("hatch")
 
 
@@ -229,7 +230,7 @@ def no_drinks():
         s.line([(x + 7 * math.sin(k / 3), 182 - k * 4) for k in range(13)], INK, 6)
     s.line([(208, 150), (432, 374)], "#a32a1c", 32)
     s.text("NO DRINKS NEAR\nTHE COMPUTER", 490, 48, "bold", INK)
-    s.text("It remembers the last one.", 592, 24, "sign", "#a32a1c")
+    s.text("Please leave cups outside.", 592, 24, "sign", "#a32a1c")
     s.save("no_drinks")
 
 
@@ -257,7 +258,7 @@ def resting():
                     s.arc(x + eye, y + 51, 8, 20, 160, INK, 3)
             s.arc(x + 59, y + 68, 5, 20, 160, INK, 2.5)
     s.text("QUIET, PLEASE", 802, 66, "serif_bold", "#f0e2ae")
-    s.text("Put them back where they were sleeping.", 856, 25, "serif", "#cfd3b8")
+    s.text("Please put every box back in its place.", 856, 25, "serif", "#cfd3b8")
     s.save("resting")
 
 
@@ -275,7 +276,7 @@ def evening_star():
     s.rect(0, 660, 640, 240, CREAM)
     for i, c in enumerate((RUST, GOLD, TEAL)):
         s.rect(0, 648 + i * 11, 640, 11, c)
-    s.text("Someone is up.", 730, 62, "script", BROWN)
+    s.text("Sleep well.", 730, 62, "script", BROWN)
     s.text("VESPER MUTUAL", 798, 44, "bold", INK)
     s.text("Household, fire and life since 1871", 846, 24, "serif", BROWN)
     s.save("evening_star")
@@ -299,7 +300,7 @@ def tubes():
         s.text(name, y + 42, 22, "sign", INK, x)
     s.disc(830, 520, 14, "#a9a08c")
     s.text("Not in service", 552, 20, "sign", "#8b826e", 815)
-    s.text("Average trip: 9 seconds.  Longest trip: still going.", 608, 22, "sign", BROWN)
+    s.text("Average trip: 9 seconds.  Use canisters only.", 608, 22, "sign", BROWN)
     s.save("tubes")
 
 
@@ -325,43 +326,36 @@ def palm_night():
 
 
 def staff():
-    """Clerks of the month for 1986. October has a name and no face."""
+    """Clerks of the month for 1986."""
     s = Sheet(900, 640, "#4a2f1c")
     s.text("CLERK OF THE MONTH", 52, 46, "bold", "#e8c987")
     s.text("1986", 96, 28, "serif", "#e8c987")
     months = [("JANUARY", "I. Okafor"), ("FEBRUARY", "L. Dorsey"), ("MARCH", "M. Sloan"), ("APRIL", "W. Pruitt"), ("MAY", "I. Okafor"),
-              ("JUNE", "A. Reyes"), ("JULY", "L. Dorsey"), ("AUGUST", "I. Okafor"), ("SEPTEMBER", "Ivy"), ("OCTOBER", "Ivy")]
+              ("JUNE", "A. Reyes"), ("JULY", "L. Dorsey"), ("AUGUST", "I. Okafor"), ("SEPTEMBER", "A. Reyes"), ("OCTOBER", "M. Sloan")]
     skins, hairs = ["#8a5a3c", "#e0b48e", "#d8a67e", "#e6bf9c"], ["#1d1410", "#6b4422", "#8a8078", "#3b2618"]
     look = {"I. Okafor": 0, "L. Dorsey": 1, "M. Sloan": 2, "W. Pruitt": 3, "A. Reyes": 1}
     for i, (month, who) in enumerate(months):
         x, y = 60 + i % 5 * 160, 130 + i // 5 * 240
         s.rect(x, y, 140, 220, "#b08a44", 3)
         s.rect(x + 8, y + 8, 124, 146, "#93a5a6")
-        if who != "Ivy":
-            k = look[who]
-            s.shape([(x + 22, y + 154), (x + 34, y + 116), (x + 106, y + 116), (x + 118, y + 154)], [RUST, TEAL, GOLD, BROWN][k])
-            s.rect(x + 60, y + 92, 20, 32, skins[k])
-            s.disc(x + 70, y + 66, 35, hairs[k], 38 + (12 if k in (0, 2) else 0))
-            s.disc(x + 70, y + 76, 24, skins[k], 30)
-            s.rect(x + 46, y + 40, 48, 16, hairs[k], 8)
-            for side in (-1, 1):
-                s.disc(x + 70 + side * 10, y + 74, 2.6, INK)
-            s.arc(x + 70, y + 86, 9, 25, 155, "#6a2a1c", 2.4)
-        elif month == "SEPTEMBER":  # The chair, a moment too late.
-            s.rect(x + 42, y + 62, 56, 58, BROWN, 8)
-            s.rect(x + 36, y + 122, 68, 14, RUST, 5)
-            s.rect(x + 67, y + 136, 6, 18, INK)
-        else:
-            s.rect(x + 8, y + 8, 124, 146, "#d9d4c4")
+        k = look[who]
+        s.shape([(x + 22, y + 154), (x + 34, y + 116), (x + 106, y + 116), (x + 118, y + 154)], [RUST, TEAL, GOLD, BROWN][k])
+        s.rect(x + 60, y + 92, 20, 32, skins[k])
+        s.disc(x + 70, y + 66, 35, hairs[k], 38 + (12 if k in (0, 2) else 0))
+        s.disc(x + 70, y + 76, 24, skins[k], 30)
+        s.rect(x + 46, y + 40, 48, 16, hairs[k], 8)
+        for side in (-1, 1):
+            s.disc(x + 70 + side * 10, y + 74, 2.6, INK)
+        s.arc(x + 70, y + 86, 9, 25, 155, "#6a2a1c", 2.4)
         s.text(month, y + 174, 16, "bold", INK, x + 70)
         s.text(who, y + 200, 20, "typed", INK, x + 70)
     s.save("staff", 3.0)
 
 
 def months():
-    """The wall calendar. It is well filled in, for a month nobody has reached."""
-    notes = {10: {3: "payday", 17: "payday", 13: "holiday", 22: "tubes cleaned", 31: "party?"},
-             11: {3: "Ivy starts", 10: "Ivy starts", 17: "Ivy starts", 24: "Ivy starts", 27: "holiday"}, 12: {}}
+    """The wall calendar, from October 1986."""
+    notes = {10: {3: "payday", 17: "payday", 13: "holiday", 22: "tubes cleaned", 31: "party"},
+             11: {14: "payday", 27: "holiday", 28: "payday"}, 12: {12: "payday", 24: "half day", 25: "holiday"}}
     for month in (10, 11, 12):
         s = Sheet(600, 860, "#f4ecd8")
         if month == 10:
@@ -388,7 +382,7 @@ def months():
             for d, day in enumerate(week):
                 x, y = 22 + d * 80, 466 + w * 62
                 s.rect(x, y, 77, 59, "#e6dabd")
-                if day and month < 12:
+                if day:
                     s.text(str(day), y + 14, 19, "serif", INK, x + 16)
                     if day in notes[month]:
                         s.text(notes[month][day], y + 41, 19, "hand", "#25408f", x + 38, wide=0.12)
@@ -422,7 +416,7 @@ def photos():
         s.rect(x, 165, 14, 44, "#8a5a34", 5)
     s.line([(96, 138), (66, 96)], "#8a5a34", 11)
     finish(s, "photo_dog")
-    # The office party. Everybody has turned toward the empty place at the end.
+    # The office party, with the cake at the end.
     s = Sheet(300, 220, "#b98f58")
     s.rect(0, 150, 300, 70, "#6a3f24")
     for i, c in enumerate((RUST, TEAL, GOLD, BROWN, "#8c9a78")):
@@ -435,8 +429,8 @@ def photos():
 
 
 if __name__ == "__main__":
-    moral("patience", "PATIENCE", "It will be with you shortly.", patience)
-    moral("diligence", "DILIGENCE", "Someone always stays to finish.", diligence)
-    moral("teamwork", "TEAMWORK", "Many hands. Count them.", teamwork)
+    moral("patience", "PATIENCE", "A fish comes in its own time.", patience)
+    moral("diligence", "DILIGENCE", "Finish the work in front of you.", diligence)
+    moral("teamwork", "TEAMWORK", "Five can lift what one cannot.", teamwork)
     for draw in (almost_friday, lift, hatch, no_drinks, resting, evening_star, tubes, palm_night, staff, months, photos):
         draw()

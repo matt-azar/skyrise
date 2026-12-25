@@ -1,22 +1,22 @@
 {
 "slides": [
   {"art": "title", "sky": ["5a1f2a", "c2562e"], "voice": "slide_01"},
-  {"art": "history", "title": "Since 1871", "lines": ["Homes", "Barns", "One ferryboat"], "sky": ["b5703c", "e0a860"], "voice": "slide_02"},
+  {"art": "history", "title": "Since 1871", "lines": ["Homes", "Barns", "Ferryboats"], "sky": ["b5703c", "e0a860"], "voice": "slide_02"},
   {"art": "tower", "title": "Our Home", "lines": ["Skyrise, West 57th St.", "Occupied since 1931"], "sky": ["4a2c50", "d87a48"], "voice": "slide_03"},
   {"art": "day", "title": "Your Day", "lines": ["9:00   Good morning", "12:00  Lunch", "5:00   Good night"], "sky": ["2f5a5c", "1c3438"], "voice": "slide_04"},
   {"art": "manager", "title": "Meet Your Manager", "sky": ["7a4a2c", "b5803c"], "voice": "slide_05"},
   {"art": "typing", "title": "The Typing Pool", "sky": ["d8a860", "a8602c"], "voice": "slide_06"},
   {"art": "tubes", "title": "Send It by Tube", "sky": ["6a3424", "a85a30"], "voice": "slide_07"},
   {"art": "archive", "title": "The Archive", "sky": ["3a2a24", "5a4030"], "voice": "slide_08"},
-  {"art": "computer", "title": "Our New Computer", "lines": ["2,041,906 files", "Open all night"], "sky": ["1f3a34", "0f1f20"], "voice": "slide_09"},
+  {"art": "computer", "title": "Our New Computer", "lines": ["2,041,906 files", "Day and night"], "sky": ["1f3a34", "0f1f20"], "voice": "slide_09"},
   {"art": "growth", "title": "Business Is Growing", "sky": ["7a2f28", "3a1a20"], "voice": "slide_10"},
-  {"art": "stairs", "title": "Safety First", "lines": ["Walk. Do not run.", "Count the steps.", "Count again."], "sky": ["6a2a20", "b5562a"], "voice": "slide_11"},
-  {"art": "coffee", "title": "Coffee", "lines": ["Always free", "Always warm"], "sky": ["2f6a66", "1f4644"], "voice": "slide_12"},
-  {"art": "benefits", "title": "You Are Covered", "lines": ["From your first day", "From before that"], "sky": ["a85a30", "5a2a24"], "voice": "slide_13"},
+  {"art": "stairs", "title": "Safety First", "lines": ["Use the stairs.", "Walk. Do not run.", "Meet on 57th Street."], "sky": ["6a2a20", "b5562a"], "voice": "slide_11"},
+  {"art": "coffee", "title": "Coffee", "lines": ["Free all day", "Please rinse your cup"], "sky": ["2f6a66", "1f4644"], "voice": "slide_12"},
+  {"art": "benefits", "title": "You Are Covered", "lines": ["From your first day", "Medical and dental"], "sky": ["a85a30", "5a2a24"], "voice": "slide_13"},
   {"art": "people", "title": "The People You Will Meet", "sky": ["b5803c", "8a4a2c"], "voice": "slide_14"},
-  {"art": "people_later", "title": "The People You Will Meet", "sky": ["6a4434", "3a2424"], "voice": "slide_15"},
+  {"art": "people_later", "title": "Before You Leave", "sky": ["6a4434", "3a2424"], "voice": "slide_15"},
   {"art": "your_desk", "title": "Your Desk", "sky": ["2a1a20", "5a3024"], "voice": "slide_16"},
-  {"art": "you", "sky": ["1a0f0e", "1a0f0e"], "voice": "slide_17"},
+  {"art": "questions", "title": "Questions?", "lines": ["Ask your supervisor", "Or call Personnel"], "sky": ["2f5a5c", "1c3438"], "voice": "slide_17"},
   {"art": "closing", "sky": ["141430", "5a2a40"], "voice": "slide_18"}
 ]
 }

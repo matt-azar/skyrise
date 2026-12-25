@@ -1,21 +1,19 @@
 class_name YellowMarks
 extends Node3D
-## Strips of masking tape on the walls and the carpet: the player's, and a few others.
+## Strips of masking tape that the player has stuck on the walls and the carpet.
 ## Tape on a wall that moves goes with it. In the corridor each strip is on every turn.
 
 const LONG := Vector3(0.21, 0.0012, 0.026)
 const MOST := 60
-const OTHERS_AFTER := 3 # Marks of the player's own before any others turn up.
 
-## Each is {"at", "out", "turn", "on" (a panel or ""), "found"}, in metres from `on`.
+## Each is {"at", "out", "turn", "on" (a panel or "")}, in metres from `on`.
 var strips: Array[Dictionary] = []
 
 var _nodes: Array[Node3D] = []
-var _until := 30.0
 
 
 ## Sticks one strip on. `out` points away from the surface.
-func stick(point: Vector3, out: Vector3, turn: float, on: Node = null, found := false) -> void:
+func stick(point: Vector3, out: Vector3, turn: float, on: Node = null) -> void:
 	var yellow := get_parent() as Yellow
 	var id := ""
 	var home: Node3D = self
@@ -25,7 +23,7 @@ func stick(point: Vector3, out: Vector3, turn: float, on: Node = null, found := 
 			home = yellow.shift.body_of(panel)
 	var at := home.to_local(point)
 	var away := home.global_basis.inverse() * out
-	strips.append({"at": [at.x, at.y, at.z], "out": [away.x, away.y, away.z], "turn": turn, "on": id, "found": found})
+	strips.append({"at": [at.x, at.y, at.z], "out": [away.x, away.y, away.z], "turn": turn, "on": id})
 	_draw()
 
 
@@ -36,7 +34,7 @@ func peel(index: int) -> void:
 
 
 func own() -> int:
-	return strips.reduce(func(sum: int, strip: Dictionary) -> int: return sum + (0 if strip.found else 1), 0)
+	return strips.size()
 
 
 func capture() -> Array:
@@ -46,33 +44,6 @@ func capture() -> Array:
 func restore(saved: Array) -> void:
 	strips.assign(saved)
 	_draw()
-
-
-func _process(delta: float) -> void:
-	_until -= delta
-	if _until > 0.0:
-		return
-	_until = randf_range(18.0, 34.0)
-	leave_one()
-
-
-## Leaves a mark somewhere the player has not been, if they are leaving their own.
-func leave_one() -> bool:
-	var yellow := get_parent() as Yellow
-	if own() < OTHERS_AFTER:
-		return false
-	for spot: Array in Yellow.plan().found_marks:
-		var at := Vector3(spot[0], spot[1], spot[2])
-		var known := strips.any(func(strip: Dictionary) -> bool:
-			return strip.found and Vector3(strip.at[0], strip.at[1], strip.at[2]).distance_to(at) < 0.4)
-		if known or yellow.visited.has(Yellow.region_at(at)) and Yellow.region_at(at) != 0 or yellow.is_seen(to_global(at)) \
-				or yellow.walker_at().distance_to(Vector2(at.x, at.z)) < 8.0:
-			continue
-		var out := Vector3(spot[3], 0, spot[4])
-		for strip: Array in spot[5]: # Across, up and turn of each strip.
-			stick(to_global(at + out.cross(Vector3.UP) * -float(strip[0]) + Vector3.UP * float(strip[1])), out, float(strip[2]), null, true)
-		return true
-	return false
 
 
 func _draw() -> void:

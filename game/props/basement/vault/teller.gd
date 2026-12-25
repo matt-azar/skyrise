@@ -24,7 +24,7 @@ func _ready() -> void:
 	_handle = handle("", Vector3(0.86, 0.9, 0.05), Vector3(0, 1.6, 0.06), func(_player: Player) -> void: roll(not is_shut))
 	handle("Ring for the teller", Vector3(0.12, 0.09, 0.12), Vector3(0.3, 1.14, 0.17), func(_player: Player) -> void:
 		sound("desk_bell", Vector3(0.3, 1.14, 0.17), -8.0, 1.0 + number * 0.01)
-		Captions.say(self, "Nobody comes. A stool turns a little." if number == 7 else ["Nobody comes.", "Next window, please.", "Nobody comes, politely."][number % 3], 2.0))
+		Captions.say(self, "Nobody comes.", 2.0))
 	_show(true)
 
 

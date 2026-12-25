@@ -128,29 +128,21 @@ func test_naps_change_the_shop() -> void:
 	await _arrive(15)
 	var shop := _prop("BedsShop")
 	var cloud := _prop("BedsCloud")
-	var tide := _prop("BedsTide")
+	var beds := game.get_tree().get_nodes_in_group(&"mall_bed")
 	var station := cloud.get_node(^"Station") as PropStation
-	var home := (_prop("BedsSheep").get(&"_sheep")[0] as Node3D).global_position
 	station.use(game.player)
 	equal(game.player.station, station, "station in use")
 	await get_tree().create_timer(0.9).timeout
-	for nap: int in 4:
-		if nap == 1:
-			equal(tide.get(&"dressed"), 1, "the next bed after a nap")
-			check(_prop("BedsClocks").get(&"ringing") >= 0, "no alarm went off")
-		if nap == 2:
-			check(_prop("BedsClocks").get(&"same"), "the clocks still disagree")
-		if nap == 3:
-			var sheep := _prop("BedsSheep").get(&"_sheep")[0] as Node3D
-			check(sheep.global_position.distance_to(cloud.global_position) < 2.0, "the sheep stayed in the window")
+	for nap: int in 2:
+		var before := beds.map(func(bed: Node) -> int: return bed.get(&"dressed"))
 		await press(&"fire")
 		check(shop.get(&"asleep"), "not asleep")
 		await wait_until(func() -> bool: return not shop.get(&"asleep"), 15.0, "waking up")
-	equal(shop.get(&"naps"), 4, "naps")
-	equal(_prop("BedsPlank").get(&"dressed"), 2, "the bed next door after four naps")
-	check((_prop("BedsSheep").get(&"_sheep")[0] as Node3D).global_position.distance_to(home) < 0.1, "the first sheep did not go home")
+		var changed := range(beds.size()).filter(func(i: int) -> bool: return beds[i].get(&"dressed") != before[i])
+		equal(changed.size(), 1, "beds changed by a nap")
+	equal(shop.get(&"naps"), 2, "naps")
 	station.leave()
-	for prop: String in ["BedsShop", "BedsCloud", "BedsSheep", "BedsClocks", "BedsMachine"]:
+	for prop: String in ["BedsShop", "BedsCloud", "BedsSheep", "BedsMachine"]:
 		var state: Variant = JSON.parse_string(JSON.stringify(_prop(prop).call(&"capture")))
 		_prop(prop).call(&"restore", state)
 
@@ -186,8 +178,8 @@ func test_pillows_tags_and_sheep() -> void:
 	for bed: String in ["Cloud", "Plank", "Tide", "Commodore", "Lookout", "Regular"]:
 		_handle(_prop("Beds" + bed), "Tear off").use(game.player)
 	var desk := _prop("BedsDesk")
-	await wait_until(func() -> bool: return desk.get(&"_waiting") == "tags", 6.0, "the phone to ring")
-	_handle(desk, "Answer").use(game.player)
+	equal(_prop("BedsShop").get(&"torn"), 63, "tags torn off")
+	_handle(desk, "Lift the phone").use(game.player)
 	check((desk.get(&"_voice") as Voice).is_speaking(), "nobody on the phone")
 	var sheep := _prop("BedsSheep")
 	var before: int = sheep.get(&"count")

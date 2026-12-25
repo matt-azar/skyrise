@@ -13,11 +13,9 @@ var _taken: AudioStreamWAV
 var _heard := 0.0
 var _speaker: AudioStreamPlayer3D
 var _hiss: AudioStreamPlayer3D
-var _voice: Voice
 var _drum: Node3D
 var _handle: Interactable
 var _playing := 0.0
-var _plays := 0
 
 
 func _ready() -> void:
@@ -29,7 +27,6 @@ func _ready() -> void:
 	_speaker.volume_db = 5.0
 	add_child(_speaker) # Not on the room's bus, or it would record itself.
 	_hiss = loop("loop_haunted_sleep_cylinder", HORN, -12.0, 10.0)
-	_voice = Voice.add_to(self, HORN)
 	_handle = handle("Play the cylinder", Vector3(0.5, 0.42, 0.42), Vector3(0, 0.24, 0), func(_player: Player) -> void:
 		if _playing > 0.0:
 			stop()
@@ -56,8 +53,7 @@ func play() -> void:
 		_speaker.play(maxf(0.0, long - PLAYS - 4.0))
 	else:
 		sound(A + "step", HORN, -8.0)
-	Captions.say(self, "Footsteps. A door. A pause. It is this room, a minute ago." if _plays == 0 else "This room, a minute ago. You sound very sure of yourself.", 5.0)
-	_plays += 1
+	Captions.say(self, "The cylinder has been recording this room.")
 	set_process(true)
 
 
@@ -66,21 +62,13 @@ func stop() -> void:
 	set_process(false)
 	_speaker.stop()
 	_hiss.stop()
-	_voice.quiet()
 	_handle.prompt = "Play the cylinder"
 	sound("click", HORN, -14.0)
 
 
 func _process(delta: float) -> void:
 	_drum.rotate_x(delta * 5.0)
-	var before := _playing
 	_playing -= delta
-	if before > 5.5 and _playing <= 5.5: # The part you don't remember.
-		if is_restless():
-			_voice.speak(VOICES + "still_you")
-		else:
-			sound(A + "sigh", HORN, -12.0)
-			Captions.say(self, "And then somebody else, breathing out.")
 	if _playing <= 0.0:
 		stop()
 

@@ -2,14 +2,9 @@ extends WhiteRoomProp
 ## The bed. Sleeping brings the next age. From the last one, the sleeper can
 ## reach for the slab, and the room begins again.
 ##
-## Seen from behind the mirror, somebody is breathing under the cover.
+## Seen from behind the mirror, there is a shape under the cover, breathing.
 
 const TOP := 0.6
-const LINES: Array[String] = [
-	"You sleep. Somebody lays a table.",
-	"You sleep for a very long time.",
-	"You wake, and are not alone.",
-]
 const BREATH := 4.6 # Seconds.
 
 var asleep := false
@@ -17,7 +12,6 @@ var asleep := false
 var _bed: WhiteRoomLying
 var _cover: MeshInstance3D
 var _shape: MeshInstance3D
-var _breath: AudioStreamPlayer3D
 var _slept_in := false
 var _time := 0.0
 var _dark: CanvasLayer
@@ -32,7 +26,6 @@ func _ready() -> void:
 	rounded(Vector3(1.99, 0.03, 0.26), 0.014, Vector3(0, TOP + 0.075, -0.3), "#eef0ec r0.85")
 	# Whoever lies here is only a shape under the cover.
 	_shape = part(_sleeper(Blocks.material(quilt)), Vector3(-0.42, TOP + 0.03, 0.28))
-	_breath = loop("loop_white_room_breath", Vector3(-0.42, TOP + 0.2, -0.6), -14.0, 9.0)
 	_bed = WhiteRoomLying.new()
 	_bed.name = "Station"
 	_bed.prompt = "Lie down"
@@ -77,10 +70,6 @@ func _process(delta: float) -> void:
 
 func _show_sleeper(now: bool) -> void:
 	_shape.visible = now
-	if now:
-		_breath.play()
-	else:
-		_breath.stop()
 
 
 func _sleeper(material: Material) -> Mesh:
@@ -129,7 +118,6 @@ func _sleep() -> void:
 	var closing := create_tween()
 	closing.tween_property(black, "color:a", 1.0, 2.0)
 	await closing.finished
-	Captions.say(self, LINES[room.age], 4.0)
 	room.set_age(room.age + 1)
 	await get_tree().create_timer(4.6, false).timeout
 	var opening := create_tween()

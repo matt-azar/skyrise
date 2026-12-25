@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 42462539df8e2e7528d9bc3b4bc4f877 as cff84601eacfa87bec0803ade62876d1
+; built from 5a03761799c7c6a127a780e137356c33 as 4699e8ad217888aa340125aedec778fe
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/metal_dark.tres" id="ext_2"]
@@ -10840,7 +10840,7 @@ share = 0.56
 [node name="FunHouseHatSign" parent="Props" unique_id=186293283 instance=ExtResource("ext_114")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.45, 9.95, -5.1)
 text = "HOLD ON TO YOUR HAT"
-small = "THE MANAGEMENT ALWAYS DOES"
+small = "AIR JETS IN THE FLOOR"
 width = 1.7
 height = 0.42
 board = "pier_wall_teal"
@@ -11767,7 +11767,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.4
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 4, -7.9)
 size = [0.7, 0.85, 0.7]
 cloth = "#5f6350 r1"
-finding = "Nothing under it but the shape of something."
+finding = "There is a folded table under it."
 lands = [0.2, 0.0, 0.2]
 
 [node name="StoryLitterWorkshop" parent="Props" unique_id=98229754 instance=ExtResource("ext_133")]

@@ -1,8 +1,7 @@
 class_name HauntedFrontSwing
 extends HauntedProp
-## A swing hung from the dead tree. It carries whoever sits on it, can be
-## pushed, and is sometimes found moving after a look away. The origin is on the
-## ground under it, and it swings toward +Z.
+## A swing hung from the dead tree. It carries whoever sits on it and can be
+## pushed. The origin is on the ground under it, and it swings toward +Z.
 
 @export var hang := 2.95
 
@@ -33,19 +32,11 @@ func _ready() -> void:
 		push(1.5 if to_local(by.global_position).z < 0.0 else -1.5), _top)
 	set_process(false)
 	_seat.used.connect(func(_by: Player) -> void: push(1.2))
-	HauntedHouse.behind_back(self, 24.0, Vector3(0, 1, 0), _stir)
 
 
 func push(by: float) -> void:
 	speed += by / hang
 	set_process(true)
-
-
-func _stir() -> void:
-	var house := HauntedHouse.of(self)
-	if _seat.sitter == null and absf(angle) < 0.05 and house.player_place() == "yard" and house.is_restless():
-		angle = 0.24
-		push(0.4)
 
 
 func _process(delta: float) -> void:

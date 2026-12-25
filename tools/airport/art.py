@@ -6,6 +6,8 @@
 
 Writes art/textures/airport/ and the places on the sheets to data/airport/sheets.json.
 Needs Pillow and numpy. Run tools/assets/compress.py art/textures/airport after adding a file.
+
+Run tools/assets/vintage_posters.py after this: it hangs real posters over some of these.
 """
 import json
 import math
@@ -43,7 +45,7 @@ def grain(image, amount, blur=0.6, seed=1):
 # --- Floors and walls
 
 def carpet():
-    """Teal, plum and mustard confetti on slate: a pattern chosen to hide everything."""
+    """Teal, plum and mustard confetti on slate: a busy pattern."""
     size, fine = 1024, 2
     random.seed(1989)
     image = Image.new("RGB", (size * fine, size * fine), "#2b4147")
@@ -216,25 +218,25 @@ SIGNS = {
     "claim_down": (2.6, .38, "y", ["<down", "@bag", "Baggage claim", "|", "@stairs"]),
     "depart_up": (2.6, .38, "y", ["<up", "@plane", "Departures", "|", "@stairs"]),
     "exits": (2.6, .38, "k", ["<left", "Exit", "|", "Exit", "<right"]),
-    "ground": (3.1, .38, "y", ["<down", "Ground transportation", "|", "~39 floors"]),
+    "ground": (3.1, .38, "y", ["<down", "Ground transportation", "|", "~Level 1"]),
     "connecting": (2.6, .38, "y", ["<back", "@plane", "Connecting flights"]),
     "concourses": (3.0, .38, "k", ["Concourses", "[ ]", "[ ]", "[ ]", "[D]", "|", "<up"]),
-    "security": (2.6, .38, "k", ["Security", "|", "~Have nothing ready"]),
-    "checkin": (3.4, .38, "k", ["@bag", "Check-in", "|", "~All flights. All passenger."]),
+    "security": (2.6, .38, "k", ["Security", "|", "~Have your pass ready"]),
+    "checkin": (3.4, .38, "k", ["@bag", "Check-in", "|", "~All flights"]),
     "claim_1": (1.9, .38, "y", ["@bag", "Baggage", "|", "[1]"]),
     "claim_3": (1.9, .38, "y", ["@bag", "Baggage", "|", "[3]"]),
-    "lost": (2.9, .38, "k", ["@question", "Lost and Found", "|", "~In that order"]),
+    "lost": (2.9, .38, "k", ["@question", "Lost and Found", "|", "~Open daily"]),
     "quiet": (1.3, .28, "k", ["Quiet Room", "|", "~Seats 2"]),
     "smoking": (1.9, .28, "k", ["@smoke", "Smoking Lounge"]),
     "crew": (1.3, .28, "k", ["Crew Only"]),
     "phones": (1.3, .28, "k", ["@phone", "Telephones"]),
-    "meeting": (2.2, .38, "y", ["Meeting point", "|", "~Be early"]),
+    "meeting": (2.2, .38, "y", ["Meeting point"]),
     "gate_d1": (2.0, .52, "k", ["{D1}", "Gate", "|", "@plane"]),
     "gate_d2": (2.0, .52, "k", ["{D2}", "Gate", "|", "@plane"]),
     "gate_d3": (2.0, .52, "k", ["{D3}", "Gate", "|", "@plane"]),
     "gate_d4": (2.0, .52, "k", ["{D4}", "Gate", "|", "@plane"]),
     "stand": (1.2, .3, "k", ["~Stand right", "|", "~Walk left"]),
-    "walk_end": (.62, .3, "y", ["~This ends"]),
+    "walk_end": (.62, .3, "y", ["~Step off"]),
 }
 
 
@@ -355,7 +357,7 @@ def poster_concourse_e():
     d.rectangle([0, 1140, PW * 2, PH * 2], fill="#1d3338")
     say(d, "CONCOURSE E", PW / 2, 618, 74, YELLOW)
     say(d, "Opening fall 1991", PW / 2, 676, 34, WHITE, "sign_light")
-    say(d, "Thank you for your patience since then.", PW / 2, 724, 22, "#9fb4b0", "sign_light")
+    say(d, "Six new gates and a restaurant.", PW / 2, 724, 22, "#9fb4b0", "sign_light")
     return image
 
 
@@ -370,8 +372,8 @@ def poster_ordinary():
     d.rectangle([0, 1040, PW * 2, PH * 2], fill="#f1e8d2")
     say(d, "ORDINARY AIR LINES", PW / 2, 572, 54, "#5a1d22")
     d.rectangle([120, 1214, PW * 2 - 120, 1220], fill="#5a1d22")
-    say(d, "Everywhere is on the way.", PW / 2, 648, 38, "#5a1d22", "sign_light")
-    say(d, "Now with a nonstop.", PW / 2, 712, 24, "#a5695b", "sign_light")
+    say(d, "Forty cities in nine countries.", PW / 2, 648, 38, "#5a1d22", "sign_light")
+    say(d, "Ask for a timetable at check-in.", PW / 2, 712, 24, "#a5695b", "sign_light")
     return image
 
 
@@ -389,8 +391,8 @@ def poster_mezzanine():
         d.rectangle([x, 836, x + 10, 980], fill="#16343b")
     d.rectangle([0, 980, PW * 2, PH * 2], fill="#16343b")
     say(d, "THE MEZZANINE", PW / 2, 562, 74, "#f0cf8b")
-    say(d, "Only a few floors from here.", PW / 2, 628, 34, WHITE, "sign_light")
-    say(d, "Twice daily. Bring a railing.", PW / 2, 706, 24, "#7fa7a4", "sign_light")
+    say(d, "A balcony over the lobby.", PW / 2, 628, 34, WHITE, "sign_light")
+    say(d, "Open every day.", PW / 2, 706, 24, "#7fa7a4", "sign_light")
     return image
 
 
@@ -399,12 +401,12 @@ def poster_tuesday():
     d.rounded_rectangle([170, 150, PW * 2 - 170, 900], 30, fill="#ffffff", outline="#2b2b2b", width=8)
     d.rectangle([174, 190, PW * 2 - 174, 380], fill="#a5302c")
     say(d, "TUESDAY", PW / 2, 143, 82, WHITE)
-    say(d, "LAST", PW / 2, 325, 190, "#2b2b2b")
+    say(d, "SALE", PW / 2, 325, 190, "#2b2b2b")
     for x in (330, 694):
         d.ellipse([x - 24, 126, x + 24, 174], fill="#2b2b2b")
     d.polygon([(1024 - 170 - 150, 900), (1024 - 170, 750), (1024 - 170 - 150, 760)], fill="#d8cfb8")
-    say(d, "GO BACK", PW / 2, 536, 96, "#a5302c")
-    say(d, "Flights leave Wednesday and arrive the day before.", PW / 2, 614, 25, "#2b2b2b", "sign_light")
+    say(d, "FARES", PW / 2, 536, 96, "#a5302c")
+    say(d, "One third off flights that leave on a Tuesday.", PW / 2, 614, 25, "#2b2b2b", "sign_light")
     say(d, "ORDINARY AIR LINES", PW / 2, 706, 28, "#a5302c")
     return image
 
@@ -415,10 +417,10 @@ def poster_unattended():
     d.rounded_rectangle([PW + 150, 640, PW + 330, 826], 16, fill=BLACK)
     d.rectangle([PW + 205, 600, PW + 217, 650], fill=BLACK); d.rectangle([PW + 262, 600, PW + 274, 650], fill=BLACK); d.rectangle([PW + 205, 600, PW + 274, 612], fill=BLACK)
     d.rectangle([0, 940, PW * 2, PH * 2], fill=BLACK)
-    say(d, "ARE YOU UNATTENDED?", PW / 2, 528, 60, YELLOW)
-    say(d, "Unattended passengers may be", PW / 2, 606, 32, WHITE, "sign_light")
-    say(d, "removed, or simply left.", PW / 2, 646, 32, WHITE, "sign_light")
-    say(d, "See an agent. If you see one, tell us.", PW / 2, 722, 24, "#b9b3a0", "sign_light")
+    say(d, "UNATTENDED BAGS", PW / 2, 528, 60, YELLOW)
+    say(d, "Please keep your bags with you.", PW / 2, 606, 32, WHITE, "sign_light")
+    say(d, "Bags left alone are removed.", PW / 2, 646, 32, WHITE, "sign_light")
+    say(d, "If you see one, tell an agent at any gate.", PW / 2, 722, 24, "#b9b3a0", "sign_light")
     return image
 
 
@@ -436,9 +438,9 @@ def poster_warm():
         d.polygon([(210, 420), (210 + math.cos(t) * 250, 420 + math.sin(t) * 130 + abs(a - 3) * 26), (210 + math.cos(t + .3) * 120, 420 + math.sin(t + .3) * 110)], fill="#1e4a3c")
     d.line([(210, 420), (190, 700), (120, 1000)], fill="#3b2a22", width=26)
     d.rectangle([0, 1060, PW * 2, PH * 2], fill="#1e4a3c")
-    say(d, "SOMEWHERE WARM", PW / 2, 590, 66, "#f8d98c")
-    say(d, "Details at the gate.", PW / 2, 652, 34, WHITE, "sign_light")
-    say(d, "Temperature not available.", PW / 2, 718, 24, "#8fb3a2", "sign_light")
+    say(d, "LISBON", PW / 2, 590, 66, "#f8d98c")
+    say(d, "Two flights a week.", PW / 2, 652, 34, WHITE, "sign_light")
+    say(d, "Gate D3. Ask at check-in.", PW / 2, 718, 24, "#8fb3a2", "sign_light")
     return image
 
 

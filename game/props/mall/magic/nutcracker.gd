@@ -6,7 +6,6 @@ const Kit := preload("res://game/props/mall/magic/kit.gd")
 @export var coat := "#a8282c r0.4"
 @export var tall := 1.0
 
-var cracked := 0
 
 var _jaw: Node3D
 var _busy := false
@@ -74,7 +73,6 @@ func crack() -> void:
 	if _busy:
 		return
 	_busy = true
-	cracked += 1
 	var mouth := Vector3(0, 1.16, 0.14) * tall
 	var nut := ball(0.018, mouth + Vector3(0, 0.0, 0.03), "#a8743c r0.8")
 	var tween := create_tween()
@@ -87,8 +85,6 @@ func crack() -> void:
 	sound("crack", mouth, -4.0)
 	Kit.sparkle(self, mouth + Vector3(0, 0, 0.05), Color("b0824a"), 10, 0.5)
 	player_rumble()
-	if cracked == 3:
-		Captions.say(self, "He keeps the nuts.")
 	await get_tree().create_timer(0.3, false).timeout
 	_busy = false
 

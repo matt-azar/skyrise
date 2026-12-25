@@ -1,0 +1,36 @@
+[gd_scene format=3]
+; built from 8023a6127e09ebf02ee24b834e3a71b9 as 5af443ef3ceca252cc7fdb03a70ae5fc
+
+[ext_resource type="Material" path="res://art/materials/casino_carpet.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(165, 150)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(14.4, 0.012, 1.6999999)
+
+[sub_resource type="StandardMaterial3D" id="paint_061511a12c"]
+resource_name = "#d9a441 r0.35 m0.6"
+albedo_color = Color(0.8509804, 0.6431373, 0.25490198, 1)
+metallic = 0.6
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(148, 150)
+material = SubResource("paint_061511a12c")
+add_uv2 = true
+size = Vector3(14.4, 0.012999999, 0.04)
+
+[node name="CasinoBackRunner" type="StaticBody3D" unique_id=75905820]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0065, 0.87)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0065, -0.87)
+mesh = SubResource("box_2")

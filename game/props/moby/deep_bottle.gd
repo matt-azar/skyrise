@@ -1,6 +1,6 @@
 class_name MobyDeepBottle
 extends Prop
-## A bottle that got as far as it was going, and its letter.
+## A bottle and its letter.
 
 @export var text := ""
 

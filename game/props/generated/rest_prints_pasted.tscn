@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 431a760cf669dbab835d1a4cbb75f805 as 5ba484ee9ea817ad30c04466331c265d
+
+[ext_resource type="Script" path="res://game/props/restaurant/prints/pasted.gd" id="ext_1"]
+
+[node name="RestPrintsPasted" type="StaticBody3D" unique_id=527777619]
+script = ExtResource("ext_1")

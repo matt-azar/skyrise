@@ -31,12 +31,12 @@ func _ready() -> void:
 	box(Vector3(0.03, 0.004, 0.004), Vector3(0, -0.055, 0.051), "#0a0a0a", coins)
 	words("RELAX-O-BED", 0.0125, Vector3(0, 0.058, 0.054), Color(1.0, 0.93, 0.78), "sign", coins)
 	words("25¢", 0.034, Vector3(0, 0.03, 0.054), Color(1.0, 0.8, 0.35), "sign", coins)
-	words("Carries you off", 0.0085, Vector3(0, -0.006, 0.054), Color(1.0, 0.93, 0.78), "sign", coins)
+	words("Massage 25 cents", 0.0085, Vector3(0, -0.006, 0.054), Color(1.0, 0.93, 0.78), "sign", coins)
 	_lamp = part(Shapes.sphere(Vector3.ONE * 0.014, Blocks.material("#ff9a30 g3"), 8), Vector3(0.036, -0.054, 0.05), coins)
 	_lamp.hide()
 	handle("Put in a quarter", Vector3(0.18, 0.3, 0.16), Vector3.ZERO, func(by: Player) -> void:
 		if not Hands.has(self, "quarter"):
-			Captions.say(self, "It takes quarters.")
+			Captions.say(self, "The coin box takes quarters.")
 			return
 		Hands.of(by).discard()
 		sound("hotel_odd_coin", coins.position, -8.0)

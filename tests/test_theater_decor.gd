@@ -51,7 +51,7 @@ func test_stepping_along_the_cards_and_portraits() -> void:
 	check(faces.items[2].at.y > faces.items[0].at.y + 0.5, "the portraits do not climb")
 
 
-func test_the_loupe_and_the_crank() -> void:
+func test_the_cases_and_the_loupe() -> void:
 	await start_game()
 	for id: String in DecorCase.CARDS:
 		_hung("decor_case", {"contents": id})
@@ -61,10 +61,6 @@ func test_the_loupe_and_the_crank() -> void:
 	case.loupe.slide(Vector2(9, -9))
 	equal(case.loupe.frame(), 12, "the frame in the far corner")
 	game.player.station.leave()
-	var camera := _hung("decor_case") as DecorCase
-	var before := camera._crank.rotation.x
-	camera.turn_crank()
-	check(camera._crank.rotation.x > before, "the crank stayed put")
 
 
 func test_the_board_and_the_clock() -> void:

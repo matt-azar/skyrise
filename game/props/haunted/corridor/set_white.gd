@@ -1,6 +1,6 @@
 extends Prop
 ## An empty white room and a piece of blue chalk. What is drawn on the walls is
-## there. The door drawn on the far wall is the way out, or a way out.
+## there. The door drawn on the far wall is a way out.
 
 const DRAWINGS := "res://art/textures/haunted_corridor/chalk_%s.webp"
 ## What the chalk draws, in turn: picture, size, middle and which way it faces.
@@ -49,7 +49,7 @@ func restore(state: Variant) -> void:
 
 func draw_next() -> void:
 	if drawn >= NEXT.size():
-		Captions.say(self, "That is all the room needs.")
+		Captions.say(self, "The chalk is used up.")
 		return
 	var made := _made[drawn]
 	drawn += 1
@@ -60,7 +60,7 @@ func draw_next() -> void:
 	if drawn == NEXT.size():
 		await get_tree().create_timer(2.6, false).timeout
 		if is_visible_in_tree():
-			sound("greenhouse_purr", made.position, -8.0)
+			sound("greenhouse_purr", made.position, -16.0)
 
 
 func _on_door(player: Player) -> void:
@@ -71,7 +71,7 @@ func _on_door(player: Player) -> void:
 		_knocked = true
 		sound("hotel_knock", DOOR, -6.0, 1.2)
 		await get_tree().create_timer(1.5, false).timeout
-		sound("hotel_knock_back", DOOR + Vector3(0, 0, -0.6), -4.0, 0.9)
+		sound("hotel_knock_back", DOOR + Vector3(0, 0, -0.6), -14.0, 0.9)
 		_door.prompt = "Open the drawing"
 		_busy = false
 		return

@@ -1,5 +1,5 @@
 extends Prop
-## A waving cat by the noodle register. It waves at people, so it is usually still.
+## A waving cat by the noodle register. It waves while someone is near.
 
 var _arm: Node3D
 var _clock := 0.0
@@ -20,8 +20,7 @@ func _ready() -> void:
 	tube([Vector3.ZERO, Vector3(0.012, 0.05, 0.01), Vector3(0.008, 0.095, 0.02)], 0.014, gold, _arm)
 	handle("Pat the cat", Vector3(0.18, 0.26, 0.18), Vector3(0, 0.12, 0), func(_player: Player) -> void:
 		_wave = 6.0
-		sound("click", Vector3(0, 0.2, 0), -14.0, 1.6)
-		Captions.say(self, ["Good fortune, probably.", "It waves back.", "Warm, as if someone just let go of it."].pick_random()))
+		sound("click", Vector3(0, 0.2, 0), -14.0, 1.6))
 
 
 func _process(delta: float) -> void:

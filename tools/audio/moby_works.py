@@ -432,12 +432,6 @@ def moby_works_wedge():
     return room(mix(0.5, (0, rap(260), 1), (0, thud(80, 0.25), 0.6)), 0.4, 0.2)
 
 
-def moby_works_answer():
-    """Three knocks from under the hatch, unhurried."""
-    x = mix(3.0, *[(0.1 + i * 0.75, mix(0.4, (0, thud(58, 0.4, top=400), 1), (0, rap(120), 0.4)), 1 - 0.1 * i) for i in range(3)])
-    return room(band(x, None, 700), 1.2, 0.5, 900)
-
-
 def jingles(seconds, rate, fade=True):
     x = silence(seconds)
     for _ in range(int(seconds * rate)):

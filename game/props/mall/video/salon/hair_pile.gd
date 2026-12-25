@@ -1,7 +1,6 @@
 extends "res://game/props/mall/video/shop.gd"
 ## Hair on the salon floor, in a neat pile. Walk through it and it scatters.
-## Look away for a moment and it has been swept up again. There is a broom, but
-## it is where it always was.
+## Look away for a moment and it has been swept up again.
 
 const TUFTS := 150
 const NEAT := 0.2

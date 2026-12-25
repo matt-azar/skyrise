@@ -17,7 +17,7 @@ func _use(player: Player) -> void:
 			Hands.of(player).discard()
 			_show(true)
 		else:
-			Captions.say(self, "The key's hook. The key is with someone. It might be you.")
+			Captions.say(self, "The hook is empty.")
 		return
 	var held := Held.new(&"clock_key", "Winding key", Vector3(0.05, 0.02, 0.12))
 	var inner := Node3D.new()

@@ -7,24 +7,24 @@ extends Held
 ## restocked, and there is one of each of the others.
 const PRIZES: Dictionary[String, Dictionary] = {
 	"hat": {"title": "Paper hat", "price": 5, "verb": "Put on", "small": true, "size": Vector3(0.3, 0.15, 0.1), "words": "Folded from the evening paper of September 4, 1961."},
-	"fish": {"title": "Fortune fish", "price": 5, "verb": "Ask", "small": true, "size": Vector3(0.1, 0.02, 0.06), "words": "Lay it on your palm. It knows."},
+	"fish": {"title": "Fortune fish", "price": 5, "verb": "Ask", "small": true, "size": Vector3(0.1, 0.02, 0.06), "words": "Lay it on your palm and it curls up."},
 	"frog": {"title": "Jumping frog", "price": 8, "verb": "Set off", "small": true, "size": Vector3(0.07, 0.05, 0.08), "words": "Tin, with a good spring."},
-	"whistle": {"title": "Tin whistle", "price": 8, "verb": "Blow", "small": true, "size": Vector3(0.1, 0.03, 0.1), "words": "As used by the lifeguard. There was never any water."},
+	"whistle": {"title": "Tin whistle", "price": 8, "verb": "Blow", "small": true, "size": Vector3(0.1, 0.03, 0.1), "words": "A brass-plated lifeguard's whistle."},
 	"kazoo": {"title": "Kazoo", "price": 10, "verb": "Play", "small": true, "size": Vector3(0.04, 0.035, 0.12), "words": "Look up for high notes and down for low ones."},
 	"nose": {"title": "Clown nose", "price": 10, "verb": "Honk", "small": true, "size": Vector3(0.06, 0.06, 0.06), "words": "One size fits most."},
 	"stars": {"title": "Glow stars", "price": 12, "verb": "Stick one up", "small": true, "size": Vector3(0.1, 0.03, 0.1), "words": "Twelve to a tin. They stick to anything."},
 	"pinwheel": {"title": "Pinwheel", "price": 15, "verb": "Blow", "small": true, "size": Vector3(0.12, 0.3, 0.06), "words": "Turns when you run."},
 	"yoyo": {"title": "Yo-yo", "price": 20, "verb": "Throw", "small": true, "size": Vector3(0.06, 0.06, 0.05), "words": "Maple, with a new string."},
-	"gull": {"title": "Plush gull", "price": 30, "verb": "Squeeze", "size": Vector3(0.16, 0.2, 0.2), "words": "He wants whatever you are eating."},
+	"gull": {"title": "Plush gull", "price": 30, "verb": "Squeeze", "size": Vector3(0.16, 0.2, 0.2), "words": "He squawks when you squeeze him."},
 	"globe": {"title": "Snow globe", "price": 35, "verb": "Shake", "size": Vector3(0.12, 0.15, 0.12), "words": "The tower, in winter."},
-	"airship": {"title": "Tin airship", "price": 40, "verb": "Let it fly", "size": Vector3(0.12, 0.12, 0.28), "words": "Wind it up and it finds its own way back."},
+	"airship": {"title": "Tin airship", "price": 40, "verb": "Let it fly", "size": Vector3(0.12, 0.12, 0.28), "words": "Wind it up and it flies in a circle."},
 	"music_box": {"title": "Music box", "price": 60, "verb": "Open", "size": Vector3(0.16, 0.1, 0.12), "words": "It plays the last waltz."},
-	"bear": {"title": "The big bear", "price": 100, "verb": "Hug", "size": Vector3(0.42, 0.72, 0.42), "words": "He has sat here since 1931."},
+	"bear": {"title": "The big bear", "price": 100, "verb": "Hug", "size": Vector3(0.42, 0.72, 0.42), "words": "The largest prize on the counter."},
 }
 const FORTUNES: Array[String] = [
-	"The head curls up. You have somewhere to be.", "The tail moves. You will ride something twice.",
-	"Both ends curl. You are fickle, or the fish is.", "It turns over. Somebody is thinking of you.",
-	"It lies still. The fish does not like to say.", "It rolls right up. You will win a bear.",
+	"The head curls up. That means jealousy.", "The tail moves. That means indifference.",
+	"Both ends curl. That means you are in love.", "It turns over. That means you are false.",
+	"It lies still. That means you are tired.", "It rolls right up. That means passion.",
 ]
 const STARS := 12
 const FLIGHT := 13.0 # Seconds.
@@ -32,7 +32,6 @@ const FLAKES := 46
 const HAT_POSE := Transform3D(Vector3(1, 0, 0), Vector3(0, 0.98, -0.199), Vector3(0, 0.199, 0.98), Vector3(0.2, -0.3, -0.5))
 
 var kind := ""
-var head: Node3D # The bear's, which turns.
 
 var _moving: Node3D # The part that spins, swings or flies.
 var _string: MeshInstance3D
@@ -76,8 +75,7 @@ func _build() -> void:
 			_build_music_box()
 		"bear":
 			_mesh(PierRollingToys.mesh("bear_body"), self)
-			head = _pivot(Vector3(0, 0.43, 0.01))
-			_mesh(PierRollingToys.mesh("bear_head"), head)
+			_mesh(PierRollingToys.mesh("bear_head"), _pivot(Vector3(0, 0.43, 0.01)))
 			pose = Transform3D(Basis(Vector3.UP, PI - 0.5), Vector3(0.27, -0.72, -0.72))
 			mass = 1.2
 		"hat":

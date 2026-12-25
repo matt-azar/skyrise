@@ -39,7 +39,7 @@ func _ready() -> void:
 	lathe([Vector2(0, 0), Vector2(0.028, 0), Vector2(0.036, 0.03), Vector2(0.036, 0.13), Vector2(0.026, 0.17), Vector2(0, 0.17)], Vector3(0, -length - 0.08, 0), "#7fb9e0 r0.6", _rope)
 	box(Vector3(0.7, 0.07, 0.12), Vector3(0, TOP + 0.05, 0), "#1c2b4a r0.5")
 	# What the climbers wrote up there.
-	var signed: Array[Array] = [["N. Fenn  '74", -0.2, 0.012, 0.02], ["Dell. Once.", 0.19, 0.014, -0.03], ["0064", -0.17, -0.02, 0.05], ["0064", 0.03, -0.018, -0.02], ["0064", 0.21, -0.018, 0.03]]
+	var signed: Array[Array] = [["N. Fenn  '74", -0.2, 0.012, 0.02], ["Dell  '74", 0.19, 0.014, -0.03], ["T. Okoro", -0.17, -0.02, 0.05], ["Marcus '82", 0.21, -0.018, 0.03]]
 	for name_there: Array in signed:
 		var label := words(name_there[0], 0.036, Vector3(name_there[1], TOP + 0.05 + name_there[2], 0.062), Color("f4f1ea"), "hand")
 		label.rotation.z = name_there[3]

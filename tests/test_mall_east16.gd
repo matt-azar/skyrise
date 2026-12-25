@@ -102,11 +102,8 @@ func test_ladder_and_story() -> void:
 	var story := _prop("MarginaliaStory").get_node(^"Story") as Book
 	story.use(game.player)
 	check(JSON.stringify(story.spread.data).contains("adopted Pip"), "the story does not know about Pip")
-	before = ladder.place
 	while story.spread.turn_to(story.spread.place + 1):
 		story._turned()
-	await get_tree().create_timer(1.0).timeout
-	check(absf(ladder.place - before) > 0.2, "the ladder stayed where it was")
 	for number: int in (story.spread.data.pages as Array).size():
 		await _fits("the story", story.spread.data, number)
 	story.leave()

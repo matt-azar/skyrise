@@ -6,7 +6,7 @@ extends Prop
 ## Lead, for the one in the water.
 @export var lead := false
 
-const SAID: Array[String] = ["", "It was under the mat, where anyone would look.", "It was behind the gods. They saw nothing.", "It was on the couch, by Ligarius. There is gravy on it.", "It was in the pool, scratched on lead, for the damp."]
+const SAID: Array[String] = ["", "The slip was under the mat.", "The slip was behind the household gods.", "The slip was under Ligarius's plate.", "The sheet of lead was in the pool."]
 
 var _mesh: Node3D
 var _handle: Interactable

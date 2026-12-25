@@ -375,7 +375,7 @@ L_("rug","radio_rug",cx,cz); L_("cables","radio_cables",cx,cz)
 L_("theremin","radio_theremin",cx,7.85); L_("drum_kit","radio_drum_kit",cx,11.0)
 L_("vibraphone","radio_vibraphone",-16.95,9.7,-45); L_("bass","radio_upright_bass",-11.9,9.4,225)
 L_("loop_deck","radio_loop_deck",-12.2,6.75,-60); L_("amp","radio_live_amp",-11.05,10.55,225)
-L_("throne","radio_stool",cx,11.92,180); L_("stool_bass","radio_stool",-10.9,8.7,240); L_("stool_vibes","radio_stool",-18.4,10.6,120); L_("stool_fourth","radio_stool",-15.8,7.75,-10,turning=True)
+L_("throne","radio_stool",cx,11.92,180); L_("stool_bass","radio_stool",-10.9,8.7,240); L_("stool_vibes","radio_stool",-18.4,10.6,120); L_("stool_fourth","radio_stool",-15.8,7.75,-10)
 L_("stand_theremin","radio_music_stand",-13.45,7.45,-20,text="radio_lobby/chart_theremin"); L_("stand_vibes","radio_music_stand",-18.3,8.75,-45,text="radio_lobby/chart_vibes")
 L_("stand_bass","radio_music_stand",-10.75,7.6,225,text="radio_lobby/chart_bass"); L_("stand_drums","radio_music_stand",-15.75,11.4,30,text="radio_lobby/chart_drums")
 L_("mic_vibes","radio_mic_boom",-16.4,9.15,-45); L_("mic_drums","radio_mic_low",-14.4,10.15,0); L_("mic_bass","radio_mic_low",-12.45,9.75,135); L_("mic_center","radio_mic_boom",-15.55,8.45,15)
@@ -405,12 +405,12 @@ O_("pit_rug","radio_lobby_rug",0,11.75); O_("pit","radio_lounge_pit",0,11.75); O
 O_("guide_a","document",-.38,11.35,20,.405,text="radio_lobby/guide"); O_("guide_b","document",.42,11.95,-155,.405,text="radio_lobby/guide")
 O_("magazine_a","magazine_idle_hour",-.34,11.98,150,.405); O_("magazine_b","magazine_vantage",.4,11.35,-25,.405)
 x,z=pol(2.64,35); O_("ledge_plant_a","small_plant",x,11.75+z,10,.56); x,z=pol(2.64,90); O_("ledge_plant_b","small_plant",x,11.75+z,70,.56); x,z=pol(2.64,145); O_("ledge_plant_c","small_plant",x,11.75+z,200,.56)
-says={"del":("DEL MARROW","Del Marrow. Overnight. The lamp has never been switched off, and there is no switch."),
- "odette":("ODETTE CRANE","Odette Crane, Slow Weather. She was right about today."),
- "marguerite":("M. TOLL","Marguerite Toll, Dream Traffic. Never learned to drive."),
- "lund":("PROF. LUND","Professor Lund, Rooms I Have Been In. This is one of them."),
- "bix":("BIX HALLORAN","Bix Halloran, The Late Late Breakfast. Eggs on air since 1971."),
- "empty":("3:08","A frame, hung level, with nothing in it. The glass has been cleaned today.")}
+says={"del":("DEL MARROW","Del Marrow, Overnight."),
+ "odette":("ODETTE CRANE","Odette Crane, The Late Weather."),
+ "marguerite":("M. TOLL","Marguerite Toll, Evening Traffic."),
+ "lund":("PROF. LUND","Professor Lund, Rooms I Have Been In."),
+ "bix":("BIX HALLORAN","Bix Halloran, Early Breakfast."),
+ "empty":("NEWS","An empty frame.")}
 for i,k in enumerate(("bix","odette","del","empty","marguerite","lund")):
     extra={"shining":True} if k=="del" else {}
     O_("portrait_"+k,"radio_portrait_"+k,-7.9,4.4+i*.93,90,1.22,plate=says[k][0],says=says[k][1],**extra)

@@ -1,6 +1,6 @@
 extends Prop
 ## A wooden radio with three stops on the dial: off, a dance band, and the
-## weather for the upper floors.
+## weather.
 
 const LINES := 5
 

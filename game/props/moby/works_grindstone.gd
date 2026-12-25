@@ -124,9 +124,9 @@ func _process(delta: float) -> void:
 			var held := Hands.carried(self)
 			if held != null and held.id in [&"harpoon", &"lance"]:
 				held.data["sharp"] = true
-				Captions.say(self, "You could shave with it, and Queequeg does.")
+				Captions.say(self, "It is sharp enough to shave with.")
 			else:
-				Captions.say(self, "It will mend a pen now, or open one oyster.")
+				Captions.say(self, "The knife is sharp now.")
 	if _spin <= 0.01:
 		_sound(_turning, false)
 

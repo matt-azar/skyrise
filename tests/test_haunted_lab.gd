@@ -96,8 +96,7 @@ func test_haunted_lab_toys() -> void:
 	equal(bones.pose, 1, "pose")
 	var glass := _props().get_node(^"LabFluoroscope") as HauntedFluoroscope
 	(glass.get_node(^"Glass") as PropStation).use(game.player)
-	glass._hand._still = 20.0
-	await wait_until(func() -> bool: return glass._hand.held, 10.0, "somebody to take the hand")
+	await wait_until(func() -> bool: return glass._hand._in >= 1.0, 5.0, "the hand to show")
 	await press(&"leave")
 	var scope := _props().get_node(^"LabMicroscope") as HauntedMicroscope
 	(scope.get_node(^"Eyepiece") as PropStation).use(game.player)
@@ -191,7 +190,7 @@ func test_haunted_lab_wine() -> void:
 	var organ := _props().get_node(^"LabWineOrgan") as HauntedBottleOrgan
 	for note: int in HauntedBottleOrgan.TUNE:
 		organ.blow(note)
-	check(organ._answering, "nobody joined in")
+	check(organ._answering, "no second line")
 
 
 func _go_to(id: String, spot: Vector3) -> Node3D:

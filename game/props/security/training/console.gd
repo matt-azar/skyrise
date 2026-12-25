@@ -137,7 +137,7 @@ func _finish() -> void:
 	fact("security/examination")
 	_show_paper()
 	_screen.show_page(self, _paint_result)
-	_station.say_hint("[Space]  Again      [Esc]  Take your certificate")
+	_station.say_hint("[Space]  Begin again      [Esc]  Leave")
 
 
 func _on_pressed(event: InputEvent) -> void:
@@ -207,7 +207,7 @@ func _paint_title(on: Control) -> void:
 		return
 	BackRoomArt.write(on, "Ten questions. Every picture is from this building.", Vector2(512, 272), 38, LIGHT, "serif")
 	BackRoomArt.write(on, "Answer with the four buttons, or [1] to [4].", Vector2(512, 328), 38, LIGHT, "serif")
-	BackRoomArt.write(on, "Knowing sooner is worth more. Nobody has ever failed.", Vector2(512, 384), 38, LIGHT, "serif")
+	BackRoomArt.write(on, "A quick answer is worth more points.", Vector2(512, 384), 38, LIGHT, "serif")
 	BackRoomArt.write(on, "[Space]  Begin", Vector2(512, 490), 46, AMBER)
 	if best >= 0:
 		BackRoomArt.write(on, "Your best so far:  %d of 100" % best, Vector2(512, 566), 32, GOOD, "sign_light")
@@ -260,7 +260,7 @@ static func _fit(text: String, font: String, points: int, room: float) -> int:
 
 func _paint_result(on: Control) -> void:
 	var step := SecurityExam.grade(exam.score)
-	BackRoomArt.write(on, "PENS DOWN", Vector2(512, 84), 40, AMBER)
+	BackRoomArt.write(on, "EXAMINATION FINISHED", Vector2(512, 84), 40, AMBER)
 	BackRoomArt.write(on, "%d of 100" % exam.score, Vector2(512, 190), 104, LIGHT)
 	BackRoomArt.write(on, step.name, Vector2(512, 292), 60, GOOD)
 	BackRoomArt.write(on, step.say, Vector2(512, 354), 34, LIGHT, "serif")
@@ -309,7 +309,7 @@ static func _paint_certificate(on: Control, points: int) -> void:
 	on.draw_rect(Rect2(36, 36, 768, 528), Color("e0a040"), false, 3.0)
 	BackRoomArt.write(on, "BUILDING SECURITY", Vector2(420, 82), 34, Color("8c3526"))
 	BackRoomArt.write(on, "Certificate of Observation", Vector2(420, 150), 60, ink, "serif_bold")
-	BackRoomArt.write(on, "The bearer looked at ten things and scored", Vector2(420, 220), 30, ink, "serif")
+	BackRoomArt.write(on, "The bearer answered ten questions and scored", Vector2(420, 220), 30, ink, "serif")
 	BackRoomArt.write(on, "%d of 100" % points, Vector2(420, 296), 74, ink, "serif_bold")
 	BackRoomArt.write(on, step.name, Vector2(420, 376), 48, Color("8c3526"))
 	BackRoomArt.write(on, step.say, Vector2(420, 426), 28, ink, "serif")

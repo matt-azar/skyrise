@@ -18,10 +18,10 @@
           "text": "Dear C. Alder,"
         },
         {
-          "text": "Thank you for visiting us. We are glad you have decided to stay."
+          "text": "Thank you for visiting our model homes. Your appointment to sign the agreement is on Thursday at 4:00."
         },
         {
-          "text": "Your new address is on the next envelope."
+          "text": "Please bring identification and your deposit."
         },
         {
           "gap": 24
@@ -51,19 +51,19 @@
           "text": "Dear C. Alder,"
         },
         {
-          "text": "This is your water bill."
+          "text": "This is your water bill for September."
         },
         {
-          "text": "Water used this month: some."
+          "text": "Water used: 4,100 gallons"
         },
         {
-          "text": "Amount due: nothing. The water goes round."
+          "text": "Amount due: $11.60"
         },
         {
           "gap": 24
         },
         {
-          "small": "Please do not pay twice, as you did last month."
+          "small": "Payment is due by October 31."
         }
       ]
     ]
@@ -87,10 +87,10 @@
           "hand": "Dear neighbor,"
         },
         {
-          "hand": "We heard your telephone again. It is nice that somebody calls."
+          "hand": "We are having a few people over on Saturday at six. Please come."
         },
         {
-          "hand": "Come by any time. We are just across the street, in the same house."
+          "hand": "Bring a folding chair if you have one."
         },
         {
           "gap": 24
@@ -120,10 +120,10 @@
           "text": "Dear C. Alder,"
         },
         {
-          "text": "We are sorry the back of your house is late."
+          "text": "The siding for the back of your house has been delayed. We expect it on November 14."
         },
         {
-          "text": "Many of our owners find they do not use the back."
+          "text": "We are sorry for the inconvenience."
         },
         {
           "gap": 24
@@ -147,39 +147,39 @@
           "title": "EVENING ACRES"
         },
         {
-          "text": "Homes for the best hour of the day"
+          "text": "New homes on Larkspur Court"
         },
         {
           "line": true
         },
         {
-          "text": "Larkspur Court is a quiet street with no through traffic, and no through."
+          "text": "Larkspur Court is a quiet street with no through traffic."
         },
         {
-          "text": "Every home is The Hollis. It has three bedrooms, one and a half baths and a front door."
+          "text": "Every home is The Hollis. It has three bedrooms, one and a half baths and a garden."
         },
         {
           "gap": 24
         },
         {
-          "small": "Also available: The Hollis, turned around."
+          "small": "The plan can be reversed at no extra cost."
         }
       ],
       [
         {
-          "title": "Why evening?"
+          "title": "Visiting"
         },
         {
-          "text": "In the morning a house looks like work. At noon it looks like a photograph. We asked, and people said they feel at home at ten to seven."
+          "text": "Numbers 6 and 8 are open for viewing. Ask at No. 4 for a recorded tour."
         },
         {
-          "text": "So it is ten to seven."
+          "text": "Siding is available in four colors. Samples are upstairs in the sales office."
         },
         {
           "line": true
         },
         {
-          "small": "The sky is hand painted. Please do not lean on it."
+          "small": "Prices do not include curtains or appliances."
         }
       ]
     ]
@@ -200,10 +200,10 @@
           "text": "The buyer agrees to buy The Hollis at No. ____, Larkspur Court."
         },
         {
-          "text": "The buyer has seen the house, or one exactly like it."
+          "text": "The buyer has inspected the house or a model of the same plan."
         },
         {
-          "text": "The buyer will leave one lamp on."
+          "text": "The balance is due when the keys are handed over."
         },
         {
           "line": true
@@ -218,13 +218,13 @@
           "small": "Seller"
         },
         {
-          "hand": "C. Alder"
+          "hand": "Evening Acres Homes"
         },
         {
           "small": "Witness"
         },
         {
-          "hand": "C. Alder"
+          "hand": "R. Dunmore"
         }
       ]
     ]
@@ -242,7 +242,7 @@
           "title": "SOLD"
         },
         {
-          "text": "No. 4     Not for sale"
+          "text": "No. 4     Sales office"
         },
         {
           "text": "No. 6     C. Alder"
@@ -251,16 +251,16 @@
           "text": "No. 8     C. Alder"
         },
         {
-          "text": "No. 10    C. Alder (front only)"
+          "text": "No. 10    C. Alder (back not finished)"
         },
         {
-          "text": "No. 12    C. Alder (when dry)"
+          "text": "No. 12    C. Alder (under construction)"
         },
         {
           "line": true
         },
         {
-          "hand": "Lovely person. Never see them."
+          "hand": "Deposits received for all four."
         }
       ]
     ]
@@ -278,10 +278,7 @@
           "title": "THE HOLLIS   No. 12"
         },
         {
-          "text": "Same as No. 6, turned around."
-        },
-        {
-          "text": "Same as No. 8."
+          "text": "Same plan as No. 6, reversed."
         },
         {
           "line": true
@@ -293,7 +290,7 @@
           "text": "Walls: ordered"
         },
         {
-          "text": "Lamp in side bedroom: already on. Find out how."
+          "text": "Wiring: inspected October 3"
         },
         {
           "small": "Sheet 1 of 1"
@@ -311,28 +308,25 @@
     "pages": [
       [
         {
-          "title": "SKY"
+          "title": "SKY LIGHTING"
         },
         {
-          "text": "Dawn: only on request."
+          "text": "Dawn, noon, evening, night: use the marked switches."
         },
         {
-          "text": "Noon: for photographs."
+          "text": "Leave it on evening when you go."
         },
         {
-          "text": "Evening: always."
-        },
-        {
-          "text": "Night: bulbs 14, 60 and 212 are out. Leave them. People have named them."
+          "text": "Bulbs 14, 60 and 212 are out. Replacements are on order."
         },
         {
           "line": true
         },
         {
-          "text": "Last switch: we do not know. It was wired when we came."
+          "text": "Last switch: the label is missing."
         },
         {
-          "small": "Do not whistle back here. They can hear it on the lawn."
+          "small": "Please keep the walkway clear."
         }
       ]
     ]
@@ -347,10 +341,10 @@
     "pages": [
       [
         {
-          "hand": "Three pulls."
+          "hand": "Pull the cord three times to start it."
         },
         {
-          "hand": "The grass is new every week. Mow it anyway. They like the sound."
+          "hand": "Mow once a week."
         }
       ]
     ]
@@ -368,7 +362,7 @@
           "hand": "Dinner is on the table."
         },
         {
-          "hand": "Back at ten to seven."
+          "hand": "I am at the parents' meeting until eight."
         }
       ]
     ]
@@ -386,7 +380,7 @@
           "hand": "BISCUIT is friendly."
         },
         {
-          "hand": "Fill the bowl if it is empty. It is always empty."
+          "hand": "Please fill the water bowl if it is empty."
         }
       ]
     ]
@@ -407,16 +401,16 @@
           "gap": 24
         },
         {
-          "hand": "There are four houses on my street. Ours is the one with the light on."
+          "hand": "There are four houses on my street. We live at number six."
         },
         {
-          "hand": "My window looks at the sky. If I open the blind it is the wrong way up and it has cars in it."
+          "hand": "My room is upstairs in the back. It has a desk and a green bed."
         },
         {
           "gap": 24
         },
         {
-          "stamp": "SEE ME"
+          "stamp": "GOOD"
         }
       ]
     ]

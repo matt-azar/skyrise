@@ -178,7 +178,7 @@ PLACED = on(1,
     P(R + "curtains", "haunted_trade_curtains_black", 14.6, -14.85),
     pic(R + "horse", 12.2, -14.8, 0, 1.75, "trade_horse", .96, .67, "BISHOP, WHO KNEW THE WAY"), pic(R + "funeral", 17.4, -14.8, 0, 1.8, "trade_funeral", .5, .68, crooked=1.4),
     P(R + "bracket_1", "haunted_house_bracket", 8.09, -9.05, 90, y=1.95, shines=True, energy=.7), P(R + "bracket_2", "haunted_house_bracket", 12.4, -5.09, 180, y=1.85, shines=True, energy=.7),
-    P(R + "hidden", "haunted_trade_words", 12.65, -14.83, y=2.45, text="mind his feet", height=.11, font="hand", color="9fe8c8", veiled=True),
+    P(R + "hidden", "haunted_trade_words", 12.65, -14.83, y=2.45, text="stable", height=.11, font="hand", color="9fe8c8", veiled=True),
     P(R + "web", "haunted_trade_cobweb", 8.1, -14.82, y=3.25, scale=1.4),
 )
 LIGHTS = on(1, Lt(R + "l_1", 13.4, -8.0, 2.2, e=.45, r=6, c=WARM, panel=False), Lt(R + "l_2", 8.6, -9.4, 2.1, e=.35, r=5, c=WARM, panel=False), Lt(R + "l_3", 12.4, -5.6, 2.05, e=.35, r=5, c=WARM, panel=False), Lt(R + "l_4", 15.6, -13.8, 2.4, e=.25, r=5, c="#8fa2d8", panel=False), Lt(R + "l_5", 17.6, -8.6, 2.2, e=.25, r=4.5, c=WARM, panel=False))

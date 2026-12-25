@@ -23,7 +23,7 @@ func _ready() -> void:
 	_ring.scale = Vector3(1, 0.1, 1)
 	_ring.hide()
 	handle("Look in the bucket", Vector3(0.38, 0.5, 0.38), Vector3(0, 0.25, 0), func(_player: Player) -> void:
-		Captions.say(self, "Rainwater. It has not rained, and there is a roof."))
+		Captions.say(self, "Rainwater, half full."))
 	var clock := Timer.new()
 	clock.wait_time = 4.3
 	clock.autostart = true

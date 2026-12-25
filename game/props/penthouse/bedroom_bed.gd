@@ -110,10 +110,8 @@ func _sleep() -> void:
 	if not slept:
 		return
 	nights += 1
-	if not guest and nights % 3 == 0 and lamps.size() > 1: # Somebody turned the other one on. Or off.
-		lamps[1].call(&"switch", not was[1])
 	create_tween().tween_property(_black, "modulate:a", 0.0, 1.8)
-	Captions.say(self, "You wake on top of the covers, as you were asked. 9:40." if guest else ["You wake. It is 9:40.", "9:40. You feel rested, at least.", "Awake. Still 9:40. The other side of the bed is cool.", "9:40, says the clock, as if you had asked."][(nights - 1) % 4], 4.0)
+	Captions.say(self, "You wake up. The clock says 9:40.", 4.0)
 	fact("dream")
 	if await pause(1.8) and _night == night:
 		_end_dream()

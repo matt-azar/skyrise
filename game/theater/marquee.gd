@@ -56,7 +56,7 @@ func _make_bulbs() -> void:
 		add_child(node)
 
 
-## Spare letters in the tray, lying as somebody left them.
+## Spare letters in the tray.
 func _lay_out_letters() -> void:
 	const SPARE := "SEATHNKUFORYW9"
 	for i: int in SPARE.length():

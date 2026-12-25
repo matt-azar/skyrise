@@ -88,7 +88,7 @@ func _count() -> void:
 	_show()
 	if count == SHARE:
 		shares += 1
-		Captions.say(self, ["Seventy-five. One citizen paid.", "Seventy-five. Two paid. Rome had a million.", "Seventy-five again. The cup is no emptier."][mini(shares, 3) - 1], 4.0)
+		Captions.say(self, ["That is seventy-five. One citizen is paid.", "That is seventy-five. Two citizens are paid.", "That is seventy-five. Another citizen is paid."][mini(shares, 3) - 1], 4.0)
 		fact("rome_share_counted")
 	elif count % 25 == 0:
 		Captions.say(self, "%d." % count, 1.2)

@@ -18,11 +18,10 @@ const RING_PLACE := Vector3(3.13, 2.02, -2.63)
 const ANIMALS: Array[Array] = [
 	["horse_0", 2, 0, "Duchess"], ["horse_1", 0, 0, "Commodore"], ["hippocampus", 3, 0, "Old Nereus"], ["horse_2", 1, 0, "Pewter"],
 	["sea_horse", 5, 0, "Mr. Finlay"], ["horse_3", 6, 0, "Marmalade"], ["fish", 7, 0, "The Alderman"], ["horse_4", 8, 0, "Soot"],
-	["horse_5", 1, 1, "Biscuit"], ["gull", 2, 1, "Kittiwake"], ["horse_6", 3, 1, "Trixie"], ["horse_gray", 0, 1, "Ivy's horse"],
+	["horse_5", 1, 1, "Biscuit"], ["gull", 2, 1, "Kittiwake"], ["horse_6", 3, 1, "Trixie"], ["horse_gray", 0, 1, "Pebble"],
 	["hippocampus_1", 6, 1, "Calliope"], ["horse_7", 5, 1, "Hopscotch"], ["sea_horse_1", 8, 1, "Pickerel"], ["horse_8", 7, 1, "Ruby"],
 ]
 const CHARIOTS: Array[int] = [4, 9]
-const GRAY := 11
 
 ## Which seat the rider has: an animal, or 16 and 17 for the chariots.
 var chosen := 0
@@ -49,7 +48,6 @@ var _ridden := 0.0
 var _picked := false # The rider chose an animal on the deck, not the gate.
 var _creak_in := 5.0
 var _last_carry := 0.0
-var _gray_lift := 0.0 # How far the gray horse is from where its crank would have it.
 var _trophies: Array[MeshInstance3D] = []
 
 
@@ -68,21 +66,15 @@ func _ready() -> void:
 	seat.pressed.connect(_pressed)
 	_pose(0.0)
 	_settle()
-	var clock := Timer.new()
-	clock.wait_time = 2.5
-	clock.autostart = true
-	clock.timeout.connect(_behind_back)
-	add_child(clock)
 
 
 func capture() -> Variant:
-	return {"rings": rings, "gray": _gray_lift}
+	return {"rings": rings}
 
 
 func restore(state: Variant) -> void:
 	var saved := state as Dictionary
 	rings = int(saved.get("rings", 0))
-	_gray_lift = clampf(float(saved.get("gray", 0.0)), -2.0 * THROW, 2.0 * THROW)
 	_show_trophies()
 	_pose(0.0)
 
@@ -237,8 +229,6 @@ func _pose(_delta: float) -> void:
 	for i: int in ANIMALS.size():
 		var turn := phase + int(ANIMALS[i][1]) * 2.4 + (0.0 if int(ANIMALS[i][2]) == 0 else PI)
 		var tall := (0.95 if int(ANIMALS[i][2]) == 0 else 0.85) + THROW * cos(turn)
-		if i == GRAY:
-			tall += _gray_lift * (1.0 - smoothstep(0.0, 0.3, power()))
 		var mount := _mounts[i]
 		mount.rotation.x = asin(THROW * sin(turn) / (CRANK - DECK))
 		mount.position = Vector3(_row(i), DECK, 0) + Basis(Vector3.RIGHT, mount.rotation.x) * Vector3(0, tall, 0)
@@ -475,19 +465,3 @@ func _grab() -> void:
 func _put_ring_back() -> void:
 	_ring.reparent(self)
 	_ring.visible = false
-
-
-# --- Something odd
-
-## The gray horse in the inner row is never quite where it was.
-func _behind_back() -> void:
-	var pier := Pier.of(self)
-	if not parked or pier == null or (seat.in_use() and chosen == GRAY) or randf() > 0.35:
-		return
-	var place := _mounts[GRAY].global_position
-	for up: float in [-0.5, 0.0, 0.6]:
-		if pier.is_watched(place + Vector3.UP * up):
-			return
-	var crank := THROW * cos(angle * 4.0 + int(ANIMALS[GRAY][1]) * 2.4 + PI)
-	_gray_lift = ([-THROW, 0.0, THROW] as Array[float]).pick_random() - crank
-	_pose(0.0)

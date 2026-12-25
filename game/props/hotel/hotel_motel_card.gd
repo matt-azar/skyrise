@@ -20,7 +20,7 @@ func _lay(hotel: Hotel) -> void:
 	var full := String(hotel.memory.get("name", "")) if hotel != null else ""
 	for block: Dictionary in (Document.find(TEXT).pages as Array)[0]:
 		if block.has("hand"):
-			block["hand"] = full if not full.is_empty() else "You"
+			block["hand"] = full if not full.is_empty() else "Guest"
 	var old := get_node_or_null(^"Card") as Document
 	if old != null:
 		if old.player != null:

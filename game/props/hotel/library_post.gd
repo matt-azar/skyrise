@@ -4,11 +4,10 @@ extends Prop
 ## the slot. After a while a carrier drops into the glass with a reply.
 
 const REPLIES: Array[String] = [
-	"Dear guest,\n\nThank you for yours. We\nwere so pleased we read\nit out at dinner.\n\nYours,\nThe other end",
-	"Dear guest,\n\nWe have your letter and\nthe one you decided not\nto send. Both were very\nwell put.\n\nYours, as before",
-	"Dear guest,\n\nNo. But it was kind of\nyou to ask.\n\nP.S. Your light is on.",
-	"Dear guest,\n\nWe passed it to the\nperson it was really for.\nThey have asked for more\ntime.\n\nYours,\nThe other end",
-	"Dear guest,\n\nYou will have had this\nreply before. We send it\nwhenever we miss you.\n\nYours, always",
+	"Dear guest,\n\nYour letter went out with\nthis afternoon's mail.\n\nThe Mail Room",
+	"Dear guest,\n\nThe postage is 6 cents.\nWe have added it to your\nbill.\n\nThe Mail Room",
+	"Dear guest,\n\nPlease print the address.\nWe were not sure of the\nlast line.\n\nThe Mail Room",
+	"Dear guest,\n\nYour letter has gone out.\nThere is nothing here for\nyou today.\n\nThe Mail Room",
 ]
 const WAIT := 35.0
 
@@ -46,7 +45,7 @@ func restore(state: Variant) -> void:
 func _post(player: Player) -> void:
 	var held := Hands.carried(self)
 	if held == null or not String(held.id) in ["letter", "postcard"]:
-		Captions.say(self, "Next collection: soon. It has said that for a while.")
+		Captions.say(self, "Letters, notes and postcards can be mailed here.")
 		return
 	var said := "\n".join(PackedStringArray(held.data.get("lines", []) as Array))
 	Hands.of(player).discard()

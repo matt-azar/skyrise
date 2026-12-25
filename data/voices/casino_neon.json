@@ -1,0 +1,10 @@
+{
+  "lines": {
+    "tape_1": { "voice": "am_onyx", "effect": "tape", "speed": 0.94, "text": "This is Hob Pickett. The ribbon burner is at the back of the bench. The pattern goes on the paper in front of it." },
+    "tape_2": { "voice": "am_onyx", "effect": "tape", "speed": 0.94, "text": "Heat the glass until it is bright orange. If it turns yellow it is too hot, and it will sag. You can still bend it back." },
+    "tape_3": { "voice": "am_onyx", "effect": "tape", "speed": 0.94, "text": "Blow into the hose while you bend. That keeps the tube round. A flat bend is a weak spot, and it will crack sooner." },
+    "tape_4": { "voice": "am_onyx", "effect": "tape", "speed": 0.94, "text": "Only the red-orange tubes are neon. The blue ones are argon with a little mercury. Coated glass gives you the other colors." },
+    "tape_5": { "voice": "am_onyx", "effect": "tape", "speed": 0.94, "text": "The first sign is out in the yard. It needs a transformer and an O. The flasher is out of order, and there is a broken wire at the top of the ladder." },
+    "tape_6": { "voice": "am_onyx", "effect": "tape", "speed": 0.94, "text": "Pump all the air out before you fill a tube. Any air left inside will spoil the color. A good tube lasts thirty years or more." }
+  }
+}

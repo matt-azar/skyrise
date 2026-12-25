@@ -94,7 +94,7 @@ func _on_used(_player: Player) -> void:
 	marks[39] = before[39]
 	_draw()
 	_mark()
-	Captions.say(self, "A clean sheet. The mark at ten past three is printed on it.")
+	Captions.say(self, "You put in a new chart.")
 
 
 func _draw() -> void:

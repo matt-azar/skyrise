@@ -5,15 +5,15 @@
       { "title": "Room Service", "center": true }, { "line": true },
       { "text": "1. Take a ticket from the rail." }, { "text": "2. Make what it asks for. Plates are at the end of the pass." },
       { "text": "3. Dish, parsley, cover, drink. Stamp the ticket." }, { "text": "4. Send it up in the dumbwaiter, or carry it." },
-      { "text": "5. Leave it outside the door." }, { "text": "6. Do not wait to see who takes it in." }
+      { "text": "5. Leave it outside the door." }, { "text": "6. Collect finished trays and bring them back to the dish sink." }
     ]]
   },
   "shaft": {
     "name": "notice on the dumbwaiter", "style": "typed", "size": [0.21, 0.15],
     "pages": [[
       { "title": "To all kitchen staff", "points": 42 },
-      { "text": "Between 22 and 24 the car goes sideways for a moment. It always has." },
-      { "text": "The inspector could not find where." },
+      { "text": "The dumbwaiter does not stop at 23. It shakes a little as it passes." },
+      { "text": "Please cover all soup and drinks before you send them up." },
       { "small": "Maintenance" }
     ]]
   },
@@ -23,21 +23,21 @@
       { "title": "Kitchen, nights" },
       { "columns": [["", "Mon", "Tue", "Wed", "Thu", "Fri"], ["Range", "Sal", "Sal", "Ruth", "Ruth", "Sal"], ["Pass", "Ruth", "Ruth", "Sal", "Sal", "Ruth"], ["Dishes", "-", "-", "-", "-", "-"]] },
       { "gap": 8 },
-      { "hand": "Who does the dishes?   Sal" }, { "hand": "I thought you did.   Ruth" }
+      { "hand": "Dishes: nobody is down for these. Can we take turns?   Sal" }, { "hand": "I can do Mon to Wed.   Ruth" }
     ]]
   },
   "supper": {
     "name": "note on the staff table", "style": "note", "size": [0.14, 0.14],
     "pages": [[
-      { "hand": "Staff supper at ten.", "points": 60 }, { "hand": "Ten of us. Set for eleven.", "points": 60 }, { "hand": "Do not ask Mr. Finch why.", "points": 60 }
+      { "hand": "Staff supper at ten.", "points": 60 }, { "hand": "Please lay eleven places.", "points": 60 }, { "hand": "Mr. Finch", "points": 60 }
     ]]
   },
   "eggs": {
     "name": "recipe card", "style": "letter", "size": [0.17, 0.12],
     "pages": [[
       { "title": "Eggs", "points": 48 },
-      { "text": "Low flame. Butter. Crack, and wait nine seconds.", "points": 38 }, { "text": "Longer for brown edges.", "points": 38 },
-      { "hand": "2405 likes everything burnt.", "points": 48 }
+      { "text": "Melt butter over a low flame. Crack the eggs in and cook for nine seconds.", "points": 38 }, { "text": "Cook them longer for brown edges.", "points": 38 },
+      { "hand": "2405 wants toast well done.", "points": 48 }
     ]]
   },
   "linen": {
@@ -45,15 +45,15 @@
     "pages": [[
       { "title": "Linen count" }, { "line": true },
       { "columns": [["", "Sent down", "Sent up"], ["24", "18", "18"], ["25", "13", "13"], ["26", "2", "2"]] },
-      { "gap": 10 }, { "text": "There is no 26 with beds in it. Please stop washing for 26." },
-      { "gap": 6 }, { "hand": "They are such nice sheets though.   Odile" }
+      { "gap": 10 }, { "text": "We have no rooms on 26. Please find out whose sheets these are." },
+      { "gap": 6 }, { "hand": "They have our mark on them.   Odile" }
     ]]
   },
   "pantry": {
     "name": "pantry card", "style": "deco", "size": [0.2, 0.2],
     "pages": [[
       { "title": "Floor pantry", "center": true }, { "line": true },
-      { "text": "Ring the car. Take the tray while it is hot." }, { "text": "Used sheets go down the chute." }, { "text": "Linen only. If it speaks, do not answer it." }
+      { "text": "Call the dumbwaiter with the button. Keep the hatch closed when it is not in use." }, { "text": "Used sheets go down the chute. Linen only." }
     ]]
   }
 }

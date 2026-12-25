@@ -5,6 +5,8 @@ It holds plates from Ernst Haeckel's Kunstformen der Natur (1904, public domain,
 by the Library of Congress) and the aquarium's own posters, in the order of ORDER, eight
 to a row. The last strip has the colors of the frames. print.gd shows one of them.
 Needs Pillow and the network. Pass a folder to keep the downloaded scans in.
+
+Run tools/assets/vintage_posters.py after this: it hangs real posters over some of these.
 """
 import sys, urllib.request
 from pathlib import Path
@@ -106,8 +108,8 @@ def bell() -> Image.Image:
     p.ring(256, 415, 30, CREAM)
     p.ring(256, 415, 30, BLACK, 5)
     p.words("RIDE THE BELL", 100, SEA, "bold", 430)
-    p.words("To the bottom of the Well", 555, CREAM, "sign", 380)
-    p.words("and, so far, back.", 595, CREAM, "sign", 260)
+    p.words("43 meters down the Well.", 555, CREAM, "sign", 380)
+    p.words("One person at a time.", 595, CREAM, "sign", 260)
     p.words("Bring a coat.", 690, BRASS, "script", 190)
     return p.done()
 
@@ -118,7 +120,7 @@ def late() -> Image.Image:
     p.engraving("discomedusae", (0.56, 0.38, 0.86, 0.86), (262, 335), 250, NAVY, room=0.08)
     p.words("OPEN LATE", 66, CREAM, "deco", 420)
     p.words("Fridays until midnight.", 640, CREAM, "sign", 360)
-    p.words("They are up anyway.", 694, BRASS, "script", 290)
+    p.words("Last entry at eleven.", 694, BRASS, "script", 290)
     return p.done()
 
 
@@ -127,7 +129,7 @@ def tap() -> Image.Image:
     p.engraving("gamochonia", (0.09, 0.62, 0.47, 0.875), (256, 330), 430, CREAM)
     p.words("PLEASE DO NOT TAP", 66, CREAM, "bold", 440)
     p.words("ON THE GLASS", 138, CREAM, "bold", 230)
-    p.words("They keep count.", 640, NAVY, "sign", 330)
+    p.words("It disturbs the fish.", 640, NAVY, "sign", 330)
     p.box(156, 690, 356, 694, NAVY)
     return p.done()
 
@@ -156,9 +158,9 @@ def keepers() -> Image.Image:
     p.engraving("decapoda", (0.09, 0.415, 0.86, 0.615), (256, 375), 490, NAVY, True)
     p.words("KEEPERS WANTED", 70, NAVY, "bold", 440)
     p.words("NIGHTS", 165, NAVY, "bold", 170)
-    p.words("Swimming not required.", 610, CREAM, "sign", 370)
-    p.words("Singing a help.", 652, CREAM, "sign", 240)
-    p.words("Ask for anyone.", 705, BRASS, "script", 200)
+    p.words("No experience needed.", 610, CREAM, "sign", 370)
+    p.words("Two nights a week.", 652, CREAM, "sign", 240)
+    p.words("Ask at the desk.", 705, BRASS, "script", 200)
     return p.done()
 
 
@@ -168,8 +170,8 @@ def listen() -> Image.Image:
         p.ring(256, 350, 24 + i * 27, ["#1d5a58", "#236d68", "#2c827a"][i % 3], 5)
     p.engraving("acephala", (0.31, 0.37, 0.65, 0.745), (256, 350), 210, CREAM, True, room=-0.02)
     p.words("LISTEN", 82, CREAM, "deco", 400)
-    p.words("The sea is never quiet.", 660, CREAM, "sign", 390)
-    p.words("Please do not answer.", 704, BRASS, "script", 280)
+    p.words("Hydrophones on level 4.", 660, CREAM, "sign", 390)
+    p.words("Open every day.", 704, BRASS, "script", 280)
     return p.done()
 
 
@@ -188,7 +190,7 @@ def sea() -> Image.Image:
             p.ring(x * 64 + i * 24 + 32, top + 32, 36, color)
         p.box(0, top + 30, W, H, color)
     p.words("VISIT THE SEA", 70, SEA, "bold", 430)
-    p.words("It is closer than it was.", 660, CREAM, "script", 380)
+    p.words("Open every day.", 660, CREAM, "script", 380)
     return p.done()
 
 

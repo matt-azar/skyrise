@@ -5,12 +5,6 @@ extends WhiteRoomBathFitting
 const COUNT := 12
 const LONG := 2.5 # Meters of rail.
 const RAIL := 1.92
-const LINES: Array[String] = [
-	"The sleeves are exactly long enough.",
-	"Softer than the last one.",
-	"It weighs almost nothing.",
-	"It is warm. Somebody has only just taken it off.",
-]
 
 var _gowns: Array[Node3D] = []
 var _worn_out: Array[Node3D] = []
@@ -80,11 +74,9 @@ func _use(player: Player) -> void:
 	sound(S + "robe", Vector3(0, 1.4, 0.3), -4.0, 0.9)
 	if WhiteRoomBathRobe.worn(self).begins_with("gown_"):
 		WhiteRoomBathRobe.take_off(player)
-		Captions.say(self, "It goes back between the one before and the one after.")
 		return
 	var mine := _mine(age_now())
 	WhiteRoomBathRobe.put_on(player, _id(mine), _paint(mine, false), "#6f8f78 r0.9")
-	Captions.say(self, by_age(LINES))
 
 
 func _exit_tree() -> void:

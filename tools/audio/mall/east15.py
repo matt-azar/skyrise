@@ -85,11 +85,6 @@ def mall_toys_squeak():
     return shape(x + 0.3 * np.sign(x) + 0.25 * band(noise(s), 1500, 6000), 0.02, 0.08)
 
 
-def mall_toys_boom():  # Someone very large, tapping on the roof.
-    x = decay(sine(slide(62, 31, 1.4, 0.4), 1.4), 1.0, 0.012) + 0.3 * decay(band(noise(1.4), 40, 220), 0.7, 0.02)
-    return room(x, 1.8, 0.5, 700)
-
-
 def mall_toys_tap():
     return ring(240, WOOD, 0.25)
 

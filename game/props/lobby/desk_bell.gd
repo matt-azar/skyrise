@@ -1,16 +1,10 @@
 extends Prop
-## A brass bell for the front desk. Nobody comes, though somebody hears.
-
-const ANSWER_AFTER := 3
-const HURRY_SECONDS := 4.0
+## A brass bell for the front desk.
 
 var rings := 0
 
 var _button: MeshInstance3D
 var _dome: Node3D
-var _last := -100.0
-var _hurried := 0
-var _answered := false
 var _tween: Tween
 
 
@@ -34,15 +28,3 @@ func ring() -> void:
 	_tween = create_tween().set_parallel()
 	_tween.tween_property(_button, "position:y", 0.057, 0.14)
 	_tween.tween_property(_dome, "rotation", Vector3.ZERO, 0.5).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-	var now := Time.get_ticks_msec() / 1000.0
-	_hurried = _hurried + 1 if now - _last < HURRY_SECONDS else 1
-	_last = now
-	if _hurried == ANSWER_AFTER and not _answered:
-		_answered = true
-		_answer()
-
-
-## Once a visit, another bell answers from upstairs.
-func _answer() -> void:
-	await get_tree().create_timer(3.4, false).timeout
-	sound("desk_bell", Vector3(0, 9.0, -14.0), -4.0, 0.84)

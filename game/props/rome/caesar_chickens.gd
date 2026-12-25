@@ -3,11 +3,11 @@ extends Prop
 ## The sacred chickens, in a covered basket. If they eat, the gods approve. They can be heard.
 
 const REFUSED: Array[String] = [
-	"They look at it. They do not eat.",
-	"Silence, and then one cluck. It was not a yes.",
-	"One of them pushes a grain back out.",
+	"They look at the grain but do not eat it.",
+	"They do not eat.",
+	"They turn away from the grain.",
 ]
-const EATEN: Array[String] = ["They eat so fast that some falls out of their beaks. That is the best omen there is.", "They eat. They would like it known that they always did."]
+const EATEN: Array[String] = ["They eat so fast that some falls out of their beaks. That is the best omen.", "They eat all of it."]
 
 var fed := 0
 

@@ -66,20 +66,16 @@ func test_haunted_study_papers_fit() -> void:
 			sheet.queue_free()
 
 
-func test_haunted_study_day_book_knows() -> void:
+func test_haunted_study_day_book_lists_the_rested() -> void:
 	var desk := await _go_to("StudyDaybook", Vector3(0, -0.79, 1.4)) as HauntedStudyDaybook
 	if desk == null:
 		return
-	await wait_until(func() -> bool: return desk.lines().size() > 0, 5.0, "a first line")
-	check(String(desk.lines()[0]).contains("library"), "it does not know where the player is")
-	HauntedHouse.of(desk).tell(&"rested", {"spirit": "pip"})
+	equal(desk.lines().size(), 0, "lines before anybody is at rest")
+	HauntedHouse.of(desk).rest("pip")
 	check(String(desk.lines()[-1]).contains("Pip"), "it missed Pip")
-	equal(HauntedStudyDaybook.name_of("65/Generated/Props/MusicPlayerPiano2/Station"), "player piano", "a thing's name")
 	desk.book.use(game.player)
 	equal(desk.book.data.pages.size() % 2, 0, "pages left over")
-	desk.book._live = 0.0
-	await physics_frames(4)
-	check(desk.book._said > 1, "nothing more was written while reading")
+	equal(desk.book.data.pages.size(), 6, "pages with one spirit at rest")
 	desk.book.leave()
 
 
@@ -135,7 +131,6 @@ func test_haunted_study_things_work() -> void:
 	var globe := _props().get_node(^"StudyGlobe") as HauntedStudyGlobe
 	globe.spin()
 	await wait_until(func() -> bool: return not globe.is_processing(), 14.0, "the globe to stop")
-	check(Captions.showing(self).contains("Merrow"), "the globe stopped somewhere else")
 	var periscope := _props().get_node(^"StudyPeriscope") as HauntedStudyPeriscope
 	periscope._station.use(game.player)
 	await physics_frames(3)
@@ -145,11 +140,6 @@ func test_haunted_study_things_work() -> void:
 	for i: int in cabinet.drawers.size():
 		cabinet.slide(i, true)
 	equal(cabinet.capture(), 511, "drawers open")
-	var flier := _props().get_node(^"StudyFlier") as HauntedStudyFlier
-	var was := flier.position
-	flier.fly()
-	await wait_until(func() -> bool: return not flier.is_flying, 9.0, "the book to land")
-	check(flier.position.distance_to(was) > 0.4, "the book went nowhere")
 	var tubes := _props().get_node(^"StudyTubes") as HauntedStudySpeaking
 	equal(tubes.line(0), "haunted_study/upstairs_1", "who answers")
 	HauntedHouse.of(tubes).rest("adelaide")

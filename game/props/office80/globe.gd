@@ -1,7 +1,7 @@
 class_name Office80Globe
 extends Prop
 ## The world as it was in 1986. Spin it, stop it with the brass pointer, and it
-## says where you are. One island is on no other map.
+## says where you are.
 
 const RADIUS := 0.118
 const MIDDLE := Vector3(0, 0.205, 0)
@@ -165,9 +165,4 @@ func _process(delta: float) -> void:
 
 func _name_it() -> void:
 	var here := place(longitude(), latitude)
-	if here == "I. V.":
-		var times := int(Facts.value("office80.island", 0))
-		Facts.put("office80.island", times + 1)
-		Captions.say(self, "An island. The map gives it two letters and no name." if times == 0 else "I. V. Twenty-six south, seventeen west. Still there.")
-		return
-	Captions.say(self, here[0].to_upper() + here.substr(1) + ".", 2.0)
+	Captions.say(self, here[0].to_upper() + here.substr(1).trim_suffix(".") + ".", 2.0)

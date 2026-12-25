@@ -1,40 +1,39 @@
 {
   "portraits": {
-    "josiah": { "title": "Josiah Merrow, founder. Painted from life, just.", "eyes": [[0.501, 0.243]], "reach": 0.03, "shape": 0.8076 },
-    "cordelia": { "title": "Cordelia Merrow, his wife. She chose the wallpaper and would like it known.", "eyes": [[0.4177, 0.266], [0.509, 0.256]], "reach": 0.026, "shape": 0.7661 },
-    "adelaide": { "title": "Adelaide Merrow, the Daughter in Merrow & Daughter.", "eyes": [[0.432, 0.2676], [0.571, 0.2654]], "reach": 0.032, "shape": 0.827 },
-    "ambrose": { "title": "Dr. Ambrose Merrow. He took the spectacles off once. The painter asked him to put them back.", "eyes": [], "reach": 0.03, "shape": 0.7904 },
-    "pip": { "title": "Philippa Merrow, called Pip. She held still for eleven minutes, a house record.", "eyes": [[0.469, 0.2707], [0.548, 0.2713]], "reach": 0.021, "shape": 0.7909 },
-    "prudence": { "title": "Aunt Prudence. She came for a week in 1874.", "eyes": [[0.4795, 0.28], [0.5896, 0.279]], "reach": 0.03, "shape": 0.7892 },
-    "nobody": { "title": "Nobody knows. She came with the frame.", "eyes": [[0.39, 0.4495], [0.595, 0.451]], "reach": 0.045, "shape": 0.7435 },
-    "lemuel": { "title": "Uncle Lemuel. Paid in advance, then changed his mind for thirty years.", "eyes": [[0.444, 0.21], [0.549, 0.206]], "reach": 0.024, "shape": 0.7938 },
-    "hester": { "title": "Great-Aunt Hester. Buried in the fur, at the fur's request.", "eyes": [[0.407, 0.303], [0.501, 0.3]], "reach": 0.026, "shape": 0.8275 },
-    "client": { "title": "Our first customer. Very satisfied. No complaints.", "eyes": [[0.469, 0.2957], [0.641, 0.297]], "reach": 0.045, "shape": 0.7549 }
+    "josiah": { "title": "Josiah Merrow, founder, 1829 to 1899.", "eyes": [], "reach": 0.03, "shape": 0.8076 },
+    "cordelia": { "title": "Cordelia Merrow, his wife.", "eyes": [], "reach": 0.026, "shape": 0.7661 },
+    "adelaide": { "title": "Adelaide Merrow, his daughter.", "eyes": [[0.432, 0.2676], [0.571, 0.2654]], "reach": 0.032, "shape": 0.827 },
+    "ambrose": { "title": "Dr. Ambrose Merrow, his son.", "eyes": [], "reach": 0.03, "shape": 0.7904 },
+    "pip": { "title": "Philippa Merrow, called Pip, 1896.", "eyes": [], "reach": 0.021, "shape": 0.7909 },
+    "prudence": { "title": "Prudence Merrow, his sister, 1874.", "eyes": [], "reach": 0.03, "shape": 0.7892 },
+    "nobody": { "title": "Sitter unknown.", "eyes": [], "reach": 0.045, "shape": 0.7435 },
+    "lemuel": { "title": "Lemuel Merrow, his brother.", "eyes": [], "reach": 0.024, "shape": 0.7938 },
+    "hester": { "title": "Hester Coe, his aunt.", "eyes": [], "reach": 0.026, "shape": 0.8275 },
+    "client": { "title": "Mr. Horace Pell, customer, 1871.", "eyes": [], "reach": 0.045, "shape": 0.7549 }
   },
   "visitors": [
     { "year": "1871 to 1896", "rows": [
-      ["May 2, 1871", "Mr. & Mrs. Harlan Coe", "Lovely service. Sorry we are early."],
-      ["Dec 24, 1879", "Rev. Tobias Lunt", "A warm house, for its line of work."],
-      ["Aug 9, 1883", "J. Finch, photographer", "Counted nine in the hall. My plate has eleven."],
-      ["June 1, 1889", "Baby Philippa", "(a thumbprint)"],
-      ["Mar 14, 1896", "PIP", "I live here so I can sign it twise. PIP"]
+      ["May 2, 1871", "Mr. & Mrs. Harlan Coe", "For the Pell funeral. A good plain service."],
+      ["Dec 24, 1879", "Rev. Tobias Lunt", "Christmas call. Stayed for tea."],
+      ["Aug 9, 1883", "J. Finch, photographer", "To photograph the hall."],
+      ["June 1, 1889", "Baby Philippa", "Christened today."],
+      ["Mar 14, 1896", "PIP", "I live here"]
     ] },
     { "year": "1897 to 1926", "rows": [
-      ["Nov 3, 1897", "", "No visitors today, by request."],
-      ["Apr 6, 1902", "Mlle. Odile", "I take the room for one month only."],
-      ["Apr 6, 1903", "Mlle. Odile", "I find I am staying."],
-      ["Oct 30, 1911", "The butcher", "She was the only one who ever paid on time."],
-      ["July 7, 1926", "Mr. E. Cole, builder", "A formal offer will follow."]
+      ["Nov 3, 1897", "", "No callers until the 10th."],
+      ["Apr 6, 1902", "Mlle. Odile", "Second floor back, one month."],
+      ["Apr 6, 1903", "Mlle. Odile", "Second floor back, by the year."],
+      ["Oct 30, 1911", "The butcher", "For Mrs. Tansy's funeral."],
+      ["July 7, 1926", "Mr. E. Cole, builder", "About the lot. Miss Merrow was out."]
     ] },
     { "year": "1927 to 1931", "rows": [
-      ["Mar 1, 1927", "Mr. E. Cole", "A better offer will follow."],
-      ["Sept 12, 1927", "Mr. E. Cole", "Floor 9. The house is still here. I took the stairs up to say so."],
-      ["Feb 2, 1929", "Mr. E. Cole", "Floor 41. She gave me tea."],
-      ["Aug 20, 1930", "Edwin", "Floor 65. I have stopped making offers. I come for the tea."],
-      ["Jan 9, 1931", "Edwin Cole", "I brought lilies. The bird said no."]
+      ["Mar 1, 1927", "Mr. E. Cole", "Left a letter."],
+      ["Sept 12, 1927", "Mr. E. Cole", "About the jacks."],
+      ["Feb 2, 1929", "Mr. E. Cole", "About the gas and water."],
+      ["Aug 20, 1930", "Edwin", "To see the moon lit. Stayed for tea."],
+      ["Jan 9, 1931", "Edwin Cole", "Brought lilies."]
     ] }
   ],
-  "echo": ["Tonight", "", "Somebody read this over your shoulder. Good hand."],
   "rooms": {
     "cellar": "Cellar", "laboratory": "Laboratory", "cold_room": "Cold room", "cellar_west": "", "cellar_east": "", "crypt": "Crypt", "furnace": "Furnace", "coal": "Coal", "catacombs": "Catacombs", "wine": "Wine",
     "yard": "Front yard", "hall": "Hall", "parlor": "Parlor", "music": "Music room", "library": "Library", "secret": "?", "showroom": "Showroom", "chapel": "Chapel", "back_hall": "Back hall", "kitchen": "Kitchen", "pantry": "Pantry", "conservatory": "Conservatory", "dining": "Dining room",
@@ -44,30 +43,23 @@
   "storeys": ["Cellar, 65", "Ground floor, 66", "Upstairs, 67", "Attic, 68"],
   "where": { "josiah": "chapel", "adelaide": "mistress", "ambrose": "laboratory", "tansy": "kitchen", "pip": "nursery", "odile": "music", "finch": "studio" },
   "urns": [
-    ["Grandfather", "Ash. A little pipe tobacco. Impossible to say where one ends."],
-    ["Aunt Lavinia", "Tea. Good tea. Somebody has been careless on washday."],
-    ["Tea", "This one is Aunt Lavinia."],
-    ["Uncle Lemuel", "Empty. A card says he has been let out for the weekend."],
-    ["Buttons", "Buttons. From everyone."],
-    ["Do not open", "A smaller urn. Its label says I SAID."]
+    ["Grandfather", "It is full of ash."],
+    ["Aunt Lavinia", "It is full of ash."],
+    ["Tea", "It is half full of black tea."],
+    ["Uncle Lemuel", "It is empty."],
+    ["Buttons", "It is full of buttons."],
+    ["Spare", "It is empty."]
   ],
   "graves": {
-    "biscuit": ["MR. BISCUIT", "CAT", "1874 to 1891", "He is not sorry."],
-    "duchess": ["DUCHESS", "1880 to 1893", "and again\n1893 to 1899", "She was always late."],
-    "admiral": ["ADMIRAL", "HORSE", "1866 to 1890", "Pulled the hearse for 20 years. Never once looked back."],
-    "canary": ["THE CANARIES", "", "1872 to 1911", "Several."],
-    "toad": ["A TOAD", "known to Pip", "Tuesday", "He had places to be."],
-    "goldfish": ["COMMODORE", "GOLDFISH", "1895", "A full service was held. Nine attended."],
-    "gerald": ["GERALD", "TORTOISE", "1840 to 1888", "We may have been hasty."],
-    "reserved": ["RESERVED", "", "", "It does not say for whom. Your shoes are beside it."]
+    "biscuit": ["MR. BISCUIT", "CAT", "1874 to 1891"],
+    "duchess": ["DUCHESS", "CAT", "1880 to 1893"],
+    "admiral": ["ADMIRAL", "HORSE", "1866 to 1890"],
+    "canary": ["CANARIES", "", "1872 to 1911"],
+    "toad": ["A TOAD", "", "1896"],
+    "goldfish": ["COMMODORE", "GOLDFISH", "1895"],
+    "gerald": ["GERALD", "TORTOISE", "1840 to 1888"],
+    "reserved": ["RESERVED", "", ""]
   },
-  "rivets": ["You hear it fall. You do not hear it land.", "It lands. Somebody says \"Ow,\" politely.", "Nothing. Then, from inside the house, a small round of applause.", "It lands in the bucket behind you."],
-  "hoist": [
-    "The bucket comes up with a note: \"To the men upstairs. NO. Yours, A. Merrow.\"",
-    "The bucket comes up with a pot of tea and nine cups. Still warm.",
-    "The bucket comes up with a tape measure, returned. \"You dropped this. Measure something else.\"",
-    "The bucket comes up with one lily. No note.",
-    "The bucket comes up empty. It was not empty when you sent it."
-  ],
+  "rivets": ["It lands a long way down."],
   "cards": 5
 }

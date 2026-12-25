@@ -36,7 +36,7 @@ var _seen_from := Transform3D.IDENTITY
 
 func _ready() -> void:
 	remember()
-	var sheet := words("IVY\n%d m" % TO_BEAT, 0.017, Vector3(-0.17, 1.1125, 0.14), Color("2a2622"), "hand")
+	var sheet := words("BEST\n%d m" % TO_BEAT, 0.017, Vector3(-0.17, 1.1125, 0.14), Color("2a2622"), "hand")
 	sheet.rotation = Vector3(-PI / 2.0 + 0.0, PI, 0)
 	_card = words("", 0.017, Vector3(0.17, 1.1125, 0.14), Color("2a2622"), "hand")
 	_card.rotation = Vector3(-PI / 2.0, PI, 0)
@@ -205,7 +205,7 @@ func _land(place: String) -> void:
 	var far := roundi(Vector2(_at.x - _from.x, _at.z - _from.z).length())
 	var words_for_it := "%d meters, %s." % [far, place]
 	if far > best:
-		words_for_it += " Your best yet." if far <= TO_BEAT or best > TO_BEAT else " Farther than Ivy."
+		words_for_it += " Your best yet." if far <= TO_BEAT or best > TO_BEAT else " That beats the distance on the card."
 		best = far
 		_write_card()
 	Captions.say(self, words_for_it, 4.5)

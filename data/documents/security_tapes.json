@@ -1,27 +1,35 @@
 {
   "how_to": {"name": "playback instructions", "style": "typed", "size": [0.16, 0.2], "pages": [[
-    {"title": "PLAYBACK", "center": true}, {"line": true},
-    {"text": "1. Take a tape from LAST NIGHT."}, {"text": "2. Load it in the door on the left."}, {"text": "3. Turn the dial. Left goes back."}, {"text": "4. If you see something, write down the time."},
-    {"text": "5. If it is gone when you look again, cross out the time."}, {"small": "Building Security, Form 9"}]]},
+    {"title": "PLAYBACK", "center": true}, {"line": true}, {"text": "1. Take a tape from LAST NIGHT."}, {"text": "2. Load it in the door on the left."},
+    {"text": "3. Turn the dial. Left goes back."}, {"text": "4. Write down the time of anything the guard asked about."},
+    {"text": "5. Put the tape back in its own slot."}, {"small": "Building Security, Form 9"}]]},
   "eraser": {"name": "eraser notice", "style": "typed", "size": [0.17, 0.13], "pages": [[
-    {"title": "RED ERASES.", "points": 60, "center": true}, {"text": "Gray rewinds. Watches, bank cards and pacemakers stay on the gray side."}, {"hand": "it leaves the chairs", "center": true}]]},
+    {"title": "RED ERASES.", "points": 60, "center": true}, {"text": "Gray rewinds. Keep watches, bank cards and pacemakers away from the red side."}]]},
   "label_rules": {"name": "label rules", "style": "typed", "size": [0.18, 0.18], "pages": [[
-    {"title": "LABELS"}, {"line": true}, {"text": "Label what is on the tape."}, {"text": "Do not label what you think is on the tape."}, {"text": "Do not label other people's lunches."}, {"hand": "or doors.  IVY"}]]},
+    {"title": "LABELS"}, {"line": true}, {"text": "Write the floor, the date and the camera."}, {"text": "Use capital letters."},
+    {"text": "Stick the label on the spine and not on the lid."}]]},
   "lost": {"name": "shelf card", "style": "plain", "size": [0.2, 0.13], "pages": [[
-    {"title": "FLOORS NOT IN THE BUILDING", "points": 44, "center": true}, {"line": true}, {"text": "These come up with the mail. Shelve them. Do not log them.", "center": true}, {"small": "E. Pruitt, Warden", "center": true}]]},
+    {"title": "CAMERAS NO LONGER IN USE", "points": 44, "center": true}, {"line": true},
+    {"text": "These cameras have been taken down. The tapes are kept for two years.", "center": true}, {"small": "E. Pruitt, Warden", "center": true}]]},
   "chair_notes": {"name": "viewing notes", "style": "note", "size": [0.16, 0.2], "pages": [[
-    {"hand": "Mon.  chair, 2 min"}, {"hand": "Tues.  light under a door"}, {"hand": "Wed.  same chair, nearer"}, {"hand": "Thurs.  nothing"}, {"hand": "Fri.  I sat in it."}, {"hand": "Comfortable.", "color": "a03028"}],
-    [{"hand": "Tell Pruitt?"}, {"hand": "No. They would only file it."}]]},
+    {"hand": "Mon.  Lobby, 9 to 11"}, {"hand": "Tues.  Garage, all night"}, {"hand": "Wed.  Hotel, 1 to 3"}, {"hand": "Thurs.  Mall, 16"},
+    {"hand": "Fri.  Pool, 6 to 8"}],
+    [{"hand": "Ask Marsh for the garage tape from the 12th."}, {"hand": "The Tuesday lobby tape has no label."}]]},
   "card_chairs": {"name": "card, CHAIRS", "style": "typed", "size": [0.2, 0.13], "pages": [[
-    {"title": "CHAIRS", "points": 44}, {"line": true}, {"columns": [["Levels", "all"], ["Seen", "214 times"], ["Found", "never"], ["Color", "no agreement"]]}, {"small": "See also: LIGHTS. See also: SITTING."}]]},
+    {"title": "CHAIRS", "points": 44}, {"line": true},
+    {"columns": [["Theater", "seat count, monthly"], ["Ballroom", "hired sets"], ["Office", "new order, 1972"], ["Kept", "2 years"]]},
+    {"small": "See also: DELIVERIES."}]]},
   "card_doors": {"name": "card, DOORS", "style": "typed", "size": [0.2, 0.13], "pages": [[
-    {"title": "DOORS", "points": 44}, {"line": true}, {"text": "Shadow of a door, no door. Level 17, 26, 80. Shut each time."}, {"small": "Open once. That tape is on loan."}]]},
+    {"title": "DOORS", "points": 44}, {"line": true}, {"text": "Fire doors, tested on the first of the month. Levels 17, 26 and 80."},
+    {"small": "The level 80 tape is on loan to the Warden."}]]},
   "card_lights": {"name": "card, LIGHTS", "style": "typed", "size": [0.2, 0.13], "pages": [[
-    {"title": "LIGHTS", "points": 44}, {"line": true}, {"text": "One, warm, about lamp size. Goes out if you stop the tape."}, {"small": "Electrician says it is not on the meter."}]]},
+    {"title": "LIGHTS", "points": 44}, {"line": true}, {"text": "Lamps reported out, by level. Exit signs are filed separately."},
+    {"small": "Copies go to the electrician."}]]},
   "card_weather": {"name": "card, WEATHER", "style": "typed", "size": [0.2, 0.13], "pages": [[
-    {"title": "WEATHER, INDOOR", "points": 44}, {"line": true}, {"text": "Fog: aquarium, twice. Snow: every tape, a little."}, {"small": "Rain in the elevator. Withdrawn."}]]},
-  "card_ivy": {"name": "card, IVY", "style": "typed", "size": [0.2, 0.13], "pages": [[
-    {"title": "IVY", "points": 44}, {"line": true}, {"text": "Night watch. Signs in. Does not sign out. No complaints."}, {"hand": "thank you", "points": 40}]]},
+    {"title": "WEATHER", "points": 44}, {"line": true}, {"text": "Roof camera. Snow in January and February, fog in March."},
+    {"small": "Kept for the insurance company."}]]},
+  "card_ivy": {"name": "card, DELIVERIES", "style": "typed", "size": [0.2, 0.13], "pages": [[
+    {"title": "DELIVERIES", "points": 44}, {"line": true}, {"text": "Loading dock and freight elevator. Filed by date and then by company."}]]},
   "card_other": {"name": "card, OTHER", "style": "typed", "size": [0.2, 0.13], "pages": [[
-    {"title": "OTHER", "points": 44}, {"line": true}, {"text": "See CHAIRS."}, {"stamp": "OVERDUE", "points": 52}]]}
+    {"title": "OTHER", "points": 44}, {"line": true}, {"text": "Tapes with no floor on the label."}, {"stamp": "OVERDUE", "points": 52}]]}
 }

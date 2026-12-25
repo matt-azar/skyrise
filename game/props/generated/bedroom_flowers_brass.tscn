@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 56ccbdc4c8022d24b54f97ed4b5f7e55 as cf2d2e8b765a0951af8e441edb884060
+; built from 1f69fb2b550091587c5a94921466e3c2 as cf2d2e8b765a0951af8e441edb884060
 
 [ext_resource type="PackedScene" path="res://art/models/brass_vase_03/brass_vase_03.gltf" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/penthouse/bedroom_flowers.gd" id="ext_2"]

@@ -82,22 +82,22 @@ func point() -> void:
 		is_settled = true
 		await _voice.said
 		if station_.in_use():
-			Captions.say(self, "Casca was right. It was the one thing they all looked at, and nobody thanked him." if first else "The same place as last time. The sun is constant, for now.")
+			Captions.say(self, "The sun rises where Casca pointed, a little south of east." if first else "The sun rises in the same place.")
 		return
 	_said += 1
 	if absf(wrapf(bearing - CAPITOL, -180.0, 180.0)) < 9.0:
-		Captions.say(self, "“The high East stands, as the Capitol, directly here.” So that is the Capitol. They will all find it by the eighth hour.")
+		Captions.say(self, "“The high East stands, as the Capitol, directly here.” The Capitol is that way.")
 	elif off < 0.0 and off > -24.0:
 		_voice.speak("rome_brutus/east")
 		await _voice.said
 		_voice.speak("rome_brutus/no")
 	elif absf(off) > 60.0:
-		Captions.say(self, ["Nobody has ever seen the sun do that.", "Decius points one way and Cinna another. Neither points there."][_said % 2])
+		Captions.say(self, ["The sun does not rise there.", "The sun does not rise there. Try nearer the east."][_said % 2])
 	else:
 		_voice.speak("rome_brutus/deceived")
 		await _voice.said
 		if station_.in_use():
-			Captions.say(self, "Too far to the north. That is for April." if off < 0.0 else "Too far to the south. That is for February.")
+			Captions.say(self, "That is too far to the north for March." if off < 0.0 else "That is too far to the south for March.")
 
 
 func _brighten() -> void:

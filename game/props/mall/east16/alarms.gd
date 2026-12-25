@@ -31,7 +31,7 @@ func _press(i: int) -> void:
 		_waits[i] = SNOOZE
 	elif _waits[i] > 0.0:
 		_waits[i] = 0.0
-		Captions.say(self, "Off. For good, it says.")
+		Captions.say(self, "The alarm is off.")
 	else:
 		_bells[i].play()
 	_handles[i].prompt = "Snooze" if _bells[i].playing else "Turn it off properly" if _waits[i] > 0.0 else "Test the alarm"

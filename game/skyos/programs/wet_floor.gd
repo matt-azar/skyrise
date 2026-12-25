@@ -149,9 +149,9 @@ func _around(tile: int) -> Array[int]:
 func _say() -> void:
 	match state:
 		State.SLIPPED:
-			_words.text = "You slipped."
+			_words.text = "You stepped on a wet tile."
 		State.DONE:
-			_words.text = "Every sign is out.  Best: " + _time(int(memory().get("best_" + _level, 0)))
+			_words.text = "All wet tiles marked.  Best: " + _time(int(memory().get("best_" + _level, 0)))
 		_:
 			_words.text = "Signs left: %d" % (wet_count - signs.size())
 	_face.queue_redraw()

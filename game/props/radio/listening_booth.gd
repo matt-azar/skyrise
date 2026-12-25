@@ -8,7 +8,6 @@ const REST := 0.0
 const LEAD_IN := -0.42
 const RUN_OUT := -0.83
 const LOUD: Array[float] = [-26.0, -14.0, -7.0, -1.0]
-const BACK_SECONDS := 1.6
 
 var slug := ""
 var speed := 33
@@ -28,14 +27,9 @@ var _pilot: MeshInstance3D
 var _music: AudioStreamPlayer3D
 var _noise: AudioStreamPlayer3D
 var _reverse: LibraryReverse
-var _voice: Voice
 var _put: Interactable
 var _drop: Interactable
 var _station: PropStation
-var _back_for := 0.0
-var _told := false
-var _alone := 0.0
-var _greeted := false
 var _air_was := 0.0
 var _hum := false
 
@@ -47,7 +41,6 @@ func _ready() -> void:
 	_music.finished.connect(_ended)
 	_noise = loop("loop_radio_runout", PLATTER, -26.0, 5.0)
 	_reverse = _speaker(LibraryReverse.new()) as LibraryReverse
-	_voice = Voice.add_to(self, PLATTER)
 	_put = handle("", Vector3(0.34, 0.1, 0.32), PLATTER + Vector3(-0.02, 0.04, 0), _on_put)
 	_put.name = "Platter"
 	_drop = handle("", Vector3(0.07, 0.12, 0.34), ARM + Vector3(0.03, 0.03, 0.08), func(_player: Player) -> void: set_needle(not needle))
@@ -55,7 +48,7 @@ func _ready() -> void:
 	handle("Change the speed", Vector3(0.09, 0.09, 0.05), Vector3(0.12, 0.61, 0.24), func(_player: Player) -> void: set_speed(78 if speed == 33 else 33)).name = "Speed"
 	handle("Turn the volume", Vector3(0.09, 0.09, 0.05), Vector3(0.38, 0.61, 0.24), func(_player: Player) -> void:
 		set_volume((volume + 1) % LOUD.size())
-		Captions.say(self, ["Barely.", "Low.", "Comfortable.", "Loud, for a library."][volume], 1.2)).name = "Volume"
+		Captions.say(self, "Volume: %s" % ["very low", "low", "medium", "loud"][volume], 1.2)).name = "Volume"
 	_station = station("Put on the headphones", "", Vector3(0.28, 0.12, 0.26), Vector3(0.42, 0.82, 0.08), Vector3(-0.2, 1.36, 0.5), PLATTER + Vector3(0.06, 0, 0.02))
 	_station.field_of_view = 55.0
 	_station.began.connect(_listen)
@@ -150,7 +143,6 @@ func _load(new_slug: String) -> void:
 	_music.stream = RadioRecord.music(slug)
 	_length = _music.stream.get_length() if _music.stream != null else 90.0
 	_at = 0.0
-	_told = false
 	_show()
 
 
@@ -181,7 +173,7 @@ func set_needle(down: bool) -> void:
 		_play_from(_at)
 		fact("radio.listened")
 		if _music.stream == null:
-			Captions.say(self, "Only the groove. Nobody pressed any music into it.")
+			Captions.say(self, "There is no music on this record.")
 	else:
 		if _music.playing:
 			_at = _music.get_playback_position()
@@ -250,7 +242,6 @@ func _listen() -> void:
 	if air >= 0:
 		_air_was = AudioServer.get_bus_volume_db(air)
 		AudioServer.set_bus_volume_db(air, _air_was - 34.0)
-	_alone = 0.0
 	_show()
 	set_process(true)
 
@@ -285,14 +276,13 @@ func _on_pressed(event: InputEvent) -> void:
 		set_volume(maxi(volume - 1, 0))
 
 
-## Someone let go of the record, and the motor has it again.
+## The player let go of the record, and the motor has it again.
 func _hands_off() -> void:
 	if not _hum:
 		return
 	_hum = false
-	_back_for = 0.0
 	_reverse.finish()
-	if needle and not _voice.is_speaking():
+	if needle:
 		_play_from(_at)
 
 
@@ -308,11 +298,6 @@ func _process(delta: float) -> void:
 		goal = -1.0
 		_reverse.turn_back(delta, 1.0)
 		_at = _reverse.at
-		_back_for += delta
-		if _back_for > BACK_SECONDS and not _told and RadioRecord.find(slug).has("backward"):
-			_told = true
-			_voice.speak(RadioRecord.find(slug).backward)
-			fact("radio.backward")
 	else:
 		_hands_off()
 		if push > 0.3:
@@ -324,7 +309,7 @@ func _process(delta: float) -> void:
 			_at += delta * goal
 			if _at >= _length:
 				_ended()
-		elif needle and not _voice.is_speaking():
+		elif needle:
 			if _at >= _length - 1.5:
 				_ended()
 			else:
@@ -335,10 +320,5 @@ func _process(delta: float) -> void:
 	var over := lerpf(LEAD_IN, RUN_OUT, clampf(_at / _length, 0.0, 1.0)) if needle else REST
 	_arm.rotation.y = lerpf(_arm.rotation.y, over, 1.0 - exp(-7.0 * delta))
 	_arm.rotation.x = lerpf(_arm.rotation.x, 0.0 if needle and absf(_arm.rotation.y - over) < 0.03 else -0.07, 1.0 - exp(-10.0 * delta))
-	if slug.is_empty() and _station.in_use() and not _greeted:
-		_alone += delta
-		if _alone > 6.0:
-			_greeted = true
-			_voice.speak("radio_library/headphones")
 	if not needle and not _station.in_use() and absf(_rate) < 0.01 and absf(_arm.rotation.y - over) < 0.002:
 		set_process(false)

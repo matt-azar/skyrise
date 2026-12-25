@@ -7,4 +7,4 @@ script = ExtResource("1")
 art = "art_skyline"
 size = Vector2(1.2, 0.6)
 title = "Look at the painting"
-words = "One floor is lit. It is this one."
+words = ""

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 2d31971cd71bba8d6531c73014142adc as 01d219c38dc292b885f35ab7383a590c
+
+[ext_resource type="Script" path="res://game/props/restaurant/bar/tab.gd" id="ext_1"]
+
+[node name="RestBarTab" type="StaticBody3D" unique_id=1274020126]
+script = ExtResource("ext_1")

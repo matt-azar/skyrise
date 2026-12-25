@@ -3,127 +3,121 @@
     "tour_1": {
       "voice": "bf_emma",
       "speed": 0.92,
-      "text": "Welcome to Evening Acres. You're standing in number four, which is an office. The others are homes."
+      "text": "Welcome to Evening Acres. You are in number four, which is the sales office. The other houses are homes."
     },
     "tour_2": {
       "voice": "bf_emma",
       "speed": 0.92,
-      "text": "Cross the street whenever you like. Nothing is coming."
+      "text": "Numbers six and eight are open for viewing. Number six is to the right as you leave the office, and number eight is to the left."
     },
     "tour_3": {
       "voice": "bf_emma",
       "speed": 0.92,
-      "text": "Number six and number eight are open. They are the same house. You may find you prefer one."
+      "text": "Both are the Hollis model, with the same rooms. In number eight the plan is reversed."
     },
     "tour_4": {
       "voice": "bf_emma",
       "speed": 0.92,
-      "text": "Go up. The bedrooms look out on the sky, which was painted by two brothers over a winter."
+      "text": "The kitchen and living room are on the ground floor. The bedrooms and the bath are upstairs."
     },
     "tour_5": {
       "voice": "bf_emma",
       "speed": 0.92,
-      "text": "The lamps come on by themselves. We used to have somebody for that."
+      "text": "The outside lamps are on an automatic switch. There is nothing for the owner to set."
     },
     "tour_6": {
       "voice": "bf_emma",
       "speed": 0.92,
-      "text": "That is the end of the tour. Please turn off the tape. The house will be here."
+      "text": "That is the end of the tour. Please rewind the tape for the next visitor."
     },
     "sales_line": {
       "voice": "bf_emma",
       "speed": 0.92,
-      "text": "Evening Acres, sales office. There is nobody here just now. If you are calling from the street, we can see your light.",
+      "text": "You have reached the Evening Acres sales office. We are closed for the day. Please leave your name and the number of the house you would like to see.",
       "effect": "phone"
     },
     "picked_up_6": {
       "voice": "am_michael",
       "speed": 0.92,
-      "text": "Hello. ... Yes, it's me. ... No, I'm across the street. I thought you were.",
+      "text": "Hello? ... No, they're out until eight. ... All right. I'll tell them you called.",
       "effect": "phone"
     },
     "picked_up_8": {
       "voice": "af_heart",
       "speed": 0.92,
-      "text": "Hello? ... Oh, good. You're home. Leave the lamp on, would you?",
+      "text": "Hello? ... No, this is number eight. I think you have the wrong house.",
       "effect": "phone"
     },
     "picked_up_10": {
       "voice": "am_michael",
       "speed": 0.92,
-      "text": "This is ten. ... I can't talk long. There's a draft in here.",
-      "effect": "phone"
-    },
-    "call_back": {
-      "voice": "af_heart",
-      "speed": 0.92,
-      "text": "Hello. Somebody just called me from your house.",
+      "text": "Number ten. ... I can't talk now. I have something on the stove.",
       "effect": "phone"
     },
     "no_house": {
       "voice": "bf_emma",
       "speed": 0.92,
-      "text": "There is no such number on this street. Yet.",
+      "text": "That number is not in service.",
       "effect": "phone"
     },
     "radio_1": {
       "voice": "am_michael",
       "speed": 0.92,
-      "text": "It's ten to seven on Larkspur Court. Traffic is light. There is one tricycle.",
+      "text": "The parents' association meets on Tuesday at seven thirty in the school library.",
       "effect": "radio"
     },
     "radio_2": {
       "voice": "am_michael",
       "speed": 0.92,
-      "text": "If you've just left your house, your porch lamp has come on. That's normal.",
+      "text": "Trash pickup is on Wednesday this week. Please have your cans at the curb by seven.",
       "effect": "radio"
     },
     "radio_3": {
       "voice": "am_michael",
       "speed": 0.92,
-      "text": "A reminder that the sky will be touched up on Thursday. Try not to look at the ladder.",
+      "text": "The sales office at Evening Acres needs a part-time receptionist. Apply in person at number four.",
       "effect": "radio"
     },
     "radio_4": {
       "voice": "am_michael",
       "speed": 0.92,
-      "text": "Biscuit is still out. If you see Biscuit, everyone would like to know what Biscuit looks like.",
+      "text": "The dog that got out on Sunday is home. The owners thank everyone who helped look.",
       "effect": "radio"
     },
     "radio_5": {
       "voice": "am_michael",
       "speed": 0.92,
-      "text": "That was the ice cream truck. It didn't stop. Coming up, the same again.",
+      "text": "The Larkspur Court picnic is on Saturday at noon. Please bring a side dish.",
       "effect": "radio"
     },
     "weather_0": {
       "voice": "bf_emma",
       "speed": 0.92,
-      "text": "This morning, dawn. It has been dawn for some time.",
+      "text": "This morning, clear and cool. Fifty-one degrees.",
       "effect": "tape"
     },
     "weather_1": {
       "voice": "bf_emma",
       "speed": 0.92,
-      "text": "Noon. No shadows expected until later.",
+      "text": "This afternoon, sunny, with a high of sixty-eight. No rain.",
       "effect": "tape"
     },
     "weather_2": {
       "voice": "bf_emma",
       "speed": 0.92,
-      "text": "Evening, clear, with a high of seven point seven five meters.",
+      "text": "This evening, clear, with a light wind from the west. Sixty-two degrees.",
       "effect": "tape"
     },
     "weather_3": {
       "voice": "bf_emma",
       "speed": 0.92,
-      "text": "Tonight, stars, in rows.",
+      "text": "Tonight, clear, with a low of fifty-one. Sunny again tomorrow.",
       "effect": "tape"
     },
     "weather_4": {
       "voice": "bf_emma",
       "speed": 0.92,
-      "text": "We don't have a card for this one.",
+      "text": "The forecast is not available at this time.",
       "effect": "tape"
     }
   }

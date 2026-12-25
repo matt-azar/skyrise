@@ -38,9 +38,6 @@ func _saddle() -> void:
 	var seat := get_node_or_null(^"Seat1") as Seat
 	if seat != null:
 		seat.prompt = "Sit in the saddle"
-		seat.used.connect(func(_player: Player) -> void:
-			sound("moby_bower_hooves", Vector3(0, 0.5, 0), -9.0)
-			Captions.say(self, "Far off, something westward trooping goes by without you.", 4.5))
 
 
 func _chair() -> void:
@@ -58,7 +55,7 @@ func _albatross() -> void:
 	_mesh("albatross", null, Vector3.ZERO, _moving)
 	_touch = handle("Read the tally on its neck", Vector3(0.9, 0.7, 0.9), Vector3.ZERO, func(_player: Player) -> void:
 		sound("moby_bower_wing", _moving.position, -8.0)
-		Captions.say(self, "A leathern tally: “Ship *, of Nantucket. December 24, 1840. South of everything. All well. Let him go on.”", 6.5), _moving)
+		Captions.say(self, "A leathern tally: “Ship *, of Nantucket. December 24, 1840. Lat. 41 South, long. 52 East. All well.”", 6.5), _moving)
 	set_process(true)
 
 
@@ -163,8 +160,7 @@ func _veil() -> void:
 			return
 		busy = true
 		sound("moby_bower_veil", Vector3(0, 1.4, 0), -7.0)
-		Captions.say(self, "“and there is a higher horror in this whiteness of her woe”" if count % 2 else "Nobody.", 3.5)
-		count += 1
+		Captions.say(self, "“and there is a higher horror in this whiteness of her woe”", 3.5)
 		var lift := create_tween().set_trans(Tween.TRANS_SINE)
 		lift.tween_property(_moving, "position", Vector3(0, 1.05, 0), 1.1)
 		lift.parallel().tween_property(_moving, "scale", Vector3(1.1, 0.62, 1.1), 1.1)
@@ -183,11 +179,10 @@ func _flowers() -> void:
 	_mesh("bloom", null, Vector3.ZERO, _moving)
 	_touch = handle("Smell the japonicas", Vector3(0.5, 0.5, 0.5), Vector3(0, 1.45, 0), func(_player: Player) -> void:
 		sound("moby_bower_leaves", Vector3(0, 1.4, 0), -16.0, 1.3)
+		Captions.say(self, "They have no scent.", 3.0)
 		if up:
-			Captions.say(self, "They smell of nothing at all.", 3.0)
 			return
 		up = true
-		Captions.say(self, "They smell of nothing at all. One lets go.", 3.5)
 		var drop := create_tween()
 		drop.tween_property(_moving, "position", Vector3(0.20, 0.55, 0.22), 0.45).set_ease(Tween.EASE_IN)
 		drop.tween_property(_moving, "position", Vector3(0.32, -0.60, 0.34), 1.0).set_trans(Tween.TRANS_SINE)
@@ -216,7 +211,7 @@ func _stones() -> void:
 		if count == 1:
 			Captions.say(self, "“for among the Romans a white stone marked a joyful day”", 4.5)
 		else:
-			Captions.say(self, "%d joyful days." % count if count <= 12 else "%d joyful days. The older ones have been put back in the bowl." % count, 3.0))
+			Captions.say(self, "%d joyful days." % count if count <= 12 else "%d joyful days. The older stones are back in the bowl." % count, 3.0))
 
 
 func _show_days() -> void:

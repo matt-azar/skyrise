@@ -161,7 +161,7 @@ func _use_pan(i: int, player: Player) -> void:
 		eggs.append(0.0)
 		sound("crack", at, -8.0)
 		if not lit[i]:
-			Captions.say(self, "Now some heat under it.")
+			Captions.say(self, "Now light the burner.")
 	elif Hands.has(self, "plate"):
 		if eggs.is_empty():
 			Captions.say(self, "The pan is empty. The eggs are in the bowl.")
@@ -173,11 +173,11 @@ func _use_pan(i: int, player: Player) -> void:
 		eggs.clear()
 		HotelFood.swap(player, HotelFood.held_dish({"id": "eggs", "count": count, "done": done}))
 		sound("hotel_china", at, -10.0)
-		Captions.say(self, "Barely set. Somebody will like them that way." if done < 0.75 else "Crisp at the edges. Very crisp." if done > 1.45 else "Sunny side up.")
+		Captions.say(self, "The eggs are barely set." if done < 0.75 else "The edges are burnt." if done > 1.45 else "Sunny side up.")
 	elif eggs.is_empty():
 		Captions.say(self, "Clean and buttered. Crack an egg into it.")
 	else:
-		Captions.say(self, "Fetch a plate for them.")
+		Captions.say(self, "You need a plate for the eggs.")
 	_draw_pan(i)
 
 
@@ -227,13 +227,13 @@ func _add_soup() -> void:
 		if Hands.has(self, "bowl"):
 			HotelFood.swap(player, HotelFood.held_dish({"id": "soup", "done": 1.0 if _soup_heat > 0.5 else 0.5}))
 			sound("hotel_pour", BURNERS[SOUP], -10.0)
-			Captions.say(self, "Mushroom, and plenty left." if _soup_heat > 0.5 else "It has gone lukewarm. The burner is off.")
+			Captions.say(self, "Mushroom soup." if _soup_heat > 0.5 else "The soup is lukewarm. The burner is off.")
 			return
 		var stir := create_tween()
 		stir.tween_property(_soup_top, "rotation:y", _soup_top.rotation.y + 5.0, 2.2).set_trans(Tween.TRANS_SINE)
 		stir.parallel().tween_property(ladle, "rotation:y", ladle.rotation.y + TAU, 2.0).set_trans(Tween.TRANS_SINE)
 		sound("hotel_pour", BURNERS[SOUP], -18.0, 0.8)
-		Captions.say(self, ["Mushroom. It has been on all day.", "The pot is as full as it was.", "Thick, slow and brown.", "Something sank. It was only a mushroom."].pick_random() + (" Bring a bowl." if randf() < 0.5 else "")))
+		Captions.say(self, "Mushroom soup. You need a bowl."))
 
 
 # --- Kettle

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+; built from cc4cb1792cf2d044ca0179c94181e7f2 as 388f2e384c3483123efb81afd6c504f7
+
+[ext_resource type="Material" path="res://art/materials/diner_sky.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(121, 88)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(8.099999, 0.049999997, 3.6999998)
+
+[node name="DinerSkyOverBlock" type="StaticBody3D" unique_id=1169189476]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+mesh = SubResource("box_1")

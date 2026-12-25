@@ -1,7 +1,6 @@
 class_name HauntedDinerPortrait
 extends Prop
-## A family portrait that eats when nobody looks. The nearer the table is to
-## ready, the more has happened to its napkin.
+## A family portrait. Its napkin changes, unseen, as the table is made ready.
 
 @export var work := "obadiah"
 @export var title := ""
@@ -46,7 +45,7 @@ func _eat() -> void:
 
 
 func _look() -> void:
-	Captions.say(self, title + [".", ". There was no napkin before.", ". There is soup on the napkin."][stage])
+	Captions.say(self, title + ".")
 
 
 func _paint() -> void:

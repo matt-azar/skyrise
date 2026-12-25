@@ -236,4 +236,4 @@ func _take() -> void:
 	_station.leave()
 	Hands.of(player).take(held)
 	fact("bowling_ball_drilled")
-	Captions.say(self, ["Snug. It will not let go before you do.", "It fits as if somebody had measured.", "Room to spare. Somebody taller must have asked first."][_span])
+	Captions.say(self, ["The grip is snug.", "The grip fits well.", "The grip is loose."][_span])

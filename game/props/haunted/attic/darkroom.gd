@@ -72,7 +72,7 @@ func _begin() -> void:
 		_now = film.pop_front()
 		show_film()
 	else:
-		Captions.say(self, "Nothing to print. The big camera takes a plate, and the box camera is on the shelf.")
+		Captions.say(self, "There is nothing to print. The big camera takes plates, and the box camera is on the shelf.")
 		_station.leave.call_deferred()
 		return
 	_station.say_hint("[Space]  Rock the tray      [D]  Next tray")
@@ -85,7 +85,7 @@ func _begin() -> void:
 	_paper.show()
 	create_tween().tween_property(_paper, ^"position", TRAYS[0], 0.6).set_trans(Tween.TRANS_SINE)
 	sound("hotel_slosh", TRAYS[0], -14.0)
-	Captions.say(self, "Into the developer. It is quite blank.")
+	Captions.say(self, "The paper is in the developer.")
 	set_process(true)
 
 
@@ -109,11 +109,11 @@ func rock(seconds: float) -> void:
 	_bath = minf(_bath + seconds / ROCK_SECONDS, 1.35)
 	_show_bath()
 	if before < 0.55 and _bath >= 0.55 and _now.get("finch", false):
-		Captions.say(self, "The chair comes first. Then the man in it.")
+		Captions.say(self, "A man in a chair is coming up.")
 	elif before < 0.7 and _bath >= 0.7 and not String(_now.get("who", "")).is_empty():
-		Captions.say(self, "There was nobody there when you took this.")
+		Captions.say(self, "There is a figure in this one.")
 	elif before < 1.0 and _bath >= 1.0:
-		Captions.say(self, "There it is. Next tray.")
+		Captions.say(self, "The picture is up. Next tray.")
 
 
 ## The picture comes up out of the white, a little dark if it is left in.
@@ -135,7 +135,7 @@ func next_tray() -> void:
 		move.tween_property(_paper, ^"position", (_paper.position + TRAYS[_tray]) / 2.0 + Vector3.UP * 0.14, 0.35)
 		move.tween_property(_paper, ^"position", TRAYS[_tray], 0.35)
 		sound("hotel_slosh", TRAYS[_tray], -16.0, 1.2)
-		Captions.say(self, "Stop bath. It stops." if _tray == 1 else "Fixer. Now it can bear to be looked at. Then hang it up.")
+		Captions.say(self, "Stop bath." if _tray == 1 else "Fixer. Then hang it up.")
 		await move.finished
 	else:
 		_hang()
@@ -164,10 +164,9 @@ func _hang() -> void:
 	var at_home := house()
 	if at_home == null or at_home.is_rested("finch"):
 		return
-	at_home.gutter(global_position, 9.0, 3.0)
 	var ghost := HauntedGhost.add_to(self, "finch", Vector3(0.95, 0, 1.35), -2.5)
 	ghost.watches = true
-	ghost.appear(2.0, 0.9)
+	ghost.appear(3.0, 0.5)
 	var leave := create_tween()
 	leave.tween_interval(1.6)
 	leave.tween_callback(_voice.speak.bind("haunted_attic/finch_goodbye"))

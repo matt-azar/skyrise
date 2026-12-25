@@ -61,7 +61,7 @@ def card(w=1024, h=640):
     wedge(d, w / 2 - 238, 205, 74, 96); wedge(d, w / 2 + 164, 205, 74, 96)
     words(d, "BUILDING SECURITY", (w / 2, 110), 38, face="sign")
     words(d, "TEST CARD 4", (w / 2, 388), 30, face="sign")
-    words(d, "If you can read this, it can read you.", (w / 2, 496), 23, face="sign_light")
+    words(d, "Stand the card 2 feet from the lens.", (w / 2, 496), 23, face="sign_light")
     for x in (118, w - 118):
         star(d, x, 128, 74); star(d, x, h - 128, 74)
     for i, c in enumerate((AMBER, GREEN, RED, "#2d4d66")): d.rectangle([w / 2 - 128 + i * 64, 530, w / 2 - 64 + i * 64, 566], fill=c)
@@ -76,21 +76,21 @@ def sheet():
     c, d = new() # 1931
     d.rectangle([10, 10, W - 10, H - 10], outline=INK, width=5); star(d, W / 2, H / 2 - 10, 140, 48)
     words(d, "CARD 1", (76, 36), 26, face="serif_bold"); words(d, "1931", (W - 60, 36), 26, face="serif_bold")
-    words(d, "THE STAR. Do not look at it for longer than it looks at you.", (W / 2, H - 28), 18, face="serif"); im.paste(c, (0, 0))
+    words(d, "THE STAR. Turn the focus until the middle is sharp.", (W / 2, H - 28), 18, face="serif"); im.paste(c, (0, 0))
     c, d = new() # a room drawn in perspective
     d.rectangle([0, 0, W, H], fill="#b9c2b4"); d.rectangle([150, 90, W - 150, 250], fill=PAPER, outline=INK, width=4)
     for a, b in (((0, 0), (150, 90)), ((W, 0), (W - 150, 90)), ((0, H), (150, 250)), ((W, H), (W - 150, 250))): d.line([a, b], fill=INK, width=4)
     d.rectangle([228, 160, 284, 250], fill=GREEN, outline=INK, width=4); d.ellipse([272, 202, 280, 210], fill=AMBER)
     d.line([(330, 250), (330, 200)], fill=INK, width=5); d.line([(330, 222), (358, 222)], fill=INK, width=5); d.line([(358, 222), (358, 250)], fill=INK, width=5)
-    words(d, "CARD 2. AN EMPTY ROOM", (W / 2, 306), 27); words(d, "Note where the chair is.", (W / 2, 342), 22, face="sign_light"); im.paste(c, (W, 0))
+    words(d, "CARD 2. AN EMPTY ROOM", (W / 2, 306), 27); words(d, "Check that the walls look straight.", (W / 2, 342), 22, face="sign_light"); im.paste(c, (W, 0))
     c, d = new() # bars
     for i, col in enumerate(("#efebdc", AMBER, "#6f9b8c", GREEN, "#a5604a", RED, "#2d4d66", INK)): d.rectangle([i * 64, 0, i * 64 + 64, 270], fill=col)
     for i in range(16): d.rectangle([i * 32, 270, i * 32 + 31, 300], fill=(i * 16, i * 16, i * 16))
-    words(d, "CARD 3. COLOR", (W / 2, 326), 27); words(d, "For the cameras we can't afford.", (W / 2, 358), 21, face="sign_light"); im.paste(c, (0, H))
+    words(d, "CARD 3. COLOR", (W / 2, 326), 27); words(d, "For color cameras only", (W / 2, 358), 21, face="sign_light"); im.paste(c, (0, H))
     c, d = new() # the letters chart
-    for row, (text, size) in enumerate((("S", 92), ("O M E", 60), ("B O D Y", 42), ("I S  L O O K", 31), ("I N G  A F T E R", 22), ("Y O U", 15))):
+    for row, (text, size) in enumerate((("E", 92), ("F P T", 60), ("T O Z L", 42), ("L P E D  F C", 31), ("P E C F D  O L T", 22), ("E D F", 15))):
         words(d, text, (W / 2, (62, 140, 200, 246, 283, 311)[row]), size, face="serif_bold")
-    d.line([(60, 330), (W - 60, 330)], fill=RED, width=3); words(d, "CARD 5. Read down until it reads back.", (W / 2, 354), 19, face="sign_light"); im.paste(c, (W, H))
+    d.line([(60, 330), (W - 60, 330)], fill=RED, width=3); words(d, "CARD 5. Read down as far as you can.", (W / 2, 354), 19, face="sign_light"); im.paste(c, (W, H))
     im.save(OUT / "workshop_cards.png")
 
 

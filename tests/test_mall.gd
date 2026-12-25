@@ -77,7 +77,7 @@ func test_sunglasses_come_off_again() -> void:
 	check(not game.player.has_node(^"Sunglasses"), "they left the mall")
 
 
-func test_directories_remember_who_looked() -> void:
+func test_directories_can_be_read() -> void:
 	await start_game()
 	await ride_to(LOWEST + 1)
 	var board := game.floors.floor_root.get_node(^"Generated/Props/S1Directory") as Prop
@@ -85,7 +85,6 @@ func test_directories_remember_who_looked() -> void:
 	station.use(game.player)
 	equal(game.player.station, station, "station in use")
 	station.leave()
-	equal(board.call(&"capture"), 1, "looks")
 
 
 ## The generator can leave a script out without saying so.

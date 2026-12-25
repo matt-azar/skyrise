@@ -1,7 +1,5 @@
 extends Prop
-## A wine cooler. There is always one more bottle in the ice.
-
-const LINES: PackedStringArray = ["Straight from the bottle. Nobody saw.", "", "It is a very good year. The label doesn't say which.", ""]
+## A wine cooler. A new bottle stands in the ice once nobody looks.
 
 var _bottle: Node3D
 var _handle: Interactable
@@ -45,9 +43,8 @@ func _take(player: Player) -> void:
 			held.verb = "Drink"
 		else:
 			Sounds.play(by.camera, "slurp", Vector3(0, -0.1, -0.3), -16.0, 0.85)
-			var line := LINES[(sips - 1) % LINES.size()]
-			if not line.is_empty():
-				Captions.say(by, line)
+			if sips == 1:
+				Captions.say(by, "Cold, dry champagne.")
 			HotelBarGlow.warm(by, 0.15)
 			if sips >= 6:
 				held.title = "Empty bottle"

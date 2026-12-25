@@ -46,7 +46,7 @@ static func of(node: Node) -> SecurityNet:
 func _enter_tree() -> void:
 	add_to_group(GROUP)
 	if cameras.is_empty():
-		cameras = Cctv.all().duplicate()
+		cameras = Cctv.known()
 		cameras.append({"key": "elevator/cab", "floor": "elevator", "id": "cab", "name": "Elevator car", "level": 0, "storey": 0})
 		_deal()
 
@@ -147,12 +147,12 @@ static func title_for(shown: Array[Dictionary]) -> String:
 	return " / ".join(titles)
 
 
-## Such as "22  THE EVENHOLM".
+## Such as "22  THE EVENHOLM", or "LEVEL 22" before the player has been there.
 static func title_of(camera: Dictionary) -> String:
 	if camera.floor == "elevator":
 		return "ELEVATOR"
 	var stop := Building.stop_at(int(camera.level))
-	return "%s  %s" % [stop.label, String(stop.name).to_upper()]
+	return Visited.line_of(stop).to_upper()
 
 
 ## Where a cell stands: its middle on the floor, with +Z toward the tower.

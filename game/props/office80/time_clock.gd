@@ -1,6 +1,6 @@
 extends Prop
-## A punch clock between two racks of cards. It prints the real time of day,
-## and says it is still 1986. Everyone punched out except Ivy.
+## A punch clock between two racks of cards. It prints the real time of day.
+## Ivy's card has no times out.
 
 const CARD := Vector2(0.085, 0.19)
 const LEDGE := Vector3(0, -0.075, 0.125) # The mouth a card goes into.
@@ -11,8 +11,6 @@ const MONTHS: Array[String] = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", 
 
 ## The player's punches: [date, in, out].
 var punches: Array = []
-## Lines Ivy's card has gained since.
-var ivy: Array = []
 var yours_is_in := false
 
 var _staff: Array = []
@@ -53,25 +51,19 @@ func _ready() -> void:
 
 
 func capture() -> Variant:
-	return {"punches": punches, "ivy": ivy, "in": yours_is_in}
+	return {"punches": punches, "in": yours_is_in}
 
 
 func restore(state: Variant) -> void:
 	punches = state.get("punches", [])
-	ivy = state.get("ivy", [])
 	yours_is_in = bool(state.get("in", false))
-	# You came back, and she was here a minute before you.
-	ivy.append(_stamp(-60))
-	if ivy.size() > 40:
-		ivy = ivy.slice(-40)
-	Facts.put("office80.ivy_punches", ivy.size())
 	_show()
 
 
-## The date and time the clock prints, some seconds from now.
-static func _stamp(offset := 0) -> Array:
+## The date and time the clock prints.
+static func _stamp() -> Array:
 	var zone: int = Time.get_time_zone_from_system().bias * 60
-	var now := Time.get_datetime_dict_from_unix_time(int(Time.get_unix_time_from_system()) + zone + offset)
+	var now := Time.get_datetime_dict_from_unix_time(int(Time.get_unix_time_from_system()) + zone)
 	return ["%s %d" % [MONTHS[int(now.month) - 1], now.day], clock_time(now.hour, now.minute), ""]
 
 
@@ -81,10 +73,7 @@ static func clock_time(hour: int, minute: int) -> String:
 
 ## Everything printed on a card, oldest first.
 func rows_of(i: int) -> Array:
-	var id := String(_staff[i].id)
-	if id == "you":
-		return punches
-	return (_staff[i].rows as Array) + (ivy if id == "ivy" else [])
+	return punches if String(_staff[i].id) == "you" else _staff[i].rows as Array
 
 
 ## A card as a sheet that can be carried and read, newest lines on page one.
@@ -97,7 +86,7 @@ func card(i: int) -> Dictionary:
 		var start := maxi(end - PAGE, 0)
 		var grid: Array = [["1986", "IN", "OUT"]]
 		for row: Array in rows.slice(start, end):
-			grid.append([String(row[0]), String(row[1]), String(row[2]) if not String(row[2]).is_empty() else ("- - -" if who.id == "ivy" else "")])
+			grid.append([String(row[0]), String(row[1]), String(row[2])])
 		var page: Array = [{"title": "TIME CARD", "center": true, "points": 74}, {"line": true},
 			{"hand": String(who.name), "points": 84}, {"small": String(who.dept), "points": 40}, {"line": true},
 			{"columns": grid, "points": 52}]
@@ -160,8 +149,6 @@ func _take(player: Player, i: int) -> void:
 	Hands.of(player).take(held)
 	if _staff[i].id != "you":
 		held.on_use.call(player)
-	elif punches.is_empty():
-		Captions.say(self, "It is blank, except for your name.")
 
 
 func _put_back(player: Player, side: int) -> void:
@@ -183,7 +170,7 @@ func _punch(player: Player) -> void:
 	var i := _carried_card()
 	if i < 0:
 		var now := Time.get_time_dict_from_system()
-		Captions.say(self, "%s. It is the only clock here still running." % clock_time(now.hour, now.minute))
+		Captions.say(self, "It is %s." % clock_time(now.hour, now.minute))
 		return
 	_busy = true
 	var mine := Transform3D(Basis.from_euler(Vector3(PI / 2.0 - 0.1, 0, 0)), LEDGE + Vector3(0, 0.045, 0.008))
@@ -209,10 +196,8 @@ func _punch(player: Player) -> void:
 		var last: Array = punches[-1]
 		var out := not String(last[2]).is_empty()
 		Captions.say(self, "Punched %s at %s." % ["out" if out else "in", last[2] if out else last[1]])
-	elif _staff[i].id == "ivy":
-		Captions.say(self, "It will not go in. Something is already in the slot.")
 	else:
-		Captions.say(self, "The clock refuses. It knows this is not you.")
+		Captions.say(self, "The card is full. It will not go in.")
 	await Office80Breaks.withdraw(player, home, 0.4)
 	_busy = false
 

@@ -18,7 +18,7 @@ func test_hotel_phones_ring_and_answer() -> void:
 	await wait_until(func() -> bool: return phone.line.voice.line == "hotel_phones/pell_1", 4.0, "Mr. Pell")
 	await wait_until(phone.line.is_asking, 9.0, "a question")
 	await _key(KEY_1)
-	equal(hotel.memory.get("phone_said"), ["you_yes"], "what was said")
+	await wait_until(func() -> bool: return phone.line.voice.line == "hotel_phones/pell_2", 4.0, "his reply")
 	await press(&"extra")
 	check(not phone.is_lifted and game.player.station == null, "still on the line")
 	# Order something, then dial a room.

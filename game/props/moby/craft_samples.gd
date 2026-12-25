@@ -4,15 +4,15 @@ extends Prop
 ## dish with a lump of ambergris (chapters 91 and 92). Lift one to look through it.
 
 const SHELF: Array[Array] = [
-	["Hold up the sperm oil", "#d8b45e", "Sperm oil. Sweet as early grass, and clear to the bottom."],
-	["Hold up the whale oil", "#7a4a1c", "Right-whale oil, train oil. It gives light, and lets you know about it."],
-	["Hold up the winter oil", "#e6cf8c", "Winter-strained. It will still run when your fingers won't."],
-	["Hold up the spermaceti", "#efe8d6", "Spermaceti, set. Turn the bottle over and it stays where it is."],
-	["Hold up the seawater", "#5f8278", "Seawater. Somebody has written “the rest of it” on the label."],
+	["Hold up the sperm oil", "#d8b45e", "Sperm oil. It is clear and pale yellow."],
+	["Hold up the whale oil", "#7a4a1c", "Right-whale oil, also called train oil. It is dark and smells strongly."],
+	["Hold up the winter oil", "#e6cf8c", "Winter-strained sperm oil. It stays liquid in the cold."],
+	["Hold up the spermaceti", "#efe8d6", "Spermaceti. It sets solid when it cools."],
+	["Hold up the seawater", "#5f8278", "Seawater, from the Japan ground."],
 ]
 const SMELLS: Array[String] = [
-	"Ripe old cheese, and then, a long way behind it, a church.", "Now it is tobacco, and cut grass, and the inside of a violin.", "Now it is only the sea, on a day when nothing went wrong.",
-	"“worth a gold guinea an ounce to any druggist.” You put it back where it was.",
+	"It smells of old cheese and incense.", "It smells of tobacco and cut grass.",
+	"“worth a gold guinea an ounce to any druggist.”",
 ]
 
 var smelled := 0

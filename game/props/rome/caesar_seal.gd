@@ -3,7 +3,7 @@ extends Prop
 ## Letters, wax and Caesar's ring. The sealed ones pile up.
 
 const TO: Array[String] = ["the Senate", "Cleopatra, care of the Nile", "the Tenth Legion", "Cassius", "the man about the roof"]
-const NOTES: Array[String] = ["“Shall Caesar send a lie?” It is short.", "Affectionate, with three corrections.", "They are to keep their boots dry.", "He asks if Cassius is eating.", "It still rains in. He knows it is supposed to."]
+const NOTES: Array[String] = ["It says that he will come at eight.", "It thanks her for the grain.", "It says that they march in April.", "It asks him to dinner.", "It says that the bedroom ceiling leaks."]
 
 var sealed := 0
 
@@ -32,7 +32,7 @@ func seal() -> void:
 	if sealed >= 5:
 		sealed = 0
 		sound("page", Vector3.ZERO, -8.0)
-		Captions.say(self, "The messenger takes them. Nobody saw the messenger.", 3.4)
+		Captions.say(self, "The letters are ready for the messenger.", 3.4)
 		_show()
 		return
 	_busy = true

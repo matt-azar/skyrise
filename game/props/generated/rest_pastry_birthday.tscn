@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 74adc84c32dcc069bd57f8b4f550020c as 65ac18b0a3b7d750166810ea970242f1
+
+[ext_resource type="Script" path="res://game/props/restaurant/pastry/birthday.gd" id="ext_1"]
+
+[node name="RestPastryBirthday" type="StaticBody3D" unique_id=1121645260]
+script = ExtResource("ext_1")

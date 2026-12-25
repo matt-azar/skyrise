@@ -19,12 +19,12 @@ const HEATS := 4.2 ## Seconds in the fire with the bellows going.
 ## How much one good blow does in each step.
 const BLOW: Dictionary[int, float] = {Step.RODS: 0.5, Step.WELD: 0.075, Step.DRAW: 0.085, Step.BARBS: 0.1}
 const TELL: Dictionary[int, String] = {
-	Step.RODS: "Twelve rods first, from the nail-stubs of racing horses.",
-	Step.TWIST: "All twelve together in the fire. Then wind them while they glow.",
-	Step.WELD: "Wound like the strands of a tow-line. Now weld them into one.",
-	Step.DRAW: "One bar. Draw it out into a shank.",
-	Step.BARBS: "Now the barbs. They were razors, the best of steel.",
-	Step.TEMPER: "One more heat. Then the water.",
+	Step.RODS: "First weld twelve rods from the nail-stubs.",
+	Step.TWIST: "Heat all twelve rods together, then wind them while they glow.",
+	Step.WELD: "The rods are wound. Weld them into one bar.",
+	Step.DRAW: "Draw the bar out into a shank.",
+	Step.BARBS: "Forge the barbs next, from the razors.",
+	Step.TEMPER: "Heat it once more, then put it in the water.",
 }
 const KEYS: Dictionary[int, String] = {
 	Step.RODS: "Hold [W]  Blow the fire      [Space]  Strike while it glows      [Esc]  Step away",
@@ -84,10 +84,10 @@ func _ready() -> void:
 	handle("Work the bellows", Vector3(0.3, 0.9, 0.35), LUNGS + Vector3(-0.1, 0.25, 0.78), func(_player: Player) -> void: _pump())
 	handle("Try the water", Vector3(0.6, 0.25, 0.6), TUB, func(_player: Player) -> void:
 		sound("moby_craft_dip", TUB, -6.0)
-		Captions.say(self, "Cold, and it tastes of iron. Plain water."))
+		Captions.say(self, "The tub is full of cold water."))
 	handle("Look in the bag", Vector3(0.36, 0.3, 0.36), Vector3(-1.15, 0.6, 1.42), func(_player: Player) -> void:
 		sound("moby_craft_nails", Vector3(-1.15, 0.6, 1.42), -6.0)
-		Captions.say(self, "Nail-stubs, from the steel shoes of racing horses. The best and stubbornest stuff there is."))
+		Captions.say(self, "Nail-stubs from the steel shoes of racing horses."))
 	handle("Rattle the tongs", Vector3(0.16, 0.8, 1.2), Vector3(1.5, 1.5, 1.8), func(_player: Player) -> void: sound("moby_craft_tongs", Vector3(1.5, 1.4, 1.8), -8.0))
 	MobyCraft.only_near(self, 15.0, func(near: bool) -> void: _roar.playing = near)
 	_show()
@@ -337,7 +337,7 @@ func _strike() -> void:
 	_swing_hammer()
 	if heat < HOT:
 		sound("moby_craft_dull", ANVIL, -4.0, randf_range(0.95, 1.05))
-		Captions.say(self, "It has gone dull. Back in the fire.", 2.0)
+		Captions.say(self, "The iron is too cold. Heat it again.", 2.0)
 		return
 	sound("moby_craft_strike_%d" % (randi() % 3), ANVIL, -3.0, 1.04 if even else 0.96)
 	_sparks.restart()
@@ -365,7 +365,7 @@ func _swing_hammer() -> void:
 func _wind_iron(delta: float) -> void:
 	if heat < HOT:
 		if _wind <= 0.0:
-			Captions.say(self, "It won't wind cold. Back in the fire.", 2.0)
+			Captions.say(self, "It will not wind cold. Heat it again.", 2.0)
 			_wind = 2.0
 		_wind -= delta
 		return
@@ -390,7 +390,7 @@ func _advance() -> void:
 		if not _flawed: # So Ahab found, when he tried them one by one.
 			_flawed = true
 			rods -= 1
-			Captions.say(self, "“A flaw!” Twelve rods, and the last is never right the first time. Work that one over again.", 4.5)
+			Captions.say(self, "“A flaw!” The last rod has to be worked again.", 4.5)
 			return
 	step = (step + 1) as Step
 	heat = minf(heat, 0.3) if step == Step.TWIST else heat
@@ -400,10 +400,10 @@ func _advance() -> void:
 func _plunge() -> void:
 	if step != Step.TEMPER:
 		sound("moby_craft_dip", TUB, -8.0)
-		Captions.say(self, "Not yet. The water comes last.", 2.0)
+		Captions.say(self, "The water comes last.", 2.0)
 		return
 	if heat < 0.45:
-		Captions.say(self, "It wants a cherry heat first.", 2.0)
+		Captions.say(self, "It has to be cherry red first.", 2.0)
 		return
 	_busy = true
 	var tween := create_tween().set_trans(Tween.TRANS_SINE)
@@ -414,7 +414,7 @@ func _plunge() -> void:
 		sound("moby_craft_quench", TUB, 0.0)
 		_steam(1.0))
 	tween.tween_property(self, "heat", 0.0, 1.2)
-	tween.tween_callback(func() -> void: Captions.say(self, "Tempered in plain water. Nobody was asked for anything else.", 4.5))
+	tween.tween_callback(func() -> void: Captions.say(self, "The barbs are tempered.", 4.5))
 	tween.tween_property(_piece, "position", ANVIL, 0.5)
 	tween.parallel().tween_property(_piece, "rotation:z", 0.0, 0.5)
 	tween.tween_callback(func() -> void:
@@ -433,7 +433,7 @@ func _seize() -> void:
 	step = Step.DONE
 	sound("moby_craft_rope", ANVIL, -4.0)
 	sound("moby_craft_knock", ANVIL, -4.0)
-	Captions.say(self, "A hickory pole with the bark still on it, and new tow-line, woven around the socket.", 4.0)
+	Captions.say(self, "The hickory pole is fitted, with new tow-line around the socket.", 4.0)
 	_station.say_hint(KEYS[step])
 	Pequod.enter.call_deferred(self, "harpoon")
 	_show()

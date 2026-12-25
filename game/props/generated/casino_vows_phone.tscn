@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 11b66b5ba729e3e9e58d5ead4ca182c3 as 0007ee21da851b3a6ee7431dbfc51fa9
+
+[ext_resource type="Script" path="res://game/props/casino/vows_phone.gd" id="ext_1"]
+
+[node name="CasinoVowsPhone" type="StaticBody3D" unique_id=1632746554]
+script = ExtResource("ext_1")

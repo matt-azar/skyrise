@@ -165,7 +165,7 @@ func _follow(which: int) -> void:
 func _play_back() -> void:
 	sound("switch", Vector3(0, 0.6, -0.9), -8.0)
 	if _walked.is_empty():
-		Captions.say(self, "It has nothing to play back. Walk on it first.")
+		Captions.say(self, "Walk on the keys first.")
 		return
 	tune = -1
 	var start := _walked[0].x
@@ -187,7 +187,6 @@ func _stop() -> void:
 
 func _finished() -> void:
 	var title: String = TUNES[tune][0]
-	var notes := (TUNES[tune][1] as Array).size()
 	tune = -1
 	step = 0
 	for key: int in 25:
@@ -195,8 +194,7 @@ func _finished() -> void:
 	sound("mall_toys_prize", Vector3(0, 1.0, -0.9), -4.0)
 	Facts.put("mall_toys.tune." + title.to_snake_case())
 	get_tree().call_group(&"mall_toys_train", &"salute")
-	Captions.say(self, "%s, in %d seconds. %s" % [title, roundi(_taken),
-			"Your feet have been to lessons." if _taken < notes * 0.95 else "The train applauds." if _taken < notes * 2.0 else "Art is not a race."], 5.0)
+	Captions.say(self, "%s, in %d seconds." % [title, roundi(_taken)], 5.0)
 
 
 func _say() -> void:
@@ -204,11 +202,11 @@ func _say() -> void:
 		_screen.text = TUNES[tune][0]
 		_small.text = "STEP ON THE LIGHT   %d / %d" % [step, (TUNES[tune][1] as Array).size()]
 	elif _replay >= 0.0:
-		_screen.text = "YOUR FEET, AGAIN"
+		_screen.text = "PLAYING BACK"
 		_small.text = "%d NOTES" % _walked.size()
 	else:
 		_screen.text = "STEP ON IT"
-		_small.text = "SHOES ARE FINE"
+		_small.text = "SHOES ARE OK"
 
 
 func _paint() -> void:

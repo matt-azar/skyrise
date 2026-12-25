@@ -117,7 +117,6 @@ func test_gym_court_playing() -> void:
 	check(Hands.of(player).item == null, "still holding the ball")
 	await wait_until(func() -> bool: return court.streak == 1, 4.0, "the free throw to count")
 	equal(GymClub.best("free_throws"), 1.0, "best streak")
-	await wait_until(func() -> bool: return court._follow <= 0.0, 4.0, "VISITOR to follow")
 	equal(court.visitor, 0, "VISITOR's score")
 	# Q puts a real ball on the floor.
 	court.give(player)
@@ -138,7 +137,7 @@ func test_gym_court_games() -> void:
 	equal(court.home, 2, "points for a basket")
 	court.on_basket(court.hoops[0], _thrown(court, 8.0))
 	equal(court.home, 5, "points for a long one")
-	await wait_until(func() -> bool: return court.visitor == 4, 4.0, "VISITOR one behind")
+	equal(court.visitor, 0, "VISITOR's score")
 	# One minute: starts with a shot and ends with the horn.
 	court.set_mode(GymCourt.Mode.MINUTE)
 	check(not court.running and court.feeder.on, "the minute started by itself, or the machine is off")
@@ -150,11 +149,11 @@ func test_gym_court_games() -> void:
 	await wait_until(func() -> bool: return not is_nan(GymClub.best("baskets_minute")), 4.0, "the result")
 	equal(GymClub.best("baskets_minute"), 1.0, "baskets in a minute")
 	court.feeder.switch(false)
-	# H-O-R-S-E: VISITOR shoots behind the player's back.
+	# H-O-R-S-E: VISITOR takes its turn.
 	court.set_mode(GymCourt.Mode.HORSE)
 	court.on_basket(court.hoops[0], _thrown(court, 4.0))
 	check(court._visitor_turn, "VISITOR has no turn")
-	game.player.yaw = 0.0 # North, away from the south hoop or toward it: it waits either way.
+	game.player.yaw = 0.0
 	await wait_until(func() -> bool: return not court._visitor_turn or court.letters[1] > 0, 14.0, "VISITOR to shoot")
 	court.letters = [4, 0]
 	court._visitor_goes(true)
@@ -238,18 +237,6 @@ func test_gym_court_ball_leaves_the_floor() -> void:
 	Hands.of(game.player).put_down()
 	await physics_frames(10)
 	equal(game.floors.floor_root.find_children("Dropped*", "", true, false).size(), 1, "balls on the office floor")
-
-
-func test_gym_court_alone() -> void:
-	var court := await _enter()
-	court._visits = 30.0
-	game.player.place(court.to_global(Vector3(12, 0.05, 3)), 0.0) # The training floor.
-	await wait_until(func() -> bool: return court._gone > 0.0, 3.0, "the court to notice")
-	court._gone = 0.1
-	await wait_until(func() -> bool: return court._ghost != null, 3.0, "the bouncing")
-	court._end_ghost()
-	var line := court.to_global(Vector3(0, GymBall.RADIUS, -7.0))
-	check(court.balls.any(func(ball: GymBall) -> bool: return ball.global_position.distance_to(line) < 0.02), "no ball on the line")
 
 
 func _enter() -> GymCourt:

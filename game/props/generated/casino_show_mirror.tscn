@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 863e0f9f64a74d2a2daa9cff4522e4e3 as 8ed8897fa8991356e702d87def34924d
+
+[ext_resource type="Script" path="res://game/props/casino/show_mirror.gd" id="ext_1"]
+
+[node name="CasinoShowMirror" type="StaticBody3D" unique_id=452008845]
+script = ExtResource("ext_1")

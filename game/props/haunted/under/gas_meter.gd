@@ -21,7 +21,7 @@ func _ready() -> void:
 		box(Vector3(0.005, 0.034, 0.002), Vector3(0, 0.014, 0), "#1a1512 r0.6", hand)
 		_hands.append(hand)
 	words("CUBIC FEET", 0.02, Vector3(0, 0.135, 0.128), Color("d8c89a"), "serif_bold")
-	words("PENNY IN THE SLOT\nNO CREDIT TO THE DEPARTED", 0.022, Vector3(0, -0.02, 0.128), Color("d8c89a"), "serif_bold")
+	words("PENNY IN THE SLOT\nPLACE COIN EDGE UP", 0.022, Vector3(0, -0.02, 0.128), Color("d8c89a"), "serif_bold")
 	for i: int in 5:
 		cylinder(0.014, 0.0025, Vector3(-0.08 + i * 0.03, -0.195 + (i % 2) * 0.003, 0.1), "#7a4426 r0.35 m1")
 	_door = handle("Put in a penny", Vector3(0.36, 0.6, 0.2), Vector3(0, 0.05, 0.12), _on_used)
@@ -37,7 +37,7 @@ func _on_used(_player: Player) -> void:
 	sound("haunted_gas_on", Vector3(0, 0, 0.1), -6.0, 0.8)
 	_scale_flames(1.7)
 	if pennies == 1:
-		Captions.say(self, "Every flame in the cellar stands up straight.")
+		Captions.say(self, "The gas in the cellar burns higher.")
 
 
 func _process(delta: float) -> void:

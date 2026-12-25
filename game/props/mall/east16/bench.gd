@@ -87,7 +87,7 @@ func fit() -> bool:
 		var other := _teeth_at(i)
 		if i != _hole + 1 and other > 0 and here.distance_to(_holes[i]) < (teeth + other) * TOOTH - 0.0012:
 			sound("museum_lab_scrape", PLATE, -12.0, 1.4)
-			Captions.say(self, "Too big. It fouls the next wheel.", 1.6)
+			Captions.say(self, "Too big. It jams against the next wheel.", 1.6)
 			return false
 	fitted[_hole] = teeth
 	sound("mall_gear", PLATE, -6.0)
@@ -116,7 +116,7 @@ func _on_pressed(event: InputEvent) -> void:
 		choose(_chosen, _hole - 1)
 	elif event.is_action_pressed(&"interact") and _station._armed:
 		if job >= JOBS.size():
-			Captions.say(self, "Nothing left to mend. They would like to be left alone together now.")
+			Captions.say(self, "All three movements are mended.")
 		fit()
 
 
@@ -227,7 +227,7 @@ func _mended() -> void:
 	_runs = 1.0
 	_show_choice()
 	sound("mall_strike_2", PLATE, -8.0)
-	Captions.say(self, ["It runs. It sounds relieved.", "That one was only sulking.", "All three. Something has been left for you on the bench."][job])
+	Captions.say(self, ["It runs. Two more to mend.", "It runs. One more to mend.", "It runs. There is a pocket watch for you on the bench."][job])
 	await get_tree().create_timer(3.2, false).timeout
 	job += 1
 	_set_up()

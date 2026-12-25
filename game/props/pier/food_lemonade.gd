@@ -206,13 +206,13 @@ func _stop() -> void:
 ## What it was like, said after the last sip.
 func taste() -> String:
 	if lemons == 0:
-		return "Mostly sugar." if sugars > 2 else "Cold water. You've had worse."
+		return "It is mostly sugar." if sugars > 2 else "It is cold water."
 	if water < 0.15:
-		return "Strong enough to take the paint off."
+		return "It is much too strong."
 	if sugars == 0:
-		return "Sour enough to whistle."
+		return "It is very sour."
 	if sugars > lemons + 1:
-		return "Sweet enough to make your teeth hum."
+		return "It is very sweet."
 	if lemons > sugars + 2:
-		return "Sour. Good, though."
-	return "Exactly how it should be." if cup == null and lemons >= 2 else "Thin, but it's cold."
+		return "It is a little sour."
+	return "It is just right." if cup == null and lemons >= 2 else "It is watery."

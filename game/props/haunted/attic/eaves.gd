@@ -9,7 +9,6 @@ var _leaf: Node3D
 var _latch: Interactable
 var _bulb: OmniLight3D
 var _model: Node3D
-var _you: Node3D
 
 
 func _ready() -> void:
@@ -62,9 +61,6 @@ func _furnish() -> void:
 	for spot: Array in [[-9, 1.8, 1.6], [-7.4, 2.2, 1.1], [-10, 2.6, 2.2], [3, 1.8, 1.0], [6, 2.2, 1.6], [8.4, 1.4, 0.7], [5, -2.6, 0.9], [-4, -2.4, 0.8]]:
 		rounded(Vector3(1.0, spot[2], 0.9), 0.2, Vector3(spot[0], float(spot[2]) / 2.0, spot[1]), "dust_sheet" if spot[0] > 2 and spot[1] > 1 else "haunted_wood", m)
 	box(Vector3(0.74, 0.86, 0.05), Vector3(-5, 0.55, -3.88), "#ffd9a0 r0.5 g1.2", m)
-	_you = pivot(Vector3(-5, 0, -3.0), m)
-	lathe([Vector2(0.24, 0), Vector2(0.2, 0.5), Vector2(0.15, 0.95), Vector2(0.05, 1.05)], Vector3.ZERO, "#20222a r0.9", _you)
-	ball(0.13, Vector3(0, 1.16, -0.05), "#3a2c22 r0.9", _you)
 
 
 func set_open(now: bool, at_once := false) -> void:
@@ -82,7 +78,7 @@ func set_open(now: bool, at_once := false) -> void:
 	sound("cupboard_open" if now else "cupboard_close", Vector3(0, 0.5, 0), -10.0, 0.9)
 	create_tween().tween_property(_leaf, ^"rotation:y", there, 0.7).set_trans(Tween.TRANS_SINE)
 	if now:
-		Captions.say(self, "This attic, a foot high. Someone small is kneeling at a little door.")
+		Captions.say(self, "There is a model of this attic inside, about a foot high.")
 		fact("haunted_attic_eaves")
 
 

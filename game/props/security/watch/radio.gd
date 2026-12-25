@@ -1,9 +1,9 @@
 extends Prop
-## The two-way radio. Nine channels, and somebody on some of them.
+## The two-way radio. Nine channels, and other rooms on some of them.
 
 const CHANNELS := 9
-const LINES := {1: "front_desk", 2: "garage", 4: "weather", 5: "ivy", 7: "echo", 8: "elevator"}
-const ANSWERS := {1: "front_desk_back", 5: "ivy_back", 7: "echo_back"}
+const LINES := {1: "front_desk", 2: "garage", 4: "weather", 5: "workshop", 7: "pool", 8: "elevator"}
+const ANSWERS := {1: "front_desk_back", 5: "workshop_back", 7: "pool_back"}
 const HINT := "[A] [D]  Channel     [Space]  Hold to talk     Channel %d"
 
 var channel := 1

@@ -1,0 +1,204 @@
+{
+  "about": "Who asks for service on the lot, by space, and what they order. 'say' is a line in data/voices/diner_hop.json, 'note' goes on the ticket and 'thanks' is left on the tray. Each car goes through its list and starts again.",
+  "cars": {
+    "1": {
+      "who": "The wagon",
+      "orders": [
+        {
+          "items": [
+            "hamburger",
+            "fries",
+            "root_beer_float"
+          ],
+          "say": "space_1_1",
+          "note": "Kids asleep.",
+          "thanks": "Thank you, June."
+        },
+        {
+          "items": [
+            "hot_dog",
+            "fries",
+            "cola"
+          ],
+          "say": "space_1_2",
+          "note": "Mustard.",
+          "thanks": "Thank you. The mustard was right."
+        },
+        {
+          "items": [
+            "grilled_cheese",
+            "chocolate_shake"
+          ],
+          "say": "space_1_3",
+          "note": "Cut corner to corner.",
+          "thanks": "Thank you for cutting it."
+        },
+        {
+          "items": [
+            "pancakes",
+            "coffee"
+          ],
+          "say": "space_1_4",
+          "note": "Pancakes.",
+          "thanks": "Best supper all week."
+        }
+      ]
+    },
+    "4": {
+      "who": "The pickup",
+      "orders": [
+        {
+          "items": [
+            "comet_burger",
+            "coffee"
+          ],
+          "say": "space_4_1",
+          "note": "No hurry.",
+          "thanks": "Good burger."
+        },
+        {
+          "items": [
+            "cheeseburger",
+            "onion_rings",
+            "cola"
+          ],
+          "say": "space_4_2",
+          "note": "",
+          "thanks": "Thank you. See you next week."
+        },
+        {
+          "items": [
+            "eggs_on_toast",
+            "coffee"
+          ],
+          "say": "space_4_3",
+          "note": "Up since four.",
+          "thanks": "Good eggs."
+        },
+        {
+          "items": [
+            "cheeseburger",
+            "chocolate_shake",
+            "apple_pie"
+          ],
+          "say": "space_4_4",
+          "note": "He got the raise.",
+          "thanks": "Keep the change."
+        }
+      ]
+    },
+    "6": {
+      "who": "The sedan",
+      "orders": [
+        {
+          "items": [
+            "garden_burger",
+            "coffee"
+          ],
+          "say": "space_6_1",
+          "note": "One plate, cut in half.",
+          "thanks": "She had the half with the pickle."
+        },
+        {
+          "items": [
+            "grilled_cheese",
+            "coffee",
+            "lemon_pie"
+          ],
+          "say": "space_6_2",
+          "note": "",
+          "thanks": "Good pie."
+        },
+        {
+          "items": [
+            "eggs_on_toast",
+            "doughnut"
+          ],
+          "say": "space_6_3",
+          "note": "Doughnut goes under the napkin.",
+          "thanks": "She found the doughnut."
+        },
+        {
+          "items": [
+            "sundae"
+          ],
+          "say": "space_6_4",
+          "note": "Anniversary. Two spoons.",
+          "thanks": "Thirty-one years today. Thank you."
+        }
+      ]
+    },
+    "9": {
+      "who": "The convertible with the fins",
+      "orders": [
+        {
+          "items": [
+            "strawberry_shake",
+            "fries"
+          ],
+          "say": "space_9_1",
+          "note": "Four of them. Extra napkins.",
+          "thanks": "That was all the change we had."
+        },
+        {
+          "items": [
+            "cherry_cola",
+            "onion_rings"
+          ],
+          "say": "space_9_2",
+          "note": "Wants something fast on the jukebox.",
+          "thanks": "Thanks for the music."
+        },
+        {
+          "items": [
+            "banana_split"
+          ],
+          "say": "space_9_3",
+          "note": "Carol passed.",
+          "thanks": "Thank you! From Carol."
+        },
+        {
+          "items": [
+            "hamburger",
+            "vanilla_shake"
+          ],
+          "say": "space_9_4",
+          "note": "",
+          "thanks": "Where did you get the skates?"
+        }
+      ]
+    },
+    "10": {
+      "who": "Ivy",
+      "orders": [
+        {
+          "items": [
+            "cherry_cola",
+            "cherry_pie"
+          ],
+          "say": "space_10_1",
+          "note": "Ivy. Two forks. Paid for.",
+          "thanks": "Thank you, dear."
+        },
+        {
+          "items": [
+            "cherry_cola",
+            "cherry_pie"
+          ],
+          "say": "space_10_2",
+          "note": "Ivy. Two forks. Paid for.",
+          "thanks": "Thank you, dear."
+        },
+        {
+          "items": [
+            "cherry_cola",
+            "cherry_pie"
+          ],
+          "say": "space_10_3",
+          "note": "Ivy. Two forks. Paid for.",
+          "thanks": "Thank you, dear."
+        }
+      ]
+    }
+  }
+}

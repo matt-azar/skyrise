@@ -1,5 +1,5 @@
 extends Prop
-## Who is in. Everybody is in. A window whose name is moved to OUT stops answering.
+## Which clerks are in. A window whose name is moved to OUT stops answering.
 
 const ROW := 0.098
 
@@ -53,7 +53,3 @@ func _slide(_player: Player, i: int) -> void:
 		out.append(window)
 	sound("waiting_bead", _pegs[i].position, -10.0, 0.8)
 	create_tween().tween_property(_pegs[i], "position:x", 0.55 if _is_out(window) else 0.33, 0.22).set_trans(Tween.TRANS_SINE)
-	if window == 9:
-		Captions.say(self, "(You're still here.)" if _is_out(9) else "(Welcome back.)")
-	elif window == 7 and _is_out(7):
-		Captions.say(self, "(The typing goes on.)")

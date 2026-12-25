@@ -1,8 +1,8 @@
 extends Prop
 ## A boot polishing machine: two brushes, a foot rail and a button. Hold a boot
-## to it and it comes up like a mirror. There is always somebody in the shine.
+## to it and it comes up clean.
 
-const STAGES: Array[String] = ["Dull. They have been places.", "Better.", "Good. You could read by them.", "There is a face in the left one.", "There is a face in the right one. It isn't looking at you."]
+const STAGES: Array[String] = ["The boots are dull.", "The dust is off.", "The boots are starting to shine.", "The toes are shiny.", "Both boots are fully polished."]
 const STEP := 2.4 # Seconds of brushing for each.
 
 var shine := 0.0

@@ -1,6 +1,6 @@
 extends Prop
 ## Behind the scenes: one shaft and a wall of gears that move every figure on the
-## ride, spare flats, and an oil can that is never empty.
+## ride, spare flats, and an oil can.
 
 const OILED := 240.0 # Seconds until it squeaks again.
 const TRAIN: Array[Array] = [ # y, z, diameter and turns a second of each gear on the wall

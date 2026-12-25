@@ -84,7 +84,7 @@ func _fill() -> void:
 	glass.rotation = Vector3(PI / 2.0, 0.5, 0)
 	glass.position.y = 0.036
 	handle("Read the bottle", Vector3(0.14, 0.09, 0.2), Vector3(0, 0.04, 0.05), func(_by: Player) -> void:
-		Captions.say(self, "Dr. Lull's Throat Syrup. For managers who must announce things."), bottle)
+		Captions.say(self, "Dr. Lull's Throat Syrup. One teaspoon every four hours."), bottle)
 
 
 func capture() -> Array:

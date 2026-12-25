@@ -116,10 +116,6 @@ func test_haunted_under_catacombs() -> void:
 	altar._trade()
 	altar._on_used(game.player)
 	check(Hands.has(altar, HauntedUnder.LILY), "nothing given in return")
-	var whispers := _prop("UnderMazeWhispers") as HauntedWhispers
-	game.player.velocity = Vector3.ZERO
-	await get_tree().create_timer(1.0).timeout
-	check(whispers.loudness < 0.05, "whispering while standing still")
 
 
 func test_haunted_under_furnace() -> void:
@@ -139,8 +135,8 @@ func test_haunted_under_furnace() -> void:
 	var news: Array = []
 	HauntedHouse.of(boiler).news.connect(func(what: StringName, _about: Dictionary) -> void: news.append(what))
 	await wait_until(func() -> bool: return boiler.heat > 0.9, 12.0, "the heat")
-	check(boiler._has_woken and &"heat" in news, "it slept through that")
-	boiler.talk()
+	check(boiler._has_woken and &"heat" in news, "the furnace did not heat up")
+	boiler.read_gauge()
 	boiler._open_valve(0)
 	await wait_until(func() -> bool: return &"knock" in news, 6.0, "knocking upstairs")
 	var washing := _prop("UnderFireWashing") as HauntedWashing

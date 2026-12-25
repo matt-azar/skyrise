@@ -1,8 +1,10 @@
 extends Prop
-## Now and then the window beside the bed is full of something white. It is only there
-## before anyone looks, and only gone after they have looked away.
+## Very rarely there is something white outside the window beside the bed. It is there
+## before anyone looks, and gone after they have looked away.
 
 const FIRST_NIGHT := 1
+const REST := 1800.0 ## Seconds after it goes.
+const CHANCE := 0.0004 ## Each half second near the bed: about once in twenty minutes.
 
 var is_here := false
 
@@ -12,14 +14,8 @@ var _seen := false
 
 
 func _ready() -> void:
-	add_to_group(MobyInnParts.NIGHT)
 	_white = MobyInnParts.add(self, "white", Vector3(-0.35, 1.9, 0), null, "#c9d4da", 0.55)
 	_white.hide()
-
-
-func in_the_night() -> void:
-	_clock = 0.0
-	_come(true)
 
 
 func _come(now: bool) -> void:
@@ -44,6 +40,6 @@ func _process(delta: float) -> void:
 		_seen = _seen or is_seen
 		if _seen and not is_seen:
 			_come(false)
-			_clock = 90.0
-	elif not is_seen and is_near and randf() < 0.01:
+			_clock = REST
+	elif not is_seen and is_near and randf() < CHANCE:
 		_come(true)

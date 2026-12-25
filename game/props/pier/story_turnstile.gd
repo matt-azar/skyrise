@@ -1,6 +1,6 @@
 extends Prop
 ## A turnstile with three arms. It turns as somebody walks through, either way,
-## and counts them. It has not lost count since 1961.
+## and counts them.
 
 const HUB := Vector3(-0.345, 0.79, 0)
 const AXLE := Vector3(0.57735, -0.8165, 0)
@@ -108,7 +108,7 @@ func _pass() -> void:
 func _push() -> void:
 	if Hands.has(self, "pier_oil"):
 		sound("pier_story_oil", HUB, -6.0)
-		Captions.say(self, "It takes the oil and keeps the count.")
+		Captions.say(self, "The turnstile is oiled.")
 	if _spinning or _turned > 0.05:
 		return
 	_spinning = true

@@ -19,7 +19,6 @@ static func _blow(player: Player) -> void:
 	var item := Hands.of(player).item
 	item.data["blown"] = true
 	Sounds.play(player, "museum_lab_hiss", Vector3(0, 1.5, -0.3), -14.0, 1.7)
-	Captions.say(player, "That never helped. It always helped.")
 	var tween := item.create_tween()
 	tween.tween_property(item, "rotation:x", item.pose.basis.get_euler().x + 0.5, 0.15)
 	tween.tween_property(item, "rotation:x", item.pose.basis.get_euler().x, 0.35)

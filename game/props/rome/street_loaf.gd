@@ -76,14 +76,14 @@ static func _wedge(cut_from: bool, cut_to: bool, tall: float) -> ArrayMesh:
 ## A loaf to carry and eat, a wedge at a time.
 static func held(baked: float) -> Held:
 	var loaf := build(baked, 4)
-	var lines: Array = ["Good bread.", "Good bread. Eight pieces, one for each hill and one spare."]
+	var lines: Array = ["Good bread.", "Good bread."]
 	var title := "Loaf of bread"
 	if baked < 0.35:
 		title = "Pale loaf"
-		lines = ["Still dough in the middle, and at the edges.", "Dough. Warm dough, sitting down."]
+		lines = ["It is still dough in the middle.", "It is still dough in the middle."]
 	elif baked > 0.8:
 		title = "Burnt loaf"
-		lines = ["Charcoal, with a crust.", "Charcoal. The volcano people swear by it."]
+		lines = ["It tastes of charcoal.", "It tastes of charcoal."]
 	var item := RomeStreet.food(&"rome_loaf", title, "Tear off a piece", WEDGES, Vector3(0.22, 0.08, 0.22), func(left: float) -> void:
 		for i: int in WEDGES:
 			loaf.get_child(i).set(&"visible", i < roundi(left * WEDGES)), lines, "rome_street_crust")

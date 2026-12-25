@@ -70,7 +70,7 @@ func _coffee() -> Held:
 		if sips > 4:
 			return
 		Sounds.play(held, "slurp", Vector3.ZERO, -8.0)
-		Captions.say(held, ["Hot. That is the best thing about it.", "It remembers other cups.", "You are now more awake than the building.", "Grounds. The last word."][sips - 1])
+		Captions.say(held, ["It is hot.", "It is weak.", "It is nearly cold.", "The cup is empty."][sips - 1])
 		if sips == 4:
 			held.title = "Empty cup"
 			held.verb = ""

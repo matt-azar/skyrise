@@ -3,7 +3,7 @@ extends Prop
 ## The machine the announcements come from: a cartridge deck with six buttons, and a
 ## switch that decides whether it goes on by itself. The spools turn while it talks.
 
-const TRACKS: Array = [["1  UNATTENDED", "call_unattended"], ["2  FINAL CALL", "call_final"], ["3  LOST CHILD", "call_children"], ["4  THE TIME", "call_time"], ["5  APOLOGY", "apology"], ["6  (NO LABEL)", "unlabeled"]]
+const TRACKS: Array = [["1  UNATTENDED", "call_unattended"], ["2  FINAL CALL", "call_final"], ["3  LOST CHILD", "call_children"], ["4  THE TIME", "call_time"], ["5  APOLOGY", "apology"], ["6  TEST", "test_call"]]
 
 var _spools: Array[Node3D] = []
 var _auto: Interactable
@@ -37,9 +37,7 @@ func _ready() -> void:
 		var airport := Airport.of(self)
 		if airport != null:
 			airport.memory["automatic"] = not airport.automatic()
-			sound("airport_button", _lever.position, -8.0)
-			if not airport.automatic():
-				Captions.say(self, "It clicks off. The voice may have other arrangements."))
+			sound("airport_button", _lever.position, -8.0))
 
 
 func _play_track(which: int) -> void:

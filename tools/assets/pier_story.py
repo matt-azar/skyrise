@@ -7,6 +7,8 @@
 prints.webp holds the posters (512 by 768, eight to a row), the maps (1024 by 768) and
 the painted signs (1024 by 160, four to a row). PRINTS in game/props/pier/story_prints.gd
 and SHEET here have the same order. The drawing is in pier_story_posters.py and _art.py.
+
+Run tools/assets/vintage_posters.py after this: it hangs real posters over some of these.
 """
 import sys
 
@@ -20,9 +22,9 @@ SIGNS = [
     ("THE NOR'EASTER", "", CORAL, -1), ("A TRIP TO THE MOON", "", NAVY, -1), ("SKYLINE WHEEL", "", TEAL, 1), ("LOST CHILDREN", "", NAVY, 1),
     ("BUMPER CARS", "", CORAL, -1), ("GAMES OF SKILL", "", GOLD, 1), ("STAIRS", "UP AND DOWN", TEAL, 1), ("TOPSY-TURVY HOUSE", "", GOLD, -1),
     ("CAPTIVE AIRSHIPS", "", CORAL, 1), ("TEA PARTY", "", CORAL, -1), ("PENNY MACHINES", "", GOLD, -1), ("LIGHTHOUSE SLIDE", "", NAVY, 1),
-    ("THE OVERLOOK", "", TEAL, 1), ("REFRESHMENTS", "", GOLD, 1), ("LOST CHILDREN", "MRS. ABERNATHY. PLEASE KNOCK SOFTLY.", NAVY, 0), ("WORKSHOP", "W. OAKE. KNOCK LOUDLY.", CORAL, 0),
-    ("O. MARCHBANKS", "PROPRIETOR", NAVY, 0), ("THE OVERLOOK", "SEE FAR FOR NOTHING", TEAL, 0), ("PENNY MACHINES", "ALL WORKING. ALL HONEST. NEARLY.", CORAL, 0), ("TICKETS", "", CORAL, 0),
-    ("NO DIVING", "", TEAL, 0), ("NO FISHING FROM THE RAIL", "CAUGHT ITEMS REMAIN THE PROPERTY OF THE PIER", CORAL, 0), ("MIND THE GULLS", "", GOLD, 0), ("THANK YOU, COME AGAIN", "", NAVY, 0),
+    ("THE OVERLOOK", "", TEAL, 1), ("REFRESHMENTS", "", GOLD, 1), ("LOST CHILDREN", "MRS. ABERNATHY", NAVY, 0), ("WORKSHOP", "W. OAKE", CORAL, 0),
+    ("O. MARCHBANKS", "PROPRIETOR", NAVY, 0), ("THE OVERLOOK", "FREE TELESCOPES", TEAL, 0), ("PENNY MACHINES", "ONE CENT EACH", CORAL, 0), ("TICKETS", "", CORAL, 0),
+    ("NO DIVING", "", TEAL, 0), ("NO FISHING FROM THE RAIL", "BY ORDER OF THE MANAGEMENT", CORAL, 0), ("MIND THE GULLS", "", GOLD, 0), ("THANK YOU, COME AGAIN", "", NAVY, 0),
 ]
 
 
@@ -122,7 +124,6 @@ def plan(level, seed):
         label("PICNIC TABLES", 0, 14.1, 200, INK, 22)
     s.star(X(0), Z(2.25), 17, CORAL, 5)
     label("YOU ARE HERE", 3.4, 2.2, 116, CORAL, 23)
-    label("(SO FAR)", 7.2, 2.2, 60, dark, 18, "sign_light")
     s.box(0, 0, 1024, 82, NAVY)
     s.box(0, 82, 1024, 87, GOLD)
     s.words(f"LEVEL {35 + level}", 150, 44, 200, GOLD, "sign", 46)

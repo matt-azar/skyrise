@@ -45,11 +45,11 @@ func _ring(_player: Player) -> void:
 	elif String(held.id) == "mall_wand":
 		_total.text = "NOT FOR SALE"
 	elif held.data.get("paid", false):
-		_total.text = "PAID. TWICE?"
+		_total.text = "PAID"
 	else:
 		held.data.paid = true
 		_total.text = "$%.2f" % float(PRICES.get(String(held.id).get_slice(":", 0), 57.0))
-		Captions.say(self, "%s: paid for. The drawer gives you change for money you didn't have." % held.title)
+		Captions.say(self, "%s: paid for." % held.title)
 	await get_tree().create_timer(0.35, false).timeout
 	sound("order_bell", Vector3(0, 0.1, 0.2), -8.0)
 	var tween := create_tween()

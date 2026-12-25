@@ -1,6 +1,5 @@
 extends HauntedProp
-## A metronome that will not stay stopped. Odile's rent is under it, and with it
-## a strip of the last page.
+## A metronome. Odile's rent is under it, and with it a strip of the last page.
 
 const BEAT := 0.88
 
@@ -35,7 +34,6 @@ func _ready() -> void:
 	_paper.set_open(false)
 	_handle = handle("", Vector3(0.14, 0.17, 0.14), Vector3(0, 0.17, 0), func(_by: Player) -> void: set_going(not going, true))
 	handle("Look under the metronome", Vector3(0.18, 0.07, 0.18), Vector3(0, 0.035, 0), func(_by: Player) -> void: lift())
-	HauntedHouse.behind_back(self, 14.0, Vector3(0, 0.12, 0), func() -> void: set_going(true))
 	set_going(going)
 	Blocks.light_from_probes(self)
 
@@ -65,7 +63,7 @@ func lift() -> void:
 	_paper.set_open(_lifted)
 	var piano := HauntedWaltzPiano.nearest(self)
 	if _lifted and piano != null and piano.found.has(strip):
-		Captions.say(self, "Four dollars, for October. Nobody ever collected it.")
+		Captions.say(self, "An envelope marked \"Rent, October,\" with four dollars in it.")
 
 
 func _process(delta: float) -> void:

@@ -45,7 +45,7 @@ func _use(player: Player) -> void:
 		hands.discard()
 		_land(0.0)
 		return
-	Captions.say(self, "Nine towels. One of them is still warm." if _inside == 0 else "%d towels." % (_inside + 9))
+	Captions.say(self, "Nine towels." if _inside == 0 else "%d towels." % (_inside + 9))
 
 
 ## The throw always leaves well. Whether it lands depends on the aim.

@@ -437,7 +437,7 @@ func _make_dish() -> void:
 	GreenhouseParts.plate(self, "One each", Vector2(0.13, 0.034), Vector3.ZERO, tag)
 	var take := handle("Take a coin", Vector3(0.24, 0.12, 0.24), DISH + Vector3(0, 0.06, 0), func(player: Player) -> void:
 		if Hands.has(self, COIN_ID):
-			Captions.say(self, "One is enough to carry.")
+			Captions.say(self, "You already have a coin.")
 			return
 		Hands.of(player).take(_new_coin())
 		sound("greenhouse_coin", DISH, -6.0))

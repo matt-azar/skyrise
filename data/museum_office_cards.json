@@ -5,7 +5,7 @@
    "cards": [
     {
      "title": "HOW TO USE THIS CATALOGUE",
-     "text": "One card for each thing the museum holds, or has held, or expects. Cards are filed by kind. Do not refile a card yourself. Drop it in the tray and somebody will see to it.",
+     "text": "There is one card for each object. Cards are filed by kind. Please put loose cards in the tray instead of refiling them.",
      "place": "Here"
     },
     {
@@ -15,8 +15,8 @@
     },
     {
      "title": "LOCATIONS",
-     "text": "If a thing is not where its card says, the card is right. Look again.",
-     "place": "See above"
+     "text": "If an object is not where its card says, please tell the night keeper.",
+     "place": "All levels"
     }
    ]
   },
@@ -26,19 +26,19 @@
     {
      "title": "TRICERATOPS horridus",
      "number": "W.1931.001",
-     "text": "Skeleton, Late Cretaceous, about 66 million years old. Three horns, one bony frill, up to 800 teeth. First thing up in the freight elevator, in 214 crates.",
+     "text": "Skeleton, Late Cretaceous, about 66 million years old. Three horns, one bony frill, up to 800 teeth. Brought up in the freight elevator in 214 crates.",
      "place": "Great Hall, center"
     },
     {
      "title": "DINOSAUR EGGS",
      "number": "W.1927.340",
-     "text": "See also ELEPHANT BIRD, which is not a dinosaur egg, whatever the label said until 1934.",
+     "text": "Two eggs from Mongolia. See also ELEPHANT BIRD, which was labeled as a dinosaur egg until 1934.",
      "place": "Fossil Lab"
     },
     {
      "title": "FOOTPRINTS",
      "number": "W.1914.022",
-     "text": "Three-toed, Connecticut Valley sandstone, Early Jurassic. Collected as bird tracks. The collector was closer than he knew.",
+     "text": "Three-toed, Connecticut Valley sandstone, Early Jurassic. Collected as bird tracks.",
      "place": "Hall of Ages"
     }
    ]
@@ -49,25 +49,25 @@
     {
      "title": "WOOLLY MAMMOTH",
      "number": "W.1931.002",
-     "text": "Mammuthus primigenius. Mounted skeleton with tusks. The last mammoths lived on Wrangel Island about 4,000 years ago, when the pyramids were already old.",
+     "text": "Mammuthus primigenius. Mounted skeleton with tusks. The last mammoths lived on Wrangel Island about 4,000 years ago.",
      "place": "Hall of Ages, lower floor"
     },
     {
      "title": "DIRE WOLF",
      "number": "W.1922.118",
-     "text": "Heavier than any living wolf. More than 4,000 have come out of the tar at Rancho La Brea. This is one of them.",
+     "text": "Heavier than any living wolf. This one came from the tar at Rancho La Brea, with more than 4,000 others.",
      "place": "Hall of Ages"
     },
     {
      "title": "SABER-TOOTHED CAT",
      "number": "W.1922.119",
-     "text": "Smilodon. Upper canines to seven inches. They broke easily, so it was careful.",
+     "text": "Smilodon. Upper canines to seven inches. They broke easily from the side.",
      "place": "Hall of Ages"
     },
     {
      "title": "WHALES, EARLY",
      "number": "W.1929.077",
-     "text": "Whales with legs. Drawer of ankle bones, which settle the matter.",
+     "text": "Whales with legs. A drawer of ankle bones, which show that whales are related to hippos.",
      "place": "Hall of Ages, cases"
     }
    ]
@@ -84,19 +84,19 @@
     {
      "title": "AYE-AYE",
      "number": "W.1911.052",
-     "text": "Madagascar. Front teeth that never stop growing, and one thin finger for fetching grubs out of wood.",
+     "text": "Madagascar. The front teeth grow all its life. It uses one thin finger to pull grubs out of wood.",
      "place": "Collections, open shelves"
     },
     {
      "title": "ORANGUTAN",
      "number": "W.1909.015",
-     "text": "Borneo. Makes a new bed of branches every night and is fussy about it.",
+     "text": "Borneo. It makes a new nest of branches every night.",
      "place": "Collections, open shelves"
     },
     {
      "title": "MANDRILL",
      "number": "W.1913.008",
-     "text": "The Director's favorite. Dr. Wexcombe turns it a little every evening so that it does not get bored.",
+     "text": "Adult male, skull. On loan to the Director since 1932.",
      "place": "Study, under the dome"
     }
    ]
@@ -107,7 +107,7 @@
     {
      "title": "KOMODO DRAGON",
      "number": "W.1927.201",
-     "text": "Lower jaw. The largest living lizard. Unknown to science until 1910.",
+     "text": "Lower jaw. The largest living lizard. First described in 1910.",
      "place": "Collections, open shelves"
     },
     {
@@ -119,9 +119,8 @@
     {
      "title": "TORTOISE, LIVE",
      "number": "W.1931.300",
-     "text": "Answers to Gerald. Last seen heading for the elevator.",
-     "place": "Unknown",
-     "hand": "Not my fault. O.P."
+     "text": "Called Gerald. He sleeps behind the radiator in winter.",
+     "place": "Study, level 7"
     }
    ]
   },
@@ -131,19 +130,19 @@
     {
      "title": "ELEPHANT BIRD, egg",
      "number": "W.1933.010",
-     "text": "Madagascar. Bird extinct about 1,000 years. The egg would hold two gallons. Arrived in eight pieces.",
+     "text": "Madagascar. The bird died out about 1,000 years ago. The egg would hold two gallons. Arrived in eight pieces.",
      "place": "Collections, mending bench"
     },
     {
      "title": "MURRE, eggs",
      "number": "W.1910.090",
-     "text": "Pointed at one end. Thought to help them stay put on a narrow ledge.",
+     "text": "Pointed at one end. The shape may keep them from rolling off a narrow ledge.",
      "place": "Collections, egg cabinet"
     },
     {
      "title": "WEAVERBIRD, nest",
      "number": "W.1912.044",
-     "text": "Knotted grass. The male ties it with his beak. If she dislikes it, he unties it and starts over.",
+     "text": "Knotted grass. The male ties it with his beak. If no female accepts it, he takes it apart and builds another.",
      "place": "Collections, rolling shelf A"
     }
    ]
@@ -160,7 +159,7 @@
     {
      "title": "AMMONITE, uncoiled",
      "number": "W.1919.033",
-     "text": "Exiteloceras jenneyi, Late Cretaceous, South Dakota. A relative of the squid that let itself go.",
+     "text": "Exiteloceras jenneyi, Late Cretaceous, South Dakota. A relative of the squid with a loosely coiled shell.",
      "place": "Collections, shell cabinet"
     },
     {
@@ -177,21 +176,20 @@
     {
      "title": "IRON METEORITE",
      "number": "W.1918.002",
-     "text": "Nickel and iron. Four and a half billion years old. Visitors may touch it. It is the oldest thing they will ever touch.",
+     "text": "Nickel and iron. Four and a half billion years old. Visitors may touch it.",
      "place": "Minerals, level 7"
     },
     {
      "title": "FLUORESCENT MINERALS",
      "number": "W.1931.120",
-     "text": "Willemite and calcite, Franklin, New Jersey. Plain rock until the lamp goes on.",
+     "text": "Willemite and calcite, Franklin, New Jersey. They glow orange and green under shortwave light.",
      "place": "Minerals, dark case"
     },
     {
      "title": "SEISMOGRAPH",
      "number": "W.1931.009",
-     "text": "Made to record earthquakes. Records footsteps. Dr. W. says to leave it running.",
-     "place": "Minerals, level 7",
-     "hand": "Nobody was up there. O.P."
+     "text": "Records earthquakes and nearby footsteps. Change the paper every Monday.",
+     "place": "Minerals, level 7"
     }
    ]
   },
@@ -201,17 +199,17 @@
     {
      "title": "BUTTERFLIES",
      "number": "W.1908 to date",
-     "text": "Nineteen cabinets. The blues have no blue in them. It is the shape of the scales.",
+     "text": "Nineteen cabinets. The blue ones get their color from the shape of the scales, not from pigment.",
      "place": "Small Things, level 6"
     },
     {
      "title": "BEETLES",
-     "text": "About 400,000 kinds are known. We have room for some of them.",
+     "text": "About 400,000 kinds are known. The museum has 6,212.",
      "place": "Small Things, level 6"
     },
     {
      "title": "CLOTHES MOTH",
-     "text": "Not a specimen. Report at once.",
+     "text": "A pest, not a specimen. Report any you see.",
      "place": "Wool rug, study"
     }
    ]
@@ -227,20 +225,20 @@
     },
     {
      "title": "DUMBWAITER",
-     "text": "To the workrooms. Ring once. Something will come up.",
+     "text": "To the workrooms. Ring once for the workroom.",
      "place": "Collections, south wall"
     },
     {
      "title": "GLOBE THEATER",
      "number": "W.1931.010",
-     "text": "A globe eight feet across, lit from within. The operator may choose the world.",
+     "text": "A globe eight feet across, lit from within. The console changes the map.",
      "place": "Level 7, west"
     },
     {
      "title": "SAFE, study",
-     "text": "Behind the world. Set 19, then 6, then 31. The day we opened up here: the 19th of June, 1931.",
+     "text": "Behind the world map. Set 19, then 6, then 31, for the opening on June 19, 1931.",
      "place": "Study, south wall",
-     "hand": "Stop telling people. M.W."
+     "hand": "Move this card to the desk. M.W."
     }
    ]
   },
@@ -249,17 +247,17 @@
    "cards": [
     {
      "title": "WEXCOMBE, Dr. Maud",
-     "text": "Director from 1924. Moved the whole museum up a skyscraper in eleven weeks and did not lose a tooth.",
+     "text": "Director from 1924. Moved the museum to this building in eleven weeks in 1931.",
      "place": "Study, level 7"
     },
     {
      "title": "PELL, O.",
-     "text": "Night keeper from 1931. Knows where everything is. Will not say how.",
-     "place": "Making the rounds"
+     "text": "Night keeper from 1931. Winds the clocks and locks the cases.",
+     "place": "Front desk, after 6 p.m."
     },
     {
      "title": "HALL OF THE PRESENT",
-     "text": "Proposed 1931. To show the city as it is, while it is still here. Curator, M. Wexcombe. Cases built. Labels printed. No specimens yet.",
+     "text": "Proposed 1931. To show the city as it was in the year of opening. Curator, M. Wexcombe. Five cases and forty labels are ready. No specimens yet.",
      "place": "To be decided"
     }
    ]
@@ -270,19 +268,20 @@
     {
      "title": "GINKGO, leaf",
      "number": "W. 7.118",
-     "text": "Picked up on the sidewalk outside. The tree has not changed in 200 million years. The sidewalk has.",
+     "text": "Picked up on the sidewalk on 53rd Street. Ginkgo leaves 200 million years old look much the same.",
      "place": "Collections, tray"
     },
     {
      "title": "UMBRELLA, black",
      "number": "W. 7.119",
-     "text": "Left at the front desk. Entered by mistake. It has a number now, so we have to keep it.",
+     "text": "Left at the front desk. Entered by mistake. To be moved to lost property.",
      "place": "Collections, shelf D"
     },
     {
-     "title": "VISITOR, level 6",
-     "number": "{today}",
-     "text": "One. Observed."
+     "title": "COIN, one cent",
+     "number": "W. 7.120",
+     "text": "Found under the coin funnel. Dated 1909.",
+     "place": "Collections, tray"
     }
    ]
   }

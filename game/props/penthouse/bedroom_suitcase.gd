@@ -15,11 +15,11 @@ func _ready() -> void:
 	_photo.rotation = Vector3(0, 0.3, PI)
 	box(Vector3(0.13, 0.0012, 0.092), Vector3.ZERO, "#e4d9bc r0.8", _photo)
 	picture("photo.jpg", Vector2(0.118, 0.08), Vector3(0, 0.0012, 0), _photo).rotation.x = -PI / 2.0
-	var back := words("Ivy, on the terrace.\nThursday.", 0.011, Vector3(0, -0.001, 0), Color("33406a"), "hand", _photo)
+	var back := words("The terrace.\nThursday.", 0.011, Vector3(0, -0.001, 0), Color("33406a"), "hand", _photo)
 	back.rotation = Vector3(PI / 2.0, 0, 0)
 	_turning = handle("", Vector3(0.16, 0.05, 0.13), Vector3(0.2, 0.16, 0.05), func(_player: Player) -> void:
 		_turn(not _up)
-		Captions.say(self, "A chair, a hat, the whole city lit. Ivy has just stepped out of the picture." if _up else "On the back: \"Ivy, on the terrace. Thursday.\""))
+		Captions.say(self, "A photograph of a chair on the terrace, with a hat on it." if _up else "On the back: \"The terrace. Thursday.\""))
 	_token = pivot(Vector3(-0.25, 0.128, 0.1))
 	_token.add_child(_coin())
 	_slot = handle("Take the token", Vector3(0.09, 0.05, 0.09), Vector3(-0.25, 0.14, 0.1), _use_token)
@@ -79,6 +79,6 @@ func _use_token(player: Player) -> void:
 		toss.tween_property(coin, "position:y", 0.07, 0.22).set_ease(Tween.EASE_OUT)
 		toss.parallel().tween_property(coin, "rotation:x", TAU * 3.0, 0.45).from(0.0)
 		toss.tween_property(coin, "position:y", 0.0, 0.18).set_ease(Tween.EASE_IN)
-		toss.tween_callback(func() -> void: Captions.say(by, ["Level 12.", "\"Good for one game.\"", "Level 12 again. Both sides say it."].pick_random()))
+		toss.tween_callback(func() -> void: Captions.say(by, ["It says \"Level 12\".", "It says \"Good for one game\"."].pick_random()))
 	hands.take(token)
 	sound(S + "piece_up", _token.position, -10.0)

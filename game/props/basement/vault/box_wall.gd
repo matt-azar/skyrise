@@ -100,9 +100,9 @@ func try_box(number: int) -> void:
 		if number % 11 == 4:
 			_open(number)
 		else:
-			_refuse(number, ["Shut, and it means it.", "Two locks. Neither is yours.", "Locked. It rings hollow.", "Locked. Something shifts inside."][number % 4])
+			_refuse(number, "Box %d is locked." % number)
 	elif not VaultGuardLock.is_turned(self):
-		_refuse(number, "The guard's lock is still set. That key comes first.")
+		_refuse(number, "The guard's lock is still set. Turn the guard's key first.")
 	elif Hands.has(self, "vault_key") and _key_number() == number:
 		Hands.of(get_tree().get_first_node_in_group(&"player") as Player).discard()
 		Facts.put(VaultKey.USED % number)
@@ -111,7 +111,7 @@ func try_box(number: int) -> void:
 	elif Hands.has(self, "vault_key"):
 		_refuse(number, "Key %d does not fit box %d." % [_key_number(), number])
 	else:
-		_refuse(number, "Box %d. The guard's half is open. It wants its own key." % number)
+		_refuse(number, "Box %d. The guard's lock is open. It still needs its own key." % number)
 
 
 func _physics_process(_delta: float) -> void:

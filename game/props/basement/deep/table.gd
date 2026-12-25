@@ -37,12 +37,12 @@ func _on_used(player: Player, id: String) -> void:
 		sound("deep_tap", _places[found].position, -10.0)
 		if laid.size() == DeepFinds.ALL.size():
 			fact("deep_all_finds")
-			Captions.say(self, "All six. In order, the oldest is the button.", 4.5)
+			Captions.say(self, "All six finds are in place.", 4.5)
 		_show()
 	elif laid.has(id):
 		Captions.say(self, DeepFinds.ALL[id].soil)
 	else:
-		Captions.say(self, "The label is written. The thing isn't here yet.")
+		Captions.say(self, "This one has not been found yet.")
 
 
 func _show() -> void:

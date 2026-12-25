@@ -1,19 +1,19 @@
 extends Prop
-## Puppets on pegs, waiting. Any of them takes a bow when it is touched. One of them, by
-## and by, is found facing the wall.
+## Puppets on pegs, waiting. Any of them takes a bow when it is touched. One of them
+## may be found facing the wall.
 
 const S := "rome_tiring_"
 const WORDS: Dictionary[String, String] = {
-	"caesar": "Caesar. New arms, new legs, the same head. He says it is the same puppet.",
-	"brutus": "Brutus. The strings are honorable and the knots are not.",
-	"cassius": "Cassius. Lean. Moths.",
-	"antony": "Antony. He bows a moment longer than the rest.",
-	"portia": "Portia. Mended at the thigh, and she did not say a word.",
-	"calpurnia": "Calpurnia. She has been told it was only a dream.",
-	"soothsayer": "The Soothsayer. He knew you would do that.",
-	"casca": "Casca. His right arm has been replaced nine times.",
-	"poet": "Cinna the poet. He comes apart easily, by design.",
-	"lucius": "Lucius. Asleep. He bows anyway.",
+	"caesar": "Caesar. The arms and legs are new.",
+	"brutus": "Brutus. The strings have been knotted.",
+	"cassius": "Cassius. Moths have been at the cloak.",
+	"antony": "Antony. He has a new wreath.",
+	"portia": "Portia. She is mended at the thigh.",
+	"calpurnia": "Calpurnia. She is in her nightgown.",
+	"soothsayer": "The Soothsayer. His staff is glued on.",
+	"casca": "Casca. His right arm is new.",
+	"poet": "Cinna the poet. He is made to come apart.",
+	"lucius": "Lucius. One of his strings is new.",
 }
 
 ## Which puppets, with commas between, and how far apart.

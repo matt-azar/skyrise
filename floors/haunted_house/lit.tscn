@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://cebk8226duwa3"]
 
 [ext_resource type="PackedScene" path="res://floors/haunted_house/floor.tscn" id="1_yg36x"]
-[ext_resource type="LightmapGIData" uid="uid://bvxkdhcdw80mn" path="res://floors/haunted_house/light.lmbake" id="2_nnbdv"]
+[ext_resource type="LightmapGIData" path="res://floors/haunted_house/light.lmbake" id="2_nnbdv"]
 
 [node name="HauntedHouse" type="Node3D" unique_id=1745803900]
-metadata/bake_key = "451be5b1d02258da9cb438d0d3f3d544"
+metadata/bake_key = "24da4475eeffe43de070447a8ce7db0d"
 
 [node name="Floor" parent="." unique_id=347066902 instance=ExtResource("1_yg36x")]
 

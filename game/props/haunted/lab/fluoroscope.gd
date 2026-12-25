@@ -1,7 +1,6 @@
 class_name HauntedFluoroscope
 extends Prop
-## A screen that shows the bones of your hand. Keep it still for long enough and
-## somebody takes it.
+## A screen that shows the bones of the player's hand.
 
 const SCREEN := Vector2(0.36, 0.44)
 const AT := Vector3(0, 1.3, 0.135)
@@ -48,20 +47,11 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not _station.in_use():
 		return
-	var push := _station.stick()
-	var was := _hand.other
-	_hand.move(push, delta)
-	if was <= 0.0 and _hand.other > 0.0:
-		sound("haunted_lab_breath", AT, -14.0)
-	if _hand.held and not _hand.told:
-		_hand.told = true
-		Captions.say(self, "There is only one of you behind the glass.")
-		fact("haunted_lab_hand_held")
+	_hand.move(_station.stick(), delta)
 
 
 ## Bones in green light, drawn flat.
 class Hand extends Node2D:
-	const STILL := 7.0 # Seconds before somebody else reaches in.
 	const FINGERS: Array[Array] = [ # Knuckle, angle, and the three bones.
 		[Vector2(-58, 34), -52.0, 40.0, 34.0, 26.0], [Vector2(-36, -34), -13.0, 56.0, 34.0, 23.0], [Vector2(-10, -44), -3.0, 62.0, 40.0, 25.0],
 		[Vector2(16, -38), 7.0, 57.0, 37.0, 25.0], [Vector2(38, -22), 18.0, 45.0, 27.0, 22.0],
@@ -69,32 +59,15 @@ class Hand extends Node2D:
 
 	var turn := 0.0
 	var curl := 0.0
-	var other := 0.0
-	var held := false
-	var told := false
-	var _still := 0.0
 	var _in := 0.0
 
 	func start() -> void:
 		_in = 0.0
-		_still = 0.0
-		other = 0.0
-		held = false
-		told = false
 
 	func move(push: Vector2, delta: float) -> void:
 		_in = move_toward(_in, 1.0, delta * 1.4)
 		turn = clampf(turn + push.x * delta * 1.2, -0.7, 0.7)
 		curl = clampf(curl + push.y * delta * 1.6, 0.0, 1.0)
-		if push.length() > 0.1:
-			_still = 0.0
-			if other > 0.0 and not held:
-				other = maxf(other - delta * 1.5, 0.0)
-		else:
-			_still += delta
-		if _still > STILL or held:
-			other = move_toward(other, 1.0, delta * 0.28)
-		held = other >= 0.98
 		queue_redraw()
 
 	func _draw() -> void:
@@ -103,19 +76,15 @@ class Hand extends Node2D:
 			draw_circle(Vector2(216, 250), 300.0 - i * 10.0, Color(0.1, 0.62, 0.35, 0.028))
 		var shiver := Vector2(randf() - 0.5, randf() - 0.5) * 1.4
 		var ease_in := 1.0 - pow(1.0 - _in, 3.0)
-		_one(Vector2(206, 300 + 330 * (1.0 - ease_in)) + shiver, turn, curl, 1.35, true)
-		if other > 0.0:
-			var come := 1.0 - pow(1.0 - other, 2.0)
-			_one(Vector2(250 + 330 * (1.0 - come), 226), -1.95 + 0.1 * sin(Time.get_ticks_msec() / 700.0), 0.45 * come, 0.92, false)
+		_one(Vector2(206, 300 + 330 * (1.0 - ease_in)) + shiver, turn, curl, 1.35)
 		for i: int in 40:
 			draw_rect(Rect2(randf() * 432, randf() * 528, 2, 2), Color(0.5, 1.0, 0.7, 0.16))
 
-	func _one(at: Vector2, way: float, closed: float, large: float, mine: bool) -> void:
+	func _one(at: Vector2, way: float, closed: float, large: float) -> void:
 		draw_set_transform(at, way, Vector2.ONE * large)
 		var flesh := Color(0.02, 0.2, 0.12, 0.5)
-		if mine:
-			draw_circle(Vector2(-10, 16), 66.0, flesh)
-			draw_line(Vector2(-6, 60), Vector2(-4, 220), flesh, 84.0)
+		draw_circle(Vector2(-10, 16), 66.0, flesh)
+		draw_line(Vector2(-6, 60), Vector2(-4, 220), flesh, 84.0)
 		for finger: Array in FINGERS:
 			var joint: Vector2 = finger[0]
 			_bone(Vector2(finger[0].x * 0.42, 62.0), joint, 11.0)
@@ -124,11 +93,10 @@ class Hand extends Node2D:
 				var long: float = finger[2 + k] * (1.0 - 0.42 * closed)
 				angle += closed * (0.24 if finger[0].x < -50 else -0.05)
 				var next := joint + Vector2(sin(angle), -cos(angle)) * long
-				if mine:
-					draw_line(joint, next, flesh, 30.0)
-					draw_circle(next, 14.0, flesh)
+				draw_line(joint, next, flesh, 30.0)
+				draw_circle(next, 14.0, flesh)
 				_bone(joint + (next - joint) * 0.07, next, 9.5 - k * 1.7)
-				if mine and k == 0 and finger[0].x == 16.0: # A ring you may not own.
+				if k == 0 and finger[0].x == 16.0: # A ring.
 					draw_line(joint.lerp(next, 0.42) + Vector2(-9, 1), joint.lerp(next, 0.42) + Vector2(10, 3), Color(0.0, 0.05, 0.03), 7.0)
 				joint = next
 		for i: int in 8:

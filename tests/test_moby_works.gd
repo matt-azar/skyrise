@@ -240,7 +240,7 @@ func test_moby_works_hatch() -> void:
 	check(hatch.tight[1], "still loose")
 	hatch.knock()
 	equal(hatch.knocks, 1, "knocks")
-	await wait_until(func() -> bool: return not hatch._waiting, 9.0, "an answer")
+	await wait_until(func() -> bool: return not hatch._waiting, 9.0, "the knocking to end")
 
 
 func test_moby_works_belaying_pin() -> void:

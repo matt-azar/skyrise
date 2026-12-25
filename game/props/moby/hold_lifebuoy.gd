@@ -13,7 +13,7 @@ const EACH := 3 ## Lumps of oakum for each blow.
 const TOTAL := MobyHoldCoffin.SEAMS * MobyHoldCoffin.PIECES
 const PROMPTS: Array[String] = ["", "Caulk the seams", "Pay the seams with pitch", "Make fast the life-lines", "", ""]
 const HINTS: Array[String] = ["", "[Space]  Strike the iron. Hold to keep time", "[Space]  Hold to pour the pitch", "[Space]  Make fast a line. Hold to go on", "", ""]
-const SEAM_NAMES: Array[String] = ["Under the lid, tight.", "Between the planks, tight.", "Along the bottom, tight."]
+const SEAM_NAMES: Array[String] = ["The seam under the lid is tight.", "The seams between the planks are tight.", "The bottom seam is tight."]
 
 var stage := OPEN
 var oakum := 0
@@ -178,7 +178,7 @@ func _lie_down(_player: Player) -> void:
 	over.tween_property(coffin.lid, "transform", Transform3D(Basis(Vector3.RIGHT, deg_to_rad(-50)), Vector3(0, 0.75, -0.4)), 0.6).set_trans(Tween.TRANS_SINE)
 	over.tween_property(coffin.lid, "transform", _lid_on(), 0.5).set_trans(Tween.TRANS_SINE)
 	set_process(true)
-	Captions.say(self, "Biscuit down both sides, water at the head, earth at the foot. He thought of everything.", 4.5)
+	Captions.say(self, "There is biscuit along both sides, a flask of water at the head and a bag of earth at the foot.", 4.5)
 
 
 func _shut_hatch(now: bool) -> void:
@@ -253,7 +253,7 @@ func _nail_down() -> void:
 	stage = CAULK
 	_busy = false
 	_lid_moves = false
-	Captions.say(self, "The lid is down. Now the seams, with oakum and an iron.", 3.0)
+	Captions.say(self, "The lid is nailed down. The seams are next, with oakum and an iron.", 3.0)
 	_show()
 
 
@@ -272,7 +272,7 @@ func _strip_down() -> void:
 	await off.finished
 	_busy = false
 	_lid_moves = false
-	Captions.say(self, "A coffin again. He keeps his things in it.", 3.0)
+	Captions.say(self, "The lid is loose again.", 3.0)
 	_show()
 
 
@@ -332,7 +332,7 @@ func strike() -> void:
 	if oakum / MobyHoldCoffin.PIECES > before and oakum < TOTAL:
 		Captions.say(self, SEAM_NAMES[before], 2.0)
 	if oakum >= TOTAL:
-		_next(PITCH, "Tight as a drum. Now the pitch, while it is hot.")
+		_next(PITCH, "The seams are caulked. The pitch is next, while it is hot.")
 
 
 func pour() -> void:
@@ -342,7 +342,7 @@ func pour() -> void:
 	coffin.show_work(oakum, pitch, lines)
 	if pitch >= TOTAL:
 		_pour.stop()
-		_next(LINES, "Black, and shining. Now thirty life-lines, with a Turk's head on each.")
+		_next(LINES, "The pitch is on. Thirty life-lines are next, with a Turk's head on each.")
 
 
 func make_fast() -> void:
@@ -352,9 +352,9 @@ func make_fast() -> void:
 	coffin.show_work(oakum, pitch, lines)
 	sound("moby_hold_line", Vector3(-0.9 + 1.8 * (lines % 13) / 13.0, REST + 0.3, 0.3), -5.0, randf_range(0.92, 1.1))
 	if lines % 10 == 0 and lines < MobyHoldCoffin.LINES:
-		Captions.say(self, "%d." % lines if lines != 10 else "Ten. The mates are safe.", 1.8)
+		Captions.say(self, "%d lines." % lines, 1.8)
 	if lines >= MobyHoldCoffin.LINES:
-		_next(READY, "Thirty lines, for thirty men. Ivy says not to worry about hers.")
+		_next(READY, "All thirty lines are made fast. It is ready to hang.")
 
 
 func _next(to: int, words_now: String) -> void:
@@ -409,7 +409,7 @@ func _hoist() -> void:
 	_busy = false
 	_show()
 	set_process(true)
-	Captions.say(self, "It hangs, and turns a little. It would hold up thirty. It has held up one already.", 4.5)
+	Captions.say(self, "The life-buoy is hung. It would hold up thirty men.", 4.5)
 	Pequod.enter(self, "coffin")
 
 
@@ -427,7 +427,7 @@ func _drop() -> void:
 	await down.finished
 	_busy = false
 	_show()
-	Captions.say(self, "The spring works. The tubs did not enjoy it.", 3.0)
+	Captions.say(self, "The spring works.", 3.0)
 
 
 func capture() -> Dictionary:

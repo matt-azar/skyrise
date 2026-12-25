@@ -16,10 +16,7 @@ const SIZE := Vector2(2.4, 2.1)
 var plate := ""
 
 var _prop: Prop
-var _room: MeshInstance3D
-var _second: Node3D
 var _dancers: Array[Node3D] = []
-var _long_shape: Node3D
 var _time := 0.0
 
 
@@ -40,7 +37,7 @@ static func make(prop: Prop, id: String, watcher_at: Vector3) -> LitWindow:
 func _build() -> void:
 	var room: String = {"reader": "#a8763c g0.35", "supper": "#ffd79a g0.8", "party": "#ffb870 g1.3", "left_on": "#ffe2b0 g1.0",
 			"watcher": "#39424e g0.25"}[plate]
-	_room = _prop.box(Vector3(SIZE.x, SIZE.y, 0.02), Vector3.ZERO, room, self)
+	_prop.box(Vector3(SIZE.x, SIZE.y, 0.02), Vector3.ZERO, room, self)
 	for edge: float in [-1.0, 1.0]:
 		_prop.box(Vector3(0.07, SIZE.y, 0.05), Vector3(edge * SIZE.x / 2.0, 0, 0.09), BLACK, self)
 	_prop.box(Vector3(SIZE.x, 0.09, 0.16), Vector3(0, -SIZE.y / 2.0, 0.1), "#6b665c r0.9", self)
@@ -64,8 +61,6 @@ func _build() -> void:
 				_prop.box(Vector3(0.05, 1.0, 0.03), Vector3(side * 0.88, floor_line + 0.5, 0.05), BLACK, self)
 				_prop.box(Vector3(0.36, 0.05, 0.03), Vector3(side * 0.72, floor_line + 0.45, 0.05), BLACK, self)
 			_person(Vector3(-0.72, floor_line, 0.06), true)
-			_second = _person(Vector3(0.72, floor_line, 0.06), true)
-			_second.hide()
 		"party":
 			for i: int in 6:
 				var dancer := _person(Vector3(-0.95 + i * 0.38, floor_line - 0.06 * (i % 2), 0.05 + 0.02 * (i % 2)), false)
@@ -89,10 +84,10 @@ func _build() -> void:
 		"watcher":
 			_person(Vector3(-0.2, floor_line, 0.05), false)
 			_prop.box(Vector3(0.05, 1.2, 0.03), Vector3(0.16, floor_line + 0.6, 0.05), BLACK, self)
-			_long_shape = _prop.pivot(Vector3(0.16, floor_line + 1.42, 0.12), self)
-			_prop.rounded(Vector3(0.3, 0.17, 0.3), 0.02, Vector3.ZERO, BLACK, _long_shape)
+			var telescope := _prop.pivot(Vector3(0.16, floor_line + 1.42, 0.12), self)
+			_prop.rounded(Vector3(0.3, 0.17, 0.3), 0.02, Vector3.ZERO, BLACK, telescope)
 			for side: float in [-1.0, 1.0]:
-				_prop.cylinder(0.055, 0.01, Vector3(side * 0.08, 0, 0.155), "#9fc4e8 g1.2", _long_shape).rotation.x = PI / 2.0
+				_prop.cylinder(0.055, 0.01, Vector3(side * 0.08, 0, 0.155), "#9fc4e8 g1.2", telescope).rotation.x = PI / 2.0
 
 
 ## Somebody, all in one color against the light.
@@ -105,24 +100,6 @@ func _person(at: Vector3, sitting: bool) -> Node3D:
 	var head := _prop.ball(0.115, Vector3(0, hips + 0.73, 0), BLACK, body)
 	head.scale = Vector3(0.88, 1.12, 0.3)
 	return body
-
-
-## The reader's lamp goes off in the middle of a chapter.
-func light(on: bool) -> void:
-	for child: Node in get_children():
-		if child != _room:
-			(child as Node3D).visible = on
-	_room.mesh = Blocks.box_mesh(Vector3(SIZE.x, SIZE.y, 0.02), "#a8763c g0.35" if on else "#0b0d11 r0.4")
-
-
-## The second person came.
-func seat_the_second() -> void:
-	_second.show()
-
-
-## The watcher turns as the player does.
-func mirror(turned: Vector2) -> void:
-	_long_shape.rotation = Vector3(deg_to_rad(turned.y) * 4.0, deg_to_rad(turned.x) * 8.0, 0)
 
 
 func _process(delta: float) -> void:

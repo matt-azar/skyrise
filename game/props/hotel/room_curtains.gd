@@ -17,7 +17,6 @@ var _handles: Array[Interactable] = []
 
 func _ready() -> void:
 	remember()
-	add_to_group(HotelBed.GROUP)
 	for side: float in [-1.0, 1.0]:
 		var half := pivot(Vector3(side * width / 2.0, TOP, 0.11))
 		half.rotation.y = 0.0 if side < 0.0 else PI
@@ -26,10 +25,6 @@ func _ready() -> void:
 		_sides.append(half)
 		_handles.append(handle("", Vector3(0.34, DROP, 0.14), Vector3.ZERO, func(_player: Player) -> void: _draw_to(not drawn)))
 	_draw_to(drawn, true)
-
-
-func in_the_night() -> void:
-	_draw_to(not drawn, true)
 
 
 func capture() -> Variant:

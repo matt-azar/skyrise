@@ -14,7 +14,7 @@ const SPEEDS: Array[float] = [2.5, 6.0, 12.0, 24.0]
 const AWAKE := 16.0
 ## Set the switches to one of these numbers and the lamps spell the answer.
 const ANSWERS := {
-	1986: "HELLO", 2604: "ONE PRESENT", 1017: "GOOD NIGHT", 417: "PAID", 27: "WALKING", 65535: "TOO MANY", 226: "THIS IS IVY",
+	1986: "HELLO", 1017: "GOOD NIGHT", 417: "PAID",
 }
 const RULES := [30, 90, 110, 150]
 

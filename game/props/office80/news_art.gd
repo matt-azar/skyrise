@@ -195,7 +195,7 @@ func _man(x: float, y: float, shade: float, hat := true) -> void:
 		_r(x - 1, y - 9.7, 2, 1.3, 0.0)
 
 
-## The island with its lights out, and one building that did not hear.
+## The island with its lights out, except in one building.
 func _draw_dark_city() -> void:
 	var w := _w()
 	_fade(-w, 0, 2 * w, 100, 0.06, 0.3)
@@ -280,7 +280,7 @@ func _draw_portrait() -> void:
 		_p([-wide * 0.95, 26, -wide * 0.92, 21, wide * 0.92, 21, wide * 0.95, 26], 0.02)
 
 
-## The same woman, who has always just moved.
+## A woman who moved while the picture was taken.
 func _ivy(x: float, y: float, s: float) -> void:
 	var at := func(points: Array) -> Array:
 		var out := []
@@ -309,7 +309,7 @@ func _star(x: float, y: float, r: float, shade: float) -> void:
 	_p(points, shade)
 
 
-## A staff picture in rows. The last on the right would not keep still.
+## A staff picture in rows. The last on the right moved.
 func _draw_staff() -> void:
 	var w := _w()
 	_fade(-w, 0, 2 * w, 100, 0.5, 0.3)
@@ -445,7 +445,7 @@ func _draw_lightning() -> void:
 	_r(-w, 90, 2 * w, 10, 0.0)
 
 
-## An office with nobody in it. The coffee is drawn steaming.
+## An office with nobody in it.
 func _draw_empty_office() -> void:
 	var w := _w()
 	_fade(-w, 0, 2 * w, 38, 0.75, 0.55)
@@ -472,7 +472,7 @@ func _draw_empty_office() -> void:
 			_bow(x + 8.6 * s, y - 6.6 * s, 1.0 * s, 90, 270, 0.4, 0.95)
 
 
-## Someone at a microfilm reader, seen from behind. The page on its screen is this one.
+## Someone at a microfilm reader, seen from behind.
 func _draw_reader() -> void:
 	var w := _w()
 	_across(-w, 0, 2 * w, 100, 0.12, 0.05)
@@ -495,7 +495,7 @@ func _draw_reader() -> void:
 	_bow(0, 53, 10.4, 200, 340, 1.0, 0.7)
 
 
-## Nobody on the avenue. The signals are still working.
+## An empty avenue at night.
 func _draw_empty_street() -> void:
 	var w := _w()
 	_fade(-w, 0, 2 * w, 60, 0.4, 0.75)
@@ -874,7 +874,7 @@ func _draw_plan_26() -> void:
 	# In another hand, with an arrow: a ninth desk where the plan has eight.
 	_bow(-38, 80, 4.6, 0, 360, 0.4, 0.0)
 	_room(-40.5, 78.5, 5, 3)
-	_t("whose?", -32, 80, 3.6, 0.0, "hand", -1)
+	_t("desk 91", -32, 80, 3.6, 0.0, "hand", -1)
 
 
 func _draw_plan_27() -> void:
@@ -970,15 +970,15 @@ func _draw_plan_window() -> void:
 	_l(21, 20, 21, 78, 0.5, 0.0)
 	_t("SECTION A-A", 16, 98.5, 2.8, 0.0)
 	_t("glass", 28, 40, 3.4, 0.0, "hand", -1)
-	_t("lamp, always on", 28, 60, 3.4, 0.0, "hand", -1)
+	_t("lamp", 28, 60, 3.4, 0.0, "hand", -1)
 	_l(27, 59, 22, 56, 0.3, 0.0)
 	_star(21, 55, 3, 0.0)
 
 
 func _draw_plan_revisions() -> void:
 	var rows := [["R-1", "10-17-31", "As opened", "H.V."], ["R-2", "03-02-38", "Partition moved 1 ft. north", "H.V."], ["R-3", "10-17-47", "Partition found 1 ft. further north", "H.V."],
-			["R-4", "11-12-65", "Emergency circuit traced. No source found", "H.V."], ["R-5", "06-20-72", "Dropped ceiling, 26", "R.T."], ["R-6", "07-15-77", "Emergency circuit traced again. Same result", "R.T."],
-			["R-7", "", "Landing. Do not show on tenant copies", ""], ["R-8", "10-17-86", "As left", ""]]
+			["R-4", "11-12-65", "Emergency circuit traced. No source found", "H.V."], ["R-5", "06-20-72", "Dropped ceiling, 26", "R.T."], ["R-6", "07-15-77", "Emergency circuit traced. No source found", "R.T."],
+			["R-7", "", "Landing. Not issued to tenants", ""], ["R-8", "10-17-86", "Survey of both floors", ""]]
 	_t("REVISIONS", 0, 14, 7, 0.0)
 	for i: int in rows.size():
 		var y := 24.0 + i * 8.6

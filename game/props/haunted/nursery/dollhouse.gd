@@ -23,12 +23,10 @@ var chosen := 2
 var _trays: Array[Node3D] = []
 var _roof: Node3D
 var _figure: Node3D
-var _other: Node3D
 var _glow: MeshInstance3D
 var _lights: Dictionary[String, HauntedFlame] = {}
 var _station: PropStation
 var _rooms: Array = []
-var _watched_for := 0.0
 var _hiding := ""
 var _tween: Tween
 
@@ -36,12 +34,8 @@ var _tween: Tween
 func _ready() -> void:
 	_station = station("Look into the dollhouse", "W and S: lift the floors apart", Vector3(1.76, 1.1, 1.36), Vector3(0, BASE + 0.5, 0), Vector3(0, 2.05, -1.22), Vector3(0, BASE + 0.32, -0.06))
 	_station.field_of_view = 62.0
-	_station.began.connect(func() -> void:
-		_watched_for = 0.0
-		choose(2))
-	_station.finished.connect(func() -> void:
-		_other.hide()
-		_close())
+	_station.began.connect(func() -> void: choose(2))
+	_station.finished.connect(_close)
 	_station.pressed.connect(func(event: InputEvent) -> void:
 		if event.is_action_pressed(&"forward"):
 			choose(chosen + 1)
@@ -51,9 +45,6 @@ func _ready() -> void:
 		_trays.append(pivot(Vector3(0, BASE + i * STOREY, 0)))
 	_roof = pivot(Vector3(0, BASE + 4 * STOREY, 0))
 	_figure = _person("#a02020 r0.6")
-	_other = _person("#0c0b0e r0.9")
-	_other.scale *= 1.2
-	_other.hide()
 	_glow = part(Blocks.box_mesh(Vector3.ONE, "#ffb050 g0.5 a0.35"), Vector3.ZERO)
 	_glow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	lamp(Vector3(0, 0.14, 0), Color("ffc078"), 0.35, 0.5, _figure)
@@ -74,7 +65,7 @@ func _listen() -> void:
 			_hiding = "")
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	var far := away()
 	if not is_built:
 		if far < 11.0:
@@ -84,9 +75,6 @@ func _process(delta: float) -> void:
 	if far > 11.0:
 		return
 	_place_people()
-	if _station.in_use():
-		_watched_for += delta
-		_creep()
 
 
 ## Shows one floor from above by lifting those over it.
@@ -139,23 +127,6 @@ func _place_people() -> void:
 		if _lights[id].cold == rested:
 			_lights[id].cold = not rested
 		_lights[id].position = _trays[int(spot[0])].position + _small(spot[1], spot[2], 1.0)
-
-
-## Look for long enough and somebody in black is on the stairs. Then in the
-## passage. Then rather nearer.
-func _creep() -> void:
-	var there := house()
-	if there == null or not there.is_restless() or _watched_for < 9.0 or chosen != 2:
-		_other.visible = false
-		return
-	var steps: Array[Vector2] = [Vector2(2.0, 8.6), Vector2(6.0, 9.2), Vector2(10.6, 13.0), Vector2(13.0, 12.8), Vector2(15.4, 12.6)]
-	var i := mini(int((_watched_for - 9.0) / 4.5), steps.size() - 1)
-	var to := _trays[2].position + _small(steps[i].x, steps[i].y, 0.0)
-	if _other.visible and not _other.position.is_equal_approx(to):
-		sound(N + "block", to, -26.0, 1.9)
-	_other.position = to
-	_other.look_at(global_transform * (_figure.position), Vector3.UP, true)
-	_other.visible = true
 
 
 func _small(x: float, z: float, up := 0.0) -> Vector3:

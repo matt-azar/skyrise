@@ -2,10 +2,10 @@ extends "res://game/props/mall/video/shop.gd"
 ## Shelves of hair products. Each can sprays, foams or shines.
 
 const KINDS: Array[Array] = [
-	["STAY", "Hair spray", "#d86c9c", "It would hold in a hurricane. It has."],
-	["MOSTLY WATER", "Spray bottle", "#58c0c8", "Accurate."],
-	["VOLUME 11", "Mousse", "#f0b040", "A cloud the size of a cat comes out."],
-	["SHINE ON", "Hair oil", "#5638a8", "Everything near you is a little shinier."],
+	["STAY", "Hair spray", "#d86c9c", "Extra hold, unscented."],
+	["MIST", "Spray bottle", "#58c0c8", "It is full of water."],
+	["VOLUME 11", "Mousse", "#f0b040", "For fine hair."],
+	["SHINE ON", "Hair oil", "#5638a8", "Use a few drops on dry ends."],
 ]
 
 

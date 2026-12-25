@@ -72,7 +72,7 @@ func feed() -> void:
 	_corn.show()
 	_corn.multimesh.visible_instance_count = 40
 	if fed == 1:
-		Captions.say(self, "They were to be eaten off the Cape Verdes. They seem to have settled in.")
+		Captions.say(self, "The hens are kept for eggs.")
 	if eggs == 0:
 		_lay()
 

@@ -25,6 +25,7 @@ OTHER_NAMES = {
     "office": ["kitchen", "computers", "office_machines"],
     "mall": ["food_court", "food"],
     "moby_dick": ["moby"],
+    "restaurant": ["rest"],
     "theater": ["kinema", "trick", "feature"],
     "tv_studio": ["tv"],
     "julius_caesar": ["rome"],

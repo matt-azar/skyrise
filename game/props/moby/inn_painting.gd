@@ -140,7 +140,7 @@ func _on_began() -> void:
 		away = BACK + 0.3
 		_voice.speak("moby_inn/whale")
 	elif had == 0:
-		Captions.say(self, "“Such unaccountable masses of shades and shadows.” Somebody has hung a cloth and a lamp by it.")
+		Captions.say(self, "“Such unaccountable masses of shades and shadows.” There is a cloth and a lamp beside it.")
 
 
 func _on_finished() -> void:
@@ -232,7 +232,7 @@ func _have_idea() -> void:
 		return
 	is_known = true
 	_station.prompt = "Look at the whale"
-	sound("moby_inn_whale", Vector3(0, MIDDLE, 0), -5.0)
+	sound("moby_inn_whale", Vector3(0, MIDDLE, 0), -12.0)
 	create_tween().tween_property(_look, "shader_parameter/known", 1.0, 5.5)
 	fact("moby_inn_painting")
 	_voice.speak("moby_inn/leviathan")

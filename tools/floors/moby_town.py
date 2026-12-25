@@ -344,12 +344,12 @@ def place():
     put("outfitter", "outfitter", -5.4, 1.3); look("outfitter_look", -5.0, 1.93, 1.35, "Look in the window", "He orders bell-buttons to his waistcoats; straps to his canvas trowsers. Ah, poor Hay-Seed!", [1.6, 1.0, 0.1]); put("outfitter_card", "print", -4.46, 1.73, 0, 0.9, picture="ticket", width=0.36, lit=0.3)
     put("organ", "organ", -2.85, 1.85); put("bench_fire", "bench", 3.3, 1.72); put("brazier", "brazier", 2.15, 1.95)
     put("pump", "pump", 5.48, 1.78); put("trough", "trough", 6.55, 1.75); put("elijah", "elijah", 6.5, 1.4)
-    look("trough_look", 6.55, 1.75, 0.46, "Knock on the ice", "Frozen to the bottom. Something has scratched the date in it, but not the year.", [1.4, 0.14, 0.44], sound="moby_town_ice_knock")
+    look("trough_look", 6.55, 1.75, 0.46, "Knock on the ice", "The trough is frozen to the bottom.", [1.4, 0.14, 0.44], sound="moby_town_ice_knock")
     put("snowballs", "snowballs", 6.4, 3.95); put("anchors", "anchors", 14.4, 3.72); put("snow_whale", "snow_whale", 17.1, 3.5); put("harpoon_fence", "harpoon_fence", 16, 1.85)
     put("crates", "crates", 8.9, 3.95); put("sled", "sled", 19.35, 2.2, 14)
     for i, (text, x, y) in enumerate((("bill_fates", 4.15, 1.62), ("bill_pequod", 4.62, 1.7))): paper(f"bill_{i + 1}", text, x, 1.406, 0, y, standing=True, fixed=True)
     paper("bill_3", "bill_devil_dam", -1.45, 1.406, 0, 1.7, standing=True, fixed=True); paper("bill_4", "bill_tit_bit", -1.9, 1.406, 0, 1.62, standing=True, fixed=True)
-    look("dog_look", 1.1, 3.2, 0.05, "Look at the tracks", "A dog came along the wharf, and stopped here. That is all it did.", [0.5, 0.12, 0.6])
+    look("dog_look", 1.1, 3.2, 0.05, "Look at the tracks", "These are the tracks of a dog.", [0.5, 0.12, 0.6])
     look("shells_look", 11.0, -8.4, 0.04, "Look at the tracks", "A cow went by, with each foot in a cod’s head.", [0.9, 0.1, 1.2])
     put("icicle", "icicle", -13.45, 1.47, 0, 2.3)
     # The lane
@@ -360,7 +360,7 @@ def place():
     # The Try Pots
     put("hearth", "hearth", 16, -14.5); put("counter", "counter", 16.85, -11.3, 180)
     put("bowls", "bowls", 14.35, -11.25, 0, 1.0); put("milk", "jug", 15.85, -11.35, 0, 1.0); look("milk_look", 15.85, -11.35, 1.12, "Taste the milk", "There was a fishy flavor to the milk, too, which I could not at all account for.", [0.24, 0.26, 0.24], sound="moby_town_sip")
-    paper("accounts", "accounts", 18.2, -11.25, 0, 1.03); put("necklace", "necklace", 19.2, -11.35, 0, 1.0); look("necklace_look", 19.2, -11.3, 1.14, "Try on the necklace", "Codfish vertebra, polished. It is cold, and then it is not.", [0.26, 0.3, 0.2], sound="moby_town_beads")
+    paper("accounts", "accounts", 18.2, -11.25, 0, 1.03); put("necklace", "necklace", 19.2, -11.35, 0, 1.0); look("necklace_look", 19.2, -11.3, 1.14, "Try on the necklace", "A necklace of polished codfish vertebræ.", [0.26, 0.3, 0.2], sound="moby_town_beads")
     put("counter_lamp", "snuff_lamp", 17.3, -11.4, 0, 1.0); put("slate", "print", 16.6, -11.3, 0, 2.45, picture="slate", width=0.7, chains=True)
     put("harpoon_rack", "harpoon_rack", 12.08, -10.0, 90); put("rule", "sign_board", 12.1, -10.0, 90, 2.68, picture="rule", width=1.05)
     put("dresser", "dresser", 12.32, -13.95, 90); put("prep_table", "prep_table", 19.55, -13.3, -90); paper("recipe", "recipe", 19.84, -13.3, -90, 1.62, standing=True, fixed=True)
@@ -372,7 +372,7 @@ def place():
     put("settle", "settle", 14.2, -3.36, 180); put("scold", "door", 18.95, -3.08, 180, what="scold"); put("shirt", "shirt", 17.75, -3.08, 180); put("nets", "nets", 19.84, -8.1, -90, 1.7); put("oar_1", "oar", 19.78, -5.5, -86, 0); put("oar_2", "oar", 19.78, -5.72, -92, 0)
     # The counting house
     put("desk", "desk", 16.0, -1.15); put("chair_peleg", "chair_peleg", 16.55, -2.1); put("chair_bildad", "chair_bildad", 15.35, -2.15); put("wigwam", "wigwam", 18.75, 0.15, -100); put("wigwam_chair", "chair_peleg", 18.95, 0.13, -95)
-    put("mail", "mail", 13.75, -2.75); put("safe", "safe", 19.45, -2.55); put("chart", "print", 16.1, -2.91, 0, 1.95, picture="chart", width=1.5, framed=True, note="The Line runs through the middle of it. So does a dotted one, in ink.")
+    put("mail", "mail", 13.75, -2.75); put("safe", "safe", 19.45, -2.55); put("chart", "print", 16.1, -2.91, 0, 1.95, picture="chart", width=1.5, framed=True, note="A chart of the Pacific. A course has been drawn on it in ink.")
     put("model_1", "half_model", 17.95, -2.92, 0, 1.45); put("model_2", "half_model", 17.95, -2.92, 0, 1.85); put("model_3", "half_model_small", 17.95, -2.92, 0, 2.25)
     put("press", "press", 14.3, 0.92, 180); put("clerk_desk", "clerk_desk", 16.0, 0.98, 180); put("stool", "stool", 15.3, 0.85); put("globe", "globe", 12.6, 0.8, 115); put("counting_beams", "counting_beams", 16, -0.85)
     paper("stores", "stores", 16.0, 0.94, 180, 1.075); paper("bible", "bible", 15.27, -1.4, 0, 0.845); paper("tract", "tract", 15.45, -0.92, 14, 0.795); paper("lading", "lading", 16.7, -0.86, -10, 0.795); put("desk_lamp", "snuff_lamp", 16.12, -1.4, 0, 0.79)

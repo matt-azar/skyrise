@@ -1,16 +1,15 @@
 extends Prop
-## The house phone, with a dial. Someone is nearly always on the other end.
+## The house phone, with a dial. Most numbers are wrong numbers.
 
 const DIAL := Vector3(0, 0.0645, 0.0705)
 const SLOPE := 0.86 # The dial leans back this much.
 const OWN := "3551162" # EL 5-1162, printed in the matchbooks.
 const RINGS := 2
 const ANSWERS: Array[String] = [
-	"\"Wrong number, dear. That's all right. Is it still raining there?\"",
-	"\"We're closed Mondays.\" A pause. \"It isn't Monday.\"",
-	"Pins falling, a long way off. Then somebody hangs up, gently.",
-	"\"Tell Sal the last stool says thanks.\"",
-	"\"Is that lane four? Your shoes are ready.\"",
+	"\"I think you have the wrong number.\"",
+	"\"We're closed on Mondays. Please call back tomorrow.\"",
+	"\"No, there's no one here by that name.\"",
+	"\"Shoe repair. We close at six.\"",
 ]
 
 var station_view: PropStation
@@ -23,7 +22,7 @@ var _line: AudioStreamPlayer3D
 var _busy_tone: AudioStreamPlayer3D
 var _dialed := ""
 var _turning := false
-var _waited := 0.0
+var _waited := 0.0 # Seconds since the receiver was lifted.
 var _answer := 0
 var _call := 0
 
@@ -147,13 +146,9 @@ func _connect_call(mine: int) -> void:
 	fact("bar_phone")
 
 
-## Left alone, the tone gives up, and there is only a room somewhere.
+## The dial tone stops after a while.
 func _process(delta: float) -> void:
 	_waited += delta
 	if _waited > 7.0 and _tone.playing:
 		_tone.stop()
 		_line.play()
-		_waited = -10.0
-	elif _waited > 0.0 and _waited < 1.0 and _line.playing and _dialed.is_empty():
-		_waited = 1.0
-		Captions.say(self, "A room, and someone in it being quiet.")

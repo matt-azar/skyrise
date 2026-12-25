@@ -21,7 +21,7 @@ func _on_used(player: Player) -> void:
 		there = false
 		hands.take(MobyWorksTambourine.make())
 		sound("moby_works_tambourine_shake")
-		Captions.say(self, "Pip's. “...it makes me jingle all over like my tambourine...”")
+		Captions.say(self, "Pip's tambourine. “...it makes me jingle all over like my tambourine...”")
 	elif Hands.has(self, "tambourine"):
 		there = true
 		hands.discard()

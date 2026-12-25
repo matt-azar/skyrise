@@ -1,8 +1,8 @@
 class_name HauntedSleepDrapes
 extends HauntedSleep
 ## Curtains on a window. The origin is on the floor at the wall, below the
-## middle of the window, facing the room. One pair breathes, asleep, until
-## somebody comes near.
+## middle of the window, facing the room. One pair moves a little in
+## the draft when it is shut.
 
 const TOP := 2.46
 const DROP := 2.4
@@ -19,7 +19,7 @@ var shut := false
 
 var _halves: Array[Node3D] = []
 var _uses: Array[Interactable] = []
-var _breath: AudioStreamPlayer3D
+var _time := 0.0
 var _depth := 0.0
 
 
@@ -44,8 +44,6 @@ func _ready() -> void:
 	if prints:
 		HauntedVeil.over(drawn(DRAWN + "handprints.png", Vector2(0.75, 0.75), Vector3(0.05, 1.25, 0.0), self, true))
 	if breathes:
-		_breath = loop("loop_haunted_sleep_breath", Vector3(0, 1.4, 0.15), -7.0, 6.0)
-		FloorManager.when_complete(_breath.play)
 		tend(9.0)
 	else:
 		set_process(false)
@@ -73,16 +71,13 @@ func draw_to(now: bool, instant := false) -> void:
 			create_tween().tween_property(_halves[i], "scale:x", goal, 0.9).set_trans(Tween.TRANS_SINE)
 	if not instant:
 		sound("hotel_curtain", Vector3(0, TOP, 0.1), -10.0, 0.9)
-		if breathes and not now:
-			Captions.say(self, "Nobody is behind them. The window is shut, and always was.")
 
 
 func _process(delta: float) -> void:
 	var is_asleep := shut and not is_close(1.5)
 	_depth = move_toward(_depth, 1.0 if is_asleep else 0.0, delta * (0.4 if is_asleep else 2.5))
-	_breath.volume_db = -60.0 if _depth < 0.02 else linear_to_db(_depth) - 7.0
-	# In step with the sound, which is a breath every five seconds.
-	var t := _breath.get_playback_position() / 5.0
+	_time = fmod(_time + delta, 5.0)
+	var t := _time / 5.0
 	var chest := pow(maxf(sin(PI * clampf(t * 5.0 / 1.9, 0.0, 1.0)), 0.0), 1.0) if t < 0.19 else 1.0 - smoothstep(0.42, 0.88, t)
 	for half: Node3D in _halves:
-		half.rotation.x = (-1.0 if half.rotation.y == 0.0 else 1.0) * 0.085 * chest * _depth
+		half.rotation.x = (-1.0 if half.rotation.y == 0.0 else 1.0) * 0.03 * chest * _depth

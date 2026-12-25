@@ -1,13 +1,15 @@
 extends Prop
-## The puddle under number 64. It can be mopped up. It is there again when you look back.
+## The puddle under number 64. It can be mopped up.
 
 var fresh := true
 
 var _pool: MeshInstance3D
+var _touch: Interactable
 
 
 func _ready() -> void:
 	add_to_group(GymBaths.WET)
+	remember()
 	var outline := PackedVector2Array()
 	for i: int in 40:
 		var turn := TAU * i / 40.0
@@ -22,7 +24,7 @@ func _ready() -> void:
 			tool.add_vertex(Vector3(corner.x, 0, corner.y))
 	_pool = part(tool.commit(), Vector3(0, 0.003, 0))
 	_pool.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	handle("Touch the water", Vector3(0.5, 0.06, 0.36), Vector3(0, 0.03, 0), func(_player: Player) -> void:
+	_touch = handle("Touch the water", Vector3(0.5, 0.06, 0.36), Vector3(0, 0.03, 0), func(_player: Player) -> void:
 		sound("gym_baths_drip", Vector3.ZERO, -10.0)
 		Captions.say(self, GymBaths.data().says.puddle))
 
@@ -44,10 +46,14 @@ func mopped(at: Vector3) -> void:
 	var tween := create_tween()
 	tween.tween_property(_pool, "scale", Vector3(0.01, 1, 0.01), 0.5)
 	tween.tween_callback(_pool.hide)
-	while is_inside_tree():
-		await get_tree().create_timer(2.0, false).timeout
-		if is_inside_tree() and not GymBaths.is_seen(self, global_position + Vector3.UP * 0.05):
-			break
-	fresh = true
-	_pool.scale = Vector3.ONE
-	_pool.show()
+	_touch.enabled = false
+
+
+func capture() -> Variant:
+	return fresh
+
+
+func restore(state: Variant) -> void:
+	fresh = bool(state)
+	_pool.visible = fresh
+	_touch.enabled = fresh

@@ -3,8 +3,7 @@ extends Prop
 ## The words in front of the camera, rolling past for whoever has the desk.
 ##
 ## The stories are in data/tv_studio/prompter.json: lists of blocks. "say" is a
-## line, and "again" replaces it once the story has been read through. "cue" waits
-## for nothing but notices whether the reader did it. "ask" stops for an answer,
+## line. "cue" waits for nothing but notices whether the reader did it. "ask" stops for an answer,
 ## and goes on without one after a while. The picture is drawn only when it moves.
 
 signal changed
@@ -23,9 +22,9 @@ const ORANGE := Color("#f08a3a")
 const MUSTARD := Color("#dcae48")
 const FAINT := Color("#7f8790")
 const CUES: Dictionary[String, Array] = {
-	"page": ["[ TURN YOUR PAGE ]", "Page turned.", "You kept that page."],
-	"look": ["[ LOOK UP ]", "There you are.", "They noticed."],
-	"smile": ["[ SMILE ]", "Lovely.", "Never mind."],
+	"page": ["[ TURN YOUR PAGE ]", "Page turned.", "Page not turned."],
+	"look": ["[ LOOK UP ]", "Good.", "Missed."],
+	"smile": ["[ SMILE ]", "Good.", "Missed."],
 }
 
 static var _stories: Array = []
@@ -38,7 +37,6 @@ var question: Dictionary = {}
 ## Cues done and cues passed in this reading.
 var kept := 0
 var passed := 0
-var watching := 1
 
 var _view: SubViewport
 var _column: VBoxContainer
@@ -149,7 +147,6 @@ func load_story(which: int) -> void:
 	question = {}
 	kept = 0
 	passed = 0
-	watching = 1
 	_next = 0
 	_scroll = 0.0
 	_left = 0.0
@@ -157,7 +154,6 @@ func load_story(which: int) -> void:
 	for old: Node in _column.get_children():
 		_column.remove_child(old)
 		old.queue_free()
-	var again := was_read()
 	for block: Dictionary in _data():
 		var text: String
 		var tint := INK
@@ -168,7 +164,7 @@ func load_story(which: int) -> void:
 			text = block.ask
 			tint = ORANGE
 		else:
-			text = block.again if again and block.has("again") else block.say
+			text = block.say
 		_blocks.append(_line(text, tint))
 	_draw()
 	asked.emit([])
@@ -244,9 +240,6 @@ func _reach(i: int) -> void:
 	var block: Dictionary = _data()[i]
 	if block.has("cue"):
 		passed += 1
-	if block.has("watching"):
-		watching = int(block.watching)
-		_count.text = "WATCHING  %d" % watching
 	if block.has("ask"):
 		question = block
 		_left = PATIENCE
@@ -264,7 +257,7 @@ func _end() -> void:
 func _draw() -> void:
 	_column.position.y = LINE + 40.0 - _scroll
 	_header.text = "%d  %s" % [story + 1, slug()]
-	_count.text = "WATCHING  %d" % watching if running or _scroll > 0.0 else "SPEED  %d" % (speed + 1)
+	_count.text = "SPEED  %d" % (speed + 1)
 	_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	_still = 4 # The layout settles over a few frames.
 

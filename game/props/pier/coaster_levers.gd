@@ -17,7 +17,7 @@ func _ready() -> void:
 	_brake_arm.rotation.x = LEAN
 	words("GO", 0.085, Vector3(-0.17, 0.66, 0.217), Color("3d3128"), "sign")
 	words("BRAKE", 0.085, Vector3(0.13, 0.66, 0.217), Color("3d3128"), "sign")
-	words("SHE KNOWS THE WAY.", 0.035, Vector3(0, 0.55, 0.217), Color("6a5644"), "sign_light")
+	words("PULL TO SEND.", 0.035, Vector3(0, 0.55, 0.217), Color("6a5644"), "sign_light")
 	send = handle("Send the train", Vector3(0.28, 0.62, 0.42), Vector3(-0.17, 1.2, 0), _pull_send)
 	brake = handle("Let off the brake", Vector3(0.28, 0.62, 0.42), Vector3(0.17, 1.2, 0), _pull_brake)
 	FloorManager.when_complete(_find)
@@ -50,7 +50,7 @@ func _pull_send(_player: Player) -> void:
 	elif _ride.is_on_lift():
 		_ride.hold_chain(not _ride.chain_held)
 	else:
-		Captions.say(self, "She'll be back in a minute.", 2.0)
+		Captions.say(self, "The train will be back in about a minute.", 2.0)
 	fact("coaster_lever")
 
 

@@ -1,18 +1,14 @@
 extends Prop
 ## A straw hive on its bench. The bees are in for the night.
 
-const HEARD: Array[String] = ["They hum in their sleep.", "One of them turned over.", "Forty thousand, and every one content with a single ruler.", "They hum in their sleep."]
-
 var _hum: AudioStreamPlayer3D
-var _listened := 0
 var _near := false
 
 
 func _ready() -> void:
 	_hum = loop("loop_rome_brutus_bees", Vector3(0, 0.8, 0), -17.0, 5.0)
 	handle("Put an ear to the hive", Vector3(0.5, 0.48, 0.48), Vector3(0, 0.82, 0), func(_player: Player) -> void:
-		Captions.say(self, HEARD[_listened % HEARD.size()], 3.0)
-		_listened += 1
+		Captions.say(self, "The bees are humming.", 3.0)
 		var swell := create_tween()
 		swell.tween_property(_hum, ^"volume_db", -5.0, 0.8)
 		swell.tween_interval(2.5)
@@ -32,7 +28,7 @@ func _honey(player: Player) -> void:
 	comb.add_child(body)
 	comb.on_use = func(eater: Player) -> void:
 		Sounds.play(eater, "slurp", Vector3(0, 1.5, -0.2), -14.0, 1.2)
-		Captions.say(eater, "“Honey-heavy” is the word for it.", 3.0)
+		Captions.say(eater, "The honey is thick and tastes of thyme.", 3.0)
 		Hands.of(eater).discard()
 	Hands.of(player).take(comb)
 

@@ -1,7 +1,7 @@
 class_name HauntedLabBones
 extends HauntedProp
-## Bartholomew, a skeleton on a stand. Shake hands, or pose him. He doesn't
-## always keep the pose once nobody is looking.
+## Bartholomew, a skeleton on a stand. Shake hands, or pose him. Once in a
+## while he changes it when nobody is looking.
 
 ## Degrees: head turn, head tilt, then for the left and right arm: shoulder out,
 ## shoulder forward, elbow. Then left and right leg: hip forward, knee.
@@ -9,10 +9,10 @@ const POSES: Dictionary[String, Array] = {
 	"At ease": [0, 0, 8, 0, 12, 8, 0, 12, 0, 0, 0, 0],
 	"The thinker": [12, 14, 8, 0, 15, 14, 52, 118, 0, 0, 0, 0],
 	"A wave": [-10, -4, 8, 0, 12, 118, 10, 52, 0, 0, 0, 0],
-	"How should I know?": [0, -10, 34, 22, 96, 34, 22, 96, 0, 0, 0, 0],
+	"A shrug": [0, -10, 34, 22, 96, 34, 22, 96, 0, 0, 0, 0],
 	"The waltz": [-24, 0, 82, 26, 22, 38, 48, 82, 0, 0, 16, 26],
 	"Hat off": [0, 12, 8, 0, 12, 96, 34, 128, 0, 0, 0, 0],
-	"Off for a stroll": [0, 0, 8, -26, 22, 8, 30, 34, 26, 8, -18, 26],
+	"Walking": [0, 0, 8, -26, 22, 8, 30, 34, 26, 8, -18, 26],
 }
 const BONE := "haunted_bone"
 const NECK := 1.5
@@ -37,7 +37,7 @@ func _ready() -> void:
 	handle("Pose Bartholomew", Vector3(0.5, 0.75, 0.3), Vector3(0, 1.5, 0), func(_by: Player) -> void:
 		take_pose(pose + 1)
 		Captions.say(self, POSES.keys()[pose] + "."))
-	HauntedHouse.behind_back(self, 45.0, Vector3(0, 1.3, 0), func() -> void:
+	HauntedHouse.behind_back(self, 300.0, Vector3(0, 1.3, 0), func() -> void:
 		var house := HauntedHouse.of(self)
 		if house.is_restless() and house.distance(global_position) < 14.0 and randf() < 0.5:
 			take_pose(randi() % POSES.size(), true))
@@ -96,7 +96,7 @@ func _shake(_by: Player) -> void:
 	_tween.tween_method(func(t: float) -> void: _apply(_between(out, start, t)), 0.0, 1.0, 0.5).set_trans(Tween.TRANS_SINE)
 	_jaw.rotation.x = 0.25
 	create_tween().tween_property(_jaw, ^"rotation:x", 0.04, 0.8).set_trans(Tween.TRANS_BOUNCE)
-	Captions.say(self, ["A firm grip. Cold, but firm.", "He holds on a moment longer than is usual.", "A tag on his wrist: BARTHOLOMEW. DO NOT LEND."][randi() % 3])
+	Captions.say(self, "The tag on his wrist says BARTHOLOMEW.")
 
 
 static func _between(a: Array, b: Array, t: float) -> Array:

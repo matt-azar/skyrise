@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ea57def5316be2db2b52d71973b9223f as 12bc1a5289c26584999ebcd7e6a3d672
+
+[ext_resource type="Script" path="res://game/props/casino/pool_prints.gd" id="ext_1"]
+
+[node name="CasinoPoolPrints" type="StaticBody3D" unique_id=1997879691]
+script = ExtResource("ext_1")

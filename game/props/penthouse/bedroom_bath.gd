@@ -91,11 +91,11 @@ func _ready() -> void:
 		seat.prompt = "Get in the bath"
 		seat.used.connect(func(_player: Player) -> void:
 			if level > 0.3:
-				Captions.say(self, "Exactly warm enough." if not _sat else "The water makes room.")
+				Captions.say(self, "The water is warm.")
 				_sat = true
 				_time = 0.0
 			else:
-				Captions.say(self, "Dry, and surprisingly comfortable."))
+				Captions.say(self, "The bath is empty and dry."))
 	_show()
 
 
@@ -134,7 +134,7 @@ func _process(delta: float) -> void:
 	if running and plugged and level >= 1.0: # An old house with good manners.
 		sound(S + "tap", _wheel.position, -10.0, 0.9)
 		_run(false)
-		Captions.say(self, "The tap turns itself off at the line.")
+		Captions.say(self, "The bath is full.")
 	if before != level:
 		_show()
 	_time += delta
@@ -198,11 +198,11 @@ func _show() -> void:
 
 func _add_bubbles(_player: Player) -> void:
 	if level < 0.08:
-		Captions.say(self, "It could use some water first.")
+		Captions.say(self, "The bath needs water first.")
 		return
 	sound("slurp", Vector3(-0.2, 0.6, 0.4), -14.0, 0.7)
 	if bubbles >= 1.0:
-		Captions.say(self, "That is as many bubbles as there are.")
+		Captions.say(self, "The bath is full of bubbles already.")
 		return
 	var from := bubbles
 	create_tween().tween_method(func(now: float) -> void:

@@ -1,6 +1,6 @@
 extends Prop
-## The keepers' table: a log book and a game of checkers. The other player only
-## moves while nobody is looking.
+## The keepers' table: a log book and a game of checkers. The player
+## moves the pieces of both sides.
 
 const SQUARE := 0.04
 const TOP := 0.774
@@ -14,15 +14,13 @@ const GAME: Array[Array] = [
 const LIGHT := Color("e7d9b4")
 const DARK := Color("7a2320")
 
-## How many moves have been made. The player makes the even ones.
+## How many moves have been made.
 var played := 0
 
-## Square to true for the player's pieces.
+## Square to true for the light pieces.
 var _pieces: Dictionary[int, bool] = {}
 var _men: MultiMeshInstance3D
 var _board: Interactable
-var _unseen := 0.0
-var _news := false
 
 
 func _ready() -> void:
@@ -48,7 +46,7 @@ func _ready() -> void:
 	_men.multimesh = many
 	_men.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	add_child(_men)
-	_board = handle("Make your move", Vector3(0.36, 0.06, 0.36), Vector3(0, TOP + 0.02, 0), func(_player: Player) -> void: play_one())
+	_board = handle("Make a move", Vector3(0.36, 0.06, 0.36), Vector3(0, TOP + 0.02, 0), func(_player: Player) -> void: play_one())
 	_board.name = "Checkers"
 	var log_book := Document.new()
 	log_book.name = "Log"
@@ -65,49 +63,21 @@ func _ready() -> void:
 	_set_up()
 
 
+## Makes the next move of the game, or sets up again after the last one.
 func play_one() -> void:
 	if played >= GAME.size():
-		Captions.say(self, "Good game. The pieces go back by themselves, later.")
+		played = 0
+		_set_up()
+		_board.prompt = "Make a move"
 		return
-	if played % 2 == 1:
-		Captions.say(self, "It isn't your turn. Nobody else seems to be playing.")
-		return
-	_move()
-	_unseen = 0.0
-	fact("aquarium_checkers_moved")
-
-
-## Taken back and forth by the player and by the other one.
-func _move() -> void:
 	_apply(played)
 	played += 1
 	_show()
 	sound("click", Vector3(0, TOP, 0), -8.0, 0.7)
-
-
-func _process(delta: float) -> void:
-	if played % 2 == 0 and played < GAME.size():
-		if _news and KeepersKit.near(self, 1.8) and get_viewport().get_camera_3d().is_position_in_frustum(global_position + Vector3.UP * TOP):
-			_news = false
-			Captions.say(self, "A piece has moved.")
-		return
-	var camera := get_viewport().get_camera_3d()
-	if camera == null:
-		return
-	var watched := KeepersKit.near(self, 14.0) and camera.is_position_in_frustum(global_position + Vector3.UP * TOP)
-	_unseen = 0.0 if watched else _unseen + delta
-	if _unseen > 6.0:
-		_unseen = 0.0
-		_other_moves()
-
-
-func _other_moves() -> void:
-	if played >= GAME.size():
-		played = 0
-		_set_up()
-	else:
-		_move()
-	_news = true
+	fact("aquarium_checkers_moved")
+	if played == GAME.size():
+		Captions.say(self, "The game is over.")
+		_board.prompt = "Set up the pieces"
 
 
 func capture() -> Variant:
@@ -117,8 +87,7 @@ func capture() -> Variant:
 func restore(state: Variant) -> void:
 	played = clampi(int(state), 0, GAME.size())
 	_set_up()
-	if played % 2 == 1 or played == GAME.size():
-		_other_moves()
+	_board.prompt = "Set up the pieces" if played == GAME.size() else "Make a move"
 
 
 func _set_up() -> void:

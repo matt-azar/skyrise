@@ -21,7 +21,8 @@ func path() -> String:
 
 func reset() -> void:
 	data = {"version": VERSION, "player": {}, "floors": {}, "stations": {}, "facts": {},
-			"moved": Building.moved().map(func(move: Dictionary) -> String: return move.floor)}
+			"moved": Building.moved().map(func(move: Dictionary) -> String: return move.floor)
+			+ Building.moved().map(func(move: Dictionary) -> String: return _visits_of(move))}
 
 
 func section(id: String) -> Dictionary:
@@ -51,6 +52,7 @@ func read() -> bool:
 func _follow_moves() -> void:
 	var done: Array = data.get_or_add("moved", [])
 	for move: Dictionary in Building.moved():
+		_move_visits(move, done)
 		if move.floor in done:
 			continue
 		done.append(move.floor)
@@ -68,6 +70,27 @@ func _follow_moves() -> void:
 		var player := section("player")
 		if int(player.get("level", 0)) == int(move.from):
 			player["level"] = int(move.to)
+
+
+## Moves the count of visits too, or the floor that comes to the old level would
+## seem visited. Listed as done by itself, because older saves moved without it.
+func _move_visits(move: Dictionary, done: Array) -> void:
+	if _visits_of(move) in done:
+		return
+	done.append(_visits_of(move))
+	var facts := section("facts")
+	var from := "floor_entered:%d" % int(move.from)
+	var to := "floor_entered:%d" % int(move.to)
+	if facts.has(from):
+		if facts.has(to):
+			facts[to].value = int(facts[to].value) + int(facts[from].value)
+		else:
+			facts[to] = facts[from]
+		facts.erase(from)
+
+
+func _visits_of(move: Dictionary) -> String:
+	return "%s visits" % move.floor
 
 
 func write() -> bool:

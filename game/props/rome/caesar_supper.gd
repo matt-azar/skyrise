@@ -3,9 +3,9 @@ extends Prop
 ## The dish in the middle of the table, for sharing: bread, figs, olives and one large fish.
 
 const SAID: Dictionary[String, Array] = {
-	"bread": ["Bread, scored in eight. Somebody has counted the guests.", "Still warm.", "One piece is left. Everyone looks at it. Nobody takes it."],
-	"figs": ["A fig from Tusculum.", "Another. They are very good.", "There were eight figs."],
-	"olives": ["An olive. The stones go in the little dish.", "An olive. You keep the stone, like evidence.", "An olive."],
+	"bread": ["The bread is scored into eight pieces.", "The bread is still warm.", "There is one piece left."],
+	"figs": ["The figs are from Tusculum.", "The figs are very good.", "That was the last fig."],
+	"olives": ["The stones go in the little dish.", "The olives are salty.", "The olives are salty."],
 }
 
 var eaten: Dictionary[String, int] = {"bread": 0, "figs": 0, "olives": 0}
@@ -41,7 +41,7 @@ func eat(what: String) -> void:
 	var left := _pieces[what].size() - eaten[what]
 	if left <= (1 if what == "bread" else 0):
 		eaten[what] = 0
-		Captions.say(self, SAID.bread[2] if what == "bread" else "The dish is full again. You were looking at the ceiling.", 3.6)
+		Captions.say(self, SAID.bread[2] if what == "bread" else "The dish has been filled again.", 3.6)
 		_refill()
 		return
 	eaten[what] += 1

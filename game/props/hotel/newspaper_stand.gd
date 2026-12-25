@@ -3,7 +3,7 @@ extends Prop
 ## A turning stand with The Evening Lantern on every side. Two of its sides hold
 ## a later edition.
 
-const EDITIONS: Array[Array] = [["newspaper", "Lights Seen in\nEmpty Tower"], ["newspaper_late", "Guest Arrives\nat Evenholm"]]
+const EDITIONS: Array[Array] = [["newspaper", "Lights Seen in\nEmpty Tower"], ["newspaper_late", "Bridge Toll to\nRise in March"]]
 
 var side := 0
 

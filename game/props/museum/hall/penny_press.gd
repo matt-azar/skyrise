@@ -3,8 +3,8 @@ extends Prop
 
 const TURNS := 3.0
 const DESIGNS: Array[Array] = [
-	["Triceratops", "I met the old one"], ["Ammonite", "Round and round since the Devonian"],
-	["Moth", "Always the last light on"], ["Tower", "Levels 6 and 7. Going up"],
+	["Triceratops", "Triceratops horridus"], ["Ammonite", "Exiteloceras jenneyi"],
+	["Moth", "Luna moth"], ["Tower", "Levels 6 and 7"],
 ]
 
 var design := 0

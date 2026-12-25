@@ -1,23 +1,16 @@
 extends Prop
 ## Five sheep in the shop window and a fence for them to jump. The board counts.
-## When someone naps for the third time they come over to see.
-
-const Bed := preload("res://game/props/mall/beds/bed.gd")
 
 var count := 4812
-## Where the sheep are: 0 is home, 1 is around a bed, 2 is home but for one.
-var away := 0
 
 var _sheep: Array[Node3D] = []
 var _order: Array[int] = [0, 1, 2, 3, 4]
 var _board: Label3D
 var _busy := false
-var _bed := -1
 
 
 func _ready() -> void:
 	remember()
-	add_to_group(&"mall_sheep")
 	var wool := SurfaceTool.new()
 	wool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var random := RandomNumberGenerator.new()
@@ -63,57 +56,14 @@ func _ready() -> void:
 
 
 func capture() -> Variant:
-	return {"count": count, "away": away, "bed": _bed, "order": _order}
+	return {"count": count, "order": _order}
 
 
 func restore(state: Variant) -> void:
 	count = int(state.count)
 	_order.assign((state.order as Array).map(func(n: Variant) -> int: return int(n)))
-	away = int(state.away)
-	_bed = int(state.bed)
-	_count()
-	FloorManager.when_complete(_settle)
-
-
-func _settle() -> void:
-	if away == 1:
-		for bed: Node in get_tree().get_nodes_in_group(&"mall_bed"):
-			if bed.get(&"kind") == _bed:
-				gather(bed)
-				return
-	go_home(away == 2)
-
-
-## Everyone round a bed, looking at whoever is in it.
-func gather(bed: Node3D) -> void:
-	away = 1
-	_bed = bed.get(&"kind")
-	var top: float = Bed.KINDS[_bed][1]
-	var spots: Array[Vector3] = [Vector3(-0.42, top, 0.72), Vector3(0.0, top, 0.78), Vector3(0.42, top, 0.7), Vector3(-0.95, 0, 0.1), Vector3(0.98, 0, 0.35)]
-	if _bed == 4:
-		spots = [Vector3(-0.2, top, 0.7), Vector3(0.2, top, 0.74), Vector3(-0.9, 0, 0.5), Vector3(-1.0, 0, -0.1), Vector3(-0.95, 0, 1.1)]
-	for i: int in 5:
-		_sheep[i].global_position = bed.to_global(spots[i] + Vector3.UP * (0.03 if i < 3 else 0.0))
-		var way := bed.to_global(Vector3(0, 0, -0.7)) - _sheep[i].global_position
-		_sheep[i].global_rotation = Vector3(0, atan2(way.x, way.z), 0)
-	count += 5
-	_count()
-
-
-## Back to the window. With `nearly`, one stops at the sales desk.
-func go_home(nearly: bool) -> void:
-	away = 2 if nearly else 0
 	for i: int in 5:
 		_sheep[_order[i]].position = _home(i)
-		_sheep[_order[i]].rotation = Vector3(0, PI / 2.0, 0)
-	if nearly:
-		var desk := get_tree().get_first_node_in_group(&"mall_beds_phone") as Node3D
-		if desk != null:
-			var stray := _sheep[_order[4]]
-			stray.global_position = desk.to_global(Vector3(-0.1, 0.56, -0.66))
-			stray.global_rotation = Vector3(0, desk.global_rotation.y, 0)
-	if nearly:
-		count += 311
 	_count()
 
 
@@ -125,9 +75,6 @@ func _home(place: int) -> Vector3:
 func _jump() -> void:
 	sound("button", Vector3(-1.75, 1.0, -0.2), -6.0)
 	if _busy:
-		return
-	if away == 1:
-		Captions.say(self, "There is nobody left to count.")
 		return
 	_busy = true
 	var jumper := _sheep[_order[0]]
@@ -149,14 +96,9 @@ func _jump() -> void:
 	_order.assign(next)
 	var walk := create_tween().set_parallel()
 	for i: int in 5:
-		if i == 4 and away == 2: # The stray stays where it is.
-			pass
 		walk.tween_property(_sheep[_order[i]], "position", _home(i), 0.7).set_trans(Tween.TRANS_SINE)
-	away = 0
 	await walk.finished
 	_busy = false
-	if count % 100 == 57:
-		Captions.say(self, "You could stop now. You could stop any time.")
 
 
 func _count() -> void:

@@ -1,0 +1,390 @@
+{
+  "craps": {
+    "name": "guide to craps",
+    "style": "menu",
+    "size": [
+      0.3,
+      0.42
+    ],
+    "pages": [
+      [
+        {
+          "title": "Craps",
+          "center": true,
+          "points": 84
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Put a chip on the PASS LINE. Pick up the dice and throw them against the far wall."
+        },
+        {
+          "text": "On the first roll, 7 or 11 wins and 2, 3 or 12 loses. Any other number becomes your point."
+        },
+        {
+          "text": "Keep throwing. If you roll the point again before a 7, you win. If you roll a 7 first, you lose."
+        },
+        {
+          "gap": 10
+        },
+        {
+          "text": "Once there is a point, you can add free odds behind your line bet, up to double. Odds pay the true odds, with no advantage to the house."
+        },
+        {
+          "small": "Other bets are on the next page.",
+          "center": true
+        }
+      ],
+      [
+        {
+          "title": "Other bets",
+          "points": 60
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Come",
+              "A pass bet made after the point"
+            ],
+            [
+              "Don't pass",
+              "Wins when the pass line loses. 12 is a push"
+            ],
+            [
+              "Field",
+              "One roll. 5, 6, 7 and 8 lose"
+            ],
+            [
+              "Place",
+              "Your number before a 7"
+            ],
+            [
+              "Hardways",
+              "The number as a pair, before a 7"
+            ],
+            [
+              "Center",
+              "One-roll bets at longer odds"
+            ]
+          ]
+        },
+        {
+          "gap": 8
+        },
+        {
+          "small": "Place bets and hardways are off until there is a point. A hardway also loses if its number comes up any other way."
+        }
+      ]
+    ]
+  },
+  "strategy": {
+    "name": "basic strategy",
+    "style": "plain",
+    "size": [
+      0.14,
+      0.196
+    ],
+    "pages": [
+      [
+        {
+          "title": "Basic strategy",
+          "points": 52
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "You hold",
+              "What to do"
+            ],
+            [
+              "8 or less",
+              "Hit"
+            ],
+            [
+              "9",
+              "Double on 3 to 6"
+            ],
+            [
+              "10",
+              "Double on 2 to 9"
+            ],
+            [
+              "11",
+              "Double on 2 to 10"
+            ],
+            [
+              "12 to 16",
+              "Stand on 2 to 6, hit on 7 and up"
+            ],
+            [
+              "17 and up",
+              "Stand"
+            ]
+          ]
+        },
+        {
+          "small": "12 is the exception: hit it on 2 and 3 too."
+        }
+      ],
+      [
+        {
+          "title": "Soft hands and pairs",
+          "points": 52
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "You hold",
+              "What to do"
+            ],
+            [
+              "Soft 17 or less",
+              "Hit"
+            ],
+            [
+              "Soft 18",
+              "Stand, but hit on 9, 10"
+            ],
+            [
+              "Soft 19, 20",
+              "Stand"
+            ],
+            [
+              "Aces, eights",
+              "Always split"
+            ],
+            [
+              "Fives, tens",
+              "Never split"
+            ],
+            [
+              "Other pairs",
+              "Split on 2 to 6"
+            ]
+          ]
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Do not take insurance."
+        },
+        {
+          "small": "You may use this card at the table."
+        }
+      ]
+    ]
+  },
+  "ledger": {
+    "name": "pit ledger",
+    "style": "typed",
+    "size": [
+      0.2,
+      0.27
+    ],
+    "pages": [
+      [
+        {
+          "title": "Players' ledger",
+          "points": 50
+        },
+        {
+          "small": "Pit, main floor. L. Quill"
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Player",
+              "Game",
+              "Result"
+            ],
+            [
+              "Mr. Abbott",
+              "craps",
+              "-400"
+            ],
+            [
+              "The Hansens",
+              "roulette",
+              "-60"
+            ],
+            [
+              "Dr. Okafor",
+              "blackjack",
+              "+45"
+            ],
+            [
+              "Mr. Pickett",
+              "craps",
+              "-15"
+            ],
+            [
+              "Miss Vale",
+              "roulette",
+              "+20"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "title": "Players' ledger",
+          "points": 50
+        },
+        {
+          "small": "Pit, main floor. L. Quill"
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Player",
+              "Game",
+              "Result"
+            ],
+            [
+              "Mr. Abbott",
+              "craps",
+              "-120"
+            ],
+            [
+              "Ivy",
+              "blackjack",
+              "+140"
+            ],
+            [
+              "The Hansens",
+              "blackjack",
+              "+30"
+            ],
+            [
+              "Ivy",
+              "craps",
+              "+910"
+            ],
+            [
+              "Mr. Abbott",
+              "blackjack",
+              "-45"
+            ],
+            [
+              "Ivy",
+              "roulette",
+              "+1,750"
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  "memo": {
+    "name": "memo from Mr. Marlowe",
+    "style": "letter",
+    "size": [
+      0.16,
+      0.21
+    ],
+    "pages": [
+      [
+        {
+          "title": "The Desert Comet",
+          "center": true,
+          "points": 52
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Lena,",
+          "points": 34
+        },
+        {
+          "text": "The speakers at the tables are installed. Please record the calls for craps, roulette and blackjack this week, and the announcements for the floor. Read each line twice.",
+          "points": 34
+        },
+        {
+          "text": "The ivory dice in your drawer are loaded. Keep them off the tables.",
+          "points": 34
+        },
+        {
+          "hand": "Gus Marlowe",
+          "points": 60
+        }
+      ]
+    ]
+  },
+  "kept": {
+    "name": "card",
+    "style": "deco",
+    "size": [
+      0.16,
+      0.1
+    ],
+    "pages": [
+      [
+        {
+          "gap": 24
+        },
+        {
+          "title": "Reserved",
+          "center": true,
+          "points": 88
+        }
+      ]
+    ]
+  },
+  "limits": {
+    "name": "house rules",
+    "style": "menu",
+    "size": [
+      0.3,
+      0.38
+    ],
+    "pages": [
+      [
+        {
+          "title": "House rules",
+          "center": true,
+          "points": 72
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Bet limits are printed on each table."
+        },
+        {
+          "text": "The tables deal automatically. Please keep your hands off the cards."
+        },
+        {
+          "text": "Players with fewer than 5 chips receive a new rack against a marker."
+        },
+        {
+          "text": "There are no clocks on this floor."
+        },
+        {
+          "gap": 12
+        },
+        {
+          "small": "G. Marlowe, proprietor",
+          "center": true
+        }
+      ]
+    ]
+  }
+}

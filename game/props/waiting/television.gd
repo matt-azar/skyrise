@@ -1,6 +1,5 @@
 extends Prop
-## Bolted up high, so that nobody can change the channel. The knob comes off in
-## your hand if you stand on something, so it was replaced by a cord.
+## The television, on a high bracket. A cord changes the channel.
 
 const SCENES: Array[float] = [6.5, 7.5, 11.5, 8.0, 12.5, 9.5, 9.5]
 const PIXELS := Vector2i(640, 480)
@@ -83,7 +82,7 @@ func _choose(to: int) -> void:
 			_film = WaitingFilm.new()
 			_panel.put(_film)
 		2:
-			Captions.say(self, "(Channel two is the hall. You aren't on it.)")
+			Captions.say(self, "(Channel 2 is the camera in the hall.)")
 		3:
 			_panel.put(Card.new())
 	_wait = 0.0

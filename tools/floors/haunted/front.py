@@ -208,7 +208,7 @@ PLACED = on(1,
     P("front_lantern", "haunted_front_lantern", 0, FACE - 0.72, y=2.27),
     P("front_door", "haunted_front_door", 0, 7.3, 180),
     P("front_pull", "haunted_front_pull", 0.86, FACE - 0.05, 180, y=1.25),
-    P("front_hours", "haunted_front_words", -0.98, FACE - 0.035, 180, y=1.72, lines=["Hours", "Always"], heights=[0.06, 0.075], color="e2d8bc", font="script"),
+    P("front_hours", "haunted_front_words", -0.98, FACE - 0.035, 180, y=1.72, lines=["Hours", "Day and night"], heights=[0.06, 0.075], color="e2d8bc", font="script"),
 )
 # Shutters hang on both sides of the ground windows. Two of them never shut properly.
 for i, x in enumerate(GROUND_WINDOWS):

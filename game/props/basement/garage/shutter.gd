@@ -10,7 +10,6 @@ const MOST := 0.2
 var _curtain: Node3D
 var _lifting: Tween
 var _light: OmniLight3D
-var _tries := 0
 
 
 func _ready() -> void:
@@ -42,7 +41,6 @@ func _ready() -> void:
 func _on_used(_player: Player) -> void:
 	if _lifting != null and _lifting.is_running():
 		return
-	_tries += 1
 	sound("garage_shutter", Vector3(0, 0.5, 0), 0.0, randf_range(0.94, 1.05))
 	_lifting = create_tween()
 	_lifting.tween_property(_curtain, "position:y", MOST, 0.7).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
@@ -51,10 +49,4 @@ func _on_used(_player: Player) -> void:
 	_lifting.tween_property(_curtain, "position:y", REST, 0.22).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
 	_lifting.parallel().tween_property(_light, "light_energy", 1.1, 0.22)
 	_lifting.tween_callback(sound.bind("garage_thud", Vector3(0, 0.1, 0), -4.0))
-	var said: Array[String] = [
-		"Cold air. Morning, by the look of it.",
-		"No traffic. No feet. Just the light.",
-		"It gives as much as before, and no more.",
-		"Somebody on the other side lets go first.",
-	]
-	Captions.say(self, said[mini(_tries, said.size()) - 1])
+	Captions.say(self, "The shutter is locked. It lifts only a few inches.")

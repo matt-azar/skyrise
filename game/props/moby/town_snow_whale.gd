@@ -8,7 +8,7 @@ extends Prop
 
 const PARTS := 5
 const EVERY := 20.0
-const CHANCE := 0.22
+const CHANCE := 0.03
 ## How it lies at each step: place and yaw in degrees.
 const LIES: Array[Vector3] = [Vector3(0, 0, 8), Vector3(0.06, 0.05, -24), Vector3(0.16, 0.2, -58)]
 
@@ -56,7 +56,7 @@ func _ready() -> void:
 	for side: float in [-1.0, 1.0]:
 		slide.rounded(Vector3(0.1, 0.07, 0.98), 0.03, Vector3(0.2 + side * 0.3, 0.02, 0.42), snowy, Vector3(0, 12, 0))
 	_groove = part(slide.build(), Vector3.ZERO)
-	_look = handle("Look it in the eye", Vector3(0.5, 0.34, 0.6), Vector3(-0.55, 0.24, 0), _stare, _whale)
+	_look = handle("Look at its eyes", Vector3(0.5, 0.34, 0.6), Vector3(-0.55, 0.24, 0), _stare, _whale)
 	_handle = handle("Pat on more snow", Vector3(1.0, 0.4, 0.7), Vector3(0.05, 0.2, 0), _pat)
 	var timer := Timer.new()
 	timer.wait_time = EVERY
@@ -83,7 +83,6 @@ func stir() -> bool:
 	step += 1
 	if step >= LIES.size():
 		made = 0
-		sound("moby_town_plunge", Vector3(0.2, -1.0, 1.2), -14.0, 0.8)
 	_show()
 	return true
 
@@ -120,12 +119,12 @@ func _grow() -> void:
 	made = mini(made + 1, PARTS)
 	sound("moby_town_pack", Vector3(0, 0.3, 0), -6.0, randf_range(0.92, 1.08))
 	if made == PARTS:
-		Captions.say(self, "There. A right good one, though it is a sperm.")
+		Captions.say(self, "The snow whale is finished.")
 	_show()
 
 
 func _stare(_player: Player) -> void:
-	Captions.say(self, ["Coal, and a thumb’s width of snow over it for a lid.", "It is looking at the ship.", "It is looking at the water."][mini(step, 2)])
+	Captions.say(self, "Its eyes are two lumps of coal.")
 
 
 func _show() -> void:

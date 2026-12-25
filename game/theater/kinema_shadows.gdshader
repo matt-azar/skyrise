@@ -6,8 +6,8 @@ render_mode unshaded, cull_disabled, shadows_disabled;
 uniform sampler2D figures : filter_linear_mipmap;
 uniform sampler2D town : filter_linear_mipmap;
 uniform vec2 size = vec2(0.92, 0.56);
-uniform vec4 shadows[4]; // Middle, size, turn.
-uniform vec4 looks[4]; // Which figure, softness, darkness, facing.
+uniform vec4 shadows[3]; // Middle, size, turn.
+uniform vec4 looks[3]; // Which figure, softness, darkness, facing.
 uniform float flame = 1.0;
 varying vec2 spot;
 
@@ -45,7 +45,7 @@ void fragment() {
 	color *= 1.15 * exp(-dot(out_by, out_by) * 3.4) * flame;
 	color *= 0.97 + 0.03 * sin(spot.x * 2400.0) * sin(spot.y * 2400.0);
 	float dark = textureLod(town, vec2(at.x, 1.0 - clamp(at.y * 0.94, 0.0, 1.0)), 0.6).r * 0.88;
-	for (int i = 0; i < 4; i++) {
+	for (int i = 0; i < 3; i++) {
 		dark = max(dark, figure(i));
 	}
 	color *= 1.0 - dark * 0.965;

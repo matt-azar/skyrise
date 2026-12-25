@@ -58,7 +58,7 @@ func roll(finger: int) -> void:
 	if false not in rolled:
 		SecurityIntake.of(self).finish(&"fingers")
 		if is_new:
-			Captions.say(self, "All ten match a card already on file. That card is from 1931.")
+			Captions.say(self, "All ten prints are on the card.")
 	else:
 		while rolled[_at]:
 			_at = (_at + 1) % 10
@@ -80,7 +80,7 @@ func _on_pressed(event: InputEvent) -> void:
 
 func _take_card() -> void:
 	if true not in rolled or _busy:
-		Captions.say(self, "The card is blank. So is everybody, at first.")
+		Captions.say(self, "The card is still blank.")
 		return
 	var player := _station.player
 	_station.leave()
@@ -92,8 +92,6 @@ func _take_card() -> void:
 	BackRoomArt.add(page, PIXELS, Vector2(0.24, 0.15), Vector3(0, 0, 0.002), func(canvas: Control) -> void: _draw_card(canvas, copy, -1), 0.12)
 	held.pose = Transform3D(Basis(Vector3.RIGHT, 1.3), Vector3(0.12, -0.12, -0.32))
 	held.data = {"metal": false}
-	held.verb = "Look closer"
-	held.on_use = func(looker: Player) -> void: Captions.say(looker, "The ridges look like a floor plan. Level 47, roughly.")
 	Hands.of(player).take(held)
 	rolled.fill(false)
 	_at = 0
@@ -108,8 +106,8 @@ func _paint(canvas: Control) -> void:
 func _draw_card(canvas: Control, shown: Array, cursor: int) -> void:
 	var ink := Color("22302c")
 	canvas.draw_rect(Rect2(Vector2.ZERO, PIXELS), Color("efe8d2"))
-	BackRoomArt.write(canvas, "FINGERS", Vector2(30, 32), 34, ink, "sign", false)
-	BackRoomArt.write(canvas, "Ten, or as many as apply", Vector2(400, 34), 24, ink, "typed", false)
+	BackRoomArt.write(canvas, "FINGERPRINTS", Vector2(30, 32), 34, ink, "sign", false)
+	BackRoomArt.write(canvas, "Building Security, Form 12", Vector2(400, 34), 24, ink, "typed", false)
 	for i: int in 10:
 		var area := Rect2(20 + (i % 5) * 153, 62 + i / 5 * 216, 146, 206)
 		if i == cursor:

@@ -1,14 +1,10 @@
 extends Prop
-## An old diving dress on a stand. The helmet can be knocked on, and once, only
-## once, it knocks back.
+## An old diving dress on a stand. The helmet can be knocked on.
 
 const HEAD := Vector3(0, 1.79, 0)
 
-var _answered := false
-
 
 func _ready() -> void:
-	remember()
 	var cloth := ShopMesh.new()
 	var tan := Color("ffffff")
 	var worn := Color("c4b49a")
@@ -79,16 +75,3 @@ func _build_helmet() -> void:
 
 func _knock(_player: Player) -> void:
 	sound("aquarium_helmet_knock", HEAD, -3.0)
-	if _answered:
-		return
-	_answered = true
-	await get_tree().create_timer(2.8, false).timeout
-	sound("aquarium_helmet_knock", HEAD, -5.0, 0.84)
-
-
-func capture() -> Variant:
-	return _answered
-
-
-func restore(state: Variant) -> void:
-	_answered = bool(state)

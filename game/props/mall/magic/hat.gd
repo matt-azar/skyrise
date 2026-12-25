@@ -5,8 +5,8 @@ const Kit := preload("res://game/props/mall/magic/kit.gd")
 const Novelty := preload("res://game/props/mall/magic/novelty.gd")
 const ORDER: Array[String] = ["flowers", "scarf", "chicken", "egg", "note", "clock", "hat", "carrot"]
 const WORDS := {
-	"flowers": "Paper flowers. Slightly crushed.", "scarf": "A scarf. It is tied to another scarf.", "chicken": "A rubber chicken. It was expecting someone else.",
-	"egg": "An egg, still warm.", "clock": "An alarm clock.", "hat": "A smaller hat.", "carrot": "Half a carrot.", "note": "A note, in very small handwriting."}
+	"flowers": "Paper flowers.", "scarf": "A row of scarves tied together.", "chicken": "A rubber chicken.",
+	"egg": "An egg.", "clock": "An alarm clock.", "hat": "A smaller hat.", "carrot": "Half a carrot.", "note": "A note."}
 
 var pulls := 0
 
@@ -73,9 +73,9 @@ func _wobble() -> void:
 func _note() -> Held:
 	var held := Held.new(&"mall_hat_note", "Small note", Vector3(0.09, 0.005, 0.07))
 	box(Vector3(0.1, 0.0008, 0.066), Vector3(0, 0.001, 0), "#f4ecd0 r0.9", held)
-	var line := words("Please knock.\nSome of us work nights.", 0.0095, Vector3(0, 0.002, 0), Color("30304a"), "hand", held)
+	var line := words("Pay at the counter.\nTricks can't be returned.", 0.0095, Vector3(0, 0.002, 0), Color("30304a"), "hand", held)
 	line.rotation.x = -PI / 2.0
 	held.pose = Transform3D(Basis.from_euler(Vector3(1.15, 0, 0.05)), Vector3(0.05, -0.08, -0.22))
 	held.verb = "Read"
-	held.on_use = func(_player: Player) -> void: Captions.say(held, "\"Please knock. Some of us work nights.\"")
+	held.on_use = func(_player: Player) -> void: Captions.say(held, "\"Pay at the counter. Tricks can't be returned.\"")
 	return held

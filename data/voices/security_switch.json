@@ -1,13 +1,12 @@
 {
   "lines": {
-    "time": {"voice": "bf_emma", "effect": "phone", "text": "At the tone, the time will be later."},
-    "line_test": {"voice": "am_michael", "effect": "phone", "text": "Line test. One, two, three, four, five, six, seven, eight. Eight lines. Do not wait for nine."},
+    "time": {"voice": "bf_emma", "effect": "phone", "text": "The talking clock is being repaired. Please ask at the front desk for the time."},
+    "line_test": {"voice": "am_michael", "effect": "phone", "text": "Line test. One, two, three, four, five, six, seven, eight. The test is finished."},
     "ringback": {"voice": "bf_emma", "effect": "phone", "text": "Please hang up. This telephone will ring."},
-    "called_back": {"voice": "bf_emma", "effect": "phone", "text": "Your telephone is working. So is the one you are calling from. They are not the same telephone."},
-    "the_watch": {"voice": "am_adam", "effect": "phone", "text": "Night watch. Nobody's here. If it's about the chair, we know about the chair.", "speed": 0.95},
-    "supplies": {"voice": "af_sarah", "effect": "phone", "text": "Supplies. You are allowed one pencil. You have had it."},
-    "tier_five": {"voice": "af_nicole", "effect": "phone", "text": "Hello, tier five. Yes, we can see you. You're the one with the telephone.", "speed": 0.9},
-    "ivy": {"voice": "af_nicole", "effect": "phone", "text": "Oh, you dialed it. I've left a light on for you.", "speed": 0.88},
-    "nobody": {"voice": "bf_emma", "effect": "phone", "text": "The number you have dialed is a room. Please knock."}
+    "called_back": {"voice": "bf_emma", "effect": "phone", "text": "This is the test call. Your telephone is working. Please hang up."},
+    "the_watch": {"voice": "am_adam", "effect": "phone", "text": "Night watch. The guard is on a round. Please call back in twenty minutes.", "speed": 0.95},
+    "supplies": {"voice": "af_sarah", "effect": "phone", "text": "Supplies. Orders for pencils and paper go out on Fridays."},
+    "roof": {"voice": "af_nicole", "effect": "phone", "text": "Roof. I can hear you, but the line is noisy. Please log it for repair.", "speed": 0.9},
+    "nobody": {"voice": "bf_emma", "effect": "phone", "text": "The number you have dialed is not in use."}
   }
 }

@@ -60,7 +60,7 @@ func _sign() -> void:
 	box(Vector3(0.66, 0.74, 0.004), Vector3(-2.62, 1.35, 0.1365), "#e9dfc6 r0.9")
 	words("THE SENATE", 0.062, Vector3(-2.62, 1.62, 0.141), Color("5b2119"), "serif_bold")
 	words("expects Caesar\nat eight o'clock", 0.056, Vector3(-2.62, 1.45, 0.141), Color("2a211b"), "serif")
-	words("There is to be a crown.\nPlease don't mention it.", 0.038, Vector3(-2.62, 1.26, 0.141), Color("2a211b"), "serif")
+	words("The crown will be\noffered today.", 0.038, Vector3(-2.62, 1.26, 0.141), Color("2a211b"), "serif")
 	words("Decius", 0.075, Vector3(-2.5, 1.1, 0.141), Color("25356b"), "hand")
 
 
@@ -138,7 +138,7 @@ func go_forth() -> void:
 	var robe := _robe()
 	if robe != null and not robe.is_worn() and not _asked:
 		_asked = true
-		Captions.say(self, "In your nightgown? The robe is in the bedroom. Or ask again.", 4.4)
+		Captions.say(self, "You are in your nightgown. The robe is in the bedroom. Use the door again to go as you are.", 4.4)
 		return
 	_playing = true
 	_show()
@@ -164,7 +164,7 @@ func go_forth() -> void:
 		rome.set_storm(maxf(rome.storm, 0.85))
 		rome.tell(&"caesar", {"did": "forth"})
 	await _after(6.5)
-	Captions.say(self, "Everybody goes. The house stands open. The lamps are still lit." if robe == null or robe.is_worn() else "Caesar goes forth in his nightgown. History is polite about it.", 5.5)
+	Captions.say(self, "Caesar and his guests leave for the Senate." if robe == null or robe.is_worn() else "Caesar leaves for the Senate in his nightgown.", 5.5)
 	fact("rome_went_forth")
 	await _after(5.5)
 	Rome.play(self, "2.2")
@@ -197,11 +197,11 @@ func stay() -> void:
 		rome.tell(&"caesar", {"did": "home"})
 	_pipe.play()
 	await _after(6.0)
-	Captions.say(self, "Eight o'clock comes and goes. Somebody knocks, and then does not.", 4.6)
+	Captions.say(self, "Eight o'clock passes. Decius knocks and goes away.", 4.6)
 	await _after(5.6)
-	Captions.say(self, "The rain stops. Somewhere a senator eats his lunch with his own knife.", 5.0)
+	Captions.say(self, "The rain stops. The Senate has gone home.", 5.0)
 	await _after(6.0)
-	Captions.say(self, "It is the fifteenth of March, and nothing happened. The play is three acts shorter." if not RomeCaesarHouse.has_heart(self) else "It is the fifteenth of March, and nothing happened. The beast has its heart, and so does he.", 6.0)
+	Captions.say(self, "It is the evening of the fifteenth of March. Caesar is at home." if not RomeCaesarHouse.has_heart(self) else "It is the evening of the fifteenth of March. Caesar is at home, and the ox has its heart.", 6.0)
 	fact("rome_stayed_home")
 	await _after(6.0)
 	Rome.play(self, "2.2")

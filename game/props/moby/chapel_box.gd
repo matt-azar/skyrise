@@ -3,10 +3,8 @@ extends Prop
 ## The box for widows and orphans, by the door. Coins go in at the slot.
 
 const SAYS: Array[String] = [
-	"One cent, for widows and orphans.",
-	"One cent more.",
-	"It is heavier than you would think, on a street like this.",
-	"One cent. It rings on a button.",
+	"One cent for widows and orphans.",
+	"The box is about half full.",
 ]
 
 @export var slot := Vector3(0, 0.98, 0)
@@ -22,7 +20,7 @@ func _ready() -> void:
 func give() -> void:
 	var hands := Hands.carried(self)
 	if hands != null and hands.id == &"moby_chapel_mitten":
-		Captions.say(self, "They would rather you wore it.")
+		Captions.say(self, "The box is for money only.")
 		return
 	given += 1
 	sound("moby_chapel_coin", slot, -6.0, randf_range(0.95, 1.05))

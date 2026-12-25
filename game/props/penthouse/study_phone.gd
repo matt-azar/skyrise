@@ -166,9 +166,9 @@ func _connect(number: String) -> void:
 		if not await _wait(2.6, mine):
 			return
 		if ring == 3:
-			Captions.say(self, "It rings in the lobby, eighty floors down.", 5.0)
+			Captions.say(self, "The telephone is ringing in the lobby.", 5.0)
 	if lines.is_empty():
-		Captions.say(self, "Nobody picks up. Nobody ever does it so politely.", 5.0)
+		Captions.say(self, "There is no answer.", 5.0)
 		_tone.play()
 		return
 	sound("penthouse_study_receiver", Vector3(0, 0.2, 0.1), -14.0, 1.3)

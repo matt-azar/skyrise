@@ -1,12 +1,12 @@
 {
-  "grey": { "title": "Grey suitcase", "look": "hard", "color": "#7c8287 r0.35", "trim": "airport_aluminum", "lining": "#2d2f36 r0.9", "size": [0.66, 0.22, 0.44], "kg": 13.0, "metal": true, "tag": "Service parts. From nowhere above twelve. To nowhere below fourteen." },
-  "tan": { "title": "Tan suitcase", "look": "leather", "color": "#8f6237 r0.55", "trim": "#5a3a1e r0.5", "lining": "#c9b58e r0.9", "size": [0.6, 0.18, 0.4], "kg": 3.2, "tag": "P. Alder. From Mother. To work." },
-  "red": { "title": "Red suitcase", "look": "hard", "color": "#a3302b r0.3", "trim": "airport_aluminum", "lining": "#e2d3ad r0.95", "size": [0.62, 0.2, 0.42], "kg": 41.0, "tag": "From somewhere warm. Name washed off." },
-  "nest": { "title": "Brown trunk", "look": "trunk", "color": "#4f3626 r0.6", "trim": "#a98a4f r0.35 m0.6", "lining": "#6f2f2f r0.9", "size": [0.7, 0.28, 0.46], "kg": 9.0, "metal": true, "tag": "Contents: one suitcase." },
-  "blue": { "title": "Blue suitcase", "look": "leather", "color": "#2c4568 r0.5", "trim": "#1c2b42 r0.5", "lining": "#b8b4aa r0.9", "size": [0.58, 0.17, 0.38], "kg": 1.1, "tag": "Left. From the left. To the left." },
-  "black": { "title": "Long black case", "look": "leather", "color": "#17171a r0.45", "trim": "#8f9294 r0.35 m0.6", "lining": "#5c1f2a r0.95", "size": [0.86, 0.17, 0.34], "kg": 14.5, "tag": "Musical instrument. Do not play." },
-  "green": { "title": "Green suitcase", "look": "hard", "color": "#3f5a47 r0.35", "trim": "airport_aluminum", "lining": "#d9d2bd r0.9", "size": [0.56, 0.2, 0.4], "kg": 6.0, "metal": true, "tag": "Ticking is normal." },
-  "white": { "title": "White suitcase", "look": "hard", "color": "#d6d1c4 r0.3", "trim": "airport_aluminum", "lining": "#30445c r0.9", "size": [0.6, 0.2, 0.42], "kg": 11.0, "tag": "Frequent passenger. Gate D4 to gate D4." },
-  "box": { "title": "Cardboard box", "look": "box", "color": "#a9835a r0.9", "trim": "#a9835a r0.9", "lining": "#94714b r0.95", "size": [0.5, 0.26, 0.4], "kg": 0.4, "metal": true, "tag": "This way up. An arrow points down." },
-  "yours": { "title": "Suitcase, yours", "look": "leather", "color": "#6b2f3a r0.5", "trim": "#3a1a20 r0.5", "lining": "#d8cdb4 r0.9", "size": [0.62, 0.19, 0.42], "kg": 7.5, "tag": "" }
+  "grey": { "title": "Grey suitcase", "look": "hard", "color": "#7c8287 r0.35", "trim": "airport_aluminum", "lining": "#2d2f36 r0.9", "size": [0.66, 0.22, 0.44], "kg": 13.0, "metal": true, "tag": "Keller Elevator Service, spare parts." },
+  "tan": { "title": "Tan suitcase", "look": "leather", "color": "#8f6237 r0.55", "trim": "#5a3a1e r0.5", "lining": "#c9b58e r0.9", "size": [0.6, 0.18, 0.4], "kg": 3.2, "tag": "P. Alder, flight crew." },
+  "red": { "title": "Red suitcase", "look": "hard", "color": "#a3302b r0.3", "trim": "airport_aluminum", "lining": "#e2d3ad r0.95", "size": [0.62, 0.2, 0.42], "kg": 41.0, "tag": "R. Costa, Lisbon." },
+  "nest": { "title": "Brown trunk", "look": "trunk", "color": "#4f3626 r0.6", "trim": "#a98a4f r0.35 m0.6", "lining": "#6f2f2f r0.9", "size": [0.7, 0.28, 0.46], "kg": 9.0, "metal": true, "tag": "Brandt Luggage, set of samples." },
+  "blue": { "title": "Blue suitcase", "look": "leather", "color": "#2c4568 r0.5", "trim": "#1c2b42 r0.5", "lining": "#b8b4aa r0.9", "size": [0.58, 0.17, 0.38], "kg": 1.1, "tag": "M. Holt, glove samples." },
+  "black": { "title": "Long black case", "look": "leather", "color": "#17171a r0.45", "trim": "#8f9294 r0.35 m0.6", "lining": "#5c1f2a r0.95", "size": [0.86, 0.17, 0.34], "kg": 14.5, "tag": "Concourse D maintenance, walkway spares." },
+  "green": { "title": "Green suitcase", "look": "hard", "color": "#3f5a47 r0.35", "trim": "airport_aluminum", "lining": "#d9d2bd r0.9", "size": [0.56, 0.2, 0.4], "kg": 6.0, "metal": true, "tag": "Harmon Clocks, returns." },
+  "white": { "title": "White suitcase", "look": "hard", "color": "#d6d1c4 r0.3", "trim": "airport_aluminum", "lining": "#30445c r0.9", "size": [0.6, 0.2, 0.42], "kg": 11.0, "tag": "Ordinary Air Lines, gate D4." },
+  "box": { "title": "Cardboard box", "look": "box", "color": "#a9835a r0.9", "trim": "#a9835a r0.9", "lining": "#94714b r0.95", "size": [0.5, 0.26, 0.4], "kg": 0.4, "metal": true, "tag": "Airport Supply Company, display model." },
+  "yours": { "title": "Maroon suitcase", "look": "leather", "color": "#6b2f3a r0.5", "trim": "#3a1a20 r0.5", "lining": "#d8cdb4 r0.9", "size": [0.62, 0.19, 0.42], "kg": 7.5, "tag": "" }
 }

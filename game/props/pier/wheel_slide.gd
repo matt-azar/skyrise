@@ -212,7 +212,7 @@ func _build_foot() -> void:
 	ladder.finished.connect(_wake)
 	handle("Take a mat", Vector3(0.7, 1.15, 0.36), Vector3(-1.32, 0.62, 3.48), _take_mat)
 	# Beside the ladder, wherever he stopped to rest on his way up with the oil.
-	var years: Array[String] = ["W. Oake\nMay '58", "May '61\nlast one", "May '62", "May '70\nknees", "May '79", "May '87"]
+	var years: Array[String] = ["W. Oake\nMay '58", "May '61", "May '62", "May '70", "May '79", "May '87"]
 	for i: int in years.size():
 		var y := 2.7 + i * 1.75
 		var note := words(years[i], 0.075, Vector3(0.0, y, -(1.75 - 0.7 * y / 13.0) + 0.066), Color(0.2, 0.17, 0.16, 0.85), "hand")

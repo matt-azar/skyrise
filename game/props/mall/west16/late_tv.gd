@@ -10,7 +10,6 @@ const COLUMNS := 5
 const FRAMES := 20
 const EVERY := 0.22
 const NEAR := 8.5
-const STAYS := 9.0
 
 var _live: SubViewport
 var _lens: Camera3D
@@ -22,9 +21,6 @@ var _player: Player
 var _next := 0.0
 var _frame := 0
 var _taken := 0
-var _was_seen := false
-var _leavings := 0
-var _stays := 0.0
 var _on := true
 var _switch: Interactable
 
@@ -98,19 +94,10 @@ func _take() -> void:
 	_screen.set_shader_parameter(&"cell", Vector2(_frame % COLUMNS, _frame / COLUMNS) if _taken >= FRAMES else Vector2.ZERO)
 
 
-## Usually the figure is where the player is. Now and then it is slow to go.
+## The figure is where the player is, whenever the lens can see them.
 func _stand() -> void:
 	var middle := _player.global_position + Vector3.UP * 1.1
 	var seen := _lens.is_position_in_frustum(middle) and _lens.global_position.distance_to(middle) > 0.8
 	if seen:
-		_stays = 0.0
 		Figure.follow(_figure, _player)
-	elif _was_seen:
-		_leavings += 1
-		_stays = STAYS if _leavings % 3 == 2 else 0.0
-	if not seen and _stays > 0.0:
-		_stays -= EVERY
-		var to := _lens.global_position - _figure.global_position
-		_figure.global_rotation.y = lerp_angle(_figure.global_rotation.y, atan2(-to.x, -to.z), 0.12)
-	_figure.visible = seen or _stays > 0.0
-	_was_seen = seen
+	_figure.visible = seen

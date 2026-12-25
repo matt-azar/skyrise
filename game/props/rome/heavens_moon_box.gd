@@ -3,7 +3,7 @@ extends Prop
 ## The moon box: a lantern with a round window of oiled linen, and a black shutter that
 ## makes the moon wax and wane. The moon on the firmament follows it.
 
-const NAMES: Array[String] = ["No moon", "A new moon", "Half a moon", "More than half", "The full moon, for the Ides", "Less than it was", "Half a moon, going", "The last of the moon"]
+const NAMES: Array[String] = ["No moon", "A new moon", "Half a moon", "More than half", "The full moon, for the Ides", "Less than full", "Half a moon, waning", "A thin moon, waning"]
 
 var step := 4
 var shining := true

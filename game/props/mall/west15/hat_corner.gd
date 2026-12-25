@@ -1,5 +1,5 @@
 extends Prop
-## Ten hats and a mirror. The mirror shows the shop, and the hat, and that is all.
+## Ten hats and a mirror. The mirror shows the shop and the hat, but not the player.
 
 const Stock := preload("res://game/props/mall/west15/stock.gd")
 const EYE := Vector3(0, 1.6, 0.86)
@@ -23,7 +23,6 @@ var _picture: SubViewport
 var _camera: Camera3D
 var _since := 0.0
 var _turn := Vector2.ZERO
-var _took := false
 
 
 func _ready() -> void:
@@ -38,7 +37,6 @@ func _ready() -> void:
 	_station.field_of_view = 62.0
 	_station.pressed.connect(_pressed)
 	_station.began.connect(func() -> void:
-		_took = false
 		_turn = Vector2.ZERO
 		if Hands.has(self, "hat"): # Look at the one already in hand.
 			var id := String(Hands.carried(self).data.hat)
@@ -72,7 +70,6 @@ func _pressed(event: InputEvent) -> void:
 	elif event.is_action_pressed(&"left"):
 		_try(-1)
 	elif event.is_action_pressed(&"fire") and _station.is_held() and _here[trying]:
-		_took = true
 		var player := _station.player
 		var id := String(Stock.HATS[trying][0])
 		_here[trying] = false
@@ -85,16 +82,13 @@ func _finished() -> void:
 	_on.visible = false
 	if not is_inside_tree():
 		return
-	if not _took and _here[trying]: # Someone else would like it, then.
-		_here[trying] = false
-		get_tree().call_group(Stock.FOLK, &"offer_hat", String(Stock.HATS[trying][0]))
 	_show()
 
 
 func _try(step: int) -> void:
 	if not _here.has(true):
 		_on.visible = false
-		Captions.say(self, "No hats left. Somebody has them.")
+		Captions.say(self, "There are no hats left.")
 		return
 	for i: int in Stock.HATS.size():
 		trying = wrapi(trying + (step if i > 0 or step != 0 else 0), 0, Stock.HATS.size())
@@ -118,8 +112,8 @@ func _peg(player: Player, i: int) -> void:
 	elif _here[i]:
 		_here[i] = false
 		Hands.of(player).take(Stock.hat(String(Stock.HATS[i][0])))
-	elif get_tree().get_nodes_in_group(Stock.FOLK).any(func(folk: Node) -> bool: return folk.call(&"wants_hat", Stock.HATS[i][0])):
-		Captions.say(self, "An empty peg. One of the mannequins looks pleased.")
+	elif get_tree().get_nodes_in_group(Stock.FOLK).any(func(folk: Node) -> bool: return folk.call(&"wears_hat", Stock.HATS[i][0])):
+		Captions.say(self, "One of the mannequins is wearing it.")
 	else:
 		_here[i] = true # The next one from the drawer below.
 	_show()

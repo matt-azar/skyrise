@@ -244,10 +244,10 @@ PLACED += [
     P("under_rope", "haunted_under_rope", 11.3, 8.3),
     P("under_candle_table", "haunted_house_candle", 10.3, 8.05, y=0.83),
     P("under_moth_gate", "haunted_under_mark", 0, 7.59, y=2.78, picture="moth", wide=0.62, high=0.62, color="b8a888"),
-    P("under_note_mourner", "haunted_under_mark", -11.9, 9.4, 90, y=1.5, text="she only wants\nto give it to you.\nlook away", letter=0.12, color="8affc0", veiled=True),
-    P("under_note_visitor", "haunted_under_mark", 11.9, 11.95, -90, y=1.55, text="there is always\nroom", letter=0.15, color="8affc0", veiled=True),
+    P("under_note_mourner", "haunted_under_mark", -11.9, 9.4, 90, y=1.5, text="she has a lily.\nshe moves when\nnobody looks", letter=0.12, color="8affc0", veiled=True),
+    P("under_note_visitor", "haunted_under_mark", 11.9, 11.95, -90, y=1.55, text="a caller, 1888", letter=0.15, color="8affc0", veiled=True),
 ]
-for i, (x, z, yaw, text) in enumerate(((-1.7, 9.1, 0, "BISCUIT\nA good dog. 1888"), (1.5, 9.3, 0, "THE PIANO TUNER\nHe knew where to stop."), (-7.2, 8.6, 0, "A SALESMAN\nHe was told."), (6.4, 8.5, 0, "SEVERAL MICE\nWith apologies."))):
+for i, (x, z, yaw, text) in enumerate(((-1.7, 9.1, 0, "BISCUIT\nA dog. 1888"), (1.5, 9.3, 0, "A PIANO TUNER\nDied at his work"), (-7.2, 8.6, 0, "A SALESMAN\nName not known"), (6.4, 8.5, 0, "MICE\nBuried by Pip"))):
     PLACED += [P(f"under_slab_{i}", "haunted_under_slab", x, z, yaw)]
     PLACED += [P(f"under_slab_words_{i}", "haunted_under_words", x, z, yaw, y=0.018, text=text, letter=0.088, font="serif_bold", color="a89468")]
 PROPS["haunted_under_words"] = prop([], script=SCRIPTS + "floor_words")

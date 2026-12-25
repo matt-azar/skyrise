@@ -33,15 +33,15 @@ func _scoop(player: Player) -> void:
 	held.verb = "Try one"
 	held.on_use = func(by: Player) -> void:
 		Sounds.play(by.camera, "crunch", Vector3(0, -0.1, -0.2), -12.0)
-		Captions.say(by, "Beef, in the sense that beef was mentioned.")
+		Captions.say(by, "It is dry and tastes of beef.")
 	Hands.of(player).take(held)
 
 
 func _fill(player: Player, i: int) -> void:
 	if full[i]:
-		Captions.say(self, "Full. Nobody is going to touch it with you standing there.")
+		Captions.say(self, "The bowl is full.")
 	elif not Hands.has(self, "kibble"):
-		Captions.say(self, "Licked clean. The kibble is in the bin.")
+		Captions.say(self, "The bowl is empty. The kibble is in the bin.")
 	else:
 		Hands.of(player).discard()
 		sound("mall_kibble", _food[i].position, -4.0)

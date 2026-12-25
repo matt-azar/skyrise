@@ -44,7 +44,7 @@ func serve(jar: int, player: Player) -> void:
 		sound("rome_street_clay", Vector3(JARS[jar], TOP, 0), -10.0)
 	served += 1
 	if jar == 2:
-		RomeStreetVessel.serve(item, "Olives", "", [], ["Green, black, and one opinion.", "Olives. The pits are for making a point."])
+		RomeStreetVessel.serve(item, "Olives", "", [], ["These are green and black olives.", "These are green and black olives."])
 		sound("rome_street_clay", Vector3(JARS[jar], TOP, 0), -14.0, 1.3)
 		hands.describe()
 		return
@@ -63,10 +63,10 @@ func serve(jar: int, player: Player) -> void:
 		return
 	if jar == 0:
 		var pot := RomeStreetPot.of(self)
-		var recipe: Dictionary = pot.recipe() if pot != null else {"title": "Bowl of stew", "paint": "#7a4a22 r0.35", "bits": ["#a07a3a r0.5"], "lines": ["Hot."]}
+		var recipe: Dictionary = pot.recipe() if pot != null else {"title": "Bowl of stew", "paint": "#7a4a22 r0.35", "bits": ["#a07a3a r0.5"], "lines": ["The stew is hot."]}
 		RomeStreetVessel.serve(item, recipe.title, recipe.paint, recipe.bits, recipe.lines, true)
 	else:
-		RomeStreetVessel.serve(item, "Cup of wine", "#3c0a14 r0.12", [], ["Thin, warm and proud of itself.", "It is better sitting down. Most of Rome is."])
+		RomeStreetVessel.serve(item, "Cup of wine", "#3c0a14 r0.12", [], ["The wine is thin and warm.", "The wine is thin and warm."])
 	hands.describe()
 
 
@@ -76,7 +76,7 @@ func _wash(player: Player) -> void:
 		Hands.of(player).discard()
 		sound("rome_street_clay", Vector3(1.32, TOP, 0), -8.0)
 	else:
-		Captions.say(self, "Dirty dishes go here. Nobody washes them. They are always clean.")
+		Captions.say(self, "Dirty dishes go here.")
 
 
 func capture() -> Variant:

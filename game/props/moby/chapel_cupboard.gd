@@ -1,7 +1,7 @@
 class_name MobyChapelCupboard
 extends Prop
-## The small door in the gallery's end. Behind it are the sexton's things, and it
-## does not stay shut. The door is hung on its left, and the front faces +Z.
+## The small door in the gallery's end. Behind it are the sexton's things. Its
+## latch is worn, so it does not stay shut. The door is hung on its left, and the front faces +Z.
 
 const DOOR := Vector3(0.52, 1.36, 0.024)
 const AT := Vector3(0, 0.86, 0.352)
@@ -30,13 +30,13 @@ func _ready() -> void:
 		if _shut_by_hand:
 			_clock.start(), _hinge)
 	_clock = Timer.new()
-	_clock.wait_time = 9.0
+	_clock.wait_time = 60.0
 	_clock.timeout.connect(_ajar)
 	add_child(_clock)
 	_swing(is_open, true)
 
 
-## Shut it, and later it stands a little open again. Nobody sees it.
+## A while after it is shut, it stands a little open again.
 func _ajar() -> void:
 	var pequod := Pequod.of(self)
 	if is_open:

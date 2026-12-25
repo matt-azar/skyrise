@@ -1,7 +1,6 @@
 class_name RadioCallDesk
 extends Prop
-## The call-in line. People ring about what is on the air, and sometimes for no
-## reason. If the desk has PHONE open, everyone hears them; if not, only the
+## The call-in line. People ring about what is on the air. If the desk has PHONE open, everyone hears them; if not, only the
 ## headset does.
 ##
 ## Lines 1 to 3 ring. Line 4 is not connected.
@@ -9,7 +8,7 @@ extends Prop
 enum Lamp {OFF, RINGING, TALKING, HELD}
 
 const LINES := 4
-const FOUR := RadioCallers.FOUR
+const FOUR := 3
 const HEADSET_AT := Vector3(-0.03, 0.8, 0.06)
 const FACE := Vector3(0.0, 0.82, -0.02) ## The middle of the phone's sloping top.
 const TILT := 0.36
@@ -17,7 +16,6 @@ const DRAWER_AT := Vector3(0.49, 0.61, 0.318)
 const LOOKS: Dictionary[Lamp, String] = {
 	Lamp.OFF: "#8d7c5a r0.35", Lamp.RINGING: "#ffb04a g2.6", Lamp.TALKING: "#ffd27a g1.8", Lamp.HELD: "#ff9a3a g1.6",
 }
-const COLD := "#dfeaff g2.0"
 const BLINK := 0.3
 ## Blinks a line rings, and waits on hold, before they give up.
 const RING_BLINKS := 100
@@ -31,7 +29,7 @@ var lines: Array[Dictionary] = []
 var active := -1
 var lamp_on := true
 var recording := true
-## Voice lines of the last call, for playing back. Empty strings are gaps.
+## Voice lines of the last call, for playing back.
 var tape: Array[String] = []
 
 var drawer_open := false
@@ -96,7 +94,7 @@ func _ready() -> void:
 
 
 func on_air() -> bool:
-	return _air != null and active != FOUR and _air.is_open(RadioAir.Channel.PHONE)
+	return _air != null and _air.is_open(RadioAir.Channel.PHONE)
 
 
 func is_ringing(line: int) -> bool:
@@ -114,8 +112,6 @@ func pick_up(line: int) -> void:
 	if active >= 0:
 		return
 	_stop_tape()
-	if line == FOUR and lines[line].lamp == Lamp.OFF and _four_answers():
-		ring(line, String(callers.on_four().id))
 	sound("radio_phone_pick", HEADSET_AT, -6.0)
 	var picked: Dictionary = lines[line]
 	if picked.lamp == Lamp.OFF:
@@ -138,7 +134,7 @@ func pick_up(line: int) -> void:
 
 
 func hold() -> void:
-	if active < 0 or active == FOUR: # Nobody puts line 4 on hold.
+	if active < 0:
 		return
 	sound("radio_phone_pick", HEADSET_AT, -10.0, 1.2)
 	lines[active].lamp = Lamp.HELD
@@ -170,7 +166,7 @@ func play_back() -> void:
 		return
 	sound("click", Vector3(-0.47, 0.85, 0), -8.0)
 	if tape.is_empty():
-		Captions.say(self, "(Nothing on it but the room.)")
+		Captions.say(self, "The tape is blank.")
 		return
 	_playing_back = true
 	_queue.assign(tape)
@@ -184,7 +180,8 @@ func capture() -> Variant:
 
 func restore(state: Variant) -> void:
 	callers.restore(state.get("callers", {}))
-	tape.assign(state.get("tape", []))
+	tape.assign((state.get("tape", []) as Array).filter(func(id: String) -> bool:
+		return id.begins_with("me:") or not Voice.text_of(id).is_empty()))
 	set_lamp(bool(state.get("lamp", true)))
 	_slide_drawer(bool(state.get("drawer", false)), true)
 	_update_log()
@@ -221,9 +218,6 @@ func _on_aired(kind: StringName, id: String) -> void:
 
 func _bring_call() -> void:
 	_ring.start(randf_range(20.0, 40.0))
-	if callers.four_is_due() and lines[FOUR].lamp == Lamp.OFF and active < 0:
-		ring(FOUR, String(callers.on_four().id))
-		return
 	var line := _free_line()
 	var ringing := lines.filter(func(one: Dictionary) -> bool: return one.lamp == Lamp.RINGING).size()
 	if line < 0 or ringing >= 2:
@@ -258,7 +252,7 @@ func _tick() -> void:
 		one.blinks += 1
 		if one.lamp == Lamp.RINGING:
 			if one.blinks % 10 == 1 and active < 0:
-				sound("radio_phone_ring", FACE, -22.0 if line == FOUR else -15.0, 0.84 if line == FOUR else 1.0 + line * 0.03)
+				sound("radio_phone_ring", FACE, -15.0, 1.0 + line * 0.03)
 			if one.blinks > RING_BLINKS:
 				_clear(line)
 		elif one.blinks > HOLD_BLINKS:
@@ -280,16 +274,10 @@ func _clear(line: int) -> void:
 
 func _dead_line(line: int) -> void:
 	if line == FOUR:
-		sound("radio_phone_four", HEADSET_AT, -8.0)
-		Captions.say(self, "(No tone. Not even the sound of no tone.)", 4.0)
+		Captions.say(self, "(No dial tone.)", 1.8)
 	else:
 		sound("radio_phone_tone", HEADSET_AT, -16.0)
-		Captions.say(self, "(Just the tone.)", 1.8)
-
-
-## With the transmitter off, or once she has called, line 4 is always there.
-func _four_answers() -> bool:
-	return callers.four_calls > 0 or _is_so("dark")
+		Captions.say(self, "(Dial tone.)", 1.8)
 
 
 func _enter(id: String) -> void:
@@ -302,16 +290,9 @@ func _enter(id: String) -> void:
 	for says: Variant in node.says:
 		if says is String:
 			_queue.append(says)
-		elif _is_so(String(says["if"])):
+		elif says["if"] == "on_air" and on_air():
 			_queue.append(String(says.say))
-	if id == "echoes":
-		_queue.append_array(_echoes())
 	_speak_next()
-
-
-## Up to three things the player has said, the latest last.
-func _echoes() -> Array[String]:
-	return callers.remembered.slice(maxi(callers.remembered.size() - 3, 0))
 
 
 func _node() -> Dictionary:
@@ -325,7 +306,7 @@ func _speak_next() -> void:
 		_after_words()
 		return
 	var id := "radio_calls/" + String(_queue.pop_front())
-	tape.append(id if active != FOUR else "")
+	tape.append(id)
 	_speaking = id
 	if on_air():
 		_air.say(RadioAir.Channel.PHONE, id, &"call", to_global(HEADSET_AT))
@@ -340,8 +321,7 @@ func _on_said(id: String) -> void:
 	if _playing_back:
 		_after(0.5, _play_next)
 	elif active >= 0:
-		var slow: bool = active == FOUR
-		_after(0.7 if slow else 0.25, _speak_next)
+		_after(0.25, _speak_next)
 
 
 func _after_words() -> void:
@@ -351,7 +331,7 @@ func _after_words() -> void:
 	elif node.has("to"):
 		_enter(String(node.to))
 	else:
-		sound("radio_phone_tone" if active != FOUR else "radio_phone_down", HEADSET_AT, -14.0)
+		sound("radio_phone_tone", HEADSET_AT, -14.0)
 		_close(true)
 
 
@@ -369,9 +349,7 @@ func _answer(which: int) -> void:
 	var words := String(choice.text)
 	Captions.say(self, words if words.begins_with("(") else "“%s”" % words, 1.5)
 	tape.append("me:" + words)
-	if choice.has("echo"):
-		callers.remember(String(choice.echo))
-	_after(2.4 if active == FOUR else 1.5, _enter.bind(String(choice.to)))
+	_after(1.5, _enter.bind(String(choice.to)))
 
 
 func _close(whole: bool) -> void:
@@ -410,52 +388,6 @@ func _quiet() -> void:
 		Captions.offer(self, [])
 
 
-func _is_so(what: String) -> bool:
-	if what.begins_with("!"):
-		return not _is_so(what.substr(1))
-	if what.begins_with("fact:"):
-		return Facts.has(what.substr(5))
-	match what:
-		"on_air":
-			return _air != null and _air.is_open(RadioAir.Channel.PHONE)
-		"dark":
-			return _air != null and not _air.carrier
-		"record":
-			return _playing_record()
-		"quiet":
-			return not _playing_record() and not _is_so("dark")
-		"lamp":
-			return lamp_on
-		"tape":
-			return recording
-		"holding":
-			return Hands.carried(self) != null
-		"seated":
-			var player := get_tree().get_first_node_in_group(&"player") as Player
-			return player != null and player.seat != null
-		"on_hold":
-			return lines.any(func(one: Dictionary) -> bool: return one.lamp == Lamp.HELD)
-		"door_open":
-			return _lobby_door_open()
-	return false
-
-
-func _playing_record() -> bool:
-	return _air != null and _air.carrier and (_air.is_busy(RadioAir.Channel.DECK_A) or _air.is_busy(RadioAir.Channel.DECK_B))
-
-
-## The door from this room to the lobby, which the caller on 4 keeps an eye on.
-func _lobby_door_open() -> bool:
-	var floors := FloorManager.containing(self)
-	if floors == null:
-		return false
-	for node: Node in floors.floor_root.find_children("*", "Door", true, false):
-		var at := floors.floor_root.to_local((node as Node3D).global_position)
-		if Vector2(at.x + 8.0, at.z - 2.9).length() < 0.8:
-			return (node as Door).is_open
-	return false
-
-
 # The player
 
 func _slide_drawer(now: bool, instant := false) -> void:
@@ -480,9 +412,7 @@ func _step_away() -> void:
 	if not is_inside_tree():
 		return
 	_headset.visible = true
-	if active == FOUR:
-		hang_up()
-	elif active >= 0:
+	if active >= 0:
 		hold()
 	else:
 		_quiet()
@@ -512,11 +442,8 @@ func _play_next() -> void:
 		_stop_tape()
 		return
 	var id := String(_queue.pop_front())
-	if id.is_empty(): # Line 4 leaves nothing on a tape.
-		Captions.say(self, "(Tape hiss. A chair creaks.)", 2.2)
-		_after(2.4, _play_next)
-	elif id.begins_with("me:"):
-		Captions.say(self, "(Your voice.) " + id.substr(3), 1.8)
+	if id.begins_with("me:"):
+		Captions.say(self, "You: " + id.substr(3), 1.8)
 		_after(1.9, _play_next)
 	else:
 		_speaking = id
@@ -548,9 +475,7 @@ func _show_all() -> void:
 func _show_hint() -> void:
 	if not _station.in_use():
 		return
-	if active == FOUR:
-		_station.say_hint("[Q]  Hang up")
-	elif active >= 0:
+	if active >= 0:
 		_station.say_hint("[H]  Hold      [Q]  Hang up")
 	else:
 		_station.say_hint("[1] [2] [3] [4]  Pick up a line")
@@ -562,7 +487,7 @@ func _show_lamps() -> void:
 		var lit := lamp_now == Lamp.TALKING or (lamp_now == Lamp.RINGING and _blink % 4 < 2) \
 				or (lamp_now == Lamp.HELD and _blink % 2 == 0)
 		var look := LOOKS[lamp_now] if lit else LOOKS[Lamp.OFF]
-		_buttons[line].material_override = Blocks.material(COLD if lit and line == FOUR else look)
+		_buttons[line].material_override = Blocks.material(look)
 
 
 func _show_reels() -> void:
@@ -641,9 +566,8 @@ func _build_phone() -> void:
 	tag.rotation = Vector3(0.12, -0.16, 0.0)
 	box(Vector3(0.13, 0.002, 0.074), Vector3.ZERO, "#e8d6a4 r0.8", tag)
 	cylinder(0.004, 0.0024, Vector3(-0.056, 0, -0.027), "#b8532a r0.5", tag)
-	_flat("LINE 4", 0.016, Vector3(0.004, 0.0016, -0.022), Color("7a2a18"), "typed", tag)
-	_flat("NOT CONNECTED.", 0.014, Vector3(0, 0.0016, 0.002), Color("2a201a"), "typed", tag)
-	_flat("DO NOT ANSWER.", 0.014, Vector3(0, 0.0016, 0.021), Color("2a201a"), "typed", tag)
+	_flat("LINE 4", 0.016, Vector3(0.004, 0.0016, -0.014), Color("7a2a18"), "typed", tag)
+	_flat("NOT CONNECTED", 0.014, Vector3(0, 0.0016, 0.012), Color("2a201a"), "typed", tag)
 	tube([Vector3(0.112, 0.856, -0.09), Vector3(0.14, 0.853, -0.085), Vector3(0.158, 0.80, -0.06), Vector3(0.177, 0.753, -0.035)], 0.0009, "#c9b48a r0.9")
 	# The headset, which goes on the player's head.
 	_headset = pivot(Vector3(0.27, 0.745, -0.2))

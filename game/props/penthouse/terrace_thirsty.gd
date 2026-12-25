@@ -28,7 +28,7 @@ func _ready() -> void:
 		"ivy":
 			part(PenthouseGreens.grow("trail_dry", 2, 0.05), Vector3.ZERO, _dry)
 			part(PenthouseGreens.grow("trail", 2, 0.1), Vector3.ZERO, _well)
-			_tag("IVY\nThursdays", wide)
+			_tag("Water on\nThursdays", wide)
 		"orchid":
 			part(PenthouseGreens.grow("orchid_bud", 3, 0.05), Vector3.ZERO, _dry)
 			part(PenthouseGreens.grow("orchid", 3, 0.05), Vector3.ZERO, _well)
@@ -55,12 +55,12 @@ func _use() -> void:
 		fact("terrace_watered_" + plant)
 		await get_tree().create_timer(1.4, false).timeout
 		_grow()
-		var line: String = {"ivy": "It lifts its head.", "orchid": "One bud, then the next.", "seedling": "", "fern": ""}[plant] if waterings == 1 else ""
+		var line: String = {"ivy": "The leaves stand up again.", "orchid": "The buds have opened.", "seedling": "", "fern": ""}[plant] if waterings == 1 else ""
 		if not line.is_empty():
 			Captions.say(self, line)
 	elif not Hands.has(self, "watering_can"):
-		Captions.say(self, {"ivy": "Dry as paper." if waterings == 0 else "Doing well.", "orchid": "Shut tight. It wants water." if waterings == 0 else "It opened for you.",
-				"seedling": "Lemon, says the stick.", "fern": "It seems happy."}[plant])
+		Captions.say(self, {"ivy": "The soil is dry." if waterings == 0 else "It has new leaves.", "orchid": "The buds are closed. The soil is dry." if waterings == 0 else "It is in flower.",
+				"seedling": "The label says lemon.", "fern": "The soil is damp."}[plant])
 
 
 func _grow(instant := false) -> void:

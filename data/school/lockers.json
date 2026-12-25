@@ -13,19 +13,19 @@
   },
   "leftovers": ["", "", "", "", "hanger", "", "pencil", "", "", "book", "", "paper", "", "ruler", "", "sock", "", "", "hanger", ""],
   "things": {
-    "lunchbox": { "title": "Lunch box", "says": "It has your name on it, in somebody else's writing. Half a sandwich." },
-    "mirror": { "title": "Locker mirror", "says": "A stick-on mirror. Under it: \"Looking good, Marisol.\"" },
-    "nest": { "title": "Shredded spelling list", "says": "A nest of shredded spelling lists. It's warm." },
-    "sneakers": { "title": "Sneakers", "says": "Two left shoes. Different sizes." },
-    "apple": { "title": "Apple", "says": "One bite out of it. Still crisp." },
-    "mitten": { "title": "Mitten", "says": "A right mitten. The other one must be somewhere." },
-    "umbrella": { "title": "Umbrella", "says": "A child's umbrella. It's wet." },
+    "lunchbox": { "title": "Lunch box", "says": "There is half a sandwich in it." },
+    "mirror": { "title": "Locker mirror", "says": "A stick-on mirror with \"Marisol\" written on the back." },
+    "nest": { "title": "Shredded spelling list", "says": "A mouse has made a nest out of a spelling list." },
+    "sneakers": { "title": "Sneakers", "says": "A pair of sneakers with knotted laces." },
+    "apple": { "title": "Apple", "says": "Someone has taken one bite." },
+    "mitten": { "title": "Mitten", "says": "A right mitten." },
+    "umbrella": { "title": "Umbrella", "says": "A child's umbrella." },
     "book": { "title": "Library book", "says": "\"The Long Hall.\" Due June 19." },
-    "jar": { "title": "Jar", "says": "Air holes in the lid. A twig. Nothing else, or it's hiding." },
-    "ruler": { "title": "Ruler", "says": "Twelve inches. Somebody added a thirteenth." },
+    "jar": { "title": "Jar", "says": "There are air holes in the lid and a twig inside." },
+    "ruler": { "title": "Ruler", "says": "A twelve-inch wooden ruler." },
     "hanger": { "title": "Wire hanger", "says": "A wire hanger." },
-    "pencil": { "title": "Pencil", "says": "A pencil with teeth marks. Small ones." },
-    "paper": { "title": "Crumpled paper", "says": "\"I will not run in the hall.\" Twenty-seven times." },
-    "sock": { "title": "Sock", "says": "One sock. Clean." }
+    "pencil": { "title": "Pencil", "says": "The end of the pencil has been chewed." },
+    "paper": { "title": "Crumpled paper", "says": "\"I will not run in the hall,\" written twenty times." },
+    "sock": { "title": "Sock", "says": "One white sock." }
   }
 }

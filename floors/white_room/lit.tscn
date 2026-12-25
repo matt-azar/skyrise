@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://i3eayc5g3lhf"]
 
 [ext_resource type="PackedScene" path="res://floors/white_room/floor.tscn" id="1_yms5f"]
-[ext_resource type="LightmapGIData" uid="uid://d3l3hi52nmbh" path="res://floors/white_room/light.lmbake" id="2_o31hw"]
+[ext_resource type="LightmapGIData" path="res://floors/white_room/light.lmbake" id="2_o31hw"]
 
 [node name="WhiteRoom" type="Node3D" unique_id=1466457796]
-metadata/bake_key = "cc11fb5ce63e6ffd0377be046977a37d"
+metadata/bake_key = "61db68beb264c359b707e5caee61c99c"
 
 [node name="Floor" parent="." unique_id=804317560 instance=ExtResource("1_yms5f")]
 

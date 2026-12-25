@@ -47,7 +47,7 @@
      "points": 20
     },
     {
-     "text": "OCTOBER 1986                          VESPER MUTUAL. WE EXPECT THE WORST.",
+     "text": "OCTOBER 1986                          VESPER MUTUAL ASSURANCE CO.",
      "points": 20
     },
     {
@@ -66,15 +66,15 @@
      "points": 20
     },
     {
-     "text": "        12        13        14        15        16      [ 17 ]      17",
+     "text": "        12        13        14        15        16      [ 17 ]      18",
      "points": 20
     },
     {
-     "text": "        17        17        17        17        17        17        17",
+     "text": "        19        20        21        22        23        24        25",
      "points": 20
     },
     {
-     "text": "        17        17        17        17        17        17        .",
+     "text": "        26        27        28        29        30        31        .",
      "points": 20
     },
     {
@@ -133,14 +133,14 @@
      "line": true
     },
     {
-     "text": "117  LEON BRISCOE             BUILDING SERVICES              37.5      $ 222.20\n118  CALVIN MOSS              TRAINEE                        37.5      $ 492.05\n---  IVY                      TEMP                            ALL      $ ---.--\n120  (PRESENT)                TO BE DECIDED                   0.0      $   0.00",
+     "text": "117  LEON BRISCOE             BUILDING SERVICES              37.5      $ 222.20\n118  CALVIN MOSS              TRAINEE                        37.5      $ 492.05\n---  IVY                      TEMP                           37.5      HELD",
      "points": 20
     },
     {
      "line": true
     },
     {
-     "text": "TOTAL EMPLOYEES  18      CHECKS  18      PRESENT  1",
+     "text": "TOTAL EMPLOYEES  18      CHECKS  18      HELD  1",
      "points": 20
     },
     {
@@ -166,7 +166,7 @@
      "points": 20
     },
     {
-     "text": "EMPLOYEE OF THE MONTH        OCTOBER 1986        WHOEVER IS PRESENT",
+     "text": "EMPLOYEE OF THE MONTH        OCTOBER 1986        ARTHUR KESSLER",
      "points": 20,
      "center": true
     }

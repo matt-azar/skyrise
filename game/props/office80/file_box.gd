@@ -65,7 +65,7 @@ func open(player: Player) -> void:
 	if held != null and held.data.get("from", "") == code:
 		_folders[int(held.data.folder)].erase("out")
 		Hands.of(player).discard()
-		Captions.say(self, "Filed.", 1.5)
+		Captions.say(self, "You put the file back.", 1.5)
 	_station.use(player)
 
 
@@ -189,8 +189,6 @@ func _read() -> void:
 	_page = 0
 	sound("page", Vector3.UP * 0.2, -8.0, 0.9)
 	_show_page()
-	if _folders[current].has("clip"):
-		Captions.say(self, "Empty. The paperclip is warm.", 5.0)
 
 
 func _show_page() -> void:
@@ -207,17 +205,11 @@ func _show_page() -> void:
 	page.emission_energy_multiplier = 0.35 # The aisles are dim.
 	paper.material = page
 	part(paper, Vector3.ZERO, _sheet)
-	if _folders[current].has("clip") and not _folders[current].has("clip_out"):
-		var clip := _paperclip(_sheet)
-		clip.position = Vector3(-0.06, shape.y / 2.0 - 0.006, 0.002)
 	Blocks.light_from_probes(_sheet)
 	if old != null:
 		old.queue_free()
 	var words := "[A] [D]  Turn pages      " if _pages() > 1 else ""
-	var take := "Take it with you"
-	if _folders[current].has("clip"):
-		take = "Take the paperclip"
-	_station.say_hint(words + ("" if _folders[current].has("out") else "[Q]  " + take + "      ") + "[E]  " + ("Next" if _page + 1 < _pages() else "Back in the folder"))
+	_station.say_hint(words + ("" if _folders[current].has("out") else "[Q]  Take it with you      ") + "[E]  " + ("Next" if _page + 1 < _pages() else "Back in the folder"))
 
 
 func _put_away_sheet() -> void:
@@ -232,18 +224,6 @@ func _take() -> void:
 	if folder.has("out"):
 		return
 	var player := _station.player
-	if folder.has("clip"):
-		if folder.has("clip_out"):
-			return
-		folder["clip_out"] = true
-		_station.leave()
-		var clip := Held.new(&"office80_paperclip", "Paperclip", Vector3(0.05, 0.01, 0.03))
-		_paperclip(clip).rotation.x = -PI / 2.0
-		clip.pose = Transform3D(Basis.from_euler(Vector3(0.9, 0.5, 0)), Vector3(0.06, -0.08, -0.22))
-		clip.verb = "Hold"
-		clip.on_use = func(by: Player) -> void: Captions.say(by, "Still warm.", 2.5)
-		Hands.of(player).take(clip)
-		return
 	folder["out"] = true
 	_station.leave()
 	var held := OfficePaper.make(folder.sheet)
@@ -255,15 +235,6 @@ func _take() -> void:
 
 func _browse_hint() -> void:
 	_station.say_hint("[A] [D]  Leaf through      [E]  Read      [Q]  Take it with you")
-
-
-func _paperclip(parent: Node3D) -> Node3D:
-	var clip := pivot(Vector3.ZERO, parent)
-	var path: Array[Vector3] = []
-	for corner: Vector3 in [Vector3(0.0035, -0.006, 0), Vector3(0.0035, 0.009, 0), Vector3(-0.0035, 0.009, 0), Vector3(-0.0035, -0.013, 0), Vector3(0.0045, -0.013, 0), Vector3(0.0045, 0.013, 0), Vector3(-0.0025, 0.013, 0), Vector3(-0.0025, -0.005, 0)]:
-		path.append(corner)
-	tube(path, 0.0006, "#c4c8cc r0.3 m0.4", clip)
-	return clip
 
 
 ## Stands the folders in the box.
@@ -286,9 +257,6 @@ func _lay_out() -> void:
 		rounded(Vector3(0.088, 0.034, 0.0016), 0.0008, tab_at - Vector3(0, 0.004, 0.003), paint, node)
 		var tab := String(folder.tab)
 		var written := words(tab, 0.0125 if tab.length() < 13 else 0.0095, tab_at + Vector3(0, 0, -0.0015), Color("2a2622"), "typed", node)
-		if folder.has("hand"):
-			written.font = Lettering.font("hand")
-			written.pixel_size *= 1.5
 		written.shaded = true
 	var bulk := Office80Goods.new()
 	for i: int in 5: # A solid wad of older papers at the back.

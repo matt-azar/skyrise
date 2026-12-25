@@ -1,10 +1,9 @@
 extends WhiteRoomBathFitting
-## A scale to stand on. Whoever made it had seen people read one and look
-## pleased, or not, and wrote that down.
+## A scale to stand on. Its dial has three words instead of numbers.
 
 const WORDS: Array[String] = ["LESS", "ENOUGH", "MORE"]
 const POINTS_TO: Array[float] = [0.0, 0.7, -0.72, -1.0] # By age, in radians from ENOUGH.
-const LINES: Array[String] = ["Enough.", "A little more than enough.", "Less.", "It has to think about it."]
+const LINES: Array[String] = ["The needle points to ENOUGH.", "The needle points to MORE.", "The needle points to LESS.", "The needle points past LESS."]
 
 var _needle: Node3D
 var _on := false
@@ -24,7 +23,7 @@ func _ready() -> void:
 	box(Vector3(0.004, 0.001, 0.09), Vector3(0, 0, -0.04), "#8a4038 r0.5", _needle)
 	cylinder(0.008, 0.003, Vector3.ZERO, GOLD, _needle)
 	handle("Read the scale", Vector3(0.36, 0.1, 0.36), Vector3(0, 0.04, 0), func(_player: Player) -> void:
-		Captions.say(self, by_age(LINES) if _on else "Nothing, or slightly less. Stand on it."))
+		Captions.say(self, by_age(LINES) if _on else "Stand on it to read your weight."))
 	var clock := Timer.new()
 	clock.wait_time = 0.15
 	clock.autostart = true
@@ -47,10 +46,6 @@ func _look_about() -> void:
 	_goal = POINTS_TO[age_now()] if now else -1.5
 	sound("penthouse_bedroom_scale", Vector3.ZERO, -8.0)
 	set_process(true)
-	if now:
-		await get_tree().create_timer(1.3, false).timeout
-		if is_inside_tree() and _on:
-			Captions.say(self, by_age(LINES))
 
 
 func _process(delta: float) -> void:

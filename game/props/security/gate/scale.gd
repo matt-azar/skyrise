@@ -1,10 +1,9 @@
 extends Prop
-## A weighing scale. It is polite about it.
+## A weighing scale.
 
 const DIAL := Vector3(0, 1.335, -0.088)
 
 var _needle: Node3D
-var _times := 0
 
 
 func _ready() -> void:
@@ -19,8 +18,6 @@ func _ready() -> void:
 
 func _weigh() -> void:
 	sound("office80_scale", Vector3(0, 0.1, 0), -8.0)
-	Captions.say(self, ["Just right.", "The same as last time. How nice.", "One visitor, exactly.", "A little lighter than you came in."][_times % 4])
-	_times += 1
 	var swing := create_tween().set_trans(Tween.TRANS_SINE)
 	for turn: float in [-3.1, -2.0, -2.7, -2.3, -2.45]:
 		swing.tween_property(_needle, "rotation:z", turn, 0.28)

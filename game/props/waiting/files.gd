@@ -1,13 +1,13 @@
 extends Prop
-## A steel cabinet. In records there is a drawer for every floor of the building,
-## and it knows who has been there. Behind the windows it is only more forms.
+## A steel cabinet. The ones in the file room have a drawer for every floor of
+## the building, with the player's visits. The ones behind the windows hold forms.
 
 const HEIGHTS: Array[float] = [1.17, 0.845, 0.52, 0.195]
 const FACE := Vector3(0.42, 0.305, 0.018)
-const FORMS: Array[String] = ["Form 1, in both sizes.", "Form 2. Somebody has filled one out in very small writing and put it back.", "Form 6. Hundreds of likenesses. They're all very good.", "Form 12, and an ink pad drying out.",
-	"Old numbers, in order. 41 is missing.", "Pencils, all the same length.", "Form 0. There's nothing on them. They're counted every week.", "Birthday cards for the clerks, signed by everybody, not yet given.",
-	"Form 30, which asks only how you are.", "Answers to Question 7.", "A cardigan.", "A folder marked LATER. It's the thickest one.",
-	"Envelopes with windows.", "Envelopes without windows. A note says these are for bad news.", "Thank-you letters. The drawer won't quite close.", "Sandwich, wrapped, dated today."]
+const FORMS: Array[String] = ["Form 1, in letter and legal size.", "Form 2. The top one has been filled out in pencil.", "Form 6, with photographs from this year.", "Form 12, and a spare ink pad.",
+	"Rolls of tickets for the number machine.", "Pencils and a box of paper clips.", "Receipts from last month.", "Birthday cards for the clerks.",
+	"Form 30, Change of Address.", "Form 2, the edition before the March revision.", "A gray cardigan.", "A folder marked LATER.",
+	"Envelopes with windows.", "Envelopes without windows.", "Letters from the public, sorted by month.", "A sandwich, wrapped, with today's date on it."]
 
 @export var first := 0
 
@@ -57,8 +57,8 @@ func contents(i: int) -> String:
 		return "(%s)" % FORMS[(first - 100 + i) % FORMS.size()]
 	var stop := _stop(i)
 	if stop.is_empty():
-		return "(Empty. The label is blank, but somebody has typed it.)"
+		return "(Empty.)"
 	var times := int(Facts.value("floor_entered:%d" % int(stop.level), 0))
 	if times == 0:
-		return "%s. %s" % [stop.name, WaitingKit.data().levels_empty]
+		return "%s. %s" % [Visited.title_of(stop), WaitingKit.data().levels_empty]
 	return "%s. One visitor on file, %s." % [stop.name, "once" if times == 1 else "twice" if times == 2 else "%d times" % times]

@@ -21,7 +21,7 @@ func _ready() -> void:
 		sound("creak", Vector3(0, 1.2, 0.3), -10.0, 0.9)
 		if is_open:
 			_looks += 1
-			Captions.say(self, "“I’m sorry I can’t spare ye a tablecloth for a mattress.” There it is, the one tablecloth. It is a good one." if _looks % 2 == 1 else "Sheets, blankets, a warming pan. No feather beds. He was honest about that."))
+			Captions.say(self, "“I’m sorry I can’t spare ye a tablecloth for a mattress.” There is one tablecloth in the press." if _looks % 2 == 1 else "Sheets, blankets and a warming pan."))
 	_swing(false, true)
 
 

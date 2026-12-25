@@ -1,5 +1,5 @@
 extends Prop
-## A telephone receiver joined to a microphone in the water. It hears everything.
+## A telephone receiver joined to a microphone in the water. It hears the pumps and the drips.
 
 var _station: PropStation
 var _receiver: Node3D
@@ -42,10 +42,5 @@ func _process(delta: float) -> void:
 	_next -= delta
 	if _next > 0.0:
 		return
-	var ivy := GymPool.of(self).ivy
-	if ivy.is_swimming():
-		_next = GymPoolIvy.STROKE
-		sound("gym_pool_kick", Vector3(0, 0.4, 0.4), 0.0, randf_range(0.92, 1.0))
-	else:
-		_next = randf_range(4.0, 9.0)
-		sound("gym_pool_drop", Vector3(0, 0.4, 0.4), -8.0, randf_range(0.6, 0.9))
+	_next = randf_range(4.0, 9.0)
+	sound("gym_pool_drop", Vector3(0, 0.4, 0.4), -8.0, randf_range(0.6, 0.9))

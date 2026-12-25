@@ -23,14 +23,12 @@ def watch_calendar():
     d.rectangle((122, 128, 130, 138), AMBER)
     center(d, 218, "NOVEMBER 1974", "sign", 34, "#7a2a22", w)
     dice = random.Random(3)
-    for n in range(32):  # One more than anybody ordered.
+    for n in range(30):
         x, y = 34 + n % 7 * 54, 250 + n // 7 * 56
         d.rectangle((x, y, x + 50, y + 52), outline="#8a7a6a", width=1)
-        d.text((x + 6, y + 3), str(n + 1), "#7a2a22" if n == 31 else DARK, font("sign", 22))
+        d.text((x + 6, y + 3), str(n + 1), DARK, font("sign", 22))
         if n < 14:
             d.line((x + 8, y + 10 + dice.random() * 6, x + 42, y + 44), "#33506b", 3)
-        if n == 31:
-            d.text((x + 8, y + 26), "off", "#33506b", font("hand", 26))
     im.save(OUT / "watch_calendar.png")
 
 
@@ -47,14 +45,12 @@ def watch_poster():
     for turn in range(16):
         for key in range(6):
             minutes = 22 * 60 + turn * 30 + 2 + key * 4
-            if 189 <= minutes % 1440 < 226:
-                continue
             a = math.tau * minutes / 720 - math.pi / 2
             r = 60 + key * 15
             d.ellipse((cx + r * math.cos(a) - 3, cy + r * math.sin(a) - 3, cx + r * math.cos(a) + 3, cy + r * math.sin(a) + 3), "#33506b")
     center(d, 640, "SIX KEYS.", "sign", 84, AMBER, w)
     center(d, 712, "ONE ROUND.", "sign", 84, AMBER, w)
-    center(d, 782, "THE BUILDING SLEEPS BETTER.", "sign", 32, CREAM, w)
+    center(d, 782, "EVERY HALF HOUR, ALL NIGHT.", "sign", 32, CREAM, w)
     im.save(OUT / "watch_poster.png")
 
 

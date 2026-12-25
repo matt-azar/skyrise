@@ -1,6 +1,5 @@
 extends Prop
-## A wire bin of playground balls. They can be thrown indoors. Nobody is here
-## to say otherwise.
+## A wire bin of playground balls. They can be thrown.
 
 const Kit := preload("res://game/props/mall/east15/kit.gd")
 

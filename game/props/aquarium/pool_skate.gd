@@ -65,8 +65,7 @@ func swim(delta: float) -> void:
 			pace = 0.0
 			height = PoolTouch.bed(at) + 0.012
 		Mood.CURIOUS:
-			var target := hand if _pool.still_for > 0.0 else Vector2(_pool.company.x, _pool.company.z)
-			var away := target - at
+			var away := hand - at
 			wanted = atan2(away.x, -away.y) if away.length() > 0.05 else heading
 			# Slide under the palm, on past it, and round again.
 			pace = CRUISE * 1.25 if away.length() > 0.3 else 0.055
@@ -113,8 +112,6 @@ func _choose(at: Vector2, hand: Vector2) -> void:
 		if _left > 6.0:
 			_left = 6.0
 	var called := _pool.still_for > PoolTouch.STILL and away < 1.5 and _pool.hand_at.y > PoolTouch.WATER - 0.06
-	if _pool.company != Vector3.INF and at.distance_to(Vector2(_pool.company.x, _pool.company.z)) < 1.6 and _number != 0:
-		called = true
 	if called and mood != Mood.CURIOUS and _seen_enough <= 0.0:
 		mood = Mood.CURIOUS
 		_left = 14.0

@@ -1,6 +1,6 @@
 class_name WaitingRecord
 extends Prop
-## The file on the player. Everything in it is true.
+## The file on the player, with true counts of what they have done.
 
 const ROWS := 13
 
@@ -10,7 +10,7 @@ func _ready() -> void:
 		[Blocks.box_mesh(Vector3(0.21, 0.004, 0.3), WaitingKit.PAPER), WaitingKit.at(0.004, 0.0215, 0.004, Vector3(0, 0.1, 0))]]), Vector3.ZERO)
 	var label := words("VISITOR", 0.03, Vector3(0, 0.0245, 0), Color("a8362b"), "sign")
 	label.rotation = Vector3(-PI / 2.0, 0.1, 0)
-	handle("Read the file on you", Vector3(0.3, 0.12, 0.38), Vector3(0, 0.05, 0), func(player: Player) -> void:
+	handle("Read the file", Vector3(0.3, 0.12, 0.38), Vector3(0, 0.05, 0), func(player: Player) -> void:
 		var pages := make_pages(WaitingBureau.of(self))
 		fact("waiting_record")
 		WaitingReader.open(player, 0, func() -> int: return pages.size(), func(page: int) -> Control:
@@ -50,9 +50,9 @@ static func make_pages(bureau: WaitingBureau) -> Array:
 	var matter := String(memory.get("matter", ""))
 	var pages: Array = [[
 		{"title": "File: Visitor"}, {"line": true},
-		{"columns": [["Name", called if not called.is_empty() else "Hasn't said"], ["Height", String(memory.get("height", "Not taken"))], ["Visits here", str(int(memory.get("visits", 1)))],
-			["Chairs tried", str(int(memory.get("sat", 0)))], ["Floors seen", "%d of %d" % [levels.size(), Building.stops().size()]], ["Arrivals", str(rides)], ["Things used", str(used.size())], ["Things read", str(read.size())]]},
-		{"gap": 16}, {"text": "Matter: " + (matter if matter not in ["", "-"] else "not stated")},
+		{"columns": [["Name", called if not called.is_empty() else "Not given"], ["Height", String(memory.get("height", "Not measured"))], ["Visits here", str(int(memory.get("visits", 1)))],
+			["Chairs used", str(int(memory.get("sat", 0)))], ["Floors seen", "%d of %d" % [levels.size(), Building.stops().size()]], ["Arrivals", str(rides)], ["Things used", str(used.size())], ["Things read", str(read.size())]]},
+		{"gap": 16}, {"text": "Matter: " + (matter if matter not in ["", "-"] else "Not stated")},
 		{"gap": 8}, {"hand": _remark(levels)},
 	]]
 	var rows: Array = [["Floor", "Seen"]]
@@ -61,14 +61,13 @@ static func make_pages(bureau: WaitingBureau) -> Array:
 		if stop.is_empty():
 			continue
 		rows.append(["%s  %s" % [stop.label, String(stop.name).left(26)], str(level[1])])
-	_add_table(pages, "Where", rows)
+	_add_table(pages, "Floors visited", rows)
 	used.append_array(read)
 	used.sort_custom(func(a: Array, b: Array) -> bool: return a[1] > b[1])
-	rows = [["What, and which floor", "Times"]]
+	rows = [["Item and level", "Times"]]
 	for thing: Array in used.slice(0, ROWS * 2 - 2):
 		rows.append([plain_name(thing[0]), str(thing[1])])
-	_add_table(pages, "What", rows)
-	pages.append([{"title": "Remarks"}, {"line": true}, {"text": "Walks when nobody is about. Reads things. Tries the handles, and closes most of what was closed."}, {"text": "Hasn't asked anyone what this place is."}, {"gap": 14}, {"hand": "Neither have we."}, {"gap": 40}, {"small": "This file is kept because you came. It isn't for anything."}])
+	_add_table(pages, "Things used", rows)
 	return pages
 
 
@@ -78,7 +77,7 @@ static func _add_table(pages: Array, title: String, rows: Array) -> void:
 		pages.append([{"title": title if start == 1 else title + ", cont."}, {"line": true}, {"columns": [head] + rows.slice(start, start + ROWS), "points": 27}])
 
 
-## A floor they haven't seen, recommended.
+## A floor they haven't seen.
 static func _remark(levels: Array[Array]) -> String:
 	var seen := levels.map(func(level: Array) -> int: return int(level[0]))
 	var missing: Array[Dictionary] = []
@@ -86,6 +85,6 @@ static func _remark(levels: Array[Array]) -> String:
 		if int(stop.level) not in seen and int(stop.get("storey", 0)) == 0:
 			missing.append(stop)
 	if missing.is_empty():
-		return "Has been everywhere. Came back here."
+		return "Has been to every level."
 	var one := missing[levels.size() % missing.size()]
-	return "Hasn't been to level %s yet. I think they'd like it." % one.label
+	return "Has not been to level %s." % one.label

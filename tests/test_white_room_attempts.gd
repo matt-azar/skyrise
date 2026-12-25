@@ -52,17 +52,15 @@ func test_white_room_attempts_gray_blocks() -> void:
 	var player := game.player
 	var lamp := _thing("AttemptsLampWest")
 	await use(_find(lamp, "Knock"), "the gray lamp")
-	check(not lamp.get("is_on"), "the lamp should think first")
+	check(not lamp.get("is_on"), "the lamp should wait first")
 	await wait_until(func() -> bool: return lamp.get("is_on"), 5.0, "the gray lamp")
 	await _go(Vector3(-6.0, 0, 5.8))
 	var plate := _thing("AttemptsPlate")
 	for i: int in 4:
 		_find(plate, "Eat").use(player)
 	equal(plate.get("eaten"), 4, "cubes eaten")
-	var phone := _thing("AttemptsPhone")
-	check(phone.get("rung"), "the telephone should have rung for someone this near")
 	await use(_find(_thing("AttemptsConsole"), "Read the tag"), "a tag")
-	check(Captions.showing(self).begins_with("TABLE?"), "the tag says: " + Captions.showing(self))
+	check(Captions.showing(self).begins_with("TABLE"), "the tag says: " + Captions.showing(self))
 	await _go(Vector3(-4.0, 0, 12.4))
 	var bed := _find(_thing("AttemptsBed"), "Lie down") as ActivityStation
 	bed.use(player)

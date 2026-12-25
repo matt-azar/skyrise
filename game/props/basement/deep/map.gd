@@ -58,8 +58,8 @@ class Ink extends Control:
 	const BROWN := Color("4a3524")
 	const NAMES := {
 		"quay": "Quay", "pump_hall": "PUMPS", "lodge": "Lodge", "boathouse_w": "Boats", "lamp_store": "Lamps", "stairwell": "Down", "fallen": "Fell in, '51", "far_landing": "Far stair",
-		"cistern": "THE GREAT CISTERN", "lock_side": "Lock", "sump_pool": "THE SUMP", "lost_pool": "found again", "west_cut": "", "long_2": "LONG CANAL",
-		"dig": "Somebody digs", "piles": "Piles", "glass_room": "Glass", "lost_foot": "Up", "stair_foot": "Up", "last_room": "?", "oldest_s": "older", "second_s": "old", "third_s": "footings",
+		"cistern": "THE GREAT CISTERN", "lock_side": "Lock", "sump_pool": "THE SUMP", "lost_pool": "Pool", "west_cut": "", "long_2": "LONG CANAL",
+		"dig": "Trench 4", "piles": "Piles", "glass_room": "Glass", "lost_foot": "Up", "stair_foot": "Up", "last_room": "Last room", "oldest_s": "older", "second_s": "old", "third_s": "footings",
 	}
 	var owner_map: DeepMap
 
@@ -88,12 +88,12 @@ class Ink extends Control:
 			if waters.seen.has("chamber"):
 				_box(Rect2(_spot(-20, -15), Vector2(40, 30) * SCALE), Color("8f2f22"), 3.0)
 				_box(Rect2(_spot(-8, -5.5), Vector2(16, 6.8) * SCALE), Color("8f2f22"), 2.0)
-				draw_string(hand, _spot(-19, -10), "underneath. the same.", HORIZONTAL_ALIGNMENT_LEFT, -1, 36, Color("8f2f22"))
+				draw_string(hand, _spot(-19, -10), "same size as the tower", HORIZONTAL_ALIGNMENT_LEFT, -1, 36, Color("8f2f22"))
 		var core := Rect2(_spot(-8, -5.5), Vector2(16, 6.8) * SCALE)
 		_box(core, BROWN, 3.0)
 		draw_string(hand, core.position + Vector2(38, 48), "the shaft", HORIZONTAL_ALIGNMENT_LEFT, -1, 30, BROWN)
 		draw_string(hand, Vector2(36, 66), "The Waterworks" if storey == 1 else "Below the Waterworks", HORIZONTAL_ALIGNMENT_LEFT, -1, 58, BROWN)
-		draw_string(hand, Vector2(38, 104), "E. Hale, keeper. Fill in as you go." if storey == 1 else "I have not been to all of this.", HORIZONTAL_ALIGNMENT_LEFT, -1, 30, BROWN)
+		draw_string(hand, Vector2(38, 104), "E. Hale, keeper. Fill in as you go." if storey == 1 else "Not all of this is measured.", HORIZONTAL_ALIGNMENT_LEFT, -1, 30, BROWN)
 		if storey == 1 and not waters.seen.has("lost_pool"):
 			draw_string(hand, _spot(-36, 24), "there was a pool here", HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color(0.29, 0.21, 0.14, 0.5))
 

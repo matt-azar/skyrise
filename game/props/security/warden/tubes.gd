@@ -1,8 +1,8 @@
 extends Prop
 ## Four speaking tubes, as on a ship. Pull the whistle out, blow, and somebody
-## answers from the other end. The last tube has no name on it.
+## answers from the other end.
 
-const TO: Array[Array] = [["GATE", "gate", "the gate"], ["LAMP", "lamp", "the lamp deck"], ["RECORDS", "records", "records"], ["", "other", "wherever this goes"]]
+const TO: Array[Array] = [["GATE", "gate", "the gate"], ["LAMP", "lamp", "the lamp deck"], ["RECORDS", "records", "records"], ["KITCHEN", "other", "the kitchen"]]
 
 var calls: Array[int] = [0, 0, 0, 0]
 
@@ -23,8 +23,7 @@ func _ready() -> void:
 		lathe([Vector2(0, 0), Vector2(0.02, 0), Vector2(0.024, 0.01), Vector2(0.008, 0.016), Vector2(0.01, 0.04), Vector2(0, 0.044)], Vector3.ZERO, "#2e1d13 r0.5", plug)
 		_plugs.append(plug)
 		box(Vector3(0.15, 0.036, 0.004), Vector3(x, 1.28, 0.033), "#efe8d2 r0.4")
-		if not String(TO[i][0]).is_empty():
-			words(TO[i][0], 0.024, Vector3(x, 1.28, 0.036), Color("17302a"), "sign")
+		words(TO[i][0], 0.024, Vector3(x, 1.28, 0.036), Color("17302a"), "sign")
 		var use_it := handle("Blow down the tube to %s" % TO[i][2], Vector3(0.18, 0.3, 0.16), Vector3(x, 1.44, 0.1), func(_player: Player) -> void: blow(i))
 		use_it.name = "Tube%d" % (i + 1)
 

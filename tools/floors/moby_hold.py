@@ -334,7 +334,7 @@ def place():
     for i, x in enumerate((-3.435, 4.475)): put(f"north_{i + 1}", f"north_{i + 1}", x, 2)
     put("beams", "beams", 3, 8); put("posts", "posts", 3, 8); put("mainmast", "mainmast", 0.6, 9.4); put("foremast", "foremast", 7.6, 9.4)
     put("bilge", "bilge", 3.0, 9.4); put("overhead", "overhead", 3, 8.2)
-    thing("rod", "rod", 1.12, 9.0, 20, None, "Sound the well", ["Dry as a biscuit for eleven inches. Then wet.", "Eleven inches of water. She has always had eleven inches of water.", "Eleven and a half. Tell nobody."], "moby_hold_slosh", at=[0, 1.1, 0.05], reach=[0.24, 0.9, 0.3])
+    thing("rod", "rod", 1.12, 9.0, 20, None, "Sound the well", ["Eleven inches of water in the well.", "Eleven inches again.", "Eleven and a half inches."], "moby_hold_slosh", at=[0, 1.1, 0.05], reach=[0.24, 0.9, 0.3])
     put("bulkhead_west", "bulkhead_west", -5.92, 8.15, 90); put("bulkhead_east", "bulkhead_east", 11.92, 8.15, 270); put("bulkhead_fore", "bulkhead_fore", 12.08, 8.15, 90)
     put("cooper", "cooper", 0.35, 6.75, 15); put("gear", "gear", 0.45, 8.35)
     # The leak
@@ -342,7 +342,7 @@ def place():
     # The coffin
     put("lifebuoy", "lifebuoy", -3.5, 6.5); put("pitch", "pitch", -1.75, 6.35); put("oakum", "oakum", -1.8, 7.15, 24); put("tools", "tools", -4.85, 8.25, 0)
     paper("coffin_work", "coffin_work", -4.85, 8.25, 8, 0.385)
-    put("hammock", "hammock", -3.5, 4.35, long=2.0, luck=0.4, color="#8a7f63", line="Queequeg's hammock. It smells of salt, tobacco and tar, and is very comfortable.")
+    put("hammock", "hammock", -3.5, 4.35, long=2.0, luck=0.4, color="#8a7f63", line="Queequeg's hammock. It smells of salt, tobacco and tar.")
     # The bench
     put("scrimshaw", "scrimshaw", 11.55, 9.2, 270); put("stool", "stool", 11.35, 10.45, 250)
     # Casks
@@ -352,7 +352,7 @@ def place():
     put("bread", "bread", -3.9, 10.75); put("staves", "staves", 6.6, 2.15); put("hoops", "hoops", 5.35, 2.05); put("oars", "oars", 3.4, 1.72); put("dunnage", "dunnage", 3.2, 2.05); put("spares", "spares", -2.0, 2.0); put("harpoons", "harpoons", -4.1, 1.72)
     paper("stowage", "stowage", 6.5, 7.87, 0, 1.35, standing=True)
     for who, z in (("ishmael", 4.52), ("queequeg", 5.55), ("tashtego", 6.65), ("daggoo", 7.6)): chest(who, -5.59, z, 90)
-    for who, z in (("bulkington", 4.35), ("steelkilt", 3.3)): chest(who, 11.6, z, 270)
+    for who, z in (("bulkington", 4.35), ("steelkilt", 3.3)): chest(who, 11.52, z, 270)
     # The forecastle
     port, star = (16.31, 4.59), (16.31, 11.71)
     d = math.sqrt(0.5)
@@ -368,14 +368,14 @@ def place():
     put("table", "table", 15.1, 8.15); put("settle_north", "settle", 15.1, 7.5); put("settle_south", "settle", 15.1, 8.8, 180)
     put("dice", "dice", 14.75, 8.2, 0, 0.745); put("concertina", "concertina", 15.52, 8.08, 0, 0.745)
     paper("songs", "songs", 15.2, 8.36, 6, 0.75); paper("songs_2", "songs_2", 15.83, 8.05, 82, 0.75); paper("dice_rules", "dice_rules", 14.45, 7.95, 170, 0.75)
-    thing("barge", "barge", 15.15, 7.95, 4, 0.745, "Take a biscuit", ["Hard. It has been round the Horn twice.", "You knock it on the table first, to be polite.", "It tastes of flour, salt and the year before last."], "moby_hold_biscuit")
-    thing("pipe", "thing", 14.98, 8.4, 40, 0.75, "Puff the pipe", ["A mild Virginia. It calms the weather.", "Smoke goes up to the beams and stays there, thinking.", "The captain threw his away: “this smoking no longer soothes.” It does well enough down here."], "moby_hold_puff", shape="pipe", also="whiff")
-    thing("boots", "boots", 13.12, 1.66, 0, None, "Count the boots", ["Nineteen boots. You count again. Nineteen.", "One of them is still warm.", "Nobody aboard has only one leg to put a boot on, except the captain, and he does not come down here."], "moby_hold_wood", at=[0, 0.16, 0], reach=[1.9, 0.34, 0.36])
-    thing("oilskins", "oilskins", 12.18, 8.78, 90, None, "Feel the oilskins", ["Stiff with salt.", "Still dripping, though it has not rained.", "In one pocket, half a biscuit. In the other, the other half."], "moby_hold_canvas", at=[0, 1.25, 0.08], reach=[1.9, 0.95, 0.2])
-    thing("bowl", "bowl", 17.35, 8.85, 30, None, "Look at the cat's bowl", ["Milk. There has not been a cow aboard since Nantucket.", "“MRS. TIBBS,” scratched on the rim. The milk is lower than it was.", "The milk is gone."], "moby_hold_clink", at=[0, 0.05, 0], reach=[0.4, 0.2, 0.4], also="mew")
+    thing("barge", "barge", 15.15, 7.95, 4, 0.745, "Take a biscuit", ["It is too hard to bite.", "You knock it on the table to get the weevils out.", "It tastes of flour and salt."], "moby_hold_biscuit")
+    thing("pipe", "thing", 14.98, 8.4, 40, 0.75, "Puff the pipe", ["A mild Virginia tobacco.", "The smoke collects under the beams.", "The bowl is nearly empty."], "moby_hold_puff", shape="pipe", also="whiff")
+    thing("boots", "boots", 13.12, 1.66, 0, None, "Count the boots", ["Nineteen boots.", "Nine pairs, and one left boot.", "The odd one has a new sole."], "moby_hold_wood", at=[0, 0.16, 0], reach=[1.9, 0.34, 0.36])
+    thing("oilskins", "oilskins", 12.18, 8.78, 90, None, "Feel the oilskins", ["The canvas is stiff with salt and oil.", "The seams have been painted again this year.", "There is half a biscuit in one pocket."], "moby_hold_canvas", at=[0, 1.25, 0.08], reach=[1.9, 0.95, 0.2])
+    thing("bowl", "bowl", 17.35, 8.85, 30, None, "Look at the cat's bowl", ["There is a little water in the bowl.", "The name “MRS. TIBBS” is scratched on the rim.", "There are fish scales on the deck beside it."], "moby_hold_clink", at=[0, 0.05, 0], reach=[0.4, 0.2, 0.4])
     put("shelf", "shelf", 12.24, 3.9, 90, 1.25)
-    thing("ditty", "ditty", 12.25, 3.75, 90, 1.28, "Open a ditty box", ["Needles, thread, a thimble cut from a whale's tooth, and a button nobody has claimed.", "A lock of hair in paper. You close it again.", "Wax, a comb, two teeth. His own."], "moby_hold_rustle", at=[0, 0.08, 0], reach=[0.64, 0.24, 0.24])
-    thing("fiddle", "fiddle", 13.6, 9.86, 0, 1.35, "Pluck the fiddle", ["Nearly in tune. Nearly is as good as it gets at sea.", "Somebody forward hums the next note.", "The E string is new. It came from a parcel for somebody else."], "moby_hold_strings", at=[0.05, 0.25, 0.03], reach=[0.4, 0.66, 0.2])
+    thing("ditty", "ditty", 12.25, 3.75, 90, 1.28, "Open a ditty box", ["Needles, thread, a button, and a thimble cut from a whale's tooth.", "A lock of hair in paper.", "Wax, a comb and two teeth."], "moby_hold_rustle", at=[0, 0.08, 0], reach=[0.64, 0.24, 0.24])
+    thing("fiddle", "fiddle", 13.6, 9.86, 0, 1.35, "Pluck the fiddle", ["The strings are nearly in tune.", "The A string is a little flat.", "The E string is new."], "moby_hold_strings", at=[0.05, 0.25, 0.03], reach=[0.4, 0.66, 0.2])
     # Lamps, hung from the beams
     spots = [(-2.5, 5.55), (-2.5, 8.05), (1.5, 7.2), (6.5, 7.0), (8.5, 3.6), (10.5, 8.55), (-0.5, 11.85), (-4.5, 12.1), (6.5, 12.3), (10.5, 12.2), (15.7, 8.15), (14.2, 4.9), (14.2, 11.4), (12.75, 3.3), (12.75, 13.55)]
     for i, (x, z) in enumerate(spots): put(f"lamp_{i + 1}", "lamp", x, z, (i % 3) * 14 - 14, 2.54, drop=0.5, luck=round(i * 0.37, 2))

@@ -16,22 +16,22 @@
      "line": true
     },
     {
-     "text": "The weather below is made here. Please make it with care."
+     "text": "The weather for the stage below is made here."
     },
     {
-     "text": "1. Thunder is iron. Mind your feet."
+     "text": "1. The thunder balls are iron. Keep your feet clear."
     },
     {
-     "text": "2. No whistling. The ropes think it is a cue."
+     "text": "2. No whistling. It is a signal to the rope crew."
     },
     {
-     "text": "3. Resin is for lightning, not for supper."
+     "text": "3. Keep the resin away from open flames until the cue."
     },
     {
-     "text": "4. Leave the clouds at THREATENING. The house expects it."
+     "text": "4. Leave the clouds at THREATENING when you finish."
     },
     {
-     "text": "5. One star does not move. Do not mend it."
+     "text": "5. The pole star is meant to be fixed. Do not mend it."
     },
     {
      "gap": 8
@@ -65,7 +65,7 @@
       [
        "I. 2",
        "Shouts, off",
-       "Ivy"
+       "crowd"
       ],
       [
        "I. 3",
@@ -95,12 +95,12 @@
       [
        "III. 1",
        "One star, constant",
-       "do nothing"
+       "leave it fixed"
       ],
       [
        "III. 2",
        "The People",
-       "Ivy"
+       "crowd"
       ],
       [
        "IV. 3",
@@ -118,7 +118,7 @@
      "gap": 10
     },
     {
-     "hand": "II. 1: They will never agree about the east. Give each of them his own. H.G.",
+     "hand": "II. 1: Three men point three ways for the east. Make a sun for each. H.G.",
      "points": 42
     }
    ]
@@ -142,25 +142,25 @@
      "line": true
     },
     {
-     "text": "Lupercal. Fair, with shouting."
+     "text": "Lupercal. Fair."
     },
     {
-     "text": "The night before. Prodigious. Three slates and a lion."
+     "text": "The night before. Great storm. Three slates lost."
     },
     {
-     "text": "The Ides. Threatening. By order."
+     "text": "The Ides. Threatening."
     },
     {
-     "text": "The funeral. Kept dry for the fire."
+     "text": "The funeral. Dry."
     },
     {
-     "text": "Philippi. Whatever was left."
+     "text": "Philippi. Overcast, clearing at sunset."
     },
     {
      "gap": 8
     },
     {
-     "hand": "Wound to CLEAR once, by myself, to see the stars. Nobody was asked. H.G.",
+     "hand": "Wound to CLEAR once, to test the stars. H.G.",
      "points": 44
     }
    ]
@@ -177,14 +177,14 @@
   "pages": [
    [
     {
-     "title": "TRUSS 5 IS LET",
+     "title": "NEST ON TRUSS 5",
      "points": 52
     },
     {
      "text": "Do not oil it, move it or drop thunder by it before June."
     },
     {
-     "hand": "They pay in song. H.G."
+     "hand": "H.G."
     }
    ]
   ],
@@ -200,7 +200,7 @@
   "pages": [
    [
     {
-     "hand": "Gone to see to the comet. This is MINE. Back by the fourth act.",
+     "hand": "Gone to see to the comet. Please leave my supper. I am back by the fourth act.",
      "points": 66
     },
     {
@@ -231,23 +231,23 @@
      "columns": [
       [
        "First Citizen",
-       "Ivy"
+       "G. Stout"
       ],
       [
        "Second Citizen",
-       "Ivy"
+       "S. Croft"
       ],
       [
        "Third Citizen",
-       "Ivy"
+       "J. Lyle"
       ],
       [
        "Fourth Citizen",
-       "Ivy"
+       "B. Tuck"
       ],
       [
        "All",
-       "Ivy"
+       "everyone free"
       ]
      ]
     },
@@ -255,10 +255,10 @@
      "gap": 8
     },
     {
-     "text": "Total, all Rome: 1"
+     "text": "The crowd stands by the hatch for III. 2."
     },
     {
-     "hand": "Trumpet is for All.",
+     "hand": "Use the trumpet for All.",
      "points": 50
     }
    ]
@@ -285,7 +285,7 @@
      "text": "In Caesar’s day no star stood at the pole. The sky turned round a dark place, and the nearest bright one went about it like the rest."
     },
     {
-     "text": "The author did not know, or knew better. I built it his way."
+     "text": "The play has Caesar speak of a constant northern star, so I fixed this one."
     },
     {
      "hand": "H. Garrow",
@@ -315,10 +315,10 @@
      "text": "Take the seven stars of the Bear. The two at the end of the pan point to it, five times as far off as they are apart."
     },
     {
-     "text": "Or turn the wheel, and look for the one that does not care."
+     "text": "Or turn the wheel, and look for the one that does not move."
     },
     {
-     "hand": "Then tell it so. H.G.",
+     "hand": "H. Garrow",
      "points": 48
     }
    ]

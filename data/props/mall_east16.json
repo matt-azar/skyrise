@@ -233,7 +233,7 @@
       {"size": [0.3548, 0.3694, 0.03], "at": [1.5139, 3.0096, -0.002], "material": "brass", "solid": false, "shape": "prism", "points": [[0.1774, 0.2655], [0.0735, 0.3694], [-0.0735, 0.3694], [-0.1774, 0.2655], [-0.1774, 0.1185], [-0.0735, 0.0146], [0.0735, 0.0146], [0.1774, 0.1185]]},
       {"size": [0.39, 0.075, 0.03], "at": [0.2035, 2.5647, -0.006], "material": "#d86c9c r0.45", "radius": 0.01, "solid": false},
       {"size": [0.3375, 0.03, 0.3375], "at": [0.2035, 2.7672, -0.002], "material": "#d86c9c r0.45", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.345, 0.54, 0.03], "at": [0.6231, 2.1542, -0.006], "material": "walnut", "radius": 0.012, "solid": false},
+      {"size": [0.345, 0.54, 0.03], "at": [0.6231, 2.1542, -0.0075], "material": "walnut", "radius": 0.012, "solid": false},
       {"size": [0.405, 0.1125, 0.04], "at": [0.6231, 2.6912, -0.002], "material": "walnut", "solid": false, "shape": "prism", "points": [[-0.2025, 0], [0.2025, 0], [0, 0.1125]]},
       {"size": [0.225, 0.135, 0.012], "at": [0.6231, 2.1842, 0.014], "material": "#1d1f24 r0.5", "radius": 0.004, "solid": false},
       {"size": [0.0825, 0.01, 0.0825], "at": [0.6231, 2.2142, 0.024], "material": "brass", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
@@ -916,7 +916,7 @@
     ]},
     "mall_e16_kennels": {"merge": true, "script": "res://game/props/mall/east16/kennels.gd", "boxes": [
       {"size": [2.46, 0.06, 0.66], "at": [0, 1.62, 0], "material": "#d86c9c r0.45", "radius": 0.012, "solid": false},
-      {"size": [2.42, 0.08, 0.6], "at": [0, 0, 0], "material": "#1d1f24 r0.5", "solid": false},
+      {"size": [2.42, 0.08, 0.6], "at": [0, 0, 0.0015], "material": "#1d1f24 r0.5", "solid": false},
       {"size": [2.42, 1.6, 0.02], "at": [0, 0, -0.3], "material": "#6a3a62 r0.6", "solid": false},
       {"size": [2.4, 1.6, 0.5], "at": [0, 0, -0.04], "material": "none"},
       {"size": [0.03, 0.85, 0.6], "at": [-1.21, 0.04, 0], "material": "#f4ead8 r0.7"},

@@ -42,4 +42,3 @@ func _physics_process(_delta: float) -> void:
 		if row == LAST - 1:
 			sound("school_done", at, -9.0)
 			fact("school_hopscotch")
-			Captions.say(self, "Home.")

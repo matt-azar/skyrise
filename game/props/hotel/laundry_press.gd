@@ -33,7 +33,7 @@ func _ready() -> void:
 
 func _words() -> String:
 	if Hands.has(self, "linen"):
-		return "Pressed twice. It could stand up by itself."
+		return "It is already pressed."
 	if Hands.has(self, "washed") or Hands.has(self, "sheet"):
-		return "Too big for the press. The mangle is for sheets."
-	return "The jacket on the board gets one more crease."
+		return "It is too big for the press. Use the mangle for sheets."
+	return "You press the jacket on the board."

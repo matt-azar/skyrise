@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 40b5c33b03e08d624ccbad912ad863f3 as cbb805204acc80d0eefb3334a273218e
+
+[ext_resource type="Script" path="res://game/props/casino/keno_things.gd" id="ext_1"]
+
+[node name="CasinoKenoLitter" type="StaticBody3D" unique_id=1186954226]
+script = ExtResource("ext_1")
