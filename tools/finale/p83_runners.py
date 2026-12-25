@@ -283,6 +283,55 @@ def ring_of(mesh, y, grow=1.03, keep=lambda p: True):
     return collar
 
 
+def pleated(cloth, p):
+    """Lays folds into the cloth, from nothing at the collar to deep ones at the hem, more for a cape in the wind."""
+    if cloth.how["long"] < 0.5 and cloth.how.get("open") == 190: # Hair.
+        deep, many = 0.010, 7
+    elif "open" in cloth.how:
+        deep, many = 0.040, max(2, cloth.spokes // 6)
+    else:
+        deep, many = 0.017, cloth.spokes // 6
+    cloth.pleats = many
+    grid = p.reshape(*cloth.ids.shape, 3).copy() # Without the crumples of the falling cloth.
+    for _ in range(6 if "open" in cloth.how else 2):
+        q = np.pad(grid, ((0, 1), (1, 1), (0, 0)), "wrap" if cloth.shut else "edge")
+        q[-1] = q[-2] * 2 - q[-3]
+        if not cloth.shut:
+            q[:, 0], q[:, -1] = q[:, 1] * 2 - q[:, 2], q[:, -2] * 2 - q[:, -3]
+        grid[1:] = grid[1:] * 0.4 + 0.15 * (q[1:-1, :-2] + q[1:-1, 2:] + q[:-2, 1:-1] + q[2:, 1:-1])
+    p = grid.reshape(-1, 3)
+    n = trimesh.Trimesh(p, cloth.faces, process=False).vertex_normals
+    rows, columns = cloth.ids.shape
+    down = np.arange(rows)[:, None] / (rows - 1)
+    u = np.arange(columns)[None] / cloth.spokes * many
+    wave = np.sqrt(np.abs(np.sin(np.pi * (u + 0.12 * np.sin(down * 4 + np.floor(u) * 1.7))))) - 0.6
+    size = 0.7 + 0.6 * np.modf(np.abs(np.sin(np.floor(u) * 91.7) * 437.5))[0]
+    q = p.reshape(rows, columns, 3)
+    fold = np.linalg.norm(np.diff(q, axis=1), axis=2).mean(1, keepdims=True) * cloth.spokes / many # No deeper than it is wide.
+    return p + n * (wave * size * np.minimum(deep * down, fold * 0.17)).reshape(-1, 1)
+
+
+def dressed(cloths, places, skin, skin_normals):
+    """The pieces with their folds, each clear of what is under it: first the skin, last the cape."""
+    under, away = [skin], [skin_normals]
+    done = [None] * len(cloths)
+    for i in sorted(range(len(cloths)), key=lambda i: ("open" in cloths[i].how) * (2 if cloths[i].how.get("open") != 190 else 1)):
+        cloth, p = cloths[i], pleated(cloths[i], places[i])
+        points, out = np.concatenate(under), np.concatenate(away)
+        tree = cKDTree(points)
+        hung = np.ones(len(p), bool)
+        hung[cloth.held] = False
+        for _ in range(3):
+            far, near = tree.query(p, 4)
+            for k in range(4):
+                deep = 0.013 - ((p - points[near[:, k]]) * out[near[:, k]]).sum(1)
+                push = np.where(hung & (deep > 0) & (far[:, k] < 0.07), np.minimum(deep, 0.05), 0)
+                p = p + out[near[:, k]] * (push * 0.6)[:, None]
+        done[i] = p
+        under.append(p), away.append(trimesh.Trimesh(p, cloth.faces, process=False).vertex_normals)
+    return done
+
+
 def make(name):
     how = PEOPLE[name]
     body = Body(**how["body"])
@@ -358,7 +407,8 @@ def make(name):
             i = int(x)
             return [a * (1 - x + i) + b * (x - i) for a, b in zip(kept[i], kept[min(i + 1, cycle * rounds)])]
         cloth = [a * (1 - k) + b * k for a, b in zip(seen(begin + cycle * (1 + k)), seen(begin + cycle * k))]
-        frames.append((moving.at(k)[0], cloth))
+        points = moving.at(k)[0]
+        frames.append((points, dressed([c for c, _ in cloths], cloth, points[used], normals_of(points[used]))))
     for (c, _), (p, old) in zip(cloths, state):
         c.p, c.old = p, old
     many = int(STOPPING * RATE)
@@ -369,7 +419,7 @@ def make(name):
         step(points, joints, 1, wind)
         for f in range(1, STOP + 1):
             if i == int(round(many * f / STOP)) + (int(0.5 * RATE) if f == STOP else 0):
-                frames.append((points, [c.p.copy() for c, _ in cloths]))
+                frames.append((points, dressed([c for c, _ in cloths], [c.p for c, _ in cloths], points[used], normals_of(points[used]))))
     assert len(frames) == FRAMES + STOP, len(frames)
 
     # One set of triangles for all frames, thinned out in the middle of a step, with its points tied to the full ones.
@@ -405,7 +455,9 @@ def make(name):
             n.append(normal / np.maximum(np.linalg.norm(normal, axis=1, keepdims=True), 1e-9))
             faces_.append(thin + base)
             base += len(v[-1])
-        for mesh in drapes:
+        cuts = []
+        for mesh, (cloth, _) in zip(drapes, cloths):
+            cuts.append([base, cloth.ids.shape[1], cloth.ids.shape[0], cloth.pleats * 2.0])
             v.append(mesh.vertices), n.append(mesh.vertex_normals), faces_.append(mesh.faces + base)
             base += len(mesh.vertices)
         v, n, index = np.concatenate(v), np.concatenate(n), np.concatenate(faces_)
@@ -417,15 +469,16 @@ def make(name):
     tones = np.array(tones)
     # For far away: some of the same points, with fewer triangles between them.
     v = every[3][0]
-    lean = trimesh.Trimesh(v, index, process=False)
-    lean = lean.simplify_quadric_decimation(face_count=2100)
-    near = cKDTree(v).query(lean.vertices)[1][lean.faces]
-    near = near[(near[:, 0] != near[:, 1]) & (near[:, 1] != near[:, 2]) & (near[:, 0] != near[:, 2])]
-    keep(name, np.array([e[0] for e in every]), np.array([e[1] for e in every]), tones, index, near, how, gait)
-    return name, len(v), len(index), len(near), round(gait.stretch, 3), [e[0][:, 1].min().round(3) for e in every]
+    near = []
+    for want in (5200, 2700, 800):
+        lean = trimesh.Trimesh(v, index, process=False).simplify_quadric_decimation(face_count=want)
+        ids = cKDTree(v).query(lean.vertices)[1][lean.faces]
+        near.append(ids[(ids[:, 0] != ids[:, 1]) & (ids[:, 1] != ids[:, 2]) & (ids[:, 0] != ids[:, 2])])
+    keep(name, np.array([e[0] for e in every]), np.array([e[1] for e in every]), tones, index, near, how, gait, cuts)
+    return name, len(v), len(index), [len(x) for x in near], round(gait.stretch, 3)
 
 
-def keep(name, v, n, tone, index, far, how, gait):
+def keep(name, v, n, tone, index, far, how, gait, cuts):
     count = v.shape[1]
     rows = -(-count // 256)
     low, high = v.reshape(-1, 3).min(0) - 0.001, v.reshape(-1, 3).max(0) + 0.001
@@ -444,8 +497,8 @@ def keep(name, v, n, tone, index, far, how, gait):
     text = lambda f: base64.b64encode(f.astype("<i4").tobytes()).decode()
     part = ROOT / "out" / f"p83_{name}.json"
     part.parent.mkdir(exist_ok=True)
-    part.write_text(json.dumps({"points": count, "rows": rows, "low": low.round(5).tolist(), "high": high.round(5).tolist(), "stride": how["stride"], "near": text(index), "far": text(far)}))
-    np.savez(ROOT / "out" / f"p83_{name}.npz", v=v, n=n, tone=tone, index=index, far=far)
+    part.write_text(json.dumps({"points": count, "rows": rows, "low": low.round(5).tolist(), "high": high.round(5).tolist(), "stride": how["stride"], "cloth": cuts, "near": text(index), "mid": text(far[0]), "far": text(far[1]), "tiny": text(far[2])}))
+    np.savez(ROOT / "out" / f"p83_{name}.npz", v=v, n=n, tone=tone, index=index)
 
 
 def look(name, frames=range(0, FRAMES + STOP, 2), size=420):

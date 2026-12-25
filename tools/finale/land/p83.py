@@ -94,19 +94,31 @@ def face(a, y, p):
     return lean * (1 - over) + lip * over + 0.7 * noise(p * [1, 0.5, 1], 6.0, 77, 2)
 
 
+def blocks(p, a):
+    """How far each block of the cliff stands out: beds that broke along upright cracks."""
+    y = p[:, 1] + 0.7 * noise(p, 7.0, 51, 2) + 0.04 * p[:, 0]
+    layer = np.floor(y / 1.55)
+    chance = lambda i, j, k: np.modf(np.abs(np.sin(i * 127.1 + j * 311.7 + k * 74.7) * 43758.5453))[0]
+    along = np.radians(a) * 32 / (2.1 + 1.8 * chance(layer, 3.0, 1)) + chance(layer, 1.0, 2) * 7 + 0.18 * noise(p, 1.6, 52, 2)
+    column = np.floor(along)
+    into, up = np.abs(along - column - 0.5) * 2, np.abs(y / 1.55 - layer - 0.5) * 2
+    crack = 0.28 * smooth(0.86, 1.0, into) + 0.22 * smooth(0.88, 1.0, up)
+    return 1.0 * (chance(layer, column, 3) - 0.5) + 0.5 * (chance(layer, 5.0, 4) - 0.5) - crack
+
+
 def place(p):
     y = p[:, 1]
     r, a = np.hypot(p[:, 0], p[:, 2]), degrees(p)
     h, rim = height(a), outer(a)
     top = 17.5 + 2.5 * np.sin(np.radians(a) * 4 + 1) + 1.2 * np.sin(np.radians(a) * 9)
-    cliff = np.maximum(r - face(a, y, p), y - top) * 0.92
+    cliff = np.maximum(r - face(a, y, p) - blocks(p, a) * smooth(4.0, 5.2, y) - np.minimum(blocks(p, a), 0.05) * (1 - smooth(4.0, 5.2, y)) * ~has_frieze(a), y - top) * 0.92
     off = (a - CLEFT + 180) % 360 - 180
     aside = np.abs(off) * np.pi / 180 * r
     split = aside - (2.75 + 0.35 * np.sin(y * 0.8) - 0.10 * np.maximum(y - 3, 0) + 0.12 * np.maximum(r - 34, 0))
     split = np.maximum(split, 29.6 - 0.12 * np.maximum(-y, 0) - r)
     flank = np.maximum(y - (h - 0.32), r - (rim + 0.35 + 0.17 * np.maximum(-y - 0.8, 0) + 0.8 * noise(p * [1, 0.6, 1], 5.0, 41, 2)))
     d = np.maximum(np.minimum(cliff, flank), -split)
-    d = rough(p, d, 0.85, 4.2, 3, beds=1.7)
+    d = rough(p, d, 0.5, 2.6, 3, 5)
     # Everything built stands clear of the rock.
     built = has_frieze(a)
     room = np.where(built, np.maximum(np.maximum(WALL - 0.12 - r, y - CORNICE_TOP + 0.10), h - 0.12 - y), 9.0)
@@ -134,12 +146,33 @@ def built(p):
     wall = np.where(there, np.maximum(r - WALL, y - CORNICE_TOP), 9.0)
     cornice = np.where(there, np.maximum(np.maximum(r - FRONT, WALL - 0.3 - r), np.maximum(FRIEZE_TOP - y, y - CORNICE_TOP)), 9.0)
     pavement = np.maximum(np.maximum(y - h, h - 0.7 - y), np.maximum(r - rim, inner(a) - r))
-    parapet = np.maximum(np.maximum(np.abs(r - rim + 0.2) - 0.18, y - h - 0.46), h - 0.3 - y)
+    parapet = np.maximum(np.maximum(np.abs(r - rim + 0.18) - 0.13, y - h - 0.46), h - 0.3 - y)
     return np.minimum(np.minimum(wall, cornice), np.minimum(pavement, parapet))
 
 
-def whole(p):
-    return np.minimum(place(p), built(p))
+def pines():
+    """Where the needles of the pines are, for their shade."""
+    path = Path(__file__).resolve().parents[3] / "data/finale/p83_growth.json"
+    if not path.exists():
+        return None
+    from scipy.spatial import cKDTree
+    data, every = json.loads(path.read_text()), []
+    for model, angle, out, turned, size in data["pines"]:
+        q = np.array(data["needles"][model])[::2, :3] * size
+        a, b = np.radians(angle), np.radians(angle + 180 + turned)
+        every.append(np.stack([np.cos(a) * out + q[:, 0] * np.cos(b) + q[:, 2] * np.sin(b), q[:, 1] + height(angle), -np.sin(a) * out - q[:, 0] * np.sin(b) + q[:, 2] * np.cos(b)], 1))
+    return cKDTree(np.concatenate(every))
+
+
+def whole(p, crowns=[]):
+    if not crowns:
+        crowns.append(pines())
+    d = np.minimum(place(p), built(p))
+    a = degrees(p)
+    near = (a > 60) & (a < 128) & (np.hypot(p[:, 0], p[:, 2]) > 31)
+    if crowns[0] is not None and near.any():
+        d[near] = np.minimum(d[near], crowns[0].query(p[near])[0] - 0.13)
+    return d
 
 
 def paint(v, n):
@@ -209,12 +242,16 @@ def outward(mesh, toward):
 
 
 def lit(v, n, alpha=None, field=whole, near=0.03):
-    """The same painted light as `carve` gives."""
+    """The same painted light as `carve` gives. Steps are missing in `field`, which has a slope, so their risers count from just above it."""
+    a, r = degrees(v), np.hypot(v[:, 0], v[:, 2])
+    stair = (r < outer(a) - 0.44) & (((a > 43.5) & (a < 54.5)) | ((a > 63.5) & (a < 74.5))) & (v[:, 1] < height(a) + 0.12)
+    v = np.where(stair[:, None], np.stack([v[:, 0], height(a) + 0.10, v[:, 2]], 1), v)
+    
     open_ = np.ones(len(v))
     for reach, amount in ((0.12, 0.10), (0.4, 0.24), (1.2, 0.30), (3.5, 0.30)):
         open_ -= amount * np.clip(1 - field(v + n * reach) / reach, 0, 1)
     color = np.ones((len(v), 4))
-    color[:, 0] = np.clip(open_, 0.05, 1)
+    color[:, 0] = 0.22 + 0.78 * np.clip(open_, 0, 1)
     for i, key in enumerate(KEYS):
         way = key.at(v)
         go = (n * way).sum(1) > -0.2

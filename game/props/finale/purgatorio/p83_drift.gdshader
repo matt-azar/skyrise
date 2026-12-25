@@ -27,7 +27,7 @@ void vertex() {
 	float a = TIME * (3.0 + kind * 5.0) + seed.x * 60.0;
 	float b = TIME * (2.0 + seed.y * 4.0) + seed.z * 60.0;
 	mat3 spin = mat3(vec3(cos(a), sin(a), 0.0), vec3(-sin(a), cos(a), 0.0), vec3(0.0, 0.0, 1.0)) * mat3(vec3(1.0, 0.0, 0.0), vec3(0.0, cos(b), sin(b)), vec3(0.0, -sin(b), cos(b)));
-	at = eye + q + spin * VERTEX * shown;
+	at = eye + q + spin * VERTEX * vec3(0.8, 1.0, 0.62) * shown;
 	NORMAL = normalize(spin * NORMAL);
 	VERTEX = (inverse(MODEL_MATRIX) * vec4(at, 1.0)).xyz;
 }

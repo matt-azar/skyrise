@@ -17,7 +17,7 @@
     {"id": "canto_18", "kind": "finale_canto", "at": [38.2232, -3.6805], "y": 0, "yaw": 337.5, "set": {"part": "purgatorio", "canto": 18}},
     {"id": "canto_19", "kind": "finale_canto", "at": [-36.1974, 12.8182], "y": 0, "yaw": 171.5, "set": {"part": "purgatorio", "canto": 19}},
     {"id": "find_start", "kind": "p83_find", "at": [29.1372, 21.4818], "y": 0, "yaw": 143.60000000000002, "set": {"what": "start"}},
-    {"id": "find_dial", "kind": "p83_find", "at": [36.6467, 19.8975], "y": 0, "yaw": 61.5, "set": {"what": "dial"}},
+    {"id": "find_dial", "kind": "p83_find", "at": [34.5309, 23.7324], "y": 0, "yaw": 55.5, "set": {"what": "dial"}},
     {"id": "find_spout", "kind": "p83_find", "at": [-0.719, -41.1937], "y": 0, "yaw": 1, "set": {"what": "spout"}},
     {"id": "find_shell", "kind": "p83_find", "at": [-30.9362, 7.1422], "y": 0, "yaw": 283.0, "set": {"what": "shell"}},
     {"id": "find_post", "kind": "p83_find", "at": [-18.2624, 34.3467], "y": 0, "yaw": 187, "set": {"what": "post"}},
