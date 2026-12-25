@@ -9,6 +9,10 @@ shader_type spatial;
 uniform float lit_share = 0.03;
 uniform vec3 lit_color : source_color = vec3(1.0, 0.76, 0.48);
 uniform float lit_energy = 1.5;
+// The end of the finale: windows come on for good, outward from the tower. See City.wake().
+uniform float woken = 0.0; // How far that has come, in meters.
+uniform float woken_share = 0.3;
+uniform float hush = 0.0; // Before it, the city goes dark.
 
 varying vec3 world;
 varying flat vec4 building;
@@ -84,7 +88,8 @@ void fragment() {
 		wall *= style == 1 ? 1.0 - 0.18 * stripe(UV.y / 6.0, 0.0, 0.035, w.y / 6.0) : 1.0;
 
 		float chance = hash(cell + floor(seed * 4096.0));
-		float share = lit_share * (street_level ? 2.0 : 1.0) * (0.3 + 1.4 * fract(seed * 23.0));
+		float late = lit_share * (1.0 - hush);
+		float share = mix(late, woken_share, clamp((woken - length(world.xz)) / 450.0, 0.0, 1.0)) * (street_level ? 2.0 : 1.0) * (0.3 + 1.4 * fract(seed * 23.0));
 		float lit = mix(share, step(1.0 - share, chance), near);
 		float blind = step(0.55, hash(cell * 1.7 + seed * 311.0)) * step(0.62, f.y) * near * (style < 3 ? 1.0 : 0.0);
 		vec3 pane = mix(vec3(0.012, 0.016, 0.022), vec3(0.16, 0.155, 0.145), blind);

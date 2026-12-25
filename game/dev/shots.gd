@@ -65,6 +65,9 @@ func _ready() -> void:
 		camera.global_position = Vector3(view.at[0], view.at[1] + Building.elevation(level), view.at[2])
 		camera.fov = view.get("fov", 75.0)
 		camera.rotation_degrees = Vector3(view.pitch, view.yaw, 0)
+		if view.has("moment"): # Of an act that runs by itself: its `hold()` shows that.
+			FinaleAct.here(self).callv(&"hold", view.moment)
+			await get_tree().create_timer(0.6).timeout
 		if view.has("station"):
 			var station := game.floors.floor_root.get_node(NodePath(view.station)) as ActivityStation
 			if view.get("use", false):
