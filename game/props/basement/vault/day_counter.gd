@@ -1,6 +1,6 @@
 extends Prop
-## Days since the shelter's door was shut on October 27, 1962. It has not stopped,
-## and nobody winds it.
+## Days since the shelter's door was shut on October 27, 1962.
+## Set to zero, it goes back to the right number.
 
 const SHUT := {"year": 1962, "month": 10, "day": 27}
 
@@ -36,7 +36,7 @@ func _ready() -> void:
 		await get_tree().create_timer(2.2, false).timeout
 		sound("vault_flap", Vector3.ZERO, -4.0, 0.9)
 		_show()
-		Captions.say(self, "It goes back to %d. It would know." % days()))
+		Captions.say(self, "The counter returns to %d." % days()))
 	_show()
 
 

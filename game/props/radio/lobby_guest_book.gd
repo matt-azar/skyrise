@@ -1,29 +1,29 @@
 extends Prop
-## The sign-in book. Somebody called Ivy has always signed it first.
+## The sign-in book: name, business, time in and time out.
 
 const LONGEST := 20
 const OLD: Array[Array] = [
-	["Ivy", "", "3:08", ""],
-	["T. Okafor", "sales", "9:15", "9:20"],
-	["Ivy", "D.M.", "3:08", ""],
-	["R. Bell + Bells", "session", "8:00", "2:10"],
-	["piano tuner", "no piano", "10:00", "10:05"],
-	["Ivy", "", "3:08", ""],
+	["T. Okafor", "sales", "9:15", "9:50"],
+	["R. Bell", "session", "8:00", "2:10"],
+	["piano tuner", "studio", "10:00", "11:30"],
 	["M. Toll", "traffic", "4:45", "6:00"],
-	["D. Marrow", "the night", "11:50", ""],
-	["Ivy", "anyone", "3:08", ""],
+	["D. Marrow", "host", "11:50", "6:05"],
+	["Tri-Borough", "phones", "1:15", "2:00"],
+	["W. Pell", "theater", "7:30", "9:10"],
+	["Keller Supply", "tape", "3:20", "3:25"],
+	["O. Crane", "weather", "10:40", "12:05"],
 ]
 const RECENT: Array[Array] = [
-	["quartet (4)", "live room", "7:30", ""],
-	["Ivy", "quartet", "3:08", ""],
-	["window cleaner", "windows", "6:00", "???"],
-	["Ivy", "", "3:08", ""],
+	["quartet (4)", "live room", "7:30", "11:00"],
+	["window cleaner", "windows", "6:00", "7:15"],
+	["T. Okafor", "sales", "9:05", "9:40"],
+	["D. Marrow", "host", "11:45", ""],
 ]
 const ROWS := 9
 const RULED := 0.0285
 const COLUMNS: Array[float] = [-0.138, -0.026, 0.05, 0.096]
 
-## Names signed here, newest last, with Ivy's answers among them.
+## Names signed here, newest last.
 var signed: Array = []
 
 var _station: PropStation
@@ -70,7 +70,8 @@ func restore(state: Variant) -> void:
 func sign_as(who: String) -> void:
 	_typed = ""
 	_done = true
-	signed.append([who, "", "now", ""])
+	var now := Time.get_time_dict_from_system()
+	signed.append([who, "", "%d:%02d" % [(int(now.hour) + 11) % 12 + 1, now.minute], ""])
 	sound("radio_pen", Vector3.ZERO, -8.0)
 	fact("radio_guest_book")
 	_station.say_hint("Signed")
@@ -80,9 +81,6 @@ func sign_as(who: String) -> void:
 func _open() -> void:
 	_typed = ""
 	_done = false
-	# Since the last time, somebody has signed under every name.
-	if not signed.is_empty() and String(signed.back()[0]) != "Ivy":
-		signed.append(["Ivy", String(signed.back()[0]).get_slice(" ", 0), "3:08", ""])
 	_station.say_hint("Type your name   [Enter]  Sign")
 	set_process(true)
 	_show()

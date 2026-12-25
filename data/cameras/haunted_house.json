@@ -17,7 +17,7 @@
     {"id": "parlor", "name": "Parlor", "storey": 1, "at": [-11.55, 3.5, 14.55], "aim": [-8.0, 1.1, 11.25]},
     {"id": "music", "name": "Music room", "storey": 1, "at": [-19.55, 3.5, 14.55], "aim": [-16.0, 1.1, 10.0]},
     {"id": "library", "name": "Library", "storey": 1, "at": [-12.45, 3.5, -4.55], "aim": [-16.0, 1.1, 0.0]},
-    {"id": "secret", "name": "Behind the bookcase", "storey": 1, "at": [-11.55, 2.8, -4.55], "aim": [-10.0, 1.1, -1.85]},
+    {"id": "secret", "name": "Hidden room", "storey": 1, "at": [-11.55, 2.8, -4.55], "aim": [-10.0, 1.1, -1.85]},
     {"id": "showroom", "name": "Showroom", "storey": 1, "at": [-8.45, 3.5, -5.45], "aim": [-14.0, 1.1, -10.0]},
     {"id": "chapel", "name": "Chapel", "storey": 1, "at": [7.55, 3.7, -5.45], "aim": [0.0, 1.1, -10.0]},
     {"id": "back_hall", "name": "Back hall", "storey": 1, "at": [19.55, 3.4, -5.45], "aim": [14.0, 1.1, -10.0]},

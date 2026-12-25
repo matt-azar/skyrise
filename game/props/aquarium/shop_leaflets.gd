@@ -31,4 +31,4 @@ func _draw_covers(on: Control) -> void:
 		var ink := Color("efe8d2") if i < 3 else Color("3a2410")
 		ShopPrint.write(on, ["TURTLES", "JELLIES", "SHARKS", "PROSPERA"][i], Vector2(x + 128, 26), 44, ink, "deco", true)
 		SeaPictures.draw(on, COVERS[i], Rect2(x + 18, 130, 220, 240), ink)
-		ShopPrint.write(on, ["and how to greet them", "and why not to", "and what they want", "and what she knows"][i], Vector2(x + 128, 420), 25, ink, "sign_light", true, 220)
+		ShopPrint.write(on, ["Ocean tank, level 5", "Columns, level 4", "Ocean and kelp tanks", "The Den, level 5"][i], Vector2(x + 128, 420), 25, ink, "sign_light", true, 220)

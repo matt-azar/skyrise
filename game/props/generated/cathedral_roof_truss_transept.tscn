@@ -1,0 +1,19 @@
+[gd_scene format=3]
+; built from 590762a57a7ad446a2ed6f5661eeef25 as 58f4322e20575e68c91d055149a65319
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/roof_truss_transept.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.28, 3.2, 0.28)
+
+[node name="CathedralRoofTrussTransept" type="StaticBody3D" unique_id=922451300]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -5.62)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 5.62)
+shape = SubResource("box_1")
+
+[node name="RoofTrussTransept2" parent="." unique_id=435012508 instance=ExtResource("ext_1")]

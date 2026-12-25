@@ -82,7 +82,7 @@ for area in AREAS:
         continue
     part = importlib.import_module(f"hospital_{area}")
     if part.KINDS:
-        wprops(f"hospital_{area}", part.KINDS)
+        wprops(f"hospital_{area}", part.KINDS, apart=True)
     props += part.PROPS
     lights += part.LIGHTS
     more_views += part.VIEWS

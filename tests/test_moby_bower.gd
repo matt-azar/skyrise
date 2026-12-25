@@ -39,7 +39,7 @@ func test_moby_bower_quotes_are_exact() -> void:
 	for chapter: Dictionary in Building.read_json("res://data/moby_dick/book.json").chapters:
 		words += " " + " ".join(PackedStringArray(chapter.paragraphs))
 	words = words.replace("_", "")
-	var sources := PackedStringArray([FileAccess.get_file_as_string("res://data/documents/moby_bower.json"), FileAccess.get_file_as_string("res://data/voices/moby_bower.json")])
+	var sources := PackedStringArray([FileAccess.get_file_as_string("res://data/documents/moby_bower.json")])
 	for file: String in DirAccess.get_files_at(SCRIPTS):
 		if file.begins_with("bower_") and file.ends_with(".gd"):
 			sources.append(FileAccess.get_file_as_string(SCRIPTS + file))
@@ -48,7 +48,7 @@ func test_moby_bower_quotes_are_exact() -> void:
 	for source: String in sources:
 		for found: RegExMatch in mark.search_all(source):
 			var text := found.get_string(1).trim_suffix(".").trim_suffix(",")
-			if text == "Ship *, of Nantucket. December 24, 1840. South of everything. All well. Let him go on":
+			if text == "Ship *, of Nantucket. December 24, 1840. Lat. 41 South, long. 52 East. All well":
 				continue
 			count += 1
 			for piece: String in text.split("! Dar’st"): # The narrator speaks between these two.
@@ -111,7 +111,7 @@ func test_moby_bower_chest_can_be_walked_into() -> void:
 	Input.action_release(&"forward")
 
 
-func test_moby_bower_skull_spouts_and_speaks() -> void:
+func test_moby_bower_skull_spouts() -> void:
 	var altar := await enter("BowerAltar")
 	await stand(altar, Vector3(-5.6, 0, 1.35))
 	await _work(altar, "Lay sandalwood", Vector2(-5.6, -10.0))
@@ -119,7 +119,6 @@ func test_moby_bower_skull_spouts_and_speaks() -> void:
 	await wait_until(func() -> bool: return float(altar.get("blowing")) <= 0.0, 9.0, "the end of the spout")
 	var sights := altar.get_parent().get_node(^"BowerSights")
 	await _work(sights, "Whisper into", Vector2(6.75, -9.4))
-	await wait_until(func() -> bool: return int(sights.get("_next")) == 1, 5.0, "an answer from the spine")
 	await _work(sights, "Set the jaw", Vector2(-1.6, -8.4))
 	check(float(sights.get("swinging")) > 0.0, "the jaw hangs still")
 	var view := await _sit_at(sights, "See the view")
@@ -250,15 +249,11 @@ func test_moby_bower_white_things_change_unseen() -> void:
 		if room.haunt == haunt:
 			room.move_black()
 	check(room.haunt != haunt, "the black thing never moves")
-	var prints := room.prints
-	for i: int in 3:
-		room._behind_their_back()
-	check(room.prints > prints, "the bear has not come nearer")
 	var kept: Dictionary = JSON.parse_string(JSON.stringify(room.capture()))
-	prints = room.prints
-	room.prints = 0
+	var now := room.haunt
+	room.haunt = haunt
 	room.restore(kept)
-	equal(room.prints, prints, "prints remembered")
+	equal(room.haunt, now, "where the black thing is, remembered")
 
 
 func test_moby_bower_white_things_work() -> void:

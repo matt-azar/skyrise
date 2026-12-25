@@ -69,7 +69,7 @@ func clean_up() -> void:
 
 
 func enter_row() -> void:
-	h.hint("Space: pull.   A and D: steer for his spout.   Heed the sharks not.")
+	h.hint("Space: pull.   A and D: steer for his spout.   Ignore the sharks.")
 
 
 func run_row(delta: float) -> void:
@@ -83,7 +83,7 @@ func run_row(delta: float) -> void:
 		h.patter(ROW, 5.0)
 	if h.t > 15.0 and h.t - delta <= 15.0:
 		h.say("starbuck_hawk", true)
-		h.hint("The ship, off the port bow: a hawk at her flag.")
+		h.hint("Look off the port bow. A hawk has the ship’s flag.")
 	if h.t > 36.0:
 		h.go(&"swell")
 
@@ -131,7 +131,7 @@ func _sharks(delta: float, near: float) -> void:
 
 func enter_swell() -> void:
 	h.rowing = false
-	h.hint("Ship oars. Hush.")
+	h.hint("Ship oars and keep quiet.")
 	h.sound("rumble")
 	_from = h.at + h.ahead() * 27.0 + h.right() * 7.0
 	h.him = _from

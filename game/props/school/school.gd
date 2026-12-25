@@ -11,7 +11,7 @@ signal rang
 
 const GROUP := &"school"
 const TIMES: Array[int] = [485, 495, 545, 595, 615, 665, 710, 760, 810, 860, 905, 906]
-const NAMES: Array[String] = ["Come in", "First period", "Second period", "Recess", "Third period", "Lunch", "Fourth period", "Fifth period", "Sixth period", "Seventh period", "Go home", "Come in"]
+const NAMES: Array[String] = ["Come in", "First period", "Second period", "Recess", "Third period", "Lunch", "Fourth period", "Fifth period", "Sixth period", "Seventh period", "Go home", "Buses leave"]
 const START := 900
 const LAST := 906
 const DAY := 1440
@@ -21,8 +21,6 @@ const HINT := "[W] [S]  Move the hands      [A] [D]  Choose a time      [Space] 
 
 var now := START
 var pegs: Array[bool] = []
-## What the floor remembers: "sat", "pass" and so on.
-var memory: Dictionary = {}
 
 var _station: PropStation
 var _hands: Array[Node3D] = []
@@ -66,13 +64,12 @@ func _ready() -> void:
 
 
 func capture() -> Variant:
-	return {"now": now, "pegs": pegs, "memory": memory}
+	return {"now": now, "pegs": pegs}
 
 
 func restore(state: Variant) -> void:
 	now = int(state.now)
 	pegs.assign(state.pegs)
-	memory = state.memory
 	_show()
 	minute_passed.emit(now)
 
@@ -125,9 +122,8 @@ func ring() -> void:
 	get_tree().call_group(&"school_bells", &"ring")
 
 
-## Says something from the speaker nearest the player, and a little of it again,
-## late, from the one farthest away.
-func announce(id: String, late := "") -> bool:
+## Says something from the loudspeaker nearest the player.
+func announce(id: String) -> bool:
 	if _speaking:
 		return false
 	_speaking = true
@@ -142,9 +138,6 @@ func announce(id: String, late := "") -> bool:
 	Sounds.play(near, "school_chime", Vector3.ZERO, -7.0)
 	await get_tree().create_timer(2.2, false).timeout
 	near.speak("school/" + id)
-	if not late.is_empty():
-		await get_tree().create_timer(near.lasts() + 3.4, false).timeout
-		(speakers[-1] as SchoolBell).speak("school/" + late, true)
 	_speaking = false
 	return true
 

@@ -17,10 +17,10 @@ func _ready() -> void:
 	_lines.append(["12:07", "Harbor End", "Track 1"])
 	for stop: Dictionary in Building.stops():
 		var level := int(stop.level)
-		_lines.append(["when called", String(stop.name), "Level %s" % stop.label])
+		_lines.append(["when called", Visited.name_of(stop), "Level %s" % stop.label])
 		if level == 80:
 			break
-	_lines.append(["", "The roof", "On foot"])
+	_lines.append(["", "The roof", "By the stairs"])
 	words("DEPARTURES", 0.13, Vector3(0, 0.98, 0.075), Color("e2cf9c"), "serif_bold")
 	for i: int in ROWS:
 		var y := 0.7 - i * 0.2

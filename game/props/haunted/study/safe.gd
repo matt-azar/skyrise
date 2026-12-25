@@ -116,7 +116,7 @@ func _on_take(player: Player) -> void:
 	deed.verb = "Unroll"
 	deed.on_use = func(by: Player) -> void:
 		sound("page", Vector3.ZERO, -8.0)
-		Captions.say(by, "Deed of sale. The seller's line is empty. Under it, in ink: \"Dry. Would burn nicely.\"", 5.0)
+		Captions.say(by, "A deed of sale. The seller has not signed it. A note says to burn it.", 5.0)
 	Hands.of(player).take(deed)
 	sound("page", Vector3(0, 0.4, 0.1), -8.0, 0.9)
 

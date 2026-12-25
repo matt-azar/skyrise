@@ -120,8 +120,8 @@ def spring(folk):
     put(image, folk[2], (700, 850), 880, shadow=PLUM)
     draw.rectangle((0, 1240, W, H), fill=TEAL)
     write(draw, (512, 170), "Spring", "script", 270, PLUM)
-    write(draw, (512, 1330), "HAS BEEN DELAYED", "bold", 110, PAPER, wide=920)
-    write(draw, (512, 1440), "Coats will continue until further notice.", "sign_light", 46, PAPER)
+    write(draw, (512, 1330), "COLLECTION", "bold", 110, PAPER, wide=920)
+    write(draw, (512, 1440), "New coats and dresses now in.", "sign_light", 46, PAPER)
     finish(image, "spring")
 
 
@@ -137,7 +137,7 @@ def hats_(hats):
         put(image, hat, (512, y - 10), [320, 270, 220][i], shadow=PLUM, off=(14, 14))
     write(draw, (512, 95), "HATS", "bold", 150, PAPER)
     write(draw, (512, 1310), "Above all.", "script", 190, PAPER)
-    write(draw, (512, 1455), "Kindly return them to a head.", "sign_light", 44, CREAM)
+    write(draw, (512, 1455), "Level 15, by the mirror.", "sign_light", 44, CREAM)
     finish(image, "hats")
 
 
@@ -168,8 +168,8 @@ def mezzanine():
     bottle(draw, 512, 1100, 210, 330, "#f0c8b0", PINK, AMBER)
     draw.rectangle((0, 1100, W, 1112), fill=AMBER)
     write(draw, (512, 170), "MEZZANINE", "deco", 170, CREAM, wide=900)
-    write(draw, (512, 1230), "Neither here nor there.", "script", 110, CORAL, wide=900)
-    write(draw, (512, 1440), "A FRAGRANCE BETWEEN FLOORS", "sign", 42, CREAM)
+    write(draw, (512, 1230), "The new fragrance", "script", 110, CORAL, wide=900)
+    write(draw, (512, 1440), "MARLOWE'S PERFUME COUNTER", "sign", 42, CREAM)
     finish(image, "mezzanine")
 
 
@@ -185,9 +185,8 @@ def overcoat(folk):
     bottle(draw, 820, 1300, 190, 240, "#b88a5a", "#7a4a2a", DARK)
     write(draw, (60, 1330), "OVERCOAT", "bold", 150, CREAM, "lm", 420)
     write(draw, (60, 1420), "No. 4", "script", 110, CORAL, "lm")
-    write(draw, (964, 1420), "Somebody else's.", "script", 80, PLUM, "rm", 410)
+    write(draw, (964, 1420), "for him", "script", 80, PLUM, "rm", 410)
     write(draw, (60, 90), "pour lui", "serif", 60, CREAM, "lm")
-    write(draw, (964, 90), "ou quelqu'un", "serif", 60, PLUM, "rm")
     finish(image, "overcoat")
 
 
@@ -200,8 +199,8 @@ def lobby():
         draw.rectangle((x - 14, 1100, x + 106, 1130), fill=PLUM)
     bottle(draw, 512, 1130, 420, 620, AMBER, CORAL, PLUM, "steps")
     write(draw, (512, 130), "LOBBY", "deco", 200, PLUM)
-    write(draw, (512, 1240), "eau de building", "script", 130, TEAL)
-    write(draw, (512, 1400), "Marble. Floor wax. Somewhere, a revolving door.", "serif", 44, DARK, wide=900)
+    write(draw, (512, 1240), "eau de parfum", "script", 130, TEAL)
+    write(draw, (512, 1400), "Cedar, floor wax and amber.", "serif", 44, DARK, wide=900)
     finish(image, "lobby")
 
 
@@ -218,8 +217,8 @@ def wrap():
         draw.ellipse((500 + side * 52 - 52, 190, 500 + side * 52 + 52, 270), outline=PAPER, width=20)
     draw.rectangle((0, 1090, W, H), fill=PLUM)
     write(draw, (512, 1190), "WE WRAP ANYTHING", "bold", 120, PAPER, wide=920)
-    write(draw, (512, 1330), "even that", "script", 140, CORAL)
-    write(draw, (512, 1460), "GIFT WRAP  ·  AT THE BACK  ·  NO CHARGE, NO QUESTIONS", "sign", 34, CREAM)
+    write(draw, (512, 1330), "free of charge", "script", 140, CORAL)
+    write(draw, (512, 1460), "GIFT WRAP  ·  AT THE BACK", "sign", 34, CREAM)
     finish(image, "wrap")
 
 
@@ -229,9 +228,9 @@ def sale(folk): # A wide banner.
     draw.polygon([(720, 0), (800, 0), (640, 640), (560, 640)], fill=AMBER)
     for i, k in enumerate((3, 0, 5)):
         put(image, folk[k], (130 + i * 200, 350), 640, shadow="#a84a78")
-    write(draw, (1410, 210), "THE QUIET SALE", "bold", 200, PAPER, wide=1180)
-    write(draw, (1410, 400), "Everything must stay.", "script", 150, CORAL, wide=1150)
-    write(draw, (1410, 560), "UP TO 0% OFF SELECTED SILENCES", "sign", 48, CREAM)
+    write(draw, (1410, 210), "THE WINTER SALE", "bold", 200, PAPER, wide=1180)
+    write(draw, (1410, 400), "Everything must go.", "script", 150, CORAL, wide=1150)
+    write(draw, (1410, 560), "UP TO 50% OFF SELECTED COATS", "sign", 48, CREAM)
     finish(image, "sale")
 
 
@@ -255,8 +254,8 @@ def gallop(shoes):
         draw.rectangle((0, 380 + i * 52, W - i * 40, 380 + i * 52 + 26 - i), fill=[PLUM, TEAL][i % 2])
     put(image, shoes[1], (560, 760), 470, turn=14, shadow=PLUM, off=(-60, 40))
     write(draw, (512, 200), "GALLOP", "bold", 300, PLUM, wide=940)
-    write(draw, (512, 1270), "Leave.", "script", 260, PAPER)
-    write(draw, (512, 1450), "THE RUNNING SHOE. RUN WHERE IS UP TO YOU.", "sign", 38, PLUM, wide=940)
+    write(draw, (512, 1270), "Faster.", "script", 260, PAPER)
+    write(draw, (512, 1450), "THE RUNNING SHOE, NEW THIS SPRING", "sign", 38, PLUM, wide=940)
     finish(image, "gallop")
 
 
@@ -270,8 +269,8 @@ def weather(shoes):
     draw.ellipse((220, 990, 804, 1120), fill="#58b0b0")
     put(image, shoes[2], (512, 780), 620, shadow="#0f5250", off=(24, 24))
     write(draw, (512, 180), "BOOTS", "bold", 260, CREAM)
-    write(draw, (512, 1270), "Weather sold separately.", "script", 120, PAPER, wide=920)
-    write(draw, (512, 1440), "PUDDLE & SON  ·  SINCE IT STARTED", "sign", 42, CREAM)
+    write(draw, (512, 1270), "Keep your feet dry.", "script", 120, PAPER, wide=920)
+    write(draw, (512, 1440), "PUDDLE & SON  ·  SINCE 1921", "sign", 42, CREAM)
     finish(image, "weather")
 
 
@@ -283,13 +282,13 @@ def elevation(shoes):
     put(image, shoes[0], (430, 610), 420, shadow=CREAM, off=(20, 30))
     draw.rectangle((0, 1250, W, H), fill=PLUM)
     write(draw, (70, 150), "ELEVATION", "deco", 150, PLUM, "lm", 880)
-    write(draw, (512, 1345), "Three inches nearer the ceiling.", "script", 100, CORAL, wide=920)
-    write(draw, (512, 1465), "THE EVENING PUMP, IN ALARM RED", "sign", 42, CREAM)
+    write(draw, (512, 1345), "Three inch heel.", "script", 100, CORAL, wide=920)
+    write(draw, (512, 1465), "THE EVENING PUMP, IN RED", "sign", 42, CREAM)
     finish(image, "elevation")
 
 
 def anatomy():
-    """The bones of the foot, more or less."""
+    """The bones of the foot."""
     image, draw = sheet("#efe4cc")
     bone, ink = "#fbf6ea", "#3a2a30"
     def lump(points, name=None, at=None, side="l"):
@@ -311,19 +310,19 @@ def anatomy():
     write(draw, (512, 110), "KNOW YOUR FOOT", "bold", 130, PLUM, wide=900)
     write(draw, (512, 200), "a chart for the fitting room", "serif", 44, ink)
     toes = [(360, 560, 330, 400, 40, 3), (450, 570, 440, 370, 25, 4), (525, 590, 530, 400, 23, 4), (595, 625, 615, 455, 22, 4), (660, 680, 700, 540, 21, 4)]
-    names = [("The Big One", (300, 330), "r"), ("The Ambitious One", (620, 290), "l"), None, None, ("Along for the ride", (712, 640), "l")]
+    names = [("Phalanges", (300, 330), "r"), ("Second toe", (620, 290), "l"), None, None, ("Fifth toe", (712, 640), "l")]
     for i, (x0, y0, x1, y1, w, n) in enumerate(toes):
         base = (430 + i * 38, 860 + i * 18)
-        lump(bar(*base, x0, y0 + 12, w * 0.8, w), *(("The Quiet Bones", (735, 800), "l") if i == 4 else ()))
+        lump(bar(*base, x0, y0 + 12, w * 0.8, w), *(("Metatarsals", (735, 800), "l") if i == 4 else ()))
         steps = 2 if i == 0 else 3
         for j in range(steps):
             a, b = j / steps, (j + 0.9) / steps
             part = bar(x0 + (x1 - x0) * a, y0 + (y1 - y0) * a, x0 + (x1 - x0) * b, y0 + (y1 - y0) * b, w * (0.95 - j * 0.12), w * (0.85 - j * 0.14))
             lump(part, *(names[i] if names[i] and j == steps - 1 else ()))
-    lump([(390, 880), (470, 870), (560, 900), (630, 940), (610, 1010), (500, 1000), (400, 970)], "Middle management", (360, 960), "r")
-    lump([(420, 1000), (560, 1010), (590, 1090), (480, 1120), (410, 1080)], "The Hinge", (735, 1050), "l")
-    lump([(430, 1130), (560, 1110), (610, 1200), (590, 1310), (500, 1350), (420, 1300), (400, 1200)], "Heel (load bearing)", (370, 1260), "r")
-    write(draw, (512, 1445), "Twenty-six bones each. Please count yours before leaving.", "serif", 38, ink, wide=920)
+    lump([(390, 880), (470, 870), (560, 900), (630, 940), (610, 1010), (500, 1000), (400, 970)], "Cuneiforms", (360, 960), "r")
+    lump([(420, 1000), (560, 1010), (590, 1090), (480, 1120), (410, 1080)], "Talus", (735, 1050), "l")
+    lump([(430, 1130), (560, 1110), (610, 1200), (590, 1310), (500, 1350), (420, 1300), (400, 1200)], "Heel bone", (370, 1260), "r")
+    write(draw, (512, 1445), "Each foot has twenty-six bones.", "serif", 38, ink, wide=920)
     finish(image, "anatomy")
 
 

@@ -54,7 +54,7 @@ func test_finding_counting_and_the_logbook() -> void:
 	telescope.call(&"point_at", sights.place_of("chess"), 2.0)
 	await wait_until(func() -> bool: return "chess" in PenthouseModelKit.seen(), 4.0, "the chess board to be found")
 	telescope.call(&"point_at", sights.place_of("window"), 4.0)
-	await wait_until(func() -> bool: return "window" in PenthouseModelKit.seen(), 5.0, "the window to go dark")
+	await wait_until(func() -> bool: return "window" in PenthouseModelKit.seen(), 5.0, "the window to be found")
 	telescope.call(&"zoom", 0.1)
 	await get_tree().create_timer(2.0).timeout
 	check(float(telescope.get(&"field")) < 1.3, "the wheel does not reach high power")
@@ -131,6 +131,9 @@ func test_tower_dial_and_workbench() -> void:
 	var station := tower.get_node(^"Station") as PropStation
 	station.use(game.player)
 	equal(int(tower.get(&"level")), 80, "the dial starts here")
+	tower.call(&"turn_to", 4)
+	equal((tower.get(&"_title") as Label3D).text, Visited.UNKNOWN, "the name of a level before a visit")
+	Facts.announce(&"floor_entered", "12")
 	tower.call(&"turn_to", 12)
 	equal((tower.get(&"_title") as Label3D).text, "Arcade", "the name of level 12")
 	station.leave()

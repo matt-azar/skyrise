@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 9c0f1d01c3630e0d5dab214b89269d25 as 78a4495d0c9abe4463ee1c43283239ff
+; built from ea974b9de527d2b5682bc2a489fca52c as 076d2352a7a47d824fde58f85fe2a2f8
 
 [ext_resource type="Material" path="res://art/materials/carpet.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/ceiling.tres" id="ext_2"]
@@ -6995,12 +6995,12 @@ tall = 0.42
 
 [node name="MineralsSignEast" parent="Props" unique_id=1989474433 instance=ExtResource("ext_106")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.12, 6.75, 8)
-text = "EVERYTHING THAT WAS HERE"
+text = "ROCKS AND MINERALS"
 tall = 0.2
 
 [node name="MineralsSignUv" parent="Props" unique_id=603280607 instance=ExtResource("ext_106")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -14, 7, 14.84)
-text = "LIGHT YOU CANNOT SEE"
+text = "ULTRAVIOLET"
 tall = 0.26
 
 [node name="MineralsGeode" parent="Props" unique_id=68990087 instance=ExtResource("ext_69")]
@@ -7270,31 +7270,31 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 4, -14.2)
 drawers = [{
 "at": [0.0, 0.171, 0.47],
 "holds": [],
-"note": "Flat, clean and empty, apart from a pressed fern.",
+"note": "Empty except for a pressed fern.",
 "size": [1.45, 0.155, 0.84],
 "title": "bottom drawer"
 }, {
 "at": [0.0, 0.333, 0.47],
 "holds": [["map", 1.3, 0.65]],
-"note": "The world, 1911. The edges are the part most often used.",
+"note": "World maps printed in 1911.",
 "size": [1.45, 0.155, 0.84],
 "title": "drawer of world maps"
 }, {
 "at": [0.0, 0.4950000000000001, 0.47],
 "holds": [["doc", "museum_office/soundings", -0.3, 0.0, 4.0], ["map", 0.01, 0.01]],
-"note": "River soundings. One of the depths is underlined.",
+"note": "River soundings from 1928.",
 "size": [1.45, 0.155, 0.84],
 "title": "drawer of harbor charts"
 }, {
 "at": [0.0, 0.6569999999999999, 0.47],
 "holds": [["doc", "museum_office/old_building", 0.0, 0.0, -3.0]],
-"note": "The old museum, brick by brick.",
+"note": "Drawings of the old museum building.",
 "size": [1.45, 0.155, 0.84],
 "title": "drawer of buildings"
 }, {
 "at": [0.0, 0.819, 0.47],
 "holds": [["doc", "museum_office/floor_plan", 0.0, 0.02, 2.0]],
-"note": "The museum as it is now, more or less.",
+"note": "Floor plans of levels 6 and 7.",
 "size": [1.45, 0.155, 0.84],
 "title": "top drawer"
 }]
@@ -7333,27 +7333,27 @@ things = [{
 }, {
 "at": [-0.42, 1.42, -0.26],
 "size": [0.34, 0.24, 0.3],
-"text": "Komodo dragon. Ten feet of lizard, and nobody wrote it down until 1910.",
+"text": "Komodo dragon. It grows to ten feet and was first described in 1910.",
 "title": "the komodo dragon jaw"
 }, {
 "at": [0.05, 1.42, -0.26],
 "size": [0.34, 0.24, 0.3],
-"text": "Mandrill. The grooves beside the nose held the blue.",
+"text": "Mandrill. In life, the grooves beside the nose are covered in blue skin.",
 "title": "the mandrill skull"
 }, {
 "at": [0.5, 1.42, -0.26],
 "size": [0.34, 0.24, 0.3],
-"text": "Olive baboon. Longer teeth than a leopard, and it knows it.",
+"text": "Olive baboon. The canines are longer than a leopard's.",
 "title": "the baboon skull"
 }, {
 "at": [0.92, 1.42, -0.26],
 "size": [0.34, 0.24, 0.3],
-"text": "Proboscis monkey. No sign at all of the nose. Bones leave out the best part.",
+"text": "Proboscis monkey. The large nose is soft tissue, so the skull does not show it.",
 "title": "the proboscis monkey skull"
 }, {
 "at": [0.0, 1.46, 0.27],
 "size": [0.34, 0.24, 0.3],
-"text": "Fish, mostly. The labels say where, when, and what the weather was like.",
+"text": "Fish in alcohol. The labels give the place, the date and the depth.",
 "title": "the jars"
 }]
 
@@ -7362,7 +7362,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.17, 4, -8.6)
 things = [{
 "at": [-0.85, 1.42, 0.24],
 "size": [0.34, 0.24, 0.3],
-"text": "Western gorilla. All that jaw, for leaves.",
+"text": "Western gorilla. The heavy jaw is for chewing leaves.",
 "title": "the gorilla skull"
 }, {
 "at": [-0.4, 1.42, 0.24],
@@ -7372,7 +7372,7 @@ things = [{
 }, {
 "at": [0.02, 1.42, 0.24],
 "size": [0.34, 0.24, 0.3],
-"text": "Mandrill. The tag says \"see study.\" The better one is under glass.",
+"text": "Mandrill. The tag says a better one is in the study.",
 "title": "the mandrill skull"
 }, {
 "at": [0.44, 1.42, 0.24],
@@ -7387,17 +7387,17 @@ things = [{
 }, {
 "at": [0.0, 1.98, 0.0],
 "size": [0.34, 0.24, 0.3],
-"text": "Red-footed tortoise. The next peg is labeled \"Gerald\" and is empty.",
+"text": "Red-footed tortoise, South America.",
 "title": "the tortoise"
 }, {
 "at": [0.85, 1.42, -0.24],
 "size": [0.34, 0.24, 0.3],
-"text": "This one was somebody's favorite. The brow is polished from being patted.",
+"text": "A gorilla skull used for teaching. The brow is worn smooth from handling.",
 "title": "the gorilla skull"
 }, {
 "at": [0.4, 1.42, -0.24],
 "size": [0.34, 0.24, 0.3],
-"text": "Aye-aye. It taps on wood, listens, and gnaws where it sounds hollow.",
+"text": "Aye-aye. It taps on wood to find grubs and gnaws them out.",
 "title": "the aye-aye jaw"
 }, {
 "at": [0.0, 1.42, -0.24],
@@ -7412,7 +7412,7 @@ things = [{
 }, {
 "at": [-0.85, 1.42, -0.24],
 "size": [0.34, 0.24, 0.3],
-"text": "Babirusa. The name means \"pig deer.\" It is only one of those.",
+"text": "Babirusa. The name means \"pig deer.\" It is a pig.",
 "title": "the babirusa jaw"
 }]
 
@@ -7421,7 +7421,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.69, 4, -8.6)
 things = [{
 "at": [-0.9, 1.42, 0.24],
 "size": [0.34, 0.24, 0.3],
-"text": "Lambis. Hold it to your ear and you will hear the building.",
+"text": "Lambis, a spider conch from the Pacific.",
 "title": "the spider conch"
 }, {
 "at": [-0.4, 1.42, 0.24],
@@ -7436,17 +7436,17 @@ things = [{
 }, {
 "at": [0.3, 1.42, 0.24],
 "size": [0.34, 0.24, 0.3],
-"text": "Collected at low tide, returned at high tide, collected again.",
+"text": "A queen conch from the Bahamas, collected in 1904.",
 "title": "the big conch"
 }, {
 "at": [0.85, 1.42, 0.24],
 "size": [0.34, 0.24, 0.3],
-"text": "Vanvleck's scallop. Older than California.",
+"text": "Vanvleck's scallop, a fossil from California.",
 "title": "the scallop"
 }, {
 "at": [0.5, 1.42, -0.24],
 "size": [0.34, 0.24, 0.3],
-"text": "Bursa. Warts and all.",
+"text": "Bursa, a frog shell from the Indian Ocean.",
 "title": "the frog shell"
 }, {
 "at": [0.95, 1.42, -0.24],
@@ -7469,14 +7469,14 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.35
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.35, 4, -5.76)
 reach = 3.9
 start = 0.62
-things = [[-3.4, "A long box", "\"Tail, Triceratops, spare.\""], [-2.4, "A pale sphere", "An ostrich egg? The tag says \"Moon, plaster, one tenth of one percent size.\""], [-0.9, "A box tied with ribbon", "\"Trustees' portraits. Do not open before 1961.\""], [0.65, "Three tall jars", "Squid. The middle one has turned to face the others."], [1.45, "A clay pot", "Full of pencils, all sharpened."], [2.8, "A gray box", "\"Sounds, unsorted.\" It is quite heavy."], [3.8, "The last box", "\"Ivy, pressed. Kept growing. See Greenhouse.\""]]
+things = [[-3.4, "A long box", "\"Triceratops, spare tail bones.\""], [-2.4, "A pale sphere", "\"Moon, plaster model.\""], [-0.9, "A box tied with ribbon", "\"Portraits of the trustees.\""], [0.65, "Three tall jars", "\"Squid, New York harbor, 1922.\""], [1.45, "A clay pot", "Pencils and erasers."], [2.8, "A gray box", "\"Wax cylinders, unsorted.\""], [3.8, "The last box", "\"Pressed plants, Staten Island, 1930.\""]]
 
 [node name="OfficeCabinet1" parent="Props" unique_id=845254811 instance=ExtResource("ext_111")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.07, 4, -5.42)
 drawers = [{
 "at": [0.0, 0.1925, 0.275],
 "holds": [["box", 1.02, 0.012, 0.4, 0.0, 0.0, "#d9d2be r0.95"]],
-"note": "Cotton, and the shape of something that was here a long time.",
+"note": "Cotton packing with no eggs in it.",
 "size": [1.14, 0.175, 0.48],
 "title": "bottom drawer"
 }, {
@@ -7488,13 +7488,13 @@ drawers = [{
 }, {
 "at": [0.0, 0.5625, 0.275],
 "holds": [["eggs", 8.0, 3.0, 0.125, 0.085]],
-"note": "No two are alike. A murre knows its own on a ledge of thousands.",
+"note": "Each has a different pattern, so a murre can find its own on a crowded ledge.",
 "size": [1.14, 0.175, 0.48],
 "title": "drawer of murre eggs"
 }, {
 "at": [0.0, 0.7474999999999999, 0.275],
 "holds": [["eggs", 10.0, 4.0, 0.1, 0.06]],
-"note": "Gull, plover, heron. Each has a number inked on in very small, patient writing.",
+"note": "Gull, plover and heron eggs, each with a number in ink.",
 "size": [1.14, 0.175, 0.48],
 "title": "top drawer"
 }]
@@ -7514,7 +7514,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.83
 drawers = [{
 "at": [0.0, 0.1925, 0.275],
 "holds": [["box", 1.02, 0.012, 0.4, 0.0, 0.0, "#d9d2be r0.95"], ["tag", "Sand. Keep.", 0.0, 0.0]],
-"note": "Sand, still in the corners.",
+"note": "Empty, with a little sand in the corners.",
 "size": [1.14, 0.175, 0.48],
 "title": "bottom drawer"
 }, {
@@ -7526,13 +7526,13 @@ drawers = [{
 }, {
 "at": [0.0, 0.5625, 0.275],
 "holds": [["box", 1.02, 0.012, 0.4, 0.0, 0.0, "#d9d2be r0.95"], ["model", "museum_off_pecten", -0.42, -0.05, 0.0, 1.0], ["model", "museum_off_pecten", -0.21, 0.05, 30.0, 0.9], ["model", "museum_off_pecten", 0.0, -0.05, 60.0, 0.8], ["model", "museum_off_pecten", 0.21, 0.05, 90.0, 1.0], ["model", "museum_off_pecten", 0.42, -0.05, 120.0, 0.9], ["tag", "PECTEN", 0.1, 0.15]],
-"note": "Fossil scallops from California. They swam by clapping.",
+"note": "Fossil scallops from California. They swam by opening and shutting their shells.",
 "size": [1.14, 0.175, 0.48],
 "title": "drawer of scallops"
 }, {
 "at": [0.0, 0.7474999999999999, 0.275],
 "holds": [["box", 1.02, 0.012, 0.4, 0.0, 0.0, "#d9d2be r0.95"], ["model", "museum_off_ammonite", -0.36, 0.0, 0.0, 1.1], ["model", "museum_off_ammonite", -0.12, 0.0, 50.0, 0.95], ["model", "museum_off_ammonite", 0.12, 0.0, 100.0, 0.8], ["model", "museum_off_ammonite", 0.36, 0.0, 150.0, 0.6500000000000001], ["tag", "EXITELOCERAS", 0.0, 0.16]],
-"note": "Ammonites that came uncoiled. Nobody is sure how they swam. Perhaps nobody was sure then.",
+"note": "Uncoiled ammonites. It is not known how they swam.",
 "size": [1.14, 0.175, 0.48],
 "title": "top drawer"
 }]
@@ -7552,25 +7552,25 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.59
 drawers = [{
 "at": [0.0, 0.1925, 0.275],
 "holds": [["box", 1.02, 0.012, 0.4, 0.0, 0.0, "#d9d2be r0.95"], ["jar", 0.04, 0.09, -0.4, 0.0], ["jar", 0.04, 0.09, -0.2, 0.0], ["jar", 0.04, 0.09, 0.0, 0.0], ["jar", 0.04, 0.09, 0.20000000000000007, 0.0], ["jar", 0.04, 0.09, 0.4, 0.0]],
-"note": "Spare lids, no two the same size.",
+"note": "Spare jar lids.",
 "size": [1.14, 0.175, 0.48],
 "title": "bottom drawer"
 }, {
 "at": [0.0, 0.37750000000000006, 0.275],
 "holds": [["box", 1.02, 0.012, 0.4, 0.0, 0.0, "#d9d2be r0.95"], ["box", 0.3, 0.06, 0.2, -0.2, 0.0, "#8d7448 r0.9"]],
-"note": "Corks, wax, and a very old sandwich order.",
+"note": "Corks and sealing wax.",
 "size": [1.14, 0.175, 0.48],
 "title": "drawer of corks"
 }, {
 "at": [0.0, 0.5625, 0.275],
 "holds": [["box", 1.02, 0.012, 0.4, 0.0, 0.0, "#d9d2be r0.95"], ["box", 0.2, 0.05, 0.14, -0.3, 0.0, "#e9e0c8 r0.8"], ["box", 0.14, 0.05, 0.1, 0.0, 0.0, "#e9e0c8 r0.8"], ["box", 0.09, 0.05, 0.06, 0.24, 0.0, "#e9e0c8 r0.8"]],
-"note": "Blank labels in three sizes. Someone has started one: \"Found in the\"",
+"note": "Blank labels in three sizes.",
 "size": [1.14, 0.175, 0.48],
 "title": "drawer of labels"
 }, {
 "at": [0.0, 0.7474999999999999, 0.275],
 "holds": [["eggs", 15.0, 5.0, 0.064, 0.026]],
-"note": "Thirty glass eyes, sorted by animal. One compartment is marked \"spare.\"",
+"note": "Thirty glass eyes, sorted by animal.",
 "size": [1.14, 0.175, 0.48],
 "title": "top drawer"
 }]
@@ -7590,7 +7590,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.35
 drawers = [{
 "at": [0.0, 0.1925, 0.275],
 "holds": [["box", 1.02, 0.012, 0.4, 0.0, 0.0, "#d9d2be r0.95"], ["model", "museum_off_komodo", -0.2, 0.0, 80.0, 1.0], ["tag", "VARANUS 1927", 0.1, 0.05]],
-"note": "A komodo dragon's jaw. The teeth are hidden: the gums covered them in life.",
+"note": "A komodo dragon's jaw. In life the gums covered most of the teeth.",
 "size": [1.14, 0.175, 0.48],
 "title": "bottom drawer"
 }, {
@@ -7602,13 +7602,13 @@ drawers = [{
 }, {
 "at": [0.0, 0.5625, 0.275],
 "holds": [["box", 1.02, 0.012, 0.4, 0.0, 0.0, "#d9d2be r0.95"], ["model", "museum_off_tortoise", 0.0, 0.0, 90.0, 0.24], ["tag", "\"GERALD'S AUNT\"", 0.33, 0.1]],
-"note": "A small tortoise, complete. The shell is part of the skeleton, so it can never step out.",
+"note": "A small tortoise, complete. The shell is part of the skeleton.",
 "size": [1.14, 0.175, 0.48],
 "title": "drawer of tortoise"
 }, {
 "at": [0.0, 0.7474999999999999, 0.275],
 "holds": [["box", 1.02, 0.012, 0.4, 0.0, 0.0, "#d9d2be r0.95"], ["model", "museum_off_baboon_jaw", -0.12, 0.0, 25.0, 1.2], ["tag", "PAPIO ANUBIS", 0.15, 0.06]],
-"note": "A baboon's lower jaw. Handle by the back.",
+"note": "A baboon's lower jaw.",
 "size": [1.14, 0.175, 0.48],
 "title": "top drawer"
 }]
@@ -7628,7 +7628,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.11
 drawers = [{
 "at": [0.0, 0.1925, 0.275],
 "holds": [["box", 1.02, 0.012, 0.4, 0.0, 0.0, "#d9d2be r0.95"], ["tag", "Sand. Keep.", 0.0, 0.0]],
-"note": "Sand, still in the corners.",
+"note": "Empty, with a little sand in the corners.",
 "size": [1.14, 0.175, 0.48],
 "title": "bottom drawer"
 }, {
@@ -7640,13 +7640,13 @@ drawers = [{
 }, {
 "at": [0.0, 0.5625, 0.275],
 "holds": [["box", 1.02, 0.012, 0.4, 0.0, 0.0, "#d9d2be r0.95"], ["model", "museum_off_pecten", -0.42, -0.05, 0.0, 1.0], ["model", "museum_off_pecten", -0.21, 0.05, 30.0, 0.9], ["model", "museum_off_pecten", 0.0, -0.05, 60.0, 0.8], ["model", "museum_off_pecten", 0.21, 0.05, 90.0, 1.0], ["model", "museum_off_pecten", 0.42, -0.05, 120.0, 0.9], ["tag", "PECTEN", 0.1, 0.15]],
-"note": "Fossil scallops from California. They swam by clapping.",
+"note": "Fossil scallops from California. They swam by opening and shutting their shells.",
 "size": [1.14, 0.175, 0.48],
 "title": "drawer of scallops"
 }, {
 "at": [0.0, 0.7474999999999999, 0.275],
 "holds": [["box", 1.02, 0.012, 0.4, 0.0, 0.0, "#d9d2be r0.95"], ["model", "museum_off_ammonite", -0.36, 0.0, 0.0, 1.1], ["model", "museum_off_ammonite", -0.12, 0.0, 50.0, 0.95], ["model", "museum_off_ammonite", 0.12, 0.0, 100.0, 0.8], ["model", "museum_off_ammonite", 0.36, 0.0, 150.0, 0.6500000000000001], ["tag", "EXITELOCERAS", 0.0, 0.16]],
-"note": "Ammonites that came uncoiled. Nobody is sure how they swam. Perhaps nobody was sure then.",
+"note": "Uncoiled ammonites. It is not known how they swam.",
 "size": [1.14, 0.175, 0.48],
 "title": "top drawer"
 }]
@@ -7666,7 +7666,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.87
 drawers = [{
 "at": [0.0, 0.1925, 0.275],
 "holds": [["box", 1.02, 0.012, 0.4, 0.0, 0.0, "#d9d2be r0.95"]],
-"note": "Cotton, and the shape of something that was here a long time.",
+"note": "Cotton packing with no eggs in it.",
 "size": [1.14, 0.175, 0.48],
 "title": "bottom drawer"
 }, {
@@ -7678,13 +7678,13 @@ drawers = [{
 }, {
 "at": [0.0, 0.5625, 0.275],
 "holds": [["eggs", 8.0, 3.0, 0.125, 0.085]],
-"note": "No two are alike. A murre knows its own on a ledge of thousands.",
+"note": "Each has a different pattern, so a murre can find its own on a crowded ledge.",
 "size": [1.14, 0.175, 0.48],
 "title": "drawer of murre eggs"
 }, {
 "at": [0.0, 0.7474999999999999, 0.275],
 "holds": [["eggs", 10.0, 4.0, 0.1, 0.06]],
-"note": "Gull, plover, heron. Each has a number inked on in very small, patient writing.",
+"note": "Gull, plover and heron eggs, each with a number in ink.",
 "size": [1.14, 0.175, 0.48],
 "title": "top drawer"
 }]
@@ -7704,25 +7704,25 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.3
 drawers = [{
 "at": [0.0, 0.1925, 0.275],
 "holds": [["box", 1.02, 0.012, 0.4, 0.0, 0.0, "#d9d2be r0.95"], ["jar", 0.04, 0.09, -0.4, 0.0], ["jar", 0.04, 0.09, -0.2, 0.0], ["jar", 0.04, 0.09, 0.0, 0.0], ["jar", 0.04, 0.09, 0.20000000000000007, 0.0], ["jar", 0.04, 0.09, 0.4, 0.0]],
-"note": "Spare lids, no two the same size.",
+"note": "Spare jar lids.",
 "size": [1.14, 0.175, 0.48],
 "title": "bottom drawer"
 }, {
 "at": [0.0, 0.37750000000000006, 0.275],
 "holds": [["box", 1.02, 0.012, 0.4, 0.0, 0.0, "#d9d2be r0.95"], ["box", 0.3, 0.06, 0.2, -0.2, 0.0, "#8d7448 r0.9"]],
-"note": "Corks, wax, and a very old sandwich order.",
+"note": "Corks and sealing wax.",
 "size": [1.14, 0.175, 0.48],
 "title": "drawer of corks"
 }, {
 "at": [0.0, 0.5625, 0.275],
 "holds": [["box", 1.02, 0.012, 0.4, 0.0, 0.0, "#d9d2be r0.95"], ["box", 0.2, 0.05, 0.14, -0.3, 0.0, "#e9e0c8 r0.8"], ["box", 0.14, 0.05, 0.1, 0.0, 0.0, "#e9e0c8 r0.8"], ["box", 0.09, 0.05, 0.06, 0.24, 0.0, "#e9e0c8 r0.8"]],
-"note": "Blank labels in three sizes. Someone has started one: \"Found in the\"",
+"note": "Blank labels in three sizes.",
 "size": [1.14, 0.175, 0.48],
 "title": "drawer of labels"
 }, {
 "at": [0.0, 0.7474999999999999, 0.275],
 "holds": [["eggs", 15.0, 5.0, 0.064, 0.026]],
-"note": "Thirty glass eyes, sorted by animal. One compartment is marked \"spare.\"",
+"note": "Thirty glass eyes, sorted by animal.",
 "size": [1.14, 0.175, 0.48],
 "title": "top drawer"
 }]
@@ -7754,37 +7754,37 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15.9
 drawers = [{
 "at": [0.7, 0.19, 0.44],
 "holds": [["box", 0.3, 0.1, 0.11, 0.0, -0.1, "#3b2a22 r0.6"], ["box", 0.3, 0.1, 0.11, 0.0, 0.05, "#3b2a22 r0.6"]],
-"note": "A pair of sturdy shoes, a rope, and a packed lunch that has never been needed.",
+"note": "A pair of walking shoes and a coil of rope.",
 "size": [0.5, 0.2, 0.7],
 "title": "bottom right drawer"
 }, {
 "at": [0.7, 0.4, 0.44],
 "holds": [["doc", "museum_office/inventory", 0.0, 0.0, 3.0]],
-"note": "A packing list, much corrected.",
+"note": "A packing list.",
 "size": [0.5, 0.2, 0.7],
 "title": "middle right drawer"
 }, {
 "at": [0.7, 0.61, 0.44],
 "holds": [["doc", "museum_office/move_letter", -0.05, 0.0, -4.0]],
-"note": "Letters, tied with museum string.",
+"note": "Letters tied with string.",
 "size": [0.5, 0.2, 0.7],
 "title": "top right drawer"
 }, {
 "at": [-0.7, 0.19, 0.44],
 "holds": [["eggs", 9.0, 12.0, 0.045, 0.022]],
-"note": "Peppermints. Hundreds.",
+"note": "Three tins of peppermints.",
 "size": [0.5, 0.2, 0.7],
 "title": "bottom left drawer"
 }, {
 "at": [-0.7, 0.4, 0.44],
 "holds": [["doc", "museum_office/present_letter", 0.0, 0.0, 5.0]],
-"note": "A letter that was never mailed.",
+"note": "A letter with no stamp.",
 "size": [0.5, 0.2, 0.7],
 "title": "middle left drawer"
 }, {
 "at": [-0.7, 0.61, 0.44],
 "holds": [["doc", "museum_office/pell_letter", -0.05, 0.02, -6.0], ["box", 0.06, 0.02, 0.04, 0.15, 0.1, "#a03028 r0.7"]],
-"note": "Pen nibs, a spare tooth in a matchbox, and a note.",
+"note": "Pen nibs, a matchbox and a note.",
 "size": [0.5, 0.2, 0.7],
 "title": "top left drawer"
 }]

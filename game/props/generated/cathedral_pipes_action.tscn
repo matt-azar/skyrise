@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 081a0f24d56276ce07ee93ccd5f8af84 as 6a98f6e0df598a7c20df90fe99d043a9
+
+[ext_resource type="Script" path="res://game/props/cathedral/pipes_action.gd" id="ext_1"]
+
+[node name="CathedralPipesAction" type="StaticBody3D" unique_id=647258555]
+script = ExtResource("ext_1")

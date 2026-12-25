@@ -1,7 +1,6 @@
 extends Prop
 ## The brass mail chute beside the elevator, one length of it on each storey and
 ## a box at the bottom. A letter posted upstairs falls past the glass below.
-## Now and then one falls that nobody here posted.
 
 @export var storey := 0
 
@@ -45,12 +44,12 @@ func _ready() -> void:
 	if _hotel != null:
 		_hotel.news.connect(_on_news)
 		_hotel.restored.connect(_show)
-	# Something for a player who stands still for a while.
-	var timer := Timer.new()
-	timer.wait_time = 23.0 + storey
-	timer.autostart = true
-	timer.timeout.connect(_on_tick)
-	add_child(timer)
+	if storey == 0:
+		var timer := Timer.new()
+		timer.wait_time = 23.0
+		timer.autostart = true
+		timer.timeout.connect(_on_tick)
+		add_child(timer)
 
 
 ## Shows a letter falling past, from the ceiling to the floor or the box.
@@ -90,11 +89,9 @@ func _on_news(what: StringName, about: Dictionary) -> void:
 
 
 func _on_tick() -> void:
-	if storey > 0 and HotelBehindBack.distance(self) < 7.0 and randf() < 0.3:
-		get_tree().call_group(GROUP, &"fall", 4.5) # From above the top floor.
-	if storey == 0 and _hotel != null and letters() > 0 and not is_open and HotelBehindBack.distance(self) > 4.0:
+	if _hotel != null and letters() > 0 and not is_open and HotelBehindBack.distance(self) > 4.0:
 		_ticks += 1
-		if _ticks >= 2: # Collected. Somebody has answered.
+		if _ticks >= 2: # Collected, and answered by the front desk.
 			_ticks = 0
 			_hotel.memory["mail_letters"] = 0
 			_hotel.memory["mail_answered"] = true

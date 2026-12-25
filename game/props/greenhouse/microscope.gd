@@ -4,14 +4,14 @@ extends Prop
 
 ## Name, what it is, and a line in the preparer's hand.
 const SLIDES: Array[Array] = [
-	["Onion skin", "Allium cepa, stained with iodine", "Where everyone begins."],
-	["Breathing leaf", "Stomata of a dayflower", "They open and shut. Be patient."],
+	["Onion skin", "Allium cepa, stained with iodine", "For beginners."],
+	["Breathing leaf", "Stomata of a dayflower", "The pores open and shut."],
 	["Moss leaf", "Mnium, one cell thick", "From the north side of the tree."],
-	["Pollen", "Mallow, primrose, lily and pine", "Swept from the bench in one morning."],
-	["Pond water", "One drop, from under the lilies", "Changed daily. I do not know by whom."],
-	["Arranged diatoms", "Four hundred and six, laid by hand", "One was lost. We heard it land."],
-	["Privet leaf", "Cut across and stained twice", "Skin, pillars, sponge, skin."],
-	["", "", "Not one of ours."],
+	["Pollen", "Mallow, primrose, lily and pine", "Collected in June."],
+	["Pond water", "One drop, from under the lilies", "Taken on Friday."],
+	["Arranged diatoms", "Four hundred and six, laid by hand", "Bought in London."],
+	["Privet leaf", "Cut across and stained twice", "From the hedge at the door."],
+	["", "", "Found in the tray."],
 ]
 const TINTS: Array[String] = ["#c98a2e", "#6fa054", "#3f7a34", "#d8a03c", "#b9d0b0", "#d9dfe6", "#c25a72", "#dcb45a"]
 const POWERS: Array[int] = [40, 100, 400]

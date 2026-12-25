@@ -1,7 +1,7 @@
 class_name VaultPhone
 extends Prop
 ## One of the shelter's wall telephones. Turn the knob to a room and ring it: that
-## telephone really rings. Number 9 is on the dial but not on the list.
+## telephone really rings. Number 9 is on the dial but not on the list, and somebody answers it.
 
 const ROOMS: Dictionary[int, String] = {1: "COMMAND", 2: "AIR PLANT", 3: "GENERATOR", 4: "KITCHEN", 5: "SICKBAY", 6: "DORMITORY", 7: "ENTRY", 8: "ESCAPE HATCH"}
 const RINGS := 7.0
@@ -68,7 +68,6 @@ func call_room() -> void:
 	var this := _calls
 	sound("office80_relay_clack", Vector3.ZERO, -8.0)
 	if chosen == 9:
-		Captions.say(self, "It is picked up before it rings.")
 		await get_tree().create_timer(1.6, false).timeout
 		if this == _calls and _station.in_use():
 			_voice.speak("basement_vault/phone_9" + "abc"[_nine % 3])
@@ -84,7 +83,7 @@ func call_room() -> void:
 	if is_instance_valid(there) and there.ringing:
 		there.ring(false)
 		if this == _calls and _station.in_use():
-			Captions.say(self, "No answer. You could walk over and look.")
+			Captions.say(self, "There is no answer.")
 
 
 func other(number: int) -> VaultPhone:
@@ -100,7 +99,7 @@ func _pick_up() -> void:
 	_tone.play()
 	if ringing:
 		ring(false)
-		Captions.say(self, "Whoever it was has just put it down.")
+		Captions.say(self, "The caller has hung up.")
 
 
 func _hang_up() -> void:

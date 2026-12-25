@@ -49,7 +49,7 @@ def slogan():
 
 def posture():
     im = Image.new("RGB", (W, H), CREAM); d = ImageDraw.Draw(im)
-    d.rectangle([0, 0, W, 104], fill=RED); words(d, "SIT LIKE YOU MEAN IT", 54, 43, CREAM)
+    d.rectangle([0, 0, W, 104], fill=RED); words(d, "SIT UP STRAIGHT", 54, 43, CREAM)
     for left, good in ((0, False), (256, True)):
         d.rectangle([left + 14, 124, left + 242, 520], fill=SEA if good else "#cbb99a")
         c = INK; x = left + 84
@@ -60,8 +60,8 @@ def posture():
         else:
             limb(d, [(x + 26, 390), (x + 6, 330), (x + 34, 290)], 34, c); limb(d, [(x + 26, 390), (x + 96, 402), (x + 122, 480)], 24, c); limb(d, [(x + 30, 300), (x + 36, 380)], 16, c)
             d.ellipse([x + 32, 238, x + 90, 298], fill=c)
-        words(d, "WATCHING" if good else "WAITING", 548, 28, GREEN if good else RED, x=left + 128)
-    words(d, "The chair has a back.\nSo do you.", 632, 34, face="serif_bold"); words(d, "Training Office, form P-4", 700, 18, face="typed")
+        words(d, "RIGHT" if good else "WRONG", 548, 28, GREEN if good else RED, x=left + 128)
+    words(d, "Keep your back against\nthe chair.", 632, 34, face="serif_bold"); words(d, "Training Office, form P-4", 700, 18, face="typed")
     return im
 
 
@@ -75,14 +75,14 @@ def tea():
     d.line([(60, 466), (452, 466)], fill=INK, width=6)
     for x in (60, 452): d.line([(x, 446), (x, 486)], fill=INK, width=6)
     d.rectangle([200, 446, 312, 486], fill=AMBER); words(d, "20 IN.", 466, 30)
-    words(d, "KEEP TEA FROM\nTHE EQUIPMENT", 560, 50); words(d, "A wet panel sees things.", 640, 30, face="serif_bold"); words(d, "The tea is not to be watched. It knows when to boil.", 692, 18, face="sign_light")
+    words(d, "KEEP TEA FROM\nTHE EQUIPMENT", 560, 50); words(d, "Use the side table.", 650, 30, face="serif_bold")
     return im
 
 
 def blink():
     im = Image.new("RGB", (W, H), "#22312e"); d = ImageDraw.Draw(im)
-    words(d, "HOW TO BLINK", 62, 58, AMBER)
-    for i, (openness, label) in enumerate(((1.0, "1.  Both eyes open."), (.45, "2.  Tell a colleague."), (.02, "3.  Blink."), (1.0, "4.  Count the chairs again."))):
+    words(d, "REST YOUR EYES", 62, 58, AMBER)
+    for i, (openness, label) in enumerate(((1.0, "1.  Look at something far away."), (.45, "2.  Let your eyes relax."), (.02, "3.  Close them for ten seconds."), (1.0, "4.  Go back to the screen."))):
         y = 168 + i * 116
         r = 62; pts = [(110 + r * cos(pi * k / 24), y - r * .6 * openness * sin(pi * k / 24)) for k in range(25)] + [(110 - r * cos(pi * k / 24), y + r * .6 * sin(pi * k / 24)) for k in range(25)]
         d.polygon(pts, fill=CREAM)
@@ -93,7 +93,7 @@ def blink():
             d.polygon(pts, fill=SEA)
             for k in range(5): d.line([(70 + k * 20, y + 26), (66 + k * 22, y + 48)], fill=SEA, width=5)
         words(d, label, y, 27, CREAM, x=196, anchor="lm")
-    d.rectangle([40, 600, W - 40, 604], fill=AMBER); words(d, "Never both at once if you are\nthe only one on shift.", 654, 29, CREAM, face="serif_bold")
+    d.rectangle([40, 600, W - 40, 604], fill=AMBER); words(d, "Do this every twenty minutes.", 654, 29, CREAM, face="serif_bold")
     return im
 
 

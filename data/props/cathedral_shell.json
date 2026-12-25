@@ -1,0 +1,153 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "cathedral_letters": {"script": "res://game/props/raised_letters.gd", "boxes": [
+    ]},
+    "cathedral_pier": {"models": [{"scene": "res://art/models/cathedral/pier.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [0.76, 2.7, 0.76], "at": [0, 0, 0], "material": "none"}
+    ]},
+    "cathedral_great_pier": {"models": [{"scene": "res://art/models/cathedral/great_pier.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [0.98, 14, 0.98], "at": [0, 0, 0], "material": "none"}
+    ]},
+    "cathedral_bay_gallery_380": {"models": [{"scene": "res://art/models/cathedral/bay_gallery_380.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [3.8, 1.15, 0.5], "at": [0, 5, 0], "material": "none"},
+      {"size": [0.34, 4.6, 0.5], "at": [-1.73, 5, 0], "material": "none"},
+      {"size": [0.34, 4.6, 0.5], "at": [1.73, 5, 0], "material": "none"},
+      {"size": [3.8, 1.15, 0.5], "at": [0, 9.4, 0], "material": "none"},
+      {"size": [0.4, 4.6, 0.5], "at": [-1.7, 9.4, 0], "material": "none"},
+      {"size": [0.4, 4.6, 0.5], "at": [1.7, 9.4, 0], "material": "none"}
+    ]},
+    "cathedral_bay_window_380": {"models": [{"scene": "res://art/models/cathedral/bay_window_380.glb", "at": [0, 0, 0]}, {"scene": "res://art/models/cathedral/tracery_clere.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [3.8, 1.15, 0.5], "at": [0, 5, 0], "material": "none"},
+      {"size": [0.34, 4.6, 0.5], "at": [-1.73, 5, 0], "material": "none"},
+      {"size": [0.34, 4.6, 0.5], "at": [1.73, 5, 0], "material": "none"},
+      {"size": [3.8, 4.85, 0.5], "at": [0, 9.4, 0], "material": "none"}
+    ]},
+    "cathedral_bay_gallery_335": {"models": [{"scene": "res://art/models/cathedral/bay_gallery_335.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [3.35, 1.15, 0.5], "at": [0, 5, 0], "material": "none"},
+      {"size": [0.34, 4.6, 0.5], "at": [-1.505, 5, 0], "material": "none"},
+      {"size": [0.34, 4.6, 0.5], "at": [1.505, 5, 0], "material": "none"},
+      {"size": [3.35, 1.15, 0.5], "at": [0, 9.4, 0], "material": "none"},
+      {"size": [0.4, 4.6, 0.5], "at": [-1.475, 9.4, 0], "material": "none"},
+      {"size": [0.4, 4.6, 0.5], "at": [1.475, 9.4, 0], "material": "none"}
+    ]},
+    "cathedral_bay_window_335": {"models": [{"scene": "res://art/models/cathedral/bay_window_335.glb", "at": [0, 0, 0]}, {"scene": "res://art/models/cathedral/tracery_clere.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [3.35, 1.15, 0.5], "at": [0, 5, 0], "material": "none"},
+      {"size": [0.34, 4.6, 0.5], "at": [-1.505, 5, 0], "material": "none"},
+      {"size": [0.34, 4.6, 0.5], "at": [1.505, 5, 0], "material": "none"},
+      {"size": [3.35, 4.85, 0.5], "at": [0, 9.4, 0], "material": "none"}
+    ]},
+    "cathedral_bay_gallery_398": {"models": [{"scene": "res://art/models/cathedral/bay_gallery_398.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [3.98, 1.15, 0.5], "at": [0, 5, 0], "material": "none"},
+      {"size": [0.34, 4.6, 0.5], "at": [-1.82, 5, 0], "material": "none"},
+      {"size": [0.34, 4.6, 0.5], "at": [1.82, 5, 0], "material": "none"},
+      {"size": [3.98, 1.15, 0.5], "at": [0, 9.4, 0], "material": "none"},
+      {"size": [0.4, 4.6, 0.5], "at": [-1.79, 9.4, 0], "material": "none"},
+      {"size": [0.4, 4.6, 0.5], "at": [1.79, 9.4, 0], "material": "none"}
+    ]},
+    "cathedral_bay_gallery_470": {"models": [{"scene": "res://art/models/cathedral/bay_gallery_470.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [4.7, 1.15, 0.5], "at": [0, 5, 0], "material": "none"},
+      {"size": [0.34, 4.6, 0.5], "at": [-2.18, 5, 0], "material": "none"},
+      {"size": [0.34, 4.6, 0.5], "at": [2.18, 5, 0], "material": "none"},
+      {"size": [4.7, 1.15, 0.5], "at": [0, 9.4, 0], "material": "none"},
+      {"size": [0.4, 4.6, 0.5], "at": [-2.15, 9.4, 0], "material": "none"},
+      {"size": [0.4, 4.6, 0.5], "at": [2.15, 9.4, 0], "material": "none"}
+    ]},
+    "cathedral_bay_window_470": {"models": [{"scene": "res://art/models/cathedral/bay_window_470.glb", "at": [0, 0, 0]}, {"scene": "res://art/models/cathedral/tracery_clere.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [4.7, 1.15, 0.5], "at": [0, 5, 0], "material": "none"},
+      {"size": [0.34, 4.6, 0.5], "at": [-2.18, 5, 0], "material": "none"},
+      {"size": [0.34, 4.6, 0.5], "at": [2.18, 5, 0], "material": "none"},
+      {"size": [4.7, 4.85, 0.5], "at": [0, 9.4, 0], "material": "none"}
+    ]},
+    "cathedral_bay_window_580": {"models": [{"scene": "res://art/models/cathedral/bay_window_580.glb", "at": [0, 0, 0]}, {"scene": "res://art/models/cathedral/tracery_clere.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [5.8, 1.15, 0.5], "at": [0, 5, 0], "material": "none"},
+      {"size": [0.34, 4.6, 0.5], "at": [-2.73, 5, 0], "material": "none"},
+      {"size": [0.34, 4.6, 0.5], "at": [2.73, 5, 0], "material": "none"},
+      {"size": [5.8, 4.85, 0.5], "at": [0, 9.4, 0], "material": "none"}
+    ]},
+    "cathedral_bay_gallery_right_335": {"models": [{"scene": "res://art/models/cathedral/bay_gallery_right_335.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [1.545, 1.15, 0.5], "at": [-0.9025, 5, 0], "material": "none"},
+      {"size": [0.26, 4.6, 0.5], "at": [0, 5, 0], "material": "none"},
+      {"size": [0.34, 4.6, 0.5], "at": [-1.505, 5, 0], "material": "none"},
+      {"size": [0.34, 4.6, 0.5], "at": [1.505, 5, 0], "material": "none"},
+      {"size": [3.35, 1.15, 0.5], "at": [0, 9.4, 0], "material": "none"},
+      {"size": [0.4, 4.6, 0.5], "at": [-1.475, 9.4, 0], "material": "none"},
+      {"size": [0.4, 4.6, 0.5], "at": [1.475, 9.4, 0], "material": "none"}
+    ]},
+    "cathedral_bay_window_left_335": {"models": [{"scene": "res://art/models/cathedral/bay_window_left_335.glb", "at": [0, 0, 0]}, {"scene": "res://art/models/cathedral/tracery_clere.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [1.545, 1.15, 0.5], "at": [0.9025, 5, 0], "material": "none"},
+      {"size": [0.26, 4.6, 0.5], "at": [0, 5, 0], "material": "none"},
+      {"size": [0.34, 4.6, 0.5], "at": [-1.505, 5, 0], "material": "none"},
+      {"size": [0.34, 4.6, 0.5], "at": [1.505, 5, 0], "material": "none"},
+      {"size": [3.35, 4.85, 0.5], "at": [0, 9.4, 0], "material": "none"}
+    ]},
+    "cathedral_bay_gallery_right_398": {"models": [{"scene": "res://art/models/cathedral/bay_gallery_right_398.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [1.86, 1.15, 0.5], "at": [-1.06, 5, 0], "material": "none"},
+      {"size": [0.26, 4.6, 0.5], "at": [0, 5, 0], "material": "none"},
+      {"size": [0.34, 4.6, 0.5], "at": [-1.82, 5, 0], "material": "none"},
+      {"size": [0.34, 4.6, 0.5], "at": [1.82, 5, 0], "material": "none"},
+      {"size": [3.98, 1.15, 0.5], "at": [0, 9.4, 0], "material": "none"},
+      {"size": [0.4, 4.6, 0.5], "at": [-1.79, 9.4, 0], "material": "none"},
+      {"size": [0.4, 4.6, 0.5], "at": [1.79, 9.4, 0], "material": "none"}
+    ]},
+    "cathedral_bay_gallery_left_398": {"models": [{"scene": "res://art/models/cathedral/bay_gallery_left_398.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [1.86, 1.15, 0.5], "at": [1.06, 5, 0], "material": "none"},
+      {"size": [0.26, 4.6, 0.5], "at": [0, 5, 0], "material": "none"},
+      {"size": [0.34, 4.6, 0.5], "at": [-1.82, 5, 0], "material": "none"},
+      {"size": [0.34, 4.6, 0.5], "at": [1.82, 5, 0], "material": "none"},
+      {"size": [3.98, 1.15, 0.5], "at": [0, 9.4, 0], "material": "none"},
+      {"size": [0.4, 4.6, 0.5], "at": [-1.79, 9.4, 0], "material": "none"},
+      {"size": [0.4, 4.6, 0.5], "at": [1.79, 9.4, 0], "material": "none"}
+    ]},
+    "cathedral_bay_shafts": {"models": [{"scene": "res://art/models/cathedral/bay_shafts.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "cathedral_vault_nave": {"models": [{"scene": "res://art/models/cathedral/vault_nave.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "cathedral_vault_loft": {"models": [{"scene": "res://art/models/cathedral/vault_loft.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "cathedral_vault_crossing": {"models": [{"scene": "res://art/models/cathedral/vault_crossing.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "cathedral_vault_choir": {"models": [{"scene": "res://art/models/cathedral/vault_choir.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "cathedral_vault_transept": {"models": [{"scene": "res://art/models/cathedral/vault_transept.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "cathedral_vault_aisle": {"models": [{"scene": "res://art/models/cathedral/vault_aisle.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "cathedral_vault_aisle_loft": {"models": [{"scene": "res://art/models/cathedral/vault_aisle_loft.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "cathedral_vault_porch": {"models": [{"scene": "res://art/models/cathedral/vault_porch.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "cathedral_vault_aisle_wide": {"models": [{"scene": "res://art/models/cathedral/vault_aisle_wide.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "cathedral_vault_aisle_choir": {"models": [{"scene": "res://art/models/cathedral/vault_aisle_choir.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "cathedral_vault_chapel": {"models": [{"scene": "res://art/models/cathedral/vault_chapel.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "cathedral_vault_crypt": {"models": [{"scene": "res://art/models/cathedral/vault_crypt.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "cathedral_tracery_aisle": {"models": [{"scene": "res://art/models/cathedral/tracery_aisle.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "cathedral_tracery_tri": {"models": [{"scene": "res://art/models/cathedral/tracery_tri.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "cathedral_tracery_east": {"models": [{"scene": "res://art/models/cathedral/tracery_east.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "cathedral_tracery_north": {"models": [{"scene": "res://art/models/cathedral/tracery_north.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "cathedral_rose": {"models": [{"scene": "res://art/models/cathedral/rose.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "cathedral_loft_front": {"models": [{"scene": "res://art/models/cathedral/loft_front.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [0.3, 1.15, 6.04], "at": [0, 0, 0], "material": "none"}
+    ]},
+    "cathedral_crypt_column": {"models": [{"scene": "res://art/models/cathedral/crypt_column.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [0.56, 2, 0.56], "at": [0, 0, 0], "material": "none"}
+    ]},
+    "cathedral_buttress": {"models": [{"scene": "res://art/models/cathedral/buttress.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [0.62, 3.4, 0.46], "at": [0, 0, 3.37], "material": "none"}
+    ]},
+    "cathedral_parapet": {"models": [{"scene": "res://art/models/cathedral/parapet.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [1.9, 1.2, 0.2], "at": [0, 0, 0], "material": "none"}
+    ]},
+    "cathedral_glass": {"script": "res://game/props/cathedral/glass.gd", "boxes": [
+    ]}
+  }
+}

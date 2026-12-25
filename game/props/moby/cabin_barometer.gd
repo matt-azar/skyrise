@@ -4,7 +4,7 @@ extends Prop
 ## somebody taps it. The origin is on the ground, and it hangs on the wall behind.
 
 const TOP := 1.93
-const WORDS: Array[String] = ["Fair.", "Fair, falling.", "Change.", "Rain, or snow. Snow.", "Much rain.", "Stormy.", "Below Stormy there is a pencil mark, and no word beside it."]
+const WORDS: Array[String] = ["Fair.", "Fair, falling.", "Change.", "Rain, or snow.", "Much rain.", "Stormy.", "Below Stormy."]
 
 var fallen := 0
 
@@ -29,7 +29,7 @@ func _ready() -> void:
 		sound("moby_cabin_glass_tap", Vector3(0, TOP, 0.07), -6.0)
 		fallen = fallen + 1 if fallen < WORDS.size() - 1 else 0
 		_show(false)
-		Captions.say(self, WORDS[fallen] if fallen > 0 else "Fair again. It gave up."))
+		Captions.say(self, WORDS[fallen] if fallen > 0 else "Fair."))
 	_show(true)
 
 

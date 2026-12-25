@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ea8b82f119d4a4f744dcbc9df1b916ce as 5e704a0b3c90328daef0e199dd9e9060
+
+[ext_resource type="Script" path="res://game/props/cathedral/roof_wind.gd" id="ext_1"]
+
+[node name="CathedralRoofWind" type="StaticBody3D" unique_id=1234781060]
+script = ExtResource("ext_1")

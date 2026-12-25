@@ -36,4 +36,4 @@ func _on_washed(_player: Player) -> void:
 	tween.tween_callback(func() -> void:
 		_busy = false
 		_washed += 1
-		Captions.say(self, "There is ice in it. You are awake now." if _washed % 2 == 1 else "“Restricting his ablutions to his chest, arms, and hands.” It is that cold. He was right."))
+		Captions.say(self, "There is ice in the water." if _washed % 2 == 1 else "“Restricting his ablutions to his chest, arms, and hands.”"))

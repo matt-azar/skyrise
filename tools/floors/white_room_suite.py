@@ -304,22 +304,22 @@ PROPS = [
     P("lamp_west", "wr_lamp", 11.03, 14.65, y=0.64), P("lamp_east", "wr_lamp", 14.17, 14.65, y=0.64),
     P("medicine", "wr_suite_medicine", 11.24, 14.5, yaw=180, y=0.64, first=2),
     P("slippers", "wr_suite_slippers", 11.15, 13.6, yaw=-75, first=1, prompt="Try on the slippers", size=[0.3, 0.1, 0.32], at=[0, 0.05, 0], noise="museum_cloth",
-      lines="They are warm. Somebody was just in them.|They fit. They would have fit anybody."),
+      lines="They are warm.|They are your size."),
     P("cane", "wr_suite_cane", 10.6, 14.68, yaw=180, first=2),
     P("niche_west", "wr_niche", 9.7, 14.84, yaw=180), P("niche_east", "wr_niche", 15.6, 14.84, yaw=180),
-    P("statue_west", "wr_suite_statue", 9.7, 14.66, yaw=172, y=0.62, prompt="Look at the statue", size=[0.5, 1.3, 0.3], at=[0, 0.65, 0], lines="Marble, and quite cold. A face from a very good photograph.|There is another one just like it on the other side of the bed."),
-    P("statue_east", "wr_suite_statue", 15.6, 14.66, yaw=188, y=0.62, prompt="Look at the statue", size=[0.5, 1.3, 0.3], at=[0, 0.65, 0], lines="The same face again. Even the chips are the same.|They only had one to go by."),
+    P("statue_west", "wr_suite_statue", 9.7, 14.66, yaw=172, y=0.62, prompt="Look at the statue", size=[0.5, 1.3, 0.3], at=[0, 0.65, 0], lines="It is a marble statue."),
+    P("statue_east", "wr_suite_statue", 15.6, 14.66, yaw=188, y=0.62, prompt="Look at the statue", size=[0.5, 1.3, 0.3], at=[0, 0.65, 0], lines="It is the same statue as the one on the other side of the bed."),
     # The other walls.
-    P("console_west", "wr_console", 2.03, 5.6, yaw=90), P("horse", "wr_suite_horse", 2.03, 5.6, yaw=115, y=0.88, prompt="Look at the horse", size=[0.3, 0.38, 0.22], at=[0, 0.19, 0], lines="A horse. They have been told it is a kind of chair."),
+    P("console_west", "wr_console", 2.03, 5.6, yaw=90), P("horse", "wr_suite_horse", 2.03, 5.6, yaw=115, y=0.88, prompt="Look at the horse", size=[0.3, 0.38, 0.22], at=[0, 0.19, 0], lines="It is a marble horse."),
     P("painting_vineyard", "wr_suite_painting", 1.81, 5.6, yaw=90, y=2.26, work="vineyard", long=1.75),
-    P("pedestal", "wr_suite_pedestal", 2.15, 11.05), P("bust", "wr_suite_bust", 2.15, 11.05, yaw=75, y=1.06, prompt="Look at the bust", size=[0.34, 0.6, 0.34], at=[0, 0.3, 0], lines="The same face as beside the bed, but smaller. Perhaps farther away.|It has the look of somebody waiting to be told who they are."),
+    P("pedestal", "wr_suite_pedestal", 2.15, 11.05), P("bust", "wr_suite_bust", 2.15, 11.05, yaw=75, y=1.06, prompt="Look at the bust", size=[0.34, 0.6, 0.34], at=[0, 0.3, 0], lines="It is a marble bust."),
     P("console_east", "wr_console", 16.87, 12.3, yaw=-90), P("clock", "wr_suite_clock", 16.87, 12.3, yaw=-90, y=0.88),
     P("painting_declaration", "wr_suite_painting", 17.09, 12.3, yaw=-90, y=2.26, work="declaration", long=1.65),
     # Letters.
     P("desk", "wr_suite_desk", 15.6, 3.68), P("desk_chair", W, 15.6, 4.42, yaw=180), P("desk_lamp", "wr_lamp", 15.12, 3.52, y=0.76),
     P("notebook", "wr_suite_notebook", 15.58, 3.78, y=0.762, yaw=6), P("directory", "wr_suite_books", 16.02, 3.8, y=0.762, yaw=-14, texts="directory"),
     P("spectacles", "wr_suite_spectacles", 15.38, 3.82, y=0.764, yaw=24, first=1, prompt="Try on the spectacles", size=[0.16, 0.06, 0.14], at=[0, 0.03, 0],
-      lines="Everything close comes closer.|They are your prescription. You don't have a prescription."),
+      lines="They are reading glasses."),
 ]
 LIGHTS = [Lt("suite_table", 8.4, 6.0, 2.5, e=0.3, r=3.6, c="#f4f6ff", panel=False)] # The floor alone leaves the tabletop dark.
 VIEWS = [

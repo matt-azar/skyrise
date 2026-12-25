@@ -1,6 +1,6 @@
 extends Prop
-## Madame Zora, in her glass case. She breathes when somebody is near, and for a
-## visitor she wakes, looks into the ball and drops a card. She notices things.
+## Madame Zora, in her glass case. A machine. Asked for a fortune, she moves her
+## hands over the ball and drops a card.
 
 const NECK := Vector3(0, 1.5, -0.07)
 const SLOT := Vector3(-0.24, 0.68, 0.375)
@@ -25,7 +25,6 @@ var _busy := false
 var _time := 0.0
 var _awake := 0.0
 var _blink := 2.0
-var _look := Vector2.ZERO
 
 static var _fortunes: Array = []
 
@@ -64,7 +63,7 @@ func _ready() -> void:
 	_light = lamp(Vector3(0, 1.62, 0.24), Color("ffd9a0"), 0.3, 1.5)
 	var art := BowlingAssembly.new()
 	art.text("MADAME ZORA", 0.08, Vector3(0, 2.056, 0.317), "#e2d2aa r0.7", "deco")
-	art.text("SHE SEES WHAT YOU DID", 0.044, Vector3(0, 1.91, 0.3825), "#c49a45 r0.5", "sign")
+	art.text("YOUR FORTUNE TOLD", 0.044, Vector3(0, 1.91, 0.3825), "#c49a45 r0.5", "sign")
 	art.text("PRESS FOR A FORTUNE", 0.03, Vector3(0, 0.79, 0.373), "#e2d2aa r0.7", "sign")
 	art.text("CARD", 0.018, SLOT + Vector3(0, 0.055, 0.001), "#2a1c12 r0.6", "sign")
 	art.box(Vector3(0.082, 0.01, 0.004), SLOT + Vector3(0, 0.02, 0.0), "#17130f r0.7")
@@ -107,16 +106,10 @@ func _pose(delta: float) -> void:
 	var breath := sin(_time * 1.5)
 	_body.position.y = NECK.y + breath * 0.0028
 	_body.scale = Vector3(1.0, 1.0, 1.0 + breath * 0.012)
-	var player := get_tree().get_first_node_in_group(&"player") as Player
-	var wanted := Vector2.ZERO
-	if player != null:
-		var way := (to_local(player.camera.global_position) - NECK - Vector3(0, 0.12, 0)).normalized()
-		wanted = Vector2(clampf(atan2(way.x, way.z), -0.9, 0.9), clampf(asin(way.y), -0.3, 0.4))
-	_look = _look.lerp(wanted, 1.0 - exp(-0.9 * delta))
 	var work := smoothstep(0.0, 1.0, _awake)
-	_head.rotation = Vector3(lerpf(0.06 - _look.y * 0.4, 0.42 + sin(_time * 2.1) * 0.06, work), lerpf(_look.x * 0.55, sin(_time * 1.3) * 0.22, work), sin(_time * 0.6) * 0.03)
+	_head.rotation = Vector3(lerpf(0.06, 0.42 + sin(_time * 2.1) * 0.06, work), sin(_time * 1.3) * 0.22 * work, sin(_time * 0.6) * 0.03)
 	for i: int in 2:
-		_eyes[i].rotation = Vector3(-_look.y * 0.5 * (1.0 - work) + 0.25 * work, clampf(wanted.x - _head.rotation.y, -0.45, 0.45) * (1.0 - work), 0)
+		_eyes[i].rotation = Vector3(0.25 * work, 0, 0)
 		var side := i * 2.0 - 1.0
 		_arms[i].rotation = Vector3(0.42 + 0.09 * work * sin(_time * 3.1 + i * PI) + breath * 0.006, -side * (0.22 + 0.3 * work * (0.5 + 0.5 * sin(_time * 2.3 + i * 1.2))), 0)
 	_blink -= delta
@@ -129,11 +122,11 @@ func _pose(delta: float) -> void:
 	_light.light_energy = 0.3 + 0.55 * work + 0.15 * work * sin(_time * 11.0)
 
 
-func _ask(player: Player) -> void:
+func _ask(_player: Player) -> void:
 	if _busy:
 		return
 	if not _text.is_empty():
-		Captions.say(self, "Your card is waiting.")
+		Captions.say(self, "Take the card first.")
 		return
 	_busy = true
 	sound("pier_story_coin", Vector3(0, 0.69, 0.37), -8.0)
@@ -146,8 +139,6 @@ func _ask(player: Player) -> void:
 	_offer()
 	sound("pier_story_card", SLOT, -3.0)
 	fact("pier_fortune")
-	if is_instance_valid(player):
-		Captions.say(self, "She has finished. A card drops.")
 
 
 func _offer() -> void:

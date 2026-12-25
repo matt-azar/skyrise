@@ -1,5 +1,5 @@
 extends Prop
-## The bell on the store's counter. Somebody in the back will be right there.
+## The bell on the store's counter. Somebody in the back answers.
 
 const ANSWERS: Array[String] = ["store_1", "store_2", "store_3", "store_4"]
 

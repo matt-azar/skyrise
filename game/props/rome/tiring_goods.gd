@@ -82,7 +82,7 @@ static func held(what: String) -> Held:
 			made.pose = Transform3D(Basis.from_euler(Vector3(0.3, -0.4, 0)), Vector3(0.17, -0.2, -0.42))
 			made.on_use = func(player: Player) -> void:
 				Sounds.play(player, S + "pop", Vector3(0, 1.2, 0), -3.0)
-				Captions.say(player, ["Beet juice, down to the elbows. It washes out of everything but the lace.", "It bursts on the word “hands”. That took a month to learn.", "Warm, purple and a little sweet. Nobody was hurt but the beet."][randi() % 3])
+				Captions.say(player, ["The beet juice covers your arms.", "It bursts on the word “hands”.", "It is beet juice, and a little sweet."][randi() % 3])
 				_spatter(player)
 				Hands.of(player).discard()
 		"laurel":
@@ -101,7 +101,7 @@ static func held(what: String) -> Held:
 				var tween := body.create_tween()
 				tween.tween_property(body, "position", Vector3(0.05, 0.02, -push), 0.25 + 0.1 * times).set_trans(Tween.TRANS_SINE)
 				tween.tween_property(body, "position", Vector3.ZERO, 0.5 + 0.2 * times).set_trans(Tween.TRANS_SINE)
-				Captions.say(player, ["You put it by with the back of your hand, thus.", "You put it by again, but gentler.", "The third time, very gently. In the distance people shout.", "Four is not in the play. You hold on to it a moment."][mini(times, 4) - 1])
+				Captions.say(player, ["You put it by with the back of your hand.", "You put it by again, but gentler.", "You put it by a third time, very gently.", "In the play it is offered three times."][mini(times, 4) - 1])
 				if times == 3:
 					Sounds.play(player, S + "shout", Vector3(0, 1, 6), -18.0)
 		"glove":
@@ -118,7 +118,7 @@ static func held(what: String) -> Held:
 				made.verb = "Put it out" if now else "Light it"
 				Hands.of(player).describe()
 				Sounds.play(player, "rome_light" if now else "rome_snuff", Vector3(0, 1.4, 0), -8.0)
-				Captions.say(player, "“... and yet his hand,\nNot sensible of fire remain’d unscorch’d.”" if now else "Unscorched. It smells of brandy.")
+				Captions.say(player, "“... and yet his hand,\nNot sensible of fire remain’d unscorch’d.”" if now else "Your hand is not burned. It smells of brandy.")
 		"staff":
 			made.pose = Transform3D(Basis.from_euler(Vector3(-0.08, 0, 0.05)), Vector3(0.32, -1.42, -0.62))
 			made.on_use = func(player: Player) -> void:
@@ -129,7 +129,7 @@ static func held(what: String) -> Held:
 				var times := int(made.data.get("times", 0)) + 1
 				made.data["times"] = times
 				if times % 3 == 1:
-					Captions.say(player, "It sounds like news.")
+					Captions.say(player, "It thumps on the floor.")
 		"lute":
 			made.pose = Transform3D(Basis.from_euler(Vector3(0.1, 0.2, -0.95)), Vector3(-0.14, -0.3, -0.5))
 			made.on_use = func(player: Player) -> void:
@@ -137,12 +137,12 @@ static func held(what: String) -> Held:
 				Sounds.play(player, S + "note_%d" % TUNE[at % TUNE.size()], Vector3(0, 1.2, 0), -4.0)
 				made.data["at"] = at + 1
 				if (at + 1) % TUNE.size() == 0:
-					Captions.say(player, "It was a sleepy tune, and that was all of it anybody stayed awake for.")
+					Captions.say(player, "That is the end of the tune.")
 		"letter":
 			made.pose = Transform3D(Basis.from_euler(Vector3(1.0, 0, 0)), Vector3(0.08, -0.12, -0.32))
 			made.on_use = func(player: Player) -> void:
 				Sounds.play(player, "page", Vector3(0, 1.4, 0), -8.0)
-				Captions.say(player, "“Brutus, thou sleep’st: awake and see thyself.”\nThey are all the same letter, in several hands.", 5.0)
+				Captions.say(player, "“Brutus, thou sleep’st: awake and see thyself.”", 5.0)
 		"star":
 			made.pose = Transform3D(Basis.from_euler(Vector3(-0.15, -0.3, -0.15)), Vector3(0.2, -0.68, -0.6))
 			made.on_use = func(player: Player) -> void:
@@ -150,7 +150,7 @@ static func held(what: String) -> Held:
 				tween.tween_property(body, "rotation:z", 0.7, 0.35).set_trans(Tween.TRANS_SINE)
 				tween.tween_property(body, "rotation:z", -0.7, 0.7).set_trans(Tween.TRANS_SINE)
 				tween.tween_property(body, "rotation:z", 0.0, 0.4).set_trans(Tween.TRANS_SINE)
-				Captions.say(player, "The heavens themselves, on a stick.")
+				Captions.say(player, "It is a painted comet on a stick.")
 		"leg":
 			made.pose = Transform3D(Basis.from_euler(Vector3(-0.5, 0, 0.3)), Vector3(0.24, -0.5, -0.55))
 	return made
@@ -173,7 +173,7 @@ static func _make_dagger(made: Held, body: MeshInstance3D) -> void:
 		tween.tween_property(blade, "scale:z", 1.0, 0.07)
 		tween.parallel().tween_callback(func() -> void: Sounds.play(player, S + "blade_out", Vector3(0, 1.2, 0), -10.0))
 		tween.tween_property(made, "rotation", made.pose.basis.get_euler(), 0.3).set_trans(Tween.TRANS_SINE)
-		Captions.say(player, ["The blade goes up into the handle, and you do not.", "Dead again. The spring wants oil.", "Et cetera."][(times - 1) % 3])
+		Captions.say(player, ["The blade slides up into the handle.", "The spring needs oil.", "The blade slides up into the handle."][(times - 1) % 3])
 
 
 ## A few drops on the floor, which dry and are gone.

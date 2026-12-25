@@ -4,27 +4,27 @@ class_name RomeTiringClothes
 
 ## Color, second color, length, and how the player is told about it once it is on.
 const GARMENTS: Dictionary[String, Array] = {
-	"toga": ["#ece4d2", "#7a2348", 1.42, "the senator's toga", "Nine yards of wool. One arm is for speeches and the other is for the wool."],
-	"citizen": ["#8f7350", "#5f4a34", 1.12, "a citizen's coat", "It fits everybody in Rome. Ivy has taken it in."],
-	"crimson": ["#9c1219", "#d6a13a", 1.4, "Caesar's mantle", "Heavier than it looks. This is the one without the holes."],
-	"holes": ["#8a1a1e", "#6d5a32", 1.4, "the other mantle", "Three and twenty holes, neatly hemmed. There is a draft."],
-	"blue": ["#2b4576", "#c9bfa4", 1.34, "Brutus' cloak", "An honorable cloak. The lining is worn where he worries it."],
-	"mustard": ["#b5852c", "#5a3a1c", 1.16, "Casca's cloak", "One sleeve is stitched shut at the wrist, and just the length of a dagger."],
-	"green": ["#3d7a58", "#dfe6d2", 1.46, "Portia's gown", "Let out for a boy with shoulders."],
-	"sacking": ["#75695a", "#4d463c", 1.3, "the soothsayer's sacking", "It itches. Perhaps that is how he knows."],
-	"gauze": ["#b9c8d4", "#93a4b4", 1.5, "the ghost", "It weighs nothing. People step out of your way, or would."],
-	"soldier": ["#8c3a2c", "#8d929a", 1.0, "a soldier's cloak", "Red on this side and blue on the other. It has died for both."],
+	"toga": ["#ece4d2", "#7a2348", 1.42, "the senator's toga", "It is nine yards of wool. One arm holds it up."],
+	"citizen": ["#8f7350", "#5f4a34", 1.12, "a citizen's coat", "It is brown wool, patched at the elbows."],
+	"crimson": ["#9c1219", "#d6a13a", 1.4, "Caesar's mantle", "This is the mantle without the holes."],
+	"holes": ["#8a1a1e", "#6d5a32", 1.4, "the other mantle", "It has three and twenty holes, neatly hemmed."],
+	"blue": ["#2b4576", "#c9bfa4", 1.34, "Brutus' cloak", "It is a blue cloak with a worn lining."],
+	"mustard": ["#b5852c", "#5a3a1c", 1.16, "Casca's cloak", "A pocket in the sleeve is the length of a dagger."],
+	"green": ["#3d7a58", "#dfe6d2", 1.46, "Portia's gown", "It has been let out at the shoulders."],
+	"sacking": ["#75695a", "#4d463c", 1.3, "the soothsayer's sacking", "The sacking itches."],
+	"gauze": ["#b9c8d4", "#93a4b4", 1.5, "the ghost", "It is thin gauze and weighs very little."],
+	"soldier": ["#8c3a2c", "#8d929a", 1.0, "a soldier's cloak", "It is red on one side and blue on the other, for the two armies."],
 }
 const HATS: Dictionary[String, Array] = {
-	"laurel": ["#cfa03a", "the laurel wreath", "Gilt paper. Your head feels surer of itself."],
-	"felt": ["#4a3a2c", "a conspirator's hat", "Pulled down about the ears, as the play says. You can see your feet."],
-	"hood": ["#4d463c", "the soothsayer's hood", "Everything sounds like a warning in here."],
-	"veil": ["#dfe6d2", "Portia's veil", "The room goes the color of milk."],
-	"feather": ["#7c2f56", "the poet's hat", "The feather arrives first."],
-	"helmet": ["#a8873c", "a helmet", "It rings a little when you think."],
-	"nightcap": ["#d8d0bc", "a nightcap", "Sweaty, says the play. It has been washed since. Once."],
-	"pot": ["#b5613c", "the chimney pot", "It is dark, it is warm, and it smells of other people's suppers."],
-	"top": ["#2a2624", "the hat out of the chest", "Rome had none. It is a good hat."],
+	"laurel": ["#cfa03a", "the laurel wreath", "It is made of gilt paper."],
+	"felt": ["#4a3a2c", "a conspirator's hat", "It pulls down about the ears, as the play says."],
+	"hood": ["#4d463c", "the soothsayer's hood", "It covers your ears."],
+	"veil": ["#dfe6d2", "Portia's veil", "You can see through it, but not well."],
+	"feather": ["#7c2f56", "the poet's hat", "It has a long feather."],
+	"helmet": ["#a8873c", "a helmet", "It is tin, and too big."],
+	"nightcap": ["#d8d0bc", "a nightcap", "It has been washed."],
+	"pot": ["#b5613c", "the chimney pot", "It is dark and smells of soot."],
+	"top": ["#2a2624", "the hat out of the chest", "It is an Elizabethan hat. Rome had none."],
 }
 
 

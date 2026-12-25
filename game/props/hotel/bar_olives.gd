@@ -28,11 +28,8 @@ func _take(player: Player) -> void:
 	held.on_use = func(by: Player) -> void:
 		Sounds.play(by.camera, "bite", Vector3(0, -0.1, -0.3), -14.0, 1.3)
 		HotelBarTab.add(by, "Olives")
-		var count := HotelBarTab.had(by).count("Olives")
-		if count == 1:
-			Captions.say(by, "Salt, and a little of the sea.")
-		elif count == 5:
-			Captions.say(by, "The jar is no emptier.")
+		if HotelBarTab.had(by).count("Olives") == 1:
+			Captions.say(by, "Very salty.")
 		Hands.of(by).discard()
 	Hands.of(player).take(held)
 	sound("splat", Vector3(0, 0.1, 0), -26.0, 1.8)

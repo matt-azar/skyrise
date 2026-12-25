@@ -26,7 +26,7 @@ func _on_pulled(_player: Player) -> void:
 	pull.tween_property(_cord, "position:y", -0.09, 0.16)
 	pull.tween_callback(sound.bind("hotel_bell_far", Vector3(0, 0, 0.1), -8.0))
 	pull.tween_property(_cord, "position:y", 0.0, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	Captions.say(self, "A small bell rings, somewhere below.")
+	Captions.say(self, "A bell rings downstairs.")
 	var hotel := Hotel.of(self)
 	if hotel != null:
 		hotel.tell(&"call", {"from": room, "to": "desk"})

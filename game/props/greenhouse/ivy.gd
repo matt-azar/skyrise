@@ -11,8 +11,7 @@ extends Prop
 
 const RIM := 0.29
 const THANKS: Array[String] = [
-	"The soil drinks it at once.", "The nearest leaf dips, like a curtsy.", "One leaf turns over to see who it was.",
-	"She was fine. She is finer.", "The label has not changed. It seems to mind.",
+	"The soil takes the water at once.", "The soil is damp now.",
 ]
 
 ## Waterings so far, at most one for each visit, and the visit of the last.
@@ -32,7 +31,7 @@ func _ready() -> void:
 	_garden = Garden.of(self)
 	_pot = pivot(Vector3.UP * (RIM - 0.03))
 	part(_mound(), Vector3.ZERO, _pot)
-	for line: Array in [["Ivy.", 0.034, 0.247], ["Do not water.", 0.016, 0.211], ["She is fine.", 0.016, 0.188]]:
+	for line: Array in [["English ivy", 0.028, 0.242], ["Hedera helix", 0.016, 0.205]]:
 		words(line[0], line[1], Vector3(0.0, line[2], 0.2265), Color("ece6d2"), "serif_bold").rotation.x = -0.18
 	_vines = part(ArrayMesh.new(), Vector3.ZERO)
 	_touch = handle("Touch a leaf", Vector3(0.42, 0.5, 0.48), Vector3(0, 0.3, 0), _touched)
@@ -73,11 +72,11 @@ func _touched(player: Player) -> void:
 	sound("greenhouse_tree_leaves", Vector3.UP * 0.35, -10.0)
 	var held := Hands.carried(self)
 	if held == null or held.id != &"greenhouse_can":
-		Captions.say(self, "It holds quite still. It has only just stopped.")
+		Captions.say(self, "The leaves are cool and a little dusty.")
 		return
 	var water := float(held.data.get("water", 0.0))
 	if water < 0.05:
-		Captions.say(self, "The can is empty. She does not mention it.")
+		Captions.say(self, "The can is empty.")
 		return
 	held.data["water"] = maxf(water - 0.25, 0.0)
 	Hands.of(player).describe()

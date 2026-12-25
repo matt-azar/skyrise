@@ -17,12 +17,12 @@
      "gap": 570
     },
     {
-     "text": "One drawer at a time. The cabinet always wins.",
+     "text": "Open one drawer at a time. A full cabinet can tip over.",
      "center": true,
      "points": 46
     },
     {
-     "small": "21 days since the last one. It was Gene.",
+     "small": "Report injuries to Building Services, ext. 160.",
      "center": true
     }
    ]
@@ -75,7 +75,7 @@
       ],
       [
        "Walt",
-       "Napkins (labeled)"
+       "Napkins"
       ],
       [
        "Ines",
@@ -83,17 +83,17 @@
       ],
       [
        "Mr. B",
-       "Will drop by"
+       "Soda"
       ],
       [
        "Gene",
-       "More chips"
+       "Paper plates"
       ]
      ],
      "points": 42
     },
     {
-     "hand": "Ivy - pie. Enough for everyone who stays.",
+     "hand": "Ivy - apple pie",
      "points": 52
     }
    ]
@@ -117,12 +117,12 @@
      "gap": 490
     },
     {
-     "text": "Answers to MEMO. Black, white spot. Last seen on 27, among the M's.",
+     "text": "Answers to MEMO. Black, white spot. Last seen on 27, near the stairs.",
      "center": true,
      "points": 40
     },
     {
-     "hand": "He is not lost. He is filed.  W.P.",
+     "hand": "Found! He is in Records.  W.P.",
      "points": 50
     }
    ]
@@ -200,7 +200,7 @@
      "gap": 6
     },
     {
-     "hand": "Who keeps getting calls from 226?  M.",
+     "hand": "226 is not on this list. Who has it?  M.",
      "points": 50
     }
    ]
@@ -253,11 +253,11 @@
      "line": true
     },
     {
-     "text": "Sat: Bedrock 9, Vesper 8. Ivy hit all eight.",
+     "text": "Sat: Bedrock 9, Vesper 8. Last game of the season.",
      "points": 38
     },
     {
-     "small": "Reminder: nine players only. We had ten again. Nobody could say who."
+     "small": "Please return shirts to G. Talley, Claims."
     }
    ]
   ],
@@ -321,14 +321,14 @@
      "points": 48
     },
     {
-     "text": "Fri   Nobody. Ivy says we won't need it.",
+     "text": "Fri   Marjorie",
      "points": 48
     },
     {
      "line": true
     },
     {
-     "text": "Seats: 4. Riders: 4. So who is always in the middle?",
+     "text": "Leave at 5:15 from the garage. $1 a day for gas.",
      "points": 46
     }
    ]
@@ -348,12 +348,12 @@
      "center": true
     },
     {
-     "text": "Golf clubs, like new. Owner has no time.",
+     "text": "Golf clubs, used one season, with bag.",
      "center": true,
      "points": 40
     },
     {
-     "text": "See H.B., 101. Not during golf.",
+     "text": "See H.B., ext. 101.",
      "center": true,
      "points": 40
     },
@@ -383,7 +383,7 @@
      "line": true
     },
     {
-     "text": "\"Hire more people like Ivy.\"",
+     "text": "\"Put a clock in the break room.\"",
      "center": true,
      "points": 50
     },
@@ -391,12 +391,12 @@
      "gap": 4
     },
     {
-     "small": "Received nine times. Prize: one fern.",
+     "small": "Received from D. Quill. Prize: one fern.",
      "center": true,
      "points": 34
     },
     {
-     "hand": "Personnel: who is Ivy?",
+     "hand": "Ordered 10/9.",
      "points": 50
     }
    ]
@@ -416,7 +416,7 @@
      "points": 76
     },
     {
-     "text": "A quarter a cup. The dish is honest, so you be too.  D.Q.",
+     "text": "A quarter a cup, please. Put it in the dish.  D.Q.",
      "points": 48
     }
    ]
@@ -432,11 +432,11 @@
   "pages": [
    [
     {
-     "text": "Everything left in here on FRIDAY gets thrown out MONDAY.",
+     "text": "Anything left in here on FRIDAY will be thrown out on MONDAY.",
      "points": 54
     },
     {
-     "text": "I mean it.  Marjorie",
+     "text": "Thank you.  Marjorie",
      "points": 54
     }
    ]
@@ -453,7 +453,7 @@
   "pages": [
    [
     {
-     "text": "MINE. I count the grapes.  H.B.",
+     "text": "Grapes.  H.B.",
      "points": 88,
      "center": true
     }
@@ -471,7 +471,7 @@
   "pages": [
    [
     {
-     "text": "Tuna on rye. Filed under T.",
+     "text": "Tuna on rye.  Walt",
      "points": 88,
      "center": true
     }
@@ -489,7 +489,7 @@
   "pages": [
    [
     {
-     "text": "Soup. Keep away from paper.",
+     "text": "Soup.  Dolores",
      "points": 88,
      "center": true
     }
@@ -507,7 +507,7 @@
   "pages": [
    [
     {
-     "text": "Too full. Somebody take it?  Gene",
+     "text": "I don't want this. Take it.  Gene",
      "points": 88,
      "center": true
     }
@@ -525,7 +525,7 @@
   "pages": [
    [
     {
-     "text": "Dinner. Or breakfast. Ask me later.",
+     "text": "Dinner for tonight.  Ines",
      "points": 88,
      "center": true
     }
@@ -543,7 +543,7 @@
   "pages": [
    [
     {
-     "text": "If you finish it, replace it.",
+     "text": "Milk. If you finish it, buy more.",
      "points": 88,
      "center": true
     }
@@ -561,7 +561,7 @@
   "pages": [
    [
     {
-     "text": "For whoever is present.  Ivy",
+     "text": "Apple pie for the potluck.  Ivy",
      "points": 88,
      "center": true
     }

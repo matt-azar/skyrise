@@ -20,7 +20,7 @@ var _paper: StandardMaterial3D
 
 
 static func blank() -> OfficeSheet:
-	return OfficeSheet.new(&"sheet", "OfficeSheet of paper")
+	return OfficeSheet.new(&"sheet", "Sheet of paper")
 
 
 static func of_document(id: String, copies := 0) -> OfficeSheet:
@@ -54,7 +54,7 @@ static func photocopied(original: Dictionary, times: int) -> Dictionary:
 	return copy
 
 
-func _init(new_id: StringName = &"sheet", new_title := "OfficeSheet of paper") -> void:
+func _init(new_id: StringName = &"sheet", new_title := "Sheet of paper") -> void:
 	super(new_id, new_title, Vector3(SHAPE.x, 0.004, SHAPE.y))
 	mass = 0.05
 	pose = Transform3D(Basis(Vector3.RIGHT, 1.1), LOW)

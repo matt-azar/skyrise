@@ -115,18 +115,18 @@ func _use(player: Player) -> void:
 		sound("museum_glass_tap", _slot(hung.size() - 1), -10.0, randf_range(0.9, 1.3))
 		_show_tree()
 		if hung.size() == SLOTS:
-			Captions.say(self, "That is all of them. There should be a star in the box.")
+			Captions.say(self, "All the ornaments are on. The star is in the box.")
 	elif held != null and held.id == &"mall_star" and not starred:
 		starred = true
 		Hands.of(player).discard()
 		_show_tree()
 		sound("mall_magic_sparkle", Vector3(0, TALL, 0), -6.0)
 		Kit.sparkle(self, Vector3(0, TALL + 0.1, 0.1), Color("ffe08a"), 50, 1.4)
-		Captions.say(self, "It is a little crooked. They always are.")
 		Facts.put("mall.tree_trimmed")
 	else:
 		sound("museum_small_rustle", Vector3(0, 1.2, 0.5), -12.0)
-		Captions.say(self, "It smells of attic." if hung.size() < SLOTS or not starred else "It is a good tree.")
+		if hung.size() < SLOTS or not starred:
+			Captions.say(self, "The ornaments and the star are in the boxes.")
 
 
 func _show_tree() -> void:

@@ -13,7 +13,6 @@ var _card: HauntedMutoscopeCard
 var _picture: MeshInstance3D
 var _crank: Node3D
 var _lit: StandardMaterial3D
-var _told := false
 
 
 func _ready() -> void:
@@ -36,7 +35,6 @@ func _ready() -> void:
 	_station.field_of_view = 34.0
 	_station.began.connect(func() -> void:
 		turned = 0.0
-		_told = false
 		_card.number = 0
 		_lit.albedo_color = Color.WHITE
 		_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
@@ -61,9 +59,3 @@ func _process(delta: float) -> void:
 	_card.number = int(turned)
 	_picture.position.y = FACE.y + 0.004
 	sound("haunted_attic_flick", FACE, -16.0, randf_range(0.9, 1.1))
-	if _card.number >= HauntedMutoscopeCard.COUNT and not _told:
-		_told = true
-		var at_home := house()
-		if at_home != null and at_home.is_restless():
-			sound("haunted_attic_breath", Vector3(0, 1.5, 1.6), -14.0)
-			at_home.gutter(global_position, 5.0)

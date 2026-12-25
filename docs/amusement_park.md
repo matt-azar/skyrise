@@ -15,10 +15,11 @@ A pier from the 1920s, last painted around 1961 and left to the damp ever since.
 
 - Cloud Pier opened May 30, 1924, and closed "for the winter" after Labor Day, September 4, 1961. The notice on the ticket booth still says it reopens in the spring.
 - The owner was Odell Marchbanks, who hated the seaside and loved piers. Staff: Dolores Finch sold tickets and counted heads. Wendell Oake kept the rides running. Mrs. Abernathy ran the lost children's room. Leo Pruitt called the midway games.
-- On the last night the turnstile counted 2,214 people in and 2,213 out. Dolores counted three times.
-- Every summer from 1924 to 1961 the lost children's book has the same girl: Ivy, about seven, 44 inches tall, not worried. Nobody ever came for her, and she was always gone by closing. The rides' height marks have her name penciled at 44 inches, over and over.
-- Wendell came back every spring to oil the rides, years after anybody paid him. His notes on the machines are dated up to 1987. After that the oil is still fresh, and there are no notes.
-- One strange thing per area is plenty. Quiet, not horror: the haunted house is another floor.
+- On the last night the turnstile counted 2,214 people in and 2,213 out.
+- The lost children's book lists every child by season. A girl named Ivy, seven, appears in six of the seasons between 1924 and 1960. The bumper cars' height board has the same name once, among others. Nothing else on the floor mentions her, and nothing points to her.
+- Wendell came back every spring to oil the rides. His notes on the machines are dated up to 1987.
+- At most one strange thing in an area, found as a plain fact and never remarked on: car 9's bar is down, one tea is still warm, the girl in the yellow coat stands in a different moon scene on each trip. Nothing watches the player, moves where it can be seen or plays by itself.
+- Showmen's patter and posters may be loud and corny. Everything else follows `docs/writing.md`.
 
 ## Using it
 

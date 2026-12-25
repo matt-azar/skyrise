@@ -6,12 +6,12 @@ enum { RESTING, WAITING, BITING, REELING }
 
 ## What is down there, in the order it comes: name, what is said of it.
 const CATCH: Array[Array] = [
-	["fish", "A fish. It looks as surprised as anyone in the first act."],
-	["sandal", "A sandal, for the left foot. A cobbler would weep."],
-	["dice", "A die. It is cast. It says six."],
-	["cap", "A night-cap, sweaty."],
-	["letter", "A letter, sealed. The ink has run. It may have said beware."],
-	["crown", "A paper crown. Somebody has put it by."],
+	["fish", "You caught a small fish."],
+	["sandal", "You caught an old sandal."],
+	["dice", "You caught a die. It shows six."],
+	["cap", "You caught a nightcap."],
+	["letter", "You caught a letter. The ink has run."],
+	["crown", "You caught a paper crown."],
 ]
 const TIP := Vector3(0.35, 1.55, -1.35)
 const SHELF := Vector3(-1.85, 0.44, 0.02)
@@ -68,7 +68,7 @@ func _on_pressed(event: InputEvent) -> void:
 			line.say_hint("Wait for the cork to go under")
 		WAITING:
 			sound("rome_tiber_reel", Vector3.ZERO, -10.0)
-			Captions.say(self, "Nothing yet. Patience is a Stoic virtue.")
+			Captions.say(self, "Nothing is biting yet.")
 			_time = 0.0
 			_next = randf_range(2.0, 4.0)
 		BITING:
@@ -105,7 +105,7 @@ func _process(delta: float) -> void:
 				state = WAITING
 				_time = 1.0
 				_next = _time + randf_range(2.0, 4.0)
-				Captions.say(self, "It has changed its mind.")
+				Captions.say(self, "It got away.")
 				line.say_hint("Wait for the cork to go under")
 		REELING:
 			var part_way := minf(_time / 1.5, 1.0)
@@ -133,7 +133,7 @@ func _keep() -> void:
 	_time = 0.0
 	line.say_hint("[Space]  Cast      [Esc]  Stop fishing")
 	if caught == CATCH.size():
-		Captions.say(self, "That is all of it. From now on they come round again.")
+		Captions.say(self, "You have now caught one of everything.")
 
 
 func _rest() -> void:

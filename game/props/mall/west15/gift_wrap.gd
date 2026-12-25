@@ -8,7 +8,7 @@ const PAPERS: Array[String] = ["paper_stripes", "paper_dots", "paper_zigzag", "p
 const PAPER_NAMES: Array[String] = ["Stripes", "Dots", "Zigzag", "Night"]
 const RIBBONS: Array[String] = ["#f4ead8 r0.3", "#c01c34 r0.3", "#f0b040 r0.25 m0.4", "#1f8a86 r0.3"]
 const RIBBON_NAMES: Array[String] = ["cream", "red", "gold", "teal"]
-const TAGS: Array[String] = ["To whoever opens this.", "Do not open until later.", "From everyone at Marlowe's.", "To you. From you.", "You shouldn't have."]
+const TAGS: Array[String] = ["Happy birthday.", "Happy holidays.", "From everyone at Marlowe's.", "With love.", "Thank you."]
 
 var paper := 0
 var ribbon := 1
@@ -34,7 +34,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	var held := Hands.carried(self) if not _station.in_use() else null
-	_station.prompt = "Wrap the " + held.title.to_lower() if held != null else "Wrap nothing"
+	_station.prompt = "Wrap the " + held.title.to_lower() if held != null else "Wrap an empty box"
 
 
 func _begin() -> void:
@@ -118,7 +118,7 @@ func _wrap() -> void:
 		thing.visible = false
 	gift.data = {"inside": thing.title if thing != null else ""}
 	if thing != null and thing.id == &"mall_gift":
-		gift.title = "Gift within a gift"
+		gift.title = "Wrapped gift"
 	gift.mass = 0.2 + (thing.mass if thing != null else 0.0)
 	gift.verb = "Unwrap"
 	gift.pose = Transform3D(Basis.from_euler(Vector3(0.25, 0.35, 0)), Vector3(0.13, -0.28 - size.y * 0.4, -0.62))
@@ -138,9 +138,9 @@ static func _unwrap(player: Player, gift: Held, thing: Held) -> void:
 		gift.remove_child(thing)
 		thing.visible = true
 		hands.take(thing)
-		Captions.say(player, "A %s. Just what you wanted." % thing.title.to_lower() if thing.id != &"mall_gift" else "Another gift. How thoughtful.")
+		Captions.say(player, "You unwrap the %s." % thing.title.to_lower() if thing.id != &"mall_gift" else "There is another gift inside.")
 	else:
-		Captions.say(player, "Nothing. Beautifully presented.")
+		Captions.say(player, "The box is empty.")
 	gift.queue_free()
 
 

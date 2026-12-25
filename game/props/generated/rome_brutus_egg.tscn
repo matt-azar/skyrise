@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 63a8056cc5779faac23aa2b3a2f0ab48 as 5bf2fdf6accd3f11275a777d3dc26a1b
+; built from cc1146eb6db499a54332758d63701b7e as 5bf2fdf6accd3f11275a777d3dc26a1b
 
 [ext_resource type="Script" path="res://game/props/rome/brutus_egg.gd" id="ext_1"]
 

@@ -26,7 +26,7 @@ static func give(player: Player, of: String) -> Held:
 		Sounds.play(eater, "bite", Vector3(0, 1.5, -0.2), -8.0, randf_range(0.9, 1.1))
 		if int(held.data["bites"]) >= BITES:
 			Hands.of(eater).discard()
-			Captions.say(eater, "A little early for pears. By about five months." if of == "pear" else "Sour. It is only March.", 3.0)
+			Captions.say(eater, "The pear is hard. Pears are ripe in August." if of == "pear" else "The apple is sour.", 3.0)
 			return
 		body.scale = Vector3(1.0 - 0.17 * int(held.data["bites"]), 1.0 - 0.1 * int(held.data["bites"]), 1.0 - 0.06 * int(held.data["bites"]))
 		body.position.x = 0.007 * int(held.data["bites"])

@@ -40,7 +40,7 @@ func push() -> void:
 		_busy = false
 		_show())
 	if turned % FULL == 0:
-		Captions.say(self, "Flour for a loaf. A donkey does this all day and is thought of as slow.")
+		Captions.say(self, "That is enough flour for a loaf.")
 
 
 func _show() -> void:

@@ -118,7 +118,7 @@ def lecture():
         v=np.asarray(im).astype(float); yy,xx=np.mgrid[0:h,0:w]; f=1-.45*(((xx-w/2)/(w/2))**2+((yy-h/2)/(h/2))**2)/2; im=Image.fromarray((v*f[...,None]).clip(0,255).astype("uint8")); d=ImageDraw.Draw(im)
         for _ in range(3): x=int(dice.integers(0,w)); d.line([(x,0),(x+3,h)],fill=(230,220,200))
         sheet.paste(im,(i%4*w,i//4*h))
-    def one(d,im): middle(d,w/2,96,"SO YOU ARE",font("deco",64),(60,40,36)); middle(d,w/2,176,"DOWNSTAIRS",font("deco",64),(150,48,38)); middle(d,w/2,250,"a lecture for tenants, in twelve pictures",font("script",28),(60,40,36))
+    def one(d,im): middle(d,w/2,96,"SHELTER",font("deco",64),(60,40,36)); middle(d,w/2,176,"RULES",font("deco",64),(150,48,38)); middle(d,w/2,250,"a lecture for tenants, in twelve pictures",font("script",28),(60,40,36))
     def two(d,im): d.ellipse([110,40,400,330],fill=(228,214,176)); mole(d,256,190,1.25,wave=True)
     def three(d,im):
         for k in range(7): d.rectangle([60+k*52,60+k*34,w,310],fill=(120-k*8,104-k*7,92-k*6))
@@ -145,15 +145,14 @@ def lecture():
     def nine(d,im):
         for k in range(12): mole(d,70+(k%6)*74,110+(k//6)*120,.46,hat=k%5==0)
     def ten(d,im):
-        for k in range(13):
-            if k<12: mole(d,56+(k%7)*66,110+(k//7)*120,.46)
-        d.ellipse([388,158,438,212],fill=(30,30,32)); d.rounded_rectangle([382,200,444,276],22,fill=(30,30,32)) # Not a mole.
+        for k in range(12): mole(d,56+(k%7)*66,110+(k//7)*120,.46)
+        mole(d,413,230,.46,wave=True) # The one who came late.
     def eleven(d,im):
         d.rounded_rectangle([150,20,362,310],14,fill=(112,118,112),outline=(70,72,70),width=10); d.ellipse([206,110,306,210],outline=(222,184,60),width=12)
         for a in range(0,180,60): t=math.radians(a); d.line([(256-44*math.cos(t),160-44*math.sin(t)),(256+44*math.cos(t),160+44*math.sin(t))],fill=(222,184,60),width=8)
         for k in (0,1): d.arc([382+k*20,120,412+k*20,190],290,70,fill=(60,40,36),width=6)
     def twelve(d,im): middle(d,w/2,120,"THE END",font("deco",80),(150,48,38)); mole(d,256,238,.8,sleep=True)
-    for i,(t,f) in enumerate([("A TENANTS' COUNCIL PRESENTATION",one),("THIS IS MORTIMER",two),("WALK. DO NOT RIDE.",three),("ONE MINUTE EACH SIDE",four),("ONE BUNK, ONE PERSON",five),("ONE QUART A DAY",six),("SIX CRACKERS A DAY",seven),("TAKE YOUR TURN",eight),("COUNT EVERYBODY",nine),("IF THERE IS ONE TOO MANY",ten),("LET THEM KNOCK TWICE",eleven),("GO BACK TO THE BEGINNING",twelve)]): frame(i,t,f)
+    for i,(t,f) in enumerate([("A TENANTS' COUNCIL PRESENTATION",one),("THIS IS MORTIMER",two),("WALK. DO NOT RIDE.",three),("ONE MINUTE EACH SIDE",four),("ONE BUNK, ONE PERSON",five),("ONE QUART A DAY",six),("SIX CRACKERS A DAY",seven),("TAKE YOUR TURN",eight),("COUNT EVERYBODY",nine),("ADD LATECOMERS TO THE ROLL",ten),("WAIT FOR TWO KNOCKS",eleven),("PLEASE REWIND",twelve)]): frame(i,t,f)
     save(sheet,"lecture.jpg",82)
 
 def street():
@@ -188,11 +187,11 @@ def posters():
         for k in range(3): d.polygon([(x,y),*[(x+r*.86*math.sin(t),y+r*.86*math.cos(t)) for t in [math.radians(k*120+v) for v in range(-30,31,6)]]],fill=b)
     def put(i,bg,draw): im=Image.new("RGB",(w,h),bg); draw(ImageDraw.Draw(im)); sheet.paste(grain(im,5,1),(i%3*w,i//3*h))
     def a(d): trefoil(d,w/2,200,165,K,Y); middle(d,w/2,488,"FALLOUT\nSHELTER",font("bold",88),K); middle(d,w/2,620,"CAPACITY 147",font("bold",54),K)
-    def b(d): d.rectangle([24,24,w-24,h-24],outline=(150,48,38),width=10); middle(d,w/2,120,"COUNT\nTHEM",font("deco",92),(150,48,38)); mole(d,w/2,380,1.7,hat=True,wave=True); middle(d,w/2,620,"AT SUPPER. AT LIGHTS OUT.",font("round",30),K)
-    def c(d): middle(d,w/2,110,"QUIET",font("bold",120),W_); d.ellipse([136,200,376,440],fill=(222,204,150)); d.ellipse([190,180,430,420],fill=(44,62,84)); middle(d,w/2,560,"The walls are thick.\nThe curtains are not.",font("round",38),W_)
+    def b(d): d.rectangle([24,24,w-24,h-24],outline=(150,48,38),width=10); middle(d,w/2,120,"ROLL\nCALL",font("deco",92),(150,48,38)); mole(d,w/2,380,1.7,hat=True,wave=True); middle(d,w/2,620,"SUPPER AND LIGHTS OUT",font("round",30),K)
+    def c(d): middle(d,w/2,110,"QUIET",font("bold",120),W_); d.ellipse([136,200,376,440],fill=(222,204,150)); d.ellipse([190,180,430,420],fill=(44,62,84)); middle(d,w/2,560,"Other people\nare sleeping.",font("round",38),W_)
     def e(d): middle(d,w/2,90,"YOUR DAY",font("bold",72),(40,62,56)); [ (middle(d,60,190+k*62,t,font("sign",36),(150,48,38),"lm"),middle(d,210,190+k*62,s,font("sign_light",36),K,"lm")) for k,(t,s) in enumerate([("6:30","Lamps up"),("7:00","Crackers"),("8:00","Crank, first shift"),("10:00","Lessons"),("12:00","Crackers"),("5:00","Roll call"),("9:00","Lamps down"),("9:05","Roll call")])]
     def f(d):
-        d.rectangle([0,0,w,150],fill=(150,48,38)); middle(d,w/2,76,"IS IT OVER?",font("bold",76),W_); [middle(d,60,230+k*76,t,font("round",34),K,"lm") for k,t in enumerate(["1. Read the needle.","2. Look up the scope.","3. Ask the radio.","4. Wait for two knocks.","5. Not one. Two."])]
+        d.rectangle([0,0,w,150],fill=(150,48,38)); middle(d,w/2,76,"IS IT OVER?",font("bold",76),W_); [middle(d,60,230+k*76,t,font("round",34),K,"lm") for k,t in enumerate(["1. Read the needle.","2. Look up the scope.","3. Ask the radio.","4. Wait for two knocks.","5. Open the door."])]
     def g(d): d.ellipse([-120,300,w+120,900],fill=(196,150,66)); middle(d,w/2,120,"PUT IT\nBY",font("deco",120),(34,62,54)); d.rectangle([176,330,336,470],fill=(120,82,40)); d.ellipse([206,350,306,450],outline=(226,188,96),width=10); middle(d,w/2,560,"CORN & HARBOR TRUST",font("serif_bold",38),(34,24,18)); middle(d,w/2,620,"Below the street since 1887",font("serif",30),(34,24,18))
     for i,(bg,fn) in enumerate([(Y,a),((226,214,182),b),((44,62,84),c),((214,218,202),e),((226,220,200),f),((224,206,162),g)]): put(i,bg,fn)
     save(sheet,"posters.jpg",84)
@@ -210,7 +209,7 @@ def plot():
     d.rectangle([688,548,712,572],fill=(206,80,60)); middle(d,734,560,"HERE",f,(230,140,110),"lm")
     for x,y,t in ((170,230,"PALISADES"),(1300,420,"QUEENS SIDE"),(330,960,"HARBOR")): middle(d,x,y,t,font("sign",36),line)
     middle(d,1300,80,"SECTOR PLOT",font("bold",60),(230,226,206)); [d.line([(1140,150+k*44),(1470,150+k*44)],fill=(60,90,82),width=2) for k in range(4)]
-    middle(d,1140,134+0,"Wind",f,line,"lm"); middle(d,1140,178,"Time of report",f,line,"lm"); middle(d,1140,222,"Roof watch: N. BELL",font("hand",40),(230,226,206),"lm"); middle(d,1140,900,"Still nothing.",font("hand",60),(230,226,206),"lm")
+    middle(d,1140,134+0,"Wind",f,line,"lm"); middle(d,1140,178,"Time of report",f,line,"lm"); middle(d,1140,222,"Roof watch: N. BELL",font("hand",40),(230,226,206),"lm"); middle(d,1140,900,"No reports.",font("hand",60),(230,226,206),"lm")
     save(grain(im,3),"plot.jpg")
 
 if __name__=="__main__":

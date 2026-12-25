@@ -134,15 +134,14 @@ func _on_pressed(event: InputEvent) -> void:
 
 func _describe() -> void:
 	if _station.in_use():
-		_station.say_hint("[Space]  %s     [Q]  Do what it says     [W] [S]  Speed %d     [A] [D]  Story     [Esc]  Leave the desk" % [
+		_station.say_hint("[Space]  %s     [Q]  Do the cue     [W] [S]  Speed %d     [A] [D]  Story     [Esc]  Leave the desk" % [
 				"Stop" if _prompter.running else "Read", _prompter.speed + 1])
 
 
 func _story_over(_id: String) -> void:
 	if not _station.in_use():
 		return
-	Captions.say(self, "Clear. %d of %d cues.  %s" % [_prompter.kept, _prompter.passed,
-			"One viewer stayed to the end." if _prompter.watching < 3 else "%d people were watching." % _prompter.watching], 4.0)
+	Captions.say(self, "Clear. %d of %d cues." % [_prompter.kept, _prompter.passed], 4.0)
 
 
 ## The box beside the script: the same controls for anyone sitting at the desk.
@@ -177,11 +176,11 @@ func _papers(at: Vector3, turn: float) -> void:
 	pile.rotation.y = PI + turn
 	for i: int in 4:
 		box(Vector3(0.21, 0.0016, 0.28), Vector3(0, i * 0.0018, 0), ["#e2d8c2 r0.8", "#d9cfb8 r0.8"][i % 2], pile).rotation.y = [0.09, -0.05, 0.03, 0.0][i]
-	var lines := words("EVENING EDITION\n\nGood evening. It is almost six\no'clock. This is Evening Edition,\non Channel 45.\n\nI am sitting in for the regular\nanchor.", 0.011, Vector3(0, 0.0078, -0.02), Color("#1c1c20"), "typed", pile)
+	var lines := words("EVENING EDITION\n\nGood evening. This is Evening\nEdition, on Channel 45.\n\nI am sitting in for Walter Kemp.", 0.011, Vector3(0, 0.0078, -0.02), Color("#1c1c20"), "typed", pile)
 	lines.rotation.x = -PI / 2.0
 
 
-## A shallow drawer between the two chairs, with a note from the last anchor.
+## A shallow drawer between the two chairs, with a note about the prompter.
 func _build_drawer() -> void:
 	_drawer = pivot(Vector3(0, 0.71, 0.0))
 	rounded(Vector3(0.44, 0.13, 0.02), 0.005, Vector3(0, 0, -0.075), "#4a3424 r0.5", _drawer)

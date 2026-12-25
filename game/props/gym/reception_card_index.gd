@@ -35,7 +35,7 @@ func _ready() -> void:
 func cards() -> Array:
 	var all: Array = (GymReception.data().cards as Array).duplicate()
 	if Facts.has("gym.member"):
-		all.append({"name": "YOU", "number": "0065", "since": 1974, "sport": "To be decided", "note": "New. Seems nice. Let them get on with it.", "pose": int(Facts.value("gym.member", 0))})
+		all.append({"name": "YOU", "number": "0065", "since": 1974, "sport": "Not given", "note": "New member. Joined at the card machine.", "pose": int(Facts.value("gym.member", 0))})
 	return all
 
 
@@ -50,11 +50,10 @@ func show_card(which: int) -> void:
 	made.box(Vector3(SIZE.x, 0.012, 0.0004), Vector3(0, 0.05, 0.001), GymClub.COBALT)
 	made.text("LAPWING ATHLETIC CLUB", 0.0085, Vector3(0, 0.05, 0.0014), GymClub.WHITE, "round")
 	made.box(Vector3(0.05, 0.062, 0.0004), Vector3(-0.066, 0.006, 0.001), GymClub.SKY)
-	if facts.name != "IVY": # Hers has no picture. The corners that held it are still there.
-		var outline := PackedVector2Array()
-		for point: Vector2 in GymReception.bust(int(facts.get("pose", _at))):
-			outline.append(point * 0.05)
-		made.prism(outline, 0.0004, Vector3(-0.066, -0.025, 0.0013), GymClub.INK)
+	var outline := PackedVector2Array()
+	for point: Vector2 in GymReception.bust(int(facts.get("pose", _at))):
+		outline.append(point * 0.05)
+	made.prism(outline, 0.0004, Vector3(-0.066, -0.025, 0.0013), GymClub.INK)
 	part(made.build(), Vector3.ZERO, _card)
 	for line: Array in [[facts.name, 0.018, 0.026, "typed"], ["No. %s     since %d" % [facts.number, facts.since], 0.0095, 0.008, "typed"], [facts.sport, 0.0115, -0.007, "typed"]]:
 		var label := words(line[0], line[1], Vector3(-0.032, line[2], 0.0016), Color("26304a"), line[3], _card)

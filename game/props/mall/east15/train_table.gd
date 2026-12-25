@@ -18,8 +18,8 @@ const FASTEST := 1.05
 ## Name, on the inner line or either (-1), meters along, what gets on, where it stands.
 const STATIONS: Array[Array] = [
 	["Tumble Halt", -1, 1.0, "a wooden family of four", Vector3(0.0, 0, 0.42)],
-	["Hill End", 0, 2.0 + PI * OUTER + 1.62, "somebody's sheep", Vector3(-0.66, 0, -0.43)],
-	["Middling", 1, 2.0 + PI * INNER + 1.0, "a parcel marked Later", Vector3(0.0, 0, -0.19)],
+	["Hill End", 0, 2.0 + PI * OUTER + 1.62, "a flock of sheep", Vector3(-0.66, 0, -0.43)],
+	["Middling", 1, 2.0 + PI * INNER + 1.0, "a parcel for Hill End", Vector3(0.0, 0, -0.19)],
 ]
 const CLOSE := 0.1 # How near the mark counts as stopped at the station.
 
@@ -208,8 +208,7 @@ func _derail() -> void:
 		var tween := create_tween().set_parallel()
 		tween.tween_property(car, "position", car.position + car.basis.z * (0.1 + 0.03 * i) + car.basis.x * (0.12 - 0.05 * i), 0.4).set_ease(Tween.EASE_OUT)
 		tween.tween_property(car, "rotation:x", (1.35 if i % 2 else 1.6), 0.35)
-	Captions.say(self, ["Too fast. The passengers are wooden and take it well.",
-			"Off the rails. Somewhere, a very small inquiry opens.", "That curve is in the timetable under 'Slowly'."].pick_random())
+	Captions.say(self, "The train went too fast and came off the rails.")
 	if _station.in_use():
 		_describe()
 
@@ -225,7 +224,7 @@ func _check_station(delta: float) -> void:
 	_waited = 0.0
 	delivered += 1
 	sound("mall_toys_bell", goal[4] + Vector3.UP, -8.0)
-	Captions.say(self, "%s. On gets %s." % [goal[0], goal[3]])
+	Captions.say(self, "%s. The train picks up %s." % [goal[0], goal[3]])
 	wanted = delivered % 3
 	_show_wanted()
 	if delivered == 6 and _station.in_use():
@@ -233,7 +232,7 @@ func _check_station(delta: float) -> void:
 		_station.leave()
 		Hands.of(player).take(_whistle())
 		sound("mall_toys_prize", Vector3(0, 1, 0), -4.0)
-		Captions.say(self, "Six stops, all on time. The railway would like you to have this.", 5.0)
+		Captions.say(self, "You made all six stops. You get a tin whistle.", 5.0)
 		Facts.put("mall_toys.stationmaster")
 
 

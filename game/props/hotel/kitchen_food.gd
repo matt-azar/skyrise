@@ -10,16 +10,16 @@ const DISHES: Dictionary[String, String] = {
 const DRINKS: Dictionary[String, String] = {"coffee": "Coffee", "tea": "Tea", "milk": "Glass of milk", "cup": "Empty cup"}
 ## What people upstairs ask for, in the order they usually ask.
 const WANTED: Array[Dictionary] = [
-	{"room": "2404", "dish": "eggs", "drink": "coffee", "words": "Two eggs, please.\nWe are in the bath."},
-	{"room": "2506", "dish": "soup", "drink": "tea", "words": "The same as yesterday."},
-	{"room": "2503", "dish": "plate", "drink": "", "words": "One plate. Warm.\nNothing on it."},
-	{"room": "2405", "dish": "toast", "drink": "coffee", "words": "Very brown.  IVY"},
-	{"room": "2502", "dish": "eggs", "drink": "tea", "words": "Four minutes.\nI will know."},
-	{"room": "2505", "dish": "cake", "drink": "milk", "words": "For someone\nwho is asleep."},
-	{"room": "2402", "dish": "toast", "drink": "tea", "words": "Please ring.\nPlease ring twice."},
-	{"room": "2501", "dish": "cake", "drink": "coffee", "words": "I will make it\ndisappear."},
-	{"room": "2401", "dish": "soup", "drink": "coffee", "words": "Not checked in yet.\nKeep it hot."},
-	{"room": "2504", "dish": "eggs", "drink": "coffee", "words": ".esaelp ,sgge owT\n.htab eht ni era eW"},
+	{"room": "2404", "dish": "eggs", "drink": "coffee", "words": "Two eggs, please.\nLeave it at the door."},
+	{"room": "2506", "dish": "soup", "drink": "tea", "words": "Same as yesterday."},
+	{"room": "2503", "dish": "plate", "drink": "", "words": "One warm plate,\nno food."},
+	{"room": "2405", "dish": "toast", "drink": "coffee", "words": "Very brown, please."},
+	{"room": "2502", "dish": "eggs", "drink": "tea", "words": "Well done, please."},
+	{"room": "2505", "dish": "cake", "drink": "milk", "words": "A small slice,\nplease."},
+	{"room": "2402", "dish": "toast", "drink": "tea", "words": "Please ring twice."},
+	{"room": "2501", "dish": "cake", "drink": "coffee", "words": "As soon as\nyou can, please."},
+	{"room": "2401", "dish": "soup", "drink": "coffee", "words": "For a late arrival."},
+	{"room": "2504", "dish": "eggs", "drink": "coffee", "words": "Two eggs, please.\nLeave it at the door."},
 	{"room": "2407", "dish": "cake", "drink": "tea", "words": "Two forks."},
 ]
 
@@ -336,18 +336,18 @@ static func held_drink(id: String) -> Held:
 		made.on_use = func(player: Player) -> void:
 			Sounds.play(player.camera, "slurp", Vector3(0, -0.1, -0.3), -10.0)
 			swap(player, held_drink("cup"))
-			Captions.say(player, {"coffee": "Strong enough to stay up with.", "tea": "Hot, and steeped just long enough.", "milk": "Cold. Very cold."}[id])
+			Captions.say(player, {"coffee": "Hot, strong coffee.", "tea": "Hot black tea.", "milk": "Cold milk."}[id])
 	return made
 
 
 static func taste(player: Player, food: Dictionary) -> void:
 	Sounds.play(player.camera, "slurp" if food.id == "soup" else "bite", Vector3(0, -0.1, -0.3), -10.0)
 	var done := float(food.get("done", 1.0))
-	var words: String = {"eggs": "Good. It wants salt.", "toast": "Crisp. Good butter.", "soup": "Mushroom, mostly.", "cake": "Dark, rich, and somebody's birthday."}.get(food.id, "Good.")
+	var words: String = {"eggs": "Fried egg. It needs salt.", "toast": "Crisp, with butter.", "soup": "Mushroom, with cream and thyme.", "cake": "Dark chocolate cake with cream."}.get(food.id, "Good.")
 	if done > 1.45:
-		words = "Mostly smoke. Some people like that."
+		words = "It is overcooked."
 	elif done < 0.75:
-		words = "It could have used longer."
+		words = "It is undercooked."
 	Captions.say(player, words)
 
 

@@ -3,14 +3,13 @@ extends HauntedNursery
 ## Mr. Pocket, a ventriloquist's dummy, on his trunk. He answers questions. The
 ## man who used to work him is not in the room.
 
-const ASKS: Array[Array] = [["Who are you?", "dummy_who"], ["Where is your ventriloquist?", "dummy_where"], ["What do the dolls want?", "dummy_dolls"], ["Where does Pip hide?", "dummy_pip"], ["Who has my chair?", "dummy_chair"], ["Who is talking?", "dummy_talking"]]
+const ASKS: Array[Array] = [["Who are you?", "dummy_who"], ["Where is your ventriloquist?", "dummy_where"], ["Whose are the dolls?", "dummy_dolls"], ["Where does Pip hide?", "dummy_pip"], ["Who is in the large chair?", "dummy_chair"], ["Who made you?", "dummy_talking"]]
 
 var asked: Array = []
 
 var _doll: HauntedDoll
 var _voice: Voice
 var _station: PropStation
-var _bye := 0
 
 
 func _ready() -> void:
@@ -25,8 +24,7 @@ func _ready() -> void:
 	_station.finished.connect(func() -> void:
 		if not is_inside_tree():
 			return
-		Captions.offer(self, [])
-		_part_well())
+		Captions.offer(self, []))
 	_station.pressed.connect(func(event: InputEvent) -> void:
 		var choice := Captions.picked(event)
 		if choice >= 0 and choice < ASKS.size():
@@ -54,17 +52,6 @@ func ask(choice: int) -> void:
 
 func _offer() -> void:
 	Captions.offer(self, ASKS.map(func(one: Array) -> String: return one[0]))
-
-
-## He gets the last word, once you have turned round.
-func _part_well() -> void:
-	if not await pause(2.5):
-		return
-	var there := house()
-	if there == null or _voice.is_speaking() or away() > 8.0 or is_watched(Vector3(0, 0.9, 0)):
-		return
-	_bye += 1
-	_voice.speak("haunted_nursery/dummy_bye_%d" % (1 + _bye % 2))
 
 
 func _process(_delta: float) -> void:

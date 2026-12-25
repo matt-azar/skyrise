@@ -103,9 +103,9 @@ func wind() -> void:
 	if not wound:
 		wound = true
 		_start()
-		Captions.say(self, "It stopped at thirteen minutes to twelve. The hands go to the right time by themselves.")
+		Captions.say(self, "The clock is going. It had stopped at thirteen minutes to twelve.")
 	else:
-		Captions.say(self, "It is wound. It would not like to be wound twice.")
+		Captions.say(self, "The clock is already wound.")
 	fact("haunted_attic_clock")
 
 
@@ -119,7 +119,7 @@ func _start() -> void:
 ## On to the next full hour, to hear it strike.
 func send() -> void:
 	if not wound:
-		Captions.say(self, "It is quite run down. Wind it first.")
+		Captions.say(self, "The clock has run down. Wind it first.")
 		return
 	if _goal >= 0.0 or striking > 0:
 		return

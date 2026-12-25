@@ -18,13 +18,13 @@ func _ready() -> void:
 		_felt += 1
 		sound("moby_chapel_wool", Vector3(0, 1.2, 0.2), -5.0, 0.8)
 		sound("moby_chapel_drip", Vector3(0, 0.7, 0.2), -6.0)
-		Captions.say(self, "Wet through. “...his great pilot cloth jacket seemed almost to drag him to the floor...”" if _felt % 2 == 1 else "In the pocket: a psalm, a pencil, a biscuit for somebody else."))
+		Captions.say(self, "The coat is wet through. “...his great pilot cloth jacket seemed almost to drag him to the floor...”" if _felt % 2 == 1 else "There is a psalm, a pencil and a biscuit in the pocket."))
 	handle("Shake out the hat", Vector3(0.46, 0.46, 0.34), hat_at + Vector3(0, 0.02, 0.12), func(_player: Player) -> void:
 		_tried += 1
 		sound("moby_chapel_wool", hat_at, -5.0, 1.3)
 		for i: int in 5:
 			get_tree().create_timer(0.15 + i * 0.13).timeout.connect(func() -> void: sound("moby_chapel_drip", hat_at - Vector3(0, 1.0, 0), -9.0, randf_range(0.8, 1.4)))
-		Captions.say(self, "Sleet, all over your own shoes." if _tried == 1 else "There is always more in it."))
+		Captions.say(self, "The brim was full of sleet." if _tried == 1 else "There is still a little sleet in the brim."))
 
 
 func _process(delta: float) -> void:

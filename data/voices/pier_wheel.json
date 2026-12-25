@@ -1,10 +1,9 @@
 {
   "lines": {
-    "board": { "voice": "am_michael", "effect": "speaker", "speed": 0.92, "text": "Sit down, folks. The bar comes to you." },
-    "warm": { "voice": "am_michael", "effect": "speaker", "speed": 0.9, "text": "Car nine. That seat's warm. It always is." },
-    "top": { "voice": "am_michael", "effect": "speaker", "speed": 0.92, "text": "That's the top. I stop her here so you can look." },
-    "top_again": { "voice": "am_michael", "effect": "speaker", "speed": 0.92, "text": "Top again. Count the lit windows. I never get the same number twice." },
-    "rocking": { "voice": "am_michael", "effect": "speaker", "speed": 0.95, "text": "No rocking the car. Well. A little." },
-    "done": { "voice": "am_michael", "effect": "speaker", "speed": 0.92, "text": "That's your ride. Mind the step. She'll be here." }
+    "board": { "voice": "am_michael", "effect": "speaker", "speed": 0.92, "text": "Sit down, please, folks. The bar will come down by itself." },
+    "top": { "voice": "am_michael", "effect": "speaker", "speed": 0.92, "text": "This is the top. We stop here a moment for the view." },
+    "top_again": { "voice": "am_michael", "effect": "speaker", "speed": 0.92, "text": "This is the top again. One more time round after this." },
+    "rocking": { "voice": "am_michael", "effect": "speaker", "speed": 0.95, "text": "Please do not rock the car." },
+    "done": { "voice": "am_michael", "effect": "speaker", "speed": 0.92, "text": "That is the end of the ride. Mind the step, please." }
   }
 }

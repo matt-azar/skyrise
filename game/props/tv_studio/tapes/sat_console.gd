@@ -150,5 +150,5 @@ func _log(id: String) -> void:
 	fact("signal:" + id)
 	Captions.say(self, String(DishPicture.SIGNALS[id].log), 5.0)
 	if found.size() == DishPicture.SIGNALS.size():
-		Captions.say(self, "That is all of them. Joined up, they make a shape you know.", 6.0)
+		Captions.say(self, "All eight signals found.", 6.0)
 	_look()

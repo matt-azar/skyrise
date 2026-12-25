@@ -105,13 +105,11 @@ func test_gerald() -> void:
 	gerald.hit(0, 1.0)
 	check(gerald.given == 1, "the punch did not count")
 	game.player.station.leave()
-	# He faces whichever door was left by.
+	# Back on the floor, he faces whichever door was left by.
 	game.player.place(Vector3(0.1, Building.elevation(18) + 0.02, -7.4), 0.0)
 	gerald._mind_the_door()
-	game.player.place(Vector3(4.0, Building.elevation(18) + 0.02, 6.0), 0.0)
-	await _frames(4)
-	for i: int in 14:
-		gerald._mind_the_door()
+	gerald.restore(gerald.capture())
+	await _frames(1)
 	var way := gerald._turn.global_basis.z
 	check(way.x > 0.5 and way.z > 0.3, "he faces %s, not the door" % way)
 

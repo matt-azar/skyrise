@@ -1,7 +1,7 @@
 class_name HauntedHarp
 extends Prop
-## A harp to run a hand across. The strings are tuned to the waltz. One or two of
-## them sound by themselves when the player is not looking. The player's side is +Z.
+## A harp to run a hand across. The strings are tuned to the waltz. The player's
+## side is +Z.
 
 const COUNT := 24
 const LOWEST := 45
@@ -44,7 +44,6 @@ func _ready() -> void:
 	_station.pressed.connect(_on_pressed)
 	_station.began.connect(func() -> void: _last = Vector2.INF)
 	HauntedWaltzStrip.add_to(self, 4, Vector3(0.02, 1.12, 0.006), Vector3(0, 0, 0.35), true)
-	HauntedHouse.behind_back(self, 31.0, Vector3(0, 1.1, 0), _stray)
 	Blocks.light_from_probes(self)
 
 
@@ -67,15 +66,6 @@ func pluck(which: int, force := 1.0) -> void:
 	string.position.x = home + 0.004
 	_tweens[which] = create_tween().set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 	_tweens[which].tween_property(string, ^"position:x", home, 1.1)
-
-
-func _stray() -> void:
-	var house := HauntedHouse.of(self)
-	if house != null and house.player_place() == "music" and randf() < 0.5:
-		var first := randi_range(5, COUNT - 6)
-		for i: int in randi_range(1, 4):
-			pluck(first + i * 2 - (i % 2), 0.25)
-			await get_tree().create_timer(0.3, false).timeout
 
 
 func _on_pressed(event: InputEvent) -> void:

@@ -11,7 +11,7 @@ var _receiver: Node3D
 
 
 func _ready() -> void:
-	_bell = loop("loop_phone_ring", Vector3(0, 0.1, 0), -6.0, 16.0)
+	_bell = loop("loop_phone_ring", Vector3(0, 0.1, 0), -15.0, 16.0)
 	_receiver = pivot(Vector3(0.055, 0.2, 0))
 	lathe([Vector2(0, 0), Vector2(0.024, 0), Vector2(0.026, 0.01), Vector2(0.012, 0.03), Vector2(0.01, 0.09), Vector2(0.016, 0.1), Vector2(0, 0.105)], Vector3(0, -0.05, 0), "#121114 r0.3", _receiver)
 	_voice = Voice.add_to(self, Vector3(0, 0.25, 0), -4.0)

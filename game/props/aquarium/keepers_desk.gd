@@ -1,5 +1,5 @@
 extends Prop
-## The desk in the pump room: a log somebody keeps up, and a mug that is still hot.
+## The desk in the pump room: a log and a mug of tea.
 
 
 func _ready() -> void:
@@ -12,11 +12,11 @@ func _ready() -> void:
 		add_child(paper)
 	var mug := handle("Feel the mug", Vector3(0.12, 0.13, 0.12), Vector3(-0.51, 0.84, -0.1), func(_player: Player) -> void:
 		sound("click", Vector3(-0.51, 0.8, -0.1), -14.0, 0.6)
-		Captions.say(self, "Tea. Still hot."))
+		Captions.say(self, "The tea is hot."))
 	mug.name = "Mug"
 	var box_handle := handle("Look in the toolbox", Vector3(0.24, 0.24, 0.16), Vector3(-0.1, 0.88, -0.2), func(_player: Player) -> void:
 		sound("aquarium_hatch", Vector3(-0.1, 0.88, -0.2), -10.0, 1.5)
-		Captions.say(self, "One wrench. Everything else signed out to Night."))
+		Captions.say(self, "There is one wrench in the toolbox."))
 	box_handle.name = "Toolbox"
 	add_child(Steam.new(Vector3(-0.52, 0.87, -0.1)))
 

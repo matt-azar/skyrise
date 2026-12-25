@@ -1,7 +1,7 @@
 extends Prop
 ## An ordinary set with rabbit ears, to see what the city sees. No carrier, no picture.
 
-const CHANNELS: Array[Array] = [[45, "program", ""], [2, "snow", ""], [9, "snow", "Nothing. They must be off tonight too."], [28, "snow", ""], [61, "vtr", "Channel 61 is running our tape. A little ahead of us."]]
+const CHANNELS: Array[Array] = [[45, "program", ""], [2, "snow", ""], [9, "snow", "No signal."], [28, "snow", ""], [61, "vtr", "Channel 61 carries the tape player's output."]]
 
 var channel := 0
 

@@ -6,7 +6,7 @@ const RIDE_SECONDS := 5.5
 const DOOR := Vector3(0.58, 0.62, 0.02)
 const FLOOR_AT := 1.0
 ## What comes up, in turn, when nothing better suits what went down.
-const GIFTS: Array[String] = ["note:SENT DOWN: NOTHING. SENT UP: NOTHING.\nPlease advise.   - Kitchen, 23", "warm plate", "token", "bun", "note:One dinner went up at 9:40.\nTwo plates came back.   - Kitchen, 23", "flower", "note:There is no Kitchen on 23.\nWe looked.   - Kitchen, 23", "chocolate", "cork", "note:Tell Ivy the cherries are in.   - 23"]
+const GIFTS: Array[String] = ["note:The last trip came down empty.\nDo you need anything?   - Kitchen, 23", "warm plate", "token", "bun", "note:One dinner went up at 9:40.\nPlease send the plates down.   - Kitchen, 23", "flower", "note:There is soup until ten.   - Kitchen, 23", "chocolate", "cork", "note:The cherries are in.   - 23"]
 
 var busy := false
 var sent := 0
@@ -147,7 +147,7 @@ func _send() -> void:
 
 
 ## What comes back for what went down. Empty when the same thing returns,
-## seen to by somebody.
+## filled and heated.
 func _answer(gone: Held) -> String:
 	if gone == null:
 		return GIFTS[(sent - 1) % GIFTS.size()]
@@ -160,7 +160,7 @@ func _answer(gone: Held) -> String:
 		&"cup", &"glass":
 			if gone.data.has("dirty") or float(gone.data.level) <= 0.0:
 				return "clean " + String(gone.id)
-			return "note:Not enough sugar. Thank you.   - 23" if gone.id == &"cup" else "note:We don't drink on duty.\n(It was very good.)   - 23"
+			return "note:Thank you. It was still hot.   - 23" if gone.id == &"cup" else "note:Thank you, but we can't drink on duty.   - 23"
 		&"plate":
 			return "cake" if gone.data.has("dirty") else "eggs on toast"
 		&"egg":
@@ -168,11 +168,11 @@ func _answer(gone: Held) -> String:
 		&"bread":
 			return "toast"
 		&"lemon":
-			return "note:For Ivy? We will keep it cold.   - 23"
+			return "note:Thank you. We needed a lemon.   - 23"
 		&"token":
-			return "note:Out of order.   - 23"
+			return "note:We gave the token to lost property.   - 23"
 	if gone.id == &"held_note":
-		return "note:We can read. We can also write.   - Kitchen, 23"
+		return "note:We have your note.   - Kitchen, 23"
 	return GIFTS[(sent - 1) % GIFTS.size()]
 
 
@@ -182,7 +182,7 @@ func _gift(kind: String) -> Held:
 	match kind:
 		"clean cup":
 			var cup := PenthouseLarder.cup()
-			cup.title = "Cup, washed and still warm"
+			cup.title = "Cup, washed"
 			return cup
 		"clean glass":
 			var glass := PenthouseLarder.glass()
@@ -202,19 +202,19 @@ func _gift(kind: String) -> Held:
 			var token := Held.new(&"token", "Arcade token", Vector3(0.05, 0.01, 0.05))
 			PenthouseLarder.show_mesh(PenthouseLarder.gather([[PenthouseLarder.disc(0.016, 0.003, PenthouseLarder.BRASS), Vector3(0, 0.0015, 0)], [Shapes.prism(PenthouseTable.fan(0.011, 200.0), 0.001, Blocks.material("#6c4a24 r0.35 m0.9")), PenthouseLarder.tilted(Vector3(-PI / 2.0, 0, 0), Vector3(0, 0.0032, 0.004))]]), Vector3.ZERO, token)
 			token.verb = "Turn it over"
-			token.on_use = func(player: Player) -> void: Captions.say(player, "One play. On the back, scratched small: IVY.")
+			token.on_use = func(player: Player) -> void: Captions.say(player, "Good for one play.")
 			return token
 		"cork":
 			var cork := Held.new(&"cork", "Cork", Vector3(0.04, 0.04, 0.04))
 			PenthouseLarder.show_mesh(PenthouseLarder.disc(0.011, 0.04, "#b8854c r0.9"), Vector3(0, 0.02, 0), cork)
 			cork.verb = "Smell it"
-			cork.on_use = func(player: Player) -> void: Captions.say(player, "Tonight's wine. The bottle has not been opened.")
+			cork.on_use = func(player: Player) -> void: Captions.say(player, "It smells of red wine.")
 			return cork
 		"flower":
 			var flower := Held.new(&"flower", "Lily", Vector3(0.1, 0.06, 0.1))
 			PenthouseLarder.show_mesh(PenthouseFlowers.lily(0.3), Vector3(0, 0.03, 0), flower).rotation.z = 1.4
 			flower.verb = "Smell it"
-			flower.on_use = func(player: Player) -> void: Captions.say(player, "Fresh. There are no flowers on 23.")
+			flower.on_use = func(player: Player) -> void: Captions.say(player, "It has a strong scent.")
 			return flower
 	return PenthouseLarder.make(kind)
 

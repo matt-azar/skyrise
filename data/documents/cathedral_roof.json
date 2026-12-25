@@ -1,0 +1,333 @@
+{
+ "osric_1": {
+  "name": "a mason's letter",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Dear Tolliver,",
+     "points": 40,
+     "color": "3a2c20"
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "One niche on the south walk is still empty. Its drawing was spoiled by water in 1911, and there is no record of what it was to hold.",
+     "points": 40,
+     "color": "3a2c20"
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "I have built the frame and carved the left side of the canopy. I am going home at the end of the month and will not finish the right side.",
+     "points": 40,
+     "color": "3a2c20"
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "It needs a stone about 16 inches square.\nO. Lund",
+     "points": 40,
+     "color": "3a2c20"
+    }
+   ]
+  ]
+ },
+ "osric_2": {
+  "name": "a second letter",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Tolliver,",
+     "points": 40,
+     "color": "3a2c20"
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Any of the five drawings will do for the niche. They are pinned up at the banker, and the blocks beside it are sound.",
+     "points": 40,
+     "color": "3a2c20"
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "I have left the point, the flat chisel and the rasp there. The flat chisel will need sharpening.\nO. Lund",
+     "points": 40,
+     "color": "3a2c20"
+    }
+   ]
+  ]
+ },
+ "osric_3": {
+  "name": "a letter not sent",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "hand": "To whoever carves the stone:",
+     "points": 40,
+     "color": "3a2c20"
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Use the point first, to take off the waste. Then use the flat chisel, working along the shape. Use the rasp last, to smooth it.",
+     "points": 40,
+     "color": "3a2c20"
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "When it is finished, carry it out to the roof walk and set it in the empty niche.\nOsric Lund, mason",
+     "points": 40,
+     "color": "3a2c20"
+    }
+   ]
+  ]
+ },
+ "tracing": {
+  "name": "a card by the tracing floor",
+  "style": "note",
+  "size": [
+   0.2,
+   0.2
+  ],
+  "paper": "e4dcc4",
+  "ink": "3a2c20",
+  "pages": [
+   [
+    {
+     "hand": "TO DRAW AN ARCH",
+     "points": 52,
+     "color": "3a2c20"
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "1. Set the pin in the center.\n2. Set the point where the curve starts.\n3. Walk it round to where the curve ends.",
+     "points": 42,
+     "color": "3a2c20"
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Five arches are begun on the floor.   O.L.",
+     "points": 38,
+     "color": "3a2c20"
+    }
+   ]
+  ]
+ },
+ "bosses": {
+  "name": "the list of bosses",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.27
+  ],
+  "pages": [
+   [
+    {
+     "title": "ROOF BOSSES",
+     "points": 44
+    },
+    {
+     "small": "Waiting to be hung, in this order"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1. Leaf\n2. Waves\n3. Boat\n4. Gull\n5. Spare, not carved"
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "The bell is still down in the vault's pocket. Raise it with the wheel. T.",
+     "points": 42,
+     "color": "25356b"
+    }
+   ]
+  ]
+ },
+ "eye": {
+  "name": "a note on the floor",
+  "style": "note",
+  "size": [
+   0.18,
+   0.16
+  ],
+  "paper": "e4dcc4",
+  "pages": [
+   [
+    {
+     "hand": "The nave lamp is lowered through here for cleaning.",
+     "points": 46,
+     "color": "3a2c20"
+    },
+    {
+     "hand": "The petals are for visitors, one handful each.   Tolliver",
+     "points": 42,
+     "color": "3a2c20"
+    }
+   ]
+  ]
+ },
+ "wheel": {
+  "name": "a card on the wheel",
+  "style": "note",
+  "size": [
+   0.2,
+   0.2
+  ],
+  "paper": "e4dcc4",
+  "pages": [
+   [
+    {
+     "hand": "THE GREAT WHEEL",
+     "points": 54,
+     "color": "3a2c20"
+    },
+    {
+     "hand": "Walk forward to raise the load. The pawl holds it when you stop.",
+     "points": 44,
+     "color": "3a2c20"
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "The wheel weighs two tons. Do not run.   T.",
+     "points": 44,
+     "color": "3a2c20"
+    }
+   ]
+  ]
+ },
+ "chess": {
+  "name": "a postcard",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.14
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Tolliver, it is your move. You are White, and you can mate in one.",
+     "points": 46,
+     "color": "3a2c20"
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Please send your answer by post.   O. Lund",
+     "points": 46,
+     "color": "3a2c20"
+    }
+   ]
+  ]
+ },
+ "den": {
+  "name": "a note on a trunk",
+  "style": "note",
+  "size": [
+   0.2,
+   0.2
+  ],
+  "paper": "e4dcc4",
+  "pages": [
+   [
+    {
+     "hand": "Visitors may use the hammock and the stove.",
+     "points": 46,
+     "color": "3a2c20"
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Please put the stove out when you leave.   Tolliver",
+     "points": 42,
+     "color": "3a2c20"
+    }
+   ]
+  ]
+ },
+ "scaffold": {
+  "name": "a tag on the scaffold",
+  "style": "note",
+  "size": [
+   0.16,
+   0.16
+  ],
+  "paper": "e4dcc4",
+  "pages": [
+   [
+    {
+     "hand": "An owl is nesting in the box.",
+     "points": 50,
+     "color": "3a2c20"
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Please knock before you open it.   T.",
+     "points": 44,
+     "color": "3a2c20"
+    }
+   ]
+  ]
+ },
+ "roof": {
+  "name": "a notice",
+  "style": "plaque",
+  "size": [
+   0.3,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "THE ROOF WALK",
+     "center": true,
+     "points": 54
+    },
+    {
+     "text": "Do not climb on the parapet.",
+     "center": true
+    },
+    {
+     "small": "The hopper by the third buttress needs clearing.  T.",
+     "center": true
+    }
+   ]
+  ]
+ }
+}

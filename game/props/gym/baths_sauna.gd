@@ -121,7 +121,7 @@ func _add_dial() -> void:
 	box(Vector3(0.004, 0.085, 0.001), Vector3(0, 0.036, 0), GymClub.ORANGE, _needle)
 	_needle.rotation.z = _degrees(heat)
 	handle("Read the thermometer", Vector3(0.05, 0.28, 0.28), DIAL + Vector3(-0.03, 0, 0), func(_player: Player) -> void:
-		Captions.say(self, "%d degrees. %s" % [roundi(heat), "The wood is ticking." if heat > 190.0 else "Dry heat, they say."]))
+		Captions.say(self, "%d degrees." % roundi(heat)))
 
 
 func _degrees(value: float) -> float:
@@ -211,7 +211,7 @@ func _tick() -> void:
 		_sand = maxf(_sand - 0.25, 0.0)
 		_show_sand()
 		if _sand <= 0.0 and inside:
-			Captions.say(self, "The sand is through. Five minutes.")
+			Captions.say(self, "The sand has run through. That was five minutes.")
 	if heat > COOL:
 		heat = maxf(heat - 0.05, COOL)
 	_needle.rotation.z = lerpf(_needle.rotation.z, _degrees(heat), 0.15)
@@ -228,4 +228,4 @@ func _come_out() -> void:
 	if stayed < SHORT:
 		return
 	var best := GymClub.post(self, "sauna", stayed)
-	Captions.say(self, "%s in the heat%s" % ["%d:%02d" % [floori(stayed / 60.0), int(stayed) % 60], ". Your longest yet." if best else "."])
+	Captions.say(self, "You were in the heat for %s%s" % ["%d:%02d" % [floori(stayed / 60.0), int(stayed) % 60], ". That is your longest so far." if best else "."])

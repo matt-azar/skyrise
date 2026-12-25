@@ -5,7 +5,7 @@
   "carmody": {"name": "Ruth Carmody", "job": "Head of Accounts", "team": "accounts", "company": "office", "at": "office/OfficeComputers_1_1", "sky": 5},
   "pryce": {"name": "Alan Pryce", "job": "Head of Records", "team": "records", "company": "office", "at": "office/OfficeComputers_1_2", "sky": 14},
   "stroud": {"name": "Vivian Stroud", "job": "Head of Planning", "team": "planning", "company": "office", "at": "office/OfficeComputers_1_3", "sky": 19},
-  "tate": {"name": "Margaret Tate", "job": "Partner", "team": "partners", "company": "office", "at": "office/CornerComputer", "sky": 2},
+  "tate": {"name": "Margaret Halvorsen", "job": "Partner", "team": "partners", "company": "office", "at": "office/CornerComputer", "sky": 2},
   "whitlock": {"name": "Dana Whitlock", "job": "Accounts", "team": "accounts", "company": "office", "at": "office/CubicleComputers_1_1", "sky": 21},
   "marsh": {"name": "Theo Marsh", "job": "Accounts", "team": "accounts", "company": "office", "at": "office/CubicleComputers_1_2", "sky": 22},
   "raman": {"name": "Priya Raman", "job": "Accounts", "team": "accounts", "company": "office", "at": "office/CubicleComputers_1_3", "sky": 23},

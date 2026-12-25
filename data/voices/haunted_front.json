@@ -2,11 +2,7 @@
   "lines": {
     "raven_no": { "voice": "am_onyx", "text": "No.", "effect": "slow", "speed": 0.8 },
     "raven_yes": { "voice": "am_onyx", "text": "Yes.", "effect": "slow", "speed": 0.8 },
-    "closed": { "voice": "bf_emma", "text": "We are closed. Do come in.", "effect": "far", "speed": 0.85 },
-    "deliveries": { "voice": "bf_emma", "text": "Deliveries at the back. Departures at the front.", "effect": "far", "speed": 0.85 },
-    "late": { "voice": "bf_isabella", "text": "Late again.", "effect": "far", "speed": 0.8 },
-    "lullaby": { "voice": "bf_isabella", "text": "Hush now. The house is only settling.", "effect": "far", "speed": 0.75 },
-    "welcome": { "voice": "bf_emma", "text": "Thank you for calling. Wipe your feet.", "effect": "far", "speed": 0.85 },
-    "gather": { "voice": "bf_emma", "text": "Everybody is here. Shall we?", "effect": "far", "speed": 0.8 }
+    "welcome": { "voice": "bf_emma", "text": "Good evening. Please come in.", "effect": "far", "speed": 0.85 },
+    "gather": { "voice": "bf_emma", "text": "Everybody is here. We can begin.", "effect": "far", "speed": 0.8 }
   }
 }

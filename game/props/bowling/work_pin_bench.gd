@@ -186,4 +186,4 @@ func _take() -> void:
 	_reset()
 	sound("bowling_wood", TURNING, -6.0)
 	Hands.of(player).take(pin)
-	Captions.say(self, "Good as new. Better than some.")
+	Captions.say(self, "The pin is ready to use.")

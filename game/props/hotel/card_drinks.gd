@@ -2,7 +2,7 @@ class_name HotelCardDrinks
 extends Prop
 ## The card room's sideboard. The decanters pour, and never go down.
 
-const DRINKS: Array[Array] = [["whisky", "#8a4a18 r0.1 a0.85", "Smoke, and something like a library."], ["rum", "#5a2410 r0.1 a0.85", "Sweet. It was poured for somebody else."], ["sherry", "#c89040 r0.1 a0.85", "Dry. It tastes of the word dry."]]
+const DRINKS: Array[Array] = [["whisky", "#8a4a18 r0.1 a0.85"], ["rum", "#5a2410 r0.1 a0.85"], ["sherry", "#c89040 r0.1 a0.85"]]
 
 
 func _ready() -> void:
@@ -23,7 +23,6 @@ func _pour(which: int, player: Player) -> void:
 		held.verb = ""
 		held.on_use = Callable()
 		Sounds.play(by, "slurp", Vector3(0, 1.5, 0), -16.0, 1.2)
-		Captions.say(by, DRINKS[which][2])
 		Hands.of(by).describe()
 	sound("hotel_glass", Vector3(-0.45, 1.0, 0), -10.0, 0.8)
 	Hands.of(player).take(held)

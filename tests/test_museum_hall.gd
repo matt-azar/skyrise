@@ -5,18 +5,18 @@ extends TestSuite
 func test_museum_guide_plays_stops() -> void:
 	await start_game()
 	var rack := _add("museum_guide_rack") as MuseumGuide
-	check(rack.has_stop(10) and rack.has_stop(14), "stops are missing")
+	check(rack.has_stop(10) and rack.has_stop(13), "stops are missing")
 	check(not rack.play_stop(99), "played a stop that isn't there")
 	_handle(rack).use(game.player)
 	check(rack.worn, "did not take a guide")
-	for digit: Key in [KEY_1, KEY_4]:
+	for digit: Key in [KEY_1, KEY_3]:
 		var event := InputEventKey.new()
 		event.physical_keycode = digit
 		event.pressed = true
 		Input.parse_input_event(event)
 		Input.flush_buffered_events()
 		await get_tree().process_frame
-	check(rack.is_playing(), "typing 14 played nothing")
+	check(rack.is_playing(), "typing 13 played nothing")
 	_handle(rack).use(game.player)
 	check(not rack.is_playing(), "a returned guide keeps talking")
 

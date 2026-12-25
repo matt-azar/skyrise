@@ -237,7 +237,7 @@ func _raise(step: float) -> bool:
 				return true
 			if _bumped <= 0.0:
 				_bumped = 2.0
-				Captions.say(self, "It won't sit flat there.")
+				Captions.say(self, "The pallet does not sit flat there.")
 			return false
 	elif not _touching(global_transform, Vector3(0.62, 0.02, 1.08), Vector3(0, next - 0.012, -1.08)).filter(
 			func(hit: Dictionary) -> bool: return not (hit.collider is FreightPallet and _slides_into(global_transform, hit.collider as FreightPallet, next))).is_empty():

@@ -213,7 +213,7 @@ func _on_hatch(player: Player) -> void:
 		sound("moby_works_hatch", Vector3(1, 1, 0))
 		_move_hatch(HEARTH)
 	elif not is_empty():
-		Captions.say(self, "There is oil to ladle and cask first.")
+		Captions.say(self, "Ladle out the oil and fill the cask first.")
 	else:
 		covered = true
 		if lit:
@@ -225,7 +225,7 @@ func _on_hatch(player: Player) -> void:
 		_move_hatch(COVERED)
 		if casks > 0:
 			Pequod.enter(self, "try_works")
-			Captions.say(self, "Tried out, stowed down and cleared up. “...the decks never look so white as just after what they call an affair of oil.”")
+			Captions.say(self, "The oil is stowed and the deck is clean. “...the decks never look so white as just after what they call an affair of oil.”")
 	_refresh()
 	if player != null:
 		fact("moby_try_works")
@@ -272,7 +272,7 @@ func _on_door(player: Player, i: int) -> void:
 		_swing_doors()
 		sound("moby_works_door", MOUTHS[i], -3.0, 1.0 if open[i] else 0.92)
 		if open[i] and not lit and not covered:
-			Captions.say(self, "Laid and cold. It wants shavings and a stick or two from the bin.")
+			Captions.say(self, "The fire is laid. It needs shavings and a little wood from the bin.")
 	_refresh()
 
 
@@ -308,14 +308,14 @@ func _on_pot(player: Player, i: int) -> void:
 	var hands := Hands.of(player)
 	if hands.item != null and hands.item.id == &"bible_leaves":
 		if loads[i] >= 2 or oil[i] > 0.0:
-			Captions.say(self, "This pot has all it will hold.")
+			Captions.say(self, "This pot is full.")
 			return
 		hands.discard()
 		done[i] = done[i] * loads[i] / (loads[i] + 1.0)
 		loads[i] += 1
 		sound("moby_works_drop" if heat > 0.3 else "moby_works_dip", POTS[i] + Vector3.UP)
 		if not lit:
-			Captions.say(self, "In they go. Now a fire under them.")
+			Captions.say(self, "The leaves are in the pot. Now light the fire under it.")
 	elif loads[i] > 0 and done[i] >= 1.0:
 		_use_tool(_skimmer, POTS[i], Vector3(BIN.x, 0.62, BIN.z), "moby_works_skim", func() -> void:
 			fritters += loads[i] * 2
@@ -323,7 +323,7 @@ func _on_pot(player: Player, i: int) -> void:
 			loads[i] = 0
 			done[i] = 0.0)
 	elif loads[i] > 0:
-		Captions.say(self, "They have to try out first. The fire is %s." % ("out" if not lit else "low" if heat < 0.45 else "good"))
+		Captions.say(self, "The oil is not out of them yet. The fire is %s." % ("out" if not lit else "low" if heat < 0.45 else "good"))
 	elif oil[i] > 0.0:
 		if cooler > LOAD * 3.0:
 			Captions.say(self, "The cooler is full. Run some into the cask.")
@@ -332,7 +332,7 @@ func _on_pot(player: Player, i: int) -> void:
 			oil[i] = maxf(0.0, oil[i] - LOAD)
 			cooler += LOAD)
 	else:
-		Captions.say(self, "Clean enough to nap in, and men have. It wants bible leaves from the mincer's tub.")
+		Captions.say(self, "The pot is clean. Fill it with bible leaves from the mincer's tub.")
 	_refresh()
 
 
@@ -358,26 +358,26 @@ func _use_tool(tool: Node3D, pot: Vector3, to: Vector3, noise: String, finish: C
 
 func _on_cooler(_player: Player) -> void:
 	if cooler <= 0.0:
-		Captions.say(self, "Copper, and empty. The oil stands here until it can be casked.")
+		Captions.say(self, "The copper cooler is empty. The oil stands here until it can be casked.")
 	else:
 		sound("moby_works_dip", COOLER + Vector3.UP, -6.0)
-		Captions.say(self, "A finger in it. “It is sweet as early grass butter in April.”")
+		Captions.say(self, "“It is sweet as early grass butter in April.”")
 
 
 func _on_cask(_player: Player) -> void:
 	if busy:
 		return
 	if bunged:
-		Captions.say(self, "Full, and bunged. It goes down the hatch when nobody is looking." if not covered else "Full, and bunged. “...every sailor is a cooper.”")
+		Captions.say(self, "The cask is full. It is ready to go below." if not covered else "The cask is full. “...every sailor is a cooper.”")
 	elif cask >= LOAD * 2.0:
 		bunged = true
 		casks += 1
 		sound("moby_works_hoops", CASK + Vector3.UP * 0.5)
-		Captions.say(self, "Rap, rap, rap, all round the hoops. One cask. The hatch can go back on.")
+		Captions.say(self, "The cask is full and its hoops are tight. The hatch can go back on.")
 	elif cooler + cask >= LOAD * 2.0:
 		_fill()
 	else:
-		Captions.say(self, "Room for two armfuls of leaves, tried out. It would rather wait than go half full.")
+		Captions.say(self, "The cask holds the oil of two armfuls of leaves. Fill it from the cooler.")
 	_refresh()
 
 
@@ -523,7 +523,7 @@ func step(delta: float) -> void:
 		_spit = 25.0
 		sound("moby_works_drop", Vector3(0, 1, 0), 2.0)
 		if _someone_near():
-			Captions.say(self, "It is boiling up. Shut a door on it.")
+			Captions.say(self, "The pot is boiling over. Shut a furnace door.")
 
 
 func _ready_to_skim(i: int) -> void:

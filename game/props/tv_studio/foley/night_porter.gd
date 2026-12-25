@@ -1,7 +1,7 @@
 class_name NightPorter
 extends Control
 ## "The Night Porter", a silent cartoon in three reels, drawn by code. A porter
-## looks after a building that has nobody else in it.
+## makes his rounds of a tall building at night.
 ##
 ## `time` runs a reel. The stage sets it, and gives `marks` to show the player
 ## when each sound is due.
@@ -56,7 +56,7 @@ func _init() -> void:
 
 
 func _process(_delta: float) -> void:
-	_wobble = int(Time.get_ticks_msec() / 125.0) # The lines breathe eight times a second.
+	_wobble = int(Time.get_ticks_msec() / 125.0) # The lines redraw eight times a second.
 	queue_redraw()
 
 
@@ -74,7 +74,7 @@ func _draw() -> void:
 				_draw_room()
 		if time < 3.0 or time > float(REELS[reel].length) - 3.4:
 			_draw_card("Reel %s" % ["One", "Two", "Three"][reel] if time < 3.0 else "The End",
-					REELS[reel].title if time < 3.0 else "for now",
+					REELS[reel].title if time < 3.0 else "",
 					clampf(3.0 - time, 0.0, 0.4) / 0.4 if time < 3.0 else clampf(time - float(REELS[reel].length) + 3.4, 0.0, 0.8) / 0.8)
 	_draw_film()
 	if guided and time >= 0.0:
@@ -163,7 +163,7 @@ func _porter(at: Vector2, big: float, step: float, way: float, arm: float, tip :
 	var hand := Vector2(14 + arm * 13.0, -34 - arm * 24.0) if arm > 0.0 else Vector2(3 - sin(step) * 12.0, -29)
 	draw_line(Vector2(4, -56), hand, Color("#b45a20"), 6.5, true)
 	draw_circle(hand, 4.4, CREAM)
-	_blob(Vector2(2, -76), Vector2(12.5, 12 + _jitter(2)), CREAM) # Nobody has drawn his face.
+	_blob(Vector2(2, -76), Vector2(12.5, 12 + _jitter(2)), CREAM)
 	draw_circle(Vector2(14, -75), 3.0, Color("#e6b896"))
 	var cap := Vector2(1 + tip * 10.0, -88 - tip * 9.0)
 	draw_rect(Rect2(cap.x - 11, cap.y - 8, 22, 11), NAVY)
@@ -361,7 +361,7 @@ func _draw_leak() -> void:
 	var cab := _opening(15.0, 18.8)
 	_elevator(400, cab)
 	_dial(400, clampf((time - 7.0) / 2.4, 0.0, 1.0) * 0.6)
-	if cab > 0.2 and time < 16.6: # Nobody in it.
+	if cab > 0.2 and time < 16.6:
 		_umbrella(Vector2(404, 206), false)
 	# The clock says one minute to six throughout.
 	draw_circle(Vector2(240, 66), 19, CREAM)
@@ -428,7 +428,7 @@ func _draw_room() -> void:
 		_room_door(110, "44", 0.0, NAVY)
 		var glow := Color("#a8c4e0").lerp(CREAM, _noise(_wobble) * 0.4)
 		_room_door(330, "45", smoothstep(8.4, 8.8, time) if time < 9.0 else 1.0 - smoothstep(21.2, 21.6, time), glow)
-		if time > 21.6: # Someone left it on.
+		if time > 21.6:
 			draw_rect(Rect2(306, FLOOR - 3, 48, 3), glow)
 			draw_colored_polygon(PackedVector2Array([Vector2(306, FLOOR), Vector2(354, FLOOR), Vector2(368, 232), Vector2(292, 232)]), Color(glow, 0.35))
 		var x := _along([[3.0, 30.0], [6.0, 290.0], [21.8, 290.0], [25.4, -30.0]])
@@ -440,7 +440,7 @@ func _draw_room() -> void:
 	var flash := _since(11.0, 0.5) * float(_wobble % 2)
 	draw_rect(Rect2(0, 0, 480, 270), Color("#232c4a").lerp(CREAM, flash))
 	draw_rect(Rect2(0, 222, 480, 48), Color("#1a2036"))
-	# A television, and on it a table of six things with nobody behind it.
+	# A television, and on it a sound effects table.
 	draw_rect(Rect2(150, 58, 236, 152), Color("#6b3f24"))
 	draw_rect(Rect2(162, 68, 180, 130), Color("#a8c4e0").lerp(CREAM, _noise(_wobble) * 0.25))
 	for i: int in 3:

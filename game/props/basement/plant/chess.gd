@@ -30,8 +30,8 @@ func _ready() -> void:
 	for i: int in 64:
 		made.box(Vector3(SQUARE, 0.004, SQUARE), _at(Vector2i(i % 8, i / 8)), "#c9a46a r0.45" if (i % 8 + i / 8) % 2 == 1 else "#3d2416 r0.45")
 	made.box(Vector3(0.17, 0.002, 0.11), Vector3(0.33, 0.001, 0.1), "#ddd3b4 r0.9", Vector3(0, 14, 0))
-	made.text("WHITE. TWO MOVES.", 0.013, Vector3(0.33, 0.003, 0.09), "#25356b r0.8", "serif", Vector3(-90, 14, 0))
-	made.text("NO HURRY.  - 6", 0.013, Vector3(0.336, 0.003, 0.115), "#25356b r0.8", "serif", Vector3(-90, 14, 0))
+	made.text("WHITE TO PLAY.", 0.013, Vector3(0.33, 0.003, 0.09), "#25356b r0.8", "serif", Vector3(-90, 14, 0))
+	made.text("MATE IN TWO.", 0.013, Vector3(0.336, 0.003, 0.115), "#25356b r0.8", "serif", Vector3(-90, 14, 0))
 	part(made.build(), Vector3.ZERO)
 	_mark = part(Blocks.box_mesh(Vector3(SQUARE, 0.002, SQUARE), "#ffc64a r0.5 g1 a0.6"), Vector3.ZERO)
 	_mark.hide()
@@ -163,7 +163,7 @@ func play(move: String) -> void:
 	if move != wanted:
 		_drop()
 		sound("plant_chess", Vector3.ZERO, -12.0, 0.8)
-		Captions.say(self, "No. That lets him out." if _reply.is_empty() else "Close. He slips away.")
+		Captions.say(self, "That lets the king out." if _reply.is_empty() else "That is not mate.")
 		return
 	_held = ""
 	_move(move)
@@ -175,8 +175,7 @@ func play(move: String) -> void:
 	_busy = true
 	await get_tree().create_timer(1.3, false).timeout
 	_reply = REPLIES.keys().pick_random()
-	_move(_reply) # Nobody touches the piece.
-	Captions.say(self, "Black answers. You didn't see it move.")
+	_move(_reply)
 	_busy = false
 
 
@@ -197,4 +196,4 @@ func _topple(quietly := false) -> void:
 		king.rotation.z = -1.4
 	else:
 		create_tween().tween_property(king, "rotation:z", -1.4, 0.5).set_ease(Tween.EASE_IN)
-		Captions.say(self, "Mate. The king lies down by himself.")
+		Captions.say(self, "Checkmate.")

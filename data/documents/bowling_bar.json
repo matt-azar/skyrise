@@ -20,7 +20,7 @@
         {"gap": 10},
         {"text": "Shake with ice. Rocks glass. A slice of lemon.", "points": 48},
         {"gap": 6},
-        {"hand": "Goes down the side.", "points": 64}
+        {"hand": "Serve with a short straw.", "points": 64}
       ],
       [
         {"title": "Turkey", "points": 82},
@@ -30,7 +30,7 @@
         {"gap": 10},
         {"text": "Shake with ice. Rocks glass. Three cherries.", "points": 48},
         {"gap": 6},
-        {"hand": "Three in a row.", "points": 64}
+        {"hand": "Three spirits, equal parts.", "points": 64}
       ],
       [
         {"title": "Seven-Ten Split", "points": 82},
@@ -50,7 +50,7 @@
         {"gap": 10},
         {"text": "Stir with ice. Highball glass. A slice of lemon.", "points": 48},
         {"gap": 6},
-        {"hand": "Long. It gets there.", "points": 64}
+        {"hand": "A long drink. Low in alcohol.", "points": 64}
       ],
       [
         {"title": "Dot's Usual", "points": 82},
@@ -60,7 +60,7 @@
         {"gap": 10},
         {"text": "Build over ice in the glass. Highball glass. One cherry.", "points": 48},
         {"gap": 6},
-        {"hand": "No liquor. Dot drives.", "points": 64}
+        {"hand": "No alcohol.", "points": 64}
       ],
       [
         {"title": "Ivy's", "points": 82},
@@ -70,8 +70,8 @@
         {"gap": 10},
         {"text": "Shake with ice. Coupe. A slice of lemon.", "points": 48},
         {"gap": 6},
-        {"hand": "Tuesdays.", "points": 64},
-        {"hand": "Somebody's glass took that line. Ask Sal.", "points": 48, "color": "7a2a22"}
+        {"hand": "Serve very cold.", "points": 64},
+        {"hand": "This line got wet. Ask Sal what it was.", "points": 48, "color": "7a2a22"}
       ]
     ]
   },
@@ -89,7 +89,7 @@
         {"text": "On draft", "center": true, "points": 48},
         {"columns": [["Eleventh Frame Lager", "30c"], ["Third Shift Stout", "35c"], ["Gutter Red", "30c"]], "points": 42},
         {"gap": 14},
-        {"small": "The bar stays open until the last ball is down.", "center": true}
+        {"small": "The bar closes when the lanes close.", "center": true}
       ]
     ]
   },
@@ -98,10 +98,10 @@
     "pages": [
       [
         {"title": "New help, read this", "points": 64},
-        {"text": "Ice first. Rag's under the taps.", "points": 48},
-        {"text": "Ivy's card got wet. Don't bother asking, she just smiles. All I know is it comes out the color of the sky right before the streetlights. Blue won't do it alone. Something red, not much.", "points": 48},
-        {"text": "Last stool is taken. Serve it anyway.", "points": 48},
-        {"text": "- Sal", "points": 54}
+        {"text": "Put the ice in first. The rag is under the taps.", "points": 48},
+        {"text": "The recipe card for Ivy's got wet and one line is gone. It is half an ounce of something red. The drink should come out purple.", "points": 48},
+        {"text": "The last stool is reserved.", "points": 48},
+        {"text": "Sal", "points": 54}
       ]
     ]
   },
@@ -109,8 +109,8 @@
     "name": "slip of paper", "style": "note", "size": [0.09, 0.06],
     "pages": [
       [
-        {"title": "IOU one Tuesday.", "points": 84},
-        {"text": "- W.", "points": 76}
+        {"title": "IOU $2.00", "points": 84},
+        {"text": "Walt", "points": 76}
       ]
     ]
   },
@@ -120,7 +120,7 @@
       [
         {"title": "Coat Check", "center": true, "points": 84},
         {"line": true},
-        {"text": "Take a number. Ring for the attendant. We are not responsible for coats left past the last frame.", "center": true, "points": 44}
+        {"text": "Take a number. Ring for the attendant. We are not responsible for coats left overnight.", "center": true, "points": 44}
       ]
     ]
   },
@@ -129,7 +129,7 @@
     "pages": [
       [
         {"title": "No. 11", "points": 150, "center": true},
-        {"text": "One coat, wool, red. Tuesday.", "points": 46, "center": true}
+        {"text": "One coat, wool, red.", "points": 46, "center": true}
       ]
     ]
   }

@@ -1,6 +1,5 @@
 {
   "jacks": ["desk", "office", "kitchen", "bar", "dining", "exchange", "street", "library", "card_room", "barber", "ballroom", "level12", "2513", "blank", "2401", "2402", "2403", "2404", "2405", "2406", "2407", "2501", "2502", "2503", "2504", "2505", "2506", "2508"],
-  "callers": ["2402", "2403", "2404", "2405", "2407", "2501", "2502", "2504", "2505", "2506", "2513"],
   "wrong": ["hotel_phones/wrong_1", "hotel_phones/wrong_2", "hotel_phones/wrong_3"],
   "recordings": ["hotel_phones/wire_1", "hotel_phones/wire_2", "hotel_phones/wire_3", "hotel_phones/wire_4"],
   "rooms": {
@@ -11,23 +10,24 @@
    "library": [["hotel_phones/library_1", "hotel_phones/library_2"]],
    "card_room": [["hotel_phones/cards_1", "hotel_phones/cards_2"]],
    "barber": [["hotel_phones/barber_1", "hotel_phones/barber_2"]],
-   "ballroom": [["hotel_phones/ballroom_1", "(There is no sound at all behind the voice.)", "hotel_phones/ballroom_2"]],
+   "ballroom": [["hotel_phones/ballroom_1", "hotel_phones/ballroom_2"]],
    "office": [["hotel_phones/office_1", "hotel_phones/office_2"], ["hotel_phones/office_3", "hotel_phones/office_4"]],
    "exchange": [["hotel_phones/own_1", "hotel_phones/own_2", "hotel_phones/own_3"]],
-   "2402": [["hotel_phones/pell_1", {"answers": [{"you": "you_yes", "then": ["hotel_phones/pell_2"]}, {"you": "you_no", "then": ["hotel_phones/pell_3"]}]}], ["hotel_phones/pell_4", "(Two soft notes.)", "hotel_phones/pell_5"]],
+   "2402": [["hotel_phones/pell_1", {"answers": [{"you": "you_yes", "then": ["hotel_phones/pell_2"]}, {"you": "you_no", "then": ["hotel_phones/pell_3"]}]}], ["hotel_phones/pell_4", "(A chime plays two notes.)", "hotel_phones/pell_5"]],
    "2403": [["hotel_phones/vance_1"], ["hotel_phones/vance_2", "hotel_phones/vance_3", {"answers": [{"you": "you_yes", "then": ["hotel_phones/vance_4"]}, {"you": "you_no", "then": ["hotel_phones/vance_5"]}]}]],
    "2404": [["hotel_phones/harrow_1", "hotel_phones/harrow_2", {"answers": [{"you": "you_bath", "then": ["hotel_phones/harrow_3"]}, {"you": "you_nobath", "then": ["hotel_phones/harrow_4"]}]}]],
    "2405": [["hotel_phones/ivy_1", "hotel_phones/ivy_2"], ["hotel_phones/ivy_3", "hotel_phones/ivy_4"], ["hotel_phones/ivy_5", {"answers": [{"you": "you_yes", "then": ["hotel_phones/ivy_6"]}, {"you": "you_wrong", "then": ["hotel_phones/ivy_7"]}]}]],
    "2406": [["hotel_phones/maid_1", "hotel_phones/maid_2"]],
    "2407": [["hotel_phones/family_1", "hotel_phones/family_2"], ["hotel_phones/family_3"]],
    "2501": [["hotel_phones/lomax_1", "hotel_phones/lomax_2"], ["hotel_phones/lomax_3", {"answers": [{"you": "you_yes", "then": ["hotel_phones/lomax_4"]}, {"you": "you_no", "then": ["hotel_phones/lomax_5"]}]}]],
-   "2502": [["hotel_phones/oriel_1", "(Forty clocks tick once, together.)", "hotel_phones/oriel_2"]],
+   "2502": [["hotel_phones/oriel_1", "(Clocks are ticking.)", "hotel_phones/oriel_2"]],
    "2504": [["hotel_phones/eldritch_1", "hotel_phones/eldritch_2", "hotel_phones/eldritch_3", "hotel_phones/eldritch_4"]],
    "2505": [["hotel_phones/quill_1", "hotel_phones/quill_2"], ["hotel_phones/quill_3", {"answers": [{"you": "you_yes", "then": ["hotel_phones/quill_4"]}, {"you": "you_no", "then": ["hotel_phones/quill_5"]}]}]],
    "2506": [["hotel_phones/strand_1", "hotel_phones/strand_2", {"answers": [{"you": "you_yes", "then": ["hotel_phones/strand_3"]}, {"you": "you_no", "then": ["hotel_phones/strand_4"]}]}], ["hotel_phones/strand_5", "hotel_phones/strand_6"]],
-   "2401": [["(It rings and rings. Nobody has checked in yet.)"]],
-   "2503": [["(Somebody lifts the receiver. It sounds wrapped in cloth.)", "(They wait for you to speak. Then, very gently, they put it down.)"]],
-   "2513": [["(Wind in tall trees. An owl, quite close.)", "(It does not sound like a room.)"]]
+   "2401": [["(It rings. Nobody answers.)"]],
+   "2503": [["(It rings. Nobody answers.)"]],
+   "2508": [["(It rings. Nobody answers.)"]],
+   "2513": [["(Wind in trees. An owl.)"]]
   },
   "calls": [
    {"from": "2402", "to": "desk", "ask": "hotel_phones/c1_ask", "talk": ["hotel_phones/c1_1", "hotel_phones/c1_2", "hotel_phones/c1_3"]},
@@ -42,11 +42,11 @@
    {"from": "card_room", "to": "2407", "ask": "hotel_phones/c10_ask", "talk": ["hotel_phones/c10_1", "hotel_phones/c10_2", "hotel_phones/c10_3"]},
    {"from": "2506", "to": "desk", "ask": "hotel_phones/c11_ask", "talk": ["hotel_phones/c11_1", "hotel_phones/c11_2", "hotel_phones/c11_3", "hotel_phones/c11_4"]},
    {"from": "2404", "to": "2504", "ask": "hotel_phones/c12_ask", "talk": ["hotel_phones/c12_1", "hotel_phones/c12_2", "hotel_phones/c12_3"]},
-   {"from": "2401", "to": "2513", "ask": "hotel_phones/c13_ask", "talk": ["(Wind. An owl.)", "hotel_phones/c13_2"]},
-   {"from": "2405", "to": "level12", "ask": "hotel_phones/c14_ask", "talk": ["(A long room of machines, all playing to themselves.)", "hotel_phones/c14_2"]},
+   {"from": "2401", "to": "2513", "ask": "hotel_phones/c13_ask", "talk": ["(Wind in trees. An owl.)", "hotel_phones/c13_2"]},
+   {"from": "2405", "to": "level12", "ask": "hotel_phones/c14_ask", "talk": ["(Arcade machines.)", "hotel_phones/c14_2"]},
    {"from": "dining", "to": "kitchen", "ask": "hotel_phones/c15_ask", "talk": ["hotel_phones/c15_1", "hotel_phones/c15_2", "hotel_phones/c15_3"]},
    {"from": "2508", "to": "2506", "ask": "hotel_phones/c16_ask", "talk": ["hotel_phones/c16_1", "hotel_phones/c16_2", "hotel_phones/c16_3"]},
    {"from": "desk", "to": "office", "ask": "hotel_phones/c17_ask", "talk": ["hotel_phones/c17_1", "hotel_phones/c17_2", "hotel_phones/c17_3", "hotel_phones/c17_4", "hotel_phones/c17_5"]},
-   {"from": "blank", "to": "exchange", "ask": "hotel_phones/c18_ask", "talk": ["(Behind you, the telephone on the desk stops ringing. It is your own line.)", "hotel_phones/c18_2", "hotel_phones/c18_3"]}
+   {"from": "blank", "to": "exchange", "ask": "hotel_phones/c18_ask", "talk": ["(The telephone on the desk stops ringing.)", "hotel_phones/c18_2", "hotel_phones/c18_3"]}
   ]
 }

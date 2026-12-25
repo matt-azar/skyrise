@@ -37,7 +37,7 @@ func _ready() -> void:
 		door.box(Vector3(0.003, 0.543, 0.001), middle + Vector3(side * 0.18, 0, 0.0352), "#b08a3c r0.28 m1")
 		door.cylinder(0.011, 0.09, Vector3(-0.004, side * 0.2, 0.03), "#8d9296 r0.35 m0.9")
 	door.text("L. PELL", 0.052, middle + Vector3(0, 0.215, 0.0356), "#c9a24a r0.35 m0.6", "serif_bold")
-	door.text("Tuesday comes round", 0.026, middle + Vector3(0, -0.235, 0.0356), "#c9a24a r0.35 m0.6", "script")
+	door.text("Harlan Safe Co.", 0.026, middle + Vector3(0, -0.235, 0.0356), "#c9a24a r0.35 m0.6", "script")
 	door.lathe([Vector2(0.072, 0), Vector2(0.07, 0.006), Vector2(0.064, 0.008), Vector2(0, 0.008)], DIAL + Vector3(0, 0, -0.015), "chrome", Vector3(90, 0, 0), 40)
 	door.prism(PackedVector2Array([Vector2(-0.005, 0.012), Vector2(0.005, 0.012), Vector2(0, 0)]), 0.004, DIAL + Vector3(0, 0.0655, -0.004), "#b02a22 r0.4")
 	door.cylinder(0.03, 0.012, Vector3(DIAL.x, -0.09, 0.04), "chrome", Vector3(90, 0, 0), 28)
@@ -82,9 +82,9 @@ func _ready() -> void:
 	slip.rotation.y = -0.05
 	_insides.append(slip)
 	_insides.append(handle("Look at the jar", Vector3(0.12, 0.16, 0.12), Vector3(0.1, 0.24, 0.0), func(_player: Player) -> void:
-		Captions.say(self, "Quarters and dimes. He never took one of them to the bank.")))
+		Captions.say(self, "The jar is full of quarters and dimes.")))
 	_insides.append(handle("Look at the parcel", Vector3(0.2, 0.26, 0.06), Vector3(-0.1, 0.29, -0.1), func(_player: Player) -> void:
-		Captions.say(self, "A CLOSED sign, still in the paper it came in.")))
+		Captions.say(self, "It is a new CLOSED sign, still wrapped.")))
 	_set_reach()
 	set_process(true)
 

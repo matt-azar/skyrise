@@ -57,8 +57,8 @@ func _ready() -> void:
 	_minute.position = Vector3(0.3, 0.866, -0.16)
 	add_child(_minute)
 	box(Vector3(0.11, 0.035, 0.002), Vector3(0.3, 0.862, -0.066), "#efe6cf r0.9").rotation.x = -0.4
-	words("One minute, unused", 0.011, Vector3(0.3, 0.863, -0.0645), Color("#2a2018"), "hand").rotation.x = -0.4
-	handle("The spare minute", Vector3(0.17, 0.28, 0.17), Vector3(0.3, 0.98, -0.16), _on_minute)
+	words("One minute", 0.011, Vector3(0.3, 0.863, -0.0645), Color("#2a2018"), "hand").rotation.x = -0.4
+	handle("Take the hourglass", Vector3(0.17, 0.28, 0.17), Vector3(0.3, 0.98, -0.16), _on_minute)
 	FloorManager.when_complete(_gather)
 
 
@@ -86,7 +86,7 @@ func _set_clocks(wound: Array) -> void:
 ## Sets one of the family's clocks going.
 func wind(clock: HauntedClock) -> void:
 	if clock.wound or is_afternoon:
-		Captions.say(self, "It is going. Listen.")
+		Captions.say(self, "This clock is going.")
 		return
 	Sounds.play(clock, "hotel_wind", clock.dial(), -5.0, randf_range(0.9, 1.15))
 	clock.wound = true
@@ -97,7 +97,7 @@ func wind(clock: HauntedClock) -> void:
 	_sweep(3.0)
 	if family_wound() == _hours.size():
 		_since = 0.0
-		Captions.say(self, "They are falling into step.")
+		Captions.say(self, "The clocks are falling into step.")
 
 
 func family_wound() -> int:
@@ -180,9 +180,9 @@ func _open_dome() -> void:
 
 func _on_minute(player: Player) -> void:
 	if not has_minute:
-		Captions.say(self, "You have it. There was only the one.")
+		Captions.say(self, "The hourglass is gone.")
 	elif told.size() < _hours.size():
-		Captions.say(self, "The dome is stuck fast. Seven hours to tell, says the card, and %d told." % told.size())
+		Captions.say(self, "The dome will not lift. The bench clock has told %d of the seven hours." % told.size())
 	else:
 		has_minute = false
 		_minute.visible = false
@@ -198,7 +198,6 @@ func _afternoon() -> void:
 	_since = 0.0
 	afternoon_began.emit()
 	var house := HauntedHouse.of(self)
-	house.gutter(global_position, 9.0, 2.0)
 	for clock: HauntedClock in _clocks:
 		if not clock.whose.is_empty():
 			Sounds.play(clock, "hotel_strike", clock.dial(), -7.0, 0.85 + 0.06 * (hash(clock.whose) % 6))
@@ -230,7 +229,7 @@ func _afternoon() -> void:
 		clock.describe()
 	is_afternoon = false
 	_draw_hands()
-	Captions.say(self, "They have run down again. That was all of it.")
+	Captions.say(self, "The clocks have run down again.")
 	afternoon_ended.emit()
 
 

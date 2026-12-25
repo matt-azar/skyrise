@@ -1,5 +1,5 @@
 extends Prop
-## A motel bed. Lie down and listen; shut your eyes and it is still 2:41.
+## A motel bed. The player can lie down and close their eyes for a while.
 
 @export var room := "201"
 ## Somebody has been in it.
@@ -37,7 +37,7 @@ func _sleep() -> void:
 	await get_tree().create_timer(5.0, false).timeout
 	if not _asleep:
 		return
-	var lines: Array[String] = ["A truck changes down, a long way off.", "Somebody next door turns over.", "Tires on the wet road. They don't slow.", "You dream about driving. You arrive here."]
+	var lines: Array[String] = ["A car goes by on the road.", "A truck changes gear on the hill.", "The ice machine drops a load downstairs.", "Someone in the next room turns on a tap."]
 	Captions.say(self, lines[int(RestStop.of(self).value(&"nights", 0)) % lines.size()], 4.0)
 	sound("reststop_pass", Vector3(0, 1, 8), -8.0)
 	await get_tree().create_timer(6.0, false).timeout
@@ -53,5 +53,4 @@ func _wake() -> void:
 	if _layer != null:
 		_layer.queue_free()
 		_layer = null
-		Captions.say(self, "2:41.")
 	_asleep = false

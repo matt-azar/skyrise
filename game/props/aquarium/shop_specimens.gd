@@ -7,7 +7,7 @@ const WIDE := 3.6
 const LATIN: Array[String] = ["Amphioxus lanceolatus", "Echinocardium", "Nereis virens", "Syngnathus fuscus", "Teuthowenia", "Asterias forbesi", "Hippocampus erectus", "Corallium", "Loligo, eggs", "Gordius", "Aphrodita", "Ophiura", "Sepiola", "Salpa", "Phronima", "Caprella"]
 const GRID := Vector2i(6, 8)
 ## Jars that can be taken: which one on the third shelf, the title, the words.
-const LOOSE: Array[Array] = [[2, "Jar 57, seahorse", "It is facing the other way now."], [5, "Jar 60, starfish", "Six arms. The label says five."], [8, "Jar 63, sea water", ""], [11, "Jar 66, squid", "Its eye is a different color from the drawing."]]
+const LOOSE: Array[Array] = [[2, "Jar 57, seahorse", "It is a lined seahorse."], [5, "Jar 60, starfish", "It has six arms."], [8, "Jar 63, sea water", ""], [11, "Jar 66, squid", "It is a longfin squid."]]
 
 var _labels: StandardMaterial3D
 var _numbers: Array[String] = []
@@ -190,8 +190,7 @@ func _take(player: Player, which: int, spot: Node3D) -> void:
 		if held.data.close:
 			var words_here: String = LOOSE[which][2]
 			if which == 2:
-				var floors := FloorManager.containing(self)
-				words_here = "Water, a little sand. The label says level %d, today." % (floors.level if floors != null else 5)
+				words_here = "There is a little sand at the bottom."
 			Captions.say(held, words_here)
 		Hands.of(by).describe()
 	spot.hide()

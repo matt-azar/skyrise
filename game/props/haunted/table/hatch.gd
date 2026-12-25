@@ -1,7 +1,7 @@
 class_name HauntedDumbwaiter
 extends HauntedProp
 ## One end of the house's dumbwaiter. What goes in at one end comes out at the
-## other. Sent empty, it brings back something nobody asked for.
+## other. Sent empty, it brings back something left at the other end.
 
 const GROUP := &"haunted_dumbwaiter"
 const CAR := Vector3(0, 1.06, 0.18)
@@ -61,7 +61,7 @@ func _use(player: Player) -> void:
 		_clear()
 		return
 	if Hands.of(player).item == null:
-		Captions.say(self, "Put something in and pull the rope. Or just pull the rope.")
+		Captions.say(self, "Put something in, then pull the rope to send it.")
 		return
 	_put(Hands.of(player).give())
 	sound("hotel_china", CAR, -14.0)
@@ -105,7 +105,7 @@ func send() -> void:
 			return
 		other._arrive(carried)
 		_open(true)
-		Captions.say(self, "Gone to the %s." % ("dining room" if global_position.z < 5.0 else "kitchen")))
+		Captions.say(self, "It has gone to the %s." % ("dining room" if global_position.z < 5.0 else "kitchen")))
 
 
 func _arrive(held: Held) -> void:

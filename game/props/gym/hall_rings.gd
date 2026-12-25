@@ -1,7 +1,7 @@
 class_name GymHallRings
 extends GymHallRig
 ## The still rings, on long cables from the ceiling. Hang and swing, or press up
-## above them and hold. Now and then they are not still when somebody comes in.
+## above them and hold.
 
 const TOP := 7.55
 const RING_Y := 2.6
@@ -34,9 +34,6 @@ func _ready() -> void:
 	open_desk("Take the rings", "[Space]  Swing     [W]  Press up     [Q]  Let go", Vector3(0.9, 0.9, 0.6), Vector3(0, 1.95, 0.05),
 			Vector3(0, 2.0, 0), Vector3(0, 2.0, -1))
 	desk.prompt = "Take the rings"
-	if randf() < 0.6: # Nobody is here. Somebody was.
-		speed = 0.11
-		set_process(true)
 
 
 func is_restless() -> bool:

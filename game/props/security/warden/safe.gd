@@ -147,7 +147,7 @@ func set_number() -> void:
 		var budge := create_tween()
 		budge.tween_property(_wheel, "rotation:z", -0.15, 0.08)
 		budge.tween_property(_wheel, "rotation:z", 0.0, 0.18)
-		Captions.say(self, "It holds.")
+		Captions.say(self, "The safe is still locked.")
 		return
 	unlocked = true
 	Facts.put("security.warden_safe")

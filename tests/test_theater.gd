@@ -95,8 +95,6 @@ func test_the_unlabeled_film_shows_the_seats() -> void:
 	equal(Reels.carried(self), Theater.UNLABELED, "the can in hand")
 	theater.mount(Theater.UNLABELED)
 	check(theater.film.live != null, "the unlabeled film has no picture")
-	await physics_frames(3)
-	check(not game.player.camera.get_cull_mask_value(Theater.ONLY_ON_FILM), "the audience can be seen without the film")
 
 
 func test_the_cutting_room_makes_a_reel() -> void:

@@ -1,0 +1,24 @@
+[gd_scene format=4]
+; built from 093d8164e22e9c9b13527807a0e4f739 as 56bb6ac5271140118c9de144adf65652
+
+[ext_resource type="Material" path="res://art/materials/casino_neon_gravel.tres" id="ext_1"]
+
+[sub_resource type="ArrayMesh" id="box_1"]
+lightmap_size_hint = Vector2i(258, 398)
+_surfaces = [{
+"aabb": AABB(-5.9249997, 0, -4.9249997, 11.849999, 0.02, 9.849999),
+"attribute_data": PackedByteArray("3pB3P9joHT/ekHc/bPSuPNqSdj/Y6B0/2pJ2P2z0rjzOmHM/bPSuPM6Ycz/Y6B0/yppyP2z0rjzKmnI/2OgdP+qKej+pmwE/6op6Pwk/OTzuiHs/qZsBP+6Iez8JPzk8/oB/Pzynkj3+gH8/lAsRP/qCfj88p5I9+oJ+P5QLET+/oG8/q61/PzzijjyrrX8/v6BvP//2AD884o48//YAP6+oaz8DEv4++AP+OgMS/j6vqGs/z6mkOvgD/jrPqaQ6"),
+"format": 34359742503,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
+"material": ExtResource("ext_1"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("mZm9wArXozyZmZ1AmZm9QArXozyZmZ1AmZm9wAAAAACZmZ1AmZm9QAAAAACZmZ1AmZm9QArXozyZmZ3AmZm9wArXozyZmZ3AmZm9QAAAAACZmZ3AmZm9wAAAAACZmZ3AmZm9QArXozyZmZ1AmZm9QArXozyZmZ3AmZm9QAAAAACZmZ1AmZm9QAAAAACZmZ3AmZm9wArXozyZmZ3AmZm9wArXozyZmZ1AmZm9wAAAAACZmZ3AmZm9wAAAAACZmZ1AmZm9QArXozyZmZ1AmZm9wArXozyZmZ1AmZm9QArXozyZmZ3AmZm9wArXozyZmZ3AmZm9wAAAAACZmZ1AmZm9QAAAAACZmZ1AmZm9wAAAAACZmZ3AmZm9QAAAAACZmZ3A/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}]
+
+[node name="CasinoNeonGroundYard" type="StaticBody3D" unique_id=1988575680]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
+mesh = SubResource("box_1")

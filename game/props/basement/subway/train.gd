@@ -187,7 +187,7 @@ func pull_cord() -> void:
 		mode = Mode.PARKED
 		_open_doors(true)
 	elif not _basement.power():
-		Captions.say(self, "Nothing. There is no current in the rail.")
+		Captions.say(self, "There is no current in the rail.")
 	else:
 		var to := next_stop()
 		if shown >= 3 or SIGNS[shown] != SubwayLine.NAMES[to].to_upper():
@@ -744,20 +744,10 @@ func _build_cab(end: float) -> void:
 
 func whistle() -> void:
 	sound("subway_whistle", Vector3(way * 7.0, 3.4, 0), 0.0)
-	_wake_far()
 
 
 func gong() -> void:
 	sound("subway_gong", Vector3(way * 7.0, 0.8, 0), -3.0)
-
-
-## Whistle in the open tunnel, and something may answer.
-func _wake_far() -> void:
-	if SubwayLine.is_bent(s) or randf() > 0.5:
-		return
-	await get_tree().create_timer(3.4).timeout
-	if is_inside_tree() and not is_moving():
-		Sounds.play(self, "subway_far_whistle", Vector3(60.0 * way, 2, 0), -6.0)
 
 
 func _take_over(cab: PropStation, end: float) -> void:
@@ -798,7 +788,7 @@ func _set_notch(new_notch: int) -> void:
 	if new_notch == notch:
 		return
 	if not _basement.power() and new_notch > 0:
-		Captions.say(self, "Nothing. There is no current in the rail.")
+		Captions.say(self, "There is no current in the rail.")
 	notch = new_notch
 	sound("subway_notch", Vector3(way * 7.5, 2.0, way * 0.42), -8.0, 0.92 + notch * 0.05)
 

@@ -43,7 +43,7 @@ static func ready(from: Node) -> bool:
 	if Hands.has(from, ID):
 		Sounds.play(from as Node3D, "deep_match", Vector3.ZERO, -6.0)
 		return true
-	Captions.say(from, "It needs a match. There are tins of them on the walls.")
+	Captions.say(from, "You need a match. There are tins of them on the walls.")
 	return false
 
 

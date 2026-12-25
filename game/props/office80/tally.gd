@@ -166,11 +166,10 @@ static func line(number: float, mark: String) -> String:
 	return ("-" if number < 0.0 else "") + digits + " " + mark
 
 
-## A few answers this company would notice.
+## The number of the building's policy.
 func remark() -> String:
 	match plain(value):
 		"260417": return "PAID IN FULL"
-		"101786": return "5:06 PM"
 	return ""
 
 

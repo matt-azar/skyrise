@@ -18,7 +18,7 @@ func _ready() -> void:
 		_handles.append(handle("", Vector3(0.54, 1.88, 0.05), Vector3(-side * 0.272, 0, 0), func(_player: Player) -> void: _swing(not is_open), leaf))
 		_leaves.append(leaf)
 	handle("Look in the hat box", Vector3(0.34, 0.24, 0.3), Vector3(0.28, 0.24, 0.02), func(_player: Player) -> void:
-		Captions.say(self, "No hat. A paper crown, a skate key, and a receipt from the Merrows: \"One, made to measure. Will collect.\""))
+		Captions.say(self, "There is no hat in it. There is a paper crown, and a skate key."))
 	_swing(false, true)
 
 

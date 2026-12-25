@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 79fdc290cc767232a636c7419ec79af4 as c09a05877b4e922a02e63e5f1332439b
+
+[ext_resource type="Script" path="res://game/props/cathedral/roof_shoes.gd" id="ext_1"]
+
+[node name="CathedralRoofShoes" type="StaticBody3D" unique_id=2088290932]
+script = ExtResource("ext_1")

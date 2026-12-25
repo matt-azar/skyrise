@@ -1,5 +1,5 @@
 extends Prop
-## The board of room bells. A flag drops when a room wants something, or when
+## The board of room bells. A flag drops when a room calls, or when
 ## something is delivered there. Press a flag to put it back.
 
 @export var story := 24
@@ -31,7 +31,7 @@ func _ready() -> void:
 				dropped.erase(number)
 				sound("click", at, -8.0)
 			else:
-				Captions.say(self, "Room %s wants nothing just now." % number)
+				Captions.say(self, "Room %s has not called." % number)
 			_show())
 	FloorManager.when_complete(_connect)
 	_show()

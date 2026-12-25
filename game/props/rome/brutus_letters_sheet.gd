@@ -25,10 +25,10 @@ const INK := Color("2a1f18")
 const CREAM := Color("e9dcc0")
 const RED := Color("a02c22")
 const FOUND: Dictionary[String, String] = {
-	"d": "His d. The tail comes home over the bowl.",
-	"t": "His t. The bar never touches it.",
-	"k": "His k. It kicks below the line.",
-	"&": "His &. A 3 turned the wrong way round, and barred.",
+	"d": "His d. The tail curls back over the bowl.",
+	"t": "His t. The bar does not touch the stem.",
+	"k": "His k. The leg goes below the line.",
+	"&": "His &. It looks like a 3 turned backward, with a bar.",
 }
 
 ## Which habits have been taken from his letter.
@@ -39,7 +39,7 @@ var shown := 0
 var holding := ""
 var in_use := false
 var is_solved := false
-var message := "Move the glass over the letter he signed. Look for a habit in his hand."
+var message := "Move the glass over the letter he signed. Look for a letter that he forms in an unusual way."
 
 var _letters: Dictionary = {}
 var _pages: Dictionary[String, Texture2D] = {}
@@ -140,7 +140,7 @@ func _take(mark: Array) -> void:
 		return
 	var letter: String = mark[0]
 	if not mark[2]:
-		message = "%s Anybody's." % _a(letter)
+		message = "%s Anybody might write it that way." % _a(letter)
 		return
 	holding = letter
 	_pair = []
@@ -175,21 +175,21 @@ func _compare(id: String, mark: Array) -> void:
 		sounded.emit("rubber_stamp", -8.0, 0.8)
 		judged.emit(id)
 	elif alike:
-		message = "The same %s. One more habit will prove it." % letter
+		message = "This %s is the same. Find one more that matches." % letter
 	else:
-		message = "Not his %s. Or he thought to change it. Try another habit." % letter
+		message = "This is not how he writes %s. Try another letter." % letter
 	if not is_solved and THROWN.all(is_judged):
 		is_solved = true
-		message = "Four citizens with one hand. And one stall with a gutter."
+		message = "All four of these letters are in Cassius’s hand. The one about the gutter is not."
 		solved.emit()
 
 
 func _verdict(id: String) -> String:
-	return "Cassius wrote this one too." if is_his(id) else "Nothing of his in it. It really is about a gutter."
+	return "Cassius wrote this one too." if is_his(id) else "Cassius did not write this one. It is about a gutter."
 
 
 func _a(letter: String) -> String:
-	const NAMES: Dictionary[String, String] = {",": "A comma.", ".": "A full stop.", "!": "A shout.", "?": "A question.", ":": "Two dots.", "'": "An apostrophe."}
+	const NAMES: Dictionary[String, String] = {",": "A comma.", ".": "A full stop.", "!": "An exclamation mark.", "?": "A question mark.", ":": "A colon.", "'": "An apostrophe."}
 	if NAMES.has(letter):
 		return NAMES[letter]
 	return ("An %s." if "aefhilmnorsxAEFHILMNORSX".contains(letter) else "A %s.") % letter

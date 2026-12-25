@@ -1,5 +1,5 @@
 extends Prop
-## Chairs, put away by someone who understood that they stack.
+## Chairs in a stack, some of them upside down.
 
 ## Where each chair is, and how it is turned, in degrees.
 const STACK: Array[Array] = [
@@ -36,5 +36,4 @@ func _ready() -> void:
 		var sway := create_tween().set_trans(Tween.TRANS_SINE)
 		for k: int in 5:
 			sway.tween_property(self, "rotation:z", 0.03 * pow(-0.7, k), 0.3)
-		sway.tween_property(self, "rotation:z", 0.0, 0.2)
-		Captions.say(self, "It sways, thinks about it, and stays. Not one chair is right side up on purpose.", 4.5)).name = "Straighten"
+		sway.tween_property(self, "rotation:z", 0.0, 0.2)).name = "Straighten"

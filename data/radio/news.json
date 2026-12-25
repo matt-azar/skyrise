@@ -5,7 +5,7 @@
     {"slug": "FOUND", "urgent": false, "line": "radio_news/bulletin_3"},
     {"slug": "FERRY", "urgent": false, "line": "radio_news/bulletin_4"},
     {"slug": "WATER", "urgent": false, "line": "radio_news/bulletin_5"},
-    {"slug": "SKY", "urgent": true, "line": "radio_news/bulletin_6"},
+    {"slug": "WIND", "urgent": true, "line": "radio_news/bulletin_6"},
     {"slug": "TRANSIT", "urgent": false, "line": "radio_news/bulletin_7"},
     {"slug": "MARKETS", "urgent": false, "line": "radio_news/bulletin_8"},
     {"slug": "BREAD", "urgent": false, "line": "radio_news/bulletin_9"},
@@ -18,7 +18,7 @@
     {"slug": "TO ALL STATIONS", "urgent": true, "line": "radio_news/bulletin_16"},
     {"slug": "TOMORROW", "urgent": false, "line": "radio_news/bulletin_17"}
   ],
-  "old_wire": ["ALL QUIET AT THE BRIDGES.", "ALL QUIET AT THE TUNNELS.", "PLEASE CONFIRM RECEIPT.", "THANK YOU, HALFLIGHT."],
+  "old_wire": ["TEST. TEST. TEST.", "THE QUICK BROWN FOX", "1234567890", "END OF TEST"],
   "clocks": [["HONOLULU", -10, ""], ["NEW YORK", -5, "us"], ["LONDON", 0, "eu"], ["NAIROBI", 3, ""], ["TOKYO", 9, ""]],
   "stopped_at": [3, 52],
   "channels": [
@@ -26,10 +26,9 @@
     {"name": "ELEVATOR MAINT", "strength": 0.45, "lines": ["radio_news/scan_2_1", "radio_news/scan_2_2", "radio_news/scan_2_3", "radio_news/scan_2_4"]},
     {"name": "HARBOR", "strength": 0.35, "lines": ["radio_news/scan_3_1", "radio_news/scan_3_2", "radio_news/scan_3_3", "radio_news/scan_3_4"]},
     {"name": "TAXI", "strength": 0.5, "lines": ["radio_news/scan_4_1", "radio_news/scan_4_2", "radio_news/scan_4_3", "radio_news/scan_4_4"]},
-    {"name": "(NO NAME)", "strength": 0.22, "lines": ["radio_news/scan_5_1", "radio_news/scan_5_2", "radio_news/scan_5_3", "radio_news/scan_5_4"]},
-    {"name": "NEWSROOM", "strength": 0.4, "lines": []}
+    {"name": "HAM NET", "strength": 0.22, "lines": ["radio_news/scan_5_1", "radio_news/scan_5_2", "radio_news/scan_5_3", "radio_news/scan_5_4"]},
+    {"name": "SANITATION", "strength": 0.4, "lines": ["radio_news/scan_6_1", "radio_news/scan_6_2", "radio_news/scan_6_3", "radio_news/scan_6_4"]}
   ],
-  "room": {"alone": "radio_news/room_alone", "carry": "radio_news/room_carry", "blinds": "radio_news/room_blinds", "bright": "radio_news/room_bright", "drawer": "radio_news/room_drawer", "phone": "radio_news/room_phone", "wire": "radio_news/room_wire", "tape": "radio_news/room_tape", "typed": "radio_news/room_typed", "end": "radio_news/room_end"},
   "phones": ["radio_news/phone_1", "radio_news/phone_2", "radio_news/phone_3", "radio_news/phone_4", "radio_news/phone_5", "radio_news/phone_6"],
   "clips": [
     {"name": "MIDNIGHT", "line": "radio_tape/clip_1"},
@@ -39,8 +38,7 @@
     {"name": "WIFE", "line": "radio_tape/clip_5"},
     {"name": "MUSIC", "line": "radio_tape/clip_6"},
     {"name": "LIGHT", "line": "radio_tape/clip_7"},
-    {"name": "GOODNIGHT", "line": "radio_tape/clip_8"},
-    {"name": "9", "line": "radio_tape/clip_9"}
+    {"name": "GOODNIGHT", "line": "radio_tape/clip_8"}
   ],
   "uncut": [6, 7, 5, 4, 1, 2, 3, 8],
   "zones": [
@@ -52,6 +50,5 @@
     {"id": "bridges", "name": "BRIDGES", "at": [0.02, -0.27]}
   ],
   "symbols": ["sun", "cloud", "fog", "question"],
-  "typist": ["you left the scanner on", "the light in 52 is still on", "that is a good chair", "IVY WAS HERE FIRST"],
-  "rejected": ["MAN BITES DOG. DOG DECLINES COMMENT. (Too common.)", "SUN EXPECTED TO RISE. (Do not promise.)", "STATION CELEBRATES 211 DAYS WITHOUT SILENCE. (Who is counting?)", "LOCAL PERSON LOOKS IN WASTEBASKET. (Too soon.)", "CORRECTION: There was no error. We regret the correction."]
+  "rejected": ["LOCAL WOMAN TURNS 100. (Ran last week.)", "RAIN EXPECTED MONDAY. (The weather desk has it.)", "SECOND AVENUE BUS REROUTED. (Ended Sunday.)", "MAYOR TO SPEAK AT LUNCHEON. (Canceled.)", "FERRY FARE TO RISE A DIME. (Call to confirm. No answer yet.)"]
 }

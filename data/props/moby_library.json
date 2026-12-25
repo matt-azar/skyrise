@@ -506,7 +506,7 @@
       {"size": [0.02, 0.02, 0.012], "at": [0.55, 1.79, 0.014], "material": "#9a7a3e r0.4 m0.85", "solid": false, "shape": "sphere", "sides": 8}
     ]},
     "moby_library_scale": {"merge": true, "script": "res://game/props/moby/library_scale.gd", "boxes": [
-      {"size": [4.9, 1.9, 0.024], "at": [0, 0.86, 0.012], "material": "#26201a r0.75", "radius": 0.004, "solid": false},
+      {"size": [4.9, 1.9, 0.024], "at": [0, 0.86, 0.0105], "material": "#26201a r0.75", "radius": 0.004, "solid": false},
       {"size": [4.96, 0.035, 0.04], "at": [0, 0.84, 0.02], "material": "moby_beam", "radius": 0.006, "solid": false},
       {"size": [4.96, 0.035, 0.04], "at": [0, 2.74, 0.02], "material": "moby_beam", "radius": 0.006, "solid": false},
       {"size": [0.035, 1.9, 0.04], "at": [-2.465, 0.86, 0.02], "material": "moby_beam", "radius": 0.006, "solid": false},

@@ -32,7 +32,7 @@ func _ready() -> void:
 	_take = handle("Take the lily", Vector3(0.3, 0.24, 0.35), Vector3(0.13, 1.27, 0.5), _on_taken, _body)
 	set_pose("weep")
 	var timer := Timer.new()
-	timer.wait_time = 1.4
+	timer.wait_time = 5.0
 	timer.autostart = true
 	timer.timeout.connect(_consider)
 	add_child(timer)
@@ -83,7 +83,7 @@ func _consider() -> void:
 
 func _go(to: int, how: String) -> void:
 	if to != stands:
-		sound("haunted_under_stone", _body.position, -16.0, 0.7)
+		sound("haunted_under_stone", _body.position, -26.0, 0.7)
 	stands = to
 	_body.position = HOME if to < 0 else to_local(_place(to))
 	var house := HauntedHouse.of(self)
@@ -101,7 +101,7 @@ func _on_taken(player: Player) -> void:
 	_take.enabled = false
 	_take.collision_layer = 0
 	Hands.of(player).take(HauntedUnder.lily_to_hold())
-	Captions.say(self, "The stone hand is warm where the stem was.")
+	Captions.say(self, "You have a white lily.")
 	fact("haunted_mourner")
 
 

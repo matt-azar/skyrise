@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 54235d33f00ea80872db6b69665d0804 as cf7f1e1be5a7540552abd2bd829f8cd3
+
+[ext_resource type="Script" path="res://game/props/restaurant/kitchen/consomme.gd" id="ext_1"]
+
+[node name="RestKitchenConsomme" type="StaticBody3D" unique_id=1343672281]
+script = ExtResource("ext_1")

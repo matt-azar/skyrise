@@ -12,14 +12,14 @@ func _ready() -> void:
 		Hands.of(player).take(make(what))
 		sound("vault_tin" if what != "cup" else "paper_bin", at, -8.0)
 		if what == "crackers":
-			Captions.say(self, "They sigh when you open them. Packed in 1962."))
+			Captions.say(self, "The tin was packed in 1962."))
 
 
 static func make(kind: String) -> Held:
 	match kind:
 		"crackers":
 			var tin := VaultKit.snack(&"vault_crackers", "Tin of crackers", "Eat one", Vector3(0.16, 0.2, 0.16), 6, "crunch", [
-				"One. It tastes of tin.", "Two. It tastes of the same tin.", "Three. You begin to see what they meant.", "Four. Not bad, really.", "Five. Somebody has written on this one: SAVE ME ONE.", "Six. That is today's."])
+				"The cracker is stale.", "Four are left.", "Three are left.", "Two are left.", "One is left.", "The tin is empty."])
 			tin.pose = Transform3D(Basis(Vector3.UP, 0.4), Vector3(0.22, -0.34, -0.5))
 			_add(tin, Blocks.rounded_mesh(Vector3(0.14, 0.18, 0.14), 0.008, "#8d9270 r0.45 m0.4"), Vector3(0, 0.09, 0))
 			_add(tin, Blocks.box_mesh(Vector3(0.12, 0.004, 0.12), "#0f0f0e r0.9"), Vector3(0, 0.1795, 0))
@@ -29,7 +29,7 @@ static func make(kind: String) -> Held:
 			return tin
 		"candy":
 			var bag := VaultKit.snack(&"vault_candy", "Lemon drops", "Have one", Vector3(0.12, 0.06, 0.12), 4, "bite", [
-				"Sour, then sweet, then 1962.", "It says two a day. Nobody is counting. Somebody is counting.", "Still lemon, just about.", "The last one always has lint on it."])
+				"It tastes of lemon.", "The bag says two a day.", "One is left.", "The bag is empty."])
 			_add(bag, Blocks.cylinder_mesh(Vector3(0.11, 0.05, 0.11), "#e2b834 r0.4 m0.3"), Vector3(0, 0.025, 0))
 			for i: int in 6:
 				_add(bag, Shapes.sphere(Vector3.ONE * 0.022, Blocks.material("#f4dc50 r0.3"), 8), Vector3(sin(i * 1.05) * 0.03, 0.052, cos(i * 1.05) * 0.03))
@@ -42,12 +42,12 @@ static func make(kind: String) -> Held:
 	water.hide()
 	cup.on_use = func(player: Player) -> void:
 		if float(cup.data["water"]) <= 0.0:
-			Captions.say(player, "Empty. The drums are in the water store.")
+			Captions.say(player, "The cup is empty. The drums are in the water store.")
 			return
 		cup.data["water"] = 0.0
 		water.hide()
 		Sounds.play(player, "glug", Vector3.UP * 1.5, -10.0)
-		Captions.say(player, "It tastes of the drum. That is the drum.")
+		Captions.say(player, "The water tastes of metal.")
 	cup.set_meta(&"water", water)
 	return cup
 

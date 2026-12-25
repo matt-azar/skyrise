@@ -83,7 +83,7 @@ PLACED = [
     P("under_coal_hatch", "haunted_under_coal_hatch", *HATCH),
     P("under_coal_cage", "haunted_under_coal_cage", 14.75, -4.35, 20),
     P("under_coal_mine", "haunted_under_coal_mine", WEST, MINE_Z, 90),
-    P("under_coal_mine_sign", "haunted_under_mark", WEST + 0.08, MINE_Z, 90, y=2.44, text="No. 2 SHAFT.  DOWN TO 64", letter=0.075, font="serif_bold", color="c8b890"),
+    P("under_coal_mine_sign", "haunted_under_mark", WEST + 0.08, MINE_Z, 90, y=2.44, text="No. 2 SHAFT", letter=0.075, font="serif_bold", color="c8b890"),
     P("under_coal_dig", "haunted_under_coal_dig", 13.15, 0.25, 10),
     P("under_coal_shovel", "haunted_under_spade", 17.5, SOUTH, 180, wide=True),
     P("under_coal_scuttle_1", "haunted_under_coal_scuttle", 18.1, 0.95), P("under_coal_scuttle_2", "haunted_under_coal_scuttle", 18.55, 0.9),
@@ -93,7 +93,7 @@ PLACED = [
     P("under_coal_candle", "haunted_house_candle", 14.85, 1.0, y=0.345, shines=False),
     P("under_coal_bracket", "haunted_house_bracket", 14.9, SOUTH, 180, y=1.8, shines=True, energy=0.6),
     P("under_coal_web", "haunted_under_mark", 19.6, SOUTH - 0.2, -135, y=2.6, picture="cobweb", wide=0.7, high=0.7, color="b8b4aa60"),
-    P("under_coal_words", "haunted_under_mark", WEST, -0.35, 90, y=1.5, text="here lies\nwhat they offered", letter=0.13, color="8affc0", veiled=True),
+    P("under_coal_words", "haunted_under_mark", WEST, -0.35, 90, y=1.5, text="the offer is\nburied here", letter=0.13, color="8affc0", veiled=True),
 ]
 for i, (z, y, tilt) in enumerate(((0.0, 0.62, -20), (0.35, 0.8, 12), (0.75, 1.02, 25), (0.5, 0.5, -8))): # Small hands, at the height of a small person.
     PLACED.append(P(f"under_coal_hand_{i}", "haunted_under_mark", WEST, z, 90, y=y, picture="hand", wide=0.13, high=0.13, tilt=tilt, color="8affc0", veiled=True))

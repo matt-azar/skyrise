@@ -74,36 +74,36 @@ func _lay(what: String) -> void:
 	var line := ""
 	match what:
 		"roast":
-			line = "A small roast bird. Hot."
+			line = "A small roast bird. It is hot."
 			show_mesh(PenthouseLarder.cached("roast", _roast), Vector3.ZERO, _inside)
 		"fish":
-			line = "A whole fish, looking the other way."
+			line = "A whole fish."
 			show_mesh(PenthouseLarder.cached("fish", _fish), Vector3.ZERO, _inside)
 		"crumbs":
-			line = "Crumbs, and a fork. Still warm."
+			line = "Crumbs and a fork."
 			show_mesh(PenthouseLarder.cached("crumbs", func() -> Mesh:
 				var parts: Array = [[PenthouseTable.fork(PenthouseLarder.SILVER), PenthouseLarder.tilted(Vector3(0, 0.6, 0), Vector3(0.03, 0.001, 0.02))]]
 				for i: int in 24:
 					parts.append([PenthouseLarder.orb(Vector3(0.006, 0.004, 0.005) * (0.6 + 0.5 * absf(sin(i * 1.7))), "#b98848 r0.9", 6), Vector3(sin(i * 2.4) * 0.018 * sqrt(i), 0.001, cos(i * 2.4) * 0.018 * sqrt(i))])
 				return PenthouseLarder.gather(parts)), Vector3.ZERO, _inside)
 		"candle":
-			line = "Lit. There is no telling for how long."
+			line = "A lit candle."
 			show_mesh(PenthouseLarder.gather([[PenthouseLarder.disc(0.017, 0.045, "#efe6cf r0.45"), Vector3(0, 0.022, 0)], [PenthouseLarder.disc(0.03, 0.004, PenthouseLarder.BRASS), Vector3(0, 0.002, 0)]]), Vector3.ZERO, _inside)
 			show_mesh(PenthouseLarder.cached("flame", PenthouseLarder.flame_mesh), Vector3(0, 0.046, 0), _inside)
 		"clock":
-			line = "A pocket watch on a bed of parsley. 9:40."
+			line = "A pocket watch. It has stopped at 9:40."
 			show_mesh(PenthouseLarder.cached("watch", _watch), Vector3.ZERO, _inside)
 		"feather":
-			line = "One feather."
+			line = "A feather."
 			show_mesh(PenthouseLarder.gather([[Shapes.prism(PackedVector2Array([Vector2(0, -0.07), Vector2(0.012, -0.03), Vector2(0.014, 0.02), Vector2(0, 0.06), Vector2(-0.011, 0.02), Vector2(-0.01, -0.03)]), 0.001, Blocks.material("#e9e4d6 r0.9")), PenthouseLarder.tilted(Vector3(-PI / 2.0, 0.5, 0), Vector3(0, 0.003, 0))]]), Vector3.ZERO, _inside)
 		"note", "place card":
-			line = "\"Not yet.\"" if what == "note" else "A place card. It has your floor number on it, and no name."
+			line = "A card. It says \"Dessert\"." if what == "note" else "A place card for level 80, with no name on it."
 			show_mesh(PenthouseLarder.cached("little card", func() -> Mesh: return Blocks.box_mesh(Vector3(0.1, 0.001, 0.065), "#efe6cc r0.9")), Vector3(0, 0.002, 0), _inside)
-			var text := words("Not yet." if what == "note" else "80", 0.03, Vector3(0, 0.0035, 0), Color("25356b"), "hand" if what == "note" else "deco", _inside)
+			var text := words("Dessert" if what == "note" else "80", 0.03, Vector3(0, 0.0035, 0), Color("25356b"), "hand" if what == "note" else "deco", _inside)
 			text.rotation.x = -PI / 2.0
 			text.pixel_size = 0.0004
 		"empty":
-			line = "Nothing. Somebody polished it."
+			line = "The plate is empty."
 		_:
 			PenthouseLarder.offer(self, PenthouseLarder.make(what), Vector3.ZERO, _inside, 0.4)
 	Blocks.light_from_probes(_inside)

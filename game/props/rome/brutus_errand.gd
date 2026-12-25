@@ -8,9 +8,9 @@ const AWAY := 2
 const BACK := 3
 const RETURNS := 14.0
 const NEWS: Array[String] = [
-	"The sandals are warm. No message. Nobody gave him one to carry.",
-	"He ran there, and nothing else. He ran back, and nothing else.",
-	"A little marble dust, this time. He got as far as the steps.",
+	"Lucius has been to the Capitol and back. He had no message to carry.",
+	"Lucius has been there and back again. He has no news.",
+	"There is marble dust on the sandals. Lucius went as far as the Capitol steps.",
 ]
 
 var state := HOME

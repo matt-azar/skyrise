@@ -17,9 +17,8 @@ const SHELLS: Array[String] = ["#c4703a r0.45", "#3f7f78 r0.45", "#c79a3a r0.45"
 ## Chairs already down.
 @export var down: Array = []
 @export var shell := 0
-## Takes a chair down now and then, by itself.
+## Not used any more. Still in the floor's data, so that its baked light stays good.
 @export var restless := false
-## The place at the board that is the player's.
 @export var yours := -1
 
 var is_down: Array[bool] = []
@@ -36,8 +35,6 @@ static var _shells: Dictionary[int, ArrayMesh] = {}
 
 func _ready() -> void:
 	remember()
-	if restless:
-		add_to_group(&"school_class_desks")
 	for row: int in rows + (1 if extra > 0 else 0):
 		var across := columns if row < rows else extra
 		for column: int in across:
@@ -72,12 +69,6 @@ func restore(state: Variant) -> void:
 			put(i, bool(state[i]), true)
 
 
-func take_one_down() -> void:
-	var up := range(is_down.size()).filter(func(i: int) -> bool: return not is_down[i])
-	if up.size() > 1:
-		put(up.pick_random(), true, true)
-
-
 func put(which: int, on_floor: bool, instant := false) -> void:
 	if _seats[which] != null and _seats[which].sitter != null:
 		return
@@ -94,11 +85,6 @@ func put(which: int, on_floor: bool, instant := false) -> void:
 		seat.size = Vector3(0.46, 0.9, 0.46)
 		add_child(seat)
 		_seats[which] = seat
-		if which == yours:
-			seat.used.connect(func(_player: Player) -> void:
-				var school := School.of(self)
-				if school != null:
-					school.memory["sat"] = true)
 		var solid := CollisionShape3D.new()
 		solid.shape = BoxShape3D.new()
 		(solid.shape as BoxShape3D).size = Vector3(0.4, 0.78, 0.38)

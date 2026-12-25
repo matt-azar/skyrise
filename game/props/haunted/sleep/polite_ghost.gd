@@ -1,10 +1,9 @@
 class_name HauntedPoliteGhost
 extends HauntedSleep
-## A folded sheet with two holes in it. Lift it and it finishes standing up. It
-## says boo, begs your pardon, and folds itself again.
+## A folded sheet with two holes in it. Lift it and it stands up, begs your
+## pardon the first time, and folds itself again.
 
 const TALL := 1.62
-const LINES: Array[String] = ["sheet_1", "sheet_2", "sheet_3", "sheet_4"]
 
 var is_up := false
 var met := 0
@@ -54,24 +53,17 @@ func rise() -> void:
 	_figure.show()
 	_figure.scale = Vector3(0.7, 0.08, 0.6)
 	set_process(true)
-	sound("hotel_sheets", Vector3(0, 0.8, 0), -6.0, 0.7)
+	sound("hotel_sheets", Vector3(0, 0.8, 0), -10.0, 0.7)
 	var grow := create_tween().set_trans(Tween.TRANS_SINE)
 	grow.tween_property(_figure, "scale", Vector3.ONE, 2.4)
 	await grow.finished
-	var lines: Array[String] = LINES if met == 0 else ["sheet_again"] as Array[String]
-	met += 1
-	for line: String in lines:
-		if not is_inside_tree():
-			return
-		_voice.speak(VOICES + line)
-		if line == "sheet_2": # A small bow.
-			var bow := create_tween().set_trans(Tween.TRANS_SINE)
-			bow.tween_property(_figure, "rotation:x", 0.32, 0.6)
-			bow.tween_property(_figure, "rotation:x", 0.0, 0.7)
+	if met == 0:
+		_voice.speak(VOICES + "sheet_2")
 		await _voice.said
-		if not await pause(0.7):
-			return
-	sound("hotel_sheets", Vector3(0, 0.8, 0), -6.0, 0.85)
+	met += 1
+	if not await pause(1.5):
+		return
+	sound("hotel_sheets", Vector3(0, 0.8, 0), -10.0, 0.85)
 	var shrink := create_tween().set_trans(Tween.TRANS_SINE)
 	shrink.tween_property(_figure, "scale", Vector3(0.6, 0.06, 0.5), 1.5)
 	await shrink.finished
@@ -82,11 +74,7 @@ func rise() -> void:
 	allow(_use, true)
 
 
-## Hangs in the air and keeps its face to the visitor.
-func _process(delta: float) -> void:
+## Hangs in the air.
+func _process(_delta: float) -> void:
 	var t := Time.get_ticks_msec() / 1000.0
 	_figure.position.y = 0.42 + 0.03 * sin(t * 1.3)
-	var player := visitor()
-	if player != null:
-		var away := to_local(player.global_position) - _figure.position
-		_figure.rotation.y = lerp_angle(_figure.rotation.y, clampf(atan2(away.x, away.z), -1.2, 1.2), 1.0 - exp(-2.0 * delta))

@@ -1,7 +1,7 @@
 class_name HauntedInfluence
 extends HauntedAtticProp
 ## An influence machine wired to the lightning rod. Turn the wheel until the
-## glass balls glow, then touch the knob. The house feels it.
+## glass balls glow, then touch the knob. Thunder follows.
 
 const FULL := 5
 
@@ -58,7 +58,7 @@ func crank() -> void:
 
 func touch() -> void:
 	if charge == 0:
-		Captions.say(self, "Cold brass. The wheel wants turning.")
+		Captions.say(self, "There is no charge in it. Turn the wheel first.")
 		return
 	var strength := charge / float(FULL)
 	charge = 0
@@ -77,9 +77,8 @@ func touch() -> void:
 		return
 	fade.tween_interval(0.5)
 	fade.tween_callback(sound.bind("haunted_attic_thunder", Vector3(0.6, 3.0, 0), 0.0))
-	fade.tween_callback(Captions.say.bind(self, "The sky answers. It has been clear for years."))
+	fade.tween_callback(Captions.say.bind(self, "There is thunder over the roof."))
 	if house() != null:
-		house().gutter(global_position, 60.0, 3.0)
 		house().tell(&"lightning", {"at": global_position})
 
 

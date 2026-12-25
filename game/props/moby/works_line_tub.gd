@@ -89,16 +89,16 @@ func lay(way: int) -> void:
 		_kink = 1.0
 		sound("moby_works_kink", Vector3(0, FLOOR, 0))
 		if kinks == 1:
-			Captions.say(self, "A kink. Off it comes, and lay it again.")
+			Captions.say(self, "There is a kink in the line. Take it off and lay it again.")
 	_show()
 
 
 func _finish() -> void:
 	best = kinks if best < 0 else mini(best, kinks)
 	if kinks == 0:
-		Captions.say(self, "Two hundred fathoms, and not a wrinkle in it. Everybody keeps his legs.")
+		Captions.say(self, "Two hundred fathoms of line, coiled without a kink.")
 	else:
-		Captions.say(self, "Down at last, and only %s. Sit well forward." % ("one kink" if kinks == 1 else "%d kinks" % kinks))
+		Captions.say(self, "The line is coiled, with %s in it." % ("one kink" if kinks == 1 else "%d kinks" % kinks))
 	sound("moby_works_wedge", Vector3(0, FLOOR, 0), -6.0, 0.8)
 	await get_tree().create_timer(2.6).timeout
 	if desk.in_use():

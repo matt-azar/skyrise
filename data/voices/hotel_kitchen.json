@@ -1,10 +1,10 @@
 {
   "lines": {
-    "tube_1": { "voice": "bf_emma", "effect": "speaker", "text": "Two eggs for 2404, please. No hurry. The water is still warm." },
-    "tube_2": { "voice": "am_michael", "effect": "speaker", "text": "Is that the kitchen? Oh. I was hoping for someone else." },
-    "tube_3": { "voice": "bf_isabella", "effect": "speaker", "text": "Cake for 2401. They have not arrived yet. They will be hungry when they do." },
-    "tube_4": { "voice": "af_heart", "effect": "speaker", "text": "I can hear you cooking. It sounds nice." },
-    "tube_5": { "voice": "bm_george", "effect": "speaker", "text": "Soup for Mrs. Strand. She says you make it the way you used to." },
-    "tube_6": { "voice": "bm_lewis", "effect": "speaker", "text": "Is that the kitchen? This is the kitchen." }
+    "tube_1": { "voice": "bf_emma", "effect": "speaker", "text": "This is 2404. Two eggs and a coffee, please." },
+    "tube_2": { "voice": "am_michael", "effect": "speaker", "text": "Is that housekeeping? I'm sorry, I have the wrong tube." },
+    "tube_3": { "voice": "bf_isabella", "effect": "speaker", "text": "Cake and a cup of tea for 2401, please." },
+    "tube_4": { "voice": "af_heart", "effect": "speaker", "text": "There's a finished tray outside 2406. Could someone collect it?" },
+    "tube_5": { "voice": "bm_george", "effect": "speaker", "text": "Soup and tea for Mrs. Strand in 2506, please." },
+    "tube_6": { "voice": "bm_lewis", "effect": "speaker", "text": "This is the pantry on 25. Is the dumbwaiter working?" }
   }
 }

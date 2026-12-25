@@ -1,13 +1,12 @@
 extends "res://game/props/hinged.gd"
-## The staff refrigerator. The labeled lunches can be taken and eaten. One of
-## them is always there again the next time the door opens.
+## The staff refrigerator. The labeled lunches can be taken and eaten.
 
 ## Name on the label, where it stands, color, and what eating it is like.
 const LUNCHES: Array[Dictionary] = [
-	{"name": "IVY", "at": Vector3(-0.13, 1.06, 0.02), "size": Vector3(0.13, 0.2, 0.09), "color": "#a8845a r0.9", "bites": ["Tomato soup, somehow, in a paper bag.", "Hot.", "There is a note at the bottom. It says enjoy."]},
-	{"name": "DEL - DO NOT", "at": Vector3(0.13, 1.06, 0.0), "size": Vector3(0.2, 0.08, 0.14), "color": "#1f6a6c r0.3", "bites": ["Cold lasagna. It has been done not a few times.", "Worth it.", "Del will say something on the air about this."]},
-	{"name": "FENN", "at": Vector3(-0.1, 0.72, 0.02), "size": Vector3(0.18, 0.09, 0.15), "color": "#d8a13a r0.3", "bites": ["Rice, beans, no comment.", "More rice.", "That was all of it."]},
-	{"name": "THURSDAY", "at": Vector3(0.14, 0.72, 0.0), "size": Vector3(0.12, 0.13, 0.12), "color": "#e8dcc0 r0.3", "bites": ["It is a Thursday kind of soup.", "You feel later than you did.", "Gone. It may be Friday."]},
+	{"name": "TILLEY", "at": Vector3(-0.13, 1.06, 0.02), "size": Vector3(0.13, 0.2, 0.09), "color": "#a8845a r0.9", "bites": ["A cheese and pickle sandwich.", "The other half of the sandwich.", "An apple."]},
+	{"name": "DEL", "at": Vector3(0.13, 1.06, 0.0), "size": Vector3(0.2, 0.08, 0.14), "color": "#1f6a6c r0.3", "bites": ["Cold lasagna.", "There is some left.", "The dish is empty."]},
+	{"name": "FENN", "at": Vector3(-0.1, 0.72, 0.02), "size": Vector3(0.18, 0.09, 0.15), "color": "#d8a13a r0.3", "bites": ["Rice and beans.", "There is some left.", "The dish is empty."]},
+	{"name": "THURSDAY", "at": Vector3(0.14, 0.72, 0.0), "size": Vector3(0.12, 0.13, 0.12), "color": "#e8dcc0 r0.3", "bites": ["Cold pea soup.", "There is some left.", "The jar is empty."]},
 ]
 
 var _eaten: Array = []
@@ -45,8 +44,6 @@ func restore(state: Variant) -> void:
 
 func _swing(now: bool, instant := false) -> void:
 	super(now, instant)
-	if now and not _eaten.is_empty() and not instant:
-		_eaten[0] = false # Ivy's.
 	_show_lunches()
 
 
@@ -82,7 +79,7 @@ static func _lunch(lunch: Dictionary) -> Node3D:
 	body.mesh = Blocks.rounded_mesh(size, 0.012, lunch.color)
 	body.position.y = size.y / 2.0
 	node.add_child(body)
-	if lunch.name == "IVY": # A bag, folded over at the top.
+	if lunch.name == "TILLEY": # A bag, folded over at the top.
 		var fold := MeshInstance3D.new()
 		fold.mesh = Blocks.rounded_mesh(Vector3(size.x * 1.02, 0.035, size.z * 0.5), 0.008, lunch.color)
 		fold.position.y = size.y

@@ -242,7 +242,7 @@ def walls():
 def fronts():
     f = Front("cook", "e", -13.3, 8.6, 15)
     f.dado([(10.8, 3.2), (13.8, 1.1)]).course().eave().awning(10.8, 3.7, 2.72, 0.8).frame(13.8, 1.1, 2.2)
-    f.window(13.8, 2.86, 0.6, 0.45).sign("sign_cook", 10.8, 3.02, "HOT FOOD  ·  COLD LOOKS", 0.17).put("menu", "document", 9.0, 0.012, 1.55, text="rome_street/menu", standing=True)
+    f.window(13.8, 2.86, 0.6, 0.45).sign("sign_cook", 10.8, 3.02, "HOT FOOD  ·  WINE", 0.17).put("menu", "document", 9.0, 0.012, 1.55, text="rome_street/menu", standing=True)
     f.add(*brick_patch(f.u(14.7), 0.2, 0.42, 0.7, 0.012, 3)).done()
 
     f = Front("cook_end", "n", 8.5, -14.3, -13.4) # The corner that stands out past the cobbler's.
@@ -267,7 +267,7 @@ def fronts():
 
     f = Front("poet", "e", -12.9, -9.4, -3.4)
     f.dado([(-5.0, 1.1)]).course().eave(0.45).frame(-5.0, 1.1, 2.15).window(-7.9, 1.3, 0.7, 0.85, shutters="shutters_poet", paint="#6b3a2c r0.8")
-    f.window(-4.0, 2.86, 0.5, 0.42).sign("graffiti_poet", -6.3, 1.72, "bad verses\nthis way", 0.12, "#2c2420", font="hand", turn=-3)
+    f.window(-4.0, 2.86, 0.5, 0.42).sign("graffiti_poet", -6.3, 1.72, "Cinna the poet\nupstairs", 0.12, "#2c2420", font="hand", turn=-3)
     f.add(*brick_patch(f.u(-8.85), 0.3, 0.55, 0.9, 0.012, 14)).done()
 
     f = Front("poet_court", "n", -9.5, -20, -13)
@@ -277,7 +277,7 @@ def fronts():
     f = Front("end_front", "w", -10.7, 13, 15)
     f.dado().course().eave(0.45).window(14.3, 2.86, 0.5, 0.42).window(13.9, 1.35, 0.6, 0.7, lit=False, shutters="shutters_end", paint=BLUE).done()
     f = Front("end_side", "n", 12.9, -10.6, -8)
-    f.dado().course().eave(0.45).window(-9.9, 2.86, 0.5, 0.42).sign("election_1", -9.3, 1.95, "THE LAUNDERERS\nARE FOR BRVTVS", 0.17).sign("election_2", -9.3, 1.42, "the ironers are not", 0.1, "#2c2420", font="hand", turn=2)
+    f.dado().course().eave(0.45).window(-9.9, 2.86, 0.5, 0.42).sign("election_1", -9.3, 1.95, "THE LAUNDERERS\nARE FOR BRVTVS", 0.17).sign("election_2", -9.3, 1.42, "so are the dyers", 0.1, "#2c2420", font="hand", turn=2)
     f.done()
 
     f = Front("barber", "w", -10.7, 4.9, 9.7)
@@ -286,7 +286,7 @@ def fronts():
     f = Front("barber_north", "n", 4.8, -10.6, -8)
     f.dado().course().eave(0.4).window(-9.4, 1.35, 0.6, 0.75, shutters="shutters_barber", paint=GREEN).add(*ivy(f.u(-10.3), 0, 3.2, 0.4, 0.0, 26)).done()
     f = Front("barber_south", "s", 9.8, -10.6, -8)
-    f.dado().course().eave(0.4).window(-9.0, 1.4, 0.5, 0.65, lit=False).sign("graffiti_dice", -10.0, 1.75, "Four dogs again.\nI curse this step.", 0.1, "#2c2420", font="hand", turn=-2).done()
+    f.dado().course().eave(0.4).window(-9.0, 1.4, 0.5, 0.65, lit=False).sign("graffiti_dice", -10.0, 1.75, "Gaius owes me\nsix nuts.", 0.1, "#2c2420", font="hand", turn=-2).done()
 
     f = Front("east", "w", -9.3, -2.4, 1.2)
     f.dado().course().eave().shut_door(-0.3, paint=BLUE).put("knocker_piazza", "rome_street_knocker", -0.3, 0.045, who="piazza").window(0.75, 1.5, 0.45, 0.6)
@@ -307,7 +307,7 @@ def fronts():
     f.dado([(-14, 3.0)]).course(2.7).eave().shut_door(-10.4, paint="#6b3a2c r0.8").put("knocker_court", "rome_street_knocker", -10.4, 0.045, who="court").window(-11.7, 1.4, 0.6, 0.75, shutters="shutters_north", paint=BLUE)
     f.balcony(-10.6, 2.0, 2.76, 0.6, seed=14, plants=3).add(b(3.0, 1.75, 0.02, f.u(-14), 0.55, 0.0, "#d9cfb8 r0.95"), b(3.06, 0.04, 0.03, f.u(-14), 0.52, 0.01, "#7a2e24 r0.8"), b(3.06, 0.04, 0.03, f.u(-14), 2.3, 0.01, "#7a2e24 r0.8")).done()
     f = Front("court_east", "w", -8.1, -15, -9.5)
-    f.dado().course().eave(0.45).window(-12.4, 1.4, 0.6, 0.75, shutters="shutters_east", paint=GREEN).sign("graffiti_ivy", -11.1, 1.7, "nobody lives here\nI asked them all", 0.1, "#2c2420", font="hand", turn=3)
+    f.dado().course().eave(0.45).window(-12.4, 1.4, 0.6, 0.75, shutters="shutters_east", paint=GREEN).sign("graffiti_ivy", -11.1, 1.7, "Livia loves\nthe ferryman", 0.1, "#2c2420", font="hand", turn=3)
     f.add(*brick_patch(f.u(-13.8), 0.3, 0.8, 1.0, 0.012, 41)).done()
     f = Front("court_west", "e", -19.85, -15, -9.5)
     f.course().eave(0.45).done()

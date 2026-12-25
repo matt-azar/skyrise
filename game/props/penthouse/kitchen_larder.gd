@@ -11,13 +11,13 @@ const KETTLE_FULL := 1.0
 ## Drink: its name in a cup, its color, and what is said at the first sip.
 const DRINKS: Dictionary[String, Array] = {
 	"water": ["water", "#c8dfe2 r0.05", ""],
-	"tea": ["tea", "#7c3f16 r0.05", "Hot and strong. Somebody else likes it this way too."],
-	"smoky": ["smoky tea", "#4e2710 r0.05", "It tastes of a fire in another room."],
-	"flower": ["flower tea", "#b98a34 r0.05", "Pale and sweet. It makes the city look slower."],
-	"coffee": ["coffee", "#241006 r0.08", "It could hold a spoon upright."],
-	"milky": ["milky coffee", "#a87850 r0.12", "Soft as a blanket."],
-	"milk": ["milk", "#f2ecdc r0.2", "Cold. Fresh today."],
-	"wine": ["wine", "#38060e r0.04", "Dark cherries, and a little dust."],
+	"tea": ["tea", "#7c3f16 r0.05", "It is hot and strong."],
+	"smoky": ["smoky tea", "#4e2710 r0.05", "It tastes of smoke."],
+	"flower": ["flower tea", "#b98a34 r0.05", "It is mild and a little sweet."],
+	"coffee": ["coffee", "#241006 r0.08", "It is very strong."],
+	"milky": ["milky coffee", "#a87850 r0.12", "It is mild and milky."],
+	"milk": ["milk", "#f2ecdc r0.2", "The milk is cold."],
+	"wine": ["wine", "#38060e r0.04", "It tastes of cherries."],
 }
 
 static var _meshes: Dictionary[String, Mesh] = {}
@@ -135,33 +135,33 @@ static func make(id: String) -> Held:
 		"glass":
 			return glass()
 		"apple":
-			return _food("apple", "Apple", Vector3(0.09, 0.085, 0.09), "food_apple_01", "Cold from the bowl, and very good.", 4)
+			return _food("apple", "Apple", Vector3(0.09, 0.085, 0.09), "food_apple_01", "The apple is crisp.", 4)
 		"pear":
-			var held := _food("pear", "Pear", Vector3(0.09, 0.09, 0.09), "", "Ripe today. Not yesterday, not tomorrow.", 4)
+			var held := _food("pear", "Pear", Vector3(0.09, 0.09, 0.09), "", "The pear is ripe.", 4)
 			var core := show_mesh(cached("pear", func() -> Mesh: return gather([
 				[turned([Vector2(0, 0), Vector2(0.022, 0.002), Vector2(0.036, 0.014), Vector2(0.04, 0.032), Vector2(0.033, 0.052), Vector2(0.021, 0.07), Vector2(0.013, 0.082), Vector2(0, 0.087)], "#a8a840 r0.45"), Vector3.ZERO],
 				[bent([Vector3(0, 0.084, 0), Vector3(0.002, 0.096, 0), Vector3(0.008, 0.106, 0)], 0.0018, "#4a3018 r0.8", 5), Vector3.ZERO]])), Vector3.ZERO, held)
 			core.name = "Food"
 			return held
 		"lemon":
-			var held := _food("lemon", "Lemon", Vector3(0.075, 0.075, 0.075), "", "Sour enough to hear.", 2)
+			var held := _food("lemon", "Lemon", Vector3(0.075, 0.075, 0.075), "", "It is very sour.", 2)
 			var fruit := model("lemon", Vector3(0, 0.036, 0), held)
 			fruit.rotation.z = PI / 2.0
 			fruit.name = "Food"
 			return held
 		"onion":
-			return _food("onion", "Onion", Vector3(0.08, 0.085, 0.08), "yellow_onion", "That was an onion.", 2)
+			return _food("onion", "Onion", Vector3(0.08, 0.085, 0.08), "yellow_onion", "It is a raw onion.", 2)
 		"biscuit":
-			var held := _food("biscuit", "Biscuit", Vector3(0.07, 0.03, 0.07), "", "Butter and ginger.", 2)
+			var held := _food("biscuit", "Biscuit", Vector3(0.07, 0.03, 0.07), "", "It tastes of butter and ginger.", 2)
 			show_mesh(cached("biscuit", func() -> Mesh: return gather([
 				[disc(0.031, 0.009, "#c48a48 r0.8"), Vector3(0, 0.0045, 0)], [disc(0.022, 0.003, "#a86c30 r0.8"), Vector3(0, 0.0095, 0)]])), Vector3.ZERO, held).name = "Food"
 			return held
 		"chocolate":
-			var held := _food("chocolate", "Bar of chocolate", Vector3(0.14, 0.03, 0.07), "", "The Empire bar. Bitter, then not.", 4)
+			var held := _food("chocolate", "Bar of chocolate", Vector3(0.14, 0.03, 0.07), "", "Dark chocolate.", 4)
 			show_mesh(cached("chocolate", _chocolate), Vector3.ZERO, held).name = "Food"
 			return held
 		"cheese":
-			var held := _food("cheese", "Piece of cheese", Vector3(0.09, 0.05, 0.06), "", "Sharp. Older than the milk, younger than the building.", 3)
+			var held := _food("cheese", "Piece of cheese", Vector3(0.09, 0.05, 0.06), "", "A sharp cheddar.", 3)
 			show_mesh(cached("cheese", func() -> Mesh:
 				return Shapes.prism(PackedVector2Array([Vector2(-0.04, 0), Vector2(0.04, 0), Vector2(0.04, 0.042)]), 0.045, Blocks.material("#e0b048 r0.5"))), Vector3.ZERO, held).name = "Food"
 			return held
@@ -170,7 +170,7 @@ static func make(id: String) -> Held:
 		"cake":
 			var held := on_plate(Held.new(&"cake", "Slice of cake", Vector3(0.18, 0.09, 0.18)))
 			show_mesh(cached("cake", _cake_slice), Vector3(0, 0.012, 0), held).name = "Food"
-			return _edible(held, 4, "Chocolate and strawberries. One slice was already gone.")
+			return _edible(held, 4, "Chocolate cake with strawberries.")
 		"bread":
 			return bread(0.0, false)
 		"egg":
@@ -183,7 +183,7 @@ static func make(id: String) -> Held:
 		"milk":
 			return _milk_bottle()
 		"olives":
-			var held := _food("olives", "Jar of olives", Vector3(0.08, 0.11, 0.08), "", "Salt, and the stone left behind.", 5)
+			var held := _food("olives", "Jar of olives", Vector3(0.08, 0.11, 0.08), "", "They are salty.", 5)
 			show_mesh(cached("olives", func() -> Mesh:
 				var parts: Array = [[turned([Vector2(0, 0), Vector2(0.034, 0), Vector2(0.036, 0.006), Vector2(0.036, 0.08), Vector2(0.028, 0.09), Vector2(0.028, 0.096)], "#cfe0dc r0.05 a0.25"), Vector3.ZERO], [disc(0.031, 0.014, BRASS), Vector3(0, 0.1, 0)]]
 				for i: int in 26:
@@ -255,7 +255,7 @@ static func plate_mesh(radius := 0.095) -> ArrayMesh:
 
 
 static func bun(browned: float) -> Held:
-	var held := _food("bun", "Warm bun", Vector3(0.08, 0.05, 0.08), "", "Still hot in the middle." if browned < 1.6 else "Mostly crust.", 3)
+	var held := _food("bun", "Warm bun", Vector3(0.08, 0.05, 0.08), "", "It is still hot in the middle." if browned < 1.6 else "It is mostly crust.", 3)
 	show_mesh(cached("bun", bun_mesh), Vector3.ZERO, held).name = "Food"
 	return held
 
@@ -268,14 +268,14 @@ static func bun_mesh() -> ArrayMesh:
 
 ## A slice of bread lying flat. `toasted` runs from 0 to 1 and past it to burnt.
 static func bread(toasted: float, buttered: bool) -> Held:
-	var line := "Soft. Baked this morning, by the smell."
+	var line := "The bread is fresh."
 	var title := "Slice of bread"
 	if toasted > 1.5:
 		title = "Burnt toast"
-		line = "Charcoal. The kitchen will not hear a word about it."
+		line = "It is burnt."
 	elif toasted > 0.3:
 		title = "Buttered toast" if buttered else "Toast"
-		line = "Crisp at the edge, gold in the middle." if buttered else "Good. It wants butter."
+		line = "It is hot and buttery." if buttered else "It is dry without butter."
 	elif buttered:
 		title = "Bread and butter"
 	var held := _food("toast" if toasted > 0.3 else "bread", title, Vector3(0.11, 0.02, 0.11), "", line, 4)
@@ -317,14 +317,14 @@ static func fried_egg(cooked: float) -> Held:
 	held.add_child(food)
 	for piece: MeshInstance3D in egg_in_pan(food):
 		color_egg(piece, cooked)
-	var line := "Just right. The yolk runs, and you let it."
+	var line := "The yolk is runny."
 	if cooked < 0.6:
-		line = "Soft. Very soft."
+		line = "It is underdone."
 	elif cooked > 1.9:
 		held.title = "Burnt egg"
-		line = "You have had worse. Not many."
+		line = "It is burnt."
 	elif cooked > 1.3:
-		line = "Lace at the edges."
+		line = "It is crisp at the edges."
 	return _edible(held, 4, line)
 
 
@@ -463,7 +463,7 @@ static func _milk_bottle() -> Held:
 		held.data.sips = int(held.data.sips) - 1
 		Sounds.play(player.camera, "slurp", Vector3(0, -0.1, -0.3), -12.0, 0.85)
 		if int(held.data.sips) == 4:
-			Captions.say(player, "Straight from the bottle. Nobody saw.")
+			Captions.say(player, "The milk is cold.")
 		elif int(held.data.sips) <= 0:
 			held.title = "Empty milk bottle"
 			held.verb = ""

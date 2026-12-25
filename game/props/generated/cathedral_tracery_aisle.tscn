@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from d9c05c5b22e05e967717bb117179c10b as 536126a8f02fae4ac206f6eab5049429
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/tracery_aisle.glb" id="ext_1"]
+
+[node name="CathedralTraceryAisle" type="StaticBody3D" unique_id=1201386724]
+
+[node name="TraceryAisle0" parent="." unique_id=1820811098 instance=ExtResource("ext_1")]

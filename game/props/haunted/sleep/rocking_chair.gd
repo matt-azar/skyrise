@@ -1,6 +1,6 @@
 class_name HauntedRockingChair
 extends HauntedSleep
-## A rocking chair. It rocks with whoever sits in it, and sometimes with nobody.
+## A rocking chair. It rocks with whoever sits in it, and once in a long while with nobody.
 ## The chair is a downloaded model, moved under a pivot that rolls on the floor.
 
 const GROUP := &"haunted_sleep_rocker"
@@ -31,10 +31,10 @@ func rock(amount: float) -> void:
 func _process(delta: float) -> void:
 	_until -= delta
 	if _until <= 0.0:
-		_until = randf_range(20.0, 50.0)
+		_until = randf_range(240.0, 480.0)
 		var home := house()
 		if home != null and home.is_restless() and not home.is_watched(to_global(Vector3(0, 0.6, 0))):
-			rock(0.16) # Still going when you turn to look.
+			rock(0.08)
 	var before := sin(_phase)
 	_phase += delta * 2.5
 	if before < 0.0 and sin(_phase) >= 0.0 and _swing > 0.035:

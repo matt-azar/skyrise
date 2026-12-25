@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from cefdd605b76fe32da435cc91a10e3292 as be6fa34b98de215eb9b81726daca7965
+
+[ext_resource type="Script" path="res://game/props/restaurant/pastry/bird.gd" id="ext_1"]
+
+[node name="RestPastryBird" type="StaticBody3D" unique_id=1169334774]
+script = ExtResource("ext_1")

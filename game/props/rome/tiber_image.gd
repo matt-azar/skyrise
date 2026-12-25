@@ -98,7 +98,7 @@ func _answer() -> void:
 			_voice.speak("rome_tiber/stones")
 	elif count == 0:
 		sound("rome_tiber_shout_1", Vector3(0, 2, 4), -14.0)
-		Captions.say(self, "Nobody objects. They have been put to silence.")
+		Captions.say(self, "The scarf is off.")
 
 
 func _show(fall: float) -> void:

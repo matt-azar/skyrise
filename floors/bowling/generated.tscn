@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 38f2576d6d36e212165913a243f9779e as a072ff8b3d56a6ee62cd93e3c3695864
+; built from f804bc625bf6d3e7ee03a9d72431890c as 19661edc696ddb8e484b0b3e97885dee
 
 [ext_resource type="Material" path="res://art/materials/bowling_carpet.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/bowling_lounge_carpet.tres" id="ext_2"]
@@ -4251,7 +4251,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 11.05)
 
 [node name="BallReturn3" parent="Props" unique_id=2110848022 instance=ExtResource("ext_26")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 0, 11.05)
-haunted = true
 
 [node name="Settees_1_1" parent="Props" unique_id=629718021 instance=ExtResource("ext_99")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, 13.45)
@@ -4536,13 +4535,13 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.88
 transform = Transform3D(-5.4639237e-08, 0, -1.25, 0, 1.25, 0, 1.25, 0, -5.4639237e-08, 7.88, 1.95, 3.2)
 team = "Eleventh Frame"
 felt = "#23211f"
-says = "Sold at the counter, a dollar ten. They ordered eleven."
+says = "For sale at the shoe counter, $1.10."
 
 [node name="PennantShift" parent="Props" unique_id=1979401274 instance=ExtResource("ext_76")]
 transform = Transform3D(-5.4639237e-08, 0, -1.25, 0, 1.25, 0, 1.25, 0, -5.4639237e-08, 7.88, 1.95, 5)
 team = "Third Shift"
 felt = "#1d6b6e"
-says = "Third Shift. We came from work."
+says = "Third Shift, 1968."
 
 [node name="Banner1963" parent="Props" unique_id=1634675889 instance=ExtResource("ext_27")]
 transform = Transform3D(-6.338151e-08, 0, 1.45, 0, 1.45, 0, -1.45, 0, -6.338151e-08, 8.12, 2.44, 0.3)
@@ -4574,13 +4573,13 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.1
 
 [node name="PennantPals" parent="Props" unique_id=840769676 instance=ExtResource("ext_76")]
 transform = Transform3D(-5.4639237e-08, 0, -1.25, 0, 1.25, 0, 1.25, 0, -5.4639237e-08, -8.12, 1.9, 6.3)
-says = "Pin Pals. First place, and they never stop saying so."
+says = "Pin Pals, first place, 1971."
 
 [node name="PennantBalls" parent="Props" unique_id=1958992522 instance=ExtResource("ext_76")]
 transform = Transform3D(-5.4639237e-08, 0, -1.25, 0, 1.25, 0, 1.25, 0, -5.4639237e-08, -8.12, 1.9, 8.5)
 team = "Gutter Balls"
 felt = "#4a4a2c"
-says = "The Gutter Balls. Somebody hung it upside down first."
+says = "The Gutter Balls, 1964."
 
 [node name="PosterHighball" parent="Props" unique_id=1919132032 instance=ExtResource("ext_90")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.12, 1.15, 11.3)
@@ -4599,19 +4598,19 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.1
 
 [node name="PennantLeaguePals" parent="Props" unique_id=197369887 instance=ExtResource("ext_76")]
 transform = Transform3D(-5.4639237e-08, 0, 1.25, 0, 1.25, 0, -1.25, 0, -5.4639237e-08, -14.38, 1.8, -13.6)
-says = "Pin Pals, 1971. The tip has been mended."
+says = "Pin Pals, 1971."
 
 [node name="PennantLeagueElevator" parent="Props" unique_id=516581457 instance=ExtResource("ext_76")]
 transform = Transform3D(-5.4639237e-08, 0, 1.25, 0, 1.25, 0, -1.25, 0, -5.4639237e-08, -14.38, 1.8, -11.3)
 team = "Late Elevator"
 felt = "#5c1a1c"
-says = "Late Elevator. Always one short."
+says = "Late Elevator, 1974."
 
 [node name="PennantLeagueShift" parent="Props" unique_id=74561069 instance=ExtResource("ext_76")]
 transform = Transform3D(-5.4639237e-08, 0, -1.25, 0, 1.25, 0, 1.25, 0, -5.4639237e-08, -2.12, 1.8, -13.2)
 team = "Third Shift"
 felt = "#1d6b6e"
-says = "Third Shift, 1968. Machine oil on one corner."
+says = "Third Shift, 1970."
 
 [node name="OfficePerfect" parent="Props" unique_id=1241882589 instance=ExtResource("ext_94")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14.62, 1.2, -9.6)

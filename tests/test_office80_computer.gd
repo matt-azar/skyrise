@@ -15,15 +15,14 @@ n; open box 9-c-26; take file; sign it with the pen; n; give file to person"""
 
 func test_the_adventure_can_be_won() -> void:
 	var story := Office80Expedition.new()
-	story.context = {"glow": "green", "name": "INES", "minutes": 21, "carrying": "a paper cup"}
+	story.context = {"name": "INES"}
 	story.start()
 	var last := ""
 	for line: String in WALKTHROUGH.replace("\n", "; ").split(";", false):
 		last = story.command(line)
 	check(story.won, "the walkthrough did not win: " + last)
 	equal(story.score(), 100, "score")
-	check(last.contains("green") and last.contains("GIVE FILE TO PERSON") and last.contains("a paper cup") and last.contains("21 minutes"),
-			"the ending does not notice the player: " + last)
+	check(last.contains("RENEWED") and last.contains("INES"), "the ending does not name the player: " + last)
 
 
 func test_the_adventure_keeps_its_place() -> void:
@@ -96,9 +95,9 @@ func test_the_terminal_answers() -> void:
 	check(tessera.enter("x").contains("NOTHING BROKE"), "Ines was not greeted")
 	for pair: Array in [
 		["1", "MEMOS"], ["9", "26-0417"], ["n", "AGENCY"], ["", "MEMOS"], ["99", "NOT BEEN WRITTEN"], ["", "MAIN MENU"],
-		["2", "PERSONNEL"], ["brandt", "EXT 101"], ["ivy", "RECEPTION"], ["ivy", "TYPING POOL"], ["pat lindgren", "RECORD CREATED"], ["Pat Lindgren", "EXPECTED"],
-		["ines", "ALREADY HERE|OKAFOR"], ["%s", "NOT A NAME"], ["", "MAIN MENU"],
-		["3", "POLICIES"], ["26-0417", "WHOEVER IS PRESENT"], ["123456", "12-3456"], ["dog", "SIX DIGITS"], ["", "MAIN MENU"],
+		["2", "PERSONNEL"], ["brandt", "EXT 101"], ["ivy", "TEMP"], ["pat lindgren", "NO RECORD OF PAT LINDGREN"],
+		["ines", "OKAFOR"], ["%s", "NOT A NAME"], ["", "MAIN MENU"],
+		["3", "POLICIES"], ["26-0417", "PERSONS PRESENT"], ["123456", "12-3456"], ["dog", "SIX DIGITS"], ["", "MAIN MENU"],
 		["5", "IVY"], ["4", "TAPE LIBRARY"], ["", "MAIN MENU"], ["6", "TWENTY-SEVENTH"], ["s", "Reception"], ["quit", "MAIN MENU"],
 	]:
 		var answer := tessera.enter(pair[0])

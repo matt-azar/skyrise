@@ -1,9 +1,9 @@
 class_name HauntedSeanceTable
 extends HauntedProp
 ## A round table for talking to the dead. The board spells answers, and knows
-## which spirits still wait and what they want. The table knocks back, tips
-## under your hands, and keeps a trumpet and a tambourine that hang in the air
-## while nobody looks. The player's side is +Z.
+## which spirits still wait and what they want. The table knocks back and tips
+## under the player's hands, and a trumpet and a tambourine go up on wires from
+## the medium's cabinet. The player's side is +Z.
 
 const GROUP := &"haunted_seance"
 const TOP := 0.755
@@ -28,11 +28,9 @@ var _places: Dictionary = {}
 var _count_down := 0.0
 var _tilting := false
 var _floaters: Array[Floater] = []
-var _alone := 0.0
-var _jingle := 6.0
 
 
-## Something on the table that floats while unseen.
+## Something on the table that can be hoisted.
 class Floater:
 	var node: Node3D
 	var rest: Transform3D
@@ -40,7 +38,6 @@ class Floater:
 	var drop := ""
 	var aloft := false
 	var falling := false
-	var seen_for := 0.0
 	var wired := 0.0
 
 
@@ -130,11 +127,9 @@ func _spell(text: String) -> void:
 	answer = text
 	_spelling = true
 	Captions.offer(self, [])
-	HauntedParlorFire.turn_blue(self, 4.0 + text.length() * 0.5)
 	var house := HauntedHouse.of(self)
 	if house != null:
 		house.tell(&"seance", {"answer": text})
-		house.gutter(global_position, 5.0, 2.0)
 	var stops: Array = [text] if _places.has(text) else Array(text.split(""))
 	var shown := ""
 	await _wait(0.5)
@@ -228,7 +223,7 @@ func rap(times: int) -> void:
 	for i: int in times:
 		if not is_inside_tree():
 			return
-		sound("haunted_parlor_rap", Vector3(0, 0.35, 0), -1.0, randf_range(0.8, 0.86))
+		sound("haunted_parlor_rap", Vector3(0, 0.35, 0), -9.0, randf_range(0.8, 0.86))
 		_planchette.position.x += randf_range(-0.004, 0.004)
 		await _wait(0.42)
 
@@ -236,15 +231,7 @@ func rap(times: int) -> void:
 func _knocked_enough() -> void:
 	var times := knocks
 	knocks = 0
-	var house := HauntedHouse.of(self)
-	if times == 13:
-		if house != null:
-			house.gutter(global_position, 9.0, 4.0)
-		HauntedParlorFire.turn_blue(self, 9.0)
-		Captions.say(self, "Nobody answers that one.")
-		return
-	# Once in a while there is one more than you gave.
-	await rap(times + (1 if times > 2 and randf() < 0.3 else 0))
+	await rap(times)
 
 
 ## The table leans over on two feet and comes back down.
@@ -253,7 +240,6 @@ func tilt() -> void:
 		return
 	_tilting = true
 	var way := -1.0 if randf() < 0.5 else 1.0
-	HauntedParlorFire.turn_blue(self, 6.0)
 	await _wait(1.0)
 	sound("haunted_parlor_groan", Vector3(0, 0.5, 0), -4.0, randf_range(0.9, 1.05))
 	# It turns about the feet on one side.
@@ -292,40 +278,27 @@ func _process(delta: float) -> void:
 	var house := HauntedHouse.of(self)
 	if house == null or house.distance(global_position) > 12.0:
 		return
-	var watched := house.is_watched(to_global(Vector3(0, 1.45, -0.2)))
-	_alone = 0.0 if watched or _station.in_use() else _alone + delta
 	var clock := Time.get_ticks_msec() / 1000.0
 	for i: int in _floaters.size():
 		var thing := _floaters[i]
 		if thing.falling:
 			continue
 		if not thing.aloft:
-			if _alone > 5.0:
-				thing.aloft = true
-				thing.seen_for = 0.0
-				thing.node.position = thing.up
 			continue
 		thing.wired = maxf(thing.wired - delta, 0.0)
 		if thing.wired <= 4.0: # Bobbing, once it is up there.
 			var sway := Vector3(sin(clock * 0.7 + i * 2.0) * 0.06, sin(clock * 1.1 + i) * 0.05, cos(clock * 0.5 + i) * 0.05)
 			thing.node.position = thing.node.position.lerp(thing.up + sway, 1.0 - exp(-2.0 * delta))
-			thing.node.rotation.y += delta * (0.35 if i == 0 else -0.5)
-		thing.seen_for = thing.seen_for + delta if watched else 0.0
-		if thing.seen_for > 1.5 + i * 0.45 and thing.wired <= 0.0:
-			_fall(thing, house.is_at_peace())
-	if _alone > 5.0 and house.player_place() == "parlor":
-		_jingle -= delta
-		if _jingle < 0.0:
-			_jingle = randf_range(7.0, 15.0)
-			sound("haunted_parlor_jingle", Vector3(0, 1.5, -0.2), -16.0, randf_range(0.9, 1.05))
+		if thing.wired <= 0.0:
+			_lower(thing)
 
 
-func _fall(thing: Floater, gently: bool) -> void:
+func _lower(thing: Floater) -> void:
 	thing.falling = true
-	var tween := create_tween().set_trans(Tween.TRANS_SINE if gently else Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT if gently else Tween.EASE_IN)
-	tween.tween_property(thing.node, ^"transform", thing.rest, 2.2 if gently else 0.36)
+	var tween := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(thing.node, ^"transform", thing.rest, 2.2)
 	tween.tween_callback(func() -> void:
-		sound(thing.drop, thing.rest.origin, -16.0 if gently else -5.0)
+		sound(thing.drop, thing.rest.origin, -16.0)
 		thing.falling = false
 		thing.aloft = false)
 

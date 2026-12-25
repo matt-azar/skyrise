@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from d13f52b9590d73b74f2850d47043e68c as 99178b5fd05f72ab06ff2d5aa95b2f40
+
+[ext_resource type="Script" path="res://game/props/diner/signs_marquee.gd" id="ext_1"]
+
+[node name="DinerSignsMarquee" type="StaticBody3D" unique_id=1825507098]
+script = ExtResource("ext_1")

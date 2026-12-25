@@ -18,4 +18,4 @@ func _ready() -> void:
 		pour.tween_property(decanter, ^"rotation:z", 0.0, 0.3)
 		pour.tween_property(stopper, ^"position:y", 0.19, 0.2)
 		sound("hotel_pour", Vector3(0, 0.2, 0), -12.0, 1.3)
-		Hands.of(player).take(HauntedSupper.drink("sherry", "Glass of sherry", "#6a3010 r0.08", ["Dry as the family.", "Raisins, and church.", "The level in the decanter has not gone down."], "Empty. The Reverend would sympathize.", true)))
+		Hands.of(player).take(HauntedSupper.drink("sherry", "Glass of sherry", "#6a3010 r0.08", ["The sherry is very dry.", "It tastes of raisins.", "That was the last of it."], "The glass is empty.", true)))

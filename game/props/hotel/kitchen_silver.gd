@@ -1,5 +1,5 @@
 extends Prop
-## Tarnished spoons on a cloth. Rub each until it shines, and look into it.
+## Tarnished spoons on a cloth. Rub each until it shines.
 
 const SPOONS := 8
 
@@ -40,7 +40,7 @@ func _show() -> void:
 		var paint := "#ebe7dd r0.1 m0.6" if i < bright else "#5c4c38 r0.6 m0.7"
 		HotelFood.ball(_spoons[i], Vector3(0.038, 0.01, 0.058), Vector3(0, 0.004, -0.07), paint)
 		HotelFood.bar(_spoons[i], [Vector3(0, 0.003, -0.045), Vector3(0, 0.008, -0.02), Vector3(0, 0.003, 0.085)], 0.0035, paint)
-	_handle.prompt = "Polish a spoon" if bright < SPOONS else "Look into the spoons"
+	_handle.prompt = "Polish a spoon" if bright < SPOONS else "Look at the spoons"
 	Blocks.light_from_probes(self)
 
 
@@ -48,7 +48,7 @@ func _rub() -> void:
 	if _tween != null and _tween.is_running():
 		return
 	if bright >= SPOONS:
-		Captions.say(self, ["Eight of you, upside down.", "Eight of you. The last one looks away first.", "Seven of you."].pick_random())
+		Captions.say(self, "All the spoons are polished.")
 		return
 	var there := _spoons[bright].position + Vector3(0, 0.01, -0.06)
 	_tween = create_tween()

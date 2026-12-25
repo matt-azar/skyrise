@@ -127,21 +127,21 @@ func use(player: Player) -> void:
 			soil = true
 			_did("greenhouse_soil")
 		else:
-			Captions.say(_bed, "Empty. It needs a scoop of soil.")
+			Captions.say(_bed, "It needs a scoop of soil.")
 	elif kind == "":
 		if id.begins_with("greenhouse_seed:"):
 			_sow(id.get_slice(":", 1))
 			held.data["seeds"] = int(held.data.get("seeds", 1)) - 1
 			if int(held.data.seeds) <= 0:
 				hands.discard()
-				Captions.say(_bed, "That was the last of the packet.")
+				Captions.say(_bed, "The packet is empty now.")
 			_did("greenhouse_sow")
 		elif id.begins_with("greenhouse_plant:"):
 			_settle(held.data)
 			hands.discard()
 			_did("greenhouse_soil")
 		else:
-			Captions.say(_bed, "Good dark soil, waiting for a seed.")
+			Captions.say(_bed, "There is no seed in it yet.")
 	elif id == "greenhouse_scoop" and int(held.data.soil) == 0:
 		var dug := _dug()
 		_clear()
@@ -151,16 +151,16 @@ func use(player: Player) -> void:
 		_cut(player, held)
 	elif stage == GreenhouseBotany.SEED_HEAD:
 		var seeds := GreenhouseBotany.packet(kind)
-		Captions.say(_bed, "A pinch of seeds. The rest of the plant comes away like paper.")
+		Captions.say(_bed, "A pinch of seeds. The rest of the plant pulls out easily.")
 		_clear()
 		_did("greenhouse_leaves")
 		hands.take(seeds)
 	elif id == "greenhouse_snips":
 		Captions.say(_bed, "Nothing to cut yet.")
 	elif stage < GreenhouseBotany.BUDDING:
-		Captions.say(_bed, ["The soil has closed over it.", "It was not there a moment ago.", "Growing well."][stage] if not is_dry() else "It wants water.")
+		Captions.say(_bed, ["The soil has closed over it.", "The first leaves are up.", "Growing well."][stage] if not is_dry() else "It wants water.")
 	else:
-		Captions.say(_bed, GreenhouseBotany.KINDS[kind].note if form() != "off" else "It grew in the dark, just as fast. You can see your hand through it.")
+		Captions.say(_bed, GreenhouseBotany.KINDS[kind].note if form() != "off" else "It grew without light, and the leaves are pale.")
 	refresh(Hands.of(player).item)
 
 

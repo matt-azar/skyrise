@@ -213,7 +213,7 @@ func _process(delta: float) -> void:
 		material.set_shader_parameter(&"light_mix", _mix)
 
 
-## One light is about to go, and has been for years.
+## One tube is failing.
 func _flicker(delta: float) -> void:
 	_until_flicker -= delta
 	var now := 1.0
@@ -221,7 +221,7 @@ func _flicker(delta: float) -> void:
 		_flicker_left -= delta
 		if _flicker_left <= 0.0:
 			_flicker_left = randf_range(0.5, 1.8)
-			_until_flicker = randf_range(3.0, 11.0)
+			_until_flicker = randf_range(15.0, 50.0)
 		else:
 			now = 0.25 if fmod(_flicker_left, 0.17) < 0.07 else (0.8 if fmod(_flicker_left, 0.41) < 0.2 else 1.05)
 	if now != failing:

@@ -49,7 +49,7 @@ func _use(player: Player) -> void:
 	else:
 		Hands.of(player).discard()
 		if name.to_lower().contains("far"):
-			Captions.say(self, "Handed over. Your legs may rest. The baton does not mind waiting.")
+			Captions.say(self, "You hand in the baton.")
 	has_baton = not has_baton
 	_baton.visible = has_baton
 	sound("gym_training_catch", TOP, -14.0, 1.5)

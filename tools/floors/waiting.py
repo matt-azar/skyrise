@@ -199,9 +199,9 @@ props = [
     D("dado_core_w", 3.7, -3.1, -0.45, -90), D("dado_core_e", 3.7, 3.1, -0.45, 90), D("dado_core_n", 6.2, 0, -2.3, 180), D("dado_core_s1", 2.4, -1.85, 1.4), D("dado_core_s2", 2.4, 1.85, 1.4),
     D("dado_s1", 3.9, -17.95, 10.5, 180), D("dado_s2", 1.6, 16.85, 10.5, 180), D("dado_s3", 1.1, 19.3, 10.5, 180),
     P("name", "waiting_sign", 0, 1.42, 0, 2.28, text="BUREAU OF PENDING MATTERS", size=[2.7, 0.2], points=0.1),
-    P("sign_rooms", "waiting_sign", -18.0, -5.08, 0, 2.24, text="ROOMS 1 \u2013", size=[1.6, 0.24]),
+    P("sign_rooms", "waiting_sign", -18.0, -5.08, 0, 2.24, text="ROOMS", size=[1.6, 0.24]),
     P("sign_a", "waiting_sign", 12, -5.08, 0, 2.24, text="A   IDENTIFICATION", size=[2.0, 0.24]),
-    P("sign_staff", "waiting_sign", 18.2, 10.48, 180, 2.2, text="STAFF, MOSTLY", size=[0.9, 0.16], points=0.075),
+    P("sign_staff", "waiting_sign", 18.2, 10.48, 180, 2.2, text="STAFF ONLY", size=[0.9, 0.16], points=0.075),
     P("sign_line", "waiting_sign", -3.08, 0.0, -90, 1.75, text="TAKE A NUMBER", size=[1.2, 0.24]),
     P("sign_phones", "waiting_sign", 0, -2.32, 180, 2.2, text="TELEPHONES", size=[1.3, 0.2]),
     # East: things to pass the time

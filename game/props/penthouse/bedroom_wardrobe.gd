@@ -8,17 +8,17 @@ const RAIL := 1.86
 
 ## Kind, cloth, second cloth, what it is, and what is in the pocket.
 const CLOTHES: Array[Array] = [
-	["coat", "#24282c r0.9", "#101214 r0.5", "A black overcoat. Brushed, and still a little cold.", "A matchbook from the Halcyon Room. One match left."],
-	["jacket", "#15181a r0.8", "#0c0d0e r0.3", "A dinner jacket. A dried green carnation in the lapel.", "Place cards, blank, tied with thread."],
-	["gown", "pent_velvet", "pent_brass", "A long green gown. It has danced.", ""],
-	["coat", "#6b5a42 r0.95", "#4a3d2c r0.9", "A camel coat. The city's rain is still in it.", "PIECE"],
-	["shirt", "#dcd8cc r0.9", "#c8c2b2 r0.9", "White shirts, one hanger for all three.", ""],
-	["cape", "#1b2430 r0.8", "pent_rust", "An opera cape, lined in rust silk.", "A program: The Long Interval, in two acts. The second act is crossed out."],
-	["jacket", "#4a4f4c r0.95", "#3a3e3c r0.9", "A gray tweed. Leather at the elbows, chalk on the cuff.", "A pencil stub and a paper: 4,112. It has been folded for a long time."],
-	["robe", "pent_rust", "pent_cream", "A silk robe, embroidered A.V.", "A cough drop. You leave it."],
-	["coat", "#2c3a34 r0.95", "#1c2622 r0.9", "A green raincoat, one size smaller than everything else.", "Elevator tokens? No. Buttons. All the same."],
+	["coat", "#24282c r0.9", "#101214 r0.5", "A black overcoat.", "A matchbook from the Halcyon Room, with one match left."],
+	["jacket", "#15181a r0.8", "#0c0d0e r0.3", "A dinner jacket with a dried carnation in the lapel.", "Blank place cards, tied with thread."],
+	["gown", "pent_velvet", "pent_brass", "A long green gown.", ""],
+	["coat", "#6b5a42 r0.95", "#4a3d2c r0.9", "A camel coat, damp from the rain.", "PIECE"],
+	["shirt", "#dcd8cc r0.9", "#c8c2b2 r0.9", "Three white shirts.", ""],
+	["cape", "#1b2430 r0.8", "pent_rust", "An opera cape, lined in rust silk.", "A theater program for The Long Interval, in two acts."],
+	["jacket", "#4a4f4c r0.95", "#3a3e3c r0.9", "A gray tweed jacket with chalk on the cuff.", "A pencil stub, and a folded paper with the number 4,112 on it."],
+	["robe", "pent_rust", "pent_cream", "A silk robe, embroidered A.V.", "A cough drop."],
+	["coat", "#2c3a34 r0.95", "#1c2622 r0.9", "A green raincoat, smaller than the other coats.", "Four coat buttons."],
 ]
-const DRESS: Array[Array] = [["dress", "#b9a878 r0.4", "pent_brass", "One dress, the color of lamplight. The tag says Ivy. It has never been worn.", ""]]
+const DRESS: Array[Array] = [["dress", "#b9a878 r0.4", "pent_brass", "A pale yellow dress. It still has the price tag.", ""]]
 
 var _hung: Array[Node3D] = []
 var _rows: Array[Array] = []
@@ -179,10 +179,10 @@ func _describe(first: bool) -> void:
 	var row: Array = _rows[_chosen]
 	var words := String(row[3])
 	if row[0] == "hanger":
-		words = "" if not first else "Nine empty hangers, ready."
+		words = "" if not first else "There are nine empty hangers beside it."
 		if not first:
 			var count := _rows.slice(0, _chosen + 1).filter(func(other: Array) -> bool: return other[0] == "hanger").size()
-			words = "An empty hanger. That makes %d." % count
+			words = "An empty hanger. You have counted %d." % count
 	if not words.is_empty():
 		Captions.say(self, words)
 	_station.say_hint("[A] [D]  Slide the hangers" + ("      [E]  Check the pockets" if not String(row[4]).is_empty() else "") + "      [Esc]  Step back")
@@ -197,7 +197,7 @@ func _check_pocket() -> void:
 		Captions.say(self, found)
 		return
 	if Hands.has(self, "puzzle_piece") or Facts.has("penthouse.jigsaw"):
-		Captions.say(self, "Only lint, now.")
+		Captions.say(self, "The pocket is empty.")
 		return
 	Captions.say(self, "A piece of a jigsaw puzzle: one lit window.")
 	Hands.of(_station.player).take(lost_piece())

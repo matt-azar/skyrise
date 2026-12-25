@@ -1,5 +1,5 @@
 extends Prop
-## A place's own sound. When the counter closes for the night, some of it stops.
+## A steady sound for one place. Part of it stops when the counter closes.
 
 @export var tone := ""
 @export var volume := -14.0

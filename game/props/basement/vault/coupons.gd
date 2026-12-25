@@ -51,7 +51,7 @@ func clip() -> void:
 		clipped = 0
 		_show()
 		sound("bowling_paper", Vector3.ZERO, -8.0)
-		Captions.say(self, "Under it is another bond, just the same.")
+		Captions.say(self, "You take the next bond.")
 		return
 	var piece := _pieces[clipped]
 	clipped += 1
@@ -59,7 +59,7 @@ func clip() -> void:
 	var tween := create_tween()
 	tween.tween_property(_scissors, "position", piece.position + Vector3(0.045, 0.01, 0.05), 0.12)
 	tween.tween_callback(_show)
-	var says: Array[String] = ["Twenty-five dollars, paid.", "Paid, with a smile.", "Paid.", "Paid, and the tunnel is nearly under the river.", "Paid.", "Paid late.", "Not paid. The bank was shut.", "Not paid. The tunnel had water in it.", "Not paid.", "Paid. By whom?", "Paid. The tunnel is going well, they said. They never said where.", "Paid. The last one is still warm from the press."]
+	var says: Array[String] = ["Paid, $25.", "Paid, $25.", "Paid, $25.", "Paid, $25.", "Paid, $25.", "Paid late, $25.", "Not paid. The bank was shut.", "Not paid. The tunnel had flooded.", "Not paid.", "Not paid.", "Not paid.", "Not paid."]
 	Captions.say(self, says[clipped - 1])
 
 

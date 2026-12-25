@@ -37,11 +37,6 @@ def haunted_front_knock():
     return room(mix(1.6, (0, one[0], 0.8), (0.42, one[1], 0.9), (0.84, one[2], 1)), 0.8, 0.2)
 
 
-def haunted_front_answer():
-    hit = mix(0.5, (0, ring(98, WOOD, 0.4), 1), (0, decay(band(noise(0.08), 80, 600), 0.03), 0.8))
-    return room(mix(2.8, (0, hit, 0.7), (0.75, hit, 0.85), (1.6, hit, 1)), 1.6, 0.4, 1200)
-
-
 def haunted_front_bell():
     x = silence(2.6)
     for i in range(11):
@@ -79,10 +74,6 @@ def haunted_front_thirteen():
     stroke = ring(147, [(1, 1, 2.8), (2.0, 0.6, 2.0), (2.98, 0.5, 1.3), (4.17, 0.3, 0.8), (5.4, 0.2, 0.4)], 3.0)
     hits = [(i * 1.15, stroke, 0.55 + 0.03 * i) for i in range(12)]
     return room(mix(19.0, *hits, (14.9, ring(98, [(1, 1, 3.6), (2.0, 0.6, 2.6), (2.76, 0.6, 1.8), (4.1, 0.3, 0.9)], 3.8), 1.1)), 1.8, 0.3)
-
-
-def haunted_front_pop():
-    return mix(0.4, (0, decay(sine(slide(300, 700, 0.08), 0.08), 0.06), 0.8), (0.0, decay(band(noise(0.05), 800, 6000), 0.02), 0.4))
 
 
 def loop_haunted_front_moon():

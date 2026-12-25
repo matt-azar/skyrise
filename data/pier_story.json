@@ -1,184 +1,184 @@
 {
  "fortunes": [
   {
-   "text": "You will go round again, and mean it this time."
+   "text": "You will soon take a short journey by water."
   },
   {
-   "text": "Someone at a rail is about to wave. Wave back."
+   "text": "A letter with good news is on its way to you."
   },
   {
-   "text": "Do not trust the third horse from the organ."
+   "text": "A fair-haired stranger will bring you luck."
   },
   {
-   "text": "A small prize is better company than a large one."
+   "text": "Do not lend money before the new moon."
   },
   {
-   "text": "What you dropped from the top is still falling."
+   "text": "You will hear from an old friend within the month."
   },
   {
-   "text": "You will be handed the wrong hat, and keep it."
+   "text": "Your hard work will be noticed by the right person."
   },
   {
-   "text": "The sea is looking for you, but it cannot climb."
+   "text": "A small gift will mean more to you than a large one."
   },
   {
-   "text": "You are not lost. You are early."
+   "text": "Take care of your health in cold weather."
   },
   {
-   "text": "A door marked EXIT will be honest for once."
+   "text": "You will be asked to make a choice. Take your time."
   },
   {
-   "text": "An old song will find you on the stairs."
+   "text": "Your lucky number is seven and your lucky day is Saturday."
   },
   {
-   "text": "Your lucky number has already been called."
+   "text": "You are generous, and your friends know it."
   },
   {
-   "text": "Someone saved you the seat facing backward."
+   "text": "A misunderstanding will be cleared up before the week is out."
   },
   {
-   "text": "Beware of men who guess your weight correctly."
+   "text": "You will marry for love and never regret it."
   },
   {
-   "text": "You will count something twice and get it right the first time."
+   "text": "Beware of a man with a smooth tongue and a new hat."
   },
   {
-   "text": "The gulls speak of you."
+   "text": "Money will come to you from an unexpected quarter."
   },
   {
-   "text": "Good news, sticky, on a stick."
+   "text": "You will live to a great age and have many friends."
   },
   {
-   "text": "You will leave by the way you came in. Most people do."
+   "text": "A journey by rail will bring a pleasant surprise."
   },
   {
-   "text": "A letter was sent. It is taking the slow boat."
+   "text": "You have a talent for music. Do not neglect it."
   },
   {
-   "text": "Something you repaired will outlast you by a summer."
+   "text": "Something you lost will be found close to home."
   },
   {
-   "text": "You have the hands of a person holding a card."
+   "text": "Someone near you has a secret and will soon tell it."
   },
   {
-   "text": "Tonight, a lamp will go out behind you. It is only being polite."
+   "text": "Do not sign any papers on a Friday."
   },
   {
-   "text": "The best view is the one going down."
+   "text": "Your patience will be rewarded in the spring."
   },
   {
-   "text": "Somebody small admires your shoes."
+   "text": "You will be the guest of honor at a large dinner."
   },
   {
-   "text": "You asked a machine. That was sensible. We listen."
+   "text": "You are quick to anger and quick to forgive. Mind the first."
   },
   {
-   "text": "Two hundred feet of track, and you left your stomach on the second hill. It is being kept for you.",
+   "text": "You kept your head on the second hill. You will keep it in business too.",
    "if": "ridden:coaster"
   },
   {
-   "text": "The horse you rode has asked after you.",
+   "text": "You have a good seat on a horse. A day in the country will suit you.",
    "if": "ridden:carousel"
   },
   {
-   "text": "From the top of the wheel you looked at one window. It looked back.",
+   "text": "You have a head for heights. You will rise in your profession.",
    "if": "ridden:wheel"
   },
   {
-   "text": "You have been to the moon today and told nobody. They noticed the dust.",
+   "text": "You are a dreamer and a traveler. Your next journey will be longer.",
    "if": "ridden:moon"
   },
   {
-   "text": "You hit someone smaller than yourself with a car. All is forgiven.",
+   "text": "You drive hard and stop late. Slow down in affairs of the heart.",
    "if": "ridden:bumpers"
   },
   {
-   "text": "Your tea will be cold and the room will not be still.",
+   "text": "Your head is turning. Make no large purchases today.",
    "if": "ridden:teacups"
   },
   {
-   "text": "You came down faster than you went up. Remember how that felt.",
+   "text": "What goes up must come down. Put a little money aside.",
    "if": "ridden:slide"
   },
   {
-   "text": "You have walked on a ceiling. The floor has not been told.",
+   "text": "Things are not always as they look. Ask a second opinion.",
    "if": "ridden:fun_house"
   },
   {
-   "text": "The airship will come back for you. It is on a cable. It has no choice.",
+   "text": "You will travel by air before the year is out.",
    "if": "ridden:airships"
   },
   {
-   "text": "The bell remembers you, one way or the other.",
+   "text": "You have a strong arm. Somebody will soon ask for your help.",
    "if": "ridden:striker"
   },
   {
-   "text": "You have ridden nothing. Even I get out more.",
+   "text": "You have not been on any of the rides yet. Good luck comes to those who try.",
    "if": "none"
   },
   {
-   "text": "All ten. Take your card to the window. She left the lamp on.",
+   "text": "You have been on all ten rides. Take your card to the ticket booth and claim your prize.",
    "if": "all"
   },
   {
-   "text": "You have more tickets than friends. Both can be spent.",
+   "text": "You have won plenty of tickets. Spend them at the prize counter on level 37.",
    "if": "tickets:20"
   },
   {
-   "text": "The horse in the workshop thanks you for its color.",
+   "text": "You are handy with a brush. Finish what you have begun.",
    "if": "painted"
   },
   {
-   "text": "You asked before. It is still true.",
+   "text": "You have asked three times. The answer is yes.",
    "if": "asked:3"
   },
   {
-   "text": "A child of seven has had this same card.",
+   "text": "You are too fond of fortune-tellers. Save your pennies.",
    "if": "asked:6"
   }
  ],
  "opinions": [
   {
    "pounds": 48,
-   "says": "YOU WEIGH LESS THAN YOU THINK YOU DO"
+   "says": "UNDERWEIGHT. EAT MORE"
   },
   {
    "pounds": 322,
-   "says": "TWO PEOPLE. PLEASE STEP ON SEPARATELY"
+   "says": "ONE PERSON AT A TIME, PLEASE"
   },
   {
    "pounds": 611,
-   "says": "A SMALL HORSE. WELL KEPT"
+   "says": "PLEASE STEP OFF AND TRY AGAIN"
   },
   {
    "pounds": 9,
-   "says": "MOSTLY COAT"
+   "says": "PLEASE STAND STILL"
   },
   {
    "pounds": 4,
-   "says": "TOO HEAVY FOR A GULL"
+   "says": "PLEASE STAND ON THE PLATE"
   },
   {
    "pounds": 155,
-   "says": "ABOUT RIGHT FOR A TUESDAY"
+   "says": "JUST RIGHT"
   },
   {
    "pounds": 49,
-   "says": "ONE CHILD, 44 INCHES. NOT WORRIED"
+   "says": "UNDERWEIGHT. SEE A DOCTOR"
   },
   {
    "pounds": 207,
-   "says": "I HAVE SEEN WORSE"
+   "says": "STRONG AND WELL BUILT"
   }
  ],
  "grip": [
-  "CLAMMY",
-  "POLITE",
-  "LUKEWARM",
-  "HOPEFUL",
+  "COLD",
+  "COOL",
+  "MILD",
+  "WARM",
   "TOASTY",
-  "SMITTEN",
-  "DANGEROUS",
+  "HOT",
+  "VERY HOT",
   "CALL A FIREMAN"
  ]
 }

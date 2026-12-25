@@ -1,5 +1,5 @@
 extends Prop
-## Coffee, from the same pot as when they opened.
+## The coffee urn and its cups.
 
 const SPOUT := Vector3(-0.2, 0.885, 0.165)
 const STACK := Vector3(0.2, 0.8, 0.02)
@@ -40,7 +40,8 @@ static func _cup() -> Held:
 		if int(cup.data.coffee) > 0:
 			cup.data.coffee = int(cup.data.coffee) - 1
 			Sounds.play(player.camera, "slurp", Vector3(0, -0.1, -0.3), -12.0, 0.9)
-			Captions.say(player, ["(That's all of it. You feel looked after, slightly.)", "(It tastes like the room.)", "(Hot. That's the main thing.)"][int(cup.data.coffee)])
+			if int(cup.data.coffee) == 2:
+				Captions.say(player, "(The coffee is hot and weak.)")
 		elif float(cup.data.water) > 0.0:
 			cup.data.water = 0.0
 			Sounds.play(player.camera, "slurp", Vector3(0, -0.1, -0.3), -12.0, 1.0)
@@ -55,7 +56,7 @@ func _pour(player: Player) -> void:
 	if _busy:
 		return
 	if held == null or held.id != &"waiting_cup" or int(held.data.coffee) > 0:
-		Captions.say(self, "(It would need a cup.)" if held == null or held.id != &"waiting_cup" else "(That one's full. It's brave to want more.)")
+		Captions.say(self, "(You need a cup. They are beside the urn.)" if held == null or held.id != &"waiting_cup" else "(The cup is already full.)")
 		return
 	_busy = true
 	Hands.of(player).give()

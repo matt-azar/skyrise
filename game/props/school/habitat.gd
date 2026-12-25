@@ -1,5 +1,5 @@
 extends Prop
-## Biscuit's tank. The wheel turns only while nobody can see it.
+## Biscuit's tank. He hides when somebody looks, so the wheel turns only unseen.
 
 const WHEEL := Vector3(0.17, 0.17, 0.0)
 const DISH := Vector3(-0.2, 0.05, 0.1)

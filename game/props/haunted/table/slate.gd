@@ -38,8 +38,8 @@ func _ready() -> void:
 func _write() -> void:
 	var left := HauntedSupper.left(self)
 	var served := HauntedSupper.is_served(self)
-	_heading.text = "All fed" if served else "Still wanted: %d" % left if left > 0 else "Ready!"
-	_foot.text = "Thank you, dear.  E.T." if served else "for 13, tonight" if left > 0 else "serve it at the table"
+	_heading.text = "All fed" if served else "Still wanted: %d" % left if left > 0 else "Ready to serve"
+	_foot.text = "Thank you.  E.T." if served else "for 13, tonight" if left > 0 else "serve it at the table"
 	var wants: Array = HauntedSupper.data().wants
 	for i: int in wants.size():
 		_strokes[i].visible = HauntedSupper.is_laid(self, wants[i].id)
@@ -48,10 +48,10 @@ func _write() -> void:
 
 func _say() -> void:
 	if HauntedSupper.is_served(self):
-		Captions.say(self, "\"All fed. Thank you, dear.\"")
+		Captions.say(self, "The slate says all are fed.")
 		return
 	for want: Dictionary in HauntedSupper.data().wants:
 		if not HauntedSupper.is_laid(self, want.id):
-			Captions.say(self, "%d to go. Next: %s. It is in the %s." % [HauntedSupper.left(self), String(want.title).to_lower(), "range's pot, in the kitchen" if want.id == "tureen" else want.where])
+			Captions.say(self, "%d still wanted. Next is the %s, in the %s." % [HauntedSupper.left(self), String(want.title).to_lower(), "kitchen, on the range" if want.id == "tureen" else want.where])
 			return
-	Captions.say(self, "All there. Lift the lid of the tureen, at the table.")
+	Captions.say(self, "Nothing is wanted. Lift the lid of the tureen, at the table.")

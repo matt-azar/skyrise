@@ -304,7 +304,7 @@ func _speak() -> void:
 
 func _on_said(_id: String) -> void:
 	var turn := _turn
-	get_tree().create_timer(1.1 if slide != 14 else 4.0, false).timeout.connect(func() -> void:
+	get_tree().create_timer(1.1, false).timeout.connect(func() -> void:
 		if turn == _turn and on and not paused:
 			step(1, true))
 

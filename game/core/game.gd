@@ -173,6 +173,7 @@ func _start() -> void:
 	if Args.has("warm"):
 		for stop: Dictionary in Building.stops():
 			FloorManager.compile(stop.floor)
+	Lettering.prepare(self)
 	var resumed := int(saved.get("level", 0)) == level
 	if not await floors.load_floor(level):
 		push_error("Cannot load level %d" % level)

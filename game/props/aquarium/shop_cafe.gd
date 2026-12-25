@@ -109,7 +109,7 @@ func _take_croissant(player: Player) -> void:
 		held.data.bites = int(held.data.bites) + 1
 		Sounds.play(by.camera, "bite", Vector3(0, -0.1, -0.3), -8.0, 1.1)
 		if int(held.data.bites) == 1:
-			Captions.say(self, "Still warm. Nobody baked it.")
+			Captions.say(self, "The croissant is warm.")
 		if int(held.data.bites) >= 4:
 			Hands.of(by).discard()
 			return

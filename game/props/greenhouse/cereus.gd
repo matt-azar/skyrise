@@ -98,7 +98,7 @@ func _process(delta: float) -> void:
 		_last_bloom = Garden.of(self).visits
 		fact("greenhouse_cereus")
 	if before < 0.72 and open >= 0.72 and away() < 4.5:
-		Captions.say(self, "The air fills with vanilla, cold rain and something like a coat closet.", 6.0)
+		Captions.say(self, "It smells of vanilla.", 6.0)
 	if open >= 1.0 or _patience <= 0.0:
 		set_process(false)
 
@@ -115,12 +115,12 @@ func _show() -> void:
 
 func _smell(_player: Player) -> void:
 	if open < 0.15:
-		Captions.say(self, "A bud as long as a hand. Something is folded up in there, waiting for the dark.")
+		Captions.say(self, "The bud is as long as a hand. It opens in the dark.")
 	elif open < 0.72:
-		Captions.say(self, "It is opening. If you keep still you can hear it.")
+		Captions.say(self, "The flower is opening.")
 	else:
-		Captions.say(self, "Vanilla, and rain on warm stone. By morning it will be over." if _smelled \
-				else "Sweet enough to make you sit down.")
+		Captions.say(self, "It smells of vanilla. It closes in the morning." if _smelled \
+				else "It has a strong, sweet smell.")
 		_smelled = true
 
 

@@ -29,7 +29,7 @@ func _ready() -> void:
 				lit.append(i)
 				sound("hotel_match", Vector3(x, 0.1, 0), -10.0)
 			if lit.size() == count:
-				Captions.say(self, "All of them. It feels like company.")
+				Captions.say(self, "All the candles are lit.")
 			_show()).name = "Candle%d" % i
 	_light = lamp(Vector3(0, 0.3, 0.25), Color("ffb45a"), 0.0, 4.5)
 	_show()

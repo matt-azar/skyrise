@@ -74,12 +74,12 @@ func _home(i: int) -> Vector3:
 
 func _wind(player: Player, i: int) -> void:
 	if _racing:
-		Captions.say(self, "No winding on the course.")
+		Captions.say(self, "Wait for the race to finish.")
 		return
 	if _over:
 		_reset()
 	if turns[i] < 0:
-		Captions.say(self, "Its spring has gone. It is resting.")
+		Captions.say(self, "The spring is broken.")
 		return
 	mine = i
 	turns[i] = FIRST if turns[i] == 0 else turns[i] + 1
@@ -90,9 +90,9 @@ func _wind(player: Player, i: int) -> void:
 		turns[i] = -1
 		sound("mall_toys_spring", _toys[i].position, -4.0)
 		create_tween().tween_property(_toys[i], "rotation:x", PI / 2.0, 0.3).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
-		Captions.say(self, "Sproing. The %s is out of the race." % RUNNERS[i].to_lower())
+		Captions.say(self, "The spring broke. The %s is out of the race." % RUNNERS[i].to_lower())
 	else:
-		Captions.say(self, "%d turns.%s" % [turns[i], ["", " Snug.", " Tight.", " It is trembling."][clampi(turns[i] - FIRST, 0, 3)]], 2.0)
+		Captions.say(self, "%d turns.%s" % [turns[i], ["", " It is getting tight.", " It is tight.", " It is very tight."][clampi(turns[i] - FIRST, 0, 3)]], 2.0)
 	_show()
 	player.pitch += 0.0
 
@@ -157,7 +157,7 @@ func _process(delta: float) -> void:
 		_pull.enabled = true
 		_pull.prompt = "Bring them back"
 		if results.is_empty():
-			Captions.say(self, "Nobody finished. It happens to the best tables.")
+			Captions.say(self, "None of them finished.")
 		_show()
 
 
@@ -165,10 +165,10 @@ func _first_home(i: int) -> void:
 	if i == mine:
 		best += 1
 		sound("mall_toys_prize", Vector3(0, 1.2, 0), -6.0)
-		Captions.say(self, "The %s wins, and you wound it. %s" % [RUNNERS[i].to_lower(), "The crowd is a poster, but it goes wild." if best == 1 else "That's %d for the stable." % best], 5.0)
+		Captions.say(self, "Your %s wins. Races won: %d." % [RUNNERS[i].to_lower(), best], 5.0)
 		Facts.put("mall_toys.derby_wins", best)
 	else:
-		Captions.say(self, "The %s, by a nose it doesn't have." % RUNNERS[i].to_lower())
+		Captions.say(self, "The %s wins." % RUNNERS[i].to_lower())
 
 
 func _reset() -> void:

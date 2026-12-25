@@ -1,6 +1,5 @@
 extends YellowProp
-## A power outlet, at whatever height it was put. The surveyor's night-light fits in it, and
-## is not always in the same one afterward.
+## A power outlet, at whatever height it was put. The surveyor's night-light fits in it.
 
 var lit := false
 
@@ -21,7 +20,6 @@ func _ready() -> void:
 	_light.hide()
 	_handle = handle("Plug in the night-light", Vector3(0.14, 0.18, 0.1), Vector3(0, 0, 0.03), _use)
 	_handle.enabled = false
-	every(9.0, _wander)
 
 
 func _use(by: Player) -> void:
@@ -54,13 +52,3 @@ func restore(state: Variant) -> void:
 func _process(_delta: float) -> void:
 	_handle.enabled = lit or Hands.has(self, "yellow_night_light")
 	_handle.prompt = "Take the night-light" if lit else "Plug in the night-light"
-
-
-## Moves the light to the next socket along, if neither is in sight.
-func _wander() -> void:
-	if not lit or player_distance() < 7.0 or not is_unseen(Vector3(0, 0, 0.05)) or randf() > 0.5:
-		return
-	var other := get_tree().get_nodes_in_group(&"yellow_socket").pick_random() as Node3D
-	if other != self and bool(other.call(&"is_unseen", Vector3(0, 0, 0.05))):
-		put(false)
-		other.call(&"put", true)

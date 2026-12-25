@@ -9,8 +9,8 @@ const PIXELS := Vector2(512, 704)
 const SIZE := Vector2(0.5, 0.6875)
 const SAID: Dictionary[int, String] = {
 	15: "“Sir, March is wasted fifteen days.”",
-	16: "The day after. Nobody has written anything about it here.",
-	17: "The Senate would meet, if anybody could agree on what happened.",
+	16: "March 16. Nothing is written for this day.",
+	17: "March 17. The Senate meets.",
 }
 
 var day := 14
@@ -63,7 +63,7 @@ func _move(_player: Player) -> void:
 	_show()
 	sound("tile", hole(day), -12.0, 1.2)
 	if SAID.has(day):
-		Captions.say(self, SAID[day] if day != IDES or ides < 2 else "The Ides of March, again.")
+		Captions.say(self, SAID[day])
 	if day != IDES:
 		_go_back()
 

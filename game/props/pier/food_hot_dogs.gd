@@ -256,7 +256,7 @@ static func serve(squirts: Array, dropped: Array) -> Held:
 		_build(LENGTH * (float(left) / bites - 0.5), squirts, dropped, made)
 		food.mesh = made.build()
 	draw.call(bites)
-	var last := "The onions were a mistake." if not dropped.is_empty() else "Plain. A person of principle." if squirts.is_empty() else ""
+	var last := "The onions are strong." if not dropped.is_empty() else "It could use some mustard." if squirts.is_empty() else ""
 	held.data["gone"] = true
 	PierFood.edible(held, "Eat", bites, "pier_food_munch", draw, func(player: Player) -> void:
 		if not last.is_empty():
@@ -271,4 +271,4 @@ func _stir(_player: Player) -> void:
 		var angle := TAU * i / 8.0
 		tween.tween_property(_bottles[2], "position", ONIONS + Vector3(cos(angle) * 0.06, 0.004, sin(angle) * 0.06), 0.09)
 	tween.tween_property(_bottles[2], "position", _homes[2], 0.2)
-	Captions.say(self, ["They have been frying for a while.", "Still not burned. Barely.", "They smell the same as they did in 1961."][randi() % 3], 2.5)
+	Captions.say(self, ["The sausages are cooked.", "They are brown on both sides.", "They smell of onions."][randi() % 3], 2.5)

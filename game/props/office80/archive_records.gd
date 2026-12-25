@@ -141,7 +141,7 @@ static func folders(code: String) -> Array[Dictionary]:
 static func out_slip(tab: String, code: String) -> Dictionary:
 	return {"name": "out slip", "style": "typed", "size": [0.2, 0.14], "paper": "d9a48f", "pages": [[
 		{"title": "OUT", "center": true}, {"line": true},
-		{"columns": [["File", tab.left(24)], ["Box", code], ["On loan to", "YOU"], ["Date", TODAY], ["Returned", ""]]},
+		{"columns": [["File", tab.left(24)], ["Box", code], ["On loan to", ""], ["Date", TODAY], ["Returned", ""]]},
 	]]}
 
 

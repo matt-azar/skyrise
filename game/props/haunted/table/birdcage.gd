@@ -81,7 +81,7 @@ func open(now: bool, seconds := 0.4) -> void:
 
 func wind() -> void:
 	if is_out:
-		Captions.say(self, "The perch is empty, and still swinging.")
+		Captions.say(self, "The bird is out of the cage.")
 		return
 	if _song.playing:
 		return
@@ -90,9 +90,7 @@ func wind() -> void:
 	create_tween().tween_callback(func() -> void:
 		_song.play()
 		if is_open:
-			_fly()
-		elif randf() < 0.5:
-			Captions.say(self, "It looks at the little door while it sings.")).set_delay(1.2)
+			_fly()).set_delay(1.2)
 
 
 func _fly() -> void:

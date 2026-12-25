@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from b03067216814da11f664eaf08c810816 as c710c6fd266d16a6ab97c41c2d2accc2
+; built from 3cd069bfe8879159f64613abc945a7b3 as dd3c4d4eeb6fea401a1c9dec856d232d
 
 [ext_resource type="Material" path="res://art/materials/basement_floor.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/basement_rock.tres" id="ext_2"]
@@ -4403,7 +4403,7 @@ transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.3420
 transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, -19.6, 0, -0.4)
 
 [node name="BooksClock" parent="Props" unique_id=1661434002 instance=ExtResource("ext_161")]
-transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -24.5, 3.05, -8.45)
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -24.5, 3.15, -8.89)
 
 [node name="ManagerTable" parent="Props" unique_id=863979531 instance=ExtResource("ext_54")]
 transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, -10, 0, -2.6)
@@ -4421,15 +4421,15 @@ transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.7660
 transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, -18.4, 0, -7.9)
 prompt = "Open the stove"
 noise = "greenhouse_creak"
-says = ["One drawer's worth of ash, and a corner that says ...DO NOT WORRY."]
+says = ["Ash, and the corner of a letter."]
 size = Vector3(0.7, 0.9, 0.7)
 at = Vector3(0, 0.45, 0)
 
 [node name="ManagerPalm" parent="Props" unique_id=1262467757 instance=ExtResource("ext_160")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.6, 0, -8.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.75, 0, -8.25)
 
 [node name="ManagerPalmB" parent="Props" unique_id=859246735 instance=ExtResource("ext_160")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 0, -2.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.63, 0, -2.6)
 
 [node name="ManagerFiles" parent="Props" unique_id=847674806 instance=ExtResource("ext_27")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -8.4, 0, -5.6)
@@ -4439,7 +4439,7 @@ depth = 0.46
 top = 1.17
 face = 0.24
 holds = ["cards", "gloves", "cards", "plates"]
-titles = ["Friends", "Loans", "Friends' loans", "1929"]
+titles = ["Loans, A to K", "Lost property", "Loans, L to Z", "1929"]
 
 [node name="ManagerPictureB" parent="Props" unique_id=1482393505 instance=ExtResource("ext_29")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.9, 1.9, -6)
@@ -4501,16 +4501,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.6, 0, 7.6)
 transform = Transform3D(-0.9848077, 0, 0.1736483, 0, 1, 0, -0.1736483, 0, -0.9848077, -14.8, 0, -16.4)
 
 [node name="RationFront_1_2" parent="Props" unique_id=2125362207 instance=ExtResource("ext_67")]
-transform = Transform3D(-0.9848077, 0, 0.1736483, 0, 1, 0, -0.1736483, 0, -0.9848077, -14.8, 0, -14.2)
+transform = Transform3D(-0.9848077, 0, 0.1736483, 0, 1, 0, -0.1736483, 0, -0.9848077, -14.8, 0, -14.75)
 
 [node name="RationWall_1_1" parent="Props" unique_id=1511675813 instance=ExtResource("ext_125")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -10.45, 0, -20.4)
 
 [node name="RationWall_1_2" parent="Props" unique_id=1511675814 instance=ExtResource("ext_125")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -10.45, 0, -17.3)
-
-[node name="RationWall_1_3" parent="Props" unique_id=1511675815 instance=ExtResource("ext_125")]
-transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -10.45, 0, -14.2)
 
 [node name="WaterCrates" parent="Props" unique_id=1816896013 instance=ExtResource("ext_67")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -26.8, 0, -28.2)
@@ -4519,7 +4516,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -26.
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.9, 0, -26)
 prompt = "Turn the valve"
 noise = "aquarium_valve"
-says = ["Something moves off along the pipe, and does not arrive.", "The needle goes to 40, thinks, and comes back."]
+says = ["Water moves along the pipe.", "The needle goes to 40 and drops back."]
 size = Vector3(1.4, 0.6, 0.4)
 at = Vector3(-0.2, 1.25, 0.2)
 
@@ -4527,7 +4524,7 @@ at = Vector3(-0.2, 1.25, 0.2)
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 5.9, 0, -27)
 prompt = "Turn the valve"
 noise = "aquarium_valve"
-says = ["It was already open. It was already open the last time, too."]
+says = ["The valve is already open."]
 size = Vector3(1.4, 0.6, 0.4)
 at = Vector3(-0.2, 1.25, 0.2)
 
@@ -4556,7 +4553,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -29.1)
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 15.9, 0, -18.5)
 prompt = "Turn the valve"
 noise = "aquarium_valve"
-says = ["Fuel, or water, or something in between.", "Quarter turn. The big tank gives one knock."]
+says = ["Fuel moves along the pipe.", "The valve turns a quarter of the way."]
 size = Vector3(1.4, 0.6, 0.4)
 at = Vector3(-0.2, 1.25, 0.2)
 
@@ -4564,7 +4561,7 @@ at = Vector3(-0.2, 1.25, 0.2)
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.1, 0, -27)
 prompt = "Turn the valve"
 noise = "aquarium_valve"
-says = ["Stiff. Then not."]
+says = ["The valve is stiff."]
 size = Vector3(1.4, 0.6, 0.4)
 at = Vector3(-0.2, 1.25, 0.2)
 
@@ -4587,7 +4584,7 @@ transform = Transform3D(-0.76604444, 0, 0.64278764, 0, 1, 0, -0.64278764, 0, -0.
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 0, 8.1)
 prompt = "Feel a sleeve"
 noise = "rustle"
-says = ["Stiff, and cold.", "This one is damp to the elbow.", "Five suits. The sign-out sheet says six."]
+says = ["The rubber is stiff.", "The sleeve is damp.", "There are five suits. The sheet lists six."]
 size = Vector3(3, 1.4, 0.4)
 at = Vector3(0, 1.1, 0.15)
 
@@ -4613,7 +4610,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 5.2)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 6.7)
 
 [node name="CommandDeskC" parent="Props" unique_id=273949937 instance=ExtResource("ext_137")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.4, 0, -2)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.2, 0, -1.65)
 
 [node name="CommandPaper" parent="Props" unique_id=288033823 instance=ExtResource("ext_113")]
 transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, 8.7, 0.76, -3.9)
@@ -4638,7 +4635,7 @@ is_on = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.4, 0, -11.1)
 prompt = "Look along the shelf"
 noise = "rustle"
-says = ["Civil defense manuals, one to ten. Number seven is missing.", "A telephone book for a city with this one's name."]
+says = ["Civil defense manuals, one to ten.", "A telephone book for 1961."]
 size = Vector3(1.2, 1.3, 0.36)
 at = Vector3(0, 0.65, 0)
 
@@ -4655,8 +4652,8 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 25.4
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 30.6, 0, -8.2)
 
 [node name="SickCots" parent="Props" unique_id=1226275659 instance=ExtResource("ext_62")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.6, 0, -10.2)
-says = "Made up for somebody who is expected."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.98, 0, -10.2)
+says = "The bed is made."
 
 [node name="SickCrib" parent="Props" unique_id=1226278546 instance=ExtResource("ext_68")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 23.3, 0, -4.3)
@@ -4710,7 +4707,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 34.8
 transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, 33.6, 0, 25.2)
 prompt = "Wind the truck"
 noise = "penthouse_clock_wind"
-says = ["It goes under the table and is quiet about it."]
+says = ["The truck rolls under the table."]
 size = Vector3(1, 0.3, 0.4)
 at = Vector3(0, 0.1, 0.05)
 
@@ -4730,13 +4727,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 0, 20.6)
 transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.99026805, 42.9, 0.94, 14.55)
 
 [node name="SurfaceCrates" parent="Props" unique_id=1505072915 instance=ExtResource("ext_67")]
-transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, 7.4, 0, 23.2)
+transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, 7.15, 0, 23.2)
 
 [node name="SurfaceSuits" parent="Props" unique_id=1496355305 instance=ExtResource("ext_143")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.16, 0, 19)
 prompt = "Feel a sleeve"
 noise = "rustle"
-says = ["Rain in the creases. Fresh."]
+says = ["The sleeve is wet."]
 size = Vector3(3, 1.4, 0.4)
 at = Vector3(0, 1.1, 0.15)
 
@@ -5182,7 +5179,7 @@ titles = ["401 - 600", "601 - 800", "801 - 940", "Closed"]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -29.3, 0, 0.5)
 prompt = "Open the stove"
 noise = "greenhouse_creak"
-says = ["Ledgers, mostly. They burned slowly.", "Still warm. It is a big building."]
+says = ["Burned ledgers.", "The ash is warm."]
 size = Vector3(0.7, 0.9, 0.7)
 at = Vector3(0, 0.45, 0)
 
@@ -5544,7 +5541,7 @@ transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -6.7
 transform = Transform3D(-0.7660445, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, -0.7660445, -0.8, 0, 21.2)
 prompt = "Open the stove"
 noise = "greenhouse_creak"
-says = ["A coffee pot, and nine years of grounds.", "Somebody has laid a fire, and not lit it."]
+says = ["A coffee pot.", "A fire is laid but not lit."]
 size = Vector3(0.7, 0.9, 0.7)
 at = Vector3(0, 0.45, 0)
 
@@ -5691,7 +5688,7 @@ transform = Transform3D(-0.13917325, 0, -0.99026805, 0, 1, 0, 0.99026805, 0, -0.
 transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, -41.2, 0.91, 19.8)
 prompt = "Count the money"
 noise = "hotel_coin"
-says = ["Two dollars. That is what was left to divide.", "Still two dollars.", "Two. It is good to be sure."]
+says = ["Two dollars.", "Two silver dollars, 1921.", "Two dollars."]
 size = Vector3(0.32, 0.1, 0.24)
 at = Vector3(0, 0.03, 0)
 
@@ -5901,7 +5898,7 @@ letter = 0.1
 
 [node name="GallerySignS3" parent="Props" unique_id=408803503 instance=ExtResource("ext_100")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -41.5, 2.27, -11.52)
-text = "THE YEES' HOLE"
+text = "TO THE BANK"
 letter = 0.1
 
 [node name="GalleryArrow" parent="Props" unique_id=642129507 instance=ExtResource("ext_100")]
@@ -5918,7 +5915,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -38.
 
 [node name="GalleryCot" parent="Props" unique_id=55807102 instance=ExtResource("ext_62")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 44.9, 0, -12.9)
-says = "The far end. You can hear the whole corridor breathe."
+says = "The ventilator is louder at this end."
 
 [node name="WaterDrums_1_1" parent="Props" unique_id=1307562742 instance=ExtResource("ext_78")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.3, 0, -28.6)
@@ -6013,7 +6010,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -34.
 [node name="WaterSign" parent="Props" unique_id=1842088924 instance=ExtResource("ext_100")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -31.5, 1.8, -14.12)
 text = "DRINKING WATER
-ONE CUP. THEN ONE MORE."
+USE A PAPER CUP"
 letter = 0.09
 
 [node name="WaterEmergency" parent="Props" unique_id=1616134954 instance=ExtResource("ext_17")]
@@ -6203,7 +6200,7 @@ is_on = true
 
 [node name="AirCot" parent="Props" unique_id=567139530 instance=ExtResource("ext_62")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.3, 0, -24.6)
-says = "The blanket is folded the way a careful person folds it. It is warm."
+says = "The blanket is folded. It is warm."
 
 [node name="AirPhone" parent="Props" unique_id=1302304894 instance=ExtResource("ext_115")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.9, 1.5, -16.2)
@@ -6364,7 +6361,7 @@ extension = 6
 transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 37.5, 0, -18)
 prompt = "Wind the truck"
 noise = "penthouse_clock_wind"
-says = ["It goes a little way, and stops at the same place.", "It goes to the same place."]
+says = ["The truck rolls a little way.", "The truck rolls into the wall."]
 size = Vector3(1, 0.3, 0.4)
 at = Vector3(0, 0.1, 0.05)
 
@@ -6548,7 +6545,7 @@ flat = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.2, 0.915, -6.1)
 prompt = "Move a marker"
 noise = "penthouse_chess"
-says = ["It was exactly there already.", "The red one is this building. It always is.", "You put it back. It looked wrong."]
+says = ["The marker goes back to its square.", "The red marker is this building.", "The yellow marker is the harbor."]
 size = Vector3(1.8, 0.12, 1.3)
 at = Vector3(0, 0.06, 0.1)
 
@@ -6598,25 +6595,25 @@ transform = Transform3D(-0.95, 0, -8.305164e-08, 0, 0.95, 0, 8.305164e-08, 0, -0
 
 [node name="CommandClockName0" parent="Props" unique_id=104992260 instance=ExtResource("ext_100")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 16.5, 1.75, -1.14)
-text = "HERE"
+text = "COMMAND"
 letter = 0.055
 paint_only = true
 
 [node name="CommandClockName1" parent="Props" unique_id=104992261 instance=ExtResource("ext_100")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15.9, 1.75, -1.14)
-text = "THERE"
+text = "ENTRY"
 letter = 0.055
 paint_only = true
 
 [node name="CommandClockName2" parent="Props" unique_id=104992262 instance=ExtResource("ext_100")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15.3, 1.75, -1.14)
-text = "ABOVE"
+text = "AIR PLANT"
 letter = 0.055
 paint_only = true
 
 [node name="CommandClockName3" parent="Props" unique_id=104992263 instance=ExtResource("ext_100")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 14.7, 1.75, -1.14)
-text = "AFTER"
+text = "KITCHEN"
 letter = 0.055
 paint_only = true
 
@@ -6628,7 +6625,7 @@ depth = 0.46
 top = 1.17
 face = 0.24
 holds = ["cards", "cards", "", "pens"]
-titles = ["Tenants", "Tins", "Rumors", "Ink"]
+titles = ["Tenants", "Supplies", "Reports", "Ink"]
 
 [node name="CommandFilesB" parent="Props" unique_id=533171356 instance=ExtResource("ext_27")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 19.6, 0, -2.8)
@@ -6638,7 +6635,7 @@ depth = 0.46
 top = 1.17
 face = 0.24
 holds = ["cards", "keys", "buttons", "cards"]
-titles = ["Up", "Down", "Lost", "Found"]
+titles = ["Passes", "Keys", "Lost property", "Receipts"]
 
 [node name="CommandMapWall" parent="Props" unique_id=556266069 instance=ExtResource("ext_116")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1.65, -11.28)
@@ -6675,7 +6672,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14, 
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 12.9, 0, 13.2)
 prompt = "Look for your size"
 noise = "rustle"
-says = ["Forty pairs. They went on without them.", "One pair is wet.", "These would fit you. Better not."]
+says = ["There are forty pairs.", "None of them fit you.", "One pair is wet."]
 size = Vector3(1.1, 0.6, 0.7)
 at = Vector3(0, 0.3, 0)
 
@@ -6855,26 +6852,26 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.6, 0, 0.7)
 
 [node name="SickCot0" parent="Props" unique_id=1226275592 instance=ExtResource("ext_62")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 23.75, 0, -10.2)
-says = "Clean, tight sheets. Somebody still does this."
+says = "The sheets are clean."
 
 [node name="SickCot1" parent="Props" unique_id=1226275593 instance=ExtResource("ext_62")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 23.75, 0, -8)
-says = "The ceiling has been counted. There is a pencil mark every tenth tile."
+says = "Every tenth ceiling tile has a pencil mark."
 
 [node name="SickCot2" parent="Props" unique_id=1226275594 instance=ExtResource("ext_62")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 23.75, 0, -5.8)
 
 [node name="SickCurtains_1_1" parent="Props" unique_id=132982011 instance=ExtResource("ext_71")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.2, 0, -9.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.02, 0, -9.1)
 
 [node name="SickCurtains_1_2" parent="Props" unique_id=132982012 instance=ExtResource("ext_71")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.2, 0, -6.9000006)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.02, 0, -6.9000006)
 
 [node name="SickCouch" parent="Props" unique_id=1812391748 instance=ExtResource("ext_63")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.6, 0, -9.6)
 high = 0.74
 wide = 0.68
-says = "The paper crackles. A door, somewhere, decides against it."
+says = "The paper cover is new."
 
 [node name="SickMedicine" parent="Props" unique_id=1185329584 instance=ExtResource("ext_105")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 32.7, 0, -7.6)
@@ -7025,7 +7022,7 @@ fixed = true
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 45.7, 0, -7.5)
 prompt = "Look along the shelf"
 noise = "rustle"
-says = ["Readers, all the same. In every one somebody has drawn a window.", "The atlas falls open at the sea."]
+says = ["Forty copies of the same reader.", "An atlas from 1958."]
 size = Vector3(1.2, 1.3, 0.36)
 at = Vector3(0, 0.65, 0)
 
@@ -7040,7 +7037,7 @@ transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 45.8
 transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, 44.6, 0, -2.3)
 prompt = "Straighten the blocks"
 noise = "penthouse_chess"
-says = ["They spell nothing. Then you see they do: UP."]
+says = ["The blocks are in a row."]
 size = Vector3(1, 0.3, 0.4)
 at = Vector3(0, 0.1, 0.05)
 
@@ -7082,7 +7079,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 0, 16.85)
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.4, 0, 20.7)
 prompt = "Look along the shelf"
 noise = "rustle"
-says = ["Westerns, and one book on keeping bees.", "Every last page has been read more than the rest."]
+says = ["Westerns, and one book on keeping bees.", "The library stamps are from 1962."]
 size = Vector3(1.2, 1.3, 0.36)
 at = Vector3(0, 0.65, 0)
 
@@ -7096,7 +7093,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.6, 0, 18.2)
 transform = Transform3D(0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.4999999, 18.7, 0, 19.3)
 prompt = "Roll the ball"
 noise = "hotel_knock"
-says = ["It rolls to the wall, and comes most of the way back."]
+says = ["The ball rolls to the wall and back."]
 size = Vector3(1, 0.3, 0.4)
 at = Vector3(0, 0.1, 0.05)
 
@@ -7374,10 +7371,10 @@ size = Vector3(0.56, 0.36, 0.4)
 at = Vector3(0, 0.18, 0)
 
 [node name="KitchenRack_1_1" parent="Props" unique_id=1297883055 instance=ExtResource("ext_125")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 41.6, 0, 25.5)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 41.42, 0, 25.5)
 
 [node name="KitchenRack_2_1" parent="Props" unique_id=1297884144 instance=ExtResource("ext_125")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 44.6, 0, 25.5)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 44.42, 0, 25.5)
 
 [node name="KitchenPhone" parent="Props" unique_id=1616862888 instance=ExtResource("ext_115")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.5, 1.5, 14.1)
@@ -7405,7 +7402,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, 14.24)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, 14.2)
 prompt = "Try the ladder"
 noise = "hotel_knock"
-says = ["Seventeen rungs. The last one is worn, and the hatch above it is not.", "Cold air, and a smell of rain that has not fallen."]
+says = ["The hatch at the top is locked.", "There are seventeen rungs."]
 size = Vector3(0.6, 2, 0.3)
 at = Vector3(0, 1.1, 0.15)
 

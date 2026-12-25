@@ -71,7 +71,7 @@ func _process(delta: float) -> void:
 	rotation.y = _rest + _now + deg_to_rad(loose) * (sin(t * 0.5) * 0.6 + sin(t * 1.27) * 0.4) * signf(swing) * (-1.0 if moved else 1.0)
 	_next -= delta
 	if _next < 0.0:
-		_next = randf_range(9.0, 26.0)
+		_next = randf_range(40.0, 120.0)
 		sound("haunted_front_creak", Vector3(0, 1.4, 0), -20.0, randf_range(0.8, 1.2))
 
 

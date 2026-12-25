@@ -1,0 +1,24 @@
+[gd_scene format=4]
+; built from 5f3f0032f11486397359fd65c202e9a8 as cd15fee7e191e0736feae582742140ba
+
+[ext_resource type="Material" path="res://art/materials/suburb_concrete.tres" id="ext_1"]
+
+[sub_resource type="ArrayMesh" id="box_1"]
+lightmap_size_hint = Vector2i(178, 26)
+_surfaces = [{
+"aabb": AABB(-4.35, 1.8626451e-09, -0.08, 8.7, 0.049999997, 0.16),
+"attribute_data": PackedByteArray("6Ud/PzuxUz8DFzg7O7FTP+lHfz+e2Ek/Axc4O57YST8DFzg7xU4sP+lHfz/FTiw/Axc4Oyd2Ij/pR38/J3YiP6Qf/TwUO3E/Axc4OxQ7cT+kH/08sRN7PwMXODuxE3s/c5hDPbETez9qU5s9sRN7P3OYQz0UO3E/alObPRQ7cT/pR38/T+wEPwMXODtP7AQ/6Ud/P3Zipz4DFzg7dmKnPulHfz+KnVg+Axc4O4qdWD7pR38/2YmdPAMXODvZiZ08"),
+"format": 34359742503,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
+"material": ExtResource("ext_1"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("MzOLwMzMTD0K16M9MzOLQMzMTD0K16M9MzOLwAAAADEK16M9MzOLQAAAADEK16M9MzOLQMzMTD0K16O9MzOLwMzMTD0K16O9MzOLQAAAADEK16O9MzOLwAAAADEK16O9MzOLQMzMTD0K16M9MzOLQMzMTD0K16O9MzOLQAAAADEK16M9MzOLQAAAADEK16O9MzOLwMzMTD0K16O9MzOLwMzMTD0K16M9MzOLwAAAADEK16O9MzOLwAAAADEK16M9MzOLQMzMTD0K16M9MzOLwMzMTD0K16M9MzOLQMzMTD0K16O9MzOLwMzMTD0K16O9MzOLwAAAADEK16M9MzOLQAAAADEK16M9MzOLwAAAADEK16O9MzOLQAAAADEK16O9/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}]
+
+[node name="CasinoNeonCurb" type="StaticBody3D" unique_id=2089772493]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
+mesh = SubResource("box_1")

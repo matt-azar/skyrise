@@ -68,7 +68,7 @@ func _on_began() -> void:
 		blob.show()
 	_blade.rotation = Vector3(0, 0, -0.9)
 	sound("moby_inn_wipe", AT, -10.0, 1.3)
-	Captions.say(self, "There is no razor. There is the head of a harpoon, and he has stropped it on his boot.")
+	Captions.say(self, "There is no razor here, only the head of a harpoon.")
 	set_process(true)
 
 
@@ -100,4 +100,4 @@ func _process(delta: float) -> void:
 			if left() == 0:
 				is_lathered = false
 				fact("moby_inn_shave")
-				Captions.say(self, "“This is using Rogers’s best cutlery with a vengeance.” Smooth as a bone.")
+				Captions.say(self, "“This is using Rogers’s best cutlery with a vengeance.”")

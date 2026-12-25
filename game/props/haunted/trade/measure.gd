@@ -19,7 +19,7 @@ func _ready() -> void:
 	for foot: int in range(4, 7):
 		words("%d ft" % foot, 0.045, Vector3(0.13, FLOOR + foot * 0.3048 + 0.004, 0.075), Color("241a1c"), "serif_bold")
 	box(Vector3(0.24, 0.13, 0.004), Vector3(0, 0.95, 0.098), "#e8dfc8 r0.9")
-	_slip = words("Stand straight.\nIt is only a number.", 0.02, Vector3(0, 0.95, 0.102), Color("3a2030"), "hand")
+	_slip = words("Stand with your\nback to the post.", 0.02, Vector3(0, 0.95, 0.102), Color("3a2030"), "hand")
 	handle("Be measured", Vector3(0.7, 1.9, 0.12), Vector3(0, 1.1, 0.06), func(by: Player) -> void: measure(by.camera.global_position.y + Player.EYE_BELOW_TOP - to_global(Vector3.ZERO).y))
 
 
@@ -41,7 +41,7 @@ func _tell() -> void:
 	if house != null:
 		house.memory["inches"] = inches
 		house.tell(&"measured", {"inches": inches})
-	Captions.say(self, "%s. %s" % [_feet(), "Kindly stop crouching. It is no use." if inches < 60 else "We have that in stock."])
+	Captions.say(self, "%s." % _feet())
 
 
 func _feet() -> String:
@@ -49,7 +49,7 @@ func _feet() -> String:
 
 
 func _write() -> void:
-	_slip.text = "You: %s\nPlus two, for shoes" % _feet()
+	_slip.text = "Last measured:\n%s" % _feet()
 
 
 func capture() -> Variant:

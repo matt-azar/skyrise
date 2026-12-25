@@ -1,5 +1,5 @@
 extends PenthouseRoom
-## A bathroom scale. It weighs whoever stands on it, and once, it weighs two.
+## A bathroom scale. It weighs whoever stands on it.
 
 const ONE := 148.0
 
@@ -19,7 +19,7 @@ func _ready() -> void:
 	box(Vector3(0.004, 0.001, 0.056), Vector3(0, 0, -0.018), "pent_rust", _needle)
 	cylinder(0.006, 0.003, Vector3.ZERO, "pent_brass", _needle)
 	handle("Read the scale", Vector3(0.3, 0.08, 0.34), Vector3(0, 0.03, 0), func(_player: Player) -> void:
-		Captions.say(self, "%d pounds." % roundi(_goal) if _on else "Zero. Stand on it."))
+		Captions.say(self, "%d pounds." % roundi(_goal) if _on else "It reads zero. Stand on it to be weighed."))
 	var clock := Timer.new()
 	clock.wait_time = 0.15
 	clock.autostart = true
@@ -48,11 +48,10 @@ func _look_about() -> void:
 	_goal = 0.0
 	if now:
 		times += 1
-		# The third time, there are two of you.
-		_goal = 291.0 if times == 3 else ONE + (times % 2)
+		_goal = ONE + (times % 2)
 		var said := times
 		if await pause(1.3) and _on and times == said:
-			Captions.say(self, "291 pounds. For two, that is about right." if said == 3 else "%d pounds." % roundi(_goal))
+			Captions.say(self, "%d pounds." % roundi(_goal))
 
 
 func _process(delta: float) -> void:

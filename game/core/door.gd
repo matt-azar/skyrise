@@ -13,6 +13,9 @@ const SECONDS := 0.7
 @export var material := "wood"
 
 var is_open := false
+var opens_with := "door_open" ## Its sounds.
+var closes_with := "door_close"
+var has_handles := true
 var _hinge: AnimatableBody3D
 var _handle: Interactable
 var _tween: Tween
@@ -25,7 +28,7 @@ func _ready() -> void:
 	add_child(_hinge)
 	var size := Vector3(width - 0.01, height - 0.015, THICKNESS)
 	Blocks.add_box(_hinge, "Leaf", size, Vector3(width / 2.0, height / 2.0, 0), material)
-	for side: float in [-1.0, 1.0]:
+	for side: float in ([-1.0, 1.0] if has_handles else []):
 		Blocks.add_mesh(_hinge, "Handle", Blocks.box_mesh(Vector3(0.13, 0.02, 0.03), "metal"),
 				Vector3(width - 0.12, 1.02, side * 0.05))
 	Blocks.light_from_probes(self)
@@ -84,12 +87,12 @@ func _swing(opening: bool, angle: float, instant: bool) -> void:
 		_settle()
 		return
 	if opening:
-		Sounds.play(self, "door_open", Vector3(0, 1, 0), -9.0)
+		Sounds.play(self, opens_with, Vector3(0, 1, 0), -9.0)
 	_tween = create_tween()
 	_tween.tween_property(_hinge, "rotation:y", angle, SECONDS) \
 			.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	if not opening:
-		_tween.tween_callback(func() -> void: Sounds.play(self, "door_close", Vector3(0, 1, 0), -8.0))
+		_tween.tween_callback(func() -> void: Sounds.play(self, closes_with, Vector3(0, 1, 0), -8.0))
 	_tween.tween_callback(_settle)
 
 

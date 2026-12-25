@@ -1,11 +1,10 @@
 {
   "lines": {
     "time_up": { "voice": "af_nicole", "effect": "speaker", "speed": 0.92, "text": "Lane four, your time is up." },
-    "take_time": { "voice": "af_nicole", "effect": "speaker", "speed": 0.85, "text": "Lane four. Take your time." },
-    "shoes": { "voice": "af_nicole", "effect": "speaker", "speed": 0.92, "text": "Would whoever has the size seven shoes please bring them back. There is no hurry. There has not been for a while." },
-    "walt": { "voice": "am_michael", "effect": "speaker", "speed": 0.92, "text": "Walt to lane six. Walt, lane six. It came back again." },
-    "league": { "voice": "am_michael", "effect": "speaker", "speed": 0.92, "text": "Tuesday Night Mixed starts at seven. Late Elevator, you are still one short." },
-    "glove": { "voice": "af_nicole", "effect": "speaker", "speed": 0.92, "text": "A glove has been turned in at the shoe counter. Left hand. If you are missing a glove, or a left hand, see Dot." },
-    "tenth": { "voice": "am_michael", "effect": "speaker", "speed": 0.92, "text": "Last call for tenth frames. Last call, please. Everyone who is going to finish, finish." }
+    "shoes": { "voice": "af_nicole", "effect": "speaker", "speed": 0.92, "text": "Would whoever has the size seven shoes please return them to the counter." },
+    "walt": { "voice": "am_michael", "effect": "speaker", "speed": 0.92, "text": "Walt to lane six, please. Walt to lane six. The ball return is running." },
+    "league": { "voice": "am_michael", "effect": "speaker", "speed": 0.92, "text": "Tuesday Night Mixed starts at seven. Late Elevator, please report to the counter." },
+    "glove": { "voice": "af_nicole", "effect": "speaker", "speed": 0.92, "text": "A glove has been turned in at the shoe counter. It is a left hand glove." },
+    "tenth": { "voice": "am_michael", "effect": "speaker", "speed": 0.92, "text": "Last call. Please finish your tenth frames and return your shoes." }
   }
 }

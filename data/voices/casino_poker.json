@@ -1,0 +1,29 @@
+{
+  "lines": {
+    "deal": {"voice": "af_bella", "effect": "speaker", "text": "Cards in the air."},
+    "ante": {"voice": "af_bella", "effect": "speaker", "text": "Ante up, please."},
+    "flop": {"voice": "af_bella", "effect": "speaker", "text": "The flop."},
+    "fourth": {"voice": "af_bella", "effect": "speaker", "text": "Fourth street."},
+    "river": {"voice": "af_bella", "effect": "speaker", "text": "And the river."},
+    "check": {"voice": "af_bella", "effect": "speaker", "text": "Check."},
+    "call": {"voice": "af_bella", "effect": "speaker", "text": "Call."},
+    "raise": {"voice": "af_bella", "effect": "speaker", "text": "Raise."},
+    "fold": {"voice": "af_bella", "effect": "speaker", "text": "Fold."},
+    "all_in": {"voice": "af_bella", "effect": "speaker", "text": "All in."},
+    "draw": {"voice": "af_bella", "effect": "speaker", "text": "Cards, please. Three at most."},
+    "show": {"voice": "af_bella", "effect": "speaker", "text": "Turn them over."},
+    "yours": {"voice": "af_bella", "effect": "speaker", "text": "The pot is yours."},
+    "chair_out": {"voice": "af_bella", "effect": "speaker", "text": "That player is out."},
+    "bracelet": {"voice": "af_bella", "effect": "speaker", "text": "That was the last player. You win the table. The bracelet case is open."},
+    "no_more": {"voice": "af_bella", "effect": "speaker", "text": "No more bets."},
+    "natural": {"voice": "af_bella", "effect": "speaker", "text": "A natural."},
+    "card_player": {"voice": "af_bella", "effect": "speaker", "text": "A card for the player."},
+    "card_banker": {"voice": "af_bella", "effect": "speaker", "text": "A card for the banker."},
+    "player_wins": {"voice": "af_bella", "effect": "speaker", "text": "Player wins."},
+    "banker_wins": {"voice": "af_bella", "effect": "speaker", "text": "Banker wins."},
+    "tie": {"voice": "af_bella", "effect": "speaker", "text": "A tie."},
+    "pass": {"voice": "af_bella", "effect": "speaker", "text": "You have passed the riffle."},
+    "hat": {"voice": "af_bella", "effect": "speaker", "text": "Ten or more in the hat. Well done."},
+    "house": {"voice": "af_bella", "effect": "speaker", "text": "Three stories. The house is finished."}
+  }
+}

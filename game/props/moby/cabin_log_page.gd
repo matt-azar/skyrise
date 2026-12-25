@@ -34,7 +34,7 @@ static func spreads(count: int) -> int:
 func last_words() -> String:
 	var blank := Pequod.LOG.size() - entries.size()
 	if blank <= 0:
-		return "The log is full. It wants only the Captain's name, and he will not sign it."
+		return "The log is full. It has not been signed by the Captain."
 	if entries.is_empty():
 		return "Nothing is entered yet. Twenty-one leaves are blank."
 	return "One leaf is blank." if blank == 1 else "%s leaves are blank." % NUMBERS[mini(blank, NUMBERS.size() - 1)]
@@ -82,7 +82,7 @@ func _draw_entry(hand: Font, id: String, top: float, index: int) -> void:
 	draw_texture_rect_region(_stamps, Rect2(-98, -108, 196, 196), from, Color(STAMP_INK, 0.92))
 	draw_set_transform_matrix(get_page_transform(index))
 	draw_multiline_string(hand, Vector2(250, top + 74), String(Pequod.LOG.get(id, "")), HORIZONTAL_ALIGNMENT_LEFT, HALF - 296, 52, 4, INK)
-	draw_string(hand, Vector2(56, top + 226), "He got away." if cell == TAIL else "", HORIZONTAL_ALIGNMENT_LEFT, 170, 32, Color(INK, 0.75))
+	draw_string(hand, Vector2(56, top + 226), "Escaped." if cell == TAIL else "", HORIZONTAL_ALIGNMENT_LEFT, 170, 32, Color(INK, 0.75))
 
 
 func get_page_transform(index: int) -> Transform2D:

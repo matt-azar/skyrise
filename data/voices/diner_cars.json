@@ -1,0 +1,40 @@
+{
+  "lines": {
+    "news_1": {
+      "voice": "am_michael",
+      "effect": "radio",
+      "speed": 1.05,
+      "text": "Ten twenty-six, Friday night. Here is the news."
+    },
+    "news_2": {
+      "voice": "am_michael",
+      "effect": "radio",
+      "speed": 1.05,
+      "text": "Moscow has announced the launch of an artificial satellite. It is a steel ball twenty-three inches across, and it circles the Earth every ninety-six minutes."
+    },
+    "news_3": {
+      "voice": "am_michael",
+      "effect": "radio",
+      "speed": 1.05,
+      "text": "Radio operators on both coasts have picked up its signal."
+    },
+    "news_4": {
+      "voice": "am_michael",
+      "effect": "radio",
+      "speed": 1.05,
+      "text": "In baseball, the World Series stands at one game each between New York and Milwaukee. They play again tomorrow."
+    },
+    "news_5": {
+      "voice": "am_michael",
+      "effect": "radio",
+      "speed": 1.0,
+      "text": "The weather. Clear and cool, with a light wind from the west."
+    },
+    "news_6": {
+      "voice": "am_michael",
+      "effect": "radio",
+      "speed": 0.98,
+      "text": "The satellite may be visible from this area tonight. We will have more at eleven."
+    }
+  }
+}

@@ -1,0 +1,41 @@
+[gd_scene format=4]
+; built from a867bd9599056252392d0c77be72701f as 21381ec64479b46f302b34305993e555
+
+[ext_resource type="Material" path="res://art/materials/pent_brass.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/casino/back_lamp.gd" id="ext_2"]
+
+[sub_resource type="CylinderMesh" id="box_1"]
+lightmap_size_hint = Vector2i(7, 5)
+material = ExtResource("ext_1")
+add_uv2 = true
+top_radius = 0.085
+bottom_radius = 0.085
+height = 0.02
+radial_segments = 32
+rings = 0
+
+[sub_resource type="ArrayMesh" id="box_2"]
+lightmap_size_hint = Vector2i(14, 10)
+_surfaces = [{
+"aabb": AABB(-0.0069282036, -0.17, -0.008, 0.033124976, 0.36309838, 0.016),
+"attribute_data": PackedByteArray("XnwtP8iDAT6TXi0/mpkZPkk+8D0jufQ9l5fxParWxD3ati0/ZmbmPtu2LT/NzAw/DvrhPcXMDD8O+uE9ZmbmPs62LT/NfGg/1bYtP5DYbT+HauU9rdptPw7P5j0FgWg/27YtPzMzcz8HBuQ9MzNzP9u2LT+gsKI9KJotP/3b0j2g8vI9OImVPUlE8D3NzEw9yYs6PZqZGT6CxSw98A0CPiVJEj3NzAw/JUkSPXBm5j7OwCg9oGReP4U4Pz2amVk/JUkSPYUuYz81Ah89BgXVPSVJEj2QwaU927ZtPwAAAD9JkmQ/AAAAP5IkaT9mZuY+kiRpP83MDD8lSXI/zcwMP27bdj8AAAA/JUlyP2Zm5j7btm0/0MzMPZIkaT/NzEw9JUlyP83MTD1u23Y/0MzMPSVJcj+amRk+kiRpP5qZGT5JkmQ/yszMPQ=="),
+"format": 34359742503,
+"index_count": 108,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsACQAMAA0ACQANAAoADgAPABAADgAQABEADwAAAAMADwADABAAAwACABIAAwASABMABwAGABQABwAUABUACwAKABYACwAWABcACgANABgACgAYABYAEQAQABkAEQAZABoAEAADABMAEAATABkAGwAcAB0AGwAeABwAGwAfAB4AGwAgAB8AGwAhACAAGwAdACEAIgAjACQAIgAkACUAIgAlACYAIgAmACcAIgAnACgAIgAoACMA"),
+"material": ExtResource("ext_1"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 41,
+"vertex_data": PackedByteArray("AAAAAHsULr5vEgO8/AXjO3sULr5vEoO7gaziO9w0GT5vEoO7AAAAAJqZGT5vEgO8/AXjO3sULr5vEoO7/AXjO3sULr5vEoM7gaziO9w0GT5vEoM7gaziO9w0GT5vEoO7/AXjO3sULr5vEoM7r5SQIXsULr5vEgM8sluQIZqZGT5vEgM8gaziO9w0GT5vEoM7/AXju3sULr5vEoM7gaziu1j+GT5vEoM7/AXju3sULr5vEoM7/AXju3sULr5vEoO7gaziu1j+GT5vEoO7gaziu1j+GT5vEoM7nZrWPCNjPz5vEoO7CtejPFyPQj5vEgO8nZrWPCNjPz5vEoM7nZrWPCNjPz5vEoO7CtejPFyPQj5vEgM8nZrWPCNjPz5vEoM77iZiPJW7RT5vEoM77iZiPJW7RT5vEoO77iZiPJW7RT5vEoM7AAAAAHsULr4AAAAA/AXjO3sULr5vEoO7AAAAAHsULr5vEgO8/AXjO3sULr5vEoM7r5SQIXsULr5vEgM8/AXju3sULr5vEoM7/AXju3sULr5vEoO7CtejPFyPQj4AAAAACtejPFyPQj5vEgO8nZrWPCNjPz5vEoO7nZrWPCNjPz5vEoM7CtejPFyPQj5vEgM87iZiPJW7RT5vEoM77iZiPJW7RT5vEoO7//////9/AID//9murKbUtKT7WE7bpICz//////9/AID//9murKbUtCXR/39SWdS0V86le6BZILOk+1hO26SAsyXR/39SWdS0/3//f/9/AID/f/9//38AgFfOpXugWSCz2S7/f6ym1LSnMVmE26SAs9ku/3+sptS0AADZrlJZ1LRaBKaxoFkgs6cxWYTbpICzKuKoOzWTu6n//////38AgKi7K2L0UW6oKuKoOzWTu6n/f/9//38AgKi7K2L0UW6oVkTTnTWTu6nUHVbE9FFuqFZE0501k7upAIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/AIAAAAAA/7+qqlTV2zZI0qqqVNXbNkjSqqpU1ds2SNKqqlTV2zZI0qqqVNXbNkjSqqpU1ds2SNKqqlTV2zZI0g==")
+}]
+
+[node name="CasinoBackLamp" type="StaticBody3D" unique_id=425779436]
+script = ExtResource("ext_2")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0)
+mesh = SubResource("box_2")

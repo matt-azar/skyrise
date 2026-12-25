@@ -80,7 +80,7 @@ func _on_used(player: Player) -> void:
 	if int(stage.get(&"state")) != 0:
 		stage.call(&"stop")
 	elif not stage.call(&"play_back"):
-		Captions.say(player, "Blank tape. The table by the screen is ready for you.")
+		Captions.say(player, "The tape is blank. Record a take at the table first.")
 
 
 func _process(delta: float) -> void:

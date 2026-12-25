@@ -62,9 +62,6 @@ func _ready() -> void:
 	_light = handle("", Vector3(0.24, 0.3, 0.2), Vector3(0, 1.0, -0.06), func(_by: Player) -> void: set_lit(not lit, true))
 	handle("Next slide", Vector3(0.2, 0.14, 0.09), SLIDE + Vector3(-0.17, 0, 0), func(_by: Player) -> void: show_slide(slide + 1))
 	handle("Work the slide's lever", Vector3(0.12, 0.14, 0.09), SLIDE + Vector3(0.19, 0, 0), func(_by: Player) -> void: work())
-	HauntedHouse.behind_back(self, 23.0, Vector3(0, high, throw - 0.1), func() -> void:
-		if lit: # Somebody else wants a turn.
-			work())
 	set_lit(lit)
 
 

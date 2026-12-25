@@ -2,10 +2,10 @@ class_name MobyChapelTablet
 extends Prop
 ## A marble tablet with a black border, "masoned into the wall". The origin is its
 ## middle, on the wall. The words are painted by tools/assets/moby_chapel.py, twelve
-## tablets to a sheet.
+## tablets to a sheet. They remember the whalemen who are lost in the book.
 
 const SHEET := "res://art/pictures/moby_chapel/tablets.jpg"
-const NAMES: Array[String] = ["talbot", "eliza", "hardy", "creed", "patience", "boy", "wing", "folger", "hannah", "cook", "blank"]
+const NAMES: Array[String] = ["talbot", "eliza", "hardy", "radney", "macey", "delight", "rachel", "starbuck", "essex", "union", "blank"]
 const ACROSS := 4
 const DOWN := 3
 const SIZE := Vector2(0.86, 0.86 * 4.0 / 3.0)

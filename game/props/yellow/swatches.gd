@@ -1,13 +1,13 @@
 extends YellowProp
-## The leasing agent's book of wallpapers. There are thirteen, and they are all this one, a
-## little. The one left on top is the one on the walls, though nobody saw it go up.
+## The leasing agent's book of wallpapers. There are thirteen, all much alike. The walls
+## slowly become the one left on top.
 
 const SAMPLES: Array[Array] = [
 	["Harvest", Color(1.0, 1.0, 1.0)], ["Honey", Color(1.03, 0.97, 0.86)], ["Manila", Color(1.0, 1.02, 1.10)],
-	["Morning", Color(1.05, 1.05, 1.0)], ["Late morning", Color(1.04, 1.02, 0.92)], ["Afternoon", Color(1.05, 0.98, 0.84)],
-	["Butter", Color(1.06, 1.04, 1.02)], ["Old butter", Color(0.95, 0.98, 0.90)], ["Straw", Color(1.0, 1.0, 0.88)],
-	["Not quite cream", Color(1.05, 1.06, 1.22)], ["Lemon, resting", Color(1.0, 1.06, 0.84)], ["Waiting room", Color(0.96, 1.02, 0.98)],
-	["Harvest", Color(1.0, 1.0, 1.0)],
+	["Ivory", Color(1.05, 1.05, 1.0)], ["Maize", Color(1.04, 1.02, 0.92)], ["Amber", Color(1.05, 0.98, 0.84)],
+	["Butter", Color(1.06, 1.04, 1.02)], ["Buttermilk", Color(0.95, 0.98, 0.90)], ["Straw", Color(1.0, 1.0, 0.88)],
+	["Cream", Color(1.05, 1.06, 1.22)], ["Lemon", Color(1.0, 1.06, 0.84)], ["Sage", Color(0.96, 1.02, 0.98)],
+	["Harvest II", Color(1.0, 1.0, 1.0)],
 ]
 const SLOWLY := 45.0 # Seconds for the walls to follow.
 

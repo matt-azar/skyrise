@@ -11,8 +11,8 @@ const Disposable := preload("res://game/props/mall/west16/disposable.gd")
 const WIDE := 2.3
 const TALL := 2.5
 const CAMERA := Vector3(0, 1.32, 2.55)
-const NAMES: Array[String] = ["Thoughtful", "Lasers", "Autumn, indoors", "Fun"]
-const AFTER: Array[String] = ["A lovely likeness of the stool.", "You blinked.", "Very natural.", "They will want this one for the wallet."]
+const NAMES: Array[String] = ["Thoughtful", "Lasers", "Autumn", "Fun"]
+const AFTER: Array[String] = ["Your portrait is ready."]
 
 var backdrop := 0
 

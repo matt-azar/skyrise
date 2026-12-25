@@ -171,7 +171,7 @@ func _say(text: String) -> void:
 	_screen.text = text
 
 
-# Selling, if that is the word
+# Selling
 
 func _busy() -> bool:
 	return busy

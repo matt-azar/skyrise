@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 4f9256ef7e58bac7e94eb769c4a3c760 as 0c40d1cb9711cd5a0d176efeb55e0dfc
+; built from a99938dae5d1210f11b49586959751f1 as 0c40d1cb9711cd5a0d176efeb55e0dfc
 
 [ext_resource type="Material" path="res://art/materials/hotel_china.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/hotel/unseen_cat.gd" id="ext_2"]

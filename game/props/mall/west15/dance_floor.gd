@@ -75,7 +75,7 @@ func _next() -> void:
 		dances += 1
 		_ending = 5.6
 		sound("mall_w15_waltz_end", Vector3(0, 0.5, 0), -5.0)
-		Captions.say(self, ["That was the box step. You led very well.", "Again. This time somebody kept up.", "The floor would like to sit this one out."][mini(dances - 1, 2)], 5.0)
+		Captions.say(self, "That was the box step.", 5.0)
 		fact("box_step")
 	_show()
 

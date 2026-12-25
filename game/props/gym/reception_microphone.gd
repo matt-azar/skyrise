@@ -1,7 +1,7 @@
 class_name GymMicrophone
 extends Prop
-## Otis's microphone and his six recorded announcements. Now and then one goes
-## out by itself, and a new name on the board gets one too.
+## Otis's microphone and his six recorded announcements. A timer plays
+## the next one every few minutes.
 
 const TAPES: Array[Array] = [["GOOD EVENING", "welcome"], ["NO RUNNING", "running"], ["TOWELS", "towels"], ["BROWN SHOES", "shoes"], ["LENGTHS", "lengths"], ["CLOSING", "closing"]]
 const COLORS: Array[String] = [GymClub.WHITE, GymClub.YELLOW, GymClub.SKY, GymClub.ORANGE, GymClub.COBALT, GymClub.INK]
@@ -16,7 +16,6 @@ var _timer: Timer
 
 
 func _ready() -> void:
-	add_to_group(GymClub.LISTENERS)
 	var plate := BowlingAssembly.new()
 	var face := pivot(Vector3(0, 0.067, 0.018))
 	face.rotation.x = 0.322
@@ -50,12 +49,6 @@ func _ready() -> void:
 		_timer.start(randf_range(PAUSE.x, PAUSE.y)))
 	add_child(_timer)
 	_timer.start(randf_range(PAUSE.x, PAUSE.y))
-
-
-func heard(what: StringName, details: Dictionary) -> void:
-	if what == &"record" and details.get("beats_board", false) and is_inside_tree():
-		await get_tree().create_timer(6.0, false).timeout
-		play_line("record")
 
 
 func play_tape(which: int) -> void:

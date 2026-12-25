@@ -2,12 +2,12 @@ extends Prop
 ## The station's awards, behind a sliding glass front. Each can be taken out.
 
 const AWARDS: Array[Dictionary] = [
-	{"at": Vector3(-0.42, 1.32, 0), "title": "Golden Dusk", "for": "Best Evening, 1974. And every year since.", "kind": "star"},
-	{"at": Vector3(0.05, 1.32, 0), "title": "The Lamplighter Cup", "for": "For leaving it on.", "kind": "cup"},
-	{"at": Vector3(0.46, 1.32, 0), "title": "Steady Hand", "for": "Camera 2, for eleven years without a tremor.", "kind": "hand"},
-	{"at": Vector3(-0.42, 0.86, 0), "title": "Viewers' Choice", "for": "Chosen by a viewer.", "kind": "cup"},
-	{"at": Vector3(0.05, 0.86, 0), "title": "Silver Kettle", "for": "Soup With Marian. Third place, first helping.", "kind": "kettle"},
-	{"at": Vector3(0.46, 0.86, 0), "title": "High Score", "for": "Quiz Tower, all seasons. Awarded to Ivy. Uncollected.", "kind": "star"},
+	{"at": Vector3(-0.42, 1.32, 0), "title": "Golden Dusk", "for": "Best Evening News, 1974.", "kind": "star"},
+	{"at": Vector3(0.05, 1.32, 0), "title": "The Lamplighter Cup", "for": "Community service, 1971.", "kind": "cup"},
+	{"at": Vector3(0.46, 1.32, 0), "title": "Steady Hand", "for": "Best camera work, 1969.", "kind": "hand"},
+	{"at": Vector3(-0.42, 0.86, 0), "title": "Viewers' Choice", "for": "The Attic Window, 1973.", "kind": "cup"},
+	{"at": Vector3(0.05, 0.86, 0), "title": "Silver Kettle", "for": "Soup With Marian. Third place, 1970.", "kind": "kettle"},
+	{"at": Vector3(0.46, 0.86, 0), "title": "High Score", "for": "Quiz Tower, best game show, 1976.", "kind": "star"},
 ]
 
 var _panes: Array[Node3D] = []

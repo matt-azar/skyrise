@@ -2,7 +2,7 @@ class_name WellShaft
 extends Prop
 ## The Well itself: its water, its walls, and what is under them. It stands on
 ## level 4 with the origin on its axis. The bell and the rim above it ask it for
-## light, ripples and answers.
+## light and ripples.
 
 const GROUP := &"well_shaft"
 const HALF := Vector2(3.0, 2.7)
@@ -20,36 +20,24 @@ const LAMP_COLOR := Color(1.5, 1.42, 1.2)
 const STOREYS: Array[Array] = [
 	["5", 4.0], ["4", 0.0], ["3", -4.0], ["2", -8.0], ["L", -16.0], ["B1", -19.0], ["B2", -22.0], ["B3", -25.0],
 ]
-const RISE := 0.04
 
 var tank: Tank
 var giant: WellGiant
 ## How far the lamps below have come out of the dark, 0 to 1.
 var far_lights := 0.0
-## How many times something has knocked back.
-var answers := 0
 
-var _surface: MeshInstance3D
 var _surface_look: ShaderMaterial
 var _looks: Array[ShaderMaterial] = []
 var _lid: MeshInstance3D
 var _night: MeshInstance3D
 var _snow: MultiMeshInstance3D
 var _snow_look: ShaderMaterial
-var _bubble_look: ShaderMaterial
 var _bubbles: MultiMeshInstance3D
 var _tower: MultiMeshInstance3D
 var _tower_look: ShaderMaterial
-var _lit: Array[int] = []
 var _ring := Vector4.ZERO
-var _level: Tween
-var _answering := false
 var _riding := false
 var _deep := false
-var _until_dark := 9.0
-var _until_shadow := 0.0
-var _shade := 0.0
-var _burst := 0.0
 
 
 static func of(from: Node) -> WellShaft:
@@ -58,11 +46,10 @@ static func of(from: Node) -> WellShaft:
 
 func _ready() -> void:
 	add_to_group(GROUP)
-	_until_shadow = randf_range(80.0, 200.0)
 	await _find_tank()
 	if not is_inside_tree():
 		return
-	tank.fed.connect(func(_food: StringName) -> void: fed_at(Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0))))
+	tank.fed.connect(func(_food: StringName) -> void: ripple(Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0))))
 	_build_walls()
 	await FloorManager.breathe(self)
 	_build_trim()
@@ -138,41 +125,6 @@ func part_water(at: Vector3, radius: float) -> void:
 	_surface_look.set_shader_parameter(&"bell", Vector4(at.x, at.z, radius, 1.0 if radius > 0.0 else 0.0))
 
 
-## Something dropped in. After a while, something is said about it.
-func fed_at(at: Vector2) -> void:
-	ripple(at)
-	answer(randf_range(5.0, 8.0))
-
-
-## Three knocks from below, and the water a little higher.
-func answer(wait: float, knocks := "aquarium_well_knock") -> void:
-	if _answering:
-		return
-	_answering = true
-	await get_tree().create_timer(wait, false).timeout
-	if not is_inside_tree():
-		return
-	_answering = false
-	answers += 1
-	var player := get_tree().get_first_node_in_group(&"player") as Player
-	var ear := player.camera.global_position if player != null else global_position
-	# From straight below, wherever they are.
-	var from := to_local(ear)
-	Sounds.play(self, knocks, Vector3(from.x * 0.5, minf(from.y, SURFACE) - 5.0, from.z * 0.5), 2.0)
-	_burst = 1.0
-	ripple(Vector2.ZERO, 0.7)
-	if _level != null:
-		_level.kill()
-	_level = create_tween()
-	_level.tween_property(_surface, "position:y", SURFACE + RISE, 5.0).set_trans(Tween.TRANS_SINE)
-	_level.tween_interval(70.0)
-	_level.tween_property(_surface, "position:y", SURFACE, 25.0).set_trans(Tween.TRANS_SINE)
-
-
-func water_risen() -> float:
-	return _surface.position.y - SURFACE
-
-
 # --- Every frame ---
 
 func _process(delta: float) -> void:
@@ -191,38 +143,6 @@ func _process(delta: float) -> void:
 		if _ring.z > 9.0:
 			_ring.w = 0.0
 		_surface_look.set_shader_parameter(&"ring", _ring)
-	_burst = move_toward(_burst, 0.0, delta / 7.0)
-	_bubble_look.set_shader_parameter(&"amount", 0.12 + 0.88 * _burst)
-	if player != null:
-		_watch_windows(player, delta)
-	_dim_windows()
-
-
-## Once in a long while something fills the shaft while they are down there.
-func _watch_windows(player: Player, delta: float) -> void:
-	var at := to_local(player.global_position)
-	if _riding or giant.passing or at.y > 2.0 or absf(at.x) > 6.2 or absf(at.z) > 5.4:
-		return
-	_until_shadow -= delta
-	if _until_shadow <= 0.0:
-		_until_shadow = randf_range(420.0, 900.0)
-		shadow()
-
-
-func shadow() -> void:
-	giant.fill_shaft()
-	_burst = 0.6
-	Sounds.play(self, "aquarium_well_song", Vector3(0, -6, 0), -6.0, 0.8)
-
-
-func _dim_windows() -> void:
-	var shade := giant.shade()
-	if is_equal_approx(shade, _shade):
-		return
-	_shade = shade
-	for child: Node in tank.get_children():
-		if child is OmniLight3D:
-			(child as OmniLight3D).light_energy = 1.5 * float(tank.facts.power) * tank.brightness * (1.0 - 0.85 * shade)
 
 
 func _watch_tower(under: float, delta: float) -> void:
@@ -232,19 +152,6 @@ func _watch_tower(under: float, delta: float) -> void:
 	far_lights = move_toward(far_lights, wanted, delta / (5.0 if wanted > far_lights else 0.5))
 	_tower.visible = far_lights > 0.0
 	_tower_look.set_shader_parameter(&"seen", smoothstep(0.15, 1.0, far_lights))
-	if far_lights < 0.9:
-		return
-	_until_dark -= delta
-	if _until_dark <= 0.0:
-		_until_dark = randf_range(16.0, 38.0)
-		window_goes_dark()
-
-
-func window_goes_dark() -> void:
-	_tower_look.set_shader_parameter(&"dark", _lit.pick_random())
-	_tower_look.set_shader_parameter(&"dark_amount", 0.0)
-	create_tween().tween_method(func(amount: float) -> void:
-			_tower_look.set_shader_parameter(&"dark_amount", amount), 0.0, 1.0, 1.1)
 
 
 ## Out of the shaft there is water on every side, not only in a box.
@@ -321,7 +228,7 @@ func _build_walls() -> void:
 
 
 ## Everything fixed to the walls, in one mesh: the depth strip, the storeys'
-## names, the rungs, two pipes, and a door.
+## names, the rungs and two pipes.
 func _build_trim() -> void:
 	var kit := WellKit.new()
 	var north := -HALF.y + 0.03
@@ -339,7 +246,7 @@ func _build_trim() -> void:
 		if whole and i % 4 == 0 and absf(y - WINDOW_HEIGHT) > 0.1:
 			kit.words(str(i / 2), 0.17, Transform3D(Basis.IDENTITY, Vector3(1.32, y, north + 0.004)), WellKit.BRASS, "sign", 0.6)
 	kit.words("STREET", 0.2, Transform3D(Basis.IDENTITY, Vector3(-0.28, -15.82, north + 0.006)), WellKit.PAINT, "sign")
-	# Rungs, for whoever built it. They stop before the rock does.
+	# Rungs. They stop before the rock does.
 	for i: int in 113:
 		var y := 3.9 - i * 0.31
 		var lean := 0.0 if i < 104 else (i - 103) * 0.05
@@ -358,33 +265,7 @@ func _build_trim() -> void:
 		var rim: Array[Vector2] = [Vector2(0.86, 0.0), Vector2(0.82, 0.05), Vector2(0.72, 0.07), Vector2(0.67, 0.05), Vector2(0.67, -0.02)]
 		kit.lathe(rim, place, WellKit.BRASS, 1.0, 40)
 		kit.rivets(16, 0.785, 0.018, place * Transform3D(Basis.IDENTITY, Vector3.UP * 0.055), WellKit.BRASS)
-	_add_door(kit, Vector3(-0.3, -29.75, -HALF.y + 0.02))
-	# Bolted on where the walls end.
-	var sign_at := Transform3D(Basis(Vector3.BACK, PI + 0.05), Vector3(0.15, -33.7, -HALF.y + 0.2))
-	kit.rounded(Vector3(0.62, 0.62, 0.03), 0.01, sign_at.origin, WellKit.ENAMEL, 0.0, sign_at.basis)
-	kit.words("L", 0.42, sign_at.translated_local(Vector3(0, 0, 0.018)), Color("#12222c"), "bold")
-	kit.box(Vector3(0.05, 0.05, 1.0), sign_at.origin + Vector3(0, 0, -0.5), WellKit.IRON, 0.5)
 	_add("Trim", kit.mesh(look(preload("res://game/props/aquarium/well_thing.gdshader"))))
-
-
-## Somebody's front door, eight storeys under the street.
-func _add_door(kit: WellKit, at: Vector3) -> void:
-	var green := Color("#1f3b33")
-	var frame := Color("#7b7768")
-	kit.box(Vector3(0.12, 2.5, 0.12), at + Vector3(-0.54, 1.25, 0.03), frame)
-	kit.box(Vector3(0.12, 2.5, 0.12), at + Vector3(0.54, 1.25, 0.03), frame)
-	kit.box(Vector3(1.32, 0.16, 0.18), at + Vector3(0, 2.55, 0.05), frame)
-	kit.box(Vector3(0.96, 0.08, 0.1), at + Vector3(0, 2.11, 0.03), frame)
-	kit.box(Vector3(1.4, 0.14, 0.42), at + Vector3(0, -0.07, 0.2), Color("#4c4a44"))
-	kit.box(Vector3(0.96, 2.07, 0.05), at + Vector3(0, 1.035, 0.0), green)
-	for x: float in [-0.22, 0.22]:
-		kit.rounded(Vector3(0.32, 0.72, 0.03), 0.012, at + Vector3(x, 1.55, 0.03), green.lightened(0.06))
-		kit.rounded(Vector3(0.32, 0.6, 0.03), 0.012, at + Vector3(x, 0.5, 0.03), green.lightened(0.06))
-	kit.box(Vector3(0.96, 0.36, 0.02), at + Vector3(0, 2.32, 0.0), Color("#0a0d0d"))
-	kit.box(Vector3(0.24, 0.05, 0.02), at + Vector3(0, 0.98, 0.035), WellKit.BRASS, 1.0)
-	kit.ball(0.034, at + Vector3(0.38, 1.0, 0.08), WellKit.BRASS, 1.0)
-	kit.words("4", 0.13, Transform3D(Basis.IDENTITY, at + Vector3(0, 1.8, 0.03)), WellKit.BRASS, "serif_bold", 1.0)
-	kit.rounded(Vector3(0.7, 0.03, 0.36), 0.012, at + Vector3(0, 0.015, 0.24), Color("#5d4630"))
 
 
 func _build_surface() -> void:
@@ -395,7 +276,7 @@ func _build_surface() -> void:
 	var sheet := PlaneMesh.new()
 	sheet.size = HALF * 2.0
 	sheet.material = _surface_look
-	_surface = _add("Water", sheet, Vector3.UP * SURFACE)
+	_add("Water", sheet, Vector3.UP * SURFACE)
 	# The street would show in the shaft, far down. This is in front of it.
 	var black := look(preload("res://game/props/aquarium/well_thing.gdshader"))
 	var lid := WellKit.new().box(Vector3(HALF.x * 2.0, 0.01, HALF.y * 2.0), Vector3.ZERO, Color.BLACK)
@@ -437,8 +318,6 @@ func _build_windows() -> void:
 func _on_tapped(_player: Player, at: Vector3) -> void:
 	sound("button", at + Vector3.UP * WINDOW_HEIGHT, -12.0, 0.5)
 	tank.startle(tank.to_local(to_global(at + Vector3.UP * WINDOW_HEIGHT)))
-	if randf() < 0.4:
-		answer(randf_range(2.5, 4.0), "aquarium_well_tap")
 
 
 func _on_called(_player: Player) -> void:
@@ -479,7 +358,6 @@ func _build_drift() -> void:
 		"middle": global_position + Vector3(0.9, 0.0, -0.9), "room": Vector3(1.5, 7.2, 1.3), "drift": Vector3(0, 0.42, 0),
 		"bubble": 1.0, "amount": 0.12,
 	}, 1.2)
-	_bubble_look = _bubbles.multimesh.mesh.surface_get_material(0) as ShaderMaterial
 
 
 ## A tower like this one, hanging point down, with some of its lamps on.
@@ -507,8 +385,6 @@ func _build_tower() -> void:
 					var warm := Color(1.0, 0.72, 0.36).lerp(Color(0.85, 0.85, 0.8), dice.randf() * 0.4) * dice.randf_range(0.9, 2.2)
 					if storey in [4, 5]:
 						warm = Color(0.15, 0.8, 0.85) * dice.randf_range(1.2, 1.9)
-					if side == 0 and storey > 1 and storey < 18:
-						_lit.append(lights.size())
 					lights.append(Color(warm.r, warm.g, warm.b, dice.randf()))
 	places.append(Transform3D(Basis.from_scale(Vector3(1.8, 1.8, 1)), Vector3(0, -97, 0)))
 	lights.append(Color(2.2, 0.12, 0.08, 2.0))

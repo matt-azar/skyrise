@@ -52,7 +52,7 @@ def keeper():
         for x in range(-20, 380, 40):
             s.dot(x + i * 20, 352 + i * 22, 24, c)
         s.box(0, 352 + i * 22, W, 480, c)
-    s.text("THE KEEPER", 390, 42, CREAM); s.foot("He keeps the light. Something keeps him.")
+    s.text("THE KEEPER", 390, 42, CREAM); s.foot("Sundays at nine")
     return s
 
 
@@ -63,7 +63,7 @@ def room():
     for i, c in enumerate((NAVY, CREAM, TEAL, INK)):
         s.box(80 + i * 16, 70 + i * 20, 260 - i * 16, 330 - i * 4, c)
     s.dot(196, 230, 5, MUSTARD)
-    s.box(0, 345, W, H, NAVY); s.text("NAME THAT ROOM", 384, 36, CREAM); s.foot("You are in it now.")
+    s.box(0, 345, W, H, NAVY); s.text("NAME THAT ROOM", 384, 36, CREAM); s.foot("Weeknights at seven thirty")
     return s
 
 
@@ -80,7 +80,7 @@ def button():
             for a, b in ((-3, -3), (3, -3), (-3, 3), (3, 3)):
                 s.dot(x + e + a, 176 + b, 1.6, "#9a98a0")
         s.box(x - 13, 200, x + 13, 207, RUST)
-    s.box(0, 340, W, H, RUST); s.text("THE BUTTON HOUR", 382, 36, CREAM); s.foot("Twelve episodes. Or so.")
+    s.box(0, 340, W, H, RUST); s.text("THE BUTTON HOUR", 382, 36, CREAM); s.foot("Saturday mornings at ten")
     return s
 
 
@@ -94,7 +94,7 @@ def orbit():
     for x in range(80, 270, 24):
         s.dot(x, 188, 5, MUSTARD)
     s.shape([(130, 214), (200, 214), (250, 340), (80, 340)], "#24365a")
-    s.box(0, 345, W, H, INK); s.text("ORBIT NINE", 384, 44, CREAM); s.foot("The other eight are fine.")
+    s.box(0, 345, W, H, INK); s.text("ORBIT NINE", 384, 44, CREAM); s.foot("Fridays at eight")
     return s
 
 
@@ -107,7 +107,7 @@ def last():
     for r in range(24):
         for k in range(6):
             s.box(130 + k * 14, 72 + r * 12, 138 + k * 14, 78 + r * 12, "#ffd890" if (r, k) == (3, 3) else "#1c2030")
-    s.box(0, 346, W, H, INK); s.text("LAST FLOOR", 384, 44, ORANGE); s.foot("Going up?")
+    s.box(0, 346, W, H, INK); s.text("LAST FLOOR", 384, 44, ORANGE); s.foot("Coming this fall")
     return s
 
 
@@ -116,7 +116,7 @@ def evening():
     s.box(0, 0, W, 210, NAVY); s.dot(170, 190, 86, ORANGE); s.box(0, 210, W, 320, CREAM)
     for i, c in enumerate((ORANGE, MUSTARD, TEAL)):
         s.box(0, 232 + i * 30, W, 254 + i * 30, c)
-    s.text("EVENING", 345, 50, NAVY); s.text("EDITION", 392, 50, NAVY); s.foot("Tonight at six. It is nearly six.", NAVY)
+    s.text("EVENING", 345, 50, NAVY); s.text("EDITION", 392, 50, NAVY); s.foot("Every night at six", NAVY)
     return s
 
 

@@ -15,7 +15,7 @@ func _ready() -> void:
 		game.verb = "Shake it"
 		game.on_use = func(by: Player) -> void:
 			Sounds.play(by.camera, "ice_drop", Vector3(0, -0.2, -0.4), -12.0, 0.6)
-			Captions.say(by, ["One player piece. The rules say that is all there should be.", "Ages 9 and up. Two to three players, or one.", "Something in the box is counting."].pick_random())
+			Captions.say(by, "Ages 9 and up. Two or three players.")
 		Hands.of(player).take(game))
 
 

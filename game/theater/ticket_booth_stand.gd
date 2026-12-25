@@ -1,9 +1,7 @@
 extends Prop
 ## The brass box by the auditorium door. It takes tickets and keeps count.
 
-const HOUSE := 143 # One short of every seat.
-
-var inside := HOUSE
+var inside := 0
 
 var _count: Label3D
 var _slot: Interactable
@@ -21,16 +19,14 @@ func _ready() -> void:
 
 func _use(player: Player) -> void:
 	if not Hands.has(self, "ticket"):
-		Captions.say(self, "Tickets, please." if inside == HOUSE else "The box has your ticket. It rattles.")
+		Captions.say(self, "Buy a ticket at the box office first.")
 		return
 	Hands.of(player).discard()
 	Hands.of(player).take(TicketBooth.ticket(true))
 	sound("splice", Vector3(0, 1.05, 0), -4.0)
 	sound("foley_ratchet", Vector3(0, 0.7, 0), -14.0, 1.6)
 	fact("ticket_torn")
-	if inside == HOUSE:
-		inside += 1
-		Captions.say(self, "144 in the house. Every seat is taken.")
+	inside += 1
 	_update()
 
 

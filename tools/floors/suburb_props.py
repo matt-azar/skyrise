@@ -416,7 +416,7 @@ def furnish(put, who):
         up("desk_chair", "suburb_chair", -18.4, 4.5, 180)
         up("homework", "document", -18.4, 3.98, 6, 0.756, text="suburb/homework")
         up("height_marks", "suburb_height_marks", -14.8, 7.4, 0)
-        up("unmarked_words", "suburb_label", -18.85, 13.34, 180, 0, lines=[["PLEASE KNOCK", 0.035, 0.7, 1.5, 0.01, "#6a6258"]][0:0])
+        up("unmarked_words", "suburb_label", -18.85, 13.34, 180, 0, lines=[])
     else:
         up("moving_box", "suburb_moving_box", -17.0, 5.6, 40)
         up("cartons", "suburb_cartons", -16.2, 4.1, 0)
@@ -447,7 +447,7 @@ def street(props, on):
     for number, x, z, yaw in (("4", 2.75, 3.4, 0), ("6", -5.55, 9.15, 90), ("8", 5.3, 7.85, 270), ("10", 3.4, -8.95, 0)): put("mailbox_" + number, "suburb_mailbox", x, z, yaw, address=number, letter="suburb/letter_" + number)
     for i, (x, z) in enumerate(((-4.75, 5.2), (4.9, 11.6), (-6.4, -9.1), (9.2, -9.2))): put(f"street_lamp_{i + 1}", "suburb_street_lamp", x, z, lamp_id=f"street_{i + 1}")
     put("porch_lantern", "suburb_lantern", 1.12, 1.41, 0, 1.75, lamp_id="porch_4", porch=True, energy=0.9, reach=4.0)
-    put("for_sale", "suburb_for_sale", -6.6, 6.5, 100, lines=[["FOR SALE", 0.13, 0.06, 1.33, 0.014, RED_INK, "serif_bold"], ["THE HOLLIS", 0.07, 0.06, 1.18, 0.014, "#2b2d33", "serif_bold"], ["one like this", 0.07, 0.06, 1.07, 0.014, "#2b2d33", "script"]])
+    put("for_sale", "suburb_for_sale", -6.6, 6.5, 100, lines=[["FOR SALE", 0.13, 0.06, 1.33, 0.014, RED_INK, "serif_bold"], ["THE HOLLIS", 0.07, 0.06, 1.18, 0.014, "#2b2d33", "serif_bold"], ["three bedrooms", 0.07, 0.06, 1.07, 0.014, "#2b2d33", "script"]])
     put("sale_brochure", "document", -6.37, 6.86, 100, 1.09, text="suburb/brochure")
     put("lemonade", "suburb_lemonade", 5.6, 5.4, 293)
     put("lemonade_words", "suburb_label", 5.6, 5.4, 293, lines=[["LEMONADE  5¢", 0.15, 0, 1.47, 0.312, RED_INK, "hand"]])
@@ -512,5 +512,5 @@ def street(props, on):
         P("sky_desk", "suburb_sky_desk", 0.9, 14.85, 180), P("sky_notes", "document", -0.35, 14.83, 180, 1.55, text="suburb/schedule", standing=True), P("sky_chair", "suburb_chair", 19.3, 14.25, 270),
         P("trolley", "suburb_trolley", 0, 14.85, 180),
         *[P(f"back_light_{i + 1}", "suburb_light", x, 14.3, 0, lamp_id=f"gallery_{i + 1}", bare=True, kept=True, height=3.1, energy=1.3, reach=6.0, switch_at=[0.5, 1.2, 0.54], switch_yaw=180) for i, x in enumerate((-17.2, -9.0, 0.5, 9.0, 17.2))],
-        P("back_words", "suburb_label", 0, 13.67, 0, lines=[[w, h, x, y, 0.004, "#1d1d1f"] for w, h, x, y in (("SKY 1 OF 9", 0.22, -15.5, 1.7), ("SKY 5 OF 9", 0.22, 2.2, 1.7), ("SKY 9 OF 9", 0.22, 15.6, 1.7), ("EVENING SIDE", 0.14, -10.5, 1.8), ("THIS WAY UP", 0.14, 10.6, 1.8), ("DO NOT KNOCK", 0.09, 4.4, 1.35))]),
+        P("back_words", "suburb_label", 0, 13.67, 0, lines=[[w, h, x, y, 0.004, "#1d1d1f"] for w, h, x, y in (("SKY 1 OF 9", 0.22, -15.5, 1.7), ("SKY 5 OF 9", 0.22, 2.2, 1.7), ("SKY 9 OF 9", 0.22, 15.6, 1.7), ("EVENING SIDE", 0.14, -10.5, 1.8), ("THIS WAY UP", 0.14, 10.6, 1.8), ("KEEP DRY", 0.09, 4.4, 1.35))]),
     ))

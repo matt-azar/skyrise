@@ -8,106 +8,105 @@
     "time_again": {
       "voice": "af_nicole",
       "effect": "phone",
-      "text": "At the tone, the time will still be nine-forty."
+      "text": "At the tone, the time will be nine-forty."
     },
     "ivy_phone": {
       "voice": "af_heart",
       "effect": "phone",
-      "text": "Hello? Oh, good, it's you. I'm on the way up. The elevator is being very thorough. Don't let them clear my plate.",
+      "text": "Harlow residence. I'm sorry, Mrs. Harlow is out. She left for dinner at nine.",
       "speed": 0.95
     },
     "ivy_again": {
       "voice": "af_heart",
       "effect": "phone",
-      "text": "Still on the way up. It's a lovely building. I had no idea there was so much of it.",
+      "text": "Harlow residence. Mrs. Harlow is not back yet. May I take a message?",
       "speed": 0.95
     },
     "food_menu": {
       "voice": "am_michael",
       "effect": "phone",
-      "text": "Thank you for calling the level three food court. For noodles, press one. For pizza, press two. For somebody, press three."
+      "text": "Thank you for calling the food court. For noodles, press one. For pizza, press two. For the manager, press three."
     },
     "food_1": {
       "voice": "am_michael",
       "effect": "phone",
-      "text": "Noodles. Your order is ready. It has been ready for some time."
+      "text": "Noodles. Your order will be ready in ten minutes."
     },
     "food_2": {
       "voice": "am_michael",
       "effect": "phone",
-      "text": "Pizza. We are baking one now, on the chance."
+      "text": "Pizza. We can have one ready in fifteen minutes."
     },
     "food_3": {
       "voice": "am_michael",
       "effect": "phone",
-      "text": "I'm sorry. We are out of somebody. We expect more on Thursday."
+      "text": "I'm sorry, the manager is not in tonight. Please call again tomorrow."
     },
     "own": {
       "voice": "bf_emma",
       "effect": "phone",
-      "text": "Voss residence. I'm afraid the line is in use. By you, I believe."
+      "text": "Voss residence. The line is busy. Please hang up and call again."
     },
     "operator": {
       "voice": "af_bella",
       "effect": "phone",
-      "text": "Operator. I have a party on the line for you. It has been on the line since nineteen thirty-one."
+      "text": "Operator. You can dial that number yourself. The list is beside the telephone."
     },
     "safe_company": {
       "voice": "am_onyx",
       "effect": "phone",
-      "text": "Hallam Safe and Vault. If you have forgotten your numbers: first the hour, then the minutes, then however many are left."
+      "text": "Hallam Safe and Vault. Our card says that your combination is the hour, then the minutes, then the number of windows left."
     },
     "weather": {
       "voice": "bf_emma",
       "effect": "phone",
-      "text": "Tonight, blue. Tomorrow, tonight. Winds light, and coming from behind the books."
+      "text": "Tonight, clear. Tomorrow, clear. Light winds from the north."
     },
     "elevator": {
       "voice": "am_michael",
       "effect": "phone",
-      "text": "Thank you for calling elevator service. Your car is not out of order. It is waiting. There is a difference."
+      "text": "Thank you for calling elevator service. Your car was inspected this month and is in working order."
     },
     "story": {
       "voice": "bf_emma",
       "effect": "phone",
-      "text": "Bedtime story, number nine. Once there was a very tall house, and everybody in it was asleep but one. The end.",
+      "text": "Bedtime story, number nine. Once there was a lamplighter who lived in a tall house. When every lamp was lit, he went home to bed.",
       "speed": 0.9
     },
     "arcade": {
       "voice": "am_puck",
       "effect": "phone",
-      "text": "Idle Hour high score line. In first place, Ivy, level twelve. In second place, nobody. In third place, you."
+      "text": "Idle Hour high score line. In first place, level twelve. In second place, level nine. In third place, level seven."
     },
     "wrong_number": {
       "voice": "af_nicole",
       "effect": "phone",
-      "text": "The number you have dialed is no longer lit. Please hang up, and look out the window."
+      "text": "The number you have dialed is not in service. Please hang up and try again."
     },
     "message_1": {
       "voice": "af_heart",
       "effect": "tape",
-      "text": "A., it's Ivy. I'm just leaving. Put the kettle on, or the champagne. Whichever is nearer.",
-      "say": "Ay, it's Ivy. I'm just leaving. Put the kettle on, or the champagne. Whichever is nearer."
+      "text": "Hello, it's Edith. I'm leaving now. I should be there by half past nine."
     },
     "message_2": {
       "voice": "af_heart",
       "effect": "tape",
-      "text": "Me again. I'm in the lobby. There's nobody at the desk, so I've signed in for both of us."
+      "text": "It's Edith again. I'm in the lobby. There is nobody at the desk, so I signed myself in."
     },
     "message_3": {
       "voice": "af_heart",
       "effect": "tape",
-      "text": "The elevator's here. I forgot to ask which floor you're on. Never mind. It seems to know."
+      "text": "The elevator is here. You didn't tell me which floor you're on. I'll try eighty."
     },
     "message_4": {
       "voice": "af_heart",
       "effect": "tape",
-      "text": "Funny thing. I've counted the floors twice now, and there are more of them going up than coming down."
+      "text": "I got out at the wrong floor. I'm going to wait for the next car."
     },
     "message_5": {
       "voice": "af_heart",
       "effect": "tape",
-      "text": "I'm just outside. All your lights are on. It's nine-forty, so I'm not late. Shall I come up, or are you coming down?",
+      "text": "It's nine-forty, and I'm across the street. Your lights are on, but nobody answered the bell. I'll telephone tomorrow.",
       "speed": 0.92
     }
   }

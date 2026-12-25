@@ -113,8 +113,6 @@ func _use_hook(player: Player, number: String) -> void:
 		var key := release(number)
 		sound("hotel_key", _hooks[number].position, -8.0, randf_range(0.95, 1.08))
 		Hands.of(player).take(key)
-		if number == "2513":
-			Captions.say(self, "Cold, and a little damp.")
 		_look_after()
 	elif Hands.has(self, "room_key:" + number):
 		Hands.of(player).discard()
@@ -188,4 +186,4 @@ func _make_tea() -> void:
 	cylinder(0.032, 0.001, at + Vector3(0, 0.0465, 0), "#5a2c10 r0.1")
 	tube([at + Vector3(0.036, 0.048, 0), at + Vector3(0.055, 0.044, 0), at + Vector3(0.053, 0.026, 0), at + Vector3(0.032, 0.02, 0)], 0.003, "hotel_china")
 	handle("Feel the cup", Vector3(0.14, 0.09, 0.14), at + Vector3(0, 0.04, 0), func(_player: Player) -> void:
-		Captions.say(self, "Tea. Still warm."))
+		Captions.say(self, "The tea is still warm."))

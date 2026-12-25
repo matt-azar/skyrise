@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 1a5d1aaca1fbc2aa316f3fc5618c293c as d217fa02a051607e6600d52b9c20ca41
+
+[ext_resource type="Script" path="res://game/props/diner/signs_neon.gd" id="ext_1"]
+
+[node name="DinerSignsNeon" type="StaticBody3D" unique_id=2115186394]
+script = ExtResource("ext_1")

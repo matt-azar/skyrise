@@ -14,12 +14,9 @@ const REST := Transform3D(Basis(Vector3(0, 0, 1), 0.02), Vector3(0.475, 0.935, 0
 const BREAKS: Array[float] = [0.0, 0.012, -0.012]
 const BREAK_NAMES: Array[String] = ["Level", "Breaks left", "Breaks right"]
 const PORT := Vector3(-0.381, 0.03, -1.93)
-const CLOSE_CALLS: Array[String] = ["Lipped out.", "The cup considered it.", "In, then not in."]
 const PRAISE: Dictionary[int, String] = {
-	3: "Three in a row. The carpet has a groove worn in it.", 7: "Seven. Somebody would be clapping.",
-	11: "Eleven. That ties the best of H. Brandt.", 12: "Twelve. He never told anyone he stopped at eleven.",
-	18: "Eighteen. A whole round of ones.", 25: "Twenty-five. The pencil on the card has moved.",
-	26: "Twenty-six. That ties I.V.", 27: "Twenty-seven. The card has run out of room."}
+	3: "Three in a row.", 7: "Seven in a row.", 11: "Eleven. That ties H. Brandt.", 12: "Twelve in a row.",
+	18: "Eighteen in a row.", 26: "Twenty-six in a row."}
 
 var streak := 0
 
@@ -272,9 +269,9 @@ func settle(result: Office80Putt.Result, lipped: bool) -> void:
 	else:
 		if lipped:
 			sound("office80_cup_lip", _putt.at, -5.0)
-			Captions.say(self, CLOSE_CALLS.pick_random(), 1.8)
+			Captions.say(self, "Lipped out.", 1.8)
 		elif streak >= 5:
-			Captions.say(self, "%d. Then the carpet remembered it was carpet." % streak)
+			Captions.say(self, "You made %d in a row." % streak)
 		if result == Office80Putt.Result.LONG:
 			sound("office80_ball_tock", Vector3(_putt.at.x, 0.06, -1.95), -4.0, 0.8)
 		streak = 0

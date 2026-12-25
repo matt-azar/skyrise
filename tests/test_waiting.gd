@@ -117,8 +117,8 @@ func test_a_matter_from_a_number_to_the_drawer() -> void:
 	check(Hands.has(self, "waiting_folder"), "the folder is in hand")
 	await _speak_at(3)
 	equal(bureau.step(), "form", "a blank form isn't enough")
-	await _fill(["I never said goodbye", 2, 2, "Someone"])
-	equal(bureau.memory.answers["1"], {"0": "I never said goodbye", "1": "Longer than I've admitted", "2": "Only at night", "3": "Someone"}, "form 1")
+	await _fill(["A fence on Garfield Street", 2, 2, "Someone"])
+	equal(bureau.memory.answers["1"], {"0": "A fence on Garfield Street", "1": "One to ten years", "2": "It has a deadline", "3": "Someone"}, "form 1")
 	await _speak_at(3)
 	equal(bureau.step(), "photo", "window 3 is done")
 	check(Hands.has(self, "waiting_folder"), "the folder comes back")
@@ -136,9 +136,9 @@ func test_a_matter_from_a_number_to_the_drawer() -> void:
 		await wait_until(func() -> bool: return not stamps.get(&"_busy"), 6.0, "a stamp")
 	check(bureau.has_stamps(), "three stamps are on the sheet")
 	await _go(6.2, 8.9)
-	await _use("Plant1", "Ask it to witness")
+	await _use("Plant1", "Use the plant as a witness")
 	check(not bureau.memory.get("witness", false), "plastic can't witness")
-	await _use("Plant6", "Ask it to witness")
+	await _use("Plant6", "Use the plant as a witness")
 	await wait_until(func() -> bool: return bureau.memory.get("witness", false), 6.0, "the living witness")
 	await _speak_at(6)
 	equal(bureau.step(), "again", "another number")
@@ -182,7 +182,7 @@ func test_a_matter_from_a_number_to_the_drawer() -> void:
 	for i: int in range(1, 9):
 		check(_window(i)._wanted > 0.9, "window %d stays open" % i)
 	var bank := _prop("DrawersW2") as WaitingDrawers
-	check("I never said goodbye" in bank.slip_in(WaitingDrawers.MINE.z * WaitingDrawers.COLUMNS + WaitingDrawers.MINE.y), "it is in the drawer")
+	check("A fence on Garfield Street" in bank.slip_in(WaitingDrawers.MINE.z * WaitingDrawers.COLUMNS + WaitingDrawers.MINE.y), "it is in the drawer")
 	_save()
 	await start_game(false)
 	await ride_to(LEVEL)
@@ -298,7 +298,7 @@ func test_every_lost_thing_can_be_picked_up() -> void:
 func test_the_file_on_the_visitor() -> void:
 	await _enter()
 	await _go(-0.2, -9.4, 0.0)
-	await _use("Record", "Read the file on you")
+	await _use("Record", "Read the file")
 	check(game.player.station is WaitingReader, "it opens")
 	for i: int in 3:
 		await press(&"right")

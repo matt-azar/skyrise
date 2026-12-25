@@ -1,8 +1,8 @@
 extends Prop
-## The visitors' book. Whoever signs is not the last to sign.
+## The visitors' book, with a line for each time the player has signed.
 
-const ROWS: Array[Array] = [["Name", "In", "Out", "To see"], ["Marguerite L.", "7:05", "7:40", "the view"], ["Two from 17", "7:20", "7:21", "wrong floor"], ["Oda B.", "8:00", "", "on watch"],
-	["R. Sands", "8:15", "8:50", "their own desk"], ["IVY", "8:16", "", "R. Sands"]]
+const ROWS: Array[Array] = [["Name", "In", "Out", "To see"], ["Marguerite L.", "7:05", "7:40", "E. Pruitt"], ["J. Hahn", "7:20", "7:55", "Lost property"], ["Oda B.", "8:00", "8:30", "Lamp deck"],
+	["R. Sands", "8:15", "8:50", "Workshop"], ["T. Bell", "8:16", "8:45", "Training"]]
 const MOST := 9
 
 ## The times when somebody signed, such as "9:40".
@@ -38,7 +38,7 @@ func sign_in() -> void:
 	if signed_at.size() > 20:
 		signed_at.pop_front()
 	sound("security_gate_pen", _pen.position, -8.0)
-	Captions.say(self, "Signed. Welcome to Building Security." if signed_at.size() == 1 else "Signed again. You are being very thorough.")
+	Captions.say(self, "You signed the book.")
 	var home := _pen.position
 	var write := create_tween().set_trans(Tween.TRANS_SINE)
 	write.tween_property(_pen, "position", Vector3(-0.02, 0.06, 0.06), 0.2)
@@ -52,8 +52,7 @@ func sign_in() -> void:
 func _write() -> void:
 	var rows: Array = ROWS.duplicate()
 	for time: String in signed_at:
-		rows.append(["You", time, "", "it"])
-		rows.append(["IVY", time, "", "you"])
+		rows.append(["You", time, "", "Visiting"])
 	while rows.size() > MOST:
 		rows.remove_at(1)
 	_book.data = {"name": "the visitors' book", "style": "letter", "size": [0.42, 0.3], "pages": [[{"title": "Visitors", "points": 42}, {"line": true}, {"points": 25, "columns": rows}]]}

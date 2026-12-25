@@ -148,7 +148,7 @@ for path in sorted(HERE.glob("moby_*.py")):
     shots += [{**v, "name": f"moby_{area}_{v['name']}"} for v in getattr(module, "VIEWS", [])]
 for area, props in kits.items():
     if props:
-        wprops(f"moby_{area}", props)
+        wprops(f"moby_{area}", props, apart=True)
 for n, name in enumerate(NAMES):
     stop(53 + n, name, FLOOR, n)
 path = R / "data/building.json"

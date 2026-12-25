@@ -2,12 +2,12 @@ extends Prop
 ## Bottles of tonic to take down, splash on and put back.
 
 const TONICS: Array[Array] = [
-	["Merrow's Bay Water", "#2f6a58 r0.1 a0.85", "Salt, cloves, and a harbor early in the day."],
-	["Dr. Pell's Restorative", "#8a4a1c r0.1 a0.88", "It stings. For a moment you remember a telephone number."],
-	["Violet Hour", "#5a3a78 r0.1 a0.85", "Violets, and under them, cold stone."],
-	["Old Lamplight", "#b8862c r0.1 a0.85", "Paraffin and oranges. The room seems a little warmer."],
-	["Second Wind", "#a8c4c8 r0.1 a0.75", "Peppermint. Somewhere behind you, somebody else breathes in."],
-	["Gentleman's Alibi", "#201c22 r0.12", "It smells of having been somewhere else all evening."],
+	["Merrow's Bay Water", "#2f6a58 r0.1 a0.85", "It smells of cloves and bay leaves."],
+	["Dr. Pell's Restorative", "#8a4a1c r0.1 a0.88", "It stings for a moment."],
+	["Violet Hour", "#5a3a78 r0.1 a0.85", "It smells of violets."],
+	["Old Lamplight", "#b8862c r0.1 a0.85", "It smells of oranges."],
+	["Second Wind", "#a8c4c8 r0.1 a0.75", "It smells of peppermint."],
+	["Gentleman's Alibi", "#201c22 r0.12", "It smells of cigars."],
 ]
 const STEP := 0.105
 

@@ -21,7 +21,6 @@ var _handle: Interactable
 
 func _ready() -> void:
 	remember()
-	add_to_group(RadioNews.WATCHED)
 	_slats = MultiMesh.new()
 	_slats.transform_format = MultiMesh.TRANSFORM_3D
 	_slats.mesh = Blocks.box_mesh(Vector3(2.8, 0.003, 0.084), "#d8c49a r0.5")
@@ -37,10 +36,6 @@ func _ready() -> void:
 		box(Vector3(0.018, 0.012, 0.054), Vector3(x, 0, 0), "#b8532a r0.7", _rail)
 	_handle = handle("", Vector3(0.16, 0.8, 0.14), Vector3(1.27, 1.5, 0.08), func(_player: Player) -> void: _set_state((state + 1) % 3))
 	_set_state(start, true)
-
-
-func room_says() -> String:
-	return "blinds" if state == CLOSED else ""
 
 
 func capture() -> Variant:

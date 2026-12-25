@@ -144,13 +144,6 @@ func test_toys() -> void:
 	await seconds(0.6)
 	check(String(blocks.call("spelled")) != before, "the block did not turn")
 	blocks.call("restore", saved(blocks))
-	blocks.call("tidy")
-	check(blocks.call("spelled") != "IVY", "they moved while somebody stood there")
-	await stand(table, Vector3(-1.4, 0, 4.6))
-	game.player.yaw = PI
-	await settle()
-	blocks.call("tidy")
-	equal(blocks.call("spelled"), "IVY", "the blocks behind their back")
 
 
 func test_unclaimed_things() -> void:
@@ -354,7 +347,7 @@ func test_fortune_teller() -> void:
 		told[String(zora.call("choose"))] = true
 	equal(told.size(), 24, "different fortunes in 24")
 	check(told.keys().any(func(text: String) -> bool: return text.contains("second hill")), "nothing about the coaster")
-	check(told.has("You asked before. It is still true."), "she forgot being asked")
+	check(told.has("You have asked three times. The answer is yes."), "she forgot being asked")
 	# Leaving while she thinks breaks nothing.
 	zora.set("asked", 30)
 	await use(zora.get_node("Ask") as Interactable, "Madame Zora")

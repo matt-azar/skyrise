@@ -63,5 +63,5 @@ func _physics_process(_delta: float) -> void:
 		if side != _came_from and absf(at.x) < 11.0 and absf(at.y) < 1.0:
 			Pier.punch(self, "fun_house")
 			sound("pier_punch", at + Vector3.UP, -6.0)
-			Captions.say(self, "You came out the other side. That's one punch on your card.")
+			Captions.say(self, "Fun house finished. Your card is punched.")
 		_came_from = 0

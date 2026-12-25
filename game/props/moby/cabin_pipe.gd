@@ -26,7 +26,7 @@ func _ready() -> void:
 			Hands.of(player).discard()
 			_return()
 			sound("moby_cabin_hiss", Vector3(0, SURFACE, 0), -4.0)
-			Captions.say(self, "“The fire hissed in the waves.” It hisses every time."))
+			Captions.say(self, "“The fire hissed in the waves.”"))
 	MobyCabinKit.enable(_throw, false)
 	MobyCabinKit.behind_back(self, 5.0, Vector3(0, SURFACE, 0), func() -> void:
 		if _out and MobyCabinKit.may_go_home(self, "moby_ahab_pipe"):
@@ -53,7 +53,7 @@ func _take(player: Player) -> void:
 	held.verb = "Smoke"
 	held.on_use = func(by: Player) -> void:
 		Sounds.play(by, "moby_cabin_puff", Vector3.UP * 1.5, -10.0)
-		Captions.say(self, ["Seawater, tar and somebody else's troubles.", "“… this smoking no longer soothes.”", "It is meant for sereneness. It doesn't seem to know that.",
+		Captions.say(self, ["The tobacco is damp and tastes of salt.", "“… this smoking no longer soothes.”", "“This thing that is meant for sereneness …”",
 				"“What business have I with this pipe?”"][_puffs % 4])
 		_puffs += 1
 	Hands.of(player).take(held)
@@ -63,7 +63,7 @@ func _take(player: Player) -> void:
 	MobyCabinKit.enable(_fish, false)
 	MobyCabinKit.enable(_throw, true)
 	sound("moby_cabin_splash", Vector3(0, SURFACE, 0), -10.0, 1.2)
-	Captions.say(self, "Still lit.")
+	Captions.say(self, "The pipe is still lit.")
 
 
 func _return() -> void:

@@ -3,10 +3,9 @@ extends Prop
 ## come from data.
 
 const SMELLS: Array[String] = [
-	"It smells of tea, and of somebody just gone.",
-	"Sweeter on this side.",
-	"It smells the way evenings used to.",
-	"Jasmine. And a little coal smoke.",
+	"It smells of jasmine tea.",
+	"The scent is stronger near the wall.",
+	"It smells of jasmine and a little of coal smoke.",
 ]
 const FOOT := 0.3
 const HALF := 0.9

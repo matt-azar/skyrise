@@ -347,7 +347,7 @@ func _board(size: Vector3) -> void:
 	box(Vector3(size.x - 0.06, size.y - 0.2, 0.006), Vector3(0, size.y / 2.0 + 0.0, 0), "#8a949a r0.3 m1")
 	for i: int in 16:
 		_flat_tube(0.006, size.x - 0.07, Vector3(0, 0.13 + i * (size.y - 0.25) / 15.0, 0.004), "chrome", self)
-	words("STAY WITH US", 0.026, Vector3(0, size.y - 0.052, 0.004), Color("#c9652a"), "round")
+	words("BRIGHT DAY", 0.026, Vector3(0, size.y - 0.052, 0.004), Color("#c9652a"), "round")
 
 
 ## A panelled leaf with a knob, hinged on its left edge.

@@ -20,7 +20,7 @@ func _ready() -> void:
 	var till := _spot(-23.0, 2.3)
 	handle("Ring the till", Vector3(0.42, 0.56, 0.4), till.origin + Vector3(0, 0.3, 0), func(_player: Player) -> void:
 		ShopKit.ring_till(self)
-		Captions.say(self, "0.00. Today is free."))
+		Captions.say(self, "Tickets are free today."))
 	var book := (load("res://game/props/document.gd") as GDScript).new() as Node3D
 	book.set(&"text", ShopKit.SHOP + "visitors")
 	book.transform = _spot(13.5, 2.33) * Transform3D(Basis.IDENTITY, Vector3(0, 0.02, 0))
@@ -106,7 +106,7 @@ func _stamp(player: Player) -> void:
 	pull.tween_property(_lever, "rotation:x", 0.0, 0.25)
 	var ticket := Hands.of(player).item as ShopTicket
 	if ticket == null:
-		Captions.say(self, "It stamps the desk. It has done that before.")
+		Captions.say(self, "Hold a ticket to stamp it.")
 		return
 	var now := Time.get_time_dict_from_system()
 	var hour := int(now.hour)

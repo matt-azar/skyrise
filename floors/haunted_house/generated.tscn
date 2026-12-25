@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from b859871968f0b74b80e8cd0395eab67f as 4b41b24116c100ae4485e4b8bb99428a
+; built from fee01a25b62aa005ec46208dfb43292a as 692c8a572057d9e470cd510689685f39
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/haunted_boards.tres" id="ext_2"]
@@ -14143,7 +14143,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.86
 
 [node name="FrontHours" parent="Props" unique_id=977742370 instance=ExtResource("ext_208")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.98, 5.72, 7.39)
-lines = ["Hours", "Always"]
+lines = ["Hours", "Day and night"]
 heights = [0.06, 0.075]
 color = "e2d8bc"
 font = "script"
@@ -14236,7 +14236,6 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.4
 
 [node name="FrontGalleryBust" parent="Props" unique_id=1473227871 instance=ExtResource("ext_152")]
 transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, 3.6, 8, 9.36)
-every = 2.5
 rooms = ["gallery"]
 face = Vector3(0, 1.38, 0)
 
@@ -14360,7 +14359,7 @@ transform = Transform3D(0.9945219, 0, -0.104528464, 0, 1, 0, 0.104528464, 0, 0.9
 [node name="FrontGalleryHat" parent="Props" unique_id=1866756478 instance=ExtResource("ext_157")]
 transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, -1, 8.354, 6.24)
 prompt = "Try on the hard hat"
-remarks = ["It fits. It is still warm.", "It is a little tight. There is a knock on it, from above."]
+remarks = ["It is a little tight."]
 noise = "hotel_coat"
 reach_size = Vector3(0.32, 0.2, 0.32)
 reach_at = Vector3(0, 0.08, 0)
@@ -14379,14 +14378,14 @@ reach = 5.0
 
 [node name="FrontGalleryDoorWords" parent="Props" unique_id=1398080612 instance=ExtResource("ext_168")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 10.72, 7.36)
-lines = ["THIS WAS A WINDOW", "please knock"]
+lines = ["HOUSE OCCUPIED", "please knock"]
 heights = [0.12, 0.13]
 color = "d8d0b8"
 font = "sign"
 
 [node name="FrontGalleryVeilPlank" parent="Props" unique_id=1831185831 instance=ExtResource("ext_168")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 9.7, 1.385)
-lines = ["she waved", "we waved back"]
+lines = ["J. Kelly", "ironworker, 1930"]
 heights = [0.14]
 font = "hand"
 veiled = true
@@ -14423,7 +14422,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 4.98, 7.86)
 
 [node name="FrontHallRavenWords" parent="Props" unique_id=961114301 instance=ExtResource("ext_199")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 5.016, 8.006)
-lines = ["HE HAS ONE WORD"]
+lines = ["RAVEN, STUFFED 1888"]
 heights = [0.014]
 color = "17100a"
 
@@ -14547,14 +14546,14 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.9,
 
 [node name="FrontHallVeilWall" parent="Props" unique_id=532463922 instance=ExtResource("ext_199")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.9, 5.78, 13.35)
-lines = ["seven at table", "one more in the glass"]
+lines = ["T. Burke, plasterer", "June 1871"]
 heights = [0.11]
 font = "hand"
 veiled = true
 
 [node name="FrontHallVeilRiser" parent="Props" unique_id=385805639 instance=ExtResource("ext_199")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 5.72, 12.86)
-lines = ["we are not lost", "we live here"]
+lines = ["the wake is held here", "when all are at rest"]
 heights = [0.13]
 font = "hand"
 veiled = true
@@ -14662,10 +14661,10 @@ standing = true
 
 [node name="FrontYardAngel" parent="Props" unique_id=1174119656 instance=ExtResource("ext_209")]
 transform = Transform3D(-0.81915206, 0, -0.5735764, 0, 1, 0, 0.5735764, 0, -0.81915206, 11, 4, 6.35)
-every = 2.0
+every = 170.0
 rooms = ["yard"]
 face = Vector3(0, 2, 0)
-remark = "You both look away. It is better at it."
+remark = "A marble angel, put up in 1880."
 
 [node name="FrontYardClutter" parent="Props" unique_id=1237870436 instance=ExtResource("ext_212")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 4, 1.6)
@@ -14713,21 +14712,21 @@ who = "reserved"
 
 [node name="FrontYardVeilWall" parent="Props" unique_id=1413600097 instance=ExtResource("ext_208")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, 6.05, 1.385)
-lines = ["THEY SAID", "THE HOUSE WOULD GO", "the house went up"]
+lines = ["LOT 14", "MERROW", "do not remove"]
 heights = [0.2, 0.2, 0.26]
 font = "hand"
 veiled = true
 
 [node name="FrontYardVeilEast" parent="Props" unique_id=1412953470 instance=ExtResource("ext_208")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 5.75, 1.385)
-lines = ["mind the angel", "she minds you"]
+lines = ["family plot", "do not dig"]
 heights = [0.17]
 font = "hand"
 veiled = true
 
 [node name="FrontYardStencil" parent="Props" unique_id=720395859 instance=ExtResource("ext_208")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8, 6.75, 1.385)
-lines = ["LEVEL 66", "LOT 14: NOT SOLD"]
+lines = ["LEVEL 66", "LOT 14"]
 heights = [0.34, 0.2]
 color = "b8b0a0"
 font = "sign"
@@ -14758,7 +14757,6 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11.
 work = "lady_1861"
 long = 0.85
 frame = "gilt"
-follows = true
 
 [node name="HousePictureMemorialWalter" parent="Props" unique_id=1803280077 instance=ExtResource("ext_236")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11.923, 6.5, 13.4)
@@ -14781,14 +14779,12 @@ frame = "walnut"
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.077, 6.25, 9)
 work = "cameron_julia"
 long = 0.55
-follows = true
 
 [node name="HousePictureOvalLady" parent="Props" unique_id=1253011044 instance=ExtResource("ext_236")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.077, 5.75, 13.6)
 work = "oval_lady"
 long = 0.4
 frame = "oval"
-follows = true
 
 [node name="HousePictureVanitas" parent="Props" unique_id=788100158 instance=ExtResource("ext_236")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.4, 5.75, -4.923)
@@ -14880,7 +14876,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 10.5, 7.577)
 work = "oval_gentleman"
 long = 0.42
 frame = "oval"
-follows = true
 
 [node name="HousePictureSibylle" parent="Props" unique_id=1508082268 instance=ExtResource("ext_236")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 9.75, 7.577)
@@ -14915,7 +14910,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.7, 9.7, -7.423)
 work = "old_lady"
 long = 0.9
 frame = "gilt"
-follows = true
 
 [node name="HousePicturePhoenix" parent="Props" unique_id=1904210595 instance=ExtResource("ext_236")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 9.7, -7.423)
@@ -14929,7 +14923,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 9.7, -7.423)
 work = "signora"
 long = 0.85
 frame = "gilt"
-follows = true
 
 [node name="HousePictureOwls" parent="Props" unique_id=17064013 instance=ExtResource("ext_236")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -17.4, 9.7, -5.077)
@@ -14985,7 +14978,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.2, 10.5, 5.077)
 work = "oval_girl"
 long = 0.42
 frame = "oval"
-follows = true
 
 [node name="HousePictureThinker" parent="Props" unique_id=620836029 instance=ExtResource("ext_236")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 9.75, 7.577)
@@ -15043,7 +15035,7 @@ text = "haunted_lab/phonograph"
 
 [node name="LabChartGriffin" parent="Props" unique_id=1468067086 instance=ExtResource("ext_261")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.45, 2.12, 1.385)
-words_said = ["The House Griffin. Guards the good spoons.", "In pencil: ours lives behind the furnace."]
+words_said = ["The House Griffin. Collected at Albany, 1886."]
 
 [node name="LabBlackboard" parent="Props" unique_id=1592144700 instance=ExtResource("ext_238")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.08, 0.92, 6.95)
@@ -15063,12 +15055,12 @@ fixed = true
 [node name="LabChartBat" parent="Props" unique_id=1678743968 instance=ExtResource("ext_261")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.84, 1.7, 6.55)
 chart = "lab_umbrella_bat"
-words_said = ["The Umbrella Bat. Generally left on trains.", "In pencil: bit Finch. Finch apologized."]
+words_said = ["The Umbrella Bat. Collected at Newark, 1889."]
 
 [node name="LabChartFish" parent="Props" unique_id=1711612275 instance=ExtResource("ext_261")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.84, 1.7, 7.4)
 chart = "lab_candlefish"
-words_said = ["The Candlefish. Reads by its own light.", "In pencil: borrowed my newspaper."]
+words_said = ["The Candlefish. Collected at Montauk, 1891."]
 
 [node name="LabSideBench" parent="Props" unique_id=1597109820 instance=ExtResource("ext_286")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.52, 0, 10.9)
@@ -15109,7 +15101,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.
 
 [node name="LabHiddenNine" parent="Props" unique_id=507002285 instance=ExtResource("ext_302")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.9, 2.1, 14.84)
-text = "Nine.|It was always nine."
+text = "Hope, nine"
 height = 0.2
 color = "8affc8"
 face = "hand"
@@ -15196,7 +15188,7 @@ face = "deco"
 
 [node name="LabCellarSignCrypt" parent="Props" unique_id=1156146445 instance=ExtResource("ext_302")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 1.6, 1.412)
-text = "CRYPT: BEHIND YOU"
+text = "CRYPT"
 height = 0.07
 color = "d8c89a"
 face = "deco"
@@ -15235,7 +15227,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.4
 
 [node name="LabCellarHiddenNiche" parent="Props" unique_id=2125246205 instance=ExtResource("ext_302")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8.6, 1.55, 7.41)
-text = "he left the trowel|so I could be finished"
+text = "left unfinished|Oct. 1886"
 height = 0.12
 color = "8affc8"
 face = "hand"
@@ -15288,7 +15280,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11.
 
 [node name="LabCellarStone1Words" parent="Props" unique_id=342071507 instance=ExtResource("ext_302")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11.655, 0.55, -0.3)
-text = "REST|IN|PEAS"
+text = "REST|IN|PAECE"
 height = 0.12
 color = "33312c"
 
@@ -15297,7 +15289,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11.
 
 [node name="LabCellarStone2Words" parent="Props" unique_id=381206900 instance=ExtResource("ext_302")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11.655, 0.45, -3.35)
-text = "BELOVED|HUBAND|MOSTLY"
+text = "BELOVED|HUBAND"
 height = 0.082
 color = "33312c"
 
@@ -15306,7 +15298,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.2
 
 [node name="LabCellarStone3Words" parent="Props" unique_id=420342293 instance=ExtResource("ext_302")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.345, 0.5, -2.6)
-text = "NOT DEAD|ONLY SLEPING"
+text = "AT REST|JUNE 31"
 height = 0.075
 color = "33312c"
 
@@ -15411,7 +15403,7 @@ fixed = true
 
 [node name="LabColdHidden" parent="Props" unique_id=1661508165 instance=ExtResource("ext_302")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -17.6, 1.7, 1.205)
-text = "we were only resting"
+text = "Hoboken|June 4, 1901"
 height = 0.17
 color = "8affc8"
 face = "hand"
@@ -15530,7 +15522,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0, -14.55)
 
 [node name="LabWineHidden" parent="Props" unique_id=510603606 instance=ExtResource("ext_302")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.45, 2.38, -14.84)
-text = "pull the eldest"
+text = "pull the 1871"
 height = 0.13
 color = "8affc8"
 face = "hand"
@@ -15563,7 +15555,7 @@ at = Vector3(0, 0.17, 0.41)
 material = "#cfc6b0 r1"
 ghost_at = Vector3(-0.3, 0, 0.62)
 peep = Vector3(0.2, 0, 0.43)
-line = "A slipper, and dust shaped like somebody lying down."
+line = "A slipper, and one marble."
 
 [node name="NurseryMobile" parent="Props" unique_id=1172008376 instance=ExtResource("ext_349")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.95, 10.36, 5.95)
@@ -15626,7 +15618,7 @@ at = Vector3(0, 0.5, 0.25)
 material = "#6a2430 r1"
 ghost_at = Vector3(0, 0, 0.55)
 peep = Vector3(0.3, 0, 0.3)
-line = "Two puppets, hanging by the neck. They were only put away."
+line = "Two puppets, hung up on their hooks."
 
 [node name="NurseryTheater" parent="Props" unique_id=201243277 instance=ExtResource("ext_359")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.545, 8.95, 8.25)
@@ -15646,7 +15638,7 @@ size = Vector3(1.06, 1.8, 0.024)
 at = Vector3(0, 1.04, 0.262)
 ghost_at = Vector3(0, 0.15, 0.1)
 peep = Vector3(0.24, 0.02, 0.3)
-line = "Eight small dresses. Each is a size bigger than the last."
+line = "Eight small dresses, in order of size."
 
 [node name="NurseryHeights" parent="Props" unique_id=1771037388 instance=ExtResource("ext_342")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.075, 8, 12.62)
@@ -15669,7 +15661,7 @@ size = Vector3(1.13, 0.34, 0.02)
 at = Vector3(0, 0.205, 0.232)
 ghost_at = Vector3(0, 0, 0.6)
 peep = Vector3(0.3, 0, 0.26)
-line = "Half a sandwich, wrapped in a page about sandwiches."
+line = "Half a sandwich, wrapped in newspaper."
 
 [node name="NurseryChalkboard" parent="Props" unique_id=492486763 instance=ExtResource("ext_326")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -16, 9.38, 14.85)
@@ -15701,7 +15693,7 @@ at = Vector3(0, 0.44, 0)
 material = "#36505a r0.6"
 ghost_at = Vector3(0, 0, 0.62)
 peep = Vector3(0.25, 0, 0.27)
-line = "A bear with one ear. He says nothing, loyally."
+line = "A bear with one ear."
 
 [node name="NurseryRug" parent="Props" unique_id=1572421518 instance=ExtResource("ext_355")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -16, 8, 9.9)
@@ -15774,8 +15766,8 @@ long = 0.72
 
 [node name="NurseryVeiledWords" parent="Props" unique_id=2071616680 instance=ExtResource("ext_363")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.85, 9.15, 6.9)
-text = "I am never
-under the bed twice"
+text = "P. Merrow
+aged 7"
 height = 0.075
 
 [node name="NurseryVeiledHands" parent="Props" unique_id=2053320391 instance=ExtResource("ext_363")]
@@ -15818,7 +15810,7 @@ at = Vector3(-0.42, 1.24, 0.48)
 material = "#b8b4a4 r0.8"
 ghost_at = Vector3(-0.3, 0.12, 0.05)
 peep = Vector3(0.1, 0, 0.62)
-line = "A tide line, at about the height of a small girl."
+line = "There is a tide line round the tub."
 
 [node name="NurseryBathCard" parent="Props" unique_id=2008975577 instance=ExtResource("ext_26")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.838, 9.45, 1.55)
@@ -15855,7 +15847,7 @@ at = Vector3(0, 0.545, 0)
 material = "#8a6c44 r1"
 ghost_at = Vector3(0, 0, 0.55)
 peep = Vector3(0.16, 0, 0.24)
-line = "Pinafores, all wet, all folded."
+line = "Pinafores, still damp."
 
 [node name="NurseryBathWashstand" parent="Props" unique_id=783086828 instance=ExtResource("ext_322")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -16.4, 8, 4.643)
@@ -15894,9 +15886,8 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.
 
 [node name="NurseryBathVeiledWords" parent="Props" unique_id=1627413575 instance=ExtResource("ext_363")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.838, 9.5, 2.9)
-text = "not out
-not out
-not out"
+text = "my boat
+goes here"
 height = 0.08
 
 [node name="NurseryBathVeiledHands" parent="Props" unique_id=1609117286 instance=ExtResource("ext_363")]
@@ -15931,7 +15922,7 @@ at = Vector3(0, 0.36, 0.56)
 material = "#d8d0bc r1"
 ghost_at = Vector3(0, 0, 0.85)
 peep = Vector3(0.18, 0, 0.6)
-line = "Seven crumbs, in a row, by size."
+line = "A few crumbs and a teaspoon."
 
 [node name="NurseryDollsMiniature" parent="Props" unique_id=837795660 instance=ExtResource("ext_332")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 8, 14.13)
@@ -16020,8 +16011,9 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.0
 
 [node name="NurseryDollsVeiledWords" parent="Props" unique_id=398610438 instance=ExtResource("ext_363")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13, 9.3, 14.85)
-text = "we counted you
-when you came in"
+text = "Constance
+Mabel
+Ada"
 height = 0.07
 
 [node name="ParlorRug" parent="Props" unique_id=882830822 instance=ExtResource("ext_391")]
@@ -16177,7 +16169,8 @@ texture = "res://art/pictures/haunted/parlor_sorrow.jpg"
 
 [node name="ParlorWords" parent="Props" unique_id=1483303879 instance=ExtResource("ext_402")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8, 7.05, 14.83)
-text = "she used her left foot"
+text = "the panel in the cabinet
+can be opened"
 height = 0.13
 lean = 2.0
 
@@ -16284,15 +16277,15 @@ veiled = true
 
 [node name="ParlorWordsWall" parent="Props" unique_id=57235255 instance=ExtResource("ext_402")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.85, 5.72, 13.75)
-text = "here, where I stopped looking"
+text = "one strip is here"
 height = 0.085
 lean = -2.0
 
 [node name="ParlorWordsPiano" parent="Props" unique_id=1880737662 instance=ExtResource("ext_402")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.32, 5.75, 5.09)
-text = "it climbs. it looks back.
-it comes down like someone
-who has changed her mind."
+text = "each line begins where
+the line before it ends,
+or one note beside it"
 height = 0.105
 lean = 1.5
 
@@ -16444,7 +16437,7 @@ texture = "res://art/pictures/haunted/sleep_adelaide_old.jpg"
 width = 0.6
 height = 0.82
 title = "Miss Adelaide Merrow, 1929"
-lines = PackedStringArray("Painted in that chair, in this room. She made the painter sit up straight, too.", "She is looking at the second chair.")
+lines = PackedStringArray("Painted in this room.")
 
 [node name="SleepPortraitYoung" parent="Props" unique_id=552901832 instance=ExtResource("ext_445")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.08, 9.95, 10.9)
@@ -16452,7 +16445,7 @@ texture = "res://art/pictures/haunted/sleep_adelaide_young.jpg"
 width = 0.42
 height = 0.86
 title = "A. Merrow, 1884"
-lines = PackedStringArray("The first funeral she conducted alone. Nobody was late.", "She has her gloves on. She is about to go to work.")
+lines = PackedStringArray("The year she took over the books.")
 
 [node name="SleepHerChair" parent="Props" unique_id=705966279 instance=ExtResource("ext_431")]
 transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, -9.75, 8, 9.35)
@@ -16466,7 +16459,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.05, 8, 10)
 [node name="SleepDecanter" parent="Props" unique_id=1479669127 instance=ExtResource("ext_419")]
 transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -8.05, 8.62, 10)
 prompt = "Pour a glass"
-lines = PackedStringArray("Sherry. It was poured for two, some time ago, and only one has gone down.", "You leave it. It isn\'t yours yet.")
+lines = PackedStringArray("It is sherry.")
 noise = "hotel_glass"
 noise_db = -16.0
 size = Vector3(0.34, 0.24, 0.34)
@@ -16550,7 +16543,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9.2
 size = Vector3(0.38, 0.2, 0.34)
 first = Vector3(0, 0.295, 0.395)
 step = Vector3(0, 0.23, 0)
-lines = PackedStringArray("Handkerchiefs with black borders. The borders get narrower toward the bottom.", "Her spectacles. Everything is a little sharper than it should be.")
+lines = PackedStringArray("Handkerchiefs with black borders.", "Her spectacles.")
 things = PackedStringArray("linen", "spectacles")
 
 [node name="SleepNightTableRight" parent="Props" unique_id=74407617 instance=ExtResource("ext_439")]
@@ -16558,7 +16551,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.7
 size = Vector3(0.38, 0.2, 0.34)
 first = Vector3(0, 0.295, 0.395)
 step = Vector3(0, 0.23, 0)
-lines = PackedStringArray("Dust, lying in the shape of a small box.", "Keys. One of them is for a door that was papered over.")
+lines = PackedStringArray("There is only dust in it.", "House keys, each with a tag.")
 things = PackedStringArray("dust", "keys")
 
 [node name="SleepBedsideBook" parent="Props" unique_id=491369820 instance=ExtResource("ext_408")]
@@ -16578,7 +16571,7 @@ shines = true
 [node name="SleepChamberPot" parent="Props" unique_id=740338790 instance=ExtResource("ext_446")]
 transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -7, 8, 13.25)
 prompt = "Look under the bed"
-lines = PackedStringArray("A chamber pot. Nobody uses it. Nobody is quite firm about this.", "The lid is on. Leave the lid on.")
+lines = PackedStringArray("A chamber pot, with its lid on.")
 noise = "hotel_china"
 noise_db = -16.0
 size = Vector3(0.32, 0.2, 0.3)
@@ -16595,7 +16588,7 @@ energy = 0.7
 [node name="SleepSilhouettes" parent="Props" unique_id=2068579258 instance=ExtResource("ext_459")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11.915, 9.75, 9.35)
 prompt = "Look at the profiles"
-lines = PackedStringArray("Three ladies in profile. Adelaide, Constance, and one with no name on the plate.", "The third one used to face the other way.")
+lines = PackedStringArray("Three ladies in profile. Adelaide, Constance, and one with no name on the plate.")
 size = Vector3(1.2, 0.5, 0.08)
 hop = 0.0
 
@@ -16616,7 +16609,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.93
 size = Vector3(0.38, 0.2, 0.34)
 first = Vector3(0, 0.295, 0.395)
 step = Vector3(0, 0.23, 0)
-lines = PackedStringArray("Candles. Enough for one night, if it is the usual length.", "Somebody\'s watch. It stopped at three.")
+lines = PackedStringArray("Candles.", "A pocket watch. It has stopped at three.")
 things = PackedStringArray("candles", "watch")
 
 [node name="SleepGuestCandle" parent="Props" unique_id=1859432880 instance=ExtResource("ext_234")]
@@ -16627,7 +16620,7 @@ shines = true
 [node name="SleepGuestGlass" parent="Props" unique_id=1297901763 instance=ExtResource("ext_469")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.04, 8.71, 14.68)
 prompt = "Drink the water"
-lines = PackedStringArray("Water. It is very cold, and the glass is still full.", "Still full.")
+lines = PackedStringArray("The water is cold.")
 noise = "slurp"
 noise_db = -18.0
 size = Vector3(0.09, 0.12, 0.09)
@@ -16636,7 +16629,7 @@ hop = 0.12
 [node name="SleepGuestBell" parent="Props" unique_id=1145422856 instance=ExtResource("ext_429")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.03, 8.71, 14.5)
 prompt = "Ring the bell"
-lines = PackedStringArray("You ring. A long way off, somebody rings back, to say they heard.", "They heard.")
+lines = PackedStringArray("It is a small brass bell.")
 noise = "hotel_lib_bell"
 size = Vector3(0.1, 0.14, 0.1)
 hop = 0.05
@@ -16664,8 +16657,8 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.9
 texture = "res://art/pictures/haunted/sleep_guest_captain.jpg"
 width = 0.44
 height = 0.55
-title = "Capt. Strake. Do not let him watch the bed."
-lines = PackedStringArray("Colonel Strake, retired. He stayed until 3:01.", "He looks as if he heard something behind you.")
+title = "Col. Strake"
+lines = PackedStringArray("Colonel Strake, retired.")
 turned = true
 
 [node name="SleepTurned2" parent="Props" unique_id=2090460293 instance=ExtResource("ext_445")]
@@ -16673,24 +16666,24 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.9
 texture = "res://art/pictures/haunted/sleep_guest_dog.jpg"
 width = 0.42
 height = 0.565
-title = "Miss Lunt and the dog. The dog died first."
-lines = PackedStringArray("Miss Ida Lunt, with her dog. The dog is looking at the door.", "The dog is still looking at the door.")
+title = "Miss Ida Lunt"
+lines = PackedStringArray("Miss Lunt, with her dog.")
 turned = true
 
 [node name="SleepTurned3" parent="Props" unique_id=2090460294 instance=ExtResource("ext_445")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.92, 9.9, 11.45)
 texture = "res://art/pictures/haunted/sleep_guest_scott.jpg"
 height = 0.4
-title = "Mr. Dell. Insured."
-lines = PackedStringArray("Mr. Dell, of the insurance company. He had a policy for this.", "It did not pay.")
+title = "Mr. Dell"
+lines = PackedStringArray("Mr. Dell, of the insurance company.")
 turned = true
 
 [node name="SleepTurned4" parent="Props" unique_id=2090460295 instance=ExtResource("ext_445")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.92, 9.9, 12.12)
 width = 0.42
 height = 0.525
-title = "The next one."
-lines = PackedStringArray("It is a mirror. The plate says: The Next One.")
+title = "Mirror"
+lines = PackedStringArray("It is a mirror.")
 turned = true
 mirror = true
 
@@ -16699,7 +16692,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.8
 size = Vector3(1.02, 0.245, 0.38)
 first = Vector3(0, 0.24, 0.455)
 step = Vector3(0, 0.257, 0)
-lines = PackedStringArray("Your things, folded. You did not bring any things.", "Dominoes. A game is laid out, and it is your turn.", "Empty. It was full when you came in. You are almost sure.")
+lines = PackedStringArray("Folded linen.", "Dominoes, laid out as if in the middle of a game.", "The drawer is empty.")
 things = PackedStringArray("linen", "bones", "dust")
 
 [node name="SleepPhonographStand" parent="Props" unique_id=1835391249 instance=ExtResource("ext_411")]
@@ -16758,8 +16751,8 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.9
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 10.15, 7.58)
 texture = "res://art/pictures/haunted/sleep_guest_reader.jpg"
 height = 0.625
-title = "Miss Vane. Still here."
-lines = PackedStringArray("Arrived in 1893, for one night. There is no line for her leaving.", "She looks well rested. It is the rest that did it.")
+title = "Miss Vane"
+lines = PackedStringArray("Miss Vane, who came to stay in 1893.")
 
 [node name="SleepWeb6" parent="Props" unique_id=1071828181 instance=ExtResource("ext_417")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.1, 11.1, 14.82)
@@ -16832,7 +16825,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15.6
 [node name="SleepGooseIron" parent="Props" unique_id=997573910 instance=ExtResource("ext_425")]
 transform = Transform3D(-0.8660254, 0, 0.50000006, 0, 1, 0, -0.50000006, 0, -0.8660254, 15.18, 8.88, 4.68)
 prompt = "Lift the flat iron"
-lines = PackedStringArray("Nine pounds, and still hot. The stove went out in 1919.", "Still hot. It presses very sharp creases in very quiet people.")
+lines = PackedStringArray("It weighs nine pounds, and it is still hot.")
 noise = "thud"
 noise_db = -16.0
 size = Vector3(0.14, 0.16, 0.24)
@@ -16841,7 +16834,7 @@ hop = 0.09
 [node name="SleepPatterns" parent="Props" unique_id=1616480914 instance=ExtResource("ext_441")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.84, 9.15, -1.75)
 prompt = "Look at the patterns"
-lines = PackedStringArray("Front, back, sleeve. There is a piece here for a third arm. It has been used.", "All cut to one size, then taken in.")
+lines = PackedStringArray("Front, back and sleeves, all cut to one size.")
 noise = "rustle"
 noise_db = -18.0
 size = Vector3(1.2, 1, 0.05)
@@ -16877,7 +16870,7 @@ height = 0.1
 [node name="SleepSpools" parent="Props" unique_id=994304737 instance=ExtResource("ext_462")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.92, 9.25, 2.35)
 prompt = "Look over the thread"
-lines = PackedStringArray("Black, blacker, widow\'s gray, second-year lilac. And one red.", "The red one is a little emptier than it was.")
+lines = PackedStringArray("Black, gray, lilac, and one red.")
 noise = "haunted_sleep_thread"
 noise_db = -14.0
 size = Vector3(1.05, 0.66, 0.12)
@@ -16886,7 +16879,7 @@ hop = 0.0
 [node name="SleepBonnets" parent="Props" unique_id=79317882 instance=ExtResource("ext_407")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15.75, 9.8, 4.925)
 prompt = "Try on a bonnet"
-lines = PackedStringArray("It fits. They were all made to fit whoever was next.", "Three bonnets and four pegs. Somebody is out.")
+lines = PackedStringArray("It fits.")
 noise = "rustle"
 noise_db = -16.0
 size = Vector3(1.5, 0.5, 0.2)
@@ -16931,7 +16924,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 10.8, -1.6)
 [node name="SleepMothballs" parent="Props" unique_id=1567728039 instance=ExtResource("ext_438")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.31, 9.37, -0.75)
 prompt = "Open the mothballs"
-lines = PackedStringArray("Mothballs. Several have been nibbled.", "The moths have been at them. They seem to have acquired the taste.")
+lines = PackedStringArray("Mothballs.")
 noise = "clink"
 noise_db = -14.0
 size = Vector3(0.14, 0.2, 0.14)
@@ -16949,70 +16942,70 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.9, 10.65, -4.9)
 [node name="StudyCaseNorth1" parent="Props" unique_id=1389915801 instance=ExtResource("ext_480")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.69, 4, -4.73)
 number = 201
-slips = [["Ladders I Have Trusted", 3.0, -0.3, "#4a3420"], ["The Patient Mortgage", 4.0, 0.3, "#5a1f1c"]]
-reads = [["haunted_study/etiquette", "Grief, and What to Wear", 3.0, 0.1, "#1c1a1a"]]
+slips = [["Ladders and Scaffolds", 3.0, -0.3, "#4a3420"], ["The Law of Mortgages", 4.0, 0.3, "#5a1f1c"]]
+reads = [["haunted_study/etiquette", "Mourning Etiquette", 3.0, 0.1, "#1c1a1a"]]
 
 [node name="StudyCaseNorth2" parent="Props" unique_id=1389915802 instance=ExtResource("ext_480")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.57, 4, -4.73)
 number = 202
-slips = [["Bells for the Buried", 4.0, -0.2, "#2a3a52"], ["Is It Raining in Here?", 2.0, 0.25, "#1f3a30"]]
-reads = [["haunted_study/lastwords", "Last Words, Corrected", 3.0, -0.1, "#4a3420"]]
+slips = [["Bell Founding", 4.0, -0.2, "#2a3a52"], ["Roofs and Gutters", 2.0, 0.25, "#1f3a30"]]
+reads = [["haunted_study/lastwords", "Last Words", 3.0, -0.1, "#4a3420"]]
 
 [node name="StudyCaseNorth3" parent="Props" unique_id=1389915803 instance=ExtResource("ext_480")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.45, 4, -4.73)
 number = 203
-slips = [["A Child's First Lawsuit", 3.0, 0.3, "#5a1f1c"], ["Weeping Made Easy", 4.0, 0.1, "#4a3420"]]
+slips = [["Law for the Householder", 3.0, 0.3, "#5a1f1c"], ["Hymns for Funerals", 4.0, 0.1, "#4a3420"]]
 reads = [["haunted_study/lodger", "The Last Lodger", 6.0, -0.1, "#1f3a30"]]
 
 [node name="StudyCaseNorth4" parent="Props" unique_id=1389915804 instance=ExtResource("ext_480")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.33, 4, -4.73)
 number = 204
-slips = [["Dust: Its Care and Feeding", 4.0, -0.3, "#8a6a3e"], ["The Widow's Arithmetic", 3.0, 0.2, "#2a3a52"]]
+slips = [["The Housemaid's Manual", 4.0, -0.3, "#8a6a3e"], ["Household Accounts", 3.0, 0.2, "#2a3a52"]]
 
 [node name="StudyCaseEast1" parent="Props" unique_id=941996955 instance=ExtResource("ext_480")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.27, 4, -3.24)
 number = 205
-slips = [["What the Bricks Heard", 4.0, 0.2, "#5a1f1c"]]
+slips = [["Bricks and Mortar", 4.0, 0.2, "#5a1f1c"]]
 reads = [["haunted_study/stones", "Verses for Stones", 3.0, -0.15, "#6b4c2c"]]
 
 [node name="StudyCaseEast2" parent="Props" unique_id=941996956 instance=ExtResource("ext_480")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.27, 4, -0.76)
 number = 206
-slips = [["Mice of Good Family", 3.0, -0.3, "#1f3a30"], ["On Closing Doors", 2.0, 0.1, "#4a3420"]]
+slips = [["Mice and Voles", 3.0, -0.3, "#1f3a30"], ["Locks and Hinges", 2.0, 0.1, "#4a3420"]]
 reads = [["haunted_study/philosophers", "Philosophers", 4.0, 0.2, "#2a3a52"]]
 
 [node name="StudyCaseEast3" parent="Props" unique_id=941996957 instance=ExtResource("ext_480")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.27, 4, 0.36)
 number = 207
-slips = [["The Lamp Was Already Lit", 4.0, 0.15, "#5a1f1c"], ["Seven Uses for an Eighth Chair", 3.0, 0.25, "#8a6a3e"]]
+slips = [["The Gas Fitter's Guide", 4.0, 0.15, "#5a1f1c"], ["Chairs and Their Makers", 3.0, 0.25, "#8a6a3e"]]
 reads = [["haunted_study/hours", "The Household, by the Hour", 3.0, -0.2, "#5a1f1c"]]
 
 [node name="StudyCaseEast4" parent="Props" unique_id=941996958 instance=ExtResource("ext_480")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.27, 4, 1.48)
 number = 208
-slips = [["Polite Fires", 3.0, 0.0, "#4a3420"]]
+slips = [["Stoves and Grates", 3.0, 0.0, "#4a3420"]]
 
 [node name="StudyCaseWest1" parent="Props" unique_id=963487281 instance=ExtResource("ext_480")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.655, 4, -3.3)
 number = 209
-slips = [["Knots for Shrouds", 3.0, 0.2, "#2a3a52"], ["The Second-Best Handles", 4.0, -0.25, "#1f3a30"]]
+slips = [["Plain Sewing", 3.0, 0.2, "#2a3a52"], ["Coffin Furniture, 1884", 4.0, -0.25, "#1f3a30"]]
 reads = [["haunted_study/wakes", "Cooking for Wakes", 4.0, 0.15, "#6e2c22"]]
 
 [node name="StudyCaseWest2" parent="Props" unique_id=963487282 instance=ExtResource("ext_480")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.655, 4, -2.18)
 number = 210
-slips = [["You Again", 4.0, 0.0, "#5a1f1c"], ["Soup for the Departed", 2.0, -0.2, "#8a6a3e"]]
-reads = [["haunted_study/house", "The House That Would Not", 3.0, 0.12, "#3a1c28"]]
+slips = [["Letters to a Niece", 4.0, 0.0, "#5a1f1c"], ["Soups and Broths", 2.0, -0.2, "#8a6a3e"]]
+reads = [["haunted_study/house", "The Merrow House", 3.0, 0.12, "#3a1c28"]]
 
 [node name="StudyCaseSouth1" parent="Props" unique_id=1585700577 instance=ExtResource("ext_480")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.86, 4, 4.73)
 number = 211
-slips = [["Portraits with the Eyes Shut", 3.0, -0.2, "#2a3a52"]]
+slips = [["Portrait Photography", 3.0, -0.2, "#2a3a52"]]
 
 [node name="StudyCaseSouth2" parent="Props" unique_id=1585700578 instance=ExtResource("ext_480")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -15.74, 4, 4.73)
 number = 212
-slips = [["Drafts, and Who They Were", 4.0, 0.2, "#4a3420"], ["Not That Drawer", 3.0, 0.3, "#5a1f1c"]]
+slips = [["Drafts and Ventilation", 4.0, 0.2, "#4a3420"], ["Cabinet Making", 3.0, 0.3, "#5a1f1c"]]
 
 [node name="StudyBookcase" parent="Props" unique_id=266131368 instance=ExtResource("ext_490")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.27, 4, -2)
@@ -17035,14 +17028,14 @@ stone = "#4c4034 r0.35 m0.7"
 
 [node name="StudyBustSeneca" parent="Props" unique_id=1981981998 instance=ExtResource("ext_478")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.5, 4, 1.24)
-motto = "who said we have time enough"
+motto = "who wrote on the shortness of life"
 target = [-12.3, -4.22]
 start = 5
 
 [node name="StudyBustThales" parent="Props" unique_id=2024215680 instance=ExtResource("ext_478")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.38, 4, 2.27)
 who = "Thales"
-motto = "who fell down a well, looking up"
+motto = "who fell in a well watching the stars"
 target = [-20.0, 0.0]
 start = 3
 stone = "#26282a r0.28"
@@ -17050,7 +17043,7 @@ stone = "#26282a r0.28"
 [node name="StudyBustMinerva" parent="Props" unique_id=1978581969 instance=ExtResource("ext_478")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.5, 4, -1.24)
 who = "Minerva"
-motto = "who never went out without her owl"
+motto = "whose bird is the owl"
 target = [-17.2, -1.4]
 start = 4
 helmet = true
@@ -17063,7 +17056,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19,
 
 [node name="StudyDesk" parent="Props" unique_id=1876462344 instance=ExtResource("ext_488")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -15.4, 4, -1.35)
-drawers = [[-0.68, 0.605, 0.39, 0.385, 0.18, 0.62, "pens", "Pens. The black one is still warm."], [-0.68, 0.4, 0.39, 0.385, 0.18, 0.62, "cards", "Black-edged cards and sealing wax. The edges get thinner toward the back, for getting over it."], [-0.68, 0.195, 0.39, 0.385, 0.18, 0.62, "letters", "Letters from the building company, unopened after the ninth."], [0.68, 0.605, 0.39, 0.385, 0.18, 0.62, "keys", "Keys. None of them is the key to the bookcase. It has no key."], [0.68, 0.4, 0.39, 0.385, 0.18, 0.62, "sweets", "More of Pip's."], [0.68, 0.195, 0.39, 0.385, 0.18, 0.62, "moths", "Moths, waiting to be put away."]]
+drawers = [[-0.68, 0.605, 0.39, 0.385, 0.18, 0.62, "pens", "Pens and spare nibs."], [-0.68, 0.4, 0.39, 0.385, 0.18, 0.62, "cards", "Black-edged cards and sealing wax."], [-0.68, 0.195, 0.39, 0.385, 0.18, 0.62, "letters", "Letters from the building company. Most have not been opened."], [0.68, 0.605, 0.39, 0.385, 0.18, 0.62, "keys", "House keys. None of them fits the bookcase."], [0.68, 0.4, 0.39, 0.385, 0.18, 0.62, "sweets", "Licorice and mints."], [0.68, 0.195, 0.39, 0.385, 0.18, 0.62, "moths", "Moths, not yet labeled."]]
 
 [node name="StudyDaybook" parent="Props" unique_id=1143600650 instance=ExtResource("ext_487")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -15.4, 4.79, -1.42)
@@ -17103,7 +17096,7 @@ width = 0.82
 height = 0.985
 title = "Miss A. Merrow, 1899"
 prompt = "Look at the portrait"
-note = "Miss A. Merrow, 1899. She did not want it painted, and it shows."
+note = "Miss A. Merrow, 1899. Painted the year she took over the firm."
 
 [node name="StudyArmchair1" parent="Props" unique_id=796749209 instance=ExtResource("ext_475")]
 transform = Transform3D(0.92718387, 0, 0.3746066, 0, 1, 0, -0.3746066, 0, 0.92718387, -18, 4, 2.75)
@@ -17120,7 +17113,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.12, 4.66, 2.28)
 [node name="StudyHaunted" parent="Props" unique_id=2010197898 instance=ExtResource("ext_477")]
 transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.9396926, -17.3, 4.66, 2.42)
 text = "haunted_study/haunted"
-title = "On Being Haunted"
+title = "On Haunted Houses"
 cloth = "#2a3a34"
 
 [node name="StudySlateTable" parent="Props" unique_id=781673922 instance=ExtResource("ext_511")]
@@ -17131,7 +17124,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.3, 4.68, 3.05)
 
 [node name="StudyCabinet" parent="Props" unique_id=1972590295 instance=ExtResource("ext_479")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.6, 4, 2.72)
-drawers = [[-0.49, 0.8, 0.225, 0.445, 0.24, 0.4, "shells", "Sea things, labeled \"From a customer.\" He had been to sea. For a while."], [0.0, 0.8, 0.225, 0.445, 0.24, 0.4, "moths", "Moths, pinned and dated. They look annoyed."], [0.49, 0.8, 0.225, 0.445, 0.24, 0.4, "eyes", "Glass eyes, in pairs. One pair is a three."], [-0.49, 0.523, 0.225, 0.445, 0.24, 0.4, "hair", "Brooches with hair in them. Every one was somebody's favorite."], [0.0, 0.523, 0.225, 0.445, 0.24, 0.4, "moth_live", "Two moths are pinned. The one in the middle is only being polite."], [0.49, 0.523, 0.225, 0.445, 0.24, 0.4, "keys", "Keys to houses that are gone. \"Just in case,\" says the label."], [-0.49, 0.246, 0.225, 0.445, 0.24, 0.4, "plates", "Coffin plates, engraved in advance. One is not finished. One says RESERVED."], [0.0, 0.246, 0.225, 0.445, 0.24, 0.4, "letters", "Thank-you letters from the bereaved. A few are from the deceased."], [0.49, 0.246, 0.225, 0.445, 0.24, 0.4, "sweets", "Licorice and mint. Eleven left."]]
+drawers = [[-0.49, 0.8, 0.225, 0.445, 0.24, 0.4, "shells", "Shells, labeled \"From Capt. Lowe, 1882.\""], [0.0, 0.8, 0.225, 0.445, 0.24, 0.4, "moths", "Moths, pinned and dated."], [0.49, 0.8, 0.225, 0.445, 0.24, 0.4, "eyes", "Glass eyes, fifteen of them."], [-0.49, 0.523, 0.225, 0.445, 0.24, 0.4, "hair", "Mourning brooches made of hair."], [0.0, 0.523, 0.225, 0.445, 0.24, 0.4, "moth_live", "Two of these moths are pinned."], [0.49, 0.523, 0.225, 0.445, 0.24, 0.4, "keys", "Keys, labeled \"Lexington Avenue, demolished.\""], [-0.49, 0.246, 0.225, 0.445, 0.24, 0.4, "plates", "Coffin plates. One is not finished."], [0.0, 0.246, 0.225, 0.445, 0.24, 0.4, "letters", "Letters of thanks from customers."], [0.49, 0.246, 0.225, 0.445, 0.24, 0.4, "sweets", "Licorice and mints."]]
 
 [node name="StudyMoths" parent="Props" unique_id=1804748972 instance=ExtResource("ext_477")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.6, 6.015, 2.45)
@@ -17160,7 +17153,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.2, 7.5, 0.5)
 
 [node name="StudyFlier" parent="Props" unique_id=1796327635 instance=ExtResource("ext_493")]
 transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -14.35, 4.822, 1.02)
-perches = [[-14.35, 0.822, 0.95, 30.0], [-18.0, 0.47, 2.8, 200.0], [-16.72, 1.217, 4.36, 170.0], [-15.75, 0.785, -0.98, -20.0], [-16.45, 0.47, 2.8, 150.0], [-12.6, 1.29, 4.42, 0.0]]
 
 [node name="StudyCurtainsWest" parent="Props" unique_id=1455615757 instance=ExtResource("ext_485")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.85, 4, 0)
@@ -17182,9 +17174,9 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.
 
 [node name="StudyWriting" parent="Props" unique_id=558655525 instance=ExtResource("ext_518")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.07, 6.55, 4.45)
-text = "she will not ask.
-sit with her
-until it strikes"
+text = "Adelaide
+sit by her bed until
+the clock strikes"
 height = 0.1
 prints = 2
 
@@ -17233,7 +17225,7 @@ width = 1.0
 height = 0.75
 frame = "pins"
 prompt = "Look at the plan"
-note = "The plan of the sixty-fifth floor. They have drawn everything but the house."
+note = "The plan of the sixty-fifth floor. The house is marked as an existing dwelling."
 
 [node name="StudySection" parent="Props" unique_id=1319358998 instance=ExtResource("ext_505")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.1, 5.85, -4.92)
@@ -17242,7 +17234,7 @@ width = 0.66
 height = 0.953
 frame = "pins"
 prompt = "Look at the plan"
-note = "The tower, cut in half. The house is where the sixty-fifth floor should be."
+note = "A section of the tower. The house is at the sixty-fifth floor."
 
 [node name="StudyBoard" parent="Props" unique_id=1791683465 instance=ExtResource("ext_476")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.08, 4.95, -2.75)
@@ -17347,79 +17339,79 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.95, 4, 11.2)
 [node name="TableChair0" parent="Props" unique_id=936913447 instance=ExtResource("ext_521")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.43, 4, 11.2)
 who = "Josiah"
-says = "The head of the table. The seat is very straight."
+says = "A straight-backed chair at the head of the table."
 
 [node name="TableChair1" parent="Props" unique_id=936913448 instance=ExtResource("ext_521")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.23, 4, 10.34)
 place = 1
 who = "Mrs. Merrow"
-says = "Somebody has stitched a lily into the cushion."
+says = "The cushion has a lily stitched on it."
 
 [node name="TableChair2" parent="Props" unique_id=936913449 instance=ExtResource("ext_521")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.93, 4, 10.34)
 place = 2
 who = "Dr. Ambrose"
-says = "It smells of carbolic."
+says = "The seat smells of carbolic soap."
 
 [node name="TableChair3" parent="Props" unique_id=936913450 instance=ExtResource("ext_521")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.63, 4, 10.34)
 place = 3
 who = "Adelaide"
-says = "The best view of both doors."
+says = "Both doors can be seen from here."
 
 [node name="TableChair4" parent="Props" unique_id=936913451 instance=ExtResource("ext_521")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.33, 4, 10.34)
 place = 4
 who = "Pip"
-says = "A book is under the cushion, to make it higher."
+says = "There is a book under the cushion to raise the seat."
 
 [node name="TableChair5" parent="Props" unique_id=936913452 instance=ExtResource("ext_521")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.03, 4, 10.34)
 place = 5
 who = "Mlle. Odile"
-says = "Your fingers start to tap on the table."
+says = "The arms of the chair are worn smooth."
 
 [node name="TableChair6" parent="Props" unique_id=936913453 instance=ExtResource("ext_521")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.73, 4, 10.34)
 place = 6
-who = "You"
-says = "It is exactly your height."
+who = "Guest"
+says = "The place is laid, and the card is for a guest."
 
 [node name="TableChair7" parent="Props" unique_id=936913454 instance=ExtResource("ext_521")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.73, 4, 12.06)
 place = 7
 who = "Mr. Finch"
-says = "From here everybody is in the picture."
+says = "A camera screw has been left on the seat."
 
 [node name="TableChair8" parent="Props" unique_id=936913455 instance=ExtResource("ext_521")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.03, 4, 12.06)
 place = 8
 who = "Uncle Obadiah"
-says = "He was always late. The seat is still cold."
+says = "The leather is hardly worn."
 
 [node name="TableChair9" parent="Props" unique_id=936913456 instance=ExtResource("ext_521")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8.33, 4, 12.06)
 place = 9
 who = "Aunt Constance"
-says = "The soup plate looks at you with disapproval."
+says = "The chair has been moved closer to the table than the others."
 
 [node name="TableChair10" parent="Props" unique_id=853372760 instance=ExtResource("ext_521")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.63, 4, 12.06)
 place = 10
 who = "The Reverend"
-says = "He asked for the place nearest the sherry."
+says = "This place is nearest the sherry."
 
 [node name="TableChair11" parent="Props" unique_id=853372761 instance=ExtResource("ext_521")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.93, 4, 12.06)
 place = 11
-who = "Ivy, if she comes"
-says = "Nobody has sat here. They always lay it anyway."
+who = "Mr. Hale"
+says = "The chair does not match the others."
 
 [node name="TableChair12" parent="Props" unique_id=853372762 instance=ExtResource("ext_521")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.23, 4, 12.06)
 place = 12
 who = "Mrs. Tansy"
-says = "Forty years, and the varnish is not worn at all."
+says = "The varnish on this chair is like new."
 
 [node name="TableSideboard" parent="Props" unique_id=1889203453 instance=ExtResource("ext_579")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4, 7.86)
@@ -17450,17 +17442,17 @@ high = 1.0
 
 [node name="TablePortrait1" parent="Props" unique_id=1987530774 instance=ExtResource("ext_576")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.09, 5.95, 10.3)
-title = "Uncle Obadiah, who was late"
+title = "Obadiah Merrow"
 
 [node name="TablePortrait2" parent="Props" unique_id=1987530775 instance=ExtResource("ext_576")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.09, 5.95, 11.5)
 work = "constance"
-title = "Aunt Constance, who was not"
+title = "Constance Merrow"
 
 [node name="TablePortrait3" parent="Props" unique_id=1987530776 instance=ExtResource("ext_576")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.09, 5.95, 12.7)
 work = "reverend"
-title = "The Reverend Thrupp, a frequent guest"
+title = "The Reverend A. Thrupp"
 
 [node name="TableGong" parent="Props" unique_id=908121851 instance=ExtResource("ext_544")]
 transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, 4.6, 4, 14)
@@ -17500,10 +17492,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 4, 8.05)
 
 [node name="TableWritingWall" parent="Props" unique_id=1948781732 instance=ExtResource("ext_583")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.5, 5.75, 14.83)
-text = "She
-never
-sat
-down."
+text = "E. Tansy
+set this table
+1871 to 1911"
 height = 0.17
 
 [node name="TableWeb1" parent="Props" unique_id=908685503 instance=ExtResource("ext_582")]
@@ -17708,9 +17699,9 @@ standing = true
 
 [node name="TableKitchenWriting" parent="Props" unique_id=417549402 instance=ExtResource("ext_583")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.83, 5.7, -2)
-text = "It is on the hob.
-It has been on the hob
-since 1911."
+text = "Stock pot:
+skim it daily,
+top it up at night"
 height = 0.13
 
 [node name="TableKitchenBracket1" parent="Props" unique_id=1074425827 instance=ExtResource("ext_233")]
@@ -17912,27 +17903,27 @@ title = "EVERGREEN HILL, A GOOD YEAR"
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.6, 5.75, -5.08)
 text = "JOSIAH MERROW
 1829 to 1899"
-small = "He went ahead,
-to see that it was done right."
+small = "Founder of the firm
+and father of three"
 
 [node name="TradeTabletPip" parent="Props" unique_id=1662499325 instance=ExtResource("ext_646")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.6, 5.75, -5.08)
 text = "PHILIPPA MERROW
 1889 to 1897"
-small = "Called Pip. Not lost.
-Hiding."
+small = "Beloved daughter
+of Lemuel and Hester"
 
 [node name="TradeTabletAmbrose" parent="Props" unique_id=1109169981 instance=ExtResource("ext_646")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.6, 5.75, -5.08)
 text = "DR. AMBROSE MERROW
 1858 to 1904"
-small = "Under protest."
+small = "Physician and brother"
 
 [node name="TradeTabletAdelaide" parent="Props" unique_id=1466854237 instance=ExtResource("ext_646")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.6, 5.75, -5.08)
 text = "ADELAIDE MERROW
 1861 to 1931"
-small = "Still at this address."
+small = "Undertaker"
 
 [node name="TradeWreath" parent="Props" unique_id=1432282851 instance=ExtResource("ext_649")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 6.35, -5.08)
@@ -17995,7 +17986,7 @@ veiled = true
 
 [node name="TradeHiddenPew" parent="Props" unique_id=1452867248 instance=ExtResource("ext_648")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.9, 5.4, -7.6)
-text = "we kept your place"
+text = "family pew"
 height = 0.12
 font = "hand"
 color = "9fe8c8"
@@ -18101,7 +18092,7 @@ energy = 0.7
 
 [node name="TradeBackHidden" parent="Props" unique_id=1479972597 instance=ExtResource("ext_648")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.65, 6.45, -14.83)
-text = "mind his feet"
+text = "stable"
 height = 0.11
 font = "hand"
 color = "9fe8c8"
@@ -18208,9 +18199,9 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -15.
 title = "MERROW & DAUGHTER"
 text = "Coffins, from          $18
 Hearse and one horse     $9
-Hearse and Bishop        $10
-Bell, tolled, per year   5¢
-Weeping                  Extra"
+Hearse and pair          $14
+Bell, tolled             $1
+Carriages, each          $3"
 height = 0.075
 font = "typed"
 color = "d9d3c0"
@@ -18251,10 +18242,9 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.
 
 [node name="TradeShopStone1" parent="Props" unique_id=2059434604 instance=ExtResource("ext_641")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -10.75, 4, -5.42)
-text = "MRS. HALE
-1812 to 1889
-1889 to 1890"
-small = "Third time paid"
+text = "MRS. E. HALE
+1812 to 1890"
+small = "Ordered and paid"
 
 [node name="TradeShopStone2" parent="Props" unique_id=2059434605 instance=ExtResource("ext_640")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9.85, 4, -5.42)
@@ -18264,7 +18254,7 @@ yours = true
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8.95, 4, -5.42)
 text = "SAMPLE
 ONLY"
-small = "No one is under here"
+small = "Granite, $40"
 
 [node name="TradeShopUrns" parent="Props" unique_id=238598106 instance=ExtResource("ext_645")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.3, 4, -11.35)
@@ -18322,14 +18312,14 @@ crooked = -2.0
 
 [node name="TradeShopSign" parent="Props" unique_id=238516195 instance=ExtResource("ext_639")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.12, 6.62, -11.35)
-text = "THE SMALLER SIZE"
+text = "CHILDREN'S SIZES"
 height = 0.12
 font = "deco"
 color = "c9a45c"
 
 [node name="TradeShopSignDoor" parent="Props" unique_id=1263395351 instance=ExtResource("ext_639")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -17, 6.2, -5.08)
-text = "NO RUNNING"
+text = "SHOWROOM"
 height = 0.12
 font = "deco"
 color = "c9a45c"
@@ -18349,7 +18339,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.
 
 [node name="TradeShopHiddenIvy" parent="Props" unique_id=935524598 instance=ExtResource("ext_648")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.84, 5.95, -12.55)
-text = "not yet"
+text = "stock room"
 height = 0.13
 font = "hand"
 color = "9fe8c8"
@@ -18566,17 +18556,16 @@ color = "b8a888"
 [node name="UnderNoteMourner" parent="Props" unique_id=392094308 instance=ExtResource("ext_709")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11.9, 1.5, 9.4)
 color = "8affc0"
-text = "she only wants
-to give it to you.
-look away"
+text = "she has a lily.
+she moves when
+nobody looks"
 letter = 0.12
 veiled = true
 
 [node name="UnderNoteVisitor" parent="Props" unique_id=1040387020 instance=ExtResource("ext_709")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.9, 1.55, 11.95)
 color = "8affc0"
-text = "there is always
-room"
+text = "a caller, 1888"
 letter = 0.15
 veiled = true
 
@@ -18587,7 +18576,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0, 9.1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0.018, 9.1)
 color = "a89468"
 text = "BISCUIT
-A good dog. 1888"
+A dog. 1888"
 letter = 0.088
 font = "serif_bold"
 
@@ -18597,8 +18586,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 9.3)
 [node name="UnderSlabWords1" parent="Props" unique_id=1332814184 instance=ExtResource("ext_741")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.018, 9.3)
 color = "a89468"
-text = "THE PIANO TUNER
-He knew where to stop."
+text = "A PIANO TUNER
+Died at his work"
 letter = 0.088
 font = "serif_bold"
 
@@ -18609,7 +18598,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, 8.6)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0.018, 8.6)
 color = "a89468"
 text = "A SALESMAN
-He was told."
+Name not known"
 letter = 0.088
 font = "serif_bold"
 
@@ -18619,8 +18608,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 0, 8.5)
 [node name="UnderSlabWords3" parent="Props" unique_id=1332814186 instance=ExtResource("ext_741")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 0.018, 8.5)
 color = "a89468"
-text = "SEVERAL MICE
-With apologies."
+text = "MICE
+Buried by Pip"
 letter = 0.088
 font = "serif_bold"
 
@@ -18685,7 +18674,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.0
 [node name="UnderCoalMineSign" parent="Props" unique_id=1815672735 instance=ExtResource("ext_709")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.155, 2.44, -2.6)
 color = "c8b890"
-text = "No. 2 SHAFT.  DOWN TO 64"
+text = "No. 2 SHAFT"
 letter = 0.075
 font = "serif_bold"
 
@@ -18734,8 +18723,8 @@ color = "b8b4aa60"
 [node name="UnderCoalWords" parent="Props" unique_id=251157300 instance=ExtResource("ext_709")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.075, 1.5, -0.35)
 color = "8affc0"
-text = "here lies
-what they offered"
+text = "the offer is
+buried here"
 letter = 0.13
 veiled = true
 
@@ -18859,8 +18848,8 @@ font = "serif_bold"
 [node name="UnderFireWords" parent="Props" unique_id=1865194843 instance=ExtResource("ext_709")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.85, 1.75, 6.4)
 color = "8affc0"
-text = "he likes company
-more than coal"
+text = "three shovels,
+and the draft open"
 letter = 0.13
 veiled = true
 
@@ -18934,13 +18923,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.383, 1.02, -7.1438)
 [node name="UnderMazeName00" parent="Props" unique_id=423024852 instance=ExtResource("ext_709")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14.7429, 1.1, -11.2594)
 color = "3a342c"
-text = "GONE AHEAD"
+text = "ANN PELL"
 font = "serif"
 
 [node name="UnderMazeName01" parent="Props" unique_id=423024853 instance=ExtResource("ext_709")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14.7429, 1.45, -11.2594)
 color = "3a342c"
-text = "KNEW A SHORTCUT"
+text = "JOHN PELL"
 font = "serif"
 
 [node name="UnderMazeName10" parent="Props" unique_id=423024885 instance=ExtResource("ext_709")]
@@ -18952,43 +18941,43 @@ font = "serif"
 [node name="UnderMazeName11" parent="Props" unique_id=423024886 instance=ExtResource("ext_709")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.8452, 1.45, -11.2594)
 color = "3a342c"
-text = "SEE OVER"
+text = "E. HOLT"
 font = "serif"
 
 [node name="UnderMazeName20" parent="Props" unique_id=423024918 instance=ExtResource("ext_709")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.7344, 1.1, -8.6656)
 color = "3a342c"
-text = "THE SURVEYOR"
+text = "W. HOLT"
 font = "serif"
 
 [node name="UnderMazeName21" parent="Props" unique_id=423024919 instance=ExtResource("ext_709")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.7344, 1.45, -8.6656)
 color = "3a342c"
-text = "BOTH OF THEM"
+text = "THE MISSES DAW"
 font = "serif"
 
 [node name="UnderMazeName30" parent="Props" unique_id=423024951 instance=ExtResource("ext_709")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.1216, 1.1, -12.8042)
 color = "3a342c"
-text = "1688, OR SO"
+text = "1688"
 font = "serif"
 
 [node name="UnderMazeName31" parent="Props" unique_id=423024952 instance=ExtResource("ext_709")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.1216, 1.45, -12.8042)
 color = "3a342c"
-text = "LEFT, THEN LEFT"
+text = "S. COBB"
 font = "serif"
 
 [node name="UnderMazeName40" parent="Props" unique_id=423024984 instance=ExtResource("ext_709")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.7761, 1.1, -12.8042)
 color = "3a342c"
-text = "NO ONE YOU KNOW"
+text = "NAME UNKNOWN"
 font = "serif"
 
 [node name="UnderMazeName41" parent="Props" unique_id=423024985 instance=ExtResource("ext_709")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.7761, 1.45, -12.8042)
 color = "3a342c"
-text = "ASKED THE WAY"
+text = "T. RUDGE"
 font = "serif"
 
 [node name="UnderMazeName50" parent="Props" unique_id=423025017 instance=ExtResource("ext_709")]
@@ -19000,19 +18989,19 @@ font = "serif"
 [node name="UnderMazeName51" parent="Props" unique_id=423025018 instance=ExtResource("ext_709")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.2807, 1.45, -9.7145)
 color = "3a342c"
-text = "STILL LOOKING"
+text = "M. RUDGE"
 font = "serif"
 
 [node name="UnderMazeName60" parent="Props" unique_id=423025050 instance=ExtResource("ext_709")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9625, 1.1, -9.7145)
 color = "3a342c"
-text = "GONE AHEAD"
+text = "ANN PELL"
 font = "serif"
 
 [node name="UnderMazeName61" parent="Props" unique_id=423025051 instance=ExtResource("ext_709")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9625, 1.45, -9.7145)
 color = "3a342c"
-text = "KNEW A SHORTCUT"
+text = "JOHN PELL"
 font = "serif"
 
 [node name="UnderMazeName70" parent="Props" unique_id=423025083 instance=ExtResource("ext_709")]
@@ -19024,43 +19013,43 @@ font = "serif"
 [node name="UnderMazeName71" parent="Props" unique_id=423025084 instance=ExtResource("ext_709")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.7761, 1.45, -10.2105)
 color = "3a342c"
-text = "SEE OVER"
+text = "E. HOLT"
 font = "serif"
 
 [node name="UnderMazeName80" parent="Props" unique_id=423025116 instance=ExtResource("ext_709")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.7011, 1.1, -7.6168)
 color = "3a342c"
-text = "THE SURVEYOR"
+text = "W. HOLT"
 font = "serif"
 
 [node name="UnderMazeName81" parent="Props" unique_id=423025117 instance=ExtResource("ext_709")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.7011, 1.45, -7.6168)
 color = "3a342c"
-text = "BOTH OF THEM"
+text = "THE MISSES DAW"
 font = "serif"
 
 [node name="UnderMazeName90" parent="Props" unique_id=423025149 instance=ExtResource("ext_709")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.1216, 1.1, -7.1208)
 color = "3a342c"
-text = "1688, OR SO"
+text = "1688"
 font = "serif"
 
 [node name="UnderMazeName91" parent="Props" unique_id=423025150 instance=ExtResource("ext_709")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.1216, 1.45, -7.1208)
 color = "3a342c"
-text = "LEFT, THEN LEFT"
+text = "S. COBB"
 font = "serif"
 
 [node name="UnderMazeName100" parent="Props" unique_id=1074919365 instance=ExtResource("ext_709")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8034, 1.1, -7.1208)
 color = "3a342c"
-text = "NO ONE YOU KNOW"
+text = "NAME UNKNOWN"
 font = "serif"
 
 [node name="UnderMazeName101" parent="Props" unique_id=1074919366 instance=ExtResource("ext_709")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8034, 1.45, -7.1208)
 color = "3a342c"
-text = "ASKED THE WAY"
+text = "T. RUDGE"
 font = "serif"
 
 [node name="UnderMazeWhispers" parent="Props" unique_id=591741032 instance=ExtResource("ext_729")]
@@ -19168,23 +19157,22 @@ veiled = true
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.85, 1.5, -6.0719)
 color = "8affc0"
 text = "north, to the chapel.
-bring them something"
+leave something
+in the bowl"
 letter = 0.12
 veiled = true
 
 [node name="UnderMazeWordPush" parent="Props" unique_id=1375379407 instance=ExtResource("ext_709")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.9625, 1.5, -5.075)
 color = "8affc0"
-text = "this wall is tired.
-lean on it"
+text = "lean on this wall"
 letter = 0.12
 veiled = true
 
 [node name="UnderMazeWordAlcove" parent="Props" unique_id=393804009 instance=ExtResource("ext_709")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14.6909, 1.45, -11.2594)
 color = "8affc0"
-text = "we moved the wall
-while you sat"
+text = "the wall moves here"
 letter = 0.12
 veiled = true
 

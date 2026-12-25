@@ -29,10 +29,10 @@ func _drink(player: Player) -> void:
 		held.data["water"] = 1.0
 		held.data["filled"] = true
 		Hands.of(player).describe()
-		Captions.say(self, "Filled to the top.")
+		Captions.say(self, "The bottle is full.")
 	else:
 		sound("slurp", Vector3(0, 0.98, 0.2), -20.0, 0.9)
-		Captions.say(self, "Very cold. It tastes faintly of stone.")
+		Captions.say(self, "The water is very cold.")
 
 
 func _process(delta: float) -> void:

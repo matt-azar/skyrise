@@ -32,12 +32,13 @@ func _ready() -> void:
 		made.block(Vector3(low[0], -SIZE.y / 2.0 + 0.03 + low[2] / 2.0, 0.013), Vector3(low[1] - 0.006, low[2], 0.01), DARK if low[1] > 0.07 else "#a37b3c r0.36 m0.6")
 	var foot := -SIZE.y / 2.0 + 0.03
 	var up := foot
-	for step: Array in [[0.24, 0.34, 0.018], [0.19, 0.27, 0.021], [0.14, 0.2, 0.024], [0.09, 0.12, 0.027], [0.045, 0.06, 0.03]]:
+	# One straight shaft, then the crown.
+	for step: Array in [[0.13, 0.94, 0.03], [0.09, 0.025, 0.026], [0.05, 0.025, 0.022]]:
 		made.block(Vector3(0, up + float(step[1]) / 2.0, 0.008 + float(step[2]) / 2.0), Vector3(step[0], step[1], step[2]), GOLD)
 		var ribs := roundi(float(step[0]) / 0.03)
 		for rib: int in ribs: # Dark lines of windows between piers.
 			made.block(Vector3((rib + 0.5 - ribs / 2.0) * float(step[0]) / ribs, up + float(step[1]) / 2.0 - 0.006, 0.0082 + float(step[2])),
 					Vector3(0.011, float(step[1]) - 0.03, 0.001), "#4a3518 r0.5 m0.5")
 		up += float(step[1])
-	made.block(Vector3(0, up + 0.05, 0.018), Vector3(0.006, 0.1, 0.006), GOLD)
+	made.block(Vector3(0, up + 0.05, 0.018), Vector3(0.011, 0.1, 0.01), GOLD)
 	part(made.finish(ArtMesh.material("pins", 0.7)), Vector3.ZERO).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

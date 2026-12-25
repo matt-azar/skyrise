@@ -1,6 +1,6 @@
 extends Prop
 ## The holdup button under a teller's counter. The gong rings, every shutter drops,
-## and after a while it is quiet again. Nobody comes.
+## and after a while it is quiet again.
 
 const SECONDS := 14.0
 
@@ -29,7 +29,7 @@ func ring(now: bool) -> void:
 		_bell.play()
 	else:
 		_bell.stop()
-		Captions.say(self, "Quiet again. In 1929 they came in four minutes.")
+		Captions.say(self, "The gong stops.")
 	get_tree().call_group(&"vault_shutters", &"roll", now)
 
 

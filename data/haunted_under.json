@@ -1,25 +1,23 @@
 {
-  "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
   "tombs": {
-    "josiah": { "epitaph": "Undertaker. He tried the merchandise." },
-    "adelaide": { "epitaph": "SHE WOULD NOT SELL" },
-    "ambrose": { "epitaph": "He asked to be told if anything changed." },
-    "odile": { "epitaph": "Lodger. Paid to the end of the month." },
-    "finch": { "epitaph": "He is in focus now." },
-    "tansy": { "epitaph": "She left instructions with the stove." },
-    "pip": { "name": "Philippa “Pip” Merrow", "epitaph": "Ready or not." },
-    "blank": { "name": "", "years": "", "epitaph": "", "touch": "The slab is blank, and the chisel has been left out. It is that kind of house." },
-    "visitor": { "name": "Today's Visitor", "years": "", "epitaph": "Came down by the elevator. Only looking.", "touch": "The mortar is still wet." }
+    "josiah": { "epitaph": "Undertaker, of this lane." },
+    "adelaide": { "epitaph": "Undertaker, daughter of Josiah." },
+    "ambrose": { "epitaph": "Physician, son of Josiah." },
+    "odile": { "epitaph": "Pianist. A lodger in this house." },
+    "finch": { "epitaph": "Photographer." },
+    "tansy": { "epitaph": "Cook to this family for thirty-four years." },
+    "pip": { "name": "Philippa “Pip” Merrow", "epitaph": "Beloved child." },
+    "blank": { "name": "", "years": "", "epitaph": "", "touch": "The slab is blank. A chisel is lying on it." },
+    "visitor": { "name": "A Caller", "years": "1888", "epitaph": "Taken ill in the front hall. Name not known.", "touch": "The stone is cold." }
   },
-  "thanks": "Every candle in the crypt leans toward you, and straightens up again.",
-  "answers": ["Not yet.", "Expected.", "Went home for supper.", "Room for one more.", "Reserved. No deposit.", "Is only resting."],
-  "bell": "You rang once, or thereabouts. It rang back, and once more to be sure.",
+  "thanks": "The lily is on the lid.",
+  "answers": ["At rest.", "Rest in peace.", "Of this parish."],
+  "bell": "A bell rang inside the coffin, once more than you did.",
   "offer": [
     ["THE OFFER", 0.13, -0.15],
     ["Made March 3, 1927. Refused the same day.", 0.05, 0.0],
-    ["It is not in here. She would not have it", 0.042, 0.09],
-    ["lying among the family.", 0.042, 0.15]
+    ["The Tower Company to Miss A. Merrow,", 0.042, 0.09],
+    ["$210,000 for the house and lot.", 0.042, 0.15]
   ],
-  "urns": ["Uncle Absalom", "Aunt Prudence", "Cousin Wick", "the twins", "Great-Aunt Merle", "Mr. Tansy", "Biscuit, a good dog", "somebody's urn"],
-  "chalk": ["warmer", "you passed me", "not that one", "nice handwriting", "nearly"]
+  "urns": ["Uncle Absalom", "Aunt Prudence", "Cousin Wick", "the twins", "Great-Aunt Merle", "Mr. Tansy", "Biscuit, a dog", "no name"]
 }

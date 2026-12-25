@@ -1,5 +1,5 @@
 extends Prop
-## Copper pans on a rack. Knock one and the others talk about it.
+## Copper pans on a rack. Knock one and its neighbors ring.
 
 const PANS: Array[Vector3] = [Vector3(-0.85, 0.16, 0.25), Vector3(-0.55, 0.13, 0.25), Vector3(-0.2, 0.11, 0.25), Vector3(0.15, 0.14, 0.25), Vector3(0.52, 0.1, 0.25), Vector3(0.82, 0.13, 0.25), Vector3(-0.72, 0.12, -0.25), Vector3(-0.35, 0.15, -0.25), Vector3(0.05, 0.1, -0.25), Vector3(0.4, 0.13, -0.25), Vector3(0.75, 0.16, -0.25)]
 
@@ -19,9 +19,6 @@ func _ready() -> void:
 		_pans.append(pan)
 		_swing.append(0.0)
 		handle("Knock on the pan", Vector3(radius * 2.0, 0.3 + radius, 0.12), Vector3(PANS[i].x, -0.2 - radius * 0.6, PANS[i].z), func(_by: Player) -> void: knock(i))
-	HauntedSupper.hear(self, func(what: StringName, _about: Dictionary) -> void:
-		if what == &"table_all_bells":
-			knock(randi() % PANS.size()))
 	set_process(false)
 
 

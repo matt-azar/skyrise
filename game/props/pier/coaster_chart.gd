@@ -1,5 +1,5 @@
 extends Prop
-## The board that decides who is tall enough. One name is on it for every summer.
+## The board that says who is tall enough to ride.
 
 const EYE := Vector3(0, 1.3, 0.72)
 

@@ -3,9 +3,9 @@
     "name": "grocery list", "style": "note", "paper": "efe6cc", "size": [0.12, 0.2],
     "pages": [[
       { "hand": "Thursday", "points": 72 }, { "line": true },
-      { "hand": "Eggs. Two, no, four." }, { "hand": "Butter" }, { "hand": "Lemons (Ivy)" }, { "hand": "Candles, ten" },
-      { "hand": "Milk, if it still comes" }, { "hand": "Lilies" }, { "hand": "Something to talk about" },
-      { "gap": 10 }, { "hand": "Do NOT buy bread. There is always bread.", "color": "8a2a20" },
+      { "hand": "Eggs, four" }, { "hand": "Butter" }, { "hand": "Lemons" }, { "hand": "Candles, ten" },
+      { "hand": "Milk" }, { "hand": "Lilies" }, { "hand": "Coffee" },
+      { "gap": 10 }, { "hand": "Do not buy bread. We have plenty.", "color": "8a2a20" },
       { "gap": 10 }, { "hand": "A.V." }
     ]]
   },
@@ -13,23 +13,19 @@
     "name": "recipe cards", "style": "typed", "size": [0.2, 0.135],
     "pages": [[
       { "title": "Eggs for One" }, { "line": true },
-      { "text": "Butter the pan. Light the burner. Crack an egg on the edge, not the bottom." },
-      { "text": "Wait until the white is white. The yolk should still move when you walk." },
-      { "hand": "Later: eggs for two?", "points": 44 }
+      { "text": "Butter the pan and light the burner. Crack the egg on the edge of the pan." },
+      { "text": "Cook it until the white is set. The yolk should still be soft." }
     ], [
       { "title": "Tea, Properly" }, { "line": true },
-      { "text": "Fresh water, from the tap by the window. Let the kettle whistle. It likes to be heard." },
-      { "text": "Pour at once. Four minutes." },
-      { "hand": "Every clock says four minutes is over.", "points": 42 }
+      { "text": "Fill the kettle with fresh water and wait until it whistles." },
+      { "text": "Pour at once and leave it for four minutes." }
     ], [
       { "title": "Rising Buns" }, { "line": true },
-      { "text": "Six to a tray, middle shelf. Close the door and leave them be. Half a minute more and they burn." },
-      { "hand": "Made six. Ate one. Found none.", "points": 44 }
+      { "text": "Put six on a tray, on the middle shelf, and close the door. They burn if they are left half a minute too long." }
     ], [
       { "title": "Whipped Cream" }, { "line": true },
-      { "text": "Cold cream, a spoon of sugar. Stop when it holds a peak." },
-      { "text": "If you go to look at the windows, you will come back to butter." },
-      { "hand": "(I went to look at the windows.)", "points": 42 }
+      { "text": "Use cold cream and a spoon of sugar. Stop when it holds a peak." },
+      { "text": "If you leave the mixer running, it turns to butter." }
     ]]
   },
   "dumbwaiter": {
@@ -37,25 +33,23 @@
     "pages": [[
       { "title": "Service Lift", "center": true }, { "line": true },
       { "text": "1.  Place the dish inside." }, { "text": "2.  Press the button." }, { "text": "3.  Wait for the bell." },
-      { "gap": 8 }, { "text": "Breathe into the tube to speak to the Kitchen, Level 23." },
-      { "gap": 8 }, { "small": "Do not send persons.", "center": true }
+      { "gap": 8 }, { "text": "Blow into the tube to speak to the Kitchen, Level 23." },
+      { "gap": 8 }, { "small": "No passengers.", "center": true }
     ]]
   },
   "menu": {
     "name": "menu card", "style": "deco", "size": [0.13, 0.2],
     "pages": [[
       { "small": "Level 80", "center": true }, { "title": "Supper for Two", "center": true }, { "line": true },
-      { "text": "Clear soup", "center": true }, { "text": "A small bird, hot", "center": true }, { "text": "Something green", "center": true },
-      { "text": "Lemon ice", "center": true }, { "text": "Coffee, by the window", "center": true },
-      { "line": true }, { "title": "Thursday, 9:40", "center": true },
-      { "small": "The city will be on view until the last light.", "center": true }
+      { "text": "Clear soup", "center": true }, { "text": "Roast quail", "center": true }, { "text": "Green beans", "center": true },
+      { "text": "Lemon ice", "center": true }, { "text": "Coffee", "center": true },
+      { "line": true }, { "title": "Thursday, 9:40", "center": true }
     ]]
   },
   "tray": {
     "name": "slip of paper", "style": "note", "paper": "efe6cc", "size": [0.12, 0.12],
     "pages": [[
-      { "hand": "Mon   eggs" }, { "hand": "Tue   eggs" }, { "hand": "Wed   soup" }, { "hand": "Thu   nothing yet. Waiting." }, { "gap": 8 },
-      { "hand": "I eat here so the table stays ready." }
+      { "hand": "Mon   eggs" }, { "hand": "Tue   eggs" }, { "hand": "Wed   soup" }, { "hand": "Thu   dinner for two" }
     ]]
   }
 }

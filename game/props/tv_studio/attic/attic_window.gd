@@ -1,6 +1,6 @@
 extends Prop
 ## The round attic window, with a cardboard moon on a string. Pulling the string
-## raises or lowers it. It lights up when somebody plays its tune.
+## raises or lowers it. It lights up when the player plays its tune.
 
 const GROUP := &"attic_moon"
 const HIGH := 0.2
@@ -65,7 +65,7 @@ func restore(state: Variant) -> void:
 	_show(true)
 
 
-## Somebody knows the tune.
+## The tune was played on the toy piano.
 func wake() -> void:
 	awake = true
 	up = true

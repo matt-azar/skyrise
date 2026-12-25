@@ -11,22 +11,22 @@ const ROW := 10
 const MENU: Array[String] = ["MESSAGES", "GAME: TRAIL", "RINGTONES"]
 ## Who from, and the words, at most 15 letters a line and 5 lines.
 const MESSAGES: Array[Array] = [
-	["DANI", "R U STILL IN\nTHE BLDG?\nEVERY1 LEFT\nAT 5. LOL"],
-	["WORK", "PLS DONT USE\nTHE STAIRS\n2NITE. THX"],
-	["UNKNOWN", "NICE COAT.\nJK CANT C IT\nFROM HERE.\nTTYL"],
-	["ME", "IF THIS RINGS\nDONT PICK UP.\nITS U.\nG2G"],
+	["DANI", "RUNNING LATE.\nMEET U AT THE\nFOUNTAIN AT 6"],
+	["WORK", "CAN U OPEN\nTOMORROW? RUTH\nIS OUT SICK"],
+	["MOM", "CALL ME WHEN\nU GET THIS"],
+	["BLIP", "WELCOME TO\nBLIP! TEXTS\nARE 10 CENTS\nEACH"],
 ]
 const TUNES: Array[Array] = [
 	["ODE TO JOY", "ode"], ["FUR ELISE", "elise"], ["MTN KING", "king"], ["TOCCATA", "toccata"], ["NOBODY HOME", "nobody"],
 ]
-## Name, color and what you think of it.
+## Name, color and price tag.
 const PLATES: Array[Array] = [
-	["aqua", "18b4c4", "The color of a pool with nobody in it."],
-	["tangerine", "ff7a18", "It looks faster already."],
-	["grape", "7440c8", "Very grown-up."],
-	["lime", "90d418", "You could find this one in the dark."],
-	["bubble gum", "ff6cb0", "It smells like it, too."],
-	["silver", "c2cad4", "It matches the elevator."],
+	["aqua", "18b4c4", "Aqua faceplate, $9.99."],
+	["tangerine", "ff7a18", "Tangerine faceplate, $9.99."],
+	["grape", "7440c8", "Grape faceplate, $9.99."],
+	["lime", "90d418", "Lime faceplate, $9.99."],
+	["bubble gum", "ff6cb0", "Bubble gum faceplate, $9.99."],
+	["silver", "c2cad4", "Silver faceplate, $12.99."],
 ]
 const HINT := "[W] [S]  Choose      [Enter]  Select      [Backspace]  Back      [Esc]  Leave"
 const GAME_HINT := "[W] [A] [S] [D]  Turn      [Backspace]  Back      [Esc]  Leave"

@@ -6,6 +6,7 @@ const ROWS: Array[float] = [0.14, 0.49, 0.84, 1.19, 1.54, 1.89, 2.4, 2.76, 3.12]
 const WIDTH := 1.06
 ## Where the spines stand, from the middle of the case.
 const FRONT := 0.115
+const LINE_SPACING := -12.0 # Of titles, in dots.
 const CLOTHS: Array[String] = [
 	"#5a1f1c", "#6e2c22", "#1f3a30", "#2b4a3c", "#1c2a3c", "#2a3a52", "#4a3420", "#6b4c2c", "#8a6a3e",
 	"#a08a5e", "#b9a67c", "#1c1a1a", "#38302a", "#7a3b22", "#3c2438", "#c9bb98",
@@ -174,9 +175,25 @@ static func single(parent: Node3D, title: String, cloth: String, size: Vector3, 
 	words.shaded = true
 	words.rotation.z = -PI / 2.0
 	words.position = Vector3(0, size.y * 0.42, 0.0015)
+	words.pixel_size = _fitting(words.text, words.font, words.pixel_size, Vector2(size.y * 0.52, size.x * 0.86))
 	words.width = size.y * 0.52 / words.pixel_size
 	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	words.line_spacing = -12
+	words.line_spacing = LINE_SPACING
 	words.visibility_range_end = 4.0
 	root.add_child(words)
 	return root
+
+
+## The size of a dot, at most `points`, that keeps every word whole and the title on the spine.
+static func _fitting(title: String, font: Font, points: float, room: Vector2) -> float:
+	var longest := 1.0
+	for word: String in title.split(" "):
+		longest = maxf(longest, font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, 48).x)
+	points = minf(points, room.x / (longest + 2.0))
+	for i: int in 24:
+		var lines := roundi(font.get_multiline_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, room.x / points, 48).y / font.get_height(48))
+		# The letters are capitals, which leave some of each line's height empty.
+		if (lines * (font.get_height(48) + LINE_SPACING) - 0.25 * font.get_height(48)) * points <= room.y:
+			break
+		points *= 0.94
+	return points

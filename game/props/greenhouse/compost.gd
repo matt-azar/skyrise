@@ -48,17 +48,17 @@ func _use(player: Player) -> void:
 		Hands.of(player).discard()
 		ripe += 1
 		total += 1
-		_breathe("It sinks in and is gone." if total % 3 else "Warm air comes up, sweet as bread.")
+		_breathe("The flowers sink into the compost." if total % 3 else "Warm air comes up from the compost.")
 	elif _fills(held):
 		ripe -= GIVES_AFTER
 		GreenhouseScoop.fill(held, GreenhouseScoop.HOLDS, true)
 		Hands.of(player).describe()
-		_breathe("Black compost, still warm.")
+		_breathe("A scoop of black compost.")
 		sound("greenhouse_soil", LID, -6.0)
 	elif total == 0:
-		_breathe("Leaves, mostly. It is as warm as a sleeping dog.")
+		_breathe("It is mostly leaves. The heap is warm.")
 	else:
-		_breathe("It smells of rain and bread. It is already breaking down." if ripe < GIVES_AFTER else "Dark and ready. A scoop would lift it out.")
+		_breathe("The heap is breaking down. It needs more flowers." if ripe < GIVES_AFTER else "The compost is ready. It needs a scoop.")
 	_show()
 
 

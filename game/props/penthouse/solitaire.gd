@@ -342,5 +342,5 @@ func _after_move() -> void:
 	_point()
 	if is_won():
 		wins += 1
-		Captions.say(self, "It came out. A.V. used to write down the date." if wins == 1 else "It came out again.")
+		Captions.say(self, "The game came out." if wins == 1 else "The game came out again.")
 		fact("penthouse.solitaire")

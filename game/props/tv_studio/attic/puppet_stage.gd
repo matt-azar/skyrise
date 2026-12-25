@@ -93,7 +93,7 @@ func change_scene(step := 1) -> void:
 	Captions.say(self, String(_scenes[scene].title), 2.5)
 
 
-## Says the chosen puppet's next line. Every other time, somebody answers.
+## Says the chosen puppet's next line. Another puppet answers some of them.
 func say_line(who: StringName = chosen) -> void:
 	var lines: Array = _scenes[scene].lines[String(who)]
 	var number := _said[who]
@@ -211,7 +211,7 @@ func _run_queue(delta: float) -> void:
 		_speak(next.who, next.text)
 
 
-## A player who sits down in front gets a show, with nobody behind the stage.
+## A player who sits down in front gets a show.
 func _watch_audience(delta: float) -> void:
 	var seat := _player.seat
 	var watching := seat != null and _station.player == null and to_local(seat.global_position).z > 0.8 \
@@ -268,12 +268,6 @@ func _move(kind: StringName, delta: float) -> void:
 		var somebody := _speaker()
 		if somebody != &"":
 			puppet.look = Vector2(clampf((_puppets[somebody].position.x - puppet.position.x) * 1.2, -0.9, 0.9), 0.02)
-	# The smallest one is never quite asleep. It only moves while unwatched.
-	if kind == &"moon" and not held and not speaks and _speaker() == &"" and _station.player == null:
-		if AtticKit.is_seen(self, puppet.global_position):
-			return
-		var way := puppet.to_local(_player.camera.global_position)
-		puppet.look = Vector2(clampf(atan2(way.x, way.z), -0.9, 0.9), -0.05)
 	puppet.position = puppet.position.lerp(goal, 1.0 - exp(-11.0 * delta))
 	puppet.settle(1.0 - exp(-12.0 * delta))
 

@@ -1,6 +1,6 @@
 extends "res://game/props/mall/video/shop.gd"
 ## The returns bin. It is full of tapes nobody rewound. Rewind them and put
-## them through the slot, and the store will think well of you.
+## them through the slot, to be employee of the month.
 
 const Tapes := preload("res://game/props/mall/video/tapes.gd")
 const WAITING: Array[String] = ["patient_snail", "grout", "tuesday", "honk", "haunted_house", "denise", "toast", "love_fax"]
@@ -16,7 +16,7 @@ var _slot: Interactable
 func _ready() -> void:
 	remember()
 	words("RETURNS", 0.09, Vector3(0, 0.955, 0.262), Color("1d1f24"), "bold")
-	words("Rewound? Really?", 0.045, Vector3(0, 0.885, 0.262), Color("6a1420"), "hand")
+	words("Please rewind first", 0.045, Vector3(0, 0.885, 0.262), Color("6a1420"), "hand")
 	var random := RandomNumberGenerator.new()
 	random.seed = 4
 	for i: int in WAITING.size():
@@ -59,10 +59,8 @@ func _take(player: Player) -> void:
 			var held := Tapes.hold(WAITING[i], 0.0 if WAITING[i] == "tuesday" else 36.0)
 			held.data["returned"] = true
 			Hands.of(player).take(held)
-			if WAITING[i] == "tuesday":
-				Captions.say(self, "This one has no box.")
 			return
-	Captions.say(self, "Everything has been brought back. Everything they know about.")
+	Captions.say(self, "The bin is empty.")
 
 
 func _return(player: Player) -> void:
@@ -72,21 +70,21 @@ func _return(player: Player) -> void:
 		return
 	if held.data.tape == "tuesday":
 		sound("wrong", Vector3(0, 0.82, 0.2), -8.0)
-		Captions.say(self, "The slot will not take it. It was never rented out.")
+		Captions.say(self, "The slot will not take it. It has no store label.")
 		return
 	if float(held.data.at) > 0.5:
 		sound("wrong", Vector3(0, 0.82, 0.2), -8.0)
-		Captions.say(self, "The slot gives it back. It has not been rewound.")
+		Captions.say(self, "The slot will not take it. It has not been rewound.")
 		return
 	Hands.of(player).discard()
 	sound("mall_v_flap", Vector3(0, 0.82, 0.2), -2.0)
 	var count := int(Facts.value(COUNT, 0)) + 1
 	Facts.put(COUNT, count)
 	if count < GOAL:
-		Captions.say(self, "Rewound and returned: %d. Somebody will be glad." % count)
+		Captions.say(self, "Rewound and returned: %d." % count)
 	elif count == GOAL:
 		await wait(0.6)
 		sound("mall_v_fanfare", Vector3(0, 1.2, 0), -2.0)
-		Captions.say(self, "Five tapes. The picture frame by the counter has changed.", 5.0)
+		Captions.say(self, "Five tapes. You are employee of the month.", 5.0)
 	else:
-		Captions.say(self, "Tape number %d. There is no higher honor. They looked." % count)
+		Captions.say(self, "Rewound and returned: %d." % count)

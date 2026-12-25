@@ -1,13 +1,10 @@
 class_name HauntedFrontCradle
 extends HauntedProp
-## A hooded cradle that rocks by itself until somebody comes near. Rocked by
-## hand, a voice upstairs hushes it. The blanket is warm.
+## A hooded cradle that can be rocked.
 
-const NEAR := 2.7
 const CURVE := 0.5
 
 var _bed: Node3D
-var _voice: Voice
 var _size := 0.0
 var _phase := 0.0
 var _was := 0.0
@@ -35,25 +32,15 @@ func _ready() -> void:
 	rounded(Vector3(0.36, 0.11, 0.74), 0.05, Vector3(0, 0.22, 0.01), "dust_sheet", _bed)
 	rounded(Vector3(0.24, 0.08, 0.16), 0.035, Vector3(0, 0.29, -0.26), "dust_sheet", _bed)
 	rounded(Vector3(0.39, 0.09, 0.46), 0.04, Vector3(0, 0.27, 0.13), "haunted_velvet_plum", _bed)
-	_voice = Voice.add_to(self, Vector3(0, 0.8, 0), -4.0)
 	handle("Rock the cradle", Vector3(0.6, 0.6, 0.95), Vector3(0, 0.4, 0), rock)
 
 
 func rock(_by: Player = null) -> void:
 	_size = 0.17
-	if not _voice.is_speaking():
-		_voice.speak("haunted_front/lullaby")
 
 
 func _process(delta: float) -> void:
-	var house := HauntedHouse.of(self)
-	if house == null:
-		return
-	var away := house.distance(global_position)
-	if away > 12.0:
-		return
-	var alone := away > NEAR and house.player_place() == "gallery" and not house.is_at_peace()
-	_size = move_toward(_size, 0.07 if alone else 0.0, delta * 0.045)
+	_size = move_toward(_size, 0.0, delta * 0.045)
 	if _size <= 0.001:
 		return
 	_phase += delta * 2.7

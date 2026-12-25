@@ -365,7 +365,7 @@ func _make_plate() -> void:
 	rounded(Vector3(0.21, 0.046, 0.004), 0.0018, Vector3.ZERO, "#b8924a r0.3 m0.75", plate)
 	var kind: String = BonsaiTree.KINDS[style][0]
 	words(kind.to_upper(), 0.0125, Vector3(0, 0.0085, 0.0026), Color("2a1f12"), "serif_bold", plate)
-	words("In training since the year before the building", 0.0082, Vector3(0, -0.0085, 0.0026), Color("2a1f12"), "serif", plate)
+	words("In training since 1910", 0.0082, Vector3(0, -0.0085, 0.0026), Color("2a1f12"), "serif", plate)
 	var read := handle("Read the plate", Vector3(0.22, 0.05, 0.05), plate.position + Vector3(0, 0, 0.012), func(_player: Player) -> void:
-		Captions.say(self, "%s. In training since the year before the building was begun. It has never been moved." % kind))
+		Captions.say(self, "%s. In training since 1910." % kind))
 	read.name = "Plate"

@@ -1,12 +1,12 @@
 class_name HauntedCoffinStack
 extends HauntedProp
 ## Coffins waiting for the wagon. The top one opens. What is in it changes
-## while nobody looks.
+## each time.
 
 const TOP := 1.09
 const INSIDE: Array[String] = [
-	"Straw, and a jar of pickles marked FRAGILE.", "A cat's dent in the straw, still warm.", "Forty dinner plates. The wagon does weddings too.",
-	"Straw. Somebody has made the bed.", "A smaller coffin. It is somebody's lunch.",
+	"Straw, and a jar of pickles.", "Straw, with a hollow in it.", "Forty dinner plates.",
+	"Straw, a pillow and a blanket.", "A smaller coffin.",
 ]
 
 var is_open := false
@@ -37,7 +37,7 @@ func _ready() -> void:
 	var small := part(HauntedShapes.prism(outline(0.1, 0.2), 0.1, Blocks.material("wood")), Vector3(0.05, 0.07, 0), _things[4])
 	small.rotation = Vector3(PI / 2.0, 0, PI / 2.0)
 	_use = handle("", Vector3(1.9, 0.24, 0.7), Vector3(0, TOP + 0.02, 0), func(_by: Player) -> void: swing(not is_open))
-	HauntedHouse.behind_back(self, 30.0, Vector3(0, TOP, 0), func() -> void:
+	HauntedHouse.behind_back(self, 300.0, Vector3(0, TOP, 0), func() -> void:
 		if is_open and HauntedLab.is_near(self, 25.0):
 			swing(false))
 	_show()

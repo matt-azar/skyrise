@@ -70,7 +70,11 @@ func capture() -> Variant:
 
 
 func restore(state: Variant) -> void:
-	_changing = int(state.get("changing", 0))
+	if _about.has("changing"):
+		_changing = (int(state.get("changing", 0)) + 1) % (_about.changing as Array).size()
+		if _odd != null:
+			_odd.queue_free()
+			_odd = null
 	if things != null:
 		things.put_state(state.get("here", []))
 	swing(bool(state.get("open", false)), true)
@@ -80,7 +84,7 @@ func swing(now: bool, instant := false) -> void:
 	is_open = now
 	_handle.prompt = ("Close the " if now else "Open the ") + title
 	if now and _about.has("changing"):
-		_change(instant)
+		_fill()
 	for each: SecurityShelf in [things, _odd]:
 		if each != null:
 			each.set_open(now)
@@ -94,11 +98,7 @@ func swing(now: bool, instant := false) -> void:
 	create_tween().tween_property(_hinge, "rotation:y", turn, 0.45).set_trans(Tween.TRANS_SINE)
 
 
-## One shelf is never quite as it was left.
-func _change(again: bool) -> void:
-	var list: Array = _about.changing
-	if not again:
-		_changing = (_changing + 1) % list.size()
-	if _odd != null:
-		_odd.queue_free()
-	_odd = SecurityShelf.add(self, [list[_changing]], false)
+## One locker is in use, and has something else in it on each visit to the floor.
+func _fill() -> void:
+	if _odd == null:
+		_odd = SecurityShelf.add(self, [_about.changing[_changing]], false)

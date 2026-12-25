@@ -469,7 +469,7 @@ def chart():
     pen.rectangle([x0 - 16, y0 - 16, x1 + 16, y1 + 16], outline=ink, width=3)
     pen.rectangle([1980, 380, 2560, 720], fill=(228, 216, 184), outline=ink, width=4)
     for y, text, size, face in ((440, "WHALE CHART", 66, "serif"), (510, "of the Atlantic Ocean", 44, "serif_italic"), (574, "in districts of five degrees", 38, "serif_italic"),
-                                (640, "Days spent.  Whales seen.", 34, "serif"), (684, "Whales that saw us first.", 34, "serif_italic")):
+                                (640, "Days spent.  Whales seen.", 34, "serif"), (684, "Whales taken.", 34, "serif_italic")):
         pen.text((2270, y), text, font=font(size, face), fill=ink, anchor="mm")
     picture.resize((w, h), Image.LANCZOS).save(OUT / "chart.jpg", quality=82)
     own("chart.jpg", "A whale chart in districts of five degrees. Land from Natural Earth")

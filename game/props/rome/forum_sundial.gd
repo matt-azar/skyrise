@@ -21,7 +21,7 @@ func _ready() -> void:
 	_shadow.rotation.y = three
 	_shadow.visible = false
 	handle("Read the sundial", Vector3(0.42, 0.24, 0.42), Vector3(0, 0.96, 0), func(_player: Player) -> void:
-		Captions.say(self, "No sun, so no time. Three, the last time there was light." if has_seen else "No sun, so no time. It could do with some lightning."))
+		Captions.say(self, "There is no sun, so the dial shows nothing." if has_seen else "There is no sun. Lightning might cast a shadow."))
 	var rome := Rome.of(self)
 	if rome != null:
 		rome.lightning.connect(_flash)
@@ -40,7 +40,7 @@ func _flash(_strength: float) -> void:
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	if player != null and player.global_position.distance_to(global_position) < 2.2 and Rome.of(self).is_watched(to_global(Vector3(0, 0.95, 0))):
 		has_seen = true
-		Captions.say(self, "By lightning, three o'clock.", 2.5)
+		Captions.say(self, "The lightning casts a shadow at three o'clock.", 2.5)
 	await get_tree().create_timer(0.8, false).timeout
 	if is_instance_valid(_shadow):
 		_shadow.visible = false

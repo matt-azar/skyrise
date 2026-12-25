@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 8e3f31fbcbc2b0c17651a6d7654536e5 as 9b50cc07f040bcbaf261f702b49abfaa
+; built from e140424b5030235b5e2656a98be97a1d as 9b50cc07f040bcbaf261f702b49abfaa
 
 [ext_resource type="Script" path="res://game/props/security/workshop/print.gd" id="ext_1"]
 

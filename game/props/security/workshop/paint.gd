@@ -1,6 +1,6 @@
 class_name SecurityPaintCorner
 extends Prop
-## Where domes are painted to match their ceilings, so that nobody minds them.
+## Where domes are painted to match their ceilings, so that they are hard to see.
 ## Three tins, a sample board, and a dome that ought to disappear against it.
 
 const TINS: Array[String] = ["BRICK", "MOSS", "SLATE"]
@@ -96,14 +96,14 @@ func finish() -> bool:
 		for i: int in 3:
 			if absf(goal[i] - float(mix[i])) > absf(goal[worst] - float(mix[worst])):
 				worst = i
-		Captions.say(self, "People would look up. %s %s." % ["More" if goal[worst] > float(mix[worst]) else "Less", TINS[worst].to_lower()])
+		Captions.say(self, "The color is not close enough. Use %s %s." % ["more" if goal[worst] > float(mix[worst]) else "less", TINS[worst].to_lower()])
 		sound("security_workshop_click", BOARD, -6.0, 0.7)
 		return false
 	var title: String = _ceilings[ceiling].name
 	if not title in matched:
 		matched.append(title)
 	sound("security_workshop_stamp", BOARD, -5.0)
-	Captions.say(self, "All ten. The building has never looked emptier." if matched.size() == _ceilings.size() else "%s. You have to know it is there." % title)
+	Captions.say(self, "All ten domes match their ceilings." if matched.size() == _ceilings.size() else "The dome matches its ceiling.")
 	next()
 	return true
 

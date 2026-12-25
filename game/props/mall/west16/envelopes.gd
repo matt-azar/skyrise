@@ -1,22 +1,22 @@
 extends Prop
-## Pictures nobody has come back for, by name.
+## Finished pictures waiting to be collected, by name.
 
 const Squash := preload("res://game/props/mall/west16/squash.gd")
 const Photos := preload("res://game/props/mall/west16/photos.gd")
 ## [name, what the slip says, which picture, what to say when it is opened]
 const WAITING: Array[Array] = [
-	["ABERNATHY, R.", "24 prints, matte. Paid.", 0, "Twenty-four thumbs. The house looks nice."],
-	["COLE, D.", "Rush. Rush. Rush.", 3, "It is very dark in all of them. In the last one there is a door."],
-	["DOG", "Name given as 'dog'.", 4, "He would not stay."],
-	["FLOOR 13", "Return to sender.", 9, "No such floor. It is a good likeness."],
-	["GOOSE SOCIETY", "17 enlargements, please.", 7, "Seventeen geese. No. The same goose."],
-	["IVY", "Hold until she is older.", 5, "Candles, already lit. The table is set for one."],
-	["LOVELACE, T.", "Reprints of reprints.", 2, "A flash in a mirror. Nobody is holding it."],
-	["MAINTENANCE", "For the report.", 1, "Forty ceilings. He has circled one tile in red."],
-	["OLD CUSTOMER", "We forgot to ask.", 8, "One seat was taken."],
-	["PRUITT, SAL", "Holiday, two weeks.", 6, "He never left the escalator."],
-	["TENANTS, VARIOUS", "Left in the elevator.", 10, "Taken from the roof, straight down. Nice and sharp."],
-	["YOU?", "Name was smudged.", 11, "A chair, facing a wall. You don't remember this one."],
+	["ABERNATHY, R.", "24 prints, matte. Paid.", 0, "A white house, with a thumb over the corner."],
+	["COLE, D.", "Rush order.", 3, "A door at night. Underexposed."],
+	["DOG", "Name given as 'Dog'. Ask.", 4, "A brown dog, out of focus."],
+	["FLOOR 13", "Return to sender.", 9, "A yellow room."],
+	["GOOSE SOCIETY", "17 enlargements, please.", 7, "A goose on a lawn."],
+	["KEANE, J.", "Paid. Will call.", 5, "A birthday cake with candles."],
+	["LOVELACE, T.", "Reprints, second set.", 2, "A camera flash in a mirror."],
+	["MAINTENANCE", "For the leak report.", 1, "A ceiling. One tile is circled in red."],
+	["OLD CUSTOMER", "No name taken.", 8, "A row of seats."],
+	["PRUITT, SAL", "Holiday, two weeks.", 6, "An escalator, taken from the bottom."],
+	["TENANTS, VARIOUS", "Left in the elevator.", 10, "The street, taken from the roof."],
+	["ZIMMER, A.", "One print, no negative.", 11, "A chair facing a wall."],
 ]
 
 var at := 0

@@ -1,34 +1,34 @@
 {
   "bed_0": { "name": "price card", "style": "plain", "size": [0.21, 0.28], "pages": [[
     { "title": "The Cloud", "center": true }, { "line": true },
-    { "text": "Eleven layers of down over nine layers of hope. Most customers are found within the hour." }, { "gap": 10 },
-    { "columns": [["Feel", "Going"], ["Firmness", "0"], ["Depth", "Unconfirmed"]] }, { "small": "Please tell somebody before lying down.", "center": true } ]] },
+    { "text": "Eleven layers of goose down over a feather base. Our softest bed." }, { "gap": 10 },
+    { "columns": [["Feel", "Very soft"], ["Firmness", "1 of 10"], ["Depth", "22 in."]] }, { "small": "Not advised for people with back trouble.", "center": true } ]] },
   "bed_1": { "name": "price card", "style": "plain", "size": [0.21, 0.28], "pages": [[
     { "title": "The Plank", "center": true }, { "line": true },
-    { "text": "Solid pine. Solid sleep. Endorsed by backs, carpenters and one retired admiral." }, { "gap": 10 },
-    { "columns": [["Feel", "Honest"], ["Firmness", "10"], ["Mattress", "Mostly"]] }, { "small": "Sheets extra. So is the thin part on top.", "center": true } ]] },
+    { "text": "Solid pine frame with slats 2 inches apart and a thin cotton mattress. Recommended for bad backs." }, { "gap": 10 },
+    { "columns": [["Feel", "Very firm"], ["Firmness", "10 of 10"], ["Mattress", "3 in."]] }, { "small": "Mattress and sheets sold separately.", "center": true } ]] },
   "bed_2": { "name": "price card", "style": "plain", "size": [0.21, 0.28], "pages": [[
     { "title": "The Tide", "center": true }, { "line": true },
-    { "text": "Three hundred gallons of genuine water, warmed. Turn over slowly and it turns over with you." }, { "gap": 10 },
-    { "columns": [["Feel", "Coastal"], ["Firmness", "Varies"], ["High water", "3:15"]] }, { "small": "No cats. No pins. No lifeguard on duty.", "center": true } ]] },
+    { "text": "A 300-gallon water bed with a heater and a padded frame. Filled and tested at your home." }, { "gap": 10 },
+    { "columns": [["Feel", "Soft"], ["Firmness", "3 of 10"], ["Heater", "2 years"]] }, { "small": "Please empty your pockets before lying down.", "center": true } ]] },
   "bed_3": { "name": "price card", "style": "plain", "size": [0.21, 0.28], "pages": [[
     { "title": "The Commodore", "center": true }, { "line": true },
-    { "text": "Head up. Feet up. Both up. Includes Magic Hands massage and four memories, one of them already in use." }, { "gap": 10 },
-    { "columns": [["Feel", "In command"], ["Motors", "2"], ["Memories", "4 (3 free)"]] }, { "small": "Do not fold with a person in it.", "center": true } ]] },
+    { "text": "The head and foot are raised by separate motors. Includes Magic Hands massage and four stored positions." }, { "gap": 10 },
+    { "columns": [["Feel", "Medium"], ["Motors", "2"], ["Memories", "4"]] }, { "small": "Lower both ends before making the bed.", "center": true } ]] },
   "bed_4": { "name": "price card", "style": "plain", "size": [0.21, 0.28], "pages": [[
     { "title": "The Lookout", "center": true }, { "line": true },
-    { "text": "Sleeps two, or one who likes a choice. Stars glow for an hour after lights out." }, { "gap": 10 },
-    { "columns": [["Feel", "Age 9"], ["Upper", "Taken"], ["Lower", "Free"]] }, { "small": "Marks on the slats were there when it came.", "center": true } ]] },
+    { "text": "Bunk beds in painted pine, with a ladder and guard rail. The stars glow for an hour after lights out." }, { "gap": 10 },
+    { "columns": [["Feel", "Firm"], ["Upper", "Age 6 and up"], ["Lower", "Any age"]] }, { "small": "Floor model. Some marks on the slats.", "center": true } ]] },
   "bed_5": { "name": "price card", "style": "plain", "size": [0.21, 0.28], "pages": [[
     { "title": "The Regular", "center": true }, { "line": true },
-    { "text": "Just a bed. A good one. People always come back to it." }, { "gap": 10 },
-    { "columns": [["Feel", "Right"], ["Firmness", "Yes"], ["Slept in", "Once"]] }, { "gap": 10 }, { "stamp": "SOLD" },
-    { "small": "Customer will collect when they get up.", "center": true } ]] },
+    { "text": "A sprung mattress on a wooden frame. This is the one most customers buy." }, { "gap": 10 },
+    { "columns": [["Feel", "Medium"], ["Firmness", "5 of 10"], ["Springs", "840"]] }, { "gap": 10 }, { "stamp": "SOLD" },
+    { "small": "Awaiting delivery.", "center": true } ]] },
   "order": { "name": "order form", "style": "typed", "size": [0.18, 0.24], "pages": [[
     { "title": "Delivery Order" }, { "line": true },
-    { "columns": [["Item", "The Regular (1)"], ["Pillows", "2"], ["Deliver to", "Here"], ["When", "Tonight"], ["Paid", "In full"]] },
-    { "gap": 12 }, { "hand": "Leave it where it is. I will be right back." } ]] },
+    { "columns": [["Item", "The Regular (1)"], ["Pillows", "2"], ["Deliver to", "Lobby desk"], ["When", "Friday"], ["Paid", "In full"]] },
+    { "gap": 12 }, { "hand": "Customer asks us to call first." } ]] },
   "night_note": { "name": "note to staff", "style": "note", "size": [0.13, 0.13], "pages": [[
     { "title": "Closing up" },
-    { "text": "1. Make the beds. 2. Count the sheep. 3. Make the beds again." } ]] }
+    { "text": "1. Make the beds. 2. Put the sheep back in the window. 3. Set the clocks. 4. Lock the register." } ]] }
 }

@@ -1,0 +1,26 @@
+[gd_scene format=3]
+; built from ffb25a8abf28587bb798e8d81c4a6a57 as 51f260a4ede97e86ce20f8704050316d
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/choir_screen.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.55, 3.42, 0.12)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(5.74, 0.55, 0.2)
+
+[node name="CathedralChoirScreen" type="StaticBody3D" unique_id=1986064977]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.095, 1.71, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.095, 1.71, 0)
+shape = SubResource("box_1")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6950002, 0)
+shape = SubResource("box_2")
+
+[node name="ChoirScreen3" parent="." unique_id=1661381034 instance=ExtResource("ext_1")]

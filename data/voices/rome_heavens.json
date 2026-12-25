@@ -17,11 +17,11 @@
     "casca_sun": {"voice": "am_fenrir", "text": "You shall confess that you are both deceiv’d.\nHere, as I point my sword, the Sun arises;"},
     "ivy_crowd": {"voice": "af_kore", "speed": 1.05, "text": "We will be satisfied; let us be satisfied."},
     "prompt_ready": {"voice": "bf_lily", "speed": 0.95, "text": "Quiet, please. Act one, scene three. Stand by, the Heavens."},
-    "prompt_perfect": {"voice": "bf_lily", "speed": 0.95, "text": "That was a storm. I have nothing to write down."},
-    "prompt_good": {"voice": "bf_lily", "speed": 0.95, "text": "Good. Casca was wet, frightened and on time."},
-    "prompt_fair": {"voice": "bf_lily", "speed": 0.95, "text": "The gods were a little late. They often are."},
-    "prompt_poor": {"voice": "bf_lily", "speed": 0.95, "text": "I heard thunder. I did not always hear why."},
-    "prompt_none": {"voice": "bf_lily", "speed": 0.95, "text": "A fine clear night. Casca looked a fool."},
-    "prompt_left": {"voice": "bf_lily", "speed": 0.95, "text": "The storm has gone to supper. Carry on without it."}
+    "prompt_perfect": {"voice": "bf_lily", "speed": 0.95, "text": "Every cue was on time. Thank you."},
+    "prompt_good": {"voice": "bf_lily", "speed": 0.95, "text": "Good. Most of those were on time."},
+    "prompt_fair": {"voice": "bf_lily", "speed": 0.95, "text": "Some of those were late. We will try it again."},
+    "prompt_poor": {"voice": "bf_lily", "speed": 0.95, "text": "Many cues were missed. Please look at the cue sheet."},
+    "prompt_none": {"voice": "bf_lily", "speed": 0.95, "text": "No cues were given. We will start again from the top."},
+    "prompt_left": {"voice": "bf_lily", "speed": 0.95, "text": "The scene has stopped. We can start again when you are ready."}
   }
 }

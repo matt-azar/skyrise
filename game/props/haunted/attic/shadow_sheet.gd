@@ -1,7 +1,6 @@
 class_name HauntedShadowSheet
 extends Control
-## What the lamp throws on the sheet: hands, folded into animals. The second
-## pair of hands is nobody's.
+## What the lamp throws on the sheet: hands, folded into animals.
 
 const SIZE := Vector2(640, 440)
 const NAMES: Array[String] = ["a rabbit", "a bird", "a dog", "a snail", "a swan", "a moth"]
@@ -9,9 +8,6 @@ const NAMES: Array[String] = ["a rabbit", "a bird", "a dog", "a snail", "a swan"
 var kind := 0
 var at := Vector2(320, 240)
 var move := 0.0 ## Ears, wings and jaws, from 0 to 1.
-var other_kind := -1
-var other_at := Vector2(-200, 240)
-var other_move := 0.0
 
 var _color := Color("1a100a")
 
@@ -22,8 +18,6 @@ func _draw() -> void:
 		draw_circle(SIZE / 2.0, 330.0 - i * 34.0, Color(1.0, 0.88, 0.6, 0.075))
 	for i: int in 12:
 		draw_line(Vector2(i * 58, 0), Vector2(i * 58 + 14, SIZE.y), Color(0.4, 0.24, 0.1, 0.05), 9.0)
-	if other_kind >= 0:
-		_animal(other_kind, other_at, -1.0, other_move, 1.25, 0.55)
 	_animal(kind, at, 1.0, move, 1.0, 0.9)
 	for i: int in 8:
 		draw_rect(Rect2(Vector2.ONE * i * 5.0, SIZE - Vector2.ONE * i * 10.0), Color(0.15, 0.07, 0.02, 0.11), false, 10.0)

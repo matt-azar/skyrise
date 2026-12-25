@@ -15,8 +15,7 @@ const BLOCK_HIGH := 2.44
 const STROKES := 4
 const HAULS := 3
 const QUIET: Array[String] = [
-	"Full, and fast asleep.", "Nothing. A good tight cask.", "Something shifts. It was only you, leaning.",
-	"Oil to the bung, and not a word.", "A long way off, the sea.", "Tight as a drum, and duller.",
+	"This cask is tight.", "There is no drip in this one.",
 ]
 
 var leak := 3 ## Counted along the ground tier, then the second.
@@ -285,7 +284,7 @@ func _look_about() -> void:
 	_smelled -= 0.3
 	if not found and _smelled <= 0.0 and flat.length() < 0.95:
 		_smelled = 75.0
-		Captions.say(self, "“It is sweet as early grass butter in April.” Oil. Somewhere near your feet.", 4.0)
+		Captions.say(self, "“It is sweet as early grass butter in April.” The oil is on the deck here.", 4.0)
 
 
 func _use_cask(player: Player, i: int) -> void:
@@ -305,19 +304,19 @@ func _use_cask(player: Player, i: int) -> void:
 	else:
 		sound("moby_hold_ear", _at[i], -12.0)
 	if done:
-		Captions.say(self, "Tight. All thirteen of them.", 2.0)
+		Captions.say(self, "All thirteen casks are tight.", 2.0)
 	elif i == leak:
 		if not found:
 			found = true
 			sound("moby_hold_chalk", _at[i], -6.0)
 		_show_leak()
 		var over := covers(leak).size()
-		Captions.say(self, "%s You chalk it.%s" % ["Tock. There is air in there." if mallet else "Tick. Tick. A slow drip, right against your ear.",
-				"" if over == 0 else " It has a friend on top." if over == 1 else " It has two friends on top."], 4.0)
+		Captions.say(self, "%s You chalk it.%s" % ["It sounds hollow." if mallet else "You can hear oil dripping.",
+				"" if over == 0 else " There is one cask on top of it." if over == 1 else " There are two casks on top of it."], 4.0)
 	elif absf(_home(i).x - _home(leak).x) < 0.9:
-		Captions.say(self, "Thud. Full. But the next one answered." if mallet else "A drip, but not in this one. Close by.", 3.0)
+		Captions.say(self, "This one is full. The one beside it sounds hollow." if mallet else "The dripping is close by, but not in this cask.", 3.0)
 	else:
-		Captions.say(self, "Thud. Full." if mallet else QUIET[_heard % QUIET.size()], 2.2)
+		Captions.say(self, "This cask is full." if mallet else QUIET[_heard % QUIET.size()], 2.2)
 		_heard += 1
 	_update_prompts()
 
@@ -339,7 +338,7 @@ func _hook(i: int) -> void:
 	hauled = 0
 	busy = true
 	sound("moby_hold_block", _block.position, -6.0)
-	Captions.say(self, "Hooked on. Up burton, and break out.", 3.0)
+	Captions.say(self, "The burton is hooked on.", 3.0)
 	var over := create_tween()
 	over.tween_method(func(x: float) -> void:
 		_block.position.x = x
@@ -376,7 +375,7 @@ func _haul(_player: Player) -> void:
 		hooked = -1
 		hauled = 0
 		if covers(leak).is_empty():
-			Captions.say(self, "There it is. The bung has started." if Hands.has(self, "moby_mallet") else "There it is. The bung has started. It wants a mallet.", 3.5)
+			Captions.say(self, "The bung has started." if Hands.has(self, "moby_mallet") else "The bung has started. Use the mallet to drive it home.", 3.5)
 	busy = false
 	_update_prompts()
 
@@ -418,7 +417,7 @@ func _run_rope(rope: MeshInstance3D, from: Vector3, to: Vector3) -> void:
 
 func _drive(mallet: bool) -> void:
 	if not mallet:
-		Captions.say(self, "You push it with your thumb. It pushes back. Fetch the mallet from the post.", 3.5)
+		Captions.say(self, "The bung is too tight to push in by hand. The mallet is on the post.", 3.5)
 		return
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	_swing(player)
@@ -431,7 +430,7 @@ func _drive(mallet: bool) -> void:
 	_drip.stop()
 	var dry := create_tween()
 	dry.tween_method(func(left: float) -> void: _film.set_shader_parameter(&"amount", left), 1.0, 0.0, 4.0)
-	Captions.say(self, "Home. The dripping stops, and the ship goes on creaking without it.", 4.0)
+	Captions.say(self, "The bung is home and the dripping has stopped.", 4.0)
 	Pequod.enter(self, "leak")
 	var ship := Pequod.of(self)
 	if ship != null:
@@ -451,7 +450,7 @@ func _strike_down() -> void:
 	_stretch_ropes()
 	busy = false
 	_update_prompts()
-	Captions.say(self, "Struck down and stowed. Bungs up, bilges free.", 3.0)
+	Captions.say(self, "The casks are stowed again.", 3.0)
 
 
 func capture() -> Dictionary:

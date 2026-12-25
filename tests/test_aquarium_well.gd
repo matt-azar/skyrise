@@ -97,10 +97,8 @@ func test_well_cannot_be_fallen_into() -> void:
 		check(at.y > -0.1 and (absf(at.x) > WellShaft.HALF.x or absf(at.z) > WellShaft.HALF.y), "walked into the Well at %s" % at)
 
 
-func test_well_answers_and_gives_back() -> void:
+func test_well_gives_back() -> void:
 	await _start()
-	_shaft.answer(0.1)
-	await wait_until(func() -> bool: return _shaft.answers == 1 and _shaft.water_risen() > 0.001, 4.0, "an answer from below")
 	var pen := Held.new(&"pen", "Pen")
 	Hands.of(game.player).take(pen)
 	var dropped := Hands.of(game.player).put_down()

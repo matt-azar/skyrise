@@ -5,7 +5,7 @@ extends GreenhouseLiving
 const TOP := 0.5
 const ORDER: Array[String] = ["mint", "black", "chamomile", "blend"]
 const NAMES: Array[String] = ["Mint", "Black tea", "Chamomile", "House blend"]
-const LATIN: Array[String] = ["Mentha spicata", "Camellia sinensis", "Matricaria", "Ask Ivy"]
+const LATIN: Array[String] = ["Mentha spicata", "Camellia sinensis", "Matricaria", "Mixed"]
 
 static var _meshes: Array[ArrayMesh] = []
 

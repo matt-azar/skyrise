@@ -1,0 +1,18 @@
+{
+  "spices": [
+    {"name": "Black pepper", "color": "#2a221c r0.95", "smell": "Black pepper smells sharp and dry."},
+    {"name": "Cinnamon", "color": "#8a4a22 r0.95", "smell": "Cinnamon smells warm and sweet."},
+    {"name": "Nutmeg", "color": "#6e4a2c r0.95", "smell": "Nutmeg smells warm and a little like wood."},
+    {"name": "Cloves", "color": "#3a2018 r0.95", "smell": "Cloves smell strong and sweet."},
+    {"name": "Saffron", "color": "#c4431c r0.95", "smell": "Saffron smells of hay and honey."},
+    {"name": "Star anise", "color": "#5a2c18 r0.95", "smell": "Star anise smells of licorice."},
+    {"name": "Bay", "color": "#6a7a48 r0.95", "smell": "Bay smells of dry leaves."},
+    {"name": "Thyme", "color": "#77815a r0.95", "smell": "Thyme smells of dry grass and earth."},
+    {"name": "Cardamom", "color": "#a3ad78 r0.95", "smell": "Cardamom smells fresh, like lemon and mint."},
+    {"name": "Mace", "color": "#bf6b2a r0.95", "smell": "Mace smells like nutmeg, but lighter."},
+    {"name": "Juniper", "color": "#26283c r0.95", "smell": "Juniper smells of pine and gin."},
+    {"name": "Coriander", "color": "#b08a52 r0.95", "smell": "Coriander smells a little of orange peel."},
+    {"name": "Lavender", "color": "#6d6496 r0.95", "smell": "Lavender smells of soap and flowers."},
+    {"name": "Caraway", "color": "#7d5f38 r0.95", "smell": "Caraway smells of rye bread."}
+  ]
+}

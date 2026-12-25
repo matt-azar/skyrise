@@ -16,15 +16,15 @@ BRASS, BLACK, CREAM = "#b08a3c r0.28 m1", "#141416 r0.5", "#efe2c6 r0.5"
 SCRIPTS = "bowling/"
 # Name: width, height, what looking is called, and what is said.
 PICTURES = {
-    "photo_night_1962": (0.5, 0.406, "photograph", "Opening night. Ivy is on the end."),
-    "photo_night_1969": (0.5, 0.406, "photograph", "Ivy is on the end. Same shoes."),
-    "photo_night_1976": (0.5, 0.406, "photograph", "The others stand closer together now. Ivy is on the end."),
-    "photo_night_1983": (0.5, 0.406, "photograph", "Only Ivy came. Somebody held the camera."),
+    "photo_night_1962": (0.5, 0.406, "photograph", "Opening night, 1962. Mr. Pell is on the left."),
+    "photo_night_1969": (0.5, 0.406, "photograph", "League night, 1969."),
+    "photo_night_1976": (0.5, 0.406, "photograph", "League night, 1976."),
+    "photo_night_1983": (0.5, 0.406, "photograph", "League night, 1983."),
     "poster_pell": (0.6, 0.9, "poster", ""), "poster_highball": (0.6, 0.9, "poster", ""), "poster_dance": (0.6, 0.9, "poster", ""),
     "poster_eight": (0.6, 0.9, "poster", ""), "poster_perfect": (0.6, 0.9, "poster", ""),
-    "shirt_pin_pals": (0.62, 0.682, "shirt", "Pin Pals, 1971. It still smells of popcorn."),
-    "shirt_late_elevator": (0.62, 0.682, "shirt", "Late Elevator, 1974. Four were ordered. Four were collected."),
-    "art_kites": (1.2, 0.6, "painting", ""), "art_moons": (1.2, 0.6, "painting", ""), "art_skyline": (1.2, 0.6, "painting", "One floor is lit. It is this one."),
+    "shirt_pin_pals": (0.62, 0.682, "shirt", "A Pin Pals team shirt, 1971."),
+    "shirt_late_elevator": (0.62, 0.682, "shirt", "A Late Elevator team shirt, 1974."),
+    "art_kites": (1.2, 0.6, "painting", ""), "art_moons": (1.2, 0.6, "painting", ""), "art_skyline": (1.2, 0.6, "painting", ""),
 }
 
 

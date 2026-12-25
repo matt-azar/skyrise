@@ -86,7 +86,7 @@ func _lift() -> void:
 	sound("phone_lift", BODY, -8.0)
 	create_tween().tween_property(_handset, "transform", Transform3D(Basis.from_euler(Vector3(0.2, 0.9, -0.35)), Vector3(-0.23, 0.45, 0.36)), 0.35).set_trans(Tween.TRANS_SINE)
 	if called:
-		_talk(["w5_phone_hello", "w5_phone_ask"], _offer.bind(["Yes", "I suppose so", "Who else is there?"], _first_answer))
+		_talk(["w5_phone_hello", "w5_phone_ask"], _offer.bind(["Yes", "I'm not sure", "Which matter?"], _first_answer))
 	else:
 		_music.play()
 		_quiet = 2.5
@@ -138,7 +138,7 @@ func _on_pressed(event: InputEvent) -> void:
 	_quiet = 9.0
 	if lines.is_empty():
 		_voice.quiet()
-		Captions.say(self, "(Typing. Then a hand over the receiver. Then typing.)")
+		Captions.say(self, "(No answer. Somebody is typing.)")
 		sound("waiting_typing_far", BODY, -14.0)
 	else:
 		_talk([lines[_said % lines.size()]])
@@ -170,7 +170,7 @@ func _offer(answers: Array, then: Callable) -> void:
 
 func _first_answer(picked: int) -> void:
 	_talk([["w5_phone_yes", "w5_phone_suppose", "w5_phone_who"][picked], "w5_phone_ask2"],
-			_offer.bind(["Waiting", "Just sitting", "Is there a difference?"], _second_answer))
+			_offer.bind(["A few minutes", "More than two hours", "I don't know"], _second_answer))
 
 
 func _second_answer(picked: int) -> void:

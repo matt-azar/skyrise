@@ -107,7 +107,7 @@ func _sit_down() -> void:
 	phase = Phase.MENU
 	var answers: Array[String] = ["New game to %d" % GOAL]
 	if scores != ([0, 0] as Array[int]):
-		answers.push_front("Go on, you %d, the house %d" % scores)
+		answers.push_front("Go on: you %d, the house %d" % scores)
 	Captions.offer(self, answers)
 	desk.say_hint("[1]  Choose     [Esc]  Leave")
 

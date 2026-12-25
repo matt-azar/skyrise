@@ -27,4 +27,4 @@ func ring_up() -> void:
 	sound("bowling_register" if is_open else "drawer_close", Vector3(0, 0.2, 0.2), -8.0, 0.9)
 	create_tween().tween_property(_drawer, ^"position", _home + (Vector3(0, 0, OUT) if is_open else Vector3.ZERO), 0.3).set_trans(Tween.TRANS_BACK)
 	if is_open:
-		Captions.say(self, ["Two pennies, for the eyes. You leave them.", "A pressed lily, and a note: I owe the till $18. J. M.", "Empty, but it has been dusted."].pick_random())
+		Captions.say(self, "There are two pennies and a note: I owe the till $18. J. M.")

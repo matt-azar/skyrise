@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from 23aa02f275376f26116b750e7b87a7e2 as 1742b70d98049224db633ca41f95a951
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/vault_porch.glb" id="ext_1"]
+
+[node name="CathedralVaultPorch" type="StaticBody3D" unique_id=1604239236]
+
+[node name="VaultPorch0" parent="." unique_id=245470330 instance=ExtResource("ext_1")]

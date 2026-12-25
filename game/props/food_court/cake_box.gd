@@ -34,15 +34,12 @@ func _cake() -> Held:
 	cake.pose = Transform3D(Basis(Vector3.RIGHT, 0.15), Vector3(0, -0.4, -0.55))
 	cake.mass = 1.0
 	cylinder(0.15, 0.008, Vector3(0, 0.004, 0), "#d8c890 r0.4", cake)
-	# Eight slices and one that can go.
 	for i: int in 9:
 		var wedge := PackedVector2Array([Vector2.ZERO])
 		for j: int in 5:
 			var angle := TAU * (i + j / 4.0) / 9.0
 			wedge.append(Vector2(cos(angle), -sin(angle)) * 0.12)
 		var piece := pivot(Vector3.ZERO, cake)
-		if i == 0:
-			piece.name = "Slice"
 		for layer: Array in [[0.05, 0.034, "#e8c890 r0.8"], [0.012, 0.065, "#d05070 r0.4"], [0.045, 0.094, "#e8c890 r0.8"], [0.018, 0.125, "#f8e8ec r0.5"]]:
 			part(Shapes.prism(wedge, layer[0], Blocks.material(layer[2])), Vector3(0, layer[1], 0), piece).rotation.x = -PI / 2.0
 		var way := TAU * i / 9.0

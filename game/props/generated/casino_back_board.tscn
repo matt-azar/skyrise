@@ -1,0 +1,33 @@
+[gd_scene format=3]
+; built from 29f95e449d55bab11829f22137bad947 as 8d075a34535bbcd2629c0968c1559bdf
+
+[ext_resource type="Material" path="res://art/materials/pent_brass.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/casino/back_board.gd" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(35, 83)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(3.1, 2.3, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="paint_7170cece4f"]
+resource_name = "#0f1830 r0.7"
+albedo_color = Color(0.05882353, 0.09411765, 0.1882353, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(34, 81)
+material = SubResource("paint_7170cece4f")
+add_uv2 = true
+size = Vector3(3.04, 2.24, 0.03)
+
+[node name="CasinoBackBoard" type="StaticBody3D" unique_id=1154450506]
+script = ExtResource("ext_2")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0.02)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0.035)
+mesh = SubResource("box_2")

@@ -175,14 +175,6 @@ def airport_handset():
     return mix(0.35, (0, _tick(500, 3200, 0.02), 1), (0.05, ring(420, WOOD, 0.2), 0.6), (0.11, _tick(900, 4200, 0.012), 0.5))
 
 
-def airport_ding():
-    return room(mix(1.6, (0, ring(1046, BELL, 1.4), 1)), 0.8, 0.25)
-
-
-def airport_bell():
-    return room(mix(1.6, (0, ring(2210, BELL, 1.5), 1), (0, _tick(2000, 8000), 0.4)), 0.7, 0.2)
-
-
 # Machines
 
 def airport_button():

@@ -236,16 +236,14 @@ func _hear(petition: Dictionary, turn: int) -> void:
 	await _wait(0.9)
 
 
-## The clap, the dark, and what the light finds when it comes back. Runs to its end by itself.
+## A clap of thunder, the dark, and the chamber as it is afterward. Runs to its end by itself.
 func _end() -> void:
 	_ends = true
 	_turn += 1
 	var player := _station.player
 	player.frozen = true
 	var rome := Rome.of(self)
-	if rome != null:
-		rome.strike(1.0)
-	Sounds.play(self, "rome_capitol_clap", EYE, 0.0)
+	Sounds.play(self, "rome_capitol_clap", EYE, -10.0)
 	_fade(1.0, 0.14)
 	await _wait(2.0)
 	_say("et_tu")

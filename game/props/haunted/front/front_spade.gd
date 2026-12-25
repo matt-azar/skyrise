@@ -2,10 +2,6 @@ class_name HauntedFrontSpade
 extends HauntedProp
 ## A spade standing in the family plot, which is four inches deep.
 
-const LINES: Array[String] = ["Concrete.", "Still concrete.", "Somebody on the floor below asks you to stop.", "You have moved a teaspoon of earth. It moves back."]
-
-var digs := 0
-
 var _spade: Node3D
 var _busy := false
 
@@ -28,7 +24,6 @@ func dig(_by: Player = null) -> void:
 	tween.tween_property(_spade, ^"position:y", 0.0, 0.12).set_ease(Tween.EASE_IN)
 	tween.tween_callback(func() -> void:
 		sound("haunted_front_spade", Vector3.ZERO, -5.0)
-		Captions.say(self, LINES[digs % LINES.size()])
-		digs += 1)
+		Captions.say(self, "There is concrete four inches down."))
 	tween.tween_interval(0.4)
 	tween.tween_callback(func() -> void: _busy = false)

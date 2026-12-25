@@ -65,7 +65,7 @@ func _row() -> void:
 	if river != null:
 		river.ring(to_global(Vector3(1.7, 0, -0.4)), 1.0)
 	if dips % 6 == 0:
-		Captions.say(self, "You have not moved. The rope has.")
+		Captions.say(self, "The rope holds the boat at the bank.")
 
 
 func _process(delta: float) -> void:

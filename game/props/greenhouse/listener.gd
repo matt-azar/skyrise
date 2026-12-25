@@ -1,19 +1,13 @@
 class_name GreenhouseListener
 extends GreenhouseLiving
-## Specimen 58, under its dome. Its flower turns to face the player, but never
-## while they can see it. It hears what is said to it and does not answer.
+## Specimen 58, under its dome. Its flower turns slowly toward the player, and
+## only while they look elsewhere.
 
 const TOP := 0.62
 const HEAD := 1.62
 const NOTICE := 16.0
 ## Degrees it turns between two looks.
-const STEP := 38.0
-const TALK: Array[Array] = [
-	["Hello.", "What are you?", "You turned around."],
-	["I'm back.", "Were you waiting?", "Hold still."],
-	["Who takes care of you?", "Is anyone else here?", "You look taller."],
-	["Do you know my name?", "What do you hear?", "Good night."],
-]
+const STEP := 2.0
 
 static var _body: ArrayMesh
 
@@ -23,18 +17,13 @@ var seen := false
 
 var _head: Node3D
 var _flower: MeshInstance3D
-var _plant: MeshInstance3D
-var _handle: Interactable
-var _said := 0
-var _offered := 0.0
-var _choices: Array = []
 
 
 func _ready() -> void:
 	visits = Garden.of(self).visits
 	if _body == null:
 		_body = _grow()
-	_plant = part(_body, Vector3(0, TOP, 0))
+	part(_body, Vector3(0, TOP, 0))
 	_head = pivot(Vector3(0, HEAD, 0))
 	var neck := GreenhouseFlesh.new(6)
 	var dark := Color("46304f")
@@ -49,12 +38,13 @@ func _ready() -> void:
 	_flower.set_instance_shader_parameter(&"open", openness())
 	_flower.set_instance_shader_parameter(&"lit", 0.03)
 	lamp(Vector3(0, 2.05, 0), Color("cfe0ff"), 0.3, 1.5)
-	_head.rotation.y = 2.4 # Last time it looked at something else.
+	_head.rotation.y = 2.4
 	words("Specimen 58", 0.05, Vector3(0, 0.405, 0.4578), CREAM, "serif_bold")
 	words("Turns toward the light.", 0.029, Vector3(0, 0.348, 0.4578), CREAM, "serif")
-	_handle = handle("Say something", Vector3(0.96, 1.5, 0.96), Vector3(0, 1.1, 0), _offer)
+	handle("Smell the flower", Vector3(0.96, 1.5, 0.96), Vector3(0, 1.1, 0), func(_player: Player) -> void:
+		Captions.say(self, "It smells faintly of pepper.")
+		fact("greenhouse_listener"))
 	every(0.25, _look_round)
-	set_process_unhandled_input(false)
 
 
 ## A little wider every visit, and never quite open.
@@ -77,11 +67,7 @@ func _look_round() -> void:
 		var at := to_local(player.camera.global_position) - _head.position
 		var way := atan2(at.x, at.z)
 		_head.rotation.y = rotate_toward(_head.rotation.y, way, deg_to_rad(STEP))
-		_head.rotation.x = clampf(-atan2(at.y, Vector2(at.x, at.z).length()), -0.35, 0.35)
-	if not _choices.is_empty():
-		_offered += 0.25
-		if _offered > 14.0 or away() > 3.2:
-			_withdraw()
+		_head.rotation.x = move_toward(_head.rotation.x, clampf(-atan2(at.y, Vector2(at.x, at.z).length()), -0.35, 0.35), deg_to_rad(STEP))
 
 
 ## True if any part of the flower could be on screen. Being behind something
@@ -91,53 +77,6 @@ func _in_view(camera: Camera3D) -> bool:
 		if camera.is_position_in_frustum(_head.global_position + offset):
 			return true
 	return false
-
-
-func _offer(_player: Player) -> void:
-	_choices = TALK[(visits + _said) % TALK.size()]
-	_offered = 0.0
-	_handle.enabled = false
-	Captions.offer(self, _choices)
-	set_process_unhandled_input(true)
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	var picked := Captions.picked(event)
-	if picked < 0 or picked >= _choices.size():
-		return
-	get_viewport().set_input_as_handled()
-	answer(picked)
-
-
-func answer(picked: int) -> void:
-	var line: String = _choices[picked]
-	_withdraw()
-	_said += 1
-	Captions.say(self, "“%s”" % line)
-	fact("greenhouse_listener")
-	# It thinks first. The last line of each set gets the longest answer.
-	after(1.3 + picked * 0.5, _tremble.bind(0.5 + picked * 0.35))
-
-
-func _tremble(strength: float) -> void:
-	sound("greenhouse_rustle", Vector3(0, 1.1, 0), -13.0, 0.8)
-	for shaken: MeshInstance3D in [_plant, _head.get_child(0) as MeshInstance3D]:
-		var shake := func(amount: float) -> void: shaken.set_instance_shader_parameter(&"tremble", amount)
-		var tween := create_tween()
-		tween.tween_method(shake, 0.0, strength, 0.25)
-		tween.tween_method(shake, strength, 0.0, 1.3)
-
-
-func _withdraw() -> void:
-	_choices = []
-	_handle.enabled = true
-	Captions.offer(self, [])
-	set_process_unhandled_input(false)
-
-
-func _exit_tree() -> void:
-	if not _choices.is_empty() and visitor() != null:
-		Captions.offer(self, [])
 
 
 ## One stem with a slow bend, long dark leaves, and pale gravel around it.

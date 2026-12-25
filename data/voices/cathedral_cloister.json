@@ -1,0 +1,35 @@
+{
+  "effects": {},
+  "lines": {
+    "stones": {
+      "voice": "bm_george",
+      "effect": "tape",
+      "speed": 0.95,
+      "text": "Item one. The mason reports that every stone has arrived. Seven were not needed."
+    },
+    "hens": {
+      "voice": "bm_george",
+      "effect": "tape",
+      "speed": 0.95,
+      "text": "Item two. The hens. The harbor master writes that they are well."
+    },
+    "elevator": {
+      "voice": "bm_george",
+      "effect": "tape",
+      "speed": 0.95,
+      "text": "Item three. The elevator. Services will be announced on a card in the cab."
+    },
+    "draft": {
+      "voice": "bm_george",
+      "effect": "tape",
+      "speed": 0.95,
+      "text": "Item four. The draft from the west door. The carpenter will fit a new sill."
+    },
+    "close": {
+      "voice": "bm_george",
+      "effect": "tape",
+      "speed": 0.95,
+      "text": "There being no other business, the meeting closed at nine."
+    }
+  }
+}

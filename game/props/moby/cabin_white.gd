@@ -1,14 +1,14 @@
 class_name MobyCabinWhite
 extends Prop
-## Something white, beyond the stern windows. Rarely, while nobody is looking
-## out, a long pale back is there among the towers, going slowly south. It is
-## gone again the same way. The origin is at the windows, facing out.
+## A pale shape beyond the stern windows, faint and very rare. It starts while
+## nobody is looking out, goes slowly south and stops the same way. Nothing
+## announces it. The origin is at the windows, facing out.
 
 const FAR := 46.0
 const LONG := 17.0
 const LASTS := 70.0 ## Seconds to cross.
-const REST := 260.0 ## At least this long between two of them.
-const CHANCE := 0.12
+const REST := 900.0 ## At least this long between two of them.
+const CHANCE := 0.04
 const EVERY := 6.0
 
 var showing := false
@@ -53,7 +53,7 @@ func _consider() -> void:
 func appear() -> void:
 	showing = true
 	waited = 0.0
-	_along = 0.3 # He is already there.
+	_along = 0.3 # Already on its way, so that it does not fade in while seen.
 	if _body == null:
 		_make()
 	_body.show()
@@ -90,7 +90,7 @@ func _process(delta: float) -> void:
 	_body.position = Vector3(lerpf(-30.0, 34.0, _along), -2.8 + 0.7 * sin(time * 0.35), FAR + 4.0 * _along)
 	_body.rotation.z = 0.05 * cos(time * 0.35)
 	_flukes.rotation.z = 0.28 * sin(time * 0.7)
-	_shade.set_shader_parameter(&"amount", 0.62 * smoothstep(0.0, 0.12, _along) * smoothstep(1.0, 0.85, _along))
+	_shade.set_shader_parameter(&"amount", 0.3 * smoothstep(0.0, 0.12, _along) * smoothstep(1.0, 0.85, _along))
 	if _along >= 1.0 or (_along > 0.45 and not is_watched()):
 		showing = false
 		_body.hide()

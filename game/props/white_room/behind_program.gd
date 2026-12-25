@@ -1,13 +1,5 @@
 extends Prop
-## The television the makers learned everything from. It has one program, and it
-## is far away and badly tuned.
-
-const SEEN: Array[String] = [
-	"People come in. They sit. They get up. They go out. It is all done from memory.",
-	"Someone says something, and a great many people laugh who are not there.",
-	"The makers have written: \"In 212 programs nobody has used the bathroom. We built one anyway.\"",
-	"The woman puts a plate on the table. The man says something to the plate.",
-]
+## A television with one program, badly tuned.
 
 var on := false
 
@@ -18,7 +10,6 @@ var _switch: Interactable
 var _aerial: Node3D
 var _tuned := 0.15
 var _power := 0.0
-var _said := 0
 
 
 func _ready() -> void:
@@ -41,9 +32,7 @@ func _ready() -> void:
 		sound("click", Vector3(0.26, 1.1, 0.27), -6.0)
 		_show()
 		if on:
-			fact("white_room_program")
-			Captions.say(self, SEEN[_said % SEEN.size()], 6.0)
-			_said += 1)
+			fact("white_room_program"))
 	_switch.name = "Switch"
 	handle("Turn the aerial", Vector3(0.5, 0.4, 0.2), Vector3(0, 1.5, 0), func(_player: Player) -> void:
 		_tuned = 0.12 if _tuned > 0.5 else _tuned + 0.24

@@ -46,6 +46,7 @@ func _ready() -> void:
 			game.elevator.open_doors()
 			while not game.elevator.is_open():
 				await get_tree().physics_frame
+		camera.make_current()
 		camera.global_position = Vector3(view.at[0], view.at[1] + Building.elevation(level), view.at[2])
 		camera.fov = view.get("fov", 75.0)
 		camera.rotation_degrees = Vector3(view.pitch, view.yaw, 0)
@@ -59,6 +60,10 @@ func _ready() -> void:
 				var look: Array = view.get("look", [0, 0]) # Degrees to the right and up
 				station.view.rotation_degrees += Vector3(look[1], -look[0], 0)
 			camera.global_transform = station.view.global_transform
+		if view.get("as_player", false): # Standing there, with whatever the player wears.
+			game.player.place(Vector3(view.at[0], view.at[1] - 1.6 + Building.elevation(level), view.at[2]), camera.rotation.y, camera.rotation.x)
+			game.player.camera.make_current()
+			await get_tree().create_timer(2.0).timeout
 		await _frames(SETTLE_FRAMES)
 		await RenderingServer.frame_post_draw
 		var path := directory.path_join(String(view.name) + ".png")

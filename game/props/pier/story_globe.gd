@@ -48,7 +48,7 @@ func _init() -> void:
 		for i: int in 6:
 			tween.tween_property(self, "rotation:z", 0.3 * (1 - i % 2 * 2) * (1.0 - i / 6.0), 0.07)
 		if randi() % 3 == 0:
-			Captions.say(player, "Tickets, not snow.")
+			Captions.say(player, "There are paper tickets in it instead of snow.")
 
 
 static func shape() -> Mesh:

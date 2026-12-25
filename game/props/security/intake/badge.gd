@@ -1,6 +1,6 @@
 extends Prop
-## Makes the badge. It is happy to make one for a visitor who isn't finished,
-## and says so on the badge.
+## Makes the badge. A visitor who hasn't finished every step gets a
+## provisional one.
 
 const TRAY := Vector3(0, 0.88, 0.26)
 
@@ -44,7 +44,7 @@ func restore(state: Variant) -> void:
 func make() -> void:
 	if _busy or not _about.is_empty():
 		if not _busy:
-			Captions.say(self, "There is a badge in the tray already. It may be yours.")
+			Captions.say(self, "There is already a badge in the tray.")
 		return
 	_busy = true
 	_pull.enabled = false
@@ -64,9 +64,9 @@ func make() -> void:
 	_show()
 	if missing.is_empty():
 		fact("security_processed")
-		Captions.say(self, "Processed. You are somebody now.")
+		Captions.say(self, "Your visitor's badge is ready.")
 	else:
-		Captions.say(self, "Provisional. Still to do: %s." % ", ".join(missing))
+		Captions.say(self, "This badge is provisional. Still to do: %s." % ", ".join(missing))
 
 
 func _on_take(player: Player) -> void:
@@ -87,7 +87,7 @@ static func held(about: Dictionary) -> Held:
 	made.on_use = func(player: Player) -> void:
 		Sounds.play(player.camera, "click", Vector3(0, -0.2, -0.1), -8.0)
 		Facts.put("security.badge", about.duplicate())
-		Captions.say(player, "Pinned. Somebody can look after you properly now." if about.whole else "Pinned, provisionally.")
+		Captions.say(player, "You are wearing the badge.")
 		Hands.of(player).discard()
 	return made
 
@@ -110,8 +110,7 @@ static func _add_card(parent: Node3D, about: Dictionary) -> void:
 		BackRoomArt.write(canvas, about.name, Vector2(180, 368), 46, Color("25356b"), "hand")
 		BackRoomArt.write(canvas, about.why, Vector2(180, 416), 27, Color("33302a"), "typed")
 		canvas.draw_rect(Rect2(0, 446, 360, 74), band)
-		BackRoomArt.write(canvas, "SOMEBODY IS LOOKING", Vector2(180, 468), 24, Color("efece0"), "sign")
-		BackRoomArt.write(canvas, "AFTER YOU.", Vector2(180, 498), 24, Color("efece0"), "sign"), 0.15)
+		BackRoomArt.write(canvas, "BUILDING SECURITY", Vector2(180, 483), 28, Color("efece0"), "sign"), 0.15)
 
 
 func _show() -> void:
@@ -126,4 +125,4 @@ func _show() -> void:
 		return
 	(_lamp.mesh as ArrayMesh).surface_set_material(0, Blocks.material("#3a2c18 r0.3"))
 	var intake := SecurityIntake.of(self)
-	_reading.text = "TAKE IT" if waiting else ("%d OF 6" % intake.done.size() if intake != null else "")
+	_reading.text = "TAKE BADGE" if waiting else ("%d OF 6" % intake.done.size() if intake != null else "")

@@ -28,7 +28,7 @@ func _ready() -> void:
 	net = SecurityNet.of(self)
 	for cell: Dictionary in net.cells:
 		lit.append(int(cell.count) > 0)
-	words("THE YARD, IN SMALL", 0.026, Vector3(0, 0.725, 0.766), Color("1c1408"), "serif_bold")
+	words("MODEL OF THE YARD", 0.026, Vector3(0, 0.725, 0.766), Color("1c1408"), "serif_bold")
 	_turning = pivot(Vector3(0, GROUND, 0))
 	_build()
 	var glass := cylinder(0.6, 0.7, Vector3(0, GROUND + 0.35, 0), "#cfe4de r0.04 a0.1")
@@ -147,14 +147,8 @@ func _show() -> void:
 		_lights.set_instance_color(i, (LIT if on else COLD.darkened(0.4)) if lit[i] else DARK)
 
 
-## With every light out, one comes back once nobody is at the glass.
 func _on_left() -> void:
 	_pointer.hide()
-	if not true in lit:
-		await get_tree().create_timer(4.0, false).timeout
-		if is_inside_tree() and not _station.in_use() and not true in lit:
-			lit[50] = true
-			_show()
 
 
 func _process(delta: float) -> void:

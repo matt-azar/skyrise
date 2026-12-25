@@ -52,7 +52,7 @@ func _process(_delta: float) -> void:
 func _use(player: Player) -> void:
 	if not filled:
 		if not Hands.has(self, "craft_candle"):
-			Captions.say(self, "It wants a candle. They are made in the big room, by the copper.")
+			Captions.say(self, "The holder is empty. Candles are made in the big room, by the copper.")
 			return
 		var candle := Hands.of(player).give()
 		lit = bool(candle.data.get("lit", false))

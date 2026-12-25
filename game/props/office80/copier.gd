@@ -2,8 +2,6 @@ extends Office80PaperProp
 ## The Duplex 26. Lay a sheet on the glass, choose how many, and copies come out
 ## in the tray. It jams now and then. With nothing on the glass, it copies a hand.
 
-## The 26th copy ever made anywhere in the building.
-const ODD_COPY := 26
 const COPIES := "office80.copies"
 const HINT := "[0-9] Copies   [A] [D] Lighter, darker   [Enter] Start"
 const MOST := 20
@@ -16,12 +14,7 @@ const BAR_TO := 0.182
 const HAND := {
 	"name": "copy of a hand", "style": "plain", "paper": "20201f", "ink": "d8d5ca", "accent": "d8d5ca", "copy": 1,
 	"picture": "res://art/office80/copy_hand.png",
-	"pages": [[{"gap": 380}, {"hand": "(A hand, pressed flat.)", "color": "d8d5ca", "center": true}]],
-}
-const OTHER := {
-	"name": "copy of a hand", "style": "plain", "paper": "20201f", "ink": "d8d5ca", "accent": "d8d5ca", "copy": 1,
-	"picture": "res://art/office80/copy_other.png",
-	"pages": [[{"gap": 380}, {"hand": "are these coming out all right?", "color": "d8d5ca", "center": true}]],
+	"pages": [[{"gap": 380}, {"hand": "(A hand.)", "color": "d8d5ca", "center": true}]],
 }
 
 ## Copies on the counter before the player's first.
@@ -129,11 +122,8 @@ func _run() -> void:
 func _next_copy() -> Dictionary:
 	_made_here += 1
 	_since_jam += 1
-	var ever := int(Facts.value(COPIES, 0)) + 1
-	Facts.put(COPIES, ever)
+	Facts.put(COPIES, int(Facts.value(COPIES, 0)) + 1)
 	_show_meter()
-	if ever == ODD_COPY:
-		return OTHER.duplicate(true)
 	if original.is_empty():
 		var hand := HAND.duplicate(true)
 		hand["seed"] = randi() % 10000
@@ -143,7 +133,7 @@ func _next_copy() -> Dictionary:
 
 
 func _should_jam() -> bool:
-	return jams and int(Facts.value(COPIES, 0)) != ODD_COPY and _since_jam > 6 and randf() < 0.16
+	return jams and _since_jam > 6 and randf() < 0.16
 
 
 func _sweep() -> void:
@@ -363,7 +353,7 @@ func _build_body() -> void:
 	rounded(Vector3(0.536, 0.456, 0.018), 0.006, Vector3(0.27, 0.53, -0.004), "#7a6753 r0.55", _door)
 	rounded(Vector3(0.018, 0.12, 0.014), 0.005, Vector3(0.5, 0.62, 0.009), "#2a2522 r0.35", _door)
 	box(Vector3(0.44, 0.3, 0.001), Vector3(0.27, 0.53, -0.0135), "#ece6d4 r0.8", _door)
-	var advice := words("CLEARING A JAM\n\n1.  Open this door.\n2.  Pull the sheet toward you.\n3.  Do not pull anything that pulls back.\n4.  Close this door.", 0.0165, Vector3(0.455, 0.54, -0.0145), Color("3a2c22"), "sign", _door)
+	var advice := words("CLEARING A JAM\n\n1.  Open this door.\n2.  Pull the sheet toward you.\n3.  Do not touch the drum.\n4.  Close this door.", 0.0165, Vector3(0.455, 0.54, -0.0145), Color("3a2c22"), "sign", _door)
 	advice.rotation.y = PI
 	advice.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	live_handle(func() -> String: return "Close the front door" if door_open else "Open the front door",

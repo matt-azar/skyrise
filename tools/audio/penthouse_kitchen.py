@@ -128,11 +128,6 @@ def penthouse_kitchen_dome():
     return mix(1.6, (0, ring(1180, [(1, 1, 1.4), (2.76, 0.5, 0.9), (5.4, 0.25, 0.4)], 1.5), 0.6), (0, decay(band(noise(0.1), 2000, 8000), 0.04), 0.25))
 
 
-def penthouse_kitchen_chair():
-    grind = sine(slide(150, 128, 0.55) + band(noise(0.55), high=60) * 260, 0.55) * (0.4 + np.abs(band(noise(0.55), high=45)) * 6)
-    return mix(0.8, (0, shape(grind + band(noise(0.55), 150, 1100) * 0.6, 0.04, 0.1), 0.8), (0.55, ring(140, WOOD, 0.15), 0.6))
-
-
 def main():
     made = {name: function for name, function in globals().items() if name.startswith(("penthouse_", "loop_penthouse_"))}
     for name, function in made.items():

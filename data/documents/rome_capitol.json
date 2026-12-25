@@ -3,23 +3,23 @@
     "name": "Trebonius's suit", "style": "letter", "size": [0.24, 0.32],
     "pages": [[
       { "title": "The Humble Suit of C. Trebonius", "center": true, "points": 50 }, { "line": true }, { "gap": 6 },
-      { "text": "That Caesar would excuse M. Antony from the chamber for the length of one conversation.", "points": 38 },
+      { "text": "The petitioner asks that M. Antony be excused from the chamber this morning.", "points": 38 },
       { "gap": 6 },
-      { "columns": [["Subject:", "any"], ["Place:", "outside"], ["When:", "shortly"]], "points": 36 },
+      { "columns": [["Subject:", "a private matter"], ["Place:", "the portico"], ["When:", "before petitions"]], "points": 36 },
       { "gap": 6 },
-      { "text": "The petitioner has nothing in particular to tell him. It will take some time.", "points": 38 },
-      { "gap": 20 }, { "hand": "At your best leisure. Today, if possible.", "points": 54 }
+      { "text": "The petitioner wishes to speak with him alone. It may take an hour.", "points": 38 },
+      { "gap": 20 }, { "hand": "At your best leisure.", "points": 54 }
     ]]
   },
   "suit_clock": {
     "name": "motion on the clock", "style": "letter", "size": [0.24, 0.32],
     "pages": [[
       { "title": "In the Matter of the Clock", "center": true, "points": 50 }, { "line": true }, { "gap": 6 },
-      { "text": "The committee was asked whether the clock may strike, since striking has not been invented.", "points": 36 },
-      { "text": "It met at three. It knew that it was three because the clock struck.", "points": 36 },
-      { "text": "It asks leave to stop meeting.", "points": 36 },
-      { "gap": 10 }, { "small": "In favor: 4.  Against: 4.  Asleep: 1.", "points": 34 }, { "gap": 14 },
-      { "hand": "Nobody has come to hand this up. It was on the step.", "points": 48 }
+      { "text": "The committee was asked whether the chamber’s clock should strike the hours aloud.", "points": 36 },
+      { "text": "It met on the ninth of March and could not agree.", "points": 36 },
+      { "text": "It asks Caesar to decide.", "points": 36 },
+      { "gap": 10 }, { "small": "In favor: 4.  Against: 4.  Absent: 1.", "points": 34 }, { "gap": 14 },
+      { "hand": "Left on the step this morning.", "points": 48 }
     ]]
   },
   "suit_artemidorus": {
@@ -32,74 +32,73 @@
   "suit_cimber": {
     "name": "Metellus Cimber's petition", "style": "letter", "size": [0.24, 0.32],
     "pages": [[
-      { "title": "For the Repeal of Publius Cimber", "center": true, "points": 48 }, { "small": "Banished by decree. His brother asks.", "center": true, "points": 32 }, { "line": true }, { "gap": 6 },
-      { "columns": [["What he did:", "see decree"], ["The decree:", "see file"], ["The file:", "with Caesar"]], "points": 36 },
+      { "title": "For the Repeal of Publius Cimber", "center": true, "points": 48 }, { "small": "Asked by his brother, Metellus Cimber", "center": true, "points": 32 }, { "line": true }, { "gap": 6 },
+      { "columns": [["Name:", "Publius Cimber"], ["Sentence:", "banishment"], ["Asked for:", "repeal"]], "points": 36 },
       { "gap": 8 },
-      { "text": "The petitioner will kneel. So will some friends of his. They ask Caesar to stay in the chair, and to look at whoever is speaking.", "points": 37 },
-      { "gap": 14 }, { "small": "Signed by seven. The ink on all seven is still wet.", "points": 34 }
+      { "text": "The petitioner will kneel at Caesar’s chair. Some of his friends will kneel with him and speak on his brother’s behalf.", "points": 37 },
+      { "gap": 14 }, { "small": "Signed by seven.", "points": 34 }
     ]]
   },
   "order": {
     "name": "order of business", "style": "letter", "size": [0.21, 0.28],
     "pages": [[
       { "title": "Order of Business", "center": true }, { "small": "The Ides of March. Caesar in the chair.", "center": true, "points": 28 }, { "line": true },
-      { "columns": [["1.", "Omens. (To be brief.)"], ["2.", "Drains."], ["3.", "The month of July,"], ["", "and whose idea it was."], ["4.", "Petitions."], ["5.", "Any other business."], ["6.", "Lunch."]], "points": 36 },
-      { "line": true }, { "gap": 6 }, { "hand": "5 will come before 6.", "points": 54 }, { "hand": "Bring yours.", "points": 54 }
+      { "columns": [["1.", "Omens."], ["2.", "Drains."], ["3.", "The calendar, and the"], ["", "name of the fifth month."], ["4.", "Petitions."], ["5.", "Any other business."], ["6.", "Adjourn."]], "points": 36 },
+      { "line": true }, { "gap": 6 }, { "hand": "Please be seated by nine.", "points": 54 }
     ]]
   },
   "seating": {
     "name": "note about the seats", "style": "typed", "paper": "e2d3ad", "size": [0.21, 0.28],
     "pages": [[
       { "title": "To All Senators", "center": true, "points": 44 }, { "line": true },
-      { "text": "Cushions belong to the chamber.", "points": 32 }, { "text": "Togas left on the benches overnight will be treated as present, and may be counted in a vote.", "points": 32 },
-      { "text": "Seven were left last night. They have been moved twice. Whoever is doing this, please stop.", "points": 32 }, { "gap": 8 }, { "small": "The Doorkeeper", "points": 28 }
+      { "text": "Cushions belong to the chamber.", "points": 32 }, { "text": "Please do not take them home. Togas left overnight are kept at the door.", "points": 32 },
+      { "text": "Seven were left last night. Please collect them today.", "points": 32 }, { "gap": 8 }, { "small": "The Doorkeeper", "points": 28 }
     ]]
   },
   "roll": {
     "name": "roll of those present", "style": "letter", "size": [0.21, 0.28],
     "pages": [[
       { "title": "Present", "center": true }, { "line": true },
-      { "columns": [["Senators", "900"], ["In their places", "0"], ["Cloaks", "7"], ["Doorkeeper", "1"], ["Citizens in the gallery", "1"]], "points": 36 },
-      { "line": true }, { "gap": 8 }, { "text": "The citizens were asked their names. There was only the one, and she gave them all.", "points": 34 }
+      { "columns": [["Senators on the roll", "900"], ["Present so far", "0"], ["Togas left overnight", "7"], ["Doorkeeper", "1"], ["In the gallery", "1"]], "points": 36 },
+      { "line": true }, { "gap": 8 }, { "text": "The doors opened at first light. The count will be taken again at nine.", "points": 34 }
     ]]
   },
   "drains": {
     "name": "speech on drains", "style": "letter", "size": [0.21, 0.28],
     "pages": [[
-      { "title": "On the Drains", "center": true }, { "small": "Notes for a speech. Hour one of nine.", "center": true, "points": 28 }, { "line": true },
-      { "text": "Fathers of Rome! What goes down?", "points": 35 }, { "small": "(Wait for an answer.)", "points": 28 }, { "text": "Water goes down. And where, I ask, does it go?", "points": 35 }, { "small": "(Longer wait. Look at Decius.)", "points": 28 },
-      { "text": "It goes, senators, to the Tiber. As shall we all.", "points": 35 }, { "small": "(Weep here if the room is warm.)", "points": 28 }, { "gap": 6 }, { "hand": "Cut hours two to eight?", "points": 50 }
+      { "title": "On the Drains", "center": true }, { "small": "Notes for a speech", "center": true, "points": 28 }, { "line": true },
+      { "text": "Fathers of Rome! The great drain has not been cleaned for eleven years.", "points": 35 }, { "small": "(Show the plan.)", "points": 28 }, { "text": "In heavy rain the water comes up in the Forum, at the lower end.", "points": 35 }, { "small": "(Name the shops that were flooded.)", "points": 28 },
+      { "text": "I ask the Senate for forty men and one summer to clear it.", "points": 35 }, { "small": "(Give the cost.)", "points": 28 }, { "gap": 6 }, { "hand": "Keep it under an hour.", "points": 50 }
     ]]
   },
   "clock": {
     "name": "card beside the clock", "style": "plaque", "size": [0.26, 0.2],
     "pages": [[
-      { "title": "The Water Clock", "points": 54, "center": true }, { "text": "Turn the wheel to correct the hour. The chamber keeps whatever time it says.", "points": 38 }, { "text": "At noon, mind the birds.", "points": 38 }
+      { "title": "The Water Clock", "points": 54, "center": true }, { "text": "Turn the wheel to correct the hour. The chamber keeps whatever time it says.", "points": 38 }, { "text": "Owls sometimes fly in at noon. Please leave them alone.", "points": 38 }
     ]]
   },
   "rest": {
     "name": "card beside the daggers", "style": "plaque", "size": [0.22, 0.28],
     "pages": [[
-      { "title": "Twenty-three", "points": 54, "center": true }, { "line": true }, { "text": "Daggers are to be left here during debate.", "points": 38 }, { "text": "One has not been. The member is asked to look in his scroll case, by his seat in the front row.", "points": 38 }, { "gap": 6 },
-      { "small": "A young man in the gallery says that it was three and thirty. He was not here.", "points": 32 }
+      { "title": "The Dagger Rack", "points": 54, "center": true }, { "line": true }, { "text": "Daggers are to be left here during debate.", "points": 38 }, { "text": "One of the twenty-three is missing. The member is asked to look in his scroll case, by his seat in the front row.", "points": 38 }
     ]]
   },
   "vote": {
     "name": "rules for voting", "style": "plaque", "size": [0.22, 0.28],
     "pages": [[
-      { "title": "To Vote", "points": 54, "center": true }, { "line": true }, { "text": "1.  Take a pebble. White is aye. Black is no.", "points": 38 }, { "text": "2.  Drop it in the urn.", "points": 38 }, { "text": "3.  The Senate will follow.", "points": 38 }, { "gap": 6 }, { "small": "Senators may not look at each other's pebbles, or sigh.", "points": 32 }
+      { "title": "To Vote", "points": 54, "center": true }, { "line": true }, { "text": "1.  Take a pebble. White is aye. Black is no.", "points": 38 }, { "text": "2.  Drop it in the urn.", "points": 38 }, { "text": "3.  The Senate will follow.", "points": 38 }, { "gap": 6 }, { "small": "Senators may not look at each other's pebbles.", "points": 32 }
     ]]
   },
   "cinna": {
     "name": "Cinna's list", "style": "note", "paper": "e6d8b2", "ink": "2a2622", "size": [0.18, 0.24],
     "pages": [[
-      { "hand": "For tomorrow", "points": 74, "color": "7a2a22" }, { "hand": "good sandals", "points": 62 }, { "hand": "one (1) dagger", "points": 62 }, { "hand": "something to shout after", "points": 62 }, { "gap": 6 }, { "hand": "“Liberty! Freedom! Tyranny is dead!” Too long?", "points": 58 }
+      { "hand": "For tomorrow", "points": 74, "color": "7a2a22" }, { "hand": "good sandals", "points": 62 }, { "hand": "one dagger", "points": 62 }, { "hand": "a clean toga", "points": 62 }, { "gap": 6 }, { "hand": "“Liberty! Freedom! Tyranny is dead!”", "points": 58 }
     ]]
   },
   "absent": {
     "name": "excuses for absence", "style": "letter", "size": [0.18, 0.24],
     "pages": [[
-      { "title": "Excuses, March", "points": 54, "center": true }, { "line": true }, { "text": "Cicero. Nobody told him anything.", "points": 38 }, { "text": "Ligarius. Sick, then suddenly well.", "points": 38 }, { "text": "M. Antony. Called outside.", "points": 38 }, { "text": "Caesar. “The cause is in my will; I will not come.” Withdrawn. He is coming.", "points": 38 }
+      { "title": "Excuses, March", "points": 54, "center": true }, { "line": true }, { "text": "Cicero. No reason given.", "points": 38 }, { "text": "Ligarius. Ill.", "points": 38 }, { "text": "M. Antony. Called outside.", "points": 38 }, { "text": "Caesar. “The cause is in my will; I will not come.” Withdrawn.", "points": 38 }
     ]]
   },
   "record": { "name": "clerk's record", "style": "letter", "size": [0.26, 0.36], "pages": [[{ "title": "Acts of the Day", "center": true }]] },

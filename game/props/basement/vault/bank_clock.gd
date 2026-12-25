@@ -30,7 +30,7 @@ func _ready() -> void:
 	_handle = handle("Wind the clock", Vector3(0.5, 0.5, 0.5), Vector3(0, 1.75, 0), func(_player: Player) -> void:
 		running = not running
 		sound("penthouse_clock_wind" if running else "vault_tick", Vector3(0, 2.2, 0), -6.0)
-		Captions.say(self, "It goes. It was only waiting to be asked." if running else "It goes straight back to twenty-nine past ten.")
+		Captions.say(self, "The clock is running." if running else "The clock stops, and the hands go back to 10:29.")
 		_show())
 	_show()
 

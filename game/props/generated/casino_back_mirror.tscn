@@ -1,0 +1,31 @@
+[gd_scene format=3]
+; built from e623efcff069a849248f888713bb3a33 as 7c721bb4f332f129bc11084095a59f41
+
+[ext_resource type="Material" path="res://art/materials/pent_brass.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(28, 20)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(1.4, 0.03, 1)
+
+[sub_resource type="StandardMaterial3D" id="paint_47ffdfd2a4"]
+resource_name = "#1a1c24 r0.08 m0.7"
+albedo_color = Color(0.101960786, 0.10980392, 0.14117648, 1)
+metallic = 0.7
+roughness = 0.08
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(26, 19)
+material = SubResource("paint_47ffdfd2a4")
+add_uv2 = true
+size = Vector3(1.3199999, 0.012, 0.91999996)
+
+[node name="CasinoBackMirror" type="StaticBody3D" unique_id=2013629885]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+mesh = SubResource("box_2")

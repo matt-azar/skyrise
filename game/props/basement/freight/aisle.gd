@@ -252,8 +252,8 @@ class FreightFound extends Prop:
 		collision_layer = 0
 		item = new_item
 		box(Vector3(0.46, 0.015, 0.34), Vector3(0, 0.008, 0), "#6d7467 r0.5 m0.3")
-		var tag := {"title": item.title if item != null else "One visitor", "number": "0000", "place": "B3, on the floor" if item != null else "Aisle 12, bay 056",
-				"date": "%s, %s" % [FreightFinds.today(), time], "note": "Put down for a moment." if item != null else "Not claimed yet."}
+		var tag := {"title": item.title if item != null else "Empty tray", "number": "0000", "place": "B3, on the floor" if item != null else "Aisle 12, bay 056",
+				"date": "%s, %s" % [FreightFinds.today(), time], "note": ""}
 		var paper := FreightGoods.tag_paper(tag)
 		paper.transform = Transform3D(Basis(Vector3.RIGHT, -0.9), Vector3(0.0, 0.075, 0.235))
 		add_child(paper)
@@ -272,7 +272,7 @@ class FreightFound extends Prop:
 			Hands.of(player).take(item)
 			Captions.say(self, "%s. Found: %s. %s." % [tag.title, tag.place, tag.date])
 			item = null
-			tag.title = "One visitor"
+			tag.title = "Empty tray"
 			tag.place = "Aisle 12, bay 056"
-			tag.note = "Not claimed yet."
+			tag.note = ""
 			hold.prompt = "Read the tag")

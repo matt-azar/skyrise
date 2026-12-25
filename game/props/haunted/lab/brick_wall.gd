@@ -1,7 +1,6 @@
 class_name HauntedNiche
 extends HauntedProp
-## A niche somebody began to brick up. Lay the last bricks. Whoever is inside
-## is grateful.
+## A niche somebody began to brick up. Lay the last bricks.
 
 const WIDE := 0.96
 const BRICK := Vector3(0.232, 0.076, 0.11)
@@ -16,7 +15,6 @@ var _bricks: Array[Node3D] = []
 var _use: Interactable
 var _trowel: Node3D
 var _pile: Array[Node3D] = []
-var _voice: Voice
 var _busy := false
 
 
@@ -53,7 +51,6 @@ func _ready() -> void:
 	var grip := lathe([Vector2(0, 0), Vector2(0.012, 0.004), Vector2(0.015, 0.05), Vector2(0.01, 0.1), Vector2(0, 0.104)], Vector3(0, 0.035, 0.05), "haunted_wood", _trowel)
 	grip.rotation.x = PI / 2.0
 	_use = handle("Lay a brick", Vector3(1.0, 1.8, 0.2), Vector3(0, 0.95, FACE), func(_by: Player) -> void: lay())
-	_voice = Voice.add_to(self, Vector3(0, 1.5, 0.2))
 	_show()
 
 
@@ -82,8 +79,7 @@ func lay() -> void:
 		return
 	if laid >= MISSING:
 		sound("haunted_lab_knock", Vector3(0, 1.2, FACE), -10.0, 0.8)
-		Captions.say(self, "You knock. Two knocks, comfortable ones.")
-		sound.call_deferred("haunted_lab_jingle", Vector3(0, 1.4, 0.1), -14.0)
+		Captions.say(self, "It sounds solid.")
 		return
 	_busy = true
 	var at: Vector3 = (spots()[spots().size() - MISSING + laid] as Array)[0]
@@ -95,26 +91,10 @@ func lay() -> void:
 	sweep.tween_callback(func() -> void:
 		laid += 1
 		_show()
-		_answer())
+		if laid == MISSING:
+			fact("haunted_lab_wall"))
 	sweep.tween_property(_trowel, ^"transform", home, 0.3)
 	sweep.tween_callback(func() -> void: _busy = false)
-
-
-func _answer() -> void:
-	match laid:
-		3:
-			_voice.speak("haunted_lab/wall_1")
-		6:
-			_voice.speak("haunted_lab/wall_2")
-		9:
-			_voice.speak("haunted_lab/wall_3")
-		MISSING:
-			await get_tree().create_timer(1.6).timeout
-			_voice.speak("haunted_lab/wall")
-			var house := HauntedHouse.of(self)
-			if house != null:
-				house.gutter(global_position, 7.0)
-			fact("haunted_lab_wall")
 
 
 func _show() -> void:

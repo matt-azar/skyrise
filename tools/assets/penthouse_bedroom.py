@@ -349,8 +349,8 @@ def arcade(layer, draw, s):
             draw.rectangle(((x - w * 0.9) * s, (y - h * 0.97) * s, (x + w * 0.9) * s, (y - h * 0.85) * s), fill=SEPIA[0])
             draw.rectangle(((x - w * 1.05) * s, (y - h * 0.44) * s, (x + w * 1.05) * s, (y - h * 0.38) * s), fill=SEPIA[3])
         if layer == 1:
-            draw.text((342 * s, 141 * s), "IVY", font=font("terminal", 20 * s), fill=LIGHT, anchor="mm")
-    else:  # A stool, turned as if somebody just got up.
+            draw.text((342 * s, 141 * s), "AAA", font=font("terminal", 20 * s), fill=LIGHT, anchor="mm")
+    else:  # A stool.
         draw.ellipse((216 * s, 214 * s, 296 * s, 234 * s), fill=(66, 48, 34))
         for x in (230, 256, 284):
             draw.line((x * s, 226 * s, (256 + (x - 256) * 1.5) * s, 288 * s), fill=SEPIA[3], width=6 * s)
@@ -435,7 +435,7 @@ def guest(layer, draw, s):
 
 
 def photo():
-    """A chair and a hat on the terrace, and nobody."""
+    """A chair and a hat on the terrace."""
     picture = Image.new("RGBA", (480 * BIG, 326 * BIG), SEPIA[0])
     draw = ImageDraw.Draw(picture)
     towers(draw, 480 * BIG, 230 * BIG, (168, 146, 108), 15, 30, 110, 41, (0.7, LIGHT, 2))

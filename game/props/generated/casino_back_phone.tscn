@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 9b578717674fc6a5201a1df151ce6ffc as 534c37547c6cebeac792a4ed9166c877
+
+[ext_resource type="Script" path="res://game/props/casino/back_phone.gd" id="ext_1"]
+
+[node name="CasinoBackPhone" type="StaticBody3D" unique_id=1170816956]
+script = ExtResource("ext_1")

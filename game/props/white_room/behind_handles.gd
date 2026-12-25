@@ -1,15 +1,16 @@
 extends Prop
 ## A board of door handles to try. Each moves in its own way.
 
+## Name and label.
 const TRY: Array[Array] = [
-	["Knob", "ROUND", "It turns. It goes on turning."],
-	["Lever", "LONG", "It goes down and comes back up. Like a nod."],
-	["Ring", "RING", "It has to be lifted first. It is very formal."],
-	["Pull", "PULL", "It does not turn. It has been waiting for someone to notice."],
-	["Two", "FOR TWO", "One for each hand. They had not decided how many."],
-	["Small", "SMALL", "For the last person of the day, when the hand is tired."],
-	["Warm", "WARM", "It is warm, as if someone had just let go of it."],
-	["Ask", "ASKS FIRST", "Somewhere on this floor, a door opens and shuts."],
+	["Knob", "ROUND"],
+	["Lever", "LEVER"],
+	["Ring", "RING"],
+	["Pull", "PULL"],
+	["Two", "DOUBLE"],
+	["Small", "SMALL"],
+	["Copper", "COPPER"],
+	["LeftHand", "LEFT-HANDED"],
 ]
 const COLUMNS := 4
 
@@ -59,7 +60,6 @@ func _try(i: int, turning: Node3D) -> void:
 		return
 	_busy[i] = true
 	sound("door_open" if i in [0, 1, 4] else "click", turning.position, -20.0, 1.0 + i * 0.07)
-	Captions.say(self, TRY[i][2], 4.0)
 	var move := create_tween().set_trans(Tween.TRANS_SINE)
 	match i:
 		2:
@@ -76,8 +76,4 @@ func _try(i: int, turning: Node3D) -> void:
 			move.tween_interval(0.15)
 			move.tween_property(turning, "rotation:z", 0.0, 0.3)
 	await move.finished
-	if i == 7:
-		sound("door_open", Vector3(-9, 1.2, 4), -12.0, 0.9)
-		await get_tree().create_timer(1.6, false).timeout
-		sound("door_close", Vector3(-9, 1.2, 4), -12.0, 0.9)
 	_busy[i] = false

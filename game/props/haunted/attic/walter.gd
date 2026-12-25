@@ -24,7 +24,7 @@ func _ready() -> void:
 		set_process(true)
 		sound("haunted_attic_sheet_drop", Vector3(0, 1.4, 0), -14.0, 1.5)
 		sound("hotel_lib_squeak", Vector3(0, 2.9, 0), -18.0))
-	remark("Look at the spirit", Vector3(0.5, 1.5, 0.44), Vector3(0, 0.9, 0), ["Cheesecloth, two yards. A label is sewn in the hem: Cousin Walter.", "There is a hatstand inside. It has heard some terrible things."])
+	remark("Look at the spirit", Vector3(0.5, 1.5, 0.44), Vector3(0, 0.9, 0), ["Cheesecloth, two yards. A label is sewn in the hem: Cousin Walter.", "There is a hatstand inside."])
 	set_process(false)
 
 

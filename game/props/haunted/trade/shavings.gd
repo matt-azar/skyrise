@@ -50,7 +50,7 @@ func sweep() -> void:
 	amount = maxi(amount - EACH, 0)
 	_show()
 	if amount == 0:
-		Captions.say(self, "Clean. Behind the wall, somebody says thank you.")
+		Captions.say(self, "The floor is clean.")
 
 
 func _show() -> void:

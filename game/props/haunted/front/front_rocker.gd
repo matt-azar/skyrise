@@ -1,9 +1,6 @@
 class_name HauntedFrontRocker
 extends Prop
-## The rocking chair on the porch. It rocks while somebody sits in it, and by
-## itself until the player comes near.
-
-const NEAR := 2.7
+## The rocking chair on the porch. It rocks while somebody sits in it.
 
 var _model: Node3D
 var _seat: Seat
@@ -18,17 +15,9 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	var house := HauntedHouse.of(self)
-	if house == null or _model == null:
+	if _model == null:
 		return
-	var away := house.distance(global_position)
-	if away > 14.0:
-		return
-	var wanted := 0.0
-	if _seat.sitter != null:
-		wanted = 0.11
-	elif away > NEAR and not house.is_at_peace() and house.player_place() == "yard":
-		wanted = 0.06
+	var wanted := 0.11 if _seat.sitter != null else 0.0
 	_size = move_toward(_size, wanted, delta * 0.06)
 	if _size <= 0.001:
 		return

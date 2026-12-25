@@ -1,12 +1,10 @@
 extends Prop
-## A chrome microphone. Step up behind it, and the room says back what it hears.
-## Usually.
+## A chrome microphone. Step up behind it and speak, and the room echoes.
 
 const HINT := "[1] - [4]  Speak      [Space]  Tap it      [Q]  Switch off"
 const HEAD := Vector3(0, 1.47, 0)
 const LINES: Array[String] = ["Testing.", "Last call.", "Good night, everybody.", "Is this on?"]
 const ECHOES: Array[String] = ["testing...   testing...", "last call...   last call...", "everybody...   everybody...", "is this on...   this on..."]
-const QUESTION := 3
 
 @export var switched_on := false
 
@@ -14,7 +12,6 @@ var _station: PropStation
 var _light: MeshInstance3D
 var _head: Node3D
 var _hum: AudioStreamPlayer3D
-var _answered := false
 var _busy_until := 0
 
 
@@ -43,7 +40,6 @@ func restore(state: Variant) -> void:
 
 
 func _step_up() -> void:
-	_answered = false
 	if not switched_on:
 		_switch(true)
 	Captions.offer(self, LINES)
@@ -68,15 +64,8 @@ func _speak(line: int) -> void:
 	_busy_until = Time.get_ticks_msec() + 2600
 	Captions.say(self, LINES[line], 1.3)
 	sound("bowling_music_mic_speak", HEAD + Vector3(0, 0, 0.6), -14.0)
-	var answer := line == QUESTION and not _answered
-	_answered = _answered or answer
-	get_tree().create_timer(2.6 if answer else 1.1).timeout.connect(func() -> void:
-		if not is_inside_tree():
-			return
-		if answer:
-			sound("bowling_music_mic_answer", HEAD + Vector3(0, 0.6, 4.0), -4.0)
-			Captions.say(self, "\"It's always on, honey.\"", 2.6)
-		elif _station.in_use():
+	get_tree().create_timer(1.1).timeout.connect(func() -> void:
+		if is_inside_tree() and _station.in_use():
 			Captions.say(self, ECHOES[line], 1.8))
 
 

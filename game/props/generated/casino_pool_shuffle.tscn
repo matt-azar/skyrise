@@ -1,0 +1,41 @@
+[gd_scene format=3]
+; built from 9d5a4485374146ea49e4476feee0c7f0 as 5e9bc01642c57d2eff735fb843951cba
+
+[ext_resource type="Script" path="res://game/props/casino/pool_shuffle.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_c86dddfa02"]
+resource_name = "#1c5560 r0.35"
+albedo_color = Color(0.10980392, 0.33333334, 0.3764706, 1)
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(102, 90)
+material = SubResource("paint_c86dddfa02")
+add_uv2 = true
+size = Vector3(8.4, 0.0039999997, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="paint_ee5e3fa2d0"]
+resource_name = "#ecdcb6 r0.5"
+albedo_color = Color(0.9254902, 0.8627451, 0.7137255, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(88, 90)
+material = SubResource("paint_ee5e3fa2d0")
+add_uv2 = true
+size = Vector3(8.4, 0.003, 0.049999997)
+
+[node name="CasinoPoolShuffle" type="StaticBody3D" unique_id=707531224]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.002, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0045, 0.75)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0045, -0.75)
+mesh = SubResource("box_2")

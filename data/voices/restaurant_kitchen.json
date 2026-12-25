@@ -1,0 +1,14 @@
+{
+  "lines": {
+    "tube_1": {"voice": "bf_isabella", "effect": "speaker", "text": "This is Odile. The range is lit, and the stock for the consommé is on the left."},
+    "tube_2": {"voice": "bf_isabella", "effect": "speaker", "text": "Wait for the butter to go quiet before you put in the sole."},
+    "tube_3": {"voice": "bf_isabella", "effect": "speaker", "text": "The orders are on the rail at the pass. Ring the bell when a dish is ready."},
+    "tube_4": {"voice": "bf_isabella", "effect": "speaker", "text": "The sauce chart is over the bench. Begin with butter and flour."},
+    "tube_5": {"voice": "bf_isabella", "effect": "speaker", "text": "Please check that the dinner plates are warm."},
+    "boil": {"voice": "bf_isabella", "effect": "speaker", "text": "The consommé is boiling. Turn the gas down."},
+    "black": {"voice": "bf_isabella", "effect": "speaker", "text": "That butter is burned. Tip it out and start again."},
+    "clear": {"voice": "bf_isabella", "effect": "speaker", "text": "You can read the date on the coin, so it is clear. Send it out."},
+    "golden": {"voice": "bf_isabella", "effect": "speaker", "text": "That sole is cooked well. Send it out."},
+    "rung": {"voice": "bf_isabella", "effect": "speaker", "text": "Thank you. A waiter will come for it."}
+  }
+}

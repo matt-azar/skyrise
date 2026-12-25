@@ -37,13 +37,13 @@ func _use(player: Player, i: int) -> void:
 		sound("haunted_lab_glug", _glasses[i].position, -12.0, 1.3)
 		Captions.say(self, "%s, poured." % held.data.wine.name)
 		_show()
-		Hands.of(player).discard() # Gone back to the rack by the time anybody looks.
+		Hands.of(player).discard() # Its rack has it back a little later.
 		return
 	var wine: Dictionary = HauntedLab.data().wines[poured[i]]
 	if not full[i]:
 		full[i] = true
 		sound("haunted_lab_glug", _glasses[i].position, -14.0, 1.4)
-		Captions.say(self, "You look away, and it is full again.")
+		Captions.say(self, "%s, poured." % wine.name)
 		_show()
 		return
 	full[i] = false
@@ -66,7 +66,7 @@ func _show() -> void:
 		var wine: Dictionary = HauntedLab.data().wines[poured[i]]
 		_wine[i].visible = full[i]
 		_wine[i].material_override = Blocks.paint("%s r0.06 g0.15" % wine.color)
-		(_glasses[i].get_child(_glasses[i].get_child_count() - 1) as Interactable).prompt = "Sip the %s" % wine.name if full[i] else "Look at the empty glass"
+		(_glasses[i].get_child(_glasses[i].get_child_count() - 1) as Interactable).prompt = "Sip the %s" % wine.name if full[i] else "Fill the glass"
 
 
 func capture() -> Variant:

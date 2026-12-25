@@ -51,7 +51,7 @@ func add(which: int) -> void:
 	if _busy:
 		return
 	if inside.has(which):
-		Captions.say(self, "The %s went in already. You can tell." % GOODS[which][0])
+		Captions.say(self, "The %s is already in the stew." % GOODS[which][0])
 		return
 	_busy = true
 	if inside.size() >= FULL:
@@ -81,7 +81,7 @@ func stir() -> void:
 	tween.tween_property(_spoon, "rotation:y", _spoon.rotation.y - TAU * 1.5, 1.7)
 	tween.tween_property(_bits, "rotation:y", _bits.rotation.y - 2.4, 2.2)
 	tween.chain().tween_callback(func() -> void: _busy = false)
-	Captions.say(self, "%s. %s" % [recipe().title, ["It gives a slow, thoughtful bubble.", "Something in there turns over and goes back to sleep.", "It wants another hour. It has wanted another hour since spring."][_stirred % 3]])
+	Captions.say(self, "%s. %s" % [recipe().title, ["It is bubbling slowly.", "The onions come to the top.", "It needs another hour."][_stirred % 3]])
 
 
 ## What a bowl of it is like.
@@ -90,28 +90,28 @@ func recipe() -> Dictionary:
 	var paint: String = GOODS[inside[-1]][2] if not inside.is_empty() else "#7a5a30"
 	var bits: Array = inside.filter(func(i: int) -> bool: return i != 3 and i != 4).map(func(i: int) -> String: return GOODS[i][1])
 	var title := "Bowl of stew"
-	var lines: Array = ["Hot and brown. A working stew.", "Hot and brown. It tastes of getting off your feet."]
+	var lines: Array = ["It is hot and filling.", "It is hot and filling."]
 	if has.call(3) and has.call(4):
 		title = "Sweet fish stew"
-		lines = ["Fish and honey. The rich pay extra for this.", "Fish and honey. You would have to be reclining."]
+		lines = ["It tastes of fish and honey.", "It tastes of fish and honey."]
 	elif has.call(2) and has.call(5):
 		title = "Pepper sausage stew"
-		lines = ["It fights back.", "It fights back. A legion could march on it. One has."]
+		lines = ["It is very peppery.", "It is very peppery."]
 	elif has.call(0) and has.call(1) and has.call(2):
 		title = "The good stew"
-		lines = ["Oh, that’s good. That’s how it’s meant to go.", "Oh, that’s good. You could stay here until the whole thing blows over."]
+		lines = ["That is a very good stew.", "That is a very good stew."]
 	elif has.call(3):
 		title = "Fish sauce stew"
-		lines = ["The fish was a while ago.", "The fish was a while ago. The seat helps."]
+		lines = ["The fish sauce is strong.", "The fish sauce is strong."]
 	elif has.call(4):
 		title = "Honeyed stew"
-		lines = ["Dinner and dessert, and neither one is sure.", "Dinner and dessert, sitting down like a family."]
+		lines = ["The honey makes it too sweet.", "The honey makes it too sweet."]
 	elif has.call(5):
 		title = "Pepper stew"
-		lines = ["Hot twice.", "Hot twice. Good thing you’re sitting."]
+		lines = ["It is very peppery.", "It is very peppery."]
 	elif has.call(0):
 		title = "Onion stew"
-		lines = ["Plain, and a little sad. That’s the onions.", "If you have tears, prepare to shed them now. That’s the onions."]
+		lines = ["It tastes mostly of onions.", "It tastes mostly of onions."]
 	return {"title": title, "paint": paint + " r0.35", "bits": bits if not bits.is_empty() else [GOODS[1][1]], "lines": lines}
 
 

@@ -3,36 +3,36 @@
     "name": "notebook", "style": "plain", "size": [0.15, 0.21], "paper": "f3f0e4",
     "cover": [
       { "gap": 150 }, { "title": "Notes", "center": true },
-      { "small": "For the guest. Writing in this book is allowed.", "center": true }
+      { "small": "For the guest.", "center": true }
     ],
     "pages": [[
       { "gap": 150 }, { "title": "Notes", "center": true },
-      { "small": "For the guest. Writing in this book is allowed.", "center": true }
+      { "small": "For the guest.", "center": true }
     ]],
     "entries": [
       [
-        "A very comfortable room. The bed is good. I can't find the lamp that makes all this light, but I am sure it is a good lamp.\n\nThere is no window. I will not mention it.",
-        "Dinner was brought. I did not hear the cart.\n\nEverything was the right color. The peas were all one piece, but peas are hard to do.\n\nMy knee is worse.",
-        "In bed for some time now.\n\nThey changed the flowers. No, they are the same flowers.\n\nI want it written down that everyone has been very kind. I have not met them.",
-        "There is something tall at the foot of the bed. I think it is for me.\n\nPlease tell them it was a lovely room."
+        "The room is comfortable and the bed is good. The light comes from the floor.\n\nThere is no window.",
+        "Dinner was on the table when I came out of the bathroom. I didn't hear anyone bring it.\n\nMy knee is worse.",
+        "I have been in bed for some weeks.\n\nSomeone brings soup while I sleep. I have not met them.",
+        "There is something tall and black at the foot of the bed. It was not there this morning."
       ],
       [
-        "This is my handwriting. I don't remember the room, but I seem to have liked it.\n\nThe bed is good.",
-        "They have fixed the peas.\n\nThey must read this. Thank you for the peas.",
-        "I was careful with the glass tonight. I was careful last time, too.\n\nIt is easier to hear them from the bed. They are trying so hard to be quiet.",
-        "It is here again. I said good evening."
+        "The pages before this one are in my handwriting. I don't remember writing them.\n\nThe bed is good.",
+        "It was the same dinner, but the peas are better.",
+        "I was careful with the glass at dinner. It broke anyway.\n\nMy hands shake when I write.",
+        "The black thing is here again. It is cold to the touch."
       ],
       [
-        "The third time, by this book. I have stopped trying the doors. They all go somewhere. That is not what I want from them.",
-        "The napkin is folded the way I left it. I mean that somebody studied how I left it.",
-        "If you are reading this: the books are only covers. But somebody chose them with care, and I have told them I enjoyed the ending.",
-        "I'm not afraid of it. I think it is shy."
+        "This is the third time, going by this book. I have tried all the doors. None of them is locked.",
+        "I left my napkin on the floor last night. Today it was folded on the table.",
+        "Most of the books here have only a few pages. I have read all three.",
+        "I slept for most of the day. The black thing has not moved."
       ],
       [
-        "Good bed. Good light. The same flowers.\n\nI have decided to be a good guest.",
-        "I asked for the salt to be put a little closer. It is exactly as far away as before, but they have polished it.",
-        "I used to know what the room was meant to look like. Now it looks like this, and they were right.",
-        "One more, then."
+        "The flowers are fresh again and the soap is new.",
+        "I ate at six. It was the same dinner.",
+        "I need the spectacles to read now.\n\nThe clock is slow again.",
+        "I can almost reach it from the bed."
       ]
     ]
   },
@@ -40,67 +40,67 @@
     "name": "card", "style": "plain", "size": [0.12, 0.08], "paper": "f6f5ee",
     "pages": [[
       { "title": "Welcome", "center": true, "points": 72 },
-      { "text": "If you need anything, please think of it clearly.", "center": true, "points": 48 },
-      { "small": "Not a sandwich. We are still working on the sandwich.", "center": true, "points": 50 }
+      { "text": "Dinner is at six. There are towels in the bathroom.", "center": true, "points": 48 },
+      { "small": "The door is not locked.", "center": true, "points": 50 }
     ]]
   },
   "directory": {
     "name": "Telephone Directory", "style": "plain", "size": [0.18, 0.25],
     "pages": [[
       { "gap": 120 }, { "title": "Telephone Directory", "center": true }, { "line": true },
-      { "text": "All persons, A to Z", "center": true }
+      { "text": "Local numbers", "center": true }
     ], [
       { "title": "G" }, { "line": true },
       { "columns": [["Guest, The ...........", "1"]] }
     ], [
       { "title": "Notes" }, { "line": true },
-      { "text": "If the line is busy, you are already speaking to yourself." },
-      { "text": "The telephone will be ready soon. We have the bell." },
-      { "gap": 40 }, { "small": "This page would like you to know that there were more pages in the original." }
+      { "text": "The telephone has not been connected yet." },
+      { "text": "Please ask a member of the staff to place your call." },
+      { "gap": 40 }, { "small": "The rest of this book is blank." }
     ]]
   },
   "birds": {
     "name": "Birds of the Quiet Coast", "style": "letter", "size": [0.14, 0.2],
     "pages": [[
       { "gap": 30 }, { "title": "Birds of the Quiet Coast" }, { "line": true },
-      { "text": "There is a bird on the front." },
-      { "text": "We expect there were more of them inside." }
+      { "text": "A field guide with 24 color plates." },
+      { "small": "Third edition" }
     ], [
-      { "title": "Chapter 1: Bird" },
-      { "text": "Bird, seen from the left. It has the one eye." },
-      { "text": "Bird bird. Coast. Bird, coast, bird, and the quiet." }
+      { "title": "Chapter 1: Gannets" },
+      { "text": "The gannet is a large white seabird with black wing tips." },
+      { "text": "It dives for fish from as high as thirty meters." }
     ], [
-      { "title": "Chapter 2: The Other Side of the Bird" },
-      { "text": "Not known." }
+      { "title": "Chapter 2: Terns" },
+      { "gap": 20 }
     ]]
   },
   "winter": {
     "name": "A Winter Without Letters", "style": "letter", "size": [0.14, 0.2],
     "pages": [[
       { "gap": 30 }, { "title": "A Winter Without Letters" }, { "line": true }, { "small": "A Novel" },
-      { "text": "A man stands beside a house. It is snowing." }
+      { "text": "Chapter 1" }
     ], [
-      { "text": "He is still standing there. It is still snowing." },
-      { "text": "The house has one window lit. We don't know who is in the house. We don't know if he knows." }
+      { "text": "The ferry stopped running on the second of December." },
+      { "text": "Anders carried the empty mail sack back up to the house and hung it behind the door." }
     ], [
-      { "text": "He is still standing there." }
+      { "text": "The ferry stopped running on the second of December." }
     ], [
-      { "text": "The end is on the back:" },
+      { "text": "From the reviews:" },
       { "text": "\"Unforgettable. I read it in one night.\"" },
-      { "small": "We could not find who said this, or which night." }
+      { "small": "The Harbor Evening Post" }
     ]]
   },
   "cooking": {
     "name": "Dinner in Twenty Minutes", "style": "plain", "size": [0.14, 0.2],
     "pages": [[
       { "gap": 30 }, { "title": "Dinner in Twenty Minutes" }, { "line": true },
-      { "text": "1. Begin with the dinner in the photograph." },
-      { "text": "2. Wait nineteen minutes." },
-      { "text": "3. Serve." }
+      { "text": "1. Boil the potatoes." },
+      { "text": "2. Slice the cold roast and warm it in the pan." },
+      { "text": "3. Serve with peas." }
     ], [
       { "title": "Peas" },
-      { "text": "Green. Round. Number unknown." },
-      { "small": "Are they joined? Please ask the guest without asking." }
+      { "text": "Boil for four minutes in salted water. Drain, and add butter." },
+      { "small": "One cup serves one person." }
     ]]
   }
 }
