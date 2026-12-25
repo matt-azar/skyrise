@@ -206,14 +206,17 @@ BALUSTER = [(0.0, 0.0), (0.045, 0.0), (0.045, 0.02), (0.026, 0.035), (0.016, 0.0
             (0.024, 0.785), (0.026, 0.80), (0.012, 0.825), (0.012, 0.86)]
 
 
+FINIAL = [(0.012, 0.890), (0.019, 0.898), (0.014, 0.905), (0.024, 0.912), (0.0305, 0.927), (0.0275, 0.942), (0.017, 0.954), (0.006, 0.960), (0.0, 0.968)]
+
+
 def rail(points, posts, y=lambda p: 0.0):
     """Two thin bars along a path, with a turned post under each of `posts`."""
     points = np.asarray(points, float)
     tube(gold, points + (0, 0.88, 0), 0.0165, 8)
     tube(gold, points + (0, 0.458, 0), 0.007, 6)
     for p in posts:
-        lathe(gold, BALUSTER, p, 9)
-        ball(gold, np.asarray(p) + (0, 0.925, 0), 0.030)
+        lathe(gold, BALUSTER, p, 14)
+        lathe(gold, FINIAL, p, 14)
 
 
 def arc(a0, a1, r, y=0.0, step=1.0):
