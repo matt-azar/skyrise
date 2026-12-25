@@ -1,0 +1,30 @@
+[gd_scene format=3]
+; built from 0390c9515a4aa63bc2a395702575f4af as 0f20a7b9fef409b5674bec121967ed6f
+
+[ext_resource type="Material" path="res://art/materials/cathedral_oak.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(49, 54)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(4.4, 0.19999999, 0.17999999)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(7, 13)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.16, 0.29999998, 0.14)
+
+[node name="CathedralCloisterBeam" type="StaticBody3D" unique_id=890034678]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.12, -0.32999998, 0)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.12, -0.32999998, 0)
+mesh = SubResource("box_2")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 9e21df29e84491db02982468b7550d76 as 49ca521f91a68c4dd8b2c8d86ea7ff91
+
+[ext_resource type="Script" path="res://game/props/moon/suits_helmet.gd" id="ext_1"]
+
+[node name="MoonSuitsHelmet" type="StaticBody3D" unique_id=1781076548]
+script = ExtResource("ext_1")

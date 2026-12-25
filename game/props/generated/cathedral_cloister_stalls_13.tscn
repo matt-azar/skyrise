@@ -1,0 +1,133 @@
+[gd_scene format=3]
+; built from 6fc8b9c28474a894342c4acd50905952 as 903957a8a33255e8eb7e64c8b767e84e
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/cloister_stalls_13.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(10.4, 0.46, 0.46)
+
+[node name="CathedralCloisterStalls13" type="StaticBody3D" unique_id=1986570072]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0.23)
+shape = SubResource("box_1")
+
+[node name="CloisterStalls131" parent="." unique_id=548410191 instance=ExtResource("ext_1")]
+
+[node name="Seat1" type="Area3D" parent="." unique_id=1282407808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0.46, 0.27)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(0.68, 0.95, 0.5)
+prompt = "Sit down"
+
+[node name="Seat2" type="Area3D" parent="." unique_id=1282407809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.46, 0.27)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(0.68, 0.95, 0.5)
+prompt = "Sit down"
+
+[node name="Seat3" type="Area3D" parent="." unique_id=1282407810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0.46, 0.27)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(0.68, 0.95, 0.5)
+prompt = "Sit down"
+
+[node name="Seat4" type="Area3D" parent="." unique_id=1282407811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0.46, 0.27)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(0.68, 0.95, 0.5)
+prompt = "Sit down"
+
+[node name="Seat5" type="Area3D" parent="." unique_id=1282407812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.46, 0.27)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(0.68, 0.95, 0.5)
+prompt = "Sit down"
+
+[node name="Seat6" type="Area3D" parent="." unique_id=1282407813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.46, 0.27)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(0.68, 0.95, 0.5)
+prompt = "Sit down"
+
+[node name="Seat7" type="Area3D" parent="." unique_id=1282407814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0.27)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(0.68, 0.95, 0.5)
+prompt = "Sit down"
+
+[node name="Seat8" type="Area3D" parent="." unique_id=1282407815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.46, 0.27)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(0.68, 0.95, 0.5)
+prompt = "Sit down"
+
+[node name="Seat9" type="Area3D" parent="." unique_id=1282407816]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.46, 0.27)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(0.68, 0.95, 0.5)
+prompt = "Sit down"
+
+[node name="Seat10" type="Area3D" parent="." unique_id=1517268400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0.46, 0.27)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(0.68, 0.95, 0.5)
+prompt = "Sit down"
+
+[node name="Seat11" type="Area3D" parent="." unique_id=1517268401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0.46, 0.27)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(0.68, 0.95, 0.5)
+prompt = "Sit down"
+
+[node name="Seat12" type="Area3D" parent="." unique_id=1517268402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.46, 0.27)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(0.68, 0.95, 0.5)
+prompt = "Sit down"
+
+[node name="Seat13" type="Area3D" parent="." unique_id=1517268403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0.46, 0.27)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(0.68, 0.95, 0.5)
+prompt = "Sit down"

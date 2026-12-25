@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from 463ed72dc9b968b847f59996d58b2289 as ebcbe91fa0aedf66d92c3f177ebef213
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/roof_roof.glb" id="ext_1"]
+
+[node name="CathedralRoofTimbers" type="StaticBody3D" unique_id=1291754056]
+
+[node name="RoofRoof0" parent="." unique_id=887333694 instance=ExtResource("ext_1")]

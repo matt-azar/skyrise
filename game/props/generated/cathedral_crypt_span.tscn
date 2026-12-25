@@ -1,0 +1,19 @@
+[gd_scene format=3]
+; built from 02522fafb1c3e29aaa22ae70f09156aa as 93403b857635e58d0d5295484fcf42e6
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral_crypt/span.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.36, 2.45, 0.4)
+
+[node name="CathedralCryptSpan" type="StaticBody3D" unique_id=156715072]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.72, 1.225, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.72, 1.225, 0)
+shape = SubResource("box_1")
+
+[node name="Span2" parent="." unique_id=1282802918 instance=ExtResource("ext_1")]

@@ -1,0 +1,9 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "casino_sign": {"script": "res://game/props/casino/casino_sign.gd", "boxes": [
+    ]},
+    "casino_comet": {"script": "res://game/props/casino/casino_comet.gd", "boxes": [
+    ]}
+  }
+}

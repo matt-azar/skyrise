@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 4cc339bacab8439b7fe526f4e7d75ef0 as 0eec1e8651bbc1fadc3a2cf370ce5019
+
+[ext_resource type="Script" path="res://game/props/cathedral/transept_glass.gd" id="ext_1"]
+
+[node name="CathedralTranseptSandglass" type="StaticBody3D" unique_id=958894701]
+script = ExtResource("ext_1")

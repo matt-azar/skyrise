@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 7f2282cf072fe5bb413c1699c1819e11 as 5d4ff73f7e686c128c9b2757ef38e245
+
+[ext_resource type="Script" path="res://game/props/jazz_club/band/lull_band_drape.gd" id="ext_1"]
+
+[node name="JazzBandDrape" type="StaticBody3D" unique_id=1962324052]
+script = ExtResource("ext_1")

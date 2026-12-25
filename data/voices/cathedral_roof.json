@@ -1,0 +1,28 @@
+{
+ "lines": {
+  "sund_1": {
+   "voice": "bm_george",
+   "speed": 0.86,
+   "effect": "radio",
+   "text": "Sund. Wind northeast, five, easing to four. Rain later. Visibility good."
+  },
+  "sund_2": {
+   "voice": "bm_george",
+   "speed": 0.86,
+   "effect": "radio",
+   "text": "Sund. Fog until morning. Visibility poor."
+  },
+  "sund_3": {
+   "voice": "bm_george",
+   "speed": 0.86,
+   "effect": "radio",
+   "text": "Sund. Wind west, three. Fair. Visibility good."
+  },
+  "sund_4": {
+   "voice": "bm_george",
+   "speed": 0.86,
+   "effect": "radio",
+   "text": "Notice to mariners. The harbor light at Sund is on reduced power until Friday."
+  }
+ }
+}

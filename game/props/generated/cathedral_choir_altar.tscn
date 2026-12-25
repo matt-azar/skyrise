@@ -1,0 +1,17 @@
+[gd_scene format=3]
+; built from 34eb4b00abbd8c3ee8f404e619b7f9bd as d115c2ec079dd1f73a2f055ff6a6e8cb
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/choir_altar.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/cathedral/choir_altar.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(2.62, 1, 0.86)
+
+[node name="CathedralChoirAltar" type="StaticBody3D" unique_id=1275592677]
+script = ExtResource("ext_2")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("box_1")
+
+[node name="ChoirAltar1" parent="." unique_id=137552124 instance=ExtResource("ext_1")]

@@ -1,0 +1,39 @@
+[gd_scene format=3]
+; built from 7fd3701ee7fd8ecc6f5b916f157021cb as 8682cefde7e7a0c56146d73c5204def2
+
+[ext_resource type="Material" path="res://art/materials/plant_marble.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(8, 32)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.03, 1.1, 0.45)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.03, 1.1, 0.45)
+
+[sub_resource type="StandardMaterial3D" id="paint_53f37f7889"]
+resource_name = "#c9c8c4 r0.25 m1"
+albedo_color = Color(0.7882353, 0.78431374, 0.76862746, 1)
+metallic = 1.0
+roughness = 0.25
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(8, 10)
+material = SubResource("paint_53f37f7889")
+add_uv2 = true
+size = Vector3(0.033999998, 0.02, 0.45)
+
+[node name="JazzGalleryScreen" type="StaticBody3D" unique_id=288079523]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.225)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.225)
+shape = SubResource("box_3")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.56, 0.225)
+mesh = SubResource("box_2")

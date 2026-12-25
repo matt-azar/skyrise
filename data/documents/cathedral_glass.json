@@ -1,0 +1,61 @@
+{
+  "letter_cobalt": {"name": "a letter to the color merchant", "style": "letter", "size": [0.17, 0.22], "pages": [[
+    {"text": "Mr. Pell, Colors"},
+    {"gap": 10},
+    {"hand": "The new cobalt arrived on Monday. It is lighter and greener than the old glass in the east window and does not match."},
+    {"hand": "I enclose a piece of the old blue. Please send samples of anything closer."},
+    {"hand": "Ines Sorrel"}
+  ]]},
+  "letter_ruby": {"name": "a letter to the color merchant", "style": "letter", "size": [0.17, 0.22], "pages": [[
+    {"text": "Mr. Pell, Colors"},
+    {"gap": 10},
+    {"hand": "Eleven sheets of ruby arrived whole. The twelfth was broken in the crate. I can use the pieces, so please do not replace it."},
+    {"hand": "The third blue sample is the closest so far."},
+    {"hand": "Ines Sorrel"}
+  ]]},
+  "reply": {"name": "a letter from the color merchant", "style": "typed", "size": [0.17, 0.22], "pages": [[
+    {"title": "PELL", "points": 60},
+    {"small": "Colored glass, by the sheet"},
+    {"line": true},
+    {"text": "Dear Miss Sorrel,"},
+    {"text": "I am sending four more blue samples, numbered 4 to 7. Number 7 was matched to the piece you sent."},
+    {"text": "The broken sheet of ruby has been taken off your bill."},
+    {"text": "Yours, Pell"}
+  ]]},
+  "how": {"name": "the note over the bench", "style": "note", "size": [0.2, 0.26], "pages": [[
+    {"hand": "To make a window:"},
+    {"hand": "1. Choose a drawing."},
+    {"hand": "2. Lay the glass. Cut a piece in two if you want more colors."},
+    {"hand": "3. Lead it up. It goes in the empty window in the south gallery."},
+    {"hand": "I. Sorrel"}
+  ]]},
+  "welcome": {"name": "the sign", "style": "plaque", "size": [0.3, 0.38], "pages": [[
+    {"title": "THE GLASS GALLERY", "center": true, "points": 50},
+    {"line": true},
+    {"text": "Stained glass from the cathedral's windows, and how it was made.", "center": true}
+  ]]},
+  "daylight": {"name": "the card", "style": "plain", "size": [0.2, 0.09], "pages": [[
+    {"text": "Turn the crank to change the time of day.", "center": true, "points": 40}
+  ]]},
+  "stages": {"name": "the card", "style": "plain", "size": [0.5, 0.13], "pages": [[
+    {"title": "Drawn, cut, painted, leaded", "center": true, "points": 36}
+  ]]},
+  "roundel": {"name": "the card", "style": "plain", "size": [0.2, 0.26], "pages": [[
+    {"title": "Roundel", "points": 60},
+    {"text": "About 1640. The rings were put back in the wrong order after a repair."},
+    {"text": "Turn them to restore the picture."}
+  ]]},
+  "faces": {"name": "the card", "style": "plain", "size": [0.42, 0.13], "pages": [[
+    {"title": "Figures on the harbor wall, about 1390", "center": true, "points": 32}
+  ]]},
+  "fragments": {"name": "the card", "style": "plain", "size": [0.2, 0.26], "pages": [[
+    {"title": "Fragments", "points": 60},
+    {"text": "Twenty-four pieces from at least nine windows."},
+    {"text": "Five of them have small marks left by the glaziers. Use the lens to find them."}
+  ]]},
+  "yours": {"name": "the card", "style": "plain", "size": [0.15, 0.19], "pages": [[
+    {"title": "Empty window", "points": 54},
+    {"text": "This opening is for a window made by a visitor."},
+    {"small": "The glazier's table is in the glass loft, past the bridge."}
+  ]]}
+}

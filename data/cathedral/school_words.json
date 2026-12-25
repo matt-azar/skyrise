@@ -1,0 +1,197 @@
+{
+ "board": {
+  "title": "Exercise 6",
+  "below": "Breathe at the rest.   F.H."
+ },
+ "stove": [
+  "The stove is hot.",
+  "The kettle is nearly boiling."
+ ],
+ "taken": [
+  "A toy frog, a top, marbles and paper darts, taken from the trebles.",
+  "The label in the lid says “To be returned in June.”"
+ ],
+ "bells_done": "All four lines are complete.",
+ "robes": {
+  "robe": "A chorister's robe, in a child's size.",
+  "solo": "The red robe is for the soloist.",
+  "ruff": "A starched linen ruff."
+ },
+ "marks": [
+  "The choristers' heights, 1931 to 1960."
+ ],
+ "books": {
+  "creatures": [
+   "A child picking strawberries, and rabbits dancing.",
+   "A cook ladling soup, and a girl kneading bread.",
+   "Two calendar pages with work in the fields."
+  ],
+  "hours": [
+   "The calendar pages for June and May. They are bound in the wrong order.",
+   "An ape fishing, and a decorated letter D.",
+   "A page of text, and a letter D with a border of leaves."
+  ],
+  "chant": [
+   "Chant for the choir, with a floral initial.",
+   "Chant in square notes.",
+   "Text for the choir, and a decorated initial."
+  ],
+  "oldest": [
+   "Chant written on purple parchment.",
+   "A table of degrees of kinship, and the title page of a book on the church modes."
+  ]
+ },
+ "shelves": {
+  "cases": [
+   "“A History of the Harbor of Sund.”",
+   "“The Mending of Bells.”",
+   "“Sermons for Advent.” Volume 9 of 40.",
+   "“The Packing and Shipping of the Cathedral.” 1911.",
+   "“Tide Tables, 1890 to 1910.”",
+   "“The Lamp-Keeper's Almanac.” 1904.",
+   "“Hymns for Seafarers.”",
+   "“The Vaulting of Churches, with Plates.”",
+   "“Parish Registers of Sund, 1712 to 1801.”",
+   "“Boats Registered at Sund, 1840 to 1900.”",
+   "“On the Choice of Building Stone.”",
+   "“Knots and Splices.”",
+   "“The Keeping of Bees.”"
+  ],
+  "press": [
+   "A psalter, chained by its front board.",
+   "A book of remedies, open at coughs and colds.",
+   "The cathedral's accounts for lamp oil, 1702 to 1709.",
+   "A commentary on the Psalms.",
+   "A calendar of feast days.",
+   "A Latin grammar."
+  ],
+  "partbooks": [
+   "Alto, 1931.",
+   "Bass, 1931.",
+   "Treble, 1931.",
+   "Tenor, 1931. One page is missing.",
+   "Descants for Christmas.",
+   "A book of rounds."
+  ]
+ },
+ "scribe": {
+  "begin": "The word “glacies” is unfinished, and the great L has no gold. Trace the dots with the quill.",
+  "finish": "The page is finished. “Glacies” is Latin for ice.",
+  "done": "The page is finished."
+ },
+ "pigment": {
+  "begin": "Move the glass in circles to grind the pigment.",
+  "colors": [
+   "The blue is ground. The scribe will use it for the great L.",
+   "The green is ground. The scribe will use it for the great L.",
+   "The red is ground. The scribe will use it for the great L."
+  ]
+ },
+ "globes": {
+  "land": [
+   "Sund is marked in red. A dotted line shows the route of the crates to New York."
+  ],
+  "sky": [
+   "A constellation near the south pole is labeled Duodecim Naves, the Twelve Boats."
+  ]
+ },
+ "cards": [
+  "ACOUSTICS. Case 3, shelf 2. See also Echoes.",
+  "BELLS, casting and repair. Case 5, shelf 4.",
+  "CANDLES AND WAX. Case 6, shelf 1.",
+  "DRAINAGE of roofs. Case 7, shelf 3.",
+  "ECHOES. See Acoustics.",
+  "FROST, damage to stone by. Case 7, shelf 5.",
+  "GLASS, painted. Ask Miss Sorrel in the glass loft.",
+  "HYMNS. Case 2, shelves 1 to 4.",
+  "ISLANDS of the north. Case 9, shelf 2.",
+  "JOINERY. Case 7, shelf 1.",
+  "KEYS. Ask the verger.",
+  "LAMP OIL, accounts for. Press 2.",
+  "MAREN of Sund. Case 1, shelf 1.",
+  "NUMBERED STONES. 11,214 crates, listed in Case 8.",
+  "ORGAN BUILDING. Case 4, shelves 1 and 2.",
+  "PSALTERS. Press 1. These books are chained.",
+  "QUARRIES. Case 7, shelf 6.",
+  "ROPES. Case 5, shelf 6.",
+  "SERMONS. Case 10, all shelves.",
+  "TIDES. Case 9, shelf 4.",
+  "UNBOUND PAPERS. Ask at the desk.",
+  "VAULTS. Case 7, shelf 2.",
+  "WINDOWS. See Glass.",
+  "X-SHAPED BRACES. See Joinery.",
+  "YEARBOOKS of the choir. Case 2, shelf 6.",
+  "ZINC. See Roofs, covering of.",
+  "ÆOLIAN HARPS. Case 4, shelf 5.",
+  "ŒUVRES, collected works in French. Case 11, shelf 2.",
+  "Works by two authors are filed under the first.",
+  "Books of unknown authorship. Case 11, shelf 4."
+ ],
+ "cat": [
+  "The cat purrs.",
+  "The cat moves one ear."
+ ],
+ "heater": "An electric heater. It is switched on.",
+ "blanket": "The blanket is warm from the heater.",
+ "model": [
+  "75. The crypt: the founders' tombs, the shrine, the spring and the organ's blower.",
+  "76. The church: the nave, the choir, the transept and the cloister.",
+  "77. The galleries, the organ loft, the song school and the glass loft.",
+  "78. The high passages, the library, the ringing room and the clock.",
+  "79. The attic over the vault, the masons' lodge and the belfry."
+ ],
+ "birds": [
+  [
+   "puffin",
+   "Puffin: D."
+  ],
+  [
+   "gull",
+   "Gull: E."
+  ],
+  [
+   "cormorant",
+   "Cormorant: F sharp."
+  ],
+  [
+   "gannet",
+   "Gannet: G."
+  ],
+  [
+   "tern",
+   "Tern: A."
+  ],
+  [
+   "guillemot",
+   "Guillemot: B."
+  ],
+  [
+   "pelican",
+   "Pelican: C."
+  ],
+  [
+   "eider",
+   "Eider: high D."
+  ],
+  [
+   "petrel",
+   "Storm petrel: high F sharp."
+  ]
+ ],
+ "instruments": [
+  "A serpent, a wind instrument once used to support church choirs.",
+  "A viol with six gut strings.",
+  "A hurdy-gurdy. Turning the handle keeps its two drone strings sounding."
+ ],
+ "bucket": "The bucket is full of cleaning water.",
+ "sights": {
+  "rose": "The rose window.",
+  "organ": "The great organ.",
+  "east": "The east window. Its seven scenes read from bottom to top.",
+  "altar": "The high altar.",
+  "boss": "A roof boss carved as a boat.",
+  "gallery": "The south gallery.",
+  "windows": "The high windows."
+ },
+ "tea": "The tea is strong and sweet."
+}

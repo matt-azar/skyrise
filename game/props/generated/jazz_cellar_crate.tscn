@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from e335d9b72be854b25b8970cfd97a82da as 9df003a13d317b26f3b929fd756a1257
+
+[ext_resource type="Script" path="res://game/props/jazz_club/cellar/crate.gd" id="ext_1"]
+
+[node name="JazzCellarCrate" type="StaticBody3D" unique_id=1379659253]
+script = ExtResource("ext_1")

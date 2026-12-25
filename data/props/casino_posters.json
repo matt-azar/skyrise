@@ -1,0 +1,7 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "casino_poster": {"script": "res://game/props/casino/casino_poster.gd", "boxes": [
+    ]}
+  }
+}

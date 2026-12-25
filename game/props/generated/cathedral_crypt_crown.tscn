@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from addbc83e91050426cbc519147c5be75b as 6ef79f73fc038ee8d18df43ff2e906c6
+
+[ext_resource type="Script" path="res://game/props/cathedral/crypt_crown.gd" id="ext_1"]
+
+[node name="CathedralCryptCrown" type="StaticBody3D" unique_id=857742871]
+script = ExtResource("ext_1")

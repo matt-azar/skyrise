@@ -6,6 +6,7 @@ uniform bool many = false;
 uniform vec4 glass : source_color = vec4(0.4, 0.2, 0.05, 1.0);
 uniform vec4 look = vec4(0.0, 0.8, 0.0, 0.0);
 uniform sampler2D labels : source_color, filter_linear_mipmap_anisotropic;
+uniform float across = 4.0; // Labels on each side of the sheet.
 uniform vec4 label_at; // Bottom, top, half its width as an angle, and radius of the glass there.
 uniform vec2 neck; // Where the cap starts, and how tall the bottle is.
 uniform float shelf_light = 1.0;
@@ -43,8 +44,8 @@ void fragment() {
 	vec2 on = vec2(around / label_at.z * 0.5 + 0.5, (label_at.y - spot.y) / (label_at.y - label_at.x));
 	if (on.x > 0.0 && on.x < 1.0 && on.y > 0.0 && on.y < 1.0) {
 		float number = floor(own.x + 0.5);
-		vec2 place = vec2(mod(number, 4.0), floor(number / 4.0));
-		ALBEDO = texture(labels, (place + clamp(on, 0.004, 0.996)) / 4.0).rgb;
+		vec2 place = vec2(mod(number, across), floor(number / across));
+		ALBEDO = texture(labels, (place + clamp(on, 0.004, 0.996)) / across).rgb;
 		EMISSION = ALBEDO * (0.05 + 0.10 * lit);
 		ROUGHNESS = 0.6;
 		SPECULAR = 0.3;

@@ -87,7 +87,7 @@ func _check_reachable(stop: Dictionary) -> void:
 			check(false, "%s: the player can get outside at %s" % [stop.floor, at])
 			break
 	for node: Node in game.floors.floor_root.find_children("*", "Area3D", true, false):
-		if not node is ActivityStation:
+		if not node is ActivityStation or _is_outdoors(node):
 			continue
 		var at := (node as Node3D).global_position
 		var facing := (node as Node3D).global_basis.z
@@ -101,6 +101,13 @@ func _check_reachable(stop: Dictionary) -> void:
 				near = true
 				break
 		check(near, "%s: cannot get to %s" % [stop.floor, (node as ActivityStation).station_key()])
+
+
+## Past the moon base's airlock, which this test doesn't work. test_moon goes to those.
+func _is_outdoors(node: Node) -> bool:
+	while node != null and not node.is_in_group(MoonBase.OUT_HERE):
+		node = node.get_parent()
+	return node != null
 
 
 func _body() -> CapsuleShape3D:

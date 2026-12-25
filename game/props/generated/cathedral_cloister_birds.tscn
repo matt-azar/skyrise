@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0881037bb0d0e808616b8046a80e6935 as a833a684ea64f77054e70efcc4e75706
+
+[ext_resource type="Script" path="res://game/props/cathedral/cloister_birds.gd" id="ext_1"]
+
+[node name="CathedralCloisterBirds" type="StaticBody3D" unique_id=1454019029]
+script = ExtResource("ext_1")

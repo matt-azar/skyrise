@@ -1,0 +1,28 @@
+[gd_scene format=3]
+; built from 0fec27625625f6687e4e9ca04ac490d2 as 1a6b39bc2b21cedc942241f8385ce602
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/cloister_well.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/cathedral/cloister_well.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.2, 0.83, 1.2)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.13, 1.75, 0.13)
+
+[node name="CathedralCloisterWell" type="StaticBody3D" unique_id=890789717]
+script = ExtResource("ext_2")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.415, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, 0.875, 0)
+shape = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.66, 0.875, 0)
+shape = SubResource("box_2")
+
+[node name="CloisterWell3" parent="." unique_id=161044462 instance=ExtResource("ext_1")]

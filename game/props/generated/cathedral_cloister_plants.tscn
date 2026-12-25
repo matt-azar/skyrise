@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 93dc20d645e4d6d38072ac1cc1376da5 as 706c7f869af5396705af249b5fb652d7
+
+[ext_resource type="Script" path="res://game/props/cathedral/cloister_plants.gd" id="ext_1"]
+
+[node name="CathedralCloisterPlants" type="StaticBody3D" unique_id=1288841075]
+script = ExtResource("ext_1")

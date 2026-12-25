@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0817bded7cacea8c6074c7548bc480ea as c33b42b2d97eeb1dbe8e5ef1a462525b
+
+[ext_resource type="Script" path="res://game/props/jazz_club/band/lull_band.gd" id="ext_1"]
+
+[node name="JazzBandMusic" type="StaticBody3D" unique_id=1973124521]
+script = ExtResource("ext_1")

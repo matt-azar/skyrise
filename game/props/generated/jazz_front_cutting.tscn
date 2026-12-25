@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 8a7a49f90f4cfa7efda720579ba62902 as 35f0cbe8453ac666c3a6ffab85b1ee16
+
+[ext_resource type="Script" path="res://game/props/jazz_club/front/cutting.gd" id="ext_1"]
+
+[node name="JazzFrontCutting" type="StaticBody3D" unique_id=1126404634]
+script = ExtResource("ext_1")

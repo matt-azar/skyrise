@@ -1,0 +1,354 @@
+{
+ "agenda": {
+  "name": "the agenda",
+  "style": "letter",
+  "size": [
+   0.18,
+   0.25
+  ],
+  "pages": [
+   [
+    {
+     "title": "Chapter of St. Maren",
+     "points": 50,
+     "center": true
+    },
+    {
+     "small": "In the chapter house, after evensong",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1. Apologies for absence.",
+     "points": 30
+    },
+    {
+     "text": "2. Minutes of the last meeting.",
+     "points": 30
+    },
+    {
+     "text": "3. Repairs to the west door.",
+     "points": 30
+    },
+    {
+     "text": "4. Oil and candles for the winter.",
+     "points": 30
+    },
+    {
+     "text": "5. Arrangements for December 13.",
+     "points": 30
+    },
+    {
+     "text": "6. Voting pebbles. Members are asked to return them to the bowls.",
+     "points": 30
+    },
+    {
+     "text": "7. Any other business.",
+     "points": 30
+    }
+   ]
+  ]
+ },
+ "minutes": {
+  "name": "the minutes",
+  "style": "letter",
+  "size": [
+   0.18,
+   0.25
+  ],
+  "pages": [
+   [
+    {
+     "title": "Minutes, 1911",
+     "points": 48
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "The Dean reported that the cathedral will be moved to New York. Every stone will go.",
+     "points": 30
+    },
+    {
+     "text": "A canon asked what will be left on Sund. The Dean said that the island will keep the lamp and the churchyard.",
+     "points": 30
+    },
+    {
+     "text": "The mason reported that 11,213 crates were packed. The Verger counted 11,214. The mason will count again.",
+     "points": 30
+    },
+    {
+     "text": "Agreed: 11,214 crates.",
+     "points": 30
+    }
+   ],
+   [
+    {
+     "title": "Minutes, 1911, continued",
+     "points": 48
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "The steamer can carry forty members of the chapter, with one trunk each.",
+     "points": 30
+    },
+    {
+     "text": "The chapter’s hens cannot travel. They will be given to the harbor master.",
+     "points": 30
+    },
+    {
+     "text": "The Cellarer asked for the wine to go in the last crate, so that it can be unpacked first. Agreed.",
+     "points": 30
+    }
+   ],
+   [
+    {
+     "title": "Minutes, 1913",
+     "points": 48
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "First meeting in the tower. The Dean welcomed the canons and thanked the elevator company.",
+     "points": 30
+    },
+    {
+     "text": "The mason reported that the walls are finished. Seven stones were not needed and are stored in the crypt.",
+     "points": 30
+    },
+    {
+     "text": "Services will begin on December 13.",
+     "points": 30
+    },
+    {
+     "text": "The meeting closed at nine.",
+     "points": 30
+    }
+   ]
+  ]
+ },
+ "bees": {
+  "name": "the rule about the bees",
+  "style": "plaque",
+  "size": [
+   0.17,
+   0.11
+  ],
+  "pages": [
+   [
+    {
+     "title": "Tell the Bees",
+     "points": 62,
+     "center": true
+    },
+    {
+     "text": "It is an old custom to tell the bees the news of the house. Please speak quietly and stand to one side of the hives.",
+     "points": 42,
+     "center": true
+    }
+   ]
+  ]
+ },
+ "garden": {
+  "name": "Tolliver’s garden list",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "hand": "The garden",
+     "points": 66
+    },
+    {
+     "hand": "Please water all six beds. A full can is enough for three.",
+     "points": 46
+    },
+    {
+     "hand": "Wind the bucket up slowly, because the rope is old.",
+     "points": 46
+    },
+    {
+     "hand": "There is bread for the birds in the sacristy.",
+     "points": 46
+    },
+    {
+     "hand": "Thank you. T.",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "sky": {
+  "name": "notice about the sky",
+  "style": "plain",
+  "size": [
+   0.2,
+   0.14
+  ],
+  "pages": [
+   [
+    {
+     "title": "The Ceiling",
+     "points": 58
+    },
+    {
+     "text": "The sky is painted, and is repainted every spring. Please do not lean ladders on the west end.",
+     "points": 40
+    }
+   ]
+  ]
+ },
+ "cold": {
+  "name": "a letter about the cold",
+  "style": "letter",
+  "size": [
+   0.18,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "hand": "To the Dean and Chapter",
+     "points": 50
+    },
+    {
+     "hand": "Thank you for the desk by the arch. The light is very good.",
+     "points": 42
+    },
+    {
+     "hand": "On Tuesday the ink froze, and I lost the morning’s work. My hands are too cold to rule lines after three o’clock.",
+     "points": 42
+    },
+    {
+     "hand": "May I have a curtain for the arch, or a desk in the library from November to March?",
+     "points": 42
+    },
+    {
+     "hand": "Anselm Fay",
+     "points": 52
+    }
+   ],
+   [
+    {
+     "gap": 20
+    },
+    {
+     "hand": "Answered by the Chapter:",
+     "points": 44,
+     "color": "7a2a22"
+    },
+    {
+     "hand": "Br. Anselm may use the library from November 1. The Cellarer will price a curtain.",
+     "points": 44,
+     "color": "7a2a22"
+    }
+   ]
+  ]
+ },
+ "vestry": {
+  "name": "the vestry card",
+  "style": "plain",
+  "size": [
+   0.17,
+   0.23
+  ],
+  "pages": [
+   [
+    {
+     "title": "Before the Service",
+     "points": 50
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Check the color of the day.",
+     "points": 36
+    },
+    {
+     "text": "Check that you have your book and glasses.",
+     "points": 36
+    },
+    {
+     "text": "Light the charcoal ten minutes before the bell.",
+     "points": 36
+    },
+    {
+     "text": "Turn off the vestry tap.",
+     "points": 36
+    },
+    {
+     "text": "Line up at the door in order of seat.",
+     "points": 36
+    }
+   ]
+  ]
+ },
+ "thurifer": {
+  "name": "notes for the thurifer",
+  "style": "letter",
+  "size": [
+   0.13,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Light the coals first. Then add one spoon of incense.",
+     "points": 54
+    },
+    {
+     "hand": "Two spoons make too much smoke for the choir.",
+     "points": 54
+    },
+    {
+     "hand": "Swing it slowly and let the chain do the work. T.",
+     "points": 54
+    }
+   ]
+  ]
+ },
+ "silver": {
+  "name": "the silver list",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "The Silver",
+     "points": 54
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "One great cup, given by the harbor pilots.",
+     "points": 36
+    },
+    {
+     "text": "Twelve small cups, one for each boat.",
+     "points": 36
+    },
+    {
+     "text": "On December 13 eleven are used. The twelfth is filled and left on the altar overnight.",
+     "points": 36
+    },
+    {
+     "text": "Polish all twelve on December 14.",
+     "points": 36
+    }
+   ]
+  ]
+ }
+}

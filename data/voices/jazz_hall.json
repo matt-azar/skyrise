@@ -1,0 +1,18 @@
+{
+  "lines": {
+    "op_hello": {"voice": "bf_emma", "effect": "phone", "text": "House exchange. Dial a table, one to twelve."},
+    "op_again": {"voice": "bf_emma", "effect": "phone", "text": "Which table, please?"},
+    "op_own": {"voice": "bf_emma", "effect": "phone", "text": "That's your own table."},
+    "op_none": {"voice": "bf_emma", "effect": "phone", "text": "There's no answer at that table."},
+    "op_raid": {"voice": "bf_emma", "effect": "phone", "text": "Reading circle. This line is for members only."},
+    "table_1": {"voice": "bm_george", "effect": "phone", "text": "Lull speaking. I'm in the middle of a count. Please call back later."},
+    "table_4": {"voice": "am_fenrir", "effect": "phone", "text": "Smoke Ellery. I'm on my break. We're back on in ten minutes."},
+    "table_8": {"voice": "af_nova", "effect": "phone", "text": "Birdie Kane. Photographs are a dollar for two prints. I'll come by your table."},
+    "table_10": {"voice": "am_puck", "effect": "phone", "text": "This is Hatch. Could you ask the bar for a ginger ale?"},
+    "table_11": {"voice": "am_michael", "effect": "phone", "text": "Vane speaking. I'll take requests after the break."},
+    "call_bar": {"voice": "am_adam", "effect": "phone", "text": "It's Sal, at the bar. Can I get you anything?"},
+    "call_dolly": {"voice": "af_kore", "effect": "phone", "text": "It's Dolly, at the hat check. We close at three. Please pick up your things before then."},
+    "call_gus": {"voice": "bm_george", "effect": "phone", "text": "This is Mr. Lull. Please put the chairs back when you leave."},
+    "call_raid": {"voice": "af_sarah", "effect": "phone", "text": "The police are on the stairs. Please get out your knitting."}
+  }
+}

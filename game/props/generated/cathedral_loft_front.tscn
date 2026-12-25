@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from 4bdb677d0636776fc6e8ec246e9d2a2a as c3d9ea1cebb9548613dbab0fbd59176a
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/loft_front.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.3, 1.15, 6.04)
+
+[node name="CathedralLoftFront" type="StaticBody3D" unique_id=746879194]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.575, 0)
+shape = SubResource("box_1")
+
+[node name="LoftFront1" parent="." unique_id=78645201 instance=ExtResource("ext_1")]
