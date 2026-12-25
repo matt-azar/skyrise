@@ -1,7 +1,5 @@
 extends Prop
-## A globe with one country on it. Spin it, and it stops where it likes.
-
-const PLACES: Array[String] = ["It stops at LAND.", "It stops at SEA, WE THINK.", "It stops at MORE LAND.", "It stops at HERE?", "It stops at LIGHTS.", "It stops on the join."]
+## A globe that spins.
 
 var _ball: Node3D
 var _speed := 0.0
@@ -50,4 +48,3 @@ func _process(delta: float) -> void:
 	_speed = move_toward(_speed, 0.0, delta * (0.7 + _speed * 0.32))
 	if _speed <= 0.0:
 		set_process(false)
-		Captions.say(self, PLACES[posmod(roundi(_ball.rotation.y * 7.0), PLACES.size())])

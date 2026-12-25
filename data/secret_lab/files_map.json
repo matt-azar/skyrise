@@ -5,7 +5,7 @@
    "date": "Mar 1950",
    "lon": -99.5,
    "lat": 41.8,
-   "text": "Nine lights in a row. Geese.",
+   "text": "Nine lights in a row, moving north. Identified as geese. See slide 1.",
    "at": [
     0.3194,
     0.5939
@@ -16,7 +16,7 @@
    "date": "Nov 1948",
    "lon": -109.5,
    "lat": 47.0,
-   "text": "A light followed a school bus. It got off at the last stop.",
+   "text": "A light followed a school bus for six miles. Identified as the bus's own lamp, reflected on low cloud.",
    "at": [
     0.2234,
     0.7625
@@ -27,7 +27,7 @@
    "date": "Jun 1952",
    "lon": -116.6,
    "lat": 39.3,
-   "text": "Silver disc reported. It was a silver disc. Taken home by finder.",
+   "text": "Silver disc found in a wash. Identified as a hubcap. Returned to its finder.",
    "at": [
     0.13,
     0.5689
@@ -38,7 +38,7 @@
    "date": "Apr 1951",
    "lon": -68.4,
    "lat": 45.0,
-   "text": "Fishing boat on a roof. Owner delighted. It was not his roof.",
+   "text": "Glass ball, 13 inches, found on a beach. Identified as a fishing-net float. See crate 49-104.",
    "at": [
     0.6354,
     0.7671
@@ -49,7 +49,7 @@
    "date": "Jan 1955",
    "lon": -94.6,
    "lat": 46.4,
-   "text": "A square hole in the ice. A week later, a better one beside it.",
+   "text": "Square hole in the ice, 4 feet by 4 feet. Cut by ice dealers.",
    "at": [
     0.371,
     0.7264
@@ -60,7 +60,7 @@
    "date": "Aug 1957",
    "lon": -86.4,
    "lat": 35.8,
-   "text": "Eleven people dreamed of the same elevator. All took the stairs that day.",
+   "text": "Hum heard at night by eleven households. Source not found. It stopped on August 19.",
    "at": [
     0.4685,
     0.4283
@@ -71,7 +71,7 @@
    "date": "Oct 1949",
    "lon": -123.3,
    "lat": 44.0,
-   "text": "Lighthouse signaled by a second lighthouse. There is only one.",
+   "text": "Lighthouse keeper reported a second light five miles out. No ship was in the area.",
    "at": [
     0.0773,
     0.7375
@@ -82,7 +82,7 @@
    "date": "May 1953",
    "lon": -100.2,
    "lat": 31.6,
-   "text": "Rancher counted his cattle. Something counted them again, louder.",
+   "text": "Rancher reported lights over a stock pond. Identified as well flares.",
    "at": [
     0.3053,
     0.2968
@@ -93,7 +93,7 @@
    "date": "Jul 1954",
    "lon": -81.6,
    "lat": 27.9,
-   "text": "Swamp gas. We checked, and it was gas. It asked the way to the road.",
+   "text": "Glow over a swamp, three nights. Identified as marsh gas. Sample taken.",
    "at": [
     0.5413,
     0.2153
@@ -104,7 +104,7 @@
    "date": "Dec 1952",
    "lon": -82.8,
    "lat": 40.4,
-   "text": "Tin saucer taken from a boy, 9. Apology sent. See crate 1952-009.",
+   "text": "Tin saucer taken from a boy, age 9, as evidence. It is a toy. See crate 52-009.",
    "at": [
     0.5008,
     0.5716
@@ -115,7 +115,7 @@
    "date": "Sep 1958",
    "lon": -72.7,
    "lat": 44.1,
-   "text": "Barn painted overnight. Two coats. Nobody has complained.",
+   "text": "Bright light in the west for two weeks. Identified as Venus.",
    "at": [
     0.5961,
     0.7185
@@ -126,7 +126,7 @@
    "date": "Jul 1947",
    "lon": -98.3,
    "lat": 38.4,
-   "text": "Wheat found standing in a circle. The rest had lain down to look.",
+   "text": "Pilot's compass turned 30 degrees for one minute. The compass was tested. No fault was found.",
    "at": [
     0.3311,
     0.4938
@@ -137,7 +137,7 @@
    "date": "Jul 1947",
    "lon": -105.9,
    "lat": 42.9,
-   "text": "The Article. Door open. This pin is in the wrong state on purpose. A.T.",
+   "text": "Recovery site of the Article. The location shown on this map is not correct.",
    "at": [
     0.2527,
     0.6355
@@ -145,50 +145,19 @@
   }
  ],
  "tower": {
-  "-9": "Water heard rising. Then heard thinking better of it.",
-  "-7": "A train was reported. No line runs here. It was on time.",
-  "-6": "Vault found open. Opened from the inside.",
-  "-5": "All machines ran for one minute. Nobody was billed.",
-  "-3": "A parcel was delivered the day before it was sent.",
-  "-2": "Two headlights, moving. No car between them.",
-  "1": "It signed the visitors' book. The ink is still wet.",
-  "3": "Table for one. It ordered for two, and waited.",
-  "4": "Something looked in at the fish. The fish made room.",
-  "6": "A dinosaur has moved one inch. Toward the door.",
-  "8": "A perfect game. No ball was rented.",
-  "10": "It sat through the film. It stayed for the second showing. There was not one.",
-  "12": "High score entered. Three letters. None of them letters.",
-  "13": "Floor reported missing. Later reported everywhere.",
-  "14": "It rode the escalator up. It rode it up again.",
-  "18": "Swam eleven lengths. No splash recorded.",
-  "21": "One guest arrived young. One guest left old. One reservation.",
-  "22": "It checked in. It has not been asked to check out.",
-  "26": "File opened on it here, and closed, and opened. Now two files.",
-  "28": "A book was returned. It is not due for nine years.",
-  "30": "It stood by the copier until they were alone.",
-  "31": "It was warned about a date. It said thank you.",
-  "35": "It rode everything. Its screams were polite.",
-  "39": "Pulse taken. Pulse given back.",
-  "40": "It met a flight. Nobody got off. It waved.",
-  "42": "It sat in the small chair. It raised its hand.",
-  "44": "It clapped between the notes.",
-  "45": "Seen on Channel 6, behind the weather.",
-  "47": "Every camera has seen it. No two agree on where.",
-  "52": "It asked for a song. The song has not been written.",
-  "53": "Something passed the masthead, going up.",
-  "57": "It had the pie.",
-  "58": "Every plant was facing the door. The door was shut.",
-  "61": "It won every hand, and left the winnings in a neat stack.",
-  "65": "It knocked. It was let in. We have not learned by whom.",
-  "69": "One set of footprints. They begin in the middle.",
-  "70": "Every porch light on the street came on, one after another.",
-  "72": "Bought coffee with a coin dated next year.",
-  "74": "It took a number. When called, it let someone else go first.",
-  "75": "One note was played on the organ. It was the right one.",
-  "80": "Somebody has been sleeping here. The bed was made."
+  "-9": "Water rose 4 inches in the lowest gallery and went down within the hour. The pumps were not running.",
+  "-7": "Night watchman heard a train at 2:10 a.m. No train was scheduled.",
+  "1": "Bright light seen above the front doors. Identified as a street lamp in fog.",
+  "6": "Compass on the seventh-floor landing points 12 degrees east of north. Steel beam in the wall.",
+  "13": "Workmen counted one more room than the plans show. The plans have been corrected.",
+  "22": "Guest reported a light outside a twenty-third-floor window. Identified as a window cleaner's lamp.",
+  "35": "Lights seen turning on the thirty-fifth floor at night. Electrical test by the contractor.",
+  "40": "Hum heard in the ceiling. Identified as a ventilation fan.",
+  "52": "Radio receiver played eleven seconds of music with the power off. The set was replaced.",
+  "58": "Greenhouse lamps seen from the street and reported as a fire.",
+  "69": "One set of footprints in snow on the terrace. The door had been locked since Friday.",
+  "75": "Red light above the roof, every night. This is the aircraft warning lamp."
  },
- "other": "Something was here. The report is one word long, and the word is \"lovely.\"",
- "here": "Here.",
  "shaft": {
   "x": 0.853,
   "wide": 0.1082,

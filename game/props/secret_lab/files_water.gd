@@ -21,7 +21,6 @@ func _ready() -> void:
 		if _left == 0:
 			_left = 6
 			sound("deep_cork", Vector3(0, 0.8, 0), -20.0)
-			Captions.say(self, "Six clean glasses. You did not see who.")
 			_show()
 			return
 		_left -= 1
@@ -32,7 +31,6 @@ func _ready() -> void:
 		var glass := LabFilesKit.held(&"lab_files_water", "Glass of water", art_, Vector3(0.07, 0.1, 0.07), "Drink")
 		glass.on_use = func(by: Player) -> void:
 			Sounds.play(by, "freight_sip", Vector3.ZERO, -14.0)
-			Captions.say(by, "Room temperature. It has been fifteen years, or an hour.")
 			Hands.of(by).discard()
 		Hands.of(player).take(glass))
 	_show()
@@ -57,4 +55,4 @@ func _show() -> void:
 	for i: int in 6:
 		_glasses[i].visible = i < _left
 	_water.scale.y = 0.4 + 0.1 * _left
-	_pour.prompt = "Pour some water" if _left > 0 else "Look for a glass"
+	_pour.prompt = "Pour some water" if _left > 0 else "Set out clean glasses"

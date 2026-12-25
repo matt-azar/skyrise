@@ -1,5 +1,5 @@
 extends Prop
-## Cans of film. The one that matters is on top, and another was taken over by the cook.
+## Cans of film. The training film is in the first.
 
 const TIN := "#a3a7a8 r0.3 m0.8"
 
@@ -25,8 +25,8 @@ func _ready() -> void:
 		var top := LabFilesArt.new()
 		top.lathe([Vector2(0.153, -0.016), Vector2(0.153, 0.004), Vector2(0.12, 0.007), Vector2(0.0, 0.007)], Vector3.ZERO, TIN, Vector3.ZERO, 32)
 		top.box(Vector3(0.13, 0.001, 0.07), Vector3(0, 0.0078, 0), "#e6dfc9 r0.9")
-		top.text(["FILM NO. 1", "NOT FOR SHOWING", "FILM NO. 3?"][i], 0.016, Vector3(0, 0.0086, -0.012), "#26282a r0.7", "typed", Vector3(-90, 0, 0))
-		top.text(["You and the Article", "Outtakes", "Dell"][i], 0.02, Vector3(0, 0.0086, 0.014), "#25356b r0.7", "hand", Vector3(-90, 0, 0))
+		top.text(["FILM NO. 1", "FILM NO. 2", "EMPTY CAN"][i], 0.016, Vector3(0, 0.0086, -0.012), "#26282a r0.7", "typed", Vector3(-90, 0, 0))
+		top.text(["New staff", "Hangar safety", "R. Dell"][i], 0.02, Vector3(0, 0.0086, 0.014), "#25356b r0.7", "hand", Vector3(-90, 0, 0))
 		part(top.build(), Vector3.ZERO, lid)
 		_lids.append(lid)
 		var use := handle("Open the can", Vector3(0.27, 0.07, 0.3), at + Vector3(0, 0.03, 0), _use.bind(i))
@@ -38,15 +38,15 @@ func _ready() -> void:
 	for i: int in 9:
 		var knot := LabFilesArt.new()
 		var path: Array[Vector3] = []
-		for k: int in 13:
-			var a := lerpf(-0.6, TAU - 2.5, k / 12.0)
+		for k: int in 9:
+			var a := lerpf(-0.6, TAU - 2.5, k / 8.0)
 			path.append(Vector3(cos(a) * 0.022, 0.004 * (k % 3), sin(a) * 0.018))
-		knot.tube(path, 0.0045, "#7a4520 r0.4", 6)
+		knot.tube(path, 0.0045, "#7a4520 r0.4", 4)
 		var turn := i * 2.4
 		_knots.append(part(knot.build(), _place(2) + Vector3(cos(turn) * 0.022 * (1 + i % 4), 0.01 + (i / 4) * 0.009, sin(turn) * 0.022 * (1 + i % 4))))
 		_knots[-1].rotation.y = turn
-	for i: int in 3:
-		_papers.append(LabFilesKit.document(["film_label", "outtakes", "lunch_tin"][i], _place(i) + [Vector3(0, 0.006, 0), Vector3(0, 0.006, 0), Vector3(0.05, 0.03, 0.05)][i], self, 0.2 * (i - 1)))
+	for i: int in 2:
+		_papers.append(LabFilesKit.document(["film_label", "film_out"][i], _place(i) + Vector3(0, 0.006, 0), self, 0.2 * (i - 1)))
 	_papers[0].hide() # It is inside the lid.
 	_show()
 
@@ -84,7 +84,6 @@ func _use(player: Player, i: int) -> void:
 	elif i == 2 and _pretzels > 0:
 		_pretzels -= 1
 		sound("bite", _place(2), -10.0)
-		Captions.say(self, ["Salty. Fifteen years old, or this morning's.", "Another.", "They are good pretzels."][_pretzels % 3])
 	else:
 		_open[i] = false
 		sound("lab_files_tin", _place(i), -9.0, 0.85)
@@ -120,8 +119,9 @@ func _show() -> void:
 		_lids[i].position = _place(i) + (Vector3(0.0, 0.1, -0.13) if _open[i] else Vector3(0, 0.031, 0))
 		_lids[i].rotation.x = 1.25 if _open[i] else 0.0
 		_uses[i].prompt = "Open the can" if not _open[i] else ["Take the film" if _film_is_here else "Close the can", "Close the can", "Take a pretzel" if _pretzels > 0 else "Close the can"][i]
-		LabFilesKit.allow(_papers[i], _open[i] and i > 0)
-		_papers[i].visible = _open[i] and i > 0
+	LabFilesKit.allow(_papers[0], false)
+	LabFilesKit.allow(_papers[1], _open[1])
+	_papers[1].visible = _open[1]
 	_reel.visible = _film_is_here
 	for i: int in 9:
 		_knots[i].visible = i < _pretzels

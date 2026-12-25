@@ -102,7 +102,7 @@ func _use(_player: Player) -> void:
 		return
 	if not is_pried and not Hands.has(self, LabFilesCrowbar.ID):
 		sound("freight_knock_wood", Vector3(0, tall / 2, deep / 2), -10.0)
-		Captions.say(self, "Nailed shut. It wants a crowbar.")
+		Captions.say(self, "The crate is nailed shut. There is a crowbar by the door.")
 		return
 	_is_moving = true
 	var first := not is_pried
@@ -173,8 +173,8 @@ func _boards(art: LabFilesArt, across: float, up: float, middle: Vector3, stands
 		lay.call(Vector2(each - 0.005, up - 0.006), Vector2((i + 0.5) * each - across / 2, 0), 0.0, THICK * 0.7, WOOD)
 	for side: float in [-1.0, 1.0]:
 		lay.call(Vector2(across, 0.08), Vector2(0, side * (up / 2 - 0.04)), 0.014, 0.018, TRIM)
-		for i: int in 4: # Nail heads
-			lay.call(Vector2(0.009, 0.009), Vector2((i - 1.5) * across / 4.2, side * (up / 2 - 0.04)), 0.0235, 0.002, "#6b6a66 r0.5 m0.6")
+		for i: int in 2: # Nail heads
+			lay.call(Vector2(0.009, 0.009), Vector2((i - 0.5) * across * 0.8, side * (up / 2 - 0.04)), 0.0235, 0.002, "#6b6a66 r0.5 m0.6")
 
 
 ## The number, what it says is inside, and a warning. On a crate with a lid they stay on the front.

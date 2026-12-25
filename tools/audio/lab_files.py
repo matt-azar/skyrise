@@ -50,23 +50,7 @@ def gate():
     return room(mix(1.8, *hits, (0, band(noise(0.8), 1500, 7000) * np.exp(-times(0.8) * 5), 0.4)), 1.4, 0.4)
 
 
-def lamp_far(): # A relay, somewhere down a very long room
-    return room(mix(0.6, (0, thump(120, 1800, 0.2), 1), (0.01, ring(330, METAL, 0.3), 0.3)), 2.6, 0.9, 1600)
-
-
-def penny():
-    out = [(0.0, ring(3100, GLASS, 0.5), 0.6)]
-    fall = shape(band(noise(3.0), 500, 1200), 0.6, 1.4) * 0.12
-    for i in range(9):
-        out.append((0.28 + i * 0.26 * 0.93 ** i, ring(2900 - 60 * i, GLASS, 0.3), 0.5 * 0.72 ** i))
-    return room(mix(4.0, *out, (0.2, fall, 1)), 2.6, 0.6, 3000)
-
-
-def penny_down():
-    return room(mix(1.2, (0, ring(2500, GLASS, 0.4), 0.7), (0.16, ring(2620, GLASS, 0.3), 0.4), (0.25, ring(2560, GLASS, 0.3), 0.25)), 3.4, 1.6, 2200)
-
-
-def hum_tune(): # What it hummed: a music box that has been asked to play something without corners
+def hum_tune(): # What it hummed
     notes = [62, 69, 66, 73, 71, 78, 74, 69, 67, 74, 71, 76, 73, 66, 69, 62]
     out = silence(17.5)
     t = 0.2
@@ -101,12 +85,8 @@ def gas():
     return room(x + shape(band(noise(1.6), 200, 900), 0.2, 1.0) * 0.25, 0.4, 0.2)
 
 
-def egg(count=1):
-    return room(mix(0.5, (0, ring(410, [(1, 1, 0.12), (2.3, 0.4, 0.06)], 0.3) + thump(150, 700, 0.3) * 0.4, 1)), 0.5, 0.3, 1400)
-
-
-def egg_back():
-    return band(room(mix(0.5, (0, ring(300, [(1, 1, 0.14), (2.2, 0.3, 0.05)], 0.3), 1)), 0.6, 0.5, 700), 60, 900)
+def float_():
+    return room(mix(0.7, (0, ring(980, GLASS, 0.35), 0.5), (0, shape(band(noise(0.6), 300, 1600), 0.1, 0.25), 0.25)), 0.4, 0.2)
 
 
 def compasses():
@@ -132,12 +112,6 @@ def tin():
     return room(mix(0.7, (0, band(noise(0.12), 1500, 6000) * np.exp(-times(0.12) * 25), 0.7), (0.05, ring(900, METAL, 0.5), 0.6)), 0.3, 0.15)
 
 
-def hush(): # What a can of silence sounds like as it opens
-    t = times(1.2)
-    return shape(band(noise(1.2), 300, 6000) * np.exp(-t * 3) * (1 - np.exp(-t * 30)), 0.02, 0.3)
-
-
-# The briefing room
 def loop_projector():
     out = silence(4.0)
     for i in range(96): # 24 frames a second
@@ -196,7 +170,7 @@ def flip():
 
 
 def music():
-    """Cheerful until the last reel, and then only patient. It keeps time with files_film.json."""
+    """A steady march for vibes, bass and brushes. It keeps time with files_film.json and stops before the empty rooms."""
     at, t = {}, 0.0
     for shot in json.loads((ROOT / "data/secret_lab/files_film.json").read_text())["shots"]:
         at[shot["id"]] = t
@@ -208,10 +182,10 @@ def music():
         n = min(len(x), len(out) - i)
         if n > 0:
             out[i:i + n] += x[:n] * loud
-    beat = 60 / 132
+    beat = 60 / 112
     chords = [(60, [64, 67, 72]), (57, [60, 64, 69]), (62, [65, 69, 72]), (55, [65, 71, 74])]
     tune = [(0, 76), (0.5, 79), (1, 84), (2, 83), (2.5, 81), (3, 79), (4, 81), (4.5, 79), (5, 76), (6, 72), (7, 74), (8, 77), (8.5, 81), (9, 84), (10, 81), (11, 77), (12, 79), (12.5, 77), (13, 74), (14, 71), (15, 74)]
-    start, stop = at["title"], at["card"] - 1.2
+    start, stop = at["title"], at["empty_desk"] - 1.0
     b, k = start, 0
     while b < stop - beat:
         root_, chord = chords[k // 4 % 4]
@@ -233,19 +207,6 @@ def music():
         q += 1
     put(stop, vibes(72, 2, 1), 0.3)
     put(stop, vibes(79, 2, 1), 0.2)
-    # The last reel
-    from_, end = at["hello"], at["end"]
-    n = end + 2.5 - from_
-    tt = times(n)
-    low = sum(sine(hertz(m) * (1 + 0.004 * np.sin(tt * 0.5 + m)), n) for m in (36, 43, 48)) * 0.09
-    put(from_, shape(low, 3, 2.5), 1)
-    old, s = [76, 79, 84, 83, 81, 79, 81, 79, 76, 72, 74], from_ + 1.2
-    i = 0
-    while s < end - 1: # The same tune, as if remembered
-        put(s, vibes(old[i % len(old)] - (0 if i < 14 else 0.4), 2.4, 1), 0.2)
-        s += 1.55 if i % 4 != 3 else 2.9
-        i += 1
-    put(at["end"] + 0.4, vibes(72, 3, 1), 0.25)
     wow = 0.0016 * np.sin(2 * np.pi * 0.7 * times(t)) + 0.0004 * np.sin(2 * np.pi * 7 * times(t))
     where = np.clip(np.arange(len(out)) + np.cumsum(wow), 0, len(out) - 1)
     out = np.interp(where, np.arange(len(out)), out)
@@ -257,15 +218,6 @@ def music():
 
 
 # The colonel's office
-def loop_red(): # Two bells and a buzz: it has never been a friendly telephone
-    n = 1.6
-    gate_ = (np.sin(2 * np.pi * 22 * times(n)) > 0).astype(float)
-    x = silence(n)
-    for i in range(35):
-        x += mix(n, (i / 22, ring(1450 if i % 2 else 1840, [(1, 1, 0.35), (2.4, 0.5, 0.2), (4.1, 0.3, 0.1)], 0.5), 0.6))
-    return room(mix(4.2, (0, shape(x * (0.8 + 0.2 * gate_), 0.005, 0.1), 1)), 0.5, 0.2, tail=False)
-
-
 def breath():
     t = times(3.4)
     return shape(band(noise(3.4), 300, 1500) * (0.12 + 0.88 * np.sin(np.pi * np.clip((t % 1.7) / 1.5, 0, 1)) ** 2), 0.3, 0.4)
@@ -294,10 +246,6 @@ def model_hum():
     return room(shape(x, 1.2, 1.8), 1.0, 0.4)
 
 
-def pip_on(): # One more of the eight lamps on the last drawer
-    return ring(880, [(1, 1, 0.5), (3, 0.2, 0.2)], 0.7)
-
-
 def last_drawer():
     return room(mix(2.0, (0, ring(660, BELL, 1.0), 0.3), (0.35, thump(120, 1500, 0.2), 0.8), (0.5, shape(band(noise(0.7), 150, 900), 0.1, 0.2), 0.5), (1.18, thump(90, 1200, 0.3), 0.7)), 0.5, 0.25)
 
@@ -312,8 +260,8 @@ def globe():
 
 
 QUIET = {"loop_lab_files_projector": 0.5, "loop_lab_files_tail": 0.5, "loop_lab_files_elsewhere": 0.6}
-MADE = {**{P + f.__name__: f for f in (pry, panel, shut, crowbar, gate, lamp_far, penny, penny_down, hum_tune, wind, balloon, gas, egg, egg_back, compasses, sash, spray, tin, hush, motor, motor_off, thread, burn, pip, slide_change, dimmer, mic, feedback, flip, music, breath, dial, bolts, stuck, lamp, model_hum, pip_on, last_drawer, stamp, globe)},
-        **{"loop_" + P + f.__name__.removeprefix("loop_"): f for f in (loop_saucer, loop_elsewhere, loop_projector, loop_tail, loop_red)}}
+MADE = {**{P + f.__name__.rstrip("_"): f for f in (pry, panel, shut, crowbar, gate, hum_tune, wind, balloon, gas, float_, compasses, sash, spray, tin, motor, motor_off, thread, burn, pip, slide_change, dimmer, mic, feedback, flip, music, breath, dial, bolts, stuck, lamp, model_hum, last_drawer, stamp, globe)},
+        **{"loop_" + P + f.__name__.removeprefix("loop_"): f for f in (loop_saucer, loop_elsewhere, loop_projector, loop_tail)}}
 rows = (ROOT / "docs/assets.csv").read_text()
 for name, make in MADE.items():
     if len(sys.argv) > 1 and not any(word in name for word in sys.argv[1:]):

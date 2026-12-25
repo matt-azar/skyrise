@@ -1,11 +1,11 @@
 extends Prop
-## The colonel's drinks. Every measure is exact.
+## The colonel's drinks, a siphon and glasses.
 
 const BOTTLES: Array[Array] = [
-	["OLD STANDARD", "90 PROOF, EXACTLY", "#7a4418 r0.12", "It tastes of oak, and of being on time.", 0.0],
-	["RYE", "WITNESSED BY TWO", "#a8691f r0.12", "Rye. Two people signed for it.", 0.0],
-	["GIN", "NET, NOT GROSS", "#9db0a4 r0.1", "Cold and clear. You could read fine print through it.", 0.0],
-	["FOR THE VISITOR", "WE HAD TO GUESS", "#5a4a7a r0.12", "It tastes of the color of the bottle. It is not bad. It is not from here.", 0.0],
+	["BOURBON", "90 PROOF", "#7a4418 r0.12"],
+	["RYE", "86 PROOF", "#a8691f r0.12"],
+	["GIN", "94 PROOF", "#9db0a4 r0.1"],
+	["VERMOUTH", "36 PROOF", "#4a5a32 r0.12"],
 ]
 
 var poured := 0
@@ -24,7 +24,7 @@ func _ready() -> void:
 		art.lathe([Vector2(0.0, 0.0), Vector2(0.034, 0.0), Vector2(0.036, 0.004), Vector2(0.036, 0.16), Vector2(0.014, 0.2), Vector2(0.013, 0.26), Vector2(0.0, 0.26)], Vector3(-0.42 + i * 0.1, 0.08, -0.05 - 0.05 * (i % 2)), ["#5a3a1a r0.12", "#3d4f3a r0.12", "#6d7a74 r0.12"][i % 3], Vector3.ZERO, 14)
 	art.rounded(Vector3(0.24, 0.12, 0.2), 0.006, Vector3(0.36, 0.515, 0), "#ece6d4 r0.8")
 	art.text("STRAWS", 0.035, Vector3(0.36, 0.53, 0.1025), "#26241f r0.8", "sign")
-	art.text("ALL ONE LENGTH. I CHECKED.", 0.011, Vector3(0.36, 0.495, 0.1025), "#26241f r0.8", "typed")
+	art.text("PAPER.  100 COUNT", 0.011, Vector3(0.36, 0.495, 0.1025), "#26241f r0.8", "typed")
 	art.lathe([Vector2(0.0, 0.0), Vector2(0.09, 0.0), Vector2(0.105, 0.12), Vector2(0.1, 0.12), Vector2(0.085, 0.01), Vector2(0.0, 0.01)], Vector3(-0.3, 0.453, 0.0), "#a9adae r0.25 m0.85", Vector3.ZERO, 24)
 	art.lathe([Vector2(0.05, 0.0), Vector2(0.09, 0.06), Vector2(0.085, 0.06), Vector2(0.045, 0.004), Vector2(0.0, 0.004)], Vector3(-0.06, 0.453, 0.02), "#b08d4a r0.3 m0.85", Vector3.ZERO, 20)
 	part(art.build(), Vector3.ZERO)
@@ -43,7 +43,7 @@ func _ready() -> void:
 		bottle.text(BOTTLES[i][0], 0.0135 if String(BOTTLES[i][0]).length() < 6 else 0.0075 if i < 3 else 0.0066, Vector3(0, 0.085, out + 0.001), "#26241f r0.8", "sign")
 		bottle.text(BOTTLES[i][1], 0.0045, Vector3(0, 0.066, out + 0.001), "#26241f r0.8", "typed")
 		_drawn.append(part(bottle.build(), at))
-		handle("Pour the " + ["bourbon", "rye", "gin", "visitor's"][i], Vector3(0.11, 0.28, 0.12), at + Vector3(0, 0.13, 0), _pour.bind(i)).name = "Bottle%d" % (i + 1)
+		handle("Pour the " + ["bourbon", "rye", "gin", "vermouth"][i], Vector3(0.11, 0.28, 0.12), at + Vector3(0, 0.13, 0), _pour.bind(i)).name = "Bottle%d" % (i + 1)
 	var siphon := LabFilesArt.new()
 	siphon.lathe([Vector2(0.0, 0.0), Vector2(0.045, 0.0), Vector2(0.048, 0.008), Vector2(0.046, 0.15), Vector2(0.022, 0.19), Vector2(0.0, 0.19)], Vector3.ZERO, "#5f7f88 r0.08", Vector3.ZERO, 20)
 	siphon.cylinder(0.018, 0.05, Vector3(0, 0.21, 0), "#a9adae r0.25 m0.85", Vector3.ZERO, 14)
@@ -56,9 +56,7 @@ func _ready() -> void:
 			var held := Hands.carried(self)
 			held.data.soda = true
 			held.title += " and soda" if not held.title.ends_with("soda") else ""
-			Hands.of(LabFilesKit.player_of(self)).describe()
-		else:
-			Captions.say(self, "It sneezes on the tray.")).name = "Siphon"
+			Hands.of(LabFilesKit.player_of(self)).describe()).name = "Siphon"
 	Blocks.light_from_probes(self)
 
 
@@ -80,11 +78,10 @@ func _pour(player: Player, i: int) -> void:
 	var art := LabFilesArt.new()
 	art.lathe([Vector2(0.0, 0.0), Vector2(0.03, 0.0), Vector2(0.034, 0.03), Vector2(0.0, 0.03)], Vector3(0, 0.012, 0), BOTTLES[i][2], Vector3.ZERO, 20)
 	art.lathe([Vector2(0.03, 0.0), Vector2(0.036, 0.004), Vector2(0.038, 0.085), Vector2(0.036, 0.085), Vector2(0.034, 0.012), Vector2(0.0, 0.012)], Vector3.ZERO, "#cfdcd8 r0.05 a0.3", Vector3.ZERO, 20)
-	var held := LabFilesKit.held(&"lab_files_drink", ["Bourbon", "Rye", "Gin", "The visitor's drink"][i], art, Vector3(0.08, 0.09, 0.08), "Drink")
+	var held := LabFilesKit.held(&"lab_files_drink", ["Bourbon", "Rye", "Gin", "Vermouth"][i], art, Vector3(0.08, 0.09, 0.08), "Drink")
 	held.on_use = func(by: Player) -> void:
 		Sounds.play(by, "airport_sip", Vector3.ZERO, -8.0)
-		Captions.say(by, String(BOTTLES[i][3]) + (" Fizzy, too." if held.data.get("soda", false) else ""))
-		Facts.announce(&"device_used", "drank:lab_files_%d" % i)
+		Facts.announce(&"device_used", "drank:lab_" + ["bourbon", "rye", "gin", "vermouth"][i])
 		Hands.of(by).discard()
 	Hands.of(player).take(held)
 

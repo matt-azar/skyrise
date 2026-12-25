@@ -1,8 +1,9 @@
 extends LabFilesInside
-## A crate, containing a crate, containing a crate.
+## A maker's sample set: five packing crates, one inside another.
 
 const SIZES: Array[float] = [0.5, 0.34, 0.22, 0.13, 0.07]
-const NUMBERS: Array[String] = ["47-001 A", "47-001 AA", "47-001 AAA", "47-001 AAAA", "47-001 A(5)"]
+const NUMBERS: Array[String] = ["SIZE 1", "SIZE 2", "SIZE 3", "SIZE 4", "SIZE 5"]
+const MEASURES: Array[String] = ["20 X 16 X 16 IN", "13 X 11 X 11 IN", "9 X 7 X 7 IN", "5 X 4 X 4 IN", "3 X 2 X 2 IN"]
 
 var depth := 0
 var is_taken := false
@@ -37,7 +38,7 @@ func fill() -> void:
 			front.box(Vector3(s * 0.1, s * 0.6, thick), Vector3(side * s * 0.45, s * 0.4, thick * 0.8), trim)
 		crate.part(front.build(), Vector3.ZERO, hinge).visibility_range_end = 0
 		crate.words(NUMBERS[i], s * 0.13, Vector3(0, s * 0.46, thick * 0.6), Color("2a231d"), "sign", hinge)
-		crate.words("CONTENTS: CRATE" if i < 4 else "CONTENTS: CROWBAR, SMALL", s * (0.09 if i < 4 else 0.055), Vector3(0, s * 0.3, thick * 0.6), Color("2a231d"), "sign", hinge)
+		crate.words(MEASURES[i], s * 0.08, Vector3(0, s * 0.3, thick * 0.6), Color("2a231d"), "sign", hinge)
 		_boxes.append(box)
 		_hinges.append(hinge)
 		parent = box
@@ -51,7 +52,7 @@ func _open(player: Player) -> void:
 	if depth < SIZES.size() - 1:
 		if not Hands.has(self, LabFilesCrowbar.ID):
 			hear("freight_knock_wood", -10.0, 1.0 + depth * 0.2)
-			tell("Nailed shut. Of course it is.")
+			tell("The crate is nailed shut. Use a crowbar.")
 			return
 		hear("lab_files_pry", -8.0 - depth * 2.0, 1.15 + depth * 0.25)
 		depth += 1
@@ -59,8 +60,9 @@ func _open(player: Player) -> void:
 		_show(false)
 		return
 	if is_taken:
-		is_taken = false # There is another. There is always another.
-		tell("There is one more, the same.")
+		if Hands.has(self, "lab_files_tiny_crate"):
+			Hands.of(player).discard()
+		is_taken = false
 		_show(false)
 		return
 	is_taken = true
@@ -68,13 +70,10 @@ func _open(player: Player) -> void:
 	art.rounded(Vector3(0.07, 0.056, 0.056), 0.003, Vector3(0, 0.028, 0), "#c49a62 r0.8")
 	for y: float in [0.005, 0.051]:
 		art.box(Vector3(0.0715, 0.007, 0.0575), Vector3(0, y, 0), "#8a663a r0.8")
-	art.text("47-001 A(5)", 0.009, Vector3(0, 0.032, 0.029), "#2a231d r0.8", "sign")
-	art.text("CONTENTS: CROWBAR, SMALL", 0.004, Vector3(0, 0.021, 0.029), "#2a231d r0.8", "sign")
-	var held := LabFilesKit.held(&"lab_files_tiny_crate", "Very small crate", art, Vector3(0.07, 0.056, 0.056), "Open it")
+	art.text("SIZE 5", 0.009, Vector3(0, 0.032, 0.029), "#2a231d r0.8", "sign")
+	art.text("3 X 2 X 2 IN", 0.0055, Vector3(0, 0.021, 0.029), "#2a231d r0.8", "sign")
+	var held := LabFilesKit.held(&"lab_files_tiny_crate", "Sample crate, size 5", art, Vector3(0.07, 0.056, 0.056))
 	held.pose = Transform3D(Basis(Vector3.RIGHT, 0.35), Vector3(0.09, -0.1, -0.26))
-	held.on_use = func(by: Player) -> void:
-		Sounds.play(by, "freight_knock_wood", Vector3.ZERO, -18.0, 2.4)
-		Captions.say(by, "It is nailed shut. You would need a very small crowbar.")
 	Hands.of(player).take(held)
 	_show(false)
 
@@ -90,7 +89,7 @@ func _show(instant := true) -> void:
 	_next.position = at + Vector3(0, s * 0.4, s * 0.1)
 	var shape := (_next.get_node(^"Shape") as CollisionShape3D).shape as BoxShape3D
 	shape.size = Vector3(s, s * 0.8, s * 0.8)
-	_next.prompt = "Pry open " + NUMBERS[depth] if depth < SIZES.size() - 1 else "Take the crate"
+	_next.prompt = "Pry open " + NUMBERS[depth].to_lower() if depth < SIZES.size() - 1 else "Put the crate back" if is_taken else "Take the crate"
 
 
 func capture() -> Variant:

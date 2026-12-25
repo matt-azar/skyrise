@@ -1,6 +1,6 @@
 class_name LabFilesPorch
 extends Prop
-## The porch light. It has been on since 1947, and the switch is in the safe.
+## The lantern on the office wall. Its switch is in the safe.
 
 signal turned(on: bool)
 
@@ -29,11 +29,11 @@ func _ready() -> void:
 	for i: int in 6:
 		var a := TAU * i / 6
 		art.tube([Vector3(sin(a) * 0.042, -0.165, 0.16 + cos(a) * 0.042), Vector3(sin(a) * 0.066, 0.002, 0.16 + cos(a) * 0.066)], 0.004, iron, 5)
-	art.text("THE FIRST ONE.  A.T.", 0.014, Vector3(0, -0.09, 0.0215), "#d9b766 r0.4", "typed")
+	art.text("PORCHLIGHT", 0.014, Vector3(0, -0.09, 0.0215), "#d9b766 r0.4", "typed")
 	part(art.build(), Vector3.ZERO)
 	_paint = LabFilesKit.own_paint(ball(0.032, Vector3(0, -0.09, 0.16), "#ffe0a8"), Color("ffd694"), 5.0)
 	handle("Touch the lantern", Vector3(0.16, 0.26, 0.16), Vector3(0, -0.06, 0.16), func(_player: Player) -> void:
-		Captions.say(self, "Warm. It has been on since 1947." if is_on else "Cold. There is a switch for it somewhere safe.")).name = "Lantern"
+		Captions.say(self, "The lantern is warm." if is_on else "The lantern is cold.")).name = "Lantern"
 	_show()
 
 

@@ -1,6 +1,6 @@
 class_name LabFilesFilm
 extends Control
-## "You and the Article", a film for new staff, drawn as it plays. The shots and their
+## "Procedures for New Staff", a training film of 1962, drawn as it plays. The shots and their
 ## timing are in data/secret_lab/files_film.json. `LabFilesScreen` shows it.
 
 const SIZE := Vector2(640, 480)
@@ -18,9 +18,6 @@ static var _shots: Array[Dictionary] = []
 
 ## Seconds into the film.
 var at := 0.0
-## The chair the person watching is in, counted as the floor's ids are, or -1 for the best
-## chair and -2 for nobody sitting.
-var sitting := -2
 
 var _s := 0.0 # Seconds into the shot
 var _u := 0.0 # How far through it, 0 to 1
@@ -105,48 +102,8 @@ func _glow(middle: Vector2, reach: float, strength: float) -> void:
 		draw_circle(middle, reach * (1.0 - i / 7.5), Color(1, 1, 1, strength * 0.16))
 
 
-## Printed dots, as in a magazine.
-func _dots(area: Rect2, color: Color, step := 9.0) -> void:
-	var rows := int(area.size.y / step)
-	for j: int in rows:
-		var r := step * 0.42 * (1.0 - float(j) / rows)
-		for i: int in int(area.size.x / step):
-			draw_circle(area.position + Vector2((i + 0.5 * (j % 2)) * step, j * step), r, color)
-
-
 func _lines(points: PackedVector2Array, color: Color, wide := 2.5) -> void:
 	draw_polyline(points, color, wide, true)
-
-
-## Walter, or one of the others: a man made of a few shapes. `reach` is where his near hand is.
-func _man(feet: Vector2, tall: float, suit := D, hat := true, reach := Vector2.INF, blink := true) -> void:
-	var u := tall / 100.0
-	draw_colored_polygon(PackedVector2Array([feet + Vector2(-13, -42) * u, feet + Vector2(-3, 0) * u, feet + Vector2(-12, 0) * u, feet + Vector2(-16, -42) * u]), suit.darkened(0.25))
-	draw_colored_polygon(PackedVector2Array([feet + Vector2(2, -42) * u, feet + Vector2(14, -42) * u, feet + Vector2(13, 0) * u, feet + Vector2(4, 0) * u]), suit.darkened(0.25))
-	for x: float in [-10.0, 9.0]:
-		_ellipse(feet + Vector2(x + 2, -1) * u, Vector2(8, 3) * u, K, 12)
-	draw_colored_polygon(PackedVector2Array([feet + Vector2(-19, -76) * u, feet + Vector2(19, -76) * u, feet + Vector2(15, -36) * u, feet + Vector2(-17, -36) * u]), suit)
-	draw_colored_polygon(PackedVector2Array([feet + Vector2(-5, -76) * u, feet + Vector2(7, -76) * u, feet + Vector2(1, -58) * u]), W)
-	draw_colored_polygon(PackedVector2Array([feet + Vector2(-1, -75) * u, feet + Vector2(3, -75) * u, feet + Vector2(3.5, -60) * u, feet + Vector2(1, -56) * u, feet + Vector2(-1.5, -60) * u]), K)
-	var head := feet + Vector2(1, -87) * u
-	_ellipse(head, Vector2(9, 11) * u, W, 24)
-	_ellipse(head + Vector2(10, 1) * u, Vector2(4, 2.4) * u, W, 12) # His nose goes first.
-	var shut := blink and fmod(_s, 2.7) < 0.14
-	if shut:
-		draw_line(head + Vector2(1, -2) * u, head + Vector2(6, -2) * u, K, 1.4 * u)
-	else:
-		draw_circle(head + Vector2(4, -2) * u, 1.5 * u, K)
-	draw_line(head + Vector2(3, 6) * u, head + Vector2(8, 5.4) * u, K, 1.1 * u)
-	if hat:
-		_ellipse(head + Vector2(0, -8) * u, Vector2(16, 2.8) * u, K, 20)
-		draw_colored_polygon(PackedVector2Array([head + Vector2(-9, -8) * u, head + Vector2(-8, -19) * u, head + Vector2(0, -17) * u, head + Vector2(8, -19.5) * u, head + Vector2(9, -8) * u]), K)
-		draw_line(head + Vector2(-9, -10) * u, head + Vector2(9, -10) * u, L, 1.6 * u)
-	var shoulder := feet + Vector2(-13, -71) * u
-	var hand := reach if reach.is_finite() else feet + Vector2(-19, -36) * u
-	var elbow := (shoulder + hand) / 2.0 + Vector2(-7, 7) * u
-	draw_polyline(PackedVector2Array([shoulder, elbow, hand]), suit.lightened(0.14), 7.0 * u, true)
-	draw_circle(elbow, 3.5 * u, suit.lightened(0.14))
-	draw_circle(hand, 3.8 * u, W)
 
 
 ## The Article, `wide` dots across, standing on its legs, with its door open.
@@ -175,26 +132,6 @@ func _chair(feet: Vector2, tall: float, color: Color, front := false) -> void:
 	draw_colored_polygon(PackedVector2Array([feet + Vector2(-9, -20) * u, feet + Vector2(9, -20) * u, feet + Vector2(11, -14 if front else -23) * u, feet + Vector2(-11, -14 if front else -23) * u]), color.lightened(0.15))
 
 
-## Somebody, or the light that comes round the edge of somebody.
-func _somebody(seat: Vector2, u: float, strength: float) -> void:
-	var edge := PackedVector2Array()
-	edge.append_array(_oval(seat + Vector2(0, -50) * u, Vector2(8, 10) * u, 18, PI * 0.8, PI * 2.2))
-	edge.append_array(PackedVector2Array([seat + Vector2(17, -33) * u, seat + Vector2(19, -14) * u]))
-	edge.insert(0, seat + Vector2(-17, -33) * u)
-	edge.insert(0, seat + Vector2(-19, -14) * u)
-	draw_colored_polygon(edge, Color(K, 0.9 * strength))
-	draw_polyline(edge, Color(1, 1, 1, 0.75 * strength), 1.6, true)
-
-
-func _cross(middle: Vector2, reach: float, grown: float) -> void:
-	if grown <= 0.0:
-		return
-	var r := reach * (1.6 - 0.6 * minf(grown, 1.0))
-	for way: Vector2 in [Vector2(1, 1), Vector2(1, -1)]:
-		draw_line(middle - way * r, middle + way * r, K, 15)
-		draw_line(middle - way * r, middle + way * r, W, 8)
-
-
 # ---- Shots
 
 func _shot_leader() -> void:
@@ -216,226 +153,353 @@ func _shot_leader() -> void:
 
 
 func _shot_title() -> void:
-	_slope(M, D)
-	var middle := Vector2(320, 210)
-	for i: int in 12:
-		var a := i * TAU / 12.0 + _s * 0.06
-		draw_colored_polygon(PackedVector2Array([middle, middle + Vector2(cos(a), sin(a)) * 600, middle + Vector2(cos(a + 0.26), sin(a + 0.26)) * 600]), Color(1, 1, 1, 0.07))
-	_dots(Rect2(0, 0, 640, 200), Color(0, 0, 0, 0.12))
-	if _s < 2.0:
-		_words("WEIGHTS AND MEASURES, ANNEX", 220, 38, Color(W, _fade(0.2)), "sign")
-		_words("presents", 268, 34, Color(W, _fade(0.5)), "script")
+	_slope(D, K)
+	for i: int in 9: # A ruled sheet, very faint
+		draw_line(Vector2(80 * i, 0), Vector2(80 * i, 480), Color(1, 1, 1, 0.05), 1)
+		draw_line(Vector2(0, 60 * i), Vector2(640, 60 * i), Color(1, 1, 1, 0.05), 1)
+	var first := 1.0 - _fade(2.9, 0.4)
+	if first > 0.0:
+		_words("WEIGHTS AND MEASURES, ANNEX", 250, 36, Color(W, first * _fade(0.2)))
 		return
-	_article(Vector2(320, 118), 190, 0.6)
-	draw_rect(Rect2(60, 208, 520, 150), K)
-	draw_rect(Rect2(68, 216, 504, 134), W, false, 2.5)
-	_words("YOU AND", 262, 40, L, "bold")
-	_words("THE ARTICLE", 330, 66, W, "bold")
-	_words("A film for new staff", 410, 34, Color(W, _fade(3.0)), "script")
+	if _s > 6.2: # As the voice names them
+		for i: int in 4:
+			_words(["1. Arrival", "2. Security", "3. The daily measurement", "4. Closing the floor"][i], 150 + i * 64, 34, Color(W, _fade(6.2 + i * 1.3)), "typed")
+		return
+	var on := _fade(3.3, 0.6) * (1.0 - _fade(5.8, 0.4))
+	draw_rect(Rect2(70, 130, 500, 200), Color(W, on), false, 2)
+	draw_rect(Rect2(78, 138, 484, 184), Color(L, on), false, 1)
+	_words("PROCEDURES", 214, 62, Color(W, on), "bold")
+	_words("FOR NEW STAFF", 270, 40, Color(W, on))
+	_words("1962", 306, 22, Color(L, on), "typed")
+	_words("Film No. 1", 382, 24, Color(L, on), "typed")
 
 
-func _shot_walter() -> void:
-	_slope(L, M)
-	_dots(Rect2(0, 0, 640, 260), Color(1, 1, 1, 0.22))
-	draw_rect(Rect2(0, 372, 640, 108), D)
-	for i: int in 3: # Pictures of nothing much, hung straight
-		draw_rect(Rect2(40 + i * 66, 90, 48, 62), W)
-		draw_rect(Rect2(46 + i * 66, 96, 36, 50), M)
-	_man(Vector2(330, 420), 250, D, true, Vector2(266, 306))
-	draw_rect(Rect2(170, 312, 330, 16), K)
-	draw_rect(Rect2(182, 328, 306, 100), D.lightened(0.12))
-	draw_rect(Rect2(214, 296, 70, 16), W) # Forms
-	draw_rect(Rect2(218, 282, 70, 14), L.lightened(0.2))
-	draw_rect(Rect2(212, 270, 70, 12), W)
-	if _s > 3.4:
-		var up := _fade(3.4, 0.3)
-		var bubble := Vector2(476, 128)
-		for i: int in 3:
-			draw_circle(Vector2(384, 196).lerp(bubble, 0.2 + i * 0.16), 4.0 + i * 3.0, Color(W, up))
-		_ellipse(bubble, Vector2(66, 54) * (0.7 + 0.3 * up), Color(W, up))
-		_words("?", 158, 88, Color(K, up), "bold", 410, 132)
-	if _s > 5.0:
-		_cross(Vector2(476, 128), 46, _fade(5.0, 0.12))
+## Somebody in a suit or a white coat, looking `way`. Hands are where they are told.
+func _person(feet: Vector2, tall: float, way: float, white: bool, near := Vector2.INF, far := Vector2.INF) -> void:
+	var u := tall / 100.0
+	var coat := Color(0.86, 0.86, 0.86) if white else Color(0.25, 0.25, 0.25)
+	var dark := Color(0.17, 0.17, 0.17)
+	var skin := Color(0.76, 0.76, 0.76)
+	var at := func(across: float, up: float) -> Vector2: return feet + Vector2(across * way, -up) * u
+	_ellipse(feet + Vector2(0, 0.5) * u, Vector2(17, 2.4) * u, Color(0, 0, 0, 0.35), 20)
+	var far_hand: Vector2 = far if far.is_finite() else at.call(7.0, 44.0)
+	_arm(at.call(5.0, 78.0), far_hand, coat.darkened(0.3), skin.darkened(0.2), u, way)
+	for leg: Array in [[-1.0, -6.5], [3.0, 5.0]]:
+		draw_colored_polygon(PackedVector2Array([at.call(leg[0] - 5.0, 48.0), at.call(leg[0] + 4.5, 48.0), at.call(leg[1] + 2.6, 3.0), at.call(leg[1] - 2.6, 3.0)]), dark.darkened(0.25 if leg[0] > 0.0 else 0.0))
+		draw_colored_polygon(PackedVector2Array([at.call(leg[1] - 3.0, 3.4), at.call(leg[1] + 3.0, 3.4), at.call(leg[1] + 8.0, 0.0), at.call(leg[1] - 3.0, 0.0)]), K)
+	draw_colored_polygon(PackedVector2Array([at.call(-2.2, 86.0), at.call(3.0, 86.0), at.call(3.4, 78.0), at.call(-2.8, 78.0)]), skin.darkened(0.18)) # Neck
+	var hem := 33.0 if white else 45.0
+	draw_colored_polygon(PackedVector2Array([at.call(-3.6, 82.0), at.call(3.8, 82.0), at.call(9.0, 78.0), at.call(8.6, 62.0), at.call(8.0, hem), at.call(-8.6, hem), at.call(-8.6, 62.0), at.call(-9.8, 76.0)]), coat)
+	draw_colored_polygon(PackedVector2Array([at.call(1.0, 82.0), at.call(4.4, 81.6), at.call(6.6, 70.0)]), W if not white else dark)
+	draw_line(at.call(6.4, 70.0), at.call(6.8, hem), coat.darkened(0.3), 0.8 * u)
+	var head: Vector2 = at.call(1.2, 91.5)
+	_ellipse(head, Vector2(5.0, 6.8) * u, skin, 24)
+	draw_colored_polygon(PackedVector2Array([at.call(5.6, 93.0), at.call(7.6, 90.4), at.call(5.4, 89.8)]), skin)
+	draw_colored_polygon(PackedVector2Array([at.call(6.0, 95.4), at.call(4.6, 98.4), at.call(0.8, 99.6), at.call(-3.4, 98.2), at.call(-5.0, 94.0), at.call(-4.4, 88.6), at.call(-2.4, 88.0), at.call(-1.6, 93.4), at.call(2.0, 95.6)]), K) # Hair
+	draw_circle(at.call(4.2, 92.4), 0.65 * u, K)
+	draw_line(at.call(3.8, 86.9), at.call(5.8, 87.0), Color(0.4, 0.4, 0.4), 0.7 * u)
+	var hand: Vector2 = near if near.is_finite() else at.call(-7.0, 43.0)
+	_arm(at.call(-5.0, 77.0), hand, coat.lightened(0.06) if white else coat.lightened(0.1), skin, u, way)
+
+
+func _arm(shoulder: Vector2, hand: Vector2, sleeve: Color, skin: Color, u: float, way: float) -> void:
+	var line := hand - shoulder
+	var bend := sqrt(maxf(pow(18.0 * u, 2) - pow(line.length() / 2.0, 2), 0.0))
+	var elbow := shoulder + line / 2.0 + Vector2(-line.y, line.x).normalized() * bend * way
+	if elbow.y < shoulder.y + 4.0 * u:
+		elbow = shoulder + line / 2.0 + Vector2(0, bend)
+	draw_circle(hand, 2.3 * u, skin)
+	draw_polyline(PackedVector2Array([shoulder, elbow, elbow.lerp(hand, 0.9)]), sleeve, 5.6 * u, true)
+	draw_circle(shoulder, 2.8 * u, sleeve)
+	draw_circle(elbow, 2.8 * u, sleeve)
+
+
+func _clock(middle: Vector2, r: float, hour: float) -> void:
+	draw_circle(middle, r * 1.1, K)
+	draw_circle(middle, r, W)
+	for i: int in 12:
+		var way := Vector2.from_angle(TAU * i / 12.0)
+		draw_line(middle + way * r * 0.82, middle + way * r * 0.94, K, r * (0.06 if i % 3 == 0 else 0.03))
+	draw_line(middle, middle + Vector2.from_angle(TAU * hour / 12.0 - PI / 2) * r * 0.52, K, r * 0.08, true)
+	draw_line(middle, middle + Vector2.from_angle(TAU * fmod(hour, 1.0) - PI / 2) * r * 0.8, K, r * 0.05, true)
+	draw_circle(middle, r * 0.07, K)
+
+
+func _shot_arrive() -> void:
+	var open := smoothstep(0.0, 1.0, _fade(1.4, 2.0))
+	_elevator(open, 1.0)
+	_words("51", 34, 26, W)
+	_clock(Vector2(108, 170), 38, 7.0 + 50.0 / 60.0)
+	draw_rect(Rect2(486, 150, 104, 60), W)
+	_words("ANNEX", 178, 22, K, "sign", 486, 104)
+	_words("Sign in", 200, 15, K, "typed", 486, 104)
+	if open > 0.9:
+		var out := smoothstep(0.0, 1.0, _fade(3.6, 2.6))
+		var feet := Vector2(lerpf(316, 400, out), lerpf(386, 452, out))
+		_person(feet, lerpf(218, 286, out), 1.0, false)
+		draw_rect(Rect2(feet + Vector2(-46, -122) * lerpf(0.76, 1.0, out), Vector2(46, 34) * lerpf(0.76, 1.0, out)), K) # A briefcase
+	else:
+		var x := [212.0, 428.0]
+		for side: int in 2: # The doors again, over whoever is behind them
+			var wide := 108.0 * (1.0 - open)
+			draw_rect(Rect2(x[side] - (0.0 if side == 0 else wide), 106, wide, 298), Color(0.4, 0.4, 0.4))
+
+
+## The front desk, with or without the two of them.
+func _front(staffed: bool) -> void:
+	_slope(L, Color(0.52, 0.52, 0.52))
+	draw_rect(Rect2(0, 0, 640, 26), Color(0.3, 0.3, 0.3))
+	for x: float in [120.0, 400.0]:
+		draw_rect(Rect2(x, 18, 130, 12), Color.WHITE)
+		_glow(Vector2(x + 65, 30), 120, 0.22)
+	draw_rect(Rect2(0, 376, 640, 104), D)
+	draw_rect(Rect2(60, 78, 130, 298), Color(0.38, 0.38, 0.38)) # The way through to the floor
+	draw_rect(Rect2(68, 86, 114, 290), Color(0.8, 0.8, 0.8))
+	draw_colored_polygon(PackedVector2Array([Vector2(68, 376), Vector2(182, 376), Vector2(158, 330), Vector2(92, 330)]), M)
+	draw_rect(Rect2(92, 118, 66, 212), W)
+	draw_rect(Rect2(420, 90, 150, 78), W)
+	draw_rect(Rect2(420, 90, 150, 78), K, false, 2)
+	_words("WEIGHTS AND", 122, 20, K, "sign", 420, 150)
+	_words("MEASURES", 148, 20, K, "sign", 420, 150)
+	if staffed:
+		_person(Vector2(488, 398), 236, -1.0, false, Vector2(422, 282), Vector2(410, 286))
+	draw_rect(Rect2(330, 292, 290, 12), K)
+	draw_rect(Rect2(342, 304, 266, 126), Color(0.33, 0.33, 0.33))
+	for i: int in 3:
+		draw_rect(Rect2(354 + i * 84, 316, 74, 102), Color(0.39, 0.39, 0.39))
+	draw_colored_polygon(PackedVector2Array([Vector2(372, 292), Vector2(384, 280), Vector2(452, 280), Vector2(446, 292)]), W) # The register
+	draw_line(Vector2(412, 280), Vector2(410, 292), M, 2)
+	draw_line(Vector2(566, 292), Vector2(566, 252), K, 4)
+	draw_colored_polygon(PackedVector2Array([Vector2(536, 254), Vector2(596, 254), Vector2(582, 232), Vector2(550, 232)]), K)
+	_glow(Vector2(566, 262), 46, 0.4)
+
+
+func _shot_security() -> void:
+	if _u < 0.52:
+		_front(true)
+		var there := smoothstep(0.0, 1.0, _fade(0.2, 1.8))
+		var badge := Vector2(336, 236).lerp(Vector2(372, 220), _fade(2.0, 0.5))
+		_person(Vector2(lerpf(190, 280, there), 436), 262, 1.0, false, badge if there >= 1.0 else Vector2.INF)
+		if there >= 1.0:
+			draw_rect(Rect2(badge + Vector2(-2, -18), Vector2(26, 34)), W)
+			draw_rect(Rect2(badge + Vector2(3, -13), Vector2(12, 13)), M)
+		return
+	_sheet("REGISTER", ["NAME", "IN", "OUT"], [170.0, 396.0, 508.0])
+	var written := (_u - 0.52) * (float(shots()[shot_at(at)].until) - float(shots()[shot_at(at)].from))
+	for i: int in 3:
+		_write(["E. Crane", "P. Rourke", "I. Halasz"][i], Vector2(100, 214 + i * 52), 99.0)
+		_write(["7:30", "7:35", "7:44"][i], Vector2(368, 214 + i * 52), 99.0)
+	_write("J. Marsh", Vector2(100, 370), written * 5.0 - 1.0)
+	_write("7:50", Vector2(368, 370), written * 5.0 - 13.0)
+
+
+## A form on a dark desk, with a heading over each column.
+func _sheet(heading: String, columns: Array, across: Array) -> void:
+	draw_rect(Rect2(Vector2.ZERO, SIZE), D)
+	draw_rect(Rect2(52, 34, 552, 460), Color(0, 0, 0, 0.35))
+	draw_rect(Rect2(44, 26, 552, 470), Color(0.9, 0.9, 0.9))
+	_words(heading, 88, 34, K, "typed")
+	draw_line(Vector2(80, 108), Vector2(560, 108), K, 2)
+	for i: int in columns.size():
+		_words(columns[i], 146, 20, D, "typed", across[i] - 100, 200)
+	for i: int in 6:
+		draw_line(Vector2(80, 172 + i * 52), Vector2(560, 172 + i * 52), M, 1)
+	for i: int in range(1, across.size()):
+		var x := (float(across[i - 1]) + float(across[i])) / 2 + (40.0 if i == 1 else 0.0)
+		draw_line(Vector2(x, 118), Vector2(x, 432), M, 1)
+
+
+## Handwriting, as far as it has got.
+func _write(words: String, from: Vector2, letters: float) -> void:
+	var shown := words.left(clampi(int(letters), 0, words.length()))
+	draw_string(Lettering.font("hand"), from, shown, HORIZONTAL_ALIGNMENT_LEFT, -1, 46, K)
+	if letters > 0.0 and letters < words.length() + 2.0:
+		var tip := from + Vector2(Lettering.font("hand").get_string_size(shown, HORIZONTAL_ALIGNMENT_LEFT, -1, 46).x + 3, -4 + 3 * sin(_s * 22.0))
+		draw_line(tip, tip + Vector2(74, -104), K, 9, true)
+		draw_line(tip, tip + Vector2(9, -13), M, 4, true)
+
+
+func _shot_tray() -> void:
+	_slope(M, D)
+	draw_colored_polygon(PackedVector2Array([Vector2(120, 190), Vector2(520, 190), Vector2(590, 420), Vector2(50, 420)]), Color(0.32, 0.32, 0.32))
+	draw_colored_polygon(PackedVector2Array([Vector2(146, 206), Vector2(494, 206), Vector2(552, 398), Vector2(88, 398)]), Color(0.72, 0.72, 0.72))
+	draw_colored_polygon(PackedVector2Array([Vector2(146, 206), Vector2(494, 206), Vector2(500, 224), Vector2(140, 224)]), Color(0.45, 0.45, 0.45))
+	draw_rect(Rect2(200, 96, 240, 52), W)
+	_words("METAL OBJECTS", 132, 30, K)
+	var falls := func(when: float) -> float: return -260.0 * (1.0 - smoothstep(0.0, 1.0, _fade(when, 0.5)))
+	var watch := Vector2(226, 312 + float(falls.call(0.8)))
+	draw_polyline(PackedVector2Array([watch + Vector2(-6, -72), watch + Vector2(0, -30), watch, watch + Vector2(2, 30), watch + Vector2(-4, 74)]), K, 22, true)
+	_clock(watch, 26, 7.0 + 52.0 / 60.0)
+	var keys := Vector2(338, 296 + float(falls.call(2.0)))
+	draw_arc(keys, 17, 0, TAU, 24, D, 5, true)
+	for a: float in [0.6, 1.3, 2.1]:
+		var way := Vector2.from_angle(a)
+		draw_line(keys + way * 18, keys + way * 78, Color(0.34, 0.34, 0.34), 8, true)
+		draw_circle(keys + way * 27, 12, Color(0.34, 0.34, 0.34))
+		draw_line(keys + way * 66, keys + way * 66 + way.orthogonal() * 11, Color(0.34, 0.34, 0.34), 6)
+	for i: int in 4:
+		var coin := Vector2(436 + (i % 2) * 34, 288 + i * 22 + float(falls.call(3.1 + i * 0.12)))
+		_ellipse(coin + Vector2(2, 3), Vector2(18, 11), Color(0.4, 0.4, 0.4), 20)
+		_ellipse(coin, Vector2(18, 11), Color(0.88, 0.88, 0.88), 20)
+		_ellipse(coin, Vector2(13, 7.5), Color(0.72, 0.72, 0.72), 20)
+
+
+## The hangar, with the Article under its lamps.
+func _hangar(wide: float) -> void:
+	_slope(Color(0.13, 0.13, 0.13), Color(0.3, 0.3, 0.3))
+	for i: int in 7: # Roof beams
+		draw_rect(Rect2(0, 18 + i * i * 2.0, 640, 5), Color(0.08, 0.08, 0.08))
+	for i: int in 5:
+		draw_rect(Rect2(60 + i * 128, 118, 8, 258), Color(0.1, 0.1, 0.1))
+	draw_rect(Rect2(0, 376, 640, 104), Color(0.34, 0.34, 0.34))
+	for x: float in [130.0, 320.0, 510.0]:
+		draw_colored_polygon(PackedVector2Array([Vector2(x - 20, 62), Vector2(x + 20, 62), Vector2(x + 150, 398), Vector2(x - 150, 398)]), Color(1, 1, 1, 0.07))
+		draw_colored_polygon(PackedVector2Array([Vector2(x - 12, 48), Vector2(x + 12, 48), Vector2(x + 24, 64), Vector2(x - 24, 64)]), K)
+		_ellipse(Vector2(x, 64), Vector2(22, 4), Color.WHITE, 20)
+	_ellipse(Vector2(320, 398), Vector2(wide * 0.62, 26), Color(0.48, 0.48, 0.48))
+	_ellipse(Vector2(320, 398), Vector2(wide * 0.42, 13), Color(0.2, 0.2, 0.2))
+	_article(Vector2(320, 398 - wide * 0.225), wide, 0.5)
 
 
 func _shot_article() -> void:
-	_slope(K, D)
-	draw_colored_polygon(PackedVector2Array([Vector2(280, 0), Vector2(360, 0), Vector2(610, 400), Vector2(30, 400)]), Color(1, 1, 1, 0.12))
-	draw_colored_polygon(PackedVector2Array([Vector2(300, 0), Vector2(340, 0), Vector2(520, 400), Vector2(120, 400)]), Color(1, 1, 1, 0.1))
-	_ellipse(Vector2(320, 392), Vector2(290, 34), M)
-	_article(Vector2(320, 292), 330 + 60 * _u, 1.0)
-	_man(Vector2(82, 424), 118, K.lightened(0.1), true, Vector2(66, 366))
-	_man(Vector2(566, 430), 122, K.lightened(0.1))
-	draw_rect(Rect2(0, 0, 640, 26), K)
-	_words("THE ARTICLE", 78, 46, Color(W, _fade(1.2)), "sign")
-
-
-func _shot_polish() -> void:
-	_slope(M, D)
-	var hull := _oval(Vector2(320, 560), Vector2(470, 330), 50, PI, TAU)
-	draw_colored_polygon(hull, L)
-	draw_colored_polygon(_oval(Vector2(300, 566), Vector2(400, 290), 50, PI * 1.08, PI * 1.8), L.lightened(0.35))
-	for i: int in 9:
-		var a := PI * (1.12 + i * 0.095)
-		draw_circle(Vector2(320, 560) + Vector2(cos(a) * 446, sin(a) * 306), 3, M)
-	var rub := Vector2(sin(_s * 5.0) * 34, cos(_s * 5.0) * 10)
-	var cloth := Vector2(210, 268) + rub
-	_man(Vector2(112, 430), 250, D, true, cloth)
-	draw_colored_polygon(PackedVector2Array([cloth + Vector2(-18, -8), cloth + Vector2(16, -13), cloth + Vector2(26, 8), cloth + Vector2(4, 16), cloth + Vector2(-22, 11)]), W)
-	var from := _fade(3.6, 0.8) # Another cloth, with nobody on the end of it
-	if from > 0.0:
-		var late := Vector2(-sin(_s * 5.0 - 0.7) * 34, cos(_s * 5.0 - 0.7) * 10)
-		var other := Vector2(452, 262) + late
-		draw_colored_polygon(PackedVector2Array([other + Vector2(-18, -8), other + Vector2(16, -13), other + Vector2(26, 8), other + Vector2(4, 16), other + Vector2(-22, 11)]), Color(W, from))
-	if _s < 2.6:
-		_cross(Vector2(320, 120), 40, _fade(0.3, 0.15))
-	for i: int in 2:
-		var spark := 10.0 + 9.0 * absf(sin(_s * 3.0 + i * 2.0))
-		var place: Vector2 = [Vector2(330, 246), Vector2(392, 262)][i]
-		draw_line(place - Vector2(spark, 0), place + Vector2(spark, 0), Color.WHITE, 2)
-		draw_line(place - Vector2(0, spark), place + Vector2(0, spark), Color.WHITE, 2)
+	_hangar(330.0 + 50.0 * _u)
+	_words("THE ARTICLE", 450, 34, Color(W, _fade(1.0) * (1.0 - _fade(5.0))))
 
 
 func _shot_measure() -> void:
-	_slope(L, L.darkened(0.2))
+	_hangar(330.0)
+	var out := _fade(1.6, 1.6)
+	var y := 330.0
+	draw_line(Vector2(155, y), Vector2(lerpf(155, 485, out), y), W, 3)
+	for k: int in 32:
+		var x := 155.0 + 330.0 * k / 31.0
+		if x <= lerpf(155, 485, out):
+			draw_line(Vector2(x, y), Vector2(x, y + (9 if k % 5 == 0 else 5)), W, 1.5)
+	_person(Vector2(112, 430), 178, 1.0, true, Vector2(155, y), Vector2(153, y + 4))
+	_person(Vector2(lerpf(214, 530, out), 430), 178, -1.0, true, Vector2(lerpf(155, 485, out) + 6, y), Vector2(lerpf(155, 485, out) + 8, y + 4))
 	for i: int in 2:
-		var left := 24.0 + i * 304.0
-		var on := _fade(0.6 + i * 1.7, 0.3)
-		draw_rect(Rect2(left, 40, 288, 390), Color(W, 0.35 + 0.65 * on))
-		draw_rect(Rect2(left, 40, 288, 52), Color(K, 0.4 + 0.6 * on))
-		_words(["MONDAY", "FRIDAY"][i], 78, 32, W, "sign", left, 288)
-		if on <= 0.0:
-			continue
-		var wide := 210.0 + i * 24.0
-		_article(Vector2(left + 144, 200), wide, 0.4)
-		var y := 278.0
-		draw_line(Vector2(left + 144 - wide / 2, y), Vector2(left + 144 + wide / 2, y), K, 3)
-		for k: int in 17:
-			draw_line(Vector2(left + 144 - wide / 2 + wide * k / 16.0, y), Vector2(left + 144 - wide / 2 + wide * k / 16.0, y + (12 if k % 4 == 0 else 7)), K, 2)
-		_words(["31 ft 6 in", "31 ft 6 in, happier"][i], 336, 34 if i == 0 else 27, K, "typed", left, 288)
-	if _s > 5.0:
-		draw_rect(Rect2(110, 362, 420, 54), K)
-		_words("DO NOT COMPARE THEM", 400, 34, W, "sign")
+		var on := _fade([3.6, 6.2][i], 0.3)
+		var x: float = [155.0, 485.0][i]
+		draw_line(Vector2(x, 306), Vector2(x, 252), Color(W, on), 2)
+		_words(["NORTH", "SOUTH"][i], 244, 20, Color(W, on), "sign", x - 80, 160)
 
 
-func _shot_porch() -> void:
-	_slope(Color(0.05, 0.05, 0.05), Color(0.16, 0.16, 0.16))
-	for i: int in 34:
-		draw_circle(Vector2(fmod(i * 137.5, 640), fmod(i * 61.8, 210)), 1.0 + (i % 3) * 0.5, Color(1, 1, 1, 0.5 + 0.3 * sin(_s * 2.0 + i)))
-	draw_circle(Vector2(540, 74), 26, W)
-	draw_circle(Vector2(551, 68), 24, Color(0.07, 0.07, 0.07))
-	for house: Array in [[-20.0, 0.8, false], [150.0, 0.85, false], [470.0, 0.86, false], [600.0, 0.8, false]]:
-		_house(Vector2(house[0], 372), house[1], false)
-	draw_rect(Rect2(0, 372, 640, 108), Color(0.1, 0.1, 0.1))
-	draw_colored_polygon(PackedVector2Array([Vector2(312, 372), Vector2(340, 372), Vector2(430, 480), Vector2(210, 480)]), Color(0.32, 0.32, 0.32))
-	_house(Vector2(322, 374), 1.25, _s > 1.6)
-	if _s > 4.3:
-		_words("PROJECT PORCHLIGHT", 446, 36, Color(W, _fade(4.3)), "sign")
+func _shot_record() -> void:
+	_sheet("DAILY SHEET", ["DATE", "TIME", "WIDTH"], [160.0, 310.0, 470.0])
+	for i: int in 2:
+		var on := _s * 5.0 - 2.0 - i * 19.0
+		_write("Mar 12", Vector2(92, 214 + i * 52), on)
+		_write(["8:15", "8:20"][i], Vector2(272, 214 + i * 52), on - 6.0)
+		_write("31 ft 0 in", Vector2(396, 214 + i * 52), on - 10.0)
 
 
-func _house(foot: Vector2, u: float, lit: bool) -> void:
-	var wall := Color(0.13, 0.13, 0.13) if not lit else Color(0.24, 0.24, 0.24)
-	draw_rect(Rect2(foot + Vector2(-60, -88) * u, Vector2(120, 88) * u), wall)
-	draw_colored_polygon(PackedVector2Array([foot + Vector2(-72, -86) * u, foot + Vector2(0, -142) * u, foot + Vector2(72, -86) * u]), wall.darkened(0.35))
-	for x: float in [-44.0, 22.0]:
-		draw_rect(Rect2(foot + Vector2(x, -66) * u, Vector2(22, 26) * u), K)
-	draw_rect(Rect2(foot + Vector2(-11, -44) * u, Vector2(20, 44) * u), K if not lit else Color(0.5, 0.5, 0.5))
-	if lit:
-		var bulb := foot + Vector2(17, -50) * u
-		_glow(bulb, 118 * u * (1.0 + 0.015 * sin(_s * 11.0)), 0.8)
-		draw_circle(bulb, 4.5 * u, Color.WHITE)
-		for i: int in 3: # Moths
-			var a := _s * (2.4 + i * 0.7) + i * 2.0
-			draw_circle(bulb + Vector2(cos(a) * (13 + i * 4), sin(a * 1.3) * 9) * u, 1.8, W)
-
-
-func _shot_ready() -> void:
-	_slope(L, M)
-	if _s < 5.0:
-		var count := 1 if _s < 2.4 else clampi(int((_s - 2.4) * 28.0), 1, 40)
-		if count == 1:
-			_ellipse(Vector2(320, 392), Vector2(120, 16), D)
-			_chair(Vector2(320, 392), 250, K, true)
-		else:
-			for i: int in count:
-				_chair(Vector2(62 + (i % 8) * 74, 128 + i / 8 * 76), 60, K if (i * 5) % 7 else W, true)
-		return
-	draw_rect(Rect2(80, 110, 480, 270), D)
-	draw_rect(Rect2(80, 110, 480, 270), K, false, 6)
-	for i: int in 24:
-		var place := Vector2(128 + (i % 8) * 55, 168 + i / 8 * 74)
-		var down := fmod(_s * 3.0 + i * 0.37, 3.0) < 0.5
-		draw_circle(place + Vector2(0, 5), 20, K)
-		draw_circle(place + Vector2(0, 5 if down else 0), 18, Color.WHITE if down else L)
-	_words("BUTTONS (24)", 430, 32, K, "typed")
-
-
-func _shot_rules() -> void:
-	draw_rect(Rect2(Vector2.ZERO, SIZE), D)
+func _shot_close() -> void:
+	_slope(L, Color(0.5, 0.5, 0.5))
+	_clock(Vector2(116, 112), 52, 18.0)
+	draw_rect(Rect2(0, 410, 640, 70), D)
+	draw_rect(Rect2(250, 50, 340, 360), Color(0.3, 0.3, 0.3))
+	draw_rect(Rect2(262, 62, 316, 348), Color(0.2, 0.2, 0.2))
 	for i: int in 3:
-		var left := 16.0 + i * 206.0
-		draw_rect(Rect2(left, 66, 196, 316), [L, L.lightened(0.15), L][i])
-		_dots(Rect2(left, 66, 196, 110), Color(0, 0, 0, 0.12), 10)
-		var feet := Vector2(left + 98, 362)
-		var reach: Vector2 = [Vector2(left + 58, 134 + 12 * sin(_s * 9.0)), Vector2(left + 88, 152), Vector2(left + 30, 238)][i]
-		_man(feet, 236, D, i != 0, reach)
-		if i == 2:
-			_pie(Vector2(left + 34, 222), 28)
-		_words(["WAVE", "SALUTE", "PIE"][i], 424, 34, W, "sign", left, 196)
-		_cross(Vector2(left + 98, 214), 70, _fade([1.7, 2.7, 4.2][i], 0.12))
+		draw_rect(Rect2(262, 168 + i * 112, 316, 10), Color(0.4, 0.4, 0.4))
+		_words(["BALANCES", "METERS", "TAPES"][i], 192 + i * 112, 14, L, "typed", 270, 110)
+	for i: int in 3: # Balances
+		var foot := Vector2(312 + i * 92, 168)
+		draw_rect(Rect2(foot + Vector2(-26, -8), Vector2(52, 8)), L)
+		draw_line(foot + Vector2(0, -8), foot + Vector2(0, -62), L, 4)
+		draw_line(foot + Vector2(-28, -58), foot + Vector2(28, -58), L, 3)
+		for side: float in [-28.0, 28.0]:
+			draw_line(foot + Vector2(side, -58), foot + Vector2(side, -34), M, 1.5)
+			_ellipse(foot + Vector2(side, -32), Vector2(12, 3), L, 16)
+	for i: int in 3: # Meters
+		var in_ := 1.0 if i != 1 else smoothstep(0.0, 1.0, _fade(1.4, 1.2))
+		var box := Rect2(280 + i * 98 - (1.0 - in_) * 150, 214 + (1.0 - in_) * 26, 78, 66)
+		draw_rect(box, Color(0.62, 0.62, 0.62))
+		draw_rect(Rect2(box.position + Vector2(9, 8), Vector2(60, 32)), W)
+		draw_line(box.position + Vector2(39, 38), box.position + Vector2(24, 14), K, 2, true)
+		for k: int in 3:
+			draw_circle(box.position + Vector2(18 + k * 21, 53), 5, K)
+	for i: int in 4: # Tapes
+		draw_circle(Vector2(304 + i * 74, 368), 24, L)
+		draw_circle(Vector2(304 + i * 74, 368), 17, Color(0.5, 0.5, 0.5))
+		draw_circle(Vector2(304 + i * 74, 368), 5, K)
+	var hand := Vector2(300 + 78 * smoothstep(0.0, 1.0, _fade(1.4, 1.2)) - 72 * (1.0 - _fade(1.4, 1.2)), 262)
+	if _s > 3.0:
+		hand = hand.lerp(Vector2(153, 323), smoothstep(0.0, 1.0, _fade(3.0, 0.8)))
+	_person(Vector2(174, 452), 300, 1.0, true, hand)
 
 
-func _pie(at_: Vector2, r: float) -> void:
-	_ellipse(at_ + Vector2(0, r * 0.25), Vector2(r * 1.2, r * 0.3), K, 20)
-	draw_colored_polygon(_oval(at_ + Vector2(0, r * 0.15), Vector2(r, r * 0.55), 20, PI, TAU), W)
+## The passage, and its lamps.
+func _passage() -> void:
+	draw_rect(Rect2(Vector2.ZERO, SIZE), Color(0.6, 0.6, 0.6))
+	var end := Rect2(262, 172, 116, 128)
+	draw_colored_polygon(PackedVector2Array([Vector2(0, 0), Vector2(640, 0), end.position + Vector2(end.size.x, 0), end.position]), Color(0.78, 0.78, 0.78))
+	draw_colored_polygon(PackedVector2Array([Vector2(0, 480), Vector2(640, 480), end.end, end.position + Vector2(0, end.size.y)]), Color(0.36, 0.36, 0.36))
+	draw_colored_polygon(PackedVector2Array([Vector2.ZERO, end.position, end.position + Vector2(0, end.size.y), Vector2(0, 480)]), Color(0.55, 0.55, 0.55))
+	draw_rect(end, Color(0.7, 0.7, 0.7))
+	draw_rect(Rect2(296, 196, 48, 104), Color(0.42, 0.42, 0.42)) # The elevator
+	draw_line(Vector2(320, 196), Vector2(320, 300), K, 1.5)
+	for i: int in 4:
+		var a := pow(0.56, i)
+		var b := pow(0.56, i + 0.45)
+		var lay := func(k: float, side: float) -> Vector2: return Vector2(320 + side * lerpf(12, 66, k), lerpf(172, 8, k))
+		draw_colored_polygon(PackedVector2Array([lay.call(a, -1.0), lay.call(a, 1.0), lay.call(b, 1.0), lay.call(b, -1.0)]), Color.WHITE)
+		for side: float in [-1.0, 1.0]: # Doors, open, with light in the rooms
+			var c := pow(0.6, i + 0.2)
+			var d := pow(0.6, i + 0.75)
+			var near := 320 + side * lerpf(58, 320, c)
+			var far := 320 + side * lerpf(58, 320, d)
+			draw_colored_polygon(PackedVector2Array([Vector2(near, lerpf(300, 480, c)), Vector2(near, lerpf(200, 92, c)), Vector2(far, lerpf(200, 92, d)), Vector2(far, lerpf(300, 480, d))]), Color(0.95, 0.95, 0.95))
+			draw_colored_polygon(PackedVector2Array([Vector2(near, lerpf(300, 480, c)), Vector2(far, lerpf(300, 480, d)), Vector2(lerpf(far, 320, 0.35), lerpf(300, 480, d)), Vector2(lerpf(near, 320, 0.3), lerpf(300, 480, c))]), Color(1, 1, 1, 0.25))
+
+
+func _shot_lights() -> void:
+	_passage()
+	var gone := clampf(_u * 1.15, 0.0, 1.0)
+	var feet := Vector2(lerpf(352, 324, gone), lerpf(452, 306, gone) - 2.0 * absf(sin(_s * 6.0)))
+	var u := lerpf(2.68, 0.74, gone)
+	_person(feet, u * 100.0, -1.0, false)
+	_ellipse(feet + Vector2(-0.6, -92.6) * u, Vector2(5.6, 7.2) * u, K, 24) # Seen from behind
+	draw_colored_polygon(PackedVector2Array([feet + Vector2(4, -82) * u, feet + Vector2(-4, -82) * u, feet + Vector2(-9, -78) * u, feet + Vector2(-8, -60) * u, feet + Vector2(4, -60) * u]), Color(0.25, 0.25, 0.25))
+
+
+# The rooms afterward, with no words.
+
+func _shot_empty_desk() -> void:
+	var grow := lerpf(1.0, 1.05, _u)
+	draw_set_transform(SIZE / 2 * (1.0 - grow), 0.0, Vector2.ONE * grow)
+	_front(false)
+
+
+func _shot_empty_hangar() -> void:
+	_hangar(330.0)
+
+
+func _shot_empty_room() -> void:
+	var grow := lerpf(1.0, 1.08, _u)
+	draw_set_transform(Vector2(320, 200) * (1.0 - grow), 0.0, Vector2.ONE * grow)
+	draw_rect(Rect2(0, 0, 640, 480), Color(0.55, 0.55, 0.55))
+	draw_colored_polygon(PackedVector2Array([Vector2(0, 480), Vector2(120, 320), Vector2(520, 320), Vector2(640, 480)]), Color(0.42, 0.42, 0.42))
+	draw_colored_polygon(PackedVector2Array([Vector2(0, 0), Vector2(120, 60), Vector2(520, 60), Vector2(640, 0)]), Color(0.7, 0.7, 0.7))
 	for i: int in 3:
-		var x := (i - 1) * r * 0.45
-		_lines(PackedVector2Array([at_ + Vector2(x, -r * 0.5), at_ + Vector2(x + 4 * sin(_s * 4.0 + i), -r * 0.85), at_ + Vector2(x, -r * 1.2)]), W, 2)
+		draw_colored_polygon(PackedVector2Array([Vector2(170 + i * 110, 48), Vector2(250 + i * 110 - i * 10, 48), Vector2(250 + i * 122 - i * 10, 28), Vector2(150 + i * 116, 28)]), Color.WHITE)
+	draw_rect(Rect2(120, 60, 400, 260), Color(0.64, 0.64, 0.64))
+	draw_rect(Rect2(215, 87, 210, 160), K)
+	draw_rect(Rect2(220, 92, 200, 150), Color(0.9, 0.9, 0.9))
+	for row: int in ROWS:
+		for i: int in SEATS:
+			_chair(Vector2(320 + [-1.95, -1.05, 1.05, 1.95][i] * (62 + row * 24), 340 + row * 52), 58.0 + row * 24.0, Color(0.2, 0.2, 0.2))
+	draw_set_transform(Vector2.ZERO)
+	draw_rect(Rect2(Vector2.ZERO, SIZE), Color(0, 0, 0, _fade(5.4, 1.5)))
 
 
-func _shot_home() -> void:
-	_slope(Color(0.12, 0.12, 0.12), Color(0.3, 0.3, 0.3))
-	draw_rect(Rect2(150, 60, 340, 340), K)
-	for i: int in 48:
-		var out := 0.7 + fmod(i * 0.618, 1.0) * 4.4
-		var lit := _s < out
-		draw_rect(Rect2(170 + (i % 8) * 38, 78 + i / 8 * 42, 24, 26), Color(0.95, 0.95, 0.95) if lit else Color(0.13, 0.13, 0.13))
-	draw_rect(Rect2(296, 340, 48, 60), Color.WHITE)
-	_glow(Vector2(320, 370), 80, 0.7)
-	draw_rect(Rect2(0, 400, 640, 80), D)
-	draw_colored_polygon(PackedVector2Array([Vector2(296, 400), Vector2(344, 400), Vector2(380, 480), Vector2(260, 480)]), Color(1, 1, 1, 0.55))
-	for i: int in 7:
-		var x := 340.0 + maxf(0.0, _s * 62.0 - i * 40.0)
-		if _s * 62.0 > i * 40.0:
-			_man(Vector2(x, 446 + (i % 2) * 6 - absf(sin(_s * 7.0 + i)) * 3), 74, Color(0.1, 0.1, 0.1), true, Vector2.INF, false)
-
-
-func _shot_card() -> void:
-	if _s < 0.16:
-		draw_rect(Rect2(Vector2.ZERO, SIZE), Color.WHITE)
-		return
-	if _s < 0.5:
-		_words("REEL 4 HEAD", 250, 60, L, "hand")
-		return
-	_words("LAST REEL", 200, 40, Color(L, _fade(0.7)), "typed")
-	_words("For the Visitor", 280, 66, Color(W, _fade(1.3)), "script")
-
-
-func _shot_hello() -> void:
-	draw_colored_polygon(PackedVector2Array([Vector2(290, 0), Vector2(350, 0), Vector2(470, 398), Vector2(170, 398)]), Color(1, 1, 1, 0.1))
-	_ellipse(Vector2(320, 398), Vector2(150, 24), M)
-	_ellipse(Vector2(320, 398), Vector2(104, 15), L)
-	_chair(Vector2(320, 400), 170 + 26 * _u, Color(0.16, 0.16, 0.16), true)
-
-
-## An elevator nobody is in. `open` runs from 0 to 1.
+## The elevator on this floor. `open` runs from 0 to 1.
 func _elevator(open: float, light: float) -> void:
-	draw_rect(Rect2(Vector2.ZERO, SIZE), Color(0.2, 0.2, 0.2))
-	draw_rect(Rect2(0, 400, 640, 80), Color(0.12, 0.12, 0.12))
-	draw_rect(Rect2(196, 92, 248, 312), Color(0.09, 0.09, 0.09))
+	draw_rect(Rect2(Vector2.ZERO, SIZE), Color(0.58, 0.58, 0.58))
+	draw_rect(Rect2(0, 400, 640, 80), Color(0.3, 0.3, 0.3))
+	draw_rect(Rect2(196, 92, 248, 312), Color(0.16, 0.16, 0.16))
 	draw_rect(Rect2(212, 106, 216, 298), Color(light, light, light) * 0.86)
 	draw_colored_polygon(PackedVector2Array([Vector2(212, 404), Vector2(428, 404), Vector2(392, 372), Vector2(248, 372)]), Color(light, light, light) * 0.5)
-	draw_rect(Rect2(248, 120, 144, 252), Color(light, light, light))
+	draw_rect(Rect2(248, 120, 144, 252), Color(light, light, light) * 0.94)
 	draw_rect(Rect2(256, 250, 128, 5), Color(0.4, 0.4, 0.4) * light)
 	for side: float in [-1.0, 1.0]:
 		var x := 320.0 + side * 54.0 + side * 104.0 * open
@@ -443,102 +507,5 @@ func _elevator(open: float, light: float) -> void:
 		if door.size.x > 0.5:
 			draw_rect(door, Color(0.4, 0.4, 0.4))
 			draw_rect(door, Color(0.1, 0.1, 0.1), false, 2)
-	if open > 0.02:
-		draw_colored_polygon(PackedVector2Array([Vector2(320 - 108 * open, 404), Vector2(320 + 108 * open, 404), Vector2(320 + 190 * open, 480), Vector2(320 - 190 * open, 480)]), Color(1, 1, 1, 0.35 * light))
 	draw_arc(Vector2(320, 88), 44, PI, TAU, 24, W, 3, true)
-
-
-func _shot_elevator() -> void:
-	_elevator(smoothstep(0.0, 1.0, _fade(2.2, 2.6)), 1.0)
-	var a := lerpf(PI * 1.04, PI * 1.62, smoothstep(0.0, 1.0, _fade(0.0, 2.2)))
-	draw_line(Vector2(320, 88), Vector2(320, 88) + Vector2(cos(a), sin(a)) * 38, W, 4, true)
-	_words("51", 34, 30, Color(W, _fade(2.2, 0.2)), "sign")
-
-
-## The briefing room from the back, with this picture on its screen, and so on.
-func _room_from_behind(depth: int, near: Transform2D) -> void:
-	draw_set_transform_matrix(near)
-	draw_rect(Rect2(0, 0, 640, 480), Color(0.13, 0.13, 0.13))
-	draw_colored_polygon(PackedVector2Array([Vector2(0, 480), Vector2(120, 320), Vector2(520, 320), Vector2(640, 480)]), Color(0.24, 0.24, 0.24))
-	draw_colored_polygon(PackedVector2Array([Vector2(0, 0), Vector2(120, 60), Vector2(520, 60), Vector2(640, 0)]), Color(0.08, 0.08, 0.08))
-	draw_rect(Rect2(120, 60, 400, 260), Color(0.17, 0.17, 0.17))
-	var screen := Rect2(220, 92, 200, 150)
-	draw_rect(screen.grow(5), K)
-	draw_rect(screen, W)
-	if depth > 0:
-		_room_from_behind(depth - 1, near * Transform2D(0.0, Vector2.ONE * screen.size.x / 640.0, 0.0, screen.position))
-		draw_set_transform_matrix(near)
-	var best := sitting if sitting >= 0 else 1
-	for row: int in ROWS:
-		var big := 58.0 + row * 24.0
-		for i: int in SEATS:
-			var feet := Vector2(320 + [-1.95, -1.05, 1.05, 1.95][i] * (62 + row * 24), 340 + row * 52)
-			if sitting != -2 and row * SEATS + i == best:
-				_somebody(feet, big / 40.0, clampf(_u * 1.8 - 0.2, 0.0, 1.0))
-			_chair(feet, big, Color(0.09, 0.09, 0.09))
-	if sitting == -2:
-		_somebody(Vector2(320, 512), 3.0, clampf(_u * 1.8 - 0.2, 0.0, 1.0))
-
-
-func _shot_room() -> void:
-	var grow := lerpf(1.0, 1.5, smoothstep(0.0, 1.0, _u))
-	_room_from_behind(3, Transform2D(0.0, Vector2.ONE * grow, 0.0, Vector2(320, 167) * (1.0 - grow)))
-	draw_set_transform(Vector2.ZERO)
-
-
-## The same room from the screen, looking back at the projector.
-func _shot_nobody() -> void:
-	draw_rect(Rect2(Vector2.ZERO, SIZE), Color(0.1, 0.1, 0.1))
-	draw_rect(Rect2(110, 90, 420, 230), Color(0.15, 0.15, 0.15))
-	draw_colored_polygon(PackedVector2Array([Vector2(0, 480), Vector2(110, 320), Vector2(530, 320), Vector2(640, 480)]), Color(0.2, 0.2, 0.2))
-	# A door at the back, which was shut
-	var ajar := smoothstep(0.0, 1.0, _fade(3.4, 4.0))
-	draw_rect(Rect2(440, 178, 58, 142), K)
-	draw_rect(Rect2(440, 178, 58, 142), Color(0.34, 0.34, 0.34).lerp(Color(0.95, 0.95, 0.95), minf(ajar * 3.0, 1.0)))
-	draw_rect(Rect2(440, 178, 58 - 24 * ajar, 142), Color(0.27, 0.27, 0.27))
-	draw_circle(Vector2(490 - 24 * ajar, 252), 2.5, L)
-	for row: int in ROWS:
-		var big := 54.0 + row * 24.0
-		for i: int in SEATS:
-			_chair(Vector2(320 + [-1.95, -1.05, 1.05, 1.95][i] * (56 + row * 26), 336 + row * 54), big, Color(0.05, 0.05, 0.05), true)
-	var lens := Vector2(320, 262)
-	var flick := 1.0 + 0.1 * sin(_s * 40.0)
-	draw_colored_polygon(PackedVector2Array([lens, Vector2(-300, -240), Vector2(940, -240)]), Color(1, 1, 1, 0.05))
-	draw_colored_polygon(PackedVector2Array([lens, Vector2(-300, 720), Vector2(940, 720)]), Color(1, 1, 1, 0.035))
-	_glow(lens, 120 * flick, 0.8)
-	draw_circle(lens, 11 * flick, Color.WHITE)
-
-
-func _shot_time() -> void:
-	_slope(Color(0.1, 0.1, 0.1), Color(0.2, 0.2, 0.2))
-	for i: int in 9:
-		draw_rect(Rect2(0, i * 56, 640, 50), Color(0.17, 0.17, 0.17))
-	draw_rect(Rect2(400, 40, 240, 440), Color(0.26, 0.26, 0.26))
-	draw_rect(Rect2(424, 64, 216, 416), Color(0.12, 0.12, 0.12))
-	var bulb := Vector2(250, 220)
-	_glow(bulb, 250 * (1.0 + 0.012 * sin(_s * 9.0)), 0.8)
-	draw_rect(Rect2(232, 120, 36, 14), K)
-	draw_line(Vector2(250, 80), Vector2(250, 124), K, 8)
-	draw_colored_polygon(PackedVector2Array([Vector2(196, 172), Vector2(232, 132), Vector2(268, 132), Vector2(304, 172)]), K)
-	draw_circle(bulb, 36, Color.WHITE)
-	draw_polyline(PackedVector2Array([Vector2(206, 172), Vector2(214, 262), Vector2(286, 262), Vector2(294, 172)]), K, 5, true)
-	for i: int in 5:
-		var a := _s * (1.9 + i * 0.5) + i * 1.7
-		var moth := bulb + Vector2(cos(a) * (64 + i * 13), sin(a * 1.4) * (44 + i * 6))
-		var beat := absf(sin(_s * 26.0 + i))
-		for side: float in [-1.0, 1.0]:
-			draw_colored_polygon(PackedVector2Array([moth, moth + Vector2(side * 11 * beat - 1, -8), moth + Vector2(side * 9 * beat, 5)]), Color(0.85, 0.85, 0.85))
-
-
-func _shot_last() -> void:
-	var from := lerpf(1.0, 1.22, _u)
-	draw_set_transform(Vector2(320, 260) * (1.0 - from), 0.0, Vector2.ONE * from)
-	var light := 1.0 if _u < 0.86 else 0.0 if _u > 0.9 else 0.4
-	_elevator(1.0 - 0.45 * smoothstep(0.0, 1.0, _fade(5.4, 2.2)), light)
-	draw_set_transform(Vector2.ZERO)
-
-
-func _shot_end() -> void:
-	_words("THE END", 236, 84, Color(W, _fade(0.3)), "bold")
-	draw_line(Vector2(240, 270), Vector2(400, 270), Color(W, _fade(0.6)), 2)
-	_words("Please rewind.", 322, 34, Color(L, _fade(1.4)), "script")
+	draw_line(Vector2(320, 88), Vector2(320, 88) + Vector2.from_angle(lerpf(PI * 1.5, PI * 1.62, _fade(0.0, 1.2))) * 38, W, 4, true)

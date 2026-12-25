@@ -1,7 +1,7 @@
 extends LabFilesInside
-## A day of weather, still going. The knob inside the lid moves it along.
+## A working model of a field, with rain, snow, sun and a storm. The knob changes them.
 
-const KINDS: Array[String] = ["Rain", "Snow", "Fair", "Storm"]
+const KINDS := 4 ## Rain, snow, sun and storm
 
 var kind := 0
 var _cloud: MeshInstance3D
@@ -44,13 +44,10 @@ func fill() -> void:
 	dial.box(Vector3(0.02, 0.022, 0.004), Vector3(-0.002, 0.014, 0), "#e4dfcd r0.5")
 	crate.part(dial.build(), Vector3.ZERO, _knob)
 	_hiss = crate.loop("loop_greenhouse_tiny_rain", Vector3(0, 0.3, 0), -9.0, 6.0, self)
-	use("Turn the weather", Vector3(0.08, 0.1, 0.1), _knob.position + Vector3(-0.01, 0, 0.0), func(_player: Player) -> void:
-		kind = (kind + 1) % KINDS.size()
+	use("Turn the knob", Vector3(0.08, 0.1, 0.1), _knob.position + Vector3(-0.01, 0, 0.0), func(_player: Player) -> void:
+		kind = (kind + 1) % KINDS
 		hear("lab_files_dial", -8.0)
-		tell(KINDS[kind] + ".")
 		_show()).name = "Knob"
-	use("Put your hand in", Vector3(space.x - 0.2, space.y - 0.15, 0.2), Vector3(-0.05, space.y / 2, 0.1), func(_player: Player) -> void:
-		tell(["It rains on your hand. It is warmer than the room.", "One flake lands and will not melt.", "A very small noon. You can feel it on one finger.", "Your hair stands up. You take your hand out."][kind])).name = "Hand"
 	_show()
 
 

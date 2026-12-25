@@ -13,122 +13,100 @@
      "center": true
     },
     {
-     "title": "CRATES",
+     "title": "CRATE INVENTORY",
      "center": true
     },
     {
      "line": true
     },
     {
-     "text": "Crates held: 4,116.\nCrates open: see floor.\nCrates believed to be the same crate: 2."
+     "text": "Revised November 2, 1962.\nCrates in this room: 118.\nCrates in aisles 3 to 12: 1,406."
     },
     {
-     "text": "A crowbar hangs by the door. A second hangs by the gate, for getting back."
+     "text": "Open the numbered crates with the crowbar by the door. A second crowbar is beside the gate."
     },
     {
-     "text": "Please close what you open. If you are the Visitor, please don't trouble."
-    },
-    {
-     "gap": 10
-    },
-    {
-     "hand": "They are all yours, in a way. E.C."
+     "text": "Return the contents and close the crate after use. Report any change in weight to Miss Crane."
     }
    ],
    [
     {
-     "title": "OPEN SHELVES"
+     "title": "CRATES THAT MAY BE OPENED"
     },
     {
      "columns": [
       [
        "47-001",
-       "Crate, containing crate"
+       "Crates, sample sizes"
       ],
       [
        "47-019",
-       "Bulb, lit"
+       "Lamp, electric"
       ],
       [
        "47-088",
-       "What it hummed"
+       "Tone, music box"
       ],
       [
        "48-017",
-       "Nothing"
+       "Empty"
+      ],
+      [
+       "48-031",
+       "Casts, plaster"
       ],
       [
        "49-104",
-       "Egg. Not ours"
+       "Float, glass"
       ],
       [
        "50-230",
-       "Compasses, withdrawn"
+       "Compasses (20)"
       ],
       [
        "51-012",
-       "Weather, one day of"
+       "Model, weather"
       ],
       [
        "52-009",
-       "Saucer, tin. Say sorry"
-      ]
-     ],
-     "points": 27
-    }
-   ],
-   [
-    {
-     "title": "OPEN SHELVES, cont."
-    },
-    {
-     "columns": [
+       "Toy, tin"
+      ],
       [
        "53-310",
-       "Applause, canned"
+       "Canteen stores"
       ],
       [
        "54-066",
-       "Window, one"
+       "Window, sash"
       ],
       [
        "55-140",
-       "Food, assorted guesses"
+       "Canned food"
       ],
       [
        "56-002",
-       "Official explanations"
+       "Comparison set"
       ],
       [
        "57-551",
-       "Visitor, practice"
+       "Dummy, tailor's"
       ],
       [
        "58-040",
        "Chair, 1 of 40"
       ],
       [
-       "60-007",
-       "Hole, portable"
-      ],
-      [
        "62-199",
-       "This list"
+       "Forms"
       ]
      ],
-     "points": 27
-    },
-    {
-     "gap": 12
-    },
-    {
-     "small": "Aisles 3 to 61 are through the gate. The gate is locked so that staff will come back."
+     "points": 25
     }
    ]
   ]
  },
  "empty_1": {
-  "name": "the card in the crate",
+  "name": "the weight card",
   "style": "typed",
   "size": [
    0.15,
@@ -148,53 +126,72 @@
      "line": true
     },
     {
-     "small": "1948  Checked. Empty."
+     "columns": [
+      [
+       "June 1948",
+       "14.9 lb"
+      ],
+      [
+       "June 1951",
+       "14.2 lb"
+      ],
+      [
+       "June 1955",
+       "13.6 lb"
+      ],
+      [
+       "June 1959",
+       "12.9 lb"
+      ],
+      [
+       "June 1962",
+       "12.3 lb"
+      ]
+     ]
     },
     {
-     "small": "1951  Checked. Empty."
+     "gap": 10
     },
     {
-     "small": "1955  Checked. Emptier."
-    },
-    {
-     "small": "1959  Checked. Asked Dr. Vail. She says that is not a thing."
-    },
-    {
-     "small": "1960  Dr. Vail checked. Emptier."
+     "small": "Weighed on the freight scale, crate and lid together. E.C."
     }
    ]
   ]
  },
- "empty_2": {
-  "name": "the other card",
+ "bulb_tag": {
+  "name": "the tag on the lamp",
   "style": "typed",
   "size": [
-   0.15,
-   0.2
+   0.13,
+   0.13
   ],
   "pages": [
    [
     {
-     "title": "48-017",
+     "title": "47-019",
      "center": true
     },
     {
-     "text": "Still empty.",
+     "text": "Lamp, electric, 40 watt, clear. Found lit in the field shed, July 21, 1947. Lit at each inspection since. Last inspection: June 1962."
+    }
+   ]
+  ]
+ },
+ "casts_tag": {
+  "name": "the tag on the casts",
+  "style": "typed",
+  "size": [
+   0.16,
+   0.13
+  ],
+  "pages": [
+   [
+    {
+     "title": "48-031",
      "center": true
     },
     {
-     "line": true
-    },
-    {
-     "text": "Thank you for checking again.",
-     "center": true
-    },
-    {
-     "gap": 20
-    },
-    {
-     "hand": "So did we.",
-     "center": true
+     "text": "Left and right shoe, man's size 9, leather sole. Taken July 19, 1947, forty feet east of the hatch."
     }
    ]
   ]
@@ -216,53 +213,12 @@
      "line": true
     },
     {
-     "text": "For the Visitor, if it sits.",
+     "small": "Used in the comfort trials of May 1958. Average time seated: 22 minutes.",
      "center": true
     },
     {
-     "small": "Tested by Sgt. Dell, 1958. Comments: \"Zzz.\"",
+     "small": "Return to Dr. Okafor.",
      "center": true
-    }
-   ]
-  ]
- },
- "bulb_tag": {
-  "name": "the note in the straw",
-  "style": "typed",
-  "size": [
-   0.13,
-   0.13
-  ],
-  "pages": [
-   [
-    {
-     "title": "BULB, LIT",
-     "center": true
-    },
-    {
-     "text": "It was lit when we found it, and lit when we packed it. There is no switch. Dr. Okafor says to try thanking it."
-    }
-   ]
-  ]
- },
- "hole_tag": {
-  "name": "the label on the hole",
-  "style": "typed",
-  "size": [
-   0.16,
-   0.13
-  ],
-  "pages": [
-   [
-    {
-     "title": "HOLE, PORTABLE",
-     "center": true
-    },
-    {
-     "text": "Depth: Dropped a penny Tuesday. Will advise."
-    },
-    {
-     "hand": "Friday. Still no."
     }
    ]
   ]
@@ -277,42 +233,28 @@
   "pages": [
    [
     {
-     "small": "BRIEFING, LAST. 15 NOV 1962"
+     "small": "STAFF BRIEFING, NOVEMBER 15, 1962"
     },
     {
-     "title": "REMARKS"
+     "title": "ORDER OF BUSINESS"
     },
     {
-     "text": "1. Thank everybody.\n2. Do not say \"abandon.\" Say \"make room.\"\n3. Fifteen years. Nobody missed a shift."
+     "text": "1. Today is the last working day at the Annex. Pay continues to December 31."
     },
     {
-     "text": "4. It may not look like anything. It may look like anybody. Be glad to see it either way."
+     "text": "2. Leave all room lights on. Leave the inner doors unlocked."
     },
     {
-     "text": "5. Hats. Keys in the dish. Lights ON."
+     "text": "3. Mr. Rourke will show the Article's supports to anyone who has not seen them."
     },
     {
-     "gap": 8
+     "text": "4. Sergeant Dell will leave the canteen stocked for one person for thirty days."
     },
     {
-     "hand": "Pause here if voice goes."
-    }
-   ],
-   [
-    {
-     "small": "BRIEFING, LAST. PAGE 2"
+     "text": "5. Put office keys in the dish at the front desk. Sign the register before you leave."
     },
     {
-     "text": "6. Somebody will ask what if it never comes. Then we will have left a light on in an empty house, and there are worse things to have done with a budget."
-    },
-    {
-     "text": "7. Dismissed."
-    },
-    {
-     "gap": 10
-    },
-    {
-     "hand": "7. Good night, all."
+     "text": "6. Questions."
     }
    ]
   ]
@@ -331,35 +273,37 @@
      "center": true
     },
     {
-     "title": "FILM NO. 1: SIGN-IN",
+     "title": "SIGN-IN",
      "center": true
     },
     {
-     "small": "15 Nov 1962. Annex staff on strength: seven"
+     "small": "November 15, 1962, 4:30 p.m. Please sign in full."
     },
     {
      "line": true
     },
     {
-     "hand": "Amos Tull, Col.",
+     "hand": "Amos Tull",
      "points": 44
     },
     {
      "hand": "L. Vail",
-     "points": 44,
-     "color": "3a2a2a"
+     "points": 44
     },
     {
      "hand": "Iwo Halasz",
      "points": 44
     },
     {
-     "hand": "June Okafor",
-     "points": 44,
-     "color": "3a2a2a"
+     "hand": "Ivy",
+     "points": 44
     },
     {
-     "hand": "Pete Rourke",
+     "hand": "June Okafor",
+     "points": 44
+    },
+    {
+     "hand": "Peter Rourke",
      "points": 44
     },
     {
@@ -367,20 +311,8 @@
      "points": 44
     },
     {
-     "hand": "Dell",
-     "points": 44,
-     "color": "3a2a2a"
-    },
-    {
-     "hand": "Ivy",
-     "points": 44,
-     "color": "3f6a3a"
-    },
-    {
-     "line": true
-    },
-    {
-     "small": "Chairs used: eight"
+     "hand": "R. Dell, Sgt.",
+     "points": 44
     }
    ]
   ]
@@ -399,21 +331,42 @@
      "center": true
     },
     {
-     "text": "YOU AND THE ARTICLE",
+     "text": "PROCEDURES FOR NEW STAFF",
      "center": true
     },
     {
      "line": true
     },
     {
-     "text": "16 mm. Sound.\nReels 1 to 3: staff.\nLast reel: for the Visitor.",
+     "text": "16 mm, sound. Made in March 1962.",
      "center": true
     },
     {
-     "gap": 8
+     "gap": 6
     },
     {
-     "small": "1. Thread it.  2. Motor.  3. Lamp.  4. Turn down the room.\nNever stop the motor with the lamp on. It has been spliced nine times."
+     "small": "1. Put the film on the front arm.  2. Thread it.  3. Start the motor.  4. Light the lamp.  5. Turn down the room lights."
+    },
+    {
+     "small": "Do not stop the motor while the lamp is lit. The film will burn."
+    }
+   ]
+  ]
+ },
+ "film_out": {
+  "name": "the slip in the can",
+  "style": "typed",
+  "size": [
+   0.18,
+   0.12
+  ],
+  "pages": [
+   [
+    {
+     "title": "FILM NO. 2: HANGAR SAFETY"
+    },
+    {
+     "text": "Sent out for a new print on October 3, 1962. Expected back in six weeks. E.C."
     }
    ]
   ]
@@ -428,54 +381,46 @@
   "pages": [
    [
     {
-     "title": "1962"
+     "title": "NOVEMBER 1962"
     },
     {
-     "hand": "Mon. Haircut.",
+     "hand": "Mon. 12: Haircut, 9:00.",
      "points": 44
     },
     {
-     "hand": "Tues. Dr. Vail wants a bigger magnet. Said no. She has one already.",
+     "hand": "Tues. 13: Dr. Vail, magnet order. Refused.",
      "points": 44
     },
     {
-     "hand": "Wed. Told June the chairs are fine. All forty.",
+     "hand": "Wed. 14: Safe serviced. New combination.",
      "points": 44
     },
     {
-     "hand": "Thurs. Could not sleep. Sat in it for an hour. It's quiet in there.",
+     "hand": "Thurs. 15: Staff briefing, 4:30.",
      "points": 44
     }
    ],
    [
     {
-     "hand": "Changed the safe again so I'd remember it.",
+     "title": "COMBINATION"
+    },
+    {
+     "hand": "First number: the hour on my stopped watch.",
      "points": 44
     },
     {
-     "hand": "The hour the watch stopped.",
+     "hand": "Second number: the width of the Article in feet.",
      "points": 44
     },
     {
-     "hand": "Then how far across it is.",
-     "points": 44
-    },
-    {
-     "hand": "Then how many of us stayed.",
-     "points": 44
-    },
-    {
-     "gap": 14
-    },
-    {
-     "hand": "Fri. Send everyone home.",
+     "hand": "Third number: the number of staff in the photograph.",
      "points": 44
     }
    ]
   ]
  },
  "letters": {
-  "name": "the letters he never sent",
+  "name": "the annual requests",
   "style": "letter",
   "size": [
    0.2,
@@ -487,70 +432,33 @@
      "small": "July 19, 1948"
     },
     {
-     "text": "To the owner,"
+     "text": "To the Director:"
     },
     {
-     "text": "You left something in a field. We have it indoors and out of the rain. Please call for it at any time. Ask for Tull."
+     "text": "I request that the Annex be continued for one year. The Article is undamaged. No owner has been found and nobody has asked for it."
     },
     {
-     "text": "Yours, etc.\nA. Tull, Maj."
+     "text": "I also request a second telephone line and eleven tons of coal."
     },
     {
-     "gap": 10
-    },
-    {
-     "hand": "Where would I even mail it?"
+     "text": "A. Tull, Maj."
     }
    ],
    [
     {
-     "small": "July 19, 1953"
+     "small": "November 9, 1962"
     },
     {
-     "text": "Dear owner,"
+     "text": "To the Director:"
     },
     {
-     "text": "They have asked me what you want. I said perhaps you only had to stop, and got out to stretch, and took a wrong turn walking back. I have done that myself."
+     "text": "The staff will leave on November 15, as ordered. I request that the lights, the heat and the canteen stores be kept up after that date. The cost is $214 a month."
     },
     {
-     "text": "There is a chair for you now. I am told it's a good one."
+     "text": "I will pay it myself if the office will not."
     },
     {
-     "text": "Amos Tull, Lt. Col."
-    }
-   ],
-   [
-    {
-     "small": "July 19, 1958"
-    },
-    {
-     "text": "Dear friend,"
-    },
-    {
-     "text": "My sister asks what I do. I say weights and measures. She says that sounds lonely. I said no, we're expecting someone."
-    },
-    {
-     "text": "Dell has learned to make pie."
-    },
-    {
-     "text": "Amos"
-    }
-   ],
-   [
-    {
-     "small": "November 15, 1962"
-    },
-    {
-     "text": "Dear friend,"
-    },
-    {
-     "text": "We're going home so you won't be shy. I have left everything on. If you'd like to be asked questions, there is a room for it. If you would not, there's pie."
-    },
-    {
-     "text": "I hope it was only a wrong turn."
-    },
-    {
-     "text": "Amos"
+     "text": "A. Tull, Col."
     }
    ]
   ]
@@ -568,7 +476,7 @@
   "pages": [
    [
     {
-     "title": "ALL WHO STAYED",
+     "title": "ANNEX STAFF, 1962",
      "center": true
     },
     {
@@ -582,7 +490,7 @@
      "gap": 8
     },
     {
-     "small": "Forty came in 1947. These asked to stay.",
+     "small": "Photographed in the hangar, November 1, 1962.",
      "center": true
     }
    ]
@@ -601,7 +509,7 @@
   "pages": [
    [
     {
-     "text": "THE ARTICLE. 31 FEET ACROSS.\nIt has been measured 780 times.",
+     "text": "THE ARTICLE\nWidth: 31 feet. Scale of model: 1 to 32.",
      "center": true,
      "points": 32
     }
@@ -618,8 +526,8 @@
   "pages": [
    [
     {
-     "text": "Stopped when I put my hand on it. I have not had it mended. A.T.",
-     "points": 44
+     "text": "Stopped at 4:00 a.m., July 19, 1947, on first contact with the hull. Not repaired. A.T.",
+     "points": 40
     }
    ]
   ]
@@ -634,22 +542,18 @@
   "pages": [
    [
     {
-     "title": "PORCH LIGHT",
+     "title": "LANTERN SWITCH",
      "center": true
     },
     {
-     "text": "Leave it on.",
-     "center": true
-    },
-    {
-     "small": "If you must know what it does, it's a light.",
+     "text": "Leave this on. The lantern is wired to the Annex supply and uses 25 watts.",
      "center": true
     }
    ]
   ]
  },
  "safe_memo": {
-  "name": "the most secret paper",
+  "name": "the project summary",
   "style": "typed",
   "size": [
    0.21,
@@ -670,25 +574,22 @@
      "points": 52
     },
     {
-     "text": "Subject: What we know about it."
+     "text": "1. The Article was recovered on July 19, 1947. The hatch was open. Nobody was inside."
     },
     {
-     "text": "1. It has good manners. The hatch was left open and the seat was left warm."
+     "text": "2. The seat was at 97 degrees when it was first measured. The air was at 61 degrees."
     },
     {
-     "text": "2. It wasn't hurt. There were footprints, going away, not hurrying."
+     "text": "3. One set of footprints led away from the hatch to the county road."
     },
     {
-     "text": "3. It left on foot, toward the city."
-    },
-    {
-     "text": "4. That is all. The rest is measuring."
+     "text": "4. The purpose of the project is to keep the Article in working order until its owner returns for it."
     }
    ]
   ]
  },
  "file_steps": {
-  "name": "the report",
+  "name": "the field report",
   "style": "typed",
   "size": [
    0.21,
@@ -697,22 +598,16 @@
   "pages": [
    [
     {
-     "small": "FIELD REPORT, 20 JULY 1947"
+     "small": "FIELD REPORT, JULY 20, 1947"
     },
     {
-     "text": "Tracks lead from the hatch to the county road. Ordinary shoes. The stride is easy."
+     "text": "Footprints lead from the hatch to the county road, a distance of 1,150 yards. They were made by a man's leather shoes, size 9. The stride is even."
     },
     {
-     "text": "At the road they stop beside a bus sign. We asked the driver. He remembers someone. He can't say what they looked like. He says they looked glad to be going somewhere."
+     "text": "They end at the bus stop. The driver of the 5:40 bus remembers one passenger there. He is not able to describe the passenger. The fare was paid in coins."
     },
     {
-     "text": "The bus goes to New York."
-    },
-    {
-     "gap": 6
-    },
-    {
-     "hand": "So it could be anyone. Be nice to people. A.T."
+     "text": "The bus goes to New York. We have asked the line for the ticket stubs."
     }
    ]
   ]
@@ -727,25 +622,42 @@
   "pages": [
    [
     {
-     "small": "DR. J. OKAFOR, 1958"
+     "small": "DR. J. OKAFOR, JUNE 2, 1958"
     },
     {
-     "title": "CHAIRS"
+     "title": "COMFORT TRIALS"
     },
     {
-     "text": "Forty chairs were offered to forty members of the public. Nobody was told why."
+     "text": "Forty chairs were tried by forty members of the public. Each person was asked to wait and was not told the purpose."
     },
     {
-     "text": "Every one of them sat in the first chair, got up, and tried another."
+     "columns": [
+      [
+       "Lounge, leather",
+       "22 min"
+      ],
+      [
+       "Folding, wood",
+       "9 min"
+      ],
+      [
+       "Office, oak",
+       "7 min"
+      ],
+      [
+       "Stool",
+       "3 min"
+      ]
+     ]
     },
     {
-     "text": "I believe the Visitor will do the same. I believe this is the best thing about everybody."
+     "text": "I recommend the lounge chair for the briefing room and the interview room."
     }
    ]
   ]
  },
- "file_pie": {
-  "name": "the pie correspondence",
+ "file_menu": {
+  "name": "the canteen order",
   "style": "typed",
   "size": [
    0.21,
@@ -754,43 +666,53 @@
   "pages": [
    [
     {
-     "small": "SGT. DELL TO COL. TULL"
+     "small": "SGT. DELL, NOVEMBER 8, 1962"
     },
     {
-     "text": "Sir. Apple or cherry?"
+     "title": "CANTEEN ORDER"
     },
     {
-     "gap": 6
+     "columns": [
+      [
+       "Eggs",
+       "4 dozen"
+      ],
+      [
+       "Flour",
+       "10 lb"
+      ],
+      [
+       "Apples",
+       "1 bushel"
+      ],
+      [
+       "Cherries, canned",
+       "12 cans"
+      ],
+      [
+       "Coffee",
+       "6 lb"
+      ],
+      [
+       "Salt",
+       "2 lb"
+      ]
+     ]
     },
     {
-     "small": "COL. TULL TO SGT. DELL"
+     "text": "This is for one person for thirty days, from November 16. Perishables go in the reach-in refrigerator."
     },
     {
-     "text": "Both. We don't know what it's like out there."
+     "gap": 4
     },
     {
-     "gap": 6
-    },
-    {
-     "small": "SGT. DELL TO COL. TULL"
-    },
-    {
-     "text": "Sir. What if it doesn't eat?"
-    },
-    {
-     "gap": 6
-    },
-    {
-     "small": "COL. TULL TO SGT. DELL"
-    },
-    {
-     "text": "Then it can look at them."
+     "text": "Approved. A.T."
     }
    ]
   ]
  },
- "visitor_file": {
-  "name": "your file",
+ "use_log": {
+  "name": "the log of items used",
   "style": "typed",
   "size": [
    0.21,
@@ -799,71 +721,7 @@
   "pages": [
    [
     {
-     "title": "THE VISITOR"
-    }
-   ]
-  ]
- },
- "key_tag": {
-  "name": "the tag on the key",
-  "style": "typed",
-  "size": [
-   0.1,
-   0.12
-  ],
-  "pages": [
-   [
-    {
-     "text": "ANNEX\nFront door",
-     "center": true
-    },
-    {
-     "hand": "Come back any time.",
-     "center": true
-    }
-   ]
-  ]
- },
- "lunch_tin": {
-  "name": "the note in the can",
-  "style": "typed",
-  "size": [
-   0.12,
-   0.12
-  ],
-  "pages": [
-   [
-    {
-     "text": "Out of film. Put pretzels.",
-     "center": true
-    },
-    {
-     "hand": "Dell",
-     "center": true
-    }
-   ]
-  ]
- },
- "outtakes": {
-  "name": "the label on the can",
-  "style": "typed",
-  "size": [
-   0.18,
-   0.18
-  ],
-  "pages": [
-   [
-    {
-     "title": "NOT FOR SHOWING",
-     "center": true
-    },
-    {
-     "text": "Walter asks the question.",
-     "center": true
-    },
-    {
-     "small": "Destroyed 1956. Can kept.",
-     "center": true
+     "title": "ITEMS USED"
     }
    ]
   ]

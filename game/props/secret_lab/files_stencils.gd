@@ -1,7 +1,7 @@
 extends Prop
 ## The bench where the crates were marked: a rack of stencils, three cans and a board to try on.
 
-const WORDS: Array[String] = ["FRAGILE", "THIS SIDE UP", "ALSO THIS SIDE UP", "PROBABLY FINE", "DO NOT THANK", "MOSTLY AIR", "HELLO", "NOT A DOOR"]
+const WORDS: Array[String] = ["FRAGILE", "THIS SIDE UP", "KEEP DRY", "DO NOT STACK", "GLASS", "NO HOOKS", "EMPTY", "ANNEX"]
 const PAINTS: Array[Array] = [["black", "2a231d"], ["red", "8a2f26"], ["green", "3f5a3c"]]
 const KEPT := 6
 
@@ -60,7 +60,7 @@ func _ready() -> void:
 
 func _press(_player: Player) -> void:
 	marks.append([choice, paint, randf_range(-0.09, 0.09)])
-	if marks.size() > KEPT: # Somebody turns the board over.
+	if marks.size() > KEPT: # The board is turned over.
 		marks = [marks[-1]]
 	sound("lab_files_spray", Vector3(0.28, 1.15, -0.1), -6.0)
 	var tween := create_tween().set_trans(Tween.TRANS_SINE)

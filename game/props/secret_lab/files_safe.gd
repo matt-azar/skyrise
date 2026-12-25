@@ -39,7 +39,7 @@ func _ready() -> void:
 	art.lathe([Vector2(0.074, 0.0), Vector2(0.08, 0.0), Vector2(0.08, 0.006), Vector2(0.074, 0.006)], Vector3(0.3, 0.56, 0.025), "#b08d4a r0.3 m0.85", Vector3(90, 0, 0), 40)
 	art.prism(PackedVector2Array([Vector2(-0.007, 0.014), Vector2(0.007, 0.014), Vector2(0, 0)]), 0.004, Vector3(0.3, 0.633, 0.03), "#b32a20 r0.5")
 	art.rounded(Vector3(0.17, 0.042, 0.012), 0.003, Vector3(0.3, 0.705, 0.028), "#26231d r0.4")
-	art.text("TULL & SONS SAFE CO.  NO RELATION", 0.0125, Vector3(0.255, 0.79, 0.0262), "#d9b766 r0.4", "typed")
+	art.text("HOLLIS SAFE CO.  MODEL 12", 0.0125, Vector3(0.255, 0.79, 0.0262), "#d9b766 r0.4", "typed")
 	part(art.build(), Vector3.ZERO, _door)
 	for i: int in 3:
 		_counts.append(words("--", 0.026, Vector3(0.246 + i * 0.054, 0.705, 0.0352), Color("e9e2cb"), "typed", _door))
@@ -83,7 +83,7 @@ func _inside() -> void:
 	part(art.build(), Vector3.ZERO)
 	var plate := LabFilesArt.new() # The switch is on the inside of the door.
 	plate.rounded(Vector3(0.12, 0.17, 0.02), 0.005, Vector3(0.24, 0.6, -0.058), "#e4dfcd r0.4")
-	plate.text("PORCH", 0.026, Vector3(0.24, 0.66, -0.0685), "#26241f r0.6", "sign", Vector3(0, 180, 0))
+	plate.text("LANTERN", 0.02, Vector3(0.24, 0.66, -0.0685), "#26241f r0.6", "sign", Vector3(0, 180, 0))
 	plate.text("ON", 0.016, Vector3(0.24, 0.633, -0.0685), "#26241f r0.6", "sign", Vector3(0, 180, 0))
 	plate.text("OFF", 0.016, Vector3(0.24, 0.542, -0.0685), "#26241f r0.6", "sign", Vector3(0, 180, 0))
 	part(plate.build(), Vector3.ZERO, _door)
@@ -93,7 +93,7 @@ func _inside() -> void:
 	memo.scale = Vector3.ONE * 0.9
 	var card := LabFilesKit.document("porch_card", Vector3(0.09, 0.468, 0.09), self, -0.15)
 	_papers = [memo, card]
-	_porch_switch = handle("Turn the porch light off", Vector3(0.14, 0.19, 0.05), Vector3(0.24, 0.6, -0.07), func(_player: Player) -> void:
+	_porch_switch = handle("Turn the lantern off", Vector3(0.14, 0.19, 0.05), Vector3(0.24, 0.6, -0.07), func(_player: Player) -> void:
 		var porch := LabFilesPorch.of(self)
 		if porch != null:
 			sound("lab_files_lamp", Vector3(-0.3, 0.6, 0.5), -4.0, 0.8)
@@ -125,7 +125,6 @@ func enter() -> void:
 		sound("lab_files_bolts", Vector3(0, 0.5, 0.3), -2.0)
 		_station.leave()
 		_show()
-		Captions.say(self, "Four, thirty-one, seven. It opens.")
 	else:
 		sound("lab_files_stuck", Vector3(0, 0.5, 0.3), -5.0)
 		await get_tree().create_timer(0.7, false).timeout
@@ -162,7 +161,7 @@ func _pull(_player: Player) -> void:
 	if is_locked:
 		sound("lab_files_stuck", Vector3(0, 0.4, 0.3), -6.0)
 		create_tween().tween_property(_wheel, "rotation:z", 0.0, 0.3).from(-0.12)
-		Captions.say(self, "Locked. Three numbers. He would have written down a way to remember them.")
+		Captions.say(self, "The safe is locked. The combination has three numbers.")
 		return
 	is_open = not is_open
 	sound("office80_safe_door" if is_open else "lab_files_bolts", Vector3(0, 0.4, 0.3), -6.0)
@@ -187,7 +186,7 @@ func _show() -> void:
 		return
 	var porch := LabFilesPorch.of(self)
 	var on := porch == null or porch.is_on
-	_porch_switch.prompt = "Turn the porch light off" if on else "Turn the porch light on"
+	_porch_switch.prompt = "Turn the lantern off" if on else "Turn the lantern on"
 	_lever.rotation.x = -0.45 if on else 0.45
 
 

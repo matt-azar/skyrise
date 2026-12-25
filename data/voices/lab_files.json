@@ -3,225 +3,107 @@
   "film_welcome": {
    "voice": "am_echo",
    "effect": "radio",
-   "text": "Welcome to the Annex. You have signed forty-one forms. You may now sit down."
+   "text": "This film is for new staff of the Annex. It covers your arrival, security, the daily measurement of the Article, and closing the floor for the night."
   },
-  "film_walter": {
+  "film_arrive": {
    "voice": "am_echo",
    "effect": "radio",
-   "text": "This is Walter. Walter has a hat, a pension, and a question. Walter may not ask it."
+   "text": "Take the elevator to the fifty-first floor. Work begins at eight o'clock. Please be on the floor by ten minutes to eight."
+  },
+  "film_security": {
+   "voice": "am_echo",
+   "effect": "radio",
+   "text": "Sign the register at the front desk and show your badge. The guard will write the time beside your name."
+  },
+  "film_tray": {
+   "voice": "am_echo",
+   "effect": "radio",
+   "text": "Leave your watch, your keys and any other metal in the tray. Metal affects the instruments in the hangar."
   },
   "film_article": {
    "voice": "am_echo",
    "effect": "radio",
-   "text": "This is the Article. It came down in 1947, with its door open and nobody home.",
-   "say": "This is the Article. It came down in nineteen forty-seven, with its door open and nobody home."
-  },
-  "film_polish": {
-   "voice": "am_echo",
-   "effect": "radio",
-   "text": "Do not polish the Article. It is clean. It was always clean. Something may be polishing it."
+   "text": "This is the Article. It was recovered in July of 1947. It stands on three supports, and the hangar is kept at sixty-eight degrees."
   },
   "film_measure": {
    "voice": "am_echo",
    "effect": "radio",
-   "text": "Do measure it. Measure it on Monday. Measure it on Friday. Write down both numbers, and do not compare them."
+   "text": "Two people measure the Article each morning. One holds the tape at the north mark. The other reads it at the south mark."
   },
-  "film_porch": {
+  "film_record": {
    "voice": "am_echo",
    "effect": "radio",
-   "text": "When someone is out late, what do we do? We leave a light on. That is the whole of Project Porchlight."
+   "text": "Read the tape twice, and write both readings on the daily sheet. Do not correct a reading that looks wrong."
   },
-  "film_ready": {
+  "film_close": {
    "voice": "am_echo",
    "effect": "radio",
-   "text": "So we have made ready. We built it a chair. We built it forty chairs. We built it buttons, because everyone likes a button."
+   "text": "At six o'clock, return each instrument to its shelf and lock the crate room. The last person to leave signs the register."
   },
-  "film_rules": {
+  "film_lights": {
    "voice": "am_echo",
    "effect": "radio",
-   "text": "If it comes: do not wave. Do not salute. Do not offer it the pie until it has looked at the pie."
-  },
-  "film_home": {
-   "voice": "am_echo",
-   "effect": "radio",
-   "text": "Then put on your hat, Walter, and go home. It will want the place to itself."
-  },
-  "film_hello": {
-   "voice": "am_echo",
-   "effect": "radio",
-   "text": "Hello. This part is for you.",
-   "speed": 0.9
-  },
-  "film_elevator": {
-   "voice": "am_echo",
-   "effect": "radio",
-   "text": "You came up by yourself, in the elevator. You looked behind the cabinet. We hoped you would.",
-   "speed": 0.92
-  },
-  "film_room": {
-   "voice": "am_echo",
-   "effect": "radio",
-   "text": "We put out a great many chairs, so that you could choose. That is a good one.",
-   "speed": 0.92
-  },
-  "film_standing": {
-   "voice": "am_echo",
-   "effect": "radio",
-   "text": "We put out a great many chairs. You are standing. That is all right. We talked about that.",
-   "speed": 0.92
-  },
-  "film_nobody": {
-   "voice": "am_echo",
-   "effect": "radio",
-   "text": "Nobody is behind you. We all went home. We only wanted you to know that you were expected.",
-   "speed": 0.9
-  },
-  "film_time": {
-   "voice": "am_echo",
-   "effect": "radio",
-   "text": "Take your time. Touch anything. The light is on.",
-   "speed": 0.88
-  },
-  "film_last": {
-   "voice": "am_echo",
-   "effect": "radio",
-   "text": "And when you go home, please leave the door open. We would like to see how it is done.",
-   "speed": 0.86
+   "text": "Leave the lights on in every room. They are to stay on overnight, and on Sundays and holidays."
   },
   "slide_1": {
    "voice": "am_onyx",
    "effect": "tape",
-   "text": "Slide one. Ridgeway, Nebraska. Nine lights in a row. It was geese. The geese were asked to stop."
+   "text": "Slide one. Ridgeway, Nebraska, March 1950. Nine lights in a row, moving north. These were geese, lit from below by the town."
   },
   "slide_2": {
    "voice": "am_onyx",
    "effect": "tape",
-   "text": "Slide two. This is a flaw in the lens. We have nineteen pictures of it, over nineteen states."
+   "text": "Slide two. The colored spots are reflections inside the lens. We have received nineteen pictures like this one."
   },
   "slide_3": {
    "voice": "am_onyx",
    "effect": "tape",
-   "text": "A hubcap, thrown by a boy. A good arm. That is Rourke, and he works here now."
+   "text": "Slide three. This is a hubcap, thrown by a boy of eleven. It is fourteen inches across."
   },
   "slide_4": {
    "voice": "am_onyx",
    "effect": "tape",
-   "text": "The planet Venus. It has been reported eleven hundred times, and has never once apologized."
+   "text": "Slide four. The planet Venus, low in the west. It accounts for about one report in five."
   },
   "slide_5": {
    "voice": "am_onyx",
    "effect": "tape",
-   "text": "This one is in upside down. Or it isn't. That is what the file is about."
+   "text": "Slide five. The field on the morning of July 19, 1947. The wheat is flat for eighty yards, except for this ring."
   },
   "slide_6": {
    "voice": "am_onyx",
    "effect": "tape",
-   "text": "That is a trout. That is mine. Next slide."
+   "text": "Slide six. The Article, as we found it, at five in the morning. We did not open the hatch. It was open."
   },
   "slide_7": {
    "voice": "am_onyx",
    "effect": "tape",
-   "text": "The field, the morning after. The wheat is standing. That was what was wrong with it."
-  },
-  "slide_8": {
-   "voice": "am_onyx",
-   "effect": "tape",
-   "text": "The Article, as found. Door open. The seat was still warm."
-  },
-  "slide_9": {
-   "voice": "am_onyx",
-   "effect": "tape",
-   "text": "The elevator. Engineering asked me what floor it should stop at. I said, all of them."
-  },
-  "slide_10": {
-   "voice": "am_onyx",
-   "effect": "tape",
-   "text": "This is this room. I don't have a date for this one. I don't have who took it."
-  },
-  "slide_11": {
-   "voice": "am_onyx",
-   "effect": "tape",
-   "text": "That is the last slide. Lights, please."
-  },
-  "phone_dell": {
-   "voice": "am_puck",
-   "effect": "phone",
-   "text": "Front gate. Nobody's come in. Nobody's going to say they did, either. You have a good night, sir. Or ma'am. Or otherwise."
+   "text": "Slide seven. The elevator landing on this floor, finished in March of 1952. Lights, please."
   },
   "phone_crane": {
    "voice": "af_nicole",
    "effect": "phone",
-   "text": "Weights and Measures, after hours. I'm at home, dear. Everything is where it should be. I measured."
-  },
-  "phone_okafor": {
-   "voice": "af_heart",
-   "effect": "phone",
-   "text": "Oh, you found the telephone. Good. You don't have to say anything. I'll just stay on a moment. There. That was nice."
+   "text": "This is a recording. The Annex of Weights and Measures is closed for the night. The office opens at eight o'clock."
   },
   "phone_rourke": {
    "voice": "am_michael",
    "effect": "phone",
-   "text": "Rourke. If it's humming, that's normal. If it stops humming, that's also normal."
-  },
-  "phone_vail": {
-   "voice": "bf_emma",
-   "effect": "phone",
-   "text": "If this is who I think it is, I have four hundred questions. If it's Amos, go to bed."
+   "text": "This is a recording. Hangar report, six p.m. The lifting field is off. The main doors are shut. The Article is on its supports."
   },
   "phone_halasz": {
    "voice": "bm_george",
    "effect": "phone",
-   "text": "Don't speak. I would like to listen to the line. Yes. Thank you. That is what I thought."
-  },
-  "phone_tull": {
-   "voice": "am_onyx",
-   "effect": "phone",
-   "text": "Tull. I'm at home. We all are. I had them leave the red one connected. I thought somebody might like to be answered."
-  },
-  "phone_cleared": {
-   "voice": "am_onyx",
-   "effect": "phone",
-   "text": "Tull. That's eight stamps. Bottom drawer, on the left. It's for you."
-  },
-  "phone_porch": {
-   "voice": "am_onyx",
-   "effect": "phone",
-   "text": "Tull. The porch light's gone off. No harm done. Just turn it back on, would you?"
-  },
-  "phone_thanks": {
-   "voice": "am_onyx",
-   "effect": "phone",
-   "text": "There it is. I can see it from here. Thank you."
+   "text": "This is a recording. Signals report, six p.m. All three receivers are on. The chart paper was changed today and will last nine days."
   },
   "letter_1": {
    "voice": "am_onyx",
    "effect": "tape",
-   "text": "Letter. To whom it may concern. No. Dear visitor. No. Dear friend. We have your vehicle. It is in good condition. Strike that. It is in better condition than we are."
+   "text": "Memorandum to Miss Crane. Please order two hundred electric lamps, sixty watt, and arrange for the building to change them after we leave."
   },
   "letter_2": {
    "voice": "am_onyx",
    "effect": "tape",
-   "text": "July again. The mess made a cake. Nobody knew how many candles, so we used one, and called it the porch light."
-  },
-  "letter_3": {
-   "voice": "am_onyx",
-   "effect": "tape",
-   "text": "Memorandum, for the last man out. Leave the chairs. Leave the lights. Do not leave a note. I have left a note."
-  },
-  "practice_1": {
-   "voice": "am_puck",
-   "effect": "tape",
-   "text": "Good evening. I am the Visitor. I have come about the light."
-  },
-  "practice_2": {
-   "voice": "am_puck",
-   "effect": "tape",
-   "text": "No, thank you. I do not eat. Is that pie?"
-  },
-  "practice_3": {
-   "voice": "am_puck",
-   "effect": "tape",
-   "text": "This is a nice chair. I will now sit in the other one."
+   "text": "Memorandum to Mr. Rourke. Grease the hangar door rails before Thursday. Leave the control board switched on and the key in it."
   }
  }
 }

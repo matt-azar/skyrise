@@ -44,13 +44,11 @@ func _ready() -> void:
 	plate.lying = false
 	handle("Touch the model", Vector3(0.4, 0.12, 0.38), HOME + Vector3(0, 0.02, 0), func(_player: Player) -> void:
 		if is_away:
-			Captions.say(self, "Only the stand. It will be back.")
 			return
 		_touched = 5.0
 		set_process(true)
 		if not _hum.playing:
-			_hum.play()
-		Captions.say(self, "It lets go of the stand. It is only wood.")).name = "Craft"
+			_hum.play()).name = "Craft"
 	set_process(false)
 	var lab := SecretLab.of(self)
 	if lab != null:

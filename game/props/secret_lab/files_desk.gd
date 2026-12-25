@@ -1,10 +1,9 @@
 class_name LabFilesDesk
 extends Prop
-## The colonel's desk. The red telephone rings when somebody comes in, and somebody from the
-## Annex, long since at home, is on the other end. The bottom drawer on the left has eight
-## small lamps, one for each stamp, and opens when they are all lit.
+## The colonel's desk. The red telephone plays the evening's recorded reports. The bottom
+## drawer on the left has eight small lamps, one for each stamp, and opens when they are all lit.
 
-const CALLS: Array[String] = ["dell", "crane", "okafor", "rourke", "vail", "halasz", "tull"]
+const CALLS: Array[String] = ["crane", "rourke", "halasz"]
 const RECEIVER := Vector3(0.0, 0.095, 0.0)
 const PHONE := Vector3(0.6, 0.768, -0.2)
 const OUT := 0.29
@@ -13,9 +12,7 @@ const LAST := 2 ## The bottom drawer on the left, for somebody sitting there.
 var calls := 0
 var lamp_on := true
 var letter := 0
-var is_told := false ## He has rung to say the drawer is open.
 var is_unlocked := false
-var is_ringing := false
 
 var _lab: SecretLab
 var _drawers: Array[Node3D] = []
@@ -26,12 +23,7 @@ var _pilots: Array[StandardMaterial3D] = []
 var _receiver: Node3D
 var _phone: Interactable
 var _voice: Voice
-var _bell: AudioStreamPlayer3D
-var _next := ""
 var _is_up := false
-var _since := 0.0
-var _rung := 0.0
-var _has_rung := false
 var _light: OmniLight3D
 var _bulb: StandardMaterial3D
 var _shade: Interactable
@@ -51,7 +43,7 @@ func _ready() -> void:
 	_make_tape()
 	var name_plate := LabFilesArt.new()
 	name_plate.prism(PackedVector2Array([Vector2(-0.03, 0), Vector2(0.03, 0), Vector2(0, 0.05)]), 0.34, Vector3(-0.22, 0.766, 0.36), "lab_files_walnut", Vector3(0, 90, 0))
-	name_plate.text("LT. COL. A. TULL", 0.022, Vector3(-0.22, 0.79, 0.3765), "#d9b766 r0.4", "sign", Vector3(-31, 0, 0))
+	name_plate.text("COL. A. TULL", 0.022, Vector3(-0.22, 0.79, 0.3765), "#d9b766 r0.4", "sign", Vector3(-31, 0, 0))
 	part(name_plate.build(), Vector3.ZERO)
 	for i: int in 6:
 		_make_drawer(i)
@@ -72,50 +64,24 @@ func _start() -> void:
 			_count(true)
 		else:
 			_lab.restored.connect(_count.bind(true))
-	var porch := LabFilesPorch.of(self)
-	if porch != null:
-		porch.turned.connect(func(on: bool) -> void:
-			_next = "thanks" if on else "porch"
-			_since = 3.0
-			_has_rung = false)
+	Facts.event.connect(_note)
 	_listen()
 
 
-## The telephone waits for somebody to be in the room, looking half the time is enough.
+## Keeps the lamp off while nobody is near.
 func _listen() -> void:
 	while is_inside_tree():
+		_light.visible = lamp_on and LabFilesKit.is_near(self, 14.0)
 		await get_tree().create_timer(0.5, false).timeout
-		if not is_inside_tree():
-			return
-		var player := LabFilesKit.player_of(self)
-		var here := player != null and global_position.distance_to(player.global_position) < 4.6 and player.global_position.x > 4.4 and player.global_position.z < 15.2
-		_light.visible = lamp_on and player != null and global_position.distance_to(player.global_position) < 14.0
-		if not here:
-			if is_ringing:
-				_ring(false)
-			continue
-		if is_ringing:
-			_rung += 0.5
-			if _rung > 30.0: # Whoever it was will try again.
-				_ring(false)
-				_since = 45.0
-				_has_rung = false
-		elif not _is_up and not _has_rung and (calls == 0 or not _next.is_empty()):
-			_since -= 0.5
-			if _since <= 0.0:
-				_ring(true)
 
 
-func _ring(on: bool) -> void:
-	is_ringing = on
-	_rung = 0.0
-	if on:
-		_has_rung = true
-		_bell.play()
-	else:
-		_bell.stop()
-	_show_phone()
-	set_process(on or _is_up or _tape.is_speaking())
+## Writes down what is used on this floor, for the log in the last drawer.
+func _note(what: StringName, about: Dictionary) -> void:
+	if _lab == null or what not in [&"device_used", &"item_read"]:
+		return
+	var player := LabFilesKit.player_of(self)
+	if player != null:
+		LabFilesFile.note(_lab, player.global_position, String(about.subject), what == &"item_read")
 
 
 func _answer(_player: Player) -> void:
@@ -123,16 +89,11 @@ func _answer(_player: Player) -> void:
 		_voice.quiet()
 		_hang_up()
 		return
-	_ring(false)
-	_has_rung = true
 	_is_up = true
 	sound("phone_lift", PHONE, -8.0)
 	_lift(true)
-	var who := _next
-	_next = ""
-	if who.is_empty():
-		who = CALLS[calls % CALLS.size()]
-		calls += 1
+	var who := CALLS[calls % CALLS.size()]
+	calls += 1
 	_show_phone()
 	await get_tree().create_timer(0.6, false).timeout
 	if _is_up:
@@ -155,16 +116,14 @@ func _lift(up: bool) -> void:
 
 
 func _show_phone() -> void:
-	_phone.prompt = "Hang up" if _is_up else "Answer the telephone" if is_ringing else "Pick up the telephone"
+	_phone.prompt = "Hang up" if _is_up else "Pick up the telephone"
 
 
 func _process(delta: float) -> void:
-	if is_ringing:
-		_receiver.position = PHONE + RECEIVER + Vector3(0, 0.0015 * absf(sin(Time.get_ticks_msec() * 0.05)), 0)
 	if _tape.is_speaking():
 		for spool: Node3D in _spools:
 			spool.rotation.y += delta * 2.4
-	elif not is_ringing:
+	else:
 		set_process(false)
 
 
@@ -194,7 +153,6 @@ func _make_phone() -> void:
 	_phone.name = "Telephone"
 	_voice = Voice.add_to(self, PHONE + Vector3(0, 0.3, 0), 0.0)
 	_voice.name = "Caller"
-	_bell = loop("loop_lab_files_red", PHONE, -3.0, 16.0)
 	_show_phone()
 
 
@@ -238,14 +196,14 @@ func _make_tape() -> void:
 		_spools.append(spool)
 	_tape = Voice.add_to(self, at + Vector3(0, 0.1, 0), -3.0)
 	_tape.name = "Tape"
-	_tape_use = handle("Play his dictation", Vector3(0.3, 0.12, 0.24), at + Vector3(0, 0.06, 0), func(_player: Player) -> void:
+	_tape_use = handle("Play the dictation", Vector3(0.3, 0.12, 0.24), at + Vector3(0, 0.06, 0), func(_player: Player) -> void:
 		if _tape.is_speaking():
 			_tape.quiet()
 			_stop_tape()
 			return
 		sound("lab_files_lamp", at, -10.0, 0.8)
 		_tape.speak("lab_files/letter_%d" % (letter + 1))
-		letter = (letter + 1) % 3
+		letter = (letter + 1) % 2
 		_tape_use.prompt = "Stop the tape"
 		set_process(true))
 	_tape_use.name = "Dictation"
@@ -253,7 +211,7 @@ func _make_tape() -> void:
 
 func _stop_tape() -> void:
 	sound("lab_files_lamp", Vector3(-0.62, 0.8, -0.26), -10.0, 0.7)
-	_tape_use.prompt = "Play his dictation"
+	_tape_use.prompt = "Play the dictation"
 
 
 # The drawers: 0 to 2 are on the left of whoever sits there, 3 to 5 on the right
@@ -274,7 +232,7 @@ func _make_drawer(i: int) -> void:
 		art.tube([Vector3(-0.045, 0.105, -0.01), Vector3(-0.04, 0.095, -0.026), Vector3(0.04, 0.095, -0.026), Vector3(0.045, 0.105, -0.01)], 0.005, "#b08d4a r0.3 m0.85", 6)
 	else:
 		art.rounded(Vector3(0.22, 0.075, 0.004), 0.002, Vector3(0, 0.105, -0.011), "#b08d4a r0.35 m0.85")
-		art.text("V", 0.034, Vector3(0, 0.12, -0.0137), "#26241f r0.5", "sign", Vector3(0, 180, 0))
+		art.text("ITEMS USED", 0.02, Vector3(0, 0.12, -0.0137), "#26241f r0.5", "sign", Vector3(0, 180, 0))
 	part(art.build(), Vector3.ZERO, slide)
 	if i == LAST:
 		for k: int in SecretLab.STAMPS.size():
@@ -304,29 +262,25 @@ func _fill() -> void:
 	for k: int in 12:
 		tin.cylinder(0.011, 0.006, Vector3(0.05 + cos(k * 2.4) * 0.011 * sqrt(k) * 1.1, 0.036 + 0.005 * (k % 3), 0.14 + sin(k * 2.4) * 0.011 * sqrt(k) * 1.1), "#f4f0e4 r0.6", Vector3(k * 7 % 20, 0, 0), 12)
 	part(tin.build(), Vector3.ZERO, _drawers[3])
-	_put(3, "Have a peppermint", Vector3(0.13, 0.08, 0.13), Vector3(0.05, 0.06, 0.14), func(player: Player) -> void:
+	_put(3, "Have a peppermint", Vector3(0.13, 0.08, 0.13), Vector3(0.05, 0.06, 0.14), func(_player: Player) -> void:
 		sound("bite", Vector3(-0.5, 0.8, -0.5), -12.0, 1.4)
-		Facts.announce(&"device_used", "ate:lab_peppermint")
-		Captions.say(player, "Peppermint. It tastes like a waiting room, in a good way.")).name = "Mints"
+		Facts.announce(&"device_used", "ate:lab_peppermint")).name = "Mints"
 	# One candle
 	var candle := LabFilesArt.new()
 	candle.rounded(Vector3(0.1, 0.02, 0.05), 0.003, Vector3(-0.09, 0.035, 0.17), "#b8862c r0.6")
 	candle.text("40 CANDLES", 0.011, Vector3(-0.09, 0.0457, 0.17), "#26241f r0.6", "sign", Vector3(-90, 180, 0))
 	part(candle.build(), Vector3.ZERO, _drawers[4])
 	_put(4, "Take a candle", Vector3(0.12, 0.07, 0.08), Vector3(-0.09, 0.05, 0.17), _take_candle).name = "Candles"
-	# A small bell, for the next one who sits here
+	# A small bell
 	var bell := LabFilesArt.new()
 	bell.lathe([Vector2(0.03, 0.0), Vector2(0.031, 0.003), Vector2(0.02, 0.022), Vector2(0.013, 0.036), Vector2(0.0, 0.04)], Vector3(0.06, 0.026, 0.14), "#b08d4a r0.25 m0.9", Vector3.ZERO, 20)
 	bell.lathe([Vector2(0.006, 0.0), Vector2(0.005, 0.02), Vector2(0.009, 0.034), Vector2(0.0, 0.042)], Vector3(0.06, 0.064, 0.14), "#17130f r0.4", Vector3.ZERO, 12)
-	bell.box(Vector3(0.1, 0.001, 0.05), Vector3(-0.08, 0.026, 0.13), "#ece6d4 r0.9", Vector3(0, 9, 0))
-	bell.text("RING FOR PIE", 0.0115, Vector3(-0.08, 0.0272, 0.13), "#25356b r0.8", "hand", Vector3(-90, 189, 0))
 	part(bell.build(), Vector3.ZERO, _drawers[5])
-	_put(5, "Ring the bell", Vector3(0.08, 0.1, 0.08), Vector3(0.06, 0.07, 0.14), func(player: Player) -> void:
-		sound("desk_bell", Vector3(-0.5, 0.4, -0.5), -8.0, 1.5)
-		Captions.say(player, "Somewhere past the canteen, a very small answer.")).name = "Bell"
+	_put(5, "Ring the bell", Vector3(0.08, 0.1, 0.08), Vector3(0.06, 0.07, 0.14), func(_player: Player) -> void:
+		sound("desk_bell", Vector3(-0.5, 0.4, -0.5), -8.0, 1.5)).name = "Bell"
 	# The last drawer
 	_file = LabFilesFile.new()
-	_file.text = "lab_files/visitor_file"
+	_file.text = "lab_files/use_log"
 	_file.name = "File"
 	_file.position = Vector3(0.0, 0.05, 0.15)
 	_file.rotation.y = PI / 2
@@ -343,10 +297,8 @@ func _fill() -> void:
 	_key_use = _put(LAST, "Take the key", Vector3(0.1, 0.05, 0.09), Vector3(0.13, 0.075, 0.23), func(player: Player) -> void:
 		if Hands.has(self, "lab_files_key"):
 			return
-		var held := LabFilesKit.held(&"lab_files_key", "The key to the Annex", _key_shape(), Vector3(0.1, 0.02, 0.05), "Look at the tag")
+		var held := LabFilesKit.held(&"lab_files_key", "The key to the Annex", _key_shape(), Vector3(0.1, 0.02, 0.05))
 		held.pose = Transform3D(Basis.from_euler(Vector3(0.9, 0.5, 0.0)), Vector3(0.12, -0.13, -0.3))
-		held.on_use = func(by: Player) -> void:
-			Captions.say(by, "\"ANNEX. Front door. Come back any time.\"")
 		sound("freight_key", Vector3(0.6, 0.3, -0.6), -8.0)
 		Hands.of(player).take(held)
 		if _lab != null:
@@ -397,7 +349,6 @@ func _take_candle(player: Player) -> void:
 		held.verb = "Blow it out" if lit else "Light it"
 		body.mesh = made.call(lit)
 		Sounds.play(by, "hotel_match" if lit else "lab_files_breath", Vector3.ZERO, -10.0)
-		Captions.say(by, "Fifteen years, on one candle." if lit else "You make a wish. It has probably been noted.")
 		Hands.of(by).describe()
 	Hands.of(player).take(held)
 
@@ -406,7 +357,7 @@ func _pull(_player: Player, i: int) -> void:
 	if i == LAST and not is_unlocked:
 		sound("lab_files_stuck", _drawers[i].position, -8.0, 1.2)
 		var count := _lab.stamps().size() if _lab != null else 0
-		Captions.say(self, "Locked. It has eight small lamps, and %s." % ("none are lit" if count == 0 else "one is lit" if count == 1 else "%d are lit" % count))
+		Captions.say(self, "The drawer is locked. %d of its 8 lamps %s lit." % [count, "is" if count == 1 else "are"])
 		return
 	_open[i] = not _open[i]
 	if _open[i]: # The ones above it would be in the way.
@@ -431,14 +382,9 @@ func _count(quietly: bool) -> void:
 		return
 	if not is_unlocked:
 		is_unlocked = true
-		if not quietly or not is_told:
+		if not quietly:
 			_open[LAST] = true
 			sound("lab_files_last_drawer", _drawers[LAST].position, -2.0)
-	if not is_told:
-		is_told = true
-		_next = "cleared"
-		_since = 2.5
-		_has_rung = false
 	_show(quietly)
 
 
@@ -449,7 +395,7 @@ func _show(instant: bool) -> void:
 			_drawers[i].position.z = to
 		else:
 			create_tween().tween_property(_drawers[i], "position:z", to, 0.45).set_trans(Tween.TRANS_SINE)
-		_pulls[i].prompt = "Close the drawer" if _open[i] else "Open the last drawer" if i == LAST else "Open the drawer"
+		_pulls[i].prompt = "Close the drawer" if _open[i] else "Open the drawer"
 		for thing: Interactable in _inside[i]:
 			LabFilesKit.allow(thing, _open[i])
 			if thing is Document:
@@ -464,14 +410,13 @@ func _show(instant: bool) -> void:
 
 
 func capture() -> Variant:
-	return {"calls": calls, "lamp": lamp_on, "letter": letter, "told": is_told, "unlocked": is_unlocked, "open": _open}
+	return {"calls": calls, "lamp": lamp_on, "letter": letter, "unlocked": is_unlocked, "open": _open}
 
 
 func restore(state: Variant) -> void:
 	calls = int(state.calls)
 	lamp_on = bool(state.lamp)
 	letter = int(state.letter)
-	is_told = bool(state.told)
 	is_unlocked = bool(state.unlocked)
 	_open.assign(state.open)
 	_show(true)

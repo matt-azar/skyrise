@@ -1,14 +1,9 @@
 extends Prop
-## The way through to the other aisles. It is locked, and nobody left the key. Shake it, and
-## the lamps in there go out one at a time, starting a long way off.
-
-const EACH := 3.2 ## Meters between the lamps, as in files_far_aisle.gdshader.
-const LAMPS := 14
+## The way through to the other aisles. It is locked.
 
 var _view: ShaderMaterial
 var _bars: Node3D
 var _busy := false
-var _times := 0
 
 
 func _ready() -> void:
@@ -34,7 +29,7 @@ func _ready() -> void:
 	art.cylinder(0.011, 0.004, Vector3(0.5, 1.03, 0.057), "#1a1816 r0.6", Vector3(90, 0, 0), 12)
 	art.lathe([Vector2(0.026, -0.004), Vector2(0.034, -0.004), Vector2(0.034, 0.004), Vector2(0.026, 0.004)], Vector3(0.5, 1.13, 0.03), "#a9adae r0.3 m0.85", Vector3(90, 0, 0), 18)
 	part(art.build(), Vector3.ZERO, _bars)
-	words("AISLES 3 TO 61", 0.105, Vector3(0, 2.57, 0.048), Color("2a231d"), "sign").shaded = true
+	words("AISLES 3 TO 12", 0.105, Vector3(0, 2.57, 0.048), Color("2a231d"), "sign").shaded = true
 	handle("Shake the gate", Vector3(WIDE, 1.5, 0.1), Vector3(0, 1.1, 0.13), _shake).name = "Gate"
 	Blocks.light_from_probes(self)
 
@@ -44,19 +39,10 @@ func _shake(_player: Player) -> void:
 		sound("lab_files_gate", Vector3(0, 1.1, 0.1), -10.0, 1.1)
 		return
 	_busy = true
-	_times += 1
 	sound("lab_files_gate", Vector3(0, 1.1, 0.1), -4.0)
 	var tween := create_tween()
 	for i: int in 5:
 		tween.tween_property(_bars, "position:x", 0.012 * (1 if i % 2 else -1), 0.06)
 	tween.tween_property(_bars, "position:x", 0.0, 0.06)
-	await get_tree().create_timer(1.3, false).timeout
-	for i: int in range(LAMPS, 0, -1):
-		_view.set_shader_parameter("lit", (i - 0.9) * EACH)
-		sound("lab_files_lamp_far", Vector3(0, 1.5, -0.3), -26.0 + 18.0 * (1.0 - float(i) / LAMPS), 0.9 + 0.01 * i)
-		await get_tree().create_timer(0.5 if i > 3 else 0.9, false).timeout
-	Captions.say(self, "The nearest one goes out last." if _times == 1 else "It is quite dark. Something in there is being polite about it.")
-	await get_tree().create_timer(3.2, false).timeout
-	sound("lab_files_lamp_far", Vector3(0, 1.5, 0), -4.0, 0.8)
-	_view.set_shader_parameter("lit", 99.0)
+	await tween.finished
 	_busy = false

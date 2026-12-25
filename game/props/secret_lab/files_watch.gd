@@ -2,7 +2,6 @@ extends Prop
 ## The watch that stopped at four o'clock, when he put his hand on the Article.
 
 var _watch: Node3D
-var _winds := 0
 
 
 func _ready() -> void:
@@ -31,11 +30,10 @@ func _ready() -> void:
 	stand.tube([Vector3(-0.004, 0.172, -0.03), Vector3(-0.03, 0.13, 0.03), Vector3(-0.05, 0.03, 0.03), Vector3(-0.01, 0.026, 0.055), Vector3(0.05, 0.026, 0.04)], 0.0016, gold, 4)
 	part(stand.build(), Vector3.ZERO)
 	handle("Wind the watch", Vector3(0.14, 0.2, 0.12), Vector3(0, 0.1, 0), func(_player: Player) -> void:
-		_winds += 1
 		sound("lab_files_wind", Vector3(0, 0.1, 0), -14.0, 1.7)
 		var tween := create_tween()
 		for i: int in 4:
 			tween.tween_property(_watch, "rotation:z", 0.05 if i % 2 else -0.05, 0.08)
 		tween.tween_property(_watch, "rotation:z", 0.0, 0.1)
-		Captions.say(self, "It will not go. It says four o'clock." if _winds < 4 else "Four o'clock. It has made up its mind.")).name = "Watch"
+		Captions.say(self, "The watch does not run. It shows four o'clock.")).name = "Watch"
 	Blocks.light_from_probes(self)
