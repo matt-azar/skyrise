@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://beoonskoqx6u4"]
 
 [ext_resource type="PackedScene" path="res://floors/lobby/floor.tscn" id="1_wrlg6"]
-[ext_resource type="LightmapGIData" uid="uid://c8t8lq3cffk1b" path="res://floors/lobby/light.lmbake" id="2_w26q5"]
+[ext_resource type="LightmapGIData" path="res://floors/lobby/light.lmbake" id="2_w26q5"]
 
 [node name="Lobby" type="Node3D" unique_id=2135602243]
 metadata/bake_key = "5277875944603603d1e16576104f58cf"

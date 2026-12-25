@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://pnm46d1ooeeu"]
 
 [ext_resource type="PackedScene" path="res://floors/hotel/floor.tscn" id="1_st5qv"]
-[ext_resource type="LightmapGIData" uid="uid://c6g2nflii824e" path="res://floors/hotel/light.lmbake" id="2_6u6pd"]
+[ext_resource type="LightmapGIData" path="res://floors/hotel/light.lmbake" id="2_6u6pd"]
 
 [node name="Hotel" type="Node3D" unique_id=2129221811]
 metadata/bake_key = "cb66231baa3e6bfb95bc9954f2cc097f"

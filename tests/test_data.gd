@@ -188,3 +188,15 @@ func _write(path: String, text: String) -> void:
 	var file := FileAccess.open(path, FileAccess.WRITE)
 	file.store_string(text)
 	file.close()
+
+
+func test_baked_light_is_asked_for_by_an_id_it_has() -> void:
+	for id: String in DirAccess.get_directories_at("res://floors"):
+		if not FileAccess.file_exists(Building.lit_path(id)):
+			continue
+		for line: String in FileAccess.get_file_as_string(Building.lit_path(id)).split("\n"):
+			if not line.begins_with("[ext_resource") or not "uid=\"" in line:
+				continue
+			var path := line.get_slice("path=\"", 1).get_slice("\"", 0)
+			equal(ResourceUID.id_to_text(ResourceLoader.get_resource_uid(path)),
+					line.get_slice("uid=\"", 1).get_slice("\"", 0), "%s: the id of %s" % [id, path])

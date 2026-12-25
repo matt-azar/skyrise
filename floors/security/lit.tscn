@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ocr2n1j2ioxj"]
 
 [ext_resource type="PackedScene" path="res://floors/security/floor.tscn" id="1_fiart"]
-[ext_resource type="LightmapGIData" uid="uid://cq0kunnkkfots" path="res://floors/security/light.lmbake" id="2_yd4cd"]
+[ext_resource type="LightmapGIData" path="res://floors/security/light.lmbake" id="2_yd4cd"]
 
 [node name="Security" type="Node3D" unique_id=182769356]
 metadata/bake_key = "ff902688a605797dde4a175449723dc0"
