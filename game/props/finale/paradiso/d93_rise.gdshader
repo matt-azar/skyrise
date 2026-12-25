@@ -26,7 +26,7 @@ void fragment() {
 	vec3 n = normalize(FRONT_FACING ? facing : -facing);
 	float open = COLOR.r;
 	if (frieze >= 0.0) {
-		vec3 cut = d93_climbing(strips, frieze, own, own_facing, 2.52);
+		vec4 cut = d93_climbing(strips, frieze, own, own_facing, 2.52);
 		n = normalize(n + d93_turned(d93_leaning(own_facing, cut.xy), turned));
 		open *= cut.z;
 	}

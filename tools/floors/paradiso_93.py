@@ -26,5 +26,5 @@ def build():
     things = {"d93_hall": "hall", "d93_climb": "climb", "d93_wheel": "wheel", "d93_bell": "bell", "d93_spring": "spring", "d93_rule": "rule"}
     level(93, 260, [], [], [ground, P("hall", "d93_hall", 0, 0), gate(93, -1, (0, 25.25), 180), gate(93, 1, (0, -12.4), 0, TOP),
                             P("act", "d93_climb", 0, 0), P("wheel", "d93_wheel", 4.6, 4.2, -20), P("bell", "d93_bell", 0, -21.85, 0), P("spring", "d93_spring", 27.70, 0, -90), P("rule", "d93_rule", -27.0, 0, 90),
-                            P("canto_21", "finale_canto", -2.7, 18.9, 28, part="paradiso", canto=21), P("canto_22", "finale_canto", -7.0, -7.4, 48, TOP, part="paradiso", canto=22)], [],
+                            P("canto_21", "finale_canto", -2.7, 18.9, 28, part="paradiso", canto=21, key_a=0.3, key_b=0.3, ink="#ffe3a4"), P("canto_22", "finale_canto", -7.0, -7.4, 48, TOP, part="paradiso", canto=22, key_a=0.3, key_b=0.3, ink="#ffe3a4")], [],
           kinds={kind: {"script": HERE + kind + ".gd", "boxes": []} for kind in things})

@@ -12,6 +12,7 @@ const GARTH := 21.12
 const CROWN_IN := 4.6
 const CROWN_OUT := 14.0
 const BAYS := 36
+const NEAR := 16.0 ## Within which the cloister is drawn in full.
 const TILT := 0.13 ## Of the great rings. The north side is up.
 const AIR_DB := -34.0 ## At the edge of hearing. Higher up not even that.
 const SUN := Vector3(-0.52, 0.62, -0.70) ## The way to the light.
@@ -162,8 +163,8 @@ func _light() -> void:
 	sun.directional_shadow_split_1 = 0.22
 	sun.directional_shadow_blend_splits = true
 	sun.directional_shadow_fade_start = 0.9
-	sun.shadow_bias = 0.04
-	sun.shadow_normal_bias = 1.4
+	sun.shadow_bias = 0.09
+	sun.shadow_normal_bias = 2.2
 	sun.shadow_blur = 1.6
 	sun.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
 	add_child(sun)
@@ -306,12 +307,13 @@ func _build_cloister() -> void:
 	var places: Dictionary[String, Array] = {}
 	for bay: int in BAYS:
 		for id: String in ["portal" if bay % 9 == 0 else "arcade", "vault", wall_of(bay)]:
-			# By quarters, so that what lies behind the player isn't drawn.
-			var key := "%s:%d" % [id, bay / 9]
+			# By threes, so that what lies behind the player isn't drawn, and what is far away is drawn simpler.
+			var key := "%s:%d" % [id, bay / 3]
 			if not places.has(key):
 				places[key] = []
 			places[key].append(Transform3D(Basis(Vector3.UP, TAU * bay / BAYS), Vector3.ZERO))
 	var meshes: Dictionary[String, Mesh] = {}
+	var simple: Dictionary[String, Mesh] = {}
 	var solids: Dictionary[String, Shape3D] = {}
 	var paints: Dictionary[int, ShaderMaterial] = {}
 	for key: String in places:
@@ -319,6 +321,7 @@ func _build_cloister() -> void:
 		if not meshes.has(id):
 			var scene := (load(MODEL % id) as PackedScene).instantiate()
 			meshes[id] = (scene.get_node(^"part_0") as MeshInstance3D).mesh
+			simple[id] = (scene.get_node(^"far") as MeshInstance3D).mesh
 			var solid := scene.get_node_or_null(^"solid") as MeshInstance3D
 			if solid != null:
 				solids[id] = solid.mesh.create_trimesh_shape()
@@ -332,7 +335,8 @@ func _build_cloister() -> void:
 			paint.set_shader_parameter(&"stone_normal", load("res://art/textures/hotel_marble_white/normal.jpg"))
 			paint.set_shader_parameter(&"kind", kind)
 			paints[kind] = paint
-		many(meshes[id], places[key], paints[kind])
+		many(meshes[id], places[key], paints[kind]).visibility_range_end = NEAR
+		many(simple[id], places[key], paints[kind]).visibility_range_begin = NEAR
 		if solids.has(id):
 			for at: Transform3D in places[key]:
 				var shape := CollisionShape3D.new()
@@ -370,7 +374,7 @@ func _build_figures() -> void:
 			places[id] = []
 		var size := 1.12 if id in ["reader", "still", "prayer"] else 0.98
 		var a := bay * 10.0
-		places[id].append(Transform3D(Basis(Vector3.UP, deg_to_rad(a + 180.0)).scaled(Vector3(0.94, 1.0, 0.8) * size), on(a, 25.52 if id != "prayer" else 25.45, 0.615)))
+		places[id].append(Transform3D(Basis(Vector3.UP, deg_to_rad(a + 180.0)).scaled(Vector3(0.94, 1.0, 0.8) * size), on(a, 25.52 if id != "prayer" else 25.45, 0.605)))
 	for id: String in places:
 		many(FinaleFigures.mesh("d93_" + id), places[id], paint)
 

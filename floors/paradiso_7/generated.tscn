@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 4c3700921930264fda6300b3be0c3915 as 0334c8087aaa79e72c71bb0695df6d4c
+; built from b8a04a2550722e5dc626e15453d09b11 as 355e4458882e33fc7d6a7e52865be734
 
 [ext_resource type="PackedScene" path="res://game/props/generated/d93_bell.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/d93_climb.tscn" id="ext_2"]
@@ -49,11 +49,17 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -27,
 transform = Transform3D(0.88294756, 0, 0.46947157, 0, 1, 0, -0.46947157, 0, 0.88294756, -2.7, 0, 18.9)
 part = "paradiso"
 canto = 21
+ink = "#ffe3a4"
+key_a = 0.3
+key_b = 0.3
 
 [node name="Canto22" parent="Props" unique_id=1655119553 instance=ExtResource("ext_7")]
 transform = Transform3D(0.66913056, 0, 0.74314487, 0, 1, 0, -0.74314487, 0, 0.66913056, -7, 230, -7.4)
 part = "paradiso"
 canto = 22
+ink = "#ffe3a4"
+key_a = 0.3
+key_b = 0.3
 
 [node name="Lights" type="Node3D" parent="." unique_id=1248269165]
 

@@ -16,8 +16,8 @@
     {"id": "bell", "kind": "d93_bell", "at": [0, -21.85]},
     {"id": "spring", "kind": "d93_spring", "at": [27.7, 0], "yaw": -90},
     {"id": "rule", "kind": "d93_rule", "at": [-27, 0], "yaw": 90},
-    {"id": "canto_21", "kind": "finale_canto", "at": [-2.7, 18.9], "yaw": 28, "set": {"part": "paradiso", "canto": 21}},
-    {"id": "canto_22", "kind": "finale_canto", "at": [-7, -7.4], "y": 230, "yaw": 48, "set": {"part": "paradiso", "canto": 22}}
+    {"id": "canto_21", "kind": "finale_canto", "at": [-2.7, 18.9], "yaw": 28, "set": {"part": "paradiso", "canto": 21, "key_a": 0.3, "key_b": 0.3, "ink": "#ffe3a4"}},
+    {"id": "canto_22", "kind": "finale_canto", "at": [-7, -7.4], "y": 230, "yaw": 48, "set": {"part": "paradiso", "canto": 22, "key_a": 0.3, "key_b": 0.3, "ink": "#ffe3a4"}}
   ],
   "lights": [
   ]

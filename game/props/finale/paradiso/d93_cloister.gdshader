@@ -80,11 +80,6 @@ void fragment() {
 			cut.a = max(cut.a, line * step(2.95, y));
 			gold = max(gold, cut.a * smoothstep(0.88, 0.68, cloud));
 			cut_deep = 0.4 * lapis;
-			if (r < ARCADE + 0.02 && abs(n.z) > 0.7) { // Seen through the flowers over the arches.
-				lapis = 1.0 - cut.a;
-				gold = cut.a;
-				calm = 0.55;
-			}
 		}
 	} else if (kind >= 3) {
 		bool inside = r < WALL + 0.02 && n.z < -0.5;
@@ -131,7 +126,7 @@ void fragment() {
 			float small = y > 1.95 ? length(vec2(abs(u) - 0.665, y - 1.95)) : 9.0;
 			gold = max(gold, near_to(small, 0.60, 0.035) * step(abs(r - middle), 0.18) * step(0.125, abs(r - middle)));
 		}
-		float shaft = step(post, 0.26);
+		float shaft = step(post, 0.30) * step(r, WALL - 0.012);
 		if (inside) {
 			calm = 0.88 * smoothstep(0.0, 0.45, min(min(ring - arch - 0.05, post - 0.2), min(y - 0.38, 4.4 - y)));
 		} else if (r > 26.3) {
@@ -169,6 +164,20 @@ void fragment() {
 			}
 			gold = min(gold, 1.0);
 		}
+		if (kind == 3 && r < WALL + 0.72 && y > 0.12 && y < 0.625 && n.z < 0.2) { // What the figure stands on: a small night sky on a gilded shell.
+			vec2 from_ = vec2(u, (r - WALL - 0.1) * 1.65);
+			float far = length(from_);
+			if (n.y > 0.6) {
+				cut = texture(strips, vec3(u / 6.4 + 0.21, (r - WALL) / 1.6, 10.0));
+				gold = max(max(near_to(far, 0.80, 0.030), step(0.845, far)), cut.a);
+				lapis = 1.0 - gold;
+			} else if (r < WALL - 0.085 && abs(u) < 0.88) {
+				float rays = 0.5 + 0.5 * cos(atan(from_.x, -from_.y) * 26.0);
+				gold = y > 0.49 ? 1.0 : smoothstep(0.35, 0.55, rays);
+				lapis = 1.0 - gold;
+				cut_deep = 0.0;
+			}
+		}
 	} else {
 		float pair = kind == 0 ? abs(u) - 0.80 : u;
 		float spring = kind == 0 ? 2.17 : 2.35;
@@ -197,6 +206,10 @@ void fragment() {
 		if (kind == 0 && y > 2.6) {
 			float flower = length(vec2(u, y - 3.36));
 			gold = max(gold, step(0.33, flower) * step(flower, 0.45) * step(face, 0.1));
+			if (flower < 0.33) { // Through the flower the stone is gilded.
+				gold = 1.0;
+				calm = 0.75;
+			}
 			float small = length(vec2(abs(u) - 1.05, y - 3.72));
 			gold = max(gold, step(small, 0.095));
 			lapis = max(lapis, step(small, 0.20) * step(0.095, small) * step(0.02, face) * step(face, 0.09));
@@ -214,6 +227,21 @@ void fragment() {
 		lapis = max(lapis, between * step(0.5, tooth));
 		gold = max(gold * (1.0 - between), between * (1.0 - step(0.5, tooth)));
 		gold = max(gold, step(4.40, y));
+		if (gold < 0.5 && lapis < 0.5 && y > foot && y < 4.0 && abs(n.z) < 0.5) { // Inside the arches a net of gold with a border, as on the wall.
+			float along = y > spring ? spring + atan(y - spring, abs(pair)) * from : y;
+			float across_ = r - 21.525;
+			vec2 net = vec2(along + across_, along - across_) / 0.17;
+			vec2 in_ = fract(net) - 0.5;
+			float clear_ = clamp(1.6 - fwidth(net.x) * 6.0, 0.0, 1.0);
+			float star = 1.0 - smoothstep(0.10, 0.15, length(in_) * (1.0 + 0.35 * cos(4.0 * atan(in_.x, in_.y))));
+			float field = step(abs(across_), 0.185);
+			gold = max(near_to(abs(across_), 0.205, 0.010), field * clear_ * max(star, smoothstep(0.455, 0.475, max(abs(in_.x), abs(in_.y))) * 0.9)) * smoothstep(0.95, 0.75, cloud);
+		} else if (gold < 0.5 && lapis < 0.5 && y > 0.62 && y < 2.36 && face < 0.02) { // The piers in a thin gold frame.
+			float half_ = r * BAY * 0.5 - abs(u);
+			float edge_ = min(half_ < 0.0 ? 0.0 : 9.0, min(y - 0.70, 2.28 - y));
+			gold = max(near_to(half_, kind == 0 ? 0.14 : 0.13, 0.010), 0.0) * step(0.0, edge_) + near_to(edge_, 0.0, 0.010) * step(half_, 0.145);
+			gold *= smoothstep(0.95, 0.75, cloud);
+		}
 		if (kind == 0 && y < 0.46) {
 			float petal = length(vec2(mod(abs(u) - 0.80 + 0.19, 0.38) - 0.19, y - 0.285));
 			float panel = step(abs(abs(u) - 0.80), 0.60) * step(abs(y - 0.285), 0.11) * step(0.02, face);

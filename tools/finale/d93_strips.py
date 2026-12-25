@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from scipy.ndimage import distance_transform_edt, gaussian_filter, map_coordinates
+from scipy.ndimage import distance_transform_edt, gaussian_filter, grey_closing, map_coordinates
 
 ROOT = Path(__file__).resolve().parents[2]
 W, H = 4096, 1024 # Drawn twice as large.
@@ -259,47 +259,62 @@ def jupiter():
     return s.edge()
 
 
-def monk(x, foot, tall, kind):
-    """A hooded figure from the front, as an outline."""
-    t = np.linspace(0, 1, 40)
-    if kind == 1: # On his knees, from the side.
-        side = [(-0.30, 0), (0.42, 0), (0.44, 0.10), (0.10, 0.22), (0.14, 0.42), (0.36, 0.60), (0.34, 0.66), (0.12, 0.60), (0.13, 0.70), (0.06, 0.86), (-0.10, 0.88), (-0.19, 0.74), (-0.24, 0.45), (-0.32, 0.18)]
-        return [(x + a * tall * 0.62, foot + b * tall * 0.85) for a, b in side]
-    wide = np.interp(t, [0, 0.05, 0.35, 0.62, 0.70, 0.76, 0.86, 0.95, 1.0], [0.27, 0.27, 0.21, 0.23, 0.17, 0.105, 0.115, 0.075, 0.0])
-    if kind == 2: # Arms lifted.
-        body = [(x + w * tall, foot + q * tall) for w, q in zip(wide, t)] + [(x - w * tall, foot + q * tall) for w, q in zip(wide[::-1], t[::-1])]
-        arms = [(x - 0.18 * tall, foot + 0.55 * tall), (x - 0.36 * tall, foot + 0.86 * tall), (x - 0.29 * tall, foot + 0.90 * tall), (x - 0.08 * tall, foot + 0.70 * tall),
-                (x + 0.08 * tall, foot + 0.70 * tall), (x + 0.29 * tall, foot + 0.90 * tall), (x + 0.36 * tall, foot + 0.86 * tall), (x + 0.18 * tall, foot + 0.55 * tall)]
-        return [body, arms]
-    return [(x + w * tall, foot + q * tall) for w, q in zip(wide, t)] + [(x - w * tall, foot + q * tall) for w, q in zip(wide[::-1], t[::-1])]
+def pressed(pose, tall):
+    """A sculpted monk pressed flat, as relief: how high each point is, 0 to 1, and where there is anything."""
+    import trimesh
+    body = trimesh.load(ROOT / f"art/models/finale_figures/d93_{pose}.glb", force="mesh")
+    points, _ = trimesh.sample.sample_surface(body, 1_500_000, seed=7)
+    size = tall * H / np.ptp(points[:, 1])
+    points[:, 1] -= points[:, 1].min()
+    wide = int(np.abs(points[:, 0]).max() * size) + 6
+    column, row = (points[:, 0] * size + wide).astype(int), (points[:, 1] * size).astype(int) + 4
+    deep = np.full((int(tall * H) + 10, wide * 2), -9.0, np.float32)
+    np.maximum.at(deep, (row, column), points[:, 2])
+    deep = grey_closing(deep, 5)
+    there = deep > -8
+    high = np.where(there, (deep - np.percentile(points[:, 2], 4)) / np.ptp(points[:, 2]), 0).clip(0, 1)
+    whole = gaussian_filter(high, 16) / np.maximum(gaussian_filter(there.astype(np.float32), 16), 0.05)
+    return np.where(there, whole * 0.55 + (high - whole) * 1.7, 0), there # The folds stand out more than the body does.
 
 
 def saturn():
-    """The contemplatives, each in his own cell. The feet are toward the inner edge."""
+    """The contemplatives, each in a cell of their own. The feet are toward the inner edge."""
     s = Strip()
-    n = 16
+    n = 12
     one = 4 / n
     q = (X / one) % 1 - 0.5
-    arch = np.where(Y > 0.70, np.hypot(q * one, Y - 0.70) < 0.092, (np.abs(q * one) < 0.092) & (Y > 0.13))
+    across = q * one
+    arch = np.where(Y > 0.665, np.hypot(across, Y - 0.665) < 0.135, (np.abs(across) < 0.135) & (Y > 0.13))
     s.lay(~arch & (Y > 0.09) & (Y < 0.91), 0.035, 0.012, 0.0, over=False)
-    rim = np.where(Y > 0.70, np.abs(np.hypot(q * one, Y - 0.70) - 0.101) < 0.009, False)
-    s.lay(rim, 0.014, 0.008)
-    post = (np.abs(np.abs(q * one) - 0.125) < 0.013) & (Y > 0.13) & (Y < 0.70)
-    s.lay(post, 0.024, 0.013)
-    s.lay((np.abs(np.abs(q * one) - 0.125) < 0.024) & ((np.abs(Y - 0.70) < 0.016) | (np.abs(Y - 0.145) < 0.016)), 0.022, 0.012)
-    people = []
+    s.lay((Y > 0.665) & (np.abs(np.hypot(across, Y - 0.665) - 0.144) < 0.0085), 0.016, 0.008)
+    s.lay((Y > 0.665) & (np.abs(np.hypot(across, Y - 0.665) - 0.124) < 0.0035), 0.008, 0.004)
+    side = np.abs(np.abs(across) - one / 2)
+    s.lay((side < 0.013) & (Y > 0.13) & (Y < 0.665), 0.024, 0.013)
+    s.cut((side < 0.013) & (np.abs(((Y * 26 + across * 30) % 1) - 0.5) < 0.12) & (Y > 0.18) & (Y < 0.63), 0.007, 1.5)
+    s.lay((side < 0.026) & ((np.abs(Y - 0.665) < 0.015) | (np.abs(Y - 0.145) < 0.015)), 0.022, 0.012)
+    s.lay((side < 0.019) & (np.abs(Y - 0.640) < 0.008), 0.020, 0.008)
+    reliefs = [pressed(pose, 0.52 if pose in ("prayer", "hermit") else 0.60) for pose in ("silent", "reader", "crossed", "lifted", "prayer", "still", "hermit")]
     for i in range(n):
-        made = monk((i + 0.5) * one, 0.145, 0.56, (i * 7 + i // 3) % 3)
-        people += made if isinstance(made[0], list) else [made]
-    s.lay(shapes(*people), 0.042, 0.04)
-    folds = []
-    for i in range(n):
+        relief, there = reliefs[(i * 3 + i // 7) % len(reliefs)]
         x = (i + 0.5) * one
-        for k in (-0.05, -0.018, 0.02, 0.055):
-            folds.append([(x + k * 1.6, 0.16), (x + k * 0.9, 0.36), (x + k * 0.3, 0.47)])
-        folds.append([(x - 0.026, 0.60), (x, 0.635), (x + 0.026, 0.60), (x, 0.565), (x - 0.026, 0.60)])
-    s.cut(lines(folds, 0.007), 0.012, 1.6)
-    s.lay(shapes(*[star(i * one, 0.845, 0.028, 6) for i in range(n)]), 0.014, 0.014)
+        head = np.nonzero(there.any(1))[0].max() / H + 0.150 - 0.045
+        middle = np.nonzero(there[int((head - 0.150) * H)])[0].mean() / H - there.shape[1] / 2 / H
+        halo = np.hypot(wrap(X - x - middle), Y - head)
+        s.lay(halo < 0.062, 0.010, 0.006)
+        s.cut(np.abs(halo - 0.053) < 0.0022, 0.006, 1.0)
+        rows, columns = np.nonzero(there)
+        on = columns + int(x * H) - there.shape[1] // 2
+        rows_, on = rows + int(0.150 * H), on % W
+        keep = np.abs(on / H - x) < 0.145
+        field = np.zeros((H, W), bool)
+        field[rows_[keep], on[keep]] = True
+        height = np.zeros((H, W), np.float32)
+        height[rows_[keep], on[keep]] = relief[rows[keep], columns[keep]]
+        rim = np.clip(distance_transform_edt(field) / H / 0.007, 0, 1) ** 0.5
+        s.high = np.where(field, 0.012 + rim * (0.014 + 0.075 * height), s.high)
+        s.gold = np.where(field, 1, s.gold)
+    s.lay(shapes(*[star(i * one, 0.835, 0.034, 8) for i in range(n)]), 0.014, 0.014)
+    s.lay(shapes(*[star(i * one + side_ * 0.058, 0.875, 0.013, 4) for i in range(n) for side_ in (-1, 1)]), 0.010, 0.010)
     return s.edge()
 
 

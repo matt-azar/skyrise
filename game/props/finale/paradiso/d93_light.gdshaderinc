@@ -55,12 +55,12 @@ vec3 d93_ivory(vec3 stone) {
 	return mix(vec3(0.93, 0.90, 0.84), stone, 0.38) * 1.02;
 }
 
-// A frieze that climbs an upright, on all four faces: how it leans along and across, and how open it is.
-vec3 d93_climbing(sampler2DArray strips, float which, vec3 own, vec3 facing, float high) {
+// A frieze that climbs an upright, on all four faces: how it leans along and across, how open it is and where it is raised.
+vec4 d93_climbing(sampler2DArray strips, float which, vec3 own, vec3 facing, float high) {
 	bool aside = abs(facing.x) > abs(facing.z);
 	float across = (aside ? own.z / 0.20 : own.x / 0.25) + 0.5;
 	vec4 cut = texture(strips, vec3(own.y / high * (aside ? 3.0 : 2.0) + (aside ? 0.4 : 0.0), across, which));
-	return vec3((cut.rg - 0.5) / 0.30, cut.b * 1.15);
+	return vec4((cut.rg - 0.5) / 0.30, cut.b * 1.15, cut.a);
 }
 
 vec3 d93_leaning(vec3 facing, vec2 slope) {

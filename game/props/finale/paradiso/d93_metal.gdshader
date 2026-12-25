@@ -80,9 +80,10 @@ void fragment() {
 		bent = normalize(bent + d93_turned(vec3(vec2(out_.y, -out_.x) * slope.x + out_ * slope.y, 0.0), turned));
 	}
 	if (frieze >= 0.0) {
-		vec3 cut = d93_climbing(strips, frieze, own, own_facing, 2.52);
+		vec4 cut = d93_climbing(strips, frieze, own, own_facing, 2.52);
 		bent = normalize(bent + d93_turned(d93_leaning(own_facing, cut.xy), turned));
 		open *= cut.z;
+		color *= mix(vec3(0.62, 0.55, 0.48), vec3(1.04), cut.w); // The ground of the vine is darker.
 	}
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
 	float rim = pow(1.0 - clamp(dot(bent, view), 0.0, 1.0), 3.0);

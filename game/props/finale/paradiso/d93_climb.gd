@@ -95,34 +95,39 @@ func _build_ladder() -> void:
 	while up < LAST_RUNG:
 		_rungs.append(up)
 		up += gap_at(up)
-	var gold := _hall.metal(1.0, Color("#eadcc0"), 0.75)
-	gold.set_shader_parameter(&"leaf_size", 0.075)
 	var held := _hall.metal(1.0, Color("#eadcc0"), 0.75)
 	held.set_shader_parameter(&"worn_at", Vector3(0.36, 0, 0))
+	held.set_shader_parameter(&"leaf_size", 0.045)
 	var fades := ShaderMaterial.new()
 	fades.shader = RISE
-	var climbing: Array[ShaderMaterial] = [_hall.metal(1.0, Color("#eadcc0"), 0.75), ShaderMaterial.new()]
+	var climbing: Array[ShaderMaterial] = [_hall.metal(1.0, Color("#eadcc0"), 0.4), ShaderMaterial.new()]
 	climbing[0].set_shader_parameter(&"leaf_size", 0.075)
 	climbing[1].shader = RISE
 	for paint: ShaderMaterial in climbing: # The same vine, drawn.
 		paint.set_shader_parameter(&"strips", _hall.strips)
 		paint.set_shader_parameter(&"frieze", float(D93Hall.VENUS))
 	var plain := _upright()
-	# The uprights: carved where they can be looked at, plainer above, and fading into the light.
-	var beams: Dictionary[String, Array] = {"near": [], "mid": [], "far": []}
+	# The uprights, which fade into the light above.
+	var beams: Dictionary[String, Array] = {"mid": [], "far": []}
 	for i: int in 60:
-		var kind := "near" if i < 4 else "mid" if i < 11 else "far"
+		var kind := "mid" if i < 11 else "far"
 		for side: float in [-1.0, 1.0]:
 			beams[kind].append(Transform3D(Basis(Vector3.UP, 0.0 if side > 0 else PI), Vector3(side * BEAMS, DOME_FOOT - 0.12 + i * 2.52, 0)))
-	_hall.many(D93Hall.model("beam"), beams.near, gold)
 	_hall.many(plain, beams.mid, climbing[0])
 	_hall.many(plain, beams.far, climbing[1]).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var rungs: Dictionary[String, Array] = {"near": [], "mid": [], "far": []}
+	var rungs: Array[Array] = [[]]
+	var far: Array[Transform3D] = []
 	for at: float in _rungs:
-		rungs["near" if at < 9.0 else "mid" if at < 28.0 else "far"].append(Transform3D(Basis.IDENTITY, Vector3(0, at, 0)))
-	_hall.many(D93Hall.model("rung"), rungs.near, held)
-	_hall.many(D93Hall.model("rung_far"), rungs.mid, held)
-	_hall.many(D93Hall.model("rung_far"), rungs.far, fades).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if at > 32.0:
+			far.append(Transform3D(Basis.IDENTITY, Vector3(0, at, 0)))
+			continue
+		if rungs[-1].size() == 6: # A few at a time. Only those near the hands are drawn in full.
+			rungs.append([])
+		rungs[-1].append(Transform3D(Basis.IDENTITY, Vector3(0, at, 0)))
+	for some: Array in rungs:
+		_hall.many(D93Hall.model("rung"), some, held).visibility_range_end = 7.0
+		_hall.many(D93Hall.model("rung_far"), some, held).visibility_range_begin = 7.0
+	_hall.many(D93Hall.model("rung_far"), far, fades).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for side: float in [-1.0, 1.0]:
 		var solid := CollisionShape3D.new()
 		var shape := BoxShape3D.new()

@@ -21,6 +21,7 @@ BAY = np.radians(10.0)
 INNER, ARCADE, WALL, OUTER = 21.2, 21.85, 25.35, 26.2 # Also in d93_hall.gd and tools/floors/paradiso_93.py.
 SPRING = 2.9
 PIECES = {}
+FAR = {"arcade": 4400, "portal": 4400, "vault": 1700, "niche": 2700, "window": 2900, "cell": 2400, "doorway": 1900} # Triangles of the same piece across the garth.
 
 
 def piece(name, bounds, cell, faces, solid=0, wedge=False):
@@ -78,7 +79,7 @@ def leaves(u, w, y, low, high, small, wide, count=8, seed=0.0):
     return np.maximum(np.minimum(np.maximum((far - bell - rows) * 0.7, slab(y, low, high - 0.045)), np.maximum(square - 0.012 * (y > high - 0.028), slab(y, high - 0.055, high))), -10)
 
 
-@piece("arcade", ((-2.05, -0.25, 21.0), (2.05, 4.75, 22.1)), 0.0165, 6200, 260, True)
+@piece("arcade", ((-2.05, -0.25, 21.0), (2.05, 4.75, 22.1)), 0.0165, 13000, 260, True)
 def arcade(u, y, w):
     """Two arches on a pair of columns between piers, over a low wall with a bench."""
     d = np.maximum(slab(w, INNER, ARCADE), slab(y, -0.3, 4.5))
@@ -132,7 +133,7 @@ def arcade(u, y, w):
     return d
 
 
-@piece("portal", ((-2.05, -0.25, 21.0), (2.05, 4.75, 22.1)), 0.0165, 5200, 240, True)
+@piece("portal", ((-2.05, -0.25, 21.0), (2.05, 4.75, 22.1)), 0.0165, 13000, 240, True)
 def portal(u, y, w):
     """One wide arch to walk through."""
     d = np.maximum(slab(w, INNER, ARCADE), slab(y, -0.3, 4.5))
@@ -164,7 +165,7 @@ def roof(w):
     return 4.52 + (w - 20.95) * 0.26
 
 
-@piece("vault", ((-2.4, 2.15, 20.85), (2.4, 6.15, 26.5)), 0.029, 3000, 0, True)
+@piece("vault", ((-2.4, 2.15, 20.85), (2.4, 6.15, 26.5)), 0.029, 5500, 0, True)
 def vault(u, y, w):
     """Lapis from below, gold scales from above."""
     middle = (ARCADE + WALL) / 2
@@ -209,7 +210,7 @@ def bare_wall(y, w):
     return np.maximum(slab(w, WALL, OUTER), slab(y, -0.6, 5.2))
 
 
-@piece("niche", ((-2.4, -0.5, 24.5), (2.4, 5.4, 26.45)), 0.021, 4600, 120, True)
+@piece("niche", ((-2.4, -0.5, 24.5), (2.4, 5.4, 26.45)), 0.021, 9500, 120, True)
 def niche(u, y, w):
     """A place for one figure, under a shell."""
     d = bare_wall(y, w)
@@ -221,13 +222,15 @@ def niche(u, y, w):
     d = np.minimum(d, np.hypot(ring - 0.87, w - WALL) - 0.026 + 9 * (y < 0.62))
     bead = (np.where(y > 2.2, np.arctan2(u, y - 2.2) * 0.805, y - 2.2) / 0.11 + 0.5) % 1 - 0.5
     d = np.minimum(d, np.sqrt((bead * 0.11) ** 2 + (ring - 0.805) ** 2 + (w - WALL) ** 2) - 0.034 + 9 * (y < 0.68))
-    sill = np.maximum(np.hypot(u, (w - WALL) * 1.0 - 0.1) - 0.86, slab(y, 0.5, 0.62))
-    d = np.minimum(d, np.maximum(sill, WALL - 0.32 - w))
-    d = np.minimum(d, np.maximum(np.hypot(u, (w - WALL) - 0.1) - 0.86 + (0.5 - y) * 1.4, slab(y, 0.18, 0.52)))
+    foot = np.hypot(u, (w - WALL - 0.1) * 1.65)
+    d = np.minimum(d, np.maximum((foot - 0.86) * 0.7, slab(y, 0.5, 0.62)))
+    d = np.minimum(d, np.hypot(np.maximum(foot - 0.86, 0) * 0.7 + 0.0 * y, y - 0.56) - 0.035 + 9 * (foot < 0.8))
+    rays = 0.018 * np.cos(np.arctan2(u, WALL + 0.1 - w) * 26)
+    d = np.minimum(d, np.maximum((foot - 0.82 - rays + (0.5 - y) * 1.5) * 0.5, slab(y, 0.12, 0.52)))
     return shell(d, u, y, w)
 
 
-@piece("window", ((-2.4, -0.5, 25.1), (2.4, 5.4, 26.45)), 0.021, 4200, 160, True)
+@piece("window", ((-2.4, -0.5, 25.1), (2.4, 5.4, 26.45)), 0.021, 9000, 160, True)
 def window(u, y, w):
     """Two lights and an eye, open to the rings outside."""
     d = bare_wall(y, w)
@@ -252,7 +255,7 @@ def window(u, y, w):
     return shell(d, u, y, w)
 
 
-@piece("doorway", ((-2.4, -0.5, 25.1), (2.4, 5.4, 26.45)), 0.021, 3000, 120, True)
+@piece("doorway", ((-2.4, -0.5, 25.1), (2.4, 5.4, 26.45)), 0.021, 6000, 120, True)
 def doorway(u, y, w):
     """The wall round a gate."""
     d = bare_wall(y, w)
@@ -260,7 +263,7 @@ def doorway(u, y, w):
     return np.maximum(d, -np.maximum(arch(u, y, 1.40, 1.70), -0.7 - y))
 
 
-@piece("cell", ((-2.4, -0.5, 25.1), (2.4, 5.4, 29.0)), 0.026, 5200, 420, True)
+@piece("cell", ((-2.4, -0.5, 25.1), (2.4, 5.4, 29.0)), 0.026, 9000, 420, True)
 def cell(u, y, w):
     """A hermit's cell: a low door, a round vault, a ledge to sleep on and one small round window."""
     d = np.minimum(bare_wall(y, w), np.maximum(np.maximum(np.abs(u) - 2.0, slab(w, WALL + 0.2, 28.7)), slab(y, -0.6, 3.55)))
@@ -282,44 +285,6 @@ def cell(u, y, w):
 
 # The ladder. Here points are (across, up, toward the climber).
 
-@piece("beam", ((-0.27, -0.03, -0.22), (0.27, 2.55, 0.22)), 0.0085, 14000)
-def beam(u, y, w):
-    """2.52 m of an upright. Its face is a vine that climbs, with a bird or a leaf in every turn."""
-    d = np.maximum(np.maximum(np.abs(u) - 0.145, np.abs(w) - 0.115) + 0.012, -9)
-    d = np.linalg.norm(np.stack([np.maximum(np.abs(u) - 0.133, 0), np.maximum(np.abs(w) - 0.103, 0)], 1), axis=1) + np.minimum(np.maximum(np.abs(u) - 0.133, np.abs(w) - 0.103), 0) - 0.012
-    # Two rolls at each corner, and a sunk field between.
-    face = np.abs(w)
-    d = np.maximum(d, -np.maximum(np.abs(u) - 0.098, 0.098 - face))
-    d = np.maximum(d, -np.maximum(np.abs(w) - 0.068, 0.128 - np.abs(u)))
-    for x, z in ((0.128, 0.098),):
-        d = np.minimum(d, np.hypot(np.abs(u) - x, face - z) - 0.023)
-    t = y * 2 * np.pi / 0.84
-    vine = np.hypot(u - 0.052 * np.sin(t), (face - 0.098) * 1.1) * 0.93 - 0.0125
-    d = np.minimum(d, vine)
-    for phase in range(2):
-        # A curl in the hollow of every turn, that ends in a leaf.
-        cy = (y / 0.84 - 0.25 - phase * 0.5 + 0.5) % 1 - 0.5
-        side = -1 if phase else 1
-        cu, cv = u + side * 0.028, cy * 0.84
-        r, a = np.hypot(cu, cv), np.arctan2(cv, cu * side)
-        spiral = np.abs((r / 0.021 - a / (2 * np.pi) + 0.5) % 1 - 0.5) * 0.021
-        curl = np.maximum(np.hypot(spiral, face - 0.100) - 0.0062, r - 0.062)
-        d = np.minimum(d, curl)
-        for k, at in enumerate((0.115, -0.115)):
-            lu, lv = u - side * 0.030, cv - at
-            tilt = 0.7 * (1 if k else -1) * side
-            a1, b1 = lu * np.cos(tilt) - lv * np.sin(tilt), lu * np.sin(tilt) + lv * np.cos(tilt)
-            leaf = np.hypot(a1 / 0.55, b1) - 0.052 * (1 - 0.25 * np.abs(np.sin(b1 * 110)))
-            d = np.minimum(d, np.maximum(leaf * 0.6, face - 0.115 + 0.10 * np.abs(a1)))
-    # Beads down the narrow sides.
-    bead = (y / 0.06 + 0.5) % 1 - 0.5
-    d = np.minimum(d, np.sqrt((bead * 0.06) ** 2 + w ** 2 + (np.abs(u) - 0.128) ** 2) - 0.020)
-    # Where a rung goes in, a collar.
-    at = (y - 0.21 + 0.21) % 0.42 - 0.21
-    d = np.minimum(d, np.maximum(np.maximum(np.hypot(at, w) - 0.080, np.abs(u) - 0.155), -9))
-    return d
-
-
 @piece("rung", ((-0.86, -0.09, -0.09), (0.86, 0.09, 0.09)), 0.0065, 4200)
 def rung(u, y, w):
     """1.6 m, turned, twisted, and worn thin in the middle by hands."""
@@ -327,11 +292,10 @@ def rung(u, y, w):
     outline = [(0, 0.0275), (0.10, 0.0275), (0.22, 0.031), (0.30, 0.034), (0.305, 0.047), (0.33, 0.050), (0.355, 0.047), (0.36, 0.036), (0.38, 0.033), (0.64, 0.036), (0.65, 0.046), (0.67, 0.046), (0.68, 0.036),
                (0.70, 0.040), (0.735, 0.062), (0.765, 0.062), (0.79, 0.044), (0.86, 0.040)]
     r = np.interp(x, *np.array(outline).T)
-    twist = 0.0055 * np.cos(np.arctan2(y, w) * 5 + u * 42) * ((x > 0.39) & (x < 0.63))
+    twist = 0.0085 * (np.abs(np.cos(np.arctan2(y, w) * 3 + u * 34)) - 0.5) * smooth(x, 0.385, 0.42) * smooth(x, 0.635, 0.60)
     return (np.hypot(y, w) - r - twist) * 0.8
 
 
-PIECES["beam_far"] = (beam, ((-0.27, -0.03, -0.22), (0.27, 2.55, 0.22)), 0.018, 700, 0, False) # For high up.
 PIECES["rung_far"] = (rung, ((-0.86, -0.09, -0.09), (0.86, 0.09, 0.09)), 0.009, 340, 0, False)
 
 
@@ -534,7 +498,10 @@ def make(name):
     def thin(target):
         if len(f) <= target:
             return v, f
-        a, b = fast_simplification.simplify(v.astype(np.float32), f.astype(np.int32), target_reduction=1 - target / len(f), agg=9 if "far" in name else 3)
+        a, b = v.astype(np.float32), f.astype(np.int32)
+        for _ in range(6): # One pass stops far above what is asked for.
+            if len(b) > target * 1.05:
+                a, b = fast_simplification.simplify(a, b, target_reduction=1 - target / len(b), agg=9 if "far" in name else 3)
         return a.astype(float), b
 
     def normals(p):
@@ -549,7 +516,7 @@ def make(name):
         a, b, c = (p[q[:, i]] for i in range(3))
         if (np.einsum("ij,ij->i", np.cross(b - a, c - a), n[q[:, 0]]) > 0).mean() < 0.5:
             q = q[:, ::-1]
-        size = 1.0 if name in ("beam", "rung", "beam_far", "rung_far", "bell", "basin", "lectern", "bowl") else 2.5
+        size = 1.0 if name in ("rung", "rung_far", "bell", "basin", "lectern", "bowl") else 2.5
         open_ = np.ones(len(p))
         for reach, amount in ((0.02, 0.16), (0.06, 0.2), (0.16, 0.24), (0.4, 0.22), (0.9, 0.18)):
             reach *= size
@@ -558,8 +525,23 @@ def make(name):
         color[:, :3] = np.clip(open_, 0.03, 1)[:, None]
         return name_, p, n, color, q
 
+    if name.startswith("rung"): # It is held in both hands, so its rows of points follow the turning.
+        x = np.unique(np.concatenate([np.linspace(-0.86, 0.86, 19), *[side * np.concatenate([np.linspace(0.295, 0.385, 11), np.linspace(0.40, 0.62, 12), np.linspace(0.635, 0.80, 15)]) for side in (1, -1)]]))
+        many = 36
+        if name == "rung_far":
+            x, many = np.unique([side * at for side in (1, -1) for at in (0, 0.2, 0.30, 0.31, 0.33, 0.355, 0.365, 0.42, 0.5, 0.6, 0.64, 0.66, 0.68, 0.70, 0.735, 0.765, 0.79, 0.86)]), 10
+        turn = np.linspace(0, 2 * np.pi, many + 1)[:-1]
+        u, t = (m.ravel() for m in np.meshgrid(x, turn, indexing="ij"))
+        far = -shape(u, 1e-6 * np.sin(t), 1e-6 * np.cos(t)) / 0.8
+        v = np.column_stack([u, far * np.sin(t), far * np.cos(t)])
+        i, j = (m.ravel() for m in np.meshgrid(np.arange(len(x) - 1), np.arange(many), indexing="ij"))
+        p, q, r, o = i * many + j, i * many + (j + 1) % many, (i + 1) * many + j, (i + 1) * many + (j + 1) % many
+        f = np.concatenate([np.column_stack([p, q, r]), np.column_stack([q, o, r])])
+        faces = len(f)
     a, b = thin(faces)
     parts = [written(a, b, "part_0")]
+    if name in FAR:
+        parts.append(written(*thin(FAR[name]), "far"))
     if solid:
         a, b = thin(solid * 4)
         parts.append(("solid", a, None, None, written(a, b, "")[4]))
