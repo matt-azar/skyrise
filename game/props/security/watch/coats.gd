@@ -1,7 +1,7 @@
 extends Prop
 ## Coat hooks: a raincoat, a cap, a pair of boots and a flashlight that works.
 
-const MODEL := preload("res://art/models/basement_flashlight/basement_flashlight.gltf")
+const MODEL := "res://art/models/basement_flashlight/basement_flashlight.gltf"
 
 var _torch: Node3D
 var _hook: Interactable
@@ -27,7 +27,7 @@ func _ready() -> void:
 ## The flashlight, hanging by its ring with the lens down.
 static func _body() -> Node3D:
 	var made := Node3D.new()
-	var torch_model := MODEL.instantiate() as Node3D
+	var torch_model := (load(MODEL) as PackedScene).instantiate() as Node3D
 	torch_model.position = Vector3(0, 0.095, -0.028)
 	torch_model.rotation.x = PI / 2.0
 	made.add_child(torch_model)

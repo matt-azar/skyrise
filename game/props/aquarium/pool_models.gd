@@ -1,14 +1,14 @@
 class_name PoolModels
 ## The meshes in pool_models.glb, by name. Made by tools/assets/aquarium_pool.py.
 
-const FILE := preload("res://game/props/aquarium/pool_models.glb")
+const FILE := "res://game/props/aquarium/pool_models.glb"
 
 static var _meshes: Dictionary[String, Mesh] = {}
 
 
 static func mesh(id: String) -> Mesh:
 	if _meshes.is_empty():
-		var scene := FILE.instantiate()
+		var scene := (load(FILE) as PackedScene).instantiate()
 		for node: Node in scene.find_children("*", "MeshInstance3D", true, false):
 			_meshes[String(node.name)] = (node as MeshInstance3D).mesh
 		scene.free()

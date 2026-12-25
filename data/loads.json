@@ -193,6 +193,7 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "basement_deep": [
+    "res://art/models/basement_flashlight/basement_flashlight.gltf",
     "res://art/materials/metal.tres",
     "res://game/props/basement/deep/water.gdshader",
     "res://art/sounds/loop_deep_water.ogg",
@@ -237,6 +238,8 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "basement_subway": [
+    "res://art/models/basement_flashlight/basement_flashlight.gltf",
+    "res://art/models/basement_lantern_red/basement_lantern_red.gltf",
     "res://art/materials/metal.tres",
     "res://game/props/basement/subway/water.gdshader",
     "res://art/sounds/loop_subway_drips.ogg",
@@ -279,6 +282,9 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "basement_vault": [
+    "res://art/models/basement_fedora_gray/basement_fedora_gray.gltf",
+    "res://art/models/basement_flashlight/basement_flashlight.gltf",
+    "res://art/models/basement_mug_white/basement_mug_white.gltf",
     "res://game/core/sculpted.gdshader",
     "res://art/models/arcade_things/arcade_things.glb",
     "res://art/materials/hotel_linen.tres",
@@ -322,6 +328,10 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "basement_plant": [
+    "res://art/models/basement_coal_shovel/basement_coal_shovel.gltf",
+    "res://art/models/basement_flashlight/basement_flashlight.gltf",
+    "res://art/models/basement_mug_white/basement_mug_white.gltf",
+    "res://art/models/basement_oil_can_copper/basement_oil_can_copper.gltf",
     "res://art/materials/metal.tres",
     "res://art/materials/basement_paint.tres",
     "res://art/textures/basement_paint/color.jpg",
@@ -351,6 +361,11 @@
     "res://art/textures/plant_safety.webp"
   ],
   "basement_freight": [
+    "res://art/models/basement_extinguisher/basement_extinguisher.gltf",
+    "res://art/models/basement_flashlight/basement_flashlight.gltf",
+    "res://art/models/basement_mannequin/basement_mannequin.gltf",
+    "res://art/models/basement_mug_white/basement_mug_white.gltf",
+    "res://art/models/basement_rocking_horse/basement_rocking_horse.gltf",
     "res://art/materials/basement_paint.tres",
     "res://art/textures/basement_paint/normal.jpg",
     "res://art/textures/basement_paint/roughness.jpg",
@@ -380,6 +395,8 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "basement_garage": [
+    "res://art/models/basement_extinguisher/basement_extinguisher.gltf",
+    "res://art/models/basement_flashlight/basement_flashlight.gltf",
     "res://art/materials/basement_floor.tres",
     "res://game/props/basement/garage/car.gdshader",
     "res://game/props/basement/garage/car_glass.gdshader",
@@ -483,6 +500,7 @@
     "res://art/sounds/clock_tick.ogg"
   ],
   "aquarium": [
+    "res://game/props/aquarium/pool_models.glb",
     "res://game/core/sculpted.gdshader",
     "res://art/models/aquarium_toys/aquarium_toys.glb",
     "res://art/models/aquarium_sea_things/aquarium_sea_things.glb",
@@ -2236,6 +2254,8 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "security": [
+    "res://art/models/basement_extinguisher/basement_extinguisher.gltf",
+    "res://art/models/basement_flashlight/basement_flashlight.gltf",
     "res://game/props/security/screen_wall.gdshader",
     "res://game/props/security/lens.gdshaderinc",
     "res://game/props/security/view.gdshader",
@@ -3018,6 +3038,11 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "haunted_house": [
+    "res://game/props/generated/haunted_corridor_rooms_cabin.tscn",
+    "res://game/props/generated/haunted_corridor_rooms_child.tscn",
+    "res://game/props/generated/haunted_corridor_rooms_furniture.tscn",
+    "res://game/props/generated/haunted_corridor_rooms_overdoor.tscn",
+    "res://game/props/generated/haunted_corridor_rooms_your_chair.tscn",
     "res://art/materials/metal.tres",
     "res://art/sounds/loop_haunted_shaft.ogg",
     "res://art/sounds/loop_haunted_still.ogg",
@@ -3509,6 +3534,7 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "waiting": [
+    "res://art/models/lambis_shell/lambis_shell.gltf",
     "res://game/props/waiting/shutter.gdshader",
     "res://art/fonts/terminal.ttf",
     "res://art/sounds/loop_waiting_typing.ogg",
@@ -3651,6 +3677,7 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "cathedral": [
+    "res://art/models/cathedral_pipes/parts.glb",
     "res://art/materials/metal.tres",
     "res://game/props/cathedral/glass.gdshader",
     "res://art/pictures/cathedral_glass/aisle_1.jpg",
@@ -4041,6 +4068,15 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "jazz_club": [
+    "res://art/models/jazz_band_bass/bass.glb",
+    "res://art/models/jazz_band_clarinet/clarinet.glb",
+    "res://art/models/jazz_band_cover/cover.glb",
+    "res://art/models/jazz_band_drums/drums.glb",
+    "res://art/models/jazz_band_guitar/guitar.glb",
+    "res://art/models/jazz_band_stands/stands.glb",
+    "res://art/models/jazz_band_tenor/tenor.glb",
+    "res://art/models/jazz_band_trombone/trombone.glb",
+    "res://art/models/jazz_band_trumpet/trumpet.glb",
     "res://art/materials/metal.tres",
     "res://game/props/jazz_club/alley/steam.gdshader",
     "res://art/sounds/loop_jazz_alley_perk.ogg",

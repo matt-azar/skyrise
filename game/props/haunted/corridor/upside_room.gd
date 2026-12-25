@@ -20,13 +20,8 @@ const PAUSE := 1.1
 const ROLL := 3.4
 const TABLE := Vector3(1.5, 0.762, -0.3)
 const MARBLES := 14
+## data/loads.json names these, so they are read in the background with the floor.
 const PIECES := "res://game/props/generated/haunted_corridor_rooms_%s.tscn"
-## Loaded with the floor, in the background, so that arriving here doesn't stop
-## the game while they are read.
-const EARLY: Array[PackedScene] = [
-		preload("res://game/props/generated/haunted_corridor_rooms_furniture.tscn"),
-		preload("res://game/props/generated/haunted_corridor_rooms_your_chair.tscn"),
-		preload("res://game/props/generated/haunted_corridor_rooms_overdoor.tscn")]
 
 var is_over := false
 

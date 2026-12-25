@@ -1,7 +1,7 @@
 extends Prop
 ## An oil can on a bracket. Any bracket takes one back.
 
-const MODEL := preload("res://art/models/basement_oil_can_copper/basement_oil_can_copper.gltf")
+const MODEL := "res://art/models/basement_oil_can_copper/basement_oil_can_copper.gltf"
 
 var _shown: Node3D
 var _handle: Interactable
@@ -28,7 +28,7 @@ static func held() -> Held:
 
 
 static func _can(parent: Node3D) -> void:
-	parent.add_child(MODEL.instantiate())
+	parent.add_child((load(MODEL) as PackedScene).instantiate())
 
 
 func _on_used(player: Player) -> void:

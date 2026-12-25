@@ -63,7 +63,14 @@ if [[ "${1:-}" == --loads ]]; then
 			for (i = 1; i <= many; i++) printf "%s\n  \"%s\": [%s\n  ]", (i > 1 ? "," : ""), order[i], lists[order[i]]
 			print "\n}"
 		}' >"$root/out/loads.json"
-	mv "$root/out/loads.json" "$root/data/loads.json"
+	# Floors no elevator goes to, such as most of the ending, keep the list they have.
+	python3 - "$root/data/loads.json" "$root/out/loads.json" <<-'END'
+		import json, sys
+		old, new = (json.load(open(path)) for path in sys.argv[1:])
+		with open(sys.argv[1], "w") as file:
+		    json.dump({**new, **{floor: old[floor] for floor in old if floor not in new}}, file, indent=2, ensure_ascii=False)
+		    file.write("\n")
+	END
 	exit
 fi
 if [[ "${1:-}" == --startup ]]; then
