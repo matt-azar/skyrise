@@ -4,7 +4,6 @@ extends Prop
 
 const SPOUT := Vector3(-0.1, 0.97, 0.05)
 
-var drinks := 0
 
 var _arc: MeshInstance3D
 var _hiss: AudioStreamPlayer3D
@@ -29,15 +28,14 @@ func _ready() -> void:
 func _drink(player: Player) -> void:
 	_turn += 1
 	var mine := _turn
-	drinks += 1
 	var held := Hands.of(player).item
 	if held != null and held.data.has("water"):
 		held.data["water"] = 1.0
 		held.data["filled"] = true
 		Hands.of(player).describe()
-		Captions.say(self, "Filled to the top.")
+		Captions.say(self, "The glass is full.")
 	else:
-		Captions.say(self, "Cold. It tastes slightly of pennies." if drinks % 3 == 1 else ("Still cold." if drinks % 3 == 2 else "You were thirsty. That will go in the report."))
+		Captions.say(self, "The water is cold.")
 	_button.position.z = 0.198
 	_arc.show()
 	_hiss.play()

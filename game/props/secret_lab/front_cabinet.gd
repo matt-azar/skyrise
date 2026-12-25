@@ -74,7 +74,7 @@ class CabinetDoor extends Door:
 	func _build() -> void:
 		var parts: Array = []
 		var add := func(size: Vector3, at: Vector3, paint: String, round_by := 0.0) -> void:
-			parts.append([Blocks.rounded_mesh(size, round_by, paint) if round_by > 0.0 else Blocks.box_mesh(size, paint), LabFrontKit.at(at.x, at.y, at.z)])
+			parts.append([LabFrontKit.soft(size, round_by, paint) if round_by > 0.0 else Blocks.box_mesh(size, paint), LabFrontKit.at(at.x, at.y, at.z)])
 		for side: int in 2: # Two cabinets, with transfer cases on top.
 			var x := -0.28 + side * 0.56
 			add.call(Vector3(0.548, 1.36, DEEP - 0.02), Vector3(x, 0.72, DEEP / 2.0 - 0.01), EDGE, 0.008)

@@ -2,7 +2,7 @@ extends Prop
 ## A rail of protective suits. Any of them can be worn: the hood's window frames
 ## the view and the wearer hears themselves breathe. Q takes it off.
 
-const TAGS: Array[String] = ["VAIL", "HALASZ", "OKAFOR", "ROURKE", "GUEST, 4 ARMS"]
+const TAGS: Array[String] = ["VAIL", "HALASZ", "OKAFOR", "ROURKE", "SPARE"]
 const APART := 0.5
 const RAIL := 1.92
 
@@ -14,12 +14,11 @@ var _hood: Hood
 
 
 func _ready() -> void:
-	var plain := _make_suit(2)
-	var strange := _make_suit(4)
+	var plain := _make_suit()
 	for i: int in TAGS.size():
 		var suit := pivot(Vector3((i - (TAGS.size() - 1) / 2.0) * APART, RAIL, 0.0))
-		suit.rotation.y = [0.35, 0.22, 0.4, 0.28, 0.0][i]
-		part(strange if i == TAGS.size() - 1 else plain, Vector3.ZERO, suit)
+		suit.rotation.y = [0.35, 0.22, 0.4, 0.28, 0.1][i]
+		part(plain, Vector3.ZERO, suit)
 		_suits.append(suit)
 		words(TAGS[i], 0.03, Vector3(suit.position.x, 2.0025, 0.1975), LabFrontKit.INK, "sign").visibility_range_end = 9.0
 		_handles.append(handle("Put on this suit", Vector3(0.44, 1.5, 0.3), Vector3(suit.position.x, 1.15, 0.05), func(player: Player) -> void:
@@ -44,7 +43,6 @@ func wear(i: int, player: Player) -> void:
 	_hood = Hood.new()
 	_hood.off.connect(take_off)
 	player.camera.add_child(_hood)
-	Captions.say(self, "It fits." if i < TAGS.size() - 1 else "It fits. Two sleeves are left over.")
 
 
 func take_off(quietly := false) -> void:
@@ -61,7 +59,7 @@ func take_off(quietly := false) -> void:
 
 
 ## Hanging from its collar at the origin, facing +Z.
-func _make_suit(arms: int) -> ArrayMesh:
+func _make_suit() -> ArrayMesh:
 	var cloth := "#cbbf9d r0.85"
 	var dark := "#1f1f20 r0.75"
 	var made: Array = []
@@ -70,16 +68,13 @@ func _make_suit(arms: int) -> ArrayMesh:
 	made.append([Shapes.lathe(PackedVector2Array([Vector2(0.1, -0.03), Vector2(0.125, 0.0), Vector2(0.115, 0.03), Vector2(0.0, 0.05)]), Blocks.material(cloth), 14, Vector2(1.0, 0.8)), Transform3D.IDENTITY])
 	# The hood hangs forward, empty.
 	made.append([Shapes.lathe(PackedVector2Array([Vector2(0, -0.15), Vector2(0.08, -0.14), Vector2(0.125, -0.05), Vector2(0.12, 0.05), Vector2(0.07, 0.12), Vector2(0, 0.14)]), Blocks.material(cloth), 16, Vector2(1.0, 0.7)), LabFrontKit.at(0, -0.1, 0.13, Vector3(0.5, 0, 0))])
-	made.append([Blocks.rounded_mesh(Vector3(0.17, 0.11, 0.02), 0.009, dark), LabFrontKit.at(0, -0.11, 0.212, Vector3(0.5, 0, 0))])
-	made.append([Blocks.rounded_mesh(Vector3(0.145, 0.085, 0.012), 0.005, "#7f8a88 r0.1 m0.5"), LabFrontKit.at(0, -0.109, 0.219, Vector3(0.5, 0, 0))])
+	made.append([LabFrontKit.soft(Vector3(0.17, 0.11, 0.02), 0.009, dark), LabFrontKit.at(0, -0.11, 0.212, Vector3(0.5, 0, 0))])
+	made.append([LabFrontKit.soft(Vector3(0.145, 0.085, 0.012), 0.005, "#7f8a88 r0.1 m0.5"), LabFrontKit.at(0, -0.109, 0.219, Vector3(0.5, 0, 0))])
 	for side: float in [-1.0, 1.0]:
-		made.append([Shapes.tube(PackedVector3Array([Vector3(side * 0.08, -0.68, 0), Vector3(side * 0.09, -0.95, 0.01), Vector3(side * 0.095, -1.3, 0)]), 0.076, Blocks.material(cloth), 10), Transform3D.IDENTITY])
-		made.append([Blocks.rounded_mesh(Vector3(0.1, 0.13, 0.19), 0.03, dark), LabFrontKit.at(side * 0.097, -1.33, 0.035)])
-	for i: int in arms:
-		var side := -1.0 if i % 2 == 0 else 1.0
-		var low := (i / 2) * 0.2
-		made.append([Shapes.tube(PackedVector3Array([Vector3(side * 0.13, -0.13 - low, 0), Vector3(side * 0.21, -0.32 - low, 0.01), Vector3(side * 0.225, -0.62 - low, 0.03)]), 0.05, Blocks.material(cloth), 9), Transform3D.IDENTITY])
-		made.append([Blocks.rounded_mesh(Vector3(0.06, 0.15, 0.09), 0.025, dark), LabFrontKit.at(side * 0.226, -0.69 - low, 0.035)])
+		made.append([Shapes.tube(PackedVector3Array([Vector3(side * 0.08, -0.68, 0), Vector3(side * 0.09, -0.95, 0.01), Vector3(side * 0.095, -1.3, 0)]), 0.076, Blocks.material(cloth), 8), Transform3D.IDENTITY])
+		made.append([LabFrontKit.soft(Vector3(0.1, 0.13, 0.19), 0.03, dark), LabFrontKit.at(side * 0.097, -1.33, 0.035)])
+		made.append([Shapes.tube(PackedVector3Array([Vector3(side * 0.13, -0.13, 0), Vector3(side * 0.21, -0.32, 0.01), Vector3(side * 0.225, -0.62, 0.03)]), 0.05, Blocks.material(cloth), 8), Transform3D.IDENTITY])
+		made.append([LabFrontKit.soft(Vector3(0.06, 0.15, 0.09), 0.025, dark), LabFrontKit.at(side * 0.226, -0.69, 0.035)])
 	made.append([Blocks.box_mesh(Vector3(0.012, 0.5, 0.004), "#b9bcbd r0.3 m0.9"), LabFrontKit.at(0, -0.42, 0.112)])
 	made.append([Blocks.box_mesh(Vector3(0.08, 0.08, 0.004), "#e0b01c r0.6"), LabFrontKit.at(0.08, -0.26, 0.113, Vector3(0, 0.25, 0))])
 	made.append([Shapes.tube(PackedVector3Array([Vector3(0, 0.03, 0), Vector3(0, 0.0, -0.03), Vector3(0, 0.05, -0.035), Vector3(0, 0.075, 0)]), 0.004, Blocks.material("#7f8486 r0.4 m0.8"), 6), Transform3D.IDENTITY])

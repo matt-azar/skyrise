@@ -5,10 +5,10 @@ extends Prop
 ## What happens elsewhere on the floor is announced once the player is back in them.
 
 const GROUP := &"lab_front_address"
-const BUTTONS: Array[String] = ["Sound the chime", "Speak to the building", "Play music", "Repeat the last announcement"]
-const IDLE := 8
-const FIRST := 25.0
-const APART := 95.0
+const BUTTONS: Array[String] = ["Sound the chime", "Test the speakers", "Play music", "Repeat the last announcement"]
+const IDLE := 3
+const FIRST := 70.0
+const APART := 300.0
 
 var is_music := false
 var last := "pa_1"
@@ -94,9 +94,6 @@ func _on_news(what: StringName, about: Dictionary) -> void:
 			_later("pa_field" if bool(about.get("on", false)) else "pa_field_off", ["pa_field", "pa_field_off"])
 		&"flight":
 			_later("pa_away" if bool(about.get("away", false)) else "pa_back", ["pa_away", "pa_back"])
-		&"signal":
-			if bool(about.get("sent", false)):
-				_later("pa_signal", ["pa_signal"])
 
 
 ## Keeps a line for when the player can hear it. It replaces older news of the same thing.
@@ -161,14 +158,8 @@ func _press(_player: Player, i: int) -> void:
 		0:
 			Sounds.play(_ear, "lab_front_chime", Vector3.ZERO, -6.0)
 		1:
-			_voice.quiet()
-			Sounds.play(_ear, "lab_front_feedback", Vector3.ZERO, -12.0)
-			Captions.say(self, "(Your breathing, on every speaker.)", 2.4)
-			_chimes += 1
-			var mine := _chimes
-			await get_tree().create_timer(2.8, false).timeout
-			if mine == _chimes:
-				announce("pa_echo")
+			Sounds.play(_ear, "lab_front_feedback", Vector3.ZERO, -16.0)
+			announce("pa_test")
 		2:
 			_play_music(not is_music)
 		3:

@@ -40,7 +40,7 @@ func test_lab_front_weighing_from_empty_pan_to_stamp() -> void:
 	check(absf(bench.angle) < LabFrontBalance.MARK, "level at %.1f degrees" % rad_to_deg(bench.angle))
 	await _key(KEY_R)
 	equal(bench.ledger.entries.size(), 1, "entries in the ledger")
-	equal(bench.ledger.entries[0], ["Duck, rubber", 57, false], "the entry")
+	equal(bench.ledger.entries[0], ["Duck, rubber", 57], "the entry")
 	check(lab().has_stamp("weights"), "no stamp for weighing")
 	# One gram too many shows, but does not tip it all the way.
 	bench.toggle(bench.index_of("1"))
@@ -145,7 +145,7 @@ func test_lab_front_office_things() -> void:
 	equal(counter.get(&"rung"), 1, "rings")
 	await wait_until(func() -> bool: return not Captions.showing(counter).is_empty(), 4.0, "an answer")
 	await stand(counter, Vector3(0.7, 0, 0.85))
-	await use(_find(counter, "Stamp"), "the stamp")
+	await use(_find(counter, "Use the stamp"), "the stamp")
 	await wait_until(func() -> bool: return counter.get(&"stamps") == 1, 2.0, "the stamp")
 	var files := await enter("FrontFilesB")
 	await stand(files, Vector3(0.0, 0, 1.3))
@@ -231,13 +231,12 @@ func test_lab_front_card_and_board() -> void:
 func test_lab_front_shower_asks_for_a_turn() -> void:
 	var arch := await enter("FrontShower")
 	await stand(arch, Vector3(0.3, 0, 1.4))
-	await use(_find(arch, "Press"), "the button")
+	await use(_find(arch, "Start"), "the button")
 	check(arch.get(&"is_running"), "nothing came")
 	await stand(arch, Vector3.ZERO)
 	var voice := arch.get(&"_voice") as Voice
 	await wait_until(func() -> bool: return voice.line == "lab_front/decon_turn", 6.0, "being asked to turn")
 	game.player.yaw += PI
-	await wait_until(func() -> bool: return voice.line == "lab_front/decon_turned", 6.0, "thanks")
 	await wait_until(func() -> bool: return not arch.get(&"is_running"), 8.0, "the end")
 	check(not (arch.get(&"_hiss") as AudioStreamPlayer3D).playing, "it still hisses")
 
@@ -285,14 +284,16 @@ func test_lab_front_voices_wait_for_the_player() -> void:
 	await wait_until(func() -> bool: return address._voice.line == "lab_front/pa_back", 5.0, "the news")
 	await use(_find(address, "Play music"), "the music button")
 	check(address.is_music and address._music.playing, "no music")
-	await use(_find(address, "Speak"), "the speaking button")
-	await wait_until(func() -> bool: return address._voice.line == "lab_front/pa_echo", 6.0, "the answer")
+	await use(_find(address, "Test"), "the test button")
+	await wait_until(func() -> bool: return address._voice.line == "lab_front/pa_test", 6.0, "the answer")
 	address.restore({"music": false})
 	check(not address._music.playing, "music after restoring")
 	var button := await enter("FrontButton")
 	await stand(button, Vector3(0, -1.4, 1.0))
-	await use(_find(button, "Do not"), "the button")
-	equal(address._voice.line, "lab_front/pa_button_1", "thanks for pressing it")
+	await use(_find(button, "Test"), "the button")
+	var beacon := await enter("FrontBeaconWest")
+	check(beacon.get(&"is_on"), "the beacon stayed dark")
+	await wait_until(func() -> bool: return not beacon.get(&"is_on"), 6.0, "the beacon to go out")
 
 
 func test_lab_front_telephones() -> void:
@@ -300,9 +301,7 @@ func test_lab_front_telephones() -> void:
 	await stand(phone, Vector3(0.1, -1.45, 1.0))
 	await use(_find(phone, "Use"), "the telephone")
 	await _key(KEY_4)
-	await wait_until(func() -> bool: return phone.line == "okafor_1", 4.0, "Dr. Okafor")
-	await _key(KEY_4)
-	await wait_until(func() -> bool: return phone.line == "okafor_2", 4.0, "Dr. Okafor again")
+	await wait_until(func() -> bool: return phone.line == "okafor", 4.0, "Dr. Okafor")
 	await press(&"leave")
 	check(phone.line.is_empty() and not phone.is_lifted, "it was not hung up")
 	for id: String in ["weights", "field", "spin", "life"]:
@@ -318,7 +317,7 @@ func test_lab_front_telephones() -> void:
 func test_lab_front_lockers_mail_and_fountain() -> void:
 	var row := await enter("FrontLockersB")
 	await stand(row, Vector3(0.6, 0, 1.35))
-	await use(row.get(&"_handles")[3] as Interactable, "the guest's locker")
+	await use(row.get(&"_handles")[3] as Interactable, "the spare locker")
 	await get_tree().create_timer(0.7).timeout
 	await use(row.get_node(^"Note3") as Document, "the note in it")
 	await press(&"leave")
@@ -327,7 +326,7 @@ func test_lab_front_lockers_mail_and_fountain() -> void:
 	check((row.get(&"_things")[0] as Node3D).visible and not (row.get(&"_things")[3] as Node3D).visible, "the wrong things show")
 	var mail := await enter("FrontMail")
 	await stand(mail, Vector3(0.2, -1.4, 0.95))
-	await use(mail.get_node(^"Letter7") as Document, "the letter for nobody")
+	await use(mail.get_node(^"Letter1") as Document, "a letter")
 	await press(&"leave")
 	var fountain := await enter("FrontFountain")
 	await stand(fountain, Vector3(0, 0, 0.8))
@@ -336,21 +335,14 @@ func test_lab_front_lockers_mail_and_fountain() -> void:
 	await wait_until(func() -> bool: return not (fountain.get(&"_arc") as Node3D).visible, 5.0, "it to stop")
 
 
-func test_lab_front_days_turn_back_unseen() -> void:
+func test_lab_front_days_can_be_turned() -> void:
 	var board := await enter("FrontDays")
-	await stand(board, Vector3(0, -1.75, 2.2))
-	equal(board.get(&"days"), 5610, "days at first")
-	await look_at_point(board.global_position)
-	await get_tree().create_timer(1.2).timeout
-	equal(board.get(&"days"), 5610, "days while looking")
-	await stand_on(-8, -0.5)
-	game.player.yaw = -PI / 2.0
-	await wait_until(func() -> bool: return board.get(&"days") == 0, 4.0, "somebody to turn the numbers")
 	await stand(board, Vector3(0, -1.75, 1.4))
+	equal(board.get(&"days"), 412, "days at first")
 	await use(_find(board, "Turn"), "a number")
-	equal(board.call(&"capture"), {"days": 1, "told": true}, "days after turning one")
-	board.call(&"restore", {})
-	equal(board.get(&"days"), 5610, "days after restoring nothing")
+	equal(board.call(&"capture"), 413, "days after turning one")
+	board.call(&"restore", 9)
+	equal((board.get(&"_digits")[3] as Label3D).text, "9", "the last digit after restoring")
 
 
 func test_lab_front_chairs_are_counted() -> void:

@@ -3,7 +3,6 @@ extends Prop
 
 const BELL := Vector3(-0.75, 1.0, 0.06)
 const PAD := Vector3(0.72, 1.004, 0.02)
-const ANSWERS := 4
 
 var rung := 0
 var stamps := 0
@@ -23,11 +22,11 @@ func _ready() -> void:
 	_voice = Voice.add_to(self, Vector3(-0.35, 1.1, 0.0), -5.0)
 	_voice.earshot = 7.0
 	_stamp = pivot(PAD + Vector3(0.17, 0, 0))
-	part(LabFrontKit.join([[Blocks.rounded_mesh(Vector3(0.075, 0.018, 0.03), 0.003, "walnut"), LabFrontKit.at(0, 0.012, 0)],
+	part(LabFrontKit.join([[LabFrontKit.soft(Vector3(0.075, 0.018, 0.03), 0.003, "walnut"), LabFrontKit.at(0, 0.012, 0)],
 		[Blocks.box_mesh(Vector3(0.07, 0.004, 0.026), "#7a2a24 r0.9"), LabFrontKit.at(0, 0.002, 0)],
 		[Shapes.lathe(PackedVector2Array([Vector2(0.008, 0.02), Vector2(0.007, 0.04), Vector2(0.015, 0.06), Vector2(0.012, 0.078), Vector2(0, 0.084)]), Blocks.material("#1c1a17 r0.35"), 14), Transform3D.IDENTITY]]), Vector3.ZERO, _stamp).visibility_range_end = SMALL_REACH
-	handle("Stamp something", Vector3(0.4, 0.12, 0.24), PAD + Vector3(0.05, 0.04, 0), func(_player: Player) -> void: _press())
-	var card := words("OFFICE CLOSED\nPLEASE RING\nAND WAIT", 0.02, Vector3(1.3, 1.053, 0.104), LabFrontKit.INK, "typed")
+	handle("Use the stamp", Vector3(0.4, 0.12, 0.24), PAD + Vector3(0.05, 0.04, 0), func(_player: Player) -> void: _press())
+	var card := words("COUNTER CLOSED\nPLEASE RING", 0.02, Vector3(1.3, 1.053, 0.104), LabFrontKit.INK, "typed")
 	card.rotation.x = -deg_to_rad(14.0)
 	card.visibility_range_end = 7.0
 	for i: int in 6:
@@ -53,10 +52,10 @@ func _ring() -> void:
 	var push := create_tween()
 	push.tween_property(_plunger, "position:y", BELL.y + 0.049, 0.04)
 	push.tween_property(_plunger, "position:y", BELL.y + 0.054, 0.12)
-	if rung <= ANSWERS and not _voice.is_speaking():
+	if not _voice.is_speaking():
 		await get_tree().create_timer(1.3, false).timeout
 		if LabFrontKit.is_near(self, 8.0):
-			_voice.speak("lab_front/bell_%d" % rung)
+			_voice.speak("lab_front/bell")
 
 
 func _press() -> void:
@@ -76,4 +75,4 @@ func _press() -> void:
 ## Six marks fill a sheet. Then comes a new one.
 func _show() -> void:
 	for i: int in 6:
-		_marks[i].text = ["WEIGHED", "NOT WEIGHED", "WEIGHED", "WEIGHED", "TOO HEAVY", "ABOUT RIGHT"][i] if i < stamps % 7 else ""
+		_marks[i].text = ["RECEIVED", "WEIGHED", "COPY", "RECEIVED", "WEIGHED", "FILED"][i] if i < stamps % 7 else ""

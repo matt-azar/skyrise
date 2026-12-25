@@ -1,6 +1,6 @@
 extends Prop
-## The time clock. Everyone punched out at five on the same day, and one card
-## has nobody's name on it.
+## The time clock. Everyone punched out at five on the same day. One
+## card is blank.
 
 const NAMES: Array[String] = ["TULL A.", "VAIL L.", "HALASZ I.", "OKAFOR J.", "ROURKE P.", "CRANE E.", "DELL SGT.", ""]
 const OUT: Array[String] = ["5:31 PM", "7:50 PM", "9:12 PM", "5:44 PM", "6:20 PM", "5:00 PM", "11:59 PM"]
@@ -26,7 +26,7 @@ func _ready() -> void:
 		box(Vector3(0.082, 0.13, 0.001), Vector3(0, 0, 0), "#e6dfc9 r0.9", card)
 		box(Vector3(0.082, 0.022, 0.0012), Vector3(0, 0.05, 0.0001), "#a98a3e r0.8" if i < 7 else "#c9c2ac r0.8", card)
 		words(NAMES[i], 0.012, Vector3(0, 0.05, 0.0012), LabFrontKit.INK, "typed", card).visibility_range_end = 4.0
-		var said := words("NOV 16\nIN  8:00 AM\nOUT %s" % OUT[i] if i < 7 else "", 0.0105, Vector3(0, 0.008, 0.0012), Color("4b3a86") if i == 7 else LabFrontKit.INK, "typed", card)
+		var said := words("NOV 15\nIN  8:00 AM\nOUT %s" % OUT[i] if i < 7 else "", 0.0105, Vector3(0, 0.008, 0.0012), Color("4b3a86") if i == 7 else LabFrontKit.INK, "typed", card)
 		said.visibility_range_end = 4.0
 		if i == 7:
 			_card = card

@@ -1,5 +1,5 @@
 extends Prop
-## A seconds pendulum in a wall case: the second of record. It can be stopped.
+## A seconds pendulum in a wall case: the seconds that the bench is timed by. It can be stopped.
 
 const LONG := 0.62 # The rest of the 0.994 m a true one needs is behind the dial.
 const SWING := 0.075
@@ -26,7 +26,7 @@ func _ready() -> void:
 		running = not running
 		sound("lab_front_tick", Vector3(0, -0.4, 0.05), -8.0, 0.7)
 		if not running:
-			Captions.say(self, "The second of record has stopped at %d." % (counted % 60))
+			Captions.say(self, "The pendulum is stopped.")
 		_show())
 	var clock := Timer.new()
 	clock.wait_time = 1.0
@@ -47,7 +47,7 @@ func restore(state: Dictionary) -> void:
 
 
 func _show() -> void:
-	_handle.prompt = "Stop the second" if running else "Start the second"
+	_handle.prompt = "Stop the pendulum" if running else "Start the pendulum"
 	_hand.rotation.z = -TAU * (counted % 60) / 60.0
 	set_process(running and LabFrontKit.is_near(self, NEAR))
 

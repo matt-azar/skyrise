@@ -28,7 +28,7 @@ func _ready() -> void:
 	var made: Array = [[Blocks.cylinder_mesh(Vector3(0.04, 0.03, 0.04), "#54584f r0.45"), LabFrontKit.at(0, 0, 0, Vector3(PI / 2.0, 0, 0))]]
 	for i: int in 4:
 		var turn := Basis(Vector3.BACK, TAU * i / 4)
-		made.append([Blocks.rounded_mesh(Vector3(0.105, 0.075, 0.002), 0.0009, "#8d8b74 r0.4 m0.4"), Transform3D(turn * Basis(Vector3.RIGHT, 0.45), turn * Vector3(0.07, 0, 0))])
+		made.append([LabFrontKit.soft(Vector3(0.105, 0.075, 0.002), 0.0009, "#8d8b74 r0.4 m0.4"), Transform3D(turn * Basis(Vector3.RIGHT, 0.45), turn * Vector3(0.07, 0, 0))])
 	part(LabFrontKit.join(made), Vector3.ZERO, _blades)
 	_hum = loop("loop_office80_fan", Vector3(0, 0.26, 0), -18.0, 8.0)
 	_handle = handle("", Vector3(0.3, 0.42, 0.24), Vector3(0, 0.21, 0), func(_player: Player) -> void:

@@ -47,8 +47,8 @@ func _make(i: int, about: Array) -> void:
 	var slide := pivot(Vector3(float(about[0]), float(about[1]), front))
 	_slides.append(slide)
 	var deep := depth - 0.05
-	var parts: Array = [[Blocks.rounded_mesh(Vector3(wide, tall, 0.02), 0.006, paint), LabFrontKit.at(0, 0, 0)],
-		[Blocks.rounded_mesh(Vector3(minf(wide * 0.4, 0.12), 0.016, 0.028), 0.005, "#b9bcbd r0.3 m0.9"), LabFrontKit.at(0, -tall * 0.16 if has_files else 0.0, 0.022)]]
+	var parts: Array = [[LabFrontKit.soft(Vector3(wide, tall, 0.02), 0.006, paint), LabFrontKit.at(0, 0, 0)],
+		[LabFrontKit.soft(Vector3(minf(wide * 0.4, 0.12), 0.016, 0.028), 0.005, "#b9bcbd r0.3 m0.9"), LabFrontKit.at(0, -tall * 0.16 if has_files else 0.0, 0.022)]]
 	var face := parts
 	parts = [] # The inside, drawn only while the drawer is open.
 	var low := -tall / 2.0 + 0.02
@@ -67,7 +67,7 @@ func _make(i: int, about: Array) -> void:
 	else:
 		for n: int in 3: # Pencils, a ruler and an eraser.
 			parts.append([Blocks.cylinder_mesh(Vector3(0.007, 0.16, 0.007), "#b8912e r0.5"), LabFrontKit.at(-wide * 0.2 + n * 0.014, low + 0.01, -0.13, Vector3(PI / 2.0, n * 0.1, 0))])
-		parts.append([Blocks.rounded_mesh(Vector3(0.05, 0.016, 0.022), 0.004, "#b77a72 r0.9"), LabFrontKit.at(-wide * 0.18, low + 0.014, -0.26)])
+		parts.append([LabFrontKit.soft(Vector3(0.05, 0.016, 0.022), 0.004, "#b77a72 r0.9"), LabFrontKit.at(-wide * 0.18, low + 0.014, -0.26)])
 	part(LabFrontKit.join(face), Vector3.ZERO, slide)
 	var inside := part(LabFrontKit.join(parts), Vector3.ZERO, slide)
 	inside.hide()

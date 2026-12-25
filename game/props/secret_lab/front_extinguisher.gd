@@ -68,4 +68,4 @@ func _make() -> ArrayMesh:
 		[Shapes.lathe(PackedVector2Array([Vector2(0.036, 0.475), Vector2(0.038, 0.5), Vector2(0.02, 0.512), Vector2(0, 0.515)]), Blocks.material("brass"), 18), Transform3D.IDENTITY],
 		[Shapes.tube(PackedVector3Array([Vector3(-0.05, 0.505, 0), Vector3(-0.055, 0.54, 0), Vector3(0.055, 0.54, 0), Vector3(0.05, 0.505, 0)]), 0.007, Blocks.material("brass"), 8), Transform3D.IDENTITY],
 		[Shapes.tube(PackedVector3Array([Vector3(0.03, 0.46, 0.02), Vector3(0.07, 0.47, 0.05), Vector3(0.1, 0.4, 0.06), Vector3(0.105, 0.22, 0.045), Vector3(0.1, 0.12, 0.04)]), 0.008, Blocks.material("#1a1a1b r0.8"), 8), Transform3D.IDENTITY],
-		[Blocks.rounded_mesh(Vector3(0.1, 0.13, 0.012), 0.004, "brass"), LabFrontKit.at(0, 0.24, 0.082)]])
+		[LabFrontKit.soft(Vector3(0.1, 0.13, 0.012), 0.004, "brass"), LabFrontKit.at(0, 0.24, 0.082)]])

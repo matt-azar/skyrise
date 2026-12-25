@@ -161,7 +161,7 @@ func write_down() -> bool:
 		_station.say_hint("Wait until it rests level." if load_on(false) == load_on(true) else "It does not balance yet.")
 	else:
 		var item := _items[index_of(thing_on())]
-		ledger.write(item.title, item.grams, item.id == "paperweight" and paperweights > 0)
+		ledger.write(item.title, item.grams)
 		sound("pen_scratch", ledger.position, -8.0)
 		Captions.say(self, "%s: %d g. Written down." % [item.title, item.grams], 3.0)
 		if item.id == "paperweight":
@@ -325,8 +325,8 @@ func _build_balance() -> void:
 	var still: Array = []
 	var add := func(mesh: Mesh, at: Vector3, turn := Vector3.ZERO) -> void:
 		still.append([mesh, LabFrontKit.at(at.x, at.y, at.z, turn)])
-	add.call(Blocks.rounded_mesh(Vector3(0.54, 0.05, 0.24), 0.008, "walnut"), base + Vector3(0, TOP + 0.025, 0))
-	add.call(Blocks.rounded_mesh(Vector3(0.12, 0.03, 0.005), 0.002, "walnut"), base + Vector3(-0.12, TOP + 0.025, 0.121))
+	add.call(LabFrontKit.soft(Vector3(0.54, 0.05, 0.24), 0.008, "walnut"), base + Vector3(0, TOP + 0.025, 0))
+	add.call(LabFrontKit.soft(Vector3(0.12, 0.03, 0.005), 0.002, "walnut"), base + Vector3(-0.12, TOP + 0.025, 0.121))
 	add.call(Blocks.cylinder_mesh(Vector3(0.012, 0.012, 0.012), "brass"), base + Vector3(-0.12, TOP + 0.025, 0.128), Vector3(PI / 2.0, 0, 0))
 	for x: float in [-0.24, 0.24]: # Leveling feet
 		add.call(Blocks.cylinder_mesh(Vector3(0.03, 0.012, 0.03), "brass"), base + Vector3(x, TOP + 0.056, 0.09))
@@ -378,7 +378,7 @@ func _build_weights() -> void:
 		item.node = pivot(item.home)
 		var outline := PackedVector2Array([Vector2(0, 0), Vector2(r * 0.94, 0), Vector2(r, r * 0.08), Vector2(r, tall * 0.94), Vector2(r * 0.92, tall), Vector2(r * 0.34, tall * 1.02),
 			Vector2(r * 0.26, tall * 1.15), Vector2(r * 0.46, tall * 1.27), Vector2(r * 0.44, tall * 1.42), Vector2(0, tall * 1.5)])
-		part(Shapes.lathe(outline, Blocks.material("brass"), 18), Vector3.ZERO, item.node)
+		part(Shapes.lathe(outline, Blocks.material("brass"), 18 if item.grams >= 100 else 12), Vector3.ZERO, item.node)
 		if item.grams >= 20:
 			words(str(item.grams), r * 0.95, Vector3(0, tall * 0.5, r + 0.0006), Color("3a2c10"), "serif_bold", item.node).visibility_range_end = 3.0
 		_items.append(item)
