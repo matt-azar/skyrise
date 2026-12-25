@@ -18,7 +18,8 @@ Each file in tools/finale/figures/ holds a dictionary FIGURES, and each entry ma
   }
 
 A cloak hangs from the neck and leaves the head bare. A shroud covers the head, and with "face": True
-leaves the face open, like a hood. Lengths are from the neck or crown to the hem, in meters.
+leaves the face open, like a hood. With "brow": 0.1 it is a veil that ends that far in front of the crown.
+"cloth" can be a list, and one with "over": True lies on those before it. Lengths are from the neck or crown to the hem, in meters.
 
 The figures stand on y = 0, or as deep as "sink" puts them, and face +Z. They have points, normals and a gray in
 the points' colors that darkens folds and hollows, and no material worth keeping: give them one in
@@ -118,6 +119,8 @@ def hang(cloth, body, skin, across, steps, rounds, before=None):
         keep &= ~((np.abs(gx) < cloth["open"] * np.maximum(gz, 0)) & (gz > 0))
     if shroud and cloth.get("face"):
         keep &= ~((np.hypot(gx / 0.085, (gz - 0.25) / 0.13) < 1))
+    if cloth.get("brow"): # A veil that ends above the forehead and falls down on both sides of the face.
+        keep &= ~((gz > cloth["brow"] - 0.5 * gx ** 2) & (np.abs(gx) < cloth.get("wide", 0.075) + cloth.get("part", 0.3) * np.maximum(gz - cloth["brow"], 0)))
     ids = -np.ones((n, n), int)
     ids[keep] = np.arange(keep.sum())
     flat = np.stack([gx[keep], gz[keep]], 1)
@@ -239,17 +242,19 @@ def make(name, how):
         skin = trimesh.Trimesh(skin.vertices, skin.faces, process=False)
         for joint in body.at.values():
             joint[1] -= low
-    pieces = [skin]
+    pieces = [skin] + [thing(body) for thing in how.get("under", [])] # Under the cloth.
     if how.get("hair"):
         pieces.append(comb(skin, body, posed, how["hair"] == "tonsure"))
     if "cloth" in how:
-        surface = Skin(trimesh.util.concatenate(pieces) if how.get("hair") else skin)
+        surface = Skin(trimesh.util.concatenate(pieces) if len(pieces) > 1 else skin)
         drapes = how["cloth"] if isinstance(how["cloth"], list) else [how["cloth"]]
         for cloth in drapes:
+            if cloth.get("over"): # Lies on what is worn already.
+                surface = Skin(trimesh.util.concatenate(pieces))
             pieces.append(drape(cloth, body, surface))
         # What the cloth hides is left out.
         cover = cKDTree(np.concatenate([m.vertices for m in pieces[-len(drapes):]]))
-        for m in pieces[:-len(drapes)]:
+        for m in pieces[:1 if how.get("under") else -len(drapes)]:
             far, _ = cover.query(m.vertices + m.vertex_normals * GAP * 1.6)
             hidden = far < 0.014
             m.update_faces(~hidden[m.faces].all(1))

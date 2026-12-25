@@ -27,8 +27,8 @@ WHERE = {"base.obj": "3dobjs/base.obj", "default.mhskel": "rigs/default.mhskel",
 def _file(name):
     path = CACHE / name
     if not path.exists():
-        CACHE.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(urllib.request.urlopen(SITE + WHERE.get(name, "targets/macrodetails/" + name), timeout=60).read())
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(urllib.request.urlopen(SITE + WHERE.get(name, "targets/" + name if "/" in name else "targets/macrodetails/" + name), timeout=60).read())
     return path.read_text()
 
 
@@ -91,9 +91,10 @@ def _toward(along, aim, degrees):
 
 class Body:
     """One person. `weight` runs from -1 (starved) to 1 (heavy), and `muscle` from 0 to 1.
-    `fat` adds a belly, thighs and loose flesh, up to 1 or a little over."""
+    `fat` adds a belly, thighs and loose flesh, up to 1 or a little over. `face` has more of MakeHuman's
+    shapes and how much of each, such as {"expression/units/caucasian/eye-left-closure": 0.7}."""
 
-    def __init__(self, sex="male", old=0.0, weight=0.0, muscle=0.0, height=1.76, fat=0.0):
+    def __init__(self, sex="male", old=0.0, weight=0.0, muscle=0.0, height=1.76, fat=0.0, face=None):
         points = BASE.copy()
 
         def add(name, amount):
@@ -108,6 +109,8 @@ class Body:
         add(f"universal-{sex}-old-averagemuscle-averageweight", old)
         add(f"universal-{sex}-old-averagemuscle-minweight", max(-weight, 0) * old)
         add(f"universal-{sex}-young-maxmuscle-averageweight", muscle * (1 - old))
+        for name, amount in (face or {}).items():
+            add(name, amount)
         skin = np.unique(np.concatenate([np.ravel(f) for f in FACES["body"]]))
         low, high = points[skin, 1].min(), points[skin, 1].max()
         self.rest = (points - [0, low, 0]) * (height / (high - low))
@@ -218,7 +221,7 @@ class Body:
         ok = total > 1e-6
         moved[ok] /= total[ok, None]
         moved[~ok] = self.rest[~ok]
-        self.at, self.turned = places, turns
+        self.at, self.turned, self.posed = places, turns, moved
         return moved
 
 
