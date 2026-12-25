@@ -22,7 +22,7 @@ const FLAME := Vector3(-4.0, 4.6, 19.2)
 const GLOW := Vector3(64.0, 16.5, 3.0)
 const RISES := 21.0 ## Seconds that the sunrise takes.
 const FIRELIGHT := Color("#ff7a2c")
-const FIRE_ENERGY := 5.0
+const FIRE_ENERGY := 4.2
 
 var hour := 0.0:
 	set(value):
@@ -95,7 +95,7 @@ func _process(delta: float) -> void:
 		var flicker := 1.0 + 0.10 * sin(_time * 7.3) + 0.08 * sin(_time * 12.1 + 1.0) + 0.07 * sin(_time * 3.1) + 0.05 * sin(_time * 23.0)
 		fire = flicker * smoothstep(24.0, 14.0, at.x) * lerpf(1.0, 0.45, hour)
 		_ground.move("key_a", FLAME + Vector3(0, 0.3 * sin(_time * 5.0), 0.5 * sin(_time * 3.7)), 48.0)
-		_ground.shine("key_a", FIRELIGHT, FIRE_ENERGY * fire)
+		_ground.shine("key_a", FIRELIGHT, FIRE_ENERGY * fire * lerpf(1.0, 0.62, smoothstep(16.0, 6.5, absf(at.x))))
 	else:
 		_ground.move("key_a", GLOW, 34.0)
 		_ground.shine("key_a", Color("#ffc98a"), lerpf(2.6, 0.7, hour) * smoothstep(26.0, 33.0, at.x) * (1.0 + 0.04 * sin(_time * 6.0)))
@@ -113,6 +113,7 @@ var _was_here_before := Finale.act_is_done(86)
 
 ## The sun comes up.
 func rise(seconds: float) -> void:
+	sound("p86_sunrise", Vector3(80, 20, 0), 6.0)
 	_rising = create_tween()
 	_rising.tween_property(self, ^"hour", 1.0, seconds).set_trans(Tween.TRANS_SINE)
 
@@ -129,9 +130,9 @@ func _look_from(at: Vector3) -> void:
 func _color_the_air() -> void:
 	var dawn := smoothstep(0.0, 0.45, hour)
 	var gold := smoothstep(0.35, 1.0, hour)
-	var above := Color("#4c629a").lerp(Color("#a98fb8"), dawn).lerp(Color("#7fa4d8"), gold)
+	var above := Color("#5c6a8e").lerp(Color("#a98fb8"), dawn).lerp(Color("#7fa4d8"), gold)
 	var below := Color("#1c1f38").lerp(Color("#7a5566"), dawn).lerp(Color("#6a6a3c"), gold)
-	_ground.shine("above", above, lerpf(0.62, 0.62, dawn) + 0.10 * gold)
+	_ground.shine("above", above, lerpf(0.55, 0.62, dawn) + 0.10 * gold)
 	_ground.shine("below", below, lerpf(0.30, 0.42, dawn))
 	_ground.shine("key_b", Color("#ff6a4a").lerp(Color("#ffb873"), gold), 2.9 * smoothstep(0.18, 1.0, hour))
 	var air := _ground.air

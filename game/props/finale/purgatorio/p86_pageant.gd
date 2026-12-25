@@ -86,6 +86,7 @@ func _put(mesh: Mesh, place: Transform3D, material: Material, under: Node3D = nu
 	var node := MeshInstance3D.new()
 	node.mesh = mesh
 	node.material_override = material
+	node.lod_bias = 0.4 # They have plain versions, which at this size nobody can tell apart.
 	node.transform = place
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	(under if under != null else _scene.day).add_child(node)
@@ -106,6 +107,7 @@ func _crowd(mesh: Mesh, places: Array[Transform3D], material: Material) -> void:
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = many
 	node.material_override = material
+	node.lod_bias = 0.4 # They have plain versions, which at this size nobody can tell apart.
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_scene.day.add_child(node)
 
@@ -114,7 +116,7 @@ func _crowd(mesh: Mesh, places: Array[Transform3D], material: Material) -> void:
 
 func _place_matelda() -> void:
 	var place := _spot("matelda")
-	_put(FinaleFigures.mesh("p86_matelda"), place, _stone(Color("#f3e9dc")))
+	_put(FinaleFigures.mesh("p86_matelda"), place, _stone(Color("#f0dcc4")))
 	var posy := _stone(Color("#d9486a"), 0.0, 0.05)
 	_put(FinaleFigures.mesh("p86_matelda_flowers"), place, posy)
 	_garden.stop(place.origin + Vector3.UP * 0.9, 0.42, 1.8)
@@ -281,7 +283,7 @@ func _paint_air(flames: Array[Transform3D]) -> Mesh:
 ## --- Those who walk with the car ---
 
 func _place_elders() -> void:
-	var white := _stone(Color("#f6f0e6"))
+	var white := _stone(Color("#ddd5c8"))
 	var gilt := _enamel(Color("#fbf4e4"), 0.5)
 	gilt.set_shader_parameter(&"first", Color("#ffd98a"))
 	var places: Array[Array] = [[] as Array[Transform3D], [] as Array[Transform3D]]
@@ -299,12 +301,12 @@ func _place_elders() -> void:
 
 
 func _place_creatures() -> void:
-	var marble := _enamel(Color("#f1e6d6"), 0.35)
+	var marble := _enamel(Color("#d9cdbb"), 0.35)
 	for id: String in _data.beasts:
 		var spot: Array = _data.beasts[id]
 		var place := _at(spot[0], spot[1], 270.0, 0.95 if id != "man" else 1.05)
 		if id == "man":
-			_put(FinaleFigures.mesh("p86_winged_man"), place, _stone(Color("#f1e6d6")))
+			_put(FinaleFigures.mesh("p86_winged_man"), place, _stone(Color("#ddd0bf")))
 			_put(_thing("man_wings"), place, marble)
 			_garden.stop(place.origin + Vector3.UP, 0.5, 2.0)
 		else:
@@ -330,7 +332,7 @@ func _place_creatures() -> void:
 	handle("Touch the chariot", Vector3(2.8, 1.8, 2.8), there.origin + Vector3.UP * 1.1, func(_player: Player) -> void: _touch())
 	# "And after, two old men in habit unlike", then four of humble aspect, and one who slept.
 	var kinds: Array[String] = ["p86_paul", "p86_elder_c", "p86_elder_a", "p86_elder_c", "p86_elder_b", "p86_elder_c", "p86_john"]
-	var stone := _stone(Color("#efe4d4"))
+	var stone := _stone(Color("#ddd0bf"))
 	for i: int in kinds.size():
 		var spot: Array = _data.last[i]
 		var at := _at(spot[0], spot[1], 270.0 + (i * 37 % 13) - 6.0)

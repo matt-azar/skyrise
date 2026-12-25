@@ -6058,3 +6058,23 @@ art/models/finale_rock/b10_*.glb,"The land, castle and boat of B10, carved by to
 art/textures/p86_marble/,marble_cliff_04,https://polyhaven.com/a/marble_cliff_04,Amal Kumar,CC0
 art/textures/p86_smooth/,marble_rock_02,https://polyhaven.com/a/marble_rock_02,Amal Kumar,CC0
 art/textures/p86_pebbles/,ganges_river_pebbles,https://polyhaven.com/a/ganges_river_pebbles,Amal Kumar,CC0
+art/textures/p86_leaves/,"Leaves or flowers of island_tree_01, laid together by tools/finale/p86_art.py",https://polyhaven.com/a/island_tree_01,Rob Tuytel and Rico Cilliers,CC0
+art/textures/p86_leaves/,"Leaves or flowers of searsia_lucida, laid together by tools/finale/p86_art.py",https://polyhaven.com/a/searsia_lucida,James Ray Cock and Jenelle van Heerden,CC0
+art/textures/p86_leaves/,"Leaves or flowers of flower_gazania, laid together by tools/finale/p86_art.py",https://polyhaven.com/a/flower_gazania,James Ray Cock and Jenelle van Heerden,CC0
+art/textures/p86_leaves/,"Leaves or flowers of dandelion_01, laid together by tools/finale/p86_art.py",https://polyhaven.com/a/dandelion_01,Rob Tuytel and Rico Cilliers,CC0
+art/textures/p86_leaves/,"Leaves or flowers of celandine_01, laid together by tools/finale/p86_art.py",https://polyhaven.com/a/celandine_01,Rob Tuytel and Rico Cilliers,CC0
+art/textures/p86_leaves/,"Needles, blossom and most flower heads by tools/finale/p86_art.py, and ground.png by p86_garden.py",Made for Skyrise,Skyrise,Own work
+art/textures/p86_fire/,Flames from a fluid simulation in tools/finale/p86_fire.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/p86*.glb,"The land, trees and things of 86, by tools/finale/land/p86.py, p86_garden.py and p86_things.py",Made for Skyrise,Skyrise,Own work
+data/finale/p86*,The plan and the plants of 86 by tools/finale/p86_garden.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_p86_birds.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_p86_deep.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_p86_fire.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_p86_glass.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_p86_leaves.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_p86_stream.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p86_blossom.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p86_dance.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p86_flower.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p86_sunrise.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p86_water.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work

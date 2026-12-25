@@ -24,6 +24,19 @@
 		"pitch": 6
 	},
 	{
+		"name": "purgatorio_7_hand",
+		"level": 86,
+		"finale": true,
+		"at": [
+			-7.6,
+			1.67,
+			19.759
+		],
+		"yaw": -93.34415220445565,
+		"pitch": -4,
+		"as_player": true
+	},
+	{
 		"name": "purgatorio_7_near",
 		"level": 86,
 		"finale": true,
@@ -387,6 +400,58 @@
 		"yaw": -68,
 		"pitch": 0,
 		"done": true
+	},
+	{
+		"name": "purgatorio_7_bloom",
+		"level": 86,
+		"finale": true,
+		"at": [
+			105.0,
+			13.64,
+			2.2
+		],
+		"yaw": -45,
+		"pitch": 12,
+		"done": true,
+		"as_player": true
+	},
+	{
+		"name": "purgatorio_7_blossom",
+		"level": 86,
+		"finale": true,
+		"at": [
+			101.4,
+			13.64,
+			8.6
+		],
+		"yaw": -38,
+		"pitch": 18,
+		"done": true
+	},
+	{
+		"name": "purgatorio_7_lady",
+		"level": 86,
+		"finale": true,
+		"at": [
+			92.6,
+			13.64,
+			-0.6
+		],
+		"yaw": -152,
+		"pitch": 8,
+		"done": true
+	},
+	{
+		"name": "purgatorio_7_foot",
+		"level": 86,
+		"finale": true,
+		"at": [
+			-23.8,
+			1.67,
+			16.596
+		],
+		"yaw": 60,
+		"pitch": -18
 	},
 	{
 		"name": "purgatorio_7_bench",

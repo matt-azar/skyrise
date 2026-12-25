@@ -40,8 +40,8 @@ void vertex() {
 
 void fragment() {
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
-	vec3 n = normalize(FRONT_FACING ? facing : -facing);
-	float edge = 1.0 - clamp(dot(n, view), 0.0, 1.0);
+	vec3 n = normalize(facing);
+	float edge = 1.0 - abs(dot(n, view));
 	float flow = lump(vec3(at.x * 5.0, at.y * 3.0 - TIME * 3.4, at.z * 5.0) + moment) * 0.6 + lump(vec3(at.x * 13.0, at.y * 7.0 - TIME * 6.0, at.z * 13.0)) * 0.4;
 	if (flow > there * 1.25 - 0.1 || (edge > 0.86 && flow > 0.62)) {
 		discard;

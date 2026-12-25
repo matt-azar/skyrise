@@ -9,10 +9,10 @@ const PICTURE := "res://art/textures/p86_leaves/%s.png"
 const TREES := "res://art/models/finale_rock/p86_trees.glb"
 const PLANTS := "res://data/finale/p86_plants.gz"
 const FLOATS := 16 ## For each plant.
-const FULL := 27.0 ## Meters within which a tree is drawn in full.
-const GRASS_FULL := 14.0
-const GRASS_ENDS := 62.0
-const FLOWERS_END := 44.0
+const FULL := 21.0 ## Meters within which a tree is drawn in full.
+const GRASS_FULL := 14.5
+const GRASS_ENDS := 50.0
+const FLOWERS_END := 42.0
 const KINDS: Array[String] = ["pine_a", "pine_b", "oak_a", "oak_b", "laurel", "bush_a", "bush_b"]
 const TRUNKS := {"pine_a": 0.36, "pine_b": 0.36, "oak_a": 0.55, "oak_b": 0.52, "laurel": 0.2}
 ## Where birds are at first: x, z. The first ones sit by the way, and leave when somebody comes near.
@@ -212,13 +212,13 @@ func _sow(map: Texture2D, top: float) -> void:
 		flower.set_shader_parameter(&"heads", load(PICTURE % "flowers"))
 		flower.set_shader_parameter(&"larger", larger)
 		_flower_paints.append(flower)
-	var meshes: Array[Mesh] = [_tuft(16, 2, 0.019, 0.36), _tuft(8, 1, 0.050, 0.44), _flower(true), _flower(false)]
+	var meshes: Array[Mesh] = [tuft(13, 2, 0.022, 0.36), tuft(9, 1, 0.044, 0.50), flower_mesh(true), flower_mesh(false)]
 	for patch: Array in _data.patches:
 		var is_grass := String(patch[0]) == "grass"
 		var count := int(patch[3])
 		var start := int(patch[4]) * FLOATS
 		for far: int in 2:
-			var part_of := count if far == 0 else (count * 2 / 3 if is_grass else count / 2)
+			var part_of := count if far == 0 else (count / 2 if is_grass else count * 3 / 4)
 			var many := MultiMesh.new()
 			many.transform_format = MultiMesh.TRANSFORM_3D
 			many.use_custom_data = true
@@ -239,7 +239,7 @@ func _sow(map: Texture2D, top: float) -> void:
 
 
 ## Blades that lean out from one root.
-func _tuft(blades: int, joints: int, wide: float, spread: float) -> Mesh:
+static func tuft(blades: int, joints: int, wide: float, spread: float) -> Mesh:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var dice := RandomNumberGenerator.new()
@@ -265,7 +265,7 @@ func _tuft(blades: int, joints: int, wide: float, spread: float) -> Mesh:
 
 
 ## Stem and leaves of height 1, and a head of size 1 round its root: the shader puts it on top.
-func _flower(near: bool) -> Mesh:
+static func flower_mesh(near: bool) -> Mesh:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var point := func(at: Vector3, uv: Vector2, head: float) -> void:

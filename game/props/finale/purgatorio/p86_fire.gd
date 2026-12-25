@@ -39,7 +39,7 @@ var _paint := ShaderMaterial.new()
 var _roar: AudioStreamPlayer3D
 var _low: AudioStreamPlayer3D
 var _hush: AudioStreamPlayer3D
-var _hand: MeshInstance3D
+var _hand: Node3D
 var _hand_paint := ShaderMaterial.new()
 var _raising: Tween
 var _time := 0.0
@@ -80,12 +80,16 @@ func _build() -> void:
 	for speaker: AudioStreamPlayer3D in [_roar, _low, _hush]:
 		speaker.play()
 	_hand_paint.shader = HAND
-	_hand = MeshInstance3D.new()
-	_hand.mesh = FinaleFigures.mesh("p86_hand")
-	_hand.material_override = _hand_paint
-	_hand.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_hand_paint.set_shader_parameter(&"at", Vector3(-0.155, 1.40, 0.592))
+	_hand = pivot(Vector3.ZERO)
 	_hand.visible = false
-	add_child(_hand)
+	var skin := MeshInstance3D.new()
+	skin.mesh = FinaleFigures.mesh("p86_hand")
+	skin.material_override = _hand_paint
+	skin.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# It was sculpted at the end of a whole arm. Here its palm is turned up, and its fingers away.
+	skin.transform = Transform3D(Basis(Vector3.UP, PI) * Basis(Vector3.BACK, 2.25), Vector3.ZERO) * Transform3D(Basis.IDENTITY, Vector3(0.16, -1.40, -0.54))
+	_hand.add_child(skin)
 	handle("Hold out a hand", Vector3(0.3, 1.4, 3.4), Vector3(-FRONT - 0.1, 1.2, P86Scene.arc(-FRONT)), func(_player: Player) -> void: _raise_hand(false))
 
 
