@@ -75,6 +75,9 @@ func _ready() -> void:
 		if view.has("act"): # A method of the finale's act and its arguments, to go to a moment of it.
 			FinaleAct.here(self).callv(view.act[0], (view.act as Array).slice(1))
 			await get_tree().create_timer(float(view.get("wait", 0.5))).timeout
+		if view.has("moment"): # Of an act that runs by itself: its `hold()` shows that.
+			FinaleAct.here(self).callv(&"hold", view.moment)
+			await get_tree().create_timer(0.6).timeout
 		if view.has("station"):
 			var station := game.floors.floor_root.get_node(NodePath(view.station)) as ActivityStation
 			if view.get("use", false):

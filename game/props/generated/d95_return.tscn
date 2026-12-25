@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 1842fa04e46f15d86134ed8d751e7178 as 60fcf52bd9e85b49aed7efa3782dbd4e
+
+[ext_resource type="Script" path="res://game/props/finale/paradiso/d95_return.gd" id="ext_1"]
+
+[node name="D95Return" type="StaticBody3D" unique_id=902811110]
+script = ExtResource("ext_1")

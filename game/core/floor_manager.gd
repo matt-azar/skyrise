@@ -655,6 +655,8 @@ func follow(player: Player) -> void:
 
 ## Call when the player can see the floor.
 func announce() -> void:
+	Visited.here = 0
+	Visited.remember(String(Building.stop_at(level).floor))
 	Visited.here = level
 	Facts.announce(&"floor_entered", str(level), {"floor": Building.stop_at(level).floor})
 	floor_entered.emit(level)
