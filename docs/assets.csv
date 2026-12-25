@@ -3509,6 +3509,63 @@ art/grand_library/children/quilt.webp,Crazy Quilt,https://www.clevelandart.org/a
 art/grand_library/children/flip.webp,Ned's flip-book,Made for Skyrise,Skyrise,Own work
 art/sounds/lib_children_*.ogg,Sounds of the children's room,Made for Skyrise,Skyrise,Own work
 art/voices/lib_children/*.ogg,Four tales read aloud with Kokoro 82M (Apache 2.0),Made for Skyrise,Skyrise,Own work; words public domain
+art/grand_library/bindery/ornaments/anchor.webp,"Device of Aldus Manutius, Venice, 1502",https://www.gutenberg.org/ebooks/25663,Aldus Manutius,Public domain
+art/grand_library/bindery/ornaments/olive.webp,"Device of Robert Estienne, Paris, 16th century",https://www.gutenberg.org/ebooks/25663,Robert Estienne,Public domain
+art/grand_library/bindery/ornaments/vine.webp,"Device of the Elzevirs, Leiden, 17th century",https://www.gutenberg.org/ebooks/25663,Isaac Elzevir,Public domain
+art/grand_library/bindery/ornaments/compasses.webp,"Device of Christopher Plantin, Antwerp, 16th century",https://www.gutenberg.org/ebooks/25663,Christopher Plantin,Public domain
+art/grand_library/bindery/ornaments/sunrise.webp,"Device of John Day, London, 16th century",https://www.gutenberg.org/ebooks/25663,John Day,Public domain
+art/grand_library/bindery/ornaments/caxton.webp,"Device of William Caxton, Westminster, 1487",https://www.gutenberg.org/ebooks/25663,William Caxton,Public domain
+art/grand_library/bindery/ornaments/time.webp,"Device of Guillaume Chaudiere, Paris, 16th century",https://www.gutenberg.org/ebooks/25663,Guillaume Chaudiere,Public domain
+art/grand_library/bindery/ornaments/squirrel.webp,"Device of David Nutt, London, 19th century",https://www.gutenberg.org/ebooks/25663,David Nutt,Public domain
+art/grand_library/bindery/ornaments/cat.webp,"Cat under a kitchen table, wood engraving",https://www.gutenberg.org/ebooks/60075,Thomas Bewick,Public domain
+art/grand_library/bindery/ornaments/hedgehog.webp,"Hedgehog on a map, wood engraving",https://www.gutenberg.org/ebooks/60075,Thomas Bewick,Public domain
+art/grand_library/bindery/ornaments/angler.webp,"Man by a river, wood engraving",https://www.gutenberg.org/ebooks/60075,Thomas Bewick,Public domain
+art/grand_library/bindery/ornaments/crow.webp,"Crow before a cottage, wood engraving",https://www.gutenberg.org/ebooks/60075,Thomas Bewick,Public domain
+art/grand_library/bindery/marble_peacock.webp,"Peacock marble, 1893",https://www.gutenberg.org/ebooks/41241,Josef Halfer,Public domain
+art/grand_library/bindery/marble_autumn.webp,"Peacock marble in red, 1893",https://www.gutenberg.org/ebooks/41241,Josef Halfer,Public domain
+art/grand_library/bindery/marble_bouquet.webp,"Bouquet marble, 1893",https://www.gutenberg.org/ebooks/41241,Josef Halfer,Public domain
+art/grand_library/bindery/marble_american.webp,"American marble, 1893",https://www.gutenberg.org/ebooks/41241,Josef Halfer,Public domain
+art/grand_library/bindery/marble_fancy.webp,"Fancy marble, 1893",https://www.gutenberg.org/ebooks/41241,Josef Halfer,Public domain
+art/grand_library/bindery/marble_vein.webp,"Gray vein marble, 1893",https://www.gutenberg.org/ebooks/41241,Josef Halfer,Public domain
+art/grand_library/bindery/marble_garnet.webp,"Dark red marble, 1893",https://www.gutenberg.org/ebooks/41241,Josef Halfer,Public domain
+art/grand_library/bindery/marble_stone.webp,"Olive marble, 1893",https://www.gutenberg.org/ebooks/41241,Josef Halfer,Public domain
+art/grand_library/bindery/print_plain.webp,"Page of The Story of the Glittering Plain, Kelmscott Press, 1894",https://www.gutenberg.org/ebooks/40250,William Morris and Walter Crane,Public domain
+art/grand_library/bindery/print_title.webp,"Title of The Story of the Glittering Plain, Kelmscott Press, 1894",https://www.gutenberg.org/ebooks/40250,William Morris,Public domain
+art/grand_library/bindery/print_troy.webp,"Title of The Recuyell of the Historyes of Troye, Kelmscott Press, 1892",https://www.gutenberg.org/ebooks/54476,William Morris,Public domain
+art/grand_library/bindery/print_caslon.webp,"Specimen of W. Caslon and Son, 1764",https://www.gutenberg.org/ebooks/54476,William Caslon,Public domain
+art/grand_library/bindery/print_alphabet.webp,"Alphabets of Caslon Oldstyle, 1917",https://www.gutenberg.org/ebooks/54476,Edmund G. Gress,Public domain
+art/grand_library/bindery/print_exhibition.webp,"Poster for an exhibition of American printing, 1916",https://www.gutenberg.org/ebooks/54476,Frederic W. Goudy,Public domain
+art/grand_library/bindery/print_printers.webp,"The printers, woodcut, 1564",https://www.gutenberg.org/ebooks/51034,Jost Amman,Public domain
+art/grand_library/bindery/print_press.webp,"Presswork and composition, woodcut, 1520",https://www.gutenberg.org/ebooks/51034,Jodocus Badius,Public domain
+art/grand_library/bindery/print_binder.webp,"The bookbinder, woodcut, 16th century",https://www.gutenberg.org/ebooks/44890,Jost Amman,Public domain
+art/grand_library/bindery/print_foundry.webp,"Caslon's type foundry, engraving, 1750",https://www.gutenberg.org/ebooks/54365,Unknown,Public domain
+art/grand_library/bindery/print_upper.webp,"Plan of the upper case, 1866",https://www.gutenberg.org/ebooks/56817,Thomas MacKellar,Public domain
+art/grand_library/bindery/print_lower.webp,"Plan of the lower case, 1866",https://www.gutenberg.org/ebooks/56817,Thomas MacKellar,Public domain
+art/grand_library/bindery/print_thumb.webp,"Thomas Bewick his mark, wood engraving",https://www.gutenberg.org/ebooks/60075,Thomas Bewick,Public domain
+art/sounds/lib_bindery_back.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_bar.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_bed.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_brush.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_chop.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_comb.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_crease.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_drawer.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_drop.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_knock.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_latch.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_lever.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_lid.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_needle.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_peg.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_roll.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_rub.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_screw.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_sheet.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_sort_0.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_sort_1.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_sort_2.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_stamp.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lib_bindery_stove.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
 art/fonts/garamond*.ttf,"EB Garamond, one weight (tools/library/type.py)",https://fonts.google.com/specimen/EB+Garamond,Georg Duffner and Octavio Pardo,SIL OFL 1.1
 art/fonts/symbols*.ttf,"Signs from Noto Sans Symbols and Noto Sans Math (tools/library/type.py)",https://fonts.google.com/noto/specimen/Noto+Sans+Symbols,The Noto Project Authors,SIL OFL 1.1
 art/fonts/hebrew.ttf,Hebrew letters from Frank Ruhl Libre (tools/library/type.py),https://fonts.google.com/specimen/Frank+Ruhl+Libre,Fontef,SIL OFL 1.1

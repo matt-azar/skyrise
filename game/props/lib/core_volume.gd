@@ -67,7 +67,7 @@ static func build(about: Dictionary) -> Node3D:
 	var tall := measure.y
 	var thick := measure.z
 	var color := LibBooks.cloth(about)
-	var style := absi(String(about.get("id", about.get("title", ""))).hash()) % 3 if thick > 0.014 else 0
+	var style := absi(String(about.get("id", about.get("title", ""))).hash()) % 3 if thick > 0.014 and not about.has("paper") else 0 # Marbled boards have a plain cloth back.
 	var cloth := "#%s r%s" % [color.to_html(false), "0.75" if style < 2 else "0.5"]
 	var hide := color.darkened(0.42) if color.get_luminance() > 0.05 else color.lightened(0.16)
 	var leather := cloth if style != 1 else "#%s r0.5" % hide.to_html(false)
@@ -135,7 +135,34 @@ static func build(about: Dictionary) -> Node3D:
 	front.width = wide * 0.72 / front.pixel_size
 	front.transform = Transform3D(Basis(Vector3.RIGHT, -PI / 2.0), Vector3(wide * (0.03 if style == 1 else 0.0), thick + 0.0009, -tall * 0.2))
 	root.add_child(front)
+	if about.has("paper"):
+		_quarter(root, front, measure, LibBinderyPaper.of(String(about.paper)))
 	return root
+
+
+## Boards covered in marbled paper up to the cloth of the back, with the title on a label.
+static func _quarter(root: Node3D, front: Label3D, measure: Vector3, paint: Material) -> void:
+	var strip := measure.x * 0.24 # Of cloth.
+	for side: float in [1.0, -1.0]:
+		var quad := PlaneMesh.new()
+		quad.size = Vector2(measure.x - strip, measure.y)
+		quad.material = paint
+		var sheet := MeshInstance3D.new()
+		sheet.mesh = quad
+		sheet.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+		sheet.transform = Transform3D(Basis(Vector3.BACK, 0.0 if side > 0.0 else PI), Vector3(strip / 2.0, measure.z + 0.0004 if side > 0.0 else -0.0004, 0))
+		root.add_child(sheet)
+	front.width = measure.x * 0.6 / front.pixel_size
+	front.position.x = strip / 2.0
+	front.modulate = Color("2a2018")
+	front.position.y = measure.z + 0.0012
+	var lines := ceili(front.font.get_string_size(front.text, HORIZONTAL_ALIGNMENT_LEFT, -1, front.font_size).x / front.width)
+	var label := Ironwork.box(Vector3(measure.x * 0.66, 0.0006, 0.014 + lines * 0.0185), 0.0, "#e4d9bd r0.9")
+	var patch := MeshInstance3D.new()
+	patch.mesh = label
+	patch.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+	patch.position = Vector3(strip / 2.0, measure.z + 0.0007, front.position.z)
+	root.add_child(patch)
 
 
 ## A rounded piece of the back, `along` long, bulging out toward -X.
