@@ -189,7 +189,8 @@ void fragment() {
 		float near_out = abs(r - 21.69);
 		float post = kind == 0 ? length(vec2(u, min(near_in, near_out))) : length(vec2(abs(u) - 1.44, min(min(abs(r - 21.30), abs(r - 21.53)), abs(r - 21.75))));
 		float side_post = kind == 0 ? length(vec2(abs(u) - 1.49, min(abs(r - 21.30), abs(r - 21.75)))) : 9.0;
-		float on_post = max(step(post, 0.17), step(side_post, 0.112)) * step(kind == 0 ? 0.556 : 0.02, y);
+		// The pier stands close behind a side column, but the slab on its capital is wider.
+		float on_post = max(step(post, 0.17), step(side_post, y > spring - 0.06 ? 0.17 : 0.112)) * step(kind == 0 ? 0.556 : 0.02, y);
 		gold = max(gold, on_post * step(low, y) * step(y, spring + 0.005));
 		gold = max(gold, on_post * step(y, foot));
 		// The pair in the middle is turned from lapis.
@@ -203,13 +204,13 @@ void fragment() {
 		if (kind == 0 && y > 2.6) {
 			float flower = length(vec2(u, y - 3.36));
 			gold = max(gold, step(0.33, flower) * step(flower, 0.45) * step(face, 0.1));
-			if (flower < 0.33) { // Through the flower the stone is gilded.
+			if (flower < 0.33) { // The flower is gilded all through.
 				gold = 1.0;
-				calm = 0.75;
+				calm = 0.30;
 			}
 			float small = length(vec2(abs(u) - 1.05, y - 3.72));
-			gold = max(gold, step(small, 0.095));
-			lapis = max(lapis, step(small, 0.20) * step(0.095, small) * step(0.02, face) * step(face, 0.09));
+			gold = max(gold, max(step(small, 0.092), step(abs(small - 0.15), 0.028)));
+			lapis = max(lapis, step(small, 0.13) * step(0.092, small));
 		}
 		if (y > 2.0 && y < 4.03 && abs(n.z) > 0.6 && gold < 0.5 && lapis < 0.5 && face < 0.03) { // Between the arches, thin gold leaves on the bare stone.
 			cut = texture(strips, vec3(a / BAY * 0.75 + 0.25, 1.0 - (y - 2.36) / 1.7, 2.0));
