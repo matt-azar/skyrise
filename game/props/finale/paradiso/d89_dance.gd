@@ -29,6 +29,7 @@ var answer: Array[Vector4] = []
 
 var _paints: Array[ShaderMaterial] = []
 var _ground: ShaderMaterial
+var _disc: MeshInstance3D # The great rose lies on it.
 var _floor: ShaderMaterial
 var _speeds: Array[float] = []
 var _beat := 0.0
@@ -145,6 +146,7 @@ func _send() -> void:
 		var there := smoothstep(0.85, 1.0, state[i].y)
 		panes.append(Vector4(color[i].x, color[i].y, color[i].z, there * (1.0 + state[i].z)))
 	_ground.set_shader_parameter(&"panes", panes)
+	_disc.visible = _drawn > 0.0 or _whole > 0.0
 	_ground.set_shader_parameter(&"drawn", _drawn)
 	_ground.set_shader_parameter(&"whole", _whole)
 	_ground.set_shader_parameter(&"beat", _beat)
@@ -219,6 +221,7 @@ func _add_rose() -> void:
 	disc.position = ROSE_AT + Vector3(0, 0, -0.12)
 	disc.rotation.x = atan(0.17 / 0.985)
 	add_child(disc)
+	_disc = disc
 
 
 ## A band of `steps` pieces. UV.x runs along it.

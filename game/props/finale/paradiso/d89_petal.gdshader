@@ -50,8 +50,17 @@ void fragment() {
 	float lip = seen.b;
 	vec3 w = pow(abs(n), vec3(4.0));
 	w /= w.x + w.y + w.z;
-	float cloud = dot(grain3(at / 6.0 + chance * 3.0, w), vec3(0.333));
-	float fine = dot(grain3(at / 1.3, w), vec3(0.333));
+	float cloud;
+	float fine;
+	bool low = finale_detail < 0.25;
+	if (low) { // The grain laid along the petal takes two looks at the picture instead of six.
+		vec2 sheet = vec2(u * wide, v * tall);
+		cloud = dot(texture(stone_grain, sheet / 6.0 + chance * 3.0).rgb, vec3(0.333));
+		fine = dot(texture(stone_grain, sheet.yx / 1.3).rgb, vec3(0.333));
+	} else {
+		cloud = dot(grain3(at / 6.0 + chance * 3.0, w), vec3(0.333));
+		fine = dot(grain3(at / 1.3, w), vec3(0.333));
+	}
 
 	// Alabaster: wine at the root, rose, blush, and almost white where it is thinnest.
 	float up = v + (cloud - 0.5) * 0.35 + (chance - 0.5) * 0.08;
@@ -99,8 +108,8 @@ void fragment() {
 	vec3 light = finale_light(at, n, sqrt(max(open, 0.0)), vec2(open, seen.g * cover), 0.35);
 	light *= mix(vec3(0.22, 0.13, 0.52), vec3(1.0), smoothstep(0.25, 1.0, open)); // Lapis and wine in the shade.
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
-	vec3 mirrored = surroundings(reflect(-view, n));
 	float edge = pow(1.0 - clamp(dot(n, view), 0.0, 1.0), 3.0);
+	vec3 mirrored = low && gilt < 0.05 && edge < 0.1 ? vec3(0.4, 0.2, 0.18) : surroundings(reflect(-view, n));
 
 	vec3 through = stone * stone * inner * (0.04 + 0.80 * thin + 0.30 * smoothstep(0.45, 1.0, v)) * (1.0 - vein * 0.6 - hair * 0.5) * mix(0.55, 1.0, cover);
 	light *= 0.72 + 0.5 * v; // More comes from the open sky than from below.
