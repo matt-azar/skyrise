@@ -8,6 +8,7 @@ func _ready() -> void:
 	var scene := P86Scene.of(self)
 	var marble := FinaleFigures.stone(Color("#e6ddd0"), 0.55, 0.0, 0.2)
 	marble.set_shader_parameter(&"rim", 0.22)
+	marble.set_shader_parameter(&"glow", Color("#3b3c42")) # The side away from the fire is still white marble.
 	marble.set_shader_parameter(&"seen", Vector2(1.0, 0.6))
 	marble.set_shader_parameter(&"shine", 0.10)
 	for row: Array in [["p86_angel", -9.6, 2.1, 35.0, 1.12], ["p86_dante", -11.9, -1.45, 82.0, 1.0], ["p86_virgil", -10.7, -2.55, 140.0, 1.0]]:

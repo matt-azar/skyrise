@@ -140,6 +140,10 @@ func _paint_ground(map: Texture2D, top: float) -> void:
 	ground.set_shader_parameter(&"water", top - P86Scene.TOP + float(_data.water))
 	ground.set_shader_parameter(&"earth", load("res://art/textures/rome_earth/color.jpg"))
 	ground.set_shader_parameter(&"pebbles", load("res://art/textures/p86_pebbles/color.jpg"))
+	var dry := ground.duplicate() as ShaderMaterial
+	dry.set_shader_parameter(&"water", -1000.0)
+	for crag: MeshInstance3D in _scene.crags:
+		crag.material_override = dry
 
 
 func _plant_trees() -> void:

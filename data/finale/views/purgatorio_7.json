@@ -169,7 +169,7 @@
 		"pitch": 8
 	},
 	{
-		"name": "purgatorio_7_top_day",
+		"name": "purgatorio_7_stairhead",
 		"level": 86,
 		"finale": true,
 		"at": [
@@ -402,16 +402,16 @@
 		"done": true
 	},
 	{
-		"name": "purgatorio_7_fire_27",
+		"name": "purgatorio_7_canto_27",
 		"level": 86,
 		"finale": true,
 		"at": [
-			3.406,
+			9.648,
 			1.67,
-			20.152
+			20.213
 		],
-		"yaw": -110,
-		"pitch": -4
+		"yaw": 48,
+		"pitch": 0
 	},
 	{
 		"name": "purgatorio_7_back_west",

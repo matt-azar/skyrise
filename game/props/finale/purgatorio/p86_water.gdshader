@@ -53,8 +53,8 @@ void fragment() {
 	float glitter = (pow(glint, 420.0) * 1.8 * fine + pow(glint, 40.0) * 0.10) * sun_bright * ground.r;
 	float shade = 1.0 - smoothstep(0.25, 0.8, ground.r * 0.65 + ground.b * 0.35);
 	float middle_ = 1.0 - smoothstep(0.35, 1.0, abs(along.x));
-	float body = mix(0.05, 0.62, shade) * middle_ + 0.05;
-	vec3 deep = brown.rgb * (finale_sky.rgb * 0.9 + finale_key_b_color.rgb * (0.10 + ground.r * 0.25));
+	float body = mix(0.16, 0.62, shade) * middle_ + 0.05;
+	vec3 deep = mix(vec3(0.05, 0.13, 0.11), brown.rgb, shade) * (finale_sky.rgb * 0.9 + finale_key_b_color.rgb * (0.10 + ground.r * 0.25));
 	float woke = exp(-pow((along.y - silver_at) / 2.2, 2.0)) + 0.35 * smoothstep(silver_at, silver_at - 3.0, along.y) * smoothstep(silver_at - 40.0, silver_at - 5.0, along.y);
 	float edge = 1.0 - smoothstep(0.86, 1.0, abs(along.x) + (h - 0.5) * 0.1);
 	float covers = clamp(1.0 - (1.0 - mirrors) * (1.0 - body), 0.0, 1.0);

@@ -136,12 +136,12 @@ def terrace(p):
     cliff = r + HALF + 0.35 * wave + lean
     # Seen from the garden the mountain ends here in a broken crest, lower toward the garden.
     crest = 17.5 + 1.5 * np.sin(x * 0.21) - 4.2 * np.clip((x - 13) / 13, 0, 1) - 0.62 * np.maximum(-(r + HALF) - 4.5, 0) + 2.0 * noise(p * [1, 0.1, 1], 5.0, 7, 3)
-    cliff = np.maximum(cliff, (y - np.maximum(crest, 7.0)) * 0.8)
+    far, high, went = along(STAIR_LINE, p)
+    crest = np.maximum(crest, high + 2.3 + 0.5 * np.sin(went * 1.3) - 0.9 * np.maximum(far - 2.7, 0))
     ledge = np.maximum((y - 0.0) * 0.95, r - HALF - 0.25 * np.sin(x * 1.3) - 0.3 * np.sin(x * 0.47 + 2) + 0.22 * np.minimum(y, 0))
     # Past the fire a shoulder of the mountain closes the view, with the stair cut into it.
     shoulder = np.maximum(np.maximum(r - HALF - 1.5 + 0.10 * y, 13.4 - 0.12 * y - x), y - (14.6 + 0.9 * np.sin(x * 0.7) - 0.9 * np.maximum(x - 29, 0)))
-    mass = broken(p, join(cliff, shoulder, k=1.0), 3)
-    far, high, went = along(STAIR_LINE, p)
+    mass = broken(p, np.maximum(join(cliff, shoulder, k=1.0), (y - np.maximum(crest, 7.0)) * 0.8), 3)
     wide = 1.75 + 0.10 * np.maximum(y - high, 0) + 0.25 * np.sin(went * 0.7)
     cleft = -broken(p, -np.maximum(far - wide, high - RAMP[0] - y), 13, 0.55)
     cleft = np.maximum(cleft, high - RAMP[0] - y)

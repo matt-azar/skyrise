@@ -51,7 +51,7 @@ void fragment() {
 	color = mix(rock, color, green);
 	float under = smoothstep(water + 0.10, water - 0.05, place.y) * smoothstep(0.2, 0.6, n.y);
 	vec3 stones = texture(pebbles, place.xz / 2.1, 0.8).rgb;
-	stones = mix(vec3(dot(stones, vec3(0.333))), stones, 0.7) * 0.6 + 0.12; // Wet, and seen through water that hides nothing.
+	stones = mix(vec3(dot(stones, vec3(0.333))), stones, 0.7) * 0.85 + 0.12; // Wet, and seen through water that hides nothing.
 	color = mix(color, stones * vec3(0.78, 0.66, 0.46), under);
 	vec3 bent = normalize(n + vec3(mix(rock_bump.x, bump.x, green), 0.0, mix(rock_bump.y, bump.y, green)) * depth);
 	float sunny = seen.r * COLOR.b;

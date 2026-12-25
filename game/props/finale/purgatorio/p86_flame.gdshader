@@ -58,7 +58,7 @@ void fragment() {
 	float edge_of = clamp(length(vec2(dFdx(hot), dFdy(hot))) * 22.0, 0.0, 1.0);
 	hot *= 1.0 - close_ * 0.16 * (1.0 - edge_of);
 	vec3 color = low * smoothstep(0.03, 0.42, hot) * 0.75 + mid * smoothstep(0.30, 0.72, hot) * 0.85 * (1.0 - 0.6 * before) + high * smoothstep(0.66, 1.05, hot) * mix(1.45, 0.8, close_) * (1.0 - 0.9 * before);
-	color *= mix(1.0, 0.8, close_);
+	color *= mix(1.0, 0.25 + 0.7 * smoothstep(0.12, 0.85, hot), close_);
 	float near = smoothstep(0.15, 0.9, -VERTEX.z); // Nobody sees where a sheet is cut by the eye.
 	ALBEDO = color * bright * near;
 	ALPHA = smoothstep(0.03, 0.4, hot) * cover * near;
