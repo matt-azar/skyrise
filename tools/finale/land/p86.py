@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """86, the fire and the garden: a terrace at night, a stair in a cleft, and the top of the mountain.
 
-  tools/finale/land/p86.py [terrace] [stair] [garden] [skirts] [hall]
+  tools/finale/land/p86.py [crags] [terrace] [stair] [garden] [skirts] [hall]
 
 What stands in the garden comes from tools/finale/p86_garden.py. See docs/divine_comedy.md.
 """
@@ -47,6 +47,12 @@ BEASTS = {"man": (87.6, -1.7), "lion": (87.6, 7.7), "ox": (99.2, 7.9), "eagle": 
 ROUND = [(95.4, -4.4, 1.25, 3), (94.8, 9.9, 1.45, 4)] # Those who dance: the middle of each ring, how wide it is and how many.
 LAST = [(102.0, 1.6), (102.0, 3.4), (104.0, 0.9), (104.0, 2.3), (105.4, 0.4), (105.6, 1.8), (107.4, 1.6)]
 
+# The garden breaks off toward the sun. What the bays bit out of its edge: x, z and how wide.
+BAYS = [(131.0, 9.6, 9.0), (131.0, -15.5, 12.5)]
+MOUND = 0.9 # How far the ground rises to the arch, under steps that stand round it.
+LEDGES = [4.6, 4.15, 3.7, 3.25, 2.8, 2.35] # Their edges, from the arch.
+# Needles of rock that the garden has lost, with grass still on them: x, z, height, width.
+CRAGS = [(130.8, -11.5, 11.4, 2.7), (137.6, -8.0, 7.6, 2.0), (133.4, 8.4, 10.6, 2.3), (141.0, 4.6, 5.2, 2.6), (126.0, -20.0, 10.2, 2.9), (144.0, -15.0, 3.0, 3.0)]
 OUTLINE = (81.0, -3.0, 47.0, 41.0) # Its middle and half its size.
 
 
@@ -128,7 +134,9 @@ def terrace(p):
     # The cliff leans back in great steps.
     lean = 0.10 * np.maximum(y, 0) + 0.85 * np.clip((y - 6.2 + wave) / 0.5, 0, 1) + 1.2 * np.clip((y - 11.5 - wave) / 0.6, 0, 1)
     cliff = r + HALF + 0.35 * wave + lean
-    cliff = np.maximum(cliff, y - 17.5 - 1.5 * np.sin(x * 0.21))
+    # Seen from the garden the mountain ends here in a broken crest, lower toward the garden.
+    crest = 17.5 + 1.5 * np.sin(x * 0.21) - 4.2 * np.clip((x - 13) / 13, 0, 1) - 0.62 * np.maximum(-(r + HALF) - 4.5, 0) + 2.0 * noise(p * [1, 0.1, 1], 5.0, 7, 3)
+    cliff = np.maximum(cliff, (y - np.maximum(crest, 7.0)) * 0.8)
     ledge = np.maximum((y - 0.0) * 0.95, r - HALF - 0.25 * np.sin(x * 1.3) - 0.3 * np.sin(x * 0.47 + 2) + 0.22 * np.minimum(y, 0))
     # Past the fire a shoulder of the mountain closes the view, with the stair cut into it.
     shoulder = np.maximum(np.maximum(r - HALF - 1.5 + 0.10 * y, 13.4 - 0.12 * y - x), y - (14.6 + 0.9 * np.sin(x * 0.7) - 0.9 * np.maximum(x - 29, 0)))
@@ -175,8 +183,8 @@ def terrace(p):
     return gate_rock(p, d, at, 90 + np.degrees(a), 0.0, wide=3.4, tall=5.2, seed=8)
 
 
-def outline(p):
-    """How far a place is beyond the rim of the garden."""
+def outline(p, whole=False):
+    """How far a place is beyond the rim of the garden, or beyond the one it had before the bays."""
     x, _, z = p.T
     mx, mz, a, b = OUTLINE
     u, v = np.abs(x - mx) / a, np.abs(z - mz) / b
@@ -184,7 +192,12 @@ def outline(p):
     far = (u ** 2.6 + v ** 2.6) ** (1 / 2.6) - 1 - 0.035 * np.sin(turn * 7 + 1) - 0.025 * np.sin(turn * 13)
     # A tongue of rock runs out toward the sun.
     tongue = np.maximum(np.abs(z + 1.0) - 3.2 + 0.25 * np.maximum(x - 127, 0), np.maximum(120 - x, x - 131.5))
-    return np.minimum(far * min(a, b), tongue)
+    far = far * min(a, b)
+    if not whole:
+        tongue = np.maximum(np.hypot((x - 125.5) / 1.25, z + 1.0) - 4.6 - 0.5 * np.sin(turn * 90), 118 - x)
+        for bx, bz, wide in BAYS:
+            far = np.maximum(far, wide + 0.9 * np.sin(np.arctan2(z - bz, x - bx) * 5) + 0.4 * np.sin(np.arctan2(z - bz, x - bx) * 11) - np.hypot(x - bx, z - bz))
+    return np.minimum(far, tongue)
 
 
 def ground(p):
@@ -195,9 +208,10 @@ def ground(p):
     rise = 0.55 * noise(flat, 17, 71, 2) + 0.12 * noise(flat, 5, 72, 2)
     rise += 1.9 * np.exp(-((x - 74) / 20) ** 2 - ((z + 34) / 11) ** 2) + 1.5 * np.exp(-((x - 92) / 18) ** 2 - ((z - 34) / 9) ** 2)
     level_ = np.clip((way - 2.6) / 6, 0, 1) * np.clip((np.hypot(x - 35, z - 1.6) - 3) / 8, 0, 1) * np.clip((np.hypot(x - 125, z + 1) - 4) / 7, 0, 1)
-    rise *= level_ * level_ * (3 - 2 * level_)
+    rise = np.maximum(rise, -0.04) * level_ * level_ * (3 - 2 * level_) # Lower than this it would be the bed of a stream.
     cut_ = np.where(way < 1.95, BED * (0.5 + 0.5 * np.cos(np.pi * np.clip(way / 1.95, 0, 1))) ** 0.8, 0)
     basin = np.hypot(x - 112.5, z - 11.5)
+    rise += MOUND * np.clip((LEDGES[0] + 0.25 - np.hypot(x - 124, z + 1)) / (LEDGES[0] - LEDGES[-1]), 0, 1) - 0.17 * (np.hypot(x - 124, z + 1) < 4.5)
     return TOP + rise - cut_ - 0.1 * np.exp(-(basin / 2.5) ** 2)
 
 
@@ -210,12 +224,24 @@ def garden(p):
         q = p[edge]
         # Rock comes through the grass along the rim.
         rocks = np.maximum(np.abs(beyond[edge] + 0.9) - 0.8, q[:, 1] - TOP - 0.15 - 1.1 * noise(q * [1, 0.15, 1], 4.0, 81, 2))
-        gap = np.minimum(np.abs(q[:, 2] + 1) - 3.6, 9.0) * np.where(q[:, 0] > 110, 1, 0) + np.where(q[:, 0] > 110, 0, 9)
+        gap = np.minimum(np.abs(q[:, 2] + 1) - 3.6, 9.0) * np.where(q[:, 0] > 104, 0, 1) + np.where(q[:, 0] > 104, 0, 9)
         gap = np.minimum(gap, np.hypot(q[:, 0] - 35, q[:, 2] - 1.6) - 3.2)
         rocks = np.maximum(rocks, -gap)
         side = np.where(q[:, 1] < TOP - 0.25, rough(tilted(q), d[edge], 0.8, 3.0, 83, beds=1.4), d[edge])
         d[edge] = np.minimum(side, rough(q, rocks, 0.35, 1.6, 85, 3))
     return np.where(x < 34.2, np.maximum(d, 34.2 - x), d)
+
+
+def crags(p):
+    """What has already broken away stands before the rim, each piece a little lower and farther out."""
+    x, y, z = p.T
+    d = np.full(len(p), 9.0)
+    for i, (cx, cz, high, wide) in enumerate(CRAGS):
+        down = np.maximum(high - y, 0)
+        lean = 0.04 * down
+        near = np.maximum(np.maximum(np.abs(x - cx + lean) * 0.9 + np.abs(z - cz) * 0.35, np.abs(z - cz) * 0.95) - wide * (0.80 + 0.09 * down ** 0.8), (y - high - 0.12 * (x - cx) - 0.25 * noise(p, 1.6, 90 + i, 2)) * 0.9)
+        d = np.minimum(d, near)
+    return broken(p, d, 97, 0.62) - 0.25
 
 
 def solid(name, place, bounds, cell, faces):
@@ -332,7 +358,7 @@ def hall_solid(p):
 
 
 if __name__ == "__main__":
-    asked = sys.argv[1:] or ["terrace", "stair", "garden", "skirts", "hall"]
+    asked = sys.argv[1:] or ["crags", "terrace", "stair", "garden", "skirts", "hall"]
     T, G = ((-52, -11, -8), (39, 19.5, 33)), ((33.6, 3, -50), (137, 17, 46))
     if "terrace" in asked:
         carve("p86_terrace", terrace, T, cell=0.27, keys=KEYS, faces=110000, solid=100, paint=lambda p, n: np.clip(1.2 - n[:, 1] * 0.75 + 0.5 * noise(p, 2.2, 5, 3), 0, 1))
@@ -340,6 +366,8 @@ if __name__ == "__main__":
         v, f = solid("p86_terrace", terrace, T, 0.35, 36000)
         RAMP[0] = 0.3
         write("p86_terrace_solid", [("solid", v, None, None, f)])
+    if "crags" in asked:
+        carve("p86_crags", crags, ((117, -12, -26), (149, 13.5, 17)), cell=0.36, keys=[Key(GLOW, 34, 0.2), KEYS[1]], faces=15000, solid=200, chunk=1000, paint=lambda p, n: np.clip((n[:, 1] - 0.6) * 5 + 0.5 * noise(p, 1.4, 8, 2), 0, 1) * (p[:, 1] > 2))
     if "stair" in asked:
         v, n, c, f = stair()
         write("p86_stair", [("part_0", v, n, c, f)])
@@ -352,6 +380,19 @@ if __name__ == "__main__":
         skirt("p86_skirt_night", round_, -8.5, (-75, 75), (0.35, 0.5))
         mx, mz, a_, b_ = OUTLINE
         oval = lambda a, o: (mx + np.sign(np.cos(a)) * np.abs(np.cos(a)) ** 0.77 * (a_ - 1.0 + o), mz + np.sign(np.sin(a)) * np.abs(np.sin(a)) ** 0.77 * (b_ - 1.0 + o))
-        skirt("p86_skirt_day", oval, 6.0, (-180, 180), (0.0, 1.0), 150)
+        ways = np.linspace(-np.pi, np.pi, 1441)
+        flat = np.array([oval(a, 0) for a in ways])
+        flat = flat - [mx, mz]
+        reach = []
+        for (dx, dz), long in zip(flat, np.hypot(*flat.T)): # Below the bays the mountain steps back as well.
+            t = np.linspace(0.6, 1.3, 260)
+            out_ = outline(np.column_stack([mx + dx * t, np.zeros(260), mz + dz * t]))
+            reach.append(long * t[np.argmax(out_ > 0)] - 1.6)
+        ways_ = np.arctan2(flat[:, 1], flat[:, 0])
+        order = np.argsort(ways_)
+        def edge(a, o):
+            far = np.interp(np.arctan2(np.sin(a), np.cos(a)), ways_[order], np.array(reach)[order]) + o
+            return mx + np.cos(a) * far, mz + np.sin(a) * far
+        skirt("p86_skirt_day", edge, 6.0, (-180, 180), (0.0, 1.0), 220)
     if "hall" in asked:
         carve("p86_hall", hall, ((-6.6, 0, 13.5), (6.6, 8.6, 26)), cell=0.13, keys=[], faces=26000, solid=200, chunk=1000)

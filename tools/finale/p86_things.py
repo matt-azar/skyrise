@@ -346,6 +346,75 @@ def arch():
     finish("arch", [(stone, 0.0), (trimesh.util.concatenate(vine), 1.0)], 1.8)
 
 
+def ruin(high, seed, whole=False):
+    """What is left of a column: Dante says that those who sang of the golden age dreamed of this place.
+    It is fluted, and broken off at a slant. A whole one keeps its capital."""
+    def place(p):
+        x, y, z = p.T
+        r, turn = np.hypot(x, z), np.arctan2(x, z)
+        wide = 0.40 - 0.018 * y + 0.05 * np.exp(-((y - 0.42) / 0.10) ** 2)
+        d = r - wide + 0.028 * np.abs(np.cos(turn * 10)) ** 0.6 * np.clip((y - 0.55) / 0.1, 0, 1)
+        top = high + 0.0 if whole else high + 0.45 * x + 0.25 * z + 0.55 * noise(p * [1, 0.3, 1], 0.5, seed, 3)
+        d = np.maximum(d, (y - top) * 0.8)
+        for at, out, thick in ((0.30, 0.50, 0.07), (0.44, 0.46, 0.045)):
+            d = np.minimum(d, np.hypot(np.maximum(r - out + thick, 0), y - at) - thick)
+        d = np.minimum(d, box(p, (-0.56, -0.3, -0.56), (0.56, 0.22, 0.56), 0.03))
+        if whole:
+            d = np.minimum(d, np.maximum(r - 0.36 - 0.16 * np.clip((y - high + 0.35) / 0.3, 0, 1) ** 2, np.abs(y - high + 0.15) - 0.2))
+            d = np.minimum(d, box(p, (-0.56, high + 0.02, -0.56), (0.56, high + 0.18, 0.56), 0.03))
+        crack = np.abs(noise(p, 0.9, seed + 5, 2)) # The weather has opened its veins.
+        return np.maximum(d + 0.02 * np.exp(-(crack / 0.02) ** 2) + 0.012 * noise(p, 0.3, seed + 1, 3), -0.3 - y)
+    stone = carved(place, (-0.7, -0.3, -0.7), (0.7, high + 0.7, 0.7), 0.03, 7000)
+    dice = np.random.default_rng(seed)
+    vine = []
+    start = dice.uniform(0, 6.28)
+    for i in range(int(95 * high)):
+        y = dice.uniform(0, 1) ** 1.3 * (high - 0.1)
+        a = start + y * 1.5 + dice.normal(0, 0.28 + 0.25 * np.exp(-y))
+        out = np.array([np.sin(a), 0, np.cos(a)])
+        vine.append(leaf(out * (0.40 - 0.018 * y) + [0, y, 0], out * 0.5 + [dice.normal(0, 0.5), dice.normal(-0.1, 0.6), dice.normal(0, 0.5)], out + [0, 0.2, 0], dice.uniform(0.12, 0.21), 0.10, 0.4))
+    return stone, trimesh.util.concatenate(vine)
+
+
+def columns():
+    """Three that stand, and a drum that fell."""
+    for name, high, seed, whole in (("column_0", 3.6, 41, True), ("column_1", 2.3, 47, False), ("column_2", 1.15, 53, False)):
+        stone, vine = ruin(high, seed, whole)
+        finish(name, [(stone, 0.0), (vine, 1.0)], high)
+
+    def place(p):
+        x, y, z = p.T
+        r, turn = np.hypot(y - 0.33, z), np.arctan2(y - 0.33, z)
+        d = np.maximum(r - 0.36 + 0.028 * np.abs(np.cos(turn * 10)) ** 0.6, np.abs(x) - 0.75 - 0.22 * noise(p, 0.5, 3, 2) * np.sign(x))
+        return d + 0.012 * noise(p, 0.3, 8, 3)
+    finish("drum", [(carved(place, (-1.2, -0.2, -0.6), (1.2, 0.9, 0.6), 0.03, 4000), 0.0)], 0.8)
+
+
+def ledges():
+    """The steps that go up to the arch from the garden, round it, and the worn floor under it."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("land86", HERE / "land/p86.py")
+    land = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(land)
+    rise = land.MOUND / len(land.LEDGES)
+    def place(p):
+        x, y, z = p.T # +Z looks back at the garden.
+        r, turn = np.hypot(x, z), np.arctan2(x, z)
+        d = np.full(len(p), 9.0)
+        for i, out in enumerate(land.LEDGES):
+            joint = np.abs(((turn / (2 * np.pi) * (22 - 2 * i) + i * 0.37) % 1) - 0.5) * 2 * np.pi * out / (22 - 2 * i)
+            step = np.maximum(r - out - 0.05 * noise(p * [1, 0, 1], 0.8, 20 + i, 2), y - (i + 1) * rise - 0.018 * noise(p * [1, 0, 1], 1.1, 30 + i, 2) - 0.02)
+            step = np.where(r > out - 0.5, step + 0.03 * np.exp(-(joint / 0.022) ** 2), step)
+            d = np.minimum(d, step)
+        # Slabs lie on the last one.
+        a, b = (x + 0.15 * np.sin(z)) / 0.95, z / 0.8
+        b = b + 0.5 * (np.floor(a) % 2)
+        gap = np.minimum(np.abs((a % 1) - 0.5) * -1 + 0.5, np.abs((b % 1) - 0.5) * -1 + 0.5) * 0.85
+        d = np.where(r < land.LEDGES[-1] - 0.3, d + 0.025 * np.exp(-(gap / 0.025) ** 2), d)
+        return np.maximum(np.maximum(d, -0.35 - y), -z - 2.6 + 0.3 * noise(p, 0.9, 40, 2))
+    finish("ledges", [(carved(place, (-4.9, -0.4, -3.1), (4.9, 1.05, 4.9), 0.042, 26000), 0.0)], 5.0)
+
+
 def bench():
     def place(p):
         x, y, z = p.T
@@ -385,7 +454,7 @@ def bird():
     finish("bird", parts)
 
 
-MAKERS = {f.__name__: f for f in (griffin, lion, ox, eagle, man_wings, car, candlestick, fountain, arch, bench, steps, bird)}
+MAKERS = {f.__name__: f for f in (griffin, lion, ox, eagle, man_wings, car, candlestick, fountain, arch, columns, ledges, bench, steps, bird)}
 
 if __name__ == "__main__":
     for name in [a for a in sys.argv[1:] if not a.startswith("--")] or MAKERS:

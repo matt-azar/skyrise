@@ -478,9 +478,18 @@ func _furnish() -> void:
 	var arch := _spot("arch")
 	marble = _enamel(Color("#f0e7da"), 0.25)
 	marble.set_shader_parameter(&"gold", Color("#3f6a24")) # Ivy.
+	arch.origin.y = P86Scene.TOP + P86Scene.MOUND
 	_put(_thing("arch"), arch.translated_local(Vector3(0, -0.04, 0)), marble)
 	for side: float in [-1.36, 1.36]:
 		_garden.stop(arch.translated_local(Vector3(side, 1.5, 0)).origin, 0.36, 3.2)
+	var rim := _enamel(Color("#e9dfd0"), 0.12)
+	rim.set_shader_parameter(&"gold", Color("#3f6a24"))
+	_put(_thing("ledges"), Transform3D(arch.basis, Vector3(arch.origin.x, P86Scene.TOP, arch.origin.z)), rim)
+	# Those who sang of the golden age "dreamed of this place", and what they built has fallen here.
+	for row: Array in [["column_0", 119.6, -7.2, 40.0, 0.5, 4.0], ["column_1", 119.4, 4.9, 200.0, 0.5, 2.8], ["column_2", 115.8, -8.6, 100.0, 0.5, 1.6], ["drum", 116.6, 4.2, 62.0, 0.55, 0.7], ["drum", 120.9, -5.5, -28.0, 0.55, 0.7], ["column_2", 121.8, 21.6, 10.0, 0.5, 1.6]]:
+		var place := _at(row[1], row[2], row[3])
+		_put(_thing(row[0]), place.translated_local(Vector3(0, -0.06, 0)), rim)
+		_garden.stop(place.origin + Vector3.UP * float(row[5]) / 2.0, row[4], row[5])
 	var stones: Array[Transform3D] = []
 	for i: int in (_data.steps as Array).size():
 		var step: Array = _data.steps[i]

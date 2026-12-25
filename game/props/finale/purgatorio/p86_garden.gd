@@ -300,6 +300,7 @@ func _let_flow(map: Texture2D, top: float) -> void:
 		paint_.set_shader_parameter(&"top", top)
 		var stream := part(_ribbon(line_of(row[0]), row[2]), Vector3(0, float(_data.water), 0), _scene.day)
 		stream.material_override = paint_
+		PurgatorioHeavens.of(self).mirror(paint_)
 		stream.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	eunoe.set_shader_parameter(&"silver", Color("#ffe2a0"))
 
@@ -486,17 +487,17 @@ func _solid(shape: Shape3D, place: Transform3D) -> void:
 func _wall_in() -> void:
 	var middle := Vector2(81.0, -3.0)
 	var ring := PackedVector2Array()
-	for i: int in 72:
-		var way := Vector2.from_angle(TAU * i / 72.0)
+	for i: int in 180:
+		var way := Vector2.from_angle(TAU * i / 180.0)
 		var out := 30.0
 		while out < 60.0 and is_ground(middle + way * out):
-			out += 0.5
+			out += 0.25
 		ring.append(middle + way * (out - 0.9))
-	for i: int in 72:
+	for i: int in 180:
 		var a := ring[i]
-		var b := ring[(i + 1) % 72]
+		var b := ring[(i + 1) % 180]
 		var foot := (a + b) / 2.0
-		if foot.distance_to(Vector2(34.5, 1.8)) < 4.6 or foot.distance_to(Vector2(124.5, -1.0)) < 2.4:
+		if foot.distance_to(Vector2(34.5, 1.8)) < 4.6:
 			continue
 		var shape := BoxShape3D.new()
 		shape.size = Vector3(0.3, 4.0, a.distance_to(b) + 0.2)

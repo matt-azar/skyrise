@@ -50,14 +50,15 @@ void fragment() {
 	float green = smoothstep(0.35, 0.65, COLOR.a + (wide - 0.3) * 0.5);
 	color = mix(rock, color, green);
 	float under = smoothstep(water + 0.10, water - 0.05, place.y) * smoothstep(0.2, 0.6, n.y);
-	vec3 stones = texture(pebbles, place.xz / 1.5).rgb;
-	color = mix(color, stones * vec3(0.80, 0.62, 0.40), under);
+	vec3 stones = texture(pebbles, place.xz / 2.1, 0.8).rgb;
+	stones = mix(vec3(dot(stones, vec3(0.333))), stones, 0.7) * 0.6 + 0.12; // Wet, and seen through water that hides nothing.
+	color = mix(color, stones * vec3(0.78, 0.66, 0.46), under);
 	vec3 bent = normalize(n + vec3(mix(rock_bump.x, bump.x, green), 0.0, mix(rock_bump.y, bump.y, green)) * depth);
 	float sunny = seen.r * COLOR.b;
 	vec3 light = finale_light(place, bent, COLOR.r * mix(0.75, 1.0, seen.b), vec2(COLOR.g, 0.0), 0.2);
 	// The sun is low, so the ground takes it from the side: tufts and stones catch more than the slope says.
 	light += finale_key_b_color.rgb * sunny * clamp(dot(bent, finale_key_b.xyz) * 0.9 + 0.12, 0.0, 1.0);
-	light *= 1.0 + under * sunny * caustic(place.xz * 1.3) * 1.6;
+	light *= 1.0 + under * sunny * caustic(place.xz * 1.1) * 0.9;
 	ALBEDO = color;
 	NORMAL = normalize((VIEW_MATRIX * vec4(bent, 0.0)).xyz);
 	ROUGHNESS = 0.95;

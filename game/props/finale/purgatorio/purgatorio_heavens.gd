@@ -31,6 +31,7 @@ static func of(node: Node) -> PurgatorioHeavens:
 func _ready() -> void:
 	add_to_group(&"purgatorio_heavens")
 	dome.shader = DOME
+	dome.render_priority = Material.RENDER_PRIORITY_MIN # Without depth it is drawn among what is seen through, and must be the first.
 	sea.shader = SEA
 	for material: ShaderMaterial in [dome, sea]:
 		material.set_shader_parameter(&"clouds", CLOUDS)

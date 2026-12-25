@@ -341,12 +341,12 @@
 		"level": 86,
 		"finale": true,
 		"at": [
-			114.5,
+			112.6,
 			13.64,
-			3.4
+			5.6
 		],
-		"yaw": -65,
-		"pitch": 4,
+		"yaw": -62,
+		"pitch": 3,
 		"done": true
 	},
 	{
@@ -361,6 +361,57 @@
 		"yaw": -88,
 		"pitch": 4,
 		"done": true
+	},
+	{
+		"name": "purgatorio_7_brink",
+		"level": 86,
+		"finale": true,
+		"at": [
+			126.6,
+			14.04,
+			2.6
+		],
+		"yaw": -122,
+		"pitch": -18,
+		"done": true
+	},
+	{
+		"name": "purgatorio_7_west",
+		"level": 86,
+		"finale": true,
+		"at": [
+			62,
+			13.64,
+			18.2
+		],
+		"yaw": 92,
+		"pitch": 3,
+		"done": true
+	},
+	{
+		"name": "purgatorio_7_moon",
+		"level": 86,
+		"finale": true,
+		"at": [
+			117.6,
+			13.64,
+			1.2
+		],
+		"yaw": -76,
+		"pitch": 9,
+		"done": true
+	},
+	{
+		"name": "purgatorio_7_fire_27",
+		"level": 86,
+		"finale": true,
+		"at": [
+			3.406,
+			1.67,
+			20.152
+		],
+		"yaw": -110,
+		"pitch": -4
 	},
 	{
 		"name": "purgatorio_7_back_west",

@@ -90,7 +90,7 @@ func _build() -> void:
 	# It was sculpted at the end of a whole arm. Here its palm is turned up, and its fingers away.
 	skin.transform = Transform3D(Basis(Vector3.UP, PI) * Basis(Vector3.BACK, 2.25), Vector3.ZERO) * Transform3D(Basis.IDENTITY, Vector3(0.16, -1.40, -0.54))
 	_hand.add_child(skin)
-	handle("Hold out a hand", Vector3(0.3, 1.4, 3.4), Vector3(-FRONT - 0.1, 1.2, P86Scene.arc(-FRONT)), func(_player: Player) -> void: _raise_hand(false))
+	handle("Hold out a hand", Vector3(0.3, 1.4, 3.4), Vector3(-FRONT - 0.1, 1.2, P86Scene.arc(-FRONT)), func(_player: Player) -> void: _raise_hand())
 
 
 func _exit_tree() -> void:
@@ -178,31 +178,27 @@ func _feel(who: Player, at: Vector3, delta: float) -> void:
 	_hush.volume_db = lerpf(_hush.volume_db, -8.0 if here else -60.0, quiet)
 	if here and not _lost_mark and not is_done() and at.x > -2.6:
 		_lost_mark = true
-		_raise_hand(true)
+		_hand.visible = false
+		PurgatorioMark.release(player(), 0)
 
 
-## The hand comes up into view. In the fire nothing happens to it, and within it the last mark goes.
-func _raise_hand(for_good: bool) -> void:
+## The hand comes up into view, and in the fire nothing happens to it.
+func _raise_hand() -> void:
 	if _raising != null and _raising.is_running():
-		if not for_good:
-			return
-		_raising.kill()
+		return
 	if _hand.get_parent() != player().camera:
 		_hand.reparent(player().camera, false)
 		tree_exiting.connect(_hand.queue_free)
 	var low := Transform3D(Basis.from_euler(Vector3(-0.5, 0.0, 0.0)), Vector3(0.24, -0.85, -0.32))
 	_hand.visible = true
 	_hand.transform = low
-	_hand_paint.set_shader_parameter(&"white", 1.0 if for_good else 0.0)
+	_hand_paint.set_shader_parameter(&"white", 0.0)
 	_hand_paint.set_shader_parameter(&"mark", 1.0 if Finale.marks() > 0 else 0.0)
 	_hand_paint.set_shader_parameter(&"gone", 0.0)
 	_raising = create_tween()
 	_raising.tween_property(_hand, ^"position", Vector3(0.13, -0.20, -0.42), 1.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	_raising.parallel().tween_property(_hand, ^"rotation:x", 0.35, 1.1).set_trans(Tween.TRANS_SINE)
-	if for_good:
-		_raising.tween_method(func(value: float) -> void: _hand_paint.set_shader_parameter(&"gone", value), 0.0, 1.0, 2.6)
-	else:
-		_raising.tween_interval(2.2)
+	_raising.tween_interval(2.2)
 	_raising.tween_property(_hand, ^"position", low.origin, 1.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	_raising.tween_callback(func() -> void: _hand.visible = false)
 

@@ -302,7 +302,7 @@ def room(x, z):
     free = np.minimum(free, np.maximum(np.abs(z - 1.2) - 2.6, np.maximum(33 - x, x - 60)))
     for sx, sz, _, size in land.SPOTS.values():
         free = np.minimum(free, np.hypot(x - sx, z - sz) - size)
-    inside = -land.outline(np.column_stack([x, np.zeros(len(x)), z]))
+    inside = -land.outline(np.column_stack([x, np.zeros(len(x)), z]), True)
     return free, inside
 
 
@@ -334,7 +334,9 @@ def plant():
             stand(name, x, z)
             done += 1
         print(kind, done)
-    return placed
+    # What stood where the edge has broken away since is gone.
+    left = -land.outline(np.array([[t[1], 0, t[2]] for t in placed]))
+    return [t for t, inside in zip(placed, left) if inside > (0.7 if "bush" in t[0] else 1.8)]
 
 
 @numba.njit(cache=True)
@@ -415,17 +417,19 @@ def scatter(sun, around, dice):
         inside = -land.outline(p)
         water = np.minimum(way_from(land.LETHE_LINE, x, z), way_from(land.EUNOE_LINE, x, z))
         way = np.minimum(way_from(WAY, x, z), way_from(land.ACROSS_THERE, x, z) + 0.35)
-        ok = (inside > 0.5) & (water > 1.18) & (np.hypot(x - 35, z - 1.6) > 1.7) & (np.hypot(x - 112.5, z - 11.5) > 1.9)
+        ok = (inside > np.where(x > 112, 0.12, 0.5)) & (np.hypot(x - 124, z + 1) > np.where(x > 124, 2.9, 4.8)) & (water > 1.18) & (np.hypot(x - 35, z - 1.6) > 1.7) & (np.hypot(x - 112.5, z - 11.5) > 1.9)
         ok &= dice.random(count) < thin(x, z, way, water, p)
         x, z = x[ok], z[ok]
         return x, land.ground(p[ok]), z
 
     lump = lambda p, w, s: noise(p, w, s, 2)
-    grass = spots(62000, lambda x, z, way, water, p: np.clip((way - 0.45) / 0.8, 0.02, 1) * (0.8 + 0.3 * lump(p, 7, 5)) * np.where((x > 57) & (x < 108) & (z > -7) & (z < 12.5), 0.95, 1.0))
+    grass = spots(62000, lambda x, z, way, water, p: np.clip((way - 0.62) / 0.7, 0, 1) * (0.8 + 0.3 * lump(p, 7, 5)) * np.where((x > 57) & (x < 108) & (z > -7) & (z < 12.5), 0.95, 1.0))
     result = {"grass": grass}
     # Flowers grow in drifts, each kind in its own, and thickest by the water and along the way.
     for i, (name, seed, count) in enumerate([("poppy", 1, 5200), ("gentian", 2, 6200), ("daisy", 3, 7600), ("lily", 4, 3000), ("may", 5, 5200), ("dandelion", 6, 2600), ("celandine", 7, 4600), ("gazania", 8, 1900)]):
-        result[name] = spots(count * 2, lambda x, z, way, water, p: np.clip((way - 0.55) / 0.5, 0, 1) * np.clip(lump(p, 6.5, 40 + seed) * 2.2 + 0.18 + 0.5 * np.exp(-((way - 1.4) / 1.5) ** 2) + 0.4 * np.exp(-((water - 2.0) / 1.0) ** 2) * (name in ("lily", "gentian", "may")), 0, 1))
+        # At the brink they stand as thick as they can.
+        brink = lambda p: np.exp(-(np.maximum(-land.outline(p) - 1.5, 0) / 3.0) ** 2) * (p[:, 0] > 108)
+        result[name] = spots(count * 2, lambda x, z, way, water, p: np.clip((way - 0.55) / 0.5, 0, 1) * np.clip(1.1 * brink(p) * (lump(p, 4.5, 60 + seed) > -0.12) + lump(p, 6.5, 40 + seed) * 2.2 + 0.18 + 0.5 * np.exp(-((way - 1.4) / 1.5) ** 2) + 0.4 * np.exp(-((water - 2.0) / 1.0) ** 2) * (name in ("lily", "gentian", "may")), 0, 1))
     return result
 
 
