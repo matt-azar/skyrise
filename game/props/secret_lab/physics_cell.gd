@@ -23,14 +23,14 @@ const SPACE := Rect2(-2.3, -2.7, 4.42, 5.4)
 const TOP := 3.42
 ## id: name, kilograms, setting, size, place (degrees from south, going east), and what it is like by hand.
 const THINGS: Dictionary[String, Array] = {
-	"feather": ["Feather", 0.001, 14.0, Vector3(0.05, 0.02, 0.2), 20.0, "A feather. It weighs a gram, with the dust."],
-	"ball": ["Ping-Pong ball", 0.0027, 20.0, Vector3(0.05, 0.05, 0.05), -20.0, "A Ping-Pong ball. Somebody has written BALL on it."],
-	"apple": ["Apple", 0.15, 44.5, Vector3(0.09, 0.09, 0.09), 58.0, "An apple. It was traditional."],
-	"hammer": ["Hammer", 0.6, 52.9, Vector3(0.32, 0.05, 0.13), -58.0, "A hammer, for comparison."],
-	"mug": ["Dr. Vail's mug", 0.35, 71.0, Vector3(0.1, 0.1, 0.1), 94.0, "A white mug. It feels like a mug."],
-	"brick": ["Brick", 2.3, 61.0, Vector3(0.2, 0.065, 0.095), -94.0, "A brick. Five pounds and an ounce."],
-	"chair": ["Chair", 5.0, 65.8, Vector3(0.4, 0.82, 0.42), 136.0, "A chair, eleven pounds. Not for sitting in, today."],
-	"anvil": ["Anvil", 30.0, 76.7, Vector3(0.44, 0.24, 0.16), -136.0, "The anvil does not move. It is very good at that."],
+	"feather": ["Feather", 0.001, 14.0, Vector3(0.05, 0.02, 0.2), 20.0, "The feather weighs 1 gram."],
+	"ball": ["Ping-Pong ball", 0.0027, 20.0, Vector3(0.05, 0.05, 0.05), -20.0, "The ball weighs 2.7 grams."],
+	"apple": ["Apple", 0.15, 44.5, Vector3(0.09, 0.09, 0.09), 58.0, "The apple weighs 150 grams."],
+	"hammer": ["Hammer", 0.6, 52.9, Vector3(0.32, 0.05, 0.13), -58.0, "The hammer weighs 0.6 kilograms."],
+	"mug": ["Dr. Vail's mug", 0.35, 71.0, Vector3(0.1, 0.1, 0.1), 94.0, "The mug weighs 0.35 kilograms."],
+	"brick": ["Brick", 2.3, 61.0, Vector3(0.2, 0.065, 0.095), -94.0, "The brick weighs 2.3 kilograms."],
+	"chair": ["Chair", 5.0, 65.8, Vector3(0.4, 0.82, 0.42), 136.0, "The chair weighs 5 kilograms."],
+	"anvil": ["Anvil", 30.0, 76.7, Vector3(0.44, 0.24, 0.16), -136.0, "The anvil weighs 30 kilograms. It is too heavy to lift."],
 }
 
 ## What the desk asks for, and what the field has reached, both 0 to 100.
@@ -58,7 +58,6 @@ var _moves: Array[Tween] = []
 var _is_loose := false # The things are free to move.
 var _thud_after := 0.0
 var _is_out := false # Something is away from its mark.
-var _noticed := false
 var _is_posed := false
 
 
@@ -282,7 +281,6 @@ func _physics_process(delta: float) -> void:
 		if _is_loose:
 			_pull(id, delta)
 	_shine()
-	_notice()
 	if power == 0.0 and setting == 0.0 and _hum.playing:
 		_hum.stop()
 	if power == 0.0 and setting == 0.0 and not _homing and _is_at_rest():
@@ -316,12 +314,8 @@ func _pull(id: String, delta: float) -> void:
 			_find(id)
 	elif past < EAST:
 		body.linear_velocity += Vector3(1, 0.04, 0) * 3.6 * smoothstep(NEAR, NEAR + 2.5, past) * delta
-		if past > NEAR + 2.0 and id in found:
-			_say("sideways")
 	else:
 		body.linear_velocity += Vector3.UP * 4.2 * smoothstep(EAST, EAST + 3.0, past) * delta
-		if past > EAST + 2.0 and id in found:
-			_say("up")
 
 
 func _find(id: String) -> void:
@@ -329,16 +323,14 @@ func _find(id: String) -> void:
 	sound("lab_physics_found", SAMPLE, -8.0)
 	found_one.emit(id)
 	if found.size() == THINGS.size():
-		_say("all")
-	elif id == "mug":
-		_say("mug")
+		Captions.say(self, "All eight settings are recorded.", 4.0)
 	elif found.size() == 1:
 		_say("first")
 
 
 ## Says each line once a visit, and never over another.
 func _say(line: String) -> void:
-	if line in _said or (_voice.is_speaking() and line not in ["mug", "all"]):
+	if line in _said or _voice.is_speaking():
 		return
 	_said.append(line)
 	_voice.speak("lab_physics/" + line)
@@ -356,17 +348,6 @@ func _shine() -> void:
 	_rings[2].rotate_z(pace * 1.9)
 	_stone.position.y = SAMPLE.y + 0.02 * part * sin(_clock * 1.7)
 	_stone.rotation.y += pace * 0.35
-
-
-## A visitor who walks in while it runs hears about it once.
-func _notice() -> void:
-	var player := get_tree().get_first_node_in_group(&"player") as Player
-	if player == null or _noticed or power < 55.0 or player.station != null:
-		return
-	var at := to_local(player.global_position)
-	if at.x > -5.0 and at.x < 2.5 and at.z < 3.3 and at.z > -3.0:
-		_noticed = true
-		Captions.say(self, "Your feet are less sure of the floor than they were.", 4.0)
 
 
 func _knock(id: String) -> void:
@@ -387,8 +368,8 @@ func _try(_by: Player, id: String) -> void:
 		Captions.say(self, String(THINGS[id][5]))
 		sound("lab_physics_tap", body.position, -16.0, 1.2)
 	elif weight > 0.05:
-		Captions.say(self, "It weighs %s of what it did." % ["a tenth", "a quarter", "half", "three quarters", "nearly all"][clampi(floori(weight * 5.0), 0, 4)])
+		Captions.say(self, "It has %s its normal weight." % ["a tenth of", "a quarter of", "half", "three quarters of", "nearly all of"][clampi(floori(weight * 5.0), 0, 4)])
 	else:
-		Captions.say(self, "It goes where you push it.")
+		Captions.say(self, "It is weightless.")
 		body.linear_velocity += Vector3(randf_range(-0.4, 0.4), randf_range(0.1, 0.4), randf_range(-0.5, 0.1))
 		body.angular_velocity += Vector3(randf_range(-2, 2), randf_range(-2, 2), randf_range(-2, 2))

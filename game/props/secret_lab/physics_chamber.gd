@@ -7,7 +7,7 @@ extends Prop
 const MOST := 14
 const GLASS := 0.158
 const TOP := 0.262
-const NAMES: Array[String] = ["Nothing in it", "Watch dial (radium)", "Filing from the Article"]
+const NAMES: Array[String] = ["Empty", "Watch dial (radium)", "Filing from the Article"]
 const PLACE := Vector2(-0.35, 0.05) # Of the source, on the glass.
 
 var source := 0
@@ -76,7 +76,7 @@ func restore(state: Variant) -> void:
 func put_in(which: int) -> void:
 	source = which
 	sound("lab_physics_clink", Vector3(0, TOP, 0), -14.0, 1.2)
-	Captions.say(self, NAMES[which] + ".", 2.0)
+	Captions.say(self, NAMES[which], 2.0)
 	_show()
 
 

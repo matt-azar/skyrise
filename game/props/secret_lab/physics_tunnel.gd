@@ -15,7 +15,7 @@ const TIP := 24.0 # Degrees.
 ## Name, half length, half height, how blunt it is, and how much lift it has when level.
 const MODELS: Array[Array] = [
 	["Wing", 0.13, 0.019, 0.0, 0.35], ["Ball", 0.062, 0.062, 0.75, 0.0],
-	["Brick", 0.1, 0.05, 1.0, 0.0], ["The Article, 1:75", 0.125, 0.03, 0.0, 0.0],
+	["Brick", 0.1, 0.05, 1.0, 0.0], ["The Article, 1:75 model", 0.125, 0.03, 0.0, 0.0],
 ]
 
 var model := 0
@@ -110,7 +110,7 @@ func restore(state: Variant) -> void:
 func change_model() -> void:
 	model = (model + 1) % MODELS.size()
 	sound("lab_physics_clink", MIDDLE, -12.0)
-	Captions.say(self, String(MODELS[model][0]) + ".", 2.0)
+	Captions.say(self, String(MODELS[model][0]), 2.0)
 	_show()
 	_stale = true
 	set_process(true)

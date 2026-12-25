@@ -17,8 +17,6 @@ var _line := ImmediateMesh.new()
 var _drawn := -1
 var _best: Label3D
 var _pen: Node3D
-var _voice: Voice
-var _said := false
 
 
 func _ready() -> void:
@@ -53,7 +51,6 @@ func _ready() -> void:
 		if event.is_action_pressed(&"fire") and station_at_desk._armed:
 			_arm.stop())
 	station_at_desk.began.connect(func() -> void: set_process(true))
-	_voice = Voice.add_to(self, Vector3(0.9, 1.4, 0))
 	set_process(false)
 	FloorManager.when_complete(_find)
 
@@ -63,9 +60,7 @@ func _find() -> void:
 	if _arm == null:
 		station_at_desk.enabled = false
 		return
-	_arm.stirred.connect(func() -> void:
-		_said = false
-		set_process(true))
+	_arm.stirred.connect(func() -> void: set_process(true))
 	_arm.settled.connect(_draw_trace)
 	_draw_trace()
 
@@ -79,9 +74,6 @@ func _process(delta: float) -> void:
 		return
 	if station_at_desk.in_use():
 		_arm.push(-station_at_desk.stick().y * delta * 0.4)
-		if not _said and _arm.pull() > 2.5:
-			_said = true
-			_voice.speak("lab_physics/empty")
 	elif not _arm.is_processing():
 		set_process(false)
 	LabPhysicsKit.point(_g, _arm.pull() / 6.0)
@@ -96,7 +88,7 @@ func _process(delta: float) -> void:
 func _draw_trace() -> void:
 	_drawn = _arm.trace.size()
 	_line.clear_surfaces()
-	_best.text = "best with a guest: %.1f G" % _arm.best if _arm.rides > 0 else ""
+	_best.text = "Highest G with rider: %.1f" % _arm.best if _arm.rides > 0 else ""
 	var end := Vector3(-PAPER.x / 2.0, _height(1.0), 0.008)
 	if _drawn > 1:
 		var step := minf(PAPER.x / 60.0, PAPER.x / (_drawn - 1))

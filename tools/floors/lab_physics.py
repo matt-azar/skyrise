@@ -502,14 +502,14 @@ def place():
         k("tunnel", "tunnel", 15.95, -2.74, 180),
         # The generator, and the desk
         k("generator", "generator", 16.3, -5.05, -90), sign("volts", "volts_sign", 0.24, 15.32, -5.45, -90, 0.62), paper("sparks", "sparks", 14.6, -2.75, 170, 0.0) | {"at": [15.6, -7.45], "y": 0.0},
-        k("desk", "desk", 19.42, -5.5, -90), k("chair", "chair", 18.62, -5.4, 100), k("elements", "elements", east, -5.35, -90, 1.92), paper("element_note", "element", east - 0.002, -4.22, -90, 1.32, True),
+        k("desk", "desk", 19.42, -5.5, -90), k("chair", "chair", 18.62, -5.4, 100), k("elements", "elements", east, -5.35, -90, 1.92), 
         paper("notebook", "notebook", 19.3, -5.55, -86, 0.762), paper("cabinet", "cabinet", 19.42, -5.86, -98, 0.762), k("tray", "tray", 11.9, -6.9, 0, 3.12),
         # The centrifuge
         k("centrifuge", "centrifuge", *SPIN), sign("arm", "arm", 0.26, SPIN[0] + 2.96, SPIN[1], 90, 0.72), k("bottles", "bottles", 11.7, -14.62), k("tray_spin", "tray", 8.3, -14.4, 0, 3.12), k("clip_log", "clipboard", 11.92, -8.42, 10, 0.92), paper("ride_log", "ride_log", 11.92, -8.41, 10, 0.934), k("log_shelf", "castle", 11.75, -8.4, 180),
         sign("arm_wall", "arm", 0.36, 12.395, -11.8, -90, 1.75), sign("expect_wall", "expect", 0.5, 12.395, -10.9, -90, 1.7),
         # The test cell
         k("cradle", "cradle", *CELL), k("cage", "cage", *CELL), sign("wall", "wall", 0.8, CELL[0] + 2.155, CELL[1] - 0.05, -90, 1.98, plate=False), sign("down", "down", 0.34, CELL[0] - 2.39, CELL[1] + 0.9, -90, 1.6), sign("down_south", "down", 0.34, CELL[0] - 1.32, CELL[1] + 2.75, 0, 1.6),
-        sign("ceiling", "ceiling", 0.9, CELL[0] + 0.2, CELL[1] + 2.6, 0, 3.2), k("castle", "castle", 12.85, -12.2, 90), k("bottles_cell", "bottles", 13.2, -14.62), sign("radiation_cell", "radiation", 0.34, 12.605, -10.6, 90, 1.7), k("tray_cell", "tray", 16.2, -8.45, 0, 3.12),
+        k("castle", "castle", 12.85, -12.2, 90), k("bottles_cell", "bottles", 13.2, -14.62), sign("radiation_cell", "radiation", 0.34, 12.605, -10.6, 90, 1.7), k("tray_cell", "tray", 16.2, -8.45, 0, 3.12),
     ]
     props = [p for p in props if p["id"] not in ("physics_sparks", "physics_clip_log", "physics_ride_log")]
     props += [paper("sparks", "sparks", 14.12, -5.05, -90, 0) | {"at": [15.24, -4.6], "y": 0.75, "set": {"text": "lab_physics/sparks", "standing": True}},

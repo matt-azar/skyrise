@@ -1,20 +1,12 @@
 {
   "lines": {
-    "seat": { "voice": "bf_emma", "effect": "radio", "text": "Good. You have found the seat. The lever is yours, and nobody else's. When a lamp lights, press the button. We would like to know what you can see." },
-    "two": { "voice": "bf_emma", "effect": "radio", "text": "Two G. Everything you own weighs double. So do you." },
-    "three": { "voice": "bf_emma", "effect": "radio", "text": "Three. This is where Colonel Tull asked to be let out. He asked politely." },
-    "four": { "voice": "bf_emma", "effect": "radio", "text": "Four. The edges go gray. That is only the blood being slow. If you have blood." },
-    "five": { "voice": "bf_emma", "effect": "radio", "text": "Five and a half. That is all the motor has. We did not know how much you would like." },
-    "down": { "voice": "bf_emma", "effect": "radio", "text": "And down again. Sit a minute. The room is standing still. It only looks otherwise." },
-    "empty": { "voice": "bf_emma", "effect": "speaker", "text": "It is running empty. We did a great deal of that. It has never once been sick." },
-    "sample": { "voice": "bf_emma", "effect": "speaker", "text": "Sample 9. It came away in my hand in 1951. I had not asked it to. Raise the setting slowly, and watch the feather." },
-    "first": { "voice": "bf_emma", "effect": "speaker", "text": "There. It does not fly, whatever Sergeant Dell says. It has only stopped being told to fall." },
-    "sideways": { "voice": "bf_emma", "effect": "speaker", "text": "Sideways, now. East, always. The wall is padded for it. We learned why with a filing cabinet." },
-    "up": { "voice": "bf_emma", "effect": "speaker", "text": "And up. Down is a habit. I wrote that on a report, and the colonel had it framed." },
-    "mug": { "voice": "bf_emma", "effect": "speaker", "text": "That is my mug. It does not fit the line. I have checked it nine times. I have had other mugs since." },
-    "all": { "voice": "bf_emma", "effect": "speaker", "text": "All eight. The more a thing weighs, the more you have to ask. Except the mug. That took me four years. Thank you." },
-    "tape_1": { "voice": "bf_emma", "effect": "tape", "text": "Vail, the third of March. The thing in the hangar weighs eleven tons in the morning, and nothing at all at a quarter past four. That is not an aircraft. That is a question." },
-    "tape_2": { "voice": "bf_emma", "effect": "tape", "text": "Vail, June. The centrifuge is finished. We do not know what our guest calls heavy. So the guest will have a lever, and we will have the manners to write down whatever it picks." },
-    "tape_3": { "voice": "bf_emma", "effect": "tape", "text": "Vail, November. Last day. I have left the chalk. I have left the good chalk. If it corrects my sums, nobody is to rub that out." }
+    "seat": { "voice": "bf_emma", "effect": "radio", "text": "The lever controls the speed of the arm. Press the button each time a lamp lights." },
+    "four": { "voice": "bf_emma", "effect": "radio", "text": "Four G. Some loss of side vision is normal at this level. It clears when the arm slows down." },
+    "five": { "voice": "bf_emma", "effect": "radio", "text": "Five and a half G. This is the maximum speed of the arm." },
+    "down": { "voice": "bf_emma", "effect": "radio", "text": "The arm has stopped. Remain seated until any dizziness has passed." },
+    "sample": { "voice": "bf_emma", "effect": "speaker", "text": "The field is on. Raise the setting slowly. Each object has one setting at which it becomes weightless." },
+    "first": { "voice": "bf_emma", "effect": "speaker", "text": "The object is now weightless. Hold the setting and record it." },
+    "tape_1": { "voice": "bf_emma", "effect": "tape", "text": "Dr. Vail, March 3, 1949. The Article weighed eleven tons at nine this morning. At four fifteen the same scale read zero. The scale has been tested and is accurate." },
+    "tape_2": { "voice": "bf_emma", "effect": "tape", "text": "Dr. Vail, June 12, 1957. We tested eight objects with Sample 9. Seven of them follow the curve. My coffee mug became weightless at setting seventy-one. The curve predicts fifty." }
   }
 }

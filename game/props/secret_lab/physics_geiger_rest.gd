@@ -12,7 +12,7 @@ func _ready() -> void:
 	_counter.position = Vector3(0, 0.02, 0)
 	_counter.set_process(false)
 	_handle = handle("Take the Geiger counter", Vector3(0.18, 0.2, 0.28), Vector3(0, 0.1, 0), _use)
-	LabPhysicsKit.label(self, "COUNTER.  PUT BACK.", 0.014, Vector3(0, 0.011, 0.171))
+	LabPhysicsKit.label(self, "GEIGER COUNTER", 0.014, Vector3(0, 0.011, 0.171))
 
 
 func _use(player: Player) -> void:
@@ -34,4 +34,4 @@ func _use(player: Player) -> void:
 		_counter.set_process(false)
 		_handle.prompt = "Take the Geiger counter"
 	else:
-		Captions.say(self, "The counter's place. The counter is somewhere else.")
+		Captions.say(self, "The Geiger counter is kept here.")

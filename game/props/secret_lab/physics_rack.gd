@@ -29,7 +29,7 @@ func _ready() -> void:
 		var toggle := pivot(Vector3(-0.13 + 0.13 * i, 1.2, 0.264))
 		cylinder(0.006, 0.034, Vector3(0, 0.0, 0.014), "#b9bcbd r0.2 m1", toggle).rotation.x = PI / 2.0
 		_toggles.append(toggle)
-		LabPhysicsKit.label(self, ["LEFT", "MIDDLE", "OTHER"][i], 0.016, Vector3(-0.13 + 0.13 * i, 1.158, 0.263))
+		LabPhysicsKit.label(self, ["BANK A", "BANK B", "BANK C"][i], 0.016, Vector3(-0.13 + 0.13 * i, 1.158, 0.263))
 		handle("Flip the switch", Vector3(0.1, 0.1, 0.08), Vector3(-0.13 + 0.13 * i, 1.2, 0.28), func(_by: Player) -> void:
 			on[i] = not on[i]
 			sound("lab_physics_switch", Vector3(0, 1.2, 0.27), -10.0, 1.4)
