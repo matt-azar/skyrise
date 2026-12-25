@@ -214,7 +214,7 @@ func _strike() -> void:
 		var shell := _shells[i]
 		var rest := shell.transform
 		shell.show()
-		var start := Transform3D(Basis(Vector3.UP, 0.0 if i % 2 == 0 else PI).scaled(Vector3.ONE * SIZE), Vector3((1.0 if i < 2 else -1.0) * RADIUS, 0.98, -GROOVE))
+		var start := Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * SIZE), Vector3((1.0 if i < 2 else -1.0) * RADIUS, 0.98, -GROOVE))
 		shell.transform = start
 		var falls := create_tween()
 		falls.tween_interval(0.35)
@@ -225,7 +225,7 @@ func _strike() -> void:
 	var pours := create_tween().set_parallel()
 	for spill: Node3D in _spills:
 		spill.show()
-		pours.tween_property(spill, "scale:y", 1.0, 3.5).from(0.02).set_delay(0.7)
+		pours.tween_property(spill, "position:y", 0.0, 3.5).from(-0.66).set_delay(0.7)
 	var gold := loop("loop_b13_gold", Vector3(0, 0, -23.5), -4.0, 40.0)
 	gold.play()
 	for run: ShaderMaterial in _runs:

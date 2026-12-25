@@ -3,7 +3,7 @@ shader_type spatial;
 render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
 
 uniform vec3 color : source_color = vec3(1.0, 0.86, 0.6);
-uniform float strength = 0.8;
+uniform float strength = 0.45;
 
 float wave(vec2 p) {
 	return sin(p.x + sin(p.y * 1.3 + TIME * 0.05)) * sin(p.y * 0.9 + sin(p.x * 0.8 - TIME * 0.04));
