@@ -440,45 +440,27 @@
       {"size": [3.724, 0.012, 0.009], "at": [0, 2.4, -0.125], "material": "#b4bcbd r0.35 m1", "radius": 0.003, "solid": false},
       {"size": [3.724, 0.062, 0.015], "at": [0, -0.062, -0.1175], "material": "#b4bcbd r0.35 m1", "radius": 0.005, "solid": false}
     ]},
-    "reststop_washer": {"merge": true, "script": "res://game/props/reststop/washer.gd", "boxes": [
-      {"size": [0.68, 1.1, 0.54], "at": [0, 0, -0.05], "material": "#d9dfdc r0.45", "radius": 0.012},
-      {"size": [0.68, 0.27, 0.12], "at": [0, 0.83, 0.27], "material": "#d9dfdc r0.45", "solid": false},
-      {"size": [0.68, 0.41, 0.12], "at": [0, 0, 0.27], "material": "#d9dfdc r0.45", "solid": false},
-      {"size": [0.13, 0.43, 0.12], "at": [-0.275, 0.41, 0.27], "material": "#d9dfdc r0.45", "solid": false},
-      {"size": [0.13, 0.43, 0.12], "at": [0.275, 0.41, 0.27], "material": "#d9dfdc r0.45", "solid": false},
-      {"size": [0.45, 0.45, 0.01], "at": [0, 0.395, 0.222], "material": "#0c1012 r0.8", "solid": false},
-      {"size": [0.624, 0.004, 0.624], "at": [0, 0.618, 0.332], "material": "#d9dfdc r0.45", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0.205, 0], [0.312, 0], [0.312, 0.004], [0.205, 0.004]], "sides": 36},
-      {"size": [0.62, 0.14, 0.006], "at": [0, 0.93, 0.329], "material": "#aab4b6 r0.35 m0.8", "solid": false},
-      {"size": [0.09, 0.05, 0.012], "at": [0.05, 0.97, 0.332], "material": "chrome", "solid": false},
-      {"size": [0.03, 0.004, 0.014], "at": [0.05, 0.995, 0.334], "material": "#15191b r0.5", "solid": false},
+    "reststop_washer": {"script": "res://game/props/reststop/washer.gd", "models": [{"scene": "res://art/models/reststop_laundry/washer.glb", "at": [0, 0, 0]}], "boxes": [
       {"size": [0.68, 1.1, 0.64], "at": [0, 0, 0], "material": "none"}
     ]},
-    "reststop_dryer": {"merge": true, "script": "res://game/props/reststop/washer.gd", "boxes": [
-      {"size": [0.68, 1.1, 0.54], "at": [0, 0, -0.05], "material": "#9fc8c4 r0.45", "radius": 0.012},
-      {"size": [0.68, 0.27, 0.12], "at": [0, 0.83, 0.27], "material": "#9fc8c4 r0.45", "solid": false},
-      {"size": [0.68, 0.41, 0.12], "at": [0, 0, 0.27], "material": "#9fc8c4 r0.45", "solid": false},
-      {"size": [0.13, 0.43, 0.12], "at": [-0.275, 0.41, 0.27], "material": "#9fc8c4 r0.45", "solid": false},
-      {"size": [0.13, 0.43, 0.12], "at": [0.275, 0.41, 0.27], "material": "#9fc8c4 r0.45", "solid": false},
-      {"size": [0.45, 0.45, 0.01], "at": [0, 0.395, 0.222], "material": "#0c1012 r0.8", "solid": false},
-      {"size": [0.624, 0.004, 0.624], "at": [0, 0.618, 0.332], "material": "#9fc8c4 r0.45", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0.205, 0], [0.312, 0], [0.312, 0.004], [0.205, 0.004]], "sides": 36},
-      {"size": [0.62, 0.14, 0.006], "at": [0, 0.93, 0.329], "material": "#aab4b6 r0.35 m0.8", "solid": false},
-      {"size": [0.09, 0.05, 0.012], "at": [0.05, 0.97, 0.332], "material": "chrome", "solid": false},
-      {"size": [0.03, 0.004, 0.014], "at": [0.05, 0.995, 0.334], "material": "#15191b r0.5", "solid": false},
+    "reststop_dryer": {"script": "res://game/props/reststop/washer.gd", "models": [{"scene": "res://art/models/reststop_laundry/dryer.glb", "at": [0, 0, 0]}], "boxes": [
       {"size": [0.68, 1.1, 0.64], "at": [0, 0, 0], "material": "none"}
     ]},
-    "reststop_folding_table": {"merge": true, "script": "res://game/props/reststop/folding_table.gd", "boxes": [
-      {"size": [1.4, 0.04, 0.7], "at": [0, 0.86, 0], "material": "#d9dfdc r0.45", "radius": 0.012},
-      {"size": [0.05, 0.86, 0.05], "at": [-0.64, 0, -0.29], "material": "#aab4b6 r0.35 m0.8"},
-      {"size": [0.05, 0.86, 0.05], "at": [-0.64, 0, 0.29], "material": "#aab4b6 r0.35 m0.8"},
-      {"size": [0.05, 0.86, 0.05], "at": [0.64, 0, -0.29], "material": "#aab4b6 r0.35 m0.8"},
-      {"size": [0.05, 0.86, 0.05], "at": [0.64, 0, 0.29], "material": "#aab4b6 r0.35 m0.8"},
-      {"size": [1.28, 0.03, 0.6], "at": [0, 0.25, 0], "material": "#aab4b6 r0.35 m0.8", "solid": false},
-      {"size": [0.3, 0.24, 0.36], "at": [0.3, 0.28, 0], "material": "#12807e r0.6", "radius": 0.03, "solid": false}
+    "reststop_folding_table": {"script": "res://game/props/reststop/folding_table.gd", "models": [{"scene": "res://art/models/reststop_laundry/folding_table.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [1.4, 0.04, 0.7], "at": [0, 0.86, 0], "material": "none"},
+      {"size": [1.28, 0.03, 0.6], "at": [0, 0.25, 0], "material": "none"},
+      {"size": [0.3, 0.24, 0.36], "at": [0.3, 0.28, 0], "material": "none"},
+      {"size": [0.05, 0.86, 0.05], "at": [-0.64, 0, -0.29], "material": "none"},
+      {"size": [0.05, 0.86, 0.05], "at": [-0.64, 0, 0.29], "material": "none"},
+      {"size": [0.05, 0.86, 0.05], "at": [0.64, 0, -0.29], "material": "none"},
+      {"size": [0.05, 0.86, 0.05], "at": [0.64, 0, 0.29], "material": "none"}
     ]},
-    "reststop_bench": {"seats": [{"at": [-0.4, 0.46, 0], "size": [0.7, 0.8, 0.5]}, {"at": [0.4, 0.46, 0], "size": [0.7, 0.8, 0.5]}], "boxes": [
-      {"size": [1.6, 0.06, 0.42], "at": [0, 0.4, 0], "material": "#c8561c r0.4", "radius": 0.02},
-      {"size": [0.06, 0.4, 0.36], "at": [-0.6, 0, 0], "material": "#aab4b6 r0.35 m0.8"},
-      {"size": [0.06, 0.4, 0.36], "at": [0.6, 0, 0], "material": "#aab4b6 r0.35 m0.8"}
+    "reststop_bench": {"models": [{"scene": "res://art/models/reststop_laundry/bench.glb", "at": [0, 0, 0]}], "seats": [{"at": [-0.4, 0.46, 0], "size": [0.7, 0.8, 0.5]}, {"at": [0.4, 0.46, 0], "size": [0.7, 0.8, 0.5]}], "boxes": [
+      {"size": [1.6, 0.06, 0.42], "at": [0, 0.4, 0], "material": "none"},
+      {"size": [0.06, 0.4, 0.36], "at": [-0.6, 0, 0], "material": "none"},
+      {"size": [0.06, 0.4, 0.36], "at": [0.6, 0, 0], "material": "none"}
+    ]},
+    "reststop_laundry_light": {"models": [{"scene": "res://art/models/reststop_laundry/light.glb", "at": [0, 0, 0]}], "boxes": [
     ]},
     "reststop_ice": {"script": "res://game/props/reststop/ice.gd", "models": [{"scene": "res://art/models/reststop_ice/ice.glb", "at": [0, 0, 0], "only": ["Machine"]}], "boxes": [
       {"size": [0.8, 0.6, 0.74], "at": [0, 0, 0], "material": "none"},
