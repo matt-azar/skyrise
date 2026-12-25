@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from add999fd5c4bcff77912fe1cfbe2d0d9 as 71192860cab21dc9473098418aad92e5
+
+[ext_resource type="Script" path="res://game/props/hospital/xray_stereo.gd" id="ext_1"]
+
+[node name="HospitalXrayStereo" type="StaticBody3D" unique_id=1099251534]
+script = ExtResource("ext_1")

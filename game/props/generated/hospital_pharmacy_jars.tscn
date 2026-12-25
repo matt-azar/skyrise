@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from cc58afecb6b11b74ce0848b88d5637b9 as dd6d9ccd9829da82b10458a91f61016c
+
+[ext_resource type="Script" path="res://game/props/hospital/pharmacy_jars.gd" id="ext_1"]
+
+[node name="HospitalPharmacyJars" type="StaticBody3D" unique_id=252948573]
+script = ExtResource("ext_1")

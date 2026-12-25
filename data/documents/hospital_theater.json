@@ -1,0 +1,93 @@
+{
+  "program": {
+    "name": "the program",
+    "style": "letter",
+    "size": [
+      0.15,
+      0.2
+    ],
+    "pages": [
+      [
+        {
+          "small": "HALE MEMORIAL HOSPITAL",
+          "center": true
+        },
+        {
+          "gap": 8
+        },
+        {
+          "title": "On Sleep",
+          "center": true
+        },
+        {
+          "text": "A lecture with lantern views by Josiah Hale, M.D. Recorded 1888.",
+          "center": true,
+          "points": 32
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "1. Wind the phonograph and lower the needle.\n2. Turn down the gas.\n3. Light the lantern.\n4. Show the plates in order and focus each one.\n5. Raise the mirror and light the moon in the ceiling.",
+          "points": 31
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "The recording stops after each step and goes on when the step is done.",
+          "center": true
+        }
+      ]
+    ]
+  },
+  "notice": {
+    "name": "the notice about this room",
+    "style": "plaque",
+    "size": [
+      0.3,
+      0.36
+    ],
+    "pages": [
+      [
+        {
+          "title": "The Old Theater",
+          "center": true
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Built in 1889 on Crane Street. Taken down in 1950 and rebuilt on this floor in 1951 with the original brick, oak and glass.",
+          "points": 36
+        },
+        {
+          "text": "Visitors may use the lantern and the phonograph. The program is in the pit.",
+          "points": 36
+        }
+      ]
+    ]
+  },
+  "moved": {
+    "name": "the notice about the move",
+    "style": "plaque",
+    "size": [
+      0.42,
+      0.2
+    ],
+    "pages": [
+      [
+        {
+          "title": "The Move, 1950 to 1951",
+          "center": true,
+          "points": 56
+        },
+        {
+          "text": "All 212,409 bricks were numbered and carried up by elevator.",
+          "center": true,
+          "points": 36
+        }
+      ]
+    ]
+  }
+}

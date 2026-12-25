@@ -1,0 +1,30 @@
+{
+  "lines": {
+    "eyes_start": {"voice": "bm_george", "effect": "tape", "speed": 0.94, "text": "Please sit down and look at the chart. Tell me which lens is clearer."},
+    "eyes_or_two": {"voice": "bm_george", "effect": "tape", "speed": 0.94, "text": "One, or two?"},
+    "eyes_and_now": {"voice": "bm_george", "effect": "tape", "speed": 0.94, "text": "Again. One, or two?"},
+    "eyes_about_same": {"voice": "bm_george", "effect": "tape", "speed": 0.94, "text": "Once more. One, or two?"},
+    "eyes_letters": {"voice": "bm_george", "effect": "tape", "speed": 0.94, "text": "Good. Now look at the letter E, and show me which way it points."},
+    "eyes_once_more": {"voice": "bm_george", "effect": "tape", "speed": 0.94, "text": "Please try that one again."},
+    "eyes_plates": {"voice": "bm_george", "effect": "tape", "speed": 0.94, "text": "Now the color plates. What do you see?"},
+    "hearing_start": {"voice": "bm_george", "effect": "tape", "speed": 0.94, "text": "Please put on the headphones. Press the button each time you hear a tone."},
+    "hearing_other": {"voice": "bm_george", "effect": "tape", "speed": 0.94, "text": "Now the left ear."},
+    "hearing_early": {"voice": "bm_george", "effect": "tape", "speed": 0.94, "text": "Please wait until you hear the tone."},
+    "reflexes_start": {"voice": "bm_george", "effect": "tape", "speed": 0.94, "text": "Watch the lamp, and press the key as soon as it lights. We will do this five times."},
+    "reflexes_early": {"voice": "bm_george", "effect": "tape", "speed": 0.94, "text": "That was before the light. Please try again."},
+    "pressure_start": {"voice": "bm_george", "effect": "tape", "speed": 0.94, "text": "Put on the cuff, and squeeze the bulb until the mercury is above one hundred and sixty."},
+    "pressure_down": {"voice": "bm_george", "effect": "tape", "speed": 0.94, "text": "Now let the air out slowly. Note where the beats start, and where they stop."},
+    "measure_start": {"voice": "bm_george", "effect": "tape", "speed": 0.94, "text": "Please step on the scale, and move the weights until the beam is level."},
+    "measure_rod": {"voice": "bm_george", "effect": "tape", "speed": 0.94, "text": "Now stand up straight, and lower the rod."},
+    "done": {"voice": "bm_george", "effect": "tape", "speed": 0.94, "text": "Thank you. The result is on your chart."},
+    "all_done": {"voice": "bm_george", "effect": "tape", "speed": 0.94, "text": "That completes the examination. Thank you. Please take a lollipop from the jar on my desk."},
+    "desk_start": {"voice": "bm_george", "effect": "tape", "speed": 0.94, "text": "Choose a patient, and write the prescription for the pharmacy."},
+    "desk_ivy": {"voice": "bm_george", "effect": "tape", "speed": 0.94, "text": "This patient needs no medicine."},
+    "tape_quill": {"voice": "bm_george", "effect": "tape", "speed": 0.94, "text": "Mister Quill, bed one. The film shows the key in the stomach. Repeat the film tomorrow."},
+    "tape_moss": {"voice": "bm_george", "effect": "tape", "speed": 0.94, "text": "Miss Moss, bed four. Hiccups, nineteenth day. Peppermint water and soft food."},
+    "tape_greer": {"voice": "bm_george", "effect": "tape", "speed": 0.94, "text": "Note to Miss Greer. I have not found my glasses. I last had them on Tuesday, when I showed you the anatomical model."},
+    "tape_lindgren": {"voice": "bm_george", "effect": "tape", "speed": 0.94, "text": "Mister Lindgren, bed eight. Sprained right ankle, no fracture. Camphor liniment, night and morning."},
+    "phone_1": {"voice": "af_bella", "effect": "phone", "text": "Switchboard. Doctor Farrow is not in the consulting room. Would you like to leave a message?"},
+    "phone_2": {"voice": "af_bella", "effect": "phone", "text": "Switchboard. Doctor Farrow is still out. Miss Greer is on duty if you need help."}
+  }
+}

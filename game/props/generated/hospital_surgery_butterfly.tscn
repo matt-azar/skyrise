@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c7cfc47df17bcde7a501aa025c0584b2 as c353aea02de0733d4725b9468bb5df66
+
+[ext_resource type="Script" path="res://game/props/hospital/surgery_butterfly.gd" id="ext_1"]
+
+[node name="HospitalSurgeryButterfly" type="StaticBody3D" unique_id=1555355690]
+script = ExtResource("ext_1")

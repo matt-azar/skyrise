@@ -1,0 +1,26 @@
+{
+  "about": "The patients of the night shift. The ward, the pharmacy, the X-ray rooms and the laboratory all read this, so a name, a medicine or a film means the same thing everywhere.",
+  "patients": {
+    "quill": {"bed": 1, "name": "Mr. Bartholomew Quill", "work": "Clockmaker", "age": 61, "complaint": "Swallowed a clock key. Admitted for observation.", "medicine": "charcoal", "film": "quill", "blood": "O", "diet": "Toast"},
+    "renner": {"bed": 2, "name": "Mrs. Opal Renner", "work": "Retired", "age": 58, "complaint": "Fractured left wrist, from a fall.", "medicine": "willow", "film": "renner", "blood": "A", "diet": "Chicken broth"},
+    "tull": {"bed": 3, "name": "Mr. Desmond Tull", "work": "Train announcer", "age": 47, "complaint": "Persistent cough, six weeks.", "medicine": "tolu", "film": "tull", "blood": "B", "diet": "Honey and lemon"},
+    "moss": {"bed": 4, "name": "Miss Henrietta Moss", "work": "Librarian", "age": 34, "complaint": "Hiccups for nineteen days.", "medicine": "peppermint", "film": "", "blood": "O", "diet": "Soft food"},
+    "dray": {"bed": 5, "name": "Mr. Casimir Dray", "work": "Night porter", "age": 52, "complaint": "Poor sleep. Vivid dreams.", "medicine": "chamomile", "film": "", "blood": "AB", "diet": "Rice pudding"},
+    "abbott": {"bed": 6, "name": "Mrs. Lenore Abbott", "work": "Piano teacher", "age": 66, "complaint": "Anemia. Tires easily.", "medicine": "iron", "film": "", "blood": "A", "diet": "Beef tea, spinach"},
+    "visitor": {"bed": 7, "name": "The visitor", "work": "Not stated", "age": 0, "complaint": "General examination.", "medicine": "peppermint", "film": "hand", "blood": "O", "diet": "Regular"},
+    "lindgren": {"bed": 8, "name": "Mr. August Lindgren", "work": "Window washer", "age": 39, "complaint": "Sprained right ankle, from a fall.", "medicine": "camphor", "film": "lindgren", "blood": "B", "diet": "Regular, large"},
+    "ivy": {"bed": 9, "name": "Ivy", "work": "", "age": 0, "complaint": "Cannot sleep.", "medicine": "", "film": "ivy", "blood": "", "diet": "Warm milk"},
+    "crane": {"bed": 10, "name": "Mr. Thaddeus Crane", "work": "Watchman", "age": 70, "complaint": "Eye strain.", "medicine": "rosewater", "film": "", "blood": "AB", "diet": "Soft egg"}
+  },
+  "medicines": {
+    "charcoal": {"name": "Charcoal Lozenges", "form": "lozenges", "color": "#2a2826", "directions": "Take one after each meal.", "parts": {"willow charcoal": 3, "sugar": 2, "gum arabic": 1}},
+    "willow": {"name": "Willow Bark Powders", "form": "powders", "color": "#b09468", "directions": "Take one powder in water for pain, up to three a day.", "parts": {"willow bark": 3, "milk sugar": 3}},
+    "tolu": {"name": "Syrup of Tolu", "form": "liquid", "color": "#7a3414", "directions": "Take one spoonful every four hours.", "parts": {"tolu balsam": 1, "simple syrup": 4, "honey": 2}},
+    "peppermint": {"name": "Peppermint Water", "form": "liquid", "color": "#cfe6dc", "directions": "Sip slowly.", "parts": {"peppermint oil": 1, "distilled water": 5}},
+    "chamomile": {"name": "Chamomile Draught", "form": "liquid", "color": "#d8a838", "directions": "Take one glass at bedtime.", "parts": {"chamomile": 3, "orange flower": 2, "distilled water": 3}},
+    "iron": {"name": "Iron Tonic", "form": "liquid", "color": "#5a1c10", "directions": "Take one spoonful twice a day through a straw.", "parts": {"iron citrate": 2, "orange peel": 1, "simple syrup": 3}},
+    "camphor": {"name": "Camphor Liniment", "form": "ointment", "color": "#ece4c4", "directions": "Rub into the joint night and morning.", "parts": {"camphor": 2, "lanolin": 4, "eucalyptus oil": 1}},
+    "rosewater": {"name": "Rosewater Eye Drops", "form": "drops", "color": "#e8b8b8", "directions": "Two drops in each eye, morning and night.", "parts": {"rosewater": 4, "boric salt": 1}}
+  },
+  "tests": [["measure", "Height and weight"], ["eyes", "Eyes"], ["hearing", "Hearing"], ["reflexes", "Reflexes"], ["pressure", "Blood pressure"], ["blood", "Blood type"], ["heart", "Cardiogram"], ["xray", "X-ray"], ["medicine", "Medicine"], ["rest", "Rest"]]
+}

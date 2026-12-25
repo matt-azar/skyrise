@@ -1,0 +1,19 @@
+{
+  "$schema": "../schema/cameras.schema.json",
+  "finish": "#d9d6cc r0.5",
+  "cameras": [
+    {"id":"lobby","name":"Hospital lobby","at":[7.55,3.5,1.75],"aim":[0.0,1.1,5.15]},
+    {"id":"pharmacy","name":"Pharmacy","at":[-7.55,3.5,9.45],"aim":[0.0,1.1,12.0]},
+    {"id":"ward","name":"Ward","at":[-19.55,3.5,14.55],"aim":[-14.0,1.1,9.0]},
+    {"id":"night_room","name":"Night room","at":[-19.55,3.5,2.55],"aim":[-14.0,1.1,0.0]},
+    {"id":"old_theater","name":"Old theater","at":[-19.5,2.75,-3.55],"aim":[-13.5,1.1,-9.0]},
+    {"id":"surgery","name":"Surgery","at":[-6.55,3.5,-14.55],"aim":[-1.5,1.1,-10.0]},
+    {"id":"children","name":"Children's ward","at":[4.45,3.5,-9.45],"aim":[12.0,1.1,-12.0]},
+    {"id":"passage","name":"Passage","at":[7.55,3.5,-5.45],"aim":[6.0,1.1,-7.0]},
+    {"id":"lab","name":"Laboratory","at":[19.55,3.5,-2.95],"aim":[14.0,1.1,-5.75]},
+    {"id":"consulting","name":"Consulting","at":[19.55,3.5,-2.05],"aim":[14.0,1.1,1.75]},
+    {"id":"xray","name":"X-ray","at":[8.45,3.5,14.55],"aim":[11.5,1.1,10.5]},
+    {"id":"darkroom","name":"Darkroom","at":[15.45,3.5,14.55],"aim":[17.5,1.1,12.8]},
+    {"id":"film_room","name":"Film room","at":[15.45,3.5,6.45],"aim":[17.5,1.1,8.3]}
+  ]
+}

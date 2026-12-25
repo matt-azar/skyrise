@@ -1,0 +1,51 @@
+[gd_scene format=4]
+; built from a47436b26b2e001badb3d686d2e9b4fb as 44de57bd7ae0626a66472668f6c95f44
+
+[ext_resource type="Script" path="res://game/props/hospital/xray_desk_lamp.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_888817ca53"]
+resource_name = "#17307f r0.22"
+albedo_color = Color(0.09019608, 0.1882353, 0.49803922, 1)
+roughness = 0.22
+
+[sub_resource type="CylinderMesh" id="box_1"]
+lightmap_size_hint = Vector2i(7, 5)
+material = SubResource("paint_888817ca53")
+add_uv2 = true
+top_radius = 0.085
+bottom_radius = 0.085
+height = 0.016
+radial_segments = 32
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="paint_0ff44d3268"]
+resource_name = "#b9bcbc r0.28 m0.85"
+albedo_color = Color(0.7254902, 0.7372549, 0.7372549, 1)
+metallic = 0.85
+roughness = 0.28
+
+[sub_resource type="ArrayMesh" id="box_2"]
+lightmap_size_hint = Vector2i(14, 14)
+_surfaces = [{
+"aabb": AABB(-0.008, -0.18, -0.008, 0.016, 0.36749065, 0.14080898),
+"attribute_data": PackedByteArray("27YtP+mrjz6jLi0/BQqePksFnz7HA4M9pnqfPiVJEj1wpiw/GmisPrlMnj75fLw9YB4sP2bGuj4Fkp0+oEv2PTiWKz+SJMk+6BmdPpJDGD4bHjQ9btt2P06hKz1uqW8/5SHQPhAaMT/LmdA+TmQ4PxAvIz2Jd2g/ImfPPrDdKT+Cuho94UVhP4iuzj44rCI/JUkSPSgUWj9QOc4+t20bP2L4GD7Qe+s9BbwVPt7ttT2XEBw+ULoQPpIuHz7Y7ys+N1EhPs88SD43Dg8/S0Q9P8iFDj9gWkQ/C9UPP/NzNj9qmhA/J7IvP1lpET8Q/ig/no4oPVWssT4lSRI97ealPgn9Pj2LZ70+YGNVPZAkyT5u23Y/JUkSPfK5bT/ZCSI9M7ptP5IkyT5u23Y/QBzJPkmSZD9gSRI9SZJkP0kcyT7y7Co/CPhwP/qHKT9t23Y/dlIsP7UVaz/bti0/9jBlP9u2bT/btm0/SZJkP13taT9d7Wk/SZJkP0mSZD9agHE/Xe1pP27bdj9agHE/btt2P27bdj9agHE/btt2P13taT9agHE/SZJkP9u2bT9JkiQ/WoBxP9u2LT9d7Wk/27YtP0mSZD/IWyg/SZJkP8rIID9b7Wk/t20bP1qAcT+3bRs/btt2P8rIID9u23Y/yFsoPw=="),
+"format": 34359742503,
+"index_count": 192,
+"index_data": PackedByteArray("AAABAAIAAAACAAMAAQAEAAUAAQAFAAIABAAGAAcABAAHAAUABgAIAAkABgAJAAcACgALAAwACgAMAA0ACwAOAA8ACwAPAAwADgAQABEADgARAA8AEAASABMAEAATABEAAwACABQAAwAUABUAAgAFABYAAgAWABQABQAHABcABQAXABYABwAJABgABwAYABcADQAMABkADQAZABoADAAPABsADAAbABkADwARABwADwAcABsAEQATAB0AEQAdABwAFQAUAB4AFQAeAB8AFAAWACAAFAAgAB4AFgAXACEAFgAhACAAIgAjACQAIgAkACUAIwAmACcAIwAnACQAGQAbACgAGQAoACkAGwAcACoAGwAqACgAHAAdACsAHAArACoALAAtAC4ALAAvAC0ALAAwAC8ALAAxADAALAAyADEALAAzADIALAA0ADMALAAuADQANQA2ADcANQA3ADgANQA4ADkANQA5ADoANQA6ADsANQA7ADwANQA8AD0ANQA9ADYA"),
+"material": SubResource("paint_0ff44d3268"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 62,
+"vertex_data": PackedByteArray("AAAAAOxROL5vEgO8Il25O+xROL4iXbm7Il25OyQ7eT2mRbe7AAAAADWrej3KlwG8bxIDPOxROL6vlBChbxIDPIzCdT0E8w6hIl25O+xROL4iXbk7Il25O/RJcj2mRbc7r5SQIexROL5vEgM8r5SQIePZcD3KlwE8r5SQIexROL5vEgM8Il25u+xROL4iXbk7Il25u/RJcj2mRbc7r5SQIePZcD3KlwE8bxIDvOxROL4F39ghbxIDvIzCdT2EbNYhIl25u+xROL4iXbm7Il25uyQ7eT2mRbe7AAAAAOxROL5vEgO8AAAAADWrej3KlwG8Il25O0DbHT58FT09AAAAAJmeHz76kjY9bxIDPJqZGT7NzEw9Il25O/RXFT4ehFw9r5SQIZuUEz6gBmM9Il25u/RXFT4ehFw9r5SQIZuUEz6gBmM9bxIDvJqZGT7NzEw9Il25u0DbHT58FT09AAAAAJmeHz76kjY9Il25O2q+PT4JFgM+AAAAAIz9Pz5cPgI+bxIDPOxROD64HgU+Il25O27lMj5nJwc+Il25O/RXFT4ehFw9r5SQIZuUEz6gBmM9r5SQIUymMD4U/wc+Il25O27lMj5nJwc+Il25u/RXFT4ehFw9Il25u27lMj5nJwc+bxIDvOxROD64HgU+Il25u27lMj5nJwc+Il25u2q+PT4JFgM+AAAAAIz9Pz5cPgI+AAAAAOxROL4AAAAAIl25O+xROL4iXbm7AAAAAOxROL5vEgO8bxIDPOxROL6vlBChIl25O+xROL4iXbk7r5SQIexROL5vEgM8Il25u+xROL4iXbk7bxIDvOxROL4F39ghIl25u+xROL4iXbm7AAAAAOxROD64HgU+AAAAAIz9Pz5cPgI+Il25O2q+PT4JFgM+bxIDPOxROD64HgU+Il25O27lMj5nJwc+r5SQIUymMD4U/wc+Il25u27lMj5nJwc+bxIDvOxROD64HgU+Il25u2q+PT4JFgM+//////9/AID///+/qqqpqgf3JMS+rvmrJ+////tsP4H//wCA/3//v///AID/f/+//7//f1RVqarauwh3t1Tep/9//3//fwCA/38nb/tsP4H/f/9//38AgP8//3+qqqmqJEQId76u+av/fydv+2w/gQAAAID/f/+/AAAAgP9//78AAP+/VFWpqvcIJMS3VN6n//////9/AIAn7///+2w/gQXZ88pbkzjTb73//0snD5f//wCA/3//vwq1BVmASsKl/39wPUsnD5f0SgVZW5M40/9/cD1LJw+XAAAAgP9//7/5JvPKgErCpW+9//9LJw+XmssKyIZe4tnoov//4As5qv//AID/f/+/9LeZS+FKE6kKtQVZgErCpf9/cD1LJw+X/3/oIuALOar0t5lL4UoTqfRKBVlbkzjTCkiaS4Ze4tkAAACA/3//vwpImkuGXuLZZDQKyOFKE6noov//4As5qgCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/v/9/6KIfdMWV/3/ooh90xZX/f+iiH3TFlf9/6KIfdMWV/3/ooh90xZX/f+iiH3TFlf9/6KIfdMWV/3/ooh90xZX/f+iiH3TFlQ==")
+}]
+
+[node name="HospitalXrayDeskLamp" type="StaticBody3D" unique_id=2104028429]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.008, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19000001, 0)
+mesh = SubResource("box_2")
