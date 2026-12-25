@@ -12,7 +12,8 @@ HERE = ROOT / "game/props/finale/purgatorio"
 OF = {"p82_marble": (HERE / "purgatorio_marble.gdshader", "place", "color", "bent"), "p82_stone": (ROOT / "game/finale/figure_stone.gdshader", "at", "ALBEDO", "normal")}
 
 SLABS = """
-	if (slabs > 0.0) {
+	float laid = smoothstep(0.30, 0.52, wide + 0.10) * smoothstep(0.80, 0.93, n.y) * slabs; // At most. On Low nothing is worked out where none show.
+	if (slabs > 0.0 && (finale_detail >= 0.25 || laid + fwidth(laid) > 0.0)) {
 		// Old flagstones, laid in rows, with grass in the joints and bare rock where they are worn away.
 		vec2 g = place.xz - smoke_base.xz + 0.05 * vec2(sin(place.z * 1.7), sin(place.x * 2.1));
 		float row = floor(g.x / 1.25);
@@ -29,8 +30,11 @@ SLABS = """
 		vec3 kind_ = own > 0.80 ? vec3(0.50, 0.55, 0.60) : own > 0.66 ? vec3(0.92, 0.76, 0.68) : mix(vec3(0.86, 0.86, 0.87), vec3(1.16, 1.13, 1.07), own / 0.66);
 		color *= mix(vec3(1.0), kind_, worn_ * (1.0 - second));
 		color *= 1.0 - 0.16 * brink * (1.0 - second);
-		vec3 moss = three(second_color, place / second_meters, w) * second_tint.rgb * 0.55;
-		color = mix(color, mix(color * 0.42, moss, smoothstep(0.35, 0.65, fract(own * 5.3 + wide))), gap * (1.0 - second));
+		float grown = gap * (1.0 - second);
+		if (finale_detail >= 0.25 || grown + fwidth(grown) > 0.0) {
+			vec3 moss = three(second_color, place / second_meters, w) * second_tint.rgb * 0.55;
+			color = mix(color, mix(color * 0.42, moss, smoothstep(0.35, 0.65, fract(own * 5.3 + wide))), grown);
+		}
 		bent = normalize(bent - vec3((in_.x > 0.5 ? -1.0 : 1.0) * step(off.x, off.y), 0.0, (in_.y > 0.5 ? -1.0 : 1.0) * step(off.y, off.x)) * brink * 0.18);
 	}
 """
@@ -46,14 +50,18 @@ float shade_of(vec2 r, float low, float high, float wide, vec2 way, float long_,
 	float h = dot(r, way) / long_ + low;
 	float d = abs(r.x * way.y - r.y * way.x);
 	float w = abs(wide);
-	foot *= 1.0 - 0.45 * smoothstep(w * 2.0, w * 0.6, length(r));
+	float soft = 0.012 + 0.030 * max(h, 0.0);
+	float off = length(r);
+	if (off > w * 2.0 && (h < -0.1 || h > high + soft || d > max(w, high * 0.058) + soft)) { // Most are too far away to matter.
+		return 1.0;
+	}
+	foot *= 1.0 - 0.45 * smoothstep(w * 2.0, w * 0.6, off);
 	float t = clamp(h / high, 0.0, 1.0);
 	float body = w;
 	if (wide > 0.0) {
 		float head = (h - high * 0.925) / (high * 0.075);
 		body = max(w * mix(1.0, 0.62, t) * step(t, 0.84) * smoothstep(0.845, 0.79, t), high * 0.058 * sqrt(max(1.0 - head * head, 0.0)));
 	}
-	float soft = 0.012 + 0.030 * max(h, 0.0);
 	return 1.0 - smoothstep(soft, -soft, d - body) * smoothstep(-0.1, 0.05, h) * smoothstep(soft, -soft, h - high);
 }
 
@@ -63,10 +71,10 @@ float p82_shade(vec3 p, inout float foot) {
 	vec2 way = run / long_;
 	float seen_ = 1.0;
 	// The row, whose places are worked out as in P82People.
-	float first = floor((p.z - 0.55 + 5.6) / 0.71);
+	float first = floor((p.z - 0.55 + 5.6) / 0.64);
 	for (int i = 0; i < 5; i++) {
 		float n = first + float(i);
-		float z = -5.6 + n * 0.71;
+		float z = -5.6 + n * 0.64;
 		if (n >= 0.0 && z < 13.7) {
 			seen_ = min(seen_, shade_of(p.xz - vec2(-0.7 + 0.95 * sin(z * 0.27 + 0.4), z), p.y, 1.72, 0.33, way, long_, foot));
 		}
@@ -86,6 +94,9 @@ float p82_shade(vec3 p, inout float foot) {
 		float h = dot(r, way) / long_;
 		float t = clamp(h / trees[i].z, 0.0, 1.0);
 		float d = abs(r.x * way.y - r.y * way.x);
+		if (length(r) > 1.2 && (h < 0.0 || h > trees[i].z || d > trees[i].w * 1.46 + 0.03 + 0.030 * h)) {
+			continue;
+		}
 		float leaf = 0.16 * sin(h * 7.0 + trees[i].x * 9.0) + 0.10 * sin(h * 17.0 + d * 9.0);
 		float body = trees[i].w * (0.25 + 0.9 * pow(max(sin(pow(abs(t), 0.62) * 3.14159), 0.0), 0.7)) * (1.0 + leaf);
 		float soft = 0.03 + 0.030 * max(h, 0.0);
@@ -110,18 +121,29 @@ for name, (source, where, color, normal) in OF.items():
                             + lit.replace("COLOR.r", "COLOR.r * near_foot"), 1).replace("void vertex()", SHADE + "\nvoid vertex()", 1)
     head, body = text.rstrip().rsplit("}", 1)
     assert "p82_smoke" in head and not body.strip()
-    head += f"""	float clear_ = 1.0;
-	EMISSION *= smoke_shade({where});
+    start = "void fragment() {\n"
+    assert start in head
+    head, body = head.split(start)
+    # The smoke comes first: what it hides needs no stone on Low.
+    head += start + f"""	vec4 smoke = vec4(0.0, 0.0, 0.0, 1.0);
 	if (smoke_thick > 0.001) {{
-		vec4 smoke = smoke_between(CAMERA_POSITION_WORLD, {where}, smoke_grain(FRAGCOORD.xy));
-		EMISSION += {color} * smoke_lit({where}, {normal}, CAMERA_POSITION_WORLD) * COLOR.r;
-		float kept = smoke.a;
-		clear_ = smoke.a;
-		ALBEDO *= smoke.a;
-		SPECULAR *= smoke.a;
-		EMISSION = EMISSION * kept + smoke.rgb;
+		smoke = smoke_between(CAMERA_POSITION_WORLD, {where}, smoke_grain(FRAGCOORD.xy));
 	}}
-	FOG = smoke_haze(distance(CAMERA_POSITION_WORLD, {where}), clear_);
+	if (finale_detail < 0.25 && smoke.a + fwidth(smoke.a) < 0.006) {{
+		ALBEDO = vec3(0.0);
+		SPECULAR = 0.0;
+		ROUGHNESS = 1.0;
+		EMISSION = smoke.rgb;
+	}} else {{
+""" + "".join("\t" + line + "\n" if line else "\n" for line in body.rstrip("\n").split("\n")) + f"""		EMISSION *= smoke_shade({where});
+		if (smoke_thick > 0.001) {{
+			EMISSION += {color} * smoke_lit({where}, {normal}, CAMERA_POSITION_WORLD) * COLOR.r;
+			ALBEDO *= smoke.a;
+			SPECULAR *= smoke.a;
+			EMISSION = EMISSION * smoke.a + smoke.rgb;
+		}}
+	}}
+	FOG = smoke_haze(distance(CAMERA_POSITION_WORLD, {where}), smoke.a);
 }}
 """
     first, rest = head.split("\n", 1)

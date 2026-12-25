@@ -26,6 +26,7 @@ var _spots: Dictionary = {}
 var _cypress: ArrayMesh
 var _olive: PackedScene
 var _low: Array[MultiMeshInstance3D] = [] ## Grass and shrubs.
+var _woods: Array[MultiMeshInstance3D] = [] ## The trees of the far mountain, the round ones first.
 var _birds: MultiMeshInstance3D
 var _far: Array[Node3D] = [] ## What nobody sees from inside the smoke.
 var _behind: Array[Node3D] = [] ## What nobody sees before the first rope has cleared the sky.
@@ -54,6 +55,8 @@ func _ready() -> void:
 	_add_surf()
 	_add_clouds()
 	_add_birds()
+	Settings.graphics_changed.connect(_thin)
+	_thin()
 
 
 ## Whether what lies beyond the terrace is drawn.
@@ -68,6 +71,16 @@ func show_far(on: bool, behind: bool) -> void:
 	for node: Node3D in _behind:
 		if node.visible != behind:
 			node.visible = behind
+
+
+## On Low less grass, which is strewn at random, and plainer trees far away.
+func _thin() -> void:
+	var low: bool = Settings.in_use().finale_detail < 0.25
+	for node: MultiMeshInstance3D in _low:
+		var many := node.multimesh
+		many.visible_instance_count = ceili(many.instance_count * 0.6) if low else -1
+	for kind: int in _woods.size():
+		_woods[kind].multimesh.mesh = _tree(kind == 0, low)
 
 
 ## The doves come once the smoke has gone.
@@ -123,11 +136,12 @@ func _add_trees() -> void:
 			box_ = AABB(at, Vector3.ONE) if places.size() == 1 else box_.expand(at)
 		var material := _leaf(Color("#1c2a12"), Color("#6f8a35") if kind == 0 else Color("#33502a"), 1.0, 0.0, false)
 		material.set_shader_parameter(&"through", 0.15)
-		_behind.append(_many(_tree(kind == 0), places, [], material, box_.grow(12.0)))
+		_woods.append(_many(_tree(kind == 0), places, [], material, box_.grow(12.0)))
+		_behind.append(_woods[kind])
 
 
 ## A tree of two or three hundred meters away: round for the garden, pointed for the terraces.
-func _tree(round_: bool) -> ArrayMesh:
+func _tree(round_: bool, plain := false) -> ArrayMesh:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var outline: Array[Vector2] = [Vector2(0.03, 0.0), Vector2(0.05, 0.22), Vector2(0.36, 0.34), Vector2(0.46, 0.55), Vector2(0.36, 0.80), Vector2(0.0, 1.0)]
@@ -136,6 +150,9 @@ func _tree(round_: bool) -> ArrayMesh:
 	var noise := FastNoiseLite.new()
 	noise.frequency = 1.4
 	var sides := 7 if round_ else 5
+	if plain:
+		sides = 5 if round_ else 4
+		outline.remove_at(1)
 	var index := 0
 	for ring: Vector2 in outline:
 		for i: int in sides:

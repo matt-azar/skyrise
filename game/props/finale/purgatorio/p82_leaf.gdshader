@@ -23,10 +23,16 @@ void vertex() {
 	tone = fract(sin(dot(base.xz, vec2(12.9, 78.2))) * 43758.5);
 	own = INSTANCE_CUSTOM.rgb;
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	vec3 at_rest = at;
 	float gust = sin(TIME * 0.9 + base.x * 0.35 + base.z * 0.22) + 0.5 * sin(TIME * 2.3 + base.x * 1.1 - base.z * 0.7) + 0.25 * sin(TIME * 5.1 + base.z * 3.0 + VERTEX.x * 9.0);
 	at += vec3(-1.0, -0.15, 0.25) * sway * (0.6 + gust * 0.55) * up * up;
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
-	VERTEX = (inverse(MODEL_MATRIX) * vec4(at, 1.0)).xyz;
+	if (finale_detail < 0.25) { // The same, without the work of turning the whole matrix round for each point.
+		at_rest = at - at_rest;
+		VERTEX += vec3(dot(MODEL_MATRIX[0].xyz, at_rest) / dot(MODEL_MATRIX[0].xyz, MODEL_MATRIX[0].xyz), dot(MODEL_MATRIX[1].xyz, at_rest) / dot(MODEL_MATRIX[1].xyz, MODEL_MATRIX[1].xyz), dot(MODEL_MATRIX[2].xyz, at_rest) / dot(MODEL_MATRIX[2].xyz, MODEL_MATRIX[2].xyz));
+	} else {
+		VERTEX = (inverse(MODEL_MATRIX) * vec4(at, 1.0)).xyz;
+	}
 }
 
 void fragment() {
