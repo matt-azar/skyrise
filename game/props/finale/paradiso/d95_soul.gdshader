@@ -26,7 +26,7 @@ void vertex() {
 	vec3 way = eye - at;
 	side = normalize(vec3(way.z, 0.0, -way.x));
 	lit = petal_light(where.x);
-	float size = COLOR.b * 8.0 * smoothstep(0.02, 0.4, lit) * smoothstep(0.55, 0.95, clamp(opened * 2.3 - 1.3 * where.x / TURNS, 0.0, 1.0));
+	float size = COLOR.b * 8.0 * smoothstep(0.02, 0.4, lit) * seated(where.x);
 	vec3 up = normalize(vec3(0.0, 1.0, 0.0) + normalize(vec3(way.x, 0.0, way.z)) * 0.12);
 	at += (side * VERTEX.x + up * (VERTEX.y + 0.40)) * size;
 	at += normalize(MIDDLE + vec3(0.0, 30.0, 0.0) - at) * (0.3 + 0.25 * size);
@@ -57,9 +57,9 @@ void fragment() {
 	vec3 light = normalize(vec3(dot(way, side), way.y, dot(way, out_) * sign(dot(out_, eye - at))));
 	float turned = dot(n, light) * 0.5 + 0.5;
 	// Linen: lapis only deep in its folds, warm white where the light falls.
-	float l = turned * turned * mix(0.35, 1.0, open_) * mix(0.86, 1.08, mine.g) * mix(0.9, 1.1, beams(at));
-	vec3 color = mix(vec3(0.16, 0.19, 0.42), vec3(0.88, 0.72, 0.56), smoothstep(0.06, 0.42, l));
-	color = mix(color, vec3(1.55, 1.42, 1.18), smoothstep(0.32, 0.92, l));
+	float l = pow(turned, 2.6) * mix(0.2, 1.0, open_) * mix(0.86, 1.08, mine.g) * mix(0.9, 1.1, beams(at));
+	vec3 color = mix(vec3(0.07, 0.10, 0.33), vec3(0.74, 0.60, 0.48), smoothstep(0.04, 0.42, l));
+	color = mix(color, vec3(1.5, 1.36, 1.12), smoothstep(0.36, 1.0, l));
 	float hue = fract(mine.g * 13.0); // A few keep a breath of gold, rose or blue.
 	color *= hue < 0.76 ? vec3(1.0) : hue < 0.86 ? vec3(1.02, 0.9, 0.7) : hue < 0.94 ? vec3(1.02, 0.86, 0.82) : vec3(0.84, 0.92, 1.08);
 	float far = distance(eye, at);

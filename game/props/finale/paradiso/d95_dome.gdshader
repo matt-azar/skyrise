@@ -35,6 +35,7 @@ void fragment() {
 	float drift = cloud(d.xz * 5.0 + d.y * 3.0) * 0.6 + cloud(d.zy * 11.0 + d.x * 4.0) * 0.4;
 	vec3 dark = LAPIS * mix(0.05, 0.3, drift) * mix(0.55, 1.1, clamp(d.y * 0.5 + 0.5, 0.0, 1.0));
 	dark += vec3(0.95, 0.62, 0.22) * star * twinkle * stars * (0.12 + 0.5 * big * big);
+	dark += LAPIS * 0.55 * smoothstep(0.0, 0.05, opened) * glory * (0.6 + 0.6 * drift); // The rose makes the night less deep.
 	// The light.
 	vec3 toward = normalize(HEART + vec3(0.0, 90.0, 0.0) - eye);
 	float near = acos(clamp(dot(way, toward), -1.0, 1.0));
@@ -54,6 +55,9 @@ void fragment() {
 	l = mix(l, l * (0.6 + 0.55 * wings), smoothstep(0.16, 0.45, near));
 	vec3 bright = heaven(clamp(l, 0.26, 1.2));
 	// Where the last petals end there is only light.
-	bright = mix(bright, BEYOND * (0.86 + 0.14 * wings), 1.0 - 0.8 * smoothstep(0.60, 0.92, d.y));
-	ALBEDO = mix(dark, bright, day * step(-0.12, d.y) * smoothstep(-0.12, 0.02, d.y));
+	bright = mix(bright, BEYOND * (0.92 + 0.5 * (rays - 0.5) * smoothstep(1.3, 0.4, near)) * mix(vec3(1.0), vec3(1.15, 1.1, 1.05), smoothstep(0.9, 0.3, near)), 1.0 - 0.8 * smoothstep(0.60, 0.92, d.y));
+	// It comes out from behind the rings and spreads, first blue as before sunrise.
+	float mine = smoothstep(0.0, 0.62, day * 1.62 - near * 0.42) * smoothstep(-0.12, 0.02, d.y);
+	vec3 dawn = mix(vec3(0.02, 0.055, 0.27), vec3(0.10, 0.17, 0.52), clamp(rays * 1.2 - 0.1, 0.0, 1.0));
+	ALBEDO = mix(mix(dark, dawn, smoothstep(0.0, 0.5, mine)), bright, smoothstep(0.35, 1.0, mine));
 }

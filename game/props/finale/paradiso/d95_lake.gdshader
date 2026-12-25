@@ -81,6 +81,7 @@ vec3 rose(vec3 from, vec3 way, vec2 shift, mat4 to_clip, mat4 from_clip) {
 	vec3 color = petal_color(clamp(next, -0.5, TURNS), u, h, 0.75, smoothstep(0.93, 1.0, h), beams(hit), run);
 	color = mix(LAPIS, color, petal_light(clamp(next, -0.5, TURNS)));
 	color = mix(color, BEYOND, smoothstep(TURNS - 0.4, TURNS + 0.1, w) * glory);
+	color = mix(LAPIS * 0.6, color, smoothstep(0.45, 1.0, opened)); // Before that there is little to see.
 	// Rather the picture itself, where it holds the same place.
 	vec4 clip = to_clip * vec4(hit + vec3(0.0, ground, 0.0), 1.0);
 	if (clip.w > 0.0) {

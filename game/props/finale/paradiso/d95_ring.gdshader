@@ -44,6 +44,11 @@ void vertex() {
 }
 
 void fragment() {
+	// Still, the rings go on below the water. Once they move they rise out of it.
+	float under = smoothstep(0.02, -0.02, at.y) * wake;
+	if (under > 0.98) {
+		discard;
+	}
 	if (is_through(at, CAMERA_POSITION_WORLD - vec3(0.0, ground, 0.0))) {
 		discard;
 	}
@@ -77,5 +82,5 @@ void fragment() {
 	float halo = smoothstep(0.014, 0.004, abs(length(off * vec2(1.0, 1.0) + vec2(0.0, 0.004)) - 0.066));
 	color = mix(color, vec3(1.9, 1.35, 0.6), halo * 0.85);
 	color *= mix(0.8, 1.2, mine.y) * mix(1.0, 0.45, mine.x / 8.0 * (1.0 - wake));
-	ALBEDO = color * fire;
+	ALBEDO = color * fire * (1.0 - under);
 }

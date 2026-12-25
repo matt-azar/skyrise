@@ -78,7 +78,7 @@ func _ready() -> void:
 	for i: int in 9:
 		spin[i] = i * 1.7
 	_part("dome", _dome())
-	_part("lake", _disc(49.0))
+	_part("lake", _disc(64.0))
 	_part("river", _strip(), 5.0)
 	var petals := PlaneMesh.new()
 	petals.size = Vector2(2, 2)
@@ -247,7 +247,7 @@ func _souls(dice: RandomNumberGenerator) -> PackedFloat32Array:
 		var w := i / ROUND
 		var rows := rows_in(w)
 		var size := lerpf(1.9, 2.9, w / TURNS)
-		var wide := 57.0 * pow(1.19, w) * 0.315 # Half a petal, in meters.
+		var wide := 61.0 * pow(1.19, w) * 0.315 # Half a petal, in meters.
 		for row: int in rows:
 			var v := 0.50 + 0.29 / rows * (row + 0.35)
 			var reach := 0.8 - 0.012 * row

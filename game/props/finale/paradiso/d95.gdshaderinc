@@ -47,7 +47,7 @@ vec3 heaven(float l) {
 
 // The petals stand on one spiral that widens as it climbs. `w` counts its turns, from -0.5 to TURNS.
 float lip_out_at(float w) {
-	return 57.0 * pow(1.19, w);
+	return 61.0 * pow(1.19, w);
 }
 
 float lip_up_at(float w) {
@@ -62,6 +62,11 @@ float turns_at(float up) {
 float petal_light(float w) {
 	float late = 0.72 * (1.0 - w / (TURNS + 0.2)) + 0.05 * dice(vec2(floor(w * ROUND + 0.5), 7.0));
 	return smoothstep(0.0, 0.16, glory - late);
+}
+
+// Whether a petal is open far enough for those who sit on it.
+float seated(float w) {
+	return smoothstep(0.55, 0.95, clamp(opened * 2.3 - 1.3 * w / TURNS, 0.0, 1.0));
 }
 
 // How high on its petal a place is once the round top is counted in.
@@ -111,7 +116,7 @@ float beams(vec3 at) {
 
 // How far a place has gone over into the light that is behind everything.
 float dissolved(float w, float far) {
-	return 0.86 * smoothstep(1.7, 5.3, w + 0.004 * (far - 60.0));
+	return 0.86 * smoothstep(2.3, 5.4, w + 0.004 * (far - 60.0));
 }
 
 const vec3 BEYOND = vec3(1.25, 0.99, 0.64); // That light.
@@ -122,13 +127,13 @@ vec3 petal_color(float w, float u, float h, float turned, float edge, float beam
 	float clear = smoothstep(0.26, 0.60, h + 0.10 * u); // Out of the depth behind the petals before it.
 	float face = (0.52 + 0.48 * turned) * mix(0.8, 1.14, beam);
 	vec3 ivory = mix(vec3(0.34, 0.215, 0.15), vec3(1.12, 0.94, 0.70), clamp(face * 1.15 - 0.22 + 0.24 * h, 0.0, 1.0));
-	vec3 shade = mix(vec3(0.012, 0.028, 0.13), vec3(0.045, 0.08, 0.31), smoothstep(0.02, 0.5, h));
-	vec3 color = mix(shade, ivory, clear * mix(0.35, 1.0, smoothstep(-1.0, -0.35, u)));
 	// Gold at the heart of the flower, and low in every petal.
-	color *= mix(vec3(1.22, 0.86, 0.42), vec3(1.0), smoothstep(-0.2, 2.1, w + 1.2 * h - 0.5));
+	ivory *= mix(vec3(1.22, 0.86, 0.42), vec3(1.0), smoothstep(-0.2, 2.1, w + 1.2 * h - 0.5));
+	vec3 shade = mix(vec3(0.012, 0.028, 0.13), vec3(0.045, 0.08, 0.31), smoothstep(0.02, 0.5, h));
+	vec3 color = mix(shade, ivory, clear * mix(0.12, 1.0, smoothstep(-0.9, -0.3, u)));
 	color += vec3(0.5, 0.25, 0.07) * clear * (1.0 - smoothstep(0.45, 0.8, h)) * 0.5;
 	// Light passes through where it is thin.
-	color += vec3(0.80, 0.52, 0.30) * edge * (0.45 + 0.55 * beam) + vec3(0.16, 0.10, 0.05) * smoothstep(0.55, 1.0, h);
+	color += vec3(0.80, 0.52, 0.30) * edge * mix(0.3, 1.0, smoothstep(-0.6, 0.2, u)) * (0.45 + 0.55 * beam) + vec3(0.16, 0.10, 0.05) * smoothstep(0.55, 1.0, h);
 	return mix(color, BEYOND, dissolved(w, far));
 }
 

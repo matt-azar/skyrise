@@ -258,7 +258,8 @@ func _grade(day: float, has_window: bool) -> void:
 	var air := ground.air
 	air.adjustment_enabled = true
 	air.adjustment_saturation = lerpf(1.0 if has_window else 1.4, 1.5 if not has_window else 1.35, day)
-	air.adjustment_contrast = lerpf(1.0, 1.22 if not has_window else 1.12, day)
+	air.adjustment_contrast = lerpf(1.0, 1.32 if not has_window else 1.15, day)
+	air.adjustment_brightness = lerpf(1.0, 0.95, day)
 	air.glow_intensity = lerpf(0.6, 0.3, day)
 
 

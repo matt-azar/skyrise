@@ -86,7 +86,7 @@ FIGURES = {
     "d95_angel": {"body": {"sex": "female", "height": 1.7}, "hair": True, "pose": {"arm_l": ((0.55, -0.6, 0.6), (0.1, 0.35, 1)), "arm_r": ((-0.5, -0.65, 0.6), (-0.15, 0.2, 1)), "curl_l": 0.15, "curl_r": 0.15, "head": (8, 14, 0), **STAND},
                   "cloth": {"kind": "cloak", "length": 1.62, "floor": -9, "wind": (0.6, 0, -1.6)}, "add": [wings(40, 10, 1.22, 1.0), halo()], "faces": 12000},
     # Our own likeness, in the last vision: somebody stands and looks out.
-    "d95_witness": {"body": {"height": 1.74, "weight": -0.1}, "hair": True, "pose": {"arm_l": ((0.16, -1, 0.05), (-0.35, -0.5, 0.8)), "arm_r": ((-0.16, -1, 0.05), (0.35, -0.5, 0.8)), "head": (-4, -12, 0), "bend": (3, 0, 0), **STAND},
+    "d95_witness": {"body": {"height": 1.74, "weight": -0.1}, "pose": {"arm_l": ((0.16, -1, 0.05), (-0.35, -0.5, 0.8)), "arm_r": ((-0.16, -1, 0.05), (0.35, -0.5, 0.8)), "head": (-4, -12, 0), "bend": (3, 0, 0), **STAND},
                     "cloth": {"kind": "shroud", "length": 1.78, "face": True}, "faces": 14000},
     # Bernard, old, who shows where to look.
     "d95_bernard": {"body": {"old": 0.95}, "hair": "tonsure", "pose": {"bend": (4, 12, 0), "head": (-12, 18, 0), "arm_l": ((0.6, 0.35, 0.55), (0.25, 0.75, 0.6)), "hand_l": (0.25, 0.75, 0.6), "curl_l": 0.35, "arm_r": ((-0.3, -0.9, 0.3), (0.8, 0.25, 0.5)), "leg_l": ((0.08, -1, 0.06), (0, -1, -0.06)),

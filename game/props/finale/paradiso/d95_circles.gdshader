@@ -63,5 +63,5 @@ void fragment() {
 	likeness *= 1.3;
 	float has = open_ * image;
 	ALBEDO = (color * (1.0 - has * 0.7) + likeness * has) * power;
-	ALPHA = clamp(has * 0.96 + band(r1, a1, 0.0) * 0.4 * (1.0 - only), 0.0, 1.0) * power;
+	ALPHA = clamp(has * 0.96 + band(r1, a1, 0.0) * 0.4 * (1.0 - only), 0.0, 1.0) * smoothstep(0.0, 0.5, power);
 }
