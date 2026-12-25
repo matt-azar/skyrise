@@ -10,7 +10,7 @@ var _station: PropStation
 
 
 func _ready() -> void:
-	_lit = ball(0.008, Vector3(0.06, 0.055, 0.05), "#5a1a14 r0.3")
+	_lit = ball(0.006, Vector3(0.0445, 0.038, 0.037), "#5a1a14 r0.3")
 	_station = station("Use the microphone", "[1] - [5]  Make an announcement      [Esc]  Step back", Vector3(0.24, 0.42, 0.24), Vector3(0, 0.2, 0), Vector3(0, 0.56, 0.5), Vector3(0, 0.22, 0))
 	_station.began.connect(func() -> void: Captions.offer(self, CARDS))
 	_station.finished.connect(func() -> void: Captions.offer(self, []))

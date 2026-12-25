@@ -2259,6 +2259,14 @@ art/sounds/school_triangle.ogg,Made by tools/audio/school.py,Made for Skyrise,Sk
 art/sounds/school_volcano.ogg,Made by tools/audio/school.py,Made for Skyrise,Skyrise,Own work
 art/sounds/school_wood_drawer.ogg,Made by tools/audio/school.py,Made for Skyrise,Skyrise,Own work
 art/sounds/school_xylophone.ogg,Made by tools/audio/school.py,Made for Skyrise,Skyrise,Own work
+art/models/school_desks/*.glb,Made by tools/school/models/desks.py,Made for Skyrise,Skyrise,Own work
+art/models/school_doors/*.glb,Made by tools/school/models/doors.py,Made for Skyrise,Skyrise,Own work
+art/models/school_furniture/*.glb,Made by tools/school/models/furniture.py,Made for Skyrise,Skyrise,Own work
+art/models/school_lockers/*.glb,Made by tools/school/models/lockers.py,Made for Skyrise,Skyrise,Own work
+art/models/school_machines/*.glb,Made by tools/school/models/machines.py,Made for Skyrise,Skyrise,Own work
+art/models/school_things/*.glb,Made by tools/school/models/things.py,Made for Skyrise,Skyrise,Own work
+art/models/school_walls/*.glb,Made by tools/school/models/walls.py,Made for Skyrise,Skyrise,Own work
+art/textures/school_slate/,Drawn by tools/school/slate.py,Made for Skyrise,Skyrise,Own work
 art/textures/school_floor/,Drawn by tools/school/textures.py,Made for Skyrise,Skyrise,Own work
 art/textures/school_floor_room/,Drawn by tools/school/textures.py,Made for Skyrise,Skyrise,Own work
 art/textures/school_wall/,Drawn by tools/school/textures.py,Made for Skyrise,Skyrise,Own work
