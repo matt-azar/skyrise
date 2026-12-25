@@ -23,13 +23,24 @@ uniform float cut = 0.0; // Stone of a mason: it has no layers, and its edges ar
 
 varying vec3 place;
 varying vec3 facing;
+// Only on Low, where slow light is worked out at the points.
+varying vec3 ditch;
+varying vec3 ditch_way;
+varying vec4 air;
 
 void vertex() {
 	place = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
+	if (finale_detail < 0.25) {
+		vec3 way;
+		ditch = ditch_near(place, way);
+		ditch_way = way;
+		air = pit_air(CAMERA_POSITION_WORLD, place);
+	}
 }
 
 void fragment() {
+	bool low_card = finale_detail < 0.25;
 	vec3 n = normalize(facing + vec3(0.0, 0.0002, 0.0));
 	// The points' normals melt into one another over long triangles. The face's own keep edges sharp and the grain in place.
 	vec3 plain = normalize(cross(dFdx(place), dFdy(place)) + vec3(0.0, 0.0000001, 0.0));
@@ -40,8 +51,16 @@ void fragment() {
 	vec3 p = place / meters;
 	float far = distance(CAMERA_POSITION_WORLD, place);
 	float away = smoothstep(14.0, 80.0, far);
-	vec3 near = three(rock_color, p, w);
-	vec3 wide = three(rock_color, p.zxy * 0.19 + 0.37, w.zxy);
+	// On Low the grain far away is its middle color, behind the air.
+	float grain = low_card ? smoothstep(140.0, 95.0, far) : 1.0;
+	vec3 near = vec3(0.121, 0.061, 0.032);
+	if (grain + fwidth(grain) > 0.0) {
+		near = mix(near, three(rock_color, p, w), grain);
+	}
+	// These tones are soft, so on Low the side that counts most is nearly always enough.
+	vec3 broad = low_card ? max(w - 0.3, vec3(0.0)) : w;
+	broad /= broad.x + broad.y + broad.z;
+	vec3 wide = three(rock_color, p.zxy * 0.19 + 0.37, broad.zxy);
 	near *= 0.55;
 	float gray = dot(near, vec3(0.333));
 	// Large tones first: the grain is only a little of it, so that the shape of the rock is what is seen.
@@ -51,30 +70,40 @@ void fragment() {
 	vec3 q = place / second_meters;
 	float worn = 0.0;
 	float gilt = 0.0;
-	if (COLOR.a < mix(0.97, 1.1, finale_detail)) { // On Low plain stone doesn't look for it.
+	if (COLOR.a - fwidth(COLOR.a) < 0.46) { // With these two pictures there is never any leaf above that.
 		worn = dot(three(second_color, q, w), vec3(0.333));
 		float fine = dot(three(rock_color, p * 2.7 + 0.2, w), vec3(0.333)) * 0.5;
 		gilt = smoothstep(0.52, 0.64, (1.0 - COLOR.a) * 0.95 + (worn - 0.13) * 1.6 - (fine - 0.05) * 3.5 - 0.10);
 	}
-	vec3 bent = normalize(n + depth * (1.0 - 0.85 * away) * mix(1.0, second_depth, gilt) * three_bump(rock_normal, p, w));
+	vec3 bent = n;
+	// On Low the grain stops bending the light where it is finer than the dots of the screen.
+	float bumps = (1.0 - 0.85 * away) * (low_card ? smoothstep(45.0, 25.0, far) : 1.0);
+	if (bumps + fwidth(bumps) > 0.0) {
+		bent = normalize(n + depth * bumps * mix(1.0, second_depth, gilt) * three_bump(rock_normal, p, w));
+	}
 	color = mix(color, second_tint.rgb * mix(0.25, 1.6, clamp(worn * 3.0, 0.0, 1.0)) * 0.45, gilt);
 	// Bedding: dark seams that follow the layers, as an engraver would draw them.
 	float layer = place.y * 0.62 + dot(wide, vec3(0.333)) * 0.7 + sin(place.x * 0.11 + place.z * 0.08) * 1.3;
 	float seam = abs(fract(layer) - 0.5) * 2.0;
-	color *= mix(1.0, mix(0.6, 1.03, smoothstep(0.0, 0.10, seam)), (1.0 - cut) * (1.0 - w.y) * exp(-distance(CAMERA_POSITION_WORLD, place) * 0.012) * (1.0 - gilt * 0.7));
-	vec3 low = ditch_light(place, bent);
+	color *= mix(1.0, mix(0.6, 1.03, smoothstep(0.0, 0.10, seam)), (1.0 - cut) * (1.0 - w.y) * exp(-far * 0.012) * (1.0 - gilt * 0.7));
+	vec3 low = low_card ? ditch_on(ditch, ditch_way, bent) : ditch_light(place, bent);
 	float open = COLOR.r * mix(0.45, 1.0, COLOR.r);
 	vec3 light = finale_light(place, bent, open, COLOR.gb * vec2(1.0 / (1.0 + 7.0 * dot(low, vec3(0.4))), 1.0), 0.10) + low * open;
 	vec3 view = normalize(CAMERA_POSITION_WORLD - place);
 	vec3 way_a = normalize(finale_key_a.xyz - place);
-	vec3 way_b = normalize(finale_key_b.xyz - place);
 	float glint = pow(max(dot(bent, normalize(view + way_a)), 0.0), mix(26.0, 22.0, gilt)) * COLOR.g * mix(shine, 0.9, gilt) * exp(-far * 0.02);
-	float glint_b = pow(max(dot(bent, normalize(view + way_b)), 0.0), 18.0) * COLOR.b * gilt * exp(-far * 0.03);
+	vec3 shines = mix(vec3(0.5), second_tint.rgb * 1.6, gilt) * finale_key_a_color.rgb * glint;
+	if (gilt > 0.0) { // Only leaf mirrors the second light and the ditch.
+		vec3 way_b = normalize(finale_key_b.xyz - place);
+		float glint_b = pow(max(dot(bent, normalize(view + way_b)), 0.0), 18.0) * COLOR.b * gilt * exp(-far * 0.03);
+		shines += mix(vec3(0.5), second_tint.rgb * 1.6, gilt) * (finale_key_b_color.rgb * glint_b + low * gilt * open * 0.8 * pow(max(dot(reflect(-view, bent), vec3(0.0, -1.0, 0.0)) + 0.4, 0.0), 2.0));
+	}
+	vec4 before = low_card ? air : pit_air(CAMERA_POSITION_WORLD, place);
 	ALBEDO = color * 0.4 * exp(-far * 0.03);
 	NORMAL = normalize((VIEW_MATRIX * vec4(bent, 0.0)).xyz);
 	ROUGHNESS = mix(roughness, second_roughness, gilt);
 	SPECULAR = 0.3;
 	AO = open;
 	AO_LIGHT_AFFECT = 0.5;
-	EMISSION = pit_veil(color * light + mix(vec3(0.5), second_tint.rgb * 1.6, gilt) * (finale_key_a_color.rgb * glint + finale_key_b_color.rgb * glint_b + low * gilt * open * 0.8 * pow(max(dot(reflect(-view, bent), vec3(0.0, -1.0, 0.0)) + 0.4, 0.0), 2.0)), CAMERA_POSITION_WORLD, place);
+	EMISSION = mix(color * light + shines, before.rgb, before.a);
 }
