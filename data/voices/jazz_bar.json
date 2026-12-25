@@ -1,0 +1,16 @@
+{
+  "lines": {
+    "buzzer": {"voice": "am_onyx", "speed": 1.1, "text": "Police at the door, Sal."},
+    "greet": {"voice": "am_onyx", "text": "Good evening, Sergeant."},
+    "smell": {"voice": "bm_lewis", "speed": 0.95, "text": "I heard music."},
+    "music": {"voice": "am_onyx", "text": "We have a piano for our meetings."},
+    "hour": {"voice": "bm_lewis", "speed": 0.95, "text": "It's a quarter to two in the morning."},
+    "book": {"voice": "am_onyx", "text": "The meeting ran late."},
+    "tea": {"voice": "am_onyx", "text": "Would you like some tea?"},
+    "evening": {"voice": "bm_lewis", "speed": 0.9, "text": "No, thank you. Good evening, ladies."},
+    "clear": {"voice": "am_onyx", "text": "He's gone. You can put it back, Sal."},
+    "phone_1": {"voice": "bf_emma", "effect": "phone", "text": "Bryant four, oh one four seven? Is this the reading room?"},
+    "phone_2": {"voice": "am_adam", "effect": "phone", "text": "It's Sal. I'm on my break. Please keep an eye on the bar."},
+    "phone_3": {"voice": "bm_george", "effect": "phone", "text": "This is Mr. Lull. Please count the bottles before you close."}
+  }
+}

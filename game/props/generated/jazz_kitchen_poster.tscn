@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 74f9bf5420719f7bc2f4c805eed9fc79 as c445f214d44d28c1b9e1cadf04ad91a2
+
+[ext_resource type="Script" path="res://game/props/penthouse/salon_picture.gd" id="ext_1"]
+
+[node name="JazzKitchenPoster" type="StaticBody3D" unique_id=1711324982]
+script = ExtResource("ext_1")

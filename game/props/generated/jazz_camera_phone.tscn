@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 7d98b257398de60facea6762186ed115 as 5f494c7bc874b01116a4cf5a59fc73f9
+
+[ext_resource type="Script" path="res://game/props/jazz_club/camera/telephone.gd" id="ext_1"]
+
+[node name="JazzCameraPhone" type="StaticBody3D" unique_id=916298742]
+script = ExtResource("ext_1")

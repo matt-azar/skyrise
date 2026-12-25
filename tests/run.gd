@@ -23,6 +23,7 @@ var _watcher: Thread
 
 
 func _ready() -> void:
+	get_tree().process_frame.connect(_let_sound_finish)
 	# The game needs the tree's root to itself between tests.
 	await get_tree().process_frame
 	var ran := 0
@@ -43,6 +44,14 @@ func _ready() -> void:
 	OS.delay_msec(400)
 	await get_tree().process_frame
 	get_tree().quit(1 if failures > 0 or ran == 0 else 0)
+
+
+## Godot frees how loud a sound was two frames after that changes, even if its sound
+## thread is still reading it. Our fast frames are short enough for that to happen, and
+## it crashes with signal 11. This waits for the mix in progress to end, once a frame.
+func _let_sound_finish() -> void:
+	AudioServer.lock()
+	AudioServer.unlock()
 
 
 func fail(message: String) -> void:

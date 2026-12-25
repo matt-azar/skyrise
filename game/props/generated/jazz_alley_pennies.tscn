@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 608e2895749574964d71144230b82756 as ddd16c468bb8f948a45f83de3ae555e2
+
+[ext_resource type="Script" path="res://game/props/jazz_club/alley/pennies.gd" id="ext_1"]
+
+[node name="JazzAlleyPennies" type="StaticBody3D" unique_id=1777510652]
+script = ExtResource("ext_1")

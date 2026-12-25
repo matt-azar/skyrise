@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 456f142565702643e63823c82e5830b8 as b21b962e19c5eb858a59f6f73acabaa0
+
+[ext_resource type="Script" path="res://game/props/jazz_club/front/spinner.gd" id="ext_1"]
+
+[node name="JazzFrontSpinner" type="StaticBody3D" unique_id=106123099]
+script = ExtResource("ext_1")

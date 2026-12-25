@@ -1,0 +1,14 @@
+{
+  "lines": {
+    "time_1": {"voice": "bf_emma", "effect": "phone", "text": "At the tone, the time will be one forty-seven."},
+    "weather": {"voice": "bf_emma", "effect": "phone", "text": "The weather. Light rain tonight, clearing by morning."},
+    "none": {"voice": "bf_emma", "effect": "phone", "text": "I'm sorry. There is no answer at that number."},
+    "operator": {"voice": "bf_emma", "effect": "phone", "text": "Operator. Please drop a nickel and dial your number."},
+    "book_1": {"voice": "am_michael", "effect": "phone", "speed": 1.05, "text": "Tonight's results. First race, number four. Second race, number four. Third race, number six. Fourth race, number seven."},
+    "book_2": {"voice": "am_michael", "effect": "phone", "speed": 1.05, "text": "If you came for the gin, dial those four numbers from the second booth, then hang up."},
+    "wrong": {"voice": "af_bella", "effect": "phone", "text": "Bertha's Bakery. We're closed. We open at five."},
+    "hats_1": {"voice": "af_kore", "effect": "phone", "text": "Hat check, Dolly speaking. We're open until three."},
+    "gin": {"voice": "am_onyx", "effect": "phone", "text": "Thank you. Please hang up, and the door will open."},
+    "gin_wrong": {"voice": "am_onyx", "effect": "phone", "text": "You need the booth next door."}
+  }
+}

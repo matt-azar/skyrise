@@ -1,0 +1,114 @@
+{
+  "comm_notes": {
+    "name": "receiver instructions",
+    "style": "typed",
+    "size": [
+      0.2,
+      0.25
+    ],
+    "pages": [
+      [
+        {
+          "title": "Receiving from the Earth",
+          "center": true
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "1.  Point the dish at 174 degrees, 10 up. The television and the receiver both use it."
+        },
+        {
+          "text": "2.  The recording of the landing is at 61 on the receiver."
+        },
+        {
+          "text": "3.  Do not use the transmit key until further orders."
+        },
+        {
+          "text": "P. Sorrell"
+        }
+      ]
+    ]
+  },
+  "menu": {
+    "name": "supper list",
+    "style": "note",
+    "paper": "dfe6e2",
+    "size": [
+      0.15,
+      0.19
+    ],
+    "pages": [
+      [
+        {
+          "title": "Sunday supper",
+          "points": 56
+        },
+        {
+          "text": "Meat loaf"
+        },
+        {
+          "text": "Lettuce"
+        },
+        {
+          "text": "Peaches"
+        },
+        {
+          "text": "S. Achterberg"
+        }
+      ]
+    ]
+  },
+  "star_atlas": {
+    "name": "list of telescope positions",
+    "style": "letter",
+    "size": [
+      0.3,
+      0.38
+    ],
+    "pages": [
+      [
+        {
+          "title": "Telescope positions"
+        },
+        {
+          "small": "Compass degrees, then degrees up."
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "174, 10",
+              "The Earth"
+            ],
+            [
+              "171, 5",
+              "Supper Hill"
+            ],
+            [
+              "200, 28",
+              "Jupiter"
+            ],
+            [
+              "128, 22",
+              "Saturn"
+            ],
+            [
+              "95, 35",
+              "The Pleiades"
+            ],
+            [
+              "173.5, 10.4",
+              "New York"
+            ]
+          ]
+        },
+        {
+          "text": "I. Calloway"
+        }
+      ]
+    ]
+  }
+}

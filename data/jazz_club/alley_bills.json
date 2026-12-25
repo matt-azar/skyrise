@@ -1,0 +1,199 @@
+{
+ "_note": "Real WPA posters, 1936-1943, from the Library of Congress. Each stack runs from the oldest up.",
+ "stacks": [
+  {
+   "at": [
+    -1.22,
+    1.5
+   ],
+   "sheets": [
+    {
+     "picture": "res://art/textures/jazz_alley/bill_native.webp",
+     "title": "\"Native Ground,\" Maxine Elliott Theatre.",
+     "width": 0.64,
+     "torn": 0.3,
+     "tilt": -1.2,
+     "shift": [
+      0,
+      0
+     ]
+    },
+    {
+     "picture": "res://art/textures/jazz_alley/bill_hansel.webp",
+     "title": "\"Hansel and Gretel.\" Admission ten cents.",
+     "width": 0.7,
+     "torn": 0.22,
+     "tilt": 1.5,
+     "shift": [
+      0.02,
+      -0.05
+     ]
+    },
+    {
+     "picture": "res://art/textures/jazz_alley/bill_roof.webp",
+     "title": "Eight roof garden concerts, Jamaica Y.M.C.A. Free.",
+     "width": 0.62,
+     "torn": 0.26,
+     "tilt": -0.6,
+     "shift": [
+      -0.03,
+      0.04
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    -0.48,
+    1.42
+   ],
+   "sheets": [
+    {
+     "picture": "res://art/textures/jazz_alley/bill_lessons.webp",
+     "title": "Free music instruction. Register now.",
+     "width": 0.62,
+     "torn": 0.2,
+     "tilt": 0.8,
+     "shift": [
+      0,
+      0
+     ]
+    },
+    {
+     "picture": "res://art/textures/jazz_alley/bill_frolic.webp",
+     "title": "Vaudeville Frolic. Fifteen acts, and a midnight show.",
+     "width": 0.64,
+     "torn": 0.3,
+     "tilt": -1.8,
+     "shift": [
+      0.03,
+      0.05
+     ]
+    },
+    {
+     "picture": "res://art/textures/jazz_alley/bill_amateur.webp",
+     "title": "Amateur Contest, Warrenville, July 23rd.",
+     "width": 0.63,
+     "torn": 0.24,
+     "tilt": 1.1,
+     "shift": [
+      -0.02,
+      -0.02
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    0.38,
+    1.66
+   ],
+   "sheets": [
+    {
+     "picture": "res://art/textures/jazz_alley/bill_varsity.webp",
+     "title": "Southside Varsity Band Concert.",
+     "width": 0.6,
+     "torn": 0.22,
+     "tilt": 1.0,
+     "shift": [
+      -0.05,
+      -0.05
+     ]
+    },
+    {
+     "picture": "res://art/textures/jazz_alley/bill_devil.webp",
+     "title": "\"The Devil Passes.\" All seats forty cents.",
+     "width": 0.62,
+     "torn": 0.32,
+     "tilt": -1.4,
+     "shift": [
+      0.06,
+      -0.06
+     ]
+    },
+    {
+     "picture": "res://art/textures/jazz_alley/bill_swing.webp",
+     "title": "Swing Parade of 1937. Positively last week!",
+     "width": 1.0,
+     "torn": 0.2,
+     "tilt": -1.0,
+     "shift": [
+      0,
+      0.1
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    1.24,
+    1.56
+   ],
+   "sheets": [
+    {
+     "picture": "res://art/textures/jazz_alley/bill_puppets.webp",
+     "title": "Gala Puppet Circus.",
+     "width": 0.62,
+     "torn": 0.2,
+     "tilt": -0.8,
+     "shift": [
+      0,
+      0
+     ]
+    },
+    {
+     "picture": "res://art/textures/jazz_alley/bill_unusual.webp",
+     "title": "Concerts of Unusual Music, on eight Wednesdays.",
+     "width": 0.6,
+     "torn": 0.28,
+     "tilt": 1.2,
+     "shift": [
+      0.02,
+      0.06
+     ]
+    },
+    {
+     "picture": "res://art/textures/jazz_alley/bill_contest.webp",
+     "title": "Senior Amateur Music Contest, Central Park.",
+     "width": 0.66,
+     "torn": 0.24,
+     "tilt": -1.6,
+     "shift": [
+      -0.02,
+      -0.03
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    0.34,
+    0.62
+   ],
+   "sheets": [
+    {
+     "picture": "res://art/textures/jazz_alley/bill_soldier.webp",
+     "title": "\"The Chocolate Soldier,\" with drum and bugle corps.",
+     "width": 0.46,
+     "torn": 0.2,
+     "tilt": 1.4,
+     "shift": [
+      0,
+      0
+     ]
+    },
+    {
+     "picture": "res://art/textures/jazz_alley/bill_carmen.webp",
+     "title": "\"Carmen,\" three nights in December.",
+     "width": 0.5,
+     "torn": 0.24,
+     "tilt": -2.0,
+     "shift": [
+      0.03,
+      0.02
+     ]
+    }
+   ]
+  }
+ ]
+}

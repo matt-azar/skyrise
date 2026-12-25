@@ -1,0 +1,22 @@
+[gd_scene format=3]
+; built from c67d79fd5defa8d206f8dc05b5f78c41 as c0aa4d088cc75ba253922095fd0b441e
+
+[ext_resource type="Script" path="res://game/props/jazz_club/front/crossword.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_0a2049049c"]
+resource_name = "#d9cfb6 r0.95"
+albedo_color = Color(0.8509804, 0.8117647, 0.7137255, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(10, 9)
+material = SubResource("paint_0a2049049c")
+add_uv2 = true
+size = Vector3(0.29999998, 0.003, 0.35999998)
+
+[node name="JazzFrontCrossword" type="StaticBody3D" unique_id=1393344290]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0015, 0)
+mesh = SubResource("box_1")

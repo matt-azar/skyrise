@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from f25000ff29fe28cfe00678a5758de2d2 as cf077a27999fd39eae22ada242dbfa00
+
+[ext_resource type="Script" path="res://game/props/jazz_club/band/lull_band_circle.gd" id="ext_1"]
+
+[node name="JazzBandCircle" type="StaticBody3D" unique_id=282972698]
+script = ExtResource("ext_1")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from fac801b112ea59616a9c835f412c7d17 as ad351e8db5511e104b825c521db9b47f
+
+[ext_resource type="Script" path="res://game/props/jazz_club/front/street_door.gd" id="ext_1"]
+
+[node name="JazzFrontStreetDoor" type="StaticBody3D" unique_id=1281794567]
+script = ExtResource("ext_1")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from d57087d1d011579686eab5cceb4a1b53 as c6e65f6931263f3972811daaad7b82fd
+
+[ext_resource type="Script" path="res://game/props/jazz_club/front/drawers.gd" id="ext_1"]
+
+[node name="JazzFrontDrawers" type="StaticBody3D" unique_id=130553876]
+script = ExtResource("ext_1")

@@ -1,0 +1,34 @@
+[gd_scene format=3]
+; built from 0857a57ccce424bf4da43b3e0c2a610c as ae8bf819513e9e656c35bc97e25714f1
+
+[ext_resource type="PackedScene" path="res://art/models/mid_century_lounge_chair/mid_century_lounge_chair.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/moon/surface_dark.gd" id="ext_3"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.8, 0.4, 0.7)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.8, 1, 0.2)
+
+[node name="MoonSurfaceLounge" type="StaticBody3D" unique_id=1997696]
+script = ExtResource("ext_3")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.05)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.45)
+shape = SubResource("box_2")
+
+[node name="MidCenturyLoungeChair2" parent="." unique_id=2031795305 instance=ExtResource("ext_1")]
+
+[node name="Seat1" type="Area3D" parent="." unique_id=1282407808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0.05)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(0.8, 0.9, 0.8)
+prompt = "Sit down"

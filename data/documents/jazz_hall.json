@@ -1,0 +1,59 @@
+{
+  "seating": {
+    "name": "seating plan", "style": "deco", "size": [0.26, 0.34],
+    "pages": [[
+      { "title": "TONIGHT", "center": true }, { "line": true },
+      { "columns": [["1", "Mr. Lull"], ["2", "Party of two"], ["3", "Party of one"], ["4", "S. Ellery"], ["5", "Miss Voss, five"], ["6", "Party of three"], ["7", "Reserved"], ["8", "B. Kane"], ["9", "Reserved"], ["10", "Hatch"], ["11", "Mr. Vane"], ["12", "Open"]] },
+      { "gap": 8 }, { "small": "Banquettes are 9 to 12. Every table has a telephone. Dial the number of the table.", "center": true }
+    ]]
+  },
+  "book": {
+    "name": "reservation book", "style": "letter", "size": [0.24, 0.3], "paper": "e6dabd",
+    "pages": [
+      [
+        { "title": "Saturday", "center": true }, { "line": true },
+        { "hand": "8:00  Voss, party of five. Would like a banquette." },
+        { "hand": "9:30  Hale, party of two." },
+        { "hand": "11:00  Pell, party of two. Anniversary cake from the kitchen." }
+      ],
+      [
+        { "title": "Tuesday", "center": true }, { "line": true },
+        { "hand": "Table 7, party of one, every week. No charge. Please leave the lamp on." },
+        { "hand": "8:30  Voss, party of five. Table 5." }
+      ]
+    ]
+  },
+  "menu": {
+    "name": "supper card", "style": "deco", "size": [0.14, 0.23],
+    "pages": [
+      [
+        { "title": "THE LULL", "center": true }, { "small": "Supper until the band stops", "center": true }, { "line": true }, { "gap": 6 },
+        { "columns": [["Chicken and waffles", ".85"], ["Oysters, six", ".60"], ["Welsh rabbit", ".45"], ["Club sandwich", ".50"], ["Deviled eggs", ".25"], ["Celery and olives", ".20"], ["Lemon pie", ".20"], ["Coffee", ".10"]] },
+        { "gap": 8 }, { "small": "Kitchen: Mrs. Tibbs", "center": true }
+      ],
+      [
+        { "title": "DRINKS", "center": true }, { "line": true }, { "gap": 6 },
+        { "text": "Please order at the bar.", "center": true }, { "gap": 20 },
+        { "title": "HOUSE RULES", "center": true, "points": 44 }, { "line": true },
+        { "text": "Requests between sets, please." }, { "text": "Please keep the dance floor clear of glasses." }
+      ]
+    ]
+  },
+  "dance_card": {
+    "name": "dance card", "style": "letter", "size": [0.1, 0.15], "paper": "e8dcc0",
+    "pages": [[
+      { "title": "Dances", "center": true, "points": 80 }, { "line": true },
+      { "hand": "1. Foxtrot: Teddy" }, { "hand": "2. Lindy: Hatch" }, { "hand": "3. Slow: Smoke" }, { "hand": "4. Lindy: Hatch" }, { "hand": "5. Slow:", "color": "7a2a22" }
+    ]]
+  },
+  "minutes": {
+    "name": "minutes of the circle", "style": "typed", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "The Lull Reading Circle", "points": 44 }, { "line": true },
+      { "text": "Present: fourteen members. Absent: one." }, { "gap": 6 },
+      { "text": "Mr. Vane read a paper on hedges. A discussion followed." }, { "gap": 6 },
+      { "text": "Mr. Lull reported funds of $4.10." }, { "gap": 6 },
+      { "text": "There was no other business." }
+    ]]
+  }
+}
