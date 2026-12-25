@@ -167,9 +167,10 @@ def _march(place, start, way, far, size):
     return seen * seen * (3 - 2 * seen)
 
 
-def carve(name, place, bounds, cell=0.25, keys=(), faces=60000, solid=None, chunk=14.0, paint=None):
+def carve(name, place, bounds, cell=0.25, keys=(), faces=60000, solid=None, chunk=14.0, paint=None, stands=None):
     """Makes the model. `solid` is the number of triangles the player stands on, a third of `faces` if left out.
-    `paint(p, normal)` can give the points' alpha from 0 to 1, for a second material: moss, snow, gilding."""
+    `paint(p, normal)` can give the points' alpha from 0 to 1, for a second material: moss, snow, gilding.
+    `stands(p)` is how far the things are that stand there, such as figures: they are not carved, but give shade."""
     import fast_simplification
     from skimage.measure import marching_cubes
     low, high = np.array(bounds[0], float), np.array(bounds[1], float)
@@ -196,8 +197,11 @@ def carve(name, place, bounds, cell=0.25, keys=(), faces=60000, solid=None, chun
         return fast_simplification.simplify(points, tris, target_reduction=1 - target / len(tris), agg=4)
 
     v, f = thin(faces)
+    bare = place
+    if stands is not None:
+        place = lambda p: np.minimum(bare(p), stands(p))
     e = cell * 0.8
-    n = np.column_stack([place(v + [e * (i == 0), e * (i == 1), e * (i == 2)]) - place(v - [e * (i == 0), e * (i == 1), e * (i == 2)]) for i in range(3)])
+    n = np.column_stack([bare(v + [e * (i == 0), e * (i == 1), e * (i == 2)]) - bare(v - [e * (i == 0), e * (i == 1), e * (i == 2)]) for i in range(3)])
     n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
     open_ = np.ones(len(v))
     for reach, amount in ((0.25, 0.22), (0.7, 0.26), (1.8, 0.28), (4.5, 0.24)):

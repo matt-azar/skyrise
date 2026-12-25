@@ -124,11 +124,13 @@ func _breathe_air() -> void:
 func _add_land(entry: Dictionary) -> void:
 	var land := (load(LAND % String(entry.model)) as PackedScene).instantiate() as Node3D
 	var material := ShaderMaterial.new()
-	material.shader = ROCK
+	material.shader = load(entry.shader) as Shader if entry.has("shader") else ROCK
 	var rock := String(entry.get("rock", "basement_rock"))
 	material.set_shader_parameter(&"rock_color", load(TEXTURES % [rock, "color"]))
 	material.set_shader_parameter(&"rock_normal", load(TEXTURES % [rock, "normal"]))
 	material.set_shader_parameter(&"second_color", load(TEXTURES % [String(entry.get("second", rock)), "color"]))
+	if entry.has("shader"): # One of its own can also use the second normals.
+		material.set_shader_parameter(&"second_normal", load(TEXTURES % [String(entry.get("second", rock)), "normal"]))
 	for id: String in ["tint", "second_tint"]:
 		material.set_shader_parameter(id, Color(String(entry.get(id, "#ffffff"))))
 	for id: String in ["meters", "second_meters", "depth", "bright", "roughness", "second_roughness", "shine"]:

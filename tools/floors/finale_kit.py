@@ -69,7 +69,8 @@ def look(number, models, above, below, key_a=None, key_b=None, fog=None, air="#0
     models  [{"model": "b11", "rock": "basement_rock", "tint": "#8a8580", "second": "greenhouse_sand",
               "meters": 3, "depth": 1, "bright": 1, "roughness": 0.9, "shine": 0.5, "solid": True}, ...]
             `model` is what tools/finale/rock.py carved. `rock` and `second` are folders in art/textures
-            with color.jpg and normal.jpg. The second shows where the land's `paint` is 0.
+            with color.jpg and normal.jpg. The second shows where the land's `paint` is 0. "shader" is a path
+            to a shader of the level's own, which takes the same values as finale_rock.gdshader.
     above, below    (color, energy) of the light from all around
     key_a, key_b    {"at": [x, y, z], "reach": 40, "color": "#", "energy": 3} or {"sun": True, "at": way to it, ...}, the same
                     places as in `carve`
