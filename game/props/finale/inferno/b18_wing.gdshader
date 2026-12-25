@@ -17,7 +17,7 @@ varying vec3 own;
 
 void vertex() {
 	own = VERTEX;
-	float out_ = VERTEX.x / 37.0;
+	float out_ = max(VERTEX.x, 0.0) / 39.0;
 	float a = swing * strength * sin(beat - out_ * 1.15) * (0.55 + 0.75 * out_) + 0.10 * strength * sin(beat * 2.0 - out_ * 2.0) * out_;
 	float c = cos(a);
 	float s = sin(a);
@@ -46,8 +46,8 @@ float cloud(vec2 p) {
 void fragment() {
 	float sail = COLOR.a;
 	float rag = cloud(own.xy * 0.9) * 0.6 + cloud(own.xy * 3.1) * 0.4;
-	if (sail > 0.5 && (COLOR.b > 0.985 - 0.10 * smoothstep(0.5, 0.85, rag) || (rag > 0.80 && COLOR.b > 0.55))) {
-		discard;
+	if (sail > 0.5 && COLOR.b > 1.0 - 0.045 * smoothstep(0.55, 0.85, rag)) {
+		discard; // The hem is a little worn.
 	}
 	if (mirror < 0.5 && at.y < ice) {
 		discard;
@@ -67,7 +67,7 @@ void fragment() {
 	// Veins that run out from the fingers and fork.
 	float warp = cloud(own.xy * 0.45) * 0.5 + cloud(own.xy * 1.3) * 0.16;
 	float vein = smoothstep(0.07, 0.0, abs(fract(COLOR.b * 5.0 + warp + abs(COLOR.g - 0.5) * 3.0) - 0.5)) * smoothstep(0.02, 0.25, abs(COLOR.g - 0.5));
-	float crease = 0.86 + 0.14 * sin(COLOR.g * 26.0 + warp * 1.2) * COLOR.b;
+	float crease = mix(1.0, 0.45 + 0.7 * COLOR.r, sail); // The folds are in the mesh.
 	vec3 light = finale_light(at, n, 0.85, vec2(1.0), 0.15);
 	vec3 way = normalize(finale_key_a.xyz - at);
 	float through = max(dot(-n, way), 0.0) * sail;

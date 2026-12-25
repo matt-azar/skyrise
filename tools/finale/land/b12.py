@@ -45,6 +45,15 @@ def snow(x, z):
     return np.clip(lie * 1.35 + noise(p, 3.2, 71, 3) * 0.6 - 0.3, 0, 1)
 
 
+def rills(x, z):
+    """Channels that the rain has cut in the way up to the gate."""
+    deep = 0
+    for at, sway, wide in ((-0.9, 0.8, 0.16), (0.55, 1.3, 0.22), (1.5, 2.1, 0.12)):
+        line = at + 0.35 * np.sin(z * sway + at * 5) + 0.16 * np.sin(z * sway * 2.7 + at)
+        deep = deep + 0.085 * np.exp(-((x - line) / wide) ** 2)
+    return deep
+
+
 def ground(x, z):
     """How high the mud is."""
     p = np.column_stack([x, np.zeros_like(x), z])
@@ -60,10 +69,13 @@ def ground(x, z):
     h += 0.12 * np.sin(x * 5.2) * np.exp(-((np.abs(x) - 4.6) / 1.1) ** 2) * smooth(-15, -13, z) * smooth(-7, -11, z)
     # Past the hound the rock rises to the gate.
     h += 3.2 * smooth(-35.5, -40.5, z) + 2.8 * smooth(-40.5, -47.0, z) + 0.5 * noise(p, 2.6, 15, 3) * smooth(-38, -41, z)
+    # Broken rock stands out of it on both sides, with hollows between.
+    broken = 0.5 - np.abs(noise(p + 0.5, 1.9, 31, 4)) * 1.9
+    h += smooth(-35.0, -37.5, z) * smooth(2.0, 3.6, np.abs(x)) * (1.0 * np.maximum(broken, -0.3) + 0.25 * (0.5 - np.abs(noise(p, 0.6, 33, 3)) * 2))
     # A steady ramp leads up to it, less steep than a stair.
     ramp = GATE[1] * np.clip((-34.4 - z) / 11.8, 0, 1)
     level = smooth(3.4, 1.9, np.abs(x)) * smooth(-36.5, -39.5, z)
-    h = h * (1 - level) + (ramp + 0.05 * noise(p, 0.7, 21, 2) * (z > -45.5)) * level
+    h = h * (1 - level) + (ramp + (0.06 * noise(p, 0.7, 21, 3) - rills(x, z)) * (z > -45.5)) * level
     level = smooth(2.6, 1.6, np.abs(x)) * smooth(20.5, 22, z)
     return h * (1 - level) + 0.12 * level
 
@@ -101,6 +113,10 @@ def cave(p):
     for cx, top, r in ((-4.2, 10.6, 2.9), (4.8, 9.6, 2.8), (8.8, 11.8, 3.6), (-9.2, 12.4, 4.0), (0.4, 10.6, 1.9)):
         spire = np.hypot(x - cx - 0.25 * np.sin(y * 0.9 + cx), (z - GATE[0] + 2.6) * 0.8) - r * np.clip((top - y) / 4.5, 0.0, 1.6) ** 0.7
         ridge = np.minimum(ridge, np.maximum(spire * 0.8, y - top))
+    # Teeth of rock on both sides of the way up to it.
+    for cx, cz, top, r in ((-5.6, -39.6, 9.4, 1.5), (6.4, -41.0, 10.6, 1.7), (-8.6, -37.0, 9.0, 2.0), (8.8, -36.6, 7.8, 1.7), (5.0, -37.4, 5.9, 0.9), (-4.7, -43.2, 8.8, 0.9), (4.3, -44.4, 8.7, 0.8)):
+        tooth = np.hypot(x - cx - 0.22 * (y - 3) * np.sign(cx) * 0.6, z - cz) - r * np.clip((top - y) / 5.0, 0.0, 1.5) ** 0.8
+        ridge = np.minimum(ridge, np.maximum(tooth * 0.8, y - top))
     d = join(d, rough(p, ridge, 1.1, 2.8, 31, 4), k=0.3)
     d = gate_rock(p, d, (0, 23.5), 180, 0.12, wide=3.4, seed=12)
     d = gate_rock(p, d, (0, GATE[0]), 0, GATE[1], wide=2.3, tall=3.9, deep=2.0, seed=13)
@@ -129,6 +145,9 @@ SINK = {"b12_prone_a": 0.13, "b12_prone_b": 0.1, "b12_prone_c": 0.14, "b12_side_
 SPECIAL = [("b12_elbows", -2.4, 12.6, 20), ("b12_supine", 3.4, 9.4, -60), ("b12_heap", 2.7, 16.4, 215), ("b12_prone_b", -1.9, 17.4, -30), ("b12_side_a", -2.8, 8.2, 160), ("b12_elbows", 4.0, -5.4, -120), ("b12_supine", -4.2, -2.4, 100),
            ("b12_heap", -2.5, -7.4, 40), ("b12_side_b", 3.0, 3.8, 10), ("b12_prone_a", 2.6, -6.6, 200), ("b12_elbows", -8.4, -8.4, 60), ("b12_prone_c", 4.2, 13.2, 100),
            ("b12_elbows", -4.6, -14.4, 14), ("b12_supine", 4.4, -14.3, 172), ("b12_side_a", 6.2, -12.4, 70), ("b12_prone_b", -6.8, -12.0, -40), ("b12_heap", 6.0, -7.4, 120)] # The last ones lie under its claws.
+# "He rends the spirits, flays, and quarters them." What it has left behind it, on both sides of the way to the gate.
+LEFT = [("b12_supine", -3.2, -37.6, 110), ("b12_prone_b", 3.3, -38.4, 165), ("b12_heap", -3.6, -40.2, 200), ("b12_elbows", 3.1, -41.3, 172), ("b12_side_a", 4.3, -39.7, 40), ("b12_prone_c", -4.6, -38.6, 20), ("b12_supine", 5.6, -38.6, -40), ("b12_side_b", -3.1, -42.6, -70),
+        ("b12_prone_a", 3.7, -42.9, 100), ("b12_heap", 3.0, -36.2, 30), ("b12_side_b", 4.6, -36.8, 140), ("b12_prone_b", -4.4, -36.4, -20), ("b12_elbows", -3.4, -44.6, 165), ("b12_side_a", -6.6, -39.8, 250), ("b12_prone_c", 6.8, -40.6, 80), ("b12_supine", -6.0, -36.6, 30)]
 # Free of them: Ciacco, the turners, the Guide and the stone with the canto. Also in the scripts.
 FREE = [(-2.7, 2.6, 1.9), (3.3, -1.6, 1.7), (-3.6, -5.2, 1.5), (-5.0, -7.6, 1.7), (3.7, 19.3, 1.8), (-6.0, 13.0, 1.6), (4.9, 6.3, 1.9), (-3.2, 6.6, 1.4)]
 
@@ -142,6 +161,7 @@ def people(seen):
     """[pose, x, y, z, yaw, lean along x and z, size, how much of each key light], in meters and radians."""
     dice = np.random.default_rng(6)
     made = [[pose, x, z, np.radians(yaw)] for pose, x, z, yaw in SPECIAL]
+    remains = [[pose, x, z, np.radians(yaw)] for pose, x, z, yaw in LEFT]
     heaps = [(dice.uniform(-15, 15), dice.uniform(-11, 17)) for _ in range(20)]
     for _ in range(6000):
         if len(made) >= 190:
@@ -157,6 +177,7 @@ def people(seen):
             continue
         pose = LYING[dice.choice(6, p=[0.23, 0.2, 0.18, 0.16, 0.15, 0.08])]
         made.append([pose + ("" if abs(x - way(z)) < 4.2 else "_far"), x, z, dice.uniform(0, 2 * np.pi)])
+    made += remains
     out = []
     for pose, x, z, yaw in made:
         near = np.array([[x, z], [x + 0.6, z], [x - 0.6, z], [x, z + 0.6], [x, z - 0.6]])

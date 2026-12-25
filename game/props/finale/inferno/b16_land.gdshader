@@ -91,11 +91,16 @@ void fragment() {
 	if (beds > 0.0) {
 		float round_ = atan(place.x, place.z - MIDDLE) * 48.0;
 		float lift = place.y - base;
-		float bow = f_cloud(vec2(round_ * 0.05, lift * 0.05)) * 9.0;
-		float layer = f_cloud(vec2(round_ * 0.07, (lift + bow) * 0.9)) * 0.6 + f_cloud(vec2(round_ * 0.16, (lift + bow) * 2.7)) * 0.4;
-		float run_ = f_cloud(vec2(round_ * 1.7, lift * 0.06));
-		color *= mix(1.0, (0.38 + 1.2 * smoothstep(0.2, 0.8, layer)) * (0.6 + 0.8 * run_), beds * smoothstep(0.7, 0.3, abs(n.y)));
-		bent.y += (layer - 0.5) * 1.1 * beds;
+		// Beds of uneven thickness, thrown a little here and there where the rock has cracked.
+		float slip = floor(round_ * 0.09 + f_cloud(vec2(round_ * 0.05, lift * 0.03)) * 2.0);
+		float at_ = lift + f_cloud(vec2(round_ * 0.03, lift * 0.02)) * 7.0 + f_hash(vec2(slip, 4.0)) * 2.4;
+		float thick = f_cloud(vec2(at_ * 0.33, 3.0)) * 0.55 + f_cloud(vec2(at_ * 1.15, 11.0 + round_ * 0.012)) * 0.45;
+		float seam = smoothstep(0.35, 0.65, f_cloud(vec2(round_ * 0.06, at_ * 0.21))) * smoothstep(0.10, 0.0, abs(fract(at_ * 0.21 + 0.3 * f_cloud(vec2(at_ * 0.1, 5.0))) - 0.5));
+		float broken = f_cloud(vec2(round_ * 0.8 + slip * 3.0, lift * 0.45)) * 0.6 + f_cloud(vec2(round_ * 2.6, lift * 1.6)) * 0.4;
+		float steep = smoothstep(0.75, 0.35, abs(n.y)) * beds;
+		color *= mix(1.0, (0.42 + 1.05 * smoothstep(0.25, 0.75, thick)) * (0.50 + 1.0 * broken) * (1.0 - 0.65 * seam), steep);
+		bent.y += ((thick - 0.5) * 1.0 - seam * 0.8) * steep;
+		bent.xz += (broken - 0.5) * 0.9 * steep;
 	}
 	bent = normalize(bent);
 	vec3 light = finale_light(place, bent, COLOR.r, loose ? vec2(0.9, 0.0) : COLOR.gb, 0.1);

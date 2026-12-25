@@ -8,8 +8,8 @@
 			3.87,
 			35.3
 		],
-		"yaw": 0,
-		"pitch": -3
+		"yaw": 4,
+		"pitch": 3
 	},
 	{
 		"name": "inferno_6_ledge",
@@ -28,12 +28,12 @@
 		"level": -15,
 		"finale": true,
 		"at": [
-			-1.0,
+			0.6,
 			1.67,
-			22.0
+			27.0
 		],
-		"yaw": 50,
-		"pitch": 16
+		"yaw": 48,
+		"pitch": 18
 	},
 	{
 		"name": "inferno_6_canto",

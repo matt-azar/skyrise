@@ -291,7 +291,8 @@ func _on_floor_coming() -> void:
 
 
 func city_is_visible(now: bool) -> void:
-	($City as Node3D).visible = now
+	($City as City).visible = now
+	($City as City).wake(City.EDGE if Finale.is_done() else 0.0)
 	($Sky as WorldEnvironment).environment = OPEN_AIR if now else UNDERGROUND
 
 

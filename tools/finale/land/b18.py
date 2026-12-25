@@ -275,7 +275,7 @@ def things():
 MAKE = {
     "well": lambda: carve("b18_well", lambda p: np.maximum(well(p), p[:, 1] - 26), ((-38, -4, -170), (38, 26, -112)), cell=0.4, keys=LAKE, faces=130000, paint=snow, stands=shades, chunk=22),
     "hall": lambda: carve("b18_hall", lambda p: np.minimum(hall(p), 99) + np.where((p[:, 2] > -163) & (np.abs(p[:, 0]) < 36) & (p[:, 1] < 24), 6, 0), ((-112, -3, -338), (112, 88, -100)), cell=1.25, keys=LAKE, faces=90000, solid=9000, paint=snow, chunk=60),
-    "rim": lambda: carve("b18_rim", rim, ((-27, -2.4, -262), (27, 3.4, -217)), cell=0.17, keys=LAKE, faces=90000, chunk=18),
+    "rim": lambda: carve("b18_rim", rim, ((-27, -2.4, -262), (27, 3.4, -217)), cell=0.17, keys=LAKE, faces=72000, chunk=18),
     "cave": lambda: carve("b18_cave", cave, ((-26, -3.0, -9), (27, 52, 46)), cell=0.3, keys=CAVE, faces=150000, solid=40000, stands=legs_shade, chunk=18),
     "things": things,
 }

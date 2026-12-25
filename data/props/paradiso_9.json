@@ -1,5 +1,7 @@
 {
   "$schema": "../schema/props.schema.json",
   "props": {
+    "d95_return": {"script": "res://game/props/finale/paradiso/d95_return.gd", "boxes": [
+    ]}
   }
 }

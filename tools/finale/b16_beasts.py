@@ -415,24 +415,25 @@ def centaur(kind, look):
 
 def minotaur(look):
     dice = np.random.default_rng(4)
-    c = Clay((-2.3, -0.35, -3.2), (2.3, 2.6, 2.7), 0.03)
-    pose = {"tilt": (74, 0, 0), "bend": (-34, 0, -10), "head": (-20, 10, 0), "arm_l": ((0.75, -0.55, 0.8), (-0.95, 0.42, 0.42)), "arm_r": ((-0.65, -0.9, 0.35), (0.35, -0.1, 1)), "curl_l": 0.7, "curl_r": 0.5, "leg_l": ((0.5, 0.02, -0.75), (-0.35, -0.08, -1)), "leg_r": ((-0.75, 0.0, 0.05), (0.3, -0.1, -1)), "foot_l": (0.1, -0.3, -1), "foot_r": (-0.1, -0.3, -1)}
-    mesh, at = person(pose, 1.95, (0, 0.55, -1.2), muscle=1.0, weight=0.6)
+    c = Clay((-2.0, -0.35, -2.0), (2.2, 3.5, 2.2), 0.03)
+    # Down on one knee, half risen, and he bites himself for rage.
+    pose = {"tilt": (10, 0, 0), "bend": (20, 6, -6), "head": (22, 6, 0), "arm_l": ((0.62, 0.02, 0.85), (-0.95, 0.10, 0.42)), "arm_r": ((-0.62, -0.80, 0.35), (0.10, -1, 0.35)), "curl_l": 0.7, "curl_r": 0.8, "leg_l": ((0.45, -0.12, 0.9), (0.05, -1, -0.12)), "leg_r": ((-0.42, -0.95, 0.25), (-0.05, -0.22, -1)), "foot_l": (0.25, -0.12, 1), "foot_r": (0, -0.9, -0.5)}
+    mesh, at = person(pose, 1.95, (0, 0.9, -0.55), muscle=1.6, weight=0.4)
     low = mesh[0][np.unique(mesh[1])][:, 1].min()
     mesh = (mesh[0] - [0, low, 0], mesh[1])
     at = {k: p - [0, low, 0] for k, p in at.items()}
     c.press(mesh, 0.08)
     arm = (at["lowerarm01.L"] * 0.35 + at["wrist.L"] * 0.65) # Where he bites.
     poll = at["head"] + (at["crown"] - at["head"]) * 0.5
-    for joint in ("spine01", "spine02", "neck01"):
-        c.egg(at[joint] + [0, 0.16, -0.05], V(0.5, 0.36, 0.46), 0.25)
-    c.bar([at["spine01"] + [0, 0.12, 0], at["neck02"] + [0, 0.08, 0], poll], (0.52, 0.45, 0.36), 0.2)
-    way = unit(arm + [0, 0.2, 0.0] - poll)
+    for joint, size in (("spine01", (0.36, 0.30, 0.26)), ("spine02", (0.40, 0.30, 0.28)), ("neck01", (0.34, 0.26, 0.27))): # A bull's hump.
+        c.egg(at[joint] + [0, 0.08, -0.08], V(*size), 0.16)
+    c.bar([at["spine01"] + [0, 0.10, -0.04], at["neck02"] + [0, 0.05, 0], poll], (0.33, 0.30, 0.27), 0.14)
+    way = unit(arm + [0, 0.24, 0.0] - poll)
     right = unit(np.cross(V(0, 1, 0), way))
     up = np.cross(way, right)
     H = lambda x, y, z: poll + right * x + up * y + way * z
     end = np.linalg.norm(arm - poll) + 0.02
-    c.bar([H(0, 0.02, 0), H(0, 0.0, 0.3), H(0, -0.05, end * 0.7), H(0, -0.06, end * 1.0)], (0.36, 0.32, 0.225, 0.215), 0.12)
+    c.bar([H(0, 0.02, 0), H(0, 0.0, 0.3), H(0, -0.05, end * 0.7), H(0, -0.06, end * 1.0)], (0.31, 0.29, 0.20, 0.19), 0.08)
     c.bar([H(-0.13, -0.05, end * 1.05), H(0.13, -0.05, end * 1.05)], 0.15, 0.08) # Muzzle.
     c.bar([H(0, -0.3, 0.15), H(0, -0.34, end * 0.6), H(0, -0.34, end * 0.9)], (0.2, 0.15, 0.13), 0.08) # Jaw.
     c.groove([H(-0.24, -0.2, end * 0.98), H(0, -0.2, end * 1.2), H(0.24, -0.2, end * 0.98)], 0.045, 0.03)
@@ -445,15 +446,18 @@ def minotaur(look):
         for k in range(5):
             c.bar([H((0.33 + 0.07 * k) * s, 0.36 + 0.01 * k, -0.02), H((0.35 + 0.07 * k) * s, 0.14, 0.05)], 0.017, 0.02)
         c.bar([H(0.32 * s, 0.1, -0.08), H(0.6 * s, 0.05, -0.14), H(0.76 * s, -0.04, -0.12)], (0.1, 0.12, 0.03), 0.04, flat=0.45, side=(0, 1, 0.3)) # Ears.
-    tail = at["spine05"] + [0, 0.1, -0.35]
-    c.bar([tail, tail + [0.3, -0.1, -0.5], tail + [0.95, -0.42, -0.75], tail + [1.35, -0.5, -0.35], tail + [1.3, -0.5, 0.15]], (0.09, 0.06, 0.05, 0.05, 0.05), 0.08)
-    for i in range(14):
-        c.bar([tail + [1.32, -0.5, 0.05], tail + [1.28, -0.45, 0.3] + dice.normal(0, 0.06, 3), tail + [1.12, -0.5, 0.55] + dice.normal(0, 0.09, 3)], (0.05, 0.045, 0.01), 0.02, HAIR)
+    from scipy.interpolate import CubicSpline
+    tail = at["spine05"] + [0, 0.0, -0.12]
+    t = np.linspace(0, 1, 26)
+    line = CubicSpline(np.linspace(0, 1, 5), [tail, tail + [0.22, 0.05, -0.42], tail + [0.72, -0.32, -0.52], tail + [0.92, -0.62, -0.12], tail + [0.78, -0.40, 0.22]])(t)
+    c.bar(line, np.interp(t, [0, 0.2, 1], [0.11, 0.06, 0.04]), 0.06)
+    for i in range(16):
+        c.bar([line[-1], line[-1] + [-0.06, 0.02, 0.12] + dice.normal(0, 0.03, 3), line[-1] + [-0.12, -0.10, 0.30] + dice.normal(0, 0.05, 3)], (0.045, 0.04, 0.008), 0.01, HAIR)
     muscles(c, 5)
     flow = lambda p: np.column_stack([np.sign(p[:, 0]) * 0.7, np.full(len(p), -0.5), np.full(len(p), -0.8)])
     ridge = at["neck01"] + [0, 0.35, 0]
-    c.fur(flow, lambda p: np.clip(1.25 - np.linalg.norm((p - ridge) * [0.9, 0.9, 0.8], axis=1), 0, 1) * (p[:, 1] > ridge[1] - 0.62) * (np.linalg.norm(p - H(0, 0, 0.55), axis=1) > 0.46), 0.42, 0.075, 7, curl=0.7, lift=0.7)
-    c.model("minotaur", 34000, look)
+    c.fur(flow, lambda p: np.clip(1.05 - np.linalg.norm((p - ridge) * [0.9, 0.9, 0.8], axis=1), 0, 1) * (p[:, 1] > ridge[1] - 0.62) * (np.linalg.norm(p - H(0, 0, 0.55), axis=1) > 0.46), 0.42, 0.075, 7, curl=0.7, lift=0.7)
+    c.model("minotaur", 40000, look)
 
 
 # --- Geryon. "The face was as the face of a just man ... and of a serpent all the trunk beside. Two paws it had, hairy unto the armpits."

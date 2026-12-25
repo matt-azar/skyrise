@@ -9,10 +9,22 @@
   ],
   "props": [
     {"id": "ground", "kind": "finale_ground", "at": [0, 0]},
-    {"id": "back", "kind": "finale_gate", "at": [-13.8212, -6.4449], "y": -0.072, "yaw": 155, "set": {"leads_to": -10, "guards": false}},
-    {"id": "on", "kind": "finale_gate", "at": [10.9699, -10.5935], "y": -6.856, "yaw": 224, "set": {"leads_to": -12, "guards": false}},
+    {"id": "back", "kind": "finale_gate", "at": [-13.8212, -6.4449], "y": -0.072, "yaw": 155, "set": {"leads_to": -10, "guards": false, "stone": "#55505f"}},
+    {"id": "on", "kind": "finale_gate", "at": [10.9699, -10.5935], "y": -6.856, "yaw": 224, "set": {"leads_to": -12, "guards": false, "stone": "#55505f"}},
     {"id": "act", "kind": "b11_wind", "at": [0, 0]},
-    {"id": "canto_5", "kind": "finale_canto", "at": [-11.5258, -12.3599], "y": -0.3889, "yaw": 3, "set": {"part": "inferno", "canto": 5}}
+    {"id": "canto_5", "kind": "finale_canto", "at": [-11.5258, -12.3599], "y": -0.3889, "yaw": 3, "set": {"part": "inferno", "canto": 5, "stone": "#5a5660", "key_a": 0.4, "key_b": 0.6}},
+    {"id": "lovers", "kind": "b11_lovers", "at": [0, 0]},
+    {"id": "minos", "kind": "b11_minos", "at": [-5.4089, -17.6916], "y": -0.7634, "yaw": 9},
+    {"id": "book", "kind": "b11_book", "at": [-10.9274, 13.0228], "y": -3.237, "yaw": 152},
+    {"id": "cloth_1", "kind": "b11_cloth", "at": [1.75, -14.253], "y": 1.1409, "yaw": 263, "set": {"degrees": 77, "wide": 0.6, "color": "#8d8276"}},
+    {"id": "cloth_2", "kind": "b11_cloth", "at": [10.6716, -9.6087], "y": -0.3996, "yaw": 222, "set": {"degrees": 118, "wide": 0.7, "color": "#7d6f78"}},
+    {"id": "cloth_3", "kind": "b11_cloth", "at": [12.8305, -6.5375], "y": 0.6844, "yaw": 207, "set": {"degrees": 133, "wide": 0.55, "color": "#a39684"}},
+    {"id": "cloth_4", "kind": "b11_cloth", "at": [14.0962, -2.74], "y": -1.0961, "yaw": 191, "set": {"degrees": 149, "wide": 0.6, "color": "#8d8276"}},
+    {"id": "cloth_5", "kind": "b11_cloth", "at": [6.7416, 12.6791], "y": -1.0975, "yaw": 118, "set": {"degrees": 222, "wide": 0.7, "color": "#a39684"}},
+    {"id": "cloth_6", "kind": "b11_cloth", "at": [-1.2516, 14.3054], "y": -0.7728, "yaw": 85, "set": {"degrees": 255, "wide": 0.6, "color": "#7d6f78"}},
+    {"id": "cloth_7", "kind": "b11_cloth", "at": [-14.1418, 2.4936], "y": -3.0031, "yaw": 10, "set": {"degrees": 330, "wide": 0.65, "color": "#8d8276"}},
+    {"id": "cloth_8", "kind": "b11_cloth", "at": [-14.3452, -1.255], "y": -1.9691, "yaw": 355, "set": {"degrees": 345, "wide": 0.6, "color": "#a39684"}},
+    {"id": "cloth_9", "kind": "b11_cloth", "at": [-1.501, -14.2813], "y": -3.407, "yaw": 276, "set": {"degrees": 424, "wide": 0.7, "color": "#7d6f78"}}
   ],
   "lights": [
   ]

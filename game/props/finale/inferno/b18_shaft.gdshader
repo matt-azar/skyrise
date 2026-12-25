@@ -63,7 +63,7 @@ void fragment() {
 	float strand = hair_strands(comb, fine);
 	float beside = hair_strands(comb + vec2(0.006, 0.0), fine);
 	float lean = clamp((strand - beside) * 5.0, -1.0, 1.0);
-	vec3 fur = mix(vec3(0.030, 0.022, 0.020), vec3(0.235, 0.18, 0.15), pow(strand, 1.7)) * (0.75 + 0.5 * lean);
+	vec3 fur = mix(mix(vec3(0.020, 0.022, 0.028), vec3(0.030, 0.022, 0.020), warm), mix(vec3(0.20, 0.205, 0.225), vec3(0.235, 0.18, 0.15), warm), pow(strand, 1.7)) * (0.75 + 0.5 * lean);
 	light += near_ * exp(-far * 0.9) * pow(strand, 5.0) * 3.0;
 	vec3 mantle = fur * light * 2.3 + (a + b + near_ * exp(-far * 0.9)) * edge * 0.22 * open;
 	mantle = mix(mantle, vec3(0.5, 0.65, 0.78) * light, smoothstep(0.62, 0.8, strand) * smoothstep(0.35, 0.8, bubble + rime) * 0.5 * (1.0 - smoothstep(-9.0, -13.0, own.y) * 0.9));

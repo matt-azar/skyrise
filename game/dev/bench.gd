@@ -31,7 +31,7 @@ func _ready() -> void:
 		if _physics == 0:
 			_physics = Time.get_ticks_usec())
 	var results: Array[Dictionary] = []
-	for route: Dictionary in Building.read_json("res://data/views.json").routes:
+	for route: Dictionary in _finale_routes() if Args.has("finale") else Building.read_json("res://data/views.json").routes:
 		if Args.value("route") not in String(route.name):
 			continue
 		results.append(await _fly(route, screen))
@@ -53,11 +53,29 @@ func _ready() -> void:
 	_game.quit()
 
 
+## Looks round from each view of the Divine Comedy, whose levels have no routes.
+func _finale_routes() -> Array:
+	var routes := []
+	for stop: Dictionary in Building.finale():
+		for view: Dictionary in JSON.parse_string(FileAccess.get_file_as_string("res://data/finale/views/%s.json" % stop.floor)):
+			var path := [-45.0, 45.0].map(func(turn: float) -> Array: return view.at + [view.yaw + turn, view.pitch])
+			routes.append({"name": view.name, "level": view.level, "seconds": 4, "path": path, "done": view.get("done", false), "moment": view.get("moment", [])})
+	return routes
+
+
 func _fly(route: Dictionary, screen: RID) -> Dictionary:
 	var level := int(route.level)
-	if _game.floors.level != level:
+	if _game.floors.level != level or route.get("done", false):
+		if route.get("done", false):
+			Finale.of(self).finish(level)
+		_game.floors.unload_floor()
 		await _game.floors.load_floor(level)
 		_game.elevator.place_at(level)
+		if Args.has("finale"):
+			_game.floors.announce() # So that its elevator goes where it belongs.
+			_camera.make_current()
+	if not route.get("moment", []).is_empty():
+		FinaleAct.here(self).callv(&"hold", route.moment)
 	var station := await sit(_game, route)
 	# Fly it once first, so compiling shaders does not count.
 	await _pass(route, WARM_UP_SECONDS, screen, station)
@@ -131,6 +149,7 @@ func _pass(route: Dictionary, seconds: float, screen: RID, station: ActivityStat
 		_camera.global_position = Vector3(lerpf(from[0], to[0], between),
 				lerpf(from[1], to[1], between) + up, lerpf(from[2], to[2], between))
 		_camera.rotation.y = lerp_angle(deg_to_rad(from[3]), deg_to_rad(to[3]), between)
+		_camera.rotation.x = deg_to_rad(from[4]) if from.size() > 4 else 0.0
 		if station != null:
 			_camera.global_transform = station.view.global_transform
 		_drawing = 0

@@ -8,30 +8,39 @@
 Each file in tools/finale/figures/ holds a dictionary FIGURES, and each entry makes one mesh:
 
   "name": {
-    "body": {"sex", "old", "weight", "muscle", "height"},   see Body in body.py
+    "body": {"sex", "old", "weight", "muscle", "height"},   see Body in body.py. What is left out differs from figure to figure
     "pose": {...},                                          see body.py
-    "cloth": {"kind": "cloak" | "shroud", "length": 1.3},   or left out
-    "hair": True | "tonsure",                               close, combed back, or with a shaven crown
+    "cloth": {"kind": "cloak" | "shroud", "length": 1.3},   or left out. "torn": 0.4 frays its hem that deep
+    "hair": "long",                                         one of STYLES in sculpt.py, "shorn", True for any, or left out for any or none
+    "beard": 0.06,                                          how long, or False, or left out. "torn": 0.4 frays its hem that deep
+    "face": "grief",                                        one of FACES in body.py, or left out for one that suits the pose
+    "seed": 7,                                              who it is, if not the one that goes with the name. None is the plain body
     "add": [function(body) -> trimesh.Trimesh],             things worn or held, placed by body.at and body.turned
-    "cut": {"above": 1.0},                                  a bust, or somebody sunk in ice. "ahead": 0.3 keeps a hand held out
-    "only": "add",                                          only what is worn or held, for a material of its own
+    "cut": {"above": 1.0},                                  a bust, or somebody sunk in ice
     "faces": 6000,
   }
 
 A cloak hangs from the neck and leaves the head bare. A shroud covers the head, and with "face": True
-leaves the face open, like a hood. For a raised chin say where: (from the crown to its middle, half its width, half its height). Lengths are from the neck or crown to the hem, in meters.
+leaves the face open, like a hood. For a raised chin "face" can say where: (from the crown to its middle, half its width,
+half its height). With "brow": 0.1 it is a veil that ends that far in front of the crown. "wide" cuts a cloak off at both sides.
+"cloth" can be a list, and one with "over": True lies on those before it. "under" is a list like "add", worn under the cloth.
+"only": "add" makes only what is worn or held, for a material of its own. "cut" also takes "ahead": 0.3, which keeps what is
+farther forward, such as a hand held out. Lengths are from the neck or crown to the hem, in meters.
 
-The figures stand on y = 0, or as deep as "sink" puts them, and face +Z. They have points, normals and a gray in
-the points' colors that darkens folds and hollows, and no material worth keeping: give them one in
-the game with FinaleFigures. A crowd wants 700 to 1,500 faces for each, and a figure the player
-stands in front of 9,000 or more.
+The figures stand on y = 0, or as deep as "sink" puts them, and face +Z. They have no material worth keeping: give them
+one in the game with FinaleFigures. Their points hold a gray that darkens folds and hollows, and for figure_stone.gdshader
+also which way each place is open (UV2) and how raised it is (CUSTOM0.x). A name with _far at its end is the same person.
 
-Needs numpy, scipy, trimesh, fast-simplification, numba and Pillow.
+A crowd wants 700 to 1,500 faces for each, and a figure the player stands in front of 9,000 to 20,000. Above 700, up to
+twice as many are made as "faces" says, since the game leaves some out by itself with distance. Face and hands get the most of them.
+
+Needs numpy, scipy, scikit-image, trimesh, fast-simplification, numba and Pillow.
 """
 import importlib.util
 import json
 import struct
 import sys
+import zlib
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -42,6 +51,7 @@ from scipy.spatial import cKDTree
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import sculpt
 from body import Body, triangles
 
 ROOT = HERE.parents[1]
@@ -117,11 +127,13 @@ def hang(cloth, body, skin, across, steps, rounds, before=None):
     keep = (far <= length + hole) & (far >= hole)
     if cloth.get("open"): # Down the front, like a cape.
         keep &= ~((np.abs(gx) < cloth["open"] * np.maximum(gz, 0)) & (gz > 0))
-    if cloth.get("wide"): # Cut off at both sides, for somebody lying down, whose cloak would else be a disc on the ground.
-        keep &= np.abs(gx) < cloth["wide"] * (1 + 0.07 * np.sin(gz * 11) + 0.05 * np.sin(gz * 23 + 1))
     if shroud and cloth.get("face"):
         out, wide, tall = (0.25, 0.085, 0.13) if cloth["face"] is True else cloth["face"]
         keep &= ~((np.hypot(gx / wide, (gz - out) / tall) < 1))
+    if cloth.get("brow"): # A veil that ends above the forehead and falls down on both sides of the face.
+        keep &= ~((gz > cloth["brow"] - 0.5 * gx ** 2) & (np.abs(gx) < cloth.get("wide", 0.075) + cloth.get("part", 0.3) * np.maximum(gz - cloth["brow"], 0)))
+    elif cloth.get("wide"): # For somebody lying down, whose cloak would else be a disc on the ground.
+        keep &= np.abs(gx) < cloth["wide"] * (1 + 0.07 * np.sin(gz * 11) + 0.05 * np.sin(gz * 23 + 1))
     ids = -np.ones((n, n), int)
     ids[keep] = np.arange(keep.sum())
     flat = np.stack([gx[keep], gz[keep]], 1)
@@ -181,7 +193,14 @@ def drape(cloth, body, skin):
     done = None
     for across, steps, rounds in ((52, 700, 12), (104, 220, 14), (cloth.get("fine", 170), 90, 12)):
         done = hang(cloth, body, skin, across, steps, rounds, done)
-    _, p, ids = done
+    flat, p, ids = done
+    if cloth.get("torn"): # Slits and tatters that run up from the hem, and a few holes.
+        around, r = np.arctan2(*flat.T), np.hypot(*flat.T)
+        seed = cloth.get("seed", 0)
+        fray = sum(a * np.abs(np.sin(around * k + seed + r * 1.5 * np.sin(k + seed))) ** 3 for a, k in ((0.55, 3.5), (0.45, 7.5), (0.3, 17.0)))
+        spots = np.sin(flat[:, 0] * 17 + seed) * np.sin(flat[:, 1] * 14 + seed * 2) + 0.4 * np.sin(flat[:, 0] * 41 + flat[:, 1] * 33)
+        gone = (r > r.max() - cloth["torn"] * (0.08 + fray)) | ((spots > 1.08) & (r > 0.45 * r.max()))
+        ids = np.where(ids >= 0, np.where(gone[ids], -1, ids), -1)
     quads = np.stack([ids[:-1, :-1], ids[1:, :-1], ids[1:, 1:], ids[:-1, 1:]], -1).reshape(-1, 4)
     quads = quads[(quads >= 0).all(1)]
     mesh = trimesh.Trimesh(p, np.concatenate([quads[:, [0, 2, 1]], quads[:, [0, 3, 2]]]), process=False)
@@ -191,81 +210,110 @@ def drape(cloth, body, skin):
 
 
 def comb(mesh, body, posed, tonsure=False):
-    """Hair: MakeHuman's plain cap of it, with locks combed into it. A tonsure leaves out the crown."""
-    ids = triangles("helper-hair")
-    rest = trimesh.Trimesh(body.rest, ids, process=False)
-    rest.remove_unreferenced_vertices()
-    used = np.unique(ids)
-    hair = trimesh.Trimesh(posed[used], np.searchsorted(used, ids), process=False)
-    first = body.rest[used]
-    for _ in range(2):
-        first = trimesh.remesh.subdivide(first, hair.faces)[0]
-        hair = trimesh.Trimesh(*trimesh.remesh.subdivide(hair.vertices, hair.faces), process=False)
-    middle = body.head("head") + [0, 0.1, 0]
-    way = first - middle
-    around, up = np.arctan2(way[:, 0], way[:, 2]), way[:, 1]
-    lock = np.sin(around * 21 + np.sin(up * 38 + around * 3) * 1.6) * 0.6 + np.sin(around * 47 + up * 60) * 0.4
-    # Cut off above the shoulders, thinning out toward the end.
-    depth = np.clip((up + 0.12) / 0.1, 0, 1)
-    hair.vertices = hair.vertices - hair.vertex_normals * (0.002 + 0.03 * (1 - depth))[:, None] + hair.vertex_normals * (lock * 0.0045)[:, None]
-    keep = (up[hair.faces] > -0.125).all(1)
-    if tonsure:
-        top = first[first[:, 1].argmax()]
-        bald = np.linalg.norm(first - top - [0, 0, -0.02], axis=1) < 0.088
-        keep &= ~bald[hair.faces].all(1)
-    hair.update_faces(keep)
-    hair.remove_unreferenced_vertices()
-    return hair
+    """Short hair that has the same points in every pose of a body, for those who move."""
+    if not hasattr(body, "combed"):
+        used, grow, faces = sculpt.finer("body")
+        rest = grow @ body.rest[used]
+        still = trimesh.Trimesh(rest, faces, process=False)
+        still.rest = rest
+        at, turned = body.at, body.turned
+        body.at, body.turned = {"head": body.head("head")}, {"head": np.eye(3)}
+        body.combed = sculpt.locks(body, still, "tonsure" if tonsure else "short", None, 3).simplify_quadric_decimation(face_count=1800)
+        body.at, body.turned = at, turned
+    hair = body.combed
+    return trimesh.Trimesh(body.at["head"] + (hair.vertices - body.head("head")) @ body.turned["head"].T, hair.faces, process=False)
 
 
-def shade(mesh, others):
-    """How open the surface is at each point, from 0 to 1, by looking for surfaces a little way out."""
-    points = np.concatenate([m.vertices for m in others] + [m.triangles_center for m in others])
-    normals = np.concatenate([m.vertex_normals for m in others] + [m.face_normals for m in others])
-    tree = cKDTree(points)
-    open_ = np.ones(len(mesh.vertices))
-    for reach, amount in ((0.012, 0.25), (0.03, 0.3), (0.07, 0.3), (0.15, 0.25)):
-        p = mesh.vertices + mesh.vertex_normals * reach
-        far, near = tree.query(p)
-        open_ -= amount * np.clip(1 - far / reach, 0, 1) * 1.25
-    return np.clip(open_, 0.12, 1) ** 1.2
+def suits(how, dice):
+    """A face that goes with the pose."""
+    pose = how.get("pose", {})
+    mouth = pose.get("mouth", 0)
+    lies = abs(np.array(pose.get("tilt", (0, 0, 0)))[[0, 2]]).max() > 60
+    if mouth >= 0.55:
+        return dice.choice(["pain", "fear", "anger", "weeping"], p=[0.4, 0.3, 0.12, 0.18])
+    if mouth > 0:
+        return dice.choice(["calm", "grief", "pain"], p=[0.4, 0.35, 0.25])
+    if lies:
+        return dice.choice(["sleep", "weeping", "pain"], p=[0.45, 0.3, 0.25])
+    if "cloth" in how:
+        return dice.choice(["calm", "stern", "grief"], p=[0.5, 0.35, 0.15])
+    return dice.choice(["grief", "pain", "stern", "weeping"], p=[0.4, 0.3, 0.15, 0.15])
 
 
-def make(name, how):
-    body = Body(**how.get("body", {}))
-    posed = body.pose(how.get("pose", {}))
-    skin = trimesh.Trimesh(posed, np.concatenate([triangles("body"), triangles("helper-l-eye", "helper-r-eye")]), process=False)
-    skin.remove_unreferenced_vertices()
+def crisp(mesh):
+    """Folds with a sharper crest and a deeper hollow, and a hem that has some thickness."""
+    p = sculpt.sharpen(mesh.vertices, mesh.faces, ((3, 0.6), (12, 0.6), (40, 0.35)), 0.010)
+    return trimesh.Trimesh(p, mesh.faces, process=False)
+
+
+def carve(name, how):
+    """One figure with all its detail, and what each of its points knows of the light."""
+    who = how.get("seed", zlib.crc32(name.encode()) % 100000)
+    seed = who or 0
+    dice = np.random.default_rng(seed + 1)
+    body = Body(seed=who, **how.get("body", {}))
+    how = {**how, "face": how.get("face", str(suits(how, dice)))}
+    posed = body.pose({"face": how["face"], **how.get("pose", {})})
+    skin, balls = sculpt.skin(body, posed, how), sculpt.eyes(body, posed)
     if how.get("stand", True): # On its lowest point.
         low = skin.vertices[:, 1].min()
-        for moved in (skin.vertices, posed):
-            moved[:, 1] -= low
-        skin = trimesh.Trimesh(skin.vertices, skin.faces, process=False)
+        for thing in (skin, balls):
+            thing.vertices = thing.vertices - [0, low, 0]
+        posed[:, 1] -= low
         for joint in body.at.values():
             joint[1] -= low
-    pieces = [skin]
-    if how.get("hair"):
-        pieces.append(comb(skin, body, posed, how["hair"] == "tonsure"))
-    if "cloth" in how:
-        surface = Skin(trimesh.util.concatenate(pieces) if how.get("hair") else skin)
-        drapes = how["cloth"] if isinstance(how["cloth"], list) else [how["cloth"]]
-        for cloth in drapes:
-            pieces.append(drape(cloth, body, surface))
+    body.posed = posed # For things worn.
+    under = [thing(body) for thing in how.get("under", [])]
+    pieces, drapes, hair = [skin, balls], [], None
+    cloths = how.get("cloth", [])
+    cloths = cloths if isinstance(cloths, list) else [cloths]
+    if cloths:
+        plain = trimesh.Trimesh(posed, triangles("body"), process=False)
+        plain.remove_unreferenced_vertices()
+        surface = Skin(trimesh.util.concatenate([plain] + under))
+        for cloth in cloths:
+            if cloth.get("over"): # Lies on what is worn already.
+                surface = Skin(trimesh.util.concatenate([plain] + under + drapes))
+            drapes.append(crisp(drape(cloth, body, surface)))
+    style, beard = sculpt.choose(how, body, seed)
+    if any(c["kind"] == "shroud" for c in cloths):
+        style = "cropped" if style and any(c.get("face") for c in cloths) else False
+        beard = beard if any(c.get("face") for c in cloths) else None
+    if style or beard:
+        hair = sculpt.locks(body, skin, style, beard, seed, trimesh.util.concatenate(drapes) if drapes else None, next((c["wind"] for c in cloths if "wind" in c), None))
+        if hair is not None:
+            pieces.append(hair)
+    if drapes:
         # What the cloth hides is left out.
-        cover = cKDTree(np.concatenate([m.vertices for m in pieces[-len(drapes):]]))
-        for m in pieces[:-len(drapes)]:
+        cover = cKDTree(np.concatenate([m.vertices for m in drapes]))
+        for m in pieces:
             far, _ = cover.query(m.vertices + m.vertex_normals * GAP * 1.6)
-            hidden = far < 0.014
-            m.update_faces(~hidden[m.faces].all(1))
+            m.update_faces(~(far < 0.014)[m.faces].all(1))
             m.remove_unreferenced_vertices()
-    pieces += [thing(body) for thing in how.get("add", [])]
-    light = [shade(m, pieces) for m in pieces]
+    drapes += under
+    worn = len(drapes)
+    for thing in how.get("add", []):
+        added = thing(body)
+        if added.volume < 0: # Inside out.
+            added.invert()
+        drapes.append(added)
+    kinds = [(m, m is hair, False) for m in pieces] + [(m, False, True) for m in drapes]
+    kinds = [one for one in kinds if len(one[0].faces)]
+    pieces = [one[0] for one in kinds]
+    of_hair, thin = (np.concatenate([np.full(len(one[0].faces), one[i]) for one in kinds]) for i in (1, 2))
+    whole = trimesh.util.concatenate([trimesh.Trimesh(m.vertices, m.faces, process=False) for m in pieces])
+    sheet = np.zeros(len(whole.vertices), bool)
+    sheet[whole.faces[thin].ravel()] = True
+    tone = shade(whole, [whole], sheet)
     if how.get("only") == "add":
-        kept = len(how["add"])
-        pieces, light = pieces[-kept:], light[-kept:]
-    whole = trimesh.util.concatenate(pieces)
-    gray = np.concatenate(light)
+        added = np.concatenate([np.full(len(m.faces), any(m is other for other in drapes[worn:])) for m, *_ in kinds])
+        whole.update_faces(added)
+        of_hair, thin = of_hair[added], thin[added]
     cut = how.get("cut", {})
+    # Nobody will see what no light finds, such as the inside of a shut mouth.
+    keep = (np.asarray(tone)[:, 0][whole.faces] > 0.041).any(1) | thin
+    whole.update_faces(keep)
+    of_hair = of_hair[keep]
     if cut:
         keep = np.ones(len(whole.faces), bool)
         for key, y in cut.items():
@@ -275,30 +323,105 @@ def make(name, how):
             height = whole.vertices[whole.faces][:, :, 1]
             keep &= (height.max(1) > y) if key == "above" else (height.min(1) < y)
         whole.update_faces(keep)
-    if how.get("sink"):
-        whole.vertices[:, 1] -= how["sink"]
-    whole.remove_unreferenced_vertices()
-    was = cKDTree(np.concatenate([m.vertices for m in pieces]) - [0, how.get("sink", 0), 0])
-    want = how.get("faces", 6000)
-    thin = whole.simplify_quadric_decimation(face_count=want) if len(whole.faces) > want else whole
-    tone = gray[was.query(thin.vertices)[1]]
-    write(name, thin, tone)
-    return name, len(thin.faces), thin.bounds.round(2).tolist(), thin, tone
+        of_hair = of_hair[keep]
+    sink = np.array([0, how.get("sink", 0), 0])
+    whole.vertices = whole.vertices - sink
+    places = [(body.at["head"] + body.turned["head"] @ np.array([0, 0.075, 0.03]) - sink, 0.15, 2.7)]
+    places += [(body.at["wrist" + mark] * 0.3 + body.at["finger3-1" + mark] * 0.7 - sink, 0.10, 1.5) for mark in (".L", ".R")]
+    lens = sculpt.Lens(places)
+    lens.of_hair = of_hair # Which faces are hair.
+    lens.favor = how.get("favor", 1.0) # How far the face and hands are finer than the rest.
+    ahead = body.turned["head"] @ np.array([0, 0, 1.0])
+    lens.yaw = float(np.degrees(np.arctan2(ahead[0], ahead[2]))) # Which way it looks.
+    return whole, tone, lens
+
+
+def shade(mesh, others, sheet=None):
+    """What each point knows of the light: how open it is (from 0 to 1), which way, and how raised it is (-1 to 1).
+    Where `sheet` is true, as on cloth, it is the more open of its two sides."""
+    p, faces = np.concatenate([m.vertices for m in others]), []
+    count = 0
+    for m in others:
+        faces.append(m.faces + count)
+        count += len(m.vertices)
+    faces = np.concatenate(faces)
+    open_, way = sculpt.daylight(mesh.vertices, mesh.vertex_normals, p, faces)
+    if sheet is not None and sheet.any():
+        behind, back = sculpt.daylight(mesh.vertices[sheet], -mesh.vertex_normals[sheet], p, faces)
+        better = behind > open_[sheet]
+        open_[sheet] = np.where(better, behind, open_[sheet])
+        way[sheet] = np.where(better[:, None], back, way[sheet])
+    raised = sculpt.shape_of(mesh.vertices, mesh.faces)
+    open_ = np.clip(open_ * (1 + 0.45 * np.minimum(raised, 0)), 0.04, 1)
+    return Tone(np.column_stack([open_, way, raised]))
+
+
+class Tone(np.ndarray):
+    """The five numbers of each point. Used as plain gray by tools that know no better."""
+
+    def __new__(cls, values):
+        return np.asarray(values).view(cls)
+
+
+def gray_of(tone):
+    tone = np.asarray(tone)
+    return tone[:, 0] if tone.ndim == 2 else tone
+
+
+def thinned(whole, tone, lens, want):
+    if want > 700:
+        want = min(int(want * np.interp(want, [700, 800, 2000, 4500, 9000, 16000], [1.0, 1.7, 2.3, 2.3, 1.9, 1.6])), 26000)
+    thin = whole
+    if len(whole.faces) > want:
+        # Hair is so finely cut that it would take most of them.
+        hair = whole.submesh([np.flatnonzero(lens.of_hair)], append=True, repair=False) if lens.of_hair.any() else None
+        for_hair = min(int(want * np.interp(want, [700, 3000, 9000], [0.13, 0.24, 0.32])), len(hair.faces)) if hair is not None else 0
+        rest = whole.submesh([np.flatnonzero(~lens.of_hair)], append=True, repair=False)
+        near = lens.eased(np.interp(want, [900, 4000, 9000], [0.12, 0.6, 1.0]) * lens.favor)
+        rest = trimesh.Trimesh(near.swell(rest.vertices), rest.faces, process=False).simplify_quadric_decimation(face_count=want - for_hair)
+        thin = trimesh.Trimesh(near.shrink(rest.vertices), rest.faces, process=False)
+        if hair is not None:
+            thin = trimesh.util.concatenate([thin, hair.simplify_quadric_decimation(face_count=for_hair)])
+    # The nearest few points that face the same way say what light it gets.
+    near = cKDTree(whole.vertices).query(thin.vertices, k=4)[1]
+    alike = np.clip((whole.vertex_normals[near] * thin.vertex_normals[:, None]).sum(2), 0.02, 1)
+    values = (np.asarray(tone)[near] * alike[:, :, None]).sum(1) / alike.sum(1, keepdims=True)
+    # The detail that is thinned away still bends the light.
+    normal = (whole.vertex_normals[near] * alike[:, :, None]).sum(1)
+    normal = normal / np.maximum(np.linalg.norm(normal, axis=1, keepdims=True), 1e-9) * 0.7 + thin.vertex_normals * 0.3
+    thin = trimesh.Trimesh(thin.vertices, thin.faces, vertex_normals=normal / np.maximum(np.linalg.norm(normal, axis=1, keepdims=True), 1e-9), process=False)
+    values[:, 1:4] /= np.maximum(np.linalg.norm(values[:, 1:4], axis=1, keepdims=True), 1e-6)
+    return thin, Tone(values)
 
 
 def write(name, mesh, tone):
-    v, n, f = mesh.vertices.astype("<f4"), mesh.vertex_normals.astype("<f4"), mesh.faces.astype("<u4")
-    c = np.ones((len(v), 4), "<f4")
-    c[:, :3] = tone[:, None]
-    blob, views, accessors = b"", [], []
-    for data, kind, target in ((v, "VEC3", 34962), (n, "VEC3", 34962), (c, "VEC4", 34962), (f.reshape(-1), "SCALAR", 34963)):
+    v, n, f = mesh.vertices.astype("<f4"), mesh.vertex_normals.astype("<f4"), mesh.faces
+    tone = np.asarray(tone)
+    gray = gray_of(tone)
+    c = np.full((len(v), 4), 255, "u1")
+    c[:, :3] = np.round(np.clip(gray, 0, 1) * 255)[:, None]
+    columns = [("POSITION", v, "VEC3", 5126), ("NORMAL", n, "VEC3", 5126), ("COLOR_0", c, "VEC4", 5121)]
+    if tone.ndim == 2:
+        # The way it is open, as an angle from above and a way round, flattened on a disk.
+        way = tone[:, 1:4]
+        r = np.arccos(np.clip(way[:, 1], -1, 1)) / np.pi
+        flat = way[:, [0, 2]] / np.maximum(np.linalg.norm(way[:, [0, 2]], axis=1, keepdims=True), 1e-6) * r[:, None]
+        shape = np.column_stack([tone[:, 4] * 0.5 + 0.5, np.zeros(len(v))])
+        columns += [("TEXCOORD_1", np.round((flat * 0.5 + 0.5) * 65535).astype("<u2"), "VEC2", 5123), ("TEXCOORD_2", np.round(np.clip(shape, 0, 1) * 65535).astype("<u2"), "VEC2", 5123)]
+    small = len(v) < 65535
+    columns.append(("", f.reshape(-1).astype("<u2" if small else "<u4"), "SCALAR", 5123 if small else 5125))
+    blob, views, accessors, attributes = b"", [], [], {}
+    for key, data, kind, component in columns:
         raw = data.tobytes()
-        views.append({"buffer": 0, "byteOffset": len(blob), "byteLength": len(raw), "target": target})
-        accessors.append({"bufferView": len(views) - 1, "componentType": 5125 if kind == "SCALAR" else 5126, "count": data.size if kind == "SCALAR" else len(data), "type": kind})
+        raw += b"\0" * (-len(raw) % 4)
+        views.append({"buffer": 0, "byteOffset": len(blob), "byteLength": len(raw), "target": 34962 if key else 34963})
+        accessors.append({"bufferView": len(views) - 1, "componentType": component, "count": len(data), "type": kind, **({"normalized": True} if key and component != 5126 else {})})
         blob += raw
+        if key:
+            attributes[key] = len(accessors) - 1
     accessors[0].update(min=v.min(0).tolist(), max=v.max(0).tolist())
     text = json.dumps({"asset": {"version": "2.0"}, "scene": 0, "scenes": [{"nodes": [0]}], "nodes": [{"mesh": 0, "name": name}],
-                       "meshes": [{"name": name, "primitives": [{"attributes": {"POSITION": 0, "NORMAL": 1, "COLOR_0": 2}, "indices": 3, "material": 0}]}],
+                       "meshes": [{"name": name, "primitives": [{"attributes": attributes, "indices": len(accessors) - 1, "material": 0}]}],
                        "materials": [{"name": "figure", "doubleSided": True, "pbrMetallicRoughness": {"metallicFactor": 0, "roughnessFactor": 0.7}}],
                        "accessors": accessors, "bufferViews": views, "buffers": [{"byteLength": len(blob)}]}).encode()
     text += b" " * (-len(text) % 4)
@@ -308,28 +431,16 @@ def write(name, mesh, tone):
                                          + struct.pack("<I4s", len(blob), b"BIN\0") + blob)
 
 
-def look(name, mesh, tone, size=640):
-    """Three views side by side, by scattering points over the surface."""
+def look(name, mesh, tone, size=560, face=None):
+    """Three views side by side with the light from the left, and the face, if it is said where that is."""
     from PIL import Image
-    points, faces = trimesh.sample.sample_surface(mesh, 2500000, seed=1)
-    corners = mesh.triangles[faces]
-    weight = trimesh.triangles.points_to_barycentric(corners, points)
-    gray = (tone[mesh.faces[faces]] * weight).sum(1)
-    normals = (mesh.vertex_normals[mesh.faces[faces]] * weight[:, :, None]).sum(1)
+    tone = np.asarray(tone)
     low, high = mesh.bounds
-    middle, scale = (low + high) / 2, size * 0.92 / (high - low).max()
-    sheet = np.full((size, size * 3), 40, np.uint8)
-    for view, degrees in enumerate((0, 55, 180)):
-        a = np.radians(degrees)
-        spin = np.array([[np.cos(a), 0, -np.sin(a)], [0, 1, 0], [np.sin(a), 0, np.cos(a)]])
-        p, n = (points - middle) @ spin.T, normals @ spin.T
-        n = np.where(n[:, 2:3] < 0, -n, n)
-        lit = np.clip(n @ (np.array([0.55, 0.65, 0.5]) / 0.99), 0, 1) * 0.85 + 0.15
-        x, y = (size / 2 + p[:, 0] * scale).astype(int), (size / 2 - p[:, 1] * scale).astype(int)
-        ok = (x >= 0) & (x < size) & (y >= 0) & (y < size)
-        order = np.argsort(p[:, 2])
-        order = order[ok[order]]
-        sheet[y[order], x[order] + view * size] = (np.clip(lit * gray, 0, 1)[order] ** 0.8 * 235).astype(np.uint8)
+    middle, scale = (low + high) / 2, size * 0.94 / np.linalg.norm((high - low) * [0.85, 1, 0.85])
+    views = [(0, middle, scale), (50, middle, scale), (180, middle, scale)]
+    if face is not None:
+        views += [(face[1] + 25, face[0], size / 0.36)]
+    sheet = np.concatenate([sculpt.picture(mesh, tone, size, *view) for view in views], 1)
     folder = ROOT / "out/figures"
     folder.mkdir(parents=True, exist_ok=True)
     (ROOT / "out/.gdignore").touch()
@@ -337,16 +448,27 @@ def look(name, mesh, tone, size=640):
 
 
 def _one(job):
-    name, wants_look = job
-    *said, mesh, tone = make(name, all_[name])
-    if wants_look:
-        look(name, mesh, tone)
+    names, wants_look = job
+    whole, tone, lens = carve(names[0].removesuffix("_far"), all_[names[0]])
+    said = []
+    for name in names:
+        thin, light = thinned(whole, tone, lens, all_[name].get("faces", 6000))
+        write(name, thin, light)
+        said.append((name, len(thin.faces), thin.bounds.round(2).tolist()))
+        if wants_look:
+            look(name, thin, light, face=(lens.places[0][0], lens.yaw))
     return said
 
 
 if __name__ == "__main__":
     all_ = figures()
     names = [a for a in sys.argv[1:] if not a.startswith("--")] or list(all_)
-    with Pool(min(3, len(names))) as pool:
-        for made in pool.imap_unordered(_one, [(name, "--look" in sys.argv) for name in names]):
-            print(*made, flush=True)
+    # Those that differ only in how fine they are come from one sculpture.
+    same = {}
+    for name in names:
+        how = {key: value for key, value in all_[name].items() if key != "faces"}
+        same.setdefault((name.removesuffix("_far"), repr(how)), []).append(name)
+    with Pool(min(2, len(same))) as pool:
+        for made in pool.imap_unordered(_one, [(group, "--look" in sys.argv) for group in same.values()], chunksize=1):
+            for one in made:
+                print(*one, flush=True)

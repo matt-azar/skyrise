@@ -18,8 +18,8 @@ const ROCK := "res://art/textures/rome_earth/%s.jpg"
 const TALL := 0.95 # Of a tomb, before its size.
 const SECTOR := 20.0
 const TOWER := Vector3(-17.5, 12.5, 11.5) # As in the land.
-const FURIES: Array[Array] = [["megaera", Vector3(-2.2, 0.9, 1.3), -0.45], ["tisiphone", Vector3(0.2, 1.3, 2.3), 0.0], ["alecto", Vector3(2.6, 0.9, 1.0), 0.5]]
-const FURY := 2.5 # Larger than life.
+const FURIES: Array[Array] = [["megaera", Vector3(-3.1, 0.7, 1.5), -0.45], ["tisiphone", Vector3(0.2, 1.2, 2.5), 0.0], ["alecto", Vector3(3.4, 0.7, 1.2), 0.5]]
+const FURY := 3.6 # Larger than life, since they are seen from far below.
 const EMBER := Color("#a3968a")
 
 static var _things: Dictionary[String, ArrayMesh] = {}
@@ -182,6 +182,8 @@ func _add_tombs() -> void:
 		var person := name.begins_with("b15_")
 		var many := _many(FinaleFigures.mesh(name) if person else thing(name), kinds[key])
 		many.material_override = people if person or name == "effigy" else lids if name.begins_with("lid") else tombs
+		if name == "effigy": # It has fine parts that a plainer version tears.
+			many.lod_bias = 2.0
 		add_child(many)
 
 
@@ -204,6 +206,7 @@ func _many(mesh: Mesh, rows: Array) -> MultiMeshInstance3D:
 		many.set_instance_custom_data(i, rows[i][1])
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = many
+	node.lod_bias = 0.55 # There are over two hundred tombs.
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return node
 
@@ -266,9 +269,10 @@ func _add_fires() -> void:
 
 
 func _add_furies() -> void:
-	var material := stone(Color("#8d6a58"), 0.7, Vector2(1, 0))
-	material.set_shader_parameter(&"rim", 9.0)
-	material.set_shader_parameter(&"own", own(TOWER + Basis(Vector3.UP, deg_to_rad(35.0)) * Vector3(0.4, 0.8, 4.2), 0.0, 1.9))
+	var material := stone(Color("#c89f86"), 0.7, Vector2(1, 0))
+	material.set_shader_parameter(&"rim", 4.5)
+	material.set_shader_parameter(&"own", own(TOWER + Basis(Vector3.UP, deg_to_rad(35.0)) * Vector3(0.4, 0.6, 7.0), 0.0, 1.9))
+	material.set_shader_parameter(&"wide", 4.5)
 	material.set_shader_parameter(&"depth", 0.2)
 	for row: Array in FURIES:
 		var fury := FinaleFigures.one("b15_" + String(row[0]), material)
