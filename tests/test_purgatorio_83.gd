@@ -11,6 +11,7 @@ func test_purgatorio_track() -> void:
 	check(game.player.is_on_floor(), "the player isn't on the track")
 	check(not gate_to(84).is_open(), "the way on is open too early")
 	near(lap.share(), 0.0, 0.001, "how much is done at first")
+	check(FileAccess.get_file_as_string("res://game/props/finale/purgatorio/p83_light.gdshaderinc").contains("P83_FLOOR = %.1f;" % Building.elevation(83)), "the shaders have another height for the floor")
 	# The wrong way round does nothing.
 	await _run(lap, func() -> bool: return _angle() < 285.0 and _angle() > 200.0, 30.0, "the wrong way", -1.0)
 	near(lap.share(), 0.0, 0.001, "the lap after going the wrong way")

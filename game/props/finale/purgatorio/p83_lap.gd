@@ -6,6 +6,7 @@ extends FinaleAct
 
 const WORDS := preload("res://game/props/finale/purgatorio/p83_words.gdshader")
 const RIBBON := preload("res://game/props/finale/purgatorio/p83_ribbon.gdshader")
+const GLOW := 0.34 ## The moon's light in them at the end.
 const JUMP := 6.0 ## Degrees. More than this in one frame is not running.
 
 var turned := -1.0 ## Degrees from the start line, or -1 before it was crossed.
@@ -32,6 +33,13 @@ func share() -> float:
 
 func speed() -> float:
 	return _speed
+
+
+## For pictures: the moment after the ribbon.
+func show_finish() -> void:
+	pack.share = 1.0
+	pack.place_at(P83Plan.number("finish") + 1.0)
+	_arrive()
 
 
 func focus() -> Vector3:
@@ -71,7 +79,7 @@ func _build() -> void:
 
 
 func _show_done() -> void:
-	pack.glow = 0.55
+	pack.glow = GLOW
 	pack.stand(P83Plan.number("finish") + 4.0)
 
 
@@ -99,8 +107,8 @@ func _process(delta: float) -> void:
 	pack.share = share()
 	pack.advance(angle, turn, out, delta)
 	_show_hour()
-	if is_done() and pack.glow < 0.55 and pack.stay:
-		pack.glow = move_toward(pack.glow, 0.55, delta * 0.12)
+	if is_done() and pack.glow < GLOW and pack.stay:
+		pack.glow = move_toward(pack.glow, GLOW, delta * 0.08)
 	if _ribbon_node.visible and is_done():
 		_cut += delta
 		_ribbon.set_shader_parameter(&"broken", _cut)

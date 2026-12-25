@@ -111,7 +111,7 @@ def place(p):
     r, a = np.hypot(p[:, 0], p[:, 2]), degrees(p)
     h, rim = height(a), outer(a)
     top = 17.5 + 2.5 * np.sin(np.radians(a) * 4 + 1) + 1.2 * np.sin(np.radians(a) * 9)
-    cliff = np.maximum(r - face(a, y, p) - blocks(p, a) * smooth(4.0, 5.2, y), y - top) * 0.92
+    cliff = np.maximum(r - face(a, y, p) - blocks(p, a) * smooth(4.0, 5.2, y) - np.minimum(blocks(p, a), 0.05) * (1 - smooth(4.0, 5.2, y)) * ~has_frieze(a), y - top) * 0.92
     off = (a - CLEFT + 180) % 360 - 180
     aside = np.abs(off) * np.pi / 180 * r
     split = aside - (2.75 + 0.35 * np.sin(y * 0.8) - 0.10 * np.maximum(y - 3, 0) + 0.12 * np.maximum(r - 34, 0))

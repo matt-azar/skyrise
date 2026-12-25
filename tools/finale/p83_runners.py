@@ -311,6 +311,27 @@ def pleated(cloth, p):
     return p + n * (wave * size * np.minimum(deep * down, fold * 0.17)).reshape(-1, 1)
 
 
+def dressed(cloths, places, skin, skin_normals):
+    """The pieces with their folds, each clear of what is under it: first the skin, last the cape."""
+    under, away = [skin], [skin_normals]
+    done = [None] * len(cloths)
+    for i in sorted(range(len(cloths)), key=lambda i: ("open" in cloths[i].how) * (2 if cloths[i].how.get("open") != 190 else 1)):
+        cloth, p = cloths[i], pleated(cloths[i], places[i])
+        points, out = np.concatenate(under), np.concatenate(away)
+        tree = cKDTree(points)
+        hung = np.ones(len(p), bool)
+        hung[cloth.held] = False
+        for _ in range(3):
+            far, near = tree.query(p, 4)
+            for k in range(4):
+                deep = 0.013 - ((p - points[near[:, k]]) * out[near[:, k]]).sum(1)
+                push = np.where(hung & (deep > 0) & (far[:, k] < 0.07), np.minimum(deep, 0.05), 0)
+                p = p + out[near[:, k]] * (push * 0.6)[:, None]
+        done[i] = p
+        under.append(p), away.append(trimesh.Trimesh(p, cloth.faces, process=False).vertex_normals)
+    return done
+
+
 def make(name):
     how = PEOPLE[name]
     body = Body(**how["body"])
@@ -385,8 +406,9 @@ def make(name):
         def seen(x):
             i = int(x)
             return [a * (1 - x + i) + b * (x - i) for a, b in zip(kept[i], kept[min(i + 1, cycle * rounds)])]
-        cloth = [pleated(c, a * (1 - k) + b * k) for (c, _), a, b in zip(cloths, seen(begin + cycle * (1 + k)), seen(begin + cycle * k))]
-        frames.append((moving.at(k)[0], cloth))
+        cloth = [a * (1 - k) + b * k for a, b in zip(seen(begin + cycle * (1 + k)), seen(begin + cycle * k))]
+        points = moving.at(k)[0]
+        frames.append((points, dressed([c for c, _ in cloths], cloth, points[used], normals_of(points[used]))))
     for (c, _), (p, old) in zip(cloths, state):
         c.p, c.old = p, old
     many = int(STOPPING * RATE)
@@ -397,7 +419,7 @@ def make(name):
         step(points, joints, 1, wind)
         for f in range(1, STOP + 1):
             if i == int(round(many * f / STOP)) + (int(0.5 * RATE) if f == STOP else 0):
-                frames.append((points, [pleated(c, c.p) for c, _ in cloths]))
+                frames.append((points, dressed([c for c, _ in cloths], [c.p for c, _ in cloths], points[used], normals_of(points[used]))))
     assert len(frames) == FRAMES + STOP, len(frames)
 
     # One set of triangles for all frames, thinned out in the middle of a step, with its points tied to the full ones.

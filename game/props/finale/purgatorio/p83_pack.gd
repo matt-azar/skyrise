@@ -13,7 +13,8 @@ const RUNNER := preload("res://game/props/finale/purgatorio/p83_runner.gdshader"
 const SHADE := preload("res://game/props/finale/purgatorio/p83_shade.gdshader")
 const REACH := 47.0 ## Degrees to each side of the player that have runners.
 const SHAPES: Array[String] = ["near", "mid", "far", "tiny"]
-const UP_TO: Array[float] = [6.0, 13.0, 27.0] ## Meters to which a runner is drawn with each of the finer shapes.
+const UP_TO: Array[float] = [4.8, 11.0, 25.0] ## Meters to which a runner is drawn with each of the finer shapes.
+const GATE_ON := 303.0 ## Degrees, as in tools/finale/land/p83.py.
 const STOPPING := 1.7 ## Seconds.
 const FRAMES := 16.0
 const STOPS := 11.99
@@ -130,7 +131,7 @@ func advance(angle: float, turn: float, from_middle: float, delta: float) -> voi
 		var before := one.phase
 		one.phase += deg_to_rad(moved) * one.out / stride
 		steps += absf(floorf(one.phase * 2.0) - floorf(before * 2.0))
-		if one.coasting > 0.0 and one.wait <= 0.0 and floorf(one.phase) > floorf(before):
+		if one.coasting > 0.0 and one.wait <= 0.0 and not _in_the_way(one) and floorf(one.phase) > floorf(before):
 			one.stopped = 0.0
 			one.stop_from = one.angle
 			one.phase = 0.0
@@ -156,9 +157,16 @@ func stand(angle: float) -> void:
 	for one: Runner in runners:
 		if one.free > 0.0:
 			one.stopped = 60.0
-			one.angle = angle + one.angle * 0.8 + 2.0
+			one.angle = angle + one.home * 0.8 + 2.0
+			if _in_the_way(one):
+				one.angle += 8.5
 			one.stop_from = one.angle
 			one.out = one.free
+
+
+## Nobody comes to rest before the gate that leads on.
+func _in_the_way(one: Runner) -> bool:
+	return one.free > 0.0 and one.free < 35.6 and absf(wrapf(one.angle - GATE_ON, -180.0, 180.0)) < 4.2
 
 
 func _rest(one: Runner, angle: float, delta: float) -> void:
@@ -221,7 +229,7 @@ func _process(_delta: float) -> void:
 			thick = 0.42
 		var light := glow * (1.0 if one.free > 0.0 else 0.45)
 		if one.free > 0.0:
-			light = maxf(light, smoothstep(32.6, 34.0, one.out) * smoothstep(0.62, 0.95, share) * 0.45)
+			light = maxf(light, smoothstep(32.6, 34.0, one.out) * smoothstep(0.62, 0.95, share) * 0.34)
 		var about := Color(frame, thick, light, one.seed)
 		var shape := 0
 		while shape < UP_TO.size() and off.length() > UP_TO[shape]:

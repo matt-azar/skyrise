@@ -24,7 +24,7 @@
 			"rock": "hotel_marble_white",
 			"second": "reststop_grass",
 			"tint": "#fdf6ea",
-			"bright": 1.12,
+			"bright": 1.0,
 			"meters": 2.6,
 			"shader": "res://game/props/finale/purgatorio/p83_track.gdshader",
 			"solid": false

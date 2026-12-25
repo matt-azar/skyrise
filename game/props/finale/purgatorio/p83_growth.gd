@@ -61,8 +61,10 @@ func _plant(grass: Array) -> void:
 			many.set_instance_custom_data(i, Color(tuft[5], tuft[6], tuft[7], dice.randf()))
 		var node := _show(many, materials[kind], middle)
 		node.visibility_range_end = LEAN_FROM
-		var lean := many.duplicate() as MultiMesh
-		lean.mesh = plain
+		var lean := _many(plain, tufts.size())
+		for i: int in tufts.size():
+			lean.set_instance_transform(i, many.get_instance_transform(i))
+			lean.set_instance_custom_data(i, many.get_instance_custom_data(i))
 		var far := _show(lean, materials[kind], middle)
 		far.visibility_range_begin = LEAN_FROM
 		far.visibility_range_end = 50.0
@@ -179,10 +181,10 @@ func _star() -> Mesh:
 	dice.seed = 3
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i: int in 11:
+	for i: int in 16:
 		var a := i * 2.4
-		var way := Vector3(cos(a), dice.randf_range(0.25, 1.8), sin(a)).normalized() * dice.randf_range(0.12, 0.19)
-		var side := way.cross(Vector3(0.3, 1, 0.2)).normalized() * 0.0095
+		var way := Vector3(cos(a), dice.randf_range(0.25, 1.8), sin(a)).normalized() * dice.randf_range(0.09, 0.15)
+		var side := way.cross(Vector3(0.3, 1, 0.2)).normalized() * 0.006
 		for corner: Array in [[-side, 0.0], [side, 0.0], [way, 1.0]]:
 			tool.set_uv(Vector2(0, corner[1]))
 			tool.set_normal(Vector3.UP)

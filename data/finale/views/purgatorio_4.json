@@ -120,6 +120,54 @@
 		"pitch": -1
 	},
 	{
+		"name": "purgatorio_4_dial",
+		"level": 83,
+		"finale": true,
+		"at": [
+			31.836,
+			1.67,
+			24.873
+		],
+		"yaw": 266,
+		"pitch": -16
+	},
+	{
+		"name": "purgatorio_4_spout",
+		"level": 83,
+		"finale": true,
+		"at": [
+			-0.27,
+			1.67,
+			-38.699
+		],
+		"yaw": 12.400000000000006,
+		"pitch": -8
+	},
+	{
+		"name": "purgatorio_4_shell",
+		"level": 83,
+		"finale": true,
+		"at": [
+			-33.905,
+			1.67,
+			6.898
+		],
+		"yaw": 253.5,
+		"pitch": -6
+	},
+	{
+		"name": "purgatorio_4_runner",
+		"level": 83,
+		"finale": true,
+		"at": [
+			-4.815,
+			1.67,
+			-34.263
+		],
+		"yaw": 216,
+		"pitch": 1
+	},
+	{
 		"name": "purgatorio_4_lip",
 		"level": 83,
 		"finale": true,
@@ -166,6 +214,34 @@
 		],
 		"yaw": 234,
 		"pitch": -22
+	},
+	{
+		"name": "purgatorio_4_ribbon",
+		"level": 83,
+		"finale": true,
+		"at": [
+			15.619,
+			1.67,
+			35.08
+		],
+		"yaw": 312,
+		"pitch": 1,
+		"act": [
+			"show_finish"
+		],
+		"wait": 1.2
+	},
+	{
+		"name": "purgatorio_4_looking",
+		"level": 83,
+		"finale": true,
+		"at": [
+			19.062,
+			1.67,
+			29.353
+		],
+		"yaw": 517,
+		"pitch": 1
 	},
 	{
 		"name": "purgatorio_4_moon",

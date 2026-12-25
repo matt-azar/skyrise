@@ -6,7 +6,7 @@ render_mode cull_disabled;
 #include "p83_runner.gdshaderinc"
 
 uniform vec3 color : source_color = vec3(0.92, 0.89, 0.84);
-uniform vec3 inner : source_color = vec3(1.0, 0.86, 0.62); // The light in them.
+uniform vec3 inner : source_color = vec3(1.0, 0.93, 0.80); // The light in them.
 uniform float roughness : hint_range(0.0, 1.0) = 0.5;
 
 varying vec3 at;
@@ -58,7 +58,7 @@ void fragment() {
 		vec3 dy = dFdy(at);
 		float u = cloth.x + 0.35 * sin(cloth.y * 5.0 + cloth.x * 1.3);
 		float height = (abs(fract(u) - 0.5) * 1.5 + abs(fract(u * 2.37 + 0.3) - 0.5) * 0.6) * smoothstep(0.0, 0.25, cloth.y);
-		height *= 0.028 * (1.0 - smoothstep(0.18, 0.5, fwidth(cloth.x) * 2.4));
+		height *= 0.024 * (1.0 - smoothstep(0.18, 0.5, fwidth(cloth.x) * 2.4));
 		vec3 r1 = cross(dy, normal);
 		vec3 r2 = cross(normal, dx);
 		float det = dot(dx, r1);
@@ -73,12 +73,13 @@ void fragment() {
 	vec2 out_ = normalize(at.xz); // The mountain hides what is behind it.
 	vec2 seen = vec2(p83_bars(at) * smoothstep(-0.3, 0.1, dot(out_, finale_key_a.xz)), smoothstep(-0.3, 0.1, dot(out_, finale_key_b.xz)));
 	vec3 light = finale_light(at, normal, mix(0.45, 1.0, open), seen, 0.22) + p83_bounce(at, normal) * mix(0.5, 1.0, open);
+	light *= mix(0.55, 1.12, dot(normal, normalize(vec3(out_.x, 0.9, out_.y))) * 0.5 + 0.5); // The mountain is dark behind them.
 	// Thin marble lets a low light through from behind.
 	float through = pow(max(dot(-view, finale_key_a.xyz), 0.0), 3.0) * seen.x * 0.35 + 0.0;
 	float edge = pow(1.0 - clamp(dot(normal, view), 0.0, 1.0), 2.5);
 	float spot = pow(max(dot(normal, normalize(view + finale_key_a.xyz)), 0.0), 40.0) * seen.x;
 	float moon = pow(max(dot(normal, normalize(view + finale_key_b.xyz)), 0.0), 30.0);
-	ALBEDO = stone * hollow;
+	ALBEDO = stone * hollow * 0.75;
 	NORMAL = normalize((VIEW_MATRIX * vec4(normal, 0.0)).xyz);
 	ROUGHNESS = roughness;
 	SPECULAR = 0.4;

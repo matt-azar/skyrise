@@ -49,7 +49,7 @@ def pine(name, seed, tall, lean):
     body, spine = limb(trunk, [0.24, 0.17, 0.135, 0.105, 0.07, 0.03], 12, seed)
     pieces, tufts = [body], []
     for i in range(11):
-        at = spine[int(len(spine) * (0.42 + 0.55 * i / 11))]
+        at = spine[int(len(spine) * (0.52 + 0.46 * i / 11))]
         around = i * 2.4 + dice.uniform(-0.4, 0.4)
         long = (1.7 - 0.09 * i) * dice.uniform(0.8, 1.15)
         out = np.array([np.cos(around) * long, 0.25 + 0.3 * dice.random(), np.sin(around) * long * 0.7 + 0.75 * lean * long])
@@ -125,7 +125,7 @@ def grass():
 if __name__ == "__main__":
     needles = {"p83_pine_a": pine("p83_pine_a", 1, 4.6, 1.0), "p83_pine_b": pine("p83_pine_b", 5, 3.7, 1.25), "p83_pine_c": pine("p83_pine_c", 9, 5.4, 0.8)}
     # Model, angle, how far out, how much it is turned from the way of the wind, and size.
-    pines = [["p83_pine_c", 79.5, 40.6, 8, 1.0], ["p83_pine_a", 84.5, 41.0, -14, 1.05], ["p83_pine_b", 88.5, 40.3, 12, 1.0], ["p83_pine_a", 93.5, 41.1, 24, 0.95], ["p83_pine_c", 98, 40.5, -6, 1.05], ["p83_pine_b", 103.5, 41.0, 6, 1.1],
+    pines = [["p83_pine_c", 79.5, 40.6, 8, 1.0], ["p83_pine_b", 83.8, 41.0, -14, 1.1], ["p83_pine_c", 87.2, 40.9, 12, 1.08], ["p83_pine_a", 94.6, 41.1, 24, 0.95], ["p83_pine_c", 98, 40.5, -6, 1.05], ["p83_pine_b", 103.5, 41.0, 6, 1.1],
              ["p83_pine_a", 108.0, 40.3, -10, 0.85]]
     path = ROOT / "data/finale/p83_growth.json"
     path.write_text(json.dumps({"pines": pines, "needles": needles, "grass": grass()}, separators=(",", ":")) + "\n")
