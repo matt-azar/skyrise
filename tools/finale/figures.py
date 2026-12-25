@@ -269,6 +269,7 @@ def carve(name, how):
             far, _ = cover.query(m.vertices + m.vertex_normals * GAP * 1.6)
             m.update_faces(~(far < 0.014)[m.faces].all(1))
             m.remove_unreferenced_vertices()
+    body.posed = posed # For things worn.
     for thing in how.get("add", []):
         added = thing(body)
         if added.volume < 0: # Inside out.
