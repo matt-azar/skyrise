@@ -615,12 +615,13 @@ SETS = {
 
 
 def cook(mesh, glow=0.0):
-    """Puts the shade into the colors and the roughness into the texture coordinates, at true size."""
+    """Puts the shade into the colors and the roughness into the texture coordinates, at true size.
+    A roughness of 2 or more is metal, and what is over 2 is how rough it is."""
     p, n, c, u, f = mesh.all()
     lit = np.where(c[:, :3] <= 0.04045, c[:, :3] / 12.92, ((np.clip(c[:, :3], 0, 1) + 0.055) / 1.055) ** 2.4)
     lit = lit * (0.42 + 0.58 * np.clip(u[:, :1], 0, 1))
     made = Mesh()
-    made.add(p / BIG, n, np.hstack([lit, np.full((len(p), 1), glow)]), np.stack([c[:, 3], np.zeros(len(p))], 1), f)
+    made.add(p / BIG, n, np.hstack([lit, np.full((len(p), 1), glow)]), np.stack([c[:, 3] % 2, c[:, 3] >= 2], 1).astype(float), f)
     return made
 
 

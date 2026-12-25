@@ -86,6 +86,8 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "basement_vault": [
+    "res://game/core/sculpted.gdshader",
+    "res://art/models/arcade_things/arcade_things.glb",
     "res://art/materials/hotel_linen.tres",
     "res://art/pictures/hotel/venice.jpg",
     "res://art/materials/basement_paint.tres",
@@ -595,6 +597,8 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "bowling": [
+    "res://game/core/sculpted.gdshader",
+    "res://art/models/arcade_things/arcade_things.glb",
     "res://art/models/CashRegister_01/CashRegister_01.gltf",
     "res://art/models/bowling/shoes.glb",
     "res://art/models/bowling/shoes.tres",
@@ -667,6 +671,8 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "theater": [
+    "res://game/core/sculpted.gdshader",
+    "res://art/models/arcade_things/arcade_things.glb",
     "res://game/theater/screen.gdshader",
     "res://art/sounds/loop_film_tail.ogg",
     "res://art/sounds/loop_projector.ogg",
@@ -787,6 +793,8 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "mall": [
+    "res://game/core/sculpted.gdshader",
+    "res://art/models/arcade_things/arcade_things.glb",
     "res://art/sounds/loop_water_tap.ogg",
     "res://art/fonts/terminal.ttf",
     "res://art/fonts/round.ttf",
@@ -2280,6 +2288,8 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "greenhouse": [
+    "res://game/core/sculpted.gdshader",
+    "res://art/models/mossy_rocks/mossy_rocks.glb",
     "res://art/sounds/loop_greenhouse_tree.ogg",
     "res://game/props/greenhouse/water.gdshader",
     "res://game/props/greenhouse/drift.gdshader",

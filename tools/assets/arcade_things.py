@@ -65,17 +65,17 @@ def birthday_cake():
 
 def stool():
     """A pedestal stool with a red vinyl cushion, 70 cm high."""
-    out, chrome, n = Mesh(), tone("c4c7ca"), 40
-    out.turned([[1.75, 0.0], [1.78, 0.03], [1.74, 0.1], [1.4, 0.18], [0.9, 0.3], [0.5, 0.55], [0.36, 0.95], [0.32, 1.4]], chrome, 0.18, n, sharp=False, rub=1.0)
-    out.turned([[0.29, 1.4], [0.29, 5.9]], chrome, 0.15, 16, sharp=False, rub=1.0)
-    out.turned([[0.36, 3.3], [0.38, 3.33], [0.38, 3.6], [0.29, 3.68]], chrome, 0.2, 16, sharp=False, rub=1.0)
+    out, chrome, n = Mesh(), tone("dadcde"), 40
+    out.turned([[1.75, 0.0], [1.78, 0.03], [1.74, 0.1], [1.4, 0.18], [0.9, 0.3], [0.5, 0.55], [0.36, 0.95], [0.32, 1.4]], chrome, 2.18, n, sharp=False)
+    out.turned([[0.29, 1.4], [0.29, 5.9]], chrome, 2.15, 16, sharp=False)
+    out.turned([[0.36, 3.3], [0.38, 3.33], [0.38, 3.6], [0.29, 3.68]], chrome, 2.2, 16, sharp=False)
     out.turned([[0.29, 5.75], [0.8, 5.95], [1.5, 6.02], [1.7, 6.06]], tone("2c2d30"), 0.5, n, sharp=False)
     ring = [(1.35 * math.sin(a), 2.3, 1.35 * math.cos(a)) for a in np.arange(33) / 32 * math.tau]
-    out.tube(ring, [0.085], chrome, 0.18, 8)
+    out.tube(ring, [0.085], chrome, 2.18, 8)
     for i in range(3):
         a = math.tau * i / 3
-        out.tube([(0.25 * math.sin(a), 2.12, 0.25 * math.cos(a)), (1.33 * math.sin(a), 2.29, 1.33 * math.cos(a))], [0.06], chrome, 0.18, 6)
-    out.turned([[1.7, 6.04], [1.83, 6.05], [1.86, 6.1], [1.84, 6.15], [1.86, 6.2], [1.84, 6.25], [1.86, 6.3], [1.82, 6.36], [1.76, 6.37]], chrome, 0.16, n, sharp=False, rub=1.0)
+        out.tube([(0.25 * math.sin(a), 2.12, 0.25 * math.cos(a)), (1.33 * math.sin(a), 2.29, 1.33 * math.cos(a))], [0.06], chrome, 2.18, 6)
+    out.turned([[1.7, 6.04], [1.83, 6.05], [1.86, 6.1], [1.84, 6.15], [1.86, 6.2], [1.84, 6.25], [1.86, 6.3], [1.82, 6.36], [1.76, 6.37]], chrome, 2.16, n, sharp=False)
     red, rows, tones = tone("b3322c"), [], []
     for r, y in ((1.8, 6.35), (1.86, 6.44), (1.85, 6.6), (1.78, 6.76), (1.7, 6.82), (1.66, 6.8), (1.4, 6.9), (0.9, 6.96), (0.4, 6.95), (0.14, 6.9), (0.0, 6.89)):
         rows.append([(r * math.sin(a), y - 0.02 * abs(math.sin(a * 4)) * (0.3 < r < 1.6), r * math.cos(a)) for a in np.arange(n) / n * math.tau])
