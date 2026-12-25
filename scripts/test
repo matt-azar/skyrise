@@ -12,6 +12,7 @@
 # with how long each test took.
 set -euo pipefail
 source "$(dirname "$(readlink -f "$0")")/common.sh"
+take_turn "test $*"
 room
 import_project
 work="$(mktemp -d)"
