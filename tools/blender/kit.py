@@ -25,6 +25,8 @@ from mathutils import Euler, Matrix, Vector, noise
 from mathutils.bvhtree import BVHTree
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from paints import right_paints
 
 
 def start():
@@ -416,6 +418,7 @@ def export(path, nodes, baked=False, lods=True):
         thing.select_set(True)
     bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", use_selection=True, export_apply=True, export_vertex_color="ACTIVE",
                               export_all_vertex_colors=False, export_animations=False, export_yup=True, export_image_format="NONE")
+    right_paints(path)
     _import_file(path, sorted({m.name for t in kept for m in t.data.materials}), baked, lods)
     return kept
 
