@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Pictures things by themselves, evenly lit. Works without a graphics card. Needs Pillow.
+#   scripts/gallery FLOOR [TEXT,TEXT]     Each kind of prop on a floor, or those with TEXT in their name,
+#                                         on sheets with their names, counts, sizes and triangles, in out/gallery/FLOOR/
+#   scripts/gallery --models NAME...      Models from art/models, front and back, in out/gallery/models.png
+set -euo pipefail
+source "$(dirname "$(readlink -f "$0")")/common.sh"
+[[ $# -ge 1 ]] || { echo "Usage: scripts/gallery FLOOR [TEXT,TEXT] | --models NAME..." >&2; exit 2; }
+isolate
+import_project
+mkdir -p "$root/out" && touch "$root/out/.gdignore"
+draw() { # Size, then what to tell Godot. A game stuck for five minutes is ended.
+	local size="$1"
+	shift
+	timeout -k 5 "${SKYRISE_PICTURE_LIMIT:-300}" xvfb-run -a -s "-screen 0 ${size}x24" "$godot" --path "$root" --audio-driver Dummy --resolution "$size" "$@"
+}
+if [[ "$1" == --models ]]; then
+	shift
+	work="$(mktemp -d)"
+	trap 'rm -r "$work"' EXIT
+	paths=()
+	for name in "$@"; do
+		for end in "$name/$name.gltf" "$name/$name.glb" "$name.gltf" "$name.glb"; do
+			[[ -e "$root/art/models/$end" ]] && { paths+=("res://art/models/$end"); break; }
+		done
+	done
+	draw 480x480 --script res://game/dev/model_pictures.gd -- --out="$work" --models="$(IFS=,; echo "${paths[*]}")" 2>&1 | grep -E "^model|ERROR" || true
+	python3 "$root/tools/gallery_sheets.py" --models "$work" "$root/out/gallery"
+	exit
+fi
+out="$root/out/gallery/$1"
+mkdir -p "$out"
+level="$(python3 -c 'import json, sys
+print(next(s["level"] for s in json.load(open(sys.argv[1]))["stops"] if s["floor"] == sys.argv[2]))' "$root/data/building.json" "$1")"
+draw 360x360 -- --new --level="$level" --quick --gallery="$out" ${2:+--only="$2"} >"$out/log.txt" 2>&1 || true
+python3 "$root/tools/gallery_sheets.py" "$1" "$out"

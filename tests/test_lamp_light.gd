@@ -49,6 +49,10 @@ func test_the_grid_is_as_bright_as_the_lamp() -> void:
 
 func test_lamps_come_and_go_with_the_graphics() -> void:
 	await start_on(30)
+	for level: int in [39, 28, 52, 74]: # A changed floor has no baked light until its next bake.
+		if not game.floors.find_children("*", "LightmapGI", true, false).is_empty():
+			break
+		await game.floors.load_floor(level)
 	var lamps := LampLight.lamps_of(game.floors.floor_root)
 	var layers := lamps.map(func(lamp: Light3D) -> int: return lamp.layers)
 	var before := Settings.graphics

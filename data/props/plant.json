@@ -804,47 +804,16 @@
       {"size": [2.44, 1.175, 0.1905], "at": [0, 0, 0], "material": "#a5a9a8 r0.3 m0.8", "radius": 0.01, "solid": false, "shape": "tube", "points": [[1.22, 1.065, 0.0953], [1.22, 1.175, -0.0953]], "sides": 5},
       {"size": [0.08, 0.95, 0.08], "at": [0.1, 0.645, 0], "material": "#b8893e r0.28 m0.85", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"}
     ]},
-    "plant_toolboard": {"merge": true, "boxes": [
+    "plant_toolboard": {"merge": true, "models": [{"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [-1.05, 0.83, 0.03], "scale": 0.75}, {"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [-0.9, 0.81, 0.03], "scale": 0.85}, {"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [-0.75, 0.79, 0.03], "scale": 0.95}, {"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [-0.6, 0.77, 0.03], "scale": 1.05}, {"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [-0.45, 0.75, 0.03], "scale": 1.15}, {"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [-0.3, 0.73, 0.03], "scale": 1.25}, {"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [-0.15, 0.71, 0.03], "scale": 1.35}, {"scene": "res://art/models/cross_pein_hammer/cross_pein_hammer.gltf", "at": [0.05, 0.62, 0.055], "scale": 1.1}, {"scene": "res://art/models/cross_pein_hammer/cross_pein_hammer.gltf", "at": [0.22, 0.62, 0.055], "scale": 1.25}, {"scene": "res://art/models/cross_pein_hammer/cross_pein_hammer.gltf", "at": [0.39, 0.62, 0.055], "scale": 1.4}, {"scene": "res://art/models/cross_pein_hammer/cross_pein_hammer.gltf", "at": [0.56, 0.62, 0.055], "scale": 1.55}, {"scene": "res://art/models/handsaw_wood/handsaw_wood.gltf", "at": [0.45, 0.17, 0.055], "turn": [0, 90, 0]}], "boxes": [
       {"size": [2.4, 1.2, 0.03], "at": [0, 0, 0.015], "material": "#30473c r0.7", "solid": false},
       {"size": [2.5, 0.05, 0.06], "at": [0, 1.2, 0.03], "material": "#5b3a22 r0.6", "solid": false},
       {"size": [2.5, 0.05, 0.06], "at": [0, -0.05, 0.03], "material": "#5b3a22 r0.6", "solid": false},
-      {"size": [0.03, 0.3, 0.015], "at": [-1.05, 0.75, 0.045], "material": "#a5a9a8 r0.3 m0.8", "solid": false},
-      {"size": [0.075, 0.015, 0.075], "at": [-1.05, 0.7325, 0.045], "material": "#a5a9a8 r0.3 m0.8", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.075, 0.015, 0.075], "at": [-1.05, 1.0525, 0.045], "material": "#a5a9a8 r0.3 m0.8", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.03, 0.35, 0.015], "at": [-0.92, 0.7, 0.045], "material": "#a5a9a8 r0.3 m0.8", "solid": false},
-      {"size": [0.08, 0.015, 0.08], "at": [-0.92, 0.6825, 0.045], "material": "#a5a9a8 r0.3 m0.8", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.08, 0.015, 0.08], "at": [-0.92, 1.0525, 0.045], "material": "#a5a9a8 r0.3 m0.8", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.03, 0.4, 0.015], "at": [-0.79, 0.65, 0.045], "material": "#a5a9a8 r0.3 m0.8", "solid": false},
-      {"size": [0.085, 0.015, 0.085], "at": [-0.79, 0.6325, 0.045], "material": "#a5a9a8 r0.3 m0.8", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.085, 0.015, 0.085], "at": [-0.79, 1.0525, 0.045], "material": "#a5a9a8 r0.3 m0.8", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.03, 0.45, 0.015], "at": [-0.66, 0.6, 0.045], "material": "#a5a9a8 r0.3 m0.8", "solid": false},
-      {"size": [0.09, 0.015, 0.09], "at": [-0.66, 0.5825, 0.045], "material": "#a5a9a8 r0.3 m0.8", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.09, 0.015, 0.09], "at": [-0.66, 1.0525, 0.045], "material": "#a5a9a8 r0.3 m0.8", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.03, 0.5, 0.015], "at": [-0.53, 0.55, 0.045], "material": "#a5a9a8 r0.3 m0.8", "solid": false},
-      {"size": [0.095, 0.015, 0.095], "at": [-0.53, 0.5325, 0.045], "material": "#a5a9a8 r0.3 m0.8", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.095, 0.015, 0.095], "at": [-0.53, 1.0525, 0.045], "material": "#a5a9a8 r0.3 m0.8", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.03, 0.55, 0.015], "at": [-0.4, 0.5, 0.045], "material": "#a5a9a8 r0.3 m0.8", "solid": false},
-      {"size": [0.1, 0.015, 0.1], "at": [-0.4, 0.4825, 0.045], "material": "#a5a9a8 r0.3 m0.8", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.1, 0.015, 0.1], "at": [-0.4, 1.0525, 0.045], "material": "#a5a9a8 r0.3 m0.8", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.03, 0.6, 0.015], "at": [-0.27, 0.45, 0.045], "material": "#a5a9a8 r0.3 m0.8", "solid": false},
-      {"size": [0.105, 0.015, 0.105], "at": [-0.27, 0.4325, 0.045], "material": "#a5a9a8 r0.3 m0.8", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.105, 0.015, 0.105], "at": [-0.27, 1.0525, 0.045], "material": "#a5a9a8 r0.3 m0.8", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.03, 0.3, 0.03], "at": [0.05, 0.45, 0.05], "material": "#5b3a22 r0.6", "solid": false, "shape": "cylinder"},
-      {"size": [0.13, 0.05, 0.05], "at": [0.05, 0.75, 0.05], "material": "#54585a r0.5 m0.6", "solid": false},
-      {"size": [0.03, 0.3, 0.03], "at": [0.21, 0.45, 0.05], "material": "#5b3a22 r0.6", "solid": false, "shape": "cylinder"},
-      {"size": [0.13, 0.06, 0.05], "at": [0.21, 0.75, 0.05], "material": "#54585a r0.5 m0.6", "solid": false},
-      {"size": [0.03, 0.3, 0.03], "at": [0.37, 0.45, 0.05], "material": "#5b3a22 r0.6", "solid": false, "shape": "cylinder"},
-      {"size": [0.13, 0.07, 0.05], "at": [0.37, 0.75, 0.05], "material": "#54585a r0.5 m0.6", "solid": false},
-      {"size": [0.03, 0.3, 0.03], "at": [0.53, 0.45, 0.05], "material": "#5b3a22 r0.6", "solid": false, "shape": "cylinder"},
-      {"size": [0.13, 0.08, 0.05], "at": [0.53, 0.75, 0.05], "material": "#54585a r0.5 m0.6", "solid": false},
       {"size": [0.04, 0.14, 0.04], "at": [0.75, 0.9, 0.05], "material": "#8a2d1c r0.55", "solid": false, "shape": "cylinder"},
       {"size": [0.012, 0.25, 0.012], "at": [0.75, 0.65, 0.05], "material": "#a5a9a8 r0.3 m0.8", "solid": false, "shape": "cylinder"},
       {"size": [0.04, 0.14, 0.04], "at": [0.9, 0.9, 0.05], "material": "#8a2d1c r0.55", "solid": false, "shape": "cylinder"},
       {"size": [0.012, 0.25, 0.012], "at": [0.9, 0.65, 0.05], "material": "#a5a9a8 r0.3 m0.8", "solid": false, "shape": "cylinder"},
       {"size": [0.04, 0.14, 0.04], "at": [1.05, 0.9, 0.05], "material": "#8a2d1c r0.55", "solid": false, "shape": "cylinder"},
-      {"size": [0.012, 0.25, 0.012], "at": [1.05, 0.65, 0.05], "material": "#a5a9a8 r0.3 m0.8", "solid": false, "shape": "cylinder"},
-      {"size": [1.4, 0.16, 0.01], "at": [0.3, 0.12, 0.05], "material": "#a5a9a8 r0.3 m0.8", "solid": false, "shape": "prism", "points": [[0, 0], [0.7, 0.03], [0.7, 0.1], [0, 0.16]]},
-      {"size": [0.14, 0.16, 0.03], "at": [0.26, 0.12, 0.05], "material": "#5b3a22 r0.6", "solid": false}
+      {"size": [0.012, 0.25, 0.012], "at": [1.05, 0.65, 0.05], "material": "#a5a9a8 r0.3 m0.8", "solid": false, "shape": "cylinder"}
     ]},
     "plant_line_shaft": {"merge": true, "script": "res://game/props/basement/plant/line_shaft.gd", "boxes": [
       {"size": [0.12, 0.75, 0.12], "at": [-6, -0.05, 0], "material": "#1d4537 r0.32", "solid": false},
@@ -860,7 +829,7 @@
       {"size": [0.24, 0.22, 0.2], "at": [6, -0.12, 0], "material": "plant_enamel", "solid": false},
       {"size": [0.4, 0.04, 0.3], "at": [6, 0.68, 0], "material": "#1d4537 r0.32", "solid": false}
     ]},
-    "plant_shelves": {"merge": true, "boxes": [
+    "plant_shelves": {"merge": true, "models": [{"scene": "res://art/models/basement_can_green/basement_can_green.gltf", "at": [-0.8, 1.28, 0.05], "turn": [0, -40, 0]}, {"scene": "res://art/models/basement_can_red/basement_can_red.gltf", "at": [-0.6, 1.28, 0.05], "turn": [0, -17, 0]}, {"scene": "res://art/models/basement_can_iron/basement_can_iron.gltf", "at": [-0.4, 1.28, 0.05], "turn": [0, 6, 0]}, {"scene": "res://art/models/basement_can_ochre/basement_can_ochre.gltf", "at": [-0.2, 1.28, 0.05], "turn": [0, 29, 0]}, {"scene": "res://art/models/basement_can_green/basement_can_green.gltf", "at": [0, 1.28, 0.05], "turn": [0, 52, 0]}], "boxes": [
       {"size": [2, 2.2, 0.5], "at": [0, 0, 0], "material": "none"},
       {"size": [0.05, 2.2, 0.05], "at": [-0.98, 0, -0.22], "material": "plant_enamel", "solid": false},
       {"size": [0.05, 2.2, 0.05], "at": [-0.98, 0, 0.22], "material": "plant_enamel", "solid": false},
@@ -879,11 +848,6 @@
       {"size": [0.3, 0.08, 0.3], "at": [-0.45, 0.85, 0], "material": "#a5a9a8 r0.3 m0.8", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
       {"size": [0.5, 0.3, 0.34], "at": [0.1, 0.73, 0], "material": "#7d6038 r0.8", "solid": false},
       {"size": [0.34, 0.22, 0.3], "at": [0.7, 0.73, 0], "material": "#151716 r0.42", "solid": false},
-      {"size": [0.16, 0.22, 0.16], "at": [-0.8, 1.28, 0.05], "material": "#1d4537 r0.32", "solid": false, "shape": "cylinder"},
-      {"size": [0.16, 0.22, 0.16], "at": [-0.6, 1.28, 0.05], "material": "#8a2d1c r0.55", "solid": false, "shape": "cylinder"},
-      {"size": [0.16, 0.22, 0.16], "at": [-0.4, 1.28, 0.05], "material": "#151716 r0.42", "solid": false, "shape": "cylinder"},
-      {"size": [0.16, 0.22, 0.16], "at": [-0.2, 1.28, 0.05], "material": "#8a7a45 r0.6", "solid": false, "shape": "cylinder"},
-      {"size": [0.16, 0.22, 0.16], "at": [0, 1.28, 0.05], "material": "#1d4537 r0.32", "solid": false, "shape": "cylinder"},
       {"size": [0.6, 0.28, 0.32], "at": [0.6, 1.28, 0], "material": "#6b4a2c r0.8", "solid": false},
       {"size": [0.9, 0.16, 0.3], "at": [-0.4, 1.83, 0], "material": "#8d8364 r0.9", "solid": false},
       {"size": [0.34, 0.1, 0.34], "at": [0.55, 1.95, 0], "material": "#9a5a35 r0.35 m0.7", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
@@ -1121,15 +1085,7 @@
       {"size": [0.08, 0.7, 0.08], "at": [0, 0, 0], "material": "#151716 r0.42", "solid": false, "shape": "cylinder"},
       {"size": [0.5, 0.04, 0.5], "at": [0, 0, 0], "material": "#151716 r0.42", "solid": false, "shape": "cylinder"}
     ]},
-    "plant_mess_things": {"merge": true, "boxes": [
-      {"size": [0.24, 0.015, 0.24], "at": [-0.7, 0.765, 0.2], "material": "#e6e2d4 r0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.075, 0.09, 0.075], "at": [-0.5, 0.765, 0.15], "material": "#e6e2d4 r0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.24, 0.015, 0.24], "at": [0.1, 0.765, -0.25], "material": "#e6e2d4 r0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.075, 0.09, 0.075], "at": [0.3, 0.765, -0.3], "material": "#e6e2d4 r0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.24, 0.015, 0.24], "at": [0.75, 0.765, 0.22], "material": "#e6e2d4 r0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.075, 0.09, 0.075], "at": [0.95, 0.765, 0.17], "material": "#e6e2d4 r0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.07, 0.13, 0.07], "at": [0, 0.765, 0.05], "material": "#8d2a1c r0.4", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.12, 0.05], "at": [-0.15, 0.765, 0], "material": "#d8cfb4 r0.4", "solid": false, "shape": "cylinder"},
+    "plant_mess_things": {"merge": true, "models": [{"scene": "res://art/models/basement_plate/basement_plate.gltf", "at": [-0.7, 0.765, 0.2]}, {"scene": "res://art/models/basement_mug_white/basement_mug_white.gltf", "at": [-0.5, 0.765, 0.15], "turn": [0, -62.99999999999999, 0]}, {"scene": "res://art/models/basement_plate/basement_plate.gltf", "at": [0.1, 0.765, -0.25]}, {"scene": "res://art/models/basement_mug_blue/basement_mug_blue.gltf", "at": [0.3, 0.765, -0.3], "turn": [0, 9.0, 0]}, {"scene": "res://art/models/basement_plate/basement_plate.gltf", "at": [0.75, 0.765, 0.22]}, {"scene": "res://art/models/basement_mug_white/basement_mug_white.gltf", "at": [0.95, 0.765, 0.17], "turn": [0, 67.5, 0]}, {"scene": "res://art/models/basement_thermos_red/basement_thermos_red.gltf", "at": [0, 0.765, 0.05], "scale": 0.7}, {"scene": "res://art/models/basement_mug_green/basement_mug_green.gltf", "at": [-0.15, 0.765, 0], "turn": [0, 160, 0]}], "boxes": [
       {"size": [0.3, 0.004, 0.4], "at": [-0.35, 0.766, -0.2], "material": "#ddd5c0 r0.9", "turn": [0, 20, 0], "solid": false}
     ]},
     "plant_icebox": {"merge": true, "script": "res://game/props/basement/plant/cupboard.gd", "boxes": [
@@ -1144,19 +1100,13 @@
       {"size": [0.54, 0.004, 0.34], "at": [-0.5, 0.912, 0.02], "material": "#3b3d3a r0.3", "solid": false},
       {"size": [0.05, 0.005, 0.05], "at": [-0.5, 0.915, 0.02], "material": "#a5a9a8 r0.3 m0.8", "solid": false, "shape": "cylinder"}
     ]},
-    "plant_bunk": {"merge": true, "script": "res://game/props/basement/plant/bunk.gd", "seats": [{"at": [0.3, 0.42, 0.2], "size": [1.2, 1.1, 0.5]}], "boxes": [
+    "plant_bunk": {"merge": true, "script": "res://game/props/basement/plant/bunk.gd", "models": [{"scene": "res://art/models/basement_bedding_olive/basement_bedding_olive.gltf", "at": [0, 0.455, 0]}, {"scene": "res://art/models/basement_bedding_gray/basement_bedding_gray.gltf", "at": [0, 1.355, 0]}], "seats": [{"at": [0.3, 0.42, 0.2], "size": [1.2, 1.1, 0.5]}], "boxes": [
       {"size": [0.05, 1.75, 0.05], "at": [-1, 0, -0.42], "material": "plant_enamel"},
       {"size": [0.05, 1.75, 0.05], "at": [-1, 0, 0.42], "material": "plant_enamel"},
       {"size": [0.05, 1.75, 0.05], "at": [1, 0, -0.42], "material": "plant_enamel"},
       {"size": [0.05, 1.75, 0.05], "at": [1, 0, 0.42], "material": "plant_enamel"},
       {"size": [2, 0.06, 0.84], "at": [0, 0.4, 0], "material": "plant_enamel"},
-      {"size": [1.94, 0.12, 0.8], "at": [0, 0.46, 0], "material": "#cfc7b0 r0.9", "radius": 0.04, "solid": false},
-      {"size": [1.3, 0.05, 0.84], "at": [0.3, 0.56, 0], "material": "#4a4a3c r0.95", "radius": 0.02, "solid": false},
-      {"size": [0.36, 0.1, 0.56], "at": [-0.76, 0.57, 0], "material": "#ddd6c2 r0.9", "radius": 0.045, "solid": false},
       {"size": [2, 0.06, 0.84], "at": [0, 1.3, 0], "material": "plant_enamel"},
-      {"size": [1.94, 0.12, 0.8], "at": [0, 1.36, 0], "material": "#cfc7b0 r0.9", "radius": 0.04, "solid": false},
-      {"size": [1.3, 0.05, 0.84], "at": [0.3, 1.46, 0], "material": "#4a4a3c r0.95", "radius": 0.02, "solid": false},
-      {"size": [0.36, 0.1, 0.56], "at": [-0.76, 1.47, 0], "material": "#ddd6c2 r0.9", "radius": 0.045, "solid": false},
       {"size": [2, 0.03, 0.03], "at": [0, 1.7, -0.42], "material": "#1d4537 r0.32", "solid": false},
       {"size": [2, 0.03, 0.03], "at": [0, 1.7, 0.42], "material": "#1d4537 r0.32", "solid": false}
     ]},
@@ -1313,17 +1263,11 @@
       {"size": [3.06, 0.03, 0.66], "at": [0, 0.79, 0], "material": "#b8893e r0.28 m0.85", "solid": false},
       {"size": [3.1, 0.1, 0.5], "at": [0, 0, 0], "material": "#151716 r0.42", "solid": false}
     ]},
-    "plant_fire_buckets": {"merge": true, "boxes": [
+    "plant_fire_buckets": {"merge": true, "models": [{"scene": "res://art/models/basement_fire_bucket/basement_fire_bucket.gltf", "at": [-0.42, 0.84, 0.155], "turn": [0, -12.6, 0]}, {"scene": "res://art/models/basement_fire_bucket/basement_fire_bucket.gltf", "at": [0, 0.84, 0.155]}, {"scene": "res://art/models/basement_fire_bucket/basement_fire_bucket.gltf", "at": [0.42, 0.84, 0.155], "turn": [0, 12.6, 0]}], "boxes": [
       {"size": [1.3, 0.1, 0.04], "at": [0, 1.2, 0.02], "material": "#7a1d14 r0.5", "solid": false},
-      {"size": [0.28, 0.26, 0.28], "at": [-0.42, 0.82, 0.17], "material": "#9a2015 r0.4", "solid": false, "shape": "lathe", "points": [[0.1, 0], [0.14, 0.26], [0.13, 0.26], [0.09, 0.02], [0, 0.02]], "sides": 16},
-      {"size": [1.1, 1.2, 0.34], "at": [0, 0, 0], "material": "#a5a9a8 r0.3 m0.8", "radius": 0.006, "solid": false, "shape": "tube", "points": [[-0.55, 1.06, 0.17], [-0.42, 1.2, 0.1], [-0.29, 1.06, 0.17]], "sides": 8},
-      {"size": [0.24, 0.02, 0.24], "at": [-0.42, 1.02, 0.17], "material": "#a08c62 r1", "solid": false, "shape": "cylinder"},
-      {"size": [0.28, 0.26, 0.28], "at": [0, 0.82, 0.17], "material": "#9a2015 r0.4", "solid": false, "shape": "lathe", "points": [[0.1, 0], [0.14, 0.26], [0.13, 0.26], [0.09, 0.02], [0, 0.02]], "sides": 16},
-      {"size": [0.26, 1.2, 0.34], "at": [0, 0, 0], "material": "#a5a9a8 r0.3 m0.8", "radius": 0.006, "solid": false, "shape": "tube", "points": [[-0.13, 1.06, 0.17], [0, 1.2, 0.1], [0.13, 1.06, 0.17]], "sides": 8},
-      {"size": [0.24, 0.02, 0.24], "at": [0, 1.02, 0.17], "material": "#a08c62 r1", "solid": false, "shape": "cylinder"},
-      {"size": [0.28, 0.26, 0.28], "at": [0.42, 0.82, 0.17], "material": "#9a2015 r0.4", "solid": false, "shape": "lathe", "points": [[0.1, 0], [0.14, 0.26], [0.13, 0.26], [0.09, 0.02], [0, 0.02]], "sides": 16},
-      {"size": [1.1, 1.2, 0.34], "at": [0, 0, 0], "material": "#a5a9a8 r0.3 m0.8", "radius": 0.006, "solid": false, "shape": "tube", "points": [[0.29, 1.06, 0.17], [0.42, 1.2, 0.1], [0.55, 1.06, 0.17]], "sides": 8},
-      {"size": [0.24, 0.02, 0.24], "at": [0.42, 1.02, 0.17], "material": "#a08c62 r1", "solid": false, "shape": "cylinder"}
+      {"size": [0.01, 0.03, 0.28], "at": [-0.42, 1.215, 0.03], "material": "#a5a9a8 r0.3 m0.8", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0, 0.12], [0, 0.03, 0.14]], "sides": 8},
+      {"size": [0.01, 0.03, 0.28], "at": [0, 1.215, 0.03], "material": "#a5a9a8 r0.3 m0.8", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0, 0.12], [0, 0.03, 0.14]], "sides": 8},
+      {"size": [0.01, 0.03, 0.28], "at": [0.42, 1.215, 0.03], "material": "#a5a9a8 r0.3 m0.8", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0, 0.12], [0, 0.03, 0.14]], "sides": 8}
     ]},
     "plant_guard": {"merge": true, "boxes": [
       {"size": [2, 1, 0.08], "at": [0, 0, 0], "material": "none"},
@@ -1387,38 +1331,14 @@
       {"size": [0.5, 1.32, 0.6], "at": [0, 0, 0], "material": "#1d4537 r0.32"},
       {"size": [0.52, 0.03, 0.62], "at": [0, 1.32, 0], "material": "#b8893e r0.28 m0.85", "solid": false}
     ]},
-    "plant_coats": {"merge": true, "boxes": [
+    "plant_coats": {"merge": true, "models": [{"scene": "res://art/models/basement_coat_black/basement_coat_black.gltf", "at": [-1.1, 1.735, 0.1], "turn": [0, -4, 0]}, {"scene": "res://art/models/basement_coat_navy/basement_coat_navy.gltf", "at": [-0.66, 1.735, 0.1], "turn": [0, 3, 0]}, {"scene": "res://art/models/basement_coat_brown/basement_coat_brown.gltf", "at": [0.22, 1.735, 0.1], "turn": [0, -1, 0]}, {"scene": "res://art/models/basement_coat_green/basement_coat_green.gltf", "at": [1.1, 1.735, 0.1], "turn": [0, 4, 0]}, {"scene": "res://art/models/basement_boots_black/basement_boots_black.gltf", "at": [-1.03, 0, 0.18], "turn": [0, -6, 0]}, {"scene": "res://art/models/basement_boots_black/basement_boots_black.gltf", "at": [-0.43, 0, 0.18], "turn": [0, 5, 0]}, {"scene": "res://art/models/basement_boots_black/basement_boots_black.gltf", "at": [-0.03, 0, 0.18], "turn": [0, 3, 0]}, {"scene": "res://art/models/basement_boots_black/basement_boots_black.gltf", "at": [0.57, 0, 0.18], "turn": [0, 1, 0]}], "boxes": [
       {"size": [2.6, 0.14, 0.03], "at": [0, 1.68, 0.02], "material": "#5b3a22 r0.6", "solid": false},
       {"size": [0.02, 0.1, 0.02], "at": [-1.1, 1.69, 0.08], "material": "#b8893e r0.28 m0.85", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
       {"size": [0.02, 0.1, 0.02], "at": [-0.66, 1.69, 0.08], "material": "#b8893e r0.28 m0.85", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
       {"size": [0.02, 0.1, 0.02], "at": [-0.22, 1.69, 0.08], "material": "#b8893e r0.28 m0.85", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
       {"size": [0.02, 0.1, 0.02], "at": [0.22, 1.69, 0.08], "material": "#b8893e r0.28 m0.85", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
       {"size": [0.02, 0.1, 0.02], "at": [0.66, 1.69, 0.08], "material": "#b8893e r0.28 m0.85", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.02, 0.1, 0.02], "at": [1.1, 1.69, 0.08], "material": "#b8893e r0.28 m0.85", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.44, 1.72, 0.44], "at": [-1.1, 0, 0.1], "material": "#3a3a30 r0.95", "solid": false, "shape": "lathe", "points": [[0, 0.72], [0.22, 0.72], [0.19, 1.3], [0.16, 1.62], [0.04, 1.72]], "sides": 10},
-      {"size": [0.24, 0.1, 0.28], "at": [-1.1, 1.8, 0.14], "material": "#3a3a30 r0.95", "solid": false, "shape": "sphere", "sides": 12},
-      {"size": [0.44, 1.72, 0.44], "at": [-0.66, 0, 0.1], "material": "#26303c r0.95", "solid": false, "shape": "lathe", "points": [[0, 0.72], [0.22, 0.72], [0.19, 1.3], [0.16, 1.62], [0.04, 1.72]], "sides": 10},
-      {"size": [0.24, 0.1, 0.28], "at": [-0.66, 1.8, 0.14], "material": "#26303c r0.95", "solid": false, "shape": "sphere", "sides": 12},
-      {"size": [0.44, 1.72, 0.44], "at": [0.22, 0, 0.1], "material": "#4a3524 r0.95", "solid": false, "shape": "lathe", "points": [[0, 0.72], [0.22, 0.72], [0.19, 1.3], [0.16, 1.62], [0.04, 1.72]], "sides": 10},
-      {"size": [0.24, 0.1, 0.28], "at": [0.22, 1.8, 0.14], "material": "#4a3524 r0.95", "solid": false, "shape": "sphere", "sides": 12},
-      {"size": [0.44, 1.72, 0.44], "at": [1.1, 0, 0.1], "material": "#2d3a30 r0.95", "solid": false, "shape": "lathe", "points": [[0, 0.72], [0.22, 0.72], [0.19, 1.3], [0.16, 1.62], [0.04, 1.72]], "sides": 10},
-      {"size": [0.24, 0.1, 0.28], "at": [1.1, 1.8, 0.14], "material": "#2d3a30 r0.95", "solid": false, "shape": "sphere", "sides": 12},
-      {"size": [0.1, 0.26, 0.1], "at": [-1.1, 0, 0.14], "material": "#151716 r0.42", "solid": false},
-      {"size": [0.1, 0.09, 0.26], "at": [-1.1, 0, 0.22], "material": "#151716 r0.42", "solid": false},
-      {"size": [0.1, 0.26, 0.1], "at": [-0.97, 0, 0.14], "material": "#151716 r0.42", "solid": false},
-      {"size": [0.1, 0.09, 0.26], "at": [-0.97, 0, 0.22], "material": "#151716 r0.42", "solid": false},
-      {"size": [0.1, 0.26, 0.1], "at": [-0.5, 0, 0.14], "material": "#151716 r0.42", "solid": false},
-      {"size": [0.1, 0.09, 0.26], "at": [-0.5, 0, 0.22], "material": "#151716 r0.42", "solid": false},
-      {"size": [0.1, 0.26, 0.1], "at": [-0.37, 0, 0.14], "material": "#151716 r0.42", "solid": false},
-      {"size": [0.1, 0.09, 0.26], "at": [-0.37, 0, 0.22], "material": "#151716 r0.42", "solid": false},
-      {"size": [0.1, 0.26, 0.1], "at": [-0.1, 0, 0.14], "material": "#151716 r0.42", "solid": false},
-      {"size": [0.1, 0.09, 0.26], "at": [-0.1, 0, 0.22], "material": "#151716 r0.42", "solid": false},
-      {"size": [0.1, 0.26, 0.1], "at": [0.03, 0, 0.14], "material": "#151716 r0.42", "solid": false},
-      {"size": [0.1, 0.09, 0.26], "at": [0.03, 0, 0.22], "material": "#151716 r0.42", "solid": false},
-      {"size": [0.1, 0.26, 0.1], "at": [0.5, 0, 0.14], "material": "#151716 r0.42", "solid": false},
-      {"size": [0.1, 0.09, 0.26], "at": [0.5, 0, 0.22], "material": "#151716 r0.42", "solid": false},
-      {"size": [0.1, 0.26, 0.1], "at": [0.63, 0, 0.14], "material": "#151716 r0.42", "solid": false},
-      {"size": [0.1, 0.09, 0.26], "at": [0.63, 0, 0.22], "material": "#151716 r0.42", "solid": false}
+      {"size": [0.02, 0.1, 0.02], "at": [1.1, 1.69, 0.08], "material": "#b8893e r0.28 m0.85", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"}
     ]},
     "plant_forge": {"merge": true, "script": "res://game/props/basement/plant/forge.gd", "boxes": [
       {"size": [1.7, 0.84, 1.2], "at": [0, 0, 0], "material": "basement_brick"},

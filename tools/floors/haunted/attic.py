@@ -28,22 +28,10 @@ def timber():
 
 
 def trunk():
-    out = [s(0.94, 0.04, 0.54, 0, 0.03, 0, "#4a2f1c r0.7")]
-    for z in (-0.255, 0.255):
-        out.append(s(0.94, 0.4, 0.03, 0, 0.06, z, "#4a2f1c r0.7"))
-    for x in (-0.455, 0.455):
-        out.append(s(0.03, 0.4, 0.48, x, 0.06, 0, "#4a2f1c r0.7"))
-        out.append(tube([[0, 0, -0.08], [0.03 if x > 0 else -0.03, -0.03, -0.05], [0.03 if x > 0 else -0.03, -0.03, 0.05], [0, 0, 0.08]], 0.01, "#2a1a10 r0.7", x * 1.04, 0.3, 0))
-    for x in (-0.46, -0.16, 0.16, 0.46):
-        out.append(b(0.045, 0.42, 0.012, x, 0.05, 0.274, WOOD))
-        out.append(b(0.045, 0.42, 0.012, x, 0.05, -0.274, WOOD))
-    for x in (-0.462, 0.462):
-        for z in (-0.262, 0.262):
-            for y in (0.04, 0.4):
-                out.append(b(0.06, 0.07, 0.06, x, y, z, BRASS, r=0.01))
-    out.append(b(0.12, 0.1, 0.014, 0, 0.34, 0.278, BRASS, r=0.004))
-    out.append(cyl(0.018, 0.012, 0, 0.375, 0.287, "#0c0a08 r1", turn=[90, 0, 0]))
-    out += [cyl(0.05, 0.03, x, 0, z, "#1c1410 r0.6") for x in (-0.4, 0.4) for z in (-0.2, 0.2)]
+    """Solid like a trunk, so that something can stand in it. The model and trunk.gd's lid are what is seen."""
+    out = [hit(0.94, 0.04, 0.54, 0, 0.03, 0)]
+    out += [hit(0.94, 0.4, 0.03, 0, 0.06, z) for z in (-0.255, 0.255)]
+    out += [hit(0.03, 0.4, 0.48, x, 0.06, 0) for x in (-0.455, 0.455)]
     return out
 
 
@@ -242,7 +230,7 @@ def carton(w, h, d):
 
 PROPS = {
     "haunted_attic_timber": prop(timber()),
-    "haunted_attic_trunk": prop(trunk(), script="haunted/attic/trunk"),
+    "haunted_attic_trunk": prop(trunk(), models=[model("haunted_trunk", only=["Base"])], script="haunted/attic/trunk"),
     "haunted_attic_mirror": prop(mirror(), script="haunted/attic/mirror"),
     "haunted_attic_phono_table": prop(phono_table()),
     "haunted_attic_phonograph": prop([], script="haunted/attic/phonograph"),
@@ -314,17 +302,17 @@ PLACED = [
     P3("attic_rope_label", "document", 9.5, 7.86, 180, y=0.62, text="haunted_attic/rope", standing=True),
     # The passage behind the stairs.
     P3("attic_rocker", "haunted_attic_rocker", 11.35, -4.25, -25),
-    P3("attic_trunk_letters", "haunted_attic_trunk", 11.6, -2.1, -90, holds="letters", hide="#3a3a2c r0.7"),
-    P3("attic_trunk_nest", "haunted_attic_trunk", -10.6, 14.45, 180, holds="nest", hide="#5a3a22 r0.7"),
+    P3("attic_trunk_letters", "haunted_attic_trunk", 11.6, -2.1, -90, holds="letters", hide="#3a3a2c"),
+    P3("attic_trunk_nest", "haunted_attic_trunk", -10.6, 14.45, 180, holds="nest", hide="#5a3a22"),
     P3("attic_boxes_c", "haunted_attic_box_small", 11.7, 1.0, -84),
-    P3("attic_trunk_keepsakes", "haunted_attic_trunk", 7.55, 8.5, 180, holds="keepsakes", hide="#2c2a34 r0.7"),
+    P3("attic_trunk_keepsakes", "haunted_attic_trunk", 7.55, 8.5, 180, holds="keepsakes", hide="#2c2a34"),
     # The maze, with a den in it.
     P3("attic_stack_front", "haunted_attic_stack_front", -7.0, 6.75),
     P3("attic_stack_back", "haunted_attic_stack_back", -7.75, 8.42, 180),
     P3("attic_stack_side", "haunted_attic_stack_side", -11.45, 6.6),
     P3("attic_den", "haunted_attic_den", -11.15, 8.1, 90),
     P3("attic_den_candle", "haunted_house_candle", -10.75, 8.55, height=0.05),
-    P3("attic_trunk_moon", "haunted_attic_trunk", -5.35, 8.5, 180, holds="moon", hide="#26303e r0.7"),
+    P3("attic_trunk_moon", "haunted_attic_trunk", -5.35, 8.5, 180, holds="moon", hide="#26303e"),
     P3("attic_chimney", "haunted_attic_chimney", -2.75, 8.0, 180),
     P3("attic_crates", "haunted_attic_stack_crates", -7.9, 2.35),
     P3("attic_box_low", "haunted_attic_box", 7.45, 2.3, 8),

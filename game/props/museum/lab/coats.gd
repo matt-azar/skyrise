@@ -17,8 +17,8 @@ func _ready() -> void:
 		rounded(Vector3(0.085, 0.065, 0.045), 0.018, Vector3(side, 0, 0), "#c9d8b0 r0.1 a0.55", _goggles)
 	tube([Vector3(-0.085, 0, 0), Vector3(-0.06, 0.1, -0.03), Vector3(0, 0.16, -0.04), Vector3(0.06, 0.1, -0.03), Vector3(0.085, 0, 0)], 0.006, "#22221f r0.8", _goggles)
 	_coat = pivot(Vector3(0.25, 0, 0))
-	part(_make_coat(3.0), Vector3(0, 1.66, 0.08), _coat)
-	var spare := part(_make_coat(0.0), Vector3(-0.4, 1.66, 0.08))
+	part(Sculpted.mesh("hung_coats", "lab_coat"), Vector3(0, 1.68, 0.1), _coat)
+	var spare := part(Sculpted.mesh("hung_coats", "lab_coat"), Vector3(-0.4, 1.68, 0.1))
 	spare.rotation.y = 0.15
 	_take.append(handle("", Vector3(0.2, 0.3, 0.14), Vector3(0.62, 1.54, 0.08), func(_player: Player) -> void:
 		goggles = not goggles
@@ -66,28 +66,3 @@ func _show() -> void:
 	elif not goggles and _tint != null:
 		_tint.queue_free()
 		_tint = null
-
-
-func _make_coat(phase: float) -> ArrayMesh:
-	var tool := SurfaceTool.new()
-	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	const ROWS := 14
-	const TURNS := 30
-	for i: int in ROWS + 1:
-		var fall := float(i) / ROWS
-		var wide := lerpf(0.15, 0.21, smoothstep(0.0, 0.1, fall)) + fall * 0.03
-		for j: int in TURNS + 1:
-			var turn := TAU * j / TURNS
-			var fold := 1.0 + 0.16 * fall * sin(turn * 7.0 + phase) + 0.06 * fall * sin(turn * 11.0)
-			tool.add_vertex(Vector3(cos(turn) * wide * fold, -fall * 1.02, sin(turn) * (0.035 + 0.03 * fall) * fold))
-	for i: int in ROWS:
-		for j: int in TURNS:
-			var a := i * (TURNS + 1) + j
-			var b := a + TURNS + 1
-			for index: int in [a, a + 1, b, b, a + 1, b + 1]:
-				tool.add_index(index)
-	tool.generate_normals()
-	var cloth := (Blocks.material("#e9e6dc r0.95") as StandardMaterial3D).duplicate() as StandardMaterial3D
-	cloth.cull_mode = BaseMaterial3D.CULL_DISABLED
-	tool.set_material(cloth)
-	return tool.commit()

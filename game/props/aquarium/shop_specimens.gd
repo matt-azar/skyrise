@@ -17,6 +17,7 @@ func _ready() -> void:
 	var glass := ShopMesh.rough(0.55)
 	var lids := ShopMesh.rough(0.5)
 	var inside := ShopMesh.rough(0.42)
+	var animals: Dictionary[String, Array] = {}
 	var list: Array[Array] = []
 	_labels = ShopPrint.paper(0.1)
 	var random := RandomNumberGenerator.new()
@@ -38,7 +39,12 @@ func _ready() -> void:
 				continue
 			var kind := random.randi() % 9
 			_jar(glass, lids, at, wide, tall, random.randf())
-			_specimen(inside, kind, at, wide, tall, random.randf_range(-0.6, 0.6))
+			var turn := random.randf_range(-0.6, 0.6)
+			var animal := _animal(kind, at, wide, tall, turn)
+			if animal.is_empty():
+				_specimen(inside, kind, at, wide, tall, turn)
+			else:
+				animals.get_or_add(animal[0], []).append(animal[1])
 			var cell := _numbers.size() % (GRID.x * GRID.y)
 			_numbers.append("%d\n%s" % [number + 23, LATIN[(kind * 3 + i) % LATIN.size()]])
 			list.append([ShopKit.place(at + Vector3(0, tall * 0.3, wide + 0.0008)), Vector2(minf(wide * 1.05, 0.075), 0.042), _cell(cell)])
@@ -47,6 +53,10 @@ func _ready() -> void:
 	pane.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	part(lids.commit(ShopMesh.finish(0.3, 0.5)), Vector3.ZERO)
 	part(inside.commit(ShopMesh.finish(0.55)), Vector3.ZERO)
+	for id: String in animals:
+		var places: Array[Transform3D] = []
+		places.assign(animals[id])
+		add_child(Sculpted.crowd("aquarium_sea_things", id, places))
 	part(ShopKit.sheets(list, _labels), Vector3.ZERO)
 	ShopPrint.onto(_labels, ShopPrint.page(Vector2(GRID) * Vector2(170, 96), Color("e6dcc0"), func(on: Control) -> void:
 		for i: int in _numbers.size():
@@ -85,17 +95,23 @@ static func _jar(glass: ShopMesh, lids: ShopMesh, at: Vector3, wide: float, tall
 	lids.turned([Vector2(wide * 0.86, 0), Vector2(wide * 0.9, 0.004), Vector2(wide * 0.9, 0.018), Vector2(wide * 0.5, 0.026), Vector2(0, 0.028)], at + Vector3(0, tall * 0.95, 0), Color("8a6a3a") if hue < 0.6 else Color("2a2a28"), 16)
 
 
-static func _specimen(mesh: ShopMesh, kind: int, at: Vector3, wide: float, tall: float, turn: float) -> void:
-	var pale := Color("e6d8b4")
-	var pink := Color("d9a890")
+## The animals that tools/assets/sea_things.py shapes: which one, and where it hangs in its jar.
+static func _animal(kind: int, at: Vector3, wide: float, tall: float, turn: float) -> Array:
 	var middle := at + Vector3(0, tall * 0.45, 0)
 	var face := Basis(Vector3.UP, turn)
+	var down := face * Basis(Vector3.RIGHT, PI / 2.0) # Head down.
 	match kind:
-		0: # A small fish, head down.
-			var long := tall * 0.3
-			mesh.limb([middle + Vector3(0, -long, 0), middle + Vector3(0, -long * 0.6, 0), middle, middle + Vector3(0.002, long * 0.6, 0), middle + Vector3(0.004, long * 0.75, 0), middle + Vector3(0.006, long * 1.05, 0)],
-					[Vector2(0.003, 0.003), Vector2(0.013, 0.008), Vector2(0.018, 0.01), Vector2(0.006, 0.004), Vector2(0.006, 0.003), Vector2(0.018, 0.002)] as Array[Vector2], pale, 8, face.x)
-			mesh.ball(Vector3.ONE * 0.007, middle + Vector3(0, -long * 0.7, 0) + face.z * 0.007, Color("201a14"), Vector3.ZERO, 6)
+		0: return ["small_fish", Transform3D(down * Basis.from_scale(Vector3.ONE * tall * 5.4), middle)]
+		2: return ["squid", Transform3D(down * Basis.from_scale(Vector3.ONE * tall * 4.6), middle)]
+		3: return ["sea_star", Transform3D(face * Basis.from_scale(Vector3.ONE * wide * 10.6), middle)]
+		4: return ["seahorse", Transform3D(face, middle)]
+		7: return ["crab", Transform3D(face * Basis.from_scale(Vector3.ONE * wide * 13.0), middle)]
+	return []
+
+
+static func _specimen(mesh: ShopMesh, kind: int, at: Vector3, wide: float, tall: float, turn: float) -> void:
+	var pink := Color("d9a890")
+	match kind:
 		1: # Something long, coiled.
 			var path: Array[Vector3] = []
 			var girths: Array[Vector2] = []
@@ -104,22 +120,6 @@ static func _specimen(mesh: ShopMesh, kind: int, at: Vector3, wide: float, tall:
 				path.append(at + Vector3(cos(angle) * wide * 0.6, 0.02 + tall * 0.03 * i, sin(angle) * wide * 0.6))
 				girths.append(Vector2.ONE * 0.0055 * sin((i + 1) / 23.0 * PI) + Vector2.ONE * 0.001)
 			mesh.limb(path, girths, pink, 6)
-		2: # A squid.
-			mesh.limb([middle + Vector3(0, tall * 0.3, 0), middle + Vector3(0, tall * 0.2, 0), middle, middle + Vector3(0, -tall * 0.06, 0)], [Vector2.ONE * 0.002, Vector2.ONE * 0.013, Vector2.ONE * 0.016, Vector2.ONE * 0.011] as Array[Vector2], pink, 9)
-			mesh.cut(PackedVector2Array([Vector2(0, 0.03), Vector2(0.026, 0.0), Vector2(0, -0.024), Vector2(-0.026, 0.0)]), 0.002, Transform3D(face, middle + Vector3(0, tall * 0.21, 0)), pink)
-			mesh.ball(Vector3.ONE * 0.022, middle + Vector3(0, -tall * 0.08, 0), pink, Vector3.ZERO, 8)
-			for i: int in 7:
-				var way := Vector3(sin(TAU * i / 7.0), 0, cos(TAU * i / 7.0))
-				mesh.limb([middle + Vector3(0, -tall * 0.1, 0) + way * 0.007, middle + Vector3(0, -tall * 0.24, 0) + way * 0.018, middle + Vector3(0, -tall * 0.36, 0) + way * (0.01 + 0.012 * (i % 2))], [Vector2.ONE * 0.0035, Vector2.ONE * 0.0022, Vector2.ONE * 0.0008] as Array[Vector2], pink, 4)
-		3: # A starfish on the glass.
-			for i: int in 5:
-				var way := face * Vector3(sin(TAU * i / 5.0), cos(TAU * i / 5.0), 0)
-				mesh.limb([middle, middle + way * wide * 0.4, middle + way * wide * 0.8], [Vector2(0.013, 0.007), Vector2(0.009, 0.005), Vector2(0.002, 0.002)] as Array[Vector2], Color("c98a5a"), 6, face * Vector3(cos(TAU * i / 5.0), -sin(TAU * i / 5.0), 0))
-		4: # A seahorse.
-			var path: Array[Vector3] = []
-			for point: Vector2 in [Vector2(0.021, 0.036), Vector2(0.008, 0.041), Vector2(-0.003, 0.034), Vector2(-0.002, 0.02), Vector2(0.006, 0.0), Vector2(0.0, -0.022), Vector2(-0.007, -0.04), Vector2(0.003, -0.05), Vector2(0.008, -0.042)]:
-				path.append(middle + face * Vector3(point.x, point.y, 0) * 1.35)
-			mesh.limb(path, [Vector2.ONE * 0.003, Vector2.ONE * 0.007, Vector2.ONE * 0.0055, Vector2.ONE * 0.008, Vector2.ONE * 0.0115, Vector2.ONE * 0.007, Vector2.ONE * 0.0038, Vector2.ONE * 0.0024, Vector2.ONE * 0.001] as Array[Vector2], pale, 7, face.z)
 		5: # A branch of coral.
 			for i: int in 7:
 				var way := Vector3(sin(i * 2.4) * 0.6, 1.0, cos(i * 2.4) * 0.5).normalized()
@@ -131,13 +131,6 @@ static func _specimen(mesh: ShopMesh, kind: int, at: Vector3, wide: float, tall:
 				var angle := i * 2.4
 				var off := wide * 0.62 * sqrt(fmod(i * 0.37, 1.0))
 				mesh.ball(Vector3.ONE * 0.02, at + Vector3(cos(angle) * off, 0.014 + 0.012 * (i / 4), sin(angle) * off), Color("efe2c4") if i != 7 else Color("8a9a94"), Vector3.ZERO, 6)
-		7: # A crab, seen from above.
-			mesh.ball(Vector3(0.056, 0.042, 0.022), middle, Color("b9633e"), Vector3(0, turn, 0), 10)
-			for side: float in [-1.0, 1.0]:
-				for i: int in 4:
-					var from := middle + face * Vector3(side * 0.024, 0.008 - i * 0.009, 0)
-					mesh.rod([from, from + face * Vector3(side * 0.02, 0.008 - i * 0.006, 0.004), from + face * Vector3(side * 0.028, -0.008 - i * 0.007, 0.0)], 0.0022, Color("b9633e"), 4)
-				mesh.limb([middle + face * Vector3(side * 0.022, 0.014, 0), middle + face * Vector3(side * 0.034, 0.034, 0), middle + face * Vector3(side * 0.018, 0.05, 0)], [Vector2.ONE * 0.004, Vector2(0.009, 0.006), Vector2.ONE * 0.002] as Array[Vector2], Color("b9633e"), 6)
 		8: # Weed, standing up.
 			for i: int in 5:
 				var way := Vector3(sin(i * 1.26), 0, cos(i * 1.26)) * wide * 0.4
@@ -152,12 +145,20 @@ static func make_jar(which: int, home: Node) -> Node3D:
 	var inside := ShopMesh.new()
 	_jar(glass, lids, Vector3.ZERO, 0.062, 0.21, 0.3 * which)
 	if which != 2:
-		_specimen(inside, [4, 3, 0, 2][which], Vector3.ZERO, 0.062, 0.21, 0.2)
+		var animal := _animal([4, 3, 0, 2][which], Vector3.ZERO, 0.062, 0.21, 0.2)
+		var body := MeshInstance3D.new()
+		body.mesh = Sculpted.mesh("aquarium_sea_things", animal[0])
+		body.transform = animal[1]
+		body.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+		root.add_child(body)
 		if which == 1: # One arm too many.
 			inside.limb([Vector3(0, 0.0945, 0), Vector3(0.012, 0.062, 0.012), Vector3(0.03, 0.05, 0.024)], [Vector2(0.01, 0.006), Vector2(0.007, 0.005), Vector2(0.002, 0.002)] as Array[Vector2], Color("c98a5a"), 6)
 	else:
 		inside.turned([Vector2(0.058, 0.004), Vector2(0.05, 0.012), Vector2(0.02, 0.009), Vector2(0, 0.013)], Vector3.ZERO, Color("cdbb8c"), 14) # Only sand.
-	for made: ArrayMesh in [inside.commit(ShopMesh.finish(0.55)), lids.commit(ShopMesh.finish(0.3, 0.5)), glass.commit(_glass())]:
+	var meshes: Array[ArrayMesh] = [lids.commit(ShopMesh.finish(0.3, 0.5)), glass.commit(_glass())]
+	if which in [1, 2]:
+		meshes.push_front(inside.commit(ShopMesh.finish(0.55)))
+	for made: ArrayMesh in meshes:
 		var node := MeshInstance3D.new()
 		node.mesh = made
 		node.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC

@@ -360,22 +360,12 @@
       {"size": [0.5, 0.12, 0.3], "at": [0, 0.06, 0.38], "material": "#f1ece0 r0.35", "radius": 0.02},
       {"size": [0.46, 0.006, 0.26], "at": [0, 0.18, 0.38], "material": "gym_rubber", "solid": false}
     ]},
-    "gym_training_towels": {"merge": true, "script": "res://game/props/gym/training_towels.gd", "boxes": [
+    "gym_training_towels": {"merge": true, "script": "res://game/props/gym/training_towels.gd", "models": [{"scene": "res://art/models/gym_towels/gym_towels.gltf", "at": [0, 0, 0], "only": ["Training"]}], "boxes": [
       {"size": [1, 0.04, 0.38], "at": [0, 0.88, 0], "material": "maple", "radius": 0.01},
       {"size": [1, 0.04, 0.38], "at": [0, 0.42, 0], "material": "maple", "radius": 0.01},
       {"size": [1, 0.03, 0.012], "at": [0, 0.885, 0.19], "material": "#f2b632 r0.5", "solid": false},
       {"size": [0.05, 0.88, 0.34], "at": [-0.46, 0, 0], "material": "#f1ece0 r0.35", "radius": 0.012, "solid": false},
       {"size": [0.05, 0.88, 0.34], "at": [0.46, 0, 0], "material": "#f1ece0 r0.35", "radius": 0.012, "solid": false},
-      {"size": [0.34, 0.05, 0.26], "at": [-0.22, 0.46, 0], "material": "#f1ece0 r0.5", "radius": 0.02, "solid": false},
-      {"size": [0.035, 0.051, 0.262], "at": [-0.12, 0.46, 0], "material": "#f2b632 r0.5", "radius": 0.02, "solid": false},
-      {"size": [0.34, 0.05, 0.26], "at": [-0.22, 0.512, 0], "material": "#f1ece0 r0.5", "radius": 0.02, "solid": false},
-      {"size": [0.035, 0.051, 0.262], "at": [-0.12, 0.512, 0], "material": "#e4572e r0.5", "radius": 0.02, "solid": false},
-      {"size": [0.34, 0.05, 0.26], "at": [-0.22, 0.564, 0], "material": "#f1ece0 r0.5", "radius": 0.02, "solid": false},
-      {"size": [0.035, 0.051, 0.262], "at": [-0.12, 0.564, 0], "material": "#1f57b8 r0.5", "radius": 0.02, "solid": false},
-      {"size": [0.34, 0.05, 0.26], "at": [-0.22, 0.616, 0], "material": "#f1ece0 r0.5", "radius": 0.02, "solid": false},
-      {"size": [0.035, 0.051, 0.262], "at": [-0.12, 0.616, 0], "material": "#3f8f5f r0.5", "radius": 0.02, "solid": false},
-      {"size": [0.34, 0.05, 0.26], "at": [-0.22, 0.668, 0], "material": "#f1ece0 r0.5", "radius": 0.02, "solid": false},
-      {"size": [0.035, 0.051, 0.262], "at": [-0.12, 0.668, 0], "material": "#7fb9e0 r0.5", "radius": 0.02, "solid": false},
       {"size": [0.32, 0.24, 0.32], "at": [0.24, 0.46, 0], "material": "#cfd2d6 r0.26 m0.5", "solid": false, "shape": "lathe", "points": [[0, 0], [0.13, 0], [0.16, 0.24], [0.15, 0.24], [0.12, 0.01], [0, 0.01]]},
       {"size": [1, 0.9, 0.38], "at": [0, 0, 0], "material": "none"}
     ]},

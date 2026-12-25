@@ -6,7 +6,7 @@ const COOK := 9.0
 var _basket: Node3D
 var _use: Interactable
 var _oil: AudioStreamPlayer3D
-var _fries: Array[Node3D] = []
+var _skin := StandardMaterial3D.new()
 var _down := false
 var _cooked := 0.0
 
@@ -19,10 +19,13 @@ func _ready() -> void:
 		tube([Vector3(-0.13 + i * 0.043, 0.06, -0.16), Vector3(-0.13 + i * 0.043, -0.06, -0.15), Vector3(-0.13 + i * 0.043, -0.06, 0.15), Vector3(-0.13 + i * 0.043, 0.06, 0.16)], 0.002, "chrome", _basket)
 	tube([Vector3(-0.14, 0.06, -0.16), Vector3(0.14, 0.06, -0.16), Vector3(0.14, 0.06, 0.16), Vector3(-0.14, 0.06, 0.16), Vector3(-0.14, 0.06, -0.16)], 0.004, "chrome", _basket)
 	tube([Vector3(0, 0.06, 0.16), Vector3(0, 0.1, 0.24), Vector3(0, 0.11, 0.36)], 0.011, "#202226 r0.5", _basket)
+	_skin.vertex_color_use_as_albedo = true
+	_skin.roughness = 0.6
+	_tint()
 	for i: int in 34:
-		var fry := box(Vector3(0.009, 0.009, 0.08), Vector3(sin(i * 5.1) * 0.1, -0.045 + 0.012 * (i % 5), cos(i * 3.7) * 0.1), "#f4e0a8 r0.7", _basket)
-		fry.rotation.y = i * 1.3
-		_fries.append(fry)
+		var fry := part(FoodCourt.piece("Fry"), Vector3(sin(i * 5.1) * 0.08, -0.048 + 0.011 * (i % 5), cos(i * 3.7) * 0.085), _basket)
+		fry.rotation = Vector3(PI / 2.0 + 0.12 * sin(i * 2.0), i * 1.3, 0)
+		fry.material_override = _skin
 	_oil = loop("loop_sizzle", Vector3(0, 0.9, 0), -8.0, 14.0)
 	_use = handle("Lower the basket", Vector3(0.42, 0.4, 0.5), Vector3(0, 1.0, 0.1), _press)
 
@@ -64,8 +67,4 @@ func _process(delta: float) -> void:
 
 
 func _tint() -> void:
-	var skin := StandardMaterial3D.new()
-	skin.albedo_color = Color("f4e0a8").lerp(Color("e0a038"), clampf(_cooked / COOK, 0, 1)).lerp(Color("3a2010"), clampf(_cooked / COOK - 1.5, 0, 1))
-	skin.roughness = 0.6
-	for fry: Node3D in _fries:
-		(fry as MeshInstance3D).material_override = skin
+	_skin.albedo_color = Color("fff6dc").lerp(Color("ffd890"), clampf(_cooked / COOK, 0, 1)).lerp(Color("4a2c18"), clampf(_cooked / COOK - 1.5, 0, 1))

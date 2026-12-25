@@ -104,10 +104,11 @@ static func glove_mesh() -> Mesh:
 
 static func shoe_mesh() -> Mesh:
 	if not _meshes.has("shoe"):
-		var tool := SurfaceTool.new()
-		tool.append_from(Shapes.loose(Shapes.prism(PackedVector2Array([Vector2(-0.12, 0), Vector2(-0.02, 0.0), Vector2(0.06, 0.05), Vector2(0.09, 0.05), Vector2(0.1, 0), Vector2(0.12, 0), Vector2(0.12, 0.1), Vector2(0.06, 0.085), Vector2(-0.03, 0.03), Vector2(-0.11, 0.022)]), 0.06, null)), 0, Transform3D(Basis(Vector3.UP, PI / 2.0), Vector3.ZERO))
-		tool.set_material(Blocks.material(GOLD))
-		_meshes["shoe"] = tool.commit()
+		var made := (load("res://art/models/costume_pump_shoe/costume_pump_shoe.gltf") as PackedScene).instantiate()
+		var shoe := (made.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).mesh.duplicate() as Mesh
+		shoe.surface_set_material(0, TintedModel.painted(shoe.surface_get_material(0) as StandardMaterial3D, GOLD))
+		made.free()
+		_meshes["shoe"] = shoe
 	return _meshes["shoe"]
 
 

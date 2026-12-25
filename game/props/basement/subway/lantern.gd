@@ -3,6 +3,7 @@ extends Prop
 ## A trackman's oil lantern on a hook. Take it into the tunnel: it needs no power.
 
 const ID := &"subway_lantern"
+const MODEL := preload("res://art/models/basement_lantern_red/basement_lantern_red.gltf")
 
 var _shown: Node3D
 var _handle: Interactable
@@ -57,19 +58,7 @@ static func held() -> Held:
 
 
 static func build(parent: Node3D, lit: bool) -> void:
-	const PAINT := "#7a2018 r0.45 m0.2"
-	var tool := SurfaceTool.new()
-	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var body := Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.075, 0), Vector2(0.075, 0.055), Vector2(0.045, 0.075), Vector2(0.045, 0.085), Vector2(0, 0.085)]), null, 16)
-	tool.append_from(body, 0, Transform3D.IDENTITY)
-	tool.append_from(Shapes.lathe(PackedVector2Array([Vector2(0.048, 0), Vector2(0.048, 0.02), Vector2(0.03, 0.05), Vector2(0, 0.055)]), null, 16), 0, Transform3D(Basis.IDENTITY, Vector3(0, 0.215, 0)))
-	for side: float in [-1.0, 1.0]:
-		tool.append_from(Shapes.tube(PackedVector3Array([Vector3(side * 0.07, 0.04, 0), Vector3(side * 0.078, 0.14, 0), Vector3(side * 0.045, 0.24, 0)]), 0.006, null, 6), 0, Transform3D.IDENTITY)
-	tool.append_from(Shapes.tube(PackedVector3Array([Vector3(-0.05, 0.24, 0), Vector3(-0.04, 0.34, 0), Vector3(0, 0.37, 0), Vector3(0.04, 0.34, 0), Vector3(0.05, 0.24, 0)]), 0.004, null, 6), 0, Transform3D.IDENTITY)
-	tool.set_material(Blocks.material(PAINT))
-	var frame := MeshInstance3D.new()
-	frame.mesh = tool.commit()
-	parent.add_child(frame)
+	parent.add_child(MODEL.instantiate())
 	var globe := MeshInstance3D.new()
 	globe.mesh = Shapes.lathe(PackedVector2Array([Vector2(0.036, 0), Vector2(0.055, 0.05), Vector2(0.05, 0.1), Vector2(0.036, 0.13)]), Blocks.material("glass"), 16)
 	globe.position.y = 0.085

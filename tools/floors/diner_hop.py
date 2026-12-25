@@ -117,16 +117,12 @@ add("newsbox", [s(0.42, 0.5, 0.36, 0, 0.36, 0, CHERRY, r=0.02), s(0.42, 0.46, 0.
 add("bicycle", [], "bicycle")
 
 
-def planter(seed):
+def planter():
     q = [s(0.62, 0.36, 0.46, 0, 0.03, -0.34, CREAM, r=0.08), s(0.62, 0.36, 0.46, 0, 0.03, 0.34, CREAM, r=0.08), b(0.64, 0.05, 1.18, 0, 0.35, 0, STEEL, r=0.02), b(0.56, 0.012, 1.08, 0, 0.395, 0, "#33261c r0.98"), b(0.56, 0.34, 0.5, 0, 0.03, 0, TURQUOISE)]
-    for i in range(26):
-        z, x = (-0.42 if i % 2 else 0.42) + 0.07 * math.sin(i * 2.6 + seed), 0.13 * math.sin(i * 1.9 + seed)
-        h = 0.34 + 0.3 * abs(math.sin(i * 3.1 + seed))
-        q.append(prism([[-0.012, 0], [0.012, 0], [0.026, h * 0.45], [0, h], [-0.026, h * 0.45]], 0.006, x, 0.38, z, LEAF if i % 3 else "#6d9a4e r0.6", turn=[24 * math.sin(i * 1.3), i * 47 % 360, 24 * math.cos(i * 2.1)]))
     return q
 
 
-add("planter", planter(1), lods=True)
+add("planter", planter(), lods=True, models=[model("snake_plant", 0.03 * k, 0.385, z, 70 * i, 1.1 - 0.12 * (i % 2)) for i, (z, k) in enumerate(((-0.42, 1), (-0.14, -2), (0.15, 2), (0.43, -1)))])
 
 # The snack bar
 add("counter", [s(2.7, 0.94, 0.42, 0, 0.06, -0.02, TURQUOISE, r=0.02), s(2.6, 0.06, 0.36, 0, 0, -0.02, DARK), s(2.76, 0.045, 0.54, 0, 1.0, 0, FORMICA, r=0.014), b(2.77, 0.024, 0.55, 0, 1.01, 0, CHROME, r=0.01),

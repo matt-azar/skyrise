@@ -12,11 +12,7 @@ func _ready() -> void:
 	handle("Look at the flour", Vector3(0.7, 0.05, 0.4), PATCH + Vector3(0, 0.02, 0), func(_by: Player) -> void: Captions.say(self, "The table is floured for pastry."))
 	# A loaf, and a knife stuck in the board.
 	var loaf := Vector3(-0.62, TOP + 0.04, 0.12)
-	var bread := rounded(Vector3(0.24, 0.1, 0.115), 0.045, loaf + Vector3(0, 0.05, 0), "#8a5a2c r0.9")
-	bread.rotation.y = 0.2
-	for i: int in 4:
-		var cut := rounded(Vector3(0.012, 0.012, 0.09), 0.005, loaf + Vector3(-0.07 + 0.045 * i, 0.097, 0), "#d8bc8c r1")
-		cut.rotation.y = 0.55
+	art_model("food_loaf", loaf, self).rotation.y = 0.2
 	var knife := pivot(loaf + Vector3(0.19, 0, 0.0))
 	knife.rotation.z = -0.35
 	HotelFood.box(knife, Vector3(0.028, 0.13, 0.002), Vector3(0, 0.06, 0), "haunted_silver")

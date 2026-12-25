@@ -1,14 +1,17 @@
 [gd_scene format=3]
-; built from ae518912c2a928afedaf97f97c548438 as a7dda2dfd6f9a58d030a789195580f9a
+; built from b7d4a27523146f5170e91d61e79d5424 as 26fb48c53d34413abf46d47c0fdc7ca4
 
-[ext_resource type="Script" path="res://game/props/haunted/table/sack.gd" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/haunted_sack/haunted_sack.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/haunted/table/sack.gd" id="ext_2"]
 
 [sub_resource type="BoxShape3D" id="box_1"]
 size = Vector3(0.4, 0.5, 0.4)
 
 [node name="HauntedTableKitchenSack" type="StaticBody3D" unique_id=1087796237]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 
 [node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 shape = SubResource("box_1")
+
+[node name="HauntedSack1" parent="." unique_id=1395263870 instance=ExtResource("ext_1")]

@@ -65,8 +65,7 @@ def chair():
 
 def table(d):
     """A round table under two cloths that fall to the floor. The top is at 0.76."""
-    r = d / 2
-    return prop([lathe([[r - 0.02, 0.0], [r - 0.045, 0.3], [r - 0.012, 0.66], [r, 0.7], [r - 0.012, 0.715], [0, 0.72]], 0, 0.04, 0, LINEN, sides=28), hit(d - 0.12, 0.76, d - 0.12, 0, 0, 0)], merge=True, lods=True)
+    return prop([hit(d - 0.12, 0.76, d - 0.12, 0, 0, 0)], [model(f"table_cloth_{round(d * 100)}")])
 
 
 def sconce():

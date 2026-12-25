@@ -107,6 +107,24 @@ static func _curve(x: float, y: float, z: float) -> Vector3:
 	return Vector3(x, y, z + x * x / 6.8)
 
 
+## Outlines over the straight part that carries the label: how wide against the body, and how
+## high from its top (0) to where the neck begins (1).
+const SHAPES: Array[Array] = [
+	[[0.985, 0.08], [0.9, 0.3], [0.7, 0.58], [0.45, 0.82]],
+	[[0.9, 0.05], [0.66, 0.3], [0.46, 0.6], [0.36, 0.9]],
+	[[0.99, 0.2], [0.93, 0.42], [0.78, 0.62], [0.5, 0.76]],
+	[[0.95, 0.03], [0.9, 0.1], [0.55, 0.42], [0.4, 0.8]],
+]
+
+
+static func _shape(which: int, wide: float, tall: float, neck: float) -> Array[Vector2]:
+	var points: Array[Vector2] = [Vector2(0, 0), Vector2(wide * 0.94, 0), Vector2(wide, 0.006), Vector2(wide, tall)]
+	for at: Array in SHAPES[which]:
+		points.append(Vector2(maxf(wide * float(at[0]), 0.0132), lerpf(tall, neck, float(at[1]))))
+	points.append_array([Vector2(0.0132, neck + 0.008), Vector2(0.0125, neck + 0.036), Vector2(0.0155, neck + 0.04), Vector2(0.0155, neck + 0.048), Vector2(0, neck + 0.05)])
+	return points
+
+
 func _build_bottles() -> void:
 	var bottles: Array = CasinoLoungeDrink.data().bottles
 	for i: int in bottles.size():
@@ -116,7 +134,7 @@ func _build_bottles() -> void:
 		var wide: float = facts.wide
 		var tall: float = facts.tall
 		var neck := tall + wide * 1.1
-		lathe([Vector2(0, 0), Vector2(wide * 0.94, 0), Vector2(wide, 0.006), Vector2(wide, tall), Vector2(wide * 0.75, tall + wide * 0.55), Vector2(0.013, neck), Vector2(0.012, neck + 0.05), Vector2(0, neck + 0.05)], Vector3.ZERO, String(facts.glass) + " r0.1 g0.3", node)
+		lathe(_shape(i % SHAPES.size(), wide, tall, neck), Vector3.ZERO, String(facts.glass) + " r0.1 g0.3", node)
 		lathe([Vector2(wide + 0.0006, tall * 0.22), Vector2(wide + 0.0006, tall * 0.84)], Vector3.ZERO, String(facts.label) + " r0.8", node)
 		var dark := Color(String(facts.label)).get_luminance() > 0.4
 		var words_on := words(String(facts.maker).replace(" ", "\n"), 0.0125, Vector3(0, tall * 0.53, wide + 0.0018), Color("2a1c14") if dark else Color("f2ddb0"), "sign", node)
@@ -125,6 +143,7 @@ func _build_bottles() -> void:
 		var across := CasinoLoungeDrink.width_of(words_on)
 		if across > wide * 1.7:
 			words_on.pixel_size *= wide * 1.7 / across
+		lathe([Vector2(0.0136, neck + 0.022), Vector2(0.0136, neck + 0.038)], Vector3.ZERO, String(facts.label) + " r0.8", node)
 		cylinder(0.005, 0.045, Vector3(0, neck + 0.065, 0), "chrome", node)
 		cylinder(0.013, 0.014, Vector3(0, neck + 0.05, 0), "#1c1a18 r0.5", node)
 		CasinoLoungeJoin.join(node, 16.0)
