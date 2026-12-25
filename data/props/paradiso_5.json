@@ -1,5 +1,11 @@
 {
   "$schema": "../schema/props.schema.json",
   "props": {
+    "d91_mars": {"script": "res://game/props/finale/paradiso/d91_mars.gd", "boxes": [
+    ]},
+    "d91_company": {"script": "res://game/props/finale/paradiso/d91_company.gd", "boxes": [
+    ]},
+    "d91_thing": {"script": "res://game/props/finale/paradiso/d91_thing.gd", "boxes": [
+    ]}
   }
 }

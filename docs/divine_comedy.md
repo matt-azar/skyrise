@@ -120,13 +120,22 @@ An angel's sword has cut seven marks in the player's hand, seen as seven lines o
 
 Each act asks for less than the one before. The light of the place leans toward what matters, as the lamp's flame did.
 
+**What its levels share.** The gate between them is gold rings round a slab with the nine heavens on it, without guards. `finale_gilt.gdshader` is for carved land, as `"shader"` in a model of `look()`: a stone (`rock`, `tint`) with metal leaf (`second_tint`, such as `#f29a2e` for gold or `#c9d4e6` for silver) where `paint` is 1. `FinaleSouls.crowd(places, color, size)` are the blessed, who are lights. A script can move, color and dim each one. `FinaleMotes` are specks in the air that drift toward `focus()`, which is how the place leans. Every level has them.
+
+**How the light grows.** The average brightness of a level's main picture (0 to 1), and how wide it is. Lapis `#16244d` is the shadow everywhere, never black. Gold thins out going up.
+
+| 87 | 88 | 89 | 90 | 91 | 92 | 93 | 94 | 95 |
+|---|---|---|---|---|---|---|---|---|
+| 0.30 | 0.35 | 0.40 | 0.48 | 0.45 | 0.58 | 0.65 | dark | a point, then white |
+| 45 m | 55 m | 65 m | 80 m | 100 m | 130 m | | | |
+
 | Level | Sphere | The place | The act |
 |---|---|---|---|
-| 87 | Moon. Cantos 1 to 5 | A pearl from within: a white shell with dim faces in its walls, like reflections in shallow water. The edge of the garden below | **Letting go.** Step off the edge. The fall slows, stops and becomes a rise |
-| 88 | Mercury. 5 to 7 | A round pond, perfectly still, under a silver dome | **Attention.** Kneel (crouch) at the edge and wait. Lights gather like fish and form a path over the water |
-| 89 | Venus. 8, 9 | Rose and copper. Lights that wheel in rings, and an instrument of strings | **Creation.** Play anything. Every note is also a color, the lights dance to it and open the way |
+| 87 | Moon. Cantos 1 to 5 | The last piece of the garden, with a laurel and a stream that falls upward, hangs inside a leaning pearl. Dim veiled faces lie under its nacre and turn after the player. Below is a painted lapis well, and above a gallery round the opening, with the cantos, three mirrors and the way on | **Letting go.** Step off the edge. The fall slows, stops before a face and becomes a rise, through a cloud to the gallery. Afterward the gallery's edge lets the player down again |
+| 88 | Mercury. 5 to 7 | A round hall 55 m across: a black pond under a silver dome engraved with Mercury's path, forty-eight niches, and the eagle's flight from Troy to Justinian as a frieze. The pond's reflection is a copy of the hall, upside down below the water (`d88_mirror.gdshaderinc`), so anything added to the hall needs its copy: see `mirror()` in `d88_pond.gd` | **Attention.** Kneel (crouch) anywhere on the rim. Lights gather like fish and lay a path of stones to the island. Rising only pauses it. The bowl, the armillary, the feather and the book of laws can be used |
+| 89 | Venus. 8, 9 | A rose from within: four rings of alabaster petals with gilded edges, open to a lapis sky with the morning star. The shadow of the earth lies on the floor and ends in a point at the dais. Lovers and troubadours in low relief stand round it. Souls wheel in rings over a winged instrument with thirteen strings | **Creation.** Play anything. Each note is a color and calls a ring of lights into one petal of a great rose in the air. After twelve the rose sings them back, the hall opens, and the player's own figure stays (`d89:notes`) |
 | 90 | Sun. 10 to 14 | Twenty-four lamps in two rings, and round them a clock of gold as large as the hall | **Sharing.** Light one lamp. The other twenty-three take the flame from it, and the clock starts |
-| 91 | Mars. 14 to 18 | Red dusk crossed by two beams of white dust | **Joining.** Stand where the beams meet. The player's own light becomes one of the sparks |
+| 91 | Mars. 14 to 18 | A crater in red dusk, ringed by eight kneeling warriors, with a stair up a crag to where two colossal beams of white dust cross in a gold circle | **Joining.** Stand still where the beams meet. The player's own light becomes one of the sparks, and the upright beam lifts the player to the way on |
 | 92 | Jupiter. 18 to 20 | White silver. Birds of light over a page as large as a field | **Speech.** Write any word on it. The lights form it in the sky, and its last letter becomes an eagle, on whose wing the way leads up |
 | 93 | Saturn. 21, 22 | A golden ladder so high that its top can't be seen. No music | **Silence.** Climb. With each rung the body weighs less, until the player only has to look up |
 | 94 | Fixed stars. 22 to 27 | The whole sky, and far below the building, small enough to hold, with a window for every floor visited | **Recognition.** Pass a hand over it, and the windows light one after another in the order they were visited. The one given up stays dark |

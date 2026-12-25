@@ -21,7 +21,11 @@ Each file in tools/finale/figures/ holds a dictionary FIGURES, and each entry ma
   }
 
 A cloak hangs from the neck and leaves the head bare. A shroud covers the head, and with "face": True
-leaves the face open, like a hood. Lengths are from the neck or crown to the hem, in meters.
+leaves the face open, like a hood. For a raised chin "face" can say where: (from the crown to its middle, half its width,
+half its height). With "brow": 0.1 it is a veil that ends that far in front of the crown. "wide" cuts a cloak off at both sides.
+"cloth" can be a list, and one with "over": True lies on those before it. "under" is a list like "add", worn under the cloth.
+"only": "add" makes only what is worn or held, for a material of its own. "cut" also takes "ahead": 0.3, which keeps what is
+farther forward, such as a hand held out. Lengths are from the neck or crown to the hem, in meters.
 
 The figures stand on y = 0, or as deep as "sink" puts them, and face +Z. They have no material worth keeping: give them
 one in the game with FinaleFigures. Their points hold a gray that darkens folds and hollows, and for figure_stone.gdshader
@@ -124,7 +128,12 @@ def hang(cloth, body, skin, across, steps, rounds, before=None):
     if cloth.get("open"): # Down the front, like a cape.
         keep &= ~((np.abs(gx) < cloth["open"] * np.maximum(gz, 0)) & (gz > 0))
     if shroud and cloth.get("face"):
-        keep &= ~((np.hypot(gx / 0.085, (gz - 0.25) / 0.13) < 1))
+        out, wide, tall = (0.25, 0.085, 0.13) if cloth["face"] is True else cloth["face"]
+        keep &= ~((np.hypot(gx / wide, (gz - out) / tall) < 1))
+    if cloth.get("brow"): # A veil that ends above the forehead and falls down on both sides of the face.
+        keep &= ~((gz > cloth["brow"] - 0.5 * gx ** 2) & (np.abs(gx) < cloth.get("wide", 0.075) + cloth.get("part", 0.3) * np.maximum(gz - cloth["brow"], 0)))
+    elif cloth.get("wide"): # For somebody lying down, whose cloak would else be a disc on the ground.
+        keep &= np.abs(gx) < cloth["wide"] * (1 + 0.07 * np.sin(gz * 11) + 0.05 * np.sin(gz * 23 + 1))
     ids = -np.ones((n, n), int)
     ids[keep] = np.arange(keep.sum())
     flat = np.stack([gx[keep], gz[keep]], 1)
@@ -253,14 +262,19 @@ def carve(name, how):
         posed[:, 1] -= low
         for joint in body.at.values():
             joint[1] -= low
+    body.posed = posed # For things worn.
+    under = [thing(body) for thing in how.get("under", [])]
     pieces, drapes, hair = [skin, balls], [], None
     cloths = how.get("cloth", [])
     cloths = cloths if isinstance(cloths, list) else [cloths]
     if cloths:
         plain = trimesh.Trimesh(posed, triangles("body"), process=False)
         plain.remove_unreferenced_vertices()
-        surface = Skin(plain)
-        drapes = [crisp(drape(cloth, body, surface)) for cloth in cloths]
+        surface = Skin(trimesh.util.concatenate([plain] + under))
+        for cloth in cloths:
+            if cloth.get("over"): # Lies on what is worn already.
+                surface = Skin(trimesh.util.concatenate([plain] + under + drapes))
+            drapes.append(crisp(drape(cloth, body, surface)))
     style, beard = sculpt.choose(how, body, seed)
     if any(c["kind"] == "shroud" for c in cloths):
         style = "cropped" if style and any(c.get("face") for c in cloths) else False
@@ -276,7 +290,8 @@ def carve(name, how):
             far, _ = cover.query(m.vertices + m.vertex_normals * GAP * 1.6)
             m.update_faces(~(far < 0.014)[m.faces].all(1))
             m.remove_unreferenced_vertices()
-    body.posed = posed # For things worn.
+    drapes += under
+    worn = len(drapes)
     for thing in how.get("add", []):
         added = thing(body)
         if added.volume < 0: # Inside out.
@@ -290,6 +305,10 @@ def carve(name, how):
     sheet = np.zeros(len(whole.vertices), bool)
     sheet[whole.faces[thin].ravel()] = True
     tone = shade(whole, [whole], sheet)
+    if how.get("only") == "add":
+        added = np.concatenate([np.full(len(m.faces), any(m is other for other in drapes[worn:])) for m, *_ in kinds])
+        whole.update_faces(added)
+        of_hair, thin = of_hair[added], thin[added]
     cut = how.get("cut", {})
     # Nobody will see what no light finds, such as the inside of a shut mouth.
     keep = (np.asarray(tone)[:, 0][whole.faces] > 0.041).any(1) | thin
@@ -298,6 +317,9 @@ def carve(name, how):
     if cut:
         keep = np.ones(len(whole.faces), bool)
         for key, y in cut.items():
+            if key == "ahead":
+                keep &= whole.vertices[whole.faces][:, :, 2].min(1) > y
+                continue
             height = whole.vertices[whole.faces][:, :, 1]
             keep &= (height.max(1) > y) if key == "above" else (height.min(1) < y)
         whole.update_faces(keep)

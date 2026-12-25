@@ -1,0 +1,46 @@
+{
+	"models": [
+		{
+			"model": "d89_floor",
+			"rock": "hotel_marble_white",
+			"shader": "res://game/props/finale/paradiso/d89_floor.gdshader"
+		}
+	],
+	"above": [
+		"#c49ad8",
+		0.42
+	],
+	"below": [
+		"#d86050",
+		0.26
+	],
+	"air": "#16244d",
+	"sky": "res://game/props/finale/paradiso/d89_sky.gdshader",
+	"glow": 0.5,
+	"exposure": 0.94,
+	"key_a": {
+		"at": [
+			0,
+			27,
+			-3
+		],
+		"reach": 75,
+		"color": "#ffd8b4",
+		"energy": 1.0
+	},
+	"key_b": {
+		"at": [
+			0,
+			9,
+			0
+		],
+		"reach": 48,
+		"color": "#ff9a78",
+		"energy": 0.6
+	},
+	"fog": {
+		"color": "#6a3f86",
+		"density": 0.0035,
+		"energy": 0.8
+	}
+}
