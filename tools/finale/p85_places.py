@@ -173,7 +173,7 @@ def forest(land, rows, save, frame, dice):
     s, _ = land.back(middle[:, 0], middle[:, 2])
     fits = (n[:, 1] > 0.62) & (middle[:, 1] > -50) & ~((np.abs(s) < 39) & (np.abs(middle[:, 1]) < 24)) & (middle[:, 0] < 75)
     chance = area * fits * np.clip(0.35 + 2.0 * noise_(middle, 22.0), 0.02, 1)
-    for kind, count, low, high in (("pine", 1150, 3.6, 7.5), ("cypress", 700, 5.0, 10.0)):
+    for kind, count, low, high in (("pine", 480, 3.6, 7.5), ("cypress", 480, 5.0, 10.0)):
         some = chance * ((np.abs(s) > 60) | (np.abs(middle[:, 1]) > 24) | (kind == "cypress")) # Pines are too plain to be seen near.
         pick = dice.choice(len(middle), count, p=some / some.sum())
         w = dice.dirichlet([1, 1, 1], count)

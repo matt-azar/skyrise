@@ -7,7 +7,7 @@ const GRASS := preload("res://game/props/finale/purgatorio/p85_grass.gdshader")
 const WATER := preload("res://game/props/finale/purgatorio/p85_water.gdshader")
 const FAR_TREE := preload("res://game/props/finale/purgatorio/p85_far_tree.gdshader")
 const SPREAD := {"apple": "apple", "orange": "orange", "pomegranate": "pomegranate", "fig": "fig", "old": "apple"} ## The fruit of each kind.
-const FAR := 15.0 ## Where plainer leaves take over.
+const FAR := 11.0 ## Where plainer leaves take over.
 const PATCH := 7.0 ## Grass is drawn by the patch.
 const GRASS_NEAR := 6.5
 const GRASS_ENDS := 30.0
@@ -44,6 +44,7 @@ func _ready() -> void:
 	_grow_grass()
 	await FloorManager.breathe(self)
 	_set_marble()
+	_guard_rim()
 	_pour()
 	await FloorManager.breathe(self)
 	_stand_people()
@@ -193,6 +194,21 @@ func _set_marble() -> void:
 	P85.carved("bench", white, self, P85.turned(P85.place(_data.bench), _data.bench[3]), self)
 
 
+## The rim is low so that the sea shows. An unseen wall keeps whoever runs at it from going over.
+func _guard_rim() -> void:
+	const AXIS := 110.0 # The mountain's, as in tools/finale/land/p85.py.
+	const OUT := 97.0 + 22.1
+	const PIECES := 24
+	for i: int in PIECES:
+		var a := lerpf(-0.33, 0.33, (i + 0.5) / PIECES)
+		var node := CollisionShape3D.new()
+		var shape := BoxShape3D.new()
+		shape.size = Vector3(0.3, 5.0, OUT * 0.66 / PIECES + 0.2)
+		node.shape = shape
+		node.transform = Transform3D(Basis(Vector3.UP, a), Vector3(AXIS - OUT * cos(a), 1.0, OUT * sin(a)))
+		add_child(node)
+
+
 func _pour() -> void:
 	pool = P85.material(WATER, self, {"center": P85.place(_data.tree), "rings": 1.0})
 	_mirror(pool)
@@ -226,8 +242,8 @@ func _stand_people() -> void:
 	for one: Array in _data.begging:
 		var at := P85.turned(Vector3(one[1], one[2], one[3]), one[4], one[5])
 		begging.append(P85.shown(FinaleFigures.mesh(one[0]), pale, self, at))
-		begging[-1].visibility_range_end = 6.0
-		P85.shown(FinaleFigures.mesh(String(one[0]) + "_far"), pale, self, at).visibility_range_begin = 6.0
+		begging[-1].visibility_range_end = 5.0
+		P85.shown(FinaleFigures.mesh(String(one[0]) + "_far"), pale, self, at).visibility_range_begin = 5.0
 		_post(at.origin, 0.3, 1.7)
 	forese = P85.shown(FinaleFigures.mesh("p85_forese"), P85.marble(self, Color("#d3bd9b"), 0.55, {"weather": 0.12, "veins": 0.3}), self, P85.turned(P85.place(_data.forese), _data.forese[3]))
 	_post(P85.place(_data.forese), 0.3, 1.7)
@@ -241,8 +257,8 @@ func _stand_people() -> void:
 		var every: Array[Transform3D] = []
 		every.assign(places[who])
 		for at: Transform3D in every:
-			P85.shown(FinaleFigures.mesh(who), gray, self, at).visibility_range_end = 11.0
-			P85.shown(FinaleFigures.mesh(who + "_far"), gray, self, at).visibility_range_begin = 11.0
+			P85.shown(FinaleFigures.mesh(who), gray, self, at).visibility_range_end = 8.0
+			P85.shown(FinaleFigures.mesh(who + "_far"), gray, self, at).visibility_range_begin = 8.0
 
 
 ## The doorways and the stones with the cantos belong to every level. Here the sun falls on them.
@@ -254,7 +270,7 @@ func _sun_on_others() -> void:
 			made.shader = P85.STONE_SHADER
 			P85.give_sun(made, self)
 			var was: Color = made.get_shader_parameter(&"color")
-			made.set_shader_parameter(&"color", Color(was.r * 0.86, was.g * 0.81, was.b * 0.72))
+			made.set_shader_parameter(&"color", Color(was.r * 0.76, was.g * 0.71, was.b * 0.62))
 
 
 func _post(at: Vector3, radius: float, high: float) -> void:

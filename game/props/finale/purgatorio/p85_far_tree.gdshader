@@ -24,16 +24,24 @@ float grain(vec3 p) {
 	return fract((p.x + p.y) * p.z);
 }
 
+float cloud(vec3 p) {
+	vec3 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(mix(grain(p), grain(p + vec3(1, 0, 0)), f.x), mix(grain(p + vec3(0, 1, 0)), grain(p + vec3(1, 1, 0)), f.x), f.y),
+			mix(mix(grain(p + vec3(0, 0, 1)), grain(p + vec3(1, 0, 1)), f.x), mix(grain(p + vec3(0, 1, 1)), grain(p + vec3(1, 1, 1)), f.x), f.y), f.z);
+}
+
 void fragment() {
 	vec3 to = at - CAMERA_POSITION_WORLD;
 	float far = length(to);
 	vec3 view = -to / far;
 	vec3 n = normalize(facing);
-	float leaf = grain(at * 2.6);
-	if (abs(dot(n, view)) < 0.34 && leaf < 0.55) {
+	vec3 fine = at * vec3(6.5, 3.2, 6.5) + 400.0; // Sprays stand upright.
+	float leaf = clamp((cloud(fine) * 0.6 + cloud(fine * 2.3) * 0.4 - 0.5) * 1.9 + 0.5, 0.0, 1.0);
+	if (abs(dot(n, view)) < 0.42 && leaf < 0.52) {
 		discard; // A ragged edge.
 	}
-	n = normalize(n + (vec3(grain(at * 2.6 + 7.0), leaf, grain(at * 2.6 + 19.0)) - 0.5) * 0.9);
+	n = normalize(n + (vec3(cloud(fine + 7.0), leaf, cloud(fine + 19.0)) - 0.5) * 0.9);
 	vec3 color = COLOR.g < 0.5 ? vec3(0.20, 0.14, 0.09) : mix(vec3(0.060, 0.078, 0.028), vec3(0.125, 0.130, 0.040), tone) * (0.7 + 0.6 * leaf);
 	vec3 light = mix(finale_ground.rgb, finale_sky.rgb, n.y * 0.5 + 0.5) * COLOR.r;
 	light += finale_key_a_color.rgb * clamp((dot(n, sun_way) + 0.15) / 1.15, 0.0, 1.0) * smoothstep(0.35, 0.8, COLOR.r);

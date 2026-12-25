@@ -398,8 +398,8 @@ func _stand_grown() -> void:
 	_fruit = P85.fruit(self, "dante", {"grow": 0.0, "larger": 1.45, "gold": 0.3})
 	P85.shown(P85.mesh("grown", "bark"), _bark, _grown)
 	P85.strew(P85.cloud("grown_steps", P85.mesh("step", "step")), _steps, _grown)
-	P85.strew(P85.cloud("grown_leaves", P85.mesh("spray", "near")), _leaves, _grown, Transform3D.IDENTITY, 0.0, 24.0)
-	P85.strew(P85.cloud("grown_leaves", P85.mesh("spray", "far"), 0.62), _leaves, _grown, Transform3D.IDENTITY, 24.0)
+	P85.strew(P85.cloud("grown_leaves", P85.mesh("spray", "near")), _leaves, _grown, Transform3D.IDENTITY, 0.0, 10.0)
+	P85.strew(P85.cloud("grown_leaves", P85.mesh("spray", "far"), 0.85), _leaves, _grown, Transform3D.IDENTITY, 10.0)
 	P85.strew(P85.cloud("grown_blossom", P85.mesh("spray", "far")), _blossom, _grown).name = "Blossom"
 	P85.strew(P85.cloud("grown_fruit", P85.mesh("fruit", "apple")), _fruit, _grown, Transform3D.IDENTITY, 0.0, 9.0)
 	P85.strew(P85.cloud("grown_fruit", P85.mesh("fruit", "apple_far")), _fruit, _grown, Transform3D.IDENTITY, 9.0)
