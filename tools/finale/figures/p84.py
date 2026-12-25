@@ -17,35 +17,24 @@ FLAT_LEGS = {"leg_l": ((0.1, -0.03, -1), (0.0, -0.03, -1)), "leg_r": ((-0.1, -0.
 BOUND_LEGS = {"leg_l": ((0.0, -0.03, -1), (-0.05, -0.03, -1)), "leg_r": ((0.0, -0.03, -1), (0.05, -0.03, -1)), "foot_l": (0.05, -0.3, -1), "foot_r": (-0.05, -0.3, -1)}
 
 
-def rope(points, radius=0.011, twists=26):
-    """A laid cord along a closed path: two strands turned round each other."""
+def rope(points, radius=0.012, twists=9):
+    """A laid cord along a closed path. It is kept plain, because fine strands fall to pieces when a figure is thinned."""
     points = np.array(points, float)
-    points = np.concatenate([points, points[:1]])
-    far = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(points, axis=0), axis=1))])
-    t = np.linspace(0, far[-1], 90, endpoint=False)
-    path = np.stack([np.interp(t, far, points[:, i]) for i in range(3)], 1)
-    strands = []
-    for k in range(2):
-        v, f, m = [], [], 6
-        for i in range(len(path)):
-            way = path[(i + 1) % len(path)] - path[i - 1]
-            way /= np.linalg.norm(way)
-            side = np.cross(way, [0.1, 0.2, 0.97])
-            side /= np.linalg.norm(side)
-            up = np.cross(way, side)
-            a = 2 * np.pi * (i / len(path) * twists + k / 2)
-            at = path[i] + (np.cos(a) * side + np.sin(a) * up) * radius * 0.8
-            for j in range(m):
-                b = 2 * np.pi * j / m
-                v.append(at + (np.cos(b) * side + np.sin(b) * up) * radius)
-        n = len(path)
-        for i in range(n):
-            for j in range(m):
-                a_, b_ = i * m + j, i * m + (j + 1) % m
-                c_, d_ = (i + 1) % n * m + j, (i + 1) % n * m + (j + 1) % m
-                f += [[a_, b_, d_], [a_, d_, c_]]
-        strands.append(trimesh.Trimesh(v, f, process=False))
-    return trimesh.util.concatenate(strands)
+    n, m = len(points), 6
+    v, f = [], []
+    for i in range(n):
+        way = points[(i + 1) % n] - points[i - 1]
+        way /= np.linalg.norm(way)
+        side = np.cross(way, [0.1, 0.2, 0.97])
+        side /= np.linalg.norm(side)
+        up = np.cross(way, side)
+        for j in range(m):
+            b = 2 * np.pi * j / m
+            r = radius * (1 + 0.22 * np.cos(2 * b - 2 * np.pi * i / n * twists))
+            v.append(points[i] + (np.cos(b) * side + np.sin(b) * up) * r)
+            c, d = (i + 1) % n * m, (j + 1) % m
+            f += [[i * m + j, i * m + d, c + d], [i * m + j, c + d, c + j]]
+    return trimesh.Trimesh(v, f, process=False)
 
 
 def bond(one, other, wide, turns=3, spread=0.018):
@@ -68,7 +57,7 @@ def bond(one, other, wide, turns=3, spread=0.018):
             c = np.linspace(0, 2 * np.pi, 28, endpoint=False)
             shift = (i - (turns - 1) / 2) * spread
             ring = middle + back + along * shift + np.outer(np.cos(c), across) * (half + wide) + np.outer(np.sin(c), up) * wide * 1.12 + np.outer(np.sin(c * 2 + i), along) * 0.006
-            parts.append(rope(ring, 0.0085))
+            parts.append(rope(ring))
         return trimesh.util.concatenate(parts)
     return made
 
@@ -240,7 +229,7 @@ FIGURES = {
     # Pope Adrian: on his face in the great cloak, one hand open toward the keys. The head is lifted a little to the side to speak.
     "p84_adrian": {"body": {"old": 0.9, "weight": 0.2}, "hair": "tonsure", "pose": {**BOUND_LEGS, "tilt": (86, 0, 0), "bend": (-8, 0, 0), "head": (-10, 38, 0), "arm_l": ((0.85, -0.12, 0.6), (-0.9, -0.05, 0.45)), "arm_r": ((-0.8, -0.16, 0.62), (0.75, 0.02, 0.6)), "curl_l": 0.2, "curl_r": 0.25}, "add": [mantle], "faces": 60000},
     # Statius, risen, with a hand to his breast, who looks down on those who still lie there.
-    "p84_statius": {"body": {"old": 0.3}, "hair": True, "pose": {"bend": (6, 0, 0), "head": (20, 16, 0), "arm_l": ((0.22, -1, 0.15), (0.35, -0.55, 0.85)), "arm_r": ((-0.28, -1, 0.2), (0.62, 0.45, 0.72)), "hand_l": (0.3, -0.3, 1), "hand_r": (0.8, 0.35, 0.1), "curl_l": 0.1, "curl_r": 0.15,
+    "p84_statius": {"seed": 8, "face": "calm", "beard": False, "hair": "short", "body": {"old": 0.3}, "pose": {"bend": (6, 0, 0), "head": (20, 16, 0), "arm_l": ((0.22, -1, 0.15), (0.35, -0.55, 0.85)), "arm_r": ((-0.28, -1, 0.2), (0.62, 0.45, 0.72)), "hand_l": (0.3, -0.3, 1), "hand_r": (0.8, 0.35, 0.1), "curl_l": 0.1, "curl_r": 0.15,
                     "leg_l": ((0.1, -1, 0.2), (0.02, -1, -0.12)), "leg_r": ((-0.1, -1, -0.05), (0, -1, -0.12))}, "cloth": {"kind": "cloak", "length": 1.42, "folds": 11}, "add": [wreath], "faces": 14000},
 }
 LYING = ("p84_bound", "p84_bound_old", "p84_stretched", "p84_veiled", "p84_cross", "p84_folded", "p84_covered", "p84_turned")

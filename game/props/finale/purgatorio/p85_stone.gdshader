@@ -4,6 +4,7 @@ shader_type spatial;
 render_mode cull_disabled;
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "p85_sun.gdshaderinc"
+#include "res://game/finale/figure_carving.gdshaderinc"
 
 uniform vec3 color : source_color = vec3(0.85, 0.80, 0.72);
 uniform vec3 glow : source_color = vec3(0.0);
@@ -18,7 +19,13 @@ uniform float warmth = 0.0; // A little life, from a gift.
 uniform vec3 second : source_color = vec3(0.75, 0.42, 0.10); // Where the paint is 0: wax in the old tree.
 uniform vec3 wood : source_color = vec3(0.0); // Set, the rest is bark.
 
+uniform bool carved = false; // People, who have the marks of the tools on them.
+uniform float linen = 0.0; // Threads and creases, on a sleeve.
+
+varying float raised_; // How raised or hollow the carving is.
+varying vec3 carved_facing;
 varying vec3 place;
+varying vec3 own;
 varying vec3 at;
 varying vec3 facing;
 
@@ -36,6 +43,9 @@ float cloud(vec3 p) {
 }
 
 void vertex() {
+	own = VERTEX;
+	raised_ = figure_open(NORMAL, UV2, CUSTOM0.xy).w;
+	carved_facing = NORMAL;
 	place = VERTEX + (MODEL_MATRIX[3].xyz - sun_origin) * 0.37;
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
@@ -49,6 +59,30 @@ void fragment() {
 	vec3 paint = color * mix(0.86, 1.08, soft) * mix(vec3(1.0), vec3(0.72, 0.70, 0.72), vein);
 	// Rain has washed what is open and left gray and gold in the folds.
 	paint *= mix(vec3(0.66, 0.60, 0.50), vec3(1.0), smoothstep(0.25, 0.85, open));
+	if (carved) {
+		vec3 up_ = normalize(vec3(MODEL_MATRIX[0].y, MODEL_MATRIX[1].y, MODEL_MATRIX[2].y));
+		vec3 cut = normalize(FRONT_FACING ? carved_facing : -carved_facing);
+		float polish_ = 1.0;
+		float metal_ = 0.0;
+		paint = figure_carving(paint, veins, open, raised_, own, up_, distance(CAMERA_POSITION_WORLD, at), fract((place.x - own.x) * 3.7), cut, polish_, metal_);
+		n = normalize(mat3(MODEL_MATRIX) * cut);
+	}
+	if (linen > 0.0) {
+		float thread = max(abs(sin(own.z * 1900.0)), abs(sin(atan(own.x, own.y) * 170.0)));
+		float near = clamp(1.6 - fwidth(own.z) * 900.0, 0.0, 1.0);
+		float crease = cloud(vec3(own.x * 26.0, own.y * 26.0, own.z * 9.0 + soft * 2.0));
+		paint *= mix(1.0, 0.72 + 0.34 * thread, near * linen) * mix(1.0, 0.62 + 0.62 * crease, linen);
+		// A woven border at the wrist: a blue band between gold cords, with a row of leaves.
+		float from_wrist = own.z - 0.122;
+		float around = atan(own.x, own.y) * 14.0 / 6.2831853;
+		vec2 leaf = vec2(fract(around) - 0.5, (from_wrist - 0.017) / 0.026);
+		float leaves = smoothstep(0.03, -0.03, length(vec2(abs(leaf.x) + 0.13, leaf.y)) - 0.36);
+		float cords = max(smoothstep(0.0016, 0.0008, abs(from_wrist - 0.003)), smoothstep(0.0016, 0.0008, abs(from_wrist - 0.031)));
+		float band = smoothstep(0.002, 0.003, from_wrist) * smoothstep(0.032, 0.031, from_wrist);
+		paint = mix(paint, vec3(0.035, 0.07, 0.2) * (0.7 + 0.5 * thread), band * linen);
+		paint = mix(paint, vec3(0.62, 0.4, 0.12) * (0.7 + 0.5 * thread), max(cords, leaves * band) * linen);
+		n = normalize(n + (vec3(crease, soft, 1.0 - crease) - 0.5) * 0.55 * linen);
+	}
 	float lichen = smoothstep(0.56, 0.68, cloud(place * 7.0 + 3.0) * 0.7 + cloud(place * 31.0) * 0.3 + n.y * 0.09) * weather;
 	paint = mix(paint, vec3(0.62, 0.52, 0.26), lichen * 0.55);
 	if (wood.r > 0.0) {

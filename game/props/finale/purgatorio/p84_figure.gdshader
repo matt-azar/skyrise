@@ -2,9 +2,10 @@ shader_type spatial;
 // Those who lie in the dust. It has settled on their backs, and hides where they touch the ground.
 render_mode cull_disabled;
 #include "p84.gdshaderinc"
+#include "res://game/finale/figure_carving.gdshaderinc"
 
 uniform vec3 color : source_color = vec3(0.78, 0.72, 0.64);
-uniform vec3 dust : source_color = vec3(0.80, 0.75, 0.68);
+uniform vec3 settled : source_color = vec3(0.80, 0.75, 0.68);
 uniform float dusty = 1.0;
 uniform float roughness = 0.7;
 uniform float metal = 0.0;
@@ -17,6 +18,8 @@ uniform vec4 gilded = vec4(0.0, 0.0, 0.0, -1.0);
 
 uniform float cope = 0.0; // 1 for the pope: the embroidered bands of his cope are dull gold. As in mantle() of tools/finale/figures/p84.py.
 
+varying float raised_; // How raised or hollow the carving is.
+varying vec3 carved_facing;
 varying vec3 at;
 varying vec3 own;
 varying vec3 facing;
@@ -24,6 +27,8 @@ varying vec4 mine;
 
 void vertex() {
 	own = VERTEX;
+	raised_ = figure_open(NORMAL, UV2, CUSTOM0.xy).w;
+	carved_facing = NORMAL;
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
 	mine = crowd ? INSTANCE_CUSTOM : vec4(seen, 0.5, 1.0);
@@ -36,10 +41,16 @@ void fragment() {
 	float soft = p84_cloud(own.xz * 9.0 + own.y * 7.0 + mine.b * 40.0) * 0.6 + p84_cloud(own.xy * 31.0 + own.z * 23.0) * 0.4;
 	float vein = smoothstep(0.05, 0.0, abs(p84_clouds(own.xz * 2.6 + own.y * 2.0 + mine.b * 9.0) - 0.5)) * 0.14;
 	vec3 stone = color * mix(0.82, 1.12, soft) * mix(0.85, 1.12, mine.b) * (1.0 - vein * 0.5);
+	vec3 up_ = normalize(vec3(MODEL_MATRIX[0].y, MODEL_MATRIX[1].y, MODEL_MATRIX[2].y));
+	vec3 cut = normalize(FRONT_FACING ? carved_facing : -carved_facing);
+	float polish_ = 1.0;
+	float metal_ = 0.0;
+	stone = figure_carving(stone, 0.3, open_, raised_, own, up_, distance(CAMERA_POSITION_WORLD, at), mine.b, cut, polish_, metal_);
+	normal = normalize(mat3(MODEL_MATRIX) * cut);
 	float grain = p84_cloud(own.xz * 70.0 + own.y * 50.0);
 	float lies = smoothstep(0.35, 0.95, normal.y + (soft - 0.5) * 0.7 + (grain - 0.5) * 0.35) * smoothstep(0.35, 0.75, open_ + 0.15);
 	float buried = lies_low * smoothstep(0.17, 0.02, own.y + (soft - 0.5) * 0.08);
-	stone = mix(stone, dust * mix(0.85, 1.1, grain), lies * 0.75 * dusty);
+	stone = mix(stone, settled * mix(0.85, 1.1, grain), lies * 0.75 * dusty);
 	stone = mix(stone, vec3(0.33, 0.295, 0.27) * mix(0.8, 1.15, grain), buried); // The same as the ground there.
 	float gold = smoothstep(gilded.w, gilded.w - 0.35, distance(own, gilded.xyz) + (soft - 0.5) * 0.3) * step(0.0, gilded.w);
 	stone = mix(stone, vec3(0.95, 0.58, 0.18) * mix(0.8, 1.15, soft), gold);
@@ -55,7 +66,7 @@ void fragment() {
 		stone = mix(stone, vec3(0.62, 0.41, 0.15), bands * 0.85);
 		gold = max(gold, bands * 0.45);
 	}
-	ALBEDO = stone * mix(0.42, 1.0, open_);
+	ALBEDO = stone * mix(0.6, 1.0, open_);
 	AO = open_;
 	AO_LIGHT_AFFECT = 0.6;
 	METALLIC = max(metal, gold * 0.6);

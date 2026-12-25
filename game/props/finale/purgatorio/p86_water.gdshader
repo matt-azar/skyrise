@@ -40,7 +40,7 @@ void fragment() {
 	slope *= 0.075 / (1.0 + far * 0.07);
 	vec3 n = normalize(vec3(-slope.y, 1.0, -slope.x));
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
-	float mirrors = mix(0.02, 0.52, pow(1.0 - clamp(dot(n, view), 0.0, 1.0), 5.0));
+	float mirrors = mix(0.05, 0.96, pow(1.0 - clamp(dot(n, view), 0.0, 1.0), 2.6));
 	vec3 r = reflect(-view, n);
 	r.y = max(r.y, 0.02);
 	vec4 ground = ground_at(at.xz);
@@ -53,8 +53,8 @@ void fragment() {
 	float glitter = (pow(glint, 420.0) * 1.8 * fine + pow(glint, 40.0) * 0.10) * sun_bright * ground.r;
 	float shade = 1.0 - smoothstep(0.25, 0.8, ground.r * 0.65 + ground.b * 0.35);
 	float middle_ = 1.0 - smoothstep(0.35, 1.0, abs(along.x));
-	float body = mix(0.20, 0.62, shade) * middle_ + 0.05;
-	vec3 deep = mix(vec3(0.03, 0.15, 0.12), brown.rgb, shade) * (finale_sky.rgb * 0.9 + finale_key_b_color.rgb * (0.10 + ground.r * 0.25));
+	float body = mix(0.50, 0.78, shade) * middle_ + 0.10;
+	vec3 deep = mix(vec3(0.012, 0.135, 0.125), brown.rgb, shade) * (finale_sky.rgb * 0.9 + finale_key_b_color.rgb * (0.10 + ground.r * 0.25));
 	float woke = exp(-pow((along.y - silver_at) / 2.2, 2.0)) + 0.35 * smoothstep(silver_at, silver_at - 3.0, along.y) * smoothstep(silver_at - 40.0, silver_at - 5.0, along.y);
 	float edge = 1.0 - smoothstep(0.86, 1.0, abs(along.x) + (h - 0.5) * 0.1);
 	float covers = clamp(1.0 - (1.0 - mirrors) * (1.0 - body), 0.0, 1.0);

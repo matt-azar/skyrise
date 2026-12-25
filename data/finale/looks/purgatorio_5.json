@@ -86,11 +86,11 @@
 		"moon_bright": 1.35,
 		"moon_size": 0.05,
 		"stars": 0.9,
-		"cirrus": 0.42,
-		"heaps": 0.42,
+		"cirrus": 0.6,
+		"heaps": 0.85,
 		"cloud_light": "#8d86b8",
 		"cloud_shade": "#23264f",
-		"water": "#0a1230"
+		"water": "#13265c"
 	},
 	"key_a": {
 		"sun": true,

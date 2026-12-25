@@ -310,19 +310,19 @@ def small_shapes():
 
 def sleeve():
     """A linen sleeve on the player's forearm, which lies along +Z from the wrist, and hangs below it in folds."""
-    rows_, sides = 46, 40
+    rows_, sides = 84, 48
     t = np.linspace(0, 1, rows_)[:, None]
     a = np.linspace(0, 2 * np.pi, sides + 1)[None]
     z = 0.115 + 0.50 * t
     under = np.clip(-np.sin(a), 0, 1) # 1 beneath the arm.
     # The cloth is pushed back a little: rings of it lie over one another, slanting, and run together above.
     slant = z + 0.030 * np.sin(a + 0.7) + 0.012 * np.sin(2 * a + 2.0)
-    ring_ = lambda at, wide: np.exp(-((slant - at) / wide) ** 2)
+    ring_ = lambda at, wide: np.exp(-(np.abs(slant - at) / wide) ** 1.35)
     folds = np.zeros((rows_, sides + 1))
     for at, wide, high, turn in ((0.150, 0.010, 0.0075, 0.4), (0.183, 0.012, 0.0100, 2.4), (0.222, 0.014, 0.0110, 4.4), (0.270, 0.016, 0.0120, 1.2), (0.330, 0.020, 0.0125, 3.3), (0.405, 0.024, 0.0130, 5.4), (0.50, 0.03, 0.014, 2.0)):
         folds += high * ring_(at, wide) * (0.62 + 0.38 * np.sin(a * 1.0 + turn)) + 0.35 * high * ring_(at + wide * 1.5, wide * 0.6) * np.clip(np.sin(a * 2 + turn), 0, 1)
     long_ = 0.0035 * np.sin(a * 7 + 6 * t) * t + 0.0025 * np.sin(a * 11 - 9 * t + 1)
-    wide = 0.061 + 0.014 * t + 0.006 * np.exp(-t / 0.05) + folds * 1.55 + long_
+    wide = 0.067 + 0.016 * t + 0.006 * np.exp(-t / 0.05) + folds * 1.55 + long_
     hem = 0.004 * np.exp(-((z - 0.121) / 0.004) ** 2)
     wide = wide + hem
     x = np.cos(a) * wide * 0.94
@@ -350,7 +350,7 @@ def sleeve():
     f = f if (np.cross(q[f[:, 1]] - q[f[:, 0]], q[f[:, 2]] - q[f[:, 0]]) * n.reshape(-1, 3)[f[:, 0]]).sum() > 0 else f[:, ::-1]
     # Darker between the folds and beneath.
     from scipy.ndimage import gaussian_filter
-    shade = np.clip(0.95 + 75 * (wide - gaussian_filter(wide, (3, 4), mode=("nearest", "wrap"))), 0.28, 1) * (1 - 0.35 * under)
+    shade = np.clip(0.92 + 110 * (wide - gaussian_filter(wide, (5, 4), mode=("nearest", "wrap"))), 0.28, 1) * (1 - 0.35 * under)
     c = np.ones((n_, sides + 1, 4))
     c[2:, :, 0] = shade
     c[:2, :, 0] = [[0.12], [0.6]]

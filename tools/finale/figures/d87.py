@@ -69,7 +69,7 @@ FIGURES = {
     "d87_veiled_c": {"body": she(1.0, 0.3), "pose": {**STAND, "head": (-9, -8, -8)}, **BUST},
     "d87_veiled_d": {"body": she(1.0, 0.28), "pose": {**STAND, "head": (13, -17, 6)}, **BUST},
     # As large as the player, along the gallery.
-    "d87_sister": {"body": she(0.4, 0.36, 1.7), "pose": {**STAND, **CROSSED, "head": (8, 0, 4)}, **WHOLE, "faces": 24000},
-    "d87_sister_b": {"body": she(0.9, 0.15, 1.66), "pose": {**STAND, **PRAY, "head": (14, 8, 3)}, **WHOLE},
-    "d87_sister_c": {"body": she(0.6, 0.3, 1.72), "pose": {**STAND, "arm_l": ((0.3, -1, 0.25), (0.55, -0.1, 0.9)), "arm_r": ((-0.3, -1, 0.25), (-0.55, -0.1, 0.9)), "head": (-8, -10, -4)}, **WHOLE},
+    "d87_sister": {"seed": 6, "face": "calm", "body": she(0.4, 0.36, 1.7), "pose": {**STAND, **CROSSED, "head": (8, 0, 4)}, **WHOLE, "faces": 24000},
+    "d87_sister_b": {"seed": 17, "face": "calm", "body": she(0.9, 0.15, 1.66), "pose": {**STAND, **PRAY, "head": (14, 8, 3)}, **WHOLE},
+    "d87_sister_c": {"seed": 1, "face": "calm", "body": she(0.6, 0.3, 1.72), "pose": {**STAND, "arm_l": ((0.3, -1, 0.25), (0.55, -0.1, 0.9)), "arm_r": ((-0.3, -1, 0.25), (-0.55, -0.1, 0.9)), "head": (-8, -10, -4)}, **WHOLE},
 }
