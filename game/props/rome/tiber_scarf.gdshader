@@ -22,7 +22,7 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 flat_way = normalize(cross(dFdx(VERTEX), dFdy(VERTEX)));
+	vec3 flat_way = normalize(cross(dFdx(VERTEX), dFdy(VERTEX)) + VIEW * 1e-12);
 	flat_way *= sign(dot(flat_way, VIEW));
 	NORMAL = normalize(mix(FRONT_FACING ? NORMAL : -NORMAL, flat_way, smoothstep(0.0, 0.3, fall)));
 	ALBEDO = vec3(0.30, 0.016, 0.022) * shade * (0.75 + 0.45 * pow(1.0 - abs(dot(NORMAL, VIEW)), 2.0));

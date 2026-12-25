@@ -43,7 +43,7 @@ vec3 bumped(vec3 normal, vec3 at, float height) {
 	vec3 two = cross(normal, across);
 	float size = dot(across, one);
 	vec3 slope = sign(size) * (dFdx(height) * one + dFdy(height) * two);
-	return normalize(abs(size) * normal - slope);
+	return normalize(max(abs(size), 1e-12) * normal - slope);
 }
 
 // How far inside the leaf a point is, for shapes cut out of it. Above 0.5 stays.

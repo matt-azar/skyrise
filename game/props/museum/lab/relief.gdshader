@@ -75,7 +75,8 @@ void fragment() {
 	ROUGHNESS = mix(0.95, 0.55, shown * (1.0 - dust));
 	SPECULAR = 0.35;
 	if (side > 0.004) {
-		vec3 face = normalize(cross(dFdy(VERTEX), dFdx(VERTEX)));
+		// Seen edge on the steps can be nothing, and one invalid dot blackens a whole room's reflection.
+		vec3 face = normalize(cross(dFdy(VERTEX), dFdx(VERTEX)) + VIEW * 1e-12);
 		NORMAL = dot(face, VIEW) < 0.0 ? -face : face;
 		ALBEDO = rock * (0.5 + 0.7 * noise(UV * 40.0 + side * 9.0));
 		ROUGHNESS = 0.95;
