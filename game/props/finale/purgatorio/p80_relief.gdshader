@@ -47,15 +47,17 @@ void fragment() {
 		vec2 uv = (vec2(s, at.y - center.y) - spread.xy) / spread.zw;
 		open = textureLod(picture, vec2(uv.x, 1.0 - uv.y), 0.0).rgb;
 	}
+	open.r = 0.24 + 0.76 * open.r; // White stone throws light into its own hollows.
 	vec3 w = pow(abs(n), vec3(4.0));
 	w /= w.x + w.y + w.z;
 	vec3 p = at * 0.45;
 	vec3 veins = texture(marble, p.zy).rgb * w.x + texture(marble, p.xz).rgb * w.y + texture(marble, p.xy).rgb * w.z;
 	vec3 skin = mix(vec3(1.0), veins * 1.25, 0.55) * color;
 	// Dust and time in the hollows.
-	skin *= mix(vec3(0.50, 0.44, 0.38), vec3(1.0), smoothstep(0.12, 0.62, open.r));
+	skin *= mix(vec3(0.50, 0.42, 0.36), vec3(1.0), smoothstep(0.24, 0.72, open.r));
 	float here = smoothstep(sun_to + 1.6, sun_to - 1.6, s);
 	vec3 light = finale_light(at, n, open.r, vec2(open.g * here, open.b * seen_b), 0.02);
+	light += (finale_ground.rgb * 0.5 + finale_key_a_color.rgb * here * 0.045 + finale_key_b_color.rgb * 0.05) * (0.5 - 0.5 * n.y);
 	// The light that passes: from the left, then from the right, a little higher and lower.
 	float beat = TIME * 0.16 - s * 0.10;
 	vec3 way = normalize(along * -cos(beat) * 1.15 + vec3(0.0, 0.55 + 0.25 * sin(beat * 0.7), 0.0) + out_ * 0.55);

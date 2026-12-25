@@ -32,6 +32,18 @@
 			"solid": false
 		},
 		{
+			"model": "p80_way",
+			"rock": "hotel_marble_cream",
+			"shader": "res://game/props/finale/purgatorio/purgatorio_marble.gdshader",
+			"second": "reststop_grass",
+			"tint": "#f3ebdf",
+			"meters": 5,
+			"second_meters": 1.6,
+			"second_tint": "#a9b070",
+			"bright": 0.96,
+			"solid": false
+		},
+		{
 			"model": "p80_porch",
 			"rock": "hotel_marble_cream",
 			"shader": "res://game/props/finale/purgatorio/purgatorio_marble.gdshader",
@@ -62,11 +74,11 @@
 		}
 	],
 	"above": [
-		"#7389c8",
-		0.52
+		"#6c8ad6",
+		0.62
 	],
 	"below": [
-		"#8a7d92",
+		"#8a7d9c",
 		0.26
 	],
 	"air": "#1a2850",
@@ -101,8 +113,8 @@
 			0.3584,
 			0.1195
 		],
-		"color": "#ff9b78",
-		"energy": 0.62
+		"color": "#ffa58a",
+		"energy": 0.52
 	},
 	"fog": {
 		"color": "#8b86ad",

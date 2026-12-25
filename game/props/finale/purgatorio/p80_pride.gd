@@ -26,10 +26,10 @@ const BENT: Array[Vector3] = [Vector3(7.4, 5.1, 0.0), Vector3(11.7, 5.2, 0.2), V
 const BURDEN := 0.72 ## Walking speed under the stone, compared to without.
 const DAWN := {"high": "#13265e", "middle": "#4560a6", "low": "#b1a0b6", "band": "#ff7b45", "band_bright": 1.15, "band_high": 0.085, "bright": 0.8, "sun_way": [0.77, -0.05, 0.64], "sun_color": "#ffc27a", "sun_bright": 0.0,
 	"stars": 0.55, "four_stars": 1.0, "cirrus": 0.34, "heaps": 0.35, "heaps_high": 0.07, "cloud_light": "#ff9f86", "cloud_shade": "#44467c", "water": "#0c2340"}
-const DAY := {"high": "#2f62b4", "middle": "#79a6da", "low": "#f0cba6", "band": "#ffae62", "band_bright": 0.75, "band_high": 0.13, "bright": 1.05, "sun_way": [0.752, 0.208, 0.631], "sun_color": "#ffdca8", "sun_bright": 1.0,
-	"stars": 0.0, "four_stars": 0.0, "cirrus": 0.42, "heaps": 0.4, "heaps_high": 0.08, "cloud_light": "#ffe3c4", "cloud_shade": "#8f8db4", "water": "#0d3f5c"}
+const DAY := {"high": "#2d5cae", "middle": "#7fa4d6", "low": "#ffc493", "band": "#ff9d4c", "band_bright": 1.1, "band_high": 0.15, "bright": 1.05, "sun_way": [0.752, 0.208, 0.631], "sun_color": "#ffdca8", "sun_bright": 1.0,
+	"stars": 0.0, "four_stars": 0.0, "cirrus": 0.5, "heaps": 0.5, "heaps_high": 0.09, "cloud_light": "#ffd3a0", "cloud_shade": "#8f8db4", "water": "#0d3f5c"}
 const LIGHTS := { ## Color and energy before dawn, and by day.
-	"key_a": ["#ffb067", 0.0, "#ffd9a6", 2.5], "key_b": ["#ff9b78", 0.62, "#ffd0a4", 0.35], "above": ["#7389c8", 0.52, "#a3bfec", 0.62], "below": ["#8a7d92", 0.26, "#c9ad8c", 0.42]}
+	"key_a": ["#ffb067", 0.0, "#ffc88c", 2.7], "key_b": ["#ffa58a", 0.52, "#ffc9a0", 0.35], "above": ["#6c8ad6", 0.62, "#9dbcf0", 0.62], "below": ["#8a7d9c", 0.26, "#cfa984", 0.42]}
 const AIR := ["#8b86ad", 0.6, "#e6cbb4", 0.8]
 
 var carrying := false
@@ -190,7 +190,7 @@ func _lay_floor() -> void:
 
 
 func _rock() -> ShaderMaterial:
-	return FinaleFigures.stone(Color("#cfc5b6"), 0.85, 0.0, 0.3)
+	return P80Shore.rough(Color("#efe4d4"), 0.55)
 
 
 func _lay_stones() -> void:
@@ -213,7 +213,7 @@ func _lay_stones() -> void:
 ## Those who carry theirs, "as to sustain a ceiling or a roof".
 func _stand_bent() -> void:
 	var kinds: Array[String] = ["p80_bent_a", "p80_bent_b", "p80_bent_c"]
-	var stone := FinaleFigures.stone(Color("#ded6c9"), 0.75, 0.0, 0.3)
+	var stone := P80Shore.rough(Color("#f2e9dc"), 0.9)
 	stone.set_shader_parameter(&"rim", 0.12)
 	for k: int in 3:
 		var places: Array[Transform3D] = []

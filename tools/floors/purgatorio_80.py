@@ -21,10 +21,10 @@ def build():
     rock = {"rock": "hotel_marble_cream", "shader": MARBLE, "second": "reststop_grass", "tint": "#f3ebdf", "meters": 5, "second_meters": 1.6, "second_tint": "#a9b070"}
     ground = look(80, [
         {"model": "p80_shore", **rock}, {"model": "p80_terrace", **rock}, {"model": "p80_far", **{**rock, "meters": 17}, "solid": False},
-        {"model": "p80_porch", **rock, "bright": 1.05}, {"model": "p80_portal", **rock, "bright": 1.05},
+        {"model": "p80_way", **rock, "bright": 0.96, "solid": False}, {"model": "p80_porch", **rock, "bright": 1.05}, {"model": "p80_portal", **rock, "bright": 1.05},
         {"model": "p80_sand", "rock": "greenhouse_sand", "shader": SAND, "tint": "#d9cbb4", "meters": 1.6}],
-        above=("#7389c8", .52), below=("#8a7d92", .26), air="#1a2850", glow=.55, exposure=1.0,
-        key_a={"sun": True, "at": [round(float(v), 4) for v in plan.SUN], "color": "#ffb067", "energy": 0}, key_b={"sun": True, "at": [round(float(v), 4) for v in plan.GLOW], "color": "#ff9b78", "energy": .62},
+        above=("#6c8ad6", .62), below=("#8a7d9c", .26), air="#1a2850", glow=.55, exposure=1.0,
+        key_a={"sun": True, "at": [round(float(v), 4) for v in plan.SUN], "color": "#ffb067", "energy": 0}, key_b={"sun": True, "at": [round(float(v), 4) for v in plan.GLOW], "color": "#ffa58a", "energy": .52},
         fog={"color": "#8b86ad", "density": .0011, "energy": .6},
         heavens={"sea": plan.SEA, "four_way": [.52, .47, .82], "moon_bright": 0.0, "steep": .55, "wide": 26.0, "glitter": 1.0})
     x, z, y = plan.GATE

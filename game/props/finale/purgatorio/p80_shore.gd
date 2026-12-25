@@ -8,6 +8,7 @@ extends Prop
 const SAND := preload("res://game/props/finale/purgatorio/p80_sand.gdshader")
 const GROWTH := preload("res://game/props/finale/purgatorio/p80_growth.gdshader")
 const PILOT := preload("res://game/props/finale/purgatorio/p80_pilot.gdshader")
+const STONE := preload("res://game/props/finale/purgatorio/p80_stone.gdshader")
 const GLOW := preload("res://game/props/finale/purgatorio/purgatorio_glow.gdshader")
 const DEW := preload("res://game/props/finale/purgatorio/p80_dew.gdshader")
 const THINGS := preload("res://art/models/finale_rock/p80_things.glb")
@@ -56,6 +57,17 @@ static func thing(name_: String) -> ArrayMesh:
 	return found
 
 
+## Rough marble for what is loose.
+static func rough(color: Color, meters: float) -> ShaderMaterial:
+	var paint := ShaderMaterial.new()
+	paint.shader = STONE
+	paint.set_shader_parameter(&"rock_color", load("res://art/textures/hotel_marble_cream/color.jpg"))
+	paint.set_shader_parameter(&"rock_normal", load("res://art/textures/hotel_marble_cream/normal.jpg"))
+	paint.set_shader_parameter(&"color", color)
+	paint.set_shader_parameter(&"meters", meters)
+	return paint
+
+
 static func data() -> Dictionary:
 	return Building.read_json(DATA)
 
@@ -66,6 +78,8 @@ func _ready() -> void:
 	var places := data()
 	_lay_sand()
 	_close_sea(places.fence)
+	_smooth_way(places.way, 1.12, 0.08)
+	_smooth_way(places.rift, 1.2, 0.09)
 	await FloorManager.breathe(self)
 	for kind: String in PLANTS_FAR:
 		_plant(kind, places[kind])
@@ -116,6 +130,29 @@ func _close_sea(fence: Array) -> void:
 		wall.shape = shape
 		wall.transform = Transform3D(Basis.looking_at((to - from).normalized().cross(Vector3.UP)), (from + to) / 2.0 + Vector3.UP * 2.0)
 		add_child(wall)
+
+
+## A ribbon over the steps, which can't be seen, so that nobody stumbles on them.
+func _smooth_way(points: Array, half: float, over: float) -> void:
+	var at: Array[Vector3] = []
+	for point: Array in points:
+		at.append(Vector3(point[0], float(point[2]) + over, point[1]))
+	var faces := PackedVector3Array()
+	var left := PackedVector3Array()
+	var right := PackedVector3Array()
+	for i: int in at.size():
+		var way := at[mini(i + 1, at.size() - 1)] - at[maxi(i - 1, 0)]
+		var side := Vector3(-way.z, 0, way.x).normalized() * half
+		left.append(at[i] - side)
+		right.append(at[i] + side)
+	for i: int in at.size() - 1:
+		faces.append_array([left[i], right[i], right[i + 1], left[i], right[i + 1], left[i + 1]])
+	var ribbon := ConcavePolygonShape3D.new()
+	ribbon.backface_collision = true
+	ribbon.set_faces(faces)
+	var solid := CollisionShape3D.new()
+	solid.shape = ribbon
+	add_child(solid)
 
 
 func _mesh(name_: String) -> ArrayMesh:
@@ -171,7 +208,7 @@ func _grow_pines() -> void:
 		tree.scale = Vector3.ONE * (1.0 + 0.2 * (i % 2))
 		part(_mesh("pine_%d" % (i % 2)), Vector3.ZERO, tree).material_override = bark
 		part(_mesh("needles_%d" % (i % 2)), Vector3.ZERO, tree).material_override = _paint("needles")
-	var gray := FinaleFigures.stone(Color("#a79a8c"), 0.9, 0.0, 0.0)
+	var gray := FinaleFigures.stone(Color("#6f6256"), 0.9, 0.0, 0.0)
 	for i: int in DRIFTWOOD.size():
 		var wood := part(_mesh("drift_%d" % i), Vector3(DRIFTWOOD[i].x, DRIFTWOOD[i].y, DRIFTWOOD[i].z))
 		wood.rotation.y = DRIFTWOOD[i].w

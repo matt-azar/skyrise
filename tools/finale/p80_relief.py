@@ -979,11 +979,11 @@ def make_floor(look):
         picture = np.dstack([normal[..., 0] * 0.5 + 0.5, normal[..., 1] * 0.5 + 0.5, np.clip(z / RAISED, 0, 1)])
         save((np.clip(picture[::-1], 0, 1) * 255).astype(np.uint8), f"floor_{i}.webp", quality=90)
         # The stone itself: a grid with the same heights.
-        k = 73
+        k = 91
         xs, ys = np.linspace(0, wide, k), np.linspace(0, long, k)
         jx, jy = np.minimum((xs / step).astype(int), FINE - 1), np.minimum((ys / step).astype(int), FINE - 1)
         from scipy.ndimage import gaussian_filter
-        soft = gaussian_filter(z, 7)
+        soft = gaussian_filter(z, 13) * 0.75 # Lower than its picture, so that no edge looks sawn.
         g = np.array([[start + long * i + y, soft[b, a], out0 + x] for x, a in zip(xs, jx) for y, b in zip(ys, jy)])
         color = np.array([[x / wide, y / long, 0, 1] for x in xs for y in ys])
         quads = [[a * k + b, a * k + b + 1, (a + 1) * k + b + 1] for a in range(k - 1) for b in range(k - 1)] + [[a * k + b, (a + 1) * k + b + 1, (a + 1) * k + b] for a in range(k - 1) for b in range(k - 1)]
