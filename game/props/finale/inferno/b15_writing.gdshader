@@ -41,13 +41,18 @@ void fragment() {
 	float edge = min(min(UV.x, 1.0 - UV.x) * size.x, min(UV.y, 1.0 - UV.y) * size.y);
 	float ash = (1.0 - hand * smoothstep(0.02, 0.2, edge + (lumps - 0.5) * 0.12)) * smoothstep(0.22, 0.48, lumps + 0.22 + 0.2 * (1.0 - smoothstep(0.0, 0.2, edge)));
 	float letter = ink(UV);
-	vec3 normal = normalize(turn * normalize(vec3(slope * 1.3 * (1.0 - ash) + (vec2(cloud(p * 23.0 + 0.4), cloud(p * 23.0 + 7.0)) - 0.5) * 0.5 * ash, 1.0)));
+	// The ash has sunk into the letters, so they show under it.
+	float sunk = smoothstep(0.1, 0.8, textureLod(words, UV, 2.5).r + (lumps - 0.5) * 0.5) * ash;
+	vec3 normal = normalize(turn * normalize(vec3(slope * mix(1.3, 0.7, ash) + (vec2(cloud(p * 23.0 + 0.4), cloud(p * 23.0 + 7.0)) - 0.5) * 0.5 * ash, 1.0)));
 	vec3 light = finale_light(at, normal, 1.0, vec2(0.6, 0.0), 0.2) + b15_light(at, normal, 1.0) * 1.6;
-	vec3 color = mix(vec3(0.05, 0.035, 0.03), vec3(0.42, 0.38, 0.35) * (0.6 + 0.7 * lumps), ash);
+	// The stone is its own here: the cover behind it stands in the light of its fire, too bright to read on.
+	float grit = cloud(p * 140.0);
+	vec3 stone = mix(vec3(0.20, 0.17, 0.15) * (0.55 + 0.6 * lumps + 0.35 * grit), vec3(0.022, 0.016, 0.014), smoothstep(0.2, 0.7, letter + abs(slope.y) * 0.4));
+	vec3 color = mix(stone, vec3(0.42, 0.38, 0.35) * (0.6 + 0.7 * lumps) * (1.0 - 0.62 * sunk), ash);
 	ALBEDO = color;
 	NORMAL = normalize((VIEW_MATRIX * vec4(normal, 0.0)).xyz);
 	ROUGHNESS = 0.95;
 	SPECULAR = 0.1;
 	EMISSION = color * light;
-	ALPHA = max(ash, smoothstep(0.2, 0.7, letter + abs(slope.y) * 0.4));
+	ALPHA = smoothstep(0.0, 0.07, edge + (lumps - 0.5) * 0.05);
 }

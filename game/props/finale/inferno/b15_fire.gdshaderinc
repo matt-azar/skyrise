@@ -1,6 +1,7 @@
 // The light of hundreds of fires, from a map of it that tools/finale/land/b15.py draws.
 // B15Field gives these values to every material of the level.
 #include "res://game/finale/finale_light.gdshaderinc"
+#include "res://game/finale/finale_detail.gdshaderinc"
 
 uniform sampler2D glow : repeat_disable, filter_linear_mipmap; // Red is how much, green and blue where from.
 uniform vec3 origin = vec3(0.0); // Of the level, in the world.
