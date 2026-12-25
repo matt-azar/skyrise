@@ -7,6 +7,7 @@ render_mode blend_mix, depth_draw_never, cull_disabled, shadows_disabled;
 // It mirrors the sky that PurgatorioHeavens gives it. Both files know the sun's way, so one of them goes by another name.
 #define sun_way sky_sun_way
 #include "purgatorio_sky.gdshaderinc"
+#include "res://game/finale/finale_grain.gdshaderinc"
 #undef sun_way
 
 uniform vec3 center = vec3(0.0); // From the floor.
@@ -24,6 +25,9 @@ float grain(vec2 p) {
 }
 
 float cloud(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
 	return mix(mix(grain(p), grain(p + vec2(1, 0)), f.x), mix(grain(p + vec2(0, 1)), grain(p + vec2(1, 1)), f.x), f.y);

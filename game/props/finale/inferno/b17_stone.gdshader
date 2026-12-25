@@ -5,6 +5,7 @@ render_mode cull_disabled, fog_disabled;
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "b17_ditch.gdshaderinc"
 #include "res://game/finale/figure_carving.gdshaderinc"
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform vec3 color : source_color = vec3(0.4);
 uniform vec3 leaf : source_color = vec3(0.46, 0.325, 0.15);
@@ -31,6 +32,9 @@ float grain(vec3 p) {
 }
 
 float cloud(vec3 p) {
+	if (grain_is_read()) {
+		return grain_read_3(p);
+	}
 	vec3 i = floor(p);
 	vec3 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
@@ -56,7 +60,10 @@ void fragment() {
 	float far = distance(CAMERA_POSITION_WORLD, at);
 	// Hammered, so that the light breaks on it.
 	float fine = exp(-far * 0.12);
-	vec3 dent = vec3(cloud(own * 21.0) - 0.5, cloud(own * 21.0 + 7.3) - 0.5, cloud(own * 21.0 + 3.1) - 0.5);
+	vec3 dent = vec3(0.0);
+	if (fine > mix(0.15, 0.0, finale_detail)) {
+		dent = vec3(cloud(own * 21.0) - 0.5, cloud(own * 21.0 + 7.3) - 0.5, cloud(own * 21.0 + 3.1) - 0.5);
+	}
 	vec3 bent = normalize(n + dent * mix(0.25, 0.55, mine.w) * fine);
 	// The chisel's marks, wear and dirt that all the finale's people have.
 	vec3 carved = normalize(FRONT_FACING ? local_normal : -local_normal);

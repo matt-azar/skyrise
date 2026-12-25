@@ -1,6 +1,7 @@
 shader_type spatial;
 // The body of the fire behind its sheets: red, slow, and dark in places, so that nothing beyond it can be seen.
 render_mode unshaded, blend_premul_alpha, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform sampler2D flames : repeat_disable, filter_linear_mipmap;
 uniform float across = 15.0;
@@ -17,6 +18,9 @@ void vertex() {
 }
 
 float lump(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

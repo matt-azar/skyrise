@@ -24,6 +24,8 @@
 #   scripts/bench --parts=hotel [--graphics=low]  Stands at each point of a route and times
 #                                  the card with lamps, reflections, props and lighting
 #                                  switched off in turn, to find what a floor spends it on
+#   scripts/bench --parts=purgatorio_5_up --finale [--graphics=low]  Names what each shader costs
+#                                  in a view of the Divine Comedy
 set -euo pipefail
 source "$(dirname "$(readlink -f "$0")")/common.sh"
 isolate

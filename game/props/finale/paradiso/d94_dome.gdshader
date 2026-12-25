@@ -3,6 +3,7 @@ shader_type spatial;
 // figures that Dürer drew in 1515, engraved in gold.
 render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
 #include "d94_heaven.gdshaderinc"
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform sampler2D names : repeat_disable, filter_nearest; // Which figure a place belongs to.
 uniform float figure = 0.15; // How bright the engraving is.
@@ -25,6 +26,9 @@ float grain(vec2 p) {
 }
 
 float soft(vec3 p) {
+	if (grain_is_read()) {
+		return grain_read_3(p);
+	}
 	vec3 i = floor(p);
 	vec3 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
@@ -46,7 +50,7 @@ void fragment() {
 	vec2 uv = heaven_uv(own);
 	// Sharpness worked out from the direction, since the picture's seam would confuse it.
 	float px = max(length(dFdx(own)), length(dFdy(own)));
-	float lod = max(log2(px * 6144.0 / TAU), 0.0);
+	float lod = max(log2(max(px * 6144.0 / TAU, 1e-6)), 0.0);
 	vec3 ink = textureLod(figures, uv, lod).rgb;
 	// The burin's groove: one side of each line catches the light.
 	float shade = textureLod(figures, uv + vec2(0.9 / 6144.0, 0.9 / 3072.0), lod).r - textureLod(figures, uv - vec2(0.9 / 6144.0, 0.9 / 3072.0), lod).r;

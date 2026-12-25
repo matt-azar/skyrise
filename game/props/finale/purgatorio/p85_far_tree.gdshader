@@ -3,6 +3,7 @@ shader_type spatial;
 render_mode unshaded, shadows_disabled;
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "p85_sun.gdshaderinc"
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform vec3 low : source_color = vec3(0.9, 0.7, 0.5);
 uniform vec3 band : source_color = vec3(1.0, 0.6, 0.3);
@@ -25,6 +26,9 @@ float grain(vec3 p) {
 }
 
 float cloud(vec3 p) {
+	if (grain_is_read()) {
+		return grain_read_3(p);
+	}
 	vec3 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
 	return mix(mix(mix(grain(p), grain(p + vec3(1, 0, 0)), f.x), mix(grain(p + vec3(0, 1, 0)), grain(p + vec3(1, 1, 0)), f.x), f.y),

@@ -2,6 +2,7 @@ shader_type spatial;
 // Tongues of fire that stand by themselves. Each has its own beat, and leans as it goes along.
 // Their data: a number of its own, how far it is split in two, how it leans, and how bright it is.
 render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled;
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform vec3 core : source_color = vec3(1.0, 0.86, 0.55);
 uniform vec3 body : source_color = vec3(1.0, 0.42, 0.10);
@@ -17,6 +18,9 @@ float grain(vec2 p) {
 }
 
 float cloud(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

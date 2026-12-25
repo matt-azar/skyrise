@@ -49,7 +49,7 @@ vec3 air(vec4 luck, vec4 more, float time) {
 	vec3 middle = vec3(sin(t) * 50.0, 32.0 + 11.0 * sin(t * 1.7 + stream), -38.0 + 30.0 * cos(t * 0.83 + stream * 2.1));
 	float a = more.x * TAU + t * 5.0;
 	float z = more.y * 2.0 - 1.0;
-	vec3 off = vec3(cos(a) * sqrt(1.0 - z * z), z, sin(a) * sqrt(1.0 - z * z)) * pow(abs(more.z), 0.4);
+	vec3 off = vec3(cos(a) * sqrt(max(1.0 - z * z, 0.0)), z, sin(a) * sqrt(max(1.0 - z * z, 0.0))) * pow(abs(more.z), 0.4);
 	float wide = 2.0 + 8.0 * (0.5 + 0.5 * sin(t * 2.3 + stream * 1.3)) * (0.35 + 0.65 * sin(luck.y * PI));
 	return middle + off * wide * vec3(1.5, 0.75, 1.5);
 }

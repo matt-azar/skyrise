@@ -2,6 +2,7 @@ shader_type spatial;
 // Letters cut into the cover of a tomb, and the ash that lies over them until a hand has wiped it off.
 render_mode depth_draw_never, shadows_disabled;
 #include "b15_fire.gdshaderinc"
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform sampler2D words : repeat_disable, filter_linear_mipmap_anisotropic; // White on black.
 uniform vec2 size = vec2(3.0, 1.3);
@@ -15,6 +16,9 @@ float grain(vec2 p) {
 }
 
 float cloud(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
 	return mix(mix(grain(p), grain(p + vec2(1, 0)), f.x), mix(grain(p + vec2(0, 1)), grain(p + vec2(1, 1)), f.x), f.y);

@@ -2,6 +2,7 @@ shader_type spatial;
 // The glowing breath that fills each ditch: rings one over the other, in the ditch's own color. From the ledge they are
 // what makes the pit a picture of circles of light. The points' colors are the color, and their alpha how near the walls.
 render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform float strength = 0.1;
 
@@ -12,6 +13,9 @@ float grain(vec2 p) {
 }
 
 float cloud(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

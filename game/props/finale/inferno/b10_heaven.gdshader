@@ -3,6 +3,7 @@ shader_type spatial;
 // river a pale light stands behind the castle, low over the water. Over the lawn it is a high pale cloud with
 // light in it, and no sun.
 render_mode unshaded, cull_front, fog_disabled, shadows_disabled, depth_draw_never;
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform vec3 high : source_color = vec3(0.75, 0.95, 0.8);
 uniform vec3 low : source_color = vec3(0.1, 0.16, 0.13);
@@ -21,6 +22,9 @@ float grain(vec2 p) {
 }
 
 float cloud(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
 	return mix(mix(grain(p), grain(p + vec2(1, 0)), f.x), mix(grain(p + vec2(0, 1)), grain(p + vec2(1, 1)), f.x), f.y);

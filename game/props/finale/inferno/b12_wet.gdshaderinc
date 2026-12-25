@@ -1,5 +1,6 @@
 // What the shaders of the rain share: water on everything, and the one light seen in it.
 #include "res://game/finale/finale_light.gdshaderinc"
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 float b12_grain(vec2 p) {
 	vec3 q = fract(vec3(p.xyx) * 0.1031);
@@ -8,6 +9,9 @@ float b12_grain(vec2 p) {
 }
 
 float b12_cloud(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
@@ -15,6 +19,9 @@ float b12_cloud(vec2 p) {
 }
 
 float b12_cloud3(vec3 p) {
+	if (grain_is_read()) {
+		return grain_read_3(p);
+	}
 	float low = floor(p.y);
 	float f = fract(p.y);
 	return mix(b12_cloud(p.xz + low * 17.3), b12_cloud(p.xz + (low + 1.0) * 17.3), f * f * (3.0 - 2.0 * f));

@@ -52,7 +52,7 @@ from scipy.spatial import cKDTree
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import sculpt
-from body import Body, triangles
+from body import Body, triangles, _WEIGHTS
 
 ROOT = HERE.parents[1]
 GAP = 0.009 # Between skin and cloth.
@@ -227,7 +227,12 @@ def comb(mesh, body, posed, tonsure=False):
         body.combed = sculpt.locks(body, still, "tonsure" if tonsure else "short", None, 3).simplify_quadric_decimation(face_count=1800)
         body.at, body.turned = at, turned
     hair = body.combed
-    return trimesh.Trimesh(body.at["head"] + (hair.vertices - body.head("head")) @ body.turned["head"].T, hair.faces, process=False)
+    # Where the skull of this pose is, as `body` may have been posed again since.
+    ids = np.array([int(i) for i, w in _WEIGHTS["head"] if w > 0.95])
+    home, there = body.rest[ids], posed[ids]
+    u, _, v = np.linalg.svd((home - home.mean(0)).T @ (there - there.mean(0)))
+    turned = v.T @ np.diag([1, 1, np.sign(np.linalg.det(v.T @ u.T))]) @ u.T
+    return trimesh.Trimesh(there.mean(0) + (hair.vertices - home.mean(0)) @ turned.T, hair.faces, process=False)
 
 
 def suits(how, dice):

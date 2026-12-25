@@ -22,7 +22,7 @@ float grain(vec2 p) {
 float drawn(vec3 n, float px, float r, int i) {
 	float lon = atan(n.x, n.z) / TAU;
 	float lat = asin(clamp(n.y, -1.0, 1.0)) / PI; // -0.5 to 0.5
-	float flat_ = max(sqrt(1.0 - n.y * n.y), 0.05);
+	float flat_ = max(sqrt(max(1.0 - n.y * n.y, 0.0)), 0.05);
 	float w = px / r; // A dot, in radians.
 	float m = abs(fract(lon * 24.0) - 0.5) * TAU / 24.0 * flat_;
 	float lines = smoothstep(w * 1.2 + 0.0012, w * 0.3, abs(TAU / 48.0 * flat_ - m)) * 0.10 * smoothstep(0.14, 0.32, flat_);

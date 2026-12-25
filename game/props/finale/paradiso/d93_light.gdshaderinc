@@ -1,6 +1,7 @@
 // The light of Saturn: warm where the sun of the place falls, lapis where it does not.
 // The sun is a real lamp with shadows (D93Hall). Light from all around comes from the level's look.
 #include "../../../finale/finale_light.gdshaderinc"
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 const vec3 D93_LAPIS = vec3(0.0110, 0.0230, 0.1150);
 const vec3 D93_GOLD = vec3(0.92, 0.60, 0.19);
@@ -12,6 +13,9 @@ float d93_grain(vec3 p) {
 }
 
 float d93_cloud(vec3 p) {
+	if (grain_is_read()) {
+		return grain_read_3(p);
+	}
 	vec3 i = floor(p);
 	vec3 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

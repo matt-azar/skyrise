@@ -2,6 +2,7 @@ shader_type spatial;
 // The brook that has gnawed its way down: thin, quick and clear, with the light of the opening in it.
 render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled;
 #include "res://game/finale/finale_light.gdshaderinc"
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform vec4 rings[4]; // x, z, seconds since, strength.
 uniform float wake = 0.0; // How much of the clear light has come.
@@ -13,6 +14,9 @@ float grain(vec2 p) {
 }
 
 float cloud(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
 	return mix(mix(grain(p), grain(p + vec2(1, 0)), f.x), mix(grain(p + vec2(0, 1)), grain(p + vec2(1, 1)), f.x), f.y);

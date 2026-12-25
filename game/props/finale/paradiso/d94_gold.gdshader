@@ -3,6 +3,7 @@ shader_type spatial;
 // not yellow. Hollows are filled with lapis enamel.
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "d94_heaven.gdshaderinc"
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform vec3 gold : source_color = vec3(1.0, 0.72, 0.31);
 uniform vec3 enamel : source_color = vec3(0.035, 0.075, 0.36);
@@ -20,6 +21,9 @@ float grain(vec3 p) {
 }
 
 float cloud(vec3 p) {
+	if (grain_is_read()) {
+		return grain_read_3(p);
+	}
 	vec3 i = floor(p);
 	vec3 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

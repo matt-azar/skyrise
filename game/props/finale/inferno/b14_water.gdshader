@@ -31,6 +31,9 @@ float height(vec2 p, vec4 about, float fine) {
 	float land = about.r * 8.0;
 	h += sin(land * 7.0 + TIME * 0.9) * exp(-land * 1.6) * 0.05 * fine * move;
 	for (int i = 0; i < 8; i++) {
+		if (rings[i].w < 0.001) {
+			continue;
+		}
 		float r = distance(p, rings[i].xy);
 		float t = rings[i].z;
 		h += rings[i].w * sin((r - t * 0.8) * 10.0) * exp(-abs(r - t * 0.8) * 2.2) * exp(-t * 0.55) * 0.5;
@@ -72,8 +75,9 @@ void fragment() {
 	vec2 off = vec2(across.x * 0.5, abs(across.y) + abs(across.z) * 0.6) * pull * mix(0.16, 0.5, smoothstep(2.0, 40.0, far)) * vec2(1.0, sign(slope.y + slope.x));
 	vec3 image = vec3(0.0);
 	float whole = 0.0;
-	for (int i = 0; i < 5; i++) {
-		float t = float(i) - 2.0;
+	int taps = finale_detail < 0.25 ? 1 : 2; // To each side of the middle.
+	for (int i = -taps; i <= taps; i++) {
+		float t = float(i) * 2.0 / float(taps);
 		vec2 uv = SCREEN_UV + off + vec2(0.0, t * (0.0022 + 0.02 * pull));
 		uv = clamp(uv, vec2(0.002), vec2(0.998));
 		float share = exp(-t * t * 0.35);

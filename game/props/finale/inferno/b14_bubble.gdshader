@@ -34,7 +34,7 @@ void fragment() {
 		if (q > 1.0) {
 			discard;
 		}
-		vec3 n = normalize(vec3(p.x / max(full, 0.01), sqrt(1.0 - q * q) * 0.8 + 0.05, p.y / max(full, 0.01)));
+		vec3 n = normalize(vec3(p.x / max(full, 0.01), sqrt(max(1.0 - q * q, 0.0)) * 0.8 + 0.05, p.y / max(full, 0.01)));
 		lit = pow(abs(q), 5.0) * 0.55 + 1.6 * pow(max(dot(reflect(-view, n), normalize(vec3(0.3, 0.8, -0.6))), 0.0), 30.0) + 0.6 * pow(max(dot(reflect(-view, n), normalize(vec3(0.0, 0.15, -1.0))), 0.0), 12.0);
 	} else {
 		float t = (age - 0.7) / 0.3;

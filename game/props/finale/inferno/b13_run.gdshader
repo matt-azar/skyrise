@@ -2,6 +2,7 @@ shader_type spatial;
 // Gold that runs like sand: coins and grains, falling down the sides of the stair.
 render_mode cull_disabled, depth_draw_opaque;
 #include "res://game/finale/finale_light.gdshaderinc"
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform sampler2D coins : source_color, repeat_enable, filter_linear_mipmap;
 uniform float strength : hint_range(0.0, 1.0) = 0.0; // How much of it runs.
@@ -15,6 +16,9 @@ float grain(vec2 p) {
 }
 
 float wave(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

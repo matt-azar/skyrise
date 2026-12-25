@@ -2,6 +2,7 @@ shader_type spatial;
 // Water that spills from the bowl of the fountain, and stands in it.
 render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled;
 #include "res://game/finale/finale_light.gdshaderinc"
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform float falls = 1.0;
 
@@ -12,6 +13,9 @@ void vertex() {
 }
 
 float lump(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

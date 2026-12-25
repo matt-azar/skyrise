@@ -1,5 +1,6 @@
 // Mother of pearl, for everything on 87 that is part of the shell. Places are in the floor's own meters.
 #include "res://game/finale/finale_light.gdshaderinc"
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 const vec3 PEARL_GOLD = vec3(0.95, 0.45, 0.075);
 const vec3 PEARL_LAPIS = vec3(0.012, 0.03, 0.17);
@@ -11,6 +12,9 @@ float pearl_chance(vec3 p) {
 }
 
 float pearl_cloud(vec3 p) {
+	if (grain_is_read()) {
+		return grain_read_3(p);
+	}
 	vec3 i = floor(p);
 	vec3 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

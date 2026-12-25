@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FRAMES, STOP = 16, 12 # Of the run, and of coming to rest.
 SECONDS, STOPPING = 0.74, 1.7
 RATE = 170
+FINE = 3 # Times as many columns in the folds of a cloak as in the cloth that falls.
 UP = np.array([0.0, 1.0, 0.0])
 
 PEOPLE = {
@@ -199,7 +200,7 @@ class Cloth:
         whole = 2 * np.pi if self.shut else np.radians(how["open"])
         self.angles = np.arange(n) / spokes * whole - (0 if self.shut else whole / 2) + (0 if self.shut else np.pi)
         ids = np.arange(n * (rings + 1)).reshape(rings + 1, n)
-        self.ids = ids
+        self.ids = self.fine = ids # `fine` has more columns, which only the finished folds have.
         first, second, rests, stiff = [], [], [], []
         ring = np.linalg.norm(np.diff(np.vstack([collar(self.angles), collar(self.angles[:1])]), axis=0), axis=1).sum() / (2 * np.pi) if self.shut else 0.1
         down = how["long"] / rings
@@ -220,11 +221,17 @@ class Cloth:
         self.links = [x[self.order] for x in self.links]
         self.held = np.arange(n)
         self.down, self.how = down, how
+        self.faces = self.fine_faces = self.between(ids)
+        if not self.shut and how["long"] > 0.9 and spokes > 20:
+            self.fine = np.arange((spokes * FINE + 1) * (rings + 1)).reshape(rings + 1, -1)
+            self.fine_faces = self.between(self.fine)
+
+    def between(self, ids):
         a, b = ids[:-1], ids[1:]
         nxt = (lambda m: np.roll(m, -1, 1)) if self.shut else (lambda m: m[:, 1:])
         cut = (lambda m: m) if self.shut else (lambda m: m[:, :-1])
         q = np.stack([cut(a), nxt(a), nxt(b), cut(b)], -1).reshape(-1, 4)
-        self.faces = np.concatenate([q[:, [0, 1, 2]], q[:, [0, 2, 3]]])
+        return np.concatenate([q[:, [0, 1, 2]], q[:, [0, 2, 3]]])
 
     def start(self, place):
         top = self.collar(self.angles)
@@ -288,27 +295,30 @@ def pleated(cloth, p):
     if cloth.how["long"] < 0.5 and cloth.how.get("open") == 190: # Hair.
         deep, many = 0.010, 7
     elif "open" in cloth.how:
-        deep, many = 0.040, max(2, cloth.spokes // 6)
+        deep, many = 0.050, max(2, cloth.spokes // 4)
     else:
         deep, many = 0.017, cloth.spokes // 6
     cloth.pleats = many
     grid = p.reshape(*cloth.ids.shape, 3).copy() # Without the crumples of the falling cloth.
-    for _ in range(6 if "open" in cloth.how else 2):
+    for _ in range(16 if cloth.fine is not cloth.ids else 6 if "open" in cloth.how else 2):
         q = np.pad(grid, ((0, 1), (1, 1), (0, 0)), "wrap" if cloth.shut else "edge")
         q[-1] = q[-2] * 2 - q[-3]
         if not cloth.shut:
             q[:, 0], q[:, -1] = q[:, 1] * 2 - q[:, 2], q[:, -2] * 2 - q[:, -3]
         grid[1:] = grid[1:] * 0.4 + 0.15 * (q[1:-1, :-2] + q[1:-1, 2:] + q[:-2, 1:-1] + q[2:, 1:-1])
+    if cloth.fine is not cloth.ids:
+        wide = np.arange(cloth.spokes + 1)
+        grid = CubicSpline(wide, grid, axis=1)(np.linspace(0, cloth.spokes, cloth.fine.shape[1]))
     p = grid.reshape(-1, 3)
-    n = trimesh.Trimesh(p, cloth.faces, process=False).vertex_normals
-    rows, columns = cloth.ids.shape
+    n = trimesh.Trimesh(p, cloth.fine_faces, process=False).vertex_normals
+    rows, columns = cloth.fine.shape
     down = np.arange(rows)[:, None] / (rows - 1)
-    u = np.arange(columns)[None] / cloth.spokes * many
+    u = np.arange(columns)[None] / (columns if cloth.shut else columns - 1) * many
     wave = np.sqrt(np.abs(np.sin(np.pi * (u + 0.12 * np.sin(down * 4 + np.floor(u) * 1.7))))) - 0.6
     size = 0.7 + 0.6 * np.modf(np.abs(np.sin(np.floor(u) * 91.7) * 437.5))[0]
     q = p.reshape(rows, columns, 3)
-    fold = np.linalg.norm(np.diff(q, axis=1), axis=2).mean(1, keepdims=True) * cloth.spokes / many # No deeper than it is wide.
-    return p + n * (wave * size * np.minimum(deep * down, fold * 0.17)).reshape(-1, 1)
+    fold = np.linalg.norm(np.diff(q, axis=1), axis=2).mean(1, keepdims=True) * (columns if cloth.shut else columns - 1) / many # No deeper than it is wide.
+    return p + n * (wave * size * np.minimum(deep * down, fold * (0.24 if cloth.fine is not cloth.ids else 0.17))).reshape(-1, 1)
 
 
 def dressed(cloths, places, skin, skin_normals):
@@ -320,7 +330,7 @@ def dressed(cloths, places, skin, skin_normals):
         points, out = np.concatenate(under), np.concatenate(away)
         tree = cKDTree(points)
         hung = np.ones(len(p), bool)
-        hung[cloth.held] = False
+        hung[:cloth.fine.shape[1]] = False
         for _ in range(3):
             far, near = tree.query(p, 4)
             for k in range(4):
@@ -328,7 +338,7 @@ def dressed(cloths, places, skin, skin_normals):
                 push = np.where(hung & (deep > 0) & (far[:, k] < 0.07), np.minimum(deep, 0.05), 0)
                 p = p + out[near[:, k]] * (push * 0.6)[:, None]
         done[i] = p
-        under.append(p), away.append(trimesh.Trimesh(p, cloth.faces, process=False).vertex_normals)
+        under.append(p), away.append(trimesh.Trimesh(p, cloth.fine_faces, process=False).vertex_normals)
     return done
 
 
@@ -428,7 +438,7 @@ def make(name):
         parts = [trimesh.Trimesh(points[used], skin_faces, process=False)]
         if how.get("hair"):
             parts.append(comb(parts[0], body, points, how["hair"] == "tonsure"))
-        return parts, [trimesh.Trimesh(p, c.faces, process=False) for p, (c, _) in zip(cloth, cloths)]
+        return parts, [trimesh.Trimesh(p, c.fine_faces, process=False) for p, (c, _) in zip(cloth, cloths)]
 
     parts, _ = full(frames[3])
     count = [4600, 900]
@@ -457,7 +467,7 @@ def make(name):
             base += len(v[-1])
         cuts = []
         for mesh, (cloth, _) in zip(drapes, cloths):
-            cuts.append([base, cloth.ids.shape[1], cloth.ids.shape[0], cloth.pleats * 2.0])
+            cuts.append([base, cloth.fine.shape[1], cloth.fine.shape[0], cloth.pleats * 2.0])
             v.append(mesh.vertices), n.append(mesh.vertex_normals), faces_.append(mesh.faces + base)
             base += len(mesh.vertices)
         v, n, index = np.concatenate(v), np.concatenate(n), np.concatenate(faces_)
