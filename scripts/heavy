@@ -3,15 +3,17 @@
 #   scripts/heavy COMMAND...   Waits for its turn, then runs COMMAND. For work that no script here does,
 #                              such as carving or Blender
 # scripts/generate, test, shots, bench, bake and the others wait by themselves, through common.sh.
-# ./play never waits, and jobs wait while it runs. A computer whose processor doesn't say how warm
+# ./play never waits, and jobs wait while it or Dinosaur Park is open. A computer whose processor doesn't say how warm
 # it is, such as a cloud container, never waits either.
 #
 # The turn is the lock ~/.local/state/heavy-job.lock. Dinosaur Park's agents share the graphics card
 # through another lock, so a turn holds both. Someone who runs a script under either lock by hand has
 # the turn already.
 # A job starts at once on a cool computer. After a hot moment, or a job of over a minute, the computer
-# must first stay cool for two minutes. A job during which the processor stays at 95 °C for a minute is
-# paused until it has cooled, and its output says so. Don't trust a frame time measured across a pause.
+# must first stay cool for two minutes. A job is paused once the processor stays at 92 °C, or the graphics
+# card at 86, for 12 seconds. It goes on at 72 and 70, and its output says so. One busy core can take
+# dellpc from 65 to 97 °C in two seconds. Don't trust a frame time measured across a pause.
+# Dinosaur Park's tools/turn.sh does the same with the same locks: change both together.
 #
 # SKYRISE_HOT and SKYRISE_HOT_CARD set the limits for starting, in °C. SKYRISE_SKIP_TURN=1 is for Matt:
 # it never waits.
@@ -19,7 +21,7 @@
 turn_lock="${XDG_STATE_HOME:-$HOME/.local/state}/heavy-job.lock"
 card_lock="$HOME/.cache/dinopark-agents/gpu.lock"
 turn_files=()
-tick="${SKYRISE_HEAT_TICK:-5}" # Seconds between looks at the temperature.
+tick="${SKYRISE_HEAT_TICK:-3}" # Seconds between looks at the temperature.
 
 # The processor's temperature in °C, or nothing if it can't be read.
 processor_heat() {
@@ -52,9 +54,13 @@ held_above() { # FILE
 	return 1
 }
 
-# Matt's own game, as ./play starts it. Every script starts Godot in another way, or adds --cctv.
+# Matt's own game, as ./play starts it: every script starts Godot in another way, or adds --cctv.
+# Or Dinosaur Park, whose project is in a folder named godot. Its agents' runs hold the turn, so what
+# is open during this turn is Matt's.
 someone_plays() {
-	pgrep -a -u "$(id -u)" godot 2>/dev/null | grep -E -- 'godot --path [^ ]+ --( |$)' | grep -vqE -- '--cctv|--headless'
+	pgrep -a -u "$(id -u)" 'godot|DinosaurPark|park-view' 2>/dev/null |
+		grep -E -- 'godot --path [^ ]+ --( |$)|godot --path [^ ]+/godot( |$)|^[0-9]+ ([^ ]*/)?(DinosaurPark|park-view)' |
+		grep -vqE -- ' (--cctv|--headless|--editor)'
 }
 
 wait_for_lock() { # FILE. The lock is kept until this script and all it started have ended.
@@ -74,33 +80,33 @@ below() { # PROCESS. Everything it started, and what those started.
 	done
 }
 
-# Runs beside a job until it ends. Pauses it while the processor is far too hot, and notes when a long
+# Runs beside a job until it ends. Pauses it while the computer is far too hot, and notes when a long
 # job ended. It signals only what the job started.
 watch_job() { # PROCESS
-	local job="$1" began=$SECONDS hot=0 paused=() heat
+	local job="$1" began=$SECONDS hot=0 paused=() heat card
 	trap '((${#paused[@]} == 0)) || kill -CONT "${paused[@]}" 2>/dev/null; exit' EXIT TERM INT HUP
 	# A log that is a file is shared, so that the job doesn't write over this. A pipe is opened only to
 	# speak, because whoever reads it waits until everyone has closed it.
 	say() { if [[ -f /dev/fd/3 ]]; then echo "$1" >&3; else echo "$1" >>"/proc/$job/fd/2"; fi || true; }
 	while kill -0 "$job"; do
 		sleep "$tick"
-		heat="$(processor_heat)"
+		heat="$(processor_heat)" card="$(card_heat)"
 		if ((${#paused[@]})); then
-			((${heat:-0} <= 80)) || continue
+			((${heat:-0} <= 72 && card <= 70)) || continue
 			kill -CONT "${paused[@]}"
 			paused=()
-			say "Going on: the processor is down to $heat °C."
-		elif ((${heat:-0} < 95)); then
+			say "Going on: processor $heat °C, card $card °C."
+		elif ((${heat:-0} < 92 && card < 86)); then
 			hot=0
-		elif ((++hot >= 12)); then
+		elif ((++hot >= 4)); then
 			hot=0
 			paused=($(below "$job"))
 			((${#paused[@]})) || continue
 			kill -STOP "${paused[@]}"
-			say "Paused: the processor stayed at 95 °C or more ($heat °C). Times measured in this run are wrong."
+			say "Paused, too hot: processor $heat °C, card $card °C. Times measured in this run are wrong."
 		fi
 	done
-	((SECONDS - began < 12 * tick)) || touch "$turn_lock.long"
+	((SECONDS - began < 60)) || touch "$turn_lock.long"
 }
 
 take_turn() { # What it is for
@@ -115,23 +121,23 @@ take_turn() { # What it is for
 	export SKYRISE_HAS_TURN=1 # Scripts that this one runs are part of its turn.
 	if someone_plays; then
 		echo "Waiting until the game is closed." >&2
-		while someone_plays; do sleep 20; done
+		while someone_plays; do sleep "$tick"; done
 	fi
 	local hot="${SKYRISE_HOT:-70}" hot_card="${SKYRISE_HOT_CARD:-65}" need=1 cool=0 looks=0 told= heat card ended
 	ended="$(stat -c %Y "$turn_lock.long" 2>/dev/null)" || ended=0
-	(($(date +%s) - ended >= 24 * tick)) || need=24
+	(($(date +%s) - ended >= 120)) || need=40
 	while :; do
 		heat="$(processor_heat)" card="$(card_heat)"
 		if ((${heat:-0} <= hot && card <= hot_card)); then
 			((++cool < need)) || break
 		else
-			cool=0 need=24
+			cool=0 need=40
 		fi
 		if [[ -z "$told" ]]; then
 			echo "Letting the computer cool first: processor $heat °C, card $card °C." >&2
 			told=1
 		fi
-		if ((++looks > 360)); then
+		if ((++looks > 600)); then
 			echo "Stopped: the computer did not cool down in half an hour (processor $heat °C, card $card °C). Tell Matt." >&2
 			exit 1
 		fi
