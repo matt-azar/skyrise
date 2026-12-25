@@ -34,7 +34,7 @@
 			"second_meters": 7,
 			"second_depth": 0.4,
 			"meters": 9,
-			"depth": 0.9,
+			"depth": 0.7,
 			"bright": 1.25,
 			"shine": 0.05,
 			"shader": "res://game/props/finale/purgatorio/p81_stone.gdshader"
@@ -115,8 +115,8 @@
 			0.5
 		],
 		"above": [
-			"#9fc0ea",
-			0.85
+			"#8fb2e4",
+			0.66
 		],
 		"below": [
 			"#c79a80",

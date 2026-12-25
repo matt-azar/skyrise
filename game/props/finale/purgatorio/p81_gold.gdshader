@@ -10,7 +10,7 @@ void vertex() {
 	kind = UV2.x;
 	vec3 side = normalize(cross(NORMAL, vec3(0.0, 1.0, 0.0)));
 	float wander = 0.05 * sin(UV.x * 3.1) + 0.03 * sin(UV.x * 7.7 + 1.0);
-	VERTEX += side * (UV.y * (0.035 + 0.018 * sin(UV.x * 4.3)) + wander);
+	VERTEX += side * (UV.y * 0.07 + wander);
 	VERTEX.y += 0.03;
 }
 
@@ -18,8 +18,11 @@ void fragment() {
 	if (kind > 0.5) {
 		discard;
 	}
-	float across = 1.0 - abs(UV.y);
+	// It runs like a crack: thick and thin, with little turns.
+	float bend = 0.22 * sin(UV.x * 17.0) + 0.16 * sin(UV.x * 31.0 + 2.0) + 0.10 * sin(UV.x * 67.0);
+	float wide = 0.26 + 0.14 * sin(UV.x * 4.3) + 0.08 * sin(UV.x * 23.0);
+	float across = clamp(1.0 - abs(UV.y - bend) / wide, 0.0, 1.0);
 	float glint = pow(0.5 + 0.5 * sin(UV.x * 5.0 - TIME * 1.1), 6.0);
-	ALBEDO = mix(vec3(0.62, 0.36, 0.10), vec3(1.0, 0.80, 0.42), across) * (0.7 + 1.6 * glint);
-	ALPHA = strength * smoothstep(0.0, 0.5, across) * 0.9;
+	ALBEDO = mix(vec3(0.42, 0.17, 0.02), vec3(0.95, 0.56, 0.12), across) * (0.8 + 1.8 * glint);
+	ALPHA = strength * smoothstep(0.0, 0.35, across);
 }

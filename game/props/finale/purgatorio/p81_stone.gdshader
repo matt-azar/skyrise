@@ -43,8 +43,11 @@ void fragment() {
 	w /= w.x + w.y + w.z;
 	vec3 p = place / meters;
 	vec3 near = three(rock_color, p, w);
+	float dist = distance(CAMERA_POSITION_WORLD, at);
+	float close = exp(-dist * 0.09);
+	float small = level(three(rock_color, place.yzx / 0.62, w.yzx));
 	vec3 far = three(rock_color, p.zxy * 0.19 + 0.37, w.zxy);
-	float gray = level(near);
+	float gray = clamp(level(near) + (small - 0.45) * 0.55 * close, 0.0, 1.0);
 	float wide = level(far);
 	float wall = 1.0 - smoothstep(0.45, 0.8, abs(n.y));
 	// Beds that sweep up and down, as if the stone had been kneaded.
@@ -56,11 +59,13 @@ void fragment() {
 	float joint = smoothstep(0.05, 0.0, min(into, 1.0 - into)) * joints * wall;
 	float thread = smoothstep(0.10, 0.0, abs(fine - 0.5)) * wall * joints;
 	vec3 color = livid(place, gray, wide, kind) * tint.rgb * bright;
-	color *= 1.0 - 0.62 * joint - 0.16 * thread;
+	color *= 1.0 - 0.62 * joint - 0.16 * thread * exp(-dist * 0.03);
 	color *= mix(0.86, 1.12, fract(kind * 7.0 + floor(layer * 5.0) * 0.37) * wall + (1.0 - wall) * 0.5);
 	vec2 run = w.x > w.z ? place.zy : place.xy;
-	float streak = level(texture(rock_color, run * vec2(0.31, 0.035)).rgb) * 0.6 + level(texture(rock_color, run * vec2(0.083, 0.011) + 0.4).rgb) * 0.4;
-	color *= mix(vec3(1.0), vec3(0.50, 0.50, 0.58), smoothstep(0.55, 0.28, streak) * wall * 0.85);
+	// Up close these would be smears, and far away a weave.
+	float streak = level(texture(rock_color, run * vec2(0.083, 0.011) + 0.4).rgb);
+	streak = mix(streak, level(texture(rock_color, run * vec2(0.31, 0.045)).rgb), 0.5 * exp(-dist * 0.03) * (1.0 - close));
+	color *= mix(vec3(1.0), vec3(0.50, 0.50, 0.58), smoothstep(0.55, 0.28, streak) * wall * mix(0.7, 0.25, close));
 	// Pale lichen in rounds.
 	float round_ = level(texture(rock_color, place.zy * 0.9 + place.x).rgb);
 	color = mix(color, mix(vec3(0.62, 0.64, 0.58), vec3(0.85, 0.72, 0.45), sunlit) * bright * 0.8, smoothstep(0.62, 0.7, wide) * smoothstep(0.6, 0.8, round_) * 0.35);
@@ -72,7 +77,9 @@ void fragment() {
 	second *= smoothstep(0.3, 0.7, n.y);
 	vec3 bent = depth * mix(1.0, second_depth, second) * (vec3(0.0, bump_x.y, bump_x.x) * w.x + vec3(bump_y.x, 0.0, bump_y.y) * w.y + vec3(bump_z.x, bump_z.y, 0.0) * w.z);
 	bent = normalize(normalize(facing) + bent - vec3(0.0, joint * 0.4, 0.0));
-	color = mix(color, three(second_color, place / second_meters, w) * second_tint.rgb * mix(1.0, 1.35, sunlit), second);
+	color = mix(color, mix(three(second_color, place / second_meters, w), vec3(dot(three(second_color, place / second_meters, w), vec3(0.4, 0.5, 0.1))), 0.45 * (1.0 - sunlit * 0.6)) * second_tint.rgb * mix(1.0, 1.35, sunlit), second);
+	vec2 chip = texture(rock_normal, (w.y > 0.5 ? place.xz : run) / 0.62).xy * 2.0 - 1.0;
+	bent = normalize(bent + close * 0.7 * (1.0 - second) * (w.y > 0.5 ? vec3(chip.x, 0.0, chip.y) : (w.x > w.z ? vec3(0.0, chip.y, chip.x) : vec3(chip.x, chip.y, 0.0))));
 	vec3 light = finale_light(at, bent, COLOR.r, COLOR.gb, 0.12);
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
 	vec3 way = normalize(finale_key_a.w < 0.0 ? finale_key_a.xyz : finale_key_a.xyz - at);

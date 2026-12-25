@@ -27,7 +27,7 @@ void fragment() {
 		vec3 hit = at + back * far;
 		float gray = level(texture(rock_color, hit.zy * 0.2).rgb);
 		float bed = fract((hit.y + 0.75 * sin(hit.z * 0.16)) / 1.9);
-		vec3 stone = livid(hit, gray, 0.4, 0.5) * mix(0.55, 0.95, sunlit) * (0.55 + 0.35 * smoothstep(0.0, 6.0, hit.y)) * (1.0 - 0.4 * smoothstep(0.08, 0.0, bed));
+		vec3 stone = livid(hit, gray, 0.4, 0.5) * mix(1.15, 2.1, sunlit) * (0.45 + 0.65 * smoothstep(0.0, 6.0, hit.y)) * (1.0 - 0.4 * smoothstep(0.08, 0.0, bed));
 		color = mix(color, stone, smoothstep(0.0, 0.06, -back.x - 0.02) * smoothstep(60.0, 40.0, hit.y));
 	}
 	float edge = 0.04 + 0.96 * pow(1.0 - max(dot(-way, normal), 0.0), 5.0);

@@ -66,6 +66,7 @@ func _process(_delta: float) -> void:
 		return
 	eyes.show_through(_soul)
 	eyes.show_through(_palm_light, 1)
+	get_tree().call_group(&"p81_sunlit", &"shine", (eyes.get_parent() as P81Trust).sunlit) # For those that came after the act.
 	set_process(false)
 
 

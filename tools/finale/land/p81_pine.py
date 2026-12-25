@@ -32,20 +32,21 @@ def needles(own):
         for t in far:
             i = min(int(t), len(limb) - 2)
             at = limb[i] + (limb[i + 1] - limb[i]) * (t - i)
-            for _ in range(6):
+            for _ in range(9):
                 centers.append(at + own.normal(0, 1, 3) * [0.17, 0.05, 0.17] + [-0.06, 0.05, 0])
     centers = np.array(centers)
     middle = centers.mean(0)
     v, n, c, f = [], [], [], []
     for at in centers:
-        for _ in range(38):
+        for _ in range(26):
             way = own.normal(0, 1, 3) + [-0.7, 0.55, 0]
             way /= np.linalg.norm(way)
-            long = own.uniform(0.09, 0.17)
+            long = own.uniform(0.06, 0.13)
+            root = at + own.normal(0, 1, 3) * [0.055, 0.03, 0.055]
             side = np.cross(way, own.normal(0, 1, 3))
-            side = side / np.linalg.norm(side) * 0.005
+            side = side / np.linalg.norm(side) * 0.0036
             k = len(v) * 3
-            v.append([at - side, at + side, at + way * long])
+            v.append([root - side, root + side, root + way * long])
             up = (at - middle) * [0.6, 2.4, 0.6] + way * 0.4 + [0, 0.35, 0]
             n.append(np.tile(up / np.linalg.norm(up), (3, 1)))
             open_ = np.clip(0.55 + (at[1] - middle[1]) * 1.1 + own.uniform(-0.12, 0.12), 0.25, 1)

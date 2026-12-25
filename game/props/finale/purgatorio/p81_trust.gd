@@ -14,6 +14,7 @@ const GOLD := preload("res://game/props/finale/purgatorio/p81_gold.gdshader")
 const EMBER := preload("res://game/props/finale/purgatorio/p81_ember.gdshader")
 const MIST := preload("res://game/props/finale/purgatorio/p81_mist.gdshader")
 const HAND := preload("res://game/props/finale/purgatorio/p81_hand.gdshader")
+const HAND_DEPTH := preload("res://game/props/finale/purgatorio/p81_hand_depth.gdshader")
 const ANGEL := preload("res://game/props/finale/purgatorio/p81_angel.gdshader")
 const GLORY := preload("res://game/props/finale/purgatorio/p81_glory.gdshader")
 const CLOUDS := preload("res://art/textures/purgatorio_air/clouds.png")
@@ -139,6 +140,10 @@ func _build() -> void:
 	_palm.scale = Vector3.ONE * HAND_SIZE
 	_palm.visible = false
 	add_child(_palm)
+	var hidden := ShaderMaterial.new()
+	hidden.shader = HAND_DEPTH
+	hidden.render_priority = P81Eyes.THROUGH
+	_palm.add_child(FinaleFigures.one("p81_hand", hidden))
 	_seat_angel()
 	_wind = loop("loop_moby_masthead_wind", Vector3(6, -3, -13), -16.0, 60.0)
 	_wind.play()
