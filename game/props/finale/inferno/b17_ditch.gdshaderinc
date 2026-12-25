@@ -36,7 +36,7 @@ vec3 pit_veil(vec3 color, vec3 camera, vec3 at) {
 	vec3 way = at - camera;
 	float far = length(way);
 	float high = (at.y + camera.y) * 0.5 - pit.y;
-	float thick = 1.0 - exp(-max(far - 14.0, 0.0) * 0.0050 * mix(1.0, 0.62, smoothstep(-5.0, 45.0, high)));
+	float thick = 1.0 - exp(-max(far - 14.0, 0.0) * 0.0050 * mix(1.35, 0.6, smoothstep(-8.0, 34.0, high)));
 	vec3 air = mix(vec3(0.040, 0.038, 0.038), vec3(0.030, 0.036, 0.046), smoothstep(-22.0, 34.0, at.y - pit.y));
 	air += vec3(0.052, 0.058, 0.066) * pow(max(dot(way / max(far, 0.001), normalize(finale_key_a.xyz - camera)), 0.0), 2.5);
 	return mix(color, air, thick);

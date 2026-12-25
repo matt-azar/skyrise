@@ -4,10 +4,10 @@ render_mode fog_disabled;
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "b17_ditch.gdshaderinc"
 
-uniform sampler2D rock_color : source_color, repeat_enable, filter_linear_mipmap;
-uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap;
-uniform sampler2D second_color : source_color, repeat_enable, filter_linear_mipmap;
-uniform sampler2D second_normal : hint_normal, repeat_enable, filter_linear_mipmap;
+uniform sampler2D rock_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D second_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D second_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform vec4 tint : source_color = vec4(1.0);
 uniform vec4 second_tint : source_color = vec4(1.0);
 uniform float bright = 1.0;
@@ -34,7 +34,11 @@ void vertex() {
 
 void fragment() {
 	vec3 n = normalize(facing + vec3(0.0, 0.0002, 0.0));
-	vec3 w = pow(abs(n), vec3(5.0));
+	// The points' normals melt into one another over long triangles. The face's own keep edges sharp and the grain in place.
+	vec3 plain = normalize(cross(dFdx(place), dFdy(place)) + vec3(0.0, 0.0000001, 0.0));
+	plain *= sign(dot(plain, CAMERA_POSITION_WORLD - place) + 0.0000001);
+	vec3 w = pow(abs(normalize(mix(n, plain, 0.85))), vec3(5.0));
+	n = normalize(mix(n, plain, mix(0.35, 0.6, cut)) + vec3(0.0, 0.0002, 0.0));
 	w /= w.x + w.y + w.z;
 	vec3 p = place / meters;
 	float far = distance(CAMERA_POSITION_WORLD, place);
@@ -58,12 +62,12 @@ void fragment() {
 	vec3 bent = normalize(n + depth * (1.0 - 0.85 * away) * mix(1.0, second_depth, gilt) * (vec3(0.0, bump_x.y, bump_x.x) * w.x + vec3(bump_y.x, 0.0, bump_y.y) * w.y + vec3(bump_z.x, bump_z.y, 0.0) * w.z));
 	color = mix(color, second_tint.rgb * mix(0.25, 1.6, clamp(worn * 3.0, 0.0, 1.0)) * 0.45, gilt);
 	// Bedding: dark seams that follow the layers, as an engraver would draw them.
-	float layer = place.y * 0.62 + dot(wide, vec3(0.333)) * 2.5 + sin(place.x * 0.11 + place.z * 0.08) * 1.3;
+	float layer = place.y * 0.62 + dot(wide, vec3(0.333)) * 0.7 + sin(place.x * 0.11 + place.z * 0.08) * 1.3;
 	float seam = abs(fract(layer) - 0.5) * 2.0;
-	color *= mix(1.0, mix(0.45, 1.04, smoothstep(0.0, 0.12, seam)), (1.0 - cut) * (1.0 - w.y) * exp(-distance(CAMERA_POSITION_WORLD, place) * 0.012) * (1.0 - gilt * 0.7));
+	color *= mix(1.0, mix(0.6, 1.03, smoothstep(0.0, 0.10, seam)), (1.0 - cut) * (1.0 - w.y) * exp(-distance(CAMERA_POSITION_WORLD, place) * 0.012) * (1.0 - gilt * 0.7));
 	vec3 low = ditch_light(place, bent);
-	float open = COLOR.r;
-	vec3 light = finale_light(place, bent, open, COLOR.gb, 0.10) + low * open;
+	float open = COLOR.r * mix(0.45, 1.0, COLOR.r);
+	vec3 light = finale_light(place, bent, open, COLOR.gb * vec2(1.0 / (1.0 + 7.0 * dot(low, vec3(0.4))), 1.0), 0.10) + low * open;
 	vec3 view = normalize(CAMERA_POSITION_WORLD - place);
 	vec3 way_a = normalize(finale_key_a.xyz - place);
 	vec3 way_b = normalize(finale_key_b.xyz - place);

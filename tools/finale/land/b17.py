@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from rock import *
 from rock import _hash, _march as march
 
-KEYS = [Key((-62, 92, -34), 330, 0.09), Key((30, 6, 30), 46, 0.10)]
+KEYS = [Key((-70, 60, -62), 330, 0.08), Key((30, 6, 30), 46, 0.10)]
 CLIFF = 103.0
 # Each ditch: its name, the inner and outer rim, how high its floor is, its light, how strong, and how high that reaches.
 DITCHES = [("whips", 87.5, 97.0, -6.0, "#d98a3c", 2.8, 4.6), ("filth", 77.5, 84.0, -8.2, "#a3a838", 2.2, 3.6), ("holes", 66.0, 74.0, -10.8, "#ff5a20", 3.0, 4.6), ("turned", 55.5, 62.5, -13.2, "#7fb2e6", 2.8, 4.4),

@@ -88,6 +88,8 @@ func stone(color: Color, seen := Vector3.ONE) -> ShaderMaterial:
 	var made := paint("soul")
 	made.set_shader_parameter(&"color", color)
 	made.set_shader_parameter(&"seen", seen)
+	FinaleFigures.carve(made)
+	made.set_shader_parameter(&"dust", Color(0.1, 0.1, 0.08, 0.0))
 	return made
 
 

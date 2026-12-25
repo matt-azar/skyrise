@@ -3,7 +3,7 @@ shader_type sky;
 
 uniform vec3 low : source_color = vec3(0.10, 0.105, 0.12);
 uniform vec3 high : source_color = vec3(0.55, 0.58, 0.62);
-uniform vec3 toward = vec3(-0.34, 0.6, -0.72);
+uniform vec3 toward = vec3(-0.40, 0.42, -0.60);
 
 float grain(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.55);

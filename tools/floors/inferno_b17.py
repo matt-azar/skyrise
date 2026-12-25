@@ -13,9 +13,9 @@ def on(degrees, out):
 
 
 def build():
-    land = {"rock": "deep_rock", "second": "basement_rust", "shader": HERE + "b17_rock.gdshader", "tint": "#c9ccd2", "second_tint": "#d9a244", "second_meters": 1.4, "depth": 0.8, "second_depth": 0.7, "second_roughness": 0.45, "bright": 3.6, "shine": 0.035}
+    land = {"rock": "deep_rock", "second": "basement_rust", "shader": HERE + "b17_rock.gdshader", "tint": "#c9ccd2", "second_tint": "#d9a244", "second_meters": 1.4, "depth": 0.8, "second_depth": 0.7, "second_roughness": 0.45, "bright": 2.7, "shine": 0.035}
     ground = look(-17, [{"model": "b17_cliff", "meters": 6, **land}, {"model": "b17_bridges", "meters": 5, **land}, {"model": "b17_road", "meters": 4, **land}, {"model": "b17_far", "meters": 12, **land}],
-                  above=("#7e8ca2", 0.17), below=("#4a3a30", 0.22), key_a={"at": [-62, 92, -34], "reach": 330, "color": "#d3deee", "energy": 4.6}, key_b={"at": [30, 6, 30], "reach": 46, "color": "#ffcf8c", "energy": 2.5},
+                  above=("#7e8ca2", 0.11), below=("#4a3a30", 0.12), key_a={"at": [-70, 60, -62], "reach": 330, "color": "#d3deee", "energy": 7.5}, key_b={"at": [30, 6, 30], "reach": 46, "color": "#ffcf8c", "energy": 1.7},
                   fog={"color": "#565b64", "density": 0.0042, "energy": 0.32, "sky": 0.35}, air="#14161a", sky=HERE + "b17_sky.gdshader")
 
     def at(name, degrees, out, look_at, pitch, floor, **more):
@@ -25,8 +25,8 @@ def build():
         return (name, (x, z), math.degrees(math.atan2(x - tx, z - tz)), pitch, floor + 1.67, more)
 
     looks(-17,
-          at("start", -21, 100.4, (0, 0), -15, 14), at("ledge", -20.6, 98.6, (6, 40), -24, 14), at("ramp", -9, 101, (2, 60), -10, 6), at("bank", 0, 99, (0, 0), -9, 0), at("whips", 0, 92.5, (-20, 92), -22, -0.1), at("whips_east", 0, 91, (22, 93), -16, -0.3),
-          at("filth", 0, 81, (14, 81), -24, -2.8), at("holes", 0, 70, (-16, 70), -26, -5.2), at("turned", 0, 59.4, (20, 59), -20, -8.6), at("pitch", 0, 47, (-22, 46), -14, -11.1), at("pitch_down", 0, 45, (10, 46), -34, -11.6), at("broken", 0, 38, (16, 32), -12, -13.6), at("behind", 0, 40, (0, 80), 12, -13.6),
+          at("start", -21, 100.4, (0, 0), -15, 14), at("ledge", -20.6, 98.6, (6, 40), -24, 14), at("ramp", -9, 101, (2, 60), -10, 6), at("bank", 0, 99, (0, 0), -9, 0), at("whips", -0.62, 92.5, (-20, 92), -24, -0.1), at("whips_east", 0.62, 91, (22, 93), -16, -0.3),
+          at("filth", 0, 81, (14, 81), -24, -2.8), at("holes", -0.8, 70, (-16, 70), -26, -5.2), at("turned", 0.95, 59.4, (17, 58.6), -25, -8.6), at("pitch", 0, 47, (-22, 46), -14, -11.1), at("pitch_down", 0, 45, (10, 46), -34, -11.6), at("broken", 0, 38, (16, 32), -12, -13.6), at("behind", 0, 40, (0, 80), 12, -13.6),
           at("cloak", 8, 35.6, (18, 34.6), -10, -16), at("throat", 16, 32, (26, 32), -4, -18.5), at("road", 32, 32, (46, 33), -3, -18.5), at("staked", 40.6, 32.6, (45, 35.4), -14, -18.5), at("over", 50, 30.3, (66, 18), -30, -18.5), at("snakes", 54, 27.9, (72, 23), -36, -17.7),
           at("ruin", 60, 32, (71, 26), 4, -18.4), at("ridge", 72, 27.6, (72, 0), -12, -16.9), at("flames", 72, 17, (100, 15), -20, -21.6), at("well", 72, 14, (72, 0), 6, -22.9), at("giants", 60, 12.2, (240, 6), 14, -23.2), at("back_up", 72, 11.6, (68, 60), 8, -23.2), at("bertran", 88, 13, (96, 11), -4, -23.2),
           at("done", 72, 15, (72, 0), -4, -22.2, done=True), at("road_done", 26, 32, (12, 33), 0, -18.5, done=True))

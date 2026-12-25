@@ -22,7 +22,7 @@ const PLAINER := 40.0 ## From here on a crowd is drawn with the simpler figures.
 const PLAIN_SPANS := 26.0 ## The same for the bridges.
 const SECTORS := 6
 const LEAD := Color("#8b8d92")
-const TONES := {"driven": Color("#a39a8e"), "demon": Color("#3a3634"), "mired": Color("#5a5238"), "buried": Color("#a89c8c"), "turned": Color("#969ca4"), "boiled": Color("#6a5c50"), "thief": Color("#98958a"), "serpent": Color("#3d4238")}
+const TONES := {"driven": Color("#a39a8e"), "demon": Color("#3a3634"), "mired": Color("#5a5238"), "buried": Color("#a89c8c"), "turned": Color("#757b84"), "boiled": Color("#6a5c50"), "thief": Color("#98958a"), "serpent": Color("#3d4238")}
 const STAKED := Vector2(44.0, 35.3) # Degrees and how far out. Also in tools/finale/land/b17.py.
 const WELL := Color("#a9bccb") # The light out of the well, once the act is done.
 const WINGS: Array[Array] = [ # Who, degrees, how far out, height, how fast it goes round, size.
@@ -72,7 +72,7 @@ func _ready() -> void:
 	places = Building.read_json(PLACES)
 	for row: Array in places.ditches:
 		_rings.append(Vector4(row[1], row[2], row[3], row[6]))
-		var light := Color(String(row[4])).srgb_to_linear() * float(row[5]) * 3.6
+		var light := Color(String(row[4])).srgb_to_linear() * float(row[5]) * 4.4
 		_colors.append(Vector4(light.r, light.g, light.b, 0))
 	_rings.append(Vector4(-10.5, 10.5, -33.0, 9.0))
 	_colors.append(Vector4.ZERO)
@@ -99,6 +99,8 @@ func _ready() -> void:
 func stone(color: Color, gilt := 0.0, seen := Vector2.ONE) -> ShaderMaterial:
 	var material := ShaderMaterial.new()
 	material.shader = STONE
+	FinaleFigures.carve(material)
+	material.set_shader_parameter(&"dust", Color(0.3, 0.29, 0.28, 0.12))
 	material.set_shader_parameter(&"color", color)
 	material.set_shader_parameter(&"gilt", gilt)
 	material.set_shader_parameter(&"seen", seen)
@@ -296,7 +298,7 @@ func _add_glow() -> void:
 	var rings := part(tool.commit(), Vector3.ZERO)
 	var material := ShaderMaterial.new()
 	material.shader = GLOW
-	material.set_shader_parameter(&"strength", 0.020)
+	material.set_shader_parameter(&"strength", 0.024)
 	rings.material_override = material
 	rings.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
@@ -446,7 +448,7 @@ func _mist(at: Vector3, wide: float, color: Color, strength: float) -> void:
 
 ## Caiaphas across the road, and those of the last ditches on the bank of the well.
 func _add_others() -> void:
-	var pale := stone(Color("#a59c90"), 0.0, Vector2(0.6, 1.0))
+	var pale := stone(Color("#857a6c"), 0.0, Vector2(0.5, 0.8))
 	var staked := FinaleFigures.one("b17_staked", pale)
 	# On a slab that leans toward the road, his feet to it. The monks go by below him.
 	staked.basis = Basis(Vector3.UP, deg_to_rad(STAKED.x + 180.0)) * Basis(Vector3.RIGHT, 0.346) * Basis.from_scale(Vector3.ONE * 1.5)
