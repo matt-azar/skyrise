@@ -15,6 +15,9 @@ front: lines of the title page after the author's name.
 
 import re
 
+# The title page and the reprint's copyright lines.
+POTTER = r"^BY$|^BEATRIX POTTER$|^_Author|^THE (TALE|TAILOR) OF|^GLOUCESTER$|^NEW YORK$|WARNE|Frederick Warne & Co|COPYRIGHT|All rights reserved|^PRINTED IN|^Printed and bound|^First published|^ISBN|^12 13 14"
+
 RECIPES = {}
 
 
@@ -331,11 +334,11 @@ RECIPES.update({
     "under_the_window": {"pictures": True, "open": "Under the Window", "before": window_pages, "front": ["Pictures and rhymes for children"]},
     "grimm": {"pictures": True, "before": grimm_stories, "front": ["Translated by Lucy Crane", "With pictures by Walter Crane"]},
     "just_so": {"pictures": True, "lead": True, "skip": r"HOW THE LEOPARD GOT HIS SPOTS|RVDYARD KIPLING", "stop": r"Country Life Press|^THE COUNTRY LIFE", "front": ["With pictures by the author and Joseph M. Gleeson"]},
-    "nonsense": {"pictures": True, "notes": False, "alts": True, "begin": r"^NONSENSE RHYMES AND", "layout": "rhymegrid|xhtml_table_width", "at": "h2 h3", "lead": True, "before": nonsense_rhymes, "part": r"^(NONSENSE SONGS|NONSENSE STORIES|LAUGHABLE LYRICS)\.?$", "whole": r"^NONSENSE (BOTANY|ALPHABETS|COOKERY)|^INTRODUCTION|^ONE HUNDRED|^TWENTY-SIX", "after": numbered_twins, "skip": r"1894|by Edward Lear.*", "drop": r"^\d+ \d+ \d+ \d+ |^Nonsense Songs, Stories, Botany|^No\. \d No\.|^The (Owl and the Pussy-Cat The|Story of the Four Little Children who Went Round the World The|Dong with a Luminous Nose The)|^(Baccopipia|Barkia|Armchairia) \w+ \w+|^(Baccopipia|Barkia|Armchairia) \w+\.\t|^Amblongus Pie Crumb|I have married a black", "stop": r"^Index$"},
+    "nonsense": {"pictures": True, "not_pictures": r"(^|/)149\.", "notes": False, "alts": True, "begin": r"^NONSENSE RHYMES AND", "layout": "rhymegrid|xhtml_table_width", "at": "h2 h3", "lead": True, "before": nonsense_rhymes, "part": r"^(NONSENSE SONGS|NONSENSE STORIES|LAUGHABLE LYRICS)\.?$", "whole": r"^NONSENSE (BOTANY|ALPHABETS|COOKERY)|^INTRODUCTION|^ONE HUNDRED|^TWENTY-SIX", "after": numbered_twins, "skip": r"1894|by Edward Lear.*", "drop": r"^\d+ \d+ \d+ \d+ |^Nonsense Songs, Stories, Botany|^No\. \d No\.|^The (Owl and the Pussy-Cat The|Story of the Four Little Children who Went Round the World The|Dong with a Luminous Nose The)|^(Baccopipia|Barkia|Armchairia) \w+ \w+|^(Baccopipia|Barkia|Armchairia) \w+\.\t|^Amblongus Pie Crumb|I have married a black", "stop": r"^Index$"},
     "winnie_the_pooh": {"pictures": True, "front": ["With decorations by Ernest H. Shepard"]},
-    "peter_rabbit": {"pictures": True, "open": "The Tale of Peter Rabbit"},
-    "squirrel_nutkin": {"pictures": True, "open": "The Tale of Squirrel Nutkin"},
-    "tailor_of_gloucester": {"pictures": True, "open": "The Tailor of Gloucester"},
+    "peter_rabbit": {"pictures": True, "open": "The Tale of Peter Rabbit", "drop": POTTER},
+    "squirrel_nutkin": {"pictures": True, "open": "The Tale of Squirrel Nutkin", "drop": POTTER},
+    "tailor_of_gloucester": {"pictures": True, "open": "The Tailor of Gloucester", "drop": POTTER},
     "treasure_island": {"pictures": True, "part": r"^PART ", "begin": r"^PART I", "front": ["With pictures by Milo Winter"]},
     # G. Atlases and the city
     "ten_days_mad_house": {"pictures": True, "at": "h2 h3", "part": r"^Miscellaneous Sketches", "heads": [(r"^(TRYING TO BE A SERVANT|Nellie Bly as a White Slave)\..*", r"\1")], "drop": r"^\[THE END|^BY NELLIE BLY|Vandewater Street|^TEN DAYS IN A MAD-HOUSE\.$|CONSTIPATION", "stop": r"^HEALTH FOOD CO|^Neuralgine,|^WHY ARE"},

@@ -3637,7 +3637,7 @@ art/grand_library/plates/grimm/,113 pictures from Household Stories (tools/libra
 data/grand_library/books/just_so.json.gz,"Just So Stories, 1902",https://www.gutenberg.org/ebooks/32488,Rudyard Kipling,Public domain in the US
 art/grand_library/plates/just_so/,61 pictures from Just So Stories (tools/library/books.py),https://www.gutenberg.org/ebooks/32488,The illustrators of that edition,Public domain in the US
 data/grand_library/books/nonsense.json.gz,"Nonsense Books, 1888",https://www.gutenberg.org/ebooks/13650,Edward Lear,Public domain in the US
-art/grand_library/plates/nonsense/,445 pictures from Nonsense Books (tools/library/books.py),https://www.gutenberg.org/ebooks/13650,The illustrators of that edition,Public domain in the US
+art/grand_library/plates/nonsense/,444 pictures from Nonsense Books (tools/library/books.py),https://www.gutenberg.org/ebooks/13650,The illustrators of that edition,Public domain in the US
 data/grand_library/books/winnie_the_pooh.json.gz,"Winnie-the-Pooh, 1926",https://www.gutenberg.org/ebooks/67098,A. A. Milne,Public domain in the US
 art/grand_library/plates/winnie_the_pooh/,112 pictures from Winnie-the-Pooh (tools/library/books.py),https://www.gutenberg.org/ebooks/67098,The illustrators of that edition,Public domain in the US
 data/grand_library/books/peter_rabbit.json.gz,"The Tale of Peter Rabbit, 1902",https://www.gutenberg.org/ebooks/14838,Beatrix Potter,Public domain in the US
