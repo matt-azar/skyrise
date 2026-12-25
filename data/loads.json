@@ -328,6 +328,7 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "basement_plant": [
+    "res://art/models/basement_coal_shovel/basement_coal_shovel.gltf",
     "res://art/models/basement_flashlight/basement_flashlight.gltf",
     "res://art/models/basement_mug_white/basement_mug_white.gltf",
     "res://art/models/basement_oil_can_copper/basement_oil_can_copper.gltf",
