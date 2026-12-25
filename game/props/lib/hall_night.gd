@@ -8,7 +8,10 @@ const AHEAD := 9 ## Pages further on.
 const AWAY := 4.0
 
 var book := ""
-var place: Dictionary = {}
+## Where it lies open, once its pages are set.
+var place: Dictionary:
+	get:
+		return _open.place
 ## What the player had read when it was laid open here.
 var behind: Dictionary = {}
 
@@ -46,11 +49,6 @@ func wanted() -> Dictionary:
 	return {"id": "", "place": {}}
 
 
-## As the player left it, but some pages further on.
-func _further(id: String, from: Dictionary) -> Dictionary:
-	return LibPages.new(id, int(from.get("size", 1)), self).further(from, AHEAD if not from.is_empty() else AHEAD * 3)
-
-
 func _look_round() -> void:
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	if player == null:
@@ -71,8 +69,7 @@ func _look_round() -> void:
 func _turn_to(now: Dictionary) -> void:
 	behind = now.duplicate(true)
 	book = now.id
-	place = _further(book, now.place) if not book.is_empty() else {}
-	_open.show_book(book, place)
+	_open.show_book(book, now.place, AHEAD if not (now.place as Dictionary).is_empty() else AHEAD * 3)
 
 
 func capture() -> Variant:
