@@ -406,5 +406,6 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - Tests run on a fast clock, many in one game. One that depends on real time needs `# At real speed: why.` above its `func`.
 - A test that visits every floor should return its floors from `parts()`, as `tests/test_building.gd` does, so that they run side by side.
 - For anything visible, run `scripts/shots` and look at the pictures.
+- A shader must never give an invalid value. `normalize` of a zero vector, such as crossed screen steps on a face seen edge on, or a division by zero paints a whole room black through its reflection. After changing shaders, run `scripts/reflections FLOOR` on the GTX: it checks every room and names the cause.
 - `scripts/test`, `shots`, `bench`, `bake` and `generate` use their own data folder and never touch Matt's save. `./play` uses the real one.
 - dellpc's card is shared with other projects. Run anything that uses it under `flock ~/.cache/dinopark-agents/gpu.lock`. `SKYRISE_GPU=0` uses the built-in Intel graphics instead, which is fine for pictures but not for speed.
