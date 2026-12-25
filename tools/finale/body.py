@@ -90,9 +90,10 @@ def _toward(along, aim, degrees):
 
 
 class Body:
-    """One person. `weight` runs from -1 (starved) to 1 (heavy), and `muscle` from 0 to 1."""
+    """One person. `weight` runs from -1 (starved) to 1 (heavy), and `muscle` from 0 to 1.
+    `fat` adds a belly, thighs and loose flesh, up to 1 or a little over."""
 
-    def __init__(self, sex="male", old=0.0, weight=0.0, muscle=0.0, height=1.76):
+    def __init__(self, sex="male", old=0.0, weight=0.0, muscle=0.0, height=1.76, fat=0.0):
         points = BASE.copy()
 
         def add(name, amount):
@@ -113,12 +114,39 @@ class Body:
         self.height = height
         self.joints = {name: self.rest[ids].mean(0) for name, ids in _SKELETON["joints"].items()}
         self.bones = _SKELETON["bones"]
+        if fat:
+            self._fatten(fat)
         self.order = []
         left = dict(self.bones)
         while left:
             for name in [n for n, b in left.items() if b["parent"] not in left]:
                 self.order.append(name)
                 del left[name]
+
+    def _fatten(self, amount):
+        """Flesh around the trunk and limbs, most at the belly and hips."""
+        share = {kind: np.zeros(len(self.rest)) for kind in ("trunk", "thigh", "arm", "calf")}
+        for bone, rows in _WEIGHTS.items():
+            kind = "trunk" if bone.startswith(("spine", "pelvis", "breast", "root")) else "thigh" if bone.startswith("upperleg") else "arm" if bone.startswith(("upperarm", "lowerarm01")) else "calf" if bone.startswith("lowerleg") else ""
+            if kind:
+                for i, w in rows:
+                    share[kind][int(i)] += w
+        x, y, z = self.rest.T.copy()
+        y = y * 1.76 / self.height
+        lump = lambda at, wide: np.exp(-((y - at) / wide) ** 2)
+        middle = np.interp(y, [0.8, 1.05, 1.4], [0.0, 0.02, -0.01])
+        sides, front, back = 0.36 * lump(1.02, 0.2) + 0.12 * lump(1.32, 0.12), 0.85 * lump(1.03, 0.15) + 0.32 * lump(1.3, 0.09), 0.38 * lump(0.93, 0.13) + 0.15 * lump(1.2, 0.2)
+        w = share["trunk"] * amount
+        self.rest[:, 0] += w * x * sides
+        self.rest[:, 2] += w * (z - middle) * np.where(z > middle, front, back)
+        self.rest[:, 1] -= w * 0.05 * lump(1.0, 0.1) * (z > middle) # It hangs.
+        for kind, ends, more in (("thigh", ("upperleg01", "lowerleg01"), 0.34), ("arm", ("upperarm01", "wrist"), 0.3), ("calf", ("lowerleg01", "foot"), 0.14)):
+            for mark, side in ((".L", 1), (".R", -1)):
+                a, b = self.head(ends[0] + mark), self.head(ends[1] + mark)
+                q = self.rest - a
+                t = np.clip(q @ (b - a) / ((b - a) @ (b - a)), 0, 1)
+                off = q - t[:, None] * (b - a)
+                self.rest += off * (share[kind] * (x * side > 0) * amount * more * (1 - 0.6 * t))[:, None]
 
     def head(self, bone):
         return self.joints[self.bones[bone]["head"]]

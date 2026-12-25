@@ -1,5 +1,11 @@
 {
   "$schema": "../schema/props.schema.json",
   "props": {
+    "b12_feeding": {"script": "res://game/props/finale/inferno/b12_feeding.gd", "boxes": [
+    ]},
+    "b12_people": {"script": "res://game/props/finale/inferno/b12_people.gd", "boxes": [
+    ]},
+    "b12_feast": {"script": "res://game/props/finale/inferno/b12_feast.gd", "boxes": [
+    ]}
   }
 }
