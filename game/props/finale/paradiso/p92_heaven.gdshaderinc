@@ -7,7 +7,7 @@ const vec3 HEART = vec3(0.0, 0.4067, -0.9135); // 24 degrees above the top of th
 const vec3 LAPIS = vec3(0.0065, 0.0185, 0.075);
 
 float heaven_shell(float angle) { // Which shell, and how far through it.
-	return pow(max(angle, 0.0) / 0.2, 0.86);
+	return pow(abs(max(angle, 0.0) / 0.2), 0.86);
 }
 
 // Only the large forms, for mirrors.

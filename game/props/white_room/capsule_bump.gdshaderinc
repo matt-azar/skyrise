@@ -6,7 +6,7 @@ vec3 bump(vec3 normal, vec3 vertex, float height) {
 	vec3 side_y = cross(normal, along_x);
 	float area = dot(along_x, side_x);
 	vec3 slope = sign(area) * (dFdx(height) * side_x + dFdy(height) * side_y);
-	return normalize(abs(area) * normal - slope);
+	return normalize(max(abs(area), 1e-12) * normal - slope);
 }
 
 float grain(vec3 at) {

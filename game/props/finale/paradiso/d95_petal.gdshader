@@ -15,7 +15,7 @@ void vertex() {
 	at = petal_at(mine.x, mine.y, u, v);
 	vec3 along = petal_at(mine.x, mine.y, u + 0.03, v) - petal_at(mine.x, mine.y, u - 0.03, v);
 	vec3 up = petal_at(mine.x, mine.y, u, min(v + 0.03, 1.0)) - petal_at(mine.x, mine.y, u, max(v - 0.03, 0.0));
-	facing = normalize(cross(up, along));
+	facing = normalize(cross(up, along) + vec3(1e-12));
 	facing *= sign(dot(facing, MIDDLE + vec3(0.0, at.y * 0.4 + 20.0, 0.0) - at));
 	lit = petal_light(mine.x);
 	VERTEX = at;

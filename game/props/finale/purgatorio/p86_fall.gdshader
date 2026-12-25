@@ -20,7 +20,7 @@ float lump(vec2 p) {
 }
 
 void fragment() {
-	float n = falls > 0.5 ? lump(vec2(UV.x * 56.0, UV.y * 2.0 - TIME * 3.4)) * lump(vec2(UV.x * 131.0, UV.y * 5.0 - TIME * 5.0)) : pow(lump(at.xz * 9.0 + TIME * vec2(0.7, 1.1)) * lump(at.zx * 7.0 - TIME * 0.9) * 1.6, 2.0);
+	float n = falls > 0.5 ? lump(vec2(UV.x * 56.0, UV.y * 2.0 - TIME * 3.4)) * lump(vec2(UV.x * 131.0, UV.y * 5.0 - TIME * 5.0)) : pow(abs(lump(at.xz * 9.0 + TIME * vec2(0.7, 1.1)) * lump(at.zx * 7.0 - TIME * 0.9) * 1.6), 2.0);
 	float body = falls > 0.5 ? smoothstep(0.16, 0.5, n) * smoothstep(1.0, 0.8, UV.y) + 0.05 : n + 0.10;
 	ALBEDO = (finale_sky.rgb * 0.55 + finale_key_b_color.rgb * 0.22) * body;
 }

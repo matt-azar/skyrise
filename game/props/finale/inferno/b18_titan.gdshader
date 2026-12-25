@@ -3,6 +3,7 @@ shader_type spatial;
 // red is how open a place is, green and blue how much of each key light reaches it, alpha how much is hide.
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "res://game/props/finale/inferno/b18_hair.gdshaderinc"
+#include "res://game/finale/figure_carving.gdshaderinc"
 
 uniform sampler2D rock_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -18,6 +19,7 @@ uniform float made_of = 0.0; // 0 skin and hide, 1 horn and tooth, 2 wet flesh, 
 uniform vec3 from_ice = vec3(0.0); // Cold light that comes up through the ice. It may be brighter than 1.
 uniform float combed = 17.0; // From how near single hairs show.
 uniform float weathered = 0.0; // Finer wrinkles.
+uniform float carved_by = 0.0; // The marks of figure_carving.gdshaderinc, this much larger than on people. 0 is none.
 uniform float ice_reach = 14.0;
 uniform float snow = 0.0; // Settled on whatever is level.
 uniform float rime = 0.0; // Frost that climbs up from the ice.
@@ -31,6 +33,7 @@ uniform float from_front = 1.0; // How much of the second light he takes.
 varying vec3 place;
 varying vec3 facing;
 varying vec3 own;
+varying vec3 own_normal;
 
 vec3 three(sampler2D from, vec3 p, vec3 w) {
 	return texture(from, p.zy).rgb * w.x + texture(from, p.xz).rgb * w.y + texture(from, p.xy).rgb * w.z;
@@ -38,6 +41,7 @@ vec3 three(sampler2D from, vec3 p, vec3 w) {
 
 void vertex() {
 	own = VERTEX;
+	own_normal = NORMAL;
 	place = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
 	if (mirror > 0.5) {
@@ -100,7 +104,14 @@ void fragment() {
 		vec3 across = normalize(cross(n, vec3(0.0, 1.0, 0.001)) + 0.0001);
 		bent = normalize(bent + across * hair * clamp((strand - hair_strands(comb + vec2(0.008, 0.0), fine)) * 4.0, -0.8, 0.8));
 	}
-	vec3 albedo = mix(skin * (0.35 + gray * 2.1), hide * (0.12 + 2.1 * pow(strand, 1.8)), hair);
+	vec3 albedo = mix(skin * (0.35 + gray * 2.1), hide * (0.12 + 2.1 * pow(abs(strand), 1.8)), hair);
+	if (carved_by > 0.0 && hair < 0.9 && made_of < 1.5) {
+		vec3 made = bent;
+		float worn;
+		vec3 color_ = figure_worked(albedo * 1.2, own / carved_by, normalize(own_normal), mat3(MODEL_MATRIX), COLOR.r, 0.0, distance(CAMERA_POSITION_WORLD, place) / carved_by, 0.0, made, worn);
+		albedo = mix(color_, albedo, hair);
+		bent = normalize(mix(made, bent, hair));
+	}
 	float up = smoothstep(0.45, 0.85, bent.y + (gray - 0.35) * 0.5);
 	float low = smoothstep(3.5, 0.0, place.y - ice + gray * 3.0 - 1.0);
 	float white = clamp(up * snow + rime * low * (0.35 + 0.65 * smoothstep(-0.2, 0.5, bent.y)), 0.0, 1.0);
@@ -113,7 +124,7 @@ void fragment() {
 	vec3 way = normalize(finale_key_a.xyz - place);
 	float edge = pow(1.0 - clamp(dot(bent, eye), 0.0, 1.0), 3.0);
 	float glint = pow(max(dot(bent, normalize(eye + way)), 0.0), mix(26.0, 12.0, hair)) * (0.25 + 0.5 * hair) * shine * (made_of > 1.5 ? 5.0 : 1.0);
-	vec3 far_key = finale_key_a_color.rgb * COLOR.g * pow(clamp(1.0 - pow(distance(finale_key_a.xyz, place) / max(finale_key_a.w, 0.01), 2.0), 0.0, 1.0), 2.0);
+	vec3 far_key = finale_key_a_color.rgb * COLOR.g * pow(clamp(1.0 - pow(abs(distance(finale_key_a.xyz, place) / max(finale_key_a.w, 0.01)), 2.0), 0.0, 1.0), 2.0);
 	vec3 wet = vec3(0.0);
 	if (made_of > 1.5) { // What is wet or frozen catches the ice's light too.
 		wet = (finale_key_b_color.rgb * COLOR.b * 0.5 + from_ice * 0.35) * pow(max(dot(bent, normalize(eye + vec3(0.0, 0.25, 0.9))), 0.0), 40.0) * (made_of > 2.5 ? 1.0 : 0.35);

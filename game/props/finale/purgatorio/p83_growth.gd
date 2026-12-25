@@ -12,7 +12,8 @@ const FALL := preload("res://game/props/finale/purgatorio/p83_fall.gdshader")
 const BARK := preload("res://game/finale/finale_rock.gdshader")
 const CLOUDS := preload("res://art/textures/purgatorio_air/clouds.png")
 const LEAVES := 240
-const SECTOR := 24.0 ## Degrees. Grass is drawn in pieces of the ring.
+const SECTOR := 10.0 ## Degrees. Grass is drawn in pieces of the ring.
+const LEAN_FROM := 10.0 ## Meters.
 const BLOOMS: Array[Color] = [Color("#ffffff"), Color("#9a6fae"), Color("#f4f0e2"), Color("#6f8fd0")]
 
 
@@ -35,6 +36,7 @@ func _plant(grass: Array) -> void:
 			parts[id] = []
 		parts[id].append(tuft)
 	var meshes: Array[Mesh] = [_tuft(false, 0), _tuft(true, 1), _tuft(true, 2), _tuft(true, 3)]
+	var plain := _plain_tuft()
 	var materials: Array[ShaderMaterial] = []
 	for kind: int in 4:
 		var paint := ShaderMaterial.new()
@@ -58,10 +60,33 @@ func _plant(grass: Array) -> void:
 			many.set_instance_transform(i, Transform3D(body, Vector3(tuft[0], tuft[1] - 0.02, tuft[2]) - middle))
 			many.set_instance_custom_data(i, Color(tuft[5], tuft[6], tuft[7], dice.randf()))
 		var node := _show(many, materials[kind], middle)
-		node.visibility_range_end = 46.0
+		node.visibility_range_end = LEAN_FROM
+		var lean := _many(plain, tufts.size())
+		for i: int in tufts.size():
+			lean.set_instance_transform(i, many.get_instance_transform(i))
+			lean.set_instance_custom_data(i, many.get_instance_custom_data(i))
+		var far := _show(lean, materials[kind], middle)
+		far.visibility_range_begin = LEAN_FROM
+		far.visibility_range_end = 50.0
 
 
-## Eight blades, or five and a few flowers on stalks.
+## Three broad blades, for grass that is some way off.
+func _plain_tuft() -> Mesh:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i: int in 3:
+		var a := TAU * i / 3.0 + 0.4
+		var out := Vector3(cos(a), 0, sin(a))
+		var side := Vector3(-out.z, 0, out.x) * 0.03
+		for corner: Array in [[-side, 0.0], [side, 0.0], [out * 0.08 + Vector3.UP * 0.19, 1.0]]:
+			tool.set_color(Color.WHITE)
+			tool.set_uv(Vector2(0, corner[1]))
+			tool.set_normal(Vector3.UP)
+			tool.add_vertex(corner[0])
+	return tool.commit()
+
+
+## Nine blades, or five and a few flowers on stalks.
 func _tuft(flowers: bool, seed_: int) -> Mesh:
 	var dice := RandomNumberGenerator.new()
 	dice.seed = 10 + seed_
@@ -109,8 +134,8 @@ func _raise_pines(data: Dictionary) -> void:
 	bark.set_shader_parameter(&"rock_normal", load("res://art/textures/greenhouse_bark/normal.jpg"))
 	bark.set_shader_parameter(&"second_color", load("res://art/textures/greenhouse_bark/color.jpg"))
 	bark.set_shader_parameter(&"meters", 0.8)
-	bark.set_shader_parameter(&"bright", 1.5)
-	bark.set_shader_parameter(&"tint", Color("#d9c7b4"))
+	bark.set_shader_parameter(&"bright", 0.95)
+	bark.set_shader_parameter(&"tint", Color("#d8a98a"))
 	var green := ShaderMaterial.new()
 	green.shader = NEEDLES
 	var dice := RandomNumberGenerator.new()
@@ -132,6 +157,15 @@ func _raise_pines(data: Dictionary) -> void:
 			many.set_instance_custom_data(i, Color(tuft[4], 1, 1, dice.randf()))
 		var crown := _show(many, green, Vector3.ZERO)
 		crown.reparent(tree, false)
+		crown.visibility_range_end = 17.0
+		var few := _many(star, tufts.size() / 3) # Some way off, a third of them, larger.
+		for i: int in few.instance_count:
+			var turned := many.get_instance_transform(i * 3)
+			few.set_instance_transform(i, Transform3D(turned.basis.scaled(Vector3.ONE * 1.65), turned.origin))
+			few.set_instance_custom_data(i, many.get_instance_custom_data(i * 3))
+		var thin := _show(few, green, Vector3.ZERO)
+		thin.reparent(tree, false)
+		thin.visibility_range_begin = 17.0
 		var trunk := CollisionShape3D.new()
 		var post := CylinderShape3D.new()
 		post.radius = 0.24
@@ -147,10 +181,10 @@ func _star() -> Mesh:
 	dice.seed = 3
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i: int in 15:
+	for i: int in 16:
 		var a := i * 2.4
-		var way := Vector3(cos(a), dice.randf_range(0.05, 1.1), sin(a)).normalized() * dice.randf_range(0.13, 0.20)
-		var side := way.cross(Vector3(0.3, 1, 0.2)).normalized() * 0.0075
+		var way := Vector3(cos(a), dice.randf_range(0.25, 1.8), sin(a)).normalized() * dice.randf_range(0.09, 0.15)
+		var side := way.cross(Vector3(0.3, 1, 0.2)).normalized() * 0.006
 		for corner: Array in [[-side, 0.0], [side, 0.0], [way, 1.0]]:
 			tool.set_uv(Vector2(0, corner[1]))
 			tool.set_normal(Vector3.UP)
@@ -193,8 +227,8 @@ func _raise_pennons() -> void:
 	var knob := SphereMesh.new()
 	knob.radius = 0.065
 	knob.height = 0.15
-	for i: int in 9:
-		var angle := 247.0 + i * 5.4
+	for i: int in 14: # Nine toward the finish, and five after the start with a full disc: the sun.
+		var angle := 247.0 + i * 5.4 if i < 9 else 326.0 + (i - 9) * 7.0
 		var at := P83Plan.place(angle, P83Plan.at("outer", angle) - 0.20)
 		part(pole, at + Vector3.UP * 2.2).material_override = bronze
 		part(knob, at + Vector3.UP * 4.45).material_override = bronze
@@ -202,7 +236,7 @@ func _raise_pennons() -> void:
 		flag.basis = Basis(Vector3.UP, deg_to_rad(angle) + PI)
 		var paint := ShaderMaterial.new()
 		paint.shader = PENNON
-		paint.set_shader_parameter(&"phase", (i + 1) / 9.0)
+		paint.set_shader_parameter(&"phase", minf((i + 1) / 9.0, 1.0))
 		flag.material_override = paint
 		flag.custom_aabb = AABB(Vector3(-1, -1.5, -0.5), Vector3(2, 3, 4))
 		flag.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

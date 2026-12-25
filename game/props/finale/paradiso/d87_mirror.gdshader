@@ -25,7 +25,7 @@ void fragment() {
 	float miss = length(to - way * along);
 	float core = smoothstep(0.075, 0.055, miss) * step(0.0, along);
 	float halo = exp(-miss * 5.5) * step(0.0, along);
-	float rays = pow(abs(cos(atan(dot(to - way * along, vec3(0.0, 1.0, 0.0)), dot(to - way * along, normalize(cross(way, vec3(0.0, 1.0, 0.0))))) * 4.0)), 18.0) * exp(-miss * 3.5);
+	float rays = pow(abs(cos(atan(dot(to - way * along, vec3(0.0, 1.0, 0.0)), dot(to - way * along, normalize(cross(way, vec3(0.0, 1.0, 0.0)) + vec3(1e-12)))) * 4.0)), 18.0) * exp(-miss * 3.5);
 	color = mix(color * 0.62, color, 1.0 - lit * 0.4) + (vec3(1.0, 0.83, 0.52) * (halo * 0.9 + rays * 0.35 * step(0.0, along)) + vec3(1.6, 1.5, 1.25) * core) * lit;
 	float r = length(UV * 2.0 - 1.0);
 	color *= mix(1.0, 0.55, smoothstep(0.9, 1.0, r));

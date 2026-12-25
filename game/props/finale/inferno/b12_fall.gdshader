@@ -39,7 +39,7 @@ void vertex() {
 	}
 	at.y += base;
 	vec3 way = normalize(at - CAMERA_POSITION_WORLD);
-	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), way));
+	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), way) + vec3(1e-12));
 	vec3 up = cross(way, side);
 	VERTEX = at + (side * (UV.x - 0.5) - up * (UV.y - 0.5)) * size;
 	float far = distance(at, CAMERA_POSITION_WORLD);

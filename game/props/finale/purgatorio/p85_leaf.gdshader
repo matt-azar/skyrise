@@ -66,7 +66,7 @@ void fragment() {
 	vec3 around = mix(finale_ground.rgb, finale_sky.rgb, n.y * 0.5 + 0.5) * open * open;
 	vec3 light = color * (around + sun * max(onto, 0.0) * 0.85 + finale_key_b_color.rgb * max(dot(n, finale_key_b.xyz), 0.0) * open);
 	// Light through the leaf is yellower, and strongest when looking toward the sun.
-	vec3 through = mix(pow(color, vec3(0.75)) * vec3(1.25, 1.18, 0.30), color * vec3(1.05, 0.95, 0.85), mine.z);
+	vec3 through = mix(pow(abs(color), vec3(0.75)) * vec3(1.25, 1.18, 0.30), color * vec3(1.05, 0.95, 0.85), mine.z);
 	float toward = pow(clamp(dot(-view, sun_way), 0.0, 1.0), 3.0);
 	light += through * sun * max(-onto * 0.8 + 0.2, 0.0) * tilt.b * glow * (0.55 + 0.9 * toward);
 	// Even in the shade some of it comes through.

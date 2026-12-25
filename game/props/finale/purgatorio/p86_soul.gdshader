@@ -16,6 +16,6 @@ void fragment() {
 	float shade = (1.0 - COLOR.r) * 0.9 + 0.25 * clamp(-facing.y + 0.2, 0.0, 1.0);
 	vec3 deep = vec3(0.86, 0.47, 0.14);
 	vec3 pale = vec3(1.0, 0.93, 0.78);
-	ALBEDO = mix(pale, deep, clamp(shade + 0.15, 0.0, 1.0)) + vec3(0.5, 0.38, 0.2) * pow(edge, 3.0);
-	ALPHA = clamp(0.20 + shade * 0.55 + 0.45 * pow(edge, 2.0), 0.0, 0.85) * smoothstep(0.35, 1.15, up) * smoothstep(0.5, 1.6, -VERTEX.z);
+	ALBEDO = mix(pale, deep, clamp(shade + 0.15, 0.0, 1.0)) + vec3(0.5, 0.38, 0.2) * pow(abs(edge), 3.0);
+	ALPHA = clamp(0.20 + shade * 0.55 + 0.45 * pow(abs(edge), 2.0), 0.0, 0.85) * smoothstep(0.35, 1.15, up) * smoothstep(0.5, 1.6, -VERTEX.z);
 }

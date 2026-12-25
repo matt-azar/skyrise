@@ -21,6 +21,16 @@ func _ready() -> void:
 	_build()
 	if is_done():
 		_show_done()
+	_wait_for_the_ride()
+
+
+## A level is loaded while the elevator is still far below it. Until the player is up here,
+## an act must not take them for somebody who fell out of the land.
+func _wait_for_the_ride() -> void:
+	var elevator := Finale.of(self).elevator()
+	if elevator.destination != 0 and is_physics_processing():
+		set_physics_process(false)
+		elevator.arrived.connect(func(_level: int) -> void: set_physics_process(true), CONNECT_ONE_SHOT)
 
 
 func is_done() -> bool:

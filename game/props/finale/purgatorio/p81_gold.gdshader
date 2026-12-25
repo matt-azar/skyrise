@@ -8,7 +8,7 @@ varying float kind;
 
 void vertex() {
 	kind = UV2.x;
-	vec3 side = normalize(cross(NORMAL, vec3(0.0, 1.0, 0.0)));
+	vec3 side = normalize(cross(NORMAL, vec3(0.0, 1.0, 0.0)) + vec3(1e-12));
 	float wander = 0.05 * sin(UV.x * 3.1) + 0.03 * sin(UV.x * 7.7 + 1.0);
 	VERTEX += side * (UV.y * 0.07 + wander);
 	VERTEX.y += 0.03;

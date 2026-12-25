@@ -46,7 +46,7 @@ void fragment() {
 	vec3 light = mix(finale_ground.rgb, finale_sky.rgb, n.y * 0.5 + 0.5) * COLOR.r;
 	light += finale_key_a_color.rgb * clamp((dot(n, sun_way) + 0.15) / 1.15, 0.0, 1.0) * smoothstep(0.35, 0.8, COLOR.r);
 	vec3 lit = color * light;
-	float toward = dot(normalize(to.xz), normalize(sun_way.xz)) * 0.5 + 0.5;
+	float toward = dot(normalize(to.xz + vec2(1e-12)), normalize(sun_way.xz + vec2(1e-12))) * 0.5 + 0.5;
 	vec3 air = low + band * band_bright * (0.12 + 0.88 * toward * toward * toward);
 	ALBEDO = mix(lit, air * 0.86, 0.72 * (1.0 - exp(-max(far - 22.0, 0.0) / 170.0)));
 }

@@ -48,7 +48,7 @@ void fragment() {
 	// Long clouds lie before the light.
 	float toward = max(w.z / max(length(w.xz), 0.001), 0.0);
 	float layer = cloud(vec2(w.x * 3.0 + t, w.y * 17.0 + cloud(vec2(w.x * 5.0 - t, w.y * 6.0)) * 2.0)) * 0.5 + cloud(vec2(w.x * 9.0 - t * 2.0, w.y * 41.0 + layer_bend(w, t))) * 0.3 + cloud(vec2(w.x * 27.0 + t, w.y * 90.0)) * 0.2;
-	float light = pow(toward, 5.0) * exp(-max(w.y - 0.1, 0.0) * 5.5) * 1.15 + 0.12 * pow(toward, 1.5) * exp(-max(w.y, 0.0) * 2.5);
+	float light = pow(abs(toward), 5.0) * exp(-max(w.y - 0.1, 0.0) * 5.5) * 1.15 + 0.12 * pow(abs(toward), 1.5) * exp(-max(w.y, 0.0) * 2.5);
 	light *= mix(0.55, 1.25, smoothstep(0.25, 0.7, layer));
 	color = mix(color, mix(dark, pale, clamp(light * dawn, 0.0, 1.3)), crossing);
 	ALBEDO = mix(color, haze, hazy * smoothstep(0.22, -0.01, w.y));

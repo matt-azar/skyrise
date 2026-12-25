@@ -32,11 +32,11 @@ func _ready() -> void:
 		if not kinds.has(kind):
 			kinds[kind] = []
 		(kinds[kind] as Array).append(entry)
-	var skin := B12Weather.stone(FLESH, base)
+	var skin := B12Weather.flesh(FLESH, base, 1.05)
 	skin.set_shader_parameter(&"crowd", true)
 	for kind: String in kinds:
 		_lay(kind, kinds[kind], skin)
-	var his := B12Weather.stone(Color("#8d7961"), base, 0.75)
+	var his := B12Weather.flesh(Color("#8d7961"), base, 1.0)
 	his.set_shader_parameter(&"seen", Vector2(0.7, 0.8))
 	ciacco = _mover("b12_ciacco", CIACCO, 1.15, his, 0.05)
 	for i: int in TURNERS.size():
@@ -81,7 +81,7 @@ func _eased(to: float) -> float:
 
 
 func _bury(base: float) -> void:
-	_buried = B12Weather.stone(Color("#a3937c"), base, 2.6)
+	_buried = B12Weather.flesh(Color("#a3937c"), base, 2.6)
 	_buried.set_shader_parameter(&"seen", Vector2(0.6, 0.9))
 	var man := FinaleFigures.one("b12_supine", _buried)
 	man.position = Vector3(BURIED.x, B12Field.of().height(BURIED.x, BURIED.z) - 0.1, BURIED.z)

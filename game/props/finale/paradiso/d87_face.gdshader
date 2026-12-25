@@ -49,7 +49,7 @@ void fragment() {
 	float hollow = clamp(1.0 - (around - seen.b) * 2.0, 0.72, 1.1);
 	vec3 n = normalize(wall);
 	vec3 t = normalize(along);
-	vec3 b = normalize(cross(n, t));
+	vec3 b = normalize(cross(n, t) + vec3(1e-12));
 	b *= sign(b.y);
 	vec2 flat_ = seen.rg * 2.0 - 1.0; // Up is positive here, and down in `lean`.
 	flat_ = vec2(cos(tilt) * flat_.x + sin(tilt) * flat_.y, cos(tilt) * flat_.y - sin(tilt) * flat_.x);

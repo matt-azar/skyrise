@@ -11,8 +11,6 @@ flat toward the stone, more the farther back it is. What cannot be seen from the
 thrown away, and the light is worked out over the whole and kept in the points: red is how open a place
 is, green and blue how much of the sun and of the glow before it reach it.
 """
-import json
-import struct
 import sys
 from pathlib import Path
 
@@ -23,6 +21,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import p80_plan as plan
+from figure_file import read
 from p80_things import bar, block, boulder, eagle, feather, feathers, horse, ox, rearing, spin, unit
 from rock import ROOT, noise, write
 
@@ -33,15 +32,9 @@ STORE = {}
 def person(name):
     """A figure, with the gray of its points as `tone`."""
     if name not in STORE:
-        raw = (ROOT / f"art/models/finale_figures/{name}.glb").read_bytes()
-        size = struct.unpack("<I", raw[12:16])[0]
-        about = json.loads(raw[20:20 + size])
-        got = []
-        for accessor, kind, wide in zip(about["accessors"], ("<f4", "<f4", "<f4", "<u4"), (3, 3, 4, 3)):
-            view = about["bufferViews"][accessor["bufferView"]]
-            got.append(np.frombuffer(raw, kind, view["byteLength"] // 4, 28 + size + view["byteOffset"]).reshape(-1, wide))
-        STORE[name] = trimesh.Trimesh(got[0].astype(float), got[3].astype(int), process=False)
-        STORE[name].metadata["tone"] = got[2][:, 0].astype(float)
+        v, _, f, tone = read(name)
+        STORE[name] = trimesh.Trimesh(v, f, process=False)
+        STORE[name].metadata["tone"] = tone[:, 0]
     return STORE[name]
 
 
@@ -661,6 +654,9 @@ def frame():
             ball = trimesh.creation.icosphere(1, 0.028)
             ball.vertices += [x, y + 0.02, 0.51]
             parts.append(ball)
+    # The ends, which are seen on coming and going.
+    for x in (s0 - 0.32, s1 + 0.32):
+        parts += [block((x - 0.12, -0.06, 0), (x + 0.12, b + 0.02, 0.70), 0.012), block((x - 0.12, b, 0), (x + 0.12, t, 0.44), 0.012), block((x - 0.14, t - 0.02, 0), (x + 0.14, t + 0.24, 0.72), 0.012), block((x - 0.17, t + 0.22, 0), (x + 0.17, t + 0.66, 1.0), 0.02), block((x - 0.13, t + 0.64, 0), (x + 0.13, t + 0.98, 0.42), 0.02)]
     return trimesh.util.concatenate(parts)
 
 
@@ -979,11 +975,11 @@ def make_floor(look):
         picture = np.dstack([normal[..., 0] * 0.5 + 0.5, normal[..., 1] * 0.5 + 0.5, np.clip(z / RAISED, 0, 1)])
         save((np.clip(picture[::-1], 0, 1) * 255).astype(np.uint8), f"floor_{i}.webp", quality=90)
         # The stone itself: a grid with the same heights.
-        k = 73
+        k = 91
         xs, ys = np.linspace(0, wide, k), np.linspace(0, long, k)
         jx, jy = np.minimum((xs / step).astype(int), FINE - 1), np.minimum((ys / step).astype(int), FINE - 1)
         from scipy.ndimage import gaussian_filter
-        soft = gaussian_filter(z, 7)
+        soft = gaussian_filter(z, 13) * 0.75 # Lower than its picture, so that no edge looks sawn.
         g = np.array([[start + long * i + y, soft[b, a], out0 + x] for x, a in zip(xs, jx) for y, b in zip(ys, jy)])
         color = np.array([[x / wide, y / long, 0, 1] for x in xs for y in ys])
         quads = [[a * k + b, a * k + b + 1, (a + 1) * k + b + 1] for a in range(k - 1) for b in range(k - 1)] + [[a * k + b, (a + 1) * k + b + 1, (a + 1) * k + b] for a in range(k - 1) for b in range(k - 1)]

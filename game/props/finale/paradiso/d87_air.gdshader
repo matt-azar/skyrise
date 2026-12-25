@@ -21,7 +21,7 @@ void fragment() {
 	float a = atan(q.y, q.x);
 	float body = cloud(q * 3.0 + vec2(0.0, TIME * 0.5)) * 0.6 + cloud(q * 7.0 + vec2(3.0, TIME * 0.9)) * 0.4;
 	// The facets of adamant: thin rays that come from above.
-	float rays = pow(cloud(vec2(atan(q.x, q.y + 0.9) * 26.0, TIME * 0.25)), 3.0);
+	float rays = pow(abs(cloud(vec2(atan(q.x, q.y + 0.9) * 26.0, TIME * 0.25))), 3.0);
 	vec3 film = 0.5 + 0.5 * cos(6.2832 * (body * 0.9 + r * 0.8 + TIME * 0.06 + vec3(0.0, 0.36, 0.64)));
 	vec3 pearl = mix(vec3(0.86, 0.89, 0.97), vec3(1.0), body) * mix(vec3(1.0), film + 0.5, 0.09) + rays * 0.12;
 	float cover = clamp(white * (0.6 + 0.55 * body), 0.0, 1.0);

@@ -199,6 +199,10 @@ func _physics_process(delta: float) -> void:
 		_game.elevator.held = true
 
 
+func elevator() -> Elevator:
+	return _game.elevator
+
+
 ## The act of a level is done, so its way on opens.
 func finish(level: int) -> void:
 	if act_is_done(level):

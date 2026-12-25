@@ -16,8 +16,8 @@ varying vec2 flat_at;
 float rise(vec2 p) {
 	float r = length(p) * (1.0 + 0.10 * sin(atan(p.y, p.x + 0.0001) * 3.0 + 1.0));
 	float h = hole * (0.075 * exp(-(r - 0.33) * (r - 0.33) * 100.0) - 0.17 * smoothstep(0.25, 0.10, r));
-	h += mound * 0.085 * exp(-pow(r / 0.24, 2.0));
-	return h + heave * 0.22 * exp(-pow(r / 0.9, 2.0));
+	h += mound * 0.085 * exp(-pow(abs(r / 0.24), 2.0));
+	return h + heave * 0.22 * exp(-pow(abs(r / 0.9), 2.0));
 }
 
 void vertex() {

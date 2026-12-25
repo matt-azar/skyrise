@@ -3,6 +3,7 @@ render_mode unshaded, cull_disabled;
 // Gold, lapis and enamel for everything in the great clock. The points' colors say which: green
 // the material and blue the ornament, as tools/finale/land/d90.py lists them.
 #include "d90_light.gdshaderinc"
+#include "res://game/finale/figure_carving.gdshaderinc"
 
 uniform sampler2D rows : hint_default_black, repeat_enable, filter_linear_mipmap_anisotropic; // Letters, as distances. tools/finale/d90_signs.py.
 uniform sampler2D signs : hint_default_black, repeat_disable, filter_linear_mipmap_anisotropic;
@@ -18,6 +19,8 @@ uniform bool figure = false; // Sculpted people, whose points have only a gray.
 uniform vec3 figure_color : source_color = vec3(1.0, 0.63, 0.215);
 uniform float figure_metal = 1.0;
 
+varying float raised_; // How raised or hollow the carving is.
+varying vec3 carved_facing;
 varying vec3 place;
 varying vec3 at;
 varying vec3 facing;
@@ -46,11 +49,13 @@ float line(float d, float w, float dot_) {
 
 float star(vec2 p, float r, float points) {
 	float ray = abs(fract(atan(p.x, p.y) / TAU * points + 0.5) - 0.5) * 2.0;
-	return (length(p) - r * mix(0.32, 1.0, pow(1.0 - ray, 1.6))) * 0.7;
+	return (length(p) - r * mix(0.32, 1.0, pow(abs(1.0 - ray), 1.6))) * 0.7;
 }
 
 void vertex() {
 	own = INSTANCE_CUSTOM;
+	raised_ = figure_open(NORMAL, UV2, CUSTOM0.xy).w;
+	carved_facing = NORMAL;
 	vec3 v = VERTEX;
 	place = v;
 	if (eyes) {
@@ -123,6 +128,13 @@ void fragment() {
 		color *= figure_metal > 0.5 ? vec3(1.0) : figure_color / METAL;
 		metal = figure_metal;
 		rough = mix(0.5, 0.42, metal);
+		vec3 up_ = normalize(vec3(MODEL_MATRIX[0].y, MODEL_MATRIX[1].y, MODEL_MATRIX[2].y));
+		vec3 cut = normalize(carved_facing) * (dot(n, facing) < 0.0 ? -1.0 : 1.0);
+		vec3 was = cut;
+		float polish_ = 1.0;
+		color = figure_carving(color, 0.0, open, raised_, place, up_, distance(CAMERA_POSITION_WORLD, at), 0.0, cut, polish_, metal);
+		n = normalize(n + mat3(MODEL_MATRIX) * (cut - was) / length(MODEL_MATRIX[0]));
+		rough += (1.0 - polish_) * 0.2;
 	}
 	if (eyes) {
 		rough = 1.0;
@@ -144,11 +156,11 @@ void fragment() {
 		// Its sheen lies in two fans, as on anything turned.
 		vec3 along = normalize(about);
 		float across = dot(n, along);
-		vec3 groove = normalize(n + normalize(cross(along, n)) * (cloud(vec2(r * 90.0, 1.0)) - 0.5) * 0.24);
+		vec3 groove = normalize(n + normalize(cross(along, n) + vec3(1e-12)) * (cloud(vec2(r * 90.0, 1.0)) - 0.5) * 0.24);
 		n = normalize(mix(n, groove, 0.8 * clamp(1.6 - e * 40.0, 0.25, 1.0)));
 		rough = 0.35;
 		vec3 lamp_ = normalize(vec3(0.25, 0.9, 0.5));
-		float fan = pow(1.0 - abs(dot(normalize(view + lamp_), along)), 14.0);
+		float fan = pow(abs(1.0 - abs(dot(normalize(view + lamp_), along))), 14.0);
 		made = METAL * fan;
 	} else if (ornament == 2) { // A net of lozenges with a flower in each.
 		vec2 q = place.xy * 1.35;

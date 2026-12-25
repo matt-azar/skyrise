@@ -2,6 +2,8 @@
 // open. A level with a shader of its own for its people can use it too: include it, call figure_open() in vertex() and
 // figure_carving() in fragment(), and give the material its two pictures with FinaleFigures.carve(material).
 // Everything is fixed to the figure itself, so nothing swims when it moves.
+// Give that shader no uniform with the name of a local variable in here, such as `stain`: Godot mixes them up, and the
+// figure shows as a flat shape of one color.
 
 uniform sampler2D figure_tool : hint_default_black, repeat_enable, filter_linear_mipmap;
 uniform sampler2D figure_worn : hint_default_black, repeat_enable, filter_linear_mipmap;
@@ -80,6 +82,21 @@ vec3 figure_carving(vec3 color, float veins, float openness, float shape, vec3 p
 	color = mix(color, dust.rgb * (0.75 + 0.5 * cut.a), lies);
 	gloss *= 1.0 - lies;
 	return color;
+}
+
+// All of it for a shader with light of its own. `turn` is mat3(MODEL_MATRIX) as vertex() has it: in fragment() a crowd's
+// lacks the turn of each. Bends `normal`, which is in the world. Beyond 24 m nothing is read.
+vec3 figure_worked(vec3 color, vec3 p, vec3 own_normal, mat3 turn, float openness, float shape, float far, float seed, inout vec3 normal, out float gloss) {
+	gloss = openness;
+	vec3 plain = color * mix(0.5, 0.95, openness);
+	if (far > 24.0) {
+		return plain;
+	}
+	float none = 0.0; // Not `metal`: a shader's own uniform may be named so.
+	vec3 way = own_normal;
+	vec3 made = figure_carving(color, 0.0, openness, shape, p, normalize(transpose(turn) * vec3(0.0, 1.0, 0.0)), far, seed, way, gloss, none);
+	normal = normalize(normal + turn * (way - own_normal) / max(length(turn[1]), 0.001));
+	return mix(made, plain, smoothstep(15.0, 24.0, far));
 }
 
 // Cloth has two sides, and only one is kept in its points. This gives the way for the side that is seen.

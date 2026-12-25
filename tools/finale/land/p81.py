@@ -129,6 +129,38 @@ def stumps(p):
     return rough(p, d, 0.42, 1.9, 21, 4, beds=0.9)
 
 
+def soften(name, reach=0.30):
+    """Evens out the painted light and the normals of a carved model. On long thin triangles they would show as fur along the ledges."""
+    from scipy.spatial import cKDTree
+    path = ROOT / f"art/models/finale_rock/{name}.glb"
+    raw = bytearray(path.read_bytes())
+    size = int.from_bytes(raw[12:16], "little")
+    head, start = json.loads(raw[20:20 + size]), 28 + size
+    read = lambda i, kind, n: np.ndarray((head["accessors"][i]["count"], n), kind, raw, start + head["bufferViews"][head["accessors"][i]["bufferView"]]["byteOffset"])
+    parts = [m["primitives"][0]["attributes"] for m in head["meshes"] if "COLOR_0" in m["primitives"][0]["attributes"]]
+    v, n = (np.concatenate([read(q[id_], "<f4", 3) for q in parts]) for id_ in ("POSITION", "NORMAL"))
+    paint = [read(q["COLOR_0"], "<u2", 4) for q in parts]
+    old = np.concatenate(paint)[:, :3].astype(float)
+    total, weight = old.copy(), np.ones(len(v))
+    pairs = cKDTree(v).query_pairs(reach, output_type="ndarray")
+    a, b = pairs.T
+    w = np.exp(-((v[a] - v[b]) ** 2).sum(1) / (reach * 0.55) ** 2) * np.clip((n[a] * n[b]).sum(1) * 1.5, 0.05, 1)
+    for i, j in ((a, b), (b, a)):
+        weight += np.bincount(i, w, len(v))
+        for k in range(3):
+            total[:, k] += np.bincount(i, w * old[j, k], len(v))
+    near = np.exp(-((v[a] - v[b]) ** 2).sum(1) / (reach * 0.35) ** 2) * ((n[a] * n[b]).sum(1) > 0.2)
+    smooth = n + np.column_stack([np.bincount(a, near * n[b, k], len(v)) + np.bincount(b, near * n[a, k], len(v)) for k in range(3)])
+    smooth = (smooth / np.linalg.norm(smooth, axis=1, keepdims=True)).astype("<f4")
+    new, at = np.round(total / weight[:, None]).astype("<u2"), 0
+    for part, q in zip(parts, paint):
+        q[:, :3] = new[at:at + len(q)]
+        read(part["NORMAL"], "<f4", 3)[:] = smooth[at:at + len(q)]
+        at += len(q)
+    path.write_bytes(raw)
+    print(name, "softened,", len(v), "points")
+
+
 def slab_shape(p, i):
     """One slab: the top is level, the edges are broken, and it is thicker in the middle."""
     x, y, z = p.T
@@ -336,6 +368,7 @@ if __name__ == "__main__":
         places()
     if want("near"):
         carve("p81", place, ((-17, -6.5, -56), (16.5, 13, 46.5)), cell=0.22, keys=KEYS, faces=230000, solid=52000, paint=grass, stands=shades, longest=0.55, crumbs=400)
+        soften("p81")
     if want("low"):
         carve("p81_low", place, ((-17, -32, -55), (32, -6.3, 47)), cell=0.5, keys=KEYS, faces=22000, solid=300, crumbs=300)
     if want("far"):

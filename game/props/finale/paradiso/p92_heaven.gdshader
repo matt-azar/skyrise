@@ -23,7 +23,7 @@ void vertex() {
 void fragment() {
 	vec3 d = normalize(way);
 	float angle = acos(clamp(dot(d, HEART), -1.0, 1.0));
-	vec3 aside = normalize(cross(vec3(0.0, 1.0, 0.0), HEART));
+	vec3 aside = normalize(cross(vec3(0.0, 1.0, 0.0), HEART) + vec3(1e-12));
 	vec3 above = cross(HEART, aside);
 	float turn = atan(dot(d, above), dot(d, aside)); // Round the heart.
 	// Drifting veils, stretched along the shells.

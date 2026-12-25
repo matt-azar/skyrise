@@ -27,7 +27,7 @@ void fragment() {
 	float past = max(own.y, -deep - own.y);
 	if (COLOR.a > 0.3 && past > 0.0) {
 		float ragged = texture(frost, own.xy / vec2(1.6, 4.0)).b * 0.9 + texture(frost, own.xy / vec2(0.5, 2.0)).r * 0.4;
-		if (past / 2.3 + pow(abs(own.x) / 1.75, 2.0) > 0.75 + ragged * 0.55) {
+		if (past / 2.3 + pow(abs(abs(own.x) / 1.75), 2.0) > 0.75 + ragged * 0.55) {
 			discard;
 		}
 	}
@@ -55,7 +55,7 @@ void fragment() {
 	// Light that soaks through the ice from its end.
 	vec3 soaked = (cold * open_.x * exp(-top * 0.20) * 0.10 * (1.0 - warm) + clear_ * open_.y * exp(-bottom * 0.35) * 0.03) * (0.6 + inner.b);
 	vec3 color = glassy * light + soaked;
-	float edge = pow(1.0 - max(dot(n, view), 0.0), 3.0);
+	float edge = pow(abs(1.0 - max(dot(n, view), 0.0)), 3.0);
 	color += (a + b) * edge * 0.20 * open;
 	color *= mix(vec3(1.0), vec3(0.16, 0.13, 0.10), smoothstep(-1.1, 0.1, -deep - own.y));
 	float fine = smoothstep(7.0, 1.2, far);
@@ -63,8 +63,8 @@ void fragment() {
 	float strand = hair_strands(comb, fine);
 	float beside = hair_strands(comb + vec2(0.006, 0.0), fine);
 	float lean = clamp((strand - beside) * 5.0, -1.0, 1.0);
-	vec3 fur = mix(mix(vec3(0.020, 0.022, 0.028), vec3(0.030, 0.022, 0.020), warm), mix(vec3(0.20, 0.205, 0.225), vec3(0.235, 0.18, 0.15), warm), pow(strand, 1.7)) * (0.75 + 0.5 * lean);
-	light += near_ * exp(-far * 0.9) * pow(strand, 5.0) * 3.0;
+	vec3 fur = mix(mix(vec3(0.020, 0.022, 0.028), vec3(0.030, 0.022, 0.020), warm), mix(vec3(0.20, 0.205, 0.225), vec3(0.235, 0.18, 0.15), warm), pow(abs(strand), 1.7)) * (0.75 + 0.5 * lean);
+	light += near_ * exp(-far * 0.9) * pow(abs(strand), 5.0) * 3.0;
 	vec3 mantle = fur * light * 2.3 + (a + b + near_ * exp(-far * 0.9)) * edge * 0.22 * open;
 	mantle = mix(mantle, vec3(0.5, 0.65, 0.78) * light, smoothstep(0.62, 0.8, strand) * smoothstep(0.35, 0.8, bubble + rime) * 0.5 * (1.0 - smoothstep(-9.0, -13.0, own.y) * 0.9));
 	mantle = mix(mantle, dot(mantle, vec3(0.33)) * (own.y > -deep * 0.5 ? vec3(1.3, 1.5, 1.8) : vec3(0.50, 0.34, 0.23)), smoothstep(-1.0, 0.8, past));

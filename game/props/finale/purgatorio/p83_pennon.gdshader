@@ -23,7 +23,7 @@ void vertex() {
 	vec3 a = blown(UV + vec2(0.01, 0.0), base, t) - here;
 	vec3 b = blown(UV + vec2(0.0, 0.01), base, t) - here;
 	VERTEX = here;
-	NORMAL = normalize(cross(b, a));
+	NORMAL = normalize(cross(b, a) + vec3(1e-12));
 	at = (MODEL_MATRIX * vec4(here, 1.0)).xyz;
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
 }

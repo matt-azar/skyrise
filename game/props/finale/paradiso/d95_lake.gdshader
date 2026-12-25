@@ -106,7 +106,7 @@ void fragment() {
 	float h = wave(at.xz);
 	vec2 slope = vec2(wave(at.xz + vec2(e, 0.0)) - h, wave(at.xz + vec2(0.0, e)) - h) / e;
 	slope *= mix(0.055, 0.012, smoothstep(24.0, 42.0, r)) * mix(1.0, 0.35, smoothstep(10.0, 60.0, far)); // Calm at the shore.
-	float ripple = exp(-pow((r - swell) * 0.35, 2.0)) * step(0.01, swell);
+	float ripple = exp(-pow(abs((r - swell) * 0.35), 2.0)) * step(0.01, swell);
 	vec2 out_ = (at.xz - MIDDLE.xz) / max(r, 0.01);
 	slope += out_ * sin((r - swell) * 3.0) * ripple * 0.04;
 	vec3 n = normalize(vec3(-slope.x, 1.0, -slope.y));
@@ -116,7 +116,7 @@ void fragment() {
 	float glance = pow(1.0 - clamp(dot(-way, n), 0.0, 1.0), 3.0);
 	vec4 burning = fires(at, back) * crown;
 	float near = max(dot(back, normalize(point_at - at)), 0.0);
-	vec3 star = vec3(1.0, 0.9, 0.7) * (pow(near, 900.0) * 7.0 + pow(near, 90.0) * 0.9 + pow(near, 14.0) * 0.12) * crown;
+	vec3 star = vec3(1.0, 0.9, 0.7) * (pow(abs(near), 900.0) * 7.0 + pow(abs(near), 90.0) * 0.9 + pow(abs(near), 14.0) * 0.12) * crown;
 	vec3 color = LAPIS * 0.25 * glance;
 	float cover = clamp(0.16 + glance * 0.5, 0.0, 0.85);
 	if (day > 0.0) {
@@ -132,7 +132,7 @@ void fragment() {
 	// In the dark only the slopes shine, toward the point.
 	float night = 1.0 - day;
 	color += (star * 0.8 + burning.rgb * 0.22 + vec3(1.0, 0.86, 0.62) * ripple * 0.35) * night;
-	cover = max(cover, clamp(pow(near, 90.0) + ripple * 0.4 * night, 0.0, 0.9));
+	cover = max(cover, clamp(pow(abs(near), 90.0) + ripple * 0.4 * night, 0.0, 0.9));
 	ALBEDO = color;
 	ALPHA = pane.x > 0.0 ? 1.0 : cover;
 }

@@ -57,9 +57,9 @@ void fragment() {
 	vec3 lit = color * light * mix(1.0, 0.36, metal);
 	lit += mix(vec3(0.12 + edge * 0.5), color * 1.38 + edge * 0.12, metal) * mirrored * mix(open * open, open, 0.4) * (1.0 - bare * 0.5);
 	lit += mix(vec3(0.2), mix(color, vec3(1.0, 0.9, 0.7), 0.35), metal) * (finale_key_a_color.rgb * spot * 2.2 + finale_key_b_color.rgb * spot_b * 1.3);
-	float close = exp(-pow(distance(place, lit_at.xyz) / lit_wide, 4.0)) * lit_at.w;
+	float close = exp(-pow(abs(distance(place, lit_at.xyz) / lit_wide), 4.0)) * lit_at.w;
 	for (int i = 0; i < 5; i++) {
-		close += exp(-pow(distance(place, words[i].xyz) / 2.9, 8.0)) * words[i].w;
+		close += exp(-pow(abs(distance(place, words[i].xyz) / 2.9), 8.0)) * words[i].w;
 	}
 	ALBEDO = vec3(0.0);
 	SPECULAR = 0.0;

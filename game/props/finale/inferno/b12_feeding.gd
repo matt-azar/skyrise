@@ -246,7 +246,7 @@ func _take_here() -> Interactable:
 
 
 func _stand_guide() -> void:
-	var marble := B12Weather.stone(Color("#8f8676"), global_position.y, 0.6)
+	var marble := B12Weather.flesh(Color("#8f8676"), global_position.y, 0.9)
 	marble.set_shader_parameter(&"seen", Vector2(0.5, 1.0))
 	marble.set_shader_parameter(&"rim", 0.4)
 	var guide := FinaleFigures.one("b12_guide", marble)

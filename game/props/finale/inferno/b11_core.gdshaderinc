@@ -13,6 +13,6 @@ vec3 core_light(vec3 at, vec3 normal, vec3 way) {
 
 // The outline of what stands before the bright mist.
 vec3 core_rim(vec3 normal, vec3 view, vec3 way) {
-	float edge = pow(1.0 - abs(dot(normal, view)), 3.0);
+	float edge = pow(abs(1.0 - abs(dot(normal, view))), 3.0);
 	return finale_key_b_color.rgb * edge * clamp(dot(way, -view) * 0.8 + 0.3, 0.0, 1.0);
 }

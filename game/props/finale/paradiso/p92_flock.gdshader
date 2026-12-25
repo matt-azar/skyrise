@@ -49,7 +49,7 @@ vec3 air(vec4 luck, vec4 more, float time) {
 	vec3 middle = vec3(sin(t) * 50.0, 32.0 + 11.0 * sin(t * 1.7 + stream), -38.0 + 30.0 * cos(t * 0.83 + stream * 2.1));
 	float a = more.x * TAU + t * 5.0;
 	float z = more.y * 2.0 - 1.0;
-	vec3 off = vec3(cos(a) * sqrt(1.0 - z * z), z, sin(a) * sqrt(1.0 - z * z)) * pow(more.z, 0.4);
+	vec3 off = vec3(cos(a) * sqrt(1.0 - z * z), z, sin(a) * sqrt(1.0 - z * z)) * pow(abs(more.z), 0.4);
 	float wide = 2.0 + 8.0 * (0.5 + 0.5 * sin(t * 2.3 + stream * 1.3)) * (0.35 + 0.65 * sin(luck.y * PI));
 	return middle + off * wide * vec3(1.5, 0.75, 1.5);
 }
@@ -122,11 +122,11 @@ void vertex() {
 	aloft = on_page ? clamp(moving, 0.0, 1.0) : 1.0;
 	// Held still, they look about. In flight they face where they go.
 	float look = luck.y * TAU + sin(TIME * (0.2 + luck.x * 0.3) + luck.z * 9.0) * 1.2;
-	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), to_eye));
+	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), to_eye) + vec3(1e-12));
 	vec3 idle = on_page ? vec3(cos(look), 0.0, sin(look)) : normalize(vec3(0.0, 1.0, 0.0) + side * sin(look) * 0.7);
 	way = mix(idle, normalize(way + vec3(0.00001)), smoothstep(0.01, 0.12, length(way)));
 	vec3 up = normalize(mix(vec3(0.0, 1.0, 0.0), to_eye, mix(0.35, 0.9, aloft)));
-	vec3 aside = normalize(cross(way, up));
+	vec3 aside = normalize(cross(way, up) + vec3(1e-12));
 	vec3 ahead = cross(up, aside);
 	float beat = sin(TIME * mix(3.0 + luck.x * 3.0, 11.0 + luck.x * 5.0, clamp(moving, 0.0, 1.0)) + luck.w * 50.0);
 	float far = distance(eye, at);

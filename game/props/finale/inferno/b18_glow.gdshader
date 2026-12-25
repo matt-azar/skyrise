@@ -30,7 +30,7 @@ void fragment() {
 	float shape;
 	if (beam > 0.5) {
 		float side = abs(p.x) / mix(0.13, 0.5, UV.y);
-		shape = pow(max(1.0 - side * side, 0.0), 1.5) * smoothstep(0.04, 0.34, UV.y) * pow(1.0 - UV.y, 0.55) * smoothstep(1.0, 0.8, UV.y);
+		shape = pow(max(1.0 - side * side, 0.0), 1.5) * smoothstep(0.04, 0.34, UV.y) * pow(abs(1.0 - UV.y), 0.55) * smoothstep(1.0, 0.8, UV.y);
 		shape *= 0.55 + 0.9 * cloud(vec2(p.x / mix(0.13, 0.5, UV.y) * 5.0, t * 3.0));
 	} else {
 		shape = pow(max(1.0 - length(p * vec2(2.0, 2.0)), 0.0), 1.6);

@@ -35,7 +35,7 @@ void fragment() {
 	float thick = cloud(p + t + bent * 1.4) * 0.5 + cloud(p * 2.6 - t * 2.0 + bent) * 0.27 + cloud(p * 5.7 + t) * 0.15 + cloud(p * 12.0) * 0.08;
 	float up = smoothstep(-0.03, 0.55, w.y);
 	float north = max(dot(normalize(vec3(w.x, 0.0, w.z)), vec3(0.0, 0.0, -1.0)), 0.0);
-	float lit = pow(smoothstep(0.35, 0.75, thick), 1.5) * (0.12 + 0.9 * pow(north, 2.0)) * exp(-abs(w.y - 0.16) * 3.2);
+	float lit = pow(smoothstep(0.35, 0.75, thick), 1.5) * (0.12 + 0.9 * pow(abs(north), 2.0)) * exp(-abs(w.y - 0.16) * 3.2);
 	vec3 color = smoke * (0.35 + thick) + glow * lit * 0.5;
 	color = mix(haze * haze_bright, color, smoothstep(-0.02, 0.20, w.y));
 	ALBEDO = mix(color, haze * haze_bright, deep * (1.0 - 0.7 * up)) * mix(1.0, 0.15, smoothstep(0.0, -0.5, w.y));

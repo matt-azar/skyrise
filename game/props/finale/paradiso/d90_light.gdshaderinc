@@ -52,7 +52,7 @@ vec3 d90_lamps(vec3 at, vec3 n, vec3 mirrored, float tight, out vec3 shine) {
 // 0 in the half shade, 1 where the gold light has come. Its edge is brighter.
 float d90_day(vec3 at, out float crest) {
 	float far = length(at - home - vec3(0.0, 3.0, 0.0));
-	crest = exp(-pow((far - wave + 2.0) * 0.3, 2.0)) * smoothstep(1.0, 8.0, wave) * smoothstep(90.0, 45.0, wave);
+	crest = exp(-pow(abs((far - wave + 2.0) * 0.3), 2.0)) * smoothstep(1.0, 8.0, wave) * smoothstep(90.0, 45.0, wave);
 	return smoothstep(0.0, 9.0, wave - far);
 }
 
@@ -68,7 +68,7 @@ vec3 d90_shade(vec3 at, vec3 n, vec3 view, vec3 color, float metal, float rough,
 	vec3 mirrored = reflect(-view, n);
 	vec3 shine;
 	vec3 lamps = d90_lamps(at, n, mirrored, mix(90.0, 14.0, rough), shine);
-	float ring = exp(-pow((length(at - pale.xyz) - (1.0 - pale.w) * 45.0) * 0.45, 2.0)) * pale.w;
+	float ring = exp(-pow(abs((length(at - pale.xyz) - (1.0 - pale.w) * 45.0) * 0.45), 2.0)) * pale.w;
 	vec3 light = finale_light(at, n, open, vec2(1.0), 0.25) + (lamps + CANDLE * (crest * 1.5 + ring * 1.2)) * mix(0.45, 1.0, open);
 	float edge = pow(1.0 - clamp(dot(n, view), 0.0, 1.0), 4.0);
 	// The half shade is blue above and dark below. The gold only glints in it.

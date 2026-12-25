@@ -65,8 +65,8 @@ void fragment() {
 	float yarn = sin(around * 44.0 + along * 95.0);
 	float fibre = sin(around * 173.0 + along * 330.0 + yarn * 2.0) * 0.5 + 0.5;
 	vec3 clump = textureLod(smoke_noise, vec3(along * 0.8, around * 0.33, 0.3), 0.0).rgb;
-	vec3 n = normalize(facing + 0.16 * yarn * normalize(cross(facing, vec3(0.3, 0.8, 0.2))));
-	float open = mix(1.0, 0.30, pow(strand, 3.0));
+	vec3 n = normalize(facing + 0.16 * yarn * normalize(cross(facing, vec3(0.3, 0.8, 0.2)) + vec3(1e-12)));
+	float open = mix(1.0, 0.30, pow(abs(strand), 3.0));
 	vec3 clean_color = flax * (0.62 + 0.38 * fibre) * mix(vec3(1.0), vec3(0.82, 0.66, 0.48), clump.g) * (0.86 + 0.14 * yarn);
 	vec3 tar_color = tar * (0.6 + 0.9 * clump.r);
 	vec3 color = mix(tar_color, clean_color, pale);
@@ -79,7 +79,7 @@ void fragment() {
 	vec3 off = at - smoke_base - smoke_knot;
 	float deep = exp(-dot(off, off) * 0.55);
 	float faces = clamp(dot(n, -normalize(off)) * 0.6 + 0.4, 0.0, 1.0);
-	vec3 heat = vec3(1.0, 0.20, 0.035) * smoke_ember * (1.0 - pale) * (deep * faces * 2.4 + exp(-dot(off, off) * 0.22) * faces * 0.30 + smoothstep(0.55, 0.95, clump.b) * deep * 5.0 * pow(strand, 2.0));
+	vec3 heat = vec3(1.0, 0.20, 0.035) * smoke_ember * (1.0 - pale) * (deep * faces * 2.4 + exp(-dot(off, off) * 0.22) * faces * 0.30 + smoothstep(0.55, 0.95, clump.b) * deep * 5.0 * pow(abs(strand), 2.0));
 	vec4 smoke = smoke_between(CAMERA_POSITION_WORLD, at, smoke_grain(FRAGCOORD.xy));
 	float shade = mix(1.0, smoke_shade(at), 0.8);
 	ALBEDO = color * smoke.a;

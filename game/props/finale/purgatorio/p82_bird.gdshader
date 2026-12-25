@@ -14,11 +14,11 @@ void vertex() {
 	float ring = 9.0 + 16.0 * c.w + 3.0 * sin(TIME * 0.13 + c.x * 5.0);
 	vec3 there = middle + vec3(cos(a) * ring, c.z * 7.0 + 2.2 * sin(TIME * 0.31 + c.x * 7.0), sin(a) * ring * 0.8);
 	vec3 ahead = normalize(vec3(-sin(a), 0.12 * cos(TIME * 0.31 + c.x * 7.0), cos(a) * 0.8));
-	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), ahead));
+	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), ahead) + vec3(1e-12));
 	float bank = 0.35;
-	vec3 up = normalize(cross(ahead, side));
+	vec3 up = normalize(cross(ahead, side) + vec3(1e-12));
 	side = normalize(side * cos(bank) + up * sin(bank));
-	up = normalize(cross(ahead, side));
+	up = normalize(cross(ahead, side) + vec3(1e-12));
 	float rests = smoothstep(0.2, 0.7, sin(TIME * 0.5 + c.x * 11.0));
 	float beat = mix(sin(TIME * 13.0 + c.x * 40.0) * 0.9, 0.25, rests);
 	float out_ = abs(VERTEX.x);

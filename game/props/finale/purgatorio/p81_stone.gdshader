@@ -39,6 +39,10 @@ void vertex() {
 
 void fragment() {
 	vec3 n = normalize(grown);
+	// Under a ledge the smoothed normal points out though the stone lies flat, and a texture laid by it would smear.
+	vec3 plain = normalize(cross(dFdx(place), dFdy(place)) + vec3(1e-12));
+	plain *= sign(dot(plain, n));
+	n = normalize(mix(n, plain, smoothstep(0.99, 0.93, dot(plain, n))));
 	vec3 w = pow(abs(n), vec3(5.0));
 	w /= w.x + w.y + w.z;
 	vec3 p = place / meters;
@@ -59,14 +63,14 @@ void fragment() {
 	float fine = fract(layer * 5.0 + kind);
 	float joint = smoothstep(0.05, 0.0, min(into, 1.0 - into)) * joints * wall;
 	float thread = smoothstep(0.10, 0.0, abs(fine - 0.5)) * wall * joints;
+	float calm = smoothstep(45.0, 140.0, dist);
 	vec3 color = livid(place, gray, wide, kind, smoothstep(-0.3, 0.6, dot(normalize(facing), normalize(finale_key_a.xyz)))) * tint.rgb * bright;
 	color *= 1.0 - 0.62 * joint - 0.16 * thread * exp(-dist * 0.03);
-	color *= mix(0.86, 1.12, fract(kind * 7.0 + floor(layer * 5.0) * 0.37) * wall + (1.0 - wall) * 0.5);
+	color *= mix(0.86, 1.12, mix(fract(kind * 7.0 + floor(layer * 5.0) * 0.37), 0.5, calm) * wall + (1.0 - wall) * 0.5);
 	vec2 run = w.x > w.z ? place.zy : place.xy;
-	// Up close these would be smears, and far away a weave.
-	float streak = level(texture(rock_color, run * vec2(0.083, 0.011) + 0.4).rgb);
-	streak = mix(streak, level(texture(rock_color, run * vec2(0.31, 0.045)).rgb), 0.5 * exp(-dist * 0.03) * (1.0 - close));
-	color *= mix(vec3(1.0), vec3(0.50, 0.50, 0.58), smoothstep(0.55, 0.28, streak) * (1.0 - smoothstep(0.25, 0.55, abs(n.y))) * mix(0.7, 0.25, close) * mix(1.0, 0.3, smoothstep(50.0, 150.0, dist)));
+	// Broad and blurred: fine ones look like fur along the ledges.
+	float streak = level(texture(rock_color, run * vec2(0.083, 0.011) + 0.4, 3.0).rgb);
+	color *= mix(vec3(1.0), vec3(0.50, 0.50, 0.58), smoothstep(0.55, 0.28, streak) * (1.0 - smoothstep(0.05, 0.35, max(abs(normalize(grown).y), 0.7 * abs(plain.y)))) * mix(0.7, 0.25, close) * mix(1.0, 0.3, smoothstep(50.0, 150.0, dist)));
 	// Flat stone has stains and hairline cracks.
 	float flat_ = smoothstep(0.7, 0.95, n.y);
 	float stain = dot(texture(rock_color, place.xz * 0.055 + 0.21, 2.0).rgb, vec3(0.333)) * 12.5 - 0.375;
@@ -74,7 +78,7 @@ void fragment() {
 	float crack = smoothstep(0.035, 0.0, abs(hair - 0.5)) * smoothstep(0.35, 0.55, wide);
 	color *= mix(1.0, mix(0.70, 1.10, smoothstep(0.25, 0.65, stain)) * (1.0 - 0.45 * crack * exp(-dist * 0.06)), flat_);
 	// Pale lichen in rounds.
-	float round_ = level(texture(rock_color, place.zy * 0.9 + place.x).rgb);
+	float round_ = level(texture(rock_color, (w.y > 0.5 ? place.xz : run) * 0.9).rgb);
 	color = mix(color, mix(vec3(0.62, 0.64, 0.58), vec3(0.85, 0.72, 0.45), sunlit) * bright * 0.8, smoothstep(0.62, 0.7, wide) * smoothstep(0.6, 0.8, round_) * 0.35);
 	vec2 bump_x = texture(rock_normal, p.zy).xy * 2.0 - 1.0;
 	vec2 bump_y = texture(rock_normal, p.xz).xy * 2.0 - 1.0;
@@ -86,14 +90,14 @@ void fragment() {
 	bent = normalize(normalize(facing) + bent - vec3(0.0, joint * 0.4, 0.0));
 	color = mix(color, mix(three(second_color, place / second_meters, w), vec3(dot(three(second_color, place / second_meters, w), vec3(0.4, 0.5, 0.1))), 0.45 * (1.0 - sunlit * 0.6)) * second_tint.rgb * mix(1.0, 1.35, sunlit), second);
 	vec2 chip = texture(rock_normal, (w.y > 0.5 ? place.xz : run) / 0.62).xy * 2.0 - 1.0;
-	bent = normalize(bent + close * 0.7 * (1.0 - second) * (w.y > 0.5 ? vec3(chip.x, 0.0, chip.y) : (w.x > w.z ? vec3(0.0, chip.y, chip.x) : vec3(chip.x, chip.y, 0.0))));
+	bent = normalize(bent + close * 0.7 * smoothstep(0.55, 0.9, max(w.x, max(w.y, w.z))) * (1.0 - second) * (w.y > 0.5 ? vec3(chip.x, 0.0, chip.y) : (w.x > w.z ? vec3(0.0, chip.y, chip.x) : vec3(chip.x, chip.y, 0.0))));
 	vec3 light = finale_light(at, bent, COLOR.r, COLOR.gb, 0.12);
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
 	vec3 way = normalize(finale_key_a.w < 0.0 ? finale_key_a.xyz : finale_key_a.xyz - at);
 	float glint = pow(max(dot(bent, normalize(view + way)), 0.0), 30.0) * shine * COLOR.g * exp(-distance(CAMERA_POSITION_WORLD, at) * 0.05);
 	// It has rained in the night, and flat stone gives back the pale sky.
 	float grazing = pow(1.0 - clamp(dot(normalize(facing + bent * 0.5), view), 0.0, 1.0), 4.0) * smoothstep(0.6, 0.95, n.y) * COLOR.r;
-	float to_sun = pow(max(dot(normalize(-view.xz), normalize(finale_key_a.xz)), 0.0), 4.0);
+	float to_sun = pow(max(dot(normalize(-view.xz + vec2(1e-12)), normalize(finale_key_a.xz + vec2(1e-12))), 0.0), 4.0);
 	vec3 sheen = mix(finale_sky.rgb, finale_key_a_color.rgb, 0.15 + 0.35 * to_sun) * grazing * (0.35 + 0.9 * to_sun) * smoothstep(0.75, 0.25, gray) * mix(1.0, 0.35, sunlit) * (1.0 - second);
 	ALBEDO = color;
 	NORMAL = normalize((VIEW_MATRIX * vec4(bent, 0.0)).xyz);

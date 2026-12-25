@@ -74,7 +74,7 @@ void fragment() {
 	if (r < 4.4) {
 		color = mix(color, porphyry * mix(0.8, 1.2, close), low);
 		float five = abs(cos(a * 2.5));
-		float curve_ = 0.45 + 0.62 * pow(five, 0.8);
+		float curve_ = 0.45 + 0.62 * pow(abs(five), 0.8);
 		float field = inside(r - 1.32);
 		color = mix(color, lapis * mix(0.7, 1.25, cloud), field * top);
 		dark = max(dark, field * top);

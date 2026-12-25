@@ -30,7 +30,7 @@ void vertex() {
 	vec3 way = sun >= moon ? finale_key_a.xyz : finale_key_b.xyz;
 	float around = dot(finale_sky.rgb + finale_ground.rgb, vec3(0.1667));
 	strength = clamp(max(sun, moon) / (max(sun, moon) + around * 2.0), 0.0, 1.0) * smoothstep(0.02, 0.12, way.y)
-			* smoothstep(-0.1, 0.2, dot(normalize(body.xz), way.xz));
+			* smoothstep(-0.1, 0.2, dot(normalize(body.xz + vec2(1e-12)), way.xz));
 	way.y = max(way.y, 0.05);
 	if (wall) {
 		vec2 d = -way.xz;

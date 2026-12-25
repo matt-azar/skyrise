@@ -55,7 +55,7 @@ void fragment() {
 	float cloud = soft(far * 5.0) * 0.6 + soft(far * 13.0) * 0.4;
 	vec3 color = heaven_air(way) * (0.72 + 0.56 * cloud);
 	milk = milk * 1.15 / (1.0 + 1.5 * dot(milk, vec3(0.34))); // Or its heart would look like a cloud by day.
-	color += pow(milk, vec3(1.5)) * vec3(0.84, 0.93, 1.14) * 0.80 * (0.42 + 0.50 * soft(far * 45.0) + 0.75 * pow(soft(far * 190.0), 2.0) + 0.35 * soft(far * 420.0));
+	color += pow(abs(milk), vec3(1.5)) * vec3(0.84, 0.93, 1.14) * 0.80 * (0.42 + 0.50 * soft(far * 45.0) + 0.75 * pow(abs(soft(far * 190.0)), 2.0) + 0.35 * soft(far * 420.0));
 
 	// Whose place this is. Softened by the glow, which fades between the figures.
 	float mine = floor(texture(names, uv).r * 255.0 + 0.5);
@@ -64,7 +64,7 @@ void fragment() {
 	up += 4.5 * before_far * step(abs(mine - float(before)), 0.5) * step(0.5, mine);
 	// Light wanders over the crystal, so the leaf glints here and there.
 	float sheen = pow(0.5 + 0.5 * sin(dot(normalize(at), vec3(2.1, 1.3, -1.7)) * 3.0 + TIME * 0.09), 6.0);
-	float pass_ = wave < 0.0 ? 0.0 : exp(-pow((acos(clamp(dot(normalize(at), vec3(0.0, 0.18, -0.98)), -1.0, 1.0)) / PI - wave) * 9.0, 2.0)) * 5.0;
+	float pass_ = wave < 0.0 ? 0.0 : exp(-pow(abs((acos(clamp(dot(normalize(at), vec3(0.0, 0.18, -0.98)), -1.0, 1.0)) / PI - wave) * 9.0), 2.0)) * 5.0;
 	float worn = 0.62 + 0.55 * soft(own * 31.0);
 	// Below, where the spheres are, the crystal is almost bare.
 	float bare = mix(0.10, 1.0, smoothstep(-0.42, -0.06, normalize(at).y));

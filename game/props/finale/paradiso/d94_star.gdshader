@@ -21,10 +21,10 @@ void vertex() {
 	float light = pow(10.0, -0.4 * mag);
 	big = smoothstep(2.6, 0.2, mag);
 	size = 1.5 + 2.8 * smoothstep(6.0, 2.5, mag) + 10.0 * big; // Half the quad, in dots at 1080.
-	float shine = 0.34 + 1.9 * pow(light, 0.33) * 1.5;
+	float shine = 0.34 + 1.9 * pow(abs(light), 0.33) * 1.5;
 	shine *= mag > 6.4 ? 0.42 - (mag - 6.4) * 0.09 : 1.0;
 	shine *= 1.0 + (0.16 + 0.12 * big) * sin(TIME * (1.2 + dice * 3.7) + dice * 80.0);
-	tone = pow(two.rgb, vec3(1.8)) * shine * energy;
+	tone = pow(abs(two.rgb), vec3(1.8)) * shine * energy;
 	vec3 way = sky * normalize(one.xyz);
 	vec4 there = PROJECTION_MATRIX * vec4(mat3(VIEW_MATRIX) * way, 1.0);
 	float dot_ = max(VIEWPORT_SIZE.y / 1080.0, 0.7);

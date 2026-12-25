@@ -3,7 +3,9 @@ shader_type spatial;
 // Like figure_stone.gdshader, and the falling fire lights them too.
 render_mode cull_disabled;
 #include "b16_fire.gdshaderinc"
+#include "res://game/finale/figure_carving.gdshaderinc"
 
+uniform float carved = 0.0; // 1 for people and beasts, which have the marks of figure_carving.gdshaderinc.
 uniform vec3 color : source_color = vec3(0.7, 0.65, 0.58);
 uniform vec3 second : source_color = vec3(0.3, 0.25, 0.2); // Hair, feathers.
 uniform float two = 0.0; // The points' green says which is which.
@@ -18,6 +20,10 @@ varying vec3 facing;
 varying vec3 inside;
 varying vec2 seen;
 varying float who;
+varying vec3 carved_at;
+varying vec3 carved_normal;
+varying float shape;
+varying flat mat3 turn;
 
 float cloud3(vec3 p) {
 	float low = floor(p.y);
@@ -30,6 +36,10 @@ void vertex() {
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
 	inside = VERTEX + MODEL_MATRIX[3].xyz * 0.37;
 	seen = INSTANCE_CUSTOM.xy;
+	carved_at = VERTEX;
+	carved_normal = NORMAL;
+	shape = figure_open(NORMAL, UV2, CUSTOM0.xy).w;
+	turn = mat3(MODEL_MATRIX);
 	who = fract(sin(dot(MODEL_MATRIX[3].xz, vec2(12.9898, 78.233))) * 43758.55);
 }
 
@@ -48,6 +58,10 @@ void fragment() {
 	}
 	vec3 normal = normalize(FRONT_FACING ? facing : -facing);
 	normal = normalize(normal + (vec3(soft, furrow, cloud3(inside * 31.0 + 9.0)) - 0.5) * mix(0.22, 0.7, bark));
+	float worn = 0.0;
+	if (carved > 0.5) {
+		base_ = figure_worked(base_ * 1.2, carved_at, normalize(FRONT_FACING ? carved_normal : -carved_normal), turn, open, shape, distance(CAMERA_POSITION_WORLD, at), who, normal, worn);
+	}
 	vec3 light = finale_light(at, normal, open, seen, 0.15) + fire_light(at, normal, TIME).rgb * (0.4 + 0.6 * open);
 	// Those in the river are lit by it from below.
 	float r = distance(at.xz, vec2(0.0, MIDDLE));

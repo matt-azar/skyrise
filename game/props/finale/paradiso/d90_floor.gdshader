@@ -36,7 +36,7 @@ float inside(float d, float e) {
 
 float star(vec2 p, float r, float points, float thin) {
 	float ray = abs(fract(atan(p.x, p.y) / TAU * points + 0.5) - 0.5) * 2.0;
-	return (length(p) - r * mix(thin, 1.0, pow(1.0 - ray, 1.6))) * 0.7;
+	return (length(p) - r * mix(thin, 1.0, pow(abs(1.0 - ray), 1.6))) * 0.7;
 }
 
 void vertex() {
@@ -82,7 +82,7 @@ void fragment() {
 		float i = floor(s);
 		float wavy = mod(i, 2.0);
 		float off = fract(s) - 0.5 + wavy * sin(t * 13.0) * 0.12 * (0.4 + t);
-		float d = (abs(off) - mix(0.40, 0.30, wavy) * pow(1.0 - t, 0.8)) * TAU * r / 24.0;
+		float d = (abs(off) - mix(0.40, 0.30, wavy) * pow(abs(1.0 - t), 0.8)) * TAU * r / 24.0;
 		gold = inside(d, e);
 		dark = line(off * TAU * r / 24.0, 0.01, e) * gold * step(t, 0.75);
 	} else if (r < 8.75) { // The ring that turns, with the twelve signs drawn by their stars.
@@ -90,7 +90,7 @@ void fragment() {
 		float edge = min(r - 4.6, 8.7 - r);
 		float tooth = abs(fract(b / TAU * (r < 6.6 ? 72.0 : 132.0)) - 0.5) * 2.0;
 		color = white;
-		gold = max(inside(edge - 0.10 - 0.30 * pow(1.0 - tooth, 0.7), e), line(edge - 0.52, 0.02, e));
+		gold = max(inside(edge - 0.10 - 0.30 * pow(abs(1.0 - tooth), 0.7), e), line(edge - 0.52, 0.02, e));
 		float s = b / TAU * 12.0;
 		float i = floor(s);
 		float c = (i + 0.5) * TAU / 12.0;

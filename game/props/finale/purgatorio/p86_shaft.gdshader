@@ -13,7 +13,7 @@ void vertex() {
 	vec3 middle = MODEL_MATRIX[3].xyz;
 	vec3 way = normalize(MODEL_MATRIX[2].xyz);
 	vec3 from = MODEL_MATRIX[3].xyz + MODEL_MATRIX[2].xyz * VERTEX.z;
-	vec3 side = normalize(cross(way, CAMERA_POSITION_WORLD - from));
+	vec3 side = normalize(cross(way, CAMERA_POSITION_WORLD - from) + vec3(1e-12));
 	at = from + side * VERTEX.x * length(MODEL_MATRIX[0].xyz);
 	soft = smoothstep(1.5, 7.0, distance(at, CAMERA_POSITION_WORLD));
 	POSITION = PROJECTION_MATRIX * VIEW_MATRIX * vec4(at, 1.0);

@@ -27,7 +27,7 @@ void vertex() {
 	mine = many ? INSTANCE_CUSTOM : vec4(0.3, 1.0, 0.0, 1.0);
 	vec3 foot = MODEL_MATRIX[3].xyz;
 	vec3 to = INV_VIEW_MATRIX[3].xyz - foot;
-	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), to));
+	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), to) + vec3(1e-12));
 	vec3 size = vec3(length(MODEL_MATRIX[0].xyz), length(MODEL_MATRIX[1].xyz), 1.0);
 	// Seen from above it leans back, so that it is never a thin line.
 	vec3 up = normalize(mix(vec3(0.0, 1.0, 0.0), -INV_VIEW_MATRIX[2].xyz * vec3(1.0, 0.0, 1.0) + vec3(0.0, 0.6, 0.0), clamp(normalize(to).y, 0.0, 1.0) * 0.7));
@@ -39,7 +39,7 @@ void vertex() {
 float tongue(vec2 p, float seed, float t) {
 	float sway = (cloud(vec2(p.y * 1.4 - t * 1.1, seed)) - 0.5) * 0.7 * p.y + sin(t * 7.0 + p.y * 6.0) * 0.10 * speaks * p.y * p.y;
 	float x = p.x + sway;
-	float wide = 0.36 * pow(max(p.y, 0.0) + 0.02, 0.35) * pow(max(1.0 - p.y, 0.0), 0.85) * 1.5;
+	float wide = 0.36 * pow(abs(max(p.y, 0.0) + 0.02), 0.35) * pow(max(1.0 - p.y, 0.0), 0.85) * 1.5;
 	float lick = (cloud(vec2(x * 5.0 + seed, p.y * 3.2 - t * 2.4)) - 0.5) * 0.24 * p.y;
 	return (wide - abs(x) + lick) / 0.2;
 }

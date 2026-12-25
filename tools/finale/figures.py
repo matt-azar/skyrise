@@ -21,7 +21,7 @@ Each file in tools/finale/figures/ holds a dictionary FIGURES, and each entry ma
   }
 
 A cloak hangs from the neck and leaves the head bare. A shroud covers the head, and with "face": True
-leaves the face open, like a hood. For a raised chin "face" can say where: (from the crown to its middle, half its width,
+leaves the face open, like a hood. With "follows" the opening is where the head is turned. For a raised chin "face" can say where: (from the crown to its middle, half its width,
 half its height). With "brow": 0.1 it is a veil that ends that far in front of the crown. "wide" cuts a cloak off at both sides.
 "cloth" can be a list, and one with "over": True lies on those before it. "under" is a list like "add", worn under the cloth.
 "only": "add" makes only what is worn or held, for a material of its own. "cut" also takes "ahead": 0.3, which keeps what is
@@ -129,7 +129,11 @@ def hang(cloth, body, skin, across, steps, rounds, before=None):
         keep &= ~((np.abs(gx) < cloth["open"] * np.maximum(gz, 0)) & (gz > 0))
     if shroud and cloth.get("face"):
         out, wide, tall = (0.25, 0.085, 0.13) if cloth["face"] is True else cloth["face"]
-        keep &= ~((np.hypot(gx / wide, (gz - out) / tall) < 1))
+        yaw = 0.0
+        if cloth.get("follows"): # The opening goes where the head is turned.
+            ahead = body.turned["head"] @ np.array([0, 0, 1.0])
+            yaw = np.arctan2(ahead[0], ahead[2])
+        keep &= ~((np.hypot((gx * np.cos(yaw) - gz * np.sin(yaw)) / wide, (gz * np.cos(yaw) + gx * np.sin(yaw) - out) / tall) < 1))
     if cloth.get("brow"): # A veil that ends above the forehead and falls down on both sides of the face.
         keep &= ~((gz > cloth["brow"] - 0.5 * gx ** 2) & (np.abs(gx) < cloth.get("wide", 0.075) + cloth.get("part", 0.3) * np.maximum(gz - cloth["brow"], 0)))
     elif cloth.get("wide"): # For somebody lying down, whose cloak would else be a disc on the ground.
@@ -167,7 +171,7 @@ def hang(cloth, body, skin, across, steps, rounds, before=None):
         links.append((ids[i, j], ids[i + dx, j + dz], np.full(len(i), step * np.hypot(dx, dz)), np.full(len(i), float(stiff))))
     links = [np.concatenate(column) for column in zip(*links)]
     # The collar, or the crown of the head, holds the cloth.
-    held = from_middle < (0.06 if shroud else hole + step * 1.01)
+    held = from_middle < (max(0.06, step * 1.1) if shroud else hole + step * 1.01) # Held at one point alone, a hood slips off.
     anchor = p[held].copy()
     if not shroud:
         ring = flat[held] / np.maximum(from_middle[held], 1e-6)[:, None]
@@ -191,7 +195,9 @@ def hang(cloth, body, skin, across, steps, rounds, before=None):
 
 def drape(cloth, body, skin):
     done = None
-    for across, steps, rounds in ((52, 700, 12), (104, 220, 14), (cloth.get("fine", 170), 90, 12)):
+    # A hood that is woven too wide slips through the head.
+    first = max(52, round(cloth.get("length", 1.45) * 39)) if cloth.get("follows") else 52
+    for across, steps, rounds in ((first, 700, 12), (first * 2, 220, 14), (max(cloth.get("fine", 170), first * 2 + 40) if first > 52 else cloth.get("fine", 170), 90, 12)):
         done = hang(cloth, body, skin, across, steps, rounds, done)
     flat, p, ids = done
     if cloth.get("torn"): # Slits and tatters that run up from the hem, and a few holes.
@@ -276,8 +282,12 @@ def carve(name, how):
                 surface = Skin(trimesh.util.concatenate([plain] + under + drapes))
             drapes.append(crisp(drape(cloth, body, surface)))
     style, beard = sculpt.choose(how, body, seed)
+    adds = [thing(body) for thing in how.get("add", [])]
+    crown = skin.vertices[skin.vertices[:, 1].argmax()]
+    if how.get("hair") in (None, True) and any((np.linalg.norm(m.vertices - crown, axis=1) < 0.07).any() for m in adds):
+        style = False # Under a hat or a helmet.
     if any(c["kind"] == "shroud" for c in cloths):
-        style = "cropped" if style and any(c.get("face") for c in cloths) else False
+        style = False # It would come through the hood.
         beard = beard if any(c.get("face") for c in cloths) else None
     if style or beard:
         hair = sculpt.locks(body, skin, style, beard, seed, trimesh.util.concatenate(drapes) if drapes else None, next((c["wind"] for c in cloths if "wind" in c), None))
@@ -288,12 +298,13 @@ def carve(name, how):
         cover = cKDTree(np.concatenate([m.vertices for m in drapes]))
         for m in pieces:
             far, _ = cover.query(m.vertices + m.vertex_normals * GAP * 1.6)
+            if any(c.get("follows") for c in cloths): # All of a face stays, up to the edge of its hood.
+                far[np.linalg.norm(m.vertices - body.at["head"] - body.turned["head"] @ np.array([0, 0.045, 0.075]), axis=1) < 0.095] = 1.0
             m.update_faces(~(far < 0.014)[m.faces].all(1))
             m.remove_unreferenced_vertices()
     drapes += under
     worn = len(drapes)
-    for thing in how.get("add", []):
-        added = thing(body)
+    for added in adds:
         if added.volume < 0: # Inside out.
             added.invert()
         drapes.append(added)
@@ -382,6 +393,8 @@ def thinned(whole, tone, lens, want):
         thin = trimesh.Trimesh(near.shrink(rest.vertices), rest.faces, process=False)
         if hair is not None:
             thin = trimesh.util.concatenate([thin, hair.simplify_quadric_decimation(face_count=for_hair)])
+    thin = thin.copy()
+    thin.remove_unreferenced_vertices()
     # The nearest few points that face the same way say what light it gets.
     near = cKDTree(whole.vertices).query(thin.vertices, k=4)[1]
     alike = np.clip((whole.vertex_normals[near] * thin.vertex_normals[:, None]).sum(2), 0.02, 1)

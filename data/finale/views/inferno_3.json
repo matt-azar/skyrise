@@ -1,5 +1,70 @@
 [
 	{
+		"name": "inferno_3_by_elbows",
+		"level": -12,
+		"finale": true,
+		"at": [
+			-0.94,
+			1.14,
+			13.82
+		],
+		"yaw": 50,
+		"pitch": -28,
+		"fov": 52
+	},
+	{
+		"name": "inferno_3_by_heap",
+		"level": -12,
+		"finale": true,
+		"at": [
+			0.9,
+			1.13,
+			15.14
+		],
+		"yaw": -125,
+		"pitch": -24,
+		"fov": 52
+	},
+	{
+		"name": "inferno_3_by_guide",
+		"level": -12,
+		"finale": true,
+		"at": [
+			-3.56,
+			1.6,
+			-8.99
+		],
+		"yaw": 134,
+		"pitch": -4,
+		"fov": 52
+	},
+	{
+		"name": "inferno_3_by_ciacco",
+		"level": -12,
+		"finale": true,
+		"at": [
+			-0.8,
+			1.4,
+			2.73
+		],
+		"yaw": 86,
+		"pitch": -25,
+		"fov": 52
+	},
+	{
+		"name": "inferno_3_by_paw",
+		"level": -12,
+		"finale": true,
+		"at": [
+			-1.8,
+			1.6,
+			-6.57
+		],
+		"yaw": 50,
+		"pitch": -15,
+		"fov": 52
+	},
+	{
 		"name": "inferno_3_start",
 		"level": -12,
 		"finale": true,

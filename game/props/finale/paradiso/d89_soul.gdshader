@@ -32,6 +32,6 @@ void fragment() {
 	float middle = exp(-r * r * 170.0) * 5.5;
 	float halo = exp(-r * 4.6) * 0.85;
 	float fine = pow(abs(cos(a * 4.0)), 40.0) * exp(-r * 4.0) * smoothstep(0.02, 0.12, r) * 0.55;
-	float hoop = exp(-pow((r - 0.40) * 40.0, 2.0)) * 0.05;
+	float hoop = exp(-pow(abs((r - 0.40) * 40.0), 2.0)) * 0.05;
 	ALBEDO = (tone.rgb * (halo + fine + hoop) + mix(tone.rgb, vec3(1.0), 0.7) * middle) * ends * energy * tone.a;
 }

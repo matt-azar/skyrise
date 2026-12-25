@@ -72,7 +72,7 @@ float seated(float w) {
 // How high on its petal a place is once the round top is counted in.
 float height_on(float u, float v) {
 	float side = abs(u);
-	return v * (1.0 - 0.40 * pow(side, 2.3) + 0.035 * exp(-side * side * 22.0));
+	return v * (1.0 - 0.40 * pow(abs(side), 2.3) + 0.035 * exp(-side * side * 22.0));
 }
 
 // A point of a petal: `u` from -1 to 1 across, `v` from 0 at the root to 1 at the lip.
@@ -139,7 +139,7 @@ vec3 petal_color(float w, float u, float h, float turned, float edge, float beam
 
 // The middle of the river of light at `s` (0 to 1) and, once it is bent round, of the ring it makes.
 vec3 river_at(float s) {
-	vec3 fall = vec3(24.0 * sin(s * 5.2 + 0.4) * (1.0 - s * 0.25), 74.0 * pow(1.0 - s, 1.6), mix(-62.0, 47.0, s));
+	vec3 fall = vec3(24.0 * sin(s * 5.2 + 0.4) * (1.0 - s * 0.25), 74.0 * pow(abs(1.0 - s), 1.6), mix(-62.0, 47.0, s));
 	float a = (s - 0.5) * 6.28318;
 	vec3 ring = MIDDLE + vec3(sin(a) * 43.6, 0.0, -cos(a) * 43.6);
 	float mine = smoothstep(0.0, 1.0, clamp(bend * 1.8 - (1.0 - s) * 0.8, 0.0, 1.0));

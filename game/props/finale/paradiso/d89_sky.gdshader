@@ -31,7 +31,7 @@ vec4 stars(vec2 q, float cells, float least) {
 	if (chance < least) return vec4(0.0);
 	vec2 off = vec2(luck(cell + 3.1), luck(cell + 7.7)) - 0.5;
 	vec2 p = fract(q * cells) - 0.5 - off * 0.5;
-	float size = mix(0.08, 0.27, pow(luck(cell + 11.0), 2.0));
+	float size = mix(0.08, 0.27, pow(abs(luck(cell + 11.0)), 2.0));
 	float one = painted(p, size, chance > 0.86 ? 8.0 : 6.0, off.x);
 	return vec4(mix(vec3(0.95, 0.40, 0.075), vec3(0.98, 0.60, 0.22), luck(cell + 5.0)) * mix(0.5, 0.95, luck(cell + 2.0)), one);
 }
@@ -50,7 +50,7 @@ void sky() {
 
 	vec3 heart = normalize(star_at);
 	float apart = acos(clamp(dot(way, heart), -1.0, 1.0));
-	vec3 right = normalize(cross(heart, vec3(0, 1, 0)));
+	vec3 right = normalize(cross(heart, vec3(0, 1, 0)) + vec3(1e-12));
 	vec3 above = cross(right, heart);
 	float a = atan(dot(way, right), dot(way, above));
 	// Circles round the morning star, each with a few small stars that ride on it.

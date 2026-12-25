@@ -40,7 +40,7 @@ float high(vec2 p) {
 			h += sqrt(max(size * size - far * far, 0.0)) * (k == 0 ? 1.0 : 0.45);
 			// The ring that a burst one leaves.
 			float gone = (life - 0.86) / 0.14;
-			h += step(0.0, gone) * step(0.45, r.x) * 0.10 * (1.0 - gone) * exp(-pow((far - 0.42 - gone * 0.35) / 0.07, 2.0));
+			h += step(0.0, gone) * step(0.45, r.x) * 0.10 * (1.0 - gone) * exp(-pow(abs((far - 0.42 - gone * 0.35) / 0.07), 2.0));
 		}
 	}
 	float ring_ = length(p - struck.xz);
@@ -62,7 +62,7 @@ void fragment() {
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
 	vec3 low = ditch_light(at + vec3(0.0, 0.6, 0.0), vec3(0.0, 1.0, 0.0));
 	vec3 back = reflect(-view, n);
-	float edge = 0.04 + 0.96 * pow(1.0 - max(dot(n, view), 0.0), 5.0);
+	float edge = 0.04 + 0.96 * pow(abs(1.0 - max(dot(n, view), 0.0)), 5.0);
 	vec3 above = mix(low * 0.9, finale_sky.rgb * 1.4, smoothstep(0.1, 0.8, back.y));
 	vec3 way = normalize(finale_key_a.xyz - at);
 	float spot = pow(max(dot(back, way), 0.0), 60.0) + 0.25 * pow(max(dot(back, way), 0.0), 9.0);

@@ -13,7 +13,7 @@ void vertex() {
 	float up = 1.0 - UV.y;
 	at = vec2(UV.x * across, up * tall);
 	VERTEX.y -= (1.0 - up) * 4.0 * smoothstep(6.0, 3.0, at.x);
-	VERTEX.z -= 2.4 * pow(up, 1.6);
+	VERTEX.z -= 2.4 * pow(abs(up), 1.6);
 }
 
 float lump(vec2 p) {
@@ -29,7 +29,7 @@ void fragment() {
 	float n = lump(p + lump(p * 1.7 + TIME * 0.3)) * 0.6 + lump(p * 2.6 - vec2(0.0, TIME * 0.8)) * 0.4;
 	float up = at.y / tall;
 	float body = smoothstep(up * 1.25 - 0.35, up * 1.25 + 0.25, n) * smoothstep(0.0, 1.2, at.x) * smoothstep(0.0, 2.5, across - at.x) * smoothstep(1.0, 0.7, up);
-	vec3 color = mix(vec3(0.10, 0.012, 0.004), vec3(0.62, 0.10, 0.012), pow(n, 1.6) * (1.0 - up * 0.7)) + vec3(1.1, 0.42, 0.07) * exp(-at.y * 0.6) * n;
+	vec3 color = mix(vec3(0.10, 0.012, 0.004), vec3(0.62, 0.10, 0.012), pow(abs(n), 1.6) * (1.0 - up * 0.7)) + vec3(1.1, 0.42, 0.07) * exp(-at.y * 0.6) * n;
 	float near = smoothstep(0.15, 0.9, -VERTEX.z);
 	ALBEDO = color * body * bright * near;
 	ALPHA = body * near;

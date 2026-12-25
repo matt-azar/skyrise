@@ -22,7 +22,7 @@ void vertex() {
 	vec3 way = normalize(mat3(MODEL_MATRIX) * NORMAL); // Along the string.
 	vec3 view = CAMERA_POSITION_WORLD - at;
 	float far = length(view);
-	vec3 aside = normalize(cross(way, view));
+	vec3 aside = normalize(cross(way, view) + vec3(1e-12));
 	// It swings, in halves and thirds, less and less.
 	float swing = 0.0;
 	if (hue.w >= 0.0) swing = exp(-hue.w * 1.7) * 0.055 * (sin(along * 3.14159) * sin(TIME * 91.0) + 0.5 * sin(along * 6.28318) * sin(TIME * 143.0) + 0.35 * sin(along * 9.42478) * sin(TIME * 207.0));
@@ -42,12 +42,12 @@ void fragment() {
 	float glow = 0.0;
 	if (hue.w >= 0.0) {
 		float front = hue.w * 3.4;
-		glow = exp(-pow((along - front) * 4.5, 2.0)) * 2.6; // The wave that runs up.
+		glow = exp(-pow(abs((along - front) * 4.5), 2.0)) * 2.6; // The wave that runs up.
 		glow += step(along, 1.0) * step(along, front) * exp(-hue.w * 0.9) * 1.1;
 		glow += step(1.0, along) * step(along, front) * exp(-max(hue.w - 0.55, 0.0) * 2.6) * 0.45;
 		glow *= smoothstep(2.0, 1.7, along);
 	}
-	float glint = call_ * exp(-pow((along - fract(TIME * 0.42 - mine * 0.075) * 2.4) * 6.0, 2.0)) * step(along, 1.0) * 0.9;
+	float glint = call_ * exp(-pow(abs((along - fract(TIME * 0.42 - mine * 0.075) * 2.4) * 6.0), 2.0)) * step(along, 1.0) * 0.9;
 	color += hue.rgb * (glow * (halo * halo + body) + (glint + pick * 0.55) * (halo * 0.5 + body));
 	ALBEDO = color;
 	ALPHA = body * 0.9;

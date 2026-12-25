@@ -27,7 +27,7 @@ var last := "" ## Another floor than the one given up, for pictures.
 static var whole := false ## For pictures: as if the player had been everywhere.
 
 var _sash: Node3D
-var _name := Label3D.new()
+var _name: Label3D # Made with the room: this script starts on the reading thread.
 var _lamp: OmniLight3D
 var _shade: MeshInstance3D
 var _glow := StandardMaterial3D.new()
@@ -332,6 +332,7 @@ func _build_things() -> void:
 	_answer.material_override = _answer_paint
 	for halo: MeshInstance3D in [_halos[0], _halos[1], _answer] as Array[MeshInstance3D]:
 		halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_name = Label3D.new()
 	_name.font = Lettering.font("garamond_italic")
 	_name.font_size = 96
 	_name.pixel_size = 0.0006

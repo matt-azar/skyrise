@@ -57,7 +57,7 @@ void fragment() {
 	vec3 light = normalize(vec3(dot(way, side), way.y, dot(way, out_) * sign(dot(out_, eye - at))));
 	float turned = dot(n, light) * 0.5 + 0.5;
 	// Linen: lapis only deep in its folds, warm white where the light falls.
-	float l = pow(turned, 2.6) * mix(0.2, 1.0, open_) * mix(0.86, 1.08, mine.g) * mix(0.9, 1.1, beams(at));
+	float l = pow(abs(turned), 2.6) * mix(0.2, 1.0, open_) * mix(0.86, 1.08, mine.g) * mix(0.9, 1.1, beams(at));
 	vec3 color = mix(vec3(0.07, 0.10, 0.33), vec3(0.74, 0.60, 0.48), smoothstep(0.04, 0.42, l));
 	color = mix(color, vec3(1.5, 1.36, 1.12), smoothstep(0.36, 1.0, l));
 	float hue = fract(mine.g * 13.0); // A few keep a breath of gold, rose or blue.

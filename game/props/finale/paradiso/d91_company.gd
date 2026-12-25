@@ -58,6 +58,8 @@ func _ready() -> void:
 		var at := on(DEGREES[i], OUT)
 		drums.append(Transform3D(Basis(Vector3.UP, turn), at))
 		var paint := mars.wear(FIGURE)
+		FinaleFigures.carve(paint)
+		paint.set_shader_parameter(&"dust", Color(0.55, 0.16, 0.12, 0.25))
 		_paint.append(paint)
 		_named.append(0.0)
 		var figure := FinaleFigures.one("d91_" + FIGURES[i], paint)

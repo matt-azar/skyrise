@@ -26,7 +26,7 @@ void fragment() {
 		n = normalize(vec3(own.x / max(far, 0.01) * wave, 1.0, own.z / max(far, 0.01) * wave));
 	}
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
-	float edge = 0.04 + 0.96 * pow(1.0 - abs(dot(n, view)), 4.0);
+	float edge = 0.04 + 0.96 * pow(abs(1.0 - abs(dot(n, view))), 4.0);
 	vec3 sky = mix(finale_ground.rgb, finale_sky.rgb, clamp(reflect(-view, n).y * 0.5 + 0.5, 0.0, 1.0));
 	float glint = pow(max(dot(n, normalize(view + finale_key_a.xyz)), 0.0), 60.0);
 	float moon = pow(max(dot(n, normalize(view + finale_key_b.xyz)), 0.0), 60.0);

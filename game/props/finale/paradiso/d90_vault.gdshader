@@ -45,7 +45,7 @@ void fragment() {
 	float e = length(fwidth(at)) * 0.7;
 	float ray = abs(fract(atan(c.x, c.y) / TAU * 8.0 + 0.5) - 0.5) * 2.0;
 	float size = mix(0.26, 0.46, each) * clamp(r / 26.0, 0.5, 1.0);
-	float d = length(c) - size * mix(0.3, 1.0, pow(1.0 - ray, 1.6));
+	float d = length(c) - size * mix(0.3, 1.0, pow(abs(1.0 - ray), 1.6));
 	float gold = 1.0 - smoothstep(-e * 0.7, e * 0.7, d);
 	float spark = length(fract(vec2(on.x * count * 3.0, row * 3.0)) - 0.5);
 	gold = max(gold, (1.0 - smoothstep(0.05, 0.05 + e * 3.0, spark)) * 0.6 * clamp(1.5 - e * 8.0, 0.0, 1.0));

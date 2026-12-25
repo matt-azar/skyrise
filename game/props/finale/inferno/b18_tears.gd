@@ -14,7 +14,7 @@ var _bits: Array[MeshInstance3D] = []
 
 
 func _ready() -> void:
-	var skin := FinaleFigures.stone(Color("#8d8f98"), 0.55, 0.0, 0.3)
+	var skin := B18Lake.frozen(Color("#62646e"))
 	skin.set_shader_parameter(&"rim", 0.5)
 	add_child(FinaleFigures.one("b18_reversed", skin))
 	var ice := B18Lake.freeze(B18Lake.paint("tear"))

@@ -203,7 +203,7 @@ CLOAK = {"kind": "cloak", "length": 1.42}
 
 FIGURES = {
     # She stands in the middle of the hall and holds the taper out to whoever comes.
-    "d90_giver": {"body": {"sex": "female", "height": 1.74}, "hair": True, "pose": {**STAND, "arm_r": ((-0.28, -0.42, 0.86), (0.12, 0.42, 1)), "hand_r": (0.12, 0.75, 0.75), "curl_r": 0.9,
+    "d90_giver": {"seed": 18, "face": "calm", "hair": "loose", "body": {"sex": "female", "old": 0.0, "height": 1.74}, "pose": {**STAND, "arm_r": ((-0.28, -0.42, 0.86), (0.12, 0.42, 1)), "hand_r": (0.12, 0.75, 0.75), "curl_r": 0.9,
                   "arm_l": ((0.32, -0.9, 0.3), (-0.62, 0.12, 0.8)), "hand_l": (-0.8, 0.35, 0.35), "curl_l": 0.12, "bend": (2, -4, 0), "head": (10, -7, 0)}, "cloth": {**CLOAK, "fine": 200}, "faces": 20000},
     "d90_friar": {"body": {"old": 0.4, "weight": 0.5}, "hair": "tonsure", "pose": {**STAND, "arm_l": ((0.2, -0.9, 0.35), (-0.25, 0.05, 1)), "hand_l": (-0.1, 0.05, 1), "curl_l": 0.2, "arm_r": ((-0.4, -0.75, 0.45), (-0.1, 0.9, 0.55)), "hand_r": (0, 1, 0.1), "curl_r": 0.35,
                   "head": (12, 8, 0)}, "cloth": CLOAK, "add": [halo, book()], "faces": 7000},
@@ -219,6 +219,6 @@ FIGURES = {
                     "head": (4, -14, 0)}, "cloth": {"kind": "shroud", "length": 1.74, "face": True}, "add": [scroll], "faces": 8000},
     "d90_teacher": {"body": {"old": 0.5}, "hair": True, "pose": {**STAND, "arm_l": ((0.55, -0.75, 0.4), (0.45, 0.35, 0.85)), "hand_l": (0.5, 0.45, 0.75), "curl_l": 0.1, "arm_r": ((-0.5, -0.7, 0.45), (-0.25, 0.7, 0.7)), "hand_r": (-0.15, 0.9, 0.4), "curl_r": 0.15,
                     "bend": (2, 10, 0), "head": (8, 14, 0), "mouth": 0.25}, "cloth": CLOAK, "add": [halo], "faces": 7000},
-    "d90_heart": {"body": {"old": 0.15}, "hair": True, "pose": {**STAND, "arm_l": ((0.22, -1, 0.15), (-0.2, 0.05, 0.95)), "hand_l": (-0.4, 0.3, 0.8), "curl_l": 0.45, "arm_r": ((-0.35, -0.9, 0.3), (0.72, 0.5, 0.55)), "hand_r": (0.95, 0.3, 0.05), "curl_r": 0.12,
+    "d90_heart": {"seed": 11, "face": "calm", "beard": False, "hair": "short", "body": {"old": 0.15}, "pose": {**STAND, "arm_l": ((0.22, -1, 0.15), (-0.2, 0.05, 0.95)), "hand_l": (-0.4, 0.3, 0.8), "curl_l": 0.45, "arm_r": ((-0.35, -0.9, 0.3), (0.72, 0.5, 0.55)), "hand_r": (0.95, 0.3, 0.05), "curl_r": 0.12,
                   "head": (10, -14, 4)}, "cloth": CLOAK, "add": [halo, book(open_=False, tilt=(-0.25, 0.25, 1), lift=(-0.02, 0.09, 0.045))], "faces": 7000},
 }

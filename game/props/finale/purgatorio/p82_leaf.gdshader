@@ -43,10 +43,13 @@ void fragment() {
 	ROUGHNESS = 0.9;
 	SPECULAR = 0.1;
 	vec3 made = color * light;
+	float clear_ = 1.0;
 	if (smoky > 0.5 && smoke_thick > 0.001) {
 		vec4 smoke = smoke_between(CAMERA_POSITION_WORLD, at, smoke_grain(FRAGCOORD.xy));
 		made = made * smoke_shade(at) * smoke.a + smoke.rgb;
 		ALBEDO *= smoke.a;
+		clear_ = smoke.a;
 	}
+	FOG = smoke_haze(distance(CAMERA_POSITION_WORLD, at), clear_);
 	EMISSION = made;
 }

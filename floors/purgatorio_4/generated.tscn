@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 3cb3a519e1ef7015f59040a53aa100a5 as 1a7472dc5f83928912fbbce8fb7c35d4
+; built from 058f2ef067bd6f912dc88ce46eb0be27 as 3861e3fd0008b0ae8b9e3e8824d0dc27
 
 [ext_resource type="PackedScene" path="res://game/props/generated/finale_canto.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/finale_gate.tscn" id="ext_2"]
@@ -52,7 +52,7 @@ canto = 19
 transform = Transform3D(-0.8048938, 0, 0.5934189, 0, 1, 0, -0.5934189, 0, -0.8048938, 29.1372, 0, 21.4818)
 
 [node name="FindDial" parent="Props" unique_id=1659514787 instance=ExtResource("ext_4")]
-transform = Transform3D(0.47715876, 0, 0.87881714, 0, 1, 0, -0.87881714, 0, 0.47715876, 36.6467, 0, 19.8975)
+transform = Transform3D(0.56640625, 0, 0.8241262, 0, 1, 0, -0.8241262, 0, 0.56640625, 34.5309, 0, 23.7324)
 what = "dial"
 
 [node name="FindSpout" parent="Props" unique_id=1094952804 instance=ExtResource("ext_4")]

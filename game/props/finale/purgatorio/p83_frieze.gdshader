@@ -43,12 +43,12 @@ void fragment() {
 	color *= mix(vec3(0.70, 0.71, 0.75), vec3(1.04), smoothstep(0.24, 0.50, streak + (1.0 - ground) * 0.04));
 	// Paint keeps longest in the corners.
 	float kept = smoothstep(0.30, 0.62, wide.r * 0.55 + (1.0 - COLOR.r) * 0.35 + streak * 0.35);
-	color = mix(color, blue * mix(0.7, 1.3, stone.g) * mix(0.85, 1.15, wide.g), ground * mix(0.28, 0.88, kept));
+	color = mix(color, blue * mix(0.7, 1.3, stone.g) * mix(0.85, 1.15, wide.g), ground * mix(0.18, 0.80, kept));
 	vec2 bump_x = texture(rock_normal, at.zy / meters).xy * 2.0 - 1.0;
 	vec2 bump_z = texture(rock_normal, at.xy / meters).xy * 2.0 - 1.0;
 	vec3 bent = normalize(n + depth * (vec3(0.0, bump_x.y, bump_x.x) * w.x + vec3(bump_z.x, bump_z.y, 0.0) * w.z));
 	vec2 seen = vec2(COLOR.g * p83_bars(at + n * 0.02), COLOR.b);
-	vec3 light = finale_light(at, bent, COLOR.r, seen, 0.12);
+	vec3 light = finale_light(at, bent, COLOR.r, seen, 0.12) + p83_bounce(at, bent) * mix(0.5, 1.0, COLOR.r);
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
 	float glint = pow(max(dot(bent, normalize(view + finale_key_a.xyz)), 0.0), 50.0) * seen.x;
 	ALBEDO = color;

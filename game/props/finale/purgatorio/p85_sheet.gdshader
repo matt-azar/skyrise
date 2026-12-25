@@ -25,12 +25,12 @@ void vertex() {
 	vec3 here = rising(UV.y, around, UV2.y);
 	vec3 way = normalize(rising(UV.y + 0.008, around, UV2.y) - here);
 	vec3 out_ = normalize(vec3(here.x, 0.35, here.z) + 0.001);
-	vec3 side = normalize(cross(way, out_));
+	vec3 side = normalize(cross(way, out_) + vec3(1e-12));
 	width = mix(0.34, 0.10, smoothstep(0.02, 0.22, UV.y)) + 0.16 * smoothstep(0.25, 0.5, UV.y) * smoothstep(0.85, 0.6, UV.y);
 	width *= 0.75 + 0.35 * sin(UV.y * 26.0 + UV2.x * 40.0 - TIME * 0.8);
 	here += side * (UV.x - 0.5) * 2.0 * width + out_ * 0.05 * sin(UV.y * 40.0 - TIME * 2.6 + UV2.x * 9.0) * smoothstep(0.1, 0.4, UV.y);
 	at = (MODEL_MATRIX * vec4(here, 1.0)).xyz;
-	facing = normalize(cross(side, way));
+	facing = normalize(cross(side, way) + vec3(1e-12));
 	VERTEX = here;
 }
 
@@ -51,8 +51,8 @@ void fragment() {
 	vec3 n = normalize(facing + vec3(threads - 0.5, 0.0, torn - 0.5) * 0.9);
 	n *= sign(dot(n, view));
 	float glint = pow(max(dot(reflect(-view, n), sun_way), 0.0), 18.0) * 1.6;
-	float rim = pow(1.0 - abs(dot(n, view)), 2.0);
-	float bright = pow(threads, 2.5);
+	float rim = pow(abs(1.0 - abs(dot(n, view))), 2.0);
+	float bright = pow(abs(threads), 2.5);
 	vec3 light = finale_key_a_color.rgb * seen * (bright * (0.55 + 1.7 * into) + glint * 0.8) + finale_sky.rgb * (0.12 + 0.5 * rim + 0.4 * bright);
 	ALBEDO = light * veil * 0.62 * smoothstep(0.0, 0.03, UV.y) * smoothstep(1.0, 0.97, UV.y);
 }

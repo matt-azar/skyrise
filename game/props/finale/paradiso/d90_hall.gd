@@ -290,7 +290,16 @@ func _stand_walls() -> void:
 
 ## Figures have only a gray, so their green and blue are not to be read.
 func _figure_gold() -> ShaderMaterial:
-	return gold({&"figure": true})
+	return person()
+
+
+## The material of sculpted people, with the marks of the chisel.
+func person(values: Dictionary[StringName, Variant] = {}) -> ShaderMaterial:
+	var made := gold({&"figure": true, &"dust": Color.TRANSPARENT, &"pits": 0.25, &"grime": 0.6})
+	for id: StringName in values:
+		made.set_shader_parameter(id, values[id])
+	FinaleFigures.carve(made)
+	return made
 
 
 func _block(size: Vector3, place: Transform3D) -> CollisionShape3D:

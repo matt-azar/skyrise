@@ -91,6 +91,13 @@ func _ready() -> void:
 	set_process(true)
 
 
+## Whoever is in the ice, or was: livid with cold, with frost on whatever is level.
+static func frozen(color: Color) -> ShaderMaterial:
+	var material := FinaleFigures.stone(color, 0.5, 0.0, 0.5)
+	FinaleFigures.carve(material, {&"marks": 0.9, &"pits": 0.9, &"wear": 0.8, &"grime": 0.95, &"through": 0.1, &"dust": Color(0.6, 0.72, 0.82, 0.5)})
+	return material
+
+
 ## The stone of the bodies, which shows its own shadows.
 func flesh(color: Color, mirrored := false) -> ShaderMaterial:
 	var material := paint("titan")
@@ -98,6 +105,7 @@ func flesh(color: Color, mirrored := false) -> ShaderMaterial:
 	material.set_shader_parameter(&"rock_normal", load(TEXTURE % ["moby_rock/normal", "jpg"]))
 	material.set_shader_parameter(&"color", color)
 	material.set_shader_parameter(&"ice", global_position.y)
+	FinaleFigures.carve(material, {&"carved_by": 0.0 if mirrored else 6.0, &"marks": 0.6, &"pits": 0.8, &"wear": 0.0, &"grime": 0.6, &"dust": Color.TRANSPARENT})
 	material.set_shader_parameter(&"mirror", 1.0 if mirrored else 0.0)
 	return material
 
@@ -192,7 +200,8 @@ func _raise_lucifer() -> void:
 		(glass if mirrored else holder).add_child(made)
 		_wings.append(paint_)
 	# "At every mouth he with his teeth was crunching a sinner."
-	var pale := FinaleFigures.stone(Color("#a08f84"), 0.6, 0.0, 0.2)
+	var pale := frozen(Color("#a08f84"))
+	pale.set_shader_parameter(&"cut_size", 0.25)
 	pale.set_shader_parameter(&"rim", 0.25)
 	for row: Array in [["b18_judas", Vector3(-0.63, 15.5, 12.9), Vector3(0.45, 0, 0), Vector3(0, 0.95, 0.05)], ["b18_brutus", Vector3(10.4, 17.0, 9.7), Vector3(0, 0.64, 0), Vector3(0, 0.98, -0.16)], ["b18_cassius", Vector3(-11.2, 15.7, 8.1), Vector3(0, -0.76, 0), Vector3(0, 0.98, -0.16)]]:
 		var jaw := pivot(row[1], holder)
@@ -245,6 +254,7 @@ func _heart() -> Vector2:
 ## Puts figures in the ice: { figure: places }.
 func _put_in_ice() -> void:
 	var under := paint("sunk")
+	FinaleFigures.carve(under)
 	under.set_shader_parameter(&"ice", global_position.y)
 	var patches: Dictionary[Vector2i, Dictionary] = {}
 	for row: Array in data().sunk:
@@ -259,8 +269,8 @@ func _put_in_ice() -> void:
 			crowd.lod_bias = 0.4
 			add_child(crowd)
 	var skins: Array[ShaderMaterial] = []
-	for color: Color in [Color("#8d8f98"), Color("#7e7a86")]: # Livid with cold.
-		var stone := FinaleFigures.stone(color, 0.6, 0.0, 0.3)
+	for color: Color in [Color("#62646e"), Color("#5a5460")]: # Livid with cold.
+		var stone := frozen(color)
 		stone.set_shader_parameter(&"rim", 0.5)
 		skins.append(stone)
 	var kinds: Dictionary[String, Array] = {}

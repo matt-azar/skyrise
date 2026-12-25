@@ -17,7 +17,9 @@ float soft_noise(vec2 p) {
 }
 
 void vertex() {
-	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(vec4(normalize(vec3(INV_VIEW_MATRIX[0].x, 0.0, INV_VIEW_MATRIX[0].z)), 0.0), vec4(0.0, 1.0, 0.0, 0.0), vec4(normalize(vec3(INV_VIEW_MATRIX[2].x, 0.0, INV_VIEW_MATRIX[2].z)), 0.0), MODEL_MATRIX[3]);
+	// Built from the camera's right alone: its back has no level part when it looks straight up, as reflections do.
+	vec3 side = normalize(vec3(INV_VIEW_MATRIX[0].x, 0.0, INV_VIEW_MATRIX[0].z));
+	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(vec4(side, 0.0), vec4(0.0, 1.0, 0.0, 0.0), vec4(cross(side, vec3(0.0, 1.0, 0.0)), 0.0), MODEL_MATRIX[3]);
 }
 
 void fragment() {

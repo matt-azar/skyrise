@@ -12,7 +12,9 @@ const KINDS: Array[String] = ["man", "woman", "old", "youth", "crier"]
 const RUNNER := preload("res://game/props/finale/purgatorio/p83_runner.gdshader")
 const SHADE := preload("res://game/props/finale/purgatorio/p83_shade.gdshader")
 const REACH := 47.0 ## Degrees to each side of the player that have runners.
-const NEAR := 11.0 ## Meters within which a runner has every triangle.
+const SHAPES: Array[String] = ["near", "mid", "far", "tiny"]
+const UP_TO: Array[float] = [4.0, 9.5, 24.0] ## Meters to which a runner is drawn with each of the finer shapes.
+const GATE_ON := 303.0 ## Degrees, as in tools/finale/land/p83.py.
 const STOPPING := 1.7 ## Seconds.
 const FRAMES := 16.0
 const STOPS := 11.99
@@ -20,6 +22,7 @@ const STOPS := 11.99
 class Runner:
 	var kind := 0
 	var angle := 0.0
+	var home := 0.0 ## Where they are when set down, from the player.
 	var out := 32.0
 	var phase := 0.0 ## In strides.
 	var pace := 1.0 ## Compared to the player.
@@ -39,32 +42,34 @@ var glow := 0.0
 var steps := 0.0 ## How many feet came down lately, for the sound.
 
 var _strides: Array[float] = []
-var _near: Array[MultiMesh] = []
-var _far: Array[MultiMesh] = []
+var _bodies: Array[MultiMesh] = [] # For each shape all kinds.
 var _track_shade: Array[MultiMesh] = []
+var _wall_shade: Array[MultiMesh] = []
 var _frieze: Array = []
 
 
 func _ready() -> void:
 	_frieze = P83Plan.of("frieze")
 	var data := Building.read_json(DATA)
+	var stones: Array[ShaderMaterial] = []
 	for kind: String in KINDS:
 		var about: Dictionary = data[kind]
 		_strides.append(about.stride)
 		var places := load(FOLDER + kind + "_places.png") as Texture2D
 		var normals := load(FOLDER + kind + "_normals.png") as Texture2D
-		var full := _mesh(about, "near")
-		var lean := _mesh(about, "far")
-		var stone := _material(RUNNER, about, places, normals)
-		_near.append(_crowd(full, stone, 26))
-		_far.append(_crowd(lean, stone, 30))
+		stones.append(_material(RUNNER, about, places, normals))
+		FinaleFigures.carve(stones[-1])
+		stones[-1].set_shader_parameter(&"grime", 0.4)
+		var tiny := _mesh(about, "tiny")
 		var on_track := _material(SHADE, about, places, normals)
 		on_track.render_priority = 1
-		var shade := _crowd(lean, on_track, 24)
-		_track_shade.append(shade)
+		_track_shade.append(_crowd(tiny, on_track, 24))
 		var on_wall := on_track.duplicate() as ShaderMaterial
 		on_wall.set_shader_parameter(&"wall", true)
-		_show(shade, on_wall)
+		_wall_shade.append(_crowd(tiny, on_wall, 24))
+	for shape: String in SHAPES:
+		for kind: int in KINDS.size():
+			_bodies.append(_crowd(_mesh(data[KINDS[kind]], shape), stones[kind], 26))
 	_gather()
 
 
@@ -84,6 +89,7 @@ func _gather() -> void:
 			one.pace = dice.randf_range(0.965, 1.035)
 			one.scale = dice.randf_range(1.26, 1.40) * (0.96 if one.kind == 2 else 1.0)
 			one.seed = dice.randf()
+			one.home = one.angle
 			runners.append(one)
 	# Two run ahead of all and cry. The track's own runners come from the wall just beside and before the player.
 	for i: int in 2:
@@ -91,12 +97,14 @@ func _gather() -> void:
 		one.kind = 4
 		one.pace = 1.0
 		one.angle = 15.0 + i * 4.6
+		one.home = one.angle
 		one.free = [35.3, 34.1][i]
 	var places: Array[Vector2] = [Vector2(6.5, 33.9), Vector2(3.0, 34.8), Vector2(-3.4, 33.7), Vector2(9.6, 38.2), Vector2(-6.5, 35.2), Vector2(12.0, 33.6), Vector2(1.0, 33.2)]
 	for i: int in places.size():
 		var one := runners[8 + i * 3]
 		one.kind = [0, 1, 3, 1, 0, 2, 3][i]
 		one.angle = places[i].x
+		one.home = one.angle
 		one.free = places[i].y
 		one.pace = 1.0
 
@@ -105,7 +113,7 @@ func _gather() -> void:
 func place_at(angle: float) -> void:
 	for one: Runner in runners:
 		if one.stopped < 0.0:
-			one.angle = angle + wrapf(one.angle - angle, -REACH, REACH) if absf(wrapf(one.angle - angle, -180.0, 180.0)) < REACH else angle + fposmod(one.angle, REACH * 2.0) - REACH
+			one.angle = angle + one.home
 			one.out = _wanted(one, angle, 36.0)
 
 
@@ -125,7 +133,7 @@ func advance(angle: float, turn: float, from_middle: float, delta: float) -> voi
 		var before := one.phase
 		one.phase += deg_to_rad(moved) * one.out / stride
 		steps += absf(floorf(one.phase * 2.0) - floorf(before * 2.0))
-		if one.coasting > 0.0 and one.wait <= 0.0 and floorf(one.phase) > floorf(before):
+		if one.coasting > 0.0 and one.wait <= 0.0 and not _in_the_way(one) and floorf(one.phase) > floorf(before):
 			one.stopped = 0.0
 			one.stop_from = one.angle
 			one.phase = 0.0
@@ -151,9 +159,16 @@ func stand(angle: float) -> void:
 	for one: Runner in runners:
 		if one.free > 0.0:
 			one.stopped = 60.0
-			one.angle = angle + one.angle * 0.8 + 2.0
+			one.angle = angle + one.home * 0.8 + 2.0
+			if _in_the_way(one):
+				one.angle += 8.5
 			one.stop_from = one.angle
 			one.out = one.free
+
+
+## Nobody comes to rest before the gate that leads on.
+func _in_the_way(one: Runner) -> bool:
+	return one.free > 0.0 and one.free < 35.6 and absf(wrapf(one.angle - GATE_ON, -180.0, 180.0)) < 4.2
 
 
 func _rest(one: Runner, angle: float, delta: float) -> void:
@@ -200,7 +215,7 @@ func _process(_delta: float) -> void:
 	var from := to_local(eye.global_position)
 	var ahead := -eye.global_basis.z
 	var counts := PackedInt32Array()
-	counts.resize(KINDS.size() * 3)
+	counts.resize(KINDS.size() * (SHAPES.size() + 2))
 	for one: Runner in runners:
 		var at := P83Plan.place(one.angle, one.out)
 		var off := at - from
@@ -216,24 +231,29 @@ func _process(_delta: float) -> void:
 			thick = 0.42
 		var light := glow * (1.0 if one.free > 0.0 else 0.45)
 		if one.free > 0.0:
-			light = maxf(light, smoothstep(32.6, 34.0, one.out) * smoothstep(0.55, 0.9, share) * 0.6)
+			light = maxf(light, smoothstep(32.6, 34.0, one.out) * smoothstep(0.62, 0.95, share) * 0.22)
 		var about := Color(frame, thick, light, one.seed)
-		var list := _near if off.length() < NEAR else _far
-		_put(list[one.kind], counts, one.kind + (0 if list == _near else KINDS.size()), body, about)
-		if off.length() < 24.0:
-			_put(_track_shade[one.kind], counts, one.kind + KINDS.size() * 2, body, about)
-	for i: int in KINDS.size():
-		_near[i].visible_instance_count = mini(counts[i], _near[i].instance_count)
-		_far[i].visible_instance_count = mini(counts[i + KINDS.size()], _far[i].instance_count)
-		_track_shade[i].visible_instance_count = mini(counts[i + KINDS.size() * 2], _track_shade[i].instance_count)
+		var shape := 0
+		while shape < UP_TO.size() and off.length() > UP_TO[shape]:
+			shape += 1
+		_put(_bodies, counts, 0, shape * KINDS.size() + one.kind, body, about)
+		if off.length() < 22.0:
+			var after := _bodies.size()
+			if one.out > 31.9:
+				_put(_track_shade, counts, after, one.kind, body, about)
+			if one.out < 33.6:
+				_put(_wall_shade, counts, after + KINDS.size(), one.kind, body, about)
+	var all: Array[MultiMesh] = _bodies + _track_shade + _wall_shade
+	for i: int in all.size():
+		all[i].visible_instance_count = mini(counts[i], all[i].instance_count)
 
 
-func _put(into: MultiMesh, counts: PackedInt32Array, which: int, body: Transform3D, about: Color) -> void:
-	var i := counts[which]
-	counts[which] = i + 1
-	if i < into.instance_count:
-		into.set_instance_transform(i, body)
-		into.set_instance_custom_data(i, about)
+func _put(into: Array[MultiMesh], counts: PackedInt32Array, first: int, which: int, body: Transform3D, about: Color) -> void:
+	var i := counts[first + which]
+	if i < into[which].instance_count:
+		counts[first + which] = i + 1
+		into[which].set_instance_transform(i, body)
+		into[which].set_instance_custom_data(i, about)
 
 
 func _crowd(mesh: Mesh, material: Material, count: int) -> MultiMesh:
@@ -274,6 +294,11 @@ func _mesh(about: Dictionary, which: String) -> ArrayMesh:
 	var points := PackedVector3Array()
 	var numbers := PackedVector2Array()
 	var normals := PackedVector3Array()
+	var folds := PackedVector2Array()
+	folds.resize(count)
+	for piece: Array in about.cloth: # First point, points round, rings, and pleats.
+		for i: int in int(piece[1]) * int(piece[2]):
+			folds[int(piece[0]) + i] = Vector2(float(i % int(piece[1])) / piece[1] * piece[3], float(i / int(piece[1])) / (piece[2] - 1.0))
 	points.resize(count)
 	numbers.resize(count)
 	normals.resize(count)
@@ -286,6 +311,7 @@ func _mesh(about: Dictionary, which: String) -> ArrayMesh:
 	arrays[Mesh.ARRAY_VERTEX] = points
 	arrays[Mesh.ARRAY_NORMAL] = normals
 	arrays[Mesh.ARRAY_TEX_UV] = numbers
+	arrays[Mesh.ARRAY_TEX_UV2] = folds
 	arrays[Mesh.ARRAY_INDEX] = Marshalls.base64_to_raw(about[which]).to_int32_array()
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)

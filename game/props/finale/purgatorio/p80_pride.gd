@@ -24,13 +24,13 @@ const FITS_WITHIN := 1.75 ## Meters from the empty place. There the stone goes i
 const STONES: Array[Vector3] = [Vector3(3.3, 3.0, 0.4), Vector3(1.9, 4.7, 1.9), Vector3(3.5, 4.85, 3.3), Vector3(4.6, 4.75, 5.0)] # s, out, turn.
 const BENT: Array[Vector3] = [Vector3(7.4, 5.1, 0.0), Vector3(11.7, 5.2, 0.2), Vector3(16.0, 5.05, -0.1), Vector3(20.6, 5.2, 0.1), Vector3(25.1, 5.1, 0.0), Vector3(29.4, 5.2, -0.15), Vector3(33.9, 5.05, 0.1), Vector3(38.2, 5.15, 0.0), Vector3(42.4, 5.1, 0.15)]
 const BURDEN := 0.72 ## Walking speed under the stone, compared to without.
-const DAWN := {"high": "#13265e", "middle": "#4560a6", "low": "#b1a0b6", "band": "#ff7b45", "band_bright": 1.15, "band_high": 0.085, "bright": 0.8, "sun_way": [0.77, -0.05, 0.64], "sun_color": "#ffc27a", "sun_bright": 0.0,
-	"stars": 0.55, "four_stars": 1.0, "cirrus": 0.34, "heaps": 0.35, "heaps_high": 0.07, "cloud_light": "#ff9f86", "cloud_shade": "#44467c", "water": "#0c2340"}
-const DAY := {"high": "#2f62b4", "middle": "#79a6da", "low": "#f0cba6", "band": "#ffae62", "band_bright": 0.75, "band_high": 0.13, "bright": 1.05, "sun_way": [0.752, 0.208, 0.631], "sun_color": "#ffdca8", "sun_bright": 1.0,
-	"stars": 0.0, "four_stars": 0.0, "cirrus": 0.42, "heaps": 0.4, "heaps_high": 0.08, "cloud_light": "#ffe3c4", "cloud_shade": "#8f8db4", "water": "#0d3f5c"}
+const DAWN := {"high": "#11276a", "middle": "#3d62b4", "low": "#a59cc4", "band": "#ff6c30", "band_bright": 2.1, "band_high": 0.075, "bright": 0.8, "sun_way": [0.77, -0.05, 0.64], "sun_color": "#ffc27a", "sun_bright": 0.0,
+	"stars": 0.55, "four_stars": 1.0, "cirrus": 0.42, "heaps": 0.46, "heaps_high": 0.075, "cloud_light": "#ff9a7c", "cloud_shade": "#44467c", "water": "#0c2340"}
+const DAY := {"high": "#2d5cae", "middle": "#7fa4d6", "low": "#ffb880", "band": "#ff9d4c", "band_bright": 1.1, "band_high": 0.15, "bright": 0.9, "sun_way": [0.752, 0.208, 0.631], "sun_color": "#ffdca8", "sun_bright": 1.0,
+	"stars": 0.0, "four_stars": 0.0, "cirrus": 0.5, "heaps": 0.5, "heaps_high": 0.09, "cloud_light": "#ffd3a0", "cloud_shade": "#8f8db4", "water": "#0d3f5c"}
 const LIGHTS := { ## Color and energy before dawn, and by day.
-	"key_a": ["#ffb067", 0.0, "#ffd9a6", 2.5], "key_b": ["#ff9b78", 0.62, "#ffd0a4", 0.35], "above": ["#7389c8", 0.52, "#a3bfec", 0.62], "below": ["#8a7d92", 0.26, "#c9ad8c", 0.42]}
-const AIR := ["#8b86ad", 0.6, "#e6cbb4", 0.8]
+	"key_a": ["#ffb067", 0.0, "#ffbd78", 2.9], "key_b": ["#ffa58a", 0.52, "#ffc9a0", 0.35], "above": ["#6c8ad6", 0.62, "#9dbcf0", 0.62], "below": ["#8a7d9c", 0.26, "#cfa984", 0.42]}
+const AIR := ["#8b86ad", 0.6, "#f0c8a0", 0.62]
 
 var carrying := false
 var is_set := false ## The stone is in its place.
@@ -47,6 +47,7 @@ var _place_lamp: OmniLight3D
 var _lead := 0.0
 var _was_up := false
 var _breath := 0.0
+var _over := 0.0 # Seconds beyond the edge.
 var _day := 0.0
 
 
@@ -153,6 +154,10 @@ func _raise_frieze() -> void:
 	for kind: String in ["stone", "gold", "stir", "back"]:
 		var paint := ShaderMaterial.new()
 		paint.shader = RELIEF
+		FinaleFigures.carve(paint)
+		paint.set_shader_parameter(&"grime", 0.25)
+		paint.set_shader_parameter(&"marks", 0.45)
+		paint.set_shader_parameter(&"pits", 0.35)
 		paint.set_shader_parameter(&"marble", load(MARBLE))
 		paint.set_shader_parameter(&"center", center)
 		paint.set_shader_parameter(&"gilded", kind == "gold")
@@ -190,7 +195,7 @@ func _lay_floor() -> void:
 
 
 func _rock() -> ShaderMaterial:
-	return FinaleFigures.stone(Color("#cfc5b6"), 0.85, 0.0, 0.3)
+	return P80Shore.rough(Color("#efe4d4"), 0.55)
 
 
 func _lay_stones() -> void:
@@ -213,7 +218,7 @@ func _lay_stones() -> void:
 ## Those who carry theirs, "as to sustain a ceiling or a roof".
 func _stand_bent() -> void:
 	var kinds: Array[String] = ["p80_bent_a", "p80_bent_b", "p80_bent_c"]
-	var stone := FinaleFigures.stone(Color("#ded6c9"), 0.75, 0.0, 0.3)
+	var stone := P80Shore.rough(Color("#f2e9dc"), 0.9)
 	stone.set_shader_parameter(&"rim", 0.12)
 	for k: int in 3:
 		var places: Array[Transform3D] = []
@@ -305,7 +310,7 @@ func _load(who: Player) -> void:
 	stone.material_override = _rock()
 	stone.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	(stone.material_override as ShaderMaterial).set_shader_parameter(&"seen", Vector2(0.1, 0.25))
-	stone.position = Vector3(0.02, 0.62, -0.36)
+	stone.position = Vector3(0.02, 0.59, -0.44)
 	stone.rotation = Vector3(0.25, 0.4, 0.06)
 	stone.scale = Vector3(1.35, 1.0, 1.0)
 	_burden.add_child(stone)
@@ -373,8 +378,24 @@ func _watch_falls(who: Player, here: Vector2) -> void:
 	var at := player_at()
 	if who.is_on_floor():
 		_was_up = at.y > HIGH - 0.6 and here.x > 0.5 and here.y < 6.5
-	elif _was_up and at.y < HIGH - 2.6 and here.y > EDGE - 0.6:
+	# Whoever got over the edge and stands on a ledge there comes back, too.
+	var is_over := here.x > 0.5 and here.x < LONG and here.y > EDGE + 0.35 and at.y > 2.0 and at.y < HIGH + 1.5
+	_over = _over + get_physics_process_delta_time() if is_over else 0.0
+	if _over > 1.2 or _was_up and not who.is_on_floor() and at.y < HIGH - 2.6 and here.y > EDGE - 0.6:
 		who.place(to_global(on(clampf(here.x, 2.0, LONG - 1.0), 2.8, 0.1)))
+
+
+## For the pictures: the player bent under the first stone, and the moment when the gold has come to `s`.
+func show_carrying() -> void:
+	player().frozen = false
+	take(player(), 0)
+
+
+func show_gold(s: float) -> void:
+	if carrying:
+		put_down()
+	set_hour(0.62)
+	_run_gold(s)
 
 
 # ---- The end

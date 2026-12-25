@@ -20,7 +20,7 @@ void fragment() {
 	float a = atan(p.y, p.x);
 	float fine = pow(0.5 + 0.5 * cos(a * 48.0 + 0.6 * sin(TIME * 0.2)), 8.0) * (0.55 + 0.45 * cos(a * 12.0));
 	float ray = fine * exp(-r * 15.0) * smoothstep(0.006, 0.05, r) * 0.4;
-	float hoop = exp(-pow((r - 0.12) * 500.0, 2.0)) * 0.12 + exp(-pow((r - 0.127) * 900.0, 2.0)) * 0.1;
+	float hoop = exp(-pow(abs((r - 0.12) * 500.0), 2.0)) * 0.12 + exp(-pow(abs((r - 0.127) * 900.0), 2.0)) * 0.1;
 	vec3 color = mix(vec3(1.0, 0.42, 0.34), vec3(1.0, 0.93, 0.87), exp(-r * 9.0));
 	float wide = exp(-r * 34.0) * 0.9 + exp(-r * 9.0) * 0.2 + exp(-r * r * 7.0) * 0.1; // Close, and far out over the sky.
 	ALBEDO = (color * (wide + ray) + vec3(1.0, 0.7, 0.35) * hoop) * smoothstep(1.0, 0.55, r) * energy * near;

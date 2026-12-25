@@ -3,6 +3,7 @@ shader_type spatial;
 render_mode ambient_light_disabled;
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "d88_mirror.gdshaderinc"
+#include "res://game/finale/figure_carving.gdshaderinc"
 
 uniform sampler2D rock_color : source_color, hint_default_white, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -13,11 +14,14 @@ uniform vec3 gold : source_color = vec3(1.0, 0.73, 0.30);
 // 0: colored by its points. 1: the shared gate, where alpha is gold on lapis. 2: a figure, all of `whole`.
 uniform int reads = 0;
 uniform vec2 whole = vec2(1.0, 0.0); // Metal, and gold.
+uniform bool carved = false; // People, who have the marks of the tools on them.
 uniform bool shore = false; // Has the circles inlaid in its floor.
 uniform bool cut_by_water = false; // Only what stands above the pond is drawn.
 uniform bool loose = false; // It moves, so its texture must not hang in the world.
 uniform vec3 glow : source_color = vec3(0.0);
 
+varying float raised_; // How raised or hollow the carving is.
+varying vec3 carved_facing;
 varying vec3 place;
 varying vec3 facing;
 varying vec3 grain_at;
@@ -30,6 +34,8 @@ vec3 three(sampler2D from, vec3 p, vec3 w) {
 void vertex() {
 	bool is_copy = d88_is_copy(MODEL_MATRIX);
 	copy = is_copy ? 1.0 : 0.0;
+	raised_ = figure_open(NORMAL, UV2, CUSTOM0.xy).w;
+	carved_facing = NORMAL;
 	place = d88_upright((MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz, is_copy);
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
 	facing.y *= is_copy ? -1.0 : 1.0;
@@ -214,6 +220,15 @@ void fragment() {
 	vec3 view = normalize(eye - place);
 	if (dot(bent, view) < 0.0 && !FRONT_FACING) {
 		bent = -bent;
+	}
+	if (carved) { // The chisel's marks, and tarnish in the folds.
+		vec3 cut = normalize(carved_facing);
+		float polish_ = 1.0;
+		float metal_ = metal;
+		color = figure_carving(color, 0.2, open, raised_, grain_at, vec3(0.0, 1.0, 0.0), distance(eye, place), 0.0, cut, polish_, metal_);
+		cut = mat3(MODEL_MATRIX) * (cut - normalize(carved_facing)) / length(MODEL_MATRIX[0]);
+		cut.y *= copy > 0.5 ? -1.0 : 1.0;
+		bent = normalize(bent + cut);
 	}
 	vec3 light = finale_light(place, bent, open, vec2(seen, open), 0.12);
 	vec3 back = reflect(-view, bent);

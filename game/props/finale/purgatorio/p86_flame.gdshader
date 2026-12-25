@@ -26,7 +26,7 @@ void vertex() {
 	at = vec2(UV.x * across, up * tall);
 	float gust = 0.75 + 0.25 * sin(TIME * 0.9 + moment) + 0.15 * sin(TIME * 2.3 + moment * 2.0);
 	VERTEX.x += (sin(at.x * 0.9 + TIME * 1.1 + moment) * 0.22 + sin(at.x * 2.1 - TIME * 1.7 + moment * 3.0) * 0.1) * (0.3 + up * 1.6);
-	VERTEX.z -= lean * gust * pow(up, 1.6);
+	VERTEX.z -= lean * gust * pow(abs(up), 1.6);
 	VERTEX.y -= (1.0 - up) * 4.0 * smoothstep(6.0, 3.0, at.x); // Past the edge it comes up from below.
 	at.x += 0.35 * sin(at.y * 0.5 - TIME * 2.0 + moment) * up;
 }
@@ -54,7 +54,7 @@ void fragment() {
 		hot += (inner - 0.5) * 0.38 * close_ * smoothstep(0.08, 0.5, hot) * smoothstep(0.0, 0.12, small.x) * smoothstep(1.0, 0.88, small.x) * smoothstep(0.0, 0.15, small.y) * smoothstep(1.0, 0.85, small.y);
 	}
 	hot *= heat;
-	float before = shade.z * exp(-pow((at.x - shade.x) / 0.55, 2.0) - pow(max(at.y - shade.y, 0.0) / 0.4, 2.0));
+	float before = shade.z * exp(-pow(abs((at.x - shade.x) / 0.55), 2.0) - pow(abs(max(at.y - shade.y, 0.0) / 0.4), 2.0));
 	hot *= 1.0 - 0.35 * before;
 	float edges = smoothstep(0.0, 1.5, at.x) * smoothstep(0.0, 2.5, across - at.x) * smoothstep(tall, tall * 0.8, at.y);
 	hot *= edges;

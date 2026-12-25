@@ -9,7 +9,7 @@ varying float moment;
 void vertex() {
 	vec3 root = MODEL_MATRIX[3].xyz;
 	moment = root.x * 3.1 + root.z * 1.7;
-	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), CAMERA_POSITION_WORLD - root));
+	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), CAMERA_POSITION_WORLD - root) + vec3(1e-12));
 	vec3 there = root + side * VERTEX.x + vec3(0.0, VERTEX.y, 0.0);
 	POSITION = PROJECTION_MATRIX * VIEW_MATRIX * vec4(there, 1.0);
 }

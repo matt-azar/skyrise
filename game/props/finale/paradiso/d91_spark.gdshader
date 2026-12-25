@@ -54,7 +54,7 @@ void vertex() {
 	bright *= (more.x > 0.5 && s > 0.0 ? smoothstep(1.0, 0.97, s) : smoothstep(1.0, 0.75, abs(s)) * mix(1.0, 0.6, abs(s))) * (more.x > 0.5 ? smoothstep(-0.78, -0.55, s) * 0.8 + 0.2 : 1.0);
 	bright *= 0.62 + 0.38 * sin(t * (1.2 + own.w * 2.6) + own.x * 90.0);
 	float from = abs(s) * reach;
-	bright *= 1.0 + 4.0 * exp(-pow((from - pulse) * 0.35, 2.0)) * step(0.0, pulse);
+	bright *= 1.0 + 4.0 * exp(-pow(abs((from - pulse) * 0.35), 2.0)) * step(0.0, pulse);
 	// Out over the bowl, each at its own time, and back.
 	float go = smoothstep(own.w * 0.45, own.w * 0.45 + 0.55, burst);
 	float round_ = own.x * 6.2832 * 7.0 + t * 0.05 * (1.0 - own.z * 0.5) + go * 0.8;
@@ -90,7 +90,7 @@ void fragment() {
 	float small = exp(-r * r * 22.0) * 1.5 + exp(-r * r * 5.0) * 0.4;
 	float a = atan(p.y, p.x);
 	float fine = pow(abs(cos(a * 4.0)), 40.0) * exp(-r * 4.5) * 0.7;
-	float large = exp(-r * r * 160.0) * 4.0 + exp(-r * 6.0) * 0.55 + fine * smoothstep(0.02, 0.1, r) + exp(-pow((r - 0.5) * 40.0, 2.0)) * 0.12;
+	float large = exp(-r * r * 160.0) * 4.0 + exp(-r * 6.0) * 0.55 + fine * smoothstep(0.02, 0.1, r) + exp(-pow(abs((r - 0.5) * 40.0), 2.0)) * 0.12;
 	ALBEDO = tone * mix(small, large, big) * smoothstep(1.0, 0.75, r) * 1.7;
 	ALPHA = 1.0;
 }

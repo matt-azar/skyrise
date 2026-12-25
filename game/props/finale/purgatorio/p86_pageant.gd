@@ -70,6 +70,8 @@ func _at(x: float, z: float, yaw: float, size := 1.0) -> Transform3D:
 static func _stone(color: Color, veins := 0.18, shine := 0.16) -> ShaderMaterial:
 	var stone := FinaleFigures.stone(color, 0.5, 0.0, veins)
 	stone.set_shader_parameter(&"rim", 0.25)
+	stone.set_shader_parameter(&"depth", 0.55) # It is an open meadow, and light comes from everywhere.
+	stone.set_shader_parameter(&"through", 0.35)
 	stone.set_shader_parameter(&"shine", shine)
 	stone.set_shader_parameter(&"seen", Vector2(0.8, 0.9))
 	return stone

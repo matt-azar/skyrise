@@ -74,6 +74,7 @@ vec4 smoke_between(vec3 eye, vec3 to, float grain) {
 	float until = min(min(last.x, min(last.y, last.z)), end);
 	vec3 made_ = vec3(0.0);
 	float clearness = 1.0;
+	float waded = 0.0; // Meters of smoke so far. Nothing shows through many of them, not even in a gap.
 	if (smoke_thick < 0.001 || until <= from) {
 		return vec4(0.0, 0.0, 0.0, 1.0);
 	}
@@ -94,25 +95,31 @@ vec4 smoke_between(vec3 eye, vec3 to, float grain) {
 			vec4 fine = textureLod(smoke_noise, q * 2.7 + n.g * 0.15, 0.0);
 			float fold = n.r * 0.60 + fine.r * 0.40;
 			float solid_ = clamp(body * 1.25 * left, 0.0, 1.0);
-			float dense = smoothstep(0.72 - solid_ * 0.44, 1.12 - solid_ * 0.38, fold + 0.10 * solid_) * smoothstep(0.0, 0.12, solid_);
-			float amount = dense * smoke_thick * (0.2 + 1.3 * fold) * 1.15;
+			// Folds with clear gaps between them, so that there is depth in it, and a little space round the eye.
+			float dense = smoothstep(0.78 - solid_ * 0.38, 1.06 - solid_ * 0.38, fold + 0.10 * solid_) * smoothstep(0.0, 0.12, solid_);
+			float amount = (dense * (0.2 + 1.5 * fold) * 1.45 + 0.035 * solid_) * smoke_thick * smoothstep(0.1, 1.9, t + 0.3);
 			amount *= mix(0.16, 1.0, smoothstep(2.6, 8.5, distance(p, smoke_knot))); // Thinner in the heat of the knot.
 			float gone = 1.0 - exp(-amount * (next - t));
 			// Relief: the side of a fold that turns to the light.
-			float before = textureLod(smoke_noise, q + smoke_sun * 0.085, 0.0).r;
-			float turned = clamp((n.r - before) * 2.6 + 0.42, 0.0, 1.0);
-			float outside = exp(-body * 5.5) + 0.75 * (1.0 - left);
-			vec3 lit = mix(vec3(0.0015, 0.001, 0.0025), vec3(0.075, 0.052, 0.054), smoothstep(0.42, 0.78, fold));
-			lit = mix(lit, vec3(0.020, 0.010, 0.034), n.g * 0.5);
-			lit += vec3(0.055, 0.034, 0.028) * turned * fold;
-			lit += smoke_day * outside * (0.03 + 0.62 * turned * turned) * (0.35 + 0.65 * fold);
 			vec3 off = p - smoke_knot;
+			float outside = exp(-body * 5.5) + 0.75 * (1.0 - left);
+			vec3 lit_from = mix(-normalize(off) * 0.9, smoke_sun, clamp(outside * 2.0, 0.0, 1.0));
+			float before = textureLod(smoke_noise, q + lit_from * 0.085, 0.0).r;
+			float turned = clamp((n.r - before) * 2.6 + 0.42, 0.0, 1.0);
+			vec3 lit = mix(vec3(0.0012, 0.0008, 0.0022), vec3(0.020, 0.013, 0.020), smoothstep(0.46, 0.80, fold));
+			lit = mix(lit, vec3(0.012, 0.006, 0.026), n.g * 0.5);
+			lit += vec3(0.085, 0.050, 0.048) * turned * turned * turned * fold;
+			lit += smoke_day * outside * (0.03 + 0.62 * turned * turned) * (0.35 + 0.65 * fold);
+			// From far off the knot is a red dawn behind the folds.
+			float toward = max(dot(way, normalize(smoke_knot - eye)), 0.0);
+			lit += vec3(0.95, 0.20, 0.035) * smoke_ember * exp(-length(off) * 0.075) * smoothstep(0.3, 3.0, t) * (0.016 + 2.5 * turned * turned * fold) * (0.10 + 0.8 * pow(abs(toward), 5.0) + 2.0 * pow(abs(toward), 40.0));
 			float ember = exp(-length(off * vec3(1.0, 0.85, 1.0)) * 0.55) * smoke_ember;
 			lit += vec3(1.0, 0.23, 0.045) * ember * (0.05 + 1.7 * turned * fold * fold + 1.9 * fine.b * n.b);
 			lit += vec3(0.42, 0.10, 0.04) * n.b * fine.g * 0.10 * smoke_ember; // A dull glow deep in the folds.
-			lit += smoke_lamp * exp(-t * 0.45) * (0.015 + 0.75 * turned * turned * turned * fold);
+			lit += smoke_lamp * exp(-t * 0.45) * (0.004 + 0.45 * turned * turned * turned * fold);
 			made_ += clearness * gone * lit;
 			clearness *= 1.0 - gone;
+			waded += (next - t) * solid_ * step(0.8, solid_);
 			if (clearness < 0.015) {
 				clearness = 0.0;
 				break;
@@ -126,7 +133,8 @@ vec4 smoke_between(vec3 eye, vec3 to, float grain) {
 		}
 		t = next;
 	}
-	return vec4(made_, clearness);
+	float shut = smoothstep(5.0, 11.0, waded);
+	return vec4(made_ + clearness * shut * vec3(0.004, 0.002, 0.004), clearness * (1.0 - shut));
 }
 
 // How dark it is in there for what the sun would have lit.
@@ -144,7 +152,11 @@ vec4 smoke_haze(float far, float clear_) {
 vec3 smoke_lit(vec3 at, vec3 normal, vec3 eye) {
 	vec3 to = eye + vec3(0.0, -0.25, 0.0) - at;
 	float far = length(to);
-	return smoke_lamp * max(dot(normal, to / max(far, 0.01)) * 0.9 + 0.1, 0.0) * 13.0 / (1.0 + far * far * 0.28);
+	vec3 lamp = smoke_lamp * max(dot(normal, to / max(far, 0.01)) * 0.9 + 0.1, 0.0) * 6.5 / (1.0 + far * far * 0.28);
+	// And the glow of the knot along the edges that face it.
+	vec3 knot = smoke_knot + smoke_base + vec3(0.0, -0.8, 0.0) - at;
+	float lies = length(knot);
+	return lamp + vec3(1.0, 0.27, 0.06) * smoke_ember * dot(smoke_lamp, vec3(4.0)) * 1.5 * pow(clamp(dot(normal, knot / lies) * 0.75 + 0.25, 0.0, 1.0), 1.6) * exp(-lies * 0.045);
 }
 
 float smoke_grain(vec2 at) {

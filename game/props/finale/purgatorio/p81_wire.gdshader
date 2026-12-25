@@ -16,6 +16,7 @@ void vertex() {
 	VERTEX += NORMAL * 0.0012 * hot * (1.0 - falls);
 	VERTEX.xz *= 1.0 + falls * 0.06;
 	VERTEX.y -= falls * falls * 0.75;
+	VERTEX.z += falls * 0.30;
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
 }

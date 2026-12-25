@@ -28,7 +28,7 @@ void vertex() {
 	float x = VERTEX.x;
 	float l = UV.y;
 	VERTEX = hangs(x, l);
-	NORMAL = normalize(cross(hangs(x, l + 0.02) - VERTEX, hangs(x + 0.02, l) - VERTEX));
+	NORMAL = normalize(cross(hangs(x, l + 0.02) - VERTEX, hangs(x + 0.02, l) - VERTEX) + vec3(1e-12));
 	VERTEX *= 1.0 - gone;
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing = mat3(MODEL_MATRIX) * NORMAL;

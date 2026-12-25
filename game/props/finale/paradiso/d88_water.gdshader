@@ -72,7 +72,7 @@ void fragment() {
 	}
 	vec3 mirrored = texture(screen, bent).rgb;
 	float look = clamp(-view.y, 0.0, 1.0);
-	float clear = mix(0.50, 0.93, pow(1.0 - look, 1.8));
+	float clear = mix(0.50, 0.93, pow(abs(1.0 - look), 1.8));
 	// The dark under it is stone: clouds of blue, and specks of gold that lie at different depths.
 	vec2 low = at.xz + view.xz / max(look, 0.12) * 0.35;
 	float soft = cloud(low * 0.55) * 0.5 + cloud(low * 1.7 + 9.0) * 0.3 + cloud(low * 6.0) * 0.2;

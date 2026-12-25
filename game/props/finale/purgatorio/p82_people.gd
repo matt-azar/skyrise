@@ -47,7 +47,7 @@ static func on_row(z: float) -> Vector3:
 
 
 static func marble(shadow := 1.0) -> ShaderMaterial:
-	var material := FinaleFigures.stone(Color("#bba88c"), 0.62, 0.0, 0.3)
+	var material := FinaleFigures.stone(Color("#c9c1b2"), 0.62, 0.0, 0.3)
 	material.shader = P82Smoke.STONE
 	material.set_shader_parameter(&"seen", Vector2(shadow, 1.0))
 	material.set_shader_parameter(&"rim", 0.05)
@@ -61,11 +61,13 @@ func _ready() -> void:
 	_add_marco()
 	_add_reliefs()
 	_add_visions()
+	for node: Node in find_children("*", "MeshInstance3D", true, false):
+		(node as MeshInstance3D).lod_bias = 0.3 # Forty people in one view.
 
 
 func _add_row() -> void:
 	var stone := marble()
-	stone.set_shader_parameter(&"color", Color("#a8977f"))
+	stone.set_shader_parameter(&"color", Color("#b5aea2"))
 	var places: Array[Array] = [[], [], [], []]
 	var z := FIRST
 	var count := 0
@@ -131,10 +133,12 @@ func _add_reliefs() -> void:
 		# A slab of colored marble behind them, red and green in turn, in a gilded edge.
 		var slab := FinaleFigures.stone(Color("#4a1712") if i % 2 == 0 else Color("#12301f"), 0.25, 0.0, 0.35)
 		slab.shader = P82Smoke.STONE
+		FinaleFigures.carve(slab)
 		slab.set_shader_parameter(&"shine", 0.10)
 		slab.set_shader_parameter(&"seen", Vector2(0.45, 1.0))
 		var edge := FinaleFigures.stone(Color("#a8752a"), 0.35, 0.8, 0.0)
 		edge.shader = P82Smoke.STONE
+		FinaleFigures.carve(edge)
 		edge.set_shader_parameter(&"shine", 0.5)
 		edge.set_shader_parameter(&"seen", Vector2(0.6, 1.0))
 		var back := pivot(Vector3(-6.82, 0.80, PANELS[i]))
@@ -205,6 +209,7 @@ func _add_visions() -> void:
 
 ## How far off the stone people are drawn, because the smoke hides the rest. 0 is any distance.
 func set_reach(meters: float) -> void:
+	meters = snappedf(meters, 2.0)
 	if reach == meters:
 		return
 	reach = meters

@@ -154,7 +154,7 @@ void fragment() {
 			float far = length(max(box, 0.0)) + min(max(box.x, box.y), 0.0) - 0.012;
 			vec2 way = box.x > box.y ? vec2(sign(off.x), 0.0) : vec2(0.0, sign(off.y));
 			float clear_ = 1.0 - smoothstep(0.012, 0.07, soft);
-			lean += way * (exp(-pow(far / 0.016, 2.0)) * -0.9 + exp(-pow((far - 0.036) / 0.02, 2.0)) * 0.4) * clear_ * inside;
+			lean += way * (exp(-pow(abs(far / 0.016), 2.0)) * -0.9 + exp(-pow(abs((far - 0.036) / 0.02), 2.0)) * 0.4) * clear_ * inside;
 			// Farther off a window is smaller than a dot, and only its share of the light is left.
 			vec2 cover = clamp((size - abs(off)) / step_ + 0.5, vec2(0.0), vec2(1.0)) * min(vec2(1.0), 2.0 * size / step_);
 			float open_ = cover.x * cover.y * inside;

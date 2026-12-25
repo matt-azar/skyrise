@@ -23,7 +23,7 @@ void fragment() {
 	vec3 q = at * 3.1;
 	float bright = grain(q);
 	vec3 in_ = fract(q) - 0.5;
-	float band = exp(-pow(dot(at.xz - MODEL_MATRIX[3].xz, vec2(0.8, 0.6)) * 0.3, 2.0));
+	float band = exp(-pow(abs(dot(at.xz - MODEL_MATRIX[3].xz, vec2(0.8, 0.6)) * 0.3), 2.0));
 	color += vec3(0.75, 0.82, 1.0) * step(0.965 - 0.05 * band, bright) * smoothstep(0.35, 0.05, length(in_)) * 0.30 * fract(bright * 713.0);
 	color += vec3(0.035, 0.04, 0.055) * band;
 	ALBEDO = color;

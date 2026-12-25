@@ -23,7 +23,7 @@ void fragment() {
 	vec3 n = normalize(vec3(slope.x, 1.0, slope.y));
 	vec3 view = normalize(CAMERA_POSITION_WORLD - place);
 	vec3 to = reflect(-view, n);
-	float edge = 0.05 + 0.95 * pow(1.0 - max(dot(n, view), 0.0), 5.0);
+	float edge = 0.05 + 0.95 * pow(abs(1.0 - max(dot(n, view), 0.0)), 5.0);
 	float turn = atan(p.y, p.x) + log(r + 0.4) * 2.4 - TIME * 0.05;
 	float swirl = texture(waves, vec2(turn / TAU * 3.0, log(r + 0.3) * 0.6)).x;
 	float dust = smoothstep(0.52, 0.62, swirl) * smoothstep(4.1, 2.6, r);

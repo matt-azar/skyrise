@@ -23,7 +23,7 @@ void vertex() {
 	vec3 along = bend(UV.y + 0.01, side) - here;
 	vec3 aside = bend(UV.y, side + 0.01) - here;
 	VERTEX = here;
-	NORMAL = normalize(cross(along, aside));
+	NORMAL = normalize(cross(along, aside) + vec3(1e-12));
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
 }

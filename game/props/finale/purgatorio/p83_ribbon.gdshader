@@ -28,7 +28,7 @@ void vertex() {
 }
 
 void fragment() {
-	float core = exp(-pow((up - 0.5) * 3.2, 2.0));
+	float core = exp(-pow(abs((up - 0.5) * 3.2), 2.0));
 	float shimmer = 0.85 + 0.15 * sin(out_ * 23.0 + TIME * 6.0);
 	float gone = broken < 0.0 ? 1.0 : 1.0 - smoothstep(2.0, 6.0, broken);
 	ALBEDO = color * (core * 1.9 + 0.25) * shimmer * gone;

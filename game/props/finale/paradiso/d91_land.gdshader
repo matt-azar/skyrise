@@ -172,7 +172,7 @@ void fragment() {
 	vec2 plan = place.xz - cross_at.xz;
 	float pool = (exp(-plan.y * plan.y / 60.0) * exp(-plan.x * plan.x / 1700.0) + 0.7 * exp(-dot(plan, plan) / 900.0)) * smoothstep(0.5, 1.0, n.y) * laid * step(high, 6.0);
 	EMISSION += mix(cross_light, vec3(1.0, 0.6, 0.55), 0.5) * cross_energy * pool * (0.08 + 0.1 * soft) * COLOR.r * (1.0 - metal * 0.5);
-	float edge = pow(1.0 - facing_us, 2.5) * smoothstep(-0.2, 0.6, dot(bent, normalize(cross_at.xyz - place))) * (1.0 - laid) * (1.0 - shine);
+	float edge = pow(abs(1.0 - facing_us), 2.5) * smoothstep(-0.2, 0.6, dot(bent, normalize(cross_at.xyz - place))) * (1.0 - laid) * (1.0 - shine);
 	EMISSION += cross_light * cross_energy * edge * COLOR.r * reaches.x * 0.5 / (1.0 + dot(plan, plan) * 0.0002);
 	EMISSION += cross_light * cross_energy * dust * (0.13 + 0.12 * soft + 0.3 * step(0.86, grain(floor(place * 190.0)).x) * clamp(1.4 - far * 0.35, 0.0, 1.0)) * (1.0 - metal * 0.4);
 }

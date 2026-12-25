@@ -47,7 +47,7 @@ void fragment() {
 		discard;
 	}
 	float open = COLOR.r;
-	float hot = 0.12 + 0.55 * pow(edge, 1.7) + 0.42 * flow * open + 0.22 * max(n.y, 0.0) - 0.30 * (1.0 - open);
+	float hot = 0.12 + 0.55 * pow(abs(edge), 1.7) + 0.42 * flow * open + 0.22 * max(n.y, 0.0) - 0.30 * (1.0 - open);
 	vec3 color = vec3(0.9, 0.12, 0.015) * smoothstep(0.0, 0.35, hot) + vec3(1.5, 0.62, 0.10) * smoothstep(0.28, 0.65, hot) + vec3(2.6, 2.0, 1.1) * smoothstep(0.62, 1.05, hot);
 	ALBEDO = color * 0.8;
 }

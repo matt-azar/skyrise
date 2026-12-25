@@ -21,7 +21,7 @@ void vertex() {
 void fragment() {
 	vec3 n = normalize(facing);
 	vec3 bump = texture(bark_normal, UV).xyz * 2.0 - 1.0;
-	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.001), n));
+	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.001), n) + vec3(1e-12));
 	n = normalize(n + (side * bump.x - vec3(0.0, 1.0, 0.0) * bump.y) * 1.1);
 	vec3 color = texture(bark, UV).rgb * tint.rgb;
 	float green = smoothstep(0.45, 0.75, -n.x * 0.35 + 0.42 * texture(bark, UV * 0.23).g + 0.35 * exp(-(at.y - top) * 0.5));

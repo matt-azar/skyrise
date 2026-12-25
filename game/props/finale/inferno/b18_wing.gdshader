@@ -71,9 +71,9 @@ void fragment() {
 	vec3 light = finale_light(at, n, 0.85, vec2(1.0), 0.15);
 	vec3 way = normalize(finale_key_a.xyz - at);
 	float through = max(dot(-n, way), 0.0) * sail;
-	float reach = pow(clamp(1.0 - pow(distance(finale_key_a.xyz, at) / max(finale_key_a.w, 0.01), 2.0), 0.0, 1.0), 2.0);
+	float reach = pow(clamp(1.0 - pow(abs(distance(finale_key_a.xyz, at) / max(finale_key_a.w, 0.01)), 2.0), 0.0, 1.0), 2.0);
 	vec3 glow = finale_key_a_color.rgb * reach * through * mix(vec3(0.10, 0.10, 0.13), blood * 0.45, 0.6) * (1.0 - 0.45 * vein) * (0.45 + 0.75 * rag) * crease * mix(0.18, 0.8, sin(clamp(COLOR.g, 0.0, 1.0) * PI)) * mix(0.45, 1.1, COLOR.b);
-	float edge = pow(1.0 - abs(dot(n, view)), 3.0);
+	float edge = pow(abs(1.0 - abs(dot(n, view))), 3.0);
 	vec3 body = skin * mix(1.5, 1.0, sail) * (0.6 + 0.8 * rag) * light * (1.0 - 0.4 * vein);
 	ALBEDO = (body + glow + finale_key_a_color.rgb * reach * edge * 0.05) * fades;
 }

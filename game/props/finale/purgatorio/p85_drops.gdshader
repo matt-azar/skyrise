@@ -24,7 +24,7 @@ void vertex() {
 	vec3 toward = CAMERA_POSITION_WORLD - at;
 	float far = length(toward);
 	toward /= far;
-	vec3 side = normalize(cross(way, toward));
+	vec3 side = normalize(cross(way, toward) + vec3(1e-12));
 	float size = mix(0.005, 0.013, INSTANCE_CUSTOM.w * INSTANCE_CUSTOM.w);
 	float wide = max(size, far * 0.0011);
 	float tall = max(size * mix(2.0, 9.0, fract(INSTANCE_CUSTOM.x * 17.0)), wide * 1.5);

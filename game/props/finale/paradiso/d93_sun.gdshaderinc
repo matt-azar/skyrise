@@ -4,6 +4,6 @@ void light() {
 	float lit = clamp((facing_it + 0.08) / 1.08, 0.0, 1.0);
 	DIFFUSE_LIGHT += lit * ATTENUATION * LIGHT_COLOR / PI * mix(1.0, 0.75, gilt);
 	float h = max(dot(NORMAL, normalize(LIGHT + VIEW)), 0.0);
-	float glint = mix(pow(h, 40.0) * 0.05, pow(h, 26.0) * 0.8 + pow(h, 160.0) * 1.6, gilt);
+	float glint = mix(pow(abs(h), 40.0) * 0.05, pow(abs(h), 26.0) * 0.8 + pow(abs(h), 160.0) * 1.6, gilt);
 	SPECULAR_LIGHT += glint * lit * ATTENUATION * LIGHT_COLOR / PI * mix(vec3(1.0), D93_GOLD * 1.15, gilt);
 }

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """80, pride: a beach before dawn, the way up to Peter's gate, and the first terrace of the mountain. See docs/divine_comedy.md.
 
-  land/p80.py [carved] [shore] [terrace] [far]   The rock
+  land/p80.py [carved] [way] [shore] [terrace] [far]   The rock
   land/p80.py sand                               The beach, a sheet as fine as its mirror needs
   land/p80.py spots                              Where plants grow and the player can't go: data/finale/p80.json
 """
@@ -19,7 +19,7 @@ from rock import _march as march
 
 KEYS = [Key(tuple(SUN), 90, 0.07, sun=True), Key(tuple(GLOW), 60, 0.55, sun=True)]
 CENTER = (WALL_X - RADIUS, WALL_Z)
-WAY = np.array([(0.5, 9.0, 0.35), (-3.0, 11.6, 0.7), (-7.6, 14.6, 2.3), (-11.6, 16.0, 3.9), (-13.6, 14.0, 4.9), (-12.4, 10.2, 6.1), (-9.6, 7.2, 7.3), (-8.0, 5.2, 7.95), (-8.0, 1.0, 7.95)]) # x, z, y of the path.
+WAY = np.array([(2.2, 7.7, -0.22), (0.5, 9.0, 0.35), (-3.0, 11.6, 0.7), (-7.6, 14.6, 2.3), (-11.6, 16.0, 3.9), (-13.6, 14.0, 4.9), (-12.4, 10.2, 6.1), (-9.6, 7.2, 7.3), (-8.0, 5.2, 7.95), (-8.0, 1.0, 7.95)]) # x, z, y of the path.
 RIFT = np.array([(-8.0, 2.0, 8.6), (-8.0, -0.4, 8.6), (-7.3, -3.0, 9.9), (-8.1, -5.6, 11.1), (-6.9, -8.2, 12.0), (-6.3, -11.0, 12.0)])
 
 
@@ -92,12 +92,13 @@ def crags(p, d, high, wide, seed, beds=1.7):
         which = np.floor(layer)
         into = layer - which
         # Each bed breaks off at another depth, and not everywhere at the same one.
-        part = np.floor(noise(bent * [1, 0, 1] + np.column_stack([which * 3.7, 0 * which, which * 5.1]), wide * 0.7, seed + 7, 2) * 3.2) / 3.2
+        part = noise(bent * [1, 0, 1] + np.column_stack([which * 3.7, 0 * which, which * 5.1]), wide * 0.7, seed + 7, 2) * 3.2
+        part = (np.floor(part) + step(part - np.floor(part), 0.25, 0.75)) / 3.2
         out = np.sin(which * 12.99 + seed) * 0.42 + part * 0.9
         lip = np.minimum(into, 1 - into)
         shelf = out * step(lip, 0.0, 0.09) - 0.55 * (1 - step(lip, 0.0, 0.05))
         d = d.copy()
-        d[near] += ((rib - 0.15) * (0.75 + 0.5 * big) + shelf * 0.55 + big * 0.5 + 0.20 * noise(q, wide * 0.14, seed + 8, 3)) * -high
+        d[near] += ((rib - 0.15) * (0.75 + 0.5 * big) + shelf * 0.55 + big * 0.5 + 0.10 * noise(q, wide * 0.2, seed + 8, 2)) * -high
     return d
 
 
@@ -253,7 +254,7 @@ def land(p):
     d = np.minimum(d, crags(p, bank, np.clip((far - 1.2) * 0.7, 0.05, 0.85), 2.4, 31, beds=0.9))
     # No hollows that somebody could fall into: rubble between the path and the cliff, and inside its bend.
     behind = inside(x, z, [(-8, 0.5), (-8, 5.2), (-9.6, 7.2), (-12.4, 10.2), (-13.6, 14), (-13.6, 18), (-26, 18), (-26, 0.5)])
-    d = np.minimum(d, np.maximum(behind, y - high + 0.25 - 0.3 * noise(p, 2.2, 33, 3) - 0.12 * np.minimum(far, 5)))
+    d = np.minimum(d, np.maximum(behind, y - high + 0.12 - 0.22 * noise(p, 2.2, 33, 3) - 0.16 * np.minimum(far, 5)))
     bend = inside(x, z, [(-3.0, 11.6), (-7.6, 14.6), (-11.6, 16.0), (-13.6, 14.0), (-12.4, 10.2), (-9.6, 7.2), (-7.0, 8.6)])
     d = np.minimum(d, np.maximum(bend, y - 1.15 - 0.36 * np.maximum(-4 - x, 0) - 0.35 * noise(p, 1.8, 34, 3)))
     # Smooth stone round the gate, and the wall of the terrace.
@@ -266,16 +267,17 @@ def land(p):
     air = np.maximum(far - 1.15, high + 0.0 - y)
     air = np.maximum(air, y - high - 3.2)
     d = np.where((far < 1.7) & (y > high - 0.6) & (y < high + 3.2) & (z > 1.0), np.maximum(d, -air), d)
-    tread = np.maximum(far - 1.1, y - stairs(high))
+    tread = np.maximum(far - 1.1, y - high + 0.14)
     d = np.minimum(d, np.maximum(tread, high - 1.0 - y))
     # Nothing in front of the gate or above it.
     front = p - [GATE[0], GATE[2], GATE[1]]
     d = np.maximum(d, -box(front, (-2.9, -0.65, -0.3), (2.9, 9.6, 6.0), 0.3))
+    d = np.maximum(d, -box(front, (-2.5, -0.65, -1.15), (2.5, 4.35, 0.0))) # The carved front is deeper than that.
     d = np.minimum(d, box(front, (-2.9, -4.0, -1.2), (2.9, -0.65, 2.6), 0.1))
     d = np.maximum(d, -np.maximum(box(front, (-1.95, 4.6, -1.35), (1.95, 8.4, 0.5)), -9)) # Behind the niche.
     gap, floor_ = rift(p)
     d = np.maximum(d, -gap)
-    climb = np.maximum(near_path(x, z, RIFT)[0] - 1.3, y - np.where(z < 0.4, stairs(floor_, 0.17), floor_))
+    climb = np.maximum(near_path(x, z, RIFT)[0] - 1.3, y - np.where(z < 0.4, floor_ - 0.14 * step(HIGH - floor_, 0.0, 0.2), floor_))
     d = np.minimum(d, np.maximum(climb, np.maximum(floor_ - 1.2 - y, z - 1.7)))
     d = np.maximum(d, -door_hole(p))
     # The far end: the mountain comes out across the way, and the next gate stands in it.
@@ -304,6 +306,15 @@ def end_rock(p, d):
     mass = np.maximum(np.maximum(48.9 - s + 0.12 * np.maximum(y - HIGH - 4, 0) + 0.25 * np.maximum(out - 3.5, 0), out - 8.5), np.maximum(y - HIGH - 9 + 0.7 * out, s - 58))
     d = np.minimum(d, crags(p, mass, 0.7, 3.0, 35))
     at, turn = on_gate()
+    # An open court before the gate, broken out of the cliff, and a smooth face with a hollow for the last stone.
+    a = np.radians(turn)
+    qx, qy, qz = (x - at[0]) * np.cos(a) - (z - at[1]) * np.sin(a), y - HIGH, (x - at[0]) * np.sin(a) + (z - at[1]) * np.cos(a)
+    grown = np.maximum(qz, 0)
+    court = (np.hypot(qx / (3.5 + 0.3 * grown), np.maximum(qy - 1.5, 0) / (5.0 + 0.5 * grown)) - 1) * 3.2
+    court = np.maximum(np.maximum(court, -0.15 - qz), np.maximum(qz - 7.0, -0.05 - out - 1.6 * step(s, 46.6, 48.2)))
+    face = np.maximum(np.maximum(-0.02 - out - 0.12 * np.maximum(qy - 2.2, 0) ** 2, out - 5.0), np.maximum(np.maximum(s - 46.7, 44.3 - s), qy - 5.5))
+    d = np.maximum(d, -np.maximum(rough(p, court, 0.55, 2.4, 36, 3), -qy))
+    d = np.maximum(d, -np.maximum(np.minimum(face, box(np.column_stack([s, y, out]), (plan.SOCKET - 0.62, HIGH, -0.75), (plan.SOCKET + 0.62, HIGH + 1.2, 1))), -qy))
     return gate_rock(p, d, at, turn, HIGH, wide=3.4, tall=5.0, deep=3.2, seed=80)
 
 
@@ -316,7 +327,7 @@ def place(p):
     d = land(p)
     # Boulders on the beach and in the water, most of them at the foot of the cliff.
     dice = np.random.default_rng(80)
-    for a, b, r in [(5.6, 0.5, 1.1), (7.0, -2.2, 1.6), (6.2, -5.5, 1.3), (9.5, -7.0, 1.9), (3.4, 14.9, 0.45), (-5.6, 17.6, 0.8), (-8.4, 19.8, 1.3), (-12.5, 22.5, 1.8), (12.6, 3.4, 0.6), (11.4, -2.0, 0.8), (-2.2, 18.9, 0.5), (8.4, 11.6, 0.35), (-3.9, 4.0, 0.7), (4.4, 3.2, 0.4)]:
+    for a, b, r in [(5.6, 0.5, 1.1), (7.0, -2.2, 1.6), (6.2, -5.5, 1.3), (9.5, -7.0, 1.9), (3.4, 14.9, 0.45), (-5.6, 17.6, 0.8), (-8.4, 19.8, 1.3), (-12.5, 22.5, 1.8), (12.6, 3.4, 0.6), (11.4, -2.0, 0.8), (-2.2, 18.9, 0.5), (8.4, 11.6, 0.35), (-3.9, 4.0, 0.7), (5.3, 4.4, 0.3)]:
         base = float(sand(np.array([a]), np.array([b]))[0])
         q = p - [a, base + r * 0.15, b]
         q = q * [1, 1.35, 1.0]
@@ -331,6 +342,37 @@ def place(p):
             d[near] = np.minimum(d[near], rough(p[near], lump * 0.8, 0.12 * r ** 0.5, 0.9, 71, 3))
     d = np.maximum(d, -box(p, (-2.2, -0.02, 1.75), (2.2, 4.4, 5), 0.1))
     return np.maximum(d, -cab(p))
+
+
+def way(p, path=WAY, half=1.22, top_at=99.0):
+    """The steps of the path once more, cut finer than the land round them, which lies a little lower there."""
+    x, y, z = p.T
+    far, high = near_path(x, z, path)
+    rise = 0.16
+    n = np.floor(high / rise)
+    # Each tread is a slab or two, worn hollow in the middle and broken at its ends.
+    seam = 0.25 * np.sin(n * 7.3)
+    over = across(x, z, path)
+    side, split = np.abs(over - seam), over > seam
+    tread = (n + 1) * rise - 0.012 * (1 + np.sin(n * 5.1 + split * 2.7)) - 0.022 * np.exp(-(far / 0.45) ** 2) + 0.012 * noise(p, 0.5, 51, 3)
+    front = np.clip((high / rise - n) / 0.14, 0, 1) # A short sloping face.
+    top = tread - rise * (1 - front) * 0.95 - 0.03 * np.clip(1 - side / 0.03, 0, 1)
+    top = np.minimum(top, top_at)
+    wide = half + 0.17 * np.sin(n * 2.9) + 0.07 * noise(p, 0.6, 52, 2)
+    d = np.maximum(y - top, np.maximum(far - wide, high - 0.75 - y))
+    return np.maximum(d, np.maximum(-0.5 - y, 1.55 - z if path is WAY else z - 0.6))
+
+
+def across(x, z, path):
+    """How far to the left or right of a path a place is."""
+    best, side = np.full(len(x), 1e9), np.zeros(len(x))
+    for (ax, az, _), (bx, bz, _) in zip(path[:-1], path[1:]):
+        dx, dz = bx - ax, bz - az
+        t = np.clip(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz), 0, 1)
+        far = np.hypot(x - ax - t * dx, z - az - t * dz)
+        side = np.where(far < best, ((x - ax) * dz - (z - az) * dx) / np.hypot(dx, dz), side)
+        best = np.minimum(best, far)
+    return side
 
 
 def grass(p, n):
@@ -451,6 +493,25 @@ def make_spots():
                 x, z = plan.on(s + dice.uniform(-0.1, 0.1), out)
                 kind = "grass" if dice.random() < 0.6 else "grass_long" if dice.random() < 0.6 else "flowers_a"
                 result[kind].append([float(x), HIGH - 0.02, float(z), dice.uniform(0, 6.28), dice.uniform(0.5, 1.1), 1.0])
+    # Ferns of grass along the steps through the rock.
+    for (ax, az, ay), (bx, bz, by) in zip(RIFT[1:-1], RIFT[2:]):
+        long = np.hypot(bx - ax, bz - az)
+        for t in np.arange(0, 1, 0.16 / long):
+            for side in (-1, 1):
+                if dice.random() < 0.62:
+                    w = side * dice.uniform(0.82, 1.08)
+                    x, z = ax + (bx - ax) * t - (bz - az) / long * w, az + (bz - az) * t + (bx - ax) / long * w
+                    kind = dice.choice(["grass", "grass_long", "grass_long", "flowers_a", "flowers_b"])
+                    result[kind].append([x, ay + (by - ay) * t + 0.02, z, dice.uniform(0, 6.28), dice.uniform(0.7, 1.3), 1.0])
+    # Pebbles where the water leaves them and at the foot of the rocks.
+    result["pebbles"] = []
+    for x, z in zip(dice.uniform(-14, 17, 9000), dice.uniform(1.8, 23, 9000)):
+        c = float(coast(np.array([x]), np.array([z]))[0])
+        y = float(sand(np.array([x]), np.array([z]))[0])
+        line = np.exp(-((c - 3.1 - 0.6 * np.sin(x * 0.9 + z)) / 0.35) ** 2) * 0.5 + np.exp(-((c - 6.3 - 0.8 * np.sin(x * 0.6)) / 0.3) ** 2) * 0.22
+        free = float(land(np.array([[x, y + 0.1, z]]))[0])
+        if free > 0.1 and dice.random() < line + 0.5 * np.exp(-free / 0.35) and abs(x) + (z > 4) * 9 > 1.3:
+            result["pebbles"].append([x, y + 0.005, z, dice.uniform(0, 6.28), 0.35 + 1.0 * dice.random() ** 3, 1.0])
     # A fence that can't be seen, where the water gets deep.
     fence = []
     for degrees in range(-52, 180, 7):
@@ -460,19 +521,24 @@ def make_spots():
         r = ray[np.argmin(np.abs(inland + 4.6))]
         fence.append([-4 + np.cos(a) * r, 1 + np.sin(a) * r])
     result["fence"] = fence
+    result["way"], result["rift"] = WAY.tolist(), RIFT.tolist()
     result = {k: [[round(float(c), 3) for c in row] for row in rows] for k, rows in result.items()}
     (ROOT / "data/finale/p80.json").write_text("{\n" + ",\n".join(f'"{k}": {json.dumps(v, separators=(",", ":"))}' for k, v in result.items()) + "\n}\n")
     print({k: len(v) for k, v in result.items()})
 
 
 if __name__ == "__main__":
-    asked = sys.argv[1:] or ["carved", "shore", "terrace", "far", "sand", "spots"]
+    asked = sys.argv[1:] or ["carved", "way", "shore", "terrace", "far", "sand", "spots"]
     if "carved" in asked:
         # Finer, and shaded by the land round them.
         def shaded(shape, p):
             return np.maximum(shape(p), -cab(p))
         carve("p80_porch", lambda p: shaded(porch, p), ((-3.1, -0.3, 1.1), (3.1, 4.9, 2.9)), cell=0.045, keys=KEYS, faces=16000, solid=3000, chunk=1000)
         carve("p80_portal", portal, ((GATE[0] - 3.4, GATE[2] - 0.02, GATE[1] - 1.35), (GATE[0] + 3.4, GATE[2] + 9.0, GATE[1] + 1.0)), cell=0.045, keys=KEYS, faces=34000, solid=5000, chunk=1000)
+    if "way" in asked:
+        # `stands` lets the land round it shade it.
+        carve("p80_way", way, ((-15.6, -0.3, 1.5), (2.2, 8.4, 18.0)), cell=0.065, keys=KEYS, faces=52000, solid=300, chunk=7, stands=lambda p: place(p) + 0.05)
+        carve("p80_rift", lambda p: way(p, RIFT, 1.35, HIGH - 0.01), ((-9.9, 8.0, -9.0), (-4.9, 12.2, 0.7)), cell=0.055, keys=KEYS, faces=24000, solid=300, chunk=1000, stands=lambda p: place(p) + 0.05)
     if "shore" in asked:
         carve("p80_shore", place, ((-26, -2.4, -9.6), (22, 24, 34)), cell=0.25, keys=KEYS, faces=130000, solid=60000, paint=grass)
     if "terrace" in asked:
@@ -483,7 +549,10 @@ if __name__ == "__main__":
             d = massif(p)
             d = np.minimum(d, np.maximum(terrace_slab(p)[0] + 1.2, y - HIGH + 1.0))
             foot = np.hypot(x - CENTER[0], z - CENTER[1]) - 112 - 9 * noise(p * [1, 0, 1], 30, 3, 3) + 0.9 * np.maximum(y - SEA, 0)
-            return crags(p, np.minimum(d, foot), 5.0, 26.0, 7, beds=9.0)
+            # Broken as finely as the near land where the two meet, and gone where that is.
+            hole = np.minimum(box(p, (-24.5, -9, -9.6), (24, 22.5, 32.5)), box(p, (-32.5, -9, -62.5), (24, 24.5, -9)))
+            d = crags(p, np.minimum(d, foot), 1.25 + 3.75 * step(hole, 0, 24), 26.0, 7, beds=9.0)
+            return np.maximum(d, -hole)
         carve("p80_far", far, ((-206, -8, -126), (22, 246, 108)), cell=1.9, keys=[Key(tuple(SUN), 220, 0.07, sun=True), Key(tuple(GLOW), 220, 0.5, sun=True)], faces=70000, solid=300, chunk=60)
     if "sand" in asked:
         make_sand()

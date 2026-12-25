@@ -26,7 +26,7 @@ def add(name, mesh, faces=None, size=1.0, still=None):
         mesh = trimesh.Trimesh(mesh.vertices, mesh.faces, process=True).simplify_quadric_decimation(face_count=faces)
     small = trimesh.Trimesh(np.asarray(mesh.vertices) / size, mesh.faces, process=False)
     color = np.ones((len(mesh.vertices), 4))
-    color[:, 0] = shade(small, [small])
+    color[:, 0] = shade(small, [small])[:, 0]
     if still is not None:
         color[:, 3] = still(np.asarray(mesh.vertices))
     PARTS.append((name, np.asarray(mesh.vertices), np.asarray(mesh.vertex_normals), color, np.asarray(mesh.faces)))
@@ -58,7 +58,7 @@ def leaf(side, people):
                     q.put(ball, (x * side, y, 0.085), deep=1)
         middle = side * (x0 + x1) / 2 if k < 3 else side * 0.72
         for n, (who, turn, scale, dx) in enumerate(name):
-            q.put(who, (middle + dx, y0 + 0.05 + low, 0.05), turn, scale, 0.32, faces=3600)
+            q.put(who, (middle + dx, y0 + 0.05 + low, 0.05), turn, scale, 0.32, faces=7000)
     for y in np.arange(0.2, 3.0, 0.43):
         stud = trimesh.creation.icosphere(2, 0.035)
         q.put(stud, (side * 0.05, y, 0.05), deep=0.8)
@@ -208,6 +208,18 @@ def socket():
     for k in range(11):
         a = np.radians(8 + k * 16.4)
         parts.append(trimesh.Trimesh(*feather((np.cos(a) * 0.76, 0.5 + np.sin(a) * 0.76, 0.12), (np.cos(a), np.sin(a), 0.1), 0.2, 0.13, (0, 0, 1), 0.3), process=False))
+    # The hollow itself, half a shell.
+    a = np.linspace(0, np.pi, 25)
+    ring = np.concatenate([[[0.53, 0.05], [0.53, 0.28]], np.column_stack([np.cos(a) * 0.53, 0.5 + np.sin(a) * 0.53]), [[-0.53, 0.28], [-0.53, 0.05]]])
+    deep = np.linspace(0, np.pi / 2, 11)
+    rows = [np.column_stack([ring[:, 0] * np.cos(t) ** 0.6, 0.08 + (ring[:, 1] - 0.08) * (0.25 + 0.75 * np.cos(t) ** 0.6), np.full(len(ring), 0.1 - 0.62 * np.sin(t))]) for t in deep]
+    n = len(ring)
+    faces = [[i * n + k, i * n + k + 1, (i + 1) * n + k + 1] for i in range(10) for k in range(n - 1)] + [[i * n + k, (i + 1) * n + k + 1, (i + 1) * n + k] for i in range(10) for k in range(n - 1)]
+    shell = trimesh.Trimesh(np.concatenate(rows), faces, process=False)
+    if (shell.face_normals * (np.array([0, 0.5, 0]) - shell.triangles_center)).sum(1).mean() < 0:
+        shell.invert()
+    parts.append(shell)
+    parts.append(block((-0.6, -0.02, -0.7), (0.6, 0.08, 0.1)))
     return trimesh.util.concatenate(parts)
 
 
@@ -229,7 +241,7 @@ def driftwood(seed):
 if __name__ == "__main__":
     # Who is on the doors: from the bottom, and an angel in each corner of the arch.
     left = [([("p80_bent_a", 60, 0.36, 0.0)], 0, 0, 0), ([("p80_widow", 70, 0.4, 0.0)], 0, 0, 0), ([("p80_mary", 30, 0.4, 0.0)], 0, 0, 0), ([("p80_singer_c", 30, 0.36, 0.0)], 0, 0, -0.02)]
-    right = [([("p80_bent_b", -60, 0.36, 0.0)], 0, 0, 0), ([("p80_singer_d", -60, 0.38, 0.0)], 0, 0, 0), ([("p80_gabriel", -62, 0.36, 0.0)], 0, 0, 0), ([("p80_singer_a", -40, 0.33, 0.0)], 0, 0, -0.02)]
+    right = [([("p80_bent_b", -60, 0.36, 0.0)], 0, 0, 0), ([("p80_singer_d", -60, 0.38, 0.0)], 0, 0, 0), ([("p80_gabriel", -62, 0.285, 0.0)], 0, 0, 0), ([("p80_singer_a", -40, 0.33, 0.0)], 0, 0, -0.02)]
     add("door_l", leaf(1, left), 26000)
     add("door_r", leaf(-1, right), 26000)
     add("key_silver", key(0), size=0.12)
@@ -238,6 +250,9 @@ if __name__ == "__main__":
         add(f"step_{k}", step(k))
     for k, seed in enumerate((11, 14, 17, 23)):
         add(f"stone_{k}", boulder(seed, (0, 0, 0), (0.42, 0.33, 0.38)), 5000, 0.6)
+    small = trimesh.creation.icosphere(1, 1.0)
+    small.vertices = np.asarray(small.vertices) * [0.055, 0.027, 0.042] * (1 + 0.14 * np.sin(np.asarray(small.vertices)[:, :1] * 5 + 1))
+    add("pebbles", small, size=0.08)
     add("socket", socket())
     add("boat", boat(), 20000, 2.0)
     add("drift_0", driftwood(1), 4000)

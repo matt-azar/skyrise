@@ -160,7 +160,7 @@ func _feel(who: Player, at: Vector3, delta: float) -> void:
 	var close := closeness(at)
 	var here := absf(at.x) < DEEP and close > 0.99
 	var white := close * exp(-pow((absf(at.x) - DEEP) / 0.55, 2.0)) * 1.25 if close > 0.9 else 0.0
-	_over.visible = close > 0.02
+	_over.visible = close > 0.02 and get_viewport().get_camera_3d() == who.camera
 	if _over.visible:
 		_over.size = get_viewport().get_visible_rect().size
 		_paint.set_shader_parameter(&"heat", 0.0 if here else pow(close, 1.8))
