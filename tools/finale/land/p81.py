@@ -43,6 +43,12 @@ def _pool(x, z, px, pz, long, wide, turn_):
     return np.hypot(u / long, v / wide) + 0.12 * np.sin(around * 3 + px) + 0.07 * np.sin(around * 5 + pz)
 
 
+def beds(x, y, z):
+    """Which bed of the stone a point is in, and how far up in it, from 0 to 1. The same as in p81_stone.gdshader."""
+    layer = (y + x * 0.06 + 0.75 * np.sin(z * 0.16 + y * 0.05) + 0.25 * np.sin(z * 0.47 + 1.0)) / 1.9
+    return np.floor(layer), layer - np.floor(layer)
+
+
 def mountain(p, fine=True):
     x, y, z = p.T
     foot, edge = cliff(z), rim(z)
@@ -50,17 +56,23 @@ def mountain(p, fine=True):
     # The wall leans back in great steps, with folds that sweep through it.
     fold = 1.5 * np.sin(z * 0.16 + y * 0.10 + 1.2 * np.sin(z * 0.07)) + 0.8 * np.sin(z * 0.37 - y * 0.21 + 2)
     lean = 0.17 * up + 2.4 * np.floor((up + 1.2 * noise(np.column_stack([z * 0, z * 0, z]), 16, 7, 2)) / 13) + np.clip((up - 1.8) / 5, 0, 1) * (fold - 0.6)
+    if fine: # Each bed stands out by its own amount, with a worn edge above and a shadow below.
+        which, into = beds(x, y, z)
+        out = np.sin(which * 12.9898) * 43758.55
+        out = 0.62 * (out - np.floor(out) - 0.5) + 0.16 * np.sin(z * 0.9 + which * 2.0)
+        split = np.abs(((z + which * 1.7 + 0.3 * np.sin(y * 3)) / 2.7) % 1 - 0.5) # Upright joints, not in line from bed to bed.
+        lean = lean - out * np.clip((y - 0.9) / 2.0, 0.25, 1) + 0.30 * np.clip((into - 0.78) / 0.22, 0, 1) ** 2 + 0.24 * np.clip((0.12 - into) / 0.12, 0, 1) + 0.2 * np.clip((0.045 - split) / 0.045, 0, 1) * np.clip((y - 0.5) / 2, 0, 1)
     wall = (x - (foot - lean)) * 0.94
-    into = SLABS.into_land(np.column_stack([x, z])) if fine else np.where((z < BREAK[0]) & (z > BREAK[1]), -3.0, 3.0)
+    land = SLABS.into_land(np.column_stack([x, z])) if fine else np.where((z < BREAK[0]) & (z > BREAK[1]), -3.0, 3.0)
     # The drop: steep, then a slope of fallen stone, down into the sea.
     out = edge + 0.30 * down + 0.012 * down ** 2 + 1.6 * np.sin(z * 0.2 + down * 0.09) * np.clip(down / 10, 0, 1)
-    side = np.maximum((x - out) * 0.9, -into - 0.55 * np.maximum(down - 1.2, 0))
+    side = np.maximum((x - out) * 0.9, -land - 0.55 * np.maximum(down - 1.2, 0))
     if fine:
-        side = np.where((z < BREAK[0] + 3) & (z > BREAK[1] - 3), np.maximum(side, -into + 0.13 + 0.08 * noise(p, 0.7, 55, 2)), side)
+        side = np.where((z < BREAK[0] + 3) & (z > BREAK[1] - 3), np.maximum(side, -land + 0.13 + 0.08 * noise(p, 0.7, 55, 2)), side)
     if not fine:
         return np.minimum(rough(p, wall, 2.2, 11, 3, 4, beds=6), rough(p, np.maximum(y - 0.0, side), 2.0, 9, 5, 4))
-    amount = 0.22 + 0.85 * np.clip((y - 1.7) / 3, 0, 1)
-    wall = wall + (rough(p, wall, 1.0, 4.6, 3, 5, beds=1.9) - wall) * amount
+    amount = 0.30 + 0.6 * np.clip((y - 1.7) / 3, 0, 1)
+    wall = wall + (rough(p, wall, 0.75, 3.4, 3, 5) - wall) * amount
     rims = rough(p, side, 0.55, 2.6, 11, 4, beds=1.2)
     top = y - floor(x, z)
     d = np.minimum(wall, np.maximum(top, rims))
@@ -122,9 +134,13 @@ def slab_shape(p, i):
     x, y, z = p.T
     edge = SLABS.inside(i, np.column_stack([x, z])) + 0.12
     own = np.random.default_rng(i)
-    edge = edge + 0.07 * noise(p, 0.7, i, 3) + 0.10 * np.maximum(-y - 0.12, 0)
+    edge = edge + own.uniform(-0.04, 0.10) + 0.13 * noise(p, 0.9, i, 3) + 0.10 * np.maximum(-y - 0.12, 0)
     under_ = -y - 0.52 - own.uniform(0, 0.2) - 0.22 * np.clip(-edge, 0, 1) + 0.12 * noise(p, 0.5, i + 5, 2)
-    top = y + own.uniform(0, 0.02) - 0.02 * noise(p, 0.8, i + 7, 3)
+    a = own.uniform(0, 6.28)
+    across = (x - SLABS.seeds[i][0]) * np.cos(a) + (z - SLABS.seeds[i][1]) * np.sin(a) + 0.18 * noise(p, 0.8, i + 3, 3)
+    crack = np.clip(1 - np.abs(across - own.uniform(-0.5, 0.5)) / 0.035, 0, 1) * 0.07 * (own.random() < 0.6)
+    step = 0.05 * np.clip((np.abs(across + own.uniform(0.2, 0.7)) - 0.62) / 0.05, 0, 1) # Where a thin layer has come off.
+    top = y + own.uniform(0, 0.015) - 0.028 * noise(p, 0.8, i + 7, 3) + crack + step
     side = rough(p, np.maximum(edge, under_), 0.10, 0.5, i + 9, 3, beds=0.35)
     return -join(-top, -side, k=0.07)
 
@@ -163,18 +179,18 @@ def far(p):
     below = np.maximum(y + 47.5, x - (rim(z) + 40))
     d = join(d, rough(p, below, 1.6, 8, 77, 4), k=1.5)
     inside = box(p, (-20, -31, -54), (31, 12.5, 46), 1.0)
-    return d + np.clip(-inside * 0.8, 0, 1.8)
+    return d + np.clip(-inside * 1.6, 0, 5.0)
 
 
-def slabs(faces=900, cell=0.085):
+def slabs(faces=800, cell=0.085):
     """A mesh for each slab, about its own middle, because they can fall."""
     import fast_simplification
     from skimage.measure import marching_cubes
     parts = []
     for i in np.flatnonzero(SLABS.present):
         corners, middle = SLABS.cell(i), SLABS.seeds[i]
-        low = np.array([corners[:, 0].min() - 0.1, -1.35, corners[:, 1].min() - 0.1])
-        count = np.ceil((np.array([corners[:, 0].max() + 0.1, 0.2, corners[:, 1].max() + 0.1]) - low) / cell).astype(int) + 1
+        low = np.array([corners[:, 0].min() - 0.3, -1.35, corners[:, 1].min() - 0.3])
+        count = np.ceil((np.array([corners[:, 0].max() + 0.3, 0.2, corners[:, 1].max() + 0.3]) - low) / cell).astype(int) + 1
         grid = np.stack(np.meshgrid(*[low[k] + np.arange(count[k]) * cell for k in range(3)], indexing="ij"), -1).reshape(-1, 3)
         shape = lambda p: slab_shape(p, i)
         v, f, _, _ = marching_cubes(shape(grid).reshape(count), 0.0)
@@ -185,6 +201,7 @@ def slabs(faces=900, cell=0.085):
         if (shape((a + b + c) / 3 + out * 0.03) < shape((a + b + c) / 3 - out * 0.03)).mean() > 0.5:
             f = f[:, ::-1]
         v, f = fast_simplification.simplify(v, f, target_reduction=max(0, 1 - faces / len(f)), agg=4)
+        v, f = split_long(v, f, 0.45)
         e = 0.04
         n = np.column_stack([shape(v + np.eye(3)[k] * e) - shape(v - np.eye(3)[k] * e) for k in range(3)])
         n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
@@ -250,7 +267,7 @@ def people():
     reaches[0] = "reaches"
     result = []
     for kind, z in made:
-        tries = np.arange(3.0, -14, -0.04)
+        tries = np.arange(0.9, -14, -0.04)
         p = np.column_stack([tries, np.full(len(tries), 0.75), np.full(len(tries), z)])
         x = max(tries[np.argmax(ends(p, mountain(p)) < 0)], tries[np.argmax(ends(p + [0, -0.4, 0], mountain(p + [0, -0.4, 0])) < 0)] - 0.12)
         ahead = 0.62 if kind == "sapia" else 0.40
@@ -315,10 +332,10 @@ if __name__ == "__main__":
     if want("places"):
         places()
     if want("near"):
-        carve("p81", place, ((-17, -6.5, -56), (16.5, 13, 46.5)), cell=0.22, keys=KEYS, faces=210000, solid=52000, paint=grass, stands=shades)
+        carve("p81", place, ((-17, -6.5, -56), (16.5, 13, 46.5)), cell=0.22, keys=KEYS, faces=230000, solid=52000, paint=grass, stands=shades, longest=0.55, crumbs=400)
     if want("low"):
-        carve("p81_low", place, ((-17, -32, -55), (32, -6.3, 47)), cell=0.5, keys=KEYS, faces=45000, solid=300)
+        carve("p81_low", place, ((-17, -32, -55), (32, -6.3, 47)), cell=0.5, keys=KEYS, faces=45000, solid=300, crumbs=300)
     if want("far"):
-        carve("p81_far", far, ((-95, SEA - 3, -190), (62, 120, 150)), cell=1.7, keys=KEYS, faces=60000, solid=300, chunk=60, paint=grass)
+        carve("p81_far", far, ((-95, SEA - 3, -190), (62, 120, 150)), cell=1.7, keys=KEYS, faces=60000, solid=300, chunk=60, paint=grass, crumbs=300)
     if want("slabs"):
         slabs()

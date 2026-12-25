@@ -48,7 +48,7 @@ void fragment() {
 	float wide = level(far);
 	float wall = 1.0 - smoothstep(0.45, 0.8, abs(n.y));
 	// Beds that sweep up and down, as if the stone had been kneaded.
-	float layer = (place.y + place.x * 0.06 + 0.75 * sin(place.z * 0.16 + place.y * 0.05) + 0.25 * sin(place.z * 0.47 + 1.0) + (wide - 0.5) * 0.5 + (gray - 0.5) * 0.10) / bed;
+	float layer = (place.y + place.x * 0.06 + 0.75 * sin(place.z * 0.16 + place.y * 0.05) + 0.25 * sin(place.z * 0.47 + 1.0) + (wide - 0.5) * 0.12 + (gray - 0.5) * 0.10) / bed;
 	float which = floor(layer);
 	float into = layer - which;
 	float kind = fract(sin(which * 12.9898) * 43758.55);

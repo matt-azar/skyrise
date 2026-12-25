@@ -14,7 +14,10 @@ const GOLD := preload("res://game/props/finale/purgatorio/p81_gold.gdshader")
 const EMBER := preload("res://game/props/finale/purgatorio/p81_ember.gdshader")
 const MIST := preload("res://game/props/finale/purgatorio/p81_mist.gdshader")
 const HAND := preload("res://game/props/finale/purgatorio/p81_hand.gdshader")
+const ANGEL := preload("res://game/props/finale/purgatorio/p81_angel.gdshader")
+const GLORY := preload("res://game/props/finale/purgatorio/p81_glory.gdshader")
 const CLOUDS := preload("res://art/textures/purgatorio_air/clouds.png")
+const MARK := "res://game/props/finale/purgatorio/purgatorio_mark.gd"
 const THICK := 0.6
 const HOLDS := 0.95 ## Seconds that a false slab bears the player.
 const FELL := -2.4 ## Lower than this nobody stands.
@@ -22,6 +25,7 @@ const HAND_SIZE := 14.0
 const LIFT_SECONDS := 2.6
 const PULL := 1.15 ## How fast someone with shut eyes is drawn back to the thread, at most.
 const DAWN_SECONDS := 7.0
+const ANGEL_AT := Vector3(-0.4, 1.0, -46.6) # Beside the gate, and shows the way in.
 const MISTS: Array[Vector3] = [Vector3(-5.5, 0.42, 34), Vector3(-9.0, 0.5, 46), Vector3(-15.0, 0.55, 60), Vector3(-24.0, 0.6, 80), Vector3(-36.0, 0.6, 110)] # Height, thickness, width of its tile.
 
 var eyes := P81Eyes.new()
@@ -40,6 +44,9 @@ var _thread := ShaderMaterial.new()
 var _gold := ShaderMaterial.new()
 var _ember := ShaderMaterial.new()
 var _hand := ShaderMaterial.new()
+var _light_of_angel := ShaderMaterial.new()
+var _glory := ShaderMaterial.new()
+var _angel: Node3D
 var _palm: MeshInstance3D
 var _mists: Array[ShaderMaterial] = []
 var _here := 0 # The point of the thread that is nearest to the player.
@@ -121,6 +128,7 @@ func _build() -> void:
 	_palm.scale = Vector3.ONE * HAND_SIZE
 	_palm.visible = false
 	add_child(_palm)
+	_seat_angel()
 	_wind = loop("loop_moby_masthead_wind", Vector3(6, -3, -13), -16.0, 60.0)
 	_wind.play()
 	_hum = loop("loop_finale_p81_thread", Vector3.ZERO, -60.0, 60.0)
@@ -233,6 +241,21 @@ func _spread_mist(sun_way: Vector3) -> void:
 		_mists.append(material)
 
 
+func _seat_angel() -> void:
+	_angel = pivot(ANGEL_AT)
+	_angel.rotation.y = 0.12
+	_light_of_angel.shader = ANGEL
+	var shown := FinaleFigures.one("p81_angel", _light_of_angel)
+	shown.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_angel.add_child(shown)
+	var quad := QuadMesh.new()
+	quad.size = Vector2.ONE * 9.0
+	_glory.shader = GLORY
+	_glory.render_priority = -2
+	part(quad, Vector3(0, 1.45, -0.5), _angel).material_override = _glory
+	_angel.visible = false
+
+
 func _physics_process(delta: float) -> void:
 	_step_age += delta
 	_fall_on(delta)
@@ -288,6 +311,9 @@ func _break_through() -> void:
 	var tween := create_tween()
 	tween.tween_method(_shine, sunlit, 1.0, DAWN_SECONDS).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	sound("finale_p81_dawn", player_at() + Vector3.UP * 2.0, -4.0)
+	await get_tree().create_timer(2.5, false).timeout
+	if is_inside_tree() and ResourceLoader.exists(MARK):
+		(load(MARK) as GDScript).call(&"release", player(), Finale.marks())
 
 
 func _shine(amount: float) -> void:
@@ -306,6 +332,9 @@ func _shine(amount: float) -> void:
 	for mist: ShaderMaterial in _mists:
 		mist.set_shader_parameter(&"sunlit", amount)
 	_gold.set_shader_parameter(&"strength", smoothstep(0.3, 1.0, amount))
+	_angel.visible = amount > 0.3
+	_light_of_angel.set_shader_parameter(&"strength", smoothstep(0.35, 0.95, amount))
+	_glory.set_shader_parameter(&"strength", smoothstep(0.3, 0.8, amount))
 	get_tree().call_group(&"p81_sunlit", &"shine", amount)
 
 

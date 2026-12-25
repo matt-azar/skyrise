@@ -29,6 +29,12 @@ def rim(z):
     return -((z + 5) / 17.0) ** 2 + 8.6 + bulge + 0.8 * np.sin(z * 0.41) + 0.45 * np.sin(z * 1.07 + 2)
 
 
+def wander(xz):
+    """Bends the straight cracks between the slabs."""
+    x, z = xz.T
+    return np.column_stack([x + 0.16 * np.sin(z * 2.1 + 1.3 * np.sin(x * 0.9)) + 0.07 * np.sin(z * 5.3 + x * 2.2), z + 0.16 * np.sin(x * 1.9 + 1.7 * np.sin(z * 0.8)) + 0.07 * np.sin(x * 4.7 - z * 1.6)])
+
+
 class Slabs:
     def __init__(self):
         own = np.random.default_rng(1314)
@@ -36,7 +42,7 @@ class Slabs:
         z = BREAK[0] + 9
         while z > BREAK[1] - 9:
             for x in np.arange(-14, 20, STEP):
-                seeds.append((x + (row % 2) * STEP / 2 + own.uniform(-0.62, 0.62), z + own.uniform(-0.55, 0.55)))
+                seeds.append((x + (row % 2) * STEP / 2 + own.uniform(-0.9, 0.9), z + own.uniform(-0.8, 0.8)))
             row += 1
             z -= STEP * 0.87
         self.seeds = np.array(seeds)
@@ -57,7 +63,7 @@ class Slabs:
         safe = np.zeros(len(seeds), bool)
         safe[self.path] = True
         out = np.clip((x - 2) / 12, 0, 1)
-        gone = own.random(len(seeds)) < 0.27 + 0.22 * out
+        gone = own.random(len(seeds)) < 0.36 + 0.2 * out
         # A wrong slab must lie beside the way in most places, or the holes give it away.
         self.present = inside & (safe | ~gone)
         self.safe = safe & inside
@@ -113,6 +119,7 @@ class Slabs:
 
     def inside(self, i, xz):
         """How far points are outside slab i, up to the middle of its cracks. Negative inside."""
+        xz = wander(xz)
         d = np.full(len(xz), -9.0)
         for j in range(len(self.seeds)):
             way = self.seeds[j] - self.seeds[i]
@@ -123,6 +130,7 @@ class Slabs:
 
     def into_land(self, xz):
         """How far points are from the break, positive on whole ground."""
+        xz = wander(xz)
         near, a = self.land_tree.query(xz)
         void, b = self.void_tree.query(xz)
         between = np.hypot(*(self.seeds[self.land][a] - self.seeds[~self.land][b]).T)

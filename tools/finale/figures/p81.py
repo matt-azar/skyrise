@@ -1,5 +1,7 @@
 """The envious on 81: seated on the ground against the cliff, wrapped in cloaks the color of the stone,
 each held up by the next. Chins are raised, and the lids are shut. tools/finale/p81_wires.py sews them up."""
+import numpy as np
+
 RAISED = ((0.13, 0.62, 0.78), (0.02, -1, -0.22)), ((-0.13, 0.62, 0.78), (-0.02, -1, -0.22)) # Knees drawn up.
 LONG = (0.12, 0.2, 1), (0.04, -0.32, 1) # A leg stretched out on the ground.
 CROSS = ((0.75, 0.22, 0.75), (-0.95, -0.42, 0.35)), ((-0.75, 0.2, 0.75), (0.95, -0.42, 0.2))
@@ -49,3 +51,44 @@ for name in NEAR:
 # Aglaurus, who sat down before her sister's door and became a stone.
 FIGURES["p81_aglaurus"] = {"body": {"sex": "female", "height": 1.7}, "hair": True, "pose": {"tilt": (0, 0, 0), "bend": (-10, 18, 6), "head": (-14, 26, 8), "arm_l": ((0.9, 0.25, 0.5), (0.35, 0.85, 0.7)), "arm_r": ((-0.5, -0.7, 0.4), (0.3, 0.1, 1)),
                   "hand_l": (0.1, 1, -0.2), "curl_l": 0.1, "leg_l": ((0.15, -1, 0.3), (0.02, -1, -0.25)), "leg_r": ((-0.15, -1, -0.12), (0, -1, -0.12)), "mouth": 0.3}, "cloth": {"kind": "cloak", "length": 1.42, "wind": (-1.5, 0, -2.5)}, "faces": 16000}
+
+
+def _feather(root, tip, wide, up):
+    """A long leaf from root to tip, a little hollow, bent back at its end."""
+    import trimesh
+    t = np.linspace(0, 1, 9)
+    side = np.cross(tip - root, up)
+    side /= np.linalg.norm(side)
+    out = np.cross(side, tip - root)
+    out /= np.linalg.norm(out)
+    size = wide * np.sin(np.pi * np.clip(t * 0.86 + 0.10, 0, 1)) ** 0.6 * (1 - 0.25 * t)
+    middle = root + (tip - root) * t[:, None] + out * (0.05 * np.linalg.norm(tip - root) * np.sin(np.pi * t))[:, None]
+    rows = [middle - side * size[:, None] - out * 0.004, middle + out * (0.10 * size)[:, None], middle + side * size[:, None] - out * 0.004]
+    points = np.stack(rows, 1).reshape(-1, 3)
+    faces = [f for i in range(8) for k in range(2) for f in ([3 * i + k, 3 * i + k + 1, 3 * i + k + 4], [3 * i + k, 3 * i + k + 4, 3 * i + k + 3])]
+    return trimesh.Trimesh(points, faces, process=False)
+
+
+def wings(body):
+    """A pair, raised and half open: three rows of feathers on an arm that goes up, out and over."""
+    import trimesh
+    made = []
+    back = body.at["spine02"] + np.array([0, 0.10, -0.12])
+    for s in (-1, 1):
+        arm = back + np.array([[0.06 * s, 0, 0], [0.42 * s, 0.42, -0.20], [0.80 * s, 0.95, -0.22], [1.18 * s, 1.18, -0.10], [1.42 * s, 1.10, 0.02]])
+        at = np.array([0, 0.25, 0.52, 0.8, 1.0])
+        on = lambda t: np.array([np.interp(t, at, arm[:, k]) for k in range(3)])
+        for row, (count, long0, long1, wide, lift) in enumerate(((19, 0.85, 1.5, 0.12, 0.0), (17, 0.5, 0.85, 0.105, 0.03), (15, 0.26, 0.42, 0.085, 0.06))):
+            for i in range(count):
+                t = (i + 0.5 * (row % 2)) / (count - 0.5)
+                root = on(0.06 + 0.94 * t) + np.array([0, 0, lift])
+                a = np.radians(-100 + 112 * t ** 1.5) # From straight down at the body to out and up at the tip.
+                way = np.array([np.cos(a) * s, np.sin(a), -0.10 + 0.12 * t])
+                long = (long0 + (long1 - long0) * np.sin(np.pi * min(t * 0.62 + 0.12, 1))) * (1 + 0.04 * np.sin(i * 5.0))
+                made.append(_feather(root, root + way * long, wide * (1 + 0.3 * t), np.array([0, 0, 1.0])))
+    return trimesh.util.concatenate(made)
+
+
+# The angel at the stair: light, with the shape of somebody who shows the way in.
+FIGURES["p81_angel"] = {"body": {"sex": "female", "height": 1.85}, "hair": True, "pose": {"bend": (-4, -8, 0), "head": (6, -12, 4), "arm_r": ((-0.62, -0.62, 0.45), (-0.75, 0.10, 0.55)), "hand_r": (-0.9, 0.1, 0.4), "arm_l": ((0.35, -0.85, 0.35), (-0.45, 0.55, 0.65)), "hand_l": (-0.5, 0.6, 0.4), "curl_l": 0.1, "curl_r": 0.08,
+                 "leg_l": ((0.05, -1, 0.14), (0.0, -1, -0.10)), "leg_r": ((-0.08, -1, -0.04), (0, -1, -0.22)), "foot_l": (0.05, -0.9, 0.5), "foot_r": (-0.05, -0.9, 0.5)}, "cloth": {"kind": "cloak", "length": 1.75, "wind": (0.5, 0, -3.2), "floor": -9}, "add": [wings], "stand": False, "faces": 22000}
