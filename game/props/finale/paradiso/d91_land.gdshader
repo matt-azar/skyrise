@@ -131,7 +131,7 @@ void fragment() {
 		}
 		vec3 own = grain(floor(q));
 		vec3 inside = abs(fract(q) - 0.5 - (own - 0.5) * 0.4);
-		float crystal = step(0.78, own.x) * smoothstep(0.34, 0.2, max(inside.x, max(inside.y, inside.z))) * crystals_shown;
+		float crystal = step(0.78, own.x) * smoothstep(0.34, 0.2, length(inside * mix(vec3(0.8), vec3(1.6), own.zxy))) * crystals_shown;
 		stone = mix(stone, mix(vec3(0.5, 0.2, 0.2), vec3(0.75, 0.5, 0.45), own.y), crystal * 0.17);
 	}
 	stone += tint.rgb * 0.07 * clamp(far * 0.13 - 0.25, 0.0, 1.0); // From afar the crystals only lighten it.

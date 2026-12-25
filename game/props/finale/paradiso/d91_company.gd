@@ -63,7 +63,7 @@ func _ready() -> void:
 		_paint.append(paint)
 		_named.append(0.0)
 		var figure := FinaleFigures.one("d91_" + FIGURES[i], paint)
-		figure.position = at + Vector3.UP * DRUM_TOP
+		figure.position = at + Vector3.UP * (DRUM_TOP + 0.06) # Their hems hang a little lower than their feet.
 		figure.rotation.y = turn
 		figure.scale = Vector3.ONE * SCALE
 		add_child(figure)

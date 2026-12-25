@@ -48,8 +48,9 @@ void sky() {
 	vec3 lapis = vec3(0.012, 0.034, 0.17);
 	float north = 0.5 - 0.5 * w.z;
 	vec2 p = w.xz / (abs(up) + 0.35);
+	vec2 round_ = w.xz / max(length(w.xz), 0.0001); // The way round, for noise: an angle would leave a seam where it starts again.
 	float thick = drift(p * 1.6 + vec2(drift(p * 1.1), 0.0) * 1.4);
-	float thin = drift(vec2(atan(w.x, w.z) * 5.0, up * 16.0 + drift(p * 2.0) * 2.0));
+	float thin = drift(round_ * 5.0 + vec2(0.0, up * 16.0 + drift(p * 2.0) * 2.0));
 	vec3 color = mix(garnet, wine, smoothstep(0.12, 0.62, up));
 	color = mix(color, lapis, smoothstep(0.28, 0.8, up + (thick - 0.5) * 0.9) * 0.95);
 	color = mix(color, lapis * 1.5, smoothstep(0.56, 0.78, thick) * smoothstep(0.1, 0.4, up) * 0.75);
@@ -58,7 +59,7 @@ void sky() {
 	color = mix(color, ember, clamp(glow * (0.35 + 0.75 * north) * (0.65 + thin * 0.7), 0.0, 0.95));
 	color = mix(color, rose, clamp(exp(-max(up, 0.0) * 17.0) * pow(abs(north), 2.0) * (0.5 + thin * 0.8), 0.0, 0.85));
 	// Long bars of cloud lie low, lit from below.
-	float bar = smoothstep(0.52, 0.72, drift(vec2(atan(w.x, -w.z) * 3.0, up * 42.0)));
+	float bar = smoothstep(0.52, 0.72, drift(round_ * 3.0 + vec2(0.0, up * 42.0)));
 	color = mix(color, mix(wine * 1.6, rose, 0.25 + 0.4 * north), bar * smoothstep(0.3, 0.05, up) * smoothstep(0.0, 0.05, up) * 0.55);
 
 	if (up > 0.02) {
@@ -93,10 +94,9 @@ void sky() {
 
 	// Hills behind hills, each redder and paler than the one before it.
 	if (up < 0.2) { // None is higher.
-		float a = atan(w.x, -w.z);
 		for (int i = 3; i >= 0; i--) {
 			float f = float(i);
-			float high = 0.012 + 0.028 * f + (0.035 + 0.018 * f) * (drift(vec2(a * (2.2 + f * 0.9) + f * 9.0, f)) - 0.35) + 0.006 * abs(cloud(vec2(a * 34.0, f)) - 0.5);
+			float high = 0.012 + 0.028 * f + (0.035 + 0.018 * f) * (drift(round_ * (2.2 + f * 0.9) + vec2(f * 9.0, f)) - 0.35) + 0.006 * abs(cloud(round_ * 34.0 + vec2(0.0, f)) - 0.5);
 			vec3 hill = mix(vec3(0.05, 0.006, 0.025), mix(ember, rose, 0.3) * 0.75, f / 4.2 + 0.05) * (0.45 + 0.65 * north);
 			hill = mix(hill, hill + ember * 0.35 * north, smoothstep(high - 0.05, high, up));
 			color = mix(color, hill, smoothstep(high, high - 0.0018, up));
