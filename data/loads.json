@@ -4251,6 +4251,7 @@
   ],
   "purgatorio_1": [
     "res://art/models/finale_rock/p80_things.glb",
+    "res://art/models/finale_rock/p80_sparse.glb",
     "res://art/models/finale_figures/p80_cato.glb",
     "res://art/sounds/loop_finale_p80_song.ogg",
     "res://art/sounds/loop_finale_p80_wash.ogg",

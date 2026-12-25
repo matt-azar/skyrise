@@ -99,6 +99,7 @@ func share(material: ShaderMaterial) -> void:
 	material.set_shader_parameter(&"smoke_low", LOW)
 	material.set_shader_parameter(&"smoke_high", HIGH)
 	material.set_shader_parameter(&"smoke_thick", 0.0 if is_gone else 1.0)
+	material.set_shader_parameter(&"smoke_steps", _steps()) # As many everywhere, or what stands in it shows as a dark shape.
 	_materials.append(material)
 
 
@@ -208,4 +209,8 @@ func _dim(light: float) -> void:
 
 
 func _set_steps() -> void:
-	tell(&"smoke_steps", roundi(lerpf(10.0, 18.0, Settings.in_use().finale_detail)))
+	tell(&"smoke_steps", _steps())
+
+
+func _steps() -> int:
+	return roundi(lerpf(10.0, 18.0, Settings.in_use().finale_detail))

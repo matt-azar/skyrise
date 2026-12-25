@@ -61,26 +61,45 @@ void vertex() {
 void fragment() {
 	vec3 normal = normalize(FRONT_FACING ? facing : -facing);
 	if (cloth.y > 0.0) { // Fine pleats that run from where the cloth hangs to its hem.
+		// Their slope is worked out, not taken from the step to the next pixel: along a sharp hollow that is another
+		// one in every second pixel, and shows as the teeth of a saw.
 		vec3 dx = dFdx(at);
 		vec3 dy = dFdy(at);
-		float u = cloth.x + 0.35 * sin(cloth.y * 5.0 + cloth.x * 1.3);
-		float height = (0.5 - pow(abs(sin(u * PI)), 0.8) + 0.4 * sin(u * 2.37 * TAU + 1.9) * 0.5) * smoothstep(0.0, 0.25, cloth.y);
-		height *= 0.024 * (1.0 - smoothstep(0.18, 0.5, fwidth(cloth.x) * 2.4));
+		vec2 along = vec2(dFdx(cloth.x), dFdy(cloth.x));
+		vec2 down = vec2(dFdx(cloth.y), dFdy(cloth.y));
+		float bend = cloth.y * 5.0 + cloth.x * 1.3;
+		float u = cloth.x + 0.35 * sin(bend);
+		vec2 grows = along + 0.35 * cos(bend) * (1.3 * along + 5.0 * down);
+		float wide = abs(grows.x) + abs(grows.y);
+		float hollow_ = sin(u * PI);
+		float steep = -0.8 * PI * hollow_ * cos(u * PI) * pow(hollow_ * hollow_ + 0.03 + 4.0 * wide * wide, -0.6) + 0.474 * TAU * cos(u * 2.37 * TAU + 1.9);
+		steep *= 0.024 * smoothstep(0.0, 0.25, cloth.y) * (1.0 - smoothstep(0.18, 0.5, (abs(along.x) + abs(along.y)) * 2.4));
 		vec3 r1 = cross(dy, normal);
 		vec3 r2 = cross(normal, dx);
 		float det = dot(dx, r1);
-		vec3 slope = sign(det) * (dFdx(height) * r1 + dFdy(height) * r2);
-		normal = normalize(abs(det) * normal - slope + normal * 0.0000001);
+		vec3 slope = sign(det) * steep * (grows.x * r1 + grows.y * r2) / max(abs(det), 1e-10);
+		normal = normalize(normal - slope / sqrt(1.0 + dot(slope, slope) / 0.45)); // Near the neck they are narrow, but no steeper.
 	}
-	float soft = cloud(own * 6.0 + tone * 20.0) * 0.6 + cloud(own * 23.0) * 0.4;
-	float vein = smoothstep(0.10, 0.0, abs(cloud(own * 1.7 + soft * 0.5 + tone * 9.0) - 0.5)) * 0.07;
+	bool low_ = finale_detail < 0.25; // On Low, what is too fine to be seen from here is left out.
+	float dist = distance(CAMERA_POSITION_WORLD, at);
+	float small = 0.5;
+	float vein = 0.0;
+	if (!low_ || dist < 9.0) {
+		small = cloud(own * 23.0);
+		small = low_ ? mix(small, 0.5, smoothstep(5.0, 9.0, dist)) : small;
+	}
+	float soft = cloud(own * 6.0 + tone * 20.0) * 0.6 + small * 0.4;
+	if (!low_ || dist < 9.0) {
+		vein = smoothstep(0.10, 0.0, abs(cloud(own * 1.7 + soft * 0.5 + tone * 9.0) - 0.5)) * 0.07;
+		vein *= low_ ? smoothstep(9.0, 5.0, dist) : 1.0;
+	}
 	vec3 stone = color * mix(0.86, 1.06, soft) * mix(vec3(0.97, 0.98, 1.02), vec3(1.03, 1.0, 0.95), tone) * (1.0 - vein);
 	// Chisel marks, pores and dirt stay with the body too. How they bend its surface is turned the way it has moved.
 	vec3 before = normalize(FRONT_FACING ? own_way : -own_way);
 	vec3 cut = before;
 	float gloss;
 	float metal = 0.0;
-	stone = figure_carving(stone, 0.0, mix(0.55, 1.0, open), 0.0, own, vec3(0.0, 1.0, 0.0), distance(CAMERA_POSITION_WORLD, at), tone, cut, gloss, metal);
+	stone = figure_carving(stone, 0.0, mix(0.55, 1.0, open), 0.0, own, vec3(0.0, 1.0, 0.0), dist, tone, cut, gloss, metal);
 	vec3 axis = cross(before, normal);
 	float level = dot(before, normal);
 	if (level > -0.95) {
@@ -89,7 +108,8 @@ void fragment() {
 	float hollow = mix(0.70, 1.0, open);
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
 	vec2 out_ = normalize(at.xz + vec2(1e-12)); // The mountain hides what is behind it.
-	vec2 seen = vec2(p83_bars(at) * smoothstep(-0.3, 0.1, dot(out_, finale_key_a.xz)), smoothstep(-0.3, 0.1, dot(out_, finale_key_b.xz)));
+	// Polished white stone in full sun would be brighter than can be shown, and lose its folds.
+	vec2 seen = vec2(0.52 * p83_bars(at) * smoothstep(-0.3, 0.1, dot(out_, finale_key_a.xz)), smoothstep(-0.3, 0.1, dot(out_, finale_key_b.xz)));
 	vec3 light = finale_light(at, normal, mix(0.4, 1.0, open), seen, 0.18) + p83_bounce(at, normal) * mix(0.5, 1.0, open);
 	light *= mix(0.55, 1.12, dot(normal, normalize(vec3(out_.x, 0.9, out_.y))) * 0.5 + 0.5); // The mountain is dark behind them.
 	// Thin marble lets a low light through from behind.

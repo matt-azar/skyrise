@@ -11,6 +11,7 @@ const LED: Array[String] = ["p82_led_a", "p82_led_b", "p82_led_c", "p82_led_d"]
 const ORDER: Array[int] = [0, 1, 3, 2, 0, 3, 1, 0, 2, 3, 1, 0, 3, 2, 1, 0, 3, 0, 2, 1, 3, 0, 1, 3]
 const FIRST := -5.6 ## Where on the way the row begins and ends.
 const LAST := 13.7
+const STEP := 0.64 ## An arm's length: see ARMS in tools/finale/figures/p82.py. Also in tools/finale/p82_shaders.py.
 const PANELS: Array[float] = [17.6, 13.4, 9.2, 5.0, 0.8, -3.4] # The same as in tools/finale/land/p82.py.
 const RELIEF_SIZE: Array[float] = [1.14, 1.12, 1.04, 1.34, 0.86, 1.22]
 const MARCO := Vector3(2.35, 0, 2.6)
@@ -90,7 +91,7 @@ func _add_row() -> void:
 		solid.shape = shape
 		solid.position = here + Vector3.UP * 0.9
 		add_child(solid)
-		z += 0.71
+		z += STEP
 		count += 1
 	for kind: int in LED.size():
 		# One by one, so that those far off are drawn plainer.

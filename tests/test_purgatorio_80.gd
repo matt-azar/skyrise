@@ -50,6 +50,42 @@ func test_purgatorio_gate_and_stone() -> void:
 	await end_finale()
 
 
+func test_purgatorio_stones_lie_on_the_ground() -> void:
+	await start_finale(80)
+	var pride := act() as P80Pride
+	for i: int in P80Pride.STONES.size():
+		_check_lies(pride, i, "before")
+		check(pride._shades[i].visible, "stone %d has no dark at its foot" % i)
+	for i: int in P80Pride.STONES.size():
+		game.player.place(pride.to_global(P80Pride.on(10.0 + i * 5.0, 2.6, 0.1)))
+		pride.take(game.player, i)
+		check(pride.carrying, "stone %d isn't taken" % i)
+		await wait_until(func() -> bool: return not pride._stones[i].visible, 4.0, "stone %d to come onto the back" % i)
+		pride.put_down()
+		check(pride._stones[i].visible, "stone %d is gone" % i)
+		_check_lies(pride, i, "put down")
+		await wait_until(func() -> bool: return game.player.bow < 0.01, 4.0, "the back to straighten")
+	# Let go before it is up.
+	pride.take(game.player, 1)
+	await physics_frames(6)
+	pride.put_down()
+	await wait_until(func() -> bool: return game.player.bow < 0.01, 4.0, "the back to straighten")
+	_check_lies(pride, 1, "let go at once")
+	await end_finale()
+
+
+## A flat side touches the ground and sinks in a little.
+func _check_lies(pride: P80Pride, which: int, when: String) -> void:
+	var stone := pride._stones[which]
+	var heights: Array[float] = []
+	for at: Vector3 in (stone.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array):
+		heights.append((stone.transform * at).y - P80Pride.HIGH)
+	var low: float = heights.min()
+	check(absf(low + P80Pride.SUNK) < 0.006, "stone %d, %s: its lowest point is at %.3f" % [which, when, low])
+	var touching := heights.filter(func(high: float) -> bool: return high < 0.0).size()
+	check(touching > 60, "stone %d, %s: it stands on a point, %d of its points touch the ground" % [which, when, touching])
+
+
 func test_purgatorio_terrace_brings_back_who_falls() -> void:
 	await start_finale(80)
 	var pride := act() as P80Pride
