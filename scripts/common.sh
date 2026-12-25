@@ -6,6 +6,8 @@ if ! command -v "$godot" >/dev/null; then
 	exit 1
 fi
 
+source "$root/scripts/heavy"
+
 # Stops an automated run when the disk is too full for it. A first import needs most.
 # ./play never asks, so Matt can always play.
 room() {
@@ -16,6 +18,7 @@ room() {
 
 # Keeps automated runs away from the player's save, settings and shader cache.
 isolate() {
+	take_turn "$(basename "$0")"
 	room
 	export XDG_DATA_HOME="${SKYRISE_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/skyrise}/data"
 	mkdir -p "$XDG_DATA_HOME"
