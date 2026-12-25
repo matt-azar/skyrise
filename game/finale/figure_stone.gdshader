@@ -9,6 +9,7 @@ uniform float roughness : hint_range(0.0, 1.0) = 0.75;
 uniform float metal : hint_range(0.0, 1.0) = 0.0;
 uniform float veins : hint_range(0.0, 1.0) = 0.25;
 uniform vec2 seen = vec2(1.0); // How much of the level's two key lights reaches it.
+uniform float shine = 0.0; // Polished or gilded: it mirrors what is above and below, and the first key light.
 uniform float rim = 0.0; // Light along the outline, as in an engraving.
 
 varying vec3 place;
@@ -46,5 +47,11 @@ void fragment() {
 	vec3 normal = normalize(FRONT_FACING ? facing : -facing);
 	vec3 light = finale_light(at, normal, openness, seen, 0.2);
 	float edge = pow(1.0 - clamp(dot(normal, normalize(CAMERA_POSITION_WORLD - at)), 0.0, 1.0), 3.0);
-	EMISSION = glow * openness + ALBEDO * light * (1.0 - metal * 0.5) + (finale_key_a_color.rgb * rim * edge) * seen.x * openness * color;
+	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
+	vec3 mirrored = mix(finale_ground.rgb, finale_sky.rgb, smoothstep(-0.35, 0.45, reflect(-view, normal).y));
+	vec3 way = normalize(finale_key_a.w < 0.0 ? finale_key_a.xyz : finale_key_a.xyz - at);
+	float spot = pow(max(dot(normal, normalize(view + way)), 0.0), 36.0);
+	float near = finale_key_a.w < 0.0 ? 1.0 : pow(clamp(1.0 - pow(distance(finale_key_a.xyz, at) / max(finale_key_a.w, 0.01), 2.0), 0.0, 1.0), 2.0);
+	EMISSION = glow * openness + ALBEDO * light * (1.0 - metal * 0.5) + (finale_key_a_color.rgb * rim * edge) * seen.x * openness * color
+			+ color * (mirrored + finale_key_a_color.rgb * near * seen.x * spot) * shine * openness;
 }

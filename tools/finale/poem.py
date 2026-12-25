@@ -5,7 +5,8 @@
 
 The Divine Comedy in Henry Wadsworth Longfellow's translation of 1867, in the public domain, from
 Project Gutenberg's books 1001, 1002 and 1003. poem.json has {"inferno": [canto, ...], ...}, and
-a canto is a list of its lines, so line 31 of Inferno V is poem["inferno"][4][30].
+a canto is a list of its lines, so line 31 of Inferno V is poem["inferno"][4][30]. Longfellow's one
+footnote is under "notes", by part, canto and line. His sonnets after the last canto are left out.
 """
 import json
 import re
@@ -33,22 +34,32 @@ def book(number):
     return path.read_text("utf-8-sig")
 
 
-def cantos(text, part):
+def cantos(text, part, notes):
     body = text.split("*** START OF")[1].split("*** END OF")[0]
     pieces = re.split(rf"^\s*{part}: Canto [IVXL]+\.?\s*$", body, flags=re.M | re.I)[1:]
     result = []
     for piece in pieces:
-        lines = [line.strip() for line in piece.splitlines() if line.strip()]
+        lines = [re.sub(r"\s+", " ", line.strip()) for line in re.split(r"^\s*APPENDIX\s*$", piece, flags=re.M)[0].splitlines() if line.strip()]
+        for i, line in enumerate(lines):
+            if line.startswith("* "):
+                at = next(k for k, other in enumerate(lines) if other.endswith("*"))
+                lines[at] = lines[at][:-1]
+                notes[f"{part} {len(result) + 1} {at + 1}"] = [line[2:]] + lines[i + 1:]
+                lines = lines[:i]
+                break
+        assert len(lines) % 3 == 1, (part, len(result) + 1, len(lines))
         result.append(lines)
     return result
 
 
 if __name__ == "__main__":
-    poem = {}
+    poem, notes = {}, {}
     for part, (number, count) in BOOKS.items():
-        poem[part] = cantos(book(number), part)
+        poem[part] = cantos(book(number), part, notes)
         assert len(poem[part]) == count, (part, len(poem[part]))
         print(part, [len(c) for c in poem[part]])
+    assert sum(len(c) for part in poem.values() for c in part) == 14233
+    poem["notes"] = notes
     folder = ROOT / "data/finale"
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "poem.json").write_text(json.dumps(poem, ensure_ascii=False, indent=0) + "\n")
