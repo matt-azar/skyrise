@@ -1,6 +1,8 @@
 extends Prop
 ## An oil can on a bracket. Any bracket takes one back.
 
+const MODEL := preload("res://art/models/basement_oil_can_copper/basement_oil_can_copper.gltf")
+
 var _shown: Node3D
 var _handle: Interactable
 
@@ -26,13 +28,7 @@ static func held() -> Held:
 
 
 static func _can(parent: Node3D) -> void:
-	var made := BowlingAssembly.new()
-	made.lathe([Vector2(0, 0), Vector2(0.055, 0), Vector2(0.06, 0.01), Vector2(0.045, 0.06), Vector2(0.018, 0.09), Vector2(0.012, 0.11), Vector2(0, 0.112)], Vector3.ZERO, "#a4632f r0.3 m0.8")
-	made.tube([Vector3(0, 0.1, 0), Vector3(0.02, 0.17, 0), Vector3(0.1, 0.24, 0)], 0.005, PlantKit.STEEL, 6)
-	made.tube([Vector3(-0.045, 0.05, 0), Vector3(-0.085, 0.08, 0), Vector3(-0.06, 0.13, 0), Vector3(-0.01, 0.11, 0)], 0.006, PlantKit.STEEL, 6)
-	var node := MeshInstance3D.new()
-	node.mesh = made.build()
-	parent.add_child(node)
+	parent.add_child(MODEL.instantiate())
 
 
 func _on_used(player: Player) -> void:

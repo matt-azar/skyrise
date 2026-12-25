@@ -9,7 +9,9 @@ const PATH := "res://art/materials/freight_thing.tres"
 var points := PackedVector3Array()
 var normals := PackedVector3Array()
 var colors := PackedColorArray()
-var looks := PackedVector2Array() # Metal and roughness.
+var looks := PackedVector2Array() # Metal and roughness. Metal has twice the number of the surface added, see freight_thing.gdshader.
+var wraps := PackedVector2Array() # Where on that surface.
+var shades := PackedFloat32Array() # Soft shadow in the folds.
 
 var _look := Vector2(0.0, 0.7)
 
@@ -86,6 +88,20 @@ func append(other: FreightMesh, at := Transform3D.IDENTITY) -> void:
 	normals.append_array(Transform3D(at.basis.orthonormalized()) * other.normals)
 	colors.append_array(other.colors)
 	looks.append_array(other.looks)
+	wraps.append_array(other.wraps)
+	shades.append_array(other.shades)
+
+
+## Paints the next `count` points.
+func fill(count: int, color: Color, shine: Vector2) -> void:
+	var paint := PackedColorArray()
+	paint.resize(count)
+	paint.fill(color)
+	colors.append_array(paint)
+	var shines := PackedVector2Array()
+	shines.resize(count)
+	shines.fill(shine)
+	looks.append_array(shines)
 
 
 func bounds() -> AABB:
@@ -107,7 +123,9 @@ func mesh() -> ArrayMesh:
 	arrays[Mesh.ARRAY_NORMAL] = normals
 	arrays[Mesh.ARRAY_COLOR] = colors
 	arrays[Mesh.ARRAY_TEX_UV] = looks
-	made.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	arrays[Mesh.ARRAY_TEX_UV2] = wraps
+	arrays[Mesh.ARRAY_CUSTOM0] = shades
+	made.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, Mesh.ARRAY_CUSTOM_R_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
 	made.surface_set_material(0, load(PATH) as Material)
 	return made
 
@@ -121,14 +139,12 @@ func _add(shape: Array, size: Vector3, middle: Vector3, color: String, turn: Vec
 	if not is_equal_approx(size.x, size.y) or not is_equal_approx(size.y, size.z) or size.x != 1.0:
 		for i: int in range(first, normals.size()):
 			normals[i] = normals[i].normalized()
-	var paint := PackedColorArray()
-	paint.resize(shape[0].size())
-	paint.fill(Color(color).srgb_to_linear())
-	colors.append_array(paint)
-	var shine := PackedVector2Array()
-	shine.resize(shape[0].size())
-	shine.fill(_look)
-	looks.append_array(shine)
+	fill(points.size() - first, Color(color).srgb_to_linear(), _look)
+	wraps.resize(points.size())
+	var lit := PackedFloat32Array()
+	lit.resize(points.size() - first)
+	lit.fill(1.0)
+	shades.append_array(lit)
 	return self
 
 
