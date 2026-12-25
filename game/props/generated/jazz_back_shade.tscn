@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 1be665e070dd5733d6d1a8f2526b6a9d as 6b0922fb803b3613758c54cfcf378cd7
+
+[ext_resource type="Script" path="res://game/props/jazz_club/back/shade.gd" id="ext_1"]
+
+[node name="JazzBackShade" type="StaticBody3D" unique_id=932455081]
+script = ExtResource("ext_1")

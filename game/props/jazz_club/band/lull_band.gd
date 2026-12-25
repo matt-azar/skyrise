@@ -14,7 +14,7 @@ signal struck(part: StringName, note: int, force: float)
 ## The player sat in, or got up, when `part` is empty.
 signal sat(part: StringName)
 ## The player took a solo, and somebody clapped.
-signal applauded(part: StringName)
+signal soloed(part: StringName)
 
 const GROUP := &"jazz_club_band"
 const PARTS: Array[StringName] = [&"piano", &"bass", &"drums", &"guitar", &"trumpet", &"tenor", &"clarinet", &"trombone"]
@@ -511,16 +511,9 @@ func _on_beat(now: float) -> void:
 	if leader != _solo_was:
 		if _solo_was != &"" and _solo_was == sitting and _solo_notes >= 5:
 			Lull.mark(self, "solo")
-			applaud()
+			soloed.emit(sitting)
 		_solo_was = leader
 		_solo_notes = 0
-
-
-## From the tables, where nobody is sitting.
-func applaud() -> void:
-	Sounds.play(self, "radio_applause_polite", Vector3(-5.0, 0.8, 0.5), -13.0)
-	Captions.say(self, "(Applause)", 4.0)
-	applauded.emit(sitting)
 
 
 # --- By itself

@@ -95,11 +95,10 @@ func test_jazz_hall_spot_finds_somebody() -> void:
 	await physics_frames(2)
 	check(spot.pan < before, "the mouse does not turn it")
 	spot.aim_at(spot.microphone())
-	await wait_until(func() -> bool: return spot.answered == "microphone", 4.0, "somebody at the microphone")
+	await wait_until(func() -> bool: return spot.answered == "microphone", 4.0, "the microphone")
 	check(Lull.of(spot).has_marked("spot"), "nothing chalked on the board")
 	spot.aim_at(game.floors.floor_root.to_global(Vector3(-0.5, 0, 9.8)))
-	await wait_until(func() -> bool: return spot.answered == "floor", 4.0, "a shadow on the floor")
-	check((spot.get(&"_shadow") as Node3D).visible, "no shadow")
+	await wait_until(func() -> bool: return spot.answered == "floor", 4.0, "the dance floor")
 	var ball := await _enter("HallBall") as LullHallBall
 	spot.aim_at(ball.to_global(Vector3(0, LullHallBall.HANG, 0)))
 	await wait_until(func() -> bool: return spot.answered == "ball" and ball.struck > 0.9, 4.0, "the mirror ball")

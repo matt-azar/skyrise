@@ -40,6 +40,7 @@ Everything written or spoken is plain: what that person or company would have wr
 | 26 | Moby-Dick, The Pequod (four stories) | Row out of the tower after the whale for three days, climb to the masthead, light the try-works, hammer a harpoon, stop a leak, hear the sermon, sleep at the Spouter-Inn, read the whole novel, and walk the sea floor under the white whale |
 | 27 | Personne, a restaurant | Lay a table by the ruler, make seven courses by hand and serve them: open oysters, clear a broth, press a duck, bake a soufflé. Crêpes in flames, champagne by saber, absinthe, pulled sugar, ice carving, a printed menu, a table for thirteen |
 | 28 | 1957 diner and drive-in (level 57) | Cook on the griddle, make shakes, serve cars on roller skates, play and dance to the jukebox, watch real films of the 1950s from a parked convertible, run the projectors, time the satellite |
+| 29 | The Lull, a jazz club | Sit in with the band on eight instruments, sing, mix drinks and serve the tables, hide the club from a raid, make gin, take and develop photographs, cut a record, write a riff, tap dance, cook chicken and waffles |
 | Later | Auditorium | Lighting desk, microphone, slides |
 
 ## Look
@@ -71,6 +72,7 @@ Each floor has one look, and new things on it keep to that.
 | Exit 72 | Black, cold white, turquoise and sodium orange: wet asphalt, stucco and neon, pools of light in fog |
 | Bureau of Pending Matters | Municipal, 1970s to 90s: orange and teal molded chairs, wood-grain laminate, beige vinyl, a luminous ceiling |
 | Personne | A Paris restaurant of 1900: red-brown bent wood, gilt lilies, stained glass, plum carpet and white linen, with peacock blue-green as the accent. Behind the swing doors, white tile, copper and black iron |
+| The Lull | A supper club of 1947: midnight blue velvet, lacquer, cream and copper, with coral lampshades as the accent. In front of it a prim cream shop, behind it brick, green paint and bare bulbs |
 | Building security | A watch house of the 1950s kept up ever since: pale green plaster, black iron bars, concrete, brass, small gray pictures, amber lamps |
 
 ## How it fits together
@@ -123,6 +125,8 @@ Each floor has one look, and new things on it keep to that.
 **Julius Caesar.** Levels 31 to 34 hold the Rome of the play with nobody in it: the Forum, a street and the Tiber, then the houses and the Capitol, then Sardis and Philippi. The scenes go on in voices, in Shakespeare's exact words, and the player does what each one leaves to be done. `Rome` keeps the scenes played, the weather and the news between areas. The top level is the loft over a playhouse stage, where that weather is made by hand. The look, plan and rules are in [julius_caesar.md](julius_caesar.md).
 
 **1957 diner and drive-in.** Level 57 is the Comet Diner and its movie lot on the night of October 4, 1957, under a painted sky. Turquoise, cream and cherry red, with neon outside and warm light inside. `Diner` passes orders between the cars, the grill, the fountain and the tables, and `DinerShow` runs the evening's films. docs/diner.md has the plan and the look.
+
+**The Lull.** Level 44 is a jazz club that opened as a speakeasy in 1928 behind a dry goods shop and kept the false wall. The band is on a break, yet its music plays. Each part of each tune is a recording of its own, so the player can take any chair and the rest go on around them. `LullBand` is the band, and `Lull` keeps what the areas share: the night's list, and whether the club is hiding from a raid. What is made in one room turns up in another, such as the gin on the bar and the riff on the music stands. The photographs on its walls are William Gottlieb's. The look, plan and rules are in [jazz_club.md](jazz_club.md).
 
 **Memory.** `Save` writes one JSON file with the player's place, floor state, station state and facts. `Facts` stores tagged story facts and announces `floor_entered`, `item_read` and `device_used`.
 

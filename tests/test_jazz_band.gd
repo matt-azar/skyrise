@@ -184,8 +184,8 @@ func test_jazz_band_claps_for_a_solo() -> void:
 	var prop := await _enter("BandTenor")
 	await _stand(REACH.Tenor.x, REACH.Tenor.y, 0.6)
 	await use(prop.get_node(^"Station") as PropStation, "the tenor")
-	var clapped: Array[StringName] = []
-	band.applauded.connect(func(part: StringName) -> void: clapped.append(part))
+	var solos: Array[StringName] = []
+	band.soloed.connect(func(part: StringName) -> void: solos.append(part))
 	band.play("royal_garden_blues")
 	check(band.next_solo(&"tenor") > 100.0, "the solo comes at once")
 	check(band.wave(), "nobody saw them wave")
@@ -196,7 +196,7 @@ func test_jazz_band_claps_for_a_solo() -> void:
 	for i: int in 8:
 		await _tap(LullBandPlaying.ROWS[1][i], i % 3 == 0)
 	band.clock = LullTunes.seconds_at(band.about(band.tune), 43.0 * 4.0 + 2.0)
-	await wait_until(func() -> bool: return clapped.size() == 1, 10.0, "applause")
+	await wait_until(func() -> bool: return solos.size() == 1, 10.0, "the end of the solo")
 	check(Lull.of(band).has_marked("solo"), "the solo was not chalked up")
 	await press(&"leave")
 	band.stop()

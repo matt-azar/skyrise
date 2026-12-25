@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from cecb27706d3cdeccb3e5653aa3d8d2b8 as 3534bfc4d793589b35a8e3e0ca9db014
+
+[ext_resource type="Script" path="res://game/props/jazz_club/cellar/saucer.gd" id="ext_1"]
+
+[node name="JazzCellarSaucer" type="StaticBody3D" unique_id=1038304713]
+script = ExtResource("ext_1")

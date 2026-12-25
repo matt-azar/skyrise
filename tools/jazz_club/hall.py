@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the hall's wallpaper, its small printed things and the shadows of nobody.
+"""Draws the hall's wallpaper and its small printed things.
 
   python3 tools/jazz_club/hall.py && tools/assets/compress.py art/textures/jazz_hall
 
@@ -134,43 +134,6 @@ def paper():
     Image.fromarray(np.clip(np.asarray(picture, float) + grain, 0, 255).astype(np.uint8)).save(OUT / "paper.jpg", quality=88)
 
 
-def shadows():
-    """Three long shadows for the follow spot: a singer, a couple dancing, and somebody waving."""
-    k = 3
-    wide, high = 256, 512
-    sheet = Image.new("L", (wide * 3 * k, high * k), 0)
-    draw = ImageDraw.Draw(sheet)
-
-    def at(i, *points):
-        return [((i * wide + x) * k, y * k) for x, y in points]
-
-    def limb(i, width, *points):
-        dots = at(i, *points)
-        draw.line(dots, fill=255, width=width * k, joint="curve")
-        for x, y in dots:
-            draw.ellipse([x - width * k / 2, y - width * k / 2, x + width * k / 2, y + width * k / 2], fill=255)
-
-    def head(i, x, y, r=19):
-        draw.ellipse([(i * wide + x - r) * k, (y - r * 1.2) * k, (i * wide + x + r) * k, (y + r * 1.2) * k], fill=255)
-
-    def gown(i, x, y, lean=0):
-        draw.polygon(at(i, (x - 26, y), (x + 26, y), (x + 17 + lean / 3, y + 88), (x + 30 + lean / 2, y + 170), (x + 52 + lean, y + 320), (x - 48 + lean, y + 320), (x - 30 + lean / 2, y + 170), (x - 17 + lean / 3, y + 88)), fill=255)
-
-    head(0, 126, 92, 20); limb(0, 15, (128, 110), (128, 140)); gown(0, 128, 140); limb(0, 13, (106, 146), (84, 196), (112, 166)); limb(0, 13, (150, 146), (178, 204), (172, 256)); limb(0, 30, (112, 74), (144, 76))
-    head(1, 92, 90); head(1, 146, 104, 18); limb(1, 44, (84, 144), (82, 250)); limb(1, 22, (74, 250), (64, 460)); limb(1, 22, (94, 250), (110, 456))
-    gown(1, 154, 148, 26); limb(1, 13, (70, 134), (112, 176), (156, 190)); limb(1, 13, (176, 154), (214, 128), (236, 96)); limb(1, 13, (104, 134), (190, 122), (236, 96))
-    head(2, 122, 96, 19); limb(2, 50, (122, 150), (122, 252)); limb(2, 23, (110, 254), (100, 460)); limb(2, 23, (134, 254), (150, 460)); limb(2, 15, (96, 138), (72, 200), (78, 262)); limb(2, 15, (148, 138), (190, 100), (196, 38)); limb(2, 9, (92, 76), (152, 76)); limb(2, 26, (110, 66), (134, 66))
-    mask = sheet.resize((wide * 3, high), Image.LANCZOS)
-    soft = np.asarray(mask.filter(ImageFilter.GaussianBlur(6)), float)
-    firm = np.asarray(mask.filter(ImageFilter.GaussianBlur(1.6)), float)
-    up = np.linspace(0, 1, high)[:, None] # Sharp at the feet, soft at the head.
-    alpha = soft * (1 - up) + firm * up
-    made = np.zeros((high, wide * 3, 4), np.uint8)
-    made[..., 3] = np.clip(alpha, 0, 255)
-    Image.fromarray(made).save(OUT / "shadows.png")
-
-
 OUT.mkdir(parents=True, exist_ok=True)
 paper()
 prints()
-shadows()

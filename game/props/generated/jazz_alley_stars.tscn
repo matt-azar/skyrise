@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0203c47ff99b9c78ef0207893a9391fe as b7a2c6a6288964e1446a692a01fc2ca5
+
+[ext_resource type="Script" path="res://game/props/jazz_club/alley/stars.gd" id="ext_1"]
+
+[node name="JazzAlleyStars" type="StaticBody3D" unique_id=2131506935]
+script = ExtResource("ext_1")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 45bab3a46f82acaa177bc589ab797d7e as 9177243fa3cd93737c3bd7782261f10a
+
+[ext_resource type="Script" path="res://game/props/jazz_club/bar/olives.gd" id="ext_1"]
+
+[node name="JazzBarOlives" type="StaticBody3D" unique_id=2058521306]
+script = ExtResource("ext_1")

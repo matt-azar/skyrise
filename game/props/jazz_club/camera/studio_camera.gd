@@ -184,13 +184,12 @@ func shoot(by: Player) -> void:
 		return
 	var eye := global_transform * Transform3D(Basis.looking_at(Vector3(0, -AIM_DOWN, -1)), LENS + Vector3(0, 0, -0.1))
 	var field := rad_to_deg(2.0 * atan(tan(deg_to_rad(FIELD / 2.0)) * GLASS))
-	var people := sitters(by)
 	portraits += 1
 	sound("jazz_camera_pop", LENS, -4.0)
 	var hands := Hands.of(by)
 	hands.hide()
 	_head.hide()
-	var picture := await _exposure.take(eye, field, people, 0.4)
+	var picture := await _exposure.take(eye, field, [], 0.4)
 	_busy = false
 	if not is_inside_tree() or not is_instance_valid(by):
 		return
@@ -206,16 +205,3 @@ func shoot(by: Player) -> void:
 	Lull.mark(self, "picture")
 	fact("jazz_camera_portrait")
 	Captions.say(self, "The portrait is taken, but it is out of focus." if soft > 0.3 else "The portrait is taken.")
-
-
-## The player, if they took their own picture from one of the seats.
-func sitters(by: Player) -> Array[Dictionary]:
-	var stool := _seat("CameraStool")
-	if by == null or by.seat == null or not by.seat in [_seat("CameraMoon"), stool]:
-		return []
-	return [{"at": by.seat.global_transform.orthonormalized(), "who": "sit_back" if by.seat == stool else "sit_lean", "seed": 0.31, "turned": 0.4}]
-
-
-func _seat(id: String) -> Seat:
-	var prop := get_parent().get_node_or_null(id)
-	return prop.get_node_or_null(^"Seat1") as Seat if prop != null else null

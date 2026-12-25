@@ -3,8 +3,8 @@ extends Prop
 ## The follow spot on its perch by the way in: a carbon arc on a yoke, with an iris, five
 ## gels and a shutter. Its beam is the hall's one live spotlight.
 ##
-## Nobody stands in it, but hold it where somebody should be and something answers. Other
-## parts hear "spot" {"at": [x, y, z], "on": bool} when it answers or is shut.
+## Held on the microphone or the mirror ball it makes them shine. Other parts hear "spot"
+## {"at": [x, y, z], "on": bool} when it rests on something or leaves it.
 
 const GELS: Array[Array] = [["Open white", Color("fff0dc")], ["Amber", Color("ffb050")], ["Coral", Color("ff7a5c")], ["Steel blue", Color("7fa8ff")], ["Lavender", Color("c79aff")]]
 const TRUNNION := Vector3(0.28, 2.42, 0.18)
@@ -24,7 +24,7 @@ var gel := 0
 var iris := 3.6
 var pan := 1.362
 var tilt := 0.055
-## What it last got an answer from: "microphone", "floor", "ball" or "".
+## What it rests on: "microphone", "floor", "ball" or "".
 var answered := ""
 
 var _turn: Node3D
@@ -37,12 +37,9 @@ var _blade: MeshInstance3D
 var _gel_frame: MeshInstance3D
 var _station: PropStation
 var _hum: AudioStreamPlayer3D
-var _shadow: MeshInstance3D
-var _shadow_paint: StandardMaterial3D
 var _sequins: CPUParticles3D
 var _on := "" # What the beam is resting on.
 var _held := 0.0
-var _pose := 0
 
 
 func _ready() -> void:
@@ -128,7 +125,7 @@ func _process(delta: float) -> void:
 	_watch(delta)
 
 
-# --- What answers, faintly
+# --- What it lights
 
 
 ## The microphone the beam is for, a little below head height.
@@ -192,21 +189,9 @@ func _answer(what: String) -> void:
 			_sequins.color = (GELS[gel][1] as Color).lerp(Color.WHITE, 0.5)
 			_sequins.restart()
 			_sequins.emitting = true
-			Sounds.play(_sequins, "jazz_hall_shimmer", Vector3.ZERO, -26.0)
 		"floor":
 			var spot := _landing()
 			at = _plan().global_transform * Vector3(spot.x, 0.022, spot.y)
-			var away := _nod.global_basis.z
-			_shadow.visible = true
-			_shadow.global_transform = Transform3D(Basis(Vector3.UP, atan2(away.x, away.z) + PI), at)
-			_shadow_paint.uv1_offset.x = _pose / 3.0
-			_pose = (_pose + 1) % 3 # Somebody else, next time.
-			create_tween().tween_property(_shadow_paint, "albedo_color:a", 0.2, 2.5)
-			for i: int in 2:
-				Sounds.play(_shadow, "step_hard_%d" % i, Vector3.ZERO, -30.0 - i * 3.0, 1.15)
-				await get_tree().create_timer(0.34, false).timeout
-		"ball":
-			sound("jazz_hall_shimmer", TRUNNION, -24.0, 0.8)
 	Lull.mark(self, "spot")
 	fact("jazz_hall_spot")
 	if club != null:
@@ -220,10 +205,6 @@ func _let_go() -> void:
 			club.tell(&"spot", {"what": answered, "on": false})
 	answered = ""
 	_strike_ball(0.0)
-	if _shadow.visible:
-		var fade := create_tween()
-		fade.tween_property(_shadow_paint, "albedo_color:a", 0.0, 0.25)
-		fade.tween_callback(_shadow.hide)
 
 
 func _strike_ball(amount: float) -> void:
@@ -314,20 +295,6 @@ func _build() -> void:
 	_beam = part(tool.commit(), Vector3(0, 0, LENS - 0.6), _nod)
 	_beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_hum = loop("loop_jazz_hall_arc", TRUNNION, -24.0, 10.0)
-	_shadow_paint = StandardMaterial3D.new()
-	_shadow_paint.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	_shadow_paint.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	_shadow_paint.albedo_color = Color(0, 0, 0, 0)
-	_shadow_paint.albedo_texture = load("res://art/textures/jazz_hall/shadows.png") as Texture2D
-	_shadow_paint.uv1_scale = Vector3(1.0 / 3.0, 1, 1)
-	var sheet := PlaneMesh.new()
-	sheet.size = Vector2(1.3, 3.2)
-	sheet.center_offset = Vector3(0, 0, -1.35)
-	sheet.material = _shadow_paint
-	_shadow = part(sheet, Vector3.ZERO)
-	_shadow.top_level = true
-	_shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	_shadow.visible = false
 	_sequins = CPUParticles3D.new()
 	var glint := QuadMesh.new()
 	glint.size = Vector2(0.05, 0.05)

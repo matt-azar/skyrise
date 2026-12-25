@@ -8,8 +8,8 @@ extends Node3D
 const MODEL := "res://art/models/jazz_camera_people.glb"
 const FACTS := "res://data/jazz_club/camera_people.json"
 const MOMENTS := 12
-## How many are in each picture that has room for somebody. Most have nobody.
-const COMING: Array[int] = [0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 2, 0, 1, 0, 0, 1]
+## How many people are in one picture after another, where there is room for somebody.
+const COMING: Array[int] = [0, 0, 0, 0, 1, 0, 0, 0, 0, 0]
 const NEAREST := 6.0
 const FARTHEST := 17.0
 const PRIVATE: Array[String] = ["gallery_ladies", "gallery_gents", "camera_darkroom", "camera_studio"]

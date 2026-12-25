@@ -292,6 +292,14 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - `Diner.of(node)` holds `memory`, `news`, orders and tips. Food is a `DinerDish`, drawn from its `data`. The menu is `data/diner/menu.json`; after changing it run `tools/diner/counter_art.py` and `signs_art.py`, which draw it.
 - `tools/diner/films.py` cuts the films, `tools/diner/cars.py` builds the cars (models of the garage's `GarageCar`), and `tools/audio/diner_<area>.py` makes the sounds and records.
 
+## The Lull
+
+- The jazz club, floor `jazz_club`, level 44. Read `docs/jazz_club.md` before changing it.
+- `python3 tools/floors/jazz_club.py` puts it together from `jazz_<area>.py` beside it: `front`, `bar`, `hall`, `band`, `kitchen`, `gallery`, `camera`, `cellar`, `alley`, `office`, `back`, `booth` and `desk`. Edit those, not the JSON, then run `scripts/generate`. It writes the floor's views too. Scripts are in `game/props/jazz_club/<area>/`.
+- `LullBand.of(node)` is the band. `tools/audio/jazz_club_band.py` arranges and renders the tunes, one recording for each part, all of one length. Tunes must have been published by 1930, and old recordings released by 1925.
+- `Lull.of(node).raided` tells the areas to hide or show the club. It comes again after a load.
+- `jazz_picture` hangs any picture in `data/jazz_club/pictures.json`.
+
 ## Security cameras
 
 - Every floor's cameras are in `data/cameras/<floor>.json` (`data/schema/cameras.schema.json`), at most one for each room, high in a corner. `Cctv` hangs them when the floor loads, so they need no `scripts/generate` and no bake. Leave bathrooms and changing rooms out.

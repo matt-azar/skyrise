@@ -1,0 +1,23 @@
+[gd_scene format=3]
+; built from 792e3303a7fc5f518e698eb87cbdde1b as 631a661a273ea489f41ef07707912b06
+
+[ext_resource type="Material" path="res://art/materials/jazz_brick.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(14, 88)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.03, 3.6, 1)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.03, 3.6, 1)
+
+[node name="JazzCellarCorner" type="StaticBody3D" unique_id=428645487]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.115, 1.8, 0)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.115, 1.8, 0)
+shape = SubResource("box_2")

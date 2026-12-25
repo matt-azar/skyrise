@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 454c9a9133da0a0cba5600f5aafce4a8 as 4796d4d5afe1e8c25c0f6b853b0b8ef7
+
+[ext_resource type="Script" path="res://game/props/jazz_club/hall/stage_curtain.gd" id="ext_1"]
+
+[node name="JazzHallCurtain" type="StaticBody3D" unique_id=1642145290]
+script = ExtResource("ext_1")

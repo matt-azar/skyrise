@@ -89,7 +89,7 @@ def build():
     given = {q["id"] for q in parts["rooms"]}
     parts["rooms"] = [room(*q) for q in ROOMS if q[0] not in given] + parts["rooms"]
     for area, props in kits.items():
-        wprops(f"jazz_{area}", props)
+        wprops(f"jazz_{area}", props, apart=True)
     stop(LEVEL, "The Lull", FLOOR)
     wfloor(FLOOR, LOW, parts["rooms"], parts["walls"], parts["props"], parts["lights"], light_detail=0.8, **more)
     views([{"name": "jazz_shell_arrival", "level": LEVEL, "at": [0, 1.67, 1.8], "yaw": 180, "pitch": -2}, {"name": "jazz_shell_hall", "level": LEVEL, "at": [-17, 1.67, 10.4], "yaw": -90, "pitch": -2},

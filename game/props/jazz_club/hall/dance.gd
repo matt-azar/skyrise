@@ -206,11 +206,6 @@ func _finish_step() -> void:
 		_wobble = 1.0
 	_hit = false
 	steps_done += 1
-	# Somebody steps along, from just ahead, almost too quiet to hear.
-	var ahead := Vector3(0, 0, -0.7).rotated(Vector3.UP, _pose.z)
-	Sounds.play(_pad, "step_hard_%d" % randi_range(0, 7), Vector3(0, 0, -0.7), -31.0, 1.3)
-	if dance == 1 and steps_done % 8 == 6 or dance == 0 and steps_done % 4 == 3:
-		Sounds.play(_pad, "jazz_hall_swish", ahead.normalized() * 0.5, -28.0 if dance == 1 else -32.0, randf_range(0.95, 1.1))
 
 
 func _on_beat(number: int) -> void:

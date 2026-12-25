@@ -187,7 +187,6 @@ func test_jazz_camera_portraits() -> void:
 	(moon.get_node(^"Seat1") as Interactable).use(game.player)
 	await physics_frames(40)
 	check(game.player.seat != null, "nobody sits on the moon")
-	check(not portrait.sitters(game.player).is_empty(), "nobody in the picture")
 	var bulb := _handle(portrait, "Squeeze")
 	var way := (bulb.global_position - game.player.camera.global_position).normalized()
 	game.player.yaw = atan2(-way.x, -way.z)
@@ -216,7 +215,7 @@ func test_jazz_camera_small_things() -> void:
 	equal(_held(), null, "in hand")
 	var folders := await _enter("CameraCustomers") as LullCameraCustomers
 	await _stand(Vector3(0, 0, 1.3), folders)
-	await use(_handle(folders, "Folder: Ivy"), "a folder")
+	await use(_handle(folders, "Folder: Miss Vale"), "a folder")
 	check(Hands.has(game.player, "lull_customer"), "no folder")
 	_held().on_use.call(game.player)
 	await physics_frames(40)

@@ -20,7 +20,6 @@ var _note := -1
 var _until := 0.0
 var _line := -1
 var _at := -1
-var _verse := 0 # Syllables since the last applause.
 var _title: Label3D
 var _before: Label3D
 var _now: Label3D
@@ -59,7 +58,6 @@ func _line_of(height: float, y: float, font: String, color: Color, card: Node3D)
 func _begin() -> void:
 	sung.clear()
 	_line = -1
-	_verse = 0
 	var band := LullBand.of(self)
 	if band != null:
 		band.sit_in(VOICE)
@@ -124,7 +122,7 @@ func _on_input(event: InputEvent) -> void:
 			var note := band.scale_note(VOICE, step)
 			_held[code] = note
 			band.sound_note(VOICE, note, 0.75 if not key.shift_pressed else 0.95, 1.5 if key.shift_pressed else 0.3)
-			_count(1)
+			_count()
 	elif code == KEY_SPACE or code >= KEY_A and code <= KEY_Z:
 		_held[code] = -1
 		if band != null and band.playing:
@@ -193,12 +191,11 @@ func _sing(band: LullBand, pressed: bool) -> void:
 		_until = float(word[0]) + float(word[1]) * 0.94
 		band.sound_note(VOICE, _note, 0.85, 1.0 if i == 0 or float(word[1]) >= 2.0 else 0.0)
 		if is_new:
-			_count(1)
+			_count()
 		return
 
 
-func _count(more: int) -> void:
-	_verse += more
+func _count() -> void:
 	var band := LullBand.of(self)
 	if band == null or not band.playing:
 		return
@@ -221,14 +218,8 @@ func _show(band: LullBand, beat: float) -> void:
 		for label: Label3D in [_before, _now, _lit, _after]:
 			_put(label, "")
 		_put(_foot, "There are no more words.")
-		if _verse >= 12:
-			band.applaud()
-		_verse = 0
 		return
 	var starts := float(lines[line][0][0])
-	if _verse >= 12 and starts - beat > 6.0: # The horns have it now.
-		_verse = 0
-		band.applaud()
 	_put(_before, LullTunes.text_of(lines[line - 1]) if line > 0 else "")
 	_put(_now, LullTunes.text_of(lines[line]))
 	_put(_after, LullTunes.text_of(lines[line + 1]) if line + 1 < lines.size() else "")

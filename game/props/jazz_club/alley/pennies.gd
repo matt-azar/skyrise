@@ -13,7 +13,7 @@ const HINT := "[A] [D]  Aim      Hold [Space]  Swing, then let go to throw      
 const FROM := Vector3(0.12, 0.95, LINE + 0.12)
 const WALL := 0.004
 const LEANING := 0.0
-const BOARD: Array[Array] = [["Ivy", 0.25], ["Hatch", 0.625], ["Smoke", 1.125], ["Otis", 2.5]]
+const BOARD: Array[Array] = [["Pearl", 0.25], ["Hatch", 0.625], ["Smoke", 1.125], ["Otis", 2.5]]
 
 
 class Penny extends RefCounted:

@@ -25,7 +25,7 @@ func setup_disc(new_disc: Dictionary, old: bool) -> void:
 		_takes[String(VOICE)] = sung
 
 
-func play() -> void:
+func play(_from := 0.0) -> void:
 	_levels.clear()
 	_move = 0
 	super()

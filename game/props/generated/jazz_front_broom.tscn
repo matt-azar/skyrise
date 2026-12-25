@@ -1,0 +1,23 @@
+[gd_scene format=3]
+; built from ea2144a5fa8ef7dac786871d409ac1ea as f7a5f5478354bde431f50bf71620d4b5
+
+[ext_resource type="Script" path="res://game/props/jazz_club/front/broom.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_bfa7e756f9"]
+resource_name = "#2b2a2b r0.55 m0.6"
+albedo_color = Color(0.16862746, 0.16470589, 0.16862746, 1)
+metallic = 0.6
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(5, 7)
+material = SubResource("paint_bfa7e756f9")
+add_uv2 = true
+size = Vector3(0.089999996, 0.03, 0.02)
+
+[node name="JazzFrontBroom" type="StaticBody3D" unique_id=987695803]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.415, 0.01)
+mesh = SubResource("box_1")

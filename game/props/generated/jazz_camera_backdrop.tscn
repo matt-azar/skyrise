@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 7b9b78f3f3ea2ad807fd261a8fdada2b as fa73e3f124878b6610f628e5f812e92e
+
+[ext_resource type="Script" path="res://game/props/jazz_club/camera/backdrop.gd" id="ext_1"]
+
+[node name="JazzCameraBackdrop" type="StaticBody3D" unique_id=1079937250]
+script = ExtResource("ext_1")
