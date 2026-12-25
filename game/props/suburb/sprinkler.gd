@@ -20,28 +20,25 @@ var _wet := 0.0
 
 
 func _ready() -> void:
-	cylinder(0.09, 0.02, Vector3(0, 0.02, 0), "#3a7a55 r0.4")
-	cylinder(0.016, 0.16, Vector3(0, 0.1, 0), "brass")
+	part(SuburbKit.mesh("street/lawn", "sprinkler"), Vector3.ZERO)
 	_head = pivot(Vector3(0, 0.19, 0))
-	rounded(Vector3(0.035, 0.03, 0.16), 0.01, Vector3.ZERO, "brass", _head)
+	part(SuburbKit.mesh("street/lawn", "sprinkler_head"), Vector3.ZERO, _head)
 	var hose: Array[Vector3] = []
 	var flat := Vector3(tap_at.x, 0, tap_at.z)
-	for i: int in 25:
-		var t := i / 24.0
+	for i: int in 49:
+		var t := i / 48.0
 		hose.append(flat * t + flat.cross(Vector3.UP).normalized() * sin(t * TAU) * 0.35 + Vector3(0, 0.025, 0))
 	tube(hose, 0.012, "#3f8a5c r0.5")
-	tube([flat + Vector3(0, 0.02, 0), flat + Vector3(0, tap_at.y - 0.1, 0)], 0.012, "#3f8a5c r0.5")
+	tube([flat + Vector3(0, 0.02, 0) + Basis(Vector3.UP, deg_to_rad(tap_yaw)) * Vector3(0, 0, 0.035), flat + Vector3(0, tap_at.y - 0.1, 0) + Basis(Vector3.UP, deg_to_rad(tap_yaw)) * Vector3(0, 0, 0.035)], 0.012, "#3f8a5c r0.5")
 	for i: int in 2:
 		_water.append(_jet(PI * i))
 	_hiss = loop("loop_suburb_sprinkler", Vector3(0, 0.2, 0), -9.0, 18.0)
 	var timer := pivot(tap_at)
 	timer.rotation.y = deg_to_rad(tap_yaw)
-	rounded(Vector3(0.13, 0.17, 0.07), 0.015, Vector3(0, 0, 0.035), "#e8e4d6 r0.4", timer)
+	part(SuburbKit.mesh("street/lawn", "timer"), Vector3.ZERO, timer)
 	_dial = pivot(Vector3(0, 0.01, 0.075), timer)
-	var face := cylinder(0.045, 0.016, Vector3.ZERO, "#3a7a55 r0.4", _dial)
-	face.rotation.x = PI / 2.0
-	box(Vector3(0.008, 0.045, 0.01), Vector3(0, 0.018, 0.01), "#f4f0e4 r0.4", _dial)
-	words("LAWN", 0.016, Vector3(0, -0.062, 0.071), Color("#2b2d33"), "sign", timer)
+	part(SuburbKit.mesh("street/lawn", "timer_dial"), Vector3.ZERO, _dial)
+	words("LAWN", 0.016, Vector3(0, -0.062, 0.0715), Color("#2b2d33"), "sign", timer)
 	_handle = handle("Wind the sprinkler timer", Vector3(0.2, 0.24, 0.12), Vector3(0, 0, 0.05), func(_player: Player) -> void:
 		if left > 0.0:
 			stop()

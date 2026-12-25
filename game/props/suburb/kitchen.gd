@@ -40,6 +40,11 @@ func _ready() -> void:
 
 
 func _after_restore() -> void:
+	var oven := get_parent().get_node_or_null(NodePath(house.to_upper() + "Oven")) as SuburbCupboard
+	if oven != null:
+		for towel: Node3D in [_even[3], _odd[3]]:
+			towel.reparent(oven.leaf(), false)
+			towel.position = -oven.leaf().position
 	show_things()
 
 
@@ -94,13 +99,12 @@ func _make_stove() -> void:
 		coil.emission = Color("#ff4a18")
 		coil.emission_energy_multiplier = 0.0
 		var spiral: Array[Vector3] = []
-		for k: int in 50:
-			spiral.append(Vector3(cos(k * 0.4), 0, sin(k * 0.4)) * (0.02 + 0.0017 * k) + Vector3(x, 0.925, 0.12))
-		tube(spiral, 0.005, "#2a2826").material_override = coil
+		for k: int in 64:
+			spiral.append(Vector3(cos(k * 0.45), 0, sin(k * 0.45)) * (0.014 + 0.0013 * k) + Vector3(x, 0.926, 0.12))
+		tube(spiral, 0.0055, "#2a2826").material_override = coil
 		_coils.append(coil)
-		var knob := pivot(Vector3(x, 0.8, 0.315))
-		cylinder(0.022, 0.025, Vector3(0, 0, 0.01), "#22242a r0.4", knob).rotation.x = PI / 2.0
-		box(Vector3(0.006, 0.036, 0.008), Vector3(0, 0, 0.024), "#e8e4d6 r0.4", knob)
+		var knob := pivot(Vector3(x, 0.8, 0.308))
+		part(SuburbKit.mesh("kitchen/things", "knob"), Vector3.ZERO, knob)
 		var made := handle("Turn on the burner", Vector3(0.1, 0.09, 0.08), Vector3(0, 0, 0.02), func(_player: Player) -> void:
 			_lit[i] = not _lit[i]
 			sound("suburb_key", Vector3(x, 0.8, 0.3), -12.0, 1.3)
@@ -131,36 +135,25 @@ func _make_stove() -> void:
 
 func _make_things() -> void:
 	# The clock: ten past eight, or a quarter to.
-	cylinder(0.13, 0.03, Vector3(-0.45, 2.02, -0.28), "#b5483c r0.4").rotation.x = PI / 2.0
-	cylinder(0.112, 0.004, Vector3(-0.45, 2.02, -0.263), "#f6f1e2 r0.5").rotation.x = PI / 2.0
-	for i: int in 12:
-		var a := TAU * i / 12.0
-		box(Vector3(0.005, 0.016, 0.003), Vector3(-0.45 + sin(a) * 0.098, 2.02 + cos(a) * 0.098, -0.259), "#2b2d33 r0.5").rotation.z = -a
+	part(SuburbKit.mesh("kitchen/things", "clock"), Vector3(-0.45, 2.02, -0.279))
 	for pair: Array in [[_even[0], 245.0, 60.0], [_odd[0], 232.5, 270.0]]:
 		for hand: Array in [[pair[1], 0.055, 0.008], [pair[2], 0.085, 0.005]]:
-			var arm := pivot(Vector3(-0.45, 2.02, -0.257), pair[0])
+			var arm := pivot(Vector3(-0.45, 2.02, -0.2725), pair[0])
 			arm.rotation.z = -deg_to_rad(hand[0])
 			box(Vector3(hand[2], hand[1], 0.003), Vector3(0, float(hand[1]) / 2.0, 0), "#2b2d33 r0.5", arm)
 	# The kettle, on one burner or the other.
 	for i: int in 2:
 		var kettle := pivot(Vector3(0.14 + 0.32 * i, 0.93, 0.12))
-		lathe([Vector2(0, 0), Vector2(0.075, 0), Vector2(0.092, 0.03), Vector2(0.075, 0.1), Vector2(0.03, 0.13), Vector2(0, 0.135)], Vector3.ZERO, "#5f9a8c r0.25 m0.1", kettle)
-		tube([Vector3(-0.07, 0.09, 0), Vector3(-0.05, 0.19, 0), Vector3(0.05, 0.19, 0), Vector3(0.07, 0.09, 0)], 0.008, "#22242a r0.5", kettle)
-		tube([Vector3(0, 0.06, 0.07), Vector3(0, 0.1, 0.12), Vector3(0, 0.125, 0.135)], 0.012, "#5f9a8c r0.25 m0.1", kettle)
+		part(SuburbKit.mesh("kitchen/things", "kettle"), Vector3.ZERO, kettle)
+		kettle.rotation.y = 0.5
 		_kettle_at.append(kettle)
 	# Fruit: four apples, or three and a lemon.
-	lathe([Vector2(0.05, 0), Vector2(0.055, 0.012), Vector2(0.14, 0.07), Vector2(0.135, 0.075), Vector2(0.05, 0.02), Vector2(0, 0.02)], Vector3(-0.78, 0.92, 0.05), "#e8e4d6 r0.3")
-	for i: int in 4:
-		var at := Vector3(-0.78, 0.985, 0.05) + Vector3(cos(i * PI / 2.0), 0.0, sin(i * PI / 2.0)) * 0.055
-		if i > 0:
-			ball(0.037, at, "#b5382c r0.3")
-			tube([at + Vector3(0, 0.03, 0), at + Vector3(0.004, 0.047, 0)], 0.002, "#4a3a28 r0.8")
-	ball(0.037, Vector3(-0.725, 0.985, 0.05), "#b5382c r0.3", _even[2])
-	ball(0.034, Vector3(-0.725, 0.985, 0.05), "#ecd04a r0.4", _odd[2]).scale = Vector3(1, 0.9, 1.25)
-	# The towel over the oven rail.
-	for pair: Array in [[_even[3], "#6f93b5 r0.95"], [_odd[3], "#b5564a r0.95"]]:
-		box(Vector3(0.2, 0.3, 0.012), Vector3(0.3, 0.56, 0.352), pair[1], pair[0])
-		box(Vector3(0.2, 0.03, 0.013), Vector3(0.3, 0.46, 0.353), "#efe9dc r0.95", pair[0])
+	part(SuburbKit.mesh("kitchen/things", "fruit"), Vector3(-0.78, 0.92, 0.05))
+	part(SuburbKit.mesh("kitchen/things", "apple"), Vector3(-0.78, 0.92, 0.05), _even[2])
+	part(SuburbKit.mesh("kitchen/things", "lemon"), Vector3(-0.78, 0.92, 0.05), _odd[2])
+	# The towel over the oven's rail. It goes down with the door.
+	part(SuburbKit.mesh("kitchen/things", "towel_blue"), Vector3(0.31, 0.42, 0.312), _even[3])
+	part(SuburbKit.mesh("kitchen/things", "towel_red"), Vector3(0.31, 0.42, 0.312), _odd[3])
 	# The calendar. October, or November.
 	for pair: Array in [[_even[4], "OCTOBER", "#8fa67c"], [_odd[4], "NOVEMBER", "#c98a7d"]]:
 		box(Vector3(0.24, 0.17, 0.004), Vector3(-1.02, 1.62, -0.296), String(pair[2]) + " r0.7", pair[0])
@@ -172,11 +165,11 @@ func _make_things() -> void:
 	for i: int in 5:
 		var parent: Node3D = self if i < 4 else _odd[5]
 		var x := -0.95 + 0.11 * i
-		lathe([Vector2(0.034, 0), Vector2(0.036, 0.075), Vector2(0.032, 0.075), Vector2(0.03, 0.006), Vector2(0, 0.006)], Vector3(x, 1.19, -0.2), "#a9c0d9 r0.3", parent)
-		tube([Vector3(x, 1.265, -0.2), Vector3(x, 1.285, -0.2), Vector3(x, 1.29, -0.29)], 0.003, "brass", parent)
+		part(SuburbKit.mesh("kitchen/things", "mug"), Vector3(x, 1.19, -0.2), parent).rotation.y = -PI / 2.0
+		tube([Vector3(x, 1.262, -0.243), Vector3(x, 1.247, -0.25), Vector3(x, 1.25, -0.262), Vector3(x, 1.275, -0.268), Vector3(x, 1.28, -0.29)], 0.0028, "brass", parent)
 	# Letters on the fridge.
 	for pair: Array in [[_even[6], "MILK EGGS"], [_odd[6], "EGGS MILK"]]:
 		for i: int in String(pair[1]).length():
 			if String(pair[1])[i] != " ":
-				var letter := words(String(pair[1])[i], 0.055, Vector3(1.29 + 0.062 * (i % 5), 1.42 - 0.08 * (i / 5), 0.358), Color(["#b5382c", "#d8a824", "#4d7ab5", "#5b9a55"][(i * 3) % 4]), "round", pair[0])
+				var letter := words(String(pair[1])[i], 0.055, Vector3(1.29 + 0.062 * (i % 5), 1.42 - 0.08 * (i / 5), 0.3795), Color(["#b5382c", "#d8a824", "#4d7ab5", "#5b9a55"][(i * 3) % 4]), "round", pair[0])
 				letter.rotation.z = sin(i * 2.7) * 0.18

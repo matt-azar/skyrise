@@ -4166,3 +4166,36 @@ art/models/reststop_switches/,Made by tools/reststop/models/office.py,Made for S
 art/models/reststop_table/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
 art/models/reststop_tv/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
 art/models/reststop_wall_lamp/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/suburb_bathroom/bathroom.glb,"A toilet, basin, bath, linen closet, medicine cabinet and faucets, made by tools/suburb/models/bathroom.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_bathroom/telephone.glb,"A wall telephone, made by tools/suburb/models/bathroom.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_doors/casing.glb,"Door casings, made by tools/suburb/models/doors.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_doors/front.glb,"A front door and a doorbell, made by tools/suburb/models/doors.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_doors/room.glb,"A room door, made by tools/suburb/models/doors.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_furniture/beds.glb,"Two beds, made by tools/suburb/models/furniture.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_furniture/chests.glb,"Chests of drawers, made by tools/suburb/models/furniture.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_furniture/seats.glb,"A sofa, an armchair and a chair, made by tools/suburb/models/furniture.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_furniture/small.glb,"A television, a picture, a rug and light fittings, made by tools/suburb/models/furniture.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_furniture/tables.glb,"Tables, made by tools/suburb/models/furniture.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_furniture/wardrobe.glb,"A wardrobe with clothes, made by tools/suburb/models/furniture.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_kitchen/fronts.glb,"Cupboard doors, made by tools/suburb/models/kitchen.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_kitchen/kitchen.glb,"A kitchen counter, stove and refrigerator, made by tools/suburb/models/kitchen.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_kitchen/things.glb,"Things on a kitchen counter, made by tools/suburb/models/kitchen.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_outside/fences.glb,"Fences and sandbags, made by tools/suburb/models/outside.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_outside/garage.glb,"A garage door, made by tools/suburb/models/outside.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_outside/shell.glb,"A house's porch, gutters and trim, made by tools/suburb/models/outside.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_outside/windows.glb,"Windows and shutters, made by tools/suburb/models/outside.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_street/lantern.glb,"Street lamps, made by tools/suburb/models/street.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_street/lawn.glb,"A clothesline, a sprinkler, a lemonade stand and a sawhorse, made by tools/suburb/models/street.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_street/lemonade.glb,"A pitcher, a jar and a paper cup, made by tools/suburb/models/street.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_street/mailbox.glb,"A mailbox, made by tools/suburb/models/street.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_street/mower.glb,"A lawn mower, made by tools/suburb/models/street.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_street/signs.glb,"Sign boards, made by tools/suburb/models/street.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_street/tree.glb,"A tree's trunk, made by tools/suburb/models/street.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_street/tricycle.glb,"A tricycle, made by tools/suburb/models/street.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_street/yard.glb,"Swings and a doghouse, made by tools/suburb/models/street.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_things/bench.glb,"A workbench and what is in its drawers, made by tools/suburb/models/things.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_things/boxes.glb,"Moving boxes and an alarm clock, made by tools/suburb/models/things.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_things/desk.glb,"A tape recorder and a radio, made by tools/suburb/models/things.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_things/dinner.glb,"A dinner for four, made by tools/suburb/models/things.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_things/model.glb,"A model of the street, made by tools/suburb/models/things.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_things/sky.glb,"A switch desk and a truck on a rail, made by tools/suburb/models/things.py",Made for Skyrise,Skyrise,Own work
