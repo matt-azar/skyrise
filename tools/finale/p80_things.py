@@ -321,15 +321,16 @@ def tambourine(body):
 
 
 def boulder(seed, at, size):
-    ball = trimesh.creation.icosphere(5, 1.0)
+    """A stone broken out of the cliff: flat faces with worn edges, and a crack or two."""
+    ball = trimesh.creation.icosphere(6, 1.0)
     p = ball.vertices.copy()
-    ways = unit(np.random.default_rng(seed).normal(size=(15, 3)))
-    r = np.full(len(p), 1.08)
-    for i, w in enumerate(ways): # Broken faces, each at another depth.
-        r = np.minimum(r, (0.60 + 0.30 * ((i * 7) % 5) / 5) / np.maximum(p @ w, 0.05))
+    ways = unit(np.random.default_rng(seed).normal(size=(17, 3)))
+    faces = np.stack([(0.62 + 0.30 * ((i * 7) % 5) / 5) / np.maximum(p @ w, 0.05) for i, w in enumerate(ways)] + [np.full(len(p), 1.08)])
+    r = -np.log(np.exp(-faces * 38).sum(0)) / 38 # The nearest of them, with the edges between worn round.
     p = p * r[:, None]
-    beds = np.sin((p[:, 1] + p[:, 0] * 0.3) * 21 + 3 * noise(p + seed, 0.8, seed + 2, 2)) # Its layers.
-    p *= (1 + 0.09 * noise(p + seed * 3, 0.55, seed, 4) + 0.012 * beds)[:, None]
+    chips = np.maximum(noise(p + seed * 5, 0.30, seed + 4, 3) - 0.25, 0) * 0.16
+    cracks = np.minimum(np.abs(noise(p * [0.6, 1.5, 0.8] + seed, 0.9, seed + 2, 2)) / 0.035, 1)
+    p *= (1 + 0.035 * noise(p + seed * 3, 0.5, seed, 4) - chips - 0.045 * (1 - cracks) ** 2)[:, None]
     return trimesh.Trimesh(p * size + np.asarray(at), ball.faces, process=False)
 
 
