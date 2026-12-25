@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 6ee554a20d9af099f47096d053cdbd98 as 8e1d6263a754364f3257722a73035499
+
+[ext_resource type="Script" path="res://game/props/finale/paradiso/d90_sundial.gd" id="ext_1"]
+
+[node name="D90Sundial" type="StaticBody3D" unique_id=1146559505]
+script = ExtResource("ext_1")

@@ -1,0 +1,37 @@
+"""90, the Sun: a clock as large as a cathedral, with twenty-four lamps in two rings."""
+import math
+
+from finale_kit import *
+
+HERE = "res://game/props/finale/paradiso/"
+WALK = 2.1 # The height of the walk round the lamps.
+
+
+def on(degrees, out):
+    """Round the hall from the south, positive to the east, as D90Hall counts."""
+    a = math.radians(degrees)
+    return math.sin(a) * out, math.cos(a) * out
+
+
+def stand(id, kind, degrees, out, y=WALK, **more):
+    """Something that faces the middle."""
+    x, z = on(degrees, out)
+    return P(id, kind, x, z, (degrees + 180) % 360, y, **more)
+
+
+def build():
+    ground = look(90, [], above=("#33457f", 0.55), below=("#4a2f18", 0.30), key_a={"at": [0, 30, 0], "reach": 75, "color": "#ffc983", "energy": 0.25},
+                  key_b={"at": [0, 20, -22], "reach": 70, "color": "#ffb45c", "energy": 0.35}, fog={"color": "#1a2450", "density": 0.006, "energy": 0.5}, air="#0c1430", glow=0.45)
+
+    def seen(name, degrees, out, yaw, pitch, y=WALK, eye=1.67, **more):
+        return (name, on(degrees, out), yaw, pitch, y + eye, more)
+    done = {"done": True}
+    looks(90, seen("start", 0, 38.0, 0, 7), seen("statue", 0, 4.6, 0, 6, 0.0), seen("lamp", 188, 7.4, 6, 12, 0.0), seen("lamp_near", 194, 8.9, -8, -10, 0.0), seen("outer", 168, 15.8, 28, 14, 0.9), seen("wall", 60, 28, -62, 14),
+          seen("works", 104, 30, -90, 8), seen("door", 180, 21, 0, 10, 0.9), seen("floor", 20, 25.5, 12, -30), seen("up", 0, 4, 0, 62, 0.0),
+          seen("start_done", 0, 38.0, 0, 7, **done), seen("middle_done", 0, 8, 0, 14, 0.0, **done), seen("lamp_done", 188, 7.4, 6, 12, 0.0, **done), seen("door_done", 180, 21, 0, 10, 0.9, **done), seen("wall_done", 60, 28, -62, 14, **done),
+          seen("works_done", 104, 30, -90, 8, **done), seen("up_done", 0, 4, 0, 62, 0.0, **done), seen("back_done", 180, 25, 180, 8, **done), seen("east_done", -60, 34, 100 - 180, 8, **done),
+          seen("planetary", 49, 28.6, -130, -14), seen("bell", -33, 28.5, 120, 4), seen("basin", 98, 30.4, -100, -24), seen("sundial", -92, 29.2, 95, -30), seen("desk", 214, 30.4, 34, -25), seen("canto", 13, 30.4, -165, -4))
+    finds = [stand("planetary", "d90_planetary", 50, 30.4), stand("bell", "d90_bell", -34, 32), stand("basin", "d90_basin", 100, 32), stand("sundial", "d90_sundial", -94, 30.6), stand("desk", "d90_desk", 215, 32)]
+    cantos = [stand(f"canto_{n}", "finale_canto", a, r, part="paradiso", canto=n) for n, a, r in ((10, 14, 33), (11, 76, 34), (12, 134, 33), (13, 240, 33), (14, 298, 34))]
+    kinds = {f"d90_{kind}": {"script": HERE + f"d90_{kind}.gd", "boxes": []} for kind in ("hall", "sharing", "planetary", "bell", "basin", "sundial", "desk")}
+    level(90, 52, [], [], [ground, P("hall", "d90_hall", 0, 0), P("act", "d90_sharing", 0, 0), gate(90, -1, (0, 39.2), 180, WALK), gate(90, 1, (0, -29.75), 0, WALK), *finds, *cantos], [], kinds=kinds)
