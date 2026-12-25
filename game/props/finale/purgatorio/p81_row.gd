@@ -8,6 +8,9 @@ const PEOPLE := preload("res://game/props/finale/purgatorio/p81_people.gdshader"
 const WIRE := preload("res://game/props/finale/purgatorio/p81_wire.gdshader")
 const SOUL := preload("res://game/props/finale/purgatorio/p81_soul.gdshader")
 const GRASS := preload("res://game/props/finale/purgatorio/p81_grass.gdshader")
+const PINE := preload("res://game/props/finale/purgatorio/p81_pine.gdshader")
+const TREE := "res://art/models/finale_rock/p81_pine.glb"
+const PINES: Array[Vector4] = [Vector4(7.3, 5.9, 12.0, 1.0), Vector4(4.6, 30.5, -25.0, 0.8), Vector4(3.7, -44.8, 30.0, 1.15)] # x, z, yaw, size.
 const ROCK := "res://art/textures/deep_rock/%s.jpg"
 const NEAR := 15.0 # Meters, for the finer figures.
 const FAR := 120.0
@@ -18,6 +21,7 @@ var _stone := ShaderMaterial.new()
 var _wire := ShaderMaterial.new()
 var _soul := ShaderMaterial.new()
 var _palm_light := ShaderMaterial.new()
+var _pine := ShaderMaterial.new()
 var _grass := ShaderMaterial.new()
 var _palm: MeshInstance3D
 var _palm_stone := ShaderMaterial.new()
@@ -52,6 +56,7 @@ func _ready() -> void:
 	var many := _many(flame, flames, _soul)
 	many.custom_aabb = AABB(Vector3(-20, -2, -60), Vector3(40, 10, 120))
 	_grow(plan.tufts)
+	_plant()
 
 
 ## After every prop is there, so that the eyes are too.
@@ -70,6 +75,7 @@ func shine(amount: float) -> void:
 		material.set_shader_parameter(&"rim", lerpf(0.12, 0.35, amount))
 	_wire.set_shader_parameter(&"shine", clampf((amount - 0.35) / 0.6, 0.0, 1.0))
 	_grass.set_shader_parameter(&"sunlit", amount)
+	_pine.set_shader_parameter(&"sunlit", amount)
 
 
 func capture() -> Dictionary:
@@ -186,6 +192,26 @@ func _grow(tufts: Array) -> void:
 		places.assign(spots[key])
 		var node := _many(mesh, places, _grass)
 		node.visibility_range_end = 48.0
+
+
+func _plant() -> void:
+	_pine.shader = PINE
+	var bark := FinaleFigures.stone(Color("#6f665f"), 0.9)
+	var model := (load(TREE) as PackedScene).instantiate()
+	for place: Vector4 in PINES:
+		var tree := pivot(Vector3(place.x, -0.05, place.y))
+		tree.rotation.y = deg_to_rad(place.z)
+		tree.scale = Vector3.ONE * place.w
+		part((model.get_node(^"part_trunk") as MeshInstance3D).mesh, Vector3.ZERO, tree).material_override = bark
+		part((model.get_node(^"part_needles") as MeshInstance3D).mesh, Vector3.ZERO, tree).material_override = _pine
+		var solid := CollisionShape3D.new()
+		var shape := CylinderShape3D.new()
+		shape.radius = 0.2
+		shape.height = 2.0
+		solid.shape = shape
+		solid.position = tree.position + Vector3.UP
+		add_child(solid)
+	model.free()
 
 
 ## A few thin blades, some with a seed head.
