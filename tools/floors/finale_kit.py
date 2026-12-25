@@ -87,6 +87,12 @@ def look(number, models, above, below, key_a=None, key_b=None, fog=None, air="#0
     return P("ground", "finale_ground", 0, 0)
 
 
+def heavens():
+    """The sky and sea of Purgatorio, right after `look()`'s prop. Their values are `look(..., heavens={...})`,
+    listed at the top of game/props/finale/purgatorio/purgatorio_sky.gdshaderinc and purgatorio_sea.gdshader."""
+    return P("heavens", "purgatorio_heavens", 0, 0)
+
+
 def looks(number, *views_):
     """The pictures of a level: (name, (x, z), yaw, pitch, eye height or None, more). Yaw 0 looks north, 90 west."""
     made = []

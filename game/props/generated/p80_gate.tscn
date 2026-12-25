@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 3454384921164ac017a258b225bcc4b2 as 83a61c8c90241e506c1daa2bb7a647f0
+
+[ext_resource type="Script" path="res://game/props/finale/purgatorio/p80_gate.gd" id="ext_1"]
+
+[node name="P80Gate" type="StaticBody3D" unique_id=1881829869]
+script = ExtResource("ext_1")

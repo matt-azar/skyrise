@@ -1,0 +1,38 @@
+{
+	"models": [],
+	"above": [
+		"#33457f",
+		0.55
+	],
+	"below": [
+		"#4a2f18",
+		0.3
+	],
+	"air": "#0c1430",
+	"glow": 0.45,
+	"key_a": {
+		"at": [
+			0,
+			30,
+			0
+		],
+		"reach": 75,
+		"color": "#ffc983",
+		"energy": 0.25
+	},
+	"key_b": {
+		"at": [
+			0,
+			20,
+			-22
+		],
+		"reach": 70,
+		"color": "#ffb45c",
+		"energy": 0.35
+	},
+	"fog": {
+		"color": "#1a2450",
+		"density": 0.006,
+		"energy": 0.5
+	}
+}

@@ -11,22 +11,13 @@ var _pairs: Array[Node3D] = []
 func _ready() -> void:
 	for i: int in SIZES.size():
 		var pair := pivot(Vector3(-0.45 + i * 0.3, 0.005, 0.2))
-		for side: float in [-1.0, 1.0]:
-			_boot(pair, Vector3(side * 0.055 * SIZES[i], 0, 0), SIZES[i], "#15110f r0.4" if i != 2 else "#3a2418 r0.55")
-		HauntedJoin.merge(pair)
+		var boots := art_model("haunted_boots", Vector3.ZERO, pair)
+		boots.scale = Vector3.ONE * SIZES[i]
+		dye(pair, "leather", Color("2a2422") if i != 2 else Color("6a4630"))
 		pair.rotation.y = PI
 		_pairs.append(pair)
 	handle("Straighten the boots", Vector3(1.2, 0.26, 0.3), Vector3(0, 0.14, 0.2), func(_by: Player) -> void: straighten())
 	HauntedHouse.behind_back(self, 330.0, Vector3(0, 0.3, 0.3), turn_around)
-
-
-## Toes toward +Z.
-func _boot(parent: Node3D, at: Vector3, size: float, leather: String) -> void:
-	var shaft := part(HauntedShapes.lathe(PackedVector2Array([Vector2(0.034, 0.02), Vector2(0.036, 0.06), Vector2(0.034, 0.1), Vector2(0.044, 0.2), Vector2(0.046, 0.25), Vector2(0.042, 0.25), Vector2(0.03, 0.12), Vector2(0, 0.1)]), Blocks.material(leather), 14, Vector2(1.0, 1.15)), at + Vector3(0, 0, -0.05 * size), parent)
-	shaft.scale = Vector3.ONE * size
-	part(HauntedShapes.sphere(Vector3(0.078, 0.085, 0.2) * size, Blocks.material(leather), 14), at + Vector3(0, 0.048, 0.025) * size, parent)
-	rounded(Vector3(0.076, 0.016, 0.2) * size, 0.006, at + Vector3(0, 0.01, 0.022) * size, "#0a0807 r0.8", parent)
-	rounded(Vector3(0.066, 0.03, 0.06) * size, 0.006, at + Vector3(0, 0.015, -0.058) * size, "#0a0807 r0.8", parent)
 
 
 func turn_around() -> void:

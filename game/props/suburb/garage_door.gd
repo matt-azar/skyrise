@@ -20,15 +20,13 @@ var _handles: Array[Interactable] = []
 
 func _ready() -> void:
 	remember()
-	var tall := HIGH / ROWS
 	for i: int in ROWS:
 		var row := pivot(Vector3.ZERO)
-		rounded(Vector3(WIDE, tall - 0.008, 0.035), 0.006, Vector3(0, 0, 0), "#f3f0e7 r0.45", row)
-		for k: int in 4:
-			rounded(Vector3(WIDE / 4.0 - 0.12, tall - 0.16, 0.012), 0.005, Vector3((k - 1.5) * WIDE / 4.0, 0, 0.018), "#e6e2d6 r0.45" if i < 3 else "#39424e r0.1", row)
+		part(SuburbKit.mesh("outside/garage", "row" if i < 3 else "row_glazed"), Vector3.ZERO, row)
+		if i == 0:
+			part(SuburbKit.mesh("outside/garage", "pull"), Vector3(0, -0.02, 0), row)
 		_rows.append(row)
-	for side: float in [-1.0, 1.0]:
-		tube([Vector3(side * (WIDE / 2 - 0.02), 0, -0.09), Vector3(side * (WIDE / 2 - 0.02), HIGH - 0.05, -0.09), Vector3(side * (WIDE / 2 - 0.02), HIGH + 0.14, -0.3), Vector3(side * (WIDE / 2 - 0.02), HIGH + 0.16, -2.5)], 0.014, "#9a9ea2 r0.4 m0.7")
+	part(SuburbKit.mesh("outside/garage", "track"), Vector3.ZERO)
 	_wall = AnimatableBody3D.new()
 	_wall.sync_to_physics = false
 	Blocks.add_shape(_wall, "Shape", Vector3(WIDE, HIGH, 0.08), Vector3(0, HIGH / 2, -0.05))

@@ -14,10 +14,8 @@ var taken := 0
 
 func _ready() -> void:
 	remember()
-	part(SchoolKit.picture("sign_lost", Vector2(0.3, 0.3)), Vector3(0, 0.24, 0.212))
-	var heap := pivot(Vector3(0, 0.31, 0))
-	for i: int in 9: # Coats, mostly.
-		rounded(Vector3(0.26, 0.09, 0.2), 0.04, Vector3(sin(i * 2.1) * 0.14, sin(i * 5.0) * 0.03, cos(i * 1.7) * 0.07), ["#b23a2c r1", "#2f5f86 r1", "#c8923a r1", "#3f6555 r1", "#8a5a7a r1"][i % 5], heap).rotation = Vector3(sin(i) * 0.3, i * 1.3, cos(i * 3.0) * 0.3)
+	part(SchoolKit.picture("sign_lost", Vector2(0.3, 0.3)), Vector3(0, 0.2, 0.212))
+	part(SchoolKit.shape("things/things", "Coats"), Vector3.ZERO)
 	handle("Rummage", Vector3(0.62, 0.3, 0.44), Vector3(0, 0.38, 0), func(player: Player) -> void:
 		sound("school_rummage", Vector3(0, 0.35, 0), -7.0)
 		var right := Hands.has(self, "school_mitten")

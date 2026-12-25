@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from e9c30d077af6c2d5e6a18744aec5acd8 as 445849e6caae17e4fdcd622025480444
+
+[ext_resource type="Script" path="res://game/props/finale/purgatorio/p86_garden.gd" id="ext_1"]
+
+[node name="P86Garden" type="StaticBody3D" unique_id=1919614499]
+script = ExtResource("ext_1")

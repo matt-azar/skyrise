@@ -5,8 +5,7 @@ const LEVEL := 45
 
 
 func _open_floor() -> void:
-	await start_game()
-	await game.floors.load_floor(LEVEL)
+	await start_on(LEVEL)
 	await physics_frames(3)
 
 

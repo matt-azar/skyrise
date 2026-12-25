@@ -71,12 +71,12 @@ def souffle_bench():
     parts = bench(2.6, 0.75, 4)
     parts += bowl(0.13, 0.1, -0.47, top, 0.02, CHINA, "#efcf74 r0.4") # The base, made this morning.
     parts += [tube([[0, 0.06, 0], [0.1, 0.16, 0.02], [0.17, 0.23, 0.03]], 0.008, WOODEN, -0.47, top, 0.02, sides=6)]
-    parts += [sph(0.045, 0.058, 0.045, -0.9 + 0.055 * (i % 4), top + 0.012 + 0.02 * (i // 4), -0.12 + 0.05 * (i // 4), "#ead2b2 r0.6", sides=12) for i in range(8)] + [b(0.3, 0.02, 0.18, -0.82, top, -0.1, WOODEN, r=0.008)]
+    parts += [b(0.3, 0.02, 0.18, -0.82, top, -0.1, WOODEN, r=0.008)]
     parts += [b(0.13, 0.008, 0.2, -0.86, top, 0.2, CHINA, r=0.004), b(0.06, 0.035, 0.11, -0.86, top + 0.008, 0.2, "#f2d880 r0.5", r=0.008)] # Butter.
     parts += [*jar(0.86, top, -0.22, SUGAR), *jar(0.99, top, -0.2, FLOUR, 0.22), *jar(1.13, top, -0.22, "#6b4a2e r0.8", 0.14)]
     parts += [lathe([[0.066, 0], [0.074, 0.002], [0.075, 0.062], [0.079, 0.066], [0.068, 0.066], [0.066, 0.01], [0, 0.01]], 0.8 + 0.17 * (i % 2), top + 0.067 * (i // 2), 0.12, CHINA, sides=24) for i in range(4)]
     parts += [lathe([[0, 0], [0.1, 0], [0.105, 0.012], [0.1, 0.024], [0, 0.024]], 0, top, 0.06, "#e8e0d0 r0.9", sides=24)] # A cloth ring keeps the bowl still.
-    return prop(parts, merge=True, lods=True, script="restaurant/pastry/souffle")
+    return prop(parts, merge=True, lods=True, script="restaurant/pastry/souffle", models=[model("food_eggs", -0.82, TOP + 0.035, -0.1, 0, 0.95)])
 
 
 def sugar_bench():
@@ -193,9 +193,8 @@ def icebox():
     parts += [b(0.52, 0.3, 0.36, 0, 1.01, -0.04, "#d9eef2 r0.08 a0.7", r=0.03)]
     parts += [b(0.18, 0.05, 0.09, -0.24 + 0.03 * i, 0.56 + 0.05 * i, -0.05, "#f2d880 r0.5", r=0.008) for i in range(3)]
     parts += [lathe([[0, 0], [0.05, 0], [0.055, 0.01], [0.055, 0.14], [0.03, 0.19], [0.033, 0.21], [0, 0.21]], 0.12 + 0.13 * i, 0.56, -0.05, "#f4efe2 r0.2", sides=14) for i in range(2)]
-    parts += [sph(0.05, 0.065, 0.05, -0.3 + 0.06 * i, 0.12, 0.05 * (i % 3), "#ead2b2 r0.6", sides=10) for i in range(9)]
     parts += [hit(0.9, 0.12, 0.62, 0, 0, 0), hit(0.9, 0.06, 0.62, 0, 1.39, 0), hit(0.05, 1.4, 0.62, -0.43, 0, 0), hit(0.05, 1.4, 0.62, 0.43, 0, 0), hit(0.9, 1.4, 0.05, 0, 0, -0.29), hit(0.82, 0.03, 0.58, 0, 0.98, 0), cyl(0.05, 0.02, 0, 0.06, 0.32, BRASS)]
-    return prop(parts, merge=True, script="restaurant/pastry/icebox")
+    return prop(parts, merge=True, script="restaurant/pastry/icebox", models=[model("food_eggs", -0.2, 0.12, 0.05, 0, 1.25)])
 
 
 def sacks():

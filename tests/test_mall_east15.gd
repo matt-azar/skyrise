@@ -262,8 +262,7 @@ func test_every_handle_can_be_used() -> void:
 
 func _arrive() -> void:
 	Engine.time_scale = 1.0
-	await start_game()
-	await ride_to(LEVEL)
+	await start_on(LEVEL)
 
 
 func _prop(id: String) -> Prop:

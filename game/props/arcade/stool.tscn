@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/sculpted_thing.gd" id="1"]
+
+[node name="Stool" type="MeshInstance3D"]
+script = ExtResource("1")
+file = "arcade_things"
+thing = "stool"

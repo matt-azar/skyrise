@@ -21,6 +21,7 @@ const ROCK_BLOCKS := 0.45 # Smaller rocks are stepped over.
 static var _heights := PackedFloat32Array()
 static var _far := PackedFloat32Array()
 static var _here: MoonGround
+static var _places: Dictionary = {}
 
 var _tiles: Array[MeshInstance3D] = []
 var _middles: Array[Vector2] = []
@@ -118,7 +119,9 @@ static func normal(at: Vector3, reach := 0.6) -> Vector3:
 
 ## A named place from tools/moon/terrain.py, in the world, on the ground.
 static func place(id: String) -> Vector3:
-	var at: Array = (Building.read_json(DATA + "rocks.json").places as Dictionary)[id]
+	if _places.is_empty():
+		_places = Building.read_json(DATA + "rocks.json").places
+	var at: Array = _places[id]
 	return MoonBase.middle + Vector3(at[0], at[1], at[2])
 
 

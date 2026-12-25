@@ -17,6 +17,9 @@ var _handle: Interactable
 func _ready() -> void:
 	remember()
 	cylinder(0.03, WIDE + 0.06, Vector3(0, TOP, 0.05), "#f0ece0 r0.6").rotation.z = PI / 2.0
+	for side: float in [-1.0, 1.0]: # What it turns in.
+		rounded(Vector3(0.006, 0.075, 0.09), 0.002, Vector3(side * (WIDE / 2 + 0.036), TOP, 0.045), "chrome")
+		cylinder(0.008, 0.02, Vector3(side * (WIDE / 2 + 0.04), TOP, 0.05), "chrome").rotation.z = PI / 2.0
 	_cloth = pivot(Vector3(0, TOP, 0.05))
 	var tall := TOP - LOW
 	box(Vector3(WIDE, tall, 0.004), Vector3(0, -tall / 2, 0), "#bcd6e4 r0.9", _cloth)
@@ -30,7 +33,10 @@ func _ready() -> void:
 	_pull = pivot(Vector3(0, LOW, 0.05))
 	rounded(Vector3(WIDE, 0.03, 0.014), 0.005, Vector3.ZERO, "#e4dfd0 r0.6", _pull)
 	tube([Vector3(0, 0, 0), Vector3(0, -0.12, 0)], 0.002, "#e4dfd0 r0.8", _pull)
-	ball(0.014, Vector3(0, -0.13, 0), "#c8b68c r0.5", _pull)
+	var ring: Array[Vector3] = []
+	for i: int in 17:
+		ring.append(Vector3(sin(TAU * i / 16.0) * 0.016, -0.137 + cos(TAU * i / 16.0) * 0.016, 0))
+	tube(ring, 0.0035, "#c8b68c r0.5", _pull)
 	_handle = handle("", Vector3(WIDE, TOP - LOW + 0.1, 0.1), Vector3(0, (TOP + LOW) / 2, 0.06), func(_player: Player) -> void: pull(not is_up))
 	pull(false, true)
 

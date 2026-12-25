@@ -196,8 +196,8 @@
       {"size": [4, 0.03, 0.4], "at": [0, 0.695, 0], "material": "#56656e r0.5", "radius": 0.006},
       {"size": [4, 0.03, 0.4], "at": [0, 1.28, 0], "material": "#56656e r0.5", "radius": 0.006},
       {"size": [4, 0.03, 0.4], "at": [0, 1.865, 0], "material": "#56656e r0.5", "radius": 0.006},
-      {"size": [4, 0.03, 0.4], "at": [0, 2.52, 0], "material": "#56656e r0.5", "radius": 0.006},
-      {"size": [4, 2.55, 0.02], "at": [0, 0, -0.19], "material": "#3a464e r0.55", "solid": false}
+      {"size": [4, 0.03, 0.4], "at": [0, 2.5215, 0], "material": "#56656e r0.5", "radius": 0.006},
+      {"size": [4, 2.55, 0.02], "at": [0, 0, -0.1945], "material": "#3a464e r0.55", "solid": false}
     ]},
     "wr_behind_pears": {"merge": true, "script": "res://game/props/white_room/behind_pears.gd", "boxes": [
       {"size": [0.64, 0.02, 0.48], "at": [0, 0, 0], "material": "#8a8578 r0.85"},
@@ -334,8 +334,8 @@
       {"size": [2.34, 0.03, 0.36], "at": [0, 0.43, 0], "material": "#56656e r0.5", "radius": 0.006},
       {"size": [2.34, 0.03, 0.36], "at": [0, 0.89, 0], "material": "#56656e r0.5", "radius": 0.006},
       {"size": [2.34, 0.03, 0.36], "at": [0, 1.35, 0], "material": "#56656e r0.5", "radius": 0.006},
-      {"size": [2.34, 0.03, 0.36], "at": [0, 1.87, 0], "material": "#56656e r0.5", "radius": 0.006},
-      {"size": [2.34, 1.9, 0.02], "at": [0, 0, -0.17], "material": "#3a464e r0.55", "solid": false},
+      {"size": [2.34, 0.03, 0.36], "at": [0, 1.8715, 0], "material": "#56656e r0.5", "radius": 0.006},
+      {"size": [2.34, 1.9, 0.02], "at": [0, 0, -0.1745], "material": "#3a464e r0.55", "solid": false},
       {"size": [0.34, 0.3, 0.3], "at": [-0.95, 0.08, 0], "material": "#7d8c92 r0.9", "solid": false},
       {"size": [0.34, 0.3, 0.3], "at": [-0.55, 0.08, 0], "material": "#7d8c92 r0.9", "solid": false},
       {"size": [0.34, 0.3, 0.3], "at": [-0.1, 0.08, 0], "material": "#7d8c92 r0.9", "solid": false},
@@ -349,8 +349,8 @@
       {"size": [1.12, 0.03, 0.28], "at": [0, 0.43, 0], "material": "#56656e r0.5", "radius": 0.006},
       {"size": [1.12, 0.03, 0.28], "at": [0, 0.89, 0], "material": "#56656e r0.5", "radius": 0.006},
       {"size": [1.12, 0.03, 0.28], "at": [0, 1.35, 0], "material": "#56656e r0.5", "radius": 0.006},
-      {"size": [1.12, 0.03, 0.28], "at": [0, 1.87, 0], "material": "#56656e r0.5", "radius": 0.006},
-      {"size": [1.12, 1.9, 0.02], "at": [0, 0, -0.13], "material": "#3a464e r0.55", "solid": false},
+      {"size": [1.12, 0.03, 0.28], "at": [0, 1.8715, 0], "material": "#56656e r0.5", "radius": 0.006},
+      {"size": [1.12, 1.9, 0.02], "at": [0, 0, -0.1345], "material": "#3a464e r0.55", "solid": false},
       {"size": [0.9, 0.2, 0.16], "at": [0, 0.08, 0.02], "material": "#6b6458 r0.9", "solid": false},
       {"size": [0.9, 0.2, 0.16], "at": [0, 0.46, 0.02], "material": "#54626a r0.9", "solid": false}
     ]},
@@ -361,12 +361,12 @@
       {"size": [1.16, 0.03, 0.34], "at": [0, 0.43, 0], "material": "#56656e r0.5", "radius": 0.006},
       {"size": [1.16, 0.03, 0.34], "at": [0, 0.89, 0], "material": "#56656e r0.5", "radius": 0.006},
       {"size": [1.16, 0.03, 0.34], "at": [0, 1.35, 0], "material": "#56656e r0.5", "radius": 0.006},
-      {"size": [1.16, 0.03, 0.34], "at": [0, 1.87, 0], "material": "#56656e r0.5", "radius": 0.006},
-      {"size": [1.16, 1.9, 0.02], "at": [0, 0, -0.16], "material": "#3a464e r0.55", "solid": false}
+      {"size": [1.16, 0.03, 0.34], "at": [0, 1.8715, 0], "material": "#56656e r0.5", "radius": 0.006},
+      {"size": [1.16, 1.9, 0.02], "at": [0, 0, -0.1645], "material": "#3a464e r0.55", "solid": false}
     ]},
     "wr_behind_doors": {"merge": true, "script": "res://game/props/white_room/behind_doors.gd", "boxes": [
       {"size": [4.12, 2.2, 0.06], "at": [0, 0, 0.03], "material": "none"},
-      {"size": [4.12, 0.03, 0.16], "at": [0, 0, 0.08], "material": "#3a464e r0.55", "solid": false},
+      {"size": [4.12, 0.03, 0.16], "at": [0, 0, 0.0785], "material": "#3a464e r0.55", "solid": false},
       {"size": [0.09, 2.14, 0.1], "at": [-2.04, 0, 0.06], "material": "#e6e8e0 r0.45", "radius": 0.008, "solid": false},
       {"size": [0.09, 2.14, 0.1], "at": [-1.02, 0, 0.06], "material": "#e6e8e0 r0.45", "radius": 0.008, "solid": false},
       {"size": [0.09, 2.14, 0.1], "at": [0, 0, 0.06], "material": "#e6e8e0 r0.45", "radius": 0.008, "solid": false},

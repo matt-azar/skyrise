@@ -3,15 +3,17 @@ extends Prop
 
 const HOOKS := 3
 
-var _here: Array[MeshInstance3D] = []
+var _here: Array[Node3D] = []
 var _handle: Interactable
 
 
 func _ready() -> void:
 	box(Vector3(1.2, 0.1, 0.04), Vector3(0, 1.55, 0.02), PlantKit.GREEN)
 	for i: int in HOOKS:
-		var shovel := part(PlantShovel.model(), Vector3((i - 1) * 0.4, 0.98, 0.1))
+		var shovel := PlantShovel.MODEL.instantiate() as Node3D
+		shovel.position = Vector3((i - 1) * 0.4, 0.98, 0.1)
 		shovel.rotation = Vector3(PI / 2.0, 0, 0)
+		add_child(shovel)
 		_here.append(shovel)
 	_handle = handle("Take a shovel", Vector3(1.2, 1.3, 0.2), Vector3(0, 1.0, 0.1), _on_used)
 

@@ -4,6 +4,7 @@ extends Prop
 ## power is off.
 
 const ID := &"flashlight"
+const MODEL := preload("res://art/models/basement_flashlight/basement_flashlight.gltf")
 
 var _shown: Node3D
 var _handle: Interactable
@@ -64,10 +65,8 @@ func _physics_process(_delta: float) -> void:
 		_show(true)
 
 
+## Lying with its glass toward -Z.
 static func _build(parent: Node3D) -> void:
-	var turned := Basis(Vector3.RIGHT, -PI / 2.0)
-	for part: Array in [[0.017, 0.13, 0.03, "plastic_black"], [0.026, 0.045, -0.055, "plastic_black"], [0.022, 0.004, -0.0785, "#fff4dc r0.2 g1.5"]]:
-		var node := MeshInstance3D.new()
-		node.mesh = Blocks.cylinder_mesh(Vector3(part[0] * 2.0, part[1], part[0] * 2.0), part[3])
-		node.transform = Transform3D(turned, Vector3(0, 0.03, part[2]))
-		parent.add_child(node)
+	var node := MODEL.instantiate() as Node3D
+	node.rotation.y = PI
+	parent.add_child(node)

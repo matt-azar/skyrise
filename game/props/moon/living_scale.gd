@@ -31,7 +31,7 @@ func _ready() -> void:
 		box(Vector3(0.003, 0.075, 0.001), Vector3(0, 0.03, 0), "#d2571e r0.4", needle)
 		cylinder(0.008, 0.004, Vector3.ZERO, "#2a2d2e r0.4", needle).rotation.x = PI / 2.0
 		_needles.append(needle)
-	MoonLivingKit.Squash.parts(self, [_plate])
+	MoonLivingKit.Squash.parts(self, [_plate, $Box1, $Box2]) # The boxes have baked light.
 	var feet := Area3D.new()
 	feet.collision_layer = 0
 	feet.collision_mask = 4 # The player's.

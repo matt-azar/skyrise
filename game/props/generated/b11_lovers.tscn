@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 957145f8435776aaed1e03f2d652e04b as 88e07be07761f3a41568453e3401a48a
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b11_lovers.gd" id="ext_1"]
+
+[node name="B11Lovers" type="StaticBody3D" unique_id=697706451]
+script = ExtResource("ext_1")

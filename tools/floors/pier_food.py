@@ -17,7 +17,7 @@ class Set:
     """Parts and seats from many things, moved into one prop."""
 
     def __init__(self, origin):
-        self.origin, self.boxes, self.seats = origin, [], []
+        self.origin, self.boxes, self.seats, self.things = origin, [], [], []
 
     def _to(self, at, x, z, yaw, y):
         c, n = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
@@ -29,7 +29,10 @@ class Set:
             if yaw:
                 turn = p.get("turn", [0, 0, 0])
                 p["turn"] = [turn[0], turn[1] + yaw, turn[2]]
-            self.boxes.append(p)
+            if "thing" in p: # From tools/assets/fair_food.py
+                self.things.append([p["thing"], p["at"], p.get("turn", [0, 0, 0]), p["scale"]])
+            else:
+                self.boxes.append(p)
         for q in seats:
             self.seats.append({**q, "at": self._to(q["at"], x, z, yaw, y), "yaw": q.get("yaw", 0) + yaw})
 
@@ -70,13 +73,21 @@ def shelf(width, x, y, z, goods):
     return parts + [{**p, "at": [rn(p["at"][0] + x), rn(p["at"][1] + y + 0.025), rn(p["at"][2] + z)]} for p in goods]
 
 
+def thing(name, x, y, z, turn=(0, 0, 0), scale=1.0):
+    """Something from tools/assets/fair_food.py, which sculpted_set.gd draws."""
+    return {"thing": name, "at": [x, y, z], "turn": list(turn), "scale": scale}
+
+
+PAINTS = {CORAL: "coral", TEAL: "teal", BUTTER: "butter", CREAM: "cream"}
+
+
 def bottle(x, z, mat, h=0.22):
-    return [lathe([[0, 0], [0.035, 0], [0.038, 0.01], [0.038, h * 0.6], [0.014, h * 0.8], [0.013, h], [0, h]], x, 0, z, mat, sides=10),
-            cyl(0.03, 0.02, x, h - 0.005, z, GOLD), b(0.05, 0.05, 0.004, x, h * 0.25, z + 0.037, CREAM)]
+    return [thing("bottle_" + PAINTS[mat], x, 0, z, (0, 25 * math.sin(x * 40), 0), rn(h / 0.22))]
 
 
 def tin(x, z, mat, h=0.16, w=0.12):
-    return [cyl(w, h, x, 0, z, mat), cyl(w + 0.008, 0.02, x, h, z, STEEL), b(w * 0.62, h * 0.5, 0.004, x, h * 0.25, z + w / 2 - 0.004, CREAM)]
+    wide = rn(w / 0.12)
+    return [thing("tin_" + PAINTS[mat], x, 0, z, (0, 20 * math.sin(x * 31), 0), [wide, rn(h / 0.16), wide])]
 
 
 def cups(x, z, n=9, mat=CREAM):
@@ -178,9 +189,9 @@ def lemonade(): # In the middle of its part of the counter.
         lathe([[0.09, 0], [0.1, 0.0], [0.12, 0.15], [0.127, 0.155], [0.117, 0.16], [0.095, 0.02], [0, 0.02]], 0.48, y, -0.42, STEEL, sides=20), tube([[-0.12, 0.16, 0], [-0.09, 0.24, 0], [0, 0.27, 0], [0.09, 0.24, 0], [0.12, 0.16, 0]], 0.004, IRON, 0.48, y, -0.42),
     ]
     for i, (x, h, z) in enumerate(((0, 0.03, 0), (-0.06, 0.05, 0.03), (0.06, 0.05, 0.02), (0.0, 0.055, -0.06), (0.02, 0.1, 0.02), (-0.04, 0.1, -0.03))):
-        parts.append(sph(0.09, 0.066, 0.066, -0.48 + x, y + h, -0.42 + z, "#c9a52e r0.6", sides=12) | {"turn": [0, i * 53, 20 * (i % 3 - 1)]})
+        parts.append(thing("lemon", -0.48 + x, y + h + 0.033, -0.42 + z, (i * 40, i * 53, 20 * (i % 3 - 1))))
     for x, z in ((-0.36, -0.18), (-0.27, -0.12), (-0.34, -0.09)):
-        parts += [sph(0.062, 0.044, 0.062, x, y + 0.006, z, "#c9a52e r0.6", sides=12), cyl(0.054, 0.003, x, y + 0.034, z, CREAM)]
+        parts.append(thing("lemon_half", x, y + 0.05, z, (6 * math.sin(x * 50), x * 900, 5)))
     return parts
 
 
@@ -216,7 +227,7 @@ def hot_dogs(): # The grill on the left, a tray to work on in the middle, onions
     for i in range(8): # Rollers
         parts.append(cyl(0.032, 0.58, gx, y + 0.15 - 0.29, gz - 0.2 + 0.057 * i, STEEL, turn=[0, 0, 90]))
     for i in range(8): # Buns
-        parts.append(sph(0.16, 0.05, 0.062, 0.02 + 0.17 * (i % 2), y + 0.17 + 0.03 * (i // 4), -0.77 + 0.06 * (i % 4), "#c98f4c r0.85", sides=12))
+        parts.append(thing("bun", 0.02 + 0.17 * (i % 2), y + 0.185 + 0.03 * (i // 4), -0.77 + 0.06 * (i % 4), (0, 5 * math.sin(i * 2.3), 0), 0.93))
     return parts
 
 
@@ -231,7 +242,7 @@ def candy_apples():
     ]
     for i in range(8): # Apples with their sticks up
         x, z = -0.66 + 0.093 * (i % 4), -0.31 + 0.12 * (i // 4)
-        parts += [sph(0.078, 0.07, 0.078, x, y + 0.012, z, "#8d9a45 r0.45", sides=12), cyl(0.007, 0.11, x, y + 0.075, z, CREAM, turn=[8 * math.sin(i * 2), 0, 8 * math.cos(i * 3)])]
+        parts.append(thing("stick_apple", x, y + 0.013, z, (6 * math.sin(i * 2), i * 77, 6 * math.cos(i * 3))))
     return parts
 
 
@@ -537,9 +548,11 @@ def garden():
     return out
 
 
+STANDS, GARDEN = stands(), garden()
 PROPS = {
-    "pier_food_stands": stands().prop(SCRIPT + "stands"),
-    "pier_food_garden": garden().prop(SCRIPT + "garden"),
+    "pier_food_stands": STANDS.prop(SCRIPT + "stands"),
+    "pier_food_garden": GARDEN.prop(SCRIPT + "garden"),
+    "pier_food_goods": prop([], script="sculpted_set"),
     "pier_food_cotton_candy": prop([], script=SCRIPT + "cotton_candy"),
     "pier_food_popcorn": prop([], script=SCRIPT + "popcorn"),
     "pier_food_lemonade": prop([], script=SCRIPT + "lemonade"),
@@ -559,12 +572,13 @@ PROPS = {
 def place():
     put = lambda id, kind, where, y=None, **k: P("food_" + id, "pier_food_" + kind, *where, y, **k)
     low = [
-        put("stands", "stands", A35), put("cotton_candy", "cotton_candy", CANDY), put("popcorn", "popcorn", WAGON), put("hot_dogs", "hot_dogs", DOGS),
+        put("stands", "stands", A35), put("goods", "goods", A35, file="pier_food_things", things=STANDS.things), put("cotton_candy", "cotton_candy", CANDY), put("popcorn", "popcorn", WAGON), put("hot_dogs", "hot_dogs", DOGS),
         put("lemonade", "lemonade", on_counter(LEMON, -0.75)), put("soda", "soda", on_counter(LEMON, 0.85)), put("barrel", "barrel", (11.35, 11.75, 150)),
     ]
     x, z = BAND
     high = [
         put("garden", "garden", A38, strings=[[a[0] - A38[0], a[1], a[2] - A38[1], c[0] - A38[0], c[1], c[2] - A38[1]] for a, c in STRINGS]),
+        put("goods_38", "goods", A38, file="pier_food_things", things=GARDEN.things),
         put("apples", "apples", on_counter(SWEETS, -0.85)), put("taffy", "taffy", on_counter(SWEETS, 0.85)), put("band", "band", (*BAND, 0), 0.12),
         put("fireflies", "fireflies", (TABLES[1][0] + 0.2, TABLES[1][1] + 0.16, 0), 0.74), put("fresh", "fresh", (*FRESH, 0), 0.74), put("barrel_38", "barrel", (10.75, 5.1, 20)),
         P("food_saved_card", "document", FRESH[0] + 0.24, FRESH[1] - 0.1, 100, 0.742, text="pier_food/saved"),

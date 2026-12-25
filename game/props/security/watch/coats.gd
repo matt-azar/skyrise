@@ -1,6 +1,8 @@
 extends Prop
 ## Coat hooks: a raincoat, a cap, a pair of boots and a flashlight that works.
 
+const MODEL := preload("res://art/models/basement_flashlight/basement_flashlight.gltf")
+
 var _torch: Node3D
 var _hook: Interactable
 
@@ -25,14 +27,11 @@ func _ready() -> void:
 ## The flashlight, hanging by its ring with the lens down.
 static func _body() -> Node3D:
 	var made := Node3D.new()
-	for piece: Array in [["#26312e r0.35 m0.4", 0.036, 0.15, 0.115], ["#8d968f r0.3 m0.8", 0.056, 0.045, 0.022], ["#ffe9b8 r0.2 g0.3", 0.048, 0.003, -0.0005], ["#a03020 r0.4", 0.012, 0.012, 0.0]]:
-		var node := MeshInstance3D.new()
-		node.mesh = Blocks.cylinder_mesh(Vector3(piece[1], piece[2], piece[1]), piece[0])
-		node.position.y = piece[3]
-		if piece[1] < 0.02:
-			node.position = Vector3(0, 0.13, 0.018)
-		node.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
-		made.add_child(node)
+	var torch_model := MODEL.instantiate() as Node3D
+	torch_model.position = Vector3(0, 0.095, -0.028)
+	torch_model.rotation.x = PI / 2.0
+	made.add_child(torch_model)
+	Blocks.light_from_probes(made)
 	return made
 
 

@@ -33,7 +33,7 @@ func _ready() -> void:
 	if width > 1.5:
 		pillows = [-1.0, 1.0]
 	for side: float in pillows:
-		var pillow := part(HauntedShapes.sphere(Vector3(0.66, 0.2, 0.42), Blocks.material(LINEN), 22), Vector3(side * width * 0.24, top + 0.07, -LONG / 2.0 + 0.27))
+		var pillow := HauntedProp.bring("haunted_cushions", Vector3(side * width * 0.24, top + 0.08, -LONG / 2.0 + 0.27), self, "Pillow")
 		pillow.rotation = Vector3(0.22, side * 0.08, 0)
 	_covers = handle("", Vector3(width + 0.06, 0.16, 1.1), Vector3(0, top + 0.02, 0.4), func(_player: Player) -> void:
 		draw_up(0.62 if up > 0.8 else 1.0)

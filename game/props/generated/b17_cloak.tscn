@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 3ee403bfa2528a58ddf634bedfa488b8 as 84dae0df7a9ac51282b72df08387933f
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b17_cloak.gd" id="ext_1"]
+
+[node name="B17Cloak" type="StaticBody3D" unique_id=2132348712]
+script = ExtResource("ext_1")

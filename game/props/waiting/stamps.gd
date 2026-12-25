@@ -40,23 +40,15 @@ func _ready() -> void:
 	_panel.position = PLACE
 	_panel.rotation.x = -PI / 2.0
 	add_child(_panel)
-	var tray: Array = []
 	for i: int in 3:
-		var x := 0.42 + (i % 2) * 0.12 if i < 2 else 0.48
-		var at := Vector3(x, TOP, 0.06 if i < 2 else 0.2)
-		_pads.append(at)
-		tray.append([Blocks.rounded_mesh(Vector3(0.1, 0.018, 0.075), 0.004, "#2a2520 r0.4"), WaitingKit.at(at.x, at.y + 0.009, at.z)])
-		tray.append([Blocks.box_mesh(Vector3(0.085, 0.004, 0.06), ["#7a2a22 r0.9", "#22386a r0.9", "#2f5230 r0.9"][i]), WaitingKit.at(at.x, at.y + 0.019, at.z)])
-	tray.append([Blocks.box_mesh(Vector3(0.62, 0.05, 0.06), "waiting_laminate"), WaitingKit.at(-0.02, TOP + 0.025, -0.16)])
-	part(WaitingKit.join(tray), Vector3.ZERO)
+		_pads.append(Vector3(0.42 + i * 0.12 if i < 2 else 0.48, TOP, 0.06 if i < 2 else 0.2))
 	for i: int in 5:
 		var home := Vector3(-0.28 + i * 0.13, TOP + 0.05, -0.16)
 		var stamp := pivot(home)
-		part(WaitingKit.join([[Blocks.box_mesh(Vector3(0.07, 0.02, 0.035), "#5a3a22 r0.5"), WaitingKit.at(0, 0.01, 0)],
-			[Shapes.lathe(PackedVector2Array([Vector2(0.009, 0.02), Vector2(0.008, 0.05), Vector2(0.016, 0.075), Vector2(0.014, 0.095), Vector2(0, 0.102)]), Blocks.material("#8a3a22 r0.35"), 14), Transform3D.IDENTITY]]), Vector3.ZERO, stamp)
+		part(WaitingKit.model("stamp_table/stamp", "stamp"), Vector3.ZERO, stamp)
 		_stamps.append(stamp)
 		_homes.append(home)
-		words(["APPROVED", "DENIED", "PENDING", "RECEIVED", "BIRD"][i], 0.014, home + Vector3(0, -0.026, 0.0315), Color("efe7d0"), "sign")
+		words(["APPROVED", "DENIED", "PENDING", "RECEIVED", "BIRD"][i], 0.014, home + Vector3(0, -0.027, 0.0365), Color("efe7d0"), "sign")
 	_ring = box(Vector3(0.108, 0.003, 0.083), _pads[0] + Vector3(0, 0.002, 0), "#ffb23e r0.5 g0.8")
 	_station = station("Use the stamps", "", Vector3(1.3, 0.3, 0.6), Vector3(0.05, TOP + 0.1, 0.05), Vector3(0.08, 1.72, 0.52), Vector3(0.08, TOP, 0.02))
 	_station.field_of_view = 52.0

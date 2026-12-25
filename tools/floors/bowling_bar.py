@@ -508,5 +508,5 @@ def bar_set(x, z, yaw=0, name="bar_"):
 
 
 if __name__ == "__main__":
-    wprops("bowling_bar", props)
+    wprops("bowling_bar", props, apart=True)
     papers()

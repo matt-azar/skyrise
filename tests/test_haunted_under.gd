@@ -191,8 +191,7 @@ func _prop(id: String) -> Node3D:
 
 ## Loads the house and stands the player in front of something, facing it.
 func _go_to(id: String, spot: Vector3) -> Node3D:
-	await start_game()
-	await game.floors.load_floor(LEVEL)
+	await start_on(LEVEL)
 	var prop := _prop(id)
 	if prop != null:
 		var ground := Vector3(prop.global_position.x, Building.elevation(LEVEL) + 0.02, prop.global_position.z)

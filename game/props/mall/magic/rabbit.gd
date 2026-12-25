@@ -2,6 +2,7 @@ extends Prop
 ## The rabbit is out, says the sign. The mirror says otherwise.
 
 const Kit := preload("res://game/props/mall/magic/kit.gd")
+const Pieces := preload("res://game/props/mall/pieces.gd")
 const LAYER := 1 << (Theater.ONLY_ON_FILM - 1)
 
 var _body: Node3D
@@ -31,30 +32,14 @@ func _ready() -> void:
 		create_tween().tween_property(_door, "rotation:y", 0.0 if shut else -1.7, 0.4))
 	_body = pivot(Vector3(0.14, 0.9, 0.05))
 	_body.visible = false # Until the player's eyes are known not to see it.
-	var fur := "#fbf8f2 r1"
-	var trunk := Kit.Join.new()
-	trunk.ball(Vector3(0.2, 0.2, 0.28), Vector3(0, 0.1, -0.05), fur)
-	trunk.ball(Vector3(0.16, 0.17, 0.16), Vector3(0, 0.1, 0.06), fur)
-	trunk.ball(Vector3.ONE * 0.075, Vector3(0, 0.09, -0.2), fur)
-	for side: float in [-1.0, 1.0]:
-		trunk.ball(Vector3(0.06, 0.04, 0.12), Vector3(side * 0.06, 0.02, 0.1), fur)
-		trunk.ball(Vector3(0.09, 0.13, 0.17), Vector3(side * 0.085, 0.07, -0.08), fur)
-	part(trunk.done(), Vector3.ZERO, _body)
+	part(Pieces.of("mall_white_rabbit", "Body"), Vector3.ZERO, _body)
 	_head = pivot(Vector3(0, 0.215, 0.09), _body)
-	var face := Kit.Join.new()
-	face.ball(Vector3(0.125, 0.12, 0.15), Vector3(0, 0.02, 0.01), fur)
-	face.ball(Vector3(0.07, 0.06, 0.06), Vector3(0, 0.0, 0.07), fur)
-	face.ball(Vector3(0.022, 0.014, 0.014), Vector3(0, 0.012, 0.1), "#e89aa8 r0.6")
+	part(Pieces.of("mall_white_rabbit", "Head"), Vector3.ZERO, _head)
 	for side: float in [-1.0, 1.0]:
-		face.ball(Vector3.ONE * 0.026, Vector3(side * 0.052, 0.04, 0.045), "#8a1c2c r0.1 g0.4")
-		var ear := pivot(Vector3(side * 0.03, 0.065, -0.02), _head)
+		var ear := pivot(Vector3(side * 0.027, 0.062, -0.02), _head)
 		ear.rotation.z = -side * 0.16
-		var shape := Kit.Join.new()
-		shape.ball(Vector3(0.05, 0.19, 0.022), Vector3(0, 0.09, 0), fur)
-		shape.ball(Vector3(0.028, 0.15, 0.012), Vector3(0, 0.09, 0.008), "#f0b4bc r1")
-		part(shape.done(), Vector3.ZERO, ear)
+		part(Pieces.of("mall_white_rabbit", "EarLeft" if side < 0.0 else "EarRight"), Vector3.ZERO, ear)
 		_ears.append(ear)
-	part(face.done(), Vector3.ZERO, _head)
 	for node: Node in _body.find_children("*", "MeshInstance3D", true, false):
 		(node as MeshInstance3D).layers = LAYER
 		(node as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

@@ -46,7 +46,7 @@ static func called(item: Held) -> String:
 static func find(data: Dictionary) -> Held:
 	var kind := String(data.kind)
 	var tint := String(data.tint)
-	var bounds := FreightThings.build(kind, tint).bounds()
+	var bounds := FreightThings.room(kind)
 	var tag: Dictionary = data.tag
 	var item := Held.new(FIND, String(tag.title), bounds.size.max(Vector3.ONE * 0.03))
 	item.data = data.duplicate(true)

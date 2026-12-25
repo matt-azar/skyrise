@@ -22,9 +22,7 @@ var _turning: Tween
 
 
 func _ready() -> void:
-	box(Vector3(0.36, 0.022, 0.27), Vector3(0, 0.011, 0), "#5b4630 r0.8")
-	for i: int in 5:
-		box(Vector3(0.345, 0.0025, 0.255 - i * 0.002), Vector3(0.002 * (i % 2), 0.024 + i * 0.003, 0.002), "#cdb768 r0.9" if i % 2 == 0 else "#bda655 r0.9")
+	piece("desk/samples")
 	_sheet = part(Blocks.box_mesh(Vector3(0.34, 0.002, 0.25), "yellow_paper"), Vector3(0, 0.04, 0))
 	_sheet.set_meta(&"yellow_own", true)
 	_ink = YellowLook.paint(Color.WHITE, 0.03, 0.0)
@@ -33,7 +31,7 @@ func _ready() -> void:
 	quad.size = Vector2(0.34, 0.25)
 	quad.material = _ink
 	_sheet.mesh = quad
-	rounded(Vector3(0.15, 0.002, 0.05), 0.001, Vector3(0.075, 0.0415, 0.085), "#efe8cf r0.9")
+	piece("desk/sample_card", Vector3(0.075, 0.0412, 0.085))
 	_name = label("", 0.015, Vector3(0.075, 0.0432, 0.079))
 	_number = label("", 0.010, Vector3(0.075, 0.0432, 0.098), Color("7a6a48"))
 	for flat: Label3D in [_name, _number]:

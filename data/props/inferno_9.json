@@ -1,5 +1,19 @@
 {
   "$schema": "../schema/props.schema.json",
   "props": {
+    "b18_lake": {"script": "res://game/props/finale/inferno/b18_lake.gd", "boxes": [
+    ]},
+    "b18_cave": {"script": "res://game/props/finale/inferno/b18_cave.gd", "boxes": [
+    ]},
+    "b18_climb": {"script": "res://game/props/finale/inferno/b18_climb.gd", "boxes": [
+    ]},
+    "b18_horn": {"script": "res://game/props/finale/inferno/b18_horn.gd", "boxes": [
+    ]},
+    "b18_tears": {"script": "res://game/props/finale/inferno/b18_tears.gd", "boxes": [
+    ]},
+    "b18_glass": {"script": "res://game/props/finale/inferno/b18_glass.gd", "boxes": [
+    ]},
+    "b18_line": {"script": "res://game/props/finale/inferno/b18_line.gd", "boxes": [
+    ]}
   }
 }

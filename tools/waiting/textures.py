@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the Bureau's vinyl tile, ceiling, laminate and carpet into art/textures. Needs Pillow and numpy.
+"""Draws the Bureau's vinyl tile, ceiling, laminate, carpet and painted plaster into art/textures. Needs Pillow and numpy.
 
   tools/waiting/textures.py && tools/assets/compress.py art/textures/waiting_tile ...
 """
@@ -26,7 +26,8 @@ def grain(spread, across=0.0, down=None):
 def store(name, colors, height=None, strength=1.0):
     folder = OUT / name
     folder.mkdir(exist_ok=True)
-    Image.fromarray(np.clip(colors, 0, 255).astype(np.uint8)).save(folder / "color.jpg", quality=85)
+    if colors is not None:
+        Image.fromarray(np.clip(colors, 0, 255).astype(np.uint8)).save(folder / "color.jpg", quality=85)
     if height is None:
         return
     across = (np.roll(height, -1, 1) - np.roll(height, 1, 1)) * strength
@@ -136,5 +137,26 @@ def luminous():
     store("waiting_luminous", colors)
 
 
-for draw in (tile, ceiling, laminate, carpet, luminous):
+def plaster():
+    """Plaster under many coats of paint, put on with a roller, on a skin that was troweled by hand.
+    It is 1.2 m wide, which the corridor's bays can be divided by. The paint is the material's color."""
+    stipple = grain(1, 1.5) + 0.7 * grain(1, 3.2)
+    trowel = grain(1, 34, 11) + 0.8 * grain(1, 12, 40)
+    sags = grain(1, 95)
+    shade = 0.93 + 0.006 * trowel + 0.008 * sags + 0.012 * np.clip(stipple, -2, 2)
+    rubbed = np.clip(grain(1, 30, 60) - 1.7, 0, 1) * 0.02
+    colors = np.ones((SIZE, SIZE, 3)) * 255 * (shade + rubbed)[..., None]
+    colors *= 1 - np.array([0.0, 0.25, 0.7]) * np.clip(-sags, 0, 2)[..., None] * 0.016
+    store("waiting_plaster", colors, 0.3 * stipple + 0.5 * trowel, 0.55)
+
+
+def pores():
+    """The laminate's sheen: pressed pores that follow the printed grain."""
+    print_ = np.asarray(Image.open(OUT / "waiting_laminate/color.jpg").convert("L").resize((SIZE, SIZE)), float) / 255
+    fine = grain(1, 1.0, 30)
+    height = 5.0 * print_ - 0.6 * (fine > 1.7) + 0.05 * grain(1, 2.0)
+    store("waiting_laminate", None, height, 0.6)
+
+
+for draw in (tile, ceiling, laminate, carpet, luminous, plaster, pores):
     draw()

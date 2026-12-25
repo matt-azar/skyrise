@@ -7,10 +7,9 @@ var _handle: Interactable
 
 func _ready() -> void:
 	_flap = pivot(Vector3(0, 1.17, 0.215))
-	rounded(Vector3(0.36, 0.13, 0.012), 0.005, Vector3(0, -0.065, 0), "#0e6e6c r0.35 m0.3", _flap)
-	box(Vector3(0.2, 0.016, 0.03), Vector3(0, -0.1, 0.02), "chrome", _flap)
-	words("U.S. MAIL", 0.045, Vector3(0, 0.86, 0.222), Color(0.8, 0.86, 0.84), "sign")
-	words("COLLECTION\n5 PM DAILY", 0.024, Vector3(0, 0.76, 0.222), Color(0.7, 0.78, 0.76), "sign_light")
+	part(RestStopParts.mesh("mailbox", "Flap"), Vector3.ZERO, _flap)
+	words("U.S. MAIL", 0.045, Vector3(0, 0.85, 0.2115), Color(0.8, 0.86, 0.84), "sign")
+	words("COLLECTION\n5 PM DAILY", 0.024, Vector3(0, 0.75, 0.2125), Color(0.7, 0.78, 0.76), "sign_light")
 	_handle = handle("Open the mailbox", Vector3(0.42, 0.3, 0.14), Vector3(0, 1.12, 0.22), _use)
 
 

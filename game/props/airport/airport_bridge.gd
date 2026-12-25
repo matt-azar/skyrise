@@ -28,26 +28,8 @@ func _ready() -> void:
 
 ## Everything is made in pairs, turned half round the middle.
 func _build() -> void:
-	var weld := Office80Weld.new()
-	var tubes := Office80Weld.new()
-	for half: int in 2:
-		var turn := Transform3D(Basis(Vector3.UP, PI * half), Vector3.ZERO)
-		for i: int in 6:
-			var z := 0.62 + i * 1.24
-			for side: float in [-1.0, 1.0]:
-				weld.place(Blocks.box_mesh(Vector3(0.07, HEIGHT, 0.09), "#8d8a80 r0.7"), turn * Transform3D(Basis.IDENTITY, Vector3(side * (WIDE / 2.0 - 0.035), HEIGHT / 2.0, z)))
-				for fold: int in 3: # Rubber bellows between the frames.
-					weld.place(Blocks.rounded_mesh(Vector3(0.05, HEIGHT - 0.3, 0.07), 0.02, "#33363a r0.9"), turn * Transform3D(Basis.IDENTITY, Vector3(side * (WIDE / 2.0 - 0.02), HEIGHT / 2.0, z + 0.62 + (fold - 1) * 0.13)))
-			weld.place(Blocks.box_mesh(Vector3(WIDE, 0.07, 0.09), "#8d8a80 r0.7"), turn * Transform3D(Basis.IDENTITY, Vector3(0, HEIGHT - 0.035, z)))
-			weld.place(Blocks.box_mesh(Vector3(WIDE, 0.006, 0.05), AirportKit.STEEL), turn * Transform3D(Basis.IDENTITY, Vector3(0, 0.003, z)))
-		for side: float in [-1.0, 1.0]:
-			weld.place(Blocks.box_mesh(Vector3(0.02, 0.12, LENGTH / 2.0), AirportKit.YELLOW), turn * Transform3D(Basis.IDENTITY, Vector3(side * (WIDE / 2.0 - 0.012), 0.98, LENGTH / 4.0)))
-			var rail := PackedVector3Array([turn * Vector3(side * (WIDE / 2.0 - 0.12), 0.9, 0.0), turn * Vector3(side * (WIDE / 2.0 - 0.12), 0.9, LENGTH / 2.0 - 0.5)])
-			weld.tube(rail, 0.02, AirportKit.STEEL)
-		for i: int in 2:
-			tubes.place(Blocks.box_mesh(Vector3(0.16, 0.03, 1.2), "airport_tube"), turn * Transform3D(Basis.IDENTITY, Vector3(0, HEIGHT - 0.085, 1.86 + i * 3.72)))
-	part(weld.done(), Vector3.ZERO).name = "Lining"
-	part(tubes.done(), Vector3.ZERO).name = "Tubes"
+	_rows("bridge", 1.24, 6, 0.0)
+	_rows("bridge_lamp", 3.72, 2, HEIGHT)
 	door = AirportGateDoor.new()
 	door.name = "GateDoor"
 	door.width = 1.05
@@ -62,8 +44,25 @@ func _build() -> void:
 	other.position = Vector3(0, 0, -LENGTH / 2.0 - 0.1)
 	other.rotation.y = PI
 	add_child(other)
-	Blocks.add_mesh(other, "Leaf", AirportGateDoor.leaf(1.05, 2.1), Vector3.ZERO).gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+	Blocks.add_mesh(other, "Leaf", AirportGateDoor.leaf(), Vector3.ZERO).gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	Blocks.add_shape(other, "Shape", Vector3(1.05, 2.1, 0.05), Vector3(0, 1.05, 0))
+
+
+## Copies of one part along the bridge, those of the far half turned round.
+func _rows(node: String, apart: float, count: int, up: float) -> void:
+	var rows := MultiMesh.new()
+	rows.transform_format = MultiMesh.TRANSFORM_3D
+	rows.mesh = AirportKit.mesh("rooms/doors", node)
+	rows.instance_count = count * 2
+	for half: int in 2:
+		var turn := Transform3D(Basis(Vector3.UP, PI * half), Vector3.ZERO)
+		for i: int in count:
+			rows.set_instance_transform(half * count + i, turn * Transform3D(Basis.IDENTITY, Vector3(0, up, (0.5 + i) * apart)))
+	var all := MultiMeshInstance3D.new()
+	all.name = node.to_pascal_case()
+	all.multimesh = rows
+	all.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+	add_child(all)
 
 
 func unlock() -> void:

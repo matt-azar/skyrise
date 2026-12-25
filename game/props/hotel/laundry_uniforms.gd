@@ -14,7 +14,7 @@ var _coats: Array[Node3D] = []
 func _ready() -> void:
 	for i: int in NAMES.size():
 		var coat := pivot(Vector3((i - 3) * 0.23, 1.68, 0))
-		coat.rotation.y = 0.28 + 0.06 * sin(i * 3.0)
+		coat.rotation.y = 0.6 + 0.06 * sin(i * 3.0)
 		_coats.append(coat)
 		_make(coat, PAINTS[i])
 		var tag := pivot(Vector3(0, -0.36, 0.115), coat)
@@ -25,15 +25,14 @@ func _ready() -> void:
 
 
 func _make(coat: Node3D, paint: String) -> void:
-	tube([Vector3(0, 0.0, 0), Vector3(0.015, 0.045, 0), Vector3(0, 0.06, 0), Vector3(-0.015, 0.045, 0)], 0.003, "chrome", coat)
-	# Seen from the side on a rail, so the shoulders run along x.
-	var outline := PackedVector2Array([Vector2(-0.05, -0.02), Vector2(-0.19, -0.07), Vector2(-0.235, -0.16), Vector2(-0.25, -0.6), Vector2(-0.19, -0.61), Vector2(-0.175, -0.3), Vector2(-0.17, -0.74),
-			Vector2(0.17, -0.74), Vector2(0.175, -0.3), Vector2(0.19, -0.61), Vector2(0.25, -0.6), Vector2(0.235, -0.16), Vector2(0.19, -0.07), Vector2(0.05, -0.02), Vector2(0, -0.09)])
-	part(Shapes.prism(outline, 0.09, Blocks.material(paint)), Vector3.ZERO, coat).scale = Vector3(0.95, 1, 1)
-	box(Vector3(0.25, 0.42, 0.05), Vector3(0, -0.94, 0), "#1c1e24 r0.8", coat)
-	for i: int in 4:
-		for side: float in [-1.0, 1.0]:
-			ball(0.008, Vector3(side * 0.045, -0.3 - 0.11 * i, 0.048), "hotel_gold", coat)
+	var model := (load("res://art/models/clothes_uniform/clothes_uniform.gltf") as PackedScene).instantiate() as Node3D
+	coat.add_child(model)
+	var cloth := Blocks.material(paint).duplicate() as StandardMaterial3D
+	cloth.vertex_color_use_as_albedo = true
+	var shape := model.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+	for i: int in shape.mesh.get_surface_count():
+		if shape.mesh.surface_get_material(i).resource_name == "cloth":
+			shape.set_surface_override_material(i, cloth)
 
 
 func _hold_up(i: int) -> void:

@@ -3,6 +3,7 @@ extends Prop
 
 const FIRST := 31
 const HAT := 34
+const MODEL := preload("res://art/models/basement_fedora_gray/basement_fedora_gray.gltf")
 
 var _hat: Node3D
 
@@ -18,9 +19,7 @@ func _ready() -> void:
 		words(str(FIRST + i), 0.036, Vector3(-1.05 + i * 0.3, 0.1, 0.031), Color("2a1a10"), "serif_bold")
 	_hat = pivot(Vector3(-1.05 + (HAT - FIRST) * 0.3, 0.02, 0.13))
 	_hat.rotation.x = 1.15
-	lathe([Vector2(0.0, 0.0), Vector2(0.15, 0.0), Vector2(0.165, 0.014), Vector2(0.15, 0.006), Vector2(0.1, 0.008), Vector2(0.1, 0.07), Vector2(0.085, 0.115), Vector2(0.045, 0.14), Vector2(0, 0.145)], Vector3(0, 0, 0), "#1c1a1a r0.9", _hat)
-	lathe([Vector2(0.1005, 0.008), Vector2(0.103, 0.012), Vector2(0.103, 0.034), Vector2(0.1, 0.036)], Vector3.ZERO, "#4a2420 r0.6", _hat)
-	BarMesh.merge(_hat)
+	_hat.add_child(MODEL.instantiate())
 	handle("Look in the hat", Vector3(0.32, 0.34, 0.22), _hat.position + Vector3(0, -0.02, 0.04), func(_player: Player) -> void:
 		sound("rustle", _hat.position, -12.0)
 		Captions.say(self, "The band is stamped E. AMES. The hat hangs on peg 34.")

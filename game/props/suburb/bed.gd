@@ -15,14 +15,10 @@ var _shut := false
 
 func _ready() -> void:
 	var long := 1.95
-	rounded(Vector3(wide + 0.06, 0.95, 0.05), 0.02, Vector3(0, 0.475, -long / 2 - 0.02), "#f0ece0 r0.45")
-	rounded(Vector3(wide + 0.06, 0.45, 0.05), 0.02, Vector3(0, 0.225, long / 2 + 0.02), "#f0ece0 r0.45")
-	rounded(Vector3(wide, 0.18, long), 0.03, Vector3(0, 0.22, 0), "#d9d2c0 r0.9")
-	rounded(Vector3(wide - 0.02, 0.2, long - 0.04), 0.07, Vector3(0, 0.41, 0), "#f4f1e8 r0.95")
-	rounded(Vector3(wide + 0.05, 0.2, long * 0.68), 0.06, Vector3(0, 0.425, long * 0.155), cover + " r0.95")
-	rounded(Vector3(wide + 0.055, 0.06, 0.22), 0.025, Vector3(0, 0.505, -long * 0.16), "#f4f1e8 r0.95")
-	for x: float in ([-wide / 4, wide / 4] if wide > 1.2 else [0.0]):
-		rounded(Vector3(0.56, 0.13, 0.34), 0.06, Vector3(x, 0.55, -long * 0.38), "#f7f5ee r0.95").rotation.x = 0.2
+	var shape := "double" if wide > 1.2 else "single"
+	part(SuburbKit.mesh("furniture/beds", shape), Vector3.ZERO)
+	part(SuburbKit.mesh("furniture/beds", shape + "_sheets"), Vector3.ZERO)
+	part(SuburbKit.mesh("furniture/beds", shape + "_cover"), Vector3.ZERO).material_override = SuburbKit.dyed(cover)
 	Blocks.add_shape(self, "Shape", Vector3(wide, 0.5, long), Vector3(0, 0.25, 0))
 	Blocks.add_shape(self, "Board", Vector3(wide, 0.95, 0.06), Vector3(0, 0.475, -long / 2 - 0.02))
 	_station = station("Lie down", "[Space] Close your eyes", Vector3(wide, 0.35, long * 0.9), Vector3(0, 0.55, 0), Vector3(0, 0.78, -long * 0.36), Vector3(0, 1.35, long * 0.62))

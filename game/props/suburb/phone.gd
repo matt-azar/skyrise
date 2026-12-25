@@ -21,22 +21,13 @@ var _left := 0.0
 
 
 func _ready() -> void:
-	rounded(Vector3(0.17, 0.23, 0.05), 0.018, Vector3(0, 0, 0.025), "#dcc98f r0.35")
+	part(SuburbKit.mesh("bathroom/telephone", "telephone"), Vector3.ZERO)
+	part(SuburbKit.mesh("bathroom/telephone", "cord"), Vector3.ZERO)
 	for i: int in 12:
-		var key := Vector3(((i % 3) - 1) * 0.038, 0.015 - (i / 3) * 0.032, 0.053)
-		rounded(Vector3(0.028, 0.022, 0.008), 0.003, key, "#f4efdf r0.35")
-		words("123456789*0#"[i], 0.013, key + Vector3(0, 0, 0.005), Color("#3a3428"), "sign")
-	words(number, 0.02, Vector3(0, -0.103, 0.0515), Color("#7a2a22"), "serif_bold")
-	for side: float in [-1.0, 1.0]:
-		rounded(Vector3(0.03, 0.03, 0.035), 0.008, Vector3(side * 0.045, 0.092, 0.06), "#dcc98f r0.35")
+		words("123456789*0#"[i], 0.013, Vector3(((i % 3) - 1) * 0.038, 0.015 - (i / 3) * 0.032, 0.0575), Color("#3a3428"), "sign")
+	words(number, 0.016, Vector3(0, 0.0535, 0.0512), Color("#7a2a22"), "serif_bold")
 	_receiver = pivot(Vector3(0, 0.1, 0.085))
-	tube([Vector3(-0.085, -0.012, 0), Vector3(-0.06, 0.018, 0), Vector3(0.06, 0.018, 0), Vector3(0.085, -0.012, 0)], 0.015, "#dcc98f r0.35", _receiver)
-	for side: float in [-1.0, 1.0]:
-		cylinder(0.026, 0.028, Vector3(side * 0.09, -0.02, 0), "#dcc98f r0.35", _receiver)
-	var cord: Array[Vector3] = []
-	for i: int in 60:
-		cord.append(Vector3(-0.1 - 0.05 * sin(PI * i / 59.0) + cos(i * 1.3) * 0.008, 0.06 - 0.32 * sin(PI * i / 59.0) + 0.00 * i, 0.03 + sin(i * 1.3) * 0.008))
-	tube(cord, 0.0025, "#c7b47c r0.5")
+	part(SuburbKit.mesh("bathroom/telephone", "receiver"), Vector3.ZERO, _receiver)
 	_station = station("Pick up the telephone", "[4] [6] [8] or [1] [0]: dial a house on the street", Vector3(0.24, 0.32, 0.16), Vector3(0, 0, 0.06), Vector3(0, 0.05, 0.42), Vector3(0, 0, 0.04))
 	_station.began.connect(_lift)
 	_station.finished.connect(_hang_up, CONNECT_DEFERRED) # Not while the floor is being taken away.

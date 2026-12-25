@@ -234,4 +234,4 @@ if __name__ == "__main__":
         "bowling_microphone": microphone(),
         "bowling_dance_floor": dance_floor(),
         "bowling_drums": drums(),
-    })
+    }, apart=True)

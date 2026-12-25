@@ -1,0 +1,33 @@
+{
+	"models": [],
+	"above": [
+		"#aab8e4",
+		0.05
+	],
+	"below": [
+		"#ffe2b8",
+		0.03
+	],
+	"air": "#02040c",
+	"glow": 0.6,
+	"key_a": {
+		"at": [
+			0,
+			1.45,
+			50
+		],
+		"reach": 60,
+		"color": "#fff0d4",
+		"energy": 0.5
+	},
+	"key_b": {
+		"at": [
+			0,
+			4.5,
+			91.5
+		],
+		"reach": 14,
+		"color": "#ffd9a0",
+		"energy": 1.3
+	}
+}

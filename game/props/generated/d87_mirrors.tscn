@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 02234f309968c5a018f889f18af4af6a as a71de58faa745daf2420ce37cb8a01fa
+
+[ext_resource type="Script" path="res://game/props/finale/paradiso/d87_mirrors.gd" id="ext_1"]
+
+[node name="D87Mirrors" type="StaticBody3D" unique_id=1545360437]
+script = ExtResource("ext_1")

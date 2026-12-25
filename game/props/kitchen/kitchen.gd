@@ -6,9 +6,11 @@ class_name Kitchen
 
 const PATH := "res://data/kitchen.json"
 const HOT_SECONDS := 90.0
+const FOOD := "res://art/models/kitchen_food/kitchen_food.gltf"
 
 static var _data: Dictionary = {}
 static var _meshes: Dictionary[String, Mesh] = {}
+static var _paints: Dictionary[String, Material] = {}
 
 
 static func data() -> Dictionary:
@@ -137,6 +139,34 @@ static func model(key: String, build: Callable) -> MeshInstance3D:
 	return node
 
 
+## A part of the food models, stretched. `paints` colors its surfaces by name,
+## such as {"c0": "#e08c1c r0.3"}, and keeps the soft shadow in its creases.
+static func shaped(root: Node3D, part: String, stretch := Vector3.ONE, paints: Dictionary = {}) -> MeshInstance3D:
+	var node := MeshInstance3D.new()
+	node.mesh = _mesh_once("shape " + part, func() -> Mesh:
+		var file := (load(FOOD) as PackedScene).instantiate()
+		for found: Node in file.find_children("*", "MeshInstance3D", true, false):
+			_meshes["shape " + String(found.name)] = (found as MeshInstance3D).mesh
+		file.free()
+		return _meshes["shape " + part])
+	for i: int in node.mesh.get_surface_count():
+		var surface := node.mesh.surface_get_material(i).resource_name
+		if paints.has(surface):
+			node.set_surface_override_material(i, _shadowed(paints[surface]))
+	node.scale = stretch
+	node.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+	root.add_child(node)
+	return node
+
+
+static func _shadowed(paint: String) -> Material:
+	if not _paints.has(paint):
+		var made := Blocks.material(paint).duplicate() as StandardMaterial3D
+		made.vertex_color_use_as_albedo = true
+		_paints[paint] = made
+	return _paints[paint]
+
+
 ## All the meshes under a node as one, with a surface for each material.
 static func fuse(root: Node3D) -> ArrayMesh:
 	var points: Dictionary[Material, PackedVector3Array] = {}
@@ -228,34 +258,3 @@ static func print_on(root: Node3D, text: String, height: float, at: Vector3, pai
 		mesh.width = 0.0
 	mesh.material = Blocks.material(paint)
 	return put(root, mesh, at)
-
-
-## A sealed bag: fat in the middle, flat at the crimped ends.
-static func bag(size: Vector3, paint: String) -> ArrayMesh:
-	const ACROSS := 8
-	const UP := 12
-	var tool := SurfaceTool.new()
-	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	tool.set_material(Blocks.material(paint))
-	var point := func(i: int, j: int, side: float) -> Vector3:
-		var u := 2.0 * i / ACROSS - 1.0
-		var v := 2.0 * j / UP - 1.0
-		var fat := pow(maxf(1.0 - pow(absf(u), 2.6), 0.0), 0.6) * pow(maxf(1.0 - pow(absf(v), 3.0), 0.0), 0.7)
-		var pinch := 1.0 - 0.07 * fat * (1.0 - absf(v))
-		return Vector3(u * size.x / 2.0 * pinch, (v + 1.0) * size.y / 2.0, side * (0.0012 + size.z / 2.0 * fat * (1.0 + 0.05 * sin(i * 2.3 + j * 1.7))))
-	for side: float in [1.0, -1.0]:
-		for i: int in ACROSS:
-			for j: int in UP:
-				var a: Vector3 = point.call(i, j, side)
-				var b: Vector3 = point.call(i + 1, j, side)
-				var c: Vector3 = point.call(i + 1, j + 1, side)
-				var d: Vector3 = point.call(i, j + 1, side)
-				var quad: Array[Vector3] = [a, c, b, a, d, c]
-				if side < 0.0:
-					quad = [a, b, c, a, c, d]
-				for corner: Vector3 in quad:
-					tool.set_smooth_group(0)
-					tool.add_vertex(corner)
-	tool.index()
-	tool.generate_normals()
-	return tool.commit()

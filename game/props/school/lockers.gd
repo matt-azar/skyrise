@@ -3,7 +3,7 @@ extends Prop
 ## Six lockers in a row. Every one opens. A few have a combination, and those
 ## and their contents are in data/school/lockers.json.
 ##
-## The frames are boxes in the prop's data. The doors are one repeated mesh, and
+## The frame is a model in the prop's data. The doors are one repeated mesh, and
 ## what is inside a locker is made the first time it opens.
 
 const COUNT := 6
@@ -20,7 +20,6 @@ const DATA := "res://data/school/lockers.json"
 ## Six numbers that every bank in the long hall shares.
 @export var nameless := false
 
-static var _door: ArrayMesh
 static var _data: Dictionary = {}
 static var _plate: StandardMaterial3D
 
@@ -49,12 +48,10 @@ static func data() -> Dictionary:
 func _ready() -> void:
 	remember()
 	set_process(false)
-	if _door == null:
-		_door = _make_door()
 	var places: Array[Transform3D] = []
 	for i: int in COUNT:
 		places.append(_place(i, 0.0))
-	_doors = SchoolKit.crowd(self, _door, places).multimesh
+	_doors = SchoolKit.crowd(self, SchoolKit.shape("lockers/lockers", "Door"), places).multimesh
 	var plates: Array[Array] = []
 	for i: int in COUNT:
 		var made := handle("", DOOR + Vector3(0, 0, 0.03), Vector3.ZERO, _use.bind(i))
@@ -168,15 +165,14 @@ func _take_dial(which: int) -> void:
 	_turns.clear()
 	var middle := Vector3(_x(which) + (PITCH - DOOR.x) / 2.0, FOOT, FRONT) + DIAL_AT
 	_dial = pivot(middle + Vector3(0, 0, 0.012))
-	cylinder(0.05, 0.012, Vector3.ZERO, "#17181a r0.35", _dial).rotation.x = PI / 2.0
-	cylinder(0.017, 0.022, Vector3(0, 0, 0.012), SchoolKit.CHROME, _dial).rotation.x = PI / 2.0
+	part(SchoolKit.shape("lockers/lockers", "Dial"), Vector3.ZERO, _dial)
 	for i: int in NUMBERS:
 		var a := TAU * i / NUMBERS
 		var out := Vector3(sin(a), cos(a), 0)
-		var tick := box(Vector3(0.0009, 0.007 if i % 5 == 0 else 0.004, 0.0004), out * 0.0455 + Vector3(0, 0, 0.0063), "#eceae2 r0.5 g0.5", _dial)
+		var tick := box(Vector3(0.0009, 0.007 if i % 5 == 0 else 0.004, 0.0004), out * 0.0455 + Vector3(0, 0, 0.0064), "#eceae2 r0.5 g0.5", _dial)
 		tick.rotation.z = -a
 		if i % 5 == 0:
-			words(str(i), 0.0085, out * 0.036 + Vector3(0, 0, 0.0066), Color("eceae2"), "sign", _dial).rotation.z = -a
+			words(str(i), 0.0085, out * 0.036 + Vector3(0, 0, 0.0069), Color("eceae2"), "sign", _dial).rotation.z = -a
 	var pointer := box(Vector3(0.003, 0.01, 0.003), Vector3(0, 0.057, 0), "#c22a1c r0.4 g0.6", _dial)
 	pointer.reparent(self)
 	pointer.name = "Pointer"
@@ -282,18 +278,3 @@ func _put(thing: String, place: Vector3, key: String) -> void:
 		sound("school_fold", place, -14.0)
 		lying.queue_free())
 	taker.used.connect(func(_player: Player) -> void: taker.queue_free())
-
-
-static func _make_door() -> ArrayMesh:
-	var w := DOOR.x
-	var h := DOOR.y
-	var pieces: Array[Array] = [[Blocks.rounded_mesh(DOOR, 0.004, SchoolKit.OCHRE), SchoolKit.at(w / 2.0, h / 2.0, 0)]]
-	for low: float in [0.13, h - 0.27]: # Louvers.
-		for i: int in 6:
-			pieces.append([Blocks.box_mesh(Vector3(0.2, 0.004, 0.006), "#3a2a12 r0.9"), SchoolKit.at(w / 2.0, low + i * 0.026, 0.0075)])
-			pieces.append([Blocks.box_mesh(Vector3(0.2, 0.012, 0.007), SchoolKit.OCHRE), SchoolKit.at(w / 2.0, low + 0.009 + i * 0.026, 0.0105, Vector3(0.5, 0, 0))])
-	pieces.append([Blocks.box_mesh(Vector3(0.075, 0.17, 0.004), SchoolKit.STEEL), SchoolKit.at(w - 0.06, 0.86, 0.011)])
-	pieces.append([Blocks.rounded_mesh(Vector3(0.022, 0.1, 0.022), 0.006, SchoolKit.CHROME), SchoolKit.at(w - 0.06, 0.86, 0.022)])
-	pieces.append([Blocks.cylinder_mesh(Vector3(0.062, 0.01, 0.062), SchoolKit.CHROME), SchoolKit.at(DIAL_AT.x, DIAL_AT.y, 0.012, Vector3(PI / 2.0, 0, 0))])
-	pieces.append([Blocks.cylinder_mesh(Vector3(0.048, 0.016, 0.048), "#17181a r0.35"), SchoolKit.at(DIAL_AT.x, DIAL_AT.y, 0.014, Vector3(PI / 2.0, 0, 0))])
-	return SchoolKit.join(pieces)

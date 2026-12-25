@@ -9,10 +9,9 @@ var _arrows: Array[Label3D] = []
 
 
 func _ready() -> void:
-	box(Vector3(0.02, 0.1, 0.02), Vector3(0, 0.15, 0), "yellow_trim")
-	rounded(Vector3(0.42, 0.2, 0.05), 0.008, Vector3.ZERO, "#d8cfae r0.5")
+	piece("walls/exit")
 	for side: float in [1.0, -1.0]:
-		var face := pivot(Vector3(0, 0, side * 0.026))
+		var face := pivot(Vector3(0, 0, side * 0.0215))
 		face.rotation.y = 0.0 if side > 0.0 else PI
 		_glow(label("EXIT", 0.115, Vector3(0.0, 0, 0.001), RED, "sign", face))
 		for way: float in [-1.0, 1.0]:

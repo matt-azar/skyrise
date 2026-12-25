@@ -13,6 +13,9 @@ const LONGEST_RULE := 9
 ## Signs no face has, or that would show as boxes, and what to print instead.
 const INSTEAD: Dictionary[String, String] = {"\u00a0": " ", "\u200b": "", "\u200e": "", "\u200f": "", "\ufeff": "", "\u2028": " ", "\t\t": "\t", "\r": "", "\u2003": "  ", "\u2002": " ", "\u2009": " ", "\u202f": " ", "ʺ": "″", "⁂": "* * *", "―": "—", "ﬅ": "st"}
 
+## Held while anything the books share is read or changed, as `LibOpenBook` sets pages on another thread.
+static var busy := Mutex.new()
+
 static var _faces: Dictionary[String, FontFile] = {}
 static var _fonts: Dictionary[String, Font] = {}
 static var _rules: Dictionary[String, PackedInt32Array] = {}
@@ -25,6 +28,7 @@ static var _endless: RegEx
 ## A face for the page: "serif", "serif_italic", "garamond"... Its letters may stand
 ## between two dots of the screen, so that the spaces are even at every size.
 static func font(id: String) -> Font:
+	busy.lock()
 	if not _fonts.has(id):
 		var spare: Array[Font] = []
 		for other: String in FALLBACKS:
@@ -37,28 +41,39 @@ static func font(id: String) -> Font:
 		inked.fallbacks = spare
 		if id in ["serif", "serif_italic"]: # Old presses pressed harder than screens do.
 			inked.variation_embolden = 0.12
+		inked.get_rids() # Made now, while no other thread can ask for them.
 		_fonts[id] = inked
-	return _fonts[id]
+	var found := _fonts[id]
+	busy.unlock()
+	return found
 
 
 ## The same with air between its letters.
 static func spaced(id: String, air: float) -> Font:
 	var key := "%s %d" % [id, roundi(air)]
+	busy.lock()
 	if not _fonts.has(key):
 		var wide := (font(id) as FontVariation).duplicate() as FontVariation
 		wide.spacing_glyph = roundi(air)
+		wide.get_rids()
 		_fonts[key] = wide
-	return _fonts[key]
+	var found := _fonts[key]
+	busy.unlock()
+	return found
 
 
 ## Capitals the height of small letters. Give it words in small letters.
 static func small_capitals() -> Font:
+	busy.lock()
 	if not _fonts.has("small"):
 		var small := (font("garamond") as FontVariation).duplicate() as FontVariation
 		small.opentype_features = {TextServerManager.get_primary_interface().name_to_tag("smcp"): 1}
 		small.spacing_glyph = 1
+		small.get_rids()
 		_fonts["small"] = small
-	return _fonts["small"]
+	var found := _fonts["small"]
+	busy.unlock()
+	return found
 
 
 static func _face(id: String) -> FontFile:
@@ -73,6 +88,7 @@ static func _face(id: String) -> FontFile:
 
 ## Which letters of a text no face can print.
 static func missing(text: String) -> String:
+	busy.lock()
 	if _odd == null:
 		_odd = RegEx.create_from_string("[^\\x{0}-\\x{7e}—–‘’“”…éè]")
 	var out := ""
@@ -84,6 +100,7 @@ static func missing(text: String) -> String:
 		seen[letter] = true
 		if letter not in [0xad, 0x2060] and not FALLBACKS.any(func(id: String) -> bool: return _face(id).has_char(letter)):
 			out += found.get_string()
+	busy.unlock()
 	return out
 
 
@@ -104,6 +121,13 @@ static func plain(text: String) -> String:
 
 ## Adds marks where long words may be parted, and keeps dashes with the word before them.
 static func soften(text: String) -> String:
+	busy.lock()
+	var out := _soften(text)
+	busy.unlock()
+	return out
+
+
+static func _soften(text: String) -> String:
 	if _long == null:
 		_long = RegEx.create_from_string("[A-Za-z]{%d,}" % SHORTEST)
 	if "—" in text:

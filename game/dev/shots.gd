@@ -42,11 +42,18 @@ func _ready() -> void:
 			await get_tree().create_timer(Player.STATION_SECONDS + 0.5).timeout
 		used = null
 		var level := int(view.level)
+		if view.has("seconds") and not Facts.has(Finale.OPEN): # Of the finale, for somebody who has been everywhere and stayed longest there.
+			Finale.borrow_visits()
+			for id: String in view.seconds:
+				Facts.put(Finale.SECONDS + id, view.seconds[id], ["floor_seconds"])
+			game.floors.unload_floor()
 		if view.get("bare", false): # Only the city, from a level that may have no stop.
 			game.floors.unload_floor()
 			game.city_is_visible(true)
 		elif game.floors.level != level or view.get("done", false):
 			if view.get("done", false): # A level of the finale after its act.
+				if view.has("given"):
+					Finale.give_up(view.given)
 				Finale.of(self).finish(level)
 			if view.get("finale", false):
 				Finale.pretend(level)
@@ -67,6 +74,12 @@ func _ready() -> void:
 		camera.global_position = Vector3(view.at[0], view.at[1] + Building.elevation(level), view.at[2])
 		camera.fov = view.get("fov", 75.0)
 		camera.rotation_degrees = Vector3(view.pitch, view.yaw, 0)
+		if view.has("act"): # A method of the finale's act and its arguments, to go to a moment of it.
+			FinaleAct.here(self).callv(view.act[0], (view.act as Array).slice(1))
+			await get_tree().create_timer(float(view.get("wait", 0.5))).timeout
+		if view.has("moment"): # Of an act that runs by itself: its `hold()` shows that.
+			FinaleAct.here(self).callv(&"hold", view.moment)
+			await get_tree().create_timer(0.6).timeout
 		if view.has("station"):
 			var station := game.floors.floor_root.get_node(NodePath(view.station)) as ActivityStation
 			if view.get("use", false):
@@ -78,6 +91,9 @@ func _ready() -> void:
 				var look: Array = view.get("look", [0, 0]) # Degrees to the right and up
 				station.view.rotation_degrees += Vector3(look[1], -look[0], 0)
 			camera.global_transform = station.view.global_transform
+		if view.has("tell"): # A group, a method and its arguments, such as shutting the player's eyes on 81.
+			get_tree().call_group.callv(view.tell)
+			await get_tree().create_timer(1.0).timeout
 		if view.get("as_player", false): # Standing there, with whatever the player wears.
 			game.player.place(Vector3(view.at[0], view.at[1] - 1.6 + Building.elevation(level), view.at[2]), camera.rotation.y, camera.rotation.x)
 			game.player.camera.make_current()

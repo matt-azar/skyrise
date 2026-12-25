@@ -43,14 +43,12 @@ func _ready() -> void:
 	_lot.add_child(_camera)
 	_glass = ShaderMaterial.new()
 	_glass.shader = load("res://game/props/reststop/tube.gdshader") as Shader
-	var quad := QuadMesh.new()
-	quad.size = Vector2(0.46, 0.35)
-	quad.material = _glass
-	part(quad, Vector3(-0.07, 0.27, 0.222)).visibility_range_end = 0.0
-	_knob = pivot(Vector3(0.25, 0.36, 0.225))
-	cylinder(0.03, 0.02, Vector3.ZERO, "chrome", _knob).rotation.x = PI / 2.0
-	box(Vector3(0.006, 0.05, 0.012), Vector3(0, 0, 0.012), "#121415 r0.5", _knob)
-	_label = words("", 0.02, Vector3(0.25, 0.415, 0.226), Color("ff9a50"), "sign")
+	var tube_ := part(RestStopParts.mesh("tv", "glass"), Vector3.ZERO)
+	tube_.material_override = _glass
+	tube_.visibility_range_end = 0.0
+	_knob = pivot(Vector3(0.25, 0.36, 0.208))
+	part(RestStopParts.mesh("tv", "knob"), Vector3.ZERO, _knob)
+	_label = words("", 0.02, Vector3(0.25, 0.415, 0.2112), Color("ff9a50"), "sign")
 	handle("Change the channel", Vector3(0.12, 0.13, 0.08), Vector3(0.25, 0.37, 0.24), func(_player: Player) -> void:
 		channel = (channel + 1) % CHANNELS.size()
 		sound("reststop_clunk", Vector3(0.25, 0.36, 0.2), -14.0, 1.5)
@@ -59,7 +57,6 @@ func _ready() -> void:
 		on = not on
 		sound("reststop_toggle", Vector3(0.25, 0.2, 0.2), -9.0)
 		_show())
-	cylinder(0.02, 0.02, Vector3(0.25, 0.2, 0.225), "chrome").rotation.x = PI / 2.0
 	_light = lamp(Vector3(-0.07, 0.3, 0.6), Color("a8c8ff"), 0.8, 3.4)
 	_snow = loop("loop_reststop_static", Vector3(0, 0.2, 0.2), -22.0, 8.0)
 	_tone = loop("loop_reststop_movie", Vector3(0, 0.2, 0.2), -17.0, 8.0)

@@ -59,7 +59,7 @@ func _finale_routes() -> Array:
 	for stop: Dictionary in Building.finale():
 		for view: Dictionary in JSON.parse_string(FileAccess.get_file_as_string("res://data/finale/views/%s.json" % stop.floor)):
 			var path := [-45.0, 45.0].map(func(turn: float) -> Array: return view.at + [view.yaw + turn, view.pitch])
-			routes.append({"name": view.name, "level": view.level, "seconds": 4, "path": path, "done": view.get("done", false)})
+			routes.append({"name": view.name, "level": view.level, "seconds": 4, "path": path, "done": view.get("done", false), "moment": view.get("moment", [])})
 	return routes
 
 
@@ -76,6 +76,8 @@ func _fly(route: Dictionary, screen: RID) -> Dictionary:
 		if Args.has("finale"):
 			_game.floors.announce() # So that its elevator goes where it belongs.
 			_camera.make_current()
+	if not route.get("moment", []).is_empty():
+		FinaleAct.here(self).callv(&"hold", route.moment)
 	var station := await sit(_game, route)
 	# Fly it once first, so compiling shaders does not count.
 	await _pass(route, WARM_UP_SECONDS, screen, station)

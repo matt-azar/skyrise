@@ -37,10 +37,7 @@ func _sit(thing: PropStation, at: Vector3) -> void:
 
 func _enter_yard(prop: String) -> Node3D:
 	if game == null:
-		await start_game()
-		await game.floors.load_floor(64)
-		game.elevator.place_at(64)
-		await physics_frames(3)
+		await start_on(64)
 	return await enter(prop)
 
 

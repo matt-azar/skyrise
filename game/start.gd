@@ -22,6 +22,7 @@ var _was_mute := false
 
 
 func _ready() -> void:
+	QuickScenes.start()
 	_bar.anchor_right = 0.0
 	_first.hide()
 	_was_mute = AudioServer.is_bus_mute(0)

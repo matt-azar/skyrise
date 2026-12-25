@@ -16,20 +16,11 @@ var _lamp: MeshInstance3D
 
 func _ready() -> void:
 	remember()
-	var body := part(Shapes.prism(PackedVector2Array([Vector2(-0.11, 0), Vector2(0.11, 0), Vector2(0.11, 0.025), Vector2(-0.05, 0.075), Vector2(-0.11, 0.075)]), 0.19, Blocks.material("#c9652a r0.3")), Vector3.ZERO)
-	body.rotation.y = -PI / 2.0
-	var keys := pivot(Vector3(0.035, 0.057, 0.035))
-	keys.rotation.x = atan2(0.05, 0.16)
-	for i: int in 12:
-		rounded(Vector3(0.017, 0.008, 0.014), 0.003, Vector3((i % 3 - 1) * 0.023, 0, (i / 3 - 1.5) * 0.02), "#d9cfb8 r0.4", keys)
-	_lamp = ball(0.005, Vector3(-0.06, 0.056, 0.06), "#4a2018 r0.3")
-	for side: float in [-1.0, 1.0]:
-		rounded(Vector3(0.016, 0.03, 0.05), 0.006, Vector3(side * 0.045, 0.085, -0.075), "#a85220 r0.4")
-	_handset = pivot(Vector3(0, 0.103, -0.075))
-	tube([Vector3(-0.08, 0, 0), Vector3(-0.05, 0.016, 0), Vector3(0.05, 0.016, 0), Vector3(0.08, 0, 0)], 0.012, "#c9652a r0.3", _handset)
-	for side: float in [-1.0, 1.0]:
-		cylinder(0.026, 0.03, Vector3(side * 0.09, -0.006, 0), "#c9652a r0.3", _handset)
-		cylinder(0.02, 0.004, Vector3(side * 0.09, -0.022, 0), "#121316 r0.6", _handset)
+	const SHELL := "#c9652a"
+	TelephoneParts.body(self, "keys", SHELL)
+	_lamp = ball(0.005, Vector3(-0.058, 0.069, 0.043), "#4a2018 r0.3")
+	_handset = pivot(TelephoneParts.REST.origin)
+	TelephoneParts.handset(_handset, SHELL)
 	var cord: Array[Vector3] = []
 	for i: int in 45: # Coiled, off the side and back round.
 		var along := i / 44.0
@@ -74,7 +65,7 @@ func _hang_up() -> void:
 
 
 func _process(delta: float) -> void:
-	var home := Transform3D(Basis.IDENTITY, Vector3(0, 0.103, -0.075))
+	var home := Transform3D(Basis.IDENTITY, TelephoneParts.REST.origin)
 	var goal := home
 	if _caller != null:
 		if _caller.camera.global_position.distance_to(global_position) > REACH:

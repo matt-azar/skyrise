@@ -187,11 +187,7 @@ def comforts():
     q = [s(1.7, 0.86, 0.46, 0, 0, 0, GLOSS, r=0.03), b(1.74, 0.04, 0.52, 0, 0.86, 0.01, GLOSS, r=0.015), b(1.66, 0.05, 0.42, 0, 0, 0.01, INK)]
     q += [b(1.702, 0.05, 0.464, 0, 0.5 + i * 0.07, 0, c, r=0.03) for i, c in enumerate((GREEN, SKY))]
     q += [b(0.42, 0.5, 0.012, 0.56, 1.25, -0.216, CHROME, r=0.005), b(0.86, 0.02, 0.36, -0.36, 1.32, -0.05, GLOSS, r=0.008), b(0.86, 0.02, 0.36, -0.36, 1.68, -0.05, GLOSS, r=0.008), b(0.02, 0.42, 0.34, -0.8, 1.29, -0.05, GLOSS), b(0.02, 0.42, 0.34, 0.08, 1.29, -0.05, GLOSS), hit(0.9, 0.42, 0.24, -0.36, 1.29, -0.12)]
-    dice = [SKY, WHITE, GREEN, WHITE]
-    for j in range(3):
-        q += [b(0.26, 0.05, 0.28, -0.66 + j * 0.28, 1.34 + i * 0.053, -0.05, dice[(i + j) % 4], r=0.02) for i in range(5 - j % 2)]
-        q += [b(0.26, 0.05, 0.28, -0.66 + j * 0.28, 1.7 + i * 0.053, -0.05, dice[(i + j + 1) % 4], r=0.02) for i in range(3 + j % 2)]
-    add("towels", q, script="towels")
+    add("towels", q, script="towels", models=[{"scene": "res://art/models/gym_towels/gym_towels.gltf", "at": [0, 0, 0], "only": ["Reception"]}])
     q = [s(0.4, 0.72, 0.34, 0, 0.12, 0.17, STEEL, r=0.04), b(0.36, 0.12, 0.28, 0, 0, 0.15, INK), s(0.44, 0.12, 0.4, 0, 0.82, 0.2, CHROME, r=0.05), lathe([[0, 0], [0.12, 0.002], [0.16, 0.012], [0.166, 0.014]], 0, 0.927, 0.21, STEEL)]
     q += [b(0.402, 0.05, 0.342, 0, 0.45 + i * 0.07, 0.17, c, r=0.03) for i, c in enumerate((COBALT, SKY))] + [tube([[-0.15, 0.0, 0.1], [-0.15, 0.03, 0.1], [-0.13, 0.05, 0.115]], 0.012, CHROME, 0, 0.93, 0)]
     add("fountain", q, script="fountain")
@@ -264,7 +260,7 @@ def lounge():
 
 for build in (front_desk, desk_things, behind_desk, wall_things, kiosk, turnstile, directory, trophies, notices, comforts, juice_bar, lounge):
     build()
-wprops("gym_reception", kinds)
+wprops("gym_reception", kinds, apart=True)
 
 
 def put(id_, kind, x, z, yaw=0, y=None, **more):

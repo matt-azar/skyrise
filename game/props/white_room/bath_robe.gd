@@ -6,6 +6,7 @@ extends Node3D
 const GROUP := &"white_room_robes"
 const WORN := ^"WhiteRoomRobe"
 const CUFFS := ^"WhiteRoomCuffs"
+const LONG := 1.25 # The model's length.
 
 var _player: Player
 
@@ -19,18 +20,8 @@ static func worn(node: Node) -> String:
 
 ## Hanging cloth, `long` from the shoulders down. The origin is at the collar.
 static func build(parent: Node3D, long: float, wide: float, paint: String, trim: String) -> void:
-	var cloth := PenthouseRoom.cloth(paint)
-	var body: Array[Vector2] = [Vector2(0.27 * wide, -long), Vector2(0.23 * wide, -long * 0.6), Vector2(0.2 * wide, -long * 0.35), Vector2(0.19 * wide, -0.16 * wide), Vector2(0.09 * wide, -0.04 * wide), Vector2(0.05 * wide, 0.0)]
-	_mesh(parent, PenthouseRoom.folded(body, Vector2(1.0, 0.45), 8, 0.12, cloth), Vector3.ZERO)
-	for side: float in [-1.0, 1.0]:
-		var sleeve: Array[Vector2] = [Vector2(0.07 * wide, -0.62 * wide), Vector2(0.065 * wide, -0.35 * wide), Vector2(0.03 * wide, -0.08 * wide)]
-		var arm := _mesh(parent, PenthouseRoom.folded(sleeve, Vector2(1, 0.85), 4, 0.1, cloth), Vector3(side * 0.17 * wide, 0, 0))
-		arm.rotation.z = side * 0.13
-		var cuff := _mesh(parent, Shapes.lathe(PackedVector2Array([Vector2(0.079 * wide, 0), Vector2(0.079 * wide, 0.07 * wide)]), PenthouseRoom.cloth(trim), 14), Vector3(side * 0.25 * wide, -0.62 * wide, 0))
-		cuff.rotation.z = side * 0.13
-		var lapel := PackedVector2Array([Vector2(side * 0.004, -0.42 * wide), Vector2(side * 0.075 * wide, -0.14 * wide), Vector2(side * 0.055 * wide, -0.01), Vector2(side * 0.02 * wide, -0.02)])
-		_mesh(parent, Shapes.prism(lapel, 0.012, Blocks.material(trim)), Vector3(0, 0, 0.088 * wide)).rotation.x = -0.05
-	_mesh(parent, Shapes.lathe(PackedVector2Array([Vector2(0.203 * wide, 0), Vector2(0.21 * wide, 0.02 * wide), Vector2(0.203 * wide, 0.04 * wide)]), Blocks.material(trim), 24, Vector2(1, 0.48)), Vector3(0, -maxf(long * 0.36, 0.2 * wide), 0))
+	var robe := WhiteRoomBathFitting.soft("white_room_robe", "white_room_robe", {"cloth": paint, "trim": trim})
+	_mesh(parent, robe, Vector3.ZERO).scale = Vector3(wide, long / LONG, wide)
 
 
 static func _mesh(parent: Node3D, mesh: Mesh, at: Vector3) -> MeshInstance3D:

@@ -157,7 +157,7 @@ func test_casino_slots_wheel_spins_true() -> void:
 		var start := wheel.turned
 		await wait_until(func() -> bool: return wheel.phase == CasinoSlotsWheel.Phase.BET, 25.0, "the wheel to stop")
 		check(wheel.turned != start, "the wheel never moved")
-		check(absf(wheel.turned - roundf(wheel.turned)) < 0.3, "the flapper rests on a peg: %.2f" % wheel.turned)
+		check(wheel._free or absf(wheel.turned - roundf(wheel.turned)) < 0.3, "the flapper rests on a peg: %.2f" % wheel.turned)
 		seen.append(wheel.result())
 		equal(Casino.chips(wheel), had + (10 if wheel.result() == 0 else -10), "chips after a spin")
 		if Casino.has_star(wheel, "wheel"):

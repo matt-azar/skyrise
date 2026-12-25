@@ -230,8 +230,7 @@ def judges():
 
 
 add("judges", judges(), script="gym/pool_judges")
-add("chair", [slab(0.4, 0.34, 0.09, 0.03, 0, 0.5, -0.19, VINYL_BLUE), b(0.42, 0.045, 0.4, 0, 0.43, 0, VINYL_BLUE, r=0.02, solid=True)]
-    + [tube([[x, 0, 0.17], [x, 0.43, 0.16]], 0.011, CHROME) for x in (-0.18, 0.18)] + [tube([[x, 0, -0.2], [x, 0.44, -0.18], [x, 0.8, -0.215]], 0.011, CHROME) for x in (-0.18, 0.18)],
+add("chair", [hit(0.42, 0.46, 0.4, 0, 0, 0)], models=[{"scene": "res://art/models/gym_chair/gym_chair.gltf", "at": [0, 0, 0], "only": ["Blue", "Legs"]}],
     seats=[{"at": [0, 0.475, 0], "size": [0.45, 0.85, 0.45]}])
 
 
@@ -306,15 +305,10 @@ def towels():
     for x in (-0.54, 0.54):
         q += [b(0.025, 1.5, 0.4, x, 0, 0, WHITE_PAINT, r=0.01)]
     q += [b(1.06, 0.025, 0.4, 0, y, 0, WHITE_PAINT) for y in (0.08, 0.52, 0.96, 1.44)] + [b(1.06, 1.42, 0.012, 0, 0.06, -0.19, COBALT)]
-    dice = __import__("random").Random(4)
-    for shelf, y in enumerate((0.105, 0.545)):
-        for i in range(3):
-            for j in range(4 if shelf == 0 else 3):
-                q += [b(0.3, 0.072, 0.31, -0.34 + i * 0.34 + dice.uniform(-0.01, 0.01), y + j * 0.074, 0.01 + dice.uniform(-0.01, 0.01), dice.choice(["#f6f3ea r0.98", "#f6f3ea r0.98", "#2a62be r0.98"]), r=0.03)]
     return q
 
 
-add("towels", towels(), script="gym/pool_towels")
+add("towels", towels(), script="gym/pool_towels", models=[{"scene": "res://art/models/gym_towels/gym_towels.gltf", "at": [0, 0, 0], "only": ["Pool"]}])
 
 
 def reel():
@@ -578,4 +572,4 @@ VIEWS = [
     look("passage", 18, 19.2, 3.4, 5),
 ]
 
-wprops("gym_pool", kinds)
+wprops("gym_pool", kinds, apart=True)

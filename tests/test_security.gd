@@ -23,9 +23,7 @@ func test_security_every_floor_has_cameras() -> void:
 
 # At real speed: the stills are unpacked in the background.
 func test_security_wall_shows_every_camera() -> void:
-	await start_game()
-	await game.floors.load_floor(47)
-	game.elevator.place_at(47)
+	await start_on(47)
 	var net := SecurityNet.of(game)
 	check(net != null, "there is no net")
 	equal(net.cells.size(), 88, "cells")

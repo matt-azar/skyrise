@@ -176,10 +176,7 @@ func test_sculptures_turn_and_the_map_lights() -> void:
 
 
 func _enter(level: int) -> void:
-	await start_game()
-	if game.floors.level != level:
-		await game.floors.load_floor(level)
-	await physics_frames(3)
+	await start_on(level)
 
 
 func _props() -> Node:

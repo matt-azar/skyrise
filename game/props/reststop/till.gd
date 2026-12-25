@@ -7,8 +7,7 @@ var _busy := false
 
 func _ready() -> void:
 	_drawer = pivot(Vector3(0, 0.055, 0))
-	rounded(Vector3(0.38, 0.09, 0.02), 0.005, Vector3(0, 0, 0.21), "#2a3032 r0.4 m0.5", _drawer)
-	box(Vector3(0.35, 0.05, 0.32), Vector3(0, -0.01, 0.04), "#14181a r0.7", _drawer)
+	part(RestStopParts.mesh("till", "Drawer"), Vector3.ZERO, _drawer)
 	var shown := words("NO SALE", 0.034, Vector3(0, 0.34, 0.012), Color("5affc8"), "terminal")
 	handle("Pay for gas", Vector3(0.42, 0.4, 0.42), Vector3(0, 0.2, 0), func(_player: Player) -> void:
 		if _busy:

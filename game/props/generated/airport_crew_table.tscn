@@ -1,60 +1,35 @@
 [gd_scene format=3]
-; built from 1ca15e357bce33a85716bf814c38aa66 as 733e166ea08cbb20ccd627090857602a
+; built from f92709d1e8be1a122496bea8e4262c57 as 8e53c1436f0a4be64cf0bece75196db1
 
-[ext_resource type="Material" path="res://art/materials/airport_aluminum.tres" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/airport_rooms/furniture.glb" id="ext_1"]
 
-[sub_resource type="StandardMaterial3D" id="paint_3ca93c9b98"]
-resource_name = "#cbbf9f r0.4"
-albedo_color = Color(0.79607844, 0.7490196, 0.62352943, 1)
-roughness = 0.4
-
-[sub_resource type="CylinderMesh" id="box_1"]
-lightmap_size_hint = Vector2i(31, 13)
-material = SubResource("paint_3ca93c9b98")
-add_uv2 = true
-top_radius = 0.475
-bottom_radius = 0.475
-height = 0.035
-radial_segments = 32
-rings = 0
-
-[sub_resource type="CylinderMesh" id="box_2"]
-lightmap_size_hint = Vector2i(5, 11)
-material = ExtResource("ext_1")
-add_uv2 = true
-top_radius = 0.04
-bottom_radius = 0.04
-height = 0.7
-radial_segments = 32
-rings = 0
-
-[sub_resource type="CylinderMesh" id="box_3"]
-lightmap_size_hint = Vector2i(17, 9)
-material = ExtResource("ext_1")
-add_uv2 = true
-top_radius = 0.25
-bottom_radius = 0.25
-height = 0.025
-radial_segments = 32
-rings = 0
-
-[sub_resource type="BoxShape3D" id="box_4"]
+[sub_resource type="BoxShape3D" id="box_1"]
 size = Vector3(0.7, 0.74, 0.7)
 
 [node name="AirportCrewTable" type="StaticBody3D" unique_id=958754286]
 
-[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7375, 0)
-mesh = SubResource("box_1")
-
-[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37, 0)
-mesh = SubResource("box_2")
+shape = SubResource("box_1")
 
-[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0125, 0)
-mesh = SubResource("box_3")
+[node name="Furniture1" parent="." unique_id=1046474103 instance=ExtResource("ext_1")]
 
-[node name="Box4Shape" type="CollisionShape3D" parent="." unique_id=760532560]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37, 0)
-shape = SubResource("box_4")
+[node name="bench" parent="Furniture1" index="0" unique_id=1377996713]
+visible = false
+
+[node name="book_stand" parent="Furniture1" index="1" unique_id=1738523053]
+visible = false
+
+[node name="crew_chair" parent="Furniture1" index="2" unique_id=689967328]
+visible = false
+
+[node name="mail_table" parent="Furniture1" index="4" unique_id=2025636051]
+visible = false
+
+[node name="quiet_chair" parent="Furniture1" index="5" unique_id=545269943]
+visible = false
+
+[node name="tape_deck" parent="Furniture1" index="6" unique_id=1488017833]
+visible = false
+
+[editable path="Furniture1"]
