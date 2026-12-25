@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 5f2fc9d5854815c59da34c6a2078d86c as 00179a5db9718293cffc331c07c204b7
+; built from 5ef91db4f3e9b32dcd04f7266da3fc7c as 00179a5db9718293cffc331c07c204b7
 
 [ext_resource type="PackedScene" path="res://game/props/generated/d89_conch.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/d89_doves.tscn" id="ext_2"]

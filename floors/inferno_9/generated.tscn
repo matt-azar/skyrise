@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 81095d1951b479cf1b027818b2249d5d as 2f667afc90f088a31d61dfc04c6c5383
+; built from 4dc170cd32c234523d0c9a2603f5e2f7 as 2f667afc90f088a31d61dfc04c6c5383
 
 [ext_resource type="Material" path="res://art/materials/cathedral_ashlar.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/cathedral_flags.tres" id="ext_2"]
