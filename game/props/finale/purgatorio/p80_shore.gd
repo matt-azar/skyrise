@@ -102,7 +102,9 @@ func _process(delta: float) -> void:
 	if player == null or _boat == null:
 		return
 	_sail(delta, player)
-	if to_local(player.global_position).y < SHALLOWS - 1.0 and not player.frozen:
+	# Far below is the elevator on its way up from the Inferno, with the player in it.
+	var high := to_local(player.global_position).y
+	if high < SHALLOWS - 1.0 and high > SHALLOWS - 30.0 and not player.frozen:
 		player.place(to_global(Vector3(1.0, 0.3, 7.0)), PI)
 
 
