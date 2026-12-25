@@ -1,0 +1,109 @@
+{
+ "lines": {
+  "film_welcome": {
+   "voice": "am_echo",
+   "effect": "radio",
+   "text": "This film is for new staff of the Annex. It covers your arrival, security, the daily measurement of the Article, and closing the floor for the night."
+  },
+  "film_arrive": {
+   "voice": "am_echo",
+   "effect": "radio",
+   "text": "Take the elevator to the fifty-first floor. Work begins at eight o'clock. Please be on the floor by ten minutes to eight."
+  },
+  "film_security": {
+   "voice": "am_echo",
+   "effect": "radio",
+   "text": "Sign the register at the front desk and show your badge. The guard will write the time beside your name."
+  },
+  "film_tray": {
+   "voice": "am_echo",
+   "effect": "radio",
+   "text": "Leave your watch, your keys and any other metal in the tray. Metal affects the instruments in the hangar."
+  },
+  "film_article": {
+   "voice": "am_echo",
+   "effect": "radio",
+   "text": "This is the Article. It was recovered in July of 1947. It stands on three supports, and the hangar is kept at sixty-eight degrees."
+  },
+  "film_measure": {
+   "voice": "am_echo",
+   "effect": "radio",
+   "text": "Two people measure the Article each morning. One holds the tape at the north mark. The other reads it at the south mark."
+  },
+  "film_record": {
+   "voice": "am_echo",
+   "effect": "radio",
+   "text": "Read the tape twice, and write both readings on the daily sheet. Do not correct a reading that looks wrong."
+  },
+  "film_close": {
+   "voice": "am_echo",
+   "effect": "radio",
+   "text": "At six o'clock, return each instrument to its shelf and lock the crate room. The last person to leave signs the register."
+  },
+  "film_lights": {
+   "voice": "am_echo",
+   "effect": "radio",
+   "text": "Leave the lights on in every room. They are to stay on overnight, and on Sundays and holidays."
+  },
+  "slide_1": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Slide one. Ridgeway, Nebraska, March 1950. Nine lights in a row, moving north. These were geese, lit from below by the town."
+  },
+  "slide_2": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Slide two. The colored spots are reflections inside the lens. We have received nineteen pictures like this one."
+  },
+  "slide_3": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Slide three. This is a hubcap, thrown by a boy of eleven. It is fourteen inches across."
+  },
+  "slide_4": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Slide four. The planet Venus, low in the west. It accounts for about one report in five."
+  },
+  "slide_5": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Slide five. The field on the morning of July 19, 1947. The wheat is flat for eighty yards, except for this ring."
+  },
+  "slide_6": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Slide six. The Article, as we found it, at five in the morning. We did not open the hatch. It was open."
+  },
+  "slide_7": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Slide seven. The elevator landing on this floor, finished in March of 1952. Lights, please."
+  },
+  "phone_crane": {
+   "voice": "af_nicole",
+   "effect": "phone",
+   "text": "This is a recording. The Annex of Weights and Measures is closed for the night. The office opens at nine o'clock."
+  },
+  "phone_rourke": {
+   "voice": "am_michael",
+   "effect": "phone",
+   "text": "This is a recording. Hangar report, six p.m. The lifting field is off. The main doors are shut. The Article is on its supports."
+  },
+  "phone_halasz": {
+   "voice": "bm_george",
+   "effect": "phone",
+   "text": "This is a recording. Signals report, six p.m. All three receivers are on. The chart paper was changed today and will last nine days."
+  },
+  "letter_1": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Memorandum to Miss Crane. Please order two hundred electric lamps, sixty watt, and arrange for the building to change them after we leave."
+  },
+  "letter_2": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Memorandum to Mr. Rourke. Grease the hangar door rails before Thursday. Leave the control board switched on and the key in it."
+  }
+ }
+}

@@ -385,6 +385,7 @@ func _photograph_glass() -> void:
 	var light := DirectionalLight3D.new()
 	light.rotation = Vector3(PI / 2.0 - 0.5, 0, 0)
 	light.light_energy = 0.9
+	light.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
 	studio.add_child(light)
 	add_child(studio)
 	await _develop(studio)

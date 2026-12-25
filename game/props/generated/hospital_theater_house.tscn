@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 83d19800408fe31fac8b84cc0f5291eb as 6336d407f2cbe06e27038ee8cf0f483f
+
+[ext_resource type="Script" path="res://game/props/hospital/theater_house.gd" id="ext_1"]
+
+[node name="HospitalTheaterHouse" type="StaticBody3D" unique_id=1880686185]
+script = ExtResource("ext_1")

@@ -145,14 +145,13 @@ def stall():
         x = -0.875 + i * 0.25
         mat = ("#8a6a34 r1", "#c9b68c r1")[i % 2]
         parts += [b(0.252, 0.012, 0.62, x, 2.4, -0.18, mat, turn=[10, 0, 0]), b(0.252, 0.012, 0.66, x, 2.27, 0.42, mat, turn=[16, 0, 0]), prism([[-0.125, 0.18], [0.125, 0.18], *arc(0, 0.09, 0.125, 0, -180, 6)], 0.01, x, 2.02 - (0.12 if i == 7 else 0), 0.745, mat, turn=[0, 0, 14 if i == 7 else 0])]
-    # Cabbages, onions and a scale
-    parts += [sph(0.17, 0.15, 0.17, x, 0.87, z, m, sides=12) for x, z, m in ((-0.72, 0.1, "#6d8c4c r0.8"), (-0.55, 0.16, "#7b9a56 r0.8"), (-0.62, -0.06, "#5f7d43 r0.8"))]
-    parts += [sph(0.07, 0.065, 0.07, -0.2 + dice.uniform(-0.13, 0.13), 0.87, -0.05 + dice.uniform(-0.12, 0.12), "#9a5a34 r0.5", sides=10) for _ in range(9)]
-    parts += [sph(0.17, 0.15, 0.17, 0.75, 0, 0.95, "#6d8c4c r0.8", sides=12), sph(0.07, 0.065, 0.07, 0.2, 0, 0.85, "#9a5a34 r0.5", sides=10), sph(0.07, 0.065, 0.07, -0.1, 0, 1.1, "#9a5a34 r0.5", sides=10)]
-    parts += [cyl(0.02, 0.5, 0.72, 0.87, -0.16, BRONZE), b(0.42, 0.012, 0.014, 0.72, 1.35, -0.16, BRONZE, turn=[0, 0, 9])]
-    for side, drop in ((-1, 0.36), (1, 0.3)):
-        parts += [tube([[0.72 + side * 0.2, 1.355 + side * 0.03, -0.16], [0.72 + side * 0.2, 1.355 - drop, -0.16]], 0.003, BRONZE, sides=4), lathe([[0, 0], [0.05, 0.004], [0.085, 0.022], [0.08, 0.022], [0, 0.008]], 0.72 + side * 0.2, 1.33 - drop, -0.16, BRONZE, sides=16)]
-    return prop(parts, models=[model("wicker_basket_01", -0.55, 0.27, 0.02, 20), model("wooden_crate_01", 1.55, 0, -0.05, 14, scale=0.8)], merge=True)
+    parts += [find("basket", -0.62, 0.87, 0.02, 4), *heap(["apple_red", "apple_gold", "apple_red"], 17, -0.62, 0.9, 0.02, 0.36, 0.27, 3), find("basket", -0.1, 0.87, -0.02, -3), *heap(["onion"], 19, -0.1, 0.9, -0.02, 0.36, 0.27, 5)]
+    parts += [*heap(["pear_ripe", "pear_green"], 9, 0.32, 0.875, 0.14, 0.26, 0.24, 8), *heap(["pomegranate"], 6, 0.36, 0.87, -0.17, 0.3, 0.2, 9, layers=2)]
+    parts += [find("jug_clay", 0.68, 0.87, -0.16, 200), find("jug_round", 0.84, 0.87, 0.05, 100), find("bowl_red", 0.62, 0.87, 0.16), *[find("fig", 0.62 + 0.035 * math.cos(q), 0.9, 0.16 + 0.035 * math.sin(q), q * 80, tip=(70, 20 * q)) for q in (0, 1.6, 3.1, 4.7)], find("mug", 0.83, 0.87, 0.26, 40)]
+    # Underneath, and what has rolled off
+    parts += [find("jar_eared", -0.62, 0.27, 0.0, 30), find("pot_cooking", -0.22, 0.27, 0.02, 80), find("jug_clay", 0.12, 0.27, -0.03, 140), find("amphora", 0.62, 0.36, 0.0, 0, 0.95, tip=(0, 84))]
+    parts += [find("apple_gold", 0.2, 0.0, 0.85, 40, tip=(30, 0)), find("onion", -0.1, 0.0, 1.1, 10, tip=(80, 0)), find("apple_red", 0.75, 0.0, 0.95, 190, tip=(0, 60))]
+    return prop(parts, models=[model("wooden_crate_01", 1.55, 0, -0.05, 14, scale=0.8)], merge=True)
 
 
 def notice_wall(long, seed):

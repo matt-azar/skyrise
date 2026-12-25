@@ -26,7 +26,7 @@ func _ready() -> void:
 	cylinder(0.128, 1.12, JAR + Vector3(0, 0.55, 0), "#a9c4c4 r0.06 a0.16")
 	_water = cylinder(0.12, 1.0, JAR, "#46707c r0.06 a0.72")
 	_float = pivot(JAR)
-	cylinder(0.075, 0.035, Vector3(0, 0.0, 0), "#6b4a2f r0.75", _float)
+	cylinder(0.075, 0.035, Vector3(0, 0.0, 0), "rome_timber_moving", _float)
 	cylinder(0.005, 0.16, Vector3(0, 0.09, 0), "#b8923f r0.35 m0.9", _float)
 	box(Vector3(0.36, 0.008, 0.008), Vector3(0.18, 0.165, 0), "#b8923f r0.35 m0.9", _float)
 	box(Vector3(0.008, 0.008, 0.07), Vector3(0.355, 0.165, -0.03), "#8a1f1c r0.5", _float)

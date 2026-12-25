@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c73c824ebb13bdb417689bfb72411014 as 5abf6935c468f3ba945a17651feca324
+
+[ext_resource type="Script" path="res://game/props/lib/rare_grille.gd" id="ext_1"]
+
+[node name="LibRareGrille" type="StaticBody3D" unique_id=1328725556]
+script = ExtResource("ext_1")

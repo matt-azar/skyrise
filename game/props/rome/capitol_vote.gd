@@ -29,7 +29,7 @@ func _ready() -> void:
 	_motions = Building.read_json(FILE).motions
 	# The board: wax in a wooden frame, on the wall behind
 	part(RomeCapitol.joined([
-		[Blocks.rounded_mesh(Vector3(1.32, 0.78, 0.04), 0.01, "#3b271a r0.7"), Transform3D.IDENTITY],
+		[Blocks.rounded_mesh(Vector3(1.32, 0.78, 0.04), 0.01, "rome_oak"), Transform3D.IDENTITY],
 		[Blocks.rounded_mesh(Vector3(1.2, 0.66, 0.02), 0.004, "#241d1b r0.35"), Transform3D(Basis.IDENTITY, Vector3(0, 0, 0.018))],
 	]), Vector3(0, 1.72, -0.55))
 	words("THE MOTION", 0.05, Vector3(0, 1.975, -0.515), Color("b8923f"), "serif_bold")

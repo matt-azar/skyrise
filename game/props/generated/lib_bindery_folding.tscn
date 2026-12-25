@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 5d7fbb1e46f793e76446507903e5fb2e as 3810b3c04e400531030eb804f2eddb77
+
+[ext_resource type="Script" path="res://game/props/lib/bindery_folding.gd" id="ext_1"]
+
+[node name="LibBinderyFolding" type="StaticBody3D" unique_id=1606767419]
+script = ExtResource("ext_1")

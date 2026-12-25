@@ -1,0 +1,19 @@
+{
+  "books_wanted": {"title": "Books Wanted", "artist": "C. B. Falls", "year": "1918", "line": "The American Library Association collected donated books for soldiers at home and in France."},
+  "camp_library": {"title": "The Camp Library Is Yours", "artist": "C. B. Falls", "year": "1917", "line": "It was printed for the libraries in army training camps."},
+  "lonely_hours": {"title": "Banish Lonely Hours in Camp!", "artist": "Massachusetts Library War Council", "year": "1917", "line": "It was printed for Camp Library Week, September 24 to 30."},
+  "war_service": {"title": "Library War Service", "artist": "American Library Association", "year": "1918", "line": "The photographs show camp and hospital libraries."},
+  "january": {"title": "A Year of Good Reading Ahead", "artist": "Hazlett, WPA Illinois", "year": "1941", "line": "It was printed for the Statewide Library Project in Illinois."},
+  "march": {"title": "In March Read the Books You've Always Meant to Read", "artist": "WPA Illinois", "year": "1941", "line": "It was printed for the Statewide Library Project in Illinois. The books name nine authors."},
+  "september": {"title": "Back to Books", "artist": "WPA Illinois", "year": "1940", "line": "It was printed for the Statewide Library Project in Illinois."},
+  "october": {"title": "October's Bright Blue Weather", "artist": "Albert M. Bender, WPA Illinois", "year": "1940", "line": "It was printed for the Statewide Library Project in Illinois."},
+  "passports": {"title": "Passports to Adventure", "artist": "WPA Illinois", "year": "1939", "line": "It advertised adventure stories at public libraries."},
+  "curb": {"title": "Curb Service", "artist": "WPA Illinois", "year": "about 1940", "line": "The Chicago Public Library ran this service in the Randolph Street corridor."},
+  "thanksgiving": {"title": "The Chap-Book, Thanksgiving Number", "artist": "Will H. Bradley", "year": "1895", "line": "It advertised The Chap-Book, a magazine published in Chicago."},
+  "harper_may98": {"title": "Harper's for May", "artist": "Edward Penfield", "year": "1898", "line": "Penfield drew a poster for almost every issue of Harper's from 1893 to 1899."},
+  "harper_may99": {"title": "Harper's for May", "artist": "Edward Penfield", "year": "1899", "line": "Penfield drew a poster for almost every issue of Harper's from 1893 to 1899."},
+  "twins": {"title": "The Chap-Book, The Twins", "artist": "Will H. Bradley", "year": "1894", "line": "It advertised The Chap-Book, a magazine published in Chicago."},
+  "his_book": {"title": "Bradley, His Book", "artist": "Will H. Bradley", "year": "1896", "line": "It advertised Bradley's own magazine."},
+  "hey_fellows": {"title": "Hey Fellows!", "artist": "John E. Sheridan", "year": "1918", "line": "It was printed for the United War Work Campaign of November 1918."},
+  "augusta": {"title": "Augusta Lanthorn", "artist": "", "year": "", "card": "AUGUSTA LANTHORN\n1858 – 1931", "line": "Augusta Lanthorn (1858–1931), founder of the library."}
+}

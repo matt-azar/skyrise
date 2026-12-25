@@ -1,0 +1,200 @@
+{
+ "clara": {
+  "name": "Augusta's letter to her sister",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.26
+  ],
+  "pages": [
+   [
+    {
+     "small": "March 3, 1929"
+    },
+    {
+     "hand": "Dear Clara,",
+     "points": 38
+    },
+    {
+     "hand": "You asked why the library must never close, and how I will pay for the gas. The gas is in the budget.",
+     "points": 38
+    },
+    {
+     "hand": "The winter Father died I could not sleep, and I walked in the city at night. One night at four o'clock I found a reading room that was still open, because the man at the desk had fallen asleep. He woke and asked me, “What would you like to read?” I stayed until morning.",
+     "points": 38
+    },
+    {
+     "hand": "I want other people to have a place like that, so this library will be open every night. Please come and see it.",
+     "points": 38
+    },
+    {
+     "hand": "Your Gussie",
+     "points": 38
+    }
+   ]
+  ]
+ },
+ "solutions": {
+  "name": "notebook of solutions",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.27
+  ],
+  "pages": [
+   [
+    {
+     "title": "Proposed solutions",
+     "center": true
+    },
+    {
+     "small": "The cipher manuscript. Staff notes.",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "1. Latin with the vowels left out. P. Pym.",
+     "points": 40
+    },
+    {
+     "hand": "Too few different word endings for Latin. E. Sorrel.",
+     "points": 40
+    },
+    {
+     "hand": "2. Latin with every word reversed. P. Pym.",
+     "points": 40
+    },
+    {
+     "hand": "Tested on ten pages. It does not work. E. S.",
+     "points": 40
+    }
+   ],
+   [
+    {
+     "hand": "3. A substitution cipher for English. The commonest letter would be E. It gives no English words. F. Adeyemi.",
+     "points": 40
+    },
+    {
+     "hand": "4. The circles are maps of islands. I compared them with every chart we have. No match. Dr. Halloran.",
+     "points": 40
+    }
+   ],
+   [
+    {
+     "hand": "5. A recipe book. The jars on leaf 99 look like an apothecary's. This may be right, but it does not help to read it. T. Wren.",
+     "points": 40
+    },
+    {
+     "hand": "6. A hoax. P. Pym.",
+     "points": 40
+    },
+    {
+     "hand": "The parchment was made between 1404 and 1438, and the letters follow regular patterns. A hoax is possible. E. S.",
+     "points": 40
+    }
+   ],
+   [
+    {
+     "hand": "7. A made-up language. Some words come three times in a row. F. Adeyemi.",
+     "points": 40
+    },
+    {
+     "hand": "8. An East Asian language written with an invented alphabet. This would explain the short words. T. Wren.",
+     "points": 40
+    },
+    {
+     "hand": "No solution so far reads more than one page. Please add new ones below. E. Sorrel.",
+     "points": 40
+    },
+    {
+     "gap": 30
+    },
+    {
+     "hand": "9.",
+     "points": 40
+    }
+   ]
+  ]
+ },
+ "rules": {
+  "name": "Miss Sorrel's rules",
+  "style": "plain",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "Rare Books",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Wash and dry your hands before you touch a book."
+    },
+    {
+     "text": "Turn pages by the upper corner."
+    },
+    {
+     "text": "Use pencils only."
+    },
+    {
+     "text": "Keep the gate shut. The books need air at 50 percent humidity."
+    },
+    {
+     "text": "Please speak quietly."
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "E. Sorrel, Keeper of Rare Books"
+    }
+   ]
+  ]
+ },
+ "chains": {
+  "name": "card on the chained books",
+  "style": "plain",
+  "size": [
+   0.15,
+   0.1
+  ],
+  "pages": [
+   [
+    {
+     "text": "Libraries chained their books from about 1300 to 1700, when a book could cost as much as a house."
+    },
+    {
+     "small": "You may take one down."
+    }
+   ]
+  ]
+ },
+ "cases": {
+  "name": "card on the glass case",
+  "style": "plain",
+  "size": [
+   0.19,
+   0.14
+  ],
+  "pages": [
+   [
+    {
+     "text": "Left: a leaf of the Gutenberg Bible, Mainz, about 1455."
+    },
+    {
+     "text": "Middle: the title page of Shakespeare's First Folio, London, 1623."
+    },
+    {
+     "text": "Right: a miniature book of a poem by Emily Dickinson."
+    }
+   ]
+  ]
+ }
+}

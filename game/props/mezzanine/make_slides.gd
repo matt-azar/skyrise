@@ -45,6 +45,7 @@ func _ready() -> void:
 	_sun = DirectionalLight3D.new()
 	_sun.light_color = Color(1.0, 0.92, 0.78)
 	_sun.light_energy = 2.2
+	_sun.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_AND_SKY # Drawn once, with the sun in it.
 	_sun.shadow_enabled = true
 	_sun.directional_shadow_max_distance = 700.0
 	add_child(_sun)

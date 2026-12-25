@@ -1,0 +1,17 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "lab_prints_poster": {"script": "res://game/props/secret_lab/prints_poster.gd", "boxes": [
+    ]},
+    "lab_prints_clock": {"script": "res://game/props/secret_lab/prints_clock.gd", "boxes": [
+    ]},
+    "lab_prints_sign": {"script": "res://game/props/secret_lab/prints_sign.gd", "boxes": [
+    ]},
+    "lab_prints_board": {"script": "res://game/props/secret_lab/prints_board.gd", "boxes": [
+    ]},
+    "lab_prints_calendar": {"script": "res://game/props/secret_lab/prints_calendar.gd", "boxes": [
+    ]},
+    "lab_prints_extinguisher": {"script": "res://game/props/secret_lab/prints_extinguisher.gd", "boxes": [
+    ]}
+  }
+}

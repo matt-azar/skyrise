@@ -156,7 +156,7 @@ func _return_heart() -> void:
 ## Organs that have been lifted out lie in the dish in front.
 func _show(smoothly := false) -> void:
 	for i: int in _organs.size():
-		var to := Vector3(-0.12 + i * 0.08, 0.815, 0.32) if taken[i] else PLACES[i]
+		var to := Vector3(-0.105 + i * 0.07, 0.855, 0.35) if taken[i] else PLACES[i]
 		if smoothly:
 			create_tween().set_trans(Tween.TRANS_SINE).tween_property(_organs[i], "position", to, 0.35)
 		else:

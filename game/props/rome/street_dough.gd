@@ -8,6 +8,7 @@ enum Step {KNEAD, CUT}
 const PUSHES := 10
 const SPIN := 1.5 # How fast the board turns under the knife, in radians a second.
 const AT := Vector3(0, 0.875, 0.06)
+const RISEN := 0.85 # The dough, beside a baked loaf.
 
 var step := Step.KNEAD
 var pushes := 0
@@ -30,11 +31,15 @@ func _ready() -> void:
 	_station.pressed.connect(_press)
 	_station.finished.connect(func() -> void: set_process(false))
 	_dough = pivot(AT)
-	_lump = ball(0.1, Vector3(0, 0.045, 0), "#e8dcc0 r0.7", _dough)
+	_lump = part(RomeFinds.mesh(RomeStreetLoaf.FIND), Vector3.ZERO, _dough)
+	_lump.scale = Vector3.ONE * RISEN
+	var paint := (_lump.mesh.surface_get_material(0) as StandardMaterial3D).duplicate() as StandardMaterial3D
+	paint.albedo_color = RomeStreetLoaf.color(0.0)
+	_lump.material_override = paint
 	_knife = pivot(Vector3(0.34, 0.885, 0.16))
 	var made := BowlingAssembly.new()
 	made.prism(PackedVector2Array([Vector2(0, 0), Vector2(0.17, 0), Vector2(0.21, 0.02), Vector2(0.19, 0.04), Vector2(0, 0.036)]), 0.003, Vector3.ZERO, "#8b8d8c r0.35 m0.7")
-	made.rounded(Vector3(0.11, 0.03, 0.02), 0.008, Vector3(-0.055, 0.02, 0), "#6b4a2f r0.7")
+	made.rounded(Vector3(0.11, 0.03, 0.02), 0.008, Vector3(-0.055, 0.02, 0), "rome_timber_moving")
 	part(made.build(), Vector3.ZERO, _knife)
 	_rest_knife()
 	set_process(false)
@@ -102,7 +107,7 @@ func _finish() -> void:
 		if old != _lump:
 			old.queue_free()
 	_dough.rotation = Vector3.ZERO
-	_lump.scale = Vector3.ONE
+	_lump.scale = Vector3.ONE * RISEN
 	_lump.show()
 	_rest_knife()
 
@@ -125,8 +130,8 @@ func _process(delta: float) -> void:
 	if step == Step.KNEAD:
 		_squash = move_toward(_squash, 0.0, delta * 3.0)
 		var flat := sin(_squash * PI) * 0.45
-		_lump.scale = Vector3(1.05 + flat * 0.5, 0.8 - flat, 1.05 + flat * 0.3)
-		_lump.position = Vector3(_side * flat * 0.06, 0.1 * _lump.scale.y * 0.95, 0)
+		_lump.scale = Vector3(1.05 + flat * 0.5, 0.8 - flat, 1.05 + flat * 0.3) * RISEN
+		_lump.position = Vector3(_side * flat * 0.06, 0, 0)
 		_dough.rotation.y += _side * delta * _squash * 1.6
 	elif _busy <= 0.0:
 		_dough.rotation.y += SPIN * delta

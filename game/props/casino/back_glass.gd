@@ -35,6 +35,7 @@ var _table: CasinoBackTable
 var _voice: Voice
 var _called := 0
 var _visit := 0
+var _shutter: Tween
 
 
 func _ready() -> void:
@@ -101,6 +102,8 @@ func _begin() -> void:
 	phase = Phase.WATCH
 	_station.field_of_view = 60.0
 	_station.view.transform = Transform3D(Basis.looking_at(Vector3(0, -1.0, -0.42)), Vector3(0, 0.95, 0.42))
+	_stop_shutter() # It may still be closing from the last visit.
+	_cover.hide()
 	_smoke.set_shader_parameter(&"shut", 0.0)
 	sound("casino_back_glass", Vector3(0, 0.45, 0), -8.0)
 	await get_tree().create_timer(Player.STATION_SECONDS * 0.75, false).timeout
@@ -127,6 +130,8 @@ func _leave() -> void:
 	Captions.offer(self, [])
 	if table() != null:
 		table().stop()
+		_voice.quiet()
+	_stop_shutter()
 	if not is_inside_tree():
 		return
 	if not _through:
@@ -135,14 +140,21 @@ func _leave() -> void:
 	_through = false
 	# Dark while the eye comes back up through the floor.
 	_smoke.set_shader_parameter(&"shut", 1.0)
-	var tween := create_tween()
-	tween.tween_interval(Player.STATION_SECONDS * 0.7)
-	tween.tween_method(_shut, 1.0, 0.0, 0.2)
-	tween.tween_callback(_cover.hide)
+	_shutter = create_tween()
+	_shutter.tween_interval(Player.STATION_SECONDS * 0.7)
+	_shutter.tween_method(_shut, 1.0, 0.0, 0.2)
+	_shutter.tween_callback(_cover.hide)
 
 
 func _fade(to: float) -> void:
-	create_tween().tween_method(_shut, 1.0 - to, to, SHUTTER)
+	_stop_shutter()
+	_shutter = create_tween()
+	_shutter.tween_method(_shut, 1.0 - to, to, SHUTTER)
+
+
+func _stop_shutter() -> void:
+	if _shutter != null:
+		_shutter.kill()
 
 
 func _shut(amount: float) -> void:

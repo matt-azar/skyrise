@@ -1,12 +1,8 @@
 [gd_scene format=4]
-; built from 42cea2ec84fd56f5fa7562477a4b98b6 as 6849327a2c6620c86bfdd21f612adec1
+; built from c4c0415dfd527a61a43acdd2e53da324 as a513d9d7dbf5531492e6a127a7ee824b
 
 [ext_resource type="Material" path="res://art/materials/rome_marble_carved.tres" id="ext_1"]
-
-[sub_resource type="StandardMaterial3D" id="paint_8289e5566a"]
-resource_name = "#3b271a r0.7"
-albedo_color = Color(0.23137255, 0.15294118, 0.101960786, 1)
-roughness = 0.7
+[ext_resource type="Material" path="res://art/materials/rome_oak.tres" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_3d91dbb960"]
 resource_name = "#34322f r0.6 m0.6"
@@ -36,8 +32,8 @@ _surfaces = [{
 "index_count": 144,
 "index_data": PackedByteArray("AAABAAIAAAACAAMAAAADAAQAAAAEAAUAAAAFAAYAAAAGAAcAAAAHAAgAAAAIAAkAAAAJAAoAAAAKAAsAAAALAAwAAAAMAA0ADgAPABAADgARAA8AEgATABQAEgAVABMAFAAWABcAFAATABYAFwAYABkAFwAWABgAGQAaABsAGQAYABoAHAAdAB4AHAAfAB0AHgAgACEAHgAdACAAIQAiACMAIQAgACIAJAAlACYAJAAnACUAJgAoACkAJgAlACgAKgArACwAKgAtACsALAAuAC8ALAArAC4AMAAxADIAMgAxADMAMwAxADQANAAxADUANQAxADYANgAxADcANwAxADgAOAAxADkAOQAxADoAOgAxADsAOwAxADwAPAAxAD0A"),
 "lods": [0.13814409, PackedByteArray("AAABAAIAAAACAAQAAAAEAAYAAAAGAAkAAAAJAAsAAAALAA0ADgAPABAADgARAA8AEgAVABcAFwAVABYAFwAWABsAGwAWABoAHAAfACMAIwAfACIAJAAnACkAKQAnACgAKgAtAC8ALwAtAC4AMAAxADIAMgAxADQANAAxADYANgAxADkAOQAxADsAOwAxAD0A")],
-"material": SubResource("paint_8289e5566a"),
-"name": "#3b271a r0.7",
+"material": ExtResource("ext_2"),
+"name": "rome_oak",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 62,

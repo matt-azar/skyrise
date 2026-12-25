@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 23b62a4f5f6812b5ba2f678720eafc81 as b3af597b7c602502298b0ef9031e42b6
+
+[ext_resource type="Script" path="res://game/props/lib/stacks_lights.gd" id="ext_1"]
+
+[node name="LibStacksLights" type="StaticBody3D" unique_id=308350495]
+script = ExtResource("ext_1")

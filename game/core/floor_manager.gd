@@ -14,6 +14,8 @@ signal coming ## The old floor is gone and none of the new one is in yet. `level
 signal changed
 ## A piece of the floor came in, and its longest step took this. For measuring.
 signal added(piece: Node, microseconds: int)
+## How much of the coming floor is there, from 0 to 1, for the loading screen.
+signal progressed(share: float)
 ## Like the tree's process_frame. Waiting for our own signal is safe if the game
 ## closes meanwhile.
 signal _frame
@@ -24,6 +26,7 @@ const GROUP := &"floor_manager"
 ## Microseconds of work in each frame, while the elevator moves and otherwise.
 const RIDE_BUDGET := 8000
 const BUDGET := 60000
+const COMPILE_BUDGET := 30000 # While the loading screen shows how it goes.
 
 ## Added last, in the order they have in the scene.
 const LATE: Array[String] = ["Props", "Lights", "Reflections"]
@@ -39,6 +42,9 @@ const READERS := 4
 ## frame may take before the next one shows fewer.
 const SHOWN := Vector2i(16, 128)
 const LONG_FRAME := 25000
+
+## The part of loading a floor that is reading it. The rest is adding it.
+const READING := 0.6
 
 const NEAR := 0.4 # Metres from a storey's floor that count as being on it.
 
@@ -61,6 +67,9 @@ static var reads_ahead := DisplayServer.get_name() != "headless"
 
 ## The game is closing, so the reading thread gives up as soon as it can.
 static var _is_closing := false
+
+## How much of the floor's files the reading thread has read, from 0 to 1.
+static var _read_share := 0.0
 
 ## Compiled already. Kept, so that none is compiled twice.
 static var _compiled: Dictionary[String, Resource] = {}
@@ -302,11 +311,13 @@ func load_floor(new_level: int, riding := false, underfoot := Callable()) -> boo
 	_is_reading = true # The old floor goes on as usual meanwhile.
 	_doing = "reading"
 	var found: Reading
+	_read_share = 0.0
 	if reads_ahead:
 		_reader = Thread.new()
 		_reader.start(_read.bind(String(stop.floor)))
 		while _reader.is_alive():
 			await _frame
+			progressed.emit(_read_share * READING)
 		found = _reader.wait_to_finish() as Reading
 		_reader = null
 	else:
@@ -339,6 +350,7 @@ func load_floor(new_level: int, riding := false, underfoot := Callable()) -> boo
 	_storeys = RoomReflections.heights(String(stop.floor), _holder.position.y)
 	_holder.process_mode = Node.PROCESS_MODE_DISABLED # Nothing runs until all is there.
 	_to_come = found.pieces
+	var pieces := maxi(_to_come.size(), 1)
 	_lightmap = found.lightmap
 	_grid = found.grid
 	add_child(_holder)
@@ -354,6 +366,7 @@ func load_floor(new_level: int, riding := false, underfoot := Callable()) -> boo
 	while not _to_come.is_empty() and not (_is_swap and _to_come[0].parent.name == &"Reflections"):
 		await _breathe()
 		await _add(_to_come.pop_front())
+		progressed.emit(lerpf(1.0, READING, float(_to_come.size()) / pieces))
 	while _waiting > 0:
 		await _frame
 	_doing = "hanging cameras"
@@ -547,11 +560,38 @@ static func compile(floor_id: String) -> void:
 		_compile("look %d" % i, kinds[i])
 
 
-static func _compile(id: String, what: Resource) -> void:
+## Compiles what all floors ask for, a little in each frame. `report` is called with
+## how much is done, from 0 to 1. Afterwards Godot has them on disk, for every start
+## until one of them changes.
+func compile_all(report: Callable) -> void:
+	_begin_slice(COMPILE_BUDGET)
+	var paths := shader_files()
+	var kinds: Array = load(LOOKS).get_meta(&"looks")
+	for i: int in paths.size() + kinds.size():
+		if i < paths.size():
+			if ResourceLoader.exists(paths[i]):
+				_compile(paths[i], load(paths[i]), 0)
+		else:
+			_compile("look %d" % (i - paths.size()), kinds[i - paths.size()], 0)
+		report.call(float(i + 1) / (paths.size() + kinds.size()))
+		await _breathe()
+
+
+## The shader files that floors use, each once.
+static func shader_files() -> Array[String]:
+	var found: Array[String] = []
+	for list: Array in (load(LOOKS).get_meta(&"shaders") as Dictionary).values():
+		for path: String in list:
+			if path not in found:
+				found.append(path)
+	return found
+
+
+static func _compile(id: String, what: Resource, rest_msec := 10) -> void:
 	if not _compiled.has(id) and not _is_closing:
 		what.get_rid()
 		_compiled[id] = what
-		OS.delay_msec(10)
+		OS.delay_msec(rest_msec)
 
 
 ## Reads a few files at a time. Asking for all at once would fill Godot's queue, and
@@ -564,6 +604,7 @@ static func _read_together(paths: Array[String]) -> Array[Resource]:
 			asked.append(paths[i])
 		if asked.size() >= READERS or (i >= paths.size() and not asked.is_empty()):
 			result.append(ResourceLoader.load_threaded_get(asked.pop_front()))
+			_read_share = float(result.size()) / paths.size()
 	return result
 
 

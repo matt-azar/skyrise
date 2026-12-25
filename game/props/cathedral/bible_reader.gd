@@ -31,7 +31,7 @@ static func open_bible(by: Player, chapter := -1, verse := 0) -> CathedralBibleR
 	LibReader._open_now = reader
 	by.get_parent().add_child(reader)
 	reader._aim = reader.book.page_of(LibReader.ribbon(CathedralBible.ID, by))
-	reader._begin()
+	reader._begin(LibReader.ribbon(CathedralBible.ID, by))
 	return reader
 
 

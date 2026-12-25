@@ -1,0 +1,729 @@
+{
+ "inventory": {
+  "name": "the crate inventory",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.29
+  ],
+  "pages": [
+   [
+    {
+     "small": "WEIGHTS AND MEASURES, ANNEX",
+     "center": true
+    },
+    {
+     "title": "CRATE INVENTORY",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Revised November 2, 1962.\nCrates in this room: 118.\nCrates in aisles 3 to 12: 1,406."
+    },
+    {
+     "text": "Open the numbered crates with the crowbar by the door. A second crowbar is beside the gate."
+    },
+    {
+     "text": "Return the contents and close the crate after use. Report any change in weight to Miss Crane."
+    }
+   ],
+   [
+    {
+     "title": "CRATES THAT MAY BE OPENED"
+    },
+    {
+     "columns": [
+      [
+       "47-001",
+       "Crates, sample sizes"
+      ],
+      [
+       "47-019",
+       "Lamp, electric"
+      ],
+      [
+       "47-088",
+       "Tone, music box"
+      ],
+      [
+       "48-017",
+       "Empty"
+      ],
+      [
+       "48-031",
+       "Casts, plaster"
+      ],
+      [
+       "49-104",
+       "Float, glass"
+      ],
+      [
+       "50-230",
+       "Compasses (20)"
+      ],
+      [
+       "51-012",
+       "Model, weather"
+      ],
+      [
+       "52-009",
+       "Toy, tin"
+      ],
+      [
+       "53-310",
+       "Canteen stores"
+      ],
+      [
+       "54-066",
+       "Window, sash"
+      ],
+      [
+       "55-140",
+       "Canned food"
+      ],
+      [
+       "56-002",
+       "Comparison set"
+      ],
+      [
+       "57-551",
+       "Dummy, tailor's"
+      ],
+      [
+       "58-040",
+       "Chair, 1 of 40"
+      ],
+      [
+       "62-199",
+       "Forms"
+      ]
+     ],
+     "points": 25
+    }
+   ]
+  ]
+ },
+ "empty_1": {
+  "name": "the weight card",
+  "style": "typed",
+  "size": [
+   0.15,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "48-017",
+     "center": true
+    },
+    {
+     "text": "Contents: none.",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "June 1948",
+       "14.9 lb"
+      ],
+      [
+       "June 1951",
+       "14.2 lb"
+      ],
+      [
+       "June 1955",
+       "13.6 lb"
+      ],
+      [
+       "June 1959",
+       "12.9 lb"
+      ],
+      [
+       "June 1962",
+       "12.3 lb"
+      ]
+     ]
+    },
+    {
+     "gap": 10
+    },
+    {
+     "small": "Weighed on the freight scale, crate and lid together. E.C."
+    }
+   ]
+  ]
+ },
+ "bulb_tag": {
+  "name": "the tag on the lamp",
+  "style": "typed",
+  "size": [
+   0.13,
+   0.13
+  ],
+  "pages": [
+   [
+    {
+     "title": "47-019",
+     "center": true
+    },
+    {
+     "text": "Lamp, electric, 40 watt, clear. Found lit in the field shed, July 21, 1947. Lit at each inspection since. Last inspection: June 1962."
+    }
+   ]
+  ]
+ },
+ "casts_tag": {
+  "name": "the tag on the casts",
+  "style": "typed",
+  "size": [
+   0.16,
+   0.13
+  ],
+  "pages": [
+   [
+    {
+     "title": "48-031",
+     "center": true
+    },
+    {
+     "text": "Left and right shoe, man's size 9, leather sole. Taken July 19, 1947, forty feet east of the hatch."
+    }
+   ]
+  ]
+ },
+ "chair_tag": {
+  "name": "the chair's tag",
+  "style": "typed",
+  "size": [
+   0.11,
+   0.14
+  ],
+  "pages": [
+   [
+    {
+     "title": "CHAIR 1 OF 40",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "Used in the comfort trials of May 1958. Average time seated: 22 minutes.",
+     "center": true
+    },
+    {
+     "small": "Return to Dr. Okafor.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "speech": {
+  "name": "the colonel's notes",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.29
+  ],
+  "pages": [
+   [
+    {
+     "small": "STAFF BRIEFING, NOVEMBER 15, 1962"
+    },
+    {
+     "title": "ORDER OF BUSINESS"
+    },
+    {
+     "text": "1. Today is the last working day at the Annex. Pay continues to December 31."
+    },
+    {
+     "text": "2. Leave all room lights on. Leave the inner doors unlocked."
+    },
+    {
+     "text": "3. Mr. Rourke will show the Article's supports to anyone who has not seen them."
+    },
+    {
+     "text": "4. Sergeant Dell will leave the canteen stocked for one person for thirty days."
+    },
+    {
+     "text": "5. Put office keys in the dish at the front desk. Sign the register before you leave."
+    },
+    {
+     "text": "6. Questions."
+    }
+   ]
+  ]
+ },
+ "attendance": {
+  "name": "the sign-in sheet",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.27
+  ],
+  "pages": [
+   [
+    {
+     "small": "BRIEFING ROOM",
+     "center": true
+    },
+    {
+     "title": "SIGN-IN",
+     "center": true
+    },
+    {
+     "small": "November 15, 1962, 4:30 p.m. Please sign in full."
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "Amos Tull",
+     "points": 44
+    },
+    {
+     "hand": "L. Vail",
+     "points": 44
+    },
+    {
+     "hand": "Iwo Halasz",
+     "points": 44
+    },
+    {
+     "hand": "Ivy",
+     "points": 44
+    },
+    {
+     "hand": "June Okafor",
+     "points": 44
+    },
+    {
+     "hand": "Peter Rourke",
+     "points": 44
+    },
+    {
+     "hand": "Edith Crane",
+     "points": 44
+    },
+    {
+     "hand": "A. Dell, Sgt.",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "film_label": {
+  "name": "the lid of the film can",
+  "style": "typed",
+  "size": [
+   0.2,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "FILM NO. 1",
+     "center": true
+    },
+    {
+     "text": "PROCEDURES FOR NEW STAFF",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "16 mm, sound. Made in March 1962.",
+     "center": true
+    },
+    {
+     "gap": 6
+    },
+    {
+     "small": "1. Put the film on the front arm.  2. Thread it.  3. Start the motor.  4. Light the lamp.  5. Turn down the room lights."
+    },
+    {
+     "small": "Do not stop the motor while the lamp is lit. The film will burn."
+    }
+   ]
+  ]
+ },
+ "film_out": {
+  "name": "the slip in the can",
+  "style": "typed",
+  "size": [
+   0.18,
+   0.12
+  ],
+  "pages": [
+   [
+    {
+     "title": "FILM NO. 2: HANGAR SAFETY"
+    },
+    {
+     "text": "Sent out for a new print on October 3, 1962. Expected back in six weeks. E.C."
+    }
+   ]
+  ]
+ },
+ "diary": {
+  "name": "the desk diary",
+  "style": "typed",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "title": "NOVEMBER 1962"
+    },
+    {
+     "hand": "Mon. 12: Haircut, 9:00.",
+     "points": 44
+    },
+    {
+     "hand": "Tues. 13: Dr. Vail, magnet order. Refused.",
+     "points": 44
+    },
+    {
+     "hand": "Wed. 14: Safe serviced. New combination.",
+     "points": 44
+    },
+    {
+     "hand": "Thurs. 15: Staff briefing, 4:30.",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "title": "COMBINATION"
+    },
+    {
+     "hand": "First number: the hour on my stopped watch.",
+     "points": 44
+    },
+    {
+     "hand": "Second number: the width of the Article in feet.",
+     "points": 44
+    },
+    {
+     "hand": "Third number: the number of staff in the photograph.",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "letters": {
+  "name": "the annual requests",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.27
+  ],
+  "pages": [
+   [
+    {
+     "small": "July 19, 1948"
+    },
+    {
+     "text": "To the Director:"
+    },
+    {
+     "text": "I request that the Annex be continued for one year. The Article is undamaged. No owner has been found and nobody has asked for it."
+    },
+    {
+     "text": "I also request a second telephone line and eleven tons of coal."
+    },
+    {
+     "text": "A. Tull, Maj."
+    }
+   ],
+   [
+    {
+     "small": "November 9, 1962"
+    },
+    {
+     "text": "To the Director:"
+    },
+    {
+     "text": "The staff will leave on November 15, as ordered. I request that the lights, the heat and the canteen stores be kept up after that date. The cost is $214 a month."
+    },
+    {
+     "text": "I will pay it myself if the office will not."
+    },
+    {
+     "text": "A. Tull, Col."
+    }
+   ]
+  ]
+ },
+ "roster": {
+  "name": "the photograph of the staff",
+  "style": "plaque",
+  "size": [
+   0.36,
+   0.27
+  ],
+  "paper": "d8d4c6",
+  "ink": "2a2622",
+  "accent": "4a3a28",
+  "pages": [
+   [
+    {
+     "title": "ANNEX STAFF, 1962",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Tull   ·   Vail   ·   Halasz   ·   Okafor\nRourke   ·   Crane   ·   Dell",
+     "center": true
+    },
+    {
+     "gap": 8
+    },
+    {
+     "small": "Photographed in the hangar, November 1, 1962.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "model_plate": {
+  "name": "the plate on the model",
+  "style": "plaque",
+  "size": [
+   0.2,
+   0.075
+  ],
+  "paper": "b9a06a",
+  "ink": "231c12",
+  "accent": "231c12",
+  "pages": [
+   [
+    {
+     "text": "THE ARTICLE\nWidth: 31 feet. Scale of model: 1 to 32.",
+     "center": true,
+     "points": 32
+    }
+   ]
+  ]
+ },
+ "watch_card": {
+  "name": "the card by the watch",
+  "style": "typed",
+  "size": [
+   0.14,
+   0.09
+  ],
+  "pages": [
+   [
+    {
+     "text": "Stopped at 4:00 a.m., July 19, 1947, on first contact with the hull. Not repaired. A.T.",
+     "points": 40
+    }
+   ]
+  ]
+ },
+ "porch_card": {
+  "name": "the card in the safe",
+  "style": "typed",
+  "size": [
+   0.16,
+   0.12
+  ],
+  "pages": [
+   [
+    {
+     "title": "LANTERN SWITCH",
+     "center": true
+    },
+    {
+     "text": "Leave this on. The lantern is wired to the Annex supply and uses 25 watts.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "safe_memo": {
+  "name": "the project summary",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.29
+  ],
+  "pages": [
+   [
+    {
+     "small": "COPY 1 OF 1",
+     "center": true
+    },
+    {
+     "title": "PROJECT PORCHLIGHT",
+     "center": true
+    },
+    {
+     "stamp": "TOP SECRET",
+     "points": 52
+    },
+    {
+     "text": "1. The Article was recovered on July 19, 1947. The hatch was open. Nobody was inside."
+    },
+    {
+     "text": "2. The seat was at 97 degrees when it was first measured. The air was at 61 degrees."
+    },
+    {
+     "text": "3. One set of footprints led away from the hatch to the county road."
+    },
+    {
+     "text": "4. The purpose of the project is to keep the Article in working order until its owner returns for it."
+    }
+   ]
+  ]
+ },
+ "file_steps": {
+  "name": "the field report",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.29
+  ],
+  "pages": [
+   [
+    {
+     "small": "FIELD REPORT, JULY 20, 1947"
+    },
+    {
+     "text": "Footprints lead from the hatch to the county road, a distance of 1,150 yards. They were made by a man's leather shoes, size 9. The stride is even."
+    },
+    {
+     "text": "They end at the bus stop. The driver of the 5:40 bus remembers one passenger there. He is not able to describe the passenger. The fare was paid in coins."
+    },
+    {
+     "text": "The bus goes to New York. We have asked the line for the ticket stubs."
+    }
+   ]
+  ]
+ },
+ "file_chairs": {
+  "name": "the chair survey",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.29
+  ],
+  "pages": [
+   [
+    {
+     "small": "DR. J. OKAFOR, JUNE 2, 1958"
+    },
+    {
+     "title": "COMFORT TRIALS"
+    },
+    {
+     "text": "Forty chairs were tried by forty members of the public. Each person was asked to wait and was not told the purpose."
+    },
+    {
+     "columns": [
+      [
+       "Lounge, leather",
+       "22 min"
+      ],
+      [
+       "Folding, wood",
+       "9 min"
+      ],
+      [
+       "Office, oak",
+       "7 min"
+      ],
+      [
+       "Stool",
+       "3 min"
+      ]
+     ]
+    },
+    {
+     "text": "I recommend the lounge chair for the briefing room and the interview room."
+    }
+   ]
+  ]
+ },
+ "file_menu": {
+  "name": "the canteen order",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.29
+  ],
+  "pages": [
+   [
+    {
+     "small": "SGT. DELL, NOVEMBER 8, 1962"
+    },
+    {
+     "title": "CANTEEN ORDER"
+    },
+    {
+     "columns": [
+      [
+       "Eggs",
+       "4 dozen"
+      ],
+      [
+       "Flour",
+       "10 lb"
+      ],
+      [
+       "Apples",
+       "1 bushel"
+      ],
+      [
+       "Cherries, canned",
+       "12 cans"
+      ],
+      [
+       "Coffee",
+       "6 lb"
+      ],
+      [
+       "Salt",
+       "2 lb"
+      ]
+     ]
+    },
+    {
+     "text": "This is for one person for thirty days, from November 16. Perishables go in the reach-in refrigerator."
+    },
+    {
+     "gap": 4
+    },
+    {
+     "text": "Approved. A.T."
+    }
+   ]
+  ]
+ },
+ "use_log": {
+  "name": "the log of items used",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.29
+  ],
+  "pages": [
+   [
+    {
+     "title": "ITEMS USED"
+    }
+   ]
+  ]
+ }
+}

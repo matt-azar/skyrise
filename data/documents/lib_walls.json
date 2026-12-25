@@ -1,0 +1,237 @@
+{
+ "notice": {
+  "name": "the notice",
+  "style": "typed",
+  "size": [
+   0.19,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "STAFF ONLY",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Turn down the gas when you leave."
+    },
+    {
+     "text": "Report leaks to the building engineer, extension 28."
+    }
+   ]
+  ]
+ },
+ "shelfmark": {
+  "name": "the slip",
+  "style": "typed",
+  "size": [
+   0.16,
+   0.12
+  ],
+  "pages": [
+   [
+    {
+     "text": "These volumes describe books that no longer exist. They are cataloged under LOST.",
+     "points": 34
+    },
+    {
+     "gap": 6
+    },
+    {
+     "hand": "Mr. Pym",
+     "points": 52
+    }
+   ]
+  ]
+ },
+ "rules": {
+  "name": "the night desk's duties",
+  "style": "typed",
+  "size": [
+   0.22,
+   0.27
+  ],
+  "pages": [
+   [
+    {
+     "title": "NIGHT DESK",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1.  Look into each room once an hour."
+    },
+    {
+     "text": "2.  Do not wake readers who are asleep."
+    },
+    {
+     "text": "3.  Wind the study clock on Mondays."
+    },
+    {
+     "text": "4.  The library does not close."
+    }
+   ]
+  ]
+ },
+ "night_slips": {
+  "name": "the slips",
+  "style": "typed",
+  "size": [
+   0.12,
+   0.16
+  ],
+  "pages": [
+   [
+    {
+     "title": "ROUNDS",
+     "points": 44
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1:00  Reading Room. Two readers.",
+     "points": 36
+    },
+    {
+     "text": "2:00  Reading Room. One reader, asleep.",
+     "points": 36
+    },
+    {
+     "text": "3:00  Bindery. Glue pot left on. Turned it off.",
+     "points": 36
+    },
+    {
+     "text": "4:00  Reading Room. Empty.",
+     "points": 36
+    }
+   ]
+  ]
+ },
+ "builders": {
+  "name": "the letter to the builders",
+  "style": "letter",
+  "size": [
+   0.26,
+   0.33
+  ],
+  "pages": [
+   [
+    {
+     "small": "April 4, 1909"
+    },
+    {
+     "text": "Gentlemen,"
+    },
+    {
+     "text": "Please keep the space around the elevator open on both floors, with a stair between them. I want to reach any room without crossing the Reading Room."
+    },
+    {
+     "text": "My study is to have a fireplace. It does not need a window."
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Augusta Lanthorn",
+     "points": 60
+    }
+   ]
+  ]
+ },
+ "trustees": {
+  "name": "the letter to the trustees",
+  "style": "letter",
+  "size": [
+   0.26,
+   0.33
+  ],
+  "pages": [
+   [
+    {
+     "small": "January 19, 1919"
+    },
+    {
+     "text": "Gentlemen,"
+    },
+    {
+     "text": "I have read your proposal to close at six o'clock. On Tuesday night I counted the readers after midnight. There were eleven."
+    },
+    {
+     "text": "The library will stay open."
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Augusta Lanthorn",
+     "points": 60
+    }
+   ]
+  ]
+ },
+ "reader": {
+  "name": "the letter to a reader",
+  "style": "letter",
+  "size": [
+   0.26,
+   0.33
+  ],
+  "pages": [
+   [
+    {
+     "small": "October 30, 1924"
+    },
+    {
+     "text": "Dear Mr. Bell,"
+    },
+    {
+     "text": "You left your spectacles and a library book at seat 14. The desk has them both."
+    },
+    {
+     "text": "I have renewed the book."
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Augusta Lanthorn",
+     "points": 60
+    }
+   ]
+  ]
+ },
+ "pym": {
+  "name": "the letter to Mr. Pym",
+  "style": "letter",
+  "size": [
+   0.26,
+   0.33
+  ],
+  "pages": [
+   [
+    {
+     "small": "March 2, 1931"
+    },
+    {
+     "text": "Dear Mr. Pym,"
+    },
+    {
+     "text": "I will borrow The Lanthorn Book tomorrow evening. Please enter the loan in my name for one day."
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Augusta Lanthorn",
+     "points": 60
+    }
+   ]
+  ]
+ }
+}

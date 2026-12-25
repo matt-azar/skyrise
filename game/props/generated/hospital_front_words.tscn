@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 8631f9aaf694d2bbe14e4a4ed57e6af1 as 04d3e08fe8fb28ec4be5b59364f08d48
+
+[ext_resource type="Script" path="res://game/props/hospital/front_letters.gd" id="ext_1"]
+
+[node name="HospitalFrontWords" type="StaticBody3D" unique_id=1620247760]
+script = ExtResource("ext_1")

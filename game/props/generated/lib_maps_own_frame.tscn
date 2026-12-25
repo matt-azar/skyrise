@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c4caeeba07b7e39aac56835cbf6ebe1f as 9d9a7791d1a9a7754c166f29d20a2fbb
+
+[ext_resource type="Script" path="res://game/props/lib/maps_own_frame.gd" id="ext_1"]
+
+[node name="LibMapsOwnFrame" type="StaticBody3D" unique_id=885168795]
+script = ExtResource("ext_1")

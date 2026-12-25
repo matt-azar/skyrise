@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 8a6e7e98463d8e8434a1cde29df563af as 430baecdca7918ba4e509038ae866e7b
+
+[ext_resource type="Script" path="res://game/props/hospital/lab_still.gd" id="ext_1"]
+
+[node name="HospitalLabStill" type="StaticBody3D" unique_id=1727946767]
+script = ExtResource("ext_1")
