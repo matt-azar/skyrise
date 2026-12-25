@@ -1,8 +1,7 @@
 class_name LabTalksPolygraph
 extends Prop
-## Four pens on moving paper: breath, heart, hand, and one that nobody has explained.
-## The interview pokes it. With nobody in the chair, the last pen follows whoever
-## walks about.
+## Four pens on moving paper: breath, heart, hand, and the floor, which shakes a little
+## when somebody walks about. The interview pokes it.
 
 const GROUP := &"lab_talks_polygraph"
 const SAMPLES := 240
@@ -27,7 +26,7 @@ var _count := 0
 var _until := 0.0
 var _clock := 0.0
 var _nerves := 0.0 # What the answers have stirred up. It fades.
-var _hunch := 0.0 # The last pen's own business.
+var _steps := 0.0 # Footsteps, for the last pen.
 var _arms: Array[Node3D] = []
 var _scratch: AudioStreamPlayer3D
 var _light: MeshInstance3D
@@ -80,7 +79,7 @@ func _ready() -> void:
 	handle("Turn the gain", Vector3(0.07, 0.05, 0.075), Vector3(0.2, TOP + 0.02, 0.025), func(_player: Player) -> void:
 		gain = (gain + 1) % 3
 		sound("lab_talks_stopwatch", _knob.position, -14.0, 0.8)
-		Captions.say(self, ["The pens calm down.", "The pens take an interest.", "The pens hear everything."][gain], 1.6)
+		Captions.say(self, ["Gain: low.", "Gain: medium.", "Gain: high."][gain], 1.6)
 		_turn_knob())
 	handle("Mark the chart", Vector3(0.07, 0.05, 0.075), Vector3(0.2, TOP + 0.02, -0.065), func(_player: Player) -> void:
 		create_tween().tween_property(stud, "position:y", TOP + 0.006, 0.12).from(TOP + 0.001)
@@ -105,11 +104,6 @@ func poke(strength: float) -> void:
 	_nerves = minf(_nerves + strength, 1.4)
 	if on and strength > 0.5 and _count > SAMPLES:
 		sound("lab_talks_pen_jump", Vector3(0, TOP, PENS), -14.0, randf_range(0.9, 1.1))
-
-
-## The last pen moves before anything has happened.
-func hunch(strength := 1.0) -> void:
-	_hunch = strength
 
 
 func mark() -> void:
@@ -151,9 +145,9 @@ func _process(delta: float) -> void:
 	if attached:
 		_nerves = minf(_nerves + turned * 0.35, 1.4)
 	else:
-		_hunch = maxf(_hunch, clampf(who.velocity.length() * 0.22, 0.0, 0.9))
+		_steps = maxf(_steps, clampf(who.velocity.length() * 0.22, 0.0, 0.9))
 	_nerves = move_toward(_nerves, 0.0, delta * 0.32)
-	_hunch = move_toward(_hunch, 0.0, delta * 0.9)
+	_steps = move_toward(_steps, 0.0, delta * 0.9)
 	while _until > 1.0 / RATE:
 		_until -= 1.0 / RATE
 		_write()
@@ -171,7 +165,7 @@ func _write() -> void:
 	values[0] = sin(t * (1.7 + _nerves * 1.6)) * (0.42 + _nerves * 0.25) * live
 	values[1] = (exp(-pow((beat - 0.2) * 22.0, 2.0)) * 0.8 - exp(-pow((beat - 0.32) * 18.0, 2.0)) * 0.3) * live
 	values[2] = ((_nerves - 0.3) * 0.9 + sin(t * 0.43) * 0.12) * live + randf_range(-0.05, 0.05) * _nerves
-	values[3] = sin(t * 9.0) * _hunch * 0.9 + randf_range(-0.02, 0.02)
+	values[3] = sin(t * 9.0) * _steps * 0.9 + randf_range(-0.02, 0.02)
 	for i: int in 4:
 		values[i] = clampf(values[i] * loud, -0.94, 0.94)
 	_store()

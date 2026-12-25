@@ -1,11 +1,10 @@
 extends Prop
-## A rack for five tapes. Four are practice, by the staff, on each other. The fifth place
-## was kept for the visitor.
+## A rack for the practice tapes and the interview.
 
-const ORDER: Array[String] = ["dell", "crane", "tull", "nobody", "visitor"]
+const ORDER: Array[String] = ["dell", "crane", "nobody", "visitor"]
 const STEP := 0.2
 
-var here: Dictionary = {"dell": true, "crane": true, "tull": true, "nobody": true, "visitor": false}
+var here: Dictionary = {"dell": true, "crane": true, "nobody": true, "visitor": false}
 
 var _boxes: Dictionary[String, Node3D] = {}
 var _handles: Dictionary[String, Interactable] = {}
@@ -14,7 +13,7 @@ var _handles: Dictionary[String, Interactable] = {}
 func _ready() -> void:
 	for i: int in ORDER.size():
 		var id := ORDER[i]
-		var spot := pivot(Vector3((i - 2) * STEP, 0.02, 0.02))
+		var spot := pivot(Vector3((i - 1.5) * STEP, 0.02, 0.02))
 		spot.rotation.x = 1.36
 		var tape := LabTalksRecorder.hold(id)
 		var mesh := tape.get_child(0)
@@ -23,7 +22,7 @@ func _ready() -> void:
 		(mesh as Node3D).position = Vector3(0, 0, -0.09)
 		spot.add_child(mesh)
 		_boxes[id] = spot
-		_handles[id] = handle("", Vector3(0.18, 0.2, 0.09), Vector3((i - 2) * STEP, 0.11, 0.05), func(player: Player) -> void: _use(id, player))
+		_handles[id] = handle("", Vector3(0.18, 0.2, 0.09), Vector3((i - 1.5) * STEP, 0.11, 0.05), func(player: Player) -> void: _use(id, player))
 	_show()
 	FloorManager.when_complete(func() -> void: # One may have been left on the machine.
 		var recorder := get_tree().get_first_node_in_group(LabTalksRecorder.GROUP) as LabTalksRecorder

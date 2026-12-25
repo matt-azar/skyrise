@@ -84,15 +84,13 @@ def chalkboard():
     picture = Image.blend(picture, Image.merge("RGB", (dust, dust, dust)), 0.10)
     draw = ImageDraw.Draw(picture)
     chalk, soft = "#e9e6da", "#b9c4b8"
-    write(draw, (380, 40), "THE POOL   (one dollar each)", "hand", 50, chalk)
+    write(draw, (380, 40), "INTERVIEW ROOM", "hand", 50, chalk)
     draw.line((40, 74, 720, 78), fill=soft, width=3)
-    lines = [("Comes by elevator", "Dell"), ("Sits in every chair", "Okafor"), ("Presses the button", "everyone"), ("Doesn't press the button", "Tull"),
-             ("Looks at the glass first", "Halasz"), ("Eats the pennies", "Rourke"), ("Never answers a thing", "Vail"), ("Listens to its own tape", "Crane")]
-    for i, (bet, who) in enumerate(lines):
-        y = 112 + i * 47
-        write(draw, (46, y), bet, "hand", 42, chalk, "lm")
-        write(draw, (520, y), who, "hand", 42, soft, "lm")
-    write(draw, (380, 508), "Reads this board  -  all of us, no takers", "hand", 38, "#e6d79a")
+    rows = [("Date", "Use", "Subject", "Observer"), ("Oct 9", "Practice 3", "Dell", "Halasz"), ("Oct 16", "Practice 5", "Rourke", "Vail"), ("Oct 23", "Practice 7", "Crane", "Halasz"),
+            ("Nov 2", "Practice 11", "Vail", "Crane"), ("Nov 13", "Practice 12", "Halasz", "Okafor"), ("Nov 14", "Level test", "none", "Okafor"), ("Nov 15", "Interview 1", "", "none")]
+    for i, row in enumerate(rows):
+        for x, words in zip((46, 200, 410, 580), row):
+            write(draw, (x, 116 + i * 52), words, "hand", 40, soft if i == 0 else chalk, "lm")
     add("pool", picture)
 
 
@@ -102,14 +100,14 @@ def menu():
         draw.line((0, y, 760, y), fill="#181b1a", width=3)
     white, warm = "#f1ecdc", "#f0c860"
     write(draw, (380, 44), "CANTEEN", "sign", 64, warm)
-    for i, (a, b) in enumerate((("COFFEE", "YES"), ("SOUP", "TOMATO"), ("GRILLED CHEESE", "GRILL IT"), ("TOAST", "LEVER"), ("PIE", "CHERRY APPLE LEMON"), ("WATER", "TAP"), ("FOR THE GUEST", "LITTLE TRAY"))):
+    for i, (a, b) in enumerate((("COFFEE", "ALL DAY"), ("TOMATO SOUP", "11:30 TO 7:30"), ("GRILLED CHEESE", "SELF-SERVICE"), ("TOAST", "SELF-SERVICE"), ("PIE", "CHERRY, APPLE, LEMON"), ("MILK", "REFRIGERATOR"), ("GELATIN", "REFRIGERATOR"))):
         y = 116 + i * 52
         write(draw, (44, y), a, "sign", 42, white, "lm")
-        write(draw, (716, y), b, "sign", 42, warm if i == 6 else white, "rm")
+        write(draw, (716, y), b, "sign", 42, white, "rm")
         x0, x1 = 58 + draw.textlength(a, font=font("sign", 42)), 700 - draw.textlength(b, font=font("sign", 42))
         for x in np.arange(x0, x1, 16):
             draw.ellipse((x, y + 10, x + 4, y + 14), fill="#77756a")
-    write(draw, (380, 502), "NO CHARGE    SGT DELL", "sign", 34, "#b9b4a2")
+    write(draw, (380, 502), "NO CHARGE TO STAFF", "sign", 34, "#b9b4a2")
     add("menu", picture)
 
 
@@ -135,7 +133,7 @@ def snax():
     draw.rectangle((0, 156, 520, 230), fill=IVORY)
     write(draw, (264, 80), "SNACKERY", "round", 104, "#6b241a", wide=500)
     write(draw, (260, 76), "SNACKERY", "round", 104, "#f7eed6", wide=500)
-    write(draw, (260, 193), "EVERYTHING 5\u00a2    PULL HARD", "sign", 44, "#6b241a", wide=490)
+    write(draw, (260, 193), "ALL ITEMS 5\u00a2", "sign", 44, "#6b241a", wide=490)
     add("snax", picture)
 
 
@@ -158,7 +156,7 @@ def porch():
         draw.line((70, y, 140, y), fill="#4e443a", width=1)
     frame, d = blank(400, 330, "#efe9da")
     frame.paste(picture, (20, 20))
-    write(d, (200, 305), "Home, with the light on", "hand", 32, "#3a4468")
+    write(d, (200, 305), "Dayton, Ohio, 1958", "hand", 32, "#3a4468")
     add("porch", frame)
 
 
@@ -233,13 +231,13 @@ def dial(id, marks, size=256, hands=None, minor=60, words=""):
     add(id, picture)
 
 
-dial("clock", [str(i) for i in range(1, 13)], 256, words="ANNEX STANDARD TIME")
-dial("stopwatch", ["5", "10", "15", "20", "25", "30", "35", "40", "45", "50", "55", "60"], 220, words="SECONDS OF SILENCE")
+dial("clock", [str(i) for i in range(1, 13)], 256, words="")
+dial("stopwatch", ["5", "10", "15", "20", "25", "30", "35", "40", "45", "50", "55", "60"], 220, words="SECONDS")
 
 
 def radio_dial():
     picture, draw = blank(460, 120, "#2b2016")
-    for y, marks, name in ((36, ("55", "70", "90", "110", "130", "160"), "KC"), (86, ("DANCE", "WEATHER", "OTHER"), "")):
+    for y, marks, name in ((36, ("55", "70", "90", "110", "130", "160"), "KC"), (86, ("MUSIC", "WEATHER", "SHORT"), "")):
         for i, mark in enumerate(marks):
             write(draw, (50 + 360 * i / (len(marks) - 1), y), mark, "sign", 30, "#f3cf86")
     draw.line((24, 61, 436, 61), fill="#a8854a", width=2)
@@ -251,34 +249,34 @@ def radio_dial():
 radio_dial()
 
 # --- Labels
-for id, text in (("breath", "BREATH"), ("heart", "HEART"), ("hand", "HAND"), ("other", "OTHER"), ("room_lamp", "ROOM LAMP"), ("room_speaker", "ROOM SPEAKER"),
+for id, text in (("breath", "BREATH"), ("heart", "HEART"), ("hand", "HAND"), ("other", "FLOOR"), ("room_lamp", "ROOM LAMP"), ("room_speaker", "ROOM SPEAKER"),
                  ("gain", "GAIN"), ("power", "POWER"), ("mark", "MARK"), ("play", "PLAY"), ("stop", "STOP"), ("rewind", "REWIND"), ("in", "IN"), ("out", "OUT")):
     plate(id, text, 190 if len(text) < 8 else 250, 52, screws=False)
-plate("polygraph", "POLYGRAPH  MODEL 4  CALIBRATED ON THE COLONEL", 620, 54)
+plate("polygraph", "POLYGRAPH  MODEL 4  SERIAL NO. 0217", 620, 54)
 plate("deck", "RECORDING DECK  1", 360, 60)
-plate("deck_two", "PLAYBACK  INTERVIEWS AND PRACTICE", 520, 60)
+plate("deck_two", "PLAYBACK", 520, 60)
 plate("tull", "COL. A. TULL", 330, 74, "#b9bcbd", INK)
-plate("typer", "THE TYPIST  LISTENS AND WRITES IT DOWN", 560, 56)
+plate("typer", "AUTOMATIC TYPEWRITER  RECORDING LINE 2", 560, 56)
 plate("no_press", "PLEASE DO NOT PRESS", 330, 60, YELLOW, INK)
-plate("mic", "SPEAK, OR DON'T", 260, 48, "#b9bcbd", INK)
+plate("mic", "MICROPHONE", 260, 48, "#b9bcbd", INK)
 plate("urn", "COFFEE", 220, 62, "#b9bcbd", INK)
 plate("soup", "SOUP", 200, 60, "#b9bcbd", INK)
 plate("post", "OUT                    IN", 420, 56, "#b9bcbd", INK)
-card("chair_a", "CHAIR A", "For the interview.\nPlease sit.")
-card("chair_b", "CHAIR B", "If it likes\nto sit low")
-card("chair_c", "CHAIR C", "If it has\nno back")
-card("chair_d", "CHAIR D", "If it is tall")
-card("chair_e", "CHAIR E", "If there are\ntwo of it")
-card("window", "WINDOW", "There is nobody\nbehind this glass.", 360, 220)
-card("low", "LAMP LOW", "It can see in if ours\nis brighter than its.", 360, 200)
-card("guest", "FOR THE GUEST", "Please try everything.\nMark what you like.", 420, 190)
-card("sealed", "OPEN AFTER", "the interview.\nI. Halasz", 330, 200, "#d9c79a")
-for id, text in (("s_salt", "SALTY"), ("s_sour", "SOUR"), ("s_warm", "WARM"), ("s_horse", "WHAT A HORSE LIKES"), ("s_penny", "PENNIES (CLEAN)"), ("s_rain", "RAIN, JUNE"),
-                 ("s_red", "RED"), ("s_button", "A BUTTON"), ("s_light", "LIGHT"), ("s_pie", "PIE, SMALL"), ("cherry", "CHERRY"), ("apple", "APPLE"), ("lemon", "LEMON")):
+card("chair_a", "CHAIR A", "For the subject.\nSeat height 18 in.")
+card("chair_b", "CHAIR B", "Seat height 9 in.")
+card("chair_c", "CHAIR C", "Stool, no back.\nSeat height 19 in.")
+card("chair_d", "CHAIR D", "Seat height 30 in.")
+card("chair_e", "CHAIR E", "Bench, two places.\nSeat height 19 in.")
+card("window", "WINDOW", "Interviews are observed\nthrough this glass.", 360, 220)
+card("low", "LAMP LOW", "Keep this room darker\nthan the interview room.", 360, 200)
+card("guest", "TASTE SAMPLES", "Please mark the sheet\nafter each sample.", 420, 190)
+card("sealed", "INTERVIEW 1", "Expected answers.\nI. Halasz", 330, 200, "#d9c79a")
+for id, text in (("s_salt", "PRETZEL"), ("s_sour", "PICKLE"), ("s_warm", "ROLL, WARM"), ("s_horse", "OATS, SUGAR"), ("s_penny", "COPPER"), ("s_rain", "RAINWATER"),
+                 ("s_red", "GELATIN, RED"), ("s_button", "BUTTON"), ("s_light", "WAFER"), ("s_pie", "PIE"), ("cherry", "CHERRY"), ("apple", "APPLE"), ("lemon", "LEMON")):
     picture, draw = blank(230, 76, "#f3edda")
     write(draw, (115, 38), text, "typed", 36, wide=214)
     add(id, picture)
-for id, title, tint in (("t_visitor", "INTERVIEW 1\nTHE VISITOR", "#7a3a5c"), ("t_dell", "PRACTICE 3\nDELL", "#5a6b52"), ("t_crane", "PRACTICE 7\nCRANE", "#8a6a34"), ("t_tull", "PRACTICE 11\nTULL", "#3f5468"), ("t_nobody", "PRACTICE 12\nNOBODY", "#4a4744")):
+for id, title, tint in (("t_visitor", "INTERVIEW 1\nNOV 15, 1962", "#7a3a5c"), ("t_dell", "PRACTICE 3\nOCT 9, 1962", "#5a6b52"), ("t_crane", "PRACTICE 7\nOCT 23, 1962", "#8a6a34"), ("t_nobody", "LEVEL TEST\nNOV 14, 1962", "#4a4744")):
     picture, draw = blank(256, 256, "#d8cfb6")
     draw.rectangle((0, 0, 256, 46), fill=tint)
     write(draw, (128, 24), "ANNEX  SOUND", "sign", 28, IVORY)
@@ -286,8 +284,8 @@ for id, title, tint in (("t_visitor", "INTERVIEW 1\nTHE VISITOR", "#7a3a5c"), ("
     draw.line((26, 196, 230, 196), fill="#8d8570", width=2)
     write(draw, (128, 222), "7 in.  1200 ft.", "typed", 20, "#6d6654")
     add(id, picture)
-for id, title, back, ink, face in (("w_moon", "Moon Mallow", "#2f4a6a", "#f3e6c0", "script"), ("w_choc", "CHOC-O-YES", "#5a2c1c", "#f0c45a", "round"), ("w_nut", "PEANUTS", "#c8902c", "#3a1c10", "bold"),
-                                   ("w_mint", "MINTS, STRONG", "#dfe8dc", "#2c6a50", "sign"), ("w_gum", "GUM", "#c94f6a", "#fbeede", "round")):
+for id, title, back, ink, face in (("w_moon", "Moon Mallow", "#2f4a6a", "#f3e6c0", "script"), ("w_choc", "COCOA BAR", "#5a2c1c", "#f0c45a", "round"), ("w_nut", "PEANUTS", "#c8902c", "#3a1c10", "bold"),
+                                   ("w_mint", "PEPPERMINTS", "#dfe8dc", "#2c6a50", "sign"), ("w_gum", "GUM", "#c94f6a", "#fbeede", "round")):
     picture, draw = blank(330, 120, back)
     draw.rectangle((0, 8, 330, 14), fill=ink)
     draw.rectangle((0, 106, 330, 112), fill=ink)
@@ -296,7 +294,7 @@ for id, title, back, ink, face in (("w_moon", "Moon Mallow", "#2f4a6a", "#f3e6c0
 picture, draw = blank(330, 150, "#b03a26")
 draw.rectangle((0, 100, 330, 150), fill="#f1e6c8")
 write(draw, (165, 50), "TOMATO", "bold", 64, "#f6ecd2", wide=300)
-write(draw, (165, 126), "SOUP, OR SO THEY SAY", "sign", 26, "#7a2a1c")
+write(draw, (165, 126), "CONDENSED SOUP", "sign", 26, "#7a2a1c")
 add("can", picture)
 picture, draw = blank(200, 200, "#e9e3d0")
 draw.ellipse((6, 6, 194, 194), fill="#7a3a2c")

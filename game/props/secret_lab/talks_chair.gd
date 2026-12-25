@@ -1,6 +1,5 @@
 extends Prop
-## One of the other chairs, for whatever shape the visitor turned out to have. The
-## interview remembers which were tried.
+## One of the other chairs, each with a card that gives its letter and size.
 
 @export var letter := "B"
 @export var card := Vector3(0, 0.6, -0.25)
@@ -12,7 +11,4 @@ func _ready() -> void:
 	board.rotation_degrees.x = -tilt
 	for seat: Node in find_children("*", "Seat", false, false):
 		(seat as Seat).used.connect(func(_player: Player) -> void:
-			sound("lab_talks_creak", Vector3(0, 0.4, 0), -16.0, randf_range(0.9, 1.2))
-			var interview := LabTalksInterview.of(self)
-			if interview != null:
-				interview.note_seat(letter))
+			sound("lab_talks_creak", Vector3(0, 0.4, 0), -16.0, randf_range(0.9, 1.2)))

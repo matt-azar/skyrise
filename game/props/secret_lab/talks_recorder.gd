@@ -2,12 +2,12 @@ class_name LabTalksRecorder
 extends Prop
 ## The observers' playback machine. It plays the visitor's own interview, with what they
 ## answered, or a practice tape. The typist beside it writes down what it hears.
-## What the visitor sounds like on tape is not a voice.
+## On tape the answers are silent. The typist has the words.
 
 const GROUP := &"lab_talks_recorder"
 const VISITOR := "visitor"
 const MIDDLE := 0.21
-const NAMES: Dictionary[String, String] = {"visitor": "Interview 1", "dell": "Practice 3", "crane": "Practice 7", "tull": "Practice 11", "nobody": "Practice 12"}
+const NAMES: Dictionary[String, String] = {"visitor": "Interview 1", "dell": "Practice 3", "crane": "Practice 7", "nobody": "Level test"}
 const WHO: Dictionary[String, String] = {"t": "TULL", "o": "OKAFOR", "d": "DELL", "c": "CRANE"}
 
 var tape := VISITOR
@@ -28,7 +28,6 @@ var _gap := 0.0
 var _winding := 0.0
 var _label: MeshInstance3D
 var _keys: Array[Node3D] = []
-var _whispered := false
 
 
 ## A tape in the hands, to thread here or put back in the rack.
@@ -96,7 +95,7 @@ func contents() -> Array:
 	if tape == VISITOR:
 		var interview := LabTalksInterview.of(self)
 		return interview.record if interview != null else []
-	return (LabTalksKit.words().tapes[tape].lines as Array).map(func(line: String) -> Array: return ["", "(Something answers.)"] if line == "visitor" else [line])
+	return (LabTalksKit.words().tapes[tape] as Array).map(func(line: String) -> Array: return [line])
 
 
 func set_close(now: bool) -> void:
@@ -171,16 +170,9 @@ func _next() -> void:
 	# The visitor. The words are what the typist makes of it.
 	var words_heard := String(entry[1])
 	if typist != null:
-		typist.write("VISITOR", words_heard)
-	sound("lab_talks_visitor_%d" % (1 + absi(words_heard.hash()) % 3), Vector3(0, 0.2, 0.1), -5.0 if close else -11.0)
-	Captions.say(self, "VISITOR:  " + words_heard, 2.6)
+		typist.write("SUBJECT", words_heard)
+	Captions.say(self, "SUBJECT:  " + words_heard, 2.6)
 	_gap = 2.3
-	if close and tape == VISITOR and not _whispered:
-		_whispered = true
-		_gap = 2.8
-		await get_tree().create_timer(2.6, false).timeout
-		if playing:
-			_voice.speak("lab_talks/o_headphones")
 
 
 func _come_to_the_end(entries: Array) -> void:
@@ -192,12 +184,21 @@ func _come_to_the_end(entries: Array) -> void:
 	if tape != VISITOR:
 		return
 	if entries.is_empty():
-		Captions.say(self, "(Only the machine, waiting. The chair is through the door.)", 4.0)
+		Captions.say(self, "This tape is blank. The interview has not been recorded.", 4.0)
 	elif interview != null and interview.done:
 		if typist != null:
-			typist.write("VISITOR", "(Stands at the recorder. Has heard all of it.)")
+			typist.write("NOTE", "Floors visited, from the elevator record: %d." % _floors_visited())
 	elif typist != null:
-		typist.write("NOTE", "(The rest hasn't been said yet.)")
+		typist.write("NOTE", "The recording ends here.")
+
+
+## How many floors the elevator has taken the player to.
+func _floors_visited() -> int:
+	var many := 0
+	for level: int in range(-9, 82):
+		if Facts.has("floor_entered:%d" % level):
+			many += 1
+	return many
 
 
 func _swap(player: Player) -> void:

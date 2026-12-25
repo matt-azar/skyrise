@@ -8,8 +8,7 @@ const PIECES := preload("res://game/props/mezzanine/chess_table.gd")
 const OPENING := "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3" # Before Black's third move.
 const SQUARE := 0.0673 # The board is 0.625 m and its print has a border.
 const SCALE := 0.62
-const LINES: Array[String] = ["Snow here. K.", "You always do that. K.", "My cat would have seen it. K.", "This is fun again. K.", "Your handwriting has changed. K.", "Are you well? K.",
-	"I set out a second chair. K.", "The lake is frozen. I can hear it. K.", "You play like someone new. K.", "No hurry. I have stamps. K.", "I mailed this first. K.", "Is it cold where you are? K."]
+const LINES: Array[String] = ["We have had snow since Monday. K.", "The harbor closes next week. K.", "I have taken a second look at your bishop. K.", "My stamps are five cents after January. K.", "Please write the square more clearly. K.", "I will be at my sister's until Sunday. K."]
 const DATES: Array[String] = ["OCT 30", "OCT 31", "NOV 1", "NOV 2"]
 
 var rules := HotelChessRules.new(OPENING)
@@ -59,7 +58,7 @@ func _ready() -> void:
 		bars.append([LabTalksKit.box(Vector3(SQUARE, 0.004, 0.003), "#ffb347 g1.2"), Transform3D(Basis(Vector3.BACK, turn * PI / 2.0), Basis(Vector3.BACK, turn * PI / 2.0) * Vector3(0, SQUARE / 2.0 - 0.002, 0))])
 	part(LabTalksKit.join(bars), Vector3(0, 0, 0.015), _ring)
 	_ring.hide()
-	_station = station("Move for the Sergeant", "[WASD]  Choose      [Space]  Pick up, put down      [Q]  New game      [Esc]  Leave", Vector3(0.66, 0.66, 0.05), Vector3(0, 0, 0.03), Vector3(0, -0.05, 0.86), Vector3(0, -0.05, 0))
+	_station = station("Play White", "[WASD]  Choose      [Space]  Pick up, put down      [Q]  New game      [Esc]  Leave", Vector3(0.66, 0.66, 0.05), Vector3(0, 0, 0.03), Vector3(0, -0.05, 0.86), Vector3(0, -0.05, 0))
 	_station.pressed.connect(_on_pressed)
 	_station.began.connect(func() -> void:
 		_ring.show()
@@ -229,17 +228,14 @@ func _answer() -> void:
 	sound("lab_talks_slot", Vector3(0.115, -0.42, 0.04), -4.0, 1.1)
 	_show_card()
 	create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).tween_property(_card, "position:y", -0.4, 0.35).from(-0.47)
-	if count == 1:
-		Captions.say(self, "The answer was already here. It was mailed last week.", 4.0)
-	else:
-		Captions.say(self, "%s.  \"%s\"" % [last_card, _line_label.text], 3.0)
+	Captions.say(self, "%s.  \"%s\"" % [last_card, _line_label.text], 3.0)
 	await get_tree().create_timer(0.8, false).timeout
 	if game != _game:
 		return
 	_carry_out(found[0])
 	_busy = false
 	if not _is_over() and rules.in_check():
-		Captions.say(self, "Check, from Duluth.", 2.0)
+		Captions.say(self, "Check.", 2.0)
 
 
 func _carry_out(move: int) -> void:
@@ -270,11 +266,11 @@ func _is_over() -> bool:
 	if standing == "checkmate" and rules.side < 0:
 		wins += 1
 		fact("lab_talks.chess")
-		Captions.say(self, "Checkmate. A card comes by the next mail: \"Well! Who IS this? K.\"", 5.0)
+		Captions.say(self, "Checkmate. White wins.", 5.0)
 	elif standing == "checkmate":
-		Captions.say(self, "Checkmate. \"Never mind,\" says the card. \"Same again? K.\"", 5.0)
+		Captions.say(self, "Checkmate. Black wins.", 5.0)
 	else:
-		Captions.say(self, "A draw. The card says, \"Honorable. K.\"", 4.0)
+		Captions.say(self, "The game is a draw.", 4.0)
 	_station.say_hint("[Q]  New game      [Esc]  Leave")
 	return true
 

@@ -19,9 +19,8 @@ const MIC := Vector3(-0.17, TOP, 0.03)
 ## The one-way glass, from the table: its middle and half its size.
 const GLASS := Vector3(0, 1.575, -2.05)
 const GLASS_HALF := Vector2(1.35, 0.6)
-const CHART := Vector3(0.7, 0.86, 0.0)
 const OBJECTS: Array[String] = ["apple", "duck", "key", "stone", "photo", "glove"]
-const OBJECT_NAMES: Dictionary[String, String] = {"apple": "the apple", "duck": "the duck", "key": "the key", "stone": "the warm stone", "photo": "the photograph", "glove": "the glove"}
+const OBJECT_NAMES: Dictionary[String, String] = {"apple": "the apple", "duck": "the duck", "key": "the key", "stone": "the stone", "photo": "the photograph", "glove": "the glove"}
 const PAUSE := 0.35 # Between two lines.
 const PATIENCE := 9.0
 const FACE_NOD := 0.06 # How far the head has to go each way, in radians.
@@ -33,10 +32,6 @@ var record: Array = []
 var answers: Dictionary = {}
 var step := -1 # -1 before the introduction.
 var done := false
-## Chairs that somebody has sat in, by letter. "mine" is the colonel's.
-var sat: Dictionary = {}
-## Asides that have been made. Each is made only once.
-var made: Dictionary = {}
 
 var phase := AWAY
 var _seat: Seat
@@ -47,17 +42,15 @@ var _gap := 0.0
 var _waited := 0.0
 var _answers: Array = []
 var _moved := false # Something was touched during the question.
-var _gaze := {"glass": 0.0, "ceiling": 0.0, "pens": 0.0}
+var _on_glass := 0.0
 var _swings: Array[Array] = [[], []] # When the head last turned back, by axis.
 var _ends: Array[Vector2] = [Vector2.ZERO, Vector2.ZERO] # The last turning point, and which way it went.
 var _things: Dictionary[String, Node3D] = {}
 var _button: Node3D
-var _returns := 0
 var _water: MeshInstance3D
 var _poured := 0
 var _glass_handle: Interactable
 var _tissues: Node3D
-var _lamp_out := false
 
 
 static func of(node: Node) -> LabTalksInterview:
@@ -74,9 +67,6 @@ func _ready() -> void:
 		_seat.rotation.y = PI
 		add_child(_seat)
 	_seat.used.connect(func(_player: Player) -> void: _sit())
-	var other := get_node_or_null(^"Seat2") as Seat
-	if other != null:
-		other.used.connect(func(_player: Player) -> void: note_seat("mine"))
 	_voice = Voice.add_to(self, SPEAKER, 0.0)
 	_voice.earshot = 6.0
 	_voice.said.connect(_on_said)
@@ -96,7 +86,7 @@ func _join() -> void:
 
 
 func capture() -> Variant:
-	return {"record": record, "answers": answers, "step": step, "done": done, "sat": sat, "made": made, "poured": _poured}
+	return {"record": record, "answers": answers, "step": step, "done": done, "poured": _poured}
 
 
 func restore(state: Variant) -> void:
@@ -104,8 +94,6 @@ func restore(state: Variant) -> void:
 	answers = (state.get("answers", {}) as Dictionary).duplicate(true)
 	step = int(state.get("step", -1))
 	done = bool(state.get("done", false))
-	sat = (state.get("sat", {}) as Dictionary).duplicate()
-	made = (state.get("made", {}) as Dictionary).duplicate()
 	_poured = int(state.get("poured", 0))
 	_show_water()
 	recorded.emit()
@@ -118,10 +106,6 @@ func questions() -> Array:
 ## The question being asked, or nothing.
 func question() -> Dictionary:
 	return questions()[step] if step >= 0 and step < questions().size() else {}
-
-
-func note_seat(letter: String) -> void:
-	sat[letter] = int(sat.get(letter, 0)) + 1
 
 
 # --- What is on the table
@@ -159,8 +143,7 @@ func _make_speaker() -> void:
 	handle("Touch the microphone", Vector3(0.1, 0.17, 0.09), MIC + Vector3(0, 0.12, 0.01), func(_player: Player) -> void:
 		sound("lab_talks_pen_jump", MIC, -8.0, 0.6)
 		_touched("the microphone")
-		_poke(0.5)
-		aside("microphone_again" if made.has("microphone") else "microphone"))
+		_poke(0.5))
 
 
 func _make_things() -> void:
@@ -235,8 +218,7 @@ func _make_small_things() -> void:
 			_poured -= 1
 			sound("slurp", cup, -14.0)
 		_show_water()
-		_touched("the water")
-		aside("water"))
+		_touched("the water"))
 	_show_water()
 	var tissues := Vector3(-0.78, TOP, 0.28)
 	part(LabTalksKit.join([[LabTalksKit.soft(Vector3(0.23, 0.07, 0.12), 0.004, "#a9b6a4 r0.8"), tissues + Vector3(0, 0.035, 0)], [LabTalksKit.box(Vector3(0.13, 0.001, 0.03), "#3a3c36 r0.9"), tissues + Vector3(0, 0.0705, 0)]]), Vector3.ZERO)
@@ -248,8 +230,7 @@ func _make_small_things() -> void:
 		pull.tween_property(_tissues, "position:y", tissues.y + 0.11, 0.1)
 		pull.tween_property(_tissues, "position:y", tissues.y + 0.07, 0.2)
 		Hands.of(player).take(_tissue())
-		_touched("a tissue")
-		aside("tissue"))
+		_touched("a tissue"))
 
 
 func _tissue() -> Held:
@@ -258,7 +239,6 @@ func _tissue() -> Held:
 	held.add_child(_plain(LabTalksKit.lathe([[0.004, 0], [0.02, 0.016], [0.05, 0.028], [0.046, 0.034], [0.012, 0.03], [0, 0.026]], "#f1eee4 r0.95", 9)))
 	held.on_use = func(player: Player) -> void:
 		Sounds.play(player.camera, "lab_talks_tissue", Vector3(0, -0.1, -0.3), -10.0)
-		Captions.say(player, "Better.")
 		Hands.of(player).discard()
 	return held
 
@@ -293,11 +273,9 @@ func touch(id: String) -> void:
 			sound("lab_talks_stone", holder.position, -8.0)
 	_poke(1.0 if id == "stone" else 0.5)
 	if _is_asking("touch"):
-		_answer(id, "(Touches %s.)" % OBJECT_NAMES[id], question().touch[id])
+		_answer(id, "(Touches %s.)" % OBJECT_NAMES[id], _thanks())
 	else:
 		_touched(OBJECT_NAMES[id])
-		if not answers.has("tray"):
-			aside("tray")
 
 
 func press_button() -> void:
@@ -306,13 +284,10 @@ func press_button() -> void:
 	down.tween_property(_button, "position:y", TOP + 0.024, 0.05)
 	down.tween_property(_button, "position:y", TOP + 0.031, 0.15)
 	_poke(0.9)
-	made["pressed"] = int(made.get("pressed", 0)) + 1
 	if _is_asking("button"):
-		_answer("pressed", "(Presses the button.)", question().pressed)
+		_answer("pressed", "(Presses the button.)", _thanks())
 	else:
 		_touched("the button")
-		if not answers.has("button"):
-			aside("button")
 
 
 func _is_asking(kind: String) -> bool:
@@ -323,13 +298,7 @@ func _is_asking(kind: String) -> bool:
 func _touched(_what: String) -> void:
 	_moved = true
 	if _is_asking("hush"):
-		_answer("broken", "(Touches %s.)" % _what, question().broken)
-
-
-## The lamp over the table was switched. The voice has a line for that.
-func lamp_changed(lit: bool) -> void:
-	if not lit:
-		aside("lamp")
+		_answer("broken", "(Touches %s.)" % _what, _thanks())
 
 
 # --- The conversation
@@ -356,8 +325,7 @@ func _sit() -> void:
 	if step < 0:
 		_say(words.intro, func() -> void: _ask_next(0))
 	else:
-		_say((words.back as Array)[mini(_returns, (words.back as Array).size() - 1)], func() -> void: _ask_next(step))
-		_returns += 1
+		_say(words.back, func() -> void: _ask_next(step))
 
 
 func _get_up() -> void:
@@ -395,66 +363,36 @@ func _on_said(id: String) -> void:
 
 func _ask_next(number: int) -> void:
 	step = number
+	while step < questions().size() and not _applies(question()):
+		step += 1
 	if step >= questions().size():
 		_say(LabTalksKit.words().end, _finish_interview)
 		return
-	var pens := _pens()
-	if pens != null: # It knows what is coming.
-		pens.hunch()
 	_moved = false
-	var ask: Dictionary = question()
-	if ask.get("kind", "") == "button" and made.has("pressed"):
-		answers[ask.id] = "early"
-		_say([ask.early], func() -> void: _ask_next(step + 1))
-		return
-	_say(_lines_for(ask), _wait)
+	_say(question().ask, _wait)
 
 
-## The words of a question. Some depend on what the visitor has done.
-func _lines_for(ask: Dictionary) -> Array:
-	match String(ask.get("kind", "")):
-		"notes":
-			return [_note()]
-		"chairs":
-			if sat.has("mine"):
-				return [ask.colonel]
-			return ask.ask if not sat.is_empty() else [ask.plain]
-		"pie":
-			if Facts.has("device_used:lab_talks.pie"):
-				return [ask.eaten]
-	return ask.ask
+## False for a follow-up question that the answer before it left out.
+func _applies(ask: Dictionary) -> bool:
+	if not ask.has("when"):
+		return true
+	var given: Variant = answers.get(ask.when[0])
+	return (given is int or given is float) and int(given) == int(ask.when[1])
 
 
-func _replies_for(ask: Dictionary) -> Array:
-	match String(ask.get("kind", "")):
-		"chairs":
-			if sat.has("mine"):
-				return ask.colonel_replies
-			return ask.replies if not sat.is_empty() else ask.plain_replies
-		"pie":
-			if Facts.has("device_used:lab_talks.pie"):
-				return ask.eaten_replies
-	return ask.replies
+func _thanks() -> Array:
+	return LabTalksKit.words().thanks
 
 
-## What the colonel's notes say about where the visitor has been.
-func _note() -> String:
-	var known: Array[String] = []
-	for entry: Dictionary in LabTalksKit.words().notes:
-		for level: Variant in entry.levels:
-			if Facts.has("floor_entered:%d" % int(level)):
-				known.append(String(entry.line))
-				break
-	if known.size() > 1: # Everybody has been in the lobby.
-		known.erase("t_note_lobby")
-	return "t_note_none" if known.is_empty() else known[int(Facts.value("device_used:lab_talks.note", 0)) % known.size()]
+func _none() -> Array:
+	return LabTalksKit.words().none
 
 
 func _wait() -> void:
 	phase = WAITING
 	_waited = 0.0
 	_forget_head()
-	_gaze.glass = 0.0
+	_on_glass = 0.0
 	var ask := question()
 	_answers = ask.get("answers", [])
 	Captions.offer(self, _answers)
@@ -464,26 +402,20 @@ func _wait() -> void:
 func _answer(key: Variant, on_tape: String, reply: Array) -> void:
 	if phase != WAITING:
 		return
-	var quick := _waited < 0.8 and step > 0 and not _answers.is_empty() and not made.has("quick")
 	Captions.offer(self, [])
 	answers[question().id] = key
 	record.append(["", on_tape])
 	recorded.emit()
 	_answers = []
 	_poke(0.75 if key is int else 0.4)
-	var lines := reply.duplicate()
-	if quick:
-		made["quick"] = true
-		lines.push_front(LabTalksKit.words().asides.quick)
-	_say(lines, func() -> void: _ask_next(step + 1))
+	_say(reply, func() -> void: _ask_next(step + 1))
 
 
 func choose(number: int, how := "") -> void:
 	var ask := question()
 	if phase != WAITING or number < 0 or number >= _answers.size():
 		return
-	sound("lab_talks_visitor_%d" % (1 + number % 3), Vector3(0, 1.1, 0.8), -22.0)
-	_answer(number, how if not how.is_empty() else String(_answers[number]), _replies_for(ask)[number])
+	_answer(number, how if not how.is_empty() else String(_answers[number]), (ask.replies as Array)[number] if ask.has("replies") else _thanks())
 
 
 func _finish_interview() -> void:
@@ -498,16 +430,6 @@ func _finish_interview() -> void:
 	fact("lab_talks.interview")
 
 
-## Something the voice notices while it waits. Each is said once in a visit's lifetime.
-func aside(id: String) -> bool:
-	if phase != WAITING or made.has(id) or _voice.is_speaking() or not LabTalksKit.words().asides.has(id):
-		return false
-	made[id] = true
-	_waited = minf(_waited, 5.0)
-	_voice.speak("lab_talks/" + String(LabTalksKit.words().asides[id]))
-	return true
-
-
 func _unhandled_input(event: InputEvent) -> void:
 	if phase != WAITING or _seat.sitter == null or _seat.sitter.station != null:
 		return
@@ -515,7 +437,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if picked < 0:
 		return
 	if _is_asking("hush"):
-		_answer("broken", "(Says a number.)", question().broken)
+		_answer("broken", "(Speaks.)", _thanks())
 	elif picked < _answers.size():
 		get_viewport().set_input_as_handled()
 		choose(picked)
@@ -553,19 +475,17 @@ func _process(delta: float) -> void:
 func _watch_clock() -> void:
 	var ask := question()
 	var patience := float(ask.get("wait", PATIENCE))
-	if _waited > 5.5 and _waited < 6.5 and step > 1 and not _answers.is_empty():
-		aside("slow")
 	if _waited < patience:
 		return
 	match String(ask.get("kind", "")):
 		"hush":
-			_answer("kept", "(Says nothing, for ten seconds.)", ask.silence)
+			_answer("kept", "(No sound for ten seconds.)", _thanks())
 		"button":
-			_answer("left", "(Leaves the button alone.)", ask.silence)
+			_answer("left", "(Does not press the button.)", _thanks())
 		"look":
-			_answer("away", "(Doesn't look at the glass.)", ask.silence)
+			_answer("away", "(Does not look at the window.)", _none())
 		_:
-			_answer("silent", "(Says nothing.)", ask.silence)
+			_answer("silent", "(No answer.)", _none())
 
 
 # --- Nods, shakes and looks
@@ -597,9 +517,9 @@ func _watch_head(player: Player) -> void:
 	_poke(0.3)
 	var ask := question()
 	if ask.get("kind", "") == "hush":
-		_answer("broken", "(Nods.)" if nodded else "(Shakes its head.)", ask.broken)
+		_answer("broken", "(Nods.)" if nodded else "(Shakes head.)", _thanks())
 	elif ask.has("nod"):
-		choose(int(ask.nod if nodded else ask.shake), "(Nods.)" if nodded else "(Shakes its head.)")
+		choose(int(ask.nod if nodded else ask.shake), "(Nods.)" if nodded else "(Shakes head.)")
 
 
 func _watch_eyes(player: Player, delta: float) -> void:
@@ -609,20 +529,10 @@ func _watch_eyes(player: Player, delta: float) -> void:
 	if way.z < -0.01:
 		var hit := from + way * ((GLASS.z - from.z) / way.z)
 		on_glass = absf(hit.x - GLASS.x) < GLASS_HALF.x and absf(hit.y - GLASS.y) < GLASS_HALF.y
-	_gaze.glass = _gaze.glass + delta if on_glass else 0.0
-	_gaze.ceiling = _gaze.ceiling + delta if way.y > 0.62 else 0.0
-	_gaze.pens = _gaze.pens + delta if way.dot((CHART - from).normalized()) > 0.985 else 0.0
+	_on_glass = _on_glass + delta if on_glass else 0.0
 	if _is_asking("look"):
-		if _gaze.glass > 0.9 and _waited > 0.9:
-			_answer("looked", "(Looks at the glass.)", question().seen)
-	elif _gaze.glass > 3.5 and not answers.has("glass"):
-		aside("glass")
-	if phase != WAITING:
-		return
-	if _gaze.ceiling > 2.5:
-		aside("ceiling")
-	elif _gaze.pens > 3.5:
-		aside("pens")
+		if _on_glass > 0.9 and _waited > 0.9:
+			_answer("looked", "(Looks at the window.)", _thanks())
 
 
 # --- The machines beside it
@@ -651,11 +561,6 @@ func _on_deck_stopped() -> void:
 	if _voice.is_speaking():
 		_voice.quiet()
 	phase = HALTED
-	if not made.has("stopped"): # It says so all the same.
-		made["stopped"] = true
-		await get_tree().create_timer(1.6, false).timeout
-		if phase == HALTED:
-			_voice.speak("lab_talks/" + String(LabTalksKit.words().asides.stopped))
 
 
 func _on_deck_started() -> void:

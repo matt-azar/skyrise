@@ -8,7 +8,7 @@ const WIDE := 40
 const SHOWN := 15
 const SPEED := 34.0
 const LONGEST := 420
-const START: Array[String] = ["         TRANSCRIPT", "", "VISITOR  (Comes in. Reads this.)", ""]
+const START: Array[String] = ["TRANSCRIPT", "", "Interview 1. November 15, 1962.", ""]
 
 var rows: Array[String] = []
 
@@ -39,7 +39,7 @@ func _ready() -> void:
 	part(LabTalksKit.join([[LabTalksKit.soft(Vector3(0.022, 0.03, 0.02), 0.004, LabTalksKit.DARK), Vector3.ZERO], [LabTalksKit.box(Vector3(0.004, 0.016, 0.01), "#a81f6b r0.5"), Vector3(0, 0.018, -0.004)]]), Vector3.ZERO, _head)
 	part(LabTalksKit.printed("typer", 0.022), Vector3(0, 0.055, 0.1615))
 	_sound = loop("loop_lab_talks_typing", Vector3(0, 0.2, 0), -13.0, 8.0)
-	_station = station("Read the transcript", "[W] [S]  Up and down      [Esc]  Step away", Vector3(0.31, 0.22, 0.12), Vector3(0, 0.34, -0.04), Vector3(0, 0.36, 0.34), Vector3(0, 0.315, -0.06))
+	_station = station("Read the transcript", "[W] [S]  Scroll      [Esc]  Leave", Vector3(0.31, 0.22, 0.12), Vector3(0, 0.34, -0.04), Vector3(0, 0.36, 0.34), Vector3(0, 0.315, -0.06))
 	_station.pressed.connect(_on_pressed)
 	_station.finished.connect(func() -> void:
 		_back = 0

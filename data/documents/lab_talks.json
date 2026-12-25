@@ -1,39 +1,10 @@
 {
-  "log": {"name": "observers' log", "style": "typed", "size": [0.21, 0.28], "pages": [
-    [{"title": "OBSERVERS' LOG", "points": 48}, {"small": "Interview 1. Written in advance, to save time on the day."}, {"line": true},
-     {"text": "It comes in.\nIt looks at the glass.\nIt sits in the wrong chair.\nIt sits in another wrong chair.\nIt sits in the Colonel's chair.\nIt sits in the chair.", "points": 32},
-     {"gap": 10}, {"text": "It touches the microphone. The Colonel asks it not to. It touches the microphone.", "points": 32}, {"gap": 10}, {"small": "Over."}],
-    [{"text": "It gets up in the middle. It comes in here and reads this page.", "points": 32}, {"gap": 10}, {"text": "It looks up.", "points": 32}, {"gap": 10}, {"text": "It goes back and sits down, and the Colonel says he kept its place.", "points": 32}, {"gap": 20}, {"line": true},
-     {"hand": "Checked against the day itself: no changes.  J.O.", "points": 48}]
-  ]},
-  "observers": {"name": "rules for observers", "style": "typed", "size": [0.18, 0.24], "pages": [
-    [{"title": "OBSERVERS", "points": 46}, {"line": true}, {"text": "1. Keep our lamp low.\n2. Don't wave. It can't see, and it isn't kind.\n3. If it knocks, wait a little. Then knock.\n4. Count its silences. They're answers.\n5. Nobody laughs. (Dell.)\n6. On the day, there are no observers. We'll all be home. It should have the glass to itself.", "points": 32}, {"gap": 10}, {"small": "A. Tull, Col."}]
-  ]},
-  "questions": {"name": "the Colonel's questions", "style": "typed", "size": [0.21, 0.28], "pages": [
-    [{"title": "QUESTIONS, 9TH DRAFT", "points": 44}, {"line": true},
-     {"text": "Are you comfortable?\nWhat is your name?\nDid you come alone?", "points": 32}, {"hand": "Too much like the dentist? -June", "points": 44},
-     {"text": "What do you want?", "points": 32}, {"hand": "NO. We ask what it wants to ask US.", "points": 44, "color": "8a2a22"},
-     {"text": "Is it cold there?", "points": 32}, {"hand": "Amos, just ask it.", "points": 44}]
-  ]},
-  "colonel_card": {"name": "card in the Colonel's hand", "style": "note", "paper": "f0ead6", "ink": "26241f", "size": [0.13, 0.09], "pages": [
-    [{"hand": "Slowly. Smile (it can hear it).", "color": "26241f", "points": 56}, {"hand": "Do NOT say \"your kind.\"\nDo not say \"take me to.\"", "color": "26241f", "points": 56}, {"hand": "Thank it for coming.", "color": "8a2a22", "points": 60}]
-  ]},
-  "hours": {"name": "canteen hours", "style": "typed", "size": [0.15, 0.17], "pages": [
-    [{"title": "CANTEEN", "points": 54}, {"line": true}, {"text": "Breakfast   0600\nLunch       1130\nSupper      1730\nVisitor     Any", "points": 40}, {"gap": 6}, {"small": "On the day, leave everything ON. It won't know where the switches are.", "points": 40}]
-  ]},
-  "glove": {"name": "notice about a glove", "style": "note", "size": [0.12, 0.12], "pages": [
-    [{"hand": "LOST: one glove, brown. If it's the one on the tray in the interview room, I'd like it back AFTER.", "points": 64, "color": "26304a"}, {"hand": "Rourke", "points": 64, "color": "26304a"}]
-  ]},
-  "roster": {"name": "washing-up roster", "style": "typed", "size": [0.16, 0.2], "pages": [
-    [{"title": "WASHING UP", "points": 52}, {"line": true}, {"text": "Mon   Rourke\nTue   Vail\nWed   Vail (owed)\nThu   Halasz\nFri   Col. Tull\nSat   Dell\nSun   Whoever is here", "points": 40}, {"line": true}, {"hand": "It's Sunday. Don't trouble yourself.", "points": 50}]
-  ]},
-  "guest": {"name": "what to serve", "style": "letter", "size": [0.18, 0.24], "pages": [
-    [{"title": "What to serve", "points": 54}, {"text": "Dr. Okafor says we can't know what it eats. I said, we can't know what Vail eats either, and she's still alive.", "points": 34}, {"gap": 6}, {"text": "So: something of each. Small. No onions. Everybody likes to be asked.", "points": 34}, {"gap": 6}, {"text": "If it won't eat, that's all right. The coffee is for holding.", "points": 34}, {"gap": 6}, {"hand": "Sgt. Dell", "points": 54}]
-  ]},
-  "chess": {"name": "note about the chess game", "style": "note", "size": [0.12, 0.1], "pages": [
-    [{"hand": "My move, but go ahead. I've been stuck on it since October.", "points": 66, "color": "26304a"}, {"hand": "D.", "points": 66, "color": "26304a"}]
-  ]},
-  "poker": {"name": "note on the card table", "style": "note", "size": [0.12, 0.09], "pages": [
-    [{"hand": "We dealt you in. Matches are yours. Halasz bluffs with nothing, every time.", "points": 64, "color": "26304a"}]
-  ]}
+  "log": {"name": "observation sheets", "style": "typed", "size": [0.21, 0.28], "pages": [[{"title": "OBSERVATION SHEET", "points": 44}, {"small": "Practice interview 7. October 23, 1962.\nSubject: E. Crane. Observer: I. Halasz."}, {"line": true}, {"text": "10:02  The subject sat down in chair A.\n10:03  Question 1. Answered at once.\n10:06  Question 6. The subject looked at her own watch before she answered.\n10:09  Question 9. The subject looked at the glass for four seconds.\n10:10  Question 10. Eight seconds of silence. A chair creaked.\n10:12  End.", "points": 32}, {"gap": 10}, {"text": "The clock in the interview room is 40 seconds slow. Mr. Rourke has been asked to set it.", "points": 32}], [{"title": "OBSERVATION SHEET", "points": 44}, {"small": "Interview 1. November 15, 1962.\nSubject:                    Observer: none assigned."}, {"line": true}, {"text": "Time subject sat down:\n\nChair used:\n\nQuestions not answered:\n\nObjects touched:\n\nTime of end:", "points": 32}, {"gap": 10}, {"small": "Take these entries from the tape on November 16."}]]},
+  "observers": {"name": "rules for observers", "style": "typed", "size": [0.18, 0.24], "pages": [[{"title": "OBSERVERS", "points": 46}, {"line": true}, {"text": "1. Keep the lamp in this room low. The glass works only while the interview room is brighter.\n2. Do not talk while the recorder is running.\n3. Write down the time of each answer.\n4. Label each tape before you put it on the shelf.", "points": 32}, {"gap": 10}, {"small": "A. Tull, Col."}]]},
+  "questions": {"name": "list of questions", "style": "typed", "size": [0.21, 0.28], "pages": [[{"title": "INTERVIEW QUESTIONS", "points": 44}, {"small": "Ninth draft. Approved October 5, 1962."}, {"line": true}, {"text": "1. Comfort of the seat\n2. Number in the party\n3. Way of arrival\n4. Floors traveled\n5. Chair\n6. Clock\n7. Objects on the tray\n8. Button\n9. Window\n10. Silence, ten seconds\n11. Meals\n12. Return", "points": 32}]]},
+  "colonel_card": {"name": "reading instructions", "style": "note", "size": [0.13, 0.09], "pages": [[{"hand": "Read slowly. Leave time after each question. Do not comment on the answers.", "color": "26241f", "points": 56}]]},
+  "hours": {"name": "canteen hours", "style": "typed", "size": [0.15, 0.17], "pages": [[{"title": "CANTEEN", "points": 54}, {"line": true}, {"text": "Breakfast   0600\nLunch       1130\nSupper      1730", "points": 40}, {"gap": 6}, {"small": "On November 15, leave the urn, the soup and the griddle on.", "points": 40}]]},
+  "roster": {"name": "dishwashing roster", "style": "typed", "size": [0.16, 0.2], "pages": [[{"title": "DISHWASHING", "points": 48}, {"line": true}, {"text": "Monday     Rourke\nTuesday    Vail\nWednesday  Halasz\nThursday\nFriday     Crane\nSaturday   Dell", "points": 40}, {"line": true}, {"small": "November 12 to 17", "points": 40}]]},
+  "guest": {"name": "note about the samples", "style": "typed", "size": [0.18, 0.2], "pages": [[{"title": "TASTE SAMPLES", "points": 46}, {"line": true}, {"text": "Dr. Okafor has asked for ten samples, one spoonful of each. Replace them every morning. Do not add salt or sugar to any of them.\n\nPlease mark the sheet each time a sample is taken.", "points": 34}, {"gap": 6}, {"small": "Sgt. Dell"}]]},
+  "chess": {"name": "note about the chess game", "style": "note", "size": [0.12, 0.1], "pages": [[{"hand": "I play White by mail against K. Lund of Duluth. Anyone may make a move for me. Mail the card afterward.", "points": 56, "color": "26304a"}, {"hand": "Dell", "points": 60, "color": "26304a"}]]}
 }

@@ -117,31 +117,6 @@ def creak():
     return room(band(out, 300, 3200), 0.7, 0.4)
 
 
-def visitor(notes, seconds):
-    """The visitor's answers, as the tape has them: a soft chord with no mouth behind it."""
-    out = silence(seconds + 1.2)
-    for i, (at, pitch) in enumerate(notes):
-        n = seconds - at
-        wave = sum(sine(pitch * r * (1 + 0.004 * np.sin(2 * np.pi * 4.5 * times(n) + r)), n) * w for r, w in ((1, 1), (1.5, 0.45), (2.01, 0.3), (3.02, 0.1)))
-        out = mix(len(out) / RATE, (0, out, 1), (at, shape(wave + band(noise(n), pitch * 2, pitch * 6) * 0.25, 0.18, min(0.7, n * 0.6)), 0.8))
-    return room(band(out, 150, 3800), 1.6, 0.45)
-
-
-@sound(0.42)
-def visitor_1():
-    return visitor([(0, 196), (0.35, 247)], 1.4)
-
-
-@sound(0.42)
-def visitor_2():
-    return visitor([(0, 262), (0.3, 220), (0.7, 175)], 1.7)
-
-
-@sound(0.42)
-def visitor_3():
-    return visitor([(0, 165), (0.5, 330)], 1.9)
-
-
 @sound(0.6)
 def button():
     return mix(0.35, (0, tap(260, 0.07, 2600), 1), (0.16, tap(420, 0.04, 3200), 0.5))

@@ -1,7 +1,7 @@
 extends Prop
-## The canteen's radio. It has a dance band, the weather for visitors, and something else.
+## The canteen's radio. It has music, the weather and a short wave band with no station on it.
 
-const STATIONS: Array[String] = ["The dance band", "The weather, for visitors", "Something else"]
+const STATIONS: Array[String] = ["Music", "Weather", "Short wave"]
 
 var on := false
 var station_number := 0
@@ -73,7 +73,7 @@ func _show() -> void:
 		_static.play()
 		if station_number == 0:
 			_music.play()
-	set_process(on and station_number > 0)
+	set_process(on and station_number == 1)
 
 
 func _process(delta: float) -> void:
@@ -86,6 +86,3 @@ func _process(delta: float) -> void:
 		_voice.speak("lab_talks/a_weather_%d" % (1 + _said % 3))
 		_said += 1
 		_wait = 5.0 if _said % 3 == 0 else 0.8
-	else:
-		_wait = randf_range(9.0, 17.0)
-		sound("lab_talks_visitor_%d" % randi_range(1, 3), Vector3(0, 0.15, 0.08), -13.0)
