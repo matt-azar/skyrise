@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bklydwyjjpfi6"]
 
 [ext_resource type="PackedScene" path="res://floors/waiting/floor.tscn" id="1_x3jp7"]
-[ext_resource type="LightmapGIData" uid="uid://ds48yn70bjuix" path="res://floors/waiting/light.lmbake" id="2_hipm3"]
+[ext_resource type="LightmapGIData" path="res://floors/waiting/light.lmbake" id="2_hipm3"]
 
 [node name="Waiting" type="Node3D" unique_id=1919337941]
 metadata/bake_key = "0666c105ebe12596718f464d7f2031d6"

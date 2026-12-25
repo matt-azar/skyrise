@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bhf8bcxso83k5"]
 
 [ext_resource type="PackedScene" path="res://floors/tv_studio/floor.tscn" id="1_x31y7"]
-[ext_resource type="LightmapGIData" uid="uid://d34vehl7ggq76" path="res://floors/tv_studio/light.lmbake" id="2_nf858"]
+[ext_resource type="LightmapGIData" path="res://floors/tv_studio/light.lmbake" id="2_nf858"]
 
 [node name="TvStudio" type="Node3D" unique_id=1081262119]
 metadata/bake_key = "b7d6b07a9447f491143d0ffde8469a62"

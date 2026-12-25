@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cra83fnqfwe7v"]
 
 [ext_resource type="PackedScene" path="res://floors/moby_dick/floor.tscn" id="1_m2mx2"]
-[ext_resource type="LightmapGIData" uid="uid://bf8b3pwyfr78" path="res://floors/moby_dick/light.lmbake" id="2_58pdq"]
+[ext_resource type="LightmapGIData" path="res://floors/moby_dick/light.lmbake" id="2_58pdq"]
 
 [node name="MobyDick" type="Node3D" unique_id=2005800043]
 metadata/bake_key = "d7b4e508a98b637d44895c737c43732d"

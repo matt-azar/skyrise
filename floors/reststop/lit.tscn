@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b1x2kracglvd6"]
 
 [ext_resource type="PackedScene" path="res://floors/reststop/floor.tscn" id="1_2t72h"]
-[ext_resource type="LightmapGIData" uid="uid://cl2shmn4u1blg" path="res://floors/reststop/light.lmbake" id="2_jcruv"]
+[ext_resource type="LightmapGIData" path="res://floors/reststop/light.lmbake" id="2_jcruv"]
 
 [node name="Reststop" type="Node3D" unique_id=1130675464]
 metadata/bake_key = "ada42fd48799ca84e23e1433d367ff29"
