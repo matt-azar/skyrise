@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from dbc6b5718c8aee53c8214f7faa07e6bd as af09132cae5785f1e630f3e2aa7d64a7
+
+[ext_resource type="Script" path="res://game/props/lib/hall_lamps.gd" id="ext_1"]
+
+[node name="LibHallLamps" type="StaticBody3D" unique_id=163987305]
+script = ExtResource("ext_1")

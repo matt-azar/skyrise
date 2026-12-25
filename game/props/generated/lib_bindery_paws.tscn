@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from e9ef73917566735e81f518c1bca788a7 as 90cbae2b7f28d8b6a168f76368a6fa7f
+
+[ext_resource type="Script" path="res://game/props/lib/bindery_paws.gd" id="ext_1"]
+
+[node name="LibBinderyPaws" type="StaticBody3D" unique_id=1212498131]
+script = ExtResource("ext_1")

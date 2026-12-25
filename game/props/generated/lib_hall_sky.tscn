@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a76340f62bd660b2a2639ec322f426e0 as 518f768d7751bddd36afdae5182c396f
+
+[ext_resource type="Script" path="res://game/props/lib/hall_sky.gd" id="ext_1"]
+
+[node name="LibHallSky" type="StaticBody3D" unique_id=1666479651]
+script = ExtResource("ext_1")

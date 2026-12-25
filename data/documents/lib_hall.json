@@ -1,0 +1,137 @@
+{
+ "rules": {
+  "name": "rules of the Reading Room",
+  "style": "plaque",
+  "size": [
+   0.5,
+   0.6
+  ],
+  "paper": "1f2c4a",
+  "ink": "e9dfc4",
+  "accent": "d8b15a",
+  "pages": [
+   [
+    {
+     "title": "The Reading Room",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "The Reading Room is open at all hours."
+    },
+    {
+     "text": "You may take any book from the shelves and read it here."
+    },
+    {
+     "text": "Please keep your voice low."
+    },
+    {
+     "text": "Only one person may stand on a ladder at a time."
+    }
+   ]
+  ]
+ },
+ "fires": {
+  "name": "card about the fires",
+  "style": "typed",
+  "size": [
+   0.16,
+   0.12
+  ],
+  "pages": [
+   [
+    {
+     "text": "FIREPLACES"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Readers may light the fires. Logs are in the basket."
+    }
+   ]
+  ]
+ },
+ "seat_12": {
+  "name": "slip left at seat 12",
+  "style": "note",
+  "size": [
+   0.13,
+   0.16
+  ],
+  "paper": "e9dfc4",
+  "pages": [
+   [
+    {
+     "hand": "I will be back at 4:00."
+    },
+    {
+     "hand": "Please leave my seat free."
+    }
+   ]
+  ]
+ },
+ "left_note": {
+  "name": "folded note",
+  "style": "note",
+  "size": [
+   0.14,
+   0.17
+  ],
+  "paper": "e4d9bd",
+  "pages": [
+   [
+    {
+     "hand": "To seat 45:"
+    },
+    {
+     "hand": "Please stop humming."
+    },
+    {
+     "hand": "Seat 44"
+    }
+   ]
+  ]
+ },
+ "echo": {
+  "name": "card about the echo",
+  "style": "typed",
+  "size": [
+   0.24,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "text": "THE ECHO"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Clap your hands on the star. The sound crosses the room and returns in less than a quarter of a second."
+    }
+   ]
+  ]
+ },
+ "serendipity": {
+  "name": "Mr. Pym’s card",
+  "style": "typed",
+  "size": [
+   0.13,
+   0.1
+  ],
+  "pages": [
+   [
+    {
+     "text": "This edition of the dictionary does not include the word “serendipity.”"
+    },
+    {
+     "small": "P. Pym"
+    }
+   ]
+  ]
+ }
+}

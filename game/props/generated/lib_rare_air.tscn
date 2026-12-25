@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 49841e74f4352c96cf43de88ae70fbb4 as a7c230fca5526a97636691551588a8af
+
+[ext_resource type="Script" path="res://game/props/lib/rare_air.gd" id="ext_1"]
+
+[node name="LibRareAir" type="StaticBody3D" unique_id=1703101745]
+script = ExtResource("ext_1")
