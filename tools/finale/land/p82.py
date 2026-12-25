@@ -40,29 +40,44 @@ def edge(x, z):
 def wall(x, y, z):
     """How far from the cliff, in plan."""
     lean = np.interp(y, [-2, 4, 9, 16, 30, 40], [0.0, 0.1, -0.2, -0.9, -3.4, -6.0])
+    # Over the hollow it leans out far, and the knot hangs from there.
+    lean = lean + np.interp(y, [8.6, 10.4, 13, 17, 23, 29], [0, 7.4, 8.4, 7.6, 3.4, 0]) * np.exp(-((z - HOLLOW[1] + 0.12 * (y - 10)) / 9.5) ** 4)
     way = 0.5 * np.sin(z * 0.33 + 1) + 0.3 * np.sin(z * 0.8 + y * 0.2)
     # North of the hollow it falls back to the left, along the line of sight to the peak.
     back = (x + 9.0) * 0.85 - (z + 22.0) * 0.53
     return meld(x + 5.4 - lean - way, back - lean + 0.5 * np.sin(z * 0.4), 5.0)
 
 
+def ledges(p, d, high=1.7, deep=0.34):
+    """Beds that stick out here and there, where the marble's shader draws them."""
+    near = np.abs(d) < 2
+    if near.any():
+        q = p[near]
+        layer = (q[:, 1] + q[:, 0] * 0.05 - q[:, 2] * 0.03) / high + noise(q, 7, 81, 2) * 0.25
+        which = np.floor(layer)
+        out = np.modf(np.abs(np.sin(which * 12.9898)) * 437.585)[0] - 0.5
+        some = np.clip(noise(q * [1, 0.35, 1], 5.0, 83, 2) * 1.8 + 0.45, 0, 1)
+        d = d.copy()
+        d[near] -= deep * some * (out + 0.5 * np.clip((layer - which - 0.8) * 5, 0, 1))
+    return d
+
+
 def rock_near(p):
     x, y, z = p.T
     cliff = wall(x, y, z)
-    # The hollow, and the brow over it that the knot hangs from.
+    # The hollow.
     r = np.hypot(x - HOLLOW[0], z - HOLLOW[1])
     dome = np.hypot(r, np.maximum(y - 3.5, 0) * 1.12) - HOLLOW[2]
-    brow = np.hypot(np.hypot((x + 5.0) / 1.0, z - HOLLOW[1]) * 0.8, (y - 15.0) * 1.35) - 8.3
-    solid = np.maximum(join(cliff, brow, k=2.5), -dome)
+    solid = np.maximum(cliff * 0.8, -dome)
     # The rock that ends the terrace in the south, and the fall of stones in the northwest.
     south = np.maximum(np.maximum(31.2 - z + 0.12 * y, x - 6.5 + y * 0.35), y - 13 + (x + 4) * 0.5)
     west = np.maximum(x + 20.5 + y * 0.8 + (z + 45) * 0.2, y - 6.0)
     solid = np.minimum(solid, np.minimum(south, west))
-    d = rough(p, solid, 1.05, 4.6, 3, 4, beds=1.7)
+    d = ledges(p, rough(p, solid, 1.15, 5.2, 3, 5))
     d = np.where(r < HOLLOW[2] + 3, np.maximum(d, -(dome + 0.7)), d)
     # Below the edge the cliff goes on down.
     under_ = np.maximum(edge(x, z) + np.minimum(y, 0) * 0.32 + 0.5, y + 0.35)
-    d = np.minimum(d, rough(p, under_, 0.8, 4.0, 7, 4, beds=1.7) + np.where(y > -1.2, 0.35, 0))
+    d = np.minimum(d, ledges(p, rough(p, under_, 0.9, 4.4, 7, 4)) + np.where(y > -1.2, 0.35, 0))
     d = gate_rock(p, d, *BACK, 0, wide=3.6, tall=5.2, deep=4.0, seed=4)
     d = gate_rock(p, d, *ON, ON_HIGH, wide=3.4, tall=5.6, deep=4.6, seed=8)
     return np.maximum(d, -panels(p))
@@ -124,12 +139,14 @@ def massif(p):
     r = np.hypot(x - PEAK[0], z - PEAK[1])
     wander = 1 + 0.07 * np.sin(a * 3 + 0.8) + 0.045 * np.sin(a * 7 + 2 + y * 0.004) + 0.02 * np.sin(a * 17 + y * 0.01)
     at = [-128, -108.1, -108, -60.1, -60, -0.1, 0, 59.9, 60, 119.9, 120, 179.9, 180, 239.9, 240, 262]
-    out = [302, 290, 274, 256, 241, 220, 206, 186, 172, 154, 141, 125, 112, 99, 90, 84]
+    out = [310, 292, 276, 256, 240, 218, 203, 181, 166, 146, 132, 113, 100, 84, 74, 66]
     main = (r - np.interp(y, at, out) * wander) * 0.93
-    main = np.maximum(main, y - 243 - 15 * np.clip(1 - (r / 92) ** 2, 0, 1))
+    main = np.maximum(main, y - 242 - 22 * np.clip(1 - (r / 78) ** 2, 0, 1))
     # Gullies run down between the terraces.
     gully = np.abs(((a * 9 + 0.7 * np.sin(y * 0.03 + a * 5)) / np.pi) % 1.0 - 0.5)
-    main += 5.0 * np.clip(1 - gully / 0.16, 0, 1) * np.clip(np.abs(((y + 0.0) % 60) - 30) / -30 + 1, 0, 1)
+    crag = 0.5 - np.abs(noise(p * [1, 0.32, 1], 62, 23, 4))
+    main -= 11.0 * crag * np.clip(np.abs(((y + 0.0) % 60) - 30) / -30 + 1.25, 0, 1)
+    main += 6.0 * np.clip(1 - gully / 0.16, 0, 1) * np.clip(np.abs(((y + 0.0) % 60) - 30) / -30 + 1, 0, 1)
     spur_edge = [-128, 0, 0.1, 59.9, 60, 90]
     off = np.interp(y, spur_edge, [34, 0, -12, -30, -46, -66])
     # The box from the corner southward, cut off toward the bay.
@@ -137,7 +154,7 @@ def massif(p):
     spur = np.maximum(np.maximum(spur, np.where(y < 0, -99.0, (x + 9.0) * 0.85 - (z + 22.0) * 0.53 - off - 12)), y - 74)
     neck = np.maximum(tube(p * [1, 0, 1], [(-130, 0, 110), (-290, 0, -20), (-330, 0, -260)], 70) - off, y - 90)
     d = np.minimum(main, np.minimum(spur, neck))
-    d = rough(p, d, 7.0, 46.0, 21, 5, beds=9.0)
+    d = rough(p, d, 5.0, 30.0, 21, 5)
     # Keep each terrace open and level, like a road.
     for level in LEVELS[:-1]:
         near = np.abs(y - level - 4) < 4

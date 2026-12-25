@@ -209,7 +209,3 @@ func burst() -> void:
 	tween.tween_property(_labels[which], "modulate:a", 0.0, BURST_SECONDS * 0.6)
 	tween.chain().tween_callback(_groups[which].hide)
 	sound("finale_p82_burst", vision_place(which) + Vector3.UP * 1.2, -9.0)
-
-
-func capture() -> Variant:
-	return null

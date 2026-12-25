@@ -95,9 +95,9 @@ func build(smoke: P82Smoke, guys: Array[Vector3]) -> void:
 
 
 ## The state while rope `rope` has been drawn out by `meters`. All before it lie in their coils.
-func show_haul(rope: int, meters: float) -> void:
+func show_haul(rope: int, meters: float, settled := true) -> void:
 	for i: int in rope:
-		if drawn[i] < full() + DROP:
+		if settled and drawn[i] < full() + DROP:
 			_lay(i, full() + DROP, PackedVector3Array())
 	var t := clampf(meters / STEP, 0.0, _pictures - 1.001)
 	var index := floori(t)
