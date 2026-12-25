@@ -91,9 +91,10 @@ def _toward(along, aim, degrees):
 
 class Body:
     """One person. `weight` runs from -1 (starved) to 1 (heavy), and `muscle` from 0 to 1.
-    `fat` adds a belly, thighs and loose flesh, up to 1 or a little over."""
+    `fat` adds a belly, thighs and loose flesh, up to 1 or a little over. `gaunt` sinks the eyes, cheeks,
+    temples and belly of the starved, up to 1."""
 
-    def __init__(self, sex="male", old=0.0, weight=0.0, muscle=0.0, height=1.76, fat=0.0):
+    def __init__(self, sex="male", old=0.0, weight=0.0, muscle=0.0, height=1.76, fat=0.0, gaunt=0.0):
         points = BASE.copy()
 
         def add(name, amount):
@@ -116,6 +117,8 @@ class Body:
         self.bones = _SKELETON["bones"]
         if fat:
             self._fatten(fat)
+        if gaunt:
+            self._starve(gaunt)
         self.order = []
         left = dict(self.bones)
         while left:
@@ -147,6 +150,32 @@ class Body:
                 t = np.clip(q @ (b - a) / ((b - a) @ (b - a)), 0, 1)
                 off = q - t[:, None] * (b - a)
                 self.rest += off * (share[kind] * (x * side > 0) * amount * more * (1 - 0.6 * t))[:, None]
+
+    def _starve(self, amount):
+        """Skin that takes its shape from the bones."""
+        size = self.height / 1.76
+        x, y, z = self.rest.T.copy()
+        lids = np.ones(len(self.rest), bool)
+        for side in ("l", "r"):
+            eye = np.unique(np.ravel(FACES[f"helper-{side}-eye"]))
+            lids[eye] = False
+            at = self.rest[eye].mean(0)
+            out = np.sign(at[0])
+            near = lambda dx, dy, wide, tall: np.exp(-(((x - at[0]) * out - dx) / wide / size) ** 2 - ((y - at[1] - dy) / tall / size) ** 2) * np.clip((z - at[2] + 0.05 * size) / (0.03 * size), 0, 1)
+            socket = near(0.002, 0.001, 0.017, 0.012)
+            self.rest[:, 2] -= amount * size * (0.011 * socket + 0.013 * near(0.010, -0.050, 0.017, 0.019)) * np.where(lids, 1.0, 0.75)
+            self.rest[:, 2] += amount * size * (0.004 * near(0.0, 0.020, 0.022, 0.006) + 0.005 * near(0.014, -0.022, 0.016, 0.007)) * lids
+            self.rest[:, 0] -= amount * size * out * (0.007 * near(0.030, -0.052, 0.02, 0.02) + 0.005 * near(0.034, 0.016, 0.014, 0.018)) * lids
+        belly = np.exp(-(x / 0.13 / size) ** 2 - ((y - 1.07 * size) / 0.10 / size) ** 2) * (z > 0.02 * size)
+        self.rest[:, 2] -= amount * 0.040 * size * belly
+        for bones, less in ((("upperleg01", "lowerleg01"), 0.27), (("upperarm01", "lowerarm01"), 0.28), (("lowerarm01", "wrist"), 0.20), (("lowerleg01", "foot"), 0.24)):
+            for mark in (".L", ".R"):
+                rows = [row for name in (bones[0], bones[0].replace("01", "02")) for row in _WEIGHTS.get(name + mark, [])]
+                share = np.zeros(len(self.rest))
+                np.add.at(share, [int(i) for i, _ in rows], [w for _, w in rows])
+                a, b = self.head(bones[0] + mark), self.head(bones[1] + mark)
+                t = np.clip((self.rest - a) @ (b - a) / ((b - a) @ (b - a)), 0, 1)
+                self.rest -= (self.rest - a - t[:, None] * (b - a)) * (share * amount * less * np.sin(np.pi * np.clip(t, 0.08, 0.92)) ** 0.7)[:, None]
 
     def head(self, bone):
         return self.joints[self.bones[bone]["head"]]

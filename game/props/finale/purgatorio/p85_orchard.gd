@@ -1,0 +1,198 @@
+class_name P85Orchard
+extends Prop
+## Everything on the sixth terrace that only stands there: the fruit trees, Dante's tree, grass and
+## flowers, herbs on the rock, the marble, and the starved who lift their hands.
+
+const GRASS := preload("res://game/props/finale/purgatorio/p85_grass.gdshader")
+const WATER := preload("res://game/props/finale/purgatorio/p85_water.gdshader")
+const SPREAD := {"apple": "apple", "orange": "orange", "pomegranate": "pomegranate", "fig": "fig", "old": "apple"} ## The fruit of each kind.
+const FAR := 19.0 ## Where plainer leaves take over.
+const PATCH := 7.0 ## Grass is drawn by the patch.
+const GRASS_NEAR := 9.0
+const GRASS_ENDS := 30.0
+const PETALS: Array[Color] = [Color("#f4ecd8"), Color("#8a6fc0"), Color("#d8442c"), Color("#f0c23a")]
+const TRUNKS := {"apple": 0.2, "orange": 0.16, "pomegranate": 0.17, "fig": 0.18, "old": 0.52, "dante": 0.33}
+
+var leaves: Dictionary[String, ShaderMaterial] = {} ## By kind.
+var fruit: Dictionary[String, ShaderMaterial] = {}
+var begging: Array[MeshInstance3D] = []
+var pool: ShaderMaterial
+
+var _data: Dictionary
+
+
+static func of(node: Node) -> P85Orchard:
+	return node.get_tree().get_first_node_in_group(&"p85_orchard") as P85Orchard
+
+
+## Runs on the thread that reads the floor.
+func prepare() -> void:
+	P85.warm()
+
+
+func _ready() -> void:
+	add_to_group(&"p85_orchard")
+	_data = P85.data()
+	_light_land()
+	_grow_trees()
+	await FloorManager.breathe(self)
+	_grow_dante()
+	await FloorManager.breathe(self)
+	_grow_grass()
+	await FloorManager.breathe(self)
+	_set_marble()
+	_pour()
+	await FloorManager.breathe(self)
+	_stand_people()
+	FloorManager.when_complete(_sun_on_others)
+
+
+func _exit_tree() -> void:
+	P85.forget()
+
+
+func _light_land() -> void:
+	var ground := FinaleGround.of(self)
+	for model: String in ["p85_ground", "p85_cliff", "p85_far"]:
+		var made := ground.material_of(model)
+		made.set_shader_parameter(&"marble", load("res://art/textures/hotel_marble_cream/color.jpg"))
+		made.set_shader_parameter(&"paving", 1.0 if model == "p85_ground" else 0.0)
+		made.set_shader_parameter(&"distant", 1.0 if model == "p85_far" else 0.0)
+		P85.give_sun(made, self)
+
+
+func _grow_trees() -> void:
+	var near := P85.mesh("spray", "near")
+	var far := P85.mesh("spray", "far")
+	var woods: Dictionary[String, ShaderMaterial] = {}
+	var clouds: Dictionary[String, MultiMesh] = {}
+	for tree: Array in _data.trees:
+		var kind: String = tree[0]
+		var fruits: String = SPREAD[kind]
+		if not leaves.has(kind):
+			leaves[kind] = P85.leaf(self)
+			leaves[kind + "_far"] = P85.leaf(self, {"larger": 1.42, "sway": 0.0})
+			fruit[kind] = P85.fruit(self, fruits)
+			fruit[kind + "_far"] = P85.fruit(self, fruits, {"larger": 1.15})
+			woods[kind] = P85.bark(self, kind == "old", {"bright": 0.9 if kind != "fig" else 1.15, "gray": 0.55 if kind != "pomegranate" else 0.3, "tint": Color("#d9c6b0") if kind != "fig" else Color("#d8d4cc")})
+			clouds[kind] = P85.cloud(kind + "_leaves", near)
+			clouds[kind + "_far"] = P85.cloud(kind + "_leaves", far, 0.52)
+			clouds[kind + "_fruit"] = P85.cloud(kind + "_fruit", P85.mesh("fruit", fruits))
+			clouds[kind + "_fruit_far"] = P85.cloud(kind + "_fruit", P85.mesh("fruit", fruits + "_far"), 0.7)
+		var at := P85.turned(Vector3(tree[1], tree[2], tree[3]), tree[4], tree[5])
+		P85.shown(P85.mesh(kind, "bark"), woods[kind], self, at)
+		P85.strew(clouds[kind], leaves[kind], self, at, 0.0, FAR)
+		P85.strew(clouds[kind + "_far"], leaves[kind + "_far"], self, at, FAR)
+		P85.strew(clouds[kind + "_fruit"], fruit[kind], self, at, 0.0, 11.0)
+		P85.strew(clouds[kind + "_fruit_far"], fruit[kind + "_far"], self, at, 11.0)
+		_post(at.origin, TRUNKS[kind], 2.2)
+		if kind == "old":
+			P85.carved("hollow", P85.marble(self, Color.WHITE, 0.85, {"wood": Color("#6d5a44"), "weather": 0.0}), self, at)
+
+
+func _grow_dante() -> void:
+	var at := Transform3D(Basis.IDENTITY, P85.place(_data.tree))
+	P85.shown(P85.mesh("dante", "bark"), P85.bark(self, true, {"bright": 1.15, "gray": 0.35, "tint": Color("#e0c6a4"), "wet_below": 0.55, "mossy": 0.5}), self, at)
+	leaves["dante"] = P85.leaf(self, {"glow": 1.25})
+	fruit["dante"] = P85.fruit(self, "dante")
+	P85.strew(P85.cloud("dante_leaves", P85.mesh("spray", "near")), leaves["dante"], self, at, 0.0, 26.0)
+	leaves["dante_far"] = P85.leaf(self, {"glow": 1.25, "larger": 1.35, "sway": 0.0})
+	P85.strew(P85.cloud("dante_leaves", P85.mesh("spray", "far"), 0.6), leaves["dante_far"], self, at, 26.0)
+	P85.strew(P85.cloud("dante_fruit", P85.mesh("fruit", "apple")), fruit["dante"], self, at)
+	_post(at.origin, TRUNKS["dante"], 8.0)
+	leaves["herbs"] = P85.leaf(self, {"sway": 0.5})
+	P85.strew(P85.cloud("herbs_leaves", P85.mesh("spray", "far")), leaves["herbs"], self)
+
+
+func _grow_grass() -> void:
+	var blades := P85.material(GRASS, self, {"ends": GRASS_NEAR + PATCH * 0.7})
+	var tall := P85.material(GRASS, self, {"ends": GRASS_ENDS})
+	var petals := P85.material(GRASS, self, {"flowers": true, "petals": PETALS, "ends": GRASS_ENDS * 0.8})
+	var near := P85.mesh("grass", "near")
+	var far := P85.mesh("grass", "far")
+	var patches := _by_patch((load(P85.CLOUDS % "grass_places") as P85Cloud).buffer)
+	for spot: Vector2i in patches:
+		var middle := Vector3(spot.x + 0.5, 0, spot.y + 0.5) * PATCH
+		P85.strew(P85.many(_moved(patches[spot], middle), near), blades, self, Transform3D(Basis.IDENTITY, middle), 0.0, GRASS_NEAR + PATCH * 0.5)
+		P85.strew(P85.many(_moved(patches[spot].slice(0, patches[spot].size() / 32 * 16), middle), far), tall, self, Transform3D(Basis.IDENTITY, middle), GRASS_NEAR + PATCH * 0.5, GRASS_ENDS)
+	patches = _by_patch((load(P85.CLOUDS % "flower_places") as P85Cloud).buffer)
+	for spot: Vector2i in patches:
+		var middle := Vector3(spot.x + 0.5, 0, spot.y + 0.5) * PATCH
+		P85.strew(P85.many(_moved(patches[spot], middle), P85.mesh("grass", "flower")), petals, self, Transform3D(Basis.IDENTITY, middle), 0.0, GRASS_ENDS * 0.8)
+
+
+func _by_patch(from: PackedFloat32Array) -> Dictionary[Vector2i, PackedFloat32Array]:
+	var result: Dictionary[Vector2i, PackedFloat32Array] = {}
+	for i: int in range(0, from.size(), 16):
+		var spot := Vector2i(floori(from[i + 3] / PATCH), floori(from[i + 11] / PATCH))
+		if not result.has(spot):
+			result[spot] = PackedFloat32Array()
+		result[spot].append_array(from.slice(i, i + 16))
+	return result
+
+
+func _moved(buffer: PackedFloat32Array, middle: Vector3) -> PackedFloat32Array:
+	for i: int in range(0, buffer.size(), 16):
+		buffer[i + 3] -= middle.x
+		buffer[i + 11] -= middle.z
+	return buffer
+
+
+func _set_marble() -> void:
+	var white := P85.marble(self, P85.MARBLE, 0.5, {"weather": 0.35})
+	P85.carved("pool", white, self, Transform3D(Basis.IDENTITY, P85.place(_data.tree)), self)
+	P85.carved("ring", white, self, Transform3D(Basis.IDENTITY, P85.place(_data.ring)), self)
+	for basin: Array in _data.basins:
+		P85.carved("basin", white, self, P85.turned(P85.place(basin), basin[3]))
+		_post(P85.place(basin), 0.5, 1.0)
+	P85.carved("bench", white, self, P85.turned(P85.place(_data.bench), _data.bench[3]), self)
+
+
+func _pour() -> void:
+	pool = P85.material(WATER, self, {"middle": P85.place(_data.tree), "rings": 1.0})
+	var surface := PlaneMesh.new()
+	surface.size = Vector2.ONE * (float(_data.pool_r) * 2.0 + 0.1)
+	P85.shown(surface, pool, self, Transform3D(Basis.IDENTITY, P85.place(_data.tree) + Vector3.UP * 0.335))
+	var runs := P85.material(WATER, self, {"flows": 1.0})
+	for i: int in 3:
+		P85.shown(P85.mesh("rills", "rill_%d" % i), runs, self)
+
+
+func _stand_people() -> void:
+	var pale := P85.marble(self, Color("#e9e0d1"), 0.5, {"weather": 0.22, "veins": 0.3})
+	for one: Array in _data.begging:
+		var at := P85.turned(Vector3(one[1], one[2], one[3]), one[4], one[5])
+		begging.append(P85.shown(FinaleFigures.mesh(one[0]), pale, self, at))
+		_post(at.origin, 0.3, 1.7)
+	var gray := P85.marble(self, Color("#d6cbb9"), 0.62, {"weather": 0.55, "veins": 0.4})
+	var places: Dictionary[String, Array] = {}
+	for one: Array in _data.crowd:
+		var at := P85.turned(Vector3(one[1], one[2], one[3]), one[4], one[5])
+		(places.get_or_add(one[0], []) as Array).append(at)
+		_post(at.origin, 0.3, 1.7)
+	for who: String in places:
+		var every: Array[Transform3D] = []
+		every.assign(places[who])
+		for at: Transform3D in every:
+			P85.shown(FinaleFigures.mesh(who), gray, self, at).visibility_range_end = 15.0
+			P85.shown(FinaleFigures.mesh(who + "_far"), gray, self, at).visibility_range_begin = 15.0
+
+
+## The doorways and the stones with the cantos belong to every level. Here the sun falls on them.
+func _sun_on_others() -> void:
+	for node: Node in get_parent().find_children("*", "MeshInstance3D", true, false):
+		var piece := node as MeshInstance3D
+		var made := piece.material_override as ShaderMaterial
+		if made != null and made.shader == FinaleFigures.STONE:
+			made.shader = P85.STONE_SHADER
+			P85.give_sun(made, self)
+
+
+func _post(at: Vector3, radius: float, high: float) -> void:
+	var node := CollisionShape3D.new()
+	var shape := CylinderShape3D.new()
+	shape.radius = radius
+	shape.height = high
+	node.shape = shape
+	node.position = at + Vector3.UP * high / 2.0
+	add_child(node)
