@@ -1,5 +1,29 @@
 [
 	{
+		"name": "inferno_2_canto",
+		"level": -11,
+		"finale": true,
+		"at": [
+			-11.447,
+			1.281,
+			-10.862
+		],
+		"yaw": 3,
+		"pitch": -20
+	},
+	{
+		"name": "inferno_2_canto_far",
+		"level": -11,
+		"finale": true,
+		"at": [
+			-13.145,
+			1.497,
+			-8.214
+		],
+		"yaw": -62,
+		"pitch": -4
+	},
+	{
 		"name": "inferno_2_start",
 		"level": -11,
 		"finale": true,
