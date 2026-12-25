@@ -96,8 +96,8 @@ func _grow_trees() -> void:
 		P85.shown(P85.mesh(kind, "bark"), woods[kind], self, at)
 		P85.strew(clouds[kind], leaves[kind], self, at, 0.0, FAR)
 		P85.strew(clouds[kind + "_far"], leaves[kind + "_far"], self, at, FAR)
-		P85.strew(clouds[kind + "_fruit"], fruit[kind], self, at, 0.0, 11.0)
-		P85.strew(clouds[kind + "_fruit_far"], fruit[kind + "_far"], self, at, 11.0)
+		P85.strew(clouds[kind + "_fruit"], fruit[kind], self, at, 0.0, 7.0)
+		P85.strew(clouds[kind + "_fruit_far"], fruit[kind + "_far"], self, at, 7.0)
 		_post(at.origin, TRUNKS[kind], 2.2)
 		if kind == "old":
 			P85.carved("hollow", P85.marble(self, Color.WHITE, 0.85, {"wood": Color("#6d5a44"), "weather": 0.0}), self, at)
@@ -111,7 +111,8 @@ func _grow_dante() -> void:
 	P85.strew(P85.cloud("dante_leaves", P85.mesh("spray", "near")), leaves["dante"], self, at, 0.0, 17.0)
 	leaves["dante_far"] = P85.leaf(self, {"glow": 1.25, "larger": 1.35, "sway": 0.0})
 	P85.strew(P85.cloud("dante_leaves", P85.mesh("spray", "far"), 0.6), leaves["dante_far"], self, at, 17.0)
-	P85.strew(P85.cloud("dante_fruit", P85.mesh("fruit", "apple")), fruit["dante"], self, at)
+	P85.strew(P85.cloud("dante_fruit", P85.mesh("fruit", "apple")), fruit["dante"], self, at, 0.0, 7.5)
+	P85.strew(P85.cloud("dante_fruit", P85.mesh("fruit", "apple_far")), fruit["dante"], self, at, 7.5)
 	_post(at.origin, TRUNKS["dante"], 8.0)
 	leaves["herbs"] = P85.leaf(self, {"sway": 0.5})
 	P85.strew(P85.cloud("herbs_leaves", P85.mesh("spray", "far")), leaves["herbs"], self)
@@ -120,7 +121,7 @@ func _grow_dante() -> void:
 func _grow_grass() -> void:
 	var blades := P85.material(GRASS, self, {"ends": GRASS_NEAR + PATCH * 0.7})
 	var tall := P85.material(GRASS, self, {"ends": GRASS_ENDS})
-	var petals := P85.material(GRASS, self, {"flowers": true, "petals": PETALS, "ends": GRASS_ENDS * 0.8})
+	var petals := P85.material(GRASS, self, {"flowers": true, "petals": PETALS, "ends": GRASS_ENDS * 0.6})
 	var near := P85.mesh("grass", "near")
 	var far := P85.mesh("grass", "far")
 	var patches := _by_patch((load(P85.CLOUDS % "grass_places") as P85Cloud).buffer)
@@ -131,7 +132,7 @@ func _grow_grass() -> void:
 	patches = _by_patch((load(P85.CLOUDS % "flower_places") as P85Cloud).buffer)
 	for spot: Vector2i in patches:
 		var middle := Vector3(spot.x + 0.5, 0, spot.y + 0.5) * PATCH
-		P85.strew(P85.many(_moved(patches[spot], middle), P85.mesh("grass", "flower")), petals, self, Transform3D(Basis.IDENTITY, middle), 0.0, GRASS_ENDS * 0.8)
+		P85.strew(P85.many(_moved(patches[spot], middle), P85.mesh("grass", "flower")), petals, self, Transform3D(Basis.IDENTITY, middle), 0.0, GRASS_ENDS * 0.6)
 
 
 func _by_patch(from: PackedFloat32Array) -> Dictionary[Vector2i, PackedFloat32Array]:
@@ -174,8 +175,13 @@ func _set_marble() -> void:
 
 func _pour() -> void:
 	pool = P85.material(WATER, self, {"middle": P85.place(_data.tree), "rings": 1.0})
-	var surface := PlaneMesh.new()
-	surface.size = Vector2.ONE * (float(_data.pool_r) * 2.0 + 0.1)
+	var surface := CylinderMesh.new()
+	surface.top_radius = float(_data.pool_r) + 0.04
+	surface.bottom_radius = surface.top_radius
+	surface.height = 0.002
+	surface.radial_segments = 72
+	surface.rings = 0
+	surface.cap_bottom = false
 	P85.shown(surface, pool, self, Transform3D(Basis.IDENTITY, P85.place(_data.tree) + Vector3.UP * 0.335))
 	var runs := P85.material(WATER, self, {"flows": 1.0})
 	for i: int in 3:

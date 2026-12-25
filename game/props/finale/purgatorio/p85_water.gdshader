@@ -57,8 +57,8 @@ void fragment() {
 	float glint = pow(max(dot(back, sun_way), 0.0), 260.0) * 4.0 + pow(max(dot(back, sun_way), 0.0), 30.0) * 0.10;
 	vec3 body = deep * (finale_sky.rgb * 0.9 + finale_key_a_color.rgb * seen * 0.35);
 	// Light gathered on the bottom.
-	float net = pow(1.0 - abs(cloud(p * 4.0 + slope * 2.0 + TIME * 0.3) - 0.5) * 2.0, 7.0);
-	body += finale_key_a_color.rgb * seen * net * vec3(0.10, 0.09, 0.05);
+	float net = pow(1.0 - abs(cloud(p * 4.0 + slope * 2.0 + TIME * 0.3) - 0.5) * 2.0, 13.0);
+	body += finale_key_a_color.rgb * seen * net * vec3(0.075, 0.066, 0.036);
 	ALBEDO = vec3(0.0);
 	EMISSION = body + sky * fresnel + finale_key_a_color.rgb * glint * seen;
 	float bank = flows > 0.5 ? smoothstep(0.0, 0.16, UV.x) * smoothstep(1.0, 0.84, UV.x) : 1.0;
