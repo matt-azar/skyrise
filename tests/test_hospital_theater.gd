@@ -272,9 +272,7 @@ func _stand(prop: Node3D, at: Vector3) -> void:
 
 
 func _go_to(id: String, from: Vector3) -> Node3D:
-	await start_game()
-	await game.floors.load_floor(LEVEL)
-	game.elevator.place_at(LEVEL)
+	await start_on(LEVEL)
 	var found := _prop(id)
 	check(found != null, id + " is missing")
 	if found == null:

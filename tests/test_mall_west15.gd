@@ -190,8 +190,7 @@ func test_mall_west15_every_handle() -> void:
 
 
 func _arrive() -> void:
-	await start_game()
-	await ride_to(15)
+	await start_on(15)
 
 
 func _prop(id: String) -> Prop:

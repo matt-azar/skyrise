@@ -115,10 +115,7 @@ func _stand_by(key: Prop) -> void:
 
 
 func _arrive() -> void:
-	await start_game()
-	await game.floors.load_floor(48)
-	game.elevator.place_at(48)
-	await physics_frames(3)
+	await start_on(48)
 
 
 func _prop(id: String) -> Prop:

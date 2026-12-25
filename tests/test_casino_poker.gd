@@ -193,7 +193,7 @@ func _play_until_won(table: CasinoPokerTable, most: int) -> void:
 			return
 		await press(&"fire")
 		check(table.game != null, "no hand was dealt")
-		var ended := [false]
+		var deadline := Engine.get_physics_frames() + 180 * Engine.physics_ticks_per_second
 		while not (table.is_waiting() and not table._playing):
 			if table.game.phase == CasinoPokerGame.Phase.DRAW and table.game.turn == 0 and table.game.events.is_empty():
 				await _key(1)
@@ -204,9 +204,7 @@ func _play_until_won(table: CasinoPokerTable, most: int) -> void:
 				var free := String(table.choices[0].label) == "Check"
 				await _key(1 if free else 2)
 			await get_tree().physics_frame
-			if Engine.get_physics_frames() % 60000 == 0:
-				ended[0] = true
-			if ended[0]:
+			if Engine.get_physics_frames() > deadline:
 				check(false, "the hand got stuck")
 				return
 

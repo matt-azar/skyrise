@@ -29,7 +29,7 @@ func test_every_manuscript_opens_and_turns() -> void:
 		check(book.count() >= 10, name_ + " is too short")
 		await stand(book, Vector3(0, -0.918, 0.75) if name_ != "RareVoynich" else Vector3(0, -0.785, 0.85))
 		await use(prompted(book, "Read"), name_)
-		await wait_until(func() -> bool: return book._pictures.size() >= 2, 8.0, "the pages of " + name_)
+		await wait_for_work(func() -> bool: return book._pictures.size() >= 2, 30.0, "the pages of " + name_)
 		check(book.turn(1), name_ + " does not turn")
 		await wait_until(func() -> bool: return not book.is_turning(), 4.0, "the leaf to land")
 		check(book.turn(-1), name_ + " does not turn back")

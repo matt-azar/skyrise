@@ -62,10 +62,7 @@ func test_hospital_prints_can_be_looked_at() -> void:
 
 
 func _enter() -> void:
-	await start_game()
-	_keep(LEVEL)
-	await game.floors.load_floor(LEVEL)
-	game.elevator.place_at(LEVEL)
+	await start_on(LEVEL)
 	await settle()
 
 

@@ -8,7 +8,7 @@ const LEVEL := 51
 ## Loads the floor once and returns the prop with this node name, such as "SignalsReceiver".
 func enter(prop: String) -> Node3D:
 	if game == null:
-		await start_game()
+		await start_on(LEVEL)
 	if game.floors.level != LEVEL:
 		await game.floors.load_floor(LEVEL)
 		game.elevator.place_at(LEVEL)

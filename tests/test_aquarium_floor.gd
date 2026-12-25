@@ -3,8 +3,7 @@ extends TestSuite
 
 
 func test_aquarium_floor_works_together() -> void:
-	await start_game()
-	await ride_to(5)
+	await start_on(5)
 	var root := game.floors.floor_root
 	for id: String in SeaLife.tanks():
 		var tank := Tank.find(root, id)
@@ -27,8 +26,7 @@ func test_aquarium_floor_works_together() -> void:
 
 
 func test_aquarium_floor_stairs_go_down() -> void:
-	await start_game()
-	await ride_to(5)
+	await start_on(5)
 	var top := Building.elevation(5)
 	var player := game.player
 	player.place(Vector3(0.4, top + 0.02, 5.92), -PI / 2.0, 0.0)

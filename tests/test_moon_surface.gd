@@ -42,10 +42,7 @@ func test_moon_surface_earthrise_comes_and_the_day_returns() -> void:
 
 func test_moon_surface_earthrise_ends_with_the_floor() -> void:
 	if game == null:
-		await start_game()
-	await game.floors.load_floor(1)
-	game.elevator.place_at(1)
-	await physics_frames(3)
+		await start_on(1)
 	var usual := (game.get_node(^"Sky") as WorldEnvironment).environment
 	var hill := await enter("SurfaceHill") as MoonSurfaceHill
 	game.player.sit(hill.seats[6])

@@ -241,8 +241,7 @@ func _listen(from: Node) -> Array:
 
 ## Loads the house and stands the player in front of a prop of this area.
 func _go_to(id: String, spot: Vector3) -> Node3D:
-	await start_game()
-	await game.floors.load_floor(LEVEL)
+	await start_on(LEVEL)
 	var prop := _prop(id)
 	check(prop != null, "no %s on level %d" % [id, LEVEL])
 	if prop != null:
