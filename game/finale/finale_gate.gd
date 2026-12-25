@@ -113,8 +113,7 @@ func _gilt() -> ShaderMaterial:
 	material.set_shader_parameter(&"second_meters", 0.11)
 	material.set_shader_parameter(&"rock_color", load("res://art/textures/hotel_marble_white/color.jpg"))
 	material.set_shader_parameter(&"rock_normal", load("res://art/textures/hotel_marble_white/normal.jpg"))
-	if not stone.is_empty():
-		material.set_shader_parameter(&"tint", Color(stone))
+	material.set_shader_parameter(&"tint", Color(stone if not stone.is_empty() else "#1c3f86")) # Most of it lies in shade.
 	return material
 
 
