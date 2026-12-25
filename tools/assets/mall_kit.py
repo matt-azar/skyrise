@@ -1,6 +1,6 @@
 """Helpers for the model scripts that keep colors in the points and use no pictures.
 
-    from tint_kit import *
+    from mall_kit import *
 
     @model("Treats", "Dog biscuits")
     def mall_treats(): ...
