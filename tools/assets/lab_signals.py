@@ -144,7 +144,7 @@ def panels():
     p.text(-0.42, 0.185, "PANORAMA", 0.015), p.text(0.17, 0.185, "WAVEFORM", 0.015), p.text(0.565, 0.185, "SIGNAL", 0.015)
     p.box(-0.42, 0.005, 0.63, 0.325, "#2b2c2b", "#77756b", 0.003, 0.02), p.box(0.17, 0.005, 0.43, 0.325, "#2b2c2b", "#77756b", 0.003, 0.02)
     p.text(0.565, -0.09, "HEARD", 0.012), p.text(0.565, -0.185, "TYPE 11 RECEIVER", 0.012)
-    p.text(-0.42, -0.185, "LOWER                    THE BRACKET IS WHAT YOU HEAR                    HIGHER", 0.0095)
+    p.text(-0.42, -0.185, "LOWER                    BRACKET: BAND RECEIVED                    HIGHER", 0.0095)
     p = made["receiver_slope"] = Panel(1.56, 0.44)
     p.text(-0.5, 0.19, "CHART RECORDER", 0.014)
     p.box(-0.5, 0.0, 0.5, 0.32, "#2b2c2b", "#77756b", 0.003, 0.012)
@@ -155,7 +155,7 @@ def panels():
     p.text(-0.155, -0.195, "LOWER", 0.012), p.text(0.155, -0.195, "HIGHER", 0.012)
     p.group(0.39, 0.02, 0.29, 0.3, "BANDWIDTH   KILOCYCLES")
     p.ring(0.39, -0.005, 0.054, 5, -120, 240, 0.012, [1000, 500, 250, 100, 50, 20], 0.0135)
-    p.text(0.39, -0.112, "WIDE: FIND IT     NARROW: LIFT IT OUT", 0.0088)
+    p.text(0.39, -0.112, "WIDE: SEARCH     NARROW: RECORD", 0.0088)
     p.group(0.655, 0.02, 0.17, 0.3, "LOUDSPEAKER")
     p.ring(0.655, 0.07, 0.032, 10, -135, 270, 0.008)
     p.text(0.655, 0.005, "VOLUME", 0.011), p.text(0.655, -0.03, "ON", 0.011), p.text(0.655, -0.115, "OFF", 0.011)
@@ -170,8 +170,8 @@ def panels():
     p = made["recorder_slope"] = Panel(0.76, 0.44)
     p.group(0, 0.06, 0.62, 0.17, "TRANSPORT")
     p.text(-0.2, 0.005, "RECORD", 0.014, WINE), p.text(0, 0.005, "REWIND", 0.014), p.text(0.2, 0.005, "TAPE RUNS", 0.014)
-    p.plate(0, -0.075, 0.62, 0.05, "ONE SIGNAL TO A REEL.  WRITE IT ON THE BOX.", 0.0135)
-    p.text(0, -0.14, "THE FINISHED REEL GOES ON DRIVE 1 OF THE COMPUTER.", 0.011), p.text(0, -0.165, "THE COMPUTER WILL DRAW WHAT IS ON IT.", 0.011)
+    p.plate(0, -0.075, 0.62, 0.05, "ONE SIGNAL TO A REEL.  LABEL THE BOX.", 0.0135)
+    p.text(0, -0.14, "LOAD THE FINISHED REEL ON DRIVE 1 OF THE COMPUTER.", 0.011), p.text(0, -0.165, "THE PICTURE TUBE SHOWS ITS PULSES.", 0.011)
     # The answer panel
     p = made["answer_slope"] = Panel(1.16, 0.44)
     p.box(-0.165, 0.005, 0.67, 0.375, "#c9c2ab", INK, 0.0014)
@@ -184,7 +184,7 @@ def panels():
         p.line([(-0.4385 + c * 0.078, 0.18), (-0.4385 + c * 0.078, -0.17)], 0.001, "#8a8370")
     p.text(0.29, 0.2, "HEAR IT", 0.013), p.text(0.48, 0.2, "CLEAR", 0.013)
     p.text(0.385, -0.185, "SEND", 0.022, WINE)
-    p.text(-0.165, -0.203, "EACH LAMP IS A TONE.  LEFT TO RIGHT, AS YOU READ.", 0.0105)
+    p.text(-0.165, -0.203, "EACH LAMP IS A TONE.  PLAYED FROM LEFT TO RIGHT.", 0.0105)
     p = made["answer_upright"] = Panel(1.16, 0.42, SAND)
     p.text(-0.36, 0.175, "TRANSMITTER", 0.016)
     p.text(0.26, 0.175, "ANSWERS TO DATE", 0.014)
@@ -192,7 +192,7 @@ def panels():
         p.box(x, 0.095, 0.2, 0.08, "#26282a", "#8b8a80", 0.0025)
         p.text(x, 0.035, name, 0.013)
     p.plate(0.26, -0.105, 0.52, 0.15, "", 0.013)
-    for i, words in enumerate(("IT GOES WHERE THE ANTENNA POINTS.", "THERE IS NO WRONG ANSWER.", "PLEASE BE POLITE.")):
+    for i, words in enumerate(("KEEP THE ANTENNA ON THE SOURCE.", "SEND ONE ANSWER AT A TIME.", "LOG EVERY ANSWER.")):
         p.text(0.26, -0.065 - i * 0.04, words, 0.0125, "#e4dfcd")
     # The computer
     p = made["desk_upright"] = Panel(2.1, 0.5, SAND)
@@ -200,7 +200,7 @@ def panels():
     p.box(-0.5, -0.01, 0.98, 0.4, "#2b2c2b", "#77756b", 0.003, 0.012)
     p.box(0.52, 0.0, 0.54, 0.49, "#2b2c2b", "#77756b", 0.003, 0.03)
     p.text(0.91, 0.19, "PICTURE", 0.016), p.text(0.91, 0.165, "TUBE", 0.016)
-    for i, words in enumerate(("Every pulse on", "the tape is one", "dot. The dots go", "left to right, in", "rows. Nobody has", "said how long", "a row is.")):
+    for i, words in enumerate(("Each pulse on", "the tape is one", "dot. Turn WIDTH", "until the left", "edge is a", "straight line.")):
         p.text(0.91, 0.095 - i * 0.028, words, 0.0115, face="typed")
     p = made["desk_slope"] = Panel(2.1, 0.44)
     p.group(-0.62, 0.01, 0.8, 0.3, "SWITCH REGISTER")
@@ -215,7 +215,7 @@ def panels():
         p.box(x, 0.105, 0.2, 0.07, "#26282a", "#8b8a80", 0.0025), p.text(x, 0.158, name, 0.014)
     p.ring(0.55, -0.055, 0.076, 32, -150, 300, 0.01, [8, 16, 24, 32, 40], 0.012, 1)
     p.disc(0.55, -0.055, 0.072, "#8d8b80", INK)
-    p.text(0.83, -0.12, "PRINT", 0.014), p.text(0.27, -0.02, "WHEN THE", 0.0105), p.text(0.27, -0.042, "WIDTH IS RIGHT,", 0.0105), p.text(0.27, -0.064, "THE LEFT EDGE", 0.0105), p.text(0.27, -0.086, "STANDS UP.", 0.0105)
+    p.text(0.83, -0.12, "PRINT", 0.014), p.text(0.27, -0.02, "WHEN THE", 0.0105), p.text(0.27, -0.042, "WIDTH IS RIGHT,", 0.0105), p.text(0.27, -0.064, "THE LEFT EDGE", 0.0105), p.text(0.27, -0.086, "IS STRAIGHT.", 0.0105)
     # Smaller plates
     p = made["meter"] = Panel(0.24, 0.17, "#f0ead8", False)
     for i in range(11):
@@ -224,19 +224,19 @@ def panels():
             p.line([(r * math.sin(a), -0.055 + r * math.cos(a)), (out * math.sin(a), -0.055 + out * math.cos(a))], 0.002, WINE if i > 7 else INK)
         if i % 2 == 0:
             p.text(0.139 * math.sin(a), -0.055 + 0.137 * math.cos(a), str(i), 0.0125)
-    p.text(0, -0.012, "LOUDER THAN THE SKY", 0.0085)
+    p.text(0, -0.012, "ABOVE SKY NOISE", 0.0085)
     p = made["halverson"] = Panel(0.62, 0.1, "#26282a")
     p.text(-0.1, 0, "HALVERSON", 0.036, "#e4dfcd"), p.text(0.21, 0, "60", 0.044, "#e0b01c")
     p = made["drive"] = Panel(0.62, 0.09, SAND)
     p.text(-0.16, 0, "TAPE DRIVE", 0.02), p.text(0.03, 0.018, "READY", 0.0105), p.text(0.13, 0.018, "SELECT", 0.0105), p.text(0.23, 0.018, "REWIND", 0.0105)
     p = made["volts"] = Panel(0.28, 0.12, "#e0b01c")
-    p.text(0, 0.03, "480 VOLTS", 0.022, WINE), p.text(0, -0.005, "WARM INSIDE", 0.016, WINE), p.text(0, -0.036, "SHUT THE DOOR AFTER YOU", 0.0105, WINE)
+    p.text(0, 0.03, "480 VOLTS", 0.022, WINE), p.text(0, -0.005, "DANGER", 0.016, WINE), p.text(0, -0.036, "KEEP THIS DOOR SHUT", 0.0105, WINE)
     p = made["reader"] = Panel(0.5, 0.07, "#26282a")
-    p.text(0, 0.012, "CARD READER", 0.017, "#e4dfcd"), p.text(0, -0.016, "ONE CARD AT A TIME, ANY CARD", 0.0098, "#e4dfcd")
+    p.text(0, 0.012, "CARD READER", 0.017, "#e4dfcd"), p.text(0, -0.016, "ONE CARD AT A TIME", 0.0098, "#e4dfcd")
     p = made["printer"] = Panel(0.7, 0.08, "#26282a")
     p.text(0, 0, "LINE PRINTER   600 LINES A MINUTE", 0.017, "#e4dfcd")
     p = made["punch"] = Panel(0.5, 0.07, "#26282a")
-    p.text(0, 0.012, "KEY PUNCH", 0.017, "#e4dfcd"), p.text(0, -0.016, "PLEASE TYPE.  CAPITALS ONLY.", 0.0098, "#e4dfcd")
+    p.text(0, 0.012, "KEY PUNCH", 0.017, "#e4dfcd"), p.text(0, -0.016, "CAPITALS AND NUMBERS ONLY", 0.0098, "#e4dfcd")
     p = made["teleprinter"] = Panel(0.36, 0.06, "#26282a")
     p.text(0, 0, "ROOF STATION   LINE 2", 0.014, "#e4dfcd")
     p = made["dictation"] = Panel(0.2, 0.05, SAND, False)
@@ -265,12 +265,12 @@ def panels():
     for i in range(24):
         a = math.radians(i * 15)
         p.text(0.124 * math.sin(a), 0.124 * math.cos(a), str(i), 0.0135 if i % 2 == 0 else 0.0095)
-    p.text(0, 0.055, "STAR TIME", 0.013), p.text(0, -0.055, "GAINS 4 MINUTES A DAY", 0.0075), p.text(0, -0.07, "ON EVERYONE", 0.0075)
+    p.text(0, 0.055, "SIDEREAL", 0.013), p.text(0, -0.055, "GAINS 4 MINUTES A DAY", 0.0075)
     p = made["library"] = Panel(1.04, 0.07, "#26282a")
-    p.text(0, 0, "TAPE LIBRARY   THINGS HEARD ONCE", 0.02, "#e4dfcd")
+    p.text(0, 0, "TAPE LIBRARY   RECORDED SIGNALS", 0.02, "#e4dfcd")
     p = made["beam"] = Panel(0.24, 0.17, "#f0ead8", False)
     p.text(0, 0.05, "ANTENNA", 0.014), p.text(0, -0.052, "MOVING      ON", 0.0105)
-    p.text(0, -0.07, "TARGET LAMP IS A GUESS", 0.0075)
+    p.text(0, -0.07, "ON: SOURCE IN BEAM", 0.0075)
     pack(made)
 
 
@@ -400,7 +400,7 @@ def chart():
                 d.ellipse([x - r + dice.uniform(-6, 6) * k, y - r + dice.uniform(-5, 5) * k, x + r, y + r], outline="#e0b01c", width=2 * k)
             d.text((x + 50 * k, y - 48 * k), source["letter"], font=font("hand", 74 * k), fill="#e0b01c", anchor="lm")
             if source["id"] == "tick":
-                d.text((x, y + 66 * k), "ticks. a clock?", font=font("hand", 36 * k), fill="#e0b01c", anchor="mm")
+                d.text((x, y + 66 * k), "1.3 seconds", font=font("hand", 36 * k), fill="#e0b01c", anchor="mm")
     d.text((w * k // 2, 44 * k), "THE SOUTHERN SKY AT TEN O'CLOCK, NOVEMBER 14, AS SEEN FROM THE ROOF", font=font("sign", 32 * k), fill="#e4dfcd", anchor="mm")
     image.resize((w, h), Image.LANCZOS).save(OUT / "chart.webp", quality=90, method=6)
 
@@ -439,13 +439,13 @@ def board():
     image.paste(Image.new("RGB", (w, h), "#8a968e"), (0, 0), smear)
     chalk, pale, pink = "#e8e6da", "#aab5ab", "#e2a5c4"
     def say(x, y, words, size=58, color=chalk, anchor="lm"): d.text((x, y), words, font=font("hand", size), fill=color, anchor=anchor)
-    say(60, 70, "What a message wants", 82)
+    say(60, 70, "Receiving a signal", 82)
     d.line([(60, 118), (700, 124)], fill=chalk, width=4)
-    for i, words in enumerate(("1.  Point the antenna.", "2.  Tune.  Wide first, then narrow.", "3.  Tape it.", "4.  Let the computer draw it.", "5.  LOOK at it.  (Iwo: slowly)", "6.  Answer.")):
+    for i, words in enumerate(("1.  Point the antenna.", "2.  Tune wide, then narrow.", "3.  Record the tape.", "4.  Load it on drive 1.", "5.  Find the width.", "6.  Answer.")):
         say(70, 190 + i * 74, words, 58)
     say(70, 660, "437  =  19 x 23", 66), say(70, 740, "221  =  13 x 17", 66)
     d.line([(70, 785), (430, 790)], fill=pink, width=5)
-    say(70, 834, "two ways to fold it.  one is right.", 48, pink)
+    say(70, 834, "try both widths", 48, pink)
     # The same dots folded wrongly and rightly
     def dots(x, y, rows, step, color):
         for r, row in enumerate(rows):
@@ -457,9 +457,8 @@ def board():
     dots(880, 110, [run[i:i + 8] for i in range(0, len(run), 8)], 30, pale), dots(1200, 110, small, 30, chalk)
     say(1000, 390, "8 wide", 48, pale, "mm"), say(1335, 390, "9 wide", 48, chalk, "mm")
     d.line([(1180, 90), (1200, 340)], fill=pink, width=4)
-    say(1190, 440, "the edge stands up!", 50, pink, "mm")
-    say(880, 540, "Nov 14.  Everybody home by six.", 56), say(880, 615, "Set left ON.  Loudspeaker ON.", 56), say(880, 690, "Chair left OUT.", 56)
-    say(880, 800, "Do we say hello first?      L.V.", 50, pale), say(880, 856, "We have been.  1,914 times.   I.H.", 50, chalk)
+    say(1190, 440, "left edge is straight", 50, pink, "mm")
+    say(880, 540, "Nov 15.  Last shift ends at 6.", 56), say(880, 615, "Leave the receiver on.", 56), say(880, 690, "Leave the lights on.", 56)
     image.save(OUT / "board.webp", quality=88, method=6)
 
 
@@ -470,12 +469,12 @@ def poster():
     d = ImageDraw.Draw(image)
     def say(x, y, words, size, color=INK, face="bold"): d.text((x, y), words, font=font(face, size), fill=color, anchor="mm")
     d.rectangle([0, 0, w, 170], fill="#8f1f5c")
-    say(w / 2, 88, "HOW A SIGNAL GETS TO THE OTHER SIDE OF THE ROOM", 58, "#e6dfc6")
+    say(w / 2, 88, "SIGNALS ROOM   ORDER OF WORK", 58, "#e6dfc6")
     def arrow(x, y, to_x, to_y):
         d.line([(x, y), (to_x, to_y)], fill=WINE, width=9)
         a = math.atan2(to_y - y, to_x - x)
         d.polygon([(to_x + 26 * math.cos(a), to_y + 26 * math.sin(a))] + [(to_x + 20 * math.cos(a + s), to_y + 20 * math.sin(a + s)) for s in (2.0, -2.0)], fill=WINE)
-    names = (("ANTENNA", "points"), ("RECEIVER", "listens"), ("RECORDER", "remembers"), ("DRIVE 1", "reads"), ("PICTURE TUBE", "draws"), ("YOU", "look"))
+    names = (("ANTENNA", "turn to the source"), ("RECEIVER", "tune, then narrow"), ("RECORDER", "record 7 seconds"), ("DRIVE 1", "load the reel"), ("PICTURE TUBE", "find the width"), ("ANSWER PANEL", "set and send"))
     for i, (name, does) in enumerate(names):
         x, y = 260 + (i % 3) * 460, 400 + (i // 3) * 405
         d.ellipse([x - 122, y - 132, x + 122, y + 112], fill="#cfc4a0", outline=INK, width=5)
@@ -499,7 +498,9 @@ def poster():
                 for c, v in enumerate(row):
                     if v == "#": d.ellipse([x - 58 + c * 17, y - 62 + r * 18, x - 45 + c * 17, y - 49 + r * 18], fill="#ffb347")
         else:
-            d.ellipse([x - 88, y - 56, x + 88, y + 36], fill="#f4efdd", outline=INK, width=6), d.ellipse([x - 38, y - 48, x + 38, y + 28], fill="#5b6a5a", outline=INK, width=4), d.ellipse([x - 17, y - 27, x + 17, y + 7], fill=INK)
+            for r, row in enumerate(("......#.", "....#...", "..#...#.", "#...#...")):
+                for c, v in enumerate(row): d.ellipse([x - 82 + c * 21, y - 60 + r * 27, x - 66 + c * 21, y - 44 + r * 27], fill="#ffb347" if v == "#" else "#8a7a58", outline=INK, width=2)
+            d.ellipse([x - 18, y + 54, x + 18, y + 90], fill=WINE, outline=INK, width=4)
         say(x, y + 146, name, 40), say(x, y + 186, does, 34, WINE, "serif_italic")
         if i % 3 < 2: arrow(x + 150, y, x + 290, y)
     d.line([(1180, 606), (1180, 630), (260, 630), (260, 640)], fill=WINE, width=9)
@@ -548,7 +549,7 @@ def photo():
     color = Image.merge("RGB", [image.point([min(255, int(v * k + p)) for v in range(256)]) for k, p in ((1.06, 16), (0.97, 13), (0.8, 12))])
     out = Image.new("RGB", (w + 90, h + 150), "#e9e3d0")
     out.paste(color, (45, 45))
-    ImageDraw.Draw(out).text((w / 2 + 45, h + 98), "The night we turned it on. June 1952.", font=font("hand", 48), fill="#25356b", anchor="mm")
+    ImageDraw.Draw(out).text((w / 2 + 45, h + 98), "Roof antenna, June 1952", font=font("hand", 48), fill="#25356b", anchor="mm")
     out.save(OUT / "photo.webp", quality=86, method=6)
 
 
@@ -566,8 +567,8 @@ def strip():
         if 1050 < i < 1050 + len(bits) * 18 and bits[(i - 1050) // 18] == "1": y = 62 + dice.gauss(0, 4)
         points.append((30 + i, y))
     d.line(points, fill="#25356b", width=3)
-    d.text((60, 34), "Oct 9, 10:06 p.m.", font=font("hand", 40), fill=INK, anchor="lm"), d.text((560, 34), "nothing, nothing, nothing", font=font("hand", 40), fill=INK, anchor="lm")
-    d.text((1010, 170), "oh", font=font("hand", 62), fill=WINE, anchor="rm"), d.text((1960, 170), "hello.", font=font("hand", 62), fill=WINE, anchor="rm")
+    d.text((60, 34), "Oct 9, 1962   10:06 p.m.", font=font("hand", 40), fill=INK, anchor="lm"), d.text((560, 34), "1420.4 megacycles", font=font("hand", 40), fill=INK, anchor="lm")
+    d.text((1010, 170), "signal A", font=font("hand", 44), fill=WINE, anchor="rm"), d.text((1960, 170), "10:07 p.m.", font=font("hand", 40), fill=WINE, anchor="rm")
     image.save(OUT / "strip.webp", quality=88, method=6)
 
 
@@ -588,7 +589,7 @@ def plates():
 
 # What is in the sky. The first column of every picture is solid, so it leans at a wrong width.
 SOURCES = [
-    {"id": "count", "letter": "A", "bearing": 128.0, "height": 47.0, "frequency": 1420.4, "wide": 60, "pitch": 1.0, "circled": [129, 46], "says": "ONE, TWO, THREE, FOUR.", "replies": "FIVE.",
+    {"id": "count", "letter": "A", "bearing": 128.0, "height": 47.0, "frequency": 1420.4, "wide": 60, "pitch": 1.0, "circled": [129, 46],
      "picture": """
 #################
 #...............#
@@ -616,7 +617,7 @@ SOURCES = [
 #..##.##.##.##.##.#
 #..##.##.##.##.##.#
 ###################"""},
-    {"id": "lamp", "letter": "B", "bearing": 173.0, "height": 63.0, "frequency": 1417.25, "wide": 50, "pitch": 1.19, "circled": [171, 64], "says": "A DOOR. A LAMP OVER IT.", "replies": "THE SAME DOOR, OPEN. THE LAMP IS ON.",
+    {"id": "lamp", "letter": "B", "bearing": 173.0, "height": 63.0, "frequency": 1417.25, "wide": 50, "pitch": 1.19, "circled": [171, 64],
      "picture": """
 #..................
 #..................
@@ -666,7 +667,7 @@ SOURCES = [
 #......#.......####....
 #...###########.###....
 #######################"""},
-    {"id": "seat", "letter": "C", "bearing": 236.0, "height": 38.0, "frequency": 1423.8, "wide": 45, "pitch": 0.84, "circled": [235, 37], "says": "A CHAIR. NOBODY IS IN IT.", "replies": "THE CHAIR. SOMEBODY IS IN IT.",
+    {"id": "seat", "letter": "C", "bearing": 236.0, "height": 38.0, "frequency": 1423.8, "wide": 45, "pitch": 0.84, "circled": [235, 37],
      "picture": """
 #......................
 #......................
@@ -706,10 +707,10 @@ SOURCES = [
 #.....##........##.#...
 #.....##........##.###.
 #######################"""},
-    {"id": "tower", "letter": "D", "bearing": 204.0, "height": 14.0, "frequency": 1412.7, "wide": 40, "pitch": 1.33, "says": "THIS BUILDING. ONE FLOOR IS LIT.", "replies": "THE FLOOR, SEEN CLOSE. SOMEBODY IS AT A DESK.",
+    {"id": "tower", "letter": "D", "bearing": 204.0, "height": 14.0, "frequency": 1412.7, "wide": 40, "pitch": 1.33,
      "picture": "", "reply": ""},
-    {"id": "steps", "letter": "E", "bearing": 180.0, "height": 3.0, "frequency": 1426.1, "wide": 45, "pitch": 1.0, "says": "THIS ROOM. SOMEBODY WALKS ABOUT IN IT.", "replies": "THIS ROOM. TWO OF THEM.", "live": True},
-    {"id": "tick", "letter": "F", "bearing": 259.0, "height": 25.0, "frequency": 1419.0, "wide": 90, "pitch": 1.0, "circled": [260, 25], "silent": True, "says": "ONE PULSE EVERY 1.3 SECONDS. NOBODY SENT IT.",
+    {"id": "steps", "letter": "E", "bearing": 180.0, "height": 3.0, "frequency": 1426.1, "wide": 45, "pitch": 1.0, "live": True},
+    {"id": "tick", "letter": "F", "bearing": 259.0, "height": 25.0, "frequency": 1419.0, "wide": 90, "pitch": 1.0, "circled": [260, 25], "silent": True,
      "picture": "\n" + "\n".join(["#............"] * 23)},
 ]
 

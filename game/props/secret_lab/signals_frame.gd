@@ -95,7 +95,7 @@ func _take_lunch(player: Player) -> void:
 	for piece: Node in _lunch.get_children():
 		item.add_child(piece.duplicate())
 	item.on_use = func(eater: Player) -> void:
-		Captions.say(eater, "Cheese and pickle. It has been toasting since Tuesday.", 3.5)
+		Captions.say(eater, "A toasted cheese and pickle sandwich.", 3.5)
 		Sounds.play(eater, "lab_signals_foil", Vector3(0, 1.4, 0), -6.0)
 		Hands.of(eater).discard()
 	Hands.of(player).take(item)

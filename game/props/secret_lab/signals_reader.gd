@@ -20,7 +20,7 @@ func _ready() -> void:
 		if _working:
 			return
 		if words_on_it.is_empty():
-			Captions.say(self, "It wants a card. There is a tray of them, or punch your own.", 3.0)
+			Captions.say(self, "The reader is empty. Use a card from the tray, or punch one.", 3.0)
 			return
 		Hands.of(player).discard()
 		feed(words_on_it))

@@ -78,14 +78,14 @@ func _use(player: Player) -> void:
 		run(5.0)
 		if not old.is_empty() and old != key and _net.tapes.has(old):
 			Hands.of(player).take(LabSignalsReel.held(_net, old, self))
-		Captions.say(self, "The computer reads it. Look at the picture tube.", 3.5)
+		Captions.say(self, "The tape is loaded. The picture tube shows it.", 3.5)
 	elif number == 1 and not _net.loaded.is_empty():
 		var off := _net.loaded
 		_net.load_tape("")
 		sound("lab_signals_reel_off", Vector3(0, TOP, 0.3), -2.0)
 		Hands.of(player).take(LabSignalsReel.held(_net, off, self))
 	elif number == 1:
-		Captions.say(self, "It wants a reel. The receiver makes them.", 3.0)
+		Captions.say(self, "Load a reel from the tape recorder here.", 3.0)
 	else:
 		sound("lab_signals_button", Vector3(0.1, 1.7, 0.35), -5.0)
 		run(3.5)

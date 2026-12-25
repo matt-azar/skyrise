@@ -158,9 +158,9 @@ func press_here() -> void:
 		"send":
 			if _net.send():
 				play(_net.pattern, 1.0, PLAYED)
-				_station.say_hint("Sent. Now wait.")
+				_station.say_hint("Sent. A reply takes about 9 seconds.")
 			elif not _net.waiting.is_empty():
-				_station.say_hint("The last one is still on its way.")
+				_station.say_hint("Wait for the reply to the last answer.")
 
 
 func _tone(row: int, pitch: float, loud := -7.0) -> void:
@@ -191,26 +191,9 @@ func play(pattern: String, pitch: float, color: Color) -> void:
 		_show()
 
 
-func _on_answered(id: String, pattern: String) -> void:
+func _on_answered(_id: String, pattern: String) -> void:
 	sound("lab_signals_bell", Vector3(0, 1.4, -0.2), -6.0)
-	await play(pattern, 1.0595, FOREIGN)
-	if id == "steps":
-		_walk_up()
-
-
-## Whoever that was has come to look. There is nobody, only the steps.
-func _walk_up() -> void:
-	var from := to_local(Vector3(-14.5, global_position.y, 2.4))
-	var player := _net._player
-	if player == null:
-		return
-	var to := to_local(player.global_position + player.global_basis.z * 1.3)
-	to.y = 0.0
-	for i: int in 9:
-		await get_tree().create_timer(0.62, false).timeout
-		Sounds.play(self, "step_hard_%d" % (i % 7), from.lerp(to, minf(i / 8.0, 1.0)), -11.0, 0.93)
-	await get_tree().create_timer(1.0, false).timeout
-	Captions.say(self, "The steps stop just behind you.", 3.0)
+	play(pattern, 1.0595, FOREIGN)
 
 
 func _show() -> void:

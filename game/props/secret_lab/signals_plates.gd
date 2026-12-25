@@ -11,11 +11,9 @@ var _plates: Array[MeshInstance3D] = []
 var _left := 0.0
 var _until := 0.0
 var _which := 0
-var _told := false
 
 
 func _ready() -> void:
-	remember()
 	# On the slope of the box, which faces the reader.
 	var glass := pivot(Vector3(-0.36, 0.917, 0.043))
 	glass.rotation.x = -PI / 2.0 + atan2(0.17, 0.52)
@@ -53,14 +51,3 @@ func _process(delta: float) -> void:
 	if _left <= 0.0:
 		_light(0)
 		set_process(false)
-		if not _told:
-			Captions.say(self, "One star moved.", 3.0)
-		_told = true
-
-
-func capture() -> Variant:
-	return _told
-
-
-func restore(state: Variant) -> void:
-	_told = bool(state)

@@ -3,7 +3,7 @@ extends Prop
 
 const STATIONS: Array[String] = ["loop_lab_signals_radio_piano", "loop_lab_signals_radio_waltz", "loop_lab_signals_radio_late", ""]
 const PLACES: Array[float] = [-0.07, -0.01, 0.055, 0.09]
-const NAMES: Array[String] = ["a piano", "a waltz", "something late at night", "between stations"]
+const NAMES: Array[String] = ["a piano", "a waltz", "a slow dance", "no station"]
 
 var on := false
 var tuned := 0

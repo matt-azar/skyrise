@@ -26,12 +26,9 @@ func _ready() -> void:
 	brew.name = "Tea"
 	tube([Vector3(0.037, 0.045, 0), Vector3(0.056, 0.042, 0), Vector3(0.056, 0.024, 0), Vector3(0.035, 0.02, 0)], 0.0035, "#e8e4d8 r0.2", _cup)
 	_drink = handle("Drink the tea", Vector3(0.15, 0.1, 0.15), Vector3(0.12, 0.6, 0.12), func(_player: Player) -> void:
-		if tea:
-			tea = false
-			sound("lab_signals_sip", Vector3(0.12, 0.6, 0.12), -8.0)
-			Captions.say(self, "Cold, with lemon.", 2.5)
-		else:
-			Captions.say(self, "Empty. You could swear it was warmer than that.", 2.5)
+		tea = false
+		sound("lab_signals_sip", Vector3(0.12, 0.6, 0.12), -8.0)
+		Captions.say(self, "Cold tea with lemon.", 2.5)
 		_show())
 	_drink.name = "Tea"
 	_show()
@@ -42,7 +39,8 @@ func _show() -> void:
 	_switch.prompt = "Turn the lamp off" if on else "Turn the lamp on"
 	LabSignalsKit.paint(_shade, "#ffd9a0 g1.1" if on else "#d8c08c r0.8")
 	(_cup.get_node(^"Tea") as Node3D).visible = tea
-	_drink.prompt = "Drink the tea" if tea else "Look in the cup"
+	_drink.enabled = tea
+	_drink.collision_layer = Interactable.LAYER if tea else 0
 
 
 func capture() -> Variant:

@@ -259,9 +259,9 @@ def place():
         P("signals_rug", "lab_signals_rug", -11.35, 2.75, 0), P("signals_armchair", "lab_signals_armchair", -10.45, 2.3, -50), P("signals_side", "lab_signals_side", -10.0, 3.2, -60),
         P("signals_low", "lab_signals_low", -11.75, 1.64), P("signals_radio", "lab_signals_radio", -11.92, 1.62, -6, 0.702), P("signals_globe", "lab_signals_globe", -12.85, 1.85, 20),
         # Paper
-        paper("how", "how", -18.99, 5.72, 84), paper("heard", "heard", -19.0, 3.72, 97), paper("polite", "polite", -19.02, 2.42, 95), paper("programs", "programs", -10.02, 7.12, -84, 0.965),
-        paper("diary", "diary", -11.42, 1.68, 12, 0.703), paper("letter", "letter", -16.62, 1.66, -8, 0.752),
-        pinned("fridge", "fridge", -13.35, 1.406, 0, 1.75), pinned("notice", "notice", -9.603, 5.0, East, 1.6), pinned("forecast", "forecast", -9.603, 6.75, East, 1.6),
+        paper("how", "how", -18.99, 5.72, 84), paper("heard", "heard", -19.0, 3.72, 97), paper("programs", "programs", -10.02, 7.12, -84, 0.965),
+        paper("diary", "diary", -11.42, 1.68, 12, 0.703),
+        pinned("fridge", "fridge", -13.35, 1.406, 0, 1.75),
     ]
     lights = [desk_glow("signals_desk_glow", -18.6, 5.4, 2.3, 0.5, 3.6), desk_glow("signals_corner_glow", -10.6, 2.8, 1.6, 0.7, 3.4), desk_glow("signals_cards_glow", -10.6, 6.6, 2.3, 0.35, 3.0, TUBE)]
     return {"props": props, "lights": lights}

@@ -43,7 +43,7 @@ func _ready() -> void:
 	part(LabSignalsKit.panel("card"), Vector3.ZERO, _card)
 	_line = words("", 0.0085, Vector3(0.004, 0.0355, 0.001), Color("2b2822"), "typed", _card)
 	_card.visible = false
-	_station = station("Punch a card", "Type. [Enter]  Punch it. The card FACTORS 437 is worth a look.", Vector3(0.95, 0.42, 0.4), Vector3(0, 0.95, 0.15), Vector3(0, 1.34, 0.53), Vector3(0, 0.92, 0.06))
+	_station = station("Punch a card", "Type a program and its numbers, such as FACTORS 437.     [Enter]  Punch the card", Vector3(0.95, 0.42, 0.4), Vector3(0, 0.95, 0.15), Vector3(0, 1.34, 0.53), Vector3(0, 0.92, 0.06))
 	_station.field_of_view = 54.0
 	_station.pressed.connect(_on_pressed)
 	_station.began.connect(func() -> void:
@@ -94,7 +94,7 @@ func _show() -> void:
 ## Drops the card into the player's hand.
 func punch() -> void:
 	if typing.strip_edges().is_empty():
-		_station.say_hint("Type something first.")
+		_station.say_hint("The card is still blank.")
 		return
 	var player := _station.player
 	var words_on_it := typing.strip_edges()
@@ -102,5 +102,5 @@ func punch() -> void:
 	_station.leave()
 	if player != null:
 		Hands.of(player).take(LabSignalsCard.held(self, words_on_it))
-		Captions.say(self, "It goes in the card reader.", 2.5)
+		Captions.say(self, "Put the card in the card reader.", 2.5)
 	fact("lab_card_punched")

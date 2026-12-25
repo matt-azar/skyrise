@@ -98,7 +98,7 @@ func _take_reel(player: Player) -> void:
 	_taken = _net.newest
 	sound("lab_signals_reel_off", Vector3(0.19, 1.4, -0.2), -4.0)
 	Hands.of(player).take(LabSignalsReel.held(_net, _net.newest, self))
-	Captions.say(self, "It goes on drive 1.", 2.5)
+	Captions.say(self, "Load this reel on drive 1.", 2.5)
 	_show()
 
 
