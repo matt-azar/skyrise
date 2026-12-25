@@ -58,7 +58,10 @@ func _init(new_kind: String) -> void:
 	on_use = _use
 	pose = Transform3D(Basis(Vector3.UP, PI - 0.35), Vector3(0.19, -0.27, -0.46))
 	_build()
-	set_process(false)
+
+
+func _ready() -> void:
+	set_process(false) # Here, because Godot turns it on just before.
 
 
 func _build() -> void:

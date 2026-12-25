@@ -63,7 +63,10 @@ func _init() -> void:
 	add_child(mesh)
 	pose = Transform3D(Basis.from_euler(Vector3(0.5, 0.25, 0)), Vector3(0.2, -0.27, -0.48))
 	_home = pose
-	set_process(false)
+
+
+func _ready() -> void:
+	set_process(false) # Here, because Godot turns it on just before.
 
 
 ## The whole thing: hanging from a hook by its fork, or held by its chest piece.
