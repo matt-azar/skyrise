@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 223fec89f6c21b8a646f3bd5c56edf16 as 96e74294cbab87e3777b181791755f82
+; built from 4c6f035b2a61967f784b9a08781f2cb1 as bc30be58de32abf656cb45320567934a
 
 [ext_resource type="Material" path="res://art/materials/reststop_concrete.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/reststop/canopy.gd" id="ext_2"]
@@ -146,6 +146,9 @@ size = Vector3(0.3, 4.34, 0.3)
 [sub_resource type="BoxShape3D" id="box_3"]
 size = Vector3(8.2, 0.15, 1.1)
 
+[sub_resource type="BoxShape3D" id="box_4"]
+size = Vector3(8.2, 0.1, 0.34)
+
 [node name="ReststopCanopy" type="StaticBody3D" unique_id=607391330]
 script = ExtResource("ext_2")
 
@@ -163,3 +166,11 @@ shape = SubResource("box_2")
 [node name="Box15Shape" type="CollisionShape3D" parent="." unique_id=697087298]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0)
 shape = SubResource("box_3")
+
+[node name="Box17Shape" type="CollisionShape3D" parent="." unique_id=775358084]
+transform = Transform3D(1, 0, 0, 0, 0.7880108, 0.6156615, 0, -0.6156615, 0.7880108, 0, 0.0069999993, -0.62)
+shape = SubResource("box_4")
+
+[node name="Box18Shape" type="CollisionShape3D" parent="." unique_id=814493477]
+transform = Transform3D(1, 0, 0, 0, 0.7880108, -0.6156615, 0, 0.6156615, 0.7880108, 0, 0.0069999993, 0.62)
+shape = SubResource("box_4")

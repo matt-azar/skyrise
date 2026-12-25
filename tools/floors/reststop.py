@@ -20,6 +20,7 @@ WOOD = "#5a3a22 r0.5"
 PALE = "#8a5f3a r0.55"
 RUST = "#a8481c r0.22 m0.25"
 INSIDE = "#2f6664 r0.75"
+STUCCO = "reststop_stucco"
 LINEN = "#dde2dc r0.95"
 SPREAD = "#1b6a68 r0.95"
 
@@ -43,6 +44,8 @@ props["reststop_canopy"] = prop([
     *[b(3.0, .05, .34, x, 4.3, z, "#eef8ff g3.4") for x in (-3.3, 0, 3.3) for z in (-1.1, 1.1)],
     *[s(.3, 4.34, .3, x, 0, 0, WHITE, r=.03) for x in (-3.5, 3.5)], *[b(.34, .5, .34, x, .15, 0, "#c8561c r0.5") for x in (-3.5, 3.5)],
     s(8.2, .15, 1.1, 0, 0, 0, "reststop_concrete", r=.05), b(8.22, .05, 1.12, 0, .05, 0, "#c9a227 r0.7"),
+    # Unseen slopes, since a curb this high stops the player.
+    *[b(8.2, .1, .34, 0, -.043, q * .62, "none", solid=True, turn=[q * 38, 0, 0]) for q in (-1, 1)],
 ], script=S + "canopy")
 
 props["reststop_pump"] = prop([
@@ -242,6 +245,7 @@ props["reststop_band"] = prop([b(1.0, .22, .012, 0, 0, 0, "#129490 r0.5"), b(1.0
 props["reststop_bollard"] = prop([s(.12, .7, .12, 0, 0, 0, DARK, r=.02), b(.124, .09, .124, 0, .56, 0, "#ffd8a0 g2")])
 props["reststop_string_lights"] = prop([*[s(.05, 2.3, .05, x, 0, 0, STEEL) for x in (-3, 0, 3)], *[tube([[x0 + 3 * t, 2.27 - 1.2 * t * (1 - t), 0] for t in [i / 10 for i in range(11)]], .006, DARK, sides=5) for x0 in (-3, 0)],
     *[sph(.07, .09, .07, x0 + 3 * t, 2.27 - 1.2 * t * (1 - t) - .1, 0, c, sides=10) for x0 in (-3, 0) for t, c in ((.15, "#ffd8a0 g3"), (.32, "#ff9a50 g2.6"), (.5, "#ffd8a0 g3"), (.68, "#5ae0d4 g2.4"), (.85, "#ffd8a0 g3"))]])
+props["reststop_parapet"] = prop([s(2.0, .42, .2, 0, 0, 0, STUCCO), b(2.0, .035, .28, 0, .42, 0, "#5c6668 r0.5 m0.6"), b(2.0, .05, .012, 0, .375, .134, "#5c6668 r0.5 m0.6")])
 props["reststop_vent"] = prop([s(.9, .7, .9, 0, 0, 0, "#7c8688 r0.5 m0.5", r=.02), *[b(.8, .03, .02, 0, .15 + i * .12, .45, DARK) for i in range(4)], cyl(.6, .05, 0, .7, 0, DARK)])
 
 # --- The roof and the back
@@ -268,7 +272,6 @@ props["reststop_lounger"] = prop([
 
 CEIL = "#cdd4d0 r0.8"
 NIGHT = "reststop_night"
-STUCCO = "reststop_stucco"
 front = lambda *o: list(o)
 window = lambda id, at, w, h, sill: {"id": id, "kind": "window", "at": at, "width": w, "height": h, "sill": sill}
 
@@ -311,7 +314,7 @@ rails = on(1, rail("balcony", [-18.6, 3.04], [20, 3.04], AQUA), rail("stair_top_
 placed = [
     P("night", "reststop_night", 0, 0), P("distance", "reststop_distance", 0, 0),
     P("canopy", "reststop_canopy", 1, 6.3), P("pump1", "reststop_pump", -1.4, 6.3, y=.15, number=1), P("pump2", "reststop_pump", 1.0, 6.3, y=.15, number=2), P("pump3", "reststop_pump", 3.4, 6.3, y=.15, number=3),
-    P("car", "reststop_car", 3.2, 8.2, 90), P("sign_motel", "reststop_neon", -8, 8.9, 120), P("sodium", "reststop_lamp_post", -14.5, 7.35),
+    P("car", "reststop_car", 3.2, 8.6, 90), P("sign_motel", "reststop_neon", -8, 8.9, 120), P("sodium", "reststop_lamp_post", -14.5, 7.35),
     P("picnic", "reststop_picnic_table", -17.0, 7.7, 8), P("booth", "reststop_booth", 17.4, 6.0, -90), P("payphone", "reststop_payphone", 17.80, 6.0, -90, y=.0), P("directory", "reststop_paper", 17.67, 6.28, -90, y=.975, text="reststop/directory"), P("mailbox", "reststop_mailbox", 15.6, 4.1),
     P("rail_far", "reststop_guardrail", -19, 14.68, 180, rep=(20, 1, 2, 0)), P("rail_west", "reststop_guardrail", -19, 9.45, 0, rep=(4, 1, 2, 0)), P("rail_east", "reststop_guardrail", 13, 9.45, 0, rep=(4, 1, 2, 0)),
     P("stripe", "reststop_stripe", -11.0, 6.0, rep=(4, 1, 2.6, 0)), P("wheel_stop", "reststop_wheel_stop", -9.7, 4.5, rep=(3, 1, 2.6, 0)), *[P(f"post{i + 1}", "reststop_post", x, 2.9) for i, x in enumerate((-11.4, -7.8, -2.3, 2.3, 8.8))],
@@ -359,6 +362,7 @@ placed = [
     P("shower201", "reststop_shower", -19.0, -5.7), P("toilet201", "food_toilet", -17.4, -5.75), P("basin201", "food_basin", -16.2, -5.83), P("mirror201", "reststop_mirror", -16.2, -6.07, y=1.15),
     P("bed202", "reststop_bed_slept", -12.35, -2.42, room="202", slept_in=True), P("stand202", "reststop_nightstand", -13.5, -3.27), P("lamp202", "reststop_lamp", -13.37, -3.3, y=.535, on=False), P("dresser202", "reststop_dresser", -15.05, -1.6, 90), P("tv202", "reststop_tv", -15.05, -1.78, 90, y=.62, on=True), P("bucket202", "reststop_bucket", -15.08, -1.15, y=.63), P("chair202", "reststop_chair", -11.4, .3, -120), P("drapes202", "reststop_drapes", -12.5, 1.13, 180, y=1.52, drawn=True), P("air202", "reststop_air", -12.5, 1.05, 180), P("picture202", "reststop_picture", -12.35, -3.47, y=1.35),
     P("shower202", "reststop_shower", -11.75, -5.7), P("toilet202", "food_toilet", -13.4, -5.75), P("basin202", "food_basin", -14.6, -5.83), P("mirror202", "reststop_mirror", -14.6, -6.07, y=1.15),
+    P("parapet_east", "reststop_parapet", 19.88, 2.0, -90, rep=(1, 5, 0, -2.0)), P("parapet_north", "reststop_parapet", 10.0, -6.08, rep=(5, 1, 2.0, 0)),
     P("lawn_chair1", "reststop_lawn_chair", 12.6, 1.9, 10), P("lawn_chair2", "reststop_lawn_chair", 13.6, 1.9, -8), P("roof_lights", "reststop_string_lights", 14.0, .3), P("roof_vent", "reststop_vent", 17.6, -4.0), P("roof_vent2", "reststop_vent", 11.2, -4.6), P("antenna", "reststop_antenna", 15.4, -5.2, 25), P("roof_picnic", "reststop_side_table", 13.1, 1.5, scale=.7))
 
 COLD, FLUO, WARM, SODIUM = "#e8f4ff", "#dff2ee", "#ffc98a", "#ff9a3c"

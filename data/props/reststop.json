@@ -37,7 +37,9 @@
       {"size": [0.34, 0.5, 0.34], "at": [-3.5, 0.15, 0], "material": "#c8561c r0.5", "solid": false},
       {"size": [0.34, 0.5, 0.34], "at": [3.5, 0.15, 0], "material": "#c8561c r0.5", "solid": false},
       {"size": [8.2, 0.15, 1.1], "at": [0, 0, 0], "material": "reststop_concrete", "radius": 0.05},
-      {"size": [8.22, 0.05, 1.12], "at": [0, 0.05, 0], "material": "#c9a227 r0.7", "solid": false}
+      {"size": [8.22, 0.05, 1.12], "at": [0, 0.05, 0], "material": "#c9a227 r0.7", "solid": false},
+      {"size": [8.2, 0.1, 0.34], "at": [0, -0.043, -0.62], "material": "none", "turn": [-38, 0, 0]},
+      {"size": [8.2, 0.1, 0.34], "at": [0, -0.043, 0.62], "material": "none", "turn": [38, 0, 0]}
     ]},
     "reststop_pump": {"merge": true, "script": "res://game/props/reststop/pump.gd", "boxes": [
       {"size": [0.62, 0.1, 0.5], "at": [0, 0, 0], "material": "#15191b r0.5"},
@@ -599,6 +601,11 @@
       {"size": [0.07, 0.09, 0.07], "at": [1.5, 1.87, 0], "material": "#ffd8a0 g3", "solid": false, "shape": "sphere", "sides": 10},
       {"size": [0.07, 0.09, 0.07], "at": [2.04, 1.9089, 0], "material": "#5ae0d4 g2.4", "solid": false, "shape": "sphere", "sides": 10},
       {"size": [0.07, 0.09, 0.07], "at": [2.55, 2.017, 0], "material": "#ffd8a0 g3", "solid": false, "shape": "sphere", "sides": 10}
+    ]},
+    "reststop_parapet": {"boxes": [
+      {"size": [2, 0.42, 0.2], "at": [0, 0, 0], "material": "reststop_stucco"},
+      {"size": [2, 0.035, 0.28], "at": [0, 0.42, 0], "material": "#5c6668 r0.5 m0.6", "solid": false},
+      {"size": [2, 0.05, 0.012], "at": [0, 0.375, 0.134], "material": "#5c6668 r0.5 m0.6", "solid": false}
     ]},
     "reststop_vent": {"merge": true, "boxes": [
       {"size": [0.9, 0.7, 0.9], "at": [0, 0, 0], "material": "#7c8688 r0.5 m0.5", "radius": 0.02},
