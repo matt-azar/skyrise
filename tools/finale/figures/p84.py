@@ -156,6 +156,10 @@ def mantle(body):
     if (out * (rim_ - p.reshape(-1, 3).mean(0))).sum() < 0:
         out = -out
     rows = [rim_ + out * a + [0, b, 0] for a, b in ((0.007, -0.002), (0.012, -0.009), (0.010, -0.018), (0.0, -0.022), (-0.004, -0.10), (-0.004, -0.24))]
+    # At the shoulders the edge is off the ground, and the rolled hem turns in under the cloth there.
+    raised = np.clip((rim_[:, 1] - 0.05) / 0.05, 0, 1)[:, None]
+    for k, (inward, down) in ((4, (0.012, 0.016)), (5, (0.03, 0.010))):
+        rows[k] = rows[k] * (1 - raised) + (rim_ - out * inward - [0, down, 0]) * raised
     points = np.concatenate([p.reshape(-1, 3)] + rows)
     i = (np.arange(long - 1)[:, None] * wide + np.arange(wide - 1)[None]).reshape(-1)
     faces = [np.stack([i, i + wide, i + 1], 1), np.stack([i + 1, i + wide, i + wide + 1], 1)]

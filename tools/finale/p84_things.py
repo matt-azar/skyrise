@@ -160,8 +160,9 @@ def tiara():
     """The white cap of a pope, and apart from it its three golden crowns."""
     cap = lathe([(0.082, 0.0), (0.09, 0.0), (0.105, 0.09), (0.112, 0.17), (0.1, 0.25), (0.07, 0.31), (0.025, 0.345), (0.0, 0.35)], 40)
     parts = []
-    for y, r in ((0.02, 0.092), (0.12, 0.109), (0.215, 0.108)):
-        parts.append(lathe([(r, 0.0), (r + 0.007, 0.002), (r + 0.007, 0.018), (r, 0.02)], 48, (0, y, 0)))
+    for y in (0.02, 0.12, 0.205):
+        under, over = np.interp([y, y + 0.02], [0, 0.09, 0.17, 0.25], [0.09, 0.105, 0.112, 0.1])
+        parts.append(lathe([(under - 0.002, 0.0), (under + 0.006, 0.002), (over + 0.006, 0.018), (over - 0.002, 0.02)], 40, (0, y, 0)))
         for i in range(8):
             a = 2 * np.pi * i / 8 + y * 3
             for turn, up, size in ((0, 0.030, (0.008, 0.012, 0.004)), (0, 0.047, (0.0055, 0.008, 0.004)), (-0.09, 0.034, (0.008, 0.005, 0.004)), (0.09, 0.034, (0.008, 0.005, 0.004)), (np.pi / 8, 0.023, (0.005, 0.007, 0.004))):
@@ -173,7 +174,7 @@ def tiara():
     parts += [ball((0, 0.355, 0), 0.013, 2), _slab((-0.004, 0.365, -0.004), (0.004, 0.41, 0.004), 0.001), _slab((-0.015, 0.386, -0.004), (0.015, 0.394, 0.004), 0.001)]
     gold = trimesh.util.concatenate(parts)
     turn = trimesh.transformations.euler_matrix(np.radians(64), 0, np.radians(12))
-    low = trimesh.transform_points(cap.vertices, turn)[:, 1].min() + 0.02
+    low = trimesh.transform_points(cap.vertices, turn)[:, 1].min() + 0.012
     for mesh in (cap, gold):
         mesh.apply_transform(turn)
         mesh.vertices[:, 1] -= low
@@ -325,7 +326,7 @@ def broom():
     for root, way, long, bend in tips:
         for _ in range(2):
             t = dice.uniform(0.45, 1.0)
-            flowers.append(grain(root + way * long * t + [0, -bend * t * t, 0] + dice.normal(0, 0.014, 3), (0.017, 0.021, 0.017)))
+            flowers.append(ball(root + way * long * t + [0, -bend * t * t, 0] + dice.normal(0, 0.014, 3), (0.013, 0.017, 0.013), 0))
     whole = trimesh.util.concatenate(flowers)
     e = np.tile([1.0, 1.0, 1.0, 1.0], (len(whole.vertices), 1))
     PARTS.append(("broom", np.vstack([v, whole.vertices]), np.vstack([n, whole.vertex_normals]), np.vstack([c, e]), np.vstack([f, whole.faces + len(v)])))
