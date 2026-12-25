@@ -42,7 +42,6 @@ func test_saturn_climb() -> void:
 
 
 func test_saturn_way_down() -> void:
-	Building.with_finale = true
 	await start_finale(93)
 	Facts.put("finale:act:93", true, ["finale"])
 	await go_to(94)

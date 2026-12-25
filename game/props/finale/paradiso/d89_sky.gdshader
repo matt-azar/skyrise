@@ -1,4 +1,5 @@
 shader_type sky;
+#include "res://game/finale/finale_clock.gdshaderinc"
 #include "res://game/finale/finale_grain.gdshaderinc"
 // The sky over the rose: lapis laid on with a brush, stars of gold leaf, and the morning star
 // with circles round it, as Giovanni di Paolo drew the heavens.
@@ -64,7 +65,7 @@ void sky() {
 		float thick = i % 3 == 0 ? 0.0019 : 0.0009;
 		hoops += smoothstep(thick + 0.0012, thick, abs(apart - size)) * (i % 3 == 0 ? 0.75 : 0.5);
 		float count = 5.0 + float(i) * 2.0;
-		float turn = a / 6.2831853 * count + TIME * (i % 2 == 0 ? 0.004 : -0.003) * count * 0.3 + float(i) * 0.37;
+		float turn = a / 6.2831853 * count + finale_clock * (i % 2 == 0 ? 0.004 : -0.003) * count * 0.3 + float(i) * 0.37;
 		vec2 p = vec2((fract(turn) - 0.5) / count * 6.2831853 * sin(size), apart - size);
 		hoops += painted(p, 0.0125, 8.0, 0.0) * 1.3;
 	}
@@ -75,7 +76,7 @@ void sky() {
 	color = mix(color, large.rgb, large.a);
 
 	// The star: a disc, eight long rays and sixteen short, and a glow the color of dawn.
-	float turn = a + 0.03 * sin(TIME * 0.2);
+	float turn = a + 0.03 * sin(finale_clock * 0.2);
 	float rays = pow(abs(cos(turn * 4.0)), 60.0) * exp(-apart * 9.0) * 1.3 + pow(abs(cos(turn * 8.0 + 1.5708)), 40.0) * exp(-apart * 22.0) * 1.2;
 	color += vec3(1.0, 0.42, 0.40) * exp(-apart * 6.0) * 0.32;
 	color += vec3(1.0, 0.78, 0.50) * (rays + exp(-apart * apart * 2600.0) * 5.0 + exp(-apart * 34.0) * 0.9);

@@ -19,7 +19,7 @@ static func has(level: int) -> bool:
 
 ## True once any storey of a floor has been visited.
 static func has_floor(floor_id: String) -> bool:
-	return Building.storeys(floor_id).any(func(stop: Dictionary) -> bool: return has(int(stop.level)))
+	return Building.storeys(floor_id).any(func(stop: Dictionary) -> bool: return has(int(stop.level)) and not stop.has("closed"))
 
 
 ## Notes that the player is on a floor, before that counts as a visit. A save sorts its facts, so

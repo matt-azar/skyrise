@@ -23,7 +23,8 @@ func path() -> String:
 func reset() -> void:
 	data = {"version": VERSION, "player": {}, "floors": {}, "stations": {}, "facts": {},
 			"moved": Building.moved().map(func(move: Dictionary) -> String: return move.floor)
-			+ Building.moved().map(func(move: Dictionary) -> String: return _visits_of(move))}
+			+ Building.moved().map(func(move: Dictionary) -> String: return _visits_of(move))
+			+ Building.closed().map(func(gone: Dictionary) -> String: return gone.floor)}
 
 
 func section(id: String) -> Dictionary:
@@ -45,6 +46,7 @@ func read() -> bool:
 	data.erase("moved")
 	data.merge(json.data, true)
 	_follow_moves()
+	_forget_closed()
 	Facts.restore(section("facts"))
 	return true
 
@@ -71,6 +73,26 @@ func _follow_moves() -> void:
 		var player := section("player")
 		if int(player.get("level", 0)) == int(move.from):
 			player["level"] = int(move.to)
+
+
+## Whoever had been on a floor that closed has not been on the levels that came in its
+## place. A player who was there wakes in the lobby.
+func _forget_closed() -> void:
+	var done: Array = data.moved
+	for gone: Dictionary in Building.closed():
+		if gone.floor in done:
+			continue
+		done.append(gone.floor)
+		if section("facts").has("finale:open"): # Kept by somebody who tried the finale before it opened.
+			continue
+		for level: Variant in gone.levels:
+			section("facts").erase("floor_entered:%d" % int(level))
+			section("floors").erase(str(int(level)))
+			for key: String in section("stations").keys():
+				if key.begins_with("%d/" % int(level)):
+					section("stations").erase(key)
+			if int(section("player").get("level", 0)) == int(level):
+				data["player"] = {"level": 1, "in_elevator": true}
 
 
 ## Moves the count of visits too, or the floor that comes to the old level would

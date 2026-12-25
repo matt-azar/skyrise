@@ -389,7 +389,7 @@ func _shine() -> void:
 	ground.shine("above", Color(String(above[0])), float(above[1]) * (1.0 + 0.35 * _dusk + 0.8 * _burst))
 	var below: Array = ground.look.below
 	ground.shine("below", Color(String(below[0])), float(below[1]) * (1.0 + 0.3 * _dusk + 0.6 * _burst))
-	(ground.air.sky.sky_material as ShaderMaterial).set_shader_parameter(&"lit", _dusk)
+	ground.tell_sky(&"lit", _dusk)
 	var glow := 1.0 + 0.15 * _dusk + 0.35 * _burst
 	var camera := get_viewport().get_camera_3d()
 	var who := camera.global_position + Vector3.DOWN * 0.35 if camera != null else Vector3.DOWN * 100.0

@@ -65,7 +65,6 @@ func test_inferno_burial_brings_back_who_falls() -> void:
 
 
 func test_inferno_burial_stays_open() -> void:
-	Building.with_finale = true
 	await start_finale(-15)
 	Facts.put("finale:act:-15", true, ["finale"])
 	await go_to(-14)

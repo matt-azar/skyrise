@@ -34,6 +34,19 @@
       "description": "What the elevator's floor diagram calls a floor, by its id. Otherwise the name of its first stop.",
       "additionalProperties": { "type": "string" }
     },
+    "closed": {
+      "type": "array",
+      "description": "Floors that closed, and the levels they had. Older saves forget them.",
+      "items": {
+        "type": "object",
+        "required": ["floor", "levels"],
+        "additionalProperties": false,
+        "properties": {
+          "floor": { "type": "string" },
+          "levels": { "type": "array", "items": { "type": "integer" } }
+        }
+      }
+    },
     "moved": {
       "type": "array",
       "description": "Floors that changed place. Older saves and dev notes follow them.",

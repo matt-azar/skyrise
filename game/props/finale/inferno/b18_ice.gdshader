@@ -3,6 +3,7 @@ shader_type spatial;
 // The cracks go down as white walls, bubbles hang at several depths, and frost and driven snow lie on top.
 render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled;
 #include "res://game/finale/finale_light.gdshaderinc"
+#include "res://game/finale/finale_detail.gdshaderinc"
 
 uniform sampler2D cracks : repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D frost : repeat_enable, filter_linear_mipmap_anisotropic;
@@ -42,20 +43,23 @@ void fragment() {
 	// The walls of the cracks, followed down.
 	float wall = 0.0;
 	float thin = 0.0;
-	for (int i = 0; i < 6; i++) {
-		float down = float(i) * 0.17;
+	int walls = finale_detail < 0.25 ? 3 : 6;
+	float deeper = 6.0 / float(walls); // Fewer steps go as far down, and each counts for more.
+	for (int i = 0; i < walls; i++) {
+		float down = float(i) * 0.17 * deeper;
 		vec3 c = texture(cracks, (p + slide * down) / 10.0).rgb;
 		float fades = exp(-down * 2.3);
-		wall += c.r * fades * (i == 0 ? 0.9 : 0.42);
-		thin += c.b * fades * 0.16;
+		wall += c.r * fades * (i == 0 ? 0.9 : 0.42 * deeper);
+		thin += c.b * fades * 0.16 * (i == 0 ? 1.0 : deeper);
 	}
 	vec3 second = texture(cracks, turned(p + slide * 0.9) / 17.0 + 0.4).rgb;
 	vec3 third = texture(cracks, turned(turned(p + slide * 2.4)) / 26.0 + 0.7).rgb;
 	thin += texture(cracks, uv).g * 0.55 + texture(cracks, turned(p + slide * 0.35) / 7.0).g * 0.22;
 	float below = second.r * 0.35 + second.b * 0.16 + third.r * 0.20 + third.b * 0.12;
 	float air = 0.0;
-	for (int i = 0; i < 4; i++) {
-		air += texture(frost, (p + slide * (0.15 + 0.32 * float(i))) / 10.0 + float(i) * vec2(0.37, 0.61)).g * exp(-float(i) * 0.55);
+	int bubbles = finale_detail < 0.25 ? 2 : 4;
+	for (int i = 0; i < bubbles; i++) {
+		air += texture(frost, (p + slide * (0.15 + 0.32 * float(i))) / 10.0 + float(i) * vec2(0.37, 0.61)).g * exp(-float(i) * 0.55) * (bubbles == 2 ? 1.35 : 1.0);
 	}
 
 	// Frost, and snow in long streaks away from him.

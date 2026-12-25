@@ -1,4 +1,5 @@
 shader_type sky;
+#include "res://game/finale/finale_clock.gdshaderinc"
 #include "res://game/finale/finale_grain.gdshaderinc"
 // What hangs over Malebolge: smoke the color of lead, with a pale light behind it.
 
@@ -27,7 +28,7 @@ float cloud(vec2 p) {
 void sky() {
 	vec3 w = EYEDIR;
 	vec2 p = w.xz / (abs(w.y) + 0.28) * 1.7;
-	float t = TIME * 0.01;
+	float t = finale_clock * 0.01;
 	float thick = cloud(p + t + cloud(p * 1.7 - t) * 1.4) * 0.5 + cloud(p * 2.9 - t * 2.0) * 0.28 + cloud(p * 6.3 + t) * 0.15 + cloud(p * 13.0) * 0.07;
 	float near = max(dot(w, normalize(toward)), 0.0);
 	float up = smoothstep(0.05, 0.6, w.y);
