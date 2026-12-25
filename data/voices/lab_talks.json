@@ -1,0 +1,262 @@
+{
+ "lines": {
+  "t_open": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "This is interview number one. I am Colonel Amos Tull, Weights and Measures Annex.",
+   "speed": 0.94
+  },
+  "o_open": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "I am Doctor June Okafor. I will read the instructions. There are twelve questions.",
+   "speed": 0.95
+  },
+  "o_open_how": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "You may choose a numbered answer, or nod, or shake your head. If you do not answer, we will go on to the next question.",
+   "speed": 0.95
+  },
+  "o_open_leave": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "You may stand up at any time. The interview will continue when you sit down.",
+   "speed": 0.95
+  },
+  "o_back": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "The interview will continue from the last question.",
+   "speed": 0.95
+  },
+  "t_again": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "This interview is complete. There are no further questions on this tape.",
+   "speed": 0.94
+  },
+  "t_thanks": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Thank you.",
+   "speed": 0.94
+  },
+  "t_no_answer": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "No answer is recorded.",
+   "speed": 0.94
+  },
+  "t_comfortable": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Are you comfortable?",
+   "speed": 0.94
+  },
+  "o_height": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "Is the seat too high or too low?",
+   "speed": 0.95
+  },
+  "t_alone": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Did you come alone?",
+   "speed": 0.94
+  },
+  "t_party": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "How many people are with you?",
+   "speed": 0.94
+  },
+  "t_arrive": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "How did you reach this floor?",
+   "speed": 0.94
+  },
+  "t_floors": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "How many floors did you come up?",
+   "speed": 0.94
+  },
+  "t_chair": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Which chair are you sitting in? The letter is on the card.",
+   "speed": 0.94
+  },
+  "t_clock": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Is the clock on the wall correct?",
+   "speed": 0.94
+  },
+  "o_tray": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "There are six objects on the tray. Please touch one that you recognize.",
+   "speed": 0.95
+  },
+  "o_button": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "There is a red button beside the tray. Please do not press it.",
+   "speed": 0.95
+  },
+  "o_glass": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "Please look at the window in front of you.",
+   "speed": 0.95
+  },
+  "o_hush": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "Please say nothing for ten seconds. We are measuring the noise level of the room.",
+   "speed": 0.95
+  },
+  "t_eaten": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Have you eaten today?",
+   "speed": 0.94
+  },
+  "o_canteen": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "There is food in the canteen. There is no charge.",
+   "speed": 0.95
+  },
+  "t_return": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Do you expect to come back?",
+   "speed": 0.94
+  },
+  "t_end": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "That was the last question. Thank you for your time.",
+   "speed": 0.94
+  },
+  "o_end": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "The recording can be played back in the observation room.",
+   "speed": 0.95
+  },
+  "t_dell_open": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Practice interview three. October 9, 1962. The subject is Sergeant Dell.",
+   "speed": 0.94
+  },
+  "d_dell_1": {
+   "voice": "am_puck",
+   "effect": "tape",
+   "text": "Yes, sir.",
+   "speed": 1.0
+  },
+  "d_dell_2": {
+   "voice": "am_puck",
+   "effect": "tape",
+   "text": "I came up in the elevator, sir.",
+   "speed": 1.0
+  },
+  "d_dell_3": {
+   "voice": "am_puck",
+   "effect": "tape",
+   "text": "I had breakfast at six.",
+   "speed": 1.0
+  },
+  "t_dell_end": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "That completes practice interview three.",
+   "speed": 0.94
+  },
+  "t_crane_open": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Practice interview seven. October 23, 1962. The subject is Miss Crane.",
+   "speed": 0.94
+  },
+  "c_crane_1": {
+   "voice": "af_nicole",
+   "effect": "tape",
+   "text": "Fifty, from the lobby.",
+   "speed": 1.0
+  },
+  "c_crane_2": {
+   "voice": "af_nicole",
+   "effect": "tape",
+   "text": "I am in chair A.",
+   "speed": 1.0
+  },
+  "c_crane_3": {
+   "voice": "af_nicole",
+   "effect": "tape",
+   "text": "It is forty seconds slow.",
+   "speed": 1.0
+  },
+  "t_crane_end": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "That completes practice interview seven.",
+   "speed": 0.94
+  },
+  "o_level_open": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "Level test. November 14, 1962. The chair is empty.",
+   "speed": 0.95
+  },
+  "o_level_end": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "The recording level is correct. The machine is ready for tomorrow.",
+   "speed": 0.95
+  },
+  "d_bell_1": {
+   "voice": "am_puck",
+   "effect": "speaker",
+   "text": "The canteen is self-service. There is no charge.",
+   "speed": 1.0
+  },
+  "d_bell_2": {
+   "voice": "am_puck",
+   "effect": "speaker",
+   "text": "The griddle is hot. Please use the spatula.",
+   "speed": 1.0
+  },
+  "d_bell_3": {
+   "voice": "am_puck",
+   "effect": "speaker",
+   "text": "Please wash your dishes and leave them on the rack.",
+   "speed": 1.0
+  },
+  "a_weather_1": {
+   "voice": "af_sarah",
+   "effect": "radio",
+   "text": "This is the weather for New York City for Thursday, November 15. It will be cloudy, with a high of fifty-two degrees.",
+   "speed": 0.95
+  },
+  "a_weather_2": {
+   "voice": "af_sarah",
+   "effect": "radio",
+   "text": "Rain is expected after dark. The low tonight will be forty-one degrees, with northeast winds of ten to fifteen miles an hour.",
+   "speed": 0.95
+  },
+  "a_weather_3": {
+   "voice": "af_sarah",
+   "effect": "radio",
+   "text": "Friday will be cloudy, with light rain ending by noon. The next forecast is at six o'clock.",
+   "speed": 0.95
+  }
+ }
+}

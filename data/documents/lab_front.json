@@ -1,0 +1,533 @@
+{
+ "form": {
+  "name": "form 7",
+  "style": "typed",
+  "pages": [
+   [
+    {
+     "title": "FORM 7"
+    },
+    {
+     "text": "Request for Weighing"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1. Object:"
+    },
+    {
+     "text": "2. Owner:"
+    },
+    {
+     "text": "3. Dimensions:"
+    },
+    {
+     "text": "4. Approximate weight, if known:"
+    },
+    {
+     "text": "5. Purpose:"
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "Allow six weeks. The object is returned with a certificate."
+    },
+    {
+     "gap": 12
+    },
+    {
+     "hand": "If the counter is closed, use the balance on the back bench. Put the object on the left pan and weights on the right. E. Crane",
+     "points": 42
+    }
+   ]
+  ]
+ },
+ "quarterly": {
+  "name": "The Measure, Autumn 1962",
+  "style": "letter",
+  "size": [
+   0.19,
+   0.26
+  ],
+  "pages": [
+   [
+    {
+     "title": "THE MEASURE",
+     "center": true,
+     "points": 76
+    },
+    {
+     "small": "Quarterly of the Weights and Measures Service",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Autumn 1962",
+     "center": true
+    },
+    {
+     "gap": 20
+    },
+    {
+     "text": "Three Years of the New Inch",
+     "center": true
+    },
+    {
+     "text": "Care of Brass Weights",
+     "center": true
+    },
+    {
+     "text": "Dates for the 1963 Conference",
+     "center": true
+    }
+   ],
+   [
+    {
+     "title": "Three Years of the New Inch",
+     "points": 50
+    },
+    {
+     "text": "On July 1, 1959, the yard was fixed at 0.9144 meter. The inch became 25.4 millimeters, which is shorter than the old one by two parts in a million."
+    },
+    {
+     "text": "Land surveys still use the old foot. Over one mile the two differ by about an eighth of an inch."
+    },
+    {
+     "title": "Care of Brass Weights",
+     "points": 50
+    },
+    {
+     "text": "Lift weights with a cloth or a forked lifter. Dust them with a soft brush. Do not polish them."
+    }
+   ]
+  ]
+ },
+ "certificate": {
+  "name": "certificate",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.14
+  ],
+  "pages": [
+   [
+    {
+     "title": "Yardstick No. 4",
+     "points": 52,
+     "center": true
+    },
+    {
+     "text": "Compared with the standard yard on March 5, 1962. Error at 68 °F: less than 0.01 inch.",
+     "center": true
+    },
+    {
+     "small": "Next comparison due March 1963.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "memo": {
+  "name": "memo",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "title": "BUILDING SERVICES",
+     "points": 44
+    },
+    {
+     "text": "To: Miss E. Crane, Annex"
+    },
+    {
+     "text": "Re: Cabinet 4"
+    },
+    {
+     "text": "Sept. 12, 1962"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "You reported that the drawers of Cabinet 4 do not open and that there is a draft behind it."
+    },
+    {
+     "text": "The cabinet was inspected on September 10. No repair will be made. Please leave it where it is."
+    }
+   ]
+  ]
+ },
+ "complaints": {
+  "name": "complaints, 1962",
+  "style": "typed",
+  "pages": [
+   [
+    {
+     "title": "COMPLAINTS",
+     "points": 50
+    },
+    {
+     "text": "Annex, calendar year 1962"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Feb. 6.  Mr. Haas, grocer. Scale reads 1/4 oz. heavy. Scale adjusted."
+    },
+    {
+     "text": "Apr. 19.  Mrs. Ames. Quart bottle holds 30 oz. Referred to the dairy."
+    },
+    {
+     "text": "Jul. 9.  Mr. Pike, tenant on 50. Reports a hum from the ceiling at night. Referred to Building Services."
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "Total for the year: 3"
+    }
+   ]
+  ]
+ },
+ "ledger": {
+  "name": "the ledger",
+  "style": "letter",
+  "size": [
+   0.24,
+   0.3
+  ],
+  "pages": [
+   [
+    {
+     "title": "Weighings",
+     "points": 54
+    },
+    {
+     "small": "Annex bench. All in grams. E. Crane, clerk."
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Date",
+       "Object",
+       "Weight"
+      ],
+      [
+       "Mar 5",
+       "Duck, rubber",
+       "57"
+      ],
+      [
+       "Mar 5",
+       "Lead",
+       "454"
+      ],
+      [
+       "Mar 5",
+       "Feathers",
+       "454"
+      ],
+      [
+       "May 14",
+       "Paperweight",
+       "236"
+      ],
+      [
+       "Jul 9",
+       "Paperweight",
+       "229"
+      ],
+      [
+       "Aug 20",
+       "Jar, empty",
+       "312"
+      ],
+      [
+       "Sep 3",
+       "Paperweight",
+       "222"
+      ],
+      [
+       "Oct 15",
+       "Paperweight",
+       "218"
+      ],
+      [
+       "Nov 14",
+       "Paperweight",
+       "215"
+      ]
+     ]
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "Balance checked with the lead weight on November 14. It reads correctly.",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "house_rules": {
+  "name": "notice to staff",
+  "style": "typed",
+  "size": [
+   0.25,
+   0.36
+  ],
+  "pages": [
+   [
+    {
+     "title": "NOTICE TO ALL STAFF",
+     "points": 46
+    },
+    {
+     "text": "Closing Procedure, November 15, 1962"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1. Leave all lights on and all interior doors unlocked."
+    },
+    {
+     "text": "2. Leave the equipment in working order, with its instructions."
+    },
+    {
+     "text": "3. Stock the canteen."
+    },
+    {
+     "text": "4. Punch out at the airlock by midnight."
+    },
+    {
+     "text": "5. Do not return until you are notified."
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "Col. A. Tull",
+     "points": 58
+    }
+   ]
+  ]
+ },
+ "lines": {
+  "name": "key to the floor lines",
+  "style": "plain",
+  "size": [
+   0.24,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "FLOOR LINES",
+     "points": 54
+    },
+    {
+     "text": "Blue: Signals"
+    },
+    {
+     "text": "Gray: Crates, Briefing"
+    },
+    {
+     "text": "Orange: Hangar"
+    },
+    {
+     "text": "Red: Physics"
+    },
+    {
+     "text": "Yellow: Canteen"
+    },
+    {
+     "text": "Green: Life Sciences"
+    }
+   ]
+  ]
+ },
+ "locker_halasz": {
+  "name": "Dr. Halasz's readings",
+  "style": "note",
+  "size": [
+   0.15,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Hum in hangar",
+     "points": 56
+    },
+    {
+     "hand": "Mar 1960   440 cycles",
+     "points": 50
+    },
+    {
+     "hand": "Mar 1961   452 cycles",
+     "points": 50
+    },
+    {
+     "hand": "Mar 1962   466 cycles",
+     "points": 50
+    }
+   ]
+  ]
+ },
+ "locker_rourke": {
+  "name": "Pete Rourke's list",
+  "style": "note",
+  "size": [
+   0.15,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Order",
+     "points": 56
+    },
+    {
+     "hand": "1/2 in. wrench, to replace the one lost in the Article",
+     "points": 48
+    },
+    {
+     "hand": "Grease, 2 tubs",
+     "points": 48
+    },
+    {
+     "hand": "Red tape",
+     "points": 48
+    }
+   ]
+  ]
+ },
+ "locker_spare": {
+  "name": "a locker tag",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "title": "LOCKER 8",
+     "points": 56
+    },
+    {
+     "text": "Not assigned",
+     "points": 42
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1 towel",
+     "points": 42
+    },
+    {
+     "text": "1 toothbrush",
+     "points": 42
+    },
+    {
+     "text": "1 key, No. 8",
+     "points": 42
+    },
+    {
+     "small": "Issued Nov. 15, 1962"
+    }
+   ]
+  ]
+ },
+ "mail_vail": {
+  "name": "a letter to Dr. Vail",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "text": "Dear Dr. Vail,",
+     "points": 42
+    },
+    {
+     "text": "We cannot publish your paper in its present form. It does not state what the material is or where the sample was obtained.",
+     "points": 42
+    },
+    {
+     "text": "We would be glad to see a revised version.",
+     "points": 42
+    },
+    {
+     "small": "The Editors"
+    }
+   ]
+  ]
+ },
+ "mail_okafor": {
+  "name": "a letter to Dr. Okafor",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "text": "Dear Dr. Okafor,",
+     "points": 42
+    },
+    {
+     "text": "Your order of November 2 lists one each of 214 items. Our smallest case is twelve.",
+     "points": 42
+    },
+    {
+     "text": "Please confirm the quantity.",
+     "points": 42
+    },
+    {
+     "small": "Halloran Grocers, Wholesale"
+    }
+   ]
+  ]
+ },
+ "mail_dell": {
+  "name": "a postcard to Sgt. Dell",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "text": "Nc6.",
+     "points": 48
+    },
+    {
+     "text": "The weather is fine here. Please write when you have your move.",
+     "points": 44
+    },
+    {
+     "hand": "K. Lund"
+    }
+   ]
+  ]
+ }
+}

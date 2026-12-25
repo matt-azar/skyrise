@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ee523fee42a6bd32d66b5c2b022b9e87 as 42e321b394cfce7010577c93c0fde916
+
+[ext_resource type="Script" path="res://game/props/secret_lab/talks_radio.gd" id="ext_1"]
+
+[node name="LabTalksRadio" type="StaticBody3D" unique_id=2019216081]
+script = ExtResource("ext_1")

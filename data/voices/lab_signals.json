@@ -1,0 +1,6 @@
+{
+  "lines": {
+    "belt_1": {"voice": "bm_george", "effect": "tape", "speed": 0.92, "text": "Dictation, October tenth, 1962. Signal A was recorded last night at bearing one two eight, height forty-seven. I found it with the bandwidth at one thousand kilocycles, and recorded it at fifty."},
+    "belt_2": {"voice": "bm_george", "effect": "tape", "speed": 0.92, "text": "Dictation, October twenty-seventh. Signals B and C each have four hundred and thirty-seven pulses. The width for B is nineteen, and the width for C is twenty-three. Please have both pictures printed for Colonel Tull."}
+  }
+}

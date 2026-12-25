@@ -1,0 +1,26 @@
+[gd_scene format=3]
+; built from fff4f4fe1fc0352d4268f8faf3edd7b4 as d2ddf33e13c568b7f4468e15e27d0dfe
+
+[ext_resource type="Script" path="res://game/props/secret_lab/signals_chart.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_884ca67ceb"]
+resource_name = "#5a3c22 r0.5"
+albedo_color = Color(0.3529412, 0.23529412, 0.13333334, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(17, 19)
+material = SubResource("paint_884ca67ceb")
+add_uv2 = true
+size = Vector3(1.3199999, 0.02, 0.02)
+
+[node name="LabSignalsPoster" type="StaticBody3D" unique_id=1949218065]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0.03)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48000002, 0.03)
+mesh = SubResource("box_1")

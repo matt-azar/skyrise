@@ -1,0 +1,39 @@
+[gd_scene format=3]
+; built from b6dc6bb7ae89d5f8bbf6093a77a5a7e9 as 252ddba22633da6b9edf5180d90888a9
+
+[ext_resource type="Script" path="res://game/props/secret_lab/talks_fridge.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.74, 1.6, 0.05)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.05, 1.6, 0.6)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.74, 0.54, 0.6)
+
+[sub_resource type="BoxShape3D" id="box_4"]
+size = Vector3(0.74, 0.09, 0.6)
+
+[node name="LabTalksFridge" type="StaticBody3D" unique_id=1760331251]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.3)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.345, 0.8, -0.03)
+shape = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.345, 0.8, -0.03)
+shape = SubResource("box_2")
+
+[node name="Box4Shape" type="CollisionShape3D" parent="." unique_id=760532560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, -0.03)
+shape = SubResource("box_3")
+
+[node name="Box5Shape" type="CollisionShape3D" parent="." unique_id=799667953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5749999, -0.03)
+shape = SubResource("box_4")

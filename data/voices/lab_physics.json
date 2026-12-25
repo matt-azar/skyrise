@@ -1,0 +1,12 @@
+{
+  "lines": {
+    "seat": { "voice": "bf_emma", "effect": "radio", "text": "The lever controls the speed of the arm. Press the button each time a lamp lights." },
+    "four": { "voice": "bf_emma", "effect": "radio", "text": "Four G. Some loss of side vision is normal at this level. It clears when the arm slows down." },
+    "five": { "voice": "bf_emma", "effect": "radio", "text": "Five and a half G. This is the maximum speed of the arm." },
+    "down": { "voice": "bf_emma", "effect": "radio", "text": "The arm has stopped. Remain seated until any dizziness has passed." },
+    "sample": { "voice": "bf_emma", "effect": "speaker", "text": "The field is on. Raise the setting slowly. Each object has one setting at which it becomes weightless." },
+    "first": { "voice": "bf_emma", "effect": "speaker", "text": "The object is now weightless. Hold the setting and record it." },
+    "tape_1": { "voice": "bf_emma", "effect": "tape", "text": "Dr. Vail, March 3, 1949. The Article weighed eleven tons at nine this morning. At four fifteen the same scale read zero. The scale has been tested and is accurate." },
+    "tape_2": { "voice": "bf_emma", "effect": "tape", "text": "Dr. Vail, June 12, 1957. We tested eight objects with Sample 9. Seven of them follow the curve. My coffee mug became weightless at setting seventy-one. The curve predicts fifty." }
+  }
+}

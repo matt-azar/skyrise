@@ -1,0 +1,154 @@
+{
+ "lines": {
+  "pa_1": {
+   "voice": "af_sarah",
+   "text": "Return borrowed tools to the hangar crib at the end of each shift.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "pa_2": {
+   "voice": "af_sarah",
+   "text": "Film badges are collected on Fridays. Leave them in the airlock.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "pa_3": {
+   "voice": "af_sarah",
+   "text": "Coffee is available in the canteen.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "pa_field": {
+   "voice": "af_sarah",
+   "text": "The lifting field is on. Secure loose tools and stand clear of the Article.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "pa_field_off": {
+   "voice": "af_sarah",
+   "text": "The lifting field is off.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "pa_away": {
+   "voice": "af_sarah",
+   "text": "The Article has left the hangar. Keep the floor clear for its return.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "pa_back": {
+   "voice": "af_sarah",
+   "text": "The Article is back in the hangar.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "pa_alarm_on": {
+   "voice": "af_sarah",
+   "text": "This is a test of the alarm. No action is required.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "pa_alarm_off": {
+   "voice": "af_sarah",
+   "text": "The alarm test is complete.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "pa_cleared": {
+   "voice": "af_sarah",
+   "text": "All eight clearances are recorded. The bottom left drawer of Colonel Tull's desk is unlocked.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "pa_test": {
+   "voice": "af_sarah",
+   "text": "Speaker test. One, two, three, four.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "decon_begin": {
+   "voice": "af_sarah",
+   "text": "Please stand still on the grate.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "decon_turn": {
+   "voice": "af_sarah",
+   "text": "Please turn around.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "decon_end": {
+   "voice": "af_sarah",
+   "text": "The cycle is complete. You may step off.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "bell": {
+   "voice": "af_nicole",
+   "text": "The counter is closed. Please use the balance on the back bench and write the result in the ledger.",
+   "effect": "radio",
+   "speed": 1.0
+  },
+  "tull": {
+   "voice": "am_onyx",
+   "text": "This is Colonel Tull's office. The office is closed. Please leave messages with the front office on line six.",
+   "effect": "phone",
+   "speed": 0.98
+  },
+  "vail": {
+   "voice": "bf_emma",
+   "text": "Physics laboratory. The centrifuge must come to a full stop before anyone leaves the seat.",
+   "effect": "phone",
+   "speed": 0.98
+  },
+  "halasz": {
+   "voice": "bm_george",
+   "text": "Signals. The receiver runs day and night. Please do not switch it off.",
+   "effect": "phone",
+   "speed": 0.98
+  },
+  "okafor": {
+   "voice": "af_heart",
+   "text": "Life sciences. Specimen nine is fed once a day, at five o'clock.",
+   "effect": "phone",
+   "speed": 0.98
+  },
+  "rourke": {
+   "voice": "am_michael",
+   "text": "Hangar. Keep the floor clear while the bay doors are moving.",
+   "effect": "phone",
+   "speed": 0.98
+  },
+  "crane": {
+   "voice": "af_nicole",
+   "text": "Front office. Public hours are nine to five, Monday to Friday. Requests for weighing are made on Form Seven.",
+   "effect": "phone",
+   "speed": 0.98
+  },
+  "dell": {
+   "voice": "am_puck",
+   "text": "Canteen. Breakfast is at six, lunch at eleven thirty and supper at five thirty. Coffee is on the counter at all hours.",
+   "effect": "phone",
+   "speed": 0.98
+  },
+  "time": {
+   "voice": "af_sarah",
+   "text": "The time service is not available. Please use the clocks in the east passage.",
+   "effect": "phone",
+   "speed": 0.98
+  },
+  "line_9": {
+   "voice": "af_sarah",
+   "text": "This number is not in service.",
+   "effect": "phone",
+   "speed": 0.98
+  },
+  "call": {
+   "voice": "af_sarah",
+   "text": "This is an automatic test of the telephone lines. Please hang up.",
+   "effect": "phone",
+   "speed": 0.98
+  }
+ }
+}

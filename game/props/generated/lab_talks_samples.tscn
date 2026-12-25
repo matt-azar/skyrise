@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from bb681587e707a5082a46476cc2573972 as 18d068324cee56550ed41a33f1a5dc1c
+
+[ext_resource type="Script" path="res://game/props/secret_lab/talks_samples.gd" id="ext_1"]
+
+[node name="LabTalksSamples" type="StaticBody3D" unique_id=1205449655]
+script = ExtResource("ext_1")
