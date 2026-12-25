@@ -6,6 +6,10 @@
 #                                  length and longest frame of each ride. Also takes
 #                                  "all". SKYRISE_HEADLESS=1 needs no graphics card.
 #                                  SKYRISE_AT_ONCE=1 changes floors as the basement's stairs do.
+#   scripts/bench --startup [LEVEL]  Starts the game on a level, first with no shaders kept from
+#                                  before, as after an update, then twice more as on any other
+#                                  day. Reports when the first picture came, when the player
+#                                  could move, and the long frames while they look around.
 #   scripts/bench --loads          Rides to every floor and lists in data/loads.json what
 #                                  its props load as they come in, and in data/looks.tres
 #                                  the kinds of materials they make, so that the elevator
@@ -57,6 +61,19 @@ if [[ "${1:-}" == --loads ]]; then
 			print "\n}"
 		}' >"$root/out/loads.json"
 	mv "$root/out/loads.json" "$root/data/loads.json"
+	exit
+fi
+if [[ "${1:-}" == --startup ]]; then
+	# Shaders of its own, both Godot's and the driver's, so that the first start is a first one.
+	fresh="$(mktemp -d)"
+	trap 'rm -rf -- "$fresh"' EXIT
+	export XDG_DATA_HOME="$fresh/data" MESA_SHADER_CACHE_DIR="$fresh/mesa" __GL_SHADER_DISK_CACHE_PATH="$fresh/nvidia"
+	mkdir -p "$XDG_DATA_HOME" "$MESA_SHADER_CACHE_DIR" "$__GL_SHADER_DISK_CACHE_PATH"
+	run=("$godot" --path "$root" --resolution "${SKYRISE_SIZE:-1920x1080}" ${SKYRISE_GPU:+--gpu-index "$SKYRISE_GPU"})
+	for try in first second third; do
+		echo "$try start, load average $(cut -d' ' -f1 /proc/loadavg)"
+		"$root/scripts/offscreen" "${run[@]}" -- --new --level="${2:-1}" --startup ${3:-} | grep -E '^startup|ERROR|WARNING' || true
+	done
 	exit
 fi
 if [[ "${1:-}" == --rides ]]; then
