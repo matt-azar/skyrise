@@ -4212,5 +4212,34 @@
     "res://art/sounds/elevator_ding.ogg",
     "res://art/sounds/elevator_doors.ogg",
     "res://art/sounds/jazz_bar_slip.ogg"
+  ],
+  "purgatorio_1": [
+    "res://art/models/finale_rock/purgatorio_hand.glb",
+    "res://art/models/finale_rock/p80_things.glb"
+  ],
+  "purgatorio_2": [
+    "res://art/models/finale_rock/purgatorio_hand.glb"
+  ],
+  "purgatorio_3": [
+    "res://art/models/finale_rock/purgatorio_hand.glb",
+    "res://art/models/p82_olive/p82_olive.glb"
+  ],
+  "purgatorio_4": [
+    "res://art/models/finale_rock/purgatorio_hand.glb"
+  ],
+  "purgatorio_5": [
+    "res://art/models/finale_rock/purgatorio_hand.glb"
+  ],
+  "purgatorio_6": [
+    "res://art/models/finale_rock/purgatorio_hand.glb"
+  ],
+  "purgatorio_7": [
+    "res://art/models/finale_rock/purgatorio_hand.glb"
+  ],
+  "paradiso_4": [
+    "res://game/props/document.tscn"
+  ],
+  "paradiso_9": [
+    "res://game/props/generated/hotel_armchair_red.tscn"
   ]
 }
