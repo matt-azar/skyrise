@@ -25,7 +25,7 @@
     {"id": "pantry", "name": "Pantry", "storey": 1, "at": [8.45, 2.8, 0.85], "aim": [10.0, 1.1, -1.85]},
     {"id": "conservatory", "name": "Conservatory", "storey": 1, "at": [19.55, 3.7, 5.45], "aim": [16.0, 1.1, 10.0]},
     {"id": "dining", "name": "Dining room", "storey": 1, "at": [4.45, 3.5, 7.95], "aim": [8.0, 1.1, 11.25]},
-    {"id": "scaffold", "name": "Scaffold", "storey": 2, "at": [-11.55, 3.75, 7.05], "aim": [0.0, 1.1, 4.4]},
+    {"id": "scaffold", "name": "Scaffold", "storey": 2, "look": "wall", "yaw": 90.0, "at": [-11.92, 3.3, 1.75], "aim": [0.0, 1.1, 4.4]},
     {"id": "gallery", "name": "Gallery", "storey": 2, "at": [-3.55, 3.3, 7.95], "aim": [0.0, 1.1, 11.25]},
     {"id": "mistress", "name": "Mistress's room", "storey": 2, "at": [-11.55, 3.3, 7.95], "aim": [-8.0, 1.1, 11.25]},
     {"id": "nursery", "name": "Nursery", "storey": 2, "at": [-19.55, 3.3, 14.55], "aim": [-16.0, 1.1, 10.0]},
@@ -41,7 +41,7 @@
     {"id": "dolls", "name": "Doll room", "storey": 2, "at": [19.55, 3.3, 5.45], "aim": [16.0, 1.1, 10.0]},
     {"id": "guest", "name": "Guest room", "storey": 2, "at": [11.55, 3.3, 7.95], "aim": [8.0, 1.1, 11.25]},
     {"id": "attic", "name": "Attic", "storey": 3, "at": [11.55, 3.3, 8.55], "aim": [0.0, 1.1, 5.15]},
-    {"id": "attic_east", "name": "Attic, east", "storey": 3, "at": [11.55, 3.3, -4.55], "aim": [10.0, 1.1, -1.85]},
+    {"id": "attic_east", "name": "Attic, east", "storey": 3, "at": [11.55, 3.3, 0.85], "aim": [10.0, 1.1, -1.85]},
     {"id": "studio", "name": "Studio", "storey": 3, "at": [-19.55, 3.3, 14.55], "aim": [-16.0, 1.1, 8.15]},
     {"id": "belfry", "name": "Belfry", "storey": 3, "at": [11.55, 3.6, 9.45], "aim": [0.0, 1.1, 12.0]},
     {"id": "theater", "name": "Theater", "storey": 3, "at": [12.45, 3.3, 1.75], "aim": [16.0, 1.1, 8.15]}

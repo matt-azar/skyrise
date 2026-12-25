@@ -6,7 +6,7 @@
     {"id": "noodles", "name": "Noodle stall", "at": [-19.55, 3.2, 0.85], "aim": [-17.0, 1.1, -1.85]},
     {"id": "pizza", "name": "Pizza stall", "at": [-13.55, 3.2, 0.85], "aim": [-11.0, 1.1, -1.85]},
     {"id": "burgers", "name": "Burger stall", "at": [13.55, 3.2, 0.85], "aim": [11.0, 1.1, -1.85]},
-    {"id": "sweets", "name": "Sweets stall", "at": [19.55, 3.2, 0.85], "aim": [17.0, 1.1, -1.85]},
+    {"id": "sweets", "name": "Sweets stall", "at": [19.55, 3.2, -4.55], "aim": [17.0, 1.1, -1.85]},
     {"id": "kitchen", "name": "Kitchen", "at": [-11.45, 3.0, -5.45], "aim": [-15.5, 1.1, -10.0]},
     {"id": "party_room", "name": "Party room", "at": [-10.55, 3.0, -14.55], "aim": [-7.5, 1.1, -10.0]},
     {"id": "staff", "name": "Staff room", "at": [-3.55, 3.0, -14.55], "aim": [-1.0, 1.1, -10.0]},
