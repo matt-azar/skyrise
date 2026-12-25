@@ -5906,3 +5906,18 @@ art/sounds/loop_b10_company.ogg,"A soft chord of open fifths, made by tools/audi
 art/models/finale_rock/b10_*.glb,"The land, castle and boat of B10, carved by tools/finale/land/b10.py",Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/gate_paradiso.glb,The gate between the heavens. Made by tools/finale/land/gates.py,Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/slab_paradiso.glb,The slab in it. Made by tools/finale/land/gates.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d90_bell.ogg,"A bell, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_catch.ogg,"A lamp that catches fire, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_drop.ogg,"A drop in a basin, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_light.ogg,"A taper that lights a lamp, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_ratchet.ogg,"Small wheels that run down, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_strike_1.ogg,"The great clock strikes, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_strike_2.ogg,"The great clock strikes, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_strike_3.ogg,"The great clock strikes, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_strike_4.ogg,"The great clock strikes, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_take.ogg,"A taper that is taken, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_tooth.ogg,"A great wheel that goes on by a tooth, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d90_clock.ogg,"A great clock that runs, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/d90_clock.glb,"The great clock of 90 with its lamps, carved by tools/finale/land/d90.py",Made for Skyrise,Skyrise,Own work
+art/pictures/finale_d90/*,"The letters and signs of 90, and what its gold mirrors, drawn by tools/finale/d90_signs.py",Made for Skyrise,Skyrise,Own work
+data/documents/finale_d90.json,"Boethius, The Consolation of Philosophy, Book II, Song VIII, translated by H. R. James 1897",https://www.gutenberg.org/ebooks/14328,"Boethius, H. R. James",Public domain

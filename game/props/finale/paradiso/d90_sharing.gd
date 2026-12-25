@@ -10,11 +10,13 @@ const HELD := Vector3(0.27, -0.27, -0.62)
 const FLAME_AT := Vector3(0, 0.30, 0)
 const SPARKS := 30 ## In each leap.
 const LEAPS := 6 ## At once.
+const BACK := Vector3(0, 1.85, 36.5) ## Where whoever falls stands again.
 const REST := 1.5 ## Seconds between the last lamp and the clock.
 const STARTING := 15.0 ## Seconds until the way is open.
+const TICKING := -13.0 ## How loud the running clock is.
 const STRIKES: Array[float] = [0.0, 2.0, 4.0, 6.0, 8.0, 10.0, 12.0]
 
-const DIM := {"above": [Color("#3a4c8c"), 0.50], "below": [Color("#5a3a20"), 0.30], "key_a": [Color("#ffc983"), 0.25], "key_b": [Color("#ffb45c"), 0.35]}
+const DIM := {"above": [Color("#3a4c8c"), 0.58], "below": [Color("#5a3a20"), 0.36], "key_a": [Color("#ffc983"), 0.31], "key_b": [Color("#ffb45c"), 0.42]}
 const BRIGHT := {"above": [Color("#a9a4a8"), 0.42], "below": [Color("#d08a3c"), 0.34], "key_a": [Color("#ffd694"), 0.60], "key_b": [Color("#ffb860"), 0.55]}
 
 var carried := false
@@ -32,6 +34,8 @@ var _started := -1.0 # Since the clock began.
 var _struck := 0
 var _flare := PackedFloat32Array()
 var _ripple := 0.0
+var _from := Vector3.ZERO # Where the ripple began.
+var _ticking: AudioStreamPlayer3D
 
 
 func _build() -> void:
@@ -55,9 +59,8 @@ func _build() -> void:
 	_clear_sparks()
 	add_child(FinaleMotes.new())
 	loop("loop_finale_paradiso", Vector3(0, 6, 0), -14.0, 90.0).play()
+	_ticking = loop("loop_d90_clock", D90Hall.DOOR, -60.0, 90.0)
 	_shine(0.0)
-	if OS.has_environment("D90"):
-		_peek.call_deferred(float(OS.get_environment("D90")))
 
 
 func _show_done() -> void:
@@ -75,6 +78,15 @@ func _show_done() -> void:
 	_allow_lamps(false)
 	_shine(1.0)
 	_started = STARTING + 10.0
+	_ticking.volume_db = TICKING
+	_ticking.play()
+
+
+## Whoever gets out of the hall or under its floor is put back before the gate.
+func _physics_process(_delta: float) -> void:
+	var at := player_at()
+	if at.y < -4.0 and not Finale.of(self).crossing:
+		player().place(to_global(BACK), 0.0, 0.0)
 
 
 ## Where the player should turn: to the flame, then to the nearest lamp.
@@ -147,9 +159,6 @@ func _process(delta: float) -> void:
 		_run_clock(before, _started)
 
 
-var _from := Vector3.ZERO
-
-
 ## A ring of light that runs outward from a place in the world.
 func ripple(from: Vector3) -> void:
 	_from = from
@@ -202,6 +211,9 @@ func _run_clock(before: float, now: float) -> void:
 		_strike(_struck)
 	var ease_ := func(from: float, to: float) -> float: return smoothstep(from, to, now)
 	hall.going = ease_.call(0.2, 6.0) * (1.0 + 2.2 * (1.0 - ease_.call(6.0, 16.0)))
+	if not _ticking.playing:
+		_ticking.play()
+	_ticking.volume_db = linear_to_db(maxf(ease_.call(0.5, 6.0), 0.001)) + TICKING
 	hall.wave = 70.0 * pow(clampf(now / 9.0, 0.0, 1.0), 1.4) + 30.0 * ease_.call(8.0, 12.0)
 	hall.tell(&"wave", hall.wave)
 	hall.crowns.z = lerpf(D90Hall.BOWL[0], D90Hall.RISEN[0], ease_.call(0.8, 6.0))
@@ -241,7 +253,7 @@ func _shine(amount: float) -> void:
 	if ground.air != null:
 		ground.air.fog_light_color = Color("#1a2450").lerp(Color("#b98848"), amount)
 		ground.air.fog_light_energy = lerpf(0.5, 0.55, amount)
-		ground.air.fog_density = lerpf(0.006, 0.0035, amount)
+		ground.air.fog_density = lerpf(0.006, 0.0016, amount)
 
 
 func _throw(slot: int, from: Vector3, to: Vector3, part_: float) -> void:
@@ -359,11 +371,3 @@ func _hold_taper(delta: float) -> void:
 func flame_at() -> Vector3:
 	return _taper.to_global(FLAME_AT)
 
-
-func _peek(seconds: float) -> void:
-	carried = true
-	light(6)
-	carried = false
-	for k: int in int(seconds * 30.0):
-		_process(1.0 / 30.0)
-	set_process(false)

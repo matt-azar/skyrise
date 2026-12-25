@@ -185,7 +185,7 @@ void fragment() {
 		vec2 dx = dFdx(UV);
 		vec2 dy = dFdy(UV);
 		if (own.z > 0.5) { // This copy has a sign of its own.
-			float id = own.z - 1.0;
+			float id = round(own.z) - 1.0;
 			cell = vec2(mod(id, 8.0), floor(id / 8.0));
 		}
 		vec2 middle = (p - 0.5) * 1.28;
@@ -216,10 +216,9 @@ void fragment() {
 		color = mix(color, METAL * 1.1, inside);
 		metal = inside;
 	} else if (ornament == 6) { // A name.
-		float id = own.z - 1.0;
+		float id = round(own.z) - 1.0;
 		vec2 on = vec2((mod(id, 4.0) + UV.x) * 0.25, 0.75 + (floor(id / 4.0) + clamp(UV.y, 0.03, 0.97)) / 32.0);
-		float e = length(fwidth(UV)) * 500.0;
-		ink = smoothstep(-0.12, 0.12, (texture(signs, on).r - 0.45) / max(1.0, e * 0.25));
+		ink = smoothstep(0.32, 0.56, texture(signs, on).r);
 		filled = vec3(0.05, 0.03, 0.03);
 		color = vec3(0.90, 0.85, 0.75);
 	} else if (ornament == 7) { // Fine rays, pressed into the leaf.
@@ -235,7 +234,7 @@ void fragment() {
 	sent += made * mix(0.05, 0.5, day) * open * (1.0 - ink * 0.6);
 	if (kind == 5) { // Light stands in crystal and alabaster.
 		float bright;
-		int id = int(own.z) - 1;
+		int id = int(round(own.z)) - 1;
 		bright = own.z > 0.5 ? burning[clamp(id, 0, 23)] : 0.12;
 		sent += color * vec3(1.0, 0.68, 0.32) * bright * (0.6 + 1.1 * pow(1.0 - clamp(abs(dot(n, view)), 0.0, 1.0), 1.5));
 	}

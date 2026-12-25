@@ -283,9 +283,9 @@ if __name__ == "__main__":
         k = 3
         canvas = Image.new("L", (1024 * k, 128 * k), 0)
         size = 92 * k
-        while ImageFont.truetype(FONT % "garamond", size).getlength(name.upper()) > 960 * k:
+        while ImageFont.truetype(FONT % "garamond", size).getlength(name.upper()) > 940 * k:
             size -= 2
-        ImageDraw.Draw(canvas).text((512 * k, 66 * k), name.upper(), 255, ImageFont.truetype(FONT % "garamond", size), anchor="mm", stroke_width=2)
+        ImageDraw.Draw(canvas).text((512 * k, 66 * k), name.upper(), 255, ImageFont.truetype(FONT % "garamond", size), anchor="mm", stroke_width=9)
         gray = distances(np.array(canvas) > 127, 8 * k)
         small = np.array(Image.fromarray((gray * 255).astype(np.uint8)).resize((1024, 128), Image.LANCZOS))
         y = 3072 + i // 4 * 128

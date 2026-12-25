@@ -452,7 +452,7 @@ def bay(kind):
         deep = 4.6
         # Deep reveals, a dark blue back, and a low rail before the works.
         line = [(HALF, 0.0), *[(HALF * math.cos(b), UPTO + RISE * math.sin(b)) for b in np.linspace(0, math.pi, 24)], (-HALF, 0.0)]
-        made.grid([[(x, y, -0.25) for x, y in line], [(x * 1.12, y * 1.03, -deep) for x, y in line]], m("lapis", "stars"), uv=[(d, z) for z in (0, deep) for d in np.linspace(0, 19, len(line))], flip=True)
+        made.grid([[(x, y, -0.25) for x, y in line], [(x * 1.12, y * 1.03, -deep) for x, y in line]], m("lapis", "stars"), uv=[(d, z) for z in (0, deep) for d in np.concatenate([[0], np.cumsum(np.hypot(*np.diff(np.array(line), axis=0).T))])], flip=True)
         beveled(made, rect(-HALF * 1.2, -0.1, HALF * 1.2, 10.2), -deep - 0.1, -deep, m("lapis", "stars"), 0.01, back=False)
         for z in (-1.6, -3.1):
             made.tube([(x * (1 + 0.12 * -z / deep) * 0.985, y * (1 + 0.03 * -z / deep) * 0.99, z) for x, y in line], 0.09, m("gold"), 8, caps=False)
@@ -601,7 +601,7 @@ def lamp(kind):
     own = Mesh()
     beveled(own, rect(-0.44, 0.30, 0.44, 0.56), 0, 0.10, g, 0.02)
     beveled(own, rect(-0.41, 0.325, 0.41, 0.535), 0.10, 0.106, m("white"), 0.003, back=False)
-    own.add(m("dark", "name"), [(-0.40, 0.38, 0.108), (0.40, 0.38, 0.108), (0.40, 0.48, 0.108), (-0.40, 0.48, 0.108)], [(0, 1, 2), (0, 2, 3)], np.tile([0, 0, 1], (4, 1)), [(0, 1), (1, 1), (1, 0), (0, 0)])
+    own.add(m("dark", "name"), [(-0.40, 0.38, 0.114), (0.40, 0.38, 0.114), (0.40, 0.48, 0.114), (-0.40, 0.48, 0.114)], [(0, 1, 2), (0, 2, 3)], np.tile([0, 0, 1], (4, 1)), [(0, 1), (1, 1), (1, 0), (0, 0)])
     beveled(own, Point(0, 0.86).buffer(0.29, 12), 0, 0.07, g, 0.02)
     disc(own, 0.245, 0.075, m("lapis" if kind == 0 else "red", "sign"), 0, (0, 0.86), steps=32)
     hoop_at(own, 0, 0.86, 0.262, 0.02, 0.07, g, 32)
