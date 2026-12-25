@@ -37,7 +37,10 @@ func _init() -> void:
 	add_child(_table)
 	_card = LibMapsCard.new()
 	add_child(_card)
-	set_process(false)
+
+
+func _ready() -> void:
+	set_process(false) # Here, because Godot turns it on just before.
 
 
 func serve(station: PropStation) -> void:

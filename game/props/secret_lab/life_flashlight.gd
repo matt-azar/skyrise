@@ -30,7 +30,10 @@ func _init() -> void:
 	_light.position = Vector3(0, 0.032, -0.1)
 	_light.hide()
 	add_child(_light)
-	set_process(false)
+
+
+func _ready() -> void:
+	set_process(false) # Here, because Godot turns it on just before.
 
 
 static func body_mesh() -> ArrayMesh:
