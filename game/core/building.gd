@@ -5,7 +5,17 @@ const PATH := "res://data/building.json"
 ## How the second line of a generated scene starts. See SceneStamp.
 const STAMP := "; built from "
 
+## Closes with the finale: its levels take the penthouse's place.
+const REPLACED := "penthouse"
+
+## Whether the finale is part of the building. Until it is finished, only with `./play --finale`.
+static var with_finale := Args.has("finale"):
+	set(on):
+		with_finale = on
+		_by_level.clear()
+
 static var _data: Dictionary = {}
+static var _by_level: Dictionary[int, Dictionary] = {}
 
 
 static func data() -> Dictionary:
@@ -34,6 +44,16 @@ static func moved() -> Array[Dictionary]:
 static func stops() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	result.assign(data().stops)
+	if with_finale:
+		return result.filter(func(stop: Dictionary) -> bool: return stop.floor != REPLACED)
+	return result
+
+
+## The levels of the finale, in the order they are walked. The main elevator serves
+## few of them, and only at times. See Finale.served().
+static func finale() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	result.assign(data().finale)
 	return result
 
 
@@ -42,12 +62,12 @@ static func stops_above_ground() -> Array[Dictionary]:
 	return stops().filter(func(stop: Dictionary) -> bool: return int(stop.level) > 0)
 
 
-## The stop at a level, or an empty dictionary.
+## The stop at a level, or an empty dictionary. Also finds the finale's levels.
 static func stop_at(level: int) -> Dictionary:
-	for stop: Dictionary in stops():
-		if int(stop.level) == level:
-			return stop
-	return {}
+	if _by_level.is_empty():
+		for stop: Dictionary in stops() + finale():
+			_by_level.get_or_add(int(stop.level), stop) # The penthouse comes before the finale.
+	return _by_level.get(level, {})
 
 
 ## What signs call a level: L, 12 or B3.
@@ -66,7 +86,7 @@ static func base_of(level: int) -> int:
 ## gives the first of them.
 static func storeys(floor_id: String) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
-	for stop: Dictionary in stops():
+	for stop: Dictionary in stops() + finale():
 		if stop.floor == floor_id and int(stop.get("storey", 0)) == result.size():
 			result.append(stop)
 	return result
@@ -83,6 +103,9 @@ static func lift(floor_id: String, storey: int) -> float:
 ## Height of a level's floor above the street, in metres. Level 1 is the lobby,
 ## there is no level 0, and level -1 is the first basement.
 static func elevation(level: int) -> float:
+	var known := stop_at(level)
+	if known.has("up"):
+		return float(known.up)
 	if level < 0:
 		return level * float(data().storey_height)
 	if level <= 1:

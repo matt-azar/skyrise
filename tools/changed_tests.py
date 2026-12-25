@@ -67,6 +67,9 @@ def owner(path: str, names: dict[str, str]) -> str | None:
 
 def main() -> None:
     names = {floor.name: floor.name for floor in (ROOT / "floors").iterdir() if floor.is_dir()}
+    # The finale is many floors, with one file of tests for each of its three sets.
+    for name in [name for name in names if re.fullmatch(r"(inferno|purgatorio|paradiso)_\d", name)]:
+        names[name] = names[name.split("_")[0]] = name.split("_")[0]
     for floor, others in OTHER_NAMES.items():
         names.update(dict.fromkeys(others, floor))
     texts = set(ALWAYS)
@@ -75,6 +78,9 @@ def main() -> None:
             continue
         if path in LISTS:
             texts |= {"every_stop_is_reachable", "every_seat"}
+            continue
+        if re.match(r"^(game|tools|data|art/\w+)/finale|^tests/finale_suite", path) and not re.search("inferno|purgatorio|paradiso", path):
+            texts |= {"_finale", "_inferno", "_purgatorio", "_paradiso"}
             continue
         floor = owner(path, names)
         if floor is None and re.match(r"^tests/test_\w+\.gd$", path) and path != "tests/test_suite.gd":

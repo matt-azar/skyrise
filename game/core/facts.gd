@@ -2,7 +2,8 @@ extends Node
 ## Story memory. Holds tagged facts and announces events.
 ##
 ## Story content may read and add to this. Nothing in the building may wait on
-## it: every floor, elevator stop and activity works with no facts at all.
+## it: every floor, elevator stop and activity works with no facts at all. Only the
+## finale is an exception, where the player has to finish each level (see Finale).
 
 ## Known events: floor_entered, item_read, device_used.
 signal event(name: StringName, data: Dictionary)

@@ -26,6 +26,13 @@ var level := 1
 ## Where a ride is heading, or 0 when still.
 var destination := 0
 
+## Keeps the doors shut, whoever calls. The finale does this behind the player.
+var held := false:
+	set(on):
+		held = on
+		if on:
+			close_doors()
+
 var _door_width: float = Building.data().elevator.door_width
 var _door_height: float = Building.data().elevator.door_height
 var _opening := 0.0
@@ -90,7 +97,7 @@ func is_shut() -> bool:
 
 
 func open_doors() -> void:
-	if destination == 0:
+	if destination == 0 and not held:
 		_wanted = 1.0
 		_idle = 0.0
 
@@ -111,8 +118,22 @@ func passenger_in_doorway() -> bool:
 			and absf(at.y) < 1.0
 
 
+## Offers only one level, with one large button, or every stop again with 0.
+func offer_only(only_level: int) -> void:
+	_panel.offer_only(only_level)
+
+
+## Takes the rig out of a level that has no elevator. `place_at` brings it back.
+func put_away() -> void:
+	visible = false
+	process_mode = PROCESS_MODE_DISABLED
+	position.y = Building.elevation(level) - 60.0
+
+
 ## Puts the rig at a level without a ride.
 func place_at(new_level: int) -> void:
+	visible = true
+	process_mode = PROCESS_MODE_INHERIT
 	level = new_level
 	position.y = Building.elevation(level)
 	_update_signs(level)
@@ -192,6 +213,8 @@ func _prepare(new_level: int) -> void:
 
 func _travel(from: int, to: int, with_player := true) -> void:
 	var seconds := clampf(3.0 + absi(to - from) * 0.15, 4.0, LONGEST_RIDE)
+	if Finale.is_ascent(from, to):
+		seconds = Finale.ASCENT_SECONDS
 	var elapsed := 0.0
 	while elapsed < seconds or _is_preparing:
 		await get_tree().process_frame

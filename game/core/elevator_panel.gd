@@ -14,6 +14,7 @@ const COLUMNS := 4
 const APART := 0.86 ## From the middle of the door to the middle of a panel.
 const TYPING_SECONDS := 1.4
 const LONGEST := 3
+const REACH := Vector3(0.078, 0.078, 0.04) ## How large a button is to the player's aim.
 
 const BRASS := "hotel_gold"
 const ONYX := "#15110e r0.16 m0.25"
@@ -33,6 +34,9 @@ var _wait := 0.0
 var _level := 1
 var _ring: Mesh
 var _face: Mesh
+var _only := 0
+var _made: Array[Node] = [] # All of the panel with the stops, which is built again when they change.
+var _single: Node3D
 
 
 func _ready() -> void:
@@ -46,6 +50,42 @@ func _ready() -> void:
 	_build_question()
 	show_level(_level)
 	Visited.whenever(self, _show_names)
+
+
+## The stops changed, because the finale opened or ended.
+func rebuild() -> void:
+	for node: Node in _made:
+		remove_child(node)
+		node.queue_free()
+	_numbers.clear()
+	_halos.clear()
+	_build_stops()
+	_show_names()
+
+
+## One large button instead of all the others, for an elevator with one stop. 0 brings
+## the others back.
+func offer_only(level: int) -> void:
+	if level == _only:
+		return
+	_only = level
+	_typed = ""
+	set_process(false)
+	for node: Node in get_children():
+		if node is Node3D and node != _single:
+			(node as Node3D).visible = level == 0
+			node.process_mode = PROCESS_MODE_INHERIT if level == 0 else PROCESS_MODE_DISABLED
+	if _single != null:
+		_single.queue_free()
+		_single = null
+	if level == 0:
+		return
+	_single = pivot(Vector3.ZERO)
+	_single.name = "Single"
+	_plate(Vector3(APART, 1.3, 0), Vector2(0.2, 0.34), _single)
+	var button := _button(Building.label_of(level), "Go up" if level > 1 else "Go to the lobby", Vector3(APART, 1.3, 0.006), 2.0,
+			func() -> void: chosen.emit(level), Vector3(0.18, 0.18, 0.04), _single)
+	button.name = "Stop%d" % level
 
 
 ## Lights a stop's button while the elevator is on its way there.
@@ -80,7 +120,7 @@ func _show_names() -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
-	if not key.pressed or key.echo or not may_type.call():
+	if not key.pressed or key.echo or _only != 0 or not may_type.call():
 		return
 	var code := key.physical_keycode
 	if code >= KEY_0 and code <= KEY_9:
@@ -144,7 +184,7 @@ func go_somewhere_new() -> void:
 ## however many storeys it has. Once all are visited it is a level not yet seen,
 ## and after those any other floor than the one at `level`.
 static func somewhere_new(level: int) -> Dictionary:
-	var stops := Building.stops()
+	var stops := Finale.served()
 	var left := stops.filter(func(stop: Dictionary) -> bool: return not Visited.has_floor(stop.floor))
 	if left.is_empty():
 		left = stops.filter(func(stop: Dictionary) -> bool: return not Visited.has(int(stop.level)))
@@ -159,7 +199,7 @@ static func somewhere_new(level: int) -> Dictionary:
 
 ## The stop somebody means by what they typed, or an empty dictionary.
 static func find(typed: String) -> Dictionary:
-	for stop: Dictionary in Building.stops():
+	for stop: Dictionary in Finale.served():
 		if typed == String(stop.label).to_upper() or typed == str(int(stop.level)) \
 				or (typed.begins_with("B") and int(stop.level) <= 0 and typed.substr(1) == str(absi(int(stop.level)))):
 			return stop
@@ -191,7 +231,8 @@ func _tell(text: String) -> void:
 
 ## Stops fill rows of four from the bottom, as many as the panel has room for.
 func _build_stops() -> void:
-	var stops := Building.stops()
+	var before := get_child_count()
+	var stops := Finale.served()
 	var rows := ceili(stops.size() / float(COLUMNS))
 	var step := minf(0.092, 1.08 / maxi(rows - 1, 1))
 	var foot := 1.0
@@ -215,6 +256,7 @@ func _build_stops() -> void:
 	var close := _button("", "Close doors", Vector3(APART + 0.07, 0.86, 0.006), 1.1, func() -> void: doors_wanted.emit(false))
 	close.name = "CloseButton"
 	_arrows(close, -1.0)
+	_made = get_children().slice(before)
 
 
 func _build_question() -> void:
@@ -248,20 +290,20 @@ func _build_question() -> void:
 	mark.visibility_range_end = 5.0
 
 
-func _plate(at: Vector3, size: Vector2) -> void:
-	part(Blocks.rounded_mesh(Vector3(size.x + 0.012, size.y + 0.012, 0.006), 0.0028, BRASS), at + Vector3(0, 0, 0.001))
-	part(Blocks.rounded_mesh(Vector3(size.x, size.y, 0.008), 0.003, "#3a2c20 r0.34 m0.75"), at + Vector3(0, 0, 0.002))
+func _plate(at: Vector3, size: Vector2, parent: Node3D = self) -> void:
+	part(Blocks.rounded_mesh(Vector3(size.x + 0.012, size.y + 0.012, 0.006), 0.0028, BRASS), at + Vector3(0, 0, 0.001), parent)
+	part(Blocks.rounded_mesh(Vector3(size.x, size.y, 0.008), 0.003, "#3a2c20 r0.34 m0.75"), at + Vector3(0, 0, 0.002), parent)
 
 
-func _engrave(text: String, height: float, at: Vector3, font: String) -> void:
-	words(text, height, at, Color("#d9b06a"), font).visibility_range_end = 5.0
+func _engrave(text: String, height: float, at: Vector3, font: String, parent: Node3D = self) -> void:
+	words(text, height, at, Color("#d9b06a"), font, parent).visibility_range_end = 5.0
 
 
 ## `reach` is how large it is to the player's aim. Rows close together need it flat, or a row hides the one below.
-func _button(text: String, prompt: String, at: Vector3, size: float, action: Callable, reach := Vector3(0.078, 0.078, 0.04)) -> Interactable:
+func _button(text: String, prompt: String, at: Vector3, size: float, action: Callable, reach := REACH, parent: Node3D = self) -> Interactable:
 	var button := handle(prompt, reach, at, func(_player: Player) -> void:
 		sound("button", at, -14.0)
-		action.call())
+		action.call(), parent)
 	var cap := pivot(Vector3.ZERO, button)
 	cap.name = "Cap"
 	cap.scale = Vector3.ONE * size

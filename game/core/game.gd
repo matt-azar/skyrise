@@ -42,6 +42,7 @@ func _ready() -> void:
 	floors.floor_entered.connect(_on_floor_entered)
 	floors.coming.connect(_on_floor_coming) # Before its props, which may change the sky.
 	elevator.arrived.connect(func(_level: int) -> void: store())
+	add_child(Finale.new())
 	player.frozen = true
 	await _start()
 	if _is_closing:
@@ -67,6 +68,8 @@ func _ready() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		if dev_mode():
 			_add_tool("dev_notes")
+			if Building.with_finale:
+				_add_tool("finale_steps")
 	ready_to_play.emit()
 
 
@@ -185,10 +188,13 @@ func _add_tool(id: String) -> void:
 
 func _start() -> void:
 	if not Args.has("new"):
-		Save.read()
+		if not Save.read() and Args.has("finale"):
+			Finale.borrow_visits()
 	var start: Dictionary = Building.data().start
 	var saved := Save.section("player")
 	var level := int(Args.value("level", str(int(saved.get("level", start.level)))))
+	if Args.has("finale") and not Args.has("level") and saved.is_empty() and Game.dev_mode() and not Args.has("save-dir"):
+		level = Finale.FIRST # Somebody trying out the finale.
 	if Building.stop_at(level).is_empty():
 		level = int(start.level)
 	var is_seen := DisplayServer.get_name() != "headless" and not is_automated()

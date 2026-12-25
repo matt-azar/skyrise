@@ -9,7 +9,7 @@ Step-by-step instructions for common jobs are skills in `.claude/skills/`: `clou
 - **This repository is public.** Only assets that may be redistributed (CC0, or fonts under an open licence) and our own work go in it. Add a line to `docs/assets.csv` in the same commit as any asset. Never add Fab, Megascans or other restricted files.
 - Matt plays and approves each milestone before the next one starts.
 - The target is dellpc: GTX 1660 Ti (6 GB, no ray tracing hardware), Core i7-9750H. High must hold 60 fps at 1080p.
-- Story can add things. It must never block a floor, an elevator stop or an activity.
+- Story can add things. It must never block a floor, an elevator stop or an activity. Only the finale does (see The Divine Comedy), because Matt asked for it.
 - Posters are real vintage ones wherever a public domain one fits (Matt asked for this). `tools/assets/vintage_posters.py` fetches them and puts them into the floors' pictures; run it again after any tool that redraws one of those pictures. A poster is invented only when it belongs to a floor's own story. Other brands and games are invented.
 - Player text uses American English and stays short.
 - Writing in the game is direct and minimalist, in full sentences. Matt's words: "Avoid the constant sentence fragments that aim to mimic a "casual" writing/conversation style. Make all writing direct and minimalist. Let the intrigue come from the situation, not the writing. "Show dont tell"". This covers everything read or heard: documents, voices, signs, prompts, mail and magazines.
@@ -327,6 +327,15 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - Windows are painted by `tools/cathedral/glass_windows.py`. Then run `glass_workshop.py light` and `tools/assets/compress.py art/pictures/cathedral_glass`, and set `shop/easel_kept.png.import` back to uncompressed without mipmaps.
 - The choir's stalls and desk are also listed in `PLACES` in `choir_desk.gd`.
 - The Bible's text comes from `tools/cathedral/bible_text.py`. It opens in the library's reader, `game/props/lib/`. When that sets pages differently, raise `LibPages.VERSION` and run `tools/cathedral/bible_pages.gd`.
+
+## The Divine Comedy
+
+- The end of the game, 25 floors: `inferno_1` to `_9` (B10 to B18), `purgatorio_1` to `_7` (80 to 86) and `paradiso_1` to `_9` (87 to 95). Read `docs/divine_comedy.md` before changing it: it has the look, the rules for an act and what each level is.
+- Until it is finished it is only in the building with `./play --finale` (`Building.with_finale`), and the penthouse is on 80 and 81. Its levels are under `"finale"` in `data/building.json`, not `"stops"`.
+- `python3 tools/floors/inferno.py`, `purgatorio.py` and `paradiso.py` write the floors, with `finale_kit.py`. Edit those, not the JSON, then run `scripts/generate`. Scripts are in `game/props/finale/<set>/`, and tests extend `FinaleSuite`.
+- `Finale.of(node)` is the route: what is done, the elevator, the lamp and the marks. `finish(level)` ends a level's act. An act extends `FinaleAct`, and a way between levels is a `FinaleGate`.
+- Here story does decide where the player can go. It is the only place.
+- `tools/finale/figures.py NAME --look` sculpts people in any pose, with cloth. `FinaleFigures` puts them in the game.
 
 ## Security cameras
 

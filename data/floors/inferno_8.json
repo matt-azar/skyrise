@@ -1,0 +1,27 @@
+{
+  "$schema": "../schema/floor.schema.json",
+  "id": "inferno_8",
+  "underground": true,
+  "height": 7.0,
+  "rooms": [
+    {"id": "hall", "rect": [-18, -12, 18, 12], "floor": "#3c3a39 r0.95", "ceiling": "#1c1b1b r1.0"}
+  ],
+  "walls": [
+    {"id": "north", "from": [-18, -12], "to": [18, -12], "material": "#4a4745 r0.95"},
+    {"id": "south", "from": [-18, 12], "to": [18, 12], "material": "#4a4745 r0.95"},
+    {"id": "west", "from": [-18, -12], "to": [-18, 12], "material": "#4a4745 r0.95"},
+    {"id": "east", "from": [18, -12], "to": [18, 12], "material": "#4a4745 r0.95"}
+  ],
+  "props": [
+    {"id": "act", "kind": "finale_stand_in", "at": [0, 7], "yaw": 180},
+    {"id": "back", "kind": "finale_gate", "at": [-16.4, 0], "yaw": 90, "set": {"leads_to": -16}},
+    {"id": "on", "kind": "finale_gate", "at": [16.4, 0], "yaw": -90, "set": {"leads_to": -18}}
+  ],
+  "lights": [
+    {"id": "light_0", "at": [-10, -6], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#ff9a5c", "panel": false},
+    {"id": "light_1", "at": [10, -6], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#ff9a5c", "panel": false},
+    {"id": "light_2", "at": [-10, 7], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#ff9a5c", "panel": false},
+    {"id": "light_3", "at": [10, 7], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#ff9a5c", "panel": false},
+    {"id": "light_4", "at": [0, 8], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#ff9a5c", "panel": false}
+  ]
+}
