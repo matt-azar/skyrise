@@ -26,6 +26,6 @@ void fragment() {
 	float s = abs(UV.y * 2.0 - 1.0) * wide;
 	float body = exp(-s * s * 1.6) + exp(-s * 1.1) * 0.26;
 	float shown = smoothstep(mine.x + 0.01, mine.x - 0.03, along) * smoothstep(mine.y - 0.02, mine.y + 0.03, along) * smoothstep(mine.z + 0.02, mine.z - 0.03, along);
-	float run = pulse < 0.0 ? 0.0 : exp(-pow((mine.w - pulse) * 16.0, 2.0)) * 4.0;
+	float run = pulse < 0.0 ? 0.0 : exp(-pow(abs((mine.w - pulse) * 16.0), 2.0)) * 4.0;
 	ALBEDO = color * body * shown * energy * (1.0 + run);
 }

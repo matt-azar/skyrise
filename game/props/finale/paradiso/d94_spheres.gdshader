@@ -64,7 +64,7 @@ void fragment() {
 		}
 		float half_ = sqrt(max(r * r - b * b, 0.0));
 		float cosine = half_ / r;
-		float edge = pow(1.0 - cosine, 4.6);
+		float edge = pow(abs(1.0 - cosine), 4.6);
 		float hair = smoothstep(px * 2.4, 0.0, abs(r - px * 1.6 - b)); // Its outline, as in di Paolo's circles.
 		vec3 back = (nearest + way * half_) / r;
 		vec3 front = (nearest - way * half_) / r;
@@ -100,7 +100,7 @@ void fragment() {
 		float day = clamp(dot(n, normalize(sun)) * 0.8 + 0.62, 0.38, 1.0);
 		float spin = TIME * 0.02 + 1.4;
 		vec3 land = textureLod(earth, vec2(fract(atan(n.x, n.z) / TAU + spin), acos(clamp(n.y, -1.0, 1.0)) / PI), 3.0).rgb;
-		light = mix(light, (land * 3.6 + vec3(0.02, 0.09, 0.30)) * day + vec3(0.16, 0.34, 0.80) * pow(b / globe, 4.0), ground);
+		light = mix(light, (land * 3.6 + vec3(0.02, 0.09, 0.30)) * day + vec3(0.16, 0.34, 0.80) * pow(abs(b / globe), 4.0), ground);
 		dark = max(dark, ground);
 	}
 	light += vec3(0.22, 0.46, 1.0) * air * 1.1;
