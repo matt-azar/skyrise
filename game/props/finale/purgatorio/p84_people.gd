@@ -7,6 +7,7 @@ const STATIUS := 12 ## Which of them it is, as in tools/finale/land/p84.py.
 const STANDS := Vector3(18.7, 0, -3.1)
 const ADRIAN := 0
 const GREAT := 1.3 ## How much larger he lies there than the others. Also in tools/finale/land/p84.py.
+const TOGETHER := 12.0 ## How wide a group of those farther off is on Low.
 const KNEELS := 3.0 ## How near.
 const ANSWERS: Array[String] = ["“Straighten thy legs, and upward raise thee, brother,”", "“Err not, fellow-servant am I\nWith thee and with the others to one power.”"]
 const SOLID := {"p84_folded": Vector3(0.62, 0.44, 0.9), "": Vector3(0.62, 0.3, 1.75), "p84_adrian": Vector3(0.75, 0.42, 2.7)}
@@ -16,6 +17,7 @@ var adrian: MeshInstance3D
 
 var _lying: MeshInstance3D
 var _still: CollisionShape3D
+var _crowds: Array[Node] = []
 var _knelt := 0.0
 var _answered := false
 
@@ -33,9 +35,10 @@ func _ready() -> void:
 			continue
 		if not kinds.has(kind):
 			kinds[kind] = []
-		(kinds[kind] as Array).append(entry)
-	for kind: String in kinds:
-		_lay(kind, kinds[kind], flesh)
+		var size := (0.98 if kind.ends_with("_far") else 1.07) + 0.1 * fposmod(kinds[kind].size() * 0.618, 1.0)
+		(kinds[kind] as Array).append(entry + [size])
+	_lay_all(kinds, flesh)
+	Settings.graphics_changed.connect(_lay_all.bind(kinds, flesh))
 	adrian = _one(people[ADRIAN], scenery.paint("figure", {"color": Color("#eee2cc"), "seen": Vector2(0.9, 1.0), "rim": 0.6, "dusty": 0.35, "lies_low": 0.3, "cope": 1.0}))
 	adrian.scale = Vector3.ONE * GREAT
 	_lying = _one(people[STATIUS], scenery.paint("figure", {"color": Color("#c9b9a2"), "seen": Vector2(float(people[STATIUS][5]), float(people[STATIUS][6]))}))
@@ -85,6 +88,21 @@ func _one(entry: Array, material: Material) -> MeshInstance3D:
 	return node
 
 
+## How plainly a crowd is drawn goes by whoever of it is nearest, so on Low they are laid in small groups.
+func _lay_all(kinds: Dictionary[String, Array], material: Material) -> void:
+	for crowd: Node in _crowds:
+		crowd.queue_free()
+	_crowds.clear()
+	for kind: String in kinds:
+		var groups: Dictionary[Vector2i, Array] = {}
+		var wide := 1000.0 if not P84Scenery.is_low() else TOGETHER if kind.ends_with("_far") else 1.0
+		for entry: Array in kinds[kind]:
+			var group := Vector2i(floori(float(entry[1]) / wide), floori(float(entry[3]) / wide)) if wide < 1000.0 else Vector2i.ZERO
+			(groups.get_or_add(group, []) as Array).append(entry)
+		for group: Vector2i in groups:
+			_lay(kind, groups[group], material)
+
+
 func _lay(kind: String, entries: Array, material: Material) -> void:
 	var many := MultiMesh.new()
 	many.transform_format = MultiMesh.TRANSFORM_3D
@@ -93,13 +111,15 @@ func _lay(kind: String, entries: Array, material: Material) -> void:
 	many.instance_count = entries.size()
 	for i: int in entries.size():
 		var e: Array = entries[i]
-		var size := (0.98 if kind.ends_with("_far") else 1.07) + 0.1 * fposmod(i * 0.618, 1.0)
+		var size: float = e[7]
 		many.set_instance_transform(i, _place(e).scaled_local(Vector3.ONE * size))
 		many.set_instance_custom_data(i, Color(e[5], e[6], fposmod(float(e[1]) * 0.7, 1.0), 1.0))
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = many
 	node.material_override = material
+	node.lod_bias = P84Scenery.ON_LOW if P84Scenery.is_low() else 1.0
 	add_child(node)
+	_crowds.append(node)
 
 
 func _lie_solid(i: int, kind: String, entry: Array) -> void:

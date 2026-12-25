@@ -25,6 +25,9 @@ float p84_cloud(vec2 p) {
 }
 
 float p84_clouds(vec2 p) {
+	if (finale_detail < 0.25) { // On Low the finest of the three is left at its middle.
+		return p84_cloud(p) * 0.55 + p84_cloud(p * 2.13 + 7.1) * 0.3 + 0.075;
+	}
 	return p84_cloud(p) * 0.55 + p84_cloud(p * 2.13 + 7.1) * 0.3 + p84_cloud(p * 4.7 + 3.3) * 0.15;
 }
 
