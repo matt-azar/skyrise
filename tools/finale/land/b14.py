@@ -140,10 +140,11 @@ def tower(p):
     # The stair goes once round it, on arches that grow with it.
     turn = (a - START) % 360
     along = np.clip(turn / SPAN, 0, 1)
-    nth = np.minimum(np.floor(along * STEPS) + 1, STEPS)
+    rise = np.clip(along * 1.1, 0, 1) # The last of it is level, beside the way in.
+    nth = np.minimum(np.floor(rise * STEPS) + 1, STEPS)
     top = nth * TOP / STEPS + 0.0
     worn = 0.035 * np.exp(-((r - 4.4) / 0.35) ** 2)
-    slope = along * TOP
+    slope = rise * TOP
     on = turn <= SPAN
     bay = 30.0
     u = np.abs((turn / bay) % 1 - 0.5) * 2

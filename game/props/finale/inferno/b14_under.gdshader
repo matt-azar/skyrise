@@ -29,7 +29,7 @@ void fragment() {
 	deep = max(deep, 0.0);
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
 	float path = deep / max(view.y, 0.12);
-	float through = exp(-path * 9.0);
+	float through = exp(-path * 13.0);
 	float clear_ = 1.0 - pow(1.0 - clamp(view.y, 0.0, 1.0), 3.4);
 	float wave = 0.8 + 0.4 * b14_cloud(at.xz * 3.0 + TIME * 0.2);
 	vec3 n = normalize(facing);

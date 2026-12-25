@@ -20,7 +20,7 @@ const BASKETS: Array[Vector3] = [Vector3(-10.9, 9.45, 16.9), Vector3(-7.4, 9.45,
 const BETWEEN := Vector3(-9.0, 11.0, 17.4)
 
 const FOOT := Vector3(-8.35, 0, 25.0) ## A lamp at the foot of the stair.
-const NEAR := 34.0 ## Meters to where reeds get plainer.
+const NEAR := 27.0 ## Meters to where reeds get plainer.
 
 enum { TOWER, ANSWER, LAMP, STAIR }
 
@@ -352,7 +352,7 @@ func _mesh_of(model: String) -> Mesh:
 	return mesh
 
 
-## Many of one thing, in patches, and as many again upside down.
+## Many of one thing, in patches, and as many again upside down. What is far off, or in the water, is plainer.
 func _scatter(rows: Array, mesh: Mesh, plain: Mesh, material: Material, lean: float) -> void:
 	var patches: Dictionary[Vector2i, Array] = {}
 	for row: Array in rows:
@@ -362,40 +362,38 @@ func _scatter(rows: Array, mesh: Mesh, plain: Mesh, material: Material, lean: fl
 		(patches[spot] as Array).append(row)
 	for spot: Vector2i in patches:
 		var mine: Array = patches[spot]
-		for mirrored: bool in [false, true]:
-			if mirrored: # Only what stands in the water.
-				mine = mine.filter(func(row: Array) -> bool: return float(row[1]) < 0.08)
-				if mine.is_empty():
-					continue
-			var many := MultiMesh.new()
-			many.transform_format = MultiMesh.TRANSFORM_3D
-			many.use_custom_data = true
-			many.mesh = plain if mirrored else mesh
-			many.instance_count = mine.size()
-			for i: int in mine.size():
-				var row: Array = mine[i]
-				var some := fposmod(float(row[0]) * 7.13 + float(row[2]) * 3.77, 1.0)
-				var turned := Basis.from_euler(Vector3((some - 0.5) * lean, deg_to_rad(float(row[3])), (fposmod(some * 7.0, 1.0) - 0.5) * lean))
-				many.set_instance_transform(i, Transform3D(turned.scaled(Vector3.ONE * float(row[4])), Vector3(row[0], row[1], row[2])))
-				many.set_instance_custom_data(i, Color(row[5], row[6], row[7], some))
-			var node := MultiMeshInstance3D.new()
-			node.multimesh = many
-			node.material_override = material
-			node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			(likeness if mirrored else self as Node3D).add_child(node)
-			if plain == mesh:
-				continue
-			if mirrored:
-				node.visibility_range_end = NEAR * 1.6
-				continue
-			node.visibility_range_end = NEAR
-			var further := MultiMeshInstance3D.new()
-			further.multimesh = many.duplicate() as MultiMesh
-			further.multimesh.mesh = plain
-			further.material_override = material
-			further.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var near := _patch(mine, mesh, material, lean)
+		add_child(near)
+		if plain != mesh:
+			near.visibility_range_end = NEAR
+			var further := _patch(mine, plain, material, lean)
 			further.visibility_range_begin = NEAR
 			add_child(further)
+		mine = mine.filter(func(row: Array) -> bool: return float(row[1]) < 0.08) # Only what stands in the water.
+		if not mine.is_empty():
+			var below := _patch(mine, plain, material, lean)
+			if plain != mesh:
+				below.visibility_range_end = NEAR * 1.6
+			likeness.add_child(below)
+
+
+func _patch(rows: Array, mesh: Mesh, material: Material, lean: float) -> MultiMeshInstance3D:
+	var many := MultiMesh.new()
+	many.transform_format = MultiMesh.TRANSFORM_3D
+	many.use_custom_data = true
+	many.mesh = mesh
+	many.instance_count = rows.size()
+	for i: int in rows.size():
+		var row: Array = rows[i]
+		var some := fposmod(float(row[0]) * 7.13 + float(row[2]) * 3.77, 1.0)
+		var turned := Basis.from_euler(Vector3((some - 0.5) * lean, deg_to_rad(float(row[3])), (fposmod(some * 7.0, 1.0) - 0.5) * lean))
+		many.set_instance_transform(i, Transform3D(turned.scaled(Vector3.ONE * float(row[4])), Vector3(row[0], row[1], row[2])))
+		many.set_instance_custom_data(i, Color(row[5], row[6], row[7], some))
+	var node := MultiMeshInstance3D.new()
+	node.multimesh = many
+	node.material_override = material
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return node
 
 
 func _sink(sullen: Array) -> void:

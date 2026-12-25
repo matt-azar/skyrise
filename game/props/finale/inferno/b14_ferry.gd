@@ -93,7 +93,7 @@ func _build() -> void:
 		post.position = basket - Vector3.UP * 0.7
 		add_child(post)
 	_build_boat()
-	var worn := _wet(Color("#2b2c28"))
+	var worn := _marsh.stone(Color("#262622"), Vector3(0.35, 0.8, 0.7))
 	worn.set_shader_parameter(&"dirty", 0.0)
 	worn.set_shader_parameter(&"slimy", 0.0)
 	_marsh.carved("b14_slab", worn, Vector3(4.0, 0.55, 7.35), 0.0, false)
@@ -106,7 +106,8 @@ func _build() -> void:
 	_roar = loop("loop_b14_city", Vector3(0, 9, -78), -8.0, 120.0)
 	for speaker: AudioStreamPlayer3D in [_water, _roar]:
 		speaker.play()
-	_place_boat(_city + (_length() - _city) * FAR_OFF)
+	_over = _city + (_length() - _city) * FAR_OFF
+	_place_boat(_over)
 	_board.enabled = false
 
 
@@ -201,7 +202,7 @@ func _climb() -> void:
 	for i: int in count + 1:
 		var share := float(i) / count
 		var a := deg_to_rad(START + SPAN * share)
-		var high := minf(TOP * share + TOP / STEPS * 0.8, TOP + 0.02)
+		var high := minf(TOP * share * 1.1 + TOP / STEPS * 0.8, TOP + 0.05)
 		rows.append([Vector3(TOWER.x + cos(a) * (CORE - 0.5), high, TOWER.y + sin(a) * (CORE - 0.5)), Vector3(TOWER.x + cos(a) * (STAIR - 0.05), high, TOWER.y + sin(a) * (STAIR - 0.05))])
 	for i: int in count:
 		for corner: Vector3 in [rows[i][0], rows[i][1], rows[i + 1][1], rows[i][0], rows[i + 1][1], rows[i + 1][0]] as Array[Vector3]:
@@ -250,7 +251,7 @@ func _build_boat() -> void:
 	_solid.shape = shape
 	_solid.disabled = true
 	add_child(_solid)
-	_board = handle("Step into the boat", Vector3(1.9, 1.2, 4.6), Vector3.ZERO, func(_player: Player) -> void: _step_in())
+	_board = handle("Step into the boat", Vector3(2.6, 2.3, 6.2), Vector3.ZERO, func(_player: Player) -> void: _step_in())
 	_grip = _marsh.person("b14_grip", _wet(Color("#5f5e4e")), Vector3(0, -3, -20), 0.0, 1.1)
 	_marsh.follow(_grip)
 
@@ -351,7 +352,7 @@ func _moor(side: int) -> void:
 	_solid.position = _boat.position + Vector3.UP * 0.5
 	_solid.rotation = Vector3(0, _boat.rotation.y, 0)
 	_solid.disabled = false
-	_board.position = _boat.position + Vector3(0, 0.75, 0)
+	_board.position = _boat.position + Vector3(0, 0.6, 0) # Larger than the solid boat, or that would hide it.
 	_board.rotation = _solid.rotation
 	_board.enabled = true
 
