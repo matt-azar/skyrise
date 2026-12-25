@@ -118,7 +118,7 @@ for path in sorted(HERE.glob("lab_*.py")):
 for area, props in kits.items():
     if props:
         wprops(f"lab_{area}", props, apart=True)
-stop(51, "Weights and Measures", FLOOR_ID)
+stop(51, "Weights and Measures Annex", FLOOR_ID)
 wfloor(FLOOR_ID, H, *(parts.pop(key) for key in ("rooms", "walls", "props", "lights")), baseboard=None, faint_light={"color": "#c9c3b4", "energy": 0.12}, **parts)
 path = R / f"data/floors/{FLOOR_ID}.json" # Many busy rooms, so nothing behind a wall is drawn.
 path.write_text(path.read_text().replace(f'  "height": {H},\n', f'  "height": {H},\n  "walls_hide": true,\n', 1))
