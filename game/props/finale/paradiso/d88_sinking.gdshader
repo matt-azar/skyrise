@@ -11,7 +11,7 @@ varying float shown;
 void vertex() {
 	vec4 own = INSTANCE_CUSTOM;
 	float t = fract(own.x - TIME * 0.02 * (0.6 + own.w));
-	float r = sqrt(own.y) * mix(0.75, 1.5, t);
+	float r = sqrt(max(own.y, 0.0)) * mix(0.75, 1.5, t);
 	float a = own.z * TAU + TIME * 0.1 * (own.w - 0.5);
 	vec3 at = MODEL_MATRIX[3].xyz + vec3(cos(a) * r, t * high - 0.9, sin(a) * r);
 	float far = distance(at, CAMERA_POSITION_WORLD);

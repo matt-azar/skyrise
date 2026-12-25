@@ -90,13 +90,13 @@ vec4 fire_light(vec3 at, vec3 normal, float time) {
 				float strength = k == 0 ? exp(-age * 0.55) * (1.0 - age / PERIOD) : 1.0;
 				vec3 way = vec3(-flat_.x, ground_at(spot.xy) + up + 0.2 - at.y, -flat_.y);
 				float d2 = dot(way, way);
-				float lit = clamp(dot(normal, way / sqrt(d2 + 0.01)) * 0.75 + 0.25, 0.0, 1.0);
+				float lit = clamp(dot(normal, way / sqrt(max(d2 + 0.01, 0.0))) * 0.75 + 0.25, 0.0, 1.0);
 				float fades = 1.0 - near / (reach * reach);
 				strength *= spot.z * burns(spot.xy) * fades * fades;
 				sum.rgb += FIRE * lit * strength * 3.6 / (0.4 + d2);
 				if (k == 0) {
 					float edge = 0.30 * spot.z * (1.0 - 0.45 * age / PERIOD) + 0.10 * (f_cloud(at.xz * 9.0 + n) - 0.5);
-					sum.w += strength * smoothstep(edge, edge * 0.35, sqrt(near)) * step(at.y, ground_at(spot.xy) + 0.5);
+					sum.w += strength * smoothstep(edge, edge * 0.35, sqrt(max(near, 0.0))) * step(at.y, ground_at(spot.xy) + 0.5);
 				}
 			}
 		}

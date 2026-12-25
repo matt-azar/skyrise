@@ -24,7 +24,7 @@ float cloud(vec2 p) {
 void fragment() {
 	vec2 p = UV * 2.0 - 1.0;
 	float r = length(p) + 0.001;
-	float turn = log(r) * 2.4 + turned * 1.1;
+	float turn = log(max(r, 1e-6)) * 2.4 + turned * 1.1;
 	vec2 q = mat2(vec2(cos(turn), sin(turn)), vec2(-sin(turn), cos(turn))) * p;
 	vec2 polar = vec2(q.x / r * 3.0, q.y / r * 3.0);
 	float thick = cloud(polar * 1.6 + r * 5.0) * 0.55 + cloud(polar * 3.7 - r * 9.0) * 0.3 + cloud(q * 19.0) * 0.15;

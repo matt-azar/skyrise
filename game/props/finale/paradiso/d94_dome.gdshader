@@ -50,7 +50,7 @@ void fragment() {
 	vec2 uv = heaven_uv(own);
 	// Sharpness worked out from the direction, since the picture's seam would confuse it.
 	float px = max(length(dFdx(own)), length(dFdy(own)));
-	float lod = max(log2(px * 6144.0 / TAU), 0.0);
+	float lod = max(log2(max(px * 6144.0 / TAU, 1e-6)), 0.0);
 	vec3 ink = textureLod(figures, uv, lod).rgb;
 	// The burin's groove: one side of each line catches the light.
 	float shade = textureLod(figures, uv + vec2(0.9 / 6144.0, 0.9 / 3072.0), lod).r - textureLod(figures, uv - vec2(0.9 / 6144.0, 0.9 / 3072.0), lod).r;

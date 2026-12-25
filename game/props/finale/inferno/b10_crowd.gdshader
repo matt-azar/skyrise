@@ -46,7 +46,7 @@ void fragment() {
 	vec2 seen = vec2(light.x, mix(light.y, light.z, smoothstep(0.25, 0.9, up)));
 	// Its own shadows.
 	seen *= vec2(figure_reached(normalize(open_way), open, normalize(finale_key_a.xyz - at)), figure_reached(normalize(open_way), open, normalize(finale_key_b.xyz - at)));
-	vec3 lit = finale_light(at, bent, sqrt(around), vec2(0.0), 0.0) + finale_key(finale_key_a, finale_key_a_color.rgb, at, bent, 0.04) * seen.x
+	vec3 lit = finale_light(at, bent, sqrt(max(around, 0.0)), vec2(0.0), 0.0) + finale_key(finale_key_a, finale_key_a_color.rgb, at, bent, 0.04) * seen.x
 			+ finale_key(finale_key_b, finale_key_b_color.rgb, at, bent, 0.04) * seen.y;
 	// The edge that is turned to a light burns.
 	float edge = pow(1.0 - clamp(dot(n, view), 0.0, 1.0), 2.5) * rim;

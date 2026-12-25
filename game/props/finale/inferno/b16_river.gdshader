@@ -33,7 +33,7 @@ vec2 boil(vec2 p, float time) {
 		}
 		vec2 d = fract(q) - 0.5 - (vec2(f_hash(seed), f_hash(seed + 8.0)) - 0.5) * 0.45;
 		float r = length(d);
-		float size = 0.24 * sqrt(life) * step(life, 0.72);
+		float size = 0.24 * sqrt(max(life, 0.0)) * step(life, 0.72);
 		sum.x += sqrt(max(size * size - r * r, 0.0)) * (k == 0 ? 2.6 : 1.4);
 		float after = max(life - 0.72, 0.0) / 0.28;
 		float ring = exp(-pow(abs((r - 0.24 - after * 0.2) * 22.0), 2.0)) * step(0.001, after) * (1.0 - after);

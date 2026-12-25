@@ -22,7 +22,7 @@ float b15_flicker(vec2 at) {
 vec4 b15_there(vec3 at) {
 	vec3 p = at - origin;
 	float high = max(p.y - 1.2, 0.0);
-	vec4 there = textureLod(glow, (p.xz - vec2(0.0, GLOW_MIDDLE)) / GLOW_SPAN + 0.5, clamp(log2(1.0 + high * 2.2), 0.0, 7.0));
+	vec4 there = textureLod(glow, (p.xz - vec2(0.0, GLOW_MIDDLE)) / GLOW_SPAN + 0.5, clamp(log2(max(1.0 + high * 2.2, 1e-6)), 0.0, 7.0));
 	float amount = there.r * there.r * 2.5 / (1.0 + high * 0.05) * smoothstep(-2.6, -0.2, p.y) * fires;
 	return vec4(there.g * 2.0 - 1.0, clamp((1.3 - p.y) * 0.4, -1.3, 0.55), there.b * 2.0 - 1.0, amount);
 }

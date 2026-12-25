@@ -48,8 +48,8 @@ void vertex() {
 	float lay = a + along * 0.62 / size * 0.8; // Each strand goes round once in about eight widths.
 	around = lay * 3.0 / TAU;
 	float lobe = abs(sin(lay * 1.5));
-	float r = size * (0.72 + 0.28 * sqrt(lobe));
-	float slope = 0.42 * cos(lay * 1.5) * sign(sin(lay * 1.5)) / max(sqrt(lobe), 0.3);
+	float r = size * (0.72 + 0.28 * sqrt(max(lobe, 0.0)));
+	float slope = 0.42 * cos(lay * 1.5) * sign(sin(lay * 1.5)) / max(sqrt(max(lobe, 0.0)), 0.3);
 	vec3 out_ = cos(a) * side + sin(a) * up;
 	vec3 past = -sin(a) * side + cos(a) * up;
 	r *= smoothstep(0.0, 0.03, along) * smoothstep(0.0, 0.03, float(textureSize(paths, 0).x - 1) * space - along) + 0.02;

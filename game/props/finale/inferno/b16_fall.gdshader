@@ -15,7 +15,7 @@ void vertex() {
 void fragment() {
 	float down = UV.y; // Meters.
 	float side = UV.x * 2.0 - 1.0;
-	float fast = sqrt(down + 1.0) * 6.0; // It gets faster, so the streaks grow longer.
+	float fast = sqrt(max(down + 1.0, 0.0)) * 6.0; // It gets faster, so the streaks grow longer.
 	float t = fast - TIME * 7.5;
 	float x = side * mix(3.0, 6.5, smoothstep(0.0, 60.0, down));
 	float strands = f_cloud(vec2(x * 3.4 + seed, t * 0.30)) * 0.5 + f_cloud(vec2(x * 8.5 - seed, t * 0.55 + 4.0)) * 0.32 + f_cloud(vec2(x * 19.0, t * 1.1 + seed)) * 0.18;

@@ -44,5 +44,5 @@ void vertex() {
 void fragment() {
 	vec2 q = (UV - 0.5) * 2.0;
 	float r = dot(q, q);
-	ALBEDO = mix(color, vec3(1.0, 0.95, 0.82), exp(-r * 9.0)) * (exp(-r * 14.0) * 2.4 + exp(-r * 3.5) * 0.35) * smoothstep(1.0, 0.7, sqrt(r)) * bright;
+	ALBEDO = mix(color, vec3(1.0, 0.95, 0.82), exp(-r * 9.0)) * (exp(-r * 14.0) * 2.4 + exp(-r * 3.5) * 0.35) * smoothstep(1.0, 0.7, sqrt(max(r, 0.0))) * bright;
 }
