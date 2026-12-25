@@ -167,6 +167,13 @@ static func without_stamp(text: String) -> String:
 	return text.left(start) + text.substr(text.find("\n", start) + 1)
 
 
+## The key a floor had when its light was baked, without reading the light. Only the
+## editor build has this file as text.
+static func baked_key(floor_id: String) -> String:
+	var found := RegEx.create_from_string("metadata/bake_key = \"(\\w+)\"").search(FileAccess.get_file_as_string(lit_path(floor_id)))
+	return found.get_string(1) if found != null else ""
+
+
 ## Changes whenever something a bake depends on does. Only the editor build has
 ## these files as text.
 static func bake_key(floor_id: String) -> String:

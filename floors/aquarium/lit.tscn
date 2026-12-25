@@ -3,11 +3,11 @@
 [ext_resource type="PackedScene" path="res://floors/aquarium/floor.tscn" id="1_uoswe"]
 [ext_resource type="LightmapGIData" path="res://floors/aquarium/light.lmbake" id="2_hngb6"]
 
-[node name="Aquarium" type="Node3D" unique_id=332392247]
-metadata/bake_key = "a0852e977e081fe5aac1cd1acb6124ad"
+[node name="Aquarium" type="Node3D" unique_id=3531552]
+metadata/bake_key = "f344d5abff509076594d5b35e9e355f6"
 
-[node name="Floor" parent="." unique_id=1277840821 instance=ExtResource("1_uoswe")]
+[node name="Floor" parent="." unique_id=1668000056 instance=ExtResource("1_uoswe")]
 
-[node name="Lightmap" type="LightmapGI" parent="." unique_id=210630302]
+[node name="Lightmap" type="LightmapGI" parent="." unique_id=222808855]
 quality = 2
 light_data = ExtResource("2_hngb6")

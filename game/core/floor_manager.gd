@@ -523,14 +523,13 @@ static func _read(floor_id: String) -> Reading:
 			return found
 	var lit := Building.lit_path(floor_id)
 	if ResourceLoader.exists(lit):
-		var scene := load(lit) as PackedScene
+		# Old baked light would sit in the wrong places, so a changed floor does without.
+		# It isn't even read: Godot can crash after a picture that was read here is freed
+		# before anything was drawn with it.
+		found.is_stale = OS.has_feature("editor") and Building.baked_key(floor_id) != _bake_key(floor_id)
+		var scene := load(lit) as PackedScene if not found.is_stale else null
 		if scene != null:
 			found.holder = scene.instantiate() as Node3D
-			# Old baked light would sit in the wrong places, so a changed floor does without.
-			if OS.has_feature("editor") and found.holder.get_meta(&"bake_key", "") != _bake_key(floor_id):
-				found.is_stale = true
-				found.holder.free()
-				found.holder = null
 	if found.holder != null:
 		found.root = found.holder.get_node(^"Floor") as Node3D
 		found.lightmap = found.holder.get_node_or_null(^"Lightmap") as LightmapGI
