@@ -62,7 +62,7 @@ void fragment() {
 	float dots = length(fwidth(at)) * 0.7;
 	vec3 stone = three(rock_color, at / meters, w);
 	vec3 wide = three(rock_color, at.zxy / meters * 0.21 + 0.31, w.zxy);
-	vec3 color = stone * mix(0.8, 1.25, wide.g) * tint.rgb * bright;
+	vec3 color = mix(stone, vec3(dot(stone, vec3(0.333))) * vec3(1.04, 1.0, 0.94), 0.6) * mix(0.8, 1.25, wide.g) * tint.rgb * bright;
 	float metal = 0.0;
 	float rough = 0.62;
 	float paved = 1.0 - COLOR.a;
@@ -77,7 +77,8 @@ void fragment() {
 		float slab = floor(turn);
 		vec2 inside = vec2((0.5 - abs(fract(turn) - 0.5)) * across * 0.01745 * r, (0.5 - abs(fract(ring) - 0.5)) * 1.4);
 		float own = grain(vec2(slab, row));
-		color *= mix(0.80, 1.10, own) * mix(vec3(1.02, 1.0, 0.97), vec3(0.95, 0.98, 1.03), grain(vec2(row, slab + 7.0)));
+		color *= mix(0.72, 1.06, own) * mix(vec3(1.05, 0.98, 0.87), vec3(0.97, 0.99, 1.02), grain(vec2(row, slab + 7.0)));
+		color *= mix(vec3(0.90, 0.83, 0.72), vec3(1.0), smoothstep(0.30, 0.52, wide.r * 0.6 + stone.g * 0.4)); // Rust out of the stone.
 		float joint = 1.0 - smoothstep(0.004, 0.012 + dots, min(inside.x, inside.y) - (wide.r - 0.5) * 0.012);
 		// Lanes.
 		float lanes = 0.0;

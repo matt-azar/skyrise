@@ -15,6 +15,7 @@ varying vec3 own;
 varying float open;
 varying flat float inside;
 varying flat float tone;
+varying vec2 cloth; // Along and down a piece of cloth, 0 on the body.
 
 float grain(vec3 p) {
 	return fract(sin(dot(floor(p), vec3(12.99, 78.23, 37.72))) * 43758.55);
@@ -47,18 +48,31 @@ void vertex() {
 	open = turned.a;
 	inside = INSTANCE_CUSTOM.z;
 	tone = INSTANCE_CUSTOM.w;
+	cloth = UV2;
 }
 
 void fragment() {
 	vec3 normal = normalize(FRONT_FACING ? facing : -facing);
+	if (cloth.y > 0.0) { // Fine pleats that run from where the cloth hangs to its hem.
+		vec3 dx = dFdx(at);
+		vec3 dy = dFdy(at);
+		float u = cloth.x + 0.35 * sin(cloth.y * 5.0 + floor(cloth.x) * 2.1);
+		float height = (abs(fract(u) - 0.5) * 1.5 + abs(fract(u * 2.37 + 0.3) - 0.5) * 0.6) * smoothstep(0.0, 0.25, cloth.y);
+		height *= 0.028 * (1.0 - smoothstep(0.18, 0.5, fwidth(cloth.x) * 2.4));
+		vec3 r1 = cross(dy, normal);
+		vec3 r2 = cross(normal, dx);
+		float det = dot(dx, r1);
+		vec3 slope = sign(det) * (dFdx(height) * r1 + dFdy(height) * r2);
+		normal = normalize(abs(det) * normal - slope + normal * 0.0000001);
+	}
 	float soft = cloud(own * 6.0 + tone * 20.0) * 0.6 + cloud(own * 23.0) * 0.4;
 	float vein = smoothstep(0.05, 0.0, abs(cloud(own * 3.0 + soft + tone * 9.0) - 0.5)) * 0.22;
 	vec3 stone = color * mix(0.86, 1.06, soft) * mix(vec3(0.97, 0.98, 1.02), vec3(1.03, 1.0, 0.95), tone) * (1.0 - vein);
-	float hollow = mix(0.42, 1.0, open);
+	float hollow = mix(0.72, 1.0, open);
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
 	vec2 out_ = normalize(at.xz); // The mountain hides what is behind it.
 	vec2 seen = vec2(p83_bars(at) * smoothstep(-0.3, 0.1, dot(out_, finale_key_a.xz)), smoothstep(-0.3, 0.1, dot(out_, finale_key_b.xz)));
-	vec3 light = finale_light(at, normal, open, seen, 0.22);
+	vec3 light = finale_light(at, normal, mix(0.45, 1.0, open), seen, 0.22) + p83_bounce(at, normal) * mix(0.5, 1.0, open);
 	// Thin marble lets a low light through from behind.
 	float through = pow(max(dot(-view, finale_key_a.xyz), 0.0), 3.0) * seen.x * 0.35 + 0.0;
 	float edge = pow(1.0 - clamp(dot(normal, view), 0.0, 1.0), 2.5);

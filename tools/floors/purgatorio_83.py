@@ -19,16 +19,16 @@ def high(angle):
 
 
 def build():
-    rock = {"rock": "hotel_marble_cream", "second": "reststop_grass", "tint": "#f3ebdf", "meters": 5}
+    rock = {"rock": "hotel_marble_cream", "second": "reststop_grass", "tint": "#f4efe8", "meters": 5}
     models = [{"model": "p83", **rock, "shader": MARBLE % "purgatorio_marble", "solid": False},
               {"model": "p83_far", **rock, "meters": 24, "second_meters": 14, "shader": MARBLE % "purgatorio_marble", "solid": False},
-              {"model": "p83_track", "rock": "hotel_marble_white", "second": "reststop_grass", "tint": "#fbf6ee", "meters": 2.6, "shader": MARBLE % "p83_track", "solid": False},
-              {"model": "p83_frieze", "rock": "hotel_marble_white", "tint": "#fbf6ee", "meters": 2.2, "shader": MARBLE % "p83_frieze", "solid": False},
+              {"model": "p83_track", "rock": "hotel_marble_white", "second": "reststop_grass", "tint": "#fdf6ea", "bright": 1.12, "meters": 2.6, "shader": MARBLE % "p83_track", "solid": False},
+              {"model": "p83_frieze", "rock": "hotel_marble_white", "tint": "#fdf6ea", "bright": 1.1, "meters": 2.2, "shader": MARBLE % "p83_frieze", "solid": False},
               {"model": "p83_solid"}]
     noon = p83.way_to(p83.SUN, 0.0).round(4).tolist()
     moon = p83.way_to(p83.MOON, 1.0).round(4).tolist()
     ground = look(83, models, above=("#a9cbf2", 0.8), below=("#cfc4ae", 0.55), key_a={"sun": True, "at": noon, "color": "#fff1da", "energy": 2.5}, key_b={"sun": True, "at": moon, "color": "#ffeccd", "energy": 0.0},
-                  fog={"color": "#b9d3e8", "density": 0.0011, "energy": 0.9}, air="#5b96d3", glow=0.6,
+                  fog={"color": "#b9d3e8", "density": 0.0011, "energy": 0.9}, air="#5b96d3", glow=0.6, exposure=1.3,
                   heavens={"sea": -180, "sun_way": noon, "moon_way": moon})
     props = [ground, heavens(), gate(83, 1, on(p83.GATE_ON, 32.75), p83.GATE_ON + 90 - 360), gate(83, -1, on(p83.GATE_BACK, 32.75), p83.GATE_BACK + 90 - 360),
              P("act", "p83_lap", 0, 0), P("growth", "p83_growth", 0, 0)]
