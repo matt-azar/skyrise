@@ -30,8 +30,8 @@ void fragment() {
 		vec2 slope = from / max(far, 0.001) * wave * 0.22;
 		vec3 n = normalize(vec3(slope.x, 1.0, slope.y));
 		float edge = pow(1.0 - clamp(dot(n, view), 0.0, 1.0), 3.0);
-		vec3 deep = mix(vec3(0.10, 0.17, 0.36), vec3(0.50, 0.46, 0.38), smoothstep(0.55, 1.0, r));
-		ALBEDO = mix(deep, d93_mirror(reflect(-view, n), 0.1), 0.18 + 0.7 * edge);
+		vec3 deep = mix(vec3(0.03, 0.07, 0.22), vec3(0.22, 0.24, 0.30), smoothstep(0.55, 1.0, r));
+		ALBEDO = mix(deep, d93_mirror(reflect(-view, n), 0.1), 0.06 + 0.55 * edge);
 		ALPHA = 0.86 * step(r, 1.0);
 	}
 }

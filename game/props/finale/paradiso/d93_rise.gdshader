@@ -8,6 +8,7 @@ uniform float frieze = -1.0;
 
 varying vec3 own;
 varying vec3 own_facing;
+varying vec3 turned;
 varying vec3 at;
 varying vec3 facing;
 varying float up;
@@ -15,6 +16,7 @@ varying float up;
 void vertex() {
 	own = VERTEX;
 	own_facing = NORMAL;
+	turned = normalize(mat3(MODEL_MATRIX) * vec3(1.0, 0.0, 0.0));
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
 	up = at.y - NODE_POSITION_WORLD.y;
@@ -25,7 +27,7 @@ void fragment() {
 	float open = COLOR.r;
 	if (frieze >= 0.0) {
 		vec3 cut = d93_climbing(strips, frieze, own, own_facing, 2.52);
-		n = normalize(n + mat3(MODEL_MATRIX) * d93_leaning(own_facing, cut.xy));
+		n = normalize(n + d93_turned(d93_leaning(own_facing, cut.xy), turned));
 		open *= cut.z;
 	}
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);

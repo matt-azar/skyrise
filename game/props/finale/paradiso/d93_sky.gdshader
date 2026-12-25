@@ -33,8 +33,8 @@ void sky() {
 	float turn = atan(way.x, way.z);
 	vec3 lapis = vec3(0.011, 0.024, 0.125);
 	vec3 low = vec3(1.25, 0.86, 0.42);
-	vec3 middle = vec3(1.55, 1.18, 0.66);
-	vec3 high = vec3(2.5, 2.2, 1.6);
+	vec3 middle = vec3(1.42, 1.02, 0.50);
+	vec3 high = vec3(1.75, 1.40, 0.84);
 	vec3 color = mix(low, middle, smoothstep(1.57, 1.05, down));
 	color = mix(color, high, smoothstep(1.10, 0.35, down));
 	// Each sphere is a little paler than the one outside it, and has an engraved edge.
@@ -46,7 +46,7 @@ void sky() {
 	float edge = line(inside, 0.03, 0.012) + line(inside, 0.10, 0.004) * 0.6 + line(inside, 0.955, 0.004) * 0.6;
 	// And a thin band of lapis, paler and paler toward the middle.
 	float blue = smoothstep(0.875, 0.88, inside) * smoothstep(0.965, 0.96, inside);
-	color = mix(color, mix(vec3(0.16, 0.25, 0.62), vec3(1.2, 1.2, 1.5), smoothstep(1.2, 0.25, down)), blue * mix(0.75, 0.35, smoothstep(1.2, 0.3, down)) * in_sky);
+	color = mix(color, mix(vec3(0.06, 0.13, 0.55), vec3(0.45, 0.55, 1.1), smoothstep(1.3, 0.25, down)), blue * mix(0.9, 0.6, smoothstep(1.3, 0.3, down)) * in_sky);
 	color = mix(color, vec3(0.74, 0.43, 0.13), clamp(edge, 0.0, 1.0) * 0.8 * in_sky);
 	// Rays, long and wavy by turns, from sphere to sphere.
 	float many = 72.0;
@@ -63,7 +63,7 @@ void sky() {
 	float points = 0.62 + 0.38 * cos(atan(star.x, star.y) * 6.0);
 	color = mix(color, vec3(0.74, 0.45, 0.15), smoothstep(size, size * 0.6, length(star) / points) * 0.95 * in_sky);
 	// The light in the middle.
-	color += vec3(3.0, 2.7, 2.0) * exp(-down * down * 9.0) * mix(1.0, 1.5, risen) + vec3(3.0, 2.8, 2.3) * exp(-down * 14.0);
+	color += vec3(2.6, 2.3, 1.7) * exp(-down * down * 16.0) * mix(1.0, 1.5, risen) + vec3(3.0, 2.8, 2.3) * exp(-down * 14.0);
 	color *= mix(1.0, 1.12, risen);
 	// Under the horizon it falls away into lapis, with fine gold circles far below.
 	float below = smoothstep(1.52, 1.98, down);

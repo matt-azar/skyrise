@@ -49,6 +49,8 @@ var _landed := 0.0
 var _rush: ShaderMaterial
 var _rushed := -1.0
 var _shaft: ShaderMaterial
+var _upright_view: Transform3D
+var _leaned: Transform3D
 var _told := ""
 var _feet: Array[Interactable] = []
 
@@ -176,7 +178,7 @@ func _upright() -> ArrayMesh:
 			ways.append(Vector3(normals[i].x, 0, normals[i].y))
 		var a := i * 2
 		var b := (i + 1) % count * 2
-		faces.append_array(PackedInt32Array([a, a + 1, b + 1, a, b + 1, b]))
+		faces.append_array(PackedInt32Array([a, b + 1, a + 1, a, b, b + 1]))
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = points
@@ -469,5 +471,9 @@ func _process(delta: float) -> void:
 		var light := lightness(height)
 		var pull := sin(PI * rungs_to(height)) * (1.0 - light)
 		var camera := player().camera
+		if camera.transform.is_equal_approx(_leaned): # The player's script hasn't set it anew.
+			camera.transform = _upright_view
+		_upright_view = camera.transform
 		camera.rotate_object_local(Vector3.BACK, pull * 0.022)
 		camera.rotate_object_local(Vector3.RIGHT, -absf(cos(PI * rungs_to(height))) * 0.012 * (1.0 - light) * clampf(absf(speed), 0.0, 1.0))
+		_leaned = camera.transform

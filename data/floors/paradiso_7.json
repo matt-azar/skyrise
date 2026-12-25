@@ -12,7 +12,7 @@
     {"id": "back", "kind": "finale_gate", "at": [0, 25.25], "yaw": 180, "set": {"leads_to": 92}},
     {"id": "on", "kind": "finale_gate", "at": [0, -12.4], "y": 230, "set": {"leads_to": 94}},
     {"id": "act", "kind": "d93_climb", "at": [0, 0]},
-    {"id": "wheel", "kind": "d93_wheel", "at": [4.6, 4.2], "yaw": 40},
+    {"id": "wheel", "kind": "d93_wheel", "at": [4.6, 4.2], "yaw": -20},
     {"id": "bell", "kind": "d93_bell", "at": [0, -21.85]},
     {"id": "spring", "kind": "d93_spring", "at": [27.7, 0], "yaw": -90},
     {"id": "rule", "kind": "d93_rule", "at": [-27, 0], "yaw": 90},

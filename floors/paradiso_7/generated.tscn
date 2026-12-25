@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 8c7f5d76d61244fe48729fd436adc761 as 7cbb613435194ac2835466a6defbede0
+; built from 4c3700921930264fda6300b3be0c3915 as 0334c8087aaa79e72c71bb0695df6d4c
 
 [ext_resource type="PackedScene" path="res://game/props/generated/d93_bell.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/d93_climb.tscn" id="ext_2"]
@@ -34,7 +34,7 @@ leads_to = 94
 [node name="Act" parent="Props" unique_id=2085531328 instance=ExtResource("ext_2")]
 
 [node name="Wheel" parent="Props" unique_id=1279657309 instance=ExtResource("ext_6")]
-transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 4.6, 0, 4.2)
+transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, 4.6, 0, 4.2)
 
 [node name="Bell" parent="Props" unique_id=103095047 instance=ExtResource("ext_1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -21.85)

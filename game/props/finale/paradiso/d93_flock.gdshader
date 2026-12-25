@@ -5,7 +5,7 @@ render_mode unshaded, depth_draw_never, cull_disabled, shadows_disabled, fog_dis
 uniform int mode = 0; // 0 down the ladder and off in flocks, 1 round on the great rings, 2 all upward at once
 uniform vec2 size = vec2(0.07, 0.16); // Smallest and largest, in meters.
 uniform float energy = 1.0;
-uniform float least = 0.0016; // The smallest it gets far away, for each meter of distance.
+uniform float least = 0.0021; // The smallest it gets far away, for each meter of distance.
 uniform float went = 0.0; // For 2: from 0 to 1.
 uniform float base = 150.0;
 uniform float startle = 0.0; // A push outward, for the flocks.
@@ -76,6 +76,6 @@ void fragment() {
 	float core = exp(-r * r * 34.0);
 	float halo = exp(-r * 4.2) * smoothstep(1.0, 0.7, r);
 	// Gold round white, so that they show on the bright sky as well as on lapis.
-	ALBEDO = mix(vec3(1.35, 0.72, 0.16) * tone, vec3(3.6, 3.2, 2.4), smoothstep(0.10, 0.55, core)) * energy;
+	ALBEDO = mix(vec3(1.05, 0.46, 0.07) * tone, vec3(3.6, 3.2, 2.4), smoothstep(0.10, 0.55, core)) * energy;
 	ALPHA = clamp((halo * 1.1 + core) * bright, 0.0, 1.0);
 }

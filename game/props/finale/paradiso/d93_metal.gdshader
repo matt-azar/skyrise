@@ -12,6 +12,7 @@ uniform float glow = 0.0;
 uniform float under = 0.0; // It stands beneath the vault.
 uniform sampler2DArray strips : repeat_enable, filter_linear_mipmap_anisotropic;
 uniform float frieze = -1.0; // For the uprights high up: which of the friezes climbs them.
+uniform vec3 round_frieze = vec3(0.0); // From and to, in meters from the middle, and which: set into what faces up.
 uniform bool by_alpha = false; // Lapis, with gold where the points' alpha is 1.
 uniform bool halo = false; // Rings of gold on lapis with stars, round 1.7 m up.
 uniform vec3 worn_at = vec3(0.0); // Half of how far along X hands have rubbed it, or 0.
@@ -20,12 +21,14 @@ varying vec3 at;
 varying vec3 own;
 varying vec3 facing;
 varying vec3 own_facing;
+varying vec3 turned; // Where own X points. MODEL_MATRIX is another one in fragment().
 varying float gilt;
 
 void vertex() {
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	own = VERTEX;
 	own_facing = NORMAL;
+	turned = normalize(mat3(MODEL_MATRIX) * vec3(1.0, 0.0, 0.0));
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
 }
 
@@ -45,6 +48,18 @@ void fragment() {
 		color = mix(mix(vec3(0.016, 0.040, 0.20), vec3(0.045, 0.12, 0.46), smoothstep(0.3, 0.75, cloud)), gold_, gold);
 	}
 	vec4 inlay = vec4(0.5, 0.5, 0.85, 0.0);
+	if (round_frieze.y > 0.0 && n.y > 0.55) {
+		vec2 from = at.xz - NODE_POSITION_WORLD.xz;
+		float far = (length(from) - round_frieze.x) / (round_frieze.y - round_frieze.x);
+		float a = atan(from.x, from.y) / 6.2831853;
+		vec2 along = vec2(dFdx(a), dFdy(a));
+		along -= round(along);
+		inlay = textureGrad(strips, vec3(a * 18.0, far, round_frieze.z), vec2(along.x * 18.0, dFdx(far)), vec2(along.y * 18.0, dFdy(far)));
+		float set_in = step(0.02, far) * step(far, 0.98) * smoothstep(0.55, 0.75, n.y);
+		gold = mix(gold, inlay.a, set_in);
+		color = mix(color, mix(vec3(0.030, 0.075, 0.33), gold_, inlay.a), set_in);
+		open *= mix(1.0, inlay.b * 1.15, set_in);
+	}
 	if (halo) {
 		vec2 from = own.xy - vec2(0.0, 1.7);
 		float far = length(from);
@@ -62,11 +77,11 @@ void fragment() {
 	if (halo) {
 		vec2 out_ = normalize(own.xy - vec2(0.0, 1.7));
 		vec2 slope = (inlay.rg - 0.5) / 0.30 * (abs(own.z) < 0.104 ? 0.8 : 0.0);
-		bent = normalize(bent + vec3(vec2(out_.y, -out_.x) * slope.x + out_ * slope.y, 0.0));
+		bent = normalize(bent + d93_turned(vec3(vec2(out_.y, -out_.x) * slope.x + out_ * slope.y, 0.0), turned));
 	}
 	if (frieze >= 0.0) {
 		vec3 cut = d93_climbing(strips, frieze, own, own_facing, 2.52);
-		bent = normalize(bent + mat3(MODEL_MATRIX) * d93_leaning(own_facing, cut.xy));
+		bent = normalize(bent + d93_turned(d93_leaning(own_facing, cut.xy), turned));
 		open *= cut.z;
 	}
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);

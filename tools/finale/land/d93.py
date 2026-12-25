@@ -173,6 +173,7 @@ def vault(u, y, w):
     wide = 1.62 * w / 23.6
     cross = np.where(y > SPRING, (np.hypot(u, (y - SPRING) * (wide / 1.32)) - wide) * 0.85, np.abs(u) - wide)
     d = np.maximum(np.maximum(SPRING - 0.3 - y, (y - roof(w)) * 0.96), slab(w, 20.95, 26.38))
+    d = np.maximum(d, np.minimum(ARCADE - 0.03 - w, 4.47 - y)) # Over the arcade there is only the roof.
     d = np.maximum(d, -np.minimum(barrel, cross))
     # Ribs across, and along the groins.
     edge = w * BAY / 2 - np.abs(u)
@@ -208,7 +209,7 @@ def bare_wall(y, w):
     return np.maximum(slab(w, WALL, OUTER), slab(y, -0.6, 5.2))
 
 
-@piece("niche", ((-2.4, -0.5, 24.96), (2.4, 5.4, 26.45)), 0.021, 4600, 120, True)
+@piece("niche", ((-2.4, -0.5, 24.5), (2.4, 5.4, 26.45)), 0.021, 4600, 120, True)
 def niche(u, y, w):
     """A place for one figure, under a shell."""
     d = bare_wall(y, w)
@@ -281,7 +282,7 @@ def cell(u, y, w):
 
 # The ladder. Here points are (across, up, toward the climber).
 
-@piece("beam", ((-0.27, -0.03, -0.22), (0.27, 2.55, 0.22)), 0.0085, 8000)
+@piece("beam", ((-0.27, -0.03, -0.22), (0.27, 2.55, 0.22)), 0.0085, 14000)
 def beam(u, y, w):
     """2.52 m of an upright. Its face is a vine that climbs, with a bird or a leaf in every turn."""
     d = np.maximum(np.maximum(np.abs(u) - 0.145, np.abs(w) - 0.115) + 0.012, -9)

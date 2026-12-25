@@ -17,11 +17,13 @@ const float WALL = 25.35;
 varying vec3 at;
 varying vec3 facing;
 varying vec3 world_at;
+varying vec3 turned; // Which way the bay's own X points. MODEL_MATRIX is another one in fragment().
 varying float gilt;
 
 void vertex() {
 	at = VERTEX;
 	facing = NORMAL;
+	turned = normalize(mat3(MODEL_MATRIX) * vec3(1.0, 0.0, 0.0));
 	world_at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 
@@ -40,7 +42,7 @@ void fragment() {
 	float a = at.x / at.z;
 	float u = at.x;
 	float y = at.y;
-	vec3 w = pow(abs(normalize(mat3(MODEL_MATRIX) * n)), vec3(4.0));
+	vec3 w = pow(abs(normalize(d93_turned(n, turned))), vec3(4.0));
 	w /= w.x + w.y + w.z;
 	vec3 stone = triple(stone_color, world_at * 0.33, w);
 	stone = d93_ivory(stone);
@@ -78,6 +80,11 @@ void fragment() {
 			cut.a = max(cut.a, line * step(2.95, y));
 			gold = max(gold, cut.a * smoothstep(0.88, 0.68, cloud));
 			cut_deep = 0.4 * lapis;
+			if (r < ARCADE + 0.02 && abs(n.z) > 0.7) { // Seen through the flowers over the arches.
+				lapis = 1.0 - cut.a;
+				gold = cut.a;
+				calm = 0.55;
+			}
 		}
 	} else if (kind >= 3) {
 		bool inside = r < WALL + 0.02 && n.z < -0.5;
@@ -147,10 +154,19 @@ void fragment() {
 			gold = max(rays, cut.a * step(y, 2.2) * 0.9);
 			lapis = 1.0 - gold;
 		}
-		if (kind == 5 && r > 26.3) { // In the hermit's cell the walls are bare, but for a few stars.
+		if (kind == 5 && r > 26.05) { // In the hermit's cell the walls are bare, but for a vine and a few stars.
+			float side_ = 1.55 - abs(u);
+			float back = 28.25 - r;
+			calm = -0.80 * (1.0 - 0.40 * exp(-max(back, 0.0) * 3.5) * step(abs(n.z), 0.7)) * (1.0 - 0.40 * exp(-max(side_, 0.0) * 3.5) * step(abs(n.x), 0.7)) * (1.0 - 0.45 * exp(-y * 4.0) * step(n.y, 0.7));
+			calm *= mix(0.55, 1.0, step(length(vec2(u, y - 1.95)), 0.40) * step(28.0, r) + smoothstep(2.6, 0.4, r - 26.0));
 			cut = texture(strips, vec3((abs(n.x) > 0.6 ? r : u) / 6.4, 1.0 - y / 1.6, 10.0));
 			lapis = 0.0;
 			gold = cut.a * smoothstep(1.6, 2.2, y) * smoothstep(0.75, 0.55, cloud) + near_to(length(vec2(u, y - 1.95)), 0.34, 0.05) * step(28.0, r);
+			if (y > 1.02 && y < 1.34 && length(vec2(u, y - 1.95)) > 0.45 && n.y < 0.7) {
+				cut = texture(strips, vec3((abs(n.x) > 0.6 ? r : u) / 1.28, 1.0 - (y - 1.02) / 0.32, 2.0));
+				gold = cut.a * smoothstep(0.95, 0.7, cloud);
+				cut_deep = 0.7;
+			}
 			gold = min(gold, 1.0);
 		}
 	} else {
@@ -173,7 +189,8 @@ void fragment() {
 		// The pair in the middle is turned from lapis.
 		lapis = step(post, 0.105) * step(foot, y) * step(y, low);
 		if (lapis > 0.5) { // Gold is wound round it.
-			float wound = abs(fract(atan(kind == 0 ? u : abs(u) - 1.44, fract((r - 21.3) * 4.4) - 0.5) / 6.2831853 + y * 2.2) - 0.5);
+			float axis = kind == 0 ? (near_in < near_out ? 21.36 : 21.69) : (r < 21.415 ? 21.30 : r < 21.64 ? 21.53 : 21.75);
+			float wound = abs(fract(atan(kind == 0 ? u : (abs(u) - 1.44) * sign(u), r - axis) / 6.2831853 + y * 1.9) - 0.5);
 			gold = max(gold, smoothstep(0.42, 0.45, wound) * smoothstep(0.9, 0.7, cloud));
 			lapis = 1.0 - gold;
 		}
@@ -188,7 +205,8 @@ void fragment() {
 			cut = texture(strips, vec3(a / BAY * 0.75 + 0.25, 1.0 - (y - 2.36) / 1.7, 2.0));
 			float clear = step(to + 0.03, ring) * step(2.45, y);
 			cut_deep = 0.55 * clear;
-			gold = max(gold, cut.a * 0.85 * smoothstep(0.85, 0.65, cloud) * clear);
+			gold = max(gold, cut.a * smoothstep(0.95, 0.75, cloud) * clear);
+			lapis = max(lapis, clear * (1.0 - gold) * smoothstep(0.98, 0.86, cloud));
 		}
 		gold = max(gold, step(4.03, y) * step(y, 4.18));
 		float between = step(4.18, y) * step(y, 4.40);
@@ -212,9 +230,9 @@ void fragment() {
 	color = mix(color, leaf, gold);
 	vec2 slope = (cut.rg - 0.5) / 0.30 * cut_deep;
 	vec3 bent = n + bump * 0.18 * (1.0 - gold) * vec3(1.0, 1.0, 1.0) * 0.5 + (side * slope.x - rise * slope.y) + vec3(tilt.x, tilt.y, tilt.x) * 0.09 * gold;
-	vec3 world = normalize(mat3(MODEL_MATRIX) * normalize(bent));
+	vec3 world = normalize(d93_turned(normalize(bent), turned));
 	vec3 view = normalize(CAMERA_POSITION_WORLD - world_at);
-	float open = max(COLOR.r, calm) * mix(1.0, cut.b * 1.15, cut_deep * 0.8);
+	float open = (calm < 0.0 ? -calm : max(COLOR.r, calm)) * mix(1.0, cut.b * 1.15, cut_deep * 0.8);
 	// Under the vault the light comes in from the garth, along the ground.
 	float under = step(20.9, r) * smoothstep(ARCADE - 0.2, ARCADE + 1.2, r) * step(y, 4.4) * step(r, WALL + 0.9);
 	if (n.y > 0.35 && y > 4.4) {

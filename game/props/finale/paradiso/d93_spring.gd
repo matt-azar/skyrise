@@ -62,7 +62,8 @@ func _ready() -> void:
 	post.height = 0.62
 	block.mesh = post
 	block.position = _home - Vector3.UP * 0.31
-	var plain := FinaleFigures.stone(Color("#e6d9bf"), 0.7, 0.0, 0.2)
+	var plain := hall.metal(0.0, Color("#cdbb98"), 0.0)
+	plain.set_shader_parameter(&"under", 1.0)
 	block.material_override = plain
 	loop("loop_d93_water", Vector3(0, 0.8, 0), -26.0, 7.0).play()
 	_use = handle("Fill the bowl", Vector3(0.34, 0.24, 0.34), _home + Vector3.UP * 0.06, func(player: Player) -> void: _on_used(player))

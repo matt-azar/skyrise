@@ -66,3 +66,8 @@ vec3 d93_climbing(sampler2DArray strips, float which, vec3 own, vec3 facing, flo
 vec3 d93_leaning(vec3 facing, vec2 slope) {
 	return vec3(0.0, slope.x, 0.0) + (abs(facing.x) > abs(facing.z) ? vec3(0.0, 0.0, slope.y) : vec3(slope.y, 0.0, 0.0));
 }
+
+// Turns a way round the vertical, to where X points.
+vec3 d93_turned(vec3 way, vec3 x) {
+	return vec3(way.x * x.x - way.z * x.z, way.y, way.x * x.z + way.z * x.x);
+}

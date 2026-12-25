@@ -88,24 +88,24 @@
 		"level": 93,
 		"finale": true,
 		"at": [
-			24.6,
+			26.2,
 			1.67,
-			1.2
+			1.0
 		],
-		"yaw": -72,
-		"pitch": -10
+		"yaw": -58,
+		"pitch": -16
 	},
 	{
 		"name": "paradiso_7_rule",
 		"level": 93,
 		"finale": true,
 		"at": [
-			-24.6,
+			-25.6,
 			1.67,
-			-1.0
+			0.5
 		],
-		"yaw": 72,
-		"pitch": -6
+		"yaw": 78,
+		"pitch": -12
 	},
 	{
 		"name": "paradiso_7_bell",
@@ -136,12 +136,12 @@
 		"level": 93,
 		"finale": true,
 		"at": [
-			2.2,
+			3.0,
 			1.67,
-			7.6
+			8.6
 		],
-		"yaw": -28,
-		"pitch": 0
+		"yaw": -20,
+		"pitch": 2
 	},
 	{
 		"name": "paradiso_7_rungs",
@@ -274,10 +274,10 @@
 		"at": [
 			0.0,
 			231.67,
-			-5.4
+			-4.95
 		],
 		"yaw": 180,
-		"pitch": -52,
+		"pitch": -56,
 		"done": true
 	},
 	{

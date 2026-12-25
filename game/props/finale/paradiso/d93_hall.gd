@@ -47,6 +47,7 @@ var flocks: Array[ShaderMaterial] = []
 
 var _ground: FinaleGround
 var _fog := 0.0
+var _gates_pale := false
 var _seen_from := -1000.0
 var _loops: Array[AudioStreamPlayer] = []
 var _pearls: FinaleSouls
@@ -95,7 +96,6 @@ func _ready() -> void:
 	_build_flocks()
 	add_child(FinaleMotes.new())
 	_hush()
-	_pale_gates.call_deferred()
 	_air = loop("loop_d93_air", Vector3(0, 3, 0), AIR_DB, 90.0)
 	_air.play()
 
@@ -109,6 +109,8 @@ func eye_height() -> float:
 func _process(delta: float) -> void:
 	for speaker: AudioStreamPlayer in _loops: # It is silent here, even the vents.
 		speaker.volume_linear = 0.0
+	if not _gates_pale:
+		_pale_gates()
 	var up := eye_height()
 	if absf(up - _seen_from) > 0.05: # A sky that changes is drawn anew for what mirrors it.
 		_seen_from = up
@@ -122,11 +124,15 @@ func _process(delta: float) -> void:
 
 ## The gates are in the gold of this place, with its own lapis in them.
 func _pale_gates() -> void:
+	var gates := get_tree().get_nodes_in_group(&"finale_gates")
+	_gates_pale = gates.size() >= 2 # The props of a level come one after another.
+	if not _gates_pale:
+		return
 	var gilt := metal(1.0, Color("#eadcc0"), 0.25)
 	gilt.set_shader_parameter(&"by_alpha", true)
 	var door := ShaderMaterial.new()
 	door.shader = DOOR
-	for gate: Node in get_tree().get_nodes_in_group(&"finale_gates"):
+	for gate: Node in gates:
 		for node: Node in gate.find_children("*", "MeshInstance3D", true, false):
 			var shown := node as MeshInstance3D
 			var paint := shown.material_override as ShaderMaterial
@@ -148,7 +154,7 @@ func _hush() -> void:
 func _light() -> void:
 	sun = DirectionalLight3D.new()
 	sun.light_color = Color("#ffe9bf")
-	sun.light_energy = 3.0
+	sun.light_energy = 2.4
 	sun.light_bake_mode = Light3D.BAKE_DISABLED
 	sun.shadow_enabled = true
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
@@ -169,7 +175,7 @@ func _light() -> void:
 		_ground.air.ambient_light_energy = 0.35
 		_ground.air.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
 		_ground.air.adjustment_enabled = true # Rich in all this light.
-		_ground.air.adjustment_saturation = 1.28
+		_ground.air.adjustment_saturation = 1.14
 		_ground.air.adjustment_contrast = 1.12
 		_fog = _ground.air.fog_density
 	else:
@@ -225,7 +231,7 @@ static func spun(outline: PackedVector2Array, sides: int) -> ArrayMesh:
 			normals.append(n)
 		for i: int in sides:
 			var q := first + i * 2
-			faces.append_array(PackedInt32Array([q, q + 1, q + 2, q + 1, q + 3, q + 2]))
+			faces.append_array(PackedInt32Array([q, q + 2, q + 1, q + 1, q + 2, q + 3]))
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = points
@@ -239,15 +245,15 @@ static func spun(outline: PackedVector2Array, sides: int) -> ArrayMesh:
 ## The floor: the earth in the middle, and round it the seven spheres, each in its own metal.
 func _build_garth() -> void:
 	var list: Array = [
-		[HEAVEN, 2.1, Color("#1b3a8c"), 1.0],
+		[HEAVEN, 2.1, Color("#2345a6"), 1.0],
 		[LACE, 0.45, Color("#cdb27c"), 1.0],
 		[MOON, 1.9, Color("#c9cdd6"), 0.85],
 		[MERCURY, 1.9, Color("#b9bf95"), 0.95],
-		[VENUS, 2.1, Color("#c58a78"), 0.9],
-		[SOL, 2.6, Color("#e2b765"), 1.0],
-		[MARS, 2.2, Color("#a5483a"), 0.95],
+		[VENUS, 2.1, Color("#b5806f"), 0.9],
+		[SOL, 2.6, Color("#b88a3e"), 1.0],
+		[MARS, 2.2, Color("#84403c"), 0.95],
 		[JUPITER, 2.3, Color("#d3d6de"), 0.95],
-		[SATURN, 3.2, Color("#2a4796"), 1.0],
+		[SATURN, 3.2, Color("#2749ac"), 1.0],
 		[LACE, 0.5, Color("#cdb27c"), 1.0],
 	]
 	var material := bands(0.0, GARTH, list)
@@ -378,8 +384,8 @@ func _build_rings() -> void:
 		var list: Array = []
 		for entry: Array in RINGS[i][2]:
 			# Lapis under the smallest carvings, so that their order can be seen from afar.
-			var dark: bool = entry[0] in [SATURN, JACKDAWS]
-			list.append([entry[0], entry[1], Color("#2b4a9c") if dark else Color("#dcc594"), 1.0])
+			var dark: bool = entry[0] in [SATURN, JACKDAWS, SCALE]
+			list.append([entry[0], entry[1], Color("#2b50b4") if dark else Color("#dcc594"), 1.0])
 		var material := bands(from.x, to.x, list, true)
 		material.set_shader_parameter(&"relief", 1.3)
 		material.set_shader_parameter(&"grooves", 60.0 / (to.x - from.x) * 1.0)
@@ -402,24 +408,27 @@ func _build_crown() -> void:
 	var list: Array = [
 		[LACE, 0.7, Color("#e2cf9f"), 1.0],
 		[SCALE, 1.5, Color("#e9dcba"), 1.0],
-		[SOL, 3.0, Color("#f0e4c4"), 1.0],
-		[HEAVEN, 1.9, Color("#1b3a8c"), 1.0],
+		[SOL, 3.0, Color("#d2b983"), 1.0],
+		[HEAVEN, 1.9, Color("#2345a6"), 1.0],
 		[MERCURY, 1.3, Color("#ece0c0"), 1.0],
 		[LACE, 0.6, Color("#e2cf9f"), 1.0],
 	]
 	var material := bands(CROWN_IN, CROWN_OUT, list)
-	material.set_shader_parameter(&"glow", 0.10)
+	material.set_shader_parameter(&"glow", 0.18)
 	var top := part(spun(PackedVector2Array([Vector2(CROWN_IN + 0.1, 0.0), Vector2(CROWN_OUT, 0.0)]), 144), Vector3.ZERO, held)
 	top.material_override = material
 	var under := part(spun(PackedVector2Array([Vector2(CROWN_OUT, -0.35), Vector2(12.4, -0.95), Vector2(9.0, -1.15), Vector2(6.2, -0.95), Vector2(CROWN_IN, -0.5)]), 144), Vector3.ZERO, held)
-	under.material_override = bands(CROWN_IN, CROWN_OUT, [[LACE, 0.7], [SATURN, 2.0, Color("#2b4a9c")], [SOL, 3.4], [SATURN, 2.0, Color("#2b4a9c")], [LACE, 0.7]])
+	under.material_override = bands(CROWN_IN, CROWN_OUT, [[LACE, 0.7], [SATURN, 2.0, Color("#2b50b4")], [SOL, 3.4], [SATURN, 2.0, Color("#2b50b4")], [LACE, 0.7]])
 	(under.material_override as ShaderMaterial).set_shader_parameter(&"glow", 0.12)
 	_solid(spun(PackedVector2Array([Vector2(CROWN_IN, 0.0), Vector2(CROWN_OUT + 0.2, 0.0)]), 72), held.transform)
 	var ivory := metal(0.55, Color("#f3e8d0"), 0.4)
 	var places: Array = []
 	for i: int in 24:
 		places.append(Transform3D(Basis(Vector3.UP, TAU * i / 24), held.position))
-	many(model("coping"), places, ivory)
+	var edge := metal(0.75, Color("#f3e8d0"), 0.4)
+	edge.set_shader_parameter(&"strips", strips)
+	edge.set_shader_parameter(&"round_frieze", Vector3(CROWN_IN - 0.03, CROWN_IN + 0.39, float(LACE)))
+	many(model("coping"), places, edge)
 	places = []
 	for i: int in BAYS:
 		places.append(Transform3D(Basis(Vector3.UP, TAU * i / BAYS), held.position))
@@ -489,7 +498,7 @@ func great_pearl() -> Vector3:
 
 func _build_flocks() -> void:
 	# Those that come down the ladder and wheel off, like jackdaws at daybreak.
-	flock(720, 0, Vector2(0.07, 0.17), 1.0)
+	flock(1100, 0, Vector2(0.08, 0.19), 1.0)
 	# And those that go round on the great rings, in their order.
 	var places: Array[Color] = []
 	var held := Basis(Vector3.RIGHT, TILT)
@@ -501,8 +510,17 @@ func _build_flocks() -> void:
 			var count := int(TAU * at.x / (3.2 + at.x * 0.035))
 			for k: int in count:
 				places.append(Color(float(k) / count, at.x, at.y + 0.9 + at.x * 0.006, 0.0021 / (1.0 + i * 0.6) * (1.0 if i % 2 == 0 else -1.0)))
-	var choirs := flock(places.size(), 1, Vector2(0.10, 0.16), 0.85, places)
+	var choirs := flock(places.size(), 1, Vector2(0.16, 0.26), 1.0, places)
+	(choirs.material_override as ShaderMaterial).set_shader_parameter(&"least", 0.0034)
 	choirs.basis = held
+	# Round the crown they stand in tiers, as in a theater whose far side can't be seen.
+	places.clear()
+	for tier: int in 15:
+		var up := deg_to_rad(3.0 + tier * 3.1)
+		var count := int(210 * cos(up))
+		for k: int in count:
+			places.append(Color((k + 0.5 * (tier % 2)) / count, cos(up) * 150.0, TOP + sin(up) * 150.0, 0.0028 * (1.0 if tier % 2 == 0 else -1.0)))
+	flock(places.size(), 1, Vector2(0.75, 1.25), 1.0, places)
 
 
 ## Lights that fly by themselves, all in the shader. `mode` is what they do there.
