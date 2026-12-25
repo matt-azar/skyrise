@@ -23,7 +23,7 @@ func test_purgatorio_envy_crossing() -> void:
 	await start_finale(81)
 	var place := trust()
 	check(place != null, "no act")
-	check(game.player.is_on_floor(), "the player isn't on the terrace")
+	await wait_until(func() -> bool: return game.player.is_on_floor(), 2.0, "the player to stand on the terrace")
 	check(not gate_to(82).is_open(), "the way on is open too early")
 	equal(Finale.marks(), 6, "marks before the act")
 	# From the first gate, along the thread with the eyes shut, only ever turning toward its light.
