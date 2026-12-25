@@ -23,10 +23,12 @@ var _places: Dictionary[String, String] = {}
 var _real: Dictionary[String, bool] = {}
 var _began := 0
 var _watcher: Thread
+var _quick := QuickScenes.new()
 
 
 func _ready() -> void:
 	get_tree().process_frame.connect(_let_sound_finish)
+	ResourceLoader.add_resource_format_loader(_quick, true)
 	# The game needs the tree's root to itself between tests.
 	await get_tree().process_frame
 	var ran := 0
@@ -67,7 +69,9 @@ func keep(path: String) -> void:
 	var scene: PackedScene = _kept.get(path)
 	_kept.erase(path)
 	if scene == null:
+		_quick.missed()
 		scene = load(path) as PackedScene
+		_quick.copy(_quick.missed())
 	_kept[path] = scene # Last in the list is newest.
 	while _kept.size() > KEEP:
 		_kept.erase(_kept.keys()[0])

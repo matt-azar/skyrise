@@ -98,6 +98,18 @@ func wait_until(condition: Callable, seconds: float, what: String) -> bool:
 	return true
 
 
+## Waits for something that another thread is reading or working out, which takes as
+## long as it takes however fast the game's clock runs. Fails after `seconds` of real time.
+func wait_for_work(condition: Callable, seconds: float, what: String) -> bool:
+	var deadline := Time.get_ticks_msec() + int(seconds * 1000.0)
+	while not condition.call():
+		if Time.get_ticks_msec() > deadline:
+			check(false, "timed out waiting for " + what)
+			return false
+		await get_tree().process_frame
+	return true
+
+
 func press(action: StringName) -> void:
 	for down: bool in [true, false]:
 		var event := InputEventAction.new()
