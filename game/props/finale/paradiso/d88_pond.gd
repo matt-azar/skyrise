@@ -124,11 +124,6 @@ func _build() -> void:
 	_lay_out()
 	_wake_lights()
 	add_child(FinaleMotes.new())
-	if OS.has_environment("D88_AT"): # TEMPORARY
-		progress = float(OS.get_environment("D88_AT"))
-		_time = 60.0
-		_middle = at(turn, KNEEL - 3.2, WATER)
-		_tell(progress - 0.1)
 	_pad = loop("loop_d88_pond", Vector3(0, 3, 0), -13.0, 80.0)
 	_pad.play()
 	_hush = loop("loop_d88_near", at(180.0, 12.0, 0.5), -60.0, 60.0)
@@ -221,6 +216,8 @@ func _line_shore() -> void:
 		var material := ground.material_of(model)
 		_dye(material)
 		material.set_shader_parameter(&"shore", model != "d88_drum")
+		if model != "d88_drum":
+			material.set_shader_parameter(&"lapis", Color("#3059bd"))
 		_models[model] = (load(LAND % model) as PackedScene).instantiate()
 		for node: Node in _models[model].get_children():
 			if node is MeshInstance3D and node.name != &"solid":
@@ -477,7 +474,7 @@ func _place_lights(_delta: float) -> void:
 		if lay > 0.0 and not fades:
 			var eased := lay * lay * (3.0 - 2.0 * lay)
 			where = where.lerp(_slot(stone, i % TO_EACH), eased) + Vector3.UP * sin(eased * PI) * 0.35
-			bright = lerpf(bright, 0.22 if i % TO_EACH else 0.4, eased)
+			bright = lerpf(bright, 0.11 if i % TO_EACH else 0.26, eased)
 		var deep := maxf(WATER - where.y, 0.0)
 		_lights.put(i, where, lerpf(0.42 if i < 10 else 0.27, 0.14 if i % TO_EACH else 0.3, lay))
 		_lights.tint(i, Color("#ffe3ac").lerp(Color("#8fb4ff"), clampf(deep / 13.0, 0.0, 0.85)), bright * (1.0 / (1.0 + deep * 0.05)))

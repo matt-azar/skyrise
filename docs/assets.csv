@@ -5906,3 +5906,26 @@ art/sounds/loop_b10_company.ogg,"A soft chord of open fifths, made by tools/audi
 art/models/finale_rock/b10_*.glb,"The land, castle and boat of B10, carved by tools/finale/land/b10.py",Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/gate_paradiso.glb,The gate between the heavens. Made by tools/finale/land/gates.py,Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/slab_paradiso.glb,The slab in it. Made by tools/finale/land/gates.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/d88_*.glb,"Mercury's hall, cut by tools/finale/land/d88.py. The frieze also uses the elephant and horse already listed",Made for Skyrise,Skyrise,Own work
+art/pictures/paradiso/d88_engraved.png,"Mercury's path as drawn by Ptolemy's circles, made by tools/finale/land/d88_dome.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d88_bowl.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_breath.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_dome.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_hush.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_leave.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_stone_0.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_stone_1.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_stone_2.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_stone_3.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_stone_4.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_stone_5.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_stone_6.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_stone_7.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_touch_0.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_touch_1.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_touch_2.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_touch_3.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_touch_4.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_turn.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d88_near.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d88_pond.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work

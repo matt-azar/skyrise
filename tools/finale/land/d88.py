@@ -221,7 +221,7 @@ def hall():
              (STONE, [[18.55, WATER + 0.33, 1], [18.95, WATER + 0.33, 1], [19.2, WATER + 0.33, 0.72]]), (LAPIS, [[19.2, WATER + 0.33, 0.8], [19.2, -0.03, 1]]), (GOLD, [[19.2, -0.03, 1], [19.2, 0.0, 1], [19.24, 0.001, 1]]),
              (STONE, [[19.2, 0, 1], [21, 0, 1], [23, 0, 1], [25, 0, 0.95], [25.7, 0, 0.8], [26.02, 0, 0.5], [26.5, 0, 0.3]])]
     shore = lathe_part(shore, 288)
-    low = lathe_part([(STONE, [[26.13, 0, 0.45], [26.13, 0.4, 0.9]]), (GOLD, curve(26.13, 0.4, 26.13, 0.5, 0.9, 1, 0.4)), (STONE, [[26.13, 0.5, 0.9], [26.5, 0.5, 0.5]]), (GOLD, curve(26.52, 5.08, 26.12, 5.32, 0.55, 0.95, -0.2)), (STONE, [[26.12, 5.32, 0.95], [26.12, 5.42, 1]]), (GOLD, curve(26.12, 5.42, 26.2, 5.5, 1, 1, 0.5)), (STONE, [[26.2, 5.5, 1], [26.75, 5.5, 0.6]]),
+    low = lathe_part([(STONE, [[25.98, 0, 0.45], [25.98, 0.36, 0.9]]), (GOLD, curve(25.98, 0.36, 25.98, 0.5, 0.9, 1, 0.45)), (STONE, [[25.98, 0.5, 0.95], [26.25, 0.5, 0.8], [26.5, 0.5, 0.5]]), (GOLD, curve(26.52, 5.08, 26.12, 5.32, 0.55, 0.95, -0.2)), (STONE, [[26.12, 5.32, 0.95], [26.12, 5.42, 1]]), (GOLD, curve(26.12, 5.42, 26.2, 5.5, 1, 1, 0.5)), (STONE, [[26.2, 5.5, 1], [26.75, 5.5, 0.6]]),
                        (LAPIS, [[26.75, 5.5, 0.62], [26.75, 5.75, 0.9], [26.75, 6.6, 1], [26.75, 7.55, 0.95], [26.75, 7.9, 0.75]])], 220, 11.25, 348.75)
     high = lathe_part([(SILVER, curve(26.75, 7.9, 26.42, 8.05, 0.7, 0.9, -0.25)), (GOLD, curve(26.42, 8.05, 26.42, 8.2, 0.95, 1, 0.5)), (STONE, [[26.42, 8.2, 1], [26.3, 8.36, 1]]), (GOLD, curve(26.3, 8.36, 26.36, 8.46, 1, 1, 0.5)),
                         (STONE, [[26.36, 8.46, 1], [27.6, 8.46, 0.8]])], 240)
@@ -266,9 +266,8 @@ def bay_place(p):
     band = np.maximum(np.maximum(np.abs(np.hypot(fold, y - spring) - 1.61) - 0.105, z - 0.06), spring - y)
     d = np.minimum(d, np.maximum(band, -0.4 - z))
     d = np.minimum(d, np.hypot(np.hypot(fold, y - spring) - 1.7, z - 0.06) - 0.045 + 100 * (y < spring))
-    # The bench that all stands on, with a molding.
-    d = np.minimum(d, np.maximum(z - 0.3, y - 0.42))
-    d = np.minimum(d, np.maximum(np.hypot(np.maximum(z - 0.27, 0), y - 0.46) - 0.075, -0.6 - z))
+    # The bench that all stands on. What shows of it is spun with the drum, in hall().
+    d = np.minimum(d, np.maximum(z - 0.24, y - 0.45))
     # Two slender columns on each side, before the wall.
     cx, cz = fold - 1.6, z - 0.1
     r = np.hypot(cx, cz)
@@ -304,7 +303,6 @@ def bay_paint(v, n):
     kind[(np.hypot(np.hypot(fold, y - 3.3) - 1.7, z - 0.06) < 0.06) & (y > 3.3)] = GOLD
     kind[(np.hypot(fold - HALF, y - 4.72) < 0.26) & (z > -0.112)] = GOLD
     kind[(o < 1.33) & (z < -0.2) & (np.abs(y - 3.3) < 0.055)] = GOLD
-    kind[(np.abs(y - 0.46) < 0.08) & (z > 0.24)] = GOLD
     return kind
 
 
@@ -950,7 +948,7 @@ def reeds():
                     break
         for i, (x, z) in enumerate(spots):
             p.add(pad([x, 0, z], dice.uniform(0.17, 0.27), dice.uniform(0, 6.3)), STONE if i % 3 else SILVER, 1.0)
-        for i, size in enumerate((0.2, 0.14)):
+        for i, size in enumerate((0.3, 0.2)):
             x, z = spots[i * 2]
             p.add(flower([x + 0.04, 0.03, z], size, 1.0 - 0.35 * i), SILVER)
             p.add(ball([x + 0.04, 0.05, z], [size * 0.28, size * 0.3, size * 0.28], 2), GOLD, 1.0)

@@ -132,7 +132,7 @@ Each act asks for less than the one before. The light of the place leans toward 
 | Level | Sphere | The place | The act |
 |---|---|---|---|
 | 87 | Moon. Cantos 1 to 5 | A pearl from within: a white shell with dim faces in its walls, like reflections in shallow water. The edge of the garden below | **Letting go.** Step off the edge. The fall slows, stops and becomes a rise |
-| 88 | Mercury. 5 to 7 | A round pond, perfectly still, under a silver dome | **Attention.** Kneel (crouch) at the edge and wait. Lights gather like fish and form a path over the water |
+| 88 | Mercury. 5 to 7 | A round hall 55 m across: a black pond under a silver dome engraved with Mercury's path, forty-eight niches, and the eagle's flight from Troy to Justinian as a frieze. The pond's reflection is a copy of the hall, upside down below the water (`d88_mirror.gdshaderinc`), so anything added to the hall needs its copy: see `mirror()` in `d88_pond.gd` | **Attention.** Kneel (crouch) anywhere on the rim. Lights gather like fish and lay a path of stones to the island. Rising only pauses it. The bowl, the armillary, the feather and the book of laws can be used |
 | 89 | Venus. 8, 9 | Rose and copper. Lights that wheel in rings, and an instrument of strings | **Creation.** Play anything. Every note is also a color, the lights dance to it and open the way |
 | 90 | Sun. 10 to 14 | Twenty-four lamps in two rings, and round them a clock of gold as large as the hall | **Sharing.** Light one lamp. The other twenty-three take the flame from it, and the clock starts |
 | 91 | Mars. 14 to 18 | Red dusk crossed by two beams of white dust | **Joining.** Stand where the beams meet. The player's own light becomes one of the sparks |

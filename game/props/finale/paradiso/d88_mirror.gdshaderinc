@@ -33,3 +33,23 @@ vec3 d88_around(vec3 way) {
 	vec3 low = mix(vec3(0.03, 0.05, 0.14), vec3(0.34, 0.35, 0.38), smoothstep(-0.7, -0.38, up) * smoothstep(-0.2, -0.34, up));
 	return mix(mix(low, drum, smoothstep(-0.16, 0.02, up)), high, smoothstep(0.26, 0.36, up));
 }
+
+// The hall as polished stone shows it: the dark niches between their pale columns, the frieze, the cornices and
+// the dome. `soft` is how blurred that is, in meters on the wall.
+vec3 d88_hall(vec3 at, vec3 way, float soft) {
+	vec2 flat_ = way.xz;
+	float a = max(dot(flat_, flat_), 0.000001);
+	float b = dot(at.xz, flat_);
+	float c = dot(at.xz, at.xz) - 26.6 * 26.6;
+	float t = (-b + sqrt(max(b * b - a * c, 0.0))) / a;
+	float high = at.y - water - 0.5 + way.y * t;
+	vec3 hit = at + way * t;
+	float x = abs(fract(atan(hit.x, -hit.z) / TAU * 48.0 + 0.5) - 0.5) / 48.0 * TAU * 26.6;
+	float arch = (high > 3.3 ? length(vec2(x, high - 3.3)) : x) - 1.42;
+	vec3 pale = vec3(0.23, 0.26, 0.24);
+	vec3 blue = vec3(0.012, 0.022, 0.09);
+	vec3 low = mix(blue + vec3(0.05, 0.07, 0.12) * smoothstep(3.2, 4.4, high), pale, smoothstep(-soft, soft, arch));
+	low = mix(low, blue + vec3(0.03, 0.03, 0.04), smoothstep(5.4 - soft, 5.4 + soft, high));
+	low += vec3(0.42, 0.28, 0.09) * (exp(-pow((high - 5.3) / (0.15 + soft), 2.0)) + exp(-pow((high - 8.2) / (0.18 + soft), 2.0)) + 0.6 * exp(-pow((high - 0.5) / (0.1 + soft), 2.0)));
+	return mix(low, d88_around(way), smoothstep(8.2, 8.6 + soft, high));
+}

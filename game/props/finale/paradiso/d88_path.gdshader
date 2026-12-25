@@ -30,8 +30,8 @@ void fragment() {
 	vec3 color = mix(pearl, gold, 0.35 + 0.4 * sheen) * body * (0.16 + 0.16 * exp(-r * 2.5));
 	color += gold * (line(r - 0.97, 0.022, px) * 1.2 + line(r - 0.86, 0.008, px) * 0.8 + line(r - 0.36, 0.012, px) * 0.9);
 	color += gold * rays * smoothstep(0.86, 0.2, r) * smoothstep(0.12, 0.38, r) * 0.45;
-	color += mix(gold, vec3(1.0), 0.6) * exp(-r * r * 22.0) * 0.9;
-	color += mix(gold, pearl, 0.5) * exp(-max(r - 0.97, 0.0) * 9.0) * smoothstep(1.35, 1.0, r) * step(0.97, r) * 0.28;
+	color += mix(gold, vec3(1.0), 0.6) * exp(-r * r * 22.0) * 0.5;
+	color += mix(gold, pearl, 0.5) * exp(-max(r - 0.97, 0.0) * 9.0) * smoothstep(1.35, 1.0, r) * step(0.97, r) * 0.16;
 	color *= 1.05 + 0.08 * sin(TIME * 0.9 + state.z * 40.0) + state.y * 2.1;
 	float fresh = smoothstep(0.0, 0.5, laid) * (1.0 - smoothstep(0.5, 1.0, laid));
 	ALBEDO = color * (1.0 + fresh * 2.5);

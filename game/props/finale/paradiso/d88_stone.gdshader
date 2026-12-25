@@ -224,6 +224,12 @@ void fragment() {
 	float spot = pow(max(dot(bent, normalize(view + way_a)), 0.0), mix(70.0, 22.0, metal)) * seen;
 	float low = pow(max(dot(bent, normalize(view + way_b)), 0.0), 18.0) * open * clamp(1.0 - distance(finale_key_b.xyz, place) / max(finale_key_b.w, 0.01), 0.0, 1.0);
 	float dim = mix(1.0, open * open, 0.85);
+	if (shore && n.y > 0.9) { // Polished, so the hall stands in it.
+		vec3 still = reflect(-view, normalize(n + bump * 0.02));
+		float glance = 0.09 + 0.75 * pow(1.0 - clamp(view.y, 0.0, 1.0), 3.0);
+		mirrored = d88_hall(place, still, 0.12 + 0.02 * distance(eye, place)) * glance / (0.13 + edge * 0.6);
+		light *= 0.8 - glance * 0.5;
+	}
 	vec3 polished = color * light + mirrored * ((shore ? 0.13 : 0.06) + edge * 0.6) * dim * mix(1.0, 0.35, second) + finale_key_a_color.rgb * spot * 0.05;
 	vec3 shining = color * (light * 0.45 + mirrored * 1.45 * dim + finale_key_a_color.rgb * spot * 0.7 + finale_key_b_color.rgb * low * 0.5);
 	ALBEDO = color * 0.4;

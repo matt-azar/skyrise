@@ -65,6 +65,9 @@ void fragment() {
 	float gleam = pow(toward, 7.0);
 	float sheen = 0.5 + 0.5 * sin(dot(back.xz, vec2(3.1, 4.3)) + back.y * 5.0 + drift * 3.0);
 	vec3 leaf = silver * mix(0.95, 1.05, lie.z) * mix(0.88, 1.08, drift) * (0.17 + 0.10 * sheen + 0.40 * pow(toward, 3.0));
+	// Each strip between two ribs swells a little, and shines along its middle.
+	float middle = abs(fract(turn / TAU * 48.0) - 0.5) * 2.0; // 0 on a rib.
+	leaf *= mix(0.62, 1.75, pow(middle, 1.8));
 	leaf = mix(leaf, leaf * vec3(0.14, 0.27, 0.95) + vec3(0.010, 0.032, 0.16) * mix(0.75, 1.25, lie.z), glaze * 0.92);
 	leaf *= 1.0 - lap * 0.13;
 	leaf += silver * pow(gleam, 5.0) * 0.6 * mix(1.0, 0.4, glaze);
