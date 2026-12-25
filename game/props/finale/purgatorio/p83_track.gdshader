@@ -49,7 +49,13 @@ float key_pattern(vec2 p, float w) {
 	return float((rows[clamp(row, 0, 6)] >> (7 - column)) & 1);
 }
 
+// Whether a layer of this strength shows here or in a neighboring point, which has to read the same textures.
+bool counts(float strength) {
+	return strength + fwidth(strength) > 0.002;
+}
+
 void fragment() {
+	bool low = finale_detail < 0.25; // On Low, layers that don't show are not read. High and Medium read them all.
 	vec3 n = normalize(facing);
 	vec3 w = pow(abs(n), vec3(5.0));
 	w = sides_that_count(w);
@@ -58,7 +64,13 @@ void fragment() {
 	a += a < 0.0 ? 360.0 : 0.0;
 	float dots = length(fwidth(at)) * 0.7;
 	vec3 stone = three(rock_color, at / meters, w);
-	vec3 wide = three(rock_color, at.zxy / meters * 0.21 + 0.31, w.zxy);
+	vec3 slow = at.zxy / meters * 0.21 + 0.31;
+	vec3 wide;
+	if (low) {
+		wide = texture(rock_color, slow.xy + slow.z * 0.5).rgb; // From above, and askew for the sides of the parapet.
+	} else {
+		wide = three(rock_color, slow, w.zxy);
+	}
 	vec3 color = mix(stone, vec3(dot(stone, vec3(0.333))) * vec3(1.04, 1.0, 0.94), 0.6) * mix(0.8, 1.25, wide.g) * tint.rgb * bright;
 	float metal = 0.0;
 	float rough = 0.62;
@@ -146,11 +158,17 @@ void fragment() {
 		float streak = texture(rock_color, vec2(a * 0.12, at.y * 0.06)).g;
 		color *= mix(vec3(0.74, 0.75, 0.78), vec3(1.05), smoothstep(0.25, 0.5, streak));
 	}
-	vec3 turf = three(second_color, at / second_meters, w) * second_tint.rgb;
-	color = mix(color, turf, grass);
+	if (!low || counts(grass)) {
+		vec3 turf = three(second_color, at / second_meters, w) * second_tint.rgb;
+		color = mix(color, turf, grass);
+	}
 	metal *= 1.0 - grass;
 	rough = mix(rough, 0.95, grass);
-	vec2 bump = texture(rock_normal, at.xz / meters).xy * 2.0 - 1.0;
+	float dist = distance(CAMERA_POSITION_WORLD, at);
+	vec2 bump = vec2(0.0);
+	if (!low || dist < 16.0) { // Farther off it only shimmers.
+		bump = (texture(rock_normal, at.xz / meters).xy * 2.0 - 1.0) * (low ? smoothstep(16.0, 9.0, dist) : 1.0);
+	}
 	vec3 bent = normalize(n + depth * mix(0.5, 1.4, grass) * vec3(bump.x, 0.0, bump.y) * abs(n.y));
 	vec2 seen = vec2(COLOR.g * p83_bars(at), COLOR.b);
 	vec3 light = finale_light(at, bent, COLOR.r, seen, 0.08);

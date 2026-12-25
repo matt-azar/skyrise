@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FRAMES, STOP = 16, 12 # Of the run, and of coming to rest.
 SECONDS, STOPPING = 0.74, 1.7
 RATE = 170
+CLEAR = 0.014 # How far a piece of cloth stays off what is under it.
 FINE = 3 # Times as many columns in the folds of a cloak as in the cloth that falls.
 UP = np.array([0.0, 1.0, 0.0])
 
@@ -38,17 +39,17 @@ PEOPLE = {
             "skirt": {"waist": 1.045, "long": 0.42, "flare": 0.55}, "arms": 1.0,
             "rest": {"head": (-14, -36, 0), "arm_l": ((0.32, -1, -0.02), (0.08, -1, 0.2)), "arm_r": ((-0.3, -1, 0.05), (-0.05, -1, 0.25)), "bend": (-6, -10, 0)}},
     "woman": {"body": {"sex": "female", "height": 1.7}, "hair": True, "lean": 7, "stride": 2.6, "knee": 0.85,
-              "skirt": {"waist": 1.02, "long": 0.68, "flare": 0.62}, "tunic": {"long": 0.52, "flare": 0.75}, "cloak": {"long": 1.35, "flare": 1.8, "open": 200}, "long_hair": 0.42, "arms": 0.85,
+              "skirt": {"waist": 1.02, "long": 0.68, "flare": 0.62}, "tunic": {"long": 0.52, "flare": 0.75}, "cloak": {"long": 1.35, "flare": 0.8, "open": 200}, "long_hair": 0.42, "arms": 0.85,
               "rest": {"head": (-14, -34, 6), "arm_l": ((0.3, -1, 0.1), (0.05, -0.8, 0.5)), "arm_r": ((-0.2, -0.75, 0.6), (0.75, 0.62, 0.35)), "bend": (-5, -12, 0)}},
     "old": {"body": {"old": 1.0, "weight": -0.35, "height": 1.72}, "hair": "tonsure", "lean": 16, "stride": 2.35, "knee": 0.6,
-            "skirt": {"waist": 1.0, "long": 0.5, "flare": 0.6}, "cloak": {"long": 1.05, "flare": 1.5, "open": 180}, "arms": 0.7, "beard": True,
+            "skirt": {"waist": 1.0, "long": 0.5, "flare": 0.6}, "cloak": {"long": 1.05, "flare": 0.75, "open": 180}, "arms": 0.7, "beard": True,
             "rest": {"head": (-18, -30, 0), "arm_l": ((0.25, -0.9, 0.35), (-0.5, 0.35, 0.8)), "arm_r": ((-0.25, -0.9, 0.35), (0.5, 0.35, 0.8)), "bend": (2, -8, 0)}},
     "youth": {"body": {"weight": -0.3, "muscle": 0.35, "height": 1.66}, "hair": True, "lean": 10, "stride": 2.7, "knee": 1.15,
               "skirt": {"waist": 0.965, "long": 0.36, "flare": 0.6}, "scarf": True, "arms": 1.15,
               "rest": {"head": (-20, -38, 0), "arm_l": ((0.3, -1, 0.0), (0.05, -1, 0.15)), "arm_r": ((-0.75, 0.25, 0.6), (-0.5, 0.75, 0.55)), "bend": (-10, -14, 0)}},
     # One of the two who run ahead of all and cry.
     "crier": {"body": {"sex": "female", "muscle": 0.4, "height": 1.72}, "hair": True, "lean": 8, "stride": 2.85, "knee": 1.05,
-              "skirt": {"waist": 1.03, "long": 0.6, "flare": 0.7}, "tunic": {"long": 0.5, "flare": 0.7}, "cloak": {"long": 1.15, "flare": 1.7, "open": 215}, "long_hair": 0.34, "arms": 0.9, "cries": True,
+              "skirt": {"waist": 1.03, "long": 0.6, "flare": 0.7}, "tunic": {"long": 0.5, "flare": 0.7}, "cloak": {"long": 1.15, "flare": 0.8, "open": 215}, "long_hair": 0.34, "arms": 0.9, "cries": True,
               "rest": {"head": (-20, -36, 0), "arm_l": ((0.35, -0.95, 0.1), (0.2, -0.6, 0.7)), "arm_r": ((-0.6, 0.5, 0.75), (-0.42, 0.75, 0.6)), "bend": (-10, -12, 0)}},
 }
 
@@ -202,7 +203,7 @@ class Cloth:
         ids = np.arange(n * (rings + 1)).reshape(rings + 1, n)
         self.ids = self.fine = ids # `fine` has more columns, which only the finished folds have.
         first, second, rests, stiff = [], [], [], []
-        ring = np.linalg.norm(np.diff(np.vstack([collar(self.angles), collar(self.angles[:1])]), axis=0), axis=1).sum() / (2 * np.pi) if self.shut else 0.1
+        ring = np.linalg.norm(np.diff(np.vstack([collar(self.angles), collar(self.angles[:1])]), axis=0), axis=1).sum() / (2 * np.pi) if self.shut else np.linalg.norm(np.diff(collar(self.angles), axis=0), axis=1).sum() / whole
         down = how["long"] / rings
         around = lambda r: (ring + how["flare"] * r * down) * whole / spokes
 
@@ -231,7 +232,7 @@ class Cloth:
         nxt = (lambda m: np.roll(m, -1, 1)) if self.shut else (lambda m: m[:, 1:])
         cut = (lambda m: m) if self.shut else (lambda m: m[:, :-1])
         q = np.stack([cut(a), nxt(a), nxt(b), cut(b)], -1).reshape(-1, 4)
-        return np.concatenate([q[:, [0, 1, 2]], q[:, [0, 2, 3]]])
+        return np.concatenate([q[:, [0, 2, 1]], q[:, [0, 3, 2]]]) # Their normals point away from the body, as its own do.
 
     def start(self, place):
         top = self.collar(self.angles)
@@ -242,6 +243,17 @@ class Cloth:
         p = top[None] + out[None] * r * 0.45 - UP * r * 0.85
         self.p = place(p.reshape(-1, 3))
         self.old = self.p.copy()
+
+    def beneath(self, p, reach=0.14):
+        """The nearest place of this cloth to each of the points, its way out, and whether it lies between them and the body."""
+        far, near = cKDTree(self.p).query(p, distance_upper_bound=reach)
+        close = near < len(self.p)
+        near[~close] = 0
+        out = trimesh.Trimesh(self.p, self.faces, process=False).vertex_normals[near]
+        off = p - self.p[near]
+        aside = np.linalg.norm(off - out * (off * out).sum(1, keepdims=True), axis=1)
+        edge = near >= self.ids[-1, 0] # Past the hem there is nothing that pushes.
+        return self.p[near], out, close & ~(edge & (aside > 0.03))
 
     def step(self, place, tree, skin, normals, wind, own, others=()):
         p = self.p
@@ -263,7 +275,10 @@ class Cloth:
         there = skin[near].copy()
         there[lost] = 1e3
         out = normals[near].copy()
-        flip = np.zeros(len(p), bool)
+        for cloth in others: # The clothes under this one push it away too, or they would come through it.
+            place_, out_, close = cloth.beneath(p)
+            close &= ((p - place_) ** 2).sum(1) < ((p - there) ** 2).sum(1)
+            there[close], out[close] = place_[close], out_[close]
         inside = pull_straight(p, *self.links, 14, there, out, self.held, place(self.collar(self.angles)))
         self.old[inside] += (p[inside] - self.old[inside]) * 0.35
         low = p[:, 1] < 0.02
@@ -322,23 +337,37 @@ def pleated(cloth, p):
 
 
 def dressed(cloths, places, skin, skin_normals):
-    """The pieces with their folds, each clear of what is under it: first the skin, last the cape."""
-    under, away = [skin], [skin_normals]
-    done = [None] * len(cloths)
-    for i in sorted(range(len(cloths)), key=lambda i: ("open" in cloths[i].how) * (2 if cloths[i].how.get("open") != 190 else 1)):
-        cloth, p = cloths[i], pleated(cloths[i], places[i])
-        points, out = np.concatenate(under), np.concatenate(away)
+    """The pieces with their folds, each clear of what is under it: the skin, and the clothes that come before it."""
+    under, away, hems = [skin], [skin_normals], [np.zeros(len(skin), bool)]
+    done = []
+    for cloth, place in zip(cloths, places):
+        p = pleated(cloth, place)
+        points, out, hem = np.concatenate(under), np.concatenate(away), np.concatenate(hems)
         tree = cKDTree(points)
-        hung = np.ones(len(p), bool)
-        hung[:cloth.fine.shape[1]] = False
-        for _ in range(3):
-            far, near = tree.query(p, 4)
-            for k in range(4):
-                deep = 0.013 - ((p - points[near[:, k]]) * out[near[:, k]]).sum(1)
-                push = np.where(hung & (deep > 0) & (far[:, k] < 0.07), np.minimum(deep, 0.05), 0)
-                p = p + out[near[:, k]] * (push * 0.6)[:, None]
-        done[i] = p
+        rows, columns = cloth.fine.shape
+        for _ in range(8):
+            far, near = tree.query(p, 6)
+            push = np.zeros_like(p)
+            for k in range(6):
+                off, way = p - points[near[:, k]], out[near[:, k]]
+                level = (off * way).sum(1)
+                aside = np.linalg.norm(off - way * level[:, None], axis=1)
+                deep = np.where((far[:, k] < 0.10) & (aside < np.where(hem[near[:, k]], 0.02, 0.05)), np.clip(CLEAR - level, 0, 0.06), 0)
+                more = way * deep[:, None]
+                push = np.where((np.abs(more) > np.abs(push)), more, push)
+            push = push.reshape(rows, columns, 3)
+            push[0] = 0
+            q = np.pad(push, ((0, 1), (1, 1), (0, 0)), "wrap" if cloth.shut else "edge")
+            q[-1] = q[-2]
+            soft = push * 0.4 # What gives way takes the cloth beside it along, so that no dent shows.
+            soft[1:] += 0.15 * (q[1:-1, :-2] + q[1:-1, 2:] + q[:-2, 1:-1] + q[2:, 1:-1])
+            soft[0] = 0
+            p = p + np.maximum(np.abs(soft), np.abs(push * 0.7)).reshape(-1, 3) * np.sign(soft + push * 1e-6).reshape(-1, 3)
+        done.append(p)
         under.append(p), away.append(trimesh.Trimesh(p, cloth.fine_faces, process=False).vertex_normals)
+        edge = np.zeros(len(p), bool)
+        edge[-columns:] = True
+        hems.append(edge)
     return done
 
 
@@ -363,7 +392,7 @@ def make(name):
         cloths.append((Cloth({**how["tunic"], "sail": 3.0}, collar(neck[1] + 0.035, 0.105, neck[2] + 0.012), 46, 13), "spine01"))
     if "cloak" in how:
         cloths.append((Cloth({**how["cloak"], "sail": 6.0}, collar(neck[1] + 0.045, 0.118, neck[2] + 0.012), 52, 24), "spine01"))
-    if "long_hair" in how: # Below the cap of hair, from ear to ear.
+    if "long_hair" in how: # Below the cap of hair, from ear to ear. It lies over the cloak.
         head = body.head("head")
         cloths.append((Cloth({"long": how["long_hair"], "flare": 0.5, "open": 190, "sail": 3.5}, collar(head[1] + 0.055, 0.082, head[2] + 0.0), 22, 9), "head"))
     if "scarf" in how:
@@ -394,10 +423,12 @@ def make(name):
         skin = points[used]
         n = normals_of(skin)
         tree = cKDTree(skin)
+        under = []
         for (cloth, _), place in zip(cloths, places(joints)):
             if i == 0:
                 cloth.start(place)
-            cloth.step(place, tree, skin, n, wind, own)
+            cloth.step(place, tree, skin, n, wind, own, under)
+            under.append(cloth)
 
     rounds = 5
     for i in range(cycle * rounds + 1):
@@ -477,13 +508,24 @@ def make(name):
         every.append((v, n))
         tones.append(np.clip(open_, 0.1, 1))
     tones = np.array(tones)
-    # For far away: some of the same points, with fewer triangles between them.
+    # For far away: some of the same points, with fewer triangles between them. The clothes leave out whole columns and
+    # rings, so that every fold keeps its crest and its hollow in all frames. Only the body is thinned out where it is flat.
     v = every[3][0]
+    bare = trimesh.Trimesh(v[:cuts[0][0]], index[(index < cuts[0][0]).all(1)], process=False)
     near = []
-    for want in (5200, 2700, 800):
-        lean = trimesh.Trimesh(v, index, process=False).simplify_quadric_decimation(face_count=want)
-        ids = cKDTree(v).query(lean.vertices)[1][lean.faces]
-        near.append(ids[(ids[:, 0] != ids[:, 1]) & (ids[:, 1] != ids[:, 2]) & (ids[:, 0] != ids[:, 2])])
+    for level, want in enumerate((5200, 2700, 800)):
+        parts = []
+        for (first, columns, rows, _), (cloth, _) in zip(cuts, cloths):
+            fine = cloth.fine is not cloth.ids
+            across = ((3, 6, 12) if fine else (1, 2, 4))[level]
+            around = np.arange(0, columns, across) if cloth.shut else np.unique(np.append(np.arange(0, columns, across), columns - 1))
+            down = np.unique(np.linspace(0, rows - 1, ((13, 8, 4) if fine else (7, 5, 3))[level]).round().astype(int))
+            parts.append(cloth.between(first + down[:, None] * columns + around[None]))
+        left = max(want - sum(len(x) for x in parts), (1900, 1100, 420)[level])
+        lean = bare.simplify_quadric_decimation(face_count=left)
+        ids = cKDTree(bare.vertices).query(lean.vertices)[1][lean.faces]
+        parts.append(ids[(ids[:, 0] != ids[:, 1]) & (ids[:, 1] != ids[:, 2]) & (ids[:, 0] != ids[:, 2])])
+        near.append(np.concatenate(parts))
     keep(name, np.array([e[0] for e in every]), np.array([e[1] for e in every]), tones, index, near, how, gait, cuts)
     return name, len(v), len(index), [len(x) for x in near], round(gait.stretch, 3)
 
@@ -504,7 +546,7 @@ def keep(name, v, n, tone, index, far, how, gait, cuts):
     turned[:, :count, 3] = np.round(tone * 255)
     turned[:, count:, 3] = 255
     Image.fromarray(turned.reshape(len(v) * rows, 256, 4)).save(folder / f"{name}_normals.png", optimize=True)
-    text = lambda f: base64.b64encode(f.astype("<i4").tobytes()).decode()
+    text = lambda f: base64.b64encode(f[:, ::-1].astype("<i4").tobytes()).decode() # Godot takes the front to be where they run clockwise.
     part = ROOT / "out" / f"p83_{name}.json"
     part.parent.mkdir(exist_ok=True)
     part.write_text(json.dumps({"points": count, "rows": rows, "low": low.round(5).tolist(), "high": high.round(5).tolist(), "stride": how["stride"], "cloth": cuts, "near": text(index), "mid": text(far[0]), "far": text(far[1]), "tiny": text(far[2])}))
