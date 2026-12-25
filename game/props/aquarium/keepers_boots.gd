@@ -9,11 +9,22 @@ const FOUND: Array[String] = [
 	"There is sand in them, and a small crab.",
 ]
 
+## The color of each pair, and how it is turned. The third has lost one boot.
+const PAIRS: Array[Array] = [["#3f7f50", 0.0], ["#e0b030", 0.0], ["#2c2f33", 6.0], ["#3f7f50", 0.0], ["#e0b030", -5.0]]
+
 var _crab: Node3D
 var _puddle: MeshInstance3D
 
 
 func _ready() -> void:
+	var places: Array[Transform3D] = []
+	var colors: Array[Color] = []
+	for i: int in PAIRS.size():
+		for side: int in ([-1] if i == 2 else [-1, 1]):
+			var turn := deg_to_rad(float(PAIRS[i][1]) + 3.0 * side + 2.0 * sin(i * 5.0 + side))
+			places.append(Transform3D(Basis(Vector3.UP, turn), Vector3(-0.56 + i * 0.28 + side * 0.056, 0.126, -0.05)))
+			colors.append(Color(String(PAIRS[i][0])))
+	add_child(Sculpted.crowd("hung_coats", "boot", places, colors))
 	for i: int in FOUND.size():
 		var look := handle("Tip out the boots", Vector3(0.24, 0.32, 0.34), Vector3(-0.56 + i * 0.28, 0.27, 0.04), func(_player: Player) -> void: tip(i))
 		look.name = "Boots%d" % (i + 1)

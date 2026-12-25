@@ -17,7 +17,7 @@ func _ready() -> void:
 	remember()
 	_coat = pivot(Vector3(0.18, 1.62, 0))
 	_coat.rotation.y = 0.5
-	part(_make_coat().commit(ShopMesh.finish(0.22)), Vector3.ZERO, _coat)
+	part(Sculpted.mesh("hung_coats", "oilskin"), Vector3(0, 0.02, 0), _coat)
 	var puddle := part(Shapes.lathe(PackedVector2Array([Vector2(0.21, 0), Vector2(0.2, 0.003), Vector2(0, 0.004)]), Blocks.material("#0b1513 r0.03"), 24, Vector2(1.0, 0.72)), Vector3(0.2, 0.143, 0.0))
 	puddle.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_drop = ball(0.006, Vector3(0.2, 0.5, 0), "#cfe4e0 r0.05")
@@ -26,30 +26,6 @@ func _ready() -> void:
 	_token = pivot(Vector3(1.27, 1.44 - 0.24, 0.0))
 	_token.add_child(make_token())
 	_hook = handle("Take the token", Vector3(0.32, 0.4, 0.1), Vector3(1.36, 1.32, 0), _on_token)
-
-
-func _make_coat() -> ShopMesh:
-	var mesh := ShopMesh.new()
-	var cloth := Color("b98a24")
-	var dark := Color("8a6416")
-	# Body: a flattened tube from hem to collar, with folds in it.
-	var path: Array[Vector3] = [Vector3(0.01, -1.13, 0), Vector3(0.0, -1.0, 0), Vector3(0, -0.75, 0), Vector3(0, -0.45, 0), Vector3(0, -0.22, 0), Vector3(0, -0.12, 0), Vector3(0, -0.06, 0), Vector3(0, -0.02, 0)]
-	var girths: Array[Vector2] = [Vector2(0.285, 0.12), Vector2(0.27, 0.115), Vector2(0.245, 0.1), Vector2(0.23, 0.095), Vector2(0.225, 0.09), Vector2(0.2, 0.08), Vector2(0.12, 0.065), Vector2(0.075, 0.055)]
-	mesh.limb(path, girths, dark, 28, Vector3.RIGHT, cloth)
-	for i: int in 7:
-		var x := -0.2 + i * 0.067
-		var fold: Array[Vector3] = [Vector3(x * 1.2, -1.12, 0.09 - absf(x) * 0.18), Vector3(x * 1.05, -0.7, 0.085 - absf(x) * 0.17), Vector3(x * 0.8, -0.35, 0.075 - absf(x) * 0.15)]
-		mesh.limb(fold, [Vector2(0.026, 0.02), Vector2(0.018, 0.014), Vector2(0.004, 0.004)] as Array[Vector2], dark, 6, Vector3.RIGHT, cloth)
-	for side: float in [-1.0, 1.0]:
-		var sleeve: Array[Vector3] = [Vector3(side * 0.17, -0.1, 0), Vector3(side * 0.235, -0.2, 0.01), Vector3(side * 0.275, -0.42, 0.025), Vector3(side * 0.285, -0.6, 0.05), Vector3(side * 0.28, -0.72, 0.075)]
-		mesh.limb(sleeve, [Vector2(0.05, 0.06), Vector2(0.066, 0.07), Vector2(0.06, 0.065), Vector2(0.058, 0.06), Vector2(0.062, 0.064)] as Array[Vector2], cloth, 12, Vector3.RIGHT, dark)
-		mesh.cut(PackedVector2Array([Vector2(0, 0), Vector2(side * 0.1, 0.0), Vector2(side * 0.12, -0.09), Vector2(side * 0.02, -0.11)]), 0.012, ShopKit.place(Vector3(side * 0.005, -0.03, 0.078), Vector3(0.25, 0, 0)), dark)
-		mesh.block(Vector3(0.13, 0.02, 0.012), Vector3(side * 0.13, -0.66, 0.098), dark, Vector3(0.05, side * 0.3, side * 0.08))
-	mesh.block(Vector3(0.028, 0.98, 0.008), Vector3(0.0, -0.62, 0.108), dark, Vector3(-0.045, 0, 0))
-	for i: int in 5:
-		mesh.ball(Vector3(0.022, 0.022, 0.012), Vector3(0.0, -0.22 - i * 0.18, 0.1 + i * 0.0085), Color("d8b46c"), Vector3.ZERO, 10)
-	mesh.limb([Vector3(-0.07, -0.005, -0.02), Vector3(-0.055, 0.03, 0.045), Vector3(0, 0.02, 0.075), Vector3(0.055, 0.03, 0.045), Vector3(0.07, -0.005, -0.02)], [Vector2(0.012, 0.035), Vector2(0.012, 0.04), Vector2(0.012, 0.03), Vector2(0.012, 0.04), Vector2(0.012, 0.035)] as Array[Vector2], dark, 8, Vector3(0, 0, 1))
-	return mesh
 
 
 static func make_token() -> Node3D:

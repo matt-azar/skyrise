@@ -249,15 +249,6 @@ def clock():
     return parts
 
 
-def slippers():
-    parts = []
-    for side in (-1, 1):
-        x = side * 0.065
-        parts += [b(0.085, 0.014, 0.26, x, 0, 0, "#5c4a3a r0.9", r=0.0065), b(0.078, 0.01, 0.25, x, 0.012, 0, LINEN, r=0.0045),
-                  b(0.098, 0.085, 0.15, x, -0.005, 0.055, QUILT, shape="sphere", sides=16), b(0.07, 0.02, 0.09, x, 0.0225, -0.02, "#e2e0d6 r0.95", shape="sphere", sides=14)]
-    return parts
-
-
 VASE = [[0, 0], [0.05, 0], [0.052, 0.012], [0.03, 0.03], [0.035, 0.05], [0.075, 0.12], [0.085, 0.18], [0.07, 0.235], [0.04, 0.265], [0.038, 0.28], [0.052, 0.3], [0.046, 0.3], [0.032, 0.28], [0, 0.27]]
 PEDESTAL = [[0, 0], [0.17, 0], [0.17, 0.05], [0.15, 0.06], [0.15, 0.09], [0.125, 0.115], [0.12, 0.14], [0.11, 0.95], [0.12, 0.965], [0.115, 0.985], [0.15, 1.02], [0.165, 1.03], [0.165, 1.06], [0, 1.06]]
 KINDS.update({
@@ -277,7 +268,7 @@ KINDS.update({
     "wr_suite_notebook": prop([], script="white_room/suite_notebook"),
     "wr_suite_books": prop([], script="white_room/suite_books"),
     "wr_suite_spectacles": prop(models=[model("round_spectacles")], script="white_room/suite_remark", merge=False),
-    "wr_suite_slippers": prop(slippers(), script="white_room/suite_remark"),
+    "wr_suite_slippers": prop(models=[model("white_room_slippers", only=["Pair"])], script="white_room/suite_remark", merge=False),
     "wr_suite_cane": prop([], script="white_room/suite_cane"),
     "wr_suite_shawl": prop([], script="white_room/suite_shawl"),
     "wr_suite_medicine": prop([], script="white_room/suite_medicine"),

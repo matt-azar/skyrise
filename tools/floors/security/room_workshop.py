@@ -105,12 +105,12 @@ LINES=[b(.07,.003,l,x,.002,z,"#c8963a r0.7") for x,z,l in ((-1.1,0,8.6),(1.1,-6.
 CART=[s(.8,.04,.5,0,.78,0,GRN,.008),b(.8,.04,.5,0,.3,0,GRN,.008),*[s(.03,.78,.03,x,.08,z,STEEL) for x in (-.37,.37) for z in (-.22,.22)],*[q for x in (-.37,.37) for z in (-.22,.22) for q in (cyl(.09,.03,x-.015,.045,z,BLK,turn=[0,0,90]),)],b(.03,.03,.5,-.43,.9,0,STEEL,.01),
  *loose(-.14,.82,0,40,"#b9b198 r0.45"),*loose(.2,.82,.05,-60),*crate(.5,.26,.4,0,.34,0)]
 CRATES=[*crate(.9,.7,.7,-.5,0,0),*crate(.8,.6,.66,.45,0,.02,"#7f8f84 r0.8"),*crate(.7,.5,.6,-.42,.7,-.02,"#a5604a r0.8"),*crate(.5,.36,.5,.4,.6,0),*crate(.36,.3,.4,-.5,1.2,0,"#7f8f84 r0.8")]
-EXT=[hit(.18,.6,.18,0,0,0),lathe([[0,0],[.07,0],[.075,.02],[.075,.38],[.055,.44],[.025,.47],[.025,.5],[0,.5]],0,0,0,"#a82a1c r0.3",24),b(.05,.05,.05,0,.5,0,"brass",.008),b(.03,.02,.16,0,.55,.03,BLK,.006),tube([[.02,.52,0],[.1,.48,0],[.115,.3,0],[.1,.12,0]],.011,BLK),b(.1,.12,.004,0,.2,.074,CRM)]
+EXT=[hit(.18,.6,.18,0,0,0)]
 PROPS={
  "sec_workshop_bench":prop(BENCH,script=W+"repair_bench"),"sec_workshop_shelf":prop(SHELF,script=W+"repair_shelf"),"sec_workshop_models":prop(models(),script=W+"models"),
  "sec_workshop_drawers":prop(DRAWERS,script=W+"drawers"),"sec_workshop_electronics":prop(ELEC,script=W+"electronics"),"sec_workshop_rig":prop(RIG,script=W+"rig"),
  "sec_workshop_drill":prop(DRILL,script=W+"drill"),"sec_workshop_dummies":prop(DUMMY,script=W+"dummies"),"sec_workshop_paint":prop(PAINT,script=W+"paint"),
- "sec_workshop_waiting":prop(WAITING),"sec_workshop_racks":prop(RACKS),"sec_workshop_lines":prop(LINES),"sec_workshop_cart":prop(CART),"sec_workshop_extinguisher":prop(EXT),
+ "sec_workshop_waiting":prop(WAITING),"sec_workshop_racks":prop(RACKS),"sec_workshop_lines":prop(LINES),"sec_workshop_cart":prop(CART),"sec_workshop_extinguisher":prop(EXT,[model("basement_extinguisher")]),
  "sec_workshop_map":prop([b(1.45,1.75,.02,0,-.875,.012,DGRN,.006)],script=W+"map"),"sec_workshop_crates":prop(CRATES),
  "sec_workshop_stool":prop(STOOL,seats=[{"at":[0,.655,0],"yaw":0,"size":[.4,.75,.4]}]),
  "sec_workshop_print":prop([],script=W+"print"),"sec_workshop_sign":prop([],script=W+"sign")}

@@ -99,8 +99,6 @@ def hall_chair():
 def window_seat(w=1.7):
     p = [s(w, .4, .46, 0, 0, .23, WOOD), b(w + .04, .03, .5, 0, .4, .24, WOOD, r=.008), b(w - .06, .09, .42, 0, .43, .24, PLUM, r=.035)]
     p += [b(w / 3 - .08, .24, .014, (i - 1) * w / 3, .08, .465, WOOD, r=.005) for i in range(3)]
-    p += [b(.4, .36, .14, x, .52, .1, m, r=.06, turn=[-18, y, 0]) for x, y, m in ((-w / 2 + .26, 14, "haunted_velvet_green"), (w / 2 - .28, -10, "#8a6a3a r0.95"))]
-    p += [sph(.03, .03, .03, x + sx * .17, .53, .19, BRASS, sides=8) for x in (-w / 2 + .26,) for sx in (-1, 1)]
     return p
 
 
@@ -129,27 +127,12 @@ def pegs(n=5):
     return p
 
 
-def coat(x, mat, long=1.05):
-    """A coat hanging from a peg at the origin's height."""
-    return [lathe([[0, .04], [.17, 0], [.19, 0], [.15, long - .5], [.17, long - .25], [.13, long - .08], [.05, long - .02], [0, long]], x, -long, .1, mat, sides=14)]
-
-
 def broom():
     return [tube([[0, .2, .08], [0, 1.35, .02]], .012, "#8a6a42 r0.7"), lathe([[0, 0], [.14, 0], [.1, .16], [.03, .24], [0, .24]], 0, 0, .09, "#a5894e r0.95", sides=12), tube([[-.11, .13, .09], [0, .135, .2], [.11, .13, .09]], .004, "#5a2a20 r0.8")]
 
 
 def bucket():
     return [lathe([[0, 0], [.1, 0], [.135, .24], [.14, .25], [.128, .25], [.094, .02], [0, .02]], 0, 0, 0, "#6a7072 r0.45 m1", sides=20), tube([[-.135, .24, 0], [-.12, .17, .09], [0, .1, .15], [.12, .17, .09], [.135, .24, 0]], .004, IRON), hit(.24, .24, .24, 0, 0, 0)]
-
-
-def trunk(w=.95, h=.5, d=.5):
-    p = [b(w, h * .62, d, 0, .02, 0, "#3c2a1c r0.7", r=.01), hit(w, h, d, 0, 0, 0)]
-    arch = [[-d / 2, 0], [d / 2, 0], [d / 2 - .03, h * .2], [d / 4, h * .33], [0, h * .37], [-d / 4, h * .33], [-d / 2 + .03, h * .2]]
-    p.append(prism(arch, w, 0, .02 + h * .63, 0, "#3c2a1c r0.7", turn=[0, 90, 0]))
-    for x in (-w * .36, 0, w * .36):
-        p += [b(.05, h * .62, d + .016, x, .02, 0, "#7a5a34 r0.6"), prism([[q[0] * 1.02, q[1] * 1.02] for q in arch], .05, x, .02 + h * .63, 0, "#7a5a34 r0.6", turn=[0, 90, 0])]
-    p += [b(.09, .1, .02, 0, h * .55, d / 2 + .012, BRASS, r=.006), b(w + .01, .025, d + .012, 0, h * .6, 0, IRON), b(w + .01, .03, d + .012, 0, .02, 0, IRON)]
-    return p
 
 
 def sheeted():
@@ -164,13 +147,14 @@ PROPS = {
     "haunted_corridor_picture": prop(frame(.5, .64) + [tube([[-.2, .37, .006], [0, .56, .004], [.2, .37, .006]], .002, BRASS), sph(.02, .02, .02, 0, .55, .008, BRASS, sides=8), b(.16, .035, .006, 0, -.372, .037, BRASS, r=.002)], script="haunted/corridor/walk_picture", merge=True),
     "haunted_corridor_table": prop(round_table() + book(.02, .72, .02, 25, "book_red") + [lathe([[0, 0], [.05, .004], [.06, .02], [.055, .02], [.045, .008], [0, .006]], -.1, .72, -.06, "haunted_silver", sides=16)], merge=True),
     "haunted_corridor_chair": prop(hall_chair(), merge=True, seats=[{"at": [0, .49, 0], "size": [.5, 1.2, .5]}]),
-    "haunted_corridor_seat": prop(window_seat(), merge=True, seats=[{"at": [0, .52, .26], "size": [1.7, .9, .6]}]),
+    "haunted_corridor_seat": prop(window_seat(), merge=True, seats=[{"at": [0, .52, .26], "size": [1.7, .9, .6]}],
+        models=[model("haunted_cushions", -.59, .525, .13, only=["Green"], turn=[-18, 14, 0]), model("haunted_cushions", .57, .525, .13, only=["Gold"], turn=[-18, -10, 0])]),
     "haunted_corridor_fern": prop(fern_stand(), merge=True),
     "haunted_corridor_umbrellas": prop(umbrella_stand(), merge=True),
-    "haunted_corridor_pegs": prop(pegs() + coat(-.4, "#1b1a20 r0.95") + coat(0, "#3a2a24 r0.95", .8), merge=True),
+    "haunted_corridor_pegs": prop(pegs(), merge=True, models=[model("haunted_coats", -.4, -.015, .075, only=["Black"]), model("haunted_coats", 0, -.015, .075, 4, .9, ["Brown"])]),
     "haunted_corridor_broom": prop(broom(), merge=True),
     "haunted_corridor_bucket": prop(bucket(), merge=True),
-    "haunted_corridor_trunk": prop(trunk(), merge=True, seats=[{"at": [0, .5, 0], "size": [.95, .8, .5]}]),
+    "haunted_corridor_trunk": prop([hit(.95, .5, .5, 0, 0, 0)], models=[model("haunted_trunk", scale=.9)], script="haunted/corridor/old_trunk", seats=[{"at": [0, .5, 0], "size": [.95, .8, .5]}]),
     "haunted_corridor_sheeted": prop(sheeted(), merge=True, script="haunted/corridor/sheeted"),
     # The parts of the long walk that only stand there while it lasts.
     "haunted_corridor_walk": prop([b(.13, .16, .012, 0, 1.42, .006, BRASS, r=.004), lathe([[0, 0], [.02, 0], [.03, .012], [.012, .02], [0, .02]], 0, 1.49, .012, BRASS, turn=[90, 0, 0])], script="haunted/corridor/walk", merge=True),

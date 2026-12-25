@@ -138,16 +138,8 @@
       {"size": [1.76, 0.32, 0.42], "at": [0, 0, 0], "material": "walnut", "radius": 0.018, "solid": false, "shape": "tube", "points": [[0.83, 0.32, 0.16], [0.88, 0.05, 0.21]], "sides": 6},
       {"size": [0.028, 0.05, 0.028], "at": [0.883, 0, 0.213], "material": "pent_brass", "solid": false, "shape": "cylinder"}
     ]},
-    "casino_back_cactus": {"merge": true, "boxes": [
-      {"size": [0.48, 0.44, 0.48], "at": [0, 0, 0], "material": "#2fa39b r0.45", "solid": false, "shape": "lathe", "points": [[0.15, 0], [0.21, 0.06], [0.24, 0.42], [0.22, 0.44], [0.2, 0.4], [0.001, 0.4]], "sides": 20},
-      {"size": [0.432, 0.21, 0.01], "at": [0, 0, 0], "material": "#d9a441 r0.35 m0.6", "radius": 0.001, "solid": false, "shape": "tube", "points": [[0.215, 0.2, 0], [0.216, 0.21, 0]], "sides": 3},
-      {"size": [0.01, 1.52, 0.01], "at": [0, 0, 0], "material": "#4c7a52 r0.8", "radius": 0.085, "solid": false, "shape": "tube", "points": [[0, 0.38, 0], [0, 1.45, 0], [0, 1.52, 0]], "sides": 9},
-      {"size": [0.17, 0.16, 0.17], "at": [0, 1.44, 0], "material": "#4c7a52 r0.8", "solid": false, "shape": "sphere", "sides": 9},
-      {"size": [0.54, 1.22, 0.04], "at": [0, 0, 0], "material": "#4c7a52 r0.8", "radius": 0.055, "solid": false, "shape": "tube", "points": [[0.05, 0.8, 0], [0.24, 0.82, 0.02], [0.27, 0.9, 0.02], [0.27, 1.22, 0.02]], "sides": 8},
-      {"size": [0.11, 0.11, 0.11], "at": [0.27, 1.17, 0.02], "material": "#4c7a52 r0.8", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.48, 0.98, 0.01], "at": [0, 0, 0], "material": "#4c7a52 r0.8", "radius": 0.05, "solid": false, "shape": "tube", "points": [[-0.05, 0.62, 0], [-0.21, 0.64, 0], [-0.24, 0.72, 0], [-0.24, 0.98, 0]], "sides": 8},
-      {"size": [0.1, 0.1, 0.1], "at": [-0.24, 0.93, 0], "material": "#4c7a52 r0.8", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.07, 0.05, 0.07], "at": [0, 1.58, 0], "material": "#c8452f r0.45", "solid": false, "shape": "sphere", "sides": 8},
+    "casino_back_cactus": {"models": [{"scene": "res://art/models/saguaro/saguaro.gltf", "at": [0, 0.39, 0], "turn": [0, 25, 0], "scale": 1.06}], "boxes": [
+      {"size": [0.48, 0.44, 0.48], "at": [0, 0, 0], "material": "#2fa39b r0.45", "solid": false, "shape": "lathe", "points": [[0.15, 0], [0.21, 0.06], [0.24, 0.42], [0.22, 0.44], [0.2, 0.4], [0.001, 0.4]]},
       {"size": [0.44, 1.5, 0.44], "at": [0, 0, 0], "material": "none"}
     ]},
     "casino_back_pendant": {"merge": true, "boxes": [

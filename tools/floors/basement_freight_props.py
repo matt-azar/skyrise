@@ -2,8 +2,8 @@
 """The props of basement_freight that are made of boxes. basement_freight.py imports this."""
 import math, sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from floor_kit import *
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from basement_kit import *
 
 SHELF, GREEN, DARK = "#707b69 r0.55 m0.2", "#5f6d5c r0.5 m0.2", "#2b2f2d r0.6 m0.3"
 CREAM, ORANGE, WOODY = "#cfc6a6 r0.7", "#c2862a r0.5 m0.1", "#8a6238 r0.7"
@@ -296,19 +296,16 @@ def noticeboard():
 def urn():
     p = [cyl(0.32, 0.05, 0, 0, 0, BLACK), lathe([[0.15, 0], [0.155, 0.02], [0.155, 0.4], [0.13, 0.46], [0.05, 0.5], [0.0, 0.5]], 0, 0.05, 0, CHROME), sph(0.04, 0.04, 0.04, 0, 0.55, 0, BLACK), b(0.03, 0.05, 0.06, 0, 0.12, 0.17, BLACK), b(0.02, 0.05, 0.02, 0, 0.17, 0.19, BLACK),
          b(0.03, 0.12, 0.05, -0.17, 0.32, 0, BLACK), b(0.03, 0.12, 0.05, 0.17, 0.32, 0, BLACK)]
-    p += [cyl(0.075, 0.08, 0.3 + 0.1 * (i % 2), 0, 0.02 - 0.1 * (i // 2), "#dfd6bf r0.3") for i in range(4)]
-    return prop(p, script=S + "urn", merge=True)
+    mugs = [thing("mug_" + ["white", "green", "white", "blue"][i], 0.3 + 0.11 * (i % 2), 0, 0.03 - 0.11 * (i // 2), yaw=i * 77 - 30) for i in range(4)]
+    return prop(p, mugs, script=S + "urn", merge=True)
 
 
 def radio_box():
-    p = [b(0.34, 0.2, 0.17, 0, 0, 0, "#5a3420 r0.4", r=0.03), b(0.15, 0.14, 0.008, -0.07, 0.03, 0.084, "#a08a5c r0.95"), cyl(0.09, 0.008, 0.09, 0.075, 0.084, PAPER, turn=[90, 0, 0])]
-    return prop(p, script=S + "radio", merge=True)
+    return prop(models=[thing("table_radio", scale=1.1)], script=S + "radio", merge=True)
 
 
 def phone():
-    p = [prism([[-0.11, 0], [0.11, 0], [0.09, 0.05], [0.05, 0.11], [-0.05, 0.11], [-0.09, 0.05]], 0.17, 0, 0, 0, "#1b1a1a r0.25"), tube([[-0.11, 0.135, 0], [-0.06, 0.155, 0], [0.06, 0.155, 0], [0.11, 0.135, 0]], 0.016, "#1b1a1a r0.25"),
-         cyl(0.06, 0.045, -0.11, 0.105, 0, "#1b1a1a r0.25"), cyl(0.06, 0.045, 0.11, 0.105, 0, "#1b1a1a r0.25"), cyl(0.09, 0.008, 0, 0.048, 0.088, PAPER, turn=[90, 0, 0])]
-    return prop(p, script=S + "telephone", merge=True)
+    return prop(models=[thing("telephone")], script=S + "telephone", merge=True)
 
 
 def gramophone():
@@ -319,11 +316,12 @@ def gramophone():
 
 def coat_rail():
     p = [tube([[-1.1, 0, 0], [-1.1, 1.75, 0], [1.1, 1.75, 0], [1.1, 0, 0]], 0.018, CHROME), b(0.05, 0.03, 0.55, -1.1, 0, 0, DARK), b(0.05, 0.03, 0.55, 1.1, 0, 0, DARK)]
-    tones = ["#4a3a2c", "#2c3a44", "#5a2f2a", "#38442f", "#6e624a", "#2a2a2c", "#7a5a34"]
-    for i in range(13):
-        x, h = -0.96 + i * 0.16, 0.9 + 0.13 * (i * 5 % 3)
-        p += [prism([[-0.2, 0], [0.2, 0], [0.23, h - 0.12], [0.06, h], [-0.06, h], [-0.23, h - 0.12]], 0.09, x, 1.66 - h, 0, tones[i % 7] + " r0.95", turn=[0, 90 + (i * 31 % 16) - 8, 0]), b(0.004, 0.09, 0.004, x, 1.66, 0, CHROME), b(0.05, 0.07, 0.002, x + 0.01, 1.2, 0.235, "#d9c594 r0.9")]
-    return prop(p + [hit(2.2, 1.75, 0.45, 0, 0, 0)], merge=True)
+    wools = ["brown", "navy", "rust", "green", "tan", "black"]
+    coats = [thing("coat_" + wools[i % 6], -0.96 + i * 0.16, 1.715, 0, yaw=90 + (i * 31 % 16) - 8, scale=[0.96, 1.1, 1.03][i * 5 % 3]) for i in range(13)]
+    for i in range(13): # Their hangers' hooks, and the tags.
+        x = -0.96 + i * 0.16
+        p += [tube([[0, -0.03, 0], [0, 0.03, 0], [0, 0.056, 0.02], [0, 0.03, 0.036]], 0.0025, CHROME, x, 1.72, 0, sides=5), b(0.05, 0.07, 0.002, x + 0.01, 1.2, 0.27, "#d9c594 r0.9")]
+    return prop(p + [hit(2.2, 1.75, 0.45, 0, 0, 0)], coats, merge=True)
 
 
 def bicycle():
@@ -338,18 +336,7 @@ def bicycle():
 
 
 def canoe():
-    out = []
-    n = 14
-    for i in range(n):
-        t0, t1 = -1 + 2 * i / n, -1 + 2 * (i + 1) / n
-        def ring_(t):
-            w = 0.42 * (1 - t * t) ** 0.6 + 0.01; low = 0.04 + 0.28 * abs(t) ** 4; top = 0.42 + 0.16 * abs(t) ** 3
-            return w, low, top
-        w0, l0, h0 = ring_(t0); w1, l1, h1 = ring_(t1)
-        z = (t0 + t1) / 2 * 2.3; w = (w0 + w1) / 2; l = (l0 + l1) / 2; h = (h0 + h1) / 2
-        out += [prism([[-w, h], [-w * 0.86, l + 0.12], [-w * 0.4, l], [w * 0.4, l], [w * 0.86, l + 0.12], [w, h], [w - 0.03, h], [w * 0.78, l + 0.14], [w * 0.36, l + 0.03], [-w * 0.36, l + 0.03], [-w * 0.78, l + 0.14], [-w + 0.03, h]], 4.6 / n + 0.01, 0, 0, z, "#8f3a28 r0.45" if i not in (2, 11) else "#d8c9a0 r0.5")]
-    out += [b(0.7, 0.03, 0.2, 0, 0.36, z, OAK) for z in (-1.0, 0.9)]
-    return prop(out + [b(0.9, 0.05, 0.08, 0, 0.0, z, WOODY) for z in (-1.1, 1.1)] + [hit(0.84, 0.5, 4.2, 0, 0, 0)], merge=True)
+    return prop([hit(0.84, 0.5, 4.2, 0, 0, 0)], [thing("canoe")], merge=True)
 
 
 def big_letter(points, h=1.7):
@@ -395,8 +382,7 @@ def hazard(w, d):
 
 def fire_point():
     p = [b(0.9, 0.7, 0.02, 0, 0, 0, RED), b(0.9, 0.05, 0.16, 0, 0.0, 0.08, RED)]
-    p += [cyl(0.24, 0.24, x, 0.06, 0.13, RED) for x in (-0.28, 0.02)] + [cyl(0.13, 0.42, 0.31, 0.06, 0.1, "#a03024 r0.3 m0.2"), sph(0.13, 0.1, 0.13, 0.31, 0.44, 0.1, "#a03024 r0.3 m0.2"), b(0.05, 0.06, 0.1, 0.31, 0.52, 0.12, BRASS)]
-    return prop(p, merge=True)
+    return prop(p, [thing("fire_bucket", -0.28, 0.05, 0.16, yaw=8), thing("fire_bucket", 0.03, 0.05, 0.16, yaw=-12), thing("extinguisher", 0.31, 0.05, 0.1, yaw=10)], merge=True)
 
 
 def cage_drum_fan():
@@ -456,7 +442,7 @@ def props():
         "freight_urn_table": prop([b(1.5, .04, .55, 0, .86, 0, OAK), b(1.46, .82, .5, 0, .04, 0, GREEN), *[b(.7, .7, .012, x, .1, .256, "#69776a r0.5 m0.2") for x in (-.36, .36)], b(.3, .1, .22, .5, .9, 0, "#d8d0bc r0.4"), hit(1.5, .9, .55, 0, 0, 0)], merge=True),
         "freight_end_table": prop([b(.62, .03, 1.2, 0, .75, 0, SHELF), *[b(.04, .75, .04, x, 0, z, SHELF) for x in (-.28, .28) for z in (-.56, .56)], lathe([[.07, 0], [.075, .015], [.015, .03], [.012, .34], [0, .34]], .05, .78, -.35, BRASS), lathe([[.13, 0], [.05, .13], [.045, .13], [.125, 0]], .05, 1.08, -.35, "#2f5a44 r0.4"), b(.06, .02, .06, .05, 1.1, -.35, "#ffe0a8 r0.4 g1.5"), hit(.62, .78, 1.2, 0, 0, 0)], merge=True),
         "freight_tube_run": prop([cyl(.13, 6.0, 0, -3.0, 0, BRASS, turn=[0, 0, 90]), *[b(.03, .3, .16, x, -.02, 0, DARK) for x in (-2.6, .4)]], merge=True),
-        "freight_moving_blankets": prop([b(.9, .1, .6, 0, i * .1, 0, ["#5a6a72 r0.98", "#6b4a3a r0.98", "#4a5a4a r0.98"][i % 3], r=.04, turn=[0, i * 3 - 4, 0]) for i in range(5)] + [hit(.9, .5, .6, 0, 0, 0)], merge=True),
+        "freight_moving_blankets": prop([hit(.9, .5, .6, 0, 0, 0)], [thing("blanket_" + ["gray", "rust", "olive"][i % 3], 0, i * .1, 0, yaw=i * 3 - 4 + 180 * (i % 2)) for i in range(5)], merge=True),
         "freight_floor_lamp": prop([cyl(.28, .03, 0, 0, 0, BRASS), cyl(.02, 1.4, 0, .03, 0, BRASS), lathe([[.22, 0], [.14, .24], [.135, .24], [.21, 0]], 0, 1.3, 0, "#e0c890 r0.9 g0.7", sides=18)], merge=True),
         "freight_rug": prop([b(2.0, .01, 2.8, 0, 0, 0, "#6e2a22 r0.98"), b(1.8, .011, 2.6, 0, 0, 0, "#b39a68 r0.98"), b(1.72, .012, 2.52, 0, 0, 0, "#6e2a22 r0.98"), b(1.1, .013, 1.9, 0, 0, 0, "#3c4a40 r0.98"), b(1.02, .014, 1.82, 0, 0, 0, "#7d3328 r0.98"),
                                 b(.5, .015, .5, 0, 0, 0, "#b39a68 r0.98", turn=[0, 45, 0]), b(.36, .016, .36, 0, 0, 0, "#3c4a40 r0.98", turn=[0, 45, 0])], merge=True),

@@ -187,7 +187,7 @@ def window_seat():
     """A chest under a window, 1.24 m wide, with a cushion at 0.47. Its doors are in front."""
     out = [hit(1.24, 0.42, 0.04, 0, 0, -0.2), hit(1.24, 0.06, 0.48, 0, 0.36, 0), hit(0.05, 0.4, 0.46, -0.595, 0, 0), hit(0.05, 0.4, 0.46, 0.595, 0, 0),
            b(0.05, 0.4, 0.46, -0.595, 0, 0, WOOD, r=0.006), b(0.05, 0.4, 0.46, 0.595, 0, 0, WOOD, r=0.006), b(1.2, 0.03, 0.44, 0, 0, 0, WOOD), b(1.28, 0.03, 0.5, 0, 0.385, 0, WOOD, r=0.01), b(1.24, 0.38, 0.015, 0, 0, -0.22, "#1a1512 r0.9"),
-           b(1.2, 0.075, 0.44, 0, 0.412, 0, "haunted_velvet_plum", r=0.03), b(0.36, 0.3, 0.12, -0.4, 0.48, -0.12, "#8a7a4e r1", r=0.055, turn=[-18, 14, 0]), b(0.32, 0.28, 0.11, 0.42, 0.48, -0.13, "#4c5c6a r1", r=0.05, turn=[-20, -12, 4])]
+           b(1.2, 0.075, 0.44, 0, 0.412, 0, "haunted_velvet_plum", r=0.03)]
     for i in range(3):
         out.append(sph(0.02, 0.012, 0.02, -0.4 + i * 0.4, 0.483, 0.03, "#2c1830 r0.8", sides=8))
     return out
@@ -260,7 +260,8 @@ PROPS = {
     "haunted_nursery_heights": prop(script="haunted/nursery/height_marks"),
     "haunted_nursery_horse": prop(script="haunted/nursery/rocking_horse"),
     "haunted_nursery_marbles": prop(marble_frame(), script="haunted/nursery/marble_run"),
-    "haunted_nursery_window_seat": prop(window_seat(), seats=[{"at": [0, 0.5, 0.02], "size": [1.2, 0.7, 0.42]}]),
+    "haunted_nursery_window_seat": prop(window_seat(), seats=[{"at": [0, 0.5, 0.02], "size": [1.2, 0.7, 0.42]}],
+        models=[model("haunted_cushions", -0.4, 0.487, -0.1, only=["Khaki"], turn=[-18, 14, 0]), model("haunted_cushions", 0.42, 0.487, -0.11, only=["Blue"], turn=[-20, -12, 4])]),
     "haunted_nursery_chalkboard": prop(script="haunted/nursery/chalkboard"),
     "haunted_nursery_rocker": prop(models=[model("Rockingchair_01", y=-0.1)], boxes=[hit(0.6, 0.4, 0.6, 0, 0, 0), b(0.44, 0.05, 0.42, 0, 0.405, 0.03, "#5a4a62 r1", r=0.022)], seats=[{"at": [0, 0.45, 0.05], "size": [0.55, 0.8, 0.5]}]),
     "haunted_nursery_side_table": prop(round_table()),

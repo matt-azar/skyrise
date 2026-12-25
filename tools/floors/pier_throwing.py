@@ -35,49 +35,20 @@ def shift(parts, x=0.0, z=0.0, yaw=0, y=0.0):
 
 
 def sized(parts, k):
-    """Makes parts bigger or smaller around their origin."""
-    out = []
-    for part in parts:
-        new = {**part, "size": [rn(v * k) for v in part["size"]], "at": [rn(v * k) for v in part["at"]]}
-        if "points" in part:
-            new["points"] = [[rn(v * k) for v in p] for p in part["points"]]
-        if "radius" in part:
-            new["radius"] = rn(part["radius"] * k)
-        out.append(new)
-    return out
+    """Makes toys bigger or smaller."""
+    return [{**part, "size": [rn(v * k) for v in part["size"]]} for part in parts]
 
 
-def egg(w, h, d, x, y, z, mat, sides=12):
-    """A smooth ball or egg. Thin ones, which the lathe can't turn, are left to `sph`."""
-    if abs(w - d) > 0.3 * max(w, d):
-        return sph(w, h, d, x, y, z, mat, sides=sides)
-    n = sides // 2
-    r = (w + d) / 4
-    return lathe([[r * max(math.cos(math.pi * (i / n - 0.5)), 0), h / 2 * (1 + math.sin(math.pi * (i / n - 0.5)))] for i in range(n + 1)], x, y, z, mat, sides=sides)
+def toy(kind, fur):
+    """A stuffed animal sitting on its origin, 0.3 m high, facing +Z. Its body is in tools/assets/soft_toys.py."""
+    k = {"bear": 1.95, "rabbit": 1.8, "whale": 1.7, "gull": 1.4, "elephant": 1.7}[kind]
+    return [{"toy": "stall_" + kind, "fur": FUR[fur][:7], "at": [0, 0, 0], "size": [k, k, k]}]
 
 
-def toy(kind, fur, eyes=2):
-    """A stuffed animal sitting on its origin, 0.3 m high, facing +Z."""
-    f, pale = FUR[fur], FUR["pale"] if fur != "pale" else FUR["tan"]
-    e = lambda w, h, d, x, y, z, m=f, n=12: egg(w, h, d, x, y, z, m, n)
-    face = [e(0.016, 0.018, 0.012, x, y, z, DARK, 6) for x, y, z in ((-0.032, 0.222, 0.066), (0.032, 0.222, 0.066))][:eyes]
-    if kind in ("bear", "rabbit"):
-        parts = [e(0.16, 0.18, 0.14, 0, 0, 0), e(0.09, 0.11, 0.04, 0, 0.03, 0.045, pale), e(0.145, 0.135, 0.13, 0, 0.155, 0.005),
-                 e(0.062, 0.05, 0.05, 0, 0.178, 0.052, pale), e(0.02, 0.016, 0.014, 0, 0.206, 0.072, DARK, 6)]
-        for w in (-1, 1):
-            parts += [e(0.062, 0.062, 0.13, w * 0.055, 0.0, 0.075), e(0.055, 0.12, 0.06, w * 0.088, 0.055, 0.02)]
-            parts.append(e(0.055, 0.055, 0.025, w * 0.052, 0.262, 0) if kind == "bear" else e(0.042, 0.16, 0.024, w * 0.036, 0.262, -0.01))
-        return parts + face
-    if kind == "whale":
-        return [e(0.2, 0.17, 0.27, 0, 0, 0.02, f, 12), e(0.15, 0.08, 0.2, 0, -0.004, 0.05, pale), e(0.07, 0.07, 0.16, 0, 0.06, -0.15),
-                e(0.2, 0.025, 0.08, 0, 0.1, -0.21), e(0.016, 0.018, 0.016, -0.083, 0.09, 0.09, DARK, 6), e(0.016, 0.018, 0.016, 0.083, 0.09, 0.09, DARK, 6)]
-    if kind == "gull":
-        return [e(0.13, 0.15, 0.2, 0, 0, 0), e(0.1, 0.1, 0.1, 0, 0.13, 0.05), e(0.03, 0.028, 0.07, 0, 0.165, 0.12, BUTTER, 8),
-                e(0.03, 0.1, 0.19, -0.068, 0.03, -0.02, FUR["gray"]), e(0.03, 0.1, 0.19, 0.068, 0.03, -0.02, FUR["gray"]),
-                e(0.013, 0.015, 0.012, -0.036, 0.19, 0.085, DARK, 6), e(0.013, 0.015, 0.012, 0.036, 0.19, 0.085, DARK, 6)]
-    # Elephant
-    return [e(0.17, 0.17, 0.17, 0, 0, 0), e(0.14, 0.13, 0.13, 0, 0.14, 0.03), e(0.12, 0.13, 0.025, -0.1, 0.135, 0.0), e(0.12, 0.13, 0.025, 0.1, 0.135, 0.0),
-            tube([[0, 0.19, 0.08], [0, 0.13, 0.12], [0, 0.08, 0.125], [0, 0.06, 0.15]], 0.02, f, sides=7), e(0.06, 0.06, 0.12, -0.05, 0, 0.08), e(0.06, 0.06, 0.12, 0.05, 0, 0.08), *face]
+def dyed(color, cloth="b4b4b4"):
+    """What to lay over the gray cloth so that it comes out in this color."""
+    light = lambda c: [((v / 255 + 0.055) / 1.055) ** 2.4 for v in bytes.fromhex(c.lstrip("#"))]
+    return "#" + "".join(f"{round(255 * (1.055 * min(a / b, 1.0) ** (1 / 2.4) - 0.055)):02x}" for a, b in zip(light(color), light(cloth)))
 
 
 def hung(items, x0, x1, y, z, seed, yaw=0):
@@ -89,21 +60,13 @@ def hung(items, x0, x1, y, z, seed, yaw=0):
         parts.append(b(0.006, drop + 0.06, 0.006, x, y - drop, z, DARK))
         if item:
             kind, fur, k = item
-            parts += shift(sized(toy(kind, fur, 1 if (seed + i) % 5 == 0 else 2), k), x, z, 0, y - drop - 0.27 * k)
+            parts += shift(sized(toy(kind, fur), k), x, z, 0, y - drop - 0.27 * k)
     return parts
 
 
 def leaning(parts, degrees):
-    """Tips a small thing over sideways. Its parts turn about its origin."""
-    a = math.radians(degrees)
-    out = []
-    for part in parts:
-        px, py, pz = part["at"]
-        half = part["size"][1] / 2
-        cx, cy = px * math.cos(a) - (py + half) * math.sin(a), px * math.sin(a) + (py + half) * math.cos(a)
-        turn = part.get("turn", [0, 0, 0])
-        out.append({**part, "at": [rn(cx), rn(cy - half), pz], "turn": [turn[0], turn[1], turn[2] + degrees]})
-    return out
+    """Tips a toy over sideways."""
+    return [{**part, "turn": [0, 0, degrees]} for part in parts]
 
 
 def waves(width, y0, y1, z, color, n):
@@ -146,7 +109,7 @@ def side_shelf(x, items, y=1.55, z=-1.3, wide=0.95):
     turn = 90 if x < 0 else 270
     parts = [b(0.22, 0.025, wide, x - math.copysign(0.11, x), y, z, WOOD)] + [b(0.16, 0.09, 0.018, x - math.copysign(0.08, x), y - 0.09, z + k, DARK) for k in (-wide * 0.38, wide * 0.38)]
     for i, (kind, fur, k) in enumerate(items):
-        parts += shift(sized(toy(kind, fur, 2 - (i == 2)), k), x - math.copysign(0.12, x), z + wide / 2 - wide * (i + 0.5) / len(items), 0 if kind == "whale" else turn, y + 0.025)
+        parts += shift(sized(toy(kind, fur), k), x - math.copysign(0.12, x), z + wide / 2 - wide * (i + 0.5) / len(items), 0 if kind == "whale" else turn, y + 0.025)
     return parts
 
 
@@ -223,7 +186,7 @@ def rings():
     # Shelves of prizes behind, one of them down at one end
     parts += [s(w - 0.1, 0.025, 0.22, 0, 1.42, -2.74, WOOD), s(w - 0.1, 0.025, 0.22, 0, 1.92, -2.74, WOOD, turn=[0, 0, -2.4])]
     row = [("whale", "blue", 1.1), ("bear", "tan", 1.2), ("gull", "pale", 1.15), ("rabbit", "gray", 1.15), ("bear", "gray", 1.15)]
-    parts += [p for i, (kind, fur, k) in enumerate(row) for p in shift(sized(toy(kind, fur, 1 + (i != 1)), k), -0.84 + i * 0.42, -2.72, 0, 1.445)]
+    parts += [p for i, (kind, fur, k) in enumerate(row) for p in shift(sized(toy(kind, fur), k), -0.84 + i * 0.42, -2.72, 0, 1.445)]
     parts += [p for i, (kind, fur, k) in enumerate(row[2:] + row[:1]) for p in shift(sized(toy(kind, fur), k), -0.84 + i * 0.36, -2.72, 0, 1.978 - 0.0152 * i)]
     parts += pennants(-1.05, 1.05, 2.75, -2.6, (TEAL, CREAM, BUTTER)) + side_shelf(1.09, [("bear", "tan", 1.2), ("whale", "blue", 0.95), ("rabbit", "gray", 1.1)], 1.7, -1.2)
     parts += shift(leaning(sized(toy("elephant", "gray"), 1.15), -78), 0.78, -2.7, 0, 1.96) # This one slid.
@@ -249,8 +212,8 @@ def darts():
     return parts + [b(w, 0.02, 0.02, 0, 2.84, -0.75, IRON)] + side_shelf(1.09, [("elephant", "gray", 1.1), ("bear", "tan", 1.15)], 1.5, -1.25, 0.7)
 
 
-def block():
-    """All four stalls as one prop, from the middle of the wall between them."""
+def stalls():
+    """All four stalls, from the middle of the wall between them."""
     parts = shift(gallery(), 0, FRONT - BACK, 180)
     for (id, x), made in zip(STALLS, (bottles(), rings(), darts())):
         parts += shift(made, x, SOUTH - BACK)
@@ -262,14 +225,23 @@ def block():
     for x, y, z, a, m in ((-3.1, 0, -0.42, 4, WOOD), (-3.02, 0.46, -0.4, -9, "#8d7b5d r0.95"), (3.08, 0, -0.42, -6, "#8d7b5d r0.95")):
         parts += [s(0.56, 0.46, 0.5, x, y, z, m, turn=[0, a, 0])]
         parts += [b(0.585, 0.05, 0.525, x, y + k, z, WOOD, turn=[0, a, 0]) for k in (0.02, 0.2, 0.38)]
-    parts += shift(leaning(sized(toy("bear", "tan", 1), 1.3), 24), -2.95, -0.4, 160, 0.93)
+    parts += shift(leaning(sized(toy("bear", "tan"), 1.3), 24), -2.95, -0.4, 160, 0.93)
     parts += shift(sized(toy("rabbit", "gray"), 1.2), 3.1, -0.45, 200, 0.46) + shift(leaning(sized(toy("gull", "pale"), 1.1), 80), 2.84, -0.86, 120, 0.07)
     parts += [cyl(0.02, 1.25, 2.78, 0, -0.1, WOOD, turn=[8, 0, 0]), b(0.3, 0.16, 0.07, 2.78, 0.0, -0.21, "#8f7f60 r1", r=0.02)] # Broom
     # The barker's horn on the corner of the roof
     horn = [lathe([[0.03, 0], [0.034, 0.12], [0.06, 0.22], [0.12, 0.31], [0.2, 0.36], [0.205, 0.366], [0.196, 0.366], [0.115, 0.32], [0.05, 0.22], [0.0, 0.2]], 0, 0, 0, RUSTY["cream"], sides=20)]
     parts += [{**shift(horn, -3.0, -0.62, 0, 3.06)[0], "turn": [-80, -25, 0]}, cyl(0.1, 0.12, -2.93, 3.16, -0.36, RUSTY["iron"], turn=[-80, -25, 0]), b(0.03, 0.22, 0.03, -2.95, 3.0, -0.4, IRON)]
     parts += [b(0.7, 0.03, 0.3, -3.05, 2.98, -0.35, DARK)]
-    return [{**part, "material": SAME.get(part["material"], part["material"])} for part in parts]
+    return parts
+
+
+def block():
+    """The stalls as one prop. Their toys are drawn by its script."""
+    return [{**part, "material": SAME.get(part["material"], part["material"])} for part in stalls() if "toy" not in part]
+
+
+def toys():
+    return [[part["toy"], part["at"], part.get("turn", [0, 0, 0]), part["size"][0], dyed(part["fur"])] for part in stalls() if "toy" in part]
 
 
 def bench():
@@ -315,7 +287,7 @@ def striker():
 
 
 PROPS = {
-    "pier_throwing_block": prop(block(), merge=True),
+    "pier_throwing_block": prop(block(), script="sculpted_set", merge=True),
     "pier_throwing_bench": prop(bench(), merge=True, seats=[{"at": [-0.35, 0.46, 0], "size": [0.65, 0.9, 0.5]}, {"at": [0.35, 0.46, 0], "size": [0.65, 0.9, 0.5]}]),
     "pier_throwing_signs": prop([], script="pier/throwing_signs"),
     "pier_throwing_horn": prop([], script="pier/throwing_horn"),
@@ -330,7 +302,7 @@ PROPS = {
 def place():
     spots = {id: X + x for id, x in STALLS}
     props = [
-        P("throwing_block", "pier_throwing_block", X, BACK),
+        P("throwing_block", "pier_throwing_block", X, BACK, file="pier_toys", things=toys()),
         P("throwing_signs", "pier_throwing_signs", X, BACK),
         P("throwing_horn", "pier_throwing_horn", X - 3.0, BACK - 0.7, 180, 3.1),
         P("throwing_gallery", "pier_throwing_gallery", X, FRONT, 180),

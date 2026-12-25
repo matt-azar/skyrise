@@ -1,6 +1,8 @@
 extends Prop
 ## Five sheep in the shop window and a fence for them to jump. The board counts.
 
+const Pieces := preload("res://game/props/mall/pieces.gd")
+
 var count := 4812
 
 var _sheep: Array[Node3D] = []
@@ -11,35 +13,7 @@ var _busy := false
 
 func _ready() -> void:
 	remember()
-	var wool := SurfaceTool.new()
-	wool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var random := RandomNumberGenerator.new()
-	random.seed = 2
-	var puff := Shapes.sphere(Vector3.ONE, null, 9)
-	for i: int in 34:
-		var way := Vector3(random.randfn(), random.randfn(), random.randfn()).normalized()
-		var size := random.randf_range(0.11, 0.16)
-		wool.append_from(puff, 0, Transform3D(Basis.from_scale(Vector3.ONE * size), Vector3(0, 0.29, 0) + way * Vector3(0.1, 0.09, 0.19)))
-	for i: int in 5:
-		wool.append_from(puff, 0, Transform3D(Basis.from_scale(Vector3.ONE * 0.075), Vector3(sin(i * 1.3) * 0.03, 0.455, 0.235 + cos(i * 1.3) * 0.03)))
-	wool.set_material(Blocks.material("#f6eee4 r1.0"))
-	var fleece := wool.commit()
-	var dark := SurfaceTool.new()
-	dark.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var leg := Shapes.lathe(PackedVector2Array([Vector2(0.018, -0.1), Vector2(0.018, 0.1)]), null, 8)
-	for spot: Vector2 in [Vector2(-0.06, -0.12), Vector2(0.06, -0.12), Vector2(-0.06, 0.12), Vector2(0.06, 0.12)]:
-		dark.append_from(leg, 0, Transform3D(Basis.IDENTITY, Vector3(spot.x, 0.1, spot.y)))
-	dark.append_from(Shapes.sphere(Vector3(0.115, 0.14, 0.17), null, 14), 0, Transform3D(Basis(Vector3.RIGHT, 0.35), Vector3(0, 0.39, 0.27)))
-	for side: float in [-1.0, 1.0]:
-		dark.append_from(Shapes.sphere(Vector3(0.09, 0.028, 0.045), null, 8), 0, Transform3D(Basis(Vector3.BACK, side * -0.35), Vector3(side * 0.085, 0.425, 0.24)))
-	dark.set_material(Blocks.material("#2a2228 r0.8"))
-	fleece = dark.commit(fleece)
-	var eyes := SurfaceTool.new()
-	eyes.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for side: float in [-1.0, 1.0]:
-		eyes.append_from(Shapes.sphere(Vector3.ONE * 0.022, null, 8), 0, Transform3D(Basis.IDENTITY, Vector3(side * 0.04, 0.425, 0.325)))
-	eyes.set_material(Blocks.material("#fff6d8 r0.3 g0.6"))
-	fleece = eyes.commit(fleece)
+	var fleece := Pieces.of("mall_sheep", "Sheep")
 	for i: int in 5:
 		var one := pivot(_home(i))
 		one.rotation.y = PI / 2.0

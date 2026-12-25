@@ -619,7 +619,7 @@
       {"size": [0.03, 0.014, 0.03], "at": [0.13, 0, -0.13], "material": "#c2b48e r0.3 m0.6", "solid": false, "shape": "cylinder"},
       {"size": [0.03, 0.014, 0.03], "at": [0.13, 0, 0.13], "material": "#c2b48e r0.3 m0.6", "solid": false, "shape": "cylinder"}
     ]},
-    "wr_bath_cabinet": {"merge": true, "script": "res://game/props/white_room/bath_cabinet.gd", "boxes": [
+    "wr_bath_cabinet": {"merge": true, "script": "res://game/props/white_room/bath_cabinet.gd", "models": [{"scene": "res://art/models/white_room_linen/white_room_linen.gltf", "at": [-0.2, 0.48, 0.15], "only": ["Folded"]}, {"scene": "res://art/models/white_room_linen/white_room_linen.gltf", "at": [0.2, 0.48, 0.15], "only": ["Folded"]}, {"scene": "res://art/models/white_room_linen/white_room_linen.gltf", "at": [-0.25, 1.64, 0.15], "only": ["Roll"]}, {"scene": "res://art/models/white_room_linen/white_room_linen.gltf", "at": [-0.145, 1.64, 0.15], "only": ["Roll"]}, {"scene": "res://art/models/white_room_linen/white_room_linen.gltf", "at": [-0.198, 1.723, 0.15], "only": ["Roll"]}, {"scene": "res://art/models/white_room_linen/white_room_linen.gltf", "at": [0.2, 1.64, 0.15], "only": ["Roll"]}, {"scene": "res://art/models/white_room_linen/white_room_linen.gltf", "at": [0.31, 1.64, 0.15], "only": ["Roll"]}], "boxes": [
       {"size": [0.9, 0.2, 0.33], "at": [0, 0, 0.165], "material": "#e6e8e0 r0.45"},
       {"size": [0.9, 0.06, 0.34], "at": [0, 2, 0.17], "material": "#e6e8e0 r0.45"},
       {"size": [0.98, 0.05, 0.38], "at": [0, 2.06, 0.19], "material": "#e6e8e0 r0.45", "radius": 0.012, "solid": false},
@@ -632,23 +632,7 @@
       {"size": [0.86, 0.02, 0.26], "at": [0, 1, 0.15], "material": "#e6e8e0 r0.45"},
       {"size": [0.86, 0.02, 0.26], "at": [0, 1.3, 0.15], "material": "#e6e8e0 r0.45"},
       {"size": [0.86, 0.02, 0.26], "at": [0, 1.62, 0.15], "material": "#e6e8e0 r0.45"},
-      {"size": [0.86, 0.01, 0.01], "at": [0, 0.19, 0.333], "material": "#c2b48e r0.3 m0.6", "solid": false},
-      {"size": [0.3, 0.05, 0.2], "at": [0.2, 0.48, 0.15], "material": "#eef0ec r0.85", "radius": 0.02, "solid": false},
-      {"size": [0.3, 0.05, 0.2], "at": [0.2, 0.532, 0.15], "material": "#eef0ec r0.85", "radius": 0.02, "solid": false},
-      {"size": [0.3, 0.05, 0.2], "at": [0.2, 0.584, 0.15], "material": "#eef0ec r0.85", "radius": 0.02, "solid": false},
-      {"size": [0.3, 0.05, 0.2], "at": [-0.2, 0.48, 0.15], "material": "#9fb0b8 r0.85", "radius": 0.02, "solid": false},
-      {"size": [0.3, 0.05, 0.2], "at": [-0.2, 0.532, 0.15], "material": "#9fb0b8 r0.85", "radius": 0.02, "solid": false},
-      {"size": [0.3, 0.05, 0.2], "at": [-0.2, 0.584, 0.15], "material": "#9fb0b8 r0.85", "radius": 0.02, "solid": false},
-      {"size": [0.1, 0.1, 0.1], "at": [-0.25, 1.64, 0.14], "material": "#eef0ec r0.85", "solid": false, "shape": "cylinder"},
-      {"size": [0.1, 0.1, 0.1], "at": [-0.13, 1.64, 0.14], "material": "#eef0ec r0.85", "solid": false, "shape": "cylinder"},
-      {"size": [0.1, 0.1, 0.1], "at": [-0.19, 1.74, 0.14], "material": "#eef0ec r0.85", "solid": false, "shape": "cylinder"},
-      {"size": [0.1, 0.1, 0.1], "at": [0.2, 1.64, 0.14], "material": "#eef0ec r0.85", "solid": false, "shape": "cylinder"},
-      {"size": [0.1, 0.1, 0.1], "at": [0.32, 1.64, 0.14], "material": "#eef0ec r0.85", "solid": false, "shape": "cylinder"},
-      {"size": [0.035, 0.102, 0.035], "at": [-0.25, 1.64, 0.14], "material": "#b9a98c r0.9", "solid": false, "shape": "cylinder"},
-      {"size": [0.035, 0.102, 0.035], "at": [-0.13, 1.64, 0.14], "material": "#b9a98c r0.9", "solid": false, "shape": "cylinder"},
-      {"size": [0.035, 0.102, 0.035], "at": [-0.19, 1.74, 0.14], "material": "#b9a98c r0.9", "solid": false, "shape": "cylinder"},
-      {"size": [0.035, 0.102, 0.035], "at": [0.2, 1.64, 0.14], "material": "#b9a98c r0.9", "solid": false, "shape": "cylinder"},
-      {"size": [0.035, 0.102, 0.035], "at": [0.32, 1.64, 0.14], "material": "#b9a98c r0.9", "solid": false, "shape": "cylinder"}
+      {"size": [0.86, 0.01, 0.01], "at": [0, 0.19, 0.333], "material": "#c2b48e r0.3 m0.6", "solid": false}
     ]},
     "wr_bath_robes": {"script": "res://game/props/white_room/bath_robes.gd", "boxes": [
     ]},
@@ -677,43 +661,7 @@
       {"size": [0.37, 0.05, 0.31], "at": [-0.62, 2.33, 0.2], "material": "#e6e8e0 r0.45", "radius": 0.01, "solid": false},
       {"size": [0.37, 0.05, 0.31], "at": [0.95, 2.33, 0.2], "material": "#c2b48e r0.3 m0.6", "radius": 0.01, "solid": false}
     ]},
-    "wr_bath_slippers": {"merge": true, "script": "res://game/props/white_room/bath_oddity.gd", "boxes": [
-      {"size": [0.092, 0.25, 0.014], "at": [-1.1, 0, 0.2], "material": "#4a4038 r0.8", "turn": [90, 0, 0], "solid": false, "shape": "prism", "points": [[0.03, 0], [0.04, 0.05], [0.036, 0.1], [0.046, 0.17], [0.04, 0.225], [0.018, 0.25], [-0.012, 0.24], [-0.034, 0.2], [-0.03, 0.12], [-0.034, 0.05], [-0.026, 0]]},
-      {"size": [0.084, 0.075, 0.13], "at": [-1.096, 0, 0.29], "material": "#6f8f78 r0.9", "solid": false, "shape": "sphere", "sides": 16},
-      {"size": [0.02, 0.02, 0.02], "at": [-1.096, 0.066, 0.29], "material": "#c2b48e r0.3 m0.6", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.092, 0.25, 0.014], "at": [-0.9, 0, 0.2], "material": "#4a4038 r0.8", "turn": [90, 0, 0], "solid": false, "shape": "prism", "points": [[0.03, 0], [0.04, 0.05], [0.036, 0.1], [0.046, 0.17], [0.04, 0.225], [0.018, 0.25], [-0.012, 0.24], [-0.034, 0.2], [-0.03, 0.12], [-0.034, 0.05], [-0.026, 0]]},
-      {"size": [0.084, 0.075, 0.13], "at": [-0.896, 0, 0.29], "material": "#6f8f78 r0.9", "solid": false, "shape": "sphere", "sides": 16},
-      {"size": [0.02, 0.02, 0.02], "at": [-0.896, 0.066, 0.29], "material": "#c2b48e r0.3 m0.6", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.092, 0.25, 0.014], "at": [-0.7, 0, 0.2], "material": "#4a4038 r0.8", "turn": [90, 0, 0], "solid": false, "shape": "prism", "points": [[0.03, 0], [0.04, 0.05], [0.036, 0.1], [0.046, 0.17], [0.04, 0.225], [0.018, 0.25], [-0.012, 0.24], [-0.034, 0.2], [-0.03, 0.12], [-0.034, 0.05], [-0.026, 0]]},
-      {"size": [0.084, 0.075, 0.13], "at": [-0.696, 0, 0.29], "material": "#6f8f78 r0.9", "solid": false, "shape": "sphere", "sides": 16},
-      {"size": [0.02, 0.02, 0.02], "at": [-0.696, 0.066, 0.29], "material": "#c2b48e r0.3 m0.6", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.092, 0.25, 0.014], "at": [-0.5, 0, 0.2], "material": "#4a4038 r0.8", "turn": [90, 0, 0], "solid": false, "shape": "prism", "points": [[0.03, 0], [0.04, 0.05], [0.036, 0.1], [0.046, 0.17], [0.04, 0.225], [0.018, 0.25], [-0.012, 0.24], [-0.034, 0.2], [-0.03, 0.12], [-0.034, 0.05], [-0.026, 0]]},
-      {"size": [0.084, 0.075, 0.13], "at": [-0.496, 0, 0.29], "material": "#6f8f78 r0.9", "solid": false, "shape": "sphere", "sides": 16},
-      {"size": [0.02, 0.02, 0.02], "at": [-0.496, 0.066, 0.29], "material": "#c2b48e r0.3 m0.6", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.092, 0.25, 0.014], "at": [-0.3, 0, 0.2], "material": "#4a4038 r0.8", "turn": [90, 0, 0], "solid": false, "shape": "prism", "points": [[0.03, 0], [0.04, 0.05], [0.036, 0.1], [0.046, 0.17], [0.04, 0.225], [0.018, 0.25], [-0.012, 0.24], [-0.034, 0.2], [-0.03, 0.12], [-0.034, 0.05], [-0.026, 0]]},
-      {"size": [0.084, 0.075, 0.13], "at": [-0.296, 0, 0.29], "material": "#6f8f78 r0.9", "solid": false, "shape": "sphere", "sides": 16},
-      {"size": [0.02, 0.02, 0.02], "at": [-0.296, 0.066, 0.29], "material": "#c2b48e r0.3 m0.6", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.092, 0.25, 0.014], "at": [-0.1, 0, 0.2], "material": "#4a4038 r0.8", "turn": [90, 0, 0], "solid": false, "shape": "prism", "points": [[0.03, 0], [0.04, 0.05], [0.036, 0.1], [0.046, 0.17], [0.04, 0.225], [0.018, 0.25], [-0.012, 0.24], [-0.034, 0.2], [-0.03, 0.12], [-0.034, 0.05], [-0.026, 0]]},
-      {"size": [0.084, 0.075, 0.13], "at": [-0.096, 0, 0.29], "material": "#6f8f78 r0.9", "solid": false, "shape": "sphere", "sides": 16},
-      {"size": [0.02, 0.02, 0.02], "at": [-0.096, 0.066, 0.29], "material": "#c2b48e r0.3 m0.6", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.092, 0.25, 0.014], "at": [0.1, 0, 0.2], "material": "#4a4038 r0.8", "turn": [90, 0, 0], "solid": false, "shape": "prism", "points": [[0.03, 0], [0.04, 0.05], [0.036, 0.1], [0.046, 0.17], [0.04, 0.225], [0.018, 0.25], [-0.012, 0.24], [-0.034, 0.2], [-0.03, 0.12], [-0.034, 0.05], [-0.026, 0]]},
-      {"size": [0.084, 0.075, 0.13], "at": [0.104, 0, 0.29], "material": "#6f8f78 r0.9", "solid": false, "shape": "sphere", "sides": 16},
-      {"size": [0.02, 0.02, 0.02], "at": [0.104, 0.066, 0.29], "material": "#c2b48e r0.3 m0.6", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.092, 0.25, 0.014], "at": [0.3, 0, 0.2], "material": "#4a4038 r0.8", "turn": [90, 0, 0], "solid": false, "shape": "prism", "points": [[0.03, 0], [0.04, 0.05], [0.036, 0.1], [0.046, 0.17], [0.04, 0.225], [0.018, 0.25], [-0.012, 0.24], [-0.034, 0.2], [-0.03, 0.12], [-0.034, 0.05], [-0.026, 0]]},
-      {"size": [0.084, 0.075, 0.13], "at": [0.304, 0, 0.29], "material": "#6f8f78 r0.9", "solid": false, "shape": "sphere", "sides": 16},
-      {"size": [0.02, 0.02, 0.02], "at": [0.304, 0.066, 0.29], "material": "#c2b48e r0.3 m0.6", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.092, 0.25, 0.014], "at": [0.5, 0, 0.2], "material": "#4a4038 r0.8", "turn": [90, 0, 0], "solid": false, "shape": "prism", "points": [[0.03, 0], [0.04, 0.05], [0.036, 0.1], [0.046, 0.17], [0.04, 0.225], [0.018, 0.25], [-0.012, 0.24], [-0.034, 0.2], [-0.03, 0.12], [-0.034, 0.05], [-0.026, 0]]},
-      {"size": [0.084, 0.075, 0.13], "at": [0.504, 0, 0.29], "material": "#6f8f78 r0.9", "solid": false, "shape": "sphere", "sides": 16},
-      {"size": [0.02, 0.02, 0.02], "at": [0.504, 0.066, 0.29], "material": "#c2b48e r0.3 m0.6", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.092, 0.25, 0.014], "at": [0.7, 0, 0.2], "material": "#4a4038 r0.8", "turn": [90, 0, 0], "solid": false, "shape": "prism", "points": [[0.03, 0], [0.04, 0.05], [0.036, 0.1], [0.046, 0.17], [0.04, 0.225], [0.018, 0.25], [-0.012, 0.24], [-0.034, 0.2], [-0.03, 0.12], [-0.034, 0.05], [-0.026, 0]]},
-      {"size": [0.084, 0.075, 0.13], "at": [0.704, 0, 0.29], "material": "#6f8f78 r0.9", "solid": false, "shape": "sphere", "sides": 16},
-      {"size": [0.02, 0.02, 0.02], "at": [0.704, 0.066, 0.29], "material": "#c2b48e r0.3 m0.6", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.092, 0.25, 0.014], "at": [0.9, 0, 0.2], "material": "#4a4038 r0.8", "turn": [90, 0, 0], "solid": false, "shape": "prism", "points": [[0.03, 0], [0.04, 0.05], [0.036, 0.1], [0.046, 0.17], [0.04, 0.225], [0.018, 0.25], [-0.012, 0.24], [-0.034, 0.2], [-0.03, 0.12], [-0.034, 0.05], [-0.026, 0]]},
-      {"size": [0.084, 0.075, 0.13], "at": [0.904, 0, 0.29], "material": "#6f8f78 r0.9", "solid": false, "shape": "sphere", "sides": 16},
-      {"size": [0.02, 0.02, 0.02], "at": [0.904, 0.066, 0.29], "material": "#c2b48e r0.3 m0.6", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.092, 0.25, 0.014], "at": [1.1, 0, 0.2], "material": "#4a4038 r0.8", "turn": [90, 0, 0], "solid": false, "shape": "prism", "points": [[0.03, 0], [0.04, 0.05], [0.036, 0.1], [0.046, 0.17], [0.04, 0.225], [0.018, 0.25], [-0.012, 0.24], [-0.034, 0.2], [-0.03, 0.12], [-0.034, 0.05], [-0.026, 0]]},
-      {"size": [0.084, 0.075, 0.13], "at": [1.104, 0, 0.29], "material": "#6f8f78 r0.9", "solid": false, "shape": "sphere", "sides": 16},
-      {"size": [0.02, 0.02, 0.02], "at": [1.104, 0.066, 0.29], "material": "#c2b48e r0.3 m0.6", "solid": false, "shape": "sphere", "sides": 8}
+    "wr_bath_slippers": {"merge": true, "script": "res://game/props/white_room/bath_oddity.gd", "models": [{"scene": "res://art/models/white_room_slippers/white_room_slippers.gltf", "at": [-1.1, 0, 0.265], "only": ["Left"]}, {"scene": "res://art/models/white_room_slippers/white_room_slippers.gltf", "at": [-0.9, 0, 0.265], "only": ["Left"]}, {"scene": "res://art/models/white_room_slippers/white_room_slippers.gltf", "at": [-0.7, 0, 0.265], "only": ["Left"]}, {"scene": "res://art/models/white_room_slippers/white_room_slippers.gltf", "at": [-0.5, 0, 0.265], "only": ["Left"]}, {"scene": "res://art/models/white_room_slippers/white_room_slippers.gltf", "at": [-0.3, 0, 0.265], "only": ["Left"]}, {"scene": "res://art/models/white_room_slippers/white_room_slippers.gltf", "at": [-0.1, 0, 0.265], "only": ["Left"]}, {"scene": "res://art/models/white_room_slippers/white_room_slippers.gltf", "at": [0.1, 0, 0.265], "only": ["Left"]}, {"scene": "res://art/models/white_room_slippers/white_room_slippers.gltf", "at": [0.3, 0, 0.265], "only": ["Left"]}, {"scene": "res://art/models/white_room_slippers/white_room_slippers.gltf", "at": [0.5, 0, 0.265], "only": ["Left"]}, {"scene": "res://art/models/white_room_slippers/white_room_slippers.gltf", "at": [0.7, 0, 0.265], "only": ["Left"]}, {"scene": "res://art/models/white_room_slippers/white_room_slippers.gltf", "at": [0.9, 0, 0.265], "only": ["Left"]}, {"scene": "res://art/models/white_room_slippers/white_room_slippers.gltf", "at": [1.1, 0, 0.265], "only": ["Left"]}], "boxes": [
     ]},
     "wr_bath_hats": {"merge": true, "script": "res://game/props/white_room/bath_hats.gd", "boxes": [
       {"size": [1.66, 0.03, 0.42], "at": [0, 0.99, 0.21], "material": "#e6e8e0 r0.45", "radius": 0.008, "solid": false},
@@ -726,37 +674,7 @@
       {"size": [1.66, 0.1, 0.38], "at": [0, 0, 0.19], "material": "#e6e8e0 r0.45", "solid": false},
       {"size": [1.62, 0.03, 0.36], "at": [0, 0.46, 0.18], "material": "#e6e8e0 r0.45", "solid": false}
     ]},
-    "wr_bath_knits": {"merge": true, "script": "res://game/props/white_room/bath_oddity.gd", "boxes": [
-      {"size": [0.12, 0.045, 0.224], "at": [-0.52, 0.002, 0], "material": "#9fb0b8 r0.85", "radius": 0.02, "solid": false},
-      {"size": [0.12, 0.045, 0.224], "at": [-0.52, 0.045, 0], "material": "#6f8f78 r0.9", "radius": 0.02, "solid": false},
-      {"size": [0.12, 0.045, 0.224], "at": [-0.52, 0.088, 0], "material": "#d8d2c0 r0.95", "radius": 0.02, "solid": false},
-      {"size": [0.12, 0.045, 0.224], "at": [-0.52, 0.131, 0], "material": "#9fb0b8 r0.85", "radius": 0.02, "solid": false},
-      {"size": [0.12, 0.045, 0.224], "at": [-0.52, 0.174, 0], "material": "#6f8f78 r0.9", "radius": 0.02, "solid": false},
-      {"size": [0.12, 0.045, 0.224], "at": [-0.52, 0.217, 0], "material": "#d8d2c0 r0.95", "radius": 0.02, "solid": false},
-      {"size": [0.16, 0.045, 0.232], "at": [-0.26, 0.002, 0], "material": "#6f8f78 r0.9", "radius": 0.02, "solid": false},
-      {"size": [0.16, 0.045, 0.232], "at": [-0.26, 0.045, 0], "material": "#d8d2c0 r0.95", "radius": 0.02, "solid": false},
-      {"size": [0.16, 0.045, 0.232], "at": [-0.26, 0.088, 0], "material": "#9fb0b8 r0.85", "radius": 0.02, "solid": false},
-      {"size": [0.16, 0.045, 0.232], "at": [-0.26, 0.131, 0], "material": "#6f8f78 r0.9", "radius": 0.02, "solid": false},
-      {"size": [0.16, 0.045, 0.232], "at": [-0.26, 0.174, 0], "material": "#d8d2c0 r0.95", "radius": 0.02, "solid": false},
-      {"size": [0.16, 0.045, 0.232], "at": [-0.26, 0.217, 0], "material": "#9fb0b8 r0.85", "radius": 0.02, "solid": false},
-      {"size": [0.2, 0.045, 0.24], "at": [0, 0.002, 0], "material": "#d8d2c0 r0.95", "radius": 0.02, "solid": false},
-      {"size": [0.2, 0.045, 0.24], "at": [0, 0.045, 0], "material": "#9fb0b8 r0.85", "radius": 0.02, "solid": false},
-      {"size": [0.2, 0.045, 0.24], "at": [0, 0.088, 0], "material": "#6f8f78 r0.9", "radius": 0.02, "solid": false},
-      {"size": [0.2, 0.045, 0.24], "at": [0, 0.131, 0], "material": "#d8d2c0 r0.95", "radius": 0.02, "solid": false},
-      {"size": [0.2, 0.045, 0.24], "at": [0, 0.174, 0], "material": "#9fb0b8 r0.85", "radius": 0.02, "solid": false},
-      {"size": [0.2, 0.045, 0.24], "at": [0, 0.217, 0], "material": "#6f8f78 r0.9", "radius": 0.02, "solid": false},
-      {"size": [0.225, 0.045, 0.245], "at": [0.26, 0.002, 0], "material": "#9fb0b8 r0.85", "radius": 0.02, "solid": false},
-      {"size": [0.225, 0.045, 0.245], "at": [0.26, 0.045, 0], "material": "#6f8f78 r0.9", "radius": 0.02, "solid": false},
-      {"size": [0.225, 0.045, 0.245], "at": [0.26, 0.088, 0], "material": "#d8d2c0 r0.95", "radius": 0.02, "solid": false},
-      {"size": [0.225, 0.045, 0.245], "at": [0.26, 0.131, 0], "material": "#9fb0b8 r0.85", "radius": 0.02, "solid": false},
-      {"size": [0.225, 0.045, 0.245], "at": [0.26, 0.174, 0], "material": "#6f8f78 r0.9", "radius": 0.02, "solid": false},
-      {"size": [0.225, 0.045, 0.245], "at": [0.26, 0.217, 0], "material": "#d8d2c0 r0.95", "radius": 0.02, "solid": false},
-      {"size": [0.235, 0.045, 0.247], "at": [0.52, 0.002, 0], "material": "#6f8f78 r0.9", "radius": 0.02, "solid": false},
-      {"size": [0.235, 0.045, 0.247], "at": [0.52, 0.045, 0], "material": "#d8d2c0 r0.95", "radius": 0.02, "solid": false},
-      {"size": [0.235, 0.045, 0.247], "at": [0.52, 0.088, 0], "material": "#9fb0b8 r0.85", "radius": 0.02, "solid": false},
-      {"size": [0.235, 0.045, 0.247], "at": [0.52, 0.131, 0], "material": "#6f8f78 r0.9", "radius": 0.02, "solid": false},
-      {"size": [0.235, 0.045, 0.247], "at": [0.52, 0.174, 0], "material": "#d8d2c0 r0.95", "radius": 0.02, "solid": false},
-      {"size": [0.235, 0.045, 0.247], "at": [0.52, 0.217, 0], "material": "#9fb0b8 r0.85", "radius": 0.02, "solid": false}
+    "wr_bath_knits": {"merge": true, "script": "res://game/props/white_room/bath_oddity.gd", "models": [{"scene": "res://art/models/white_room_knits/white_room_knits.gltf", "at": [0, 0, 0]}], "boxes": [
     ]},
     "wr_bath_chest": {"merge": true, "script": "res://game/props/white_room/bath_chest.gd", "boxes": [
       {"size": [1.18, 0.05, 0.31], "at": [0, 0.92, 0], "material": "white_room_bath_marble_white", "radius": 0.01, "solid": false},
@@ -804,54 +722,13 @@
     ]},
     "wr_bath_shoes": {"script": "res://game/props/white_room/bath_shoes.gd", "boxes": [
     ]},
-    "wr_bath_suitcase": {"merge": true, "script": "res://game/props/white_room/bath_oddity.gd", "boxes": [
-      {"size": [0.6, 0.4, 0.2], "at": [0, 0, 0], "material": "#8a6a48 r0.6", "radius": 0.03, "solid": false},
-      {"size": [0.03, 0.402, 0.204], "at": [-0.18, -0.001, 0], "material": "#5a4230 r0.6", "radius": 0.02, "solid": false},
-      {"size": [0.03, 0.402, 0.204], "at": [0.18, -0.001, 0], "material": "#5a4230 r0.6", "radius": 0.02, "solid": false},
-      {"size": [0.605, 0.006, 0.205], "at": [0, 0.2, 0], "material": "#5a4230 r0.6", "solid": false},
-      {"size": [0.05, 0.05, 0.008], "at": [-0.18, 0.19, 0.103], "material": "#c2b48e r0.3 m0.6", "radius": 0.003, "solid": false},
-      {"size": [0.05, 0.05, 0.008], "at": [0.18, 0.19, 0.103], "material": "#c2b48e r0.3 m0.6", "radius": 0.003, "solid": false},
-      {"size": [0.14, 0.035, 0.01], "at": [0, 0.4, 0], "material": "#5a4230 r0.6", "radius": 0.009, "solid": false, "shape": "tube", "points": [[-0.07, 0, 0], [-0.06, 0.035, 0], [0.06, 0.035, 0], [0.07, 0, 0]], "sides": 8}
+    "wr_bath_suitcase": {"script": "res://game/props/white_room/bath_oddity.gd", "models": [{"scene": "res://art/models/vintage_suitcase/vintage_suitcase.gltf", "at": [-0.367, 0, 0], "scale": 0.8, "only": ["vintage_suitcase_01_bottom", "vintage_suitcase_01_top", "vintage_suitcase_01_clasp", "vintage_suitcase_01_handle"]}], "boxes": [
     ]},
-    "wr_bath_tissue": {"merge": true, "script": "res://game/props/white_room/bath_oddity.gd", "boxes": [
-      {"size": [0.42, 0.06, 0.26], "at": [0, 0, 0], "material": "#f4f5f1 r0.9", "radius": 0.015, "solid": false},
-      {"size": [0.36, 0.05, 0.22], "at": [0, 0.05, 0], "material": "#eef0ec r0.85", "radius": 0.02, "turn": [0, 4, 0], "solid": false},
-      {"size": [0.1, 0.025, 0.05], "at": [0, 0.095, 0.02], "material": "#eef0ec r0.85", "radius": 0.01, "solid": false}
+    "wr_bath_tissue": {"merge": true, "script": "res://game/props/white_room/bath_oddity.gd", "models": [{"scene": "res://art/models/white_room_linen/white_room_linen.gltf", "at": [0, 0, 0], "only": ["Tissue"]}], "boxes": [
     ]},
-    "wr_bath_scarf": {"merge": true, "script": "res://game/props/white_room/bath_oddity.gd", "boxes": [
-      {"size": [0.34, 0.03, 0.22], "at": [0, 0, 0], "material": "#f6f6f2 r0.35", "radius": 0.014, "solid": false},
-      {"size": [0.33, 0.028, 0.21], "at": [0, 0.026, 0], "material": "#f6f6f2 r0.35", "radius": 0.013, "solid": false},
-      {"size": [0.1, 0.02, 0.24], "at": [0.05, 0.05, 0.02], "material": "#f6f6f2 r0.35", "radius": 0.009, "solid": false},
-      {"size": [0.004, 0.05, 0.004], "at": [-0.15, 0, 0.125], "material": "#f6f6f2 r0.35", "turn": [60, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.004, 0.05, 0.004], "at": [-0.138, 0, 0.125], "material": "#f6f6f2 r0.35", "turn": [60, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.004, 0.05, 0.004], "at": [-0.126, 0, 0.125], "material": "#f6f6f2 r0.35", "turn": [60, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.004, 0.05, 0.004], "at": [-0.114, 0, 0.125], "material": "#f6f6f2 r0.35", "turn": [60, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.004, 0.05, 0.004], "at": [-0.102, 0, 0.125], "material": "#f6f6f2 r0.35", "turn": [60, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.004, 0.05, 0.004], "at": [-0.09, 0, 0.125], "material": "#f6f6f2 r0.35", "turn": [60, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.004, 0.05, 0.004], "at": [-0.078, 0, 0.125], "material": "#f6f6f2 r0.35", "turn": [60, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.004, 0.05, 0.004], "at": [-0.066, 0, 0.125], "material": "#f6f6f2 r0.35", "turn": [60, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.004, 0.05, 0.004], "at": [-0.054, 0, 0.125], "material": "#f6f6f2 r0.35", "turn": [60, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.004, 0.05, 0.004], "at": [-0.042, 0, 0.125], "material": "#f6f6f2 r0.35", "turn": [60, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.004, 0.05, 0.004], "at": [-0.03, 0, 0.125], "material": "#f6f6f2 r0.35", "turn": [60, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.004, 0.05, 0.004], "at": [-0.018, 0, 0.125], "material": "#f6f6f2 r0.35", "turn": [60, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.004, 0.05, 0.004], "at": [-0.006, 0, 0.125], "material": "#f6f6f2 r0.35", "turn": [60, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.004, 0.05, 0.004], "at": [0.006, 0, 0.125], "material": "#f6f6f2 r0.35", "turn": [60, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.004, 0.05, 0.004], "at": [0.018, 0, 0.125], "material": "#f6f6f2 r0.35", "turn": [60, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.004, 0.05, 0.004], "at": [0.03, 0, 0.125], "material": "#f6f6f2 r0.35", "turn": [60, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.004, 0.05, 0.004], "at": [0.042, 0, 0.125], "material": "#f6f6f2 r0.35", "turn": [60, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.004, 0.05, 0.004], "at": [0.054, 0, 0.125], "material": "#f6f6f2 r0.35", "turn": [60, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.004, 0.05, 0.004], "at": [0.066, 0, 0.125], "material": "#f6f6f2 r0.35", "turn": [60, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.004, 0.05, 0.004], "at": [0.078, 0, 0.125], "material": "#f6f6f2 r0.35", "turn": [60, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.004, 0.05, 0.004], "at": [0.09, 0, 0.125], "material": "#f6f6f2 r0.35", "turn": [60, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.004, 0.05, 0.004], "at": [0.102, 0, 0.125], "material": "#f6f6f2 r0.35", "turn": [60, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.004, 0.05, 0.004], "at": [0.114, 0, 0.125], "material": "#f6f6f2 r0.35", "turn": [60, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.004, 0.05, 0.004], "at": [0.126, 0, 0.125], "material": "#f6f6f2 r0.35", "turn": [60, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.004, 0.05, 0.004], "at": [0.138, 0, 0.125], "material": "#f6f6f2 r0.35", "turn": [60, 0, 0], "solid": false, "shape": "cylinder"}
+    "wr_bath_scarf": {"merge": true, "script": "res://game/props/white_room/bath_oddity.gd", "models": [{"scene": "res://art/models/white_room_linen/white_room_linen.gltf", "at": [0, 0, 0], "only": ["Scarf"]}], "boxes": [
     ]},
-    "wr_bath_shawl": {"merge": true, "script": "res://game/props/white_room/bath_oddity.gd", "boxes": [
-      {"size": [0.42, 0.055, 0.27], "at": [0, 0, 0], "material": "#8c9ba2 r1", "radius": 0.026, "solid": false},
-      {"size": [0.4, 0.055, 0.26], "at": [0, 0.045, 0], "material": "#8c9ba2 r1", "radius": 0.026, "turn": [0, -3, 0], "solid": false},
-      {"size": [0.05, 0.004, 0.05], "at": [0.12, 0.099, 0.05], "material": "#6f8f78 r1", "turn": [0, 12, 0], "solid": false}
+    "wr_bath_shawl": {"merge": true, "script": "res://game/props/white_room/bath_oddity.gd", "models": [{"scene": "res://art/models/white_room_linen/white_room_linen.gltf", "at": [0, 0, 0], "only": ["Shawl"]}], "boxes": [
     ]},
     "wr_bath_long_mirror": {"merge": true, "script": "res://game/props/white_room/bath_glass.gd", "boxes": [
       {"size": [0.94, 0.07, 0.05], "at": [0, -1.02, 0], "material": "#e6e8e0 r0.45", "radius": 0.015, "solid": false},

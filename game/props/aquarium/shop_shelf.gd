@@ -2,9 +2,7 @@ extends Prop
 ## Jars of shells, books and small boxes. Shells can be held to the ear, and two
 ## of the books are worth opening.
 
-const SHELLS: Array[Array] = [["Whelk", "e8c8a0"], ["Moon snail", "cfc4b8"], ["Scallop", "e09a80"], ["Cowrie", "b98a5a"]]
-
-static var _shapes: Dictionary[int, ArrayMesh] = {}
+const SHELLS: Array[String] = ["Whelk", "Moon snail", "Scallop", "Cowrie"]
 
 
 func _ready() -> void:
@@ -18,42 +16,9 @@ func _ready() -> void:
 	PictureDocument.place(self, ShopKit.SHOP + "song", ShopKit.place(Vector3(0.5, 1.59, 0.05), Vector3(-0.3, 0, 0)), true)
 
 
-## `fine` ones are for holding; the rest lie in heaps.
-static func shell(kind: int, fine := false) -> ArrayMesh:
-	var key := kind + (10 if fine else 0)
-	if _shapes.has(key):
-		return _shapes[key]
-	var mesh := ShopMesh.rough(1.0 if fine else 0.65)
-	var color := Color(String(SHELLS[kind][1]))
-	match kind:
-		0, 1: # A coil that grows as it winds.
-			var path: Array[Vector3] = []
-			var girths: Array[Vector2] = []
-			var turns := 3.2 if kind == 0 else 2.6
-			var steps := 34 if fine else 15
-			for i: int in steps:
-				var part_way := float(i) / (steps - 1)
-				var big := pow(part_way, 1.5) * 0.026 + 0.0012
-				var angle := part_way * turns * TAU
-				path.append(Vector3(cos(angle) * big * 0.85, (0.075 if kind == 0 else 0.042) * (1.0 - pow(part_way, 1.3)) + 0.018, sin(angle) * big * 0.85))
-				girths.append(Vector2.ONE * big * (0.72 if kind == 0 else 0.92))
-			mesh.limb(path, girths, color.lightened(0.25), 9 if fine else 6, Vector3.ZERO, color)
-			if kind == 0:
-				mesh.limb([Vector3(0.012, 0.025, 0.004), Vector3(0.01, 0.0, 0.008), Vector3(0.004, -0.02, 0.012)], [Vector2(0.02, 0.018), Vector2(0.012, 0.011), Vector2(0.003, 0.003)] as Array[Vector2], color, 9)
-		2:
-			for i: int in 9:
-				var turn := lerpf(-1.05, 1.05, i / 8.0)
-				var way := Vector3(sin(turn), cos(turn), 0)
-				var arch := 0.016 * cos(turn * 0.8)
-				mesh.limb([Vector3(0, 0.004, 0.0), way * 0.024 + Vector3(0, 0, arch), way * 0.05 + Vector3(0, 0, arch * 0.6), way * 0.06], [Vector2(0.002, 0.002), Vector2(0.006, 0.004), Vector2(0.0105, 0.005), Vector2(0.008, 0.002)] as Array[Vector2], color.lightened(0.3), 6 if fine else 4, Vector3(cos(turn), -sin(turn), 0), color)
-			mesh.block(Vector3(0.03, 0.01, 0.006), Vector3(0, 0.004, 0), color)
-		3:
-			mesh.ball(Vector3(0.042, 0.032, 0.062), Vector3(0, 0.016, 0), color, Vector3.ZERO, 14 if fine else 10)
-			mesh.ball(Vector3(0.012, 0.004, 0.052), Vector3(0, 0.0015, 0), Color("efe2cc"), Vector3.ZERO, 8)
-			for i: int in (9 if fine else 0):
-				mesh.ball(Vector3(0.008, 0.003, 0.008), Vector3(sin(i * 2.4) * 0.011, 0.0305 - absf(sin(i * 2.4)) * 0.003, -0.018 + i * 0.0045), Color("f0dcb8"), Vector3.ZERO, 6)
-	_shapes[key] = mesh.commit(ShopMesh.finish(0.3))
-	return _shapes[key]
+## `fine` ones are for holding; the rest lie in heaps. tools/assets/sea_things.py shapes them.
+static func shell(kind: int, fine := false) -> Mesh:
+	return Sculpted.mesh("aquarium_sea_things", ["whelk", "moon_snail", "scallop", "cowrie"][kind] + ("" if fine else "_small"))
 
 
 func _fill_jars() -> void:
@@ -70,7 +35,7 @@ func _fill_jars() -> void:
 		for j: int in 13:
 			var way := j * 2.4
 			var off := 0.064 * sqrt(fmod(j * 0.37, 1.0))
-			many.set_instance_transform(j, ShopKit.place(Vector3(x + cos(way) * off, 1.012 + (j / 13.0) * 0.14, sin(way) * off), Vector3(j * 1.3, j * 2.1, j * 0.7), 0.85))
+			many.set_instance_transform(j, ShopKit.place(Vector3(x + cos(way) * off, 1.012 + (j / 13.0) * 0.14, sin(way) * off), Vector3(j * 1.3, j * 2.1, j * 0.7), 0.62 if i < 3 else 0.85))
 		var node := MultiMeshInstance3D.new()
 		node.multimesh = many
 		node.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
@@ -108,11 +73,12 @@ func _fill_books() -> void:
 
 func _take(player: Player, kind: int) -> void:
 	sound("aquarium_token", Vector3(-0.72 + kind * 0.48, 1.2, 0), -16.0, 0.6)
-	var held := Held.new(&"shell", SHELLS[kind][0], Vector3(0.06, 0.06, 0.06))
+	var held := Held.new(&"shell", SHELLS[kind], Vector3(0.06, 0.06, 0.06))
 	held.data = {"price": 1}
 	var toy := MeshInstance3D.new()
 	toy.mesh = shell(kind, true)
-	toy.position.y = 0.02 if kind == 0 else 0.0
+	toy.position.y = 0.025 if kind == 0 else 0.0
+	toy.scale = Vector3.ONE * (0.85 if kind < 2 else 1.0)
 	held.add_child(toy)
 	held.pose = Transform3D(Basis.from_euler(Vector3(0.3, 0.5, 0)), Vector3(0.11, -0.13, -0.28))
 	held.verb = "Listen"
