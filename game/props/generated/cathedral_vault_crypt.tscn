@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from a5beedc20cd8af0b9396d9b471e1d21b as 4d831adcfe0f19ee4d11b9ea820c4340
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/vault_crypt.glb" id="ext_1"]
+
+[node name="CathedralVaultCrypt" type="StaticBody3D" unique_id=1588938138]
+
+[node name="VaultCrypt0" parent="." unique_id=1888017744 instance=ExtResource("ext_1")]

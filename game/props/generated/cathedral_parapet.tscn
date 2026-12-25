@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from bbd8b81bbae0ba426dd2228dfa54215d as 9a3f8be5603f5e7185554a4225d66086
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/parapet.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.9, 1.2, 0.2)
+
+[node name="CathedralParapet" type="StaticBody3D" unique_id=293904969]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("box_1")
+
+[node name="Parapet1" parent="." unique_id=1658242464 instance=ExtResource("ext_1")]

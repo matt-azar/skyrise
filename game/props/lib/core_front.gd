@@ -12,6 +12,9 @@ const IVY_IN := 30 ## One slip in so many has her name.
 
 
 static func draw(leaf: LibLeaf) -> void:
+	if leaf.book.entry.has("draw_front"):
+		(leaf.book.entry.draw_front as Callable).call(leaf)
+		return
 	match leaf.page:
 		0:
 			_bookplate(leaf)

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from 76d54083df40acbc10d83c8f4f6e363d as c3edf4ffafcb7ef34859997995f9b94b
+
+[ext_resource type="Script" path="res://game/props/cathedral/roof_telescope.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.26, 1.3, 0.26)
+
+[node name="CathedralRoofTelescope" type="StaticBody3D" unique_id=285298966]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+shape = SubResource("box_1")

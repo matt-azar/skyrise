@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "cathedral_bells_paint"
+albedo_color = Color(0.075, 0.13, 0.115, 1)
+metallic = 0.25
+roughness = 0.42

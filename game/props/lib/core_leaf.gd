@@ -86,7 +86,7 @@ func _draw() -> void:
 	if _paper == null: # Kept, or it is gone before the page is drawn.
 		_paper = load(PAPER) as Texture2D
 	# The same picture turned about, so that facing pages don't match.
-	var part := Rect2(Vector2(page * 137 % 300, page * 71 % 200), Vector2(700, 1000))
+	var part := Rect2(Vector2(posmod(page * 137, 300), posmod(page * 71, 200)) / Vector2(1000, 1200) * _paper.get_size(), Vector2(0.7, 1000.0 / 1200.0) * _paper.get_size())
 	draw_texture_rect_region(_paper, Rect2(Vector2.ZERO, sheet), part, book.paper)
 	if page < 0 or page >= book.page_count():
 		drawn.emit()

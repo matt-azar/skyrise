@@ -108,8 +108,11 @@ func _init(new_id: String, new_size := 1, from: Node = null) -> void:
 			for i: int in list.size():
 				entries.append({"title": caption(list[i]).replace("_", ""), "numeral": roman(i + 1) + ".", "chapter": chapter, "block": i})
 		else:
-			var parts := split_title(chapters[chapter].title)
-			var whole := String(chapters[chapter].title).replace("_", "").strip_edges()
+			var listed: String = chapters[chapter].get("listed", chapters[chapter].title) # The name in the contents. "" leaves it out.
+			if listed.is_empty() and chapters[chapter].has("listed"):
+				continue
+			var parts := split_title(listed)
+			var whole := listed.replace("_", "").strip_edges()
 			if parts[1].is_empty() or parts[0].length() > 18:
 				parts = ["", whole.trim_suffix(".")]
 			entries.append({"title": parts[1], "numeral": parts[0], "chapter": chapter, "block": 0})
@@ -142,6 +145,9 @@ static func _text(of: String, from: Node) -> Dictionary:
 		return _texts[of]
 	var about := LibBooks.entry(of, from)
 	var words := LibBooks.text(of, from)
+	if about.get("is_clean", false):
+		_texts[of] = {"entry": about, "front": words.front, "chapters": words.chapters}
+		return _texts[of]
 	if about.is_empty() and of.begins_with(LibBooks.OWN) and from != null: # Far from the library, the book itself knows.
 		for volume: Node in from.get_tree().get_nodes_in_group(LibVolume.GROUP):
 			if (volume as LibVolume).book_id == of:
@@ -169,11 +175,13 @@ static func key_of(of: String) -> String:
 	if of.begins_with(LibBooks.OWN):
 		return ""
 	var about := LibBooks.entry(of)
-	var words := FileAccess.get_md5(LibBooks.TEXTS % of) if FileAccess.file_exists(LibBooks.TEXTS % of) else ""
+	var words := FileAccess.get_md5(LibBooks.file_of(of)) if FileAccess.file_exists(LibBooks.file_of(of)) else ""
 	return "%d %s" % [VERSION, (words + JSON.stringify(about.get("plates", [])) + String(about.get("mark", "")).left(1) + str(about.get("year", 0))).md5_text().left(12)]
 
 
 static func _known_of(of: String) -> Dictionary:
+	if LibBooks.others.has(of) and not _known.has(of) and FileAccess.file_exists(LibBooks.others[of].pages):
+		_known[of] = JSON.parse_string(FileAccess.get_file_as_string(LibBooks.others[of].pages))
 	return _known.get(of, {}) if not of.begins_with(LibBooks.OWN) else {}
 
 

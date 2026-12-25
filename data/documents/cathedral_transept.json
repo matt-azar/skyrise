@@ -1,0 +1,332 @@
+{
+ "pendulum": {
+  "name": "the card on the pendulum",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.26
+  ],
+  "pages": [
+   [
+    {
+     "title": "THE PENDULUM",
+     "center": true,
+     "points": 48
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "A brass bob on 42 feet of wire. One full swing takes a little over 7 seconds."
+    },
+    {
+     "text": "The pendulum keeps swinging in the same line while the earth turns under it. In New York the line appears to move 9.8 degrees an hour."
+    },
+    {
+     "text": "The lever by the ring speeds the pendulum up, so that an hour passes in a minute."
+    }
+   ],
+   [
+    {
+     "title": "TO SET IT GOING",
+     "center": true,
+     "points": 44
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "1. Draw the bob back to the post."
+    },
+    {
+     "text": "2. Tie it there with thread."
+    },
+    {
+     "text": "3. Burn the thread."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "text": "Do not let go of the bob by hand. That pushes it sideways, and the swing becomes an oval."
+    }
+   ]
+  ]
+ },
+ "clock": {
+  "name": "how to read the clock",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "THE GREAT DIAL",
+     "center": true,
+     "points": 46
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "Gold hand: the sun. Noon is at the top and midnight at the bottom."
+    },
+    {
+     "text": "Silver hand: the moon. When the two hands meet, the moon is new. When they are opposite, it is full."
+    },
+    {
+     "text": "Blue wheel: the stars. The sun's hand crosses the sign the sun is in."
+    },
+    {
+     "text": "The wheel goes round 366 times a year, and the sun 365."
+    }
+   ],
+   [
+    {
+     "title": "THE CORNERS",
+     "center": true,
+     "points": 46
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "The four small dials show the hour, the moon's age, the day of the year, and the tide at Sund."
+    },
+    {
+     "text": "The red mark is December 13, Saint Maren's day."
+    },
+    {
+     "text": "Turn the crank to send the twelve boats round."
+    }
+   ]
+  ]
+ },
+ "brasses": {
+  "name": "a card about the brasses",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.26
+  ],
+  "pages": [
+   [
+    {
+     "title": "THE BRASSES",
+     "center": true,
+     "points": 48
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "There are six brasses in this floor. You may walk on them."
+    },
+    {
+     "text": "To take a rubbing, lay paper on the brass and rub it with wax. The metal comes up dark and the cuts stay white."
+    },
+    {
+     "text": "Finished rubbings hang on this rail."
+    },
+    {
+     "text": "The sixth has lost its metal. The stone under it can still be rubbed."
+    }
+   ]
+  ]
+ },
+ "booth": {
+  "name": "the notice on the booth",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "LISTENING BOOTH",
+     "center": true,
+     "points": 44
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "Left seat: readings from the Psalms.",
+     "center": true
+    },
+    {
+     "text": "Right seat: the story of Saint Maren.",
+     "center": true
+    },
+    {
+     "gap": 8
+    },
+    {
+     "small": "Recorded by the readers of this church.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "lamps": {
+  "name": "a note about the lamps",
+  "style": "note",
+  "size": [
+   0.15,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "hand": "There is one lamp for each boat. Please light any that are out.",
+     "points": 58
+    },
+    {
+     "hand": "Tolliver",
+     "points": 56
+    }
+   ]
+  ]
+ },
+ "mariners": {
+  "name": "a notice about the ships",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "title": "THE MARINERS' CHAPEL",
+     "center": true,
+     "points": 40
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "Sailors made these ships in thanks for a safe return, and hung them here."
+    },
+    {
+     "text": "The small white one is a rowing boat of the kind used on Sund."
+    },
+    {
+     "text": "Paper for boats is beside the model harbor."
+    }
+   ]
+  ]
+ },
+ "dole": {
+  "name": "the card in the bread cupboard",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.18
+  ],
+  "pages": [
+   [
+    {
+     "title": "TWELVE LOAVES",
+     "center": true,
+     "points": 50
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "Free to anyone who is hungry. Filled every morning.",
+     "center": true
+    },
+    {
+     "small": "The Guild of Bakers",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "scope": {
+  "name": "the list of the bosses",
+  "style": "letter",
+  "size": [
+   0.18,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "title": "SEVEN BOSSES",
+     "center": true,
+     "points": 46
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "The carved stones along the roof tell the story of Saint Maren."
+    },
+    {
+     "text": "1. The lamp\n2. The frost\n3. The dark harbor\n4. The rope\n5. The eleven\n6. The morning\n7. The ringing"
+    },
+    {
+     "small": "The first is by the crossing. The last is over the bridge."
+    }
+   ]
+  ]
+ },
+ "scales": {
+  "name": "the guild's card on the scales",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.19
+  ],
+  "pages": [
+   [
+    {
+     "title": "A BAKER'S DOZEN",
+     "center": true,
+     "points": 44
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "The brass weight equals twelve loaves of full weight.",
+     "center": true
+    },
+    {
+     "text": "Bakers were fined for selling short weight, so they added a thirteenth loaf.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "level": {
+  "name": "a note on the mason's level",
+  "style": "note",
+  "size": [
+   0.15,
+   0.15
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Push the line. If it comes to rest on the mark, the floor is level.",
+     "points": 54
+    },
+    {
+     "hand": "Checked every January.",
+     "points": 52
+    },
+    {
+     "hand": "Osric Lund",
+     "points": 52
+    }
+   ]
+  ]
+ }
+}

@@ -2,15 +2,15 @@
   "$schema": "../schema/cameras.schema.json",
   "finish": "#d9d6cc r0.5",
   "cameras": [
-    {"id":"hall","name":"Reading Room","at":[-19.55,4.1,14.55],"aim":[0.0,1.1,8.15]},
-    {"id":"stacks_low","name":"Lower stacks","at":[-19.55,4.1,0.85],"aim":[-14.0,1.1,-6.85]},
-    {"id":"bindery","name":"Bindery","at":[7.55,4.1,-14.55],"aim":[0.0,1.1,-10.0]},
-    {"id":"children","name":"Children's room","at":[8.45,4.1,-14.55],"aim":[14.0,1.1,-10.0]},
-    {"id":"stair_hall","name":"Stair hall","at":[8.45,4.1,0.85],"aim":[14.0,1.1,-1.85]},
+    {"id":"hall","name":"Reading Room","at":[-19.55,3.5,14.55],"aim":[0.0,1.1,8.15]},
+    {"id":"stacks_low","name":"Lower stacks","at":[-19.55,3.5,0.85],"aim":[-14.0,1.1,-6.85]},
+    {"id":"bindery","name":"Bindery","at":[7.55,3.5,-14.55],"aim":[0.0,1.1,-10.0]},
+    {"id":"children","name":"Children's room","at":[8.45,3.5,-14.55],"aim":[14.0,1.1,-10.0]},
+    {"id":"stair_hall","name":"Stair hall","at":[8.45,3.5,0.85],"aim":[14.0,1.1,-1.85]},
     {"id":"gallery","name":"Gallery","storey":1,"look":"wall","yaw":90.0,"at":[-19.85,3.1,1.75],"aim":[0.0,1.1,8.15]},
-    {"id":"stacks_high","name":"Upper stacks","storey":1,"at":[-8.45,4.2,0.85],"aim":[-14.0,1.1,-6.85]},
-    {"id":"maps","name":"Map room","storey":1,"at":[-7.55,4.2,-14.55],"aim":[0.0,1.1,-10.0]},
-    {"id":"rare","name":"Rare books","storey":1,"at":[8.45,4.2,-14.55],"aim":[14.0,1.1,-10.0]},
-    {"id":"stair_top","name":"Upper stair hall","storey":1,"at":[19.55,4.2,-4.55],"aim":[14.0,1.1,-1.85]}
+    {"id":"stacks_high","name":"Upper stacks","storey":1,"at":[-8.45,3.5,0.85],"aim":[-14.0,1.1,-6.85]},
+    {"id":"maps","name":"Map room","storey":1,"at":[-7.55,3.5,-14.55],"aim":[0.0,1.1,-10.0]},
+    {"id":"rare","name":"Rare books","storey":1,"at":[8.45,3.5,-14.55],"aim":[14.0,1.1,-10.0]},
+    {"id":"stair_top","name":"Upper stair hall","storey":1,"at":[19.55,3.5,-4.55],"aim":[14.0,1.1,-1.85]}
   ]
 }

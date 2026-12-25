@@ -7,6 +7,9 @@ const TEXTS := "res://data/grand_library/books/%s.json.gz"
 const PLATES := "res://art/grand_library/plates/%s/"
 const OWN := "own_" ## Ids of the player's books start with this. They live in Lanthorn.memory.own_books.
 
+## Books that belong to other floors, by id. Such an entry also has "file", where its words are, and "pages", where
+## its page counts are. "is_clean" says its words need no tidying, and "draw_front" draws the pages LibFront would.
+static var others: Dictionary[String, Dictionary] = {}
 static var _entries: Dictionary = {} # id: entry, in the order of the marks.
 
 
@@ -28,6 +31,8 @@ static func is_before(a: String, b: String) -> bool:
 ## The entry of a printed book or, given a node in the library, one of the player's.
 ## Empty if there is no such book.
 static func entry(id: String, from: Node = null) -> Dictionary:
+	if others.has(id):
+		return others[id]
 	if id.begins_with(OWN):
 		return own(from).get(id, {})
 	return all().get(id, {})
@@ -54,10 +59,15 @@ static func in_case(id: String, from: Node = null) -> Array[Dictionary]:
 static func text(id: String, from: Node = null) -> Dictionary:
 	if id.begins_with(OWN):
 		return entry(id, from).get("text", {})
-	var packed := FileAccess.get_file_as_bytes(TEXTS % id)
+	var packed := FileAccess.get_file_as_bytes(file_of(id))
 	if packed.is_empty():
 		return {}
 	return JSON.parse_string(packed.decompress_dynamic(-1, FileAccess.COMPRESSION_GZIP).get_string_from_utf8())
+
+
+## Where the words of a printed book are.
+static func file_of(id: String) -> String:
+	return others[id].file if others.has(id) else TEXTS % id
 
 
 static func cloth(book: Dictionary) -> Color:
