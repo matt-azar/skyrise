@@ -27,8 +27,9 @@ vec3 d88_chance(vec2 p) {
 // The dome without its detail, for what mirrors it. `way` is a direction.
 vec3 d88_around(vec3 way) {
 	float up = way.y;
-	vec3 high = mix(vec3(0.34, 0.40, 0.50), vec3(0.055, 0.095, 0.24), smoothstep(0.2, 0.8, up));
-	high += vec3(0.95, 0.93, 0.85) * smoothstep(0.955, 0.995, up);
-	vec3 low = mix(vec3(0.05, 0.075, 0.15), vec3(0.10, 0.12, 0.16), smoothstep(-1.0, 0.0, up));
-	return mix(low, high, smoothstep(-0.12, 0.22, up));
+	vec3 high = mix(vec3(0.62, 0.62, 0.60), vec3(0.06, 0.10, 0.28), smoothstep(0.34, 0.72, up));
+	high += vec3(1.5, 1.4, 1.2) * smoothstep(0.93, 0.995, up);
+	vec3 drum = mix(vec3(0.035, 0.05, 0.13), vec3(0.16, 0.15, 0.14), smoothstep(0.12, 0.30, up));
+	vec3 low = mix(vec3(0.03, 0.05, 0.14), vec3(0.34, 0.35, 0.38), smoothstep(-0.7, -0.38, up) * smoothstep(-0.2, -0.34, up));
+	return mix(mix(low, drum, smoothstep(-0.16, 0.02, up)), high, smoothstep(0.26, 0.36, up));
 }

@@ -30,6 +30,7 @@ var _useless: Array[Label3D] = []
 var _kept: Array[Label3D] = []
 var _state := 0 # Of the book: shut, open, or cleared.
 var _busy := false
+var _spinning := false
 
 
 func _ready() -> void:
@@ -95,16 +96,16 @@ func _set_armillary() -> void:
 
 
 func _spin(_player: Player) -> void:
-	if _busy:
+	if _spinning:
 		return
-	_busy = true
+	_spinning = true
 	sound("d88_turn", D88Pond.at(ARMILLARY.x, ARMILLARY.y, 1.4), -6.0)
 	var tween := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
 	tween.tween_property(_outer, "rotation:y", _outer.rotation.y + 1.2, 5.0)
 	tween.tween_property(_inner, "rotation:y", _inner.rotation.y - 5.2, 5.0)
 	tween.tween_property(_inner, "rotation:z", _inner.rotation.z + 0.9, 5.0)
 	tween.tween_property(_pond, "heaven", _pond.heaven + 1.05, 6.0)
-	tween.chain().tween_callback(func() -> void: _busy = false)
+	tween.chain().tween_callback(func() -> void: _spinning = false)
 
 
 func _set_feather() -> void:

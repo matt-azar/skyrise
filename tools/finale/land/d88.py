@@ -95,7 +95,7 @@ class Pile:
         import fast_simplification
         made, share = Pile(), min(1.0, most / sum(len(m.faces) for m, _, _ in self.parts))
         for m, kind, open_ in self.parts:
-            want = max(int(len(m.faces) * share), 40)
+            want = max(int(len(m.faces) * (1.0 if m.metadata.get("fine") and most > 9000 else share)), 40)
             if len(m.faces) > want + 40:
                 v, f = fast_simplification.simplify(np.asarray(m.vertices, np.float32), np.asarray(m.faces, np.int32), target_reduction=1 - want / len(m.faces), agg=5)
                 m = mesh(v, f) if len(f) else m
@@ -217,11 +217,11 @@ def curve(r0, y0, r1, y1, o0, o1, bulge, steps=6):
 def hall():
     """The shore and its steps, the moldings of the drum and the ground of the frieze."""
     shore = [(STONE, [[17.75, WATER - 0.5, 0.35], [17.75, WATER + 0.10, 0.9]]), (GOLD, curve(17.75, WATER + 0.10, 17.93, WATER + 0.16, 0.95, 1, 0.28)),
-             (STONE, [[17.93, WATER + 0.16, 1], [18.3, WATER + 0.16, 1], [18.55, WATER + 0.16, 0.72]]), (STONE, [[18.55, WATER + 0.16, 0.6], [18.55, WATER + 0.33, 0.95]]),
-             (STONE, [[18.55, WATER + 0.33, 1], [18.95, WATER + 0.33, 1], [19.2, WATER + 0.33, 0.72]]), (STONE, [[19.2, WATER + 0.33, 0.6], [19.2, -0.0, 0.95]]),
-             (STONE, [[19.2, 0, 1], [21, 0, 1], [23, 0, 1], [25, 0, 0.95], [25.7, 0, 0.8], [26.02, 0, 0.5]])]
+             (STONE, [[17.93, WATER + 0.16, 1], [18.3, WATER + 0.16, 1], [18.55, WATER + 0.16, 0.72]]), (LAPIS, [[18.55, WATER + 0.16, 0.8], [18.55, WATER + 0.30, 1]]), (GOLD, [[18.55, WATER + 0.30, 1], [18.55, WATER + 0.33, 1], [18.59, WATER + 0.331, 1]]),
+             (STONE, [[18.55, WATER + 0.33, 1], [18.95, WATER + 0.33, 1], [19.2, WATER + 0.33, 0.72]]), (LAPIS, [[19.2, WATER + 0.33, 0.8], [19.2, -0.03, 1]]), (GOLD, [[19.2, -0.03, 1], [19.2, 0.0, 1], [19.24, 0.001, 1]]),
+             (STONE, [[19.2, 0, 1], [21, 0, 1], [23, 0, 1], [25, 0, 0.95], [25.7, 0, 0.8], [26.02, 0, 0.5], [26.5, 0, 0.3]])]
     shore = lathe_part(shore, 288)
-    low = lathe_part([(GOLD, curve(26.52, 5.08, 26.12, 5.32, 0.55, 0.95, -0.2)), (STONE, [[26.12, 5.32, 0.95], [26.12, 5.42, 1]]), (GOLD, curve(26.12, 5.42, 26.2, 5.5, 1, 1, 0.5)), (STONE, [[26.2, 5.5, 1], [26.75, 5.5, 0.6]]),
+    low = lathe_part([(STONE, [[26.13, 0, 0.45], [26.13, 0.4, 0.9]]), (GOLD, curve(26.13, 0.4, 26.13, 0.5, 0.9, 1, 0.4)), (STONE, [[26.13, 0.5, 0.9], [26.5, 0.5, 0.5]]), (GOLD, curve(26.52, 5.08, 26.12, 5.32, 0.55, 0.95, -0.2)), (STONE, [[26.12, 5.32, 0.95], [26.12, 5.42, 1]]), (GOLD, curve(26.12, 5.42, 26.2, 5.5, 1, 1, 0.5)), (STONE, [[26.2, 5.5, 1], [26.75, 5.5, 0.6]]),
                        (LAPIS, [[26.75, 5.5, 0.62], [26.75, 5.75, 0.9], [26.75, 6.6, 1], [26.75, 7.55, 0.95], [26.75, 7.9, 0.75]])], 220, 11.25, 348.75)
     high = lathe_part([(SILVER, curve(26.75, 7.9, 26.42, 8.05, 0.7, 0.9, -0.25)), (GOLD, curve(26.42, 8.05, 26.42, 8.2, 0.95, 1, 0.5)), (STONE, [[26.42, 8.2, 1], [26.3, 8.36, 1]]), (GOLD, curve(26.3, 8.36, 26.36, 8.46, 1, 1, 0.5)),
                         (STONE, [[26.36, 8.46, 1], [27.6, 8.46, 0.8]])], 240)
@@ -309,7 +309,7 @@ def bay_paint(v, n):
 
 
 def bay():
-    keep = lambda m: np.abs(unrolled(m)[0]) < HALF + 0.02
+    keep = lambda m: np.abs(unrolled(m)[0]) < HALF + 0.12
     fine, plain = shape(bay_place, (-1.95, -0.05, -28.2), (1.95, 5.2, -25.85), 0.029, 8000, bay_paint, keep=keep, thin_to=(2600,))
     write("d88_bay", [("fine", *fine), ("plain", *plain)])
     print("bay", len(fine[3]), len(plain[3]))
@@ -425,19 +425,16 @@ def kneel():
 def island():
     """Three round steps in the middle of the pond, with the gate on them."""
     y = WATER
-    rows = [(STONE, [[4.3, y - 0.5, 0.35], [4.3, y + 0.1, 0.9]]), (GOLD, curve(4.3, y + 0.1, 4.14, y + 0.15, 0.95, 1, -0.3)), (STONE, [[4.14, y + 0.15, 1], [3.95, y + 0.15, 0.95], [3.75, y + 0.15, 0.65]]),
-            (STONE, [[3.75, y + 0.15, 0.6], [3.75, y + 0.29, 0.95]]), (STONE, [[3.75, y + 0.29, 1], [3.55, y + 0.29, 0.95], [3.35, y + 0.29, 0.65]]), (STONE, [[3.35, y + 0.29, 0.6], [3.35, y + 0.4, 0.95]]),
+    rows = [(LAPIS, [[4.3, y - 0.1, 1.0], [4.3, y + 0.07, 1.0]]), (GOLD, curve(4.3, y + 0.07, 4.3, y + 0.1, 1, 1, -0.5)), (GOLD, curve(4.3, y + 0.1, 4.14, y + 0.15, 0.95, 1, -0.3)), (STONE, [[4.14, y + 0.15, 1], [3.95, y + 0.15, 0.95], [3.75, y + 0.15, 0.65]]),
+            (LAPIS, [[3.75, y + 0.15, 0.8], [3.75, y + 0.26, 1]]), (GOLD, [[3.75, y + 0.26, 1], [3.75, y + 0.29, 1], [3.72, y + 0.291, 1]]), (STONE, [[3.75, y + 0.29, 1], [3.55, y + 0.29, 0.95], [3.35, y + 0.29, 0.65]]), (LAPIS, [[3.35, y + 0.29, 0.8], [3.35, y + 0.4, 1]]),
             (GOLD, curve(3.35, y + 0.4, 3.27, y + 0.44, 1, 1, -0.3)), (STONE, [[3.27, y + 0.44, 1], [2.4, y + 0.44, 1], [1.2, y + 0.44, 1], [0.01, y + 0.44, 1]])]
     v, n, c, f = lathe_part(rows, 120)
     # Built to face the hall's middle, so turned outward here.
+    out = np.where((n[:, 1:2] < -0.01) | ((np.abs(n[:, 1:2]) < 0.99) & ((n * v * [1, 0, 1]).sum(1, keepdims=True) < 0)), -1.0, 1.0)
+    n = n * out
     a = v[f]
-    out = np.cross(a[:, 1] - a[:, 0], a[:, 2] - a[:, 0])
-    want = a.mean(1) * [1, 0, 1]
-    want /= np.maximum(np.linalg.norm(want, axis=1, keepdims=True), 1e-6)
-    wrong = (out[:, 1] < -1e-6) | ((np.abs(out[:, 1]) < 1e-6) & ((out * want).sum(1) < 0))
+    wrong = (np.cross(a[:, 1] - a[:, 0], a[:, 2] - a[:, 0]) * n[f].mean(1)).sum(1) < 0
     f = np.where(wrong[:, None], f[:, ::-1], f)
-    smooth = mesh(v, f)
-    n = np.asarray(smooth.vertex_normals)
     turns = np.linspace(0, 360, 49)[:-1]
     solid = grid(np.stack([at(turns, 0.05, y + 0.44), at(turns, 3.2, y + 0.44), at(turns, 4.3, y + 0.14), at(turns, 6.2, y - 0.43)]), True)
     solid = double(solid)
@@ -652,14 +649,14 @@ class Scene(Pile):
         v[:, 2] += z - v[:, 2].min() - 0.03
         return self.add(mesh(v + [x, y, 0], f), kind)
 
-    def people(self, *rows, scale=0.8, faces=1500):
+    def people(self, *rows, scale=0.95, faces=1500):
         for name, x, turn, *more in rows:
             self.put(person(name, faces), SILVER, x, 0.1, scale, turn, **(more[0] if more else {}))
         return self
 
     def eagle(self, x, y, scale=0.62, lean=0.0, back=False):
         part = _eagle_part("flying")
-        return self.put(part, GOLD, x, y, scale, 0, 0.08, 0.6, lean, back)
+        return self.put(part, GOLD, x, y - 0.08, scale * 1.28, 0, 0.02, 0.6, lean, back)
 
     def ground(self, heights=None, kind=STONE, deep=0.3):
         x = np.linspace(-self.WIDE / 2, self.WIDE / 2, 81)
@@ -686,11 +683,13 @@ class Scene(Pile):
 
     def waves(self, low=0.05, rows=4, first=-5.1, last=5.1, kind=SILVER, step=0.13, z=0.05):
         """Lines of water with curled heads, one above another."""
-        x = np.linspace(first, last, int((last - first) * 11))
+        x = np.linspace(first, last, int((last - first) * 8))
         for i in range(rows):
             t = (x * 1.35 + i * 0.5) % 1
             y = low + i * step + 0.09 * t ** 2.2 + 0.03
-            self.add(bar(np.stack([x, y, np.full(len(x), z + 0.03 * (rows - i))], 1), 0.024, 5), kind)
+            line = bar(np.stack([x, y, np.full(len(x), z + 0.03 * (rows - i))], 1), 0.026, 4)
+            line.metadata["fine"] = True
+            self.add(line, kind)
         return self
 
     def tower(self, x, wide, high, kind=STONE, z=0.12, roof=None, y=0.1):
@@ -814,7 +813,7 @@ def scenes():
         a = np.linspace(-np.pi / 2, np.pi / 2, 15)
         s.add(bar(np.stack([x + np.sin(a) * 0.42, 1.55 + np.cos(a) * 0.42, np.full(15, 0.06)], 1), 0.028, 6), GOLD)
         s.add(bar([[x + 0.49, 0.1, 0.06], [x + 0.49, 1.55, 0.06]], 0.032, 7), STONE)
-        s.people((E if i % 2 else N, x, 0), scale=0.7 if i % 2 else 0.78, faces=1100)
+        s.people((E if i % 2 else N, x, 0), scale=0.76 if i % 2 else 0.86, faces=1100)
     s.people(("d88_fallen", 3.3, 90), (K, 4.4, -80)).eagle(3.5, 1.5, 0.55, -8)
     # Hannibal's elephants pass the Alps.
     s = new().hills(lambda x: 1.35 * np.abs(((x * 0.42 + 0.3) % 1) - 0.5) * 2 + 0.35, 11, deep=0.2, rough_=2).ground(lambda x: 0.12 + 0.12 * np.sin(x * 0.8))

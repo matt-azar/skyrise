@@ -6,7 +6,7 @@ render_mode ambient_light_disabled;
 
 uniform sampler2D rock_color : source_color, hint_default_white, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
-uniform vec3 stone : source_color = vec3(0.62, 0.70, 0.64);
+uniform vec3 stone : source_color = vec3(0.66, 0.77, 0.69);
 uniform vec3 lapis : source_color = vec3(0.055, 0.11, 0.42);
 uniform vec3 silver : source_color = vec3(0.80, 0.84, 0.90);
 uniform vec3 gold : source_color = vec3(1.0, 0.73, 0.30);
@@ -99,6 +99,7 @@ void fragment() {
 		seen = 1.0;
 	}
 	float r_ = length(place.xz);
+	float drawn = 0.0;
 	if (reads == 0 && !loose && !shore && r_ > 26.56 && place.y > water + 1.12 && place.y < water + 8.6) {
 		// Inside the niches, where the points lie too far apart to draw a clean edge.
 		float turn = atan(place.x, -place.z);
@@ -113,12 +114,29 @@ void fragment() {
 			float x = (fract(turn / TAU * 48.0 + 0.5) - 0.5) / 48.0 * TAU * 26.35;
 			if (abs(x) < 1.36 && r_ > 26.68 && abs(high - 3.3) > 0.045) {
 				kind = high < 3.3 ? vec2(0.0, 1.0) : vec2(1.0, 0.0);
+				// In every second niche, how Mercury goes: a circle carried on a circle.
+				float bay = floor(turn / TAU * 48.0 + 0.5);
+				vec2 q = vec2(x * 1.1, high - 1.98);
+				float px = fwidth(high) + 0.0008;
+				if (mod(bay, 2.0) < 0.5 && length(q) < 1.2 && r_ > 27.0) {
+					float o = length(q);
+					vec2 hub = vec2(sin(bay * 0.83), cos(bay * 0.83)) * 0.58;
+					float small = length(q - hub);
+					drawn = max(max(d88_line(o - 0.96, 0.017, px), d88_line(o - 0.90, 0.006, px)), max(d88_line(o - 0.58, 0.012, px), d88_line(small - 0.24, 0.010, px)));
+					vec2 planet = q - hub - vec2(sin(bay * 2.9), cos(bay * 2.9)) * 0.24;
+					drawn = max(drawn, smoothstep(px, -px, length(planet) - 0.055));
+					drawn = max(drawn, smoothstep(px, -px, o - 0.075));
+					float ray = abs(fract(atan(q.x, q.y) / TAU * 24.0) - 0.5) / 24.0 * TAU * o;
+					drawn = max(drawn, d88_line(ray, 0.028 * clamp(1.0 - (o - 0.12) / 0.26, 0.0, 1.0), px) * step(0.12, o) * step(o, 0.38));
+					float outer = abs(fract(atan(q.x, q.y) / TAU * 48.0) - 0.5) / 48.0 * TAU * o;
+					drawn = max(drawn, d88_line(outer, 0.03 * clamp(1.0 - (o - 0.98) / 0.2, 0.0, 1.0), px) * step(0.98, o));
+				}
 			}
 		}
 	}
 	float tongue = length(place.xz - vec2(0.0, 17.7));
 	if (shore && tongue < 1.75 && place.y < water + 0.3 && r_ < 18.3) {
-		kind = vec2(step(1.462, tongue));
+		kind = vec2(step(1.425, tongue));
 	}
 	float metal = smoothstep(0.35, 0.65, kind.x);
 	float second = smoothstep(0.35, 0.65, kind.y);
@@ -130,6 +148,9 @@ void fragment() {
 
 	// Stone: pale, with cooler and warmer drifts and joints between the slabs of the floor.
 	vec3 ground = stone * mix(0.72, 1.12, smoothstep(0.35, 0.95, grain * 0.6 + cloud * 0.4)) * mix(vec3(0.86, 0.97, 1.04), vec3(1.05, 1.0, 0.92), cloud);
+	// Veins, silver and darker green.
+	float thread = abs(three(rock_color, p.yzx * 0.19 + near * 0.05, w.yzx).g - 0.62 - 0.12 * cloud);
+	ground *= 1.0 - 0.45 * smoothstep(0.035, 0.0, thread);
 	float inlaid = 0.0;
 	if (shore) {
 		float up = smoothstep(0.9, 0.97, n.y);
@@ -142,7 +163,7 @@ void fragment() {
 			joint = max(joint, d88_line((fract(turn / TAU * slabs) - 0.5) / slabs * TAU * r, 0.004, px) * step(21.6, r));
 			vec3 own = d88_chance(vec2(floor(turn / TAU * slabs + (r > 21.55 ? 0.0 : 0.5)), floor(r > 21.55 ? 5.0 : r > 19.2 ? 1.0 : r * 2.0)));
 			ground *= mix(1.0, 0.62, joint * up) * mix(1.0, 0.86 + 0.22 * own.x, up);
-			if (tongue < 1.46 && r < 17.95) {
+			if (tongue < 1.43 && r < 17.95) {
 				inlaid = max(max(d88_line(tongue - 1.3, 0.008, px), d88_line(tongue - 1.24, 0.004, px)), star(place.xz - vec2(0.0, 18.35), 0.24, px)) * up;
 				float ray = (fract(atan(place.x, place.z - 17.7) / TAU * 48.0) - 0.5) / 48.0 * TAU * tongue;
 				inlaid = max(inlaid, d88_line(ray, 0.012 * clamp((tongue - 0.95) / 0.27, 0.0, 1.0), px) * step(0.95, tongue) * step(tongue, 1.24) * up);
@@ -170,17 +191,18 @@ void fragment() {
 		blue = mix(blue, gold * 1.1, star(q, 0.022 + 0.03 * own.z * own.z, px) * 0.9);
 	}
 	// Leaf: squares that lie a little differently, laps, and red clay where it is rubbed.
-	vec2 flat_ = (w.x > w.y && w.x > w.z ? p.zy : w.y > w.z ? p.xz : p.xy) / 0.13;
+	vec2 flat_ = (w.x > w.y && w.x > w.z ? p.zy : w.y > w.z ? p.xz : p.xy) / (reads == 2 ? 0.075 : 0.13);
 	flat_.x += floor(flat_.y) * 0.37;
 	vec3 lie = d88_chance(floor(flat_));
 	vec2 on = fract(flat_);
 	float soft = clamp(1.4 - (fwidth(flat_.x) + fwidth(flat_.y)) * 2.0, 0.0, 1.0);
 	lie = mix(vec3(0.5), lie, soft);
 	float lap = smoothstep(0.06, 0.0, min(on.x, on.y)) * soft;
-	vec3 leaf = mix(silver, gold, second) * mix(0.86, 1.1, lie.x);
+	vec3 leaf = mix(silver, gold, second) * mix(vec3(1.0), vec3(mix(0.86, 1.1, lie.x)), reads == 2 ? 0.4 : 1.0);
 	float rubbed = smoothstep(0.6, 0.95, lap * 0.45 + lie.z * 0.3 + (1.0 - grain) * 0.4) * 0.35;
 	leaf = mix(leaf, mix(vec3(0.10, 0.12, 0.17), vec3(0.32, 0.08, 0.03), second), rubbed);
 
+	inlaid = max(inlaid, drawn);
 	metal = max(metal, inlaid);
 	leaf = mix(leaf, gold, inlaid);
 	vec3 color = mix(mix(ground, blue, second * (1.0 - inlaid)), leaf, metal);
@@ -188,7 +210,7 @@ void fragment() {
 	vec2 bump_y = texture(rock_normal, p.xz * 0.45).xy * 2.0 - 1.0;
 	vec2 bump_z = texture(rock_normal, p.xy * 0.45).xy * 2.0 - 1.0;
 	vec3 bump = vec3(0.0, bump_x.y, bump_x.x) * w.x + vec3(bump_y.x, 0.0, bump_y.y) * w.y + vec3(bump_z.x, bump_z.y, 0.0) * w.z;
-	vec3 bent = normalize(n + bump * 0.25 + (lie - 0.5) * 0.16 * metal);
+	vec3 bent = normalize(n + bump * 0.25 + (lie - 0.5) * (reads == 2 ? 0.07 : 0.16) * metal * (1.0 - inlaid * 0.85));
 	vec3 view = normalize(eye - place);
 	if (dot(bent, view) < 0.0 && !FRONT_FACING) {
 		bent = -bent;
@@ -202,8 +224,8 @@ void fragment() {
 	float spot = pow(max(dot(bent, normalize(view + way_a)), 0.0), mix(70.0, 22.0, metal)) * seen;
 	float low = pow(max(dot(bent, normalize(view + way_b)), 0.0), 18.0) * open * clamp(1.0 - distance(finale_key_b.xyz, place) / max(finale_key_b.w, 0.01), 0.0, 1.0);
 	float dim = mix(1.0, open * open, 0.85);
-	vec3 polished = color * light + mirrored * (0.05 + edge * 0.5) * dim + finale_key_a_color.rgb * spot * 0.05;
-	vec3 shining = color * (light * 0.55 + mirrored * 1.5 * dim + finale_key_a_color.rgb * spot * 0.7 + finale_key_b_color.rgb * low * 0.5);
+	vec3 polished = color * light + mirrored * ((shore ? 0.13 : 0.06) + edge * 0.6) * dim * mix(1.0, 0.35, second) + finale_key_a_color.rgb * spot * 0.05;
+	vec3 shining = color * (light * 0.45 + mirrored * 1.45 * dim + finale_key_a_color.rgb * spot * 0.7 + finale_key_b_color.rgb * low * 0.5);
 	ALBEDO = color * 0.4;
 	METALLIC = metal * 0.6;
 	ROUGHNESS = 0.45;

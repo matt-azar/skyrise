@@ -14,7 +14,7 @@ def at(turn, r):
 
 def build():
     land = [{"model": f"d88_{name}", "rock": "hotel_marble_white", "shader": SHADER, "solid": name != "drum"} for name in ("shore", "drum", "kneel", "island")]
-    ground = look(88, land, above=("#9fb2d6", 0.42), below=("#2c4488", 0.30), key_a={"at": [0, 27, 0], "reach": 60, "color": "#f4efe2", "energy": 1.35},
+    ground = look(88, land, above=("#9fb2d6", 0.36), below=("#2c4488", 0.30), key_a={"at": [0, 27, 0], "reach": 60, "color": "#f4efe2", "energy": 1.15},
                   key_b={"at": [0, 2.4, 1.5], "reach": 24, "color": "#ffc677", "energy": 0.8}, air="#0b1430", glow=0.55)
     back, back_yaw = at(180, 24.6)
     canto = lambda n, turn, r, more=0: P(f"canto_{n}", "finale_canto", *at(turn, r)[0], (at(turn, r)[1] + more) % 360, part="paradiso", canto=n)

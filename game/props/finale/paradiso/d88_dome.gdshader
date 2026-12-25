@@ -7,7 +7,7 @@ render_mode unshaded, cull_disabled, shadows_disabled, fog_disabled;
 uniform sampler2D engraved : repeat_disable, filter_linear_mipmap_anisotropic; // tools/finale/land/d88_dome.py: how far from a line, and how far along it.
 uniform float lit = 0.0; // How many of the rings shine, from the lowest.
 uniform float traced = 0.0; // How much of Mercury's path shines, up to 1.
-uniform vec3 silver : source_color = vec3(0.80, 0.84, 0.90);
+uniform vec3 silver : source_color = vec3(0.76, 0.84, 0.95);
 uniform vec3 gold : source_color = vec3(1.0, 0.74, 0.31);
 
 varying vec3 place;
@@ -38,11 +38,11 @@ void fragment() {
 	float px = (length(dFdx(place)) + length(dFdy(place))) * 0.5 + 0.0005;
 
 	// Leaves in rows. Each row has as many as fit.
-	float row = floor(high / 0.62);
-	float count = max(floor(TAU * cos((row + 0.5) * 0.62 / D88_RADIUS) * D88_RADIUS / 0.62), 1.0);
-	float column = turn / TAU * count + row * 0.37;
+	float row = floor(high / 0.45);
+	float count = max(floor(TAU * cos((row + 0.5) * 0.45 / D88_RADIUS) * D88_RADIUS / 0.45), 1.0);
+	float column = turn / TAU * count;
 	vec3 lie = d88_chance(vec2(floor(column), row + 3.0));
-	vec2 on = vec2(fract(column), fract(high / 0.62)) * 0.62;
+	vec2 on = vec2(fract(column), fract(high / 0.45)) * 0.45;
 	float lap = d88_line(min(on.x, on.y), 0.008, px);
 	// Hammer marks, seen by how they throw the light back.
 	vec2 beat = vec2(turn * around_, high) * 3.6;
@@ -52,21 +52,23 @@ void fragment() {
 	vec2 dent_at = (fract(beat) - 0.5 - (dent.xy - 0.5) * 0.4);
 	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.001), way));
 	vec3 over = cross(way, side);
-	vec3 n = -way + side * ((lie.x - 0.5) * 0.20 + dent_at.x * 0.13 * near) + over * ((lie.y - 0.5) * 0.20 + dent_at.y * 0.13 * near);
+	vec3 n = -way + side * ((lie.x - 0.5) * 0.13 + dent_at.x * 0.13 * near) + over * ((lie.y - 0.5) * 0.13 + dent_at.y * 0.13 * near);
 	n = normalize(n);
 
 	// Bright above the drum, deep blue in the middle, and bright again round the crown.
 	float glaze = smoothstep(24.0, 46.0, degrees_) * smoothstep(86.0, 66.0, degrees_);
 	float drift = texture(engraved, way.xz * 0.37 + 0.5).b;
-	vec3 leaf = silver * mix(0.36, 0.22, glaze) * mix(0.92, 1.08, lie.z) * mix(0.88, 1.1, drift);
-	leaf = mix(leaf, vec3(0.022, 0.060, 0.27) * mix(0.8, 1.2, lie.z), glaze * 0.86);
-	leaf *= 1.0 - lap * 0.28;
-	// The light of the crown and of the drum runs over the leaves.
+	// Silver is as bright as what it throws back, so every leaf differs, and changes as one walks.
 	vec3 back = reflect(-view, n);
-	float gleam = pow(max(dot(back, normalize(vec3(0.0, D88_RADIUS, 0.0) + vec3(0.0, water, 0.0) - place)), 0.0), 7.0);
-	float low = pow(clamp(1.0 - abs(back.y + 0.12), 0.0, 1.0), 9.0);
-	leaf += silver * (gleam * 0.16 + pow(gleam, 5.0) * 0.55 + low * 0.10) * mix(1.0, 0.55, glaze);
-	leaf += vec3(1.0, 0.93, 0.78) * (0.34 * smoothstep(27.0, 17.0, degrees_) + 0.10 * smoothstep(40.0, 22.0, degrees_));
+	vec3 crown = normalize(vec3(0.0, D88_RADIUS + water, 0.0) - place);
+	float toward = max(dot(back, crown), 0.0);
+	float gleam = pow(toward, 7.0);
+	float sheen = 0.5 + 0.5 * sin(dot(back.xz, vec2(3.1, 4.3)) + back.y * 5.0 + drift * 3.0);
+	vec3 leaf = silver * mix(0.95, 1.05, lie.z) * mix(0.88, 1.08, drift) * (0.17 + 0.10 * sheen + 0.40 * pow(toward, 3.0));
+	leaf = mix(leaf, leaf * vec3(0.14, 0.27, 0.95) + vec3(0.010, 0.032, 0.16) * mix(0.75, 1.25, lie.z), glaze * 0.92);
+	leaf *= 1.0 - lap * 0.13;
+	leaf += silver * pow(gleam, 5.0) * 0.6 * mix(1.0, 0.4, glaze);
+	leaf += vec3(1.0, 0.86, 0.62) * 0.34 * smoothstep(23.5, 17.0, degrees_) * mix(0.9, 1.1, lie.x);
 	vec3 color = leaf;
 
 	// Between the ribs, small stars, more of them where the blue is deep.
@@ -89,6 +91,18 @@ void fragment() {
 	color *= 1.0 - groove * 0.45;
 	color = mix(color, gold * mix(0.55, 2.0, shows), path);
 	color += gold * exp(-max(metres, 0.0) * 5.0) * 0.32 * shows;
+
+	// Rays that rise from the drum all the way round, straight and waved by turns.
+	float climb = (degrees_ - 17.6) * D88_RADIUS / 57.29578;
+	float many_rays = 192.0;
+	float which = floor(turn / TAU * many_rays);
+	bool waved = mod(which, 2.0) > 0.5;
+	float tall = waved ? 2.3 : mod(which, 4.0) < 0.5 ? 3.4 : 1.5;
+	float ray_x = (fract(turn / TAU * many_rays) - 0.5) / many_rays * TAU * around_ - (waved ? 0.07 * sin(climb * 5.0) * clamp(climb, 0.0, 1.0) : 0.0);
+	float ray_w = (waved ? 0.085 : 0.15) * clamp(1.0 - climb / tall, 0.0, 1.0);
+	float ray_on = d88_line(ray_x, ray_w, px) * step(0.0, climb) * step(climb, tall);
+	color *= 1.0 - d88_line(ray_x, ray_w + 0.03, px) * step(climb, tall) * 0.35;
+	color = mix(color, gold * (0.62 + 0.38 * sign(ray_x) * (waved ? 0.0 : 1.0) + 0.5 * gleam) * mix(1.0, 1.7, smoothstep(0.0, 2.0, lit)), ray_on);
 
 	// Ribs: sixteen strong ones that stand on the posts of the frieze, and thin ones between them.
 	float rib = (fract((turn / TAU) * 16.0) - 0.5) / 16.0 * TAU * around_;

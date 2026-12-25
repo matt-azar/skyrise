@@ -32,6 +32,7 @@ const DOME := preload("res://game/props/finale/paradiso/d88_dome.gdshader")
 const POND := preload("res://game/props/finale/paradiso/d88_water.gdshader")
 const PATH := preload("res://game/props/finale/paradiso/d88_path.gdshader")
 const SHAFT := preload("res://game/props/finale/paradiso/d88_shaft.gdshader")
+const BEYOND := preload("res://game/props/finale/paradiso/d88_beyond.gdshader")
 const SINKING := preload("res://game/props/finale/paradiso/d88_sinking.gdshader")
 const MARBLE := "res://art/textures/hotel_marble_white/%s.jpg"
 const ENGRAVED := "res://art/pictures/paradiso/d88_engraved.png"
@@ -123,6 +124,11 @@ func _build() -> void:
 	_lay_out()
 	_wake_lights()
 	add_child(FinaleMotes.new())
+	if OS.has_environment("D88_AT"): # TEMPORARY
+		progress = float(OS.get_environment("D88_AT"))
+		_time = 60.0
+		_middle = at(turn, KNEEL - 3.2, WATER)
+		_tell(progress - 0.1)
 	_pad = loop("loop_d88_pond", Vector3(0, 3, 0), -13.0, 80.0)
 	_pad.play()
 	_hush = loop("loop_d88_near", at(180.0, 12.0, 0.5), -60.0, 60.0)
@@ -214,7 +220,7 @@ func _line_shore() -> void:
 	for model: String in ["d88_shore", "d88_drum", "d88_kneel", "d88_island"]:
 		var material := ground.material_of(model)
 		_dye(material)
-		material.set_shader_parameter(&"shore", model in ["d88_shore", "d88_island"])
+		material.set_shader_parameter(&"shore", model != "d88_drum")
 		_models[model] = (load(LAND % model) as PackedScene).instantiate()
 		for node: Node in _models[model].get_children():
 			if node is MeshInstance3D and node.name != &"solid":
@@ -248,7 +254,7 @@ func _fill_niches() -> void:
 			if not places.is_empty():
 				_many(FinaleFigures.mesh(who[kind]), places, people)
 	mirror(FinaleFigures.mesh("d88_justinian"), facing(0.0, WALL + 0.1, 1.24, 2.25), paint("justinian", {"reads": 2, "whole": SILVER, "loose": true, "silver": Color("#e6e2d6")}))
-	var name_ := words("CAESAR I WAS, AND AM JUSTINIAN", 0.21, at(0.0, WALL - 1.075, 0.83), Color("#ffc870"), "garamond")
+	var name_ := words("CAESAR I WAS, AND AM JUSTINIAN", 0.2, at(0.0, WALL - 1.15, 0.83), Color("#ffc870"), "garamond")
 	name_.shaded = false
 	var romeo := facing(74.0, 23.0, 0.0, 1.06)
 	mirror(FinaleFigures.mesh("d88_romeo"), romeo, paint("romeo", {"reads": 2, "whole": Vector2(0, 0), "loose": true, "stone": Color("#b9c4ba")}))
@@ -343,6 +349,7 @@ func _light_kneeling_place() -> void:
 	_shaft = pivot(at(180.0, KNEEL, WATER))
 	_shaft_paint = ShaderMaterial.new()
 	_shaft_paint.shader = SHAFT
+	_shaft_paint.set_shader_parameter(&"strength", 0.7)
 	var cone := CylinderMesh.new()
 	cone.top_radius = 0.35
 	cone.bottom_radius = 1.5
@@ -379,24 +386,21 @@ func _light_kneeling_place() -> void:
 func _dress_gates() -> void:
 	for node: Node in get_tree().get_nodes_in_group(&"finale_gates"):
 		var gate := node as FinaleGate
-		var material := paint("gate", {"reads": 1, "loose": true, "lapis": Color("#22418f")})
+		var material := paint("gate", {"reads": 1, "loose": true, "cut_by_water": true, "lapis": Color("#22418f")})
 		for found: Node in gate.find_children("*", "MeshInstance3D", true, false):
 			var stone_ := found as MeshInstance3D
-			if stone_.mesh is QuadMesh:
+			if stone_.mesh is QuadMesh: # What is seen in the doorway.
+				var beyond := ShaderMaterial.new()
+				beyond.shader = BEYOND
+				beyond.set_shader_parameter(&"color", Color("#ffd9b0") if gate.is_way_on() else Color("#c9d8ee"))
+				beyond.set_shader_parameter(&"strength", 1.0 if gate.is_way_on() else 0.45)
+				stone_.material_override = beyond
+				show_piece(stone_.mesh, global_transform.affine_inverse() * stone_.global_transform, beyond, _mirror)
 				continue
 			stone_.material_override = material
-			var copy := show_piece(stone_.mesh, _mirror.global_transform.affine_inverse() * Transform3D.IDENTITY, material, _mirror)
-			copy.transform = global_transform.affine_inverse() * stone_.global_transform
+			var copy := show_piece(stone_.mesh, global_transform.affine_inverse() * stone_.global_transform, material, _mirror)
 			if stone_.get_parent() != gate: # The slab, which sinks.
 				_slabs.append([stone_, copy])
-		if gate.is_way_on(): # What is behind the slab, in the water.
-			var quad := QuadMesh.new()
-			quad.size = Vector2(1.5, 2.4)
-			var bright := StandardMaterial3D.new()
-			bright.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-			bright.cull_mode = BaseMaterial3D.CULL_DISABLED
-			bright.albedo_color = Color(0.75, 0.68, 0.5)
-			show_piece(quad, global_transform.affine_inverse() * gate.global_transform * Transform3D(Basis.IDENTITY, Vector3(0, 1.2, -1.35)), bright, _mirror)
 
 var _slabs: Array[Array] = []
 
@@ -468,14 +472,14 @@ func _place_lights(_delta: float) -> void:
 			# They come round in a wide turn, as fish do.
 			var side := (goal - where).cross(Vector3.UP).normalized() * sin(eased * PI) * (2.6 if i % 3 else -1.8)
 			where = where.lerp(goal, eased) + side
-			bright = lerpf(bright, 0.85, eased)
+			bright = lerpf(bright, 0.9 if i < 10 else 0.42, eased)
 		var lay := clampf((progress - PATH_FROM - (stone * PATH_EACH) - 0.02 * (i % TO_EACH)) / LAY, 0.0, 1.0)
 		if lay > 0.0 and not fades:
 			var eased := lay * lay * (3.0 - 2.0 * lay)
 			where = where.lerp(_slot(stone, i % TO_EACH), eased) + Vector3.UP * sin(eased * PI) * 0.35
 			bright = lerpf(bright, 0.22 if i % TO_EACH else 0.4, eased)
 		var deep := maxf(WATER - where.y, 0.0)
-		_lights.put(i, where, lerpf(0.42, 0.14 if i % TO_EACH else 0.3, lay))
+		_lights.put(i, where, lerpf(0.42 if i < 10 else 0.27, 0.14 if i % TO_EACH else 0.3, lay))
 		_lights.tint(i, Color("#ffe3ac").lerp(Color("#8fb4ff"), clampf(deep / 13.0, 0.0, 0.85)), bright * (1.0 / (1.0 + deep * 0.05)))
 
 
@@ -541,7 +545,7 @@ func _lay_all() -> void:
 	_place_lights(0.0)
 	_dome.set_shader_parameter(&"lit", 20.0)
 	_dome.set_shader_parameter(&"traced", 1.0)
-	_shaft_paint.set_shader_parameter(&"strength", 0.45)
+	_shaft_paint.set_shader_parameter(&"strength", 0.35)
 
 
 func _show_done() -> void:
@@ -687,7 +691,7 @@ func finish() -> void:
 	super()
 	flash(8.0)
 	sound("d88_dome", Vector3(0, 12, 0), -4.0)
-	create_tween().tween_property(_shaft_paint, "shader_parameter/strength", 0.45, 4.0)
+	create_tween().tween_property(_shaft_paint, "shader_parameter/strength", 0.35, 4.0)
 
 
 func _exit_tree() -> void:
