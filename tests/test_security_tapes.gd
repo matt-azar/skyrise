@@ -9,8 +9,10 @@ func test_security_tapes_play_and_go_home() -> void:
 	var rack := _prop("TapesRack")
 	var floors := SecurityTapes.floors(game)
 	check(floors.size() > 10, "only %d tapes" % floors.size())
+	for floor_entry: Dictionary in floors:
+		check(rack.has_node("Hole" + String(floor_entry.id).to_pascal_case()), "the rack has no slot for %s" % floor_entry.id)
 	var id := "office"
-	_stand_by("TapesRack", Vector3(0, 0.05, 0.9))
+	_stand_by("TapesRack", Vector3((rack.get_node(^"HoleOffice") as Node3D).position.x, 0.05, 0.9))
 	await settle()
 	await use(rack.get_node(^"HoleOffice") as Interactable, "a tape on the rack")
 	equal(SecurityTapes.id_of(Hands.carried(game)), id, "tape in hand")

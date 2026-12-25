@@ -24,7 +24,7 @@ for x in (-.62,0,.62): q+=[b(.56,.52,.012,x,.15,.362,PALE,.004),b(.12,.014,.02,x
 for i in range(7): q.append(b(.3,.008,.006,.76,.86+i*.02,.02,BLACK))
 PROPS["sec_tapes_player"]=prop(q,script="security/tapes/player")
 
-# Pigeonholes, eight across. `rack.gd` fills them.
+# Pigeonholes. `rack.gd` fills them, and has the same rows and columns.
 def pigeonholes(rows,cols,top,base): 
     w=cols*.33+.05; y0=base; h=rows*.4+.04
     q=[hit(w,y0+h+.06,.34,0,0,0),b(w,h,.02,0,y0,-.155,"#141a19 r0.7"),b(w+.04,.06,.38,0,y0+h,0,IRON,.006),b(w,.1,.3,0,0,0,BLACK)]
@@ -33,7 +33,7 @@ def pigeonholes(rows,cols,top,base):
     for x in ((-w/4,w/4) if base>.4 else ()): q+=[b(w/2-.02,base-.12,.33,x,.1,0,STEEL,.006),b(.1,.014,.02,x*.4,base-.14,.172,BR,.004)]
     if top: q+=[b(w-.3,.2,.03,0,y0+h+.08,.02,BLACK,.004)]
     return q
-PROPS["sec_tapes_rack"]=prop(pigeonholes(5,8,True,.18),script="security/tapes/rack")
+PROPS["sec_tapes_rack"]=prop(pigeonholes(5,10,True,.18),script="security/tapes/rack")
 PROPS["sec_tapes_lost"]=prop(pigeonholes(1,6,False,.98),script="security/tapes/rack")
 
 # The old stacks: five shelves of reels in cans, seen from their spines.
