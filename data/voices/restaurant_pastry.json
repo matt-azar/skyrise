@@ -1,0 +1,14 @@
+{
+  "lines": {
+    "hush": {"voice": "bf_emma", "effect": "phone", "speed": 0.85, "text": "Good, it is in the oven. Please keep the door shut."},
+    "now": {"voice": "bf_emma", "effect": "phone", "speed": 0.9, "text": "The soufflé is ready. Take it out now."},
+    "late": {"voice": "bf_emma", "effect": "phone", "speed": 0.95, "text": "I can smell it burning. Take it out."},
+    "high": {"voice": "bf_emma", "effect": "phone", "speed": 0.9, "text": "It has risen very well. Take it to the table before it sinks."},
+    "low": {"voice": "bf_emma", "effect": "phone", "speed": 0.95, "text": "It is a little low, but it is good enough to serve."},
+    "tube_hush": {"voice": "bf_emma", "effect": "phone", "speed": 0.8, "text": "I will talk to you when the soufflé is out of the oven."},
+    "tube_1": {"voice": "bf_emma", "effect": "phone", "text": "Pastry, Bettine speaking. The egg whites are on the bench by the oven."},
+    "tube_2": {"voice": "bf_emma", "effect": "phone", "text": "The cutters and the matches are in the drawers of the big table."},
+    "tube_3": {"voice": "bf_emma", "effect": "phone", "text": "The cake is for table seven. I am still waiting for the name to put on it."},
+    "tube_4": {"voice": "bf_emma", "effect": "phone", "text": "I am upstairs until eight. Call me if the oven gets too hot."}
+  }
+}

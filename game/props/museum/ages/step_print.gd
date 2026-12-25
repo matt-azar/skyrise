@@ -1,8 +1,7 @@
 extends Prop
 ## A dinosaur's footprint that visitors may put a shoe beside.
 
-const LINES: Array[String] = ["It fits. It more than fits.", "Three toes to your none. It weighed about half a ton.",
-	"The edges are worn. Everybody tries this."]
+const LINES: Array[String] = ["The print is about 35 cm long.", "It has three toes. The animal weighed about half a ton."]
 
 var _said := 0
 

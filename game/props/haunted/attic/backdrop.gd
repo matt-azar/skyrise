@@ -6,10 +6,10 @@ extends HauntedAtticProp
 ## The origin is on the ground in the middle, and the paintings face +Z.
 
 const SCENES: Array[Array] = [
-	["res://art/pictures/hotel/schroon.jpg", "A lake, for the well-to-do."],
-	["res://art/pictures/hotel/moonlight.jpg", "Moonlight, for widows."],
-	["res://art/pictures/hotel/thunder_storm.jpg", "Weather, for gentlemen who wish to look brave."],
-	["res://art/textures/haunted_attic/lift.webp", "Nobody ordered this one. The paint is still wet."],
+	["res://art/pictures/hotel/schroon.jpg", "A lake."],
+	["res://art/pictures/hotel/moonlight.jpg", "Moonlight."],
+	["res://art/pictures/hotel/thunder_storm.jpg", "A storm."],
+	["res://art/textures/haunted_attic/lift.webp", "An elevator."],
 ]
 const SIZE := Vector2(2.9, 2.4)
 

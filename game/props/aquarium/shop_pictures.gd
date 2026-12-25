@@ -173,7 +173,7 @@ static func draw(on: CanvasItem, species: String, box: Rect2, flat := Color.TRAN
 				_line([Vector2(-0.44, 0.05 + i * 0.014), Vector2(-0.2, 0.075 + i * 0.016)], 0.005, "9fb6bd")
 			_dot(-0.34, 0.015, 0.01, "10181c")
 		"tower":
-			_shape([Vector2(-0.14, 0.45), Vector2(-0.14, -0.1), Vector2(-0.1, -0.1), Vector2(-0.1, -0.3), Vector2(-0.05, -0.3), Vector2(-0.05, -0.4), Vector2(-0.008, -0.4), Vector2(0, -0.5), Vector2(0.008, -0.4), Vector2(0.05, -0.4), Vector2(0.05, -0.3), Vector2(0.1, -0.3), Vector2(0.1, -0.1), Vector2(0.14, -0.1), Vector2(0.14, 0.45)], "35505c", false)
+			_shape([Vector2(-0.11, 0.45), Vector2(-0.11, -0.34), Vector2(-0.07, -0.34), Vector2(-0.07, -0.37), Vector2(-0.035, -0.37), Vector2(-0.035, -0.4), Vector2(-0.008, -0.4), Vector2(0, -0.5), Vector2(0.008, -0.4), Vector2(0.035, -0.4), Vector2(0.035, -0.37), Vector2(0.07, -0.37), Vector2(0.07, -0.34), Vector2(0.11, -0.34), Vector2(0.11, 0.45)], "35505c", false)
 			for row: int in 12:
 				for column: int in 4:
 					if (row * 7 + column * 3) % 5 < 2:

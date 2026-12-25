@@ -98,12 +98,12 @@ def deep_pump(): return _vault(mix(1.3, (0, decay(sine(slide(75, 42, .5), .5), .
 
 
 def deep_call():
-    """The echo is late, and not quite the same voice."""
+    """A call and two echoes."""
     def voice(pitch, seconds, bright):
         t = times(seconds)
         glottis = sum(np.sin(2 * np.pi * np.cumsum(pitch * (1 + .02 * np.sin(2 * np.pi * 5 * t)) * np.linspace(1.05, .86, len(t))) / RATE * k) / k for k in range(1, 24))
         return shape(band(glottis, 350, 700) + band(glottis, 900, 1250) * .5 * bright, .08, .4)
-    return room(mix(5.2, (0, voice(165, .75, 1), .55), (1.0, voice(163, .75, .6), .25), (1.9, voice(161, .8, .4), .13), (3.3, voice(118, 1.3, .3), .12)), 3, .6, 1800)
+    return room(mix(5.2, (0, voice(165, .75, 1), .55), (1.0, voice(163, .75, .6), .25), (1.9, voice(161, .8, .4), .13)), 3, .6, 1800)
 
 
 def deep_ratchet(): return mix(.5, *[(i * .075, mix(.1, (0, _iron(1450, .08), .5), (0, decay(band(noise(.05), 1500, 7000), .02), .8)), 1) for i in range(6)])

@@ -230,14 +230,14 @@ func _lift_out() -> void:
 		return
 	sound("moby_craft_drip", VAT, -12.0, 1.2)
 	if _cooled < COOLS:
-		Captions.say(self, "Too soon. The last coat melted off again. Let them cool between dips.", 3.0)
+		Captions.say(self, "The last coat melted off. Let them cool between dips.", 3.0)
 		_cooled = 0.0
 		return
 	_cooled = 0.0
 	dips += 1
 	wax = maxf(wax - 0.045, 0.0)
 	if dips >= DIPS:
-		Captions.say(self, "Eight coats. They hang as straight as rigging.", 3.0)
+		Captions.say(self, "The candles have eight coats. They are ready.", 3.0)
 		sound("moby_craft_set", _rod.position, -8.0)
 		raw = mini(raw + BATCH, FULL)
 		get_tree().create_timer(1.6, false).timeout.connect(func() -> void:
@@ -250,14 +250,14 @@ func _lift_out() -> void:
 
 func _turn_press(_player: Player) -> void:
 	if turns >= 4:
-		Captions.say(self, "It will not go further. The cake is dry.")
+		Captions.say(self, "The cake is dry already.")
 		return
 	turns += 1
 	sound("moby_craft_screw", PRESS + Vector3(0, 0.8, 0), -3.0, 1.0 - 0.06 * turns)
 	sound("moby_craft_drip", PRESS, -9.0)
 	create_tween().tween_property(_screw, "rotation:y", _screw.rotation.y - TAU * 0.6, 0.8).set_trans(Tween.TRANS_SINE)
 	if turns == 4:
-		Captions.say(self, "The oil has run out of it, and what is left is as white as a bone.", 3.5)
+		Captions.say(self, "The oil has run out of the cake.", 3.5)
 	var tween := create_tween().set_trans(Tween.TRANS_SINE)
 	tween.tween_method(_press_to, turns - 1.0, float(turns), 0.8)
 	_trickle.show()
@@ -273,7 +273,7 @@ func _press_to(amount: float) -> void:
 
 func _take_cake(player: Player) -> void:
 	if turns < 4:
-		Captions.say(self, "Spermaceti, still full of oil. Four turns of the screw will see to that.")
+		Captions.say(self, "The spermaceti is still full of oil. It needs four turns of the screw.")
 		return
 	turns = 0
 	sound("moby_craft_set", PRESS, -6.0, 0.7)
@@ -286,7 +286,7 @@ func _take_cake(player: Player) -> void:
 func _use_kettle(player: Player) -> void:
 	if not Hands.has(self, "craft_cake"):
 		sound("moby_craft_dip", KETTLE, -10.0, 0.9)
-		Captions.say(self, "Clear as water, and it smells of nothing but clean." if wax > 0.05 else "Nearly dry. It wants a pressed cake.")
+		Captions.say(self, "The melted wax is clear." if wax > 0.05 else "The copper is nearly empty. It needs a pressed cake.")
 		return
 	Hands.of(player).discard()
 	sound("moby_craft_dip", KETTLE, -4.0, 0.7)
@@ -308,12 +308,12 @@ func _use_mold(_player: Player) -> void:
 		poured = -1.0
 		raw = mini(raw + BATCH, FULL)
 		sound("moby_craft_tin", MOLD, -5.0)
-		Captions.say(self, "Six, out of the tin with a squeak. They want trimming.", 3.0)
+		Captions.say(self, "Six candles from the mold. The wicks need trimming.", 3.0)
 	elif poured >= 0.0:
 		sound("moby_craft_tin", MOLD, -14.0, 1.2)
-		Captions.say(self, "Still soft in the middle. Give it a little time.")
+		Captions.say(self, "The candles are still soft in the middle.")
 	elif wax < 0.3:
-		Captions.say(self, "Not enough in the copper to fill it. Melt a cake.")
+		Captions.say(self, "There is not enough in the copper to fill the mold. Melt a cake.")
 	else:
 		wax -= 0.3
 		poured = 0.0
@@ -327,14 +327,14 @@ func _use_box(player: Player) -> void:
 			get_tree().create_timer(0.22 * i, false).timeout.connect(func() -> void: sound("moby_craft_snip", BOX, -6.0, randf_range(0.95, 1.1)))
 		stock = mini(stock + raw, FULL)
 		raw = 0
-		Captions.say(self, "Trimmed, and laid in the box.", 2.5)
+		Captions.say(self, "The wicks are trimmed and the candles are in the box.", 2.5)
 		Pequod.enter(self, "candles")
 	elif stock > 0:
 		stock -= 1
 		sound("moby_craft_set", BOX, -10.0)
 		Hands.of(player).take(candle())
 	else:
-		Captions.say(self, "The box is empty. Dip some, or pour the mold.")
+		Captions.say(self, "The box is empty. Dip some candles, or pour the mold.")
 	_show()
 
 

@@ -1,12 +1,12 @@
 class_name HauntedDressForm
 extends HauntedSleep
-## A dressmaker's form, under a sheet or in a mourning gown. One of them has
-## always changed when you look back, and one was never a form at all.
+## A dressmaker's form, under a sheet or in a mourning gown. They may be
+## found changed after a while. One sheet has nothing under it.
 
 enum { SHEET, BLACK, GRAY, BARE }
 
-const FELL: Array[String] = ["The sheet comes down. There was nothing under it.", "Nothing again. It had shoulders a moment ago."]
-const LIFTED: Array[String] = ["First year of mourning. Black, and no shine to it.", "Second year. Gray is allowed, if you are sorry about it.", "Linen over horsehair. It has been stuck with pins in one place only."]
+const FELL: Array[String] = ["There is nothing under the sheet."]
+const LIFTED: Array[String] = ["First year of mourning. Plain black.", "Second year of mourning. Gray is allowed.", "Linen over horsehair."]
 
 ## Nothing holds this one's sheet up.
 @export var hollow := false
@@ -45,7 +45,7 @@ func _ready() -> void:
 	fuse(_heap)
 	_use = handle("", Vector3(0.55, 1.6, 0.5), Vector3(0, 0.85, 0), _on_used)
 	_show(look)
-	HauntedHouse.behind_back(self, 9.0, Vector3(0, 1.2, 0), _change)
+	HauntedHouse.behind_back(self, 120.0, Vector3(0, 1.2, 0), _change)
 
 
 func capture() -> Variant:
@@ -74,7 +74,7 @@ func _on_used(_player: Player) -> void:
 		sound("hotel_sheet", Vector3(0, 1.2, 0), -8.0, 0.9)
 
 
-## Sinks to the floor as whatever held it up goes somewhere else.
+## Sinks to the floor.
 func _fall() -> void:
 	_busy = true
 	allow(_use, false)
@@ -95,10 +95,6 @@ func _change() -> void:
 			_show(SHEET)
 	elif randf() < 0.3:
 		_show([SHEET, SHEET, BLACK, GRAY, BARE][randi() % 5])
-	var player := visitor()
-	if player != null and randf() < 0.5: # They like to see who it is.
-		var away := to_local(player.global_position)
-		_turning.rotation.y = atan2(away.x, away.z)
 
 
 func _show(now: int) -> void:

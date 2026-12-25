@@ -30,7 +30,6 @@ const MOTHS_IN_TEN := 36
 const PHONE := 40.0
 const WHEELCHAIR := 50.5
 const TEA := 62.2
-const WHISPERS: Array[float] = [33.0, 53.0, 67.5]
 const DIR := "res://art/textures/haunted_corridor/"
 const PIECES := "res://game/props/generated/haunted_corridor_%s.tscn"
 
@@ -56,12 +55,9 @@ var _slats: Array[MeshInstance3D] = []
 var _moths: MultiMeshInstance3D
 var _end: Node3D
 var _far: Node3D
-var _figure: MeshInstance3D
 var _phone: HauntedWalkPhone
 var _tea: HauntedWalkTea
 var _chair: Node3D
-var _voice: Voice
-var _whispered := 0
 
 
 func _ready() -> void:
@@ -80,17 +76,14 @@ func distance() -> float:
 	return _x() + passes * PERIOD
 
 
-func start(player: Player) -> void:
+func start(_by: Player) -> void:
 	if walking or _busy:
 		return
 	_busy = true
 	sound("haunted_corridor_bell", Vector3(0, 2.4, 0), -5.0)
-	var house := HauntedHouse.of(self)
-	if house != null:
-		house.gutter(player.global_position, 30.0, 3.0)
 	Captions.say(self, "Walk to the end, please. Turn back whenever you like.", 4.5)
 	await _blacken(1.0, 1.1)
-	_set_out(player)
+	_set_out()
 	await _blacken(0.0, 1.4)
 	_busy = false
 
@@ -111,10 +104,9 @@ func stop(reached := false) -> void:
 	_blacken(0.0, 0.7)
 
 
-func _set_out(player: Player) -> void:
+func _set_out() -> void:
 	walking = true
 	passes = 0
-	_whispered = 0
 	for door: Door in _doors:
 		door.close(true)
 	_was_lit.clear()
@@ -132,8 +124,6 @@ func _set_out(player: Player) -> void:
 	_dark.set_shader_parameter(&"fog", 1.0)
 	_hush.play()
 	set_physics_process(true)
-	if not player.stepped.is_connected(_on_stepped):
-		player.stepped.connect(_on_stepped)
 
 
 func _put_back() -> void:
@@ -149,9 +139,6 @@ func _put_back() -> void:
 		_brackets[i].flame.set(&"_own", randf() * 100.0)
 		_brackets[i].set_lit(_was_lit[i])
 	_set_away(false)
-	var player := _player()
-	if player != null and player.stepped.is_connected(_on_stepped):
-		player.stepped.disconnect(_on_stepped)
 
 
 func _physics_process(_delta: float) -> void:
@@ -226,11 +213,11 @@ static func ceiling_at(there: float) -> float:
 
 func _work_at(picture: HauntedWalkPicture, there: float) -> String:
 	if there >= 70.0:
-		return "walk_8"
+		return "walk_1"
 	if there >= 20.0:
-		return "walk_%d" % clampi(1 + int((there - 20.0) / 7.0), 1, 7)
+		return "walk_0"
 	if there >= 10.0:
-		return "waugh" # All of them, disapproving.
+		return "waugh"
 	for other: HauntedWalkPicture in _pictures: # What hangs here in the ordinary corridor.
 		if absf(other.position.x - there) < 0.2 and signf(other.position.z + 6.25) == signf(picture.position.z + 6.25):
 			return _own_works[other]
@@ -267,23 +254,7 @@ func _scatter(before: float) -> void:
 func _follow(there: float) -> void:
 	_far.position = Vector3(_x() + 14.5, 0, -6.25)
 	_far.visible = there < 70.0 and _far.position.x < 19.5
-	_figure.visible = there > 14.0
-	_figure.scale = Vector3.ONE * lerpf(0.5, 1.35, smoothstep(14.0, 70.0, there))
 	_phone.ring(there > PHONE - 9.0 and there < PHONE + 4.0)
-	if _whispered < WHISPERS.size() and there > WHISPERS[_whispered]:
-		_whispered += 1
-		_voice.position = Vector3(_x() - 1.6, 1.6, -7.0 if _whispered % 2 else -5.5)
-		_voice.speak("haunted_corridor/whisper_%d" % _whispered)
-
-
-## Somebody walks half a beat behind, and takes one step more.
-func _on_stepped(speed: float) -> void:
-	if passes < 1 or passes >= LAST:
-		return
-	await get_tree().create_timer(0.31, false).timeout
-	if walking:
-		var near := lerpf(3.4, 1.4, clampf(passes / 6.0, 0.0, 1.0))
-		Sounds.play(_hall, "step_hard_%d" % (randi() % 8), Vector3(_x() - near, 0.1, -6.1), remap(clampf(speed, 1.0, 5.2), 1.0, 5.2, -15.0, -7.0), 0.82)
 
 
 # --- Making it
@@ -332,7 +303,7 @@ func _make_pieces() -> void:
 		_paper.append(_piece("papered", Vector3(x, 0, NORTH), 0.0))
 	_end = _piece("end", Vector3(8.0, 0, -6.25), -PI / 2.0)
 	var hung := (load(PIECES % "picture") as PackedScene).instantiate() as HauntedWalkPicture
-	hung.work = "walk_8"
+	hung.work = "walk_1"
 	hung.position = Vector3(0, 1.72, 0.055)
 	_end.add_child(hung)
 	_phone = _piece("phone", Vector3(PHONE, 0.72, -7.1), 0.0) as HauntedWalkPhone
@@ -362,8 +333,6 @@ func _make_pieces() -> void:
 	_far = pivot(Vector3.ZERO, _hall)
 	_pieces.append(_far)
 	_sheet("far_window", Vector2(0.95, 1.9), Vector3(0, 1.35, 0), 101)
-	_figure = _sheet("someone", Vector2(0.85, 1.7), Vector3(-0.3, 0.86, 0), 102)
-	_voice = Voice.add_to(_hall, Vector3.ZERO, -4.0)
 	for piece: Node3D in _pieces:
 		_put(piece, false)
 

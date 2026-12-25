@@ -80,7 +80,7 @@ func _process(delta: float) -> void:
 		return
 	var pressing := _station.is_held()
 	if pressing and turning < 0.2:
-		_station.say_hint("The belts have stopped. No power, no drill.")
+		_station.say_hint("The drill needs the power on.")
 		pressing = false
 	var limit := 0.83 + 0.17 * _deep
 	_down = move_toward(_down, limit if pressing else 0.0, delta * (1.6 if _down < 0.8 or not pressing else 0.5))
@@ -100,5 +100,5 @@ func _process(delta: float) -> void:
 		_marks[mini((holes - 1) % (SPOTS.size() + 1), SPOTS.size() - 1)].show()
 		fact("plant_drilled")
 		if holes % (SPOTS.size() + 1) == 0:
-			Captions.say(self, "A fresh plate. The old one is gone from the bin already.")
+			Captions.say(self, "The plate is full. Here is a new one.")
 		get_tree().create_timer(0.7, false).timeout.connect(_show)

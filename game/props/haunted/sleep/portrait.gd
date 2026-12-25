@@ -1,7 +1,7 @@
 class_name HauntedSleepPortrait
 extends HauntedSleep
 ## A portrait in a heavy frame. The origin is its middle, on the wall. One that
-## is turned to the wall can be turned round, and turns back when nobody looks.
+## is turned to the wall can be turned round, and may be found turned back.
 
 @export_file("*.jpg") var texture := ""
 @export var width := 0.5
@@ -47,7 +47,7 @@ func _ready() -> void:
 		chalk.rotation.y = PI
 		chalk.width = 420
 		chalk.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		HauntedHouse.behind_back(self, 9.0, Vector3(0, 0, 0.05), func() -> void:
+		HauntedHouse.behind_back(self, 180.0, Vector3(0, 0, 0.05), func() -> void:
 			if faces_out and not is_close(1.4):
 				_turn(false, true))
 	elif not title.is_empty():

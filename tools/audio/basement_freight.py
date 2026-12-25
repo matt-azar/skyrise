@@ -233,14 +233,13 @@ def freight_door_roll():
 
 
 def freight_door_slam(): return room(mix(1.2, (0, thump(55, 0.6), 1), (0, clank(160, 1.0), 0.8), (0.12, clank(210, 0.6), 0.3)), 1.2, 0.35)
-def freight_wind_under(): return shape(band(noise(5.0), 250, 900) * (0.4 + 0.6 * np.abs(sine(0.23, 5.0))) + 0.3 * sine(320 + 40 * sine(0.4, 5.0), 5.0) * (0.3 + 0.3 * sine(0.31, 5.0)), 1.2, 1.8)
 def freight_pencil(): return mix(0.6, *[(i * 0.13, shape(band(noise(0.1), 1800, 6000), 0.02, 0.03), 0.8) for i in range(4)])
 def freight_creak(): return shape(band(sum(sine(slide(260 * k, 190 * k, 0.8), 0.8) / k for k in (1, 2, 3)) * (0.5 + 0.5 * np.sign(sine(slide(38, 18, 0.8), 0.8))), 150, 2500), 0.05, 0.2)
 def freight_pour(): return shape(band(noise(1.9), 500, 4000) * (0.6 + 0.4 * np.repeat(dice.uniform(0, 1, 200), RATE // 100)[: int(1.9 * RATE)]) + 0.35 * sine(slide(380, 900, 1.9), 1.9) * np.abs(sine(13, 1.9)), 0.1, 0.25)
 def freight_sip(): return mix(0.8, (0, shape(band(noise(0.35), 1200, 5000), 0.1, 0.05), 0.6), (0.5, decay(sine(slide(300, 160, 0.12), 0.12), 0.08), 0.5))
 
 
-PEAKS = {"loop_freight_aisle": 0.35, "loop_freight_cart": 0.45, "freight_horn": 0.6, "freight_shell": 0.4, "freight_buzz": 0.45, "freight_wind_under": 0.45}
+PEAKS = {"loop_freight_aisle": 0.35, "loop_freight_cart": 0.45, "freight_horn": 0.6, "freight_shell": 0.4, "freight_buzz": 0.45}
 
 
 def main():

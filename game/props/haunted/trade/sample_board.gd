@@ -1,6 +1,6 @@
 class_name HauntedSampleBoard
 extends HauntedProp
-## Woods, handles and linings to try on the display coffin, The Particular.
+## Woods, handles and linings to try on the display coffin, Made to Order.
 
 const ROWS: Array[Array] = [["Wood", "woods", "wood", 1.52], ["Handles", "handles", "metal", 1.24], ["Lining", "linings", "lining", 0.96]]
 const PRICES: Array[Array] = [[22, 6, 30, 44, 19, 15], [9, 16, 4, 1, 28], [14, 8, 14, 13, 17, 3]]
@@ -69,7 +69,7 @@ func cost() -> int:
 func _mark() -> void:
 	for row: int in ROWS.size():
 		_marks[row].position = _on_board(-0.5 + chosen[row] * 0.2, float(ROWS[row][3]) - 0.098)
-	_total.text = "As shown, $%d. Worn once." % cost()
+	_total.text = "As shown, $%d" % cost()
 
 
 func capture() -> Variant:

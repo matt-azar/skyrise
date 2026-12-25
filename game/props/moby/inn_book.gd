@@ -35,7 +35,7 @@ func _ready() -> void:
 	_station.field_of_view = 40.0
 	_station.began.connect(func() -> void:
 		set_process(true)
-		Captions.say(self, "He counts them “with deliberate regularity.” Fifty at a time. It is a good way to do it."))
+		Captions.say(self, "Queequeg counts the pages “with deliberate regularity,” fifty at a time."))
 	_station.finished.connect(func() -> void:
 		_leaf.hide()
 		set_process(false))
@@ -71,7 +71,7 @@ func _process(delta: float) -> void:
 	_show()
 	var here := (counted - 1) % FIFTY + 1
 	if counted >= WHOLE:
-		Captions.say(self, "Twelve. That is the end of it. Twelve fifties and twelve, and nobody could tell you what it was about.")
+		Captions.say(self, "Twelve more, and that is the end. The book has six hundred and twelve pages.")
 		fact("moby_inn_book")
 		_next = 3.0
 	elif here == FIFTY:

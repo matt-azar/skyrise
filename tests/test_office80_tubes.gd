@@ -19,8 +19,8 @@ func test_answers_match_the_question() -> void:
 		equal(reply.id, ask[2], "answer to '%s' from %s" % [ask[0], ask[1]])
 		equal(reply.from, ask[3], "who answered '%s'" % ask[0])
 	var given := {}
-	var first := Office80Tubes.answer("ivy", "E", given)
-	var second := Office80Tubes.answer("ivy", "E", given)
+	var first := Office80Tubes.answer("who is there", "E", given)
+	var second := Office80Tubes.answer("who is there", "E", given)
 	check(first.id != second.id, "asking twice gave the same answer")
 	for letter: String in Office80Tubes.LETTERS:
 		check(not Office80Tubes.answer("zebra", letter, {}).is_empty(), "no answer for anything at " + letter)
@@ -64,13 +64,12 @@ func test_things_arrive_as_they_were() -> void:
 	stations[1]._use_basket(game.player)
 	equal(Hands.of(game.player).item, paper, "taken out at E")
 	equal(OfficePaper.sheet_of(paper).pages[0][0].text, "Not for Ivy.", "the words on it")
-	# The worn label sends the same page back, improved.
+	# The worn label sends the same page back.
 	stations[0]._choose(Office80Tubes.WORN, false)
 	stations[0]._use_mouth(game.player)
 	await wait_until(func() -> bool: return stations[0].basket.size() == 1, 5.0, "the page back from the worn label")
 	var sheet := OfficePaper.sheet_of(stations[0].basket[0].contents)
-	equal(sheet.pages[0][0].text, "Not for you.", "the changed words")
-	equal((sheet.pages as Array).size(), 2, "pages, with theirs")
+	equal(sheet.pages[0][0].text, "Not for Ivy.", "the words on it after coming back")
 
 
 func test_slips_are_answered_and_remembered() -> void:

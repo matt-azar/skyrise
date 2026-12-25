@@ -1,10 +1,11 @@
 extends Prop
-## A table of folded sweaters. Shake one out and leave it, and it is folded
-## again by the time anybody looks.
+## A table of folded sweaters. One that was shaken out is folded again after a
+## minute or two out of sight.
 
 const Stock := preload("res://game/props/mall/west15/stock.gd")
 const TINTS: Array[String] = ["#d86c9c r0.95", "#1f8a86 r0.95", "#f0b040 r0.95", "#6a3a62 r0.95"]
 const TOP := 0.79
+const TIDY_AFTER := 90.0
 
 ## The loose ones on top, and which of them are a mess.
 var messy: Array = [false, false]
@@ -45,7 +46,7 @@ func _toggle(_player: Player, i: int) -> void:
 func _show() -> void:
 	for i: int in 2:
 		_things[i].mesh = Stock.mesh("crumpled" if messy[i] else "folded")
-		_handles[i].prompt = "Fold it, more or less" if messy[i] else "Shake out the sweater"
+		_handles[i].prompt = "Fold the sweater" if messy[i] else "Shake out the sweater"
 	_unseen = 0.0
 	set_process(messy.has(true))
 
@@ -59,6 +60,6 @@ func _process(delta: float) -> void:
 		_unseen = 0.0
 		return
 	_unseen += delta
-	if _unseen > 3.0:
+	if _unseen > TIDY_AFTER:
 		messy = [false, false]
 		_show()

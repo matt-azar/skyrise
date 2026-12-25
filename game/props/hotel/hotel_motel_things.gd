@@ -105,8 +105,6 @@ func _process(delta: float) -> void:
 			_wait -= delta
 			if _wait < 0.0 and _hum.volume_db < -13.0:
 				_hum.volume_db = -13.0
-		"phone":
-			_process_phone(delta)
 		"clock":
 			_wait -= delta
 			if _wait < 0.0 and _is_near():
@@ -120,7 +118,7 @@ func _process(delta: float) -> void:
 				set_process(false)
 
 
-# --- The telephone. It is off the hook, and it stays that way.
+# --- The telephone. The motel answers with a line at a time.
 
 
 func _build_phone() -> void:
@@ -146,53 +144,35 @@ func _build_phone() -> void:
 		var t := i / 49.0
 		cord.append(Vector3(-0.1, 0.02, 0.05).lerp(Vector3(-0.035, 0.022, 0.2), t) + Vector3(cos(i * 1.9) * 0.007 - sin(t * PI) * 0.07, absf(sin(i * 1.9)) * 0.009, 0))
 	tube(cord, 0.0022, beige)
-	_hum = loop("loop_hotel_odd_murmur", _moving.position, -17.0, 5.0)
 	_voice = Voice.add_to(self, _moving.position, -8.0)
 	_voice.earshot = 4.0
 	_handle = handle("", Vector3(0.3, 0.2, 0.36), Vector3(0.0, 0.09, 0.06), func(_by: Player) -> void:
-		if _voice.is_speaking():
-			_hang_up(true)
-			return
 		if on:
-			_hang_up(false)
-		_line = _line % 6 + 1
-		_hum.stop()
-		_voice.speak("hotel_odd/phone_%d" % _line)
-		_handle.prompt = "Hang up")
+			_lift()
+			_line = _line % 6 + 1
+			_voice.speak("hotel_odd/phone_%d" % _line)
+		else:
+			_hang_up())
 	_hang_up(false)
-	set_process(true)
 
 
-func _hang_up(now: bool) -> void:
-	on = now
+func _lift() -> void:
+	on = false
+	_moving.transform = Transform3D(Basis(Vector3.UP, 0.35), Vector3(0.05, 0.03, 0.17))
+	sound("click", Vector3.ZERO, -8.0)
+	_handle.prompt = "Hang up"
+
+
+func _hang_up(heard := true) -> void:
+	on = true
 	_voice.quiet()
-	if now:
-		_moving.transform = Transform3D(Basis.IDENTITY, Vector3(0, 0.118, -0.06))
+	_moving.transform = Transform3D(Basis.IDENTITY, Vector3(0, 0.118, -0.06))
+	if heard:
 		sound("click", Vector3.ZERO, -8.0, 0.7)
-		_hum.stop()
-		_wait = 12.0
-	else:
-		_moving.transform = Transform3D(Basis(Vector3.UP, 0.35), Vector3(0.05, 0.03, 0.17))
-	_handle.prompt = "Pick up the phone" if now else "Listen"
+	_handle.prompt = "Pick up the phone"
 
 
-func _process_phone(delta: float) -> void:
-	if on:
-		_wait -= delta
-		var hotel := Hotel.of(self)
-		if _wait < 0.0 and (hotel == null or not hotel.is_watched(global_position + Vector3.UP * 0.12)):
-			_hang_up(false)
-	elif not _voice.is_speaking():
-		if _handle.prompt != "Listen":
-			_handle.prompt = "Listen"
-		var near := _is_near()
-		if near and not _hum.playing:
-			_hum.play()
-		elif not near and _hum.playing:
-			_hum.stop()
-
-
-# --- A clock with falling numbers. Every minute one falls, and it is 6:10.
+# --- A clock with falling numbers. It always shows 6:10.
 
 
 func _build_clock() -> void:
@@ -210,7 +190,7 @@ func _build_clock() -> void:
 	set_process(true)
 	handle("Look at the clock", Vector3(0.26, 0.14, 0.14), Vector3(0, 0.06, 0), func(_by: Player) -> void:
 		_flip()
-		Captions.say(self, "Ten past six. Checkout is at noon."))
+		Captions.say(self, "The clock says ten past six."))
 
 
 func _flip() -> void:
@@ -237,8 +217,7 @@ func _build_coffee() -> void:
 	part(card, Vector3(0, 0.2, 0)).material_override = steam
 	handle("Drink the coffee", Vector3(0.12, 0.16, 0.12), Vector3(0, 0.07, 0), func(_by: Player) -> void:
 		sound("slurp", Vector3.UP * 0.1, -14.0, 1.2)
-		_line += 1
-		Captions.say(self, ["Hot. Someone just poured it.", "Still hot. Still full.", "It is good coffee."][mini(_line, 3) - 1]))
+		Captions.say(self, "The coffee is hot."))
 
 
 func _build_quarters() -> void:
@@ -278,7 +257,7 @@ func _build_swag() -> void:
 	_show()
 
 
-# --- The landscape over the bed. It is never straight for long.
+# --- The landscape over the bed. It hangs crooked until it is straightened.
 
 
 func _build_picture() -> void:
@@ -296,20 +275,8 @@ func _build_picture() -> void:
 	_handle = handle("", Vector3(1.0, 0.66, 0.06), Vector3(0, 0, 0.03), func(_by: Player) -> void:
 		on = false
 		create_tween().tween_property(_moving, "rotation:z", 0.0, 0.3)
-		_handle.enabled = false
-		_line += 1
-		if _line == 2:
-			Captions.say(self, "The little bed in the picture has been slept in."))
+		_handle.enabled = false)
 	_show()
-	var clock := Timer.new()
-	clock.wait_time = 4.0
-	clock.autostart = true
-	clock.timeout.connect(func() -> void:
-		var hotel := Hotel.of(self)
-		if not on and (hotel == null or not hotel.is_watched(global_position)):
-			on = true
-			_show())
-	add_child(clock)
 
 
 # --- The washroom
@@ -335,11 +302,10 @@ func _build_glass() -> void:
 		held.verb = "Drink"
 		held.on_use = func(drinker: Player) -> void:
 			if float(held.data["water"]) <= 0.0:
-				Captions.say(drinker, "Empty. There is a tap.")
+				Captions.say(drinker, "The glass is empty. Fill it at the tap.")
 				return
 			held.data["water"] = 0.0
 			Sounds.play(drinker, "slurp", Vector3.UP, -14.0, 1.4)
-			Captions.say(drinker, "Cold, with a little rust in it.")
 		sound("click", Vector3.ZERO, -16.0, 1.8)
 		Hands.of(by).take(held))
 	_show()

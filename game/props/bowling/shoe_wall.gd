@@ -9,7 +9,7 @@ const LOW := 0.44 # Where the bottom row stands.
 const FRONT := 0.19
 const SMALLEST := 5
 const SIZES := 9
-## Out on loan already, for longer than anyone remembers.
+## Pairs that are out on loan.
 const EMPTY: Array[int] = [7, 18, 30, 31, 52, 66, 81]
 const CLAIMED := 44
 const COLORS: Array[String] = ["teal", "tangerine", "oxblood"]
@@ -126,7 +126,7 @@ func _prompt(number: int) -> String:
 	if number == wearing:
 		return "Take your own shoes back"
 	if number == CLAIMED:
-		return "Somebody's shoes" if key_taken else "Look inside the left shoe"
+		return "Look at the shoes" if key_taken else "Look inside the left shoe"
 	if number in EMPTY:
 		return "No. %d. Out on loan" % number
 	return ("Try size %d instead" if wearing != 0 else "Borrow size %d") % size_of(number)
@@ -140,7 +140,7 @@ func _use(number: int, player: Player) -> void:
 	elif number == CLAIMED:
 		_look_inside(player)
 	elif number in EMPTY:
-		Captions.say(self, "Nothing in there but the outline of a pair in the dust.")
+		Captions.say(self, "Cubby %d is empty." % number)
 	else:
 		_wear(number, player)
 
@@ -159,12 +159,12 @@ func _give_back(player: Player) -> void:
 	_stock()
 	Sounds.play(player, "bowling_shoes", Vector3(0, 0.1, 0), -8.0, 0.92)
 	Facts.put("bowling.shoes", 0)
-	Captions.say(self, "Your own shoes. They have been polished.")
+	Captions.say(self, "You put your own shoes back on.")
 
 
 func _look_inside(player: Player) -> void:
 	if key_taken:
-		Captions.say(self, "Ladies' seven. Resoled, more than once.")
+		Captions.say(self, "A pair of ladies' shoes, size 7.")
 		return
 	key_taken = true
 	var key := Held.new(&"bowling_key:11", "Locker key", Vector3(0.09, 0.012, 0.05))
@@ -178,7 +178,7 @@ func _look_inside(player: Player) -> void:
 	part(shape.build(), Vector3.ZERO, key)
 	Hands.of(player).take(key)
 	Sounds.play(player.camera, "bowling_key", Vector3(0, -0.1, -0.3), -10.0)
-	Captions.say(self, "A key, on a tag. Number 11.")
+	Captions.say(self, "There is a key inside. The tag says 11.")
 
 
 ## Puts every pair that is in where it belongs.

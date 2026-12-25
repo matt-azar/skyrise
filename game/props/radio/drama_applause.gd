@@ -1,20 +1,11 @@
 extends Prop
-## The APPLAUSE sign over the stage. It works on people who are not there.
-
-## A sound, and what it seemed to be.
-const ANSWERS: Array[Array] = [
-	["radio_applause_polite", "Polite applause. Seven people, perhaps."],
-	["radio_applause_one", "One person claps, notices, and stops."],
-	["radio_applause_polite", "They are warming up to you."],
-	["radio_seat", "Nobody claps. Somebody leaves."],
-]
+## The APPLAUSE sign over the stage. Lighting it also starts a tape of applause.
 
 var is_lit := false
 
 var _letters: Label3D
 var _face: MeshInstance3D
 var _shine: OmniLight3D
-var _presses := 0
 var _until: Tween
 
 
@@ -29,17 +20,14 @@ func _ready() -> void:
 	_shine.visible = false
 
 
-## Lit from the director's desk. Each time the house answers differently.
+## Lit from the director's desk.
 func ask() -> void:
 	if is_lit:
 		return
 	glow(4.2)
-	var answer := ANSWERS[_presses % ANSWERS.size()]
-	_presses += 1
 	create_tween().tween_callback(func() -> void:
 		var house := get_tree().get_first_node_in_group(&"radio_drama_house") as Prop
-		(house if house != null else self).sound(answer[0], Vector3(0, 0.9, 0), 0.0)
-		Captions.say(self, answer[1])).set_delay(0.7)
+		(house if house != null else self).sound("radio_applause_polite", Vector3(0, 0.9, 0), 0.0)).set_delay(0.7)
 
 
 func glow(seconds: float) -> void:

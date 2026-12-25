@@ -3,11 +3,11 @@ extends Prop
 ## second one can be borrowed.
 
 const DRAWERS: Array[Array] = [
-	[0.09, "Sockets. The ten is missing."],
+	[0.09, "Sockets."],
 	[0.09, ""],
-	[0.13, "Feeler gauges, fuses, a wishbone."],
-	[0.13, "Points and plugs for a car nobody makes."],
-	[0.2, "Rags. Clean ones underneath."],
+	[0.13, "Feeler gauges and fuses."],
+	[0.13, "Points and plugs."],
+	[0.2, "Rags."],
 	[0.2, "A pair of ladies' shoes, size seven, and a hard hat."],
 ]
 

@@ -29,4 +29,4 @@ func turn() -> void:
 		_busy = false
 		_use.prompt = "Raise the chandelier" if down else "Lower the chandelier")
 	if down:
-		Captions.say(self, "The chandelier sinks into the hall.")
+		Captions.say(self, "The chandelier is down in the hall.")

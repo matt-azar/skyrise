@@ -1,8 +1,5 @@
 extends Prop
 ## A drum of smoked paper and a needle that feels every step in the room.
-##
-## After the player has stood still beside it for a while, it writes down
-## somebody else's steps, coming nearer. Then they stop too.
 
 const ACROSS := 1024 # Dots round the drum.
 const ALONG := 200 # Dots along the drum.
@@ -13,12 +10,8 @@ const CONTACT := 0.47 # How far up the drum the needle touches, in radians.
 const LINE_GAP := 6.0 # Dots the needle moves along for each turn.
 const STIFF := 900.0 # The needle's spring, about 5 swings a second.
 const DAMPING := 9.0
-const LISTENING := 9.0 # How near a still player must be for the other steps.
-const STILL_SECONDS := 32.0
 
 var swing := 0.0
-## Counts the other steps, for tests.
-var strange_steps := 0
 
 var _speed := 0.0
 var _turned := 0.0 # Whole turns since the paper was changed.
@@ -26,8 +19,6 @@ var _picture: Image
 var _paper: ImageTexture
 var _drum: Node3D
 var _needle: Node3D
-var _still := 0.0
-var _next_strange := -1.0
 var _fresh := 0.0
 var _was := 0.0
 var _player: Player
@@ -74,8 +65,6 @@ func _on_stepped(speed: float) -> void:
 		return
 	var away := Vector2(_player.global_position.x - global_position.x, _player.global_position.z - global_position.z).length()
 	shake(speed / 2.6 * 1.15 / (1.0 + away * away * 0.05))
-	_still = 0.0
-	_next_strange = -1.0
 	_fresh = 0.0
 
 
@@ -85,7 +74,6 @@ func _same_story() -> bool:
 
 func _process(delta: float) -> void:
 	delta = minf(delta, 0.05)
-	_listen(delta)
 	var from := swing
 	for i: int in 4:
 		_speed += (-STIFF * swing - DAMPING * _speed + randf_range(-26.0, 26.0)) * delta / 4.0
@@ -99,26 +87,6 @@ func _process(delta: float) -> void:
 		_changed = false
 		_fresh = 0.03
 		_paper.update(_picture)
-
-
-## Watches for a player who has stopped, and sends the other steps.
-func _listen(delta: float) -> void:
-	if _player == null or not _same_story() or _player.global_position.distance_to(global_position) > LISTENING:
-		_still = 0.0
-		return
-	_still += delta
-	if _still < STILL_SECONDS:
-		strange_steps = 0
-		return
-	if strange_steps >= 16: # Close enough. Another walk needs another wait.
-		if _still > STILL_SECONDS * 8.0:
-			_still = 0.0
-		return
-	_next_strange -= delta
-	if _next_strange <= 0.0:
-		_next_strange = 0.95 + randf_range(-0.05, 0.05)
-		strange_steps += 1
-		shake(lerpf(0.05, 1.25, pow(strange_steps / 16.0, 2.0)))
 
 
 ## Where the needle rests along the drum, in dots from its middle.
@@ -148,7 +116,7 @@ func _change_paper() -> void:
 	_picture.fill(Color(0.05, 0.05, 0.05))
 	for i: int in 2600:
 		_picture.set_pixel(soot.randi() % ACROSS, soot.randi() % ALONG, Color.WHITE * soot.randf_range(0.03, 0.1))
-	# The paper already holds a quiet day: the lines before this one.
+	# The paper already holds five level lines.
 	_turned = 5.0 + fposmod(_turned, 1.0)
 	for line: int in 5:
 		var y := ALONG / 2.0 - (ALONG - 60.0) / 2.0 + line * LINE_GAP

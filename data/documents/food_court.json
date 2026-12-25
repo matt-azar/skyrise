@@ -3,51 +3,51 @@
     "name": "inspection certificate", "style": "plain", "size": [0.21, 0.28],
     "pages": [[
       { "title": "Food Inspection", "center": true }, { "line": true },
-      { "columns": [["Premises", "Level 14 Food Court"], ["Stalls", "4"], ["Kitchens", "4"], ["Staff present", "0"], ["Food present", "Fresh"]] },
+      { "columns": [["Premises", "Level 14 Food Court"], ["Stalls", "4"], ["Kitchens", "4"], ["Freezers", "1"], ["Violations", "None"]] },
       { "gap": 12 },
-      { "text": "Surfaces clean. Fryers at temperature. Soup at temperature. Nobody available to sign." },
+      { "text": "All surfaces were clean and food was stored at safe temperatures." },
       { "gap": 10 }, { "stamp": "GRADE A" },
-      { "small": "Valid until replaced.", "center": true }
+      { "small": "Post where customers can see it.", "center": true }
     ]]
   },
   "schedule": {
     "name": "shift schedule", "style": "plain", "size": [0.3, 0.26],
     "pages": [[
       { "title": "This Week" },
-      { "columns": [["", "Mon", "Tue", "Wed", "Thu", "Fri"], ["Noodles", "Dale", "Dale", "Ruth", "Ruth", "-"], ["Pizza", "Sal", "Sal", "Sal", "-", "-"], ["Burgers", "Ruth", "Dale", "-", "-", "-"], ["Ice cream", "Ivy", "Ivy", "Ivy", "Ivy", "Ivy"]] },
+      { "columns": [["", "Mon", "Tue", "Wed", "Thu", "Fri"], ["Noodles", "Dale", "Dale", "Ruth", "Ruth", "-"], ["Pizza", "Sal", "Sal", "Sal", "-", "-"], ["Burgers", "Ruth", "Dale", "-", "-", "-"], ["Ice cream", "Joan", "Joan", "Joan", "Joan", "Joan"]] },
       { "gap": 8 },
-      { "hand": "Who keeps writing Ivy in? We don't have an Ivy.   - Mgr" }
+      { "hand": "Please ask me before you trade shifts.   - Mgr" }
     ]]
   },
   "lost": {
     "name": "lost and found list", "style": "typed", "size": [0.21, 0.28],
     "pages": [[
       { "title": "Lost and Found" }, { "line": true },
-      { "text": "1 umbrella, green" }, { "text": "1 child's mitten, left" }, { "text": "1 child's mitten, left" }, { "text": "1 child's mitten, left" },
-      { "text": "Keys, 3 sets, no doors match" }, { "text": "Photo strip, empty booth" }, { "text": "1 paper crown" },
+      { "text": "1 umbrella, green" }, { "text": "1 child's mitten, red" }, { "text": "1 scarf, gray" }, { "text": "1 lunch box" },
+      { "text": "Keys, 3 sets" }, { "text": "1 photo strip" }, { "text": "1 paper crown" },
       { "gap": 10 },
-      { "small": "Items not claimed in 30 days go back where they were found." }
+      { "small": "Items not claimed in 30 days are given to charity." }
     ]]
   },
   "comment_good": {
     "name": "comment card", "style": "letter", "size": [0.15, 0.1],
     "pages": [[
       { "title": "Tell us how we did!", "points": 44 },
-      { "hand": "Best noodles in the city. Ate alone but the table was set for two, which was thoughtful.", "points": 56 }
+      { "hand": "I had the noodle soup. It was very good and came in about five minutes.", "points": 56 }
     ]]
   },
   "comment_odd": {
     "name": "comment card", "style": "letter", "size": [0.15, 0.1],
     "pages": [[
       { "title": "Tell us how we did!", "points": 44 },
-      { "hand": "My number was called before I ordered. It was what I wanted.", "points": 60 }
+      { "hand": "My number was called before I had ordered. I think the board is a few numbers ahead.", "points": 60 }
     ]]
   },
   "recipe": {
     "name": "sauce recipe", "style": "note", "size": [0.13, 0.13],
     "pages": [[
       { "title": "Patty's sauce" },
-      { "text": "Mayo, ketchup, relish, mustard, paprika. Then the last thing. You know." }
+      { "text": "1 cup mayo, 1/4 cup ketchup, 2 tbsp relish, 1 tbsp mustard, 1 tsp paprika." }
     ]]
   },
   "cake_order": {
@@ -55,8 +55,8 @@
     "pages": [[
       { "title": "Cake Order" }, { "line": true },
       { "columns": [["For", "Ivy"], ["Age", "9"], ["Ready", "Saturday"], ["Pickup", "By 3 PM"]] },
-      { "gap": 10 }, { "hand": "Not picked up. Keep cold, they may still come." },
-      { "small": "Carbon copy. The date has faded." }
+      { "gap": 10 }, { "hand": "Not picked up Saturday. Kept in the freezer." },
+      { "small": "Carbon copy." }
     ]]
   },
   "invitation": {

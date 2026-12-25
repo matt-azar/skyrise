@@ -21,15 +21,15 @@
      "line": true
     },
     {
-     "text": "The hotel has four floors, two hundred lamps and one staircase that people remember as longer than it is. All of it is yours while you stay.",
+     "text": "The hotel has four floors, 22 to 25. The elevator stops at each of them, and the main staircase joins them all.",
      "points": 37
     },
     {
-     "text": "Breakfast is served from six. If the dining room is empty, sit where a place is laid. It was laid for you.",
+     "text": "Breakfast is served in the dining room from seven until ten.",
      "points": 37
     },
     {
-     "text": "Shoes left outside a door will be polished. Shoes you did not leave there are not yours. Please do not try them on.",
+     "text": "Leave shoes outside your door at night to have them polished. They are returned by morning.",
      "points": 37
     }
    ],
@@ -59,42 +59,35 @@
      "line": true
     },
     {
-     "text": "There are fewer doors than there are numbers. The management counts the rooms every night and is satisfied with the answer.",
+     "text": "Some numbers are not used. Rooms 2408 to 2413 are closed for the season.",
      "points": 37
     },
     {
-     "text": "Should a corridor seem to go on, turn around. It is always shorter on the way back.",
+     "text": "The service stairs are for staff.",
      "points": 37
     }
    ],
    [
     {
-     "title": "Small Comforts",
+     "title": "Services",
      "center": true,
      "points": 42
     },
     {
-     "text": "The front desk is never unattended. If you see nobody, ring once and give them a moment to be somewhere else.",
+     "text": "Ring the bell at the front desk if nobody is there.",
      "points": 37
     },
     {
-     "text": "Letters posted in the library before midnight arrive before midnight.",
+     "text": "Letters may be posted in the library or in the mail chute on any floor. Collection is at midnight.",
      "points": 37
     },
     {
-     "text": "A gentleman plays chess on the mezzanine. He is shy. He is also very good on Thursdays.",
+     "text": "The chess table on 23 is open to all guests.",
      "points": 37
     },
     {
-     "text": "We hope you will stay as long as you had planned.",
+     "text": "The barber works from nine to five. No appointment is needed.",
      "points": 37
-    },
-    {
-     "gap": 10
-    },
-    {
-     "hand": "And then the other part too.",
-     "points": 44
     }
    ]
   ]
@@ -121,61 +114,49 @@
      "line": true
     },
     {
-     "text": "When Agnes Tull took the house at number nine, the agent told her three times that it was not haunted. She had not asked.",
+     "text": "Agnes Tull rented the house at number nine in the autumn of 1911. The agent told her that it was not haunted.",
      "points": 37
     },
     {
-     "text": "The first night she lay awake and listened. There was no step on the stair. The door at the end of the hall, which anyone could see was the kind of door that opens, did not open.",
-     "points": 37
-    },
-    {
-     "text": "\"Well,\" said Agnes to the ceiling, \"give it time.\"",
+     "text": "She unpacked, ate some bread and cheese, and went to bed at ten. Nothing happened that night.",
      "points": 37
     }
    ],
    [
     {
-     "text": "She gave it a week. She left a chair facing the wrong way and found it, in the morning, facing the wrong way. She breathed on the bedroom mirror and nobody wrote in it.",
+     "text": "On the third day she poured herself a cup of tea and was called to the door. When she came back there were two cups on the table, and both were full.",
      "points": 37
     },
     {
-     "text": "On the ninth night the clock struck twelve at midnight. She sat up in bed and said, clearly and rather crossly, \"Is anybody there?\"",
+     "text": "She lived alone and owned only one cup.",
      "points": 37
     },
     {
-     "text": "It is a strange thing to hear a house think it over.",
-     "points": 37
-    },
-    {
-     "text": "Nobody answered. But it was the sort of silence that has just decided not to say something.",
+     "text": "She asked the agent whose it was. The agent said that the last tenant, Mrs. Orme, had left in a hurry in the spring.",
      "points": 37
     }
    ],
    [
     {
-     "text": "After that she set two cups. It seemed rude not to. She told the kitchen about her sister, and the landing about the war. In the evenings she read aloud and stopped at the good parts, in case.",
+     "text": "Agnes washed the second cup and put it in the cupboard. The next morning it was on the table again. After a week she stopped putting it away.",
      "points": 37
     },
     {
-     "text": "The second cup was always full in the morning, and always cold. She found that she minded this less than she had expected.",
+     "text": "In the evenings she read aloud from the newspaper. In the mornings the second cup was empty.",
      "points": 37
     },
     {
-     "text": "\"You are very good company,\" she told the empty chair, \"for nobody.\"",
+     "text": "She stayed for forty years.",
      "points": 37
     }
    ],
    [
     {
-     "text": "Agnes lived at number nine for forty years and was never frightened once. When she died the house was sold to a young couple with a dog.",
+     "text": "When Agnes died the house was let to a young couple named Marsh. The agent told them that it was not haunted.",
      "points": 37
     },
     {
-     "text": "The agent told them three times that it was not haunted.",
-     "points": 37
-    },
-    {
-     "text": "The first night, the young man woke and went down for a glass of water. On the kitchen table there were three cups, set out neatly, and all of them were warm.",
+     "text": "On the first morning Mr. Marsh came down to make tea and found three cups on the kitchen table.",
      "points": 37
     },
     {
@@ -210,15 +191,15 @@
      "line": true
     },
     {
-     "text": "Most people suppose that birds stop at about the tenth story. They do not. They simply stop being polite about it.",
+     "text": "City birds nest higher than most people expect. All of the birds in this book were seen above the fifteenth floor.",
      "points": 37
     },
     {
-     "text": "The birds in this book were all seen from hotel windows by the author, who was asked to stay in bed for a year and did not care for it.",
+     "text": "The author kept a record from a hotel window during a long illness in 1926 and 1927.",
      "points": 37
     },
     {
-     "text": "Tick each one as you find it. Please use pencil. This is a library book.",
+     "text": "Please do not write in this book. It belongs to the library.",
      "points": 37
     },
     {
@@ -226,10 +207,6 @@
     },
     {
      "hand": "heron x    owl x    swift x",
-     "points": 44
-    },
-    {
-     "hand": "the other one, twice",
      "points": 44
     }
    ],
@@ -239,7 +216,7 @@
      "points": 42
     },
     {
-     "small": "Three feet. Gray. Patient.",
+     "small": "Three feet. Gray.",
      "center": false
     },
     {
@@ -247,11 +224,11 @@
      "picture": "heron"
     },
     {
-     "text": "Stands on one leg outside the bathroom window and thinks about fish. There are no fish. It has been told.",
+     "text": "Rests on ledges and water tanks between the two rivers. Flies at dawn and at dusk.",
      "points": 38
     },
     {
-     "text": "Call: a door in another apartment.",
+     "text": "Call: a harsh croak.",
      "points": 38
     }
    ],
@@ -261,7 +238,7 @@
      "points": 42
     },
     {
-     "small": "Fourteen inches. Mostly eyes.",
+     "small": "Fourteen inches. Brown.",
      "center": false
     },
     {
@@ -269,11 +246,11 @@
      "picture": "owl"
     },
     {
-     "text": "Hunts paper. Will take a lunch bag from a windowsill and leave the lunch.",
+     "text": "Hunts mice and pigeons. This one was drawn beside a lunch bag it had taken from a windowsill.",
      "points": 38
     },
     {
-     "text": "Call: \"Who,\" and then, after a pause, \"else.\"",
+     "text": "Call: two notes, the second one lower.",
      "points": 38
     }
    ],
@@ -283,7 +260,7 @@
      "points": 42
     },
     {
-     "small": "Six inches. Never still.",
+     "small": "Six inches. Black.",
      "center": false
     },
     {
@@ -291,21 +268,21 @@
      "picture": "swift"
     },
     {
-     "text": "Rides the warm air in the shaft from the lobby to the roof and has never been seen to get off.",
+     "text": "Nests in air shafts and chimneys. Arrives in the first week of May and leaves in August.",
      "points": 38
     },
     {
-     "text": "Call: one clear bell.",
+     "text": "Call: a high chatter.",
      "points": 38
     }
    ],
    [
     {
-     "title": "Stair Dove",
+     "title": "The Author",
      "points": 42
     },
     {
-     "small": "Six feet, standing. Dark coat.",
+     "small": "Mr. H. Tolliver, 1927.",
      "center": false
     },
     {
@@ -313,11 +290,7 @@
      "picture": "coat"
     },
     {
-     "text": "Seen at the turn of the stairs, always from behind. Does not nest. Does not fly. Takes toast from trays left outside doors and is quite tidy about it.",
-     "points": 38
-    },
-    {
-     "text": "Call: none yet. Do not whistle first.",
+     "text": "Drawn from behind on the hotel staircase by his sister. Mr. Tolliver preferred not to show his face.",
      "points": 38
     }
    ]
@@ -341,11 +314,11 @@
      "line": true
     },
     {
-     "text": "Before the elevator, the rich lived at the bottom of a building and the poets at the top. In 1853 a Mr. Otis stood on a platform above a crowd, had the rope cut with an ax, and did not fall. The poets were given notice the same week.",
+     "text": "Before the elevator, the top floors of a building were the cheapest, because of the stairs. At the Crystal Palace fair in New York, Elisha Otis stood on a raised platform and had its rope cut with an ax. His safety brake held the platform in place.",
      "points": 37
     },
     {
-     "text": "It is the only great invention that was sold to the public by nothing happening.",
+     "text": "The first passenger elevator in a store opened on Broadway in 1857. It ran on steam and served five floors.",
      "points": 37
     }
    ],
@@ -356,11 +329,11 @@
      "points": 42
     },
     {
-     "text": "For seventy years every car had an operator, who wore gloves and knew everybody's floor. The skill was in the stopping. A good one could bring four thousand pounds to rest level with a carpet and never spill a hat.",
+     "text": "For many years every car had an operator, who worked the doors and a lever that set the speed. Bringing the car level with the floor took practice.",
      "points": 37
     },
     {
-     "text": "Buttons came in and the operators went home. Yet riders went on saying \"Good morning\" to the corner where the stool had been. Many still do. It costs nothing, and the ride is smoother.",
+     "text": "Push buttons came into use slowly. Many large buildings kept their operators into the 1950s, because riders did not trust a car with nobody driving it.",
      "points": 37
     }
    ],
@@ -371,33 +344,33 @@
      "points": 42
     },
     {
-     "text": "1.  The car comes when it is called. It also comes when it is thinking of you.",
+     "text": "1.  Let others get off before you get on.",
      "points": 37
     },
     {
-     "text": "2.  A stop with no number is not a stop.",
+     "text": "2.  Stand clear of the doors.",
      "points": 37
     },
     {
-     "text": "3.  If the doors open on a floor you did not ask for, look, and thank them, and wait. They are only showing you.",
+     "text": "3.  Tell the operator your floor when you enter.",
      "points": 37
     },
     {
-     "text": "4.  Nobody has ever been lost in an elevator. They have all been found somewhere.",
+     "text": "4.  If the car stops between floors, use the telephone and wait.",
      "points": 37
     },
     {
      "gap": 12
     },
     {
-     "small": "Reprinted by request of the building",
+     "small": "Reprinted with permission",
      "center": true
     }
    ]
   ]
  },
  "poems": {
-  "name": "Poems for a Stopped Clock",
+  "name": "Poems from a Hotel",
   "style": "letter",
   "size": [
    0.16,
@@ -406,7 +379,7 @@
   "pages": [
    [
     {
-     "title": "Poems for a Stopped Clock",
+     "title": "Poems from a Hotel",
      "center": true,
      "points": 44
     },
@@ -425,7 +398,7 @@
      "points": 36
     },
     {
-     "text": "The sign says there is room. There is.\nI took the key, I signed the line.\nThe name above mine in the book\nwas written in a hand like mine.\n\nI wished it well. I climbed the stair.\nThe lamp was lit. The bed was made.\nWhoever I had been before\nhad left the window up, and paid.",
+     "text": "The sign outside says there is room.\nI pay the clerk and sign the line.\nHe reads the name and finds the key\nand tells me breakfast is at nine.\n\nThe bed is made. The lamp is lit.\nThe window opens on a wall.\nI hear a man unpack his case\nin number seven, down the hall.",
      "points": 37
     }
    ],
@@ -435,7 +408,7 @@
      "points": 36
     },
     {
-     "text": "He carries nothing up the stairs\nand sets it down outside each door.\nBy morning it is gone again.\nHe brings a little more.",
+     "text": "He sweeps the lobby after two\nand winds the clock above the door.\nHe writes the milk down in the book\nand checks the locks on every floor.",
      "points": 37
     },
     {
@@ -446,7 +419,7 @@
      "points": 36
     },
     {
-     "text": "You waved. I waved. The glass was clean.\nIt was the thirtieth floor.\nI think of you on foggy days,\nand wash the inside more.",
+     "text": "He comes on Mondays with a pail.\nHis ropes go up to thirty-four.\nI wave to him. He waves his cloth\nand lowers down another floor.",
      "points": 37
     }
    ],
@@ -456,14 +429,14 @@
      "points": 36
     },
     {
-     "text": "One chair. One chair to face the chair.\nOne kettle, which is on.\nOne coat I do not think is mine.\nOne hour, nearly gone.\n\nOne letter saying I am well.\nOne pen. One door. One bell.\n\nOne person counting all of this.\nOne person. I can tell.",
+     "text": "One table and two wooden chairs.\nOne kettle and one cup.\nOne towel folded on the rail.\nOne blind that won't stay up.\n\nOne bar of soap. One writing pen.\nOne bell to ring for tea.\n\nOne card to sign before I go.\nOne nail to hang the key.",
      "points": 37
     }
    ]
   ]
  },
  "manual": {
-  "name": "For Guests Who Find Themselves in 2508",
+  "name": "Room 2508: Guest Information",
   "style": "letter",
   "size": [
    0.16,
@@ -472,50 +445,50 @@
   "pages": [
    [
     {
-     "title": "For Guests Who Find Themselves in 2508",
+     "title": "Room 2508: Guest Information",
      "center": true,
      "points": 42
     },
     {
-     "small": "Please read before drawing the curtains",
+     "small": "Please read on arrival",
      "center": true
     },
     {
      "line": true
     },
     {
-     "text": "Do not be alarmed. You have done nothing wrong and nothing has been charged to your room.",
+     "text": "Room 2508 was built as a copy of a motor court room for a trade fair, and the hotel kept it.",
      "points": 37
     },
     {
-     "text": "You will have noticed that it is morning, that the carpet is a different carpet, and that there is a parking lot. This is normal for 2508. The rest of the hotel is where you left it.",
+     "text": "The carpet, the furniture and the window are different from those in the rest of the hotel.",
      "points": 37
     },
     {
-     "text": "Your own room is being kept for you.",
+     "text": "The rate is the same as for other single rooms.",
      "points": 37
     }
    ],
    [
     {
-     "title": "While You Are There",
+     "title": "In the Room",
      "center": true,
      "points": 42
     },
     {
-     "text": "The coffee is free and has been on for some time.",
+     "text": "The coffee is free.",
      "points": 37
     },
     {
-     "text": "The television gets one channel. If it seems to be about you, change the angle of the chair.",
+     "text": "The television gets five channels. Two of them have no picture.",
      "points": 37
     },
     {
-     "text": "The ice machine is down the walkway to the left. You will hear it. Please do not walk to it.",
+     "text": "The bed takes quarters. There is a dish of them on the table.",
      "points": 37
     },
     {
-     "text": "A car may pull in, wait with its lights on, and pull out again. It has the wrong motel. So do you, but you have a key.",
+     "text": "The room is bright from early morning. Close the blinds if you want to sleep.",
      "points": 37
     }
    ],
@@ -526,23 +499,16 @@
      "points": 42
     },
     {
-     "text": "Leave by the door you came in by. If there are two, it is the one that sounds like carpet on the other side.",
+     "text": "Checkout is at noon. In the other rooms it is at eleven.",
      "points": 37
     },
     {
-     "text": "Make the bed. The next guest has always been you so far, and you will be tired.",
+     "text": "Please leave the key at the front desk on 22.",
      "points": 37
     },
     {
-     "text": "Please return this book to the library. If the library does not seem to have a place for it, you have found the place.",
+     "text": "Please return this book to the library.",
      "points": 37
-    },
-    {
-     "gap": 16
-    },
-    {
-     "hand": "It's nicer than they make it sound. Take a sweater.",
-     "points": 44
     }
    ]
   ]
@@ -565,29 +531,29 @@
      "line": true
     },
     {
-     "text": "On dining alone. Choose the chair with its back to the wall. The other chair will be choosing too.",
+     "text": "On dining alone. Ask for a small table. You may read a book, but put it away when the food comes.",
      "points": 37
     },
     {
-     "text": "On being greeted by name. Say \"Good evening.\" Do not ask how they knew. They will be embarrassed, and so will you.",
+     "text": "On being greeted by name. Say \"Good evening\" and give the clerk's name if you know it.",
      "points": 37
     },
     {
-     "text": "On finding a light already on. Leave it on. Somebody went to the trouble.",
+     "text": "On sharing a table. Ask first. You need not talk after the soup.",
      "points": 37
     }
    ],
    [
     {
-     "text": "On hearing music from an empty room. Knock, wait for the end of the tune, and go in. Applause is welcome. A request is not.",
+     "text": "On music in the lounge. Wait for the end of the piece before you cross the room.",
      "points": 37
     },
     {
-     "text": "On holding the door. Hold it for as long as it would take a person to go through. Then a little longer.",
+     "text": "On holding a door. Hold it for anyone within ten steps.",
      "points": 37
     },
     {
-     "text": "On going to bed. Say good night to the room. You need not wait for an answer, but it is a courtesy to pause.",
+     "text": "On tipping. Leave the maid something on the last morning, in an envelope with the room number on it.",
      "points": 37
     }
    ]
@@ -615,33 +581,33 @@
      "line": true
     },
     {
-     "text": "The night clerk laid seven keys on the desk in a row.",
+     "text": "The night clerk laid seven keys on the desk.",
      "points": 37
     },
     {
-     "text": "\"Seven guests went up,\" he said. \"Seven came down to breakfast. And yet the cook boiled eight eggs, because eight were ordered, and eight were eaten.\"",
+     "text": "\"Seven guests went up last night,\" he said. \"Eight people came down to breakfast. The cook boiled eight eggs.\"",
      "points": 37
     },
     {
-     "text": "Nobody spoke. The colonel looked at his spoon.",
+     "text": "The colonel looked around the table and counted.",
      "points": 37
     }
    ],
    [
     {
-     "text": "\"I asked myself who eats an egg and is not noticed. A waiter? We have none. A child? None is registered. No. It had to be a person whom every one of you saw, and every one of you took for somebody else's friend.\"",
+     "text": "\"Each of you thought the eighth was a friend of somebody else,\" said the night clerk. \"Nobody asked.\"",
      "points": 37
     },
     {
-     "text": "Mrs. Alder turned very slowly to look at the end of the table.",
+     "text": "\"There was a man by the window,\" said Mrs. Alder. \"He passed me the salt.\"",
      "points": 37
     },
     {
-     "text": "\"That person,\" said the night clerk, \"has been in every chapter of this book. Go back and count the chairs.\"",
+     "text": "\"He had come in by the kitchen at five, with Mrs. Alder's necklace in his coat. He could not leave until the snow stopped, so he sat down and ate.\"",
      "points": 37
     },
     {
-     "text": "He took the eighth key from his pocket, and held it out, and said the name.",
+     "text": "He took an eighth key from his pocket and told them whose room it opened.",
      "points": 37
     }
    ],
@@ -650,15 +616,8 @@
      "gap": 200
     },
     {
-     "small": "The last page has been cut out, neatly, with a razor.",
+     "small": "The last page has been cut out.",
      "center": true
-    },
-    {
-     "gap": 260
-    },
-    {
-     "hand": "Sorry. It gave me away.",
-     "points": 50
     }
    ]
   ]
@@ -682,7 +641,7 @@
      "picture": "world"
     },
     {
-     "small": "Distances are given in days, for guests in no hurry.",
+     "small": "Sailing distances are given in days.",
      "center": true,
      "points": 18
     }
@@ -698,14 +657,14 @@
      "picture": "building"
     },
     {
-     "small": "Floors in outline have been reported but not surveyed.",
+     "small": "Floors shown in outline were not surveyed.",
      "center": true,
      "points": 18
     }
    ],
    [
     {
-     "title": "The Remainder",
+     "title": "The Central Pacific",
      "center": true,
      "points": 30
     },
@@ -714,7 +673,7 @@
      "picture": "nothing"
     },
     {
-     "small": "Unsurveyed. The cartographer went to look and sends regards.",
+     "small": "No land within 900 miles.",
      "center": true,
      "points": 18
     }
@@ -736,7 +695,7 @@
      "points": 76
     },
     {
-     "small": "For gentlemen, ladies and others",
+     "small": "For ladies, gentlemen and children",
      "center": true
     },
     {
@@ -749,7 +708,7 @@
        "40 c"
       ],
       [
-       "Haircut, already begun",
+       "Haircut, child",
        "20 c"
       ],
       [
@@ -757,23 +716,23 @@
        "25 c"
       ],
       [
-       "Shave, both sides",
-       "30 c"
+       "Haircut and shave",
+       "60 c"
       ],
       [
        "Hot towel",
        "Free"
       ],
       [
-       "Second opinion",
+       "Beard trim",
        "15 c"
       ],
       [
-       "Conversation",
+       "Comb",
        "5 c"
       ],
       [
-       "Silence",
+       "Hair tonic",
        "10 c"
       ]
      ]
@@ -782,11 +741,11 @@
      "line": true
     },
     {
-     "text": "Please take a seat. You are next.",
+     "text": "Please take a seat.",
      "center": true
     },
     {
-     "small": "You have been next for some time. We are sorry.",
+     "small": "Nine to five. Closed on Sundays.",
      "center": true
     }
    ]
@@ -809,15 +768,15 @@
      "line": true
     },
     {
-     "text": "Paper is on the desks. It is free. Please use both sides of your mind.",
+     "text": "Paper is on the desks. It is free.",
      "center": true
     },
     {
-     "text": "Letters go in the brass box. Replies come down the tube.",
+     "text": "Post letters in the brass box. Replies come back through the tube.",
      "center": true
     },
     {
-     "text": "Sheets left in the typewriter may be answered.",
+     "text": "Please take your pages out of the typewriter.",
      "center": true
     }
    ]

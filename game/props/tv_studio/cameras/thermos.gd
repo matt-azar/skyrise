@@ -30,7 +30,7 @@ func _use(player: Player) -> void:
 			_cup.show()
 			_pour.prompt = "Pour some tea"
 		else:
-			Captions.say(self, "The cup is around here somewhere.")
+			Captions.say(self, "The cup isn't here.")
 		return
 	if not _full:
 		_full = true
@@ -62,5 +62,5 @@ func _use(player: Player) -> void:
 		cup.verb = ""
 		cup.title = "Cup"
 		Hands.of(by).describe()
-		Captions.say(by, "Still too hot. It was poured a minute ago, or it was poured a long time ago.")
+		Captions.say(by, "Hot tea.")
 	Hands.of(player).take(cup)

@@ -44,7 +44,7 @@ func _process(delta: float) -> void:
 		return
 	var pressing := _station.is_held()
 	if pressing and turning < 0.2:
-		_station.say_hint("The wheel is still. It wants the power on.")
+		_station.say_hint("The grinder needs the power on.")
 	_bar.position.z = move_toward(_bar.position.z, 0.27 if pressing else 0.42, delta * 0.8)
 	var biting := pressing and turning > 0.2 and _bar.position.z < 0.28
 	if biting != _noise.playing:
@@ -57,4 +57,4 @@ func _process(delta: float) -> void:
 		if _worn > 4.0:
 			_worn = -INF
 			fact("plant_ground")
-			Captions.say(self, "It takes an edge you could shave with.")
+			Captions.say(self, "The edge is sharp.")

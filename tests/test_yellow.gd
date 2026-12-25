@@ -268,11 +268,8 @@ func test_surveyors_tools() -> void:
 	tape.on_use.call(player)
 	equal(yellow.marks.own(), 2, "marks")
 	equal((yellow.marks.get(&"_nodes") as Array).size(), 5, "strips to see")
-	await _stand(1.0, 4.0, PI / 2.0)
-	check(not yellow.marks.leave_one(), "someone else's mark came too soon")
 	yellow.marks.stick(yellow.to_global(Vector3(-6.9, 1.4, 2.5)), Vector3.RIGHT, 0.0)
-	check(yellow.marks.leave_one(), "nobody else leaves marks")
-	check(yellow.marks.strips.size() > 3 and yellow.marks.own() == 3, "the mark counts as the player's")
+	equal(yellow.marks.own(), 3, "marks")
 	yellow.marks.peel(0)
 	equal(yellow.marks.own(), 2, "marks after peeling one")
 	# The night-light.
@@ -309,7 +306,7 @@ func test_floor_plan_corrects_itself() -> void:
 	equal(known["l2"], "shut", "where it is now, on the plan")
 
 
-func test_telephone_runs_out_of_people() -> void:
+func test_telephone_answers() -> void:
 	await _enter()
 	var phone := _prop("Phone")
 	await _stand(19.0, 0.2, -PI / 2.0)
@@ -323,17 +320,7 @@ func test_telephone_runs_out_of_people() -> void:
 		if number == 8:
 			await wait_until(func() -> bool: return Captions.showing(phone).contains("busy"), 5.0, "the busy signal")
 		await press(&"leave")
-		phone.call(&"_tidy")
-		check(bool(phone.call(&"is_listed", number)), "a name went while the card was in sight")
-		await _stand(19.0, 0.2, PI / 2.0)
 		await get_tree().create_timer(0.6).timeout # The camera is on its way back.
-		phone.call(&"_tidy")
-		equal(phone.call(&"is_listed", number), number == 8, "listed after a call")
-		await _stand(19.0, 0.2, -PI / 2.0)
-	await _stand(9.0, 0.0, PI / 2.0)
-	phone.call(&"_tidy")
-	check(bool(phone.get(&"ringing")), "the telephone did not ring back")
-
 
 func test_chairs_and_doors() -> void:
 	await _enter()
@@ -350,22 +337,17 @@ func test_chairs_and_doors() -> void:
 		if (node as YellowChair).loose:
 			chair = node as YellowChair
 	check(chair != null, "no chair on the floor")
-	check(not chair.turn_away(), "a chair turned in sight")
 	(chair.get(&"_seat") as Seat).use(player)
 	equal(player.seat, chair.get(&"_seat"), "seat")
 	player.stand()
 	await _stand(-12, 12, 0.0)
 	await get_tree().create_timer(0.7).timeout # The camera is still getting up.
-	chair.rotation.y = 0.7
-	check(chair.turn_away(), "a chair left alone did not turn")
 	var state: Array = rack.call(&"capture")
 	equal(state.size(), 1, "chairs in the save")
-	# A door on brick, then on wallpaper, then on a door.
 	var door := _prop("Brick")
-	for wanted: int in [0, 1, 2, 0]:
-		door.call(&"swing", true, true)
-		equal(door.get(&"behind"), wanted, "what is behind the door")
-		door.call(&"swing", false, true)
+	door.call(&"swing", true, true)
+	check(bool(door.get(&"is_open")), "the storage door did not open")
+	door.call(&"swing", false, true)
 
 
 func test_open_house() -> void:
@@ -373,10 +355,9 @@ func test_open_house() -> void:
 	var book := _prop("GuestBook")
 	book.call(&"sign_in")
 	book.call(&"sign_in")
-	equal(book.get(&"signed"), 1, "lines signed")
-	await _stand(15, 6, PI)
-	book.call(&"_sign_out")
-	equal(book.get(&"left"), 1, "lines signed out")
+	check(bool(book.get(&"signed")), "the player is not in the guest book")
+	var saved: Array = book.call(&"capture")
+	check(String(saved[1]).contains(":"), "no time beside the name")
 	var tour := _prop("TapePlayer")
 	tour.call(&"_take", game.player)
 	Hands.of(game.player).item.on_use.call(game.player)

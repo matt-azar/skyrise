@@ -1,12 +1,12 @@
 class_name HauntedStudySlate
 extends HauntedProp
 ## A slate and a planchette with chalk in it. Ask it something and it writes
-## the answer by itself. It is the house's plainest source of hints.
+## the answer by itself. It gives the plainest hints in the house.
 
 const BOARD := Vector2(0.44, 0.3)
 const Y := 0.035
 const LETTER := 0.033
-const QUESTIONS: Array[String] = ["Who is here?", "What do they want?", "How does the bookcase open?", "Is anybody behind me?"]
+const QUESTIONS: Array[String] = ["Who is here?", "What do they want?", "How does the bookcase open?"]
 
 var _station: PropStation
 var _planchette: Node3D
@@ -30,7 +30,7 @@ func _ready() -> void:
 		ball(0.008, Vector3(at.x, 0.008, at.y), "haunted_brass", _planchette)
 		cylinder(0.003, 0.012, Vector3(at.x, 0.015, at.y), "haunted_brass", _planchette)
 	cylinder(0.005, 0.055, Vector3(0, 0.026, -0.045), "#e8e6de r0.95", _planchette)
-	_station = station("Ask the slate", "[1] to [4]  Ask      [Esc]  Leave it", Vector3(BOARD.x, 0.12, BOARD.y), Vector3(0, 0.06, 0), Vector3(0, 0.5, 0.26), Vector3(0, 0.02, 0.02))
+	_station = station("Ask the slate", "[1] to [3]  Ask      [Esc]  Leave it", Vector3(BOARD.x, 0.12, BOARD.y), Vector3(0, 0.06, 0), Vector3(0, 0.5, 0.26), Vector3(0, 0.02, 0.02))
 	_station.field_of_view = 58.0
 	_station.began.connect(func() -> void: Captions.offer(self, QUESTIONS))
 	_station.finished.connect(func() -> void: Captions.offer(self, []))
@@ -44,9 +44,8 @@ func _ready() -> void:
 func answer(question: int) -> Array:
 	var house := HauntedHouse.of(self)
 	var turn: int = _asked.get(question, 0)
-	if question >= 2:
-		var lines := (HauntedStudy.words("slate") as Dictionary)[QUESTIONS[question]] as Array
-		return lines if question == 2 else [lines[turn % lines.size()]]
+	if question == 2:
+		return (HauntedStudy.words("slate") as Dictionary)[QUESTIONS[question]] as Array
 	var left: Array[String] = []
 	for spirit: String in HauntedHouse.data().spirits:
 		if house == null or not house.is_rested(spirit):
@@ -69,9 +68,6 @@ func ask(question: int) -> void:
 	sound("hotel_wipe", Vector3(0, Y, 0), -12.0)
 	for line: Label3D in _lines:
 		line.text = ""
-	var house := HauntedHouse.of(self)
-	if house != null:
-		house.gutter(global_position, 4.0)
 	await _go(Vector2(-BOARD.x / 2.0 + 0.03, -0.085), 0.8)
 	for i: int in mini(said.size(), 3):
 		var text := String(said[i])

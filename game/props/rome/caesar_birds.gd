@@ -127,11 +127,11 @@ func _press(event: InputEvent) -> void:
 	var where: String = SIDES[side]
 	if said == birds:
 		right += 1
-		Captions.say(self, "%s, %s. %s" % [NUMBERS[birds], where, "Left is good. The Greeks say right. The birds have not been told." if side == 0 else "Right is bad, unless it was a raven."], 4.6)
+		Captions.say(self, "%s, %s. %s" % [NUMBERS[birds], where, "That is a good sign." if side == 0 else "That is a bad sign."], 4.6)
 	elif absi(said - birds) == 1:
-		Captions.say(self, "It was %s. The college of augurs will accept %s." % [NUMBERS[birds].to_lower(), NUMBERS[said].to_lower()], 4.0)
+		Captions.say(self, "It was %s. The augurs will accept %s." % [NUMBERS[birds].to_lower(), NUMBERS[said].to_lower()], 4.0)
 	else:
-		Captions.say(self, "It was %s. An omen is only as good as the man counting." % NUMBERS[birds].to_lower(), 4.0)
+		Captions.say(self, "It was %s." % NUMBERS[birds].to_lower(), 4.0)
 	_station.say_hint("Three flights will cross the frame. Count each one.      [Esc]  Leave")
 	_pause = 3.4
 	if flight >= 2:
@@ -142,7 +142,7 @@ func _finish() -> void:
 	readings += 1
 	set_process(false)
 	_flock.visible = false
-	RomeCaesarHouse.omen(self, "birds", "%s, %s. %s" % [NUMBERS[birds], SIDES[side], "Hm." if side == 1 else "Better."])
+	RomeCaesarHouse.omen(self, "birds", "%s, %s. %s" % [NUMBERS[birds], SIDES[side], "A bad sign." if side == 1 else "A good sign."])
 	_station.say_hint("The last flight is written on the board.      [Esc]  Leave")
 	fact("rome_birds_read")
 

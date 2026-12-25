@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 66e435e142008f321a2ec29e6eb2e5ff as 26c58a790b0e516879720e2026c08c69
+
+[ext_resource type="Script" path="res://game/props/cathedral/nave_boats.gd" id="ext_1"]
+
+[node name="CathedralNaveBoats" type="StaticBody3D" unique_id=1447026495]
+script = ExtResource("ext_1")

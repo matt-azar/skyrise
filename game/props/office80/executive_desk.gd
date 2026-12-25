@@ -1,5 +1,5 @@
 extends Prop
-## Brandt's desk. Every drawer opens, and every drawer says something about him.
+## Brandt's desk. Every drawer opens.
 ## The side with the drawers faces +Z, where he sat.
 
 const SLIDE := 0.33
@@ -119,7 +119,7 @@ func _fill() -> void:
 		sound("click", clips.global_position - global_position, -16.0, 1.8)
 		var number := int(Facts.value("office80.clips", 0)) + 1
 		Facts.put("office80.clips", number)
-		Captions.say(self, "%d clip%s. It isn't work, but it looks like it." % [number, "" if number == 1 else "s"] if number < 26 else "%d clips. You could be here forever." % number), clips))
+		Captions.say(self, "The chain is %d clip%s long." % [number, "" if number == 1 else "s"]), clips))
 
 	_paper("left_top", "golf_card", -0.1, -0.16, -0.08)
 	var balls := _spot("left_top", 0.12, -0.15)
@@ -137,7 +137,7 @@ func _fill() -> void:
 	Office80Brandt.fuse(tin)
 	_keep("left_mid", handle("Take an antacid", Vector3(0.18, 0.05, 0.12), Vector3(0, 0.015, 0), func(_player: Player) -> void:
 		sound("bite", tin.global_position - global_position, -12.0, 1.2)
-		Captions.say(self, ["Chalk, with a rumor of mint.", "Best before October 1986. It is before.", "The roll is still full."].pick_random()), tin))
+		Captions.say(self, ["It tastes of chalk and mint.", "The roll is almost finished."].pick_random()), tin))
 
 	var bottle := _spot("left_low", 0.02, -0.17)
 	var glass := lathe([Vector2(0, 0), Vector2(0.038, 0), Vector2(0.04, 0.006), Vector2(0.04, 0.105), Vector2(0.03, 0.125), Vector2(0.0125, 0.14), Vector2(0.0125, 0.175), Vector2(0, 0.176)], Vector3(0, 0.04, 0.08), "#6a3410 r0.08", bottle)
@@ -151,17 +151,17 @@ func _fill() -> void:
 	Office80Brandt.fuse(bottle)
 	var label := words("OLD LEDGER", 0.0105, Vector3(0, 0.0815, 0.018), Color("5a2018"), "serif_bold", bottle)
 	label.rotation.x = -PI / 2.0
-	var under := words("Aged twelve quarters", 0.0055, Vector3(0, 0.0815, 0.032), Office80Brandt.INK, "serif", bottle)
+	var under := words("Aged 12 years", 0.0055, Vector3(0, 0.0815, 0.032), Office80Brandt.INK, "serif", bottle)
 	under.rotation.x = -PI / 2.0
 	_keep("left_low", handle("Take a nip", Vector3(0.1, 0.1, 0.28), Vector3(0, 0.05, 0), func(_player: Player) -> void:
 		sound("slurp", Vector3(-0.7, 0.3, 0.6), -14.0, 0.8)
-		Captions.say(self, ["Smoke, oak, and a meeting at four.", "The level doesn't go down.", "It tastes the way his chair looks."].pick_random()), bottle))
+		Captions.say(self, ["It tastes of smoke and oak.", "It burns a little."].pick_random()), bottle))
 
 	_paper("right_top", "letter_agency", -0.02, -0.17, 0.05)
 	_paper("right_mid", "review_ivy", 0.03, -0.17, -0.07)
 
 	var files := _spot("right_low", 0, -0.02)
-	var tabs: Array[String] = ["TALLEY", "QUILL", "SLOAN", "PRUITT", "OKAFOR", "IVY"]
+	var tabs: Array[String] = ["TALLEY", "QUILL", "SLOAN", "PRUITT", "OKAFOR", "TEMPS"]
 	for i: int in tabs.size():
 		var z := -0.03 - i * 0.058
 		box(Vector3(0.37, 0.15, 0.004), Vector3(0, 0.085, z), "#6f7a66 r0.8" if i < 5 else "#b5562a r0.7", files).rotation.x = -0.12
@@ -170,7 +170,7 @@ func _fill() -> void:
 	for i: int in tabs.size():
 		var name_tab := words(tabs[i], 0.0115, Vector3(-0.13 + i * 0.052, 0.166, -0.03 - i * 0.058 - 0.0075), Office80Brandt.INK, "typed", files)
 		name_tab.rotation.x = -0.12
-	var notes: Array[String] = ["TALLEY, G. Three warnings, all about the same putter.", "QUILL, D. One page: \"She runs the place.\"", "SLOAN, M. Perfect attendance. Knows it.", "PRUITT, W. Asked to be moved downstairs. Asked to be moved back up.", "OKAFOR, I. Nights by request. Doesn't say whose.", "IVY. The folder is empty, and warm."]
+	var notes: Array[String] = ["TALLEY, G. Two warnings about golf in the corridor.", "QUILL, D. Letter asking for two more typists.", "SLOAN, M. Perfect attendance, 1984 and 1985.", "PRUITT, W. Asked for a desk on 26. Refused, no space.", "OKAFOR, I. Works nights at her own request.", "TEMPS. Invoices from Reliable Office Help, to June 1986."]
 	_keep("right_low", handle("Look through the files", Vector3(0.38, 0.2, 0.3), Vector3(0, 0.09, -0.16), func(_player: Player) -> void:
 		var number := int(get_meta(&"file", 0))
 		set_meta(&"file", (number + 1) % notes.size())

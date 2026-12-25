@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://csyr6k2adwu2k"]
 
 [ext_resource type="PackedScene" path="res://floors/basement_subway/floor.tscn" id="1_u62o2"]
-[ext_resource type="LightmapGIData" uid="uid://bxkcm1p3i53u" path="res://floors/basement_subway/light.lmbake" id="2_q4j3g"]
+[ext_resource type="LightmapGIData" path="res://floors/basement_subway/light.lmbake" id="2_q4j3g"]
 
-[node name="BasementSubway" type="Node3D" unique_id=719471957]
-metadata/bake_key = "dc6a0eebc9f985a57463913644c4b3d5"
+[node name="BasementSubway" type="Node3D" unique_id=705388001]
+metadata/bake_key = "b1c056bfc2e07dce5c08e3415cd89891"
 
-[node name="Floor" parent="." unique_id=2099415462 instance=ExtResource("1_u62o2")]
+[node name="Floor" parent="." unique_id=1996379937 instance=ExtResource("1_u62o2")]
 
-[node name="Lightmap" type="LightmapGI" parent="." unique_id=381186831]
+[node name="Lightmap" type="LightmapGI" parent="." unique_id=1799232398]
 quality = 2
 texel_scale = 0.75
 light_data = ExtResource("2_q4j3g")

@@ -2,17 +2,17 @@
   "opening": ["amiss"],
   "petitions": [
     { "id": "trebonius", "say": ["suit"], "paper": "suit_trebonius", "row": "C. Trebonius, a humble suit",
-      "answers": [["grant", "Grant it", "", "Granted. M. Antony has gone out."], ["refuse", "Refuse it", "", "Refused. M. Antony has gone out all the same."], ["wave", "Wave it away", "last", "Not read. M. Antony has gone out."]] },
+      "answers": [["grant", "Grant it", "", "Granted. M. Antony went out with Trebonius."], ["refuse", "Refuse it", "", "Refused. M. Antony went out with Trebonius."], ["wave", "Wave it away", "last", "Not read. M. Antony went out with Trebonius."]] },
     { "id": "clock", "say": [], "sound": "page", "paper": "suit_clock", "row": "The committee on the clock",
-      "answers": [["grant", "Grant it", "", "Granted. The clock struck in reply."], ["refuse", "Refuse it", "", "Refused. The committee meets again at three."], ["wave", "Wave it away", "last", "Waved away. No one was seen to take it."]] },
+      "answers": [["grant", "Grant it", "", "Granted. The clock will strike."], ["refuse", "Refuse it", "", "Refused. The clock will not strike."], ["wave", "Wave it away", "last", "Waved away. Not decided."]] },
     { "id": "artemidorus", "say": ["nearer"], "late": "delay", "paper": "suit_artemidorus", "row": "Artemidorus, a paper",
-      "answers": [["grant", "Keep it by you", "", "Kept. Caesar did not look round."], ["refuse", "Hand it back", "last", "Handed back."], ["wave", "Wave it away", "last", "“What touches us ourself shall be last serv’d.”"]] },
+      "answers": [["grant", "Keep it by you", "", "Kept, not yet read."], ["refuse", "Hand it back", "last", "Handed back."], ["wave", "Wave it away", "last", "“What touches us ourself shall be last serv’d.”"]] },
     { "id": "popilius", "say": ["thrive"], "row": "Popilius Lena, a word aside",
-      "answers": [["grant", "“What enterprise, Popilius?”", "fare", "Asked what enterprise. Was wished well."], ["refuse", "Say nothing", "fare", "Said nothing. Was wished well."], ["wave", "Wave him on", "fare", "Waved him on. He was smiling."]] },
+      "answers": [["grant", "“What enterprise, Popilius?”", "fare", "Asked what enterprise. Was wished well."], ["refuse", "Say nothing", "fare", "Said nothing. Was wished well."], ["wave", "Wave him on", "fare", "Waved him on. Was wished well."]] },
     { "id": "cimber", "say": ["puissant"], "paper": "suit_cimber", "row": "Metellus Cimber, for his brother",
-      "answers": [["grant", "Grant it", "what_brutus", "Granted. They did not get up."], ["refuse", "Refuse it", "cause", "Refused. More of them knelt."], ["wave", "Wave it away", "cur", "Spurned."]] },
+      "answers": [["grant", "Grant it", "what_brutus", "Granted. The petitioners stayed kneeling."], ["refuse", "Refuse it", "cause", "Refused. More petitioners knelt."], ["wave", "Wave it away", "cur", "Waved away. The petitioner stayed kneeling."]] },
     { "id": "star", "say": ["kiss", "foot"], "row": "All of them, at once",
-      "answers": [["refuse", "“I am constant as the northern star”", "star", "Constant."], ["grant", "“I could be well mov’d”", "moved", "Moved. It made no difference."]] }
+      "answers": [["refuse", "“I am constant as the northern star”", "star", "Constant."], ["grant", "“I could be well mov’d”", "moved", "Moved."]] }
   ],
   "ending": ["o_caesar", "great", "hands"]
 }

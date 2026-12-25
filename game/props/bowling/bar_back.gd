@@ -1,5 +1,5 @@
 extends Prop
-## The wall of bottles: lit shelves with a switch, two cupboards, a set of drawers and one bottle nobody pours.
+## The wall of bottles: lit shelves with a switch, two cupboards, a set of drawers and one sealed bottle.
 
 const SHELF := 0.028 # From a shelf's underside to what the bottles stand on.
 const WARM := Color("ffb469")
@@ -214,4 +214,4 @@ func _reserve() -> void:
 	_paints.append(bottle.material_override)
 	handle("Look at the reserve", Vector3(0.14, 0.3, 0.12), at + Vector3(0, 0.13, 0), func(_player: Player) -> void:
 		sound("bowling_bar_clink", at, -16.0, 0.7)
-		Captions.say(self, "Sealed in 1962. It is a third gone."))
+		Captions.say(self, "This bottle is sealed."))

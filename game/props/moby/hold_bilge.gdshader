@@ -4,7 +4,7 @@ render_mode shadows_disabled;
 // flat, and each dot follows the eye's line down to the water or the planks.
 uniform vec2 size = vec2(1.8, 0.9);
 uniform float depth = 0.55;
-uniform float white = 0.0; // How much of him is there.
+uniform float white = 0.0; // How much of the pale shape is there.
 uniform vec2 where = vec2(0.0);
 varying vec3 at;
 varying vec3 eye;
@@ -42,11 +42,7 @@ void fragment() {
 		vec2 p = q.xz + swell * 0.05 + ray.xz / max(-ray.y, 0.1) * 0.12 - where;
 		float body = 1.0 - smoothstep(0.13, 0.27, abs(p.y + 0.05 * sin(p.x * 3.0)));
 		float wrinkle = 0.82 + 0.18 * noise(vec2(p.x * 5.0, p.y * 34.0));
-		float lid = length((p - vec2(0.12, 0.05)) * vec2(1.0, 1.9));
-		vec3 hide = vec3(0.105, 0.12, 0.112) * wrinkle * body;
-		hide *= mix(1.0, 0.35, (1.0 - smoothstep(0.075, 0.105, lid)));
-		hide = mix(hide, vec3(0.004), 1.0 - smoothstep(0.042, 0.05, lid));
-		hide += vec3(0.25) * (1.0 - smoothstep(0.004, 0.008, length(p - vec2(0.125, 0.042))));
+		vec3 hide = vec3(0.06, 0.069, 0.064) * wrinkle * body;
 		color = mix(color, hide, white * step(0.001, body));
 		// The lamps, broken up on top, and a skin of oil.
 		float glint = smoothstep(0.93, 1.0, noise(q.xz * vec2(9.0, 26.0) + swell * 3.0 + vec2(TIME * 0.12, 0)));

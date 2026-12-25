@@ -1,5 +1,5 @@
 extends Prop
-## Twelve samples of calm, and a small room in a box to try them in.
+## Twelve samples of paint, and a small room in a box to try them in.
 
 const COLUMNS := 6
 
@@ -24,7 +24,7 @@ func _ready() -> void:
 	_mark = pivot(Vector3.ZERO)
 	for side: Array in [[0.0, 0.112, 0.236, 0.01], [0.0, -0.112, 0.236, 0.01], [0.112, 0.0, 0.01, 0.236], [-0.112, 0.0, 0.01, 0.236]]:
 		box(Vector3(side[2], side[3], 0.02), Vector3(side[0], side[1], 0), WhiteRoomKit.GOLD, _mark)
-	# The small room. It has one chair.
+	# The small room, with one chair that has five legs.
 	var room := pivot(Vector3(0, 0.94, 0.16))
 	_walls.append(box(Vector3(0.62, 0.34, 0.01), Vector3(0, 0.18, -0.14), WhiteRoomKit.PALE, room))
 	for side: float in [-1.0, 1.0]:

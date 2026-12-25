@@ -72,9 +72,7 @@ func test_the_hi_fi_plays_both_ways() -> void:
 	await physics_frames(20)
 	var from: float = hifi.get(&"_at")
 	Input.action_press(&"left")
-	var voice := hifi.get_node(^"Voice") as Voice
-	await wait_until(func() -> bool: return voice.is_speaking(), 12.0, "the voice under the record")
-	check(float(hifi.get(&"_at")) < from - 0.8, "the record did not go backward")
+	await wait_until(func() -> bool: return float(hifi.get(&"_at")) < from - 0.8, 12.0, "the record to go backward")
 	Input.action_release(&"left")
 	await physics_frames(3)
 	station.leave()

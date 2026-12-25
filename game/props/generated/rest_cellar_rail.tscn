@@ -1,0 +1,16 @@
+[gd_scene format=3]
+; built from accd8dcdf8aca624993559d14d3491d0 as 3f68887a9c38ce908e502adfd0b00893
+
+[ext_resource type="Material" path="res://art/materials/rest_wood.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(16, 19)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(1.24, 0.044999998, 0.035)
+
+[node name="RestCellarRail" type="StaticBody3D" unique_id=1566479309]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0225, 0.004)
+mesh = SubResource("box_1")

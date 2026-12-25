@@ -1,8 +1,8 @@
 class_name MobyCabinTelltale
 extends Prop
 ## The tell-tale, a compass hung face down over the captain's chair. It points
-## north, except when it points at something under the ship. It only changes its
-## mind while nobody looks. The origin is on the ground below it.
+## north. Now and then, while nobody looks, it comes to hang a little out of true.
+## The origin is on the ground below it.
 
 const HANGS := 2.5
 const FACE := 0.105
@@ -41,8 +41,7 @@ func _ready() -> void:
 		letter.visibility_range_end = 5.0
 	handle("Look at the tell-tale", Vector3(0.3, 0.16, 0.3), Vector3(0, HANGS - 0.22, 0), func(_player: Player) -> void:
 		sound("moby_cabin_brass", Vector3(0, HANGS, 0), -20.0, 1.4)
-		Captions.say(self, "The needle points down. Under the cabin, under the hold, under the keel." if dips
-				else "The needle points north. The ship heads east. She has been heading east all day, at her moorings."))
+		Captions.say(self, "A compass, hung face down so that the captain can read it from his chair. The ship is heading east."))
 	MobyCabinKit.behind_back(self, 10.0, Vector3(0, HANGS - 0.2, 0), _drift)
 	FloorManager.when_complete(_follow)
 	_show()
@@ -80,13 +79,13 @@ func restore(state: Variant) -> void:
 
 func _drift() -> void:
 	_waited += 10.0
-	if _waited >= (60.0 if dips else 150.0):
+	if _waited >= (200.0 if dips else 400.0):
 		_waited = 0.0
 		dips = not dips
 		_show()
 
 
 func _show() -> void:
-	_bowl.rotation = Vector3(0.62, 0, 0) if dips else Vector3.ZERO
+	_bowl.rotation = Vector3(0.14, 0, 0) if dips else Vector3.ZERO
 	# North is -Z on this floor, whichever way the beam runs.
 	_card.rotation = Vector3(PI / 2.0, -global_rotation.y if is_inside_tree() else 0.0, 0)

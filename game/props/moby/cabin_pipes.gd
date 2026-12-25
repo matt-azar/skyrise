@@ -7,8 +7,8 @@ extends Prop
 const COUNT := 9
 const GAP := 0.105
 const RACK := Vector3(0, 1.32, 0.085)
-const SAYS: Array[String] = ["The first, from the lamp.", "The second, from the first. The first is done.", "The third. Already most things are funnier.", "The fourth. Death is a sort of call of the watch.",
-	"The fifth. You can hardly see the sixth.", "The sixth, by feel.", "The seventh. Somebody next door coughs, through the bulkhead.", "The eighth. “Think not, is my eleventh commandment.”", "The ninth, and the end of the chapter. And “sleep when you can, is my twelfth.”"]
+const SAYS: Array[String] = ["The first pipe.", "The second pipe.", "The third pipe.", "The fourth pipe.",
+	"The fifth pipe.", "The sixth pipe.", "The seventh pipe.", "The eighth pipe. “Think not, is my eleventh commandment.”", "The ninth pipe. “… sleep when you can, is my twelfth …”"]
 
 var lit := -1 ## Which burns now. COUNT when all are smoked.
 
@@ -44,7 +44,7 @@ static func _build() -> Array:
 
 func light_next() -> void:
 	if lit >= COUNT:
-		Captions.say(self, "All smoked. He loads them again to be in readiness anew.")
+		Captions.say(self, "All nine pipes have been smoked.")
 		return
 	sound("moby_cabin_match" if lit < 0 else "moby_cabin_puff", RACK, -8.0)
 	if lit >= 0:
@@ -59,7 +59,7 @@ func _burn(now: int) -> void:
 	for i: int in COUNT:
 		_embers[i].visible = i == lit
 		_pipes[i].position.y = RACK.y + (0.035 if i == lit else 0.0)
-		_pipes[i].rotation.x = 0.25 if i == lit else -0.12 if i < lit else 0.0 # The smoked ones hang their heads.
+		_pipes[i].rotation.x = 0.25 if i == lit else -0.12 if i < lit else 0.0 # The smoked ones lean forward.
 	_smoke.emitting = lit >= 0 and lit < COUNT
 	if _smoke.emitting:
 		_smoke.position = _pipes[lit].position + Vector3(0, 0.04, 0.02)

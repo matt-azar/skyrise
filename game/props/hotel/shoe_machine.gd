@@ -23,7 +23,7 @@ func _ready() -> void:
 			strip.rotation.x = PI * tuft / 10.0
 		_brushes.append(brush)
 		words("BROWN" if i == 0 else "BLACK", 0.026, Vector3(side, 0.45, 0.2525), Color(0.93, 0.76, 0.44), "deco")
-	words("A guest is known by his shoes", 0.03, Vector3(0, 0.9, -0.032), Color(0.93, 0.76, 0.44), "script")
+	words("Shoe shine, no charge", 0.03, Vector3(0, 0.9, -0.032), Color(0.93, 0.76, 0.44), "script")
 	cylinder(0.022, 0.02, Vector3(0, 0.535, 0.2), "#7a1f1a r0.3")
 	_motor = loop("loop_hotel_brushes", Vector3(0, 0.3, 0.1), -9.0)
 	handle("Shine your shoes", Vector3(0.6, 0.34, 0.5), Vector3(0, 0.64, 0.1), _on_used)
@@ -54,9 +54,9 @@ func _process(delta: float) -> void:
 	if held != null and held.id == &"shoes":
 		held.data["shined"] = true
 		held.title = "Polished shoes"
-		Captions.say(self, "They come up like new. The soles have never been walked on.")
+		Captions.say(self, "The shoes are polished.")
 		var player := get_tree().get_first_node_in_group(&"player") as Player
 		Hands.of(player).describe()
 	else:
-		Captions.say(self, "Your shoes look very good.")
+		Captions.say(self, "Your shoes are polished.")
 	fact("hotel_shoe_machine")

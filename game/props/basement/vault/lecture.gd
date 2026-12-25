@@ -69,7 +69,7 @@ func _ready() -> void:
 
 func show_frame(now: int) -> void:
 	if now >= 0 and not Basement.of(self).power():
-		Captions.say(self, "No power. The first picture is dark.")
+		Captions.say(self, "The projector needs the power on.")
 		now = -1
 	var was := frame
 	frame = now

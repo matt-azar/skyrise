@@ -1,11 +1,13 @@
 extends Prop
 ## One clock from the row on the wall. Most keep the real time of their city.
-## HERE is always a little wrong, and the one with no name stopped long ago.
+## HERE runs a few minutes slow, and the one with no name needs a new spring.
 
 enum Kind {CITY, HERE, NAMELESS}
 
 const DAY := 86400.0
 const RUNS_FOR := 26.0
+## Seconds that HERE loses in a second.
+const DRIFT := 0.03
 
 ## Which clock of "clocks" in the data, from 0. 90 is HERE and 91 the nameless one.
 @export var place := 0
@@ -16,11 +18,9 @@ var wrong := 0.0
 ## Seconds that the nameless clock still has in it.
 var wound := 0.0
 
-var _drift := -0.03
 var _shown := 0.0
 var _station: PropStation
 var _hands: Array[Node3D] = []
-var _plate: Label3D
 var _tick: Timer
 var _loop: AudioStreamPlayer3D
 
@@ -37,7 +37,7 @@ func _ready() -> void:
 		box(Vector3(shape[0], shape[1] + 0.02, 0.002), Vector3(0, shape[1] / 2.0 - 0.01, 0), shape[2], hand)
 		_hands.append(hand)
 	cylinder(0.007, 0.012, Vector3(0, 0, 0.044), "chrome").rotation.x = PI / 2.0
-	_plate = words(name_of(), 0.03, Vector3(0, -0.2075, 0.0345), Color("f0dca8"), "sign")
+	words(name_of(), 0.03, Vector3(0, -0.2075, 0.0345), Color("f0dca8"), "sign")
 	var hint := "[A] [D]  Turn the hands      [Space]  Wind it"
 	_station = station("Set the clock" if kind != Kind.NAMELESS else "Look at the stopped clock", hint,
 			Vector3(0.38, 0.5, 0.1), Vector3(0, -0.04, 0.05), Vector3(0, -0.03, 0.62), Vector3(0, -0.03, 0))
@@ -90,12 +90,11 @@ static func _sunday(year: int, month: int, day: int) -> float:
 
 
 func capture() -> Variant:
-	return {"wrong": wrong if kind != Kind.CITY else 0.0, "drift": _drift}
+	return {"wrong": wrong if kind != Kind.CITY else 0.0}
 
 
 func restore(state: Variant) -> void:
 	wrong = float(state.wrong)
-	_drift = float(state.drift)
 	_show()
 
 
@@ -103,16 +102,13 @@ func wind() -> void:
 	sound("radio_clock_wind", Vector3.ZERO, -8.0)
 	match kind:
 		Kind.CITY:
-			Captions.say(self, "It was right already.")
+			Captions.say(self, "This clock is already wound.")
 		Kind.HERE:
-			_drift = -_drift
-			Captions.say(self, "Now it is wrong the other way.")
+			var minutes := roundi(absf(wrong) / 60.0)
+			Captions.say(self, "This clock is already wound. It is %d minute%s %s." % [minutes, "" if minutes == 1 else "s", "slow" if wrong < 0.0 else "fast"])
 		Kind.NAMELESS:
 			wound = RUNS_FOR
 			_loop.play()
-			_plate.text = "IVY"
-			_plate.modulate.a = 0.0
-			create_tween().tween_property(_plate, "modulate:a", 0.8, 6.0).set_delay(3.0)
 
 
 func _on_pressed(event: InputEvent) -> void:
@@ -139,26 +135,15 @@ func _put_right() -> void:
 
 func _on_tick() -> void:
 	if kind == Kind.HERE:
-		wrong += _drift
-		if randi() % 23 == 0: # It reconsiders.
-			wrong += 2.0 * signf(_drift)
+		wrong -= DRIFT
 	elif kind == Kind.NAMELESS:
 		if wound <= 0.0:
 			return
 		wound -= 1.0
 		wrong += 1.0
 		if wound <= 0.0:
-			_run_down()
+			_loop.stop()
 	_show()
-
-
-func _run_down() -> void:
-	_loop.stop()
-	create_tween().tween_property(_plate, "modulate:a", 0.0, 2.0)
-	var tween := create_tween()
-	tween.tween_method(func(left: float) -> void:
-		wrong = left
-		_show(), wrong, 0.0, 2.0).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 
 
 func _show() -> void:

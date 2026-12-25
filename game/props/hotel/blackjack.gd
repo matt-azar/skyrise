@@ -1,6 +1,6 @@
 class_name HotelBlackjack
 extends Prop
-## Blackjack against a dealer who isn't there. The cards deal themselves.
+## Blackjack against the house. The cards deal themselves.
 ##
 ## The dealer stands on 17. A blackjack pays three to two. Chips only change
 ## hands when a round ends, so leaving in the middle costs nothing.
@@ -259,7 +259,7 @@ func _finish_round() -> void:
 		notes.hands = int(notes.hands) + 1
 		if mine > 21:
 			change -= stake
-			words_.append("%d. Too many." % mine)
+			words_.append("%d is over 21." % mine)
 		elif natural and not theirs:
 			change += ceili(stake * 1.5)
 			notes.won = int(notes.won) + 1
@@ -272,7 +272,7 @@ func _finish_round() -> void:
 			notes.won = int(notes.won) + 1
 			words_.append("The dealer goes over." if house > 21 else "%d beats %d." % [mine, house])
 		elif mine == house:
-			words_.append("%d each. Nobody wins." % mine)
+			words_.append("%d each. You keep your bet." % mine)
 		else:
 			change -= stake
 			words_.append("%d loses to %d." % [mine, house])

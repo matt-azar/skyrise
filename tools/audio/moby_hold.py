@@ -191,20 +191,10 @@ def moby_hold_tin(): put("moby_hold_tin", shape(sum(sine(f * (1 + 0.004 * np.sin
 def moby_hold_puff(): put("moby_hold_puff", mix(1.9, (0, shape(band(noise(0.6), 900, 4200), 0.2, 0.2), 0.35), (0.1, decay(grains(0.5, 60, 2000, 8000, 0.004), 0.5), 0.5), (1.0, shape(band(noise(0.8), 250, 1700), 0.1, 0.6), 0.6)), 0.4)
 @sound
 def moby_hold_biscuit(): put("moby_hold_biscuit", mix(1.5, (0, knock(620, 0.15), 0.8), (0.2, knock(610, 0.15), 0.8), (0.62, knock(1100, 0.08), 0.12), (0.72, knock(1100, 0.08), 0.12), (1.0, decay(grains(0.4, 260, 800, 6000), 0.3), 1)), 0.55)
-@sound
-def moby_hold_mew():
-    t = times(0.75)
-    p = 480 + 330 * np.sin(np.pi * np.minimum(t / 0.7, 1)) ** 1.2
-    x = sum(sine(p * k, 0.75) * w for k, w in ((1, 1), (2, 0.8), (3, 0.5), (4, 0.25), (5, 0.12)))
-    put("moby_hold_mew", room(band(shape(x, 0.12, 0.3), 400, 2600), 0.8, 0.8, 1600), 0.3)
 
 
 # Overhead
 
-@sound
-def moby_hold_step(): put("moby_hold_step", room(band(mix(0.4, (0, thump(74, 0.25), 1), (0.05, knock(150, 0.2), 0.5), (0.1, thump(66, 0.15), 0.4)), None, 700), 0.5, 0.3, 700), 0.65)
-@sound
-def moby_hold_ivory(): put("moby_hold_ivory", room(band(mix(0.4, (0, ring(265, WOOD, 0.3), 1), (0, thump(110, 0.12), 0.7), (0, ring(620, WOOD, 0.2), 0.4)), None, 1300), 0.6, 0.3, 1100), 0.65)
 @sound
 def loop_moby_hold_timbers():
     long = 24.0

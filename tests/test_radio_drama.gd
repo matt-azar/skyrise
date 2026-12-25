@@ -83,7 +83,6 @@ func test_perfect_play_on_the_air() -> void:
 	check(air.switches[RadioAir.Channel.DECK_A], "the deck's switch was not put back")
 	check(stage.result.perfect, "not perfect: %s" % stage.result)
 	equal(int(Facts.value("radio_drama.best.elevator", 0)), 100, "best score")
-	check(Facts.has("radio_drama.third_passenger"), "nobody counted the passengers")
 	stage.restore(JSON.parse_string(JSON.stringify(stage.capture())))
 	equal(int(stage.best.elevator.score), 100, "best after a save")
 	game.player.station.leave()

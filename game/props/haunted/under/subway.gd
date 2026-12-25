@@ -1,7 +1,7 @@
 class_name HauntedSubway
 extends Prop
 ## Tiles from a station that was planned under Merrow Lane. Put an ear to them,
-## and a train goes by where there is no line, and no ground.
+## and a train goes by where there is no line.
 
 const HOLE := Vector3(0.55, 0.54, 0.045)
 const SECONDS := 11.0
@@ -28,15 +28,12 @@ func listen() -> void:
 	if is_passing:
 		return
 	is_passing = true
-	Captions.say(self, "A train. The last stop is a long way down from here.")
+	Captions.say(self, "A train is going by behind the wall.")
 	_train.play()
 	set_process(true)
-	var house := HauntedHouse.of(self)
 	await get_tree().create_timer(3.6).timeout
 	_lamp.visible = true
 	_glow.visible = true
-	if house != null:
-		house.gutter(global_position, 9.0, 4.0)
 	for i: int in 14:
 		var crumb := box(Vector3.ONE * randf_range(0.006, 0.018), Vector3(randf_range(-1.0, 1.0), 2.5, randf_range(0.3, 1.6)), "#8a8070 r1")
 		var fall := crumb.create_tween()

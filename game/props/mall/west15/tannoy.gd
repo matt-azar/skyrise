@@ -1,5 +1,5 @@
 extends Prop
-## The store's microphone. Whoever does the announcements has them ready.
+## The store's microphone. It plays the recorded announcements in turn.
 
 const LINES: Array[String] = ["welcome", "hats", "fitting", "gift", "level", "mannequin", "closing"]
 

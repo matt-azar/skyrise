@@ -51,7 +51,7 @@ func _swap(player: Player) -> void:
 	Hands.of(player).take(held)
 	_show(false)
 	sound("moby_bower_rod", Vector3(0, 0.95, 0), -10.0, 0.8)
-	Captions.say(self, "The point is corked. The other end is worn smooth with scratching.", 4.0)
+	Captions.say(self, "The point is corked. The other end is worn smooth.", 4.0)
 
 
 func _show(here: bool) -> void:

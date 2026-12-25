@@ -41,7 +41,7 @@ static func leaf(wide: float, tall: float) -> ArrayMesh:
 func _on_used(player: Player) -> void:
 	if not is_open and locked and to_local(player.global_position).z > 0.0:
 		Sounds.play(self, "airport_locked", Vector3(0, 1, 0), -8.0)
-		Captions.say(self, "Locked. The reader beside it is waiting for a boarding pass.")
+		Captions.say(self, "The door is locked. It opens when a boarding pass is scanned at the desk.")
 		return
 	super(player)
 

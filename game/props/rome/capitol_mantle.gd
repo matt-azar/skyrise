@@ -23,7 +23,7 @@ func _ready() -> void:
 	_fallen.add_child(_holes())
 	_take = handle("Take up the mantle", Vector3(1.3, 0.3, 1.1), Vector3(0, 0.12, 0), func(_player: Player) -> void:
 		sound("rome_capitol_cloth")
-		Captions.say(self, "Three and twenty holes. You fold it so that they don't show.", 4.5)
+		Captions.say(self, "There are twenty-three holes in the mantle.", 4.5)
 		lay(FOLDED))
 	remember()
 	lay(where)

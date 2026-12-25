@@ -11,8 +11,8 @@ const QUESTIONS: Array[Dictionary] = [
 	{"ask": "cicero", "yes": "Ask Cicero", "no": "Leave him out", "answer": "no_cicero"},
 	{"ask": "antony", "yes": "Antony too", "no": "Let him live", "answer": "no_antony"},
 ]
-const REMARKS: Array[String] = ["Seven to one. Brutus carries it.", "Seven to one again. Brutus again.", "One pebble outweighs them all. Remember this one."]
-const WITH_HIM: Array[String] = ["You voted with Brutus. It made no difference, but it was kind.", "With Brutus again.", "With Brutus. Antony will be grateful, and that is the trouble."]
+const REMARKS: Array[String] = ["It is seven to one. Brutus has his way.", "It is seven to one again. Brutus has his way.", "It is seven to one. Brutus has his way, and Antony is to live."]
+const WITH_HIM: Array[String] = ["You voted with Brutus. There will be no oath.", "You voted with Brutus. Cicero is left out.", "You voted with Brutus. Antony is to live."]
 
 var station_: PropStation
 var times := 0
@@ -149,7 +149,7 @@ func _counted(number: int) -> void:
 	_is_waiting = false
 	Captions.offer(self, [])
 	times += 1
-	Captions.say(self, "“The clock hath stricken three.” “’Tis time to part.”" if number == 3 else "Cassius made it three. “’Tis time to part.”", 4.0)
+	Captions.say(self, "“The clock hath stricken three.” “’Tis time to part.”" if number == 3 else "It struck three. “’Tis time to part.”", 4.0)
 	await _pause(3.6)
 	Rome.play(self, "2.1")
 	station_.leave()

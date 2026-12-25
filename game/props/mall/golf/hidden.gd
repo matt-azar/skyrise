@@ -5,13 +5,13 @@ extends Prop
 ## Words, place, yaw, height of a letter. A pitch of -90 is on the floor.
 const WRITING: Array[Array] = [
 	["aim past the third star,\nnot at it", Vector3(-15.6, 1.35, 14.66), 180.0, 0.12, 0.0],
-	["GO WHEN THE BLADE\nLEAVES", Vector3(-15.25, 0.1, 10.5), 0.0, 0.1, -90.0],
-	["everybody misses\nthe first time around", Vector3(-19.62, 1.3, 4.2), 90.0, 0.12, 0.0],
+	["PUTT WHEN THE BLADE\nGOES UP", Vector3(-15.25, 0.1, 10.5), 0.0, 0.1, -90.0],
+	["the cup is in\nthe tall one", Vector3(-19.62, 1.3, 4.2), 90.0, 0.12, 0.0],
 	["HIT IT HARD.\nBRIDGES ARE RAMPS.", Vector3(-17.6, 0.1, -1.0), 90.0, 0.09, -90.0],
-	["you have been here\nbefore", Vector3(-10.33, 1.6, 2.2), -90.0, 0.11, 0.0],
+	["send it round\nthe back", Vector3(-10.33, 1.6, 2.2), -90.0, 0.11, 0.0],
 	["LOOK UP AFTER NINE", Vector3(-13.0, 1.7, -14.78), 0.0, 0.17, 0.0],
-	["eight of eight\nstill lit", Vector3(-16.0, 3.7, -8.1), 0.0, 0.13, 90.0],
-	["6 ft. of dark.\nno refunds.", Vector3(-19.62, 1.2, 11.2), 90.0, 0.12, 0.0],
+	["8 stars, checked\nMay 4", Vector3(-16.0, 3.7, -8.1), 0.0, 0.13, 90.0],
+	["ball return\nis switched off", Vector3(-19.62, 1.2, 11.2), 90.0, 0.12, 0.0],
 ]
 
 var _found := 0

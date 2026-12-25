@@ -2,12 +2,12 @@
   "name": "The Merrow House",
   "founded": 1871,
   "spirits": {
-    "josiah": { "name": "Josiah Merrow", "years": "1829 to 1899", "was": "Founder of Merrow & Daughter, Undertakers", "room": "The chapel", "wants": "One last service, done properly.", "goodbye": "Very good. Close the lid softly." },
-    "adelaide": { "name": "Adelaide Merrow", "years": "1861 to 1931", "was": "Who would not sell the house", "room": "The mistress's bedroom", "wants": "Someone to sit with her until the clock strikes.", "goodbye": "You may stay. I have decided." },
-    "ambrose": { "name": "Dr. Ambrose Merrow", "years": "1858 to 1904", "was": "Who tried to put the family out of business", "room": "The laboratory", "wants": "To see it work, once.", "goodbye": "It beats. Write that down." },
-    "tansy": { "name": "Mrs. Tansy", "years": "1840 to 1911", "was": "Cook", "room": "The kitchen", "wants": "Thirteen places laid, and everybody fed.", "goodbye": "Not a crumb left. Bless you." },
-    "pip": { "name": "Philippa Merrow, called Pip", "years": "1889 to 1897", "was": "Who hides", "room": "The nursery", "wants": "To be found.", "goodbye": "You took ages!" },
-    "odile": { "name": "Mademoiselle Odile", "years": "1870 to 1902", "was": "Lodger and pianist", "room": "The music room", "wants": "To hear how her waltz ends.", "goodbye": "Ah. So that is how it ends." },
-    "finch": { "name": "Mr. Finch", "years": "1852 to 1919", "was": "Photographer of spirits", "room": "The attic studio", "wants": "One honest photograph.", "goodbye": "Hold still. There. That one is real." }
+    "josiah": { "name": "Josiah Merrow", "years": "1829 to 1899", "was": "Founder of Merrow & Daughter, Undertakers", "room": "The chapel", "wants": "A funeral service in the chapel, with the lid closed at the end.", "goodbye": "That was a proper service. Thank you." },
+    "adelaide": { "name": "Adelaide Merrow", "years": "1861 to 1931", "was": "Undertaker, his daughter", "room": "The mistress's bedroom", "wants": "Someone to sit with her until the clock strikes.", "goodbye": "Thank you for sitting with me." },
+    "ambrose": { "name": "Dr. Ambrose Merrow", "years": "1858 to 1904", "was": "Physician, his son", "room": "The laboratory", "wants": "To see his glass heart beat.", "goodbye": "It is beating. Thank you." },
+    "tansy": { "name": "Mrs. Tansy", "years": "1840 to 1911", "was": "Cook", "room": "The kitchen", "wants": "Thirteen places laid for supper.", "goodbye": "Thank you. I am going to bed." },
+    "pip": { "name": "Philippa Merrow, called Pip", "years": "1889 to 1897", "was": "Child of the house", "room": "The nursery", "wants": "To be found at hide and seek.", "goodbye": "Thank you for looking for me." },
+    "odile": { "name": "Mademoiselle Odile", "years": "1870 to 1902", "was": "Lodger and pianist", "room": "The music room", "wants": "To hear how her waltz ends.", "goodbye": "Thank you. That is the ending I wrote." },
+    "finch": { "name": "Mr. Finch", "years": "1852 to 1919", "was": "Photographer", "room": "The attic studio", "wants": "A photograph that is not a fake.", "goodbye": "That is a good plate. Thank you." }
   }
 }

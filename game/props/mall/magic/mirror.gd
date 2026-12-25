@@ -7,7 +7,7 @@ const SIZE := Vector2(1.1, 2.0)
 const MIDDLE := 1.15
 const SPARE := 1.35 # The picture is wider than the glass, so it can bend.
 const NEAR := 5.5
-const BENDS: Array[String] = ["Honest", "Long", "Wide", "Undecided", "Upside down"]
+const BENDS: Array[String] = ["Flat", "Long", "Wide", "Wavy", "Upside down"]
 const GLASS := "shader_type spatial;
 render_mode unshaded;
 uniform sampler2D picture : source_color, filter_linear;

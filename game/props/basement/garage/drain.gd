@@ -1,5 +1,5 @@
 extends Prop
-## A grate in the floor. Things can be heard down there.
+## A grate in the floor. `says` tells what can be heard in it.
 
 @export var says := ""
 @export var hears := "garage_drip"
@@ -14,7 +14,7 @@ func _ready() -> void:
 		box(Vector3(0.54, 0.01, 0.022), Vector3(0, 0.012, -0.24 + i * 0.06), "#4a4f4c r0.55 m0.5")
 	handle("Listen at the drain", Vector3(0.6, 0.12, 0.6), Vector3(0, 0.06, 0), func(_player: Player) -> void:
 		sound(hears, Vector3(0, -1.5, 0), 4.0, 0.7)
-		Captions.say(self, says if not says.is_empty() else "Water, a long way down."))
+		Captions.say(self, says if not says.is_empty() else "Running water."))
 	Blocks.light_from_probes(self)
 	_wait = randf_range(2.0, 9.0)
 

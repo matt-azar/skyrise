@@ -1,16 +1,16 @@
 extends Prop
-## The board at the door. One side is for arriving and one is for leaving.
+## The board at the door. One side is read on the way in and one on the way out.
 
 
 func _ready() -> void:
 	var front: Array[Array] = [["THE", 0.05, 1.605, "serif"], ["VERDIGRIS", 0.125, 1.5, "serif_bold"], ["CONSERVATORY", 0.0955, 1.385, "serif_bold"],
 			["A garden under glass, five hundred feet up", 0.037, 1.285, "serif"],
 			["60    The Crown\n59    The Canopy Walk\n58    The Roots", 0.052, 1.115, "serif"],
-			["Open every day.  An attendant will be with you.", 0.034, 0.93, "serif"], ["Please do not water the plants.  It is being seen to.", 0.034, 0.875, "serif"],
+			["Open every day", 0.034, 0.93, "serif"], ["Watering cans are on the root floor.", 0.034, 0.875, "serif"],
 			["The Verdigris Botanical Society", 0.03, 0.795, "serif"]]
-	var back: Array[Array] = [["MIND THE STEP", 0.09, 1.55, "serif_bold"], ["back into the world", 0.05, 1.455, "serif"],
-			["Have you got", 0.044, 1.335, "serif"], ["your coat\nyour keys\nall of your shadow", 0.056, 1.185, "serif_bold"],
-			["You have been good company.\nSeveral of them said so.", 0.044, 0.98, "serif"], ["Come back when it has grown.", 0.034, 0.82, "serif"]]
+	var back: Array[Array] = [["MIND THE STEP", 0.09, 1.55, "serif_bold"], ["at the door", 0.05, 1.455, "serif"],
+			["Please check that you have", 0.044, 1.335, "serif"], ["your coat\nyour keys\nyour umbrella", 0.056, 1.185, "serif_bold"],
+			["Thank you for visiting\nthe conservatory.", 0.044, 0.98, "serif"], ["The Verdigris Botanical Society", 0.034, 0.82, "serif"]]
 	for side: Array in [[front, 0.0], [back, PI]]:
 		var face := pivot(Vector3.ZERO)
 		face.rotation.y = side[1]

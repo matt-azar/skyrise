@@ -24,7 +24,7 @@ func voice() -> Voice:
 
 
 func come(seconds: float) -> void:
-	ghost.appear(seconds, 0.85)
+	ghost.appear(seconds, 0.6)
 
 
 func go(seconds: float) -> void:
@@ -34,9 +34,9 @@ func go(seconds: float) -> void:
 func _on_sat(_player: Player) -> void:
 	var home := house()
 	if home == null or home.is_rested("adelaide"):
-		Captions.say(self, "It fits you better than you expected.")
+		Captions.say(self, "The shawl smells of camphor.")
 	elif _asked == 0:
 		_voice.speak(VOICES + "my_chair")
 	else:
-		Captions.say(self, "Cold, in the exact shape of somebody small.")
+		Captions.say(self, "The seat is cold.")
 	_asked += 1

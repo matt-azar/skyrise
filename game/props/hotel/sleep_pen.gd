@@ -1,15 +1,15 @@
 class_name HotelSleepPen
 extends HotelStory
 ## Dr. Quill's sleep machine. Its pen shakes when the player moves and settles
-## when they hold still. After a while of that it draws something else.
+## when they hold still. After a while of that it draws an outline of the tower.
 
 const SAMPLES := 150
 const RATE := 1.0 / 20.0
 const PAPER := Vector2(0.44, 0.16) # Along x and z.
 const CALM := 6.0
 const DEEP := 16.0
-## The building's outline, from left to right, as heights.
-const SKYLINE: Array[float] = [0, 0, 0.3, 0.3, 0.2, 0.2, 0.55, 0.55, 0.4, 0.4, 0.75, 0.75, 0.9, 0.9, 1.25, 0.9, 0.9, 0.75, 0.75, 0.4, 0.4, 0.5, 0.5, 0.25, 0.25, 0.6, 0.6, 0.3, 0.3, 0, 0]
+## The building's outline among its neighbors, from left to right, as heights.
+const SKYLINE: Array[float] = [0, 0, 0.3, 0.3, 0.2, 0.2, 0.5, 0.5, 0.25, 0.25, 0.4, 0.4, 0.9, 0.9, 1.25, 0.9, 0.9, 0.4, 0.4, 0.2, 0.2, 0.5, 0.5, 0.25, 0.25, 0.45, 0.45, 0.3, 0.3, 0, 0]
 
 var still := 0.0
 
@@ -40,9 +40,9 @@ func _ready() -> void:
 	_lamp = ball(0.009, Vector3(-0.22, 0.125, 0.13), "#58d0a0 g2")
 	handle("Read the chart", Vector3(0.5, 0.08, 0.26), Vector3(0, 0.13, 0.0), func(_by: Player) -> void:
 		if kept.get("deep", false):
-			Captions.say(self, "An outline of this tower. One line leaves the paper at the 25th floor.")
+			Captions.say(self, "The line on the chart has the outline of this building.")
 		else:
-			Captions.say(self, "It shakes when you move. Hold quite still."))
+			Captions.say(self, "The pen moves when you move. Stand still to calm it."))
 	begin_story()
 	_draw_trace()
 	set_process(false)
@@ -93,7 +93,6 @@ func push(moved: float) -> void:
 			still = CALM
 			kept["deep"] = true
 			Facts.put("hotel.slept_standing")
-			Captions.say(self, "The pen has drawn this building.", 4.0)
 		else:
 			value = -0.2 + 0.85 * lerpf(SKYLINE[i], SKYLINE[i + 1], at - i)
 			_drawing += 1

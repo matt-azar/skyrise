@@ -1,0 +1,50 @@
+[gd_scene format=3]
+; built from 9dfc78ac1837d992ce95290e8a19a89d as 0ae712114f10b5b4d8bc0adc67a87a0d
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/transept_emblems.glb" id="ext_1"]
+
+[node name="CathedralTranseptBossFrost" type="StaticBody3D" unique_id=168600594]
+
+[node name="TranseptEmblems0" parent="." unique_id=1790294408 instance=ExtResource("ext_1")]
+transform = Transform3D(-1, -8.742278e-08, 3.821371e-15, 0, -4.371139e-08, -1, 8.742278e-08, -1, 4.371139e-08, 0, 0, 0)
+
+[node name="boss_lamp" parent="TranseptEmblems0" index="0" unique_id=588542426]
+visible = false
+
+[node name="lamp" parent="TranseptEmblems0" index="1" unique_id=1441200836]
+visible = false
+
+[node name="frost" parent="TranseptEmblems0" index="3" unique_id=308485128]
+visible = false
+
+[node name="boss_harbor" parent="TranseptEmblems0" index="4" unique_id=816201454]
+visible = false
+
+[node name="harbor" parent="TranseptEmblems0" index="5" unique_id=1648274008]
+visible = false
+
+[node name="boss_rope" parent="TranseptEmblems0" index="6" unique_id=588773382]
+visible = false
+
+[node name="rope" parent="TranseptEmblems0" index="7" unique_id=1441431792]
+visible = false
+
+[node name="boss_eleven" parent="TranseptEmblems0" index="8" unique_id=711394671]
+visible = false
+
+[node name="eleven" parent="TranseptEmblems0" index="9" unique_id=1543467225]
+visible = false
+
+[node name="boss_morning" parent="TranseptEmblems0" index="10" unique_id=1728053290]
+visible = false
+
+[node name="morning" parent="TranseptEmblems0" index="11" unique_id=1269160148]
+visible = false
+
+[node name="boss_ringing" parent="TranseptEmblems0" index="12" unique_id=1503134590]
+visible = false
+
+[node name="ringing" parent="TranseptEmblems0" index="13" unique_id=1044241448]
+visible = false
+
+[editable path="TranseptEmblems0"]

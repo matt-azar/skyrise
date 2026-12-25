@@ -1,5 +1,5 @@
 extends Prop
-## The hanging board of order numbers. Number 57 has been waiting a long time.
+## The hanging board of order numbers. Number 57 is there from the start.
 
 var _making: Array[int] = []
 var _ready_numbers: Array[int] = [57]

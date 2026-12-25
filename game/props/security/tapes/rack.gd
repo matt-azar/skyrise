@@ -1,5 +1,5 @@
 extends Prop
-## Pigeonholes with a reel for each floor, or the ones for floors that don't exist.
+## Pigeonholes with a reel for each floor, or the ones from cameras no longer in use.
 ## A reel handed in anywhere goes back to its own hole.
 
 @export var lost := false
@@ -53,7 +53,7 @@ func _use(player: Player, id: String) -> void:
 	if carried.begins_with("splice:"):
 		Hands.of(player).discard()
 		sound("security_tapes_snip", Vector3(0, 1.2, 0), -6.0)
-		Captions.say(self, "It doesn't belong to one floor. You put it in the bin of trims.")
+		Captions.say(self, "The spliced tape has no slot here. You put it in the bin.")
 		return
 	if not carried.is_empty():
 		if carried == id or has_reel(id):
@@ -65,7 +65,7 @@ func _use(player: Player, id: String) -> void:
 	elif not carried.is_empty():
 		_file(player, held)
 	else:
-		Captions.say(self, "Empty. It is in a machine, or in somebody's hands.")
+		Captions.say(self, "The tape for this slot has been taken out.")
 
 
 func take(player: Player, id: String) -> void:
@@ -85,7 +85,7 @@ func _file(player: Player, held: Held) -> void:
 	for rack: Node in get_tree().get_nodes_in_group(SecurityTapes.RACKS):
 		rack.call(&"accept", held)
 	if was_erased:
-		Captions.say(self, "Blank, and back on the shelf. Tonight will record over it.")
+		Captions.say(self, "The tape is blank. It will be used again tonight.")
 
 
 ## Takes a reel in if it belongs here.

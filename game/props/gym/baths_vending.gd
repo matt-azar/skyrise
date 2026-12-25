@@ -1,5 +1,5 @@
 extends Prop
-## Soap, combs and other things people forget. A knob for each. It never wants a coin.
+## Soap, combs and other things people forget. A knob for each. It takes no coins.
 
 const COLUMNS := 6
 

@@ -152,15 +152,16 @@ BOOK = [
     ("eliza", ["SACRED", "TO THE MEMORY", "OF", "*ROBERT LONG, WILLIS ELLERY,", "*NATHAN COLEMAN, WALTER CANNY,", "*SETH MACY, AND SAMUEL GLEIG,", "Forming one of the boats’ crews", "OF THE SHIP ELIZA", "Who were towed out of sight by a Whale,", "On the Off-shore Ground in the PACIFIC,", "~December 31st, 1839.", "THIS MARBLE", "Is here placed by their surviving", "SHIPMATES."]),
     ("hardy", ["SACRED", "TO THE MEMORY", "OF", "The late", "*CAPTAIN EZEKIEL HARDY,", "Who in the bows of his boat was killed by a", "Sperm Whale on the coast of Japan,", "~August 3d, 1833.", "THIS TABLET", "Is erected to his Memory", "BY HIS WIDOW."]),
 ]
+# Others who are lost in the book, with nothing on the stone that it doesn't say.
 OURS = [
-    ("creed", ["IN MEMORY", "OF", "*ASA CREED, COOPER,", "Forty years at sea, and never wet above the knee,", "Who was drowned in this harbor,", "~April 9th, 1828,", "Rowing ashore for the mail.", "There was none for him.", "THIS TABLET", "Is erected by", "THE POST-MASTER."]),
-    ("patience", ["TO THE", "THIRTY-ONE MEN", "OF THE BRIG", "*PATIENCE,", "Which sailed for one year,", "~May 2d, 1822.", "She is not entered as lost.", "She is entered as late.", "THIS STONE", "Is placed by those who still", "SET THE TABLE."]),
-    ("boy", ["SACRED", "TO THE MEMORY", "OF", "*A BOY,", "Of the ship Harbinger,", "Whose name was written in the book", "that went down with him.", "~Winter, 1831.", "He could whistle.", "THIS MARBLE", "Is placed by the", "WATCH BELOW."]),
-    ("wing", ["SACRED", "TO THE MEMORY", "OF", "*CAPTAIN ABNER WING,", "Who lowered in fair weather,", "with a light heart and a good breakfast,", "On the Coast of Peru,", "~June 20th, 1819.", "“Directly,” he said.", "THIS TABLET", "Is erected by", "HIS SHIP."]),
-    ("folger", ["SACRED", "TO THE MEMORY", "OF", "*OBED, PELATIAH AND JOHN,", "Sons of MARTHA STARR,", "Of the ships Union, Union, and Union.", "~1807.   1815.   1829.", "THIS MARBLE", "Was cut with room for a fourth,", "WHO KEEPS A SHOP."]),
-    ("hannah", ["IN MEMORY", "OF", "*HANNAH PELL,", "Wife of a whaleman,", "Who never went to sea,", "And waited for it on the hill", "Eleven years and a day.", "~February 4th, 1835.", "THIS STONE", "Is placed by her husband,", "WHO WAS ON HIS WAY."]),
-    ("cook", ["SACRED", "TO THE MEMORY", "OF", "*THE COOK", "Of the bark Almira,", "Who went back for the kettle.", "~Off Cape Horn, July 1826.", "THIS TABLET", "Is erected by all hands,", "WHO DRINK COFFEE", "AND THINK OF HIM."]),
-    ("blank", ["SACRED", "TO THE MEMORY", "OF", "#", "Who sailed in the ship PEQUOD,", "Christmas, 1841.", "THIS TABLET", "Is cut beforehand, at a fair price,", "BY THE MASON."]),
+    ("radney", ["SACRED", "TO THE MEMORY", "OF", "*MR. RADNEY,", "Mate of the ship TOWN-HO,", "Who was thrown from his boat", "and killed by a White Whale", "In the PACIFIC.", "THIS TABLET", "Is erected to his Memory", "BY HIS WIDOW."]),
+    ("macey", ["SACRED", "TO THE MEMORY", "OF", "*MR. HARRY MACEY,", "Chief Mate of the ship JEROBOAM,", "of Nantucket,", "Who was struck from his boat by a White Whale,", "and sank.", "THIS TABLET", "Is erected to his Memory", "BY HIS WIFE."]),
+    ("delight", ["SACRED", "TO THE MEMORY", "OF", "*FIVE MEN", "Of the ship DELIGHT,", "Who were killed in one day by a White Whale.", "One was buried.", "THIS MARBLE", "Is here placed by their surviving", "SHIPMATES."]),
+    ("rachel", ["SACRED", "TO THE MEMORY", "OF", "*A SON OF CAPTAIN GARDINER,", "Of the ship RACHEL, of Nantucket,", "Aged twelve years,", "And of the boat’s crew lost with him", "In pursuit of a White Whale.", "THIS TABLET", "Is erected to their Memory", "BY HIS FATHER."]),
+    ("starbuck", ["SACRED", "TO THE MEMORY", "OF", "*STARBUCK, FATHER AND SON,", "of Nantucket,", "Both killed by Whales.", "THIS TABLET", "Is erected to their Memory", "BY A SON AND BROTHER."]),
+    ("essex", ["SACRED", "TO THE MEMORY", "OF", "THE MEN LOST FROM", "*THE SHIP ESSEX,", "of Nantucket, Captain POLLARD,", "Which was stove and sunk by a Sperm Whale", "In the PACIFIC,", "~1820.", "THIS MARBLE", "Is here placed by", "THE SURVIVORS."]),
+    ("union", ["SACRED", "TO THE MEMORY", "OF", "*THE SHIP UNION,", "of Nantucket,", "Totally lost off the Azores", "by the onset of a Whale,", "~1807.", "THIS MARBLE", "Is here placed by", "HER OWNERS."]),
+    ("blank", ["SACRED", "TO THE MEMORY", "OF", "#", "Who sailed in the ship PEQUOD,", "Christmas, 1841.", "THIS TABLET", "Is erected to his Memory", "BY HIS SHIPMATES."]),
 ]
 NAMES = [name for name, _ in BOOK + OURS]
 

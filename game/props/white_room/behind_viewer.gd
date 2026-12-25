@@ -1,6 +1,6 @@
 extends Prop
-## The makers' telescope at the window. It points at five lit rooms across the
-## street, where they got their ideas. The rooms are only there while it is used.
+## The staff's telescope at the window. It points at five lit rooms across the
+## street. The rooms are only there while it is used.
 
 const EYE := Vector3(0, 1.5, 0.12)
 const FACADE := -66.55 # On the floor's own plan. The building across the street.
@@ -180,7 +180,7 @@ func _furnish(i: int, room: Node3D) -> void:
 			box(Vector3(0.4, 0.5, 0.35), Vector3(0.85, 0.4, 0.3), "#5a3f2c g0.15", room)
 			_lamp(Vector3(0.85, 1.0, 0.3), room, false)
 			box(Vector3(0.5, 0.4, 0.02), Vector3(0.0, 1.6, 0.03), "#6f8f78 g0.4", room)
-		_: # Somebody at the window, who saw them.
+		_: # Somebody washing the window.
 			var waver := _person(Vector3(0.05, 0.15, 0.5), room, false)
 			var hand := pivot(Vector3(0.17, 1.32, 0.02), waver)
 			tube([Vector3.ZERO, Vector3(0.18, -0.02, 0.02), Vector3(0.2, 0.3, 0.05)], 0.036, SHADOW, hand)
@@ -213,4 +213,4 @@ func _act() -> void:
 	(_moving[1] as MeshInstance3D).visible = sin(_time * 17.0) + sin(_time * 7.3) > -1.2
 	_moving[2].rotation.y = sin(_time * 0.7) * 1.2
 	_moving[2].position.x = sin(_time * 0.45) * 0.4
-	_moving[3].rotation.z = 0.32 * sin(_time * 4.4) if fmod(_time, 7.0) < 3.4 else -0.5
+	_moving[3].rotation.z = 0.32 * sin(_time * 2.2)

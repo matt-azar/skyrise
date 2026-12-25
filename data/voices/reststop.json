@@ -3,61 +3,61 @@
     "host_1": {
       "voice": "am_michael",
       "effect": "radio",
-      "text": "You're on The Night Desk. It's two forty-one. The lines are open.",
+      "text": "You're listening to The Night Desk on seven ninety. The lines are open until five.",
       "speed": 0.86
     },
     "host_2": {
       "voice": "am_michael",
       "effect": "radio",
-      "text": "Go ahead, caller. You're on the air.",
+      "text": "Tonight's subject is first cars. Go ahead, caller. You're on the air.",
       "speed": 0.86
     },
     "host_3": {
       "voice": "am_michael",
       "effect": "radio",
-      "text": "No, take your time. We have plenty.",
+      "text": "A Meridian, two-door. My uncle had one of those. The heater never worked.",
       "speed": 0.86
     },
     "host_4": {
       "voice": "am_michael",
       "effect": "radio",
-      "text": "Mm-hm. And how long have you been driving?",
+      "text": "How many miles did you put on it?",
       "speed": 0.86
     },
     "host_5": {
       "voice": "am_michael",
       "effect": "radio",
-      "text": "Well. That is a long time.",
+      "text": "That's a lot of miles for that engine.",
       "speed": 0.86
     },
     "host_6": {
       "voice": "am_michael",
       "effect": "radio",
-      "text": "I know that road. There's a rest stop on it. You can't miss it. People have tried.",
+      "text": "Thank you for calling. If you're driving tonight, there's fog around Exit seventy-two, so slow down.",
       "speed": 0.86
     },
     "host_7": {
       "voice": "am_michael",
       "effect": "radio",
-      "text": "Get yourself a coffee. Sit in the car a while. Nobody is waiting up.",
+      "text": "We'll take two more calls before the news. The number is on the back of the program guide.",
       "speed": 0.86
     },
     "host_8": {
       "voice": "am_michael",
       "effect": "radio",
-      "text": "We've lost the caller. That's all right. They're probably just going under a bridge.",
+      "text": "We've lost that caller. We'll try to get them back after the break.",
       "speed": 0.86
     },
     "host_9": {
       "voice": "am_michael",
       "effect": "radio",
-      "text": "If you're listening, and you're parked, I hope it's somewhere with a light on.",
+      "text": "A listener in Tern City writes that hers was a pickup, and that she still has it.",
       "speed": 0.86
     },
     "host_10": {
       "voice": "am_michael",
       "effect": "radio",
-      "text": "This next one is for whoever is at the pumps.",
+      "text": "Next we have twenty minutes of music. The calls will start again after that.",
       "speed": 0.86
     },
     "road_1": {
@@ -69,61 +69,61 @@
     "road_2": {
       "voice": "af_nicole",
       "effect": "radio",
-      "text": "Eastbound: wet. Clear to Exit seventy-two.",
+      "text": "Eastbound, wet pavement and fog. No delays.",
       "speed": 0.8
     },
     "road_3": {
       "voice": "af_nicole",
       "effect": "radio",
-      "text": "Westbound: wet. Clear to Exit seventy-two.",
+      "text": "Westbound, wet pavement and fog. No delays.",
       "speed": 0.8
     },
     "road_4": {
       "voice": "af_nicole",
       "effect": "radio",
-      "text": "Seven. Two. Seven. Two. Two. Seven.",
+      "text": "Bridge work near Tern City. One lane is open from ten at night to six in the morning.",
       "speed": 0.7
     },
     "road_5": {
       "voice": "af_nicole",
       "effect": "radio",
-      "text": "One vehicle, stopped, at the pumps. No delay.",
+      "text": "The truck scales at Pruitt are closed.",
       "speed": 0.8
     },
     "road_6": {
       "voice": "af_nicole",
       "effect": "radio",
-      "text": "One traveler, on foot. No delay.",
+      "text": "Chains are not required on any route.",
       "speed": 0.8
     },
     "road_7": {
       "voice": "af_nicole",
       "effect": "radio",
-      "text": "This report was recorded tomorrow.",
+      "text": "This report is updated every hour.",
       "speed": 0.8
     },
     "store_1": {
       "voice": "bm_george",
       "effect": "far",
-      "text": "Be right with you!",
+      "text": "I'll be right with you!",
       "speed": 1.0
     },
     "store_2": {
       "voice": "bm_george",
       "effect": "far",
-      "text": "Yep. Just a second.",
+      "text": "Just a minute, please.",
       "speed": 1.0
     },
     "store_3": {
       "voice": "bm_george",
       "effect": "far",
-      "text": "Nearly there. Help yourself to coffee.",
+      "text": "I'm on the telephone. Help yourself to coffee.",
       "speed": 1.0
     },
     "store_4": {
       "voice": "bm_george",
       "effect": "far",
-      "text": "You're next!",
+      "text": "I'll be out in a minute.",
       "speed": 1.0
     },
     "phone_time": {
@@ -135,61 +135,61 @@
     "phone_road": {
       "voice": "af_nicole",
       "effect": "phone",
-      "text": "The road is open. It goes both ways. Thank you for calling.",
+      "text": "All routes are open. Drive slowly in fog. Thank you for calling the road report.",
       "speed": 0.85
     },
     "phone_weather": {
       "voice": "af_nicole",
       "effect": "phone",
-      "text": "Tonight: night. Lows in the usual place. Fog on the road, clearing at the rest stop.",
+      "text": "Tonight, fog, with a low of forty-four degrees. Tomorrow, cloudy, with rain in the afternoon.",
       "speed": 0.85
     },
     "phone_pizza_1": {
       "voice": "am_michael",
       "effect": "phone",
-      "text": "Tern City Pizza. Exit seventy-two? Sure. We drove out there twice tonight. It keeps being us that's there.",
+      "text": "Tern City Pizza. We're closed right now. We open at eleven.",
       "speed": 0.95
     },
     "phone_pizza_2": {
       "voice": "am_michael",
       "effect": "phone",
-      "text": "Tern City Pizza. Your order's on its way. It's been on its way.",
+      "text": "Tern City Pizza. We don't deliver as far as Exit seventy-two. You can pick up after eleven.",
       "speed": 0.95
     },
     "phone_story_1": {
       "voice": "bf_emma",
       "effect": "phone",
-      "text": "Dial-a-Story. Once there was a driver who only meant to stop for a minute. The coffee was hot, and the lights were on. The end, for now.",
+      "text": "Dial-a-Story. A fox saw some grapes on a high vine. She jumped for them all morning and could not reach them. She went home and said they were sour.",
       "speed": 0.85
     },
     "phone_story_2": {
       "voice": "bf_emma",
       "effect": "phone",
-      "text": "Dial-a-Story. Once there was a moth who loved a lamp. The lamp was on all night, every night. They were very happy.",
+      "text": "Dial-a-Story. A crow found a jar with a little water in it. It dropped stones in the jar until the water rose, and then it drank.",
       "speed": 0.85
     },
     "phone_story_3": {
       "voice": "bf_emma",
       "effect": "phone",
-      "text": "Dial-a-Story. Once there was a road that got tired, and lay down in a circle. It slept beautifully.",
+      "text": "Dial-a-Story. A tortoise and a hare ran a race. The hare lay down to rest and fell asleep. The tortoise kept walking and won.",
       "speed": 0.85
     },
     "phone_204": {
       "voice": "af_heart",
       "effect": "phone",
-      "text": "Hello? No, I'm just next door. You can knock, if you like. I'll turn the television down.",
+      "text": "Hello? No, this is two oh four. You want the office. That's seven two oh one.",
       "speed": 0.88
     },
     "phone_wrong": {
       "voice": "af_nicole",
       "effect": "phone",
-      "text": "The number you have dialed is a good number, but nobody lives there.",
+      "text": "The number you have dialed is not in service. Please check the number and dial again.",
       "speed": 0.88
     },
     "tv_signoff": {
       "voice": "am_michael",
       "effect": "tape",
-      "text": "This concludes our broadcast day. We will resume in the morning. Until then, this is a picture of some colors.",
+      "text": "This concludes our broadcast day. We will be back on the air at six o'clock.",
       "speed": 0.86
     }
   }

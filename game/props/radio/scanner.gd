@@ -2,7 +2,6 @@ extends Prop
 ## A desk scanner. One knob picks a channel and the other sets the squelch: too
 ## low and it hisses, too high and the faint channels are cut off.
 
-const NEWSROOM := 5
 const NOISE := 0.3
 const FACE := 0.125
 const HINT := "[A] [D]  Channel      [W] [S]  Squelch      [Space]  On and off"
@@ -20,7 +19,6 @@ var _needle: Node3D
 var _name: Label3D
 var _lamps: Array[MeshInstance3D] = []
 var _next: Array[int] = [0, 0, 0, 0, 0, 0]
-var _told: Array[String] = []
 var _wait := 1.0
 
 
@@ -88,8 +86,6 @@ func set_squelch(amount: float) -> void:
 
 ## The voice line the channel would say next.
 func next_line() -> String:
-	if channel == NEWSROOM:
-		return "radio_news/room_" + _look_around()
 	var lines: Array = RadioNews.data().channels[channel].lines
 	return String(lines[_next[channel] % lines.size()])
 
@@ -137,27 +133,8 @@ func _process(delta: float) -> void:
 		_next[channel] += 1
 		_voice.volume_db = lerpf(-12.0, -2.0, clampf(strength() * 1.8, 0.0, 1.0))
 		_voice.speak(line)
-	else: # Something is there. The needle knows.
+	else: # The needle moves even when the squelch hides the voice.
 		_needle.rotation.z = lerpf(0.8, -0.8, strength() * 1.5)
-
-
-## What there is to say about this room: anything new first, then the last remark.
-func _look_around() -> String:
-	var seen: Array[String] = ["alone"]
-	if Hands.carried(self) != null:
-		seen.append("carry")
-	for thing: Node in get_tree().get_nodes_in_group(RadioNews.WATCHED):
-		var key: String = thing.call(&"room_says")
-		if not key.is_empty() and key not in seen:
-			seen.append(key)
-	if "blinds" not in seen:
-		seen.append("bright")
-	for key: String in seen:
-		if key not in _told:
-			_told.append(key)
-			return key
-	_told.clear()
-	return "end"
 
 
 func _refresh() -> void:

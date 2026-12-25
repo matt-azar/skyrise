@@ -2,19 +2,19 @@
   "fold": {
     "name": "folding notes", "style": "note", "size": [0.12, 0.12],
     "pages": [[
-      { "hand": "Dart for distance. Glider for patience. The stunt fold is only for showing off.", "points": 54 },
+      { "hand": "The dart goes farthest. The glider stays up longest. The stunt fold turns in the air.", "points": 54 },
       { "gap": 8 },
-      { "hand": "Ivy holds the record. I walked down and measured it twice.", "points": 54 }
+      { "hand": "The distance to beat is on the card. I measured it twice.", "points": 54 }
     ]]
   },
   "watering": {
     "name": "watering list", "style": "letter", "size": [0.15, 0.2],
     "pages": [[
       { "title": "Water" }, { "line": true },
-      { "hand": "Ferns, every day. They complain.", "points": 46 },
-      { "hand": "Orchid, when the bud is shut and you have given up on it.", "points": 46 },
-      { "hand": "Lemon, a little. It wants to be a tree by itself.", "points": 46 },
-      { "hand": "Ivy, Thursdays. I forgot one Thursday. Only one.", "points": 46 },
+      { "hand": "Ferns, every day.", "points": 46 },
+      { "hand": "Orchid, whenever the buds are shut.", "points": 46 },
+      { "hand": "Lemon seedling, a little every other day.", "points": 46 },
+      { "hand": "English ivy, on Thursdays.", "points": 46 },
       { "gap": 10 }, { "small": "A.V." }
     ]]
   },
@@ -22,25 +22,25 @@
     "name": "morning paper", "style": "newspaper", "size": [0.27, 0.36],
     "pages": [[
       { "title": "THE MORNING LANTERN", "center": true, "points": 40 }, { "line": true },
-      { "title": "CITY SLEEPS WELL, SAYS CITY", "points": 32 },
-      { "text": "Fewer lamps were lit last night than on any night since the count began. The power company calls this thrift. Nobody else could be reached." },
+      { "title": "FEWER LIGHTS LAST NIGHT", "points": 32 },
+      { "text": "Fewer lamps were lit last night than on any night since the count began. The power company found no fault in its lines." },
       { "gap": 6 },
-      { "title": "Weather", "points": 28 }, { "text": "Blue, clearing to blue. Light wind on the upper floors." },
+      { "title": "Weather", "points": 28 }, { "text": "Clear all day. Light wind on the upper floors." },
       { "gap": 6 },
       { "title": "Society", "points": 28 }, { "text": "A. Voss, of the tower, will give a small dinner on Thursday. Two are expected." },
       { "gap": 6 },
-      { "hand": "Table for two. 9:40. Do NOT be early.", "points": 40 }
+      { "hand": "Dinner at 9:40.", "points": 40 }
     ]]
   },
   "sitting": {
     "name": "studio notebook", "style": "letter", "size": [0.16, 0.22],
     "pages": [[
       { "title": "Sittings" }, { "line": true },
-      { "hand": "No. 29. The chair, north light. Good.", "points": 46 },
-      { "hand": "No. 30. The chair again. Moved a little to the left by itself. Asked it not to.", "points": 46 },
-      { "hand": "No. 31. Kept very still for me, all evening. I have the shoulders right at last.", "points": 46 },
+      { "hand": "No. 29. The chair, in north light.", "points": 46 },
+      { "hand": "No. 30. The chair again. It had been moved to the left, so I moved it back.", "points": 46 },
+      { "hand": "No. 31. Worked all evening. I have the shoulders right at last.", "points": 46 },
       { "gap": 10 },
-      { "hand": "Blue first. Then the towers. Put the windows in last, and only the ones that are really there.", "points": 46 }
+      { "hand": "Paint the blue first and then the towers. Put the windows in last.", "points": 46 }
     ]]
   }
 }

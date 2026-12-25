@@ -73,7 +73,6 @@ func test_safe_opens_and_remembers() -> void:
 	var again := _prop("wall_safe")
 	again.call(&"restore", saved)
 	check(again.get(&"door_open") and again.get(&"picture_open"), "the safe forgot it was open")
-	equal(again.get(&"_punched"), safe.get(&"_punched"), "the time card")
 
 
 func test_cradle_passes_knocks_on() -> void:
@@ -143,7 +142,7 @@ func test_globe_and_words() -> void:
 		equal(Office80Globe.place(spot[0], spot[1]), spot[2], "place at %s, %s" % [spot[0], spot[1]])
 	var data := Office80Brandt.data()
 	check((data.cards as Array).size() >= 40 and (data.answers as Array).size() >= 20 and (data.days as Array).size() == 31, "something is missing")
-	var sheets: Array[Dictionary] = [preload("res://game/props/office80/wall_safe.gd").time_card("WED DEC 23|12:59 PM")]
+	var sheets: Array[Dictionary] = [preload("res://game/props/office80/wall_safe.gd").time_card()]
 	for sheet: Dictionary in sheets:
 		var page := DocumentPage.new(sheet, 0)
 		add_child(page)

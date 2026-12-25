@@ -13,7 +13,7 @@ func test_security_gate_book_keys_and_bell() -> void:
 	check((book.get(&"signed_at") as Array).is_empty(), "the book was not cleared")
 	book.call(&"restore", state)
 	equal((book.get(&"signed_at") as Array).size(), 1, "names after loading")
-	check(str((book.get_node(^"Book") as Document).data).contains("IVY"), "only one visitor signed")
+	check(str((book.get_node(^"Book") as Document).data).contains("You"), "the player's name is missing")
 
 	await _walk_to(Vector3(3.4, 0.02, 1.95))
 	var keys := _prop("GateKeys")

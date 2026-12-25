@@ -19,9 +19,8 @@ const PRESETS: Array[Dictionary] = [
 	{"title": "Weather", "levels": [0.2, 0.15, 0.3, 0.45, 1.0, 0.2], "tint": 4, "corner": false, "seconds": 2.0},
 	{"title": "Interview", "levels": [0.85, 0.6, 0.25, 0.35, 0.15, 0.45], "tint": 2, "corner": true, "seconds": 3.0},
 	{"title": "Blackout", "levels": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "tint": -1, "corner": false, "seconds": 0.8},
-	{"title": "Six O'Clock", "levels": [0.4, 0.2, 1.0, 1.0, 0.1, 0.0], "tint": 1, "corner": false, "seconds": 11.0},
+	{"title": "After Air", "levels": [0.4, 0.2, 1.0, 1.0, 0.1, 0.0], "tint": 1, "corner": false, "seconds": 4.0},
 ]
-const SIX := 4
 const CHAIR := Vector3(17.95, 1.2, 9.3)
 const PIPE := 7.0 # Metres above the studio floor.
 ## The real lights: energy at full, half-angle, range, and where each hangs and
@@ -160,10 +159,8 @@ func use_preset(which: int) -> void:
 	corner = chosen.corner
 	preset = which
 	_settled = false
-	sound("tv_dimmer", at_floor(Vector3(6, 5.5, 8)), -14.0, 0.8 if which == SIX else 1.0)
+	sound("tv_dimmer", at_floor(Vector3(6, 5.5, 8)), -14.0)
 	changed.emit()
-	if which == SIX:
-		_find_the_chair()
 
 
 ## Moves one fader by hand. `group` may also be "master".
@@ -204,16 +201,6 @@ func brightness(group: StringName) -> float:
 ## A place given from the studio's floor, in the rig's own space.
 func at_floor(place: Vector3) -> Vector3:
 	return place - Vector3(position.x, 4.0, position.z)
-
-
-## Six o'clock comes, and the follow spot turns to the news desk with nobody
-## behind it.
-func _find_the_chair() -> void:
-	await get_tree().create_timer(PRESETS[SIX].seconds - 2.0, false).timeout
-	if preset != SIX:
-		return
-	for lamp_prop: Node in get_tree().get_nodes_in_group(&"tv_follow_spot"):
-		(lamp_prop as AimLamp).find(to_global(at_floor(CHAIR)))
 
 
 func _process(delta: float) -> void:

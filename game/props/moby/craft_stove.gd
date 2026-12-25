@@ -62,7 +62,7 @@ func _ready() -> void:
 	handle("Take a biscuit", Vector3(0.36, 0.22, 0.36), BISCUIT, _take_biscuit)
 	handle("Warm your hands", Vector3(0.6, 0.3, 0.15), Vector3(0.35, 0.5, 0.45), func(_player: Player) -> void:
 		sound("moby_craft_dull", Vector3(0.35, 0.5, 0.4), -14.0, 1.4)
-		Captions.say(self, "Black iron, warm as a horse. The whole ship leans this way in cold weather."))
+		Captions.say(self, "The stove is warm."))
 	_steams = [MobyCraft.steam(self, KETTLE + Vector3(0.17, 0.2, 0), 0.35, 0.8, 0.3), MobyCraft.steam(self, SOUP + Vector3(0, 0.02, 0), 0.4, 0.7, 0.16), MobyCraft.steam(self, POT + Vector3(0, 0.24, 0), 0.16, 0.4, 0.09)]
 	_sing = loop("loop_moby_craft_kettle", KETTLE, -12.0, 10.0)
 	_fire = loop("loop_moby_craft_fire", Vector3(-0.4, 0.5, 0.2), -17.0, 9.0)
@@ -147,9 +147,9 @@ func _use_kettle(_player: Player) -> void:
 		_on_fire = true
 		sound("moby_craft_door", KETTLE, -14.0, 1.6)
 		_sing.play()
-		Captions.say(self, "On the hot side. It won't be long.", 2.5)
+		Captions.say(self, "The kettle is on the hot side of the stove.", 2.5)
 	elif boil < 1.0:
-		Captions.say(self, "Not yet. It is only singing.", 2.0)
+		Captions.say(self, "The kettle is not boiling yet.", 2.0)
 	else:
 		_on_fire = false
 		boil = 0.4
@@ -162,13 +162,13 @@ func _use_kettle(_player: Player) -> void:
 		tween.tween_interval(1.1)
 		tween.tween_property(_kettle, "position", KETTLE, 0.4)
 		tween.parallel().tween_property(_kettle, "rotation:z", 0.0, 0.3)
-		Captions.say(self, "Poured on the grounds. Four mugs, if nobody is greedy.", 3.0)
+		Captions.say(self, "The coffee is made. There are four mugs in the pot.", 3.0)
 	_show()
 
 
 func _use_pot(player: Player) -> void:
 	if cups <= 0:
-		Captions.say(self, "Nothing but grounds. Boil the kettle.")
+		Captions.say(self, "There are only grounds in the pot. Boil the kettle first.")
 		return
 	cups -= 1
 	sound("moby_craft_pour", POT, -9.0, 1.4)
@@ -187,7 +187,7 @@ static func coffee() -> Held:
 	made.add_child(drink)
 	return MobyCraft.eaten(made, "Drink", 4, "moby_craft_sip", func(left: int) -> void:
 		drink.position.y = 0.012 + 0.0165 * left
-		drink.visible = left > 0, "Hot, black, and gritty at the bottom. It would hold a spoon upright.")
+		drink.visible = left > 0, "The coffee is strong, with grounds at the bottom.")
 
 
 func _use_lid(_player: Player, which: int) -> void:
@@ -197,7 +197,7 @@ func _use_lid(_player: Player, which: int) -> void:
 	else:
 		duff_open = open
 		if open:
-			Captions.say(self, "Plum duff, boiling in its cloth. It is for Sunday, and it is not Sunday.", 3.5)
+			Captions.say(self, "Plum duff, boiling in its cloth for Sunday.", 3.5)
 	sound("moby_craft_lid", SOUP if which == 0 else DUFF, -6.0, 1.0 if open else 0.85)
 	create_tween().tween_property(_lids[which], "rotation:x", -1.45 if open else 0.0, 0.35).set_trans(Tween.TRANS_SINE)
 	_show(false)
@@ -215,7 +215,7 @@ func _take_soup(player: Player) -> void:
 	Hands.of(player).take(MobyCraft.eaten(made, "Eat", 4, "moby_craft_sip", func(left: int) -> void:
 		soup.position.y = 0.01 + 0.007 * left
 		soup.scale = Vector3(0.68 + 0.08 * left, 1, 0.68 + 0.08 * left)
-		soup.visible = left > 0, "Thick enough to caulk with. It is very good."))
+		soup.visible = left > 0, "The pea soup is thick and salty."))
 
 
 func _take_biscuit(player: Player) -> void:
@@ -223,7 +223,7 @@ func _take_biscuit(player: Player) -> void:
 	Hands.of(player).take(biscuit())
 
 
-## Hard bread. It gets knocked on before the first bite, so that whatever lives there can move out.
+## Hard bread. It gets knocked on before the first bite, to get the weevils out.
 static func biscuit() -> Held:
 	var bread := BowlingAssembly.new()
 	bread.lathe([Vector2(0, 0), Vector2(0.046, 0), Vector2(0.05, 0.006), Vector2(0.047, 0.016), Vector2(0, 0.018)], Vector3.ZERO, "#b79a68 r0.9", Vector3.ZERO, 20)
@@ -236,9 +236,9 @@ static func biscuit() -> Held:
 	made.data["gone"] = true
 	made.on_use = func(player: Player) -> void:
 		Sounds.play(player.camera, "moby_craft_knock", Vector3(0.1, -0.15, -0.36), -8.0, 1.7)
-		Captions.say(player, "Knock, knock. Whoever lived there has been asked to leave.", 3.0)
+		Captions.say(player, "A weevil falls out.", 3.0)
 		var body := made.get_node(^"Body") as Node3D
-		MobyCraft.eaten(made, "Bite", 4, "moby_craft_crunch", func(left: int) -> void: body.scale = Vector3(0.35 + 0.16 * left, 1, 1), "Baked in Nantucket, some time ago.")
+		MobyCraft.eaten(made, "Bite", 4, "moby_craft_crunch", func(left: int) -> void: body.scale = Vector3(0.35 + 0.16 * left, 1, 1), "It was dry and hard.")
 		Hands.of(player).describe()
 	return made
 

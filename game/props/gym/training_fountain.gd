@@ -33,12 +33,12 @@ func _use(player: Player) -> void:
 		held.data["water"] = 1.0
 		held.data["filled"] = true
 		Hands.of(player).describe()
-		Captions.say(self, "Filled to the top.")
+		Captions.say(self, "It is full.")
 		return
 	fact("gym_fountain")
 	await get_tree().create_timer(0.7, false).timeout
 	Sounds.play(player.camera, "slurp", Vector3(0, -0.1, -0.1), -14.0, 1.2)
-	Captions.say(self, "Cold enough to hurt your teeth. Perfect.", 2.4)
+	Captions.say(self, "The water is very cold.", 2.4)
 
 
 func _process(delta: float) -> void:

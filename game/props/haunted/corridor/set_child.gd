@@ -1,15 +1,13 @@
 extends HauntedProp
-## A child's room. Nobody has said whose.
+## A child's room.
 
 const NOTES: Array[float] = [1.0, 1.122, 1.26, 1.335, 1.498, 1.682]
 const PAINTS: Array[String] = ["#b8433a r0.4", "#d87a2a r0.4", "#d8a83a r0.4", "#4a8a5a r0.4", "#3f6aa0 r0.4", "#7a4a8a r0.4"]
-const TUNE: Array[int] = [2, 1, 0, 1, 2, 2, 2]
 
 var _light: OmniLight3D
 var _stars: Array[Label3D] = []
 var _switch: Interactable
 var _bars: Array[MeshInstance3D] = []
-var _played: Array[int] = []
 var _line: Label3D
 
 
@@ -30,7 +28,7 @@ func _ready() -> void:
 	crayon.albedo_texture = load("res://art/textures/haunted_corridor/crayon.jpg") as Texture2D
 	drawing.material = crayon
 	part(drawing, Vector3(1.0, 1.35, -4.125)).rotation.z = 0.04
-	handle("Look at the drawing", Vector3(0.34, 0.42, 0.05), Vector3(1.0, 1.35, -4.1), func(_player: Player) -> void: Captions.say(self, "There is a house in the middle of the tower. Somebody is waving from it."))
+	handle("Look at the drawing", Vector3(0.34, 0.42, 0.05), Vector3(1.0, 1.35, -4.1), func(_player: Player) -> void: Captions.say(self, "It is a drawing of a tower, with a house in the middle of it."))
 	# A moon to sleep by.
 	_light = lamp(Vector3(-0.6, 1.5, -3.6), Color("#ffd9a0"), 1.0, 5.5)
 	lathe([Vector2(0, -0.13), Vector2(0.08, -0.1), Vector2(0.13, 0), Vector2(0.08, 0.1), Vector2(0, 0.13)], Vector3(-0.6, 1.5, -4.08), "#ffe6b0 g1.6")
@@ -52,8 +50,7 @@ func _ready() -> void:
 	_line.rotation.y = PI
 	handle("Stand against the wall", Vector3(0.2, 1.9, 0.08), Vector3(-1.1, 1.0, -0.24), func(_player: Player) -> void:
 		sound("hotel_scribble", Vector3(-1.1, 1.7, -0.3), -10.0)
-		_line.text = "- today"
-		Captions.say(self, "There is a mark at exactly your height already. It says today."))
+		_line.text = "- today")
 	Blocks.light_from_probes(self)
 
 
@@ -62,20 +59,6 @@ func play(i: int) -> void:
 	var tween := create_tween()
 	tween.tween_property(_bars[i], "position:y", 0.504, 0.04)
 	tween.tween_property(_bars[i], "position:y", 0.51, 0.08)
-	_played.append(i)
-	if _played.size() >= 3 and _played.slice(-3) == ([2, 1, 0] as Array[int]):
-		_played.clear()
-		_answer()
-
-
-## Somebody under the bed knows the rest.
-func _answer() -> void:
-	await get_tree().create_timer(1.1, false).timeout
-	for note: int in TUNE.slice(3):
-		if not is_visible_in_tree():
-			return
-		sound("greenhouse_plink", Vector3(-1.7, 0.1, -3.0), -9.0, NOTES[note] / 2.0)
-		await get_tree().create_timer(0.36, false).timeout
 
 
 func _moon(on: bool) -> void:

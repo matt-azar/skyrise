@@ -1,13 +1,13 @@
 class_name HauntedStudyCase
 extends Prop
-## A case of books. Some can be read, and some push themselves out when they
-## think of something. Its frame comes from data.
+## A case of books. Some can be read. Now and then one is found standing out
+## from the shelf. Its frame comes from data.
 
 const Shelves := preload("res://game/props/penthouse/library_shelves.gd")
 const OUT := 0.085
 
 @export var number := 1
-## Books that move by themselves: [title, row, middle, color].
+## Books that can stand out from the shelf: [title, row, middle, color].
 @export var slips: Array = []
 ## Books to read: [document, title, row, middle, color].
 @export var reads: Array = []
@@ -37,7 +37,7 @@ func _ready() -> void:
 		add_child(reader)
 	for i: int in slips.size():
 		_add_slip(slips[i], i)
-	_wait = randf_range(6.0, 40.0)
+	_wait = randf_range(200.0, 900.0)
 	set_process(not _books.is_empty())
 
 
@@ -53,11 +53,12 @@ func is_out(i: int) -> bool:
 	return _books[i].position.z > _home[i] + 0.01
 
 
-## Pushes a book out by itself, or lets it back.
+## Stands a book out from the shelf, or puts it back.
 func slip(i: int, out: bool) -> void:
 	if is_out(i) == out:
 		return
-	Sounds.play(_books[i], "haunted_study_slide", Vector3.ZERO, -14.0, randf_range(0.85, 1.1))
+	if not out:
+		Sounds.play(_books[i], "haunted_study_slide", Vector3.ZERO, -14.0, randf_range(0.85, 1.1))
 	create_tween().tween_property(_books[i], ^"position:z", _home[i] + (OUT if out else 0.0), 1.3 if out else 0.35).set_trans(Tween.TRANS_SINE)
 	_handles[i].prompt = ("Push \"%s\" back" if out else "Tilt \"%s\"") % slips[i][0]
 
@@ -66,10 +67,6 @@ func _touch(i: int) -> void:
 	var book := _books[i]
 	if is_out(i):
 		slip(i, false)
-		if randf() < 0.35 and HauntedStudy.may_startle(self): # It had not finished.
-			await get_tree().create_timer(1.1, false).timeout
-			if is_inside_tree():
-				slip(i, true)
 		return
 	if not is_zero_approx(book.rotation.x):
 		return
@@ -84,6 +81,7 @@ func _process(delta: float) -> void:
 	_wait -= delta
 	if _wait > 0.0:
 		return
-	_wait = randf_range(24.0, 70.0)
-	if HauntedStudy.is_near(self, 7.5) and HauntedStudy.may_startle(self):
+	_wait = 5.0
+	if HauntedStudy.may_startle(self) and not HauntedStudy.is_watched(self, global_position + Vector3.UP * 1.2):
+		_wait = randf_range(400.0, 1200.0)
 		slip(randi() % _books.size(), true)

@@ -28,7 +28,7 @@ func _ready() -> void:
 		create_tween().tween_property(_spinner, "rotation:y", _spinner.rotation.y + PI / 2.0, 0.7).set_trans(Tween.TRANS_SINE)
 		sound("museum_ratchet", Vector3(0, 1, 0), -14.0)
 		if Hands.has(self, Disposable.ID):
-			Captions.say(self, "You have one. Twelve pictures, no more.")
+			Captions.say(self, "You already have one.")
 			return
 		Hands.of(player).take(Disposable.make())
-		Captions.say(self, "Twelve pictures. Take it anywhere. Bring it back full."))
+		Captions.say(self, "It holds twelve pictures. Bring it back here to have them printed."))

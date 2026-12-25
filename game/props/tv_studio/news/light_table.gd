@@ -1,12 +1,12 @@
 extends Prop
 ## A light table with eight frames of news film on it and a loupe. Each frame is
-## a little closer to the same window.
+## a little closer to one window.
 
 const FRAMES := 8
 const TOP := 0.915
 const NOTES: Array[String] = [
-	"Roll 45, frame 1. The skyline at dusk.", "Frame 2. One window on.", "Frame 3. The lens is getting closer.", "Frame 4. The camera, the log says, never moved.",
-	"Frame 5. A desk. A lamp.", "Frame 6. A typewriter, and a chair pushed back.", "Frame 7. Someone has only just stood up.", "Frame 8. The lamp again. Still on.",
+	"Roll 45, frame 1. Skyline at dusk.", "Frame 2. The same, one window lit.", "Frame 3. Zoom.", "Frame 4. Zoom.",
+	"Frame 5. An office desk and lamp.", "Frame 6. A typewriter.", "Frame 7. A desk chair.", "Frame 8. The desk lamp.",
 ]
 
 var frame := 0

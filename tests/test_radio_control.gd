@@ -77,7 +77,7 @@ func test_records_play_stop_and_turn_backward() -> void:
 	equal(deck.get(&"slug"), "bossa_empty_pool", "restored on deck B")
 
 
-func test_a_full_hour_is_signed() -> void:
+func test_a_full_hour_is_counted() -> void:
 	await _arrive()
 	var player := game.player
 	var air := RadioAir.on(player)
@@ -103,7 +103,7 @@ func test_a_full_hour_is_signed() -> void:
 		air.aired.emit(StringName(thing[0]), thing[1])
 	equal(log_board.get(&"hours"), 1, "hours finished")
 	equal(log_board.get(&"clean"), 1, "clean hours")
-	await wait_until(func() -> bool: return Facts.has("radio.hours"), 13.0, "somebody to sign it")
+	check(Facts.has("radio.hours"), "the finished hour was not noted")
 
 
 func test_small_things_of_the_control_room() -> void:

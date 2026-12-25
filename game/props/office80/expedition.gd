@@ -117,9 +117,8 @@ const FREE := ["inventory", "score", "hint", "help", "save", "undo", "quit", "re
 static var _world: Dictionary = {}
 static var _phrases: Dictionary[String, String] = {}
 
-## Facts about the real player that the story may borrow: "glow" (the color of
-## the screen), "name", "minutes", "floor" and "carrying".
-var context: Dictionary = {"glow": "amber", "floor": 26, "name": "YOU", "minutes": 0, "carrying": ""}
+## What the story knows about the player: "name", as typed at the logon.
+var context: Dictionary = {"name": "YOU"}
 var room := ""
 var turns := 0
 var won := false
@@ -157,7 +156,7 @@ func _init() -> void:
 func start() -> String:
 	_reset()
 	_out.clear()
-	_say(String(_world.title) + "\nA story in one building. (HELP explains.)")
+	_say(String(_world.title) + "\nA text adventure. (HELP explains.)")
 	_say(_world.intro)
 	_describe_room(true)
 	return _printed()
@@ -166,9 +165,9 @@ func start() -> String:
 ## Where things stand, for somebody coming back.
 func resume() -> String:
 	_out.clear()
-	_say("%s\nYou left this game running. It waited." % _world.title)
+	_say("%s\nYour game was kept." % _world.title)
 	if won:
-		_say("You have already been present. Type RESTART to be present again.")
+		_say("You have finished the game. Type RESTART to play again.")
 	else:
 		_describe_room(true)
 	return _printed()
@@ -195,17 +194,17 @@ func command(line: String) -> String:
 	wants_out = false
 	var clean := _clean(line)
 	if clean.is_empty():
-		_say(_pick(["Take your time.", "Yes?", "You say nothing. It is noted."]))
+		_say("Type a command.")
 		return _printed()
 	if _asked_restart:
 		_asked_restart = false
 		if clean in ["y", "yes", "restart"]:
 			return start()
-		_say("Then we go on.")
+		_say("The game goes on.")
 		return _printed()
 	var parts := _split(clean)
 	if parts.is_empty():
-		_say("A pause. It is noted.")
+		_say("Type a command.")
 	for part: String in parts:
 		_one(part)
 		if won or wants_out or _asked_restart:
@@ -323,7 +322,7 @@ func _one(line: String) -> void:
 	while not words.is_empty() and (words[0] in ["please", "now", "then", "and", "just"] or (words[0] == "i" and words.size() > 1)):
 		words.remove_at(0)
 	if words.is_empty():
-		_say("Manners noted. And?")
+		_say("Type a command.")
 		return
 	if not _question.is_empty():
 		var gap := _question
@@ -336,7 +335,7 @@ func _one(line: String) -> void:
 	var text := " ".join(words)
 	if text in ["again", "g"]:
 		if _last_line.is_empty():
-			_say("You have not done anything yet. It has been a quiet evening.")
+			_say("There is nothing to repeat.")
 			return
 		text = _last_line
 		words = text.split(" ", false)
@@ -405,7 +404,7 @@ func _act(verb: String, typed: String, rest: PackedStringArray) -> void:
 		_free(verb)
 		return
 	if verb == "wait":
-		_say(_pick(["Time passes. The clocks do not mention it.", "You wait. Something in the ceiling waits too.", "A minute goes by. It is 5:06."]))
+		_say(_pick(["You wait for a minute.", "Time passes.", "A minute goes by."]))
 		_tick()
 		return
 	if verb == "look":
@@ -415,11 +414,11 @@ func _act(verb: String, typed: String, rest: PackedStringArray) -> void:
 			return
 		first = second if first.is_empty() else first
 		if first.size() == 1 and DIRECTIONS.has(first[0]):
-			_say("You look that way. It looks much like the way it was described.")
+			_say("You see nothing new that way.")
 			return
 		verb = "examine"
 	if verb == "who" and rest.has("ivy") or typed == "who is ivy":
-		_say("Everyone asks. Nobody minds.")
+		_say("Ivy is the temp who works the switchboard this evening.")
 		return
 	# Verbs that take words, not things.
 	var tail := " ".join(rest)
@@ -449,7 +448,7 @@ func _act(verb: String, typed: String, rest: PackedStringArray) -> void:
 		_dial(second)
 		return
 	if verb == "push" and room == "car":
-		_say("There are buttons for every floor but one. Where 27 should be there is a small round hole, plugged with a cork.")
+		_say("There are buttons for every floor up to 26. The doors have to stay open until you come back.")
 		_tick()
 		return
 	if verb == "talk" and first.is_empty():
@@ -511,7 +510,7 @@ func _things(words: PackedStringArray, verb: String, gap: String, other: String)
 	var found: Array[String] = []
 	if words[0] in EVERYTHING:
 		if verb not in ["take", "drop", "put"]:
-			_say("One thing at a time. The forms only have room for one.")
+			_say("One thing at a time, please.")
 			return found
 		var but := PackedStringArray()
 		for skip: String in ["except", "but"]:
@@ -530,7 +529,7 @@ func _things(words: PackedStringArray, verb: String, gap: String, other: String)
 				continue
 			found.append(id)
 		if found.is_empty():
-			_say("There is nothing here worth carrying." if verb == "take" else "You are carrying nothing.")
+			_say("There is nothing here that you can take." if verb == "take" else "You are carrying nothing.")
 		return found
 	for part: String in " ".join(words).split(" and ", false):
 		var id := _resolve(part.split(" ", false), verb, gap)
@@ -549,9 +548,7 @@ func _resolve(words: PackedStringArray, verb: String, gap: String, is_second := 
 		_say("I am not sure what you mean by '%s'." % words[0])
 		return ""
 	if words.size() == 1 and words[0] in ["me", "myself", "self", "you", "yourself"]:
-		if room == "end":
-			return "person"
-		_say(_pick(["You are as good-looking as the light allows.", "You are present. That is the main thing."]))
+		_say("You are {name}.")
 		return ""
 	var found := _matches(words, _scope())
 	if found.size() > 1:
@@ -570,14 +567,14 @@ func _resolve(words: PackedStringArray, verb: String, gap: String, is_second := 
 			_question = gap.replace("%s", "%s " + " ".join(words))
 		return ""
 	if not _lit():
-		_say("It is too dark to see any such thing.")
+		_say("It is too dark to see that.")
 	elif not _matches(words, _all_ids()).is_empty():
 		_say("You see no %s here." % " ".join(words))
 	else:
 		_say(_pick([
 			"You see no %s here.",
-			"There is no %s. You check twice, because of the job.",
-			"If there is a '%s' here, it has not been filed.",
+			"There is no %s here.",
+			"You can't see any '%s'.",
 		]) % " ".join(words).left(30))
 	return ""
 
@@ -648,15 +645,13 @@ func _obvious(verb: String) -> PackedStringArray:
 
 func _not_understood(words: PackedStringArray) -> void:
 	if not _matches(words, _scope()).is_empty():
-		_say("The %s. Yes. What about it? Try starting with a verb." % " ".join(_bare(words)))
+		_say("What do you want to do with the %s? Start with a verb." % " ".join(_bare(words)))
 	elif _digits(" ".join(words)).size() == 3 and room == "brandt":
 		_dial(words)
 	else:
 		_say(_pick([
-			"I don't know how to '%s'. It was not covered in training.",
-			"'%s' is not in the manual. The manual is not in the building.",
-			"The word '%s' has been forwarded to Claims.",
-			"I'm sorry. '%s' is not something people do here.",
+			"I don't know how to '%s'.",
+			"I don't know the word '%s'.",
 		]) % words[0].left(24))
 
 
@@ -752,10 +747,7 @@ func _say(text: String) -> void:
 
 func _printed() -> String:
 	var text := "\n\n".join(_out)
-	var minutes := int(context.get("minutes", 0))
-	text = text.replace("{glow}", String(context.get("glow", "amber"))).replace("{name}", String(context.get("name", "YOU")))
-	text = text.replace("{floor}", str(int(context.get("floor", 26))))
-	return text.replace("{minutes}", "a little while" if minutes < 2 else "%d minutes" % minutes)
+	return text.replace("{name}", String(context.get("name", "YOU")))
 
 
 func _pick(answers: Array) -> String:
@@ -765,7 +757,7 @@ func _pick(answers: Array) -> String:
 
 func _describe_room(full: bool) -> void:
 	if not _lit():
-		_say("Darkness\nIt is very dark. There is something in here with you. It may only be shelves. It may only be stairs.")
+		_say("Darkness\nIt is too dark to see. You need a light.")
 		return
 	var place: Dictionary = _world.rooms[room]
 	var text := String(place.name)
@@ -796,7 +788,7 @@ func _describe_room(full: bool) -> void:
 	if room == "stacks":
 		_say("Aisle %d stands open to the north." % int(_flags.aisle))
 	elif room == "hall" and _flags.get("buzzed", false):
-		_say("The light on the steel door is green, and it stands open.")
+		_say("The steel door is open.")
 
 
 func _earn(id: String) -> void:
@@ -814,14 +806,6 @@ func _tick() -> void:
 		_flags["tube"] = int(_flags.tube) - 1
 		if int(_flags.tube) == 0:
 			_tube_returns()
-	if won:
-		return
-	var told := int(_flags.get("unease", 0))
-	var lines: Array = _world.unease
-	if told < lines.size() and score() >= int(lines[told][0]) and turns >= int(_flags.get("quiet_until", 0)):
-		_say(lines[told][1])
-		_flags["unease"] = told + 1
-		_flags["quiet_until"] = turns + 6
 
 
 func _tube_returns() -> void:
@@ -832,21 +816,21 @@ func _tube_returns() -> void:
 		_places["crank"] = "canister"
 	_flags["reply"] = asked
 	if room == "reception":
-		_say("THUMP. The canister is back. It is a good deal heavier." if asked == POLICY and _places["crank"] == "canister" \
-				else "THUMP. The canister is back, with the slip in it.")
+		_say("The canister has come back down the tube. There is something heavy in it." if asked == POLICY and _places["crank"] == "canister" \
+				else "The canister has come back down the tube with the slip in it.")
 	else:
-		_say("Far away, toward reception, something goes THUMP.")
+		_say("You hear a canister land in the tube at reception.")
 
 
 func _undo() -> void:
 	if _before.is_empty():
-		_say("There is nothing to take back. Would that were always so.")
+		_say("There is nothing to undo.")
 		return
 	var spent := _commands
 	restore(_before)
 	_commands = spent
 	_before = {}
-	_say("Very well. That did not happen.")
+	_say("That did not happen.")
 	_describe_room(false)
 
 
@@ -855,7 +839,7 @@ func _free(verb: String) -> void:
 		"inventory":
 			var mine := _contents(HELD)
 			if mine.is_empty():
-				_say("You are carrying nothing. It suits you.")
+				_say("You are carrying nothing.")
 				return
 			var lines := PackedStringArray(["You are carrying:"])
 			for id: String in _places:
@@ -868,13 +852,13 @@ func _free(verb: String) -> void:
 		"help":
 			_say("Type short orders, such as OPEN DRAWER, TAKE ALL or PUT SLIP IN CANISTER.")
 			_say("Go places with N, S, E, W, U and D. L looks around, X looks at a thing, I lists what you have, and Z waits. ASK OPERATOR ABOUT anything. AGAIN repeats and UNDO takes back.")
-			_say("HINT gives a small hint, then a larger one. SCORE, RESTART and QUIT do what they say. The game keeps your place by itself. You can't lose. Nobody has left early yet.")
+			_say("HINT gives a small hint, then a larger one. SCORE shows your points, RESTART starts again and QUIT leaves. The game is saved as you play. You can't lose.")
 		"hint":
 			_hint()
 		"time":
-			_say("It is 5:06, by every clock in the building and by your watch.")
+			_say("It is about half past nine.")
 		"save":
-			_say("No need. Your place is kept. This machine does not forget people.")
+			_say("The game is saved as you play.")
 		"restart":
 			_say("Start again from the elevator? (Y or N)")
 			_asked_restart = true
@@ -893,7 +877,7 @@ func _hint() -> void:
 		if step + 2 < puzzle.size():
 			_say("(HINT again for more.)")
 		return
-	_say("You need no more hints. You only need to look up.")
+	_say("There are no more hints.")
 
 
 # Going places
@@ -909,8 +893,8 @@ func _go(way: String) -> void:
 	if not exits.has(way):
 		_say(refusals.get(way, "") if refusals.has(way) and _lit() else _pick([
 			"There is no way to go %s from here." % LONG_WAYS[way],
-			"You consider %s. A wall has got there first." % LONG_WAYS[way],
-			"Not that way. You could try one of the ways that exist.",
+			"You can't go %s from here." % LONG_WAYS[way],
+			"You can't go that way.",
 		]))
 		return
 	var to: String = exits[way]
@@ -918,27 +902,25 @@ func _go(way: String) -> void:
 		if _has("smallkey"):
 			_open_office()
 		else:
-			_say("Mr. Brandt's door is locked. It has the look of a door that enjoys it.")
+			_say("Mr. Brandt's door is locked.")
 			return
 	if room == "hall" and to == "stairs26" and not _flags.get("buzzed", false):
-		_say("The steel door has no handle. The red light looks at you. The sign says: AFTER HOURS, ASK THE OPERATOR.")
+		_say("The steel door has no handle and a red light is on. The sign says: AFTER HOURS, ASK THE OPERATOR.")
 		return
 	if room == "stairs27" and to == "counter" and not _flags.get("archive", false) and _lit():
 		if _has("archivekey"):
 			_open_archive()
 		else:
-			_say("The green door is locked. It has a large brass keyhole, and nothing in it.")
+			_say("The green door is locked. It has a large brass keyhole.")
 			return
 	if to == "aisle" and int(_flags.aisle) == LAST_AISLE:
 		to = "nine"
 	if not _lit() and _world.rooms[to].get("dark", false):
-		_say("You feel your way along, counting thirteen steps, and arrive exactly where you began. You will need a light.")
+		_say("It is too dark to go on. You turn back. You will need a light.")
 		_tick()
 		return
 	_flags["on_chair"] = false
 	room = to
-	if room == "nine":
-		_flags["light"] = false
 	_describe_room(false)
 	if room == "stairs27":
 		_earn("stairs")
@@ -947,13 +929,13 @@ func _go(way: String) -> void:
 
 func _open_office() -> void:
 	_flags["office"] = true
-	_say("The small key turns. The door opens without a sound, which is somehow worse than a creak.")
+	_say("The small key turns and the door opens.")
 	_earn("office")
 
 
 func _open_archive() -> void:
 	_flags["archive"] = true
-	_say("The brass key turns as if it had been oiled this afternoon. The green door swings open on warm light and the smell of paper.")
+	_say("The brass key turns. The green door opens.")
 	_earn("archive")
 
 
@@ -968,7 +950,7 @@ func _needs_nothing(verb: String) -> bool:
 func _bare_verb(verb: String) -> void:
 	match verb:
 		"go":
-			_say("Which way? The room description mentions a few.")
+			_say("Which way?")
 			return
 		"enter":
 			_go("in")
@@ -980,73 +962,71 @@ func _bare_verb(verb: String) -> void:
 			if _flags.get("on_chair", false):
 				_go("d")
 			else:
-				_say("You are as down as the floor allows.")
+				_say("You are on the floor already.")
 			return
 		"listen":
 			_say({
-				"reception": "The switchboard hums. Under it, if you hold your breath, a voice is asking someone to hold.",
-				"computer": "Fans. Relays. And keys, being typed on.",
-				"pool": "Twelve machines not typing. It is a very particular silence.",
-				"aisle": "Somebody is typing, one aisle over.",
-				"end": "Typing. It stops when you stop.",
-			}.get(room, "The ventilation. Somewhere, a chair settles."))
+				"reception": "The switchboard hums.",
+				"computer": "You hear fans, and the tape drive.",
+				"end": "Walt is typing with two fingers.",
+			}.get(room, "You hear the ventilation."))
 		"smell":
-			_say("Coffee." if room == "kitchen" else "Carbon paper, carpet, and long ago, a pipe.")
+			_say("It smells of coffee." if room == "kitchen" else "It smells of carbon paper and carpet.")
 		"stand":
-			_say("You are standing. Inside the story, at least.")
+			_say("You are standing already.")
 		"sit":
-			_say("You are sitting already. You have been for some time." if score() >= 50 else "You sit for a moment. The chair seems to have expected it.")
+			_say("You sit down for a moment and get up again.")
 		"talk":
 			_talk_here()
 		"hello":
 			if room == "reception":
-				_say("\"Records Division,\" says a small voice from the headset. \"Good evening. I hoped you'd come.\"")
+				_say("\"Good evening,\" the operator says.")
 			else:
-				_say("Hello. It is nice to be spoken to.")
+				_say("Hello.")
 		"jump":
-			_say("You jump. Two floors down, or one floor up, somebody else lands.")
+			_say("You jump and land in the same place.")
 		"sing":
-			_say("You sing a little. The ventilation knows the tune.")
+			_say("You sing a few lines.")
 		"dance":
-			_say("You dance as nobody is watching. Probably nobody.")
+			_say("You dance for a minute.")
 		"sleep":
-			_say("You close your eyes for a moment. When you open them it is 5:06.")
+			_say("You close your eyes for a minute. Walt is waiting.")
 		"pray":
-			_say("You think it over. It thinks back.")
+			_say("You think it over.")
 		"wake":
-			_say("You are awake. This is what makes it difficult.")
+			_say("You are awake.")
 		"golf":
 			if room == "brandt" and _has("putter"):
 				_flags["putts"] = int(_flags.get("putts", 0)) + 1
-				_say(["You putt. It rims the cup and rolls back to your feet.", "You putt. It goes in. Far away, somebody claps, once.", "You putt. The ball does not come back out. You hear it rolling for a long time."][mini(int(_flags.putts) - 1, 2)])
+				_say("You putt. The ball rolls past the cup." if int(_flags.putts) % 2 == 1 else "You putt. It goes in.")
 			else:
-				_say("You take a practice swing with nothing. Your form is good.")
+				_say("You need a putter and somewhere to putt.")
 		"clean":
-			_say("It is already clean. Someone does it every night. You have never met them.")
+			_say("It is clean enough.")
 		"count":
-			_say("You count to ten. It takes the usual time.")
+			_say("You count to ten.")
 		"work":
-			_say("You do a little work. Nobody is here to see it, so it does not count.")
+			_say("You have work to do: the file, on 27.")
 		"thanks":
 			_say("You are welcome.")
 		"yes":
 			_say("Good.")
 		"no":
-			_say("That's all right. There is plenty of time. It is 5:06.")
+			_say("All right.")
 		"swear":
-			_say("Language. There is a memo about it. (Memo 11.)")
+			_say("Please don't swear. There is a memo about it.")
 		"magic":
-			_say("A hollow voice says: \"Please hold.\"")
+			_say("Nothing happens.")
 		"who":
-			_say("You are {name}. It says so at the top of the form.")
+			_say("You are {name}.")
 		"where":
 			_describe_room(true)
 		"why":
-			_say("The policy does not cover why.")
+			_say("Policy 26-0417 has to be signed tonight.")
 		"insure":
-			_say("You are covered. You would be surprised for how much.")
+			_say("You have company insurance already.")
 		"knock":
-			_say("You knock on the desk in front of you. Did that sound like it was in the story?")
+			_say("You knock. Nobody answers.")
 	_tick()
 
 
@@ -1074,7 +1054,7 @@ func _do(verb: String, id: String, joiner: String, other: String) -> void:
 				else:
 					_places[id] = room
 					_flags["moved_" + id] = true
-					_say("You throw %s. It lands, unhurt and unimpressed." % _the(id) if verb == "throw" else "There is nothing here to send it with.")
+					_say("You throw %s. It lands on the floor." % _the(id) if verb == "throw" else "There is nothing here to send it with.")
 			else:
 				_put(id, joiner, other)
 		"open":
@@ -1084,7 +1064,7 @@ func _do(verb: String, id: String, joiner: String, other: String) -> void:
 		"unlock":
 			_unlock(id, other)
 		"lock":
-			_say("You think of the last person who locked something in here, and leave it.")
+			_say("There is no need to lock it.")
 		"turn on":
 			_turn_on(id)
 		"turn off":
@@ -1097,9 +1077,9 @@ func _do(verb: String, id: String, joiner: String, other: String) -> void:
 			if id in ["switchboard", "operator", "person"]:
 				_talk_here()
 			elif verb == "wear":
-				_say("It is not your size, and it is not a garment.")
+				_say("You can't wear that.")
 			else:
-				_say("You say a few words to %s. It takes them well." % _the(id))
+				_say("There is no answer from %s." % _the(id))
 		"give":
 			if other.is_empty():
 				_say("Give %s to whom?" % _the(id))
@@ -1117,16 +1097,16 @@ func _do(verb: String, id: String, joiner: String, other: String) -> void:
 		"stand", "sit":
 			if id == "chair":
 				if verb == "sit":
-					_say("You sit. From here you can see every other desk. From every other desk, you can be seen.")
+					_say("You sit down on the chair and get up again.")
 				else:
 					_flags["on_chair"] = true
-					_say("You climb onto the wheeled chair. It holds still, with what feels like effort. You can reach the clock from here.")
+					_say("You climb onto the wheeled chair. You can reach the clock from here.")
 			elif id == "steps" or id == "door_stairs":
 				_go("u" if _world.rooms[room].exits.has("u") else "d")
 			elif id == "person" or id == "enddesk":
-				_say("Somebody is already sitting there.")
+				_say("Walt is sitting there.")
 			else:
-				_say("That would not hold you, and would mention it later.")
+				_say("You can't stand on that.")
 		"get down":
 			_go("d") if _flags.get("on_chair", false) else _say("You are not on it.")
 		"enter", "go":
@@ -1146,60 +1126,54 @@ func _do(verb: String, id: String, joiner: String, other: String) -> void:
 			_eat(id)
 		"drink":
 			if id == "mug" and _flags.get("coffee", false):
-				_say("You take one sip. It is perfect. It is not for you.")
+				_say("You take a sip. It is hot.")
 			elif id == "pot":
-				_say("Straight from the pot? There may be nobody watching, but there is a standard.")
+				_say("You need a mug.")
 			else:
-				_say("That isn't a drink. You have had a long day.")
+				_say("You can't drink that.")
 		"play", "listen":
 			if id == "dictation":
-				_say("Mr. Brandt's voice: \"...and tell Dolores the building is to be paid first, before anyone. Yes. Before me. New paragraph. If I am not here on Monday, then I expect somebody will be. Who's there? Oh. It's only you, Ivy. Come in. New par\"")
+				_say("Mr. Brandt's voice: \"Dolores, a letter to the auditors, please. The original of 26-0417 is with Walt in the archive, and it has to be signed again by midnight on Friday. New paragraph.\"")
 			elif id in ["operator", "switchboard"]:
-				_say("Breathing. A page turning. She is waiting for you to ask something.")
+				_say("She is waiting for you to ask something.")
 			else:
-				_say("It has nothing to say at present.")
+				_say("It makes no sound.")
 		"ring":
-			_flags["rings"] = int(_flags.get("rings", 0)) + (1 if id == "bell" else 0)
-			if id != "bell":
-				_say("It does not ring. Few things do.")
-			elif int(_flags.rings) == 1:
-				_say("Ding. A voice from among the shelves calls, \"Be right with you!\" Nobody comes.")
-			else:
-				_say("Ding. \"I said be right with you,\" says the voice, a little further off.")
+			_say("The bell rings. Walt is too far back to hear it." if id == "bell" else "It does not ring.")
 		"print":
 			_print()
 		"touch":
 			if id == "person":
-				_say("You reach out. Then you think about how you would feel if somebody touched your shoulder just now, and you stop.")
+				_say("Walt looks up. \"Have you got the file?\"")
 			else:
-				_say("It feels like %s. It is slightly warm." % _a(id))
+				_say("You touch %s. Nothing happens." % _a(id))
 		"knock":
-			_say("You knock. From the other side, politely, somebody knocks back." if id.begins_with("door") else "Knock, knock. Nobody asks who's there.")
+			_say("You knock. Nobody answers." if id.begins_with("door") else "You knock on it.")
 		"attack":
 			if id == "person":
-				_say("No. You would feel it.")
+				_say("No.")
 			elif id == "operator":
-				_say("\"There's no need for that,\" she says. She sounds more disappointed than afraid.")
+				_say("\"There's no need for that,\" she says.")
 			else:
-				_say("You are insured against exactly this, so you don't.")
+				_say("You decide not to break it.")
 		"kiss":
-			_say("There is a policy about that. There is a policy about everything. It's a whole floor.")
+			_say("You decide not to.")
 		"wake":
-			_say("They seem very absorbed. Better not." if id == "person" else "Let it sleep.")
+			_say("He is awake." if id == "person" else "It isn't asleep.")
 		"clean":
-			_say("You give it a wipe. It was cleaner before." if id != "plant" else "It has been watered. The soil is damp. Of course it is.")
+			_say("You give it a wipe." if id != "plant" else "The soil is damp already.")
 		"golf":
 			_bare_verb("golf")
 		"count":
-			_say("You count. There is one more than there should be.")
+			_say("You count them once.")
 		"smell":
-			_say("It smells of carbon paper." if id != "pot" and id != "mug" else "It smells wonderful. That is what's wrong with it.")
+			_say("It smells of carbon paper." if id != "pot" and id != "mug" else "It smells of coffee.")
 		"jump":
 			_say("You decide against it.")
 		"use":
 			_use(id, joiner, other)
 		"insure":
-			_say("Done. The premium is very reasonable.")
+			_say("It is insured already.")
 		_:
 			_say("Nothing comes of it.")
 
@@ -1209,7 +1183,7 @@ func _examine(id: String, reading: bool) -> void:
 	match id:
 		"switchboard":
 			if _flags.get("served", false):
-				text += " Beside it stands an empty mug, still warm."
+				text += " There is an empty mug beside her."
 		"flashlight":
 			text += " It is lit." if _flags.get("light", false) else (" It is off." if _places["batteries"] == "flashlight" else " There are no batteries in it.")
 		"clock":
@@ -1220,43 +1194,43 @@ func _examine(id: String, reading: bool) -> void:
 			if _flags.has("slip"):
 				text = "A request slip. It says: %s." % String(_flags.slip).to_upper()
 			elif _flags.has("reply"):
-				text = "Your slip has come back. The archive has stamped it: ON LOAN. TO YOU."
+				text = "Your slip has come back. The archive has stamped it RECEIVED."
 				if String(_flags.reply) == POLICY:
-					text += " Below, in pencil: Handle enclosed. Keep turning. - W.P."
+					text += " Below, in pencil: Handle enclosed. - W.P."
 		"mug":
 			if _flags.get("coffee", false):
 				text += " It is full of hot coffee%s." % (", with two sugars" if _flags.get("sugared", false) else ", black")
 		"terminal":
 			if room == "end":
-				text = "You read over their shoulder. The letters are {glow}. They say:\n\n  You read over their shoulder. The letters are {glow}.\n  They say:"
+				text = "Walt is typing a list of box numbers."
 			else:
-				text = "The letters are {glow}. They say:\n\n  Computer Room\n  There is a terminal on a desk. The terminal is on.\n  > READ TERMINAL"
+				text = "The screen says: TESSERA/VS 4.2. TO READ A TAPE, MOUNT IT ON THE DRIVE."
 		"printout":
 			text = _flags.get("printed", "It is blank.")
 		"carriage":
-			text = "A brass plate runs from 1 to 8. Its pointer is %s." % ("some way past the 8" if int(_flags.aisle) == LAST_AISLE else "at %d" % int(_flags.aisle))
+			text = "A brass plate runs from 1 to 8. Its pointer is %s." % ("past the 8" if int(_flags.aisle) == LAST_AISLE else "at %d" % int(_flags.aisle))
 			text += " The crank handle is in its socket." if _places["crank"] == "carriage" else " There is an empty socket for a handle."
 		"ninebox":
 			if _flags.get("open_ninebox", false):
 				text = "Box 9-C-26, open."
-				text += " There is one file in it." if _places["file"] == "ninebox" else " It is empty, and looks relieved."
+				text += " There is one file in it." if _places["file"] == "ninebox" else " It is empty."
 			elif _flags.get("known", false):
-				text += " There it is, at eye level: 9-C-26."
+				text += " You can see 9-C-26 on the shelf in front of you."
 		"file":
-			text = "POLICY 26-0417. INSURED: The building. BENEFICIARY: Whoever is present. Below is a column of dates and signatures going back a long way, all in different hands. The last line is dated tonight."
-			text += " It is signed: {name}." if _flags.get("signed", false) else " It says {name} in faint pencil, and waits for ink."
+			text = "POLICY 26-0417. INSURED: The Vesper Building. BENEFICIARY: The persons present. Below is a column of dates and signatures that begins in 1926. The last line is dated October 17, 1986."
+			text += " It is signed: {name}." if _flags.get("signed", false) else " It has not been signed."
 		"door_brandt":
 			if _flags.get("office", false):
 				text += " It is open."
 		"door_stairs":
 			if _flags.get("buzzed", false):
-				text = "The light is green and the door is open. Beyond it, stairs go up into the dark."
+				text = "The light is green and the door is open. The stairs go up."
 		"painting":
 			if _places["safe"] == "brandt":
 				text = "It has been swung aside on its hinges, away from the wall safe."
 	_say(text)
 	if reading and id in ["pencil", "mop", "chair", "sink"]:
-		_say("There is not much of a plot.")
+		_say("There is nothing to read on it.")
 	if (_thing(id).has("shelf") or (_thing(id).has("box") and _is_open(id))) and id not in ["clock", "flashlight", "mug", "carriage", "ninebox"]:
 		var inside := _contents(id)
 		if not inside.is_empty():
@@ -1267,7 +1241,7 @@ func _examine(id: String, reading: bool) -> void:
 
 func _look_in(id: String) -> void:
 	if id == "coats":
-		_say("You go through eighteen pockets: eighteen sets of car keys, eighteen train tickets home. All for the 5:22.")
+		_say("You find a train ticket and a pair of gloves, and put them back.")
 	elif id == "ninebox" and not _is_open(id):
 		_open(id, "")
 	elif _thing(id).has("box") or _thing(id).has("shelf"):
@@ -1285,23 +1259,23 @@ func _look_in(id: String) -> void:
 func _look_beyond(id: String, verb: String) -> void:
 	if id == "typewriter" and _places["smallkey"] == NOWHERE:
 		_places["smallkey"] = "pool"
-		_say("You tip the typewriter back. Underneath, in a small clean rectangle, is a small steel key.")
+		_say("You tip the typewriter back. There is a small steel key under it.")
 		_it = "smallkey"
 	elif id == "painting":
 		_move_painting()
 	elif id == "person":
-		_say("You lean, but not far enough to see their face. You find that you do not want to.")
+		_say("You lean over. Walt is typing a list.")
 	elif id == "model":
-		_say("Under the model there are eight more floors, going down, that you do not remember.")
+		_say("There is nothing under it.")
 	elif _thing(id).get("take", false):
-		_say("Nothing there but more office.")
+		_say("There is nothing there.")
 	else:
-		_say("Nothing %s it but dust, and not much of that." % ("behind" if verb == "look behind" else "under"))
+		_say("There is nothing %s it." % ("behind" if verb == "look behind" else "under"))
 
 
 func _move_painting() -> void:
 	if _places["safe"] == "brandt":
-		_say("It has already been moved aside. The safe looks back at you.")
+		_say("It has already been moved aside. You can see the safe.")
 		return
 	_places["safe"] = "brandt"
 	_say("The painting swings out on its hinges. Behind it is a small gray safe with a dial.")
@@ -1317,32 +1291,32 @@ func _take(id: String, from: String) -> void:
 	elif not from.is_empty() and _places[id] != from:
 		_say("%s isn't there." % _the(id).capitalize())
 	elif not _reachable(id):
-		_say("The clock is out of reach. It is a tall wall and you are a normal size. If only there were something to stand on.")
+		_say("The clock is out of reach. You need something to stand on.")
 	elif id == "paper" and _places[id] == "printer":
-		_say("You have only just got it in straight. Leave it.")
+		_say("The paper is in the printer. Leave it there.")
 	elif id == "sugar" and _places[id] == "mug":
-		_say("Sugar only goes one way.")
+		_say("The sugar is in the coffee.")
 	else:
 		var was := _places[id]
 		_places[id] = HELD
 		_flags["moved_" + id] = true
 		if id == "mug" and was == "switchboard" and _flags.get("coffee", false):
-			_say("You take the mug back. The line crackles, a little hurt.")
+			_say("You take the mug back.")
 		elif id == "batteries" and was == "clock":
-			_say("You open the back of the clock and take the batteries. The second hand, which was not moving, goes on not moving.")
+			_say("You open the back of the clock and take the batteries.")
 			_earn("batteries")
 		elif id == "batteries" and was == "flashlight":
 			_flags["light"] = false
 			_say("You shake the batteries out of the flashlight.")
 		elif id == "file":
-			_say("You lift the file out. It is heavier than paper, and there is a paper clip on it shaped like nothing you know.")
+			_say("You lift the file out.")
 			_earn("file")
 		elif id == "crank":
-			_say("You draw the crank handle out of the canister. It keeps coming. It is two feet long.") if was == "canister" else _say("You pull the handle out of its socket.")
+			_say("You take the crank handle out of the canister.") if was == "canister" else _say("You pull the handle out of its socket.")
 		elif id == "umbrella":
-			_say("Taken. It is dry. All the coats are wet.")
+			_say("Taken.")
 		else:
-			_say(_pick(["Taken.", "Got it.", "Taken. Nobody objects."]))
+			_say(_pick(["Taken.", "Got it."]))
 
 
 func _drop(id: String) -> void:
@@ -1351,7 +1325,7 @@ func _drop(id: String) -> void:
 		return
 	_places[id] = room
 	_flags["moved_" + id] = true
-	_say("Dropped." if id != "umbrella" else "You put down the umbrella. It leans itself against the wall.")
+	_say("Dropped." if id != "umbrella" else "You put down the umbrella.")
 
 
 func _put(id: String, joiner: String, into: String) -> void:
@@ -1359,7 +1333,7 @@ func _put(id: String, joiner: String, into: String) -> void:
 		_coffee("fill", "mug", "pot")
 		return
 	if id == into:
-		_say("You would need a second one of those, and a stronger stomach.")
+		_say("You can't do that.")
 		return
 	if not _has(id):
 		if _thing(id).get("take", false) and _reachable(id) and not (id == "paper" and _places[id] == "printer"):
@@ -1371,94 +1345,94 @@ func _put(id: String, joiner: String, into: String) -> void:
 			_say(_thing(id).get("fixed", "You would have to be holding it."))
 			return
 	if joiner == "under" or joiner == "behind":
-		_say("You could hide it there, but you'd be the only one looking.")
+		_say("There is no reason to put it there.")
 		return
 	match into:
 		"flashlight":
 			if id != "batteries":
-				_say("That is not what it runs on.")
+				_say("It runs on batteries.")
 				return
 			_places[id] = "flashlight"
-			_say("The batteries go in with a satisfying click.")
+			_say("The batteries go in.")
 		"clock":
-			_say("The clock seems happier without." if id == "batteries" else "It is a clock, not a cupboard.")
+			_say("You need them for the flashlight." if id == "batteries" else "It won't fit in the clock.")
 		"canister":
 			if id == "slip":
 				_places[id] = "canister"
 				_say("You roll up the slip and tuck it into the canister." + ("" if _flags.has("slip") else " It is still blank."))
 			elif id == "crank":
-				_say("It came out of there. It will certainly not go back in.")
+				_say("There is no need to send it back.")
 			else:
-				_say("The canister is for paper. Walt is very strict about it, since the soup.")
+				_say("The canister is for paper.")
 		"tube":
 			_send(id)
 		"mug":
 			if id == "sugar":
 				if not _flags.get("coffee", false):
-					_say("You would only have a mug of sugar. Coffee first.")
+					_say("Put coffee in the mug first.")
 					return
 				_places[id] = "mug"
 				_flags["sugared"] = true
-				_say("In go two sugars. You stir it with the pencil, or your finger, or something. It is stirred.")
+				_say("You put in two sugars and stir.")
 			else:
-				_say("Not in the good mug.")
+				_say("You can't put that in the mug.")
 		"switchboard", "operator":
 			_leave_coffee(id)
 		"printer":
 			if id != "paper":
-				_say("The printer would eat it, and then you, and then October.")
+				_say("The printer only takes paper.")
 				return
 			_places[id] = "printer"
-			_say("You feed the first sheet over the sprockets and shut the lid. A light changes from PAPER OUT to READY.")
+			_say("You feed in the first sheet and shut the lid. A light changes from PAPER OUT to READY.")
 			_earn("paper")
 		"drive":
 			if not id.ends_with("tape"):
-				_say("It only takes tape. It is a tape drive. It's all in the name.")
+				_say("It only takes tapes.")
 				return
 			for old: String in ["indextape", "payrolltape", "blanktape"]:
 				if _places[old] == "drive" and old != id:
 					_places[old] = "rack"
 					_say("You unload %s and hang it back on the rack." % _the(old))
 			_places[id] = "drive"
-			_say("You thread %s. The reels jerk, hunt, and settle. READY." % _the(id))
+			_say("You thread %s. The drive says READY." % _the(id))
 		"rack":
 			if id.ends_with("tape"):
 				_places[id] = "rack"
-				_say("You hang it up. The rack has thirty-seven empty hooks, each with a neat label. The labels are names.")
+				_say("You hang it up.")
 			else:
 				_say("That is for tapes.")
 		"carriage":
 			if id != "crank":
-				_say("There is a square socket, and that is not a square handle.")
+				_say("That does not fit the socket.")
 				return
 			_places[id] = "carriage"
-			_say("The handle fits the socket exactly. The carriage gives a small iron sigh.")
+			_say("The handle fits the socket.")
 		"ninebox":
 			if not _is_open(into):
 				_say("Which box? You would have to open it first.")
 			elif id == "file":
 				_places[id] = "ninebox"
-				_say("You put the file back. It seems to you that it would rather be somewhere else, further along.")
+				_say("You put the file back.")
 			else:
-				_say("That isn't on the index.")
+				_say("That does not belong in the box.")
 		"enddesk", "person":
 			_present(id)
 		"fridge":
 			if _is_open(into):
 				_places[id] = into
-				_say("You put it in, next to nothing. It ought to be labeled.")
+				_say("You put it in the refrigerator.")
 			else:
 				_say("The refrigerator is closed.")
 		"drawer":
 			if _is_open(into):
 				_places[id] = into
-				_say("Into the drawer it goes. MISC.")
+				_say("You put it in the drawer.")
 			else:
 				_say("The drawer is closed.")
 		"safe":
-			_say("You have only just got things out of there.")
+			_say("You leave the safe empty.")
 		"coats":
-			_say("You think about the nineteenth peg, and keep it.")
+			_say("You keep it.")
 		_:
 			if _thing(id).get("take", false):
 				_places[id] = room
@@ -1468,21 +1442,21 @@ func _put(id: String, joiner: String, into: String) -> void:
 
 func _send(id: String) -> void:
 	if id != "canister":
-		_say("The tube sniffs at it. It only takes canisters.")
+		_say("It only takes canisters.")
 		return
 	if _places["crank"] == "canister":
 		_say("There is something in the canister already. Take that out first.")
 		return
 	if _places["slip"] != "canister":
-		_say("An empty canister would only confuse them. You keep it.")
+		_say("The canister is empty. You need to put a slip in it.")
 		return
 	if not _flags.has("slip"):
-		_say("The slip is still blank. Walt can do a great deal, but not that.")
+		_say("The slip is still blank. Walt needs the number of the file.")
 		return
 	_places["canister"] = NOWHERE
 	_flags["tube"] = TUBE_TURNS
 	_flags.erase("reply")
-	_say("The tube takes the canister out of your hand. It rattles away overhead, up, and then for some reason along, and is gone.")
+	_say("The tube takes the canister. You hear it rattle away overhead.")
 	if String(_flags.slip) == POLICY:
 		_earn("crank")
 
@@ -1490,19 +1464,19 @@ func _send(id: String) -> void:
 func _leave_coffee(id: String) -> void:
 	if id != "mug":
 		_places[id] = "switchboard"
-		_say("\"Is that for me?\" says the voice. \"You are sweet. You'd better hang on to it, though.\"" if id != "sandwich" else "\"That's Walt's,\" says the voice, shocked.")
+		_say("\"No, thank you,\" she says. \"You keep it.\"" if id != "sandwich" else "\"That's Walt's,\" she says.")
 		_places[id] = HELD
 		return
 	_places[id] = "switchboard"
 	if not _flags.get("coffee", false):
-		_say("\"An empty mug,\" says the voice. \"Well, it's a start.\"")
+		_say("\"Thank you,\" she says, \"but it's empty.\"")
 	elif not _flags.get("sugared", false):
-		_say("\"Oh, lovely,\" says the voice. \"Did you remember the sugar?\" You did not.")
+		_say("\"Thank you,\" she says. \"Could I have two sugars in it?\"")
 	elif not _flags.get("served", false):
 		_flags["served"] = true
 		_flags["buzzed"] = true
 		_flags["coffee"] = false
-		_say("You set the mug down and turn your head for one moment. When you look back it is empty.\n\n\"That's exactly right,\" says the voice. \"Up you go, then. Mind the step after the last one.\" Down the corridor, something heavy goes BZZZT, clunk.")
+		_say("You put the mug down. The operator drinks half of it.\n\n\"Thank you,\" she says. \"I'll open the door for you.\" She presses a key, and the steel door buzzes down the corridor.")
 		_earn("coffee")
 
 
@@ -1511,20 +1485,20 @@ func _coffee(verb: String, id: String, other: String) -> void:
 		if _flags.get("coffee", false) and _places["sugar"] != "mug" and _has("sugar"):
 			_put("sugar", "in", "mug")
 		else:
-			_say("You stir. It goes round, and then, for a moment, the other way.")
+			_say("You stir it.")
 		return
 	if id == "sugar":
 		_put("sugar", "in", "mug")
 		return
 	if verb == "pour" and id == "mug":
-		_say("That would be a waste, and a stain.")
+		_say("You keep the coffee.")
 		return
 	if id == "pot" and (other.is_empty() or other == "mug"):
 		id = "mug"
 	if id != "mug" and other != "mug":
-		_say("That is not something you can fill with anything.")
+		_say("You can't fill that.")
 	elif not _is_near("mug"):
-		_say("You have nothing to put it in. Coffee is particular about that.")
+		_say("You need a mug.")
 	elif _flags.get("coffee", false):
 		_say("It is full already.")
 	elif room != "kitchen":
@@ -1532,7 +1506,7 @@ func _coffee(verb: String, id: String, other: String) -> void:
 	else:
 		_flags["coffee"] = true
 		_places["mug"] = HELD
-		_say("You fill the mug. The level in the pot does not go down.")
+		_say("You fill the mug.")
 
 
 func _open(id: String, with: String) -> void:
@@ -1561,23 +1535,23 @@ func _open(id: String, with: String) -> void:
 				return
 		"ninebox":
 			if not _is_open(id) and not _flags.get("known", false) and BOX not in _dobj_words:
-				_say("There are hundreds of boxes, in no hurry. You will need to know which.")
+				_say("There are hundreds of boxes. You need to know the number.")
 				return
 		"clock":
-			_say("You would have to be up there." if not _flags.get("on_chair", false) else "The back is open. Two batteries sit in it." if _places["batteries"] == "clock" else "It is open, and empty.")
+			_say("You can't reach it from here." if not _flags.get("on_chair", false) else "The back is open. Two batteries sit in it." if _places["batteries"] == "clock" else "It is open, and empty.")
 			return
 		"window":
 			_say(_thing(id).fixed)
 			return
 	if not _thing(id).get("lid", false):
-		_say("It does not open." if id not in ["canister", "flashlight"] else "It is easier than that. Just put things in it.")
+		_say("It does not open." if id not in ["canister", "flashlight"] else "You don't have to open it. Just put things in it.")
 	elif _is_open(id):
 		_say("It is already open.")
 	else:
 		_flags["open_" + id] = true
 		var inside := _contents(id)
 		if id == "ninebox":
-			_say("You slide out 9-C-26 and lift the lid. Inside is a single gray file. 26-0417.")
+			_say("You slide out 9-C-26 and lift the lid. There is one gray file inside: 26-0417.")
 		elif inside.is_empty():
 			_say("You open %s. It is empty." % _the(id))
 		else:
@@ -1586,24 +1560,24 @@ func _open(id: String, with: String) -> void:
 
 func _close(id: String) -> void:
 	if id == "safe" or id == "ninebox":
-		_say("Better leave it open. It took some getting into.")
+		_say("You leave it open.")
 	elif _thing(id).get("lid", false) and _is_open(id):
 		_flags["open_" + id] = false
 		_say("Closed.")
 	else:
-		_say("It is as closed as it gets.")
+		_say("You can't close that.")
 
 
 func _unlock(id: String, with: String) -> void:
 	var needs: String = {"door_brandt": "smallkey", "door_archive": "archivekey"}.get(id, "")
 	if id == "safe":
-		_say("It wants numbers, not keys. DIAL something.")
+		_say("It needs numbers, not a key. DIAL three numbers.")
 	elif needs.is_empty():
-		_say("It isn't locked. That would be too easy, or not easy enough.")
+		_say("It isn't locked.")
 	elif _flags.get("office" if id == "door_brandt" else "archive", false):
 		_say("It is unlocked already.")
 	elif not with.is_empty() and with != needs:
-		_say("%s does not fit. You try it both ways up." % _the(with).capitalize())
+		_say("%s does not fit." % _the(with).capitalize())
 	elif not _has(needs):
 		_say("You do not have the key for it.")
 	elif id == "door_brandt":
@@ -1616,15 +1590,13 @@ func _turn_on(id: String) -> void:
 	match id:
 		"flashlight":
 			if _places["batteries"] != "flashlight":
-				_say("Click. Nothing. There are no batteries in it.")
-			elif room == "nine" or room == "end":
-				_say("Click. It declines. It can see something you can't.")
+				_say("Nothing happens. There are no batteries in it.")
 			elif _flags.get("light", false):
 				_say("It is on.")
 			else:
 				var was_dark := not _lit()
 				_flags["light"] = true
-				_say("Click. A clean white circle.")
+				_say("The flashlight comes on.")
 				_earn("light")
 				if was_dark:
 					_describe_room(true)
@@ -1633,19 +1605,19 @@ func _turn_on(id: String) -> void:
 		"dictation":
 			_do("play", id, "", "")
 		"terminal", "mainframe", "reader", "pot":
-			_say("It is on already. Everything here is on already.")
+			_say("It is on already.")
 		_:
-			_say("It has no switch that you can find.")
+			_say("It has no switch.")
 
 
 func _turn_off(id: String) -> void:
 	if id == "flashlight":
-		_say("Click." if _flags.get("light", false) else "It is off.")
+		_say("The flashlight goes off." if _flags.get("light", false) else "It is off.")
 		_flags["light"] = false
 	elif id == "terminal":
-		_say("You reach for the switch. You have a strong feeling that you would miss it.")
+		_say("Somebody may be using it. You leave it on.")
 	else:
-		_say("It has been running a long time. You don't like to be the one.")
+		_say("You leave it as it is.")
 
 
 func _shift(verb: String, id: String, joiner: String, other: String) -> void:
@@ -1657,32 +1629,32 @@ func _shift(verb: String, id: String, joiner: String, other: String) -> void:
 		"button":
 			_print()
 		"safe":
-			_say("You turn the dial idly. It ticks. It takes three numbers: DIAL them.")
+			_say("It takes three numbers: DIAL them.")
 		"chair":
-			_say("You roll the chair around the room and let go. It rolls back under the clock.")
+			_say("You roll the chair around and put it back under the clock.")
 		"crank", "carriage":
 			if room != "stacks":
-				_say("You turn it in the air. Somewhere above, shelves murmur.")
+				_say("You turn it in the air.")
 			elif _places["crank"] != "carriage":
-				_say("The carriage wants a handle in its socket." if _places["crank"] != HELD else "It has to go in the socket first. PUT CRANK ON CARRIAGE.")
+				_say("The carriage needs a handle in its socket." if _places["crank"] != HELD else "It has to go in the socket first. PUT CRANK ON CARRIAGE.")
 			else:
 				_crank(int(_flags.aisle) + 1)
 		"door_brandt", "door_archive", "door_stairs", "drawer", "fridge":
 			_open(id, "")
 		"person":
-			_say("Absolutely not.")
+			_say("No.")
 		"flashlight":
 			_turn_on(id)
 		_:
 			if verb == "push" and id in ["mainframe", "switchboard"]:
-				_say("You press something. Far below, an elevator changes its mind.")
+				_say("You press it. Nothing changes.")
 			else:
-				_say("You give it a %s. It stays where it was filed." % ("turn" if verb == "turn" else verb))
+				_say("You give it a %s. Nothing happens." % ("turn" if verb == "turn" else verb))
 
 
 func _crank(to: int) -> void:
 	if to > LAST_AISLE:
-		_say("The handle comes up against something soft, and stops. That is as far as it goes. You are glad.")
+		_say("The handle stops. That is as far as it goes.")
 		return
 	if to < 1:
 		_say("It starts at 1.")
@@ -1692,10 +1664,10 @@ func _crank(to: int) -> void:
 		return
 	_flags["aisle"] = to
 	if to == LAST_AISLE:
-		_say("You keep turning, past the 8. The pointer goes on over bare brass. The shelves roll, and roll, much further than the room, and a gap opens that has no number over it.")
+		_say("You keep turning past the 8. The shelves roll along and one more aisle opens. It has no number over it.")
 		_earn("aisle")
 	else:
-		_say("The shelves roll along with a sound like a slow train. Aisle %d opens." % to)
+		_say("The shelves roll along. Aisle %d opens." % to)
 
 
 ## "turn dial to ..." is a combination, and "turn crank to 9" is an aisle.
@@ -1721,13 +1693,13 @@ func _dial(words: PackedStringArray) -> void:
 	var numbers := _digits(spelled)
 	if room == "stacks" and not numbers.is_empty():
 		if _places["crank"] != "carriage":
-			_say("The carriage wants a handle in its socket.")
+			_say("The carriage needs a handle in its socket.")
 		else:
 			_crank(int(numbers[0]))
 		_tick()
 		return
 	if room == "reception":
-		_say("There is no dial, only cords. \"Who did you want, dear?\" says the voice. You could ASK her.")
+		_say("\"Who do you want to call?\" says the operator. You could ASK her something.")
 		_tick()
 		return
 	if room != "brandt" or not "safe" in _scope():
@@ -1743,10 +1715,10 @@ func _dial(words: PackedStringArray) -> void:
 		return
 	if numbers == PackedStringArray(COMBINATION):
 		_flags["open_safe"] = true
-		_say("Ten. Seventeen. Eighty-six. The safe opens at once, like somebody who has been waiting to be asked. Inside: %s." % _list(_contents("safe")))
+		_say("The safe opens. Inside: %s." % _list(_contents("safe")))
 		_earn("safe")
 	else:
-		_say(_pick(["The dial spins. The safe does not care for that date.", "Nothing. You feel the safe keeping count.", "Click, click, click, no."]))
+		_say(_pick(["The safe stays locked.", "Nothing happens.", "That is not the combination."]))
 	_tick()
 
 
@@ -1764,7 +1736,7 @@ func _write(first: PackedStringArray, second: PackedStringArray, joiner: String)
 		_tick()
 		return
 	if on != "slip":
-		_say("Better not write on that. Somebody would have to file it.")
+		_say("You shouldn't write on that.")
 		return
 	if "slip" not in _scope():
 		_say("You have nothing to write on.")
@@ -1778,35 +1750,35 @@ func _write(first: PackedStringArray, second: PackedStringArray, joiner: String)
 		_choices = []
 		return
 	_flags["slip"] = what.left(40)
-	_say("You write %s on the slip." % what.left(40).to_upper() + (" It looks right." if what == POLICY else " It is not the number you were asked for, but it is your slip."))
+	_say("You write %s on the slip." % what.left(40).to_upper() + (" It looks right." if what == POLICY else " It is not the number Walt asked for."))
 	_it = "slip"
 	_tick()
 
 
 func _sign(id: String, with: String) -> void:
 	if id == "slip":
-		_say("It only wants a number. WRITE it on the slip.")
+		_say("It only needs a number. WRITE it on the slip.")
 	elif id != "file":
-		_say("It does not need your signature. You are flattered to be asked.")
+		_say("It does not need your signature.")
 	elif _flags.get("signed", false):
-		_say("You have signed it. Once is what's required.")
+		_say("You have signed it already.")
 	elif with == "pencil" or (not _has("pen") and _has("pencil")):
-		_say("It has your name in pencil already. It is waiting for ink.")
+		_say("It has to be signed in ink.")
 	elif not _has("pen"):
-		_say("You have nothing to sign it with. It should be ink. It should be a good pen.")
+		_say("You have nothing to sign it with. You need a pen.")
 	else:
 		_places["file"] = HELD
 		_flags["signed"] = true
-		_say("You sign where your name already is. The pen follows the line exactly. You did not press hard, but somewhere downstairs a typewriter begins, and stops.")
+		_say("You sign on the last line.")
 		_earn("signed")
 
 
 func _present(id: String) -> void:
 	if id != "file":
-		_say("You set it down softly, then think better of it and pick it up again. It is not what they are waiting for.")
+		_say("\"I only need the file,\" Walt says.")
 		return
 	if not _flags.get("signed", false):
-		_say("You slide the file across. Without turning round, they put a finger on the last line, where the ink should be, and slide it back.")
+		_say("Walt opens the file and hands it back. \"It still has to be signed,\" he says. \"In ink.\"")
 		return
 	_places[id] = "enddesk"
 	_finish()
@@ -1815,15 +1787,10 @@ func _present(id: String) -> void:
 func _finish() -> void:
 	won = true
 	turns += 1
-	var carrying := String(context.get("carrying", ""))
-	_say("You set the file down beside the keyboard. The typing stops. They read the last line, the one with the name on it, and nod, as though it were about time.")
-	_say("They are sitting at a terminal in the Records Division of Vesper Mutual Assurance. It is on the {floor}th floor. Everyone else has gone home. The letters are {glow}." \
-			+ ("" if carrying.is_empty() else " They have put down %s to type." % carrying))
-	_say("They have been here for {minutes}. They have given %d orders, and the last one was: %s." % [_commands, _last_line.to_upper()])
-	_say("Policy 26-0417 is paid. Somebody was present.")
-	_say("You could put a hand on their shoulder. You decide not to startle them. You stand quite still, a little way behind the chair, while they lean in to read this line.")
+	_say("You put the file on the desk. Walt opens it, finds your signature on the last line, and stamps the page RENEWED.")
+	_say("\"That's the last one for tonight,\" he says. \"Thank you, {name}. I'll put it back myself.\" He walks you to the freight elevator and presses the button for the lobby.")
 	_earn("present")
-	_say("*** YOU ARE PRESENT ***\n%d of 100 points, in %d turns. Rank: %s." % [score(), turns, rank()])
+	_say("*** THE POLICY IS RENEWED ***\n%d of 100 points, in %d turns. Rank: %s." % [score(), turns, rank()])
 
 
 func _print() -> void:
@@ -1831,23 +1798,23 @@ func _print() -> void:
 		_say("There is nothing here to print with.")
 		return
 	if _places["paper"] != "printer":
-		_say("The printer clears its throat. PAPER OUT, says a small light.")
+		_say("A small light on the printer says PAPER OUT.")
 		return
 	var text := ""
 	if _places["indextape"] == "drive":
 		_flags["known"] = true
-		text = "ARCHIVE INDEX. 26-0417. THE BUILDING. AISLE 9, BAY C, BOX 26. That is box 9-C-26. At the bottom: AISLES IN USE: 8."
+		text = "ARCHIVE INDEX. 26-0417. THE VESPER BUILDING. AISLE 9, BAY C, BOX 26. That is box 9-C-26."
 	elif _places["payrolltape"] == "drive":
-		text = "PAYROLL, WEEK ENDING OCTOBER 17. Twenty names. The nineteenth is IVY, paid in full, amount left blank. The twentieth is {name}."
+		text = "PAYROLL, WEEK ENDING OCTOBER 17. A list of eighteen names, and one temp."
 	elif _places["blanktape"] == "drive":
-		text = "One line, in the middle of the page: IT IS NOT."
+		text = "NO DATA."
 	else:
-		text = "One line: MOUNT TAPE."
+		text = "MOUNT TAPE."
 	_flags["printed"] = text
 	_places["printout"] = room
 	_flags["moved_printout"] = true
 	_it = "printout"
-	_say("The printer runs, like a zipper on a cathedral, and drops a page into the tray. It says:\n\n" + text)
+	_say("The printer runs and drops a page into the tray. It says:\n\n" + text)
 	if _places["indextape"] == "drive":
 		_earn("printout")
 
@@ -1857,13 +1824,13 @@ func _print() -> void:
 func _talk_here() -> void:
 	if room == "reception":
 		if _flags.get("served", false):
-			_say("\"Still here?\" says the voice. \"The door's open. I'll keep the line.\"")
+			_say("\"The door's open,\" says the operator. \"Walt is waiting for you.\"")
 		else:
-			_say("You hold the headset to your ear. \"Records Division,\" says a pleasant voice, \"this is Ivy. Everyone's gone home, I'm afraid. What can I tell you about?\"")
+			_say("\"Good evening,\" says the operator. \"I'm Ivy. Walt said that you were coming. What do you need to know?\"")
 	elif room == "end":
-		_say("You open your mouth. They lean closer to the screen, reading, and you find you have nothing to add.")
+		_say("\"Put the file on the desk, please,\" says Walt.")
 	else:
-		_say("There is nobody here to talk to. That is, there is nobody here.")
+		_say("There is nobody here to talk to.")
 
 
 func _ask(first: PackedStringArray, second: PackedStringArray, joiner: String, typed: String) -> void:
@@ -1873,20 +1840,20 @@ func _ask(first: PackedStringArray, second: PackedStringArray, joiner: String, t
 	if joiner.is_empty() and first.size() > 1: # "ask operator weather"
 		about = first.slice(1)
 	if room == "end":
-		_say("They don't answer. On the screen a line appears: They don't answer.")
+		_say("\"Let's get the file done first,\" says Walt.")
 		_tick()
 		return
 	if room != "reception":
-		_say("You ask. Nobody is here to answer. At reception, somebody might.")
+		_say("There is nobody here to ask. The operator is at reception.")
 		_tick()
 		return
 	_tick()
 	for word: String in about:
 		if word in ["stairs", "door", "steel", "buzz", "buzzer", "upstairs", "up"]:
 			if _flags.get("buzzed", false):
-				_say("\"All open,\" she says. \"Up you go.\"")
+				_say("\"The door is open,\" she says.")
 			else:
-				_say("\"The stairs? I can buzz that door from here,\" she says. \"I'd do anything for a coffee, though. Two sugars. Just leave it on the switchboard.\"")
+				_say("\"I can open that door from here,\" she says. \"Would you bring me a coffee first? Two sugars, please. You can leave it on the switchboard.\"")
 			return
 	for word: String in about:
 		if word == String(context.get("name", "")).to_lower():
@@ -1898,13 +1865,13 @@ func _ask(first: PackedStringArray, second: PackedStringArray, joiner: String, t
 				_say(_world.ask[topic])
 				return
 	if about.is_empty():
-		_say("\"Ask me about anything,\" she says. \"Everyone else has gone.\"")
+		_say("\"What would you like to know?\" she says.")
 		return
 	_say(_pick([
-		"\"I'd have to look that up,\" she says, and does not.",
-		"\"I'm only the temp,\" she says.",
-		"\"Hold, please.\" There is some music. It is playing in the ceiling, too.",
-		"\"That's above my floor,\" she says.",
+		"\"I don't know,\" she says.",
+		"\"You would have to ask Marjorie on Monday,\" she says.",
+		"\"Hold on, please.\" She takes a call. \"Sorry, what was that?\"",
+		"\"Walt might know,\" she says.",
 	]))
 
 
@@ -1914,23 +1881,23 @@ func _tell(first: PackedStringArray, _second: PackedStringArray, tail: String) -
 		_question = "say %s"
 		return
 	if room == "reception":
-		_say("\"Is that so,\" says the voice, writing it down.")
+		_say("\"I see,\" says the operator.")
 	elif first.size() > 0 and first[0] in ["hello", "hi"]:
 		_bare_verb("hello")
 		return
 	else:
-		_say("You say it aloud, in the story. You may have moved your lips.")
+		_say("You say it aloud.")
 	_tick()
 
 
 func _look_up(first: PackedStringArray, _second: PackedStringArray, tail: String) -> void:
 	if room != "counter":
 		if room == "stacks" or room == "nine" or room == "aisle":
-			_say("The card catalog is back at the counter. In here you just have to walk.")
+			_say("The card catalog is at the counter.")
 		elif _matches(first, _scope()).size() > 0:
 			_say("It is right here.")
 		else:
-			_say("If you knew where everything was, they would have to promote you.")
+			_say("You don't know where that is.")
 		return
 	var who := " ".join(first)
 	if tail.is_empty() or who.is_empty() or who == "catalog":
@@ -1939,46 +1906,46 @@ func _look_up(first: PackedStringArray, _second: PackedStringArray, tail: String
 		return
 	var named := String(context.get("name", "")).to_lower()
 	if who == POLICY or who == "building":
-		_say("26-0417. THE BUILDING. AISLE 9. Someone has written underneath: there is no Aisle 9. And under that: there is on Fridays.")
+		_say("26-0417. THE VESPER BUILDING. AISLE 9.")
 	elif who in ["me", "myself", "yourself", "you", "player"] or who == named:
-		_say("There you are, on a card that has gone soft with handling. ON LOAN. TO YOU.")
+		_say("There is a card with your name and address. You have a household policy.")
 	elif who.contains("ivy"):
-		_say("IVY. No surname, no address, no policy. There are eleven cards. Every one is in a different handwriting.")
+		_say("IVY. There is no surname on the card.")
 	elif who.contains("walt") or who.contains("pruitt"):
-		_say("PRUITT, WALTER. The card has been taken out. A note says: Back soon. - W.P.")
+		_say("PRUITT, WALTER. Life, since 1952.")
 	elif who.contains("brandt") or who.contains("quill") or who.contains("talley") or who.contains("sloan") or who.contains("okafor"):
-		_say("There is a card. The last entry is dated October 20, 1986. That is Monday.")
+		_say("There is a card. The policy is paid up.")
 	else:
-		_say("%s. There is a card. The ink is not quite dry." % who.left(30).to_upper())
+		_say("%s. There is no card under that name." % who.left(30).to_upper())
 	_tick()
 
 
 func _type(first: PackedStringArray) -> void:
 	if room == "pool":
-		_say("You type a line on Dolores's machine. It corrects your spelling, and then your tone.")
+		_say("You type a line on Dolores's machine.")
 	elif room == "computer":
-		_say("You type %s. The screen says: You type %s. You stop, and so does it." % [" ".join(first).to_upper().left(30), " ".join(first).to_upper().left(30)])
+		_say("You type %s. The screen says: ENTER A TAPE NUMBER." % " ".join(first).to_upper().left(30))
 	elif room == "end":
-		_say("They have the keyboard. You notice that they have just typed the same thing.")
+		_say("Walt is using the keyboard.")
 	else:
-		_say("You are typing. You have been typing all along.")
+		_say("There is nothing here to type on.")
 	_tick()
 
 
 func _eat(id: String) -> void:
 	match id:
 		"sandwich":
-			_say("You take one bite. Upstairs, somebody says, quite distinctly, \"Hey.\" You put it back in its paper.")
+			_say("That is Walt's. You put it back in its paper.")
 		"sugar":
-			_say("You will want both of those.")
+			_say("You need the sugar for the coffee.")
 		"file":
-			_say("That is one way to close a file.")
+			_say("You shouldn't eat that.")
 		"plant":
-			_say("Real rubber. You did ask.")
+			_say("You shouldn't eat that.")
 		"mug", "pot":
 			_do("drink", id, "", "")
 		_:
-			_say("You are not that hungry, and it is not that kind of office.")
+			_say("You can't eat that.")
 
 
 func _use(id: String, joiner: String, other: String) -> void:
@@ -2021,4 +1988,4 @@ func _use(id: String, joiner: String, other: String) -> void:
 		"putter":
 			_bare_verb("golf")
 		_:
-			_say("How? Try something more exact.")
+			_say("How? Try a more exact command.")

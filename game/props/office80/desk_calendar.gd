@@ -1,6 +1,5 @@
 extends Prop
-## A blotter, two pens, a nameplate, and a day calendar for October 1986. The
-## pages after the seventeenth are filled in already.
+## A blotter, two pens, a nameplate, and a day calendar for October 1986.
 
 const PAGE := Vector2(0.105, 0.118)
 const DAYS: Array[String] = ["Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "Monday", "Tuesday"]
@@ -82,8 +81,6 @@ func turn(step: int) -> void:
 		leaf.hide()
 		_write(_front, day))
 	sound("page", _block.position, -10.0, randf_range(1.05, 1.2))
-	if day == 18 and step > 0:
-		Facts.put("office80.read_ahead")
 
 
 ## A page hung from the rings: the node, then weekday, number, month and note.
@@ -136,7 +133,7 @@ func _take_pen(player: Player, pen: Node3D) -> void:
 	_pen(shape)
 	held.pose = Transform3D(Basis.from_euler(Vector3(0.7, 0.4, 0)), Vector3(0.13, -0.16, -0.36))
 	held.verb = "Write on your hand"
-	var lines: Array[String] = ["You write: milk.", "You write: 5:06.", "You write: call home. The number won't come.", "You write your name. It is already there.", "The pen is dry. Your hand says so."]
+	var lines: Array[String] = ["You write: milk.", "You write: call home.", "You write: dry cleaner.", "The pen is running dry."]
 	held.on_use = func(by: Player) -> void:
 		var number := int(held.data.get("times", 0))
 		held.data["times"] = number + 1

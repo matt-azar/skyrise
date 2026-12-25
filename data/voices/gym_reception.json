@@ -1,18 +1,17 @@
 {
   "about": "Otis Bell on the loudspeakers, and what answers the telephone. Recorded by tools/audio/voices.py.",
   "lines": {
-    "welcome": {"voice": "am_onyx", "effect": "speaker", "speed": 0.92, "text": "Good evening, members. The pool is warm, the court is free, and the juice is fresh. Two of those are true."},
-    "running": {"voice": "am_onyx", "effect": "speaker", "speed": 0.92, "text": "A reminder. No running by the pool. Running is upstairs."},
-    "towels": {"voice": "am_onyx", "effect": "speaker", "speed": 0.92, "text": "Towels go down the chute. Only towels. You know who you are."},
-    "shoes": {"voice": "am_onyx", "effect": "speaker", "speed": 0.92, "text": "Would the owner of the brown shoes please collect the brown shoes."},
-    "closing": {"voice": "am_onyx", "effect": "speaker", "speed": 0.92, "text": "The club closes at ten. The lights do not seem to know that."},
-    "lengths": {"voice": "am_onyx", "effect": "speaker", "speed": 0.92, "text": "Swimmers, please count your own lengths. Sixty-four makes a mile. Sixty-three does not."},
-    "record": {"voice": "am_onyx", "effect": "speaker", "speed": 0.92, "text": "Attention, please. There is a new name on the record board. Well done, you."},
-    "phone_pool": {"voice": "af_nicole", "effect": "phone", "speed": 1.1, "text": "Pool. Nadia isn't here. If you are drowning, please come to the desk."},
-    "phone_court": {"voice": "am_fenrir", "effect": "phone", "text": "Court. If this is about the ball, I know about the ball."},
-    "phone_baths": {"voice": "bm_george", "effect": "phone", "speed": 0.92, "text": "Baths. The steam is on. Do not bring the newspaper."},
-    "phone_weights": {"voice": "am_michael", "effect": "phone", "speed": 0.95, "text": "Weights. Put them back where you found them. Thank you."},
-    "phone_boxing": {"voice": "am_puck", "effect": "phone", "speed": 1.08, "text": "Boxing. I'm in the middle of hitting something. Call back."},
-    "phone_desk": {"voice": "am_onyx", "effect": "phone", "speed": 0.95, "text": "Lapwing Athletic Club, front desk. Nobody is at the desk. You would know."}
+    "welcome": {"voice": "am_onyx", "effect": "speaker", "speed": 0.92, "text": "Good evening, members. The pool and the court are open until ten."},
+    "running": {"voice": "am_onyx", "effect": "speaker", "speed": 0.92, "text": "A reminder. No running by the pool, please. The running track is on level twenty."},
+    "towels": {"voice": "am_onyx", "effect": "speaker", "speed": 0.92, "text": "Please put used towels in the chute. Towels only, please."},
+    "shoes": {"voice": "am_onyx", "effect": "speaker", "speed": 0.92, "text": "Would the owner of the brown shoes please collect them from the front desk."},
+    "closing": {"voice": "am_onyx", "effect": "speaker", "speed": 0.92, "text": "The club closes at ten. Please return your keys to the front desk."},
+    "lengths": {"voice": "am_onyx", "effect": "speaker", "speed": 0.92, "text": "Swimmers, please write your lengths in the pool log. Sixty-four lengths make one mile."},
+    "phone_pool": {"voice": "af_nicole", "effect": "phone", "speed": 1.1, "text": "Pool. Nadia is not at her desk. In an emergency, please call the front desk."},
+    "phone_court": {"voice": "am_fenrir", "effect": "phone", "text": "Court. Coach Marrow is away until Tuesday. The court is open to members until ten."},
+    "phone_baths": {"voice": "bm_george", "effect": "phone", "speed": 0.92, "text": "Baths. The steam room is open. Please do not bring newspapers in with you."},
+    "phone_weights": {"voice": "am_michael", "effect": "phone", "speed": 0.95, "text": "Weights. Please put everything back when you finish. Thank you."},
+    "phone_boxing": {"voice": "am_puck", "effect": "phone", "speed": 1.08, "text": "Boxing. There is a class on. Please call back after eight."},
+    "phone_desk": {"voice": "am_onyx", "effect": "phone", "speed": 0.95, "text": "Lapwing Athletic Club, front desk. The desk is closed. It opens at seven in the morning."}
   }
 }

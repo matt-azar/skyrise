@@ -1,6 +1,6 @@
 extends Prop
 ## One of the painted runners upstairs. It is only there from the `comes`th
-## visit to the club on, so there is one more each time the player comes back.
+## visit to the club on.
 
 @export var comes := 1
 

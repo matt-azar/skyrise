@@ -106,7 +106,7 @@ func _process(delta: float) -> void:
 	if course == null:
 		return
 	var now := Time.get_ticks_msec() / 1000
-	(get_node(^"Screen0") as Label3D).text = "T+ %05d\nPLAYERS   1\nPAR      %d\nWIND      0" % [now, course.par()]
+	(get_node(^"Screen0") as Label3D).text = "T+ %05d\nHOLES     9\nPAR      %d\nWIND      0" % [now, course.par()]
 	(get_node(^"Screen1") as Label3D).text = "BRIDGE  %2d DEG\nROCKET %3d CM\nMOON   %s\nMILL    0 KW" % [
 			rad_to_deg(course.lanes[6].bridge_angle()), course.lanes[7].rocket_height(course.lanes[7].clock) * 100.0, "FULL"]
-	(get_node(^"Screen2") as Label3D).text = "HOLE NINE\nIN      %4d\nOUT        0\nDEPTH     --" % (course.stars.size() + 8)
+	(get_node(^"Screen2") as Label3D).text = "HOLE NINE\nBALLS   %4d\nCUP       OK\nLIGHTS    OK" % (course.stars.size() + 8)

@@ -2,7 +2,7 @@ class_name SecurityRepairBench
 extends Prop
 ## The bench where the building's cameras are mended: open the case, fit the
 ## right tube, wipe the lens, turn focus and iris until the test card is sharp,
-## shut the case and sign it off. There is always another one.
+## shut the case and sign it off.
 
 enum Part { CASE, TUBE, LENS, FOCUS, IRIS, SIGN }
 
@@ -145,7 +145,7 @@ func _make_tube(kind: int) -> Node3D:
 static func make_job(count: int) -> Dictionary:
 	var dice := RandomNumberGenerator.new()
 	dice.seed = hash("security repair %d" % count)
-	var places := Cctv.all().filter(func(camera: Dictionary) -> bool:
+	var places := Cctv.known().filter(func(camera: Dictionary) -> bool:
 		return not String(camera.name).begins_with("S ") and not String(camera.name).begins_with("Up "))
 	var words_for: Array = Building.read_json("res://data/security/workshop.json").jobs
 	var about: Dictionary = words_for[count % words_for.size()]
@@ -214,21 +214,21 @@ func _show_picture() -> void:
 ## What is still wrong with it, or nothing.
 func complaint() -> String:
 	if fitted == NONE:
-		return "There is no tube in it. It is a very small house."
+		return "There is no tube in the camera."
 	if fitted == BURNT:
-		return "That tube burned out years ago. Open the case and fit another."
+		return "The tube is burned out. Open the case and fit another."
 	if fitted == 3:
-		return "A very good picture. Of somewhere else. Try the tube on the ticket."
+		return "That is the wrong tube. Fit the one on the ticket."
 	if fitted != int(job.needs):
 		return "The picture rolls. The ticket asks for tube %s." % TUBES[int(job.needs)]
 	if dirt > 0.05:
-		return "Somebody left a thumb on the lens. Wipe it."
+		return "There is dirt on the lens. Wipe it."
 	if absf(focus - float(job.focus)) > FOCUS_NEAR:
-		return "The card is still soft. Turn the focus."
+		return "The test card is not sharp. Turn the focus."
 	if absf(iris - float(job.iris)) > IRIS_NEAR:
-		return "Too %s. Turn the iris." % ("dark" if iris < float(job.iris) else "bright")
+		return "The picture is too %s. Turn the iris." % ("dark" if iris < float(job.iris) else "bright")
 	if is_open:
-		return "It works. Shut the case before it notices."
+		return "The camera works. Shut the case."
 	return ""
 
 
@@ -245,7 +245,7 @@ func sign_off() -> bool:
 	var shelf := get_tree().get_first_node_in_group(SecurityRepairShelf.GROUP) as SecurityRepairShelf
 	if shelf != null:
 		shelf.add(job.title, job.color, job.remark)
-	Captions.say(self, "Signed off. %s" % job.remark)
+	Captions.say(self, "The camera is repaired and signed off.")
 	fact("security/camera_mended")
 	_next(number + 1)
 	_choose(Part.CASE)

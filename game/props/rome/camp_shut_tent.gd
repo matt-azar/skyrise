@@ -1,6 +1,6 @@
 class_name RomeCampShutTent
 extends Prop
-## A tent with somebody asleep in it. You are not going to see who.
+## A shut tent with somebody asleep in it.
 
 var _wait := 3.0
 var _hushed := 0.0
@@ -26,11 +26,8 @@ func _process(delta: float) -> void:
 
 func _listen(_player: Player) -> void:
 	_listened += 1
-	match _listened % 3:
-		1:
-			Captions.say(self, "Eight men sleep in a tent made for six. One of them is doing it for all of them.")
-		2:
-			_hushed = 25.0
-			_voice.speak("rome_camp_guard/calls")
-		0:
-			Captions.say(self, "Quiet. Too quiet to be asleep.")
+	if _listened % 2 == 1:
+		Captions.say(self, "Somebody is snoring.")
+	else:
+		_hushed = 25.0
+		_voice.speak("rome_camp_guard/calls")

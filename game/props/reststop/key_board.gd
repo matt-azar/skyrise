@@ -61,7 +61,7 @@ func _use(player: Player, room: String) -> void:
 		sound("reststop_key", _hooks[room].position, -10.0, 0.9)
 		_hang(room)
 	else:
-		Captions.say(self, "%s is out." % room)
+		Captions.say(self, "The key to %s is not here." % room)
 	_describe(room)
 
 

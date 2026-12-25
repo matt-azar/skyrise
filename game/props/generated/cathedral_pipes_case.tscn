@@ -1,0 +1,26 @@
+[gd_scene format=3]
+; built from 2efcb29852ed18659b0a57a5641bb70f as 82d57c8a894c3b626b7c699b0bc58263
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral_pipes/case.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(6, 3.2, 1.9)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.8, 5, 0.8)
+
+[node name="CathedralPipesCase" type="StaticBody3D" unique_id=1455983513]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -0.9)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 5.5, -0.1)
+shape = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.45, 5.5, -0.1)
+shape = SubResource("box_2")
+
+[node name="Case3" parent="." unique_id=1263308433 instance=ExtResource("ext_1")]

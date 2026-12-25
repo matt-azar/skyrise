@@ -66,9 +66,9 @@ func _make_spiral() -> void:
 		_left = 45.0 if start else 0.0
 		if start:
 			set_process(true)
-			Captions.say(self, "Stare at the red dot for a while. Then look at anything else.", 4.0)
+			Captions.say(self, "Look at the red dot until it stops.", 4.0)
 		else:
-			Captions.say(self, "Now look at the wall. It breathes."))
+			Captions.say(self, "Now look at the wall."))
 
 
 func _process(delta: float) -> void:
@@ -108,7 +108,7 @@ func _make_lines() -> void:
 	_station.pressed.connect(func(event: InputEvent) -> void:
 		if event.is_action_pressed(&"fire") and _truth.text.is_empty():
 			var off := roundi((amount - 1.0) * 100.0)
-			_truth.text = "EXACTLY RIGHT.\nYOU MEASURED." if off == 0 else "OFF BY %d%%.\nYOU SAID THEY WERE THE SAME." % absi(off)
+			_truth.text = "EXACTLY RIGHT." if off == 0 else "OFF BY %d%%." % absi(off)
 			sound("tile", Vector3(0, 1.5, 0), -8.0)
 			_station.say_hint("[Space]  Again      [Esc]  Step away")
 		elif event.is_action_pressed(&"fire"):
@@ -160,7 +160,7 @@ func _make_shade() -> void:
 		var tween := create_tween()
 		tween.tween_property(_strip, "position", home if _slid else home + Vector3(0.42, 0.09, 0), 0.7).set_trans(Tween.TRANS_SINE)
 		if _slid:
-			tween.tween_callback(func() -> void: Captions.say(self, "A and B are the same gray. They always were."))
+			tween.tween_callback(func() -> void: Captions.say(self, "A and B are the same gray."))
 		else:
 			tween.tween_callback(_strip.hide))
 

@@ -1,10 +1,9 @@
 extends Prop
-## A penny scale. It gives a weight and a printed fortune, and now and then the
-## weight is that of two people.
+## A penny scale. It gives a weight and a printed fortune.
 
-const FORTUNES: Array[String] = ["You will be on time for once.", "Someone has saved you a seat. Do not sit in it.", "The next car is the one you want.", "You left the lamp on. It is still on.",
-	"A long journey, most of it standing.", "Your other glove misses you.", "You are heavier than your footsteps.", "Do not count the stops.", "You will be remembered by your umbrella.",
-	"The person behind you is also waiting.", "Good news will come by the last car.", "You have been here before and enjoyed it."]
+const FORTUNES: Array[String] = ["Good news will come by mail.", "You will make a new friend at work.", "Take an umbrella on Thursday.", "A short trip will do you good.",
+	"An old friend is thinking of writing.", "Your next journey will be by water.", "Money owed to you will be paid.", "A change of shoes is advised.", "You will be on time tomorrow.",
+	"Be patient with a relative.", "You will enjoy a good supper.", "A lost item will turn up."]
 const DIAL := Vector3(0, 1.42, 0.065)
 
 var visits := 0
@@ -56,16 +55,13 @@ func _step_on() -> void:
 	set_process(true)
 	var held := Hands.carried(self)
 	_weight = _basis_weight + (held.mass * 2.2 if held != null else 0.0)
-	var two := visits % 4 == 0
-	if two:
-		_weight += 121.0
 	sound("subway_coin", Vector3(0, 1.0, 0.1), -10.0)
 	sound("subway_scale", Vector3(0, 0.3, 0.2), -5.0)
 	await get_tree().create_timer(2.4).timeout
 	if _station.in_use():
 		sound("subway_plunger", Vector3(0, 1.0, 0.1), -10.0)
 		var pounds := roundi(_weight)
-		Captions.say(self, ("%d pounds, the two of you. " % pounds if two else "%d pounds. " % pounds) + "The card says: \"%s\"" % FORTUNES[(visits * 5) % FORTUNES.size()], 8.0)
+		Captions.say(self, "%d pounds. The card says: \"%s\"" % [pounds, FORTUNES[(visits * 5) % FORTUNES.size()]], 8.0)
 
 
 func _process(delta: float) -> void:

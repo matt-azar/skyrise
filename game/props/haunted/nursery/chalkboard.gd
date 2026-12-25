@@ -1,7 +1,7 @@
 class_name HauntedChalkboard
 extends HauntedNursery
-## A nursery blackboard. Draw on it, walk away, and something is drawn beside
-## yours. The origin is on the wall, at the middle of the slate.
+## A nursery blackboard. Draw on it, leave it a good while, and there may be a
+## small drawing beside yours. The origin is on the wall, at the middle of the slate.
 
 const SIZE := Vector2(1.5, 0.94)
 const DOTS := Vector2i(720, 451)
@@ -11,14 +11,13 @@ const COLORS: Array[String] = ["ece8dc", "e8a0a0", "a8c8e0", "e8d890"]
 const ANSWERS: Array[Array] = [
 	# A girl in a frock.
 	[[[0.5, 0.05], [0.62, 0.1], [0.65, 0.2], [0.58, 0.3], [0.46, 0.31], [0.37, 0.22], [0.39, 0.1], [0.5, 0.05]], [[0.5, 0.31], [0.3, 0.72], [0.72, 0.72], [0.5, 0.31]], [[0.44, 0.45], [0.22, 0.52]], [[0.56, 0.45], [0.8, 0.5]], [[0.43, 0.72], [0.43, 0.92]], [[0.6, 0.72], [0.6, 0.92]], [[0.46, 0.16], [0.46, 0.18]], [[0.56, 0.16], [0.56, 0.18]], [[0.44, 0.23], [0.5, 0.26], [0.57, 0.23]], [[0.36, 0.08], [0.28, 0.02], [0.26, 0.12], [0.38, 0.1]]],
-	# You, and somebody taller.
+	# Two people.
 	[[[0.3, 0.35], [0.38, 0.38], [0.38, 0.47], [0.3, 0.5], [0.22, 0.46], [0.22, 0.38], [0.3, 0.35]], [[0.3, 0.5], [0.3, 0.75]], [[0.16, 0.62], [0.3, 0.56], [0.44, 0.62]], [[0.2, 0.95], [0.3, 0.75], [0.4, 0.95]], [[0.68, 0.02], [0.76, 0.06], [0.76, 0.16], [0.68, 0.2], [0.6, 0.15], [0.6, 0.06], [0.68, 0.02]], [[0.68, 0.2], [0.68, 0.66]], [[0.68, 0.66], [0.6, 0.95]], [[0.68, 0.66], [0.76, 0.95]], [[0.68, 0.3], [0.5, 0.42], [0.38, 0.52]], [[0.68, 0.3], [0.86, 0.45]]],
-	# The house, with a face at the top.
+	# The house.
 	[[[0.15, 0.95], [0.15, 0.5], [0.85, 0.5], [0.85, 0.95], [0.15, 0.95]], [[0.08, 0.52], [0.5, 0.18], [0.92, 0.52]], [[0.44, 0.95], [0.44, 0.74], [0.56, 0.74], [0.56, 0.95]], [[0.22, 0.6], [0.34, 0.6], [0.34, 0.72], [0.22, 0.72], [0.22, 0.6]], [[0.66, 0.6], [0.78, 0.6], [0.78, 0.72], [0.66, 0.72], [0.66, 0.6]], [[0.43, 0.34], [0.57, 0.34], [0.57, 0.47], [0.43, 0.47], [0.43, 0.34]], [[0.47, 0.38], [0.47, 0.4]], [[0.53, 0.38], [0.53, 0.4]], [[0.46, 0.435], [0.5, 0.45], [0.54, 0.435]]],
 	# Hopscotch.
 	[[[0.4, 0.98], [0.4, 0.8], [0.6, 0.8], [0.6, 0.98], [0.4, 0.98]], [[0.4, 0.8], [0.4, 0.62], [0.6, 0.62], [0.6, 0.8]], [[0.3, 0.62], [0.3, 0.44], [0.7, 0.44], [0.7, 0.62], [0.3, 0.62]], [[0.5, 0.62], [0.5, 0.44]], [[0.4, 0.44], [0.4, 0.26], [0.6, 0.26], [0.6, 0.44]], [[0.3, 0.26], [0.35, 0.1], [0.5, 0.03], [0.65, 0.1], [0.7, 0.26], [0.3, 0.26]]],
 ]
-const NOTES: Array[String] = ["who is that?", "mine is better", "draw a cat", "me next"]
 
 ## Every stroke: its color, then its points from 0 to 1 across and down.
 var strokes: Array = []
@@ -30,7 +29,6 @@ var _station: PropStation
 var _down := false
 var _color := 0
 var _new := false
-var _note: Label3D
 var _at := Vector2(0.5, 0.5)
 var _tip: Node3D
 
@@ -60,7 +58,6 @@ func _ready() -> void:
 	quad.size = SIZE
 	quad.material = paint
 	part(quad, Vector3(0, 0, FRONT - 0.005))
-	_note = words("", 0.1, Vector3(0.4, -0.36, FRONT), Color("ece8dc", 0.9), "hand")
 	_tip = pivot(Vector3.ZERO)
 	cylinder(0.007, 0.06, Vector3(0.012, -0.012, 0.03), "#ece8dc r1", _tip).rotation = Vector3(1.0, 0, 0.5)
 	_tip.hide()
@@ -74,17 +71,16 @@ func _ready() -> void:
 		var there := house()
 		if _new and there != null:
 			there.tell(&"drawn"))
-	HauntedHouse.behind_back(self, 5.0, Vector3.ZERO, _draw_back)
+	HauntedHouse.behind_back(self, 45.0, Vector3.ZERO, _draw_back)
 
 
 func more() -> Variant:
-	return {"strokes": strokes, "answers": answers, "note": _note.text}
+	return {"strokes": strokes, "answers": answers}
 
 
 func restore_more(saved: Variant) -> void:
 	strokes = (saved.strokes as Array).duplicate(true)
 	answers = int(saved.answers)
-	_note.text = saved.note
 	_repaint()
 
 
@@ -110,7 +106,6 @@ func draw(at: Vector2, starts := false) -> void:
 
 func rub_out() -> void:
 	strokes.clear()
-	_note.text = ""
 	sound("hotel_wipe", Vector3.ZERO, -8.0)
 	_repaint()
 
@@ -147,12 +142,11 @@ func _place(at: Vector2) -> Vector3:
 
 
 func _draw_back() -> void:
-	if not _new or away() < 1.6 or away() > 14.0:
+	if not _new or away() < 3.0 or away() > 14.0:
 		return
 	_new = false
 	var there := house()
 	if there != null and there.is_rested("pip"):
-		_note.text = "thank you for finding me"
 		return
 	var wide := 0.24
 	var corner := Vector2(0.73 if answers % 2 == 0 else 0.03, 0.06)
@@ -162,10 +156,7 @@ func _draw_back() -> void:
 			flat.append(snappedf(corner.x + (point[0] + randf_range(-0.012, 0.012)) * wide, 0.001))
 			flat.append(snappedf(corner.y + (point[1] + randf_range(-0.012, 0.012)) * wide * SIZE.x / SIZE.y * 1.5, 0.001))
 		strokes.append([COLORS[1], flat])
-	_note.text = NOTES[answers % NOTES.size()]
-	_note.position.x = -0.35 if answers % 2 == 0 else 0.35
 	answers += 1
-	sound("office80_chalk", Vector3.ZERO, -12.0, 1.3)
 	_repaint()
 
 

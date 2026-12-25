@@ -7,7 +7,7 @@ signal taken(gone: bool)
 const Spread := preload("res://game/props/mall/east16/spread.gd")
 const HINT := "[A] [D]  Turn pages     [F]  Take it along     [Esc]  Put it back"
 const HINT_IN_HAND := "[A] [D]  Turn pages     [Esc]  Close it"
-const HINT_CHOICE := "[1] [2]  Decide     [A] [D]  Peek     [Esc]  Close it"
+const HINT_CHOICE := "[1] [2]  Choose     [A] [D]  Turn pages     [Esc]  Close it"
 const COLORS: Dictionary[String, String] = {"moby": "#1d3f5a", "walden": "#355c3a", "dickinson": "#5a4a7a", "whitman": "#4a6a2c", "wallpaper": "#c8a030", "quiet": "#b84830", "errand": "#c8442c", "mole": "#23305c", "toast": "#c88a20", "elevators": "#1f8a86", "alice": "#b04058", "boat": "#2388a4"}
 
 var text := ""
@@ -47,7 +47,7 @@ func use(by: Player) -> void:
 		_set_away(false)
 		Sounds.play(self, "mall_book_slide", Vector3.ZERO, -8.0)
 	else:
-		Captions.say(self, "A gap the width of %s." % title)
+		Captions.say(self, "%s goes here." % title)
 
 
 func read_in_hand(by: Player) -> void:

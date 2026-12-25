@@ -1,12 +1,12 @@
 extends WhiteRoomBathFitting
-## Five hats on two shelves, for heads that somebody guessed at.
+## Five hats of very different sizes on two shelves.
 
 const HATS: Array[Dictionary] = [
-	{"at": Vector3(-0.58, 1.02, 0.2), "size": Vector3(0.07, 0.06, 0.07), "paint": "#2e3130 r0.6", "line": "It would suit a thumb."},
-	{"at": Vector3(-0.2, 1.02, 0.2), "size": Vector3(0.3, 0.17, 0.33), "paint": "#6d7a72 r0.85", "line": "It fits. This is the only one they measured."},
-	{"at": Vector3(0.42, 1.02, 0.2), "size": Vector3(0.62, 0.15, 0.3), "paint": "#8c7a62 r0.85", "line": "Two crowns, one brim. For someone who was seen from two sides.", "double": true},
-	{"at": Vector3(-0.3, 1.55, 0.22), "size": Vector3(0.62, 0.62, 0.4), "paint": "#22262a r0.4", "line": "It is dark in here, and larger than it looked.", "deep": true},
-	{"at": Vector3(0.5, 1.55, 0.2), "size": Vector3(0.13, 0.66, 0.13), "paint": "#22262a r0.4", "line": "It balances on the very top."},
+	{"at": Vector3(-0.58, 1.02, 0.2), "size": Vector3(0.07, 0.06, 0.07), "paint": "#2e3130 r0.6", "line": "It is much too small."},
+	{"at": Vector3(-0.2, 1.02, 0.2), "size": Vector3(0.3, 0.17, 0.33), "paint": "#6d7a72 r0.85", "line": "It fits."},
+	{"at": Vector3(0.42, 1.02, 0.2), "size": Vector3(0.62, 0.15, 0.3), "paint": "#8c7a62 r0.85", "line": "It has two crowns.", "double": true},
+	{"at": Vector3(-0.3, 1.55, 0.22), "size": Vector3(0.62, 0.62, 0.4), "paint": "#22262a r0.4", "line": "It comes down over your eyes.", "deep": true},
+	{"at": Vector3(0.5, 1.55, 0.2), "size": Vector3(0.13, 0.66, 0.13), "paint": "#22262a r0.4", "line": "It is too narrow to stay on."},
 ]
 
 var _hats: Array[Node3D] = []

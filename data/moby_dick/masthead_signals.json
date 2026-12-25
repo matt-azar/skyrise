@@ -1,15 +1,15 @@
 {
   "about": "What the ship's flags answer, at most eight letters and spaces. * is her own flag. See game/props/moby/masthead_flags.gd.",
   "replies": {
-    "HELLO": "WHO ASKS", "HI": "WHO ASKS", "AHOY": "AHOY", "WHO": "PEQUOD", "SHIP": "PEQUOD", "NAME": "ISHMAEL", "PEQUOD": "*",
-    "WHALE": "WHERE", "WHALES": "HOW MANY", "MOBY": "NOT YET", "DICK": "NOT YET", "WHITE": "SAY LESS", "SPERM": "WHERE", "THAR": "WHERE",
-    "AHAB": "BELOW", "CAPTAIN": "BELOW", "ISHMAEL": "ALOFT", "QUEEQUEG": "ASLEEP", "STARBUCK": "WORRIED", "STUBB": "SMOKING", "FLASK": "HUNGRY",
-    "TASHTEGO": "ALOFT", "DAGGOO": "ALOFT", "PIP": "LISTEN", "FEDALLAH": "WATCHING", "ELIJAH": "NO MORE", "PELEG": "ASHORE", "BILDAD": "ASHORE",
-    "IVY": "ABOARD", "HAT": "TOO LATE", "HOME": "NOT YET", "NANTUCKE": "ONE DAY", "BOSTON": "WHERE", "NEW YORK": "WE SEE", "NYC": "WE SEE",
-    "RACHEL": "STILL", "HELP": "SAME", "SOS": "WHAT IS", "YES": "AYE", "NO": "NAY", "AYE": "AYE", "WHY": "DONT ASK", "WHERE": "NOT DOWN", "WHEN": "XMAS",
-    "XMAS": "SAILING", "CHRISTMA": "SAILING", "SNOW": "WARM", "COLD": "FLIP", "RUM": "SEND IT", "SOUP": "CLAM", "CLAM": "OR COD", "COD": "OR CLAM", "FOOD": "CLAM",
-    "LOVE": "SENT", "SORRY": "GRANTED", "GOODBYE": "GOD KEEP", "BYE": "GOD KEEP", "SKYRISE": "TOO DRY", "SEA": "MISS IT",
-    "CALL ME": "ISHMAEL", "COFFIN": "FLOATS", "SHARK": "SEVERAL", "DAMN": "LANGUAGE"
+    "HELLO": "AHOY", "HI": "AHOY", "AHOY": "AHOY", "WHO": "PEQUOD", "SHIP": "PEQUOD", "NAME": "PEQUOD", "PEQUOD": "*",
+    "WHALE": "WHERE", "WHALES": "HOW MANY", "MOBY": "NOT SEEN", "DICK": "NOT SEEN", "WHITE": "NOT SEEN", "SPERM": "WHERE", "THAR": "WHERE",
+    "AHAB": "BELOW", "CAPTAIN": "BELOW", "ISHMAEL": "ALOFT", "QUEEQUEG": "ASHORE", "STARBUCK": "ON DECK", "STUBB": "ON DECK", "FLASK": "AT MESS",
+    "TASHTEGO": "ALOFT", "DAGGOO": "ALOFT", "PIP": "BELOW", "FEDALLAH": "BELOW", "ELIJAH": "ASHORE", "PELEG": "ASHORE", "BILDAD": "ASHORE",
+    "HAT": "NOT SEEN", "HOME": "OUR PORT", "NANTUCKE": "OUR PORT", "BOSTON": "NORTH", "NEW YORK": "IN PORT", "NYC": "IN PORT",
+    "RACHEL": "NOT SEEN", "HELP": "WHAT AID", "SOS": "WHAT AID", "YES": "AYE", "NO": "NAY", "AYE": "AYE", "WHERE": "IN PORT", "WHEN": "XMAS",
+    "XMAS": "SAILING", "CHRISTMA": "SAILING", "SNOW": "ALL DAY", "COLD": "AYE", "RUM": "NONE", "SOUP": "CLAM", "CLAM": "OR COD", "COD": "OR CLAM", "FOOD": "CLAM",
+    "LOVE": "THANKS", "SORRY": "ALL WELL", "GOODBYE": "GOOD BYE", "BYE": "GOOD BYE", "SEA": "NO WIND",
+    "CALL ME": "ISHMAEL", "SHARK": "WHERE"
   },
-  "others": ["REPEAT", "NAME IT", "WE SEE", "IS IT SO", "TELL HIM", "ALL WELL", "NO WIND", "SPELL IT", "*"]
+  "others": ["REPEAT", "ALL WELL", "SPELL IT", "NO WIND", "*"]
 }

@@ -1,7 +1,7 @@
 class_name WhiteRoomBathFitting
 extends WhiteRoomProp
 ## Base for the furniture of the white room's bathroom and wardrobe: doors and
-## drawers that remember, steam, and lettering by someone who has only seen it.
+## drawers that remember, steam, and lettering that is not quite right.
 
 const GOLD := "#c2b48e r0.3 m0.6"
 const WHITE := "#e6e8e0 r0.45"

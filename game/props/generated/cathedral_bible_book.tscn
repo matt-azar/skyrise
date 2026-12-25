@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 3c012cfb98175072d69ffd6d47d09430 as f4563d28d5bf8a4242d9bafdbf4ea978
+
+[ext_resource type="Script" path="res://game/props/cathedral/bible_lectern.gd" id="ext_1"]
+
+[node name="CathedralBibleBook" type="StaticBody3D" unique_id=1369538309]
+script = ExtResource("ext_1")

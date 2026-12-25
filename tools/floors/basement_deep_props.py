@@ -1,6 +1,7 @@
 """The still parts of the waterworks and the footings: vaults, portals, quays, bridges,
 columns, the chamber, furniture, and the entries of everything that has a script.
 basement_deep.py imports it and calls write()."""
+import copy
 from basement_kit import *
 
 K = {}
@@ -104,6 +105,8 @@ add("deep_lamp_hanging", [lathe([[0, -.09], [.09, -.09], [.11, -.05], [.1, 0], [
     lathe([[0, .02], [.022, .06], [.015, .11], [0, .17]], 0, 0, 0, "#ffb75c r1 g5", 10), lathe([[.02, .4], [.05, .34], [.2, .27], [.21, .262]], 0, 0, 0, IRON, 18),
     tube([[-.11, -.04, 0], [-.13, .15, 0], [-.05, .36, 0]], .006, IRON, sides=5), tube([[.11, -.04, 0], [.13, .15, 0], [.05, .36, 0]], .006, IRON, sides=5), cyl(.014, 4, 0, .4, 0, IRON)], merge=True)
 K["deep_lamp_hanging"]["boxes"][-1]["size"][1] = 1.35
+K["deep_lamp_long"] = copy.deepcopy(K["deep_lamp_hanging"])  # For the pump hall, whose vault is higher.
+K["deep_lamp_long"]["boxes"][-1]["size"][1] = 2.6
 
 # ---- Quay and slips
 add("deep_quay_beam", [cyl(.2, 2.2, 0, 0, 0, IRON, True), lathe([[.22, 0], [.22, .12], [.13, .2], [.1, .3]], 0, 0, 0, IRON, 16), lathe([[.1, 0], [.14, .1], [.24, .22], [.24, .3]], 0, 1.95, 0, IRON, 16), b(.3, .24, 7.1, 0, 2.24, 0, IRON), b(.42, .05, 7.1, 0, 2.2, 0, IRON), b(.55, .1, 7.1, 0, 2.4, 0, STONE)], merge=True)
@@ -177,4 +180,4 @@ scripted("chamber", "chamber")
 def write():
     import basement_deep_things as things
     things.define(globals())
-    wprops("deep", K)
+    wprops("deep", K, apart=True)

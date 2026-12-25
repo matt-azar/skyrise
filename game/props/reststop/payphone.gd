@@ -86,7 +86,7 @@ func _hang_up() -> void:
 		_paid = false
 		RestStop.of(self).give_quarters(1)
 		sound("reststop_coin", Vector3(0, 1.05, 0.12), -8.0, 0.8)
-		Captions.say(self, "The quarter comes back.")
+		Captions.say(self, "Your quarter is returned.")
 
 
 func _on_pressed(event: InputEvent) -> void:
@@ -125,14 +125,14 @@ func _connect(visit: int) -> void:
 	var lines: Array = NUMBERS.get(digits, ["phone_wrong"])
 	if lines == ["busy"]:
 		_play("loop_phone_busy")
-		Captions.say(self, "Busy. It is this telephone.")
+		Captions.say(self, "The line is busy.")
 		return
 	_play("loop_phone_ringback")
 	await get_tree().create_timer(4.4 if not lines.is_empty() else 9.0, false).timeout
 	if visit != _visit:
 		return
 	if lines.is_empty(): # The motel's desk.
-		Captions.say(self, "You can hear it ringing, in the office, over there.")
+		Captions.say(self, "The telephone rings in the motel office. Nobody answers.")
 		return
 	_line.stop()
 	sound("reststop_receiver", FACE, -16.0, 1.2)

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 68497621ebab09053c0077a8858d8fed as fa44abae00a2ab814a0dcc7e205c3d90
+
+[ext_resource type="Script" path="res://game/props/hotel/kitchen_doors.gd" id="ext_1"]
+
+[node name="RestKitchenDoors" type="StaticBody3D" unique_id=548657311]
+script = ExtResource("ext_1")

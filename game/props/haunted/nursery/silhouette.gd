@@ -1,7 +1,7 @@
 class_name HauntedSilhouette
 extends HauntedNursery
-## A cut-paper profile in an oval frame. It faces the other way when nobody is
-## looking, and Pip's is empty while she is hiding. The origin is on the wall.
+## A cut-paper profile in an oval frame. It may face the other way after a
+## while, and Pip's is empty while she is hiding. The origin is on the wall.
 
 ## josiah, adelaide, ambrose or pip.
 @export var who := "pip"
@@ -23,8 +23,8 @@ func _ready() -> void:
 	part(HauntedShapes.prism(_profile(), 0.002, Blocks.material("#14100f r0.9")), Vector3(0, 0.008, 0), _cut)
 	_cut.scale = Vector3.ONE * (0.98 if who == "pip" else 1.12)
 	handle("Look at the picture", Vector3(0.3, 0.38, 0.05), Vector3(0, 0, 0.02), func(_by: Player) -> void:
-		say(title if _cut.visible else "The frame is empty. She is out."))
-	HauntedHouse.behind_back(self, 13.0, Vector3.ZERO, func() -> void:
+		say(title if _cut.visible else "The frame is empty."))
+	HauntedHouse.behind_back(self, 240.0, Vector3.ZERO, func() -> void:
 		if away() < 12.0:
 			_cut.scale.x = -_cut.scale.x)
 	if who == "pip":

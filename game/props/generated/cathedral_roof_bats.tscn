@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from e7a199578eee6f3e06b10a48aa8d5068 as 93fa74b2fc74a152e2431ec31189b82d
+
+[ext_resource type="Script" path="res://game/props/cathedral/roof_bats.gd" id="ext_1"]
+
+[node name="CathedralRoofBats" type="StaticBody3D" unique_id=1234017884]
+script = ExtResource("ext_1")

@@ -3,28 +3,28 @@
     "name": "sign-on procedure", "style": "typed", "size": [0.21, 0.28],
     "pages": [[
       { "title": "Signing on" }, { "line": true },
-      { "text": "1. Something is always playing. Check that it still is." },
+      { "text": "1. Check which deck is on the air." },
       { "text": "2. Put the next record on the other deck. Needle down, then start it." },
       { "text": "3. Bring its fader up. Press ON. Take the old one off the air." },
-      { "text": "4. MIC on before you speak. MIC off before you sigh." },
-      { "text": "5. Follow the board. It fills itself in." },
+      { "text": "4. MIC on before you speak, and off as soon as you finish." },
+      { "text": "5. Follow the program log. It ticks each item as it goes out." },
       { "gap": 8 },
-      { "hand": "6. Eight seconds of nothing and it isn't our hour anymore.   - D.M." }
+      { "hand": "6. More than eight seconds of dead air has to be written up.   - D.M." }
     ]]
   },
   "deck_b": {
     "name": "sticky note", "style": "note", "size": [0.09, 0.09],
     "pages": [[
       { "text": "Del:", "points": 88 },
-      { "text": "Do NOT spin the 4 A.M. one backward.", "points": 88 },
-      { "text": "I mean it this time.", "points": 88 }
+      { "text": "The needle on deck B is worn.", "points": 88 },
+      { "text": "New ones come Friday.", "points": 88 }
     ]]
   },
   "silence": {
     "name": "sticky note", "style": "note", "size": [0.09, 0.09], "paper": "f0c890",
     "pages": [[
-      { "text": "If it goes quiet, don't fill it.", "points": 96 },
-      { "text": "Someone will.", "points": 96 }
+      { "text": "Dead air over 50 seconds starts a tape.", "points": 96 },
+      { "text": "Take MIC off if it leaves it on.", "points": 96 }
     ]]
   },
   "license": {
@@ -34,20 +34,20 @@
       { "text": "HALFLIGHT", "center": true, "points": 80 },
       { "text": "108.3 megacycles", "center": true },
       { "gap": 10 },
-      { "text": "Granted leave to broadcast between dusk and dawn, until one or the other arrives.", "center": true },
+      { "text": "is licensed to broadcast at 10 kilowatts, between sunset and sunrise.", "center": true },
       { "gap": 14 },
-      { "small": "The dial ends at 108. The applicant was informed of this and thanked the board.", "center": true },
+      { "small": "This frequency is above the standard broadcast band, and some receivers will not tune to it.", "center": true },
       { "gap": 14 }, { "line": true },
-      { "columns": [["Operator", "D. Marrow"], ["Second operator", "(already on file)"], ["Expires", "No"]] }
+      { "columns": [["Operator", "D. Marrow"], ["Second operator", "P. Ostrander"], ["Expires", "June 30, 1977"]] }
     ]]
   },
   "couch": {
     "name": "note by the lamp", "style": "letter", "size": [0.15, 0.2],
     "pages": [[
-      { "hand": "Whoever has the couch:", "points": 58 },
-      { "hand": "I put a blanket on you around four. You said thank you.", "points": 58 },
+      { "hand": "To whoever sleeps here next:", "points": 58 },
+      { "hand": "The blanket is in the bottom drawer. Please fold it when you get up.", "points": 58 },
       { "gap": 8 },
-      { "hand": "Then I heard you come in downstairs.", "points": 58 }
+      { "hand": "The lamp gets hot, so turn it off.   - Tilley", "points": 58 }
     ]]
   }
 }

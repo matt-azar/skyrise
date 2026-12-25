@@ -1,16 +1,16 @@
 extends WhiteRoomBathFitting
-## A chest of three drawers: spectacles to try, neckties that were only ever seen
-## tied, and gloves. A shoe horn lies on top.
+## A chest of three drawers: spectacles to try, neckties with sewn
+## knots, and gloves. A shoe horn lies on top.
 
 const LENSES := "res://game/props/white_room/bath_lenses.gdshader"
 const SIZE := Vector3(1.1, 0.24, 0.24)
 const WEAR := 6.0 # Seconds.
 const PAIRS: Array[String] = [
-	"For someone who needed them very much.",
-	"For someone with twice as many eyes.",
-	"For someone whose eyes look sideways.",
-	"For someone a great deal larger.",
-	"Only the idea of spectacles. There is no glass in these.",
+	"The lenses are very strong.",
+	"They have four lenses.",
+	"The lenses are set very far apart.",
+	"They are too large.",
+	"There is no glass in them.",
 ]
 
 var wearing := -1
@@ -89,7 +89,7 @@ func _fill_neckties(inside: Node3D) -> void:
 	merge_parts(inside)
 	handle("Untie a necktie", Vector3(SIZE.x - 0.08, 0.08, 0.2), Vector3(0, 0.05, 0), func(_player: Player) -> void:
 		sound(S + "robe", Vector3(0, 0.5, 0.2), -10.0, 1.3)
-		Captions.say(self, "The knot is part of the cloth. Nobody told them it comes undone."), inside)
+		Captions.say(self, "The knot is sewn on."), inside)
 
 
 func _fill_gloves(inside: Node3D) -> void:
@@ -105,7 +105,7 @@ func _fill_gloves(inside: Node3D) -> void:
 	merge_parts(inside)
 	handle("Try on a glove", Vector3(SIZE.x - 0.08, 0.08, 0.2), Vector3(0, 0.05, 0), func(_player: Player) -> void:
 		sound(S + "robe", Vector3(0, 0.3, 0.2), -10.0, 1.3)
-		Captions.say(self, "There is a finger left over."), inside)
+		Captions.say(self, "It has six fingers."), inside)
 
 
 func _try_on(_player: Player) -> void:
@@ -153,7 +153,6 @@ func _use_horn(player: Player) -> void:
 		_horn_place.prompt = "Take the shoe horn"
 		return
 	if not _horn.visible:
-		Captions.say(self, "A clean place where a shoe horn goes.")
 		return
 	_horn.hide()
 	_horn_place.prompt = "Put back the shoe horn"
@@ -163,5 +162,4 @@ func _use_horn(player: Player) -> void:
 	held.pose = Transform3D(Basis(Vector3.UP, 0.9) * Basis(Vector3.BACK, 0.4), Vector3(0.17, -0.18, -0.42))
 	held.on_use = func(by: Player) -> void:
 		Sounds.play(by.camera, "aquarium_shell", Vector3(0, -0.1, -0.3), -12.0, 1.6)
-		Captions.say(by, "A small, polite note. That may be what they thought it was for.")
 	hands.take(held)

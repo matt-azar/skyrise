@@ -66,8 +66,8 @@ func _read(_player: Player) -> void:
 	var measures := MobyBowerMeasures.of(self)
 	var count := measures.found.size() if measures != null else 0
 	if count == 0:
-		Captions.say(self, "A paper arm, blank from shoulder to wrist. It is waiting for figures.", 4.0)
+		Captions.say(self, "A paper arm. Figures from the skeleton are copied here.", 4.0)
 	elif count < MobyBowerMeasures.PLACES.size():
 		Captions.say(self, "%d of %d figures. “I did not trouble myself with the odd inches”" % [count, MobyBowerMeasures.PLACES.size()], 4.5)
 	else:
-		Captions.say(self, "All ten. The rest is to “remain a blank page for a poem I was then composing”.", 6.0)
+		Captions.say(self, "All ten figures. The rest is to “remain a blank page for a poem I was then composing”.", 6.0)

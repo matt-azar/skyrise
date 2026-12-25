@@ -1,7 +1,7 @@
 extends Prop
 ## The gatehouse telephone. Five numbers are written on the wall beside it.
 
-const NUMBERS: Array[Array] = [["The time", "time"], ["Lost property", "lost"], ["Complaints", "complaints"], ["The canteen", "canteen"], ["51", "ivy"]]
+const NUMBERS: Array[Array] = [["The time", "time"], ["Lost property", "lost"], ["Complaints", "complaints"], ["The canteen", "canteen"], ["Front desk", "front_desk"]]
 const REST := Vector3(0, 1.625, 0.13)
 
 var _station: PropStation
@@ -27,7 +27,7 @@ func _ready() -> void:
 	var card := pivot(Vector3(0.29, 1.47, 0.0))
 	box(Vector3(0.21, 0.24, 0.004), Vector3(0, 0, 0.004), "#efe6cc r0.9", card)
 	for i: int in NUMBERS.size():
-		words("%d  %s" % [i + 1, NUMBERS[i][0]], 0.027, Vector3(-0.09, 0.085 - i * 0.042, 0.007), Color("1f3a5a") if i < 4 else Color("1f5a3c"), "hand", card).horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		words("%d  %s" % [i + 1, NUMBERS[i][0]], 0.027, Vector3(-0.09, 0.085 - i * 0.042, 0.007), Color("1f3a5a"), "hand", card).horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	tube([Vector3(-0.09, 1.3, 0.08), Vector3(-0.14, 1.12, 0.09), Vector3(-0.17, 1.2, 0.09), Vector3(-0.15, 1.4, 0.1), Vector3(-0.1, 1.6, 0.13)], 0.005, black)
 	_voice = Voice.add_to(self, Vector3(0, 1.6, 0.2), 0.0)
 	_voice.said.connect(func(_id: String) -> void:

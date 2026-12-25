@@ -138,7 +138,7 @@ func _process(delta: float) -> void:
 		_rolling.volume_db = -60.0
 		sound("office80_maze_drop", _board.position, -8.0)
 		if maze.reached > maze.path.size() * 0.7:
-			Captions.say(self, "So close to five o'clock.", 1.6)
+			Captions.say(self, "The ball fell in.", 1.6)
 	elif maze.won:
 		_rolling.volume_db = -60.0
 		finish(_clock)
@@ -149,5 +149,5 @@ func finish(seconds: float) -> void:
 	var best := float(Facts.value(BEST, 0.0))
 	if best <= 0.0 or seconds < best:
 		Facts.put(BEST, seconds)
-	Captions.say(self, "%.1f seconds. %s" % [seconds, "Nobody saw." if best <= 0.0 else "Your best." if seconds < best else "Your best is %.1f." % best])
+	Captions.say(self, "%.1f seconds. %s" % [seconds, "Your first time." if best <= 0.0 else "Your best." if seconds < best else "Your best is %.1f." % best])
 	_show_best()

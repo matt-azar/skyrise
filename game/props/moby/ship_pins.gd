@@ -3,14 +3,14 @@ extends Prop
 
 ## Each: what it is, and what comes of touching it. A place on the rail starts at its own.
 const LINES: Array[Array] = [
-	["Fore topsail halyard. It is as tight as a fiddle.", "moby_ship_line", 1.0],
-	["The main brace. The yard shifts a hand’s breadth and thinks better of it.", "moby_ship_yard", 0.9],
-	["Clew line. It gives, then takes back what it gave.", "moby_ship_line", 1.2],
-	["This tooth is loose in its hole. They mostly are, at that age.", "moby_ship_tooth", 1.0],
-	["Buntline. A little snow comes down from somewhere.", "moby_ship_line", 1.1],
-	["The tooth is as long as your hand. There were about fifty in the jaw.", "moby_ship_tooth", 0.85],
-	["Topgallant sheet. Not in use since the last captain, or the one before.", "moby_ship_yard", 1.15],
-	["Somebody has scratched a tally into the root, and stopped at 19.", "moby_ship_tooth", 1.1],
+	["Fore topsail halyard. It is hauled tight.", "moby_ship_line", 1.0],
+	["Main brace. It turns the main yard.", "moby_ship_yard", 0.9],
+	["Clew line. It hauls up the corner of a sail.", "moby_ship_line", 1.2],
+	["This pin is a sperm whale’s tooth. It is loose in its hole.", "moby_ship_tooth", 1.0],
+	["Buntline. It gathers the foot of a sail.", "moby_ship_line", 1.1],
+	["A sperm whale’s tooth, as long as your hand.", "moby_ship_tooth", 0.85],
+	["Topgallant sheet. It holds the sail down to the yard.", "moby_ship_yard", 1.15],
+	["There is a tally of nineteen scratched into the tooth.", "moby_ship_tooth", 1.1],
 ]
 
 @export var first := 0

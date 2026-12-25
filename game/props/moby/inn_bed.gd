@@ -66,7 +66,7 @@ func _ready() -> void:
 	_voice = Voice.add_to(self, Vector3(0, 0.9, 0.5))
 	MobyInnParts.allow(_sleep, false)
 	handle("Look at the harpoon", Vector3(0.16, 2.2, 0.16), Vector3(1.42, 1.1, 0.14), func(_player: Player) -> void:
-		Captions.say(self, "“A tall harpoon standing at the head of the bed.” It has been sharpened until the edge is white." if nights % 2 == 0 else "It was here when you lay down. It is against the wall now, and the edge has soap on it."))
+		Captions.say(self, "“A tall harpoon standing at the head of the bed.”" if nights % 2 == 0 else "The harpoon is leaning on the wall. There is soap on its edge."))
 	_show()
 	set_process(false)
 
@@ -107,7 +107,7 @@ func _on_lie_down(player: Player) -> void:
 	set_process(true)
 	(func() -> void: player.pitch = 0.0).call_deferred()
 	if nights == 0:
-		Captions.say(self, "“There’s plenty of room for two to kick about in that bed; it’s an almighty big bed that.” It is also very cold.")
+		Captions.say(self, "“There’s plenty of room for two to kick about in that bed; it’s an almighty big bed that.”")
 
 
 func _process(_delta: float) -> void:
@@ -131,12 +131,10 @@ func _on_call(_player: Player) -> void:
 	_calls += 1
 	if _calls % 3 == 1:
 		sound("moby_inn_snore", Vector3(0.5, 0.8, 0.5), -5.0)
-		Captions.say(self, "“But his only answer was a snore.” There is nobody in the bed.")
+		Captions.say(self, "“But his only answer was a snore.”")
 	elif _calls % 3 == 2:
-		sound("moby_inn_snore", Vector3(0.5, 0.8, 0.5), -7.0, 0.92)
-		Captions.say(self, "It is only the counterpane. It has you by the shoulder.")
+		Captions.say(self, "“I could hardly tell it from the quilt.”")
 	else:
-		sound("moby_inn_snore", Vector3(0.5, 0.8, 0.5), -10.0, 1.1)
 		_voice.speak("moby_inn/twain")
 
 
@@ -157,18 +155,16 @@ func _on_sleep(player: Player) -> void:
 	closing.tween_property(dark, "color:a", 1.0, 1.8)
 	await closing.finished
 	if MobyInnParts.tally(self, "dumplings") >= MobyInnSupper.TOO_MANY:
-		Captions.say(self, "You dream of a dumpling, white, and a mile long. It goes down, and you go with it.", 4.5)
+		Captions.say(self, "You dream about dumplings.", 4.5)
 		_forget_supper()
-		sound("moby_inn_whale", Vector3(0, 0.5, 2.0), -12.0, 0.7)
 	elif nights % 2 == 0:
 		sound("moby_inn_latch", Vector3(0.6, 1.0, 3.0), -10.0)
-		Captions.say(self, "Somebody came in with a light, and was quiet about it.", 4.0)
+		Captions.say(self, "The landlord looks in and puts out the candle.", 4.0)
 	else:
 		sound("moby_inn_puff", Vector3(0.5, 1.0, 0.5), -10.0)
 		Captions.say(self, "You dream of an island. “It is not down in any map; true places never are.”", 4.0)
 	await get_tree().create_timer(4.6, false).timeout
 	_pass_the_night()
-	sound("moby_inn_snore", Vector3(0.5, 0.8, 0.5), -8.0)
 	await get_tree().create_timer(1.6, false).timeout
 	player.pitch = -0.35
 	var opening := create_tween()

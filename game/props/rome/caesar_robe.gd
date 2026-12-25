@@ -4,7 +4,7 @@ extends Prop
 ## Whoever wears it can look down and see it.
 
 const STEPS: Array[String] = ["Lift the robe", "Throw it over your left shoulder", "Take up the folds"]
-const SAID: Array[String] = ["", "Eighteen feet of wool. It used to take a slave.", "You look like a man with an appointment."]
+const SAID: Array[String] = ["", "The robe is eighteen feet of wool. It takes some time to put on.", "The robe is on."]
 
 ## How far dressing has come: 3 is dressed.
 var step := 0

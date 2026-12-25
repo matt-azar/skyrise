@@ -1,16 +1,16 @@
 class_name HauntedSleepRope
 extends HauntedAtticProp
 ## The rope that kept Mr. Crewe in at night. It runs from a bedpost through a
-## hole at the foot of the wall. Something is still on the other end.
+## hole at the foot of the wall. It is fast at the other end.
 
 @export var to: Array = [2.2, 0.0] ## Where the hole is, from the bedpost: x and z.
 
 const LINES: Array[String] = [
-	"The rope goes tight. Something is on the other end.",
-	"It gives a little. Then it takes it back.",
-	"Two short tugs. That is how you say you are awake.",
-	"A yard comes in, wet, with a knot you did not tie.",
-	"It comes in all at once. One slipper, still warm.",
+	"The rope is fast at the other end.",
+	"It gives a little.",
+	"It is pulled twice from the other end.",
+	"About a yard comes in. It is wet.",
+	"The rest comes in. A slipper is tied to the end.",
 ]
 
 var tugs := 0
@@ -55,7 +55,7 @@ func _draw_rope(pull: float) -> void:
 
 func tug() -> void:
 	if tugs >= LINES.size():
-		Captions.say(self, "The end of the rope is cut quite clean.")
+		Captions.say(self, "The end of the rope has been cut.")
 		return
 	Captions.say(self, LINES[tugs])
 	tugs += 1

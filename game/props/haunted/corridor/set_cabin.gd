@@ -1,6 +1,5 @@
 extends Prop
-## A cabin in the snow. It has been snowing for longer than there have been
-## cabins.
+## A cabin in the snow.
 
 var _fire: OmniLight3D
 var _heat := 0.45
@@ -26,7 +25,7 @@ func _ready() -> void:
 	_crackle.autoplay = true
 	handle("Put a log on", Vector3(0.62, 0.8, 0.62), Vector3(-1.8, 0.45, -3.3), _feed)
 	handle("Look out", Vector3(1.4, 1.0, 0.1), Vector3(0, 1.45, -4.35), func(_player: Player) -> void:
-		Captions.say(self, ["Snow. Past that, more of it.", "A set of footprints comes up to the window. They stop there.", "A long way off there is one lit window. It is the end of a corridor."].pick_random()))
+		Captions.say(self, ["Snow, and trees.", "There are footprints in the snow, up to the window.", "There is one lit window, a long way off."].pick_random()))
 	var journal := Document.new()
 	journal.text = "haunted_corridor/cabin"
 	journal.position = Vector3(-0.3, 0.742, -3.6)
@@ -46,4 +45,4 @@ func _feed(_player: Player) -> void:
 	_logs += 1
 	sound("hotel_lib_log", Vector3(-1.8, 0.5, -3.1), -4.0)
 	if _logs % 3 == 0:
-		Captions.say(self, "The pile is no smaller.")
+		Captions.say(self, "The log pile is no smaller.")

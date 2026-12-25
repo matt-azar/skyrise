@@ -97,7 +97,7 @@ func test_the_player_can_step_on_to_the_stage() -> void:
 	equal(stage.call(&"capture"), false, "footlights after switching them off")
 
 
-func test_the_microphone_answers() -> void:
+func test_the_microphone_echoes() -> void:
 	await start_game()
 	var microphone := _add("bowling_microphone", Vector3(0, 0, -0.9))
 	await _settle()
@@ -105,7 +105,7 @@ func test_the_microphone_answers() -> void:
 	check(microphone.get(&"switched_on"), "the microphone is off")
 	await _press_key(KEY_4)
 	equal(Captions.showing(microphone), "Is this on?", "what the player says")
-	await wait_until(func() -> bool: return Captions.showing(microphone).contains("always on"), 4.0, "the answer")
+	await wait_until(func() -> bool: return Captions.showing(microphone).contains("this on..."), 4.0, "the echo")
 	await press(&"extra")
 	check(not microphone.get(&"switched_on"), "the microphone stayed on")
 

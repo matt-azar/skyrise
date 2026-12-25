@@ -14,7 +14,6 @@ const INK := "#25356b"
 const FACE_FOOT := Vector3(0, 0.98, 0.034)
 const FIRST_ROW := 0.925
 const ROW := 0.082
-const DONE := ["ivy_hour_1", "ivy_hour_2", "ivy_hour_3"]
 
 var hours := 0
 var clean := 0
@@ -24,7 +23,6 @@ var holed := false
 
 var _face: Node3D
 var _times: Array[Label3D] = []
-var _initials: Array[Label3D] = []
 var _notes: Array[Label3D] = []
 var _marks: Array[MeshInstance3D] = []
 var _dead: Label3D
@@ -47,10 +45,9 @@ func _ready() -> void:
 		_words(ITEMS[i][1], 0.05, Vector3(-0.58, y, 0), "#2a221a", "sign")
 		_marks.append(_tick(Vector3(-0.17, y, 0.001), INK))
 		_times.append(_words("", 0.062, Vector3(-0.1, y, 0), INK, "hand"))
-		_initials.append(_words("", 0.062, Vector3(0.12, y, 0), "#5a1f3a", "hand"))
 		_notes.append(_words("", 0.036, Vector3(-0.38, y - 0.004, 0), INK, "hand"))
 		_tick(Vector3(0.45, y, 0.001), "#5a1f3a")
-		_words("IVY", 0.062, Vector3(0.52, y + [0.0, 0.004, -0.003, 0.002, 0.0, -0.004, 0.003, 0.0][i], 0), "#5a1f3a", "hand")
+		_words("DM", 0.062, Vector3(0.52, y + [0.0, 0.004, -0.003, 0.002, 0.0, -0.004, 0.003, 0.0][i], 0), "#5a1f3a", "hand")
 	_words("DEAD AIR", 0.034, Vector3(-0.68, 0.195, 0.004), "#c9b48a", "sign")
 	_words("CLEAN HOURS", 0.034, Vector3(0.3, 0.195, 0.004), "#c9b48a", "sign")
 	_dead = _words("", 0.062, Vector3(-0.44, 0.195, 0.004), "#ffb04a", "terminal")
@@ -125,7 +122,7 @@ func _on_aired(kind: StringName, id: String) -> void:
 	ticks[row] = "%d:%02d" % [(int(now.hour) + 11) % 12 + 1, now.minute]
 	sound("radio_ctl_pen", FACE_FOOT + Vector3.UP * (FIRST_ROW - row * ROW), -4.0)
 	if due == "record" and Facts.has("radio.dedicated") and not String(Facts.value("radio.dedicated")).is_empty():
-		_notes[row].text = "for " + ("the lights" if String(Facts.value("radio.dedicated")).ends_with("1") else "the elevator")
+		_notes[row].text = "for " + ("the late shift" if String(Facts.value("radio.dedicated")).ends_with("1") else "Marguerite")
 		Facts.put("radio.dedicated", "")
 	_show()
 	if not ticks.has(""):
@@ -137,29 +134,10 @@ func _finish_hour() -> void:
 	hours += 1
 	if not holed:
 		clean += 1
-	var line: String = "ivy_hour_rough" if holed else DONE[mini(clean, DONE.size()) - 1]
 	fact("radio_hour")
-	# Someone goes down the sheet and initials it.
-	if not await _wait(5.0):
-		return
-	for i: int in ITEMS.size():
-		_initials[i].text = "IVY"
-		sound("radio_ctl_pen", FACE_FOOT + Vector3.UP * (FIRST_ROW - i * ROW), -6.0, randf_range(0.9, 1.1))
-		if not await _wait(0.55):
-			return
-	_footer.text = "Seen." if holed else "Good hour."
-	_show()
-	if not await _wait(2.5):
-		return
 	Facts.put("radio.hours", hours)
-	if _air != null and not _air.voice(RadioAir.Channel.MIC).is_speaking():
-		var was := _air.switches[RadioAir.Channel.MIC]
-		_air.set_switch(RadioAir.Channel.MIC, true)
-		_air.set_fader(RadioAir.Channel.MIC, maxf(_air.faders[RadioAir.Channel.MIC], 0.6))
-		await _air.say(RadioAir.Channel.MIC, "radio_mic/" + line, &"voice", global_position).said
-		if not is_inside_tree():
-			return
-		_air.set_switch(RadioAir.Channel.MIC, was)
+	_footer.text = "Complete, with dead air" if holed else "Complete"
+	_show()
 	if not await _wait(14.0):
 		return
 	sound("page", Vector3(0, 1.6, 0.1), -10.0)
@@ -175,7 +153,6 @@ func _wait(seconds: float) -> bool:
 func _clear() -> void:
 	for i: int in ticks.size():
 		ticks[i] = ""
-		_initials[i].text = ""
 		_notes[i].text = ""
 	_footer.text = ""
 	holed = false

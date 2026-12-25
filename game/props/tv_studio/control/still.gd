@@ -4,12 +4,12 @@ extends Prop
 
 const SIZE := Vector2(0.62, 0.46)
 const SHOWS: Dictionary[String, Array] = {
-	"edition": ["EVENING EDITION", "Every night at six since anyone can remember."],
-	"tuesday": ["CAPTAIN TUESDAY", "He flew on Tuesdays. Two seasons."],
-	"lamplighters": ["THE LAMPLIGHTERS", "Eleven of them in the first season."],
-	"supper": ["SUPPER FOR ONE", "The table is always set for two."],
-	"east": ["A ROOM FACING EAST", "Movie of the week. The ending was never found."],
-	"parade": ["THE HARBOR PARADE", "Live from Pier 45. Somebody is waving."],
+	"edition": ["EVENING EDITION", "The news, every night at six."],
+	"tuesday": ["CAPTAIN TUESDAY", "Adventure, two seasons."],
+	"lamplighters": ["THE LAMPLIGHTERS", "Drama, set among the city's gas lighters."],
+	"supper": ["SUPPER FOR ONE", "Cooking for one person."],
+	"east": ["A ROOM FACING EAST", "Movie of the week."],
+	"parade": ["THE HARBOR PARADE", "Live from Pier 45."],
 }
 
 @export var show_id := "edition"

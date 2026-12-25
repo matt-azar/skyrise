@@ -99,12 +99,6 @@ func _take_sight(player: Player) -> void:
 	var height := rad_to_deg(player.pitch)
 	Sounds.play(player.camera, "penthouse_dial", Vector3(0, -0.1, -0.3), -12.0, 1.3)
 	var words_said := "%d° %02d' %s the horizon." % [int(absf(height)), int(fposmod(absf(height), 1.0) * 60.0), "above" if height >= 0.0 else "below"]
-	if absf(height) < 2.0:
-		words_said += " Level with every other top floor in the city."
-	elif height > 55.0:
-		words_said += " No star there. There was one."
-	elif height < -40.0:
-		words_said += " The floor is where it should be."
 	Captions.say(player, words_said, 3.5)
 
 
@@ -153,7 +147,7 @@ class Map extends Control:
 			for j: int in (group.stars as Array).size():
 				draw_circle(_spot(PenthouseSky.star(group, j)), 7.0 if j % 3 == 0 else 5.0, tint, true, -1.0, true)
 		draw_string(deco, Vector2(1030, 118), "THE SKY FROM 80", HORIZONTAL_ALIGNMENT_LEFT, -1, 50, INK)
-		draw_string(serif, Vector2(1032, 154), "as drawn by A. Voss, there being no other", HORIZONTAL_ALIGNMENT_LEFT, -1, 24, INK)
+		draw_string(serif, Vector2(1032, 154), "drawn by A. Voss", HORIZONTAL_ALIGNMENT_LEFT, -1, 24, INK)
 		draw_line(Vector2(1032, 176), Vector2(1570, 176), RUST, 3.0)
 		for i: int in PenthouseSky.STARS.size():
 			var y := 226.0 + i * 47.0
@@ -162,5 +156,5 @@ class Map extends Control:
 			draw_string(serif, Vector2(1036, y), "%d" % (i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color(INK, 0.6))
 			draw_string(deco, Vector2(1086, y), PenthouseSky.STARS[i].name, HORIZONTAL_ALIGNMENT_LEFT, -1, 31, RUST if i == chosen else INK)
 		draw_line(Vector2(1032, 716), Vector2(1570, 716), RUST, 3.0)
-		var tale: String = PenthouseSky.STARS[chosen].tale if chosen >= 0 else "Ten figures. Learn them in order and you can find your way back in the dark."
+		var tale: String = PenthouseSky.STARS[chosen].tale if chosen >= 0 else "Ten constellations, as seen from the roof."
 		draw_multiline_string(hand, Vector2(1036, 778), tale, HORIZONTAL_ALIGNMENT_LEFT, 530, 50, 4, Color("25356b"))

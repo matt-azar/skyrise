@@ -2,12 +2,6 @@ class_name WhiteRoomPears
 extends Prop
 ## Crates of pears that are all the same pear, down to the way they lie.
 
-const SAID: Array[String] = [
-	"It tastes of pear, evenly, all the way through.",
-	"The same bite as before.",
-	"The same bite. You are sure of it now. The same bite.",
-	"Whoever made this has read about pears.",
-]
 
 static var _pear: ArrayMesh
 
@@ -51,7 +45,7 @@ static func hold() -> Held:
 		var eaten := int(Facts.value("white_room_pears", 0))
 		Facts.put("white_room_pears", eaten + 1)
 		Sounds.play(player.camera, "bite", Vector3.ZERO, -8.0)
-		Captions.say(player, SAID[mini(eaten, SAID.size() - 1)], 3.5)
+		Captions.say(player, "It tastes like a pear.", 3.5)
 		var room := WhiteRoom.of(player)
 		if room != null:
 			room.tell(&"ate", {"what": "pear"})

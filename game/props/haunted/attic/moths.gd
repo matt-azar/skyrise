@@ -36,7 +36,7 @@ func _ready() -> void:
 		_at.append(to_global(_places[i * 2]))
 		_flying.set_instance_custom_data(i, Color(i / float(FLYING), 1.0, 0))
 	_flying.visible_instance_count = 0
-	remark("Count the moths", Vector3(1.24, 0.4, 0.72), Vector3(0, 1.02, 0), ["Forty pins. Forty moths. The light bothers them.", "Forty pins. You make it rather fewer moths."], "haunted_attic_flutter")
+	remark("Count the moths", Vector3(1.24, 0.4, 0.72), Vector3(0, 1.02, 0), ["There are forty pins in the case."], "haunted_attic_flutter")
 
 
 func _swarm(count: int, wide: float) -> MultiMesh:

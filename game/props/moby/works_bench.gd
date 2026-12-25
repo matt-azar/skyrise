@@ -70,23 +70,23 @@ func _on_file(player: Player) -> void:
 		_busy = false
 		_show()
 		if strokes == STROKES:
-			Captions.say(self, "That should go. Take it out and try it."))
+			Captions.say(self, "The pin should fit now. Take it out and try it."))
 
 
 func _on_hole(player: Player) -> void:
 	if fitted:
 		sound("moby_works_wedge", HOLE, -8.0, 1.3)
-		Captions.say(self, "Snug. It will outlast the ship.")
+		Captions.say(self, "The pin is tight in its hole.")
 	elif Hands.has(self, "belaying_pin"):
 		Hands.of(player).discard()
 		fitted = true
 		sound("moby_works_wedge", HOLE)
-		Captions.say(self, "In to the shoulder, first time.")
+		Captions.say(self, "The pin fits.")
 		_show()
 	elif strokes < STROKES:
-		Captions.say(self, "“A belaying pin is found too large to be easily inserted into its hole...” It is in the vice.")
+		Captions.say(self, "“A belaying pin is found too large to be easily inserted into its hole...” The pin is in the vice.")
 	else:
-		Captions.say(self, "One hole, and no pin.")
+		Captions.say(self, "The hole is empty.")
 
 
 func _on_grip(_player: Player) -> void:

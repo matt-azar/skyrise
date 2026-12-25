@@ -286,11 +286,6 @@ def loop_rome_camp_night():
     return seamless(x, 1.5)
 
 
-def rome_camp_step():
-    """Hobnails in mud, somewhere behind you."""
-    return decay(band(noise(0.35), 90, 1100), 0.1) + mix(0.35, (0.03, decay(band(noise(0.1), 1800, 4500), 0.03), 0.2))
-
-
 MADE = {k: v for k, v in list(globals().items()) if k.startswith(("rome_camp", "loop_rome_camp"))}
 for name in sys.argv[1:] or MADE:
     if sys.argv[1:] or not (OUT / f"{name}.ogg").exists():

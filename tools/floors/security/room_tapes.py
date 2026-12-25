@@ -155,7 +155,7 @@ PLACES=[T("player_1","sec_tapes_player",-19.4,-1.3,90),T("player_2","sec_tapes_p
 SIGNS=("1951-54","1955-58","1959-61","1962-64","1965-67","1968-70")
 for j,z in enumerate((6.2,8.4,10.6)):
     for i,x in enumerate((-18.8,-16.8)): PLACES.append(T(f"row_{j+1}{'ab'[i]}","sec_tapes_stack_"+"ab"[(i+j)%2],x,z,0,sign_text=SIGNS[j*2+i]))
-for i,(x,t) in enumerate(((-18.8,"UNSORTED"),(-16.8,"UNSORTABLE"),(-14.8,"WATER DAMAGE"),(-12.8,"FIRE DAMAGE"),(-10.8,"NO DAMAGE YET"))): PLACES.append(T(f"south_{i+1}","sec_tapes_wall_"+"cd"[i%2],x,SOUTH,180,sign_text=t))
+for i,(x,t) in enumerate(((-18.8,"UNSORTED"),(-16.8,"DUPLICATES"),(-14.8,"WATER DAMAGE"),(-12.8,"FIRE DAMAGE"),(-10.8,"SENT FOR REPAIR"))): PLACES.append(T(f"south_{i+1}","sec_tapes_wall_"+"cd"[i%2],x,SOUTH,180,sign_text=t))
 for i,(x,t) in enumerate(((-18.8,"1971"),(-16.8,"1972"),(-14.8,"1973"),(-12.8,"THIS YEAR"))): PLACES.append(T(f"north_{i+1}","sec_tapes_wall_"+"dc"[i%2],x,-SOUTH,0,sign_text=t))
 PLACES+=[T("poster","sec_tapes_print",*polar(14.62,152),-60,1.05,picture=PRINT+"tapes_poster_looking",width=.9,height=1.25),
   T("rules","sec_tapes_print",*polar(14.62,226.5),90-226.5,1.2,picture=PRINT+"tapes_poster_thirty",width=.7,height=.95),

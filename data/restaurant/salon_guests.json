@@ -1,0 +1,56 @@
+{
+ "guests": [
+  {
+   "name": "Prof. Achille Rivet",
+   "says": "Sends his regrets. He has a cold."
+  },
+  {
+   "name": "Mme Rivet",
+   "says": "Sends her regrets. She is staying at home with her husband."
+  },
+  {
+   "name": "Dr. Oscar Blin",
+   "says": "Sends his regrets. He has been called to a patient."
+  },
+  {
+   "name": "Mlle Suzanne Aubry",
+   "says": "Sends her regrets. She asks if the dinner could be moved to the 14th."
+  },
+  {
+   "name": "M. Paul Teyssier",
+   "says": "Sends his regrets. He is out of town."
+  },
+  {
+   "name": "Col. Hubert Dax",
+   "says": "Sends his regrets. He has another engagement."
+  },
+  {
+   "name": "Mme Clothilde Dax",
+   "says": "Sends her regrets. The colonel cannot come, and she does not go out alone."
+  },
+  {
+   "name": "M. Émile Portal",
+   "says": "Sends his regrets. He has work to finish."
+  },
+  {
+   "name": "Mlle Irène Salvat",
+   "says": "Sends her regrets. She has a headache."
+  },
+  {
+   "name": "M. Gaston Lhomme",
+   "says": "Sends his regrets. He missed his train."
+  },
+  {
+   "name": "The Abbé Morin",
+   "says": "Sends his regrets. He has an evening service."
+  },
+  {
+   "name": "Mme Louise Verne",
+   "says": "Sends her regrets. She gives no reason."
+  },
+  {
+   "name": "M. Personne",
+   "says": "Has accepted."
+  }
+ ]
+}

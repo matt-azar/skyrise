@@ -28,7 +28,7 @@ class Paper extends Control:
 		draw_rect(Rect2(Vector2.ZERO, size), Color("ebe3cd") if is_form else Color("9db0a0"))
 		if is_form:
 			draw_rect(Rect2(20, 20, size.x - 40, size.y - 40), Color(WaitingKit.INK, 0.6), false, 2.0)
-			draw_string(Lettering.font("sign"), Vector2(36, 52), "FORM 12   ALL THREE, PLEASE", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(WaitingKit.INK, 0.7))
+			draw_string(Lettering.font("sign"), Vector2(36, 52), "FORM 12   APPROVED, DENIED, PENDING", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(WaitingKit.INK, 0.7))
 		for mark: Array in marks:
 			WaitingSheet.print_mark(self, int(mark[0]), WaitingSheet.INKS[int(mark[1])], Vector2(float(mark[2]) * size.x, float(mark[3]) * size.y), float(mark[4]))
 
@@ -56,7 +56,7 @@ func _ready() -> void:
 			[Shapes.lathe(PackedVector2Array([Vector2(0.009, 0.02), Vector2(0.008, 0.05), Vector2(0.016, 0.075), Vector2(0.014, 0.095), Vector2(0, 0.102)]), Blocks.material("#8a3a22 r0.35"), 14), Transform3D.IDENTITY]]), Vector3.ZERO, stamp)
 		_stamps.append(stamp)
 		_homes.append(home)
-		words(["APPROVED", "DENIED", "PENDING", "SORRY", "(a bird)"][i], 0.014, home + Vector3(0, -0.026, 0.0315), Color("efe7d0"), "sign")
+		words(["APPROVED", "DENIED", "PENDING", "RECEIVED", "BIRD"][i], 0.014, home + Vector3(0, -0.026, 0.0315), Color("efe7d0"), "sign")
 	_ring = box(Vector3(0.108, 0.003, 0.083), _pads[0] + Vector3(0, 0.002, 0), "#ffb23e r0.5 g0.8")
 	_station = station("Use the stamps", "", Vector3(1.3, 0.3, 0.6), Vector3(0.05, TOP + 0.1, 0.05), Vector3(0.08, 1.72, 0.52), Vector3(0.08, TOP, 0.02))
 	_station.field_of_view = 52.0

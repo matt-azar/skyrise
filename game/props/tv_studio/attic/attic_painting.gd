@@ -97,7 +97,7 @@ func _draw() -> void:
 			_disc(Vector2(0.7, 0.22), 0.075, Color("f1e6c4"))
 			_disc(Vector2(0.735, 0.2), 0.066, Color("0c142a"))
 		"sky_never":
-			# Nobody remembers painting this one: tonight, from this very window.
+			# The city from this floor.
 			_sky([Color("1d2a55"), Color("4c4474"), Color("b4604c"), Color("eaa257")])
 			_city(0.92, Color("3a3050"), Color("ffcf7a"), 1.2)
 			_box(0.44, 0.3, 0.14, 0.7, Color("171a2c"))
@@ -114,7 +114,7 @@ func _draw() -> void:
 			_bands(0.7)
 			_write("THE ATTIC", Vector2(0.5, 0.1), 0.085, Color("e2d8c2"))
 			_write("WINDOW", Vector2(0.5, 0.17), 0.085, Color("e2d8c2"))
-			_write("Weekdays at four", Vector2(0.5, 0.95), 0.04, Color("e2d8c2"))
+			_write("Weekdays at three", Vector2(0.5, 0.95), 0.04, Color("e2d8c2"))
 		"poster_news":
 			_wash([Color("d9cfb8"), Color("e2d8c2"), Color("d2c7ae")])
 			_disc(Vector2(0.5, 0.42), 0.19, Color("c9652a"))
@@ -123,7 +123,7 @@ func _draw() -> void:
 			_bands(0.6)
 			_write("EVENING", Vector2(0.5, 0.1), 0.09, Color("14213d"))
 			_write("EDITION", Vector2(0.5, 0.18), 0.09, Color("14213d"))
-			_write("Six o'clock. Stay with us.", Vector2(0.5, 0.95), 0.036, Color("14213d"))
+			_write("Every night at six", Vector2(0.5, 0.95), 0.036, Color("14213d"))
 		"poster_quiz":
 			_wash([Color("2f6f73"), Color("387c80"), Color("285f63")])
 			_ray(Vector2(0.5, 0.52), 16, 0.6, Color("c79a3a", 0.55))

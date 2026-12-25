@@ -61,7 +61,7 @@ func pay() -> void:
 
 func _serve(player: Player) -> void:
 	if not paid:
-		Captions.say(self, "The sign is very clear about the five cents.")
+		Captions.say(self, "A cup costs five cents. The jar is beside the pitcher.")
 		return
 	paid = false
 	_pour.play()
@@ -76,7 +76,7 @@ func _serve(player: Player) -> void:
 		sound("slurp", to_local(_who.global_position), -12.0)
 		drink.position.y -= 0.022
 		if int(cup.data.left) == 2:
-			Captions.say(self, "Cold. Somebody has just made this.")
+			Captions.say(self, "The lemonade is cold.")
 		if int(cup.data.left) <= 0:
 			drink.hide()
 			cup.title = "Paper cup"

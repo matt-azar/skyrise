@@ -1,299 +1,72 @@
 {
- "rooms": {
-  "yard": [
-   "They came through the gate. It was not locked. It never has been.",
-   "They went back out to the yard. They came back in. People do."
-  ],
-  "hall": [
-   "They stood in the hall and looked up. Everyone looks up.",
-   "The hall again."
-  ],
-  "parlor": [
-   "They have been in the parlor. The chairs noticed.",
-   "Back to the parlor."
-  ],
-  "music": [
-   "They went into the music room. It got quiet, to see what they would do.",
-   "The music room, a second time."
-  ],
-  "library": [
-   "They came into the library. We put the books down.",
-   "They are in the library. We would like them to stay."
-  ],
-  "secret": [
-   "They found the study. She will say she minds.",
-   "In the study again, reading her letters."
-  ],
-  "showroom": [
-   "They looked at the coffins. They looked at one a little longer.",
-   "The showroom again. Trying them for size, we suppose."
-  ],
-  "chapel": [
-   "They walked up the aisle in the chapel, on the left, like a guest.",
-   "Back to the chapel."
-  ],
-  "back_hall": [
-   "They found the back hall, where the real work was done.",
-   "The back hall."
-  ],
-  "kitchen": [
-   "They went into the kitchen and were counted.",
-   "The kitchen again. Hungry."
-  ],
-  "pantry": [
-   "They looked in the pantry.",
-   "The pantry again. Definitely hungry."
-  ],
-  "conservatory": [
-   "They went among the lilies. A leaf turned over.",
-   "Back to the lilies."
-  ],
-  "dining": [
-   "They walked around the table. They did not sit at the wrong place.",
-   "The dining room."
-  ],
-  "cellar": [
-   "They went down. We advised against it, quietly.",
-   "Down again."
-  ],
-  "laboratory": [
-   "They met the Doctor's work. They did not say what they thought of it.",
-   "The laboratory again."
-  ],
-  "cold_room": [
-   "They tried the cold room.",
-   "The cold room. It is no warmer."
-  ],
-  "cellar_west": [
-   "They looked behind the cellar.",
-   "Behind the cellar."
-  ],
-  "cellar_east": [
-   "They looked behind the cellar.",
-   "Behind the cellar."
-  ],
-  "crypt": [
-   "They called on the family.",
-   "They called on the family again. That was thoughtful."
-  ],
-  "furnace": [
-   "They stood by the furnace.",
-   "The furnace."
-  ],
-  "coal": [
-   "They have coal on their shoes.",
-   "More coal."
-  ],
-  "catacombs": [
-   "They got lost, but not badly.",
-   "They got lost again, on purpose this time."
-  ],
-  "wine": [
-   "They read the labels in the wine cellar.",
-   "The wine cellar. We are not counting. Yes, we are."
-  ],
-  "scaffold": [
-   "They walked the plank outside the window. It held.",
-   "The plank again. It still held."
-  ],
-  "gallery": [
-   "They went upstairs.",
-   "Upstairs again."
-  ],
-  "mistress": [
-   "They went into her room. The clock heard them.",
-   "They went back to her room."
-  ],
-  "nursery": [
-   "They went into the nursery. Somebody held her breath.",
-   "The nursery again. Warmer."
-  ],
-  "bathroom": [
-   "They looked in the bath.",
-   "They looked in the bath again. Nothing had changed. It had."
-  ],
-  "linen": [
-   "They opened the linen room.",
-   "The linen room."
-  ],
-  "corridor": [
-   "They walked the long corridor. It was as long as it liked.",
-   "The corridor."
-  ],
-  "north_west": [
-   "They tried door number one.",
-   "Number one."
-  ],
-  "north": [
-   "They tried door number two.",
-   "Number two."
-  ],
-  "north_east": [
-   "They tried door number three.",
-   "Number three."
-  ],
-  "back_stair": [
-   "They used the servants' stair.",
-   "The servants' stair."
-  ],
-  "lodger": [
-   "They looked in on the lodger. She was out. She is always out.",
-   "The lodger's room."
-  ],
-  "attic_stair": [
-   "They looked up the attic stairs for some time.",
-   "The attic stairs."
-  ],
-  "sewing": [
-   "They went into the sewing room and were measured.",
-   "The sewing room. They have not grown."
-  ],
-  "dolls": [
-   "They met the dolls. The dolls sat very still.",
-   "The dolls again. One had moved. They did not mention it."
-  ],
-  "guest": [
-   "They found the guest room made up. It has been made up for them for some time.",
-   "The guest room."
-  ],
-  "attic": [
-   "They went up under the roof.",
-   "The attic."
-  ],
-  "attic_east": [
-   "They went up under the roof.",
-   "The attic."
-  ],
-  "studio": [
-   "They were nearly photographed.",
-   "The studio."
-  ],
-  "belfry": [
-   "They stood under the bell.",
-   "The bell."
-  ],
-  "theater": [
-   "They found the little theater, and it found them.",
-   "The little theater."
-  ]
- },
  "rested": {
-  "josiah": "Josiah had his service. He closed the lid himself.",
-  "adelaide": "They sat with Adelaide until it struck. She had not asked. They stayed anyway.",
-  "ambrose": "It beat. The Doctor wrote that down, and so do we.",
-  "tansy": "Thirteen places. Everybody ate.",
-  "pip": "Pip was found. She says it took ages.",
-  "odile": "The waltz has an end now. It is a good one.",
-  "finch": "Mr. Finch has his honest photograph. They blinked. He kept it."
+  "josiah": "Father had his service in the chapel.",
+  "adelaide": "Adelaide had company until the clock struck.",
+  "ambrose": "Ambrose got the heart to beat. He has written it up.",
+  "tansy": "Mrs. Tansy laid for thirteen and everybody ate.",
+  "pip": "Pip was found upstairs.",
+  "odile": "Mademoiselle Odile played her waltz to the end.",
+  "finch": "Mr. Finch took a photograph and is pleased with it."
  },
- "news": {
-  "deed_burned": "They burned the deed. There was applause, though not where they could hear it.",
-  "bookcase": "They found the way behind the bookcase.",
-  "safe": "They opened the strongbox. They can count.",
-  "clock": "They wound the library clock. It has struck thirteen. It is out of practice.",
-  "tower": "They sent the house up again. It took them less time than it took the company."
- },
- "read": [
-  "They read something. Their lips moved.",
-  "They read something else. They are a reader. Good.",
-  "They read what was not addressed to them.",
-  "They read to the end, or said so."
- ],
- "tried": [
-  "They tried the %s.",
-  "The %s. They could not leave it alone.",
-  "They had a go at the %s.",
-  "Then the %s."
- ],
- "now": {
-  "still": [
-   "They are standing still. So are we.",
-   "They have stopped. Perhaps they have heard.",
-   "They are thinking. It is not our place to say what."
-  ],
-  "walk": [
-   "They are walking about.",
-   "They are up and about again.",
-   "Footsteps. Theirs, this time."
-  ],
-  "sit": [
-   "They are sitting down. That chair was taken, but never mind.",
-   "They have sat down. We have gathered around."
-  ],
-  "away": [
-   "They are in another room. We can still hear them."
-  ],
-  "near": [
-   "They have come to look at the book. Everyone be natural."
-  ]
- },
- "reading": [
-  "They are reading this.",
-  "They have turned to the last page. They always do.",
-  "It is %s where they are.",
-  "They have not looked behind them.",
-  "They are thinking about it now.",
-  "No. There. Too late. We have moved."
- ],
  "tower": [
-  "1927. The street. A house, and seventeen holes.",
-  "Five floors. She complains of the noise.",
-  "Ten. She puts the milk bottles out.",
-  "Fifteen. A pigeon moves in.",
-  "Twenty. She can see the river, and says it wants cleaning.",
-  "Twenty-five. The postman asks for a raise.",
-  "Thirty. A yacht is seen on the river. No.",
-  "Thirty-five. She buys a longer washing line.",
-  "Forty. The pigeon moves out.",
-  "Forty-five. She takes up binoculars.",
-  "Fifty. The workmen lift their hats at the window.",
-  "Fifty-five. Cloud in the pantry.",
-  "Sixty. The workmen are asked in for tea.",
-  "Sixty-five. They stop. The house does not come down."
+  "1927. The house, on its own lot.",
+  "5 floors, September 1928.",
+  "10 floors, November 1928.",
+  "15 floors, January 1929.",
+  "20 floors, February 1929.",
+  "25 floors, April 1929.",
+  "30 floors, June 1929.",
+  "35 floors, July 1929.",
+  "40 floors, August 1929.",
+  "45 floors, October 1929.",
+  "50 floors, December 1929.",
+  "55 floors, January 1930.",
+  "60 floors, April 1930.",
+  "65 floors, October 1930."
  ],
  "offers": [
   [
-   "No. 32. A house exactly like this one, elsewhere.",
+   "No. 20. $55,000.",
    "NO"
   ],
   [
-   "No. 33. The same house, elsewhere, with better drains.",
+   "No. 21. $60,000, and moving costs.",
    "NO"
   ],
   [
-   "No. 34. A lifetime of coal.",
+   "No. 22. $65,000, and moving costs.",
    "NO"
   ],
   [
-   "No. 35. Two lifetimes of coal.",
+   "No. 23. A house in Brooklyn.",
    "NO"
   ],
   [
-   "No. 36. The moon, title pending.",
+   "No. 24. A house in Brooklyn, and $20,000.",
    "NO"
   ],
   [
-   "No. 37. An apology.",
+   "No. 25. $80,000.",
    "NO"
   ],
   [
-   "No. 38. A better apology.",
+   "No. 26. $90,000, for an answer by Friday.",
    "NO"
   ],
   [
-   "No. 39. The company will move instead.",
+   "No. 27. $100,000.",
    "NO"
   ],
   [
-   "No. 40. The page is blank.",
+   "No. 28. $110,000, and a flat in the tower.",
    "NO"
   ],
   [
-   "No. 41. \"What do you want?\"",
+   "No. 29. A sum to be named by you.",
    "NO"
   ]
  ],
- "offers_end": "There is one more. It says: \"May I sit with you?\" The stamp will not come down.",
+ "offers_end": "These have all been answered.",
  "slate": {
   "Who is here?": "here",
   "What do they want?": "wants",
@@ -301,11 +74,6 @@
    "TURN THE BUSTS",
    "OR PULL THE BOOK",
    "SHORT WAY IN"
-  ],
-  "Is anybody behind me?": [
-   "NOT NOW",
-   "NOT ANY MORE",
-   "YES BUT SHY"
   ]
  },
  "slate_here": {
@@ -313,7 +81,7 @@
   "adelaide": "ADELAIDE UPSTAIRS",
   "ambrose": "AMBROSE BELOW",
   "tansy": "TANSY IN KITCHEN",
-  "pip": "NOT TELLING",
+  "pip": "PIP IN THE NURSERY",
   "odile": "ODILE AT THE PIANO",
   "finch": "FINCH IN THE ATTIC"
  },
@@ -322,41 +90,22 @@
   "adelaide": "SIT WITH HER",
   "ambrose": "MAKE IT BEAT",
   "tansy": "LAY 13 PLACES",
-  "pip": "COME AND FIND ME",
+  "pip": "LOOK FOR HER",
   "odile": "FINISH THE WALTZ",
   "finch": "HOLD STILL"
  },
  "slate_rest": [
-  "ALL AT REST",
-  "THANK YOU"
- ],
- "globe": [
-  "Merrow. Population seven. No exports. No, thank you.",
-  "Merrow again. It has stopped there every time so far.",
-  "Merrow. It was not on this side a moment ago."
+  "ALL AT REST"
  ],
  "map": [
-  "The Merrow lot. All around it, in red: sold, sold, sold.",
-  "Mr. Oberholt, hatter. Sold first. He sent her a hat, by way of apology.",
-  "The company's office. Seventeen of eighteen.",
-  "An elm, from 1802. \"I water it,\" says the pencil. It is under the lobby now."
- ],
- "owl": [
-  "Somebody has been dusting it. Nobody dusts here.",
-  "It is stuffed. You are nearly sure.",
-  "It blinks. No. The other eye.",
-  "\"Who,\" it says. It would be polite to answer."
- ],
- "flier": [
-  "Page one says: \"Put me back.\"",
-  "It is a book about bats. It has gotten ideas.",
-  "The bookplate says: \"This book belongs to itself.\"",
-  "It opens at a picture of this room, from above."
+  "The Merrow lot. The seventeen lots around it are marked sold.",
+  "Mr. Oberholt, hatter. This was the first lot sold, in March 1927.",
+  "The company's office. It moved to the tower in 1930.",
+  "An elm, marked as planted in 1802. It was cut down in 1928."
  ],
  "ear": [
-  "Hammering, a long way down. Nobody has built anything here since 1931.",
-  "A man whistles. Another tells him to mind the old lady.",
-  "The elevator, breathing.",
-  "Someone on the other side is listening too."
+  "You can hear hammering a long way down.",
+  "A man whistles, a long way down.",
+  "The elevator machinery is running."
  ]
 }

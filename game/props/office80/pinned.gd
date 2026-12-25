@@ -101,8 +101,8 @@ func _party(on: Office80Drawing) -> void:
 	on.draw_set_transform(Vector2(s.x / 2.0, 51), -0.028)
 	on.center("HAPPY 40TH GENE", "bold", 58, Vector2.ZERO, Color("b04028"))
 	on.draw_set_transform(Vector2.ZERO)
-	# Ivy: at the edge, a little behind, the only one looking at the camera.
-	_guest(on, Vector2(662, 214), 0.86, Color("dcc8b0"), Color("231c1a"), Color("e4ded0"), 2, false, true)
+	# Ivy, at the edge. The names under the picture leave Ivy out.
+	_guest(on, Vector2(662, 214), 0.86, Color("dcc8b0"), Color("231c1a"), Color("e4ded0"), 2, false, false)
 	_guest(on, Vector2(80, 214), 1.02, Color("e0b898"), Color("8a8680"), Color("4a4a54"), 0, true, false)
 	_guest(on, Vector2(184, 236), 0.95, Color("ecc8a8"), Color("a8622c"), Color("c06070"), 1, false, false)
 	_guest(on, Vector2(286, 204), 1.0, Color("d8b090"), Color("d8d4cc"), Color("6f7a66"), 0, true, false)

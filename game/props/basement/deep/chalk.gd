@@ -1,15 +1,12 @@
 class_name DeepChalk
 extends Prop
 ## A box of chalk, and every mark made with it. F marks the wall or floor in front:
-## arrows point the way the player faces along the wall. Marks stay. After a while
-## there is one that nobody here made.
+## arrows point the way the player faces along the wall. Marks stay.
 
 const ID := &"deep_chalk"
 const SIGNS: Array[String] = ["→", "←", "↑", "×", "○"]
 const NAMES: Array[String] = ["an arrow right", "an arrow left", "an arrow up", "a cross", "a ring"]
 const LIMIT := 60
-## Where the stranger's mark goes: on the wall of the long low passage.
-const STRANGER := {"at": [-35.56, -2.55, 16.2], "face": [-1, 0, 0], "sign": 0}
 
 var marks: Array = []
 var _next := 0
@@ -46,7 +43,7 @@ func mark(player: Player) -> void:
 	var query := PhysicsRayQueryParameters3D.create(eye, eye + ahead * 2.4, 1, [player.get_rid()])
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	if hit.is_empty():
-		Captions.say(self, "Nothing here to write on.")
+		Captions.say(self, "There is no wall in reach.")
 		return
 	var at := to_local(hit.position + hit.normal * 0.012)
 	var face: Vector3 = hit.normal
@@ -57,12 +54,6 @@ func mark(player: Player) -> void:
 	_next = (_next + 1) % SIGNS.size()
 	Hands.of(player).item.verb = "Draw " + NAMES[_next]
 	Hands.of(player).describe()
-	if marks.size() == 4:
-		var stranger := STRANGER.duplicate(true)
-		var spot := to_local(DeepWaters.of(self).to_global(Vector3(stranger.at[0], stranger.at[1], stranger.at[2])))
-		stranger.at = [spot.x, spot.y, spot.z]
-		stranger["stranger"] = true
-		marks.append(stranger)
 	DeepWaters.of(self).note("chalk", marks.size())
 	_draw()
 

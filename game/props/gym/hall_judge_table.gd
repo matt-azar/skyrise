@@ -1,6 +1,6 @@
 extends Prop
-## The judge's table: a score on flip cards, and a bell. The cards also turn by
-## themselves after a landing, and nobody is sitting there.
+## The judge's table: a score on flip cards, and a bell. The cards also turn
+## after a landing.
 
 const FLIP := 0.16
 const WIDE := 0.15

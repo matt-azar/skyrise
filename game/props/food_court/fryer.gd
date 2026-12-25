@@ -33,12 +33,12 @@ func _press(player: Player) -> void:
 		_oil.stop()
 		_move(0.98)
 		if _cooked < COOK:
-			Captions.say(self, "Pale and floppy.")
+			Captions.say(self, "The fries are undercooked.")
 		_use.prompt = "Take the fries"
 	elif _cooked > 0.0:
 		var good := _cooked >= COOK and _cooked < COOK * 2.5
 		Hands.of(player).take(FoodCourt.tray("fries", 58))
-		Captions.say(self, "Exactly right." if good else "Well, you made them.")
+		Captions.say(self, "The fries are done." if good else "The fries are overcooked.")
 		_cooked = 0.0
 		_tint()
 		_use.prompt = "Lower the basket"

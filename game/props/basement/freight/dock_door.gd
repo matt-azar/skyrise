@@ -86,13 +86,11 @@ func _jam() -> void:
 	move.parallel().tween_property(_light, "light_energy", 1.6, 0.7)
 	move.tween_callback(func() -> void: sound("freight_bump", Vector3(0, 0.3, 0), -2.0))
 	move.tween_property(_curtain, "position:y", 0.2, 0.08)
-	move.tween_interval(3.4)
-	move.tween_callback(func() -> void: sound("freight_wind_under", Vector3(0, 0.1, 0), -6.0))
-	move.tween_interval(2.2)
-	move.tween_property(_curtain, "position:y", 0.0, 0.16).set_ease(Tween.EASE_IN)
-	move.parallel().tween_property(_light, "light_energy", 0.0, 0.16)
+	move.tween_interval(2.0)
+	move.tween_property(_curtain, "position:y", 0.0, 0.8)
+	move.parallel().tween_property(_light, "light_energy", 0.0, 0.8)
 	move.tween_callback(func() -> void:
-		sound("freight_door_slam", Vector3(0, 0.1, 0), -2.0)
+		sound("freight_bump", Vector3(0, 0.1, 0), -8.0)
 		_busy = false)
 
 

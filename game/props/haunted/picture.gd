@@ -4,7 +4,7 @@ extends Prop
 ## the wall. tools/assets/haunted_pictures.py fetches them from museums, and
 ## haunted_prints.py draws the house's own.
 ##
-## One hung crooked can be straightened, and is crooked again once nobody looks.
+## One hung crooked can be straightened.
 
 const FOLDER := "res://art/pictures/haunted/"
 const LABELS := "res://data/haunted_pictures.json"
@@ -22,7 +22,6 @@ const SLIP := "hotel_gold" ## The thin gold line inside a black frame.
 const OVAL_SIDES := 40
 const STRAIGHT_SECONDS := 0.5
 const ACROSS := 0.45
-const AWAY_SECONDS := 50.0
 const SEES := 7.0 ## How near the player has to be for the eyes to move.
 
 ## A name in data/haunted_pictures.json.
@@ -74,7 +73,6 @@ func _ready() -> void:
 	if tilt != 0.0:
 		straight = false
 		_hung.rotation_degrees.z = tilt
-		HauntedHouse.behind_back(self, AWAY_SECONDS, Vector3.ZERO, _slip)
 
 
 func _process(delta: float) -> void:
@@ -83,7 +81,7 @@ func _process(delta: float) -> void:
 		return
 	var away := _hung.to_local(player.camera.global_position)
 	var wanted := Vector2(clampf(away.x / maxf(away.z, 0.3) * 0.9, -1, 1), clampf(-away.y / maxf(away.z, 0.3), -1, 1))
-	gaze = gaze.lerp(wanted, 1.0 - exp(-1.8 * delta)) # A little late, always.
+	gaze = gaze.lerp(wanted, 1.0 - exp(-1.8 * delta))
 	_watching.set_shader_parameter(&"gaze", gaze)
 
 
@@ -93,11 +91,6 @@ func _straighten(_by: Player) -> void:
 		return
 	straight = true
 	create_tween().tween_property(_hung, ^"rotation:z", 0.0, STRAIGHT_SECONDS).set_trans(Tween.TRANS_SINE)
-
-
-func _slip() -> void:
-	straight = false
-	_hung.rotation_degrees.z = tilt
 
 
 ## Copies of a picture share its paint.

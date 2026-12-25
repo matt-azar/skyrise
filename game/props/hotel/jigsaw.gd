@@ -189,7 +189,7 @@ func _try() -> void:
 		sound("click", Vector3(0, 0.8, 0), -14.0, 0.8)
 		create_tween().tween_property(_pieces[slot], "position", _homes[slot], 0.4).set_trans(Tween.TRANS_SINE)
 	elif _loose.is_empty():
-		Captions.say(self, "One piece short. It is not on the table." if not placed[LOST] else "Finished.")
+		Captions.say(self, "One piece is missing. It is not on the table." if not placed[LOST] else "Finished.")
 		return
 	elif _loose[0] != slot:
 		sound("click", Vector3(0, 0.8, 0), -20.0, 0.6)
@@ -205,6 +205,6 @@ func _try() -> void:
 	if is_done():
 		kept["done"] = true
 		sound("hotel_flourish", Vector3(0, 0.9, 0), -16.0, 0.8)
-		Captions.say(self, "All apart. The box is empty and the lid is on." if backward else "Finished. The red window is in this room.", 5.0)
+		Captions.say(self, "All the pieces are out." if backward else "The jigsaw is finished.", 5.0)
 	elif not backward and _loose.is_empty():
-		Captions.say(self, "One piece short. It is not on the table.")
+		Captions.say(self, "One piece is missing. It is not on the table.")

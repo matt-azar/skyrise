@@ -7,9 +7,9 @@ const VERBS: Dictionary[String, String] = {"trowel": "Dig", "gloves": "Clap", "s
 const SIZES: Dictionary[String, Vector3] = {"trowel": Vector3(0.1, 0.1, 0.35), "gloves": Vector3(0.22, 0.07, 0.3), "spade": Vector3(0.17, 1.1, 0.05)}
 ## Turned up one after another, then from the start again.
 const FINDS: Array[String] = [
-	"A teaspoon.", "A marble, green.", "A key marked 58. It fits nothing.", "Another teaspoon.", "A smaller spade.",
-	"A note: \"Not here.\"", "A light switch. It is on.", "The first teaspoon again.", "A root. It moves over to make room.",
-	"A subway token.", "A note: \"Warmer.\"", "Nothing. Very old nothing.",
+	"A teaspoon.", "A green marble.", "A key marked 58.", "A second teaspoon.", "Half of a plant label.",
+	"A clay pipe.", "A flower bulb.", "A thick root.",
+	"A subway token.", "A coat button.", "A piece of blue china.",
 ]
 const SOFT: Array[String] = ["soil", "sand", "moss", "gravel", "2a1f18", "dirt"]
 const MOST_HOLES := 8
@@ -70,11 +70,11 @@ func _dig(player: Player) -> void:
 	var query := PhysicsRayQueryParameters3D.create(from, from - player.camera.global_basis.z * Player.REACH, 1, [player.get_rid()])
 	var hit := player.get_world_3d().direct_space_state.intersect_ray(query)
 	if hit.is_empty() or (hit.normal as Vector3).y < 0.7:
-		Captions.say(player, "Point it at the ground. It knows the rest.")
+		Captions.say(player, "Point it at soft ground.")
 		return
 	if not is_soft(hit.collider as Node):
 		Sounds.play(player, "greenhouse_clink", Vector3(0, 0.1, -0.6), -8.0)
-		Captions.say(player, "Too hard. Try some soil.")
+		Captions.say(player, "The ground is too hard here.")
 		return
 	var garden := Garden.of(player)
 	var dug := int(garden.value(&"dug", 0))

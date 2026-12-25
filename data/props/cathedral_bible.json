@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "cathedral_bible_eagle": {"models": [{"scene": "res://art/models/cathedral/bible_eagle.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [0.62, 0.12, 0.62], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.22, 1.08, 0.22], "at": [0, 0.12, 0], "material": "none"}
+    ]},
+    "cathedral_bible_book": {"script": "res://game/props/cathedral/bible_lectern.gd", "boxes": [
+    ]},
+    "cathedral_bible_card": {"script": "res://game/props/cathedral/bible_card.gd", "boxes": [
+    ]}
+  }
+}

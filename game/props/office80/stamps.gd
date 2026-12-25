@@ -139,7 +139,7 @@ func _stamp_from_afar(player: Player, number: int) -> void:
 		_stamp(player, number)
 		return
 	sound_at_hand(player)
-	Captions.say(player, "You stamp the back of your hand. %s." % String(STAMPS[number].text).replace("\n", " ").capitalize())
+	Captions.say(player, "The stamp says %s." % String(STAMPS[number].text).replace("\n", " ").capitalize())
 
 
 func sound_at_hand(player: Player) -> void:

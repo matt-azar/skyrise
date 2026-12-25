@@ -1,6 +1,6 @@
 class_name PoolCrab
 extends Node3D
-## A hermit crab with three houses. It tries them all and is never satisfied.
+## A hermit crab with three houses. It changes between them.
 
 const HOMES: Array[String] = ["shell_a", "helmet", "shell_b"]
 const SPOTS: Array[Vector2] = [Vector2(0.42, 0.22), Vector2(-0.12, 0.02), Vector2(0.75, -0.08)]

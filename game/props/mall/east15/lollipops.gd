@@ -7,7 +7,7 @@ const ACROSS := 13
 const DOWN := 6
 const PITCH := Vector2(0.21, 0.24)
 const TINTS: Array[Array] = [["#d8443c", "#fbf6ea"], ["#d86c9c", "#f8dce6"], ["#f0b040", "#fbf0c8"], ["#1f8a86", "#c8f4ec"], ["#6a3a8a", "#f0b0d0"], ["#3a5fb0", "#d8ecfc"], ["#5aa860", "#f4f0b0"]]
-const TASTES: Array[String] = ["Cherry", "Rose", "Lemon, mostly", "Pine", "Plum", "Blue", "Lawn"]
+const TASTES: Array[String] = ["Cherry", "Rose", "Lemon", "Mint", "Plum", "Blueberry", "Lime"]
 
 var _heads: MultiMesh
 var _sticks: MultiMesh
@@ -99,7 +99,7 @@ func _take(player: Player) -> void:
 		_gone.clear()
 		for i: int in ACROSS * DOWN:
 			_place(i)
-		Captions.say(self, "You took the lot. When you look again, they are back.")
+		Captions.say(self, "The rack has been refilled.")
 		return
 	_gone[best] = true
 	_place(best)
@@ -132,7 +132,7 @@ func _lollipop(tint: int) -> Held:
 		item.data.licks -= 1
 		Sounds.play(player.camera, "slurp" if item.data.licks > 0 else "crunch", Vector3(0, -0.1, -0.3), -14.0, 1.4)
 		if item.data.licks <= 0:
-			Captions.say(player, "Gone. The stick has a letter on it. It's an R.")
+			Captions.say(player, "The lollipop is finished.")
 			Hands.of(player).discard()
 		else:
 			head.scale = Vector3.ONE * (0.45 + 0.55 * item.data.licks / 6.0)

@@ -9,12 +9,12 @@ const IDES := 15
 const ACROSS := 0.062
 const HINT := "[A] [D]  Move the pin      [Space]  Press it in      [Esc]  Leave it"
 const REMARKS: Dictionary[int, String] = {
-	1: "The Kalends. The rent is due.",
-	7: "The Nones. Nothing happens on the Nones.",
-	14: "The 14th. There is still time to stay at home.",
-	16: "The 16th. A day for speeches.",
-	17: "The 17th. Somebody reads a will.",
-	31: "The 31st. Nobody plans this far.",
+	1: "The Kalends. Rents are due today.",
+	7: "The Nones of March.",
+	14: "The 14th. Caesar dines with Lepidus.",
+	16: "The day after the Ides.",
+	17: "The 17th. The feast of Liber.",
+	31: "The last day of March.",
 }
 
 var board: PropStation
@@ -92,7 +92,7 @@ func _set_day(to: int) -> void:
 	if day == IDES:
 		Captions.say(self, "It is the Ides of March.", 3.5)
 	else:
-		Captions.say(self, String(REMARKS.get(day, "The wax has nothing to say about it.")))
+		Captions.say(self, String(REMARKS.get(day, "Nothing is written for that day.")))
 	if rome == null:
 		return
 	rome.memory["day"] = day

@@ -43,7 +43,7 @@ func _ring_up() -> void:
 	if not _station.in_use():
 		return
 	_line.play()
-	Captions.say(self, "Dispatcher." if place != "dispatcher" else "Dispatcher. You are at my desk.", 4.0)
+	Captions.say(self, "Dispatcher.", 4.0)
 	_open = true
 	Captions.offer(self, ASK)
 
@@ -65,21 +65,21 @@ func _say(question: int) -> void:
 		1:
 			_send()
 		2:
-			Captions.say(self, ["It has not left yet.", "It is waiting for one more.", "You would have heard it."][_asked % 3], 5.0)
+			Captions.say(self, ["Half past eleven.", "Half past eleven tonight.", "It leaves at half past eleven."][_asked % 3], 5.0)
 		3:
-			Captions.say(self, ["The dispatcher. There has only ever been the one.", "You telephoned me.", "I can see your lamp on the board."][_asked % 3], 5.0)
+			Captions.say(self, ["The dispatcher.", "This is the dispatcher's office.", "Fenwick, dispatcher."][_asked % 3], 5.0)
 
 
 func _whereabouts() -> String:
 	var train := SubwayTrain.current
 	if train == null or not Basement.of(self).power():
-		return "I have no lamps on my board."
+		return "The board is dark. There is no current."
 	var here := SubwayLine.stop_at(train.s)
 	if train.is_moving():
-		return "Moving. I have it %s." % ("eastbound" if train.way > 0.0 else "westbound")
+		return "It is moving %s." % ("eastbound" if train.way > 0.0 else "westbound")
 	if here != &"":
-		return "Standing at %s, doors open, nobody aboard." % SubwayLine.NAMES[here] if not _is_aboard(train) else "Standing at %s, with you in it." % SubwayLine.NAMES[here]
-	return "Between stations. That is all I can tell you."
+		return "It is at %s, with the doors open." % SubwayLine.NAMES[here] if not _is_aboard(train) else "It is at %s. You are aboard." % SubwayLine.NAMES[here]
+	return "It is between stations."
 
 
 func _is_aboard(train: SubwayTrain) -> bool:
@@ -89,10 +89,10 @@ func _is_aboard(train: SubwayTrain) -> bool:
 func _send() -> void:
 	var train := SubwayTrain.current
 	if train == null or not Basement.of(self).power():
-		Captions.say(self, "There is no current. I can send you nothing.", 5.0)
+		Captions.say(self, "There is no current. I can't send it.", 5.0)
 		return
 	var stop: StringName = {"harbor": SubwayLine.FAR, "tallow": SubwayLine.GHOST}.get(place, SubwayLine.HOME)
 	if train.call_to(stop):
-		Captions.say(self, "To Tallow Street? Nobody has asked for that in years. Very well." if stop == SubwayLine.GHOST else "Sending it now. Stand back from the edge.", 5.0)
+		Captions.say(self, "To Tallow Street. Sending it now." if stop == SubwayLine.GHOST else "Sending it now. Stand back from the platform edge.", 5.0)
 	else:
-		Captions.say(self, "It is there already. Look behind you.", 5.0)
+		Captions.say(self, "It is already at your platform.", 5.0)

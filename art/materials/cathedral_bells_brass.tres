@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "cathedral_bells_brass"
+albedo_color = Color(0.70, 0.52, 0.24, 1)
+metallic = 0.85
+roughness = 0.32

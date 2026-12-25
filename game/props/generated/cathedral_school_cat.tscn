@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ad611170d043b7f98d800b3daa012c7d as eeb58ff8d2ec5871132deb1993da536d
+
+[ext_resource type="Script" path="res://game/props/cathedral/school_cat.gd" id="ext_1"]
+
+[node name="CathedralSchoolCat" type="StaticBody3D" unique_id=1510091068]
+script = ExtResource("ext_1")

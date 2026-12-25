@@ -57,7 +57,7 @@ func _use(i: int, player: Player) -> void:
 		elif Hands.has(self, "gym_key"):
 			Captions.say(self, "Wrong hook.")
 			return
-		gone.erase(i) # Or somebody else brought it back.
+		gone.erase(i) # Or it was hung up already.
 	else:
 		gone.append(i)
 		var key := Held.new(StringName("gym_key:%d" % i), "Key: " + _title(i).to_lower().replace("otis", "Otis"), Vector3(0.05, 0.02, 0.1))

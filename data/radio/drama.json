@@ -1,12 +1,12 @@
 {
  "critic": "Winifred Pell",
  "paper": "The Evening Halyard",
- "hat": "The hat, I am told, was superb.",
+ "hat": "The sound effects were made by someone in a fedora.",
  "episodes": [
   {
    "id": "elevator",
    "title": "The Night Elevator",
-   "blurb": "A man rides to a floor the building doesn't have.",
+   "blurb": "A bookkeeper meets a new elevator operator on payroll night.",
    "music": "radio_organ_elevator",
    "cast": [
     {
@@ -79,7 +79,7 @@
     },
     {
      "cue": "shoes:wood",
-     "text": "FOOTSTEPS, unhurried, on wood.",
+     "text": "FOOTSTEPS on wood.",
      "hold": 2.2
     },
     {
@@ -229,28 +229,27 @@
    ],
    "reviews": {
     "perfect": [
-     "GOING UP",
-     "Not one sound out of place. I looked behind me twice, and I was at home."
+     "A FINE NIGHT ELEVATOR",
+     "The best production of this play so far. Every effect came in exactly when it was needed."
     ],
     "good": [
-     "A SMOOTH RIDE, MOSTLY",
-     "I believed in the elevator. I had a small doubt about the weather."
+     "NIGHT ELEVATOR RUNS WELL",
+     "Good acting and a clear story. One or two of the effects came late."
     ],
     "fair": [
-     "STUCK BETWEEN FLOORS",
-     "A fine story, now and then interrupted by its own noises."
+     "UNEVEN NIGHT ELEVATOR",
+     "The cast was good, but the effects were often early or late, and the ending was hard to follow."
     ],
     "poor": [
-     "PLEASE USE THE STAIRS",
-     "The actors were very brave. The door was very late."
+     "NIGHT ELEVATOR NEEDS REHEARSAL",
+     "Most of the sound effects were missing. The actors had to describe them."
     ]
-   },
-   "extra": "radio_drama/elevator_extra"
+   }
   },
   {
    "id": "halloway",
    "title": "Inspector Halloway and the Missing Umbrella",
-   "blurb": "A locked room, a dry Tuesday and a horse named Gerald.",
+   "blurb": "An umbrella disappears from a locked house.",
    "music": "radio_organ_halloway",
    "cast": [
     {
@@ -333,7 +332,7 @@
     },
     {
      "cue": "door:knock",
-     "text": "KNOCK, with authority.",
+     "text": "KNOCK at the door.",
      "hold": 1.1
     },
     {
@@ -342,7 +341,7 @@
     },
     {
      "cue": "door:creak",
-     "text": "DOOR creaks, at length.",
+     "text": "DOOR creaks open.",
      "hold": 1.8
     },
     {
@@ -381,7 +380,7 @@
     },
     {
      "cue": "bells:run",
-     "text": "BELL TREE. An idea arrives.",
+     "text": "BELL TREE. He has an idea.",
      "hold": 1.7
     },
     {
@@ -394,7 +393,7 @@
     },
     {
      "cue": "crash:drop",
-     "text": "EVERYTHING falls out of the raincoat.",
+     "text": "EVERYTHING falls out of the closet.",
      "hold": 2.2
     },
     {
@@ -469,27 +468,27 @@
    ],
    "reviews": {
     "perfect": [
-     "CASE CLOSED",
-     "I laughed in an empty room, and it was a pleasure. The horse deserves a raise."
+     "INSPECTOR HALLOWAY RETURNS",
+     "A funny half hour. The effects were on time from the first hoofbeat to the last."
     ],
     "good": [
-     "ELEMENTARY",
-     "Great fun. One or two noises were still looking for their scenes."
+     "A GOOD EVENING WITH HALLOWAY",
+     "Lady Fenwick was the best of the cast. A couple of the effects missed their place."
     ],
     "fair": [
-     "THE INSPECTOR IS PUZZLED",
-     "So was I. At one point I believe the horse knocked."
+     "HALLOWAY LOSES HIS PLACE",
+     "The jokes depend on the sound effects, and about half of them were late."
     ],
     "poor": [
-     "THE MISSING SOUND EFFECTS",
-     "A mystery in which the clues arrive after the solution."
+     "A DIFFICULT NIGHT FOR HALLOWAY",
+     "I could not tell when the horse arrived or what fell out of the closet."
     ]
    }
   },
   {
    "id": "lamp",
    "title": "The Lamp at Sallow Point",
-   "blurb": "A schooner, a fog, and somebody ringing back.",
+   "blurb": "A schooner is in fog near the rocks, and the lighthouse has gone out.",
    "music": "radio_organ_sea",
    "cast": [
     {
@@ -581,7 +580,7 @@
     },
     {
      "cue": "bells:strike",
-     "text": "THE SAME BELL.",
+     "text": "A SECOND BELL, farther off.",
      "hold": 2.0
     },
     {
@@ -638,7 +637,7 @@
     },
     {
      "cue": "crash:drop",
-     "text": "ROCKS. Everything not nailed down.",
+     "text": "ROCKS scrape the hull.",
      "hold": 2.2
     },
     {
@@ -710,20 +709,20 @@
    ],
    "reviews": {
     "perfect": [
-     "ALL HANDS, TAKE A BOW",
-     "I could smell the salt. I have checked, and my carpet is damp."
+     "STORM AT SALLOW POINT",
+     "The fog, the bells and the rocks were all easy to picture. The effects were excellent."
     ],
     "good": [
-     "STEADY AS SHE GOES",
-     "A handsome fog. The sea came in a little after the tide."
+     "A SOUND SEA STORY",
+     "A good adventure with a strong Captain Brandt. The bell was late once or twice."
     ],
     "fair": [
-     "SOME WATER TAKEN ON",
-     "The bell answered before anyone had rung it. I choose to call that art."
+     "ROUGH WATER AT SALLOW POINT",
+     "The story held up. The sea and the wind often came in after the lines about them."
     ],
     "poor": [
-     "LOST WITH ALL HANDS",
-     "I have never before heard a ship miss its own wreck."
+     "SALLOW POINT RUNS AGROUND",
+     "The ship hit the rocks and we did not hear it."
     ]
    }
   }

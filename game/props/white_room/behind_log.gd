@@ -1,8 +1,7 @@
 class_name WhiteRoomLog
 extends Document
-## The makers' log of their guest, on a clipboard. The last pages are about
-## whoever is reading it: the log watches what the player does in the suite and
-## writes it down, once for each thing, with the time.
+## The staff's log of the guest, on a clipboard. What the player does in the suite
+## is written on the last pages, once for each thing, with the time.
 
 const KEPT := "makers_log" # In WhiteRoom.memory.
 const LOOK_SECONDS := 0.4
@@ -11,29 +10,28 @@ const LINES_PER_PAGE := 4
 const MOST := 40
 const MIRROR := Rect2(15.0, 6.2, 2.2, 3.6)
 
-## What can be seen from here, and how it is understood.
+## What can be seen from here, and how it is written down.
 const SEEN: Dictionary[String, String] = {
-	"entered": "The door opened and there was one. We made the room for one. We are so pleased.",
-	"returned": "It has come in again. It looked to see if everything was where it left it. It was. We are careful.",
-	"left": "It has gone out by the door. We are leaving everything as it was.",
-	"lay": "It has folded itself in the middle and then undone the fold. Now it is as long as the bed. We measured well.",
-	"slept": "It shut its eyes and trusted us with the room.",
-	"sat": "It has folded itself in the middle and stayed so. The chair is holding.",
-	"still": "It stood in one place for a long while. We did not move either, to be polite.",
-	"ran": "It crossed the floor much faster than the floor requires.",
-	"crouched": "It has made itself short. We looked to see what it was looking for.",
-	"mirror": "It came up to the glass and looked straight at us. We held our breath. It was looking at itself.",
-	"slab": "It put its hand on the black one. We have never dared.",
-	"reached": "It reached out from the bed. Then we had to begin again.",
-	"washed": "It has been in the water room. It came out the same, but wet. It seems to be satisfied.",
-	"ate": "It put some of the food inside itself. We will make more. We will make a great deal more.",
-	"dressed": "It has changed its outside. Underneath it is still the same one.",
-	"broke": "One thing is now several things. It looked around to see if anyone saw. We did not see.",
-	"music": "Music was sent in to nobody. We thought it was very well received.",
-	"rang": "The supper bell was rung, and it did not come. It was in here, ringing the bell.",
+	"entered": "The guest entered the suite.",
+	"returned": "The guest came back into the suite.",
+	"left": "The guest left the suite.",
+	"lay": "The guest lay down on the bed.",
+	"slept": "The guest slept.",
+	"sat": "The guest sat down.",
+	"still": "The guest stood still for some time.",
+	"ran": "The guest ran across the room.",
+	"crouched": "The guest crouched down.",
+	"mirror": "The guest looked in the mirror.",
+	"slab": "The guest touched the slab.",
+	"reached": "The guest reached for the slab. We set the room back to stage 1.",
+	"washed": "The guest washed.",
+	"ate": "The guest ate some of the food. We will make more.",
+	"dressed": "The guest changed clothes.",
+	"broke": "The guest broke a glass. We will replace it.",
+	"music": "We played music in the suite.",
+	"rang": "We rang the dinner bell.",
 }
-const CARRIED := "It has picked up %s and is showing it the room."
-const READING := "It is in here with us. It has taken the clipboard from its hook. It is reading to see what it did."
+const CARRIED := "The guest picked up %s."
 
 ## News from the rest of the floor, by a word in its name.
 const NEWS: Dictionary[String, String] = {
@@ -95,12 +93,8 @@ func refresh() -> void:
 			blocks = []
 		blocks.append({"small": lines[i].at})
 		blocks.append({"hand": lines[i].text, "points": 44})
-	if blocks.size() >= LINES_PER_PAGE * 2:
+	if not blocks.is_empty():
 		pages.append(blocks)
-		blocks = []
-	blocks.append({"small": WhiteRoomKit.hour() + ", now"})
-	blocks.append({"hand": READING, "points": 44})
-	pages.append(blocks)
 	data.pages = pages
 	page = mini(page, pages.size() - 1)
 	_draw_page()

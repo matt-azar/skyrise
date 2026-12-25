@@ -188,9 +188,9 @@ func _begin() -> void:
 		_show()
 		Captions.say(self, "You have the piece with the window.")
 	elif done():
-		Captions.say(self, "One window, lit. You could count it.")
+		Captions.say(self, "The puzzle is finished. It is a picture of the tower.")
 	elif not has_last:
-		Captions.say(self, "Someone began with the corners." if fitted.count(true) <= STARTED.size() else "%d pieces to go." % fitted.count(false))
+		Captions.say(self, "The corners are already done." if fitted.count(true) <= STARTED.size() else "%d pieces to go." % fitted.count(false))
 
 
 func _finish() -> void:
@@ -264,7 +264,7 @@ func _put_down() -> void:
 	var left := fitted.count(false)
 	if left == 0:
 		sound(S + "puzzle_done", Vector3(0, TOP, 0), -6.0)
-		Captions.say(self, "The last piece. One window, lit.", 5.0)
+		Captions.say(self, "The puzzle is finished.", 5.0)
 		fact("jigsaw")
 	elif left == 1 and not has_last:
 		Captions.say(self, "Every window is dark. One piece is missing.", 5.0)

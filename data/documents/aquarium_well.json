@@ -6,28 +6,28 @@
         { "title": "The Well: Keeper's Log" }, { "line": true },
         { "columns": [["Shaft", "6.0 by 5.4 m"], ["Water", "50 degrees, always"], ["Bell", "No. 2, for one"], ["Cable", "43 m"], ["Depth", ""]] },
         { "gap": 12 },
-        { "text": "Write down what you did, not what you saw." },
+        { "text": "Write down every dive and every feeding." },
         { "gap": 8 },
-        { "hand": "Mon. Skimmed the top. One leaf. No trees in this room." },
-        { "hand": "Tues. Bell oiled. Lamp good. Phone good." }
+        { "hand": "Mon. Skimmed the surface and cleaned the rail." },
+        { "hand": "Tues. Oiled the bell. Lamp and phone tested." }
       ],
       [
-        { "hand": "Weds. Two sardines, 9:10. Three knocks, 9:16. It is getting quicker." },
-        { "hand": "Thurs. Water up 4 cm. Down again by lunch. Left a note for Building Services." },
-        { "hand": "Fri. Building Services say the shaft ends at Basement 3. Asked them to come and look. They would rather not." }
+        { "hand": "Weds. Two sardines at 9:10." },
+        { "hand": "Thurs. Water 4 cm high in the morning. Back to normal by lunch. Told Building Services." },
+        { "hand": "Fri. Building Services say the shaft ends at Basement 3. Their drawing is from 1961." }
       ],
       [
-        { "hand": "Mon. Lost my good pen off the rail. Found it by the gate, wet. Said thank you." },
-        { "hand": "Tues. New cable came. Same length as the old one. Same length as the order before." },
-        { "hand": "Weds. Turned the lamp off at the bottom to save the bulb. Counted 118 lights. Went back up." }
+        { "hand": "Mon. Things dropped in the Well usually float up by the gate. Check there first." },
+        { "hand": "Tues. New cable fitted, 43 m." },
+        { "hand": "Weds. Dived to the end of the cable with the lamp off. Counted 118 lights." }
       ],
       [
-        { "hand": "Thurs. 117." },
-        { "hand": "Fri. Nothing to report. It went by twice." },
-        { "hand": "Sat. Please feed it before you go down and not after. That is only manners." },
+        { "hand": "Thurs. Dived again. 117 lights." },
+        { "hand": "Fri. Something large passed below the bell at 2:15. Did not see all of it." },
+        { "hand": "Sat. Feed before the dive, not after." },
         { "gap": 10 },
-        { "hand": "Where is No. 1?", "color": "8c2c20" },
-        { "hand": "In use.", "color": "25356b" }
+        { "hand": "Where is bell No. 1?", "color": "8c2c20" },
+        { "hand": "Scrapped in 1970.", "color": "25356b" }
       ]
     ]
   }

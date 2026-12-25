@@ -5,7 +5,11 @@ extends HauntedAtticProp
 
 const NEST := "res://game/props/generated/haunted_attic_trunk.tscn"
 const LETTERS: Array[String] = ["letter_1", "letter_2", "letter_3"]
-const MEDALS: Array[String] = ["For Gallantry at a Funeral.", "Second Prize, Lilies, 1888.", "For Holding One's Tongue. It is the heaviest."]
+const MEDALS: Array[String] = [
+	"“For Gallantry.” There is no name on it.",
+	"“Second Prize, Lilies, 1888.”",
+	"“For Long Service.” It is iron.",
+]
 
 @export_enum("costumes", "letters", "keepsakes", "nest", "moon") var holds := "letters"
 @export var hide := "#4a2f1c r0.7"
@@ -115,7 +119,7 @@ func _fill() -> void:
 			remark("Look at the medals", Vector3(0.26, 0.1, 0.32), Vector3(0, 0.04, 0), MEDALS, "hotel_coin", case)
 			var tresses := pivot(Vector3(0.32, 0.13, 0.02), _inside)
 			tube([Vector3(0, 0.01, -0.13), Vector3(0.03, 0.02, -0.05), Vector3(-0.02, 0.02, 0.04), Vector3(0.02, 0.01, 0.14)], 0.016, "#3a2416 r0.6", tresses)
-			remark("Look at the braid", Vector3(0.14, 0.1, 0.34), Vector3(0, 0.03, 0), ["A braid of hair, tied with black ribbon. It has been brushed today.", "It is still growing. Best to close the lid."], "", tresses)
+			remark("Look at the braid", Vector3(0.14, 0.1, 0.34), Vector3(0, 0.03, 0), ["A braid of brown hair, tied with black ribbon."], "", tresses)
 		"nest":
 			if depth < 3:
 				var next := (load(NEST) as PackedScene).instantiate() as HauntedTrunk
@@ -128,20 +132,20 @@ func _fill() -> void:
 				_inside.add_child(next)
 				next.name = "Next"
 			else:
-				var tiny := words("Close it.", 0.09, Vector3(0, 0.2, 0), Color("d8c69c"), "hand", _inside)
+				var tiny := words("Empty.", 0.09, Vector3(0, 0.2, 0), Color("d8c69c"), "hand", _inside)
 				tiny.rotation.x = -PI / 2.0
 		"moon":
 			_light = lamp(Vector3(0, 0.3, 0), Color("9fc4ff"), 0.9, 2.4)
 			var glow := sheet(Vector2(0.9, 0.48), paint(Color("a8c8ff"), 1.6), Vector3(0, 0.02, 0), _inside)
 			glow.rotation.x = -PI / 2.0
-			remark("Look inside", Vector3(0.8, 0.12, 0.44), Vector3(0, 0.1, 0), ["Somebody has packed the moonlight.", "It will be wanted. There has been none outside for years."], "", _inside)
+			remark("Look inside", Vector3(0.8, 0.12, 0.44), Vector3(0, 0.1, 0), ["The bottom of the trunk is lit from below."], "", _inside)
 
 
 func _dress(by: Player, kind: String) -> void:
 	HauntedFinery.wear(by, "" if HauntedFinery.worn(self) == kind else kind)
 	sound("hotel_coat", Vector3(0, 0.5, 0), -10.0)
 	if HauntedFinery.worn(self) == kind:
-		Captions.say(self, {"undertaker": "It fits. It has been let out for you.", "bride": "It fits. The glass will show you.", "widow": "It fits. Condolences."}[kind])
+		Captions.say(self, "You have put on the %s." % HauntedFinery.NAMES[kind])
 
 
 func finery_changed() -> void:

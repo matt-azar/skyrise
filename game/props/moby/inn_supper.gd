@@ -26,6 +26,13 @@ func _ready() -> void:
 		one.rotation.y = i * 1.9
 		one.scale = Vector3.ONE * 1.35
 		_dumplings.append(one)
+	MobyMess.lay(self, [Vector4(-1.05, TOP, 0.26, 0), Vector4(-0.25, TOP, 0.27, 0), Vector4(0.6, TOP, 0.26, 0), Vector4(-1.05, TOP, -0.27, 180), Vector4(-0.3, TOP, -0.27, 180), Vector4(0.62, TOP, -0.26, 180)], 0.15)
+	var potatoes: Array[Transform3D] = []
+	for i: int in 9:
+		var out := 0.0 if i == 8 else 0.082 if i < 6 else 0.036
+		var a := i * TAU / (6.0 if i < 6 else 2.0) + 0.3
+		potatoes.append(Transform3D(Basis.from_euler(Vector3(0.3 * sin(i * 4.0), i * 2.3, 0.3 * cos(i * 3.0))), Vector3(-0.68 + cos(a) * out, TOP + (0.018 if i < 6 else 0.045 if i < 8 else 0.078), 0.02 + sin(a) * out)))
+	add_child(MobyMess.several("potato", potatoes))
 	_steam(BOWL + Vector3(0, 0.16, 0), Vector2(0.3, 0.4))
 	handle("Take a dumpling", Vector3(0.34, 0.2, 0.34), BOWL + Vector3(0, 0.09, 0), _on_dumpling)
 	# Tea, at every place
@@ -60,10 +67,10 @@ func _ready() -> void:
 		var groove := box(Vector3(0.75 - i * 0.12, 0.0015, 0.004), Vector3(-1.0 + i * 0.05, TOP + 0.0008, -0.10 + i * 0.035), "#d1a873 r1")
 		groove.rotation.y = 0.10 + i * 0.05
 	handle("Look at the steaks", Vector3(0.34, 0.1, 0.28), Vector3(-1.52, TOP + 0.05, 0), func(_player: Player) -> void:
-		Captions.say(self, "“He eats nothing but steaks, and he likes ’em rare.” The grooves in the table come this way. Somebody helps himself with a harpoon."))
+		Captions.say(self, "“He eats nothing but steaks, and he likes ’em rare.” There are long grooves in the table beside the dish."))
 	handle("Take a potato", Vector3(0.3, 0.16, 0.3), Vector3(-0.68, TOP + 0.08, 0.02), func(_player: Player) -> void:
 		sound("moby_inn_chew", BOWL, -9.0, 0.9)
-		Captions.say(self, "Hot all the way through. You hold it a while first."))
+		Captions.say(self, "The potato is hot."))
 
 
 func capture() -> Variant:
@@ -92,7 +99,7 @@ func _on_dumpling(_player: Player) -> void:
 	if left <= 0:
 		left = FULL
 		sound("moby_inn_plate", BOWL, -8.0)
-		Captions.say(self, "You turn round, and the bowl is full. Nobody came in.")
+		Captions.say(self, "“Grub, ho!” The bowl has been filled again.")
 		_show()
 		return
 	left -= 1
@@ -103,7 +110,7 @@ func _on_dumpling(_player: Player) -> void:
 	if eaten == 1:
 		Captions.say(self, "“Good heavens! dumplings for supper!”")
 	elif eaten == 4:
-		Captions.say(self, "You are addressing yourself to them “in a most direful manner.”")
+		Captions.say(self, "“In a most direful manner.”")
 	elif eaten == TOO_MANY:
 		Captions.say(self, "“You’ll have the nightmare to a dead sartainty.”")
 
@@ -111,7 +118,7 @@ func _on_dumpling(_player: Player) -> void:
 func _on_tea(_player: Player) -> void:
 	cups += 1
 	sound("slurp", Vector3(0, TOP, 0), -9.0)
-	Captions.say(self, "“Cups of scalding tea with our half frozen fingers.”" if cups % 2 == 1 else "It is more use held than drunk.")
+	Captions.say(self, "“Cups of scalding tea with our half frozen fingers.”" if cups % 2 == 1 else "The tea is very hot.")
 
 
 func _show() -> void:

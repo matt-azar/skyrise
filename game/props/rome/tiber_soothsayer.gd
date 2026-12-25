@@ -1,8 +1,7 @@
 class_name RomeTiberSoothsayer
 extends Prop
 ## The booth of the man who dreams. A veiled figure sits at the back of it and says one thing,
-## three ways. It turns toward whoever asked, once they have looked away. On the Ides, by
-## the wax calendar beside it, it has something else to say.
+## three ways. On the Ides, by the wax calendar beside it, it has something else to say.
 
 const READINGS := 3
 
@@ -37,7 +36,7 @@ func is_the_ides() -> bool:
 	return rome != null and int(rome.memory.get("day", 14)) == 15
 
 
-func _ask(player: Player) -> void:
+func _ask(_player: Player) -> void:
 	if _voice.is_speaking():
 		return
 	var rome := Rome.of(self)
@@ -50,10 +49,7 @@ func _ask(player: Player) -> void:
 		_voice.speak("rome_tiber/beware_%d" % (asked % READINGS + 1))
 	asked += 1
 	if rome != null:
-		var where := to_local(player.global_position)
 		rome.tell(&"soothsayer", {"asked": asked})
-		rome.when_unseen(self, Vector3(0, 1.3, -0.5), func() -> void:
-			_figure.rotation.y = clampf(atan2(where.x, where.z + 0.55), -0.9, 0.9))
 
 
 func capture() -> Dictionary:

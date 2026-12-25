@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from e6875ad21d69986b99f6c0b879a8af1a as 50cf063cfc42d9a3b036e2530101598d
+
+[ext_resource type="Script" path="res://game/props/diner/hop_lot.gd" id="ext_1"]
+
+[node name="DinerHopLot" type="StaticBody3D" unique_id=624031740]
+script = ExtResource("ext_1")

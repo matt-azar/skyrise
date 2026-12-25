@@ -1,7 +1,7 @@
 extends PenthouseRoom
 ## A silver-backed hairbrush and a hand mirror lying face down.
 
-const LINES: Array[String] = ["Thirty-eight, thirty-nine, forty.", "There is one long hair in it. It isn't yours.", "Your hair has never looked better. Nobody can confirm this."]
+const LINES: Array[String] = ["You brush your hair.", "There is one long gray hair in the brush."]
 
 var _strokes := 0
 var _busy := false
@@ -44,4 +44,4 @@ func _ready() -> void:
 		tween.parallel().tween_property(glass, "rotation:z", 0.0 if _turned else PI, 0.36)
 		tween.tween_property(glass, "position:y", 0.012, 0.16)
 		if _turned:
-			Captions.say(self, "Only the ceiling, from this angle."))
+			Captions.say(self, "The mirror shows the ceiling."))

@@ -2,15 +2,15 @@ class_name RestStopThings
 ## What the store and the machines sell. Everything is a Held with a few bites.
 
 const KINDS: Dictionary[String, Dictionary] = {
-	"dusk": {"title": "Dusk Cola", "verb": "Drink", "sound": "glug", "paint": "#3a1420", "band": "#f0a040", "lines": ["Cola, and something like evening.", "Flat in a comfortable way.", "You could drive all night on this."]},
-	"aqua": {"title": "Can of Turquoise", "verb": "Drink", "sound": "glug", "paint": "#128a88", "band": "#f2f6f4", "lines": ["It tastes turquoise.", "Colder than the fridge was.", "Yes. Turquoise."]},
-	"marker": {"title": "Mile Marker Root Beer", "verb": "Drink", "sound": "glug", "paint": "#0c5a3c", "band": "#f4f4e8", "lines": ["Root beer. The can says 72.", "They all say 72.", "The bottom says turn around."]},
-	"plain": {"title": "Can of Plain", "verb": "Drink", "sound": "glug", "paint": "#e8eae6", "band": "#222628", "lines": ["Plain.", "Plain.", "Surprisingly good."]},
-	"chips": {"title": "Long Haul Chips", "verb": "Eat", "sound": "crunch", "paint": "#d8481c", "band": "#fff0c8", "lines": ["Salt and road.", "The bag is mostly air. The air is fine.", "Crumbs."]},
-	"nuts": {"title": "Passing Lane Peanuts", "verb": "Eat", "sound": "crunch", "paint": "#e8b030", "band": "#26323a", "lines": ["Peanuts.", "One of them is a cashew.", "More peanuts."]},
-	"pie": {"title": "Night Shift cherry pie", "verb": "Eat", "sound": "bite", "paint": "#8a1c2c", "band": "#f6e8d0", "lines": ["It has been cherry for a long time.", "Sweet enough to keep you awake.", "Good, actually."]},
-	"gum": {"title": "Pack of Tern gum", "verb": "Chew", "sound": "bite", "paint": "#1a9490", "band": "#ffffff", "lines": ["Wintergreen.", "Still wintergreen.", "And there it goes."]},
-	"dog": {"title": "Hot dog", "verb": "Eat", "sound": "bite", "paint": "#9c4428", "band": "#e0b878", "lines": ["It has been going round since before you came.", "Snap.", "You would have another."]},
+	"dusk": {"title": "Dusk Cola", "verb": "Drink", "sound": "glug", "paint": "#3a1420", "band": "#f0a040", "lines": ["The cola is cold.", "It is going flat.", "The can is empty."]},
+	"aqua": {"title": "Can of Turquoise", "verb": "Drink", "sound": "glug", "paint": "#128a88", "band": "#f2f6f4", "lines": ["It tastes of mint.", "It is very cold.", "The can is empty."]},
+	"marker": {"title": "Mile Marker Root Beer", "verb": "Drink", "sound": "glug", "paint": "#0c5a3c", "band": "#f4f4e8", "lines": ["Root beer. There is a map of the state on the can.", "It is sweet.", "The can is empty."]},
+	"plain": {"title": "Can of Plain", "verb": "Drink", "sound": "glug", "paint": "#e8eae6", "band": "#222628", "lines": ["Unflavored soda water.", "It is cold.", "The can is empty."]},
+	"chips": {"title": "Long Haul Chips", "verb": "Eat", "sound": "crunch", "paint": "#d8481c", "band": "#fff0c8", "lines": ["The chips are very salty.", "There are a few left.", "The bag is empty."]},
+	"nuts": {"title": "Passing Lane Peanuts", "verb": "Eat", "sound": "crunch", "paint": "#e8b030", "band": "#26323a", "lines": ["Salted peanuts.", "There are a few left.", "The bag is empty."]},
+	"pie": {"title": "Night Shift cherry pie", "verb": "Eat", "sound": "bite", "paint": "#8a1c2c", "band": "#f6e8d0", "lines": ["Cherry pie. It is stale at the edges.", "The filling is sweet.", "You finish the pie."]},
+	"gum": {"title": "Pack of Tern gum", "verb": "Chew", "sound": "bite", "paint": "#1a9490", "band": "#ffffff", "lines": ["Wintergreen.", "You take a second piece.", "You take the last piece."]},
+	"dog": {"title": "Hot dog", "verb": "Eat", "sound": "bite", "paint": "#9c4428", "band": "#e0b878", "lines": ["The hot dog is hot.", "It needs mustard.", "You finish the hot dog."]},
 }
 
 

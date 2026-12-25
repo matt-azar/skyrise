@@ -1,0 +1,35 @@
+[gd_scene format=3]
+; built from 2a19fb69cd829bb34f490c08b05a996a as 2ac1d65c03f552a47b78616f56517678
+
+[sub_resource type="StandardMaterial3D" id="paint_cdfe138fae"]
+resource_name = "#c3c8cb r0.28 m0.9"
+albedo_color = Color(0.7647059, 0.78431374, 0.79607844, 1)
+metallic = 0.9
+roughness = 0.28
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(309, 310)
+material = SubResource("paint_cdfe138fae")
+add_uv2 = true
+size = Vector3(0.5, 0.22, 30)
+
+[sub_resource type="StandardMaterial3D" id="paint_cb557bf183"]
+resource_name = "#c4202b r0.3"
+albedo_color = Color(0.76862746, 0.1254902, 0.16862746, 1)
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(309, 307)
+material = SubResource("paint_cb557bf183")
+add_uv2 = true
+size = Vector3(0.52, 0.049999997, 30)
+
+[node name="DinerRoofEdge" type="StaticBody3D" unique_id=1938574833]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0.0015)
+mesh = SubResource("box_2")

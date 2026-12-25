@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from d5b1f09fd2105c1c6b765f37489422a5 as fc1faa0c577da1887bbfccc1b56d86ea
+; built from c56c59a1cbbbc0f5bba08dd1cf6b7458 as fc1faa0c577da1887bbfccc1b56d86ea
 
 [ext_resource type="Script" path="res://game/props/mall/video/standee.gd" id="ext_1"]
 

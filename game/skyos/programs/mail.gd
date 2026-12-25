@@ -148,7 +148,7 @@ func _read(index: int) -> void:
 	_open = _letters[index]
 	_heading.text = _open.subject
 	var who := "From " + String(_open.from) if _box == "Inbox" else "To " + String(_open.get("to", "nobody yet"))
-	_about.text = "%s      %s%s" % [who, SkyOS.date_text(_open.at), "      Delivered, not yet read" if _open.has("mine") and _box == "Sent" else ""]
+	_about.text = "%s      %s%s" % [who, SkyOS.date_text(_open.at), "      Delivered" if _open.has("mine") and _box == "Sent" else ""]
 	_body.text = _open.body
 	_body.scroll_to_line(0)
 	_reply.visible = _box != "Sent"
@@ -183,7 +183,7 @@ func _stop_writing() -> void:
 	if _open.is_empty():
 		_heading.text = ""
 		_about.text = ""
-		_body.text = "" if not _letters.is_empty() else "Nothing here."
+		_body.text = "" if not _letters.is_empty() else "No messages."
 		_reply.hide()
 	if window == os.active and os.in_use:
 		_list.take_keys()

@@ -12,7 +12,7 @@ var _door: Node3D
 var _eyes: Node3D
 var _along := 0.0
 var _way := 0.0
-var _wait := 14.0
+var _wait := 45.0
 var _lengths: Array[float] = []
 
 
@@ -60,12 +60,12 @@ func _spot(i: int) -> Vector3:
 func _knock(_by: Player) -> void:
 	sound("hotel_knock", Vector3(0, 0.1, 0), -18.0, 2.0)
 	if _way != 0.0:
-		Captions.say(self, "Out. A tiny card: BACK SHORTLY.")
+		Captions.say(self, "There is no answer.")
 		return
 	await get_tree().create_timer(0.7).timeout
 	_eyes.visible = true
 	sound("haunted_lab_squeak", Vector3(0, 0.05, 0), -14.0)
-	Captions.say(self, ["He looks you over. He has seen taller.", "He is not at home to anybody.", "He offers you some cheese. He was only being polite."][randi() % 3])
+	Captions.say(self, "A rat looks out.")
 	create_tween().tween_property(_door, ^"rotation:y", 1.3, 0.2)
 	await get_tree().create_timer(2.4).timeout
 	create_tween().tween_property(_door, ^"rotation:y", 0.0, 0.12)
@@ -91,7 +91,7 @@ func _process(delta: float) -> void:
 	if _way == 0.0:
 		_wait -= delta
 		if _wait <= 0.0:
-			_wait = randf_range(25.0, 60.0)
+			_wait = randf_range(90.0, 240.0)
 			run()
 		return
 	if _wait < 0.0: # Washing.
@@ -100,7 +100,7 @@ func _process(delta: float) -> void:
 		if _wait >= 0.0:
 			_rat.rotation.x = 0.0
 			_way = -1.0
-			_wait = randf_range(25.0, 60.0)
+			_wait = randf_range(90.0, 240.0)
 			sound("haunted_lab_scurry", _rat.position, -14.0)
 		return
 	_along += _way * delta * 1.5

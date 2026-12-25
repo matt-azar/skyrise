@@ -68,10 +68,7 @@ func swing(now: bool) -> void:
 	_candle.lit = true
 	_use.prompt = "Push the bottle back" if now else "Pull the '71"
 	if now:
-		Captions.say(self, "Click. The rack was waiting to be asked.")
-		var house := HauntedHouse.of(self)
-		if house != null:
-			house.gutter(global_position, 6.0)
+		Captions.say(self, "The rack swings open.")
 		fact("haunted_lab_reserve")
 
 

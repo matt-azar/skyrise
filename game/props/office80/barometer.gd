@@ -1,7 +1,7 @@
 extends Prop
-## A brass barometer. Tap the glass and the needle makes up its mind.
+## A brass barometer. Tap the glass and the needle moves.
 
-const WORDS: Array[Array] = [["STORM", 2.0], ["RAIN", 1.2], ["CHANGE", 0.0], ["FAIR", -1.2], ["DRY", -2.0], ["STAY", -2.75]]
+const WORDS: Array[Array] = [["STORM", 2.0], ["RAIN", 1.2], ["CHANGE", 0.0], ["FAIR", -1.2], ["DRY", -2.0]]
 
 var _needle: Node3D
 var _goal := 0.0
@@ -12,7 +12,7 @@ var _taps := 0
 func _ready() -> void:
 	cylinder(0.088, 0.003, Vector3(0, 0, 0.026), "#efe6cc r0.5").rotation.x = PI / 2.0
 	for entry: Array in WORDS:
-		var line := words(entry[0], 0.0125, Vector3(0, 0.062, 0.0285).rotated(Vector3.BACK, entry[1]), Color("a03020") if entry[0] == "STAY" else Office80Brandt.INK, "serif_bold")
+		var line := words(entry[0], 0.0125, Vector3(0, 0.062, 0.0285).rotated(Vector3.BACK, entry[1]), Office80Brandt.INK, "serif_bold")
 		line.rotation.z = entry[1]
 	var marks := pivot(Vector3(0, 0, 0.0278))
 	for i: int in 45:
@@ -34,7 +34,7 @@ func _ready() -> void:
 func _tap() -> void:
 	_taps += 1
 	sound("office80_desk_glass_tap", Vector3(0, 0, 0.03), -5.0)
-	var pick: Array = WORDS[5] if _taps % 5 == 0 else WORDS[[2, 3, 1, 2][_taps % 4]]
+	var pick: Array = WORDS[[2, 3, 1, 2][_taps % 4]]
 	_goal = float(pick[1]) + randf_range(-0.08, 0.08)
 	_speed += randf_range(-7.0, 7.0)
 	set_process(true)

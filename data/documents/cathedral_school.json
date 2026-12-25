@@ -1,0 +1,377 @@
+{
+ "lines": {
+  "name": "a page of lines",
+  "style": "note",
+  "paper": "e9e2cc",
+  "size": [
+   0.2,
+   0.27
+  ],
+  "pages": [
+   [
+    {
+     "hand": "I must not throw darts in the choir.",
+     "points": 36
+    },
+    {
+     "hand": "I must not throw darts in the choir.",
+     "points": 36
+    },
+    {
+     "hand": "I must not throw darts in the choir.",
+     "points": 36
+    },
+    {
+     "hand": "I must not throw darts in the choir.",
+     "points": 36
+    },
+    {
+     "hand": "I must not throw darts in the choir.",
+     "points": 36
+    },
+    {
+     "hand": "I must not throw darts in the choir.",
+     "points": 36
+    },
+    {
+     "line": 1
+    },
+    {
+     "hand": "See me before evensong. F.H.",
+     "points": 40,
+     "color": "9c2c1c"
+    }
+   ]
+  ]
+ },
+ "rules": {
+  "name": "the rules of the school",
+  "style": "letter",
+  "size": [
+   0.34,
+   0.46
+  ],
+  "pages": [
+   [
+    {
+     "title": "The Song School",
+     "center": true
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "1.  Be in your place five minutes before practice."
+    },
+    {
+     "text": "2.  Put the handbells back on the table in order."
+    },
+    {
+     "text": "3.  Do not ring them out of the window."
+    },
+    {
+     "text": "4.  Hang your robe on its own peg after evensong."
+    },
+    {
+     "text": "5.  The last to leave shuts the stove door."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "small": "Dr. Fenwick Hale, Choirmaster",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "part_alto": {
+  "name": "the alto's part",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "ALTO",
+     "center": true
+    },
+    {
+     "text": "Hold the A for eleven bars. Change to G at bar 12.",
+     "center": true
+    },
+    {
+     "gap": 20
+    },
+    {
+     "hand": "Count the bars. Do not wait for the trebles. F.H.",
+     "points": 46,
+     "color": "9c2c1c"
+    },
+    {
+     "gap": 20
+    },
+    {
+     "small": "Page 1 of 2"
+    }
+   ]
+  ]
+ },
+ "part_bass": {
+  "name": "the bass's part",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "BASS",
+     "center": true
+    },
+    {
+     "text": "Enter at bar 5 on low D.",
+     "center": true
+    },
+    {
+     "gap": 20
+    },
+    {
+     "hand": "Breathe before the entry. F.H.",
+     "points": 46,
+     "color": "9c2c1c"
+    },
+    {
+     "gap": 20
+    },
+    {
+     "small": "Page 1 of 2"
+    }
+   ]
+  ]
+ },
+ "part_treble": {
+  "name": "the treble's part",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "TREBLE",
+     "center": true
+    },
+    {
+     "text": "The melody. Enter at bar 1.",
+     "center": true
+    },
+    {
+     "gap": 20
+    },
+    {
+     "hand": "The high D is flat every week. F.H.",
+     "points": 46,
+     "color": "9c2c1c"
+    },
+    {
+     "gap": 20
+    },
+    {
+     "small": "Page 1 of 2"
+    }
+   ]
+  ]
+ },
+ "part_gallery": {
+  "name": "a gallery singer's sheet",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "GALLERY",
+     "center": true
+    },
+    {
+     "text": "Three singers, placed in the north gallery. Enter at bar 12.",
+     "center": true
+    },
+    {
+     "gap": 20
+    },
+    {
+     "hand": "Watch me and not the organ. The sound from the loft reaches you late. F.H.",
+     "points": 46,
+     "color": "9c2c1c"
+    }
+   ]
+  ]
+ },
+ "cold": {
+  "name": "a letter to the Dean",
+  "style": "note",
+  "paper": "dccfae",
+  "ink": "4a2f1c",
+  "size": [
+   0.19,
+   0.26
+  ],
+  "pages": [
+   [
+    {
+     "hand": "To the Dean",
+     "points": 48,
+     "color": "4a2f1c"
+    },
+    {
+     "text": "The library was 29 degrees on Monday morning and my ink had frozen. It froze again on Tuesday and on Thursday.",
+     "points": 36
+    },
+    {
+     "text": "I ask for a stove, or for leave to work in the song school until March.",
+     "points": 36
+    },
+    {
+     "hand": "Bro. Anselm Fay",
+     "points": 44,
+     "color": "4a2f1c"
+    }
+   ]
+  ]
+ },
+ "colors": {
+  "name": "how to grind a color",
+  "style": "note",
+  "paper": "dccfae",
+  "ink": "4a2f1c",
+  "size": [
+   0.15,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "hand": "To grind a color",
+     "points": 54,
+     "color": "4a2f1c"
+    },
+    {
+     "text": "Move the glass in circles until the paint is smooth.",
+     "points": 44
+    },
+    {
+     "text": "The great L is painted with the color ground last.",
+     "points": 44
+    },
+    {
+     "text": "Wash the slab afterward.",
+     "points": 44
+    },
+    {
+     "hand": "A.F.",
+     "points": 44,
+     "color": "4a2f1c"
+    }
+   ]
+  ]
+ },
+ "model": {
+  "name": "the model's card",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.14
+  ],
+  "pages": [
+   [
+    {
+     "title": "One to Twenty",
+     "center": true,
+     "points": 48
+    },
+    {
+     "text": "Made in 1912. Move the pointer to light a floor.",
+     "center": true,
+     "points": 34
+    }
+   ]
+  ]
+ },
+ "play": {
+  "name": "the card on the case",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.1
+  ],
+  "pages": [
+   [
+    {
+     "text": "Please hang the instruments back up after playing them.",
+     "center": true,
+     "points": 40
+    },
+    {
+     "hand": "Tolliver",
+     "points": 44,
+     "center": true
+    }
+   ]
+  ]
+ },
+ "warm": {
+  "name": "a note in the cupboard",
+  "style": "note",
+  "paper": "dccfae",
+  "ink": "4a2f1c",
+  "size": [
+   0.16,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "text": "The heater is for anyone working in the library.",
+     "points": 48
+    },
+    {
+     "text": "Close the bookcase when you leave.",
+     "points": 48
+    },
+    {
+     "hand": "A.F.",
+     "points": 50,
+     "color": "4a2f1c"
+    }
+   ]
+  ]
+ },
+ "perch": {
+  "name": "a note on a crate",
+  "style": "note",
+  "size": [
+   0.14,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "hand": "The tea in the flask is for visitors. Please leave the glasses on the crate.",
+     "points": 56
+    },
+    {
+     "hand": "Tolliver",
+     "points": 60
+    }
+   ]
+  ]
+ }
+}

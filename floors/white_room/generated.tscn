@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 6bd3cf24466db782ccd9fed06d8d0009 as 75cc96ec01b84581dac8d777ff11e09b
+; built from c4f4e7d272ac93a6e2f2dc1ba16421c5 as 907c38764fdef14accbf2c005861bef0
 
 [ext_resource type="Material" path="res://art/materials/carpet.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_2"]
@@ -1791,7 +1791,7 @@ first = 2
 [node name="Slippers" parent="Props" unique_id=1048060442 instance=ExtResource("ext_128")]
 transform = Transform3D(0.25881907, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, 0.25881907, 11.15, 0, 13.6)
 prompt = "Try on the slippers"
-lines = "They are warm. Somebody was just in them.|They fit. They would have fit anybody."
+lines = "They are warm.|They are your size."
 size = Vector3(0.3, 0.1, 0.32)
 at = Vector3(0, 0.05, 0)
 noise = "museum_cloth"
@@ -1810,14 +1810,14 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15.6
 [node name="StatueWest" parent="Props" unique_id=1046590785 instance=ExtResource("ext_130")]
 transform = Transform3D(-0.99026805, 0, 0.13917318, 0, 1, 0, -0.13917318, 0, -0.99026805, 9.7, 0.62, 14.66)
 prompt = "Look at the statue"
-lines = "Marble, and quite cold. A face from a very good photograph.|There is another one just like it on the other side of the bed."
+lines = "It is a marble statue."
 size = Vector3(0.5, 1.3, 0.3)
 at = Vector3(0, 0.65, 0)
 
 [node name="StatueEast" parent="Props" unique_id=1045939563 instance=ExtResource("ext_130")]
 transform = Transform3D(-0.99026805, 0, -0.13917312, 0, 1, 0, 0.13917312, 0, -0.99026805, 15.6, 0.62, 14.66)
 prompt = "Look at the statue"
-lines = "The same face again. Even the chips are the same.|They only had one to go by."
+lines = "It is the same statue as the one on the other side of the bed."
 size = Vector3(0.5, 1.3, 0.3)
 at = Vector3(0, 0.65, 0)
 
@@ -1827,7 +1827,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.03
 [node name="Horse" parent="Props" unique_id=1262134665 instance=ExtResource("ext_120")]
 transform = Transform3D(-0.42261833, 0, 0.90630776, 0, 1, 0, -0.90630776, 0, -0.42261833, 2.03, 0.88, 5.6)
 prompt = "Look at the horse"
-lines = "A horse. They have been told it is a kind of chair."
+lines = "It is a marble horse."
 size = Vector3(0.3, 0.38, 0.22)
 at = Vector3(0, 0.19, 0)
 
@@ -1842,7 +1842,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.15, 0, 11.05)
 [node name="Bust" parent="Props" unique_id=103112710 instance=ExtResource("ext_115")]
 transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 2.15, 1.06, 11.05)
 prompt = "Look at the bust"
-lines = "The same face as beside the bed, but smaller. Perhaps farther away.|It has the look of somebody waiting to be told who they are."
+lines = "It is a marble bust."
 size = Vector3(0.34, 0.6, 0.34)
 at = Vector3(0, 0.3, 0)
 
@@ -1876,7 +1876,7 @@ texts = "directory"
 [node name="Spectacles" parent="Props" unique_id=2118279631 instance=ExtResource("ext_129")]
 transform = Transform3D(0.9135454, 0, 0.40673664, 0, 1, 0, -0.40673664, 0, 0.9135454, 15.38, 0.764, 3.82)
 prompt = "Try on the spectacles"
-lines = "Everything close comes closer.|They are your prescription. You don't have a prescription."
+lines = "They are reading glasses."
 size = Vector3(0.16, 0.06, 0.14)
 at = Vector3(0, 0.03, 0)
 first = 1
@@ -2283,25 +2283,20 @@ standing = true
 
 [node name="AttemptsBed" parent="Props" unique_id=727647109 instance=ExtResource("ext_12")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.4, 0, 13.68)
-tag = "BED?
-For being
-put down on."
-say = "It holds you up. That is all it does."
+tag = "BED"
+say = "It is hard."
 tag_at = Vector3(0.75, 0.62, 1.07)
 acts = "lie"
 
 [node name="AttemptsTable" parent="Props" unique_id=7439906 instance=ExtResource("ext_36")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, 6.3)
-tag = "TABLE?
-Flat, held up."
-say = "Solid all the way through."
+tag = "TABLE"
+say = "It is solid."
 tag_at = Vector3(0.4, 0.62, 0.63)
 
 [node name="AttemptsChair" parent="Props" unique_id=2135013281 instance=ExtResource("ext_32")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, 5.3)
-tag = "CHAIR?
-A table with
-one wall."
+tag = "CHAIR"
 tag_at = Vector3(0.27, 0.7, -0.2)
 tag_yaw = 90.0
 
@@ -2310,42 +2305,33 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0.74, 5.92)
 
 [node name="AttemptsFlowersBlock" parent="Props" unique_id=1772335591 instance=ExtResource("ext_39")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.98, 0.74, 6.55)
-tag = "PLANT?
-Already dead
-when placed.
-This is correct."
-say = "Four of its corners are petals."
+tag = "FLOWERS"
+say = "It is solid."
 tag_at = Vector3(0.09, 0.21, 0.085)
 tag_yaw = 15.0
 
 [node name="AttemptsArmchair" parent="Props" unique_id=1831000353 instance=ExtResource("ext_11")]
 transform = Transform3D(-0.1736482, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, -0.1736482, -3, 0, 11.6)
-tag = "CHAIR, AGAIN?
-Has arms. Does
-not use them."
+tag = "ARMCHAIR"
 tag_at = Vector3(0.3, 0.7, 0.34)
 
 [node name="AttemptsSofa" parent="Props" unique_id=390656451 instance=ExtResource("ext_34")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9, 0, 14.4)
-tag = "LONG CHAIR?
-For one very
-long guest."
+tag = "SOFA"
 tag_at = Vector3(-0.92, 0.7, 0.34)
 
 [node name="AttemptsSideWest" parent="Props" unique_id=1075065186 instance=ExtResource("ext_33")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.95, 0, 14.62)
-tag = "BOX?
-Kept near the
-head. For fear?"
-say = "It does not open. It does not know it should."
+tag = "NIGHT
+TABLE"
+say = "It does not open."
 tag_at = Vector3(0.1, 0.5, 0.21)
 
 [node name="AttemptsSideEast" parent="Props" unique_id=1074413964 instance=ExtResource("ext_33")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.85, 0, 14.62)
-tag = "BOX?
-There are
-always two."
-say = "It does not open either."
+tag = "NIGHT
+TABLE"
+say = "It does not open."
 tag_at = Vector3(0.1, 0.5, 0.21)
 
 [node name="AttemptsLampWest" parent="Props" unique_id=2017129575 instance=ExtResource("ext_19")]
@@ -2356,72 +2342,57 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.8
 
 [node name="AttemptsConsole" parent="Props" unique_id=1741880365 instance=ExtResource("ext_13")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0, 4.32)
-tag = "TABLE?
-This one is
-for walls."
-say = "A table that needs a wall."
+tag = "TABLE
+For the wall"
+say = "It is solid."
 tag_at = Vector3(-0.3, 0.72, 0.21)
 
 [node name="AttemptsPhone" parent="Props" unique_id=2962004 instance=ExtResource("ext_30")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0.88, 4.34)
-tag = "RINGS.
-Then someone
-talks. We found
-no someone."
-say = "There is nobody in it. You can tell by the weight."
+tag = "TELEPHONE"
+say = "It is one solid piece."
 prompt = "Pick up the telephone"
 tag_at = Vector3(0.17, 0.02, 0.2)
-acts = "ring"
 
 [node name="AttemptsWardrobe" parent="Props" unique_id=703509936 instance=ExtResource("ext_37")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.55, 0, 12)
-tag = "ROOM?
-Too small.
-Clothes live in it."
-say = "Knock, knock. It gives the matter some thought."
+tag = "WARDROBE"
+say = "It is solid."
 prompt = "Knock"
 tag_at = Vector3(0.45, 1.45, 0.31)
 
 [node name="AttemptsPicture" parent="Props" unique_id=1103279958 instance=ExtResource("ext_31")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 1.2, 4.1)
-tag = "WINDOW?
-Shows one place.
-Never the weather."
-say = "It is a picture of gray, and very like."
+tag = "PICTURE"
+say = "It is painted gray."
 prompt = "Look closely"
 tag_at = Vector3(0.4, -0.05, 0.05)
 
 [node name="AttemptsPerson" parent="Props" unique_id=94302065 instance=ExtResource("ext_29")]
 transform = Transform3D(-0.34202012, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, -0.34202012, -10.4, 0, 5.4)
-tag = "PERSON?
-Holds still.
-This was easy."
-say = "It has nothing to add."
-prompt = "Say hello"
+tag = "GUEST"
+say = "It is made of three blocks."
+prompt = "Knock"
 tag_at = Vector3(0.19, 1.25, 0.12)
 
 [node name="AttemptsChandelierBlock" parent="Props" unique_id=608705620 instance=ExtResource("ext_20")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 3.75, 9.6)
-tag = "SUN?
-They asked for
-twenty small ones."
+tag = "CEILING
+LIGHT"
 tag_at = Vector3(0.1, -0.95, 0.38)
 tag_yaw = 60.0
 
 [node name="AttemptsFeet" parent="Props" unique_id=390178366 instance=ExtResource("ext_16")]
 transform = Transform3D(-0.9848077, 0, 0.1736483, 0, 1, 0, -0.1736483, 0, -0.9848077, -4.05, 0, 13.3)
-tag = "FEET?
-Spare."
-say = "They are about your size."
+tag = "SHOES"
+say = "They are solid."
 prompt = "Try them on"
 tag_at = Vector3(0.02, 0.1, 0.17)
 
 [node name="AttemptsDoorBlock" parent="Props" unique_id=1685465497 instance=ExtResource("ext_15")]
 transform = Transform3D(0.81915206, 0, -0.57357645, 0, 1, 0, 0.57357645, 0, 0.81915206, -2.2, 0, 4.62)
-tag = "DOOR?
-Works better
-in a wall."
-say = "It opens onto the same room."
+tag = "DOOR"
+say = "It does not open."
 prompt = "Open the door"
 tag_at = Vector3(0.3, 1.5, 0.07)
 

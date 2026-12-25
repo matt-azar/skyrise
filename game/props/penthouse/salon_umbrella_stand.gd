@@ -1,5 +1,5 @@
 extends Prop
-## Umbrellas for guests. It has not rained inside yet.
+## Umbrellas for guests.
 
 const COLORS: Array[String] = ["#14181a r0.8", "#1f4034 r0.8", "#6d2f1a r0.8"]
 

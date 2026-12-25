@@ -62,7 +62,7 @@ func _on_used(player: Player) -> void:
 	held.tree_exited.connect(_on_gone, CONNECT_ONE_SHOT)
 	_pipe.hide()
 	_handle.prompt = "Put down the pipe"
-	Captions.say(self, "“He quietly offered me a puff.” It is still lit. The other end is still sharp.")
+	Captions.say(self, "“He quietly offered me a puff.” The pipe is still lit.")
 
 
 func _puff(by: Player, smoke: CPUParticles3D) -> void:

@@ -1,14 +1,11 @@
 class_name HauntedServantBells
 extends HauntedProp
-## Bells on springs, one for each room upstairs and down. Now and then one
-## rings, though nobody is in the room to ring it. Ring one, and the room
-## answers.
-##
-## Sends the news "table_bell" {"room": "Nursery"}.
+## Bells on springs, one for each room upstairs and down. Once in a
+## long while one rings, though nobody is in the room.
 
 var _springs: Array[Node3D] = []
 var _swing: Array[float] = []
-var _left := 60.0
+var _left := 300.0
 var _time := 0.0
 
 
@@ -31,30 +28,17 @@ func _ready() -> void:
 		box(Vector3(0.16, 0.045, 0.002), Vector3(x, -0.137, 0.028), "#d8ceb0 r1")
 		var label := words(rooms[i], 0.03, Vector3(x, -0.137, 0.031), Color("2a1a14"), "serif_bold")
 		label.visibility_range_end = 9.0
-		handle("Ring for the " + String(rooms[i]).to_lower(), Vector3(0.17, 0.36, 0.12), Vector3(x, 0, 0.06), func(_by: Player) -> void:
-			ring(i)
-			create_tween().tween_callback(_answer.bind(i)).set_delay(randf_range(2.5, 4.0)))
+		handle("Ring for the " + String(rooms[i]).to_lower(), Vector3(0.17, 0.36, 0.12), Vector3(x, 0, 0.06), func(_by: Player) -> void: ring(i))
 	HauntedSupper.hear(self, _on_news)
 
 
 func ring(i: int, volume_db := -10.0) -> void:
 	_swing[i] = 0.5
 	sound("greenhouse_bell" if i % 2 else "order_bell", _springs[i].position, volume_db, 0.7 + 0.06 * i)
-	HauntedSupper.tell(self, &"table_bell", {"room": HauntedSupper.data().bells[i]})
-
-
-func _answer(i: int) -> void:
-	ring(i, -14.0)
-	Captions.say(self, ["It rings back, twice as long.", "Somebody up there agrees.", "It rings back. The %s is empty." % String(HauntedSupper.data().bells[i]).to_lower(), "It rings back, very politely."].pick_random())
 
 
 func _on_news(what: StringName, about: Dictionary) -> void:
-	if what == &"table_all_bells":
-		var peal := create_tween()
-		for k: int in 16:
-			peal.tween_callback(ring.bind(k * 3 % 8, -13.0))
-			peal.tween_interval(0.16)
-	elif what == &"rested":
+	if what == &"rested":
 		var room := {"pip": 4, "odile": 1, "josiah": 3, "adelaide": 5, "finch": 6, "ambrose": 7}.get(about.get("spirit", ""), -1) as int
 		if room >= 0:
 			ring(room, -16.0)
@@ -68,7 +52,7 @@ func _process(delta: float) -> void:
 			_springs[i].rotation = Vector3(0, sin(_time * 21.0 + i) * _swing[i] * 0.5, sin(_time * 17.0 + i) * _swing[i])
 	_left -= delta
 	if _left < 0.0:
-		_left = randf_range(70.0, 160.0)
+		_left = randf_range(420.0, 900.0)
 		var house := HauntedHouse.of(self)
 		if house != null and house.distance(global_position) < 12.0 and not house.is_at_peace():
-			ring(randi() % 8, -14.0)
+			ring(randi() % 8, -20.0)

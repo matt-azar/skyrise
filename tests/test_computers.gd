@@ -195,11 +195,6 @@ func test_security_desk_shows_live_cameras() -> void:
 	check(not cameras[3].lens().is_equal_approx(before), "the camera did not turn")
 	await _key(KEY_BACKSPACE)
 	equal(program.get(&"chosen"), -1, "back to the grid")
-	# The odd thing happens once.
-	program.set(&"_watched", 30.0)
-	await wait_until(func() -> bool: return Facts.has("skyos.stray_chair"), 2.0, "the chair")
-	program.set(&"_watched", 40.0)
-	await wait_until(func() -> bool: return not _station.has_node(^"Stray"), 2.0, "the chair to go")
 	await press(&"leave")
 	await physics_frames(3)
 	equal(_station.find_children("Eye*", "SubViewport", true, false).size(), 0, "views after leaving")

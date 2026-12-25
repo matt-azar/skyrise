@@ -53,7 +53,7 @@ func _on_frame(player: Player, i: int) -> void:
 		sound("page", Vector3(_x(i), 1.75, 0.05), -8.0)
 		_show()
 	else:
-		Captions.say(self, "A sample. You could hang something better.")
+		Captions.say(self, "A sample print. You can hang your own here.")
 
 
 func _process(delta: float) -> void:

@@ -3,12 +3,12 @@
     "name": "touch pool sign", "style": "plain", "size": [0.3, 0.4], "paper": "17463f", "ink": "f2f5ee", "accent": "e0b466", "glow": 0.5,
     "pages": [[
       { "title": "Please Touch" }, { "line": true },
-      { "text": "Two fingers. Slow hands." },
+      { "text": "Use two fingers and move slowly." },
       { "text": "Keep still and they will come to you." },
-      { "text": "Rest a finger on a star and it will hold on. Turn it over. Put it back." },
-      { "text": "The crab is choosing a house. Do not help." },
+      { "text": "You may pick up a star. Put it back when you are done." },
+      { "text": "Please do not touch the crab while it changes shells." },
       { "gap": 10 },
-      { "small": "If something takes your hand, wait. It lets go." }
+      { "small": "Wash your hands afterward." }
     ]]
   },
   "listening": {
@@ -20,17 +20,17 @@
       { "text": "3. Use the headphones. The room is loud." },
       { "text": "4. Log what you hear." },
       { "gap": 8 },
-      { "text": "A sound that is the same on every bearing is under you. Do not tune to it for long." },
-      { "hand": "It minds.", "color": "5c2a1c" }
+      { "text": "A sound that is the same on every bearing is in this building." },
+      { "hand": "Usually the pumps.  W.", "color": "5c2a1c" }
     ]]
   },
   "tide": {
     "name": "tide table card", "style": "plaque", "size": [0.3, 0.2],
     "pages": [[
       { "title": "The Tide Table" },
-      { "text": "Midtown at 1 to 330. The lever makes weather. The wheel makes time." },
+      { "text": "Midtown at 1 to 330. The lever makes waves and the wheel changes the water level." },
       { "text": "The marks on the glass are high water for each year." },
-      { "small": "Staff: please rub out the top one." }
+      { "small": "Please do not climb on the tank." }
     ]]
   }
 }

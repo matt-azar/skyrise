@@ -35,7 +35,7 @@ func _use(player: Player) -> void:
 		sound("reststop_ice", Vector3(0, 0.7, 0.3), -6.0)
 	elif held == null:
 		sound("crunch", Vector3(0, 0.8, 0.4), -10.0, 1.3)
-		Captions.say(self, "A cube, for the road. There are buckets in the rooms.")
+		Captions.say(self, "You take an ice cube. There are ice buckets in the rooms.")
 	else:
 		_swing(false)
 

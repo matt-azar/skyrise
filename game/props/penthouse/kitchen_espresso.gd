@@ -77,7 +77,7 @@ func _brew() -> void:
 	if not is_inside_tree():
 		return
 	if _cup == null:
-		Captions.say(self, "Coffee, straight into the tray.")
+		Captions.say(self, "The coffee ran into the tray.")
 	_stream.show()
 	if _cup != null and float(_cup.data.level) < 0.1:
 		var fill := create_tween()

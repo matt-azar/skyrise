@@ -1,12 +1,10 @@
 extends PenthouseKitchenProp
-## One place at the table. A.'s wine can be drunk. Ivy's goes down by itself,
-## a little each time the player comes back.
-
-const SEEN: Array[String] = ["Ivy's glass. Full.", "Ivy's glass. A sip is gone.", "Ivy's glass. A little less than before.", "Ivy's glass. Half. No mark on the rim.", "Ivy's glass. A mouthful left.", "Ivy's glass. Empty."]
+## One place at the table. A.'s wine can be drunk. The wine
+## at the other place goes down very slightly between visits.
 
 @export var guest := "A."
 
-## How often the player has come back, which is how much of Ivy's wine is gone.
+## How often the player has come back, which sets how much wine is left.
 var visits := 0
 
 var _glass: Held
@@ -30,8 +28,8 @@ func _ready() -> void:
 		PenthouseLarder.offer(self, _glass, Vector3(0.17, 0, -0.2), self)
 		return
 	remember()
-	handle("Look at Ivy's glass", Vector3(0.1, 0.2, 0.1), Vector3(0.17, 0.1, -0.2), func(_player: Player) -> void:
-		Captions.say(self, SEEN[visits % SEEN.size()]))
+	handle("Look at the glass", Vector3(0.1, 0.2, 0.1), Vector3(0.17, 0.1, -0.2), func(_player: Player) -> void:
+		Captions.say(self, "A glass of red wine."))
 	_show()
 	mind_visits()
 
@@ -51,4 +49,4 @@ func _left_alone() -> void:
 
 
 func _show() -> void:
-	PenthouseLarder.pour(_glass, "wine", 0.9 - 0.18 * (visits % SEEN.size()))
+	PenthouseLarder.pour(_glass, "wine", maxf(0.9 - 0.04 * visits, 0.3))

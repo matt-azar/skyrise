@@ -4,7 +4,7 @@ extends DecorWall
 
 ## The sheet, its size on the wall, the plate, and what the player thinks of it.
 const PICTURES: Dictionary[String, Array] = {
-	"house": ["house", Vector2(0.75, 0.6), "Interior of a moving picture theater\n1909", "A picture house in 1909. All those seats, and nobody held still for the camera."],
+	"house": ["house", Vector2(0.75, 0.6), "Interior of a moving picture theater\n1909", "A picture house in 1909."],
 	"canton": ["canton", Vector2(0.86, 0.541), "The American, Canton, New York\n1921", "The American, in Canton, New York. It cost seventy thousand dollars."],
 	"patent": ["patent", Vector2(0.4, 0.587), "Projecting Kinetoscope\nPatented 1902", "W. Latham's projector. The loop in the film keeps it from tearing."],
 	"rules": ["papers", Vector2(0.4, 0.6), "", ""],

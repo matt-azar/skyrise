@@ -1,8 +1,8 @@
 class_name HotelSafe
 extends Prop
 ## The founder's portrait, and the safe behind it. Its three numbers are written
-## around the exchange and the office: the switchboard line with no name, the
-## founder's age when he was painted, and the calls on the longest night.
+## around the exchange and the office: the switchboard line that is not assigned, the
+## founder's age when he was painted, and the calls on the busiest night.
 
 const NUMBERS: Array[int] = [14, 62, 37]
 const HINT := "[A] [D]  Turn the dial      [E]  Set a number      [Q]  Step back"
@@ -84,7 +84,7 @@ func _fill() -> void:
 		_key.visible = false
 		sound("hotel_tumbler", _key.position, -4.0, 0.7)
 		Hands.of(player).take(Hotel.make_key("master"))
-		Captions.say(self, "It opens every room in the house."), _key)
+		Captions.say(self, "The master key opens every guest room."), _key)
 	take.name = "TakeKey"
 	_key.visibility_changed.connect(func() -> void: take.enabled = _key.visible)
 	var letter := Document.new()
@@ -113,7 +113,7 @@ func _open(now: bool, instant := false) -> void:
 	_refresh()
 	var turn := deg_to_rad(-112.0) if now else 0.0
 	if not now and not instant and not _key.visible and not Hands.has(self, "room_key:master"):
-		_key.visible = true # Put back, by somebody.
+		_key.visible = true # So that it can always be taken again.
 	if instant:
 		_hinge.rotation.y = turn
 		return
@@ -178,9 +178,9 @@ func set_number() -> void:
 		fact("hotel_safe")
 		_station.leave()
 		_open(true)
-		Captions.say(self, "It opens.", 2.0)
+		Captions.hush(self)
 		return
-	_say_numbers(" The handle stays where it is.")
+	_say_numbers(" The handle does not turn.")
 	var tween := create_tween()
 	tween.tween_property(_lever, "rotation:z", -0.15, 0.08)
 	tween.tween_property(_lever, "rotation:z", 0.0, 0.12)

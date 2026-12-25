@@ -8,7 +8,7 @@
 It writes data/props/<name>.json, data/floors/<id>.json, a stop in data/building.json and
 views in data/views.json. Then run scripts/generate. The JSON is what counts: edit it freely.
 """
-import json,re,math
+import json,re,sys,math
 from pathlib import Path
 R=Path(__file__).resolve().parents[1]
 def rn(v): 
@@ -52,7 +52,11 @@ def prop(boxes=None,models=None,script=None,merge=None,**k):
     o.update(k)
     o["boxes"]=boxes or []
     return o
-def wprops(name,props):
+def wprops(name,props,apart=False): # apart: moves boxes that share a plane, which flickers, a little apart
+    if apart:
+        sys.path.insert(0,str(R/'tools/floors'))
+        from apart import mend
+        for q in props.values(): mend(q)
     L=['{','  "$schema": "../schema/props.schema.json",','  "props": {']
     it=list(props.items())
     for i,(k,v) in enumerate(it):

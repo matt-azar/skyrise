@@ -227,14 +227,11 @@ func test_dice_and_concertina() -> void:
 	check(not box._tune.playing, "it plays on")
 
 
-func test_pip_is_heard_once() -> void:
+func test_pip_has_a_bunk() -> void:
 	var pip := await enter("HoldPip", HOLD) as MobyHoldPip
 	await stand(pip, Vector3(-1.1, -0.5, 0.45))
 	await look_at_point(pip.to_global(Vector3(0, 0.1, 0.6)))
 	equal(game.player.target, pip.get_node("Berth"), "looking at Pip's bunk")
-	await wait_until(func() -> bool: return pip.heard, 8.0, "Pip")
-	pip.restore(pip.capture())
-	check(pip.heard, "he will say it again")
 
 
 func test_small_things_answer() -> void:
@@ -262,11 +259,3 @@ func test_white_thing_waits_until_nobody_looks() -> void:
 	await look_at_point(bilge.global_position + Vector3(0, 1.0, -8))
 	bilge._look()
 	check(not bilge.white, "it stayed")
-
-
-func test_somebody_walks_overhead() -> void:
-	var above := await enter("HoldOverhead", HOLD) as MobyHoldOverhead
-	await stand_on(HOLD, 0.5, 6.5)
-	above.walk()
-	await physics_frames(10)
-	equal(above.walks, 1, "walks")

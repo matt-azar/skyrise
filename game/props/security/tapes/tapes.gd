@@ -35,7 +35,7 @@ static func floors(node: Node) -> Array[Dictionary]:
 			made.append({"id": id, "number": "E", "name": "Elevator car"})
 		else:
 			var stop := Building.stop_at(int(camera.level))
-			made.append({"id": id, "number": String(stop.label), "name": String(stop.name)})
+			made.append({"id": id, "number": String(stop.label), "name": Visited.name_of(stop)})
 	return made
 
 
@@ -55,7 +55,7 @@ static func about(node: Node, id: String) -> Dictionary:
 	return {"id": id, "number": "?", "name": "Unknown"}
 
 
-## Indexes into the net's cameras for the floors on a reel. None for lost floors.
+## Indexes into the net's cameras for the floors on a reel. None for the old cameras.
 static func cameras(node: Node, id: String) -> Array[int]:
 	var found: Array[int] = []
 	var wanted := id.trim_prefix("splice:").split("+")

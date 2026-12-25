@@ -19,6 +19,6 @@ func _enter_figures() -> void:
 	for id: String in found:
 		figures.append({"hand": MobyBowerMeasures.PLACES[id][2], "points": 46})
 	if found.is_empty():
-		figures.append({"hand": "Nothing yet.", "points": 46})
+		figures.append({"hand": "No figures taken.", "points": 46})
 	(data.pages as Array)[1] = figures
 	_draw_page()

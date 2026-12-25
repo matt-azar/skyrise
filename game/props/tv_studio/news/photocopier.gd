@@ -1,6 +1,6 @@
 extends Prop
 ## A copier that copies. Put any sheet of paper on the glass. With nothing on the
-## glass it still copies something.
+## glass the copy is blank.
 
 const SECONDS := 2.9
 
@@ -77,8 +77,8 @@ func _start(player: Player) -> void:
 	copies += 1
 	_show()
 	var had := not _page.is_empty()
-	var page := _page if had else {"lines": [], "size": [0.21, 0.28], "headline": "Lit window"}
-	page["style"] = "copy" if had else "window"
+	var page := _page if had else {"lines": [], "size": [0.21, 0.28], "headline": "Blank copy"}
+	page["style"] = "copy"
 	_put_in_tray(page)
 	if had and is_instance_valid(player): # And the original back again.
 		var back := page.duplicate(true)

@@ -6,7 +6,7 @@ const DIAL := Vector3(0, 1.65, 0.062)
 const SECONDS := 6.0
 const FULL := 200.0
 const SQUEEZE := 15.0
-const RANKS: Array[Array] = [[40.0, "Good with paperwork"], [80.0, "Opens own jars"], [120.0, "Regular member"], [155.0, "Coach would like a word"], [185.0, "Rooster is worried"], [999.0, "Ring the bell"]]
+const RANKS: Array[Array] = [[40.0, "Light"], [80.0, "Fair"], [120.0, "Average"], [155.0, "Good"], [185.0, "Strong"], [999.0, "Very strong"]]
 
 var best := 0.0
 
@@ -32,7 +32,7 @@ func _ready() -> void:
 			made.text(str(i * 5), 0.036, DIAL + Vector3(-sin(turn), cos(turn), 0) * 0.158, GymClub.INK, "bold")
 	made.text("POUNDS", 0.026, DIAL + Vector3(0, -0.06, 0), GymClub.ORANGE, "round")
 	made.text("TEST YOUR GRIP", 0.062, Vector3(0, 1.3, 0.0325), GymClub.INK, "round")
-	made.text("One cent. Already paid.", 0.036, Vector3(0, 1.235, 0.0325), GymClub.COBALT, "bold")
+	made.text("Free to members", 0.036, Vector3(0, 1.235, 0.0325), GymClub.COBALT, "bold")
 	part(made.build(), Vector3.ZERO)
 	_needle = pivot(DIAL + Vector3(0, 0, 0.004))
 	var hand := BowlingAssembly.new()

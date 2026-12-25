@@ -53,7 +53,7 @@ func start() -> void:
 	var next: Dictionary = stories()[(_done + 1) % stories().size()]
 	_story = []
 	for line: String in next.lines:
-		_story.append(NewsDesk.fill(self, line))
+		_story.append(line)
 	_row = 0
 	_column = 0.0
 	_lines.append_array(["", "", ""] if _lines.size() > 1 else [""])
@@ -103,7 +103,7 @@ func _show_finished() -> void:
 	_row = 0
 	_lines.clear()
 	for line: String in stories()[_done % stories().size()].lines:
-		_lines.append(NewsDesk.fill(self, line))
+		_lines.append(line)
 	_lines.append("")
 	_torn = 0
 	_sheet.redraw()

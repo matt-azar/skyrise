@@ -1,9 +1,6 @@
 extends Prop
 ## Coat hooks: a raincoat, a cap, a pair of boots and a flashlight that works.
 
-const POCKETS: Array[String] = ["A pocket: a bus ticket for a bus that comes at 3:10.", "The other pocket: a chain, with no key on it.", "The first pocket again. It is empty now.", "The coat is damp. It hasn't rained indoors since June."]
-
-var _pocket := 0
 var _torch: Node3D
 var _hook: Interactable
 
@@ -11,13 +8,12 @@ var _hook: Interactable
 func _ready() -> void:
 	handle("Go through the raincoat", Vector3(0.5, 0.9, 0.2), Vector3(-0.38, 1.2, 0.1), func(_player: Player) -> void:
 		sound("security_watch_paper", Vector3(-0.38, 1.1, 0.1), -10.0, 0.7)
-		Captions.say(self, POCKETS[_pocket % POCKETS.size()])
-		_pocket += 1).name = "Coat"
+		Captions.say(self, "The pocket has a bus ticket in it.")).name = "Coat"
 	handle("Look in the cap", Vector3(0.26, 0.16, 0.3), Vector3(0.25, 1.7, 0.15), func(_player: Player) -> void:
-		Captions.say(self, "BUILDING SECURITY, and five sets of initials. The last is a drawing of a leaf.")).name = "Cap"
+		Captions.say(self, "The label says BUILDING SECURITY. D.L. is written under it.")).name = "Cap"
 	handle("Look at the boots", Vector3(0.3, 0.36, 0.34), Vector3(-0.43, 0.18, 0.17), func(_player: Player) -> void:
 		sound("step_hard_3", Vector3(-0.43, 0, 0.2), -8.0)
-		Captions.say(self, "Two left boots. Both are worn on the outside.")).name = "Boots"
+		Captions.say(self, "They are rubber boots, size 10.")).name = "Boots"
 	_torch = _body()
 	_torch.position = Vector3(0.5, 1.48, 0.08)
 	add_child(_torch)

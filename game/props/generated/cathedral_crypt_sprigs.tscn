@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 76f63f91bdbe670123602b5a7af21e3b as 55b5c22c75503d1f9ce786bc241b3bda
+
+[ext_resource type="Script" path="res://game/props/cathedral/crypt_sprigs.gd" id="ext_1"]
+
+[node name="CathedralCryptSprigs" type="StaticBody3D" unique_id=1012114214]
+script = ExtResource("ext_1")

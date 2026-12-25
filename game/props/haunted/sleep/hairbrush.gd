@@ -1,9 +1,8 @@
 class_name HauntedSleepBrush
 extends HauntedSleep
-## A silver hairbrush. It is never quite where it was left, and it finishes its
-## hundred strokes on hair nobody can see.
+## A silver hairbrush. It may be found somewhere else on the table.
 
-const LINES: Array[String] = ["One long gray hair. The handle is warm.", "Ninety-eight. Ninety-nine.", "It would like to be put down where it was."]
+const LINES: Array[String] = ["There is one long gray hair in it.", "The initials on the back are A. M."]
 const PLACES: Array[Vector3] = [Vector3(0, 0, 0), Vector3(-0.17, 0, 0.05), Vector3(0.12, 0, 0.07), Vector3(-0.3, 0, -0.03)]
 
 var place := 0
@@ -23,7 +22,7 @@ func _ready() -> void:
 	ball(0.01, Vector3(0, 0.027, 0.12), "haunted_silver", made)
 	fuse(made)
 	_handle = handle("Take the hairbrush", Vector3(0.1, 0.07, 0.24), Vector3(0, 0.03, 0.02), _on_used, _brush)
-	HauntedHouse.behind_back(self, 11.0, Vector3(0, 0.05, 0), _wander)
+	HauntedHouse.behind_back(self, 240.0, Vector3(0, 0.05, 0), _wander)
 
 
 func _wander() -> void:

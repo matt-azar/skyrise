@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from d1803ec3508c2d5a9d16e5d01d15a579 as 3ba11c6e2cd8c60c70fa798ed597ac3c
+; built from 4c2c36a7feb223252957c8eaba993052 as 1dc2b225fff3dbf3507158ea1659e39b
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/rome_blocks.tres" id="ext_2"]
@@ -7661,7 +7661,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.
 [node name="BrutusBookcase" parent="Props" unique_id=289169428 instance=ExtResource("ext_28")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.3, 4, -6.32)
 prompt = "Take down a book"
-lines = ["Plato. The page about the shadows is turned down.", "A history of the kings. The last chapter is thumbed through, the others are not.", "Cato on farming. “Cato’s daughter” is written inside. It isn’t his book.", "His accounts. He lends at forty-eight in the hundred, and calls himself no borrower of favors.", "The Stoics, in nine volumes. He has put a finger in volume four, on doing nothing in anger.", "A book on pears."]
+lines = ["Plato. One page is turned down.", "A history of the kings of Rome. The last chapter is well thumbed.", "Cato on farming. “Cato’s daughter” is written inside.", "His accounts. He lends money at forty-eight in the hundred.", "The Stoics, in nine volumes. A slip of paper marks volume four.", "A book on pears."]
 size = Vector3(4, 1.4, 0.2)
 at = Vector3(0, 1.4, 0.12)
 noise = "page"
@@ -7805,7 +7805,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.8, 4, -2.4)
 [node name="BrutusSupper" parent="Props" unique_id=286216588 instance=ExtResource("ext_84")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4, 4, -13.35)
 prompt = "Look at the supper"
-lines = ["Two plates. One is finished. “Yesternight at supper, you suddenly arose, and walk’d about.”", "The stool lies where it fell. Nobody has liked to pick it up.", "He has eaten one olive."]
+lines = ["Two plates, and one is finished. “Yesternight at supper, you suddenly arose, and walk’d about.”", "The stool has fallen over.", "He has eaten one olive."]
 size = Vector3(1.1, 0.2, 0.6)
 at = Vector3(0, 0.8, 0)
 
@@ -7824,7 +7824,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.35, 4, -11.95)
 [node name="BrutusBoyBed" parent="Props" unique_id=1761556354 instance=ExtResource("ext_30")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.58, 4, -0.72)
 prompt = "Look at Lucius’ bed"
-lines = ["Lucius’ bed, still warm. “Enjoy the honey-heavy dew of slumber.”", "The pillow has a dent in it, and nothing in the dent.", "“Fast asleep? It is no matter.”"]
+lines = ["This is Lucius’ bed. “Enjoy the honey-heavy dew of slumber.”", "The blanket is thrown back.", "“Fast asleep? It is no matter.”"]
 size = Vector3(0.7, 0.3, 0.6)
 at = Vector3(0, 0.6, -0.55)
 noise = "rustle"
@@ -7832,14 +7832,14 @@ noise = "rustle"
 [node name="BrutusLuteMark" parent="Props" unique_id=618480914 instance=ExtResource("ext_57")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.132, 5.62, -3)
 prompt = "Look at the pale patch"
-lines = ["A lute hung here for years. It has gone to the wars with him.", "The plaster remembers it better than anyone."]
+lines = ["A lute hung here. Lucius has taken it with him.", "The plaster is paler where a lute hung."]
 size = Vector3(0.5, 0.8, 0.1)
 at = Vector3(0, 0, 0.05)
 
 [node name="BrutusTapers" parent="Props" unique_id=301622012 instance=ExtResource("ext_88")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 4.45, -4.55)
 prompt = "Count the tapers"
-lines = ["Twelve tapers, all as tall as the one on the desk.", "Twelve. He must have used some.", "Twelve."]
+lines = ["There are twelve tapers."]
 size = Vector3(0.36, 0.14, 0.22)
 at = Vector3(0, 0.05, 0)
 
@@ -7882,14 +7882,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.6, 4, -14.45)
 [node name="BrutusDresser" parent="Props" unique_id=680217541 instance=ExtResource("ext_42")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -16.3, 4, -6.98)
 prompt = "Look at the linen"
-lines = ["Clean linen, folded in strips. She had it ready before she told him why.", "“Can I bear that with patience and not my husband’s secrets?”"]
+lines = ["This is clean linen, folded in strips.", "“Can I bear that with patience and not my husband’s secrets?”"]
 size = Vector3(0.3, 0.2, 0.36)
 at = Vector3(0.36, 0.8, 0.05)
 
 [node name="BrutusChest" parent="Props" unique_id=1616100996 instance=ExtResource("ext_33")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -15, 4, -7.35)
 prompt = "Look in the chest"
-lines = ["Winter blankets, and at the bottom her father’s cloak. “Cato’s daughter.”", "A warm mantle. She means him to wear it. “It is not for your health.”"]
+lines = ["There are winter blankets, with her father’s cloak at the bottom.", "There is a warm mantle. “It is not for your health.”"]
 size = Vector3(0.95, 0.4, 0.5)
 at = Vector3(0, 0.5, 0)
 noise = "lid"
@@ -7915,7 +7915,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.45, 4, -11.5)
 [node name="BrutusShop" parent="Props" unique_id=114623335 instance=ExtResource("ext_80")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9.4, 4, -5.3)
 prompt = "Try the shutters"
-lines = ["Shut for the holiday. It was yesterday’s holiday.", "A barber’s. They will know everything by noon."]
+lines = ["The shop is shut for the holiday.", "This is a barber’s shop. It is shut."]
 size = Vector3(1.7, 1.4, 0.12)
 at = Vector3(0, 1.2, 0.1)
 noise = "doors_rattle"
@@ -8067,8 +8067,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.1
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.1, 6, 9.05)
 
 [node name="BrutusEgg" parent="Props" unique_id=3458144 instance=ExtResource("ext_43")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 4, 0)
-spots = [[2.15, 0.0, 6.1], [0.4, 0.46, 6.87], [2.35, 0.04, 1.55], [-2.75, 0.785, -0.36]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.85, 4, 6.1)
 
 [node name="CaesarFrameStudy" parent="Props" unique_id=1244737915 instance=ExtResource("ext_115")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 4, 3.9)
@@ -8270,7 +8269,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.42, 4.57, -5.275)
 who = "Brutus"
 likes = "weak"
 dye = "8c8371"
-pleased = "Water with a little wine in it. Brutus nods. He has not been sleeping."
+pleased = "Brutus thanks you."
 
 [node name="CaesarPillowBrutus" parent="Props" unique_id=627998163 instance=ExtResource("ext_127")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.4, 4.555, -5.62)
@@ -8278,7 +8277,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.4, 4.555, -5.62)
 [node name="CaesarGuestCasca" parent="Props" unique_id=1281833754 instance=ExtResource("ext_116")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.2, 4.57, -5.275)
 dye = "5a4a34"
-pleased = "Casca drinks it as though it were an insult, and holds out the cup."
+pleased = "Casca empties the cup and holds it out for more."
 
 [node name="CaesarPillowCasca" parent="Props" unique_id=149753001 instance=ExtResource("ext_127")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.18, 4.555, -5.62)
@@ -8288,7 +8287,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.98, 4.57, -5.275)
 who = "Trebonius"
 likes = "honey"
 dye = "6d6f52"
-pleased = "Honey. Trebonius says he will be near Caesar all day."
+pleased = "Trebonius thanks you for the honey."
 
 [node name="CaesarPillowTrebonius" parent="Props" unique_id=1381947625 instance=ExtResource("ext_127")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.96, 4.555, -5.62)
@@ -8300,7 +8299,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.1
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.675, 4.57, -4.66)
 who = "Antony"
 dye = "8a6a2c"
-pleased = "Antony's cup. It was his cup last night too."
+pleased = "Antony thanks you."
 
 [node name="CaesarPillowAntony" parent="Props" unique_id=584077479 instance=ExtResource("ext_127")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.02, 4.555, -4.68)
@@ -8310,7 +8309,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.6
 who = "Publius"
 likes = "weak"
 dye = "a89a7c"
-pleased = "Publius is old and came for the company."
+pleased = "Publius thanks you."
 
 [node name="CaesarPillowPublius" parent="Props" unique_id=244358578 instance=ExtResource("ext_127")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.02, 4.555, -3.16)
@@ -8323,7 +8322,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17.9
 who = "Ligarius"
 likes = "honey"
 dye = "71523c"
-pleased = "Honey, for the ague. Ligarius says he feels much better this morning."
+pleased = "Ligarius says that he feels better this morning."
 
 [node name="CaesarPillowLigarius" parent="Props" unique_id=516530702 instance=ExtResource("ext_127")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 18, 4.555, -2.18)
@@ -8337,7 +8336,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17.2
 who = "Metellus"
 likes = "even"
 dye = "5c6a74"
-pleased = "Half and half. Metellus is going to ask Caesar for something later."
+pleased = "Metellus thanks you."
 
 [node name="CaesarPillowMetellus" parent="Props" unique_id=1975171225 instance=ExtResource("ext_127")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17.22, 4.555, -2.18)
@@ -8347,7 +8346,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 16.4
 who = "Cinna"
 likes = "even"
 dye = "7d7a72"
-pleased = "Cinna says he is not the poet. Nobody asked."
+pleased = "Cinna thanks you."
 
 [node name="CaesarPillowCinna" parent="Props" unique_id=150035415 instance=ExtResource("ext_127")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 16.44, 4.555, -2.18)
@@ -8691,7 +8690,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12.
 [node name="CampGate" parent="Props" unique_id=886590954 instance=ExtResource("ext_153")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.45, 8, 3)
 prompt = "Try the gate"
-lines = "Barred until morning. Theirs will be too.|Out there, a few hundred small fires. Somebody is cooking at every one.|The bar is heavier than it looks. So is the other side."
+lines = "The gate is barred until morning."
 sound_name = "rome_camp_knock_shield"
 
 [node name="CampRoad1" parent="Props" unique_id=1353741632 instance=ExtResource("ext_178")]
@@ -8836,7 +8835,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -9.4
 [node name="CampChest" parent="Props" unique_id=1335706176 instance=ExtResource("ext_145")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -9.3, 8, -0.3)
 prompt = "Look in the pay chest"
-lines = "Three coins, and the shape of a great many more.|Lint. Honest lint.|The lock is new. It has been guarding the lid."
+lines = "There are only three coins in the chest.|The lock is new."
 sound_name = "rome_camp_coin"
 
 [node name="CampRefusal" parent="Props" unique_id=666116507 instance=ExtResource("ext_18")]
@@ -8859,7 +8858,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6, 8, -13)
 [node name="CampSaddles" parent="Props" unique_id=1798052649 instance=ExtResource("ext_180")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.98, 8, -9.7)
 prompt = "Pat the saddle"
-lines = "Still warm.|Four horns, one rider, no stirrups. Nobody has thought of stirrups.|A girth buckled one hole tighter than yesterday. Oats are short."
+lines = "The saddle has four horns and no stirrups.|The girth is worn."
 sound_name = "rome_camp_leather"
 
 [node name="CampTorch0" parent="Props" unique_id=1802683385 instance=ExtResource("ext_506")]
@@ -10149,7 +10148,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.
 
 [node name="StreetSignCook" parent="Props" unique_id=1069963420 instance=ExtResource("ext_395")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.3, 3.02, 10.8)
-text = "HOT FOOD  ·  COLD LOOKS"
+text = "HOT FOOD  ·  WINE"
 height = 0.17
 
 [node name="StreetMenu" parent="Props" unique_id=1204728308 instance=ExtResource("ext_18")]
@@ -10209,8 +10208,8 @@ paint = "#6b3a2c r0.8"
 
 [node name="StreetGraffitiPoet" parent="Props" unique_id=700867299 instance=ExtResource("ext_395")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12.9, 1.72, -6.3)
-text = "bad verses
-this way"
+text = "Cinna the poet
+upstairs"
 height = 0.12
 color = Color(0.17254902, 0.14117648, 0.1254902, 1)
 font = "hand"
@@ -10241,7 +10240,7 @@ height = 0.17
 
 [node name="StreetElection2" parent="Props" unique_id=1851714372 instance=ExtResource("ext_395")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9.3, 1.42, 12.9)
-text = "the ironers are not"
+text = "so are the dyers"
 height = 0.1
 color = Color(0.17254902, 0.14117648, 0.1254902, 1)
 font = "hand"
@@ -10266,8 +10265,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.3, 0, 9.8)
 
 [node name="StreetGraffitiDice" parent="Props" unique_id=700429440 instance=ExtResource("ext_395")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1.75, 9.8)
-text = "Four dogs again.
-I curse this step."
+text = "Gaius owes me
+six nuts."
 height = 0.1
 color = Color(0.17254902, 0.14117648, 0.1254902, 1)
 font = "hand"
@@ -10325,8 +10324,8 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.1
 
 [node name="StreetGraffitiIvy" parent="Props" unique_id=1648112579 instance=ExtResource("ext_395")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.1, 1.7, -11.1)
-text = "nobody lives here
-I asked them all"
+text = "Livia loves
+the ferryman"
 height = 0.1
 color = Color(0.17254902, 0.14117648, 0.1254902, 1)
 font = "hand"
@@ -11390,7 +11389,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.6
 [node name="TiringSpareHeads" parent="Props" unique_id=696563157 instance=ExtResource("ext_489")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.38, 12.87, -11.7)
 prompt = "Turn over a head"
-lines = "Smooth on this side too.|Five heads, unpainted. They will do for anybody.|This one has a pencil cross where a mouth might go. Somebody thought better of it."
+lines = "There are five wooden heads, not yet painted."
 noise = "rome_tiring_wood_1"
 pitch = 1.5
 size = Vector3(0.2, 0.14, 0.42)
@@ -11426,7 +11425,7 @@ transform = Transform3D(0.81915206, 0, 0.57357645, 0, 1, 0, -0.57357645, 0, 0.81
 [node name="TiringEaselSign" parent="Props" unique_id=1481827536 instance=ExtResource("ext_489")]
 transform = Transform3D(0.81915206, 0, 0.57357645, 0, 1, 0, -0.57357645, 0, 0.81915206, -3.85, 13.2, -11.85)
 prompt = "Touch the painted tree"
-lines = "Wet. You leave a small green thumbprint, and it makes quite a good bird.|Wet still. It has been drying since the play before."
+lines = "The paint is still wet."
 noise = "rome_tiring_ink"
 pitch = 1.4
 size = Vector3(1.2, 1.2, 0.3)
@@ -11584,7 +11583,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.4, 12.785, -2.3)
 [node name="TiringTankard" parent="Props" unique_id=775850138 instance=ExtResource("ext_489")]
 transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 15.22, 12.782, -2.5)
 prompt = "Drink from the tankard"
-lines = "Small beer, and flat since 1599.|Better on the second try. Or you are.|It is never quite empty. Nobody has complained."
+lines = "The small beer is flat."
 noise = "penthouse_sip"
 size = Vector3(0.16, 0.18, 0.14)
 at = Vector3(0, 0.07, 0)
@@ -11595,7 +11594,7 @@ lift = 0.12
 [node name="TiringSweets" parent="Props" unique_id=856114544 instance=ExtResource("ext_489")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.95, 12.785, -2.2)
 prompt = "Take a sweet"
-lines = "Aniseed.|A rose one. It tastes of somebody’s grandmother’s glove.|Sugar over something that was once an almond.|This one is a pearl button. You put it back."
+lines = "It tastes of aniseed.|It tastes of roses.|It is a sugared almond."
 noise = "rome_tiring_tick"
 pitch = 1.6
 size = Vector3(0.22, 0.1, 0.22)
@@ -11605,7 +11604,7 @@ thing = "sweets"
 [node name="TiringPurse" parent="Props" unique_id=1649209380 instance=ExtResource("ext_489")]
 transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 15.5, 12.785, -2.95)
 prompt = "Weigh the purse"
-lines = "Seventy-five drachmas, all lead. Every citizen gets one, and gives it back at the door."
+lines = "It holds seventy-five drachmas, all made of lead."
 noise = "rome_tiring_clash"
 pitch = 1.8
 size = Vector3(0.22, 0.12, 0.16)
@@ -11628,7 +11627,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.4
 [node name="TiringPowder" parent="Props" unique_id=729866278 instance=ExtResource("ext_489")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.22, 12.787, 1)
 prompt = "Pat on some powder"
-lines = "White, for ghosts and for senators who have just been told something.|You sneeze. Somewhere, an army takes it for a signal."
+lines = "It is white powder, for ghosts.|The powder makes you sneeze."
 noise = "rome_tiring_cloth"
 pitch = 1.7
 size = Vector3(0.15, 0.14, 0.15)
@@ -11639,7 +11638,7 @@ lift = 0.14
 [node name="TiringPots" parent="Props" unique_id=310270619 instance=ExtResource("ext_489")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.25, 12.787, 1.42)
 prompt = "Open the paint pots"
-lines = "Red for generals, white for ghosts, blue for the cold. There is no black, for eyes. Nobody here has needed it.|A thumbprint in the red. It is about your size."
+lines = "There is red for generals and white for ghosts."
 noise = "rome_tiring_tick"
 size = Vector3(0.28, 0.09, 0.2)
 at = Vector3(0, 0.04, 0.03)
@@ -11648,7 +11647,7 @@ thing = "pots"
 [node name="TiringBeard" parent="Props" unique_id=1632012947 instance=ExtResource("ext_489")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.18, 12.785, 1.82)
 prompt = "Try the spare beard"
-lines = "Cassius, Act 5. It tickles and it smells of glue.|It suits you, as far as anybody can tell."
+lines = "It is labeled “Cassius, Act 5.” It smells of glue."
 noise = "rome_tiring_cloth"
 pitch = 1.3
 size = Vector3(0.22, 0.12, 0.26)
@@ -11660,7 +11659,7 @@ lift = 0.2
 [node name="TiringCallBell" parent="Props" unique_id=1090980496 instance=ExtResource("ext_489")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.18, 12.787, 0.62)
 prompt = "Ring the call-bell"
-lines = "“Beginners, please.” It is only you, so you begin.|You are on in no time at all.|A long way down, on the ground floor, a crowd stops talking. Then it starts again."
+lines = "The bell calls the players to the stage."
 noise = "rome_tiring_bell"
 size = Vector3(0.13, 0.16, 0.13)
 at = Vector3(0, 0.07, 0)
@@ -11735,7 +11734,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.6, 12, 5.15)
 [node name="TiringRockSign" parent="Props" unique_id=965391093 instance=ExtResource("ext_489")]
 transform = Transform3D(-0.1736482, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, -0.1736482, 18.1, 12.55, 7.4)
 prompt = "Knock on the rock"
-lines = "Plaster and laths. Brutus sits on it gently, and so should you."
+lines = "The rock is made of plaster and laths."
 noise = "rome_tiring_wood_0"
 pitch = 1.3
 size = Vector3(0.3, 0.2, 0.3)
@@ -11744,7 +11743,7 @@ at = Vector3(0.5, -0.1, 0)
 [node name="TiringLionSign" parent="Props" unique_id=2119596600 instance=ExtResource("ext_489")]
 transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 18.4, 12.7, 11)
 prompt = "Pat the lion"
-lines = "Straw. It glared upon Casca, and went surly by.|Its head is under a cloth, so as not to upset the crowd.|Something inside it crackles. A letter, or a mouse, or Act 6."
+lines = "The lion is stuffed with straw.|A cloth keeps the dust off its head."
 noise = "rome_tiring_cloth"
 pitch = 0.8
 size = Vector3(1, 0.5, 0.5)
@@ -11771,7 +11770,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 12, 5.6)
 [node name="TiringDrumSign" parent="Props" unique_id=1593889086 instance=ExtResource("ext_489")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 12.765, 5.6)
 prompt = "Strike the great drum"
-lines = "Alarum. Everyone who is dead may get up.|Excursions. Nobody comes.|You feel it in the floor, and two floors down a crow says something."
+lines = "The drum gives the signal for the battle."
 noise = "rome_tiring_drum"
 pitch = 0.7
 size = Vector3(0.9, 0.9, 0.1)
@@ -11780,7 +11779,7 @@ at = Vector3(0, 0, 0.38)
 [node name="TiringBeets" parent="Props" unique_id=1632017384 instance=ExtResource("ext_489")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.6, 12.87, 9)
 prompt = "Smell the beets"
-lines = "Earth and sugar. Three and thirty wounds, at two beets a wound.|One has been nibbled, by a small and unrepentant citizen."
+lines = "The beets smell of earth. They are boiled for the stage blood."
 noise = "rome_tiring_cloth"
 pitch = 1.8
 size = Vector3(0.36, 0.2, 0.26)

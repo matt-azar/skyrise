@@ -104,7 +104,7 @@ func _process(delta: float) -> void:
 		_station.aim(global_transform * Transform3D(Basis.from_euler(Vector3(-0.4, 0, rock * 0.8)), EYE + Vector3(rock, absf(rock) * 0.4, -share * 0.06)))
 		if speed > 19.0 and not _said:
 			_said = true
-			Captions.say(self, "That is a real wind. Hold on to your towel.")
+			Captions.say(self, "The fan is blowing hard.")
 	elif speed <= 0.0:
 		_show()
 		set_process(false)

@@ -121,10 +121,10 @@ func turn(way: int) -> void:
 	elif number == NUMBERS[sought]:
 		sound("vault_gate", place, 0.0 if listening else -17.0)
 		if listening:
-			Captions.say(self, ["Something drops.", "Something drops. That is two.", "Something drops, and waits."][sought], 1.4)
+			Captions.say(self, ["The first wheel drops.", "The second wheel drops.", "The third wheel drops."][sought], 1.4)
 	elif listening and number in FALSE_GATES[sought]:
 		sound("vault_false", place, -4.0)
-		Captions.say(self, "A scrape. Nothing falls.", 1.0)
+		Captions.say(self, "It scrapes. This is a false stop.", 1.0)
 	else:
 		sound("vault_tick", place, -9.0 if listening else -13.0, randf_range(0.97, 1.03))
 
@@ -150,7 +150,7 @@ func spin(amount: float) -> void:
 	if drawn >= 1.0 and before < 1.0:
 		sound("vault_bolts", MIDDLE, 2.0)
 		state = State.DRAWN
-		Captions.say(self, "Sixteen bolts, all at once.")
+		Captions.say(self, "The bolts are drawn. Pull the door.")
 		_show()
 	elif drawn < 1.0 and before >= 1.0:
 		state = State.FREE
@@ -206,7 +206,7 @@ func _release() -> void:
 	_stops.clear()
 	_way = 0
 	sound("vault_fence", MIDDLE, 3.0)
-	Captions.say(self, "The dial stops dead. Inside, something heavy lets go.")
+	Captions.say(self, "The dial stops. The lock is open.")
 	_dial_station.leave()
 	_show()
 
@@ -217,7 +217,7 @@ func _lock() -> void:
 	_way = 0
 	number = 0
 	_wheel_station.leave()
-	Captions.say(self, "Locked again. The dial runs free.")
+	Captions.say(self, "The door is locked again.")
 	_show()
 
 
@@ -413,7 +413,7 @@ func _build_front(leaf: Node3D) -> void:
 			open()
 		else:
 			sound("doors_rattle", MIDDLE, -16.0, 0.6)
-			Captions.say(self, "It is twenty-two tons of no."), _swing)
+			Captions.say(self, "The door is locked."), _swing)
 
 
 func _build_back(leaf: Node3D) -> void:
@@ -460,14 +460,14 @@ func _build_back(leaf: Node3D) -> void:
 	_push = handle("Push the door shut", Vector3(0.7, 1.5, 0.12), back + Vector3(1.05, -0.3, 0), func(_player: Player) -> void: close(), _swing)
 	_time_lock = handle("Wind the time lock", Vector3(0.62, 0.86, 0.1), back + Vector3(0.42, 0, 0), _wind, _swing)
 	handle("Look at the lock", Vector3(0.86, 0.86, 0.1), back + Vector3(-0.32, 0, 0), func(_player: Player) -> void:
-		Captions.say(self, "Three wheels, a notch in each. When the notches line up, the bar falls in."), _swing)
+		Captions.say(self, "There are three wheels with a notch in each. When the notches line up, the bar falls in."), _swing)
 	_ticking = loop("loop_hotel_tick", back + Vector3(0.42, 0, 0), -14.0, 9.0, _swing)
 
 
 func _wind(_player: Player) -> void:
 	_wound = _wound % 9 + 1
 	sound("vault_ratchet", to_local(_time_lock.global_position), -8.0, 1.5)
-	Captions.say(self, "Wound for %d hours. It has kept no one in since 1929." % (_wound * 10))
+	Captions.say(self, "The time lock is wound for %d hours." % (_wound * 10))
 	_show()
 
 

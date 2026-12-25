@@ -7,7 +7,7 @@ extends Prop
 const FACES: Array[int] = [1, 3, 4, 6]
 const START := 12
 const TOP := 0.3
-const NAMES := {"venus": "Venus! All four different. The pot is yours.", "dogs": "Four dogs. The worst throw there is, and Rome’s most common."}
+const NAMES := {"venus": "Venus! All four are different. You win the pot.", "dogs": "Four dogs. This is the worst throw."}
 
 var nuts := START
 var theirs := START
@@ -139,11 +139,11 @@ func _score(mine: bool) -> String:
 		nuts = START
 		theirs = START
 		pot = 4
-		return shown + ".  You are out of nuts. A fresh pile was there all along." if broke else shown + ".  They are out of nuts. The step takes it well."
+		return shown + ".  You are out of nuts. The game starts again." if broke else shown + ".  You have won all the nuts. The game starts again."
 	if faces.count(1) == 4:
 		return NAMES.dogs
 	if owed == 0:
-		return shown + ".  Nothing owed."
+		return shown + ".  Nothing is owed."
 	return shown + ".  %s in the pot." % ("One nut" if owed == 1 else "%s nuts" % ["", "", "Two", "Three", "Four"][owed])
 
 

@@ -141,7 +141,7 @@ def postcards():
 
 
 def road_map():
-    """A state's worth of roads. They all have the same exit."""
+    """The road map on the store's wall."""
     w, h = 1600, 1000
     im = Image.new("RGB", (w, h), (236, 231, 208)); d = ImageDraw.Draw(im)
     for _ in range(26):
@@ -150,24 +150,26 @@ def road_map():
     d.line([(k * 40, 760 + 60 * math.sin(k * 0.35) + 25 * math.sin(k * 0.9)) for k in range(42)], fill=(150, 196, 206), width=12)
     middle = np.array([800, 500])
     names = ["Little Ordway", "Greater Ordway", "Marrow Falls", "Pruitt", "Dolan's Gap", "Tern City", "Lower Halfway", "Halfway", "Sill", "Old Sill"]
-    for i in range(9): # Every road leaves, wanders and comes back.
+    routes = ["72", "9", "14", "72", "31", "106", "5", "22", "40"]
+    for i in range(9): # Every road goes out to one town.
         a = i * 2 * math.pi / 9 + 0.2; reach = 260 + 110 * math.sin(i * 2.3)
         out = middle + np.array([math.cos(a) * reach * 1.7, math.sin(a) * reach])
         bend = middle + np.array([math.cos(a + 0.7) * reach * 1.5, math.sin(a + 0.7) * reach])
         points = []
         for k in range(81):
             t = k / 80
-            p = (1 - t) ** 3 * middle + 3 * (1 - t) ** 2 * t * (out * 1.25 - middle * 0.25) + 3 * (1 - t) * t ** 2 * (bend * 1.25 - middle * 0.25) + t ** 3 * middle
+            p = (1 - t) ** 2 * middle + 2 * (1 - t) * t * bend * 0.5 + 2 * (1 - t) * t * out * 0.5 + t ** 2 * out
             points.append(tuple(p + 9 * np.array([math.sin(k * 0.7 + i), math.cos(k * 0.5 + i * 2)])))
         main = i % 3 == 0
         d.line(points, fill=(120, 50, 40) if main else (150, 140, 124), width=13 if main else 8, joint="curve"); d.line(points, fill=(228, 104, 60) if main else (250, 248, 238), width=8 if main else 4, joint="curve")
-        spot = points[36 + i % 9]; d.ellipse((spot[0] - 9, spot[1] - 9, spot[0] + 9, spot[1] + 9), fill=(255, 255, 250), outline=(40, 40, 40), width=3)
-        d.text((spot[0] + 16, spot[1] + (30 if i == 2 else -6)), names[i], font=font("sign", 26), fill=(40, 46, 50), anchor="lm"); near = points[8]
-        d.text((near[0], near[1] - 14), "72", font=font("sign", 20), fill=(20, 110, 108), anchor="mm")
+        spot = points[80]; d.ellipse((spot[0] - 9, spot[1] - 9, spot[0] + 9, spot[1] + 9), fill=(255, 255, 250), outline=(40, 40, 40), width=3)
+        right = spot[0] > 801 or i == 6 # Lower Halfway stands beside the title.
+        d.text((spot[0] + (16 if right else -16), spot[1] + (-18 if i == 6 else 4)), names[i], font=font("sign", 26), fill=(40, 46, 50), anchor="lm" if right else "rm"); near = points[34]
+        d.text((near[0], near[1] - 20), routes[i], font=font("sign", 20), fill=(20, 110, 108), anchor="mm")
     d.ellipse((740, 440, 860, 560), fill=(20, 138, 134), outline=(255, 255, 250), width=7); d.text((800, 487), "EXIT", font=font("sign", 30), fill=(250, 252, 248), anchor="mm"); d.text((800, 523), "72", font=font("sign", 44), fill=(250, 252, 248), anchor="mm")
     d.text((800, 592), "YOU ARE HERE", font=font("sign", 28), fill=(190, 60, 30), anchor="mm")
-    d.rectangle((40, 40, 560, 170), fill=(20, 138, 134)); d.text((66, 82), "TERN ROAD MAP", font=font("round", 50), fill=(255, 250, 230), anchor="lm"); d.text((66, 136), "All roads, revised nightly", font=font("sign_light", 32), fill=(230, 244, 240), anchor="lm")
-    d.text((1560, 960), "Scale: it's further than it looks", font=font("sign_light", 28), fill=(80, 80, 76), anchor="rm")
+    d.rectangle((40, 40, 560, 170), fill=(20, 138, 134)); d.text((66, 82), "TERN ROAD MAP", font=font("round", 50), fill=(255, 250, 230), anchor="lm"); d.text((66, 136), "Main roads and towns", font=font("sign_light", 32), fill=(230, 244, 240), anchor="lm")
+    d.text((1560, 960), "Scale: 1 inch to 6 miles", font=font("sign_light", 28), fill=(80, 80, 76), anchor="rm")
     a = np.asarray(im).astype(float) + dice.normal(0, 2.5, (h, w, 1))
     for k in range(1, 6): a[:, w * k // 6 - 2:w * k // 6 + 2] *= 0.93 # Folds.
     a[h // 2 - 2:h // 2 + 2] *= 0.93

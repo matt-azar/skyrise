@@ -97,7 +97,7 @@ func try_panel(panel: String, slot: String) -> bool:
 	if not _may(panel, slot_place(slot), Vector3(float(Yellow.plan().slot), HEIGHT, THICK)):
 		return false
 	put_panel(panel, slot)
-	_moved(panel)
+	_moved()
 	return true
 
 
@@ -107,7 +107,7 @@ func try_mover(id: String, which: int) -> bool:
 		return false
 	rests[id] = which
 	_bodies[id].transform = _rest(id, which)
-	_moved(id)
+	_moved()
 	return true
 
 
@@ -225,10 +225,8 @@ func _may(id: String, to: Transform3D, size: Vector3) -> bool:
 	return not yellow.is_littered(Rect2(to.origin.x - reach, to.origin.z - reach, reach * 2.0, reach * 2.0))
 
 
-func _moved(id: String) -> void:
+func _moved() -> void:
 	moves += 1
 	var yellow := get_parent() as Yellow
 	yellow.light.refresh(YellowLight.SLOWLY)
 	yellow.tell(&"moved")
-	if randf() < 0.5: # Something set down on carpet, a few rooms off.
-		Sounds.play(_bodies[id], "yellow_settle", Vector3.UP * 0.2, -19.0, randf_range(0.85, 1.1))

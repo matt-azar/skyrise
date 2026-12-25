@@ -4,10 +4,10 @@ extends Held
 ## rule as other cups: `data.water` is how full it is.
 
 const DRINKS: Dictionary[String, Array] = {
-	"tea": ["Cup of tea", "8a4a1c", "Strong. Somebody knows how you take it."],
-	"coffee": ["Cup of coffee", "2a160c", "Hot, and a little salty."],
-	"cocoa": ["Cup of cocoa", "5a3320", "It tastes like being let stay up."],
-	"water": ["Cup of water", "5a8a8c", "Fresh. You checked."],
+	"tea": ["Cup of tea", "8a4a1c", "The tea is strong."],
+	"coffee": ["Cup of coffee", "2a160c", "The coffee is hot."],
+	"cocoa": ["Cup of cocoa", "5a3320", "The cocoa is sweet."],
+	"water": ["Cup of water", "5a8a8c", "The water is cold."],
 }
 const STEAM := preload("res://game/props/aquarium/shop_steam.gdshader")
 

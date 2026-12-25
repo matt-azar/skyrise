@@ -32,5 +32,5 @@ func _on_used(player: Player) -> void:
 		return
 	_shown.visible = false # If it was already gone, there is still one here.
 	hands.take(HauntedLantern.new())
-	Captions.say(self, "F turns the shutter. The green light shows what the dead left behind.")
+	Captions.say(self, "F turns the shutter. The green light shows hidden writing.")
 	fact("haunted_lantern")

@@ -1,17 +1,16 @@
 class_name DeepThing
 extends Prop
-## Something large and pale at the bottom of the cistern. It goes round once in a
-## while when someone is near, and when the bell under the water rings. It never
-## comes up, and nothing here says what it is. The origin is the island's middle.
+## A large pale fish that keeps to the bottom of the cistern. It goes round very
+## seldom, and nothing calls it. The origin is the island's middle.
 
 const LAPS := 46.0
-const EVERY := 95.0
+const EVERY := 1200.0
 
 var passing := 0.0 # Seconds left of a pass, or 0.
 
 var _body: Node3D
 var _paint: ShaderMaterial
-var _next := 24.0
+var _next := 600.0
 var _shown := 0.0
 
 
@@ -71,15 +70,15 @@ func _process(delta: float) -> void:
 		if near:
 			_next -= delta
 			if _next < 0.0:
-				_next = EVERY + randf() * 40.0
+				_next = EVERY + randf() * 600.0
 				pass_by()
 		return
 	passing = maxf(passing - delta, 0.0)
 	var part := 1.0 - passing / LAPS
-	_shown = smoothstep(0.0, 0.1, part) * smoothstep(1.0, 0.9, part)
+	_shown = smoothstep(0.0, 0.1, part) * smoothstep(1.0, 0.9, part) * 0.6
 	_body.visible = passing > 0.0
 	_paint.set_shader_parameter(&"shown", _shown)
 	var turn := part * TAU * 0.92 + 2.2
-	_body.position = Vector3(cos(turn) * 10.4, -5.0 + sin(part * PI) * 1.7 + sin(turn * 3.0) * 0.2, sin(turn) * 9.4)
+	_body.position = Vector3(cos(turn) * 10.4, -5.0 + sin(turn * 3.0) * 0.2, sin(turn) * 9.4)
 	var ahead := Vector3(-sin(turn) * 10.4, 0, cos(turn) * 9.4)
 	_body.rotation = Vector3(0, atan2(-ahead.x, -ahead.z), sin(turn * 2.0) * 0.15)

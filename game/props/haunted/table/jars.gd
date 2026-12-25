@@ -1,6 +1,5 @@
 extends HauntedProp
-## Shelves of preserves with odd labels. Some are lit from behind by a lamp
-## that nobody filled, and two of them look back.
+## Shelves of preserves. Some are lit from behind by a lamp.
 ##
 ## In floor data, `row` picks a list in data/haunted_table.json.
 
@@ -10,7 +9,6 @@ const GLOW := " r0.12 g%.2f a0.92"
 @export var row := "plain"
 @export var glows := false
 
-var _eyes: Array[Node3D] = []
 
 
 func _ready() -> void:
@@ -36,7 +34,6 @@ func _ready() -> void:
 	if glows:
 		lamp(Vector3(0, 1.35, 0.7), Color(1.0, 0.62, 0.28), 0.55, 3.0)
 		_add_lamp(Vector3(-0.02 - 0.22, 1.3, 0.17))
-	set_process(not _eyes.is_empty())
 
 
 static func _outline(inset: float) -> PackedVector2Array:
@@ -61,28 +58,8 @@ func _add_jar(told: Array, at: Vector3, size: float) -> void:
 		var turn := create_tween()
 		turn.tween_property(jar, ^"rotation:y", 0.5, 0.25)
 		turn.tween_property(jar, ^"rotation:y", 0.0, 0.4), jar)
-	if told.size() > 3:
-		for i: int in 5:
-			var eye := pivot(Vector3(cos(i * 2.5) * 0.026, 0.03 + 0.019 * i, sin(i * 2.5) * 0.026), jar)
-			ball(0.0135, Vector3.ZERO, "#e8e0cc r0.15 g0.25", eye)
-			ball(0.007, Vector3(0, 0, 0.0082), "#5a3a14 r0.1", eye)
-			ball(0.0038, Vector3(0, 0, 0.0128), "#050505 r0.1", eye)
-			_eyes.append(eye)
 
 
 func _add_lamp(at: Vector3) -> void:
 	HotelFood.turned(self, [0.0, 0.0, 0.03, 0.0, 0.03, 0.03, 0.012, 0.04, 0.0, 0.04], at, "haunted_brass", 12)
 	HauntedFlame.add_to(self, at + Vector3(0, 0.04, 0), 1.3)
-
-
-## The eyes follow whoever is in the pantry, a little behind.
-func _process(delta: float) -> void:
-	var house := HauntedHouse.of(self)
-	if house == null or house.player() == null or house.distance(global_position) > 5.0:
-		return
-	var face := house.player().global_position + Vector3.UP * 1.55
-	for i: int in _eyes.size():
-		var wanted := _eyes[i].global_transform.looking_at(face, Vector3.UP, true).basis.get_rotation_quaternion()
-		var now := _eyes[i].global_basis.get_rotation_quaternion()
-		var size := _eyes[i].global_basis.get_scale()
-		_eyes[i].global_basis = Basis(now.slerp(wanted, 1.0 - exp(-(2.0 + i % 3) * delta))).scaled(size)

@@ -207,7 +207,7 @@ func test_copier_copies_warms_up_and_jams() -> void:
 	check(copier.copy(), "the copier refused a stapler")
 	await wait_until(func() -> bool: return not copier.busy, 9.0, "the copy of a stapler")
 	check(copier.print_queue(), "the queue would not print")
-	await wait_until(func() -> bool: return not copier.busy, 9.0, "the page nobody sent")
+	await wait_until(func() -> bool: return not copier.busy, 9.0, "the page from the queue")
 	equal(copier.pages.size(), 2, "pages in the tray later")
 	copier.copies = OfficeCopier.JAM_EVERY - 1
 	copier.copy()

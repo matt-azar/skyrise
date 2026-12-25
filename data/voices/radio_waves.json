@@ -9,7 +9,7 @@
   "numbers_2": {
    "voice": "bf_emma",
    "effect": "radio",
-   "text": "Five. Two. Five. Two.",
+   "text": "Five. Two. Zero. Eight.",
    "speed": 0.72
   },
   "numbers_3": {
@@ -27,13 +27,13 @@
   "numbers_5": {
    "voice": "bf_emma",
    "effect": "radio",
-   "text": "Four. Four. Four. Four.",
+   "text": "Two. Six. Zero. Four.",
    "speed": 0.72
   },
   "numbers_6": {
    "voice": "bf_emma",
    "effect": "radio",
-   "text": "End of message. Thank you, fifty-two.",
+   "text": "End of message.",
    "speed": 0.8
   },
   "time_1": {
@@ -45,97 +45,97 @@
   "time_2": {
    "voice": "am_adam",
    "effect": "radio",
-   "text": "At the tone, the time will still be four seventeen.",
+   "text": "At the tone, the time will be four seventeen and twenty seconds.",
    "speed": 0.9
   },
   "time_3": {
    "voice": "am_adam",
    "effect": "radio",
-   "text": "At the tone, it will be four seventeen. Please be patient.",
+   "text": "At the tone, the time will be four seventeen and forty seconds.",
    "speed": 0.9
   },
   "sea_1": {
    "voice": "bm_george",
    "effect": "radio",
-   "text": "And now the forecast for coastal waters, issued at an unknown hour.",
+   "text": "And now the forecast for coastal waters, issued at eleven hundred hours.",
    "speed": 0.88
   },
   "sea_2": {
    "voice": "bm_george",
    "effect": "radio",
-   "text": "Tallow Sound. Northwest four, backing. Rain later. Good.",
+   "text": "Tallow Sound. Northwest four, backing west. Rain later. Good.",
    "speed": 0.85
   },
   "sea_3": {
    "voice": "bm_george",
    "effect": "radio",
-   "text": "Hesper Bank. Variable three. Fog. Poor, becoming very poor, becoming theoretical.",
+   "text": "Hesper Bank. Variable three. Fog. Poor, becoming very poor.",
    "speed": 0.85
   },
   "sea_4": {
    "voice": "bm_george",
    "effect": "radio",
-   "text": "The Lesser Quays. South five or six. Visibility, one lamp.",
+   "text": "The Lesser Quays. South five or six. Showers. Moderate.",
    "speed": 0.85
   },
   "sea_5": {
    "voice": "bm_george",
    "effect": "radio",
-   "text": "Cold Harbor to Saint Orrin's Head. No wind. No swell. We don't like it either.",
+   "text": "Cold Harbor to Saint Orrin's Head. Light airs. Smooth. Good.",
    "speed": 0.85
   },
   "sea_6": {
    "voice": "bm_george",
    "effect": "radio",
-   "text": "The Long Reach. Water rising to the fifty-first floor. Fair.",
+   "text": "The Long Reach. Southeast four, increasing six at times. Rain. Moderate or poor.",
    "speed": 0.85
   },
   "sea_7": {
    "voice": "bm_george",
    "effect": "radio",
-   "text": "That is the end of the forecast. Small craft should know better.",
+   "text": "That is the end of the forecast. The next is at five.",
    "speed": 0.88
   },
   "doors_1": {
    "voice": "bm_lewis",
    "effect": "radio",
-   "text": "Good evening. This is lecture forty-one, on doors.",
+   "text": "Good evening. This is lecture forty-one, on hanging a door.",
    "speed": 0.86
   },
   "doors_2": {
    "voice": "bm_lewis",
    "effect": "radio",
-   "text": "A door is a wall that has agreed to something.",
+   "text": "Measure the opening in three places, because the frame is seldom square.",
    "speed": 0.86
   },
   "doors_3": {
    "voice": "bm_lewis",
    "effect": "radio",
-   "text": "Consider a door you closed yourself. Now consider the times it was closed and you did not close it.",
+   "text": "Allow an eighth of an inch at the top and sides, and a little more at the floor.",
    "speed": 0.86
   },
   "doors_4": {
    "voice": "bm_lewis",
    "effect": "radio",
-   "text": "We say a door is locked, as though it were the door's idea.",
+   "text": "Set the top hinge seven inches down, and the bottom hinge eleven inches up.",
    "speed": 0.86
   },
   "doors_5": {
    "voice": "bm_lewis",
    "effect": "radio",
-   "text": "There are more doors on your floor than there are rooms. This is normal. Count them slowly.",
+   "text": "Drill every hole before you drive a screw, or the wood will split.",
    "speed": 0.86
   },
   "doors_6": {
    "voice": "bm_lewis",
    "effect": "radio",
-   "text": "If you hear a knock from the inside of a cupboard, it is polite to knock back.",
+   "text": "If the door swings open by itself, the hinge side is out of plumb.",
    "speed": 0.86
   },
   "doors_7": {
    "voice": "bm_lewis",
    "effect": "radio",
-   "text": "Next week, hinges. Until then, leave one open.",
+   "text": "Next week, locks and latches. Good night.",
    "speed": 0.86
   },
   "halveth_1": {
@@ -155,57 +155,9 @@
   "halveth_3": {
    "voice": "bf_isabella",
    "effect": "radio",
-   "text": "Immaro, immaro, Skyrise. Talu ves Ivy.",
+   "text": "Immaro, immaro. Ondu Kesmar, talu ves noren.",
    "speed": 0.9,
-   "say": "Immahro, immahro, Skyrise. Tahloo vess, Ivy."
-  },
-  "breath_1": {
-   "voice": "af_nicole",
-   "effect": "",
-   "text": "You have very good reception.",
-   "speed": 0.85
-  },
-  "breath_2": {
-   "voice": "af_nicole",
-   "effect": "",
-   "text": "No, don't touch the dial.",
-   "speed": 0.85
-  },
-  "breath_3": {
-   "voice": "af_nicole",
-   "effect": "",
-   "text": "There. That's perfect.",
-   "speed": 0.85
-  },
-  "still_1": {
-   "voice": "am_onyx",
-   "effect": "radio",
-   "text": "Halflight, one oh eight point three. You didn't miss anything.",
-   "speed": 0.92
-  },
-  "still_2": {
-   "voice": "am_onyx",
-   "effect": "radio",
-   "text": "This is Halflight. We never went off the air. I checked.",
-   "speed": 0.92
-  },
-  "still_3": {
-   "voice": "am_onyx",
-   "effect": "radio",
-   "text": "Somebody in the building has their hand on a switch. That's all right. It isn't that switch.",
-   "speed": 0.92
-  },
-  "line_4": {
-   "voice": "af_nicole",
-   "effect": "phone",
-   "text": "This line is not connected. Go ahead.",
-   "speed": 0.88
-  },
-  "room_52": {
-   "voice": "af_nicole",
-   "effect": "far",
-   "text": "I can hear you plugging things in.",
-   "speed": 0.88
+   "say": "Immahro, immahro. Ondoo Kezmar, tahloo vess noren."
   }
  }
 }

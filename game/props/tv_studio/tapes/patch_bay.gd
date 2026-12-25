@@ -68,7 +68,7 @@ func _on_pressed(event: InputEvent) -> void:
 		patched[cord] = posmod(patched[cord] + (1 if event.is_action_pressed(&"right") else -1), JACKS.size())
 		sound("tv_plug", _plugs[cord].position, -6.0, randf_range(0.95, 1.05))
 		if String(JACKS[patched[cord]][0]).is_empty():
-			Captions.say(self, "A jack with no label. It has been used a lot.")
+			Captions.say(self, "This jack has no label.")
 	elif event.is_action_pressed(&"forward") or event.is_action_pressed(&"back"):
 		cord = posmod(cord + (1 if event.is_action_pressed(&"back") else -1), 4)
 		sound("click", _plugs[cord].position, -14.0)

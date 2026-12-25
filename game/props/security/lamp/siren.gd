@@ -1,5 +1,5 @@
 extends Prop
-## A siren with a crank. It has a sock in it, and it is kept quiet.
+## A siren with a crank, and a sock in its horn to keep it quiet.
 
 var speed := 0.0
 var times := 0
@@ -19,7 +19,7 @@ func _ready() -> void:
 	_wail = loop("loop_security_lamp_siren", Vector3(0, 0.95, -0.2), -40.0, 24.0)
 	_station = station("Crank the siren", "Hold [Space] to crank     [Esc] Step back", Vector3(0.5, 0.45, 0.4), Vector3(0.05, 1.0, 0), Vector3(-0.1, 1.62, 0.75), Vector3(0.02, 0.95, -0.1))
 	_station.began.connect(func() -> void: set_process(true))
-	var sock := handle("The sock", Vector3(0.3, 0.24, 0.2), Vector3(0, 1.0, -0.4), func(_player: Player) -> void: Captions.say(self, "Better left where it is."))
+	var sock := handle("Look at the sock", Vector3(0.3, 0.24, 0.2), Vector3(0, 1.0, -0.4), func(_player: Player) -> void: Captions.say(self, "A wool sock is stuffed into the horn to keep the siren quiet."))
 	sock.name = "Sock"
 	set_process(false)
 
@@ -35,7 +35,6 @@ func _process(delta: float) -> void:
 		_wail.volume_db = lerpf(-38.0, -17.0, speed)
 		if speed >= 1.0 and was < 1.0:
 			times += 1
-			Captions.say(self, "It wails, softly, into the sock.")
 	elif _wail.playing:
 		_wail.stop()
 	if speed <= 0.0 and not _station.in_use():

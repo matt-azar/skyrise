@@ -17,12 +17,10 @@ var _ladder: AnimatableBody3D
 var _station: PropStation
 var _rolling: AudioStreamPlayer3D
 var _speed := 0.0
-var _wandering := 0.0
 
 
 func _ready() -> void:
 	remember()
-	add_to_group(&"mall_ladder")
 	_ladder = AnimatableBody3D.new()
 	_ladder.sync_to_physics = false
 	add_child(_ladder)
@@ -69,15 +67,6 @@ func restore(state: Variant) -> void:
 	_ladder.position.x = place
 
 
-## Rolls off by itself, away from `from` unless it's already at that end.
-func wander(from: Vector3) -> void:
-	if _station.in_use():
-		return
-	_wandering = 1.0 if to_local(from).x < place + 0.1 else -1.0
-	if place * _wandering > reach - 1.0:
-		_wandering = -_wandering
-
-
 ## The high book in front of someone up here, or null.
 func nearest() -> Book:
 	var best: Book = null
@@ -94,8 +83,6 @@ func nearest() -> Book:
 func _physics_process(delta: float) -> void:
 	if _station.in_use():
 		_speed = lerpf(_speed, _station.stick().x * SPEED, 1.0 - exp(-2.6 * delta))
-	elif _wandering != 0.0:
-		_speed = _wandering * 0.55
 	elif _speed == 0.0:
 		return
 	else:
@@ -105,10 +92,7 @@ func _physics_process(delta: float) -> void:
 		next = clampf(next, -reach, reach)
 		if absf(_speed) > 0.9:
 			sound("mall_ladder_bell", Vector3(signf(next) * (reach + 0.38), HEIGHT, 0.1), -4.0)
-			if absf(_speed) > 2.0:
-				Captions.say(self, "A clean run. The bell seems to have been waiting.")
 		_speed *= -0.18
-		_wandering = 0.0
 	place = next
 	_ladder.position.x = place
 	var fast := absf(_speed)
@@ -124,7 +108,7 @@ func _on_pressed(event: InputEvent) -> void:
 		return
 	var book := nearest()
 	if book == null or book.away:
-		Captions.say(self, "Nothing here has a slip in it. Dust, and the underside of the ceiling.")
+		Captions.say(self, "None of the books here has a paper slip in it.")
 		return
 	var by := _station.player
 	_station.leave()

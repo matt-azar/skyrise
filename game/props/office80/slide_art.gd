@@ -144,8 +144,8 @@ func _person(at: Vector2, s: float, skin: Color, hair: Color, suit: Color, long 
 		_oval(at + Vector2(side, -4) * s, Vector2(4, 5) * s, Color("3a2620"))
 
 
-## Dark bob, white collar, small star. Never quite in focus.
-func _ivy(at: Vector2, s: float, blurred := true) -> void:
+## Dark bob, white collar, small star. She moved, so she is out of focus.
+func _ivy(at: Vector2, s: float) -> void:
 	_glow(at + Vector2(0, 70) * s, Vector2(160, 200) * s, Color(0, 0, 0, 0.3))
 	_shape([at.x - 84 * s, at.y + 250 * s, at.x - 76 * s, at.y + 130 * s, at.x - 34 * s, at.y + 92 * s, at.x + 34 * s, at.y + 92 * s, at.x + 76 * s, at.y + 130 * s, at.x + 84 * s, at.y + 250 * s], Color("2c3440"))
 	_shape([at.x - 34 * s, at.y + 86 * s, at.x + 34 * s, at.y + 86 * s, at.x + 44 * s, at.y + 104 * s, at.x, at.y + 150 * s, at.x - 44 * s, at.y + 104 * s], CREAM)
@@ -155,9 +155,8 @@ func _ivy(at: Vector2, s: float, blurred := true) -> void:
 	draw_rect(Rect2(at + Vector2(-16, 44) * s, Vector2(32, 48) * s), Color("d9ac8c"))
 	_oval(at + Vector2(0, 6) * s, Vector2(40, 52) * s, Color("efc6a6"))
 	draw_rect(Rect2(at + Vector2(-40, -44) * s, Vector2(80, 26) * s), Color("1c1512"))
-	if blurred:
-		for i: int in 6:
-			_glow(at + Vector2(-26 + i * 14, 8) * s, Vector2(46, 60) * s, Color(0.96, 0.8, 0.68, 0.55))
+	for i: int in 6:
+		_glow(at + Vector2(-26 + i * 14, 8) * s, Vector2(46, 60) * s, Color(0.96, 0.8, 0.68, 0.55))
 
 
 func _skyline(y: float, tint: Color) -> void:
@@ -344,7 +343,7 @@ func _draw_computer() -> void:
 	_shape([560, 610, 590, 170, 1060, 170, 1090, 610], Color("cfc4a8"))
 	_shape([1000, 170, 1060, 170, 1090, 610, 1010, 610], Color("a89c80"))
 	_shape([616, 540, 630, 216, 980, 216, 990, 540], Color("0c1a10"))
-	var lines := ["VESPER MUTUAL", "FILES    2,041,906", "OPEN     1", "", "GOOD EVENING_"]
+	var lines := ["VESPER MUTUAL", "FILES    2,041,906", "OPEN     214", "", "READY_"]
 	for i: int in lines.size():
 		draw_string(_font("terminal"), Vector2(650, 280 + i * 56), lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 42, Color("62f08a"))
 	_glow(Vector2(805, 380), Vector2(260, 220), Color(0.4, 1, 0.55, 0.25))
@@ -364,7 +363,7 @@ func _draw_growth() -> void:
 		var x := 190 + i * 128.0
 		var tint: Color = [TEAL, MUSTARD, ORANGE][i % 3]
 		var h: float = tall[i]
-		if i == 6: # Drawn, but only just.
+		if i == 6: # The forecast is only an outline.
 			draw_rect(Rect2(x, 690 - h, 80, h), Color(1, 1, 1, 0.35), false, 3)
 			_write("1987", Vector2(x + 40, 740), 40, Color(1, 1, 1, 0.35), "sign", 1)
 			continue
@@ -386,10 +385,6 @@ func _draw_stairs() -> void:
 	_glow(Vector2(1075, 150), Vector2(170, 190), Color(1, 0.95, 0.75, 0.6))
 	draw_rect(Rect2(1000, 18, 150, 36), Color("7a1c14"))
 	_write("EXIT", Vector2(1075, 48), 34, Color("ffb090"), "sign", 1)
-	for i: int in 5: # Footprints, going up. There are none coming down.
-		var spot := Vector2(500 + i * 124, 716 - i * 84)
-		_oval(spot, Vector2(19, 7), Color(0.2, 0.08, 0.05, 0.7))
-		_oval(spot + Vector2(62, -42), Vector2(19, 7), Color(0.2, 0.08, 0.05, 0.7))
 
 
 func _draw_coffee() -> void:
@@ -455,10 +450,6 @@ func _draw_people_later() -> void:
 		_shape([x - 50, y, x + 50, y, x + 60, y + 22, x - 60, y + 22], Color("a8603a"))
 		draw_line(Vector2(x, y + 22), Vector2(x, y + 100), DARK, 10)
 		draw_line(Vector2(x - 40, y + 106), Vector2(x + 40, y + 106), DARK, 9)
-	_ivy(Vector2(1124, 360), 0.82, false)
-	for side: float in [-14.0, 14.0]:
-		_oval(Vector2(1124 + side, 360), Vector2(3.6, 4.6), DARK)
-	draw_arc(Vector2(1124, 372), 15, 0.5, PI - 0.5, 12, Color("a85a48"), 3, true)
 
 
 func _draw_your_desk() -> void:
@@ -480,28 +471,17 @@ func _draw_your_desk() -> void:
 	_shape([616, 640, 800, 640, 796, 656, 620, 656], Color("4f918b"))
 
 
-## The room you are in: a cart, a beam, a screen, and someone watching it.
-func _draw_you() -> void:
-	draw_rect(Rect2(0, 0, 1200, 800), Color("1a0f0e"))
-	_glow(Vector2(640, 280), Vector2(560, 380), Color(0.9, 0.6, 0.35, 0.4))
-	var deep := Rect2(400, 90, 480, 320)
-	for i: int in 4:
-		draw_rect(deep.grow(8), Color("0c0807"))
-		_fade(deep, Color("5a3020"), Color("b5703c"))
-		var foot := deep.end.y
-		var middle := deep.get_center().x
-		var s := deep.size.x / 480.0
-		if i == 3:
-			draw_rect(deep, Color("fff0d0"))
-			break
-		_shape([middle - 60 * s, foot, middle - 46 * s, foot - 86 * s, middle + 46 * s, foot - 86 * s, middle + 60 * s, foot], DARK)
-		draw_circle(Vector2(middle, foot - 116 * s), 32 * s, DARK, true, -1, true)
-		deep = Rect2(deep.position + deep.size * Vector2(0.27, 0.1), deep.size * 0.46)
-	_shape([640, 800, 400, 410, 880, 410], Color(1, 0.85, 0.6, 0.07))
-	_shape([480, 800, 506, 610, 566, 570, 714, 570, 774, 610, 800, 800], Color("0a0606"))
-	draw_circle(Vector2(640, 500), 76, Color("0a0606"), true, -1, true)
-	draw_arc(Vector2(640, 500), 77, PI * 1.12, PI * 1.88, 30, Color(1, 0.8, 0.5, 0.55), 5, true)
-	draw_arc(Vector2(640, 740), 178, PI * 1.22, PI * 1.78, 30, Color(1, 0.8, 0.5, 0.25), 5, true)
+## A desk telephone.
+func _draw_questions() -> void:
+	_glow(Vector2(820, 640), Vector2(380, 80), Color(0, 0, 0, 0.45))
+	_shape([600, 640, 660, 440, 980, 440, 1040, 640], ORANGE)
+	_shape([940, 440, 980, 440, 1040, 640, 980, 640], ORANGE.darkened(0.25))
+	draw_line(Vector2(640, 392), Vector2(1000, 392), CREAM, 44, true)
+	for x: float in [640.0, 1000.0]:
+		_oval(Vector2(x, 410), Vector2(60, 42), CREAM.darkened(0.08))
+	for row: int in 4:
+		for i: int in 3:
+			draw_rect(Rect2(748 + i * 50, 470 + row * 38, 36, 26), CREAM)
 
 
 func _draw_closing() -> void:

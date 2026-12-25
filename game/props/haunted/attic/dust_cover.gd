@@ -6,17 +6,16 @@ extends HauntedAtticProp
 @export_enum("horse", "statue", "chair", "nothing") var what := "horse"
 @export var covers: Array = [0.7, 1.0, 0.9]
 @export var falls_to: Array = [0, 0, 0.9]
-## Other places on the floor for the one with nothing under it: [x, z, yaw].
+## Other places on the floor for the one with nothing under it: [x, z].
 @export var haunts: Array = []
 
 const FINDINGS: Dictionary[String, String] = {
-	"horse": "A rocking horse. It has been waiting its turn.",
-	"statue": "A stone angel, returned by the customer. No reason given.",
-	"chair": "A good chair. The seat is warm.",
+	"horse": "A rocking horse.",
+	"statue": "A stone angel. A ticket on it says “Returned.”",
+	"chair": "An armchair.",
 }
 
 var pulled := false
-var peeks := 0
 
 var _size: Vector3
 var _sheet: MeshInstance3D
@@ -36,7 +35,7 @@ func _ready() -> void:
 	set_process(false)
 	if what == "nothing":
 		_shoulders()
-		HauntedHouse.behind_back(self, 21.0, Vector3(0, 1.2, 0), _wander)
+		HauntedHouse.behind_back(self, 300.0, Vector3(0, 1.2, 0), _wander)
 		return
 	_heap = part(HotelCovered.drape(Vector3(0.6, 0.12, 0.42), Blocks.material("#b3a994 r1"), 3), Vector3(falls_to[0], falls_to[1], falls_to[2]))
 	for child: Node in get_children(): # The thing itself is in the prop's data.
@@ -78,16 +77,15 @@ func pull() -> void:
 func _peek() -> void:
 	if _sheet.position.y > 0.01:
 		return
-	peeks += 1
 	sound("haunted_attic_sheet_drop", Vector3(0, 1, 0), -10.0, 1.3)
 	var lift := create_tween().set_trans(Tween.TRANS_SINE)
 	lift.tween_property(_sheet, ^"position:y", 0.62, 0.5)
 	lift.tween_interval(1.3)
 	lift.tween_property(_sheet, ^"position:y", 0.0, 1.4)
-	Captions.say(self, ["There is nothing under it.", "There is nothing under it. It stays up all the same.", "Nothing. It leans a little toward you.", "It would rather you stopped."][mini(peeks - 1, 3)])
+	Captions.say(self, "There is nothing under it.")
 
 
-## Stands somewhere else, facing the player, but only unseen.
+## Stands somewhere else, but only unseen.
 func _wander() -> void:
 	var at_home := house()
 	if haunts.is_empty() or at_home == null or not is_near() or at_home.is_at_peace():
@@ -98,8 +96,6 @@ func _wander() -> void:
 	if at_home.distance(point) < 1.6 or at_home.is_watched(point + Vector3.UP * 1.2):
 		return
 	position = there
-	var way := at_home.player().global_position - global_position
-	rotation.y = atan2(way.x, way.z)
 
 
 func _show() -> void:

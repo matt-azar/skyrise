@@ -10,7 +10,7 @@
       { "text": "Whoever is struck strikes back, unless a friend hems them in.", "points": 30 },
       { "text": "Stand among their tents until your next hour and the tents are yours. Take both, and it is over.", "points": 30 },
       { "gap": 6 },
-      { "hand": "Do NOT give the word early. He will, though. He always does.", "points": 40 }
+      { "hand": "If Brutus gives the word early, you get three more orders now and only one the next hour.", "points": 40 }
     ]]
   },
   "muster": {
@@ -19,9 +19,9 @@
       { "title": "Muster Roll", "center": true, "points": 48 },
       { "small": "Both armies, before the second fight", "center": true },
       { "line": true },
-      { "columns": [["Brutus’s legions, first spear", "Ivy"], ["the same, other spears", "Ivy"], ["Cassius’s legions", "Ivy"], ["Caesar’s legions", "Ivy, helmet on"], ["Horsemen", "Ivy, and a coconut"], ["Alarums, low", "Ivy"], ["Trumpets", "out sick"]], "points": 31 },
+      { "columns": [["Brutus’s legions", "3"], ["Cassius’s legions", "2"], ["Antony’s legions", "3"], ["Octavius’s legions", "1"], ["Troops of horse", "1"], ["Drums", "4"], ["Trumpets", "2"]], "points": 31 },
       { "gap": 8 },
-      { "hand": "All present.", "points": 48 }
+      { "hand": "Counted at noon.", "points": 48 }
     ]]
   },
   "augury": {
@@ -31,8 +31,7 @@
       { "line": true },
       { "columns": [["From Sardis", "eagles, 2"], ["On the march", "eagles, 2"], ["Last night", "eagles, 2"], ["This morning", "eagles, 0"], ["", "ravens, crows and kites:"], ["", "a good many"]], "points": 33 },
       { "gap": 8 },
-      { "text": "Meaning: none that I care to write down.", "points": 32 },
-      { "hand": "Fed them anyway.", "points": 46 }
+      { "text": "Meat was put out on the perch this morning.", "points": 32 }
     ]]
   }
 }

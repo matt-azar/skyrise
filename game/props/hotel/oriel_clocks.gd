@@ -163,8 +163,6 @@ func _entered(_visit: bool) -> void:
 	_ticking.stop()
 	set_process(false)
 	_show_time(now())
-	if tally("stops") == 1:
-		Captions.say(self, "They were all going a moment ago.", 3.0)
 
 
 func _left() -> void:

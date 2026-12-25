@@ -54,9 +54,9 @@ func landed(skips: int) -> void:
 	if skips > best:
 		best = skips
 		_show()
-		Captions.say(self, "%d skips. That's your best." % skips if skips > 1 else "One skip. It's a start.")
+		Captions.say(self, "%d skips, your best so far." % skips if skips > 1 else "1 skip.")
 	else:
-		Captions.say(self, "%d skip%s." % [skips, "" if skips == 1 else "s"] if skips > 0 else "Straight down.")
+		Captions.say(self, "%d skip%s." % [skips, "" if skips == 1 else "s"] if skips > 0 else "It sank.")
 	DeepWaters.of(self).note("skips", best)
 
 

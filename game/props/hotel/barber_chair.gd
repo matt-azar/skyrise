@@ -1,12 +1,10 @@
 class_name HotelBarberChair
 extends Prop
 ## A barber chair that spins and leans back, with or without someone in it. The
-## right armrest pushes it around and the left one lets the back down. Left
-## alone, it turns to face whoever is in the room.
+## right armrest pushes it around and the left one lets the back down.
 
 const MODEL := "res://art/models/BarberShopChair_01/BarberShopChair_01.gltf"
 const LEAN := -0.42
-const PATIENCE := 14.0
 
 static var _parts: Array[ArrayMesh] = []
 
@@ -16,9 +14,7 @@ var _turn: Node3D
 var _tilt: Node3D
 var _seat: Seat
 var _speed := 0.0
-var _alone := 0.0
 var _lever: Interactable
-var _timer: Timer
 
 
 func _ready() -> void:
@@ -36,11 +32,6 @@ func _ready() -> void:
 	handle("Spin the chair", Vector3(0.13, 0.14, 0.44), Vector3(-0.31, 0.48, 0.02), func(_player: Player) -> void: _spin(1.0), _tilt)
 	handle("Spin the chair", Vector3(0.56, 0.5, 0.1), Vector3(0, 0.72, -0.44), func(_player: Player) -> void: _spin(-1.0), _tilt)
 	_lever = handle("Lean back", Vector3(0.13, 0.14, 0.44), Vector3(0.31, 0.48, 0.02), func(_player: Player) -> void: _lean(not is_back), _tilt)
-	_timer = Timer.new()
-	_timer.wait_time = 1.0
-	_timer.timeout.connect(_wait)
-	add_child(_timer)
-	_timer.start()
 	set_process(false)
 
 
@@ -56,7 +47,6 @@ func restore(state: Variant) -> void:
 
 
 func _spin(way: float) -> void:
-	_alone = 0.0
 	_speed = clampf(_speed + way * 3.4, -9.0, 9.0)
 	sound("hotel_lib_globe", Vector3(0, 0.4, 0), -12.0, 0.8)
 	set_process(true)
@@ -77,7 +67,6 @@ func _turn_by(angle: float) -> void:
 
 func _lean(back: bool) -> void:
 	is_back = back
-	_alone = 0.0
 	_lever.prompt = "Sit up" if back else "Lean back"
 	sound("hotel_lib_ratchet", Vector3(0, 0.6, 0), -6.0, 0.9)
 	var from := _tilt.rotation.x
@@ -88,24 +77,6 @@ func _lean(back: bool) -> void:
 		if _seat.sitter != null: # The ceiling comes into view.
 			_seat.sitter.pitch = clampf(_seat.sitter.pitch - (angle - float(last[0])), -1.5, 1.5)
 		last[0] = angle, from, to, 0.9)
-
-
-func _wait() -> void:
-	var player := get_tree().get_first_node_in_group(&"player") as Player
-	var hotel := Hotel.of(self)
-	if player == null or hotel == null or _seat.sitter != null or _speed != 0.0:
-		return
-	var away := to_local(player.global_position)
-	if absf(away.y) > 1.0 or away.length() > 9.0 or Vector2(away.x, away.z).length() < 1.4 or hotel.is_watched(to_global(Vector3(0, 0.9, 0))):
-		_alone = minf(_alone, PATIENCE - 2.0)
-		return
-	_alone += 1.0
-	if _alone >= PATIENCE:
-		_alone = 0.0
-		var facing := atan2(away.x, away.z)
-		if absf(angle_difference(_turn.rotation.y, facing)) > 0.5:
-			_turn.rotation.y = facing
-			sound("hotel_lib_ratchet", Vector3(0, 0.4, 0), -24.0, 0.7)
 
 
 ## Cuts the model into the foot that stays and the rest that moves.

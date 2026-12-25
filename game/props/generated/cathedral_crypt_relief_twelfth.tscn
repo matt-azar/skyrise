@@ -1,0 +1,10 @@
+[gd_scene format=3]
+; built from 9d3d43f360c9492948dab4209377e288 as 1e0cfa4f54adfe62086febe9676c76ee
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral_crypt/relief_twelfth.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/cathedral/crypt_look.gd" id="ext_2"]
+
+[node name="CathedralCryptReliefTwelfth" type="StaticBody3D" unique_id=704992771]
+script = ExtResource("ext_2")
+
+[node name="ReliefTwelfth0" parent="." unique_id=1364856199 instance=ExtResource("ext_1")]

@@ -110,7 +110,7 @@ func _describe() -> void:
 
 func _print(player: Player) -> void:
 	if number == 0:
-		Captions.say(self, "Nothing yet. It takes one picture each trip.", 3.0)
+		Captions.say(self, "There is no picture yet. It takes one each trip.", 3.0)
 		return
 	sound("pier_coaster_print", Vector3(0, 0.8, 0.3))
 	var held := Held.new(&"coaster_picture", "Coaster picture", Vector3(0.18, 0.01, 0.14))
@@ -124,5 +124,5 @@ func _print(player: Player) -> void:
 	var label := words("The Nor'easter    trip %d" % (2213 + number), 0.011, Vector3(0, 0.002, 0.07), Color("3b3a52"), "hand", held)
 	label.rotation.x = -PI / 2.0
 	held.verb = "Look"
-	held.on_use = func(by: Player) -> void: Captions.say(by, "The bar is down. The front seat is empty.", 3.0)
+	held.on_use = func(by: Player) -> void: Captions.say(by, "It shows the train on the first drop.", 3.0)
 	Hands.of(player).take(held)

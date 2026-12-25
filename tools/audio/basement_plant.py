@@ -202,11 +202,6 @@ def plant_whistle_end():
     return room(x, 3.2, .8, 2600)
 
 
-def plant_whistle_far():
-    x = shape(band(whistle(3.4), 200, 750), .5, 1.2)
-    return room(x, 4, 1.4, 700)
-
-
 def plant_shovel():
     x = band(noise(.6), 900, 7000) * (.4 + .6 * np.abs(band(noise(.6), None, 40)) / .04)
     return mix(1, (0, shape(x, .04, .2), .7), (0, ring(740, IRON, .5), .3), *[(.1 + i * .06, ring(dice.uniform(700, 1900), WOOD, .08), .3) for i in range(7)])
@@ -254,12 +249,6 @@ def plant_gauge_tap():
     return mix(.25, (0, ring(2100, GLASS, .15), .7), (0, ring(700, WOOD, .08), .6))
 
 
-def plant_knock():
-    """On a pipe, from a long way off."""
-    beat = ring(196, IRON, .7)
-    return room(band(mix(2.4, (0, beat, 1), (.5, beat, .7), (1.0, beat, .9), (1.25, beat, .5)), 90, 900), 2.5, .8, 900)
-
-
 # Paper, words and small things
 
 def plant_punch():
@@ -299,13 +288,6 @@ def loop_plant_tube():
     """An empty speaking tube held to the ear."""
     x = band(noise(7), 110, 480) * (1 + .4 * np.sin(2 * np.pi * times(7) / 3.5)) + band(noise(7), 700, 1100) * .1
     return seamless(x, 1)
-
-
-def loop_plant_breath():
-    """The same tube, where there should be nothing below."""
-    t = times(6)
-    swell = np.maximum(0, np.sin(2 * np.pi * t / 3)) ** 1.5 + .6 * np.maximum(0, -np.sin(2 * np.pi * t / 3)) ** 2
-    return seamless(band(noise(7), 180, 900), 1) * swell + np.sin(2 * np.pi * 41 * t) * .05
 
 
 def plant_chess():

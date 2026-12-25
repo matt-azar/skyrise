@@ -1,5 +1,5 @@
 extends Prop
-## An intercom with three buttons. Everyone who answers can see who is asking.
+## An intercom with three buttons.
 
 const TO: Array[Array] = [["WATCH", "watch", "the watch room"], ["LAMP", "lamp", "the lamp deck"], ["WARDEN", "warden", "the Warden"]]
 

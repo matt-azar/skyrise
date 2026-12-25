@@ -2,7 +2,7 @@
   "$schema": "../schema/magazine.schema.json",
   "id": "slow_supper",
   "title": "Slow Supper",
-  "tagline": "Unhurried food for small kitchens",
+  "tagline": "Cooking for small kitchens",
   "issue": "Winter",
   "paper": "#f6efe0",
   "ink": "#33241c",
@@ -10,8 +10,8 @@
   "cover": {
     "art": "soup",
     "lines": [
-      "Onion soup worth the wait",
-      "One pan, one person",
+      "French onion soup",
+      "Egg fried rice for one",
       "Bread for beginners"
     ]
   },
@@ -22,16 +22,16 @@
           "kicker": "From the editor"
         },
         {
-          "title": "Set one place"
+          "title": "Cooking for one"
         },
         {
-          "text": "Cooking for one is not a sad thing. It is the only meal where nobody asks when it will be ready."
+          "text": "Half of the letters we had this fall asked for smaller recipes. Most cookbooks are written for a family of four."
         },
         {
-          "text": "This issue is for quiet kitchens. Every recipe feeds one person tonight and the same person tomorrow."
+          "text": "Every recipe in this issue feeds one person tonight and leaves a portion for the next day."
         },
         {
-          "text": "Put on a lamp. Leave the big light off."
+          "text": "You will need one small pan and one covered pot."
         },
         {
           "by": "Marguerite Oduya, Editor"
@@ -49,8 +49,8 @@
         },
         {
           "list": [
-            "3   Onion soup worth the wait",
-            "5   One pan, one person",
+            "3   French onion soup",
+            "5   Egg fried rice for one",
             "5   Bread for beginners",
             "6   Letters"
           ]
@@ -67,7 +67,7 @@
           "kicker": "Soup"
         },
         {
-          "title": "Onion soup worth the wait"
+          "title": "French onion soup"
         },
         {
           "art": "soup",
@@ -96,16 +96,16 @@
         },
         {
           "list": [
-            "1.  Slice the onions thin. Cry if you like.",
+            "1.  Slice the onions thin.",
             "2.  Melt the butter over low heat. Add the onions and salt.",
-            "3.  Stir every few minutes for an hour. They should turn the color of a violin.",
+            "3.  Stir every few minutes for an hour, until they are dark brown and soft.",
             "4.  Add the sherry and scrape the pan.",
             "5.  Add the stock and simmer for 20 minutes.",
             "6.  Toast the bread, float it on top, cover it with cheese and broil until it bubbles."
           ]
         },
         {
-          "quote": "If it takes less than an hour, it is not finished. It is only brown."
+          "quote": "Don't turn up the heat to save time. The onions will burn at the edges before they are sweet."
         }
       ]
     },
@@ -115,41 +115,41 @@
           "kicker": "Weeknight"
         },
         {
-          "title": "One pan, one person"
+          "title": "Egg fried rice for one"
         },
         {
-          "text": "Heat a small pan. Cook two chopped scallions in oil for a minute. Add a cup of cold rice and press it flat. Leave it alone."
+          "text": "Heat a small pan. Cook two chopped scallions in oil for a minute. Add a cup of cold rice, press it flat and cook for three minutes."
         },
         {
-          "text": "When it crackles, push it aside and break in an egg. Stir. Add soy sauce, black pepper and whatever is lonely in the fridge."
+          "text": "Push the rice to one side, break in an egg and stir. Add soy sauce, black pepper and any cooked vegetables you have."
         },
         {
           "title": "Bread for beginners"
         },
         {
-          "text": "Three cups of flour, a teaspoon and a half of salt, a quarter teaspoon of yeast, a cup and a half of water. Stir. Go to bed. Shape it in the morning and bake it in a hot covered pot for 45 minutes."
+          "text": "Mix three cups of flour, a teaspoon and a half of salt, a quarter teaspoon of yeast and a cup and a half of water. Leave it overnight. Shape it in the morning and bake it in a hot covered pot for 45 minutes."
         }
       ]
     },
     {
       "blocks": [
         {
-          "kicker": "Leftovers"
+          "kicker": "Readers write"
         },
         {
           "title": "Letters"
         },
         {
-          "quote": "I made the soup. I set out two bowls without thinking."
+          "quote": "Can I freeze the onion soup from your last winter issue?"
         },
         {
-          "text": "It happens. Put one in the refrigerator, with a plate on top."
+          "text": "Yes, for three months. Freeze it without the bread and cheese."
         },
         {
-          "quote": "In the morning the second bowl was empty and washed."
+          "quote": "My bread is always flat. What am I doing wrong?"
         },
         {
-          "text": "Then it was good soup. Please send us your address and we will mail you a subscription."
+          "text": "The dough has probably risen for too long. Try eight hours in a cool room."
         },
         {
           "art": "windows",

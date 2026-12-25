@@ -63,10 +63,10 @@ func _process(delta: float) -> void:
 			_rang = true
 			sound("garage_bell", Vector3(0.5, 1.3, 0), 0.0, 1.2)
 			if absf(pressure - RIGHT) < 1.0:
-				Captions.say(self, "Ding. Thirty-two.")
+				Captions.say(self, "32 pounds. The tire is full.")
 		if pressure > FULL - 8.0: # The valve gives before the tire does.
 			sound("garage_hiss", Vector3(-0.3, 0.8, 0), 2.0, 0.9)
-			Captions.say(self, "The valve lets go, politely.")
+			Captions.say(self, "The relief valve let some air out.")
 			pressure = 18.0
 			_rang = false
 	_show()

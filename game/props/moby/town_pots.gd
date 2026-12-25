@@ -59,14 +59,14 @@ func _ladle(_player: Player, kind: String) -> void:
 	var ladle := _ladles[kind]
 	var home := POTS[kind] + Vector3(0.08, 0.33, 0.06)
 	if held != null and held.id == MobyTownBowls.BOWL and int(held.data["left"]) > 0:
-		Captions.say(self, "Finish that one first.")
+		Captions.say(self, "Finish that bowl first.")
 		return
 	var tween := create_tween().set_trans(Tween.TRANS_SINE)
 	if held == null or held.id != MobyTownBowls.BOWL:
 		tween.tween_property(ladle, "rotation:y", TAU, 1.3) # A stir.
 		tween.tween_callback(func() -> void: ladle.rotation.y = 0.0)
 		sound("moby_town_stir", home, -8.0)
-		Captions.say(self, "It wants a bowl. They are on the counter.")
+		Captions.say(self, "You need a bowl. They are on the counter.")
 		return
 	tween.tween_property(ladle, "position", home + Vector3(-0.05, 0.16, 0.24), 0.35)
 	tween.tween_property(ladle, "rotation:x", 0.9, 0.2)

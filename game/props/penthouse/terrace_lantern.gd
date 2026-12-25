@@ -65,7 +65,7 @@ func _use(player: Player, held: Held, paper: StandardMaterial3D) -> void:
 		return
 	var at := to_local(player.global_position)
 	if not open_air.has_point(Vector2(at.x, at.z)):
-		Captions.say(self, "Better outside.")
+		Captions.say(self, "It has to be let go outside.")
 		return
 	Hands.of(player).give()
 	_let_go(held, player)
@@ -79,8 +79,6 @@ func _let_go(held: Held, player: Player) -> void:
 	held.global_transform = Transform3D(Basis.IDENTITY, player.camera.global_transform * held.pose.origin)
 	released += 1
 	fact("terrace_lantern")
-	if released == 1:
-		Captions.say(self, "One more light.", 4.0)
 	# It hangs a moment, then climbs, and the wind has it past the edge.
 	var start := held.global_position
 	var edge := (to_global(Vector3(-5.0, 0, 9.0)) - start) * Vector3(1, 0, 1)

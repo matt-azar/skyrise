@@ -1,6 +1,6 @@
 extends RadioFoley
 ## An elevator in a box: a scissor gate, a motor that hums, and a dial with
-## twelve floors on it and a little room to spare.
+## twelve floors on it.
 
 const BARS := 8
 const BRASS := "#b08a42 r0.3 m0.9"
@@ -97,9 +97,6 @@ func _process(delta: float) -> void:
 	_point()
 	if is_equal_approx(floor_now, _goal):
 		_stop()
-		if _goal > TOP_FLOOR and not Facts.has("radio_drama.past_twelve"):
-			Facts.put("radio_drama.past_twelve")
-			Captions.say(self, "It stops by itself, a little past the last number.")
 
 
 func _stop() -> void:

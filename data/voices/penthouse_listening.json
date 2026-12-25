@@ -1,6 +1,6 @@
 {
   "lines": {
-    "count_1": { "voice": "bf_emma", "effect": "radio", "speed": 0.85, "text": "This is the count. Lit windows, at the hour. Four thousand, one hundred and twelve." },
+    "count_1": { "voice": "bf_emma", "effect": "radio", "speed": 0.85, "text": "This is the count of lit windows, on the hour. Four thousand, one hundred and twelve." },
     "count_2": { "voice": "bf_emma", "effect": "radio", "speed": 0.85, "text": "Four thousand and six." },
     "count_3": { "voice": "bf_emma", "effect": "radio", "speed": 0.85, "text": "Two thousand, seven hundred and thirty." },
     "count_4": { "voice": "bf_emma", "effect": "radio", "speed": 0.85, "text": "Nine hundred and forty." },
@@ -8,12 +8,12 @@
     "count_6": { "voice": "bf_emma", "effect": "radio", "speed": 0.85, "text": "Twelve." },
     "count_7": { "voice": "bf_emma", "effect": "radio", "speed": 0.8, "text": "Two." },
     "count_8": { "voice": "bf_emma", "effect": "radio", "speed": 0.8, "text": "One." },
-    "count_9": { "voice": "bf_emma", "effect": "radio", "speed": 0.8, "text": "One. We can see you have the lamp on. That is all right. Good evening." },
+    "count_9": { "voice": "bf_emma", "effect": "radio", "speed": 0.8, "text": "One. That is the end of the count. Good evening." },
     "weather_1": { "voice": "bm_george", "effect": "radio", "speed": 0.92, "text": "And now the weather, for the city and the river." },
-    "weather_2": { "voice": "bm_george", "effect": "radio", "speed": 0.92, "text": "Blue, turning bluer. Evening until further notice." },
-    "weather_3": { "voice": "bm_george", "effect": "radio", "speed": 0.92, "text": "Wind from the park, light. It will move the leaves, but nobody's hat." },
-    "weather_4": { "voice": "bm_george", "effect": "radio", "speed": 0.92, "text": "Visibility excellent. There is nobody in the way." },
-    "weather_5": { "voice": "bm_george", "effect": "radio", "speed": 0.92, "text": "On the eightieth floor, a chance of company, toward nine forty." },
-    "weather_6": { "voice": "bm_george", "effect": "radio", "speed": 0.92, "text": "You will not need an umbrella. You will not need a coat." }
+    "weather_2": { "voice": "bm_george", "effect": "radio", "speed": 0.92, "text": "Clear this evening, and clear tomorrow." },
+    "weather_3": { "voice": "bm_george", "effect": "radio", "speed": 0.92, "text": "Wind from the park, light." },
+    "weather_4": { "voice": "bm_george", "effect": "radio", "speed": 0.92, "text": "Visibility is excellent." },
+    "weather_5": { "voice": "bm_george", "effect": "radio", "speed": 0.92, "text": "On the upper floors, fifty-one degrees at nine o'clock." },
+    "weather_6": { "voice": "bm_george", "effect": "radio", "speed": 0.92, "text": "No rain is expected." }
   }
 }

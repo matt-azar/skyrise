@@ -1,5 +1,5 @@
 extends Prop
-## Two glass pots on their plates, a stack of cups, and a sign that means it.
+## Two glass pots on their plates, and a stack of cups.
 
 const POT := Vector3(-0.13, 0.2, 0.06)
 
@@ -40,7 +40,7 @@ static func cup() -> Held:
 func _fill(player: Player) -> void:
 	var held := Hands.carried(self)
 	if held == null or held.id != &"reststop_cup":
-		Captions.say(self, "It wants a cup.")
+		Captions.say(self, "Take a cup first.")
 		return
 	if _busy or int(held.data["left"]) > 0:
 		return
@@ -63,7 +63,7 @@ func _fill(player: Player) -> void:
 
 
 static func _drink(player: Player, held: Held) -> void:
-	var lines: Array[String] = ["Hot, and brewed for a longer night than this one.", "It tastes like staying up.", "Better, now that it's cooler.", "The bottom of the cup has a small road printed on it."]
+	var lines: Array[String] = ["The coffee is hot and strong.", "It is still hot.", "It has cooled a little.", "The cup is empty."]
 	var left: int = held.data["left"]
 	Sounds.play(player.camera, "reststop_sip", Vector3(0, -0.15, -0.2), -8.0)
 	Captions.say(player, lines[4 - left])

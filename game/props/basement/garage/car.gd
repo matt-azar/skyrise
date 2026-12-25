@@ -33,10 +33,8 @@ const HOOK := "key:"
 @export var tuned := 0
 ## What the glove box holds, as something to read about.
 @export var glove := ""
-## Somebody was just here.
+## The hood is warm to the touch.
 @export var warm := false
-## Its radio comes on when the power goes out.
-@export var restless := false
 @export var only_on_camera := false
 ## Hangs from something, so no shade and no doors.
 @export var lifted := false
@@ -58,6 +56,12 @@ var miles := 0.0
 var ticketed := false
 ## True while the hoist has it.
 var held_up := false
+## A floor with cars of another time may change these before _ready.
+var plate_paint := PLATE
+var plate_ink := INK
+var cluster := "cluster.webp"
+var radio_face := "radio.webp"
+var stations: Array[Array] = GarageRadio.STATIONS
 
 var _visual: Node3D # Between physics steps.
 var _shell: Node3D # Leans and dips on its springs.
@@ -117,12 +121,9 @@ func _ready() -> void:
 	if not lifted:
 		_build_cabin()
 	remember()
-	if restless:
-		Basement.of(self).power_changed.connect(_on_power_changed)
 	if warm:
 		handle("Touch the hood", Vector3(1.3, 0.3, 0.7), Vector3(0, spec.hood - 0.02, spec.engine), func(_player: Player) -> void:
-			Captions.say(self, "Warm. The dust around it is an inch deep."))
-		loop("loop_garage_tick", Vector3(0, 0.7, spec.engine), 4.0, 9.0).play()
+			Captions.say(self, "The hood is warm."))
 	set_process(false)
 	set_physics_process(false)
 
@@ -181,8 +182,8 @@ func _build_body() -> void:
 		var at := _at(spec.plates[i])
 		var facing := pivot(at, _shell)
 		facing.rotation.y = 0.0 if i == 0 else PI
-		box(Vector3(0.305, 0.155, 0.006), Vector3.ZERO, PLATE, facing).visibility_range_end = 30.0
-		var letters := words(number, 0.105, Vector3(0, -0.008, 0.0045), INK, "sign", facing)
+		box(Vector3(0.305, 0.155, 0.006), Vector3.ZERO, plate_paint, facing).visibility_range_end = 30.0
+		var letters := words(number, 0.105, Vector3(0, -0.008, 0.0045), plate_ink, "sign", facing)
 		letters.visibility_range_end = 14.0
 
 
@@ -219,6 +220,8 @@ func _build_solid() -> void:
 	hull.points = points
 	lower.shape = hull
 	add_child(lower)
+	if spec.get("open", false): # No roof.
+		return
 	var upper := CollisionShape3D.new()
 	upper.name = "Upper"
 	var cabin := ConvexPolygonShape3D.new()
@@ -279,8 +282,8 @@ func _build_reach() -> void:
 	_reach("Glove box", Vector3(0.34, 0.14, 0.06), _at(spec.glove), _open_glove)
 	# The dials.
 	var lean := Basis(Vector3.UP, PI) * Basis(Vector3.RIGHT, -float(spec.lean))
-	_dash.append(_card("cluster.webp", Vector2(0.4, 0.145), Transform3D(lean, _at(spec.dial) + Vector3(0, 0, -0.002)), 6.0))
-	_dash.append(_card("radio.webp", Vector2(0.18, 0.055), Transform3D(lean, radio + Vector3(0, 0, -0.002)), 5.0))
+	_dash.append(_card(cluster, Vector2(0.4, 0.145), Transform3D(lean, _at(spec.dial) + Vector3(0, 0, -0.002)), 6.0))
+	_dash.append(_card(radio_face, Vector2(0.18, 0.055), Transform3D(lean, radio + Vector3(0, 0, -0.002)), 5.0))
 
 
 func _reach(prompt: String, size: Vector3, at: Vector3, action: Callable) -> Interactable:
@@ -309,7 +312,7 @@ static func _card_material(picture: String, lit := false) -> StandardMaterial3D:
 	var id := picture + str(lit)
 	if not _cards.has(id):
 		var made := StandardMaterial3D.new()
-		made.albedo_texture = load(ART + picture)
+		made.albedo_texture = load(picture if picture.begins_with("res://") else ART + picture)
 		made.roughness = 0.35
 		if lit:
 			made.emission_enabled = true
@@ -363,7 +366,7 @@ func _get_in(player: Player, seat: int) -> void:
 	if occupied():
 		return
 	if held_up:
-		Captions.say(self, "It's up in the air.")
+		Captions.say(self, "It is up on the hoist.")
 		return
 	sound("garage_door", Vector3(0, 0.8, 0), -4.0)
 	if seat == 0 and drives and _has_key():
@@ -465,7 +468,7 @@ func toggle_lights(_player: Player = null) -> void:
 	sound("garage_click", _at(spec.light), -10.0)
 	if battery == "dead":
 		if not lights_on:
-			Captions.say(self, "Nothing. The battery is flat.")
+			Captions.say(self, "The battery is flat.")
 		return
 	lights_on = not lights_on
 	_show_lamps()
@@ -474,7 +477,7 @@ func toggle_lights(_player: Player = null) -> void:
 func _with_battery(action: Callable) -> void:
 	sound("garage_click", _at(spec.radio), -12.0, 1.2)
 	if battery == "dead":
-		Captions.say(self, "Nothing. The battery is flat.")
+		Captions.say(self, "The battery is flat.")
 	else:
 		action.call()
 
@@ -484,6 +487,7 @@ func radio_player() -> GarageRadio:
 		_radio = GarageRadio.new()
 		_radio.name = "RadioSet"
 		_radio.position = _at(spec.radio)
+		_radio.stations = stations
 		_radio.station = tuned
 		_shell.add_child(_radio)
 		_radio.changed.connect(_show_lamps)
@@ -493,12 +497,12 @@ func radio_player() -> GarageRadio:
 func _open_glove(player: Player) -> void:
 	sound("garage_glove", _at(spec.glove), -4.0)
 	if key == "visor" and not key_in and not Hands.has(self, HOOK + bay):
-		Captions.say(self, "A key, wrapped in a gas receipt. It fits this one.")
+		Captions.say(self, "The key to this car, wrapped in a gas receipt.")
 		key_in = true
 		_label_ignition()
 		player.hint_changed.emit("Get out and in again on the driver's side to drive")
 		return
-	Captions.say(self, glove if not glove.is_empty() else "Napkins, and a map of a different city.")
+	Captions.say(self, glove if not glove.is_empty() else "Napkins and a road map.")
 
 
 func _turn_key(player: Player) -> void:
@@ -522,23 +526,10 @@ func _turn_key(player: Player) -> void:
 			driver.use(player)
 	elif battery == "dead":
 		sound("garage_click", _at(spec.key), -6.0, 0.7)
-		Captions.say(self, "Click.")
+		Captions.say(self, "The battery is flat.")
 	else:
 		sound("garage_crank_weak", Vector3(0, 0.6, spec.engine), 0.0, 1.0 if battery == "good" else 0.8)
-		Captions.say(self, "It turns over, and thinks better of it.")
-
-
-func _on_power_changed(on: bool) -> void:
-	if on:
-		if _radio != null:
-			_radio.switch(false)
-		return
-	await get_tree().create_timer(4.0).timeout
-	if is_inside_tree() and not Basement.of(self).power():
-		var radio := radio_player()
-		radio.station = tuned
-		radio.switch(true)
-		_show_lamps()
+		Captions.say(self, "The engine turns over but does not start.")
 
 
 func _show_lamps() -> void:
@@ -560,7 +551,7 @@ func _show_lamps() -> void:
 	var dash_lit := lights_on or engine_on
 	for i: int in _dash.size():
 		var glowing := dash_lit or (i == 1 and _radio != null and _radio.on)
-		_dash[i].material_override = _card_material("cluster.webp" if i == 0 else "radio.webp", true) if glowing else null
+		_dash[i].material_override = _card_material(cluster if i == 0 else radio_face, true) if glowing else null
 
 
 func _make_beam() -> SpotLight3D:
@@ -690,7 +681,7 @@ func park(at: Transform3D) -> void:
 
 func _physics_process(delta: float) -> void:
 	if not driven():
-		if occupied() and _seats[0].sitter == null and _seats[1].sitter == null:
+		if occupied() and not _seats.any(func(seat: Seat) -> bool: return seat.sitter != null):
 			_left()
 		elif not occupied() and _dome <= 0.0 and not _still_owed():
 			set_physics_process(false)
@@ -801,7 +792,7 @@ func _show_ticket() -> void:
 	_ticket.rotation = Vector3(-1.05, 0.0, 0.1)
 	box(Vector3(0.11, 0.19, 0.002), Vector3.ZERO, "#e9e0b4 r0.9", _ticket)
 	words("PARKED IN\nFRONT OF\nTHE DOOR", 0.014, Vector3(0, 0.03, 0.002), Color("a03028"), "sign", _ticket)
-	words("put it back.  Ivy", 0.014, Vector3(0, -0.055, 0.002), Color("25356b"), "hand", _ticket)
+	words("use a marked bay.  Sal", 0.014, Vector3(0, -0.055, 0.002), Color("25356b"), "hand", _ticket)
 
 
 # Memory ----------------------------------------------------------------------------------------

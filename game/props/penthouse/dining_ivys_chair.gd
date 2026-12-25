@@ -1,8 +1,8 @@
 extends PenthouseKitchenProp
-## Ivy's chair. After the gong it is pulled out for someone, but only while
-## nobody is looking. Later it is pushed in again.
+## Ivy's chair. After the gong it stands a little way out from the table. It moves
+## only while nobody is looking, and later it is pushed in again.
 
-const OUT := 0.24
+const OUT := 0.12
 
 var pulled := false
 var _expected := false
@@ -25,7 +25,7 @@ func capture() -> Variant:
 
 
 func restore(state: Variant) -> void:
-	_move(bool(state), false)
+	_move(bool(state))
 
 
 func expect() -> void:
@@ -46,8 +46,6 @@ func _sat_on() -> bool:
 	return (get_node(^"Seat1") as Seat).sitter != null
 
 
-func _move(out: bool, heard := true) -> void:
-	if out != pulled and heard:
-		sound("penthouse_kitchen_chair", Vector3.ZERO, -8.0)
+func _move(out: bool) -> void:
 	pulled = out
 	position = _home - basis.z * (OUT if out else 0.0)

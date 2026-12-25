@@ -37,12 +37,15 @@ func _ready() -> void:
 		var at := Vector3((i / rows - (columns - 1) / 2.0) * 0.92 / columns, 0.012, -0.105 + (i % rows) * step)
 		var cap := rounded(Vector3(0.05, 0.016, minf(step * 0.66, 0.036)), 0.004, at + Vector3(-0.4 / columns, 0, 0), DARK, desk)
 		_caps[level] = cap
-		var name_plate := words("%s   %s" % [stops[i].label, stops[i].name], step * 0.4, at + Vector3(-0.4 / columns + 0.045, 0.001, 0), Color("efe0b4"), "sign", desk)
+		var name_plate := words("", step * 0.4, at + Vector3(-0.4 / columns + 0.045, 0.001, 0), Color("efe0b4"), "sign", desk)
 		name_plate.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		name_plate.rotation.x = -PI / 2.0
 		name_plate.visibility_range_end = 5.0
-		var button := handle("%s  %s" % [stops[i].label, stops[i].name], Vector3(0.88 / columns, 0.03, step * 0.94), at, func(_player: Player) -> void: press_level(level), desk)
+		var button := handle("", Vector3(0.88 / columns, 0.03, step * 0.94), at, func(_player: Player) -> void: press_level(level), desk)
 		button.name = "Level%d" % level
+		Visited.whenever(button, func() -> void:
+			name_plate.text = "%s   %s" % [stops[i].label, Visited.name_of(stops[i])]
+			button.prompt = Visited.line_of(stops[i]))
 	var all := handle("Light every level", Vector3(0.2, 0.04, 0.05), Vector3(0, 0.012, -0.165), func(_player: Player) -> void: _toggle_all(), desk)
 	all.name = "All"
 	rounded(Vector3(0.12, 0.014, 0.028), 0.004, Vector3(0, 0.012, -0.165), "#1f6a46 r0.35", desk)

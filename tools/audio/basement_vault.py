@@ -262,10 +262,6 @@ def vault_tin():
     return mix(0.9, (0, shape(band(noise(0.35), 1400, 7000), 0.03, 0.05), 0.5), (0.36, ring(610, METAL, 0.45), 0.8), (0.4, ring(870, METAL, 0.3), 0.4))
 
 
-def vault_knock():
-    return room(mix(1.4, (0, ring(105, STEEL, 0.5), 1.0), (0, hit(0.06, 100, 1400, 0.02), 0.8), (0.62, ring(103, STEEL, 0.5), 0.9), (0.62, hit(0.06, 100, 1400, 0.02), 0.7)), 1.8, 0.45)
-
-
 def main():
     made = {name: made_by for name, made_by in globals().items() if name.startswith(("vault_", "loop_vault_"))}
     wanted = sys.argv[1:] or [name for name in made if not (OUT / f"{name}.ogg").exists()]

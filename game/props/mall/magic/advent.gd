@@ -82,11 +82,11 @@ func _turn(angle: float, i: int) -> void:
 func _open(i: int) -> void:
 	var day := ORDER[i]
 	if opened.has(i):
-		Captions.say(self, "Eaten.")
+		Captions.say(self, "It is empty.")
 		return
 	if not allowed(day):
 		sound("wrong", _corner(i), -20.0, 1.5)
-		Captions.say(self, "Not until the %d%s. There are rules." % [day, {1: "st", 2: "nd", 3: "rd", 21: "st", 22: "nd", 23: "rd"}.get(day, "th")])
+		Captions.say(self, "Not until the %d%s." % [day, {1: "st", 2: "nd", 3: "rd", 21: "st", 22: "nd", 23: "rd"}.get(day, "th")])
 		return
 	opened.append(i)
 	sound("mall_magic_card", _corner(i), -6.0, 0.8)
@@ -94,7 +94,7 @@ func _open(i: int) -> void:
 	await get_tree().create_timer(0.5, false).timeout
 	if day == 24:
 		sound("elevator_ding", _corner(i), -10.0, 1.6)
-		Captions.say(self, "A very small elevator, in chocolate. The doors are open.")
+		Captions.say(self, "Chocolate: a very small elevator.")
 	else:
 		sound("bite", _corner(i), -12.0, 1.3)
-		Captions.say(self, "Chocolate: %s. You eat it." % INSIDE[day - 1])
+		Captions.say(self, "Chocolate: %s." % INSIDE[day - 1])

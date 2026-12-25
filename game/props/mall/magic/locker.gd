@@ -39,11 +39,10 @@ func _use(_player: Player) -> void:
 	if not unlocked:
 		if not Hands.has(self, KEY):
 			sound("wrong", Vector3(0.1, 1, 0.2), -16.0)
-			Captions.say(self, "Locked. The key will be in the key cabinet, on the wall.")
+			Captions.say(self, "It is locked. The key is in the key cabinet on the wall.")
 			return
 		unlocked = true
 		sound("mall_magic_keys", Vector3(0.1, 1, 0.2), -8.0)
-		Captions.say(self, "It fits.")
 	_swing(not is_open)
 
 
