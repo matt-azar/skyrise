@@ -13,7 +13,8 @@ Each file in tools/finale/figures/ holds a dictionary FIGURES, and each entry ma
     "cloth": {"kind": "cloak" | "shroud", "length": 1.3},   or left out
     "hair": True | "tonsure",                               close, combed back, or with a shaven crown
     "add": [function(body) -> trimesh.Trimesh],             things worn or held, placed by body.at and body.turned
-    "cut": {"above": 1.0},                                  a bust, or somebody sunk in ice
+    "cut": {"above": 1.0},                                  a bust, or somebody sunk in ice. "ahead": 0.3 keeps a hand held out
+    "only": "add",                                          only what is worn or held, for a material of its own
     "faces": 6000,
   }
 
@@ -259,12 +260,18 @@ def make(name, how):
             m.remove_unreferenced_vertices()
     pieces += [thing(body) for thing in how.get("add", [])]
     light = [shade(m, pieces) for m in pieces]
+    if how.get("only") == "add":
+        kept = len(how["add"])
+        pieces, light = pieces[-kept:], light[-kept:]
     whole = trimesh.util.concatenate(pieces)
     gray = np.concatenate(light)
     cut = how.get("cut", {})
     if cut:
         keep = np.ones(len(whole.faces), bool)
         for key, y in cut.items():
+            if key == "ahead":
+                keep &= whole.vertices[whole.faces][:, :, 2].min(1) > y
+                continue
             height = whole.vertices[whole.faces][:, :, 1]
             keep &= (height.max(1) > y) if key == "above" else (height.min(1) < y)
         whole.update_faces(keep)

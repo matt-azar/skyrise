@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 3e525be3243e4f17e9a76e74c70b7a65 as c5431f937dc82b60724ca396624c8ed7
+
+[ext_resource type="Script" path="res://game/props/finale/purgatorio/p86_terrace.gd" id="ext_1"]
+
+[node name="P86Terrace" type="StaticBody3D" unique_id=836507160]
+script = ExtResource("ext_1")

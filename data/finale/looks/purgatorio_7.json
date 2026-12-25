@@ -1,0 +1,86 @@
+{
+	"models": [
+		{
+			"model": "p86_terrace",
+			"solid": false,
+			"rock": "p86_marble",
+			"second": "p86_smooth",
+			"shader": "res://game/props/finale/purgatorio/p86_rock.gdshader",
+			"tint": "#e8dfd0",
+			"second_tint": "#fff4e4",
+			"meters": 4.5,
+			"second_meters": 2.6,
+			"bright": 1.35,
+			"depth": 1.0,
+			"shine": 0.05
+		},
+		{
+			"model": "p86_terrace_solid"
+		},
+		{
+			"model": "p86_stair",
+			"solid": false,
+			"rock": "p86_marble",
+			"second": "p86_smooth",
+			"shader": "res://game/props/finale/purgatorio/p86_rock.gdshader",
+			"tint": "#e8dfd0",
+			"second_tint": "#fff4e4",
+			"meters": 4.5,
+			"second_meters": 2.6,
+			"bright": 1.35,
+			"depth": 1.0,
+			"shine": 0.05
+		},
+		{
+			"rock": "p86_marble",
+			"second": "rome_grass",
+			"shader": "res://game/props/finale/purgatorio/p86_ground.gdshader",
+			"tint": "#e8dfd0",
+			"second_tint": "#6fa04c",
+			"meters": 4.5,
+			"second_meters": 1.7,
+			"bright": 1.35,
+			"depth": 0.8,
+			"shine": 0.05,
+			"model": "p86_garden"
+		}
+	],
+	"above": [
+		"#5c6a8e",
+		0.55
+	],
+	"below": [
+		"#1c1f38",
+		0.3
+	],
+	"air": "#101a42",
+	"glow": 0.8,
+	"heavens": {
+		"sea": -360
+	},
+	"key_a": {
+		"at": [
+			-4.0,
+			4.6,
+			19.2
+		],
+		"reach": 48,
+		"color": "#ff7a2c",
+		"energy": 13
+	},
+	"key_b": {
+		"sun": true,
+		"at": [
+			0.9526,
+			0.2452,
+			0.1801
+		],
+		"color": "#ff9a5a",
+		"energy": 0
+	},
+	"fog": {
+		"color": "#141c38",
+		"density": 0.004,
+		"energy": 0.8
+	}
+}
