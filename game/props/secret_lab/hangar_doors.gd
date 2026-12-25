@@ -11,7 +11,7 @@ signal moved
 const GROUP := &"lab_hangar_doors"
 const WIDE := 11.4
 const HIGH := 6.2
-const SECONDS := 15.0
+const SECONDS := 9.0
 const WARNING := 3.2
 const POSTS: Array[float] = [-5.45, -3.27, -1.09, 1.09, 3.27, 5.45]
 

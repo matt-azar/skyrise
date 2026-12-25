@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 1d046b83c76b0ddda723fb4c9b49ba00 as 59dfe30e6f1a64fc97f1874a30f64bb5
+
+[ext_resource type="Script" path="res://game/props/secret_lab/prints_sign.gd" id="ext_1"]
+
+[node name="LabPrintsSign" type="StaticBody3D" unique_id=1262483444]
+script = ExtResource("ext_1")

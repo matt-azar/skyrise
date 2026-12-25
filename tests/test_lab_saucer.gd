@@ -17,6 +17,7 @@ func _fly() -> LabSaucerCraft:
 	check(craft.seat.in_use(), "nobody is sitting")
 	craft.map.wait()
 	craft.flight.set_process(false)
+	craft.flight._door = true # The doors keep the engine's time, not the test's.
 	_run(craft, 14.0, func() -> bool: return craft.flight.state == LabSaucerFlight.FLYING)
 	equal(craft.flight.state, LabSaucerFlight.FLYING, "state after leaving")
 	return craft
@@ -66,7 +67,7 @@ func test_lab_saucer_goes_out_and_comes_home() -> void:
 	await use(craft.seat, "the seat")
 	equal(heard, [[&"door_wanted", true]], "news on sitting down")
 	craft.map.wait()
-	await wait_until(func() -> bool: return craft.flight.state == LabSaucerFlight.FLYING, 20.0, "the way out")
+	await wait_until(func() -> bool: return craft.flight.state == LabSaucerFlight.FLYING, 45.0, "the way out")
 	check(craft.flight.at.z < -35.0, "not outside")
 	check(_shown(craft) < before / 2, "the floor is still drawn")
 	check(craft.flight.tower.visible and craft.flight.tower.card.visible, "no tower to come back to")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from f89a1480bc44d11a56901beca0450e47 as 7444368a37f14b4b20f01ccc165c8fb2
+
+[ext_resource type="Script" path="res://game/props/secret_lab/prints_calendar.gd" id="ext_1"]
+
+[node name="LabPrintsCalendar" type="StaticBody3D" unique_id=955815037]
+script = ExtResource("ext_1")

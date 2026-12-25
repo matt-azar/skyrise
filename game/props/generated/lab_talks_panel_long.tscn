@@ -1,0 +1,36 @@
+[gd_scene format=3]
+; built from 96be5711f2bc732e68b5b3393333a01d as c5f27f7f2a6efafba40c0ec0751ad108
+
+[ext_resource type="Material" path="res://art/materials/lab_talks_acoustic.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(48, 74)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(4.4, 1.1999999, 0.03)
+
+[sub_resource type="StandardMaterial3D" id="paint_7a8054ce47"]
+resource_name = "#b9bcbd r0.35 m0.85"
+albedo_color = Color(0.7254902, 0.7372549, 0.7411765, 1)
+metallic = 0.85
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(48, 51)
+material = SubResource("paint_7a8054ce47")
+add_uv2 = true
+size = Vector3(4.44, 0.03, 0.04)
+
+[node name="LabTalksPanelLong" type="StaticBody3D" unique_id=2061758562]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.215, 0.002)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.015, 0.002)
+mesh = SubResource("box_2")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ff39ff082b82dd9f2c9f4b1e59d73754 as cb083d9d9f6585024f0a844dec0dbc28
+
+[ext_resource type="Script" path="res://game/props/secret_lab/saucer_craft.gd" id="ext_1"]
+
+[node name="LabSaucerCraft" type="StaticBody3D" unique_id=1200041654]
+script = ExtResource("ext_1")

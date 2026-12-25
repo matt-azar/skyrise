@@ -47,7 +47,7 @@ func test_lab_prints_poster_hides_a_note() -> void:
 	await stand(poster, Vector3(0.2, -1.55, 1.0))
 	await use(poster._lift, "the corner")
 	check(poster.is_lifted and poster._note.visible, "nothing is behind it")
-	check(Captions.showing(poster).contains("The key is under"), "the note is not read out")
+	check(Captions.showing(poster).contains("Wall patched"), "the note is not read out")
 	await wait_until(func() -> bool: return not poster.is_lifted, LabPrintsPoster.HOLD_SECONDS + 3.0, "the sheet to fall back")
 	check(not poster._note.visible and absf(poster._rolls[0].rotation.x) < 0.01, "the sheet did not fall back")
 
