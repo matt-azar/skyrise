@@ -53,5 +53,5 @@ void fragment() {
 	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
 	ROUGHNESS = 0.32 + green * 0.5;
 	METALLIC = 0.8 * (1.0 - green);
-	EMISSION = color + lit * lit_much * (0.35 + 0.65 * pow(1.0 - abs(dot(n, view)), 2.0));
+	EMISSION = color + lit * lit_much * (0.35 + 0.65 * pow(abs(1.0 - abs(dot(n, view))), 2.0));
 }

@@ -56,7 +56,7 @@ void fragment() {
 	stone = mix(stone, vec3(0.95, 0.58, 0.18) * mix(0.8, 1.15, soft), gold);
 	if (cope > 0.0 && own.z < 0.46) {
 		float s = clamp((0.5 - own.z) / 1.95, 0.0, 1.0);
-		float half_ = 0.17 + 0.33 * pow(sin(clamp(s / 0.10, 0.0, 1.0) * PI * 0.5), 0.8) + 0.36 * pow(s, 1.5);
+		float half_ = 0.17 + 0.33 * pow(abs(sin(clamp(s / 0.10, 0.0, 1.0) * PI * 0.5)), 0.8) + 0.36 * pow(abs(s), 1.5);
 		half_ *= 1.0 - 0.16 * pow(clamp((s - 0.86) / 0.14, 0.0, 1.0), 2.2);
 		float v = clamp((own.x - 0.022 * sin(s * 11.0 + 2.0) * own.x * abs(own.x) / (half_ * half_)) / half_, -1.0, 1.0);
 		s = (0.515 - 0.05 * v * v - own.z) / (2.035 - 0.19 * v * v);

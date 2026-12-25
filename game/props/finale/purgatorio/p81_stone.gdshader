@@ -40,7 +40,7 @@ void vertex() {
 void fragment() {
 	vec3 n = normalize(grown);
 	// Under a ledge the smoothed normal points out though the stone lies flat, and a texture laid by it would smear.
-	vec3 plain = normalize(cross(dFdx(place), dFdy(place)));
+	vec3 plain = normalize(cross(dFdx(place), dFdy(place)) + vec3(1e-12));
 	plain *= sign(dot(plain, n));
 	n = normalize(mix(n, plain, smoothstep(0.99, 0.93, dot(plain, n))));
 	vec3 w = pow(abs(n), vec3(5.0));
@@ -97,7 +97,7 @@ void fragment() {
 	float glint = pow(max(dot(bent, normalize(view + way)), 0.0), 30.0) * shine * COLOR.g * exp(-distance(CAMERA_POSITION_WORLD, at) * 0.05);
 	// It has rained in the night, and flat stone gives back the pale sky.
 	float grazing = pow(1.0 - clamp(dot(normalize(facing + bent * 0.5), view), 0.0, 1.0), 4.0) * smoothstep(0.6, 0.95, n.y) * COLOR.r;
-	float to_sun = pow(max(dot(normalize(-view.xz), normalize(finale_key_a.xz)), 0.0), 4.0);
+	float to_sun = pow(max(dot(normalize(-view.xz + vec2(1e-12)), normalize(finale_key_a.xz + vec2(1e-12))), 0.0), 4.0);
 	vec3 sheen = mix(finale_sky.rgb, finale_key_a_color.rgb, 0.15 + 0.35 * to_sun) * grazing * (0.35 + 0.9 * to_sun) * smoothstep(0.75, 0.25, gray) * mix(1.0, 0.35, sunlit) * (1.0 - second);
 	ALBEDO = color;
 	NORMAL = normalize((VIEW_MATRIX * vec4(bent, 0.0)).xyz);

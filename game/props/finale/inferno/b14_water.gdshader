@@ -65,7 +65,7 @@ void fragment() {
 	slope *= 0.16;
 	vec3 n = normalize(vec3(-slope.x, 1.0, -slope.y));
 	float facing_ = clamp(dot(n, view), 0.0, 1.0);
-	float edge = 0.07 + 0.93 * pow(1.0 - facing_, 3.4);
+	float edge = 0.07 + 0.93 * pow(abs(1.0 - facing_), 3.4);
 	// The likeness, pulled about by the ripples and drawn out downward, as light on water is.
 	vec3 across = normalize((VIEW_MATRIX * vec4(slope.x, 0.0, slope.y, 0.0)).xyz + vec3(0.00001));
 	float pull = length(slope);

@@ -28,7 +28,7 @@ void vertex() {
 	vec3 eye = CAMERA_POSITION_WORLD - vec3(0.0, ground, 0.0);
 	shown *= mix(smoothstep(1.0, 5.0, distance(eye, here)), 1.0, comes); // Not in the eye.
 	vec3 to_eye = normalize(eye - here);
-	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), to_eye));
+	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), to_eye) + vec3(1e-12));
 	float size = (0.11 + 0.1 * mine.w) * mix(1.0, 0.45, comes) * (1.0 + distance(eye, here) * 0.012);
 	at = here + (side * VERTEX.x + cross(to_eye, side) * VERTEX.y) * size * 2.0;
 	VERTEX = at;

@@ -25,7 +25,7 @@ void vertex() {
 void fragment() {
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
 	vec3 n = normalize(facing);
-	float edge = pow(1.0 - abs(dot(n, view)), 1.7);
+	float edge = pow(abs(1.0 - abs(dot(n, view))), 1.7);
 	vec4 a = textureLod(smoke_noise, at * 0.55 + vec3(0.0, -TIME * 0.10, TIME * 0.02), 0.0);
 	vec4 b = textureLod(smoke_noise, at * 1.7 + vec3(0.03 * TIME, -TIME * 0.16, 0.0), 0.0);
 	float wisp = a.r * 0.6 + b.r * 0.4;

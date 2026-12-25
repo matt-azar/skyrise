@@ -51,7 +51,7 @@ void fragment() {
 	vec3 p = own / 1.7;
 	vec3 picture = three(rock_color, p, w, shown);
 	vec2 bump = three(rock_normal, p, w, shown).xy * 2.0 - 1.0;
-	vec3 side = normalize(cross(n, abs(n.y) < 0.9 ? vec3(0, 1, 0) : vec3(1, 0, 0)));
+	vec3 side = normalize(cross(n, abs(n.y) < 0.9 ? vec3(0, 1, 0) : vec3(1, 0, 0)) + vec3(1e-12));
 	vec3 bent = normalize(n + (side * bump.x + cross(n, side) * bump.y) * mix(0.6 - 0.4 * carved, 1.0, rock));
 	float soft = clouds(own * 4.0).x * 0.55 + clouds(own * 15.0).y * 0.3 + clouds(own * 41.0).z * 0.15;
 	float gray = dot(picture, vec3(0.333));

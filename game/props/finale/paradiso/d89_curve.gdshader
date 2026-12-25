@@ -24,5 +24,5 @@ void vertex() {
 }
 
 void fragment() {
-	ALBEDO = mix(vec3(1.0, 0.30, 0.34), vec3(1.0, 0.78, 0.42), t) * (0.35 + 1.4 * pow(t, 6.0)) * shown * smoothstep(0.5, 0.2, abs(UV.y - 0.5));
+	ALBEDO = mix(vec3(1.0, 0.30, 0.34), vec3(1.0, 0.78, 0.42), t) * (0.35 + 1.4 * pow(abs(t), 6.0)) * shown * smoothstep(0.5, 0.2, abs(UV.y - 0.5));
 }

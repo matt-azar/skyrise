@@ -52,13 +52,13 @@ void sky() {
 	color = mix(color, garnet * 1.5, smoothstep(0.5, 0.75, 1.0 - thick) * smoothstep(0.7, 0.2, up) * 0.5);
 	float glow = exp(-max(up, 0.0) * mix(9.0, 5.6, north));
 	color = mix(color, ember, clamp(glow * (0.35 + 0.75 * north) * (0.65 + thin * 0.7), 0.0, 0.95));
-	color = mix(color, rose, clamp(exp(-max(up, 0.0) * 17.0) * pow(north, 2.0) * (0.5 + thin * 0.8), 0.0, 0.85));
+	color = mix(color, rose, clamp(exp(-max(up, 0.0) * 17.0) * pow(abs(north), 2.0) * (0.5 + thin * 0.8), 0.0, 0.85));
 	// Long bars of cloud lie low, lit from below.
 	float bar = smoothstep(0.52, 0.72, drift(vec2(atan(w.x, -w.z) * 3.0, up * 42.0)));
 	color = mix(color, mix(wine * 1.6, rose, 0.25 + 0.4 * north), bar * smoothstep(0.3, 0.05, up) * smoothstep(0.0, 0.05, up) * 0.55);
 
 	// The circles of the heavens, one inside the other.
-	vec3 across = normalize(cross(vec3(0.0, 1.0, 0.0), HEART));
+	vec3 across = normalize(cross(vec3(0.0, 1.0, 0.0), HEART) + vec3(1e-12));
 	vec3 over = cross(HEART, across);
 	float away = acos(clamp(dot(w, HEART), -1.0, 1.0));
 	float turn = atan(dot(w, over), dot(w, across));
@@ -101,7 +101,7 @@ void sky() {
 		float bump = drift(q * 0.8) * 0.6 + drift(q * 0.23 + 4.0) * 0.4;
 		vec2 cell = floor(q * 0.35);
 		vec2 middle = fract(q * 0.35) - 0.5 - (vec2(grain(cell), grain(cell + 9.0)) - 0.5) * 0.4;
-		float ring = exp(-pow((length(middle) - 0.12 - 0.14 * grain(cell + 5.0)) * 22.0, 2.0)) * step(0.35, grain(cell + 2.0));
+		float ring = exp(-pow(abs((length(middle) - 0.12 - 0.14 * grain(cell + 5.0)) * 22.0), 2.0)) * step(0.35, grain(cell + 2.0));
 		vec3 land = mix(vec3(0.07, 0.008, 0.045), vec3(0.34, 0.05, 0.05), smoothstep(0.35, 0.65, bump)) + vec3(0.4, 0.09, 0.07) * ring * 0.6;
 		land = mix(land, lapis * 1.6, smoothstep(0.55, 0.35, bump) * 0.5);
 		color = mix(color, land * 0.75, smoothstep(0.0, 0.7, far));

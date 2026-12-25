@@ -63,7 +63,7 @@ void fragment() {
 	float fan = atan(u * wide, (v + 0.12) * tall) + (soft_noise(vec2(u * 5.0, v * 6.0) + chance * 9.0) - 0.5) * 0.05;
 	float reach = length(vec2(u * wide, (v + 0.12) * tall));
 	float one = (fract(fan * 11.0 + 0.5) - 0.5) / 11.0 * reach;
-	float mid = exp(-pow(u * wide / (0.16 * ornament), 2.0)) * smoothstep(0.96, 0.7, v); // The rib in the middle.
+	float mid = exp(-pow(abs(u * wide / (0.16 * ornament)), 2.0)) * smoothstep(0.96, 0.7, v); // The rib in the middle.
 	float two = (fract(fan * 22.0 + 0.5) - 0.5) / 22.0 * reach;
 	float four = (fract(fan * 66.0) - 0.5) / 66.0 * reach;
 	float clear = smoothstep(0.75, 1.1, d / ornament);

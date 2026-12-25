@@ -104,7 +104,7 @@ void fragment() {
 		vec3 across = normalize(cross(n, vec3(0.0, 1.0, 0.001)) + 0.0001);
 		bent = normalize(bent + across * hair * clamp((strand - hair_strands(comb + vec2(0.008, 0.0), fine)) * 4.0, -0.8, 0.8));
 	}
-	vec3 albedo = mix(skin * (0.35 + gray * 2.1), hide * (0.12 + 2.1 * pow(strand, 1.8)), hair);
+	vec3 albedo = mix(skin * (0.35 + gray * 2.1), hide * (0.12 + 2.1 * pow(abs(strand), 1.8)), hair);
 	if (carved_by > 0.0 && hair < 0.9 && made_of < 1.5) {
 		vec3 made = bent;
 		float worn;
@@ -124,7 +124,7 @@ void fragment() {
 	vec3 way = normalize(finale_key_a.xyz - place);
 	float edge = pow(1.0 - clamp(dot(bent, eye), 0.0, 1.0), 3.0);
 	float glint = pow(max(dot(bent, normalize(eye + way)), 0.0), mix(26.0, 12.0, hair)) * (0.25 + 0.5 * hair) * shine * (made_of > 1.5 ? 5.0 : 1.0);
-	vec3 far_key = finale_key_a_color.rgb * COLOR.g * pow(clamp(1.0 - pow(distance(finale_key_a.xyz, place) / max(finale_key_a.w, 0.01), 2.0), 0.0, 1.0), 2.0);
+	vec3 far_key = finale_key_a_color.rgb * COLOR.g * pow(clamp(1.0 - pow(abs(distance(finale_key_a.xyz, place) / max(finale_key_a.w, 0.01)), 2.0), 0.0, 1.0), 2.0);
 	vec3 wet = vec3(0.0);
 	if (made_of > 1.5) { // What is wet or frozen catches the ice's light too.
 		wet = (finale_key_b_color.rgb * COLOR.b * 0.5 + from_ice * 0.35) * pow(max(dot(bent, normalize(eye + vec3(0.0, 0.25, 0.9))), 0.0), 40.0) * (made_of > 2.5 ? 1.0 : 0.35);

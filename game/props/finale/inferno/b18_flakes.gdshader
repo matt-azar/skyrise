@@ -21,7 +21,7 @@ void vertex() {
 	vec3 look = p / max(far, 0.01);
 	vec3 along = normalize(vec3(way.x, -0.25, way.y));
 	along = normalize(along - look * dot(along, look) + vec3(0.0001));
-	vec3 side = normalize(cross(along, look));
+	vec3 side = normalize(cross(along, look) + vec3(1e-12));
 	float size = 0.006 + 0.010 * INSTANCE_CUSTOM.w * INSTANCE_CUSTOM.w + far * 0.0009;
 	VERTEX = eye + p + (side * (UV.x - 0.5) + along * (UV.y - 0.5) * (1.0 + 2.5 * strength)) * size;
 	bright = smoothstep(0.5, 1.4, far) * smoothstep(room.x * 0.5, room.x * 0.3, far) * (0.3 + 0.7 * INSTANCE_CUSTOM.w) * step(INSTANCE_CUSTOM.y, 0.25 + 0.75 * strength);

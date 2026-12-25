@@ -78,7 +78,7 @@ void fragment() {
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
 	vec3 way_a = normalize(finale_key_a.xyz - at);
 	vec3 way_b = normalize(finale_key_b.xyz - at);
-	float fall_b = pow(clamp(1.0 - pow(distance(finale_key_b.xyz, at) / max(finale_key_b.w, 0.01), 2.0), 0.0, 1.0), 2.0);
+	float fall_b = pow(clamp(1.0 - pow(abs(distance(finale_key_b.xyz, at) / max(finale_key_b.w, 0.01)), 2.0), 0.0, 1.0), 2.0);
 	float tight = mix(20.0, 30.0, max(left, black));
 	float shiny = pow(max(dot(bent, normalize(view + way_a)), 0.0), tight) * mine.x;
 	float shiny_b = pow(max(dot(bent, normalize(view + way_b)), 0.0), tight) * mine.y * fall_b;

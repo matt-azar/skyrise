@@ -87,7 +87,7 @@ float p82_shade(vec3 p, inout float foot) {
 		float t = clamp(h / trees[i].z, 0.0, 1.0);
 		float d = abs(r.x * way.y - r.y * way.x);
 		float leaf = 0.16 * sin(h * 7.0 + trees[i].x * 9.0) + 0.10 * sin(h * 17.0 + d * 9.0);
-		float body = trees[i].w * (0.25 + 0.9 * pow(max(sin(pow(t, 0.62) * 3.14159), 0.0), 0.7)) * (1.0 + leaf);
+		float body = trees[i].w * (0.25 + 0.9 * pow(max(sin(pow(abs(t), 0.62) * 3.14159), 0.0), 0.7)) * (1.0 + leaf);
 		float soft = 0.03 + 0.030 * max(h, 0.0);
 		seen_ = min(seen_, 1.0 - 0.93 * smoothstep(soft, -soft, d - body) * smoothstep(0.0, 0.2, h) * smoothstep(0.0, -0.3, h - trees[i].z));
 		foot *= 1.0 - 0.4 * smoothstep(1.2, 0.2, length(r));

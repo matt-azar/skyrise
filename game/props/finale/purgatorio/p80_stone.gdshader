@@ -41,7 +41,7 @@ void fragment() {
 	vec3 up = normalize(vec3(MODEL_MATRIX[0].y, MODEL_MATRIX[1].y, MODEL_MATRIX[2].y));
 	vec3 carved = figure_carving(color, 0.0, COLOR.r, shape, spot, up, distance(CAMERA_POSITION_WORLD, at), 0.0, cut, gloss, metal);
 	vec3 n = normalize(mat3(MODEL_MATRIX) * cut);
-	vec3 side = normalize(cross(n, vec3(0.31, 0.90, 0.28)));
+	vec3 side = normalize(cross(n, vec3(0.31, 0.90, 0.28)) + vec3(1e-12));
 	n = normalize(n + (side * bump.x + cross(n, side) * bump.y) * depth);
 	float open = COLOR.r;
 	vec3 skin = grain * mix(vec3(0.62), vec3(1.55), wide) * carved;

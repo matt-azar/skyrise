@@ -66,11 +66,11 @@ void fragment() {
 	vec3 way = normalize(at - CAMERA_POSITION_WORLD);
 	vec3 thrown = reflect(way, n);
 	thrown.y = abs(thrown.y);
-	float slant = pow(1.0 - max(dot(-way, n), 0.0), 4.0);
+	float slant = pow(abs(1.0 - max(dot(-way, n), 0.0)), 4.0);
 	vec3 shown = mix(color * light, purgatorio_sky(thrown, 1.0) * mix(vec3(1.0), color, 0.4), gloss * mix(0.16, 0.95, slant));
 	if (kind == 0) {
 		float ring = distance(at, touched_at);
-		shown += vec3(1.0, 0.86, 0.56) * touched * (exp(-ring * ring * 5.0) + exp(-pow((ring - (1.0 - touched) * 2.2) * 5.0, 2.0)) * 0.6);
+		shown += vec3(1.0, 0.86, 0.56) * touched * (exp(-ring * ring * 5.0) + exp(-pow(abs((ring - (1.0 - touched) * 2.2) * 5.0), 2.0)) * 0.6);
 	}
 	ALBEDO = color;
 	ROUGHNESS = mix(0.9, 0.08, gloss);

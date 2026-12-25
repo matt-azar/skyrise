@@ -95,7 +95,7 @@ void fragment() {
 	vec3 lit = color * light + finale_key_a_color.rgb * glint;
 	// Air lies before whatever is far off, gold where the sun stands in it.
 	float far = distance(place, CAMERA_POSITION_WORLD);
-	float toward = dot(normalize(-view.xz + vec2(0.0001)), normalize(sun_way.xz)) * 0.5 + 0.5;
+	float toward = dot(normalize(-view.xz + vec2(0.0001)), normalize(sun_way.xz + vec2(1e-12))) * 0.5 + 0.5;
 	vec3 air = low + band * band_bright * (0.12 + 0.88 * toward * toward * toward);
 	lit = mix(lit, air * 0.86, 0.72 * (1.0 - exp(-max(far - 22.0, 0.0) / 170.0)));
 	EMISSION = lit;

@@ -52,7 +52,7 @@ void fragment() {
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
 	vec3 back = reflect(-view, n);
 	float facing = clamp(dot(n, view), 0.0, 1.0);
-	float fresnel = 0.05 + 0.95 * pow(1.0 - facing, 4.0);
+	float fresnel = 0.05 + 0.95 * pow(abs(1.0 - facing), 4.0);
 	float seen = sunlight(at, 0.06, 1);
 	back.y = abs(back.y) + 0.02;
 	vec3 sky = purgatorio_sky(normalize(back), 0.0) * 0.9;
@@ -61,7 +61,7 @@ void fragment() {
 	float glint = pow(max(dot(back, sun_way), 0.0), 260.0) * 4.0 + pow(max(dot(back, sun_way), 0.0), 30.0) * 0.10;
 	vec3 body = deep * (finale_sky.rgb * 0.9 + finale_key_a_color.rgb * seen * 0.35);
 	// Light gathered on the bottom.
-	float net = pow(1.0 - abs(cloud(p * 4.0 + slope * 2.0 + TIME * 0.3) - 0.5) * 2.0, 13.0);
+	float net = pow(abs(1.0 - abs(cloud(p * 4.0 + slope * 2.0 + TIME * 0.3) - 0.5) * 2.0), 13.0);
 	body += finale_key_a_color.rgb * seen * net * vec3(0.075, 0.066, 0.036);
 	ALBEDO = vec3(0.0);
 	EMISSION = body + sky * fresnel + finale_key_a_color.rgb * glint * seen;

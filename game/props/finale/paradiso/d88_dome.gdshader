@@ -50,7 +50,7 @@ void fragment() {
 	vec3 dent = d88_chance(cell + 17.0);
 	float near = smoothstep(0.35, 0.06, px * 3.6 * 0.5);
 	vec2 dent_at = (fract(beat) - 0.5 - (dent.xy - 0.5) * 0.4);
-	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.001), way));
+	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.001), way) + vec3(1e-12));
 	vec3 over = cross(way, side);
 	vec3 n = -way + side * ((lie.x - 0.5) * 0.13 + dent_at.x * 0.13 * near) + over * ((lie.y - 0.5) * 0.13 + dent_at.y * 0.13 * near);
 	n = normalize(n);
@@ -62,15 +62,15 @@ void fragment() {
 	vec3 back = reflect(-view, n);
 	vec3 crown = normalize(vec3(0.0, D88_RADIUS + water, 0.0) - place);
 	float toward = max(dot(back, crown), 0.0);
-	float gleam = pow(toward, 7.0);
+	float gleam = pow(abs(toward), 7.0);
 	float sheen = 0.5 + 0.5 * sin(dot(back.xz, vec2(3.1, 4.3)) + back.y * 5.0 + drift * 3.0);
-	vec3 leaf = silver * mix(0.95, 1.05, lie.z) * mix(0.88, 1.08, drift) * (0.17 + 0.10 * sheen + 0.40 * pow(toward, 3.0));
+	vec3 leaf = silver * mix(0.95, 1.05, lie.z) * mix(0.88, 1.08, drift) * (0.17 + 0.10 * sheen + 0.40 * pow(abs(toward), 3.0));
 	// Each strip between two ribs swells a little, and shines along its middle.
 	float middle = abs(fract(turn / TAU * 48.0) - 0.5) * 2.0; // 0 on a rib.
-	leaf *= mix(0.62, 1.75, pow(middle, 1.8));
+	leaf *= mix(0.62, 1.75, pow(abs(middle), 1.8));
 	leaf = mix(leaf, leaf * vec3(0.14, 0.27, 0.95) + vec3(0.010, 0.032, 0.16) * mix(0.75, 1.25, lie.z), glaze * 0.92);
 	leaf *= 1.0 - lap * 0.13;
-	leaf += silver * pow(gleam, 5.0) * 0.6 * mix(1.0, 0.4, glaze);
+	leaf += silver * pow(abs(gleam), 5.0) * 0.6 * mix(1.0, 0.4, glaze);
 	leaf += vec3(1.0, 0.86, 0.62) * 0.34 * smoothstep(23.5, 17.0, degrees_) * mix(0.9, 1.1, lie.x);
 	vec3 color = leaf;
 

@@ -30,10 +30,10 @@ void fragment() {
 	vec3 q = vec3(at.x * 1.3, at.y * 0.45 - TIME * 0.12, at.z * 1.3);
 	float veil = lump(q + lump(q * 2.0) * 0.8);
 	float thread = smoothstep(0.10, 0.0, abs(lump(q * vec3(2.6, 1.0, 2.6) + 7.0) - 0.5));
-	float deep = pow(open, 1.6);
+	float deep = pow(abs(open), 1.6);
 	vec3 color = mix(vec3(0.72, 0.30, 0.05), vec3(1.0, 0.72, 0.32), deep);
 	color = mix(color, vec3(1.0, 0.90, 0.68), clamp(0.15 + 0.30 * n.y + 0.75 * veil * deep, 0.0, 1.0));
-	color *= 0.75 + 1.0 * veil * deep + 0.45 * thread * deep + 0.8 * pow(edge, 3.0);
-	color = mix(color, vec3(1.5, 1.25, 0.85) * (0.45 + 0.75 * pow(open, 2.0)) * (0.7 + 0.3 * n.y + 0.5 * pow(edge, 2.0)), dim);
+	color *= 0.75 + 1.0 * veil * deep + 0.45 * thread * deep + 0.8 * pow(abs(edge), 3.0);
+	color = mix(color, vec3(1.5, 1.25, 0.85) * (0.45 + 0.75 * pow(abs(open), 2.0)) * (0.7 + 0.3 * n.y + 0.5 * pow(abs(edge), 2.0)), dim);
 	ALBEDO = color * bright * 0.5;
 }

@@ -64,7 +64,7 @@ void fragment() {
 		// Rooms differ: some have more light, some a blind half down.
 		float room = mix(0.22, 1.45, fract(chance * 7.13));
 		room *= mix(1.0, 0.45, step(0.82, fract(chance * 31.7)));
-		vec3 inside = pow(lamp.rgb, vec3(1.0, 1.55, 2.1)) * room * strength * 1.25; // Lamplight, whatever its color.
+		vec3 inside = pow(abs(lamp.rgb), vec3(1.0, 1.55, 2.1)) * room * strength * 1.25; // Lamplight, whatever its color.
 		color = glass;
 		rough = 0.12;
 		shining = inside * mix(0.75, 1.0, open) + finale_sky.rgb * (0.05 + edge) * 0.5;

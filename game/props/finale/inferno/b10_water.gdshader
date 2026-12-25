@@ -41,7 +41,7 @@ float height(vec2 p) {
 // What stands over the far shore, seen along a mirrored ray: the walls, each higher than the last, and the light behind.
 vec3 across(vec3 from, vec3 back) {
 	float side = max(back.z, 0.0) / max(length(back.xz), 0.001);
-	vec3 seen = pale * pow(side, 5.0) * exp(-max(back.y - 0.07, 0.0) * 4.2);
+	vec3 seen = pale * pow(abs(side), 5.0) * exp(-max(back.y - 0.07, 0.0) * 4.2);
 	if (back.z < 0.02) {
 		return seen;
 	}

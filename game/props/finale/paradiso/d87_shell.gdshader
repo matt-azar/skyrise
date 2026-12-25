@@ -29,7 +29,7 @@ void fragment() {
 	float under = smoothstep(0.0, 0.16, f) * 0.55 + 0.45;
 	float rim = smoothstep(0.8, 0.915, f) * smoothstep(0.955, 0.92, f);
 	float open = mix(1.0, under, calm);
-	float fold = pow(1.0 - abs(sin(12.0 * a)), 2.0) * smoothstep(29.5, 36.0, p.y);
+	float fold = pow(abs(1.0 - abs(sin(12.0 * a))), 2.0) * smoothstep(29.5, 36.0, p.y);
 	open *= mix(1.0, 0.72 + 0.28 * fold, smoothstep(30.0, 36.0, p.y));
 	open *= 1.0 - 0.5 * smoothstep(17.0, 23.0, p.y) * calm; // Below the gallery.
 	float bump = pearl_cloud(p * 0.8) - 0.5;

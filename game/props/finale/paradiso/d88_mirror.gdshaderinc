@@ -50,6 +50,6 @@ vec3 d88_hall(vec3 at, vec3 way, float soft) {
 	vec3 blue = vec3(0.012, 0.022, 0.09);
 	vec3 low = mix(blue + vec3(0.05, 0.07, 0.12) * smoothstep(3.2, 4.4, high), pale, smoothstep(-soft, soft, arch));
 	low = mix(low, blue + vec3(0.03, 0.03, 0.04), smoothstep(5.4 - soft, 5.4 + soft, high));
-	low += vec3(0.42, 0.28, 0.09) * (exp(-pow((high - 5.3) / (0.15 + soft), 2.0)) + exp(-pow((high - 8.2) / (0.18 + soft), 2.0)) + 0.6 * exp(-pow((high - 0.5) / (0.1 + soft), 2.0)));
+	low += vec3(0.42, 0.28, 0.09) * (exp(-pow(abs((high - 5.3) / (0.15 + soft)), 2.0)) + exp(-pow(abs((high - 8.2) / (0.18 + soft)), 2.0)) + 0.6 * exp(-pow(abs((high - 0.5) / (0.1 + soft)), 2.0)));
 	return mix(low, d88_around(way), smoothstep(8.2, 8.6 + soft, high));
 }

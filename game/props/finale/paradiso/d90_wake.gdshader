@@ -12,8 +12,8 @@ void fragment() {
 	float back = way > 0.0 ? 1.0 - fract(s) : fract(s); // 0 at a light, 1 at the one before it.
 	float y = (UV.y - 0.5) * 2.0;
 	float thin = mix(0.16, 0.9, smoothstep(0.0, 0.7, back) * 0.35);
-	float tail = pow(1.0 - back, 2.2) * exp(-pow(y / thin, 2.0) * 3.0);
-	float threads = exp(-pow((y - sin(back * 9.0) * 0.45 * back) * 14.0, 2.0)) + exp(-pow((y + sin(back * 9.0) * 0.45 * back) * 14.0, 2.0));
+	float tail = pow(abs(1.0 - back), 2.2) * exp(-pow(abs(y / thin), 2.0) * 3.0);
+	float threads = exp(-pow(abs((y - sin(back * 9.0) * 0.45 * back) * 14.0), 2.0)) + exp(-pow(abs((y + sin(back * 9.0) * 0.45 * back) * 14.0), 2.0));
 	ALBEDO = color * (tail * 2.4 + threads * 0.7 * (1.0 - back * 0.7));
 	ALPHA = shown;
 }

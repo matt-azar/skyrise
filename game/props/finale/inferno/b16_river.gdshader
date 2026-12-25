@@ -36,7 +36,7 @@ vec2 boil(vec2 p, float time) {
 		float size = 0.24 * sqrt(life) * step(life, 0.72);
 		sum.x += sqrt(max(size * size - r * r, 0.0)) * (k == 0 ? 2.6 : 1.4);
 		float after = max(life - 0.72, 0.0) / 0.28;
-		float ring = exp(-pow((r - 0.24 - after * 0.2) * 22.0, 2.0)) * step(0.001, after) * (1.0 - after);
+		float ring = exp(-pow(abs((r - 0.24 - after * 0.2) * 22.0), 2.0)) * step(0.001, after) * (1.0 - after);
 		sum.x += ring * 0.05;
 		sum.y += (ring * 0.12 + exp(-r * r * 90.0) * step(0.001, after) * (1.0 - after) * 2.2) * (k == 0 ? 1.0 : 0.6);
 	}

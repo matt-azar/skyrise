@@ -24,7 +24,7 @@ void sky() {
 	float near = max(dot(w, normalize(toward)), 0.0);
 	float up = smoothstep(0.05, 0.6, w.y);
 	vec3 color = mix(low, high * 0.35, up * thick * 0.8);
-	color += high * pow(near, 4.0) * smoothstep(0.28, 0.72, thick) * 2.2 * up;
-	color += high * pow(near, 30.0) * 1.4 * up;
+	color += high * pow(abs(near), 4.0) * smoothstep(0.28, 0.72, thick) * 2.2 * up;
+	color += high * pow(abs(near), 30.0) * 1.4 * up;
 	COLOR = color;
 }

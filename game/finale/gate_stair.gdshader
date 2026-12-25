@@ -49,7 +49,7 @@ void fragment() {
 	float slope = up * RISE / TREAD;
 	float climb = way.y + way.z * slope;
 	if (climb > 0.0001) {
-		float round_ = 0.30 * (1.0 - pow(place.x / HALF, 2.0));
+		float round_ = 0.30 * (1.0 - pow(abs(place.x / HALF), 2.0));
 		float t = max(TALL + round_ - place.y, 0.0) / climb;
 		if (t < end) {
 			end = t;

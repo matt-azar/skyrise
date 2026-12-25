@@ -35,7 +35,7 @@ float p83_bars(vec3 at) {
 
 // The sun and moon that the white pavement throws back at the wall.
 vec3 p83_bounce(vec3 at, vec3 n) {
-	vec2 out_ = normalize(at.xz);
+	vec2 out_ = normalize(at.xz + vec2(1e-12));
 	float near_floor = exp(-max(at.y - P83_FLOOR, 0.0) * 0.42);
 	vec3 back = finale_key_a_color.rgb * max(finale_key_a.y, 0.0) * smoothstep(-0.25, 0.3, dot(out_, finale_key_a.xz))
 			+ finale_key_b_color.rgb * max(finale_key_b.y, 0.0) * smoothstep(-0.25, 0.3, dot(out_, finale_key_b.xz));

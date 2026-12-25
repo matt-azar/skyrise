@@ -35,7 +35,7 @@ void vertex() {
 		size = 0.021 + 0.012 * c + distance(at, CAMERA_POSITION_WORLD) * 0.0016;
 	}
 	vec3 to = normalize(CAMERA_POSITION_WORLD - at);
-	vec3 right = normalize(cross(vec3(0.0, 1.0, 0.0), to));
+	vec3 right = normalize(cross(vec3(0.0, 1.0, 0.0), to) + vec3(1e-12));
 	vec2 q = (UV - 0.5) * 2.0;
 	at += (right * q.x + cross(to, right) * q.y) * size;
 	POSITION = PROJECTION_MATRIX * VIEW_MATRIX * vec4(at, 1.0);

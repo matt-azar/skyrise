@@ -22,7 +22,7 @@ void fragment() {
 	float edge = 1.0 - clamp(dot(normal, normalize(VIEW)), 0.0, 1.0);
 	float form = 0.5 + 0.5 * dot(normalize((INV_VIEW_MATRIX * vec4(normal, 0.0)).xyz), normalize(vec3(0.4, 0.7, 0.45)));
 	float near = exp(-length(at - vec3(0.0, 1.35, 0.0)) * 0.42);
-	float light = mix(0.75, 2.0, form * open) * (0.55 + 1.0 * near) + pow(edge, 3.0) * 0.6;
+	float light = mix(0.75, 2.0, form * open) * (0.55 + 1.0 * near) + pow(abs(edge), 3.0) * 0.6;
 	ALBEDO = mix(color, vec3(1.0, 0.95, 0.86), clamp(form * open * 0.8 + near * 0.3, 0.0, 1.0)) * light;
 	float hem = smoothstep(-0.40, 0.35, at.y);
 	ALPHA = clamp(strength * hem * mix(0.94, 0.5, smoothstep(0.6, 2.7, abs(at.x))), 0.0, 1.0);

@@ -32,7 +32,7 @@ void fragment() {
 	float r = length(at.xz);
 	vec2 out_ = at.xz / max(r, 0.001);
 	vec3 around = vec3(out_.y, 0.0, -out_.x);
-	vec3 across = normalize(cross(around, facing));
+	vec3 across = normalize(cross(around, facing) + vec3(1e-12));
 	if (dot(across.xz, out_) < 0.0) {
 		across = -across;
 	}

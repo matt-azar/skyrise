@@ -38,7 +38,7 @@ void fragment() {
 	// The light.
 	vec3 toward = normalize(HEART + vec3(0.0, 90.0, 0.0) - eye);
 	float near = acos(clamp(dot(way, toward), -1.0, 1.0));
-	vec3 side = normalize(cross(toward, vec3(0.0, 0.0, 1.0)));
+	vec3 side = normalize(cross(toward, vec3(0.0, 0.0, 1.0)) + vec3(1e-12));
 	vec3 up = cross(side, toward);
 	float around = atan(dot(way, up), dot(way, side));
 	float rays = cloud(vec2(around * 38.0, near * 0.7)) * 0.5 + cloud(vec2(around * 110.0, near * 1.5 + 4.0)) * 0.5;
@@ -47,7 +47,7 @@ void fragment() {
 	float tier = floor(bank);
 	float cells = floor(12.0 + tier * 9.0);
 	float x = around / 6.28318 * cells + 0.5 * mod(tier, 2.0) + dice(vec2(tier, 1.0));
-	float bow = fract(bank) - 0.5 * pow(abs(fract(x) - 0.5) * 2.0, 2.0);
+	float bow = fract(bank) - 0.5 * pow(abs(abs(fract(x) - 0.5) * 2.0), 2.0);
 	float quill = abs(fract((fract(x) - 0.5) * (5.0 + 3.0 * fract(bank))) - 0.5) * 2.0;
 	float wings = smoothstep(0.0, 0.5, bow) * (0.78 + 0.22 * quill) * (0.8 + 0.2 * dice(vec2(floor(x), tier)));
 	float l = 1.15 - near * 1.05 + (rays - 0.5) * 0.22;

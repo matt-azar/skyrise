@@ -20,11 +20,11 @@ float facets(vec3 way) {
 	// What another side inside the stone sends back.
 	vec3 a = abs(way);
 	float d = max(a.x + a.y, max(a.y + a.z, a.x + a.z)) * 0.7071;
-	return pow(d, 14.0);
+	return pow(abs(d), 14.0);
 }
 
 void fragment() {
-	vec3 n = normalize(cross(dFdy(place), dFdx(place)));
+	vec3 n = normalize(cross(dFdy(place), dFdx(place)) + vec3(1e-12));
 	vec3 view = normalize(CAMERA_POSITION_WORLD - place);
 	n = dot(n, view) < 0.0 ? -n : n;
 	vec3 bounced = reflect(-view, n);

@@ -11,7 +11,7 @@ varying vec3 at;
 void vertex() {
 	vec3 here = MODEL_MATRIX[3].xyz;
 	vec3 to_eye = normalize(CAMERA_POSITION_WORLD - here);
-	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0) + vec3(0.0, 0.0, 0.001), to_eye));
+	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0) + vec3(0.0, 0.0, 0.001), to_eye) + vec3(1e-12));
 	vec3 up = cross(to_eye, side);
 	float size = length(MODEL_MATRIX[0].xyz);
 	vec3 world = here + (side * VERTEX.x + up * VERTEX.y) * size;
@@ -27,7 +27,7 @@ void fragment() {
 	float r = length(p);
 	float a = atan(p.y, p.x);
 	float shimmer = 0.92 + 0.08 * sin(TIME * 7.0) * sin(TIME * 4.3);
-	float rays = pow(cloud(vec2(a * 26.0, TIME * 0.12)), 3.0) + 0.6 * pow(cloud(vec2(a * 71.0, 9.0 - TIME * 0.09)), 4.0);
+	float rays = pow(abs(cloud(vec2(a * 26.0, TIME * 0.12))), 3.0) + 0.6 * pow(abs(cloud(vec2(a * 71.0, 9.0 - TIME * 0.09))), 4.0);
 	float four = pow(max(1.0 - abs(p.x * p.y) * 260.0, 0.0), 2.0) * smoothstep(0.75, 0.0, r);
 	float core = 0.00045 / (r * r + 0.00001);
 	float light = min(core, 60.0) + rays * exp(-r * (6.5 - 3.0 * swell)) * (0.32 + swell) + four * 0.35 + exp(-r * 9.0) * 0.3 * swell;

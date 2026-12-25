@@ -6,7 +6,7 @@ vec3 rising(float t, float around, float wide) {
 	float a = around + t * 1.5 * (0.4 + wide) + 0.2 * sin(t * 7.0 + around * 3.0);
 	float up = smoothstep(0.0, 0.10, t);
 	float k = clamp(t / 0.78, 0.0, 1.0);
-	float y = 0.34 + 10.6 * pow(k, 1.12);
+	float y = 0.34 + 10.6 * pow(abs(k), 1.12);
 	// In from the whole pool, up beside the trunk, then out along each tier of leaves.
 	float low = mix(mix(0.5, 2.55, wide), 0.36 + 0.14 * wide, smoothstep(0.34, 1.9, y));
 	float tier = fract((y - 3.05) / 1.2);

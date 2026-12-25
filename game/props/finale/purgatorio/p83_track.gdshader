@@ -137,7 +137,7 @@ void fragment() {
 			shine = disc * lit * smoothstep(-0.01, 0.01, passed - (which + 0.5) / 14.0);
 		}
 		// Worn paler where they run, darker toward the edges, with a few grains of dust.
-		float worn = exp(-pow((r - 36.2) / 1.9, 2.0));
+		float worn = exp(-pow(abs((r - 36.2) / 1.9), 2.0));
 		color *= mix(0.86, 1.06, worn);
 		color *= 1.0 - joint * 0.55;
 		rough = mix(0.66, 0.42, worn);
@@ -160,7 +160,7 @@ void fragment() {
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
 	float ga = pow(max(dot(bent, normalize(view + finale_key_a.xyz)), 0.0), 90.0) * seen.x;
 	float gb = pow(max(dot(bent, normalize(view + finale_key_b.xyz)), 0.0), 60.0) * seen.y;
-	float graze = pow(1.0 - max(dot(bent, view), 0.0), 4.0);
+	float graze = pow(abs(1.0 - max(dot(bent, view), 0.0)), 4.0);
 	ALBEDO = color * (1.0 - metal * 0.6);
 	NORMAL = normalize((VIEW_MATRIX * vec4(bent, 0.0)).xyz);
 	ROUGHNESS = rough;

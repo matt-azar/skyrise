@@ -21,6 +21,6 @@ void fragment() {
 	float silk = 0.75 + 0.25 * sin(UV.x * 23.0 + sin(UV.y * 40.0 - TIME) * 0.8);
 	float body = smoothstep(1.0, 0.35, across) * silk;
 	float ends = smoothstep(0.0, 0.03, UV.y) * pow(clamp(1.0 - UV.y, 0.0, 1.0), 0.8);
-	ALBEDO = pow(tint, vec3(1.3)) * strength;
+	ALBEDO = pow(abs(tint), vec3(1.3)) * strength;
 	ALPHA = body * ends * 0.8 * mix(0.45, 1.0, smoothstep(0.0, 0.4, beside));
 }

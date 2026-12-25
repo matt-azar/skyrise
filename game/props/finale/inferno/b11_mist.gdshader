@@ -39,5 +39,5 @@ void fragment() {
 	vec3 off = at - flash.xyz;
 	color += bright * flash.w * exp(-dot(off, off) * 0.035) * (0.35 + 1.1 * fine.y);
 	ALBEDO = color;
-	ALPHA = clamp(thick * mix(0.18, 1.0, smoothstep(0.28, 0.72, body)) * pow(across, 2.4) * ends, 0.0, 1.0);
+	ALPHA = clamp(thick * mix(0.18, 1.0, smoothstep(0.28, 0.72, body)) * pow(abs(across), 2.4) * ends, 0.0, 1.0);
 }

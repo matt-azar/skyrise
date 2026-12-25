@@ -11,7 +11,7 @@ void vertex() {
 }
 
 void fragment() {
-	float rim = pow(1.0 - abs(dot(normalize(NORMAL), normalize(VIEW))), 1.5);
+	float rim = pow(abs(1.0 - abs(dot(normalize(NORMAL), normalize(VIEW)))), 1.5);
 	vec3 white = mix(vec3(1.0, 0.93, 0.82), vec3(1.0), smoothstep(0.5, 4.0, up));
 	ALBEDO = white * (0.7 + 1.0 * rim + 0.7 * smoothstep(1.0, 5.0, up)) * mix(0.35, 1.0, COLOR.r) * strength;
 }

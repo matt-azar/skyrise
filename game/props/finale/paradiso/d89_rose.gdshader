@@ -65,7 +65,7 @@ void fragment() {
 	float ray = line(beam / 48.0 * TURN * r + (mod(kind, 2.0) > 0.5 ? 0.07 * sin(r * 5.0) * (1.0 - k) : 0.0), 0.055 * (1.0 - k)) * step(9.95, r) * step(k, 0.999);
 	float shown = max(lines * max(drawn * 0.55, whole), ray * whole * (0.75 + 0.25 * beat));
 	color = mix(color, gold * (0.85 + beat * 0.6), shown);
-	color += gold * exp(-pow((r - 9.8) * 0.5, 2.0)) * whole * 0.10 * step(9.8, r);
+	color += gold * exp(-pow(abs((r - 9.8) * 0.5), 2.0)) * whole * 0.10 * step(9.8, r);
 	ALBEDO = color * (1.0 + beat * 0.3);
 	ALPHA = clamp(max(cover, shown), 0.0, 1.0) * smoothstep(size, size - 0.5, r);
 }

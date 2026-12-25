@@ -27,7 +27,7 @@ void vertex() {
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
 	if (stirs) {
 		float loose = 1.0 - COLOR.a;
-		vec3 along = normalize(cross(vec3(0.0, 1.0, 0.0), vec3(at.x - center.x, 0.0, at.z - center.z)));
+		vec3 along = normalize(cross(vec3(0.0, 1.0, 0.0), vec3(at.x - center.x, 0.0, at.z - center.z)) + vec3(1e-12));
 		vec3 out_ = cross(along, vec3(0.0, 1.0, 0.0));
 		float t = TIME * 1.1 + dot(at, vec3(1.0, 2.0, 1.0)) * 1.4;
 		vec3 moved = (along * sin(t * 0.7) * 0.012 + vec3(0.0, sin(t) * 0.02, 0.0) + out_ * sin(t * 1.3) * 0.022) * loose;
@@ -81,13 +81,13 @@ void fragment() {
 		shown = gold * (light * 0.9 + finale_sky.rgb * mirror * 1.1 * open.r + finale_key_a_color.rgb * spot * 0.9 * open.g * here);
 	} else {
 		// Marble lets a little light through: thin and turned-away parts stay warm.
-		float through = pow(1.0 - abs(dot(n, view)), 2.0);
+		float through = pow(abs(1.0 - abs(dot(n, view))), 2.0);
 		shown = skin * (light + (finale_key_a_color.rgb * here * open.g * 0.10 + finale_key_b_color.rgb * 0.05) * (0.4 + through) * open.r);
 	}
 	float past = sun_to - s; // It comes up at once and fades slowly behind.
 	float front = (past < 0.0 ? exp(-past * past / 1.2) : exp(-past / 3.6)) * step(0.01, sun_to);
 	front *= step(sun_to, 60.0) * open.r;
-	shown = mix(shown, gold * mix(gold, vec3(1.0), 0.25) * (0.8 + 2.4 * dot(light, vec3(0.33)) + 1.6 * pow(1.0 - abs(dot(n, view)), 1.5) + 0.9 * max(dot(n, -along), 0.0)), front * 0.85);
+	shown = mix(shown, gold * mix(gold, vec3(1.0), 0.25) * (0.8 + 2.4 * dot(light, vec3(0.33)) + 1.6 * pow(abs(1.0 - abs(dot(n, view))), 1.5) + 0.9 * max(dot(n, -along), 0.0)), front * 0.85);
 	ALBEDO = gilded ? gold * 0.5 : skin;
 	ROUGHNESS = gilded ? 0.35 : 0.55;
 	SPECULAR = 0.35;

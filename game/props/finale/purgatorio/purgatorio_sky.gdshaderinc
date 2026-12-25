@@ -52,7 +52,7 @@ vec3 sky_stars(vec3 way) {
 
 // A star the eye goes to, with fine rays.
 float sky_great_star(vec3 way, vec3 at, float turn) {
-	vec3 side = normalize(cross(at, vec3(0.0, 1.0, 0.0)));
+	vec3 side = normalize(cross(at, vec3(0.0, 1.0, 0.0)) + vec3(1e-12));
 	vec3 up = cross(side, at);
 	vec2 q = vec2(dot(way, side), dot(way, up)) * 260.0;
 	float front = step(0.0, dot(way, at));
@@ -65,11 +65,11 @@ float sky_great_star(vec3 way, vec3 at, float turn) {
 // The colors without clouds, stars or discs: also what far things fade into.
 vec3 sky_air(vec3 way) {
 	float up = max(way.y, 0.0);
-	vec3 color = mix(low, middle, smoothstep(0.0, 0.30, pow(up, 0.8)));
+	vec3 color = mix(low, middle, smoothstep(0.0, 0.30, pow(abs(up), 0.8)));
 	color = mix(color, high, smoothstep(0.12, 0.85, up));
 	vec2 flat_sun = normalize(sun_way.xz + vec2(0.0001));
 	float toward = dot(normalize(way.xz + vec2(0.0001)), flat_sun) * 0.5 + 0.5;
-	color += band * band_bright * exp(-up / band_high) * (0.12 + 0.88 * pow(toward, 3.0));
+	color += band * band_bright * exp(-up / band_high) * (0.12 + 0.88 * pow(abs(toward), 3.0));
 	return color * bright;
 }
 
@@ -81,15 +81,15 @@ vec3 purgatorio_sky(vec3 way, float fine) {
 	float to_sun = max(dot(way, sun), 0.0);
 	float to_moon = max(dot(way, moon), 0.0);
 	float over = smoothstep(-0.004, 0.02, way.y);
-	color += sun_color * sun_bright * (pow(to_sun, 6.0) * 0.10 + pow(to_sun, 60.0) * 0.22 + pow(to_sun, 700.0) * 0.8);
-	color += moon_color * moon_bright * (pow(to_moon, 14.0) * 0.05 + pow(to_moon, 160.0) * 0.14);
+	color += sun_color * sun_bright * (pow(abs(to_sun), 6.0) * 0.10 + pow(abs(to_sun), 60.0) * 0.22 + pow(abs(to_sun), 700.0) * 0.8);
+	color += moon_color * moon_bright * (pow(abs(to_moon), 14.0) * 0.05 + pow(abs(to_moon), 160.0) * 0.14);
 	if (fine > 0.5) {
 		if (stars > 0.0) {
 			color += sky_stars(way) * stars * smoothstep(0.0, 0.25, way.y);
 		}
 		if (four_stars > 0.0) {
 			vec3 middle_star = normalize(four_way);
-			vec3 side = normalize(cross(middle_star, vec3(0.0, 1.0, 0.0)));
+			vec3 side = normalize(cross(middle_star, vec3(0.0, 1.0, 0.0)) + vec3(1e-12));
 			vec3 up = cross(side, middle_star);
 			float four = sky_great_star(way, normalize(middle_star + up * 0.105), 0.1) + sky_great_star(way, normalize(middle_star - up * 0.12 + side * 0.012), 0.3) * 1.1
 					+ sky_great_star(way, normalize(middle_star - side * 0.075 + up * 0.018), 0.2) * 0.9 + sky_great_star(way, normalize(middle_star + side * 0.082 + up * 0.03), 0.0) * 0.85;
@@ -101,7 +101,7 @@ vec3 purgatorio_sky(vec3 way, float fine) {
 	float near_lamp = max(dot(way, lamp), 0.0);
 	// The moon lies behind the clouds, but in front of the stars.
 	if (moon_bright > 0.0 && to_moon > cos(moon_size * 1.1)) {
-		vec3 side = normalize(cross(moon, vec3(0.0, 1.0, 0.0)));
+		vec3 side = normalize(cross(moon, vec3(0.0, 1.0, 0.0)) + vec3(1e-12));
 		vec3 up = cross(side, moon);
 		vec2 q = vec2(dot(way, side), dot(way, up)) / sin(moon_size);
 		float r = length(q);
@@ -119,8 +119,8 @@ vec3 purgatorio_sky(vec3 way, float fine) {
 		vec2 bent = p + (texture(clouds, p * 0.6 - t).rb - 0.5) * 0.12;
 		float thick = texture(clouds, bent + vec2(t, t * 0.4)).r * 0.66 + texture(clouds, bent * 2.7 + vec2(t * 2.0, 0.0)).r * 0.24 * fine + texture(clouds, bent * 6.1).b * 0.10 * fine + 0.12 * (1.0 - fine);
 		float much = smoothstep(1.0 - cirrus * 0.78, 1.32 - cirrus * 0.62, thick + 0.12) * smoothstep(0.0, 0.16, way.y);
-		vec3 lit = mix(cloud_shade, cloud_light, clamp(0.35 + 0.75 * pow(near_lamp, 2.0) + (1.0 - thick) * 0.3, 0.0, 1.0));
-		lit += (sun_color * sun_bright + moon_color * moon_bright * 0.4) * pow(near_lamp, 18.0) * (1.0 - much) * 0.6;
+		vec3 lit = mix(cloud_shade, cloud_light, clamp(0.35 + 0.75 * pow(abs(near_lamp), 2.0) + (1.0 - thick) * 0.3, 0.0, 1.0));
+		lit += (sun_color * sun_bright + moon_color * moon_bright * 0.4) * pow(abs(near_lamp), 18.0) * (1.0 - much) * 0.6;
 		color = mix(color, lit * bright, much * 0.88);
 	}
 	if (deck > 0.0 && way.y > 0.0) {
@@ -133,7 +133,7 @@ vec3 purgatorio_sky(vec3 way, float fine) {
 		float much = smoothstep(0.0, 0.30, thick - (1.0 - deck) * 1.0 + deck * 0.12);
 		float relief = clamp(0.62 + (roll - beyond) * 2.4 - (thick - 0.42) * 1.5, 0.0, 1.0);
 		vec3 lit = mix(cloud_shade * 0.80, cloud_light, relief);
-		lit += sun_color * sun_bright * (pow(near_lamp, 40.0) * 0.8 + pow(near_lamp, 7.0) * 0.16) * clamp(1.25 - thick * 1.5, 0.0, 1.0);
+		lit += sun_color * sun_bright * (pow(abs(near_lamp), 40.0) * 0.8 + pow(abs(near_lamp), 7.0) * 0.16) * clamp(1.25 - thick * 1.5, 0.0, 1.0);
 		color = mix(color, lit * bright, much * 0.94 * smoothstep(0.01, 0.17, way.y));
 	}
 	if (heaps > 0.0 && way.y > -0.01 && way.y < heaps_high * 2.2) {
@@ -146,7 +146,7 @@ vec3 purgatorio_sky(vec3 way, float fine) {
 		vec2 to_lamp = vec2((lamp.x * way.z - lamp.z * way.x) * -0.012, 0.02);
 		float behind = texture(clouds, p + to_lamp).g;
 		float relief = clamp(0.45 + (body - behind) * 1.6 + crest * 0.35, 0.0, 1.0);
-		vec3 lit = mix(cloud_shade, cloud_light, relief) + (sun_color * sun_bright + band * band_bright * 0.4) * pow(near_lamp, 24.0) * (1.0 - much * 0.7) * 0.9;
+		vec3 lit = mix(cloud_shade, cloud_light, relief) + (sun_color * sun_bright + band * band_bright * 0.4) * pow(abs(near_lamp), 24.0) * (1.0 - much * 0.7) * 0.9;
 		// They sink into the air near the horizon.
 		color = mix(color, mix(sky_air(way), lit * bright, smoothstep(-0.01, 0.05, way.y) * 0.85), much);
 	}

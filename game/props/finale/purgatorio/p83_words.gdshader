@@ -23,7 +23,7 @@ float ink(vec2 uv) {
 }
 
 void fragment() {
-	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), out_));
+	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), out_) + vec3(1e-12));
 	vec2 slope = vec2(0.0);
 	for (int i = 0; i < 6; i++) {
 		float angle = float(i) * 1.0472;

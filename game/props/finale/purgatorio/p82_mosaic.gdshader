@@ -32,7 +32,7 @@ vec3 laced(float r, float a, float middle, float high, float count, vec3 ground,
 		bool upper = (k == 0) == (sin(w * 2.0 + 0.001) > 0.0);
 		float s = upper ? 1.0 : -1.0;
 		float off = abs(r - middle - s * sin(w) * high);
-		float slope = sqrt(1.0 + pow(high * count * cos(w) / max(r, 0.1), 2.0));
+		float slope = sqrt(1.0 + pow(abs(high * count * cos(w) / max(r, 0.1)), 2.0));
 		off /= slope;
 		color = mix(color, BLACK, band(off - 0.088, soft));
 		color = mix(color, WHITE, band(off - 0.074, soft));
@@ -92,7 +92,7 @@ void fragment() {
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
 	vec3 sun = normalize(finale_key_a.w < 0.0 ? finale_key_a.xyz : finale_key_a.xyz - at);
 	float gloss = pow(max(dot(n, normalize(view + sun)), 0.0), 70.0) * seen.x;
-	float edge = 0.04 + 0.5 * pow(1.0 - max(dot(n, view), 0.0), 5.0);
+	float edge = 0.04 + 0.5 * pow(abs(1.0 - max(dot(n, view), 0.0)), 5.0);
 	ALBEDO = color;
 	ROUGHNESS = 0.35 + 0.3 * fine.r;
 	SPECULAR = 0.5;

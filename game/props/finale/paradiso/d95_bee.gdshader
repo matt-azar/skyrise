@@ -16,7 +16,7 @@ vec3 flight(vec4 mine, float many, float key, float t) {
 	vec3 top = HEART + vec3(cos(a) * (20.0 + 12.0 * key), -4.0 + 7.0 * sin(a * 3.0), sin(a) * (20.0 + 12.0 * key));
 	float s = 0.5 - 0.5 * cos(t * 6.28318);
 	vec3 way = mix(foot, top, s);
-	vec3 across = normalize(cross(top - foot, vec3(0.0, 1.0, 0.0)));
+	vec3 across = normalize(cross(top - foot, vec3(0.0, 1.0, 0.0)) + vec3(1e-12));
 	way += across * sin(t * 6.28318) * (7.0 + 9.0 * key) + vec3(0.0, sin(t * 6.28318 * 3.0 + a) * 1.6, 0.0);
 	return way;
 }

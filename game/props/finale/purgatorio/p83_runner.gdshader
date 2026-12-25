@@ -84,7 +84,7 @@ void fragment() {
 	}
 	float hollow = mix(0.70, 1.0, open);
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
-	vec2 out_ = normalize(at.xz); // The mountain hides what is behind it.
+	vec2 out_ = normalize(at.xz + vec2(1e-12)); // The mountain hides what is behind it.
 	vec2 seen = vec2(p83_bars(at) * smoothstep(-0.3, 0.1, dot(out_, finale_key_a.xz)), smoothstep(-0.3, 0.1, dot(out_, finale_key_b.xz)));
 	vec3 light = finale_light(at, normal, mix(0.4, 1.0, open), seen, 0.18) + p83_bounce(at, normal) * mix(0.5, 1.0, open);
 	light *= mix(0.55, 1.12, dot(normal, normalize(vec3(out_.x, 0.9, out_.y))) * 0.5 + 0.5); // The mountain is dark behind them.

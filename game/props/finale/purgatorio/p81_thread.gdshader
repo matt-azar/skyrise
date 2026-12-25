@@ -16,7 +16,7 @@ void vertex() {
 	vec3 to = CAMERA_POSITION_WORLD - at;
 	far = length(to);
 	kind = UV2.x;
-	vec3 side = normalize(cross(NORMAL, kind > 0.5 ? to : vec3(0.0, 1.0, 0.0)));
+	vec3 side = normalize(cross(NORMAL, kind > 0.5 ? to : vec3(0.0, 1.0, 0.0)) + vec3(1e-12));
 	float wide = kind > 0.5 ? 0.045 + far * 0.0035 : 0.62;
 	at += side * UV.y * wide;
 	at.y += kind * (0.05 + 0.02 * sin(UV.x * 2.2 + TIME * 1.3));
@@ -33,7 +33,7 @@ void fragment() {
 	if (kind > 0.5) {
 		light = (exp(-across * across * 14.0) * 1.8 + exp(-across * 3.5) * 0.35) * (0.8 + 0.45 * runs + 1.2 * bead) * (near * 1.5 + 0.06);
 	} else {
-		light = pow(1.0 - across, 2.0) * 0.13 * (0.7 + 0.5 * runs) * near;
+		light = pow(abs(1.0 - across), 2.0) * 0.13 * (0.7 + 0.5 * runs) * near;
 	}
 	ALBEDO = mix(color, vec3(1.0, 0.92, 0.72), kind * exp(-across * 5.0)) * light * bright * 2.3;
 	ALPHA = clamp(shut * mix(0.35, 1.0, behind), 0.0, 1.0);

@@ -54,7 +54,7 @@ void fragment() {
 	float grain = dot(three(rock_color, p, w), vec3(0.333));
 	float cloudy = dot(three(rock_color, p.zxy * 0.27 + 0.4, w.zxy), vec3(0.333));
 	vec3 bump = three(rock_normal, p, w) * 2.0 - 1.0;
-	vec3 side = normalize(cross(n, abs(n.y) > 0.9 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0)));
+	vec3 side = normalize(cross(n, abs(n.y) > 0.9 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0)) + vec3(1e-12));
 	n = normalize(n + (side * bump.x + cross(n, side) * bump.y) * depth);
 	float open = COLOR.r;
 	vec3 stone = color * mix(0.75, 1.2, tone) * (0.45 + 1.0 * grain) * (0.5 + 0.9 * cloudy) * mix(0.4, 1.0, open);

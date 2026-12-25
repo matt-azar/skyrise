@@ -32,7 +32,7 @@ void vertex() {
 float along(float s) {
 	float u = clamp(s / whole, 0.0, 1.2);
 	float joined = smoothstep(-1.6, 1.6, s - begin) * mix(1.0, smoothstep(1.6, -1.6, s - begin - half_long * 2.0), goes_on);
-	float wave = 2.2 * exp(-pow((s - pulse) * 0.22, 2.0)) * step(0.0, pulse);
+	float wave = 2.2 * exp(-pow(abs((s - pulse) * 0.22), 2.0)) * step(0.0, pulse);
 	return joined * (mix(1.0, 0.3, u) + 1.1 * exp(-u * 11.0) + wave) * smoothstep(1.03, 0.72, u);
 }
 

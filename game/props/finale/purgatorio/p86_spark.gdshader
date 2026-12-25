@@ -16,7 +16,7 @@ void vertex() {
 	vec3 middle = (MODEL_MATRIX * vec4(from + way, 1.0)).xyz;
 	vec3 view = normalize(CAMERA_POSITION_WORLD - middle);
 	vec3 rise = normalize(vec3(way.x * 0.1, 1.0, -life));
-	vec3 side = normalize(cross(rise, view));
+	vec3 side = normalize(cross(rise, view) + vec3(1e-12));
 	float size = mix(0.022, 0.012, life) * (0.6 + other);
 	VERTEX = middle + side * VERTEX.x * size + rise * VERTEX.y * size * (2.0 + 2.5 * (1.0 - life));
 	MODELVIEW_MATRIX = VIEW_MATRIX;

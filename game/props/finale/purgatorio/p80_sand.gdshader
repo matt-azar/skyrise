@@ -30,7 +30,7 @@ void fragment() {
 	float stretch = swell(p * 0.021) * 5.0 + swell(p.yx * 0.09 + 0.3) * 0.9;
 	float beat = TIME * 0.42 + stretch;
 	float up = 0.5 + 0.5 * sin(beat);
-	up = pow(up, 0.7);
+	up = pow(abs(up), 0.7);
 	float ragged = (swell(p * 0.35) - 0.5) * 1.1 + (swell(p * 1.3 + 0.2) - 0.5) * 0.3;
 	float edge = mix(-0.5, 2.6, up) * wash + ragged;
 	float back = step(cos(beat), 0.0); // It runs out again.
@@ -55,7 +55,7 @@ void fragment() {
 	vec3 thrown = reflect(way, flat_);
 	thrown.y = abs(thrown.y);
 	float slant = 1.0 - max(dot(-way, flat_), 0.0);
-	float mirror = mix(0.03, 1.0, pow(slant, 4.0));
+	float mirror = mix(0.03, 1.0, pow(abs(slant), 4.0));
 	float smooth_ = max(film, max(pool, wet * 0.72));
 	vec3 sky = purgatorio_sky(thrown, 0.0) * mix(0.35, 1.0, COLOR.r * COLOR.r);
 	float glint = pow(max(dot(thrown, normalize(sun_way)), 0.0), 260.0) * sun_bright * 3.0 * COLOR.g;

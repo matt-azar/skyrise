@@ -34,7 +34,7 @@ void vertex() {
 	view = normalize(view);
 	float reached = smoothstep(1.0 - front * 1.15, 1.0 - front * 1.15 + 0.12, t) * step(front, 0.999) * 0.5;
 	here = max(strength, reached) * smoothstep(0.0, 0.1, t) * (1.0 - smoothstep(0.93, 1.0, t));
-	vec3 side = normalize(cross(goes, view));
+	vec3 side = normalize(cross(goes, view) + vec3(1e-12));
 	vec3 p;
 	if (puffs) {
 		vec3 up = cross(view, side);

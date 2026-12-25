@@ -23,16 +23,18 @@ varying vec3 at;
 varying vec3 facing;
 varying vec3 open_way;
 varying float shape;
+varying flat mat3 turn; // In fragment() the matrix lacks the turn of each of a crowd.
 varying flat vec4 own; // Dice for each of a crowd.
 
 void vertex() {
 	float n = float(INSTANCE_ID);
 	own = fract(sin(vec4(n + 1.0) * vec4(12.9898, 78.233, 37.719, 4.581)) * 43758.5453);
 	place = VERTEX;
+	turn = mat3(MODEL_MATRIX);
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing = NORMAL;
 	vec4 open_ = figure_open(NORMAL, UV2, CUSTOM0.xy);
-	open_way = mat3(MODEL_MATRIX) * open_.xyz;
+	open_way = turn * open_.xyz;
 	shape = open_.w;
 }
 
@@ -40,7 +42,7 @@ vec3 lit_by(vec4 key, vec3 light, vec3 body, vec3 open_side, vec3 normal, vec3 v
 	vec3 way = key.w < 0.0 ? key.xyz : key.xyz - at;
 	float far = length(way);
 	way /= max(far, 0.001);
-	float falls = key.w < 0.0 ? 1.0 : pow(clamp(1.0 - pow(far / max(key.w, 0.01), 2.0), 0.0, 1.0), 2.0);
+	float falls = key.w < 0.0 ? 1.0 : pow(clamp(1.0 - pow(abs(far / max(key.w, 0.01)), 2.0), 0.0, 1.0), 2.0);
 	float reached = mix(1.0, figure_reached(open_side, openness, way), depth);
 	float straight = dot(normal, way);
 	vec3 lit = clamp((vec3(straight) + through * vec3(1.3, 1.0, 0.8)) / (1.0 + through), 0.0, 1.0);
@@ -56,11 +58,11 @@ void fragment() {
 	vec3 smooth_ = normal;
 	float gloss;
 	float metallic = metal;
-	vec3 up = normalize(vec3(MODEL_MATRIX[0].y, MODEL_MATRIX[1].y, MODEL_MATRIX[2].y));
+	vec3 up = normalize(vec3(turn[0].y, turn[1].y, turn[2].y));
 	vec3 tint = color * (1.0 + (own.x - 0.5) * 0.44 * differ) * (vec3(1.0) + (own.y - 0.5) * differ * vec3(0.10, 0.0, -0.12));
 	vec3 body = figure_carving(tint, veins, openness, shape, place, up, far, own.z * differ, normal, gloss, metallic);
-	normal = normalize(mat3(MODEL_MATRIX) * normal);
-	smooth_ = normalize(mat3(MODEL_MATRIX) * smooth_);
+	normal = normalize(turn * normal);
+	smooth_ = normalize(turn * smooth_);
 	vec3 open_side = figure_side(open_way, smooth_);
 	float dull = clamp(roughness + (1.0 - gloss) * 0.3, 0.08, 1.0);
 	float sharp = 2.0 / (dull * dull * dull * dull) + 1.0;

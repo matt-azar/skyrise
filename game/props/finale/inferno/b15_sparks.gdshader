@@ -22,7 +22,7 @@ void vertex() {
 	float far = length(to);
 	to /= max(far, 0.01);
 	vec3 up = normalize(vec3(cos(t * 9.0 + id * 40.0) * 0.5, 1.0, -sin(t * 7.0 + turn) * 0.4));
-	vec3 right = normalize(cross(up, to));
+	vec3 right = normalize(cross(up, to) + vec3(1e-12));
 	float wide = max(0.007, far * 0.0009); // Never thinner than a dot.
 	p += (right * VERTEX.x + up * VERTEX.y * 2.2) * wide * 2.0;
 	bright = smoothstep(0.0, 0.05, t) * (1.0 - t) * (0.6 + 0.4 * sin(TIME * 21.0 + id * 90.0)) * smoothstep(0.35, 1.0, far) * min(1.0, 0.012 / wide * 1.6) * exp(-far * 0.03);

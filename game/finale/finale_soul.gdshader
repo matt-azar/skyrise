@@ -37,7 +37,7 @@ void fragment() {
 	float halo = exp(-r * 4.2) * 0.75;
 	float fine = pow(abs(cos(a * 8.0)), 26.0) * 0.6 + pow(abs(cos(a * 4.0 + 0.4)), 60.0);
 	float beams = fine * exp(-r * 3.6) * smoothstep(0.03, 0.14, r) * rays;
-	float hoop = exp(-pow((r - 0.42) * 46.0, 2.0)) * ring * 0.4;
+	float hoop = exp(-pow(abs((r - 0.42) * 46.0), 2.0)) * ring * 0.4;
 	ALBEDO = (tone.rgb * (halo + beams + hoop) + mix(tone.rgb, vec3(1.0), 0.75) * middle) * ends * energy;
 	ALPHA = clamp(tone.a * shown, 0.0, 1.0);
 }

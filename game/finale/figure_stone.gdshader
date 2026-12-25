@@ -40,7 +40,7 @@ vec3 lit_by(vec4 key, vec3 light, vec3 body, vec3 open_side, vec3 normal, vec3 v
 	vec3 way = key.w < 0.0 ? key.xyz : key.xyz - at;
 	float far = length(way);
 	way /= max(far, 0.001);
-	float falls = key.w < 0.0 ? 1.0 : pow(clamp(1.0 - pow(far / max(key.w, 0.01), 2.0), 0.0, 1.0), 2.0);
+	float falls = key.w < 0.0 ? 1.0 : pow(clamp(1.0 - pow(abs(far / max(key.w, 0.01)), 2.0), 0.0, 1.0), 2.0);
 	float reached = mix(1.0, figure_reached(open_side, openness, way), depth);
 	float straight = dot(normal, way);
 	vec3 lit = clamp((vec3(straight) + through * vec3(1.3, 1.0, 0.8)) / (1.0 + through), 0.0, 1.0);

@@ -15,7 +15,7 @@ void vertex() {
 	mine = fract(sin(dot(at.xz, vec2(12.99, 78.23))) * 43758.55);
 	vec3 to = CAMERA_POSITION_WORLD - at;
 	far = length(to);
-	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), to));
+	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), to) + vec3(1e-12));
 	float size = length(MODEL_MATRIX[0].xyz);
 	at += (side * VERTEX.x + vec3(0.0, 1.0, 0.0) * VERTEX.y) * size;
 	POSITION = PROJECTION_MATRIX * VIEW_MATRIX * vec4(at, 1.0);

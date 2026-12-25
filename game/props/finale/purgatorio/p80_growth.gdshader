@@ -18,7 +18,7 @@ void vertex() {
 	vec3 place = MODEL_MATRIX[3].xyz;
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	each = fract(sin(dot(place.xz, vec2(12.99, 78.23))) * 43758.55);
-	float far = pow(1.0 - COLOR.a, 1.6);
+	float far = pow(abs(1.0 - COLOR.a), 1.6);
 	float gust = 0.5 + 0.5 * sin(TIME * 0.5 + at.x * 0.13 - at.z * 0.11);
 	float push = (0.35 + gust * 0.8 + 0.35 * sin(TIME * (1.7 + each) + each * 30.0 + at.x * 1.3) + 0.12 * sin(TIME * 5.3 + at.z * 6.0));
 	vec3 moved = normalize(wind) * push * sway * far;

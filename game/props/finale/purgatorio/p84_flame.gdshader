@@ -11,7 +11,7 @@ void vertex() {
 	vec3 to = CAMERA_POSITION_WORLD - MODEL_MATRIX[3].xyz;
 	to.y *= 0.35;
 	to = normalize(to);
-	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), to));
+	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), to) + vec3(1e-12));
 	float size = length(MODEL_MATRIX[0].xyz) * mix(0.25, 1.0, life);
 	vec3 up = cross(to, side);
 	VERTEX = (inverse(MODEL_MATRIX) * vec4(MODEL_MATRIX[3].xyz + side * VERTEX.x * size + up * (VERTEX.y + 0.5) * size, 1.0)).xyz;

@@ -58,7 +58,7 @@ void vertex() {
 	along -= back * dot(along, back);
 	float moved = length(along);
 	along = moved > 0.0001 ? along / moved : INV_VIEW_MATRIX[1].xyz;
-	vec3 aside = normalize(cross(along, back));
+	vec3 aside = normalize(cross(along, back) + vec3(1e-12));
 	float long_ = mode == 1 ? 1.0 : 1.0 + min(moved * (mode == 2 ? 3.0 : 1.1) / s, mode == 2 ? 14.0 : 3.5);
 	bright = smoothstep(0.4, 2.5, far) * (0.7 + 0.3 * sin(TIME * (1.0 + own.y * 2.0) + own.x * 60.0));
 	if (mode == 0) {

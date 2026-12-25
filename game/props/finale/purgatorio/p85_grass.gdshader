@@ -47,7 +47,7 @@ void fragment() {
 	vec3 sun = finale_key_a_color.rgb * seen;
 	light += sun * (0.30 + 0.12 * up);
 	vec3 color = tone;
-	vec3 through = petal > 0.25 ? color : pow(color, vec3(0.8)) * vec3(1.15, 1.1, 0.45);
+	vec3 through = petal > 0.25 ? color : pow(abs(color), vec3(0.8)) * vec3(1.15, 1.1, 0.45);
 	ALBEDO = color * 0.7;
 	EMISSION = color * light + through * sun * toward * 0.9 * up;
 	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);

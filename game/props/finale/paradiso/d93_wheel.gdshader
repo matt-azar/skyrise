@@ -26,7 +26,7 @@ void fragment() {
 	for (int i = 0; i < 6; i++) {
 		cut += furrows(a - blur * float(i) / 5.0, r) / 6.0;
 	}
-	float edge = exp(-pow((r - 0.90) * 34.0, 2.0)) + 0.7 * exp(-pow((r - 0.17) * 46.0, 2.0)) + 0.35 * exp(-pow((r - 0.965) * 90.0, 2.0));
+	float edge = exp(-pow(abs((r - 0.90) * 34.0), 2.0)) + 0.7 * exp(-pow(abs((r - 0.17) * 46.0), 2.0)) + 0.35 * exp(-pow(abs((r - 0.965) * 90.0), 2.0));
 	float field = smoothstep(0.92, 0.80, r) * (0.05 + 0.05 * speed / 7.0);
 	float sparks = pow(abs(sin(a * 9.0)), 40.0) * smoothstep(0.92, 0.97, r) * smoothstep(1.10, 0.95, r) * smoothstep(1.0, 7.0, speed);
 	float much = cut * smoothstep(0.90, 0.86, r) * 0.95 + edge * 1.1 + field + sparks * 1.4;

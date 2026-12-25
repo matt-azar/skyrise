@@ -23,7 +23,7 @@ float beside_beam(vec3 from, vec3 way, vec3 a, vec3 b, float rough) {
 	t = max(dot(a + along * s - from, way), 0.0);
 	float off = length(from + way * t - a - along * s);
 	float broad = 1.1 + t * rough;
-	return exp(-off * off / (broad * broad)) * 0.75 / broad * pow(1.0 - s / size, 1.6) * smoothstep(0.0, 0.6, t);
+	return exp(-off * off / (broad * broad)) * 0.75 / broad * pow(abs(1.0 - s / size), 1.6) * smoothstep(0.0, 0.6, t);
 }
 
 // What a ray that leaves the stone meets of the beams.

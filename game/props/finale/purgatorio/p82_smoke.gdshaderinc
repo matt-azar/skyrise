@@ -112,7 +112,7 @@ vec4 smoke_between(vec3 eye, vec3 to, float grain) {
 			lit += smoke_day * outside * (0.03 + 0.62 * turned * turned) * (0.35 + 0.65 * fold);
 			// From far off the knot is a red dawn behind the folds.
 			float toward = max(dot(way, normalize(smoke_knot - eye)), 0.0);
-			lit += vec3(0.95, 0.20, 0.035) * smoke_ember * exp(-length(off) * 0.075) * smoothstep(0.3, 3.0, t) * (0.016 + 2.5 * turned * turned * fold) * (0.10 + 0.8 * pow(toward, 5.0) + 2.0 * pow(toward, 40.0));
+			lit += vec3(0.95, 0.20, 0.035) * smoke_ember * exp(-length(off) * 0.075) * smoothstep(0.3, 3.0, t) * (0.016 + 2.5 * turned * turned * fold) * (0.10 + 0.8 * pow(abs(toward), 5.0) + 2.0 * pow(abs(toward), 40.0));
 			float ember = exp(-length(off * vec3(1.0, 0.85, 1.0)) * 0.55) * smoke_ember;
 			lit += vec3(1.0, 0.23, 0.045) * ember * (0.05 + 1.7 * turned * fold * fold + 1.9 * fine.b * n.b);
 			lit += vec3(0.42, 0.10, 0.04) * n.b * fine.g * 0.10 * smoke_ember; // A dull glow deep in the folds.

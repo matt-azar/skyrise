@@ -41,7 +41,7 @@ void fragment() {
 	float rock = cloud(p.xz * 0.9 + p.y * 0.7) * 0.5 + cloud(p.xz * 2.7 + p.y * 1.9) * 0.3 + cloud(p.xz * 7.0) * 0.2;
 	vec3 fire = mix(vec3(0.90, 0.10, 0.015), vec3(1.0, 0.38, 0.09), clamp(own * 0.6 + flames * 0.4, 0.0, 1.0));
 	// The walls take the light of what burns below them, and the ridges only its shine on the smoke.
-	float wall = pow(deep, 2.2) * (0.25 + 1.3 * rock * rock * 1.6);
+	float wall = pow(abs(deep), 2.2) * (0.25 + 1.3 * rock * rock * 1.6);
 	vec3 color = fire * (floor_ * (0.10 + 1.9 * smoothstep(0.40, 0.80, flames)) + wall * 0.34) * (0.05 + many);
 	color += vec3(0.20, 0.085, 0.040) * (0.10 + 0.9 * rock) * (0.35 + 0.65 * clamp(n.y, 0.0, 1.0)) * (0.30 + 0.35 * many) * (1.0 - deep);
 	color += vec3(0.10, 0.045, 0.022) * COLOR.b * clamp(n.y, 0.0, 1.0);

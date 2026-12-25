@@ -38,7 +38,7 @@ void fragment() {
 	vec3 back = reflect(way, normal);
 	back.y = abs(back.y) + blurred * 0.05 * steep;
 	back = normalize(back);
-	float edge = 0.02 + 0.98 * pow(1.0 - max(dot(-way, normal), 0.0), 5.0);
+	float edge = 0.02 + 0.98 * pow(abs(1.0 - max(dot(-way, normal), 0.0)), 5.0);
 	edge *= 1.0 - blurred * 0.22;
 	vec3 color = mix(water * bright * (0.7 + 0.5 * (s.x + s.y)), purgatorio_sky(back, 0.0), clamp(edge, 0.0, 1.0));
 	vec3 sun = normalize(sun_way);

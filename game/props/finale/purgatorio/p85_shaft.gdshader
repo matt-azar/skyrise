@@ -17,7 +17,7 @@ void fragment() {
 	vec2 side = abs(UV * 2.0 - 1.0);
 	vec3 way = at - CAMERA_POSITION_WORLD;
 	float far = length(way);
-	float fade = pow(max(1.0 - side.x * side.x, 0.0) * max(1.0 - side.y * side.y, 0.0), 2.6) * smoothstep(0.12, 0.45, abs(dot(facing, way / far))) * smoothstep(0.8, 3.0, far);
+	float fade = pow(abs(max(1.0 - side.x * side.x, 0.0) * max(1.0 - side.y * side.y, 0.0)), 2.6) * smoothstep(0.12, 0.45, abs(dot(facing, way / far))) * smoothstep(0.8, 3.0, far);
 	if (fade < 0.002) {
 		discard;
 	}

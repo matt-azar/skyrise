@@ -17,7 +17,7 @@ void vertex() {
 
 void fragment() {
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
-	float edge = pow(1.0 - abs(dot(normalize(facing), view)), 3.0);
+	float edge = pow(abs(1.0 - abs(dot(normalize(facing), view))), 3.0);
 	float film = textureLod(smoke_noise, at * 0.3 + vec3(0.0, TIME * 0.05, 0.0), 0.0).g;
 	vec3 colors = 0.5 + 0.5 * cos(6.2831 * (film * 2.2 + edge * 0.8 + vec3(0.0, 0.33, 0.62)));
 	float holes = smoothstep(burst * 1.5 - 0.35, burst * 1.5, textureLod(smoke_noise, at * 0.7, 0.0).r + 0.02);

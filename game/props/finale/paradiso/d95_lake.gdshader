@@ -43,7 +43,7 @@ void fragment() {
 	float e = 0.12 + far * 0.012;
 	float h = wave(at.xz);
 	vec2 slope = vec2(wave(at.xz + vec2(e, 0.0)) - h, wave(at.xz + vec2(0.0, e)) - h) / e;
-	float ripple = exp(-pow((r - swell) * 0.35, 2.0)) * step(0.01, swell);
+	float ripple = exp(-pow(abs((r - swell) * 0.35), 2.0)) * step(0.01, swell);
 	vec2 out_ = (at.xz - MIDDLE.xz) / max(r, 0.01);
 	slope += out_ * sin((r - swell) * 3.0) * ripple * 0.5;
 	vec3 n = normalize(vec3(-slope.x * 0.055, 1.0, -slope.y * 0.055));

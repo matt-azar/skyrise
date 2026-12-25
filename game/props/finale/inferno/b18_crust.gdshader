@@ -38,10 +38,10 @@ void fragment() {
 	vec3 blue = vec3(0.10, 0.30, 0.46) * (0.5 + 1.2 * inner.b + 0.8 * deeper.b) + vec3(0.5, 0.7, 0.82) * (c.r * 0.6 + inner.r * 0.35 + deeper.r * 0.2 + air * 0.35 + rime.r * 0.22);
 	vec3 color = mix(blue, three(rock_color, place / 1.7, w) * vec3(0.80, 0.90, 1.0), snow);
 	vec3 way = normalize(finale_key_a.xyz - place);
-	float reach = pow(clamp(1.0 - pow(distance(finale_key_a.xyz, place) / max(finale_key_a.w, 0.01), 2.0), 0.0, 1.0), 2.0) * COLOR.g;
+	float reach = pow(clamp(1.0 - pow(abs(distance(finale_key_a.xyz, place) / max(finale_key_a.w, 0.01)), 2.0), 0.0, 1.0), 2.0) * COLOR.g;
 	float glint = pow(max(dot(bent, normalize(view + way)), 0.0), 70.0) * (1.0 - snow * 0.8);
 	float through = pow(max(dot(-view, way), 0.0), 3.0) * 0.12 * (1.0 - snow); // Thin edges glow against the light.
-	float edge = pow(1.0 - max(dot(bent, view), 0.0), 4.0);
+	float edge = pow(abs(1.0 - max(dot(bent, view), 0.0)), 4.0);
 	ALBEDO = color;
 	NORMAL = normalize((VIEW_MATRIX * vec4(bent, 0.0)).xyz);
 	ROUGHNESS = mix(0.25, 0.9, snow);

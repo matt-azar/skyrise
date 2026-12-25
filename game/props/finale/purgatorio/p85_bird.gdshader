@@ -53,5 +53,5 @@ void fragment() {
 	ALBEDO = color;
 	ROUGHNESS = 0.7;
 	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
-	EMISSION = color * light + finale_key_a_color.rgb * seen * pow(1.0 - abs(dot(n, view)), 3.0) * 0.12;
+	EMISSION = color * light + finale_key_a_color.rgb * seen * pow(abs(1.0 - abs(dot(n, view))), 3.0) * 0.12;
 }

@@ -55,7 +55,7 @@ void fragment() {
 	stone *= mix(0.5, 1.0, openness);
 	float toward = dot(normal, way);
 	float side = 1.0 - clamp(dot(normal, view), 0.0, 1.0);
-	float rim = pow(side, 2.6) * smoothstep(-0.35, 0.45, toward);
+	float rim = pow(abs(side), 2.6) * smoothstep(-0.35, 0.45, toward);
 	float full = smoothstep(0.15, 1.0, toward);
 	float turned = smoothstep(0.25, -0.75, toward);
 	vec3 light = finale_light(at, normal, openness, vec2(0.62, 1.0), 0.1) + beside_cross(at, normal);
@@ -67,7 +67,7 @@ void fragment() {
 	AO = openness;
 	AO_LIGHT_AFFECT = 0.6;
 	EMISSION = stone * light + cross_light * cross_energy * edge_light * openness * (rim * 1.25 + stone * full * 2.1 + glint * 0.22)
-			+ shadow * turned * openness * (0.10 + 0.5 * pow(side, 2.0)) + stone * finale_sky.rgb * 0.4
+			+ shadow * turned * openness * (0.10 + 0.5 * pow(abs(side), 2.0)) + stone * finale_sky.rgb * 0.4
 			+ (stone * 3.0 + cross_light * (rim + 0.06)) * ran * openness + (color * 1.6 + cross_light * rim * 0.8) * named * openness
-			+ (stone * 1.7 + cross_light * pow(side, 3.0) * 0.5) * together * openness;
+			+ (stone * 1.7 + cross_light * pow(abs(side), 3.0) * 0.5) * together * openness;
 }

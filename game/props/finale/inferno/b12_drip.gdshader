@@ -14,7 +14,7 @@ void vertex() {
 	vec3 way = foot - CAMERA_POSITION_WORLD;
 	way.y = 0.0;
 	float far = length(way);
-	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), way / max(far, 0.01)));
+	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), way / max(far, 0.01)) + vec3(1e-12));
 	VERTEX = foot + side * (UV.x - 0.5) * (0.05 + 0.13 * UV.y + far * 0.002) * INSTANCE_CUSTOM.z + vec3(0.0, (1.0 - UV.y) * high, 0.0);
 	bright = 0.22 + 0.9 * pow(max(dot(way / max(far, 0.01), normalize(finale_key_a.xyz - CAMERA_POSITION_WORLD)), 0.0), 5.0);
 	bright *= smoothstep(1.5, 7.0, far);
