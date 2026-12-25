@@ -146,6 +146,30 @@ func test_stamps_follow_what_decides_a_scene() -> void:
 	check(SceneStamp.new().key({"script": path, "material": "glass"}) != first, "another material was missed")
 
 
+## Godot can crash after a picture is read on another thread and freed without being drawn.
+func test_old_baked_light_is_not_read() -> void:
+	var arcade := (load(Building.lit_path("arcade")) as PackedScene).instantiate()
+	equal(Building.baked_key("arcade"), String(arcade.get_meta(&"bake_key")), "the key in the file")
+	arcade.free()
+	var keys := FloorManager._bake_keys
+	var before: Variant = keys.get("lobby")
+	var lit := Building.lit_path("lobby")
+	var was_read := ResourceLoader.has_cached(lit)
+	keys["lobby"] = "changed"
+	var found := FloorManager._read("lobby")
+	check(found.is_stale, "the lobby counts as changed")
+	check(found.lightmap == null, "it does without its light")
+	check(was_read or not ResourceLoader.has_cached(lit), "its light was read")
+	found.holder.free()
+	for piece: FloorManager.Piece in found.pieces:
+		if is_instance_valid(piece.node):
+			piece.node.free()
+	if before == null:
+		keys.erase("lobby")
+	else:
+		keys["lobby"] = before
+
+
 ## Light already baked must stay valid when only a scene's stamp changes.
 func test_stamps_do_not_change_the_bake_key() -> void:
 	var body := "[gd_scene format=4]\n\n[node name=\"A\" type=\"Node3D\"]\n"
