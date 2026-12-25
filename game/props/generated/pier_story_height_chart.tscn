@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from c5434402b1e47be725291161828e0df2 as af0599f614781d85347917b137ce3c0e
+; built from 465a456ff6e1008f95d97b8d0508b621 as 579d25047d778192f7e4f14e0f252a24
 
 [ext_resource type="Script" path="res://game/props/pier/story_height_chart.gd" id="ext_1"]
 
@@ -42,5 +42,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.975, 0.01)
 mesh = SubResource("box_1")
 
 [node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.965, 0.015)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.965, 0.0135)
 mesh = SubResource("box_2")

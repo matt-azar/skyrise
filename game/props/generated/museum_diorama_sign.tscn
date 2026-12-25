@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from e0b18d76aee93cf8222f14baf423114a as 570530d084e511bf4b5f427b60fce8a5
+; built from 2258bea3c5b50d26195aaaf3fc089f48 as 51a3eaeb4b7885f9ccaabe22bccf873a
 
 [ext_resource type="Material" path="res://art/materials/museum_brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/museum_walnut.tres" id="ext_2"]
@@ -30,7 +30,7 @@ size = Vector3(3.3, 0.02, 0.06)
 script = ExtResource("ext_3")
 
 [node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0.03)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0.0285)
 mesh = SubResource("box_1")
 
 [node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]

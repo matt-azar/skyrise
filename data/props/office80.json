@@ -91,7 +91,7 @@
       {"size": [4, 0.15, 0.012], "at": [0, 0.94, 0.006], "material": "#2f6a66 r0.7", "solid": false}
     ]},
     "office80_panelling": {"merge": true, "boxes": [
-      {"size": [4, 2.9, 0.008], "at": [0, 0, 0.004], "material": "office80_walnut", "solid": false},
+      {"size": [4, 2.9, 0.008], "at": [0, 0, -0.0005], "material": "office80_walnut", "solid": false},
       {"size": [0.012, 2.7, 0.012], "at": [-1.9, 0.13, 0.009], "material": "#1e120b r0.7", "solid": false},
       {"size": [0.012, 2.7, 0.012], "at": [-1.7, 0.13, 0.009], "material": "#1e120b r0.7", "solid": false},
       {"size": [0.012, 2.7, 0.012], "at": [-1.5, 0.13, 0.009], "material": "#1e120b r0.7", "solid": false},
@@ -130,7 +130,7 @@
     ]},
     "office80_counter": {"merge": true, "boxes": [
       {"size": [2.4, 0.86, 0.58], "at": [0, 0, 0], "material": "#cfc4a8 r0.55"},
-      {"size": [2.4, 0.09, 0.5], "at": [0, 0, 0], "material": "#2a2522 r0.35", "solid": false},
+      {"size": [2.4, 0.09, 0.5], "at": [0.0015, 0, 0], "material": "#2a2522 r0.35", "solid": false},
       {"size": [2.42, 0.04, 0.62], "at": [0, 0.86, 0.01], "material": "#b5562a r0.7", "radius": 0.008},
       {"size": [0.57, 0.7, 0.016], "at": [-0.9, 0.12, 0.298], "material": "#cfc4a8 r0.55", "radius": 0.005, "solid": false},
       {"size": [0.02, 0.14, 0.02], "at": [-0.68, 0.62, 0.312], "material": "chrome", "radius": 0.006, "solid": false},
@@ -144,7 +144,7 @@
     ]},
     "office80_sink_counter": {"merge": true, "script": "res://game/props/tap.gd", "boxes": [
       {"size": [2.4, 0.86, 0.58], "at": [0, 0, 0], "material": "#cfc4a8 r0.55"},
-      {"size": [2.4, 0.09, 0.5], "at": [0, 0, 0], "material": "#2a2522 r0.35", "solid": false},
+      {"size": [2.4, 0.09, 0.5], "at": [0.0015, 0, 0], "material": "#2a2522 r0.35", "solid": false},
       {"size": [2.42, 0.04, 0.62], "at": [0, 0.86, 0.01], "material": "#b5562a r0.7", "radius": 0.008},
       {"size": [0.57, 0.7, 0.016], "at": [-0.9, 0.12, 0.298], "material": "#cfc4a8 r0.55", "radius": 0.005, "solid": false},
       {"size": [0.02, 0.14, 0.02], "at": [-0.68, 0.62, 0.312], "material": "chrome", "radius": 0.006, "solid": false},

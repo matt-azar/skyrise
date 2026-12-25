@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from d1cc20bb74267b75410a89b1521fe7f1 as eb65cf6a937ee1be91513f336dcd4bec
+; built from 63691e3a427f65d1e2be22bd833b98f7 as efb0a3d3d700a3f4dfb8e3f35865fedc
 
 [ext_resource type="Material" path="res://art/materials/hotel_gold.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/hotel/fire_plan.gd" id="ext_2"]
@@ -29,5 +29,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
 mesh = SubResource("box_1")
 
 [node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.012)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0105)
 mesh = SubResource("box_2")

@@ -177,7 +177,7 @@
       {"size": [0.01, 1.78, 0.8], "at": [0, 0, 0], "material": "chrome", "radius": 0.018, "solid": false, "shape": "tube", "points": [[0, 0.05, -0.3], [0, 1.3, -0.4], [0, 1.72, -0.36], [0, 1.78, -0.24], [0, 1.7, -0.16]], "sides": 8}
     ]},
     "gym_baths_vending": {"merge": true, "script": "res://game/props/gym/baths_vending.gd", "boxes": [
-      {"size": [0.72, 1.76, 0.34], "at": [0, 0, 0], "material": "#e4572e r0.35", "radius": 0.03},
+      {"size": [0.72, 1.76, 0.34], "at": [0.0015, 0, 0], "material": "#e4572e r0.35", "radius": 0.03},
       {"size": [0.62, 0.66, 0.012], "at": [0, 0.98, 0.17], "material": "#ebe7dc r0.45", "radius": 0.004, "solid": false},
       {"size": [0.6, 0.4, 0.004], "at": [0, 1.18, 0.162], "material": "#26282a r0.6", "solid": false},
       {"size": [0.58, 0.13, 0.01], "at": [0, 0.72, 0.17], "material": "#26282a r0.6", "radius": 0.004, "solid": false},
@@ -185,7 +185,7 @@
       {"size": [0.66, 0.09, 0.02], "at": [0, 1.64, 0.178], "material": "#f2b632 r0.4", "radius": 0.008, "solid": false},
       {"size": [0.62, 0.36, 0.006], "at": [0, 0.2, 0.17], "material": "#c8431f r0.4", "solid": false},
       {"size": [0.6, 0.4, 0.004], "at": [0, 1.2, 0.2], "material": "glass", "solid": false},
-      {"size": [0.72, 0.05, 0.34], "at": [0, 0, 0], "material": "#1c2b4a r0.6", "solid": false}
+      {"size": [0.72, 0.05, 0.34], "at": [0, 0, 0.0015], "material": "#1c2b4a r0.6", "solid": false}
     ]},
     "gym_baths_lost": {"merge": true, "script": "res://game/props/gym/baths_lost.gd", "boxes": [
       {"size": [0.7, 0.03, 0.5], "at": [0, 0.7, 0], "material": "maple", "radius": 0.01},
@@ -452,7 +452,7 @@
     ]},
     "gym_baths_cold": {"merge": true, "script": "res://game/props/gym/baths_plunge.gd", "boxes": [
       {"size": [4.02, 1.1, 0.05], "at": [0, 0, -0.025], "material": "gym_tile_cobalt", "solid": false},
-      {"size": [4.02, 0.12, 0.06], "at": [0, 0.42, -0.027], "material": "gym_deck_tile", "solid": false},
+      {"size": [4.02, 0.12, 0.06], "at": [0.0015, 0.42, -0.027], "material": "gym_deck_tile", "solid": false},
       {"size": [4.02, 0.06, 0.47], "at": [0, 1.09, -0.2], "material": "gym_deck_tile", "radius": 0.02, "solid": false},
       {"size": [4.02, 0.06, 0.2], "at": [0, 1.09, -2.6], "material": "gym_deck_tile", "radius": 0.02},
       {"size": [0.54, 0.06, 2.12], "at": [-1.74, 1.09, -1.47], "material": "gym_deck_tile", "radius": 0.02},

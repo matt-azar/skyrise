@@ -45,7 +45,7 @@
       {"size": [0.26, 1.1, 0.22], "at": [0, 0, 0], "material": "none"}
     ]},
     "haunted_front_gallery_runner": {"merge": true, "boxes": [
-      {"size": [7.6, 0.008, 1.15], "at": [0, 0, 0], "material": "haunted_velvet_plum", "solid": false},
+      {"size": [7.6, 0.008, 1.15], "at": [0.0015, 0, 0], "material": "haunted_velvet_plum", "solid": false},
       {"size": [7.6, 0.0085, 0.05], "at": [0, 0, -0.5], "material": "#8a6a34 r0.9", "solid": false},
       {"size": [7.6, 0.0085, 0.05], "at": [0, 0, 0.5], "material": "#8a6a34 r0.9", "solid": false}
     ]},

@@ -2,7 +2,7 @@
   "$schema": "../schema/props.schema.json",
   "props": {
     "haunted_table_garden_roof": {"merge": true, "boxes": [
-      {"size": [7.8, 0.008, 9.8], "at": [0, 3.65, 0], "material": "#7f9cc4 r0.12 g0.22", "solid": false},
+      {"size": [7.8, 0.008, 9.8], "at": [0.0015, 3.65, 0], "material": "#7f9cc4 r0.12 g0.22", "solid": false},
       {"size": [7.8, 0.16, 0.07], "at": [0, 3.5, -4.9], "material": "haunted_iron", "solid": false},
       {"size": [7.76, 3.5, 9.8], "at": [0, 0, 0], "material": "haunted_iron", "radius": 0.022, "solid": false, "shape": "tube", "points": [[-3.88, 2.55, -4.9], [-3.82, 2.95, -4.9], [-3.6, 3.25, -4.9], [-3.2, 3.44, -4.9], [-2.7, 3.5, -4.9]], "sides": 8},
       {"size": [7.76, 3.33, 9.8], "at": [0, 0, 0], "material": "haunted_iron", "radius": 0.012, "solid": false, "shape": "tube", "points": [[-3.88, 3.2, -4.9], [-3.76, 3.18, -4.9], [-3.7, 3.27, -4.9], [-3.77, 3.33, -4.9], [-3.82, 3.28, -4.9]], "sides": 6},
@@ -131,7 +131,7 @@
     "haunted_table_garden_roses": {"merge": true, "script": "res://game/props/haunted/table/roses.gd", "boxes": [
       {"size": [3.4, 0.42, 0.07], "at": [0, 0, 0.62], "material": "haunted_brick"},
       {"size": [3.4, 0.06, 0.12], "at": [0, 0.42, 0.62], "material": "haunted_concrete", "radius": 0.012},
-      {"size": [3.3, 0.36, 0.6], "at": [0, 0, 0.3], "material": "greenhouse_soil", "solid": false},
+      {"size": [3.3, 0.36, 0.6], "at": [0, 0, 0.2985], "material": "greenhouse_soil", "solid": false},
       {"size": [0.07, 0.42, 0.62], "at": [-1.665, 0, 0.31], "material": "haunted_brick"},
       {"size": [0.07, 0.42, 0.62], "at": [1.665, 0, 0.31], "material": "haunted_brick"},
       {"size": [0.12, 0.06, 0.68], "at": [-1.665, 0.42, 0.32], "material": "haunted_concrete", "radius": 0.012},
@@ -140,7 +140,7 @@
     "haunted_table_garden_bed": {"merge": true, "script": "res://game/props/haunted/table/bed.gd", "boxes": [
       {"size": [2.3, 0.42, 0.07], "at": [0, 0, 0.62], "material": "haunted_brick"},
       {"size": [2.3, 0.06, 0.12], "at": [0, 0.42, 0.62], "material": "haunted_concrete", "radius": 0.012},
-      {"size": [2.2, 0.36, 0.6], "at": [0, 0, 0.3], "material": "greenhouse_soil", "solid": false},
+      {"size": [2.2, 0.36, 0.6], "at": [0, 0, 0.2985], "material": "greenhouse_soil", "solid": false},
       {"size": [0.07, 0.42, 0.62], "at": [-1.115, 0, 0.31], "material": "haunted_brick"},
       {"size": [0.07, 0.42, 0.62], "at": [1.115, 0, 0.31], "material": "haunted_brick"},
       {"size": [0.12, 0.06, 0.68], "at": [-1.115, 0.42, 0.32], "material": "haunted_concrete", "radius": 0.012},

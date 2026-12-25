@@ -131,7 +131,7 @@
       {"size": [0.2, 0.06, 0.2], "at": [0.72, 1.6, 0.05], "material": "#d8d2bf r0.45", "solid": false, "shape": "lathe", "points": [[0, 0], [0.05, 0], [0.09, 0.05], [0.1, 0.06], [0.095, 0.06], [0.05, 0.012], [0, 0.01]]}
     ]},
     "aq_feeding_chart": {"merge": true, "script": "res://game/props/aquarium/keepers_chart.gd", "boxes": [
-      {"size": [1.62, 1.24, 0.03], "at": [0, 0.96, 0.015], "material": "#e9ece8 r0.25"},
+      {"size": [1.62, 1.24, 0.03], "at": [0, 0.96, 0.0135], "material": "#e9ece8 r0.25"},
       {"size": [1.66, 0.05, 0.05], "at": [0, 0.93, 0.025], "material": "aq_brass", "radius": 0.015, "solid": false},
       {"size": [1.66, 0.05, 0.05], "at": [0, 2.18, 0.025], "material": "aq_brass", "radius": 0.015, "solid": false},
       {"size": [0.05, 1.28, 0.05], "at": [-0.81, 0.94, 0.025], "material": "aq_brass", "radius": 0.015, "solid": false},

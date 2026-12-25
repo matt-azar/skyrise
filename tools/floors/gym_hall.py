@@ -303,7 +303,7 @@ wprops("gym_hall", {
     "gym_hall_first_aid": first_aid(),
     "gym_hall_notice_board": notice_board(),
     "gym_hall_lamp": lamp(),
-})
+}, apart=True)
 
 LAMPS = [(x, z) for z in (-7.6, -11.6) for x in (-6.3, -1.0, 2.9, 6.4)]
 SOUTH, WEST, EAST = -5.1, -7.9, 7.9 # The faces of the walls.

@@ -60,7 +60,7 @@
       {"size": [0.05, 1, 0.95], "at": [-1.025, 0, -0.12], "material": "wood"},
       {"size": [0.05, 1, 0.95], "at": [1.025, 0, -0.12], "material": "wood"},
       {"size": [2, 0.035, 0.62], "at": [0, 0.72, -0.28], "material": "wood", "radius": 0.01},
-      {"size": [2.1, 0.08, 0.03], "at": [0, 0, 0.37], "material": "#17181a r0.6", "solid": false},
+      {"size": [2.1, 0.08, 0.03], "at": [0.0015, 0, 0.37], "material": "#17181a r0.6", "solid": false},
       {"size": [2.12, 0.05, 0.012], "at": [0, 0.62, 0.37], "material": "#c9652a r0.6", "solid": false},
       {"size": [2.12, 0.05, 0.012], "at": [0, 0.55, 0.37], "material": "#c79a3a r0.6", "solid": false},
       {"size": [2.12, 0.05, 0.012], "at": [0, 0.48, 0.37], "material": "#2f6f73 r0.6", "solid": false},
@@ -214,7 +214,7 @@
       {"size": [1.46, 0.03, 0.012], "at": [0, 0.4, 0.2], "material": "#c9652a r0.6", "solid": false},
       {"size": [1.46, 0.03, 0.012], "at": [0, 0.355, 0.2], "material": "#c79a3a r0.6", "solid": false},
       {"size": [1.46, 0.03, 0.012], "at": [0, 0.31, 0.2], "material": "#2f6f73 r0.6", "solid": false},
-      {"size": [1.5, 0.07, 0.41], "at": [0, 0, 0], "material": "#17181a r0.6", "solid": false}
+      {"size": [1.5, 0.07, 0.41], "at": [0.0015, 0, 0], "material": "#17181a r0.6", "solid": false}
     ]},
     "tv_news_board": {"boxes": [
       {"size": [0.98, 1.34, 0.03], "at": [0, -0.67, 0.015], "material": "wood", "radius": 0.01, "solid": false},
@@ -544,7 +544,7 @@
       {"size": [0.7, 0.7, 0.014], "at": [0.37, 0.09, 0.255], "material": "wood", "radius": 0.006, "solid": false},
       {"size": [0.012, 0.12, 0.02], "at": [-0.06, 0.5, 0.268], "material": "#b08a45 r0.3 m1", "radius": 0.004, "solid": false},
       {"size": [0.012, 0.12, 0.02], "at": [0.06, 0.5, 0.268], "material": "#b08a45 r0.3 m1", "radius": 0.004, "solid": false},
-      {"size": [1.5, 0.07, 0.51], "at": [0, 0, 0], "material": "#17181a r0.6", "solid": false},
+      {"size": [1.5, 0.07, 0.51], "at": [0.0015, 0, 0], "material": "#17181a r0.6", "solid": false},
       {"size": [0.24, 0.014, 0.16], "at": [0.44, 0.9, 0.04], "material": "wood", "radius": 0.004, "solid": false},
       {"size": [0.082, 0.092, 0.082], "at": [0.36, 0.914, 0], "material": "#e2d8c2 r0.3", "solid": false, "shape": "lathe", "points": [[0, 0], [0.036, 0], [0.041, 0.006], [0.041, 0.092], [0.036, 0.092], [0.035, 0.07], [0, 0.07]], "sides": 16},
       {"size": [0.082, 0.092, 0.082], "at": [0.45, 0.914, 0], "material": "#e2d8c2 r0.3", "solid": false, "shape": "lathe", "points": [[0, 0], [0.036, 0], [0.041, 0.006], [0.041, 0.092], [0.036, 0.092], [0.035, 0.07], [0, 0.07]], "sides": 16},
@@ -556,7 +556,7 @@
     ]},
     "tv_news_coffee": {"merge": true, "script": "res://game/props/tv_studio/news/coffee.gd", "boxes": [
       {"size": [0.22, 0.045, 0.26], "at": [0, 0, 0], "material": "#17181a r0.4", "radius": 0.01, "solid": false},
-      {"size": [0.22, 0.36, 0.09], "at": [0, 0, -0.09], "material": "#d9cfb8 r0.35", "radius": 0.015, "solid": false},
+      {"size": [0.22, 0.36, 0.09], "at": [0.0015, 0, -0.09], "material": "#d9cfb8 r0.35", "radius": 0.015, "solid": false},
       {"size": [0.22, 0.12, 0.25], "at": [0, 0.27, -0.005], "material": "#c9652a r0.35", "radius": 0.02, "solid": false},
       {"size": [0.1, 0.05, 0.1], "at": [0, 0.225, 0.03], "material": "#17181a r0.4", "solid": false, "shape": "cylinder"},
       {"size": [0.14, 0.012, 0.004], "at": [0, 0.33, 0.121], "material": "#e2d8c2 r0.3", "solid": false}

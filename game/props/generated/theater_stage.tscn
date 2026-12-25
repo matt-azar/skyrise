@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from ef340dcae777da684ecfa7969489f13c as a4fb06b89b053857a8f8f3fc538d8d21
+; built from e109343dbcc334f90803efe9d72a92f9 as 300b44050259704f9da852b84c1bff5f
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/metal_dark.tres" id="ext_2"]
@@ -122,19 +122,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0.75)
 shape = SubResource("box_17")
 
 [node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.705, 2.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0015, 0.705, 2.2)
 mesh = SubResource("box_2")
 
 [node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.715, 0.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0015, 0.712, 0.75)
 mesh = SubResource("box_3")
 
 [node name="Box4" type="MeshInstance3D" parent="." unique_id=1990519359]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 4.2, 0.35)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 4.2045, 0.35)
 mesh = SubResource("box_4")
 
 [node name="Box4Shape" type="CollisionShape3D" parent="." unique_id=760532560]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 4.2, 0.35)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 4.2045, 0.35)
 shape = SubResource("box_18")
 
 [node name="Box5" type="MeshInstance3D" parent="." unique_id=1990519360]
@@ -154,11 +154,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.51, 3.5, 0.62)
 mesh = SubResource("box_8")
 
 [node name="Box9" type="MeshInstance3D" parent="." unique_id=1990519364]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 4.2, 0.35)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 4.2045, 0.35)
 mesh = SubResource("box_4")
 
 [node name="Box9Shape" type="CollisionShape3D" parent="." unique_id=956209525]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 4.2, 0.35)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 4.2045, 0.35)
 shape = SubResource("box_18")
 
 [node name="Box10" type="MeshInstance3D" parent="." unique_id=1262629356]
@@ -178,11 +178,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.51, 3.5, 0.62)
 mesh = SubResource("box_8")
 
 [node name="Box14" type="MeshInstance3D" parent="." unique_id=1262629360]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.475, 0.55)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.4795003, 0.55)
 mesh = SubResource("box_9")
 
 [node name="Box15" type="MeshInstance3D" parent="." unique_id=1262629361]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.19, 0.55)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0015, 7.19, 0.55)
 mesh = SubResource("box_10")
 
 [node name="Box16" type="MeshInstance3D" parent="." unique_id=1262629362]
