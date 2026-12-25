@@ -120,6 +120,15 @@ An angel's sword has cut seven marks in the player's hand, seen as seven lines o
 
 Each act asks for less than the one before. The light of the place leans toward what matters, as the lamp's flame did.
 
+**What its levels share.** The gate between them is gold rings round a slab with the nine heavens on it, without guards. `finale_gilt.gdshader` is for carved land, as `"shader"` in a model of `look()`: a stone (`rock`, `tint`) with metal leaf (`second_tint`, such as `#f29a2e` for gold or `#c9d4e6` for silver) where `paint` is 1. `FinaleSouls.crowd(places, color, size)` are the blessed, who are lights. A script can move, color and dim each one. `FinaleMotes` are specks in the air that drift toward `focus()`, which is how the place leans. Every level has them.
+
+**How the light grows.** The average brightness of a level's main picture (0 to 1), and how wide it is. Lapis `#16244d` is the shadow everywhere, never black. Gold thins out going up.
+
+| 87 | 88 | 89 | 90 | 91 | 92 | 93 | 94 | 95 |
+|---|---|---|---|---|---|---|---|---|
+| 0.30 | 0.35 | 0.40 | 0.48 | 0.45 | 0.58 | 0.65 | dark | a point, then white |
+| 45 m | 55 m | 65 m | 80 m | 100 m | 130 m | | | |
+
 | Level | Sphere | The place | The act |
 |---|---|---|---|
 | 87 | Moon. Cantos 1 to 5 | A pearl from within: a white shell with dim faces in its walls, like reflections in shallow water. The edge of the garden below | **Letting go.** Step off the edge. The fall slows, stops and becomes a rise |
