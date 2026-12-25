@@ -221,12 +221,6 @@ def slide_water():
         for t in np.linspace(-0.8, 0.8, 9):
             q = long * 0.2 * (1 - t * t)
             d.line([cx + ax * long * t - ay * q, cy + ay * long * t + ax * q, cx + ax * long * t + ay * q, cy + ay * long * t - ax * q], fill=(90, 84, 40, 200))
-    # Very small, off to one side: three legs, a dome, and a hatch that is open.
-    cx, cy = 372, 148
-    for q in (-6, 0, 6):
-        d.line([cx + q * 0.6, cy + 2, cx + q, cy + 8], fill=(60, 60, 74, 255))
-    d.ellipse([cx - 12, cy - 3, cx + 12, cy + 4], fill=(110, 110, 128, 255), outline=(60, 60, 74, 255))
-    d.ellipse([cx - 5, cy - 7, cx + 5, cy + 1], fill=(200, 188, 246, 255), outline=(60, 60, 74, 255))
     return art
 
 
@@ -276,9 +270,6 @@ def slide_snow():
 
 def slide_blank():
     art = image(mix(rgb("e4e2d6"), rgb("dcdacc"), layered(S, S, 120)))
-    d = ImageDraw.Draw(art)
-    d.text((348, 330), "still nothing. J.O.", font=font("hand", 15), fill=rgb("6a6e8c"))
-    d.text((350, 346), "you looked, though.", font=font("hand", 13), fill=rgb("8a7ab0"))
     return art
 
 
@@ -380,52 +371,47 @@ def film_pear(add):
     pear = [(192 + np.sin(a) * (92 - 34 * np.cos(a)), 262 - np.cos(a) * 128) for a in np.linspace(0, 2 * np.pi, 60)]
     add(lambda d: d.polygon(pear, fill=255), 0.35, 5)
     add(lambda d: d.line([192, 134, 206, 92], fill=255, width=7), 0.8, 1)
-    add(lambda d: d.ellipse([130, 280, 254, 316], fill=255), 1.0, 1) # Exactly where the core should be
-    add(lambda d: d.ellipse([162, 258, 222, 304], fill=255), 0.6, 1)
-    add(lambda d: [d.line([192 + q * 0.6, 306, 192 + q, 338], fill=255, width=4) for q in (-46, 0, 46)], 1.0, 1)
+    add(lambda d: d.ellipse([158, 252, 226, 326], outline=255, width=4), 0.4, 1.5) # The core and its seeds
+    add(lambda d: [d.ellipse([192 + q - 6, 276, 192 + q + 6, 300], fill=255) for q in (-14, 14)], 0.8, 1)
+
 
 
 def film_seed(add):
     add(lambda d: d.ellipse([110, 130, 274, 376], fill=255), 0.4, 4)
     add(lambda d: d.ellipse([110, 130, 274, 376], outline=255, width=7), 0.7, 1.4)
-    for k in range(5): # Folded leaves, and between them something looking out
+    for k in range(5): # Folded leaves
         add(lambda d: d.arc([134 + k * 9, 170 + k * 15, 250 - k * 9, 350 - k * 4], 200, 520, fill=255, width=4), 0.55, 1.2)
-    add(lambda d: disc(d, 192, 282, 15, fill=255), 1.3, 1.6)
-    add(lambda d: disc(d, 192, 282, 6, fill=255), -1.3, 1)
 
 
 def film_nothing(add):
-    add(lambda d: d.text((70, 214), "NOTHING IN BOX", font=font("typed", 27), fill=255), 0.0)
     for k in range(4):
         add(lambda d: d.rectangle([90 + k, 130 + k, 294 - k, 350 - k], outline=255, width=2), 0.25)
-    y, x = [(150, 200, 220)], 0
-    add(lambda d: [disc(d, q, 226, 13, fill=255) for q in (146, 192, 238)], 0.13, 5) # Unless you stand back
 
 
 def films():
     sheet = Image.new("RGB", (4 * FW, 2 * FH))
-    for i, (paint, number, words) in enumerate(((film_lunch, "3-01", "LUNCH, SGT. DELL"), (film_boxes, "3-07", "BOX FROM THE ARTICLE"), (film_nine, "3-12", "NO. 9, ASLEEP. NO BONES. 3 BUTTONS"), (film_hand, "3-15", "HAND, SGT. DELL. WOULD NOT LET GO"),
-            (film_suitcase, "3-19", "SUITCASE, FOUND PACKED"), (film_pear, "3-22", "PEAR, CANTEEN"), (film_seed, "3-26", "SEED, PACKET 4"), (film_nothing, "3-30", "EMPTY BOX. EMPTY. CHECKED"))):
+    for i, (paint, number, words) in enumerate(((film_lunch, "3-01", "LUNCH BOX, EXPOSURE TEST"), (film_boxes, "3-07", "BOX FROM THE ARTICLE"), (film_nine, "3-12", "SPECIMEN 9, AT REST"), (film_hand, "3-15", "HAND, SGT. DELL"),
+            (film_suitcase, "3-19", "SUITCASE, UNCLAIMED"), (film_pear, "3-22", "PEAR, CANTEEN"), (film_seed, "3-26", "SEED, PACKET 4"), (film_nothing, "3-30", "EMPTY BOX"))):
         sheet.paste(film(paint, number, words), (i % 4 * FW, i // 4 * FH))
     save(sheet, "films.webp", quality=88)
 
 
 LW, LH = 320, 256
 FOODS = [ # Name, line below, maker, paper, band, ink, kind of picture
-    ("PEACHES", "in their own light syrup", "Sun Porch", "f0c25a", "b5482c", "fff4dc", "round"),
-    ("CUSTARD", "just add patience", "Aunt Dot's", "f4df9a", "3f6a86", "fdf6df", "bowl"),
-    ("MUSTARD", "strong", "Old Sergeant", "d9a51e", "3a2a1a", "f8e9b8", "drop"),
-    ("SALTINES", "listen to that snap", "Quiet Harbor", "eae2cc", "2f5a78", "f6f1e2", "square"),
-    ("WALNUTS", "shelled, loudly", "Knock & Sons", "c8a274", "4a2f1e", "f7e8cc", "round"),
-    ("BRAN FLAKES", "for the regular", "Morning Annex", "d8c39a", "8a3b2a", "fbf2dc", "flake"),
+    ("PEACHES", "sliced, in light syrup", "Sun Porch", "f0c25a", "b5482c", "fff4dc", "round"),
+    ("CUSTARD", "ready to serve", "Aunt Dot's", "f4df9a", "3f6a86", "fdf6df", "bowl"),
+    ("MUSTARD", "hot, prepared", "Old Sergeant", "d9a51e", "3a2a1a", "f8e9b8", "drop"),
+    ("SALTINES", "baked crisp", "Quiet Harbor", "eae2cc", "2f5a78", "f6f1e2", "square"),
+    ("WALNUTS", "shelled halves", "Hobart & Sons", "c8a274", "4a2f1e", "f7e8cc", "round"),
+    ("BRAN FLAKES", "toasted", "Morning Mill", "d8c39a", "8a3b2a", "fbf2dc", "flake"),
     ("BEETS", "sliced, red", "Deep Row", "d9b9b4", "7a1f36", "f9e6e0", "round"),
     ("SPINACH", "chopped", "Plain Dealer", "b9c79a", "2f5236", "f1f5df", "leaf"),
-    ("MARSHMALLOWS", "soft, silent", "Cloud Pier", "ece9ea", "4a7f94", "fff7f6", "square"),
+    ("MARSHMALLOWS", "soft", "Cloud Pier", "ece9ea", "4a7f94", "fff7f6", "square"),
     ("COFFEE", "drip grind", "Night Desk", "7a5a40", "2a1c14", "f0dcc0", "drop"),
     ("PICKLES", "sour, crisp", "Colonel's Choice", "a8b56a", "36481f", "f2f3d4", "leaf"),
     ("CHALK", "blackboard, 12 sticks", "Schoolmaster", "dfe3e0", "44525a", "f4f6f4", "stick"),
 ]
-SEEDS = [("PACKET 1", "Sunflower.", "Turns to the sun.", "e8b83a"), ("PACKET 2", "Sweet pea.", "Climbs.", "c98aa6"), ("PACKET 3", "From the ramp.", "Please label.", "9fb48a"), ("PACKET 4", "From the seat.", "Turns to something.", "a99ad0")]
+SEEDS = [("PACKET 1", "Sunflower", "Plant in full sun.", "e8b83a"), ("PACKET 2", "Sweet pea", "Needs a support.", "c98aa6"), ("PACKET 3", "Unidentified", "Source: ramp", "9fb48a"), ("PACKET 4", "Unidentified", "Source: seat", "a99ad0")]
 
 
 def fitted(name, text, wide, size):
@@ -459,7 +445,7 @@ def labels():
         d.text((LW / 2, 145), name, font=fitted("bold", name, LW - 26, 52), fill=rgb(ink), anchor="mm")
         d.text((LW / 2, 74), maker, font=fitted("script", maker, LW - 40, 38), fill=rgb(band), anchor="mm")
         d.text((LW / 2, 206), line, font=fitted("serif_italic", line, LW - 30, 24), fill=rgb(band), anchor="mm")
-        d.text((LW / 2, 236), "NET WT. AS WEIGHED UPSTAIRS", font=font("sign_light", 14), fill=rgb(band), anchor="mm")
+        d.text((LW / 2, 236), "NET WT. 14 OZ.", font=font("sign_light", 14), fill=rgb(band), anchor="mm")
         sheet.paste(card, (i % 4 * LW, i // 4 * LH))
     for i, (name, what, more, color) in enumerate(SEEDS):
         card = Image.new("RGB", (LW, LH), rgb("e6dcc0"))
@@ -484,7 +470,7 @@ def facts():
     ink, soft = rgb("33404e"), rgb("7a8488")
     d.rectangle([28, 28, w - 28, h - 28], outline=ink, width=4)
     d.text((w / 2, 92), "SPECIMEN 9", font=font("sign", 78), fill=ink, anchor="mm")
-    d.text((w / 2, 154), "What we know. It is not much, and it is all nice.", font=font("hand", 44), fill=ink, anchor="mm")
+    d.text((w / 2, 154), "External features. J. Okafor, May 1960", font=font("typed", 32), fill=ink, anchor="mm")
     d.line([90, 196, w - 90, 196], fill=ink, width=3)
     body = [(350, 960), (330, 860), (350, 760), (420, 680), (470, 610), (480, 540), (510, 470), (580, 432), (650, 440), (706, 490), (716, 560), (694, 630), (690, 700), (720, 790), (744, 880), (752, 960)]
     curve = np.array(body, float)
@@ -515,14 +501,14 @@ def facts():
     d.ellipse([176, 838, 236, 892], fill=rgb("cdbcff"), outline=ink, width=4)
     for sx, sy in ((400, 800), (440, 740), (390, 880), (460, 830), (500, 700), (450, 900), (520, 780), (510, 880), (540, 620)):
         disc(d, sx, sy, 10, fill=rgb("efe8ff"), outline=rgb("8a7fb0"), width=2)
-    notes = [((70, 300), (548, 330), "Fronds. Curled: shy.\nOpen: interested."), ((760, 430), (712, 520), "Eyes, 3.\nBlink left\nto right."), ((70, 560), (452, 720), "Lights. It says\nthings with these.\nWe say them back."),
-             ((770, 700), (736, 800), "Chest. Hums\nwhen pleased."), ((70, 1030), (206, 900), "Tail. Lit end\ngoes on first."), ((560, 1050), (560, 990), "Eats by sitting on it.\nNo mouth. Do not worry.")]
+    notes = [((70, 300), (548, 330), "Fronds. Curled when\nit is alarmed."), ((760, 430), (712, 520), "Three eyes.\nThey close\nin turn."), ((70, 560), (452, 720), "Light organs.\nThey flash at\nsounds and lamps."),
+             ((770, 700), (736, 800), "Chest. Hums\nat 26 cycles."), ((70, 1030), (206, 900), "Tail. The end\nis lit."), ((560, 1050), (560, 990), "It has no mouth. It feeds\nthrough the base.")]
     for (tx, ty), end, text in notes:
         d.multiline_text((tx, ty), text, font=font("hand", 38), fill=rgb("26305a"), spacing=2)
         box = d.multiline_textbbox((tx, ty), text, font=font("hand", 38), spacing=2)
         d.line([((box[0] + box[2]) / 2 if ty > 1000 else (box[2] + 8 if end[0] > tx else box[0] - 8)), box[1] - 6 if ty > 1000 else (box[1] + box[3]) / 2, *end], fill=soft, width=3)
     d.line([90, 1176, w - 90, 1176], fill=ink, width=3)
-    d.text((w / 2, 1214), "Bones: none.   Harm done: none.   Buttons taken: 41.", font=font("typed", 30), fill=ink, anchor="mm")
+    d.text((w / 2, 1214), "Height 22 in.   Weight 19 lb. 4 oz.   No skeleton.", font=font("typed", 30), fill=ink, anchor="mm")
     save(art, "facts.webp", quality=88)
 
 

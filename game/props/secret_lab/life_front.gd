@@ -51,7 +51,7 @@ func _close(_player: Player) -> void:
 	tween.tween_interval(1.6)
 	tween.tween_callback(func() -> void:
 		sound("lab_life_rod", HINGE + Vector3(0, 1, -1.0), -8.0, 1.3)
-		say("The latch lifts by itself. The door is open because it asked."))
+		say("The latch has been removed, and the door swings open again."))
 	tween.tween_property(_door, ^"rotation:y", -OPEN, 1.6).set_trans(Tween.TRANS_SINE)
 	tween.tween_callback(func() -> void:
 		_is_shut = false
@@ -72,7 +72,7 @@ func _use_hook(player: Player) -> void:
 
 
 func tell_hint() -> void:
-	say("On a tag: Shine it on the floor in there. Not at anyone.")
+	say("The tag says to shine it on the habitat's floor and never at Specimen 9.")
 
 
 ## Sgt. Dell's lake goes along the east wall and then the south wall.
@@ -87,9 +87,9 @@ func _paint_walls() -> void:
 ## Long grass at the foot of the painting, and tufts here and there.
 func _plant() -> void:
 	var tuft := Flora.new(17)
-	for i: int in 9:
+	for i: int in 7:
 		var tall := tuft.vary(0.2, 0.08)
-		tuft.leaf(Flora.aim(Vector3(tuft.vary(0, 0.05), 0, tuft.vary(0, 0.05)), i * 137.0, tuft.vary(72, 12)), tall, 0.013, 45.0, tuft.shade(Color("5f7a3c"), 0.2), Color("93a058"), [1.0, 0.8, 0.0], 14.0)
+		tuft.leaf(Flora.aim(Vector3(tuft.vary(0, 0.05), 0, tuft.vary(0, 0.05)), i * 137.0, tuft.vary(72, 12)), tall, 0.015, 45.0, tuft.shade(Color("5f7a3c"), 0.2), Color("93a058"), [1.0, 0.8, 0.0], 14.0)
 	var dice := RandomNumberGenerator.new()
 	dice.seed = 22
 	var places: Array[Transform3D] = []

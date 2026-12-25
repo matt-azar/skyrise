@@ -9,12 +9,8 @@ const REST := Vector3(0.0, FLOOR + 0.034, -0.04)
 const PORTS: Array[Vector3] = [Vector3(-0.27, 1.19, 0.33), Vector3(0.27, 1.19, 0.33)]
 const SIDES := 7
 const LILAC := "#b9a2ff"
-## What it points at in turn: a name, and what to say.
-const TARGETS: Array[Array] = [
-	["craft", "It opens, and turns to point northwest, through four walls. The hangar is that way."],
-	["nine", "It points south. In the next room, something looks up."],
-	["player", "It opens again, and points at you. It keeps pointing at you."],
-]
+## What it points at in turn.
+const TARGETS: Array[String] = ["craft", "nine", "player"]
 
 ## How often it has opened.
 var times := 0
@@ -108,14 +104,14 @@ func _glove(i: int) -> Node3D:
 	var side := -1.0 if i == 0 else 1.0
 	var hand := pivot(Vector3.ZERO)
 	var rubber := "#3a3b35 r0.75"
-	var pieces: Array[Array] = [[Shapes.sphere(Vector3(0.1, 0.05, 0.115), Blocks.material(rubber), 18), Vector3(0, 0, -0.02)],
-			[Shapes.lathe(PackedVector2Array([Vector2(0.036, 0), Vector2(0.046, 0.05), Vector2(0.056, 0.09), Vector2(0.06, 0.092), Vector2(0.06, 0.1)]), Blocks.material(rubber), 18), Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3(0, 0, 0.02))]]
+	var pieces: Array[Array] = [[Shapes.sphere(Vector3(0.1, 0.05, 0.115), Blocks.material(rubber), 14), Vector3(0, 0, -0.02)],
+			[Shapes.lathe(PackedVector2Array([Vector2(0.036, 0), Vector2(0.046, 0.05), Vector2(0.056, 0.09), Vector2(0.06, 0.092), Vector2(0.06, 0.1)]), Blocks.material(rubber), 14), Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3(0, 0, 0.02))]]
 	for finger: int in 4:
 		var x := (finger - 1.5) * 0.024
 		var long := [0.062, 0.076, 0.072, 0.056][finger if side > 0 else 3 - finger] as float
-		pieces.append([Shapes.tube(PackedVector3Array([Vector3(x, 0.004, -0.055), Vector3(x * 1.08, 0.008, -0.06 - long * 0.45), Vector3(x * 1.02 - side * 0.004, -0.008, -0.06 - long * 0.82), Vector3(x - side * 0.007, -0.024, -0.06 - long)]), 0.0125, Blocks.material(rubber), 9), Vector3.ZERO])
+		pieces.append([Shapes.tube(PackedVector3Array([Vector3(x, 0.004, -0.055), Vector3(x * 1.08, 0.008, -0.06 - long * 0.45), Vector3(x * 1.02 - side * 0.004, -0.008, -0.06 - long * 0.82), Vector3(x - side * 0.007, -0.024, -0.06 - long)]), 0.0125, Blocks.material(rubber), 7), Vector3.ZERO])
 		pieces.append([Shapes.sphere(Vector3.ONE * 0.025, Blocks.material(rubber), 9), Vector3(x - side * 0.007, -0.024, -0.06 - long)])
-	pieces.append([Shapes.tube(PackedVector3Array([Vector3(-side * 0.036, -0.005, -0.01), Vector3(-side * 0.062, -0.012, -0.045), Vector3(-side * 0.06, -0.02, -0.08)]), 0.0145, Blocks.material(rubber), 9), Vector3.ZERO])
+	pieces.append([Shapes.tube(PackedVector3Array([Vector3(-side * 0.036, -0.005, -0.01), Vector3(-side * 0.062, -0.012, -0.045), Vector3(-side * 0.06, -0.02, -0.08)]), 0.0145, Blocks.material(rubber), 7), Vector3.ZERO])
 	pieces.append([Shapes.sphere(Vector3.ONE * 0.029, Blocks.material(rubber), 9), Vector3(-side * 0.06, -0.02, -0.08)])
 	part(Ironwork.join(pieces, "lab life glove %d" % i), Vector3.ZERO, hand)
 	return hand
@@ -157,7 +153,7 @@ func _on_pressed(event: InputEvent) -> void:
 
 func take_hold() -> void:
 	if Vector2(_hand.x - _object.position.x, _hand.z - _object.position.z).length() > 0.14 and _object.position.y < FLOOR + 0.06:
-		say("The gloves close on nothing.")
+		say("The gloves are not on the object.")
 		return
 	is_holding = true
 	_hand = _object.position + Vector3(0, 0.12, 0)
@@ -219,7 +215,7 @@ func _process(delta: float) -> void:
 func _open_up() -> void:
 	_open_for = 9.0
 	noise("lab_life_object_open", _object.position, -2.0, 1.0, 1.0)
-	say(TARGETS[times % TARGETS.size()][1], 7.0)
+	say("The object has opened.")
 	times += 1
 	fact("lab_life_object")
 
@@ -227,7 +223,7 @@ func _open_up() -> void:
 ## The row of small lights inside turns toward what it has in mind.
 func _point(delta: float) -> void:
 	var goal := global_position
-	match TARGETS[(times - 1) % TARGETS.size()][0]:
+	match TARGETS[(times - 1) % TARGETS.size()]:
 		"craft":
 			goal = global_position + Vector3(-28.0, 1.0, -11.0)
 		"nine":

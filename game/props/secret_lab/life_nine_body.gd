@@ -9,8 +9,8 @@ extends Node3D
 ## does the same sums here so that the eyes and fronds stay on.
 
 const HIGH := 0.46
-const RINGS := 26
-const SIDES := 36
+const RINGS := 21
+const SIDES := 30
 const SHELLS := 7
 ## Half the width at even heights from the ground to the crown.
 const OUTLINE: Array[float] = [0.175, 0.187, 0.193, 0.19, 0.179, 0.163, 0.149, 0.141, 0.14, 0.145, 0.148, 0.143, 0.128, 0.1, 0.06, 0.0]

@@ -22,8 +22,8 @@ func _ready() -> void:
 	rounded(Vector3(0.12, 0.018, 0.016), 0.006, Vector3(0, 0.01, 0.158), "#17130f r0.35", _tray)
 	_handle = handle("Put the dish in the tray", Vector3(0.42, 0.62, 0.36), Vector3(0, 0.36, 0.26), _use)
 	_handle.name = "Tray"
-	words("DINNER", 0.05, Vector3(0, 0.617, 0.0505), INK, "sign")
-	words("then a step back, please", 0.018, Vector3(0, 0.575, 0.0505), INK, "hand")
+	words("FEEDING", 0.045, Vector3(0, 0.617, 0.0505), INK, "sign")
+	words("STAND BACK 6 FEET", 0.018, Vector3(0, 0.575, 0.0505), INK, "sign_light")
 
 
 func dish() -> LabLifeDish:
@@ -34,10 +34,10 @@ func _use(player: Player) -> void:
 	var held := Hands.carried(self)
 	if held is LabLifeDish:
 		if _dish != null:
-			say("There is a dish in it already.")
+			say("There is already a dish in the tray.")
 			return
 		if (held as LabLifeDish).foods.is_empty():
-			say("An empty dish would only raise questions.")
+			say("The dish is empty.")
 			return
 		_dish = Hands.of(player).give() as LabLifeDish
 		_tray.add_child(_dish)
@@ -45,12 +45,12 @@ func _use(player: Player) -> void:
 		_slide(true)
 		return
 	if _dish == null:
-		say("Dinner goes in here. The bench by the wall is for making it.")
+		say("Food for Specimen 9 goes in this tray. It is prepared at the bench.")
 		return
 	if is_in:
 		var guest := nine()
 		if guest != null and guest.doing == LabLifeNine.Doing.EAT:
-			say("It is sitting on it. Give it a moment.")
+			say("Specimen 9 is still feeding.")
 			return
 		if guest != null:
 			guest.take_back()

@@ -47,7 +47,7 @@ func _show(now: bool) -> void:
 	is_on = now
 	_light.visible = now
 	_bulb.set_surface_override_material(0, Blocks.material("#ffdca0 g4" if now else "#efe8d4 r0.4"))
-	_handle.prompt = "Turn off the sun" if now else "Turn on the sun"
+	_handle.prompt = "Turn off the sun lamp" if now else "Turn on the sun lamp"
 	if nine() != null:
 		nine().sun_is_on = now
 

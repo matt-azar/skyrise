@@ -28,9 +28,26 @@ func ball(radius: float, at: Vector3, material: String, parent: Node3D = self) -
 	return part(Shapes.sphere(Vector3.ONE * radius * 2.0, Blocks.material(material), 8 if radius < 0.013 else (12 if radius < 0.03 else 18)), at, parent)
 
 
+func cylinder(radius: float, height: float, at: Vector3, material: String, parent: Node3D = self) -> MeshInstance3D:
+	var mesh := Blocks.cylinder_mesh(Vector3(radius * 2, height, radius * 2), material)
+	mesh.radial_segments = 8 if radius < 0.013 else (14 if radius < 0.05 else 24)
+	return part(mesh, at, parent)
+
+
+func lathe(outline: Array[Vector2], at: Vector3, material: String, parent: Node3D = self) -> MeshInstance3D:
+	var wide := 0.0
+	for point: Vector2 in outline:
+		wide = maxf(wide, point.x)
+	return part(Shapes.lathe(PackedVector2Array(outline), Blocks.material(material), 10 if wide < 0.025 else (14 if wide < 0.05 else (18 if wide < 0.1 else 24))), at, parent)
+
+
+func tube(path: Array[Vector3], radius: float, material: String, parent: Node3D = self) -> MeshInstance3D:
+	return part(Shapes.tube(PackedVector3Array(path), radius, Blocks.material(material), 6 if radius < 0.006 else 8), Vector3.ZERO, parent)
+
+
 ## Tiny edges are left sharp: rounding a box takes 25 times the triangles.
 func rounded(size: Vector3, radius: float, at: Vector3, material: String, parent: Node3D = self) -> MeshInstance3D:
-	return super(size, radius, at, material, parent) if radius > 0.006 else box(size, at, material, parent)
+	return super(size, radius, at, material, parent) if radius > 0.013 else box(size, at, material, parent)
 
 
 func say(text: String, seconds := 0.0) -> void:

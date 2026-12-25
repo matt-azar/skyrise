@@ -19,11 +19,10 @@ func _ready() -> void:
 		var tween := create_tween()
 		tween.tween_property(_button, ^"position:z", _button.position.z - 0.008, 0.06)
 		tween.tween_property(_button, ^"position:z", SOAP.z + 0.05, 0.2)
-		noise("lab_life_soap", SOAP, -10.0)
-		say("Smells of lemons, and very slightly of thunder."))
+		noise("lab_life_soap", SOAP, -10.0))
 	rounded(Vector3(0.28, 0.34, 0.13), 0.014, TOWELS + Vector3(0, 0.06, 0), "#e4dfcd r0.4")
 	box(Vector3(0.2, 0.012, 0.005), TOWELS + Vector3(0, -0.085, 0.064), "#26282a r0.6")
-	words("TOWELS\nOne is enough", 0.022, TOWELS + Vector3(0, 0.12, 0.0662), INK, "sign")
+	words("TOWELS", 0.022, TOWELS + Vector3(0, 0.12, 0.0662), INK, "sign")
 	_tongue = pivot(TOWELS + Vector3(0, -0.11, 0.045))
 	box(Vector3(0.17, 0.1, 0.0015), Vector3(0, -0.03, 0), "#cdb78c r0.95", _tongue)
 	handle("Pull a paper towel", Vector3(0.3, 0.4, 0.2), TOWELS, func(player: Player) -> void:
@@ -36,7 +35,6 @@ func _ready() -> void:
 		held.add_child(sheet)
 		held.on_use = func(by: Player) -> void:
 			Sounds.play(by.camera, "paper_crumple", Vector3.ZERO, -14.0)
-			Captions.say(by, "Dry. It was good of them to ask.")
 			sheet.mesh = Shapes.sphere(Vector3(0.05, 0.045, 0.05), Blocks.material("#cdb78c r0.95"), 7)
 			held.title = "Used towel"
 			held.verb = ""

@@ -1,6 +1,6 @@
 class_name LabLifeScale
 extends LabLife
-## The scale and height chart kept for a visitor. Stepping on weighs you. Lowering
+## The scale and height chart for staff and for Specimen 9. Stepping on weighs you. Lowering
 ## the rod measures you and leaves a pencil mark beside the older ones. The origin
 ## is on the floor by the wall, the scale faces +Z and the chart is on its left.
 
@@ -9,7 +9,7 @@ const BEAM := Vector3(0.0, 1.46, 0.16)
 const CHART := Vector3(-0.44, 0.0, 0.034)
 const WIDE := 0.32
 ## Marks from before: height in meters, and what is written beside them.
-const EARLIER: Array[Array] = [[0.97, "Oct '49. Sat down?"], [2.31, "June '51. Hat?"], [1.62, "Apr '55"], [1.795, "Jan '60. Settling."]]
+const EARLIER: Array[Array] = [[0.53, "No. 9, Mar '59"], [0.56, "No. 9, Nov '62"], [1.62, "Okafor"], [1.86, "Dell"]]
 
 ## Heights measured on this chart, one for each time.
 var marks: Array[float] = []
@@ -42,9 +42,9 @@ func _ready() -> void:
 		if _is_on:
 			_weigh()
 		else:
-			say("Nobody on it. It reads seven ounces.")).name = "Beam"
-	# The chart: feet and inches, twice as far up as people need
-	for inch: int in range(24, 97):
+			say("The scale reads zero.")).name = "Beam"
+	# The chart: feet and inches, low enough for Specimen 9
+	for inch: int in range(18, 85):
 		var y := inch * 0.0254
 		var is_foot := inch % 12 == 0
 		box(Vector3(0.09 if is_foot else (0.05 if inch % 6 == 0 else 0.025), 0.0035 if is_foot else 0.002, 0.0006), CHART + Vector3(-WIDE / 2.0 + (0.055 if is_foot else (0.035 if inch % 6 == 0 else 0.0225)), y, 0.0004), "#33404e r0.8")
@@ -62,13 +62,13 @@ func capture() -> Variant:
 
 func restore(state: Variant) -> void:
 	marks.assign((state as Array).map(func(tall: Variant) -> float: return float(tall)))
-	if not marks.is_empty(): # Only the latest three are left. Someone keeps it tidy.
+	if not marks.is_empty(): # Only the latest three, or the chart fills up.
 		for i: int in range(maxi(marks.size() - 3, 0), marks.size()):
 			_mark(marks[i], _label(i), Color("26304a"))
 
 
 func _label(i: int) -> String:
-	return "Nov '62, no. %d" % (i + 1)
+	return "No. %d" % (i + 1)
 
 
 func _mark(tall: float, text: String, color: Color) -> Node3D:
@@ -102,9 +102,9 @@ func _weigh() -> void:
 	var tween := create_tween()
 	tween.tween_property(_beam, ^"rotation:z", -0.05, 0.3).set_trans(Tween.TRANS_SINE)
 	tween.tween_property(_slide, ^"position:x", 0.1, 0.5)
-	tween.tween_property(_slide, ^"position:x", -0.186, 0.9)
+	tween.tween_property(_slide, ^"position:x", 0.04, 0.9)
 	tween.parallel().tween_property(_beam, ^"rotation:z", 0.0, 1.4).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-	tween.tween_callback(func() -> void: say("Seven ounces. The scale was checked upstairs this morning.", 5.0))
+	tween.tween_callback(func() -> void: say("The scale reads 158 pounds."))
 
 
 func _measure(player: Player) -> void:
@@ -122,9 +122,7 @@ func _measure(player: Player) -> void:
 		sound("lab_life_pencil", CHART + Vector3(0, tall, 0), -8.0)
 		_mark(tall, _label(marks.size() - 1), Color("26304a"))
 		var inches := roundi(tall / 0.0254)
-		var words_ := "%d feet %d. There is a new mark on the chart." % [floori(inches / 12.0), inches % 12]
-		if marks.size() > 1 and absf(marks[-1] - marks[-2]) > 0.2:
-			words_ = "%d feet %d. That is not what it said before." % [floori(inches / 12.0), inches % 12]
+		var words_ := "%d feet %d inches. The height is marked on the chart." % [floori(inches / 12.0), inches % 12]
 		say(words_, 5.0))
 	tween.tween_interval(1.2)
 	tween.tween_property(_rod, ^"position:y", 2.12, 0.7).set_trans(Tween.TRANS_SINE)

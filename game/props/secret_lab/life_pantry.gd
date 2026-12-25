@@ -12,8 +12,8 @@ var _handles: Dictionary[String, Interactable] = {}
 
 
 func _ready() -> void:
-	words("9'S SHELVES", 0.042, Vector3(0, 1.94, 0.1745), INK, "sign")
-	words("Please try things.", 0.024, Vector3(0, 1.893, 0.1745), INK, "hand")
+	words("SPECIMEN 9: FOOD", 0.038, Vector3(0, 1.94, 0.1745), INK, "sign")
+	words("Enter every trial on the board.", 0.02, Vector3(0, 1.893, 0.1745), INK, "typed")
 	var ids := LabLifeFood.FOODS.keys()
 	for i: int in ids.size():
 		var id: String = ids[i]

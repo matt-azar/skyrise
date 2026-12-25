@@ -34,10 +34,10 @@ const TENT := 0.8
 const SIZE := 0.24
 const NOTES: Array[int] = [0, 2, 4, 7, 9, 12]
 const GIFTS: Array[Array] = [
-	["Button", "A brass button. The colonel has been one short since 1953."],
-	["Teaspoon", "A canteen teaspoon, licked very clean. No, sat on very clean."],
-	["Luggage tag", "A luggage tag. On the back, in pencil: HOME, with a question mark."],
-	["Paper clip", "A paper clip, bent. If you hold it right, it is a small portrait of you."],
+	["Button", "A brass uniform button."],
+	["Teaspoon", "A canteen teaspoon."],
+	["Luggage tag", "A blank luggage tag."],
+	["Paper clip", "A bent paper clip."],
 ]
 const AWAKE := 60.0
 
@@ -295,7 +295,6 @@ func _copy(delta: float, player: Player) -> void:
 		_is_copying = true
 		copied += 1
 		noise_from_body("lab_life_nine_chirp", -12.0)
-		tell_once("copy", "It crouched when you did.")
 	elif _is_copying and (_crouched_for == 0.0 or not is_free):
 		_is_copying = false
 		if is_free:
@@ -326,7 +325,6 @@ func _decide() -> void:
 	match doing:
 		Doing.PEEK:
 			if _since > 5.0 and _calm > 5.0:
-				tell_once("out", "Specimen 9 has come out to look at you.")
 				noise_from_body("lab_life_nine_ask", -9.0)
 				_begin(Doing.WATCH)
 		Doing.WATCH:
@@ -359,8 +357,6 @@ func _greet() -> void:
 	flash(3)
 	_hop = 0.0
 	if visits > 1:
-		if tell_once("again", "It knows you."):
-			pass
 		if knows_song:
 			after(1.8, func() -> void: _sing(song))
 
@@ -384,7 +380,7 @@ func _mind_dish() -> void:
 	var shy := lerpf(1.7, 0.0, clampf(trust / 0.5, 0.0, 1.0)) * (0.5 if _is_crouching(visitor()) else 1.0)
 	if from_dish < shy:
 		if _since > 2.0:
-			tell_once("step_back", "It would like the dish. It would also like you a little farther away.")
+			tell_once("step_back", "Specimen 9 will not come to the dish while you are this close.")
 		return
 	_begin(Doing.SNIFF)
 
@@ -466,8 +462,6 @@ func _act(delta: float) -> void:
 				_face(at + Vector2(0.4, 1.0), delta)
 				body.shy(0.0)
 				body.want_all({&"tall": 0.6, &"sag": 0.42, &"lids": 0.7, &"glow": 0.8, &"spread": 0.9, &"tail": 0.3})
-				if _since > 6.0:
-					tell_once("sun", "It is lying in the sun. The sun has a cord.")
 		Doing.SLEEP:
 			if is_there:
 				_face(at + Vector2(-1.0, -0.6), delta)
@@ -495,7 +489,6 @@ func _act(delta: float) -> void:
 				body.kick(&"flash", 10.0)
 			body.shy(0.0)
 			body.want_all({&"lean_z": 0.3, &"glow": 0.9, &"wag": 1.0})
-			tell_once("light", "It answers the light with its own.")
 		Doing.FOLLOW:
 			if is_there:
 				_face(_player_at, delta)
@@ -572,14 +565,13 @@ func _sniff(delta: float, is_there: bool) -> void:
 ## What a careful observer would write down about a dish it did not eat.
 static func remark(judged: Dictionary, is_empty := false) -> String:
 	if is_empty:
-		return "It looks into the dish, and then at you."
+		return "The dish is empty."
 	if not judged.smell:
-		return "It smelled that from there. It pushed the dish an inch away, politely."
+		return "Specimen 9 refused the dish because of the smell."
 	var words := PackedStringArray()
-	words.append("It likes the color." if judged.color else "It does not care for the color.")
-	words.append("It listened, and was pleased." if judged.noise else "It listened to the food and heard nothing.")
-	if not judged.warmth:
-		words.append("It is too cold.")
+	words.append("Color: accepted." if judged.color else "Color: refused.")
+	words.append("Sound: accepted." if judged.noise else "Sound: none.")
+	words.append("Heat: accepted." if judged.warmth else "Heat: too cold.")
 	return " ".join(words)
 
 
@@ -614,8 +606,6 @@ func _eat(delta: float) -> void:
 	SecretLab.stamp(self, "life")
 	fact("lab_life_fed")
 	calmed.emit()
-	if meals > 1:
-		say("Clean dish. It looks at you, and then at the dish, and then at you.", 5.0)
 	if gifts < GIFTS.size() and _gift == null:
 		after(3.4, func() -> void:
 			if doing in [Doing.WATCH, Doing.WANDER, Doing.BALL, Doing.MIRROR, Doing.FOLLOW, Doing.BASK]:
@@ -657,7 +647,7 @@ func _bring_gift(delta: float, is_there: bool) -> void:
 		var words_ := String(GIFTS[gifts][0]).to_lower()
 		handle("Take the " + words_, Vector3(0.2, 0.2, 0.2), Vector3(0, 0.06, 0), _take_gift, _gift)
 		noise_from_body("lab_life_nine_ask", -7.0)
-		say("It has brought you something, and put it down where you can reach.", 5.0)
+		say("Specimen 9 has put something on the floor.", 5.0)
 		_begin(Doing.WATCH)
 
 
@@ -711,8 +701,6 @@ func _play_ball(delta: float) -> void:
 			ball_.push((to - ball_.at).normalized() * randf_range(1.0, 1.9))
 			body.kick(&"lean_z", 6.0)
 			noise_from_body("lab_life_nine_chirp", -11.0)
-			if to == _player_at:
-				tell_once("ball", "It rolled the ball to you.")
 	elif _path.is_empty() or _path[-1].distance_to(ball_.at) > 0.5:
 		_go(ball_.at + (at - ball_.at).normalized() * 0.3)
 
@@ -724,7 +712,7 @@ func _startle() -> void:
 	body.kick(&"tall", -4.0)
 	_calm = 0.0
 	_begin(Doing.HIDE)
-	tell_once("hide", "Something went into the tent. It may come out if you keep still, or make yourself small.")
+	tell_once("hide", "Specimen 9 has gone into its tent. Stand still, or crouch, and it will come out.")
 
 
 # Walking
@@ -865,11 +853,9 @@ func _listen(delta: float) -> void:
 	var is_same := _heard_notes == song
 	if is_same and not knows_song:
 		knows_song = true
-		say("It has learned your tune.", 4.0)
 	elif not is_same and not (knows_song and _heard_notes.size() < 3):
 		song = _heard_notes.duplicate()
 		knows_song = false
-		tell_once("sing", "It sang that back. Play it the same way again, and it may keep it.")
 	trust = minf(trust + 0.04, maxf(trust, 0.55))
 	var reply := _heard_notes.duplicate()
 	if knows_song: # And adds one of its own.
@@ -887,22 +873,20 @@ func _sing(notes: Array[int]) -> void:
 
 func _on_touched(player: Player) -> void:
 	if Hands.has(self, "dish"):
-		say("It would like that at the hatch, please, where it can look at it first.")
+		say("Food for Specimen 9 goes through the hatch.")
 		return
 	if trust < 0.5 or doing in [Doing.HIDE, Doing.PEEK]:
-		say("It draws back a little. Not yet.")
 		_startle()
 		return
 	if doing in [Doing.EAT, Doing.GIVE]:
 		return
 	if doing == Doing.SLEEP:
-		say("Asleep. It leans into your hand without waking.")
+		noise_from_body("lab_life_nine_coo", -14.0)
 		return
 	_begin(Doing.TOUCH)
 	trust = minf(trust + 0.03, 1.0)
 	noise_from_body("lab_life_nine_coo", -6.0)
-	if not tell_once("touch", "Two fronds go over your hand, slowly, counting the fingers."):
-		body.kick(&"flash", 7.0)
+	body.kick(&"flash", 7.0)
 	_face_player(player)
 
 

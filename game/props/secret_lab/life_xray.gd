@@ -7,14 +7,14 @@ const CLIPS: Array[Vector3] = [Vector3(-0.42, 1.52, 0.115), Vector3(0.0, 1.52, 0
 const SIZE := Vector2(0.36, 0.45)
 const RACK := Vector3(-0.525, 0.86, 0.13)
 const FILMS: Array[Array] = [
-	["lunch", "One sandwich, one apple, one flask. Dell says the apple was a plant."],
-	["box", "A box, and what is in it, and what is in that."],
-	["Specimen 9", "Asleep. No bones at all. Three buttons, so that is where they went."],
-	["hand", "Sgt. Dell's hand. It was easier to X-ray both."],
-	["suitcase", "Found packed by the elevator in 1956. Nobody had packed it."],
-	["pear", "An ordinary canteen pear. We ate the rest of that crate very slowly."],
-	["seed", "Packet 4. It is looking for the way out. We gave it a pot."],
-	["empty box", "Checked. Empty. Do stand back a little, though."],
+	["lunch box", "Sgt. Dell's lunch box, used to set the exposure."],
+	["box", "Box found in the Article. It has not been opened."],
+	["Specimen 9", "Specimen 9 at rest. It has no skeleton. There are three buttons inside it."],
+	["hand", "Hand of Sgt. Dell, holding a doughnut."],
+	["suitcase", "Suitcase, unclaimed. Found by the elevator in 1956."],
+	["pear", "Canteen pear, for comparison."],
+	["seed", "Seed from packet 4."],
+	["empty box", "Empty box, for comparison."],
 ]
 
 var hung: Array[int] = [-1, -1, -1]

@@ -1,17 +1,17 @@
 class_name LabLifeRecord
 extends LabLife
 ## The blackboard over the bench, where every dish and what Specimen 9 made of it
-## are written up. Nobody is ever seen writing on it.
+## are written up. A new line appears after each trial.
 
 const ROWS := 7
-const COLUMNS: Array[Array] = [["Dish", -0.6, ""], ["Color", 0.17, "color"], ["Noise", 0.32, "noise"], ["Warmth", 0.48, "warmth"], ["Smell", 0.63, "smell"]]
+const COLUMNS: Array[Array] = [["Dish", -0.6, ""], ["Color", 0.17, "color"], ["Sound", 0.32, "noise"], ["Heat", 0.48, "warmth"], ["Odor", 0.63, "smell"]]
 const CHALK := Color("dfe3dc")
 
 var _cells: Array[Label3D] = []
 
 
 func _ready() -> void:
-	var title := words("What 9 makes of its dinner", 0.052, Vector3(0, 0.335, 0.021), CHALK, "hand")
+	var title := words("Feeding trials, Specimen 9", 0.052, Vector3(0, 0.335, 0.021), CHALK, "hand")
 	title.shaded = false
 	for i: int in COLUMNS.size():
 		var head := words(COLUMNS[i][0], 0.031, Vector3(COLUMNS[i][1], 0.262, 0.021), Color("e8d59a"), "hand")

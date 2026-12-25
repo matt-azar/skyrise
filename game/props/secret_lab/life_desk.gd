@@ -5,11 +5,11 @@ extends LabLife
 
 const LAMP := Vector3(-0.56, 0.76, -0.16)
 const MACHINE := Vector3(0.45, 0.76, -0.12)
-const LETTERS := 4
+const LETTERS := 2
 const DRAWERS: Array[Array] = [
-	["Pencils, all sharpened, all yellow. Something has been patting them.", 0.62],
-	["Forty postcards in a rubber band. The Catskills one is worn at the corners.", 0.43],
-	["A knitted hood with two long holes in the top. Unfinished. There is time.", 0.22],
+	["Yellow pencils, for the color trials.", 0.62],
+	["Postcards, numbered 1 to 40. Number 22 is worn at the corners.", 0.43],
+	["A knitted hood with two holes in the top. It is unfinished.", 0.22],
 ]
 
 var is_lit := true
@@ -57,7 +57,7 @@ func _ready() -> void:
 			_voice.quiet()
 			set_process(false)
 			return
-		_voice.speak("lab_life/letter_%d" % (_next + 1))
+		_voice.speak("lab_life/note_%d" % (_next + 1))
 		_next = (_next + 1) % LETTERS
 		set_process(true)).name = "Machine"
 	for i: int in DRAWERS.size():

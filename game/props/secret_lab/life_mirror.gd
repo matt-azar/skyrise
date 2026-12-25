@@ -13,9 +13,6 @@ func _ready() -> void:
 	quad.size = Vector2(0.56, 0.92)
 	quad.material = _paint
 	part(quad, MIDDLE)
-	handle("Look in the mirror", Vector3(0.6, 0.95, 0.08), MIDDLE, func(_player: Player) -> void:
-		noise("lab_life_glass_tap", MIDDLE, -20.0, 0.7)
-		say("Moss, a tent, the lamp. It takes you a moment to notice what is missing."))
 	every(0.5, func() -> void: set_process(away() < 7.0))
 
 

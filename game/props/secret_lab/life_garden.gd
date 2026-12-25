@@ -11,10 +11,10 @@ const LOOK := 0.4 # Seconds between looks.
 const PATIENCE := 3.0 # Seconds unwatched for the next stage.
 const PACKETS := Vector3(-1.2, 1.42, -0.27)
 const CAN := Vector3(1.38, TOP, 0.1)
-const NAMES: Array[String] = ["sunflower", "sweet pea", "something from the ramp", "something from the seat"]
+const NAMES: Array[String] = ["sunflower", "sweet pea", "unidentified plant, ramp", "unidentified plant, seat"]
 const GROWN: Array[String] = [
-	"A sunflower. It has decided that you are the sun.", "Sweet pea. It climbs toward whoever is nearest.",
-	"Seven petals, seven leaves, seven of everything.", "Three dark seeds in the middle, close together. It was facing the other way.",
+	"The sunflower is fully grown.", "The sweet pea is fully grown.",
+	"The plant has seven petals and seven leaves.", "The plant is fully grown. It has three seeds.",
 ]
 
 ## For each pot: [kind of seed or -1, stage, how wet from 0 to 1, which way it faces].
@@ -25,7 +25,6 @@ var _soil: Array[MeshInstance3D] = []
 var _handles: Array[Interactable] = []
 var _unseen: Array[float] = []
 var _can: Node3D
-var _noticed := false
 var _stream: GPUParticles3D
 
 static var _grown: Dictionary[int, ArrayMesh] = {}
@@ -65,8 +64,8 @@ static func _pot_mesh() -> ArrayMesh:
 	const KEY := "lab life pot"
 	if Ironwork.has(KEY):
 		return Ironwork.kept(KEY)
-	return Ironwork.join([[Ironwork.spun([Vector2(0, 0.004), Vector2(0.062, 0), Vector2(0.066, 0.004), Vector2(0.085, 0.11), Vector2(0.094, 0.112), Vector2(0.096, 0.14), Vector2(0.09, 0.143), Vector2(0.086, 0.13)], "#a8644a r0.9", 22), Vector3.ZERO],
-			[Ironwork.spun([Vector2(0, 0), Vector2(0.09, 0), Vector2(0.104, 0.014), Vector2(0.1, 0.015), Vector2(0.088, 0.004), Vector2(0, 0.004)], "#a8644a r0.9", 22), Vector3.ZERO],
+	return Ironwork.join([[Ironwork.spun([Vector2(0, 0.004), Vector2(0.062, 0), Vector2(0.066, 0.004), Vector2(0.085, 0.11), Vector2(0.094, 0.112), Vector2(0.096, 0.14), Vector2(0.09, 0.143), Vector2(0.086, 0.13)], "#a8644a r0.9", 16), Vector3.ZERO],
+			[Ironwork.spun([Vector2(0, 0), Vector2(0.09, 0), Vector2(0.104, 0.014), Vector2(0.1, 0.015), Vector2(0.088, 0.004), Vector2(0, 0.004)], "#a8644a r0.9", 16), Vector3.ZERO],
 			[Ironwork.box(Vector3(0.05, 0.035, 0.002), 0.0, "#e6dfc9 r0.9"), Transform3D(Basis(Vector3.RIGHT, -0.18), Vector3(0, 0.07, 0.081))]], KEY)
 
 
@@ -82,12 +81,11 @@ static func _can_mesh() -> ArrayMesh:
 
 
 func capture() -> Variant:
-	return {"pots": pots, "noticed": _noticed}
+	return {"pots": pots}
 
 
 func restore(state: Variant) -> void:
 	var saved: Array = (state as Dictionary).get("pots", [])
-	_noticed = bool((state as Dictionary).get("noticed", false))
 	for i: int in mini(saved.size(), POTS):
 		pots[i] = [int(saved[i][0]), mini(int(saved[i][1]) + (1 if int(saved[i][0]) >= 0 and float(saved[i][2]) > 0.0 else 0), STAGES - 1), float(saved[i][2]), float(saved[i][3])]
 		_draw(i)
@@ -124,12 +122,12 @@ func _use(player: Player, i: int) -> void:
 	var pot := pots[i]
 	if held != null and String(held.id).begins_with("seeds:"):
 		if int(pot[0]) >= 0:
-			say("There is something in there already. It would mind.")
+			say("This pot is already planted.")
 			return
 		pots[i] = [int(held.data["kind"]), 0, pot[2], 0.0]
 		_unseen[i] = 0.0
 		noise("lab_life_dig", _pot_at(i), -7.0)
-		say("One seed of %s. Water it, and then don't stare." % NAMES[int(held.data["kind"])], 4.0)
+		say("The seed is planted. It needs water.", 4.0)
 	elif Hands.has(self, "lab_life_can"):
 		pot[2] = 1.0
 		noise("lab_life_pour_wet", _pot_at(i), -6.0, 1.2)
@@ -137,14 +135,14 @@ func _use(player: Player, i: int) -> void:
 		_stream.emitting = true
 		after(0.9, func() -> void: _stream.emitting = false)
 	elif int(pot[0]) < 0:
-		say("Earth, and nothing in it. The seeds are at the back of the bench.")
+		say("The pot is empty. The seeds are on the wall behind the bench.")
 		return
 	elif int(pot[1]) >= STAGES - 1:
 		say(GROWN[int(pot[0])], 5.0)
 	elif float(pot[2]) <= 0.0:
-		say("Dry. It is waiting for water.")
+		say("The soil is dry.")
 	else:
-		say("It is not going to do it while you watch.")
+		say("The soil is wet. Nothing has changed yet.")
 	_draw(i)
 
 
@@ -158,9 +156,6 @@ func _look_away() -> void:
 			continue
 		if is_seen(_pot_at(i) + Vector3(0, 0.2, 0)):
 			_unseen[i] = 0.0
-			if _noticed == false and int(pot[1]) >= 2 and away() < 2.4 and float(pot[3]) != 0.0 and float(pot[2]) > 0.0:
-				_noticed = true
-				say("It was facing the wall before.", 4.0)
 			continue
 		_unseen[i] += LOOK
 		if _unseen[i] < 1.0:
@@ -182,13 +177,13 @@ func _draw(i: int) -> void:
 	_plants[i].rotation.y = float(pot[3])
 	_soil[i].set_surface_override_material(0, Blocks.material("#2c1e15 r0.7" if float(pot[2]) > 0.0 else "#5a4433 r1.0"))
 	var held_seeds := int(pot[0]) < 0
-	_handles[i].prompt = "Plant pot %d" % (i + 1) if held_seeds else NAMES[int(pot[0])].capitalize().replace("The", "the").replace("From", "from")
+	_handles[i].prompt = "Plant pot %d" % (i + 1) if held_seeds else "Look at the " + NAMES[int(pot[0])]
 	if held_seeds or int(pot[1]) == 0:
 		if not held_seeds:
 			_handles[i].prompt = "Look at pot %d" % (i + 1)
 			part(Shapes.sphere(Vector3(0.05, 0.016, 0.05), Blocks.material("#3a281c r1.0"), 10), Vector3.ZERO, _plants[i])
 		return
-	_handles[i].prompt = "Look at the " + NAMES[int(pot[0])].trim_prefix("something ").replace("from the", "plant from the")
+	_handles[i].prompt = "Look at the " + NAMES[int(pot[0])]
 	part(grown(int(pot[0]), int(pot[1])), Vector3.ZERO, _plants[i])
 
 
