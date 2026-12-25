@@ -22,35 +22,36 @@ vec3 flight(vec4 mine, float many, float key, float t) {
 }
 
 void vertex() {
-	// INSTANCE_CUSTOM: whorl, turn, u, phase. COLOR: seed, many / 32, size / 8.
+	// INSTANCE_CUSTOM: whorl, turn, u, phase. COLOR: seed, many / 64, size / 8.
 	vec4 mine = INSTANCE_CUSTOM;
 	seed = COLOR.r;
 	float t = fract(TIME * (0.018 + 0.014 * seed) + mine.w);
-	vec3 here = flight(mine, COLOR.g * 32.0, seed, t);
-	vec3 next = flight(mine, COLOR.g * 32.0, seed, t + 0.004);
+	vec3 here = flight(mine, COLOR.g * 64.0, seed, t);
+	vec3 next = flight(mine, COLOR.g * 64.0, seed, t + 0.004);
 	vec3 eye = CAMERA_POSITION_WORLD - vec3(0.0, ground, 0.0);
 	vec3 to_eye = normalize(eye - here);
 	vec3 way = next - here;
-	way = normalize(way - to_eye * dot(way, to_eye) + 0.0001);
-	vec3 side = cross(to_eye, way); // The picture flies to its right.
-	side *= side.y < 0.0 ? -1.0 : 1.0;
+	// Upright, and leaning the way they fly.
+	vec3 up = vec3(0.0, 1.0, 0.0) + 0.7 * normalize(way + 0.0001);
+	up = normalize(up - to_eye * dot(up, to_eye));
+	vec3 side = cross(up, to_eye);
 	float beat = 1.0 + 0.09 * sin(TIME * 5.0 + seed * 70.0);
-	at = here + (way * VERTEX.x + side * VERTEX.y * beat) * COLOR.b * 8.0;
+	at = here + (side * VERTEX.x * beat + up * VERTEX.y) * COLOR.b * 8.0;
 	lit = smoothstep(0.25, 0.9, opened) * day;
 	VERTEX = at;
-	UV = (vec2(3.0, 1.0) + vec2(1.0 - UV.x, UV.y)) / vec2(4.0, 2.0); // In the picture they fly to the left.
+	UV = (vec2(seed < 0.5 ? 0.0 : 1.0, 1.0) + UV) / vec2(4.0, 2.0);
 }
 
 void fragment() {
 	vec4 seen = texture(pictures, UV);
-	if (seen.a < 0.4 || lit < 0.02 + dice(floor(FRAGCOORD.xy)) * 0.9 || is_through(at, CAMERA_POSITION_WORLD - vec3(0.0, ground, 0.0))) {
+	if (seen.a < 0.3 || lit < 0.02 + dice(floor(FRAGCOORD.xy)) * 0.9 || is_through(at, CAMERA_POSITION_WORLD - vec3(0.0, ground, 0.0))) {
 		discard;
 	}
 	float wing = step(0.5, seen.b);
 	float open_ = clamp((seen.b - wing * 0.5) * 2.05, 0.0, 1.0);
-	vec3 n = vec3((seen.rg * 2.0 - 1.0) * vec2(-1.0, 1.0), 0.0);
+	vec3 n = vec3((seen.rg * 2.0 - 1.0) , 0.0);
 	n.z = sqrt(max(1.0 - dot(n.xy, n.xy), 0.0));
 	float turned = dot(n, normalize(vec3(0.3, 0.75, 0.5))) * 0.5 + 0.5;
 	float l = turned * mix(0.3, 1.05, open_);
-	ALBEDO = mix(heaven(l * 1.05), mix(vec3(0.3, 0.1, 0.03), vec3(2.6, 1.55, 0.5), l * l), wing);
+	ALBEDO = mix(heaven(0.5 + 0.5 * l), mix(vec3(0.62, 0.3, 0.1), vec3(3.0, 2.1, 0.95), l), wing);
 }

@@ -10,7 +10,7 @@ varying vec3 at;
 
 void vertex() {
 	float s = UV.y;
-	at = river_at(s) + river_side(s) * (UV.x - 0.5) * 7.4;
+	at = river_at(s) + river_side(s) * (UV.x - 0.5) * mix(11.0 + 16.0 * (1.0 - s), 7.4, bend);
 	at.y += 0.04 + 0.12 * sin(UV.x * 9.0 + s * 160.0 - TIME * 3.0) * (1.0 - bend * 0.8);
 	VERTEX = at;
 }
@@ -31,5 +31,5 @@ void fragment() {
 	color += vec3(1.4, 0.7, 0.2) * smoothstep(0.12, 0.0, abs(abs(x) - 0.42)) * 0.5;
 	float come = smoothstep(0.0, 0.05, flow * 1.06 - UV.y - 0.02 * stream);
 	ALBEDO = mix(LAPIS * 0.3, color, smoothstep(0.0, 0.4, glory));
-	ALPHA = edge * come * mix(1.0, 0.72, bend) * smoothstep(0.0, 0.25, glory);
+	ALPHA = edge * come * mix(smoothstep(1.0, 0.94, UV.y), 1.0, bend) * mix(1.0, 0.72, bend) * smoothstep(0.0, 0.25, glory);
 }

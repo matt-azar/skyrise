@@ -22,12 +22,9 @@ float wave(vec2 p) {
 vec3 mirrored(vec3 way) {
 	float up = asin(clamp(way.y, 0.0, 1.0));
 	float whorl = pow(clamp(up / 0.66, 0.0, 1.2), 0.95) * WHORLS - 0.35;
-	float which = floor(whorl);
-	float many = 8.0 + which;
-	float a = atan(way.x, -way.z) / 6.28318 * many + 0.5 * mod(which, 2.0);
-	float part = fract(whorl);
-	float petal = part + 0.45 * pow(abs(fract(a) - 0.5) * 2.0, 2.0);
-	float l = mix(0.28, 0.86, smoothstep(0.1, 0.95, petal)) * mix(0.6, 1.0, fract(a));
+	// Without hard edges: in moving water those would look like marble.
+	float a = atan(way.x, -way.z);
+	float l = 0.52 + 0.2 * sin(whorl * 6.28318 - 1.2) + 0.05 * sin(a * 26.0) * smoothstep(0.0, 0.3, up);
 	l = mix(l, 1.0, smoothstep(0.62, 1.0, up)) * mix(0.35, 1.0, glory);
 	return heaven(l);
 }
@@ -46,22 +43,22 @@ void fragment() {
 	float ripple = exp(-pow((r - swell) * 0.35, 2.0)) * step(0.01, swell);
 	vec2 out_ = (at.xz - MIDDLE.xz) / max(r, 0.01);
 	slope += out_ * sin((r - swell) * 3.0) * ripple * 0.5;
-	vec3 n = normalize(vec3(-slope.x * 0.09, 1.0, -slope.y * 0.09));
+	vec3 n = normalize(vec3(-slope.x * 0.055, 1.0, -slope.y * 0.055));
 	vec3 way = normalize(at - eye);
 	vec3 back = reflect(way, n);
 	float glance = pow(1.0 - clamp(dot(-way, n), 0.0, 1.0), 3.0);
 	// Light that stands in the water itself, in slow veils.
 	float veil = cloud(at.xz * 0.16 + slope * 0.4 + TIME * 0.03) * 0.6 + cloud(at.xz * 0.5 - TIME * 0.05) * 0.4;
 	float threads = smoothstep(0.08, 0.0, abs(cloud(at.xz * 0.8 + slope * 0.6 + TIME * 0.05) - 0.5));
-	vec3 depth = heaven(0.3 + 0.42 * veil + 0.12 * threads * calm + 0.22 * smoothstep(26.0, 0.0, r));
-	vec3 bright = mix(depth, mirrored(back), 0.32 + 0.6 * glance);
+	vec3 depth = heaven(0.12 + 0.34 * veil + 0.07 * threads * calm + 0.34 * smoothstep(20.0, 0.0, r));
+	vec3 bright = mix(depth, mirrored(back), 0.16 + 0.62 * glance);
 	vec3 to_heart = normalize(HEART - at);
 	bright += vec3(2.4, 1.9, 1.2) * pow(max(dot(back, to_heart), 0.0), 60.0);
 	// In the dark only the slopes shine, toward the point.
 	vec3 to_point = normalize(MIDDLE + vec3(0.0, 1.5, 0.0) - at);
-	float shine = pow(max(dot(back, to_point), 0.0), 90.0);
+	float shine = pow(max(dot(back, to_point), 0.0), 90.0) * step(pane.x, 0.0);
 	vec3 dark = vec3(1.0, 0.86, 0.62) * (shine * 0.8 + ripple * 0.5) + LAPIS * 0.25 * glance;
 	vec3 fires = vec3(1.0, 0.45, 0.12) * crown * pow(max(dot(back, vec3(0.0, 0.8, 0.0)), 0.0), 3.0) * 0.12;
 	ALBEDO = mix(dark + fires, bright, day);
-	ALPHA = mix(clamp(0.16 + glance * 0.5 + shine, 0.0, 0.85), 1.0, day);
+	ALPHA = pane.x > 0.0 ? 1.0 : mix(clamp(0.16 + glance * 0.5 + shine, 0.0, 0.85), 1.0, day);
 }

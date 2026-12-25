@@ -14,11 +14,11 @@ varying flat float lit;
 varying flat int kind;
 
 void vertex() {
-	// INSTANCE_CUSTOM: whorl, turn of the petal, u, v. COLOR: kind / 8, seed, size / 8, many / 32.
+	// INSTANCE_CUSTOM: whorl, turn of the petal, u, v. COLOR: kind / 8, seed, size / 8, many / 64.
 	vec4 where = INSTANCE_CUSTOM;
 	mine = COLOR;
 	kind = int(COLOR.r * 8.0 + 0.5);
-	at = petal_at(where.x, where.y, COLOR.a * 32.0, where.z, where.w);
+	at = petal_at(where.x, where.y, COLOR.a * 64.0, where.z, where.w);
 	vec3 eye = CAMERA_POSITION_WORLD - vec3(0.0, ground, 0.0);
 	vec3 way = eye - at;
 	side = normalize(vec3(way.z, 0.0, -way.x));
@@ -52,7 +52,7 @@ void fragment() {
 	vec3 light = normalize(vec3(dot(way, side), way.y, dot(way, out_) * sign(dot(out_, CAMERA_POSITION_WORLD - vec3(0.0, ground, 0.0) - at))));
 	float turned = dot(n, normalize(light + vec3(0.25, 0.1, 0.0))) * 0.5 + 0.5;
 	float l = (0.12 + 0.98 * turned * turned) * mix(0.25, 1.0, open_) * mix(0.82, 1.14, mine.g);
-	vec3 color = heaven(l * 1.02);
+	vec3 color = heaven(l * 0.9);
 	// Most are in white. Some have a robe that keeps a little gold, rose or blue.
 	float hue = fract(mine.g * 13.0);
 	vec3 dye = hue < 0.62 ? vec3(1.0) : hue < 0.76 ? vec3(1.0, 0.82, 0.55) : hue < 0.88 ? vec3(1.0, 0.76, 0.72) : vec3(0.7, 0.82, 1.1);
@@ -60,7 +60,7 @@ void fragment() {
 	vec3 gold = mix(vec3(0.75, 0.42, 0.1), vec3(2.6, 1.8, 0.8), smoothstep(0.35, 1.0, 1.0 - abs(round_ - 0.06) * 12.0)) * (0.75 + 0.25 * sin(atan(cell.y - head.y, cell.x - head.x) * 18.0));
 	color = mix(gold, color, smoothstep(0.35, 0.65, seen.a));
 	float far = distance(CAMERA_POSITION_WORLD - vec3(0.0, ground, 0.0), at);
-	color = mix(color, vec3(1.25, 1.12, 0.95), (1.0 - exp(-max(far - 35.0, 0.0) * 0.0032)) * 0.5);
+	color = mix(color, vec3(1.25, 1.12, 0.95), (1.0 - exp(-max(far - 35.0, 0.0) * 0.0032)) * 0.28);
 	vec3 night = LAPIS * (0.2 + 0.7 * turned) * open_;
 	ALBEDO = mix(night, color, lit);
 }

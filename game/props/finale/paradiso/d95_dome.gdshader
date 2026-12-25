@@ -43,16 +43,16 @@ void fragment() {
 	float around = atan(dot(way, up), dot(way, side));
 	float rays = cloud(vec2(around * 38.0, near * 0.7)) * 0.5 + cloud(vec2(around * 110.0, near * 1.5 + 4.0)) * 0.5;
 	// Rows of wings, each a small scallop, thinning out toward the middle.
-	float bank = near * 15.0 + 0.6 * cloud(vec2(around * 5.0, 2.0)) + TIME * 0.015;
+	float bank = near * 15.0 + TIME * 0.015;
 	float tier = floor(bank);
 	float cells = floor(12.0 + tier * 9.0);
 	float x = around / 6.28318 * cells + 0.5 * mod(tier, 2.0) + dice(vec2(tier, 1.0));
 	float bow = fract(bank) - 0.5 * pow(abs(fract(x) - 0.5) * 2.0, 2.0);
 	float quill = abs(fract((fract(x) - 0.5) * (5.0 + 3.0 * fract(bank))) - 0.5) * 2.0;
 	float wings = smoothstep(0.0, 0.5, bow) * (0.78 + 0.22 * quill) * (0.8 + 0.2 * dice(vec2(floor(x), tier)));
-	float l = 1.2 - near * 0.9 + (rays - 0.5) * 0.22;
+	float l = 1.15 - near * 1.05 + (rays - 0.5) * 0.22;
 	l = mix(l, l * (0.6 + 0.55 * wings), smoothstep(0.16, 0.45, near));
-	vec3 bright = heaven(clamp(l, 0.12, 1.2));
-	bright = mix(bright, vec3(1.3, 0.8, 0.3), smoothstep(0.9, 0.97, fract(bank)) * 0.25 * smoothstep(0.3, 0.6, near));
+	vec3 bright = heaven(clamp(l, 0.1, 1.2));
+	bright = mix(bright, vec3(1.3, 0.8, 0.3), 0.0 * smoothstep(0.3, 0.6, near));
 	ALBEDO = mix(dark, bright, day * step(-0.12, d.y) * smoothstep(-0.12, 0.02, d.y));
 }

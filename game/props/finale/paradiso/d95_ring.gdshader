@@ -13,8 +13,8 @@ varying flat vec4 mine;
 varying flat int kind;
 varying flat vec2 toward; // The way to the middle, in the picture.
 
-const vec3 HOT = vec3(1.0, 0.93, 0.78);
-const vec3 WARM = vec3(1.0, 0.56, 0.16);
+const vec3 HOT = vec3(1.0, 0.8, 0.46);
+const vec3 WARM = vec3(1.0, 0.48, 0.1);
 const vec3 LOW = vec3(0.78, 0.13, 0.05);
 
 vec3 ember(float ring) {
@@ -53,9 +53,9 @@ void fragment() {
 	float from_out = clamp(dot(n, normalize(vec3(0.6, 0.7, 0.3))), 0.0, 1.0);
 	vec3 own = ember(mine.x);
 	float lick = cloud(vec2(mine.y * 90.0 + UV.x * 9.0, UV.y * 5.0 - TIME * (0.5 + wake)));
-	vec3 color = mix(own * vec3(1.0, 0.9, 0.85), own * own + own * 0.35, wing * 0.65) * (0.05 + from_point * from_point * 1.5) * mix(0.12, 1.0, open_ * open_);
+	vec3 color = mix(own * vec3(1.0, 0.86, 0.72), own * own * 0.8 + own * 0.6, wing * 0.65) * (0.05 + from_point * from_point * 1.5) * mix(0.12, 1.0, open_ * open_);
 	color += LAPIS * 1.6 * from_out * open_;
-	color += own * smoothstep(0.45, 1.0, lick) * 0.55 * open_;
+	color += own * (smoothstep(0.4, 1.0, lick) * 0.9 + 0.5 * exp(-(1.0 - UV.y * 2.0 + floor(UV.y * 2.0)) * 3.0)) * open_;
 	color *= mix(0.75, 1.25, mine.y) * mix(1.0, 0.45, mine.x / 8.0 * (1.0 - wake));
 	ALBEDO = color * fire;
 }

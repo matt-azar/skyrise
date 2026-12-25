@@ -13,7 +13,7 @@ const HEART := Vector3(0, 34, 50) ## Where the light is once it has risen.
 const TOUCH := Vector3(0, 1.45, 50)
 const LEAN := 104.0 ## Degrees that the rings tip over, so that they look down at the seat.
 const WHORLS := 8
-const ROWS := 6
+const ROWS := 4
 const RINGS: Array[float] = [2.3, 3.9, 6.0, 8.6, 11.7, 15.4, 19.6, 24.4, 29.8]
 const SERAPHS: Array[float] = [0.95, 1.1, 1.3, 1.5, 1.8, 2.1, 2.4, 2.7, 3.0] ## How large they are in each ring.
 const RANKS: Array[int] = [1, 1, 1, 2, 2, 2, 2, 2, 2]
@@ -22,7 +22,7 @@ const HEADS: Array[Vector2] = [Vector2(0.499, 0.218), Vector2(0.492, 0.261), Vec
 	Vector2(0.501, 0.228), Vector2(0.5, 0.245), Vector2(0.503, 0.345), Vector2(0.308, 0.403)]
 const FLOWERS := 3400
 const SPARKS := 900
-const ANGELS := 620
+const ANGELS := 420
 
 var crown := Node3D.new() ## The rings and the point.
 var spin := PackedFloat32Array()
@@ -59,12 +59,12 @@ func prepare() -> void:
 		var whorl := dice.randi_range(0, WHORLS - 1)
 		var many := many_in(whorl)
 		_add(angels, Color(whorl, turn_of(whorl, dice.randi_range(0, many - 1)), dice.randf_range(-0.7, 0.7), dice.randf()),
-				Color(dice.randf(), many / 32.0, dice.randf_range(2.2, 3.6) / 8.0))
+				Color(dice.randf(), many / 64.0, dice.randf_range(2.6, 4.4) / 8.0))
 	_buffers["bee"] = angels
 
 
 static func many_in(whorl: int) -> int:
-	return 8 + whorl
+	return 24 + 3 * whorl
 
 
 static func turn_of(whorl: int, petal: int) -> float:
@@ -82,8 +82,8 @@ func _ready() -> void:
 	_part("river", _strip(), 5.0)
 	var petals := PlaneMesh.new()
 	petals.size = Vector2(2, 2)
-	petals.subdivide_width = 23
-	petals.subdivide_depth = 17
+	petals.subdivide_width = 15
+	petals.subdivide_depth = 13
 	_crowd("petal", petals)
 	var quad := QuadMesh.new()
 	_crowd("soul", quad)
@@ -192,20 +192,20 @@ func _souls(dice: RandomNumberGenerator) -> PackedFloat32Array:
 	for whorl: int in WHORLS:
 		var t := whorl / float(WHORLS - 1)
 		var many := many_in(whorl)
-		var size := lerpf(1.9, 3.3, t)
+		var size := lerpf(1.9, 3.2, t)
 		var wide := lerpf(57.0, 134.0, t) * PI / many * 1.42 # Half a petal, in meters.
 		for i: int in many:
 			for row: int in ROWS:
-				var v := 0.44 + 0.085 * (row + 0.12)
-				var count := int(wide * 2.0 * 0.86 / (size * 0.66))
+				var v := 0.46 + 0.092 * (row + 0.12)
+				var count := int(wide * 2.0 * 0.8 / (size * 0.66))
 				for k: int in count:
-					var u := (k + 0.5 + 0.5 * (row % 2) + dice.randf_range(-0.12, 0.12)) / count * 1.76 - 0.84
-					if absf(u) > 0.9 or u < -0.72 or dice.randf() < 0.035:
+					var u := (k + 0.5 + 0.5 * (row % 2) + dice.randf_range(-0.12, 0.12)) / count * 1.6 - 0.78
+					if absf(u) > 0.76 - 0.07 * row or dice.randf() < 0.035:
 						continue
 					var kind := dice.randi_range(0, 3)
 					if whorl == 0 or (whorl == 1 and row < 2):
 						kind = 6 if dice.randf() < 0.45 else kind # Children sit lowest.
-					_add(result, Color(whorl, turn_of(whorl, i), u, v), Color(kind / 8.0, dice.randf(), size * dice.randf_range(0.93, 1.07) / 8.0, many / 32.0))
+					_add(result, Color(whorl, turn_of(whorl, i), u, v), Color(kind / 8.0, dice.randf(), size * dice.randf_range(0.93, 1.07) / 8.0, many / 64.0))
 	return result
 
 
@@ -214,7 +214,7 @@ func _seraphs(dice: RandomNumberGenerator) -> PackedFloat32Array:
 	for ring: int in 9:
 		for rank: int in RANKS[ring]:
 			var out := RINGS[ring] + rank * SERAPHS[ring] * 0.62
-			var count := int(TAU * out / (SERAPHS[ring] * 0.6))
+			var count := int(TAU * out / (SERAPHS[ring] * 0.52))
 			for i: int in count:
 				_add(result, Color(ring, TAU * (i + 0.5 * rank) / count, out, SERAPHS[ring]), Color((4 + (i + rank) % 2) / 8.0, dice.randf(), rank))
 	return result

@@ -54,29 +54,29 @@ vec3 petal_at(float whorl, float turn, float many, float u, float v) {
 	float t = whorl / (WHORLS - 1.0);
 	float seed = dice(vec2(whorl * 3.1, floor(turn * 97.0)));
 	float lip_out = mix(57.0, 134.0, pow(t, 0.92));
-	float lip_up = mix(6.5, 104.0, pow(t, 1.12)) * (0.97 + 0.06 * seed);
-	float root_out = lip_out - mix(4.5, 17.0, t);
-	float root_up = lip_up - mix(8.0, 31.0, t);
+	float lip_up = mix(13.0, 114.0, pow(t, 1.1)) * (0.975 + 0.05 * seed);
+	float root_out = lip_out - mix(5.5, 19.0, t);
+	float root_up = lip_up - mix(14.0, 40.0, t);
 	// Rises as a bowl, then the lip rolls outward.
 	float s = 1.0 - v;
 	float out_ = s * s * root_out + 2.0 * s * v * mix(root_out, lip_out, 0.82) + v * v * lip_out;
 	float up = s * s * root_up + 2.0 * s * v * mix(root_up, lip_up, 0.4) + v * v * lip_up;
 	float roll = smoothstep(0.8, 1.0, v);
-	float size = mix(1.0, 2.6, t);
+	float size = mix(1.0, 2.2, t);
 	out_ += roll * roll * 2.2 * size;
 	up -= roll * roll * 1.1 * size;
 	// Round at the top with a small notch, its sides drawn in, its right edge before the next petal.
 	float across = sqrt(max(1.0 - pow(v, 5.0) * 0.93, 0.0)) * mix(0.8, 1.0, smoothstep(0.0, 0.5, v));
-	up -= pow(abs(u), 3.0) * v * v * 3.4 * size + exp(-u * u * 40.0) * v * v * 0.7 * size;
+	up -= pow(abs(u), 1.8) * v * v * 6.4 * size - exp(-abs(u) * 7.0) * v * v * 1.1 * size; // Every petal shows its own arch.
 	out_ += (-u * 1.5 - u * u * 1.6 + 0.8) * size * v;
-	out_ += sin(u * 5.0 + seed * 40.0) * 0.45 * size * v * v;
-	up += sin(u * 7.0 + seed * 60.0) * 0.4 * size * v * v;
+	out_ += sin(u * 5.0 + seed * 40.0) * 0.3 * size * v * v;
+	up += sin(u * 7.0 + seed * 60.0) * 0.22 * size * v * v;
 	float wide = 3.14159 / many * 1.42;
 	float a = turn + u * across * wide;
 	// Shut, it stands close round the lake, below its shore.
 	float mine = smoothstep(0.0, 1.0, clamp(opened * 2.1 - t * 1.1, 0.0, 1.0));
 	out_ = mix(52.0 + t * 4.0 + v * 2.0, out_, mine);
-	up = mix(-9.0 + v * 6.0, up, mine * mine * (3.0 - 2.0 * mine));
+	up = mix(-12.0 + v * 6.0, up, mine * mine * (3.0 - 2.0 * mine));
 	return MIDDLE + vec3(sin(a) * out_, up, -cos(a) * out_);
 }
 

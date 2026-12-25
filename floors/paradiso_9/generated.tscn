@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from cd8c4a2b81de5cbd7084ba963482d7e5 as edd1f7a55253cbfed46866ef7005c34a
+; built from 28a5f64734dce3ea5a4d4e99d08b85e9 as 3742b577ee83e50d26dfcb855876dda2
 
 [ext_resource type="PackedScene" path="res://game/props/generated/d95_return.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/finale_canto.tscn" id="ext_2"]
@@ -24,12 +24,12 @@ guards = false
 [node name="Act" parent="Props" unique_id=2085531328 instance=ExtResource("ext_1")]
 
 [node name="Canto28" parent="Props" unique_id=1655119559 instance=ExtResource("ext_2")]
-transform = Transform3D(0.90630776, 0, 0.42261827, 0, 1, 0, -0.42261827, 0, 0.90630776, -2.7, 0, 87.5)
+transform = Transform3D(0.52991927, 0, 0.8480481, 0, 1, 0, -0.8480481, 0, 0.52991927, -4.6, 0, 89.6)
 part = "paradiso"
 canto = 28
 
 [node name="Canto29" parent="Props" unique_id=1655119560 instance=ExtResource("ext_2")]
-transform = Transform3D(0.9063077, 0, -0.42261845, 0, 1, 0, 0.42261845, 0, 0.9063077, 2.7, 0, 87.5)
+transform = Transform3D(0.52991945, 0, -0.848048, 0, 1, 0, 0.848048, 0, 0.52991945, 4.6, 0, 89.6)
 part = "paradiso"
 canto = 29
 

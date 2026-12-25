@@ -17,6 +17,7 @@ const CITY_AT := 24.5
 const CITY_SECONDS := 21.0
 const END_AT := 38.0
 const DAWN_SECONDS := 16.0
+const NIGHT := 0.32 ## Of the light that the evening has at the other windows.
 const FAR := 9.5 ## From the chair. Whoever walks there afterward has the rose back.
 const SHORE := 47.4
 const GATHER_SECONDS := 2.2
@@ -44,6 +45,7 @@ var _far_things: Array[Node3D] = [] # Beyond the window, where the city is.
 var _is_night := false
 var _held := false # A picture of a moment is being taken.
 var _said_last := false
+var _city: City
 var _throne_solid: StaticBody3D
 
 
@@ -59,10 +61,11 @@ func focus() -> Vector3:
 
 ## The city as it is outside the window, dark or lit.
 func city() -> City:
-	return get_tree().get_first_node_in_group(&"finale").get_parent().get_node(^"City") as City
+	return _city
 
 
 func _build() -> void:
+	_city = Finale.of(self).get_parent().get_node(^"City") as City
 	add_child(rose)
 	_carve()
 	_bound()
@@ -199,11 +202,11 @@ func _show() -> void:
 	rose.put_in("lake", &"day", smoothstep(9.0, 16.0, t) * (1.0 - leaves))
 	rose.put_in("lake", &"swell", t * 7.0 if t < 12.0 and t > 0.0 else 0.0)
 	rose.put_in("lake", &"crown", wake * (1.0 - leaves))
-	rose.put(&"flow", clampf((t - 3.0) / 6.0, 0.0, 1.0))
+	rose.put(&"flow", clampf((t - 3.0) / 5.0, 0.0, 1.0))
 	rose.put(&"bend", smoothstep(9.0, 14.5, t))
 	rose.put(&"opened", clampf((t - 10.0) / 10.0, 0.0, 1.0))
 	rose.put(&"lively", 1.0 - leaves)
-	rose.put(&"fire", lerpf(0.42, 1.5, smoothstep(0.0, 6.0, t)) * (1.0 - leaves))
+	rose.put(&"fire", lerpf(0.85, 1.5, smoothstep(0.0, 6.0, t)) * (1.0 - leaves))
 	rose.put_in("point", &"power", lerpf(1.0, 1.7, wake) * (1.0 - leaves))
 	rose.put_in("point", &"swell", wake)
 	rose.scale_point(lerpf(3.4, 26.0, smoothstep(0.5, 12.0, t)))
@@ -250,8 +253,8 @@ func _show_circles(s: float) -> void:
 	var opening := Vector3(0, (D95Window.LOW + D95Window.HIGH) / 2.0, D95Window.Z + 0.05)
 	_circles.position = Vector3(0, 7.2, 27.0).lerp(opening, comes)
 	_circles.scale = Vector3.ONE * lerpf(9.5, D95Window.HALF, pow(comes, 0.8))
-	_paint.set_shader_parameter(&"power", shown * lerpf(1.6, 0.8, comes))
-	_paint.set_shader_parameter(&"apart", lerpf(1.0, 0.18, smoothstep(3.0, 9.0, s)))
+	_paint.set_shader_parameter(&"power", shown * lerpf(0.95, 0.8, comes))
+	_paint.set_shader_parameter(&"apart", lerpf(1.0, 0.18, smoothstep(8.0, 12.0, s)))
 	_paint.set_shader_parameter(&"image", smoothstep(5.5, 8.5, s))
 	_paint.set_shader_parameter(&"only", smoothstep(10.5, 13.6, s))
 
@@ -280,13 +283,14 @@ func _open_air() -> void:
 		return
 	var air := ground.air
 	air.sky = Game.OPEN_AIR.sky
+	air.background_energy_multiplier = Game.OPEN_AIR.background_energy_multiplier * NIGHT # It has grown late.
 	air.background_mode = Environment.BG_SKY
 	air.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	air.ambient_light_energy = Game.OPEN_AIR.ambient_light_energy
+	air.ambient_light_energy = Game.OPEN_AIR.ambient_light_energy * NIGHT
 	air.reflected_light_source = Environment.REFLECTION_SOURCE_BG
 	air.fog_enabled = true
 	air.fog_light_color = Game.OPEN_AIR.fog_light_color
-	air.fog_light_energy = 1.0
+	air.fog_light_energy = Game.OPEN_AIR.fog_light_energy * NIGHT
 	air.fog_density = Game.OPEN_AIR.fog_density
 	air.fog_sky_affect = 0.0
 
@@ -296,11 +300,14 @@ func _process(_delta: float) -> void:
 		return
 	# The city costs time to draw, so it is only there while the window can be seen through.
 	var eye := get_viewport().get_camera_3d()
-	var at := to_local(eye.global_position)
-	var way := global_basis.inverse() * -eye.global_basis.z
-	var inside := at.z < D95Window.Z + 0.15
-	var to_pane := Vector3(0, 1.5, D95Window.Z) - at
-	city().visible = inside and (to_pane.length() < 3.5 or way.dot(to_pane.normalized()) > 0.1)
+	var seen := false
+	if to_local(eye.global_position).z < D95Window.Z + 0.15:
+		for i: int in 35:
+			var spot := Vector3(lerpf(-D95Window.HALF, D95Window.HALF, (i % 7) / 6.0), lerpf(D95Window.LOW, D95Window.HIGH, (i / 7) / 4.0), D95Window.Z + 0.15)
+			if eye.is_position_in_frustum(to_global(spot)):
+				seen = true
+				break
+	city().visible = seen
 	for thing: Node3D in _far_things:
 		if is_instance_valid(thing):
 			thing.visible = not city().visible
@@ -385,12 +392,13 @@ func _block(size: Vector3, at: Vector3, turn: float) -> void:
 ## For pictures: shows a moment, by seconds since the touch and since sitting down.
 func hold(since_touch: float, since_seat := 0.0) -> void:
 	touched = since_touch
-	if since_seat >= WINDOW_AT and seated < WINDOW_AT:
-		seated = since_seat
-		_furnish()
-		room.light_tower(since_seat >= LAST_LIGHT_AT)
-		room.light_lamp(since_seat >= CITY_AT + 7.0)
 	seated = since_seat
+	if since_seat >= WINDOW_AT:
+		_furnish()
+		room.light_tower(false)
+		if since_seat >= LAST_LIGHT_AT:
+			room.light_last()
+		room.light_lamp(since_seat >= CITY_AT + 7.0)
 	rose.set_process(true)
 	_held = true
 	_show()

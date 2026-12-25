@@ -4,6 +4,8 @@ extends Node3D
 ## a chair, a lamp, the poem, and the building itself as a small model on the sill.
 ## It stands on the floor of the level and faces north, toward the elevator.
 
+signal opened
+
 const Z := 8.8 ## The wall's inner face.
 const THICK := 0.3
 const HALF := 1.3 ## Of the opening.
@@ -26,6 +28,7 @@ var _lamp: OmniLight3D
 var _shade: MeshInstance3D
 var _glow := StandardMaterial3D.new()
 var _day: OmniLight3D
+var _dusk: OmniLight3D
 var _lamp_on := false
 var _prop: Prop
 var _outside: AudioStreamPlayer3D
@@ -81,9 +84,11 @@ func light_last() -> void:
 	_say(last, 7.0)
 
 
+## The room's own light by day, and what the evening outside sends in.
 func shine(day: float) -> void:
 	_day.light_energy = day * 1.5
 	_day.visible = day > 0.01
+	_dusk.light_energy = (1.0 - day) * 0.5
 
 
 func light_lamp(on: bool, seconds := 0.0) -> void:
@@ -96,6 +101,7 @@ func light_lamp(on: bool, seconds := 0.0) -> void:
 ## The city comes in when the window is up.
 func open_window(on: bool) -> void:
 	is_open = on
+	opened.emit()
 	_prop.sound("moby_cabin_window_up" if on else "moby_cabin_window_down", Vector3(0, 1.2, Z), -10.0)
 	var tween := create_tween().set_parallel()
 	tween.tween_property(_sash, "position:y", 0.82 if on else 0.0, 1.1).set_trans(Tween.TRANS_SINE)
@@ -159,6 +165,7 @@ func _build_wall() -> void:
 	_prop.rounded(Vector3(HALF * 2.0 + 0.34, 0.045, 0.34), 0.014, Vector3(0, LOW + 0.005, Z - 0.05), "trim", self)
 	_prop.rounded(Vector3(HALF * 2.0 + 0.12, 0.08, 0.22), 0.01, Vector3(0, LOW - 0.04, Z + THICK + 0.05), "cathedral_ashlar", self)
 	_prop.rounded(Vector3(WALL.x, 0.09, 0.07), 0.02, Vector3(0, WALL.y - 0.045, Z - 0.03), "trim", self)
+	_prop.rounded(Vector3(HALF * 2.0 + 0.16, 0.26, 0.17), 0.01, Vector3(0, LOW - 0.15, Z - 0.085), "trim", self)
 	# A few boards and a rug.
 	_prop.box(Vector3(WALL.x, 0.08, 3.5), Vector3(0, 0.04, Z - 1.75), "pent_parquet", self)
 	_prop.box(Vector3(2.7, 0.012, 2.1), Vector3(0, 0.085, Z - 1.5), "penthouse_library_rug", self)
@@ -171,9 +178,8 @@ func _build_sashes() -> void:
 	_add_sash(self, RAIL - 0.03, HIGH - 0.02, Z + 0.18)
 	for x: float in [-0.32, 0.32]:
 		_prop.rounded(Vector3(0.12, 0.018, 0.03), 0.006, Vector3(x, LOW + 0.06, Z + 0.095), "brass", _sash)
-	var grip := _prop.handle("Open", Vector3(1.5, 0.3, 0.16), Vector3(-0.35, LOW + 0.17, Z + 0.06), Callable(), self)
-	grip.used.connect(func(_by: Player) -> void:
-		open_window(not is_open)
+	var grip := _prop.handle("Open", Vector3(1.5, 0.3, 0.16), Vector3(-0.35, LOW + 0.17, Z + 0.06), func(_by: Player) -> void: open_window(not is_open), self)
+	opened.connect(func() -> void:
 		grip.prompt = "Close" if is_open else "Open")
 
 
@@ -232,6 +238,7 @@ func _build_things() -> void:
 	tower.scale = Vector3.ONE * TOWER
 	tower.rotation.y = PI
 	add_child(tower)
+	tower.strength = 7.0
 	_name.font = Lettering.font("garamond_italic")
 	_name.font_size = 96
 	_name.pixel_size = 0.00055
@@ -277,6 +284,8 @@ func _build_things() -> void:
 		for x: float in [-1.0, 1.0]: # Lines of verse.
 			_prop.part(Blocks.box_mesh(Vector3(0.085 + 0.03 * sin(i * 2.7 + x), 0.0006, 0.0028), "#4a4038 r1"), Vector3(x * 0.095, 0.0565, -0.085 + i * 0.0096 + (i / 3) * 0.0018), desk)
 	_prop.handle("Read", Vector3(0.55, 0.24, 0.42), stand_ + Vector3(0, 0.86, 0), func(by: Player) -> void: FinalePoem.open(by), self)
+	_dusk = _prop.lamp(Vector3(0, 1.9, Z - 0.5), Color("#7f9be0"), 0.5, 4.5, self)
+	_dusk.light_specular = 0.0
 	_day = _prop.lamp(Vector3(0, 3.6, 5.2), Color("#fff2dc"), 0.0, 9.0, self)
 
 

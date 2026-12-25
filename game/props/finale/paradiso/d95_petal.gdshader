@@ -36,9 +36,9 @@ void fragment() {
 	vec3 way = normalize(heart - at);
 	float turned = dot(n, way) * 0.5 + 0.5;
 	// Deep between the petals, and behind the edge of the one before.
-	float deep = smoothstep(0.3, 0.86, v);
+	float deep = smoothstep(0.24, 0.9, v);
 	float behind = smoothstep(-1.02, -0.42, u);
-	float edge = smoothstep(0.945, 0.985, v) + smoothstep(0.93, 0.975, u) * 0.8;
+	float edge = smoothstep(0.93, 0.985, v) + smoothstep(0.92, 0.975, abs(u)) * 0.7;
 	float far = distance(eye, at);
 	float fine = clamp(1.6 - far / 90.0, 0.0, 1.0);
 	// Veins that run up the petal and spread.
@@ -47,11 +47,11 @@ void fragment() {
 	veins = smoothstep(0.0, 0.5, veins);
 	float silk = cloud(vec2(u * 130.0, v * 6.0 + mine.w * 31.0)) * 0.6 + cloud(vec2(u * 40.0, v * 14.0)) * 0.4;
 	// Six rows of seats: a step, and the shade below it.
-	float row = (v - 0.44) / 0.085;
-	float has_rows = step(0.0, row) * step(row, 5.6) * smoothstep(0.98, 0.9, abs(u));
+	float row = (v - 0.46) / 0.092;
+	float has_rows = step(0.0, row) * step(row, 3.7) * smoothstep(0.8, 0.7, abs(u));
 	float step_ = fract(row);
 	float bench = mix(1.0, 0.62 + 0.5 * smoothstep(0.0, 0.35, step_) - 0.3 * smoothstep(0.82, 1.0, step_), has_rows);
-	float l = (0.16 + 0.84 * turned) * mix(0.16, 1.0, deep) * mix(0.34, 1.0, behind) * bench;
+	float l = (0.16 + 0.84 * turned) * mix(0.1, 1.0, deep) * mix(0.42, 1.0, behind) * mix(1.0, 0.72, u * u * u * u) * bench;
 	l *= 0.86 + 0.13 * veins + 0.12 * (silk - 0.5) * (0.4 + fine);
 	l += edge * 0.42 * (0.4 + 0.6 * behind);
 	l *= mix(0.94, 1.08, mine.w);
@@ -61,7 +61,7 @@ void fragment() {
 	color = mix(color, vec3(1.5, 0.92, 0.32) * (0.35 + turned), gilt * 0.75 * (0.35 + 0.65 * behind));
 	color += vec3(1.0, 0.62, 0.36) * smoothstep(0.6, 1.0, v) * (1.0 - deep * 0.6) * 0.1;
 	// What is far off lies in more light.
-	color = mix(color, vec3(1.25, 1.12, 0.95), (1.0 - exp(-max(far - 35.0, 0.0) * 0.0032)) * 0.55);
+	color = mix(color, vec3(1.25, 1.12, 0.95), (1.0 - exp(-max(far - 35.0, 0.0) * 0.0032)) * 0.26);
 	// Without its light a petal is night, with the light of the city's hour along its lip.
 	vec3 night = LAPIS * (0.12 + 0.5 * deep * turned) * bench + vec3(0.03, 0.028, 0.02) * (edge + gilt) * 0.5;
 	ALBEDO = mix(night, color, lit);

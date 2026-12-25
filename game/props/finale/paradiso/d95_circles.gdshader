@@ -17,7 +17,7 @@ vec3 iris(float x) {
 float band(float r, float a, float key) {
 	float body = smoothstep(0.555, 0.575, r) * smoothstep(0.705, 0.685, r);
 	float lines = 0.72 + 0.28 * sin(r * 420.0 + sin(a * 9.0 + key + TIME * 0.2) * 1.5);
-	float glow = exp(-abs(r - 0.63) * 16.0) * 0.34;
+	float glow = exp(-abs(r - 0.63) * 13.0) * 0.16;
 	return body * lines + glow;
 }
 
@@ -25,7 +25,7 @@ void fragment() {
 	vec2 p = UV * 2.0 - 1.0;
 	p.y = -p.y;
 	float turn = TIME * 0.22;
-	vec2 step_ = vec2(cos(turn), sin(turn)) * 0.2 * apart;
+	vec2 step_ = vec2(cos(turn), sin(turn)) * 0.3 * apart;
 	vec2 one = p - step_;
 	vec2 two = p - vec2(-step_.x * 0.5 - step_.y * 0.866, step_.x * 0.866 - step_.y * 0.5);
 	vec2 three = p - vec2(-step_.x * 0.5 + step_.y * 0.866, -step_.x * 0.866 - step_.y * 0.5);
@@ -50,10 +50,11 @@ void fragment() {
 	float towers = step(q.y * 1.3 + 0.55, 0.65 * dice(vec2(floor(q.x * 13.0), 4.0)));
 	float windows = step(0.72, dice(floor(vec2(q.x * 78.0, q.y * 60.0)))) * towers;
 	float somebody = max(smoothstep(0.2, 0.18, length((q - vec2(0.0, -0.33)) * vec2(1.0, 0.82))), smoothstep(0.5, 0.47, length((q - vec2(0.0, -1.02)) * vec2(1.0, 0.95))));
-	vec3 likeness = mix(vec3(0.3, 0.42, 0.75) * (0.6 + 0.4 * q.y), vec3(0.03, 0.05, 0.12), towers) + vec3(1.0, 0.7, 0.35) * windows * 0.9;
+	vec3 likeness = mix(vec3(0.05, 0.1, 0.3) * (0.8 + 0.4 * q.y), vec3(0.03, 0.05, 0.12), towers) + vec3(1.0, 0.7, 0.35) * windows * 0.9;
 	likeness = mix(likeness, vec3(1.0, 0.86, 0.6), bars);
 	likeness = mix(likeness, vec3(0.02, 0.02, 0.045), somebody * (1.0 - only));
+	likeness *= 1.3;
 	float has = open_ * image;
 	ALBEDO = (color * (1.0 - has * 0.7) + likeness * has) * power;
-	ALPHA = clamp(has * 0.85 + band(r1, a1, 0.0) * 0.4 * (1.0 - only), 0.0, 1.0) * power;
+	ALPHA = clamp(has * 0.96 + band(r1, a1, 0.0) * 0.4 * (1.0 - only), 0.0, 1.0) * power;
 }
