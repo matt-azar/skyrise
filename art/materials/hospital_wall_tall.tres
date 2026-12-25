@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://art/materials/hospital_wall.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/hospital_tile/color.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://art/textures/hospital_tile/normal.jpg" id="3"]
+[ext_resource type="Texture2D" path="res://art/textures/hospital_tile/roughness.jpg" id="4"]
+
+[resource]
+resource_name = "hospital_wall_tall"
+shader = ExtResource("1")
+shader_parameter/tile = ExtResource("2")
+shader_parameter/tile_normal = ExtResource("3")
+shader_parameter/tile_rough = ExtResource("4")
+shader_parameter/dado = 2.2
+shader_parameter/glaze = Color(0.95, 0.94, 0.9, 1)
+shader_parameter/above = Color(0.88, 0.87, 0.82, 1)

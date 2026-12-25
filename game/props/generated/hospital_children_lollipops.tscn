@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ed090aecfdd72ed131790c79ac5be083 as 64e6ec146f3d37fb8647ae6a3d328995
+
+[ext_resource type="Script" path="res://game/props/hospital/children_lollipops.gd" id="ext_1"]
+
+[node name="HospitalChildrenLollipops" type="StaticBody3D" unique_id=1805546623]
+script = ExtResource("ext_1")

@@ -1,0 +1,16 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "hospital_clock": {"script": "res://game/props/hospital/clock.gd", "boxes": [
+      {"size": [0.36, 0.05, 0.36], "at": [0, -0.025, 0.025], "material": "#b9bcbc r0.28 m0.85", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.33, 0.01, 0.33], "at": [0, -0.005, 0.048], "material": "#f2eee0 r0.5", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"}
+    ]},
+    "hospital_sign": {"script": "res://game/props/hospital/sign.gd", "boxes": [
+    ]},
+    "hospital_speaker": {"script": "res://game/props/hospital/speaker.gd", "boxes": [
+      {"size": [0.3, 0.05, 0.3], "at": [0, -0.025, 0.025], "material": "#ece9de r0.22", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.22, 0.012, 0.22], "at": [0, -0.006, 0.05], "material": "#6e6a5e r0.8", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.06, 0.02, 0.06], "at": [0, -0.01, 0.058], "material": "#ece9de r0.22", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"}
+    ]}
+  }
+}

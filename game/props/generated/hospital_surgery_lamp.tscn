@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 54660ca8711c4cb9906df2e70694f81c as 87f8cc5bbbe677f942d53269a858ecff
+
+[ext_resource type="Script" path="res://game/props/hospital/surgery_lamp.gd" id="ext_1"]
+
+[node name="HospitalSurgeryLamp" type="StaticBody3D" unique_id=1768084115]
+script = ExtResource("ext_1")

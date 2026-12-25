@@ -1,0 +1,21 @@
+{
+  "about": "The hospital's front desk: what answers the bell and the lobby telephone. Recorded by tools/audio/voices.py.",
+  "lines": {
+    "bell_1": {"voice": "bf_emma", "effect": "speaker", "speed": 0.95, "text": "One moment, please. A nurse will be with you shortly."},
+    "bell_2": {"voice": "bf_emma", "effect": "speaker", "speed": 0.95, "text": "Please fill in the admission form on the desk."},
+    "bell_3": {"voice": "bf_emma", "effect": "speaker", "speed": 0.95, "text": "Please wait at the front desk."},
+    "admitted": {"voice": "bf_emma", "effect": "speaker", "speed": 0.95, "text": "You have been admitted to bed seven, in the ward. The tests on your chart may be done in any order."},
+    "phone_operator_1": {"voice": "af_bella", "effect": "phone", "text": "Hale Memorial Hospital, operator. The departments are listed on the card by the telephone."},
+    "phone_operator_2": {"voice": "af_bella", "effect": "phone", "text": "Operator. Please dial one to nine for a department."},
+    "phone_operator_3": {"voice": "af_bella", "effect": "phone", "text": "Operator. I'm sorry, the outside lines open again at six."},
+    "phone_pharmacy": {"voice": "am_fenrir", "effect": "phone", "text": "Pharmacy. Please bring your prescription to the window in the lobby."},
+    "phone_ward": {"voice": "bf_emma", "effect": "phone", "speed": 0.95, "text": "Ward. The patients are asleep, so please be quiet if you visit."},
+    "phone_xray": {"voice": "am_michael", "effect": "phone", "text": "X-ray, Walter speaking. I can take you now. Please remove any rings first."},
+    "phone_lab": {"voice": "af_nicole", "effect": "phone", "text": "Laboratory. I can type your blood whenever you are ready."},
+    "phone_consulting": {"voice": "bm_george", "effect": "phone", "text": "Dr. Farrow speaking. I can see you now. The entrance is next to the telephone."},
+    "phone_children": {"voice": "af_heart", "effect": "phone", "text": "Children's ward, Nurse Bell speaking. The children are asleep."},
+    "phone_bed_seven": {"voice": "af_bella", "effect": "phone", "text": "I'm sorry, there is no answer from bed seven."},
+    "phone_time": {"voice": "af_bella", "effect": "phone", "speed": 0.92, "text": "The time is a few minutes after four."},
+    "phone_surgery": {"voice": "bf_isabella", "effect": "phone", "text": "Surgery. There are no operations scheduled tonight."}
+  }
+}

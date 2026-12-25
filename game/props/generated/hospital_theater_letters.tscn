@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 2c66ebe3077e3573e73d937ad943a9b7 as f0f34f012eb6e778945c9139ab50bfc3
+
+[ext_resource type="Script" path="res://game/props/raised_letters.gd" id="ext_1"]
+
+[node name="HospitalTheaterLetters" type="StaticBody3D" unique_id=1993743464]
+script = ExtResource("ext_1")
