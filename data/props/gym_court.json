@@ -104,7 +104,7 @@
     ]},
     "gym_court_table": {"merge": true, "script": "res://game/props/gym/court_table.gd", "boxes": [
       {"size": [2.4, 0.04, 0.62], "at": [0, 0.7, 0], "material": "maple", "radius": 0.012},
-      {"size": [2.36, 0.58, 0.02], "at": [0, 0.12, 0.27], "material": "#e4572e r0.5", "solid": false},
+      {"size": [2.36, 0.58, 0.02], "at": [0.0015, 0.12, 0.27], "material": "#e4572e r0.5", "solid": false},
       {"size": [2.36, 0.06, 0.021], "at": [0, 0.5, 0.27], "material": "#f1ece0 r0.5", "solid": false},
       {"size": [2.36, 0.03, 0.0215], "at": [0, 0.44, 0.27], "material": "#1c2b4a r0.6", "solid": false},
       {"size": [2.4, 0.7, 0.1], "at": [0, 0, 0.24], "material": "none"},

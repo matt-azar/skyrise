@@ -65,4 +65,4 @@ for name, w, h in (("billiards", 2.0, 0.62), ("cocktails", 1.7, 0.72), ("dancing
     props["bowling_neon_" + name] = prop([b(w, h, 0.05, 0, 0, 0.025, "#231512 r0.35", r=0.012), tube(rim, 0.006, BRASS)], script=SCRIPTS + "decor_neon")
 
 if __name__ == "__main__":
-    wprops("bowling_decor", props)
+    wprops("bowling_decor", props, apart=True)

@@ -260,7 +260,7 @@ def lounge():
 
 for build in (front_desk, desk_things, behind_desk, wall_things, kiosk, turnstile, directory, trophies, notices, comforts, juice_bar, lounge):
     build()
-wprops("gym_reception", kinds)
+wprops("gym_reception", kinds, apart=True)
 
 
 def put(id_, kind, x, z, yaw=0, y=None, **more):

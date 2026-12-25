@@ -354,13 +354,13 @@ def main():
             if style:
                 props["haunted_trim_" + id], cx, cz = trim(storey, rect, height, style)
                 placed += on(storey, P("trim_" + id, "haunted_trim_" + id, cx, cz))
-    wprops("haunted_trim", props)
+    wprops("haunted_trim", props, apart=True)
     for file in sorted((Path(__file__).parent / "haunted").glob("*.py")):
         if file.stem.startswith("_"):
             continue
         area = importlib.import_module("haunted." + file.stem)
         if getattr(area, "PROPS", None):
-            wprops("haunted_" + file.stem, area.PROPS)
+            wprops("haunted_" + file.stem, area.PROPS, apart=True)
             wrong = [k for k in area.PROPS if not k.startswith("haunted_" + file.stem)]
             assert not wrong, f"{file.stem}: props must be named haunted_{file.stem}_...: {wrong}"
         wrong = [q["id"] for q in getattr(area, "PLACED", []) + getattr(area, "LIGHTS", []) if not q["id"].startswith(file.stem)]

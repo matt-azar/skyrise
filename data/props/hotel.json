@@ -118,7 +118,7 @@
     ]},
     "hotel_ball_footlights": {"script": "res://game/props/hotel/ball_dimmed.gd", "boxes": [
       {"size": [5, 0.05, 0.14], "at": [0, 0, 0], "material": "#141418 r0.3", "solid": false},
-      {"size": [5, 0.09, 0.02], "at": [0, 0, -0.07], "material": "hotel_gold", "solid": false}
+      {"size": [5, 0.09, 0.02], "at": [0.0015, 0, -0.07], "material": "hotel_gold", "solid": false}
     ]},
     "hotel_ball_stage": {"merge": true, "boxes": [
       {"size": [5.6, 0.26, 3.5], "at": [0, 0, 0], "material": "hotel_walnut"},
@@ -172,8 +172,8 @@
       {"size": [4.3916, 0.8936, 0.06], "at": [0, 0.75, -1.67], "material": "#5a1420 r0.6", "solid": false, "shape": "prism", "points": [[-2.0649, 0.8936], [-2.117, 0.7622], [-2.1607, 0.6277], [-2.1958, 0.4908], [-0.5368, 0.12], [-0.5282, 0.1534], [-0.5175, 0.1863], [-0.5048, 0.2184]]},
       {"size": [4.4998, 0.4447, 0.04], "at": [0, 0.75, -1.68], "material": "hotel_marble_cream", "solid": false, "shape": "prism", "points": [[-2.2056, 0.4447], [-2.2292, 0.3054], [-2.244, 0.1648], [-2.2499, 0.0236], [-0.55, 0.0058], [-0.5485, 0.0403], [-0.5449, 0.0746], [-0.5391, 0.1087]]},
       {"size": [1, 0.5, 0.1], "at": [0, 0.75, -1.66], "material": "hotel_gold", "solid": false, "shape": "prism", "points": [[0.5, 0], [0.4904, 0.0975], [0.4619, 0.1913], [0.4157, 0.2778], [0.3536, 0.3536], [0.2778, 0.4157], [0.1913, 0.4619], [0.0975, 0.4904], [0, 0.5], [-0.0975, 0.4904], [-0.1913, 0.4619], [-0.2778, 0.4157], [-0.3536, 0.3536], [-0.4157, 0.2778], [-0.4619, 0.1913], [-0.4904, 0.0975], [-0.5, 0]]},
-      {"size": [5.2, 0.5, 0.08], "at": [0, 0.3, -1.68], "material": "hotel_walnut", "solid": false},
-      {"size": [5.2, 0.05, 0.1], "at": [0, 0.77, -1.67], "material": "hotel_gold", "solid": false},
+      {"size": [5.2, 0.5, 0.08], "at": [0, 0.3, -1.6845], "material": "hotel_walnut", "solid": false},
+      {"size": [5.2, 0.05, 0.1], "at": [0.0015, 0.77, -1.67], "material": "hotel_gold", "solid": false},
       {"size": [0.34, 3.4, 0.34], "at": [-2.62, 0.3, 1.5], "material": "hotel_marble_cream"},
       {"size": [0.12, 3.3, 0.05], "at": [-2.62, 0.3, 1.69], "material": "hotel_gold", "solid": false},
       {"size": [0.03, 3.3, 0.03], "at": [-2.52, 0.3, 1.69], "material": "hotel_gold", "solid": false},
@@ -637,7 +637,7 @@
     "hotel_stage_board": {"merge": true, "script": "res://game/props/hotel/ball_light_board.gd", "boxes": [
       {"size": [1.14, 1, 0.12], "at": [0, 0.72, 0.06], "material": "#1c2422 r0.5"},
       {"size": [1.2, 0.05, 0.16], "at": [0, 1.72, 0.08], "material": "hotel_brass", "solid": false},
-      {"size": [1.2, 0.05, 0.16], "at": [0, 0.68, 0.08], "material": "hotel_brass", "solid": false},
+      {"size": [1.2, 0.05, 0.16], "at": [0, 0.68, 0.0785], "material": "hotel_brass", "solid": false},
       {"size": [0.03, 0.5, 0.02], "at": [-0.36, 0.96, 0.125], "material": "#141418 r0.3", "solid": false},
       {"size": [0.03, 0.5, 0.02], "at": [-0.12, 0.96, 0.125], "material": "#141418 r0.3", "solid": false},
       {"size": [0.03, 0.5, 0.02], "at": [0.12, 0.96, 0.125], "material": "#141418 r0.3", "solid": false},
@@ -708,8 +708,8 @@
     ]},
     "hotel_stage_trunk": {"merge": true, "script": "res://game/props/hotel/ball_trunk.gd", "boxes": [
       {"size": [1, 0.34, 0.56], "at": [0, 0, 0], "material": "#3a2a20 r0.6", "radius": 0.02},
-      {"size": [1, 0.16, 0.03], "at": [0, 0.34, -0.265], "material": "#3a2a20 r0.6"},
-      {"size": [1, 0.16, 0.03], "at": [0, 0.34, 0.265], "material": "#3a2a20 r0.6"},
+      {"size": [1, 0.16, 0.03], "at": [0, 0.3415, -0.265], "material": "#3a2a20 r0.6"},
+      {"size": [1, 0.16, 0.03], "at": [0, 0.3415, 0.265], "material": "#3a2a20 r0.6"},
       {"size": [0.03, 0.16, 0.5], "at": [-0.485, 0.34, 0], "material": "#3a2a20 r0.6"},
       {"size": [0.03, 0.16, 0.5], "at": [0.485, 0.34, 0], "material": "#3a2a20 r0.6"},
       {"size": [0.05, 0.5, 0.575], "at": [-0.38, 0, 0], "material": "hotel_brass", "solid": false},
@@ -1010,7 +1010,7 @@
     "hotel_cloak_counter": {"merge": true, "script": "res://game/props/hotel/cloak_counter.gd", "boxes": [
       {"size": [5, 1, 0.46], "at": [0, 0, 0], "material": "hotel_walnut"},
       {"size": [5.06, 0.04, 0.54], "at": [0, 1, 0], "material": "marble_black"},
-      {"size": [5, 0.08, 0.48], "at": [0, 0, 0], "material": "#141418 r0.3", "solid": false},
+      {"size": [5, 0.08, 0.48], "at": [0.0015, 0, 0], "material": "#141418 r0.3", "solid": false},
       {"size": [0.72, 0.7, 0.02], "at": [-2.08, 0.18, 0.232], "material": "#6a4226 r0.4", "radius": 0.008, "solid": false},
       {"size": [0.72, 0.012, 0.012], "at": [-2.08, 0.86, 0.245], "material": "hotel_gold", "solid": false},
       {"size": [0.72, 0.012, 0.012], "at": [-2.08, 0.2, 0.245], "material": "hotel_gold", "solid": false},
@@ -1371,7 +1371,7 @@
       {"size": [0.012, 0.68, 0.018], "at": [-2.27, 0.15, 0.278], "material": "hotel_gold", "solid": false},
       {"size": [0.022, 0.03, 0.022], "at": [-2.6, 0.5, 0.296], "material": "hotel_gold", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
       {"size": [0.8, 1.6, 0.05], "at": [-1.35, 0.955, -0.25], "material": "#8a6b48 r0.16 m0.85", "solid": false},
-      {"size": [0.05, 1.595, 0.3], "at": [-1.725, 0.955, -0.12], "material": "hotel_walnut", "solid": false},
+      {"size": [0.05, 1.595, 0.3], "at": [-1.7265, 0.955, -0.12], "material": "hotel_walnut", "solid": false},
       {"size": [0.86, 0.05, 0.34], "at": [-1.35, 2.55, -0.1], "material": "hotel_walnut", "solid": false},
       {"size": [0.88, 0.018, 0.36], "at": [-1.35, 2.6, -0.1], "material": "hotel_gold", "solid": false},
       {"size": [0.0883, 0.23, 0.0883], "at": [-1.6383, 0.955, -0.1419], "material": "#8a4c14 r0.1 g0.10", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0276, 0], [0.0442, 0.0276], [0.0442, 0.092], [0.0184, 0.138], [0.012, 0.1748], [0.012, 0.23], [0, 0.23]], "sides": 12},
@@ -1447,7 +1447,7 @@
       {"size": [0.0892, 0.046, 0.0892], "at": [-1.0752, 2.2518, -0.1233], "material": "#c9a24a r0.5", "solid": false, "shape": "lathe", "points": [[0.0446, 0], [0.0446, 0.046]], "sides": 12},
       {"size": [0.0276, 0.0322, 0.0276], "at": [-1.0752, 2.434, -0.1233], "material": "hotel_gold", "solid": false, "shape": "cylinder"},
       {"size": [0.95, 1.2, 0.05], "at": [-2.225, 0.955, -0.25], "material": "#8a6b48 r0.16 m0.85", "solid": false},
-      {"size": [0.05, 1.195, 0.3], "at": [-2.675, 0.955, -0.12], "material": "hotel_walnut", "solid": false},
+      {"size": [0.05, 1.195, 0.3], "at": [-2.6765, 0.955, -0.12], "material": "hotel_walnut", "solid": false},
       {"size": [1.01, 0.05, 0.34], "at": [-2.225, 2.15, -0.1], "material": "hotel_walnut", "solid": false},
       {"size": [1.03, 0.018, 0.36], "at": [-2.225, 2.2, -0.1], "material": "hotel_gold", "solid": false},
       {"size": [0.1008, 0.2688, 0.1008], "at": [-2.6015, 0.955, -0.1266], "material": "#8a4c14 r0.1 g0.10", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0504, 0], [0.0504, 0.1456], [0.0403, 0.1792], [0.0157, 0.2016], [0.0146, 0.2688], [0, 0.2688]], "sides": 12},
@@ -1503,7 +1503,7 @@
       {"size": [0.012, 0.68, 0.018], "at": [2.27, 0.15, 0.278], "material": "hotel_gold", "solid": false},
       {"size": [0.022, 0.03, 0.022], "at": [2.6, 0.5, 0.296], "material": "hotel_gold", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
       {"size": [0.8, 1.6, 0.05], "at": [1.35, 0.955, -0.25], "material": "#8a6b48 r0.16 m0.85", "solid": false},
-      {"size": [0.05, 1.595, 0.3], "at": [1.725, 0.955, -0.12], "material": "hotel_walnut", "solid": false},
+      {"size": [0.05, 1.595, 0.3], "at": [1.7265, 0.955, -0.12], "material": "hotel_walnut", "solid": false},
       {"size": [0.86, 0.05, 0.34], "at": [1.35, 2.55, -0.1], "material": "hotel_walnut", "solid": false},
       {"size": [0.88, 0.018, 0.36], "at": [1.35, 2.6, -0.1], "material": "hotel_gold", "solid": false},
       {"size": [0.0681, 0.2668, 0.0681], "at": [1.0336, 0.955, -0.1199], "material": "#9aa88c r0.1 g0.05", "solid": false, "shape": "lathe", "points": [[0, 0], [0.034, 0], [0.034, 0.1564], [0.0276, 0.184], [0.012, 0.207], [0.011, 0.2668], [0, 0.2668]], "sides": 12},
@@ -1576,7 +1576,7 @@
       {"size": [0.069, 0.069, 0.069], "at": [1.5911, 2.261, -0.132], "material": "#e6dcc0 r0.8", "solid": false, "shape": "lathe", "points": [[0.0345, 0], [0.0345, 0.069]], "sides": 12},
       {"size": [0.0276, 0.0322, 0.0276], "at": [1.5911, 2.4708, -0.132], "material": "hotel_gold", "solid": false, "shape": "cylinder"},
       {"size": [0.95, 1.2, 0.05], "at": [2.225, 0.955, -0.25], "material": "#8a6b48 r0.16 m0.85", "solid": false},
-      {"size": [0.05, 1.195, 0.3], "at": [2.675, 0.955, -0.12], "material": "hotel_walnut", "solid": false},
+      {"size": [0.05, 1.195, 0.3], "at": [2.6765, 0.955, -0.12], "material": "hotel_walnut", "solid": false},
       {"size": [1.01, 0.05, 0.34], "at": [2.225, 2.15, -0.1], "material": "hotel_walnut", "solid": false},
       {"size": [1.03, 0.018, 0.36], "at": [2.225, 2.2, -0.1], "material": "hotel_gold", "solid": false},
       {"size": [0.0739, 0.3472, 0.0739], "at": [1.8519, 0.955, -0.1284], "material": "#55101a r0.1 g0.06", "solid": false, "shape": "lathe", "points": [[0, 0], [0.037, 0], [0.037, 0.2352], [0.0134, 0.28], [0.0123, 0.3472], [0, 0.3472]], "sides": 12},
@@ -1649,8 +1649,8 @@
       {"size": [0.006, 0.46, 0.004], "at": [0.3375, 0.96, -0.123], "material": "hotel_gold", "solid": false},
       {"size": [0.006, 0.46, 0.004], "at": [0.4725, 0.96, -0.123], "material": "hotel_gold", "solid": false},
       {"size": [0.006, 0.46, 0.004], "at": [0.6075, 0.96, -0.123], "material": "hotel_gold", "solid": false},
-      {"size": [0.05, 2.15, 0.36], "at": [0.95, 0.955, -0.1], "material": "hotel_walnut", "solid": false},
-      {"size": [0.05, 2.15, 0.36], "at": [-0.95, 0.955, -0.1], "material": "hotel_walnut", "solid": false},
+      {"size": [0.05, 2.15, 0.36], "at": [0.95, 0.955, -0.0985], "material": "hotel_walnut", "solid": false},
+      {"size": [0.05, 2.15, 0.36], "at": [-0.95, 0.955, -0.0985], "material": "hotel_walnut", "solid": false},
       {"size": [1.8, 0.022, 0.2], "at": [0, 1.85, -0.14], "material": "#f2b468 r0.2 g0.4", "solid": false},
       {"size": [1.8, 0.024, 0.008], "at": [0, 1.849, -0.037], "material": "hotel_gold", "solid": false},
       {"size": [0.0628, 0.2951, 0.0628], "at": [-0.8291, 1.872, -0.145], "material": "#24120c r0.1 g0.02", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0314, 0], [0.0314, 0.1999], [0.0114, 0.238], [0.0105, 0.2951], [0, 0.2951]], "sides": 12},
@@ -1687,7 +1687,7 @@
       {"size": [2, 0.02, 0.42], "at": [0, 3.15, -0.07], "material": "hotel_gold", "solid": false},
       {"size": [1.5, 0.1, 0.3], "at": [0, 3.17, -0.1], "material": "hotel_walnut", "solid": false},
       {"size": [1, 0.1, 0.24], "at": [0, 3.27, -0.12], "material": "hotel_gold", "solid": false},
-      {"size": [1.85, 0.62, 0.03], "at": [0, 2.46, -0.18], "material": "#0f2a22 r0.22", "solid": false},
+      {"size": [1.85, 0.62, 0.03], "at": [0, 2.46, -0.1815], "material": "#0f2a22 r0.22", "solid": false},
       {"size": [1.87, 0.015, 0.05], "at": [0, 2.45, -0.17], "material": "hotel_gold", "solid": false},
       {"size": [1.87, 0.015, 0.05], "at": [0, 3.07, -0.17], "material": "hotel_gold", "solid": false},
       {"size": [5.4, 1.1, 0.2], "at": [0, 1, -0.2], "material": "none"}
@@ -1773,7 +1773,7 @@
     ]},
     "hotel_bar_fireplace": {"merge": true, "script": "res://game/props/hotel/bar_fireplace.gd", "models": [{"scene": "res://art/models/mantel_clock_01/mantel_clock_01.gltf", "at": [0, 1.24, 0.28]}, {"scene": "res://art/models/brass_candleholders/brass_candleholders.gltf", "at": [-0.72, 1.24, 0.27], "scale": 0.9, "only": ["brass_candleholder_02"]}, {"scene": "res://art/models/brass_candleholders/brass_candleholders.gltf", "at": [0.72, 1.24, 0.27], "scale": 0.9, "only": ["brass_candleholder_02"]}], "boxes": [
       {"size": [2.2, 0.03, 0.95], "at": [0, 0, 0.47], "material": "marble_black", "solid": false},
-      {"size": [2.22, 0.012, 0.97], "at": [0, 0, 0.48], "material": "hotel_gold", "solid": false},
+      {"size": [2.22, 0.012, 0.97], "at": [0, 0, 0.4785], "material": "hotel_gold", "solid": false},
       {"size": [0.3, 1.12, 0.36], "at": [-0.68, 0.03, 0.18], "material": "hotel_marble_cream"},
       {"size": [0.2, 1, 0.06], "at": [-0.68, 0.08, 0.38], "material": "hotel_marble_cream", "solid": false},
       {"size": [0.1, 0.92, 0.05], "at": [-0.68, 0.12, 0.42], "material": "hotel_marble_cream", "solid": false},
@@ -1798,8 +1798,8 @@
       {"size": [1.7, 1.7, 0.08], "at": [0, 1.24, 0.04], "material": "hotel_walnut", "solid": false},
       {"size": [1.2, 1.95, 0.1], "at": [0, 1.24, 0.05], "material": "hotel_walnut", "solid": false},
       {"size": [0.7, 2.1, 0.12], "at": [0, 1.24, 0.06], "material": "hotel_walnut", "solid": false},
-      {"size": [1.72, 0.016, 0.09], "at": [0, 2.94, 0.045], "material": "hotel_gold", "solid": false},
-      {"size": [1.22, 0.016, 0.11], "at": [0, 3.19, 0.055], "material": "hotel_gold", "solid": false},
+      {"size": [1.72, 0.016, 0.09], "at": [0, 2.94, 0.0435], "material": "hotel_gold", "solid": false},
+      {"size": [1.22, 0.016, 0.11], "at": [0, 3.19, 0.0535], "material": "hotel_gold", "solid": false},
       {"size": [0.72, 0.016, 0.13], "at": [0, 3.34, 0.065], "material": "hotel_gold", "solid": false},
       {"size": [1, 0.021, 1], "at": [0, 2, 0.125], "material": "#8a7355 r0.07 m1", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.5, 0], [0.5, 0.02], [0.47, 0.02], [0, 0.021]], "sides": 48},
       {"size": [1, 0.03, 1], "at": [0, 2, 0.13], "material": "hotel_gold", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0.47, 0], [0.5, 0], [0.5, 0.03], [0.47, 0.03], [0.47, 0]], "sides": 48},
@@ -2149,7 +2149,7 @@
       {"size": [4.6, 0.06, 3.04], "at": [0, 0, 1.52], "material": "none"},
       {"size": [5.7, 0.12, 1.8], "at": [0, 0, 0.9], "material": "none"},
       {"size": [4.3, 0.12, 2.79], "at": [0, 0, 1.395], "material": "none"},
-      {"size": [5.6, 3.1, 0.04], "at": [0, 0.12, 0.03], "material": "#0f2a22 r0.22", "solid": false},
+      {"size": [5.6, 3.1, 0.04], "at": [0.0015, 0.12, 0.03], "material": "#0f2a22 r0.22", "solid": false},
       {"size": [5.7, 0.06, 0.1], "at": [0, 3.22, 0.05], "material": "hotel_gold", "solid": false},
       {"size": [4.2, 0.12, 0.12], "at": [0, 3.28, 0.06], "material": "hotel_walnut", "solid": false},
       {"size": [4.22, 0.02, 0.14], "at": [0, 3.4, 0.07], "material": "hotel_gold", "solid": false},
@@ -2186,7 +2186,7 @@
       {"size": [1.2, 0.6, 0.05], "at": [0, 0.75, 0.07], "material": "hotel_gold", "solid": false, "shape": "prism", "points": [[0.6, 0], [0.5926, 0.0939], [0.5706, 0.1854], [0.5346, 0.2724], [0.4854, 0.3527], [0.4243, 0.4243], [0.3527, 0.4854], [0.2724, 0.5346], [0.1854, 0.5706], [0.0939, 0.5926], [0, 0.6], [-0.0939, 0.5926], [-0.1854, 0.5706], [-0.2724, 0.5346], [-0.3527, 0.4854], [-0.4243, 0.4243], [-0.4854, 0.3527], [-0.5346, 0.2724], [-0.5706, 0.1854], [-0.5926, 0.0939], [-0.6, 0]]},
       {"size": [1.04, 0.52, 0.06], "at": [0, 0.75, 0.075], "material": "hotel_shade", "solid": false, "shape": "prism", "points": [[0.52, 0], [0.5136, 0.0813], [0.4945, 0.1607], [0.4633, 0.2361], [0.4207, 0.3056], [0.3677, 0.3677], [0.3056, 0.4207], [0.2361, 0.4633], [0.1607, 0.4945], [0.0813, 0.5136], [0, 0.52], [-0.0813, 0.5136], [-0.1607, 0.4945], [-0.2361, 0.4633], [-0.3056, 0.4207], [-0.3677, 0.3677], [-0.4207, 0.3056], [-0.4633, 0.2361], [-0.4945, 0.1607], [-0.5136, 0.0813], [-0.52, 0]]},
       {"size": [5.6, 0.63, 0.05], "at": [0, 0.12, 0.05], "material": "hotel_walnut", "solid": false},
-      {"size": [5.6, 0.02, 0.07], "at": [0, 0.74, 0.055], "material": "hotel_gold", "solid": false},
+      {"size": [5.6, 0.02, 0.07], "at": [0.003, 0.74, 0.055], "material": "hotel_gold", "solid": false},
       {"size": [0.17, 3.08, 0.17], "at": [-2.75, 0.12, 0.16], "material": "hotel_velvet_red", "solid": false, "shape": "cylinder"},
       {"size": [0.17, 3.08, 0.17], "at": [-2.65, 0.12, 0.21], "material": "hotel_velvet_red", "solid": false, "shape": "cylinder"},
       {"size": [0.17, 3.08, 0.17], "at": [-2.55, 0.12, 0.16], "material": "hotel_velvet_red", "solid": false, "shape": "cylinder"},
@@ -2831,7 +2831,7 @@
     ]},
     "hotel_picture": {"merge": true, "script": "res://game/props/hotel/picture.gd", "boxes": [
       {"size": [0.9, 0.7, 0.022], "at": [0, -0.35, 0.011], "material": "hotel_gold", "solid": false},
-      {"size": [0.86, 0.66, 0.034], "at": [0, -0.33, 0.017], "material": "hotel_walnut", "solid": false},
+      {"size": [0.86, 0.66, 0.034], "at": [0, -0.33, 0.0155], "material": "hotel_walnut", "solid": false},
       {"size": [0.82, 0.62, 0.038], "at": [0, -0.31, 0.019], "material": "hotel_gold", "solid": false},
       {"size": [0.09, 0.09, 0.042], "at": [-0.405, -0.35, 0.021], "material": "hotel_gold", "solid": false},
       {"size": [0.09, 0.09, 0.042], "at": [-0.405, 0.26, 0.021], "material": "hotel_gold", "solid": false},
@@ -2850,7 +2850,7 @@
     "hotel_number": {"script": "res://game/props/hotel/number.gd", "boxes": [
       {"size": [0.17, 0.1, 0.006], "at": [0, -0.05, 0.003], "material": "hotel_brass", "solid": false},
       {"size": [0.15, 0.115, 0.005], "at": [0, -0.0575, 0.0025], "material": "hotel_brass", "solid": false},
-      {"size": [0.15, 0.08, 0.009], "at": [0, -0.04, 0.0045], "material": "#15110f r0.3", "solid": false}
+      {"size": [0.15, 0.08, 0.009], "at": [0, -0.04, 0.003], "material": "#15110f r0.3", "solid": false}
     ]},
     "hotel_curtains": {"script": "res://game/props/hotel/curtains.gd", "boxes": [
     ]},
@@ -2931,7 +2931,7 @@
     "hotel_planter": {"merge": true, "models": [{"scene": "res://art/models/plant_aspidistra/plant_aspidistra.gltf", "at": [0, 0.4, 0]}], "boxes": [
       {"size": [1.1, 0.36, 0.3], "at": [0, 0.04, 0], "material": "hotel_walnut", "solid": false},
       {"size": [1.14, 0.04, 0.34], "at": [0, 0, 0], "material": "#15110f r0.3", "solid": false},
-      {"size": [1.13, 0.02, 0.33], "at": [0, 0.38, 0], "material": "hotel_gold", "solid": false},
+      {"size": [1.13, 0.02, 0.33], "at": [0, 0.3815, 0], "material": "hotel_gold", "solid": false},
       {"size": [1.115, 0.012, 0.315], "at": [0, 0.12, 0], "material": "hotel_gold", "solid": false},
       {"size": [0.6492, 0.0495, 0.006], "at": [0, 0.14, 0.152], "material": "hotel_gold", "solid": false, "shape": "prism", "points": [[-0.3227, 0.0042], [-0.2109, 0.0168], [-0.2184, 0.0495], [-0.3246, 0.0124]]},
       {"size": [0.667, 0.1061, 0.006], "at": [0, 0.14, 0.152], "material": "hotel_gold", "solid": false, "shape": "prism", "points": [[-0.3282, 0.02], [-0.233, 0.0798], [-0.2539, 0.1061], [-0.3335, 0.0265]]},
@@ -2988,7 +2988,7 @@
     "hotel_sign": {"script": "res://game/props/hotel/sign.gd", "boxes": [
     ]},
     "hotel_mail_chute": {"merge": true, "script": "res://game/props/hotel/mail_chute.gd", "boxes": [
-      {"size": [0.3, 4, 0.014], "at": [0, 0, 0.007], "material": "#241a12 r0.6", "solid": false},
+      {"size": [0.3, 4, 0.014], "at": [0.0015, 0, 0.0025], "material": "#241a12 r0.6", "solid": false},
       {"size": [0.022, 4, 0.1], "at": [-0.139, 0, 0.05], "material": "hotel_brass", "solid": false},
       {"size": [0.022, 4, 0.1], "at": [0.139, 0, 0.05], "material": "hotel_brass", "solid": false},
       {"size": [0.012, 4, 0.012], "at": [-0.139, 0, 0.104], "material": "hotel_gold", "solid": false},
@@ -3014,10 +3014,10 @@
       {"size": [0.15, 0.1, 0.002], "at": [-0.28, 1.022, 0.056], "material": "#efe6d0 r0.8", "turn": [-8, 0, 0], "solid": false},
       {"size": [0.15, 0.1, 0.002], "at": [-0.28, 1.022, 0.068], "material": "#efe6d0 r0.8", "turn": [-8, 0, 0], "solid": false},
       {"size": [0.42, 0.1, 0.13], "at": [0, 3.5, 0.065], "material": "hotel_gold", "solid": false},
-      {"size": [0.36, 0.16, 0.12], "at": [0, 3.4, 0.06], "material": "hotel_brass", "solid": false}
+      {"size": [0.36, 0.16, 0.12], "at": [0, 3.4, 0.0585], "material": "hotel_brass", "solid": false}
     ]},
     "hotel_mail_box": {"merge": true, "script": "res://game/props/hotel/mail_chute.gd", "boxes": [
-      {"size": [0.3, 2.7, 0.014], "at": [0, 1.3, 0.007], "material": "#241a12 r0.6", "solid": false},
+      {"size": [0.3, 2.7, 0.014], "at": [0.0015, 1.3, 0.0025], "material": "#241a12 r0.6", "solid": false},
       {"size": [0.022, 2.7, 0.1], "at": [-0.139, 1.3, 0.05], "material": "hotel_brass", "solid": false},
       {"size": [0.022, 2.7, 0.1], "at": [0.139, 1.3, 0.05], "material": "hotel_brass", "solid": false},
       {"size": [0.012, 2.7, 0.012], "at": [-0.139, 1.3, 0.104], "material": "hotel_gold", "solid": false},
@@ -3035,7 +3035,7 @@
       {"size": [0.2584, 0.0429, 0.006], "at": [0, 1.6300000000000001, 0.116], "material": "hotel_gold", "solid": false, "shape": "prism", "points": [[-0.0307, 0.0107], [-0.1227, 0.0429], [-0.1292, 0.0146], [-0.0323, 0.0036]]},
       {"size": [0.3, 0.05, 0.012], "at": [0, 1.62, 0.1], "material": "hotel_brass", "solid": false},
       {"size": [0.42, 0.1, 0.13], "at": [0, 3.5, 0.065], "material": "hotel_gold", "solid": false},
-      {"size": [0.36, 0.16, 0.12], "at": [0, 3.4, 0.06], "material": "hotel_brass", "solid": false},
+      {"size": [0.36, 0.16, 0.12], "at": [0, 3.4, 0.0585], "material": "hotel_brass", "solid": false},
       {"size": [0.5, 0.03, 0.3], "at": [0, 1.27, 0.15], "material": "hotel_gold", "radius": 0.01, "solid": false},
       {"size": [0.46, 0.04, 0.27], "at": [0, 1.23, 0.135], "material": "hotel_brass", "solid": false},
       {"size": [0.46, 0.04, 0.27], "at": [0, 0.46, 0.135], "material": "hotel_brass", "solid": false},
@@ -3113,8 +3113,8 @@
       {"size": [0.05, 2.1, 0.01], "at": [0.76, 0.12, 0.105], "material": "hotel_gold", "solid": false},
       {"size": [0.02, 2.1, 0.01], "at": [0.83, 0.12, 0.105], "material": "hotel_gold", "solid": false},
       {"size": [0.05, 2.1, 0.01], "at": [0.9, 0.12, 0.105], "material": "hotel_gold", "solid": false},
-      {"size": [2, 0.5, 0.2], "at": [0, 2.3, 0], "material": "hotel_walnut", "solid": false},
-      {"size": [2, 0.03, 0.23], "at": [0, 2.29, 0], "material": "hotel_gold", "solid": false},
+      {"size": [2, 0.5, 0.2], "at": [0.0015, 2.3, 0], "material": "hotel_walnut", "solid": false},
+      {"size": [2, 0.03, 0.23], "at": [0.003, 2.29, 0], "material": "hotel_gold", "solid": false},
       {"size": [2, 0.02, 0.23], "at": [0, 2.7, 0], "material": "hotel_gold", "solid": false},
       {"size": [0.22, 0.14, 0.18], "at": [-0.56, 2.17, 0], "material": "hotel_walnut", "solid": false},
       {"size": [0.22, 0.14, 0.18], "at": [0.56, 2.17, 0], "material": "hotel_walnut", "solid": false},
@@ -3136,7 +3136,7 @@
     ]},
     "hotel_fire_plan": {"script": "res://game/props/hotel/fire_plan.gd", "boxes": [
       {"size": [0.72, 0.56, 0.02], "at": [0, -0.28, 0.01], "material": "hotel_gold", "solid": false},
-      {"size": [0.69, 0.53, 0.024], "at": [0, -0.265, 0.012], "material": "#15110f r0.3", "solid": false}
+      {"size": [0.69, 0.53, 0.024], "at": [0, -0.265, 0.0105], "material": "#15110f r0.3", "solid": false}
     ]},
     "hotel_vacuum": {"script": "res://game/props/hotel/vacuum.gd", "boxes": [
     ]},
@@ -3164,7 +3164,7 @@
       {"size": [0.95, 0.012, 0.03], "at": [0, 0, 0.02], "material": "hotel_gold", "solid": false}
     ]},
     "hotel_hall_desk": {"merge": true, "boxes": [
-      {"size": [5, 0.96, 0.5], "at": [0, 0.1, 0.05], "material": "hotel_walnut"},
+      {"size": [5, 0.96, 0.5], "at": [0.0015, 0.1, 0.05], "material": "hotel_walnut"},
       {"size": [5, 0.1, 0.62], "at": [0, 0, 0.03], "material": "marble_black", "solid": false},
       {"size": [5.1, 0.05, 0.8], "at": [0, 1.04, 0.02], "material": "marble_black", "radius": 0.018},
       {"size": [5, 0.035, 0.7], "at": [0, 1.005, 0.03], "material": "hotel_gold", "solid": false},
@@ -3346,7 +3346,7 @@
       {"size": [0.05, 0.05, 0.004], "at": [1.47, 1.825, 0.244], "material": "hotel_gold", "radius": 0.002, "solid": false},
       {"size": [3.42, 0.04, 0.27], "at": [0, 0.97, 0.14], "material": "hotel_walnut", "solid": false},
       {"size": [3.42, 0.05, 0.29], "at": [0, 2.3, 0.145], "material": "hotel_walnut", "radius": 0.01, "solid": false},
-      {"size": [3.5, 0.03, 0.31], "at": [0, 2.35, 0.155], "material": "hotel_gold", "solid": false},
+      {"size": [3.5, 0.03, 0.31], "at": [0, 2.35, 0.1535], "material": "hotel_gold", "solid": false},
       {"size": [3.38, 0.012, 0.01], "at": [0, 1.05, 0.274], "material": "hotel_gold", "solid": false},
       {"size": [0.09, 1.5, 0.3], "at": [-1.74, 0.96, 0.15], "material": "hotel_walnut", "radius": 0.02, "solid": false},
       {"size": [0.09, 1.5, 0.3], "at": [1.74, 0.96, 0.15], "material": "hotel_walnut", "radius": 0.02, "solid": false},
@@ -3357,7 +3357,7 @@
     ]},
     "hotel_hall_clocks": {"merge": true, "script": "res://game/props/hotel/city_clocks.gd", "boxes": [
       {"size": [3.35, 0.04, 0.03], "at": [0, -0.33, 0.015], "material": "hotel_gold", "solid": false},
-      {"size": [3.2, 0.62, 0.018], "at": [0, -0.3, 0.009], "material": "hotel_walnut", "solid": false},
+      {"size": [3.2, 0.62, 0.018], "at": [0, -0.3, 0.0075], "material": "hotel_walnut", "solid": false},
       {"size": [0.44, 0.045, 0.44], "at": [-1.32, -0.0225, 0.0225], "material": "hotel_gold", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
       {"size": [0.39, 0.012, 0.39], "at": [-1.32, -0.006, 0.051], "material": "hotel_china", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
       {"size": [0.006, 0.04, 0.003], "at": [-1.32, 0.145, 0.0585], "material": "#1a1614 r0.4", "turn": [0, 0, 0], "solid": false},
@@ -3686,18 +3686,18 @@
       {"size": [0.22, 0.0135, 0.22], "at": [0, 0, 1.86], "material": "#1c3a30 r1", "turn": [0, 45, 0], "solid": false}
     ]},
     "hotel_hall_fire": {"merge": true, "script": "res://game/props/hotel/fireplace.gd", "models": [{"scene": "res://art/models/marble_bust_01/marble_bust_01.gltf", "at": [-0.82, 1.47, 0.26], "turn": [0, 20, 0], "scale": 0.62}, {"scene": "res://art/models/antique_ceramic_vase_01/antique_ceramic_vase_01.gltf", "at": [0.84, 1.47, 0.26], "scale": 0.62}], "boxes": [
-      {"size": [0.5, 1.18, 0.4], "at": [-0.78, 0, 0.2], "material": "hotel_marble_cream", "radius": 0.02},
-      {"size": [0.5, 1.18, 0.4], "at": [0.78, 0, 0.2], "material": "hotel_marble_cream", "radius": 0.02},
+      {"size": [0.5, 1.18, 0.4], "at": [-0.7815, 0, 0.2], "material": "hotel_marble_cream", "radius": 0.02},
+      {"size": [0.5, 1.18, 0.4], "at": [0.7815, 0, 0.2], "material": "hotel_marble_cream", "radius": 0.02},
       {"size": [2.06, 0.3, 0.42], "at": [0, 1.1, 0.21], "material": "hotel_marble_cream", "radius": 0.02},
       {"size": [2.3, 0.07, 0.52], "at": [0, 1.4, 0.26], "material": "hotel_marble_white", "radius": 0.02, "solid": false},
-      {"size": [2.2, 0.03, 0.48], "at": [0, 1.375, 0.24], "material": "hotel_gold", "solid": false},
+      {"size": [2.2, 0.03, 0.48], "at": [0, 1.375, 0.2385], "material": "hotel_gold", "solid": false},
       {"size": [1.1, 1.1, 0.12], "at": [0, 0, 0.06], "material": "none"},
-      {"size": [1.06, 0.86, 0.04], "at": [0, 0.24, 0.03], "material": "#120e0c r0.95", "solid": false},
+      {"size": [1.06, 0.86, 0.04], "at": [0, 0.24, 0.0285], "material": "#120e0c r0.95", "solid": false},
       {"size": [0.03, 0.86, 0.3], "at": [-0.53, 0.24, 0.16], "material": "#1a1512 r0.95", "solid": false},
       {"size": [0.03, 0.86, 0.3], "at": [0.53, 0.24, 0.16], "material": "#1a1512 r0.95", "solid": false},
       {"size": [1.06, 0.24, 0.36], "at": [0, 0, 0.18], "material": "marble_black", "solid": false},
       {"size": [1.06, 0.16, 0.06], "at": [0, 0.95, 0.36], "material": "marble_black", "solid": false},
-      {"size": [1.06, 0.02, 0.07], "at": [0, 0.94, 0.365], "material": "hotel_gold", "solid": false},
+      {"size": [1.06, 0.02, 0.07], "at": [0.0015, 0.94, 0.3635], "material": "hotel_gold", "solid": false},
       {"size": [2.5, 0.05, 0.55], "at": [0, 0, 0.72], "material": "marble_black", "radius": 0.01, "solid": false},
       {"size": [2.3, 0.01, 0.36], "at": [0, 0.05, 0.68], "material": "hotel_marble_cream", "solid": false},
       {"size": [0.04, 0.9, 0.02], "at": [-0.93, 0.14, 0.402], "material": "hotel_marble_cream", "radius": 0.008, "solid": false},
@@ -3904,7 +3904,7 @@
     "hotel_hall_console": {"merge": true, "boxes": [
       {"size": [1.2, 0.05, 0.36], "at": [0, 0.8, 0], "material": "hotel_marble_cream", "radius": 0.012},
       {"size": [1.12, 0.09, 0.32], "at": [0, 0.71, 0], "material": "hotel_walnut", "solid": false},
-      {"size": [1.12, 0.012, 0.325], "at": [0, 0.75, 0], "material": "hotel_gold", "solid": false},
+      {"size": [1.12, 0.012, 0.325], "at": [0.0015, 0.75, 0], "material": "hotel_gold", "solid": false},
       {"size": [0.06, 0.72, 0.06], "at": [-0.5, 0, -0.1], "material": "hotel_walnut", "radius": 0.008, "solid": false},
       {"size": [0.048, 0.72, 0.06], "at": [-0.45, 0, -0.1], "material": "hotel_gold", "radius": 0.008, "solid": false},
       {"size": [0.036, 0.72, 0.06], "at": [-0.4, 0, -0.1], "material": "hotel_walnut", "radius": 0.008, "solid": false},
@@ -3938,7 +3938,7 @@
     "hotel_hall_vase": {"models": [{"scene": "res://art/models/antique_ceramic_vase_01/antique_ceramic_vase_01.gltf", "at": [0, 0, 0]}], "boxes": [
     ]},
     "hotel_kit_pier": {"merge": true, "boxes": [
-      {"size": [0.56, 3.5, 0.03], "at": [0, 0, 0.015], "material": "hotel_kitchen_tile", "solid": false},
+      {"size": [0.56, 3.5, 0.03], "at": [0.0015, 0, 0.0105], "material": "hotel_kitchen_tile", "solid": false},
       {"size": [0.56, 0.16, 0.034], "at": [0, 0, 0.017], "material": "#1e4034 r0.3", "solid": false},
       {"size": [0.56, 0.018, 0.04], "at": [0, 2.18, 0.02], "material": "hotel_gold", "solid": false},
       {"size": [0.56, 0.06, 0.036], "at": [0, 2.12, 0.018], "material": "#1e4034 r0.3", "solid": false}
@@ -3953,8 +3953,8 @@
       {"size": [3.2, 0.92, 1.2], "at": [0, 0, 0], "material": "none"},
       {"size": [3.1, 0.1, 1.05], "at": [0, 0, 0], "material": "#0e0e10 r0.6", "solid": false},
       {"size": [3.2, 0.03, 1.2], "at": [0, 0.1, 0], "material": "#17181a r0.25", "solid": false},
-      {"size": [3.2, 0.29, 1.2], "at": [0, 0.63, 0], "material": "#17181a r0.25", "solid": false},
-      {"size": [3.2, 0.04, 1.24], "at": [0, 0.88, 0], "material": "steel", "solid": false},
+      {"size": [3.2, 0.29, 1.2], "at": [0.0015, 0.63, 0], "material": "#17181a r0.25", "solid": false},
+      {"size": [3.2, 0.04, 1.24], "at": [0, 0.8845, 0], "material": "steel", "solid": false},
       {"size": [3.2, 0.5, 0.6], "at": [0, 0.13, -0.3], "material": "#17181a r0.25", "solid": false},
       {"size": [0.14, 0.5, 0.6], "at": [-1.53, 0.13, 0.3], "material": "#17181a r0.25", "solid": false},
       {"size": [0.21, 0.5, 0.6], "at": [-0.525, 0.13, 0.3], "material": "#17181a r0.25", "solid": false},
@@ -4383,7 +4383,7 @@
       {"size": [1.2, 0.92, 0.7], "at": [0, 0, 0], "material": "none"},
       {"size": [1.2, 0.05, 0.74], "at": [0, 0.87, 0.01], "material": "hotel_marble_white", "solid": false},
       {"size": [1.2, 0.72, 0.62], "at": [0, 0, -0.02], "material": "hotel_walnut", "solid": false},
-      {"size": [1.1, 0.28, 0.7], "at": [0, 0.62, 0.02], "material": "#e6dcc4 r0.22", "radius": 0.03, "solid": false},
+      {"size": [1.1, 0.28, 0.7], "at": [0, 0.62, 0.0185], "material": "#e6dcc4 r0.22", "radius": 0.03, "solid": false},
       {"size": [0.9, 0.03, 0.03], "at": [0, 0.92, 0.27], "material": "#e6dcc4 r0.22", "radius": 0.01, "solid": false},
       {"size": [0.9, 0.03, 0.03], "at": [0, 0.92, -0.17], "material": "#e6dcc4 r0.22", "radius": 0.01, "solid": false},
       {"size": [0.03, 0.03, 0.44], "at": [-0.45, 0.92, 0.05], "material": "#e6dcc4 r0.22", "radius": 0.01, "solid": false},
@@ -4478,7 +4478,7 @@
       {"size": [1.96, 0.025, 0.3], "at": [0, 1.7, -0.12], "material": "hotel_walnut", "solid": false},
       {"size": [1.96, 0.025, 0.3], "at": [0, 2.1, -0.12], "material": "hotel_walnut", "solid": false},
       {"size": [2.1, 0.06, 0.36], "at": [0, 2.27, -0.1], "material": "hotel_walnut", "radius": 0.01, "solid": false},
-      {"size": [2.1, 0.015, 0.37], "at": [0, 2.3, -0.1], "material": "hotel_gold", "solid": false},
+      {"size": [2.1, 0.015, 0.37], "at": [0.0015, 2.3, -0.1], "material": "hotel_gold", "solid": false},
       {"size": [0.9, 0.012, 0.008], "at": [0, 2.33, -0.1], "material": "hotel_walnut", "solid": false},
       {"size": [0.702, 0.012, 0.008], "at": [0, 2.365, -0.1], "material": "hotel_walnut", "solid": false},
       {"size": [0.504, 0.012, 0.008], "at": [0, 2.4, -0.1], "material": "hotel_walnut", "solid": false},
@@ -4568,19 +4568,19 @@
       {"size": [0.7, 1.98, 0.6], "at": [0, 1.62, 0], "material": "none"},
       {"size": [0.7, 0.8, 0.06], "at": [0, 0.85, -0.27], "material": "none"},
       {"size": [0.21, 3.6, 0.6], "at": [-0.455, 0, 0], "material": "hotel_kitchen_tile", "solid": false},
-      {"size": [0.21, 3.6, 0.6], "at": [0.455, 0, 0], "material": "hotel_kitchen_tile", "solid": false},
+      {"size": [0.21, 3.6, 0.6], "at": [0.455, 0, -0.0045], "material": "hotel_kitchen_tile", "solid": false},
       {"size": [0.7, 0.85, 0.6], "at": [0, 0, 0], "material": "hotel_kitchen_tile", "solid": false},
       {"size": [0.7, 1.98, 0.5], "at": [0, 1.62, -0.05], "material": "hotel_kitchen_tile", "solid": false},
-      {"size": [0.7, 0.8, 0.03], "at": [0, 0.84, -0.285], "material": "#4a3a28 r0.8", "solid": false},
+      {"size": [0.7, 0.8, 0.03], "at": [0, 0.84, -0.2865], "material": "#4a3a28 r0.8", "solid": false},
       {"size": [0.7, 0.02, 0.55], "at": [0, 0.85, 0], "material": "steel", "solid": false},
       {"size": [0.7, 0.02, 0.55], "at": [0, 1.6, 0], "material": "#4a3a28 r0.8", "solid": false},
-      {"size": [0.05, 1.62, 0.03], "at": [-0.375, 0.8, 0.3], "material": "hotel_gold", "solid": false},
-      {"size": [0.05, 1.62, 0.03], "at": [0.375, 0.8, 0.3], "material": "hotel_gold", "solid": false},
+      {"size": [0.05, 1.62, 0.03], "at": [-0.3735, 0.8, 0.3], "material": "hotel_gold", "solid": false},
+      {"size": [0.05, 1.62, 0.03], "at": [0.3735, 0.8, 0.3], "material": "hotel_gold", "solid": false},
       {"size": [0.86, 0.05, 0.05], "at": [0, 0.81, 0.31], "material": "hotel_gold", "radius": 0.01, "solid": false},
       {"size": [0.86, 0.04, 0.03], "at": [0, 2.4, 0.3], "material": "hotel_gold", "solid": false},
       {"size": [0.13, 0.5, 0.012], "at": [0.47, 1, 0.294], "material": "#2a1c12 r0.4", "radius": 0.004, "solid": false},
       {"size": [1.16, 0.09, 0.64], "at": [0, 0, 0], "material": "hotel_walnut", "solid": false},
-      {"size": [1.14, 0.05, 0.63], "at": [0, 3.55, 0], "material": "hotel_walnut", "solid": false},
+      {"size": [1.14, 0.05, 0.63], "at": [0, 3.5515, 0], "material": "hotel_walnut", "solid": false},
       {"size": [0.54, 0.24, 0.012], "at": [0, 2.45, 0.297], "material": "#17130f r0.5", "solid": false, "shape": "prism", "points": [[-0.27, 0], [0.27, 0], [0.2608, 0.0621], [0.2338, 0.12], [0.1909, 0.1697], [0.135, 0.2078], [0.0699, 0.2318], [0, 0.24], [-0.0699, 0.2318], [-0.135, 0.2078], [-0.1909, 0.1697], [-0.2338, 0.12], [-0.2608, 0.0621]]},
       {"size": [0.03, 0.02, 0.03], "at": [0, 2.44, 0.312], "material": "hotel_gold", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
       {"size": [0.55, 0.245, 0.01], "at": [0, 2.45, 0.303], "material": "hotel_gold", "radius": 0.008, "solid": false, "shape": "tube", "points": [[0.275, 0, 0], [0.2656, 0.0634, 0], [0.2382, 0.1225, 0], [0.1945, 0.1732, 0], [0.1375, 0.2122, 0], [0.0712, 0.2367, 0], [0, 0.245, 0], [-0.0712, 0.2367, 0], [-0.1375, 0.2122, 0], [-0.1945, 0.1732, 0], [-0.2382, 0.1225, 0], [-0.2656, 0.0634, 0], [-0.275, 0, 0]], "sides": 8},
@@ -4593,19 +4593,19 @@
       {"size": [0.7, 1.28, 0.6], "at": [0, 1.62, 0], "material": "none"},
       {"size": [0.7, 0.8, 0.06], "at": [0, 0.85, -0.27], "material": "none"},
       {"size": [0.21, 2.9, 0.6], "at": [-0.455, 0, 0], "material": "hotel_kitchen_tile", "solid": false},
-      {"size": [0.21, 2.9, 0.6], "at": [0.455, 0, 0], "material": "hotel_kitchen_tile", "solid": false},
+      {"size": [0.21, 2.9, 0.6], "at": [0.455, 0, -0.0045], "material": "hotel_kitchen_tile", "solid": false},
       {"size": [0.7, 0.85, 0.6], "at": [0, 0, 0], "material": "hotel_kitchen_tile", "solid": false},
       {"size": [0.7, 1.28, 0.5], "at": [0, 1.62, -0.05], "material": "hotel_kitchen_tile", "solid": false},
-      {"size": [0.7, 0.8, 0.03], "at": [0, 0.84, -0.285], "material": "#4a3a28 r0.8", "solid": false},
+      {"size": [0.7, 0.8, 0.03], "at": [0, 0.84, -0.2865], "material": "#4a3a28 r0.8", "solid": false},
       {"size": [0.7, 0.02, 0.55], "at": [0, 0.85, 0], "material": "steel", "solid": false},
       {"size": [0.7, 0.02, 0.55], "at": [0, 1.6, 0], "material": "#4a3a28 r0.8", "solid": false},
-      {"size": [0.05, 1.62, 0.03], "at": [-0.375, 0.8, 0.3], "material": "hotel_gold", "solid": false},
-      {"size": [0.05, 1.62, 0.03], "at": [0.375, 0.8, 0.3], "material": "hotel_gold", "solid": false},
+      {"size": [0.05, 1.62, 0.03], "at": [-0.3735, 0.8, 0.3], "material": "hotel_gold", "solid": false},
+      {"size": [0.05, 1.62, 0.03], "at": [0.3735, 0.8, 0.3], "material": "hotel_gold", "solid": false},
       {"size": [0.86, 0.05, 0.05], "at": [0, 0.81, 0.31], "material": "hotel_gold", "radius": 0.01, "solid": false},
       {"size": [0.86, 0.04, 0.03], "at": [0, 2.4, 0.3], "material": "hotel_gold", "solid": false},
       {"size": [0.13, 0.5, 0.012], "at": [0.47, 1, 0.294], "material": "#2a1c12 r0.4", "radius": 0.004, "solid": false},
       {"size": [1.16, 0.09, 0.64], "at": [0, 0, 0], "material": "hotel_walnut", "solid": false},
-      {"size": [1.14, 0.05, 0.63], "at": [0, 2.85, 0], "material": "hotel_walnut", "solid": false},
+      {"size": [1.14, 0.05, 0.63], "at": [0, 2.8515, 0], "material": "hotel_walnut", "solid": false},
       {"size": [0.54, 0.24, 0.012], "at": [0, 2.45, 0.297], "material": "#17130f r0.5", "solid": false, "shape": "prism", "points": [[-0.27, 0], [0.27, 0], [0.2608, 0.0621], [0.2338, 0.12], [0.1909, 0.1697], [0.135, 0.2078], [0.0699, 0.2318], [0, 0.24], [-0.0699, 0.2318], [-0.135, 0.2078], [-0.1909, 0.1697], [-0.2338, 0.12], [-0.2608, 0.0621]]},
       {"size": [0.03, 0.02, 0.03], "at": [0, 2.44, 0.312], "material": "hotel_gold", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
       {"size": [0.55, 0.245, 0.01], "at": [0, 2.45, 0.303], "material": "hotel_gold", "radius": 0.008, "solid": false, "shape": "tube", "points": [[0.275, 0, 0], [0.2656, 0.0634, 0], [0.2382, 0.1225, 0], [0.1945, 0.1732, 0], [0.1375, 0.2122, 0], [0.0712, 0.2367, 0], [0, 0.245, 0], [-0.0712, 0.2367, 0], [-0.1375, 0.2122, 0], [-0.1945, 0.1732, 0], [-0.2382, 0.1225, 0], [-0.2656, 0.0634, 0], [-0.275, 0, 0]], "sides": 8},
@@ -4824,7 +4824,7 @@
     "hotel_kit_cold_room": {"merge": true, "models": [{"scene": "res://art/models/lemon/lemon.gltf", "at": [0.3, 0.66, -1.28]}, {"scene": "res://art/models/lemon/lemon.gltf", "at": [0.38, 0.66, -1.33], "turn": [0, 60, 0]}, {"scene": "res://art/models/lemon/lemon.gltf", "at": [0.42, 0.66, -1.24], "turn": [0, 130, 0]}, {"scene": "res://art/models/yellow_onion/yellow_onion.gltf", "at": [0.78, 0.625, -1.3]}, {"scene": "res://art/models/yellow_onion/yellow_onion.gltf", "at": [0.86, 0.625, -1.25], "turn": [0, 60, 0]}, {"scene": "res://art/models/strawberry_chocolate_cake/strawberry_chocolate_cake.gltf", "at": [0.8, 1.375, -1.3]}], "node": {"scene": "res://game/core/door.tscn", "at": [0, 0, 1.55]}, "boxes": [
       {"size": [1.02, 2.6, 0.1], "at": [-1.09, 0, 1.55], "material": "#e6dcc4 r0.22"},
       {"size": [1.02, 2.6, 0.1], "at": [1.09, 0, 1.55], "material": "#e6dcc4 r0.22"},
-      {"size": [1.2, 0.48, 0.1], "at": [0, 2.12, 1.55], "material": "#e6dcc4 r0.22"},
+      {"size": [1.2, 0.48, 0.1], "at": [0, 2.12, 1.5485], "material": "#e6dcc4 r0.22"},
       {"size": [0.1, 2.6, 3], "at": [-1.55, 0, 0], "material": "#e6dcc4 r0.22"},
       {"size": [0.1, 2.6, 3], "at": [1.55, 0, 0], "material": "#e6dcc4 r0.22"},
       {"size": [3.2, 2.6, 0.06], "at": [0, 0, -1.57], "material": "#e6dcc4 r0.22"},
@@ -4833,7 +4833,7 @@
       {"size": [0.1, 2.14, 0.12], "at": [0.53, 0, 1.56], "material": "#b4b8ba r0.22 m0.7", "solid": false},
       {"size": [1.16, 0.08, 0.12], "at": [0, 2.12, 1.56], "material": "#b4b8ba r0.22 m0.7", "solid": false},
       {"size": [3.24, 0.04, 3.24], "at": [0, 2.62, 0], "material": "hotel_gold", "solid": false},
-      {"size": [3.22, 0.1, 0.02], "at": [0, 0, 1.61], "material": "#1e4034 r0.3", "solid": false},
+      {"size": [3.22, 0.1, 0.02], "at": [0, 0, 1.6115], "material": "#1e4034 r0.3", "solid": false},
       {"size": [0.5, 0.12, 0.02], "at": [0, 2.3, 1.61], "material": "#1c2320 r0.5", "solid": false},
       {"size": [2.9, 0.025, 0.42], "at": [0, 0.35, -1.3], "material": "#b4b8ba r0.22 m0.7", "solid": false},
       {"size": [0.42, 0.025, 1.9], "at": [-1.28, 0.35, -0.1], "material": "#b4b8ba r0.22 m0.7", "solid": false},
@@ -5483,7 +5483,7 @@
       {"size": [1.86, 0.025, 0.42], "at": [0, 1.44, -0.02], "material": "hotel_walnut", "solid": false},
       {"size": [1.86, 0.025, 0.42], "at": [0, 1.86, -0.02], "material": "hotel_walnut", "solid": false},
       {"size": [1.94, 0.05, 0.48], "at": [0, 1.9, -0.02], "material": "hotel_walnut", "radius": 0.01, "solid": false},
-      {"size": [1.94, 0.014, 0.49], "at": [0, 1.92, -0.02], "material": "hotel_gold", "solid": false},
+      {"size": [1.94, 0.014, 0.49], "at": [0.0015, 1.92, -0.02], "material": "hotel_gold", "solid": false},
       {"size": [0.8, 0.012, 0.008], "at": [0, 1.95, 0], "material": "hotel_walnut", "solid": false},
       {"size": [0.624, 0.012, 0.008], "at": [0, 1.985, 0], "material": "hotel_walnut", "solid": false},
       {"size": [0.448, 0.012, 0.008], "at": [0, 2.02, 0], "material": "hotel_walnut", "solid": false}
@@ -5524,7 +5524,7 @@
       {"size": [0.04, 2.1, 0.5], "at": [0, 0, 0], "material": "hotel_walnut", "solid": false},
       {"size": [0.04, 2.1, 0.5], "at": [1.19, 0, 0], "material": "hotel_walnut", "solid": false},
       {"size": [2.48, 0.05, 0.54], "at": [0, 2.1, 0], "material": "hotel_walnut", "radius": 0.01, "solid": false},
-      {"size": [2.48, 0.012, 0.55], "at": [0, 2.12, 0], "material": "hotel_gold", "solid": false},
+      {"size": [2.48, 0.012, 0.55], "at": [0.0015, 2.12, 0], "material": "hotel_gold", "solid": false},
       {"size": [0.42, 0.047, 0.354], "at": [-0.97, 0.13, 0], "material": "#ece5d6 r0.95", "radius": 0.016, "solid": false},
       {"size": [0.412, 0.047, 0.36], "at": [-0.97, 0.18, 0], "material": "#ece5d6 r0.95", "radius": 0.016, "solid": false},
       {"size": [0.42, 0.047, 0.354], "at": [-0.97, 0.23, 0], "material": "#ece5d6 r0.95", "radius": 0.016, "solid": false},
@@ -5759,7 +5759,7 @@
       {"size": [0.04, 2.1, 0.45], "at": [0, 0, 0], "material": "hotel_walnut", "solid": false},
       {"size": [0.04, 2.1, 0.45], "at": [1.09, 0, 0], "material": "hotel_walnut", "solid": false},
       {"size": [2.26, 0.05, 0.49], "at": [0, 2.1, 0], "material": "hotel_walnut", "radius": 0.01, "solid": false},
-      {"size": [2.26, 0.012, 0.5], "at": [0, 2.12, 0], "material": "hotel_gold", "solid": false},
+      {"size": [2.26, 0.012, 0.5], "at": [0.0015, 2.12, 0], "material": "hotel_gold", "solid": false},
       {"size": [0.4, 0.057, 0.314], "at": [-0.82, 0.13, 0], "material": "#ece5d6 r0.95", "radius": 0.016, "solid": false},
       {"size": [0.392, 0.057, 0.32], "at": [-0.82, 0.19, 0], "material": "#ece5d6 r0.95", "radius": 0.016, "solid": false},
       {"size": [0.4, 0.057, 0.314], "at": [-0.82, 0.25, 0], "material": "#ece5d6 r0.95", "radius": 0.016, "solid": false},
@@ -5895,88 +5895,88 @@
       {"size": [2.6, 0.012, 0.75], "at": [0, 0, 0], "material": "#1c1b1a r0.95", "radius": 0.005, "solid": false}
     ]},
     "hotel_kit_tiles_650": {"merge": true, "boxes": [
-      {"size": [6.5, 2.12, 0.03], "at": [0, 0, 0.015], "material": "hotel_kitchen_tile", "solid": false},
+      {"size": [6.5, 2.12, 0.03], "at": [0, 0, 0.0105], "material": "hotel_kitchen_tile", "solid": false},
       {"size": [6.5, 0.06, 0.036], "at": [0, 2.12, 0.018], "material": "#1e4034 r0.3", "solid": false},
       {"size": [6.5, 0.018, 0.044], "at": [0, 2.18, 0.022], "material": "hotel_gold", "solid": false},
-      {"size": [6.5, 0.16, 0.034], "at": [0, 0, 0.017], "material": "#1e4034 r0.3", "solid": false}
+      {"size": [6.5, 0.16, 0.034], "at": [0.0015, 0, 0.017], "material": "#1e4034 r0.3", "solid": false}
     ]},
     "hotel_kit_tiles_429": {"merge": true, "boxes": [
-      {"size": [4.29, 2.12, 0.03], "at": [0, 0, 0.015], "material": "hotel_kitchen_tile", "solid": false},
+      {"size": [4.29, 2.12, 0.03], "at": [0, 0, 0.0105], "material": "hotel_kitchen_tile", "solid": false},
       {"size": [4.29, 0.06, 0.036], "at": [0, 2.12, 0.018], "material": "#1e4034 r0.3", "solid": false},
       {"size": [4.29, 0.018, 0.044], "at": [0, 2.18, 0.022], "material": "hotel_gold", "solid": false},
-      {"size": [4.29, 0.16, 0.034], "at": [0, 0, 0.017], "material": "#1e4034 r0.3", "solid": false}
+      {"size": [4.29, 0.16, 0.034], "at": [0.0015, 0, 0.017], "material": "#1e4034 r0.3", "solid": false}
     ]},
     "hotel_kit_tiles_288": {"merge": true, "boxes": [
-      {"size": [2.88, 2.12, 0.03], "at": [0, 0, 0.015], "material": "hotel_kitchen_tile", "solid": false},
+      {"size": [2.88, 2.12, 0.03], "at": [0, 0, 0.0105], "material": "hotel_kitchen_tile", "solid": false},
       {"size": [2.88, 0.06, 0.036], "at": [0, 2.12, 0.018], "material": "#1e4034 r0.3", "solid": false},
       {"size": [2.88, 0.018, 0.044], "at": [0, 2.18, 0.022], "material": "hotel_gold", "solid": false},
-      {"size": [2.88, 0.16, 0.034], "at": [0, 0, 0.017], "material": "#1e4034 r0.3", "solid": false}
+      {"size": [2.88, 0.16, 0.034], "at": [0.0015, 0, 0.017], "material": "#1e4034 r0.3", "solid": false}
     ]},
     "hotel_kit_tiles_634": {"merge": true, "boxes": [
-      {"size": [6.34, 2.12, 0.03], "at": [0, 0, 0.015], "material": "hotel_kitchen_tile", "solid": false},
+      {"size": [6.34, 2.12, 0.03], "at": [0, 0, 0.0105], "material": "hotel_kitchen_tile", "solid": false},
       {"size": [6.34, 0.06, 0.036], "at": [0, 2.12, 0.018], "material": "#1e4034 r0.3", "solid": false},
       {"size": [6.34, 0.018, 0.044], "at": [0, 2.18, 0.022], "material": "hotel_gold", "solid": false},
-      {"size": [6.34, 0.16, 0.034], "at": [0, 0, 0.017], "material": "#1e4034 r0.3", "solid": false}
+      {"size": [6.34, 0.16, 0.034], "at": [0.0015, 0, 0.017], "material": "#1e4034 r0.3", "solid": false}
     ]},
     "hotel_kit_tiles_629": {"merge": true, "boxes": [
-      {"size": [6.29, 2.12, 0.03], "at": [0, 0, 0.015], "material": "hotel_kitchen_tile", "solid": false},
+      {"size": [6.29, 2.12, 0.03], "at": [0, 0, 0.0105], "material": "hotel_kitchen_tile", "solid": false},
       {"size": [6.29, 0.06, 0.036], "at": [0, 2.12, 0.018], "material": "#1e4034 r0.3", "solid": false},
       {"size": [6.29, 0.018, 0.044], "at": [0, 2.18, 0.022], "material": "hotel_gold", "solid": false},
-      {"size": [6.29, 0.16, 0.034], "at": [0, 0, 0.017], "material": "#1e4034 r0.3", "solid": false}
+      {"size": [6.29, 0.16, 0.034], "at": [0.0015, 0, 0.017], "material": "#1e4034 r0.3", "solid": false}
     ]},
     "hotel_kit_tiles_234": {"merge": true, "boxes": [
-      {"size": [2.34, 2.12, 0.03], "at": [0, 0, 0.015], "material": "hotel_kitchen_tile", "solid": false},
+      {"size": [2.34, 2.12, 0.03], "at": [0, 0, 0.0105], "material": "hotel_kitchen_tile", "solid": false},
       {"size": [2.34, 0.06, 0.036], "at": [0, 2.12, 0.018], "material": "#1e4034 r0.3", "solid": false},
       {"size": [2.34, 0.018, 0.044], "at": [0, 2.18, 0.022], "material": "hotel_gold", "solid": false},
-      {"size": [2.34, 0.16, 0.034], "at": [0, 0, 0.017], "material": "#1e4034 r0.3", "solid": false}
+      {"size": [2.34, 0.16, 0.034], "at": [0.0015, 0, 0.017], "material": "#1e4034 r0.3", "solid": false}
     ]},
     "hotel_kit_tiles_610": {"merge": true, "boxes": [
-      {"size": [6.1, 2.12, 0.03], "at": [0, 0, 0.015], "material": "hotel_kitchen_tile", "solid": false},
+      {"size": [6.1, 2.12, 0.03], "at": [0, 0, 0.0105], "material": "hotel_kitchen_tile", "solid": false},
       {"size": [6.1, 0.06, 0.036], "at": [0, 2.12, 0.018], "material": "#1e4034 r0.3", "solid": false},
       {"size": [6.1, 0.018, 0.044], "at": [0, 2.18, 0.022], "material": "hotel_gold", "solid": false},
-      {"size": [6.1, 0.16, 0.034], "at": [0, 0, 0.017], "material": "#1e4034 r0.3", "solid": false}
+      {"size": [6.1, 0.16, 0.034], "at": [0.0015, 0, 0.017], "material": "#1e4034 r0.3", "solid": false}
     ]},
     "hotel_kit_tiles_729": {"merge": true, "boxes": [
-      {"size": [7.29, 2.12, 0.03], "at": [0, 0, 0.015], "material": "hotel_kitchen_tile", "solid": false},
+      {"size": [7.29, 2.12, 0.03], "at": [0, 0, 0.0105], "material": "hotel_kitchen_tile", "solid": false},
       {"size": [7.29, 0.06, 0.036], "at": [0, 2.12, 0.018], "material": "#1e4034 r0.3", "solid": false},
       {"size": [7.29, 0.018, 0.044], "at": [0, 2.18, 0.022], "material": "hotel_gold", "solid": false},
-      {"size": [7.29, 0.16, 0.034], "at": [0, 0, 0.017], "material": "#1e4034 r0.3", "solid": false}
+      {"size": [7.29, 0.16, 0.034], "at": [0.0015, 0, 0.017], "material": "#1e4034 r0.3", "solid": false}
     ]},
     "hotel_kit_tiles_134": {"merge": true, "boxes": [
-      {"size": [1.34, 2.12, 0.03], "at": [0, 0, 0.015], "material": "hotel_kitchen_tile", "solid": false},
+      {"size": [1.34, 2.12, 0.03], "at": [0, 0, 0.0105], "material": "hotel_kitchen_tile", "solid": false},
       {"size": [1.34, 0.06, 0.036], "at": [0, 2.12, 0.018], "material": "#1e4034 r0.3", "solid": false},
       {"size": [1.34, 0.018, 0.044], "at": [0, 2.18, 0.022], "material": "hotel_gold", "solid": false},
-      {"size": [1.34, 0.16, 0.034], "at": [0, 0, 0.017], "material": "#1e4034 r0.3", "solid": false}
+      {"size": [1.34, 0.16, 0.034], "at": [0.0015, 0, 0.017], "material": "#1e4034 r0.3", "solid": false}
     ]},
     "hotel_kit_tiles_254": {"merge": true, "boxes": [
-      {"size": [2.54, 2.12, 0.03], "at": [0, 0, 0.015], "material": "hotel_kitchen_tile", "solid": false},
+      {"size": [2.54, 2.12, 0.03], "at": [0, 0, 0.0105], "material": "hotel_kitchen_tile", "solid": false},
       {"size": [2.54, 0.06, 0.036], "at": [0, 2.12, 0.018], "material": "#1e4034 r0.3", "solid": false},
       {"size": [2.54, 0.018, 0.044], "at": [0, 2.18, 0.022], "material": "hotel_gold", "solid": false},
-      {"size": [2.54, 0.16, 0.034], "at": [0, 0, 0.017], "material": "#1e4034 r0.3", "solid": false}
+      {"size": [2.54, 0.16, 0.034], "at": [0.0015, 0, 0.017], "material": "#1e4034 r0.3", "solid": false}
     ]},
     "hotel_kit_tiles_244": {"merge": true, "boxes": [
-      {"size": [2.44, 2.12, 0.03], "at": [0, 0, 0.015], "material": "hotel_kitchen_tile", "solid": false},
+      {"size": [2.44, 2.12, 0.03], "at": [0, 0, 0.0105], "material": "hotel_kitchen_tile", "solid": false},
       {"size": [2.44, 0.06, 0.036], "at": [0, 2.12, 0.018], "material": "#1e4034 r0.3", "solid": false},
       {"size": [2.44, 0.018, 0.044], "at": [0, 2.18, 0.022], "material": "hotel_gold", "solid": false},
-      {"size": [2.44, 0.16, 0.034], "at": [0, 0, 0.017], "material": "#1e4034 r0.3", "solid": false}
+      {"size": [2.44, 0.16, 0.034], "at": [0.0015, 0, 0.017], "material": "#1e4034 r0.3", "solid": false}
     ]},
     "hotel_kit_tiles_980": {"merge": true, "boxes": [
-      {"size": [9.8, 2.12, 0.03], "at": [0, 0, 0.015], "material": "hotel_kitchen_tile", "solid": false},
+      {"size": [9.8, 2.12, 0.03], "at": [0, 0, 0.0105], "material": "hotel_kitchen_tile", "solid": false},
       {"size": [9.8, 0.06, 0.036], "at": [0, 2.12, 0.018], "material": "#1e4034 r0.3", "solid": false},
       {"size": [9.8, 0.018, 0.044], "at": [0, 2.18, 0.022], "material": "hotel_gold", "solid": false},
-      {"size": [9.8, 0.16, 0.034], "at": [0, 0, 0.017], "material": "#1e4034 r0.3", "solid": false}
+      {"size": [9.8, 0.16, 0.034], "at": [0.0015, 0, 0.017], "material": "#1e4034 r0.3", "solid": false}
     ]},
     "hotel_kit_tiles_229": {"merge": true, "boxes": [
-      {"size": [2.29, 2.12, 0.03], "at": [0, 0, 0.015], "material": "hotel_kitchen_tile", "solid": false},
+      {"size": [2.29, 2.12, 0.03], "at": [0, 0, 0.0105], "material": "hotel_kitchen_tile", "solid": false},
       {"size": [2.29, 0.06, 0.036], "at": [0, 2.12, 0.018], "material": "#1e4034 r0.3", "solid": false},
       {"size": [2.29, 0.018, 0.044], "at": [0, 2.18, 0.022], "material": "hotel_gold", "solid": false},
-      {"size": [2.29, 0.16, 0.034], "at": [0, 0, 0.017], "material": "#1e4034 r0.3", "solid": false}
+      {"size": [2.29, 0.16, 0.034], "at": [0.0015, 0, 0.017], "material": "#1e4034 r0.3", "solid": false}
     ]},
     "hotel_kit_tiles_755": {"merge": true, "boxes": [
-      {"size": [7.55, 2.12, 0.03], "at": [0, 0, 0.015], "material": "hotel_kitchen_tile", "solid": false},
+      {"size": [7.55, 2.12, 0.03], "at": [0, 0, 0.0105], "material": "hotel_kitchen_tile", "solid": false},
       {"size": [7.55, 0.06, 0.036], "at": [0, 2.12, 0.018], "material": "#1e4034 r0.3", "solid": false},
       {"size": [7.55, 0.018, 0.044], "at": [0, 2.18, 0.022], "material": "hotel_gold", "solid": false},
-      {"size": [7.55, 0.16, 0.034], "at": [0, 0, 0.017], "material": "#1e4034 r0.3", "solid": false}
+      {"size": [7.55, 0.16, 0.034], "at": [0.0015, 0, 0.017], "material": "#1e4034 r0.3", "solid": false}
     ]},
     "hotel_library_shelf_a": {"merge": true, "boxes": [
       {"size": [1.1, 0.08, 0.35], "at": [0, 0, 0], "material": "#1c120c r0.5", "solid": false},
@@ -6474,7 +6474,7 @@
       {"size": [0.0458, 0.2687, 0.1906], "at": [-0.4708, 0.615, 0.0246], "material": "#8a7a58 r0.7", "solid": false},
       {"size": [0.0473, 0.007, 0.004], "at": [-0.4708, 0.83, 0.132], "material": "hotel_gold", "solid": false},
       {"size": [0.0579, 0.291, 0.1804], "at": [-0.4165, 0.615, 0.0441], "material": "#8a7a58 r0.7", "solid": false},
-      {"size": [0.0594, 0.007, 0.004], "at": [-0.4165, 0.8478, 0.132], "material": "hotel_gold", "solid": false},
+      {"size": [0.0594, 0.007, 0.004], "at": [-0.4165, 0.8478, 0.1335], "material": "hotel_gold", "solid": false},
       {"size": [0.0412, 0.3051, 0.2103], "at": [-0.3644, 0.615, 0.0143], "material": "#8a7a58 r0.7", "solid": false},
       {"size": [0.0286, 0.2628, 0.1795], "at": [-0.327, 0.615, 0.0333], "material": "#8a7a58 r0.7", "solid": false},
       {"size": [0.0313, 0.2572, 0.2053], "at": [-0.2946, 0.615, 0.0193], "material": "#1f3a2e r0.6", "solid": false},
@@ -6712,7 +6712,7 @@
       {"size": [1.12, 0.03, 0.44], "at": [0, 3.07, 0.04], "material": "hotel_gold", "solid": false},
       {"size": [0.0415, 0.3179, 0.2191], "at": [-0.473, 0.615, 0.0228], "material": "#8a7a58 r0.7", "solid": false},
       {"size": [0.0586, 0.2889, 0.1772], "at": [-0.4204, 0.615, 0.0456], "material": "#8a7a58 r0.7", "solid": false},
-      {"size": [0.0601, 0.007, 0.004], "at": [-0.4204, 0.8461, 0.132], "material": "hotel_gold", "solid": false},
+      {"size": [0.0601, 0.007, 0.004], "at": [-0.4204, 0.8461, 0.1335], "material": "hotel_gold", "solid": false},
       {"size": [0.0407, 0.2984, 0.2165], "at": [-0.3682, 0.615, 0.0175], "material": "#8a7a58 r0.7", "solid": false},
       {"size": [0.0392, 0.3113, 0.2185], "at": [-0.3258, 0.615, 0.0199], "material": "#8a7a58 r0.7", "solid": false},
       {"size": [0.0277, 0.2958, 0.188], "at": [-0.2898, 0.615, 0.028], "material": "#8a7a58 r0.7", "solid": false},
@@ -6929,14 +6929,14 @@
       {"size": [1.1, 3.1, 0.34], "at": [0, 0, 0], "material": "none"}
     ]},
     "hotel_library_panel": {"merge": true, "boxes": [
-      {"size": [2.06, 3.1, 0.08], "at": [0, 0, 0], "material": "hotel_walnut"},
+      {"size": [2.06, 3.1, 0.08], "at": [0, 0.0045, 0], "material": "hotel_walnut"},
       {"size": [0.86, 0.7, 0.02], "at": [-0.48, 0.2, 0.045], "material": "#4a2a1a r0.5", "radius": 0.004, "solid": false},
       {"size": [0.86, 1.85, 0.02], "at": [-0.48, 1.05, 0.045], "material": "#4a2a1a r0.5", "radius": 0.004, "solid": false},
       {"size": [0.86, 0.7, 0.02], "at": [0.48, 0.2, 0.045], "material": "#4a2a1a r0.5", "radius": 0.004, "solid": false},
       {"size": [0.86, 1.85, 0.02], "at": [0.48, 1.05, 0.045], "material": "#4a2a1a r0.5", "radius": 0.004, "solid": false},
       {"size": [2.08, 0.05, 0.14], "at": [0, 3.02, 0], "material": "hotel_walnut", "solid": false},
       {"size": [2.08, 0.03, 0.18], "at": [0, 3.07, 0], "material": "hotel_gold", "solid": false},
-      {"size": [2.06, 0.12, 0.1], "at": [0, 0, 0], "material": "#1c120c r0.5", "solid": false},
+      {"size": [2.06, 0.12, 0.1], "at": [0.0015, 0, 0], "material": "#1c120c r0.5", "solid": false},
       {"size": [0.86, 0.008, 0.006], "at": [-0.48, 1.04, 0.056], "material": "hotel_gold", "solid": false},
       {"size": [0.86, 0.008, 0.006], "at": [-0.48, 2.9, 0.056], "material": "hotel_gold", "solid": false},
       {"size": [0.86, 0.008, 0.006], "at": [0.48, 1.04, 0.056], "material": "hotel_gold", "solid": false},
@@ -7331,7 +7331,7 @@
       {"size": [0.05, 0.62, 0.15], "at": [0.18, 0.62, 0.075], "material": "hotel_gold", "radius": 0.01, "solid": false},
       {"size": [0.4, 0.03, 0.17], "at": [0, 0.62, 0.085], "material": "hotel_gold", "solid": false},
       {"size": [0.13, 0.36, 0.13], "at": [0, 0.66, 0.1], "material": "glass", "solid": false, "shape": "cylinder"},
-      {"size": [0.42, 0.42, 0.17], "at": [0, 1.06, 0.085], "material": "hotel_brass", "radius": 0.02},
+      {"size": [0.42, 0.42, 0.17], "at": [0, 1.06, 0.0835], "material": "hotel_brass", "radius": 0.02},
       {"size": [0.28, 0.035, 0.012], "at": [0, 1.33, 0.172], "material": "#0c0a08 r0.9", "solid": false},
       {"size": [0.32, 0.05, 0.02], "at": [0, 1.365, 0.18], "material": "hotel_gold", "radius": 0.006, "solid": false},
       {"size": [0.012, 0.12, 0.01], "at": [-0.12, 1.1, 0.172], "material": "hotel_gold", "solid": false},
@@ -7464,7 +7464,7 @@
       {"size": [0.46, 0.03, 0.34], "at": [0, 0.37, 0], "material": "chrome", "radius": 0.01, "solid": false},
       {"size": [0.03, 0.36, 0.34], "at": [-0.215, 0.02, 0], "material": "chrome", "solid": false},
       {"size": [0.03, 0.36, 0.34], "at": [0.215, 0.02, 0], "material": "chrome", "solid": false},
-      {"size": [0.42, 0.36, 0.02], "at": [0, 0.02, -0.16], "material": "#2a2420 r0.6", "solid": false},
+      {"size": [0.42, 0.36, 0.02], "at": [0, 0.02, -0.1615], "material": "#2a2420 r0.6", "solid": false},
       {"size": [0.4, 0.004, 0.3], "at": [0, 0.2, 0], "material": "chrome", "solid": false},
       {"size": [0.38, 0.004, 0.3], "at": [0, 0.034, 0], "material": "#ff8a3a g0.6", "solid": false},
       {"size": [0.07, 0.075, 0.07], "at": [0, 0.4, 0], "material": "hotel_gold", "solid": false, "shape": "lathe", "points": [[0.02, 0], [0.02, 0.05], [0.035, 0.055], [0, 0.075]], "sides": 12}
@@ -7493,7 +7493,7 @@
     "hotel_barber_bench": {"merge": true, "seats": [{"at": [-0.77, 0.45, 0.05], "size": [0.7, 1.0, 0.55]}, {"at": [0, 0.45, 0.05], "size": [0.7, 1.0, 0.55]}, {"at": [0.77, 0.45, 0.05], "size": [0.7, 1.0, 0.55]}], "boxes": [
       {"size": [2.3, 0.09, 0.5], "at": [0, 0.36, 0], "material": "leather", "radius": 0.035},
       {"size": [2.34, 0.05, 0.54], "at": [0, 0.32, 0], "material": "hotel_walnut", "radius": 0.01, "solid": false},
-      {"size": [2.34, 0.012, 0.55], "at": [0, 0.33, 0], "material": "hotel_gold", "solid": false},
+      {"size": [2.34, 0.012, 0.55], "at": [0.0015, 0.33, 0], "material": "hotel_gold", "solid": false},
       {"size": [2.3, 0.42, 0.09], "at": [0, 0.5, -0.25], "material": "leather", "radius": 0.035},
       {"size": [0.012, 0.36, 0.01], "at": [-0.77, 0.53, -0.2], "material": "hotel_gold", "solid": false},
       {"size": [0.012, 0.36, 0.01], "at": [0, 0.53, -0.2], "material": "hotel_gold", "solid": false},
@@ -7520,7 +7520,7 @@
       {"size": [0.15, 0.52, 0.15], "at": [0, -0.26, 0.13], "material": "glass", "solid": false, "shape": "cylinder"},
       {"size": [0.05, 0.05, 0.1], "at": [0, -0.33, 0.05], "material": "hotel_gold", "solid": false},
       {"size": [0.05, 0.05, 0.1], "at": [0, 0.28, 0.05], "material": "hotel_gold", "solid": false},
-      {"size": [0.1, 0.8, 0.015], "at": [0, -0.4, 0.0075], "material": "hotel_walnut", "radius": 0.004, "solid": false}
+      {"size": [0.1, 0.8, 0.015], "at": [0, -0.4, 0.006], "material": "hotel_walnut", "radius": 0.004, "solid": false}
     ]},
     "hotel_barber_hair": {"script": "res://game/props/hotel/barber_hair.gd", "boxes": [
     ]},
@@ -7534,7 +7534,7 @@
     ]},
     "hotel_library_nook_post": {"boxes": [
       {"size": [0.36, 3.1, 0.34], "at": [0, 0, 0], "material": "hotel_walnut"},
-      {"size": [0.4, 0.03, 0.4], "at": [0, 3.07, 0], "material": "hotel_gold", "solid": false}
+      {"size": [0.4, 0.03, 0.4], "at": [0, 3.0715, 0], "material": "hotel_gold", "solid": false}
     ]},
     "hotel_library_sofa": {"merge": true, "seats": [{"at": [-0.425, 0.46, 0.05], "size": [0.8, 1.0, 0.75]}, {"at": [0.425, 0.46, 0.05], "size": [0.8, 1.0, 0.75]}], "boxes": [
       {"size": [2.05, 0.1, 0.8], "at": [0, 0.06, 0], "material": "hotel_walnut", "radius": 0.02},
@@ -7560,7 +7560,7 @@
     "hotel_odd_motel": {"script": "res://game/props/hotel/hotel_motel.gd", "boxes": [
     ]},
     "hotel_odd_motel_shell": {"merge": true, "boxes": [
-      {"size": [5.8, 0.012, 6.8], "at": [0, 0, 0], "material": "hotel_odd_shag", "solid": false},
+      {"size": [5.8, 0.012, 6.8], "at": [-0.0015, 0, 0.0045], "material": "hotel_odd_shag", "solid": false},
       {"size": [5.8, 0.02, 6.8], "at": [0, 2.47, 0], "material": "hotel_odd_popcorn", "solid": false},
       {"size": [0.05, 2.47, 0.88], "at": [-2.875, 0, -2.96], "material": "hotel_odd_paneling", "solid": false},
       {"size": [0.05, 2.47, 4.98], "at": [-2.875, 0, 0.91], "material": "hotel_odd_paneling", "solid": false},
@@ -7583,10 +7583,10 @@
       {"size": [0.03, 2.17, 0.07], "at": [-2.84, 0, -2.615], "material": "#4a2812 r0.45", "solid": false},
       {"size": [0.03, 2.17, 0.07], "at": [-2.84, 0, -1.585], "material": "#4a2812 r0.45", "solid": false},
       {"size": [0.03, 0.07, 1.1], "at": [-2.84, 2.1, -2.1], "material": "#4a2812 r0.45", "solid": false},
-      {"size": [0.04, 1.37, 0.06], "at": [2.785, 0.74, -2.23], "material": "#4a2812 r0.45", "solid": false},
-      {"size": [0.04, 1.37, 0.06], "at": [2.785, 0.74, 0.43], "material": "#4a2812 r0.45", "solid": false},
+      {"size": [0.04, 1.37, 0.06], "at": [2.785, 0.74, -2.2285], "material": "#4a2812 r0.45", "solid": false},
+      {"size": [0.04, 1.37, 0.06], "at": [2.785, 0.74, 0.4285], "material": "#4a2812 r0.45", "solid": false},
       {"size": [0.04, 0.06, 2.72], "at": [2.785, 2.05, -0.9], "material": "#4a2812 r0.45", "solid": false},
-      {"size": [0.12, 0.04, 2.76], "at": [2.76, 0.76, -0.9], "material": "#4a2812 r0.45", "solid": false},
+      {"size": [0.12, 0.04, 2.76], "at": [2.76, 0.7615, -0.9], "material": "#4a2812 r0.45", "solid": false},
       {"size": [0.03, 1.25, 0.05], "at": [2.85, 0.8, -0.9], "material": "#d8d4c8 r0.4", "solid": false},
       {"size": [1.3, 2.47, 0.08], "at": [-2.25, 0, 1.6], "material": "hotel_odd_paneling"},
       {"size": [0.2, 2.47, 0.08], "at": [-0.6, 0, 1.6], "material": "hotel_odd_paneling"},
@@ -7594,7 +7594,7 @@
       {"size": [0.08, 2.47, 1.8], "at": [-0.46, 0, 2.5], "material": "hotel_odd_paneling"},
       {"size": [2.36, 0.014, 1.74], "at": [-1.69, 0.002, 2.5], "material": "tile", "solid": false},
       {"size": [0.02, 1.3, 1.72], "at": [-2.84, 0.02, 2.5], "material": "tile", "solid": false},
-      {"size": [2.32, 1.3, 0.02], "at": [-1.68, 0.02, 3.34], "material": "tile", "solid": false},
+      {"size": [2.32, 1.3, 0.02], "at": [-1.68, 0.02, 3.3385], "material": "tile", "solid": false},
       {"size": [0.02, 1.3, 1.7], "at": [-0.51, 0.02, 2.5], "material": "tile", "solid": false},
       {"size": [1.24, 1.3, 0.02], "at": [-2.2, 0.02, 1.65], "material": "tile", "solid": false},
       {"size": [0.06, 0.04, 1.72], "at": [-2.83, 1.32, 2.5], "material": "#d88a2c r0.5", "solid": false},
@@ -8884,7 +8884,7 @@
       {"size": [0.58, 0.56, 0.06], "at": [0, 1.3, 0.05], "material": "#121614 r0.5", "solid": false},
       {"size": [1.8, 0.08, 0.5], "at": [0, 3.3, 0.25], "material": "hotel_walnut", "radius": 0.01, "solid": false},
       {"size": [1.9, 0.05, 0.55], "at": [0, 3.38, 0.275], "material": "hotel_walnut", "radius": 0.01, "solid": false},
-      {"size": [1.81, 0.01, 0.51], "at": [0, 3.295, 0.255], "material": "hotel_gold", "solid": false},
+      {"size": [1.81, 0.01, 0.51], "at": [0, 3.295, 0.2535], "material": "hotel_gold", "solid": false},
       {"size": [1.78, 0.16, 0.47], "at": [0, 0, 0.235], "material": "hotel_walnut", "radius": 0.01, "solid": false},
       {"size": [1.79, 0.01, 0.475], "at": [0, 0.16, 0.237], "material": "hotel_gold", "solid": false},
       {"size": [0.54, 0.012, 0.3], "at": [0, 1.315, 0.22], "material": "hotel_velvet_green", "solid": false},
@@ -9439,7 +9439,7 @@
     ]},
     "hotel_wall_safe": {"merge": true, "script": "res://game/props/hotel/room_safe.gd", "boxes": [
       {"size": [0.4, 0.32, 0.02], "at": [0, -0.16, 0.01], "material": "hotel_walnut", "radius": 0.006, "solid": false},
-      {"size": [0.37, 0.29, 0.03], "at": [0, -0.145, 0.015], "material": "hotel_gold", "radius": 0.004, "solid": false},
+      {"size": [0.37, 0.29, 0.03], "at": [0, -0.145, 0.0135], "material": "hotel_gold", "radius": 0.004, "solid": false},
       {"size": [0.34, 0.02, 0.08], "at": [0, 0.115, 0.05], "material": "#4a594f r0.4 m0.3", "solid": false},
       {"size": [0.34, 0.02, 0.08], "at": [0, -0.135, 0.05], "material": "#4a594f r0.4 m0.3", "solid": false},
       {"size": [0.02, 0.25, 0.08], "at": [-0.16, -0.125, 0.05], "material": "#4a594f r0.4 m0.3", "solid": false},
@@ -9447,7 +9447,7 @@
       {"size": [0.3, 0.23, 0.004], "at": [0, -0.115, 0.031], "material": "#141a17 r0.9", "solid": false}
     ]},
     "hotel_bathroom": {"merge": true, "boxes": [
-      {"size": [2.24, 0.012, 2.84], "at": [0, 0, 0], "material": "hotel_marble", "solid": false},
+      {"size": [2.24, 0.012, 2.84], "at": [-0.0045, 0, 0.0015], "material": "hotel_marble", "solid": false},
       {"size": [2.24, 1.35, 0.014], "at": [0, 0, -1.413], "material": "hotel_marble_white", "solid": false},
       {"size": [2.244, 0.05, 0.02], "at": [0, 1.35, -1.413], "material": "marble_black", "solid": false},
       {"size": [2.244, 0.012, 0.022], "at": [0, 1.29, -1.413], "material": "hotel_gold", "solid": false},
@@ -9474,7 +9474,7 @@
       {"size": [0.56, 0.775, 2.8], "at": [0, 0, 0], "material": "hotel_gold", "radius": 0.005, "solid": false, "shape": "tube", "points": [[-0.28, 0.775, 1.4], [-0.28, 0.775, 1.345], [-0.12, 0.775, 1.345]], "sides": 8}
     ]},
     "hotel_bathroom_outer": {"merge": true, "boxes": [
-      {"size": [2.24, 0.012, 2.84], "at": [0, 0, 0], "material": "hotel_marble", "solid": false},
+      {"size": [2.24, 0.012, 2.84], "at": [0.0015, 0, 0.0045], "material": "hotel_marble", "solid": false},
       {"size": [2.24, 1.35, 0.014], "at": [0, 0, -1.413], "material": "hotel_marble_white", "solid": false},
       {"size": [2.244, 0.05, 0.02], "at": [0, 1.35, -1.413], "material": "marble_black", "solid": false},
       {"size": [2.244, 0.012, 0.022], "at": [0, 1.29, -1.413], "material": "hotel_gold", "solid": false},
@@ -9552,7 +9552,7 @@
       {"size": [0.67, 0.02, 0.67], "at": [0, 0, 0.01], "material": "hotel_gold", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0.295, 0], [0.33, 0], [0.335, 0.02], [0.295, 0.02]], "sides": 40},
       {"size": [0.05, 0.1, 0.02], "at": [0, 0.31, 0.012], "material": "hotel_gold", "radius": 0.008, "solid": false},
       {"size": [0.12, 0.05, 0.018], "at": [0, 0.31, 0.012], "material": "hotel_gold", "radius": 0.008, "solid": false},
-      {"size": [0.5, 0.01, 0.11], "at": [0, -0.42, 0.065], "material": "glass", "solid": false},
+      {"size": [0.5, 0.01, 0.11], "at": [0, -0.4185, 0.065], "material": "glass", "solid": false},
       {"size": [0.012, 0.03, 0.1], "at": [-0.2, -0.44, 0.055], "material": "hotel_gold", "solid": false},
       {"size": [0.012, 0.03, 0.1], "at": [0.2, -0.44, 0.055], "material": "hotel_gold", "solid": false}
     ]},
@@ -9664,7 +9664,7 @@
       {"size": [1.6, 1.1, 0.2], "at": [0, 1.19, -0.1], "material": "hotel_marble_cream", "solid": false},
       {"size": [1.2, 0.2, 0.18], "at": [0, 2.29, -0.11], "material": "hotel_marble_cream", "solid": false},
       {"size": [0.8, 0.2, 0.16], "at": [0, 2.49, -0.12], "material": "hotel_marble_cream", "solid": false},
-      {"size": [0.92, 0.8, 0.04], "at": [0, 0, -0.18], "material": "#17120f r0.95"},
+      {"size": [0.92, 0.8, 0.04], "at": [0, 0, -0.1815], "material": "#17120f r0.95"},
       {"size": [1.9, 0.04, 0.75], "at": [0, 0, 0.3], "material": "marble_black"},
       {"size": [0.9, 0.1, 0.05], "at": [0, 0.06, 0.06], "material": "hotel_gold", "radius": 0.01, "solid": false},
       {"size": [0.88, 0.02, 0.03], "at": [0, 0.7, 0.06], "material": "hotel_gold", "solid": false},
@@ -10354,7 +10354,7 @@
     ]},
     "hotel_stories_tall_clock": {"merge": true, "script": "res://game/props/hotel/building_clock.gd", "boxes": [
       {"size": [0.56, 0.4, 0.32], "at": [0, 0, 0], "material": "hotel_walnut", "radius": 0.012},
-      {"size": [0.57, 0.02, 0.33], "at": [0, 0.38, 0], "material": "hotel_gold", "solid": false},
+      {"size": [0.57, 0.02, 0.33], "at": [0, 0.3815, 0], "material": "hotel_gold", "solid": false},
       {"size": [0.42, 1.1, 0.03], "at": [0, 0.42, -0.13], "material": "hotel_walnut"},
       {"size": [0.05, 1.12, 0.26], "at": [-0.21, 0.4, 0], "material": "hotel_walnut"},
       {"size": [0.05, 1.12, 0.26], "at": [0.21, 0.4, 0], "material": "hotel_walnut"},
@@ -10448,7 +10448,7 @@
     ]},
     "hotel_stories_pen": {"merge": true, "script": "res://game/props/hotel/sleep_pen.gd", "boxes": [
       {"size": [0.56, 0.08, 0.34], "at": [0, 0, 0], "material": "hotel_walnut", "radius": 0.012},
-      {"size": [0.57, 0.01, 0.35], "at": [0, 0.07, 0], "material": "hotel_gold", "solid": false},
+      {"size": [0.57, 0.01, 0.35], "at": [0, 0.0715, 0], "material": "hotel_gold", "solid": false},
       {"size": [0.46, 0.022, 0.2], "at": [0, 0.08, 0.02], "material": "#f0e6d0 r0.9", "radius": 0.002, "solid": false},
       {"size": [0.44, 0.0005, 0.0012], "at": [0, 0.102, -0.07], "material": "#b8c4b0 r0.9", "solid": false},
       {"size": [0.44, 0.0005, 0.0012], "at": [0, 0.102, -0.04], "material": "#b8c4b0 r0.9", "solid": false},

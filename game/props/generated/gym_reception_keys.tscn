@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 7adf05a9cb4abefc2b4e35ba7edc77cf as 8a385f884d7c037ec519279a44db7e1b
+; built from 2ba54f9ffc1f312e0e8cfb04aa23c1b9 as 648fe25965e401d43a63720f2e514a39
 
 [ext_resource type="Material" path="res://art/materials/maple.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/gym/reception_keys.gd" id="ext_2"]
@@ -34,7 +34,7 @@ size = Vector3(0.64, 0.035, 0.03)
 script = ExtResource("ext_2")
 
 [node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33, 0.01)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33, 0.0115)
 mesh = SubResource("box_1")
 
 [node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
