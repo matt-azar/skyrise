@@ -4,6 +4,7 @@ render_mode ambient_light_disabled;
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "d88_mirror.gdshaderinc"
 #include "res://game/finale/figure_carving.gdshaderinc"
+#include "res://game/finale/finale_sides.gdshaderinc"
 
 uniform sampler2D rock_color : source_color, hint_default_white, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -26,10 +27,6 @@ varying vec3 place;
 varying vec3 facing;
 varying vec3 grain_at;
 varying flat float copy;
-
-vec3 three(sampler2D from, vec3 p, vec3 w) {
-	return texture(from, p.zy).rgb * w.x + texture(from, p.xz).rgb * w.y + texture(from, p.xy).rgb * w.z;
-}
 
 void vertex() {
 	bool is_copy = d88_is_copy(MODEL_MATRIX);
@@ -92,7 +89,7 @@ void fragment() {
 	vec3 eye = d88_upright(CAMERA_POSITION_WORLD, copy > 0.5);
 	vec3 n = normalize(facing) * (FRONT_FACING ? 1.0 : 1.0);
 	vec3 w = pow(abs(n), vec3(5.0));
-	w /= w.x + w.y + w.z;
+	w = sides_that_count(w);
 	float open = COLOR.r;
 	float seen = COLOR.g;
 	vec2 kind = COLOR.ab;
@@ -212,10 +209,7 @@ void fragment() {
 	metal = max(metal, inlaid);
 	leaf = mix(leaf, gold, inlaid);
 	vec3 color = mix(mix(ground, blue, second * (1.0 - inlaid)), leaf, metal);
-	vec2 bump_x = texture(rock_normal, p.zy * 0.45).xy * 2.0 - 1.0;
-	vec2 bump_y = texture(rock_normal, p.xz * 0.45).xy * 2.0 - 1.0;
-	vec2 bump_z = texture(rock_normal, p.xy * 0.45).xy * 2.0 - 1.0;
-	vec3 bump = vec3(0.0, bump_x.y, bump_x.x) * w.x + vec3(bump_y.x, 0.0, bump_y.y) * w.y + vec3(bump_z.x, bump_z.y, 0.0) * w.z;
+	vec3 bump = three_bump(rock_normal, p * 0.45, w);
 	vec3 bent = normalize(n + bump * 0.25 + (lie - 0.5) * (reads == 2 ? 0.07 : 0.16) * metal * (1.0 - inlaid * 0.85));
 	vec3 view = normalize(eye - place);
 	if (dot(bent, view) < 0.0 && !FRONT_FACING) {

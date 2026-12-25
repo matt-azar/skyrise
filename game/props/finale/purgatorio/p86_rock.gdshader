@@ -2,6 +2,7 @@ shader_type spatial;
 // The marble of the seventh terrace: finale_rock.gdshader, with colors in its beds and with
 // firelight that is never still.
 #include "res://game/finale/finale_light.gdshaderinc"
+#include "res://game/finale/finale_sides.gdshaderinc"
 
 uniform sampler2D rock_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -28,17 +29,6 @@ float lump(vec3 p) {
 	return mix(mix(c.x, c.y, f.x), mix(c.z, c.w, f.x), f.y);
 }
 
-vec3 three(sampler2D from, vec3 p, vec3 w) {
-	return texture(from, p.zy).rgb * w.x + texture(from, p.xz).rgb * w.y + texture(from, p.xy).rgb * w.z;
-}
-
-vec3 bumps(sampler2D from, vec3 p, vec3 w) {
-	vec2 x = texture(from, p.zy).xy * 2.0 - 1.0;
-	vec2 y = texture(from, p.xz).xy * 2.0 - 1.0;
-	vec2 z = texture(from, p.xy).xy * 2.0 - 1.0;
-	return vec3(0.0, x.y, x.x) * w.x + vec3(y.x, 0.0, y.y) * w.y + vec3(z.x, z.y, 0.0) * w.z;
-}
-
 void vertex() {
 	place = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
@@ -47,7 +37,7 @@ void vertex() {
 void fragment() {
 	vec3 n = normalize(facing);
 	vec3 w = pow(abs(n), vec3(5.0));
-	w /= w.x + w.y + w.z;
+	w = sides_that_count(w);
 	vec3 p = place / meters;
 	vec3 near = three(rock_color, p, w);
 	float wide = dot(texture(rock_color, p.zy * 0.21 + 0.37).rgb * w.x + texture(rock_color, p.xz * 0.21).rgb * w.y + texture(rock_color, p.xy * 0.21 + 0.6).rgb * w.z, vec3(0.333));
@@ -58,12 +48,12 @@ void fragment() {
 	float band = lump(vec3(place.x * 0.10, bed * 1.1, place.z * 0.10));
 	color *= mix(vec3(0.80, 0.80, 0.84), vec3(1.14, 1.07, 0.98), smoothstep(0.25, 0.75, band));
 	color = mix(color, color * vec3(1.0, 0.74, 0.56), smoothstep(0.70, 0.9, lump(vec3(place.x * 0.2, bed * 2.3 + 9.0, place.z * 0.2))) * 0.55); // Rust in the beds.
-	vec3 bent = n + depth * bumps(rock_normal, p, w);
+	vec3 bent = n + depth * three_bump(rock_normal, p, w);
 	float worn = 1.0 - smoothstep(0.3, 0.7, COLOR.a + (wide - 0.4) * 0.8);
 	vec3 smoother = three(second_color, place / second_meters, w);
 	smoother = mix(smoother, vec3(dot(smoother, vec3(0.333))), 0.4) * second_tint.rgb;
 	color = mix(color, smoother, worn * 0.85);
-	bent = mix(bent, n + 0.7 * bumps(second_normal, place / second_meters, w), worn);
+	bent = mix(bent, n + 0.7 * three_bump(second_normal, place / second_meters, w), worn);
 	bent = normalize(bent);
 	vec2 reaches = COLOR.gb;
 	// The light of the fire comes from many tongues, so it wanders.
