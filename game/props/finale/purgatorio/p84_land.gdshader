@@ -2,6 +2,7 @@ shader_type spatial;
 // Weathered marble in sloping beds, and the dust of it. Where the paint is 0 lies dust and dry earth.
 // With `drawn` the dust holds the tower: a row of windows for each level, let into the dust like embers.
 #include "p84.gdshaderinc"
+#include "res://game/finale/finale_sides.gdshaderinc"
 
 uniform sampler2D rock_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -26,10 +27,6 @@ const int STREET = 9;
 
 varying vec3 place;
 varying vec3 facing;
-
-vec3 three(sampler2D from, vec3 p, vec3 w) {
-	return texture(from, p.zy).rgb * w.x + texture(from, p.xz).rgb * w.y + texture(from, p.xy).rgb * w.z;
-}
 
 float half_wide(int row) {
 	return row < STREET ? 4.1 : row < 97 ? 2.9 : row < 101 ? 1.9 : 1.05;
@@ -63,7 +60,7 @@ void vertex() {
 void fragment() {
 	vec3 n = normalize(facing);
 	vec3 w = pow(abs(n), vec3(5.0));
-	w /= w.x + w.y + w.z;
+	w = sides_that_count(w);
 	vec3 local = place - vec3(0.0, base, 0.0);
 	float away = distance(CAMERA_POSITION_WORLD, place);
 	vec3 p = place / meters;
@@ -92,11 +89,8 @@ void fragment() {
 	float second = max(1.0 - smoothstep(0.35, 0.65, COLOR.a + (clamp(grit, 0.0, 1.5) - 0.8) * 0.35), bright);
 	vec3 color = mix(marble, powder, second);
 
-	vec2 bump_x = texture(rock_normal, p.zy).xy * 2.0 - 1.0;
-	vec2 bump_y = texture(rock_normal, p.xz).xy * 2.0 - 1.0;
-	vec2 bump_z = texture(rock_normal, p.xy).xy * 2.0 - 1.0;
 	vec2 grain = texture(second_normal, q.xz).xy * 2.0 - 1.0;
-	vec3 rugged = vec3(0.0, bump_x.y, bump_x.x) * w.x + vec3(bump_y.x, 0.0, bump_y.y) * w.y + vec3(bump_z.x, bump_z.y, 0.0) * w.z;
+	vec3 rugged = three_bump(rock_normal, p, w);
 	vec3 bent = n + mix(rugged * depth, vec3(grain.x, 0.0, grain.y) * 0.4, second);
 
 	vec3 fire = vec3(0.0);

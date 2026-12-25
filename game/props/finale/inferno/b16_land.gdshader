@@ -1,6 +1,7 @@
 shader_type spatial;
 // The land of B16: finale_rock.gdshader, with fire falling on the sand and red water beside the banks.
 #include "b16_fire.gdshaderinc"
+#include "res://game/finale/finale_sides.gdshaderinc"
 
 uniform sampler2D rock_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -27,17 +28,6 @@ varying vec3 facing;
 
 const vec3 BLOOD = vec3(1.0, 0.085, 0.02);
 
-vec3 three(sampler2D from, vec3 p, vec3 w) {
-	return texture(from, p.zy).rgb * w.x + texture(from, p.xz).rgb * w.y + texture(from, p.xy).rgb * w.z;
-}
-
-vec3 bumps(sampler2D from, vec3 p, vec3 w) {
-	vec2 x = texture(from, p.zy).xy * 2.0 - 1.0;
-	vec2 y = texture(from, p.xz).xy * 2.0 - 1.0;
-	vec2 z = texture(from, p.xy).xy * 2.0 - 1.0;
-	return vec3(0.0, x.y, x.x) * w.x + vec3(y.x, 0.0, y.y) * w.y + vec3(z.x, z.y, 0.0) * w.z;
-}
-
 // Ripples the wind left, before it stopped.
 float ripple(vec2 p) {
 	float bent = f_cloud(p * 0.35) * 5.0 + f_cloud(p * 1.1) * 1.3;
@@ -58,18 +48,18 @@ void vertex() {
 void fragment() {
 	vec3 n = normalize(facing);
 	vec3 w = pow(abs(n), vec3(5.0));
-	w /= w.x + w.y + w.z;
+	w = sides_that_count(w);
 	vec3 p = mine / meters;
 	float far = distance(CAMERA_POSITION_WORLD, place);
 	vec3 near = three(rock_color, p, w);
 	vec3 wider = three(rock_color, p.zxy * 0.23 + 0.37, w.zxy);
 	vec3 color = near * mix(vec3(0.7), vec3(1.4), dot(wider, vec3(0.333))) * tint.rgb * bright;
 	float sand = 1.0 - smoothstep(0.35, 0.65, COLOR.a + (dot(near, vec3(0.333)) - 0.3) * 0.4);
-	vec3 bent = n + depth * (1.0 - sand) * bumps(rock_normal, p, w);
+	vec3 bent = n + depth * (1.0 - sand) * three_bump(rock_normal, p, w);
 	if (sand > 0.01) {
 		vec3 grains = three(second_color, place / second_meters, w) * mix(0.8, 1.15, f_cloud(place.xz * 0.6));
 		color = mix(color, grains * second_tint.rgb, sand);
-		vec3 bump = bumps(second_normal, place / second_meters, w) * second_depth;
+		vec3 bump = three_bump(second_normal, place / second_meters, w) * second_depth;
 		float fades = smoothstep(26.0, 6.0, far);
 		if (fades > 0.0) {
 			float e = 0.03;

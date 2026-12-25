@@ -4,6 +4,7 @@ render_mode cull_disabled;
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "res://game/finale/figure_carving.gdshaderinc"
 #include "p81_livid.gdshaderinc"
+#include "res://game/finale/finale_sides.gdshaderinc"
 
 uniform sampler2D rock_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -26,15 +27,11 @@ void vertex() {
 	shape = figure_open(NORMAL, UV2, CUSTOM0.xy).w;
 }
 
-vec3 three(sampler2D from, vec3 p, vec3 w) {
-	return texture(from, p.zy).rgb * w.x + texture(from, p.xz).rgb * w.y + texture(from, p.xy).rgb * w.z;
-}
-
 void fragment() {
 	float open = COLOR.r;
 	vec3 n = normalize(grown);
 	vec3 w = pow(abs(n), vec3(4.0));
-	w /= w.x + w.y + w.z;
+	w = sides_that_count(w);
 	vec3 p = place / meters;
 	float gray = level(three(rock_color, p, w));
 	float wide = level(three(rock_color, at.zxy * 0.063 + 0.37, w.zxy));

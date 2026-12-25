@@ -208,4 +208,4 @@ func _dim(light: float) -> void:
 
 
 func _set_steps() -> void:
-	tell(&"smoke_steps", [18, 14, 10][Settings.graphics])
+	tell(&"smoke_steps", roundi(lerpf(10.0, 18.0, Settings.in_use().finale_detail)))

@@ -2,6 +2,7 @@ shader_type spatial;
 // The shore, the tower and the landings: wet black stone and mud. Alpha in the points' colors is how much of the baskets' light comes there.
 render_mode fog_disabled;
 #include "b14_air.gdshaderinc"
+#include "res://game/finale/finale_sides.gdshaderinc"
 
 uniform sampler2D rock_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -18,17 +19,6 @@ uniform float roughness = 0.0; // How much mud lies on what is level.
 
 varying vec3 at;
 varying vec3 facing;
-
-vec3 three(sampler2D from, vec3 p, vec3 w) {
-	return texture(from, p.zy).rgb * w.x + texture(from, p.xz).rgb * w.y + texture(from, p.xy).rgb * w.z;
-}
-
-vec3 bump(sampler2D from, vec3 p, vec3 w) {
-	vec2 x = texture(from, p.zy).xy * 2.0 - 1.0;
-	vec2 y = texture(from, p.xz).xy * 2.0 - 1.0;
-	vec2 z = texture(from, p.xy).xy * 2.0 - 1.0;
-	return vec3(0.0, x.y, x.x) * w.x + vec3(y.x, 0.0, y.y) * w.y + vec3(z.x, z.y, 0.0) * w.z;
-}
 
 void vertex() {
 	float over = sign(determinant(mat3(MODEL_MATRIX)));
@@ -47,7 +37,7 @@ void fragment() {
 	}
 	vec3 n = normalize(facing);
 	vec3 w = pow(abs(n), vec3(5.0));
-	w /= w.x + w.y + w.z;
+	w = sides_that_count(w);
 	vec3 p = at / meters;
 	vec3 near = three(rock_color, p, w);
 	vec3 far_ = three(rock_color, p.zxy * 0.23 + 0.37, w.zxy);
@@ -55,7 +45,7 @@ void fragment() {
 	float level = smoothstep(0.55, 0.85, n.y);
 	float patchy = b14_cloud3(at * 0.7) * 0.6 + b14_cloud3(at * 2.9) * 0.4;
 	float mud = level * smoothstep(0.75 - roughness * 0.6, 1.0 - roughness * 0.6, patchy + dot(near, vec3(0.3)) * 0.3);
-	vec3 bent = normalize(n + depth * mix(bump(rock_normal, p, w), bump(second_normal, at / second_meters, w) * 1.3, mud));
+	vec3 bent = normalize(n + depth * mix(three_bump(rock_normal, p, w), three_bump(second_normal, at / second_meters, w) * 1.3, mud));
 	color = mix(color, three(second_color, at / second_meters, w) * second_tint.rgb, mud);
 	// Moss where water runs, and slime up to where the marsh sometimes stands.
 	float moss = smoothstep(0.42, 0.85, b14_cloud3(at * vec3(0.5, 0.3, 0.5) + 7.0) * 0.5 + b14_cloud3(at * 3.1) * 0.3 + b14_cloud3(at * 11.0) * 0.2 + n.y * 0.12);

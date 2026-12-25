@@ -1,6 +1,7 @@
 shader_type spatial;
 // The ground, the walls of Dis and the vault, in the light of the fires. It takes what finale_rock.gdshader takes.
 #include "b15_fire.gdshaderinc"
+#include "res://game/finale/finale_three.gdshaderinc"
 
 uniform sampler2D rock_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -20,10 +21,6 @@ uniform float gray = 0.0; // Takes the color out of the rock.
 varying vec3 place;
 varying vec3 facing;
 
-vec3 three(sampler2D from, vec3 p, vec3 w) {
-	return texture(from, p.zy).rgb * w.x + texture(from, p.xz).rgb * w.y + texture(from, p.xy).rgb * w.z;
-}
-
 void vertex() {
 	place = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
@@ -31,18 +28,15 @@ void vertex() {
 
 void fragment() {
 	vec3 n = normalize(facing);
-	vec3 w = pow(abs(n), vec3(5.0));
-	w /= w.x + w.y + w.z;
+	vec3 w = three_sides(n);
+	bvec3 shown = three_shown(w);
 	vec3 p = place / meters;
-	vec3 near = three(rock_color, p, w);
-	vec3 far = three(rock_color, p.zxy * 0.23 + 0.37, w.zxy);
+	vec3 near = three(rock_color, p, w, shown);
+	vec3 far = three(rock_color, p.zxy * 0.23 + 0.37, w.zxy, shown.zxy);
 	float wide = dot(far, vec3(0.333));
 	near = mix(near, vec3(dot(near, vec3(0.333))), gray);
 	vec3 color = near * mix(vec3(0.45), vec3(1.7), smoothstep(0.2, 0.75, wide)) * tint.rgb * bright;
-	vec2 bump_x = texture(rock_normal, p.zy).xy * 2.0 - 1.0;
-	vec2 bump_y = texture(rock_normal, p.xz).xy * 2.0 - 1.0;
-	vec2 bump_z = texture(rock_normal, p.xy).xy * 2.0 - 1.0;
-	vec3 bent = n + depth * (vec3(0.0, bump_x.y, bump_x.x) * w.x + vec3(bump_y.x, 0.0, bump_y.y) * w.y + vec3(bump_z.x, bump_z.y, 0.0) * w.z);
+	vec3 bent = n + depth * three_bend(rock_normal, p, w, shown);
 	float gloss = 1.0;
 	if (iron > 0.0) {
 		// Along the wall and up it.

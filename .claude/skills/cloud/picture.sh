@@ -3,6 +3,7 @@
 #   .claude/skills/cloud/picture.sh TEXT [DIR]   Views in data/views.json and data/finale/views with TEXT in their name
 # TEXT may be several with commas between, which starts the game only once.
 # DIR defaults to out/shots. SKYRISE_SIZE sets the size (default 960x540).
+# SKYRISE_GRAPHICS=low draws them as that setting does.
 set -euo pipefail
 root="$(cd "$(dirname "$(readlink -f "$0")")/../../.." && pwd)"
 [[ $# -ge 1 && "$1" != -* ]] || { echo "Usage: picture.sh TEXT [DIR]" >&2; exit 2; }
@@ -42,7 +43,7 @@ xvfb-run -a -s "-screen 0 ${size}x24" bash -c '
 	done
 	wait "$game"' _ "$log" \
 	"$godot" --path "$root" --audio-driver Dummy --resolution "$size" \
-	-- --new --level="$level" $finale --quick --shots="$out" --only="$1" &
+	-- --new --level="$level" $finale --quick --shots="$out" --only="$1" ${SKYRISE_GRAPHICS:+--graphics="$SKYRISE_GRAPHICS"} &
 wait $! || status=$?
 grep -E '^shot |^shots:|^picture.sh:|SCRIPT ERROR|changed since' -A1 "$log" || true
 [[ $status -eq 0 ]] || tail -20 "$log" >&2

@@ -3,6 +3,7 @@ shader_type spatial;
 // from the first thing it meets to the last, so it can be looked at from the side, from above and between.
 // Custom data: how strong, a number of its own, how high the flames go in meters, how much smoke.
 render_mode unshaded, blend_premul_alpha, cull_front, depth_draw_never, depth_test_disabled, shadows_disabled, fog_disabled;
+#include "res://game/finale/finale_detail.gdshaderinc"
 
 uniform sampler2D depth_picture : hint_depth_texture, filter_nearest;
 uniform sampler3D lumps : repeat_enable, filter_linear;
@@ -37,18 +38,20 @@ void fragment() {
 	vec3 total = vec3(0.0);
 	float clear = 1.0;
 	if (to > from && fires > 0.0) {
-		float steps = floor(mix(26.0, 7.0, smoothstep(4.0, 34.0, from)));
+		float steps = floor(mix(mix(11.0, 26.0, finale_detail), mix(4.0, 7.0, finale_detail), smoothstep(4.0, mix(20.0, 34.0, finale_detail), from)));
 		float pace = (to - from) / steps;
 		float start = fract(52.98 * fract(dot(floor(FRAGCOORD.xy), vec2(0.0671, 0.00584))));
 		float seed = mine.y * 13.0;
 		float tall = mine.z * mix(0.4, 1.0, fires);
 		float time = TIME;
-		for (float i = 0.0; i < steps; i++) {
+		for (float i = 0.0; i < steps && clear > 0.03; i++) {
 			vec3 p = eye + way * (from + pace * (i + start));
 			float h = p.y / tall;
 			vec2 side = abs(p.xz) / (size.xz * 0.5);
 			float edge = 1.0 - max(side.x, side.y);
-			vec3 bend = texture(lumps, vec3(p.x * 0.42, p.y * 0.3 - time * 0.42, p.z * 0.42) + seed).gbr - 0.5;
+			// On Low waves do what the noise does otherwise.
+			vec3 bend = finale_detail > 0.0 ? texture(lumps, vec3(p.x * 0.42, p.y * 0.3 - time * 0.42, p.z * 0.42) + seed).gbr - 0.5
+					: 0.3 * sin(p.yzx * vec3(1.9, 2.3, 1.7) + vec3(-time * 2.6, 0.0, -time * 2.1) + seed);
 			vec3 q = p + bend * vec3(0.42, 0.25, 0.42) * (0.3 + h);
 			float n = texture(lumps, vec3(q.x * 0.62, q.y * 0.26 - time * 0.62, q.z * 0.62) + seed * 1.7).r;
 			// Narrower toward the top, where it parts into tongues.

@@ -2,6 +2,7 @@ shader_type spatial;
 // Red porphyry and garnet, rough where it is broken and polished where it is laid. Gold is where the
 // points' alpha is 1, and in the circles let into the floor, which are drawn here so that they are exact.
 #include "d91_cross.gdshaderinc"
+#include "res://game/finale/finale_sides.gdshaderinc"
 
 uniform sampler2D rock_color : source_color, hint_default_white, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -17,10 +18,6 @@ uniform vec2 seen = vec2(0.0);
 
 varying vec3 place;
 varying vec3 facing;
-
-vec3 three(sampler2D from, vec3 p, vec3 w) {
-	return texture(from, p.zy).rgb * w.x + texture(from, p.xz).rgb * w.y + texture(from, p.xy).rgb * w.z;
-}
 
 vec3 grain(vec3 p) {
 	p = fract(p * vec3(0.1031, 0.1030, 0.0973));
@@ -51,16 +48,13 @@ void vertex() {
 void fragment() {
 	vec3 n = normalize(facing);
 	vec3 w = pow(abs(n), vec3(5.0));
-	w /= w.x + w.y + w.z;
+	w = sides_that_count(w);
 	vec3 p = place / meters;
 	float high = place.y - cross_at.y + 19.4; // Above the bowl.
 	float far = distance(CAMERA_POSITION_WORLD, place);
 	vec3 near = three(rock_color, p, w);
 	vec3 wide = three(rock_color, p.zxy * 0.23 + 0.37, w.zxy);
-	vec2 bump_x = texture(rock_normal, p.zy).xy * 2.0 - 1.0;
-	vec2 bump_y = texture(rock_normal, p.xz).xy * 2.0 - 1.0;
-	vec2 bump_z = texture(rock_normal, p.xy).xy * 2.0 - 1.0;
-	vec3 bump = vec3(0.0, bump_x.y, bump_x.x) * w.x + vec3(bump_y.x, 0.0, bump_y.y) * w.y + vec3(bump_z.x, bump_z.y, 0.0) * w.z;
+	vec3 bump = three_bump(rock_normal, p, w);
 
 	// Porphyry: a dark ground in clouds, with pale crystals in it, fine and coarse.
 	float soft = cloud(place * 0.31) * 0.55 + cloud(place * 1.3 + 7.0) * 0.3 + cloud(place * 5.1) * 0.15;
