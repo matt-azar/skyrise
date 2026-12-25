@@ -2272,6 +2272,8 @@ art/pictures/school/slides.webp,Drawn by tools/school/pictures.py,Made for Skyri
 art/textures/reststop_asphalt/,Asphalt012,https://ambientcg.com/view?id=Asphalt012,Lennart Demes,CC0
 art/textures/reststop_grass/,Ground037,https://ambientcg.com/view?id=Ground037,Lennart Demes,CC0
 art/textures/reststop/,Drawn by tools/reststop/art.py,Made for Skyrise,Skyrise,Own work
+art/textures/reststop_laundry/,Drawn by tools/reststop/laundry_art.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_laundry/*.glb,"Coin washer, dryer, clothes, folding table, bench and light, made by tools/reststop/models/laundry.py and clothes.py",Made for Skyrise,Skyrise,Own work
 art/sounds/*reststop_*.ogg,Made by tools/audio/reststop.py,Made for Skyrise,Skyrise,Own work
 art/textures/suburb_turf/,Grass001,https://ambientcg.com/view?id=Grass001,Lennart Demes,CC0
 art/textures/suburb_shingle/,"RoofingTiles014A, made grey",https://ambientcg.com/view?id=RoofingTiles014A,Lennart Demes,CC0
