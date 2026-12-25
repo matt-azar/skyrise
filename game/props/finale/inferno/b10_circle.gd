@@ -15,7 +15,7 @@ var _tone: AudioStreamPlayer3D
 
 func _ready() -> void:
 	for place: Array in PLACES:
-		var stone := FinaleFigures.stone(Color("#d3d8cb"), 0.62, 0.0, 0.3)
+		var stone := FinaleFigures.stone(Color("#8f958a"), 0.62, 0.0, 0.3)
 		stone.set_shader_parameter(&"rim", 0.1)
 		_stones.append(stone)
 		var figure := FinaleFigures.one(place[0], stone)
@@ -49,7 +49,7 @@ func _process(delta: float) -> void:
 	_amount = move_toward(_amount, 1.0 if joined else 0.0, delta * (0.3 if joined else 0.45))
 	_light.light_energy = 2.2 * _amount
 	for stone: ShaderMaterial in _stones:
-		stone.set_shader_parameter(&"glow", Color("#d6ecce") * 0.32 * _amount)
+		stone.set_shader_parameter(&"glow", Color("#d6ecce") * 0.22 * _amount)
 	if _amount > 0.0 and not _tone.playing:
 		_tone.play()
 	elif _amount <= 0.0 and _tone.playing:

@@ -22,8 +22,8 @@ void fragment() {
 	float dx = texture(depth, UV + vec2(e.x, 0.0)).r - texture(depth, UV - vec2(e.x, 0.0)).r;
 	float dy = texture(depth, UV - vec2(0.0, e.y)).r - texture(depth, UV + vec2(0.0, e.y)).r;
 	vec3 stone = texture(rock_color, at.xy / 3.0).rgb * mix(vec3(0.7), vec3(1.3), texture(rock_color, at.yx * 0.11).r);
-	vec3 bent = normalize(facing - along * (dx * 2.6 + (stone.r - 0.4) * 0.3) - vec3(0.0, dy * 2.6 + (stone.g - 0.4) * 0.3, 0.0));
-	vec3 color = stone * tint * mix(0.12, 1.0, here);
+	vec3 bent = normalize(facing - along * (dx * 3.4 + (stone.r - 0.4) * 0.3) - vec3(0.0, dy * 3.4 + (stone.g - 0.4) * 0.3, 0.0));
+	vec3 color = stone * tint * mix(0.07, 1.0, here);
 	ALBEDO = color;
 	EMISSION = color * finale_light(at, bent, mix(0.4, 0.95, here), vec2(1.0), 0.05);
 	ROUGHNESS = 0.9;

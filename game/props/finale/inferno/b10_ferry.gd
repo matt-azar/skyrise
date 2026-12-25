@@ -27,6 +27,7 @@ const POLE := 5.4
 const HIDDEN := 91.0 # Where one side of the river gives way to the other.
 const SAFE: Array[Vector3] = [Vector3(0, -3.35, 59.5), Vector3(0, -3.35, 121.5)]
 const HOUSE_NEAR := 170.0
+const SEEN_IN := 15.0 # How far through the windows furniture is drawn.
 
 var state := MOORED
 ## How far over the river the boat is, from 0 to 1, and which way it goes.
@@ -50,6 +51,7 @@ var _shook := false
 var _shaken: Tween
 var _lights_at := INF
 var _lands: Array[Array] = [[], []]
+var _furniture: Array[Node3D] = []
 var _water: AudioStreamPlayer3D
 var _wind: AudioStreamPlayer3D
 var _voices: AudioStreamPlayer3D
@@ -68,7 +70,7 @@ func focus() -> Vector3:
 
 func _build() -> void:
 	_data = B10Scene.data()
-	var old := FinaleFigures.stone(Color("#8f938a"), 0.8, 0.0, 0.15)
+	var old := FinaleFigures.stone(Color("#676b63"), 0.8, 0.0, 0.15)
 	old.set_shader_parameter(&"rim", 0.12)
 	var ferryman := FinaleFigures.one("b10_ferryman", old)
 	ferryman.position = Vector3(-0.75, float(_data.jetty) - 0.02, 64.7)
@@ -78,7 +80,7 @@ func _build() -> void:
 	oak.set_shader_parameter(&"rim", 0.05)
 	_boat = pivot(Vector3.ZERO)
 	B10Scene.carved("b10_boat", oak, _boat)
-	var soul := FinaleFigures.stone(Color("#5f625c"), 0.9, 0.0, 0.1)
+	var soul := FinaleFigures.stone(Color("#50534d"), 0.9, 0.0, 0.1)
 	for seat: Vector3 in [Vector3(0.12, -0.32, 0.45), Vector3(-0.1, -0.28, 1.72)]:
 		var passenger := FinaleFigures.one("b10_seated_soul", soul)
 		passenger.position = seat
@@ -328,15 +330,20 @@ func _find_lands() -> void:
 	var ground := FinaleGround.of(self)
 	for model: Node in ground.get_children():
 		if String(model.name).begins_with("b10_"):
-			_lands[0 if String(model.name) in ["b10_wood", "b10_gate", "b10_shore"] else 1].append(model)
+			_lands[0 if String(model.name) in ["b10_wood", "b10_cliff", "b10_gate", "b10_shore"] else 1].append(model)
 	var root := FloorManager.containing(self).floor_root.get_node(^"Generated")
 	for group: String in ["Rooms", "Walls", "Lights", "Reflections"]:
 		for node: Node in root.get_node(group).get_children():
 			if node is Node3D and not String(node.name).begins_with("Core"):
 				_lands[1].append(node)
 	for node: Node in root.get_node(^"Props").get_children():
-		if node is Node3D and (node as Node3D).position.z > HOUSE_NEAR and not node is FinaleGate:
-			_lands[1].append(node)
+		var prop := node as Node3D
+		if prop == null or prop.position.z < HOUSE_NEAR or prop is FinaleGate:
+			continue
+		if _indoors(prop.position) > 0.0:
+			_furniture.append(prop)
+		else:
+			_lands[1].append(prop)
 	_lights_at = INF
 	_light(_eye())
 
@@ -359,6 +366,7 @@ func _light(at: Vector3) -> void:
 			for node: Node3D in _lands[side]:
 				node.visible = (side == 0) == (at.z < HIDDEN)
 		B10Scene.of(self).show_side(at.z < HIDDEN, at.z >= HIDDEN)
+	_furnish(at)
 	var near := 1.0 - smoothstep(76.0, 88.0, at.z)
 	var far := smoothstep(94.0, 112.0, at.z)
 	var lit := maxf(near, far)
@@ -383,7 +391,8 @@ func _light(at: Vector3) -> void:
 	air.fog_light_color = tone
 	air.fog_light_energy = glow
 	air.fog_density = lerpf(float(fog.density), 0.062, over_water) * (1.0 - inside * 0.9)
-	air.background_color = Color(tone.r * glow, tone.g * glow, tone.b * glow) * lerpf(0.6, 1.0, over_water)
+	air.background_color = tone
+	air.background_energy_multiplier = glow * lerpf(0.55, 1.0, over_water)
 	if _shake > 0.0:
 		ground.move("key_b", Vector3(-10, 12, at.z + 24.0), 70.0)
 		ground.shine("key_b", red, 9.0 * _shake)
@@ -396,8 +405,16 @@ func _light(at: Vector3) -> void:
 	for paint: ShaderMaterial in scene.mist:
 		paint.set_shader_parameter(&"color", tone)
 		paint.set_shader_parameter(&"bright", glow * 1.25)
-	scene.heaven.set_shader_parameter(&"haze", Color(tone.r * glow, tone.g * glow, tone.b * glow))
+	scene.heaven.set_shader_parameter(&"haze", tone)
+	scene.heaven.set_shader_parameter(&"haze_bright", glow)
 	scene.heaven.set_shader_parameter(&"hazy", 1.0 - smoothstep(104.0, 140.0, at.z))
+
+
+## From outside, only the furniture behind the nearest windows is drawn.
+func _furnish(at: Vector3) -> void:
+	var inside := _indoors(at) > 0.0
+	for prop: Node3D in _furniture:
+		prop.visible = inside or prop.position.distance_squared_to(at) < SEEN_IN * SEEN_IN
 
 
 ## How far inside the castle's rooms somebody is, from 0 to 1.

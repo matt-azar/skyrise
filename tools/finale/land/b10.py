@@ -155,7 +155,6 @@ def wood(p):
     grown[near] -= (0.13 * (0.42 - np.abs(noise(s, 0.55, 5, 3))) + 0.10 * noise(q, 1.3, 6, 2)) * np.clip((q[:, 1] + 4) / 3, 0, 1)
     d = join(d, grown, k=0.35)
     d = np.minimum(d, tower(p))
-    d = np.minimum(d, cliff(p) + 0.7 * (1 - step(np.maximum(np.abs(x) - 7.5, y - 15), 0, 1.2)))
     return np.maximum(d, -cab(p))
 
 
@@ -190,6 +189,12 @@ def cliff(p):
     wall = np.minimum(wall, rough(p, face, 0.12, 1.1, 22, 3))
     hole = np.where(y - GATE_FLOOR > 4.4, np.hypot(x, y - GATE_FLOOR - 4.4), np.abs(x)) - 2.05
     return np.maximum(wall, -np.maximum(hole, GATE_FLOOR - y))
+
+
+def cliff_front(p):
+    """The cliff on both sides of the gate. The gate itself is cut finer, and lies before this."""
+    x, y, z = p.T
+    return np.minimum(cliff(p) + 0.7 * (1 - step(np.maximum(np.abs(x) - 7.5, y - 15), 0, 1.2)), y + 2.6 - 3 * step(np.abs(x), 8, 12))
 
 
 def portal(p, scale):
@@ -250,7 +255,27 @@ def shore(p):
     # Rocks that stand in the water.
     for a, b, r, h in ((-11, 66, 1.7, 2.4), (-14, 71, 1.1, 1.6), (12, 68, 2.1, 3.0), (17, 74, 1.4, 1.5), (-23, 69, 2.6, 4.5), (25, 66, 2.8, 5)):
         d = np.minimum(d, rough(p, (np.hypot(np.hypot(x - a, z - b), (y - WATER) * r / h) - r) * 0.7, 0.5, 1.6, 34, 3))
-    return np.minimum(d, jetty(p, LANDING, 1))
+    return np.minimum(d, jetty(p, LANDING, 1) + 0.16)
+
+
+def pier(p):
+    """A jetty as it is seen: great worn blocks between piles, with a post to tie up to. Its end is at z = 0."""
+    x, y, z = p.T
+    row = np.floor((JETTY - y) / 0.62)
+    shift = np.where(row % 2 == 0, 0.0, 0.7)
+    joint = np.abs(((z + shift) / 1.4) % 1 - 0.5) * 1.4
+    course = np.abs(((JETTY - y) / 0.62) % 1 - 0.5) * 0.62
+    slab = box(p, (-1.42, WATER - 1.6, -9.9), (1.42, JETTY, -0.1), 0.05)
+    edge = np.maximum(np.clip((joint - 0.66) / 0.04, 0, 1), np.where(y > JETTY - 0.05, 0, np.clip((course - 0.28) / 0.03, 0, 1)))
+    middle = np.where(y > JETTY - 0.1, np.clip((0.035 - np.abs(x + 0.2 * np.sin(np.floor(z / 1.4) * 5))) / 0.03, 0, 1), 0)
+    d = slab + 0.07 * np.maximum(edge, middle) + 0.05 * noise(np.column_stack([np.floor(z / 1.4), row, np.sign(x)]) * 7.7, 1.0, 3, 1)
+    d = rough(p, d, 0.05, 0.5, 7, 4)
+    for a, b, tall in ((-1.5, -0.35, 0.95), (1.5, -4.9, 0.15), (-1.5, -4.9, 0.2), (1.5, -9.0, 0.25), (-1.5, -9.0, 0.6), (1.5, -0.35, 0.3)):
+        pile = np.maximum(np.hypot(x - a, z - b) - 0.17 + 0.03 * noise(p * [3, 0.3, 3], 0.5, 9, 2), y - JETTY - tall)
+        d = np.minimum(d, np.maximum(pile, WATER - 1.6 - y))
+    for turn in range(4): # Rope round the tall one.
+        d = np.minimum(d, np.hypot(np.hypot(x + 1.5, z + 0.35) - 0.19, y - JETTY - 0.5 - turn * 0.065 - 0.02 * np.sin(np.arctan2(z, x) * 1)) - 0.034)
+    return d
 
 
 # The far side.
@@ -306,6 +331,24 @@ def town_wall(p, i, fine):
     return np.maximum(d, -np.maximum(arch - half, -h))
 
 
+def rampart(p, n):
+    """The first or the last wall, all the way to the cliffs, with towers along it."""
+    x, y, z = p.T
+    d = town_wall(p, n, False)
+    tall = 6.6 + 1.15 * n
+    ground = far_ground(np.zeros_like(z), np.full_like(z, WALLS[n]))
+    h = y - ground
+    for at in (-29, -19.5, 19.5, 29):
+        back = z - WALLS[n] - bow(at)
+        r = np.hypot(x - at, back)
+        crown = tall + 1.6 - 0.75 * ((np.arctan2(back, x - at) / np.pi * 4) % 1 > 0.5)
+        t = np.maximum(r - 1.8 - 0.25 * step(-h, -1.2, -0.2), h - crown)
+        t = np.minimum(t, np.maximum(r - 2.1, np.abs(h - tall - 0.4) - 0.16))
+        slit = np.maximum(np.maximum(np.abs(x - at) - 0.12, np.abs(h - tall * 0.6) - 0.75), np.abs(np.abs(back) - 1.8) - 0.5)
+        d = np.minimum(d, np.maximum(t, -slit))
+    return np.maximum(rough(p, d, 0.08, 1.0, 43, 3), 7.7 - np.abs(x))
+
+
 def walls(p):
     x, y, z = p.T
     ground = far_ground(x, z)
@@ -330,8 +373,10 @@ def land(p):
     inside = np.minimum(outside, z - 172)
     front = np.minimum(34 + 0.1 * np.maximum(140 - z, 0) - np.abs(x), 183 - z) # The bay before the walls.
     open_ = np.maximum(inside, front)
-    d = np.minimum(d, rough(p, open_ + 0.25 * np.maximum(y - 8, 0), 2.4, 7.5, 53, 5, beds=2.8))
-    for n in range(7):
+    crag = open_ + 0.22 * np.maximum(y - 9, 0) + 2.6 * noise(p * [1, 0.35, 1], 13, 56, 2)
+    crag = np.maximum(crag, y - 21 - 7 * noise(p * [1, 0, 1], 16, 57, 3)) # Their broken tops.
+    d = np.minimum(d, rough(p, crag, 2.6, 6.5, 53, 5, beds=2.8))
+    for n in range(1, 6): # The first and the last are seen from outside, and cut finer.
         w = town_wall(p, n, False)
         d = np.minimum(d, w + 0.5 * (1 - step(np.abs(x), 7.4, 8.6)))
     # Under the fine walls' ground, and the house, it lies a little lower.
@@ -339,8 +384,8 @@ def land(p):
     hx, hz = HOUSE
     under = box(p, (hx - 8.6, -3, hz - 15.6), (hx + 20.6, 3.0, hz + 15.6))
     d = np.maximum(d, -np.maximum(under, -0.35 - y))
-    d = np.minimum(d, jetty(p, FAR_LANDING, -1))
-    return gate_rock(p, d, (0, ON), 180, 0, wide=4.2, tall=6.5, deep=5.0, seed=4)
+    d = np.minimum(d, jetty(p, FAR_LANDING, -1) + 0.16)
+    return gate_rock(p, d, (0, ON), 180, 0, wide=3.7, tall=4.6, deep=5.5, seed=4)
 
 
 # The house in the castle. Its rooms are laid out by tools/floors/inferno_b10.py, and this is the stone round them.
@@ -387,10 +432,11 @@ def keep(p):
         start = (b - a - (count - 1) * 3.0) / 2
         holes += [(a + start + i * 3.0, 0.3, 1.24, 2.05, side) for i in range(count)]
     holes += [(-8 + a, 0.3, 1.5, 5.3, "s") for a in (2.6, 6.2, 9.8, 13.4)]
-    holes += [(-1.85, -0.3, 1.25, 2.3, "w")]
+    holes += [(-1.85, -0.3, 1.25, 1.75, "w")]
     for hole in holes:
         cut_, mould = window(*hole)
         d = np.maximum(np.minimum(d, mould), -cut_)
+    d = np.minimum(d, box(q, (-9.1, -1, -3.2), (-8.0, -0.01, -0.5), 0.02)) # The step at the door.
     return rough(p, d, 0.05, 0.9, 61, 3)
 
 
@@ -529,7 +575,7 @@ def places():
         t = i / 74
         train.append((-11 - 27 * t + dice.normal(0, 0.55), 53.9 + 3.0 * np.sin(t * 5.2) + dice.normal(0, 0.5) + 1.0))
     running = crowd(shore, train, lambda x, z: (x + 5, z - 0.2 * np.cos((x + 11) / -27 * 5.2) * 5), -4.5, 1, 2)
-    ghosts = scatter(120, -26, 26, 122, 138, 0.8, lambda x, z: abs(x) > 2.4 + dice.uniform(0, 1.8) and abs(z - STREAM - 1.2 * np.sin(x * 0.16)) > 3.4)
+    ghosts = scatter(165, -24, 24, 121, 138, 0.75, lambda x, z: abs(x) > 2.4 + dice.uniform(0, 1.8) and abs(z - STREAM - 1.2 * np.sin(x * 0.16)) > 3.4)
     house = lambda x, z: HOUSE[0] - 11 < x < HOUSE[0] + 23 and abs(z - HOUSE[1]) < 18
     grass = [q for q in np.column_stack([dice.uniform(-17, 30, 16000), dice.uniform(178, 240, 16000)]) if abs(q[0]) > 1.3 and not house(*q) and dice.uniform() < 1.1 - 0.02 * abs(q[0])]
     flowers = [q for q in np.column_stack([dice.normal(0, 9, 2200), dice.uniform(178, 238, 2200)]) if abs(q[0]) > 1.6 and not house(*q) and noise(np.array([[q[0], 0, q[1]]]), 5.0, 70, 2)[0] > 0.05]
@@ -551,7 +597,7 @@ def places():
 def wood_paint(p, n): # Fallen leaves and earth on what is level.
     off = np.abs(p[:, 0] - way_at(p[:, 2])) + 0.7 * noise(p, 1.5, 2, 2)
     grown = bars(p, WOOD, 0.22)
-    return 1 - step(n[:, 1], 0.62, 0.88) * step(grown, 0.03, 0.22) * (0.8 + 0.2 * (off > 1.0))
+    return 1 - step(n[:, 1], 0.62, 0.88) * step(grown, -0.03, 0.08) * (0.8 + 0.2 * (off > 1.0))
 
 
 def land_paint(p, n): # Grass inside the walls, and thin on the way there.
@@ -568,7 +614,9 @@ if __name__ == "__main__":
     sys.modules["land_gates"] = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(sys.modules["land_gates"])
     ALL = {
-        "wood": lambda: carve("b10_wood", wood, ((-25, -4.5, -13), (25, 21, 50)), cell=0.19, keys=NEAR, faces=210000, solid=42000, chunk=10, paint=wood_paint),
+        "wood": lambda: carve("b10_wood", wood, ((-25, -4.5, -13), (25, 21, 50)), cell=0.19, keys=NEAR, faces=170000, solid=38000, chunk=10, paint=wood_paint),
+        "cliff": lambda: carve("b10_cliff", cliff_front, ((-26, -4.5, 39.5), (26, 23, 54)), cell=0.2, keys=NEAR, faces=50000, solid=9000, chunk=18),
+        "pier": lambda: carve("b10_pier", pier, ((-1.9, WATER - 1.5, -10.2), (1.9, -2.3, 0.2)), cell=0.045, faces=30000, solid=300, chunk=1000),
         "gate": lambda: carve("b10_gate", gate, ((-8.2, -2.4, 41.6), (8.2, 13.6, 52.5)), cell=0.085, keys=NEAR, faces=110000, solid=16000, chunk=40),
         "shore": lambda: carve("b10_shore", shore, ((-46, -6.5, 47), (46, 25, 92)), cell=0.36, keys=NEAR, faces=70000, solid=22000, chunk=16),
         "boat": lambda: carve("b10_boat", boat, ((-1.2, -0.4, -4.1), (1.2, 2.3, 4.1)), cell=0.028, faces=16000, solid=300, chunk=1000),
@@ -576,6 +624,8 @@ if __name__ == "__main__":
         "twigs": twigs,
         "places": places,
         "land": lambda: carve("b10_land", land, ((-42, -7, 111), (60, 30, 248)), cell=0.42, keys=FAR, faces=130000, solid=50000, chunk=18, paint=land_paint),
+        "outer": lambda: carve("b10_outer", lambda p: rampart(p, 0), ((-36, -4.5, 138.5), (36, 8, 156)), cell=0.2, keys=FAR, faces=45000, solid=6000, chunk=18),
+        "inner": lambda: carve("b10_inner", lambda p: rampart(p, 6), ((-36, -1.5, 171.5), (36, 17, 187)), cell=0.2, keys=FAR, faces=45000, solid=6000, chunk=18),
         "walls": lambda: carve("b10_walls", walls, ((-8.4, -4, 137), (8.4, 18, 177)), cell=0.12, keys=FAR, faces=190000, solid=30000, chunk=9),
         "keep": lambda: carve("b10_keep", keep, ((HOUSE[0] - 12.5, -0.6, HOUSE[1] - 19), (HOUSE[0] + 24.5, 17, HOUSE[1] + 19)), cell=0.14, keys=FAR, faces=130000, solid=26000, chunk=12),
     }

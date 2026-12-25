@@ -41,9 +41,9 @@ def house():
              W("north_study", [7.5, -15], [20, -15], OUT, windows=WINDOWS, thickness=.3), W("south_library", [8, 15], [20, 15], OUT, windows=WINDOWS, thickness=.3),
              W("south_salon", [-8, 15], [8, 15], OUT, tall, thickness=.3, height=7.6), W("east_study", [20, -15], [20, -5], OUT, windows=WINDOWS, thickness=.3),
              W("east_model", [20, -5], [20, 0], OUT, thickness=.3), W("east_library", [20, 0], [20, 15], OUT, windows=WINDOWS, thickness=.3),
-             W("west_tower", [-8, -15], [-8, -5], OUT, thickness=.3), W("west_hall", [-8, -5], [-8, 1.3], OUT, [gap("door", 3.15, 2.4, 3.1)], thickness=.3),
-             W("hall_foyer", [-8, 1.3], [8, 1.3], "pent_walnut", [gap("way", 8, 1.2, 2.2)]), W("hall_north", [-8, -5], [8, -5], "lib_oak", [gap("way", 1.75, 1.6, 2.5)]),
-             W("hall_east", [8, -5], [8, 1.3], "lib_oak"), W("salon_west", [-8, 1.3], [-8, 15], "pent_wallpaper", height=7.6),
+             W("west_tower", [-8, -15], [-8, -5], OUT, thickness=.3), W("west_hall", [-8, -5], [-8, 1.3], OUT, [gap("door", 3.15, 2.4, 3.4)], thickness=.3),
+             W("hall_foyer", [-8, 1.3], [8, 1.3], "pent_walnut", [gap("way", 8, 1.2, 2.2)]), W("hall_north", [-8, -5], [8, -5], OUT, [gap("way", 1.75, 1.6, 2.5)]),
+             W("hall_east", [8, -5], [8, 1.3], OUT), W("salon_west", [-8, 1.3], [-8, 15], "pent_wallpaper", height=7.6),
              W("salon_east", [8, 1.3], [8, 15], "pent_wallpaper", [gap("library_way", 1.5, 1.6, 2.5), gap("library_wide", 9.7, 2.4, 2.7)], height=7.6),
              W("salon_brow", [-8, 4.3], [8, 4.3], "pent_walnut", [gap("open", 8, 15.7, 3.6)], height=7.6),
              W("tower_listening", [-4.5, -15], [-4.5, -5], "pent_walnut", [gap("way", 5, 3, 2.7)]), W("listening_study", [7.5, -15], [7.5, -5], "pent_wallpaper", [door("door", 5)]),
@@ -61,8 +61,9 @@ def house():
               P("hall_sconce_1", "listening_sconce", *at(-4.4, -4.9), 0, 1.9), P("hall_sconce_2", "listening_sconce", *at(-0.7, -4.9), 0, 1.9), P("hall_sconce_3", "listening_sconce", *at(3.0, -4.9), 0, 1.9),
               P("hall_sconce_4", "listening_sconce", *at(-3.6, 1.2), 180, 1.9), P("hall_bench", "passage_bench", *at(-3.6, 0.95), 180), P("tower_lamp", "library_lamp_floor", *at(-7.3, -14.2)),
               P("tower_chair", "library_club_chair", *at(-6.4, -13.6), 30), P("tower_seat_rug", "library_rug", *at(-6.25, -11.5), scale=.6)]
+    props += [P(f"hall_pilaster_{i + 1}", "library_pilaster", *at(x, -4.9)) for i, x in enumerate((-5.2, -3.55, 0.25, 2.2, 5.9))] + [P("hall_palm_1", "salon_planter", *at(7.1, -4.1), 20), P("hall_palm_2", "salon_planter", *at(-7.2, 0.5), 130)]
     # There is no baked light, so each lamp does more than it did in the penthouse.
-    lights = [moved(l, energy=round(l["energy"] * 1.5, 2), range=round(l["range"] * 1.15, 1)) for l in ROOMS["lights"]]
+    lights = [moved(l, energy=round(l["energy"] * 1.3, 2), range=round(l["range"] * 1.15, 1)) for l in ROOMS["lights"]]
     for id, x, z, y, e, r in (("hall_1", -4.4, -4.5, 2.1, 1.1, 6), ("hall_2", -0.7, -4.5, 2.1, 1.1, 6), ("hall_3", 3.0, -4.5, 2.1, 1.1, 6), ("hall_4", -3.6, 0.8, 2.1, .9, 6), ("hall_chess", 5.6, -1.6, 2.6, 1.0, 5), ("hall_lamp", 4.3, .75, 1.7, .8, 4.5),
                               ("tower_light", -7.2, -14.1, 1.7, 1.2, 6), ("tower_way", -6.2, -7.5, 2.9, .9, 5.5), ("listening_fill", 1.5, -10.5, 2.9, 1.0, 8), ("salon_fill", 0, 9.4, 5.6, 2.4, 12), ("salon_piano_fill", -3, 11.3, 2.7, 1.0, 5.5),
                               ("library_fill", 14.5, 12.5, 2.9, .8, 6), ("model_fill", 15.6, -2.4, 3.1, .9, 6)):
@@ -78,15 +79,16 @@ def build():
     masonry = dict(rock="cathedral_ashlar", meters=3.2, depth=1.0, tint="#b4c6c2", bright=1.1, shine=.05)
     ground = look(-10, [
         {"model": "b10_wood", "rock": "museum_bark", "tint": "#b9cdf0", "meters": 2.4, "depth": 1.4, "bright": 1.45, "shine": .1, "second": "odd_forest", "second_tint": "#5c6470", "second_meters": 2.6},
+        {"model": "b10_cliff", **stone, "tint": "#b6c4ca", "bright": 1.7, "shine": .12},
         {"model": "b10_gate", **stone, "tint": "#c6d2d8", "bright": 2.1, "shine": .15},
         {"model": "b10_shore", **stone, "tint": "#bccac8", "bright": 1.9, "shine": .25},
-        {"model": "b10_land", **stone, "tint": "#c3d2c4", "bright": 2.1, "second": "suburb_turf", "second_tint": "#a9bfae", "second_meters": 2.8},
-        {"model": "b10_walls", **masonry}, {"model": "b10_keep", **masonry}],
-        above=("#7d8f8c", .26), below=("#39423f", .2), air="#0a0d0c", glow=.55,
-        key_a={"at": [5, 27, 33], "reach": 62, "color": "#d3dfdb", "energy": 10}, key_b={"at": [0, 6, 63], "reach": 62, "color": "#a9d6b4", "energy": 10},
+        {"model": "b10_land", **stone, "tint": "#c3d2c4", "bright": 2.1, "second": "suburb_turf", "second_tint": "#b09fd8", "second_meters": 2.8},
+        {"model": "b10_walls", **masonry}, {"model": "b10_outer", **masonry}, {"model": "b10_inner", **masonry}, {"model": "b10_keep", **{**masonry, "bright": .8}}],
+        above=("#7d8f8c", .17), below=("#39423f", .13), air="#0a0d0c", glow=.55,
+        key_a={"at": [5, 27, 33], "reach": 62, "color": "#d3dfdb", "energy": 12}, key_b={"at": [0, 6, 63], "reach": 58, "color": "#b4d6bd", "energy": 7},
         fog={"color": "#5d6f69", "density": .02, "energy": .55},
-        far={"above": ["#b4d8b6", .6], "below": ["#4d6a50", .4], "key_a": {"at": [2, 40, 196], "reach": 105, "color": "#dcf6d8", "energy": 5.0},
-             "key_b": {"at": [0, 10, 186], "reach": 72, "color": "#b8ecbc", "energy": 5.5}, "fog": {"color": "#9dbf9f", "density": .009, "energy": .55}})
+        far={"above": ["#b4d8b6", .34], "below": ["#4d6a50", .2], "key_a": {"at": [2, 40, 196], "reach": 105, "color": "#e0f3da", "energy": 4.6},
+             "key_b": {"at": [0, 10, 186], "reach": 72, "color": "#c2ecc2", "energy": 8.5}, "fog": {"color": "#94ad95", "density": .012, "energy": .5}})
     rooms, walls, house_props, lights = house()
 
     props = [ground, P("scene", "b10_scene", 0, 0), P("act", "b10_ferry", 0, 0), P("guide", "b10_lamp", .9, 11.2, 188, 0), gate(-10, 1, (0, PLACES["on"]), 180),

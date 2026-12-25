@@ -46,15 +46,16 @@ func _ready() -> void:
 	_near = pivot(Vector3.ZERO)
 	_far = pivot(Vector3.ZERO)
 	_grow_crowns()
+	_build_jetties()
 	_cut_words()
 	_hang_doors()
 	await FloorManager.breathe(self)
-	var ash := FinaleFigures.stone(Color("#767b75"), 0.85, 0.0, 0.1)
+	var ash := FinaleFigures.stone(Color("#5f645e"), 0.85, 0.0, 0.1)
 	ash.set_shader_parameter(&"rim", 0.05)
 	_stand(_data.waiting, ["b10_wait_a", "b10_wait_b", "b10_wait_c"], ash, _near)
 	_stand(_data.running, ["b10_runner_a", "b10_runner_b"], ash, _near)
 	_raise_banner()
-	var pale := FinaleFigures.stone(Color("#8d968b"), 0.8, 0.0, 0.12)
+	var pale := FinaleFigures.stone(Color("#7b8479"), 0.8, 0.0, 0.12)
 	_stand(_data.ghosts, ["b10_wait_a", "b10_wait_b", "b10_wait_c"], pale, _far)
 	await FloorManager.breathe(self)
 	_pour_water()
@@ -126,6 +127,20 @@ func _grow_crowns() -> void:
 	_scatter(mesh, places, paint, _near, 0.0)
 
 
+func _build_jetties() -> void:
+	var stone := FinaleFigures.stone(Color("#6f746c"), 0.85, 0.0, 0.2)
+	for far: bool in [false, true]:
+		var jetty := pivot(Vector3(0, 0, _data.far_landing if far else _data.landing), _far if far else _near)
+		jetty.rotation.y = PI if far else 0.0
+		carved("b10_pier", stone, jetty)
+		var top := CollisionShape3D.new()
+		var shape := BoxShape3D.new()
+		shape.size = Vector3(2.9, 0.4, 9.9)
+		top.shape = shape
+		top.position = jetty.position + Vector3(0, float(_data.jetty) - 0.2, 5.0 if far else -5.0)
+		add_child(top)
+
+
 func _cut_words() -> void:
 	var sheet := QuadMesh.new()
 	sheet.size = Vector2(9.96, 4.62)
@@ -134,8 +149,8 @@ func _cut_words() -> void:
 	var paint := ShaderMaterial.new()
 	paint.shader = WORDS
 	paint.set_shader_parameter(&"depth", load(CUT))
-	paint.set_shader_parameter(&"rock_color", load("res://art/textures/basement_rock/color.jpg"))
-	paint.set_shader_parameter(&"tint", Color("#e6e8e0"))
+	paint.set_shader_parameter(&"rock_color", load("res://art/textures/moby_rock/color.jpg"))
+	paint.set_shader_parameter(&"tint", Color("#c9d3d6"))
 	stone.material_override = paint
 
 
@@ -192,7 +207,7 @@ func _raise_banner() -> void:
 	flag.rotation.y = PI
 	var paint := ShaderMaterial.new()
 	paint.shader = BANNER
-	paint.set_shader_parameter(&"color", Color("#a9aa9c"))
+	paint.set_shader_parameter(&"color", Color("#6c6e64"))
 	flag.material_override = paint
 
 
@@ -242,7 +257,7 @@ func _grow_lawn() -> void:
 		var paint := ShaderMaterial.new()
 		paint.shader = GRASS
 		if kind == 1:
-			paint.set_shader_parameter(&"tip", Color("#b9c4ae"))
+			paint.set_shader_parameter(&"tip", Color("#6f786a"))
 			paint.set_shader_parameter(&"tall", 0.55)
 		var places: Array[Transform3D] = []
 		for spot: Array in _data.grass if kind == 0 else _data.flowers:

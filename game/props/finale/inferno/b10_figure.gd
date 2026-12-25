@@ -2,7 +2,7 @@ extends Prop
 ## One carved figure, with a stone to sit on if it needs one.
 
 @export var figure := "b10_alone"
-@export var color := "#d3d8cb"
+@export var color := "#8f958a"
 @export var seat := 0.0 ## How high the seat is, or 0.
 
 
