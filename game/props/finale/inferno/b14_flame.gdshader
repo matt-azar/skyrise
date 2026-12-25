@@ -18,7 +18,7 @@ float cloud(vec2 p) {
 
 void vertex() { // It turns to the camera about the upright, and keeps being upside down if it was.
 	vec3 middle = MODEL_MATRIX[3].xyz;
-	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), CAMERA_POSITION_WORLD - middle));
+	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), CAMERA_POSITION_WORLD - middle) + vec3(1e-12));
 	float wide = length(MODEL_MATRIX[0].xyz);
 	VERTEX = (inverse(MODEL_MATRIX) * vec4(middle + side * VERTEX.x * wide + MODEL_MATRIX[1].xyz * VERTEX.y, 1.0)).xyz;
 }

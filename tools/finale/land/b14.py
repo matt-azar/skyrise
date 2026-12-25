@@ -194,15 +194,18 @@ def boat(p):
     """Six meters of black wood, narrow, with a high beak. Its bow is +z."""
     x, y, z = p.T
     t = np.clip(z / 3.0, -1, 1)
-    half = 0.86 * np.sqrt(np.clip(1 - np.abs(t) ** 2.4, 0, 1)) + 0.03
+    half = 0.88 * np.clip(1 - np.abs(t) ** 2.5, 0, 1) ** 0.72 + 0.02 # Sharp at both ends.
     sheer = 0.46 + 0.6 * np.abs(t) ** 3 + 0.22 * np.clip(t, 0, 1) ** 5
     keel = -0.2 + 0.5 * np.abs(t) ** 4
     f = np.clip((y - keel) / (sheer - keel), 0, 1.2)
     wide = half * (0.6 + 0.4 * np.sqrt(np.clip(f, 0, 1)))
-    hull = np.maximum(np.maximum(np.abs(x) - wide, keel - y), y - sheer) * 0.7 + 0.024 * ((f * 4.0) % 1) - 0.012
-    inner = np.maximum(np.maximum(np.abs(x) - wide + 0.09, keel + 0.13 - y), np.abs(z) - 2.75) * 0.7
+    hull = np.maximum(np.maximum(np.maximum(np.abs(x) - wide, keel - y), y - sheer) * 0.7 + 0.024 * ((f * 4.0) % 1) * step(2.6 - np.abs(z), 0, 0.5) - 0.012, np.abs(z) - 3.02)
+    inner = np.maximum(np.maximum(np.abs(x) - wide + 0.09, keel + 0.13 - y), np.abs(z) - 2.6) * 0.7
     d = np.maximum(hull, -inner)
-    d = np.minimum(d, np.maximum(np.hypot(np.abs(x) - wide + 0.02, y - sheer) - 0.05, np.abs(z) - 2.9))
+    d = np.minimum(d, np.maximum(np.hypot(np.abs(x) - wide + 0.02, y - sheer) - 0.05, np.abs(z) - 3.0))
+    # Short decks over both ends, of three boards, with a rounded edge.
+    d = np.minimum(d, np.maximum(np.maximum(np.abs(y - sheer + 0.045) - 0.035, np.abs(x) - wide), np.maximum(2.05 + 0.12 * np.abs(x) - np.abs(z), np.abs(z) - 3.0)) + 0.012 * (np.abs((x / 0.17) % 1 - 0.5) > 0.44))
+    d = np.minimum(d, np.maximum(np.maximum(np.hypot(y - sheer + 0.03, np.abs(z) - 2.05 - 0.12 * np.abs(x)) - 0.05, np.abs(x) - wide), 0.0 * x - 1))
     for at in np.arange(-2.3, 2.4, 0.52):
         d = np.minimum(d, np.maximum(np.maximum(np.abs(z - at) - 0.035, hull + 0.02), -(inner + 0.06)))
     for at, high in ((0.75, 0.3), (1.7, 0.38)):
@@ -211,7 +214,8 @@ def boat(p):
     d = np.minimum(d, np.maximum(np.maximum(np.abs(y - 0.2) - 0.04, np.abs(x) - wide + 0.06), np.abs(z + 2.0) - 0.62)) # Where the ferryman stands.
     d = np.minimum(d, tube(p, [(0, -0.12, -2.7), (0, 0.5, -3.0), (0, 1.15, -3.12)], [0.09, 0.08, 0.05]))
     # The beak is a hound's neck and jaw, worn smooth.
-    neck = tube(p, [(0, -0.1, 2.65), (0, 0.6, 3.02), (0, 1.3, 3.14), (0, 1.78, 3.02), (0, 1.98, 3.1)], [0.11, 0.075, 0.06, 0.075, 0.1])
+    d = np.minimum(d, tube(p, [(0, -0.12, 2.35), (0, 0.18, 2.72), (0, 0.6, 2.95), (0, 1.1, 3.05)], [0.07, 0.085, 0.10, 0.10])) # The stem.
+    neck = tube(p, [(0, 0.6, 2.95), (0, 0.95, 3.04), (0, 1.3, 3.14), (0, 1.78, 3.02), (0, 1.98, 3.1)], [0.11, 0.075, 0.06, 0.075, 0.1])
     jaw = np.minimum(tube(p, [(0, 2.0, 3.12), (0, 1.97, 3.45)], [0.1, 0.045]), tube(p, [(0, 1.9, 3.12), (0, 1.8, 3.38)], [0.07, 0.03]))
     d = np.minimum(d, join(neck, jaw, k=0.05))
     fork = np.minimum(tube(p, [(0.84, 0.45, -1.35), (0.94, 0.72, -1.35)], 0.03), tube(p, [(0.8, 0.45, -1.2), (0.86, 0.72, -1.2)], 0.03)) # For the oar.
@@ -569,12 +573,12 @@ def whole(p): # The near side, for shadows.
     return np.minimum(land(p), np.where(np.hypot(p[:, 0] - TOWER[0], p[:, 2] - TOWER[1]) < 9, tower(p), 5.0))
 
 
-GROUPS = [ # What, x, z, which way (0 looks south, 90 east), size. Near the boat's way, so that they are seen from close by.
-    ("fight", 10.0, 8.0, 70, 1.12), ("bite", 18.6, 1.4, 200, 1.1), ("rise", 16.2, -4.4, 60, 1.1), ("drag", 25.0, -7.5, 250, 1.12), ("fight", 18.4, -13.0, 130, 1.12), ("glare", 25.2, -17.2, 280, 1.1), ("bite", 18.6, -22.0, 60, 1.12),
-    ("fight", 24.0, -28.0, 20, 1.12), ("drag", 14.2, -29.6, 60, 1.12), ("rise", 21.6, -35.0, 270, 1.1), ("self", 13.4, -39.0, 70, 1.14), ("bite", 20.0, -44.0, 250, 1.12), ("fight", 12.2, -50.6, 80, 1.12), ("glare", 17.6, -54.0, 280, 1.1), ("rise", 12.8, -62.0, 300, 1.1),
-    ("glare", 7.4, 1.6, 10, 1.1), ("rise", -1.5, 1.2, 30, 1.1), ("fight", -11.6, 7.6, 120, 1.12), ("bite", -10.9, -2.4, 330, 1.12), ("drag", -20.4, -4.0, 80, 1.12), ("glare", -13.0, -13.0, 300, 1.1), ("fight", -19.6, -17.4, 40, 1.12),
-    ("rise", -11.6, -27.0, 280, 1.1), ("drag", -20.4, -29.0, 100, 1.12), ("bite", -14.8, -41.0, 260, 1.12), ("glare", -22.6, -44.0, 80, 1.1), ("fight", -12.4, -54.8, 240, 1.12), ("rise", -15.0, -61.6, 60, 1.1),
-    ("bite", 2.0, -8.4, 10, 1.1), ("fight", 6.6, -15.6, 300, 1.1), ("drag", -4.6, -19.0, 20, 1.1), ("rise", 3.2, -27.0, 350, 1.1), ("fight", -5.2, -34.0, 80, 1.1), ("bite", 5.4, -43.0, 30, 1.1), ("glare", -3.4, -50.0, 0, 1.1)]
+GROUPS = [ # What, x, z, which way (0 looks south, 90 east), size. Few and large, beside the boat's way. The city lights them from one side.
+    ("fight", 9.6, 8.4, 60, 1.5), ("rise", 16.0, -4.4, 60, 1.6), ("drag", 25.6, -7.5, 250, 1.65), ("fight", 17.6, -14.0, 130, 1.75), ("bite", 26.0, -20.5, 300, 1.7), ("glare", 17.4, -24.0, 60, 1.6),
+    ("fight", 23.0, -33.0, 20, 1.8), ("self", 12.4, -40.0, 70, 1.75), ("bite", 20.6, -48.0, 250, 1.7), ("rise", 11.0, -53.0, 80, 1.65),
+    ("glare", 7.4, 0.6, 10, 1.5), ("fight", -12.6, 7.6, 120, 1.65), ("drag", -21.4, -6.0, 80, 1.7), ("bite", -12.0, -13.0, 300, 1.7), ("rise", -20.6, -20.0, 40, 1.65),
+    ("fight", -10.6, -29.0, 280, 1.75), ("self", -21.6, -41.0, 80, 1.7), ("bite", -12.0, -52.0, 240, 1.7),
+    ("fight", 4.0, -15.0, 300, 1.7), ("rise", -4.6, -24.0, 20, 1.6), ("drag", 4.4, -37.0, 30, 1.65)]
 PAIRS = {"fight": [("b14_strike", 0, 0.36, 180), ("b14_choke", 0, -0.36, 0)], "bite": [("b14_howl", 0, 0.2, 0), ("b14_bite", 0.05, -0.17, 0)], "drag": [("b14_drag", 0, -0.35, 0), ("b14_under", 0, 0.36, 180)],
          "rise": [("b14_rise", 0, 0, 0)], "glare": [("b14_glare", 0, 0, 0)], "self": [("b14_self", 0, 0, 0)]}
 # Those under the water: x, z, which way the head lies, size.
@@ -593,15 +597,15 @@ def places():
         a = np.radians(yaw)
         for name, dx, dz, more in PAIRS[kind]:
             put(name if near else name + "_far", x + (dx * np.cos(a) + dz * np.sin(a)) * size, z + (-dx * np.sin(a) + dz * np.cos(a)) * size, yaw + more, size)
-        stand.append((x, z, 0.42 if len(PAIRS[kind]) == 1 else 0.7))
+        stand.append((x, z, (0.38 if len(PAIRS[kind]) == 1 else 0.63) * size))
     for kind, x, z, yaw, size in GROUPS:
-        assert off_way(x, z)[0] > 1.75, (kind, x, z, off_way(x, z))
+        assert off_way(x, z)[0] > 2.4, (kind, x, z, off_way(x, z))
         group(kind, x, z, yaw, size, True)
-    while len(stand) < 105:
+    while len(stand) < 62:
         x, z = dice.uniform(-46, 46), dice.uniform(-68, 6)
-        if off_way(x, z)[0] < 4 or z > shore_line(np.array([x]))[0] - 3 or min(np.hypot(x - a, z - b) for a, b, _ in stand) < 3.2 or (abs(x) < 12 and z < -60) or (abs(x) < 3 and dice.uniform() < 0.6):
+        if off_way(x, z)[0] < 7.5 or z > shore_line(np.array([x]))[0] - 3 or min(np.hypot(x - a, z - b) for a, b, _ in stand) < 4.0 or (abs(x) < 12 and z < -60) or (abs(x) < 3 and dice.uniform() < 0.6):
             continue
-        group(dice.choice(["fight", "bite", "rise", "drag", "glare"], p=[0.3, 0.22, 0.2, 0.16, 0.12]), x, z, dice.uniform(0, 360), dice.uniform(1.05, 1.16), off_way(x, z)[0] < 7)
+        group(dice.choice(["fight", "bite", "rise", "drag", "glare"], p=[0.3, 0.22, 0.2, 0.16, 0.12]), x, z, dice.uniform(0, 360), dice.uniform(1.15, 1.45), False)
     wood = []
     fixed = [(13.6, 9.2, 0, 1.0), (-4.6, 3.6, 1, 0.95), (-14.6, 9.6, 2, 1.0), (19.5, 6.0, 2, 1.1), (27.5, -12.0, 0, 1.15), (12.0, -10.6, 3, 1.1), (11.0, -24.6, 1, 1.1), (-24.0, -10.5, 0, 1.2), (-10.4, -17.6, 3, 1.1), (-24.8, -24.0, 2, 1.1), (23.4, -40.0, 2, 1.0), (-24.0, -52.0, 1, 1.2), (-10.6, -46.6, 3, 1.2)]
     for x, z, kind, size in fixed:
@@ -700,7 +704,7 @@ ALL = {
     "tower": lambda: carve("b14_tower", tower, ((-15.2, -0.4, 12.8), (-2.8, 10.2, 25.2)), cell=0.085, keys=KEYS, faces=48000, solid=40000, chunk=1000, paint=fire_seen(tower)),
     "quay": lambda: carve("b14_quay", quay, ((-34, -0.6, WALL - 3), (34, 2.6, QUAY + 0.4)), cell=0.16, keys=KEYS, faces=22000, solid=9000, chunk=30, paint=lambda p, n: np.zeros(len(p))),
     "slab": lambda: carve("b14_slab", slab, ((-0.85, -0.12, -0.6), (0.85, 0.15, 0.6)), cell=0.014, faces=9000, solid=60, chunk=1000),
-    "boat": lambda: carve("b14_boat", boat, ((-1.05, -0.4, -3.3), (1.05, 2.35, 3.6)), cell=0.024, faces=9500, solid=300, chunk=1000),
+    "boat": lambda: carve("b14_boat", boat, ((-1.05, -0.4, -3.3), (1.05, 2.35, 3.6)), cell=0.02, faces=13000, solid=300, chunk=1000),
     "basket": lambda: carve("b14_basket", basket, ((-0.45, -0.03, -0.45), (0.45, 1.62, 0.45)), cell=0.014, faces=5500, solid=60, chunk=1000),
     "lantern": lambda: carve("b14_lantern", lantern, ((-0.13, -0.56, -0.13), (0.13, 0.02, 0.13)), cell=0.005, faces=3000, solid=60, chunk=1000),
     "oar": lambda: carve("b14_oar", oar, ((-0.16, -0.06, -0.03), (0.16, 0.06, 3.35)), cell=0.012, faces=1800, solid=60, chunk=1000),

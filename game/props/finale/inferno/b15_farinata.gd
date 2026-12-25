@@ -24,22 +24,23 @@ func _ready() -> void:
 	var field := B15Field.of(self)
 	var tomb: Dictionary = field.places.tombs[0]
 	var at := B15Field.tomb_at(tomb)
-	var flesh := field.stone(Color("#c2ad99"), 0.55, Vector2(0.5, 0))
-	flesh.set_shader_parameter(&"rim", 3.0)
+	var flesh := field.flesh(Color("#a8917f"), 0.55, Vector2(0.5, 0))
+	flesh.set_shader_parameter(&"rim", 1.3)
 	flesh.set_shader_parameter(&"soot", 0.25)
 	flesh.set_shader_parameter(&"depth", 0.12)
-	# The fire is behind and below him, and one before him that lights his chest.
-	flesh.set_shader_parameter(&"own", B15Field.own(at * Vector3(-1.0, 0.85, 0.35), 0.0, 1.5))
+	# A fire before him, low and to one side, that lights his breast and brow and leaves the folds dark.
+	flesh.set_shader_parameter(&"own", B15Field.own(at * Vector3(-1.25, 1.25, 0.8), 0.0, 1.8))
+	flesh.set_shader_parameter(&"wide", 1.5)
 	_tall = pivot(at * Vector3(-0.2, 0.17, -0.25))
 	var who := FinaleFigures.one("b15_farinata", flesh)
-	who.scale = Vector3.ONE * 1.16
+	who.scale = Vector3.ONE * 1.42
 	_tall.add_child(who)
 	_rest_yaw = deg_to_rad(float(tomb.yaw) - 90.0) + 0.75
 	_tall.rotation.y = _rest_yaw
 	_low = pivot(at * Vector3(-0.17, 0.0, 0.52))
 	_low.rotation.y = deg_to_rad(float(tomb.yaw) - 90.0) - 0.2
 	var other := FinaleFigures.one("b15_cavalcante", flesh)
-	other.scale = Vector3.ONE * 1.08
+	other.scale = Vector3.ONE * 1.15
 	_low.add_child(other)
 	_grinds = loop("loop_b15_grind", _tall.position + Vector3.UP, -60.0, 14.0)
 

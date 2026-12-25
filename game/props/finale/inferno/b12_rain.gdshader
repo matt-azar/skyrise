@@ -18,10 +18,10 @@ void vertex() {
 	vec3 along = normalize(vec3(slant.x, 1.0, slant.y));
 	float far = length(p);
 	vec3 way = p / max(far, 0.01);
-	vec3 side = normalize(cross(along, way));
+	vec3 side = normalize(cross(along, way) + vec3(1e-12));
 	VERTEX = eye + p + along * (UV.y - 0.5) * (0.35 + 0.35 * INSTANCE_CUSTOM.w) + side * (UV.x - 0.5) * (0.005 + far * 0.0011);
 	float toward = max(dot(way, normalize(finale_key_a.xyz - eye)), 0.0);
-	bright = (0.16 + 1.3 * pow(toward, 5.0)) * smoothstep(0.5, 1.6, far) * smoothstep(room.x * 0.52, room.x * 0.3, far) * strength;
+	bright = (0.16 + 1.3 * pow(abs(toward), 5.0)) * smoothstep(0.5, 1.6, far) * smoothstep(room.x * 0.52, room.x * 0.3, far) * strength;
 }
 
 void fragment() {

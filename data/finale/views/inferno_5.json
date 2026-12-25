@@ -202,12 +202,12 @@
 		"level": -14,
 		"finale": true,
 		"at": [
-			20.6,
+			22.4,
 			1.72,
-			-5.5
+			-27.8
 		],
-		"yaw": 160,
-		"pitch": 0,
+		"yaw": -5,
+		"pitch": 1,
 		"act": [
 			"show_at",
 			"coming",
@@ -219,12 +219,12 @@
 		"level": -14,
 		"finale": true,
 		"at": [
-			20.4,
+			20.9,
 			1.72,
-			-15.0
+			-15.6
 		],
-		"yaw": 45,
-		"pitch": -14,
+		"yaw": 114,
+		"pitch": -4,
 		"act": [
 			"show_at",
 			"coming",

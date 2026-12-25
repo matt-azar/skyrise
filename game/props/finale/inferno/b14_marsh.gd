@@ -15,12 +15,13 @@ const SHADERS := "res://game/props/finale/inferno/b14_%s.gdshader"
 const FIELD := Vector4(-64, -80, 128, 110) # As in the land's MAP.
 const PATCH := 26.0 # Meters. Crowds are cut up, so that what is behind the player isn't drawn.
 const RINGS := 8
+const HEADS: Array[Vector3] = [Vector3(-0.03, 0.43, -0.80), Vector3(-0.07, 0.59, -0.75), Vector3(0.09, 0.44, -0.79)] ## Of those under the water, as they were sculpted.
 const BEACON := Vector3(7.2, 26.0, -75.6) ## On the gatehouse of the city.
 const BASKETS: Array[Vector3] = [Vector3(-10.9, 9.45, 16.9), Vector3(-7.4, 9.45, 16.6)]
 const BETWEEN := Vector3(-9.0, 11.0, 17.4)
 
 const FOOT := Vector3(-8.35, 0, 25.0) ## A lamp at the foot of the stair.
-const NEAR := 27.0 ## Meters to where reeds get plainer.
+const NEAR := 19.0 ## Meters to where reeds get plainer.
 
 enum { TOWER, ANSWER, LAMP, STAIR }
 
@@ -87,6 +88,8 @@ func stone(color: Color, seen := Vector3.ONE) -> ShaderMaterial:
 	var made := paint("soul")
 	made.set_shader_parameter(&"color", color)
 	made.set_shader_parameter(&"seen", seen)
+	FinaleFigures.carve(made)
+	made.set_shader_parameter(&"dust", Color(0.1, 0.1, 0.08, 0.0))
 	return made
 
 
@@ -324,6 +327,7 @@ func _build_city() -> void:
 func _people(crowds: Dictionary) -> void:
 	var skin := stone(Color("#595b4a"))
 	skin.set_shader_parameter(&"crowd", 1.0)
+	skin.set_shader_parameter(&"glow_side", 1.6)
 	for kind: String in crowds:
 		var far := kind if kind.ends_with("_far") else kind + "_far"
 		_scatter(crowds[kind], FinaleFigures.mesh(kind), FinaleFigures.mesh(far), skin, 0.1)
@@ -395,10 +399,11 @@ func _patch(rows: Array, mesh: Mesh, material: Material, lean: float) -> MultiMe
 
 
 func _sink(sullen: Array) -> void:
-	var pale := paint("under")
-	pale.render_priority = -10
 	var kinds: Array[String] = ["b14_sullen_a", "b14_sullen_b", "b14_sullen_c"]
 	for k: int in kinds.size():
+		var pale := paint("under")
+		pale.render_priority = -10
+		pale.set_shader_parameter(&"head", HEADS[k])
 		var mine: Array = []
 		for i: int in sullen.size():
 			if i % kinds.size() == k:

@@ -1,0 +1,120 @@
+{
+	"models": [
+		{
+			"model": "p84",
+			"meters": 2.6,
+			"depth": 1.0,
+			"bright": 0.0,
+			"rock": "moby_rock",
+			"second": "greenhouse_sand",
+			"shader": "res://game/props/finale/purgatorio/p84_land.gdshader",
+			"tint": "#e8dfd0",
+			"second_tint": "#fff2e0",
+			"second_meters": 1.7
+		},
+		{
+			"model": "p84_dust",
+			"meters": 2.6,
+			"depth": 0.6,
+			"bright": 1.0,
+			"rock": "moby_rock",
+			"second": "greenhouse_sand",
+			"shader": "res://game/props/finale/purgatorio/p84_land.gdshader",
+			"tint": "#e8dfd0",
+			"second_tint": "#fff2e0",
+			"second_meters": 1.7
+		},
+		{
+			"model": "p84_near",
+			"meters": 1.5,
+			"depth": 1.2,
+			"bright": 0.0,
+			"rock": "moby_rock",
+			"second": "greenhouse_sand",
+			"shader": "res://game/props/finale/purgatorio/p84_land.gdshader",
+			"tint": "#e8dfd0",
+			"second_tint": "#fff2e0",
+			"second_meters": 1.7
+		},
+		{
+			"model": "p84_far",
+			"meters": 22,
+			"depth": 1.4,
+			"bright": 0.0,
+			"solid": false,
+			"rock": "moby_rock",
+			"second": "greenhouse_sand",
+			"shader": "res://game/props/finale/purgatorio/p84_land.gdshader",
+			"tint": "#e8dfd0",
+			"second_tint": "#fff2e0",
+			"second_meters": 1.7
+		}
+	],
+	"above": [
+		"#6468a4",
+		0.62
+	],
+	"below": [
+		"#5e5a62",
+		0.36
+	],
+	"air": "#292c62",
+	"exposure": 1.12,
+	"glow": 0.7,
+	"heavens": {
+		"sea": -240,
+		"sun_way": [
+			-0.9556,
+			-0.2419,
+			0.1685
+		],
+		"moon_way": [
+			0.9877,
+			0.1564,
+			0.0
+		],
+		"high": "#0b1238",
+		"middle": "#292c62",
+		"low": "#5d4b80",
+		"band": "#c42a28",
+		"band_bright": 0.42,
+		"band_high": 0.07,
+		"bright": 1.0,
+		"sun_color": "#ff6a30",
+		"sun_bright": 0.0,
+		"moon_color": "#fff0d2",
+		"moon_bright": 1.35,
+		"moon_size": 0.05,
+		"stars": 0.9,
+		"cirrus": 0.6,
+		"heaps": 0.85,
+		"cloud_light": "#8d86b8",
+		"cloud_shade": "#23264f",
+		"water": "#13265c"
+	},
+	"key_a": {
+		"sun": true,
+		"at": [
+			-0.8,
+			0.2,
+			0.57
+		],
+		"color": "#ff9c80",
+		"energy": 1.45
+	},
+	"key_b": {
+		"sun": true,
+		"at": [
+			0.88,
+			0.3,
+			0.36
+		],
+		"color": "#b9c8f0",
+		"energy": 1.1
+	},
+	"fog": {
+		"color": "#4c4c7c",
+		"density": 0.0022,
+		"energy": 0.6
+	}
+}

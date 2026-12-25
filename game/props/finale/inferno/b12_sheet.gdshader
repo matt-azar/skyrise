@@ -35,7 +35,7 @@ void fragment() {
 	float fold = b12_cloud(vec2(p.x * 0.22 + TIME * 0.12 + seed * 9.0, p.y * 0.05 + TIME * 0.25));
 	fold = smoothstep(0.25, 0.85, fold * 0.7 + b12_cloud(vec2(p.x * 0.75 - TIME * 0.2, seed * 5.0 + TIME * 0.1)) * 0.3);
 	float toward = max(dot(to / far, normalize(finale_key_a.xyz - vec3(0.0, 2.0, 0.0) - CAMERA_POSITION_WORLD)), 0.0);
-	float lit = 0.25 + 2.6 * pow(toward, 9.0);
+	float lit = 0.25 + 2.6 * pow(abs(toward), 9.0);
 	float ends = smoothstep(0.0, 0.12, UV.x) * smoothstep(1.0, 0.88, UV.x) * smoothstep(1.0, 0.8, UV.y);
 	float near = smoothstep(4.0, 9.0, abs(to.z));
 	ALBEDO = (color * 0.5 + finale_key_a_color.rgb * 0.05 * color / 0.3) * lit * (0.6 + 0.9 * thread);

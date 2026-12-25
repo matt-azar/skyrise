@@ -23,7 +23,7 @@ float b12_cloud3(vec3 p) {
 // What a wet surface sees when it looks along a direction: dark air, and the light at the far end.
 vec3 b12_air(vec3 at, vec3 dir) {
 	float c = max(dot(dir, normalize(finale_key_a.xyz - vec3(0.0, 2.5, 0.0) - at)), 0.0);
-	return finale_sky.rgb * mix(0.1, 0.7, dir.y * 0.5 + 0.5) + finale_key_a_color.rgb * (pow(c, 4.0) * 0.035 + pow(c, 22.0) * 0.16)
+	return finale_sky.rgb * mix(0.1, 0.7, dir.y * 0.5 + 0.5) + finale_key_a_color.rgb * (pow(abs(c), 4.0) * 0.035 + pow(abs(c), 22.0) * 0.16)
 			+ finale_key_b_color.rgb * pow(max(dot(dir, normalize(finale_key_b.xyz - at)), 0.0), 3.0) * 0.16;
 }
 
@@ -56,5 +56,5 @@ vec3 b12_haze(vec3 eye, vec3 at) {
 	float edge = finale_key_a.z + 17.0; // The hall begins there.
 	float through = far * clamp((edge - at.z) / max(max(eye.z, edge) - at.z, 0.01), 0.0, 1.0);
 	float c = max(dot(to / far, normalize(finale_key_a.xyz - vec3(0.0, 3.0, 0.0) - eye)), 0.0);
-	return finale_key_a_color.rgb * vec3(0.9, 0.95, 0.85) * mix(0.046, 0.013, b12_used(eye)) * (0.25 + 0.75 * pow(c, 5.0)) * (1.0 - exp(-through * mix(0.022, 0.06, clamp((eye.z - edge) / 12.0, 0.0, 1.0))));
+	return finale_key_a_color.rgb * vec3(0.9, 0.95, 0.85) * mix(0.046, 0.013, b12_used(eye)) * (0.25 + 0.75 * pow(abs(c), 5.0)) * (1.0 - exp(-through * mix(0.022, 0.06, clamp((eye.z - edge) / 12.0, 0.0, 1.0))));
 }

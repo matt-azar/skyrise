@@ -19,7 +19,7 @@ void vertex() {
 void fragment() {
 	vec3 n = normalize(facing + (texture(frost, at.xz * 3.0).rbr - 0.5) * 0.7);
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
-	float edge = pow(1.0 - max(dot(n, view), 0.0), 2.0);
+	float edge = pow(abs(1.0 - max(dot(n, view), 0.0)), 2.0);
 	float glint = 0.0;
 	for (int i = 0; i < 2; i++) {
 		vec3 way = normalize((i == 0 ? finale_key_a.xyz : finale_key_b.xyz) - at);

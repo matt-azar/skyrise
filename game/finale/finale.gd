@@ -149,6 +149,18 @@ static func borrow_visits() -> void:
 	Facts.put(OPEN, true, ["finale"])
 
 
+## For pictures and frame times: a player who has been on every floor before this one, and gave one
+## up if this is after 84.
+static func pretend(level: int) -> void:
+	var before := levels()
+	for stop: Dictionary in Building.stops():
+		Facts.put("floor_entered:%d" % int(stop.level), 1, ["floor_entered"])
+	for one: int in before.slice(0, maxi(before.find(level), 0)):
+		Facts.put("floor_entered:%d" % one, 1, ["floor_entered"])
+	if level > 84 and given_up() == "":
+		give_up("arcade")
+
+
 func _init() -> void:
 	name = "Finale"
 
@@ -185,6 +197,15 @@ func _physics_process(delta: float) -> void:
 	if _on_the_way and not crossing and not _game.elevator.held and _game.elevator.visible and _is_held_at(_game.floors.level) \
 			and _game.elevator.destination == 0 and not _game.elevator.passenger_in_cab() and not _game.elevator.passenger_in_doorway():
 		_game.elevator.held = true
+
+
+## Whether the player stands on the level that is loaded, and isn't still on the way to it.
+func player_is_here() -> bool:
+	return _game.playing and not crossing and _game.elevator.destination == 0
+
+
+func elevator() -> Elevator:
+	return _game.elevator
 
 
 ## The act of a level is done, so its way on opens.
@@ -293,6 +314,8 @@ func _show_words(level: int) -> void:
 
 
 func _place_player(from: int, to: int) -> void:
+	if not _has_elevator(to) and absi(levels().find(from) - levels().find(to)) != 1: # Only when trying things out.
+		from = levels()[levels().find(to) - 1]
 	for node: Node in get_tree().get_nodes_in_group(&"finale_gates"):
 		var gate := node as FinaleGate
 		if gate.leads_to == from:

@@ -81,7 +81,7 @@ void fragment() {
 
 	float mirror = 0.02 + 0.98 * pow(1.0 - clamp(dot(normal, view), 0.0, 1.0), 5.0);
 	vec3 key_way = finale_key_a.xyz - at;
-	float reach = pow(clamp(1.0 - pow(length(key_way) / max(finale_key_a.w, 0.01), 2.0), 0.0, 1.0), 2.0);
+	float reach = pow(clamp(1.0 - pow(abs(length(key_way) / max(finale_key_a.w, 0.01)), 2.0), 0.0, 1.0), 2.0);
 	vec3 a = finale_key_a_color.rgb * reach;
 	vec3 b = finale_key(finale_key_b, finale_key_b_color.rgb, at, normal, 0.2);
 	vec3 halfway = normalize(view + normalize(key_way));

@@ -78,6 +78,13 @@ func stone(color: Color, rock := 0.0, gilt := 0.2, metal := 0.0, lit := Vector2(
 
 
 ## One of the things, standing in the hall.
+## For people: chiseled, rubbed bright where they are raised, and dusty with gold.
+func flesh(color: Color, gilt := 0.2, lit := Vector2(1, 0)) -> ShaderMaterial:
+	var material := stone(color, 0.0, gilt, 0.0, lit)
+	FinaleFigures.carve(material, {&"carved": 1.0, &"marks": 0.75, &"pits": 0.65, &"wear": 0.7, &"grime": 0.85, &"dust": Color(0.42, 0.33, 0.19, 0.45)})
+	return material
+
+
 func put(name: String, material: Material, at: Vector3, parent: Node3D = self) -> MeshInstance3D:
 	var node := part(thing(name), at, parent)
 	node.material_override = material
@@ -94,6 +101,8 @@ func light_on_groove(degrees: float) -> float:
 func _follow(material: ShaderMaterial) -> void:
 	material.set_shader_parameter(&"wheel_at", to_global(CENTER))
 	material.set_shader_parameter(&"wheel_turn", turn)
+	if material.shader != SHAFTS:
+		material.set_shader_parameter(&"noise", FinaleNoise.block())
 	_lit.append(material)
 
 
@@ -107,7 +116,8 @@ func _turn_to(angle: float) -> void:
 func _hang_wheel() -> void:
 	_wheel = pivot(CENTER)
 	var gold := stone(Color("#2a221a"), 0.0, 0.62)
-	var kings := stone(Color("#8d7f69"), 0.0, 0.55)
+	var kings := flesh(Color("#8d7f69"), 0.55)
+	kings.set_shader_parameter(&"cut_size", 0.3)
 	for material: ShaderMaterial in [gold, kings]:
 		material.set_shader_parameter(&"below_wheel", false)
 		material.set_shader_parameter(&"rim", 1.5)
@@ -179,7 +189,7 @@ func _add_light() -> void:
 func _add_crowd() -> void:
 	var dice := RandomNumberGenerator.new()
 	dice.seed = 7
-	var people := stone(Color("#857a6b"), 0.0, 0.0)
+	var people := flesh(Color("#857a6b"), 0.0)
 	var weights := stone(Color("#6a625a"), 1.0, 0.0)
 	var purses := stone(Color("#6b5a42"), 0.35, 0.0)
 	for material: ShaderMaterial in [people, weights, purses]:
@@ -237,26 +247,53 @@ func _stand_in_the_way(kind: String, row: Array) -> void:
 
 func _add_coins() -> void:
 	var material := stone(Color("#5a4426"), 0.0, 0.6, 0.0, Vector2(0.6, 0.3))
+	var plain := _plain_coin()
 	var sectors: Array[Array] = []
 	for i: int in SECTORS:
 		sectors.append([])
 	for row: Array in places.coins:
 		sectors[int(fposmod(atan2(row[0], row[2]), TAU) / TAU * SECTORS) % SECTORS].append(row)
 	for rows: Array in sectors:
-		var many := MultiMesh.new()
-		many.transform_format = MultiMesh.TRANSFORM_3D
-		many.mesh = thing("coin")
-		many.instance_count = rows.size()
-		for i: int in rows.size():
-			var row: Array = rows[i]
-			var size := 1.15 + 0.5 * fposmod(row[3] * 7.0, 1.0)
-			many.set_instance_transform(i, Transform3D(Basis.from_euler(Vector3(row[4], row[3], 0)).scaled(Vector3.ONE * size), Vector3(row[0], row[1] + 0.012 * row[4], row[2])))
-		var node := MultiMeshInstance3D.new()
-		node.multimesh = many
-		node.material_override = material
-		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		node.visibility_range_end = 30.0
-		add_child(node)
+		# Farther off they are flat.
+		for far: bool in [false, true]:
+			var many := MultiMesh.new()
+			many.transform_format = MultiMesh.TRANSFORM_3D
+			many.mesh = plain if far else thing("coin")
+			many.instance_count = rows.size()
+			for i: int in rows.size():
+				var row: Array = rows[i]
+				var size := 1.15 + 0.5 * fposmod(row[3] * 7.0, 1.0)
+				many.set_instance_transform(i, Transform3D(Basis.from_euler(Vector3(row[4], row[3], 0)).scaled(Vector3.ONE * size), Vector3(row[0], row[1] + 0.012 * row[4], row[2])))
+			var node := MultiMeshInstance3D.new()
+			node.multimesh = many
+			node.material_override = material
+			node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			node.visibility_range_begin = 14.0 if far else 0.0
+			node.visibility_range_end = 30.0 if far else 14.0
+			add_child(node)
+
+
+## A coin of ten sides with the outline of the real one.
+func _plain_coin() -> ArrayMesh:
+	var box := thing("coin").get_aabb()
+	var middle := box.get_center()
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_color(Color.WHITE)
+	for i: int in 10:
+		var ring: Array[Vector3] = []
+		for k: int in 2:
+			var a := (i + k) * TAU / 10.0
+			ring.append(Vector3(cos(a), 0, sin(a)) * box.size.x * 0.49)
+		var up := Vector3.UP * box.end.y
+		var down := Vector3.UP * box.position.y
+		for corner: Vector3 in [middle + up - Vector3.UP * middle.y, ring[1] + up, ring[0] + up]:
+			tool.set_normal(Vector3.UP)
+			tool.add_vertex(corner)
+		for corner: Vector3 in [ring[0] + up, ring[1] + up, ring[1] + down, ring[0] + up, ring[1] + down, ring[0] + down]:
+			tool.set_normal(((ring[0] + ring[1]) * 0.5).normalized())
+			tool.add_vertex(corner)
+	return tool.commit()
 
 
 ## The steps from the ledge at the entrance. The land has a ramp under them.

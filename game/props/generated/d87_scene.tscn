@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 79ed3dfd78e4268c15a2290fc5562f42 as 7f0f972638c633b453983224ace07a35
+
+[ext_resource type="Script" path="res://game/props/finale/paradiso/d87_scene.gd" id="ext_1"]
+
+[node name="D87Scene" type="StaticBody3D" unique_id=1938870773]
+script = ExtResource("ext_1")

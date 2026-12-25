@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 026a67de411dc33faeef1cbf92286e86 as 8a7316ae370b808a3a6707dad0ba85b9
+
+[ext_resource type="Script" path="res://game/props/finale/paradiso/d87_moon.gd" id="ext_1"]
+
+[node name="D87Moon" type="StaticBody3D" unique_id=1425131936]
+script = ExtResource("ext_1")

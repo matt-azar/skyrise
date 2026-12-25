@@ -21,7 +21,7 @@ void fragment() {
 	float drift = TIME * 0.05 + seed;
 	vec2 p = level > 0.5 ? at.xz * vec2(0.085, 0.16) + seed : UV * vec2(5.0, 1.1) + seed;
 	float body = b14_cloud(p + vec2(drift * 0.6, 0.0) + b14_cloud(p * 1.7 - drift * 0.4) * 0.9) * 0.55 + b14_cloud(p * 2.7 + vec2(-drift, drift * 0.4)) * 0.28 + b14_cloud(p * 6.3 + drift) * 0.17;
-	float shape = level > 0.5 ? smoothstep(0.42, 0.78, body) : smoothstep(0.25, 0.8, body * smoothstep(0.0, 0.45, UV.y) * smoothstep(1.0, 0.72, UV.y) + 0.12) * pow(sin(UV.x * 3.14159), 2.0) * smoothstep(0.0, 0.35, UV.y) * smoothstep(1.0, 0.5, UV.y);
+	float shape = level > 0.5 ? smoothstep(0.42, 0.78, body) : smoothstep(0.25, 0.8, body * smoothstep(0.0, 0.45, UV.y) * smoothstep(1.0, 0.72, UV.y) + 0.12) * pow(abs(sin(UV.x * 3.14159)), 2.0) * smoothstep(0.0, 0.35, UV.y) * smoothstep(1.0, 0.5, UV.y);
 	vec4 behind = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, texture(depths, SCREEN_UV).r, 1.0);
 	float room = -behind.z / behind.w + VERTEX.z;
 	vec3 way = at - CAMERA_POSITION_WORLD;
@@ -34,7 +34,7 @@ void fragment() {
 	}
 	float grazing = level > 0.5 ? smoothstep(0.0, 0.05, abs(way.y)) : smoothstep(0.2, 0.65, abs(dot(way, facing))); // Not from its side.
 	// A lane toward the city opens in it.
-	float lane = 1.0 - 0.85 * parted * exp(-pow((at.x - 2.0 + (at.z + 30.0) * 0.12) / 13.0, 2.0));
+	float lane = 1.0 - 0.85 * parted * exp(-pow(abs((at.x - 2.0 + (at.z + 30.0) * 0.12) / 13.0), 2.0));
 	ALBEDO = color;
 	ALPHA = clamp(thick * shape * lane * grazing * smoothstep(1.2, 9.0, far) * smoothstep(0.0, 1.6, room), 0.0, 1.0);
 }

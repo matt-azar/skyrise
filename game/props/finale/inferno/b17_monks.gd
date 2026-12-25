@@ -119,8 +119,9 @@ func _process(delta: float) -> void:
 		var far := (floorf(steps) + smoothstep(0.25, 0.9, share)) * STEP # One foot, then the other.
 		var angle := _angle_of(i * 360.0 / COUNT + rad_to_deg(far / ROAD))
 		var side := 1.0 if i % 2 else -1.0
+		var bed := smoothstep(9.0, 4.5, absf(angle - B17Pit.STAKED.x)) # They keep to one side of whoever lies there.
 		var narrow := smoothstep(6.5, 3.0, absf(angle - THROAT))
-		var wanted := side * lerpf(WIDE, 1.18 if parted else TIGHT, narrow)
+		var wanted := side * lerpf(WIDE, 1.18 if parted else TIGHT, narrow) - bed * (0.45 if side < 0.0 else 1.45)
 		if beside and (parted or narrow < 0.5):
 			var close := smoothstep(3.4, 1.7, absf(deg_to_rad(wrapf(angle - turn, -180.0, 180.0))) * ROAD)
 			if close > 0.0:

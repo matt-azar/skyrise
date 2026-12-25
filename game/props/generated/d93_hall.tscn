@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 549b9ba650b42a30ab47ff3ebe6010d9 as 8acb928f1e4a69cfb28273722dcaed91
+
+[ext_resource type="Script" path="res://game/props/finale/paradiso/d93_hall.gd" id="ext_1"]
+
+[node name="D93Hall" type="StaticBody3D" unique_id=1459328613]
+script = ExtResource("ext_1")

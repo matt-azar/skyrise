@@ -8,6 +8,10 @@ void vertex() {
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
 	one = crowd ? INSTANCE_CUSTOM : vec4(1.0);
+	carved_at = VERTEX;
+	carved_normal = NORMAL;
+	shape = figure_open(NORMAL, UV2, CUSTOM0.xy).w;
+	turn = mat3(MODEL_MATRIX);
 	inside = VERTEX + (crowd ? vec3(INSTANCE_CUSTOM.z * 40.0) : vec3(0.0));
 }
 

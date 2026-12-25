@@ -38,7 +38,7 @@ float b14_cloud3(vec3 p) {
 vec3 b14_air(vec3 way) {
 	float up = abs(way.y);
 	float toward = max(-normalize(vec3(way.x, 0.0001, way.z)).z, 0.0);
-	float red = pow(toward, 9.0) * exp(-up * 6.0) + 0.07 * pow(toward, 2.0) * exp(-up * 2.6);
+	float red = pow(abs(toward), 9.0) * exp(-up * 6.0) + 0.07 * pow(abs(toward), 2.0) * exp(-up * 2.6);
 	return REEK * (0.55 + 1.5 * exp(-up * 6.0)) + FURNACE * red * (0.55 + 0.35 * kindled);
 }
 

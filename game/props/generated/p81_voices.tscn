@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 14293ee47d2feb31a013fe262ce5db0c as f739afa6d1e09830483c801599bdec7c
+
+[ext_resource type="Script" path="res://game/props/finale/purgatorio/p81_voices.gd" id="ext_1"]
+
+[node name="P81Voices" type="StaticBody3D" unique_id=360551222]
+script = ExtResource("ext_1")

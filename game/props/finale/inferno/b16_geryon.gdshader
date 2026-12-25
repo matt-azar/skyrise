@@ -29,7 +29,7 @@ void vertex() {
 	vec3 before = curve(spine[p], spine[i], spine[q], spine[r], min(t + 0.1, 1.0));
 	vec3 behind = curve(spine[p], spine[i], spine[q], spine[r], max(t - 0.1, 0.0));
 	along = normalize(behind - before); // Forward.
-	vec3 side = normalize(cross(mix(ups[i], ups[q], t), along));
+	vec3 side = normalize(cross(mix(ups[i], ups[q], t), along) + vec3(1e-12));
 	vec3 up = cross(along, side);
 	VERTEX = middle + side * VERTEX.x + up * VERTEX.y;
 	NORMAL = normalize(side * NORMAL.x + up * NORMAL.y + along * NORMAL.z);
@@ -104,7 +104,7 @@ void fragment() {
 	vec2 f = fract(s) - vec2(0.5, 0.15);
 	float scale = clamp(1.0 - length(f * vec2(1.0, 0.75)) * 1.25, 0.0, 1.0);
 	vec3 up = normalize(facing);
-	vec3 side = normalize(cross(up, along));
+	vec3 side = normalize(cross(up, along) + vec3(1e-12));
 	vec3 normal = normalize(up - side * f.x * 0.34 + along * (f.y - 0.2) * 0.38 * smoothstep(0.0, 0.2, scale));
 	float open = COLOR.r;
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);

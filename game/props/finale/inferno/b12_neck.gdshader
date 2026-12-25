@@ -19,7 +19,7 @@ void vertex() {
 	vec3 middle = s * s * s * from + 3.0 * s * s * t * out_of + 3.0 * s * t * t * into + t * t * t * to;
 	vec3 along = normalize(3.0 * s * s * (out_of - from) + 6.0 * s * t * (into - out_of) + 3.0 * t * t * (to - into));
 	middle += along * (VERTEX.z - t * LONG);
-	vec3 side = normalize(cross(mix(up_from, up_to, t), along));
+	vec3 side = normalize(cross(mix(up_from, up_to, t), along) + vec3(1e-12));
 	vec3 up = cross(along, side);
 	inside = VERTEX;
 	VERTEX = middle + (side * VERTEX.x + up * VERTEX.y) * thick;
@@ -27,6 +27,10 @@ void vertex() {
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
 	one = vec4(1.0);
+	carved_at = inside;
+	carved_normal = NORMAL;
+	shape = 0.0;
+	turn = mat3(1.0);
 }
 
 void fragment() {

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 1e9dfda3c60414230ae022a56c1c0b5a as b0df63f38572d6a384b055daa09bd9fc
+
+[ext_resource type="Script" path="res://game/props/finale/paradiso/p92_speech.gd" id="ext_1"]
+
+[node name="P92Speech" type="StaticBody3D" unique_id=1204427303]
+script = ExtResource("ext_1")

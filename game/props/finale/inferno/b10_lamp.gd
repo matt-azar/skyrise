@@ -29,7 +29,7 @@ func _ready() -> void:
 	_light = lamp(Vector3(0, -0.12, 0.1), Color(1.0, 0.72, 0.42), 4.0, 11.0, _lamp)
 	_light.shadow_enabled = true
 	_light.shadow_blur = 1.5
-	_light.distance_fade_begin = 60.0
+	_light.distance_fade_begin = 26.0
 	_light.omni_attenuation = 1.3
 	var touch := handle("Take the lamp", Vector3(0.4, 0.55, 0.4), Vector3(0, -0.1, 0), _take, _lamp)
 	touch.name = "Take"

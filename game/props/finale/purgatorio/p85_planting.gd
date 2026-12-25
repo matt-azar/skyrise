@@ -1,0 +1,557 @@
+class_name P85Planting
+extends FinaleAct
+## Restraint. Dante's tree bends down and offers a ripe fruit. Whoever eats it is offered another.
+## Planted in the open earth, it becomes the tree whose boughs are the way up to the next terrace.
+
+const GROWING := 21.0 ## Seconds.
+const EARTH := preload("res://game/props/finale/purgatorio/p85_earth.gdshader")
+const BOUGHS := 5
+const HINGE := 3.0 ## How high the boughs that bend down stand on the trunk.
+const LONG := 1.6
+const REACH := 6.4 ## They feel somebody this near to the tree.
+const RIPENS := 3.2 ## Seconds.
+const HAND := "b12_hand"
+const SKIN := Color("#8f6045")
+const KEEP_OFF := 4.3 ## While it grows.
+const HELD_LONG := 1.3 ## Seconds that each part of the planting takes.
+
+enum Stage { CLOSED, OPEN, LAID, COVERED, GROWING, GROWN }
+
+var stage := Stage.CLOSED
+var share := 0.0 ## How far the tree has grown, from 0 to 1.
+var eaten := 0
+var planting: PropStation
+
+var _data: Dictionary
+var _ring := Vector3.ZERO
+var _tree := Vector3.ZERO
+var _toward := Vector3.FORWARD # From the ring's middle to where it is open.
+var _boughs: Array[Node3D] = []
+var _bends: Array[float] = []
+var _hangs: Array[MeshInstance3D] = []
+var _ripe: Array[float] = []
+var _handles: Array[Interactable] = []
+var _earth: ShaderMaterial
+var _seed: MeshInstance3D # The fruit in the earth.
+var _shell: MeshInstance3D
+var _hands: Array[MeshInstance3D] = []
+var _stream: MeshInstance3D
+var _work := 0.0
+var _busy := false
+var _grown: Node3D
+var _bark: ShaderMaterial
+var _steps: ShaderMaterial
+var _leaves: ShaderMaterial
+var _blossom: ShaderMaterial
+var _fruit: ShaderMaterial
+var _shoot: MultiMeshInstance3D
+var _barrier: CollisionShape3D
+var _petals: CPUParticles3D
+var _solids: Array[CollisionShape3D] = []
+var _safe := Vector3.ZERO
+var _dip: Tween
+var _falling := false
+
+
+func _build() -> void:
+	_data = P85.data()
+	_ring = P85.place(_data.ring)
+	_tree = P85.place(_data.tree)
+	_toward = Vector3(cos(float(_data.ring_gap)), 0, sin(float(_data.ring_gap)))
+	_open_earth()
+	for i: int in BOUGHS:
+		_hang_bough(i)
+	_stand_grown()
+	Finale.of(self).news.connect(func(what: StringName) -> void:
+		if what == &"act_done" and stage < Stage.GROWING:
+			_grow())
+
+
+func _show_done() -> void:
+	stage = Stage.GROWN
+	_earth.set_shader_parameter(&"heave", 1.0)
+	_seed.hide()
+	planting.enabled = false
+	_grown.show()
+	_show_growth(1.0)
+	_end_growth()
+
+
+func focus() -> Vector3:
+	if stage == Stage.GROWN or is_done():
+		return to_global(P85.place(_data.ledge) + Vector3.UP)
+	return to_global(_ring if Hands.has(self, "p85_fruit") or stage >= Stage.LAID else _tree + Vector3.UP * 2.0)
+
+
+# The fruit.
+
+func _hang_bough(i: int) -> void:
+	var node := pivot(_tree + Vector3.UP * HINGE)
+	node.rotation.y = TAU * (i + 0.5) / BOUGHS
+	var bent := pivot(Vector3.ZERO, node)
+	bent.scale = Vector3.ONE * LONG
+	P85.shown(P85.mesh("bough", "bark"), P85.bark(self, true, {"gray": 0.35, "tint": Color("#e0c6a4")}), bent)
+	P85.strew(P85.cloud("bough_leaves", P85.mesh("spray", "near")), P85.leaf(self, {"glow": 0.85, "larger": 0.72}), bent)
+	var hang := P85.shown(P85.mesh("fruit", "apple"), P85.fruit(self, "dante", {"alone": true, "gold": 0.14}), bent, Transform3D(Basis.IDENTITY, Vector3(0.0, 0.02, 2.36)))
+	var take := handle("Take the fruit", Vector3.ONE * 0.42, Vector3(0.0, 0.02, 2.36), func(_by: Player) -> void: take_fruit(i), bent)
+	take.enabled = false
+	take.collision_layer = 0
+	_boughs.append(node)
+	_bends.append(0.0)
+	_hangs.append(hang)
+	_ripe.append(1.0)
+	_handles.append(take)
+
+
+## The fruit of a bough goes into the player's hands.
+func take_fruit(i: int) -> void:
+	_ripe[i] = 0.0
+	sound("greenhouse_rustle", _hangs[i].global_position - global_position, -8.0, 1.1)
+	sound("moby_bower_leaves", _tree + Vector3.UP * 4.0, -14.0)
+	Hands.of(player()).take(fruit_held())
+
+
+func fruit_held() -> Held:
+	var held := Held.new(&"p85_fruit", "Ripe fruit", Vector3(0.1, 0.1, 0.1))
+	held.verb = "Eat"
+	held.pose = Transform3D(Basis(Vector3.RIGHT, 0.30), Vector3(0.06, -0.25, -0.44))
+	var skin := _skin()
+	var hand := P85.shown(FinaleFigures.mesh(HAND), skin, held, Transform3D(Basis(Vector3.UP, 0.25).scaled(Vector3(-1, 1, 1)), Vector3(0.0, -0.045, 0.05)))
+	hand.name = "Hand"
+	_sleeve(hand)
+	P85.shown(P85.mesh("fruit", "apple"), P85.fruit(self, "dante", {"alone": true, "gold": 0.14}), held, Transform3D(Basis(Vector3.BACK, 0.25).scaled(Vector3.ONE * 0.98), Vector3(0.0, 0.035, -0.045)))
+	held.on_use = func(by: Player) -> void: _eat(by)
+	return held
+
+
+## Nothing follows but the next one.
+func _eat(by: Player) -> void:
+	eaten += 1
+	Hands.of(by).discard()
+	sound("bite", to_local(by.camera.global_position), -6.0)
+	sound("moby_bower_leaves", _tree + Vector3.UP * 5.0, -9.0, 0.8)
+	var ground := FinaleGround.of(self)
+	var sun: Dictionary = ground.look.key_a
+	var orchard := P85Orchard.of(self)
+	if _dip != null:
+		_dip.kill()
+	_dip = create_tween()
+	_dip.tween_method(func(low: float) -> void:
+		ground.shine("key_a", Color(String(sun.color)).lerp(Color("#ff8f4a"), low * 0.6), float(sun.energy) * (1.0 - 0.42 * low))
+		orchard.bare("dante", low * 0.42), 0.0, 1.0, 1.4).set_trans(Tween.TRANS_SINE)
+	_dip.tween_interval(0.6)
+	_dip.tween_method(func(low: float) -> void:
+		ground.shine("key_a", Color(String(sun.color)).lerp(Color("#ff8f4a"), low * 0.6), float(sun.energy) * (1.0 - 0.42 * low))
+		orchard.bare("dante", low * 0.42), 1.0, 0.0, 6.0).set_trans(Tween.TRANS_SINE)
+
+
+## The nearest bough comes down to whoever stands by the tree with nothing of it in their hands.
+func _bend(delta: float) -> void:
+	var at := player_at()
+	var from := at - _tree
+	from.y = 0.0
+	var wants := stage < Stage.LAID and from.length() < REACH and at.y < 3.0 and not Hands.has(self, "p85_fruit") and player().station == null
+	var way := atan2(from.x, from.z)
+	for i: int in BOUGHS:
+		var rest := TAU * (i + 0.5) / BOUGHS
+		var off := angle_difference(rest, way)
+		var here := wants and absf(off) <= PI / BOUGHS + 0.04
+		if here or _bends[i] > 0.0 or _ripe[i] < 1.0:
+			_ripe[i] = minf(1.0, _ripe[i] + delta / RIPENS)
+			_bends[i] = move_toward(_bends[i], 1.0 if here and _ripe[i] > 0.25 else 0.0, delta / 2.4)
+			_hangs[i].scale = Vector3.ONE * maxf(0.001, smoothstep(0.25, 1.0, _ripe[i]) * 1.0)
+			if here:
+				if _bends[i] < 0.05 and not _handles[i].has_meta(&"heard"):
+					_handles[i].set_meta(&"heard", true)
+					sound("finale_p85_bough", _tree + from.normalized() * 2.0 + Vector3.UP * 2.6, -9.0)
+				_boughs[i].rotation.y = lerp_angle(_boughs[i].rotation.y, rest + clampf(off, -0.5, 0.5), 1.0 - exp(-1.6 * delta))
+		elif _handles[i].has_meta(&"heard"):
+			_handles[i].remove_meta(&"heard")
+		_pose_bough(i)
+		var ready := _bends[i] > 0.72 and _ripe[i] > 0.9
+		if ready != _handles[i].enabled:
+			_handles[i].enabled = ready
+			_handles[i].collision_layer = Interactable.LAYER if ready else 0
+
+
+func _pose_bough(i: int) -> void:
+	var bend := smoothstep(0.0, 1.0, _bends[i])
+	var time := Time.get_ticks_msec() / 1000.0
+	(_boughs[i].get_child(0) as Node3D).rotation.x = lerpf(-0.24, 0.40, bend) + sin(time * 1.1 + i) * 0.012 * (1.0 + bend)
+
+
+# The planting.
+
+func _open_earth() -> void:
+	_earth = P85.material(EARTH, self, {"soil": load("res://art/textures/greenhouse_soil/color.jpg"), "soil_normal": load("res://art/textures/greenhouse_soil/normal.jpg")})
+	P85.shown(P85.mesh("earth", "earth"), _earth, self, Transform3D(Basis.IDENTITY, _ring))
+	_seed = P85.shown(P85.mesh("fruit", "apple"), P85.fruit(self, "dante", {"alone": true, "gold": 0.14}), self, Transform3D(Basis(Vector3.BACK, 0.5), _ring + Vector3.DOWN * 0.03))
+	_seed.hide()
+	var eye := _ring + _toward * 0.56 + Vector3.UP * 0.66
+	planting = station("Kneel at the open earth", "", Vector3(3.6, 0.9, 3.6), _ring + Vector3.UP * 0.35, eye, _ring + Vector3.UP * 0.05)
+	var skin := _skin()
+	for side: float in [-1.0, 1.0]:
+		var hand := P85.shown(FinaleFigures.mesh(HAND), skin, self)
+		hand.scale.x = -side
+		_sleeve(hand)
+		hand.hide()
+		_hands.append(hand)
+	_shell = P85.carved("shell", P85.marble(self, Color("#e8d5bd"), 0.35, {"weather": 0.0}), self, Transform3D.IDENTITY)
+	_shell.hide()
+	var fall := CylinderMesh.new()
+	fall.top_radius = 0.012
+	fall.bottom_radius = 0.022
+	fall.height = 0.30
+	fall.radial_segments = 7
+	fall.rings = 1
+	_stream = P85.shown(fall, P85.material(P85Orchard.WATER, self, {"flows": 1.0, "deep": Color("#9db0a4")}), self)
+	_stream.hide()
+
+
+func _skin() -> ShaderMaterial:
+	return P85.marble(self, SKIN, 0.7, {"weather": 0.0, "veins": 0.0, "rim": 0.05})
+
+
+## Linen from the wrist to beyond what the player sees.
+func _sleeve(hand: MeshInstance3D) -> void:
+	P85.shown(P85.mesh("sleeve", "sleeve"), P85.marble(self, Color("#7d7362"), 0.95, {"weather": 0.0, "veins": 0.0, "linen": 1.0}), hand)
+
+
+func _leave() -> void:
+	for hand: MeshInstance3D in _hands:
+		hand.hide()
+	_shell.hide()
+	_stream.hide()
+
+
+func _tell() -> void:
+	match stage:
+		Stage.CLOSED:
+			planting.say_hint("[Space]  Hold to open the earth      [Esc]  Stand up")
+		Stage.OPEN:
+			planting.say_hint("[Space]  Lay the fruit in the earth      [Esc]  Stand up" if Hands.has(self, "p85_fruit") else "The earth is open and empty.      [Esc]  Stand up")
+		Stage.LAID:
+			planting.say_hint("[Space]  Hold to close the earth      [Esc]  Stand up")
+		Stage.COVERED:
+			planting.say_hint("[Space]  Hold to pour the water      [Esc]  Stand up")
+
+
+func _plant(delta: float) -> void:
+	if not planting.in_use():
+		if planting.has_meta(&"told"):
+			planting.remove_meta(&"told")
+			_leave()
+			_work = 0.0 if stage != Stage.CLOSED else _work
+		planting.prompt = "Lay the fruit in the earth" if stage == Stage.OPEN and Hands.has(self, "p85_fruit") else "Kneel at the open earth"
+		return
+	if not planting.has_meta(&"told"):
+		planting.set_meta(&"told", true)
+		_tell()
+	if _busy:
+		return
+	var held := planting.is_held()
+	match stage:
+		Stage.CLOSED:
+			if _worked(delta, held, "greenhouse_soil"):
+				stage = Stage.OPEN
+			_earth.set_shader_parameter(&"hole", smoothstep(0.0, 1.0, _work) if stage == Stage.CLOSED else 1.0)
+			_dig(_work, held)
+		Stage.OPEN:
+			if held and Hands.has(self, "p85_fruit"):
+				_lay()
+		Stage.LAID:
+			if _worked(delta, held, "greenhouse_soil"):
+				stage = Stage.COVERED
+				_seed.hide()
+			var done := smoothstep(0.0, 1.0, _work) if stage == Stage.LAID else 1.0
+			_earth.set_shader_parameter(&"hole", 1.0 - done)
+			_earth.set_shader_parameter(&"mound", done)
+			_close(_work, held)
+		Stage.COVERED:
+			var poured := _worked(delta, held, "finale_b12_pour")
+			_earth.set_shader_parameter(&"wet", _work if not poured else 1.0)
+			_pour(_work, held)
+			if poured:
+				_leave()
+				_grow()
+
+
+## Work done by holding the key, some of it at a time. True once it is finished.
+func _worked(delta: float, held: bool, noise: String) -> bool:
+	if not held:
+		return false
+	var before := int(_work * 3.0)
+	if _work == 0.0 or int((_work + delta / (HELD_LONG * 1.6)) * 3.0) > before and _work < 0.9:
+		sound(noise, _ring, -5.0, randf_range(0.9, 1.1))
+	_work += delta / (HELD_LONG * 1.6)
+	if _work < 1.0:
+		return false
+	_work = 0.0
+	_after.call_deferred()
+	return true
+
+
+func _after() -> void:
+	if planting.in_use():
+		_tell()
+
+
+## Where both hands are: `at` is from the middle of the ring, toward the player, up, and how far apart.
+func _put_hands(near: float, high: float, apart: float, tip: float, turn := 0.0, which := 2, roll := 0.0) -> void:
+	var side := Vector3.UP.cross(_toward).normalized() # To the player's right, looking at the earth.
+	var facing_ := Basis(side, Vector3.UP, _toward)
+	for i: int in 2:
+		var hand := _hands[i]
+		hand.visible = which == 2 or which == i
+		var way := -1.0 if i == 0 else 1.0
+		hand.transform = Transform3D(facing_ * Basis(Vector3.UP, way * turn) * Basis(Vector3.RIGHT, tip) * Basis(Vector3.BACK, way * roll), _ring + _toward * near + Vector3.UP * high + side * way * apart)
+		hand.scale = Vector3(-way, 1, 1)
+
+
+func _dig(done: float, held: bool) -> void:
+	var stroke := absf(sin(done * PI * 3.0)) if held or done > 0.0 else 0.0
+	_put_hands(0.20 + 0.12 * stroke, 0.10 + 0.09 * stroke, 0.06 + 0.13 * stroke, -0.55 + 0.4 * stroke, 0.48, 2, PI - 0.5)
+
+
+func _close(done: float, held: bool) -> void:
+	var stroke := absf(sin(done * PI * 3.0)) if held or done > 0.0 else 0.0
+	_put_hands(0.22, 0.13 + 0.05 * stroke, 0.29 - 0.15 * stroke, -0.25, 0.55, 2, PI - 0.9)
+
+
+func _pour(done: float, held: bool) -> void:
+	var side := Vector3.UP.cross(_toward).normalized()
+	var tip := smoothstep(0.0, 0.15, done) * (0.75 if held or done > 0.0 else 0.0)
+	_put_hands(0.30, 0.31, 0.10, 0.1 - tip * 0.3, 0.2, 1)
+	_shell.show()
+	_shell.transform = Transform3D(Basis(side, Vector3.UP, _toward) * Basis(Vector3.RIGHT, -tip), _ring + _toward * 0.17 + Vector3.UP * 0.37 + side * 0.07)
+	_stream.visible = held and done > 0.10
+	_stream.position = _ring + _toward * 0.045 + Vector3.UP * 0.19 + side * 0.07
+
+
+func _lay() -> void:
+	_busy = true
+	Hands.of(player()).discard()
+	_seed.show()
+	_put_hands(0.12, 0.20, 0.085, 0.1, 0.44)
+	var from := _ring + Vector3.UP * 0.31 + _toward * 0.06
+	var fall := create_tween()
+	fall.tween_method(func(t: float) -> void:
+		_seed.position = from.lerp(_ring + Vector3.DOWN * 0.03, t)
+		_put_hands(0.12 + 0.10 * t, 0.23 - 0.17 * t + 0.10 * maxf(0.0, t - 0.8) * 5.0, 0.085 + 0.16 * maxf(0.0, t - 0.7), 0.1, 0.44), 0.0, 1.0, 1.5).set_trans(Tween.TRANS_SINE)
+	fall.tween_callback(func() -> void:
+		sound("greenhouse_soil", _ring, -12.0, 1.2)
+		_busy = false
+		stage = Stage.LAID
+		_tell())
+
+
+## Nothing of the tree stays in the player's hands once the planting is over.
+func _empty_hands() -> void:
+	if Hands.has(self, "p85_fruit"):
+		Hands.of(player()).discard()
+
+
+## For pictures: a moment of the planting, or of the growing.
+func show_at(what: String, much := 0.45) -> void:
+	_busy = true
+	_empty_hands()
+	match what:
+		"dig":
+			_earth.set_shader_parameter(&"hole", much * 1.4)
+			_dig(much, true)
+		"lay":
+			_earth.set_shader_parameter(&"hole", 1.0)
+			_seed.show()
+			_seed.position = _ring + Vector3.UP * 0.17 + _toward * 0.045
+			_put_hands(0.15, 0.11, 0.085, 0.1, 0.44)
+		"close":
+			_seed.hide()
+			_earth.set_shader_parameter(&"hole", 0.4)
+			_earth.set_shader_parameter(&"mound", 0.6)
+			_close(much, true)
+		"pour":
+			_earth.set_shader_parameter(&"mound", 1.0)
+			_earth.set_shader_parameter(&"wet", much)
+			_pour(much, true)
+		"hand":
+			Hands.of(player()).take(fruit_held())
+			Hands.of(player()).item.reparent(planting.view, false)
+			Hands.of(player()).item.transform = Hands.of(player()).item.pose
+			var at := _tree + Vector3(-1.7, 1.67, -4.9)
+			planting.view.global_transform = global_transform * Transform3D(Basis.looking_at(_tree + Vector3.UP * 1.9 - at), at)
+		"grow":
+			_leave()
+			_grown.show()
+			_show_growth(much)
+			var from := _ring + _toward * 8.5 + Vector3.UP * 1.6
+			planting.view.global_transform = global_transform * Transform3D(Basis.looking_at(_ring + Vector3.UP * lerpf(0.8, 7.0, smoothstep(0.0, 0.5, much)) - from), from)
+
+
+# The tree.
+
+func _stand_grown() -> void:
+	_grown = pivot(_ring)
+	_bark = P85.bark(self, false, {"bright": 0.85, "gray": 0.35, "tint": Color("#d9bd97"), "mossy": 0.25, "grow": 0.0})
+	_steps = P85.bark(self, false, {"bright": 1.05, "gray": 0.3, "tint": Color("#e2c69c"), "mossy": 0.5, "many": true, "grow": 0.0})
+	_leaves = P85.leaf(self, {"glow": 1.15, "grow": 0.0})
+	_blossom = P85.leaf(self, {"grow": 0.0, "larger": 1.55, "glow": 2.2})
+	_fruit = P85.fruit(self, "dante", {"grow": 0.0, "larger": 1.45, "gold": 0.3})
+	P85.shown(P85.mesh("grown", "bark"), _bark, _grown)
+	P85.strew(P85.cloud("grown_steps", P85.mesh("step", "step")), _steps, _grown)
+	P85.strew(P85.cloud("grown_leaves", P85.mesh("spray", "near")), _leaves, _grown, Transform3D.IDENTITY, 0.0, 10.0)
+	P85.strew(P85.cloud("grown_leaves", P85.mesh("spray", "far"), 0.85), _leaves, _grown, Transform3D.IDENTITY, 10.0)
+	P85.strew(P85.cloud("grown_blossom", P85.mesh("spray", "far")), _blossom, _grown).name = "Blossom"
+	P85.strew(P85.cloud("grown_fruit", P85.mesh("fruit", "apple")), _fruit, _grown, Transform3D.IDENTITY, 0.0, 9.0)
+	P85.strew(P85.cloud("grown_fruit", P85.mesh("fruit", "apple_far")), _fruit, _grown, Transform3D.IDENTITY, 9.0)
+	_shoot = P85.strew(_tuft(), P85.leaf(self, {"glow": 1.3}), _grown)
+	for part_: String in ["solid", "rail"]:
+		var solid := P85.add_solid(self, P85.mesh("grown", part_), Transform3D(Basis.IDENTITY, _ring))
+		(solid.shape as ConcavePolygonShape3D).backface_collision = true
+		_solids.append(solid)
+	_solids.append(_post(0.72, 11.0))
+	_barrier = _post(KEEP_OFF - 0.4, 5.0)
+	for shape: CollisionShape3D in _solids + [_barrier]:
+		shape.disabled = true
+	_petals = CPUParticles3D.new()
+	var petal := QuadMesh.new()
+	petal.size = Vector2(0.026, 0.02)
+	_petals.mesh = petal
+	var white := P85.fruit(self, "apple", {"alone": true, "skin": Color("#fff0ea"), "blush": Color("#ffd9d6"), "gloss": 0.0, "stem": Color("#fff0ea")})
+	_petals.material_override = white
+	_petals.amount = 420
+	_petals.lifetime = 6.0
+	_petals.explosiveness = 0.0
+	_petals.one_shot = true
+	_petals.emitting = false
+	_petals.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	_petals.emission_sphere_radius = 5.2
+	_petals.position = Vector3(0, 12.6, 0)
+	_petals.gravity = Vector3(0.12, -0.55, -0.1)
+	_petals.damping_min = 0.1
+	_petals.damping_max = 0.3
+	_petals.initial_velocity_max = 0.4
+	_petals.spread = 180.0
+	_petals.angular_velocity_min = -160.0
+	_petals.angular_velocity_max = 160.0
+	_petals.particle_flag_rotate_y = true
+	_petals.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_grown.add_child(_petals)
+	_grown.hide()
+
+
+func _post(radius: float, high: float) -> CollisionShape3D:
+	var node := CollisionShape3D.new()
+	var shape := CylinderShape3D.new()
+	shape.radius = radius
+	shape.height = high
+	node.shape = shape
+	node.position = _ring + Vector3.UP * (high / 2.0 - 0.3)
+	add_child(node)
+	return node
+
+
+## The young crown, which rides on the tip of the stem until the boughs come out: leaves, and buds among them.
+func _tuft() -> MultiMesh:
+	var buffer := PackedFloat32Array()
+	for i: int in 96:
+		var up := (i + 0.5) / 96.0
+		var a := i * 2.4
+		var wide := sin(PI * pow(up, 0.75)) * 0.62 + 0.05
+		var from := Vector3(cos(a) * wide * 0.55, (up - 0.62) * 1.5, sin(a) * wide * 0.55)
+		var way := Vector3(cos(a) * (1.0 - up * 0.6), 0.25 + up, sin(a) * (1.0 - up * 0.6)).normalized()
+		var side := way.cross(Vector3.UP).normalized()
+		var bud := i % 9 == 4
+		var turned := Basis(side, way, side.cross(way)).scaled(Vector3.ONE * (0.30 if bud else 0.44 - 0.12 * up))
+		buffer.append_array([turned.x.x, turned.y.x, turned.z.x, from.x, turned.x.y, turned.y.y, turned.z.y, from.y, turned.x.z, turned.y.z, turned.z.z, from.z, 3.0 if bud else [0.0, 1.0, 2.0][i % 3], 0.65 + 0.35 * up, fposmod(i * 0.37, 1.0), 0.0])
+	return P85.many(buffer, P85.mesh("spray", "near"))
+
+
+func _grow() -> void:
+	stage = Stage.GROWING
+	planting.enabled = false
+	_seed.hide()
+	_empty_hands()
+	if planting.in_use():
+		planting.leave()
+	_keep_off()
+	_barrier.set_deferred(&"disabled", false)
+	_grown.show()
+	_show_growth(0.0)
+	sound("finale_p85_grow", _ring + Vector3.UP * 3.0, 2.0)
+	var up := create_tween()
+	up.tween_method(_show_growth, 0.0, 1.0, GROWING)
+	up.tween_callback(func() -> void:
+		_end_growth()
+		if not is_done():
+			finish()
+			get_tree().create_timer(1.4, false).timeout.connect(func() -> void: PurgatorioMark.release(player(), Finale.marks())))
+	var ground := FinaleGround.of(self)
+	var sun: Dictionary = ground.look.key_a
+	var glow := create_tween()
+	for goal: float in [1.22, 1.0]:
+		glow.tween_method(func(much: float) -> void: ground.shine("key_a", Color(String(sun.color)), float(sun.energy) * much), 2.22 - goal, goal, GROWING * 0.5).set_trans(Tween.TRANS_SINE)
+
+
+## Whoever stands in the ring is set down before it, looking at the shoot.
+func _keep_off() -> void:
+	var at := player_at()
+	var from := Vector3(at.x - _ring.x, 0, at.z - _ring.z)
+	if from.length() > KEEP_OFF or at.y > 4.0:
+		return
+	var there := _ring + _toward * KEEP_OFF
+	var way := -_toward
+	player().place(to_global(Vector3(there.x, maxf(at.y, 0.12), there.z)), atan2(-way.x, -way.z), -0.12)
+
+
+func _show_growth(done: float) -> void:
+	share = done
+	var wood := done / 0.80
+	_bark.set_shader_parameter(&"grow", wood if wood < 1.3 else 9.0)
+	_steps.set_shader_parameter(&"grow", wood if wood < 1.3 else 9.0)
+	_leaves.set_shader_parameter(&"grow", wood * 0.98 if done < 1.0 else 9.0)
+	# Some of the blossom falls when the fruit sets, and most of it stays.
+	_blossom.set_shader_parameter(&"grow", maxf(wood * 0.98 if done < 0.6 else 0.735, 0.74 + (done - 0.70) * 1.5 if done > 0.6 else 0.0) if done < 1.0 else 9.0)
+	_blossom.set_shader_parameter(&"bare", 0.3 * smoothstep(0.86, 0.98, done))
+	_fruit.set_shader_parameter(&"grow", 0.90 + (done - 0.88) * 1.1 if done < 1.0 else 9.0)
+	if done > 0.84 and done < 0.95 and not _petals.emitting and stage == Stage.GROWING:
+		_petals.emitting = true
+	# The stem's tip, and the leaves on it.
+	var tip := clampf((1.32 * wood - 0.05) / 0.52, 0.0, 1.0)
+	var size := (0.55 + 1.75 * smoothstep(0.0, 0.7, tip)) * smoothstep(0.002, 0.035, done) * smoothstep(0.68, 0.52, done)
+	_shoot.visible = size > 0.01
+	_shoot.transform = Transform3D(Basis.from_scale(Vector3.ONE * maxf(size, 0.01)), Vector3(0.10 * sin(tip * 7.0), 0.05 + 11.0 * tip, 0.12 * sin(tip * 5.0 + 2.0)))
+	_earth.set_shader_parameter(&"heave", smoothstep(0.02, 0.5, done))
+	_earth.set_shader_parameter(&"mound", 1.0 - smoothstep(0.0, 0.3, done))
+	P85.cast_grown(smoothstep(0.35, 0.85, done))
+
+
+func _end_growth() -> void:
+	stage = Stage.GROWN
+	for shape: CollisionShape3D in _solids:
+		shape.set_deferred(&"disabled", false)
+	_barrier.set_deferred(&"disabled", true)
+
+
+# Every frame.
+
+func _physics_process(delta: float) -> void:
+	if player() == null or _boughs.is_empty():
+		return
+	_bend(delta)
+	if stage < Stage.GROWING:
+		_plant(delta)
+	_catch()
+
+
+## Whoever falls off the terrace finds themselves on it again.
+func _catch() -> void:
+	var walker := player()
+	var at := player_at()
+	if at.y > -0.8 and walker.is_on_floor():
+		_safe = at
+	elif at.y < -4.0 and not _falling and not Finale.of(self).crossing:
+		_falling = true
+		var back := _safe if _safe != Vector3.ZERO else _ring + _toward * KEEP_OFF
+		var inward := (_ring - back) * Vector3(1, 0, 1)
+		walker.place(to_global(back + inward.normalized() * 1.2 + Vector3.UP * 0.4))
+		_falling = false

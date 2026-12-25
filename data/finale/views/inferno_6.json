@@ -1,75 +1,29 @@
 [
 	{
-		"name": "inferno_6_start",
+		"name": "inferno_6_by_farinata",
 		"level": -15,
 		"finale": true,
 		"at": [
-			0,
-			3.87,
-			35.3
-		],
-		"yaw": 0,
-		"pitch": -3
-	},
-	{
-		"name": "inferno_6_ledge",
-		"level": -15,
-		"finale": true,
-		"at": [
-			0.6,
-			3.87,
-			31.8
-		],
-		"yaw": 14,
-		"pitch": 0
-	},
-	{
-		"name": "inferno_6_tower",
-		"level": -15,
-		"finale": true,
-		"at": [
-			-1.0,
+			5.3,
 			1.67,
-			22.0
+			4.0
 		],
-		"yaw": 50,
-		"pitch": 16
+		"yaw": -137,
+		"pitch": 8,
+		"fov": 40
 	},
 	{
-		"name": "inferno_6_canto",
+		"name": "inferno_6_by_cavalcante",
 		"level": -15,
 		"finale": true,
 		"at": [
-			0.5,
-			3.0,
-			29.6
-		],
-		"yaw": -60,
-		"pitch": -8
-	},
-	{
-		"name": "inferno_6_row",
-		"level": -15,
-		"finale": true,
-		"at": [
-			0.9,
+			6.3,
 			1.67,
-			17.4
+			4.1
 		],
-		"yaw": 8,
-		"pitch": -4
-	},
-	{
-		"name": "inferno_6_near",
-		"level": -15,
-		"finale": true,
-		"at": [
-			2.0,
-			1.67,
-			21.2
-		],
-		"yaw": 78,
-		"pitch": -10
+		"yaw": -165,
+		"pitch": -22,
+		"fov": 50
 	},
 	{
 		"name": "inferno_6_farinata",

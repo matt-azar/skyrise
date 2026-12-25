@@ -1,9 +1,11 @@
 // Wet carved stone, for the people in the mud and for the hound. The points' colors: red is how open a place
 // is. On the hound green is tooth and claw, and blue tongue and gum.
 #include "b12_wet.gdshaderinc"
+#include "res://game/finale/figure_carving.gdshaderinc"
 
 uniform vec3 color : source_color = vec3(0.5);
 uniform vec3 mud : source_color = vec3(0.16, 0.11, 0.07);
+uniform float carved = 0.0; // 1 for people and beasts, which have the marks of figure_carving.gdshaderinc.
 uniform float hound = 0.0;
 uniform float muddy = 0.0; // How far mud covers what is low or level.
 uniform float ground = -100.0; // Where the mud begins, in the world.
@@ -18,6 +20,10 @@ varying vec3 at;
 varying vec3 facing;
 varying vec3 inside;
 varying flat vec4 one;
+varying vec3 carved_at;
+varying vec3 carved_normal;
+varying float shape;
+varying flat mat3 turn;
 
 void stone(vec3 camera, bool front, vec4 points, mat4 view_matrix, out vec3 albedo, out vec3 emission, out vec3 normal, out float roughness) {
 	vec3 n = normalize(front || hound > 0.5 ? facing : -facing);
@@ -29,29 +35,55 @@ void stone(vec3 camera, bool front, vec4 points, mat4 view_matrix, out vec3 albe
 	float a = b12_cloud3(inside * 11.0);
 	float b = b12_cloud3(inside * 11.0 + vec3(0.35, 0.0, 0.0));
 	float c = b12_cloud3(inside * 11.0 + vec3(0.0, 0.0, 0.35));
-	vec3 bent = n + vec3(a - b, 0.0, a - c) * 0.55 * fine;
-	if (hound > 0.5) { // Hairs, cut into the locks.
-		vec3 hair = inside * vec3(21.0, 21.0, 3.5);
-		float h = b12_cloud3(hair);
-		bent += (vec3(1.0, 0.0, 0.0) * (h - b12_cloud3(hair + vec3(0.4, 0.0, 0.0))) + vec3(0.0, 1.0, 0.0) * (h - b12_cloud3(hair + vec3(0.0, 0.4, 0.0)))) * 0.9 * exp(-far * 0.05) * (1.0 - points.g);
+	vec3 bent = n + vec3(a - b, 0.0, a - c) * mix(0.55, 0.2, carved) * fine;
+	float strands = 0.5;
+	if (hound > 0.5) { // Hairs, cut into the locks, finer and finer as the eye comes near.
+		float bare = 1.0 - max(points.g, points.b);
+		vec3 q = inside + (vec3(a, b, c) - 0.5) * 0.05; // They don't run quite straight.
+		vec3 along = mix(vec3(1.0, 1.0, 0.13), vec3(1.0, 0.13, 1.0), smoothstep(0.55, 0.8, abs(n.z)));
+		float sum = 0.0;
+		float whole = 0.0;
+		for (int i = 0; i < 3; i++) {
+			float many = i == 0 ? 24.0 : i == 1 ? 75.0 : 210.0;
+			float shown = exp(-far * (i == 0 ? 0.05 : i == 1 ? 0.12 : 0.32));
+			if (shown < 0.04) {
+				break;
+			}
+			vec3 p = q * along * many;
+			float h = b12_cloud3(p);
+			vec3 slope = vec3(h - b12_cloud3(p + vec3(0.45, 0.0, 0.0)), 0.0, 0.0) + (along.y > 0.5 ? vec3(0.0, h - b12_cloud3(p + vec3(0.0, 0.45, 0.0)), 0.0) : vec3(0.0, 0.0, h - b12_cloud3(p + vec3(0.0, 0.0, 0.45))));
+			bent += slope * (i == 0 ? 0.9 : 1.15) * shown * bare;
+			sum += h * shown;
+			whole += shown;
+		}
+		strands = mix(0.5, sum / max(whole, 0.001), bare);
 	}
 	bent = normalize(bent);
 	float soft = b12_cloud3(inside * 2.3) * 0.6 + a * 0.4;
 	vec3 base = color;
 	base = mix(base, vec3(0.42, 0.37, 0.27), points.g * hound);
 	base = mix(base, vec3(0.075, 0.018, 0.014), points.b * hound);
-	base *= mix(0.65, 1.2, soft) * mix(0.3, 1.0, open);
+	base *= mix(0.65, 1.2, soft) * mix(0.3, 1.0, max(open, carved * 0.7));
+	float worn = 1.0;
+	float grit = 0.5;
+	if (carved > 0.5) {
+		vec3 made = figure_worked(base, carved_at, normalize(front ? carved_normal : -carved_normal), turn, open, shape, far, one.z, bent, worn);
+		grit = clamp(dot(made, vec3(1.0)) / max(dot(base, vec3(1.0)), 0.001) * 0.55, 0.0, 1.0);
+		base = made;
+	}
+	base *= mix(1.0, smoothstep(0.12, 0.85, strands) * 2.0, exp(-far * 0.12)); // Dark between the hairs, gray at their tips.
 	// Mud on what lies low, and washed into the hollows.
-	float patch_ = b12_cloud3(inside * vec3(3.1, 2.1, 3.1) + 4.0) * 0.62 + a * 0.38;
-	float dirt = muddy * smoothstep(0.42, 0.66, patch_ + 0.42 * smoothstep(0.42, 0.0, at.y - ground) + (1.0 - open) * 0.3 - 0.08 + max(muddy - 1.0, 0.0));
+	float patch_ = b12_cloud3(inside * vec3(3.1, 2.1, 3.1) + 4.0) * 0.62 + mix(a, 0.2 + (1.0 - grit) * 0.7, carved * 0.7) * 0.38;
+	float dirt = muddy * smoothstep(mix(0.42, 0.47, carved), mix(0.66, 0.57, carved), patch_ + 0.42 * smoothstep(0.42, 0.0, at.y - ground) + (1.0 - open) * 0.3 - 0.08 + max(muddy - 1.0, 0.0));
 	dirt *= 1.0 - wiping * smoothstep(wiped.w, wiped.w * 0.6, distance(at, wiped.xyz) + (soft - 0.5) * 0.05);
 	base = mix(base, mud * mix(0.7, 1.2, soft), clamp(dirt, 0.0, 0.93));
 	// Rain runs down it in threads.
 	float run = b12_cloud(vec2((at.x + at.z) * 13.0, at.y * 1.4 + TIME * 0.9 + soft * 2.0));
 	float film = gloss * mix(0.55, 1.0, smoothstep(0.4, 0.75, run));
+	film *= mix(1.0, 0.35 + 0.9 * worn, carved);
 	vec3 light = finale_light(at, bent, open, seen * one.xy, 0.22);
 	float edge = pow(1.0 - clamp(dot(bent, view), 0.0, 1.0), 4.0);
-	vec3 shine = b12_air(at, reflect(-view, bent)) * (0.07 + 0.38 * edge) * film * open;
+	vec3 shine = b12_air(at, reflect(-view, bent)) * (0.07 + 0.38 * edge) * film * open * smoothstep(0.1, 0.7, strands + 0.2);
 	// Small lights that the rain strikes from it.
 	vec2 spot = (abs(n.y) > 0.6 ? at.xz : vec2(at.x + at.z, at.y)) * 24.0;
 	float beat = TIME * 5.0 + b12_grain(floor(spot)) * 9.0;

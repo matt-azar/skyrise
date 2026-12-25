@@ -13,11 +13,13 @@ const BEAT := 0.92 ## Radians of a stroke in each second.
 const CELL := 14.0 # Those under the ice are drawn by the patch.
 const SEEN_FROM := 34.0 # Farther off the ice only mirrors.
 const PUSH := 5.5
-const BIG := 3.1 # How large the three in his mouths are.
+const BIG := 4.2 # How large the three in his mouths are.
+const MADE_OF: Array[String] = ["part", "bone", "flesh", "ice", "eye"] ## The parts of Lucifer's models, in the order that b18_titan.gdshader counts them.
+const FROM_ICE := Vector3(1.3, 2.4, 3.4) ## The cold light that he stands in.
 const EVERYWHERE := AABB(Vector3(-200, -40, -200), Vector3(400, 120, 400))
 
 ## Those of the wings' shoulders on his left, how far each is lifted and swept back, in degrees, and its size.
-const WINGS: Array[Array] = [[Vector3(3.6, 10.6, -4.2), 46.0, 12.0, 1.3], [Vector3(5.2, 9.0, -4.4), 18.0, 6.0, 1.42], [Vector3(5.4, 7.0, -4.0), -4.0, 30.0, 1.1]]
+const WINGS: Array[Array] = [[Vector3(3.4, 13.4, -4.6), 50.0, 14.0, 1.22], [Vector3(6.0, 11.6, -4.6), 20.0, 8.0, 1.36], [Vector3(6.8, 8.6, -4.2), -2.0, 26.0, 0.98]]
 
 static var _data: Dictionary = {}
 
@@ -89,6 +91,13 @@ func _ready() -> void:
 	set_process(true)
 
 
+## Whoever is in the ice, or was: livid with cold, with frost on whatever is level.
+static func frozen(color: Color) -> ShaderMaterial:
+	var material := FinaleFigures.stone(color, 0.5, 0.0, 0.5)
+	FinaleFigures.carve(material, {&"marks": 0.9, &"pits": 0.9, &"wear": 0.8, &"grime": 0.95, &"through": 0.1, &"dust": Color(0.6, 0.72, 0.82, 0.5)})
+	return material
+
+
 ## The stone of the bodies, which shows its own shadows.
 func flesh(color: Color, mirrored := false) -> ShaderMaterial:
 	var material := paint("titan")
@@ -96,19 +105,20 @@ func flesh(color: Color, mirrored := false) -> ShaderMaterial:
 	material.set_shader_parameter(&"rock_normal", load(TEXTURE % ["moby_rock/normal", "jpg"]))
 	material.set_shader_parameter(&"color", color)
 	material.set_shader_parameter(&"ice", global_position.y)
+	FinaleFigures.carve(material, {&"carved_by": 0.0 if mirrored else 6.0, &"marks": 0.6, &"pits": 0.8, &"wear": 0.0, &"grime": 0.6, &"dust": Color.TRANSPARENT})
 	material.set_shader_parameter(&"mirror", 1.0 if mirrored else 0.0)
 	return material
 
 
 ## One of the great bodies. What is solid of it can't be walked through.
-static func body(model: String, material: Material, under: Node3D, solid := true) -> MeshInstance3D:
+static func body(model: String, material: Material, under: Node3D, solid := true, which := "part") -> MeshInstance3D:
 	var scene := (load(MODEL % model) as PackedScene).instantiate()
 	var made := MeshInstance3D.new()
-	made.mesh = (scene.get_node(^"part") as MeshInstance3D).mesh
+	made.mesh = (scene.get_node(NodePath(which)) as MeshInstance3D).mesh
 	made.material_override = material
 	made.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	under.add_child(made)
-	if solid and scene.has_node(^"solid"):
+	if solid and which == "part" and scene.has_node(^"solid"):
 		var stands := StaticBody3D.new()
 		var shape := CollisionShape3D.new()
 		shape.shape = (scene.get_node(^"solid") as MeshInstance3D).mesh.create_trimesh_shape()
@@ -135,7 +145,7 @@ func _raise_giants() -> void:
 		var holder := pivot(place(row[1]))
 		holder.rotation.y = deg_to_rad(row[2])
 		holder.scale = Vector3.ONE * float(row[3])
-		body(row[0], far, holder, false).lod_bias = 0.4
+		body(row[0], far, holder, false).lod_bias = 0.2
 
 
 func _raise_lucifer() -> void:
@@ -145,31 +155,29 @@ func _raise_lucifer() -> void:
 	for mirrored: bool in [false, true]:
 		var under := glass if mirrored else holder
 		for part_: String in ["lucifer_body", "lucifer_head"]:
-			var skin := flesh(Color("#5b5358"), mirrored)
-			skin.set_shader_parameter(&"faces", 1.0 if part_ == "lucifer_head" else 0.0)
-			skin.set_shader_parameter(&"rime", 0.9)
-			skin.set_shader_parameter(&"snow", 0.35)
-			skin.set_shader_parameter(&"meters", 5.0)
-			skin.set_shader_parameter(&"from_front", 3.2)
-			var made := body(part_, skin, under, not mirrored)
-			if part_ == "lucifer_head": # Nobody comes nearer to it than twelve meters.
-				made.lod_bias = 0.45
-			if mirrored:
-				made.lod_bias = 0.25
-				made.visibility_range_begin = 30.0 # Nearer, the broken ice hides it.
-	# What the beards hide of his neck.
-	var neck := SphereMesh.new()
-	neck.radius = 1.0
-	neck.height = 2.0
-	var fills := part(neck, Vector3.ZERO)
-	fills.reparent(holder, false)
-	fills.transform = Transform3D(Basis.from_scale(Vector3(4.7, 4.0, 3.6)), Vector3(0, 11.6, 2.4))
-	var mane := flesh(Color("#5b5358"))
-	mane.set_shader_parameter(&"bright", 0.3)
-	mane.set_shader_parameter(&"shine", 0.0)
-	mane.set_shader_parameter(&"rim", 0.05)
-	fills.material_override = mane
-	fills.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			var scene_ := (load(MODEL % part_) as PackedScene).instantiate()
+			for made_of: int in MADE_OF.size():
+				if not scene_.has_node(NodePath(MADE_OF[made_of])):
+					continue
+				var skin := flesh(Color("#6d6266"), mirrored)
+				skin.set_shader_parameter(&"faces", 1.0 if part_ == "lucifer_head" else 0.0)
+				skin.set_shader_parameter(&"made_of", float(made_of))
+				skin.set_shader_parameter(&"rime", 0.45)
+				skin.set_shader_parameter(&"snow", 0.12 if made_of == 0 else 0.0)
+				skin.set_shader_parameter(&"weathered", 0.8)
+				skin.set_shader_parameter(&"meters", 5.0)
+				skin.set_shader_parameter(&"from_front", 3.4)
+				skin.set_shader_parameter(&"rim", 2.4)
+				skin.set_shader_parameter(&"ice_reach", 24.0)
+				skin.set_shader_parameter(&"combed", 48.0)
+				skin.set_shader_parameter(&"shine", 2.6 if part_ == "lucifer_head" else 1.3)
+				skin.set_shader_parameter(&"from_ice", FROM_ICE)
+				var made := body(part_, skin, under, not mirrored, MADE_OF[made_of])
+				made.lod_bias = 0.4 if part_ == "lucifer_head" else 0.35 # Nobody comes nearer to the head than twelve meters.
+				if mirrored:
+					made.lod_bias = 0.2
+					made.visibility_range_begin = 30.0 # Nearer, the broken ice hides it.
+			scene_.free()
 	var scene := (load(MODEL % "wing") as PackedScene).instantiate()
 	var sail := (scene.get_node(^"part") as MeshInstance3D).mesh
 	scene.free()
@@ -184,6 +192,7 @@ func _raise_lucifer() -> void:
 		made.mesh = sail
 		made.material_override = paint_
 		made.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		made.lod_bias = 0.2 if mirrored else 0.8
 		made.custom_aabb = AABB(Vector3(-6, -32, -12), Vector3(48, 64, 24))
 		var turn := Basis(Vector3.UP, deg_to_rad(wing[2])) * Basis(Vector3.BACK, deg_to_rad(wing[1]))
 		var root: Vector3 = wing[0]
@@ -191,9 +200,10 @@ func _raise_lucifer() -> void:
 		(glass if mirrored else holder).add_child(made)
 		_wings.append(paint_)
 	# "At every mouth he with his teeth was crunching a sinner."
-	var pale := FinaleFigures.stone(Color("#a89f95"), 0.7, 0.0, 0.2)
-	pale.set_shader_parameter(&"rim", 0.5)
-	for row: Array in [["b18_judas", Vector3(0, 16.2, 10.9), Vector3(0.42, 0, 0), Vector3(0, 0.95, -0.5)], ["b18_brutus", Vector3(8.4, 17.3, 1.4), Vector3(0, 1.4, 0), Vector3(0, 1.52, 0)], ["b18_cassius", Vector3(-8.4, 17.3, 1.4), Vector3(0, -1.4, 0), Vector3(0, 1.52, 0)]]:
+	var pale := frozen(Color("#a08f84"))
+	pale.set_shader_parameter(&"cut_size", 0.25)
+	pale.set_shader_parameter(&"rim", 0.25)
+	for row: Array in [["b18_judas", Vector3(-0.63, 15.5, 12.9), Vector3(0.45, 0, 0), Vector3(0, 0.95, 0.05)], ["b18_brutus", Vector3(10.4, 17.0, 9.7), Vector3(0, 0.64, 0), Vector3(0, 0.98, -0.16)], ["b18_cassius", Vector3(-11.2, 15.7, 8.1), Vector3(0, -0.76, 0), Vector3(0, 0.98, -0.16)]]:
 		var jaw := pivot(row[1], holder)
 		jaw.rotation = row[2]
 		var one := FinaleFigures.one(row[0], pale)
@@ -244,6 +254,7 @@ func _heart() -> Vector2:
 ## Puts figures in the ice: { figure: places }.
 func _put_in_ice() -> void:
 	var under := paint("sunk")
+	FinaleFigures.carve(under)
 	under.set_shader_parameter(&"ice", global_position.y)
 	var patches: Dictionary[Vector2i, Dictionary] = {}
 	for row: Array in data().sunk:
@@ -255,10 +266,11 @@ func _put_in_ice() -> void:
 			var crowd := FinaleFigures.crowd(name_, _transforms(patches[patch][name_]), under)
 			crowd.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			crowd.visibility_range_end = SEEN_FROM
+			crowd.lod_bias = 0.4
 			add_child(crowd)
 	var skins: Array[ShaderMaterial] = []
-	for color: Color in [Color("#8d8f98"), Color("#7e7a86")]: # Livid with cold.
-		var stone := FinaleFigures.stone(color, 0.6, 0.0, 0.3)
+	for color: Color in [Color("#62646e"), Color("#5a5460")]: # Livid with cold.
+		var stone := frozen(color)
 		stone.set_shader_parameter(&"rim", 0.5)
 		skins.append(stone)
 	var kinds: Dictionary[String, Array] = {}
@@ -269,7 +281,9 @@ func _put_in_ice() -> void:
 		_stop(place(row.slice(1)))
 	var n := 0
 	for name_: String in kinds:
-		add_child(FinaleFigures.crowd(name_, _transforms(kinds[name_]), skins[n % 2]))
+		var heads := FinaleFigures.crowd(name_, _transforms(kinds[name_]), skins[n % 2])
+		heads.lod_bias = 0.4 # One patch holds near ones and far ones.
+		add_child(heads)
 		n += 1
 	# Those the poem stops for.
 	var set_: Dictionary = data().set
@@ -406,7 +420,7 @@ func _blow() -> void:
 		veil.material_override = bank
 		veil.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	# The light that he stands against.
-	for bank: Array in [[Vector3(0, 26, -284), Vector2(96, 104), 0.6, "#5f8fc0"], [Vector3(3, 40, -282), Vector2(76, 70), 0.42, "#a9cdf0"], [Vector3(0, 6, -280), Vector2(100, 30), 0.3, "#6f9cc6"]]:
+	for bank: Array in [[Vector3(0, 24, -277), Vector2(142, 100), 2.1, "#5f8fc0"], [Vector3(3, 36, -276), Vector2(92, 74), 1.1, "#a9cdf0"], [Vector3(0, 6, -280), Vector2(100, 30), 0.3, "#6f9cc6"]]:
 		var mist := paint("glow")
 		mist.set_shader_parameter(&"strength", bank[2])
 		mist.set_shader_parameter(&"color", Color(String(bank[3])))
@@ -442,11 +456,11 @@ func _process(delta: float) -> void:
 	_wind.volume_db = linear_to_db(0.03 + 0.75 * gust())
 	_wind.pitch_scale = 0.86 + 0.22 * gust()
 	var t := beat * 1.9
-	_chewed[0].rotation.x = 0.42 + 0.10 * sin(t * 1.7) * (0.3 + strength)
+	_chewed[0].rotation.x = 0.45 + 0.10 * sin(t * 1.7) * (0.3 + strength)
 	_chewed[0].rotation.z = 0.12 * sin(t * 1.1)
-	_chewed[1].rotation.z = 0.16 * sin(t * 0.8 + 1.0)
-	_chewed[1].rotation.y = 1.4 + 0.3 * sin(t * 0.53)
-	_chewed[2].rotation.z = 0.05 * sin(t * 0.6)
+	_chewed[1].rotation.x = 0.10 * sin(t * 0.8 + 1.0)
+	_chewed[1].rotation.y = 0.64 + 0.14 * sin(t * 0.53)
+	_chewed[2].rotation.x = 0.05 * sin(t * 0.6)
 	if _shaken > 0.0:
 		_shaken = maxf(_shaken - delta * 0.4, 0.0)
 		_bound.rotation.z = 0.011 * _shaken * sin(_shaken * 61.0)

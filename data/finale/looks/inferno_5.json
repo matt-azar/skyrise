@@ -5,12 +5,12 @@
 			"tint": "#8d9088",
 			"meters": 2.6,
 			"depth": 1.0,
-			"bright": 0.62,
+			"bright": 1.05,
 			"roughness": 1.0,
 			"shader": "res://game/props/finale/inferno/b14_land.gdshader",
 			"rock": "moby_rock",
 			"second": "greenhouse_soil",
-			"second_tint": "#5d5a48",
+			"second_tint": "#8f8c74",
 			"second_meters": 1.9
 		},
 		{
@@ -19,12 +19,12 @@
 			"meters": 6,
 			"depth": 1.2,
 			"shine": 0.3,
-			"bright": 0.6,
+			"bright": 0.85,
 			"roughness": 0.0,
 			"shader": "res://game/props/finale/inferno/b14_land.gdshader",
 			"rock": "moby_rock",
 			"second": "greenhouse_soil",
-			"second_tint": "#5d5a48",
+			"second_tint": "#8f8c74",
 			"second_meters": 1.9
 		},
 		{
@@ -32,12 +32,12 @@
 			"tint": "#94958c",
 			"meters": 1.7,
 			"depth": 0.8,
-			"bright": 0.62,
-			"roughness": 0.35,
+			"bright": 1.15,
+			"roughness": 0.25,
 			"shader": "res://game/props/finale/inferno/b14_land.gdshader",
 			"rock": "moby_rock",
 			"second": "greenhouse_soil",
-			"second_tint": "#5d5a48",
+			"second_tint": "#8f8c74",
 			"second_meters": 1.9
 		},
 		{
@@ -50,13 +50,13 @@
 			"shader": "res://game/props/finale/inferno/b14_land.gdshader",
 			"rock": "moby_rock",
 			"second": "greenhouse_soil",
-			"second_tint": "#5d5a48",
+			"second_tint": "#8f8c74",
 			"second_meters": 1.9
 		}
 	],
 	"above": [
 		"#5a7058",
-		2.2
+		2.7
 	],
 	"below": [
 		"#1d2618",

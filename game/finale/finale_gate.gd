@@ -18,6 +18,8 @@ extends Prop
 
 const MODEL := "res://art/models/finale_rock/%s.glb"
 const DARK := preload("res://game/finale/gate_dark.gdshader")
+const STAIR := preload("res://game/finale/gate_stair.gdshader") ## In Purgatorio: a stair in warm light.
+const GILT := preload("res://game/finale/finale_gilt.gdshader")
 const WIDE := 1.4
 const TALL := 2.4
 const DEEP := 1.4
@@ -74,12 +76,12 @@ func _physics_process(_delta: float) -> void:
 
 func _build() -> void:
 	var realm := Finale.realm_of(FloorManager.containing(self).level)
-	var kind := "purgatorio" if realm == "purgatorio" else "inferno"
-	var material := FinaleFigures.stone(Color(stone if not stone.is_empty() else {"inferno": "#6d6670", "purgatorio": "#d8d0c4"}[kind] as String), 0.8, 0.0, 0.35 if kind == "purgatorio" else 0.1)
+	var kind := realm if realm in ["purgatorio", "paradiso"] else "inferno"
+	var material := _gilt() if kind == "paradiso" else FinaleFigures.stone(Color(stone if not stone.is_empty() else {"inferno": "#6d6670", "purgatorio": "#d8d0c4"}[kind] as String), 0.8, 0.0, 0.35 if kind == "purgatorio" else 0.1)
 	_carve(self, "gate_" + kind, material)
 	for side: float in [-1.0, 1.0]:
 		_block(Vector3(0.62, 3.0, DEEP + 0.4), Vector3(side * (WIDE / 2.0 + 0.31), 1.5, -DEEP / 2.0 + 0.15))
-		if not guards:
+		if not guards or kind == "paradiso": # Nobody has a body there.
 			continue
 		var guard := FinaleFigures.one("standing_hooded" if kind == "inferno" else "standing_robed", material)
 		guard.position = Vector3(side * 1.95, 0.0, 0.1)
@@ -92,13 +94,28 @@ func _build() -> void:
 	quad.size = Vector2(WIDE + 0.1, TALL)
 	var dark := part(quad, Vector3(0, TALL / 2.0, -DEEP + 0.03))
 	var smoke := ShaderMaterial.new()
-	smoke.shader = DARK
+	smoke.shader = STAIR if kind == "purgatorio" else DARK
+	if kind == "purgatorio":
+		smoke.set_shader_parameter(&"up", 1.0 if is_way_on() else -1.0)
 	dark.material_override = smoke
 	if not is_way_on():
 		return
 	_slab = pivot(Vector3(0, 0, -0.3))
 	_carve(_slab, "slab_" + kind, material)
 	_solid = _block(Vector3(WIDE, TALL, 0.16), Vector3(0, TALL / 2.0, -0.33))
+
+
+## Lapis and gold leaf. `stone` is another color for the lapis.
+func _gilt() -> ShaderMaterial:
+	var material := ShaderMaterial.new()
+	material.shader = GILT
+	material.set_shader_parameter(&"seen", Vector2.ONE)
+	material.set_shader_parameter(&"second_meters", 0.11)
+	material.set_shader_parameter(&"rock_color", load("res://art/textures/hotel_marble_white/color.jpg"))
+	material.set_shader_parameter(&"rock_normal", load("res://art/textures/hotel_marble_white/normal.jpg"))
+	if not stone.is_empty():
+		material.set_shader_parameter(&"tint", Color(stone))
+	return material
 
 
 func _carve(under: Node3D, model: String, material: Material) -> void:
@@ -125,6 +142,6 @@ func _open(slowly: bool) -> void:
 	_solid.disabled = true
 	if slowly:
 		sound("finale_slab", Vector3(0, 0.4, 0), -5.0)
-		create_tween().tween_property(_slab, "position:y", -TALL - 0.02, SINKING).set_trans(Tween.TRANS_QUAD)
+		create_tween().tween_property(_slab, "position:y", -TALL - 0.3, SINKING).set_trans(Tween.TRANS_QUAD)
 	else:
-		_slab.position.y = -TALL - 0.02
+		_slab.position.y = -TALL - 0.3

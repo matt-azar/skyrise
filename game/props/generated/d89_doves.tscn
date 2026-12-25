@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from f615187ec61927daeb75c6d6d5eabe34 as 35a7df85e1d46267732777bb79a1879c
+
+[ext_resource type="Script" path="res://game/props/finale/paradiso/d89_doves.gd" id="ext_1"]
+
+[node name="D89Doves" type="StaticBody3D" unique_id=1999802218]
+script = ExtResource("ext_1")

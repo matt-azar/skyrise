@@ -12,7 +12,7 @@ global uniform vec4 finale_ground; // From below.
 vec3 finale_key(vec4 key, vec3 color, vec3 at, vec3 normal, float wrap) {
 	vec3 way = key.w < 0.0 ? key.xyz : key.xyz - at;
 	float far = length(way);
-	float falls = key.w < 0.0 ? 1.0 : pow(clamp(1.0 - pow(far / max(key.w, 0.01), 2.0), 0.0, 1.0), 2.0);
+	float falls = key.w < 0.0 ? 1.0 : pow(clamp(1.0 - pow(abs(far / max(key.w, 0.01)), 2.0), 0.0, 1.0), 2.0);
 	float lit = clamp((dot(normal, way / max(far, 0.001)) + wrap) / (1.0 + wrap), 0.0, 1.0);
 	return color * falls * lit;
 }

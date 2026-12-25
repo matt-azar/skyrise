@@ -1,0 +1,59 @@
+{
+	"models": [
+		{
+			"model": "p92_page",
+			"rock": "hotel_marble_white",
+			"second": "moby_plaster",
+			"shader": "res://game/props/finale/paradiso/p92_page.gdshader"
+		},
+		{
+			"model": "p92_gold",
+			"tint": "#f0a63c",
+			"shader": "res://game/props/finale/paradiso/p92_gold.gdshader",
+			"rock": "hotel_marble_white",
+			"solid": false
+		},
+		{
+			"model": "p92_silver",
+			"tint": "#dfe6f2",
+			"shader": "res://game/props/finale/paradiso/p92_gold.gdshader",
+			"rock": "hotel_marble_white",
+			"solid": false
+		}
+	],
+	"above": [
+		"#a9bcf2",
+		0.6
+	],
+	"below": [
+		"#2f469c",
+		0.4
+	],
+	"air": "#aebcdc",
+	"glow": 0.55,
+	"key_a": {
+		"sun": true,
+		"at": [
+			0.78,
+			0.6,
+			0.24
+		],
+		"color": "#fff1d8",
+		"energy": 1.65
+	},
+	"key_b": {
+		"at": [
+			0,
+			52,
+			-92
+		],
+		"reach": 260,
+		"color": "#ffe6b8",
+		"energy": 0.35
+	},
+	"fog": {
+		"color": "#c4d0ea",
+		"density": 0.0011,
+		"energy": 0.8
+	}
+}

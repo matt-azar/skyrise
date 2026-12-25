@@ -18,6 +18,7 @@ var _shown := 0.0
 func _ready() -> void:
 	remember()
 	var under := B18Lake.paint("sunk")
+	FinaleFigures.carve(under)
 	under.set_shader_parameter(&"ice", global_position.y - position.y)
 	var one := FinaleFigures.one(figure, under)
 	one.position.y = -deep

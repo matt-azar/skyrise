@@ -23,7 +23,7 @@ void vertex() {
 	float high = max(textureLod(heights, (spot - field.xy) / field.zw, 0.0).r, water) + base;
 	vec3 at = vec3(spot.x, high, spot.y);
 	vec3 way = normalize(at - eye);
-	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), way));
+	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), way) + vec3(1e-12));
 	float size = 0.12 + 0.12 * INSTANCE_CUSTOM.w;
 	VERTEX = at + side * (UV.x - 0.5) * size * 1.6 + vec3(0.0, 1.0, 0.0) * (1.0 - UV.y) * size;
 	float far = distance(eye, at);
