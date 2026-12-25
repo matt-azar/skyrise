@@ -1,6 +1,6 @@
 shader_type spatial;
 // The ladder high up, where gold turns to light and then to nothing.
-render_mode unshaded, cull_disabled, shadows_disabled, depth_draw_opaque;
+render_mode unshaded, cull_disabled, shadows_disabled, depth_draw_always;
 #include "d93_light.gdshaderinc"
 
 uniform sampler2DArray strips : repeat_enable, filter_linear_mipmap_anisotropic;
@@ -36,4 +36,7 @@ void fragment() {
 	vec3 gold = D93_GOLD * (d93_mirror(reflect(-view, n), 0.3) * 0.75 + finale_sky.rgb * 0.35 + 0.8 * clamp(dot(n, normalize(vec3(-0.52, 0.62, -0.70))), 0.0, 1.0));
 	ALBEDO = mix(gold * open, vec3(1.5, 1.32, 0.98), thin * 0.8 + rim * thin * 0.4);
 	ALPHA = mix(1.0, 0.34 + rim * 0.4, thin) * smoothstep(148.0, 84.0, up) * smoothstep(0.35, 1.4, distance(at, CAMERA_POSITION_WORLD));
+	if (ALPHA < 0.02) {
+		discard; // It writes its depth, so that the far side of a bar stays behind its near side.
+	}
 }
