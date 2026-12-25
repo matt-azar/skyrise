@@ -62,7 +62,6 @@ func test_inferno_reversal() -> void:
 
 
 func test_inferno_reversal_leads_back() -> void:
-	Building.with_finale = true
 	await start_finale(-18)
 	Facts.put("finale:act:-18", true, ["finale"])
 	await go_to(-17)

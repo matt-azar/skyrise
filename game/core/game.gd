@@ -73,7 +73,7 @@ func _ready() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		if dev_mode():
 			_add_tool("dev_notes")
-			if Building.with_finale:
+			if Args.has("finale"):
 				_add_tool("finale_steps")
 	ready_to_play.emit()
 

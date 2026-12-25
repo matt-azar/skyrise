@@ -42,7 +42,7 @@ var _basket_flames: Array[Array] = [[], []]
 var _reeds: ShaderMaterial
 var _shy: Array[MeshInstance3D] = [] # Likenesses that only somebody at the water sees.
 var _time := 0.0
-var _sky: ShaderMaterial
+var _ground: FinaleGround
 
 
 static func of(node: Node) -> B14Marsh:
@@ -228,8 +228,7 @@ func _tell_all() -> void:
 		look.set_shader_parameter(&"kindled", kindled)
 		look.set_shader_parameter(&"calm", calm)
 	river.set_shader_parameter(&"rings", _rings)
-	if _sky != null:
-		_sky.set_shader_parameter(&"kindled", kindled)
+	_ground.tell_sky(&"kindled", kindled)
 
 
 func _light_stair() -> void:
@@ -260,8 +259,7 @@ func _know(look: ShaderMaterial) -> void:
 
 func _double_land() -> void:
 	var ground := FinaleGround.of(self)
-	if ground.air.sky != null:
-		_sky = ground.air.sky.sky_material as ShaderMaterial
+	_ground = ground
 	for model: String in ["b14_shore", "b14_cliff", "b14_tower", "b14_quay"]:
 		var look := ground.material_of(model)
 		_know(look)

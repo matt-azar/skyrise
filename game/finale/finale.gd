@@ -10,7 +10,7 @@ extends Node
 ## visited, then B10, and after the first time through all three entrances.
 ##
 ## This is the only part of the building where story decides where the player can go.
-## Until it is finished it is only there with `./play --finale`.
+## `./play --finale` tries it out at once, with a save of its own.
 
 ## Something happened that others may care about: &"act_done", &"lamp_out".
 signal news(what: StringName)

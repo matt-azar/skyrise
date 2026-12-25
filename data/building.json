@@ -7,6 +7,9 @@
   "moved": [
     { "floor": "food_court", "from": 3, "to": 14, "now": "mall" }
   ],
+  "closed": [
+    { "floor": "penthouse", "levels": [80, 81] }
+  ],
   "directory": {
     "basement_deep": "Waterworks and Footings",
     "basement_plant": "Machine Halls",

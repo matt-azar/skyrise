@@ -4,7 +4,6 @@ extends FinaleSuite
 
 
 func test_finale_opens_when_everything_was_seen() -> void:
-	Building.with_finale = true
 	await start_game()
 	var stops := Building.stops()
 	equal(Finale.served().size(), stops.size(), "stops before anything was seen")
@@ -21,16 +20,26 @@ func test_finale_opens_when_everything_was_seen() -> void:
 	await end_finale()
 
 
-func test_finale_is_not_in_the_building_yet() -> void:
-	Building.with_finale = false
+func test_finale_keeps_nothing_of_the_penthouse() -> void:
+	equal(String(Building.stop_at(80).floor), "purgatorio_1", "what is on 80")
+	check(Building.stops().all(func(stop: Dictionary) -> bool: return not stop.has("up") and stop.floor != "penthouse"), "a level of the finale, or the penthouse, among the stops")
 	await start_game()
-	equal(String(Building.stop_at(80).floor), "penthouse", "what is on 80")
-	check(Building.stops().all(func(stop: Dictionary) -> bool: return not stop.has("up")), "a level of the finale among the stops")
+	# A save from before, made in the penthouse.
+	Facts.put("floor_entered:80", 3, ["floor_entered"])
+	Facts.put("floor_entered:81", 2, ["floor_entered"])
+	Facts.put("floor_entered:12", 1, ["floor_entered"])
+	Save.data["player"] = {"level": 80, "in_elevator": false, "at": [3.0, 0.0, 9.0], "yaw": 0.0, "pitch": 0.0}
+	Save.data["floors"] = {"80": {"Clock": {"stopped": true}}, "12": {"Clock": {"stopped": true}}}
+	(Save.data["moved"] as Array).erase("penthouse")
+	Save.write()
+	await start_game(false)
+	equal(game.floors.level, 1, "the level after starting again")
+	check(not Visited.has(80) and not Visited.has(81), "80 and 81 seem visited")
+	check(Visited.has(12) and Save.section("floors").has("12") and not Save.section("floors").has("80"), "the wrong things are forgotten")
 	await end_finale()
 
 
 func test_finale_elevator_shuts_behind_the_player() -> void:
-	Building.with_finale = true
 	await start_game()
 	Facts.put(Finale.OPEN, true, ["finale"])
 	await ride_to(Finale.FIRST)

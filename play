@@ -4,7 +4,7 @@
 #   --level=30     Start at an elevator stop
 #   --warm         Get every floor's shaders ready first. After an update that can take
 #                  minutes, and the picture stands still for most of it
-#   --finale       Try the ending while it is being built, with a save of its own. In dev mode,
+#   --finale       Try the ending at once, with a save of its own. In dev mode,
 #                  Page Down finishes a level and goes on, and Page Up goes back
 #   --release      Leave out dev mode (press N to write a note)
 set -euo pipefail
