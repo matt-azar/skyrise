@@ -8,14 +8,14 @@ signal answered(id: String)
 const REACH := 55.0 ## How near the craft, or the foot of its beam, has to come.
 const HEARD := 750.0
 const PLACES: Array[Dictionary] = [
-	{"id": "fountain", "at": Vector3(262, 0, -1165), "tall": 120.0, "pitch": 1.0, "line": "Bethesda Fountain. The angel has been holding out a hand all this time."},
-	{"id": "castle", "at": Vector3(94, 0, -1770), "tall": 130.0, "pitch": 1.125, "line": "Belvedere Castle. A weather station. It puts you down as a light breeze."},
-	{"id": "opera", "at": Vector3(-597, 0, -506), "tall": 170.0, "pitch": 1.25, "line": "Lincoln Center. Somebody has been holding this note for you."},
-	{"id": "pier", "at": Vector3(-1376, 0, 918), "tall": 120.0, "pitch": 0.75, "line": "The piers. Ships left from here. The piers still wait up."},
-	{"id": "square", "at": Vector3(27, 0, 983), "tall": 210.0, "pitch": 1.5, "line": "Times Square. It says hello in every color it has."},
-	{"id": "clock", "at": Vector3(931, 0, 1160), "tall": 200.0, "pitch": 1.40625, "line": "Grand Central. The departure clocks run a minute fast, to be kind."},
-	{"id": "tram", "at": Vector3(1426, 0, -211), "tall": 150.0, "pitch": 1.6875, "line": "The island tram. It goes out, and then it comes back."},
-	{"id": "mast", "at": Vector3(502, 377, 1921), "tall": 90.0, "pitch": 2.0, "line": "The Empire State Building. The mast on top was put there to moor visitors."},
+	{"id": "fountain", "at": Vector3(262, 0, -1165), "tall": 120.0, "pitch": 1.0, "line": "This is Bethesda Fountain in Central Park."},
+	{"id": "castle", "at": Vector3(94, 0, -1770), "tall": 130.0, "pitch": 1.125, "line": "This is Belvedere Castle. The city's weather is measured here."},
+	{"id": "opera", "at": Vector3(-597, 0, -506), "tall": 170.0, "pitch": 1.25, "line": "This is Lincoln Center."},
+	{"id": "pier", "at": Vector3(-1376, 0, 918), "tall": 120.0, "pitch": 0.75, "line": "These are the passenger ship piers on the Hudson."},
+	{"id": "square", "at": Vector3(27, 0, 983), "tall": 210.0, "pitch": 1.5, "line": "This is Times Square."},
+	{"id": "clock", "at": Vector3(931, 0, 1160), "tall": 200.0, "pitch": 1.40625, "line": "This is Grand Central Terminal."},
+	{"id": "tram", "at": Vector3(1426, 0, -211), "tall": 150.0, "pitch": 1.6875, "line": "This is the tram to Roosevelt Island."},
+	{"id": "mast", "at": Vector3(502, 377, 1921), "tall": 90.0, "pitch": 2.0, "line": "This is the Empire State Building. Its mast was built to moor airships."},
 ]
 
 var volume := 0.0 ## Of the nearest one still unanswered, for tests.

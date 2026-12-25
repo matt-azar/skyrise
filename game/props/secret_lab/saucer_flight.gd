@@ -24,7 +24,7 @@ const APPROACH := Vector3(-9, 212, -78)
 const PORCH := Vector3(-9, 262, -430) ## Over the park. The way home from there is clear.
 const LONG_WAY := 497.0 ## Higher than everything.
 const LEAN_IN := Vector3(0, 0.08, -0.52)
-const HINT := "W A S D: glide    Space, Ctrl: up, down    Shift: hurry    Q: light    V: from outside    H: home"
+const HINT := "W A S D: glide    Space, Ctrl: up, down    Shift: faster    Q: light    V: outside view    H: home"
 
 enum { HOME, WAKING, LEAVING, FLYING, HOMING, DOCKING, SETTLING }
 
@@ -441,7 +441,7 @@ func go_home() -> void:
 		_since = 0.0
 		is_outside_view = false
 		beam.on = false
-		craft.seat.say_hint("It knows the way.    Any key: fly on")
+		craft.seat.say_hint("Flying home.    Any key: take the controls")
 		craft.sound("lab_saucer_answer", Vector3.ZERO, -6.0, 0.75)
 
 
@@ -742,7 +742,7 @@ func _mix(delta: float) -> void:
 func _say(what: StringName) -> void:
 	if what == &"lawn" and not _told_lawn:
 		_told_lawn = true
-		Captions.say(craft, "The grass lies down for you. Hold still over it.", 4.0)
+		Captions.say(craft, "The light presses the grass flat. Hover to make a circle.", 4.0)
 
 
 func _on_pressed_grass(_kind: int) -> void:
@@ -758,9 +758,6 @@ func _on_answered(id: String) -> void:
 	if LabSaucerSignals.finds(SecretLab.of(craft)).size() == LabSaucerSignals.PLACES.size():
 		_party = 14.0
 		craft.sound("lab_saucer_chord", Vector3.ZERO, 0.0)
-		get_tree().create_timer(6.5, false).timeout.connect(func() -> void:
-			if is_away():
-				Captions.say(craft, "All eight have answered. They would like to come along.", 6.0))
 
 
 # Input

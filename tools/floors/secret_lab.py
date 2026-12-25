@@ -117,7 +117,7 @@ for path in sorted(HERE.glob("lab_*.py")):
     shots += [{"level": 51, **v, "name": f"secret_lab_{area}_{v['name']}"} for v in getattr(module, "VIEWS", [])]
 for area, props in kits.items():
     if props:
-        wprops(f"lab_{area}", props)
+        wprops(f"lab_{area}", props, apart=True)
 stop(51, "Weights and Measures", FLOOR_ID)
 wfloor(FLOOR_ID, H, *(parts.pop(key) for key in ("rooms", "walls", "props", "lights")), baseboard=None, faint_light={"color": "#c9c3b4", "energy": 0.12}, **parts)
 path = R / f"data/floors/{FLOOR_ID}.json" # Many busy rooms, so nothing behind a wall is drawn.

@@ -43,7 +43,7 @@ HUNG = [
 	("airlock west", 2.3, SIGN, "visitor", KEEP, {}),
 	("airlock east", 2.85, CALENDAR, None, KEEP, {}),
 	# West passage
-	("passage north", -17.1, POSTER, "key", KEEP, {"y": 1.72, "enlarge": 1.25, "behind": "The key is under\nthe other poster."}),
+	("passage north", -17.1, POSTER, "key", KEEP, {"y": 1.72, "enlarge": 1.25, "behind": "Wall patched\nMarch 1955."}),
 	("passage south", -13.0, POSTER, "finger", KEEP, {}),
 	("passage north", -4.6, BOARD, None, KEEP, {"y": 1.6}),
 	("passage west end", -0.45, POSTER, "owl", KEEP, {"fixing": "tape", "tilt": -4.0}),
@@ -86,7 +86,7 @@ HUNG = [
 	("crates west", 12.2, POSTER, "cylinders", SPARE, {}),
 	("crates west", 10.2, BOTTLE, None, SPARE, {"y": 1.15}),
 	("briefing north", -7.6, POSTER, "careless", KEEP, {}),
-	("briefing north", -3.5, POSTER, "buddy", SPARE, {"behind": "Told no one.\nIt already knew.   I.H."}),
+	("briefing north", -3.5, POSTER, "buddy", SPARE, {}),
 	("briefing east", 11.6, PHOTO, "rocket_control", SPARE, {"tilt": -2.0}),
 	("briefing south", -3.4, POSTER, "song", SPARE, {"fixing": "tape"}),
 	("briefing west", 10.2, CLOCK, None, KEEP, {"y": 2.6}),

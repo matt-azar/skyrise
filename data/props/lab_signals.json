@@ -331,7 +331,7 @@
       {"size": [0.89, 0.09, 0.64], "at": [0, 0, 0], "material": "#26282a r0.6", "solid": false},
       {"size": [0.9, 1.78, 0.7], "at": [0, 0.08, 0], "material": "#b7a27c r0.45", "radius": 0.014},
       {"size": [0.9, 0.02, 0.71], "at": [0, 1.86, 0], "material": "#b9bcbd r0.35 m0.85", "solid": false},
-      {"size": [0.84, 0.42, 0.006], "at": [0, 1.35, 0.347], "material": "#2b2c2b r0.5", "solid": false},
+      {"size": [0.84, 0.42, 0.006], "at": [0, 1.35, 0.3485], "material": "#2b2c2b r0.5", "solid": false},
       {"size": [0.824, 0.012, 0.012], "at": [0, 1.75, 0.352], "material": "#4a4c4d r0.4 m0.6", "solid": false},
       {"size": [0.824, 0.012, 0.012], "at": [0, 1.358, 0.352], "material": "#4a4c4d r0.4 m0.6", "solid": false},
       {"size": [0.012, 0.38, 0.012], "at": [-0.406, 1.37, 0.352], "material": "#4a4c4d r0.4 m0.6", "solid": false},
@@ -363,7 +363,7 @@
       {"size": [0.03, 1.8, 0.7], "at": [-0.435, 0.08, 0], "material": "#b7a27c r0.45"},
       {"size": [0.03, 1.8, 0.7], "at": [0.435, 0.08, 0], "material": "#b7a27c r0.45"},
       {"size": [0.9, 0.55, 0.69], "at": [0, 1.31, 0], "material": "#b7a27c r0.45"},
-      {"size": [0.9, 0.02, 0.71], "at": [0, 1.86, 0], "material": "#b9bcbd r0.35 m0.85", "solid": false},
+      {"size": [0.9, 0.02, 0.71], "at": [0.0015, 1.8645, 0], "material": "#b9bcbd r0.35 m0.85", "solid": false},
       {"size": [0.84, 0.42, 0.006], "at": [0, 1.35, 0.347], "material": "#2b2c2b r0.5", "solid": false},
       {"size": [0.84, 1.2, 0.3], "at": [0, 0.1, -0.1], "material": "none"},
       {"size": [0.824, 0.012, 0.012], "at": [0, 1.75, 0.352], "material": "#4a4c4d r0.4 m0.6", "solid": false},
@@ -600,7 +600,7 @@
     ]},
     "lab_signals_library": {"merge": true, "script": "res://game/props/secret_lab/signals_library.gd", "boxes": [
       {"size": [1.12, 2.06, 0.06], "at": [0, 0, -0.03], "material": "#b7a27c r0.45"},
-      {"size": [1.12, 0.09, 0.36], "at": [0, 0, 0], "material": "#26282a r0.6", "solid": false},
+      {"size": [1.12, 0.09, 0.36], "at": [0.0015, 0, 0], "material": "#26282a r0.6", "solid": false},
       {"size": [1.12, 0.78, 0.38], "at": [0, 0.09, 0], "material": "#b7a27c r0.45"},
       {"size": [1.14, 0.02, 0.4], "at": [0, 0.87, 0], "material": "#e4dfcd r0.5", "solid": false},
       {"size": [1.12, 0.1, 0.18], "at": [0, 1.915, 0.09], "material": "#b7a27c r0.45", "solid": false},
@@ -887,7 +887,7 @@
       {"size": [0.006, 0.1, 0.012], "at": [0.238, 0.135, 0.106], "material": "brass", "solid": false}
     ]},
     "lab_signals_rug": {"boxes": [
-      {"size": [2.1, 0.01, 1.7], "at": [0, 0, 0], "material": "rug_tan", "solid": false},
+      {"size": [2.1, 0.01, 1.7], "at": [0.0015, 0, 0], "material": "rug_tan", "solid": false},
       {"size": [2.1, 0.011, 0.05], "at": [0, 0, 0.82], "material": "#6b4a30 r0.95", "solid": false},
       {"size": [2.1, 0.011, 0.05], "at": [0, 0, -0.82], "material": "#6b4a30 r0.95", "solid": false}
     ]},

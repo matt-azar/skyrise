@@ -82,7 +82,7 @@ def clock() -> None:
 def calendar() -> None:
 	page = Page("calendar_head", 0.206, 0.068, 1200, "#3d4a44")
 	page.words(page.w / 2, 27, "NOVEMBER 1962", "sign", 25, CREAM, most=page.w - 24)
-	page.words(page.w / 2, 57, "ONE DAY AT A TIME, PLEASE", "sign_light", 10.5, CREAM)
+	page.words(page.w / 2, 57, "ONE SHEET FOR EACH DAY", "sign_light", 10.5, CREAM)
 	page.done(0.4)
 	page = Page("calendar_page", 0.18, 0.235, 1200, "#ece5d0")
 	page.line([(14, 50), (page.w - 14, 50)], INK, 2)
@@ -113,15 +113,15 @@ def notice(name: str, wide: float, tall: float, color: str, lines: list[tuple], 
 def notices() -> None:
 	blue, red = "#2a3a76", "#7a2a26"
 	typed = lambda *lines, size=17: [("<" + line, "typed", size) for line in lines]
-	notice("clocks", 0.25, 0.21, "#e9e2cc", [("CLOCKS", "sign", 34), ("-", "sign", 4), *typed("When the field is on, the", "clocks stop. All of them.", "This is not a fault.", "Please do not report it", "again.")], [(262, 292, "P. Rourke", 30, blue)])
-	notice("pictures", 0.23, 0.27, "#dfe3d6", [("PICTURE FRAMES", "sign", 31), ("-", "sign", 4), *typed("To whoever straightens the", "pictures: thank you.", "", "To whoever tilts them:", "we know it is the field.", "", "Do not nail them down.", "We tried that in 1953.", size=16)], [(250, 378, "L. Vail", 32, blue)])
-	notice("chairs", 0.24, 0.23, "#ece5d0", [("ALL STAFF", "sign", 32), ("-", "sign", 4), *typed("Before leaving, pull each", "chair out by one foot.", "", "It may wish to sit.", "", "Do not ask which chair.", size=17)], [(238, 318, "A. Tull, Col.", 32, INK)])
-	notice("millimeter", 0.2, 0.17, "#efe3b4", [("LOST", "sign", 44), *typed("One (1) millimeter.", "Office, near the scales.", "Return to Miss Crane.", size=17)], [(180, 228, "still missing", 27, red)])
-	notice("pie", 0.22, 0.25, "#ece5d0", [("CANTEEN", "sign", 34), ("-", "sign", 4), *typed("Mon  Soup", "Tue  Soup, thicker", "Wed  Chili", "Thu  Pie", "Fri  The other pie", "", "One plate is always kept", "back. It is not yours.", size=17)], [(246, 352, "Sgt. Dell", 30, blue)])
-	notice("carpool", 0.21, 0.19, "#dfe3d6", [("CAR POOL", "sign", 34), *typed("Leaves the garage 5:15.", "Three riders, four seats.", "The fourth stays empty,", "just in case.", size=17)], [(212, 252, "June Okafor", 29, blue)])
-	marks = [(60 + 41 * (i % 6), 158 + 34 * (i // 6), who, 25, [blue, INK, red][i % 3]) for i, who in enumerate("PR LV IH JO EC D PR LV JO IH EC D PR PR JO LV D EC IH JO AT AT".split())]
-	notice("bulb", 0.21, 0.23, "#ece5d0", [("PORCH LIGHT", "sign", 32), *typed("Look at the bulb. If it is", "lit, sign. If not, run.", size=16)], marks)
-	notice("bowling", 0.2, 0.2, "#efe3b4", [("BOWLING", "sign", 38), *typed("Thursday, 7:30. Level 8.", "Shoes provided.", "Badges off. If asked,", "you sell scales.", size=17)], [(214, 268, "I am in. Halasz", 27, blue)])
+	notice("clocks", 0.25, 0.21, "#e9e2cc", [("CLOCKS", "sign", 34), ("-", "sign", 4), *typed("Wall clocks stop while the", "lifting field is on. They", "are set again each morning", "at 8:00. Please do not set", "them yourself.")], [(262, 292, "P. Rourke", 30, blue)])
+	notice("pictures", 0.23, 0.27, "#dfe3d6", [("PICTURE FRAMES", "sign", 31), ("-", "sign", 4), *typed("The lifting field moves the", "pictures in the passages.", "Please straighten any that", "hang crooked.", "", "Do not nail the frames to", "the wall.", size=16)], [(250, 378, "L. Vail", 32, blue)])
+	notice("chairs", 0.24, 0.23, "#ece5d0", [("ALL STAFF", "sign", 32), ("-", "sign", 4), *typed("The floor closes at noon on", "November 15. Leave lights", "on and doors unlocked.", "Return borrowed books to", "Dr. Halasz.", size=17)], [(238, 318, "A. Tull, Col.", 32, INK)])
+	notice("millimeter", 0.2, 0.17, "#efe3b4", [("LOST", "sign", 44), *typed("One 5-gram brass weight,", "in the front office.", "Return it to Miss Crane.", size=17)], [])
+	notice("pie", 0.22, 0.25, "#ece5d0", [("CANTEEN", "sign", 34), ("-", "sign", 4), *typed("Mon  Vegetable soup", "Tue  Meat loaf", "Wed  Chili", "Thu  Chicken and rice", "Fri  Fish", "", "Lunch is served from", "11:30 to 1:00.", size=17)], [(246, 352, "Sgt. Dell", 30, blue)])
+	notice("carpool", 0.21, 0.19, "#dfe3d6", [("CAR POOL", "sign", 34), *typed("Leaves the garage at 5:15", "for Queens. There is room", "for one more rider.", size=17)], [(212, 252, "June Okafor", 29, blue)])
+	marks = [(60 + 41 * (i % 6), 158 + 34 * (i // 6), who, 25, [blue, INK, red][i % 3]) for i, who in enumerate("PR LV IH JO EC D PR LV JO IH EC D PR PR JO LV D EC IH JO AT".split())]
+	notice("bulb", 0.21, 0.23, "#ece5d0", [("LAMP CHECK", "sign", 32), *typed("Hangar lamps, each night.", "Initial after checking.", size=16)], marks)
+	notice("bowling", 0.2, 0.2, "#efe3b4", [("BOWLING", "sign", 38), *typed("Thursday, 7:30. Level 8.", "Shoes can be rented.", "Sign below if you want", "to play.", size=17)], [(214, 268, "I. Halasz", 27, blue)])
 
 
 def trefoil(page: Page, x: float, y: float, r: float, ink: str) -> None:
@@ -155,23 +155,23 @@ def signs() -> None:
 	page.words(page.w / 2, 42, "CAUTION", "sign", 52, MAGENTA)
 	trefoil(page, page.w / 2, 170, 88, MAGENTA)
 	page.words(page.w / 2, 284, "RADIATION AREA", "sign", 32, MAGENTA, most=page.w - 40)
-	page.words(page.w / 2, 320, "Do not linger. You may wave.", "sign_light", 17, MAGENTA)
+	page.words(page.w / 2, 320, "Wear your film badge.", "sign_light", 17, MAGENTA)
 	page.done()
 	warning = dict(color=YELLOW, ink=MAGENTA, band=MAGENTA, light=YELLOW)
-	sign("voltage", 0.28, 0.2, "DANGER", ["HIGH VOLTAGE", "KEEP YOUR HANDS TO YOURSELF"], **warning).done()
-	sign("field", 0.28, 0.2, "FIELD ON", ["LOOSE THINGS RISE", "HOLD YOUR HAT"], **warning).done()
-	sign("eyes", 0.28, 0.17, "EYE PROTECTION", ["REQUIRED FOR", "ALL EYES"]).done()
-	sign("smoking", 0.26, 0.13, "", ["NO SMOKING", "NOT EVEN YOU, COLONEL"]).done()
-	sign("quiet", 0.26, 0.13, "", ["QUIET PLEASE", "WE ARE LISTENING"]).done()
-	sign("wash", 0.24, 0.13, "", ["WASH HANDS", "HOWEVER MANY"], "#d9dfd6").done()
-	sign("return", 0.26, 0.13, "", ["PUT IT BACK", "WHERE IT WAS FOUND"], "#d9dfd6").done()
-	sign("visitor", 0.3, 0.2, "IF YOU MEET A VISITOR", ["BE POLITE", "OFFER A CHAIR"], "#d9dfd6", "#2d3a3f", "#2d3a3f").done()
-	page = sign("extinguisher", 0.19, 0.1, "", ["FIRE", "AIM LOW"], "#a3231a", CREAM)
+	sign("voltage", 0.28, 0.2, "DANGER", ["HIGH VOLTAGE", "DO NOT OPEN THIS CABINET"], **warning).done()
+	sign("field", 0.28, 0.2, "FIELD ON", ["TIE DOWN LOOSE OBJECTS", "BEFORE USE"], **warning).done()
+	sign("eyes", 0.28, 0.17, "EYE PROTECTION", ["REQUIRED IN", "THIS ROOM"]).done()
+	sign("smoking", 0.26, 0.13, "", ["NO SMOKING", "IN THIS ROOM"]).done()
+	sign("quiet", 0.26, 0.13, "", ["QUIET PLEASE", "RECORDING IN PROGRESS"]).done()
+	sign("wash", 0.24, 0.13, "", ["WASH HANDS", "BEFORE EATING"], "#d9dfd6").done()
+	sign("return", 0.26, 0.13, "", ["RETURN TOOLS", "TO THEIR PLACES"], "#d9dfd6").done()
+	sign("visitor", 0.3, 0.2, "VISITORS", ["SIGN IN AT THE", "FRONT OFFICE"], "#d9dfd6", "#2d3a3f", "#2d3a3f").done()
+	page = sign("extinguisher", 0.19, 0.1, "", ["FIRE", "EXTINGUISHER"], "#a3231a", CREAM)
 	page.done()
 	page = Page("tag_extinguisher", 0.05, 0.085, 1500, "#e3d6ae")
 	page.disc(page.w / 2, 11, 4, "#5a4a30")
 	page.words(page.w / 2, 28, "INSPECTED", "sign", 11)
-	for i, date in enumerate(("Aug 7  PR", "Sep 4  PR", "Oct 2  PR", "Nov 6  ALL")):
+	for i, date in enumerate(("Aug 7  PR", "Sep 4  PR", "Oct 2  PR", "Nov 6  PR")):
 		page.line([(6, 52 + i * 21), (page.w - 6, 52 + i * 21)], "#8a7a55", 0.8)
 		page.words(page.w / 2, 44 + i * 21, date, "hand", 15, "#2a3a76")
 	page.done(1.0)

@@ -47,12 +47,12 @@ func tear() -> void:
 	if day > DAYS:
 		day = 1
 		sound("lab_prints_paper", Vector3.ZERO, -4.0)
-		Captions.say(self, "November hangs up again.")
+		Captions.say(self, "The calendar is back to November 1.")
 	else:
 		_drop()
 		day += 1
 		sound("lab_prints_tear", Vector3.ZERO, -4.0)
-		Captions.say(self, "%s, November %d, 1962." % [weekday(), day] if day <= DAYS else "That was all of November.")
+		Captions.say(self, "%s, November %d, 1962." % [weekday(), day] if day <= DAYS else "There are no sheets left.")
 	_show()
 
 

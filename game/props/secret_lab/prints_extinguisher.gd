@@ -47,9 +47,9 @@ func _on_used(player: Player) -> void:
 	elif _here.visible:
 		Hands.of(player).take(_held())
 		_show(false)
-		Captions.say(self, "The tag says it was last inspected on Tuesday, by everybody.")
+		Captions.say(self, "It was last inspected on November 6.")
 	else:
-		Captions.say(self, "The bracket is empty. The bottle is wherever it was left.")
+		Captions.say(self, "The bracket is empty.")
 	sound("lab_prints_clank", Vector3.ZERO, -7.0)
 
 

@@ -248,7 +248,7 @@
       {"size": [0.02, 0.02, 0.66], "at": [11.055, 6.245, -0.4], "material": "#c4c7c6 r0.4 m0.7", "turn": [0, 0, 25], "solid": false},
       {"size": [0.02, 0.02, 0.66], "at": [11.055, 6.3, -0.4], "material": "#c4c7c6 r0.4 m0.7", "turn": [0, 0, 25], "solid": false},
       {"size": [0.02, 0.02, 0.02], "at": [11.35, 5.94, -0.4], "material": "#7f8486 r0.4 m0.8", "solid": false},
-      {"size": [0.02, 0.3, 0.7], "at": [11.065, 6.05, 2.8], "material": "#26282a r0.6", "solid": false},
+      {"size": [0.02, 0.3, 0.7], "at": [11.0635, 6.05, 2.8], "material": "#26282a r0.6", "solid": false},
       {"size": [0.02, 0.02, 0.66], "at": [11.055, 6.08, 2.8], "material": "#c4c7c6 r0.4 m0.7", "turn": [0, 0, 25], "solid": false},
       {"size": [0.02, 0.02, 0.66], "at": [11.055, 6.135, 2.8], "material": "#c4c7c6 r0.4 m0.7", "turn": [0, 0, 25], "solid": false},
       {"size": [0.02, 0.02, 0.66], "at": [11.055, 6.19, 2.8], "material": "#c4c7c6 r0.4 m0.7", "turn": [0, 0, 25], "solid": false},
@@ -481,7 +481,7 @@
       {"size": [0.46, 0.014, 0.008], "at": [-0.7, 0.66, 0.288], "material": "#26282a r0.6", "solid": false},
       {"size": [0.46, 0.014, 0.008], "at": [-0.7, 0.705, 0.288], "material": "#26282a r0.6", "solid": false},
       {"size": [0.05, 0.012, 0.02], "at": [-0.5, 1.2, 0.29], "material": "#b9bcbd r0.35 m0.85", "solid": false},
-      {"size": [0.66, 2, 0.02], "at": [0, 0.06, -0.27], "material": "#26282a r0.6", "solid": false},
+      {"size": [0.66, 2, 0.02], "at": [0.0015, 0.06, -0.2745], "material": "#26282a r0.6", "solid": false},
       {"size": [0.02, 2, 0.56], "at": [-0.32, 0.06, 0], "material": "#e4dfcd r0.5", "solid": false},
       {"size": [0.02, 2, 0.56], "at": [0.32, 0.06, 0], "material": "#e4dfcd r0.5", "solid": false},
       {"size": [0.66, 0.2, 0.56], "at": [0, 1.87, 0], "material": "#e4dfcd r0.5", "solid": false},
@@ -944,7 +944,7 @@
       {"size": [0.09, 2.14, 0.1], "at": [1.05, 0.02, 0.06], "material": "#e9e4d4 r0.6", "solid": false},
       {"size": [1.18, 0.1, 0.11], "at": [0.55, 2.1, 0.06], "material": "#e9e4d4 r0.6", "solid": false},
       {"size": [1, 0.03, 0.14], "at": [0.55, 0.02, 0.07], "material": "#6f5233 r0.85", "solid": false},
-      {"size": [0.8, 1.05, 0.02], "at": [-1, 0.95, 0.055], "material": "#ffdf9f g1.1", "solid": false},
+      {"size": [0.8, 1.05, 0.02], "at": [-1, 0.95, 0.0535], "material": "#ffdf9f g1.1", "solid": false},
       {"size": [0.02, 1.05, 0.03], "at": [-1, 0.95, 0.065], "material": "#e9e4d4 r0.6", "solid": false},
       {"size": [0.8, 0.03, 0.03], "at": [-1, 1.47, 0.065], "material": "#e9e4d4 r0.6", "solid": false},
       {"size": [0.07, 1.19, 0.05], "at": [-1.43, 0.88, 0.07], "material": "#e9e4d4 r0.6", "solid": false},
@@ -1143,7 +1143,7 @@
       {"size": [0.12, 0.08, 0.004], "at": [0.62, 1.43, 0.181], "material": "#e6dfc9 r0.9", "solid": false}
     ]},
     "lab_hangar_board": {"merge": true, "boxes": [
-      {"size": [1.5, 0.95, 0.03], "at": [0, 1.15, 0.015], "material": "#a5835a r0.95", "solid": false},
+      {"size": [1.5, 0.95, 0.03], "at": [0, 1.15, 0.0135], "material": "#a5835a r0.95", "solid": false},
       {"size": [1.56, 0.05, 0.05], "at": [0, 1.12, 0.025], "material": "#6f5233 r0.85", "solid": false},
       {"size": [1.56, 0.05, 0.05], "at": [0, 2.08, 0.025], "material": "#6f5233 r0.85", "solid": false},
       {"size": [0.05, 0.95, 0.05], "at": [-0.76, 1.15, 0.025], "material": "#6f5233 r0.85", "solid": false},
@@ -1156,7 +1156,7 @@
       {"size": [0.025, 0.4, 0.02], "at": [0, 1.56, 0.012], "material": "#7f8486 r0.4 m0.8", "solid": false}
     ]},
     "lab_hangar_extinguisher": {"merge": true, "script": "res://game/props/secret_lab/hangar_extinguisher.gd", "boxes": [
-      {"size": [0.2, 0.7, 0.02], "at": [0, 0.75, 0.01], "material": "#8c2a20 r0.6", "solid": false},
+      {"size": [0.2, 0.7, 0.02], "at": [0, 0.75, 0.0055], "material": "#8c2a20 r0.6", "solid": false},
       {"size": [0.18, 0.03, 0.2], "at": [0, 0.77, 0.1], "material": "#7f8486 r0.4 m0.8", "solid": false},
       {"size": [0.2, 0.025, 0.16], "at": [0, 1.12, 0.08], "material": "#7f8486 r0.4 m0.8", "solid": false}
     ]}
