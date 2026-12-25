@@ -4330,3 +4330,11 @@ art/models/gym_towels/,"Folded towels with stripes, one of each and a full shelf
 art/models/gym_coats/,"A yellow raincoat and a blue track top, hanging from hooks, and both folded, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
 art/models/mall_storeroom/,"A taped stack of cartons with tinsel and holly, a dog wash full of suds, and a cat's round bed, made by tools/assets/stock_models.py",Made for Skyrise,Skyrise,Own work
 art/models/theater_foley_gear/,"Two halves of a coconut and a pair of black shoes, for making noises, made by tools/assets/stock_models.py",Made for Skyrise,Skyrise,Own work
+art/models/pier_toys/,"Plush toys and prizes of Cloud Pier, made by tools/assets/soft_toys.py",Made for Skyrise,Skyrise,Own work
+art/models/aquarium_toys/,"Plush toys of the aquarium's shop, made by tools/assets/soft_toys.py",Made for Skyrise,Skyrise,Own work
+art/models/aquarium_sea_things/,"Fish food, shells and specimens of the aquarium, made by tools/assets/sea_things.py",Made for Skyrise,Skyrise,Own work
+art/models/pier_food_things/,"Fruit, buns, bottles and tins of Cloud Pier's stands, made by tools/assets/fair_food.py",Made for Skyrise,Skyrise,Own work
+art/models/hung_coats/,"Coats hanging from hooks and one folded, and a rubber boot, made by tools/assets/hung_coats.py",Made for Skyrise,Skyrise,Own work
+art/models/museum_lab_jackets/,"Three plaster field jackets on a pallet, made by tools/assets/plaster_jackets.py",Made for Skyrise,Skyrise,Own work
+art/models/arcade_things/,"A birthday cake, a stool, a set table and a mug of tools of the arcade, made by tools/assets/arcade_things.py",Made for Skyrise,Skyrise,Own work
+art/models/mossy_rocks/,"Two groups of rocks with moss, made by tools/assets/mossy_rocks.py",Made for Skyrise,Skyrise,Own work

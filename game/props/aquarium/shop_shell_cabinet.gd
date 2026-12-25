@@ -25,11 +25,11 @@ func _lay_out_shells() -> void:
 	for kind: int in 4:
 		var many := MultiMesh.new()
 		many.transform_format = MultiMesh.TRANSFORM_3D
-		many.mesh = (load("res://game/props/aquarium/shop_shelf.gd") as GDScript).call(&"shell", kind) as ArrayMesh
+		many.mesh = (load("res://game/props/aquarium/shop_shelf.gd") as GDScript).call(&"shell", kind) as Mesh
 		many.instance_count = 10
 		for i: int in 10:
 			var size := 0.62 + 0.05 * i
-			many.set_instance_transform(i, ShopKit.place(Vector3(-0.6 + (i % 5) * 0.066 + (kind % 2) * 0.68 + 0.03, 0.962, -0.17 + (i / 5) * 0.095 + (kind / 2) * 0.2), Vector3(-PI / 2.0 if kind == 2 else 0.0, 0.0 if kind == 2 else i * 0.4, 0), size * (0.78 if kind == 2 else 1.0)))
+			many.set_instance_transform(i, ShopKit.place(Vector3(-0.6 + (i % 5) * 0.066 + (kind % 2) * 0.68 + 0.03, 0.962, -0.17 + (i / 5) * 0.095 + (kind / 2) * 0.2), Vector3(-PI / 2.0 if kind == 2 else 0.0, 0.0 if kind == 2 else i * 0.4, 0), size * ([0.62, 0.62, 0.74, 1.0][kind] as float)))
 		var node := MultiMeshInstance3D.new()
 		node.multimesh = many
 		node.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
@@ -53,11 +53,18 @@ func _fill(i: int, tray: Node3D) -> void:
 			for j: int in 42:
 				mesh.ball(Vector3(0.03, 0.012, 0.022) * (0.7 + 0.4 * fmod(j * 0.31, 1.0)), Vector3(-0.27 + fmod(j * 0.618, 1.0) * 0.54, 0.008, -0.15 + fmod(j * 0.377, 1.0) * 0.3), [Color("6fb8a0"), Color("9fd0d8"), Color("e9efe4"), Color("3f7a5a"), Color("8a5a2c"), Color("3a5fa0")][j % 6], Vector3(0, j * 1.1, 0), 8)
 		2:
+			var stars: Array[Transform3D] = []
+			var tints: Array[Color] = []
 			for j: int in 8:
 				var at := Vector3(-0.22 + (j % 4) * 0.147, 0.006, -0.08 + (j / 4) * 0.16)
-				for arm: int in (6 if j == 6 else 5):
-					var way := Vector3(sin(TAU * arm / (6.0 if j == 6 else 5.0) + j), 0, cos(TAU * arm / (6.0 if j == 6 else 5.0) + j))
-					mesh.limb([at, at + way * 0.028, at + way * 0.056], [Vector2(0.012, 0.007), Vector2(0.009, 0.005), Vector2(0.002, 0.002)] as Array[Vector2], Color("c98a5a").lerp(Color("a45a4a"), fmod(j * 0.37, 1.0)), 6, Vector3(way.z, 0, -way.x))
+				if j == 6: # This one has an arm too many.
+					for arm: int in 6:
+						var way := Vector3(sin(TAU * arm / 6.0 + j), 0, cos(TAU * arm / 6.0 + j))
+						mesh.limb([at, at + way * 0.028, at + way * 0.056], [Vector2(0.012, 0.007), Vector2(0.009, 0.005), Vector2(0.002, 0.002)] as Array[Vector2], Color("b67e58"), 6, Vector3(way.z, 0, -way.x))
+					continue
+				stars.append(ShopKit.place(at + Vector3(0, 0.004, 0), Vector3(-PI / 2.0, j * 1.7, 0), 0.72 + 0.02 * (j % 3)))
+				tints.append(Color.WHITE.lerp(Color("d08a80"), fmod(j * 0.37, 1.0)))
+			tray.add_child(Sculpted.crowd("aquarium_sea_things", "sea_star", stars, tints))
 		3:
 			for j: int in 34:
 				var at := Vector3(-0.27 + fmod(j * 0.618, 1.0) * 0.54, 0.003 + 0.002 * (j % 3), -0.15 + fmod(j * 0.437, 1.0) * 0.3)

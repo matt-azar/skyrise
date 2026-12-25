@@ -359,20 +359,5 @@ func _make_water() -> void:
 
 
 ## A tin duck whose paint has seen many summers. It floats with its keel at 0.
-static func make_duck() -> ArrayMesh:
-	const YELLOW := "#c9a040 r0.45 m0.15"
-	const DARKER := "#a87d2c r0.5 m0.15"
-	var mold := PierRollingMold.new()
-	mold.ball(Vector3(0.094, 0.07, 0.136), Vector3(0, 0.026, -0.004), YELLOW)
-	mold.rod(0.032, 0.007, Vector3(0, -0.009, 0), "#d8cfb8 r0.6", Vector3.ZERO, 16) # Where the number is.
-	mold.lathe([Vector2(0.026, 0), Vector2(0.016, 0.03), Vector2(0, 0.045)], Vector3(0, 0.036, -0.052), YELLOW, Vector3(-52, 0, 0), 10)
-	for side: float in [-1.0, 1.0]:
-		mold.ball(Vector3(0.016, 0.044, 0.078), Vector3(0.044 * side, 0.034, -0.008), DARKER, Vector3(12, 0, -8 * side), 10)
-		mold.ball(Vector3(0.012, 0.014, 0.01), Vector3(0.022 * side, 0.106, 0.05), "#e6ddc8 r0.4", Vector3.ZERO, 8)
-		mold.ball(Vector3(0.007, 0.009, 0.007), Vector3(0.0248 * side, 0.106, 0.053), "#17120f r0.3", Vector3.ZERO, 6)
-	mold.lathe([Vector2(0.03, 0), Vector2(0.022, 0.03), Vector2(0.02, 0.05)], Vector3(0, 0.046, 0.026), YELLOW, Vector3.ZERO, 12)
-	mold.ball(Vector3(0.058, 0.056, 0.062), Vector3(0, 0.1, 0.03), YELLOW)
-	mold.ball(Vector3(0.03, 0.009, 0.034), Vector3(0, 0.097, 0.066), "#b5622c r0.5", Vector3(-8, 0, 0), 10)
-	mold.ball(Vector3(0.026, 0.007, 0.026), Vector3(0, 0.091, 0.062), "#9a4f22 r0.5", Vector3(6, 0, 0), 10)
-	mold.ring(0.019, 0.0024, Vector3(0, 0.147, 0.028), "#8d8a80 r0.35 m0.9", Vector3(90, 0, 0), 14)
-	return mold.mesh()
+static func make_duck() -> Mesh:
+	return Sculpted.mesh("pier_toys", "duck")

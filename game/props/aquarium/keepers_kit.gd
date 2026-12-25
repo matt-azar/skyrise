@@ -15,6 +15,7 @@ const PAIL_WEIGHT := 0.6
 const PAIL_HEIGHT := 0.2
 
 static var _pieces: Dictionary[StringName, ArrayMesh] = {}
+static var _wet: StandardMaterial3D
 
 
 ## Joins meshes into one with a surface for each material, as the floor
@@ -117,34 +118,15 @@ static func wipe(paper: Control) -> void:
 # --- Food ---
 
 ## One shrimp, squid, sardine or handful of leaves, lying down, about 9 cm long.
+## They come from tools/assets/sea_things.py.
 static func piece(food: StringName) -> ArrayMesh:
-	if _pieces.has(food):
-		return _pieces[food]
-	var parts: Array[Array] = []
-	match food:
-		&"shrimp":
-			var path: Array[Vector3] = []
-			for i: int in 7:
-				var angle := lerpf(-0.3, 3.7, i / 6.0)
-				path.append(Vector3(cos(angle) * 0.026, 0.009 + 0.002 * sin(i), sin(angle) * 0.026))
-			for i: int in 6: # Thicker toward the head.
-				parts.append([tube([path[i], path[i + 1]], lerpf(0.005, 0.0115, i / 5.0), "#e58c74 r0.3" if i % 2 else "#f0a890 r0.3", 5), Vector3.ZERO])
-			parts.append([Shapes.prism(PackedVector2Array([Vector2(0, 0), Vector2(0.022, 0.011), Vector2(0.018, 0), Vector2(0.022, -0.011)]), 0.003, Blocks.material("#d8603c r0.4")), turned(Vector3(90, -60, 0), path[0])])
-		&"squid":
-			parts.append([lathe([Vector2(0.001, 0), Vector2(0.011, 0.02), Vector2(0.015, 0.05), Vector2(0.013, 0.075), Vector2(0.001, 0.082)], "#e6d3da r0.22", 10), turned(Vector3(90, 0, 0), Vector3(0, 0.014, -0.05))])
-			parts.append([Shapes.prism(PackedVector2Array([Vector2(-0.024, 0.018), Vector2(0, -0.006), Vector2(0.024, 0.018), Vector2(0, 0.034)]), 0.003, Blocks.material("#b98bb0 r0.25")), turned(Vector3(90, 0, 0), Vector3(0, 0.016, -0.05))])
-			for i: int in 5:
-				var x := (i - 2) * 0.006
-				parts.append([tube([Vector3(x, 0.012, 0.03), Vector3(x * 1.8, 0.006, 0.052), Vector3(x * 2.4 + 0.004, 0.004, 0.072)], 0.0026, "#cfa6c4 r0.25", 5), Vector3.ZERO])
-		&"sardines":
-			parts.append([Shapes.sphere(Vector3(0.018, 0.026, 0.1), Blocks.material("#a9bcc8 r0.2 m0.7"), 8), turned(Vector3(0, 0, 80), Vector3(0, 0.01, 0))])
-			parts.append([Shapes.sphere(Vector3(0.0165, 0.024, 0.088), Blocks.material("#2c4c66 r0.25 m0.5"), 8), turned(Vector3(0, 0, 80), Vector3(-0.0045, 0.0125, 0))])
-			parts.append([Shapes.prism(PackedVector2Array([Vector2(0, 0), Vector2(0.024, 0.016), Vector2(0.015, 0), Vector2(0.024, -0.016)]), 0.002, Blocks.material("#5d7688 r0.3 m0.5")), turned(Vector3(90, -90, 0), Vector3(0, 0.01, 0.046))])
-		_:
-			for i: int in 5:
-				var leaf := drape([Vector2(0.004, 0), Vector2(0.024, 0.02), Vector2(0.036, 0.046), Vector2(0.03, 0.062)], "#4f8f34 r0.55" if i % 2 else "#7db04c r0.55", Vector2(1, 0.35), 4, 0.5, 10)
-				parts.append([leaf, turned(Vector3(62 + i * 5, i * 72, 0), Vector3(0, 0.012, 0))])
-	_pieces[food] = join(parts)
+	if not _pieces.has(food):
+		if _wet == null:
+			_wet = StandardMaterial3D.new()
+			_wet.vertex_color_use_as_albedo = true
+			_wet.roughness = 0.32
+		var id: String = {&"shrimp": "shrimp", &"squid": "squid", &"sardines": "sardine"}.get(food, "greens")
+		_pieces[food] = Sculpted.loose("aquarium_sea_things", id, _wet)
 	return _pieces[food]
 
 

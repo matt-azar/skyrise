@@ -33,7 +33,7 @@ var aim := Vector2(0, 0.0)
 
 var _deck: Node3D
 var _mallet: Node3D
-var _meshes: Array[ArrayMesh] = [] # Plain, with a chip, and hit.
+var _meshes: Array[Mesh] = [] # Plain, with a chip, and hit.
 var _reels: PierRollingReels
 var _swing := -1.0
 var _landed := false
@@ -47,7 +47,7 @@ func _ready() -> void:
 	remember()
 	_deck = pivot(DECK)
 	_deck.rotation.x = TILT
-	_meshes = [_make_gull(false, false), _make_gull(true, false), _make_gull(false, true)]
+	_meshes = [Sculpted.mesh("pier_toys", "pop_gull"), Sculpted.mesh("pier_toys", "pop_gull_fry"), Sculpted.mesh("pier_toys", "pop_gull_hit")]
 	for hole: Vector2 in HOLES:
 		var bird := Bird.new()
 		bird.node = part(_meshes[0], Vector3(hole.x, DOWN, hole.y), _deck)
@@ -259,33 +259,3 @@ func _make_mallet() -> void:
 		mold.ring(0.0145, 0.0035, Vector3(0, 0.0615, 0.32 + i * 0.017), "#cfc0a0 r0.95", Vector3(90, 0, 0), 9)
 	_mallet = part(mold.mesh(), Vector3.ZERO, _deck)
 	_mallet.hide()
-
-
-static func _make_gull(with_fry: bool, hit: bool) -> ArrayMesh:
-	const WHITE := "#d8d2c2 r0.55"
-	const GRAY := "#7f888b r0.6"
-	const BEAK := "#c98a35 r0.5"
-	var mold := PierRollingMold.new()
-	mold.lathe([Vector2(0.03, -0.2), Vector2(0.052, -0.18), Vector2(0.064, -0.08), Vector2(0.062, 0.0), Vector2(0.05, 0.05), Vector2(0.036, 0.085), Vector2(0.03, 0.12)], Vector3.ZERO, WHITE)
-	for side: float in [-1.0, 1.0]: # Folded wings.
-		mold.ball(Vector3(0.03, 0.17, 0.09), Vector3(0.056 * side, -0.02, -0.018), GRAY, Vector3(10, 0, 4 * side), 10)
-		mold.ball(Vector3(0.022, 0.07, 0.05), Vector3(0.056 * side, -0.09, -0.04), "#2f3235 r0.6", Vector3(20, 0, 0), 8)
-	mold.ball(Vector3(0.088, 0.08, 0.094), Vector3(0, 0.142, 0.008), WHITE)
-	for side: float in [-1.0, 1.0]:
-		if hit: # Two little crosses.
-			for turn: float in [45.0, -45.0]:
-				mold.box(Vector3(0.026, 0.006, 0.004), Vector3(0.026 * side, 0.155, 0.05), "#1d1a18", Vector3(-15, 25 * side, turn), 0.001)
-		else:
-			mold.ball(Vector3(0.024, 0.024, 0.014), Vector3(0.027 * side, 0.154, 0.043), "#dcb53e r0.3", Vector3(-10, 30 * side, 0), 10)
-			mold.ball(Vector3(0.011, 0.012, 0.008), Vector3(0.0285 * side, 0.154, 0.0495), "#17120f r0.2", Vector3.ZERO, 8)
-			mold.box(Vector3(0.036, 0.007, 0.012), Vector3(0.027 * side, 0.168, 0.046), GRAY, Vector3(0, 25 * side, 24 * side), 0.002)
-	mold.lathe([Vector2(0.018, 0), Vector2(0.014, 0.035), Vector2(0.009, 0.06), Vector2(0, 0.07)], Vector3(0, 0.139, 0.046), BEAK, Vector3(96, 0, 0), 10)
-	if hit: # The beak hangs open.
-		mold.lathe([Vector2(0.013, 0), Vector2(0.009, 0.034), Vector2(0, 0.046)], Vector3(0, 0.122, 0.044), BEAK, Vector3(140, 0, 0), 8)
-	else:
-		mold.lathe([Vector2(0.013, 0), Vector2(0.009, 0.034), Vector2(0, 0.05)], Vector3(0, 0.127, 0.046), BEAK, Vector3(104, 0, 0), 8)
-	mold.ball(Vector3(0.008, 0.008, 0.008), Vector3(0, 0.122, 0.092), "#a8382a", Vector3.ZERO, 6)
-	if with_fry:
-		for i: int in 2:
-			mold.box(Vector3(0.095, 0.01, 0.01), Vector3(0.005 * i, 0.128 - i * 0.008, 0.088 - i * 0.014), "#d9a84e r0.7", Vector3(0, 9 - 21 * i, 4), 0.002)
-	return mold.mesh()
