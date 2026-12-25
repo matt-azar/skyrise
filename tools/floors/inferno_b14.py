@@ -7,12 +7,12 @@ HERE = "res://game/props/finale/inferno/"
 
 
 def build():
-    land = {"shader": HERE + "b14_land.gdshader", "rock": "moby_rock", "second": "greenhouse_soil", "second_tint": "#5d5a48", "second_meters": 1.9}
-    ground = look(-14, [{"model": "b14_shore", "tint": "#8d9088", "meters": 2.6, "depth": 1.0, "bright": 0.62, "roughness": 1.0, **land},
-                        {"model": "b14_cliff", "tint": "#7d807c", "meters": 6, "depth": 1.2, "shine": 0.3, "bright": 0.6, "roughness": 0.0, **land},
-                        {"model": "b14_tower", "tint": "#94958c", "meters": 1.7, "depth": 0.8, "bright": 0.62, "roughness": 0.35, **land},
+    land = {"shader": HERE + "b14_land.gdshader", "rock": "moby_rock", "second": "greenhouse_soil", "second_tint": "#8f8c74", "second_meters": 1.9}
+    ground = look(-14, [{"model": "b14_shore", "tint": "#8d9088", "meters": 2.6, "depth": 1.0, "bright": 1.05, "roughness": 1.0, **land},
+                        {"model": "b14_cliff", "tint": "#7d807c", "meters": 6, "depth": 1.2, "shine": 0.3, "bright": 0.85, "roughness": 0.0, **land},
+                        {"model": "b14_tower", "tint": "#94958c", "meters": 1.7, "depth": 0.8, "bright": 1.15, "roughness": 0.25, **land},
                         {"model": "b14_quay", "tint": "#7d7a76", "meters": 2.2, "depth": 1.0, "bright": 0.6, "roughness": 0.3, **land}],
-                  above=("#5a7058", 2.2), below=("#1d2618", 0.4),
+                  above=("#5a7058", 2.7), below=("#1d2618", 0.4),
                   key_a={"at": [34, 40, 27], "reach": 135, "color": "#a4cf9c", "energy": 7.0}, key_b={"at": [0, 15, -82], "reach": 155, "color": "#ff2408", "energy": 2.6},
                   fog={"color": "#0c140d", "density": 0.012, "energy": 1.0}, air="#040604", sky=HERE + "b14_sky.gdshader", glow=0.7)
     act = lambda *a: {"act": ["show_at", *a]}

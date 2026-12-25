@@ -1,4 +1,5 @@
 shader_type spatial;
+render_mode fog_disabled;
 // Boiling pitch: black, thick and shining. Bubbles swell up, stand and sink back. Also the filth of the second ditch.
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "b17_ditch.gdshaderinc"
@@ -66,9 +67,9 @@ void fragment() {
 	vec3 way = normalize(finale_key_a.xyz - at);
 	float spot = pow(max(dot(back, way), 0.0), 60.0) + 0.25 * pow(max(dot(back, way), 0.0), 9.0);
 	vec3 base = mix(deep, skin, smoothstep(0.35, 0.95, h));
-	ALBEDO = base * 0.5;
+	ALBEDO = base * 0.3 * exp(-far * 0.03);
 	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
 	ROUGHNESS = 0.35;
 	SPECULAR = 0.4;
-	EMISSION = base * (finale_light(at, n, 0.8, vec2(0.6, 0.4), 0.2) + low) + shine * (above * edge * 1.2 + low * 0.10 * smoothstep(0.55, 1.0, h) + finale_key_a_color.rgb * spot * 0.16);
+	EMISSION = pit_veil(base * (finale_light(at, n, 0.8, vec2(0.6, 0.4), 0.2) + low) + shine * (above * edge * 1.2 + low * 0.10 * smoothstep(0.55, 1.0, h) + finale_key_a_color.rgb * spot * 0.16), CAMERA_POSITION_WORLD, at);
 }

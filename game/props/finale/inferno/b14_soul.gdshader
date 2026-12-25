@@ -11,6 +11,7 @@ uniform float wood = 0.0; // Grain along it.
 uniform float bark = 0.0; // Grooves that run upward.
 uniform float gloss = 0.6;
 uniform float crowd = 0.0;
+uniform float glow_side = 0.0; // How much more of the city's red falls on them.
 uniform vec3 seen = vec3(1.0);
 uniform float clipped = 1.0; // Nothing of it is drawn under the water.
 uniform float afloat = 0.0; // Something that moves keeps its marks.
@@ -56,7 +57,12 @@ void fragment() {
 	float run = b14_cloud(vec2((inside.x + inside.z) * 15.0, inside.y * 1.6)) * 0.6 + a * 0.4;
 	float dirt = smoothstep(0.45, 0.62, run * mix(0.35, 0.8, dirty) + 0.75 * (1.0 - smoothstep(0.0, slimy, high)) + (1.0 - COLOR.r) * 0.2 * dirty);
 	stone = mix(stone, slime * mix(0.6, 1.4, soft), dirt * 0.92);
-	vec3 light = finale_light(at, bent, COLOR.r, reaches.xy, 0.12) + b14_flames(at, bent, reaches.z, 0.15) * COLOR.r;
+	// The furnace of the city, low over the water. It takes them from its own side and leaves the other black.
+	vec3 to_city = normalize(finale_key_b.xyz * vec3(1.0, 0.0, 1.0) + vec3(0.0, base + 5.0, 0.0) - at);
+	float aside = clamp(dot(bent, to_city) * 0.85 + 0.15, 0.0, 1.0);
+	float thin = pow(1.0 - clamp(dot(n, view), 0.0, 1.0), 2.0);
+	vec3 furnace = finale_key_b_color.rgb * glow_side * mix(0.35, 1.0, reaches.y) * (aside * aside * 1.1 + aside * thin * 0.9) * (0.35 + 0.65 * exp(-distance(at.xz, finale_key_b.xz) * 0.02));
+	vec3 light = finale_light(at, bent, COLOR.r, reaches.xy, 0.12) + furnace * COLOR.r + b14_flames(at, bent, reaches.z, 0.15) * COLOR.r;
 	vec3 back = reflect(-view, bent);
 	float edge = pow(1.0 - clamp(dot(bent, view), 0.0, 1.0), 3.5);
 	float film = gloss * mix(0.5, 1.0, dirt) * COLOR.r;

@@ -202,6 +202,28 @@ def cowl(body):
     return trimesh.Trimesh(_placed(body, "head", p.reshape(-1, 3)), np.concatenate([quads[:, [0, 1, 2]], quads[:, [0, 2, 3]]]), process=False)
 
 
+def tresses(body):
+    """Long hair that falls from a head turned back."""
+    parts = []
+    dice = np.random.default_rng(5)
+    head = body.at["head"]
+    turned = body.turned["head"]
+    for i in range(26):
+        a = dice.uniform(-2.5, 2.5)
+        root = head + turned @ np.array([0.085 * np.sin(a), 0.10 + 0.05 * np.cos(a), -0.02 - 0.07 * np.cos(a * 0.5)])
+        out = (root - head) * [1, 0, 1]
+        out = out / max(np.linalg.norm(out), 1e-6)
+        way = out * 0.10 + [dice.uniform(-0.03, 0.03), 0, dice.uniform(-0.03, 0.03)]
+        long = dice.uniform(0.45, 0.75)
+        parts.append(bar(curve(root, root + way * 0.8 + [0, -0.10, 0], root + way * 1.3 + [0, -long * 0.55, 0], root + way * 1.1 + [dice.uniform(-0.05, 0.05), -long, 0], steps=12), np.linspace(0.022, 0.005, 12), 5))
+    return trimesh.util.concatenate(parts)
+
+
+def staff(body):
+    hand = _grip(body)
+    return bar(curve(hand + [0.02, 0.55, 0.05], hand + [0, 0.2, 0.0], hand, hand + [0.0, -1.0, 0.1], steps=14), np.linspace(0.024, 0.016, 14), 7)
+
+
 STEP = {"leg_l": ((0.08, -0.75, 0.65), (0.02, -0.95, -0.25)), "leg_r": ((-0.1, -0.95, -0.3), (-0.03, -0.75, -0.65)), "foot_l": (0.1, -0.15, 1), "foot_r": (-0.1, -0.75, 0.65)}
 
 FIGURES = {
@@ -224,6 +246,10 @@ FIGURES = {
     "b17_turned_a": {"body": {"old": 0.8, "weight": -0.2}, "hair": True, "pose": {"bend": (10, 0, 0), "head": (-24, 165, 0), "arm_l": ((0.45, -0.85, 0.35), (-0.4, -0.3, 0.85)), "arm_r": ((-0.4, -0.9, 0.2), (0.35, -0.5, 0.8)), **STEP}, "cloth": {"kind": "cloak", "length": 1.32}, "faces": 6000},
     "b17_turned_b": {"body": {"sex": "female", "old": 0.4}, "hair": True, "pose": {"bend": (4, 0, 0), "head": (-20, -160, 0), "arm_l": ((0.35, -0.9, -0.3), (0.05, -0.75, -0.65)), "arm_r": ((-0.4, -0.85, -0.3), (-0.05, -0.8, -0.55)), "leg_l": ((0.08, -0.95, 0.3), (0.02, -1, -0.1)), "leg_r": ((-0.08, -1, -0.2), (-0.02, -0.9, -0.4)), "foot_r": (0, -0.6, 0.8)}, "faces": 2600},
     "b17_turned_c": {"body": {"old": 1.0, "weight": -0.7}, "pose": {"tilt": (6, 0, 0), "bend": (16, 0, 0), "head": (-28, 170, 0), "arm_l": ((0.6, -0.7, 0.4), (0.5, -0.3, 0.8)), "arm_r": ((-0.55, -0.7, 0.45), (-0.4, -0.35, 0.85)), **STEP}, "faces": 2600},
+    # Manto with her tresses loosened over her, an augur who asks the sky, and one who leans and weeps.
+    "b17_turned_d": {"body": {"sex": "female", "old": 0.5, "weight": 0.2}, "hair": True, "pose": {"tilt": (4, 0, 0), "bend": (8, 6, 0), "head": (-26, 168, 0), "arm_l": ((0.35, -0.7, -0.55), (-0.5, 0.1, -0.75)), "arm_r": ((-0.4, -0.65, -0.6), (0.5, 0.35, -0.7)), **STEP}, "add": [tresses], "cloth": {"kind": "cloak", "length": 1.2}, "faces": 6500},
+    "b17_turned_e": {"body": {"old": 0.7, "muscle": 0.3}, "hair": True, "pose": {"bend": (-10, 0, 0), "head": (-38, 172, 0), "arm_l": ((0.55, 0.75, -0.3), (0.1, 0.95, -0.3)), "arm_r": ((-0.5, 0.6, -0.55), (-0.2, 0.9, -0.35)), "mouth": 0.8, "leg_l": ((0.1, -0.95, 0.3), (0.02, -1, -0.15)), "leg_r": ((-0.1, -0.95, -0.35), (-0.03, -0.9, -0.45)), "foot_r": (0, -0.6, 0.8)}, "faces": 3200},
+    "b17_turned_f": {"body": {"old": 0.9, "weight": -0.4}, "hair": True, "pose": {"tilt": (14, 0, 0), "bend": (30, 0, 0), "head": (-34, 160, 0), "arm_l": ((0.4, -0.35, -0.85), (-0.55, 0.65, -0.35)), "arm_r": ((-0.3, -0.9, 0.35), (0.1, -0.7, 0.7)), "curl_r": 0.9, **STEP}, "add": [staff], "faces": 3400},
     # Over the pitch: one comes down on his wings, one waits on a rock, one hauls.
     "b17_wing_dive": {"body": {"muscle": 1.0, "height": 1.95, "weight": -0.2}, "stand": False, "pose": {"tilt": (68, 0, 0), "bend": (-20, 0, 0), "head": (-34, 12, 0), "arm_l": ((0.55, -0.45, 0.8), (-0.25, -0.75, 0.75)), "arm_r": ((-0.45, -0.6, 0.6), (0.05, -0.8, 0.6)), "curl_l": 0.9, "curl_r": 1.0, "mouth": 1.0,
                       "leg_l": ((0.2, 0.05, -1), (0.05, 0.45, -1)), "leg_r": ((-0.15, -0.4, -1), (-0.03, 0.2, -1)), "foot_l": (0, 0.2, -1), "foot_r": (0, 0, -1)}, "add": [horns, tail, _wings(1.0, 0.9, 0.1), _gaff((0.12, -0.75, 0.75))], "faces": 8000},
@@ -259,6 +285,6 @@ FIGURES = {
 }
 
 # Plainer ones, for the far side of the pit.
-FAR = {"driven_a": 260, "driven_b": 280, "driven_c": 260, "demon_whip": 700, "mired_a": 160, "mired_b": 160, "buried_a": 150, "buried_b": 150, "turned_a": 380, "turned_b": 280, "turned_c": 280, "boiled_a": 160, "boiled_b": 130, "boiled_c": 180,
+FAR = {"driven_a": 260, "driven_b": 280, "driven_c": 260, "demon_whip": 700, "mired_a": 160, "mired_b": 160, "buried_a": 150, "buried_b": 150, "turned_a": 380, "turned_b": 280, "turned_c": 280, "turned_d": 420, "turned_e": 300, "turned_f": 320, "boiled_a": 160, "boiled_b": 130, "boiled_c": 180,
        "monk_a": 420, "monk_b": 420, "thief_a": 380, "thief_b": 420}
 FIGURES.update({f"b17_{name}_far": {**FIGURES[f"b17_{name}"], "faces": faces} for name, faces in FAR.items()})

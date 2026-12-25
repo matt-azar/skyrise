@@ -6,12 +6,15 @@ render_mode unshaded, cull_back, depth_draw_always, fog_disabled, shadows_disabl
 
 uniform vec3 color : source_color = vec3(0.60, 0.60, 0.48);
 uniform float calm = 0.0;
+uniform vec3 head = vec3(0.0); // Only the face comes near enough to be seen.
+varying float from_face;
 
 varying vec3 at;
 varying vec3 facing;
 
 void vertex() {
 	float turn = INSTANCE_CUSTOM.r;
+	from_face = distance(VERTEX, head);
 	float comes = smoothstep(turn * 0.75, turn * 0.75 + 0.25, calm);
 	float sways = sin(TIME * 0.35 + turn * 40.0);
 	VERTEX.y += mix(-0.62, -0.055, comes) + sways * 0.018;
@@ -34,6 +37,8 @@ void fragment() {
 	float wave = 0.8 + 0.4 * b14_cloud(at.xz * 3.0 + TIME * 0.2);
 	vec3 n = normalize(facing);
 	vec3 light = finale_sky.rgb * 0.9 * (0.4 + 0.6 * n.y) + finale_key(finale_key_a, finale_key_a_color.rgb, at, n, 0.3) * 0.085 + b14_flames(at, n, 0.8, 0.3) * 0.12;
+	light *= mix(0.45, 1.25, smoothstep(0.45, 0.12, from_face));
 	ALBEDO = b14_veil(color * light * wave * COLOR.r * COLOR.r * vec3(0.66, 0.66, 0.58), CAMERA_POSITION_WORLD, at);
+	through *= mix(0.0, 1.0, smoothstep(0.62, 0.17, from_face + 0.10 * (b14_cloud(at.xz * 6.0) - 0.5)));
 	ALPHA = clamp(through * mix(clear_ * 1.25, 1.0, out_), 0.0, 1.0);
 }

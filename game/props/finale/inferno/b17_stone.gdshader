@@ -1,12 +1,12 @@
 shader_type spatial;
 // Whoever is in Malebolge: lead, or lead under gilding. A crowd's own data say how much of the two
 // lights reaches each, how it differs, and how much leaf it has. Alone it uses `seen` and `gilt`.
-render_mode cull_disabled;
+render_mode cull_disabled, fog_disabled;
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "b17_ditch.gdshaderinc"
 
 uniform vec3 color : source_color = vec3(0.4);
-uniform vec3 leaf : source_color = vec3(0.72, 0.50, 0.21);
+uniform vec3 leaf : source_color = vec3(0.60, 0.40, 0.15);
 uniform float gilt = 0.0; // From 0 to 1.
 uniform bool many = false;
 uniform vec2 seen = vec2(1.0);
@@ -44,7 +44,7 @@ void vertex() {
 
 void fragment() {
 	float open = COLOR.r;
-	vec3 n = normalize(FRONT_FACING ? facing : -facing);
+	vec3 n = normalize((FRONT_FACING ? facing : -facing) + vec3(0.0, 0.0002, 0.0));
 	float soft = cloud(own * 4.0) * 0.5 + cloud(own * 15.0) * 0.32 + cloud(own * 47.0) * 0.18;
 	float far = distance(CAMERA_POSITION_WORLD, at);
 	// Hammered, so that the light breaks on it.
@@ -73,13 +73,13 @@ void fragment() {
 	// Leaf mirrors what is around it more than it takes the light.
 	vec3 back = reflect(-view, bent);
 	vec3 around = mix(finale_ground.rgb * 0.5 + low * 0.7, finale_sky.rgb * 1.2, smoothstep(-0.3, 0.7, back.y))
-			+ finale_key_a_color.rgb * 0.30 * pow(max(dot(back, way_a), 0.0), 3.0) * mine.x + finale_key_b_color.rgb * 0.75 * pow(max(dot(back, way_b), 0.0), 3.0) * mine.y * fall_b;
-	ALBEDO = base * 0.6;
+			+ finale_key_a_color.rgb * 0.30 * pow(max(dot(back, way_a), 0.0), 3.0) * mine.x + finale_key_b_color.rgb * 0.85 * pow(max(dot(back, way_b), 0.0), 7.0) * mine.y * fall_b;
+	ALBEDO = base * 0.4 * exp(-far * 0.03);
 	NORMAL = normalize((VIEW_MATRIX * vec4(bent, 0.0)).xyz);
 	ROUGHNESS = mix(0.8, 0.4, max(left, black));
 	SPECULAR = 0.3;
 	AO = open;
 	AO_LIGHT_AFFECT = 0.6;
-	EMISSION = glow * open + base * light * mix(1.0, 0.30, left) * (FRONT_FACING ? 1.0 : 0.35) + leaf * around * left * open * open * (FRONT_FACING ? 0.85 : 0.2) + open * polish * (finale_key_a_color.rgb * shiny + finale_key_b_color.rgb * shiny_b + low * 0.35 * left)
-			+ open * edge * rim * (finale_key_a_color.rgb * (0.25 + mine.x) * 0.5 * smoothstep(-0.4, 0.5, dot(n, way_a)) + low * 0.8) * mix(vec3(0.6), leaf, left);
+	EMISSION = pit_veil(glow * open + base * light * mix(1.0, 0.30, left) * (FRONT_FACING ? 1.0 : 0.35) + leaf * around * left * open * open * mix(0.35, 1.0, soft) * (FRONT_FACING ? 0.85 : 0.2) + open * polish * (finale_key_a_color.rgb * shiny + finale_key_b_color.rgb * shiny_b + low * 0.35 * left)
+			+ open * edge * rim * (finale_key_a_color.rgb * (0.25 + mine.x) * 0.5 * smoothstep(-0.4, 0.5, dot(n, way_a)) + low * 0.8) * mix(vec3(0.6), leaf, left), CAMERA_POSITION_WORLD, at);
 }

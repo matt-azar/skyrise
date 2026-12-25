@@ -10,7 +10,7 @@ const QUICK := 1.42 ## And for a while afterward.
 const QUICK_FOR := 14.0
 const SINKS := 0.24 ## Meters that the view goes down.
 const FALLS_AT := 14.3 ## This far from the middle of the well.
-const DEEP: Array[Vector3] = [Vector3(87.5, 97.0, -6.0), Vector3(77.5, 84.0, -8.2), Vector3(66.0, 74.0, -10.8), Vector3(55.5, 62.5, -13.8), Vector3(41.0, 52.0, -17.2), Vector3(21.5, 27.0, -25.0), Vector3(13.5, 19.5, -28.0)]
+const DEEP: Array[Vector3] = [Vector3(87.5, 97.0, -6.0), Vector3(77.5, 84.0, -8.2), Vector3(66.0, 74.0, -10.8), Vector3(55.5, 62.5, -13.4), Vector3(41.0, 52.0, -17.2), Vector3(21.5, 27.0, -25.0), Vector3(13.5, 19.5, -28.0)]
 
 var worn := false
 
