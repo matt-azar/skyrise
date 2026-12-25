@@ -1558,24 +1558,8 @@
       {"size": [0.14, 0.014, 0.024], "at": [0, 0.52, 0.312], "material": "#ff7a30 r0.6 g2.2", "solid": false},
       {"size": [0.14, 0.014, 0.024], "at": [0, 0.555, 0.312], "material": "#ff7a30 r0.6 g2.2", "solid": false}
     ]},
-    "subway_rowboat": {"merge": true, "boxes": [
-      {"size": [2.6, 0.13, 0.03], "at": [0, 0.02, -0.36], "material": "#3f4a42 r0.8", "turn": [24, 0, 0], "solid": false},
-      {"size": [2.8, 0.13, 0.03], "at": [0, 0.14, -0.45], "material": "#3f4a42 r0.8", "turn": [24, 0, 0], "solid": false},
-      {"size": [3, 0.13, 0.03], "at": [0, 0.26, -0.54], "material": "#3f4a42 r0.8", "turn": [24, 0, 0], "solid": false},
-      {"size": [2.6, 0.13, 0.03], "at": [0, 0.02, 0.36], "material": "#3f4a42 r0.8", "turn": [-24, 0, 0], "solid": false},
-      {"size": [2.8, 0.13, 0.03], "at": [0, 0.14, 0.45], "material": "#3f4a42 r0.8", "turn": [-24, 0, 0], "solid": false},
-      {"size": [3, 0.13, 0.03], "at": [0, 0.26, 0.54], "material": "#3f4a42 r0.8", "turn": [-24, 0, 0], "solid": false},
-      {"size": [2.7, 0.03, 0.72], "at": [0, 0, 0], "material": "#4b3e30 r0.9", "solid": false},
-      {"size": [0.22, 0.03, 0.95], "at": [-0.8, 0.26, 0], "material": "#6d5a42 r0.8", "solid": false},
-      {"size": [0.22, 0.03, 0.95], "at": [0.2, 0.26, 0], "material": "#6d5a42 r0.8", "solid": false},
-      {"size": [0.22, 0.03, 0.95], "at": [1, 0.26, 0], "material": "#6d5a42 r0.8", "solid": false},
-      {"size": [0.05, 0.38, 1], "at": [-1.45, 0.02, 0], "material": "#3f4a42 r0.8", "solid": false},
-      {"size": [1, 0.6, 0.36], "at": [1.75, 0.04, 0], "material": "#3f4a42 r0.8", "turn": [90, 90, 0], "solid": false, "shape": "prism", "points": [[-0.5, 0], [0.5, 0], [0, 0.6]]},
-      {"size": [2, 0.03, 0.05], "at": [0.1, 0.36, 0.2], "material": "#8a7650 r0.8", "turn": [0, 6, 0], "solid": false},
-      {"size": [2, 0.03, 0.05], "at": [0, 0.36, -0.25], "material": "#8a7650 r0.8", "turn": [0, -4, 0], "solid": false},
-      {"size": [0.14, 0.06, 0.14], "at": [-0.8, 0.29, 0], "material": "#7a2018 r0.5", "solid": false, "shape": "cylinder"},
-      {"size": [0.09, 0.13, 0.09], "at": [-0.8, 0.35, 0], "material": "#ffc070 r0.3 g3", "solid": false, "shape": "cylinder"},
-      {"size": [0.12, 0.05, 0.12], "at": [-0.8, 0.48, 0], "material": "#7a2018 r0.5", "solid": false, "shape": "cylinder"}
+    "subway_rowboat": {"merge": true, "models": [{"scene": "res://art/models/basement_rowboat/basement_rowboat.gltf", "at": [0, 0, 0]}, {"scene": "res://art/models/basement_lantern_red/basement_lantern_red.gltf", "at": [-0.45, 0.296, 0]}], "boxes": [
+      {"size": [0.085, 0.112, 0.085], "at": [-0.45, 0.388, 0], "material": "#ffc070 r0.3 g3", "solid": false, "shape": "cylinder"}
     ]},
     "subway_round_bench": {"merge": true, "seats": [{"at": [0.421, 0.48, 1.0163], "yaw": 22.5, "size": [0.75, 1.2, 0.6]}, {"at": [1.0163, 0.48, 0.421], "yaw": 67.5, "size": [0.75, 1.2, 0.6]}, {"at": [1.0163, 0.48, -0.421], "yaw": 112.5, "size": [0.75, 1.2, 0.6]}, {"at": [0.421, 0.48, -1.0163], "yaw": 157.5, "size": [0.75, 1.2, 0.6]}, {"at": [-0.421, 0.48, -1.0163], "yaw": 202.5, "size": [0.75, 1.2, 0.6]}, {"at": [-1.0163, 0.48, -0.421], "yaw": 247.5, "size": [0.75, 1.2, 0.6]}, {"at": [-1.0163, 0.48, 0.421], "yaw": 292.5, "size": [0.75, 1.2, 0.6]}, {"at": [-0.421, 0.48, 1.0163], "yaw": 337.5, "size": [0.75, 1.2, 0.6]}], "boxes": [
       {"size": [0.98, 0.06, 0.5], "at": [0.4018, 0.42, 0.9701], "material": "subway_oak", "turn": [0, 22.5, 0], "solid": false},
@@ -1916,69 +1900,15 @@
       {"size": [0.012, 0.1715, 0.288], "at": [0.5783, 1.79, 0], "material": "#d9ceb2 r0.8", "solid": false},
       {"size": [0.1812, 0.012, 0.288], "at": [0.5783, 1.8738, 0], "material": "#d9ceb2 r0.8", "solid": false}
     ]},
-    "subway_can_shelf": {"merge": true, "boxes": [
+    "subway_can_shelf": {"merge": true, "models": [{"scene": "res://art/models/basement_can_iron/basement_can_iron.gltf", "at": [-0.74, 0.11, 0], "turn": [0, -35, 0], "scale": 0.9596642711823523}, {"scene": "res://art/models/basement_can_red/basement_can_red.gltf", "at": [-0.4646, 0.11, 0], "turn": [0, 2, 0], "scale": 1.010792045404328}, {"scene": "res://art/models/basement_can_green/basement_can_green.gltf", "at": [-0.1837, 0.11, 0], "turn": [0, -31, 0], "scale": 0.9841533707897147}, {"scene": "res://art/models/basement_can_red/basement_can_red.gltf", "at": [0.0741, 0.11, 0], "turn": [0, 6, 0], "scale": 1.0041440786800995}, {"scene": "res://art/models/basement_can_ochre/basement_can_ochre.gltf", "at": [0.2988, 0.11, 0], "turn": [0, -27, 0], "scale": 0.9989512732584152}, {"scene": "res://art/models/basement_can_red/basement_can_red.gltf", "at": [0.544, 0.11, 0], "turn": [0, 10, 0], "scale": 0.9518305900684961}, {"scene": "res://art/models/basement_can_green/basement_can_green.gltf", "at": [-0.74, 0.56, 0], "turn": [0, -23, 0], "scale": 0.9253041687959223}, {"scene": "res://art/models/basement_can_green/basement_can_green.gltf", "at": [-0.45, 0.56, 0], "turn": [0, 14, 0], "scale": 0.9825160722606626}, {"scene": "res://art/models/basement_can_ochre/basement_can_ochre.gltf", "at": [-0.1786, 0.56, 0], "turn": [0, -19, 0], "scale": 0.8715090777144043}, {"scene": "res://art/models/basement_can_red/basement_can_red.gltf", "at": [0.0166, 0.56, 0], "turn": [0, 18, 0], "scale": 0.8602839779524055}, {"scene": "res://art/models/basement_can_green/basement_can_green.gltf", "at": [0.2217, 0.56, 0], "turn": [0, -15, 0], "scale": 0.8944769870759571}, {"scene": "res://art/models/basement_can_green/basement_can_green.gltf", "at": [0.5064, 0.56, 0], "turn": [0, 22, 0], "scale": 0.9062888268395082}, {"scene": "res://art/models/basement_can_green/basement_can_green.gltf", "at": [0.7511, 0.56, 0], "turn": [0, -11, 0], "scale": 0.9684528763600948}, {"scene": "res://art/models/basement_can_green/basement_can_green.gltf", "at": [-0.74, 1.01, 0], "turn": [0, 26, 0], "scale": 1.0149690838940644}, {"scene": "res://art/models/basement_can_iron/basement_can_iron.gltf", "at": [-0.444, 1.01, 0], "turn": [0, -7, 0], "scale": 1.0029986684122365}, {"scene": "res://art/models/basement_can_green/basement_can_green.gltf", "at": [-0.2614, 1.01, 0], "turn": [0, 30, 0], "scale": 0.9263850738596392}, {"scene": "res://art/models/basement_can_red/basement_can_red.gltf", "at": [-0.0498, 1.01, 0], "turn": [0, -3, 0], "scale": 0.9130967179553021}, {"scene": "res://art/models/basement_can_red/basement_can_red.gltf", "at": [0.2018, 1.01, 0], "turn": [0, 34, 0], "scale": 0.9732281843875609}, {"scene": "res://art/models/basement_can_ochre/basement_can_ochre.gltf", "at": [0.4189, 1.01, 0], "turn": [0, 1, 0], "scale": 0.9909628919435313}, {"scene": "res://art/models/basement_can_ochre/basement_can_ochre.gltf", "at": [0.6825, 1.01, 0], "turn": [0, -32, 0], "scale": 0.889563718415759}, {"scene": "res://art/models/basement_can_red/basement_can_red.gltf", "at": [-0.74, 1.46, 0], "turn": [0, 5, 0], "scale": 0.8691201487257264}, {"scene": "res://art/models/basement_can_ochre/basement_can_ochre.gltf", "at": [-0.4461, 1.46, 0], "turn": [0, -28, 0], "scale": 0.9172230504094134}, {"scene": "res://art/models/basement_can_iron/basement_can_iron.gltf", "at": [-0.2639, 1.46, 0], "turn": [0, 9, 0], "scale": 0.9860381286368695}, {"scene": "res://art/models/basement_can_ochre/basement_can_ochre.gltf", "at": [-0.0388, 1.46, 0], "turn": [0, -24, 0], "scale": 0.99459745527396}, {"scene": "res://art/models/basement_can_green/basement_can_green.gltf", "at": [0.1468, 1.46, 0], "turn": [0, 13, 0], "scale": 0.8889471180721676}, {"scene": "res://art/models/basement_can_ochre/basement_can_ochre.gltf", "at": [0.3411, 1.46, 0], "turn": [0, -20, 0], "scale": 0.8993738865013782}, {"scene": "res://art/models/basement_can_iron/basement_can_iron.gltf", "at": [0.5625, 1.46, 0], "turn": [0, 17, 0], "scale": 0.9167669128092659}], "boxes": [
       {"size": [0.04, 1.9, 0.42], "at": [-0.88, 0, 0], "material": "subway_oak"},
       {"size": [0.04, 1.9, 0.42], "at": [0.88, 0, 0], "material": "subway_oak"},
       {"size": [1.8, 1.9, 0.02], "at": [0.0045, 0.0015, -0.2045], "material": "#3a2418 r0.7", "solid": false},
       {"size": [1.8, 1.9, 0.42], "at": [0, 0, 0], "material": "none"},
       {"size": [1.74, 0.03, 0.42], "at": [0, 0.08, 0], "material": "subway_oak", "solid": false},
-      {"size": [0.15, 0.2397, 0.15], "at": [-0.74, 0.11, 0], "material": "#57514b r0.5 m0.6", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.04, 0.05], "at": [-0.74, 0.3497, 0], "material": "#57514b r0.5 m0.6", "solid": false, "shape": "cylinder"},
-      {"size": [0.15, 0.2908, 0.15], "at": [-0.4646, 0.11, 0], "material": "#7a2018 r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.04, 0.05], "at": [-0.4646, 0.4008, 0], "material": "#7a2018 r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.15, 0.2642, 0.15], "at": [-0.1837, 0.11, 0], "material": "#26382f r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.04, 0.05], "at": [-0.1837, 0.3742, 0], "material": "#26382f r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.15, 0.2841, 0.15], "at": [0.0741, 0.11, 0], "material": "#7a2018 r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.04, 0.05], "at": [0.0741, 0.3941, 0], "material": "#7a2018 r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.15, 0.279, 0.15], "at": [0.2988, 0.11, 0], "material": "#8f7a3c r0.5 m0.4", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.04, 0.05], "at": [0.2988, 0.389, 0], "material": "#8f7a3c r0.5 m0.4", "solid": false, "shape": "cylinder"},
-      {"size": [0.15, 0.2318, 0.15], "at": [0.544, 0.11, 0], "material": "#7a2018 r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.04, 0.05], "at": [0.544, 0.3418, 0], "material": "#7a2018 r0.5 m0.3", "solid": false, "shape": "cylinder"},
       {"size": [1.74, 0.03, 0.42], "at": [0, 0.53, 0], "material": "subway_oak", "solid": false},
-      {"size": [0.15, 0.2053, 0.15], "at": [-0.74, 0.56, 0], "material": "#26382f r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.04, 0.05], "at": [-0.74, 0.7653, 0], "material": "#26382f r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.15, 0.2625, 0.15], "at": [-0.45, 0.56, 0], "material": "#26382f r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.04, 0.05], "at": [-0.45, 0.8225, 0], "material": "#26382f r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.15, 0.1515, 0.15], "at": [-0.1786, 0.56, 0], "material": "#8f7a3c r0.5 m0.4", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.04, 0.05], "at": [-0.1786, 0.7115, 0], "material": "#8f7a3c r0.5 m0.4", "solid": false, "shape": "cylinder"},
-      {"size": [0.15, 0.1403, 0.15], "at": [0.0166, 0.56, 0], "material": "#7a2018 r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.04, 0.05], "at": [0.0166, 0.7003, 0], "material": "#7a2018 r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.15, 0.1745, 0.15], "at": [0.2217, 0.56, 0], "material": "#26382f r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.04, 0.05], "at": [0.2217, 0.7345, 0], "material": "#26382f r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.15, 0.1863, 0.15], "at": [0.5064, 0.56, 0], "material": "#26382f r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.04, 0.05], "at": [0.5064, 0.7463, 0], "material": "#26382f r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.15, 0.2485, 0.15], "at": [0.7511, 0.56, 0], "material": "#26382f r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.04, 0.05], "at": [0.7511, 0.8085, 0], "material": "#26382f r0.5 m0.3", "solid": false, "shape": "cylinder"},
       {"size": [1.74, 0.03, 0.42], "at": [0, 0.98, 0], "material": "subway_oak", "solid": false},
-      {"size": [0.15, 0.295, 0.15], "at": [-0.74, 1.01, 0], "material": "#26382f r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.04, 0.05], "at": [-0.74, 1.305, 0], "material": "#26382f r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.15, 0.283, 0.15], "at": [-0.444, 1.01, 0], "material": "#57514b r0.5 m0.6", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.04, 0.05], "at": [-0.444, 1.293, 0], "material": "#57514b r0.5 m0.6", "solid": false, "shape": "cylinder"},
-      {"size": [0.15, 0.2064, 0.15], "at": [-0.2614, 1.01, 0], "material": "#26382f r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.04, 0.05], "at": [-0.2614, 1.2164, 0], "material": "#26382f r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.15, 0.1931, 0.15], "at": [-0.0498, 1.01, 0], "material": "#7a2018 r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.04, 0.05], "at": [-0.0498, 1.2031, 0], "material": "#7a2018 r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.15, 0.2532, 0.15], "at": [0.2018, 1.01, 0], "material": "#7a2018 r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.04, 0.05], "at": [0.2018, 1.2632, 0], "material": "#7a2018 r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.15, 0.271, 0.15], "at": [0.4189, 1.01, 0], "material": "#8f7a3c r0.5 m0.4", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.04, 0.05], "at": [0.4189, 1.281, 0], "material": "#8f7a3c r0.5 m0.4", "solid": false, "shape": "cylinder"},
-      {"size": [0.15, 0.1696, 0.15], "at": [0.6825, 1.01, 0], "material": "#8f7a3c r0.5 m0.4", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.04, 0.05], "at": [0.6825, 1.1796, 0], "material": "#8f7a3c r0.5 m0.4", "solid": false, "shape": "cylinder"},
-      {"size": [1.74, 0.03, 0.42], "at": [0, 1.43, 0], "material": "subway_oak", "solid": false},
-      {"size": [0.15, 0.1491, 0.15], "at": [-0.74, 1.46, 0], "material": "#7a2018 r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.04, 0.05], "at": [-0.74, 1.6091, 0], "material": "#7a2018 r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.15, 0.1972, 0.15], "at": [-0.4461, 1.46, 0], "material": "#8f7a3c r0.5 m0.4", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.04, 0.05], "at": [-0.4461, 1.6572, 0], "material": "#8f7a3c r0.5 m0.4", "solid": false, "shape": "cylinder"},
-      {"size": [0.15, 0.266, 0.15], "at": [-0.2639, 1.46, 0], "material": "#57514b r0.5 m0.6", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.04, 0.05], "at": [-0.2639, 1.726, 0], "material": "#57514b r0.5 m0.6", "solid": false, "shape": "cylinder"},
-      {"size": [0.15, 0.2746, 0.15], "at": [-0.0388, 1.46, 0], "material": "#8f7a3c r0.5 m0.4", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.04, 0.05], "at": [-0.0388, 1.7346, 0], "material": "#8f7a3c r0.5 m0.4", "solid": false, "shape": "cylinder"},
-      {"size": [0.15, 0.1689, 0.15], "at": [0.1468, 1.46, 0], "material": "#26382f r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.04, 0.05], "at": [0.1468, 1.6289, 0], "material": "#26382f r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.15, 0.1794, 0.15], "at": [0.3411, 1.46, 0], "material": "#8f7a3c r0.5 m0.4", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.04, 0.05], "at": [0.3411, 1.6394, 0], "material": "#8f7a3c r0.5 m0.4", "solid": false, "shape": "cylinder"},
-      {"size": [0.15, 0.1968, 0.15], "at": [0.5625, 1.46, 0], "material": "#57514b r0.5 m0.6", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.04, 0.05], "at": [0.5625, 1.6568, 0], "material": "#57514b r0.5 m0.6", "solid": false, "shape": "cylinder"}
+      {"size": [1.74, 0.03, 0.42], "at": [0, 1.43, 0], "material": "subway_oak", "solid": false}
     ]},
     "subway_battery_shelf": {"merge": true, "boxes": [
       {"size": [0.04, 1.7, 0.42], "at": [-1.18, 0, 0], "material": "subway_oak"},
@@ -2347,15 +2277,9 @@
       {"size": [0.12, 0.02, 0.03], "at": [0.215, 1.8, 0.27], "material": "brass", "solid": false},
       {"size": [0.96, 0.06, 0.56], "at": [0, 2, 0], "material": "#6b4226 r0.35", "solid": false}
     ]},
-    "subway_trunks": {"merge": true, "boxes": [
-      {"size": [0.95, 0.5, 0.55], "at": [0, 0, 0], "material": "#4a2318 r0.45"},
-      {"size": [0.8, 0.4, 0.5], "at": [0.06, 0.5, 0], "material": "#26382f r0.7"},
-      {"size": [0.5, 0.3, 0.4], "at": [-0.1, 0.9, 0], "material": "#6d5236 r0.8", "solid": false},
-      {"size": [0.03, 0.505, 0.56], "at": [-0.4, 0, 0], "material": "brass", "solid": false},
-      {"size": [0.03, 0.505, 0.56], "at": [0.4, 0, 0], "material": "brass", "solid": false},
-      {"size": [0.03, 0.405, 0.51], "at": [-0.22, 0.5, 0], "material": "#a88a50 r0.6", "solid": false},
-      {"size": [0.03, 0.405, 0.51], "at": [0.34, 0.5, 0], "material": "#a88a50 r0.6", "solid": false},
-      {"size": [0.12, 0.05, 0.02], "at": [-0.1, 1.05, 0.21], "material": "brass", "solid": false}
+    "subway_trunks": {"merge": true, "models": [{"scene": "res://art/models/basement_trunk_brown/basement_trunk_brown.gltf", "at": [0, 0, 0], "scale": 1.1}, {"scene": "res://art/models/basement_trunk_green/basement_trunk_green.gltf", "at": [0.06, 0.5, 0], "turn": [0, 4, 0], "scale": 0.96}, {"scene": "res://art/models/basement_suitcase_tan/basement_suitcase_tan.gltf", "at": [-0.1, 1.03, 0.16], "turn": [-90, -8, 0]}], "boxes": [
+      {"size": [0.95, 0.5, 0.55], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.8, 0.4, 0.5], "at": [0.06, 0.5, 0], "material": "none"}
     ]},
     "subway_crates": {"merge": true, "boxes": [
       {"size": [0.9, 0.7, 0.9], "at": [0, 0, 0], "material": "subway_planks"},
@@ -2364,14 +2288,10 @@
       {"size": [0.92, 0.06, 0.92], "at": [0, 0.08, 0], "material": "#5d4a34 r0.9", "solid": false},
       {"size": [0.92, 0.06, 0.92], "at": [0, 0.55, 0], "material": "#5d4a34 r0.9", "solid": false}
     ]},
-    "subway_barrel": {"merge": true, "boxes": [
-      {"size": [0.6, 0.84, 0.6], "at": [0, 0, 0], "material": "#4b3626 r0.8", "shape": "lathe", "points": [[0, 0], [0.24, 0], [0.3, 0.42], [0.24, 0.84], [0, 0.84]]},
-      {"size": [0.53, 0.04, 0.53], "at": [0, 0.08, 0], "material": "#57514b r0.5 m0.6", "solid": false, "shape": "cylinder"},
-      {"size": [0.595, 0.04, 0.595], "at": [0, 0.3, 0], "material": "#57514b r0.5 m0.6", "solid": false, "shape": "cylinder"},
-      {"size": [0.595, 0.04, 0.595], "at": [0, 0.5, 0], "material": "#57514b r0.5 m0.6", "solid": false, "shape": "cylinder"},
-      {"size": [0.53, 0.04, 0.53], "at": [0, 0.72, 0], "material": "#57514b r0.5 m0.6", "solid": false, "shape": "cylinder"}
+    "subway_barrel": {"merge": true, "models": [{"scene": "res://art/models/basement_barrel_oak/basement_barrel_oak.gltf", "at": [0, 0, 0]}], "boxes": [
+      {"size": [0.6, 0.84, 0.6], "at": [0, 0, 0], "material": "none"}
     ]},
-    "subway_bench_work": {"merge": true, "boxes": [
+    "subway_bench_work": {"merge": true, "models": [{"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [-1, 1.47, -0.342], "scale": 1.25}, {"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [-0.84, 1.5, -0.342], "scale": 1.1}, {"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [-0.68, 1.53, -0.342], "scale": 0.95}, {"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [-0.52, 1.56, -0.342], "scale": 0.8}, {"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [-0.36, 1.58, -0.342], "scale": 0.7}, {"scene": "res://art/models/cross_pein_hammer/cross_pein_hammer.gltf", "at": [0, 1.45, -0.32], "scale": 1.5}, {"scene": "res://art/models/cross_pein_hammer/cross_pein_hammer.gltf", "at": [0.2, 1.45, -0.32], "scale": 1.3}, {"scene": "res://art/models/cross_pein_hammer/cross_pein_hammer.gltf", "at": [0.38, 1.45, -0.32], "scale": 1.1}, {"scene": "res://art/models/handsaw_wood/handsaw_wood.gltf", "at": [0.78, 1.5, -0.32], "turn": [0, 90, 0]}, {"scene": "res://art/models/basement_rope_coil/basement_rope_coil.gltf", "at": [1.02, 1.8, -0.343]}, {"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [0.3, 0.9, 0.1], "turn": [-90, 30, 0], "scale": 0.7}, {"scene": "res://art/models/basement_can_red/basement_can_red.gltf", "at": [0.8, 0.9, 0.05], "scale": 0.7}], "boxes": [
       {"size": [2.6, 0.08, 0.75], "at": [0, 0.82, 0], "material": "subway_planks"},
       {"size": [0.1, 0.82, 0.1], "at": [-1.2, 0, -0.3], "material": "#3a2a1e r0.9"},
       {"size": [0.1, 0.82, 0.1], "at": [-1.2, 0, 0.3], "material": "#3a2a1e r0.9"},
@@ -2381,22 +2301,6 @@
       {"size": [0.2, 0.18, 0.26], "at": [-0.9, 0.9, 0.2], "material": "#33191a r0.5 m0.2", "solid": false},
       {"size": [0.26, 0.06, 0.06], "at": [-0.9, 1, 0.38], "material": "#57514b r0.4 m0.8", "solid": false},
       {"size": [2.4, 1, 0.03], "at": [0, 1.15, -0.36], "material": "subway_planks", "solid": false},
-      {"size": [0.05, 0.36, 0.02], "at": [-1, 1.35, -0.335], "material": "#57514b r0.4 m0.8", "solid": false},
-      {"size": [0.05, 0.42, 0.02], "at": [-0.76, 1.35, -0.335], "material": "#7a2018 r0.5", "solid": false},
-      {"size": [0.05, 0.48, 0.02], "at": [-0.52, 1.35, -0.335], "material": "#5d4a34 r0.8", "solid": false},
-      {"size": [0.05, 0.36, 0.02], "at": [-0.28, 1.35, -0.335], "material": "#57514b r0.4 m0.8", "solid": false},
-      {"size": [0.05, 0.42, 0.02], "at": [-0.04, 1.35, -0.335], "material": "#7a2018 r0.5", "solid": false},
-      {"size": [0.05, 0.48, 0.02], "at": [0.2, 1.35, -0.335], "material": "#5d4a34 r0.8", "solid": false},
-      {"size": [0.05, 0.36, 0.02], "at": [0.44, 1.35, -0.335], "material": "#57514b r0.4 m0.8", "solid": false},
-      {"size": [0.05, 0.42, 0.02], "at": [0.68, 1.35, -0.335], "material": "#7a2018 r0.5", "solid": false},
-      {"size": [0.05, 0.48, 0.02], "at": [0.92, 1.35, -0.335], "material": "#5d4a34 r0.8", "solid": false},
-      {"size": [0.13, 0.06, 0.03], "at": [-1, 1.68, -0.33], "material": "#57514b r0.4 m0.8", "solid": false},
-      {"size": [0.13, 0.06, 0.03], "at": [-0.52, 1.68, -0.33], "material": "#57514b r0.4 m0.8", "solid": false},
-      {"size": [0.13, 0.06, 0.03], "at": [-0.04, 1.68, -0.33], "material": "#57514b r0.4 m0.8", "solid": false},
-      {"size": [0.13, 0.06, 0.03], "at": [0.44, 1.68, -0.33], "material": "#57514b r0.4 m0.8", "solid": false},
-      {"size": [0.13, 0.06, 0.03], "at": [0.92, 1.68, -0.33], "material": "#57514b r0.4 m0.8", "solid": false},
-      {"size": [0.3, 0.02, 0.05], "at": [0.3, 0.9, 0.1], "material": "#57514b r0.4 m0.8", "turn": [0, 30, 0], "solid": false},
-      {"size": [0.12, 0.16, 0.12], "at": [0.8, 0.9, 0.05], "material": "#7a2018 r0.5", "solid": false, "shape": "cylinder"},
       {"size": [0.4, 0.14, 0.26], "at": [0.55, 0.29, 0], "material": "#7a2018 r0.5", "solid": false}
     ]},
     "subway_wheelset": {"merge": true, "boxes": [
@@ -2440,11 +2344,8 @@
       {"size": [0.2, 0.012, 0.022], "at": [1, 1.6, 0.227], "material": "#1a1614 r0.5", "solid": false},
       {"size": [0.2, 0.012, 0.022], "at": [1, 1.65, 0.227], "material": "#1a1614 r0.5", "solid": false}
     ]},
-    "subway_cot": {"merge": true, "seats": [{"at": [-0.4, 0.56, 0.1], "yaw": 0, "size": [0.76, 1.3, 0.7]}, {"at": [0.4, 0.56, 0.1], "yaw": 0, "size": [0.76, 1.3, 0.7]}], "boxes": [
+    "subway_cot": {"merge": true, "models": [{"scene": "res://art/models/basement_bedding_rust/basement_bedding_rust.gltf", "at": [0, 0.415, 0]}], "seats": [{"at": [-0.4, 0.56, 0.1], "yaw": 0, "size": [0.76, 1.3, 0.7]}, {"at": [0.4, 0.56, 0.1], "yaw": 0, "size": [0.76, 1.3, 0.7]}], "boxes": [
       {"size": [1.95, 0.06, 0.8], "at": [0, 0.36, 0], "material": "#33191a r0.5 m0.2"},
-      {"size": [1.9, 0.14, 0.76], "at": [0, 0.42, 0], "material": "#8f8468 r0.95", "radius": 0.05, "solid": false},
-      {"size": [1.2, 0.05, 0.8], "at": [0.3, 0.54, 0], "material": "#6b3a2a r0.95", "radius": 0.02, "solid": false},
-      {"size": [0.4, 0.1, 0.6], "at": [-0.7, 0.55, 0], "material": "#d9ceb2 r0.8", "radius": 0.045, "solid": false},
       {"size": [0.035, 0.95, 0.035], "at": [-0.96, 0, -0.38], "material": "#33191a r0.5 m0.2", "solid": false, "shape": "cylinder"},
       {"size": [0.035, 0.95, 0.035], "at": [-0.96, 0, 0.38], "material": "#33191a r0.5 m0.2", "solid": false, "shape": "cylinder"},
       {"size": [0.035, 0.7, 0.035], "at": [0.96, 0, -0.38], "material": "#33191a r0.5 m0.2", "solid": false, "shape": "cylinder"},
@@ -2453,15 +2354,12 @@
       {"size": [0.02, 0.02, 0.76], "at": [-0.96, 0.72, 0], "material": "#33191a r0.5 m0.2", "solid": false},
       {"size": [0.02, 0.02, 0.76], "at": [0.96, 0.66, 0], "material": "#33191a r0.5 m0.2", "solid": false}
     ]},
-    "subway_coats": {"merge": true, "boxes": [
+    "subway_coats": {"merge": true, "models": [{"scene": "res://art/models/basement_coat_black/basement_coat_black.gltf", "at": [0.17, 1.68, 0], "turn": [0, 90, 0]}, {"scene": "res://art/models/basement_top_hat_black/basement_top_hat_black.gltf", "at": [-0.15, 1.7, 0], "turn": [0, 0, 8], "scale": 0.85}], "boxes": [
       {"size": [0.48, 1.84, 0.48], "at": [0, 0, 0], "material": "subway_oak", "solid": false, "shape": "lathe", "points": [[0, 0], [0.24, 0], [0.22, 0.03], [0.04, 0.08], [0.025, 0.2], [0.025, 1.75], [0.04, 1.78], [0, 1.84]]},
       {"size": [0.32, 0.1, 0.01], "at": [0, 1.6, 0], "material": "brass", "radius": 0.01, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0.12, 0.02, 0], [0.16, 0.1, 0]], "sides": 8},
       {"size": [0.32, 0.1, 0.01], "at": [0, 1.6, 0], "material": "brass", "radius": 0.01, "solid": false, "shape": "tube", "points": [[0, 0, 0], [-0.12, 0.02, 0], [-0.16, 0.1, 0]], "sides": 8},
       {"size": [0.01, 0.1, 0.32], "at": [0, 1.6, 0], "material": "brass", "radius": 0.01, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.02, 0.12], [0, 0.1, 0.16]], "sides": 8},
       {"size": [0.01, 0.1, 0.32], "at": [0, 1.6, 0], "material": "brass", "radius": 0.01, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.02, -0.12], [0, 0.1, -0.16]], "sides": 8},
-      {"size": [0.34, 0.95, 0.2], "at": [0.16, 0.66, 0], "material": "#23262c r0.95", "radius": 0.08, "solid": false},
-      {"size": [0.24, 0.02, 0.24], "at": [-0.14, 1.72, 0], "material": "#1a1614 r0.5", "solid": false, "shape": "cylinder"},
-      {"size": [0.16, 0.11, 0.16], "at": [-0.14, 1.735, 0], "material": "#1a1614 r0.5", "solid": false, "shape": "cylinder"},
       {"size": [0.3, 1.7, 0.3], "at": [0, 0, 0], "material": "none"}
     ]},
     "subway_settee": {"merge": true, "seats": [{"at": [-0.35, 0.52, 0.05], "yaw": 0, "size": [0.66, 1.3, 0.55]}, {"at": [0.35, 0.52, 0.05], "yaw": 0, "size": [0.66, 1.3, 0.55]}], "boxes": [
@@ -2565,16 +2463,10 @@
       {"size": [1.6, 0.02, 0.5], "at": [0, 0.59, 0.1], "material": "#1c2a2a r0.05", "solid": false},
       {"size": [0.4, 1.3, 0.24], "at": [0, 0, -0.3], "material": "#6a6458 r0.8"}
     ]},
-    "subway_hay": {"merge": true, "boxes": [
-      {"size": [1, 0.4, 0.5], "at": [0, 0, 0], "material": "#a08a4c r1"},
-      {"size": [1, 0.4, 0.5], "at": [0.15, 0, 0.55], "material": "#96803f r1"},
-      {"size": [1, 0.4, 0.5], "at": [0.05, 0.4, 0.25], "material": "#a08a4c r1"},
-      {"size": [0.02, 0.41, 0.51], "at": [-0.3, 0, 0], "material": "#5d4a34 r0.9", "solid": false},
-      {"size": [0.02, 0.41, 0.51], "at": [0.3, 0, 0], "material": "#5d4a34 r0.9", "solid": false},
-      {"size": [0.02, 0.41, 0.51], "at": [-0.15, 0, 0.55], "material": "#5d4a34 r0.9", "solid": false},
-      {"size": [0.02, 0.41, 0.51], "at": [0.45, 0, 0.55], "material": "#5d4a34 r0.9", "solid": false},
-      {"size": [0.02, 0.41, 0.51], "at": [-0.25, 0.4, 0.25], "material": "#5d4a34 r0.9", "solid": false},
-      {"size": [0.02, 0.41, 0.51], "at": [0.35, 0.4, 0.25], "material": "#5d4a34 r0.9", "solid": false}
+    "subway_hay": {"merge": true, "models": [{"scene": "res://art/models/basement_straw_bale/basement_straw_bale.gltf", "at": [0, 0, 0], "scale": 1.05}, {"scene": "res://art/models/basement_straw_bale/basement_straw_bale.gltf", "at": [0.15, 0, 0.55], "turn": [0, 180, 0], "scale": 1.05}, {"scene": "res://art/models/basement_straw_bale/basement_straw_bale.gltf", "at": [0.05, 0.4, 0.25], "turn": [0, 3, 0], "scale": 1.05}], "boxes": [
+      {"size": [1, 0.4, 0.5], "at": [0, 0, 0], "material": "none"},
+      {"size": [1, 0.4, 0.5], "at": [0.15, 0, 0.55], "material": "none"},
+      {"size": [1, 0.4, 0.5], "at": [0.05, 0.4, 0.25], "material": "none"}
     ]},
     "subway_lamppost": {"merge": true, "boxes": [
       {"size": [0.36, 2.75, 0.36], "at": [0, 0, 0], "material": "#26382f r0.45", "solid": false, "shape": "lathe", "points": [[0, 0], [0.18, 0], [0.18, 0.1], [0.1, 0.3], [0.06, 0.5], [0.045, 2.6], [0.08, 2.65], [0.05, 2.75], [0, 2.75]]},
@@ -2602,10 +2494,7 @@
       {"size": [0.24, 0.09, 0.02], "at": [0.5, 1.5, 0.1], "material": "#0a0807 r1", "solid": false},
       {"size": [0.2, 0.05, 0.012], "at": [0.5, 1.52, 0.101], "material": "#ffb060 r0.5 g3", "solid": false}
     ]},
-    "subway_hat": {"merge": true, "boxes": [
-      {"size": [0.3, 0.012, 0.3], "at": [0, 0, 0], "material": "#1a1614 r0.5", "solid": false, "shape": "cylinder"},
-      {"size": [0.19, 0.12, 0.19], "at": [0, 0.01, 0], "material": "#1a1614 r0.5", "turn": [0, 0, 2], "solid": false, "shape": "cylinder"},
-      {"size": [0.194, 0.025, 0.194], "at": [0, 0.015, 0], "material": "#7a2018 r0.5", "solid": false, "shape": "cylinder"}
+    "subway_hat": {"models": [{"scene": "res://art/models/basement_top_hat_black/basement_top_hat_black.gltf", "at": [0, 0, 0]}], "boxes": [
     ]},
     "subway_hanger": {"merge": true, "boxes": [
       {"size": [2.8, 0.44, 0.05], "at": [0, -0.22, -0.026], "material": "#33191a r0.5 m0.2", "solid": false},

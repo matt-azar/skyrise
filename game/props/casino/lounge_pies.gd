@@ -35,7 +35,7 @@ func _process(delta: float) -> void:
 
 
 static func _slice(to: Node3D, kind: int) -> void:
-	CasinoLoungePlate._wedge(to, 0.115, 0.032, ["#a81c2a r0.3", "#f0c83a r0.35", "#4a1c4a r0.35"][kind], ["#d8a050 r0.85", "#fff4e0 r0.7", "#d8a050 r0.85"][kind])
+	CasinoLoungePlate.food(to, ["pie", "pie_lemon", "pie_berry"][kind], 0.035, 0.77)
 
 
 static func _give(player: Player) -> void:

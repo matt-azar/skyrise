@@ -2,26 +2,26 @@
   "$schema": "../schema/floor.schema.json",
   "id": "inferno_7",
   "underground": true,
-  "height": 7.0,
+  "height": 40,
   "rooms": [
-    {"id": "hall", "rect": [-18, -12, 18, 12], "floor": "#3c3a39 r0.95", "ceiling": "#1c1b1b r1.0"}
   ],
   "walls": [
-    {"id": "north", "from": [-18, -12], "to": [18, -12], "material": "#4a4745 r0.95"},
-    {"id": "south", "from": [-18, 12], "to": [18, 12], "material": "#4a4745 r0.95"},
-    {"id": "west", "from": [-18, -12], "to": [-18, 12], "material": "#4a4745 r0.95"},
-    {"id": "east", "from": [18, -12], "to": [18, 12], "material": "#4a4745 r0.95"}
   ],
   "props": [
-    {"id": "act", "kind": "finale_stand_in", "at": [0, 7], "yaw": 180},
-    {"id": "back", "kind": "finale_gate", "at": [-16.4, 0], "yaw": 90, "set": {"leads_to": -15}},
-    {"id": "on", "kind": "finale_gate", "at": [16.4, 0], "yaw": -90, "set": {"leads_to": -17}}
+    {"id": "ground", "kind": "finale_ground", "at": [0, 0]},
+    {"id": "scene", "kind": "b16_scene", "at": [0, 0]},
+    {"id": "back", "kind": "finale_gate", "at": [0, 60.4], "y": 18, "yaw": 180, "set": {"leads_to": -15, "stone": "#5c4a40"}},
+    {"id": "on", "kind": "finale_gate", "at": [-6, -66], "y": -128, "yaw": 180, "set": {"leads_to": -17, "stone": "#5c4a40"}},
+    {"id": "act", "kind": "b16_ledge", "at": [0, 0]},
+    {"id": "thorn", "kind": "b16_thorn", "at": [0, 0]},
+    {"id": "scree", "kind": "b16_scree", "at": [0, 0]},
+    {"id": "canto_12", "kind": "finale_canto", "at": [2.9, 57.6], "y": 18, "yaw": 205, "set": {"part": "inferno", "canto": 12}},
+    {"id": "canto_13", "kind": "finale_canto", "at": [-4.2, 9.6], "y": 0.1, "yaw": 140, "set": {"part": "inferno", "canto": 13}},
+    {"id": "canto_14", "kind": "finale_canto", "at": [-1.7, -12.4], "y": -0.3, "yaw": 110, "set": {"part": "inferno", "canto": 14}},
+    {"id": "canto_15", "kind": "finale_canto", "at": [-0.55, -24], "y": -0.33, "yaw": 90, "set": {"part": "inferno", "canto": 15}},
+    {"id": "canto_16", "kind": "finale_canto", "at": [-0.75, -47], "y": -0.33, "yaw": 90, "set": {"part": "inferno", "canto": 16}},
+    {"id": "canto_17", "kind": "finale_canto", "at": [-10.6, -69.6], "y": -128.05, "yaw": 150, "set": {"part": "inferno", "canto": 17}}
   ],
   "lights": [
-    {"id": "light_0", "at": [-10, -6], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#ff9a5c", "panel": false},
-    {"id": "light_1", "at": [10, -6], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#ff9a5c", "panel": false},
-    {"id": "light_2", "at": [-10, 7], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#ff9a5c", "panel": false},
-    {"id": "light_3", "at": [10, 7], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#ff9a5c", "panel": false},
-    {"id": "light_4", "at": [0, 8], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#ff9a5c", "panel": false}
   ]
 }

@@ -108,7 +108,10 @@ class Slabs:
             p = np.vstack([p[:1], q, p[-1:]])
         far = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
         at = np.linspace(0, far[-1], int(far[-1] / 0.3) + 1)
-        return np.column_stack([np.interp(at, far, p[:, 0]), np.interp(at, far, p[:, 1])])
+        q = np.column_stack([np.interp(at, far, p[:, 0]), np.interp(at, far, p[:, 1])])
+        for _ in range(7):
+            q[1:-1] = (q[:-2] + 2 * q[1:-1] + q[2:]) / 4
+        return q
 
     def cell(self, i):
         """The corners of a slab, in order round it."""
@@ -116,6 +119,23 @@ class Slabs:
         p = self.diagram.vertices[region]
         way = np.arctan2(*(p - p.mean(0)).T[::-1])
         return p[np.argsort(way)]
+
+    def edge(self, i, share=0.93, step=0.16):
+        """The outline of a slab as it is carved, with the bends of its cracks, a little within them."""
+        cell = self.seeds[i] + (self.cell(i) - self.seeds[i]) * share
+        points = []
+        for a, b in zip(cell, np.roll(cell, -1, axis=0)):
+            n = max(1, int(np.hypot(*(b - a)) / step))
+            points += [a + (b - a) * k / n for k in range(n)]
+        goal = np.array(points)
+        at = goal.copy()
+        for _ in range(12):
+            at = goal - (wander(at) - at)
+        return at
+
+    def shore(self):
+        """The cells of whole ground that border the break."""
+        return [self.cell(i) for i in np.flatnonzero(self.land) if any(not self.land[j] for j in self.near.get(i, {})) and -1 not in self.diagram.regions[self.diagram.point_region[i]]]
 
     def inside(self, i, xz):
         """How far points are outside slab i, up to the middle of its cracks. Negative inside."""

@@ -34,14 +34,10 @@ func _ready() -> void:
 	lever.cylinder(0.012, 0.09, Vector3(0, -0.02, 0.14), "#3a3a3a r0.8 m0.4")
 	lever.lathe([Vector2(0, 0), Vector2(0.02, 0.004), Vector2(0.034, 0.024), Vector2(0.036, 0.032), Vector2(0, 0.036)], Vector3(0, -0.09, 0.14), "#9b9c96 r0.4 m0.65")
 	part(lever.build(), Vector3.ZERO, _lever)
-	_half = part(Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.027, 0), Vector2(0.027, 0.006), Vector2(0.018, 0.026), Vector2(0, 0.032)]), Blocks.material("#c9a52e r0.6")), Vector3(0, 1.172, -0.24))
+	_half = pivot(Vector3(0, 1.172, -0.24))
+	part(Sculpted.mesh("pier_food_things", "lemon_half"), Vector3.ZERO, _half).rotation.x = PI
 	_half.hide()
 	# What can be picked: a lemon, a spoon, a jug and tongs
-	var lemon := BowlingAssembly.new()
-	lemon.ball(Vector3(0.062, 0.05, 0.062), Vector3(0, 0.0, 0), "#c9a52e r0.6")
-	lemon.cylinder(0.0265, 0.002, Vector3(0, 0.0245, 0), "#e8dda0 r0.6")
-	for i: int in 8:
-		lemon.box(Vector3(0.0016, 0.001, 0.022), Vector3(sin(TAU * i / 8.0) * 0.012, 0.0262, cos(TAU * i / 8.0) * 0.012), "#f3eccc r0.6", Vector3(0, 45.0 * i, 0))
 	var spoon := BowlingAssembly.new()
 	spoon.ball(Vector3(0.036, 0.012, 0.05), Vector3(0, -0.06, 0), PierFood.STEEL)
 	spoon.ball(Vector3(0.026, 0.014, 0.036), Vector3(0, -0.054, 0), "#ece6da r0.9")
@@ -54,9 +50,9 @@ func _ready() -> void:
 	for side: float in [-1.0, 1.0]:
 		tongs.tube([Vector3(side * 0.012, -0.05, 0), Vector3(side * 0.022, 0.0, 0.03), Vector3(0, 0.05, 0.09)], 0.003, PierFood.STEEL)
 	tongs.box(Vector3.ONE * 0.02, Vector3(0, -0.05, 0), "#dfeaea r0.1 a0.6")
-	for piece: Array in [[lemon, Vector3(-0.22, 0.996, -0.13)], [spoon, Vector3(0.24, 1.1, -0.16)], [jug, Vector3(0.24, 0.95, -0.46)], [tongs, Vector3(0.46, 1.15, -0.42)]]:
+	for piece: Array in [[Sculpted.mesh("pier_food_things", "lemon_half"), Vector3(-0.22, 1.02, -0.13)], [spoon.build(), Vector3(0.24, 1.1, -0.16)], [jug.build(), Vector3(0.24, 0.95, -0.46)], [tongs.build(), Vector3(0.46, 1.15, -0.42)]]:
 		var holder := pivot(piece[1] as Vector3)
-		part((piece[0] as BowlingAssembly).build(), Vector3.ZERO, holder)
+		part(piece[0] as Mesh, Vector3.ZERO, holder)
 		_tools.append(holder)
 		_homes.append(holder.position)
 	var bucket := BowlingAssembly.new() # Ice

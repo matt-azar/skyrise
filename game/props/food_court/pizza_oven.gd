@@ -1,7 +1,7 @@
 extends Prop
 ## Top a pizza on the board, slide it in the oven, and take it out in time.
 
-const TOPPINGS: Array[Array] = [["Sauce", "#b83018"], ["Cheese", "#f4dc90"], ["Pepperoni", "#a02818"], ["Mushroom", "#c8b49a"], ["Olives", "#1c1a1c"], ["Basil", "#3c8a30"]]
+const TOPPINGS: Array[Array] = [["Sauce", "Sauce"], ["Cheese", "Melted"], ["Pepperoni", "Pepperoni"], ["Mushroom", "Mushroom"], ["Olives", "Olive"], ["Basil", "Basil"]] # What each is called, and its piece of the model.
 const READY := 24.0
 const BURNT := 46.0
 
@@ -32,7 +32,7 @@ func _start() -> void:
 	_pizza = Held.new(&"pizza", "Raw pizza", Vector3(0.32, 0.04, 0.32))
 	_pizza.pose = Transform3D(Basis(Vector3.RIGHT, 0.1), Vector3(0, -0.34, -0.5))
 	_pizza.data = {"toppings": [], "cooked": 0.0, "slices": 8}
-	lathe([Vector2(0, 0), Vector2(0.14, 0), Vector2(0.155, 0.006), Vector2(0.155, 0.016), Vector2(0.142, 0.022), Vector2(0.13, 0.012), Vector2(0, 0.01)], Vector3.ZERO, "#f0e0b8 r0.9", _pizza).name = "Dough"
+	part(FoodCourt.piece("Dough"), Vector3.ZERO, _pizza).name = "Dough"
 	_pizza.position = Vector3(-0.85, 0.925, 0.05)
 	add_child(_pizza)
 	sound("splat", _pizza.position, -8.0)
@@ -44,20 +44,15 @@ func _on_pressed(event: InputEvent) -> void:
 		return
 	_pizza.data.toppings.append(which)
 	sound("splat", _pizza.position, -14.0, 1.4)
-	var tint := String(TOPPINGS[which][1])
-	var height := 0.011 + 0.002 * (_pizza.data.toppings as Array).size()
+	var height := 0.0085 + 0.0016 * (_pizza.data.toppings as Array).size()
 	if which <= 1:
-		cylinder(0.133 - which * 0.004, 0.003, Vector3(0, height, 0), tint + " r0.4", _pizza)
+		part(FoodCourt.piece(TOPPINGS[which][1]), Vector3(0, height, 0), _pizza)
 		return
 	var count: int = [0, 0, 13, 18, 26, 9][which]
 	for i: int in count:
 		var way := i * 2.4 + which
-		var at := Vector3(cos(way), 0, sin(way)) * sqrt((i + 0.5) / count) * 0.118 + Vector3.UP * (height + 0.002)
-		match which:
-			2: cylinder(0.016, 0.004, at, tint + " r0.35", _pizza)
-			3: part(Shapes.sphere(Vector3(0.026, 0.006, 0.018), Blocks.material(tint), 8), at, _pizza).rotation.y = way
-			4: cylinder(0.006, 0.005, at, tint + " r0.25", _pizza)
-			5: part(Shapes.sphere(Vector3(0.03, 0.004, 0.016), Blocks.material(tint), 8), at, _pizza).rotation.y = way * 2.0
+		var at := Vector3(cos(way), 0, sin(way)) * sqrt((i + 0.5) / count) * 0.115 + Vector3.UP * (height + 0.0025)
+		part(FoodCourt.piece(TOPPINGS[which][1]), at, _pizza).rotation = Vector3(0.09 * sin(i * 5.0), way * 2.0, 0.09 * cos(i * 3.0))
 
 
 func _stop() -> void:
@@ -117,8 +112,9 @@ func _process(delta: float) -> void:
 	_cooked += delta
 	_oven.prompt = "Take the pizza out" if _cooked < BURNT else "Take the burnt pizza out"
 	var dough := _inside.get_node(^"Dough") as MeshInstance3D
-	var brown := Color("f0e0b8").lerp(Color("c88038"), clampf(_cooked / READY, 0, 1)).lerp(Color("181210"), clampf((_cooked - READY) / (BURNT - READY), 0, 1))
+	var brown := Color("ffffff").lerp(Color("dc9a58"), clampf(_cooked / READY, 0, 1)).lerp(Color("181210"), clampf((_cooked - READY) / (BURNT - READY), 0, 1))
 	var crust := StandardMaterial3D.new()
+	crust.vertex_color_use_as_albedo = true
 	crust.albedo_color = brown
 	crust.roughness = 0.8
 	dough.material_override = crust

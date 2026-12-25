@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 7e0532a2f218b8176ad467dc87a81ad5 as 7186c763d72abb47b12dd7cc8b3521c8
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b18_tears.gd" id="ext_1"]
+
+[node name="B18Tears" type="StaticBody3D" unique_id=43894878]
+script = ExtResource("ext_1")

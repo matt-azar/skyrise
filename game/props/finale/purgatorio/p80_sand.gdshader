@@ -9,7 +9,6 @@ uniform sampler2D waves : repeat_enable, filter_linear_mipmap_anisotropic;
 uniform vec4 tint : source_color = vec4(1.0);
 uniform float meters = 2.0;
 uniform float depth = 0.5;
-uniform float bright = 1.0;
 uniform float wash = 1.0; // Meters a sheet of water runs up.
 
 varying vec3 at;
@@ -44,7 +43,7 @@ void fragment() {
 	vec2 ribs = vec2(sin(dot(p, vec2(3.1, 5.6)) * 3.0 + swell(p * 0.3) * 9.0), 0.0) * 0.05 * smoothstep(0.5, 4.0, inland) * (1.0 - pool);
 	vec3 grit = texture(rock_color, p / meters).rgb;
 	vec3 wide = texture(rock_color, p.yx / meters * 0.17 + 0.4).rgb;
-	vec3 color = grit * mix(vec3(0.75), vec3(1.3), wide.g) * tint.rgb * bright;
+	vec3 color = grit * mix(vec3(0.75), vec3(1.3), wide.g) * tint.rgb;
 	color *= mix(1.0, 0.42, wet);
 	vec2 bump = (texture(rock_normal, p / meters).xy * 2.0 - 1.0) * depth * mix(1.0, 0.12, wet) * (1.0 - film) * (1.0 - pool);
 	vec3 base = normalize(NORMAL * mat3(VIEW_MATRIX));

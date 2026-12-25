@@ -4,12 +4,12 @@
 			"model": "p81",
 			"rock": "deep_rock",
 			"second": "reststop_grass",
-			"second_tint": "#7d8a78",
+			"second_tint": "#59645a",
 			"second_meters": 2.2,
 			"second_depth": 0.4,
 			"meters": 3.4,
 			"depth": 0.9,
-			"bright": 1.25,
+			"bright": 1.0,
 			"shine": 0.05,
 			"shader": "res://game/props/finale/purgatorio/p81_stone.gdshader"
 		},
@@ -17,12 +17,12 @@
 			"model": "p81_low",
 			"rock": "deep_rock",
 			"second": "reststop_grass",
-			"second_tint": "#7d8a78",
+			"second_tint": "#59645a",
 			"second_meters": 2.2,
 			"second_depth": 0.4,
 			"meters": 3.4,
 			"depth": 0.9,
-			"bright": 1.25,
+			"bright": 1.0,
 			"shine": 0.05,
 			"shader": "res://game/props/finale/purgatorio/p81_stone.gdshader"
 		},
@@ -30,34 +30,34 @@
 			"model": "p81_far",
 			"rock": "deep_rock",
 			"second": "reststop_grass",
-			"second_tint": "#7d8a78",
+			"second_tint": "#59645a",
 			"second_meters": 7,
 			"second_depth": 0.4,
 			"meters": 9,
-			"depth": 0.9,
-			"bright": 1.25,
+			"depth": 0.7,
+			"bright": 1.0,
 			"shine": 0.05,
 			"shader": "res://game/props/finale/purgatorio/p81_stone.gdshader"
 		}
 	],
 	"above": [
-		"#c3cddf",
-		0.95
+		"#aebbd0",
+		0.62
 	],
 	"below": [
 		"#7f879c",
-		0.45
+		0.3
 	],
 	"air": "#c4ccd8",
 	"glow": 0.6,
 	"exposure": 1.0,
 	"heavens": {
 		"sea": -60,
-		"high": "#8f9cb2",
-		"middle": "#aeb8c8",
-		"low": "#d3d9e0",
-		"band": "#f2e6d8",
-		"band_bright": 0.12,
+		"high": "#66758d",
+		"middle": "#97a4b7",
+		"low": "#ccd3db",
+		"band": "#fff3e0",
+		"band_bright": 0.42,
 		"band_high": 0.22,
 		"bright": 0.92,
 		"sun_way": [
@@ -66,16 +66,16 @@
 			-0.62
 		],
 		"sun_color": "#fff4e4",
-		"sun_bright": 0.35,
-		"cirrus": 1.0,
-		"heaps": 0.35,
-		"heaps_high": 0.09,
-		"cloud_light": "#d9dee6",
-		"cloud_shade": "#8c97aa",
+		"sun_bright": 0.8,
+		"cirrus": 0.8,
+		"heaps": 0.55,
+		"heaps_high": 0.1,
+		"cloud_light": "#e8ebef",
+		"cloud_shade": "#76849b",
 		"drift": 1.5,
 		"water": "#33475a",
 		"steep": 0.8,
-		"glitter": 0.55,
+		"glitter": 1.6,
 		"haze": 0.00045
 	},
 	"heavens_after": {
@@ -115,8 +115,8 @@
 			0.5
 		],
 		"above": [
-			"#9fc0ea",
-			0.85
+			"#8fb2e4",
+			0.66
 		],
 		"below": [
 			"#c79a80",
@@ -131,8 +131,8 @@
 			0.42,
 			-0.62
 		],
-		"color": "#e9edf4",
-		"energy": 1.05
+		"color": "#f3f2ee",
+		"energy": 1.7
 	},
 	"key_b": {
 		"sun": true,
@@ -142,7 +142,7 @@
 			0.75
 		],
 		"color": "#aab6cc",
-		"energy": 0.55
+		"energy": 0.4
 	},
 	"fog": {
 		"color": "#c4ccd8",

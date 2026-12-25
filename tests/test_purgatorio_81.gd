@@ -32,10 +32,11 @@ func test_purgatorio_envy_crossing() -> void:
 	Input.action_press(&"forward")
 	Input.action_press(&"sprint")
 	var on_the_way := func() -> bool:
-		var to := place.focus() - game.player.global_position
+		var to := place.ahead(6) - game.player.global_position
 		game.player.yaw = atan2(-to.x, -to.z)
 		return place.player_at().z < -34.0
 	await wait_until(on_the_way, 90.0, "the far side")
+	check(place.player_at().z < -34.0, "the player got no further than %s, on slab %d" % [place.player_at(), place.slab_under(place.player_at())])
 	Input.action_release(&"forward")
 	Input.action_release(&"sprint")
 	check(not place.is_carried(), "the thread led over a slab that doesn't hold")

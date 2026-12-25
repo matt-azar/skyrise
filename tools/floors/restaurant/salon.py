@@ -87,14 +87,7 @@ def candelabrum():
 def epergne():
     """Fruit in a gilt lily."""
     parts = [lathe([[0, 0], [0.08, 0], [0.085, 0.01], [0.03, 0.03], [0.018, 0.07], [0.03, 0.1], [0.11, 0.13], [0.17, 0.165], [0.168, 0.172], [0.1, 0.14], [0, 0.125]], 0, 0, 0, GILT, sides=20)]
-    for k in range(5):
-        t = math.tau * k / 5
-        parts.append(sph(0.075, 0.07, 0.075, 0.075 * math.cos(t), 0.14, 0.075 * math.sin(t), ("#c9673a r0.5", "#a83a34 r0.35", "#c98a3e r0.5", "#7d8f3c r0.4", "#a83a34 r0.35")[k], sides=12))
-    parts.append(sph(0.08, 0.075, 0.08, 0, 0.19, 0, "#c9673a r0.5", sides=12))
-    for k in range(26): # Grapes that hang over the edge.
-        t, low = 0.6 + (k * 2.4) % 1.0 * 0.35, k / 26
-        parts.append(sph(0.021, 0.022, 0.021, (0.12 + 0.05 * math.sin(k * 1.7)) * math.cos(t) + 0.02 * math.sin(k * 2.1), 0.2 - 0.15 * low, (0.13 + 0.05 * math.sin(k * 1.7)) * math.sin(t) + 0.02 * math.cos(k * 3.1), "#3a2348 r0.3", sides=7))
-    return prop(parts, merge=True, lods=True)
+    return prop(parts, merge=True, lods=True, models=[model("food_fruit", 0, 0.135, 0)])
 
 
 def mirror():

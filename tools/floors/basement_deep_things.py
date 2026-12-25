@@ -21,10 +21,9 @@ def define(g):
     add("deep_stove", [hit(.6, .86, .6, 0, 0, 0), cyl(.13, 2.2, 0, .8, -.18, IRON), b(.8, .05, .8, 0, 0, 0, STONE)], [model("barrel_stove", 0, .04)])
     add("deep_desk", [s(1.5, .05, .7, 0, .72, 0, WOOD), s(.06, .72, .6, -.68, 0, 0, WOOD), s(.06, .72, .6, .68, 0, 0, WOOD), b(1.3, .14, .03, 0, .58, .3, WOOD), b(.4, .02, .02, 0, .64, .32, "#7d6a45 r0.38 m0.7"),
         lathe([[0, 0], [.03, 0], [.035, .04], [.015, .05], [.015, .06]], .55, .77, -.15, "#1a2430 r0.2", 12), b(.2, .03, .27, -.52, .77, -.1, "#5a2a22 r0.7"), b(.19, .025, .26, -.51, .8, -.1, "#2f4a3c r0.7", turn=[0, 12, 0])], merge=True)
-    add("deep_bed", [s(.95, .34, 2.0, 0, 0, 0, WOOD), b(.9, .12, 1.94, 0, .34, 0, "#8d8570 r0.98", .04), b(.92, .05, 1.3, 0, .45, .3, "#4a2f2a r0.98", .02), b(.6, .1, .36, 0, .45, -.74, "#b9b09a r0.98", .045), s(.95, .8, .06, 0, 0, -1.0, WOOD)], merge=True, seats=[seat(.1, .5, .2, 90, 1.6)])
+    add("deep_bed", [s(.95, .34, 2.0, 0, 0, 0, WOOD), s(.95, .8, .06, 0, 0, -1.0, WOOD)], [thing("bedding_rust", 0, .34, .02, -90)], merge=True, seats=[seat(.1, .5, .2, 90, 1.6)])
     add("deep_rug", [b(2.0, .012, 1.4, 0, 0, 0, "#5a2c26 r1"), b(1.7, .014, 1.1, 0, 0, 0, "#79523a r1"), b(1.4, .016, .8, 0, 0, 0, "#3a3f3a r1")], merge=True)
-    add("deep_oilskins", [b(1.2, .1, .03, 0, 0, .015, WOOD), *[tube([[x, .04, .03], [x, .02, .1], [x, .06, .12]], .008, IRON, sides=5) for x in (-.45, -.15, .15, .45)],
-        lathe([[.2, 0], [.17, .5], [.13, .85], [.04, .98]], -.45, -1.0, .14, "#5b4a22 r0.45", 10), lathe([[.18, 0], [.15, .5], [.12, .8], [.04, .92]], .15, -.94, .14, "#23282a r0.5", 10), lathe([[.17, 0], [.09, .07], [.08, .13], [0, .14]], .45, -.12, .13, "#5b4a22 r0.45", 12)], merge=True)
+    add("deep_oilskins", [b(1.2, .1, .03, 0, 0, .015, WOOD), *[tube([[x, .04, .03], [x, .02, .1], [x, .06, .12]], .008, IRON, sides=5) for x in (-.45, -.15, .15, .45)]], [thing("flat_cap_brown", .45, -.07, .1, turn=[-20, 0, 0]), thing("coat_olive", -.45, .05, .1), thing("coat_black", .15, .05, .1)], merge=True)
     add("deep_rope", [tube([[math.cos(math.tau * i / 14) * (.26 - (i // 14) * .02), .025 + (i // 14) * .045, math.sin(math.tau * i / 14) * (.26 - (i // 14) * .02)] for i in range(71)], .022, "#7d6a48 r0.95", sides=6)], merge=True)
     add("deep_oars", [b(2.6, .06, .05, 0, .5, .03, WOOD), b(2.6, .06, .05, 0, 0, .03, WOOD), *[tube([[-1.4, .2 + i * .14, .1], [1.0, .24 + i * .14, .1]], .02, WOOD, sides=8) for i in range(3)], *[b(.55, .13, .015, 1.25, .18 + i * .14, .1, WOOD) for i in range(3)]], merge=True)
     add("deep_workbench", [s(2.2, .09, .75, 0, .78, 0, WOOD), *[s(.1, .78, .1, x, 0, z, WOOD) for x in (-1, 1) for z in (-.3, .3)], b(1.9, .04, .6, 0, .22, 0, WOOD), b(.5, .06, .09, -.6, .87, .1, "#5a4028 r0.7", turn=[0, 20, 0]), cyl(.05, .3, .2, .87, -.1, "#8a6a40 r0.8", turn=[0, 0, 90]), b(.1, .12, .12, .36, .84, -.1, "#6a4a2c r0.8"),
@@ -32,7 +31,7 @@ def define(g):
     add("deep_truss", [b(17, .22, .2, 0, 3.7, 0, WOOD), b(.2, 1.0, .2, 0, 3.7, 0, WOOD), b(6.2, .16, .16, -4.2, 4.0, 0, WOOD, turn=[0, 0, 12]), b(6.2, .16, .16, 4.2, 4.0, 0, WOOD, turn=[0, 0, -12])], merge=True)
     add("deep_oil_shelf", [*[s(2.4, .04, .42, 0, .35 + i * .55, 0, WOOD) for i in range(4)], *[b(.06, 2.1, .42, x, 0, 0, WOOD) for x in (-1.2, 0, 1.2)],
         *[lathe([[0, 0], [.07, 0], [.09, .05], [.07, .1], [.04, .12], [.055, .2], [.035, .32], [.03, .32]], -1.0 + i * .27, .39 + r * .55, 0, "#7d6a45 r0.38 m0.7" if (i + r) % 3 else "#3a4a44 r0.4 m0.5", 10) for r in range(3) for i in range(8) if (i * 5 + r * 3) % 7 != 0 and i != 4]], merge=True)
-    add("deep_cask", [cyl(.5, 1.0, 0, .3, 0, WOOD, turn=[90, 0, 0]), *[cyl(.52, .05, 0, .775, z, IRON, turn=[90, 0, 0]) for z in (-.38, -.15, .15, .38)], s(.6, .3, .12, 0, 0, -.3, WOOD), s(.6, .3, .12, 0, 0, .3, WOOD), tube([[0, .42, .5], [0, .42, .6], [0, .36, .6]], .016, "#7d6a45 r0.38 m0.7"), hit(.55, .8, 1.0, 0, 0, 0)], merge=True)
+    add("deep_cask", [s(.6, .3, .12, 0, 0, -.3, WOOD), s(.6, .3, .12, 0, 0, .3, WOOD), tube([[0, .42, .5], [0, .42, .6], [0, .36, .6]], .016, "#7d6a45 r0.38 m0.7"), hit(.55, .8, 1.0, 0, 0, 0)], [thing("barrel_oak", 0, .6, -.46, 0, 1.1, turn=[90, 0, 0])], merge=True)
     # Fallen vault: broken stone and brick from wall to wall.
     chunk = lambda i, w, d, h: (((i * 73) % 100 / 100 - .5) * w, ((i * 37) % 100 / 100 - .5) * d, h)
     rubble = []
@@ -41,7 +40,7 @@ def define(g):
         rubble.append({**b(r * 1.5, r * .8, r, x, max(0, top * ((i * 17) % 10 / 10) - .15), z, "deep_brick" if i % 3 else STONE), "turn": [i * 31 % 60 - 30, i * 67 % 360, i * 43 % 60 - 30]})
     rubble += [{**b(.24, .11, .36, *(lambda c: (c[0], .02 + (i % 4) * .05, c[1] + .4))(chunk(i + 90, 5.4, 4.2, 0)), "deep_brick"), "turn": [0, i * 53 % 180, i * 7 % 20]} for i in range(44)]
     add("deep_rubble", rubble + [hit(4.6, 1.9, 1.8, 0, 0, -.6), hit(4.0, .8, 1.0, 0, 0, .8), b(.22, .22, 3.0, .6, 1.1, .2, WOOD, turn=[35, 20, 0]), b(.2, .2, 2.6, -1.2, .8, .3, WOOD, turn=[-28, -30, 10])], merge=True)
-    add("deep_boulders", [{**sph(1.3, .8, 1.0, 0, -.1, 0, ROCK, 7), "turn": [5, 20, 8]}, {**sph(.8, .6, .9, .8, -.1, .3, ROCK, 6), "turn": [0, 80, 14]}, {**sph(.5, .35, .5, -.7, -.05, .5, ROCK, 6)}, hit(1.2, .6, .9, 0, 0, 0)], merge=True)
+    add("deep_boulders", [hit(1.2, .6, .9, 0, 0, 0)], [thing("boulders")], merge=True)
     # Lying on the bed of the canals
     add("deep_sunk_wheel", [tube([[math.cos(a) * .55, .05 + .04 * math.sin(a), math.sin(a) * .55] for a in [math.tau * i / 24 for i in range(25)]], .035, WOOD), *[b(1.05, .04, .05, 0, .04, 0, WOOD, turn=[0, i * 30, 0]) for i in range(6)], cyl(.18, .14, 0, 0, 0, WOOD)], merge=True)
     add("deep_sunk_anchor", [b(.09, .09, 1.5, 0, .1, 0, IRON), tube([[-.5, .1, .45], [-.32, .1, .7], [0, .1, .78], [.32, .1, .7], [.5, .1, .45]], .05, IRON), b(.8, .07, .07, 0, .12, -.55, IRON), tube([[math.cos(a) * .12, .1, -.85 + math.sin(a) * .12] for a in [math.tau * i / 12 for i in range(13)]], .02, IRON)], merge=True)
@@ -63,7 +62,7 @@ def define(g):
     plate = lambda x, z, c="#cdc8ba r0.3": lathe([[0, 0], [.07, .005], [.12, .022], [.12, .028], [.07, .012], [0, .008]], x, .77, z, c, 16)
     cup = lambda x, z: lathe([[0, 0], [.03, 0], [.042, .07], [.037, .07], [.027, .008], [0, .008]], x, .77, z, "#b9b7a6 r0.3", 14)
     add("deep_table_laid", [s(1.7, .05, .95, 0, .72, 0, WOOD), *[s(.08, .72, .08, x, 0, z, WOOD) for x in (-.75, .75) for z in (-.38, .38)], b(1.5, .1, .03, 0, .62, .4, WOOD), plate(-.4, .2), plate(.4, -.2), cup(-.15, .28), cup(.15, -.28), cup(.62, .25), lathe([[0, 0], [.09, 0], [.1, .08], [.06, .15], [.02, .17], [.02, .19]], 0, .77, 0, "#2f4550 r0.25", 16),
-        b(.26, .1, .13, -.62, .77, -.2, "#8a5a34 r0.95", .04), b(.4, .02, .2, -.62, .765, -.2, WOOD)], merge=True)
+        ], [thing("loaf", -.62, .77, -.2, 12)], merge=True)
     add("deep_dresser", [s(1.6, .85, .48, 0, 0, 0, WOOD), b(1.66, .04, .52, 0, .85, 0, WOOD), s(1.6, 1.15, .04, 0, .89, -.2, WOOD), *[b(1.56, .03, .24, 0, .89 + h, -.08, WOOD) for h in (.38, .74, 1.1)], *[b(.04, 1.15, .26, x, .89, -.08, WOOD) for x in (-.78, .78)],
         *[b(.48, .7, .02, x, .08, .245, "deep_wood") for x in (-.52, 0, .52)], *[sph(.02, .02, .02, x + .18, .45, .27, IRON, 8) for x in (-.52, 0, .52)],
         *[lathe([[0, 0], [.07, .004], [.12, .02], [.12, .026], [0, .008]], -.6 + i * .24, 1.42 + r * .36, -.13, "#cdc8ba r0.3" if i != 3 or r else "#4a6a78 r0.3", 16, turn=[76, 0, 0]) for r in range(2) for i in range(6)], *[lathe([[0, 0], [.03, 0], [.042, .07], [.037, .07], [0, .01]], -.5 + i * .2, .89, .05, "#b9b7a6 r0.3", 12) for i in range(3)],
@@ -72,7 +71,7 @@ def define(g):
     pipe = [cyl(.42, 4.0, 0, .62 - 2.0, 0, IRON, turn=[0, 0, 90]), cyl(.56, .07, -1.96, .62 - .035, 0, IRON, turn=[0, 0, 90]), cyl(.56, .07, 1.96, .62 - .035, 0, IRON, turn=[0, 0, 90]), s(.3, .42, .6, -1.2, 0, 0, STONE), s(.3, .42, .6, 1.2, 0, 0, STONE), *[{**cyl(.03, .16, x, .62 + math.sin(a) * .245 - .08, math.cos(a) * .245, "#6d6f68 r0.4 m0.7"), "turn": [0, 0, 90]} for x in (-1.96, 1.96) for a in [math.tau * i / 8 for i in range(8)]]]
     add("deep_main_pipe", pipe, merge=True)
     add("deep_pipe_bend", [cyl(.42, 3.2, 0, 0, 0, IRON), cyl(.56, .08, 0, .9, 0, IRON), cyl(.56, .08, 0, 2.4, 0, IRON), sph(.44, .44, .44, 0, .4, 0, IRON, 16), {**cyl(.42, .8, 0, .22, 0, IRON), "turn": [0, 0, 90]}, cyl(.62, .1, 0, 0, 0, STONE)], merge=True)
-    add("deep_coal_heap", [s(.12, 1.0, 2.4, -1.3, 0, 0, WOOD), s(.12, 1.0, 2.4, 1.3, 0, 0, WOOD), s(2.6, 1.0, .12, 0, 0, -1.2, WOOD), *[{**b(.3 + (i * 7 % 5) * .07, .24, .3, ((i * 61) % 100 / 100 - .5) * 2.2, max(0, .8 * (1 - ((i * 37) % 100 / 100)) * ((i * 23 % 10) / 10)), ((i * 37) % 100 / 100 - .45) * 2.2, "#121314 r0.42"), "turn": [i * 41 % 60, i * 77 % 360, i * 19 % 60]} for i in range(70)], hit(2.4, .7, 1.4, 0, 0, -.5)], merge=True)
+    add("deep_coal_heap", [s(.12, 1.0, 2.4, -1.3, 0, 0, WOOD), s(.12, 1.0, 2.4, 1.3, 0, 0, WOOD), s(2.6, 1.0, .12, 0, 0, -1.2, WOOD), hit(2.4, .7, 1.4, 0, 0, -.5)], [thing("coal_heap")], merge=True)
     # A boat only just begun: a keel and ribs on blocks.
     ribs = [b(3.6, .12, .09, 0, .45, 0, WOOD), *[s(.3, .45, .3, x, 0, 0, WOOD) for x in (-1.3, 0, 1.3)]]
     for i in range(9):

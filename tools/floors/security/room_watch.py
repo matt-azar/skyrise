@@ -53,10 +53,7 @@ PROPS["sec_watch_alarm"]=prop([lathe([[0,0],[.055,0],[.06,.008],[.06,.045],[.055
 # Coat hooks: a raincoat, a cap, boots, a flashlight.
 q=[b(1.3,.12,.025,0,1.66,.014,OAK,.006)]
 for i in range(5): q.append(tube([[0,0,.02],[0,-.02+.02,.06],[0,.04,.075]],.007,BR,x=-.5+i*.25,y=1.69,z=0))
-q+=[b(.4,.9,.12,-.38,.74,.09,"#8f8248 r0.7",.05),b(.13,.72,.1,-.6,.86,.08,"#877a42 r0.7",.045,turn=[0,0,-5]),b(.13,.72,.1,-.16,.86,.08,"#877a42 r0.7",.045,turn=[0,0,5]),b(.24,.1,.13,-.38,1.6,.09,"#7a6e3a r0.7",.04),b(.012,.8,.004,-.38,.78,.152,"#5f562d r0.8"),
-   lathe([[0,0],[.1,0],[.115,.045],[.1,.068],[0,.07]],.25,1.66,.13,"#26332f r0.7"),b(.18,.012,.08,.25,1.655,.245,BLACK,.005,turn=[14,0,0])]
-for x in (-.5,-.36): q+=[b(.1,.3,.12,x,0,.12,"#1b1e1d r0.35",.03),b(.1,.09,.26,x,0,.18,"#1b1e1d r0.35",.035)]
-PROPS["sec_watch_coats"]=prop(q,script="security/watch/coats")
+PROPS["sec_watch_coats"]=prop(q,[model("basement_coat_olive",-.38,1.72,.075),model("basement_guard_cap_green",.25,1.66,.13),model("basement_boots_black",-.43,0,.16)],script="security/watch/coats")
 PROPS["sec_watch_rug"]=prop([b(3.0,.01,2.1,0,0,0,"#3d5a4e r0.98",.004),b(2.8,.01,1.9,0,.002,0,"#8a7a55 r0.98",.004),b(2.6,.01,1.7,0,.004,0,"#4a3a30 r0.98",.004)])
 
 PROPS["sec_watch_cards"]=prop([b(.063,.018,.09,.1,0,0,"#6f2d22 r0.5",.002)],script="security/watch/cards")

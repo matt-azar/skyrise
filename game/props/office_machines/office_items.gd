@@ -5,6 +5,7 @@ class_name OfficeItems
 const DATA := "res://data/office_machines.json"
 const NOTEPADS := "res://art/models/office_notepads/office_notepads.gltf"
 const STATIONERY := "res://art/models/stationery_supplies/stationery_supplies.gltf"
+const FINDS := "res://art/models/office_finds/office_finds.gltf"
 const ANSWERS: Array[String] = [
 	"Yes.", "No.", "Probably.", "Not this week.", "Ask again later.", "It looks good.", "It is too early to tell.", "Not likely.",
 ]
@@ -146,14 +147,10 @@ static func _shape(id: String, held: Held) -> void:
 	match id:
 		"stapler":
 			held.size = Vector3(0.045, 0.06, 0.15)
-			_put(held, Blocks.rounded_mesh(Vector3(0.04, 0.012, 0.15), 0.005, "plastic_black"), 0, 0.006, 0)
-			_put(held, Blocks.rounded_mesh(Vector3(0.032, 0.022, 0.145), 0.01, "#d98a2b r0.35"), 0, 0.042, 0).rotation.x = -0.1
-			_put(held, Blocks.box_mesh(Vector3(0.02, 0.01, 0.13), "chrome"), 0, 0.028, 0).rotation.x = -0.08
+			add(held, model(FINDS, "Stapler"))
 		"snow_globe":
 			held.size = Vector3(0.09, 0.11, 0.09)
-			_put(held, Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.042, 0), Vector2(0.038, 0.025), Vector2(0, 0.025)]), Blocks.material("#4a2f1e r0.4")), 0, 0, 0)
-			_put(held, Blocks.box_mesh(Vector3(0.014, 0.045, 0.014), "#3a4650 r0.4"), 0, 0.047, 0)
-			_put(held, Blocks.box_mesh(Vector3(0.004, 0.012, 0.004), "neon_amber"), 0, 0.075, 0)
+			add(held, model(FINDS, "SnowGlobe"))
 			_put(held, Shapes.sphere(Vector3.ONE * 0.08, Blocks.material("#dcecf4 r0.02 a0.18")), 0, 0.062, 0)
 			var snow := Node3D.new()
 			held.add_child(snow)
@@ -171,42 +168,25 @@ static func _shape(id: String, held: Held) -> void:
 				Captions.say(player, "A small Skyrise in the snow.")
 		"rubber_band_ball":
 			held.size = Vector3(0.08, 0.08, 0.08)
-			_put(held, Shapes.sphere(Vector3.ONE * 0.072, Blocks.material("#b98a55 r0.8")), 0, 0.038, 0)
-			for i: int in 9:
-				var band := TorusMesh.new()
-				band.inner_radius = 0.0335
-				band.outer_radius = 0.0385
-				band.rings = 20
-				band.ring_segments = 6
-				band.material = Blocks.material(["#c25b3a r0.7", "#3d5c86 r0.7", "#d9a441 r0.7"][i % 3])
-				_put(held, band, 0, 0.038, 0).rotation = Vector3(i * 0.7, i * 1.1, i * 0.4)
+			add(held, model(FINDS, "RubberBands"))
 		"mitten":
 			held.size = Vector3(0.09, 0.03, 0.13)
-			_put(held, Blocks.rounded_mesh(Vector3(0.065, 0.022, 0.085), 0.011, "#a8432f r0.95"), 0, 0.012, -0.02)
-			_put(held, Blocks.rounded_mesh(Vector3(0.022, 0.018, 0.045), 0.009, "#a8432f r0.95"), 0.04, 0.011, 0.0).rotation.y = -0.5
-			_put(held, Blocks.rounded_mesh(Vector3(0.056, 0.026, 0.032), 0.01, "#e8dfcf r0.95"), 0, 0.013, 0.036)
+			add(held, model(FINDS, "Mitten"))
 		"mints":
 			held.size = Vector3(0.08, 0.025, 0.055)
 			_put(held, Blocks.rounded_mesh(Vector3(0.078, 0.02, 0.052), 0.008, "#d8dcd6 r0.3 m0.6"), 0, 0.01, 0)
 			_put(held, Blocks.box_mesh(Vector3(0.05, 0.001, 0.026), "#28415e r0.4"), 0, 0.0206, 0)
 		"harmonica":
 			held.size = Vector3(0.11, 0.03, 0.03)
-			_put(held, Blocks.rounded_mesh(Vector3(0.1, 0.008, 0.026), 0.003, "chrome"), 0, 0.021, 0)
-			_put(held, Blocks.box_mesh(Vector3(0.1, 0.009, 0.024), "#6a3a24 r0.6"), 0, 0.0125, 0)
-			_put(held, Blocks.rounded_mesh(Vector3(0.1, 0.008, 0.026), 0.003, "chrome"), 0, 0.004, 0)
-			for i: int in 10:
-				_put(held, Blocks.box_mesh(Vector3(0.005, 0.005, 0.001), "#101010 r0.9"), -0.04 + i * 0.0089, 0.0125, 0.0122)
+			add(held, model(FINDS, "Harmonica"))
 		"flashlight":
 			held.size = Vector3(0.04, 0.04, 0.16)
 			held.pose = Transform3D(Basis.IDENTITY, Vector3(0.2, -0.22, -0.45))
-			var tube := _put(held, Blocks.cylinder_mesh(Vector3(0.026, 0.12, 0.026), "#c98a2c r0.35"), 0, 0.018, 0.02)
-			tube.rotation.x = PI / 2.0
-			var head := _put(held, Blocks.cylinder_mesh(Vector3(0.038, 0.035, 0.038), "plastic_black"), 0, 0.018, -0.055)
-			head.rotation.x = PI / 2.0
-			var lens := _put(held, Blocks.cylinder_mesh(Vector3(0.032, 0.002, 0.032), "#d8d8d0 r0.1"), 0, 0.018, -0.0735)
+			add(held, model(FINDS, "Flashlight"))
+			var lens := _put(held, Blocks.cylinder_mesh(Vector3(0.034, 0.002, 0.034), "#d8d8d0 r0.1"), 0, 0.0205, -0.0655)
 			lens.rotation.x = PI / 2.0
 			var beam := SpotLight3D.new()
-			beam.position = Vector3(0, 0.018, -0.09)
+			beam.position = Vector3(0, 0.0205, -0.09)
 			beam.light_color = Color(1, 0.93, 0.78)
 			beam.light_energy = 5.0
 			beam.spot_range = 14.0
@@ -222,10 +202,7 @@ static func _shape(id: String, held: Held) -> void:
 				Hands.of(player).describe()
 		"room_key":
 			held.size = Vector3(0.05, 0.015, 0.11)
-			_put(held, Blocks.rounded_mesh(Vector3(0.032, 0.006, 0.055), 0.003, "#c8862a r0.45"), 0, 0.004, 0.028)
-			_put(held, Blocks.rounded_mesh(Vector3(0.022, 0.003, 0.022), 0.0014, "chrome"), 0, 0.004, -0.018)
-			_put(held, Blocks.box_mesh(Vector3(0.007, 0.003, 0.034), "chrome"), 0, 0.004, -0.044)
-			_put(held, Blocks.box_mesh(Vector3(0.006, 0.003, 0.004), "chrome"), 0.005, 0.004, -0.054)
+			add(held, model(FINDS, "RoomKey"))
 			_label(held, "30½", 0.014, Vector3(0, 0.0076, 0.03), Color("2a2018"))
 		"paper_crown":
 			held.size = Vector3(0.17, 0.08, 0.17)
@@ -292,9 +269,7 @@ static func _shape(id: String, held: Held) -> void:
 				tune.create_tween().tween_property(crank, "rotation:x", TAU * 8.0, tune.stream.get_length()).from(0.0)
 		"desk_bell":
 			held.size = Vector3(0.08, 0.055, 0.08)
-			_put(held, Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.036, 0), Vector2(0.036, 0.008), Vector2(0, 0.008)]), Blocks.material("plastic_black")), 0, 0, 0)
-			_put(held, Shapes.lathe(PackedVector2Array([Vector2(0.036, 0.01), Vector2(0.033, 0.024), Vector2(0.024, 0.036), Vector2(0.01, 0.042), Vector2(0, 0.043)]), Blocks.material("chrome")), 0, 0, 0)
-			_put(held, Blocks.cylinder_mesh(Vector3(0.008, 0.01, 0.008), "chrome"), 0, 0.048, 0)
+			add(held, model(FINDS, "DeskBell"))
 		"dice":
 			held.size = Vector3(0.06, 0.02, 0.04)
 			for i: int in 2:
@@ -308,20 +283,15 @@ static func _shape(id: String, held: Held) -> void:
 			_label(held, "HALVORSEN TATE", 0.0075, Vector3(0, 0.0042, -0.0195), Color("efe8d6"), "sign")
 			_label(held, "KATE", 0.024, Vector3(0, 0.0042, 0.009), Color("26304a"), "hand")
 		"left_shoe":
-			held.size = Vector3(0.1, 0.09, 0.27)
-			_put(held, Blocks.rounded_mesh(Vector3(0.088, 0.016, 0.26), 0.007, "#1a1512 r0.7"), 0, 0.008, 0)
-			_put(held, Shapes.sphere(Vector3(0.09, 0.075, 0.15), Blocks.material("#3a2015 r0.25")), 0, 0.034, -0.05)
-			_put(held, Blocks.rounded_mesh(Vector3(0.074, 0.07, 0.13), 0.03, "#3a2015 r0.25"), 0, 0.05, 0.058)
-			_put(held, Blocks.rounded_mesh(Vector3(0.05, 0.004, 0.1), 0.002, "#0c0a09 r0.9"), 0, 0.0845, 0.062)
+			held.size = Vector3(0.11, 0.13, 0.3)
+			add(held, model("res://art/models/derby_shoe/derby_shoe.gltf", "DerbyShoe"), at(0, 0, 0, PI / 2.0))
 		"whiskey_glass":
 			held.size = Vector3(0.08, 0.09, 0.08)
 			held.data["water"] = 0.0
 			_put(held, Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.034, 0), Vector2(0.038, 0.088), Vector2(0.035, 0.088), Vector2(0.031, 0.014), Vector2(0, 0.014)]), Blocks.material("#e4eef2 r0.03 a0.35")), 0, 0, 0)
 		"clicker":
 			held.size = Vector3(0.04, 0.02, 0.12)
-			_put(held, Blocks.rounded_mesh(Vector3(0.034, 0.016, 0.115), 0.007, "plastic_black"), 0, 0.008, 0)
-			_put(held, Blocks.rounded_mesh(Vector3(0.018, 0.005, 0.026), 0.002, "#d98a2b r0.4"), 0, 0.017, -0.022)
-			_put(held, Blocks.rounded_mesh(Vector3(0.018, 0.005, 0.016), 0.002, "#5a5c60 r0.4"), 0, 0.017, 0.008)
+			add(held, model(FINDS, "Clicker"))
 		_:
 			push_error("No office item called " + id)
 

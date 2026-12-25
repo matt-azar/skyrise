@@ -18,9 +18,9 @@ from rock import _march
 KEYS = [Key(SUN, 90, 0.10, True), Key(FILL, 24, 0.6, True)]
 SEA = -60.0
 SLABS = Slabs()
-POOLS = [(1.0, 15.6, 2.1, 1.35, 1.571), (5.0, 21.6, 1.3, 0.8, -0.5), (1.2, 32.6, 0.8, 0.5, 1.0), (0.4, -43.6, 1.4, 0.85, 0.2)] # x, z, half length, half width, turn.
+POOLS = [(0.6, 15.6, 2.1, 1.3, 1.571), (5.0, 21.6, 1.3, 0.8, -0.5), (1.2, 32.6, 0.8, 0.5, 1.0), (0.4, -43.6, 1.4, 0.85, 0.2)] # x, z, half length, half width, turn.
 STONE = (2.6, -40.0) # Aglaurus is in it. Also in p81_voices.gd.
-CANTOS = [(2.4, 29.4), (6.9, 9.2), (2.5, -35.2)] # Level places for the canto stones. Also in purgatorio_81.py.
+CANTOS = [(0.3, 38.0), (6.9, 9.2), (2.5, -35.2)] # Level places for the canto stones. Also in purgatorio_81.py.
 
 
 def floor(x, z):
@@ -55,7 +55,7 @@ def mountain(p, fine=True):
     up, down = np.maximum(y, 0), np.maximum(-y, 0)
     # The wall leans back in great steps, with folds that sweep through it.
     fold = 1.5 * np.sin(z * 0.16 + y * 0.10 + 1.2 * np.sin(z * 0.07)) + 0.8 * np.sin(z * 0.37 - y * 0.21 + 2)
-    lean = 0.17 * up + 2.4 * np.floor((up + 1.2 * noise(np.column_stack([z * 0, z * 0, z]), 16, 7, 2)) / 13) + np.clip((up - 1.8) / 5, 0, 1) * (fold - 0.6)
+    lean = 0.17 * up + 2.4 * np.maximum(np.floor((up + 1.2 * noise(np.column_stack([z * 0, z * 0, z]), 16, 7, 2)) / 13), 0) + np.clip((up - 1.8) / 5, 0, 1) * (fold - 0.6)
     if fine: # Each bed stands out by its own amount, with a worn edge above and a shadow below.
         which, into = beds(x, y, z)
         out = np.sin(which * 12.9898) * 43758.55
@@ -80,12 +80,12 @@ def mountain(p, fine=True):
     sx, sz = STONE
     near = (np.abs(x - sx) < 3) & (np.abs(z - sz) < 3) & (y < 4)
     q = p[near]
-    d[near] = np.minimum(d[near], rough(q, tube(q, [(sx, -0.5, sz), (sx + 0.05, 1.1, sz), (sx + 0.12, 2.15, sz - 0.05)], [0.85, 0.62, 0.34]), 0.30, 1.1, 71, 4, beds=0.7))
+    d[near] = np.minimum(d[near], rough(q, np.maximum(box(np.column_stack([(q[:, 0] - sx) * 0.94 + (q[:, 2] - sz) * 0.34 - 0.10 * q[:, 1], q[:, 1], (q[:, 2] - sz) * 0.94 - (q[:, 0] - sx) * 0.34]), (-0.66, -0.6, -0.48), (0.66, 2.6, 0.48), 0.12), (q[:, 1] - 2.15 + 0.55 * (q[:, 0] - sx)) * 0.85), 0.22, 0.9, 71, 4, beds=0.7))
     # Stones that came down, along the foot of the wall and on the rim.
     for i in range(46):
         own = np.random.default_rng(500 + i)
         sz = own.uniform(5.5, 38) if i % 3 else own.uniform(-46, -31.5)
-        r = own.uniform(0.1, 0.3) if i % 7 else own.uniform(0.4, 0.75)
+        r = own.uniform(0.26, 0.42) if i % 7 else own.uniform(0.45, 0.8)
         sx = float(rim(sz)) - own.uniform(0.2, 1.6) if i % 7 == 0 else own.uniform(float(cliff(sz)) + 2.4, float(rim(sz)) - 0.4)
         if i % 7 and np.min(np.hypot(SLABS.line[:, 0] - sx, SLABS.line[:, 1] - sz)) < 1.1 or any(np.hypot(sx - a, sz - b) < 1.6 for a, b in CANTOS) or any(np.hypot(sx - q[0], sz - q[1]) < q[2] + 0.5 for q in POOLS):
             continue
@@ -249,7 +249,7 @@ ROW = ["bowed", "leans_l", "holds_r", "prays", "back", "leans_r", "holds_l", "tu
 
 def people():
     made, own = [], np.random.default_rng(13)
-    runs = [(35.6, 4.9, 0), (-30.9, -45.6, 5)]
+    runs = [(35.6, 4.9, 0), (-32.4, -45.6, 5)]
     for start, stop, first in runs:
         z, k = start, first
         while z > stop:
@@ -267,9 +267,11 @@ def people():
     reaches[0] = "reaches"
     result = []
     for kind, z in made:
-        tries = np.arange(0.9, -14, -0.04)
+        tries = float(cliff(z)) + np.arange(1.7, -4, -0.04) # Not from farther out, where the fallen stones are.
         p = np.column_stack([tries, np.full(len(tries), 0.75), np.full(len(tries), z)])
         x = max(tries[np.argmax(ends(p, mountain(p)) < 0)], tries[np.argmax(ends(p + [0, -0.4, 0], mountain(p + [0, -0.4, 0])) < 0)] - 0.12)
+        if x > cliff(z) + 0.9:
+            continue # The wall bulges, and nobody can lean on it.
         ahead = 0.62 if kind == "sapia" else 0.40
         slope = float(cliff(z - 0.6) - cliff(z + 0.6)) / 1.2
         yaw = 90 - np.degrees(np.arctan(slope)) * 0.7 + own.uniform(-9, 9)
@@ -318,8 +320,9 @@ def places():
     line = np.min(np.hypot(p[:, None, 0] - SLABS.line[None, :, 0], p[:, None, 2] - SLABS.line[None, :, 1]), axis=1)
     p = p[line > 0.35]
     data = {"people": PEOPLE, "tufts": np.round(p, 2).tolist(), "line": np.round(SLABS.line, 3).tolist(),
-            "slabs": [{"id": int(i), "at": np.round(SLABS.seeds[i], 3).tolist(), "safe": bool(SLABS.safe[i]), "cell": np.round(SLABS.cell(i) - SLABS.seeds[i], 3).tolist()} for i in np.flatnonzero(SLABS.present)],
-            "pools": [[*q, pool_level(*q)] for q in POOLS], "break": list(BREAK)}
+            "slabs": [{"id": int(i), "at": np.round(SLABS.seeds[i], 3).tolist(), "safe": bool(SLABS.safe[i]), "cell": np.round(SLABS.cell(i) - SLABS.seeds[i], 3).tolist(),
+                       **({"edge": np.round(SLABS.edge(i), 3).tolist()} if SLABS.safe[i] else {})} for i in np.flatnonzero(SLABS.present)],
+            "pools": [[*q, pool_level(*q)] for q in POOLS], "break": list(BREAK), "shore": [np.round(c, 3).tolist() for c in SLABS.shore()]}
     path = ROOT / "data/finale/p81.json"
     path.write_text(json.dumps(data) + "\n")
     print(len(PEOPLE), "people,", len(p), "tufts,", len(data["slabs"]), "slabs")
@@ -334,8 +337,8 @@ if __name__ == "__main__":
     if want("near"):
         carve("p81", place, ((-17, -6.5, -56), (16.5, 13, 46.5)), cell=0.22, keys=KEYS, faces=230000, solid=52000, paint=grass, stands=shades, longest=0.55, crumbs=400)
     if want("low"):
-        carve("p81_low", place, ((-17, -32, -55), (32, -6.3, 47)), cell=0.5, keys=KEYS, faces=45000, solid=300, crumbs=300)
+        carve("p81_low", place, ((-17, -32, -55), (32, -6.3, 47)), cell=0.5, keys=KEYS, faces=22000, solid=300, crumbs=300)
     if want("far"):
-        carve("p81_far", far, ((-95, SEA - 3, -190), (62, 120, 150)), cell=1.7, keys=KEYS, faces=60000, solid=300, chunk=60, paint=grass, crumbs=300)
+        carve("p81_far", far, ((-95, SEA - 3, -190), (62, 120, 150)), cell=1.7, keys=KEYS, faces=34000, solid=300, chunk=60, paint=grass, crumbs=300)
     if want("slabs"):
         slabs()

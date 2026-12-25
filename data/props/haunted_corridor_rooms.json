@@ -746,12 +746,7 @@
       {"size": [0.016, 0.74, 0.035], "at": [0.293, 1.38, -3.5225], "material": "haunted_wood", "radius": 0.006, "solid": false},
       {"size": [0.01, 0.64, 0.0315], "at": [0.254, 1.43, -3.5242], "material": "haunted_brass", "solid": false}
     ]},
-    "haunted_corridor_rooms_red_sheeted": {"merge": true, "seats": [{"at": [0, 0.55, 0.05], "size": [0.86, 1.05, 0.84]}], "boxes": [
-      {"size": [0.84, 0.5, 0.8], "at": [0, 0.02, 0], "material": "dust_sheet", "radius": 0.09, "solid": false},
-      {"size": [0.82, 0.62, 0.26], "at": [0, 0.42, -0.27], "material": "dust_sheet", "radius": 0.1, "turn": [-8, 0, 0], "solid": false},
-      {"size": [0.2, 0.3, 0.72], "at": [-0.35, 0.4, 0.02], "material": "dust_sheet", "radius": 0.08, "solid": false},
-      {"size": [0.2, 0.3, 0.72], "at": [0.35, 0.4, 0.02], "material": "dust_sheet", "radius": 0.08, "solid": false},
-      {"size": [1.04, 0.3, 1.04], "at": [0, 0, 0], "material": "dust_sheet", "solid": false, "shape": "lathe", "points": [[0, 0.3], [0.45, 0], [0.52, 0.005], [0.47, 0.08], [0.4, 0.3]], "sides": 18},
+    "haunted_corridor_rooms_red_sheeted": {"models": [{"scene": "res://art/models/haunted_sheeted_chair/haunted_sheeted_chair.gltf", "at": [0, 0, 0]}], "seats": [{"at": [0, 0.55, 0.05], "size": [0.86, 1.05, 0.84]}], "boxes": [
       {"size": [0.86, 0.95, 0.84], "at": [0, 0, 0], "material": "none"}
     ]},
     "haunted_corridor_rooms_red_bed": {"merge": true, "seats": [{"at": [0.4, 0.55, 0.1], "yaw": 90, "size": [0.5, 0.9, 1.4]}], "boxes": [

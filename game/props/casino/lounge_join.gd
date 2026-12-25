@@ -1,6 +1,7 @@
 class_name CasinoLoungeJoin
 ## Joins the small things on a bar or a buffet into one mesh each, so that they cost few draws.
-## Plain paints share a material that takes its color from the mesh.
+## Plain paints share a material that takes its color from the mesh. Models that have their
+## colors in their points keep them.
 
 static var _coats: Array[StandardMaterial3D] = []
 
@@ -29,6 +30,10 @@ static func join(root: Node3D, seen_from := 14.0) -> void:
 			var color := PackedColorArray()
 			color.resize(from.size())
 			color.fill(piece[2])
+			if piece[3]:
+				var own: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
+				for i: int in own.size():
+					color[i] = own[i].linear_to_srgb() * (piece[2] as Color)
 			colors.append_array(color)
 			if arrays[Mesh.ARRAY_INDEX] == null:
 				for i: int in from.size():
@@ -72,7 +77,7 @@ static func _gather(from: Node3D, at: Transform3D, heaps: Dictionary[Material, A
 				color = paint.albedo_color
 			if not heaps.has(coat):
 				heaps[coat] = []
-			heaps[coat].append([Shapes.arrays_of(drawn.mesh, i), here, color])
+			heaps[coat].append([Shapes.arrays_of(drawn.mesh, i), here, color, paint != null and paint.vertex_color_use_as_albedo and not paint.vertex_color_is_srgb])
 		drawn.free()
 
 

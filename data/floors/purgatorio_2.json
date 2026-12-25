@@ -15,7 +15,7 @@
     {"id": "row", "kind": "p81_row", "at": [0, 0]},
     {"id": "pools", "kind": "p81_pool", "at": [0, 0]},
     {"id": "voices", "kind": "p81_voices", "at": [0, 0]},
-    {"id": "canto_13", "kind": "finale_canto", "at": [2.4, 29.4], "yaw": -22, "set": {"part": "purgatorio", "canto": 13, "stone": "#8d93a6"}},
+    {"id": "canto_13", "kind": "finale_canto", "at": [0.3, 38], "yaw": -80, "set": {"part": "purgatorio", "canto": 13, "stone": "#8d93a6"}},
     {"id": "canto_14", "kind": "finale_canto", "at": [6.9, 9.2], "yaw": -30, "set": {"part": "purgatorio", "canto": 14, "stone": "#8d93a6"}},
     {"id": "canto_15", "kind": "finale_canto", "at": [2.5, -35.2], "yaw": -24, "set": {"part": "purgatorio", "canto": 15, "stone": "#8d93a6"}}
   ],

@@ -3,6 +3,8 @@ extends HauntedProp
 ## A rat with a front door. It crosses the floor along the wall, and answers a
 ## knock. `path` is where it runs, from its door, as [x, z] pairs.
 
+const LEGS := {"LegA": [-0.024, 0.026], "LegB": [-0.03, -0.045], "LegC": [0.024, 0.026], "LegD": [0.03, -0.045]}
+
 @export var path: Array = [[0.0, 0.1], [0.9, 0.16], [2.4, 0.2]]
 
 var _rat: Node3D
@@ -26,20 +28,10 @@ func _ready() -> void:
 		ball(0.0045, Vector3(side * 0.013, 0, 0), "#ffc070 g2", _eyes)
 	_eyes.visible = false
 	_rat = pivot(Vector3.ZERO)
-	var fur := "#3a322c r0.95"
-	part(HauntedShapes.sphere(Vector3(0.075, 0.07, 0.15), Blocks.material(fur)), Vector3(0, 0.045, 0), _rat)
-	part(HauntedShapes.sphere(Vector3(0.048, 0.045, 0.075), Blocks.material(fur)), Vector3(0, 0.05, 0.085), _rat)
-	ball(0.006, Vector3(0, 0.047, 0.124), "#c88880 r0.5", _rat)
-	for side: float in [-1.0, 1.0]:
-		var ear := part(HauntedShapes.sphere(Vector3(0.022, 0.024, 0.006), Blocks.material("#8a6058 r0.8")), Vector3(side * 0.018, 0.075, 0.07), _rat)
-		ear.rotation.y = side * 0.4
-		ball(0.004, Vector3(side * 0.016, 0.056, 0.108), "#0c0806 r0.1", _rat)
-		for z: float in [-0.04, 0.05]:
-			var leg := pivot(Vector3(side * 0.026, 0.026, z), _rat)
-			rounded(Vector3(0.012, 0.028, 0.02), 0.004, Vector3(0, -0.012, 0.004), "#b08078 r0.8", leg)
-			_legs.append(leg)
-	_tail = pivot(Vector3(0, 0.035, -0.07), _rat)
-	tube([Vector3(0, 0, 0), Vector3(0.01, -0.015, -0.06), Vector3(-0.012, -0.024, -0.12), Vector3(0.014, -0.027, -0.19)] as Array[Vector3], 0.0035, "#b08078 r0.8", _tail)
+	art_model("haunted_rat", Vector3.ZERO, _rat, "Body")
+	for id: String in ["LegA", "LegB", "LegC", "LegD"]:
+		_legs.append(art_model("haunted_rat", Vector3(LEGS[id][0], 0.026, LEGS[id][1]), _rat, id))
+	_tail = art_model("haunted_rat", Vector3(0, 0.036, -0.088), _rat, "Tail")
 	_rat.visible = false
 	for i: int in path.size() - 1:
 		_lengths.append(_spot(i).distance_to(_spot(i + 1)))

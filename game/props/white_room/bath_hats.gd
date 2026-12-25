@@ -2,11 +2,11 @@ extends WhiteRoomBathFitting
 ## Five hats of very different sizes on two shelves.
 
 const HATS: Array[Dictionary] = [
-	{"at": Vector3(-0.58, 1.02, 0.2), "size": Vector3(0.07, 0.06, 0.07), "paint": "#2e3130 r0.6", "line": "It is much too small."},
-	{"at": Vector3(-0.2, 1.02, 0.2), "size": Vector3(0.3, 0.17, 0.33), "paint": "#6d7a72 r0.85", "line": "It fits."},
-	{"at": Vector3(0.42, 1.02, 0.2), "size": Vector3(0.62, 0.15, 0.3), "paint": "#8c7a62 r0.85", "line": "It has two crowns.", "double": true},
-	{"at": Vector3(-0.3, 1.55, 0.22), "size": Vector3(0.62, 0.62, 0.4), "paint": "#22262a r0.4", "line": "It comes down over your eyes.", "deep": true},
-	{"at": Vector3(0.5, 1.55, 0.2), "size": Vector3(0.13, 0.66, 0.13), "paint": "#22262a r0.4", "line": "It is too narrow to stay on."},
+	{"at": Vector3(-0.58, 1.02, 0.2), "size": Vector3(0.07, 0.06, 0.07), "paint": "#4a4f4e", "line": "It is much too small."},
+	{"at": Vector3(-0.2, 1.02, 0.2), "size": Vector3(0.3, 0.17, 0.33), "paint": "#8b9a90", "line": "It fits."},
+	{"at": Vector3(0.42, 1.02, 0.2), "size": Vector3(0.62, 0.15, 0.3), "paint": "#b39e80", "line": "It has two crowns.", "double": true},
+	{"at": Vector3(-0.3, 1.55, 0.22), "size": Vector3(0.62, 0.62, 0.4), "silk": true, "line": "It comes down over your eyes.", "deep": true},
+	{"at": Vector3(0.5, 1.55, 0.2), "size": Vector3(0.13, 0.66, 0.13), "silk": true, "line": "It is too narrow to stay on."},
 ]
 
 var _hats: Array[Node3D] = []
@@ -19,14 +19,14 @@ func _ready() -> void:
 		var about := HATS[i]
 		var size: Vector3 = about.size
 		var hat := pivot(about.at)
-		var half := size.x / 4.0 if about.has("double") else size.x / 2.0
-		var crown := PackedVector2Array([Vector2(1.0, 0.03), Vector2(1.0, 0.0), Vector2(0.62, 0.015), Vector2(0.6, 0.1), Vector2(0.6, 0.8), Vector2(0.54, 0.95), Vector2(0.4, 1.0), Vector2(0.0, 0.98)])
+		var kind := "Silk" if about.has("silk") else "Felt"
+		var natural := Vector3(0.334, 0.2 if about.has("silk") else 0.132, 0.384)
+		var paint: String = about.get("paint", "#ffffff")
+		var mesh := soft("white_room_hats", kind, {"": paint})
 		for side: float in ([-1.0, 1.0] if about.has("double") else [0.0]):
-			var outline := PackedVector2Array()
-			for point: Vector2 in crown:
-				outline.append(Vector2(point.x * half, point.y * size.y))
-			part(Shapes.lathe(outline, PenthouseRoom.cloth(about.paint), 28, Vector2(1, size.z / 2.0 / half)), Vector3(side * half * 0.92, 0, 0), hat)
-			part(Shapes.lathe(PackedVector2Array([Vector2(0.612 * half, 0.05 * size.y), Vector2(0.612 * half, 0.24 * size.y)]), Blocks.material("#b8b39c r0.7"), 28, Vector2(1, size.z / 2.0 / half)), Vector3(side * half * 0.92, 0, 0), hat)
+			var wide := size.x * (0.5 if about.has("double") else 1.0)
+			var crown := part(mesh, Vector3(side * wide * 0.46, 0, 0), hat)
+			crown.scale = Vector3(wide, size.y, size.z) / natural
 		merge_parts(hat)
 		_hats.append(hat)
 		handle("Try on this hat", (size + Vector3(0.04, 0.05, 0)).max(Vector3.ONE * 0.12), (about.at as Vector3) + Vector3(0, size.y / 2.0, 0), _try_on.bind(i))

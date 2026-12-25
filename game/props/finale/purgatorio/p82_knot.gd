@@ -16,7 +16,7 @@ const HAND_OUT := 3.3
 const HAND_HIGH := 1.2
 const STEP := 0.487 ## Meters drawn from one picture to the next.
 const DROP := 2.3 ## Meters of rope between the hands and the coil.
-const ROUND := 24
+const ROUND := 18
 
 var points := 130
 var space := 0.15
@@ -78,8 +78,8 @@ func build(smoke: P82Smoke, guys: Array[Vector3]) -> void:
 	material.set_shader_parameter(&"paths", _texture)
 	material.set_shader_parameter(&"space", space)
 	smoke.share(material)
-	var mesh := _grid(0.055)
-	var plain := _grid(0.12)
+	var mesh := _grid(0.075)
+	var plain := _grid(0.2)
 	for i: int in ROPES + 1 + GUYS:
 		var node := MeshInstance3D.new()
 		node.mesh = mesh if i <= ROPES else plain
@@ -222,7 +222,7 @@ func _write(row: int, path: PackedVector3Array) -> void:
 			var kept := side - ahead * side.dot(ahead)
 			side = kept.normalized() if kept.length_squared() > 0.0001 else ahead.cross(Vector3(0.3, 0.5, 0.8)).normalized()
 		var o := base + k * 4
-		var there := to_global(place + MIDDLE)
+		var there := place + MIDDLE
 		_floats[o] = there.x
 		_floats[o + 1] = there.y
 		_floats[o + 2] = there.z
@@ -230,6 +230,14 @@ func _write(row: int, path: PackedVector3Array) -> void:
 		_floats[o] = side.x
 		_floats[o + 1] = side.y
 		_floats[o + 2] = side.z
+
+
+## Where a rope is, so many meters from its loose end, in the level's own places.
+func along(rope: int, s: float) -> Vector3:
+	var f := clampf(s / space, 0.0, points - 1.001)
+	var o := rope * 2 * points * 4 + int(f) * 4
+	var a := Vector3(_floats[o], _floats[o + 1], _floats[o + 2])
+	return a.lerp(Vector3(_floats[o + 4], _floats[o + 5], _floats[o + 6]), f - int(f))
 
 
 func _send() -> void:

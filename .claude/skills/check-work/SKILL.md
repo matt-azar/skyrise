@@ -69,4 +69,6 @@ Tests don't see. For anything visible, take pictures and look at each one.
 2. Run `scripts/shots --only=<floor>_`, or `.claude/skills/cloud/picture.sh <floor>_` in the cloud. They go to `out/shots/`, which git ignores.
 3. Look for: things floating or sunk in the floor, gaps between walls, flickering surfaces in the same place, words that are cut off or mirrored, checkerboards or plain gray where a texture is missing, and rooms that are empty or don't match the floor's look.
 
+`scripts/gallery FLOOR` pictures every kind of prop on a floor by itself, on sheets with names, sizes and triangles. Use it to find props that look like stand-ins. `scripts/gallery --models NAME` pictures a model from `art/models`.
+
 A view with `"station": "Generated/Props/<Node>/Station"` and `"use": true` shows what the player sees while using it.

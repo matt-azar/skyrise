@@ -1,6 +1,6 @@
 shader_type spatial;
 // Somebody seen in the pool: turned over at the water, and drawn only where the water is.
-render_mode cull_disabled, unshaded, shadows_disabled;
+render_mode cull_front, unshaded, shadows_disabled;
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "p81_livid.gdshaderinc"
 
@@ -29,16 +29,16 @@ void fragment() {
 	vec2 q = on.xz - pool.xy;
 	vec2 r = vec2(q.x * cos(turned) + q.y * sin(turned), q.y * cos(turned) - q.x * sin(turned));
 	float around = atan(r.y, r.x);
-	float out = length(r / pool.zw) + 0.12 * sin(around * 3.0 + plan.x) + 0.07 * sin(around * 5.0 + plan.y);
-	if (share < 0.0 || share > 1.0 || out > 1.02) {
+	float away = length(r / pool.zw) + 0.12 * sin(around * 3.0 + plan.x) + 0.07 * sin(around * 5.0 + plan.y);
+	if (share < 0.0 || share > 1.0 || away > 1.02) {
 		discard;
 	}
 	// It lies on the water, a hair nearer than it, and nearer still where it is really near.
 	vec4 there = PROJECTION_MATRIX * VIEW_MATRIX * vec4(on, 1.0);
-	DEPTH = there.z / there.w * (1.004 + 0.004 / (1.0 + length(to) * 0.2));
+	DEPTH = there.z / there.w * (1.004 + 0.05 / (1.0 + length(to) * 0.2));
 	vec3 normal = normalize(FRONT_FACING ? -facing : facing);
-	vec3 color = livid(at, 0.55, 0.4, 0.45) * bright * mix(0.32, 1.12, COLOR.r);
+	vec3 color = livid(at, 0.55, 0.4, 0.45, 0.8) * bright * mix(0.32, 1.12, COLOR.r);
 	vec3 light = finale_light(at, normal, COLOR.r, vec2(1.0), 0.2);
 	float edge = 0.04 + 0.96 * pow(1.0 - clamp(-normalize(to).y, 0.0, 1.0), 5.0);
-	ALBEDO = mix(vec3(0.05, 0.06, 0.08), color * light, clamp(edge * 0.9 + 0.55, 0.0, 1.0));
+	ALBEDO = mix(vec3(0.05, 0.06, 0.08), color * light * 1.5, clamp(edge * 0.9 + 0.55, 0.0, 1.0));
 }

@@ -28,36 +28,48 @@
 		"level": 81,
 		"finale": true,
 		"at": [
-			-1.3,
-			1.67,
-			20.2
+			-0.6,
+			1.3,
+			19.6
 		],
-		"yaw": 60,
-		"pitch": -20
+		"yaw": 62,
+		"pitch": -16
 	},
 	{
 		"name": "purgatorio_2_face",
 		"level": 81,
 		"finale": true,
 		"at": [
-			-2.05,
-			1.67,
-			13.2
+			-0.9,
+			1.1,
+			14.8
 		],
-		"yaw": 90,
-		"pitch": -38
+		"yaw": 74,
+		"pitch": -14
+	},
+	{
+		"name": "purgatorio_2_eyes",
+		"level": 81,
+		"finale": true,
+		"at": [
+			-1.2,
+			1.12,
+			14.68
+		],
+		"yaw": 74,
+		"pitch": -20
 	},
 	{
 		"name": "purgatorio_2_pool",
 		"level": 81,
 		"finale": true,
 		"at": [
-			4.3,
+			3.4,
 			1.67,
-			15.4
+			15.0
 		],
 		"yaw": 92,
-		"pitch": -22
+		"pitch": -24
 	},
 	{
 		"name": "purgatorio_2_lip",
@@ -88,11 +100,11 @@
 		"level": 81,
 		"finale": true,
 		"at": [
-			6.183,
+			6.19,
 			1.67,
-			-8.678
+			-8.697
 		],
-		"yaw": 86.08097606905854,
+		"yaw": 89.54476058259307,
 		"pitch": -14,
 		"tell": [
 			"p81_eyes",
@@ -122,11 +134,11 @@
 		"level": 81,
 		"finale": true,
 		"at": [
-			-5.448,
+			-5.462,
 			1.67,
-			-10.952
+			-10.93
 		],
-		"yaw": 64.02778495172018,
+		"yaw": 63.12356470313544,
 		"pitch": -10,
 		"tell": [
 			"p81_eyes",
@@ -157,6 +169,19 @@
 		],
 		"yaw": 8,
 		"pitch": 2
+	},
+	{
+		"name": "purgatorio_2_angel",
+		"level": 81,
+		"finale": true,
+		"at": [
+			-0.9,
+			1.67,
+			-42.6
+		],
+		"yaw": -6,
+		"pitch": 4,
+		"done": true
 	},
 	{
 		"name": "purgatorio_2_stone_shut",
@@ -202,7 +227,29 @@
 			10
 		],
 		"yaw": 30,
-		"pitch": -28
+		"pitch": -28,
+		"tell": [
+			"p81_eyes",
+			"force",
+			false
+		]
+	},
+	{
+		"name": "purgatorio_2_ground",
+		"level": 81,
+		"finale": true,
+		"at": [
+			-4.6,
+			1.67,
+			37.0
+		],
+		"yaw": -25,
+		"pitch": -50,
+		"tell": [
+			"p81_eyes",
+			"force",
+			false
+		]
 	},
 	{
 		"name": "purgatorio_2_done_over",

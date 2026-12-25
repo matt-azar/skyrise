@@ -2,6 +2,8 @@ class_name FoleyProp
 extends Prop
 ## One noisemaker in the foley room. It moves a little when used.
 
+const Pieces := preload("res://game/props/mall/pieces.gd")
+
 ## A recording in art/sounds.
 @export var plays := ""
 @export var prompt := "Use"
@@ -73,12 +75,9 @@ func _build() -> void:
 			lathe([Vector2(0, 0.02), Vector2(0.08, 0.025), Vector2(0.1, 0.0), Vector2(0.33, 0.0), Vector2(0.36, -0.05)], Vector3.ZERO, "brass", _moving).rotation.x = PI / 2.0
 			lathe([Vector2(0.36, -0.05), Vector2(0.33, 0.0), Vector2(0.1, 0.0), Vector2(0.08, 0.025), Vector2(0, 0.02)], Vector3.ZERO, "brass", _moving).rotation.x = PI / 2.0
 		"foley_hooves":
-			for x: float in [-0.09, 0.09]:
-				lathe([Vector2(0.075, 0), Vector2(0.078, 0.02), Vector2(0.06, 0.055), Vector2(0.03, 0.072), Vector2(0, 0.076)], Vector3(x, 0, 0), "#4a3020 r0.9", _moving)
+			part(Pieces.of("theater_foley_gear", "Coconuts"), Vector3.ZERO, _moving)
 		"foley_steps":
-			for x: float in [-0.08, 0.08]:
-				rounded(Vector3(0.09, 0.05, 0.26), 0.02, Vector3(x, 0.03, 0), "#17100d r0.3", _moving)
-				rounded(Vector3(0.085, 0.09, 0.11), 0.03, Vector3(x, 0.08, -0.07), "#17100d r0.3", _moving)
+			part(Pieces.of("theater_foley_gear", "Shoes"), Vector3.ZERO, _moving)
 		"foley_door":
 			box(Vector3(0.5, 0.85, 0.04), Vector3.ZERO, "walnut", _moving)
 			ball(0.028, Vector3(0.19, -0.02, 0.05), "brass", _moving)

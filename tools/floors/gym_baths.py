@@ -132,14 +132,7 @@ def wash():
 
 def towels():
     q = [s(0.03, 1.7, 0.36, x, 0, 0, OAK, r=0.008) for x in (-0.7, 0.7)] + [s(1.4, 0.025, 0.34, 0, y, 0, OAK) for y in (0.12, 0.5, 0.88, 1.26, 1.64)] + [b(1.4, 1.6, 0.012, 0, 0.1, -0.17, ENAMEL)]
-    dice = __import__("random").Random(4)
-    for shelf in range(4):
-        for col in range(4):
-            tall = dice.choice((2, 3, 3, 4)) if shelf < 3 else dice.choice((1, 2, 3))
-            for i in range(tall):
-                x, y = (col - 1.5) * 0.335 + dice.uniform(-0.008, 0.008), 0.147 + shelf * 0.38 + i * 0.07
-                q += [b(0.3, 0.066, 0.27, x, y, 0.01, "#f1ece0 r0.95", r=0.028), b(0.05, 0.0675, 0.272, x + 0.07, y - 0.0005, 0.0105, "#3f8f5f r0.95", r=0.028)]
-    add("towels", q, "towels")
+    add("towels", q, "towels", models=[{"scene": "res://art/models/gym_towels/gym_towels.gltf", "at": [0, 0, 0], "only": ["Baths"]}])
     q = [hit(0.56, 0.8, 0.56, 0, 0, 0)]
     q += [tube([[sx * 0.27, 0.05, sz * 0.27], [sx * 0.27, 0.78, sz * 0.27]], 0.013, CHROME) for sx in (-1, 1) for sz in (-1, 1)]
     q += [tube([[-0.27, 0.78, -0.27], [0.27, 0.78, -0.27], [0.27, 0.78, 0.27], [-0.27, 0.78, 0.27], [-0.27, 0.78, -0.27]], 0.013, CHROME)]
