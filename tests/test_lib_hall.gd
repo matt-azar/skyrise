@@ -192,6 +192,7 @@ func test_lib_hall_dictionary_is_in_order() -> void:
 		check(LibHallWords.has(day), "no entry for a word of the day, " + day)
 
 
+# At real speed: the pages are set on another thread.
 func test_lib_hall_night_reader() -> void:
 	var night := await enter("HallNight") as LibHallNight
 	add_test_book()
@@ -205,10 +206,12 @@ func test_lib_hall_night_reader() -> void:
 	check(night.book != NIGHT_BOOK, "it changed under the player's eyes")
 	game.player.yaw = -PI / 2.0
 	await wait_until(func() -> bool: return night.book == NIGHT_BOOK, 4.0, "the reader to take up the book")
+	await wait_until(night._open.is_drawn, 3.0, "its pages")
 	var pages := LibPages.new(NIGHT_BOOK, 1, night)
 	check(pages.page_of(night.place) > pages.page_of(library_.memory.last_read.place) + 3, "the reader is not ahead")
 	var place := night.place
 	night.restore(through_json(night.capture()))
+	await wait_until(night._open.is_drawn, 3.0, "its pages after a save")
 	equal(pages.page_of(night.place), pages.page_of(place), "the page after a save")
 	library_.memory.erase("last_read")
 
