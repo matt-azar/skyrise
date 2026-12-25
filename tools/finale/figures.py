@@ -278,7 +278,7 @@ def carve(name, how):
     style, beard = sculpt.choose(how, body, seed)
     adds = [thing(body) for thing in how.get("add", [])]
     crown = skin.vertices[skin.vertices[:, 1].argmax()]
-    if how.get("hair") is None and any((np.linalg.norm(m.vertices - crown, axis=1) < 0.07).any() for m in adds):
+    if how.get("hair") in (None, True) and any((np.linalg.norm(m.vertices - crown, axis=1) < 0.07).any() for m in adds):
         style = False # Under a hat or a helmet.
     if any(c["kind"] == "shroud" for c in cloths):
         style = "cropped" if style and any(c.get("face") for c in cloths) else False
