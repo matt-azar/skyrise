@@ -5914,3 +5914,17 @@ art/sounds/b14_sink.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyri
 art/sounds/b14_touch.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_b14_city.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_b14_marsh.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b15_lid.ogg,Made by tools/audio/finale_b15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b15_lie.ogg,Made by tools/audio/finale_b15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b15_push.ogg,Made by tools/audio/finale_b15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b15_shut.ogg,Made by tools/audio/finale_b15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b15_sink.ogg,Made by tools/audio/finale_b15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b15_wipe.ogg,Made by tools/audio/finale_b15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b15_below.ogg,Made by tools/audio/finale_b15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b15_breath.ogg,Made by tools/audio/finale_b15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b15_fires.ogg,Made by tools/audio/finale_b15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b15_grind.ogg,Made by tools/audio/finale_b15.py,Made for Skyrise,Skyrise,Own work
+art/textures/finale_b15/,"Where the fires' light falls, and noise for the flames, made by tools/finale/land/b15.py",Made for Skyrise,Skyrise,Own work
+art/pictures/finale/b15_writing.png,Drawn by tools/finale/b15_writing.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/b15*.glb,"The land, walls and tombs of B15, carved by tools/finale/land/b15.py and tools/finale/b15_things.py",Made for Skyrise,Skyrise,Own work
+art/models/finale_figures/b15_*.glb,Sculpted by tools/finale/figures/b15.py,Made for Skyrise,Skyrise,Own work
