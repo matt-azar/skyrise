@@ -11,6 +11,7 @@ Both need dellpc's graphics card. In the cloud, don't try: list the floor as sti
 
 - It is shared with other work. Run everything that uses it under the lock: `flock ~/.cache/dinopark-agents/gpu.lock scripts/bake hotel`
 - While Matt is playing, keep off the card. Never stop the game or a program you didn't start.
+- Bake in the checkout you are in, or in one copy from `scripts/copy`. Don't make a copy for each floor.
 
 ## Bake
 

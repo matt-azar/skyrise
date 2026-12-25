@@ -2,11 +2,12 @@
 
 Read [docs/design.md](docs/design.md) first. The game is Godot 4.7, Forward+, in typed GDScript.
 
-Step-by-step instructions for common jobs are skills in `.claude/skills/`: `cloud` (set up a machine without a graphics card), `add-floor`, `add-prop`, `add-art`, `check-work`, `land-changes`, `dev-notes` and `bake-and-bench`. Use the one that fits before starting, and correct it when it turns out wrong.
+Step-by-step instructions for common jobs are skills in `.claude/skills/`: `cloud` (set up a machine without a graphics card), `add-floor`, `add-prop`, `add-art`, `check-work`, `land-changes`, `dev-notes`, `bake-and-bench` and `work-in-a-copy`. Use the one that fits before starting, and correct it when it turns out wrong.
 
 ## Rules
 
 - **This repository is public.** Only assets that may be redistributed (CC0, or fonts under an open licence) and our own work go in it. Add a line to `docs/assets.csv` in the same commit as any asset. Never add Fab, Megascans or other restricted files.
+- Never copy or clone the whole project by hand. `scripts/copy get NAME` gives a job its own copy, and `scripts/copy done NAME` ends it once its work is pushed. Copies once filled the disk. See the `work-in-a-copy` skill. When a script says the disk is too full, stop and do what it says.
 - Matt plays and approves each milestone before the next one starts.
 - The target is dellpc: GTX 1660 Ti (6 GB, no ray tracing hardware), Core i7-9750H. High must hold 60 fps at 1080p.
 - Story can add things. It must never block a floor, an elevator stop or an activity. Only the finale does (see The Divine Comedy), because Matt asked for it.
