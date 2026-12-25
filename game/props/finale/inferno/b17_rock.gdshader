@@ -46,14 +46,21 @@ void fragment() {
 	vec3 q = place / second_meters;
 	vec3 old = three(second_color, q, w);
 	float worn = dot(old, vec3(0.333));
-	float gilt = 1.0 - smoothstep(0.30, 0.72, COLOR.a + (0.45 - worn) * 0.55 + (gray - 0.25) * 0.7);
-	vec3 bent = normalize(n + depth * mix(1.0, second_depth, gilt) * (vec3(0.0, bump_x.y, bump_x.x) * w.x + vec3(bump_y.x, 0.0, bump_y.y) * w.y + vec3(bump_z.x, bump_z.y, 0.0) * w.z));
-	color = mix(color, second_tint.rgb * mix(0.35, 1.25, worn), gilt);
+	float far = distance(CAMERA_POSITION_WORLD, place);
+	float away = smoothstep(25.0, 110.0, far);
+	float fine = dot(three(rock_color, p * 2.7 + 0.2, w), vec3(0.333));
+	float gilt = smoothstep(0.52, 0.64, (1.0 - COLOR.a) * 0.95 + (worn - 0.13) * 1.6 - (fine - 0.05) * 3.5 - 0.10);
+	vec3 bent = normalize(n + depth * (1.0 - 0.7 * away) * mix(1.0, second_depth, gilt) * (vec3(0.0, bump_x.y, bump_x.x) * w.x + vec3(bump_y.x, 0.0, bump_y.y) * w.y + vec3(bump_z.x, bump_z.y, 0.0) * w.z));
+	color = mix(color, second_tint.rgb * mix(0.25, 1.6, clamp(worn * 3.0, 0.0, 1.0)) * 0.45, gilt);
+	// Bedding: dark seams that follow the layers, as an engraver would draw them.
+	float layer = place.y * 1.7 + dot(wide, vec3(0.333)) * 9.0 + sin(place.x * 0.31 + place.z * 0.23) * 1.3;
+	float seam = abs(fract(layer) - 0.5) * 2.0;
+	color *= mix(1.0, mix(0.35, 1.08, smoothstep(0.0, 0.22, seam)), (1.0 - w.y) * exp(-distance(CAMERA_POSITION_WORLD, place) * 0.012) * (1.0 - gilt * 0.7));
+	color = mix(color, vec3(0.030) * tint.rgb * bright * mix(vec3(0.6), vec3(1.5), dot(wide, vec3(0.333)) * 3.0), away * 0.6);
 	vec3 low = ditch_light(place, bent);
 	float open = COLOR.r;
 	vec3 light = finale_light(place, bent, open, COLOR.gb, 0.10) + low * open;
 	vec3 view = normalize(CAMERA_POSITION_WORLD - place);
-	float far = distance(CAMERA_POSITION_WORLD, place);
 	vec3 way_a = normalize(finale_key_a.xyz - place);
 	vec3 way_b = normalize(finale_key_b.xyz - place);
 	float glint = pow(max(dot(bent, normalize(view + way_a)), 0.0), mix(26.0, 22.0, gilt)) * COLOR.g * mix(shine, 0.9, gilt) * exp(-far * 0.02);

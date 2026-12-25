@@ -16,13 +16,13 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from rock import *
-from rock import _march as march
+from rock import _hash, _march as march
 
 KEYS = [Key((-26, 72, -58), 230, 0.10), Key((30, 6, 30), 46, 0.10)]
 CLIFF = 103.0
 # Each ditch: its name, the inner and outer rim, how high its floor is, its light, how strong, and how high that reaches.
-DITCHES = [("whips", 87.5, 97.0, -6.0, "#d08a48", 1.5, 3.2), ("filth", 77.5, 84.0, -8.2, "#8f8a4e", 0.9, 2.6), ("holes", 66.0, 74.0, -10.8, "#f08a3c", 1.7, 3.0), ("turned", 55.5, 62.5, -13.8, "#8fa3b4", 1.5, 3.4),
-           ("pitch", 41.0, 52.0, -17.2, "#a4502a", 0.8, 3.0), ("cloaks", 29.5, 37.0, -18.5, "#e2a850", 1.5, 3.2), ("snakes", 21.5, 27.0, -25.0, "#7e8a80", 1.0, 3.0), ("flames", 13.5, 19.5, -28.0, "#ff8a34", 2.6, 4.5)]
+DITCHES = [("whips", 87.5, 97.0, -6.0, "#d08a48", 2.3, 3.6), ("filth", 77.5, 84.0, -8.2, "#8f8a4e", 1.3, 2.6), ("holes", 66.0, 74.0, -10.8, "#f08a3c", 2.3, 3.4), ("turned", 55.5, 62.5, -13.8, "#8fa3b4", 2.3, 3.8),
+           ("pitch", 41.0, 52.0, -17.2, "#a4502a", 1.2, 3.4), ("cloaks", 29.5, 37.0, -18.5, "#e2a850", 0.9, 3.2), ("snakes", 21.5, 27.0, -25.0, "#7e8a80", 1.0, 3.0), ("flames", 13.5, 19.5, -28.0, "#ff8a34", 4.0, 6.0)]
 BANKS = [(97.0, 104.0, 0.0), (84.0, 87.5, -2.4), (74.0, 77.5, -4.8), (62.5, 66.0, -7.8), (52.0, 55.5, -10.8), (37.0, 41.0, -13.6), (27.0, 29.5, -17.7), (19.5, 21.5, -20.6), (10.0, 13.5, -23.2)]
 WELL = 10.0
 SPOKES = 5
@@ -110,8 +110,8 @@ def bent(points, steps=8):
 
 
 RAMP = bent([(-18.6, 100.9, 14.0), (-17.2, 101.0, 13.2), (-3.0, 101.0, 0.7), (-1.4, 100.6, 0.0)], 10)
-SLIDE = bent([(0.6, 38.6, -13.6), (4.0, 36.9, -14.2), (9.0, 35.2, -16.4), (14.0, 33.6, -18.45)], 8)
-RUIN = bent([(64.0, 32.2, -18.5), (67.0, 31.0, -18.0), (71.5, 28.6, -16.0), (72.0, 27.2, -15.9)], 8)
+SLIDE = bent([(0.6, 38.6, -13.6), (4.0, 36.9, -14.7), (9.0, 35.2, -16.6), (14.0, 33.6, -18.45)], 8)
+RUIN = bent([(64.0, 32.2, -18.5), (67.0, 31.0, -17.9), (70.6, 29.6, -16.85), (72.0, 29.25, -16.85)], 8)
 
 _dice = np.random.default_rng(17)
 
@@ -219,7 +219,10 @@ def place(p):
         lump = noise(q * [1, 0.45, 1], 3.6, 5, 4) * 0.4 + (0.5 - np.abs(noise(q * [1, 0.4, 1], 2.6, 6, 4))) * 0.9
         beds = (q[:, 1] + noise(q, 7.0, 7, 2) * 1.1) / 1.25
         lump += (np.abs(beds - np.floor(beds) - 0.5) * 2 - 0.5) * 0.42
-        strong = 1.25 * (1 - level_) + 0.13 * level_
+        # Joints: it breaks in blocks, some of which have fallen out.
+        turned = np.column_stack([np.degrees(np.arctan2(q[:, 0], q[:, 2])) * np.maximum(r[near], 1) * 0.01745, q[:, 1], r[near]]) + np.column_stack([noise(q, 2.7, 14 + i, 2) for i in range(3)]) * 0.55
+        lump += (_hash(np.floor(turned / [2.1, 1.05, 1.9]).astype(np.int64), 15) - 0.5) * 0.55 + (_hash(np.floor(turned / [0.95, 0.5, 0.9]).astype(np.int64), 16) - 0.5) * 0.22
+        strong = 1.2 * (1 - level_) + 0.13 * level_
         strong = np.where(r[near] > CLIFF - 1.5, np.where(q[:, 1] > 3, 1.9, 1.0), strong)
         strong = strong * (1 - 0.6 * way_in[near] * (r[near] > 99))
         d = d.copy()
@@ -228,16 +231,16 @@ def place(p):
     if r.max() > 95:
         a, high = LEDGE
         gone, wide = np.radians(turn - a) * r, 4.6
-        ledge = np.maximum(np.maximum(np.abs(gone) - wide - 0.4 * noise(p, 2.0, 70, 2), 97.2 + 0.35 * np.sin(turn * 9) + 0.04 * np.maximum(high - y, 0) ** 1.6 - r), np.maximum(y - high, high - 7 - y))
+        ledge = np.maximum(np.maximum(np.abs(gone) - wide - 0.4 * noise(p, 2.0, 70, 2), 98.5 + 0.25 * np.sin(turn * 9) + 0.04 * np.maximum(high - y, 0) ** 1.6 - r), np.maximum(y - high, high - 7 - y))
         ledge = rough(p, ledge, 0.5, 2.0, 71, 3)
         ledge = np.where(np.abs(y - high) < 0.7, np.maximum(ledge, y - high - 0.03 * noise(p, 0.8, 72, 2)), ledge)
-        lip = np.maximum(np.maximum(np.abs(r - 97.75) - 0.28, np.abs(gone) - wide), np.abs(y - high) - 0.2 - 0.3 * noise(p, 1.3, 73, 2))
+        lip = np.maximum(np.maximum(np.abs(r - 98.95) - 0.25, np.abs(gone) - wide), np.abs(y - high) - 0.2 - 0.3 * noise(p, 1.3, 73, 2))
         across, up, _ = ribbon(p, RAMP, 1.55)
         ramp = np.maximum(across + 0.25 * noise(p, 1.4, 74, 3), np.maximum(y - up, up - 3.0 - 9 * smooth(r, 100, 103.5) - y))
         rim = np.maximum(np.maximum(np.abs(across + 0.22) - 0.2, 100 - r - 0 * r), np.maximum(y - up - 0.35 - 0.25 * noise(p, 1.1, 75, 2), up - 1 - y))
-        rim = np.where(r < 100.4, np.maximum(np.maximum(np.abs(across + 0.22) - 0.2, y - up - 0.38 - 0.25 * noise(p, 1.1, 75, 2)), up - 1 - y), 9.0)
+        rim = np.where((r < 100.4) & (turn < -3.4), np.maximum(np.maximum(np.abs(across + 0.22) - 0.2, y - up - 0.38 - 0.25 * noise(p, 1.1, 75, 2)), up - 1 - y), 9.0)
         air = np.maximum(np.maximum(across - 0.2, up - y), y - up - 3.0)
-        air = np.minimum(air, np.maximum(np.maximum(np.maximum(np.abs(gone) - wide + 0.3, 98.1 - r), r - 102.4), np.maximum(high - y, y - high - 4.5)))
+        air = np.minimum(air, np.maximum(np.maximum(np.maximum(np.abs(gone) - wide + 0.3, 99.2 - r), r - 102.4), np.maximum(high - y, y - high - 4.5)))
         d = np.maximum(d, -air)
         for part in (ledge, rough(p, lip, 0.12, 0.7, 76, 2), ramp, np.where(turn > -19.5, rough(p, rim, 0.1, 0.7, 77, 2), 9.0)):
             d = np.minimum(d, part)
@@ -252,8 +255,8 @@ def place(p):
             wide = outer - inner
             top = bank(out)
             if name == "snakes": # The foot of this one is the ruin.
-                top = np.interp(out, [19.9, 21.4, 26.9, 29.0], [-20.6, -20.3, -16.0, -15.9])
-            hump = {"snakes": 0.25, "flames": 0.5}.get(name, 0.12 * wide)
+                top = np.interp(out, [19.9, 20.6, 27.7, 29.0], [-20.6, -20.5, -16.9, -16.8])
+            hump = {"snakes": 0.0, "flames": 0.5}.get(name, 0.12 * wide)
             top = top + hump * np.sin(np.pi * u) ** 1.0
             under = top - (0.75 + 2.6 * np.abs(2 * u - 1) ** 2.2)
             half = 1.42 + 0.9 * np.abs(2 * u - 1) ** 3 + 0.14 * np.maximum(top - y, 0)
@@ -275,12 +278,13 @@ def place(p):
     if r.min() < 42 and r.max() > 24:
         low = ROAD_Y + 0.62 + 0.42 * noise(p * [1, 0, 1], 1.7, 80, 2) - 0.25 * smooth(np.sin(np.radians(turn * 11)), 0.3, 0.9)
         shelf = np.maximum(np.maximum(np.abs(r - 29.0) - 1.0, y - low), ROAD_Y - 3 - y)
-        d = np.maximum(d, -np.maximum(np.abs(r - 28.4) - 1.7, np.maximum(low - y, y - ROAD_Y - 4))) # Lower than the section has it.
+        d = np.maximum(d, -np.maximum(np.maximum(np.abs(r - 28.4) - 1.7, 2.6 - np.abs(side)), np.maximum(low - y, y - ROAD_Y - 4))) # Lower than the section has it.
         d = np.minimum(d, rough(p, shelf, 0.16, 0.9, 81, 3))
         for path, half, thick, seed in ((SLIDE, 1.5, 6, 82), (RUIN, 1.4, 6, 83)):
             across, up, _ = ribbon(p, path, half)
             if across.min() > 6:
                 continue
+            d = np.maximum(d, -np.maximum(np.maximum(across + 0.05, up - y), y - up - 2.8))
             mound = np.maximum(across * 0.75 + (y - up) * 0.55, np.maximum(y - up, ROAD_Y - 1 - y))
             mound = np.where(across < -0.25, np.maximum(mound, y - up - 0.05 * noise(p, 0.6, seed, 2)), rough(p, mound, 0.35, 1.0, seed, 3))
             d = np.minimum(d, mound)
@@ -293,10 +297,8 @@ def place(p):
             hole = np.maximum(np.where(y > ROAD_Y + 1.5, np.hypot((r - ROAD) / 1.15, y - ROAD_Y - 1.5), np.abs(r - ROAD) / 1.15) - 1.5, -(y - ROAD_Y))
             d = np.minimum(d, np.maximum(mass, -rough(p, hole, 0.1, 0.8, 85, 2)))
         d = np.where((np.abs(r - 32.3) < 2.3) & (np.abs(y - ROAD_Y) < 1.2) & (d > -0.5) & (ribbon(p, RUIN, 1.7)[0] > 0) & (ribbon(p, SLIDE, 1.7)[0] > 0) if np.abs(y - ROAD_Y).min() < 2 else False, np.minimum(np.maximum(d, y - ROAD_Y - 9), y - ROAD_Y - 0.03 * noise(p, 0.9, 86, 2)), d)
-        d = _blocks(p, d)
-        # The stone that the empty cloak lies on.
-        cx, cz = on(*CLOAK)
-        d = np.minimum(d, rough(p, box(p, (cx - 0.42, ROAD_Y - 0.3, cz - 0.42), (cx + 0.42, ROAD_Y + 0.74, cz + 0.42), 0.12), 0.06, 0.5, 87, 3))
+        clear = np.minimum(*(np.maximum(across - 0.1, np.maximum(up - y + 0.02, y - up - 2.4)) for across, up, _ in (ribbon(p, SLIDE, 1.1), ribbon(p, RUIN, 1.1))))
+        d = np.maximum(_blocks(p, d), -clear)
     # The last gate stands on a tongue of rock over the well.
     if r.min() < 14:
         a = np.radians(SECOND)
@@ -304,7 +306,7 @@ def place(p):
         high = BANKS[-1][2]
         tongue = np.maximum(np.maximum(np.abs(across) - 3.0 - 0.25 * (along - 6), 4.4 - along), np.maximum(along - 12, np.maximum(y - high, high - 2.2 - 0.8 * np.maximum(along - 4, 0) ** 1.3 - y)))
         d = np.minimum(d, np.where(np.abs(y - high) < 0.5, np.maximum(tongue, y - high - 0.03 * noise(p, 0.8, 90, 2)), rough(p, tongue, 0.5, 1.8, 91, 4)))
-        d = gate_rock(p, d, on(SECOND, GATE_ON), SECOND, high, wide=2.7, tall=4.6, deep=2.8, seed=5)
+        d = gate_rock(p, d, on(SECOND, GATE_ON), SECOND, high, wide=2.35, tall=3.75, deep=2.4, seed=5)
     if HOLES and r.max() > 65 and r.min() < 75:
         d = _holes(p, d.copy())
     return d
@@ -329,12 +331,16 @@ def paint(p, n):
 
 FINE = {"b17_cliff": ((-49, -8, 79), (15, 30, 111)), "b17_bridges": ((-14, -19.5, 38), (14, 3, 80)), "b17_road": ((-14, -31, -6), (41, -9, 39))}
 
+SEAMS = (((-12.8, -6.8, 77), (12.8, 90, 82)), ((-12.8, -18.3, 36), (12.8, 90, 41))) # Where one of those meets the next.
+
 
 def far(p):
     """The rest of the pit. It has a hole where the finer land is, whose sides are under the ground."""
     d = place(p)
     for low, high in FINE.values():
         d = np.maximum(d, -box(p, np.array(low, float) + 1.2, np.array(high, float) - [1.2, -60, 1.2]))
+    for low, high in SEAMS:
+        d = np.maximum(d, -box(p, np.array(low, float), np.array(high, float)))
     return d
 
 
@@ -397,10 +403,10 @@ def people():
         put("b17_mired_" + "ab"[dice.integers(2)], a, dice.uniform(79.2, 82.4), dice.uniform(0, 360), dice.uniform(0.95, 1.1), y=ditch["filth"][2] + 0.42)
     # Upside down in the floor, some on the slopes.
     spots = []
-    for a in round_("holes", 1.45):
+    for a in round_("holes", 1.05):
         r = dice.uniform(67.7, 72.2)
         x, z = on(a, r)
-        if all((x - u) ** 2 + (z - v) ** 2 > 1.75 ** 2 for u, v in spots[-14:]):
+        if all((x - u) ** 2 + (z - v) ** 2 > 1.6 ** 2 for u, v in spots[-18:]):
             spots.append((x, z))
             put("b17_buried_" + "ab"[dice.integers(2)], a, r, dice.uniform(0, 360), dice.uniform(1.0, 1.12), y=ditch["holes"][2])
     for a in round_("turned", 1.75):

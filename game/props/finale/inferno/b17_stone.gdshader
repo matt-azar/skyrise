@@ -6,7 +6,7 @@ render_mode cull_disabled;
 #include "b17_ditch.gdshaderinc"
 
 uniform vec3 color : source_color = vec3(0.4);
-uniform vec3 leaf : source_color = vec3(0.86, 0.58, 0.20);
+uniform vec3 leaf : source_color = vec3(0.72, 0.50, 0.21);
 uniform float gilt = 0.0; // From 0 to 1.
 uniform bool many = false;
 uniform vec2 seen = vec2(1.0);
@@ -14,6 +14,7 @@ uniform float rim = 0.35; // Light along the outline, as in an engraving.
 uniform float sheen = 0.25; // Of bare lead or wet skin.
 uniform bool lead_within = false; // The back of its surfaces is bare lead.
 uniform vec3 glow : source_color = vec3(0.0);
+uniform float grains = 1.0; // More for giants.
 uniform float drown = -1000.0; // Below this height it is black with pitch.
 
 varying vec3 own;
@@ -37,7 +38,7 @@ float cloud(vec3 p) {
 void vertex() {
 	mine = many ? INSTANCE_CUSTOM : vec4(seen, 0.5, gilt);
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	own = VERTEX + mine.z * 37.0;
+	own = VERTEX * grains + mine.z * 37.0;
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
 }
 
@@ -50,12 +51,12 @@ void fragment() {
 	float fine = exp(-far * 0.12);
 	vec3 dent = vec3(cloud(own * 21.0) - 0.5, cloud(own * 21.0 + 7.3) - 0.5, cloud(own * 21.0 + 3.1) - 0.5);
 	vec3 bent = normalize(n + dent * mix(0.25, 0.55, mine.w) * fine);
-	float left = smoothstep(0.0, 0.14, mine.w * 1.25 - 0.42 + (soft - 0.5) * 1.1 + (open - 0.6) * 0.25) * step(0.01, mine.w);
+	float left = smoothstep(0.0, 0.14, mine.w * 1.25 - 0.47 + (soft - 0.5) * 1.1 + (open - 0.6) * 0.25) * step(0.01, mine.w);
 	left = max(left, (1.0 - COLOR.a) * smoothstep(0.2, 0.4, soft));
 	if (lead_within && !FRONT_FACING) {
 		left *= 1.0 - step(0.5, COLOR.a);
 	}
-	vec3 base = mix(color * mix(0.65, 1.3, soft) * mix(0.78, 1.2, mine.z), leaf * mix(0.6, 1.2, soft), left) * mix(0.22, 1.0, open);
+	vec3 base = mix(color * mix(0.65, 1.3, soft) * mix(0.78, 1.2, mine.z), leaf * mix(0.6, 1.2, soft), left) * mix(0.12, 1.0, open);
 	float black = smoothstep(0.35, 0.0, at.y - drown + (soft - 0.5) * 0.7);
 	base = mix(base, vec3(0.012, 0.010, 0.009), black);
 	vec3 low = ditch_light(at, bent);
@@ -69,12 +70,16 @@ void fragment() {
 	float shiny_b = pow(max(dot(bent, normalize(view + way_b)), 0.0), tight) * mine.y * fall_b;
 	float edge = pow(1.0 - clamp(dot(n, view), 0.0, 1.0), 3.0);
 	vec3 polish = mix(vec3(sheen), leaf * 2.2, left) + black * 0.35;
+	// Leaf mirrors what is around it more than it takes the light.
+	vec3 back = reflect(-view, bent);
+	vec3 around = mix(finale_ground.rgb * 0.5 + low * 0.7, finale_sky.rgb * 1.2, smoothstep(-0.3, 0.7, back.y))
+			+ finale_key_a_color.rgb * 0.30 * pow(max(dot(back, way_a), 0.0), 3.0) * mine.x + finale_key_b_color.rgb * 0.75 * pow(max(dot(back, way_b), 0.0), 3.0) * mine.y * fall_b;
 	ALBEDO = base * 0.6;
 	NORMAL = normalize((VIEW_MATRIX * vec4(bent, 0.0)).xyz);
 	ROUGHNESS = mix(0.8, 0.4, max(left, black));
 	SPECULAR = 0.3;
 	AO = open;
 	AO_LIGHT_AFFECT = 0.6;
-	EMISSION = glow * open + base * light + open * polish * (finale_key_a_color.rgb * shiny + finale_key_b_color.rgb * shiny_b + low * 0.35 * left)
+	EMISSION = glow * open + base * light * mix(1.0, 0.30, left) * (FRONT_FACING ? 1.0 : 0.35) + leaf * around * left * open * open * (FRONT_FACING ? 0.85 : 0.2) + open * polish * (finale_key_a_color.rgb * shiny + finale_key_b_color.rgb * shiny_b + low * 0.35 * left)
 			+ open * edge * rim * (finale_key_a_color.rgb * (0.25 + mine.x) * 0.5 * smoothstep(-0.4, 0.5, dot(n, way_a)) + low * 0.8) * mix(vec3(0.6), leaf, left);
 }

@@ -84,6 +84,16 @@ func _build() -> void:
 	_empty = pivot(Vector3(at[0], -18.5, at[1]))
 	_empty.rotation.y = deg_to_rad(STAND.x + 200.0)
 	part(B17Pit.thing("cloak_empty"), Vector3(0, -0.02, 0), _empty).material_override = gold
+	var bare := part(B17Pit.thing("cloak_stone"), _empty.position)
+	bare.rotation.y = _empty.rotation.y
+	bare.material_override = pit.stone(Color("#77787c"), 0.12, Vector2(0.8, 0.8))
+	var solid := CollisionShape3D.new()
+	var post := CylinderShape3D.new()
+	post.radius = 0.36
+	post.height = 1.3
+	solid.shape = post
+	solid.position = _empty.position + Vector3.UP * 0.65
+	add_child(solid)
 	_take = handle("Put on the cloak", Vector3(1.3, 1.5, 1.3), _empty.position + Vector3.UP * 0.75, func(_player: Player) -> void:
 		if worn:
 			take_off()
@@ -94,6 +104,7 @@ func _build() -> void:
 	_fallen = part(B17Pit.thing("cloak_fallen"), B17Pit.on(73.0, 13.2, -23.22))
 	var close := pit.stone(Color("#6a6d74"), 0.9, Vector2(0.7, 0.9))
 	close.set_shader_parameter(&"lead_within", true)
+	close.set_shader_parameter(&"grains", 2.6)
 	for piece: MeshInstance3D in [_hood, _dress]:
 		piece.material_override = close
 		piece.top_level = true
@@ -269,7 +280,7 @@ func _put_back() -> void:
 	await finale.veil(1.0, Color.BLACK, 0.35)
 	if not is_inside_tree():
 		return
-	var to := _safe if _safe != Vector3.INF else Vector3(0, 0.1, 99.0)
+	var to := _safe if _safe != Vector3.INF else B17Pit.on(-20.6, 100.2, 14.1)
 	who.place(to_global(to + Vector3.UP * 0.1))
 	who.frozen = false
 	_down = 0.0

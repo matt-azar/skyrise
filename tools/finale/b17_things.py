@@ -44,10 +44,10 @@ def done(mesh, trim=None, faces=None):
     return np.array(mesh.vertices), np.array(mesh.vertex_normals), color, np.array(mesh.faces)
 
 
-def over(block, length, folds=9):
+def over(block, length, folds=9, face=False):
     """A cloak that somebody let fall over something."""
     body = Body()
-    cloth = {"kind": "shroud", "length": length, "folds": folds}
+    cloth = {"kind": "shroud", "length": length, "folds": folds, "face": face}
     skin = Skin(block)
     mesh = drape(cloth, body, skin)
     return mesh
@@ -74,13 +74,17 @@ def worn():
     """From inside: shoulders, folds down to the ground, and a gilded hem. Open in front."""
     around, down = np.linspace(-np.pi + 0.10, np.pi - 0.10, 220), np.linspace(0, 1, 46)
     a, t = np.meshgrid(around, down, indexing="ij")
-    out = np.interp(t, [0, 0.10, 0.22, 0.5, 1.0], [0.10, 0.24, 0.31, 0.42, 0.64])
-    high = np.interp(t, [0, 0.10, 0.22, 0.5, 1.0], [1.36, 1.31, 1.14, 0.72, 0.03])
+    out = np.interp(t, [0, 0.10, 0.22, 0.5, 1.0], [0.015, 0.20, 0.30, 0.42, 0.64])
+    high = np.interp(t, [0, 0.10, 0.22, 0.5, 1.0], [1.33, 1.29, 1.13, 0.72, 0.03])
     fold = np.clip(t * 1.5 - 0.15, 0, 1)
     out = out * (1 + fold * (0.13 * np.sin(a * 11 + np.sin(a * 3) * 1.4) + 0.05 * np.sin(a * 23 + 1)))
+    # Over the shoulders and the chest it lies in creases that run toward the clasp.
+    crease = np.exp(-((t - 0.16) / 0.12) ** 2) * np.clip(t / 0.05, 0, 1)
+    high = high + crease * (0.016 * np.sin(a * 9 + 2 * np.sin(a * 2)) + 0.009 * np.sin(a * 21 + t * 14) + 0.012 * np.sin(t * 60 + 2 * np.cos(a * 2)))
     high = high + (t > 0.98) * 0.025 * np.sin(a * 11 + 0.6)
     # `a` is 0 behind, so that the opening is in front, at -z.
     mesh = sheet(np.stack([np.sin(a) * out * 1.1, high, np.cos(a) * out], -1))
+    mesh.invert()
     front = np.clip((np.abs(a) - (np.pi - 0.24)) / 0.07, 0, 1)
     trim = np.maximum(np.clip((t - 0.93) / 0.02, 0, 1), front * (t > 0.08))
     return mesh, trim.reshape(-1)
@@ -90,16 +94,16 @@ def hood():
     """Its edge, as the one who wears it sees it: round the top and the sides of the view."""
     around, back = np.linspace(-0.22, np.pi + 0.22, 90), np.linspace(0, 1, 22)
     a, t = np.meshgrid(around, back, indexing="ij")
-    sag = 0.012 * np.sin(a * 7) + 0.007 * np.sin(a * 17 + 2)
-    wide, tall = 0.335 + sag - 0.02 * t, 0.128 + sag * 1.2 + 0.05 * t - 0.018 * np.exp(-((a - np.pi / 2) / 0.3) ** 2)
-    power = 0.8
+    sag = 0.004 * np.sin(a * 5 + 0.6) + 0.0025 * np.sin(a * 13 + 2) + 0.0012 * np.sin(a * 31)
+    wide, tall = 0.318 + sag - 0.02 * t, 0.150 + sag * 1.2 + 0.05 * t - 0.018 * np.exp(-((a - np.pi / 2) / 0.3) ** 2)
+    power = 0.95
     x = np.sign(np.cos(a)) * np.abs(np.cos(a)) ** power * wide
     y = np.sign(np.sin(a)) * np.abs(np.sin(a)) ** power * tall
     y = np.where(y < 0, y * 4, y)
     curl = 0.010 * np.sin(np.clip(t * 9, 0, 1) * np.pi)
     z = -0.225 + 0.42 * t + 0.02 * np.cos(a * 2)
     mesh = sheet(np.stack([x + np.cos(a) * curl, y + np.sin(a) * curl, z], -1))
-    return mesh, (np.clip((0.085 - t) / 0.02, 0, 1)).reshape(-1)
+    return mesh, (np.clip((0.055 - t) / 0.015, 0, 1)).reshape(-1)
 
 
 def serpent(seed):
@@ -134,8 +138,12 @@ def flake():
 
 if __name__ == "__main__":
     parts = []
-    block = stone(np.array([0.42, 0.5, 0.42]), 3)
-    empty = over(block, 1.28)
+    # A stone as tall as a man, with something like shoulders.
+    trunk, top = stone(np.array([0.36, 0.60, 0.24]), 3), stone(np.array([0.125, 0.17, 0.135]), 4)
+    top.vertices += [0.02, 1.12, 0.05]
+    block = trimesh.util.concatenate([trunk, top])
+    empty = over(block, 1.56, 11, True)
+    parts.append(("cloak_stone", *done(block, None, 1400)))
     parts.append(("cloak_empty", *done(empty, hem(empty), 7000)))
     low = trimesh.util.concatenate([stone(np.array([0.42, 0.11, 0.3]), 5), trimesh.Trimesh(stone(np.array([0.2, 0.16, 0.24]), 6).vertices + [0.25, 0, 0.12], stone(np.array([0.2, 0.16, 0.24]), 6).faces, process=False)])
     fallen = over(low, 1.12, 7)

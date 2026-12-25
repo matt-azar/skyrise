@@ -5,10 +5,9 @@ extends FinaleSuite
 const CLOAK := Vector2(16.5, 35.0)
 
 
-func test_inferno_malebolge() -> void:
-	await start_finale(-17)
+func test_inferno_malebolge_way_down() -> void:
+	await _begin()
 	var cloak := act() as B17Cloak
-	var monks := B17Monks.of(game)
 	check(cloak != null, "no act")
 	check(game.player.is_on_floor(), "the player isn't on the ledge")
 	check(not gate_to(-18).is_open(), "the way on is open too early")
@@ -24,6 +23,16 @@ func test_inferno_malebolge() -> void:
 	check(absf(_at().y + 18.5) < 0.6, "the player isn't on the road: %s" % _at())
 	await _walk_to(Vector2(30.0, 32.0), 5.0, false)
 	check(_degrees() < 21.0, "the monks let the player through without a cloak: %s" % _degrees())
+	await end_finale()
+
+
+func test_inferno_malebolge() -> void:
+	await _begin()
+	var cloak := act() as B17Cloak
+	var monks := B17Monks.of(game)
+	# From the foot of the rubble.
+	game.player.place(act().to_global(B17Pit.on(16.0, 32.5, -18.2)))
+	await physics_frames(30)
 	await _put_on(cloak)
 	check(monks.parted, "the monks don't make room")
 	# Slowly along the road, past the one on the ground, and up the ruin to the well.
@@ -46,6 +55,15 @@ func test_inferno_malebolge() -> void:
 	await walk_through(gate_to(-17))
 	check(B17Monks.of(game).parted, "the monks shut the way again")
 	check(not (act() as B17Cloak).worn, "the cloak is back on")
+	await end_finale()
+
+
+func test_inferno_malebolge_way_back() -> void:
+	await _begin()
+	(act() as B17Cloak).put_on(true)
+	game.player.place(act().to_global(B17Pit.on(72.0, 12.5, -22.9)))
+	await wait_until(func() -> bool: return Finale.act_is_done(-17), 5.0, "the cloak to fall off")
+	await physics_frames(60)
 	Input.action_press(&"sprint")
 	for place: Vector2 in [Vector2(72.0, 12.5), Vector2(72.0, 20.5), Vector2(72.0, 27.0), Vector2(71.2, 28.8), Vector2(67.0, 31.0), Vector2(63.5, 32.2), Vector2(48.0, 31.6), Vector2(30.0, 32.0), Vector2(22.0, 32.0), Vector2(14.0, 33.4), Vector2(9.0, 35.2), Vector2(4.0, 36.9), Vector2(0.8, 38.5), Vector2(0, 40),
 			Vector2(0, 54), Vector2(0, 64), Vector2(0, 76), Vector2(0, 86), Vector2(0, 98), Vector2(-1.2, 100.6), Vector2(-9.0, 101.0), Vector2(-18.8, 100.8)]:
@@ -56,7 +74,7 @@ func test_inferno_malebolge() -> void:
 
 
 func test_inferno_malebolge_puts_back_who_falls() -> void:
-	await start_finale(-17)
+	await _begin()
 	for bank: Vector2 in [Vector2(97, 0.0), Vector2(54, -10.8)]:
 		var out := bank.x
 		game.player.place(act().to_global(Vector3(0, bank.y + 0.4, out + (1.6 if out > 90.0 else 0.0))))
@@ -76,7 +94,7 @@ func test_inferno_malebolge_puts_back_who_falls() -> void:
 
 
 func test_inferno_malebolge_things_to_find() -> void:
-	await start_finale(-17)
+	await _begin()
 	var pit := B17Pit.of(game)
 	_use(prop("horn"), "Blow the horn")
 	await wait_until(func() -> bool: return pit.roused() > 0.9, 8.0, "the demons to rise")
@@ -99,7 +117,7 @@ func test_inferno_malebolge_things_to_find() -> void:
 
 
 func test_inferno_malebolge_remembers_the_cloak() -> void:
-	await start_finale(-17)
+	await _begin()
 	var cloak := act() as B17Cloak
 	cloak.put_on(true)
 	var state := cloak.capture()
@@ -107,6 +125,13 @@ func test_inferno_malebolge_remembers_the_cloak() -> void:
 	cloak.restore(state)
 	check(cloak.worn and B17Monks.of(game).parted, "the cloak is lost with the save")
 	await end_finale()
+
+
+## Through the gate from the level before.
+func _begin() -> void:
+	await start_finale(-17)
+	gate_to(-16).receive(game.player)
+	await physics_frames(20)
 
 
 func _put_on(cloak: B17Cloak) -> void:

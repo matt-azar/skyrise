@@ -12,7 +12,7 @@ const WIDE := 1.25 ## From the middle of the road to each file.
 const TIGHT := 0.64
 const NEAR := 17.0 ## Meters within which they are drawn well.
 const MOST_NEAR := 26
-const GILDING := 0.68
+const GILDING := 0.6
 
 ## True when they make room for the player: for one in their own cloak, and once the act is done.
 var parted := false:

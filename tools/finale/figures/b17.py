@@ -190,11 +190,12 @@ def stakes(body):
 def cowl(body):
     """A hood that comes down low before the eyes."""
     top = body.rest[:, 1][body.rest[:, 1] < body.height + 0.001].max()
-    a, t = np.meshgrid(np.linspace(-0.62, np.pi + 0.62, 40), np.linspace(0, 1, 14), indexing="ij")
+    a, t = np.meshgrid(np.linspace(-0.62, np.pi + 0.62, 40), np.linspace(-0.5, 1, 24), indexing="ij")
+    shut, t = np.sqrt(np.clip(1 - (np.minimum(t, 0) / 0.5) ** 2, 0, 1)), np.where(t < 0, t * 0.55, t) # Closed behind.
     wide, tall = 0.108 + 0.022 * t + 0.006 * np.sin(a * 9), 0.150 - 0.012 * t + 0.006 * np.sin(a * 7 + 1)
-    x, y = np.cos(a) * wide, np.sin(a) * tall
-    y = np.where(y < 0, y * 1.9, y) - 0.055 * t ** 2 * np.clip(np.sin(a), 0, 1)
-    z = -0.10 + 0.335 * t - 0.10 * t * np.clip(-np.sin(a) + 0.2, 0, 1)
+    x, y = np.cos(a) * wide * shut, np.sin(a) * tall * shut
+    y = np.where(y < 0, y * 1.9, y) - 0.055 * np.maximum(t, 0) ** 2 * np.clip(np.sin(a), 0, 1)
+    z = -0.10 + 0.335 * t - 0.10 * np.maximum(t, 0) * np.clip(-np.sin(a) + 0.2, 0, 1)
     p = np.stack([x, top - 0.128 + y, z + 0.02], -1)
     ids = np.arange(p.shape[0] * p.shape[1]).reshape(p.shape[:2])
     quads = np.stack([ids[:-1, :-1], ids[1:, :-1], ids[1:, 1:], ids[:-1, 1:]], -1).reshape(-1, 4)
@@ -236,9 +237,9 @@ FIGURES = {
     "b17_boiled_c": {"body": {"sex": "female", "weight": -0.2}, "hair": True, "pose": {"bend": (-14, 16, 0), "head": (-40, 0, 14), "arm_l": ((0.6, 0.85, 0.1), (-0.3, 1, 0.1)), "arm_r": ((-0.5, 0.9, 0.3), (0.2, 1, 0.2)), "mouth": 1.0}, "cut": {"above": 0.98}, "sink": 1.02, "faces": 1500},
     # Monks of Cologne, with the hoods low before their eyes.
     "b17_monk_a": {"body": {"weight": 0.9, "old": 0.7, "height": 1.8}, "pose": {"tilt": (6, 0, 0), "bend": (18, 0, 0), "head": (12, 0, 0), "arm_l": ((0.3, -0.95, 0.35), (-0.65, -0.2, 0.8)), "arm_r": ((-0.3, -0.95, 0.35), (0.65, -0.15, 0.8)),
-                   "leg_l": ((0.1, -0.95, 0.35), (0.02, -1, -0.1)), "leg_r": ((-0.12, -1, -0.15), (-0.03, -0.9, -0.4))}, "cloth": {"kind": "shroud", "length": 1.7, "face": True, "folds": 13}, "add": [cowl], "faces": 6000},
+                   "leg_l": ((0.1, -0.95, 0.35), (0.02, -1, -0.1)), "leg_r": ((-0.12, -1, -0.15), (-0.03, -0.9, -0.4))}, "cloth": {"kind": "shroud", "length": 1.7, "face": True, "folds": 13}, "add": [cowl], "faces": 7000},
     "b17_monk_b": {"body": {"weight": 1.0, "old": 0.9, "height": 1.74}, "pose": {"tilt": (8, 0, 3), "bend": (14, 10, 5), "head": (10, 24, 0), "arm_l": ((0.5, -0.8, 0.5), (-0.3, 0.1, 0.95)), "arm_r": ((-0.35, -0.9, 0.3), (0.55, -0.3, 0.8)),
-                   "leg_l": ((0.1, -1, -0.1), (0.02, -0.9, -0.4)), "leg_r": ((-0.12, -0.95, 0.35), (-0.03, -1, -0.1))}, "cloth": {"kind": "shroud", "length": 1.66, "face": True, "folds": 11}, "add": [cowl], "faces": 6000},
+                   "leg_l": ((0.1, -1, -0.1), (0.02, -0.9, -0.4)), "leg_r": ((-0.12, -0.95, 0.35), (-0.03, -1, -0.1))}, "cloth": {"kind": "shroud", "length": 1.66, "face": True, "folds": 11}, "add": [cowl], "faces": 7000},
     # Caiaphas, on his back across the way.
     "b17_staked": {"body": {"old": 0.8, "muscle": 0.3, "weight": 0.1}, "hair": True, "pose": {"tilt": (-90, 0, 0), "bend": (-10, 8, 0), "head": (10, 38, 0), "arm_l": ((1, 0.08, 0.35), (1, -0.02, 0.45)), "arm_r": ((-1, 0.06, 0.4), (-1, -0.02, 0.35)), "hand_l": (1, 0.02, 0.3), "hand_r": (-1, 0.02, 0.3), "curl_l": 0.6, "curl_r": 0.6, "mouth": 0.7,
                    "leg_l": ((0.14, 0.25, 1), (-0.1, -0.22, 1)), "leg_r": ((-0.1, 0.03, 1), (0.05, -0.02, 1)), "foot_l": (0, 0.8, 0.6), "foot_r": (0, 0.8, 0.6)}, "add": [stakes], "faces": 12000},

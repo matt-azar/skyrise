@@ -24,7 +24,7 @@ const WINGS: Array[Array] = [ # Who, degrees, how far out, height, how fast it g
 	["b17_wing_dive", -8.0, 46.5, 4.6, 0.10, 1.35], ["b17_wing_dive", 40.0, 47.5, 7.5, -0.075, 1.35], ["b17_wing_dive", 150.0, 46.0, 5.5, 0.09, 1.4], ["b17_wing_dive", 230.0, 47.0, 8.5, -0.08, 1.4]]
 const PERCHED: Array[Array] = [ # Who, degrees, how far out, above the bank or pitch, which way it faces, size.
 	["b17_wing_haul", -6.6, 52.7, 0.0, 190.0, 1.25], ["b17_wing_wait", 8.0, 41.0, 0.0, 0.0, 1.25], ["b17_wing_wait", -15.0, 40.4, 0.0, -20.0, 1.2], ["b17_wing_wait", 24.0, 53.0, 0.0, 200.0, 1.25], ["b17_wing_haul", 60.0, 53.0, 0.0, 240.0, 1.3], ["b17_wing_wait", 120.0, 53.0, 0.0, 300.0, 1.3], ["b17_wing_wait", 200.0, 53.0, 0.0, 20.0, 1.3]]
-const GIANTS: Array[Array] = [["b17_giant_a", 262.0, 6.2, 11.5], ["b17_giant_b", 178.0, 6.4, 11.0], ["b17_giant_a", 326.0, 6.4, 10.5]] # Who, degrees, out, size.
+const GIANTS: Array[Array] = [["b17_giant_a", 252.0, 5.2, 19.0], ["b17_giant_b", 166.0, 7.2, 13.0], ["b17_giant_b", 334.0, 7.4, 12.0]] # Who, degrees, out, size.
 
 static var _things: Dictionary[String, ArrayMesh] = {}
 
@@ -67,7 +67,7 @@ func _ready() -> void:
 	places = Building.read_json(PLACES)
 	for row: Array in places.ditches:
 		_rings.append(Vector4(row[1], row[2], row[3], row[6]))
-		var light := Color(String(row[4])).srgb_to_linear() * float(row[5]) * 2.2
+		var light := Color(String(row[4])).srgb_to_linear() * float(row[5]) * 3.2
 		_colors.append(Vector4(light.r, light.g, light.b, 0))
 	_rings.append(Vector4(-10.5, 10.5, -33.0, 9.0))
 	_colors.append(Vector4.ZERO)
@@ -163,8 +163,10 @@ func _add_crowds() -> void:
 			material.set_shader_parameter(&"many", true)
 			if family in ["mired", "boiled"]:
 				material.set_shader_parameter(&"drown", global_position.y + (-7.75 if family == "mired" else -17.1))
-			if family in ["boiled", "serpent", "demon"]:
-				material.set_shader_parameter(&"sheen", 0.6)
+			if family == "boiled":
+				material.set_shader_parameter(&"sheen", 0.45)
+			elif family in ["demon", "serpent"]:
+				material.set_shader_parameter(&"sheen", 0.08)
 			materials[family] = material
 		var cells: Dictionary[String, Array] = {}
 		for row: Array in crowds[kind]:
@@ -244,10 +246,10 @@ func _add_fires() -> void:
 	var dice := RandomNumberGenerator.new()
 	dice.seed = 26
 	var standing: Array = []
-	for i: int in 74:
-		var a := i * 360.0 / 74.0 + dice.randf_range(-2.0, 2.0)
-		var size := dice.randf_range(1.7, 2.7)
-		standing.append([Transform3D(Basis.IDENTITY.scaled(Vector3(size * 0.62, size, 1)), on(a, dice.randf_range(14.6, 18.2), -28.05)), Color(dice.randf(), 0, dice.randf_range(-0.25, 0.25), dice.randf_range(0.7, 1.15))])
+	for i: int in 104:
+		var a := i * 360.0 / 104.0 + dice.randf_range(-2.0, 2.0)
+		var size := dice.randf_range(2.0, 3.3)
+		standing.append([Transform3D(Basis.IDENTITY.scaled(Vector3(size * 0.95, size, 1)), on(a, dice.randf_range(14.6, 18.2), -28.05)), Color(dice.randf(), 0, dice.randf_range(-0.25, 0.25), dice.randf_range(0.7, 1.15))])
 	_flames = pivot(Vector3.ZERO)
 	var flames := _fire(standing, 1.0)
 	remove_child(flames)
@@ -275,9 +277,9 @@ func _fire(rows: Array, strength: float) -> MultiMeshInstance3D:
 
 
 func _add_wings() -> void:
-	var black := stone(Color("#2e2b2b"), 0.0, Vector2(1.0, 0.3))
-	black.set_shader_parameter(&"rim", 0.9)
-	black.set_shader_parameter(&"sheen", 0.5)
+	var black := stone(Color("#1f1d1d"), 0.0, Vector2(1.0, 0.3))
+	black.set_shader_parameter(&"rim", 0.35)
+	black.set_shader_parameter(&"sheen", 0.06)
 	for row: Array in WINGS + PERCHED:
 		var arm := pivot(Vector3.ZERO)
 		var flies := row in WINGS
@@ -292,17 +294,19 @@ func _add_wings() -> void:
 
 
 func _add_giants() -> void:
-	var gray := stone(Color("#6d737b"), 0.0, Vector2(0.3, 0.0))
-	gray.set_shader_parameter(&"rim", 0.8)
+	var gray := stone(Color("#4d5158"), 0.0, Vector2(0.45, 0.0))
+	gray.set_shader_parameter(&"rim", 0.5)
+	gray.set_shader_parameter(&"sheen", 0.05)
+	gray.set_shader_parameter(&"grains", 5.0)
 	for row: Array in GIANTS:
 		var giant := FinaleFigures.one(row[0], gray)
-		giant.position = on(row[1], row[2], -26.0)
+		giant.position = on(row[1], row[2], -26.2 if float(row[3]) > 15.0 else -28.0)
 		giant.rotation.y = deg_to_rad(float(row[1]) + 180.0) # Toward the last crag, over the well.
 		giant.scale = Vector3.ONE * float(row[3])
 		add_child(giant)
 	for i: int in 4:
 		var wide := 9.6 - i * 0.3
-		_mist(Vector3(0, -24.2 - i * 1.7, 0), wide, Color("#8a97a3"), 0.42)
+		_mist(Vector3(0, -24.2 - i * 1.7, 0), wide, Color("#56606a"), 0.34)
 
 
 func _mist(at: Vector3, wide: float, color: Color, strength: float) -> void:
