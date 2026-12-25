@@ -8,6 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floor_kit import *
+import reststop_motel as motel
 
 S = "reststop/"
 AQUA = "reststop_turquoise"
@@ -141,63 +142,14 @@ props["reststop_guardrail"] = prop(rail_end)
 props["reststop_stripe"] = prop([b(.1, .006, 3.4, 0, 0, 0, "#aeb6b4 r0.5")])
 props["reststop_wheel_stop"] = prop([s(1.7, .12, .16, 0, 0, 0, "reststop_concrete", r=.03)])
 props["reststop_post"] = prop([s(.1, 3.75, .1, 0, 0, 0, WHITE)])
-props["reststop_wall_lamp"] = prop([b(.12, .16, .05, 0, 0, 0, DARK), sph(.16, .18, .16, 0, -.01, .1, "#ffe2b0 r0.4 g2.4", sides=24)])
 props["reststop_planter"] = prop([s(1.1, .32, .34, 0, 0, 0, "reststop_concrete", r=.03), b(1.0, .02, .26, 0, .31, 0, "#1c1812 r1"), *[sph(.3, .3, .26, -.36 + .24 * i, .27 + .03 * (i % 2), 0, "#1e3a2a r0.95", sides=9) for i in range(4)]])
 
-# --- The motel
+# --- The motel: see reststop_motel.py
 
-DOOR = [b(.95, 2.1, .03, -.95, 0, 0, AQUA), b(.07, 2.17, .05, -1.46, 0, 0, WHITE), b(.07, 2.17, .05, -.44, 0, 0, WHITE), b(1.09, .07, .05, -.95, 2.1, 0, WHITE), b(.13, .02, .03, -.6, 1.02, .05, STEEL), b(.05, .05, .02, -.6, 1.17, .02, "chrome")]
-WINDOW = [b(1.6, .06, .06, .95, .87, .01, WHITE), b(1.6, .06, .05, .95, 2.07, 0, WHITE), *[b(.06, 1.2, .05, x, .9, 0, WHITE) for x in (.18, .95, 1.72)], b(1.44, 1.14, .004, .95, .93, .022, "glass")]
-props["reststop_false_front"] = prop(DOOR + WINDOW, script=S + "false_front")
-props["reststop_room_door"] = prop([], script=S + "room_door")
-props["reststop_glass_door"] = prop([], script=S + "room_door")
-props["reststop_doormat"] = prop([b(.75, .015, .45, 0, 0, 0, "#22302e r1")])
+props.update(motel.props)
 
-props["reststop_bed"] = prop([
-    s(1.5, .28, 2.0, 0, 0, 0, WOOD, r=.02), s(1.52, .24, 2.02, 0, .28, 0, LINEN, r=.07), b(1.58, .22, 1.42, 0, .335, .31, SPREAD, r=.07), b(1.56, .06, .2, 0, .50, -.32, LINEN, r=.02),
-    *[b(.6, .14, .38, x, .51, -.76, LINEN, r=.06) for x in (-.36, .36)], s(1.7, 1.05, .06, 0, 0, -1.03, WOOD, r=.02), b(1.5, .3, .02, 0, .68, -.99, AQUA),
-], script=S + "bed")
-props["reststop_bed_slept"] = prop([
-    s(1.5, .28, 2.0, 0, 0, 0, WOOD, r=.02), s(1.52, .24, 2.02, 0, .28, 0, LINEN, r=.07),
-    b(.95, .08, 1.3, .33, .49, .33, SPREAD, r=.035, turn=[0, 6, 0]), b(.8, .1, 1.05, -.12, .49, .45, SPREAD, r=.04, turn=[0, -24, 3]), sph(.8, .17, .6, -.2, .45, .35, SPREAD),
-    b(.6, .13, .38, -.38, .51, -.72, LINEN, r=.06, turn=[0, 14, 0]), b(.6, .14, .38, .36, .51, -.77, LINEN, r=.06), sph(.3, .06, .22, .36, .62, -.76, "#c4cac6 r0.95"),
-    s(1.7, 1.05, .06, 0, 0, -1.03, WOOD, r=.02), b(1.5, .3, .02, 0, .68, -.99, AQUA),
-], script=S + "bed")
-props["reststop_nightstand"] = prop([
-    s(.46, .3, .38, 0, 0, 0, WOOD), *[b(.02, .2, .38, x, .3, 0, WOOD) for x in (-.22, .22)], b(.46, .2, .02, 0, .3, -.18, WOOD), hit(.46, .2, .36, 0, .3, -.01), s(.5, .035, .42, 0, .5, 0, WOOD, r=.01),
-], script=S + "nightstand")
-props["reststop_lamp"] = prop([lathe([[0, 0], [.07, 0], [.075, .02], [.03, .05], [.06, .14], [.05, .24], [.015, .28], [.012, .36]], 0, 0, 0, "#12807e r0.2")], script=S + "lamp")
-props["reststop_dresser"] = prop([
-    s(1.16, .62, .46, 0, 0, 0, WOOD, r=.015), *[b(.53, .24, .01, x, y, .232, PALE) for x in (-.285, .285) for y in (.06, .33)], *[b(.14, .016, .02, x, y, .245, "chrome") for x in (-.285, .285) for y in (.18, .45)],
-])
-props["reststop_tv"] = prop([s(.66, .46, .40, 0, .02, -.0, "#3a2818 r0.4", r=.02), b(.52, .4, .02, -.07, .06, .205, "#0c0e0f r0.3"), b(.13, .4, .02, .25, .06, .205, "#8a8f8c r0.4 m0.6"), *[tube([[0, 0, 0], [q * .16, .3, -.06]], .003, "chrome", x=0, y=.48, z=-.05, sides=5) for q in (-1, 1)]], script=S + "tv")
-props["reststop_chair"] = prop([
-    s(.5, .1, .48, 0, .36, .02, "#c8561c r0.9", r=.04), b(.5, .42, .09, 0, .44, -.22, "#c8561c r0.9", r=.04, turn=[-8, 0, 0]), *[cyl(.035, .37, x, 0, z, WOOD) for x in (-.2, .2) for z in (-.18, .2)],
-], seats=[{"at": [0, .46, .02], "size": [.52, .9, .52]}])
-props["reststop_side_table"] = prop([s(.5, .03, .5, 0, .5, 0, WOOD, r=.012), cyl(.05, .5, 0, 0, 0, WOOD), cyl(.34, .02, 0, 0, 0, WOOD)])
-props["reststop_air"] = prop([s(1.0, .5, .2, 0, .06, 0, "#b8beba r0.45", r=.02), b(.9, .1, .02, 0, .42, .1, DARK), *[b(.86, .012, .02, 0, .12 + i * .045, .1, "#8a9290 r0.5") for i in range(6)], b(.12, .05, .02, .4, .5, .1, DARK)], script=S + "air")
-props["reststop_shower"] = prop([
-    s(1.62, .06, .74, 0, 0, 0, "white_gloss"), s(1.62, .5, .07, 0, 0, .335, "white_gloss", r=.02), s(1.62, .5, .07, 0, 0, -.335, "white_gloss", r=.02), s(.08, .5, .74, -.77, 0, 0, "white_gloss", r=.02), s(.08, .5, .74, .77, 0, 0, "white_gloss", r=.02),
-    b(1.62, 1.6, .012, 0, .5, -.365, "tile_teal"), tube([[-.8, 1.95, .36], [.8, 1.95, .36]], .011, "chrome"), tube([[-.8, 1.98, 0], [-.66, 2.04, 0], [-.58, 2.0, 0]], .01, "chrome"), cyl(.09, .03, -.56, 1.97, 0, "chrome"),
-    lying(.05, .05, -.74, .92, 0, "chrome", [0, 0, 90]), b(.02, .02, .13, -.72, .915, 0, "chrome"),
-], script=S + "shower")
-props["reststop_mirror"] = prop([b(.6, .75, .02, 0, 0, 0, "#dfe8ea r0.03 m1"), b(.64, .04, .04, 0, .76, 0, "#f4f8f4 g1.8")])
-props["reststop_picture"] = prop([b(.9, .6, .03, 0, 0, 0, WOOD), b(.82, .52, .032, 0, .04, 0, "#12302f r0.8"), b(.82, .012, .034, 0, .22, 0, "#c8763c r0.8"), lying(.12, .034, .2, .40, .001, "#e8d0a0 r0.8", [90, 0, 0])])
 
-# The office
-props["reststop_desk"] = prop([
-    s(3.2, 1.0, .6, 0, 0, 0, PALE, r=.01), b(3.24, .05, .7, 0, 1.0, 0, "#12605e r0.35", r=.015), *[b(.62, .7, .01, -1.2 + i * .8, .16, .302, WOOD) for i in range(4)], b(3.2, .1, .62, 0, 0, 0, DARK),
-])
-props["reststop_register"] = prop([b(.44, .025, .32, 0, 0, 0, "#12302f r0.7", r=.008), b(.4, .02, .29, 0, .008, 0, "#e9e4d2 r0.9")], script=S + "register")
-props["reststop_key_board"] = prop([b(.72, .56, .02, 0, -.27, 0, WOOD), b(.66, .5, .022, 0, -.24, 0, "#12302f r0.8")], script=S + "key_board")
-props["reststop_switches"] = prop([b(.36, .2, .03, 0, -.1, 0, "#a8b0ae r0.45 m0.5", r=.008)], script=S + "switches")
-cells = [b(.012, .54, .2, -.4 + i * .2, 0, .1, WOOD) for i in range(5)] + [b(.812, .012, .2, 0, i * .176, .1, WOOD) for i in range(4)]
-props["reststop_pigeonholes"] = prop([b(.82, .54, .01, 0, 0, .005, "#3a2616 r0.8"), *cells, *[b(.13, .004, .15, x, y, .1, c, turn=[0, t, 0]) for x, y, c, t in ((-.3, .19, "#e8e4d6 r0.9", 5), (.3, .37, "#c8d8d4 r0.9", -8), (.1, .02, "#e8d8b0 r0.9", 12), (.3, .02, "#e8e4d6 r0.9", 3))]])
-props["reststop_sofa"] = prop([
-    s(1.7, .22, .75, 0, .16, 0, "#1b6a68 r0.9", r=.05), b(1.66, .42, .16, 0, .38, -.29, "#1b6a68 r0.9", r=.06, turn=[-8, 0, 0]), *[b(.72, .12, .6, x, .34, .05, "#22817e r0.9", r=.05) for x in (-.37, .37)],
-    *[s(.12, .5, .74, x, .1, 0, "#1b6a68 r0.9", r=.05) for x in (-.83, .83)], *[cyl(.04, .16, x, 0, z, WOOD) for x in (-.75, .75) for z in (-.3, .3)],
-], seats=[{"at": [x, .46, .05], "size": [.72, .9, .7]} for x in (-.37, .37)])
-props["reststop_plant"] = prop([lathe([[.14, 0], [.18, .3], [.16, .3], [.15, .26], [0, .26]], 0, 0, 0, "#c8561c r0.5", solid=True), *[tube([[0, .26, 0], [.12 * math.cos(a), .7 + .1 * (i % 3), .12 * math.sin(a)], [.34 * math.cos(a), .8 + .16 * (i % 3), .34 * math.sin(a)]], .014, "#24503a r0.8", sides=5) for i, a in enumerate([k * .9 for k in range(7)])]])
+
 
 # --- The laundry
 
@@ -240,7 +192,6 @@ props["reststop_coffee"] = prop([b(.6, .06, .36, 0, 0, 0, STEEL, r=.01), *[cyl(.
 props["reststop_roller"] = prop([b(.66, .12, .44, 0, 0, 0, STEEL, r=.012), *[b(.02, .5, .44, x, .1, 0, STEEL) for x in (-.32, .32)], b(.66, .03, .46, 0, .6, 0, "#c8561c r0.4"), b(.6, .012, .012, 0, .585, .1, "#ffd090 g3"), b(.62, .34, .006, 0, .26, -.215, "#dfe6e4 r0.3")], script=S + "roller")
 props["reststop_postcards"] = prop([cyl(.4, .03, 0, 0, 0, DARK), hit(.4, 1.6, .06, 0, 0, 0), cyl(.03, 1.6, 0, 0, -.02, STEEL), *[tube([[x, .72, .03], [x, 1.5, .03]], .003, STEEL, sides=5) for x in (-.19, 0, .19)], *[tube([[-.19, y, .06], [.19, y, .06]], .003, STEEL, sides=5) for y in (.83, 1.0, 1.19, 1.36)], b(.4, .12, .012, 0, 1.54, .02, "#12807e r0.5")], script=S + "postcards")
 props["reststop_writing_ledge"] = prop([s(.62, .03, .32, 0, .93, 0, PALE, r=.01), *[b(.03, .16, .2, x, .77, -.05, STEEL) for x in (-.25, .25)]], script=S + "writing_ledge")
-props["reststop_staff_door"] = prop([s(.95, 2.1, .05, 0, 0, 0, "#7c8a88 r0.5"), *[b(.07, 2.17, .07, x, 0, 0, WHITE) for x in (-.5, .5)], b(1.07, .07, .07, 0, 2.1, 0, WHITE), b(.13, .02, .04, .35, 1.0, .05, "chrome")], script=S + "staff_door")
 props["reststop_band"] = prop([b(1.0, .22, .012, 0, 0, 0, "#129490 r0.5"), b(1.0, .06, .013, 0, -.08, 0, "#c8561c r0.5")])
 props["reststop_bollard"] = prop([s(.12, .7, .12, 0, 0, 0, DARK, r=.02), b(.124, .09, .124, 0, .56, 0, "#ffd8a0 g2")])
 props["reststop_string_lights"] = prop([*[s(.05, 2.3, .05, x, 0, 0, STEEL) for x in (-3, 0, 3)], *[tube([[x0 + 3 * t, 2.27 - 1.2 * t * (1 - t), 0] for t in [i / 10 for i in range(11)]], .006, DARK, sides=5) for x0 in (-3, 0)],
@@ -291,20 +242,21 @@ rooms = [
 
 walls = [
     wall("facade", [-20, 1.3], [9, 1.3], STUCCO, front(gap("breezeway", 1.9, 2.6, 2.5), window("w101", 5.7, 1.5, 1.2, .9), gap("d101", 7.7, .97, 2.12), gap("dlaundry", 13.4, .97, 2.12), window("wlaundry", 15.6, 2.8, 1.75, .75), gap("elevator", 20, 1.2, 2.2), gap("doffice", 23.4, .97, 2.12), window("woffice", 26.2, 2.4, 1.35, .9))),
-    wall("breezeway_east", [-16.2, -6.2], [-16.2, 1.3], STUCCO), wall("room101_east", [-11.4, -6.2], [-11.4, 1.3], "#c4beaa r0.85"),
-    wall("bath101_wall", [-16.2, -3.6], [-11.4, -3.6], "#c4beaa r0.85", [door("bath101", 4.0, .8, 2.05)]),
-    wall("laundry_west", [-7.4, -5], [-7.4, 1.3], WHITE), wall("laundry_north", [-7.4, -5], [-2.2, -5], WHITE), wall("shaft_west", [-2.2, -5], [-2.2, 1.3], WHITE), wall("shaft_north", [-2.2, -2.2], [2.2, -2.2], WHITE),
-    wall("shaft_east", [2.2, -5], [2.2, 1.3], "hotel_odd_paneling"), wall("office_north", [2.2, -5], [9, -5], "hotel_odd_paneling"),
-    wall("store_west", [9, -6.2], [9, 3.0], WHITE), wall("store_front", [9, 3.0], [20, 3.0], STUCCO, front(window("wstore1", 1.15, 1.6, 2.35, .3), gap("dstore", 2.6, 1.0, 2.12), window("wstore2", 5.0, 3.4, 2.35, .3), window("wstore3", 8.8, 3.6, 2.35, .3))),
-    wall("store_east", [20, -6.2], [20, 3.0], WHITE), wall("back", [-20, -6.2], [20, -6.2], STUCCO, front(gap("back_gap", 1.9, 2.6, 2.5))),
+    wall("breezeway_east", [-16.2, -6.2], [-16.2, 1.3], STUCCO), wall("room101_east", [-11.4, -6.2], [-11.4, 1.3], "reststop_plaster"),
+    wall("bath101_wall", [-16.2, -3.6], [-11.4, -3.6], "reststop_plaster", [gap("bath101", 4.0, .8, 2.05)]),
+    wall("laundry_west", [-7.4, -5], [-7.4, 1.3], "reststop_block"), wall("laundry_north", [-7.4, -5], [-2.2, -5], "reststop_block"), wall("shaft_west", [-2.2, -5], [-2.2, 1.3], "reststop_block"), wall("shaft_north", [-2.2, -2.2], [2.2, -2.2], "reststop_block"),
+    wall("shaft_east", [2.2, -5], [2.2, 1.3], "reststop_paneling"), wall("office_north", [2.2, -5], [9, -5], "reststop_paneling"),
+    wall("store_west", [9, -6.2], [9, 3.0], "reststop_block"), wall("store_front", [9, 3.0], [20, 3.0], STUCCO, front(window("wstore1", 1.15, 1.6, 2.35, .3), gap("dstore", 2.6, 1.0, 2.12), window("wstore2", 5.0, 3.4, 2.35, .3), window("wstore3", 8.8, 3.6, 2.35, .3))),
+    wall("store_east", [20, -6.2], [20, 3.0], "reststop_block"), wall("back", [-20, -6.2], [20, -6.2], STUCCO, front(gap("back_gap", 1.9, 2.6, 2.5))),
     wall("west", [-20, -15], [-20, -6.2], NIGHT), wall("west_mid", [-20, -6.2], [-20, 1.3], STUCCO), wall("west_lot", [-20, 1.3], [-20, 15], NIGHT, height=4.0), wall("south", [-20, 15], [20, 15], NIGHT, height=4.0), wall("east_lot", [20, 3.0], [20, 15], NIGHT, height=4.0),
     wall("field_north", [-20, -15], [8, -15], NIGHT), wall("pool_east", [8, -15], [8, -6.2], NIGHT),
 ] + on(1,
     wall("facade_up", [-20, 1.3], [9, 1.3], STUCCO, front(window("w201", 1.7, 1.5, 1.2, .9), gap("d201", 3.7, .97, 2.12), gap("d202", 5.5, .97, 2.12), window("w202", 7.5, 1.5, 1.2, .9), gap("elevator_up", 20, 1.2, 2.2))),
-    wall("room201_west", [-20, -6.2], [-20, 1.3], "#c4beaa r0.85"), wall("between", [-15.4, -6.2], [-15.4, 1.3], "#c4beaa r0.85", [door("between", 5.85, .85, 2.05)]), wall("room202_east", [-10.8, -6.2], [-10.8, 1.3], "#c4beaa r0.85"), wall("rooms_north", [-20, -6.2], [-10.8, -6.2], "#c4beaa r0.85"),
-    wall("bath201_wall", [-20, -3.6], [-15.4, -3.6], "#c4beaa r0.85", [door("bath201", 3.9, .8, 2.05)]), wall("bath202_wall", [-15.4, -3.6], [-10.8, -3.6], "#c4beaa r0.85", [door("bath202", .9, .8, 2.05)]),
+    wall("room201_west", [-20, -6.2], [-20, 1.3], "reststop_plaster"), wall("between", [-15.4, -6.2], [-15.4, 1.3], "reststop_plaster", [gap("between", 5.85, .85, 2.05)]), wall("room202_east", [-10.8, -6.2], [-10.8, 1.3], "reststop_plaster"), wall("rooms_north", [-20, -6.2], [-10.8, -6.2], "reststop_plaster"),
+    wall("bath201_wall", [-20, -3.6], [-15.4, -3.6], "reststop_plaster", [gap("bath201", 3.9, .8, 2.05)]), wall("bath202_wall", [-15.4, -3.6], [-10.8, -3.6], "reststop_plaster", [gap("bath202", .9, .8, 2.05)]),
     wall("shaft_west_up", [-2.2, -2.2], [-2.2, 1.3], STUCCO), wall("shaft_east_up", [2.2, -2.2], [2.2, 1.3], STUCCO), wall("shaft_north_up", [-2.2, -2.2], [2.2, -2.2], STUCCO),
     wall("roof_west", [9, -6.2], [9, 1.3], STUCCO), wall("roof_north", [9, -6.2], [20, -6.2], NIGHT), wall("east_up", [20, -6.2], [20, 15], NIGHT), wall("west_up", [-20, 1.3], [-20, 15], NIGHT), wall("south_up", [-20, 15], [20, 15], NIGHT))
+walls += motel.walls
 
 wells = [well("night", [-20, 3.0, 20, 15], 0, 1, STUCCO)]
 flight = [stairs("outside", -12.4, 3.7, 90, 1.3, 4.0, 6.2, "reststop_concrete", rail=AQUA)]
@@ -383,6 +335,7 @@ lights = [
     Lt("bath201", -17.6, -4.9, 2.57, (.9, .3), .8, 4, FLUO), Lt("bath202", -13.2, -4.9, 2.57, (.9, .3), .8, 4, FLUO))
 
 wprops("reststop", props)
+placed += motel.placed
 placed.append({"id": "liminal_balloon", "kind": "liminal_balloon", "at": [0, 0], "set": {"spots": [[18.8, -5.2, 0], [-2.8, 0.7, 0], [8.5, -4.4, 0], [-19.4, -5.4, 0], [-19.5, -3.1, 1]]}})
 wfloor("reststop", 3.75, rooms, walls, placed, lights, wells=wells, stairs=flight, landings=tops, rails=rails)
 stop(72, "Exit 72", "reststop")

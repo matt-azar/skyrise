@@ -214,10 +214,6 @@
     "reststop_post": {"boxes": [
       {"size": [0.1, 3.75, 0.1], "at": [0, 0, 0], "material": "#d9dfdc r0.45"}
     ]},
-    "reststop_wall_lamp": {"boxes": [
-      {"size": [0.12, 0.16, 0.05], "at": [0, 0, 0], "material": "#15191b r0.5", "solid": false},
-      {"size": [0.16, 0.18, 0.16], "at": [0, -0.01, 0.1], "material": "#ffe2b0 r0.4 g2.4", "solid": false, "shape": "sphere", "sides": 24}
-    ]},
     "reststop_planter": {"merge": true, "boxes": [
       {"size": [1.1, 0.32, 0.34], "at": [0, 0, 0], "material": "reststop_concrete", "radius": 0.03},
       {"size": [1, 0.02, 0.26], "at": [0, 0.31, 0], "material": "#1c1812 r1", "solid": false},
@@ -226,182 +222,354 @@
       {"size": [0.3, 0.3, 0.26], "at": [0.12, 0.27, 0], "material": "#1e3a2a r0.95", "solid": false, "shape": "sphere", "sides": 9},
       {"size": [0.3, 0.3, 0.26], "at": [0.36, 0.3, 0], "material": "#1e3a2a r0.95", "solid": false, "shape": "sphere", "sides": 9}
     ]},
-    "reststop_false_front": {"merge": true, "script": "res://game/props/reststop/false_front.gd", "boxes": [
-      {"size": [0.95, 2.1, 0.03], "at": [-0.95, 0, 0], "material": "reststop_turquoise", "solid": false},
-      {"size": [0.07, 2.17, 0.05], "at": [-1.46, 0, 0], "material": "#d9dfdc r0.45", "solid": false},
-      {"size": [0.07, 2.17, 0.05], "at": [-0.44, 0, 0], "material": "#d9dfdc r0.45", "solid": false},
-      {"size": [1.09, 0.07, 0.05], "at": [-0.95, 2.1, 0], "material": "#d9dfdc r0.45", "solid": false},
-      {"size": [0.13, 0.02, 0.03], "at": [-0.6, 1.02, 0.05], "material": "#aab4b6 r0.35 m0.8", "solid": false},
-      {"size": [0.05, 0.05, 0.02], "at": [-0.6, 1.17, 0.02], "material": "chrome", "solid": false},
-      {"size": [1.6, 0.06, 0.06], "at": [0.95, 0.87, 0.01], "material": "#d9dfdc r0.45", "solid": false},
-      {"size": [1.6, 0.06, 0.05], "at": [0.95, 2.07, 0], "material": "#d9dfdc r0.45", "solid": false},
-      {"size": [0.06, 1.2, 0.05], "at": [0.18, 0.9, 0], "material": "#d9dfdc r0.45", "solid": false},
-      {"size": [0.06, 1.2, 0.05], "at": [0.95, 0.9, 0], "material": "#d9dfdc r0.45", "solid": false},
-      {"size": [0.06, 1.2, 0.05], "at": [1.72, 0.9, 0], "material": "#d9dfdc r0.45", "solid": false},
-      {"size": [1.44, 1.14, 0.004], "at": [0.95, 0.93, 0.022], "material": "glass", "solid": false}
+    "reststop_false_front": {"script": "res://game/props/reststop/false_front.gd", "models": [{"scene": "res://art/models/reststop_front/front.glb", "at": [0, 0, 0], "only": ["front", "pane"]}], "boxes": [
     ]},
     "reststop_room_door": {"script": "res://game/props/reststop/room_door.gd", "boxes": [
     ]},
     "reststop_glass_door": {"script": "res://game/props/reststop/room_door.gd", "boxes": [
     ]},
-    "reststop_doormat": {"boxes": [
-      {"size": [0.75, 0.015, 0.45], "at": [0, 0, 0], "material": "#22302e r1", "solid": false}
+    "reststop_inner_door": {"script": "res://game/props/reststop/inner_door.gd", "boxes": [
     ]},
-    "reststop_bed": {"merge": true, "script": "res://game/props/reststop/bed.gd", "boxes": [
-      {"size": [1.5, 0.28, 2], "at": [0, 0, 0], "material": "#5a3a22 r0.5", "radius": 0.02},
-      {"size": [1.52, 0.24, 2.02], "at": [0, 0.28, 0], "material": "#dde2dc r0.95", "radius": 0.07},
-      {"size": [1.58, 0.22, 1.42], "at": [0, 0.335, 0.31], "material": "#1b6a68 r0.95", "radius": 0.07, "solid": false},
-      {"size": [1.56, 0.06, 0.2], "at": [0, 0.5, -0.32], "material": "#dde2dc r0.95", "radius": 0.02, "solid": false},
-      {"size": [0.6, 0.14, 0.38], "at": [-0.36, 0.51, -0.76], "material": "#dde2dc r0.95", "radius": 0.06, "solid": false},
-      {"size": [0.6, 0.14, 0.38], "at": [0.36, 0.51, -0.76], "material": "#dde2dc r0.95", "radius": 0.06, "solid": false},
-      {"size": [1.7, 1.05, 0.06], "at": [0, 0, -1.03], "material": "#5a3a22 r0.5", "radius": 0.02},
-      {"size": [1.5, 0.3, 0.02], "at": [0, 0.68, -0.99], "material": "reststop_turquoise", "solid": false}
+    "reststop_staff_door": {"script": "res://game/props/reststop/staff_door.gd", "models": [{"scene": "res://art/models/reststop_staff_door/staff_door.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [0.95, 2.1, 0.05], "at": [0, 0, 0], "material": "none"}
     ]},
-    "reststop_bed_slept": {"merge": true, "script": "res://game/props/reststop/bed.gd", "boxes": [
-      {"size": [1.5, 0.28, 2], "at": [0, 0, 0], "material": "#5a3a22 r0.5", "radius": 0.02},
-      {"size": [1.52, 0.24, 2.02], "at": [0, 0.28, 0], "material": "#dde2dc r0.95", "radius": 0.07},
-      {"size": [0.95, 0.08, 1.3], "at": [0.33, 0.49, 0.33], "material": "#1b6a68 r0.95", "radius": 0.035, "turn": [0, 6, 0], "solid": false},
-      {"size": [0.8, 0.1, 1.05], "at": [-0.12, 0.49, 0.45], "material": "#1b6a68 r0.95", "radius": 0.04, "turn": [0, -24, 3], "solid": false},
-      {"size": [0.8, 0.17, 0.6], "at": [-0.2, 0.45, 0.35], "material": "#1b6a68 r0.95", "solid": false, "shape": "sphere"},
-      {"size": [0.6, 0.13, 0.38], "at": [-0.38, 0.51, -0.72], "material": "#dde2dc r0.95", "radius": 0.06, "turn": [0, 14, 0], "solid": false},
-      {"size": [0.6, 0.14, 0.38], "at": [0.36, 0.51, -0.77], "material": "#dde2dc r0.95", "radius": 0.06, "solid": false},
-      {"size": [0.3, 0.06, 0.22], "at": [0.36, 0.62, -0.76], "material": "#c4cac6 r0.95", "solid": false, "shape": "sphere"},
-      {"size": [1.7, 1.05, 0.06], "at": [0, 0, -1.03], "material": "#5a3a22 r0.5", "radius": 0.02},
-      {"size": [1.5, 0.3, 0.02], "at": [0, 0.68, -0.99], "material": "reststop_turquoise", "solid": false}
+    "reststop_doormat": {"models": [{"scene": "res://art/models/reststop_mat/mat.glb", "at": [0, 0, 0]}], "boxes": [
     ]},
-    "reststop_nightstand": {"merge": true, "script": "res://game/props/reststop/nightstand.gd", "boxes": [
-      {"size": [0.46, 0.3, 0.38], "at": [0, 0, 0], "material": "#5a3a22 r0.5"},
-      {"size": [0.02, 0.2, 0.38], "at": [-0.22, 0.3, 0], "material": "#5a3a22 r0.5", "solid": false},
-      {"size": [0.02, 0.2, 0.38], "at": [0.22, 0.3, 0], "material": "#5a3a22 r0.5", "solid": false},
-      {"size": [0.46, 0.2, 0.02], "at": [0, 0.3, -0.18], "material": "#5a3a22 r0.5", "solid": false},
+    "reststop_wall_lamp": {"models": [{"scene": "res://art/models/reststop_wall_lamp/wall_lamp.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "reststop_outlet": {"models": [{"scene": "res://art/models/reststop_fittings/fittings.glb", "at": [0, 0, 0], "only": ["outlet"]}], "boxes": [
+    ]},
+    "reststop_wall_vent": {"models": [{"scene": "res://art/models/reststop_fittings/fittings.glb", "at": [0, 0, 0], "only": ["vent"]}], "boxes": [
+    ]},
+    "reststop_bed": {"script": "res://game/props/reststop/bed.gd", "models": [{"scene": "res://art/models/reststop_bed/bed.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [1.5, 0.28, 2], "at": [0, 0, 0], "material": "none"},
+      {"size": [1.52, 0.24, 2.02], "at": [0, 0.28, 0], "material": "none"},
+      {"size": [1.7, 1.05, 0.06], "at": [0, 0, -1.03], "material": "none"}
+    ]},
+    "reststop_bed_slept": {"script": "res://game/props/reststop/bed.gd", "models": [{"scene": "res://art/models/reststop_bed_slept/bed_slept.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [1.5, 0.28, 2], "at": [0, 0, 0], "material": "none"},
+      {"size": [1.52, 0.24, 2.02], "at": [0, 0.28, 0], "material": "none"},
+      {"size": [1.7, 1.05, 0.06], "at": [0, 0, -1.03], "material": "none"}
+    ]},
+    "reststop_nightstand": {"script": "res://game/props/reststop/nightstand.gd", "models": [{"scene": "res://art/models/reststop_stand/stand.glb", "at": [0, 0, 0], "only": ["stand"]}], "boxes": [
+      {"size": [0.46, 0.3, 0.38], "at": [0, 0, 0], "material": "none"},
       {"size": [0.46, 0.2, 0.36], "at": [0, 0.3, -0.01], "material": "none"},
-      {"size": [0.5, 0.035, 0.42], "at": [0, 0.5, 0], "material": "#5a3a22 r0.5", "radius": 0.01}
+      {"size": [0.5, 0.035, 0.42], "at": [0, 0.5, 0], "material": "none"}
     ]},
-    "reststop_lamp": {"script": "res://game/props/reststop/lamp.gd", "boxes": [
-      {"size": [0.15, 0.36, 0.15], "at": [0, 0, 0], "material": "#12807e r0.2", "solid": false, "shape": "lathe", "points": [[0, 0], [0.07, 0], [0.075, 0.02], [0.03, 0.05], [0.06, 0.14], [0.05, 0.24], [0.015, 0.28], [0.012, 0.36]]}
+    "reststop_lamp": {"script": "res://game/props/reststop/lamp.gd", "models": [{"scene": "res://art/models/reststop_lamp/lamp.glb", "at": [0, 0, 0], "only": ["lamp"]}], "boxes": [
     ]},
-    "reststop_dresser": {"merge": true, "boxes": [
-      {"size": [1.16, 0.62, 0.46], "at": [0, 0, 0], "material": "#5a3a22 r0.5", "radius": 0.015},
-      {"size": [0.53, 0.24, 0.01], "at": [-0.285, 0.06, 0.232], "material": "#8a5f3a r0.55", "solid": false},
-      {"size": [0.53, 0.24, 0.01], "at": [-0.285, 0.33, 0.232], "material": "#8a5f3a r0.55", "solid": false},
-      {"size": [0.53, 0.24, 0.01], "at": [0.285, 0.06, 0.232], "material": "#8a5f3a r0.55", "solid": false},
-      {"size": [0.53, 0.24, 0.01], "at": [0.285, 0.33, 0.232], "material": "#8a5f3a r0.55", "solid": false},
-      {"size": [0.14, 0.016, 0.02], "at": [-0.285, 0.18, 0.245], "material": "chrome", "solid": false},
-      {"size": [0.14, 0.016, 0.02], "at": [-0.285, 0.45, 0.245], "material": "chrome", "solid": false},
-      {"size": [0.14, 0.016, 0.02], "at": [0.285, 0.18, 0.245], "material": "chrome", "solid": false},
-      {"size": [0.14, 0.016, 0.02], "at": [0.285, 0.45, 0.245], "material": "chrome", "solid": false}
+    "reststop_dresser": {"models": [{"scene": "res://art/models/reststop_dresser/dresser.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [1.16, 0.62, 0.46], "at": [0, 0, 0], "material": "none"}
     ]},
-    "reststop_tv": {"merge": true, "script": "res://game/props/reststop/tv.gd", "boxes": [
-      {"size": [0.66, 0.46, 0.4], "at": [0, 0.02, 0], "material": "#3a2818 r0.4", "radius": 0.02},
-      {"size": [0.52, 0.4, 0.02], "at": [-0.07, 0.06, 0.205], "material": "#0c0e0f r0.3", "solid": false},
-      {"size": [0.13, 0.4, 0.02], "at": [0.25, 0.06, 0.205], "material": "#8a8f8c r0.4 m0.6", "solid": false},
-      {"size": [0.32, 0.3, 0.12], "at": [0, 0.48, -0.05], "material": "chrome", "radius": 0.003, "solid": false, "shape": "tube", "points": [[0, 0, 0], [-0.16, 0.3, -0.06]], "sides": 5},
-      {"size": [0.32, 0.3, 0.12], "at": [0, 0.48, -0.05], "material": "chrome", "radius": 0.003, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0.16, 0.3, -0.06]], "sides": 5}
+    "reststop_tv": {"script": "res://game/props/reststop/tv.gd", "models": [{"scene": "res://art/models/reststop_tv/tv.glb", "at": [0, 0, 0], "only": ["case"]}], "boxes": [
+      {"size": [0.66, 0.46, 0.4], "at": [0, 0.02, 0], "material": "none"}
     ]},
-    "reststop_chair": {"merge": true, "seats": [{"at": [0, 0.46, 0.02], "size": [0.52, 0.9, 0.52]}], "boxes": [
-      {"size": [0.5, 0.1, 0.48], "at": [0, 0.36, 0.02], "material": "#c8561c r0.9", "radius": 0.04},
-      {"size": [0.5, 0.42, 0.09], "at": [0, 0.44, -0.22], "material": "#c8561c r0.9", "radius": 0.04, "turn": [-8, 0, 0], "solid": false},
-      {"size": [0.035, 0.37, 0.035], "at": [-0.2, 0, -0.18], "material": "#5a3a22 r0.5", "solid": false, "shape": "cylinder"},
-      {"size": [0.035, 0.37, 0.035], "at": [-0.2, 0, 0.2], "material": "#5a3a22 r0.5", "solid": false, "shape": "cylinder"},
-      {"size": [0.035, 0.37, 0.035], "at": [0.2, 0, -0.18], "material": "#5a3a22 r0.5", "solid": false, "shape": "cylinder"},
-      {"size": [0.035, 0.37, 0.035], "at": [0.2, 0, 0.2], "material": "#5a3a22 r0.5", "solid": false, "shape": "cylinder"}
+    "reststop_chair": {"models": [{"scene": "res://art/models/reststop_chair/chair.glb", "at": [0, 0, 0]}], "seats": [{"at": [0, 0.46, 0.02], "size": [0.52, 0.9, 0.52]}], "boxes": [
+      {"size": [0.5, 0.1, 0.48], "at": [0, 0.36, 0.02], "material": "none"}
     ]},
-    "reststop_side_table": {"boxes": [
-      {"size": [0.5, 0.03, 0.5], "at": [0, 0.5, 0], "material": "#5a3a22 r0.5", "radius": 0.012},
-      {"size": [0.05, 0.5, 0.05], "at": [0, 0, 0], "material": "#5a3a22 r0.5", "solid": false, "shape": "cylinder"},
-      {"size": [0.34, 0.02, 0.34], "at": [0, 0, 0], "material": "#5a3a22 r0.5", "solid": false, "shape": "cylinder"}
+    "reststop_side_table": {"models": [{"scene": "res://art/models/reststop_table/table.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [0.5, 0.03, 0.5], "at": [0, 0.5, 0], "material": "none"}
     ]},
-    "reststop_air": {"merge": true, "script": "res://game/props/reststop/air.gd", "boxes": [
-      {"size": [1, 0.5, 0.2], "at": [0, 0.06, 0], "material": "#b8beba r0.45", "radius": 0.02},
-      {"size": [0.9, 0.1, 0.02], "at": [0, 0.42, 0.1], "material": "#15191b r0.5", "solid": false},
-      {"size": [0.86, 0.012, 0.02], "at": [0, 0.12, 0.1], "material": "#8a9290 r0.5", "solid": false},
-      {"size": [0.86, 0.012, 0.02], "at": [0, 0.165, 0.1], "material": "#8a9290 r0.5", "solid": false},
-      {"size": [0.86, 0.012, 0.02], "at": [0, 0.21, 0.1], "material": "#8a9290 r0.5", "solid": false},
-      {"size": [0.86, 0.012, 0.02], "at": [0, 0.255, 0.1], "material": "#8a9290 r0.5", "solid": false},
-      {"size": [0.86, 0.012, 0.02], "at": [0, 0.3, 0.1], "material": "#8a9290 r0.5", "solid": false},
-      {"size": [0.86, 0.012, 0.02], "at": [0, 0.345, 0.1], "material": "#8a9290 r0.5", "solid": false},
-      {"size": [0.12, 0.05, 0.02], "at": [0.4, 0.5, 0.1], "material": "#15191b r0.5", "solid": false}
+    "reststop_air": {"script": "res://game/props/reststop/air.gd", "models": [{"scene": "res://art/models/reststop_air/air.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [1, 0.5, 0.2], "at": [0, 0.06, 0], "material": "none"}
     ]},
-    "reststop_shower": {"merge": true, "script": "res://game/props/reststop/shower.gd", "boxes": [
-      {"size": [1.62, 0.06, 0.74], "at": [0, 0, 0], "material": "white_gloss"},
-      {"size": [1.62, 0.5, 0.07], "at": [0, 0, 0.335], "material": "white_gloss", "radius": 0.02},
-      {"size": [1.62, 0.5, 0.07], "at": [0, 0, -0.335], "material": "white_gloss", "radius": 0.02},
-      {"size": [0.08, 0.5, 0.74], "at": [-0.77, 0, 0], "material": "white_gloss", "radius": 0.02},
-      {"size": [0.08, 0.5, 0.74], "at": [0.77, 0, 0], "material": "white_gloss", "radius": 0.02},
-      {"size": [1.62, 1.6, 0.012], "at": [0, 0.5, -0.365], "material": "tile_teal", "solid": false},
-      {"size": [1.6, 1.95, 0.72], "at": [0, 0, 0], "material": "chrome", "radius": 0.011, "solid": false, "shape": "tube", "points": [[-0.8, 1.95, 0.36], [0.8, 1.95, 0.36]], "sides": 8},
-      {"size": [1.6, 2.04, 0.01], "at": [0, 0, 0], "material": "chrome", "radius": 0.01, "solid": false, "shape": "tube", "points": [[-0.8, 1.98, 0], [-0.66, 2.04, 0], [-0.58, 2, 0]], "sides": 8},
-      {"size": [0.09, 0.03, 0.09], "at": [-0.56, 1.97, 0], "material": "chrome", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.05, 0.05], "at": [-0.74, 0.895, 0], "material": "chrome", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
-      {"size": [0.02, 0.02, 0.13], "at": [-0.72, 0.915, 0], "material": "chrome", "solid": false}
+    "reststop_shower": {"script": "res://game/props/reststop/shower.gd", "models": [{"scene": "res://art/models/reststop_bath/bath.glb", "at": [0, 0, 0], "only": ["tub", "fittings"]}], "boxes": [
+      {"size": [1.62, 0.06, 0.74], "at": [0, 0, 0], "material": "none"},
+      {"size": [1.62, 0.5, 0.07], "at": [0, 0, 0.335], "material": "none"},
+      {"size": [1.62, 0.5, 0.07], "at": [0, 0, -0.335], "material": "none"},
+      {"size": [0.08, 0.5, 0.74], "at": [-0.77, 0, 0], "material": "none"},
+      {"size": [0.08, 0.5, 0.74], "at": [0.77, 0, 0], "material": "none"},
+      {"size": [1.62, 1.6, 0.012], "at": [0, 0.45, -0.374], "material": "tile_teal", "solid": false}
     ]},
-    "reststop_mirror": {"boxes": [
-      {"size": [0.6, 0.75, 0.02], "at": [0, 0, 0], "material": "#dfe8ea r0.03 m1", "solid": false},
-      {"size": [0.64, 0.04, 0.04], "at": [0, 0.76, 0], "material": "#f4f8f4 g1.8", "solid": false}
+    "reststop_mirror": {"models": [{"scene": "res://art/models/reststop_mirror/mirror.glb", "at": [0, 0, 0]}], "boxes": [
     ]},
-    "reststop_picture": {"merge": true, "boxes": [
-      {"size": [0.9, 0.6, 0.03], "at": [0, 0, 0], "material": "#5a3a22 r0.5", "solid": false},
-      {"size": [0.82, 0.52, 0.032], "at": [0, 0.04, 0], "material": "#12302f r0.8", "solid": false},
-      {"size": [0.82, 0.012, 0.034], "at": [0, 0.22, 0], "material": "#c8763c r0.8", "solid": false},
-      {"size": [0.12, 0.034, 0.12], "at": [0.2, 0.383, 0.001], "material": "#e8d0a0 r0.8", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"}
+    "reststop_picture": {"models": [{"scene": "res://art/models/reststop_picture/picture.glb", "at": [0, 0, 0]}], "boxes": [
     ]},
-    "reststop_desk": {"merge": true, "boxes": [
-      {"size": [3.2, 1, 0.6], "at": [0, 0, 0], "material": "#8a5f3a r0.55", "radius": 0.01},
-      {"size": [3.24, 0.05, 0.7], "at": [0, 1, 0], "material": "#12605e r0.35", "radius": 0.015, "solid": false},
-      {"size": [0.62, 0.7, 0.01], "at": [-1.2, 0.16, 0.302], "material": "#5a3a22 r0.5", "solid": false},
-      {"size": [0.62, 0.7, 0.01], "at": [-0.4, 0.16, 0.302], "material": "#5a3a22 r0.5", "solid": false},
-      {"size": [0.62, 0.7, 0.01], "at": [0.4, 0.16, 0.302], "material": "#5a3a22 r0.5", "solid": false},
-      {"size": [0.62, 0.7, 0.01], "at": [1.2, 0.16, 0.302], "material": "#5a3a22 r0.5", "solid": false},
-      {"size": [3.2, 0.1, 0.62], "at": [0, 0, 0], "material": "#15191b r0.5", "solid": false}
+    "reststop_desk": {"models": [{"scene": "res://art/models/reststop_desk/desk.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [3.2, 1, 0.6], "at": [0, 0, 0], "material": "none"}
     ]},
-    "reststop_register": {"script": "res://game/props/reststop/register.gd", "boxes": [
-      {"size": [0.44, 0.025, 0.32], "at": [0, 0, 0], "material": "#12302f r0.7", "radius": 0.008, "solid": false},
-      {"size": [0.4, 0.02, 0.29], "at": [0, 0.008, 0], "material": "#e9e4d2 r0.9", "solid": false}
+    "reststop_register": {"script": "res://game/props/reststop/register.gd", "models": [{"scene": "res://art/models/reststop_register/register.glb", "at": [0, 0, 0]}], "boxes": [
     ]},
-    "reststop_key_board": {"script": "res://game/props/reststop/key_board.gd", "boxes": [
-      {"size": [0.72, 0.56, 0.02], "at": [0, -0.27, 0], "material": "#5a3a22 r0.5", "solid": false},
-      {"size": [0.66, 0.5, 0.022], "at": [0, -0.24, 0], "material": "#12302f r0.8", "solid": false}
+    "reststop_key_board": {"script": "res://game/props/reststop/key_board.gd", "models": [{"scene": "res://art/models/reststop_key_board/key_board.glb", "at": [0, 0, 0]}], "boxes": [
     ]},
-    "reststop_switches": {"script": "res://game/props/reststop/switches.gd", "boxes": [
-      {"size": [0.36, 0.2, 0.03], "at": [0, -0.1, 0], "material": "#a8b0ae r0.45 m0.5", "radius": 0.008, "solid": false}
+    "reststop_switches": {"script": "res://game/props/reststop/switches.gd", "models": [{"scene": "res://art/models/reststop_switches/switches.glb", "at": [0, 0, 0], "only": ["panel"]}], "boxes": [
     ]},
-    "reststop_pigeonholes": {"merge": true, "boxes": [
-      {"size": [0.82, 0.54, 0.01], "at": [0, 0, 0.005], "material": "#3a2616 r0.8", "solid": false},
-      {"size": [0.012, 0.54, 0.2], "at": [-0.4, 0, 0.1], "material": "#5a3a22 r0.5", "solid": false},
-      {"size": [0.012, 0.54, 0.2], "at": [-0.2, 0, 0.1], "material": "#5a3a22 r0.5", "solid": false},
-      {"size": [0.012, 0.54, 0.2], "at": [0, 0, 0.1], "material": "#5a3a22 r0.5", "solid": false},
-      {"size": [0.012, 0.54, 0.2], "at": [0.2, 0, 0.1], "material": "#5a3a22 r0.5", "solid": false},
-      {"size": [0.012, 0.54, 0.2], "at": [0.4, 0, 0.1], "material": "#5a3a22 r0.5", "solid": false},
-      {"size": [0.812, 0.012, 0.2], "at": [0, 0, 0.1], "material": "#5a3a22 r0.5", "solid": false},
-      {"size": [0.812, 0.012, 0.2], "at": [0, 0.176, 0.1], "material": "#5a3a22 r0.5", "solid": false},
-      {"size": [0.812, 0.012, 0.2], "at": [0, 0.352, 0.1], "material": "#5a3a22 r0.5", "solid": false},
-      {"size": [0.812, 0.012, 0.2], "at": [0, 0.528, 0.1], "material": "#5a3a22 r0.5", "solid": false},
-      {"size": [0.13, 0.004, 0.15], "at": [-0.3, 0.19, 0.1], "material": "#e8e4d6 r0.9", "turn": [0, 5, 0], "solid": false},
-      {"size": [0.13, 0.004, 0.15], "at": [0.3, 0.37, 0.1], "material": "#c8d8d4 r0.9", "turn": [0, -8, 0], "solid": false},
-      {"size": [0.13, 0.004, 0.15], "at": [0.1, 0.02, 0.1], "material": "#e8d8b0 r0.9", "turn": [0, 12, 0], "solid": false},
-      {"size": [0.13, 0.004, 0.15], "at": [0.3, 0.02, 0.1], "material": "#e8e4d6 r0.9", "turn": [0, 3, 0], "solid": false}
+    "reststop_pigeonholes": {"models": [{"scene": "res://art/models/reststop_pigeonholes/pigeonholes.glb", "at": [0, 0, 0]}], "boxes": [
     ]},
-    "reststop_sofa": {"merge": true, "seats": [{"at": [-0.37, 0.46, 0.05], "size": [0.72, 0.9, 0.7]}, {"at": [0.37, 0.46, 0.05], "size": [0.72, 0.9, 0.7]}], "boxes": [
-      {"size": [1.7, 0.22, 0.75], "at": [0, 0.16, 0], "material": "#1b6a68 r0.9", "radius": 0.05},
-      {"size": [1.66, 0.42, 0.16], "at": [0, 0.38, -0.29], "material": "#1b6a68 r0.9", "radius": 0.06, "turn": [-8, 0, 0], "solid": false},
-      {"size": [0.72, 0.12, 0.6], "at": [-0.37, 0.34, 0.05], "material": "#22817e r0.9", "radius": 0.05, "solid": false},
-      {"size": [0.72, 0.12, 0.6], "at": [0.37, 0.34, 0.05], "material": "#22817e r0.9", "radius": 0.05, "solid": false},
-      {"size": [0.12, 0.5, 0.74], "at": [-0.83, 0.1, 0], "material": "#1b6a68 r0.9", "radius": 0.05},
-      {"size": [0.12, 0.5, 0.74], "at": [0.83, 0.1, 0], "material": "#1b6a68 r0.9", "radius": 0.05},
-      {"size": [0.04, 0.16, 0.04], "at": [-0.75, 0, -0.3], "material": "#5a3a22 r0.5", "solid": false, "shape": "cylinder"},
-      {"size": [0.04, 0.16, 0.04], "at": [-0.75, 0, 0.3], "material": "#5a3a22 r0.5", "solid": false, "shape": "cylinder"},
-      {"size": [0.04, 0.16, 0.04], "at": [0.75, 0, -0.3], "material": "#5a3a22 r0.5", "solid": false, "shape": "cylinder"},
-      {"size": [0.04, 0.16, 0.04], "at": [0.75, 0, 0.3], "material": "#5a3a22 r0.5", "solid": false, "shape": "cylinder"}
+    "reststop_sofa": {"models": [{"scene": "res://art/models/reststop_sofa/sofa.glb", "at": [0, 0, 0]}], "seats": [{"at": [-0.37, 0.46, 0.05], "size": [0.72, 0.9, 0.7]}, {"at": [0.37, 0.46, 0.05], "size": [0.72, 0.9, 0.7]}], "boxes": [
+      {"size": [1.7, 0.22, 0.75], "at": [0, 0.16, 0], "material": "none"},
+      {"size": [0.12, 0.5, 0.74], "at": [-0.83, 0.1, 0], "material": "none"},
+      {"size": [0.12, 0.5, 0.74], "at": [0.83, 0.1, 0], "material": "none"}
     ]},
-    "reststop_plant": {"merge": true, "boxes": [
-      {"size": [0.36, 0.3, 0.36], "at": [0, 0, 0], "material": "#c8561c r0.5", "shape": "lathe", "points": [[0.14, 0], [0.18, 0.3], [0.16, 0.3], [0.15, 0.26], [0, 0.26]]},
-      {"size": [0.68, 0.8, 0.01], "at": [0, 0, 0], "material": "#24503a r0.8", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0, 0.26, 0], [0.12, 0.7, 0], [0.34, 0.8, 0]], "sides": 5},
-      {"size": [0.4227, 0.96, 0.5327], "at": [0, 0, 0], "material": "#24503a r0.8", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0, 0.26, 0], [0.0746, 0.8, 0.094], [0.2113, 0.96, 0.2663]], "sides": 5},
-      {"size": [0.1545, 1.12, 0.6622], "at": [0, 0, 0], "material": "#24503a r0.8", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0, 0.26, 0], [-0.0273, 0.9, 0.1169], [-0.0772, 1.12, 0.3311]], "sides": 5},
-      {"size": [0.6148, 0.8, 0.2906], "at": [0, 0, 0], "material": "#24503a r0.8", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0, 0.26, 0], [-0.1085, 0.7, 0.0513], [-0.3074, 0.8, 0.1453]], "sides": 5},
-      {"size": [0.6098, 0.96, 0.3009], "at": [0, 0, 0], "material": "#24503a r0.8", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0, 0.26, 0], [-0.1076, 0.8, -0.0531], [-0.3049, 0.96, -0.1505]], "sides": 5},
-      {"size": [0.1433, 1.12, 0.6647], "at": [0, 0, 0], "material": "#24503a r0.8", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0, 0.26, 0], [-0.0253, 0.9, -0.1173], [-0.0717, 1.12, -0.3324]], "sides": 5},
-      {"size": [0.4316, 0.8, 0.5255], "at": [0, 0, 0], "material": "#24503a r0.8", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0, 0.26, 0], [0.0762, 0.7, -0.0927], [0.2158, 0.8, -0.2627]], "sides": 5}
+    "reststop_plant": {"models": [{"scene": "res://art/models/reststop_plant/plant.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [0.36, 0.3, 0.36], "at": [0, 0, 0], "material": "none"}
+    ]},
+    "reststop_base_101": {"merge": true, "boxes": [
+      {"size": [3.432, 0.092, 0.014], "at": [-0.579, 0, -2.338], "material": "#d9dfdc r0.45", "radius": 0.004, "solid": false},
+      {"size": [3.432, 0.02, 0.024], "at": [-0.579, 0, -2.333], "material": "#d9dfdc r0.45", "radius": 0.007, "solid": false},
+      {"size": [0.242, 0.092, 0.014], "at": [2.174, 0, -2.338], "material": "#d9dfdc r0.45", "radius": 0.004, "solid": false},
+      {"size": [0.242, 0.02, 0.024], "at": [2.174, 0, -2.333], "material": "#d9dfdc r0.45", "radius": 0.007, "solid": false},
+      {"size": [1.29, 0.092, 0.014], "at": [-1.65, 0, 2.338], "material": "#d9dfdc r0.45", "radius": 0.004, "solid": false},
+      {"size": [1.29, 0.02, 0.024], "at": [-1.65, 0, 2.333], "material": "#d9dfdc r0.45", "radius": 0.007, "solid": false},
+      {"size": [0.957, 0.092, 0.014], "at": [0.4735, 0, 2.338], "material": "#d9dfdc r0.45", "radius": 0.004, "solid": false},
+      {"size": [0.957, 0.02, 0.024], "at": [0.4735, 0, 2.333], "material": "#d9dfdc r0.45", "radius": 0.007, "solid": false},
+      {"size": [0.257, 0.092, 0.014], "at": [2.1665, 0, 2.338], "material": "#d9dfdc r0.45", "radius": 0.004, "solid": false},
+      {"size": [0.257, 0.02, 0.024], "at": [2.1665, 0, 2.333], "material": "#d9dfdc r0.45", "radius": 0.007, "solid": false},
+      {"size": [0.014, 0.092, 4.69], "at": [-2.288, 0, 0], "material": "#d9dfdc r0.45", "radius": 0.004, "solid": false},
+      {"size": [0.024, 0.02, 4.69], "at": [-2.283, 0, 0], "material": "#d9dfdc r0.45", "radius": 0.007, "solid": false},
+      {"size": [0.014, 0.092, 4.69], "at": [2.288, 0, 0], "material": "#d9dfdc r0.45", "radius": 0.004, "solid": false},
+      {"size": [0.024, 0.02, 4.69], "at": [2.283, 0, 0], "material": "#d9dfdc r0.45", "radius": 0.007, "solid": false}
+    ]},
+    "reststop_tiles_101": {"merge": true, "boxes": [
+      {"size": [4.59, 1.2, 0.009], "at": [0, 0, -1.1905], "material": "reststop_tile", "solid": false},
+      {"size": [4.59, 0.016, 0.014], "at": [0, 1.2, -1.188], "material": "#2f8f8a r0.2", "radius": 0.005, "solid": false},
+      {"size": [3.432, 1.2, 0.009], "at": [-0.579, 0, 1.1905], "material": "reststop_tile", "solid": false},
+      {"size": [3.432, 0.016, 0.014], "at": [-0.579, 1.2, 1.188], "material": "#2f8f8a r0.2", "radius": 0.005, "solid": false},
+      {"size": [0.242, 1.2, 0.009], "at": [2.174, 0, 1.1905], "material": "reststop_tile", "solid": false},
+      {"size": [0.242, 0.016, 0.014], "at": [2.174, 1.2, 1.188], "material": "#2f8f8a r0.2", "radius": 0.005, "solid": false},
+      {"size": [0.009, 1.2, 2.39], "at": [-2.2905, 0, 0], "material": "reststop_tile", "solid": false},
+      {"size": [0.014, 0.016, 2.39], "at": [-2.288, 1.2, 0], "material": "#2f8f8a r0.2", "radius": 0.005, "solid": false},
+      {"size": [0.009, 1.2, 2.39], "at": [2.2905, 0, 0], "material": "reststop_tile", "solid": false},
+      {"size": [0.014, 0.016, 2.39], "at": [2.288, 1.2, 0], "material": "#2f8f8a r0.2", "radius": 0.005, "solid": false}
+    ]},
+    "reststop_base_201": {"merge": true, "boxes": [
+      {"size": [3.342, 0.092, 0.014], "at": [-0.529, 0, -2.338], "material": "#d9dfdc r0.45", "radius": 0.004, "solid": false},
+      {"size": [3.342, 0.02, 0.024], "at": [-0.529, 0, -2.333], "material": "#d9dfdc r0.45", "radius": 0.007, "solid": false},
+      {"size": [0.142, 0.092, 0.014], "at": [2.129, 0, -2.338], "material": "#d9dfdc r0.45", "radius": 0.004, "solid": false},
+      {"size": [0.142, 0.02, 0.024], "at": [2.129, 0, -2.333], "material": "#d9dfdc r0.45", "radius": 0.007, "solid": false},
+      {"size": [1.1, 0.092, 0.014], "at": [-1.65, 0, 2.338], "material": "#d9dfdc r0.45", "radius": 0.004, "solid": false},
+      {"size": [1.1, 0.02, 0.024], "at": [-1.65, 0, 2.333], "material": "#d9dfdc r0.45", "radius": 0.007, "solid": false},
+      {"size": [0.957, 0.092, 0.014], "at": [0.3785, 0, 2.338], "material": "#d9dfdc r0.45", "radius": 0.004, "solid": false},
+      {"size": [0.957, 0.02, 0.024], "at": [0.3785, 0, 2.333], "material": "#d9dfdc r0.45", "radius": 0.007, "solid": false},
+      {"size": [0.257, 0.092, 0.014], "at": [2.0715, 0, 2.338], "material": "#d9dfdc r0.45", "radius": 0.004, "solid": false},
+      {"size": [0.257, 0.02, 0.024], "at": [2.0715, 0, 2.333], "material": "#d9dfdc r0.45", "radius": 0.007, "solid": false},
+      {"size": [0.014, 0.092, 4.69], "at": [-2.193, 0, 0], "material": "#d9dfdc r0.45", "radius": 0.004, "solid": false},
+      {"size": [0.024, 0.02, 4.69], "at": [-2.188, 0, 0], "material": "#d9dfdc r0.45", "radius": 0.007, "solid": false},
+      {"size": [0.014, 0.092, 2.667], "at": [2.193, 0, -1.0115], "material": "#d9dfdc r0.45", "radius": 0.004, "solid": false},
+      {"size": [0.024, 0.02, 2.667], "at": [2.188, 0, -1.0115], "material": "#d9dfdc r0.45", "radius": 0.007, "solid": false},
+      {"size": [0.014, 0.092, 1.057], "at": [2.193, 0, 1.8165], "material": "#d9dfdc r0.45", "radius": 0.004, "solid": false},
+      {"size": [0.024, 0.02, 1.057], "at": [2.188, 0, 1.8165], "material": "#d9dfdc r0.45", "radius": 0.007, "solid": false}
+    ]},
+    "reststop_tiles_201": {"merge": true, "boxes": [
+      {"size": [4.4, 1.2, 0.009], "at": [0, 0, -1.1955], "material": "reststop_tile", "solid": false},
+      {"size": [4.4, 0.016, 0.014], "at": [0, 1.2, -1.193], "material": "#2f8f8a r0.2", "radius": 0.005, "solid": false},
+      {"size": [3.342, 1.2, 0.009], "at": [-0.529, 0, 1.1955], "material": "reststop_tile", "solid": false},
+      {"size": [3.342, 0.016, 0.014], "at": [-0.529, 1.2, 1.193], "material": "#2f8f8a r0.2", "radius": 0.005, "solid": false},
+      {"size": [0.142, 1.2, 0.009], "at": [2.129, 0, 1.1955], "material": "reststop_tile", "solid": false},
+      {"size": [0.142, 0.016, 0.014], "at": [2.129, 1.2, 1.193], "material": "#2f8f8a r0.2", "radius": 0.005, "solid": false},
+      {"size": [0.009, 1.2, 2.4], "at": [-2.1955, 0, 0], "material": "reststop_tile", "solid": false},
+      {"size": [0.014, 0.016, 2.4], "at": [-2.193, 1.2, 0], "material": "#2f8f8a r0.2", "radius": 0.005, "solid": false},
+      {"size": [0.009, 1.2, 2.4], "at": [2.1955, 0, 0], "material": "reststop_tile", "solid": false},
+      {"size": [0.014, 0.016, 2.4], "at": [2.193, 1.2, 0], "material": "#2f8f8a r0.2", "radius": 0.005, "solid": false}
+    ]},
+    "reststop_base_202": {"merge": true, "boxes": [
+      {"size": [0.342, 0.092, 0.014], "at": [-2.029, 0, -2.338], "material": "#d9dfdc r0.45", "radius": 0.004, "solid": false},
+      {"size": [0.342, 0.02, 0.024], "at": [-2.029, 0, -2.333], "material": "#d9dfdc r0.45", "radius": 0.007, "solid": false},
+      {"size": [3.142, 0.092, 0.014], "at": [0.629, 0, -2.338], "material": "#d9dfdc r0.45", "radius": 0.004, "solid": false},
+      {"size": [3.142, 0.02, 0.024], "at": [0.629, 0, -2.333], "material": "#d9dfdc r0.45", "radius": 0.007, "solid": false},
+      {"size": [0.257, 0.092, 0.014], "at": [-2.0715, 0, 2.338], "material": "#d9dfdc r0.45", "radius": 0.004, "solid": false},
+      {"size": [0.257, 0.02, 0.024], "at": [-2.0715, 0, 2.333], "material": "#d9dfdc r0.45", "radius": 0.007, "solid": false},
+      {"size": [0.957, 0.092, 0.014], "at": [-0.3785, 0, 2.338], "material": "#d9dfdc r0.45", "radius": 0.004, "solid": false},
+      {"size": [0.957, 0.02, 0.024], "at": [-0.3785, 0, 2.333], "material": "#d9dfdc r0.45", "radius": 0.007, "solid": false},
+      {"size": [1.1, 0.092, 0.014], "at": [1.65, 0, 2.338], "material": "#d9dfdc r0.45", "radius": 0.004, "solid": false},
+      {"size": [1.1, 0.02, 0.024], "at": [1.65, 0, 2.333], "material": "#d9dfdc r0.45", "radius": 0.007, "solid": false},
+      {"size": [0.014, 0.092, 2.667], "at": [-2.193, 0, -1.0115], "material": "#d9dfdc r0.45", "radius": 0.004, "solid": false},
+      {"size": [0.024, 0.02, 2.667], "at": [-2.188, 0, -1.0115], "material": "#d9dfdc r0.45", "radius": 0.007, "solid": false},
+      {"size": [0.014, 0.092, 1.057], "at": [-2.193, 0, 1.8165], "material": "#d9dfdc r0.45", "radius": 0.004, "solid": false},
+      {"size": [0.024, 0.02, 1.057], "at": [-2.188, 0, 1.8165], "material": "#d9dfdc r0.45", "radius": 0.007, "solid": false},
+      {"size": [0.014, 0.092, 4.69], "at": [2.193, 0, 0], "material": "#d9dfdc r0.45", "radius": 0.004, "solid": false},
+      {"size": [0.024, 0.02, 4.69], "at": [2.188, 0, 0], "material": "#d9dfdc r0.45", "radius": 0.007, "solid": false}
+    ]},
+    "reststop_tiles_202": {"merge": true, "boxes": [
+      {"size": [4.4, 1.2, 0.009], "at": [0, 0, -1.1955], "material": "reststop_tile", "solid": false},
+      {"size": [4.4, 0.016, 0.014], "at": [0, 1.2, -1.193], "material": "#2f8f8a r0.2", "radius": 0.005, "solid": false},
+      {"size": [0.342, 1.2, 0.009], "at": [-2.029, 0, 1.1955], "material": "reststop_tile", "solid": false},
+      {"size": [0.342, 0.016, 0.014], "at": [-2.029, 1.2, 1.193], "material": "#2f8f8a r0.2", "radius": 0.005, "solid": false},
+      {"size": [3.142, 1.2, 0.009], "at": [0.629, 0, 1.1955], "material": "reststop_tile", "solid": false},
+      {"size": [3.142, 0.016, 0.014], "at": [0.629, 1.2, 1.193], "material": "#2f8f8a r0.2", "radius": 0.005, "solid": false},
+      {"size": [0.009, 1.2, 2.4], "at": [-2.1955, 0, 0], "material": "reststop_tile", "solid": false},
+      {"size": [0.014, 0.016, 2.4], "at": [-2.193, 1.2, 0], "material": "#2f8f8a r0.2", "radius": 0.005, "solid": false},
+      {"size": [0.009, 1.2, 2.4], "at": [2.1955, 0, 0], "material": "reststop_tile", "solid": false},
+      {"size": [0.014, 0.016, 2.4], "at": [2.193, 1.2, 0], "material": "#2f8f8a r0.2", "radius": 0.005, "solid": false}
+    ]},
+    "reststop_base_office": {"merge": true, "boxes": [
+      {"size": [6.59, 0.092, 0.014], "at": [0, 0, -3.038], "material": "#5d3a22 r0.45", "radius": 0.004, "solid": false},
+      {"size": [6.59, 0.02, 0.024], "at": [0, 0, -3.033], "material": "#5d3a22 r0.45", "radius": 0.007, "solid": false},
+      {"size": [6.59, 0.045, 0.02], "at": [0, 2.755, -3.035], "material": "#5d3a22 r0.45", "radius": 0.006, "solid": false},
+      {"size": [0.557, 0.092, 0.014], "at": [-3.0165, 0, 3.038], "material": "#5d3a22 r0.45", "radius": 0.004, "solid": false},
+      {"size": [0.557, 0.02, 0.024], "at": [-3.0165, 0, 3.033], "material": "#5d3a22 r0.45", "radius": 0.007, "solid": false},
+      {"size": [0.557, 0.045, 0.02], "at": [-3.0165, 2.755, 3.035], "material": "#5d3a22 r0.45", "radius": 0.006, "solid": false},
+      {"size": [4.947, 0.092, 0.014], "at": [0.8215, 0, 3.038], "material": "#5d3a22 r0.45", "radius": 0.004, "solid": false},
+      {"size": [4.947, 0.02, 0.024], "at": [0.8215, 0, 3.033], "material": "#5d3a22 r0.45", "radius": 0.007, "solid": false},
+      {"size": [4.947, 0.045, 0.02], "at": [0.8215, 2.755, 3.035], "material": "#5d3a22 r0.45", "radius": 0.006, "solid": false},
+      {"size": [0.014, 0.092, 6.09], "at": [-3.288, 0, 0], "material": "#5d3a22 r0.45", "radius": 0.004, "solid": false},
+      {"size": [0.024, 0.02, 6.09], "at": [-3.283, 0, 0], "material": "#5d3a22 r0.45", "radius": 0.007, "solid": false},
+      {"size": [0.02, 0.045, 6.09], "at": [-3.285, 2.755, 0], "material": "#5d3a22 r0.45", "radius": 0.006, "solid": false},
+      {"size": [0.014, 0.092, 6.09], "at": [3.288, 0, 0], "material": "#5d3a22 r0.45", "radius": 0.004, "solid": false},
+      {"size": [0.024, 0.02, 6.09], "at": [3.283, 0, 0], "material": "#5d3a22 r0.45", "radius": 0.007, "solid": false},
+      {"size": [0.02, 0.045, 6.09], "at": [3.285, 2.755, 0], "material": "#5d3a22 r0.45", "radius": 0.006, "solid": false}
+    ]},
+    "reststop_base_laundry": {"merge": true, "boxes": [
+      {"size": [5, 0.1, 0.005], "at": [0, 0, -3.0425], "material": "#2c3a39 r0.55", "radius": 0.002, "solid": false},
+      {"size": [5, 0.012, 0.014], "at": [0, 0, -3.038], "material": "#2c3a39 r0.55", "radius": 0.005, "solid": false},
+      {"size": [0.157, 0.1, 0.005], "at": [-2.4215, 0, 3.0425], "material": "#2c3a39 r0.55", "radius": 0.002, "solid": false},
+      {"size": [0.157, 0.012, 0.014], "at": [-2.4215, 0, 3.038], "material": "#2c3a39 r0.55", "radius": 0.005, "solid": false},
+      {"size": [3.757, 0.1, 0.005], "at": [0.6215, 0, 3.0425], "material": "#2c3a39 r0.55", "radius": 0.002, "solid": false},
+      {"size": [3.757, 0.012, 0.014], "at": [0.6215, 0, 3.038], "material": "#2c3a39 r0.55", "radius": 0.005, "solid": false},
+      {"size": [0.005, 0.1, 6.09], "at": [-2.4975, 0, 0], "material": "#2c3a39 r0.55", "radius": 0.002, "solid": false},
+      {"size": [0.014, 0.012, 6.09], "at": [-2.493, 0, 0], "material": "#2c3a39 r0.55", "radius": 0.005, "solid": false},
+      {"size": [0.005, 0.1, 6.09], "at": [2.4975, 0, 0], "material": "#2c3a39 r0.55", "radius": 0.002, "solid": false},
+      {"size": [0.014, 0.012, 6.09], "at": [2.493, 0, 0], "material": "#2c3a39 r0.55", "radius": 0.005, "solid": false}
+    ]},
+    "reststop_base_store": {"merge": true, "boxes": [
+      {"size": [0.7, 0.1, 0.005], "at": [-5.05, 0, -4.4875], "material": "#2c3a39 r0.55", "radius": 0.002, "solid": false},
+      {"size": [0.7, 0.012, 0.014], "at": [-5.05, 0, -4.483], "material": "#2c3a39 r0.55", "radius": 0.005, "solid": false},
+      {"size": [9.1, 0.1, 0.005], "at": [0.85, 0, -4.4875], "material": "#2c3a39 r0.55", "radius": 0.002, "solid": false},
+      {"size": [9.1, 0.012, 0.014], "at": [0.85, 0, -4.483], "material": "#2c3a39 r0.55", "radius": 0.005, "solid": false},
+      {"size": [1.942, 0.1, 0.005], "at": [-4.429, 0, 4.4875], "material": "#2c3a39 r0.55", "radius": 0.002, "solid": false},
+      {"size": [1.942, 0.012, 0.014], "at": [-4.429, 0, 4.483], "material": "#2c3a39 r0.55", "radius": 0.005, "solid": false},
+      {"size": [7.742, 0.1, 0.005], "at": [1.529, 0, 4.4875], "material": "#2c3a39 r0.55", "radius": 0.002, "solid": false},
+      {"size": [7.742, 0.012, 0.014], "at": [1.529, 0, 4.483], "material": "#2c3a39 r0.55", "radius": 0.005, "solid": false},
+      {"size": [0.005, 0.1, 8.98], "at": [-5.3975, 0, 0], "material": "#2c3a39 r0.55", "radius": 0.002, "solid": false},
+      {"size": [0.014, 0.012, 8.98], "at": [-5.393, 0, 0], "material": "#2c3a39 r0.55", "radius": 0.005, "solid": false},
+      {"size": [0.005, 0.1, 8.98], "at": [5.3975, 0, 0], "material": "#2c3a39 r0.55", "radius": 0.002, "solid": false},
+      {"size": [0.014, 0.012, 8.98], "at": [5.393, 0, 0], "material": "#2c3a39 r0.55", "radius": 0.005, "solid": false}
+    ]},
+    "reststop_foot_motel": {"merge": true, "boxes": [
+      {"size": [0.6, 0.3, 0.01], "at": [-14.2, 0, -0.045], "material": "#3f6b69 r0.6", "solid": false},
+      {"size": [0.6, 0.022, 0.018], "at": [-14.2, 0.3, -0.041], "material": "#335957 r0.6", "radius": 0.006, "solid": false},
+      {"size": [3.957, 0.3, 0.01], "at": [-9.3215, 0, -0.045], "material": "#3f6b69 r0.6", "solid": false},
+      {"size": [3.957, 0.022, 0.018], "at": [-9.3215, 0.3, -0.041], "material": "#335957 r0.6", "radius": 0.006, "solid": false},
+      {"size": [0.777, 0.3, 0.01], "at": [-5.8685, 0, -0.045], "material": "#3f6b69 r0.6", "solid": false},
+      {"size": [0.777, 0.022, 0.018], "at": [-5.8685, 0.3, -0.041], "material": "#335957 r0.6", "radius": 0.006, "solid": false},
+      {"size": [2.777, 0.3, 0.01], "at": [-3.0315, 0, -0.045], "material": "#3f6b69 r0.6", "solid": false},
+      {"size": [2.777, 0.022, 0.018], "at": [-3.0315, 0.3, -0.041], "material": "#335957 r0.6", "radius": 0.006, "solid": false},
+      {"size": [5.377, 0.3, 0.01], "at": [2.1315, 0, -0.045], "material": "#3f6b69 r0.6", "solid": false},
+      {"size": [5.377, 0.022, 0.018], "at": [2.1315, 0.3, -0.041], "material": "#335957 r0.6", "radius": 0.006, "solid": false},
+      {"size": [2.177, 0.3, 0.01], "at": [7.2685, 0, -0.045], "material": "#3f6b69 r0.6", "solid": false},
+      {"size": [2.177, 0.022, 0.018], "at": [7.2685, 0.3, -0.041], "material": "#335957 r0.6", "radius": 0.006, "solid": false},
+      {"size": [5.057, 0.3, 0.01], "at": [11.9715, 0, -0.045], "material": "#3f6b69 r0.6", "solid": false},
+      {"size": [5.057, 0.022, 0.018], "at": [11.9715, 0.3, -0.041], "material": "#335957 r0.6", "radius": 0.006, "solid": false}
+    ]},
+    "reststop_foot_balcony": {"merge": true, "boxes": [
+      {"size": [3.157, 0.3, 0.01], "at": [-12.9215, 0, -0.045], "material": "#3f6b69 r0.6", "solid": false},
+      {"size": [3.157, 0.022, 0.018], "at": [-12.9215, 0.3, -0.041], "material": "#335957 r0.6", "radius": 0.006, "solid": false},
+      {"size": [0.714, 0.3, 0.01], "at": [-9.9, 0, -0.045], "material": "#3f6b69 r0.6", "solid": false},
+      {"size": [0.714, 0.022, 0.018], "at": [-9.9, 0.3, -0.041], "material": "#335957 r0.6", "radius": 0.006, "solid": false},
+      {"size": [4.077, 0.3, 0.01], "at": [-6.4185, 0, -0.045], "material": "#3f6b69 r0.6", "solid": false},
+      {"size": [4.077, 0.022, 0.018], "at": [-6.4185, 0.3, -0.041], "material": "#335957 r0.6", "radius": 0.006, "solid": false},
+      {"size": [2.94, 0.3, 0.01], "at": [-1.85, 0, -0.045], "material": "#3f6b69 r0.6", "solid": false},
+      {"size": [2.94, 0.022, 0.018], "at": [-1.85, 0.3, -0.041], "material": "#335957 r0.6", "radius": 0.006, "solid": false},
+      {"size": [4.14, 0.3, 0.01], "at": [2.75, 0, -0.045], "material": "#3f6b69 r0.6", "solid": false},
+      {"size": [4.14, 0.022, 0.018], "at": [2.75, 0.3, -0.041], "material": "#335957 r0.6", "radius": 0.006, "solid": false},
+      {"size": [2.24, 0.3, 0.01], "at": [7.3, 0, -0.045], "material": "#3f6b69 r0.6", "solid": false},
+      {"size": [2.24, 0.022, 0.018], "at": [7.3, 0.3, -0.041], "material": "#335957 r0.6", "radius": 0.006, "solid": false},
+      {"size": [1.74, 0.3, 0.01], "at": [10.35, 0, -0.045], "material": "#3f6b69 r0.6", "solid": false},
+      {"size": [1.74, 0.022, 0.018], "at": [10.35, 0.3, -0.041], "material": "#335957 r0.6", "radius": 0.006, "solid": false},
+      {"size": [2.22, 0.3, 0.01], "at": [13.39, 0, -0.045], "material": "#3f6b69 r0.6", "solid": false},
+      {"size": [2.22, 0.022, 0.018], "at": [13.39, 0.3, -0.041], "material": "#335957 r0.6", "radius": 0.006, "solid": false}
+    ]},
+    "reststop_casing_room": {"merge": true, "boxes": [
+      {"size": [0.065, 1.2, 0.024], "at": [-0.7825, 0, 0.112], "material": "#d9dfdc r0.45", "radius": 0.005, "solid": false},
+      {"size": [0.065, 1.2, 0.024], "at": [0.7825, 0, 0.112], "material": "#d9dfdc r0.45", "radius": 0.005, "solid": false},
+      {"size": [1.63, 0.065, 0.024], "at": [0, 1.2, 0.112], "material": "#d9dfdc r0.45", "radius": 0.005, "solid": false},
+      {"size": [0.012, 1.212, 0.009], "at": [-0.809, 0, 0.124], "material": "#d9dfdc r0.45", "radius": 0.003, "solid": false},
+      {"size": [0.012, 1.212, 0.009], "at": [0.809, 0, 0.124], "material": "#d9dfdc r0.45", "radius": 0.003, "solid": false},
+      {"size": [1.63, 0.012, 0.009], "at": [0, 1.253, 0.124], "material": "#d9dfdc r0.45", "radius": 0.003, "solid": false},
+      {"size": [1.68, 0.03, 0.064], "at": [0, -0.03, 0.132], "material": "#d9dfdc r0.45", "radius": 0.007, "solid": false},
+      {"size": [1.62, 0.055, 0.021], "at": [0, -0.085, 0.1105], "material": "#d9dfdc r0.45", "radius": 0.004, "solid": false},
+      {"size": [0.062, 1.2, 0.015], "at": [-0.781, 0, -0.1175], "material": "#d9dfdc r0.45", "radius": 0.005, "solid": false},
+      {"size": [0.062, 1.2, 0.015], "at": [0.781, 0, -0.1175], "material": "#d9dfdc r0.45", "radius": 0.005, "solid": false},
+      {"size": [1.624, 0.062, 0.015], "at": [0, 1.2, -0.1175], "material": "#d9dfdc r0.45", "radius": 0.005, "solid": false},
+      {"size": [0.012, 1.212, 0.009], "at": [-0.806, 0, -0.125], "material": "#d9dfdc r0.45", "radius": 0.003, "solid": false},
+      {"size": [0.012, 1.212, 0.009], "at": [0.806, 0, -0.125], "material": "#d9dfdc r0.45", "radius": 0.003, "solid": false},
+      {"size": [1.624, 0.012, 0.009], "at": [0, 1.25, -0.125], "material": "#d9dfdc r0.45", "radius": 0.003, "solid": false},
+      {"size": [1.674, 0.03, 0.055], "at": [0, -0.03, -0.1375], "material": "#d9dfdc r0.45", "radius": 0.007, "solid": false},
+      {"size": [1.614, 0.055, 0.012], "at": [0, -0.085, -0.116], "material": "#d9dfdc r0.45", "radius": 0.004, "solid": false}
+    ]},
+    "reststop_casing_laundry": {"merge": true, "boxes": [
+      {"size": [0.065, 1.75, 0.024], "at": [-1.4325, 0, 0.112], "material": "#d9dfdc r0.45", "radius": 0.005, "solid": false},
+      {"size": [0.065, 1.75, 0.024], "at": [1.4325, 0, 0.112], "material": "#d9dfdc r0.45", "radius": 0.005, "solid": false},
+      {"size": [2.93, 0.065, 0.024], "at": [0, 1.75, 0.112], "material": "#d9dfdc r0.45", "radius": 0.005, "solid": false},
+      {"size": [0.012, 1.762, 0.009], "at": [-1.459, 0, 0.124], "material": "#d9dfdc r0.45", "radius": 0.003, "solid": false},
+      {"size": [0.012, 1.762, 0.009], "at": [1.459, 0, 0.124], "material": "#d9dfdc r0.45", "radius": 0.003, "solid": false},
+      {"size": [2.93, 0.012, 0.009], "at": [0, 1.803, 0.124], "material": "#d9dfdc r0.45", "radius": 0.003, "solid": false},
+      {"size": [2.98, 0.03, 0.064], "at": [0, -0.03, 0.132], "material": "#d9dfdc r0.45", "radius": 0.007, "solid": false},
+      {"size": [2.92, 0.055, 0.021], "at": [0, -0.085, 0.1105], "material": "#d9dfdc r0.45", "radius": 0.004, "solid": false},
+      {"size": [0.062, 1.75, 0.015], "at": [-1.431, 0, -0.1175], "material": "#d9dfdc r0.45", "radius": 0.005, "solid": false},
+      {"size": [0.062, 1.75, 0.015], "at": [1.431, 0, -0.1175], "material": "#d9dfdc r0.45", "radius": 0.005, "solid": false},
+      {"size": [2.924, 0.062, 0.015], "at": [0, 1.75, -0.1175], "material": "#d9dfdc r0.45", "radius": 0.005, "solid": false},
+      {"size": [0.012, 1.762, 0.009], "at": [-1.456, 0, -0.125], "material": "#d9dfdc r0.45", "radius": 0.003, "solid": false},
+      {"size": [0.012, 1.762, 0.009], "at": [1.456, 0, -0.125], "material": "#d9dfdc r0.45", "radius": 0.003, "solid": false},
+      {"size": [2.924, 0.012, 0.009], "at": [0, 1.8, -0.125], "material": "#d9dfdc r0.45", "radius": 0.003, "solid": false},
+      {"size": [2.974, 0.03, 0.055], "at": [0, -0.03, -0.1375], "material": "#d9dfdc r0.45", "radius": 0.007, "solid": false},
+      {"size": [2.914, 0.055, 0.012], "at": [0, -0.085, -0.116], "material": "#d9dfdc r0.45", "radius": 0.004, "solid": false}
+    ]},
+    "reststop_casing_office": {"merge": true, "boxes": [
+      {"size": [0.065, 1.35, 0.024], "at": [-1.2325, 0, 0.112], "material": "#d9dfdc r0.45", "radius": 0.005, "solid": false},
+      {"size": [0.065, 1.35, 0.024], "at": [1.2325, 0, 0.112], "material": "#d9dfdc r0.45", "radius": 0.005, "solid": false},
+      {"size": [2.53, 0.065, 0.024], "at": [0, 1.35, 0.112], "material": "#d9dfdc r0.45", "radius": 0.005, "solid": false},
+      {"size": [0.012, 1.362, 0.009], "at": [-1.259, 0, 0.124], "material": "#d9dfdc r0.45", "radius": 0.003, "solid": false},
+      {"size": [0.012, 1.362, 0.009], "at": [1.259, 0, 0.124], "material": "#d9dfdc r0.45", "radius": 0.003, "solid": false},
+      {"size": [2.53, 0.012, 0.009], "at": [0, 1.403, 0.124], "material": "#d9dfdc r0.45", "radius": 0.003, "solid": false},
+      {"size": [2.58, 0.03, 0.064], "at": [0, -0.03, 0.132], "material": "#d9dfdc r0.45", "radius": 0.007, "solid": false},
+      {"size": [2.52, 0.055, 0.021], "at": [0, -0.085, 0.1105], "material": "#d9dfdc r0.45", "radius": 0.004, "solid": false},
+      {"size": [0.062, 1.35, 0.015], "at": [-1.231, 0, -0.1175], "material": "#d9dfdc r0.45", "radius": 0.005, "solid": false},
+      {"size": [0.062, 1.35, 0.015], "at": [1.231, 0, -0.1175], "material": "#d9dfdc r0.45", "radius": 0.005, "solid": false},
+      {"size": [2.524, 0.062, 0.015], "at": [0, 1.35, -0.1175], "material": "#d9dfdc r0.45", "radius": 0.005, "solid": false},
+      {"size": [0.012, 1.362, 0.009], "at": [-1.256, 0, -0.125], "material": "#d9dfdc r0.45", "radius": 0.003, "solid": false},
+      {"size": [0.012, 1.362, 0.009], "at": [1.256, 0, -0.125], "material": "#d9dfdc r0.45", "radius": 0.003, "solid": false},
+      {"size": [2.524, 0.012, 0.009], "at": [0, 1.4, -0.125], "material": "#d9dfdc r0.45", "radius": 0.003, "solid": false},
+      {"size": [2.574, 0.03, 0.055], "at": [0, -0.03, -0.1375], "material": "#d9dfdc r0.45", "radius": 0.007, "solid": false},
+      {"size": [2.514, 0.055, 0.012], "at": [0, -0.085, -0.116], "material": "#d9dfdc r0.45", "radius": 0.004, "solid": false}
+    ]},
+    "reststop_casing_store1": {"merge": true, "boxes": [
+      {"size": [0.065, 2.35, 0.024], "at": [-0.8325, 0, 0.112], "material": "#b4bcbd r0.35 m1", "radius": 0.005, "solid": false},
+      {"size": [0.065, 2.35, 0.024], "at": [0.8325, 0, 0.112], "material": "#b4bcbd r0.35 m1", "radius": 0.005, "solid": false},
+      {"size": [1.73, 0.065, 0.024], "at": [0, 2.35, 0.112], "material": "#b4bcbd r0.35 m1", "radius": 0.005, "solid": false},
+      {"size": [0.012, 2.362, 0.009], "at": [-0.859, 0, 0.124], "material": "#b4bcbd r0.35 m1", "radius": 0.003, "solid": false},
+      {"size": [0.012, 2.362, 0.009], "at": [0.859, 0, 0.124], "material": "#b4bcbd r0.35 m1", "radius": 0.003, "solid": false},
+      {"size": [1.73, 0.012, 0.009], "at": [0, 2.403, 0.124], "material": "#b4bcbd r0.35 m1", "radius": 0.003, "solid": false},
+      {"size": [1.73, 0.065, 0.024], "at": [0, -0.065, 0.112], "material": "#b4bcbd r0.35 m1", "radius": 0.005, "solid": false},
+      {"size": [0.062, 2.35, 0.015], "at": [-0.831, 0, -0.1175], "material": "#b4bcbd r0.35 m1", "radius": 0.005, "solid": false},
+      {"size": [0.062, 2.35, 0.015], "at": [0.831, 0, -0.1175], "material": "#b4bcbd r0.35 m1", "radius": 0.005, "solid": false},
+      {"size": [1.724, 0.062, 0.015], "at": [0, 2.35, -0.1175], "material": "#b4bcbd r0.35 m1", "radius": 0.005, "solid": false},
+      {"size": [0.012, 2.362, 0.009], "at": [-0.856, 0, -0.125], "material": "#b4bcbd r0.35 m1", "radius": 0.003, "solid": false},
+      {"size": [0.012, 2.362, 0.009], "at": [0.856, 0, -0.125], "material": "#b4bcbd r0.35 m1", "radius": 0.003, "solid": false},
+      {"size": [1.724, 0.012, 0.009], "at": [0, 2.4, -0.125], "material": "#b4bcbd r0.35 m1", "radius": 0.003, "solid": false},
+      {"size": [1.724, 0.062, 0.015], "at": [0, -0.062, -0.1175], "material": "#b4bcbd r0.35 m1", "radius": 0.005, "solid": false}
+    ]},
+    "reststop_casing_store2": {"merge": true, "boxes": [
+      {"size": [0.065, 2.35, 0.024], "at": [-1.7325, 0, 0.112], "material": "#b4bcbd r0.35 m1", "radius": 0.005, "solid": false},
+      {"size": [0.065, 2.35, 0.024], "at": [1.7325, 0, 0.112], "material": "#b4bcbd r0.35 m1", "radius": 0.005, "solid": false},
+      {"size": [3.53, 0.065, 0.024], "at": [0, 2.35, 0.112], "material": "#b4bcbd r0.35 m1", "radius": 0.005, "solid": false},
+      {"size": [0.012, 2.362, 0.009], "at": [-1.759, 0, 0.124], "material": "#b4bcbd r0.35 m1", "radius": 0.003, "solid": false},
+      {"size": [0.012, 2.362, 0.009], "at": [1.759, 0, 0.124], "material": "#b4bcbd r0.35 m1", "radius": 0.003, "solid": false},
+      {"size": [3.53, 0.012, 0.009], "at": [0, 2.403, 0.124], "material": "#b4bcbd r0.35 m1", "radius": 0.003, "solid": false},
+      {"size": [3.53, 0.065, 0.024], "at": [0, -0.065, 0.112], "material": "#b4bcbd r0.35 m1", "radius": 0.005, "solid": false},
+      {"size": [0.062, 2.35, 0.015], "at": [-1.731, 0, -0.1175], "material": "#b4bcbd r0.35 m1", "radius": 0.005, "solid": false},
+      {"size": [0.062, 2.35, 0.015], "at": [1.731, 0, -0.1175], "material": "#b4bcbd r0.35 m1", "radius": 0.005, "solid": false},
+      {"size": [3.524, 0.062, 0.015], "at": [0, 2.35, -0.1175], "material": "#b4bcbd r0.35 m1", "radius": 0.005, "solid": false},
+      {"size": [0.012, 2.362, 0.009], "at": [-1.756, 0, -0.125], "material": "#b4bcbd r0.35 m1", "radius": 0.003, "solid": false},
+      {"size": [0.012, 2.362, 0.009], "at": [1.756, 0, -0.125], "material": "#b4bcbd r0.35 m1", "radius": 0.003, "solid": false},
+      {"size": [3.524, 0.012, 0.009], "at": [0, 2.4, -0.125], "material": "#b4bcbd r0.35 m1", "radius": 0.003, "solid": false},
+      {"size": [3.524, 0.062, 0.015], "at": [0, -0.062, -0.1175], "material": "#b4bcbd r0.35 m1", "radius": 0.005, "solid": false}
+    ]},
+    "reststop_casing_store3": {"merge": true, "boxes": [
+      {"size": [0.065, 2.35, 0.024], "at": [-1.8325, 0, 0.112], "material": "#b4bcbd r0.35 m1", "radius": 0.005, "solid": false},
+      {"size": [0.065, 2.35, 0.024], "at": [1.8325, 0, 0.112], "material": "#b4bcbd r0.35 m1", "radius": 0.005, "solid": false},
+      {"size": [3.73, 0.065, 0.024], "at": [0, 2.35, 0.112], "material": "#b4bcbd r0.35 m1", "radius": 0.005, "solid": false},
+      {"size": [0.012, 2.362, 0.009], "at": [-1.859, 0, 0.124], "material": "#b4bcbd r0.35 m1", "radius": 0.003, "solid": false},
+      {"size": [0.012, 2.362, 0.009], "at": [1.859, 0, 0.124], "material": "#b4bcbd r0.35 m1", "radius": 0.003, "solid": false},
+      {"size": [3.73, 0.012, 0.009], "at": [0, 2.403, 0.124], "material": "#b4bcbd r0.35 m1", "radius": 0.003, "solid": false},
+      {"size": [3.73, 0.065, 0.024], "at": [0, -0.065, 0.112], "material": "#b4bcbd r0.35 m1", "radius": 0.005, "solid": false},
+      {"size": [0.062, 2.35, 0.015], "at": [-1.831, 0, -0.1175], "material": "#b4bcbd r0.35 m1", "radius": 0.005, "solid": false},
+      {"size": [0.062, 2.35, 0.015], "at": [1.831, 0, -0.1175], "material": "#b4bcbd r0.35 m1", "radius": 0.005, "solid": false},
+      {"size": [3.724, 0.062, 0.015], "at": [0, 2.35, -0.1175], "material": "#b4bcbd r0.35 m1", "radius": 0.005, "solid": false},
+      {"size": [0.012, 2.362, 0.009], "at": [-1.856, 0, -0.125], "material": "#b4bcbd r0.35 m1", "radius": 0.003, "solid": false},
+      {"size": [0.012, 2.362, 0.009], "at": [1.856, 0, -0.125], "material": "#b4bcbd r0.35 m1", "radius": 0.003, "solid": false},
+      {"size": [3.724, 0.012, 0.009], "at": [0, 2.4, -0.125], "material": "#b4bcbd r0.35 m1", "radius": 0.003, "solid": false},
+      {"size": [3.724, 0.062, 0.015], "at": [0, -0.062, -0.1175], "material": "#b4bcbd r0.35 m1", "radius": 0.005, "solid": false}
     ]},
     "reststop_washer": {"merge": true, "script": "res://game/props/reststop/washer.gd", "boxes": [
       {"size": [0.68, 1.1, 0.54], "at": [0, 0, -0.05], "material": "#d9dfdc r0.45", "radius": 0.012},
@@ -569,13 +737,6 @@
       {"size": [0.62, 0.03, 0.32], "at": [0, 0.93, 0], "material": "#8a5f3a r0.55", "radius": 0.01},
       {"size": [0.03, 0.16, 0.2], "at": [-0.25, 0.77, -0.05], "material": "#aab4b6 r0.35 m0.8", "solid": false},
       {"size": [0.03, 0.16, 0.2], "at": [0.25, 0.77, -0.05], "material": "#aab4b6 r0.35 m0.8", "solid": false}
-    ]},
-    "reststop_staff_door": {"merge": true, "script": "res://game/props/reststop/staff_door.gd", "boxes": [
-      {"size": [0.95, 2.1, 0.05], "at": [0, 0, 0], "material": "#7c8a88 r0.5"},
-      {"size": [0.07, 2.17, 0.07], "at": [-0.5, 0, 0], "material": "#d9dfdc r0.45", "solid": false},
-      {"size": [0.07, 2.17, 0.07], "at": [0.5, 0, 0], "material": "#d9dfdc r0.45", "solid": false},
-      {"size": [1.07, 0.07, 0.07], "at": [0, 2.1, 0], "material": "#d9dfdc r0.45", "solid": false},
-      {"size": [0.13, 0.02, 0.04], "at": [0.35, 1, 0.05], "material": "chrome", "solid": false}
     ]},
     "reststop_band": {"boxes": [
       {"size": [1, 0.22, 0.012], "at": [0, 0, 0], "material": "#129490 r0.5", "solid": false},

@@ -14,8 +14,7 @@ func _ready() -> void:
 
 static func make() -> Held:
 	var made := Held.new(&"reststop_bucket", "Ice bucket", Vector3(0.2, 0.2, 0.2))
-	Blocks.add_mesh(made, "Pail", Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.075, 0), Vector2(0.095, 0.17), Vector2(0.088, 0.17), Vector2(0.07, 0.01), Vector2(0, 0.01)]), Blocks.material("#7a4a28 r0.6")), Vector3.ZERO)
-	Blocks.add_mesh(made, "Rim", Shapes.lathe(PackedVector2Array([Vector2(0.096, 0.155), Vector2(0.098, 0.175), Vector2(0.086, 0.175)]), Blocks.material("chrome")), Vector3.ZERO)
+	Blocks.add_mesh(made, "Pail", RestStopParts.mesh("bucket", "bucket"), Vector3.ZERO)
 	var ice := Node3D.new()
 	ice.name = "Ice"
 	made.add_child(ice)

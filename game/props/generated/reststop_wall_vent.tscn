@@ -1,0 +1,13 @@
+[gd_scene format=3]
+; built from 164f17345846df4ac177cc82070afe1a as 519bf025a6cf06e1a8a80a7846798e95
+
+[ext_resource type="PackedScene" path="res://art/models/reststop_fittings/fittings.glb" id="ext_1"]
+
+[node name="ReststopWallVent" type="StaticBody3D" unique_id=1906748773]
+
+[node name="Fittings0" parent="." unique_id=1487817050 instance=ExtResource("ext_1")]
+
+[node name="outlet" parent="Fittings0" index="0" unique_id=743765961]
+visible = false
+
+[editable path="Fittings0"]

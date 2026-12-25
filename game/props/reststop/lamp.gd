@@ -22,7 +22,8 @@ func _ready() -> void:
 	remember()
 	_light = lamp(bulb, Color(color), energy, reach)
 	if shade > 0.0:
-		_shade = lathe([Vector2(shade, -shade * 0.8), Vector2(shade * 0.72, shade * 0.8)], bulb, "#f0dcb8 r0.9")
+		_shade = part(RestStopParts.mesh("lamp", "shade"), bulb)
+		_shade.scale = Vector3.ONE * shade / 0.14
 	_handle = handle("", grip, grip_at, func(_player: Player) -> void:
 		on = not on
 		sound("reststop_toggle", grip_at, -10.0, 1.2)
@@ -43,4 +44,4 @@ func _show() -> void:
 	_light.visible = on
 	_handle.prompt = "Turn %s the %s" % ["off" if on else "on", title]
 	if _shade != null:
-		_shade.material_override = Blocks.material(color + " r0.9 g1.1") if on else null
+		_shade.material_override = Blocks.material("reststop_shade_lit") if on else null
