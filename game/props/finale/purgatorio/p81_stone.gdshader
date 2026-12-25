@@ -66,7 +66,13 @@ void fragment() {
 	// Up close these would be smears, and far away a weave.
 	float streak = level(texture(rock_color, run * vec2(0.083, 0.011) + 0.4).rgb);
 	streak = mix(streak, level(texture(rock_color, run * vec2(0.31, 0.045)).rgb), 0.5 * exp(-dist * 0.03) * (1.0 - close));
-	color *= mix(vec3(1.0), vec3(0.50, 0.50, 0.58), smoothstep(0.55, 0.28, streak) * wall * mix(0.7, 0.25, close) * mix(1.0, 0.3, smoothstep(50.0, 150.0, dist)));
+	color *= mix(vec3(1.0), vec3(0.50, 0.50, 0.58), smoothstep(0.55, 0.28, streak) * (1.0 - smoothstep(0.25, 0.55, abs(n.y))) * mix(0.7, 0.25, close) * mix(1.0, 0.3, smoothstep(50.0, 150.0, dist)));
+	// Flat stone has stains and hairline cracks.
+	float flat_ = smoothstep(0.7, 0.95, n.y);
+	float stain = dot(texture(rock_color, place.xz * 0.055 + 0.21, 2.0).rgb, vec3(0.333)) * 12.5 - 0.375;
+	float hair = dot(texture(rock_color, place.zx * 0.10 + 0.6, 3.0).rgb, vec3(0.333)) * 12.5 - 0.375;
+	float crack = smoothstep(0.035, 0.0, abs(hair - 0.5)) * smoothstep(0.35, 0.55, wide);
+	color *= mix(1.0, mix(0.70, 1.10, smoothstep(0.25, 0.65, stain)) * (1.0 - 0.45 * crack * exp(-dist * 0.06)), flat_);
 	// Pale lichen in rounds.
 	float round_ = level(texture(rock_color, place.zy * 0.9 + place.x).rgb);
 	color = mix(color, mix(vec3(0.62, 0.64, 0.58), vec3(0.85, 0.72, 0.45), sunlit) * bright * 0.8, smoothstep(0.62, 0.7, wide) * smoothstep(0.6, 0.8, round_) * 0.35);

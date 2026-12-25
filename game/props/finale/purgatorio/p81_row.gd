@@ -12,7 +12,7 @@ const PINE := preload("res://game/props/finale/purgatorio/p81_pine.gdshader")
 const TREE := "res://art/models/finale_rock/p81_pine.glb"
 const PINES: Array[Vector4] = [Vector4(8.9, 6.4, 12.0, 1.0), Vector4(4.6, 30.5, -25.0, 0.8), Vector4(3.7, -44.8, 30.0, 1.15)] # x, z, yaw, size.
 const ROCK := "res://art/textures/deep_rock/%s.jpg"
-const NEAR := 9.0 # Meters, for the finer figures.
+const NEAR := 7.5 # Meters, for the finer figures.
 const FAR := 120.0
 const WIRE_REACH := 11.0
 const HAND_AT := Vector3(-0.33, 0.66, 0.44) # Of p81_reaches.
@@ -192,7 +192,7 @@ func _grow(tufts: Array) -> void:
 		var places: Array[Transform3D] = []
 		places.assign(spots[key])
 		var node := _many(mesh, places, _grass)
-		node.visibility_range_end = 48.0
+		node.visibility_range_end = 30.0
 
 
 func _plant() -> void:
@@ -221,7 +221,7 @@ func _tuft() -> Mesh:
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var dice := RandomNumberGenerator.new()
 	dice.seed = 5
-	for i: int in 13:
+	for i: int in 9:
 		var a := dice.randf() * TAU
 		var root := Vector3(cos(a), 0, sin(a)) * dice.randf_range(0.0, 0.06)
 		var lean := Vector3(cos(a + 0.4), 0, sin(a + 0.4)) * dice.randf_range(0.04, 0.15)

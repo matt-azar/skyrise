@@ -145,6 +145,7 @@ func _fly(line: MeshInstance3D) -> void:
 	var glow := ShaderMaterial.new()
 	glow.shader = GLOW
 	glow.set_shader_parameter(&"color", GOLD)
+	glow.set_shader_parameter(&"strength", 1.0)
 	star.material_override = glow
 	floor_root.add_child(star)
 	star.global_position = from
