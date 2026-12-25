@@ -7,7 +7,7 @@ const NEAR := 16.0
 const WAIT := 45.0 # Seconds out of sight before each turn.
 const STEP := 0.09
 const FARTHEST := 0.4
-const MODEL := preload("res://art/models/basement_mannequin/basement_mannequin.gltf")
+const MODEL := "res://art/models/basement_mannequin/basement_mannequin.gltf"
 
 @export var hat := "fedora"
 
@@ -17,7 +17,7 @@ var _unseen := 0.0
 
 func _ready() -> void:
 	_body = pivot(Vector3.ZERO)
-	_body.add_child(MODEL.instantiate())
+	_body.add_child((load(MODEL) as PackedScene).instantiate())
 	var m := FreightMesh.new()
 	m.append(FreightThings.build(hat, FreightThings.tints(hat)[2 % FreightThings.tints(hat).size()]), Transform3D(Basis(Vector3.RIGHT, 0.08), Vector3(0, 1.755, 0)))
 	part(m.mesh(), Vector3.ZERO, _body)

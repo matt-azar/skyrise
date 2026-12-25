@@ -11,13 +11,8 @@ const GROUP := &"haunted_changing"
 ## In the order they come round. The first is the real room.
 const ROUND: Array[String] = ["red", "office", "child", "lift", "cabin", "white"]
 const ALL: Array[String] = ["office", "child", "lift", "cabin", "white", "end"]
+## data/loads.json names all of these, so they are read in the background with the floor.
 const PIECES := "res://game/props/generated/haunted_corridor_rooms_%s.tscn"
-## Loaded with the floor, in the background, so that arriving here doesn't stop
-## the game while they are read. The others' scripts use this one,
-## so they can't be here.
-const EARLY: Array[PackedScene] = [
-		preload("res://game/props/generated/haunted_corridor_rooms_child.tscn"),
-		preload("res://game/props/generated/haunted_corridor_rooms_cabin.tscn")]
 
 var now := "red"
 var visits := 0
