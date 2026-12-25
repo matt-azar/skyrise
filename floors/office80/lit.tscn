@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cuw0o0av5xp72"]
 
 [ext_resource type="PackedScene" path="res://floors/office80/floor.tscn" id="1_k3iyo"]
-[ext_resource type="LightmapGIData" uid="uid://1wa3mr0qqfom" path="res://floors/office80/light.lmbake" id="2_06p8y"]
+[ext_resource type="LightmapGIData" path="res://floors/office80/light.lmbake" id="2_06p8y"]
 
 [node name="Office80" type="Node3D" unique_id=1092085446]
 metadata/bake_key = "7f92ff72b33157f654ce23d22b856152"

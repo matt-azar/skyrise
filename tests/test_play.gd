@@ -40,7 +40,7 @@ func test_a_floor_can_be_typed() -> void:
 	equal(display.get(&"_typed"), "", "typed outside the elevator")
 	player.place(game.elevator.global_position + Vector3.UP * 0.02)
 	await physics_frames(2)
-	await _type("63")
+	await _type("99")
 	await wait_until(func() -> bool: return display.get(&"_typed") == "", 4.0, "the wait after typing")
 	equal(game.elevator.destination, 0, "destination after a floor that has no stop")
 	await _type("30")

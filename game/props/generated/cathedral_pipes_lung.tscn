@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c8700627333e4efe6a143f88d8606b16 as be0d194f9d52754b377f07f7ec32983d
+
+[ext_resource type="Script" path="res://game/props/cathedral/pipes_reservoir.gd" id="ext_1"]
+
+[node name="CathedralPipesLung" type="StaticBody3D" unique_id=1456328563]
+script = ExtResource("ext_1")

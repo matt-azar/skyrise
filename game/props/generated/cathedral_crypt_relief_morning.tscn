@@ -1,0 +1,10 @@
+[gd_scene format=3]
+; built from c8b1d4ed32a47fa022f775e05820a681 as 7291c85ac80e42ed07e3838119393c81
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral_crypt/relief_morning.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/cathedral/crypt_look.gd" id="ext_2"]
+
+[node name="CathedralCryptReliefMorning" type="StaticBody3D" unique_id=2104543999]
+script = ExtResource("ext_2")
+
+[node name="ReliefMorning0" parent="." unique_id=305406467 instance=ExtResource("ext_1")]

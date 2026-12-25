@@ -62,11 +62,22 @@ func _pack(folder: String) -> String:
 	data.lightmap_textures = textures
 	if data.get_user_count() != users or ResourceSaver.save(data, folder + "light.lmbake") != OK:
 		return "could not save light.lmbake"
+	if not _forget_id(folder + "lit.tscn"):
+		return "could not save lit.tscn"
 	for file: String in settings.get_value("deps", "dest_files", []):
 		DirAccess.remove_absolute(file)
 	DirAccess.remove_absolute(source)
 	DirAccess.remove_absolute(source + ".import")
 	return ""
+
+
+## Saving light.lmbake here leaves out the id that lit.tscn knows it by, and Godot
+## would warn of that on every ride. The path alone is enough to find it.
+func _forget_id(path: String) -> bool:
+	var id := RegEx.create_from_string("(type=\"LightmapGIData\") uid=\"[^\"]*\"")
+	var text := id.sub(FileAccess.get_file_as_string(path), "$1")
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	return file != null and file.store_string(text)
 
 
 ## A bake now and then leaves pixels that are not numbers. They show as black or

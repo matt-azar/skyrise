@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 8c8e46301323fb099d55d758bf63a729 as 9d9d838ac63253f2d439836bd94810ee
+
+[ext_resource type="Script" path="res://game/props/casino/show_star.gd" id="ext_1"]
+
+[node name="CasinoShowStar" type="StaticBody3D" unique_id=24305836]
+script = ExtResource("ext_1")

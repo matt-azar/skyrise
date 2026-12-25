@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from d9a122c4918668ea7546e204ceaff97b as e7c8b8ad679735afb9327df454dd338e
+
+[ext_resource type="Script" path="res://game/props/cathedral/nave_labyrinth.gd" id="ext_1"]
+
+[node name="CathedralNaveLabyrinth" type="StaticBody3D" unique_id=530289395]
+script = ExtResource("ext_1")

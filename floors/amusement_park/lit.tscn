@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://df8d03ro08mav"]
 
 [ext_resource type="PackedScene" path="res://floors/amusement_park/floor.tscn" id="1_ly0jy"]
-[ext_resource type="LightmapGIData" uid="uid://bqprbeaa75kvx" path="res://floors/amusement_park/light.lmbake" id="2_ags4y"]
+[ext_resource type="LightmapGIData" path="res://floors/amusement_park/light.lmbake" id="2_ags4y"]
 
 [node name="AmusementPark" type="Node3D" unique_id=2122703825]
 metadata/bake_key = "6aedabe8cab835907805eed8dbb3e4ed"

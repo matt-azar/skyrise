@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from db51b84e2b604043212b1be83bc6781e as 1adbd1eb73d77b7f64069028bdc0cf99
+
+[ext_resource type="Script" path="res://game/props/cathedral/roof_gull.gd" id="ext_1"]
+
+[node name="CathedralRoofGull" type="StaticBody3D" unique_id=1234219078]
+script = ExtResource("ext_1")

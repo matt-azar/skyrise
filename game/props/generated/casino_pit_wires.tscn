@@ -1,0 +1,44 @@
+[gd_scene format=4]
+; built from 25af4c90dd78559649afee141e2e38be as db827fa42c3547f6e5e4553668af75a0
+
+[ext_resource type="Material" path="res://art/materials/pent_brass.tres" id="ext_1"]
+
+[sub_resource type="ArrayMesh" id="box_1"]
+lightmap_size_hint = Vector2i(18, 18)
+_surfaces = [{
+"aabb": AABB(-0.60380423, -0.28, -0.004, 0.0076084137, 0.56, 0.007236068),
+"attribute_data": PackedByteArray("AABAP8dxnD4AAEA/AACAPjmO4zwAAIA+OY7jPMdxnD4AAEA/AABAPwAAQD8cxzE/OY7jPBzHMT85juM8AABAPzmO4zyO43g/OY7jPKuqaj8AAEA/t6pqPwAAQD+C43g/OY7jPHIcBz85juM8HMfxPgAAQD8cx/E+AABAP3IcBz9OjuM8fKqqPTmO4zw5juM8AABAPzmO4zwAAEA/q6qqPRzHcT9EuY8+q6pqP2Tdij4cx3E/AACAPgBibT/HcZw+OSx2P8dxnD6O43g/ZN2KPhzHcT9AkW89HMdxPzmO4zyO43g/PrJIPTksdj+rqqo9AGJtP6uqqj2rqmo/PrJIPQ=="),
+"format": 34359742503,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAXABUAFAAYABcAFAAZABgAFAAWABkAGgAbABwAGgAcAB0AGgAdAB4AGgAeAB8AGgAfABsA"),
+"material": ExtResource("ext_1"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 32,
+"vertex_data": PackedByteArray("mpkZvylcj75vEoO7SqAYvylcj76QA6K6SqAYvylcjz6QA6K6mpkZvylcjz5vEoO7SqAYvylcj76QA6K6hP8Yvylcj743FFQ7hP8Yvylcjz43FFQ7SqAYvylcjz6QA6K6hP8Yvylcj743FFQ7sDMavylcj743FFQ7sDMavylcjz43FFQ7hP8Yvylcjz43FFQ7sDMavylcj743FFQ76pIavylcj76QA6K66pIavylcjz6QA6K6sDMavylcjz43FFQ76pIavylcj76QA6K6mpkZvylcj75vEoO7mpkZvylcjz5vEoO76pIavylcjz6QA6K6mpkZvylcj74AAAAASqAYvylcj76QA6K6mpkZvylcj75vEoO7hP8Yvylcj743FFQ7sDMavylcj743FFQ76pIavylcj76QA6K6mpkZvylcjz4AAAAAmpkZvylcjz5vEoO7SqAYvylcjz6QA6K6hP8Yvylcjz43FFQ7sDMavylcjz43FFQ76pIavylcjz6QA6K6//////9/AID//2OfEp1Gu///Y58SnUa7//////9/AID//2OfEp1Gu9y1/3+/Vpuj3LX/f79Wm6P//2OfEp1Gu9y1/3+/VpujIkr/fz+pm6MiSv9/P6mbo9y1/3+/VpujIkr/fz+pm6MAAGOf7GJGuwAAY5/sYka7Ikr/fz+pm6MAAGOf7GJGu///////fwCA//////9/AIAAAGOf7GJGuwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vw==")
+}]
+
+[sub_resource type="ArrayMesh" id="box_2"]
+lightmap_size_hint = Vector2i(18, 18)
+_surfaces = [{
+"aabb": AABB(0.5961958, -0.28, -0.004, 0.0076084137, 0.56, 0.007236068),
+"attribute_data": PackedByteArray("AABAP8dxnD4AAEA/AACAPjmO4zwAAIA+OY7jPMdxnD4AAEA/AABAPwAAQD8cxzE/OY7jPBzHMT85juM8AABAPzmO4zyC43g/OY7jPLeqaj8AAEA/q6pqPwAAQD+O43g/To7jPHIcBz85juM8HMfxPgAAQD8cx/E+AABAP3IcBz9OjuM8q6qqPTmO4zw5juM8AABAP/WO4zwAAEA/q6qqPRzHcT9EuY8+q6pqP2Tdij4cx3E/AACAPgBibT/HcZw+OSx2P8dxnD6O43g/ZN2KPhzHcT9AkW89HMdxPzmO4zyO43g/PrJIPTksdj+rqqo9AGJtP6uqqj2rqmo/PrJIPQ=="),
+"format": 34359742503,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAXABUAFAAYABcAFAAZABgAFAAWABkAGgAbABwAGgAcAB0AGgAdAB4AGgAeAB8AGgAfABsA"),
+"material": ExtResource("ext_1"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 32,
+"vertex_data": PackedByteArray("mpkZPylcj75vEoO76pIaPylcj76QA6K66pIaPylcjz6QA6K6mpkZPylcjz5vEoO76pIaPylcj76QA6K6sDMaPylcj743FFQ7sDMaPylcjz43FFQ76pIaPylcjz6QA6K6sDMaPylcj743FFQ7hP8YPylcj743FFQ7hP8YPylcjz43FFQ7sDMaPylcjz43FFQ7hP8YPylcj743FFQ7SqAYPylcj76QA6K6SqAYPylcjz6QA6K6hP8YPylcjz43FFQ7SqAYPylcj76QA6K6mpkZPylcj75vEoO7mpkZPylcjz5vEoO7SqAYPylcjz6QA6K6mpkZPylcj74AAAAA6pIaPylcj76QA6K6mpkZPylcj75vEoO7sDMaPylcj743FFQ7hP8YPylcj743FFQ7SqAYPylcj76QA6K6mpkZPylcjz4AAAAAmpkZPylcjz5vEoO76pIaPylcjz6QA6K6sDMaPylcjz43FFQ7hP8YPylcjz43FFQ7SqAYPylcjz6QA6K6//////9/AID//2OfEp1Gu///Y58SnUa7//////9/AID//2OfEp1Gu9y1/3+/Vpuj3LX/f79Wm6P//2OfEp1Gu9y1/3+/VpujIkr/fz+pm6MiSv9/P6mbo9y1/3+/VpujIkr/fz+pm6MAAGOf7GJGuwAAY5/sYka7Ikr/fz+pm6MAAGOf7GJGu///////fwCA//////9/AIAAAGOf7GJGuwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vw==")
+}]
+
+[node name="CasinoPitWires" type="StaticBody3D" unique_id=320496168]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0)
+mesh = SubResource("box_2")

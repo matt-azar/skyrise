@@ -1,0 +1,402 @@
+{
+ "rules": {
+  "name": "the rules for the blowers",
+  "style": "plaque",
+  "size": [
+   0.42,
+   0.56
+  ],
+  "pages": [
+   [
+    {
+     "title": "BELLOWS",
+     "points": 58,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Pull the three levers in turn, one at a time."
+    },
+    {
+     "text": "Let each bellows sink by itself. Do not push it down."
+    },
+    {
+     "text": "Keep the pointer above the red mark while the organ is playing."
+    },
+    {
+     "text": "Do not talk or whistle during services."
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "Put up in 1911. An electric blower was fitted in 1926. The bellows are for use when the power is off.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "switch": {
+  "name": "a card by the switch",
+  "style": "note",
+  "size": [
+   0.2,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "hand": "The switch is on when it is up. The reservoir takes about ten seconds to fill.",
+     "points": 50
+    },
+    {
+     "hand": "If the power fails, use the three levers by the bellows.",
+     "points": 50
+    },
+    {
+     "hand": "Tolliver",
+     "points": 52
+    }
+   ]
+  ]
+ },
+ "tally": {
+  "name": "the blowers' tally",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "STROKES",
+     "points": 52,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Ordinary Sunday",
+       "1,100"
+      ],
+      [
+       "Easter",
+       "1,940"
+      ],
+      [
+       "Saint Maren's Day",
+       "2,300"
+      ],
+      [
+       "Organ practice, 1 hour",
+       "700"
+      ]
+     ],
+     "points": 32
+    },
+    {
+     "gap": 10
+    },
+    {
+     "small": "Two people are needed for a full service."
+    }
+   ]
+  ]
+ },
+ "tuning": {
+  "name": "a note on tuning",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.22
+  ],
+  "pages": [
+   [
+    {
+     "title": "TUNING",
+     "points": 44,
+     "center": true
+    },
+    {
+     "text": "One of these eight pipes went out of tune when the church was cold on Tuesday. Sound each one with the reference pipe. A pipe that is out of tune makes the sound beat."
+    },
+    {
+     "text": "Move the slide in small steps until the beating stops. Slower beating means you are closer."
+    },
+    {
+     "text": "Do not hold the pipe. The heat of your hand changes the pitch."
+    },
+    {
+     "small": "The candle flame moves with the beating."
+    },
+    {
+     "hand": "A. Quill",
+     "points": 48
+    }
+   ]
+  ]
+ },
+ "swell": {
+  "name": "a card on the chest",
+  "style": "note",
+  "size": [
+   0.18,
+   0.18
+  ],
+  "pages": [
+   [
+    {
+     "hand": "This lever opens and shuts the swell shutters. Leave them open when the organ is not in use.",
+     "points": 50
+    },
+    {
+     "hand": "The wooden trackers under the chest move when a key is played.",
+     "points": 50
+    },
+    {
+     "hand": "A.S.",
+     "points": 48
+    }
+   ]
+  ]
+ },
+ "drawing": {
+  "name": "the drawing of the case",
+  "style": "blueprint",
+  "size": [
+   0.42,
+   0.56
+  ],
+  "pages": [
+   [
+    {
+     "title": "THE GREAT CASE",
+     "points": 60,
+     "center": true
+    },
+    {
+     "small": "For the west wall of the Cathedral of Saint Maren. A. Strake, organ builder, 1911",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Towers",
+       "2, round, 5 pipes each"
+      ],
+      [
+       "Longest pipe in front",
+       "15 ft"
+      ],
+      [
+       "Front between them",
+       "31 pipes, in a hollow"
+      ],
+      [
+       "Chair organ",
+       "34 pipes"
+      ],
+      [
+       "Total pipes",
+       "2,406"
+      ]
+     ],
+     "points": 28
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "The hollow follows the edge of the rose window. The whole window must be visible from the crossing."
+    },
+    {
+     "text": "Carving: a lamp on the north tower, a bell on the south tower, and oak boats with gilt sails along the hollow."
+    },
+    {
+     "small": "The middle of the chair organ must be no higher than the stone parapet, so that the organist can see the choir."
+    }
+   ]
+  ]
+ },
+ "quill": {
+  "name": "a letter from Ambrose Quill",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "text": "Dear Miss Strake,"
+    },
+    {
+     "text": "I have now played the organ for a week since your repairs."
+    },
+    {
+     "text": "The Great sounds much better, and the pedals no longer rattle. Two things still need attention."
+    },
+    {
+     "text": "1. The Oboe is slow to speak below tenor C."
+    },
+    {
+     "text": "2. The swell shutters stick when the church is cold."
+    },
+    {
+     "text": "Could you come before Advent? Any weekday morning would suit me."
+    },
+    {
+     "text": "Yours sincerely,"
+    },
+    {
+     "hand": "Ambrose Quill",
+     "points": 60
+    }
+   ]
+  ]
+ },
+ "strake": {
+  "name": "a letter from Augusta Strake",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "text": "Dear Mr. Quill,"
+    },
+    {
+     "text": "Thank you for your letter. I can come on November 18 and will bring new springs for the Oboe."
+    },
+    {
+     "text": "The shutters stick because the frame swells in damp weather. I will plane the edges and grease the pivots. Please leave the shutters open until then."
+    },
+    {
+     "text": "The work should take one day."
+    },
+    {
+     "hand": "Augusta Strake",
+     "points": 60
+    }
+   ]
+  ]
+ },
+ "voicing": {
+  "name": "the voicer's card",
+  "style": "note",
+  "size": [
+   0.18,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Low mouth: thin, bright tone.",
+     "points": 48
+    },
+    {
+     "hand": "High mouth: round, dull tone.",
+     "points": 48
+    },
+    {
+     "hand": "Nicks: a cleaner start to the note.",
+     "points": 48
+    },
+    {
+     "hand": "More wind: louder. Too much sounds the octave.",
+     "points": 48
+    },
+    {
+     "hand": "Cut a little at a time. Metal can't be put back.",
+     "points": 48
+    },
+    {
+     "hand": "A.S.",
+     "points": 48
+    }
+   ]
+  ]
+ },
+ "metal": {
+  "name": "the metal card",
+  "style": "plain",
+  "size": [
+   0.24,
+   0.32
+  ],
+  "pages": [
+   [
+    {
+     "title": "METAL",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "3 parts tin",
+       "flutes, stopped pipes"
+      ],
+      [
+       "5 parts tin",
+       "principals (spotted)"
+      ],
+      [
+       "8 parts tin",
+       "front pipes"
+      ]
+     ],
+     "points": 30
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Skim the pot before filling the box. Move the box along the bench at a slow, even pace without stopping.",
+     "points": 32
+    },
+    {
+     "text": "Leave the sheet to cool before rolling it.",
+     "points": 32
+    }
+   ]
+  ]
+ },
+ "twelfth": {
+  "name": "a note about the carving",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "text": "Boats for the great case: eleven, with gilt sails.",
+     "points": 40
+    },
+    {
+     "text": "Boat for the small case: one, facing the altar. No sail, no gilding.",
+     "points": 40
+    },
+    {
+     "hand": "A.S.",
+     "points": 54
+    }
+   ]
+  ]
+ }
+}

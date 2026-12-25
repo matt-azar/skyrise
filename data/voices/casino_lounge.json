@@ -1,0 +1,20 @@
+{
+  "lines": {
+    "trio_1": { "voice": "af_bella", "effect": "speaker", "text": "That was the Tail Light Trio. Thank you." },
+    "trio_2": { "voice": "af_bella", "effect": "speaker", "text": "The trio will take a short break." },
+    "trio_3": { "voice": "af_bella", "effect": "speaker", "text": "The trio will be back shortly. Tips go in the jar by the stage." },
+    "phone_desk_1": { "voice": "af_bella", "effect": "phone", "text": "Desert Comet, front desk. The Chuck Wagon is on sixty-two and the pool is on sixty-four." },
+    "phone_desk_2": { "voice": "af_bella", "effect": "phone", "text": "Desert Comet, front desk. There are no messages for you." },
+    "phone_time_1": { "voice": "am_michael", "effect": "phone", "text": "The temperature is seventy-two degrees indoors and ninety-one degrees outdoors. For the correct time, please ask the front desk." },
+    "phone_time_2": { "voice": "am_michael", "effect": "phone", "text": "The temperature is seventy-two degrees indoors and eighty-eight degrees outdoors. For the correct time, please ask the front desk." },
+    "phone_comet_1": { "voice": "am_adam", "effect": "phone", "text": "This is the comet information line. The comet was closest to the sun on April first, nineteen sixty-two." },
+    "phone_comet_2": { "voice": "am_adam", "effect": "phone", "text": "This is the comet information line. The comet can no longer be seen without a telescope." },
+    "order_1": { "voice": "am_michael", "effect": "speaker", "text": "Adam and Eve on a plate, eyes open!" },
+    "order_2": { "voice": "am_michael", "effect": "speaker", "text": "Two hen fruit, over easy!" },
+    "order_3": { "voice": "am_michael", "effect": "speaker", "text": "Wreck a pair of tires!" },
+    "order_4": { "voice": "am_michael", "effect": "speaker", "text": "Blindfold a couple!" },
+    "order_up_1": { "voice": "am_michael", "effect": "speaker", "text": "Order up." },
+    "order_up_2": { "voice": "am_michael", "effect": "speaker", "text": "Order up. Good work." },
+    "record": { "voice": "af_bella", "effect": "speaker", "text": "Ladies and gentlemen, we have a new record at the Tall Plate Club." }
+  }
+}

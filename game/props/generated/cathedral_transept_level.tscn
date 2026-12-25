@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c215819ba5ec8f8c67102f5d1b03436f as f06922244662dc23450ea3c4b0f3ed33
+
+[ext_resource type="Script" path="res://game/props/cathedral/transept_level.gd" id="ext_1"]
+
+[node name="CathedralTranseptLevel" type="StaticBody3D" unique_id=118724805]
+script = ExtResource("ext_1")

@@ -1,0 +1,118 @@
+{
+ "lines": {
+  "look_to": {
+   "voice": "bf_emma",
+   "text": "\"Look to.\"",
+   "speed": 0.85,
+   "say": "Look to!"
+  },
+  "trebles_going": {
+   "voice": "bf_emma",
+   "text": "\"Treble's going. She's gone.\"",
+   "speed": 0.9,
+   "say": "Treble's going. She's gone."
+  },
+  "go_hunt": {
+   "voice": "bf_emma",
+   "text": "\"Go, Plain Hunt.\"",
+   "speed": 1.0,
+   "say": "Go, plain hunt."
+  },
+  "go_bob": {
+   "voice": "bf_emma",
+   "text": "\"Go, Plain Bob Triples.\"",
+   "speed": 1.0,
+   "say": "Go, plain bob triples."
+  },
+  "bob": {
+   "voice": "bf_emma",
+   "text": "\"Bob!\"",
+   "speed": 1.0,
+   "say": "Bob!"
+  },
+  "thats_all": {
+   "voice": "bf_emma",
+   "text": "\"That's all.\"",
+   "speed": 1.0,
+   "say": "That's all."
+  },
+  "stand": {
+   "voice": "bf_emma",
+   "text": "\"Stand.\"",
+   "speed": 0.85,
+   "say": "Stand."
+  },
+  "2_to_3": {
+   "voice": "bf_emma",
+   "text": "\"Two to three.\"",
+   "speed": 1.0,
+   "say": "Two to three."
+  },
+  "4_to_5": {
+   "voice": "bf_emma",
+   "text": "\"Four to five.\"",
+   "speed": 1.0,
+   "say": "Four to five."
+  },
+  "6_to_7": {
+   "voice": "bf_emma",
+   "text": "\"Six to seven.\"",
+   "speed": 1.0,
+   "say": "Six to seven."
+  },
+  "2_to_5": {
+   "voice": "bf_emma",
+   "text": "\"Two to five.\"",
+   "speed": 1.0,
+   "say": "Two to five."
+  },
+  "4_to_7": {
+   "voice": "bf_emma",
+   "text": "\"Four to seven.\"",
+   "speed": 1.0,
+   "say": "Four to seven."
+  },
+  "2_to_7": {
+   "voice": "bf_emma",
+   "text": "\"Two to seven.\"",
+   "speed": 1.0,
+   "say": "Two to seven."
+  },
+  "7_to_2": {
+   "voice": "bf_emma",
+   "text": "\"Seven to two.\"",
+   "speed": 1.0,
+   "say": "Seven to two."
+  },
+  "5_to_2": {
+   "voice": "bf_emma",
+   "text": "\"Five to two.\"",
+   "speed": 1.0,
+   "say": "Five to two."
+  },
+  "7_to_4": {
+   "voice": "bf_emma",
+   "text": "\"Seven to four.\"",
+   "speed": 1.0,
+   "say": "Seven to four."
+  },
+  "3_to_2": {
+   "voice": "bf_emma",
+   "text": "\"Three to two.\"",
+   "speed": 1.0,
+   "say": "Three to two."
+  },
+  "5_to_4": {
+   "voice": "bf_emma",
+   "text": "\"Five to four.\"",
+   "speed": 1.0,
+   "say": "Five to four."
+  },
+  "7_to_6": {
+   "voice": "bf_emma",
+   "text": "\"Seven to six.\"",
+   "speed": 1.0,
+   "say": "Seven to six."
+  }
+ }
+}

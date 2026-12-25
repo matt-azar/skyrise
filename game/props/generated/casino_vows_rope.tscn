@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from e6f1e8ff00581ff026cc41f34b1f2fc7 as e53060501017140aa6537490a64e9ab5
+
+[ext_resource type="Script" path="res://game/props/casino/vows_rope.gd" id="ext_1"]
+
+[node name="CasinoVowsRope" type="StaticBody3D" unique_id=1936739286]
+script = ExtResource("ext_1")

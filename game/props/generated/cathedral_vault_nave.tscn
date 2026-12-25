@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from b6137bcde72f7078a11b06be7d484f6c as fe5dce5b450fa57d137640bd220e03a7
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/vault_nave.glb" id="ext_1"]
+
+[node name="CathedralVaultNave" type="StaticBody3D" unique_id=1089730514]
+
+[node name="VaultNave0" parent="." unique_id=655320520 instance=ExtResource("ext_1")]

@@ -1,0 +1,148 @@
+{
+ "divisions": {
+  "pedal": {
+   "name": "Pedal",
+   "low": 36,
+   "high": 67,
+   "stops": [
+    {"id": "contra_bourdon", "name": "Contra Bourdon", "feet": "32", "rank": "bourdon", "up": -12, "db": -1},
+    {"id": "open_wood", "name": "Open Wood", "feet": "16", "rank": "wood", "up": 0, "db": 2},
+    {"id": "sub_bass", "name": "Sub Bass", "feet": "16", "rank": "bourdon", "up": 0, "db": -3},
+    {"id": "octave", "name": "Octave", "feet": "8", "rank": "principal", "up": 0, "db": -1},
+    {"id": "bass_flute", "name": "Bass Flute", "feet": "8", "rank": "gedeckt", "up": 0, "db": -6},
+    {"id": "choral_bass", "name": "Choral Bass", "feet": "4", "rank": "principal", "up": 12, "db": -4},
+    {"id": "pedal_mixture", "name": "Mixture", "feet": "III", "rank": "pedal_mixture", "up": 0, "db": -3},
+    {"id": "contra_bombarde", "name": "Contra Bombarde", "feet": "32", "rank": "bombarde", "up": -12, "db": 4},
+    {"id": "bombarde", "name": "Bombarde", "feet": "16", "rank": "bombarde", "up": 0, "db": 3}
+   ],
+   "together": [
+    {"id": "pedal_flues", "of": [ "open_wood", "sub_bass", "octave", "bass_flute", "choral_bass" ]}
+   ]
+  },
+  "choir": {
+   "name": "Choir",
+   "low": 36,
+   "high": 96,
+   "stops": [
+    {"id": "lieblich", "name": "Lieblich Gedeckt", "feet": "8", "rank": "gedeckt", "up": 0, "db": -9},
+    {"id": "dulciana", "name": "Dulciana", "feet": "8", "rank": "dulciana", "up": 0, "db": -11},
+    {"id": "nason", "name": "Nason Flute", "feet": "4", "rank": "gedeckt", "up": 12, "db": -11},
+    {"id": "nazard", "name": "Nazard", "feet": "2 2/3", "rank": "flute", "up": 19, "db": -12},
+    {"id": "piccolo", "name": "Piccolo", "feet": "2", "rank": "flute", "up": 24, "db": -12},
+    {"id": "tierce", "name": "Tierce", "feet": "1 3/5", "rank": "flute", "up": 28, "db": -13},
+    {"id": "cremona", "name": "Cremona", "feet": "8", "rank": "cremona", "up": 0, "db": -5},
+    {"id": "chamade", "name": "Trompette en Chamade", "feet": "8", "rank": "chamade", "up": 0, "db": 7},
+    {"id": "choir_tremulant", "name": "Tremulant", "feet": "", "rank": "", "up": 0, "db": 0}
+   ],
+   "together": [
+    {"id": "choir_flutes", "of": [ "lieblich", "nason", "nazard", "piccolo", "tierce" ]}
+   ]
+  },
+  "great": {
+   "name": "Great",
+   "low": 36,
+   "high": 96,
+   "stops": [
+    {"id": "double_diapason", "name": "Double Diapason", "feet": "16", "rank": "principal", "up": -12, "db": -4},
+    {"id": "open_diapason", "name": "Open Diapason", "feet": "8", "rank": "principal", "up": 0, "db": 0},
+    {"id": "stopped_diapason", "name": "Stopped Diapason", "feet": "8", "rank": "gedeckt", "up": 0, "db": -6},
+    {"id": "gamba", "name": "Gamba", "feet": "8", "rank": "gamba", "up": 0, "db": -6},
+    {"id": "principal_4", "name": "Principal", "feet": "4", "rank": "principal", "up": 12, "db": -3},
+    {"id": "harmonic_flute", "name": "Harmonic Flute", "feet": "4", "rank": "flute", "up": 12, "db": -7},
+    {"id": "twelfth", "name": "Twelfth", "feet": "2 2/3", "rank": "principal", "up": 19, "db": -9},
+    {"id": "fifteenth", "name": "Fifteenth", "feet": "2", "rank": "principal", "up": 24, "db": -6},
+    {"id": "mixture", "name": "Mixture", "feet": "IV", "rank": "mixture", "up": 0, "db": -3},
+    {"id": "trumpet", "name": "Trumpet", "feet": "8", "rank": "trumpet", "up": 0, "db": 3},
+    {"id": "clarion", "name": "Clarion", "feet": "4", "rank": "trumpet", "up": 12, "db": -1}
+   ],
+   "together": [
+    {"id": "great_flues", "of": [ "double_diapason", "open_diapason", "stopped_diapason", "gamba", "harmonic_flute" ]},
+    {"id": "great_upper", "of": [ "principal_4", "twelfth", "fifteenth", "mixture" ]},
+    {"id": "great_eights", "of": [ "open_diapason", "stopped_diapason", "gamba" ]},
+    {"id": "great_reeds", "of": [ "trumpet", "clarion" ]}
+   ]
+  },
+  "swell": {
+   "name": "Swell",
+   "low": 36,
+   "high": 96,
+   "stops": [
+    {"id": "geigen", "name": "Geigen Diapason", "feet": "8", "rank": "geigen", "up": 0, "db": -3},
+    {"id": "rohr_flute", "name": "Rohr Flute", "feet": "8", "rank": "gedeckt", "up": 0, "db": -8},
+    {"id": "viole", "name": "Viole", "feet": "8", "rank": "viole", "up": 0, "db": -8},
+    {"id": "voix_celeste", "name": "Voix Celeste", "feet": "8", "rank": "viole", "up": 0, "db": -8, "beat": 1.9},
+    {"id": "gemshorn", "name": "Gemshorn", "feet": "4", "rank": "geigen", "up": 12, "db": -7},
+    {"id": "flageolet", "name": "Flageolet", "feet": "2", "rank": "flute", "up": 24, "db": -10},
+    {"id": "plein_jeu", "name": "Plein Jeu", "feet": "III", "rank": "plein_jeu", "up": 0, "db": -5},
+    {"id": "contra_fagotto", "name": "Contra Fagotto", "feet": "16", "rank": "cornopean", "up": -12, "db": -2},
+    {"id": "cornopean", "name": "Cornopean", "feet": "8", "rank": "cornopean", "up": 0, "db": 1},
+    {"id": "oboe", "name": "Oboe", "feet": "8", "rank": "oboe", "up": 0, "db": -5},
+    {"id": "vox_humana", "name": "Vox Humana", "feet": "8", "rank": "vox", "up": 0, "db": -8},
+    {"id": "swell_tremulant", "name": "Tremulant", "feet": "", "rank": "", "up": 0, "db": 0}
+   ],
+   "together": [
+    {"id": "swell_flues", "of": [ "geigen", "rohr_flute", "viole", "gemshorn", "flageolet" ]},
+    {"id": "swell_reeds", "of": [ "contra_fagotto", "cornopean", "oboe" ]},
+    {"id": "swell_eights", "of": [ "geigen", "rohr_flute", "viole" ]}
+   ]
+  }
+ },
+ "couplers": [
+  {"id": "swell_to_great", "name": "Swell to Great", "from": "great", "to": "swell", "up": 0},
+  {"id": "choir_to_great", "name": "Choir to Great", "from": "great", "to": "choir", "up": 0},
+  {"id": "swell_to_choir", "name": "Swell to Choir", "from": "choir", "to": "swell", "up": 0},
+  {"id": "swell_octave", "name": "Swell Octave", "from": "swell", "to": "swell", "up": 12},
+  {"id": "great_to_pedal", "name": "Great to Pedal", "from": "pedal", "to": "great", "up": 0},
+  {"id": "swell_to_pedal", "name": "Swell to Pedal", "from": "pedal", "to": "swell", "up": 0},
+  {"id": "choir_to_pedal", "name": "Choir to Pedal", "from": "pedal", "to": "choir", "up": 0}
+ ],
+ "start": ["open_diapason", "stopped_diapason", "principal_4", "rohr_flute", "geigen", "gemshorn", "lieblich", "nason", "open_wood", "sub_bass", "octave", "great_to_pedal"],
+ "pistons": [
+  [
+   "Flutes",
+   ["stopped_diapason", "harmonic_flute", "rohr_flute", "lieblich", "nason", "sub_bass", "bass_flute"]
+  ],
+  [
+   "Strings",
+   ["gamba", "viole", "voix_celeste", "rohr_flute", "dulciana", "sub_bass", "contra_bourdon", "swell_to_pedal", "swell_to_great"]
+  ],
+  [
+   "Principals",
+   ["open_diapason", "principal_4", "geigen", "gemshorn", "lieblich", "nason", "open_wood", "octave"]
+  ],
+  [
+   "Chorus",
+   ["open_diapason", "principal_4", "twelfth", "fifteenth", "mixture", "geigen", "gemshorn", "plein_jeu", "lieblich", "nason", "piccolo", "open_wood", "sub_bass", "octave", "choral_bass"]
+  ],
+  [
+   "Cornet",
+   ["lieblich", "nason", "nazard", "piccolo", "tierce", "choir_tremulant", "rohr_flute", "viole", "stopped_diapason", "sub_bass", "bass_flute"]
+  ],
+  [
+   "Full Swell",
+   ["contra_fagotto", "cornopean", "oboe", "geigen", "gemshorn", "flageolet", "plein_jeu", "open_diapason", "stopped_diapason", "principal_4", "swell_to_great", "open_wood", "sub_bass", "octave", "swell_to_pedal"]
+  ],
+  [
+   "Trumpet",
+   ["chamade", "open_diapason", "stopped_diapason", "principal_4", "fifteenth", "geigen", "gemshorn", "cornopean", "open_wood", "sub_bass", "octave", "swell_to_great"]
+  ],
+  [
+   "Full Organ",
+   ["double_diapason", "open_diapason", "stopped_diapason", "gamba", "principal_4", "harmonic_flute", "twelfth", "fifteenth", "mixture", "trumpet", "clarion", "geigen", "rohr_flute", "viole", "gemshorn", "flageolet", "plein_jeu", "contra_fagotto", "cornopean", "oboe", "lieblich", "nason", "nazard", "piccolo", "tierce", "cremona", "chamade", "contra_bourdon", "open_wood", "sub_bass", "octave", "bass_flute", "choral_bass", "pedal_mixture", "contra_bombarde", "bombarde", "swell_to_great", "choir_to_great", "great_to_pedal", "swell_to_pedal"]
+  ]
+ ],
+ "crescendo": [
+  ["dulciana", "rohr_flute", "sub_bass"],
+  ["viole", "stopped_diapason", "swell_to_great"],
+  ["gamba", "lieblich", "bass_flute"],
+  ["geigen", "harmonic_flute"],
+  ["open_diapason", "open_wood", "gemshorn"],
+  ["principal_4", "nason", "octave", "choir_to_great"],
+  ["oboe", "fifteenth", "flageolet"],
+  ["cornopean", "twelfth", "plein_jeu", "choral_bass"],
+  ["mixture", "contra_fagotto", "great_to_pedal"],
+  ["trumpet", "double_diapason", "pedal_mixture", "piccolo"],
+  ["bombarde", "clarion", "contra_bourdon"],
+  ["contra_bombarde", "chamade"]
+ ]
+}

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from a2deabc21dbd9ca063026e132f3c68bb as 4a22ec3df4c07a9be163d7a14f02da13
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral_crypt/edge.glb" id="ext_1"]
+
+[node name="CathedralCryptEdge" type="StaticBody3D" unique_id=156199075]
+
+[node name="Edge0" parent="." unique_id=1265775015 instance=ExtResource("ext_1")]

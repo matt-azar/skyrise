@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from 409dcbc4b9d6445757c1f8225ac6a3a0 as 60a6d6daf9b4b5035b5cf50b581cdee0
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/vault_crossing.glb" id="ext_1"]
+
+[node name="CathedralVaultCrossing" type="StaticBody3D" unique_id=1839434608]
+
+[node name="VaultCrossing0" parent="." unique_id=36421670 instance=ExtResource("ext_1")]

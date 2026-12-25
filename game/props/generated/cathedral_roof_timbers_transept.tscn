@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from d00f40e94632729df4c162646bdbd474 as 78919119fb6db5525382322e52cd75b2
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/roof_roof_transept.glb" id="ext_1"]
+
+[node name="CathedralRoofTimbersTransept" type="StaticBody3D" unique_id=1095565977]
+
+[node name="RoofRoofTransept0" parent="." unique_id=613252015 instance=ExtResource("ext_1")]

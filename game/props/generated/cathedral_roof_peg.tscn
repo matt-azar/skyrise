@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from d703d123bb24df57ef2e2d676b453ac1 as a123fc3e583f8c4470525e5a0ce3e341
+
+[ext_resource type="Script" path="res://game/props/cathedral/roof_peg.gd" id="ext_1"]
+
+[node name="CathedralRoofPeg" type="StaticBody3D" unique_id=1273839822]
+script = ExtResource("ext_1")

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://4gena6on2ei7"]
 
 [ext_resource type="PackedScene" path="res://floors/basement_plant/floor.tscn" id="1_yuary"]
-[ext_resource type="LightmapGIData" uid="uid://csmjlhveplyrc" path="res://floors/basement_plant/light.lmbake" id="2_qmqoj"]
+[ext_resource type="LightmapGIData" path="res://floors/basement_plant/light.lmbake" id="2_qmqoj"]
 
 [node name="BasementPlant" type="Node3D" unique_id=1547280623]
 metadata/bake_key = "d4f5c6c298dceaa1f0881809e86ca6a9"

@@ -1,0 +1,26 @@
+{
+  "lines": {
+    "bell_1": {"voice": "am_michael", "effect": "speaker", "text": "Cage. Toll speaking. Chips are cashed at the left window."},
+    "bell_2": {"voice": "am_michael", "effect": "speaker", "text": "Markers are signed at the middle window. The limit is five."},
+    "bell_3": {"voice": "am_michael", "effect": "speaker", "text": "Comet dollars can be turned back into chips at any time."},
+    "bell_4": {"voice": "am_michael", "effect": "speaker", "text": "The combination of the vault is on a memo under the lamp, on the table in the count room."},
+    "phone_pit_1": {"voice": "af_bella", "effect": "phone", "text": "Pit. Quill speaking. I'm watching table four now."},
+    "phone_pit_2": {"voice": "af_bella", "effect": "phone", "text": "Pit. Everything is in order down here."},
+    "phone_cage_1": {"voice": "am_michael", "effect": "phone", "text": "Cage. Toll speaking. The count is finished."},
+    "phone_cage_2": {"voice": "am_michael", "effect": "phone", "text": "Cage. If you need the vault, the third number is Ivy's drawer."},
+    "phone_house_1": {"voice": "am_michael", "effect": "phone", "speed": 0.9, "text": "Marlowe. Call the pit first. If Lena is busy, call me back."},
+    "phone_house_2": {"voice": "am_michael", "effect": "phone", "speed": 0.9, "text": "Marlowe. Write it in the watch log. I'll read it tonight."},
+    "eye_start": {"voice": "af_bella", "effect": "speaker", "text": "This is Quill. There are three seats at the table. Tell me who is cheating, and how."},
+    "eye_next": {"voice": "af_bella", "effect": "speaker", "text": "Here is the next case."},
+    "eye_seat": {"voice": "af_bella", "effect": "speaker", "text": "No. Not that seat. Watch again."},
+    "eye_trick": {"voice": "af_bella", "effect": "speaker", "text": "That is the right seat, but the wrong trick. Watch again."},
+    "eye_missed": {"voice": "af_bella", "effect": "speaker", "text": "No. One of them is cheating. Watch again."},
+    "eye_honest": {"voice": "af_bella", "effect": "speaker", "text": "No. All three were honest. Watch again."},
+    "eye_daub": {"voice": "af_bella", "effect": "speaker", "text": "Correct. The cards were marked."},
+    "eye_late": {"voice": "af_bella", "effect": "speaker", "text": "Correct. That was a late bet."},
+    "eye_palm": {"voice": "af_bella", "effect": "speaker", "text": "Correct. A chip was palmed."},
+    "eye_load": {"voice": "af_bella", "effect": "speaker", "text": "Correct. One of the dice was loaded."},
+    "eye_clean": {"voice": "af_bella", "effect": "speaker", "text": "Correct. Nobody was cheating."},
+    "eye_done": {"voice": "af_bella", "effect": "speaker", "text": "That is three correct calls. You have passed. You may keep practicing."}
+  }
+}
