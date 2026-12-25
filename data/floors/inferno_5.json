@@ -1,0 +1,21 @@
+{
+  "$schema": "../schema/floor.schema.json",
+  "id": "inferno_5",
+  "underground": true,
+  "height": 40,
+  "rooms": [
+  ],
+  "walls": [
+  ],
+  "props": [
+    {"id": "ground", "kind": "finale_ground", "at": [0, 0]},
+    {"id": "marsh", "kind": "b14_marsh", "at": [0, 0]},
+    {"id": "back", "kind": "finale_gate", "at": [0, 36], "y": 1, "yaw": 180, "set": {"leads_to": -13, "stone": "#4b4f4a"}},
+    {"id": "on", "kind": "finale_gate", "at": [0, -75.9], "y": 1, "set": {"leads_to": -15, "stone": "#2b211d"}},
+    {"id": "act", "kind": "b14_ferry", "at": [0, 0]},
+    {"id": "finds", "kind": "b14_finds", "at": [0, 0]},
+    {"id": "canto_8", "kind": "finale_canto", "at": [3.2, 29.6], "y": 0.95, "yaw": 335, "set": {"part": "inferno", "canto": 8, "stone": "#a0a698", "ink": "#f4f8e6"}}
+  ],
+  "lights": [
+  ]
+}

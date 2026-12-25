@@ -1,0 +1,15 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "b13_hall": {"script": "res://game/props/finale/inferno/b13_hall.gd", "boxes": [
+    ]},
+    "b13_weight": {"script": "res://game/props/finale/inferno/b13_weight.gd", "boxes": [
+    ]},
+    "b13_scale": {"script": "res://game/props/finale/inferno/b13_scale.gd", "boxes": [
+    ]},
+    "b13_chest": {"script": "res://game/props/finale/inferno/b13_chest.gd", "boxes": [
+    ]},
+    "b13_heap": {"script": "res://game/props/finale/inferno/b13_heap.gd", "boxes": [
+    ]}
+  }
+}

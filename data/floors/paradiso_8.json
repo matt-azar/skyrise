@@ -1,0 +1,26 @@
+{
+  "$schema": "../schema/floor.schema.json",
+  "id": "paradiso_8",
+  "height": 60,
+  "rooms": [
+  ],
+  "walls": [
+  ],
+  "props": [
+    {"id": "ground", "kind": "finale_ground", "at": [0, 0]},
+    {"id": "heaven", "kind": "d94_heaven", "at": [0, 0]},
+    {"id": "back", "kind": "finale_gate", "at": [0, 19.25], "y": 1.3, "yaw": 180, "set": {"leads_to": 93}},
+    {"id": "on", "kind": "finale_gate", "at": [-14.7464, -12.3737], "y": 1.3, "yaw": 50, "set": {"leads_to": 95}},
+    {"id": "act", "kind": "d94_recognition", "at": [0, 0]},
+    {"id": "globe", "kind": "d94_globe", "at": [0, -11]},
+    {"id": "lights", "kind": "d94_lights", "at": [0, 0]},
+    {"id": "canto_22", "kind": "finale_canto", "at": [-6.0937, 11.4607], "yaw": 152, "set": {"part": "paradiso", "canto": 22}},
+    {"id": "canto_23", "kind": "finale_canto", "at": [-10.7609, 7.2583], "yaw": 124, "set": {"part": "paradiso", "canto": 23}},
+    {"id": "canto_24", "kind": "finale_canto", "at": [11.6663, 5.6901], "yaw": 244, "set": {"part": "paradiso", "canto": 24}},
+    {"id": "canto_25", "kind": "finale_canto", "at": [12.9756, 0.3398], "yaw": 268.5, "set": {"part": "paradiso", "canto": 25}},
+    {"id": "canto_26", "kind": "finale_canto", "at": [11.9034, -5.1758], "yaw": 293.5, "set": {"part": "paradiso", "canto": 26}},
+    {"id": "canto_27", "kind": "finale_canto", "at": [-12.9089, 1.3568], "yaw": 96, "set": {"part": "paradiso", "canto": 27}}
+  ],
+  "lights": [
+  ]
+}

@@ -1,0 +1,118 @@
+{
+	"models": [
+		{
+			"model": "b18_well",
+			"rock": "moby_rock",
+			"second": "moby_snow",
+			"second_meters": 1.8,
+			"second_depth": 0.7,
+			"second_roughness": 0.95,
+			"tint": "#8f98a6",
+			"second_tint": "#b9cbdc",
+			"meters": 4.5,
+			"depth": 1.2,
+			"bright": 1.7,
+			"shine": 0.25
+		},
+		{
+			"model": "b18_hall",
+			"rock": "moby_rock",
+			"second": "moby_snow",
+			"second_meters": 1.8,
+			"second_depth": 0.7,
+			"second_roughness": 0.95,
+			"tint": "#7f8ea2",
+			"second_tint": "#9fb6cc",
+			"meters": 9,
+			"depth": 1.2,
+			"bright": 1.5,
+			"shine": 0.3
+		},
+		{
+			"model": "b18_rim",
+			"rock": "moby_snow",
+			"shader": "res://game/props/finale/inferno/b18_crust.gdshader"
+		},
+		{
+			"model": "b18_cave",
+			"rock": "moby_rock",
+			"shader": "res://game/props/finale/inferno/b18_grotto.gdshader",
+			"tint": "#a9a9ae",
+			"meters": 3.1,
+			"depth": 0.85,
+			"bright": 1.7,
+			"shine": 0.05
+		}
+	],
+	"above": [
+		"#33506e",
+		0.34
+	],
+	"below": [
+		"#12202e",
+		0.5
+	],
+	"air": "#04080d",
+	"glow": 0.6,
+	"cave": {
+		"above": [
+			"#46598a",
+			0.42
+		],
+		"below": [
+			"#6a5138",
+			0.42
+		],
+		"air": "#02030a",
+		"key_a": {
+			"at": [
+				3.0,
+				46.0,
+				9.0
+			],
+			"reach": 92,
+			"color": "#ffe0b8",
+			"energy": 15
+		},
+		"key_b": {
+			"at": [
+				7.0,
+				1.6,
+				14.0
+			],
+			"reach": 34,
+			"color": "#d9b48c",
+			"energy": 1.7
+		},
+		"fog": {
+			"color": "#3a4460",
+			"density": 0.006,
+			"energy": 0.35
+		}
+	},
+	"key_a": {
+		"at": [
+			10.0,
+			58.0,
+			-300.0
+		],
+		"reach": 260,
+		"color": "#a9cdf2",
+		"energy": 7.5
+	},
+	"key_b": {
+		"at": [
+			-14.0,
+			50.0,
+			-128.0
+		],
+		"reach": 240,
+		"color": "#7fa4c8",
+		"energy": 2.6
+	},
+	"fog": {
+		"color": "#27435e",
+		"density": 0.0165,
+		"energy": 0.5
+	}
+}

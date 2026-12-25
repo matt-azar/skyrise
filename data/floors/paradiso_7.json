@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema/floor.schema.json",
+  "id": "paradiso_7",
+  "height": 260,
+  "rooms": [
+  ],
+  "walls": [
+  ],
+  "props": [
+    {"id": "ground", "kind": "finale_ground", "at": [0, 0]},
+    {"id": "hall", "kind": "d93_hall", "at": [0, 0]},
+    {"id": "back", "kind": "finale_gate", "at": [0, 25.25], "yaw": 180, "set": {"leads_to": 92}},
+    {"id": "on", "kind": "finale_gate", "at": [0, -12.4], "y": 230, "set": {"leads_to": 94}},
+    {"id": "act", "kind": "d93_climb", "at": [0, 0]},
+    {"id": "wheel", "kind": "d93_wheel", "at": [4.6, 4.2], "yaw": -20},
+    {"id": "bell", "kind": "d93_bell", "at": [0, -21.85]},
+    {"id": "spring", "kind": "d93_spring", "at": [27.7, 0], "yaw": -90},
+    {"id": "rule", "kind": "d93_rule", "at": [-27, 0], "yaw": 90},
+    {"id": "canto_21", "kind": "finale_canto", "at": [-2.7, 18.9], "yaw": 28, "set": {"part": "paradiso", "canto": 21, "key_a": 0.3, "key_b": 0.3, "ink": "#ffe3a4"}},
+    {"id": "canto_22", "kind": "finale_canto", "at": [-7, -7.4], "y": 230, "yaw": 48, "set": {"part": "paradiso", "canto": 22, "key_a": 0.3, "key_b": 0.3, "ink": "#ffe3a4"}}
+  ],
+  "lights": [
+  ]
+}

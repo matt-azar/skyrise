@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a2d7ffa945cefc5d17f29d038021742e as ab0446ada25e12853a8ec27e4826ba06
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b12_feeding.gd" id="ext_1"]
+
+[node name="B12Feeding" type="StaticBody3D" unique_id=1647812811]
+script = ExtResource("ext_1")

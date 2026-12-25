@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "p83_lap": {"script": "res://game/props/finale/purgatorio/p83_lap.gd", "boxes": [
+    ]},
+    "p83_growth": {"script": "res://game/props/finale/purgatorio/p83_growth.gd", "boxes": [
+    ]},
+    "p83_find": {"script": "res://game/props/finale/purgatorio/p83_find.gd", "boxes": [
+    ]}
+  }
+}

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from f5313849e2c06f4ed9923b29d47fff99 as 03196aed187ffeb6fb3c12f30c2e41a8
+
+[ext_resource type="Script" path="res://game/props/finale/paradiso/d87_beads.gd" id="ext_1"]
+
+[node name="D87Beads" type="StaticBody3D" unique_id=1918777318]
+script = ExtResource("ext_1")

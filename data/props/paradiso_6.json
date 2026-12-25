@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "p92_book": {"script": "res://game/props/finale/paradiso/p92_book.gd", "boxes": [
+    ]},
+    "p92_speech": {"script": "res://game/props/finale/paradiso/p92_speech.gd", "boxes": [
+    ]},
+    "p92_margins": {"script": "res://game/props/finale/paradiso/p92_margins.gd", "boxes": [
+    ]},
+    "p92_snail": {"script": "res://game/props/finale/paradiso/p92_snail.gd", "boxes": [
+    ]}
+  }
+}

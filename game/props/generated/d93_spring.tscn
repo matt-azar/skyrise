@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 4adf0eb0eb911277c8a449a3a468991e as 77c313e8fd34edc2ae418fd32e7e6f8c
+
+[ext_resource type="Script" path="res://game/props/finale/paradiso/d93_spring.gd" id="ext_1"]
+
+[node name="D93Spring" type="StaticBody3D" unique_id=519454263]
+script = ExtResource("ext_1")

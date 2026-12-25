@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from feaea1b8353af403611ba0d612572124 as e49893a6930397141e2ff6bf4360e214
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b13_scale.gd" id="ext_1"]
+
+[node name="B13Scale" type="StaticBody3D" unique_id=1994443554]
+script = ExtResource("ext_1")

@@ -1,0 +1,21 @@
+{
+  "$schema": "../schema/floor.schema.json",
+  "id": "paradiso_2",
+  "height": 30,
+  "rooms": [
+  ],
+  "walls": [
+  ],
+  "props": [
+    {"id": "ground", "kind": "finale_ground", "at": [0, 0]},
+    {"id": "back", "kind": "finale_gate", "at": [0, 24.6], "yaw": 180, "set": {"leads_to": 87}},
+    {"id": "on", "kind": "finale_gate", "at": [0, -0.6], "y": -0.06, "set": {"leads_to": 89}},
+    {"id": "act", "kind": "d88_pond", "at": [0, 0]},
+    {"id": "finds", "kind": "d88_finds", "at": [0, 0]},
+    {"id": "canto_5", "kind": "finale_canto", "at": [9.143, 21.54], "yaw": 203, "set": {"part": "paradiso", "canto": 5}},
+    {"id": "canto_6", "kind": "finale_canto", "at": [9.518, -21.377], "yaw": 336, "set": {"part": "paradiso", "canto": 6}},
+    {"id": "canto_7", "kind": "finale_canto", "at": [-23.386, 0.817], "yaw": 92, "set": {"part": "paradiso", "canto": 7}}
+  ],
+  "lights": [
+  ]
+}

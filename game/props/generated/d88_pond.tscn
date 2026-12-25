@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0487d159e6c2405d9229a37a75c321b4 as 03086d1c59f3dd2469f229e65879da23
+
+[ext_resource type="Script" path="res://game/props/finale/paradiso/d88_pond.gd" id="ext_1"]
+
+[node name="D88Pond" type="StaticBody3D" unique_id=1426425625]
+script = ExtResource("ext_1")

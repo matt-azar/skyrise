@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0685f4488e0b84fc20efe281a0bab050 as 6e33d47926e424363ad229f57636bdf1
+
+[ext_resource type="Script" path="res://game/props/finale/paradiso/d93_rule.gd" id="ext_1"]
+
+[node name="D93Rule" type="StaticBody3D" unique_id=1459709756]
+script = ExtResource("ext_1")

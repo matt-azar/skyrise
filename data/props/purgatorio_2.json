@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "p81_trust": {"script": "res://game/props/finale/purgatorio/p81_trust.gd", "boxes": [
+    ]},
+    "p81_row": {"script": "res://game/props/finale/purgatorio/p81_row.gd", "boxes": [
+    ]},
+    "p81_pool": {"script": "res://game/props/finale/purgatorio/p81_pool.gd", "boxes": [
+    ]},
+    "p81_voices": {"script": "res://game/props/finale/purgatorio/p81_voices.gd", "boxes": [
+    ]}
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "b10_scene": {"script": "res://game/props/finale/inferno/b10_scene.gd", "boxes": [
+    ]},
+    "b10_ferry": {"script": "res://game/props/finale/inferno/b10_ferry.gd", "boxes": [
+    ]},
+    "b10_lamp": {"script": "res://game/props/finale/inferno/b10_lamp.gd", "boxes": [
+    ]},
+    "b10_circle": {"script": "res://game/props/finale/inferno/b10_circle.gd", "boxes": [
+    ]},
+    "b10_figure": {"script": "res://game/props/finale/inferno/b10_figure.gd", "boxes": [
+    ]}
+  }
+}

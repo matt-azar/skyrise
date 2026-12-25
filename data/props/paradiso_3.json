@@ -1,0 +1,17 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "d89_hall": {"script": "res://game/props/finale/paradiso/d89_hall.gd", "boxes": [
+    ]},
+    "d89_strings": {"script": "res://game/props/finale/paradiso/d89_strings.gd", "boxes": [
+    ]},
+    "d89_songbook": {"script": "res://game/props/finale/paradiso/d89_songbook.gd", "boxes": [
+    ]},
+    "d89_conch": {"script": "res://game/props/finale/paradiso/d89_conch.gd", "boxes": [
+    ]},
+    "d89_doves": {"script": "res://game/props/finale/paradiso/d89_doves.gd", "boxes": [
+    ]},
+    "d89_wheel": {"script": "res://game/props/finale/paradiso/d89_wheel.gd", "boxes": [
+    ]}
+  }
+}

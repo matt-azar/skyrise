@@ -1,0 +1,414 @@
+[
+	{
+		"name": "paradiso_6_start",
+		"level": 92,
+		"finale": true,
+		"at": [
+			0,
+			10.7,
+			45.6
+		],
+		"yaw": 0,
+		"pitch": 4
+	},
+	{
+		"name": "paradiso_6_high",
+		"level": 92,
+		"finale": true,
+		"at": [
+			0,
+			10.7,
+			45.6
+		],
+		"yaw": 14,
+		"pitch": -8
+	},
+	{
+		"name": "paradiso_6_pool",
+		"level": 92,
+		"finale": true,
+		"at": [
+			0,
+			1.67,
+			21.5
+		],
+		"yaw": 0,
+		"pitch": 9
+	},
+	{
+		"name": "paradiso_6_west",
+		"level": 92,
+		"finale": true,
+		"at": [
+			4,
+			1.67,
+			10
+		],
+		"yaw": 90,
+		"pitch": 8
+	},
+	{
+		"name": "paradiso_6_east",
+		"level": 92,
+		"finale": true,
+		"at": [
+			4,
+			1.67,
+			6
+		],
+		"yaw": -80,
+		"pitch": 4
+	},
+	{
+		"name": "paradiso_6_back",
+		"level": 92,
+		"finale": true,
+		"at": [
+			0,
+			1.67,
+			-4
+		],
+		"yaw": 180,
+		"pitch": 6
+	},
+	{
+		"name": "paradiso_6_eye",
+		"level": 92,
+		"finale": true,
+		"at": [
+			-20,
+			1.67,
+			21
+		],
+		"yaw": 38,
+		"pitch": -22
+	},
+	{
+		"name": "paradiso_6_round",
+		"level": 92,
+		"finale": true,
+		"at": [
+			32,
+			1.67,
+			13
+		],
+		"yaw": -42,
+		"pitch": -26
+	},
+	{
+		"name": "paradiso_6_letters",
+		"level": 92,
+		"finale": true,
+		"at": [
+			-6,
+			1.67,
+			0
+		],
+		"yaw": 20,
+		"pitch": -12
+	},
+	{
+		"name": "paradiso_6_top",
+		"level": 92,
+		"finale": true,
+		"at": [
+			0,
+			18.1,
+			-43.4
+		],
+		"yaw": 180,
+		"pitch": -12
+	},
+	{
+		"name": "paradiso_6_gutter",
+		"level": 92,
+		"finale": true,
+		"at": [
+			-40,
+			-2.0,
+			24
+		],
+		"yaw": 10,
+		"pitch": 2
+	},
+	{
+		"name": "paradiso_6_snail",
+		"level": 92,
+		"finale": true,
+		"at": [
+			14.5,
+			2.4,
+			23.5
+		],
+		"yaw": -22,
+		"pitch": -16
+	},
+	{
+		"name": "paradiso_6_act_page",
+		"level": 92,
+		"finale": true,
+		"at": [
+			2.5,
+			17,
+			26
+		],
+		"yaw": 0,
+		"pitch": -40,
+		"station": "Generated/Props/Act/Station",
+		"call": [
+			"hold",
+			0.7,
+			"Justice",
+			[
+				2.5,
+				17,
+				26
+			],
+			0,
+			-40
+		]
+	},
+	{
+		"name": "paradiso_6_act_word",
+		"level": 92,
+		"finale": true,
+		"at": [
+			0,
+			1.7,
+			21
+		],
+		"yaw": 0,
+		"pitch": 21,
+		"station": "Generated/Props/Act/Station",
+		"call": [
+			"hold",
+			10.0,
+			"Justice",
+			[
+				0,
+				1.7,
+				21
+			],
+			0,
+			21
+		]
+	},
+	{
+		"name": "paradiso_6_act_turn",
+		"level": 92,
+		"finale": true,
+		"at": [
+			0,
+			1.7,
+			21
+		],
+		"yaw": 0,
+		"pitch": 21,
+		"station": "Generated/Props/Act/Station",
+		"call": [
+			"hold",
+			13.2,
+			"Justice",
+			[
+				0,
+				1.7,
+				21
+			],
+			0,
+			21
+		]
+	},
+	{
+		"name": "paradiso_6_act_letter",
+		"level": 92,
+		"finale": true,
+		"at": [
+			0,
+			1.7,
+			21
+		],
+		"yaw": 0,
+		"pitch": 21,
+		"station": "Generated/Props/Act/Station",
+		"call": [
+			"hold",
+			16.8,
+			"Justice",
+			[
+				0,
+				1.7,
+				21
+			],
+			0,
+			21
+		]
+	},
+	{
+		"name": "paradiso_6_act_open",
+		"level": 92,
+		"finale": true,
+		"at": [
+			0,
+			1.7,
+			21
+		],
+		"yaw": 0,
+		"pitch": 21,
+		"station": "Generated/Props/Act/Station",
+		"call": [
+			"hold",
+			20.4,
+			"Justice",
+			[
+				0,
+				1.7,
+				21
+			],
+			0,
+			21
+		]
+	},
+	{
+		"name": "paradiso_6_act_eagle",
+		"level": 92,
+		"finale": true,
+		"at": [
+			0,
+			1.7,
+			21
+		],
+		"yaw": 0,
+		"pitch": 21,
+		"station": "Generated/Props/Act/Station",
+		"call": [
+			"hold",
+			25.0,
+			"Justice",
+			[
+				0,
+				1.7,
+				21
+			],
+			0,
+			21
+		]
+	},
+	{
+		"name": "paradiso_6_act_lower",
+		"level": 92,
+		"finale": true,
+		"at": [
+			0,
+			1.7,
+			21
+		],
+		"yaw": 0,
+		"pitch": 18,
+		"station": "Generated/Props/Act/Station",
+		"call": [
+			"hold",
+			29.0,
+			"Justice",
+			[
+				0,
+				1.7,
+				21
+			],
+			0,
+			18
+		]
+	},
+	{
+		"name": "paradiso_6_act_write",
+		"level": 92,
+		"finale": true,
+		"at": [
+			2.5,
+			17,
+			26
+		],
+		"yaw": 0,
+		"pitch": -40,
+		"station": "Generated/Props/Act/Station",
+		"call": [
+			"hold_writing",
+			"Mercy"
+		]
+	},
+	{
+		"name": "paradiso_6_rest",
+		"level": 92,
+		"finale": true,
+		"at": [
+			0,
+			10.7,
+			45.6
+		],
+		"yaw": 0,
+		"pitch": 0,
+		"station": "Generated/Props/Act/Station",
+		"call": [
+			"hold_idle",
+			77.5,
+			[
+				0,
+				10.7,
+				45.6
+			],
+			0,
+			0
+		]
+	},
+	{
+		"name": "paradiso_6_done",
+		"level": 92,
+		"finale": true,
+		"at": [
+			0,
+			10.7,
+			45.6
+		],
+		"yaw": 0,
+		"pitch": 6,
+		"done": true
+	},
+	{
+		"name": "paradiso_6_done_way",
+		"level": 92,
+		"finale": true,
+		"at": [
+			1,
+			1.67,
+			8
+		],
+		"yaw": -2,
+		"pitch": 14,
+		"done": true
+	},
+	{
+		"name": "paradiso_6_done_on",
+		"level": 92,
+		"finale": true,
+		"at": [
+			3.8,
+			9.9,
+			-22
+		],
+		"yaw": 0,
+		"pitch": 14,
+		"done": true
+	},
+	{
+		"name": "paradiso_6_done_top",
+		"level": 92,
+		"finale": true,
+		"at": [
+			0.5,
+			17.6,
+			-40
+		],
+		"yaw": 180,
+		"pitch": -14,
+		"done": true
+	}
+]

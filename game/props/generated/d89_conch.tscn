@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a015cf4b82f904cd2c66b9be9b0058a2 as 2ec8efdc71ada4a11078ec7ec3b80038
+
+[ext_resource type="Script" path="res://game/props/finale/paradiso/d89_conch.gd" id="ext_1"]
+
+[node name="D89Conch" type="StaticBody3D" unique_id=1998607508]
+script = ExtResource("ext_1")

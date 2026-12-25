@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "b16_scene": {"script": "res://game/props/finale/inferno/b16_scene.gd", "boxes": [
+    ]},
+    "b16_ledge": {"script": "res://game/props/finale/inferno/b16_ledge.gd", "boxes": [
+    ]},
+    "b16_thorn": {"script": "res://game/props/finale/inferno/b16_thorn.gd", "boxes": [
+    ]},
+    "b16_scree": {"script": "res://game/props/finale/inferno/b16_scree.gd", "boxes": [
+    ]}
+  }
+}

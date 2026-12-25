@@ -43,6 +43,7 @@ func _ready() -> void:
 	floors.floor_entered.connect(_on_floor_entered)
 	floors.coming.connect(_on_floor_coming) # Before its props, which may change the sky.
 	elevator.arrived.connect(func(_level: int) -> void: store())
+	add_child(Finale.new())
 	player.frozen = true
 	await _start()
 	if _is_closing:
@@ -72,6 +73,8 @@ func _ready() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		if dev_mode():
 			_add_tool("dev_notes")
+			if Building.with_finale:
+				_add_tool("finale_steps")
 	ready_to_play.emit()
 
 
@@ -191,10 +194,13 @@ func _add_tool(id: String) -> void:
 
 func _start() -> void:
 	if not Args.has("new"):
-		Save.read()
+		if not Save.read() and Args.has("finale"):
+			Finale.borrow_visits()
 	var start: Dictionary = Building.data().start
 	var saved := Save.section("player")
 	var level := int(Args.value("level", str(int(saved.get("level", start.level)))))
+	if Args.has("finale") and not Args.has("level") and saved.is_empty() and Game.dev_mode() and not Args.has("save-dir"):
+		level = Finale.FIRST # Somebody trying out the finale.
 	if Building.stop_at(level).is_empty():
 		level = int(start.level)
 	var is_seen := DisplayServer.get_name() != "headless" and not is_automated()
@@ -283,11 +289,12 @@ func _pipelines() -> int:
 
 ## Below the street there is no city to draw and no sky to light things.
 func _on_floor_coming() -> void:
-	city_is_visible(floors.level > 0)
+	city_is_visible(floors.level > 0 and not Finale.includes(floors.level))
 
 
 func city_is_visible(now: bool) -> void:
-	($City as Node3D).visible = now
+	($City as City).visible = now
+	($City as City).wake(City.EDGE if Finale.is_done() else 0.0)
 	($Sky as WorldEnvironment).environment = OPEN_AIR if now else UNDERGROUND
 
 

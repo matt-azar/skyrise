@@ -116,5 +116,32 @@
     { "level": 79, "label": "79", "name": "Belfry", "floor": "cathedral", "storey": 4, "lift": 18.4 },
     { "level": 80, "label": "80", "name": "Penthouse", "floor": "penthouse" },
     { "level": 81, "label": "81", "name": "Penthouse, upstairs", "floor": "penthouse", "storey": 1 }
+  ],
+  "finale": [
+    { "level": -10, "label": "B10", "name": "Limbo", "floor": "inferno_1", "up": -44 },
+    { "level": -11, "label": "B11", "name": "The Second Circle", "floor": "inferno_2", "up": -52 },
+    { "level": -12, "label": "B12", "name": "The Third Circle", "floor": "inferno_3", "up": -60 },
+    { "level": -13, "label": "B13", "name": "The Fourth Circle", "floor": "inferno_4", "up": -68 },
+    { "level": -14, "label": "B14", "name": "The Fifth Circle", "floor": "inferno_5", "up": -76 },
+    { "level": -15, "label": "B15", "name": "The Sixth Circle", "floor": "inferno_6", "up": -84 },
+    { "level": -16, "label": "B16", "name": "The Seventh Circle", "floor": "inferno_7", "up": -92 },
+    { "level": -17, "label": "B17", "name": "The Eighth Circle", "floor": "inferno_8", "up": -100 },
+    { "level": -18, "label": "B18", "name": "The Ninth Circle", "floor": "inferno_9", "up": -108 },
+    { "level": 80, "label": "80", "name": "The First Terrace", "floor": "purgatorio_1", "up": 320 },
+    { "level": 81, "label": "81", "name": "The Second Terrace", "floor": "purgatorio_2", "up": 328 },
+    { "level": 82, "label": "82", "name": "The Third Terrace", "floor": "purgatorio_3", "up": 336 },
+    { "level": 83, "label": "83", "name": "The Fourth Terrace", "floor": "purgatorio_4", "up": 344 },
+    { "level": 84, "label": "84", "name": "The Fifth Terrace", "floor": "purgatorio_5", "up": 352 },
+    { "level": 85, "label": "85", "name": "The Sixth Terrace", "floor": "purgatorio_6", "up": 360 },
+    { "level": 86, "label": "86", "name": "The Seventh Terrace", "floor": "purgatorio_7", "up": 368 },
+    { "level": 87, "label": "87", "name": "The Moon", "floor": "paradiso_1", "up": 376 },
+    { "level": 88, "label": "88", "name": "Mercury", "floor": "paradiso_2", "up": 384 },
+    { "level": 89, "label": "89", "name": "Venus", "floor": "paradiso_3", "up": 392 },
+    { "level": 90, "label": "90", "name": "The Sun", "floor": "paradiso_4", "up": 400 },
+    { "level": 91, "label": "91", "name": "Mars", "floor": "paradiso_5", "up": 408 },
+    { "level": 92, "label": "92", "name": "Jupiter", "floor": "paradiso_6", "up": 416 },
+    { "level": 93, "label": "93", "name": "Saturn", "floor": "paradiso_7", "up": 424 },
+    { "level": 94, "label": "94", "name": "The Fixed Stars", "floor": "paradiso_8", "up": 432 },
+    { "level": 95, "label": "95", "name": "The Empyrean", "floor": "paradiso_9", "up": 440 }
   ]
 }

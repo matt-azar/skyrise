@@ -1,0 +1,29 @@
+{
+  "$schema": "../schema/floor.schema.json",
+  "id": "purgatorio_1",
+  "height": 3.6,
+  "rooms": [
+  ],
+  "walls": [
+    {"id": "core_south", "from": [-1.9, 1.3], "to": [1.9, 1.3], "material": "hotel_marble_cream", "openings": [{"id": "elevator", "kind": "gap", "at": 1.9, "width": 1.2, "height": 2.2}]},
+    {"id": "core_north", "from": [-1.9, -1.4], "to": [1.9, -1.4], "material": "hotel_marble_cream"},
+    {"id": "core_west", "from": [-1.9, -1.4], "to": [-1.9, 1.3], "material": "hotel_marble_cream"},
+    {"id": "core_east", "from": [1.9, -1.4], "to": [1.9, 1.3], "material": "hotel_marble_cream"}
+  ],
+  "props": [
+    {"id": "ground", "kind": "finale_ground", "at": [0, 0]},
+    {"id": "heavens", "kind": "purgatorio_heavens", "at": [0, 0]},
+    {"id": "shore", "kind": "p80_shore", "at": [0, 0]},
+    {"id": "gate", "kind": "p80_gate", "at": [-8, 1.6], "y": 8.6},
+    {"id": "act", "kind": "p80_pride", "at": [0, 0]},
+    {"id": "on", "kind": "finale_gate", "at": [-18.8824, -57.0525], "y": 12, "yaw": 47.19069187824405, "set": {"leads_to": 81}},
+    {"id": "canto_1", "kind": "finale_canto", "at": [4.1, 3], "y": -0.08, "yaw": -25, "set": {"part": "purgatorio", "canto": 1}},
+    {"id": "canto_2", "kind": "finale_canto", "at": [7.4, 6.4], "y": -0.2, "yaw": -62, "set": {"part": "purgatorio", "canto": 2}},
+    {"id": "canto_9", "kind": "finale_canto", "at": [-10.3, 3.3], "y": 7.93, "yaw": 55, "set": {"part": "purgatorio", "canto": 9}},
+    {"id": "canto_10", "kind": "finale_canto", "at": [-8.4627, -11.0589], "y": 12, "yaw": 150.9348, "set": {"part": "purgatorio", "canto": 10}},
+    {"id": "canto_11", "kind": "finale_canto", "at": [-14.9085, -54.6965], "y": 12, "yaw": 331.8989, "set": {"part": "purgatorio", "canto": 11}},
+    {"id": "canto_12", "kind": "finale_canto", "at": [-16.1787, -57.1175], "y": 12, "yaw": 353.467, "set": {"part": "purgatorio", "canto": 12}}
+  ],
+  "lights": [
+  ]
+}

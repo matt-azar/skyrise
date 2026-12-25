@@ -1,0 +1,15 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "p86_scene": {"script": "res://game/props/finale/purgatorio/p86_scene.gd", "boxes": [
+    ]},
+    "p86_fire": {"script": "res://game/props/finale/purgatorio/p86_fire.gd", "boxes": [
+    ]},
+    "p86_terrace": {"script": "res://game/props/finale/purgatorio/p86_terrace.gd", "boxes": [
+    ]},
+    "p86_garden": {"script": "res://game/props/finale/purgatorio/p86_garden.gd", "boxes": [
+    ]},
+    "p86_pageant": {"script": "res://game/props/finale/purgatorio/p86_pageant.gd", "boxes": [
+    ]}
+  }
+}

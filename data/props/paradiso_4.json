@@ -1,0 +1,21 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "d90_hall": {"script": "res://game/props/finale/paradiso/d90_hall.gd", "boxes": [
+    ]},
+    "d90_sharing": {"script": "res://game/props/finale/paradiso/d90_sharing.gd", "boxes": [
+    ]},
+    "d90_planetary": {"script": "res://game/props/finale/paradiso/d90_planetary.gd", "boxes": [
+    ]},
+    "d90_bell": {"script": "res://game/props/finale/paradiso/d90_bell.gd", "boxes": [
+    ]},
+    "d90_basin": {"script": "res://game/props/finale/paradiso/d90_basin.gd", "boxes": [
+    ]},
+    "d90_sundial": {"script": "res://game/props/finale/paradiso/d90_sundial.gd", "boxes": [
+    ]},
+    "d90_desk": {"script": "res://game/props/finale/paradiso/d90_desk.gd", "boxes": [
+    ]},
+    "d90_sphere": {"script": "res://game/props/finale/paradiso/d90_sphere.gd", "boxes": [
+    ]}
+  }
+}

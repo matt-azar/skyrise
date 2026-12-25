@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from f7357cca3e92be1dea5cd77e1dfe7f25 as 05c0db44dadf1cc2f988d004da56a59d
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b12_people.gd" id="ext_1"]
+
+[node name="B12People" type="StaticBody3D" unique_id=2133616990]
+script = ExtResource("ext_1")

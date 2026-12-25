@@ -1,0 +1,106 @@
+extends FinaleSuite
+## The route of the finale: when it opens, what is locked, and what a save keeps.
+## What each level asks for is in test_inferno, test_purgatorio and test_paradiso.
+
+
+func test_finale_opens_when_everything_was_seen() -> void:
+	Building.with_finale = true
+	await start_game()
+	var stops := Building.stops()
+	equal(Finale.served().size(), stops.size(), "stops before anything was seen")
+	var last := int(stops[-1].level)
+	for stop: Dictionary in stops:
+		if int(stop.level) != 12:
+			Facts.put("floor_entered:%d" % int(stop.level), 1, ["floor_entered"])
+	check(game.elevator.get_node_or_null(^"Panel/Stop-10") == null, "a button for B10 too early")
+	await ride_to(12)
+	await settle()
+	check(Finale.is_open(), "not open after the last level, %d" % last)
+	check(game.elevator.get_node_or_null(^"Panel/Stop-10") != null, "no button for B10")
+	equal(Finale.served().size(), stops.size() + 1, "stops once it is open")
+	await end_finale()
+
+
+func test_finale_is_not_in_the_building_yet() -> void:
+	Building.with_finale = false
+	await start_game()
+	equal(String(Building.stop_at(80).floor), "penthouse", "what is on 80")
+	check(Building.stops().all(func(stop: Dictionary) -> bool: return not stop.has("up")), "a level of the finale among the stops")
+	await end_finale()
+
+
+func test_finale_elevator_shuts_behind_the_player() -> void:
+	Building.with_finale = true
+	await start_game()
+	Facts.put(Finale.OPEN, true, ["finale"])
+	await ride_to(Finale.FIRST)
+	check(game.elevator.is_open(), "the doors on B10 are shut")
+	game.player.place(game.elevator.global_position + Vector3(0, 0.03, 3.4), PI, 0.0)
+	await wait_until(func() -> bool: return game.elevator.is_shut(), 10.0, "the doors to shut")
+	game.elevator.call_to(Finale.FIRST)
+	await physics_frames(120)
+	check(game.elevator.is_shut(), "the doors opened again")
+	await end_finale()
+
+
+func parts(test: String) -> Array[String]:
+	var result: Array[String] = []
+	if test == "test_finale_gates_open_with_the_act":
+		result.assign(["inferno", "purgatorio", "paradiso"])
+	return result
+
+
+## Walks through every gate, on and back. The acts have tests of their own.
+func test_finale_gates_open_with_the_act(realm: String) -> void:
+	var order := Finale.levels().filter(func(level: int) -> bool: return Finale.realm_of(level) == realm)
+	await start_finale(order[0])
+	for i: int in order.size() - 1:
+		var gate := gate_to(order[i + 1])
+		check(not gate.is_open(), "the way on from %d is open before its act" % order[i])
+		check(finale().focus() != Vector3.INF, "nothing to turn to on %d" % order[i])
+		finale().finish(order[i])
+		check(gate.is_open(), "the way on from %d is shut after its act" % order[i])
+		await walk_through(gate)
+		check(game.player.is_on_floor(), "the player isn't standing on %d" % order[i + 1])
+	await end_finale()
+
+
+func test_finale_ascent_and_lobby() -> void:
+	await start_finale(Finale.BOTTOM)
+	check(not game.elevator.is_open(), "the elevator at the bottom is open before the act")
+	finale().finish(Finale.BOTTOM)
+	await wait_until(func() -> bool: return game.elevator.is_open(), 6.0, "the elevator at the bottom")
+	game.player.place(game.elevator.global_position + Vector3.UP * 0.02, PI, 0.0)
+	await physics_frames(2)
+	_keep(Finale.SHORE)
+	await use(game.elevator.get_node(^"Panel/Single/Stop80") as Interactable, "the only button")
+	await wait_until(func() -> bool: return game.floors.level == Finale.SHORE and game.elevator.is_open(), 60.0, "the ride to 80")
+	equal(Finale.marks(), 7, "marks on the hand")
+	check(game.player.pace < 0.7, "the first terrace isn't heavy")
+	for level: int in range(80, 87):
+		finale().finish(level)
+	equal(Finale.marks(), 0, "marks at the top")
+	check(game.player.pace > 1.0, "the player isn't light at the top")
+	await go_to(Finale.LAST)
+	finale().finish(Finale.LAST)
+	finale().end()
+	await wait_until(func() -> bool: return game.elevator.is_open(), 6.0, "the elevator at the top")
+	await ride_to(1)
+	equal(game.player.pace, 1.0, "walking after the finale")
+	equal(game.player.hop, 0.0, "jumping after the finale")
+	for level: int in [Finale.FIRST, Finale.SHORE, Finale.MOON]:
+		check(game.elevator.get_node_or_null("Panel/Stop%d" % level) != null, "no button for %d afterward" % level)
+	await end_finale()
+
+
+func test_finale_is_saved() -> void:
+	await start_finale(-12)
+	finale().finish(-12)
+	Finale.give_up("arcade")
+	game.store()
+	await start_game(false)
+	equal(game.floors.level, -12, "the level after starting again")
+	check(Finale.act_is_done(-12) and Finale.is_open(), "what was done is forgotten")
+	equal(Finale.given_up(), "arcade", "the floor given up")
+	check(not game.elevator.visible, "an elevator on a level without one")
+	await end_finale()

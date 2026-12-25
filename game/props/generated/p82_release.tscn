@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 34d4991c9c6d833616b81939147ee089 as 19e14ba4d13eb46dc5db7bde13e7a82c
+
+[ext_resource type="Script" path="res://game/props/finale/purgatorio/p82_release.gd" id="ext_1"]
+
+[node name="P82Release" type="StaticBody3D" unique_id=1718392623]
+script = ExtResource("ext_1")

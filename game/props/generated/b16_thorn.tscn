@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 9b699412354f5e2cc626939278267454 as 8ff6182548d90a687677bca4b20a91b9
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b16_thorn.gd" id="ext_1"]
+
+[node name="B16Thorn" type="StaticBody3D" unique_id=2113230792]
+script = ExtResource("ext_1")

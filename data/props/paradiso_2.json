@@ -1,0 +1,9 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "d88_pond": {"script": "res://game/props/finale/paradiso/d88_pond.gd", "boxes": [
+    ]},
+    "d88_finds": {"script": "res://game/props/finale/paradiso/d88_finds.gd", "boxes": [
+    ]}
+  }
+}

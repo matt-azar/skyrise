@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "p84_scenery": {"script": "res://game/props/finale/purgatorio/p84_scenery.gd", "boxes": [
+    ]},
+    "p84_people": {"script": "res://game/props/finale/purgatorio/p84_people.gd", "boxes": [
+    ]},
+    "p84_sacrifice": {"script": "res://game/props/finale/purgatorio/p84_sacrifice.gd", "boxes": [
+    ]},
+    "p84_finds": {"script": "res://game/props/finale/purgatorio/p84_finds.gd", "boxes": [
+    ]}
+  }
+}

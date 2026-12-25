@@ -1,0 +1,340 @@
+[
+	{
+		"name": "inferno_8_start",
+		"level": -17,
+		"finale": true,
+		"at": [
+			-35.98,
+			15.67,
+			93.731
+		],
+		"yaw": -21.0,
+		"pitch": -15
+	},
+	{
+		"name": "inferno_8_ledge",
+		"level": -17,
+		"finale": true,
+		"at": [
+			-34.692,
+			15.67,
+			92.295
+		],
+		"yaw": -36.50984737306185,
+		"pitch": -24
+	},
+	{
+		"name": "inferno_8_ramp",
+		"level": -17,
+		"finale": true,
+		"at": [
+			-15.8,
+			7.67,
+			99.757
+		],
+		"yaw": -24.212139243638084,
+		"pitch": -10
+	},
+	{
+		"name": "inferno_8_bank",
+		"level": -17,
+		"finale": true,
+		"at": [
+			0.0,
+			1.67,
+			99.0
+		],
+		"yaw": 0.0,
+		"pitch": -9
+	},
+	{
+		"name": "inferno_8_whips",
+		"level": -17,
+		"finale": true,
+		"at": [
+			-1.001,
+			1.57,
+			92.495
+		],
+		"yaw": 78.78073560973289,
+		"pitch": -24
+	},
+	{
+		"name": "inferno_8_whips_east",
+		"level": -17,
+		"finale": true,
+		"at": [
+			0.985,
+			1.37,
+			90.995
+		],
+		"yaw": -81.98548832245933,
+		"pitch": -16
+	},
+	{
+		"name": "inferno_8_filth",
+		"level": -17,
+		"finale": true,
+		"at": [
+			0.0,
+			-1.13,
+			81.0
+		],
+		"yaw": -82.99999999999999,
+		"pitch": -24
+	},
+	{
+		"name": "inferno_8_holes",
+		"level": -17,
+		"finale": true,
+		"at": [
+			-0.977,
+			-3.53,
+			69.993
+		],
+		"yaw": 81.6,
+		"pitch": -26
+	},
+	{
+		"name": "inferno_8_turned",
+		"level": -17,
+		"finale": true,
+		"at": [
+			0.985,
+			-6.93,
+			59.392
+		],
+		"yaw": -78.271907652596,
+		"pitch": -25
+	},
+	{
+		"name": "inferno_8_pitch",
+		"level": -17,
+		"finale": true,
+		"at": [
+			0.0,
+			-9.43,
+			47.0
+		],
+		"yaw": 75.83375138363158,
+		"pitch": -14
+	},
+	{
+		"name": "inferno_8_pitch_down",
+		"level": -17,
+		"finale": true,
+		"at": [
+			0.0,
+			-9.93,
+			45.0
+		],
+		"yaw": -92.15914278688332,
+		"pitch": -34
+	},
+	{
+		"name": "inferno_8_broken",
+		"level": -17,
+		"finale": true,
+		"at": [
+			0.0,
+			-11.93,
+			38.0
+		],
+		"yaw": -50.6214512399859,
+		"pitch": -12
+	},
+	{
+		"name": "inferno_8_behind",
+		"level": -17,
+		"finale": true,
+		"at": [
+			0.0,
+			-11.93,
+			40.0
+		],
+		"yaw": 180.0,
+		"pitch": 12
+	},
+	{
+		"name": "inferno_8_cloak",
+		"level": -17,
+		"finale": true,
+		"at": [
+			4.955,
+			-14.33,
+			35.254
+		],
+		"yaw": -67.75218149643169,
+		"pitch": -10
+	},
+	{
+		"name": "inferno_8_throat",
+		"level": -17,
+		"finale": true,
+		"at": [
+			8.82,
+			-16.83,
+			30.76
+		],
+		"yaw": -69.00000000000001,
+		"pitch": -4
+	},
+	{
+		"name": "inferno_8_road",
+		"level": -17,
+		"finale": true,
+		"at": [
+			16.957,
+			-16.83,
+			27.138
+		],
+		"yaw": -58.14180673808027,
+		"pitch": -3
+	},
+	{
+		"name": "inferno_8_staked",
+		"level": -17,
+		"finale": true,
+		"at": [
+			21.215,
+			-16.83,
+			24.752
+		],
+		"yaw": -94.18627509792827,
+		"pitch": -14
+	},
+	{
+		"name": "inferno_8_over",
+		"level": -17,
+		"finale": true,
+		"at": [
+			22.226,
+			-16.23,
+			17.999
+		],
+		"yaw": 35.617219548249096,
+		"pitch": -24
+	},
+	{
+		"name": "inferno_8_snakes",
+		"level": -17,
+		"finale": true,
+		"at": [
+			22.572,
+			-16.03,
+			16.399
+		],
+		"yaw": 4.2915320997575215,
+		"pitch": -36
+	},
+	{
+		"name": "inferno_8_ruin",
+		"level": -17,
+		"finale": true,
+		"at": [
+			27.713,
+			-16.73,
+			16.0
+		],
+		"yaw": 22.55278609544652,
+		"pitch": 4
+	},
+	{
+		"name": "inferno_8_ridge",
+		"level": -17,
+		"finale": true,
+		"at": [
+			26.249,
+			-15.23,
+			8.529
+		],
+		"yaw": 72.0,
+		"pitch": -12
+	},
+	{
+		"name": "inferno_8_flames",
+		"level": -17,
+		"finale": true,
+		"at": [
+			16.168,
+			-19.93,
+			5.253
+		],
+		"yaw": 10.072573114465108,
+		"pitch": -20
+	},
+	{
+		"name": "inferno_8_well",
+		"level": -17,
+		"finale": true,
+		"at": [
+			13.315,
+			-21.23,
+			4.326
+		],
+		"yaw": 72.0,
+		"pitch": 6
+	},
+	{
+		"name": "inferno_8_giants",
+		"level": -17,
+		"finale": true,
+		"at": [
+			8.753,
+			-21.53,
+			9.064
+		],
+		"yaw": 46.57862638790645,
+		"pitch": 10
+	},
+	{
+		"name": "inferno_8_back_up",
+		"level": -17,
+		"finale": true,
+		"at": [
+			11.032,
+			-21.53,
+			3.585
+		],
+		"yaw": -112.95725113654623,
+		"pitch": 8
+	},
+	{
+		"name": "inferno_8_bertran",
+		"level": -17,
+		"finale": true,
+		"at": [
+			12.992,
+			-21.53,
+			0.454
+		],
+		"yaw": 51.999256541540596,
+		"pitch": -4
+	},
+	{
+		"name": "inferno_8_done",
+		"level": -17,
+		"finale": true,
+		"at": [
+			14.266,
+			-20.53,
+			4.635
+		],
+		"yaw": 72.0,
+		"pitch": -4,
+		"done": true
+	},
+	{
+		"name": "inferno_8_road_done",
+		"level": -17,
+		"finale": true,
+		"at": [
+			14.028,
+			-16.83,
+			28.761
+		],
+		"yaw": 116.14180673808028,
+		"pitch": 0,
+		"done": true
+	}
+]

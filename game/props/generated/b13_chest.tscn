@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from d65c69f0d4a8845f3ec37aceb36a9477 as 2d3d93a75fe15d898ded2e385114783a
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b13_chest.gd" id="ext_1"]
+
+[node name="B13Chest" type="StaticBody3D" unique_id=1975653105]
+script = ExtResource("ext_1")

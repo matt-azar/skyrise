@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema/floor.schema.json",
+  "id": "inferno_8",
+  "underground": true,
+  "height": 60,
+  "rooms": [
+  ],
+  "walls": [
+  ],
+  "props": [
+    {"id": "ground", "kind": "finale_ground", "at": [0, 0]},
+    {"id": "pit", "kind": "b17_pit", "at": [0, 0]},
+    {"id": "monks", "kind": "b17_monks", "at": [0, 0]},
+    {"id": "back", "kind": "finale_gate", "at": [-36.4102, 94.8518], "y": 14, "yaw": 159, "set": {"leads_to": -16, "stone": "#5f636b"}},
+    {"id": "on", "kind": "finale_gate", "at": [7.8938, 2.5648], "y": -23.2, "yaw": 72, "set": {"leads_to": -18, "guards": false, "stone": "#666a72"}},
+    {"id": "act", "kind": "b17_cloak", "at": [0, 0]},
+    {"id": "canto_18", "kind": "finale_canto", "at": [3.6057, 98.3339], "y": 0, "yaw": 350.1, "set": {"part": "inferno", "canto": 18, "stone": "#70757d"}},
+    {"id": "canto_19", "kind": "finale_canto", "at": [3.2671, 74.8287], "y": -4.8, "yaw": 348.5, "set": {"part": "inferno", "canto": 19, "stone": "#70757d"}},
+    {"id": "canto_20", "kind": "finale_canto", "at": [-3.3076, 63.1134], "y": -7.8, "yaw": 11.0, "set": {"part": "inferno", "canto": 20, "stone": "#70757d"}},
+    {"id": "canto_21", "kind": "finale_canto", "at": [3.0451, 52.8123], "y": -10.8, "yaw": 349.3, "set": {"part": "inferno", "canto": 21, "stone": "#70757d"}},
+    {"id": "canto_22", "kind": "finale_canto", "at": [-2.8123, 38.2969], "y": -13.6, "yaw": 9.8, "set": {"part": "inferno", "canto": 22, "stone": "#70757d"}},
+    {"id": "canto_23", "kind": "finale_canto", "at": [16.1621, 31.7198], "y": -18.5, "yaw": 347, "set": {"part": "inferno", "canto": 23, "stone": "#70757d"}},
+    {"id": "canto_24", "kind": "finale_canto", "at": [30.0209, 18.7591], "y": -18.5, "yaw": 18, "set": {"part": "inferno", "canto": 24, "stone": "#70757d"}},
+    {"id": "canto_25", "kind": "finale_canto", "at": [19.8617, 3.6812], "y": -20.6, "yaw": 71.5, "set": {"part": "inferno", "canto": 25, "stone": "#70757d", "key_b": 0.3}},
+    {"id": "canto_26", "kind": "finale_canto", "at": [18.2322, 8.6963], "y": -20.6, "yaw": 72.5, "set": {"part": "inferno", "canto": 26, "stone": "#70757d", "key_b": 0.3}},
+    {"id": "canto_27", "kind": "finale_canto", "at": [9.1194, 6.1511], "y": -23.2, "yaw": 56, "set": {"part": "inferno", "canto": 27, "stone": "#70757d", "key_b": 0.2}},
+    {"id": "canto_28", "kind": "finale_canto", "at": [10.9933, 0.3839], "y": -23.2, "yaw": 88, "set": {"part": "inferno", "canto": 28, "stone": "#70757d", "key_b": 0.2}},
+    {"id": "canto_29", "kind": "finale_canto", "at": [6.62, 8.785], "y": -23.2, "yaw": 37, "set": {"part": "inferno", "canto": 29, "stone": "#70757d", "key_b": 0.2}},
+    {"id": "canto_30", "kind": "finale_canto", "at": [10.199, -4.1207], "y": -23.2, "yaw": 112, "set": {"part": "inferno", "canto": 30, "stone": "#70757d", "key_b": 0.0}},
+    {"id": "horn", "kind": "b17_find", "at": [-2.8052, 53.5265], "y": -10.78, "yaw": 30, "set": {"what": "horn"}},
+    {"id": "loose_stone", "kind": "b17_find", "at": [1.08, 47.6], "y": -10.6, "set": {"what": "stone"}},
+    {"id": "flake", "kind": "b17_find", "at": [18.7659, 28.3521], "y": -17.1, "yaw": 213.5, "set": {"what": "flake"}},
+    {"id": "ulysses", "kind": "b17_ulysses", "at": [14.7907, 7.5362], "y": -28, "yaw": 63},
+    {"id": "bertran", "kind": "b17_lantern", "at": [11.5135, -1.4137], "y": -23.2, "yaw": 97}
+  ],
+  "lights": [
+  ]
+}

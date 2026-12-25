@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/floor.schema.json",
+  "id": "purgatorio_6",
+  "height": 30,
+  "rooms": [
+  ],
+  "walls": [
+  ],
+  "props": [
+    {"id": "ground", "kind": "finale_ground", "at": [0, 0]},
+    {"id": "heavens", "kind": "purgatorio_heavens", "at": [0, 0]},
+    {"id": "back", "kind": "finale_gate", "at": [8.047, -30.787], "yaw": 343.2, "set": {"leads_to": 84}},
+    {"id": "on", "kind": "finale_gate", "at": [13.676, 20.105], "y": 8.4, "yaw": 226.63, "set": {"leads_to": 86}},
+    {"id": "orchard", "kind": "p85_orchard", "at": [0, 0]},
+    {"id": "finds", "kind": "p85_finds", "at": [0, 0]},
+    {"id": "act", "kind": "p85_planting", "at": [0, 0]},
+    {"id": "canto_22", "kind": "finale_canto", "at": [9.572, -25.438], "y": 0.018, "yaw": 135.8, "set": {"part": "purgatorio", "canto": 22}},
+    {"id": "canto_23", "kind": "finale_canto", "at": [6.738, -12.371], "y": -0.001, "yaw": 165.2, "set": {"part": "purgatorio", "canto": 23}},
+    {"id": "canto_24", "kind": "finale_canto", "at": [-0.52, 7.877], "y": -0.028, "yaw": 194.1, "set": {"part": "purgatorio", "canto": 24}}
+  ],
+  "lights": [
+  ]
+}

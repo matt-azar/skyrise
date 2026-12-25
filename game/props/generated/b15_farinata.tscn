@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 09e6ff32a33d2604db8416a7b3dcd4de as be7ff2dc29f205d5372812545094679d
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b15_farinata.gd" id="ext_1"]
+
+[node name="B15Farinata" type="StaticBody3D" unique_id=1902652802]
+script = ExtResource("ext_1")

@@ -1,0 +1,418 @@
+[
+	{
+		"name": "purgatorio_1_door",
+		"level": 80,
+		"finale": true,
+		"at": [
+			0,
+			1.67,
+			1.1
+		],
+		"yaw": 180,
+		"pitch": 2
+	},
+	{
+		"name": "purgatorio_1_out",
+		"level": 80,
+		"finale": true,
+		"at": [
+			0,
+			1.67,
+			3.6
+		],
+		"yaw": 197,
+		"pitch": 2
+	},
+	{
+		"name": "purgatorio_1_beach",
+		"level": 80,
+		"finale": true,
+		"at": [
+			3.6,
+			1.67,
+			9.4
+		],
+		"yaw": 215,
+		"pitch": -4
+	},
+	{
+		"name": "purgatorio_1_east",
+		"level": 80,
+		"finale": true,
+		"at": [
+			5.5,
+			1.67,
+			9.0
+		],
+		"yaw": 262,
+		"pitch": -2
+	},
+	{
+		"name": "purgatorio_1_back",
+		"level": 80,
+		"finale": true,
+		"at": [
+			6.5,
+			1.67,
+			14.5
+		],
+		"yaw": 24,
+		"pitch": 14
+	},
+	{
+		"name": "purgatorio_1_cato",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-0.4,
+			1.87,
+			10.9
+		],
+		"yaw": 150,
+		"pitch": 0
+	},
+	{
+		"name": "purgatorio_1_cantos",
+		"level": 80,
+		"finale": true,
+		"at": [
+			1.6,
+			1.67,
+			6.8
+		],
+		"yaw": -52,
+		"pitch": -6
+	},
+	{
+		"name": "purgatorio_1_wash",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-3.2,
+			1.67,
+			8.4
+		],
+		"yaw": 20,
+		"pitch": -22
+	},
+	{
+		"name": "purgatorio_1_path",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-6.8,
+			3.77,
+			14.0
+		],
+		"yaw": 40,
+		"pitch": 14
+	},
+	{
+		"name": "purgatorio_1_gate",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-8.6,
+			9.07,
+			8.4
+		],
+		"yaw": -4,
+		"pitch": 14
+	},
+	{
+		"name": "purgatorio_1_steps",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-8.0,
+			9.62,
+			5.0
+		],
+		"yaw": 0,
+		"pitch": 8
+	},
+	{
+		"name": "purgatorio_1_doors",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-7.8,
+			9.87,
+			3.4
+		],
+		"yaw": 0,
+		"pitch": 6
+	},
+	{
+		"name": "purgatorio_1_arrive",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-6.302,
+			13.67,
+			-10.117
+		],
+		"yaw": 4.361868084210526,
+		"pitch": 2
+	},
+	{
+		"name": "purgatorio_1_stones",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-7.008,
+			13.67,
+			-10.725
+		],
+		"yaw": -19.276263831578948,
+		"pitch": -12
+	},
+	{
+		"name": "purgatorio_1_angel",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-5.794,
+			13.67,
+			-18.31
+		],
+		"yaw": 65.12646452631579,
+		"pitch": 6
+	},
+	{
+		"name": "purgatorio_1_ark",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-6.772,
+			13.67,
+			-28.146
+		],
+		"yaw": 50.85604252631579,
+		"pitch": 6
+	},
+	{
+		"name": "purgatorio_1_floor",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-6.595,
+			13.67,
+			-15.66
+		],
+		"yaw": 3.618680842105263,
+		"pitch": -50
+	},
+	{
+		"name": "purgatorio_1_bent",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-7.458,
+			13.67,
+			-23.831
+		],
+		"yaw": -29.556411368421053,
+		"pitch": -4
+	},
+	{
+		"name": "purgatorio_1_trajan",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-10.035,
+			13.67,
+			-41.299
+		],
+		"yaw": 70.69651768421053,
+		"pitch": 6
+	},
+	{
+		"name": "purgatorio_1_floor_far",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-9.498,
+			13.12,
+			-33.895
+		],
+		"yaw": 14.474723368421053,
+		"pitch": -48
+	},
+	{
+		"name": "purgatorio_1_place",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-16.228,
+			13.67,
+			-52.184
+		],
+		"yaw": 55.93387936842105,
+		"pitch": -4
+	},
+	{
+		"name": "purgatorio_1_way_on",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-17.316,
+			13.67,
+			-53.475
+		],
+		"yaw": 26.89886092631579,
+		"pitch": 2
+	},
+	{
+		"name": "purgatorio_1_marks",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-8.0,
+			10.27,
+			2.3
+		],
+		"yaw": 0,
+		"pitch": 4,
+		"as_player": true
+	},
+	{
+		"name": "purgatorio_1_carried",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-7.312,
+			13.67,
+			-22.814
+		],
+		"yaw": 7.840475157894738,
+		"pitch": -42,
+		"act": [
+			"show_carrying"
+		],
+		"as_player": true
+	},
+	{
+		"name": "purgatorio_1_carried_far",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-6.335,
+			13.67,
+			-14.645
+		],
+		"yaw": 3.0155673684210527,
+		"pitch": -34,
+		"act": [
+			"show_carrying"
+		],
+		"as_player": true
+	},
+	{
+		"name": "purgatorio_1_gold",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-5.558,
+			13.67,
+			-24.643
+		],
+		"yaw": 38.74514536842105,
+		"pitch": 6,
+		"act": [
+			"show_gold",
+			24.0
+		]
+	},
+	{
+		"name": "purgatorio_1_rift",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-8.0,
+			10.27,
+			-0.3
+		],
+		"yaw": 0,
+		"pitch": 12,
+		"done": true
+	},
+	{
+		"name": "purgatorio_1_sun",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-17.146,
+			13.67,
+			-54.022
+		],
+		"yaw": 225.14010631578947,
+		"pitch": 5,
+		"done": true
+	},
+	{
+		"name": "purgatorio_1_sun_wall",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-7.351,
+			13.67,
+			-32.291
+		],
+		"yaw": 58.26849642105263,
+		"pitch": 7,
+		"done": true
+	},
+	{
+		"name": "purgatorio_1_sun_trajan",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-10.913,
+			13.67,
+			-43.202
+		],
+		"yaw": 99.90274463157894,
+		"pitch": 7,
+		"done": true
+	},
+	{
+		"name": "purgatorio_1_sun_sea",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-10.079,
+			13.67,
+			-33.745
+		],
+		"yaw": 244.47472336842105,
+		"pitch": 3,
+		"done": true
+	},
+	{
+		"name": "purgatorio_1_sun_on",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-16.275,
+			13.67,
+			-52.733
+		],
+		"yaw": 31.235436105263158,
+		"pitch": 6,
+		"done": true
+	},
+	{
+		"name": "purgatorio_1_sun_beach",
+		"level": 80,
+		"finale": true,
+		"at": [
+			2.5,
+			1.67,
+			12.5
+		],
+		"yaw": 20,
+		"pitch": 16,
+		"done": true
+	}
+]

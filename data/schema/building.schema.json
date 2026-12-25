@@ -65,6 +65,22 @@
           "lift": { "type": "number", "minimum": 2.8, "description": "Metres above the floor's lowest storey, if not the usual height for the level. For a mezzanine inside a tall hall." }
         }
       }
+    },
+    "finale": {
+      "type": "array",
+      "description": "The levels of the ending, in the order they are walked. The main elevator doesn't stop at them. See game/finale/finale.gd.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["level", "label", "name", "floor", "up"],
+        "properties": {
+          "level": { "type": "integer" },
+          "label": { "type": "string" },
+          "name": { "type": "string" },
+          "floor": { "type": "string" },
+          "up": { "type": "number", "description": "Metres above the street." }
+        }
+      }
     }
   }
 }

@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "p80_shore": {"script": "res://game/props/finale/purgatorio/p80_shore.gd", "boxes": [
+    ]},
+    "p80_gate": {"script": "res://game/props/finale/purgatorio/p80_gate.gd", "boxes": [
+    ]},
+    "p80_pride": {"script": "res://game/props/finale/purgatorio/p80_pride.gd", "boxes": [
+    ]}
+  }
+}

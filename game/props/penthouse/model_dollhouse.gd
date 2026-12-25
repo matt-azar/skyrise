@@ -203,6 +203,10 @@ func storey_of(player: Node3D) -> int:
 	return mini(number, mini(storeys.size(), PLACES.size()) - 1)
 
 
+func _on_plan(player: Node3D) -> Vector2:
+	return Vector2(player.global_position.x, player.global_position.z) - PenthouseMini.origin()
+
+
 ## A spot in the dollhouse, from a place on the plan in real meters.
 func spot(storey: int, at: Vector2) -> Vector3:
 	return PLACES[storey] + Vector3(at.x, 0, at.y) * SCALE
@@ -211,7 +215,7 @@ func spot(storey: int, at: Vector2) -> Vector3:
 func _show_player(player: Player) -> void:
 	var storey := storey_of(player)
 	# The building's plan has its origin at the elevator, straight above the street.
-	_figure.position = spot(storey, Vector2(player.global_position.x, player.global_position.z))
+	_figure.position = spot(storey, _on_plan(player))
 	_figure.rotation.y = player.yaw - global_rotation.y
 
 
@@ -221,7 +225,7 @@ func _watch_other(player: Player, delta: float) -> void:
 	var watched := camera.is_position_in_frustum(at) or camera.is_position_in_frustum(at + Vector3.UP * 0.1)
 	_unseen = 0.0 if watched else _unseen + delta
 	_since += delta
-	var here := PenthouseMini.room_at(storeys[storey_of(player)], Vector2(player.global_position.x, player.global_position.z))
+	var here := PenthouseMini.room_at(storeys[storey_of(player)], _on_plan(player))
 	if not watched and _unseen > 0.7 and (_since > 90.0 or (here == other_room and storey_of(player) == other_storey)):
 		_move_other()
 
@@ -232,7 +236,7 @@ func _move_other() -> void:
 	_unseen = 0.0
 	var player := get_tree().get_first_node_in_group(&"player") as Node3D
 	var own := storey_of(player) if player != null else 0
-	var here := PenthouseMini.room_at(storeys[own], Vector2(player.global_position.x, player.global_position.z)) if player != null else ""
+	var here := PenthouseMini.room_at(storeys[own], _on_plan(player)) if player != null else ""
 	var choices: Array[Array] = []
 	for i: int in mini(storeys.size(), PLACES.size()):
 		for room: String in storeys[i].rooms:
@@ -284,7 +288,7 @@ func _begin() -> void:
 	_lens.hide()
 	_zoom = 1.0
 	var player := _station.player
-	var here := PenthouseMini.room_at(storeys[storey_of(player)], Vector2(player.global_position.x, player.global_position.z))
+	var here := PenthouseMini.room_at(storeys[storey_of(player)], _on_plan(player))
 	for i: int in stops().size():
 		if stops()[i][0] == storey_of(player) and stops()[i][1] == here:
 			under_glass = i

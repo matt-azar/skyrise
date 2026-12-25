@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 8b4743c32da3f6ebb45f8647d2f2c353 as e0dfb98558e019c3f253efda0bf37b20
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b17_monks.gd" id="ext_1"]
+
+[node name="B17Monks" type="StaticBody3D" unique_id=2144314982]
+script = ExtResource("ext_1")

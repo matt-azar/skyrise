@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "d94_heaven": {"script": "res://game/props/finale/paradiso/d94_heaven.gd", "boxes": [
+    ]},
+    "d94_recognition": {"script": "res://game/props/finale/paradiso/d94_recognition.gd", "boxes": [
+    ]},
+    "d94_globe": {"script": "res://game/props/finale/paradiso/d94_globe.gd", "boxes": [
+    ]},
+    "d94_lights": {"script": "res://game/props/finale/paradiso/d94_lights.gd", "boxes": [
+    ]}
+  }
+}

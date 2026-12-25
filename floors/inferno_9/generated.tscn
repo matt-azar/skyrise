@@ -1,0 +1,227 @@
+[gd_scene format=3]
+; built from 81095d1951b479cf1b027818b2249d5d as 2f667afc90f088a31d61dfc04c6c5383
+
+[ext_resource type="Material" path="res://art/materials/cathedral_ashlar.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/cathedral_flags.tres" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/pent_walnut.tres" id="ext_3"]
+[ext_resource type="PackedScene" path="res://game/props/generated/b18_cave.tscn" id="ext_4"]
+[ext_resource type="PackedScene" path="res://game/props/generated/b18_climb.tscn" id="ext_5"]
+[ext_resource type="PackedScene" path="res://game/props/generated/b18_glass.tscn" id="ext_6"]
+[ext_resource type="PackedScene" path="res://game/props/generated/b18_horn.tscn" id="ext_7"]
+[ext_resource type="PackedScene" path="res://game/props/generated/b18_lake.tscn" id="ext_8"]
+[ext_resource type="PackedScene" path="res://game/props/generated/b18_line.tscn" id="ext_9"]
+[ext_resource type="PackedScene" path="res://game/props/generated/b18_tears.tscn" id="ext_10"]
+[ext_resource type="PackedScene" path="res://game/props/generated/finale_canto.tscn" id="ext_11"]
+[ext_resource type="PackedScene" path="res://game/props/generated/finale_gate.tscn" id="ext_12"]
+[ext_resource type="PackedScene" path="res://game/props/generated/finale_ground.tscn" id="ext_13"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(69, 47)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(3.8, 0.19999999, 2.7)
+
+[sub_resource type="BoxShape3D" id="box_7"]
+size = Vector3(3.8, 0.19999999, 2.7)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(69, 47)
+material = ExtResource("ext_3")
+add_uv2 = true
+size = Vector3(3.8, 0.19999999, 2.7)
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(19, 79)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(1.398, 3, 0.19999999)
+
+[sub_resource type="BoxShape3D" id="box_8"]
+size = Vector3(1.398, 3, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_4"]
+lightmap_size_hint = Vector2i(17, 33)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(1.1999999, 0.79999995, 0.19999999)
+
+[sub_resource type="BoxShape3D" id="box_9"]
+size = Vector3(1.1999999, 0.79999995, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_5"]
+lightmap_size_hint = Vector2i(45, 105)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(3.9959998, 3, 0.19999999)
+
+[sub_resource type="BoxShape3D" id="box_10"]
+size = Vector3(3.9959998, 3, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_6"]
+lightmap_size_hint = Vector2i(34, 94)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(2.896, 3, 0.19999999)
+
+[sub_resource type="BoxShape3D" id="box_11"]
+size = Vector3(2.896, 3, 0.19999999)
+
+[node name="Inferno9" type="Node3D" unique_id=1016289694]
+
+[node name="Rooms" type="Node3D" parent="." unique_id=1281596338]
+
+[node name="Cab" type="StaticBody3D" parent="Rooms" unique_id=427991146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
+
+[node name="Floor" type="MeshInstance3D" parent="Rooms/Cab" unique_id=1802113179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("box_1")
+
+[node name="FloorShape" type="CollisionShape3D" parent="Rooms/Cab" unique_id=1608273452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("box_7")
+
+[node name="Ceiling" type="MeshInstance3D" parent="Rooms/Cab" unique_id=1988067540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 0)
+mesh = SubResource("box_2")
+
+[node name="CeilingShape" type="CollisionShape3D" parent="Rooms/Cab" unique_id=1724762629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 0)
+shape = SubResource("box_7")
+
+[node name="Walls" type="Node3D" parent="." unique_id=1287019525]
+
+[node name="CoreSouth" type="StaticBody3D" parent="Walls" unique_id=2036110547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0, 1.3)
+
+[node name="Part1" type="MeshInstance3D" parent="Walls/CoreSouth" unique_id=524085706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.601, 1.5, 0)
+mesh = SubResource("box_3")
+
+[node name="Part1Shape" type="CollisionShape3D" parent="Walls/CoreSouth" unique_id=1677802683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.601, 1.5, 0)
+shape = SubResource("box_8")
+
+[node name="ElevatorAbove" type="MeshInstance3D" parent="Walls/CoreSouth" unique_id=275550097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 2.6, 0)
+mesh = SubResource("box_4")
+
+[node name="ElevatorAboveShape" type="CollisionShape3D" parent="Walls/CoreSouth" unique_id=502437602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 2.6, 0)
+shape = SubResource("box_9")
+
+[node name="Part2" type="MeshInstance3D" parent="Walls/CoreSouth" unique_id=524085707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.199, 1.5, 0)
+mesh = SubResource("box_3")
+
+[node name="Part2Shape" type="CollisionShape3D" parent="Walls/CoreSouth" unique_id=1716938076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.199, 1.5, 0)
+shape = SubResource("box_8")
+
+[node name="CoreNorth" type="StaticBody3D" parent="Walls" unique_id=2030177675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0, -1.4)
+
+[node name="Part1" type="MeshInstance3D" parent="Walls/CoreNorth" unique_id=653790338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 1.5, 0)
+mesh = SubResource("box_5")
+
+[node name="Part1Shape" type="CollisionShape3D" parent="Walls/CoreNorth" unique_id=1966527091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 1.5, 0)
+shape = SubResource("box_10")
+
+[node name="CoreWest" type="StaticBody3D" parent="Walls" unique_id=647510467]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.9, 0, -1.4)
+
+[node name="Part1" type="MeshInstance3D" parent="Walls/CoreWest" unique_id=104628922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3499999, 1.5, 0)
+mesh = SubResource("box_6")
+
+[node name="Part1Shape" type="CollisionShape3D" parent="Walls/CoreWest" unique_id=1112927147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3499999, 1.5, 0)
+shape = SubResource("box_11")
+
+[node name="CoreEast" type="StaticBody3D" parent="Walls" unique_id=646859245]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.9, 0, -1.4)
+
+[node name="Part1" type="MeshInstance3D" parent="Walls/CoreEast" unique_id=1804372580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3499999, 1.5, 0)
+mesh = SubResource("box_6")
+
+[node name="Part1Shape" type="CollisionShape3D" parent="Walls/CoreEast" unique_id=1515146645]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3499999, 1.5, 0)
+shape = SubResource("box_11")
+
+[node name="Props" type="Node3D" parent="." unique_id=1279332406]
+
+[node name="Ground" parent="Props" unique_id=812571767 instance=ExtResource("ext_13")]
+
+[node name="Lake" parent="Props" unique_id=103450021 instance=ExtResource("ext_8")]
+
+[node name="Cave" parent="Props" unique_id=103126951 instance=ExtResource("ext_4")]
+
+[node name="Act" parent="Props" unique_id=2085531328 instance=ExtResource("ext_5")]
+
+[node name="Back" parent="Props" unique_id=103090393 instance=ExtResource("ext_12")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.2, -120.5)
+leads_to = -17
+stone = "#646c78"
+
+[node name="Horn" parent="Props" unique_id=103321759 instance=ExtResource("ext_7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.8816, 2.2, -125.0289)
+
+[node name="Alberigo" parent="Props" unique_id=280832173 instance=ExtResource("ext_10")]
+transform = Transform3D(-0.46947157, 0, 0.88294756, 0, 1, 0, -0.88294756, 0, -0.46947157, 3.1, 0, -211.5)
+
+[node name="Line" parent="Props" unique_id=103458832 instance=ExtResource("ext_9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.65, 2.2)
+
+[node name="Glass1" parent="Props" unique_id=804951059 instance=ExtResource("ext_6")]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 3.2, 0, -160.5)
+
+[node name="Glass2" parent="Props" unique_id=804951060 instance=ExtResource("ext_6")]
+transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, -1.9, 0, -189.5)
+which = 1
+
+[node name="Glass3" parent="Props" unique_id=804951061 instance=ExtResource("ext_6")]
+transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, 2.4, 0, -218.5)
+which = 2
+figure = "b18_supine"
+deep = 1.0
+
+[node name="Canto31" parent="Props" unique_id=1655119585 instance=ExtResource("ext_11")]
+transform = Transform3D(-0.57357633, 0, -0.8191521, 0, 1, 0, 0.8191521, 0, -0.57357633, 4.6, 1.05, -124.6)
+canto = 31
+
+[node name="Canto32" parent="Props" unique_id=1655119586 instance=ExtResource("ext_11")]
+transform = Transform3D(0.57357633, 0, -0.8191521, 0, 1, 0, 0.8191521, 0, 0.57357633, 8.2, -0.02, -153.5)
+canto = 32
+
+[node name="Canto33" parent="Props" unique_id=1655119587 instance=ExtResource("ext_11")]
+transform = Transform3D(0.64278764, 0, 0.76604444, 0, 1, 0, -0.76604444, 0, 0.64278764, -3.4, -0.04, -204.5)
+canto = 33
+
+[node name="Canto34" parent="Props" unique_id=1655119588 instance=ExtResource("ext_11")]
+transform = Transform3D(0.6427875, 0, -0.7660445, 0, 1, 0, 0.7660445, 0, 0.6427875, 3.4, -0.04, -220.5)
+canto = 34
+
+[node name="Lights" type="Node3D" parent="." unique_id=1248269165]
+
+[node name="CabDoor" type="OmniLight3D" parent="Lights" unique_id=681814329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 2.1)
+light_color = Color(1, 0.8509804, 0.65882355, 1)
+light_energy = 1.3
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 4.5
+omni_attenuation = 0.8
+
+[node name="Reflections" type="Node3D" parent="." unique_id=1611438272]
+
+[node name="Cab" type="ReflectionProbe" parent="Reflections" unique_id=1397172920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -0.05)
+blend_distance = 0.2
+max_distance = 60.0
+size = Vector3(4.1, 3.3, 3)
+box_projection = true
+ambient_mode = 0

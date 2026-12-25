@@ -1,0 +1,131 @@
+[gd_scene format=3]
+; built from b556c418bfeb9dcf2efc1fcc86e90b0a as 0a67a44542925010ba3ccbc8e1a548f6
+
+[ext_resource type="PackedScene" path="res://game/props/generated/b17_cloak.tscn" id="ext_1"]
+[ext_resource type="PackedScene" path="res://game/props/generated/b17_find.tscn" id="ext_2"]
+[ext_resource type="PackedScene" path="res://game/props/generated/b17_lantern.tscn" id="ext_3"]
+[ext_resource type="PackedScene" path="res://game/props/generated/b17_monks.tscn" id="ext_4"]
+[ext_resource type="PackedScene" path="res://game/props/generated/b17_pit.tscn" id="ext_5"]
+[ext_resource type="PackedScene" path="res://game/props/generated/b17_ulysses.tscn" id="ext_6"]
+[ext_resource type="PackedScene" path="res://game/props/generated/finale_canto.tscn" id="ext_7"]
+[ext_resource type="PackedScene" path="res://game/props/generated/finale_gate.tscn" id="ext_8"]
+[ext_resource type="PackedScene" path="res://game/props/generated/finale_ground.tscn" id="ext_9"]
+
+[node name="Inferno8" type="Node3D" unique_id=1016289693]
+
+[node name="Rooms" type="Node3D" parent="." unique_id=1281596338]
+
+[node name="Walls" type="Node3D" parent="." unique_id=1287019525]
+
+[node name="Props" type="Node3D" parent="." unique_id=1279332406]
+
+[node name="Ground" parent="Props" unique_id=812571767 instance=ExtResource("ext_9")]
+
+[node name="Pit" parent="Props" unique_id=2085547861 instance=ExtResource("ext_5")]
+
+[node name="Monks" parent="Props" unique_id=1268059664 instance=ExtResource("ext_4")]
+
+[node name="Back" parent="Props" unique_id=103090393 instance=ExtResource("ext_8")]
+transform = Transform3D(-0.93358046, 0, 0.35836792, 0, 1, 0, -0.35836792, 0, -0.93358046, -36.4102, 14, 94.8518)
+leads_to = -16
+stone = "#5f636b"
+
+[node name="On" parent="Props" unique_id=583800485 instance=ExtResource("ext_8")]
+transform = Transform3D(0.30901697, 0, 0.95105654, 0, 1, 0, -0.95105654, 0, 0.30901697, 7.8938, -23.2, 2.5648)
+leads_to = -18
+stone = "#666a72"
+guards = false
+
+[node name="Act" parent="Props" unique_id=2085531328 instance=ExtResource("ext_1")]
+
+[node name="Canto18" parent="Props" unique_id=1655119526 instance=ExtResource("ext_7")]
+transform = Transform3D(0.9851093, 0, -0.171929, 0, 1, 0, 0.171929, 0, 0.9851093, 3.6057, 0, 98.3339)
+canto = 18
+stone = "#70757d"
+
+[node name="Canto19" parent="Props" unique_id=1655119527 instance=ExtResource("ext_7")]
+transform = Transform3D(0.9799247, 0, -0.19936804, 0, 1, 0, 0.19936804, 0, 0.9799247, 3.2671, -4.8, 74.8287)
+canto = 19
+stone = "#70757d"
+
+[node name="Canto20" parent="Props" unique_id=1655119551 instance=ExtResource("ext_7")]
+transform = Transform3D(0.98162717, 0, 0.190809, 0, 1, 0, -0.190809, 0, 0.98162717, -3.3076, -7.8, 63.1134)
+canto = 20
+stone = "#70757d"
+
+[node name="Canto21" parent="Props" unique_id=1655119552 instance=ExtResource("ext_7")]
+transform = Transform3D(0.9826128, 0, -0.18566662, 0, 1, 0, 0.18566662, 0, 0.9826128, 3.0451, -10.8, 52.8123)
+canto = 21
+stone = "#70757d"
+
+[node name="Canto22" parent="Props" unique_id=1655119553 instance=ExtResource("ext_7")]
+transform = Transform3D(0.9854079, 0, 0.1702095, 0, 1, 0, -0.1702095, 0, 0.9854079, -2.8123, -13.6, 38.2969)
+canto = 22
+stone = "#70757d"
+
+[node name="Canto23" parent="Props" unique_id=1655119554 instance=ExtResource("ext_7")]
+transform = Transform3D(0.97437006, 0, -0.22495103, 0, 1, 0, 0.22495103, 0, 0.97437006, 16.1621, -18.5, 31.7198)
+canto = 23
+stone = "#70757d"
+
+[node name="Canto24" parent="Props" unique_id=1655119555 instance=ExtResource("ext_7")]
+transform = Transform3D(0.95105654, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.95105654, 30.0209, -18.5, 18.7591)
+canto = 24
+stone = "#70757d"
+
+[node name="Canto25" parent="Props" unique_id=1655119556 instance=ExtResource("ext_7")]
+transform = Transform3D(0.3173047, 0, 0.94832367, 0, 1, 0, -0.94832367, 0, 0.3173047, 19.8617, -20.6, 3.6812)
+canto = 25
+stone = "#70757d"
+key_b = 0.3
+
+[node name="Canto26" parent="Props" unique_id=1655119557 instance=ExtResource("ext_7")]
+transform = Transform3D(0.30070582, 0, 0.95371693, 0, 1, 0, -0.95371693, 0, 0.30070582, 18.2322, -20.6, 8.6963)
+canto = 26
+stone = "#70757d"
+key_b = 0.3
+
+[node name="Canto27" parent="Props" unique_id=1655119558 instance=ExtResource("ext_7")]
+transform = Transform3D(0.5591929, 0, 0.82903755, 0, 1, 0, -0.82903755, 0, 0.5591929, 9.1194, -23.2, 6.1511)
+canto = 27
+stone = "#70757d"
+key_b = 0.2
+
+[node name="Canto28" parent="Props" unique_id=1655119559 instance=ExtResource("ext_7")]
+transform = Transform3D(0.034899496, 0, 0.99939084, 0, 1, 0, -0.99939084, 0, 0.034899496, 10.9933, -23.2, 0.3839)
+canto = 28
+stone = "#70757d"
+key_b = 0.2
+
+[node name="Canto29" parent="Props" unique_id=1655119560 instance=ExtResource("ext_7")]
+transform = Transform3D(0.79863554, 0, 0.601815, 0, 1, 0, -0.601815, 0, 0.79863554, 6.62, -23.2, 8.785)
+canto = 29
+stone = "#70757d"
+key_b = 0.2
+
+[node name="Canto30" parent="Props" unique_id=1655119584 instance=ExtResource("ext_7")]
+transform = Transform3D(-0.3746066, 0, 0.92718387, 0, 1, 0, -0.92718387, 0, -0.3746066, 10.199, -23.2, -4.1207)
+canto = 30
+stone = "#70757d"
+key_b = 0.0
+
+[node name="Horn" parent="Props" unique_id=103321759 instance=ExtResource("ext_2")]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -2.8052, -10.78, 53.5265)
+
+[node name="LooseStone" parent="Props" unique_id=1405140371 instance=ExtResource("ext_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.08, -10.6, 47.6)
+what = "stone"
+
+[node name="Flake" parent="Props" unique_id=1259636235 instance=ExtResource("ext_2")]
+transform = Transform3D(-0.8338858, 0, -0.5519371, 0, 1, 0, 0.5519371, 0, -0.8338858, 18.7659, -17.1, 28.3521)
+what = "flake"
+
+[node name="Ulysses" parent="Props" unique_id=1722727488 instance=ExtResource("ext_6")]
+transform = Transform3D(0.45399052, 0, 0.8910065, 0, 1, 0, -0.8910065, 0, 0.45399052, 14.7907, -28, 7.5362)
+
+[node name="Bertran" parent="Props" unique_id=524941718 instance=ExtResource("ext_3")]
+transform = Transform3D(-0.12186929, 0, 0.99254614, 0, 1, 0, -0.99254614, 0, -0.12186929, 11.5135, -23.2, -1.4137)
+
+[node name="Lights" type="Node3D" parent="." unique_id=1248269165]
+
+[node name="Reflections" type="Node3D" parent="." unique_id=1611438272]

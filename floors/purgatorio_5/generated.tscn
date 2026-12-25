@@ -1,0 +1,61 @@
+[gd_scene format=3]
+; built from eadf1af46c2cc19250f6adf23b0dec75 as 03df488d44db8c75dd72981e1aa9f023
+
+[ext_resource type="PackedScene" path="res://game/props/generated/finale_canto.tscn" id="ext_1"]
+[ext_resource type="PackedScene" path="res://game/props/generated/finale_gate.tscn" id="ext_2"]
+[ext_resource type="PackedScene" path="res://game/props/generated/finale_ground.tscn" id="ext_3"]
+[ext_resource type="PackedScene" path="res://game/props/generated/p84_finds.tscn" id="ext_4"]
+[ext_resource type="PackedScene" path="res://game/props/generated/p84_people.tscn" id="ext_5"]
+[ext_resource type="PackedScene" path="res://game/props/generated/p84_sacrifice.tscn" id="ext_6"]
+[ext_resource type="PackedScene" path="res://game/props/generated/p84_scenery.tscn" id="ext_7"]
+[ext_resource type="PackedScene" path="res://game/props/generated/purgatorio_heavens.tscn" id="ext_8"]
+
+[node name="Purgatorio5" type="Node3D" unique_id=176503061]
+
+[node name="Rooms" type="Node3D" parent="." unique_id=1281596338]
+
+[node name="Walls" type="Node3D" parent="." unique_id=1287019525]
+
+[node name="Props" type="Node3D" parent="." unique_id=1279332406]
+
+[node name="Ground" parent="Props" unique_id=812571767 instance=ExtResource("ext_3")]
+
+[node name="Heavens" parent="Props" unique_id=1811196082 instance=ExtResource("ext_8")]
+
+[node name="Scenery" parent="Props" unique_id=911143745 instance=ExtResource("ext_7")]
+
+[node name="Back" parent="Props" unique_id=103090393 instance=ExtResource("ext_2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -21.8, 6.5, -1)
+leads_to = 83
+
+[node name="On" parent="Props" unique_id=583800485 instance=ExtResource("ext_2")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 32.6, 4.7, -6.6)
+leads_to = 85
+
+[node name="People" parent="Props" unique_id=1149367821 instance=ExtResource("ext_5")]
+
+[node name="Act" parent="Props" unique_id=2085531328 instance=ExtResource("ext_6")]
+
+[node name="Finds" parent="Props" unique_id=1259542364 instance=ExtResource("ext_4")]
+
+[node name="Canto19" parent="Props" unique_id=1655119527 instance=ExtResource("ext_1")]
+transform = Transform3D(-0.9659258, 0, -0.25881907, 0, 1, 0, 0.25881907, 0, -0.9659258, -19.7, 6.5, 2.7)
+part = "purgatorio"
+canto = 19
+key_a = 0.02
+
+[node name="Canto20" parent="Props" unique_id=1655119551 instance=ExtResource("ext_1")]
+transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.99026805, -2.6, 0.03, -9.9)
+part = "purgatorio"
+canto = 20
+key_a = 0.02
+
+[node name="Canto21" parent="Props" unique_id=1655119552 instance=ExtResource("ext_1")]
+transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, 18, 0.03, -9.5)
+part = "purgatorio"
+canto = 21
+key_a = 0.02
+
+[node name="Lights" type="Node3D" parent="." unique_id=1248269165]
+
+[node name="Reflections" type="Node3D" parent="." unique_id=1611438272]

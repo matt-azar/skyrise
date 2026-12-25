@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 9cd08dd6236c8a67d6b84846eb7cdc0b as 8715c4c305baf2e06ff62ef394ea9fce
+
+[ext_resource type="Script" path="res://game/props/finale/paradiso/p92_snail.gd" id="ext_1"]
+
+[node name="P92Snail" type="StaticBody3D" unique_id=1207776422]
+script = ExtResource("ext_1")

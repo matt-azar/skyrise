@@ -5658,6 +5658,46 @@ art/textures/casino_posters/learn_swim.jpg,"Learn to Swim Campaign, poster, 1936
 art/textures/casino_posters/vaudeville.jpg,"10 Acts All Star Vaudeville, poster, 1938",https://www.loc.gov/item/98516896/,Library of Congress,Public domain (no known restrictions)
 art/textures/casino_posters/varieties.jpg,"Federal Varieties, poster, 1937",https://www.loc.gov/item/98516887/,Library of Congress,Public domain (no known restrictions)
 art/textures/casino_posters/sing_supper.jpg,"Sing for Your Supper, poster, 1936",https://www.loc.gov/item/98516611/,Library of Congress,Public domain (no known restrictions)
+art/models/finale_figures/*.glb,"Figures posed and draped by tools/finale/figures.py, from the base mesh of MakeHuman",https://github.com/makehumancommunity/makehuman,MakeHuman Team and Skyrise,CC0
+art/sounds/finale_b12_bark.ogg,Made by tools/audio/finale_b12.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_b12_cup.ogg,Made by tools/audio/finale_b12.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_b12_gnaw.ogg,Made by tools/audio/finale_b12.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_b12_ice.ogg,Made by tools/audio/finale_b12.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_b12_lie.ogg,Made by tools/audio/finale_b12.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_b12_mud_fall.ogg,Made by tools/audio/finale_b12.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_b12_mud_pull.ogg,Made by tools/audio/finale_b12.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_b12_pour.ogg,Made by tools/audio/finale_b12.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_b12_sink.ogg,Made by tools/audio/finale_b12.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_b12_snap.ogg,Made by tools/audio/finale_b12.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_b12_splat.ogg,Made by tools/audio/finale_b12.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_b12_take.ogg,Made by tools/audio/finale_b12.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_b12_throw.ogg,Made by tools/audio/finale_b12.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_b12_wipe.ogg,Made by tools/audio/finale_b12.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_b12_growl.ogg,Made by tools/audio/finale_b12.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_b12_rain.ogg,Made by tools/audio/finale_b12.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/b11*.glb,"The land and ruins of B11 and the things in it, made by tools/finale/land/b11.py and tools/finale/b11_things.py",Made for Skyrise,Skyrise,Own work
+art/sounds/finale_d95_circles.ogg,Made by tools/audio/finale_d95.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_d95_city.ogg,Made by tools/audio/finale_d95.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_d95_touch.ogg,Made by tools/audio/finale_d95.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_d95_window.ogg,Made by tools/audio/finale_d95.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_d95_choir.ogg,Made by tools/audio/finale_d95.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_d95_point.ogg,Made by tools/audio/finale_d95.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_paradiso/tower.glb,"The building itself, small. Made by tools/finale/p94_tower.py",Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/p95*.glb,The empty seat and the leaf round the elevator on 95. Made by tools/finale/land/p95.py,Made for Skyrise,Skyrise,Own work
+art/textures/d95/*.png,"Pictures of the figures of 95 with their relief, by tools/finale/d95_sprites.py from art/models/finale_figures",Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/b12*.glb,The rock and the hound of B12. Made by tools/finale/land/b12.py and b12_hound.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/b12*.glb,The rock and the hound of B12. Made by tools/finale/land/b12.py and b12_hound.py. Its feast by tools/finale/b12_feast.py,Made for Skyrise,Skyrise,Own work
+data/finale/b12_movers.json,"Poses of two figures by tools/finale/b12_movers.py, from the base mesh of MakeHuman",https://github.com/makehumancommunity/makehuman,MakeHuman Team and Skyrise,CC0
+art/sounds/finale_lamp.ogg,Made by tools/audio/finale.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_lamp_out.ogg,Made by tools/audio/finale.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_mark.ogg,Made by tools/audio/finale.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_slab.ogg,Made by tools/audio/finale.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_veil.ogg,Made by tools/audio/finale.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_inferno.ogg,Made by tools/audio/finale.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_paradiso.ogg,Made by tools/audio/finale.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_purgatorio.ogg,Made by tools/audio/finale.py,Made for Skyrise,Skyrise,Own work
+data/finale/poem.json,"The Divine Comedy, translated by Henry Wadsworth Longfellow (1867)",https://www.gutenberg.org/ebooks/1001,Dante Alighieri,Public domain
+data/finale/poem_book.json.gz,"The same poem set as a book by tools/finale/poem_book.py",https://www.gutenberg.org/ebooks/1001,Dante Alighieri,Public domain
 art/models/raven_scan/,Common raven,https://sketchfab.com/3d-models/ec9c0ac738fd4495af334ea2092e8d89,Virtual Museums of Małopolska,CC0
 art/models/barn_owl_scan/,Barn owl,https://sketchfab.com/3d-models/0e65de5934db4f0eae02835ba7227dcc,Virtual Museums of Małopolska,CC0
 art/models/dove_scan/,Голубь римский белый | Dove Roman white,https://sketchfab.com/3d-models/cc36e7c5445a4270b301f7ef938e671a,darwinmuseum.ru,CC0
@@ -6283,3 +6323,316 @@ art/grand_library/plates/micrographia/,38 pictures from Micrographia (tools/libr
 art/grand_library/plates/grammar_of_ornament/,39 pictures from The Grammar of Ornament (tools/library/plates.py),https://archive.org/details/gri_33125008700086,Owen Jones,Public domain in the US
 art/grand_library/plates/insects_of_surinam/,34 pictures from The Insects of Surinam (tools/library/plates.py),https://archive.org/details/Metamorphosisin00Meri,Maria Sibylla Merian,Public domain in the US
 art/grand_library/plates/historical_atlas/,37 pictures from Historical Atlas (tools/library/plates.py),https://archive.org/details/historicalatlas00shep_0,William R. Shepherd,Public domain in the US
+art/textures/finale_coins/,Drawn by tools/finale/b13_things.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b13_stair.ogg,Made by tools/audio/finale_b13.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b13_strike.ogg,Made by tools/audio/finale_b13.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b13_gold.ogg,Made by tools/audio/finale_b13.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b13_hall.ogg,Made by tools/audio/finale_b13.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b13_roll.ogg,Made by tools/audio/finale_b13.py,Made for Skyrise,Skyrise,Own work
+art/pictures/finale/b10_words.png,"The words over the gate of B10 as depth, drawn by tools/finale/b10_words.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b10_take.ogg,"A pole taken from a hand, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b10_board.ogg,"A step into a boat, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b10_stroke.ogg,"A pole pushed against the bottom of a river, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b10_door.ogg,"The great gate pushed, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b10_lamp.ogg,"A hand lamp lifted, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b10_quake.ogg,"The ground shaking over a river, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b10_creak_0.ogg,"Old oak under a load, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b10_creak_1.ogg,"Old oak under a load, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b10_creak_2.ogg,"Old oak under a load, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b10_step_0.ogg,"A step on still water, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b10_step_1.ogg,"A step on still water, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b10_step_2.ogg,"A step on still water, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b10_river.ogg,"Water along a dark shore, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b10_wind.ogg,"Wind in stone trees, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b10_sighs.ogg,"Sighs of a crowd, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b10_company.ogg,"A soft chord of open fifths, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/b10_*.glb,"The land, castle and boat of B10, carved by tools/finale/land/b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p85_grow.ogg,"A tree that grows in a minute, made by tools/audio/finale_p85.py",Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p85_bough.ogg,"A bough that bends, made by tools/audio/finale_p85.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_p85_rise.ogg,"Water that rises, made by tools/audio/finale_p85.py",Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/p85_*.glb,"The terrace, cliff and mountain of 85, carved by tools/finale/land/p85.py",Made for Skyrise,Skyrise,Own work
+art/models/finale_p85/*,"The trees, marble, fruit and birds of 85, and where its leaves are and the sun falls. Made by tools/finale/p85_*.py",Made for Skyrise,Skyrise,Own work
+art/textures/finale_p85_leaves/,Sprays of leaves drawn by tools/finale/p85_leaves.py,Made for Skyrise,Skyrise,Own work
+art/textures/p86_marble/,marble_cliff_04,https://polyhaven.com/a/marble_cliff_04,Amal Kumar,CC0
+art/textures/p86_smooth/,marble_rock_02,https://polyhaven.com/a/marble_rock_02,Amal Kumar,CC0
+art/textures/p86_pebbles/,ganges_river_pebbles,https://polyhaven.com/a/ganges_river_pebbles,Amal Kumar,CC0
+art/textures/p86_leaves/,"Leaves or flowers of island_tree_01, laid together by tools/finale/p86_art.py",https://polyhaven.com/a/island_tree_01,Rob Tuytel and Rico Cilliers,CC0
+art/textures/p86_leaves/,"Leaves or flowers of searsia_lucida, laid together by tools/finale/p86_art.py",https://polyhaven.com/a/searsia_lucida,James Ray Cock and Jenelle van Heerden,CC0
+art/textures/p86_leaves/,"Leaves or flowers of flower_gazania, laid together by tools/finale/p86_art.py",https://polyhaven.com/a/flower_gazania,James Ray Cock and Jenelle van Heerden,CC0
+art/textures/p86_leaves/,"Leaves or flowers of dandelion_01, laid together by tools/finale/p86_art.py",https://polyhaven.com/a/dandelion_01,Rob Tuytel and Rico Cilliers,CC0
+art/textures/p86_leaves/,"Leaves or flowers of celandine_01, laid together by tools/finale/p86_art.py",https://polyhaven.com/a/celandine_01,Rob Tuytel and Rico Cilliers,CC0
+art/textures/p86_leaves/,"Needles, blossom and most flower heads by tools/finale/p86_art.py, and ground.png by p86_garden.py",Made for Skyrise,Skyrise,Own work
+art/textures/p86_fire/,Flames from a fluid simulation in tools/finale/p86_fire.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/p86*.glb,"The land, trees and things of 86, by tools/finale/land/p86.py, p86_garden.py and p86_things.py",Made for Skyrise,Skyrise,Own work
+data/finale/p86*,The plan and the plants of 86 by tools/finale/p86_garden.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_p86_birds.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_p86_deep.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_p86_fire.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_p86_glass.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_p86_leaves.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_p86_stream.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p86_blossom.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p86_dance.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p86_flower.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p86_sunrise.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p86_water.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_p84_dust.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_p84_flame.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_adrian.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_catch.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_coin.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_crumble.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_gloria.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_gold.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_keys.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_out.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_pour.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_quake.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_rise.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/p84*.glb,The terrace of 84. Made by tools/finale/land/p84.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/p84_things.glb,"Reliefs, plants and small things of 84 by tools/finale/p84_things.py. The people in them are from the base mesh of MakeHuman",https://github.com/makehumancommunity/makehuman,MakeHuman Team and Skyrise,CC0
+art/textures/purgatorio_air/,Waves and clouds drawn by tools/finale/purgatorio_air.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_p80_wash.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_p80_air.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_p80_song.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_reed.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_grow.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_dew.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_key.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_doors.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_cut.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_touch.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_lift.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_set.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_sun.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_breath_0.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_breath_1.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_breath_2.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/p80_*.glb,"The land, wall, floor and loose things of 80, made by tools/finale/land/p80.py, p80_relief.py and p80_loose.py. The heads of the horses and oxen are from Poly Haven's horse_head, horse_statue_01 and bull_head",https://polyhaven.com,Poly Haven and Skyrise,CC0
+art/models/finale_rock/purgatorio_hand.glb,"A hand made by tools/finale/purgatorio_hand.py, from the base mesh of MakeHuman",https://github.com/makehumancommunity/makehuman,MakeHuman Team and Skyrise,CC0
+art/textures/finale_p80/,Light and slopes of the carvings on 80. Made by tools/finale/p80_relief.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p81_*.ogg,Made by tools/audio/finale_p81.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_p81_thread.ogg,Made by tools/audio/finale_p81.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/p81*.glb,The terrace of 81 and its slabs. Made by tools/finale/land/p81.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p82_*.ogg,Made by tools/audio/finale_p82.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_p82_*.ogg,Made by tools/audio/finale_p82.py,Made for Skyrise,Skyrise,Own work
+art/textures/p82_smoke/,A block of noise made by tools/finale/p82_noise.py,Made for Skyrise,Skyrise,Own work
+art/models/p82_olive/,An olive tree grown by tools/finale/p82_olive.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/p82*.glb,"The terrace, the mountain and its shore, carved by tools/finale/land/p82.py, and the bench and the bell's frame, by tools/finale/p82_carved.py",Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_breath_in_0.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_breath_in_1.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_breath_out_0.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_breath_out_1.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_drink.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_feet_0.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_feet_1.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_feet_2.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_feet_3.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_leaves.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_ribbon.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_stone.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_p83_shell.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_p83_water.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_p83_wind.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/textures/finale_p83/,"Runners by tools/finale/p83_runners.py, from the base mesh of MakeHuman. Words by p83_words.py and the dial by p83_things.py",https://github.com/makehumancommunity/makehuman,MakeHuman Team and Skyrise,CC0
+art/models/finale_rock/p83*.glb,"The track, mountain, pines and carved things of 83, by tools/finale/land/p83.py, p83_growth.py and p83_things.py",Made for Skyrise,Skyrise,Own work
+art/textures/finale_b14/,Drawn by tools/finale/land/b14.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b14_answer.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b14_bell.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b14_boat_slide.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b14_kindle.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b14_rise.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b14_sink.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b14_touch.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b14_city.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b14_marsh.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b15_lid.ogg,Made by tools/audio/finale_b15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b15_lie.ogg,Made by tools/audio/finale_b15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b15_push.ogg,Made by tools/audio/finale_b15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b15_shut.ogg,Made by tools/audio/finale_b15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b15_sink.ogg,Made by tools/audio/finale_b15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b15_wipe.ogg,Made by tools/audio/finale_b15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b15_below.ogg,Made by tools/audio/finale_b15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b15_breath.ogg,Made by tools/audio/finale_b15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b15_fires.ogg,Made by tools/audio/finale_b15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b15_grind.ogg,Made by tools/audio/finale_b15.py,Made for Skyrise,Skyrise,Own work
+art/textures/finale_b15/,"Where the fires' light falls, and noise for the flames, made by tools/finale/land/b15.py",Made for Skyrise,Skyrise,Own work
+art/pictures/finale/b15_writing.png,Drawn by tools/finale/b15_writing.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/b15*.glb,"The land, walls and tombs of B15, carved by tools/finale/land/b15.py and tools/finale/b15_things.py",Made for Skyrise,Skyrise,Own work
+art/models/finale_figures/b15_*.glb,Sculpted by tools/finale/figures/b15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b16_catch.ogg,Made by tools/audio/finale_b16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b16_crack.ogg,Made by tools/audio/finale_b16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b16_land.ogg,Made by tools/audio/finale_b16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b16_leave.ogg,Made by tools/audio/finale_b16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b16_rise.ogg,Made by tools/audio/finale_b16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b16_sigh.ogg,Made by tools/audio/finale_b16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b16_throw.ogg,Made by tools/audio/finale_b16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b16_fall.ogg,Made by tools/audio/finale_b16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b16_fire.ogg,Made by tools/audio/finale_b16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b16_flight.ogg,Made by tools/audio/finale_b16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b16_river.ogg,Made by tools/audio/finale_b16.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/b16*.glb,"The land, trees, harpies, centaurs, Minotaur and Geryon of B16, carved by tools/finale/land/b16.py and b16_beasts.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b17_fire.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b17_monks.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b17_pit.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b17_pitch.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/b17_*.glb,"The land of B17 and the things in it, made by tools/finale/land/b17.py and tools/finale/b17_things.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b17_cloak_on.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_crash.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_creak_a.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_creak_b.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_flame_speaks.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_horn.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_leaf.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_plunge.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_scrape.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/b18_*.glb,"The land, the giants and Lucifer of B18, carved and sculpted by tools/finale/land/b18.py and tools/finale/b18_titans.py, from the base mesh of MakeHuman",https://github.com/makehumancommunity/makehuman,MakeHuman Team and Skyrise,CC0
+art/textures/finale_ice/,"Ice, frost and bubbles drawn by tools/finale/b18_ice.py",Made for Skyrise,Skyrise,Own work
+art/pictures/finale/b18_stars.png,"The last line of the Inferno as depth, drawn by tools/finale/b18_words.py",Made for Skyrise,Skyrise,Own work
+data/finale/b18_stars.json,"The stars near the Southern Cross, typed in from their well-known places (J2000)",Made for Skyrise,Skyrise,Own work
+art/sounds/b18_grip.ogg,"A fist in coarse hair, made by tools/audio/finale_b18.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b18_grip_ice.ogg,"A fist in hair and a boot on ice, made by tools/audio/finale_b18.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b18_horn.ogg,"A giant horn, made by tools/audio/finale_b18.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b18_chains.ogg,"Great chains strained, made by tools/audio/finale_b18.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b18_dawn.ogg,"A chord that opens, made by tools/audio/finale_b18.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b18_water.ogg,"A hand in a brook, made by tools/audio/finale_b18.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b18_ice_break.ogg,"A shell of ice broken, made by tools/audio/finale_b18.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b18_wipe.ogg,"Snow wiped from ice, made by tools/audio/finale_b18.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b18_wind.ogg,"Wind over ice, made by tools/audio/finale_b18.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b18_shaft.ogg,"A gap in ice, made by tools/audio/finale_b18.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b18_brook.ogg,"A brook in a cave, made by tools/audio/finale_b18.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b18_stars.ogg,"High open fifths, made by tools/audio/finale_b18.py",Made for Skyrise,Skyrise,Own work
+art/textures/finale_carving/tool.png,"Chisel and rasp marks, drawn by tools/finale/carving.py",Made for Skyrise,Skyrise,Own work
+art/textures/finale_carving/worn.png,"Pores, cracks and veins, drawn by tools/finale/carving.py",Made for Skyrise,Skyrise,Own work
+art/textures/finale_grain/grain.png,"Chance for soft noise, drawn by tools/finale/grain.py",Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/gate_paradiso.glb,The gate between the heavens. Made by tools/finale/land/gates.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/slab_paradiso.glb,The slab in it. Made by tools/finale/land/gates.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/d93_*.glb,"The cloister, ladder and crown of Saturn, carved by tools/finale/land/d93.py",Made for Skyrise,Skyrise,Own work
+art/textures/finale_d93/,Twelve friezes drawn by tools/finale/d93_strips.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d93_drink.ogg,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d93_drink.ogg.import,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d93_fill.ogg,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d93_fill.ogg.import,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d93_grip.ogg,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d93_grip.ogg.import,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d93_rung_0.ogg,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d93_rung_0.ogg.import,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d93_rung_1.ogg,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d93_rung_1.ogg.import,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d93_rung_2.ogg,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d93_rung_2.ogg.import,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d93_rung_3.ogg,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d93_rung_3.ogg.import,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d93_air.ogg,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d93_air.ogg.import,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d93_water.ogg,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d93_water.ogg.import,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/textures/finale_stars/figures.png,"The figures of the constellations, from Albrecht Dürer's maps of the northern and southern sky (1515), National Gallery of Art, objects 43181 and 43182. Redrawn on a globe by tools/finale/p94_sky.py",https://www.nga.gov/artworks/43181,"National Gallery of Art, Washington",CC0
+art/textures/finale_stars/names.png,"The figures of the constellations, from Albrecht Dürer's maps of the northern and southern sky (1515), National Gallery of Art, objects 43181 and 43182. Redrawn on a globe by tools/finale/p94_sky.py",https://www.nga.gov/artworks/43181,"National Gallery of Art, Washington",CC0
+art/textures/finale_stars/signs.png,"The figures of the constellations, from Albrecht Dürer's maps of the northern and southern sky (1515), National Gallery of Art, objects 43181 and 43182. Redrawn on a globe by tools/finale/p94_sky.py",https://www.nga.gov/artworks/43181,"National Gallery of Art, Washington",CC0
+art/textures/finale_stars/milky_way.png,Drawn by tools/finale/p94_sky.py,Made for Skyrise,Skyrise,Own work
+data/finale/p94_stars.bin,"Places, brightness and colors of 9,096 stars from the Yale Bright Star Catalogue, 5th edition, and 42,000 faint ones of our own along the Milky Way. Written by tools/finale/p94_sky.py",http://tdc-www.harvard.edu/catalogs/bsc5.html,"Hoffleit and Warren, Yale University",Public domain
+art/models/finale_paradiso/tower.glb,"The building itself, small. Made by tools/finale/p94_tower.py",Made for Skyrise,Skyrise,Own work
+art/models/finale_paradiso/ring.glb,The gilded band of the zodiac. Made by tools/finale/p94_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d94_answer.ogg,Made by tools/audio/finale_94.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d94_begin.ogg,Made by tools/audio/finale_94.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d94_light.ogg,Made by tools/audio/finale_94.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d94_push.ogg,Made by tools/audio/finale_94.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d94_window.ogg,Made by tools/audio/finale_94.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d94_heaven.ogg,Made by tools/audio/finale_94.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d94_turning.ogg,Made by tools/audio/finale_94.py,Made for Skyrise,Skyrise,Own work
+"art/models/finale_rock/p92_*.glb","The page of Jupiter, its gold, its leaves, the wing, the well, the quill and the snail. Made by tools/finale/land/p92.py, p92_eagle.py and p92_things.py",Made for Skyrise,Skyrise,Own work
+"art/models/finale_p92/*.res","The poses of the eagle, made by tools/finale/land/p92_eagle.py and tools/finale/p92_pack.gd",Made for Skyrise,Skyrise,Own work
+"art/textures/finale_p92/*.png","The paintings on the page of Jupiter, made by tools/finale/land/p92.py and p92_leaves.py",Made for Skyrise,Skyrise,Own work
+"art/sounds/finale_p92_*.ogg",Made by tools/audio/finale_p92.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_p92_wings.ogg,Made by tools/audio/finale_p92.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d87_bead.ogg,Made by tools/audio/finale_d87.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d87_breath.ogg,Made by tools/audio/finale_d87.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d87_mirror.ogg,Made by tools/audio/finale_d87.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d87_rest.ogg,Made by tools/audio/finale_d87.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d87_rise.ogg,Made by tools/audio/finale_d87.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d87_pearl.ogg,Made by tools/audio/finale_d87.py,Made for Skyrise,Skyrise,Own work
+art/textures/finale_faces/d87.png,"Reliefs pressed by tools/finale/d87_faces.py, from the base mesh and shapes of MakeHuman",https://github.com/makehumancommunity/makehuman,MakeHuman Team and Skyrise,CC0
+art/models/finale_rock/d88_*.glb,"Mercury's hall, cut by tools/finale/land/d88.py. The frieze also uses the elephant and horse already listed",Made for Skyrise,Skyrise,Own work
+art/pictures/paradiso/d88_engraved.png,"Mercury's path as drawn by Ptolemy's circles, made by tools/finale/land/d88_dome.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d88_bowl.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_breath.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_dome.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_hush.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_leave.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_stone_0.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_stone_1.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_stone_2.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_stone_3.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_stone_4.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_stone_5.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_stone_6.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_stone_7.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_touch_0.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_touch_1.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_touch_2.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_touch_3.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_touch_4.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_turn.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d88_near.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d88_pond.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_bloom.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_coo.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_00.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_01.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_02.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_03.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_04.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_05.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_06.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_07.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_08.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_09.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_10.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_11.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_12.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_00.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_01.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_02.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_03.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_04.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_05.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_06.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_07.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_08.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_09.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_10.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_11.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_12.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_tick.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_wings.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d89_spin.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d89_wheels.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/d89*.glb,"The petals, floor, shells, instrument and small things of 89. Made by tools/finale/land/d89.py",Made for Skyrise,Skyrise,Own work
+art/pictures/finale/d89_page.webp,"Two pages of a songbook, drawn by tools/finale/d89_page.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_bell.ogg,"A bell, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_catch.ogg,"A lamp that catches fire, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_drop.ogg,"A drop in a basin, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_light.ogg,"A taper that lights a lamp, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_ratchet.ogg,"Small wheels that run down, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_strike_1.ogg,"The great clock strikes, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_strike_2.ogg,"The great clock strikes, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_strike_3.ogg,"The great clock strikes, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_strike_4.ogg,"The great clock strikes, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_take.ogg,"A taper that is taken, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_tooth.ogg,"A great wheel that goes on by a tooth, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d90_clock.ogg,"A great clock that runs, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/d90_clock.glb,"The great clock of 90 with its lamps, carved by tools/finale/land/d90.py",Made for Skyrise,Skyrise,Own work
+art/pictures/finale_d90/*,"The letters and signs of 90, and what its gold mirrors, drawn by tools/finale/d90_signs.py",Made for Skyrise,Skyrise,Own work
+data/documents/finale_d90.json,"Boethius, The Consolation of Philosophy, Book II, Song VIII, translated by H. R. James 1897",https://www.gutenberg.org/ebooks/14328,"Boethius, H. R. James",Public domain
+art/models/finale_rock/d91*.glb,"The crater, stairs, stones and things of Mars, carved by tools/finale/land/d91.py",Made for Skyrise,Skyrise,Own work
+art/textures/d91/dust.webp,Dust for the beams. Made by tools/finale/land/d91.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d91_strings.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d91_run.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d91_own.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d91_join.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d91_lift.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d91_horn.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d91_sword.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d91_bell.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d91_name.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work

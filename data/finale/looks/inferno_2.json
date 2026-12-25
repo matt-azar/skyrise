@@ -1,0 +1,59 @@
+{
+	"models": [
+		{
+			"model": "b11",
+			"meters": 5,
+			"bright": 1.25,
+			"shine": 0.35,
+			"rock": "basement_rock",
+			"tint": "#c9c6d2",
+			"depth": 0.8,
+			"shader": "res://game/props/finale/inferno/b11_land.gdshader"
+		},
+		{
+			"model": "b11_ruins",
+			"meters": 2.6,
+			"bright": 2.6,
+			"shine": 0.5,
+			"rock": "basement_rock",
+			"tint": "#c9c6d2",
+			"depth": 0.8,
+			"shader": "res://game/props/finale/inferno/b11_land.gdshader"
+		}
+	],
+	"above": [
+		"#7d70a0",
+		0.13
+	],
+	"below": [
+		"#3f3a58",
+		0.2
+	],
+	"air": "#0d0b14",
+	"glow": 0.6,
+	"key_a": {
+		"at": [
+			0,
+			46,
+			0
+		],
+		"reach": 90,
+		"color": "#e4e0f6",
+		"energy": 15
+	},
+	"key_b": {
+		"at": [
+			0,
+			2,
+			0
+		],
+		"reach": 34,
+		"color": "#d3cef2",
+		"energy": 5
+	},
+	"fog": {
+		"color": "#4b4068",
+		"density": 0.022,
+		"energy": 0.5
+	}
+}

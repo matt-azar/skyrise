@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "p85_orchard": {"script": "res://game/props/finale/purgatorio/p85_orchard.gd", "boxes": [
+    ]},
+    "p85_finds": {"script": "res://game/props/finale/purgatorio/p85_finds.gd", "boxes": [
+    ]},
+    "p85_planting": {"script": "res://game/props/finale/purgatorio/p85_planting.gd", "boxes": [
+    ]}
+  }
+}
