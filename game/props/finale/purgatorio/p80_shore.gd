@@ -378,6 +378,8 @@ func _wash(_player: Player) -> void:
 	sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var look := ShaderMaterial.new()
 	look.shader = DEW
+	look.set_shader_parameter(&"stain", 0.0)
+	look.set_shader_parameter(&"wet", 0.0)
 	sheet.material = look
 	layer.add_child(sheet)
 	var tween := create_tween()

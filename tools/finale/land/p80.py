@@ -97,7 +97,7 @@ def crags(p, d, high, wide, seed, beds=1.7):
         lip = np.minimum(into, 1 - into)
         shelf = out * step(lip, 0.0, 0.09) - 0.55 * (1 - step(lip, 0.0, 0.05))
         d = d.copy()
-        d[near] += ((rib - 0.15) * (0.75 + 0.5 * big) + shelf * 0.55 + big * 0.5 + 0.20 * noise(q, wide * 0.14, seed + 8, 3)) * -high
+        d[near] += ((rib - 0.15) * (0.75 + 0.5 * big) + shelf * 0.55 + big * 0.5 + 0.10 * noise(q, wide * 0.2, seed + 8, 2)) * -high
     return d
 
 

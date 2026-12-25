@@ -60,6 +60,18 @@
 		"pitch": 14
 	},
 	{
+		"name": "purgatorio_1_cato",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-0.4,
+			1.87,
+			10.9
+		],
+		"yaw": 150,
+		"pitch": 0
+	},
+	{
 		"name": "purgatorio_1_wash",
 		"level": 80,
 		"finale": true,

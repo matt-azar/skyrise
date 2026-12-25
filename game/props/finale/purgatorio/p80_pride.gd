@@ -24,8 +24,8 @@ const FITS_WITHIN := 1.75 ## Meters from the empty place. There the stone goes i
 const STONES: Array[Vector3] = [Vector3(3.3, 3.0, 0.4), Vector3(1.9, 4.7, 1.9), Vector3(3.5, 4.85, 3.3), Vector3(4.6, 4.75, 5.0)] # s, out, turn.
 const BENT: Array[Vector3] = [Vector3(7.4, 5.1, 0.0), Vector3(11.7, 5.2, 0.2), Vector3(16.0, 5.05, -0.1), Vector3(20.6, 5.2, 0.1), Vector3(25.1, 5.1, 0.0), Vector3(29.4, 5.2, -0.15), Vector3(33.9, 5.05, 0.1), Vector3(38.2, 5.15, 0.0), Vector3(42.4, 5.1, 0.15)]
 const BURDEN := 0.72 ## Walking speed under the stone, compared to without.
-const DAWN := {"high": "#13265e", "middle": "#4560a6", "low": "#b1a0b6", "band": "#ff7b45", "band_bright": 1.15, "band_high": 0.085, "bright": 0.8, "sun_way": [0.77, -0.05, 0.64], "sun_color": "#ffc27a", "sun_bright": 0.0,
-	"stars": 0.55, "four_stars": 1.0, "cirrus": 0.34, "heaps": 0.35, "heaps_high": 0.07, "cloud_light": "#ff9f86", "cloud_shade": "#44467c", "water": "#0c2340"}
+const DAWN := {"high": "#11276a", "middle": "#3d62b4", "low": "#a59cc4", "band": "#ff6c30", "band_bright": 2.1, "band_high": 0.075, "bright": 0.8, "sun_way": [0.77, -0.05, 0.64], "sun_color": "#ffc27a", "sun_bright": 0.0,
+	"stars": 0.55, "four_stars": 1.0, "cirrus": 0.42, "heaps": 0.46, "heaps_high": 0.075, "cloud_light": "#ff9a7c", "cloud_shade": "#44467c", "water": "#0c2340"}
 const DAY := {"high": "#2d5cae", "middle": "#7fa4d6", "low": "#ffc493", "band": "#ff9d4c", "band_bright": 1.1, "band_high": 0.15, "bright": 1.05, "sun_way": [0.752, 0.208, 0.631], "sun_color": "#ffdca8", "sun_bright": 1.0,
 	"stars": 0.0, "four_stars": 0.0, "cirrus": 0.5, "heaps": 0.5, "heaps_high": 0.09, "cloud_light": "#ffd3a0", "cloud_shade": "#8f8db4", "water": "#0d3f5c"}
 const LIGHTS := { ## Color and energy before dawn, and by day.
@@ -47,6 +47,7 @@ var _place_lamp: OmniLight3D
 var _lead := 0.0
 var _was_up := false
 var _breath := 0.0
+var _over := 0.0 # Seconds beyond the edge.
 var _day := 0.0
 
 
@@ -373,7 +374,10 @@ func _watch_falls(who: Player, here: Vector2) -> void:
 	var at := player_at()
 	if who.is_on_floor():
 		_was_up = at.y > HIGH - 0.6 and here.x > 0.5 and here.y < 6.5
-	elif _was_up and at.y < HIGH - 2.6 and here.y > EDGE - 0.6:
+	# Whoever got over the edge and stands on a ledge there comes back, too.
+	var is_over := here.x > 0.5 and here.x < LONG and here.y > EDGE + 0.35 and at.y > 2.0 and at.y < HIGH + 1.5
+	_over = _over + get_physics_process_delta_time() if is_over else 0.0
+	if _over > 1.2 or _was_up and not who.is_on_floor() and at.y < HIGH - 2.6 and here.y > EDGE - 0.6:
 		who.place(to_global(on(clampf(here.x, 2.0, LONG - 1.0), 2.8, 0.1)))
 
 
