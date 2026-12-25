@@ -331,7 +331,7 @@ wprops("gym_training", {"gym_training_" + k: v for k, v in {
     "drum_light": drum_light(), "globes": globes(), "panel_light": panel_light(2.4), "gantry": gantry(), "pace_box": pace_box(), "jump_seat": jump_seat(),
     "baton": baton(), "wall_baton": wall_baton(), "stopwatch_hook": stopwatch_hook(), "telescope": telescope(), "timekeeper": timekeeper(), "view_plaque": view_plaque(),
     "clipboard": clipboard(), "frame_chart": frame(0.9, 0.7), "frame_poster": frame(0.62, 0.86),
-}.items()})
+}.items()}, apart=True)
 
 A = "training_"
 

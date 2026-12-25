@@ -572,4 +572,4 @@ VIEWS = [
     look("passage", 18, 19.2, 3.4, 5),
 ]
 
-wprops("gym_pool", kinds)
+wprops("gym_pool", kinds, apart=True)

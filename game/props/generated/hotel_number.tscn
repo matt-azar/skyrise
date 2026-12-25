@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from f6cd2b0048e9e404ab3aa147c70d2a87 as a61602f96b1415a4005f97010579e23e
+; built from 4eefdda463a6be7d0f66968339a31a9d as 428a9620cced064e36a21beddef02e62
 
 [ext_resource type="Material" path="res://art/materials/hotel_brass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/hotel/number.gd" id="ext_2"]
@@ -39,5 +39,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0025)
 mesh = SubResource("box_2")
 
 [node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0045)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.003)
 mesh = SubResource("box_3")

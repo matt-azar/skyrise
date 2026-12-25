@@ -13,7 +13,7 @@ for name in ("control","phone","library","news","transmitter","drama","live","de
     m=importlib.import_module(name)
     for key in m.PROPS: assert key not in props,key
     props.update(m.PROPS); places+=m.PLACES; lights+=m.LIGHTS; views+=m.VIEWS
-k.wprops("radio",props); k.wfloor("radio",base.H,base.ROOMS,base.WALLS,places,lights,"radio_walnut")
+k.wprops("radio",props, apart=True); k.wfloor("radio",base.H,base.ROOMS,base.WALLS,places,lights,"radio_walnut")
 floor=repo/"data/floors/radio.json"; floor.write_text(floor.read_text().replace('  "baseboard"','  "walls_hide": true,\n  "baseboard"',1))
 k.stop(52,"Radio station","radio"); k.views(views,"radio_") if views else None
 sys.exit(subprocess.run([str(repo/'scripts/generate')]).returncode)

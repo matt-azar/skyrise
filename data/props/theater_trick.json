@@ -7,7 +7,7 @@
       "boxes": [
         {"size": [3.2, 0.05, 2.2], "at": [0, 0.85, 0], "material": "wood"},
         {"size": [3.26, 0.09, 0.03], "at": [0, 0.8, 1.105], "material": "walnut", "solid": false},
-        {"size": [3.26, 0.09, 0.03], "at": [0, 0.8, -1.105], "material": "walnut", "solid": false},
+        {"size": [3.26, 0.09, 0.03], "at": [0, 0.8, -1.1065], "material": "walnut", "solid": false},
         {"size": [0.03, 0.09, 2.24], "at": [1.615, 0.8, 0], "material": "walnut", "solid": false},
         {"size": [0.03, 0.09, 2.24], "at": [-1.615, 0.8, 0], "material": "walnut", "solid": false},
         {"size": [3.0, 0.03, 1.9], "at": [0, 0.24, 0], "material": "wood", "solid": false},
@@ -77,7 +77,7 @@
         {"size": [0.19, 0.02, 0.36], "at": [0, 1.16, 0], "material": "brass", "solid": false},
         {"size": [0.2, 0.25, 0.28], "at": [0, 1.18, 0.005], "material": "walnut", "radius": 0.008, "solid": false},
         {"size": [0.206, 0.012, 0.286], "at": [0, 1.18, 0.005], "material": "brass", "solid": false},
-        {"size": [0.206, 0.012, 0.286], "at": [0, 1.418, 0.005], "material": "brass", "solid": false},
+        {"size": [0.206, 0.012, 0.286], "at": [0, 1.4195, 0.005], "material": "brass", "solid": false},
         {"size": [0.17, 0.1, 0.17], "at": [0, 1.46, -0.075], "material": "#17191a r0.45 m0.4", "shape": "cylinder", "turn": [0, 0, 90], "solid": false},
         {"size": [0.05, 0.108, 0.05], "at": [0, 1.516, -0.075], "material": "brass", "shape": "cylinder", "turn": [0, 0, 90], "solid": false},
         {"size": [0.17, 0.1, 0.17], "at": [0, 1.46, 0.085], "material": "#17191a r0.45 m0.4", "shape": "cylinder", "turn": [0, 0, 90], "solid": false},
@@ -170,7 +170,7 @@
       "boxes": [
         {"size": [0.04, 1.78, 0.38], "at": [-0.95, 0, 0], "material": "walnut"},
         {"size": [0.04, 1.78, 0.38], "at": [0.95, 0, 0], "material": "walnut"},
-        {"size": [1.9, 1.74, 0.02], "at": [0, 0.03, -0.18], "material": "#4a2a1e r0.85"},
+        {"size": [1.9, 1.74, 0.02], "at": [0, 0.03, -0.1815], "material": "#4a2a1e r0.85"},
         {"size": [2.0, 0.05, 0.42], "at": [0, 1.76, 0], "material": "walnut"},
         {"size": [1.9, 0.09, 0.36], "at": [0, 0, 0], "material": "walnut"},
         {"size": [1.86, 0.03, 0.36], "at": [0, 0.09, 0], "material": "walnut"},

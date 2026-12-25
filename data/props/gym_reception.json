@@ -107,7 +107,7 @@
       {"size": [0.02, 0.16, 0.02], "at": [1.646, 0.5, 0.218], "material": "#d3d7db r0.2 m0.55", "radius": 0.008, "solid": false}
     ]},
     "gym_reception_keys": {"script": "res://game/props/gym/reception_keys.gd", "boxes": [
-      {"size": [0.62, 0.66, 0.02], "at": [0, 0, 0.01], "material": "maple", "radius": 0.008, "solid": false},
+      {"size": [0.62, 0.66, 0.02], "at": [0, 0, 0.0115], "material": "maple", "radius": 0.008, "solid": false},
       {"size": [0.64, 0.035, 0.03], "at": [0, 0.625, 0.015], "material": "#1f57b8 r0.5", "solid": false},
       {"size": [0.64, 0.035, 0.03], "at": [0, 0, 0.015], "material": "#1f57b8 r0.5", "solid": false}
     ]},
@@ -227,7 +227,7 @@
       {"size": [2.2, 0.02, 0.05], "at": [0, 2.06, 0.16], "material": "#fff4da r0.4 g1.6", "solid": false}
     ]},
     "gym_reception_notices": {"merge": true, "script": "res://game/props/gym/reception_notices.gd", "boxes": [
-      {"size": [1.24, 1, 0.03], "at": [0, 0, 0.015], "material": "#c39a63 r0.95", "solid": false},
+      {"size": [1.24, 1, 0.03], "at": [0, 0, 0.0135], "material": "#c39a63 r0.95", "solid": false},
       {"size": [1.28, 0.03, 0.05], "at": [0, -0.02, 0.025], "material": "#f5f2ea r0.25", "solid": false},
       {"size": [1.28, 0.03, 0.05], "at": [0, 0.99, 0.025], "material": "#f5f2ea r0.25", "solid": false},
       {"size": [0.03, 1.04, 0.05], "at": [-0.625, -0.02, 0.025], "material": "#f5f2ea r0.25", "solid": false},

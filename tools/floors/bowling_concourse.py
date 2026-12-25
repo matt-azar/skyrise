@@ -450,5 +450,5 @@ def framed_sheets():
 for build in (penny_scale, popcorn, drill_press, pin_bench, pin_shelves, parts_shelves, time_clock, tool_board, wrench, office_desk, office_safe, framed_sheets, lockers, trophy_case, standings, shoe_counter, shoe_wall, rate_board, light_panel, pa_speaker, settee):
     build()
 if __name__ == "__main__":
-    wprops("bowling_concourse", kinds)
+    wprops("bowling_concourse", kinds, apart=True)
     print(len(kinds), "kinds")

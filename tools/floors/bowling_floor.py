@@ -43,7 +43,7 @@ wprops("bowling_floor", {
     "bowling_burst": starburst(1.5),
     "bowling_burst_small": starburst(0.9),
     "bowling_piano": prop(scene="res://game/music/upright_piano.tscn"),
-})
+}, apart=True)
 kit = json.loads((R / "data/props/bowling_floor.json").read_text())
 del kit["props"]["bowling_piano"]["boxes"]
 (R / "data/props/bowling_floor.json").write_text(json.dumps(kit, indent=1) + "\n")

@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from b37ac83e73d2d30d788e78b087bd7d71 as 5ba1d664ade0be8293afb3c4020a085d
+; built from 8220e22cf035f8064c0b33b7c5f822b9 as cec621e66bc9834c48929ed009211208
 
 [ext_resource type="Material" path="res://art/materials/museum_wall_dark.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/museum_walnut.tres" id="ext_2"]
@@ -19,9 +19,9 @@ size = Vector3(4.02, 0.089999996, 0.044999998)
 [node name="MuseumGlobePanel" type="StaticBody3D" unique_id=1814374121]
 
 [node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.895, 0.015)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.895, 0.0105)
 mesh = SubResource("box_1")
 
 [node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0.0225)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0015, 0.045, 0.0225)
 mesh = SubResource("box_2")
