@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a4e0de7f3e1fc33aa2126ba37e6afa9d as 8841b5e736fefee5bfc040a9da0d3994
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b18_horn.gd" id="ext_1"]
+
+[node name="B18Horn" type="StaticBody3D" unique_id=716738230]
+script = ExtResource("ext_1")

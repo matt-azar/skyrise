@@ -1,0 +1,14 @@
+[
+	{
+		"name": "purgatorio_5_hall",
+		"level": 84,
+		"finale": true,
+		"at": [
+			-14,
+			1.67,
+			9
+		],
+		"yaw": -45,
+		"pitch": -4
+	}
+]

@@ -133,7 +133,7 @@ func _here() -> int:
 	var player := get_tree().get_first_node_in_group(&"player") as Node3D
 	if player != null and player.global_position.y - floors.global_position.y - Building.elevation(floors.level) > 3.0:
 		up = 1
-	return mini(floors.level + up, _top)
+	return clampi(floors.level + up, 1, _top) # The model has no basement.
 
 
 func _show_here() -> void:

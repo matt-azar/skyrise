@@ -1,0 +1,236 @@
+[
+	{
+		"name": "inferno_3_start",
+		"level": -12,
+		"finale": true,
+		"at": [
+			0,
+			1.67,
+			21.8
+		],
+		"yaw": 0,
+		"pitch": 1
+	},
+	{
+		"name": "inferno_3_canto",
+		"level": -12,
+		"finale": true,
+		"at": [
+			2.95,
+			1.67,
+			20.9
+		],
+		"yaw": 335,
+		"pitch": -18
+	},
+	{
+		"name": "inferno_3_field",
+		"level": -12,
+		"finale": true,
+		"at": [
+			1.2,
+			1.67,
+			10
+		],
+		"yaw": 4,
+		"pitch": 0
+	},
+	{
+		"name": "inferno_3_ciacco",
+		"level": -12,
+		"finale": true,
+		"at": [
+			0.6,
+			1.67,
+			4.2
+		],
+		"yaw": 62,
+		"pitch": -14
+	},
+	{
+		"name": "inferno_3_hound",
+		"level": -12,
+		"finale": true,
+		"at": [
+			0.6,
+			1.67,
+			-0.5
+		],
+		"yaw": 0,
+		"pitch": 10
+	},
+	{
+		"name": "inferno_3_jaws",
+		"level": -12,
+		"finale": true,
+		"at": [
+			2.4,
+			1.67,
+			-6.4
+		],
+		"yaw": 18,
+		"pitch": 24
+	},
+	{
+		"name": "inferno_3_guide",
+		"level": -12,
+		"finale": true,
+		"at": [
+			-2.4,
+			1.67,
+			-4.0
+		],
+		"yaw": 36,
+		"pitch": 2
+	},
+	{
+		"name": "inferno_3_mover",
+		"level": -12,
+		"finale": true,
+		"at": [
+			-1.6,
+			1.67,
+			-3.0
+		],
+		"yaw": 40,
+		"pitch": -20
+	},
+	{
+		"name": "inferno_3_feast",
+		"level": -12,
+		"finale": true,
+		"at": [
+			3.6,
+			1.67,
+			5.0
+		],
+		"yaw": 222,
+		"pitch": -34
+	},
+	{
+		"name": "inferno_3_face",
+		"level": -12,
+		"finale": true,
+		"at": [
+			-2.4,
+			1.67,
+			5.2
+		],
+		"yaw": 40,
+		"pitch": -45
+	},
+	{
+		"name": "inferno_3_mud",
+		"level": -12,
+		"finale": true,
+		"at": [
+			0.4,
+			1.67,
+			-5
+		],
+		"yaw": 200,
+		"pitch": -30
+	},
+	{
+		"name": "inferno_3_hands",
+		"level": -12,
+		"finale": true,
+		"at": [
+			0.8,
+			1.67,
+			-4
+		],
+		"yaw": 6,
+		"pitch": 16,
+		"as_player": true
+	},
+	{
+		"name": "inferno_3_west",
+		"level": -12,
+		"finale": true,
+		"at": [
+			-4,
+			1.67,
+			2
+		],
+		"yaw": 100,
+		"pitch": -6
+	},
+	{
+		"name": "inferno_3_back",
+		"level": -12,
+		"finale": true,
+		"at": [
+			0,
+			1.67,
+			-5
+		],
+		"yaw": 180,
+		"pitch": -2
+	},
+	{
+		"name": "inferno_3_lying",
+		"level": -12,
+		"finale": true,
+		"at": [
+			1.2,
+			1.67,
+			-4
+		],
+		"yaw": 0,
+		"pitch": 2,
+		"done": true
+	},
+	{
+		"name": "inferno_3_foot",
+		"level": -12,
+		"finale": true,
+		"at": [
+			1.8,
+			1.67,
+			-12.6
+		],
+		"yaw": 0,
+		"pitch": 2,
+		"done": true
+	},
+	{
+		"name": "inferno_3_over",
+		"level": -12,
+		"finale": true,
+		"at": [
+			1.0,
+			6.6,
+			-26
+		],
+		"yaw": 0,
+		"pitch": -4,
+		"done": true
+	},
+	{
+		"name": "inferno_3_ledge",
+		"level": -12,
+		"finale": true,
+		"at": [
+			0,
+			5.4,
+			-36.5
+		],
+		"yaw": 0,
+		"pitch": 8,
+		"done": true
+	},
+	{
+		"name": "inferno_3_far",
+		"level": -12,
+		"finale": true,
+		"at": [
+			0,
+			1.67,
+			17
+		],
+		"yaw": 0,
+		"pitch": 0,
+		"done": true
+	}
+]

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from b29823cd6f1ed8c4619924ca9fd1e085 as 3e4503b35d2d14654dccfd2e6acf9441
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b12_feast.gd" id="ext_1"]
+
+[node name="B12Feast" type="StaticBody3D" unique_id=1939963308]
+script = ExtResource("ext_1")

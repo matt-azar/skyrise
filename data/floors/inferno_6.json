@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema/floor.schema.json",
+  "id": "inferno_6",
+  "underground": true,
+  "height": 38,
+  "rooms": [
+  ],
+  "walls": [
+  ],
+  "props": [
+    {"id": "ground", "kind": "finale_ground", "at": [0, 0]},
+    {"id": "field", "kind": "b15_field", "at": [0, 0]},
+    {"id": "back", "kind": "finale_gate", "at": [0, 36.4], "y": 2.2, "yaw": 180, "set": {"leads_to": -14, "stone": "#4a3a36"}},
+    {"id": "on", "kind": "finale_gate", "at": [1, -34], "y": -7.1, "set": {"leads_to": -16, "guards": false, "stone": "#7c8488"}},
+    {"id": "act", "kind": "b15_burial", "at": [0, 0]},
+    {"id": "farinata", "kind": "b15_farinata", "at": [0, 0]},
+    {"id": "writing", "kind": "b15_writing", "at": [0, 0]},
+    {"id": "pushed", "kind": "b15_pushed", "at": [0, 0]},
+    {"id": "canto_9", "kind": "finale_canto", "at": [3.2, 33.6], "y": 2.2, "yaw": -68, "set": {"part": "inferno", "canto": 9, "key_a": 0.9, "key_b": 0.0}},
+    {"id": "canto_10", "kind": "finale_canto", "at": [5, 3], "y": 0, "yaw": -14, "set": {"part": "inferno", "canto": 10, "key_a": 0.9, "key_b": 0.0}},
+    {"id": "canto_11", "kind": "finale_canto", "at": [2.35, -31.2], "y": -7.1, "yaw": -90, "set": {"part": "inferno", "canto": 11, "key_a": 0.0, "key_b": 0.5}}
+  ],
+  "lights": [
+  ]
+}

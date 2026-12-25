@@ -1,0 +1,370 @@
+[
+	{
+		"name": "inferno_9_start",
+		"level": -18,
+		"finale": true,
+		"at": [
+			0,
+			2.87,
+			-123
+		],
+		"yaw": 0,
+		"pitch": 9
+	},
+	{
+		"name": "inferno_9_nimrod",
+		"level": -18,
+		"finale": true,
+		"at": [
+			-6.5,
+			2.87,
+			-121.8
+		],
+		"yaw": 40,
+		"pitch": 24
+	},
+	{
+		"name": "inferno_9_ephialtes",
+		"level": -18,
+		"finale": true,
+		"at": [
+			6.5,
+			2.57,
+			-128
+		],
+		"yaw": -52,
+		"pitch": 22
+	},
+	{
+		"name": "inferno_9_antaeus",
+		"level": -18,
+		"finale": true,
+		"at": [
+			7,
+			1.87,
+			-152
+		],
+		"yaw": 62,
+		"pitch": 8
+	},
+	{
+		"name": "inferno_9_shore",
+		"level": -18,
+		"finale": true,
+		"at": [
+			4.6,
+			1.77,
+			-150
+		],
+		"yaw": 2,
+		"pitch": 2
+	},
+	{
+		"name": "inferno_9_ice",
+		"level": -18,
+		"finale": true,
+		"at": [
+			4.0,
+			1.67,
+			-166
+		],
+		"yaw": 12,
+		"pitch": -24
+	},
+	{
+		"name": "inferno_9_down",
+		"level": -18,
+		"finale": true,
+		"at": [
+			1.0,
+			1.67,
+			-181
+		],
+		"yaw": 25,
+		"pitch": -62
+	},
+	{
+		"name": "inferno_9_caina",
+		"level": -18,
+		"finale": true,
+		"at": [
+			3.2,
+			1.67,
+			-163
+		],
+		"yaw": 28,
+		"pitch": -8
+	},
+	{
+		"name": "inferno_9_brothers",
+		"level": -18,
+		"finale": true,
+		"at": [
+			-1.6,
+			1.67,
+			-170.2
+		],
+		"yaw": 55,
+		"pitch": -28
+	},
+	{
+		"name": "inferno_9_ugolino",
+		"level": -18,
+		"finale": true,
+		"at": [
+			-1.2,
+			1.67,
+			-194.2
+		],
+		"yaw": 50,
+		"pitch": -24
+	},
+	{
+		"name": "inferno_9_alberigo",
+		"level": -18,
+		"finale": true,
+		"at": [
+			1.9,
+			1.67,
+			-210.4
+		],
+		"yaw": -50,
+		"pitch": -38
+	},
+	{
+		"name": "inferno_9_mill",
+		"level": -18,
+		"finale": true,
+		"at": [
+			4.6,
+			1.67,
+			-160
+		],
+		"yaw": 3,
+		"pitch": 6
+	},
+	{
+		"name": "inferno_9_middle",
+		"level": -18,
+		"finale": true,
+		"at": [
+			0.5,
+			1.67,
+			-190
+		],
+		"yaw": 1,
+		"pitch": 9
+	},
+	{
+		"name": "inferno_9_lucifer",
+		"level": -18,
+		"finale": true,
+		"at": [
+			0,
+			1.67,
+			-212
+		],
+		"yaw": 0,
+		"pitch": 20
+	},
+	{
+		"name": "inferno_9_before",
+		"level": -18,
+		"finale": true,
+		"at": [
+			0,
+			1.67,
+			-226
+		],
+		"yaw": 0,
+		"pitch": 34
+	},
+	{
+		"name": "inferno_9_face",
+		"level": -18,
+		"finale": true,
+		"at": [
+			0,
+			1.67,
+			-231
+		],
+		"yaw": 0,
+		"pitch": 50
+	},
+	{
+		"name": "inferno_9_side",
+		"level": -18,
+		"finale": true,
+		"at": [
+			12,
+			1.67,
+			-205
+		],
+		"yaw": 14,
+		"pitch": 16
+	},
+	{
+		"name": "inferno_9_flank",
+		"level": -18,
+		"finale": true,
+		"at": [
+			4.5,
+			1.67,
+			-238.5
+		],
+		"yaw": -42,
+		"pitch": 6
+	},
+	{
+		"name": "inferno_9_gap",
+		"level": -18,
+		"finale": true,
+		"at": [
+			8.4,
+			1.67,
+			-242.8
+		],
+		"yaw": 48,
+		"pitch": -36
+	},
+	{
+		"name": "inferno_9_back",
+		"level": -18,
+		"finale": true,
+		"at": [
+			0,
+			1.67,
+			-206
+		],
+		"yaw": 180,
+		"pitch": 6
+	},
+	{
+		"name": "inferno_9_canto_31",
+		"level": -18,
+		"finale": true,
+		"at": [
+			3.4,
+			2.87,
+			-125.4
+		],
+		"yaw": 235,
+		"pitch": -12
+	},
+	{
+		"name": "inferno_9_canto_34",
+		"level": -18,
+		"finale": true,
+		"at": [
+			2.1,
+			1.67,
+			-219.4
+		],
+		"yaw": 310,
+		"pitch": -14
+	},
+	{
+		"name": "inferno_9_cave_out",
+		"level": -18,
+		"finale": true,
+		"at": [
+			-0.5,
+			1.67,
+			28.6
+		],
+		"yaw": 0,
+		"pitch": 26,
+		"done": true
+	},
+	{
+		"name": "inferno_9_cave_legs",
+		"level": -18,
+		"finale": true,
+		"at": [
+			0.8,
+			1.67,
+			11
+		],
+		"yaw": 180,
+		"pitch": 20,
+		"done": true
+	},
+	{
+		"name": "inferno_9_cave_legs_near",
+		"level": -18,
+		"finale": true,
+		"at": [
+			3.5,
+			1.67,
+			24.5
+		],
+		"yaw": 162,
+		"pitch": 34,
+		"done": true
+	},
+	{
+		"name": "inferno_9_cave_stars",
+		"level": -18,
+		"finale": true,
+		"at": [
+			0.5,
+			1.67,
+			20
+		],
+		"yaw": 0,
+		"pitch": 52,
+		"done": true
+	},
+	{
+		"name": "inferno_9_cave_brook",
+		"level": -18,
+		"finale": true,
+		"at": [
+			4,
+			1.67,
+			19.5
+		],
+		"yaw": 60,
+		"pitch": -14,
+		"done": true
+	},
+	{
+		"name": "inferno_9_cave_elevator",
+		"level": -18,
+		"finale": true,
+		"at": [
+			1.5,
+			1.67,
+			12.5
+		],
+		"yaw": 5,
+		"pitch": 6,
+		"done": true
+	},
+	{
+		"name": "inferno_9_cave_from",
+		"level": -18,
+		"finale": true,
+		"at": [
+			0,
+			1.67,
+			2.6
+		],
+		"yaw": 180,
+		"pitch": 14,
+		"done": true
+	},
+	{
+		"name": "inferno_9_cave_gap",
+		"level": -18,
+		"finale": true,
+		"at": [
+			-0.5,
+			1.67,
+			28.0
+		],
+		"yaw": 180,
+		"pitch": -30,
+		"done": true
+	}
+]

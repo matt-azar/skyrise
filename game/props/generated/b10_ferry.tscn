@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 3ec56c6e1f96c24f403599704c001c91 as d87cd8b564f1442e2b3cc8e57c27a09f
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b10_ferry.gd" id="ext_1"]
+
+[node name="B10Ferry" type="StaticBody3D" unique_id=1861711007]
+script = ExtResource("ext_1")

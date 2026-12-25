@@ -26,6 +26,10 @@ func _ready() -> void:
 	var taken := 0
 	var used: ActivityStation
 	var views: Array = Building.read_json("res://data/views.json").shots
+	if Args.has("finale"): # Each of its levels has a file of its own.
+		views = []
+		for stop: Dictionary in Building.finale():
+			views.append_array(JSON.parse_string(FileAccess.get_file_as_string("res://data/finale/views/%s.json" % stop.floor)) as Array)
 	if Args.has("note"):
 		views = [_view_of_note(Args.value("note"))]
 	for view: Dictionary in views:
@@ -41,9 +45,14 @@ func _ready() -> void:
 		if view.get("bare", false): # Only the city, from a level that may have no stop.
 			game.floors.unload_floor()
 			game.city_is_visible(true)
-		elif game.floors.level != level:
+		elif game.floors.level != level or view.get("done", false):
+			if view.get("done", false): # A level of the finale after its act.
+				Finale.of(self).finish(level)
+			game.floors.unload_floor()
 			await game.floors.load_floor(level)
 			game.elevator.place_at(level)
+			if view.get("finale", false):
+				game.floors.announce() # So that its elevator goes where it belongs.
 			await _frames(REFLECTION_FRAMES)
 			var net := SecurityNet.of(game)
 			while net != null and not net.is_loaded: # Its screens fill up over some seconds.
@@ -56,6 +65,8 @@ func _ready() -> void:
 		camera.global_position = Vector3(view.at[0], view.at[1] + Building.elevation(level), view.at[2])
 		camera.fov = view.get("fov", 75.0)
 		camera.rotation_degrees = Vector3(view.pitch, view.yaw, 0)
+		if view.has("act"): # A method of the level's act and its arguments, to go to a moment of it.
+			FinaleAct.here(self).callv(view.act[0], (view.act as Array).slice(1))
 		if view.has("station"):
 			var station := game.floors.floor_root.get_node(NodePath(view.station)) as ActivityStation
 			if view.get("use", false):

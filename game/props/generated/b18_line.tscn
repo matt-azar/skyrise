@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from cee4982848d3132183a2b67b01333b9d as 82a22a7e58ae657d833f7f690c3d1da7
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b18_line.gd" id="ext_1"]
+
+[node name="B18Line" type="StaticBody3D" unique_id=716875303]
+script = ExtResource("ext_1")

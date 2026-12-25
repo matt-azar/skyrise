@@ -197,7 +197,7 @@ func _choose_type() -> void:
 	var shelf := String(entry.get("mark", "")).left(1)
 	var old := int(entry.get("year", 1900)) < 1800
 	body = [38, 44, 54][size]
-	if shelf == "B" or old:
+	if shelf == "B" or old or entry.get("is_poem", false):
 		face = "garamond"
 		body = [42, 48, 58][size]
 	elif shelf == "F":
@@ -528,7 +528,7 @@ func _set_words(chapter: int, begin: int, end: int) -> Array:
 			points = roundi(points * place.y)
 			step = roundf(points * LEADING)
 			rows = _verse(text, points, step, place.x)
-			gap = step * 0.5
+			gap = step * (0.12 if entry.get("is_poem", false) else 0.5)
 			together = rows.size() if rows.size() <= 8 else 2
 		elif _is_subhead(text):
 			rows = [_paragraph(text, roundi(points * 0.92), step, 0.0, HORIZONTAL_ALIGNMENT_CENTER)]
@@ -557,7 +557,7 @@ func _set_words(chapter: int, begin: int, end: int) -> Array:
 			row.faint = note
 			_pour_out(row)
 		_y += gap
-	if chapter == chapters.size() - 1 and end == words.size() and not _ends_itself(words):
+	if chapter == chapters.size() - 1 and end == words.size() and not entry.get("is_poem", false) and not _ends_itself(words):
 		if _y > BOTTOM - 150.0:
 			_new_page()
 		_heading("THE END", face, 38, 8.0, _y + 70.0)

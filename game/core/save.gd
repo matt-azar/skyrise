@@ -11,7 +11,8 @@ var data: Dictionary = {}
 
 
 func _ready() -> void:
-	directory = Args.value("save-dir", directory)
+	# Trying out the finale leaves the real game alone.
+	directory = Args.value("save-dir", "user://finale" if Args.has("finale") else directory)
 	reset()
 
 

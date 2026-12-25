@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from b8419e1e70c8bf54aec0478ad8163e1b as 5fd2c0565326165065bfa1e54dc37536
+
+[ext_resource type="Script" path="res://game/finale/finale_ground.gd" id="ext_1"]
+
+[node name="FinaleGround" type="StaticBody3D" unique_id=756872466]
+script = ExtResource("ext_1")

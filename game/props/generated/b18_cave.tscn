@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 18ccee02a16ea0e45351e80767b44270 as 7bc0cea9674de318abbc699ca54c6a65
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b18_cave.gd" id="ext_1"]
+
+[node name="B18Cave" type="StaticBody3D" unique_id=716543422]
+script = ExtResource("ext_1")
