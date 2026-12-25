@@ -24,10 +24,10 @@ func _ready() -> void:
 	var back := -size.z / 2.0 + 0.02
 	var weld := Office80Weld.new()
 	for side: float in [-1.0, 1.0]:
-		weld.box(Vector3(0.06, 1.5, 0.06), Vector3(side * 0.53, 1.75, back + 0.03), "#a88a5c r0.5")
-		weld.box(Vector3(1.12, 0.06, 0.06), Vector3(0, 1.75 + side * 0.75, back + 0.03), "#a88a5c r0.5")
-	weld.box(Vector3(0.022, 1.44, 0.03), Vector3(0, 1.75, back + 0.03), "#a88a5c r0.5")
-	weld.box(Vector3(1.0, 0.022, 0.03), Vector3(0, 1.75, back + 0.03), "#a88a5c r0.5")
+		weld.box(Vector3(0.06, 1.56, 0.06), Vector3(side * 0.53, 1.75, back + 0.03), "airport_pine_dark", Vector3.ZERO, 0.008)
+		weld.box(Vector3(1.18 if side < 0.0 else 1.12, 0.05, 0.1 if side < 0.0 else 0.06), Vector3(0, 1.75 + side * 0.75, back + 0.04), "airport_pine_dark", Vector3.ZERO, 0.008)
+	weld.box(Vector3(0.022, 1.44, 0.03), Vector3(0, 1.75, back + 0.03), "airport_pine_dark")
+	weld.box(Vector3(1.0, 0.022, 0.03), Vector3(0, 1.75, back + 0.03), "airport_pine_dark")
 	part(weld.done(), Vector3.ZERO)
 	var pane := part(QuadMesh.new(), Vector3(0, 1.75, back + 0.012))
 	(pane.mesh as QuadMesh).size = Vector2(1.02, 1.46)
@@ -36,9 +36,9 @@ func _ready() -> void:
 	pane.material_override = _glass
 	_light = lamp(Vector3(0, 1.75, back + 0.6), Color.WHITE, 0.6, 4.5)
 	var at := Vector3(0, 0.85, back + 0.03)
-	rounded(Vector3(0.34, 0.12, 0.03), 0.008, at, "#a88a5c r0.5")
+	rounded(Vector3(0.34, 0.12, 0.03), 0.008, at, "airport_pine_dark")
 	_dial = pivot(at + Vector3(0, 0, 0.02))
-	cylinder(0.035, 0.025, Vector3.ZERO, "#2a2320 r0.5", _dial).rotation.x = PI / 2.0
+	lathe([Vector2(0.036, -0.004), Vector2(0.036, 0.004), Vector2(0.03, 0.008), Vector2(0.026, 0.02), Vector2(0.022, 0.0235), Vector2(0, 0.024)], Vector3(0, 0, -0.012), "#2a2320 r0.5", _dial).rotation.x = PI / 2.0
 	box(Vector3(0.006, 0.03, 0.006), Vector3(0, 0.018, 0.013), "#efeadb", _dial)
 	handle("Change the window", Vector3(0.4, 0.2, 0.1), at + Vector3(0, 0, 0.03), func(_player: Player) -> void:
 		_was = SKIES[sky]

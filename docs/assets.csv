@@ -785,7 +785,8 @@ art/theater_decor/cards_bat_whispers.jpg,"Lobby cards with stills from The Bat W
 art/theater_decor/strip.jpg,"Twelve frames of The Bat Whispers (1930) on a light table, made by tools/theater/decor.py",https://archive.org/details/THEBATWHISPERSstanard35mmVersion,Roland West,"Public domain in the US since January 1, 2026 (published 1930, before 1931)"
 art/theater_decor/papers.jpg,"Usher rules, programs and tickets",Made by tools/theater/decor.py,Skyrise,Own work
 art/theater_decor/clock.jpg,Clock face,Made by tools/theater/decor.py,Skyrise,Own work
-art/textures/waiting_*/,"Vinyl tile, ceiling tile, laminate, carpet and light diffuser of the Bureau, drawn by tools/waiting/textures.py",Made for Skyrise,Skyrise,Own work
+art/textures/waiting_*/,"Vinyl tile, ceiling tile, laminate, carpet, painted plaster and light diffuser of the Bureau, drawn by tools/waiting/textures.py",Made for Skyrise,Skyrise,Own work
+art/models/waiting_*/,"Seats, counters, posts, telephones, cabinets, lost things and the other furniture of the Bureau, sculpted by tools/waiting/models/*.py",Made for Skyrise,Skyrise,Own work
 art/sounds/waiting_*.ogg,Sounds of the Bureau made by tools/audio/waiting.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_waiting_*.ogg,"Loops of the Bureau made by tools/audio/waiting.py, the hold music an original tune",Made for Skyrise,Skyrise,Own work
 art/mezzanine/globe.jpg,Globe map drawn from Natural Earth 1:110m land,https://www.naturalearthdata.com/,Natural Earth; drawn for Skyrise,Public domain
@@ -2153,9 +2154,28 @@ art/sounds/loop_deep_engine.ogg,"A beam engine, made by tools/audio/basement_dee
 art/sounds/loop_deep_pitch.ogg,"Pitch bubbling, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_deep_chamber.ogg,"The air of the last chamber, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
 art/textures/deep_rock/,rock_face,https://polyhaven.com/a/rock_face,Greg Zaal and Dario Barresi,CC0
-art/textures/yellow/*.webp,"Wallpaper, carpet, ceiling and stains drawn by tools/assets/yellow_textures.py",Made for Skyrise,Skyrise,Own work
+art/textures/yellow/*.webp,"Wallpaper, carpet, ceiling, stains and a rug drawn by tools/assets/yellow_textures.py",Made for Skyrise,Skyrise,Own work
+art/models/yellow_furniture/*.glb,Made by tools/yellow/models/furniture.py,Made for Skyrise,Skyrise,Own work
+art/models/yellow_walls/*.glb,Made by tools/yellow/models/walls.py,Made for Skyrise,Skyrise,Own work
+art/models/yellow_doors/*.glb,Made by tools/yellow/models/walls.py,Made for Skyrise,Skyrise,Own work
+art/models/yellow_ceiling/*.glb,Made by tools/yellow/models/walls.py,Made for Skyrise,Skyrise,Own work
+art/models/yellow_phone/*.glb,Made by tools/yellow/models/walls.py,Made for Skyrise,Skyrise,Own work
+art/models/yellow_desk/*.glb,Made by tools/yellow/models/desk.py,Made for Skyrise,Skyrise,Own work
+art/models/liminal_balloon/*.glb,Made by tools/yellow/models/balloon.py,Made for Skyrise,Skyrise,Own work
 art/sounds/yellow_*.ogg and loop_yellow_*.ogg,Sounds of the thirteenth floor made by tools/audio/yellow.py,Made for Skyrise,Skyrise,Own work
 art/textures/airport/,"Carpet, terrazzo, wall panels, board letters, signs and posters, drawn by tools/airport/art.py",Made for Skyrise,Skyrise,Own work
+art/textures/airport/ (grains),"Vinyl, laminate, cardboard, brushed metal and studded rubber, made by tools/airport/textures.py",Made for Skyrise,Skyrise,Own work
+art/textures/airport/oak.jpg,"oak_veneer_01 with most of its color taken out, by tools/airport/textures.py",https://polyhaven.com/a/oak_veneer_01,Jenelle van Heerden,CC0
+art/models/airport_seats/,"Rows of linked airport seats, made by tools/airport/models/seats.py",Made for Skyrise,Skyrise,Own work
+art/models/airport_cases/,"Ten pieces of luggage, made by tools/airport/models/cases.py",Made for Skyrise,Skyrise,Own work
+art/models/airport_contents/,"What is in the suitcases, made by tools/airport/models/contents.py",Made for Skyrise,Skyrise,Own work
+art/models/airport_desks/,"Counters, desks, a terminal and a microphone, made by tools/airport/models/desks.py",Made for Skyrise,Skyrise,Own work
+art/models/airport_walkway/,"A moving walkway, made by tools/airport/models/moving.py",Made for Skyrise,Skyrise,Own work
+art/models/airport_carousel/,"A baggage carousel, made by tools/airport/models/moving.py",Made for Skyrise,Skyrise,Own work
+art/models/airport_security/,"An X-ray machine, a metal detector and a rope, made by tools/airport/models/security.py",Made for Skyrise,Skyrise,Own work
+art/models/airport_phones/,"A pay phone, its hood and a courtesy phone, made by tools/airport/models/machines.py",Made for Skyrise,Skyrise,Own work
+art/models/airport_machines/,"A vending machine, drinking fountains, a bin, an ashtray and a viewer, made by tools/airport/models/machines.py",Made for Skyrise,Skyrise,Own work
+art/models/airport_rooms/,"Columns, doors, a jet bridge, shelves, lockers and furniture, made by tools/airport/models/rooms.py",Made for Skyrise,Skyrise,Own work
 art/sounds/airport_bite.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
 art/sounds/airport_button.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
 art/sounds/airport_buzzer.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
@@ -2247,6 +2267,14 @@ art/sounds/school_triangle.ogg,Made by tools/audio/school.py,Made for Skyrise,Sk
 art/sounds/school_volcano.ogg,Made by tools/audio/school.py,Made for Skyrise,Skyrise,Own work
 art/sounds/school_wood_drawer.ogg,Made by tools/audio/school.py,Made for Skyrise,Skyrise,Own work
 art/sounds/school_xylophone.ogg,Made by tools/audio/school.py,Made for Skyrise,Skyrise,Own work
+art/models/school_desks/*.glb,Made by tools/school/models/desks.py,Made for Skyrise,Skyrise,Own work
+art/models/school_doors/*.glb,Made by tools/school/models/doors.py,Made for Skyrise,Skyrise,Own work
+art/models/school_furniture/*.glb,Made by tools/school/models/furniture.py,Made for Skyrise,Skyrise,Own work
+art/models/school_lockers/*.glb,Made by tools/school/models/lockers.py,Made for Skyrise,Skyrise,Own work
+art/models/school_machines/*.glb,Made by tools/school/models/machines.py,Made for Skyrise,Skyrise,Own work
+art/models/school_things/*.glb,Made by tools/school/models/things.py,Made for Skyrise,Skyrise,Own work
+art/models/school_walls/*.glb,Made by tools/school/models/walls.py,Made for Skyrise,Skyrise,Own work
+art/textures/school_slate/,Drawn by tools/school/slate.py,Made for Skyrise,Skyrise,Own work
 art/textures/school_floor/,Drawn by tools/school/textures.py,Made for Skyrise,Skyrise,Own work
 art/textures/school_floor_room/,Drawn by tools/school/textures.py,Made for Skyrise,Skyrise,Own work
 art/textures/school_wall/,Drawn by tools/school/textures.py,Made for Skyrise,Skyrise,Own work
@@ -2271,7 +2299,59 @@ art/pictures/school/signs.webp,Drawn by tools/school/pictures.py,Made for Skyris
 art/pictures/school/slides.webp,Drawn by tools/school/pictures.py,Made for Skyrise,Skyrise,Own work
 art/textures/reststop_asphalt/,Asphalt012,https://ambientcg.com/view?id=Asphalt012,Lennart Demes,CC0
 art/textures/reststop_grass/,Ground037,https://ambientcg.com/view?id=Ground037,Lennart Demes,CC0
+art/textures/reststop/,Drawn by tools/reststop/art.py and labels.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_car/,Made by tools/reststop/models/car.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_pump/,Made by tools/reststop/models/pump.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_nozzle/,Made by tools/reststop/models/pump.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_canopy/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_neon/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_lamp_post/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_booth/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_payphone/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_mailbox/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_picnic_table/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_guardrail/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_wheel_stop/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_post/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_planter/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_bollard/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_counter/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_coffee_counter/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_till/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_cctv/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_shelf/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_cooler/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_coffee/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_cup/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_roller/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_postcards/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_ledge/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_ice/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_vending/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_can_dusk/,Made by tools/reststop/models/goods.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_can_aqua/,Made by tools/reststop/models/goods.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_can_marker/,Made by tools/reststop/models/goods.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_can_plain/,Made by tools/reststop/models/goods.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_chips/,Made by tools/reststop/models/goods.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_nuts/,Made by tools/reststop/models/goods.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_pie/,Made by tools/reststop/models/goods.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_gum/,Made by tools/reststop/models/goods.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_dog/,Made by tools/reststop/models/goods.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_sausage/,Made by tools/reststop/models/goods.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_pool/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_ring/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_lounger/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_lawn_chair/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_fence/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_telescope/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_vista_frame/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_string_lights/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_vent/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_antenna/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_parapet/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
 art/textures/reststop/,Drawn by tools/reststop/art.py,Made for Skyrise,Skyrise,Own work
+art/textures/reststop_laundry/,Drawn by tools/reststop/laundry_art.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_laundry/*.glb,"Coin washer, dryer, clothes, folding table, bench and light, made by tools/reststop/models/laundry.py and clothes.py",Made for Skyrise,Skyrise,Own work
 art/sounds/*reststop_*.ogg,Made by tools/audio/reststop.py,Made for Skyrise,Skyrise,Own work
 art/textures/suburb_turf/,Grass001,https://ambientcg.com/view?id=Grass001,Lennart Demes,CC0
 art/textures/suburb_shingle/,"RoofingTiles014A, made grey",https://ambientcg.com/view?id=RoofingTiles014A,Lennart Demes,CC0
@@ -5607,6 +5687,77 @@ art/sounds/loop_finale_paradiso.ogg,Made by tools/audio/finale.py,Made for Skyri
 art/sounds/loop_finale_purgatorio.ogg,Made by tools/audio/finale.py,Made for Skyrise,Skyrise,Own work
 data/finale/poem.json,"The Divine Comedy, translated by Henry Wadsworth Longfellow (1867)",https://www.gutenberg.org/ebooks/1001,Dante Alighieri,Public domain
 data/finale/poem_book.json.gz,"The same poem set as a book by tools/finale/poem_book.py",https://www.gutenberg.org/ebooks/1001,Dante Alighieri,Public domain
+art/textures/reststop_stucco/,white_stucco_02,https://polyhaven.com/a/white_stucco_02,Dimitrios Savva,CC0
+art/textures/reststop_plaster/,white_stucco,https://polyhaven.com/a/white_stucco,Amal Kumar,CC0
+art/textures/reststop_walnut/,walnut_veneer,https://polyhaven.com/a/walnut_veneer,Jenelle van Heerden,CC0
+art/textures/reststop_jacquard/,quatrefoil_jacquard_fabric,https://polyhaven.com/a/quatrefoil_jacquard_fabric,colormass and Rico Cilliers,CC0
+art/textures/reststop_block/,"Painted concrete block, made by tools/reststop/textures.py",Made for Skyrise,Skyrise,Own work
+art/textures/reststop_tile/,"Glazed wall tile, made by tools/reststop/textures.py",Made for Skyrise,Skyrise,Own work
+art/textures/reststop_coir/,"Coir matting, made by tools/reststop/textures.py",Made for Skyrise,Skyrise,Own work
+art/textures/reststop_pile/,"Upholstery cloth, made by tools/reststop/textures.py",Made for Skyrise,Skyrise,Own work
+art/textures/reststop_paneling/,"Wall paneling, cut from walnut_veneer by tools/reststop/textures.py",https://polyhaven.com/a/walnut_veneer,Jenelle van Heerden and Skyrise,CC0
+art/textures/reststop/dusk.jpg,Made by tools/reststop/art.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_air/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_bath/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_bed/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_bed_slept/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_bucket/,Made by tools/reststop/models/office.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_chair/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_desk/,Made by tools/reststop/models/office.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_doors/,Made by tools/reststop/models/doors.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_drapes/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_dresser/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_fittings/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_front/,Made by tools/reststop/models/doors.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_key/,Made by tools/reststop/models/office.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_key_board/,Made by tools/reststop/models/office.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_lamp/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_mat/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_mirror/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_picture/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_pigeonholes/,Made by tools/reststop/models/office.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_plant/,Made by tools/reststop/models/office.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_register/,Made by tools/reststop/models/office.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_sofa/,Made by tools/reststop/models/office.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_staff_door/,Made by tools/reststop/models/doors.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_stand/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_switches/,Made by tools/reststop/models/office.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_table/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_tv/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_wall_lamp/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/suburb_bathroom/bathroom.glb,"A toilet, basin, bath, linen closet, medicine cabinet and faucets, made by tools/suburb/models/bathroom.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_bathroom/telephone.glb,"A wall telephone, made by tools/suburb/models/bathroom.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_doors/casing.glb,"Door casings, made by tools/suburb/models/doors.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_doors/front.glb,"A front door and a doorbell, made by tools/suburb/models/doors.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_doors/room.glb,"A room door, made by tools/suburb/models/doors.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_furniture/beds.glb,"Two beds, made by tools/suburb/models/furniture.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_furniture/chests.glb,"Chests of drawers, made by tools/suburb/models/furniture.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_furniture/seats.glb,"A sofa, an armchair and a chair, made by tools/suburb/models/furniture.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_furniture/small.glb,"A television, a picture, a rug and light fittings, made by tools/suburb/models/furniture.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_furniture/tables.glb,"Tables, made by tools/suburb/models/furniture.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_furniture/wardrobe.glb,"A wardrobe with clothes, made by tools/suburb/models/furniture.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_kitchen/fronts.glb,"Cupboard doors, made by tools/suburb/models/kitchen.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_kitchen/kitchen.glb,"A kitchen counter, stove and refrigerator, made by tools/suburb/models/kitchen.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_kitchen/things.glb,"Things on a kitchen counter, made by tools/suburb/models/kitchen.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_outside/fences.glb,"Fences and sandbags, made by tools/suburb/models/outside.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_outside/garage.glb,"A garage door, made by tools/suburb/models/outside.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_outside/shell.glb,"A house's porch, gutters and trim, made by tools/suburb/models/outside.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_outside/windows.glb,"Windows and shutters, made by tools/suburb/models/outside.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_street/lantern.glb,"Street lamps, made by tools/suburb/models/street.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_street/lawn.glb,"A clothesline, a sprinkler, a lemonade stand and a sawhorse, made by tools/suburb/models/street.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_street/lemonade.glb,"A pitcher, a jar and a paper cup, made by tools/suburb/models/street.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_street/mailbox.glb,"A mailbox, made by tools/suburb/models/street.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_street/mower.glb,"A lawn mower, made by tools/suburb/models/street.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_street/signs.glb,"Sign boards, made by tools/suburb/models/street.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_street/tree.glb,"A tree's trunk, made by tools/suburb/models/street.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_street/tricycle.glb,"A tricycle, made by tools/suburb/models/street.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_street/yard.glb,"Swings and a doghouse, made by tools/suburb/models/street.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_things/bench.glb,"A workbench and what is in its drawers, made by tools/suburb/models/things.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_things/boxes.glb,"Moving boxes and an alarm clock, made by tools/suburb/models/things.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_things/desk.glb,"A tape recorder and a radio, made by tools/suburb/models/things.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_things/dinner.glb,"A dinner for four, made by tools/suburb/models/things.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_things/model.glb,"A model of the street, made by tools/suburb/models/things.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_things/sky.glb,"A switch desk and a truck on a rail, made by tools/suburb/models/things.py",Made for Skyrise,Skyrise,Own work
 art/models/rome_pots/#jug_round,"Bilha Romana, Roman jug",https://sketchfab.com/3d-models/02bf25719a3848e2b04d87f16ad94012,"Morbase, Museu Virtual",CC0
 art/models/rome_pots/#pot_cooking,"Pote Romano, Roman pot",https://sketchfab.com/3d-models/a0ffb6b3da0648bc928361e8deec3093,"Morbase, Museu Virtual",CC0
 art/models/rome_pots/#lamp,"Lucerna Romana, Roman oil lamp",https://sketchfab.com/3d-models/3803580c3f6f41f4bba4dc3da63a8534,"Morbase, Museu Virtual",CC0
@@ -5904,6 +6055,21 @@ art/sounds/loop_b10_wind.ogg,"Wind in stone trees, made by tools/audio/finale_b1
 art/sounds/loop_b10_sighs.ogg,"Sighs of a crowd, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_b10_company.ogg,"A soft chord of open fifths, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/b10_*.glb,"The land, castle and boat of B10, carved by tools/finale/land/b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_p84_dust.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_p84_flame.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_adrian.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_catch.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_coin.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_crumble.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_gloria.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_gold.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_keys.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_out.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_pour.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_quake.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_rise.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/p84*.glb,The terrace of 84. Made by tools/finale/land/p84.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/p84_things.glb,"Reliefs, plants and small things of 84 by tools/finale/p84_things.py. The people in them are from the base mesh of MakeHuman",https://github.com/makehumancommunity/makehuman,MakeHuman Team and Skyrise,CC0
 art/textures/purgatorio_air/,Waves and clouds drawn by tools/finale/purgatorio_air.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_finale_p80_wash.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_finale_p80_air.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work

@@ -5,6 +5,7 @@ extends Node3D
 
 const WIDE := 3.4
 const HIGH := 2.55
+const REST := Vector3(0, 0.727, -2.475) # Of the telephone's handset.
 
 var kind := ""
 var is_awake := false
@@ -62,6 +63,41 @@ func _paint(id: String) -> StandardMaterial3D:
 	return _paints[id]
 
 
+## A wall in this color, on the Bureau's plaster.
+func _plaster(id: String) -> String:
+	if not _paints.has(id):
+		_paint("waiting_plaster")
+		var made := _paints["waiting_plaster"].duplicate() as StandardMaterial3D
+		made.albedo_color = Color(id.get_slice(" ", 0)) * 1.06
+		made.emission = made.albedo_color
+		_paints[id] = made
+	return id
+
+
+## One of the Bureau's models, in light from this room's lamp alone.
+func _model(file: String, node: String, at: Vector3, parent: Node3D = null) -> MeshInstance3D:
+	var made := _prop.part(WaitingKit.model(file, node), at, parent if parent != null else _prop)
+	made.visibility_range_end = 0.0
+	for surface: int in made.mesh.get_surface_count():
+		var finish := made.mesh.surface_get_material(surface) as StandardMaterial3D
+		var id := "model " + finish.resource_name
+		if finish.resource_name == "waiting_laminate":
+			_paint(finish.resource_name)
+			id = finish.resource_name
+		elif not _paints.has(id):
+			var own := finish.duplicate() as StandardMaterial3D
+			own.disable_ambient_light = true
+			own.metallic_specular = 0.1
+			own.metallic *= 0.35 # There is nothing here for metal to mirror.
+			own.emission_enabled = true
+			own.emission = Color(0.34, 0.27, 0.2)
+			own.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
+			own.emission_energy_multiplier = 0.13
+			_paints[id] = own
+		made.set_surface_override_material(surface, _paints[id])
+	return made
+
+
 func _box(size: Vector3, at: Vector3, paint: String, parent: Node3D = null) -> MeshInstance3D:
 	var node := _prop.box(size, at, "#ffffff", parent if parent != null else _prop)
 	node.material_override = _paint(paint)
@@ -70,7 +106,8 @@ func _box(size: Vector3, at: Vector3, paint: String, parent: Node3D = null) -> M
 
 
 ## Walls, floor and ceiling for a room this deep. `window` leaves a hole in the end.
-func _shell(deep: float, wall: String, ground: String, window := false) -> void:
+func _shell(deep: float, paint: String, ground: String, window := false) -> void:
+	var wall := _plaster(paint)
 	_box(Vector3(WIDE, 0.01, deep), Vector3(0, 0.0, -deep / 2.0), ground)
 	_box(Vector3(WIDE, 0.02, deep), Vector3(0, HIGH, -deep / 2.0), "#d8d0bc r0.95")
 	for side: float in [-1.0, 1.0]:
@@ -107,7 +144,7 @@ func _build_chair() -> void:
 	_shell(7.2, "#aeb6a4 r0.95", "waiting_carpet", true)
 	_light(Vector3(0, 2.2, -2.2), Color("ffe0b0"), 0.35, 5.0)
 	var shell := MeshInstance3D.new()
-	shell.mesh = (load("res://game/props/waiting/chairs.gd") as GDScript).call(&"shell")
+	shell.mesh = WaitingKit.model("seats/shell", "shell")
 	var orange := _paint("#c9743a r0.45").duplicate() as StandardMaterial3D
 	orange.cull_mode = BaseMaterial3D.CULL_DISABLED
 	orange.emission_energy_multiplier = 0.25
@@ -115,9 +152,7 @@ func _build_chair() -> void:
 	shell.position = Vector3(0, 0, -5.5)
 	shell.rotation.y = PI
 	_prop.add_child(shell)
-	for x: float in [-0.18, 0.18]:
-		for z: float in [-0.16, 0.16]:
-			_box(Vector3(0.022, 0.42, 0.022), Vector3(x, 0.21, -5.5 + z), "#5b574f r0.45")
+	_model("rooms/legs", "rooms_legs", Vector3(0, 0, -5.5)).rotation.y = PI
 	Blocks.add_shape(_prop, "Chair", Vector3(0.5, 0.45, 0.46), Vector3(0, 0.22, -5.5))
 	_seat(Vector3(0, 0.45, -5.52), PI, Vector3(0.56, 0.95, 0.58))
 
@@ -137,10 +172,7 @@ func _build_model() -> void:
 	_shell(4.6, "#c4b48e r0.95", "waiting_tile")
 	_light(Vector3(0, 2.1, -2.3), Color("fff0d0"), 0.85, 4.2)
 	var stand := _prop.pivot(Vector3(0, 0, -2.5))
-	_box(Vector3(1.8, 0.05, 0.86), Vector3(0, TABLE - 0.025, 0), "waiting_laminate", stand)
-	for x: float in [-0.8, 0.8]:
-		for z: float in [-0.35, 0.35]:
-			_box(Vector3(0.05, TABLE - 0.05, 0.05), Vector3(x, (TABLE - 0.05) / 2.0, z), "#5a3a22 r0.5", stand)
+	_model("rooms/model", "rooms_model", Vector3.ZERO, stand)
 	Blocks.add_shape(_prop, "Table", Vector3(1.8, TABLE, 0.86), Vector3(0, TABLE / 2.0, -2.5))
 	_box(Vector3(1.6, 0.012, 0.632), _on_table(0, 2.7) - Vector3(0, 0.006, 0), "#c9bb9c r0.5", stand)
 	var high := 2.6 * SCALE
@@ -204,22 +236,15 @@ func _process(_delta: float) -> void:
 func _build_telephone() -> void:
 	_shell(3.4, "#b9a98a r0.95", "waiting_carpet")
 	_light(Vector3(0, 1.75, -2.2), Color("ffc88a"), 0.7, 3.4)
-	_box(Vector3(0.55, 0.04, 0.45), Vector3(0, 0.6, -2.4), "waiting_laminate")
-	for x: float in [-0.23, 0.23]:
-		for z: float in [-0.18, 0.18]:
-			_box(Vector3(0.03, 0.58, 0.03), Vector3(x, 0.29, -2.4 + z), "#5b574f r0.45")
+	_model("rooms/table", "rooms_table", Vector3(0, 0, -2.4))
 	Blocks.add_shape(_prop, "Table", Vector3(0.55, 0.62, 0.45), Vector3(0, 0.31, -2.4))
-	_box(Vector3(0.18, 0.07, 0.2), Vector3(0, 0.655, -2.4), "#c9743a r0.35")
-	for i: int in 12:
-		_box(Vector3(0.024, 0.01, 0.022), Vector3((i % 3 - 1) * 0.034, 0.694, -2.37 + (i / 3 - 1) * 0.03), "#efe7d0 r0.4")
-	_phone = _prop.pivot(Vector3(0, 0.72, -2.48))
-	_box(Vector3(0.22, 0.03, 0.035), Vector3(0, 0.02, 0), "#c9743a r0.35", _phone)
-	for x: float in [-0.09, 0.09]:
-		_box(Vector3(0.05, 0.035, 0.05), Vector3(x, 0.0, 0), "#c9743a r0.35", _phone)
+	_model("phone/desk", "phone_desk", Vector3(0, 0.624, -2.4))
+	_phone = _prop.pivot(REST)
+	_model("phone/desk_handset", "phone_desk_handset", Vector3.ZERO, _phone)
 	var voice := Voice.add_to(_prop, Vector3(0, 0.8, -2.3), -2.0)
 	voice.said.connect(func(_id: String) -> void:
 		_prop.sound("phone_hang", Vector3(0, 0.7, -2.4), -10.0)
-		create_tween().tween_property(_phone, "transform", Transform3D(Basis.IDENTITY, Vector3(0, 0.72, -2.48)), 0.4))
+		create_tween().tween_property(_phone, "transform", Transform3D(Basis.IDENTITY, REST), 0.4))
 	_prop.handle("Pick up the telephone", Vector3(0.3, 0.25, 0.3), Vector3(0, 0.72, -2.4), func(_player: Player) -> void:
 		if voice.is_speaking():
 			return
@@ -227,7 +252,7 @@ func _build_telephone() -> void:
 		create_tween().tween_property(_phone, "transform", Transform3D(Basis.from_euler(Vector3(0.4, 0.3, 0.9)), Vector3(-0.08, 1.05, -2.15)), 0.4).set_trans(Tween.TRANS_SINE)
 		if _was_answered:
 			Captions.say(self, "(There is no dial tone.)")
-			create_tween().tween_property(_phone, "transform", Transform3D(Basis.IDENTITY, Vector3(0, 0.72, -2.48)), 0.4).set_delay(2.0)
+			create_tween().tween_property(_phone, "transform", Transform3D(Basis.IDENTITY, REST), 0.4).set_delay(2.0)
 		else:
 			_was_answered = true
 			voice.speak("waiting/room_phone"))
@@ -239,14 +264,12 @@ func _build_telephone() -> void:
 func _build_stars() -> void:
 	_shell(3.6, "#5f7a86 r0.95", "waiting_carpet")
 	_light(Vector3(-1.1, 1.3, -2.9), Color("ffc27a"), 0.75, 4.0)
-	_box(Vector3(0.75, 0.3, 1.95), Vector3(1.2, 0.2, -2.45), "#7a5636 r0.6")
-	_box(Vector3(0.72, 0.13, 1.9), Vector3(1.2, 0.41, -2.45), "#c9c0a4 r0.95")
-	_box(Vector3(0.73, 0.03, 1.2), Vector3(1.2, 0.485, -2.1), "#b5562a r0.95")
-	_box(Vector3(0.5, 0.1, 0.32), Vector3(1.2, 0.52, -3.2), "#efe9da r0.95")
+	_model("rooms/bed", "rooms_bed", Vector3(1.2, 0, -2.45))
 	Blocks.add_shape(_prop, "Bed", Vector3(0.75, 0.5, 1.95), Vector3(1.2, 0.25, -2.45))
-	_box(Vector3(0.4, 0.5, 0.35), Vector3(-1.2, 0.25, -3.2), "waiting_laminate")
-	var shade := _box(Vector3(0.16, 0.18, 0.16), Vector3(-1.2, 0.78, -3.2), "#f0a45c r0.7 g1.2")
-	_box(Vector3(0.02, 0.2, 0.02), Vector3(-1.2, 0.6, -3.2), "#5b574f r0.4")
+	_model("rooms/night", "rooms_night", Vector3(-1.2, 0, -3.2))
+	_model("lamp", "foot", Vector3(-1.2, 0.5, -3.2)).rotation.y = PI / 2.0
+	var shade := _model("lamp/shade", "shade", Vector3(-1.2, 0.5, -3.2))
+	shade.material_override = _paint("#f0a45c r0.7 g1.2")
 	var seat := _seat(Vector3(1.05, 0.5, -2.3), -PI / 2.0, Vector3(0.75, 0.75, 1.9))
 	seat.prompt = "Lie down"
 	seat.used.connect(func(player: Player) -> void:

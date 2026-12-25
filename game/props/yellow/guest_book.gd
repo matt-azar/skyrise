@@ -1,7 +1,6 @@
 extends YellowProp
 ## The guest book from the open house. The player can sign in.
 
-const PAGE := Vector2(0.42, 0.28)
 const BEFORE: Array[Array] = [
 	["J. Marsh, leasing", "9:45", "5:00"], ["Mr. & Mrs. Oakes", "10:15", "10:40"], ["P. Lund, telephone co.", "11:00", "11:40"],
 	["Dr. Pruitt", "1:10", "1:35"], ["Ivy", "2:05", "2:20"], ["K. Adler, survey", "3:00", "4:50"],
@@ -21,14 +20,10 @@ func _ready() -> void:
 	_sheet.size = Vector2i(1050, 700)
 	_sheet.disable_3d = true
 	add_child(_sheet)
-	box(Vector3(0.45, 0.014, 0.31), Vector3(0, 0.007, 0), "#5a2a20 r0.6")
-	box(Vector3(0.425, 0.018, 0.288), Vector3(0, 0.021, 0), "#e6dcc0 r0.95")
+	piece("desk/book")
 	_ink = YellowLook.paint(Color.WHITE, 0.0, 0.08, _sheet.get_texture())
-	var quad := PlaneMesh.new()
-	quad.size = PAGE
-	quad.material = _ink
-	part(quad, Vector3(0, 0.0308, 0))
-	cylinder(0.004, 0.15, Vector3(0.25, 0.005, 0.02), "#1c2a48 r0.3").rotation = Vector3(PI / 2.0, 0.3, 0)
+	piece("desk/page").material_override = _ink
+	piece("desk/pen", Vector3(0.25, 0.0053, 0.02)).rotation.y = 0.3
 	_station = station("Sign the guest book", "[E]  Sign      [Esc]  Step away", Vector3(0.46, 0.08, 0.32), Vector3(0, 0.02, 0),
 			Vector3(0, 0.46, 0.15), Vector3(0, 0.03, 0.0))
 	_station.pressed.connect(func(event: InputEvent) -> void:

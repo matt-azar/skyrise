@@ -283,9 +283,7 @@ func _hold(which: StringName) -> void:
 
 
 func _enter() -> void:
-	await start_game()
-	await game.floors.load_floor(LEVEL)
-	game.elevator.place_at(LEVEL)
+	await start_on(LEVEL)
 	await settle()
 
 

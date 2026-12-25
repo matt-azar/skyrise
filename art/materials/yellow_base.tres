@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Shader" path="res://game/props/yellow/thing.gdshader" id="1"]
+[ext_resource type="Shader" path="res://game/props/yellow/base.gdshader" id="1"]
 [ext_resource type="Texture2D" path="res://art/textures/yellow/stains.webp" id="2"]
 
 [resource]
@@ -8,6 +8,3 @@ resource_name = "yellow_base"
 shader = ExtResource("1")
 shader_parameter/stains = ExtResource("2")
 shader_parameter/color = Color(0.290, 0.227, 0.149, 1)
-shader_parameter/gloss = 0.12
-shader_parameter/grain = 0
-shader_parameter/dirt = 0.3

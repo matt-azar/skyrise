@@ -3,6 +3,24 @@ extends Prop
 ## Base for the props of the thirteenth floor.
 
 
+static var _shapes: Dictionary[String, Mesh] = {}
+
+
+## A part of one of this floor's models, such as "furniture/chair". See tools/yellow/models/.
+static func shape(id: String) -> Mesh:
+	if not _shapes.has(id):
+		var file := id.get_slice("/", 0)
+		var whole := (load("res://art/models/yellow_%s/%s.glb" % [file, file]) as PackedScene).instantiate()
+		for node: Node in whole.find_children("*", "MeshInstance3D", true, false):
+			_shapes["%s/%s" % [file, node.name]] = (node as MeshInstance3D).mesh
+		whole.free()
+	return _shapes[id]
+
+
+func piece(id: String, at := Vector3.ZERO, parent: Node3D = self) -> MeshInstance3D:
+	return part(shape(id), at, parent)
+
+
 func yellow() -> Yellow:
 	return Yellow.of(self)
 

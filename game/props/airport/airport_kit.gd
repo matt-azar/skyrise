@@ -9,8 +9,40 @@ const YELLOW := "#f4b80c r0.5"
 const SHEETS := "res://data/airport/sheets.json"
 const PICTURES := "res://art/textures/airport/"
 
+const MODELS := "res://art/models/airport_"
+
 static var _sheets: Dictionary = {}
+static var _meshes: Dictionary[String, Mesh] = {}
+static var _tinted: Dictionary[String, StandardMaterial3D] = {}
 static var _glowing: Dictionary[String, ShaderMaterial] = {}
+
+
+## One part of a model made by tools/airport/models, such as mesh("phones/phones", "pay").
+static func mesh(file: String, node: String) -> Mesh:
+	var key := file + ":" + node
+	if not _meshes.has(key):
+		var scene := (load(MODELS + file + ".glb") as PackedScene).instantiate()
+		var found := scene.find_child(node, true, false) as MeshInstance3D
+		if found == null:
+			push_error("%s has no %s" % [file, node])
+			scene.free()
+			return null
+		_meshes[key] = found.mesh
+		scene.free()
+	return _meshes[key]
+
+
+## Gives the white parts of a model, those of one material, a color.
+static func tint(node: MeshInstance3D, material: String, color: Color) -> void:
+	for surface: int in node.mesh.get_surface_count():
+		var old := node.mesh.surface_get_material(surface) as StandardMaterial3D
+		if old == null or old.resource_name != material:
+			continue
+		var key := material + color.to_html()
+		if not _tinted.has(key):
+			_tinted[key] = old.duplicate() as StandardMaterial3D
+			_tinted[key].albedo_color = color
+		node.set_surface_override_material(surface, _tinted[key])
 
 
 ## The player, or null in a scene without one.

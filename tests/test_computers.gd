@@ -254,9 +254,7 @@ func test_every_program_opens_for_everybody() -> void:
 
 
 func _start_upstairs() -> void:
-	await start_game()
-	await game.floors.load_floor(30)
-	game.elevator.place_at(30)
+	await start_on(30)
 
 
 func _computer(prop: String) -> ScreenStation:

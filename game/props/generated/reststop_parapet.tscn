@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from b8407e08a9a8f59b6d61cd6f40902856 as b5ce496981893d1daf2b9a2a7692f96a
+
+[ext_resource type="PackedScene" path="res://art/models/reststop_parapet/parapet.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(2, 0.46, 0.27)
+
+[node name="ReststopParapet" type="StaticBody3D" unique_id=330015493]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
+shape = SubResource("box_1")
+
+[node name="Parapet1" parent="." unique_id=1658242464 instance=ExtResource("ext_1")]

@@ -13,10 +13,7 @@ var _last := ""
 
 func _ready() -> void:
 	remember()
-	for side: float in [-1.0, 1.0]:
-		box(Vector3(0.035, SIZE.y + 0.13, 0.028), Vector3(side * (SIZE.x / 2.0 + 0.05), 0, 0.014), "yellow_oak")
-		box(Vector3(SIZE.x + 0.135, 0.035, 0.028), Vector3(0, side * (SIZE.y / 2.0 + 0.05), 0.014), "yellow_oak")
-	box(Vector3(SIZE.x + 0.08, SIZE.y + 0.08, 0.01), Vector3(0, 0, 0.005), "#ece4c8 r0.9")
+	piece("walls/frame")
 	_film = SubViewport.new()
 	_film.size = SHOT
 	_film.msaa_3d = Viewport.MSAA_2X

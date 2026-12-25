@@ -151,9 +151,7 @@ func test_diner_signs_neon_is_all_there() -> void:
 
 
 func _enter() -> void:
-	await start_game()
-	await game.floors.load_floor(LEVEL)
-	game.elevator.place_at(LEVEL)
+	await start_on(LEVEL)
 	game.player.place(Vector3(0, _ground() + 0.05, 4.0), 0.0, 0.0)
 	await settle()
 

@@ -3,8 +3,7 @@ extends TestSuite
 
 
 func test_haunted_trade_service() -> void:
-	await start_game()
-	await game.floors.load_floor(66)
+	await start_on(66)
 	await physics_frames(3)
 	var house := HauntedHouse.of(game.floors.floor_root)
 	var bier := _prop("TradeBier") as HauntedJosiahsCoffin
@@ -187,8 +186,7 @@ func _stand_by(id: String, spot: Vector3) -> void:
 
 
 func _go_to(id: String, spot: Vector3) -> Node3D:
-	await start_game()
-	await game.floors.load_floor(66)
+	await start_on(66)
 	_stand_by(id, spot)
 	await physics_frames(3)
 	return _prop(id)

@@ -14,8 +14,7 @@ func _ready() -> void:
 	remember()
 	set_process(false)
 	_arm = pivot(Vector3(0, 0.05, 0.052))
-	box(Vector3(0.004, 0.16, 0.002), Vector3(0, 0.08, 0), SchoolKit.CHROME, _arm)
-	box(Vector3(0.02, 0.018, 0.006), Vector3(0, 0.11, 0), "#b08a3c r0.3 m1", _arm)
+	part(SchoolKit.shape("machines/machines", "MetronomeArm"), Vector3.ZERO, _arm)
 	_handle = handle("Start the metronome", Vector3(0.14, 0.24, 0.14), Vector3(0, 0.12, 0), func(_player: Player) -> void: run(not running))
 
 

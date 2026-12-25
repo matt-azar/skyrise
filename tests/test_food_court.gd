@@ -90,8 +90,7 @@ func test_table_57_eats() -> void:
 
 
 func _arrive() -> void:
-	await start_game()
-	await ride_to(14)
+	await start_on(14)
 
 
 func _prop(id: String) -> Prop:

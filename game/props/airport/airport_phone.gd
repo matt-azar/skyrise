@@ -29,29 +29,11 @@ var _player: Player
 
 
 func _ready() -> void:
-	var weld := Office80Weld.new()
-	var shell := "#1d1e20 r0.35" if pay else "#efece2 r0.35"
-	if pay:
-		weld.box(Vector3(0.24, 0.5, 0.1), Vector3(0, 0.02, 0.05), AirportKit.STEEL, Vector3.ZERO, 0.012)
-		weld.box(Vector3(0.2, 0.17, 0.006), Vector3(0, 0.12, 0.102), "#15171a r0.4")
-		weld.box(Vector3(0.05, 0.004, 0.005), Vector3(0.05, 0.215, 0.103), "#060606")
-		weld.box(Vector3(0.07, 0.05, 0.01), Vector3(0.05, -0.17, 0.102), "#15171a r0.4", Vector3.ZERO, 0.004)
-		for i: int in 12:
-			weld.box(Vector3(0.017, 0.017, 0.008), Vector3(0.022 + (i % 3) * 0.024, 0.055 - (i / 3) * 0.024, 0.104), "#c9ccca r0.3", Vector3.ZERO, 0.003)
-	else:
-		weld.box(Vector3(0.21, 0.27, 0.06), Vector3(0, 0, 0.03), shell, Vector3.ZERO, 0.014)
-		weld.box(Vector3(0.09, 0.05, 0.004), Vector3(0.05, -0.07, 0.061), "#ddd8c8 r0.5")
-	for end: float in [-1.0, 1.0]: # The hook and the rest.
-		weld.box(Vector3(0.06, 0.018, 0.03), Vector3(HANG.x, end * 0.066, HANG.z + (0.02 if pay else -0.005)), shell, Vector3.ZERO, 0.006)
-	part(weld.done(), Vector3.ZERO)
-	var plate := words("TELEPHONE" if pay else "COURTESY\nPHONE", 0.026 if pay else 0.02, Vector3(0.0, 0.13, 0.1055) if pay else Vector3(0.05, 0.07, 0.0615), Color("f4b80c") if pay else Color("3a3d40"), "sign")
+	part(AirportKit.mesh("phones/phones", "pay" if pay else "courtesy"), Vector3.ZERO)
+	var plate := words("TELEPHONE" if pay else "COURTESY\nPHONE", 0.019 if pay else 0.017, Vector3(-0.05, 0.178, 0.1037) if pay else Vector3(0.05, 0.085, 0.0525), Color("f4b80c") if pay else Color("3a3d40"), "sign")
 	plate.visibility_range_end = 7.0
 	_handset = pivot(_hook())
-	var set_weld := Office80Weld.new()
-	set_weld.box(Vector3(0.042, 0.2, 0.026), Vector3(0, 0, 0.018), shell, Vector3.ZERO, 0.011)
-	for end: float in [-1.0, 1.0]:
-		set_weld.cylinder(0.027, 0.03, Vector3(0, end * 0.082, 0.004), shell, Vector3(90, 0, 0))
-	part(set_weld.done(), Vector3.ZERO, _handset)
+	part(AirportKit.mesh("phones/phones", "pay_handset" if pay else "courtesy_handset"), Vector3.ZERO, _handset)
 	_cord = part(null, Vector3.ZERO)
 	_draw_cord()
 	Blocks.add_shape(self, "Body", Vector3(0.24, 0.4, 0.09), Vector3(0, 0, 0.045))

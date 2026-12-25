@@ -4,7 +4,7 @@ extends TestSuite
 
 func back(prop: String) -> Node3D:
 	if game == null:
-		await start_game()
+		await start_on(44)
 	if game.floors.level != 44:
 		await game.floors.load_floor(44)
 		game.elevator.place_at(44)
@@ -17,7 +17,7 @@ func back(prop: String) -> Node3D:
 func stand(prop: Node3D, at: Vector3, look := Vector3(0, 1, 0)) -> void:
 	game.player.place(prop.to_global(at) + Vector3.UP * 0.02)
 	await physics_frames(3)
-	look_at_point(prop.to_global(look))
+	await look_at_point(prop.to_global(look))
 	await physics_frames(2)
 
 
@@ -147,7 +147,7 @@ func test_jazz_back_board_fills_unwatched() -> void:
 	Lull.mark(board, "cat")
 	await seconds(1.5)
 	check("cat" not in board.written, "the chalk moved while watched")
-	look_at_point(board.to_global(Vector3(0, 1, 9)))
+	await look_at_point(board.to_global(Vector3(0, 1, 9)))
 	await wait_until(func() -> bool: return "cat" in board.written, 6.0, "the line about the cat")
 	for id: String in Lull.NIGHT:
 		Lull.mark(board, id)

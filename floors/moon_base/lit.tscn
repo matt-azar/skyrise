@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://1q7x04mbal80"]
+
+[ext_resource type="PackedScene" path="res://floors/moon_base/floor.tscn" id="1_dxgtr"]
+[ext_resource type="LightmapGIData" path="res://floors/moon_base/light.lmbake" id="2_lii8o"]
+
+[node name="MoonBase" type="Node3D" unique_id=1163353466]
+metadata/bake_key = "21386d5db630a8cb993c007fecd5f349"
+
+[node name="Floor" parent="." unique_id=974865789 instance=ExtResource("1_dxgtr")]
+
+[node name="Lightmap" type="LightmapGI" parent="." unique_id=1180462787]
+quality = 2
+light_data = ExtResource("2_lii8o")

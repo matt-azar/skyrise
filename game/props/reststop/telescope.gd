@@ -20,8 +20,7 @@ var _shutter: ColorRect
 
 func _ready() -> void:
 	_head = pivot(Vector3(0, 1.36, 0))
-	lathe([Vector2(0.10, -0.24), Vector2(0.115, -0.22), Vector2(0.115, 0.1), Vector2(0.085, 0.16), Vector2(0.05, 0.2), Vector2(0.05, 0.25)], Vector3.ZERO, "#0f7a78 r0.35 m0.4", _head).rotation.x = PI / 2.0
-	rounded(Vector3(0.1, 0.1, 0.1), 0.02, Vector3(0, -0.12, 0), "#aab4b6 r0.3 m0.8", _head)
+	part(RestStopParts.mesh("telescope", "Head"), Vector3.ZERO, _head)
 	_tick = loop("loop_reststop_scope", Vector3(0, 1.3, 0), -20.0, 4.0)
 	_station = station("Look through the telescope", "", Vector3(0.34, 0.5, 0.6), Vector3(0, 1.36, 0.05), EYE, view_at)
 	_station.field_of_view = 14.0

@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/moby_ship/grain.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/moby_ship/grain_normal.jpg" id="2"]
+
+[resource]
+resource_name = "reststop_grain"
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1")
+roughness = 0.7
+normal_enabled = true
+normal_texture = ExtResource("2")
+normal_scale = 0.7

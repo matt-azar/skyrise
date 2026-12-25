@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Draws the pictures of the rest stop on levels 72 and 73 into art/textures/reststop.
 
-  python3 tools/reststop/art.py && tools/assets/compress.py art/textures/reststop
+  python3 tools/reststop/art.py [dusk ...] && tools/assets/compress.py art/textures/reststop
 """
 import math
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -176,7 +177,40 @@ def road_map():
     Image.fromarray(np.clip(a, 0, 255).astype("uint8")).save(OUT / "map.jpg", quality=88)
 
 
+def dusk():
+    """The painting over the beds: a low sun behind three ridges, in flat strokes."""
+    w, h = 768, 484
+    v, u = np.mgrid[0:h, 0:w] / h
+    grain = lambda size, seed: _soft(np.random.default_rng(seed).normal(size=(h, w)), size)
+    stroke = grain((2, 26), 1) + .6 * grain((1.2, 9), 2)
+    mix = lambda a, b, t: np.array(a)[None, None] * (1 - t[..., None]) + np.array(b)[None, None] * t[..., None]
+    sky = mix((22, 66, 68), (206, 116, 58), np.clip((v + .035 * stroke) / .60, 0, 1) ** 1.9)
+    sun = np.clip((.082 + .004 * stroke - np.hypot(u - .98, v - .385)) * 90, 0, 1)
+    out = sky * (1 - sun[..., None]) + np.array((236, 206, 150)) * sun[..., None]
+    for low, rough, seed, tone, lit in ((.565, .055, 3, (92, 74, 66), (164, 98, 62)), (.655, .070, 4, (40, 62, 62), (86, 80, 66)), (.775, .050, 5, (18, 42, 42), (30, 62, 58))):
+        dice_ = np.random.default_rng(seed)
+        x = np.arange(w) / h
+        ridge = low + sum(rough / k * np.sin(x * k * dice_.uniform(1.6, 2.6) + dice_.uniform(0, 6)) for k in (1, 2, 4))
+        # Flat-topped hills.
+        ridge = np.where(ridge < low - rough * .35, low - rough * .35 + (ridge - low + rough * .35) * .15, ridge)
+        inside = np.clip((v - ridge[None] + .004 * stroke) * 160, 0, 1)
+        color = mix(lit, tone, np.clip((v - ridge[None]) / .10 + .25 * stroke, 0, 1))
+        out = out * (1 - inside[..., None]) + color * inside[..., None]
+    out *= (1 + .05 * stroke)[..., None]
+    Image.fromarray(np.clip(out, 0, 255).astype("uint8")).save(OUT / "dusk.jpg", quality=88)
+
+
+def _soft(a, size):
+    """Blurs by `size` dots down and across, to a spread of 1."""
+    for axis, by in enumerate(size):
+        reach = np.arange(-int(by * 3) - 1, int(by * 3) + 2)
+        weight = np.exp(-(reach / by) ** 2 / 2)
+        a = np.apply_along_axis(lambda line: np.convolve(np.pad(line, len(reach) // 2, "wrap"), weight, "valid"), axis, a)
+    return a / a.std()
+
+
 if __name__ == "__main__":
-    for made in (digits, curtain, vista, postcards, road_map):
-        made()
-        print(made.__name__)
+    for made in (digits, curtain, vista, postcards, road_map, dusk):
+        if len(sys.argv) < 2 or made.__name__ in sys.argv:
+            made()
+            print(made.__name__)

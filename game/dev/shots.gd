@@ -42,11 +42,18 @@ func _ready() -> void:
 			await get_tree().create_timer(Player.STATION_SECONDS + 0.5).timeout
 		used = null
 		var level := int(view.level)
+		if view.has("seconds") and not Facts.has(Finale.OPEN): # Of the finale, for somebody who has been everywhere and stayed longest there.
+			Finale.borrow_visits()
+			for id: String in view.seconds:
+				Facts.put(Finale.SECONDS + id, view.seconds[id], ["floor_seconds"])
+			game.floors.unload_floor()
 		if view.get("bare", false): # Only the city, from a level that may have no stop.
 			game.floors.unload_floor()
 			game.city_is_visible(true)
 		elif game.floors.level != level or view.get("done", false):
 			if view.get("done", false): # A level of the finale after its act.
+				if view.has("given"):
+					Finale.give_up(view.given)
 				Finale.of(self).finish(level)
 			game.floors.unload_floor()
 			await game.floors.load_floor(level)

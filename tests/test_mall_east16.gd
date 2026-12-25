@@ -324,8 +324,7 @@ func test_every_handle_can_be_used() -> void:
 
 
 func _arrive() -> void:
-	await start_game()
-	await ride_to(LEVEL)
+	await start_on(LEVEL)
 
 
 func _stand(at: Vector3, yaw: float) -> void:

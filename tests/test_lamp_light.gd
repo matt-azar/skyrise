@@ -48,8 +48,7 @@ func test_the_grid_is_as_bright_as_the_lamp() -> void:
 
 
 func test_lamps_come_and_go_with_the_graphics() -> void:
-	await start_game()
-	await game.floors.load_floor(30)
+	await start_on(30)
 	var lamps := LampLight.lamps_of(game.floors.floor_root)
 	var layers := lamps.map(func(lamp: Light3D) -> int: return lamp.layers)
 	var before := Settings.graphics

@@ -24,6 +24,7 @@ Matt has left the choice of sources open, so pick without asking. If only a CC-B
 | Need | How |
 |---|---|
 | Texture or model from Poly Haven or ambientCG | `tools/assets/get.py velvet=ph:velour_velvet croissant@512` |
+| Model nobody gives away | Sculpt it with Blender: `tools/blender/kit.py` |
 | Smithsonian 3D scan | `tools/assets/scan.py NAME PACKAGE`, CC0 packages only |
 | Museum paintings and prints | Copy how `tools/assets/hotel_paintings.py` fetches them |
 | Posters | Real vintage ones, in the public domain, wherever one fits: `tools/assets/vintage_posters.py`. For the United States that means published before 1931 (the year moves on each January), or made by its government. Draw one only when it belongs to a floor's own story |

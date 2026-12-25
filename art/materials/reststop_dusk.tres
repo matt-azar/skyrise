@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/reststop/dusk.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/fabric/normal.jpg" id="2"]
+
+[resource]
+resource_name = "reststop_dusk"
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_scale = 0.2
+normal_texture = ExtResource("2")
+roughness = 0.6

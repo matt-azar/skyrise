@@ -17,11 +17,9 @@ var _busy := false
 func _ready() -> void:
 	remember()
 	_drum = pivot(Vector3(0, 0.2, 0))
-	cylinder(0.095, 0.26, Vector3.ZERO, SchoolKit.CHROME, _drum).rotation.x = PI / 2.0
-	box(Vector3(0.1, 0.0015, 0.22), Vector3(0, 0.0955, 0), "#8a74b0 r0.8", _drum)
+	part(SchoolKit.shape("machines/machines", "Drum"), Vector3.ZERO, _drum)
 	_crank = pivot(Vector3(0, 0.2, 0.17))
-	box(Vector3(0.022, 0.12, 0.01), Vector3(0, 0.05, 0), SchoolKit.STEEL, _crank)
-	cylinder(0.013, 0.07, Vector3(0, 0.1, 0.035), "maple", _crank).rotation.x = PI / 2.0
+	part(SchoolKit.shape("machines/machines", "Crank"), Vector3.ZERO, _crank)
 	handle("Turn the crank", Vector3(0.4, 0.38, 0.16), Vector3(-0.02, 0.2, 0.15), func(_player: Player) -> void: crank())
 	_slip = part(Blocks.box_mesh(Vector3(0.21, 0.001, 0.27), "#f4f1ea r0.9"), TRAY)
 	_slip.visible = false

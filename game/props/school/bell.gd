@@ -9,7 +9,8 @@ var _clapper: Node3D
 func _ready() -> void:
 	add_to_group(&"school_bells")
 	_clapper = pivot(Vector3(0.085, 0.16, 0.05))
-	ball(0.012, Vector3.ZERO, SchoolKit.CHROME, _clapper)
+	part(SchoolKit.shape("walls/small", "Bell"), Vector3.ZERO)
+	part(SchoolKit.shape("walls/small", "Striker"), Vector3.ZERO, _clapper)
 
 
 func ring() -> void:

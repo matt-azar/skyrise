@@ -175,8 +175,7 @@ func test_lobby_dial_awards_and_umbrella() -> void:
 
 
 func _arrive() -> void:
-	await start_game()
-	await ride_to(52)
+	await start_on(52)
 
 
 func _prop(id: String) -> Node:

@@ -3,10 +3,7 @@ extends TestSuite
 
 
 func _go() -> Node3D:
-	await start_game()
-	await game.floors.load_floor(18)
-	game.elevator.place_at(18)
-	await physics_frames(3)
+	await start_on(18)
 	return game.floors.floor_root.get_node(^"Generated/Props") as Node3D
 
 

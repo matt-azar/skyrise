@@ -5,7 +5,7 @@ extends TestSuite
 ## Loads the school and returns the prop with this node name, such as "Desks12".
 func _enter(prop := "MasterClock") -> Node3D:
 	if game == null:
-		await start_game()
+		await start_on(42)
 	if game.floors.level != 42 and game.floors.base != 42:
 		await game.floors.load_floor(42)
 		game.elevator.place_at(42)

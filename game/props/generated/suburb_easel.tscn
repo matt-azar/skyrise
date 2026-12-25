@@ -1,33 +1,25 @@
 [gd_scene format=3]
-; built from 8aadbfdb910315709f29b50cdaeab372 as 9824220888336f925bf40fd2e216e59b
+; built from e63c154ad773cff641e813a22138cad9 as a5cfaf219c829df3ce28745cb4254715
 
-[ext_resource type="Script" path="res://game/props/suburb/label.gd" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/suburb_street/signs.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/suburb/label.gd" id="ext_2"]
 
-[sub_resource type="StandardMaterial3D" id="paint_cba84b6562"]
-resource_name = "#f4f1e6 r0.5"
-albedo_color = Color(0.95686275, 0.94509804, 0.9019608, 1)
-roughness = 0.5
-
-[sub_resource type="BoxMesh" id="box_1"]
-lightmap_size_hint = Vector2i(10, 31)
-material = SubResource("paint_cba84b6562")
-add_uv2 = true
-size = Vector3(0.62, 0.95, 0.024999999)
-
-[sub_resource type="BoxShape3D" id="box_2"]
-size = Vector3(0.62, 1, 0.3)
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.62, 1, 0.4)
 
 [node name="SuburbEasel" type="StaticBody3D" unique_id=772664433]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 
-[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
-transform = Transform3D(1, 0, 0, 0, 0.9848077, 0.17364818, 0, -0.17364818, 0.9848077, 0, 0.53499997, 0.1)
-mesh = SubResource("box_1")
-
-[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
-transform = Transform3D(1, 0, 0, 0, 0.9848077, -0.17364818, 0, 0.17364818, 0.9848077, 0, 0.53499997, -0.1)
-mesh = SubResource("box_1")
-
-[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("box_2")
+shape = SubResource("box_1")
+
+[node name="Signs1" parent="." unique_id=1522223351 instance=ExtResource("ext_1")]
+
+[node name="board" parent="Signs1" index="0" unique_id=1787820049]
+visible = false
+
+[node name="for_sale" parent="Signs1" index="2" unique_id=1939301300]
+visible = false
+
+[editable path="Signs1"]

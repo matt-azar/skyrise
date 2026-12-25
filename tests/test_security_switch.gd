@@ -105,10 +105,7 @@ func test_security_switch_fan_phone_and_racks() -> void:
 
 
 func _arrive() -> void:
-	await start_game()
-	await game.floors.load_floor(48)
-	game.elevator.place_at(48)
-	await physics_frames(3)
+	await start_on(48)
 
 
 func _prop(id: String) -> Prop:

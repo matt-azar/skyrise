@@ -180,8 +180,7 @@ func test_radio_transmitter_break_room_things() -> void:
 
 
 func _find(id: String) -> Prop:
-	await start_game()
-	await ride_to(52)
+	await start_on(52)
 	return _prop(id)
 
 

@@ -106,8 +106,7 @@ func test_hotel_phones_safe_opens() -> void:
 
 
 func _start() -> void:
-	await start_game()
-	await ride_to(22)
+	await start_on(22)
 
 
 func _prop(id: String) -> Prop:

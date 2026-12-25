@@ -14,12 +14,12 @@ func _ready() -> void:
 	var wide := COLUMNS * HOLE.x
 	var tall := rows * HOLE.y
 	var weld := Office80Weld.new()
-	var wood := "#b9a888 r0.6"
+	var wood := "airport_pine"
 	for i: int in COLUMNS + 1:
 		weld.box(Vector3(0.016, tall + 0.016, 0.3), Vector3(-wide / 2.0 + i * HOLE.x, tall / 2.0, 0.15), wood)
 	for i: int in rows + 1:
 		weld.box(Vector3(wide, 0.016, 0.3), Vector3(0, i * HOLE.y, 0.15), wood)
-	weld.box(Vector3(wide, tall, 0.01), Vector3(0, tall / 2.0, 0.005), "#8f8067 r0.7")
+	weld.box(Vector3(wide, tall, 0.01), Vector3(0, tall / 2.0, 0.005), wood)
 	for i: int in boxes.size():
 		var about: Dictionary = boxes[i]
 		var at := Vector3(-wide / 2.0 + (i % COLUMNS + 0.5) * HOLE.x, tall - (i / COLUMNS + 1) * HOLE.y, 0)

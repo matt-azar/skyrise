@@ -194,8 +194,7 @@ func test_haunted_lab_wine() -> void:
 
 
 func _go_to(id: String, spot: Vector3) -> Node3D:
-	await start_game()
-	await game.floors.load_floor(LEVEL)
+	await start_on(LEVEL)
 	var prop := _props().get_node_or_null(NodePath(id)) as Node3D
 	check(prop != null, "no " + id + " in the cellar")
 	if prop != null:

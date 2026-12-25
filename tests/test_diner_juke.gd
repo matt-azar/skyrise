@@ -222,9 +222,7 @@ func test_diner_juke_board_hats_and_pictures() -> void:
 ## The floor itself: everything is there, and a song is already on.
 # At real speed: records play on the sound card's clock.
 func test_diner_juke_on_the_floor() -> void:
-	await start_game()
-	await game.floors.load_floor(57)
-	game.elevator.place_at(57)
+	await start_on(57)
 	await settle()
 	var box := DinerJukeBox.of(self)
 	check(box != null, "no jukebox")

@@ -22,25 +22,12 @@ func _ready() -> void:
 
 
 static func open_parts(to: Node3D) -> void:
-	var steel := "#8f8468 r0.35 m0.6"
-	for side: float in [-1.0, 1.0]:
-		var x := side * 0.205
-		Blocks.add_mesh(to, "Leg", Shapes.tube(PackedVector3Array([Vector3(x, 0.01, 0.21), Vector3(x, 0.42, 0.03), Vector3(x, 0.68, -0.19), Vector3(x * 0.96, 0.84, -0.225)]), 0.011, Blocks.material(steel)), Vector3.ZERO)
-		Blocks.add_mesh(to, "Back", Shapes.tube(PackedVector3Array([Vector3(x * 0.9, 0.01, -0.22), Vector3(x * 0.9, 0.435, 0.15)]), 0.010, Blocks.material(steel)), Vector3.ZERO)
-	Blocks.add_mesh(to, "Bar", Shapes.tube(PackedVector3Array([Vector3(-0.185, 0.11, -0.13), Vector3(0.185, 0.11, -0.13)]), 0.007, Blocks.material(steel)), Vector3.ZERO)
-	var pan := Blocks.add_mesh(to, "Pan", Blocks.rounded_mesh(Vector3(0.4, 0.024, 0.39), 0.011, "#a89a76 r0.4 m0.2"), Vector3(0, 0.438, 0.0))
-	pan.rotation.x = 0.04
-	var rest := Blocks.add_mesh(to, "Rest", Blocks.rounded_mesh(Vector3(0.4, 0.17, 0.016), 0.007, "#a89a76 r0.4 m0.2"), Vector3(0, 0.755, -0.205))
-	rest.rotation.x = -0.18
+	Blocks.add_mesh(to, "Chair", YellowProp.shape("furniture/chair"), Vector3.ZERO)
 
 
 ## Folded flat, standing on its feet.
 static func folded_parts(to: Node3D, at: Vector3) -> void:
-	var steel := "#8f8468 r0.35 m0.6"
-	for side: float in [-1.0, 1.0]:
-		Blocks.add_mesh(to, "Leg", Shapes.tube(PackedVector3Array([Vector3(side * 0.205, 0.0, 0.0), Vector3(side * 0.205, 0.96, 0.0)]), 0.011, Blocks.material(steel)), at)
-	Blocks.add_mesh(to, "Pan", Blocks.rounded_mesh(Vector3(0.39, 0.39, 0.02), 0.009, "#a89a76 r0.4 m0.2"), at + Vector3(0, 0.44, 0.012))
-	Blocks.add_mesh(to, "Rest", Blocks.rounded_mesh(Vector3(0.4, 0.17, 0.016), 0.007, "#a89a76 r0.4 m0.2"), at + Vector3(0, 0.86, 0.0))
+	Blocks.add_mesh(to, "Chair", YellowProp.shape("furniture/folded"), at)
 
 
 static func folded() -> Held:

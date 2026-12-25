@@ -30,8 +30,8 @@ def tiled(name, folder, tint, scale, maps=("color", "normal", "roughness"), norm
     (OUT / f"{name}.tres").write_text("\n".join(lines) + "\n")
 
 
-shader("suburb_ground", "ground", {}, {"turf": "suburb_turf/color.jpg", "turf_normal": "suburb_turf/normal.jpg", "asphalt": "suburb_asphalt/color.jpg",
-    "asphalt_normal": "suburb_asphalt/normal.jpg", "concrete": "suburb_concrete/color.jpg"})
+shader("suburb_ground", "ground", {}, {"turf": "suburb_turf/color.jpg", "turf_normal": "suburb_turf/normal.jpg", "asphalt": "basement_asphalt/color.jpg",
+    "asphalt_normal": "basement_asphalt/normal.jpg", "concrete": "basement_concrete/color.jpg"})
 shader("suburb_paint_sky", "sky", {}, {"land": "suburb_sky/land.webp", "clouds": "suburb_sky/clouds.webp"})
 for name, paint in {"butter": "#e6d596", "mint": "#a3cdb4", "blue": "#a9c0d9", "pink": "#e5b5aa"}.items():
     shader(f"suburb_siding_{name}", "siding", {"paint": color(paint)})
@@ -46,8 +46,32 @@ PATTERNS = {
 for name, (kind, ground, figure, accent, rough) in PATTERNS.items():
     shader(f"suburb_{name}", "pattern", {"kind": kind, "ground": color(ground), "figure": color(figure), "accent": color(accent), "roughness": rough})
 tiled("suburb_shingle", "suburb_shingle", "#8f8c96", 0.45, normal=1.2)
-tiled("suburb_concrete", "suburb_concrete", "#c9c5bb", 0.5, normal=0.6)
+tiled("suburb_concrete", "basement_concrete", "#c9c5bb", 0.5, normal=0.6)
 tiled("suburb_deck", "wood", "#b7b2a6", 0.6, maps=("color", "normal"), normal=0.5)
 tiled("suburb_ply", "wood", "#e2c79a", 0.35, maps=("color", "normal"), normal=0.3)
 tiled("suburb_stud", "wood", "#efd6a6", 0.8, maps=("color", "normal"), normal=0.5)
 tiled("suburb_oak", "wood", "#c69a62", 0.7, maps=("color", "normal"), normal=0.5)
+
+
+def drawn_on(name, folder, light, scale, normal, rough):
+    """A texture laid by the model's own map and multiplied by the color of its points, for tools/suburb/models."""
+    (OUT / f"{name}.tres").write_text(f'''[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/{folder}/color.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/{folder}/normal.jpg" id="2"]
+
+[resource]
+resource_name = "{name}"
+vertex_color_use_as_albedo = true
+albedo_color = Color({light}, {light}, {light}, 1)
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_scale = {normal}
+normal_texture = ExtResource("2")
+roughness = {rough}
+uv1_scale = Vector3({scale}, {scale}, {scale})
+''')
+
+
+drawn_on("suburb_wood", "wood", 0.95, 1.4, 0.5, 0.5)
+drawn_on("suburb_fabric", "fabric", 2.4, 2.2, 0.9, 0.95)

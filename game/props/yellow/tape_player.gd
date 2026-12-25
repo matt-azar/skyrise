@@ -26,19 +26,12 @@ func _ready() -> void:
 
 
 func _build(to: Node3D) -> void:
-	rounded(Vector3(0.21, 0.042, 0.13), 0.008, Vector3(0, 0.021, 0), "#2b2a27 r0.45", to)
-	rounded(Vector3(0.12, 0.004, 0.066), 0.002, Vector3(-0.035, 0.0435, -0.012), "#8c8570 r0.25 m0.3", to)
-	box(Vector3(0.1, 0.002, 0.038), Vector3(-0.035, 0.046, -0.012), "#e2d2a0 r0.6", to)
+	part(YellowProp.shape("desk/player"), Vector3.ZERO, to)
 	for i: int in 2:
-		var wheel := pivot(Vector3(-0.057 + i * 0.044, 0.0475, -0.012), to)
-		for spoke: int in 3:
-			box(Vector3(0.012, 0.001, 0.0025), Vector3.ZERO, "#1a1916 r0.6", wheel).rotation.y = spoke * PI / 3.0
+		var wheel := pivot(Vector3(-0.057 + i * 0.044, 0.0470, -0.012), to)
+		part(YellowProp.shape("desk/wheel"), Vector3.ZERO, wheel)
 		_wheels.append(wheel)
-	for i: int in 4:
-		rounded(Vector3(0.022, 0.01, 0.016), 0.002, Vector3(-0.075 + i * 0.026, 0.045, 0.045), "#b9b194 r0.4" if i != 1 else "#a02a18 r0.4", to)
-	for i: int in 18:
-		cylinder(0.0028, 0.001, Vector3(0.056 + (i % 6) * 0.0075, 0.0424, -0.03 + floori(i / 6.0) * 0.011), "#0c0b0a r0.9", to)
-	var title := label("WELCOME TO THIRTEEN", 0.0075, Vector3(-0.035, 0.0472, -0.024), Color("3a2c1c"), "sign", to)
+	var title := label("WELCOME TO THIRTEEN", 0.0075, Vector3(-0.035, 0.0468, -0.0255), Color("3a2c1c"), "sign", to)
 	title.rotation.x = -PI / 2.0
 
 
