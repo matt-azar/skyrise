@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from de4d961ece58662f00de1535edfdfbbe as bf4087b86310d4f509d0590c8722df89
+
+[ext_resource type="Script" path="res://game/props/jazz_club/back/lockers.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(2.31, 1.95, 0.44)
+
+[node name="JazzBackLockers" type="StaticBody3D" unique_id=1657535191]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.975, 0)
+shape = SubResource("box_1")

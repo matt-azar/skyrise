@@ -13,6 +13,7 @@ const BEERS: Array[Dictionary] = [
 ]
 
 var station_view: PropStation
+var beers: Array[Dictionary] = BEERS
 
 var _levers: Array[Node3D] = []
 var _chosen := 1
@@ -29,13 +30,13 @@ var _mouse := false
 
 
 func _ready() -> void:
-	for i: int in BEERS.size():
+	for i: int in beers.size():
 		var x := _x(i)
 		tube([Vector3(x, 0.285, -0.02), Vector3(x, 0.285, 0.035), Vector3(x, 0.265, 0.058), Vector3(x, SPOUT.y + 0.03, SPOUT.z)], 0.0105, "chrome")
 		cylinder(0.014, 0.03, Vector3(x, 0.29, 0.02), "chrome")
 		var lever := pivot(Vector3(x, 0.3, 0.02))
 		cylinder(0.005, 0.05, Vector3(0, 0.025, 0), "chrome", lever)
-		_carve(lever, BEERS[i])
+		_carve(lever, beers[i])
 		_levers.append(lever)
 	_stream = lathe([Vector2(0, 0), Vector2(0.0042, 0), Vector2(0.005, 1), Vector2(0, 1)], Vector3.ZERO, "#dd9a22 r0.1 a0.85")
 	_stream.hide()
@@ -130,7 +131,7 @@ func _on_pressed(event: InputEvent) -> void:
 
 
 func _describe() -> void:
-	station_view.say_hint("%s      [A] [D]  Beer      [S]  Tip the glass      [Space]  Pull      [Esc]  Take it" % BEERS[_chosen].name)
+	station_view.say_hint("%s      [A] [D]  Beer      [S]  Tip the glass      [Space]  Pull      [Esc]  Take it" % beers[_chosen].name)
 
 
 func _pulling() -> bool:
@@ -158,7 +159,7 @@ func _process(delta: float) -> void:
 			_hiss.play()
 		else:
 			_hiss.stop()
-	var beer := BEERS[_chosen]
+	var beer := beers[_chosen]
 	if pouring:
 		var first := clampf(1.0 - _glass.total() / 1.5, 0.0, 1.0)
 		var foams := lerpf(0.34, 0.045, _lean) + first * 0.12
@@ -214,11 +215,11 @@ func _take() -> void:
 	for i: int in _beers:
 		if _beers[i] > _beers.get(most, 0.0):
 			most = i
-	var beer := BEERS[most]
+	var beer := beers[most]
 	var title: String = beer.name if _beers.size() <= 1 else "Half and half"
 	remove_child(_glass)
 	_glass.transform = Transform3D.IDENTITY
-	Hands.of(player).take(BarDrinks.held(_glass, title, beer.taste))
+	_hand_over(player, title, beer.taste)
 	var filled := _glass.total() / BarGlass.room_in("pint")
 	if _ruined:
 		Captions.say(self, "You spilled some of it.")
@@ -227,3 +228,7 @@ func _take() -> void:
 	elif filled > 0.72 and _glass.foam > 0.007:
 		Captions.say(self, "That is a good pour.")
 		fact("proper_pour")
+
+
+func _hand_over(player: Player, title: String, taste: String) -> void:
+	Hands.of(player).take(BarDrinks.held(_glass, title, taste))

@@ -1,0 +1,16 @@
+{
+  "orders": [
+    {"who": "Hatch", "slip": "Two waffles, two pieces\nof chicken, syrup", "wants": {"waffle": 2, "chicken": 2, "syrup": true}, "words": "Two waffles and two pieces of chicken, with syrup.", "thanks": "“Thank you. That was plenty.” Hatch"},
+    {"who": "Pearl", "slip": "One waffle, dark meat.\nNo syrup.", "wants": {"waffle": 1, "chicken": 1, "meat": "dark", "syrup": false}, "words": "One waffle and one piece of dark meat, without syrup.", "thanks": "“This was just what I ordered. Thank you.” Pearl", "syrup_words": "“I asked for no syrup. I scraped it off.” Pearl"},
+    {"who": "Smoke", "slip": "One waffle, white meat,\nextra syrup", "wants": {"waffle": 1, "chicken": 1, "meat": "white", "syrup": true}, "words": "One waffle and one piece of white meat, with syrup.", "thanks": "“This was very good.” Smoke"},
+    {"who": "Mr. Vane", "slip": "Two fried eggs,\nnothing else", "wants": {"eggs": 2}, "words": "Two fried eggs and nothing else.", "thanks": "“The eggs were done correctly. Thank you.” C. Vane"},
+    {"who": "Teddy", "slip": "One piece of chicken\nand grits", "wants": {"chicken": 1, "grits": 1}, "words": "One piece of chicken and grits.", "thanks": "“Thank you for keeping the kitchen open.” Teddy"},
+    {"who": "Dolly", "slip": "One biscuit", "wants": {"biscuit": 1}, "words": "One biscuit.", "thanks": "“Thank you. It was still hot.” Dolly"},
+    {"who": "Sal", "slip": "Hash with two eggs", "wants": {"hash": 1, "eggs": 2}, "words": "Hash with two fried eggs.", "thanks": "“Thank you. I left you a ginger beer in the icebox.” Sal"},
+    {"who": "Birdie", "slip": "One slice of pie", "wants": {"pie": 1}, "words": "One slice of pie.", "thanks": "“I took a picture of it before I ate it.” Birdie"},
+    {"who": "Gus", "slip": "One waffle", "wants": {"waffle": 1}, "words": "One waffle.", "thanks": "“Received one waffle, 20 cents.” G. Lull"},
+    {"who": "Hatch", "slip": "Same as before", "wants": {"waffle": 2, "chicken": 2, "syrup": true}, "words": "Two waffles and two pieces of chicken, with syrup, the same as before.", "thanks": "“Thank you. I am finished for tonight.” Hatch"},
+    {"who": "Smoke", "slip": "Two fried tomatoes\nand grits", "wants": {"tomato": 2, "grits": 1}, "words": "Two fried tomatoes and grits.", "thanks": "“The tomatoes were very good.” Smoke"},
+    {"who": "Table 4", "slip": "One waffle, white meat", "wants": {"waffle": 1, "chicken": 1, "meat": "white"}, "words": "One waffle and one piece of white meat.", "thanks": "“Thank you to the cook.” Table 4"}
+  ]
+}

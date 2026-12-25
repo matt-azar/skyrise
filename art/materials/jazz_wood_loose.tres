@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/bowling_walnut/color.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/bowling_walnut/normal.jpg" id="2"]
+
+[resource]
+resource_name = "jazz_wood_loose"
+albedo_texture = ExtResource("1")
+albedo_color = Color(0.62, 0.45, 0.36, 1)
+roughness = 0.38
+normal_enabled = true
+normal_texture = ExtResource("2")
+normal_scale = 0.4
+uv1_scale = Vector3(0.7, 0.7, 0.7)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 8.0
+uv1_world_triplanar = false

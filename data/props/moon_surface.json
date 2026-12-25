@@ -1,0 +1,50 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "moon_surface_base": {"script": "res://game/props/moon/surface_base.gd", "boxes": [
+    ]},
+    "moon_surface_hill": {"script": "res://game/props/moon/surface_hill.gd", "boxes": [
+    ]},
+    "moon_surface_trail": {"script": "res://game/props/moon/surface_trail.gd", "boxes": [
+    ]},
+    "moon_surface_set": {"script": "res://game/props/moon/surface_set.gd", "boxes": [
+    ]},
+    "moon_surface_sofa": {"script": "res://game/props/moon/surface_dark.gd", "models": [{"scene": "res://art/models/sofa_02/sofa_02.gltf", "at": [0, 0, 0]}], "seats": [{"at": [-0.36, 0.42, 0.05], "size": [0.72, 0.8, 0.7]}, {"at": [0.36, 0.42, 0.05], "size": [0.72, 0.8, 0.7]}], "boxes": [
+      {"size": [1.8, 0.42, 0.75], "at": [0, 0, -0.1], "material": "none"},
+      {"size": [1.8, 0.75, 0.22], "at": [0, 0, -0.4], "material": "none"}
+    ]},
+    "moon_surface_lounge": {"script": "res://game/props/moon/surface_dark.gd", "models": [{"scene": "res://art/models/mid_century_lounge_chair/mid_century_lounge_chair.gltf", "at": [0, 0, 0]}], "seats": [{"at": [0, 0.42, 0.05], "size": [0.8, 0.9, 0.8]}], "boxes": [
+      {"size": [0.8, 0.4, 0.7], "at": [0, 0, 0.05], "material": "none"},
+      {"size": [0.8, 1, 0.2], "at": [0, 0, -0.45], "material": "none"}
+    ]},
+    "moon_surface_director": {"merge": true, "script": "res://game/props/moon/surface_dark.gd", "seats": [{"at": [0, 0.47, 0.02], "size": [0.6, 0.9, 0.6]}], "boxes": [
+      {"size": [0.56, 0.46, 0.44], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.54, 0.47, 0.36], "at": [0, 0, 0], "material": "#b8894f r0.6", "radius": 0.014, "solid": false, "shape": "tube", "points": [[-0.27, 0.02, -0.18], [0.27, 0.47, -0.18]], "sides": 8},
+      {"size": [0.54, 0.47, 0.36], "at": [0, 0, 0], "material": "#b8894f r0.6", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0.27, 0.02, -0.18], [-0.27, 0.47, -0.18]], "sides": 8},
+      {"size": [0.54, 0.47, 0.36], "at": [0, 0, 0], "material": "#b8894f r0.6", "radius": 0.014, "solid": false, "shape": "tube", "points": [[-0.27, 0.02, 0.18], [0.27, 0.47, 0.18]], "sides": 8},
+      {"size": [0.54, 0.47, 0.36], "at": [0, 0, 0], "material": "#b8894f r0.6", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0.27, 0.02, 0.18], [-0.27, 0.47, 0.18]], "sides": 8},
+      {"size": [0.035, 0.03, 0.46], "at": [-0.29, 0, 0], "material": "#b8894f r0.6", "radius": 0.008, "solid": false},
+      {"size": [0.03, 0.5, 0.03], "at": [-0.29, 0.46, -0.19], "material": "#b8894f r0.6", "radius": 0.006, "solid": false},
+      {"size": [0.03, 0.2, 0.03], "at": [-0.29, 0.46, 0.19], "material": "#b8894f r0.6", "radius": 0.006, "solid": false},
+      {"size": [0.055, 0.022, 0.46], "at": [-0.29, 0.66, 0], "material": "#b8894f r0.6", "radius": 0.008, "solid": false},
+      {"size": [0.03, 0.03, 0.42], "at": [-0.29, 0.45, 0], "material": "#b8894f r0.6", "radius": 0.006, "solid": false},
+      {"size": [0.035, 0.03, 0.46], "at": [0.29, 0, 0], "material": "#b8894f r0.6", "radius": 0.008, "solid": false},
+      {"size": [0.03, 0.5, 0.03], "at": [0.29, 0.46, -0.19], "material": "#b8894f r0.6", "radius": 0.006, "solid": false},
+      {"size": [0.03, 0.2, 0.03], "at": [0.29, 0.46, 0.19], "material": "#b8894f r0.6", "radius": 0.006, "solid": false},
+      {"size": [0.055, 0.022, 0.46], "at": [0.29, 0.66, 0], "material": "#b8894f r0.6", "radius": 0.008, "solid": false},
+      {"size": [0.03, 0.03, 0.42], "at": [0.29, 0.45, 0], "material": "#b8894f r0.6", "radius": 0.006, "solid": false},
+      {"size": [0.56, 0.012, 0.4], "at": [0, 0.455, 0], "material": "#24282b r0.95", "solid": false},
+      {"size": [0.6, 0.2, 0.014], "at": [0, 0.74, -0.19], "material": "#24282b r0.95", "radius": 0.005, "solid": false}
+    ]},
+    "moon_surface_well": {"script": "res://game/props/moon/surface_well.gd", "boxes": [
+    ]},
+    "moon_surface_house": {"script": "res://game/props/moon/surface_house.gd", "boxes": [
+    ]},
+    "moon_surface_hatch": {"script": "res://game/props/moon/surface_hatch.gd", "boxes": [
+    ]},
+    "moon_surface_canyon": {"script": "res://game/props/moon/surface_canyon.gd", "boxes": [
+    ]},
+    "moon_surface_finds": {"script": "res://game/props/moon/surface_finds.gd", "boxes": [
+    ]}
+  }
+}

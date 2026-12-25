@@ -1,0 +1,43 @@
+[gd_scene format=3]
+; built from 685b5233170bd7a80495353f5c69956d as 77e1fe4c9e030ea50ae850ddcd6c10fd
+
+[ext_resource type="PackedScene" path="res://art/models/sofa_02/sofa_02.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/moon/surface_dark.gd" id="ext_3"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.8, 0.42, 0.75)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(1.8, 0.75, 0.22)
+
+[node name="MoonSurfaceSofa" type="StaticBody3D" unique_id=1816444287]
+script = ExtResource("ext_3")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, -0.1)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, -0.4)
+shape = SubResource("box_2")
+
+[node name="Sofa022" parent="." unique_id=1074333055 instance=ExtResource("ext_1")]
+
+[node name="Seat1" type="Area3D" parent="." unique_id=1282407808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 0.42, 0.05)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(0.72, 0.8, 0.7)
+prompt = "Sit down"
+
+[node name="Seat2" type="Area3D" parent="." unique_id=1282407809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0.42, 0.05)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(0.72, 0.8, 0.7)
+prompt = "Sit down"

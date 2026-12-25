@@ -26,6 +26,18 @@ const SHAPES: Dictionary[String, Array] = {
 	"pint": [
 		[[0, 0], [0.03, 0], [0.032, 0.002], [0.0345, 0.09], [0.0425, 0.112], [0.043, 0.152], [0.0417, 0.1525], [0.041, 0.1135], [0.033, 0.0905], [0.0305, 0.01], [0, 0.0085]],
 		[[0, 0.009], [0.0303, 0.0105], [0.0328, 0.0905], [0.0408, 0.1135], [0.0414, 0.151]]],
+	"flute": [
+		[[0, 0], [0.03, 0], [0.031, 0.002], [0.015, 0.005], [0.0045, 0.012], [0.0038, 0.07], [0.008, 0.08], [0.0195, 0.1], [0.0265, 0.14], [0.0275, 0.215],
+				[0.0267, 0.2155], [0.0256, 0.14], [0.0185, 0.1015], [0, 0.0855]],
+		[[0, 0.0855], [0.0183, 0.102], [0.0254, 0.1405], [0.0265, 0.214]]],
+	"fountain": [
+		[[0, 0], [0.04, 0], [0.041, 0.003], [0.016, 0.008], [0.009, 0.016], [0.012, 0.024], [0.026, 0.034], [0.031, 0.06], [0.0395, 0.168], [0.045, 0.176],
+				[0.0442, 0.177], [0.038, 0.169], [0.0295, 0.061], [0.0245, 0.036], [0, 0.031]],
+		[[0, 0.0315], [0.0243, 0.0365], [0.0293, 0.061], [0.0378, 0.168]]],
+	"dish": [
+		[[0, 0], [0.036, 0], [0.037, 0.003], [0.012, 0.008], [0.007, 0.016], [0.007, 0.03], [0.016, 0.036], [0.038, 0.046], [0.05, 0.066], [0.057, 0.09],
+				[0.0562, 0.091], [0.0488, 0.067], [0.0368, 0.048], [0, 0.04]],
+		[[0, 0.0405], [0.0366, 0.0485], [0.0486, 0.0675], [0.0555, 0.0895]]],
 	"mixing": [
 		[[0, 0], [0.034, 0], [0.036, 0.003], [0.0455, 0.148], [0.0437, 0.1485], [0.034, 0.014], [0, 0.012]],
 		[[0, 0.0125], [0.0338, 0.0145], [0.0434, 0.147]]],
@@ -39,6 +51,8 @@ var bands: Array[Dictionary] = []
 var ice := 0
 var cherries := 0
 var lemons := 0
+## Anything else on it, in order: "twist", "lime", "orange", "mint", "scoop_vanilla", "whip".
+var extras: Array[String] = []
 ## Height of the froth on top, in meters.
 var foam := 0.0
 var fizz := 0.0
@@ -151,6 +165,7 @@ func empty() -> void:
 	ice = 0
 	cherries = 0
 	lemons = 0
+	extras.clear()
 	foam = 0.0
 	fizz = 0.0
 	_dress()
@@ -166,8 +181,10 @@ func add_ice(count := 1) -> void:
 func add_garnish(what: String) -> void:
 	if what == "cherry":
 		cherries += 1
-	else:
+	elif what == "lemon":
 		lemons += 1
+	else:
+		extras.append(what)
 	_dress()
 
 
@@ -180,7 +197,7 @@ func capture() -> Dictionary:
 	var kept: Array = []
 	for band: Dictionary in bands:
 		kept.append([(band.tint as Color).to_html(false), band.stops, band.oz])
-	return {"kind": kind, "bands": kept, "ice": ice, "cherries": cherries, "lemons": lemons, "foam": foam, "fizz": fizz}
+	return {"kind": kind, "bands": kept, "ice": ice, "cherries": cherries, "lemons": lemons, "extras": extras.duplicate(), "foam": foam, "fizz": fizz}
 
 
 static func from_state(state: Dictionary) -> BarGlass:
@@ -190,6 +207,8 @@ static func from_state(state: Dictionary) -> BarGlass:
 	glass.ice = int(state.get("ice", 0))
 	glass.cherries = int(state.get("cherries", 0))
 	glass.lemons = int(state.get("lemons", 0))
+	for one: String in state.get("extras", []):
+		glass.extras.append(one)
 	glass.foam = float(state.get("foam", 0.0))
 	glass.fizz = float(state.get("fizz", 0.0))
 	glass._dress()
@@ -300,6 +319,38 @@ func _dress() -> void:
 		wheel.rotation = Vector3(0, turn + PI / 2.0, 0.0)
 		wheel.rotate_object_local(Vector3.UP, PI / 2.0)
 		_garnish.add_child(wheel)
+	var scoops := 0
+	for i: int in extras.size():
+		match extras[i]:
+			"scoop_vanilla", "scoop_chocolate", "scoop_strawberry":
+				var color: String = {"scoop_vanilla": "#f4e6bc r0.7", "scoop_chocolate": "#6a4028 r0.7", "scoop_strawberry": "#eeaeb0 r0.7"}[extras[i]]
+				var ball := Shapes.sphere(Vector3(0.052, 0.046, 0.052), Blocks.material(color), 18)
+				_garnish_part(ball, _scoop_spot(scoops))
+				scoops += 1
+			"whip":
+				var peak := _scoop_spot(maxi(scoops - 1, 0)) + Vector3(0, 0.017 if scoops > 0 else 0.0, 0)
+				if scoops > 1:
+					peak = (_scoop_spot(0) + _scoop_spot(1)) / 2.0 + Vector3(0, 0.017, 0)
+				_garnish_part(Shapes.lathe(PackedVector2Array([Vector2(0, -0.004), Vector2(0.019, 0), Vector2(0.021, 0.004), Vector2(0.015, 0.009), Vector2(0.016, 0.012), Vector2(0.009, 0.018), Vector2(0.009, 0.02),
+						Vector2(0.003, 0.028), Vector2(0, 0.031)]), Blocks.material("#fbf7ec r0.75"), 14), peak)
+			"lime":
+				var wedge := lemon_wheel("lime")
+				wedge.position = Vector3(cos(-0.7 - i * 0.6) * rim, top + 0.004, sin(-0.7 - i * 0.6) * -rim)
+				wedge.rotation.y = -0.7 - i * 0.6
+				_garnish.add_child(wedge)
+			_:
+				var trim := HotelGlass.garnish(extras[i])
+				var turn := -0.5 - i * 0.9
+				trim.position = Vector3(cos(turn) * rim * 0.9, top, sin(turn) * -rim * 0.9)
+				trim.rotation.y = turn
+				_garnish.add_child(trim)
+
+
+## Scoops sit on the rim of a glass, or side by side in a dish.
+func _scoop_spot(i: int) -> Vector3:
+	if kind == "dish":
+		return Vector3([-0.022, 0.022, 0.0][i % 3], 0.079 + 0.034 * float(i / 2), [0.004, -0.004, 0.0][i % 3])
+	return Vector3(0.006 * (i % 2), height_of(kind) - 0.004 + 0.034 * i, 0)
 
 
 func _garnish_part(mesh: Mesh, at := Vector3.ZERO) -> void:
@@ -308,20 +359,21 @@ func _garnish_part(mesh: Mesh, at := Vector3.ZERO) -> void:
 
 
 ## A slice of lemon standing on its edge, facing z.
-static func lemon_wheel() -> Node3D:
+static func lemon_wheel(fruit := "lemon") -> Node3D:
 	var root := Node3D.new()
-	BarMesh.once("lemon wheel", root, func() -> void: _cut_lemon(root))
+	BarMesh.once(fruit + " wheel", root, func() -> void: _cut_lemon(root, fruit))
 	return root
 
 
-static func _cut_lemon(root: Node3D) -> void:
-	var peel := Shapes.lathe(PackedVector2Array([Vector2(0.0195, -0.002), Vector2(0.021, -0.0015), Vector2(0.021, 0.0015), Vector2(0.0195, 0.002)]), Blocks.material("#e8b81c r0.4"), 24)
+static func _cut_lemon(root: Node3D, fruit := "lemon") -> void:
+	var lime := fruit == "lime"
+	var peel := Shapes.lathe(PackedVector2Array([Vector2(0.0195, -0.002), Vector2(0.021, -0.0015), Vector2(0.021, 0.0015), Vector2(0.0195, 0.002)]), Blocks.material("#4f8a2a r0.4" if lime else "#e8b81c r0.4"), 24)
 	var pith := Shapes.lathe(PackedVector2Array([Vector2(0, -0.0018), Vector2(0.0198, -0.0018), Vector2(0.0198, 0.0018), Vector2(0, 0.0018)]), Blocks.material("#f6efcf r0.5"), 24)
 	var segment := PackedVector2Array([Vector2(0, 0.0025)])
 	for i: int in 6:
 		var angle := lerpf(-0.31, 0.31, i / 5.0)
 		segment.append(Vector2(sin(angle), cos(angle)) * 0.0178)
-	var wedge := Shapes.prism(segment, 0.0042, Blocks.material("#f0d04a r0.25"))
+	var wedge := Shapes.prism(segment, 0.0042, Blocks.material("#b4d468 r0.25" if lime else "#f0d04a r0.25"))
 	for flat: Mesh in [peel, pith]:
 		var node := MeshInstance3D.new()
 		node.mesh = flat
