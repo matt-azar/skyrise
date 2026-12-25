@@ -2,11 +2,12 @@ class_name B10Ferry
 extends FinaleAct
 ## The ferry over Acheron. The ferryman stands at the end of the jetty and holds out his pole.
 ## Whoever takes it steps into the boat and crosses by their own strokes. The boat glides
-## between them. In the middle of the river the ground shakes and the fog turns red, and after
-## that the light is the pale one of the far shore. There the boat drifts back without them.
+## between them. The castle is in sight all the way, small at first. Leaves fall on the water. Under the
+## mouth of the hollow the mist closes in, the ground shakes and all turns red. Then it opens on the far
+## shore, past those who have waded in. There the boat drifts back without the player.
 ##
-## Only one side of the river is ever drawn, and the fog hides the change. The lights move
-## with the player too: `look.far` in data/finale/looks/inferno_1.json has those of the far side.
+## The lights and the fog go with the player: `look.far` in data/finale/looks/inferno_1.json has
+## those of the far side, and `look.river` the mist between.
 ##
 ## For somebody who comes again by the elevator, the boat waits as it did the first time. Once
 ## the whole journey is done it also waits on the far side, for the way back.
@@ -24,7 +25,9 @@ const PUSH := 2.75
 const DRAG := 0.42
 const SHAKES_AT := 0.42 # Of the way over.
 const POLE := 5.4
-const HIDDEN := 91.0 # Where one side of the river gives way to the other.
+const HIDDEN := 91.0 # The middle of the river. The rooms of the castle are only drawn beyond it.
+const IN_SIGHT := 30.0 # From here on the far shore can be seen, first through the great gate,
+const LOST := 113.0 # and up to here the near one.
 const SAFE: Array[Vector3] = [Vector3(0, -3.35, 59.5), Vector3(0, -3.35, 121.5)]
 const THROUGH := 51.0 # Where the passage of the great gate ends.
 const HALF := 2.3
@@ -54,7 +57,8 @@ var _shake := 0.0
 var _shook := false
 var _shaken: Tween
 var _lights_at := INF
-var _lands: Array[Array] = [[], []]
+var _lands: Array[Array] = [[], [], []] # Of the near shore, of the far one, and the rooms there.
+var _sides := Vector2i(-1, -1)
 var _across: Array[Node3D] = [] # What is only seen through the gate from its other side.
 var _behind: Array[Node3D] = [] # What can't be seen from most of the lawn, or from the house.
 var _furniture: Array[Node3D] = []
@@ -331,8 +335,8 @@ func _process(_delta: float) -> void:
 	_light(_eye())
 
 
-# What is seen where. The two sides of the river are far enough apart, and the fog thick enough
-# in the middle, that only one of them has to be there.
+# What is seen where. The castle is in sight from the great gate on, and the near shore until the
+# boat is almost over.
 
 func _find_lands() -> void:
 	var ground := FinaleGround.of(self)
@@ -343,12 +347,12 @@ func _find_lands() -> void:
 					_across.append(piece)
 			if String(model.name) in ["b10_walls", "b10_outer"]:
 				_behind.append(model)
-			_lands[0 if String(model.name) in ["b10_wood", "b10_cliff", "b10_gate", "b10_shore"] else 1].append(model)
+			_lands[0 if String(model.name) in ["b10_wood", "b10_cliff", "b10_gate", "b10_shore"] else 2 if String(model.name) == "b10_keep" else 1].append(model)
 	var root := FloorManager.containing(self).floor_root.get_node(^"Generated")
 	for group: String in ["Rooms", "Walls", "Lights", "Reflections"]:
 		for node: Node in root.get_node(group).get_children():
 			if node is Node3D and not String(node.name).begins_with("Core"):
-				_lands[1].append(node)
+				_lands[2].append(node)
 	for node: Node in root.get_node(^"Props").get_children():
 		var prop := node as Node3D
 		if prop == null or prop.position.z < HOUSE_NEAR or prop is FinaleGate:
@@ -356,7 +360,7 @@ func _find_lands() -> void:
 		if _indoors(prop.position) > 0.0:
 			_furniture.append(prop)
 		else:
-			_lands[1].append(prop)
+			_lands[2].append(prop)
 	_behind.append_array(B10Scene.of(self).ghosts())
 	_across.append_array(B10Scene.of(self).crowds())
 	_lights_at = INF
@@ -391,66 +395,90 @@ func _light(at: Vector3) -> void:
 	if absf(at.z - _lights_at) < 0.04 and _shake <= 0.0 and _lights_at != INF and absf(at.z - float(_data.house[1])) > 24.0:
 		return
 	var ground := FinaleGround.of(self)
-	if ground == null or ground.air == null:
+	var scene := B10Scene.of(self)
+	if ground == null or ground.air == null or scene == null:
 		return
 	var crossed := (at.z >= HIDDEN) != (_lights_at >= HIDDEN) or _lights_at == INF
 	_lights_at = at.z
-	var here: Dictionary = ground.look if at.z < HIDDEN else ground.look.far
 	if crossed:
+		for node: Node3D in _lands[2]:
+			node.visible = at.z >= HIDDEN
+	var sides := Vector2i(int(at.z < LOST), int(at.z > IN_SIGHT))
+	if sides != _sides:
+		_sides = sides
 		for side: int in 2:
 			for node: Node3D in _lands[side]:
-				node.visible = (side == 0) == (at.z < HIDDEN)
-		B10Scene.of(self).show_side(at.z < HIDDEN, at.z >= HIDDEN)
+				node.visible = sides[side] == 1
+		scene.show_side(sides.x == 1, sides.y == 1)
 	_furnish(at)
 	if at.z < HIDDEN:
 		_look_through(at)
 	else:
 		for thing: Node3D in _behind:
 			thing.visible = at.z < WITHIN or absf(at.x) < 5.0
-	var near := 1.0 - smoothstep(76.0, 88.0, at.z)
-	var far := smoothstep(94.0, 112.0, at.z)
-	var lit := maxf(near, far)
-	for which: String in ["key_a", "key_b"]:
-		var key: Dictionary = here[which]
-		ground.move(which, Vector3(key.at[0], key.at[1], key.at[2]), key.reach)
-		ground.shine(which, Color(String(key.color)), float(key.energy) * lit)
+	# The first light is the wood's, and from the great gate on the one over the castle. The second is the
+	# near shore's until the boat is almost over.
+	var beyond := at.z > 51.5
+	var first: Dictionary = (ground.look.far if beyond else ground.look).key_a
+	ground.move("key_a", Vector3(first.at[0], first.at[1], first.at[2]), first.reach)
+	ground.shine("key_a", Color(String(first.color)), float(first.energy) * (smoothstep(51.5, 56.0, at.z) * lerpf(2.6, 1.0, smoothstep(104.0, 126.0, at.z)) if beyond else 1.0 - smoothstep(48.0, 51.5, at.z)))
+	var over_there := at.z > 107.0
+	var second: Dictionary = (ground.look.far if over_there else ground.look).key_b
+	ground.move("key_b", Vector3(second.at[0], second.at[1], second.at[2]), second.reach)
+	ground.shine("key_b", Color(String(second.color)), float(second.energy) * (smoothstep(107.0, 114.0, at.z) if over_there else 1.0 - smoothstep(98.0, 107.0, at.z)))
+	var past := smoothstep(84.0, 108.0, at.z)
 	var inside := _indoors(at)
-	var above := Color(String(here.above[0]))
-	ground.shine("above", above, float(here.above[1]) * lerpf(0.3, 1.0, lit))
-	ground.shine("below", Color(String(here.below[0])), float(here.below[1]) * lerpf(0.3, 1.0, lit))
+	var there: Dictionary = ground.look.far
+	var above := Color(String(ground.look.above[0])).lerp(Color(String(there.above[0])), past)
+	var strong := lerpf(ground.look.above[1], there.above[1], past)
+	ground.shine("above", above, strong)
+	ground.shine("below", Color(String(ground.look.below[0])).lerp(Color(String(there.below[0])), past), lerpf(ground.look.below[1], there.below[1], past))
 	var air := ground.air
 	air.ambient_light_color = above.lerp(Color("#ffd9a8"), inside)
-	air.ambient_light_energy = lerpf(float(here.above[1]) * 0.7, 0.34, inside)
+	air.ambient_light_energy = lerpf(strong * 0.7, 0.34, inside)
 	# The fog is thickest on the river. In the house there is none.
-	var fog: Dictionary = here.fog
-	var over_water := smoothstep(58.0, 76.0, at.z) * (1.0 - smoothstep(102.0, 124.0, at.z))
-	var tone := Color(String((ground.look.fog as Dictionary).color)).lerp(Color(String((ground.look.far.fog as Dictionary).color)), smoothstep(80.0, 112.0, at.z))
+	var river: Dictionary = ground.look.river
+	var on_river := smoothstep(47.0, 57.0, at.z) * (1.0 - smoothstep(112.0, 132.0, at.z))
+	# The mist closes in under the mouth of the hollow, and opens past it.
+	var shut := smoothstep(70.0, 82.0, at.z) * (1.0 - smoothstep(88.5, 97.0, at.z))
+	var fog: Dictionary = ground.look.fog if at.z < HIDDEN else there.fog
 	var red := Color("#b5230c")
-	tone = tone.lerp(red, _shake * 0.8)
-	var glow := lerpf(float(fog.energy), 0.55, over_water) * lerpf(1.0, 1.15, _shake) * lerpf(1.0, 0.72, smoothstep(72.0, 88.0, at.z) * (1.0 - smoothstep(94.0, 110.0, at.z)))
+	var tone := Color(String(fog.color)).lerp(Color(String(river.color)), on_river).lerp(red, _shake * 0.8)
+	var glow := lerpf(fog.energy, river.energy, on_river) * lerpf(1.0, 1.5, _shake)
 	air.fog_light_color = tone
 	air.fog_light_energy = glow
-	air.fog_density = lerpf(float(fog.density), 0.062, over_water) * lerpf(1.0, 0.65, _shake) * (1.0 - inside * 0.9)
+	air.fog_density = lerpf(lerpf(fog.density, river.density, on_river), river.shut, shut) * lerpf(1.0, 0.8, _shake) * (1.0 - inside * 0.9)
 	air.background_color = tone
-	air.background_energy_multiplier = glow * lerpf(0.55, 1.0, over_water)
+	air.background_energy_multiplier = glow
 	if _shake > 0.0:
 		ground.move("key_b", Vector3(-10, 12, at.z + 24.0), 70.0)
 		ground.shine("key_b", red, 9.0 * _shake)
-	var scene := B10Scene.of(self)
-	if scene == null:
-		return
+	var pale := Color(String(river.pale))
+	var dawn := 1.0 - 0.62 * shut
 	for paint: ShaderMaterial in [scene.river, scene.stream]:
 		paint.set_shader_parameter(&"mirrored", tone)
-		paint.set_shader_parameter(&"bright", glow * 1.1)
-	for paint: ShaderMaterial in scene.mist:
-		paint.set_shader_parameter(&"color", tone)
-		paint.set_shader_parameter(&"bright", glow * 1.25)
-	for paint: ShaderMaterial in [scene.heaven, scene.gloom]:
-		paint.set_shader_parameter(&"haze", tone)
-		paint.set_shader_parameter(&"haze_bright", glow)
-	scene.gloom.set_shader_parameter(&"low", tone * minf(glow * 1.25, 1.0))
-	scene.gloom.set_shader_parameter(&"hazy", smoothstep(62.0, 86.0, at.z))
-	scene.heaven.set_shader_parameter(&"hazy", 1.0 - smoothstep(104.0, 140.0, at.z))
+		paint.set_shader_parameter(&"bright", glow * 0.8)
+	var light := pale.srgb_to_linear() * (dawn * on_river)
+	scene.river.set_shader_parameter(&"pale", Vector3(light.r, light.g, light.b))
+	scene.river.set_shader_parameter(&"walls", Vector3(light.r, light.g, light.b) * 0.3)
+	scene.river.set_shader_parameter(&"shore", to_global(Vector3(0, 0, (_data.walls as Array)[0])).z if on_river > 0.0 else 0.0)
+	for i: int in scene.mist.size():
+		var paint := scene.mist[i]
+		paint.set_shader_parameter(&"color", tone.lerp(pale, 0.09 * i * (1.0 - _shake)))
+		paint.set_shader_parameter(&"bright", lerpf(glow * 1.5, 0.62, i / 8.0))
+		paint.set_shader_parameter(&"thick", lerpf(0.42, 0.62, shut))
+	for i: int in scene.veils.size():
+		scene.veils[i].set_shader_parameter(&"color", pale)
+		scene.veils[i].set_shader_parameter(&"bright", 0.5 + 0.06 * i)
+		scene.veils[i].set_shader_parameter(&"thick", 0.6 * (1.0 - smoothstep(112.0, 128.0, at.z)))
+	var sky := scene.heaven
+	sky.set_shader_parameter(&"high", Color("#060908").lerp(Color(0.75, 0.95, 0.8), smoothstep(100.0, 130.0, at.z)))
+	sky.set_shader_parameter(&"low", (tone * minf(glow, 1.0)).lerp(Color(0.1, 0.16, 0.13), smoothstep(100.0, 130.0, at.z)))
+	sky.set_shader_parameter(&"crossing", smoothstep(28.0, 34.0, at.z) * (1.0 - smoothstep(112.0, 138.0, at.z)))
+	sky.set_shader_parameter(&"pale", pale.lerp(red, _shake * 0.55))
+	sky.set_shader_parameter(&"dawn", dawn)
+	sky.set_shader_parameter(&"haze", tone * glow)
+	sky.set_shader_parameter(&"hazy", on_river * lerpf(0.25, 0.8, shut))
 
 
 ## From outside, only the furniture behind the nearest windows is drawn.

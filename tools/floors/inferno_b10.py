@@ -79,16 +79,17 @@ def build():
     masonry = dict(rock="cathedral_ashlar", meters=3.2, depth=1.0, tint="#b4c6c2", bright=1.1, shine=.05)
     ground = look(-10, [
         {"model": "b10_wood", "rock": "museum_bark", "tint": "#b9cdf0", "meters": 2.4, "depth": 1.4, "bright": 1.3, "shine": .02, "second": "odd_forest", "second_tint": "#4a5058", "second_meters": 2.6, "second_depth": .2},
-        {"model": "b10_cliff", **stone, "tint": "#b6c4ca", "bright": 1.7, "shine": .12},
-        {"model": "b10_gate", **stone, "tint": "#c6d2d8", "bright": 2.1, "shine": .15},
-        {"model": "b10_shore", **stone, "tint": "#bccac8", "bright": 1.9, "shine": .25},
+        {"model": "b10_cliff", **stone, "tint": "#b6c4c4", "bright": 1.05, "shine": .12},
+        {"model": "b10_gate", **stone, "tint": "#c6d2d4", "bright": 1.6, "shine": .15},
+        {"model": "b10_shore", **stone, "tint": "#b4c4bf", "bright": 1.0, "shine": .3},
         {"model": "b10_land", **stone, "tint": "#c3d2c4", "bright": 2.1, "second": "suburb_turf", "second_tint": "#8579a2", "second_meters": 2.8, "second_depth": .3},
         {"model": "b10_walls", **masonry}, {"model": "b10_outer", **masonry}, {"model": "b10_inner", **{**masonry, "bright": .62}}, {"model": "b10_keep", **{**masonry, "bright": .52}}],
         above=("#7d8f8c", .11), below=("#39423f", .13), air="#0a0d0c", glow=.55,
-        key_a={"at": [5, 27, 33], "reach": 62, "color": "#d3dfdb", "energy": 12}, key_b={"at": [0, 6, 63], "reach": 58, "color": "#b4d6bd", "energy": 7},
+        key_a={"at": [5, 27, 33], "reach": 62, "color": "#d3dfdb", "energy": 12}, key_b={"at": [33, 8.5, 67], "reach": 92, "color": "#c6e0ca", "energy": 13},
         fog={"color": "#5d6f69", "density": .02, "energy": .55},
-        far={"above": ["#a9d2ae", .24], "below": ["#3f5a43", .14], "key_a": {"at": [2, 40, 196], "reach": 105, "color": "#e0f3da", "energy": 4.6},
-             "key_b": {"at": [0, 10, 186], "reach": 72, "color": "#c2ecc2", "energy": 6.5}, "fog": {"color": "#94ad95", "density": .012, "energy": .5}})
+        far={"above": ["#a9d2ae", .24], "below": ["#3f5a43", .14], "key_a": {"at": [-46, 46, 112], "reach": 210, "color": "#dcf3d6", "energy": 5.0},
+             "key_b": {"at": [0, 10, 186], "reach": 72, "color": "#c2ecc2", "energy": 6.5}, "fog": {"color": "#94ad95", "density": .012, "energy": .5}},
+        river={"color": "#5f7a6a", "density": .013, "shut": .04, "energy": .26, "pale": "#c4e2bd"}) # On the water, and under the mouth of the hollow.
     rooms, walls, house_props, lights = house()
 
     props = [ground, P("scene", "b10_scene", 0, 0), P("act", "b10_ferry", 0, 0), P("guide", "b10_lamp", .9, 11.2, 188, 0), gate(-10, 1, (0, PLACES["on"]), 180, stone="#4a5146"),
@@ -102,11 +103,13 @@ def build():
     e = lambda y: y + 1.67
     looks(-10, ("door", (0, 1.2), 180, 1), ("wood", (-.6, 8.0), 180, 6), ("path", (-1.6, 19), 200, 5), ("gate", (.8, 29), 180, 13, e(-1.6)), ("words", (0, 34.5), 180, 24, e(-1.9)), ("through", (0, 47), 180, -3, e(-2)),
           ("shore", (0, 53), 180, -4, e(-2.7)), ("jetty", (0, 61.4), 195, -8, e(-3.4)), ("back", (1.5, 64.5), 20, 9, e(-3.4)), ("neutrals", (-6, 57.5), 75, 3, e(-3.2)),
-          ("river", (2.7, 80), 180, 2, e(-3.9)), ("far", (2.7, 106), 180, 4, e(-3.9)), ("beach", (0, 124), 180, 5, e(-3.4)), ("walls", (0, 131), 180, 7, e(-2.8)), ("gates", (0, 138.4), 180, 6, e(-2.7)),
+          ("river", (2.7, 76), 180, 2, e(-3.9)), ("mouth", (2.7, 86), 180, 4, e(-3.9)), ("first", (0, 47.5), 180, 0, e(-2)), ("behind", (2.7, 80), 10, 4, e(-3.9)), ("far", (2.7, 102), 180, 4, e(-3.9)), ("beach", (0, 124), 180, 5, e(-3.4)), ("walls", (0, 131), 180, 7, e(-2.8)), ("gates", (0, 138.4), 180, 6, e(-2.7)),
           ("between", (.4, 155), 180, 4, e(-1.4)), ("lawn", (0, 177), 180, 2), ("poets", (-6.2, 192), 180, -2), ("keep", (0, 190), 215, 6), ("door_house", (4.5, 209), 270, 2), ("from_south", (9, 233), 330, 6),
           ("stone_1", (.2, 4.4), 105, -8), ("stone_2", (-.6, 19.0), 120, -8, e(-.5)), ("stone_3", (1.6, 53.6), 238, -8, e(-2.7)), ("stone_4", (1.6, 177), 205, -4), ("on", (0, 228), 180, 3), ("look_back", (0, 214), 0, 4),
           ("hall", at(-7, -1.85), 270, 0), ("tower", at(-6.2, -6), 0, -3), ("listening", at(-3.8, -10), 262, -4), ("study", at(8.6, -10), 270, -4), ("model", at(12.8, -.7), 300, -8), ("library", at(9.2, 3), 235, -2), ("library_window", at(14, 6), 235, 0),
           ("salon", at(-6.6, 3), 215, 4), ("piano", at(0, 7.4), 130, -5), ("salon_window", at(2, 8), 180, 8))
-    level(-10, 3.6, rooms, elevator_core("cathedral_ashlar") + walls, props + house_props, lights, kinds=kinds, baseboard="pent_brass", walls_hide=True)
+    import os
+    bare = "BARE" in os.environ
+    level(-10, 3.6, [] if bare else rooms, elevator_core("cathedral_ashlar") + ([] if bare else walls), props + ([] if bare else house_props), [] if bare else lights, kinds=kinds, baseboard="pent_brass", walls_hide=True)
 
 
