@@ -82,8 +82,8 @@ func _ready() -> void:
 	_part("river", _strip(), 5.0)
 	var petals := PlaneMesh.new()
 	petals.size = Vector2(2, 2)
-	petals.subdivide_width = 15
-	petals.subdivide_depth = 13
+	petals.subdivide_width = 21
+	petals.subdivide_depth = 15
 	_crowd("petal", petals)
 	var quad := QuadMesh.new()
 	_crowd("soul", quad)

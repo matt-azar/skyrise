@@ -49,7 +49,7 @@ float beams(vec3 at) {
 	float high = clamp(at.y / 110.0, 0.0, 1.0);
 	float one = 0.5 + 0.5 * sin(a * 3.0 + high * 2.4 - TIME * 0.05);
 	float two = 0.5 + 0.5 * sin(a * 7.0 - high * 3.0 + TIME * 0.037 + 1.0);
-	return mix(0.66, 1.1, one * 0.68 + two * 0.32) * mix(0.9, 1.08, high);
+	return mix(0.76, 1.16, one * 0.68 + two * 0.32) * mix(0.92, 1.1, high);
 }
 
 // How much of a petal's own light is left, from 0 to 1. The outer ones go first.

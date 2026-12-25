@@ -213,8 +213,8 @@ func _show() -> void:
 	var leans := smoothstep(ROSE_AT - 3.0, ROSE_AT + 1.0, t) * (1.0 - smoothstep(0.0, 2.5, s))
 	rose.put_in("shaft", &"power", 0.0 if is_after else leans * 0.5)
 	rose.reveal("shaft", leans > 0.0 and not is_after)
-	for id: String in ["petal", "soul"]:
-		rose.reveal(id, t > 10.0)
+	rose.reveal("petal", t > 10.0)
+	rose.reveal("soul", t > 10.0 and leaves < 1.0)
 	rose.reveal("bee", t > 11.0 and leaves < 1.0)
 	rose.reveal("river", t > 3.0 and leaves < 1.0)
 	rose.reveal("spark", t > 3.0 and leaves < 1.0)
@@ -389,9 +389,12 @@ func _block(size: Vector3, at: Vector3, turn: float) -> void:
 	add_child(solid)
 
 
-## For pictures: shows a moment, by seconds since the touch and since sitting down.
+## For pictures: shows a moment, by seconds since the touch and since sitting down. After END_AT
+## it is the calm at the window.
 func hold(since_touch: float, since_seat := 0.0) -> void:
 	touched = since_touch
+	is_after = since_seat >= END_AT
+	dawn = 0.0
 	seated = since_seat
 	if since_seat >= WINDOW_AT:
 		_furnish()

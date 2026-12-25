@@ -248,22 +248,6 @@
 		]
 	},
 	{
-		"name": "paradiso_9_lift",
-		"level": 95,
-		"finale": true,
-		"at": [
-			0.9,
-			1.67,
-			8.2
-		],
-		"yaw": 14,
-		"pitch": 0,
-		"moment": [
-			40.0,
-			60.0
-		]
-	},
-	{
 		"name": "paradiso_9_after",
 		"level": 95,
 		"finale": true,
@@ -289,6 +273,30 @@
 		"pitch": 0
 	},
 	{
+		"name": "paradiso_9_book",
+		"level": 95,
+		"finale": true,
+		"at": [
+			0.75,
+			1.67,
+			6.9
+		],
+		"yaw": 205,
+		"pitch": -30
+	},
+	{
+		"name": "paradiso_9_tower",
+		"level": 95,
+		"finale": true,
+		"at": [
+			0.35,
+			1.2,
+			7.9
+		],
+		"yaw": 205,
+		"pitch": -8
+	},
+	{
 		"name": "paradiso_9_after_far",
 		"level": 95,
 		"finale": true,
@@ -311,5 +319,22 @@
 		],
 		"yaw": 130,
 		"pitch": 16
+	},
+	{
+		"name": "paradiso_9_lift",
+		"level": 95,
+		"finale": true,
+		"at": [
+			0.9,
+			1.67,
+			8.2
+		],
+		"yaw": 14,
+		"pitch": 0,
+		"moment": [
+			40.0,
+			60.0
+		],
+		"done": true
 	}
 ]

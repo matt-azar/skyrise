@@ -22,7 +22,7 @@ void vertex() {
 	vec3 eye = CAMERA_POSITION_WORLD - vec3(0.0, ground, 0.0);
 	vec3 way = eye - at;
 	side = normalize(vec3(way.z, 0.0, -way.x));
-	float size = COLOR.b * 8.0;
+	float size = COLOR.b * 8.0 * smoothstep(-0.02, 0.3, petal_light(where.x, where.y) - 0.02); // Gone with the light.
 	vec3 up = normalize(vec3(0.0, 1.0, 0.0) + normalize(vec3(way.x, 0.0, way.z)) * 0.12);
 	float breath = 1.0 + 0.012 * sin(TIME * 0.9 + mine.g * 40.0);
 	at += (side * VERTEX.x + up * (VERTEX.y + 0.42) * breath) * size;
