@@ -3,6 +3,7 @@ shader_type spatial;
 // path of Mercury as it is seen from the earth, engraved over all of it. The same is drawn below the water.
 render_mode unshaded, cull_disabled, shadows_disabled, fog_disabled;
 #include "d88_mirror.gdshaderinc"
+#include "res://game/finale/finale_detail.gdshaderinc"
 
 uniform sampler2D engraved : repeat_disable, filter_linear_mipmap_anisotropic; // tools/finale/land/d88_dome.py: how far from a line, and how far along it.
 uniform float lit = 0.0; // How many of the rings shine, from the lowest.
@@ -45,11 +46,12 @@ void fragment() {
 	vec2 on = vec2(fract(column), fract(high / 0.45)) * 0.45;
 	float lap = d88_line(min(on.x, on.y), 0.008, px);
 	// Hammer marks, seen by how they throw the light back.
-	vec2 beat = vec2(turn * around_, high) * 3.6;
-	vec2 cell = floor(beat);
-	vec3 dent = d88_chance(cell + 17.0);
-	float near = smoothstep(0.35, 0.06, px * 3.6 * 0.5);
-	vec2 dent_at = (fract(beat) - 0.5 - (dent.xy - 0.5) * 0.4);
+	float near = smoothstep(0.35, 0.06, px * 3.6 * 0.5) * step(0.25, finale_detail); // Not on Low, which is too coarse for them.
+	vec2 dent_at = vec2(0.0);
+	if (near > 0.0) {
+		vec2 beat = vec2(turn * around_, high) * 3.6;
+		dent_at = fract(beat) - 0.5 - (d88_chance(floor(beat) + 17.0).xy - 0.5) * 0.4;
+	}
 	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.001), way) + vec3(1e-12));
 	vec3 over = cross(way, side);
 	vec3 n = -way + side * ((lie.x - 0.5) * 0.13 + dent_at.x * 0.13 * near) + over * ((lie.y - 0.5) * 0.13 + dent_at.y * 0.13 * near);

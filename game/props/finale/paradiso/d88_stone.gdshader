@@ -18,6 +18,7 @@ uniform vec2 whole = vec2(1.0, 0.0); // Metal, and gold.
 uniform bool carved = false; // People, who have the marks of the tools on them.
 uniform bool shore = false; // Has the circles inlaid in its floor.
 uniform bool cut_by_water = false; // Only what stands above the pond is drawn.
+uniform float laid = 1.0; // How much its metal shows that it is laid on in squares. Nothing grows in squares.
 uniform bool loose = false; // It moves, so its texture must not hang in the world.
 uniform vec3 glow : source_color = vec3(0.0);
 
@@ -108,14 +109,14 @@ void fragment() {
 		float turn = atan(place.x, -place.z);
 		float high = place.y - water - 0.5;
 		if (abs(turn) < 0.1963) {
-			vec2 q = vec2(turn * 26.35, high - 4.9);
-			if (r_ > 26.95 && abs(q.x) < 2.75) {
+			vec2 q = vec2(turn * 26.35, high - 4.72);
+			if (r_ > 26.95 && abs(q.x) < 2.75 && abs(q.y) > 0.05) {
 				float fan = atan(abs(q.x), max(q.y, 0.001));
 				kind = q.y < 0.0 ? vec2(0.0, 1.0) : vec2(1.0, smoothstep(-0.25, -0.45, cos(fan * 26.0)));
 			}
 		} else if (high < 4.75) {
 			float x = (fract(turn / TAU * 48.0 + 0.5) - 0.5) / 48.0 * TAU * 26.35;
-			if (abs(x) < 1.36 && r_ > 26.68 && abs(high - 3.3) > 0.045) {
+			if (abs(x) < 1.36 && r_ > 26.68 && abs(high - 3.3) > 0.05) {
 				kind = high < 3.3 ? vec2(0.0, 1.0) : vec2(1.0, 0.0);
 				// In every second niche, how Mercury goes: a circle carried on a circle.
 				float bay = floor(turn / TAU * 48.0 + 0.5);
@@ -138,22 +139,22 @@ void fragment() {
 		}
 	}
 	float tongue = length(place.xz - vec2(0.0, 17.7));
-	if (shore && tongue < 1.75 && place.y < water + 0.3 && r_ < 18.3) {
-		kind = vec2(step(1.425, tongue));
-	}
 	float metal = smoothstep(0.35, 0.65, kind.x);
 	float second = smoothstep(0.35, 0.65, kind.y);
 	vec3 p = grain_at;
 	vec3 near = three(rock_color, p * 0.45, w);
-	vec3 far = three(rock_color, p.zxy * 0.11 + 0.37, w.zxy);
+	bool plain = finale_detail < 0.25; // On Low the drifts come from one side, and there are no veins.
+	vec3 far = plain ? texture(rock_color, vec2(p.x + p.z, p.y + p.z * w.y) * 0.11 + 0.37).rgb : three(rock_color, p.zxy * 0.11 + 0.37, w.zxy);
 	float grain = dot(near, vec3(0.333));
 	float cloud = dot(far, vec3(0.333));
 
 	// Stone: pale, with cooler and warmer drifts and joints between the slabs of the floor.
 	vec3 ground = stone * mix(0.72, 1.12, smoothstep(0.35, 0.95, grain * 0.6 + cloud * 0.4)) * mix(vec3(0.86, 0.97, 1.04), vec3(1.05, 1.0, 0.92), cloud);
 	// Veins, silver and darker green.
-	float thread = abs(three(rock_color, p.yzx * 0.19 + near * 0.05, w.yzx).g - 0.62 - 0.12 * cloud);
-	ground *= 1.0 - 0.45 * smoothstep(0.035, 0.0, thread);
+	if (!plain && kind.x < 0.65 && kind.y < 0.65) {
+		float thread = abs(three(rock_color, p.yzx * 0.19 + near * 0.05, w.yzx).g - 0.62 - 0.12 * cloud);
+		ground *= 1.0 - 0.45 * smoothstep(0.035, 0.0, thread);
+	}
 	float inlaid = 0.0;
 	if (shore) {
 		float up = smoothstep(0.9, 0.97, n.y);
@@ -163,10 +164,10 @@ void fragment() {
 			float turn = atan(place.x, -place.z);
 			float slabs = 48.0;
 			float joint = d88_line((fract(turn / TAU * slabs + 0.5) - 0.5) / slabs * TAU * r, 0.004, px) * step(r, 21.5);
-			joint = max(joint, d88_line((fract(turn / TAU * slabs) - 0.5) / slabs * TAU * r, 0.004, px) * step(21.6, r));
+			joint = max(joint, d88_line((fract(turn / TAU * slabs) - 0.5) / slabs * TAU * r, 0.004, px) * step(21.6, r)) * step(1.6, tongue);
 			vec3 own = d88_chance(vec2(floor(turn / TAU * slabs + (r > 21.55 ? 0.0 : 0.5)), floor(r > 21.55 ? 5.0 : r > 19.2 ? 1.0 : r * 2.0)));
 			ground *= mix(1.0, 0.62, joint * up) * mix(1.0, 0.86 + 0.22 * own.x, up);
-			if (tongue < 1.43 && r < 17.95) {
+			if (tongue < 1.45 && r < 18.55 && place.y < water + 0.25) {
 				inlaid = max(max(d88_line(tongue - 1.3, 0.008, px), d88_line(tongue - 1.24, 0.004, px)), star(place.xz - vec2(0.0, 18.35), 0.24, px)) * up;
 				float ray = (fract(atan(place.x, place.z - 17.7) / TAU * 48.0) - 0.5) / 48.0 * TAU * tongue;
 				inlaid = max(inlaid, d88_line(ray, 0.012 * clamp((tongue - 0.95) / 0.27, 0.0, 1.0), px) * step(0.95, tongue) * step(tongue, 1.24) * up);
@@ -198,7 +199,7 @@ void fragment() {
 	flat_.x += floor(flat_.y) * 0.37;
 	vec3 lie = d88_chance(floor(flat_));
 	vec2 on = fract(flat_);
-	float soft = clamp(1.4 - (fwidth(flat_.x) + fwidth(flat_.y)) * 2.0, 0.0, 1.0);
+	float soft = clamp(1.4 - (fwidth(flat_.x) + fwidth(flat_.y)) * 2.0, 0.0, 1.0) * laid;
 	lie = mix(vec3(0.5), lie, soft);
 	float lap = smoothstep(0.06, 0.0, min(on.x, on.y)) * soft;
 	vec3 leaf = mix(silver, gold, second) * mix(vec3(1.0), vec3(mix(0.86, 1.1, lie.x)), reads == 2 ? 0.4 : 1.0);
