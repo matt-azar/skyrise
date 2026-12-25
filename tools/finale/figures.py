@@ -10,9 +10,9 @@ Each file in tools/finale/figures/ holds a dictionary FIGURES, and each entry ma
   "name": {
     "body": {"sex", "old", "weight", "muscle", "height"},   see Body in body.py. What is left out differs from figure to figure
     "pose": {...},                                          see body.py
-    "cloth": {"kind": "cloak" | "shroud", "length": 1.3},   or left out
+    "cloth": {"kind": "cloak" | "shroud", "length": 1.3},   or left out. "torn": 0.4 frays its hem that deep
     "hair": "long",                                         one of STYLES in sculpt.py, "shorn", True for any, or left out for any or none
-    "beard": 0.06,                                          how long, or False, or left out
+    "beard": 0.06,                                          how long, or False, or left out. "torn": 0.4 frays its hem that deep
     "face": "grief",                                        one of FACES in body.py, or left out for one that suits the pose
     "seed": 7,                                              who it is, if not the one that goes with the name. None is the plain body
     "add": [function(body) -> trimesh.Trimesh],             things worn or held, placed by body.at and body.turned
@@ -184,7 +184,14 @@ def drape(cloth, body, skin):
     done = None
     for across, steps, rounds in ((52, 700, 12), (104, 220, 14), (cloth.get("fine", 170), 90, 12)):
         done = hang(cloth, body, skin, across, steps, rounds, done)
-    _, p, ids = done
+    flat, p, ids = done
+    if cloth.get("torn"): # Slits and tatters that run up from the hem, and a few holes.
+        around, r = np.arctan2(*flat.T), np.hypot(*flat.T)
+        seed = cloth.get("seed", 0)
+        fray = sum(a * np.abs(np.sin(around * k + seed + r * 1.5 * np.sin(k + seed))) ** 3 for a, k in ((0.55, 3.5), (0.45, 7.5), (0.3, 17.0)))
+        spots = np.sin(flat[:, 0] * 17 + seed) * np.sin(flat[:, 1] * 14 + seed * 2) + 0.4 * np.sin(flat[:, 0] * 41 + flat[:, 1] * 33)
+        gone = (r > r.max() - cloth["torn"] * (0.08 + fray)) | ((spots > 1.08) & (r > 0.45 * r.max()))
+        ids = np.where(ids >= 0, np.where(gone[ids], -1, ids), -1)
     quads = np.stack([ids[:-1, :-1], ids[1:, :-1], ids[1:, 1:], ids[:-1, 1:]], -1).reshape(-1, 4)
     quads = quads[(quads >= 0).all(1)]
     mesh = trimesh.Trimesh(p, np.concatenate([quads[:, [0, 2, 1]], quads[:, [0, 3, 2]]]), process=False)
