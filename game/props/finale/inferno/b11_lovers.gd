@@ -29,7 +29,7 @@ func _ready() -> void:
 	_pair.scale = Vector3.ONE * SIZE
 	for each: Array in [["b11_lover", Vector3(0.1, -0.9, 0), "#d9cdbf"], ["b11_beloved", Vector3(-0.42, -1.05, 0.12), "#e6dccf"]]:
 		var marble := FinaleFigures.stone(Color(String(each[2])), 0.6, 0.0, 0.12)
-		marble.set_shader_parameter(&"seen", Vector2(0.4, 0.55))
+		marble.set_shader_parameter(&"seen", Vector2(0.4, 0.42))
 		var figure := FinaleFigures.one(each[0], marble)
 		figure.position = each[1]
 		_pair.add_child(figure)

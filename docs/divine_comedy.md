@@ -48,7 +48,7 @@ Pictures by Gustave Doré, William Blake and Giovanni di Paolo may hang or be ca
 
 **No living people.** The dead are carved stone or metal in the Inferno, which move only as stone would: driven by wind, frozen, rolling. In Purgatorio they are carvings and voices. In Paradiso they are lights.
 
-`tools/finale/figures.py` sculpts people in any pose, with cloth that falls by itself. Add yours in `tools/finale/figures/<level>.py` and look at them with `--look`. `FinaleFigures` puts one or a crowd in the game. They are good enough to stand in front of, so use them.
+`tools/finale/figures.py` sculpts people in any pose, with cloth that falls by itself. Add yours in `tools/finale/figures/<level>.py` and look at them with `--look`. Whoever is left without an age, build, face, hair or beard gets their own from their name, so give only what matters: `"face": "grief"` (also `calm`, `stern`, `weeping`, `anger`, `fear`, `pain`, `sleep`), `"hair": "long"`, `"beard": 0.06`, or another `"seed"` for another person. `FinaleFigures` puts one or a crowd in the game, and each of a crowd differs a little. `FinaleFigures.look("bronze")` is their material: `ash`, `marble`, `limestone`, `bronze`, `gilt` or `ice`. A level with a shader of its own for its people should include `figure_carving.gdshaderinc`, which has the tool marks, dirt and shadows. They are good enough to stand in front of, so use them.
 
 ## The poem
 
@@ -72,7 +72,7 @@ B11 is the example. Read its files before starting: `tools/finale/land/b11.py`, 
 
 1. **Land.** `tools/finale/land/<level>.py` describes the place as a distance function and calls `carve()` from `tools/finale/rock.py`. It takes some seconds, so try things. Rock, cliffs, ice, dunes, water beds, shells of marble and gold can all be made this way. Halls with straight lines, columns and carving are better built with `tools/cathedral/mesh.py`.
 2. **Light.** It is painted into the land by `carve()`, so there is no bake. A level has two key lights with soft shadows and light from above and below, set by `look()` in `tools/floors/finale_kit.py`, which also sets the fog, the air and the sky. `FinaleGround.of(self).shine("key_a", color, energy)` changes them while the player is there. Every shader of ours includes `game/finale/finale_light.gdshaderinc` and calls `finale_light()`, or it is not lit by them. Ordinary materials get the light from above only, and live lamps.
-3. **People.** `tools/finale/figures/<level>.py`, then `figures.py NAME --look`. `FinaleFigures.stone(...)` is their material.
+3. **People.** `tools/finale/figures/<level>.py`, then `figures.py NAME --look`. `FinaleFigures.look(...)` or `stone(...)` is their material.
 4. **Floor.** A file for the level beside `tools/floors/<set>.py`, such as `inferno_b12.py`, `purgatorio_80.py` or `paradiso_87.py`, with a `build()`: `look()`, the gates, the act, other props, `looks()` for its views, then `level()`. Rooms and walls can be left out where the land is the place. `python3 tools/floors/inferno.py 12` writes that level alone. Its views go to `data/finale/views/`.
 5. **Act**, in `game/props/finale/<set>/`.
 6. **Pictures.** `.claude/skills/cloud/picture.sh inferno_2` takes the level's views. Look at each one as a painter would, and go round again until it is as good as this can be. Compare it with Doré, Blake or di Paolo. Add `"done": true` to a view for the level after its act.

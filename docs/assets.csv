@@ -6403,3 +6403,5 @@ art/sounds/loop_b18_wind.ogg,"Wind over ice, made by tools/audio/finale_b18.py",
 art/sounds/loop_b18_shaft.ogg,"A gap in ice, made by tools/audio/finale_b18.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_b18_brook.ogg,"A brook in a cave, made by tools/audio/finale_b18.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_b18_stars.ogg,"High open fifths, made by tools/audio/finale_b18.py",Made for Skyrise,Skyrise,Own work
+art/textures/finale_carving/tool.png,"Chisel and rasp marks, drawn by tools/finale/carving.py",Made for Skyrise,Skyrise,Own work
+art/textures/finale_carving/worn.png,"Pores, cracks and veins, drawn by tools/finale/carving.py",Made for Skyrise,Skyrise,Own work

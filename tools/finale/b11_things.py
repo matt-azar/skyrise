@@ -32,11 +32,14 @@ def person(name):
     head, blob = json.loads(data[20:20 + size]), data[28 + size:]
     made = head["meshes"][0]["primitives"][0]
 
-    def read(id_, kind, wide):
+    def read(id_, wide):
         entry = head["accessors"][id_]
+        kind = {5126: "<f4", 5125: "<u4", 5123: "<u2", 5121: "u1"}[entry["componentType"]]
         return np.frombuffer(blob, kind, entry["count"] * wide, head["bufferViews"][entry["bufferView"]]["byteOffset"]).reshape(-1, wide)
 
-    return read(made["attributes"]["POSITION"], "<f4", 3).astype(float), read(made["indices"], "<u4", 1).reshape(-1, 3).astype(int), read(made["attributes"]["COLOR_0"], "<f4", 4)[:, 0].astype(float)
+    tone = read(made["attributes"]["COLOR_0"], 4)[:, 0]
+    return (read(made["attributes"]["POSITION"], 3).astype(float), read(made["indices"], 1).reshape(-1, 3).astype(int),
+            tone / (np.iinfo(tone.dtype).max if tone.dtype.kind == "u" else 1.0))
 
 
 def keep(name, v, f, tone, faces=None, extra=None):
@@ -150,7 +153,7 @@ def book():
     back.vertices += [0, 0.006, 0]
     pieces.append(back)
     mesh = trimesh.util.concatenate(pieces)
-    keep("book", np.asarray(mesh.vertices), np.asarray(mesh.faces), np.clip(shade(mesh, [mesh]) * 1.1, 0.25, 1))
+    keep("book", np.asarray(mesh.vertices), np.asarray(mesh.faces), np.clip(shade(mesh, [mesh])[:, 0] * 1.1, 0.25, 1))
     leaf = page(0.0, 1, wide * 0.97)
     leaf[:, :, 1] = 0.012 * np.sin(np.pi * s)[None]
     one = sheet(leaf)

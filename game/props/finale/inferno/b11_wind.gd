@@ -272,6 +272,7 @@ func _add_large() -> void:
 	dice.seed = 21
 	var pale := _soul_material(Color("#d8ccbc"))
 	pale.set_shader_parameter(&"along", true)
+	FinaleFigures.carve(pale)
 	pale.set_shader_parameter(&"streams", 1.0)
 	for i: int in LARGE.size():
 		var mesh := FinaleFigures.mesh(LARGE[i]) if LARGE[i].begins_with("b11") else thing(LARGE[i])

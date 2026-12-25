@@ -4,6 +4,7 @@ shader_type spatial;
 // the storm has turned, which B11Wind counts, so that it can slow down.
 render_mode cull_disabled, skip_vertex_transform;
 #include "res://game/finale/finale_light.gdshaderinc"
+#include "res://game/finale/figure_carving.gdshaderinc"
 #include "b11_core.gdshaderinc"
 
 uniform vec3 color : source_color = vec3(0.6);
@@ -18,6 +19,9 @@ const float SLOPE = 0.0144033; // Meters down for each degree.
 
 varying vec3 at;
 varying vec3 facing;
+varying vec3 own; // Where a point is on the figure itself, for its carving.
+varying vec3 own_facing;
+varying float shape;
 varying float trails; // Cloth and hair behind are darker than the bodies.
 
 void vertex() {
@@ -25,6 +29,9 @@ void vertex() {
 	vec3 home = MODEL_MATRIX[3].xyz;
 	mat3 lean = mat3(MODEL_MATRIX);
 	vec3 p = VERTEX;
+	own = VERTEX;
+	own_facing = NORMAL;
+	shape = along ? figure_open(NORMAL, UV2, CUSTOM0.xy).w : 0.0;
 	float behind = max(-0.55 - p.z, 0.0);
 	p.xy += vec2(0.6, 1.0) * sin(TIME * 7.0 + p.z * 4.2 + way.z * 40.0) * behind * 0.09 * streams;
 	if (leaves) {
@@ -59,7 +66,16 @@ void fragment() {
 	vec3 n = normalize(FRONT_FACING ? facing : -facing);
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
 	vec3 way = core_way(at);
-	vec3 base = color * mix(0.22, 1.0, COLOR.r) * mix(vec3(1.0), vec3(0.3, 0.28, 0.33), trails);
+	vec3 stone = color;
+	if (along) { // These come close enough to see how they were cut.
+		vec3 side = normalize(own_facing);
+		vec3 cut = side;
+		float gloss;
+		float metal = 0.0;
+		stone = figure_carving(color, 0.2, COLOR.r, shape, own, vec3(0.0, 1.0, 0.0), distance(CAMERA_POSITION_WORLD, at), 0.0, cut, gloss, metal) * 1.25;
+		n = normalize(n + (cut - side) * 0.8);
+	}
+	vec3 base = stone * mix(0.22, 1.0, COLOR.r) * mix(vec3(1.0), vec3(0.3, 0.28, 0.33), trails);
 	vec3 light = finale_light(at, n, COLOR.r, vec2(0.22, 0.0), 0.0) + core_light(at, n, way);
 	light /= 1.0 + light * 0.28;
 	ALBEDO = base;
