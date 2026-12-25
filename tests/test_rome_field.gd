@@ -3,10 +3,7 @@ extends TestSuite
 
 
 func _enter() -> void:
-	await start_game()
-	await game.floors.load_floor(33)
-	game.elevator.place_at(33)
-	await physics_frames(3)
+	await start_on(33)
 
 
 func _prop(id: String) -> Prop:

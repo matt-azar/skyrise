@@ -4,7 +4,7 @@ extends TestSuite
 
 func _find(prop: String) -> Node3D:
 	if game == null:
-		await start_game()
+		await start_on(70)
 	if game.floors.level != 70 and game.floors.level != 71:
 		await game.floors.load_floor(70)
 		game.elevator.place_at(70)

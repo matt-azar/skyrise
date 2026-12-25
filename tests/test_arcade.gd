@@ -105,8 +105,7 @@ func test_pinballs_stay_on_the_table() -> void:
 
 
 func test_playing_saves_scores_and_idle_screens_stop() -> void:
-	await start_game()
-	await ride_to(12)
+	await start_on(12)
 	var station := _station("MothHour")
 	var key := station.station_key()
 	game.player.place(station.global_position + Vector3(0, 0, -1.0) + Vector3.DOWN * (station.global_position.y - Building.elevation(12) - 0.02))
@@ -138,8 +137,7 @@ func test_playing_saves_scores_and_idle_screens_stop() -> void:
 
 
 func test_an_unfinished_game_counts() -> void:
-	await start_game()
-	await ride_to(12)
+	await start_on(12)
 	var station := _station("NightWatch")
 	var key := station.station_key()
 	station.game.begin()

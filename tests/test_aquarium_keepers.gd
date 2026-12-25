@@ -144,7 +144,8 @@ func test_phone_and_checkers() -> void:
 
 func test_every_keepers_prop_stands() -> void:
 	await start_game()
+	var kinds: Dictionary = Building.read_json("res://data/props/aquarium_keepers.json").props
 	for file: String in DirAccess.get_files_at("res://game/props/generated/"):
-		if (Building.read_json("res://data/props/aquarium_keepers.json").props as Dictionary).has(file.get_basename()):
+		if kinds.has(file.get_basename()):
 			_add(file.get_basename(), Vector3(randf() * 20.0, 60, 0))
 	await physics_frames(20)

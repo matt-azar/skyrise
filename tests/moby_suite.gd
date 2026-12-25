@@ -8,7 +8,7 @@ const HEIGHTS: Array[float] = [0.0, 6.0, 10.4, 14.6] # Of each storey above the 
 ## Loads the floor once and returns the prop with this node name, such as "ChapelPulpit".
 func enter(prop: String, storey := 0) -> Node3D:
 	if game == null:
-		await start_game()
+		await start_on(53 + storey)
 	if game.floors.level < 53 or game.floors.level > 56:
 		await game.floors.load_floor(53 + storey)
 		game.elevator.place_at(53 + storey)
