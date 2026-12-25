@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 2952faf63d6314dad14f0d1ca9fae98c as 16288631e66711a7b17a45a5a7b3fc5a
+; built from eadf1af46c2cc19250f6adf23b0dec75 as 03df488d44db8c75dd72981e1aa9f023
 
 [ext_resource type="PackedScene" path="res://game/props/generated/finale_canto.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/finale_gate.tscn" id="ext_2"]
@@ -42,19 +42,19 @@ leads_to = 85
 transform = Transform3D(-0.9659258, 0, -0.25881907, 0, 1, 0, 0.25881907, 0, -0.9659258, -19.7, 6.5, 2.7)
 part = "purgatorio"
 canto = 19
-key_a = 0.25
+key_a = 0.02
 
 [node name="Canto20" parent="Props" unique_id=1655119551 instance=ExtResource("ext_1")]
 transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.99026805, -2.6, 0.03, -9.9)
 part = "purgatorio"
 canto = 20
-key_a = 0.25
+key_a = 0.02
 
 [node name="Canto21" parent="Props" unique_id=1655119552 instance=ExtResource("ext_1")]
 transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, 18, 0.03, -9.5)
 part = "purgatorio"
 canto = 21
-key_a = 0.25
+key_a = 0.02
 
 [node name="Lights" type="Node3D" parent="." unique_id=1248269165]
 

@@ -2,7 +2,7 @@ shader_type spatial;
 // The marble of the mountain of Purgatorio: finale_rock.gdshader with beds that slope a little, a different
 // warmth in each, dark thin joints between them and gray weather streaks down the cliffs. The second
 // texture (grass, sand) shows where the paint is 0, and gathers along the joints and on flat places.
-#include "finale_light.gdshaderinc"
+#include "res://game/finale/finale_light.gdshaderinc"
 
 uniform sampler2D rock_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
