@@ -202,6 +202,8 @@ func _start() -> void:
 	if Args.has("warm"):
 		floor_from = 0.5
 		await floors.compile_all(func(share: float) -> void: progress = share * floor_from)
+	if is_seen and not is_first_start:
+		_ask_for_shaders() # They are kept from the last time, and come in with the floor.
 	Lettering.prepare(self)
 	floors.progressed.connect(func(share: float) -> void: progress = lerpf(floor_from, 0.9, share))
 	var resumed := int(saved.get("level", 0)) == level
@@ -241,34 +243,30 @@ func _shaders_wanted() -> String:
 ## Draws what the player will see first, all the way around, while the loading screen
 ## still covers it. Otherwise pipelines and reflections would hold up the first frames.
 ## On a first start it comes into sight a little at a time, as each frame waits for
-## whatever is new in it, and the bar should go on. Nothing moves meanwhile, so nothing notices being
-## looked at.
+## whatever is new in it, and the bar should go on. Nothing moves meanwhile, so nothing
+## notices being looked at.
 func _look_around() -> void:
 	get_tree().paused = true
 	var camera := player.camera
 	var ahead := camera.global_transform
-	var sight := camera.cull_mask
 	var far := camera.far
 	var reflections: Array[Node] = floors.find_children("*", "ReflectionProbe", true, false).filter(
 			func(probe: ReflectionProbe) -> bool: return probe.visible)
 	for probe: ReflectionProbe in reflections:
 		probe.hide()
-	# With 3D on and nothing in sight, Godot starts on the pipelines of everything there
-	# is, and no frame has to wait for them.
-	camera.cull_mask = 0
+	# 3D stays off while Godot's threads make the pipelines for everything there is. Parts of
+	# drawing the floor would wait in line behind them, and so would all of the physics.
+	PhysicsServer3D.set_active(false)
 	await _work_off(0.91)
-	get_viewport().disable_3d = false
-	await _draw(FEWEST_FRAMES)
-	await _work_off(0.93)
-	# The first sight of baked light makes it start on other pipelines for everything,
-	# so it gets one glimpse, and then the time to make them.
-	camera.far = NEAREST
-	camera.cull_mask = sight
-	await _draw(1)
-	camera.cull_mask = 0
-	await _draw(FEWEST_FRAMES)
+	if is_first_start:
+		await _ask_for_pipelines(false)
+		await _work_off(0.92)
+		_ask_for_shaders()
+		await _work_off(0.93)
+	await _ask_for_pipelines(true)
 	await _work_off(0.95)
-	camera.cull_mask = sight
+	PhysicsServer3D.set_active(true)
+	get_viewport().disable_3d = false
 	if _is_closing:
 		return
 	for way: int in range(1, WAYS + 1): # The last is straight ahead again.
@@ -290,6 +288,34 @@ func _look_around() -> void:
 	get_tree().paused = false
 	await get_tree().physics_frame # The floor is solid again after this.
 	await get_tree().physics_frame
+
+
+## Has Godot make the shaders for baked light, which it otherwise starts on at the first
+## sight of such light, while that frame waits. Drawing for a bake turns them on, and an
+## empty mesh will do. When they are all new, this has to come last: loading a floor and
+## first drawing it wait for all the shaders there are, and would wait for these as well.
+func _ask_for_shaders() -> void:
+	var nothing := ArrayMesh.new()
+	RenderingServer.bake_render_uv2(nothing.get_rid(), [], Vector2i(4, 4))
+
+
+## Has Godot start on the pipelines for everything there is, in sight or not. It does so
+## whenever it draws in 3D, and starts again at the first baked light and the first
+## reflection. So this draws an empty place that can have both.
+func _ask_for_pipelines(lit: bool) -> void:
+	var place := SubViewport.new()
+	place.own_world_3d = true
+	place.size = Vector2i(16, 16)
+	place.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	place.add_child(Camera3D.new())
+	if lit:
+		place.add_child(ReflectionProbe.new())
+		var light := LightmapGI.new()
+		light.light_data = LightmapGIData.new()
+		place.add_child(light)
+	add_child(place)
+	await _draw(FEWEST_FRAMES)
+	place.queue_free()
 
 
 func _draw(frames: int) -> void:
