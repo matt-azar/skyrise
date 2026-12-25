@@ -10,12 +10,8 @@ var _handle: Interactable
 
 func _ready() -> void:
 	_lid = pivot(Vector3(0, 1.0, 0.36))
-	rounded(Vector3(0.74, 0.42, 0.03), 0.01, Vector3(0, -0.2, 0), "#c4ccce r0.35 m0.6", _lid)
-	box(Vector3(0.4, 0.025, 0.04), Vector3(0, -0.36, 0.03), "#1a1d1e r0.5", _lid)
-	for i: int in 26:
-		var cube := rounded(Vector3.ONE * 0.05, 0.008, Vector3(-0.3 + 0.12 * (i % 6) + 0.02 * sin(i * 4.0), 0.66 + 0.02 * sin(i * 2.7), 0.08 + 0.05 * (i / 6)), "#d8f0f2 r0.05 a0.6")
-		cube.rotation = Vector3(i, i * 2.0, 0)
-		cube.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	part(RestStopParts.mesh("ice", "Lid"), Vector3.ZERO, _lid)
+	part(RestStopParts.mesh("ice", "Ice"), Vector3.ZERO).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_handle = handle("Open the ice bin", Vector3(0.76, 0.5, 0.14), Vector3(0, 0.82, 0.4), _use)
 	loop("loop_freezer", Vector3(0, 0.6, 0), -13.0, 10.0).play()
 

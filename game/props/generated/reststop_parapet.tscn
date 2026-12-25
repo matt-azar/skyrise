@@ -1,49 +1,15 @@
 [gd_scene format=3]
-; built from e1dd98f53315ba6a9053afc1c7ee3376 as efec481f32230461fca09e18dc7d0dab
+; built from b8407e08a9a8f59b6d61cd6f40902856 as b5ce496981893d1daf2b9a2a7692f96a
 
-[ext_resource type="Material" path="res://art/materials/reststop_stucco.tres" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/reststop_parapet/parapet.glb" id="ext_1"]
 
-[sub_resource type="BoxMesh" id="box_1"]
-lightmap_size_hint = Vector2i(26, 34)
-material = ExtResource("ext_1")
-add_uv2 = true
-size = Vector3(2, 0.42, 0.19999999)
-
-[sub_resource type="BoxShape3D" id="box_4"]
-size = Vector3(2, 0.42, 0.19999999)
-
-[sub_resource type="StandardMaterial3D" id="paint_3774e3b3ad"]
-resource_name = "#5c6668 r0.5 m0.6"
-albedo_color = Color(0.36078432, 0.4, 0.40784314, 1)
-metallic = 0.6
-roughness = 0.5
-
-[sub_resource type="BoxMesh" id="box_2"]
-lightmap_size_hint = Vector2i(26, 26)
-material = SubResource("paint_3774e3b3ad")
-add_uv2 = true
-size = Vector3(2, 0.035, 0.28)
-
-[sub_resource type="BoxMesh" id="box_3"]
-lightmap_size_hint = Vector2i(24, 26)
-material = SubResource("paint_3774e3b3ad")
-add_uv2 = true
-size = Vector3(2, 0.049999997, 0.012)
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(2, 0.46, 0.27)
 
 [node name="ReststopParapet" type="StaticBody3D" unique_id=330015493]
 
-[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
-mesh = SubResource("box_1")
-
 [node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
-shape = SubResource("box_4")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
+shape = SubResource("box_1")
 
-[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4375, 0)
-mesh = SubResource("box_2")
-
-[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.134)
-mesh = SubResource("box_3")
+[node name="Parapet1" parent="." unique_id=1658242464 instance=ExtResource("ext_1")]
