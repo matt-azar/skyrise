@@ -116,22 +116,7 @@
       {"size": [0.03, 0.146, 0.206], "at": [0.3, 0.318, -1.25], "material": "#4a2246 r0.4", "solid": false},
       {"size": [0.07, 0.05, 0.07], "at": [0.3, 0.46, -1.25], "material": "#4a2246 r0.4", "solid": false, "shape": "sphere"}
     ]},
-    "mall_w15_summer": {"merge": true, "boxes": [
-      {"size": [0.5, 0.02, 0.085], "at": [-0.05, 0.62, -0.52], "material": "#f4ead8 r0.8", "turn": [36, 0, 0], "solid": false},
-      {"size": [0.5, 0.02, 0.085], "at": [-0.05, 0.675, -0.595], "material": "#d86c9c r0.45", "turn": [36, 0, 0], "solid": false},
-      {"size": [0.5, 0.02, 0.085], "at": [-0.05, 0.73, -0.67], "material": "#f4ead8 r0.8", "turn": [36, 0, 0], "solid": false},
-      {"size": [0.5, 0.02, 0.085], "at": [-0.05, 0.785, -0.745], "material": "#d86c9c r0.45", "turn": [36, 0, 0], "solid": false},
-      {"size": [0.5, 0.02, 0.085], "at": [-0.05, 0.84, -0.82], "material": "#f4ead8 r0.8", "turn": [36, 0, 0], "solid": false},
-      {"size": [0.5, 0.02, 0.085], "at": [-0.05, 0.895, -0.895], "material": "#d86c9c r0.45", "turn": [36, 0, 0], "solid": false},
-      {"size": [0.5, 0.02, 0.095], "at": [-0.05, 0.6, -0.46], "material": "#d86c9c r0.45", "turn": [-7, 0, 0], "solid": false},
-      {"size": [0.5, 0.02, 0.095], "at": [-0.05, 0.612, -0.36], "material": "#f4ead8 r0.8", "turn": [-7, 0, 0], "solid": false},
-      {"size": [0.5, 0.02, 0.095], "at": [-0.05, 0.624, -0.26], "material": "#d86c9c r0.45", "turn": [-7, 0, 0], "solid": false},
-      {"size": [0.5, 0.02, 0.095], "at": [-0.05, 0.636, -0.16], "material": "#f4ead8 r0.8", "turn": [-7, 0, 0], "solid": false},
-      {"size": [0.5, 0.02, 0.095], "at": [-0.05, 0.648, -0.06], "material": "#d86c9c r0.45", "turn": [-7, 0, 0], "solid": false},
-      {"size": [0.01, 0.72, 1.44], "at": [-0.29, 0.3, -0.28], "material": "wood", "radius": 0.015, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.72, -0.72]], "sides": 8},
-      {"size": [0.01, 0.42, 1.24], "at": [-0.29, 0.3, -0.72], "material": "wood", "radius": 0.015, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.42, 0.62]], "sides": 8},
-      {"size": [0.01, 0.72, 1.44], "at": [0.19, 0.3, -0.28], "material": "wood", "radius": 0.015, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.72, -0.72]], "sides": 8},
-      {"size": [0.01, 0.42, 1.24], "at": [0.19, 0.3, -0.72], "material": "wood", "radius": 0.015, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.42, 0.62]], "sides": 8},
+    "mall_w15_summer": {"merge": true, "models": [{"scene": "res://art/models/mall_deckchair/mall_deckchair.gltf", "at": [-0.05, 0.3, -0.56]}], "boxes": [
       {"size": [0.24, 1.75, 0.2], "at": [-0.25, 0.3, -0.98], "material": "white_gloss", "radius": 0.018, "solid": false, "shape": "tube", "points": [[0, 0, 0], [-0.12, 1.75, 0.1]], "sides": 8},
       {"size": [1.24, 0.3, 1.24], "at": [-0.36, 1.78, -0.86], "material": "#f0b040 r0.7", "solid": false, "shape": "lathe", "points": [[0, 0.3], [0.35, 0.2], [0.62, 0.02], [0.61, 0], [0.34, 0.17], [0, 0.27]], "sides": 16},
       {"size": [0.32, 0.32, 0.32], "at": [0.22, 0.3, -0.15], "material": "#d86c9c r0.25", "solid": false, "shape": "sphere"},
