@@ -1,0 +1,161 @@
+#!/usr/bin/env bash
+# One heavy job at a time on the whole computer, and none while it is hot.
+#   scripts/heavy COMMAND...   Waits for its turn, then runs COMMAND. For work that no script here does,
+#                              such as carving or Blender
+# scripts/generate, test, shots, bench, bake and the others wait by themselves, through common.sh.
+# ./play never waits, and jobs wait while it or Dinosaur Park is open. A computer whose processor doesn't say how warm
+# it is, such as a cloud container, never waits either.
+#
+# The turn is the lock ~/.local/state/heavy-job.lock. Dinosaur Park's agents share the graphics card
+# through another lock, so a turn holds both. Someone who runs a script under either lock by hand has
+# the turn already.
+# A job starts at once on a cool computer. After a hot moment, or a job of over a minute, the computer
+# must first stay cool for two minutes. A job is paused once the processor stays at 92 °C, or the graphics
+# card at 86, for 12 seconds. It goes on at 72 and 70, and its output says so. One busy core can take
+# dellpc from 65 to 97 °C in two seconds. Don't trust a frame time measured across a pause.
+# Dinosaur Park's tools/turn.sh does the same with the same locks: change both together.
+#
+# SKYRISE_HOT and SKYRISE_HOT_CARD set the limits for starting, in °C. SKYRISE_SKIP_TURN=1 is for Matt:
+# it never waits.
+
+turn_lock="${XDG_STATE_HOME:-$HOME/.local/state}/heavy-job.lock"
+card_lock="$HOME/.cache/dinopark-agents/gpu.lock"
+turn_files=()
+tick="${SKYRISE_HEAT_TICK:-3}" # Seconds between looks at the temperature.
+
+# The processor's temperature in °C, or nothing if it can't be read.
+processor_heat() {
+	local sensor kind
+	for sensor in "${SKYRISE_SENSORS:-/sys/class/hwmon}"/hwmon*; do
+		kind="$(cat "$sensor/name" 2>/dev/null)" || continue
+		[[ "$kind" == coretemp || "$kind" == k10temp ]] || continue
+		kind="$(cat "$sensor/temp1_input" 2>/dev/null)" || continue
+		[[ "$kind" =~ ^[0-9]+$ ]] && echo $((kind / 1000)) && return
+	done
+	return 0
+}
+
+card_heat() {
+	local heat
+	heat="$(timeout 5 nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader 2>/dev/null | head -n 1)" || true
+	heat="${heat%%.*}"
+	if [[ "$heat" =~ ^[0-9]+$ ]]; then echo "$heat"; else echo 0; fi
+}
+
+# Whether this script was started by something that has the file open, as whoever holds a lock does.
+held_above() { # FILE
+	local file pid=$$ open
+	file="$(stat -L -c %d:%i "$1" 2>/dev/null)" || return 1
+	while [[ "$pid" =~ ^[0-9]+$ ]] && ((pid > 1)); do
+		open="$(stat -L -c %d:%i "/proc/$pid/fd/"* 2>/dev/null)" || true
+		[[ $'\n'"$open"$'\n' != *$'\n'"$file"$'\n'* ]] || return 0
+		pid="$(awk '/^PPid:/ {print $2}' "/proc/$pid/status" 2>/dev/null)" || return 1
+	done
+	return 1
+}
+
+# Matt's own game, as ./play starts it: every script starts Godot in another way, or adds --cctv.
+# Or Dinosaur Park, whose project is in a folder named godot. Its agents' runs hold the turn, so what
+# is open during this turn is Matt's.
+someone_plays() {
+	pgrep -a -u "$(id -u)" 'godot|DinosaurPark|park-view' 2>/dev/null |
+		grep -E -- 'godot --path [^ ]+ --( |$)|godot --path [^ ]+/godot( |$)|^[0-9]+ ([^ ]*/)?(DinosaurPark|park-view)' |
+		grep -vqE -- ' (--cctv|--headless|--editor)'
+}
+
+wait_for_lock() { # FILE. The lock is kept until this script and all it started have ended.
+	local open
+	exec {open}>>"$1"
+	turn_files+=("$open")
+	flock -n "$open" && return
+	echo "Waiting for another heavy job to end: $(tail -n 1 "$turn_lock" 2>/dev/null)" >&2
+	flock "$open"
+}
+
+below() { # PROCESS. Everything it started, and what those started.
+	local child
+	for child in $(pgrep -P "$1"); do
+		echo "$child"
+		below "$child"
+	done
+}
+
+# Runs beside a job until it ends. Pauses it while the computer is far too hot, and notes when a long
+# job ended. It signals only what the job started.
+watch_job() { # PROCESS
+	local job="$1" began=$SECONDS hot=0 paused=() heat card
+	trap '((${#paused[@]} == 0)) || kill -CONT "${paused[@]}" 2>/dev/null; exit' EXIT TERM INT HUP
+	# A log that is a file is shared, so that the job doesn't write over this. A pipe is opened only to
+	# speak, because whoever reads it waits until everyone has closed it.
+	say() { if [[ -f /dev/fd/3 ]]; then echo "$1" >&3; else echo "$1" >>"/proc/$job/fd/2"; fi || true; }
+	while kill -0 "$job"; do
+		sleep "$tick"
+		heat="$(processor_heat)" card="$(card_heat)"
+		if ((${#paused[@]})); then
+			((${heat:-0} <= 72 && card <= 70)) || continue
+			kill -CONT "${paused[@]}"
+			paused=()
+			say "Going on: processor $heat °C, card $card °C."
+		elif ((${heat:-0} < 92 && card < 86)); then
+			hot=0
+		elif ((++hot >= 4)); then
+			hot=0
+			paused=($(below "$job"))
+			((${#paused[@]})) || continue
+			kill -STOP "${paused[@]}"
+			say "Paused, too hot: processor $heat °C, card $card °C. Times measured in this run are wrong."
+		fi
+	done
+	((SECONDS - began < 60)) || touch "$turn_lock.long"
+}
+
+take_turn() { # What it is for
+	[[ -z "${SKYRISE_HAS_TURN:-}${SKYRISE_SKIP_TURN:-}" ]] || return 0
+	[[ -n "$(processor_heat)" ]] && command -v flock >/dev/null || return 0
+	mkdir -p "$(dirname "$turn_lock")"
+	if ! held_above "$turn_lock" && ! held_above "$card_lock"; then
+		wait_for_lock "$turn_lock"
+		echo "$(date '+%F %T') $root: $1" >"$turn_lock"
+		[[ ! -e "$card_lock" ]] || wait_for_lock "$card_lock"
+	fi
+	export SKYRISE_HAS_TURN=1 # Scripts that this one runs are part of its turn.
+	if someone_plays; then
+		echo "Waiting until the game is closed." >&2
+		while someone_plays; do sleep "$tick"; done
+	fi
+	local hot="${SKYRISE_HOT:-70}" hot_card="${SKYRISE_HOT_CARD:-65}" need=1 cool=0 looks=0 told= heat card ended
+	ended="$(stat -c %Y "$turn_lock.long" 2>/dev/null)" || ended=0
+	(($(date +%s) - ended >= 120)) || need=40
+	while :; do
+		heat="$(processor_heat)" card="$(card_heat)"
+		if ((${heat:-0} <= hot && card <= hot_card)); then
+			((++cool < need)) || break
+		else
+			cool=0 need=40
+		fi
+		if [[ -z "$told" ]]; then
+			echo "Letting the computer cool first: processor $heat °C, card $card °C." >&2
+			told=1
+		fi
+		if ((++looks > 600)); then
+			echo "Stopped: the computer did not cool down in half an hour (processor $heat °C, card $card °C). Tell Matt." >&2
+			exit 1
+		fi
+		sleep "$tick"
+	done
+	# Started through a shell that ends, so that a script's own `wait` doesn't wait for it. It lets go
+	# of the locks and of the output, or it would hold up whoever waits for those.
+	(
+		for file in "${turn_files[@]}"; do exec {file}>&-; done
+		if [[ -f /dev/fd/2 ]]; then exec 3>&2; else exec 3>/dev/null; fi
+		watch_job "$$" </dev/null >/dev/null 2>&1 &
+	)
+}
+
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+	set -euo pipefail
+	root="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+	[[ $# -ge 1 ]] || { echo "Usage: scripts/heavy COMMAND..." >&2; exit 2; }
+	take_turn "$*"
+	"$@"
+fi
