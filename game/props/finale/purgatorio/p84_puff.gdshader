@@ -14,6 +14,6 @@ void vertex() {
 void fragment() {
 	vec2 p = UV * 2.0 - 1.0;
 	float soft = p84_clouds(UV * 4.0 + COLOR.r * 30.0) * 1.3;
-	ALBEDO = vec3(0.88, 0.82, 0.75) * (finale_sky.rgb * 0.9 + finale_key_a_color.rgb * 0.22 + finale_key_b_color.rgb * 0.25);
+	ALBEDO = vec3(0.88, 0.82, 0.75) * (finale_sky.rgb * 0.9 + finale_key_a_color.rgb * 0.05 + finale_key_b_color.rgb * 0.36);
 	ALPHA = smoothstep(1.0, 0.1, length(p)) * soft * thick * COLOR.a;
 }
