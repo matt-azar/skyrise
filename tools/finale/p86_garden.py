@@ -78,9 +78,12 @@ class Tree:
         """The sprays as crossed cards. Each has the shade that its place in the crown gives it."""
         points, normals, uv, color, faces = [], [], [], [], []
         far = np.array([l[3] for l in self.leaves])
-        u0, v0 = (cell % 2) * 0.5, (cell // 2) * 0.5
+        u0, v0 = ((cell or 0) % 2) * 0.5, ((cell or 0) // 2) * 0.5
         for (at, size, out, deep) in self.leaves:
             tone = self.dice.random()
+            if cell is None: # The rosier sprays are farther out, and violet ones lie deeper.
+                pick = min(3, int(4 * (0.75 * tone + 0.55 * (1 - deep))))
+                u0, v0 = (pick % 2) * 0.5, (pick // 2) * 0.5
             for k in range(cards):
                 a = self.dice.uniform(0, 2 * np.pi)
                 tip = self.dice.uniform(0.15, 0.5) if k == 0 else self.dice.uniform(0.9, 1.35)
@@ -198,8 +201,9 @@ def bush(seed, cell):
 
 
 def bare(seed=32):
-    """The tree of the thirty-second canto. Its boughs spread wider the higher they are, and nothing grows on them."""
-    t = Tree(seed)
+    """The tree of the thirty-second canto. Its boughs spread wider the higher they are, and nothing grows on them
+    until the car is touched. Its blossom has a picture of its own, with four sprays."""
+    t, lot = Tree(seed), np.random.default_rng(seed + 1)
     path, way = t.bough([0, -0.3, 0], [0.03, 1, 0.02], 13.5, 0.62, 0.20, 14, 12, 0, 0.035, 2.6)
     roots(t, 0.62, 9, 1.8)
     for ring in range(6):
@@ -219,9 +223,19 @@ def bare(seed=32):
                     end, _ = t.bough(twig[2 + m], [np.cos(c), t.dice.uniform(0.2, 1.0), np.sin(c)], reach * 0.22, 0.016, 0.006, 3, 3, 0.2, 0.2)
                     out = np.array([np.cos(c), 0.5, np.sin(c)])
                     if t.dice.random() < 0.8:
-                        t.leaves.append((end[-1], t.dice.uniform(0.85, 1.35), out, 0.55 + 0.45 * t.dice.random()))
-                t.leaves.append((twig[-1], t.dice.uniform(0.9, 1.4), np.array([np.cos(b), 0.6, np.sin(b)]), 0.8))
-    return t, 3
+                        t.dice.random(2) # The boughs keep the shape that they had when these were drawn.
+                    t.leaves.append((end[-1], lot.uniform(0.62, 1.0), out, 0.78 + 0.22 * lot.random()))
+                    t.leaves.append((end[1] + lot.normal(0, 0.06, 3), lot.uniform(0.5, 0.8), out, 0.6 + 0.3 * lot.random()))
+                t.dice.random()
+                w = np.array([np.cos(b), 0.6, np.sin(b)])
+                t.leaves.append((twig[-1], lot.uniform(0.7, 1.05), w, 0.95))
+                for m in (1, 2, 3): # Close along the wood, as on a Judas tree, so the boughs show as they run.
+                    t.leaves.append((twig[m] + lot.normal(0, 0.05, 3), lot.uniform(0.45, 0.75), w + lot.normal(0, 0.4, 3), 0.45 + 0.13 * m))
+            for m in (3, 4, 5, 6):
+                t.leaves.append((limb[m] + lot.normal(0, 0.06, 3), lot.uniform(0.45, 0.7), lot.normal(0, 1, 3) + [0, 0.6, 0], 0.35 + 0.08 * m))
+    for m in range(4):
+        t.leaves.append((path[12] + lot.normal(0, 0.35, 3), 1.0, np.array([0, 1.0, 0]), 0.95))
+    return t, None
 
 
 def write_models(name, parts):

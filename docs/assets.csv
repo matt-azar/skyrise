@@ -6361,7 +6361,7 @@ art/textures/p86_leaves/,"Leaves or flowers of searsia_lucida, laid together by 
 art/textures/p86_leaves/,"Leaves or flowers of flower_gazania, laid together by tools/finale/p86_art.py",https://polyhaven.com/a/flower_gazania,James Ray Cock and Jenelle van Heerden,CC0
 art/textures/p86_leaves/,"Leaves or flowers of dandelion_01, laid together by tools/finale/p86_art.py",https://polyhaven.com/a/dandelion_01,Rob Tuytel and Rico Cilliers,CC0
 art/textures/p86_leaves/,"Leaves or flowers of celandine_01, laid together by tools/finale/p86_art.py",https://polyhaven.com/a/celandine_01,Rob Tuytel and Rico Cilliers,CC0
-art/textures/p86_leaves/,"Needles, blossom and most flower heads by tools/finale/p86_art.py, and ground.png by p86_garden.py",Made for Skyrise,Skyrise,Own work
+art/textures/p86_leaves/,"Needles, blossom.png and most flower heads by tools/finale/p86_art.py, and ground.png by p86_garden.py",Made for Skyrise,Skyrise,Own work
 art/textures/p86_fire/,Flames from a fluid simulation in tools/finale/p86_fire.py,Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/p86*.glb,"The land, trees and things of 86, by tools/finale/land/p86.py, p86_garden.py and p86_things.py",Made for Skyrise,Skyrise,Own work
 data/finale/p86*,The plan and the plants of 86 by tools/finale/p86_garden.py,Made for Skyrise,Skyrise,Own work

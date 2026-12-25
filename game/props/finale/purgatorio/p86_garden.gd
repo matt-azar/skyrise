@@ -10,7 +10,9 @@ const TREES := "res://art/models/finale_rock/p86_trees.glb"
 const PLANTS := "res://data/finale/p86_plants.gz"
 const FLOATS := 16 ## For each plant.
 const FULL := 21.0 ## Meters within which a tree is drawn in full.
+const FULL_ON_LOW := 12.0 ## On Low a tree this far away is a few dots a leaf.
 const GRASS_FULL := 14.5
+const GRASS_FULL_ON_LOW := 10.0 ## No less, or the patch under the player would be a plain one.
 const GRASS_ENDS := 50.0
 const FLOWERS_END := 42.0
 const KINDS: Array[String] = ["pine_a", "pine_b", "oak_a", "oak_b", "laurel", "bush_a", "bush_b"]
@@ -41,6 +43,8 @@ var _bird_state: Array[Dictionary] = []
 var _time := 0.0
 var _bloom := -1.0
 var _scene: P86Scene
+var _sown: Array[Array] = [[], []] # The patches in full, and those drawn plainly from farther away.
+var _full := FULL
 
 
 static func of(node: Node) -> P86Garden:
@@ -124,6 +128,8 @@ func _ready() -> void:
 	await FloorManager.breathe(self)
 	_sow(map, top)
 	await FloorManager.breathe(self)
+	_fit_to_graphics()
+	Settings.graphics_changed.connect(_fit_to_graphics)
 	_let_flow(map, top)
 	_let_shine()
 	_let_fly()
@@ -191,7 +197,7 @@ func _choose_trees(at: Vector3) -> void:
 		var near := places.size()
 		if plain:
 			near = 0
-			while near < places.size() and (places[near] as Transform3D).origin.distance_to(at) < FULL:
+			while near < places.size() and (places[near] as Transform3D).origin.distance_to(at) < _full:
 				near += 1
 		for piece: String in ["wood", "leaf"]:
 			_place(_drawn["%s_%s" % [kind, piece]], places, 0, near)
@@ -232,14 +238,24 @@ func _sow(map: Texture2D, top: float) -> void:
 			many.custom_aabb = AABB(Vector3(-7, -2, -7), Vector3(14, 4, 14))
 			var node := _show(many, grass if is_grass else _flower_paints[far])
 			node.position = Vector3(float(patch[1]), P86Scene.TOP, float(patch[2]))
-			if far == 0:
-				node.visibility_range_end = GRASS_FULL
-			else:
-				node.visibility_range_begin = GRASS_FULL
+			_sown[far].append(node)
+			if far == 1:
 				node.visibility_range_end = GRASS_ENDS if is_grass else FLOWERS_END
-			node.visibility_range_begin_margin = 0.6
-			node.visibility_range_end_margin = 0.6
+			if far == 1: # No margin between the two, or a patch first seen from there would have neither.
+				node.visibility_range_end_margin = 0.6
 	_floats = PackedFloat32Array()
+
+
+## On Low the full plants and trees end nearer.
+func _fit_to_graphics() -> void:
+	var low := float(Settings.in_use().finale_detail) < 0.25
+	_full = FULL_ON_LOW if low else FULL
+	_looked_from = Vector3(1000, 0, 0) # So that the trees are chosen again.
+	var ends := GRASS_FULL_ON_LOW if low else GRASS_FULL
+	for node: MultiMeshInstance3D in _sown[0]:
+		node.visibility_range_end = ends
+	for node: MultiMeshInstance3D in _sown[1]:
+		node.visibility_range_begin = ends
 
 
 ## Blades that lean out from one root.

@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Puts together the leaves and flowers of the garden of 86, from scans of real ones.
 
-  tools/finale/p86_art.py
+  tools/finale/p86_art.py [blossom]
 
 art/textures/p86_leaves/leaves.png: four sprays, each of 512 dots: broad leaves, small leaves,
 pine needles and blossom. art/textures/p86_leaves/flowers.png: eight flowers of 256 dots, seen from
-above, and their leaves. The scans are from Poly Haven, CC0.
+above, and their leaves. art/textures/p86_leaves/blossom.png: four sprays of the tree of canto 32, which
+`blossom` draws alone. The scans are from Poly Haven, CC0.
 """
 import json
+import sys
 import urllib.request
 from pathlib import Path
 
@@ -147,7 +149,89 @@ def bleed(page):
     return Image.fromarray(a, "RGBA")
 
 
+def flower(color, deep, seed, size=200):
+    """A blossom of the bare tree, from above: five broad petals with a notch, a dark throat and stamens."""
+    s = size * 3
+    y, x = (np.mgrid[0:s, 0:s] - s / 2) / (s / 2)
+    r, a = np.hypot(x, y), np.arctan2(y, x)
+    page, dice = np.zeros((s, s, 4)), np.random.default_rng(seed)
+    first = dice.uniform(0, 2 * np.pi)
+    for i in (0, 2, 4, 1, 3):
+        middle = first + 2 * np.pi * i / 5 + dice.normal(0, 0.07)
+        far = 0.93 * dice.uniform(0.9, 1.0)
+        off = (a - middle + np.pi) % (2 * np.pi) - np.pi
+        along, across = r * np.cos(off) / far, r * np.sin(off) / far
+        t = np.clip(along, 0, 1)
+        wide = 0.43 * np.sin(np.pi * t ** 1.25 * 0.86 + 0.12) ** 0.75
+        ruffle = 0.018 * np.sin(across * 31 + seed + i) + 0.10 * np.exp(-(across / 0.06) ** 2)
+        inside = (np.abs(across) < wide) & (along > 0) & (along < 1 - ruffle - 0.55 * across ** 2)
+        k = np.clip(np.abs(across) / np.maximum(wide, 1e-3), 0, 1)
+        vein = 0.5 + 0.5 * np.cos(np.arctan2(across, along + 0.12) * 46)
+        blush = np.clip(1.15 - t * 1.75, 0, 1)[..., None] ** 1.4
+        tone = np.array(color) * (1 - blush) + np.array(deep) * blush
+        tone = tone * ((0.84 + 0.22 * t) * (1 - 0.05 * vein) * (1 - 0.20 * k ** 4 + 0.07 * across / 0.4) * dice.uniform(0.95, 1.05))[..., None]
+        near = distance_transform_edt(~inside) / s # What lies under a petal is darker beside it.
+        page[..., :3] *= (1 - 0.32 * np.exp(-near / 0.018))[..., None]
+        page[inside, :3], page[inside, 3] = tone[inside], 255
+    image = Image.fromarray(np.clip(page, 0, 255).astype(np.uint8), "RGBA")
+    draw = ImageDraw.Draw(image)
+    for i in range(17):
+        b, long = dice.uniform(0, 2 * np.pi), s / 2 * dice.uniform(0.14, 0.36)
+        tip = (s / 2 + np.cos(b) * long, s / 2 + np.sin(b) * long)
+        draw.line([s / 2, s / 2, *tip], fill=(250, 214, 232, 255), width=5)
+        draw.ellipse([tip[0] - 8, tip[1] - 8, tip[0] + 8, tip[1] + 8], fill=(255, 218, 120, 255))
+    return image.resize((size, size), Image.LANCZOS)
+
+
+# "Less than of rose and more than violet": what the tree of canto 32 opens, at its edge and in its throat.
+BLOSSOM = [((246, 176, 214), (196, 58, 132)), ((232, 142, 206), (160, 36, 126)), ((206, 142, 226), (118, 40, 156)), ((250, 206, 228), (214, 86, 150)), ((180, 126, 222), (92, 34, 150)), ((238, 122, 178), (164, 24, 98))]
+
+
+def blossoming(seed):
+    """A bough's end in flower: twigs, buds and young leaves, and bunches that lie over one another."""
+    dice = np.random.default_rng(seed)
+    big = 1024
+    page = Image.new("RGBA", (big, big))
+    draw = ImageDraw.Draw(page)
+    heads = [flower(c, d, seed * 10 + i) for i, (c, d) in enumerate(BLOSSOM)]
+    bunches = []
+    for i in range(7):
+        a, long = 2 * np.pi * (i + dice.uniform(-0.3, 0.3)) / 7, dice.uniform(200, 350)
+        bow = dice.uniform(-0.5, 0.5)
+        line = [(big / 2 + np.cos(a + bow * t) * long * t, big / 2 + np.sin(a + bow * t) * long * t) for t in np.linspace(0, 1, 7)]
+        draw.line(line, fill=(72, 46, 50, 255), width=13, joint="curve")
+        bunches += [(*line[6], 1.0), (*line[4], 0.7), (*line[2], 0.35)]
+        b = a + dice.choice([-1, 1]) * dice.uniform(0.5, 0.9)
+        end = (line[5][0] + np.cos(b) * 95, line[5][1] + np.sin(b) * 95)
+        draw.line([line[5], end], fill=(86, 54, 58, 255), width=7)
+        for k in range(3): # Buds past the last flowers.
+            at = (end[0] + dice.normal(0, 24), end[1] + dice.normal(0, 24))
+            draw.line([end, at], fill=(110, 78, 70, 255), width=4)
+            r = dice.uniform(9, 15)
+            draw.ellipse([at[0] - r, at[1] - r, at[0] + r, at[1] + r], fill=(int(dice.uniform(160, 205)), 44, int(dice.uniform(110, 160)), 255))
+    order = []
+    for x, y, out in bunches:
+        for k in range(13):
+            a, r = dice.uniform(0, 2 * np.pi), 88 * np.sqrt(dice.uniform())
+            order.append((dice.uniform(0, 1) + 0.25 * out - 0.2 * r / 88, x + np.cos(a) * r, y + np.sin(a) * r))
+    order.sort()
+    lead = dice.integers(6)
+    for n, (_, x, y) in enumerate(order):
+        head = heads[(lead + int(abs(dice.normal(0, 1.4)))) % 6]
+        flat = dice.uniform(0.55, 1.0) # It looks a little aside.
+        head = head.rotate(dice.uniform(0, 360), resample=Image.BICUBIC).resize((200, max(2, int(200 * flat))), Image.LANCZOS)
+        lay(page, head, (x, y), dice.uniform(74, 108) * flat, dice.uniform(0, 360), 0.50 + 0.52 * (n / len(order)) ** 0.8, (0.5, 0.5))
+    return page.resize((512, 512), Image.LANCZOS)
+
+
 if __name__ == "__main__":
+    folder = ROOT / "art/textures/p86_leaves"
+    page = Image.new("RGBA", (1024, 1024))
+    for i in range(4): # From rose to violet.
+        page.paste(blossoming(i + 1), (i % 2 * 512, i // 2 * 512))
+    bleed(page).save(folder / "blossom.png")
+    if sys.argv[1:] == ["blossom"]:
+        raise SystemExit
     folder = ROOT / "art/textures/p86_leaves"
     folder.mkdir(parents=True, exist_ok=True)
     island = scan("island_tree_01", "leaves_diff", "leaves_alpha")

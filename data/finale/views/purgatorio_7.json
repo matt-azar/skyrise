@@ -97,6 +97,30 @@
 		"pitch": 14
 	},
 	{
+		"name": "purgatorio_7_jets",
+		"level": 86,
+		"finale": true,
+		"at": [
+			-15.678,
+			1.67,
+			19.577
+		],
+		"yaw": -55.18075578145829,
+		"pitch": 14
+	},
+	{
+		"name": "purgatorio_7_hall_back",
+		"level": 86,
+		"finale": true,
+		"at": [
+			3.636,
+			1.67,
+			21.145
+		],
+		"yaw": 62,
+		"pitch": -6
+	},
+	{
 		"name": "purgatorio_7_hall",
 		"level": 86,
 		"finale": true,
@@ -506,19 +530,6 @@
 		"as_player": true
 	},
 	{
-		"name": "purgatorio_7_blossom",
-		"level": 86,
-		"finale": true,
-		"at": [
-			101.4,
-			13.64,
-			8.6
-		],
-		"yaw": -38,
-		"pitch": 18,
-		"done": true
-	},
-	{
 		"name": "purgatorio_7_lady",
 		"level": 86,
 		"finale": true,
@@ -555,5 +566,95 @@
 		"yaw": 0,
 		"pitch": 3,
 		"done": true
+	},
+	{
+		"name": "purgatorio_7_blossom",
+		"level": 86,
+		"finale": true,
+		"at": [
+			101.4,
+			13.64,
+			8.6
+		],
+		"yaw": -38,
+		"pitch": 18,
+		"done": true,
+		"tell": [
+			"p86_pageant",
+			"show_blossom"
+		],
+		"wait": 1.0
+	},
+	{
+		"name": "purgatorio_7_blossom_under",
+		"level": 86,
+		"finale": true,
+		"at": [
+			107.2,
+			13.64,
+			-0.4
+		],
+		"yaw": -50,
+		"pitch": 40,
+		"done": true,
+		"tell": [
+			"p86_pageant",
+			"show_blossom"
+		],
+		"wait": 1.0
+	},
+	{
+		"name": "purgatorio_7_blossom_far",
+		"level": 86,
+		"finale": true,
+		"at": [
+			88.0,
+			13.64,
+			13.6
+		],
+		"yaw": -54,
+		"pitch": 9,
+		"done": true,
+		"tell": [
+			"p86_pageant",
+			"show_blossom"
+		],
+		"wait": 1.0
+	},
+	{
+		"name": "purgatorio_7_blossom_ground",
+		"level": 86,
+		"finale": true,
+		"at": [
+			106.0,
+			13.64,
+			1.8
+		],
+		"yaw": -42,
+		"pitch": -22,
+		"done": true,
+		"tell": [
+			"p86_pageant",
+			"show_blossom"
+		],
+		"wait": 1.0
+	},
+	{
+		"name": "purgatorio_7_blossom_sun",
+		"level": 86,
+		"finale": true,
+		"at": [
+			102.6,
+			13.64,
+			-4.6
+		],
+		"yaw": -100,
+		"pitch": 20,
+		"done": true,
+		"tell": [
+			"p86_pageant",
+			"show_blossom"
+		],
+		"wait": 1.0
 	}
 ]
