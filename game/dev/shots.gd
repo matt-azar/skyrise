@@ -76,6 +76,9 @@ func _ready() -> void:
 				var look: Array = view.get("look", [0, 0]) # Degrees to the right and up
 				station.view.rotation_degrees += Vector3(look[1], -look[0], 0)
 			camera.global_transform = station.view.global_transform
+		if view.has("tell"): # A group, a method and its arguments, such as shutting the player's eyes on 81.
+			get_tree().call_group.callv(view.tell)
+			await get_tree().create_timer(1.0).timeout
 		if view.get("as_player", false): # Standing there, with whatever the player wears.
 			game.player.place(Vector3(view.at[0], view.at[1] - 1.6 + Building.elevation(level), view.at[2]), camera.rotation.y, camera.rotation.x)
 			game.player.camera.make_current()

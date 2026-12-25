@@ -1,0 +1,87 @@
+shader_type spatial;
+// The stone of 81. As purgatorio_marble.gdshader, in the colors of p81_livid.gdshaderinc. `home` is where a piece
+// lay before it moved, so that its grain goes along with it. Fine veins in it take the light when the sun comes.
+#include "res://game/finale/finale_light.gdshaderinc"
+#include "p81_livid.gdshaderinc"
+
+uniform sampler2D rock_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D second_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic; // Where the paint is 0.
+uniform vec4 tint : source_color = vec4(1.0);
+uniform vec4 second_tint : source_color = vec4(1.0);
+uniform float bright = 1.0;
+uniform float meters = 3.0;
+uniform float second_meters = 2.0;
+uniform float depth = 1.0;
+uniform float second_depth = 1.0;
+uniform float roughness : hint_range(0.0, 1.0) = 0.9;
+uniform float second_roughness : hint_range(0.0, 1.0) = 0.9;
+uniform float bed = 1.9;
+uniform float joints = 1.0;
+uniform float shine = 0.0;
+instance uniform vec3 home = vec3(0.0);
+
+varying vec3 at;
+varying vec3 place;
+varying vec3 facing;
+varying vec3 grown;
+
+vec3 three(sampler2D from, vec3 p, vec3 w) {
+	return texture(from, p.zy).rgb * w.x + texture(from, p.xz).rgb * w.y + texture(from, p.xy).rgb * w.z;
+}
+
+void vertex() {
+	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	place = VERTEX + home;
+	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
+	grown = NORMAL;
+}
+
+void fragment() {
+	vec3 n = normalize(grown);
+	vec3 w = pow(abs(n), vec3(5.0));
+	w /= w.x + w.y + w.z;
+	vec3 p = place / meters;
+	vec3 near = three(rock_color, p, w);
+	vec3 far = three(rock_color, p.zxy * 0.19 + 0.37, w.zxy);
+	float gray = level(near);
+	float wide = level(far);
+	float wall = 1.0 - smoothstep(0.45, 0.8, abs(n.y));
+	// Beds that sweep up and down, as if the stone had been kneaded.
+	float layer = (place.y + place.x * 0.06 + 0.75 * sin(place.z * 0.16 + place.y * 0.05) + 0.25 * sin(place.z * 0.47 + 1.0) + (wide - 0.5) * 0.5 + (gray - 0.5) * 0.10) / bed;
+	float which = floor(layer);
+	float into = layer - which;
+	float kind = fract(sin(which * 12.9898) * 43758.55);
+	float fine = fract(layer * 5.0 + kind);
+	float joint = smoothstep(0.05, 0.0, min(into, 1.0 - into)) * joints * wall;
+	float thread = smoothstep(0.10, 0.0, abs(fine - 0.5)) * wall * joints;
+	vec3 color = livid(place, gray, wide, kind) * tint.rgb * bright;
+	color *= 1.0 - 0.62 * joint - 0.16 * thread;
+	color *= mix(0.86, 1.12, fract(kind * 7.0 + floor(layer * 5.0) * 0.37) * wall + (1.0 - wall) * 0.5);
+	vec2 run = w.x > w.z ? place.zy : place.xy;
+	float streak = level(texture(rock_color, run * vec2(0.31, 0.035)).rgb) * 0.6 + level(texture(rock_color, run * vec2(0.083, 0.011) + 0.4).rgb) * 0.4;
+	color *= mix(vec3(1.0), vec3(0.50, 0.50, 0.58), smoothstep(0.55, 0.28, streak) * wall * 0.85);
+	// Pale lichen in rounds.
+	float round_ = level(texture(rock_color, place.zy * 0.9 + place.x).rgb);
+	color = mix(color, mix(vec3(0.62, 0.64, 0.58), vec3(0.85, 0.72, 0.45), sunlit) * bright * 0.8, smoothstep(0.62, 0.7, wide) * smoothstep(0.6, 0.8, round_) * 0.35);
+	vec2 bump_x = texture(rock_normal, p.zy).xy * 2.0 - 1.0;
+	vec2 bump_y = texture(rock_normal, p.xz).xy * 2.0 - 1.0;
+	vec2 bump_z = texture(rock_normal, p.xy).xy * 2.0 - 1.0;
+	float creep = 0.5 * (joint * 0.4 + (0.5 - wide) * 0.4);
+	float second = 1.0 - smoothstep(0.30, 0.70, COLOR.a + (gray - 0.5) * 0.5 - creep);
+	second *= smoothstep(0.3, 0.7, n.y);
+	vec3 bent = depth * mix(1.0, second_depth, second) * (vec3(0.0, bump_x.y, bump_x.x) * w.x + vec3(bump_y.x, 0.0, bump_y.y) * w.y + vec3(bump_z.x, bump_z.y, 0.0) * w.z);
+	bent = normalize(normalize(facing) + bent - vec3(0.0, joint * 0.4, 0.0));
+	color = mix(color, three(second_color, place / second_meters, w) * second_tint.rgb * mix(1.0, 1.35, sunlit), second);
+	vec3 light = finale_light(at, bent, COLOR.r, COLOR.gb, 0.12);
+	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
+	vec3 way = normalize(finale_key_a.w < 0.0 ? finale_key_a.xyz : finale_key_a.xyz - at);
+	float glint = pow(max(dot(bent, normalize(view + way)), 0.0), 30.0) * shine * COLOR.g * exp(-distance(CAMERA_POSITION_WORLD, at) * 0.05);
+	ALBEDO = color;
+	NORMAL = normalize((VIEW_MATRIX * vec4(bent, 0.0)).xyz);
+	ROUGHNESS = mix(roughness, second_roughness, second);
+	SPECULAR = 0.3;
+	AO = COLOR.r;
+	AO_LIGHT_AFFECT = 0.5;
+	EMISSION = color * light + finale_key_a_color.rgb * glint * (1.0 - second);
+}
