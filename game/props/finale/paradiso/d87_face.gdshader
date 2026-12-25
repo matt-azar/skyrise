@@ -18,6 +18,7 @@ varying vec3 p;
 varying vec3 at;
 varying vec3 wall;
 varying vec3 along;
+varying float below; // Whether the eye is below the cloud. From the gallery a face would be seen from over its brow.
 
 vec2 lean(vec2 way) {
 	return vec2(cos(tilt) * way.x + sin(tilt) * way.y, cos(tilt) * way.y - sin(tilt) * way.x);
@@ -38,6 +39,10 @@ void vertex() {
 	POSITION = PROJECTION_MATRIX * eye;
 	vec4 nearer = PROJECTION_MATRIX * (eye + vec4(0.0, 0.0, min(depth + 1.2 + sunk * 3.0, -eye.z * 0.5), 0.0));
 	POSITION.z = nearer.z / nearer.w * POSITION.w; // Drawn over the shell in front of it.
+	below = smoothstep(23.0, 18.0, CAMERA_POSITION_WORLD.y - MODEL_MATRIX[3].y);
+	if (below <= 0.0) {
+		POSITION = vec4(2.0, 2.0, 2.0, 1.0);
+	}
 }
 
 void fragment() {
@@ -67,5 +72,5 @@ void fragment() {
 	float side = smoothstep(0.12, 0.7, dot(n, view));
 	float drift = 0.72 + 0.28 * sin(TIME * 0.19 + phase * 2.4 + dot(view, t) * 5.0);
 	ALBEDO = color;
-	ALPHA = clamp(seen.a * min(presence * drift * side + bright * 1.4, 1.0) * (1.0 - sunk * sunk), 0.0, 1.0);
+	ALPHA = clamp(below * seen.a * min(presence * drift * side + bright * 1.4, 1.0) * (1.0 - sunk * sunk), 0.0, 1.0);
 }
