@@ -147,6 +147,11 @@ func paint(id: String, values: Dictionary = {}) -> ShaderMaterial:
 		_dye(material)
 		for value: String in values:
 			material.set_shader_parameter(value, values[value])
+		if values.get("carved", false):
+			FinaleFigures.carve(material)
+			material.set_shader_parameter(&"dust", Color.TRANSPARENT)
+			material.set_shader_parameter(&"pits", 0.25)
+			material.set_shader_parameter(&"grime", 0.6)
 		_paints[id] = material
 	return _paints[id]
 
@@ -245,7 +250,7 @@ func _fill_niches() -> void:
 			_many(piece("d88_bay", "fine"), bays, plain, piece("d88_bay", "plain"))
 			bays = []
 	# Those who were active for fame and honor stand in every second niche.
-	var people := paint("people", {"reads": 2, "whole": SILVER, "loose": true})
+	var people := paint("people", {"reads": 2, "carved": true, "whole": SILVER, "loose": true})
 	var who: Array[String] = ["d88_emperor", "d88_lawgiver", "d88_soldier", "d88_lady"]
 	for side: int in 4: # In quarters, so that only those in view are drawn.
 		for kind: int in who.size():
@@ -255,11 +260,11 @@ func _fill_niches() -> void:
 					places.append(facing(7.5 * k, WALL + 0.42, 0.6, 1.1, 8.0 * sin(k * 1.7)))
 			if not places.is_empty():
 				_many(FinaleFigures.mesh(who[kind]), places, people)
-	mirror(FinaleFigures.mesh("d88_justinian"), facing(0.0, WALL + 0.1, 1.24, 2.25), paint("justinian", {"reads": 2, "whole": SILVER, "loose": true, "silver": Color("#e6e2d6")}))
+	mirror(FinaleFigures.mesh("d88_justinian"), facing(0.0, WALL + 0.1, 1.24, 2.25), paint("justinian", {"reads": 2, "carved": true, "whole": SILVER, "loose": true, "silver": Color("#e6e2d6")}))
 	var name_ := words("CAESAR I WAS, AND AM JUSTINIAN", 0.2, at(0.0, WALL - 1.15, 0.83), Color("#ffc870"), "garamond")
 	name_.shaded = false
 	var romeo := facing(74.0, 23.0, 0.0, 1.06)
-	mirror(FinaleFigures.mesh("d88_romeo"), romeo, paint("romeo", {"reads": 2, "whole": Vector2(0, 0), "loose": true, "stone": Color("#b9c4ba")}))
+	mirror(FinaleFigures.mesh("d88_romeo"), romeo, paint("romeo", {"reads": 2, "carved": true, "whole": Vector2(0, 0), "loose": true, "stone": Color("#b9c4ba")}))
 	_solid_post(romeo.origin, 0.34, 1.8)
 
 

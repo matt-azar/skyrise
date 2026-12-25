@@ -2,6 +2,7 @@ shader_type spatial;
 // Those who kneel round the bowl: red stone, a white edge from the beams, and lapis in the shadow.
 render_mode cull_disabled;
 #include "d91_cross.gdshaderinc"
+#include "res://game/finale/figure_carving.gdshaderinc"
 
 uniform vec3 color : source_color = vec3(0.42, 0.06, 0.07);
 uniform vec3 deep : source_color = vec3(0.13, 0.015, 0.05);
@@ -10,6 +11,8 @@ uniform float edge_light = 1.0;
 uniform float together = 0.0; // While the sparks are everywhere, all of them are seen.
 uniform float named = 0.0; // Lit from within for a moment, when his name is touched.
 
+varying float raised_; // How raised or hollow the carving is.
+varying vec3 carved_facing;
 varying vec3 place;
 varying vec3 at;
 varying vec3 facing;
@@ -29,6 +32,8 @@ float cloud(vec3 p) {
 
 void vertex() {
 	place = VERTEX;
+	raised_ = figure_open(NORMAL, UV2, CUSTOM0.xy).w;
+	carved_facing = NORMAL;
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
 }
@@ -40,11 +45,14 @@ void fragment() {
 	vec3 way = normalize(cross_at.xyz - at);
 	float soft = cloud(place * 4.0) * 0.4 + cloud(place * 21.0) * 0.3 + cloud(place * 83.0) * 0.3;
 	float vein = smoothstep(0.05, 0.0, abs(cloud(place * 3.6 + soft * 0.8) - 0.5)) * 0.35;
-	float far = distance(CAMERA_POSITION_WORLD, at);
-	// The mason's claw chisel, seen only from near.
-	float tooth = sin((place.y + place.x * 0.35 + cloud(place * 14.0) * 0.05) * 420.0) * clamp(1.0 - far * 0.045, 0.0, 1.0);
-	vec3 stone = mix(deep, color, 0.55 + 0.45 * smoothstep(0.28, 0.7, soft)) * (1.0 + tooth * 0.1) + vec3(0.35, 0.12, 0.12) * vein * 0.35;
-	stone *= mix(0.3, 1.0, openness);
+	vec3 stone = mix(deep, color, 0.55 + 0.45 * smoothstep(0.28, 0.7, soft)) + vec3(0.35, 0.12, 0.12) * vein * 0.35;
+	vec3 up_ = normalize(vec3(MODEL_MATRIX[0].y, MODEL_MATRIX[1].y, MODEL_MATRIX[2].y));
+	vec3 cut = normalize(FRONT_FACING ? carved_facing : -carved_facing);
+	float polish_ = 1.0;
+	float metal_ = 0.0;
+	stone = figure_carving(stone, 0.5, openness, raised_, place, up_, distance(CAMERA_POSITION_WORLD, at), 0.0, cut, polish_, metal_);
+	normal = normalize(mat3(MODEL_MATRIX) * cut);
+	stone *= mix(0.5, 1.0, openness);
 	float toward = dot(normal, way);
 	float side = 1.0 - clamp(dot(normal, view), 0.0, 1.0);
 	float rim = pow(side, 2.6) * smoothstep(-0.35, 0.45, toward);

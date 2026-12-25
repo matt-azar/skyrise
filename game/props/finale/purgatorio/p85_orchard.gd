@@ -7,10 +7,10 @@ const GRASS := preload("res://game/props/finale/purgatorio/p85_grass.gdshader")
 const WATER := preload("res://game/props/finale/purgatorio/p85_water.gdshader")
 const FAR_TREE := preload("res://game/props/finale/purgatorio/p85_far_tree.gdshader")
 const SPREAD := {"apple": "apple", "orange": "orange", "pomegranate": "pomegranate", "fig": "fig", "old": "apple"} ## The fruit of each kind.
-const FAR := 11.0 ## Where plainer leaves take over.
+const FAR := 8.5 ## Where plainer leaves take over.
 const PATCH := 7.0 ## Grass is drawn by the patch.
 const GRASS_NEAR := 6.5
-const GRASS_ENDS := 30.0
+const GRASS_ENDS := 26.0
 const PETALS: Array[Color] = [Color("#f4ecd8"), Color("#8a6fc0"), Color("#d8442c"), Color("#f0c23a")]
 const TRUNKS := {"apple": 0.2, "orange": 0.16, "pomegranate": 0.17, "fig": 0.18, "old": 0.52, "dante": 0.33}
 
@@ -148,7 +148,7 @@ func _grow_grass() -> void:
 	for spot: Vector2i in patches:
 		var middle := Vector3(spot.x + 0.5, 0, spot.y + 0.5) * PATCH
 		P85.strew(P85.many(_moved(patches[spot], middle), near), blades, self, Transform3D(Basis.IDENTITY, middle), 0.0, GRASS_NEAR + PATCH * 0.5)
-		P85.strew(P85.many(_moved(patches[spot].slice(0, patches[spot].size() / 32 * 16), middle), far), tall, self, Transform3D(Basis.IDENTITY, middle), GRASS_NEAR + PATCH * 0.5, GRASS_ENDS)
+		P85.strew(P85.many(_moved(patches[spot].slice(0, patches[spot].size() / 40 * 16), middle), far), tall, self, Transform3D(Basis.IDENTITY, middle), GRASS_NEAR + PATCH * 0.5, GRASS_ENDS)
 	patches = _by_patch((load(P85.CLOUDS % "flower_places") as P85Cloud).buffer)
 	for spot: Vector2i in patches:
 		var middle := Vector3(spot.x + 0.5, 0, spot.y + 0.5) * PATCH
@@ -237,17 +237,27 @@ func _mirror(water: ShaderMaterial) -> void:
 	PurgatorioHeavens.of(self).mirror(water)
 
 
+func _person(color: Color, roughness: float, more: Dictionary) -> ShaderMaterial:
+	var made := P85.marble(self, color, roughness, more)
+	FinaleFigures.carve(made)
+	made.set_shader_parameter(&"carved", true)
+	made.set_shader_parameter(&"grime", 0.6)
+	made.set_shader_parameter(&"pits", 0.2)
+	made.set_shader_parameter(&"marks", 0.2)
+	return made
+
+
 func _stand_people() -> void:
-	var pale := P85.marble(self, Color("#d3bd9b"), 0.55, {"weather": 0.2, "veins": 0.3})
+	var pale := _person(Color("#d3bd9b"), 0.55, {"weather": 0.2, "veins": 0.3})
 	for one: Array in _data.begging:
 		var at := P85.turned(Vector3(one[1], one[2], one[3]), one[4], one[5])
 		begging.append(P85.shown(FinaleFigures.mesh(one[0]), pale, self, at))
-		begging[-1].visibility_range_end = 5.0
-		P85.shown(FinaleFigures.mesh(String(one[0]) + "_far"), pale, self, at).visibility_range_begin = 5.0
+		begging[-1].visibility_range_end = 4.0
+		P85.shown(FinaleFigures.mesh(String(one[0]) + "_far"), pale, self, at).visibility_range_begin = 4.0
 		_post(at.origin, 0.3, 1.7)
-	forese = P85.shown(FinaleFigures.mesh("p85_forese"), P85.marble(self, Color("#d3bd9b"), 0.55, {"weather": 0.12, "veins": 0.3}), self, P85.turned(P85.place(_data.forese), _data.forese[3]))
+	forese = P85.shown(FinaleFigures.mesh("p85_forese"), _person(Color("#d3bd9b"), 0.55, {"weather": 0.12, "veins": 0.3}), self, P85.turned(P85.place(_data.forese), _data.forese[3]))
 	_post(P85.place(_data.forese), 0.3, 1.7)
-	var gray := P85.marble(self, Color("#bba785"), 0.66, {"weather": 0.55, "veins": 0.4})
+	var gray := _person(Color("#bba785"), 0.66, {"weather": 0.55, "veins": 0.4})
 	var places: Dictionary[String, Array] = {}
 	for one: Array in _data.crowd:
 		var at := P85.turned(Vector3(one[1], one[2], one[3]), one[4], one[5])
@@ -257,8 +267,8 @@ func _stand_people() -> void:
 		var every: Array[Transform3D] = []
 		every.assign(places[who])
 		for at: Transform3D in every:
-			P85.shown(FinaleFigures.mesh(who), gray, self, at).visibility_range_end = 8.0
-			P85.shown(FinaleFigures.mesh(who + "_far"), gray, self, at).visibility_range_begin = 8.0
+			P85.shown(FinaleFigures.mesh(who), gray, self, at).visibility_range_end = 4.5
+			P85.shown(FinaleFigures.mesh(who + "_far"), gray, self, at).visibility_range_begin = 4.5
 
 
 ## The doorways and the stones with the cantos belong to every level. Here the sun falls on them.

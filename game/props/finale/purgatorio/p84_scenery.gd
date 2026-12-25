@@ -5,6 +5,11 @@ extends Prop
 
 const THINGS := "res://art/models/finale_rock/p84_things.glb"
 const SHADERS := "res://game/props/finale/purgatorio/p84_%s.gdshader"
+const GLOW := preload("res://game/props/finale/purgatorio/purgatorio_glow.gdshader")
+## Where the angel's boat is on the sea, bringing others to the shore: the way to it, and how far.
+const BOAT := Vector3(0.2, -0.105, 0.97)
+const BOAT_FAR := 2150.0
+const BOAT_COLOR := Color(1.0, 0.8, 0.52)
 const MARBLE := Color("#ece4d6")
 ## Lamps on the curbs of the stair, lit one after another, and the great one over the gate.
 const LAMPS: Array[Vector3] = [Vector3(21.6, 0.9, -4.35), Vector3(21.6, 0.9, -8.85), Vector3(24.4, 2.45, -4.35), Vector3(24.4, 2.45, -8.85), Vector3(27.2, 3.98, -4.35), Vector3(27.2, 3.98, -8.85)]
@@ -52,6 +57,7 @@ func _ready() -> void:
 		_meshes[String(node.name)] = (node as MeshInstance3D).mesh
 	scene.free()
 	FloorManager.when_complete(_shade_gates)
+	FloorManager.when_complete(_light_sea)
 	_hang_reliefs()
 	_lay_steps("steps_down", Vector3(-5.6, 0, -8.35), true, 13.0, 6.5, 2.9)
 	_lay_steps("steps_up", Vector3(20.4, 0, -6.6), false, 8.6, 4.7, 4.1)
@@ -67,10 +73,39 @@ func _ready() -> void:
 	wind.play()
 
 
+## The boat's light far below, and its road on the water.
+func _light_sea() -> void:
+	var heavens := PurgatorioHeavens.of(self)
+	if heavens == null or heavens.sea == null:
+		return
+	heavens.sea.set_shader_parameter(&"sun_way", Vector3(BOAT.x, -BOAT.y, BOAT.z))
+	heavens.sea.set_shader_parameter(&"sun_color", BOAT_COLOR)
+	heavens.sea.set_shader_parameter(&"sun_bright", 0.5)
+	heavens.sea.set_shader_parameter(&"steep", 1.7)
+	for halo: Vector2 in [Vector2(330.0, 0.32), Vector2(60.0, 1.0)]:
+		var quad := QuadMesh.new()
+		quad.size = Vector2.ONE
+		var light := ShaderMaterial.new()
+		light.shader = GLOW
+		light.set_shader_parameter(&"color", BOAT_COLOR)
+		light.set_shader_parameter(&"strength", halo.y)
+		var node := part(quad, BOAT.normalized() * BOAT_FAR)
+		node.visibility_range_end = 0.0
+		node.custom_aabb = AABB(Vector3.ONE * -4.0, Vector3.ONE * 8.0)
+		node.scale = Vector3.ONE * halo.x
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		node.material_override = light
+
+
 ## A material of one of the shaders beside this, which hears about the light of the windows.
 func paint(shader: String, values: Dictionary = {}) -> ShaderMaterial:
 	var made := ShaderMaterial.new()
 	made.shader = load(SHADERS % shader) as Shader
+	if shader == "figure":
+		FinaleFigures.carve(made)
+		made.set_shader_parameter(&"dust", Color.TRANSPARENT) # Its own lies on them already.
+		made.set_shader_parameter(&"grime", 0.5)
+		made.set_shader_parameter(&"marks", 0.25)
 	for id: String in values:
 		made.set_shader_parameter(id, values[id])
 	return keep(made)

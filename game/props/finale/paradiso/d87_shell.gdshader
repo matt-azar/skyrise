@@ -87,6 +87,66 @@ void fragment() {
 		color = mix(color, vec3(0.85, 0.87, 0.92) * (finale_light(at, n, 1.0, vec2(1.0, 0.0), 0.4) + 0.1), moon);
 		color = mix(color, pearl_gilt(p, at, bent, view, 1.0, 0.09), clamp(gold, 0.0, 1.0));
 	}
+	// Between them an arcade is inlaid in the shell: round arches that cross, lapis with stars over them, and a wheel in every bay.
+	if (p.y > 26.38 && p.y < 29.64) {
+		float bays = 40.0;
+		float wide = 6.2832 * r / bays;
+		float turn = (a / 6.2832 + 0.5) * bays;
+		vec2 q = vec2((fract(turn) - 0.5) * wide, p.y - 27.92);
+		vec2 half_ = vec2((fract(turn + 0.5) - 0.5) * wide, q.y);
+		float soft = fwidth(p.y) + fwidth(q.y) + 0.001;
+		float arch = q.y > 0.0 ? length(q) : abs(q.x);
+		float other = half_.y > 0.0 ? length(half_) : abs(half_.x);
+		float radius_ = wide * 0.5 - 0.05;
+		float gold = 0.0;
+		float silver = 0.0;
+		// One arch goes over the other, and at the next crossing under it.
+		float over = smoothstep(0.10, 0.10 + soft, abs(arch - radius_));
+		gold += pearl_line(arch - radius_, 40.0, 0.026) + pearl_line(arch - radius_ + 0.10, 40.0, 0.008);
+		silver += (pearl_line(other - radius_, 40.0, 0.022) + pearl_line(other - radius_ + 0.09, 40.0, 0.006)) * over * step(0.0, q.y);
+		float outside = smoothstep(-soft, soft, arch - radius_) * smoothstep(-soft, soft, other - radius_) * step(0.0, q.y);
+		vec2 g = vec2(turn * 13.0, p.y / 0.262);
+		g.x += floor(g.y) * 0.5;
+		float star_ = pearl_star((fract(g) - 0.5) / 0.34, 6.0);
+		gold += star_ * outside;
+		// Capitals and feet.
+		float foot = abs(abs(q.x) - wide * 0.5);
+		gold += smoothstep(0.17, 0.17 - soft, foot) * (pearl_line(q.y, 40.0, 0.03) + pearl_line(q.y + 0.12, 40.0, 0.012));
+		gold += smoothstep(0.15, 0.15 - soft, foot) * pearl_line(p.y - 26.52, 40.0, 0.035);
+		// The wheel: circles inside circles, with rays between them.
+		vec2 m = q - vec2(0.0, -0.18);
+		float far = length(m);
+		float cell = floor(turn);
+		float disk = smoothstep(0.47 + soft, 0.47, far);
+		float heart = smoothstep(0.17 + soft, 0.17, far);
+		gold += pearl_line(far - 0.50, 40.0, 0.018) + pearl_line(far - 0.60, 40.0, 0.006) + pearl_line(far - 0.18, 40.0, 0.010);
+		gold += pearl_star(m / (0.36 + 0.09 * mod(cell, 2.0)), mod(cell, 2.0) < 1.0 ? 12.0 : 8.0) * (1.0 - heart);
+		silver += heart;
+		float ray = abs(fract(atan(m.x, m.y) / 6.2832 * 24.0) - 0.5) / 24.0 * 6.2832 * far;
+		gold += smoothstep(0.012 + soft, 0.012, ray) * smoothstep(0.60, 0.64, far) * smoothstep(0.92 - 0.12 * mod(floor(atan(m.x, m.y) / 6.2832 * 24.0), 2.0), 0.70, far) * 0.9;
+		// A stem with leaves climbs up to it.
+		float stem = abs(q.x + 0.05 * sin(p.y * 9.0));
+		float below = step(p.y, 27.14) * step(26.55, p.y);
+		gold += smoothstep(0.012 + soft, 0.010, stem) * below;
+		vec2 leaf_at = vec2(abs(q.x) - 0.12, fract(p.y / 0.2) * 0.2 - 0.09);
+		silver += smoothstep(1.0 + soft * 14.0, 1.0, length(vec2(leaf_at.x + leaf_at.y * 0.4, leaf_at.y - leaf_at.x * 0.7) / vec2(0.09, 0.035))) * below;
+		vec3 blue = PEARL_LAPIS * mix(0.6, 1.8, pearl_cloud(p * 2.2)) * (finale_light(at, n, 1.0, vec2(1.0, 0.0), 0.5) * 1.2 + 0.12);
+		color = mix(color, blue, clamp(outside + disk, 0.0, 1.0));
+		color = mix(color, vec3(0.62, 0.68, 0.80) * (finale_light(at, n, 1.0, vec2(1.0, 0.0), 0.4) + 0.15), clamp(silver, 0.0, 1.0));
+		color = mix(color, pearl_gilt(p, at, bent, view, 1.0, 0.09), clamp(gold, 0.0, 1.0));
+	}
+	// Stars in the flutes, fewer and smaller as they rise.
+	if (p.y > 31.2 && p.y < 38.3) {
+		float rise = (p.y - 31.2) / 7.1;
+		float turn = (a / 6.2832 + 0.5) * 144.0;
+		float row = p.y / 0.78;
+		vec2 cell = vec2(floor(turn + floor(row) * 0.5), floor(row));
+		vec2 q = vec2((fract(turn + cell.y * 0.5) - 0.5) * 6.2832 * r / 144.0, (fract(row) - 0.5) * 0.78);
+		float chance = pearl_chance(vec3(cell, 8.0));
+		float size = mix(0.10, 0.27, chance * chance) * (1.0 - 0.55 * rise);
+		float gold = pearl_star(q / size, 8.0) * step(rise * 0.75, pearl_chance(vec3(cell, 3.0)));
+		color = mix(color, pearl_gilt(p, at, bent, view, 1.0, 0.09), gold * smoothstep(0.5, 0.2, fwidth(row)));
+	}
 	// A gold edge on every flute, and the ring round the opening.
 	if (p.y > 28.0) {
 		float ridge = abs(sin(12.0 * a)) * r / 12.0;

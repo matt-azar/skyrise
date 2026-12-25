@@ -214,7 +214,7 @@ func _skin() -> ShaderMaterial:
 
 ## Linen from the wrist to beyond what the player sees.
 func _sleeve(hand: MeshInstance3D) -> void:
-	P85.shown(P85.mesh("sleeve", "sleeve"), P85.marble(self, Color("#8f8677"), 0.95, {"weather": 0.0, "veins": 0.0}), hand)
+	P85.shown(P85.mesh("sleeve", "sleeve"), P85.marble(self, Color("#7d7362"), 0.95, {"weather": 0.0, "veins": 0.0, "linen": 1.0}), hand)
 
 
 func _leave() -> void:

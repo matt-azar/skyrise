@@ -282,7 +282,7 @@ func _allow_lamps(yes: bool) -> void:
 
 
 func _stand_statue() -> void:
-	var giver := FinaleFigures.one("d90_giver", hall.gold({&"figure": true, &"figure_color": Color("#e9dcc4"), &"figure_metal": 0.0}))
+	var giver := FinaleFigures.one("d90_giver", hall.person({&"figure_color": Color("#e9dcc4"), &"figure_metal": 0.0, &"veins": 0.4}))
 	giver.position = Vector3(0, 0.45, 0)
 	giver.scale = Vector3.ONE * 1.3
 	add_child(giver)
