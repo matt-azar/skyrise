@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 66077c15b84d42f04cc13e20511284ce as c7b59aa354290c0d0466cbf7cc8aedd1
+; built from 49ff41ecc1423b3bb6362956df818e87 as c7b59aa354290c0d0466cbf7cc8aedd1
 
 [ext_resource type="PackedScene" path="res://game/props/generated/d91_company.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/d91_mars.tscn" id="ext_2"]
