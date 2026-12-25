@@ -282,6 +282,10 @@ def carve(name, how):
                 surface = Skin(trimesh.util.concatenate([plain] + under + drapes))
             drapes.append(crisp(drape(cloth, body, surface)))
     style, beard = sculpt.choose(how, body, seed)
+    adds = [thing(body) for thing in how.get("add", [])]
+    crown = skin.vertices[skin.vertices[:, 1].argmax()]
+    if how.get("hair") in (None, True) and any((np.linalg.norm(m.vertices - crown, axis=1) < 0.07).any() for m in adds):
+        style = False # Under a hat or a helmet.
     if any(c["kind"] == "shroud" for c in cloths):
         style = "cropped" if style and any(c.get("face") for c in cloths) else False
         beard = beard if any(c.get("face") for c in cloths) else None
@@ -300,8 +304,7 @@ def carve(name, how):
             m.remove_unreferenced_vertices()
     drapes += under
     worn = len(drapes)
-    for thing in how.get("add", []):
-        added = thing(body)
+    for added in adds:
         if added.volume < 0: # Inside out.
             added.invert()
         drapes.append(added)
