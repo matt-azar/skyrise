@@ -17,7 +17,7 @@ const TOWER := 1.08
 const TOWER_AT := Vector3(0.34, 0.41, 8.5) ## Its street, on a round stand before the window.
 const GLOW := preload("res://game/props/finale/paradiso/d95_glow.gdshader")
 const SEAT := Vector3(0, 0.5, 7.0)
-const CHAIR := preload("res://game/props/generated/hotel_armchair_red.tscn")
+const CHAIR := "res://game/props/generated/hotel_armchair_red.tscn" ## Not preloaded: see "Code" in CLAUDE.md.
 const WARM := Color("#ffc98a")
 
 var tower := FinaleTower.new()
@@ -295,7 +295,7 @@ func _curtain() -> Mesh:
 
 
 func _build_things() -> void:
-	var chair := CHAIR.instantiate() as Node3D
+	var chair := (load(CHAIR) as PackedScene).instantiate() as Node3D
 	for own: Node in chair.find_children("*", "Seat", true, false):
 		own.free()
 	chair.position = Vector3(0, 0.09, SEAT.z - 0.05)
