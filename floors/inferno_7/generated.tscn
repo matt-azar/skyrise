@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 51e1f0a78cdd882995f2f304d46a5f80 as 9217b6826677b48342084cceea3d9ea9
+; built from 75ff5b4b1f886f5ed61af0a71359e2ff as 01ae9a0370e40eb9ca46775cd0bf6eb5
 
 [ext_resource type="PackedScene" path="res://game/props/generated/b16_ledge.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/b16_scene.tscn" id="ext_2"]
@@ -42,8 +42,9 @@ transform = Transform3D(-0.9063078, 0, -0.42261827, 0, 1, 0, 0.42261827, 0, -0.9
 canto = 12
 
 [node name="Canto13" parent="Props" unique_id=1655119521 instance=ExtResource("ext_5")]
-transform = Transform3D(-0.76604444, 0, 0.64278764, 0, 1, 0, -0.64278764, 0, -0.76604444, -4.2, 0.1, 9.6)
+transform = Transform3D(-0.42261833, 0, 0.90630776, 0, 1, 0, -0.90630776, 0, -0.42261833, -2.5, 0, 8.2)
 canto = 13
+key_a = 0.45
 
 [node name="Canto14" parent="Props" unique_id=1655119522 instance=ExtResource("ext_5")]
 transform = Transform3D(-0.34202012, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, -0.34202012, -1.7, -0.3, -12.4)

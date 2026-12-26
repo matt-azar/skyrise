@@ -88,7 +88,7 @@ def tombs():
     def put(x, z, yaw, size=1.0, design=0, lid=0, lies="open", fire=1.0, heat=0.5, who="", lean=(0.0, 0.0), open_=62.0, sunk=0.12):
         made.append(dict(x=x, z=z, yaw=yaw, size=size, design=design, lid=lid, lies=lies, fire=fire, heat=heat, who=who, lean=lean, open=open_, sunk=sunk))
 
-    put(*FARINATA, size=1.3, design=0, lid=1, lies="fallen", fire=0.8, heat=0.75, sunk=0.25)
+    put(*FARINATA, size=1.3, design=0, lid=1, lies="fallen", fire=0.8, heat=0.75, sunk=0.1)
     put(*ANASTASIUS, size=1.4, design=3, lid=6, lies="against", fire=1.0, heat=0.5, sunk=0.1, lean=(0, 0))
     put(*PUSHED, size=1.05, design=1, lid=7, lies="none", fire=1.0, heat=0.7, sunk=0.1)
     # Those near the way are set by hand.
@@ -352,7 +352,8 @@ def place_below(p):
     open_ = np.minimum(way, shaft)
     # Ribs across the vault.
     for at in (-21.1, -24.0, -26.8, -29.7):
-        open_ = np.where(np.abs(z - at) < 0.2, np.maximum(open_, np.minimum(np.where(y > ramp + spring, np.hypot(x, y - ramp - spring), np.abs(x)) - half + 0.16, 0.2)), open_)
+        far = np.abs(z - at) # Its edges slope a little, as a step in the distance would come out as a saw's teeth.
+        open_ = np.where(far < 0.3, np.maximum(open_, np.minimum(arch + 0.16 * smooth(0.26 - far, 0, 0.1), 0.2)), open_)
     for side, at, sill in SHELVES:
         u, v = np.abs(z - at), y - sill
         hole = np.where(v > 0.5, np.hypot(np.maximum(u - 0.75, 0), (v - 0.5) * 1.4) - 0.28, u - 1.03)

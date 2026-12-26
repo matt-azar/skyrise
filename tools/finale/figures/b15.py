@@ -181,7 +181,14 @@ def coat(body):
     made = trimesh.Trimesh(v * c.cell + c.low, f[:, ::-1], process=False)
     pieces = made.split(only_watertight=False)
     made = trimesh.util.concatenate([one for one in pieces if len(one.faces) > 1500])
-    return made.simplify_quadric_decimation(face_count=90000)
+    made = made.simplify_quadric_decimation(face_count=90000)
+    # Below the rim of his tomb all of it is gathered in, or it comes out through the side.
+    v = np.asarray(made.vertices).copy()
+    r = np.hypot(v[:, 0], v[:, 2])
+    inside = np.minimum(r, 0.25 + np.maximum(r - 0.25, 0) * 0.4)
+    v[:, [0, 2]] *= (1 + (inside / np.maximum(r, 1e-6) - 1) * smooth(v[:, 1], 0.95, 0.76))[:, None]
+    made.vertices = v
+    return made
 
 
 UP = ((0.07, -1, 0.0), (0, -1, -0.02)), ((-0.07, -1, 0.0), (0, -1, -0.02))
