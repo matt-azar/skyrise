@@ -4,7 +4,7 @@
 [ext_resource type="LightmapGIData" path="res://floors/inferno_1/light.lmbake" id="2_70iul"]
 
 [node name="Inferno1" type="Node3D" unique_id=1881259015]
-metadata/bake_key = "436e94a3e41cf9d08da9b932361a0b2d"
+metadata/bake_key = "61de3261ed1ccf55d45dce2a58fee9f6"
 
 [node name="Floor" parent="." unique_id=1182425293 instance=ExtResource("1_ooo02")]
 

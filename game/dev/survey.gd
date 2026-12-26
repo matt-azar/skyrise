@@ -53,6 +53,14 @@ func _ready() -> void:
 	_game.quit()
 
 
+func _open_elevator() -> void:
+	_game.elevator.open_doors()
+	for i: int in 600: # In the finale it may be shut for good.
+		if _game.elevator.is_open():
+			return
+		await get_tree().physics_frame
+
+
 func _root() -> Node3D:
 	return _game.floors.floor_root
 
@@ -315,11 +323,8 @@ func _ask_what_flickers(folder: String) -> void:
 	if OS.execute("python3", [ProjectSettings.globalize_path("res://tools/survey.py"), "planes", folder], said, true) != 0:
 		printerr("survey: ", said)
 		return
-	_game.elevator.open_doors()
-	while not _game.elevator.is_open():
-		await get_tree().physics_frame
-	var stop := Building.stop_at(_game.floors.level)
-	var reached: Dictionary = _walk.call(&"_flood", Building.elevation(int(stop.level)), 400.0 if _data.get("underground", false) else 40.0)
+	await _open_elevator()
+	var reached: Dictionary = _walk.call(&"_flood", Building.elevation(_game.floors.level), 400.0 if _data.get("underground", false) else 40.0)
 	_store(folder.path_join("reached.json"), JSON.stringify(reached.values().map(_spot)))
 	var eyes: Array[Vector3] = []
 	for at: Vector3 in reached.values():
@@ -352,10 +357,6 @@ func _ask_what_flickers(folder: String) -> void:
 
 ## Gives everything that can't be seen through a body of its exact shape, on a layer of its own.
 func _make_all_solid() -> void:
-	var body := StaticBody3D.new()
-	body.collision_layer = SEEN
-	_game.floors.add_child(body)
-	body.global_transform = Transform3D.IDENTITY
 	for part: Dictionary in _meshes_in(_root()) + _meshes_in(_game.elevator):
 		var plain := (part.node as MeshInstance3D).get_active_material(part.surface) as BaseMaterial3D
 		if plain != null and plain.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
@@ -372,7 +373,11 @@ func _make_all_solid() -> void:
 		shape.set_faces(faces)
 		var solid := CollisionShape3D.new()
 		solid.shape = shape
+		var body := StaticBody3D.new() # One each, as a single body can't hold so many.
+		body.collision_layer = SEEN
 		body.add_child(solid)
+		_game.floors.add_child(body)
+		body.global_transform = Transform3D.IDENTITY
 
 
 func _take_pictures(folder: String) -> void:
@@ -426,9 +431,7 @@ func _picture_plans(folder: String, camera: Camera3D) -> void:
 func _picture_rooms(folder: String, camera: Camera3D) -> void:
 	for node: Node in _root().find_children("*", "Door", true, false):
 		(node as Door).open(null, true)
-	_game.elevator.open_doors()
-	while not _game.elevator.is_open():
-		await get_tree().physics_frame
+	await _open_elevator()
 	var reached := (_walk.call(&"_flood", Building.elevation(_game.floors.level), 400.0 if _data.get("underground", false) else 40.0) as Dictionary).values()
 	camera.near = 0.04
 	camera.far = 6000.0

@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from d5965459e037296dc3733d5debfbd884 as 0b77ceeb8c7ce0793b7a605ac4282693
+; built from 103d88f04ff1a1850f08af05e7b0ec79 as 0e71e4a763f7d95012c00483d014ce4c
 
 [ext_resource type="Material" path="res://art/materials/cathedral_ashlar.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/cathedral_flags.tres" id="ext_2"]
@@ -310,7 +310,7 @@ size = Vector3(1.1999999, 1.4, 0.19999999)
 lightmap_size_hint = Vector2i(20, 21)
 material = ExtResource("ext_5")
 add_uv2 = true
-size = Vector3(1.395, 0.089999996, 0.22399999)
+size = Vector3(1.392, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_22"]
 lightmap_size_hint = Vector2i(45, 117)
@@ -325,7 +325,7 @@ size = Vector3(3.9959998, 3.6, 0.19999999)
 lightmap_size_hint = Vector2i(46, 47)
 material = ExtResource("ext_5")
 add_uv2 = true
-size = Vector3(3.9959998, 0.089999996, 0.22399999)
+size = Vector3(3.99, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_24"]
 lightmap_size_hint = Vector2i(34, 106)
@@ -340,7 +340,7 @@ size = Vector3(2.896, 3.6, 0.19999999)
 lightmap_size_hint = Vector2i(35, 36)
 material = ExtResource("ext_5")
 add_uv2 = true
-size = Vector3(2.896, 0.089999996, 0.22399999)
+size = Vector3(2.8899999, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_26"]
 lightmap_size_hint = Vector2i(44, 115)
@@ -355,7 +355,7 @@ size = Vector3(3.796, 3.6, 0.29999998)
 lightmap_size_hint = Vector2i(45, 45)
 material = ExtResource("ext_5")
 add_uv2 = true
-size = Vector3(3.796, 0.089999996, 0.324)
+size = Vector3(3.79, 0.089999996, 0.324)
 
 [sub_resource type="BoxMesh" id="box_28"]
 lightmap_size_hint = Vector2i(25, 96)
@@ -426,7 +426,7 @@ size = Vector3(0.39999998, 3.6, 0.29999998)
 lightmap_size_hint = Vector2i(130, 130)
 material = ExtResource("ext_5")
 add_uv2 = true
-size = Vector3(12.296, 0.089999996, 0.324)
+size = Vector3(12.29, 0.089999996, 0.324)
 
 [sub_resource type="BoxMesh" id="box_36"]
 lightmap_size_hint = Vector2i(12, 83)
@@ -441,7 +441,7 @@ size = Vector3(0.598, 3.6, 0.29999998)
 lightmap_size_hint = Vector2i(135, 135)
 material = ExtResource("ext_5")
 add_uv2 = true
-size = Vector3(12.796, 0.089999996, 0.324)
+size = Vector3(12.79, 0.089999996, 0.324)
 
 [sub_resource type="BoxMesh" id="box_38"]
 lightmap_size_hint = Vector2i(18, 169)
@@ -512,7 +512,7 @@ size = Vector3(0.39999998, 7.6, 0.29999998)
 lightmap_size_hint = Vector2i(170, 170)
 material = ExtResource("ext_5")
 add_uv2 = true
-size = Vector3(16.296, 0.089999996, 0.324)
+size = Vector3(16.289999, 0.089999996, 0.324)
 
 [sub_resource type="BoxMesh" id="box_46"]
 lightmap_size_hint = Vector2i(15, 86)
@@ -527,7 +527,7 @@ size = Vector3(0.848, 3.6, 0.29999998)
 lightmap_size_hint = Vector2i(110, 110)
 material = ExtResource("ext_5")
 add_uv2 = true
-size = Vector3(10.296, 0.089999996, 0.324)
+size = Vector3(10.29, 0.089999996, 0.324)
 
 [sub_resource type="BoxMesh" id="box_48"]
 lightmap_size_hint = Vector2i(59, 130)
@@ -542,13 +542,13 @@ size = Vector3(5.296, 3.6, 0.29999998)
 lightmap_size_hint = Vector2i(60, 60)
 material = ExtResource("ext_5")
 add_uv2 = true
-size = Vector3(5.296, 0.089999996, 0.324)
+size = Vector3(5.29, 0.089999996, 0.324)
 
 [sub_resource type="BoxMesh" id="box_50"]
 lightmap_size_hint = Vector2i(160, 160)
 material = ExtResource("ext_5")
 add_uv2 = true
-size = Vector3(15.296, 0.089999996, 0.324)
+size = Vector3(15.29, 0.089999996, 0.324)
 
 [sub_resource type="BoxMesh" id="box_51"]
 lightmap_size_hint = Vector2i(109, 180)
@@ -581,7 +581,7 @@ size = Vector3(2.3999999, 0.19999999, 0.29999998)
 lightmap_size_hint = Vector2i(28, 28)
 material = ExtResource("ext_5")
 add_uv2 = true
-size = Vector3(2.095, 0.089999996, 0.324)
+size = Vector3(2.092, 0.089999996, 0.324)
 
 [sub_resource type="BoxMesh" id="box_55"]
 lightmap_size_hint = Vector2i(80, 152)
@@ -602,7 +602,7 @@ size = Vector3(1.1999999, 1.4, 0.19999999)
 lightmap_size_hint = Vector2i(81, 82)
 material = ExtResource("ext_5")
 add_uv2 = true
-size = Vector3(7.495, 0.089999996, 0.22399999)
+size = Vector3(7.4919996, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_58"]
 lightmap_size_hint = Vector2i(16, 88)
@@ -635,13 +635,13 @@ size = Vector3(13.547999, 3.6, 0.19999999)
 lightmap_size_hint = Vector2i(16, 18)
 material = ExtResource("ext_5")
 add_uv2 = true
-size = Vector3(1.045, 0.089999996, 0.22399999)
+size = Vector3(1.0419999, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_62"]
 lightmap_size_hint = Vector2i(141, 143)
 material = ExtResource("ext_5")
 add_uv2 = true
-size = Vector3(13.545, 0.089999996, 0.22399999)
+size = Vector3(13.542, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_63"]
 lightmap_size_hint = Vector2i(70, 142)
@@ -656,7 +656,7 @@ size = Vector3(6.496, 3.6, 0.19999999)
 lightmap_size_hint = Vector2i(71, 72)
 material = ExtResource("ext_5")
 add_uv2 = true
-size = Vector3(6.496, 0.089999996, 0.22399999)
+size = Vector3(6.49, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_65"]
 lightmap_size_hint = Vector2i(37, 109)
@@ -671,7 +671,7 @@ size = Vector3(3.1959999, 3.6, 0.19999999)
 lightmap_size_hint = Vector2i(38, 39)
 material = ExtResource("ext_5")
 add_uv2 = true
-size = Vector3(3.1959999, 0.089999996, 0.22399999)
+size = Vector3(3.1899998, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_67"]
 lightmap_size_hint = Vector2i(114, 266)
@@ -686,7 +686,7 @@ size = Vector3(10.896, 7.6, 0.19999999)
 lightmap_size_hint = Vector2i(115, 116)
 material = ExtResource("ext_5")
 add_uv2 = true
-size = Vector3(10.896, 0.089999996, 0.22399999)
+size = Vector3(10.889999, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_69"]
 lightmap_size_hint = Vector2i(13, 85)
@@ -710,7 +710,7 @@ size = Vector3(1.5999999, 1.1, 0.197)
 lightmap_size_hint = Vector2i(14, 15)
 material = ExtResource("ext_5")
 add_uv2 = true
-size = Vector3(0.7935, 0.089999996, 0.221)
+size = Vector3(0.7905, 0.089999996, 0.221)
 
 [sub_resource type="BoxMesh" id="box_72"]
 lightmap_size_hint = Vector2i(61, 213)
@@ -743,13 +743,13 @@ size = Vector3(2.898, 7.6, 0.19999999)
 lightmap_size_hint = Vector2i(62, 63)
 material = ExtResource("ext_5")
 add_uv2 = true
-size = Vector3(5.595, 0.089999996, 0.22399999)
+size = Vector3(5.592, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_76"]
 lightmap_size_hint = Vector2i(35, 36)
 material = ExtResource("ext_5")
 add_uv2 = true
-size = Vector3(2.895, 0.089999996, 0.22399999)
+size = Vector3(2.892, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_77"]
 lightmap_size_hint = Vector2i(8, 160)
@@ -773,7 +773,7 @@ size = Vector3(15.7, 4, 0.19999999)
 lightmap_size_hint = Vector2i(8, 10)
 material = ExtResource("ext_5")
 add_uv2 = true
-size = Vector3(0.24499999, 0.089999996, 0.22399999)
+size = Vector3(0.242, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_80"]
 lightmap_size_hint = Vector2i(41, 113)
@@ -797,7 +797,7 @@ size = Vector3(3, 0.9, 0.19999999)
 lightmap_size_hint = Vector2i(42, 43)
 material = ExtResource("ext_5")
 add_uv2 = true
-size = Vector3(3.5949998, 0.089999996, 0.22399999)
+size = Vector3(3.592, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_83"]
 lightmap_size_hint = Vector2i(52, 124)
@@ -821,7 +821,7 @@ size = Vector3(0.95, 1.5, 0.19999999)
 lightmap_size_hint = Vector2i(52, 53)
 material = ExtResource("ext_5")
 add_uv2 = true
-size = Vector3(4.62, 0.089999996, 0.22399999)
+size = Vector3(4.617, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_86"]
 lightmap_size_hint = Vector2i(22, 94)
@@ -854,13 +854,13 @@ size = Vector3(9.6215, 3.6, 0.197)
 lightmap_size_hint = Vector2i(22, 23)
 material = ExtResource("ext_5")
 add_uv2 = true
-size = Vector3(1.6185, 0.089999996, 0.221)
+size = Vector3(1.6155, 0.089999996, 0.221)
 
 [sub_resource type="BoxMesh" id="box_90"]
 lightmap_size_hint = Vector2i(102, 103)
 material = ExtResource("ext_5")
 add_uv2 = true
-size = Vector3(9.6185, 0.089999996, 0.221)
+size = Vector3(9.6154995, 0.089999996, 0.221)
 
 [sub_resource type="BoxMesh" id="box_91"]
 lightmap_size_hint = Vector2i(22, 94)
@@ -905,10 +905,10 @@ size = Vector3(3.498, 3.6, 0.19999999)
 size = Vector3(3.498, 3.6, 0.19999999)
 
 [sub_resource type="BoxMesh" id="box_96"]
-lightmap_size_hint = Vector2i(22, 24)
+lightmap_size_hint = Vector2i(22, 23)
 material = ExtResource("ext_5")
 add_uv2 = true
-size = Vector3(1.62, 0.089999996, 0.22399999)
+size = Vector3(1.617, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_97"]
 lightmap_size_hint = Vector2i(55, 56)
@@ -920,7 +920,7 @@ size = Vector3(4.9189997, 0.089999996, 0.22399999)
 lightmap_size_hint = Vector2i(41, 42)
 material = ExtResource("ext_5")
 add_uv2 = true
-size = Vector3(3.495, 0.089999996, 0.22399999)
+size = Vector3(3.4919999, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_99"]
 lightmap_size_hint = Vector2i(57, 129)
@@ -935,7 +935,7 @@ size = Vector3(5.196, 3.6, 0.19999999)
 lightmap_size_hint = Vector2i(58, 59)
 material = ExtResource("ext_5")
 add_uv2 = true
-size = Vector3(5.196, 0.089999996, 0.22399999)
+size = Vector3(5.19, 0.089999996, 0.22399999)
 
 [sub_resource type="ArrayOccluder3D" id="occluder"]
 vertices = PackedVector3Array(9, -0.1, 206.00002, 9, -0.1, 212.3, 25.000002, -0.1, 212.3, 25.000002, -0.1, 206.00002, 9, 3.7000003, 206.00002, 9, 3.7000003, 212.3, 25.000002, 3.7000003, 212.3, 25.000002, 3.7000003, 206.00002, 9, -0.1, 196.00002, 9, -0.1, 206.00002, 12.500001, -0.1, 206.00002, 12.500001, -0.1, 196.00002, 9, 3.7000003, 196.00002, 9, 3.7000003, 206.00002, 12.500001, 3.7000003, 206.00002, 12.500001, 3.7000003, 196.00002, 9, -0.1, 212.3, 9, -0.1, 215.3, 25.000002, -0.1, 215.3, 25.000002, -0.1, 212.3, 9, 3.7000003, 212.3, 9, 3.7000003, 215.3, 25.000002, 3.7000003, 215.3, 25.000002, 3.7000003, 212.3, 9, -0.1, 215.3, 9, -0.1, 226.00002, 25.000002, -0.1, 226.00002, 25.000002, -0.1, 215.3, 9, 7.7000003, 215.3, 9, 7.7000003, 226.00002, 25.000002, 7.7000003, 226.00002, 25.000002, 7.7000003, 215.3, 12.500001, -0.1, 196.00002, 12.500001, -0.1, 206.00002, 24.500002, -0.1, 206.00002, 24.500002, -0.1, 196.00002, 12.500001, 3.7000003, 196.00002, 12.500001, 3.7000003, 206.00002, 24.500002, 3.7000003, 206.00002, 24.500002, 3.7000003, 196.00002, 24.500002, -0.1, 196.00002, 24.500002, -0.1, 206.00002, 37, -0.1, 206.00002, 37, -0.1, 196.00002, 24.500002, 3.7000003, 196.00002, 24.500002, 3.7000003, 206.00002, 37, 3.7000003, 206.00002, 37, 3.7000003, 196.00002, 25.000002, -0.1, 206.00002, 25.000002, -0.1, 211.00002, 29.000002, -0.1, 211.00002, 29.000002, -0.1, 206.00002, 25.000002, 3.7000003, 206.00002, 25.000002, 3.7000003, 211.00002, 29.000002, 3.7000003, 211.00002, 29.000002, 3.7000003, 206.00002, 29.000002, -0.1, 206.00002, 29.000002, -0.1, 211.00002, 37, -0.1, 211.00002, 37, -0.1, 206.00002, 29.000002, 3.7000003, 206.00002, 29.000002, 3.7000003, 211.00002, 37, 3.7000003, 211.00002, 37, 3.7000003, 206.00002, 25.000002, -0.1, 211.00002, 25.000002, -0.1, 226.00002, 37, -0.1, 226.00002, 37, -0.1, 211.00002, 25.000002, 3.7000003, 211.00002, 25.000002, 3.7000003, 226.00002, 37, 3.7000003, 226.00002, 37, 3.7000003, 211.00002, -1.9980001, 0, 1.3000001, -0.6, 0, 1.3000001, -0.6, 3.6000001, 1.3000001, -1.9980001, 3.6000001, 1.3000001, -0.6, 2.2, 1.3000001, 0.6, 2.2, 1.3000001, 0.6, 3.6000001, 1.3000001, -0.6, 3.6000001, 1.3000001, 0.6, 0, 1.3000001, 1.9980001, 0, 1.3000001, 1.9980001, 3.6000001, 1.3000001, 0.6, 3.6000001, 1.3000001, -1.9980001, 0, -1.4000001, 1.9980001, 0, -1.4000001, 1.9980001, 3.6000001, -1.4000001, -1.9980001, 3.6000001, -1.4000001, -1.9000001, 0, -1.498, -1.9000001, 0, 1.3980001, -1.9000001, 3.6000001, 1.3980001, -1.9000001, 3.6000001, -1.498, 1.9000001, 0, -1.498, 1.9000001, 0, 1.3980001, 1.9000001, 3.6000001, 1.3980001, 1.9000001, 3.6000001, -1.498, 8.852, 0, 196.00002, 12.648001, 0, 196.00002, 12.648001, 3.6000001, 196.00002, 8.852, 3.6000001, 196.00002, 12.352, 0, 196.00002, 14.200001, 0, 196.00002, 14.200001, 3.6000001, 196.00002, 12.352, 3.6000001, 196.00002, 22.800001, 0, 196.00002, 24.648, 0, 196.00002, 24.648, 3.6000001, 196.00002, 22.800001, 3.6000001, 196.00002, 24.352001, 0, 196.00002, 24.95, 0, 196.00002, 24.95, 3.6000001, 196.00002, 24.352001, 3.6000001, 196.00002, 36.550003, 0, 196.00002, 37.148003, 0, 196.00002, 37.148003, 3.6000001, 196.00002, 36.550003, 3.6000001, 196.00002, 24.852001, 0, 226.00002, 26.7, 0, 226.00002, 26.7, 3.6000001, 226.00002, 24.852001, 3.6000001, 226.00002, 35.300003, 0, 226.00002, 37.148003, 0, 226.00002, 37.148003, 3.6000001, 226.00002, 35.300003, 3.6000001, 226.00002, 8.852, 0, 226.00002, 10, 0, 226.00002, 10, 7.6000004, 226.00002, 8.852, 7.6000004, 226.00002, 24.000002, 0, 226.00002, 25.148, 0, 226.00002, 25.148, 7.6000004, 226.00002, 24.000002, 7.6000004, 226.00002, 37, 0, 195.852, 37, 0, 196.70001, 37, 3.6000001, 196.70001, 37, 3.6000001, 195.852, 37, 0, 205.3, 37, 0, 206.14801, 37, 3.6000001, 206.14801, 37, 3.6000001, 205.3, 37, 0, 205.852, 37, 0, 211.14801, 37, 3.6000001, 211.14801, 37, 3.6000001, 205.852, 37, 0, 210.852, 37, 0, 212.70001, 37, 3.6000001, 212.70001, 37, 3.6000001, 210.852, 37, 0, 224.3, 37, 0, 226.14801, 37, 3.6000001, 226.14801, 37, 3.6000001, 224.3, 9, 0, 195.852, 9, 0, 206.14801, 9, 3.6000001, 206.14801, 9, 3.6000001, 195.852, 9, 0, 205.852, 9, 0, 207.95001, 9, 3.6000001, 207.95001, 9, 3.6000001, 205.852, 9, 0, 210.35, 9, 0, 212.44801, 9, 3.6000001, 212.44801, 9, 3.6000001, 210.35, 8.902, 0, 212.3, 16.400002, 0, 212.3, 16.400002, 3.6000001, 212.3, 8.902, 3.6000001, 212.3, 16.400002, 2.2, 212.3, 17.6, 2.2, 212.3, 17.6, 3.6000001, 212.3, 16.400002, 3.6000001, 212.3, 17.6, 0, 212.3, 25.098001, 0, 212.3, 25.098001, 3.6000001, 212.3, 17.6, 3.6000001, 212.3, 8.902, 0, 206.00002, 9.950001, 0, 206.00002, 9.950001, 3.6000001, 206.00002, 8.902, 3.6000001, 206.00002, 9.950001, 2.5, 206.00002, 11.55, 2.5, 206.00002, 11.55, 3.6000001, 206.00002, 9.950001, 3.6000001, 206.00002, 11.55, 0, 206.00002, 25.098001, 0, 206.00002, 25.098001, 3.6000001, 206.00002, 11.55, 3.6000001, 206.00002, 25.000002, 0, 205.90201, 25.000002, 0, 212.39801, 25.000002, 3.6000001, 212.39801, 25.000002, 3.6000001, 205.90201, 9, 0, 212.20201, 9, 0, 215.39801, 9, 3.6000001, 215.39801, 9, 3.6000001, 212.20201, 9, 0, 215.20201, 9, 0, 226.098, 9, 7.6000004, 226.098, 9, 7.6000004, 215.20201, 25.000002, 0, 212.203, 25.000002, 0, 213.00002, 25.000002, 3.6000001, 213.00002, 25.000002, 3.6000001, 212.203, 25.000002, 2.5, 213.00002, 25.000002, 2.5, 214.6, 25.000002, 3.6000001, 214.6, 25.000002, 3.6000001, 213.00002, 25.000002, 0, 214.6, 25.000002, 0, 215.397, 25.000002, 3.6000001, 215.397, 25.000002, 3.6000001, 214.6, 25.000002, 0, 215.20201, 25.000002, 0, 220.8, 25.000002, 7.6000004, 220.8, 25.000002, 7.6000004, 215.20201, 25.000002, 2.7, 220.8, 25.000002, 2.7, 223.20001, 25.000002, 7.6000004, 223.20001, 25.000002, 7.6000004, 220.8, 25.000002, 0, 223.20001, 25.000002, 0, 226.098, 25.000002, 7.6000004, 226.098, 25.000002, 7.6000004, 223.20001, 9.150001, 3.6000001, 215.3, 24.85, 3.6000001, 215.3, 24.85, 7.6000004, 215.3, 9.150001, 7.6000004, 215.3, 12.500001, 0, 195.90201, 12.500001, 0, 199.50002, 12.500001, 3.6000001, 199.50002, 12.500001, 3.6000001, 195.90201, 12.500001, 2.7, 199.50002, 12.500001, 2.7, 202.50002, 12.500001, 3.6000001, 202.50002, 12.500001, 3.6000001, 199.50002, 12.500001, 0, 202.50002, 12.500001, 0, 206.098, 12.500001, 3.6000001, 206.098, 12.500001, 3.6000001, 202.50002, 24.500002, 0, 195.90201, 24.500002, 0, 200.52501, 24.500002, 3.6000001, 200.52501, 24.500002, 3.6000001, 195.90201, 24.500002, 2.1000001, 200.52501, 24.500002, 2.1000001, 201.475, 24.500002, 3.6000001, 201.475, 24.500002, 3.6000001, 200.52501, 24.500002, 0, 201.475, 24.500002, 0, 206.098, 24.500002, 3.6000001, 206.098, 24.500002, 3.6000001, 201.475, 24.903002, 0, 206.00002, 26.525002, 0, 206.00002, 26.525002, 3.6000001, 206.00002, 24.903002, 3.6000001, 206.00002, 26.525002, 2.1000001, 206.00002, 27.475, 2.1000001, 206.00002, 27.475, 3.6000001, 206.00002, 26.525002, 3.6000001, 206.00002, 27.475, 0, 206.00002, 37.096, 0, 206.00002, 37.096, 3.6000001, 206.00002, 27.475, 3.6000001, 206.00002, 24.902, 0, 211.00002, 26.525002, 0, 211.00002, 26.525002, 3.6000001, 211.00002, 24.902, 3.6000001, 211.00002, 26.525002, 2.1000001, 211.00002, 27.475, 2.1000001, 211.00002, 27.475, 3.6000001, 211.00002, 26.525002, 3.6000001, 211.00002, 27.475, 0, 211.00002, 32.4, 0, 211.00002, 32.4, 3.6000001, 211.00002, 27.475, 3.6000001, 211.00002, 32.4, 2.3000002, 211.00002, 33.600002, 2.3000002, 211.00002, 33.600002, 3.6000001, 211.00002, 32.4, 3.6000001, 211.00002, 33.600002, 0, 211.00002, 37.098003, 0, 211.00002, 37.098003, 3.6000001, 211.00002, 33.600002, 3.6000001, 211.00002, 29.000002, 0, 205.90201, 29.000002, 0, 211.098, 29.000002, 3.6000001, 211.098, 29.000002, 3.6000001, 205.90201)
@@ -1146,11 +1146,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.199, 1.8, 0)
 shape = SubResource("box_110")
 
 [node name="Baseboard1" type="MeshInstance3D" parent="Walls/CoreSouth" unique_id=155809622]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5995, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.601, 0.045, 0)
 mesh = SubResource("box_21")
 
 [node name="Baseboard2" type="MeshInstance3D" parent="Walls/CoreSouth" unique_id=155809623]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2005, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.199, 0.045, 0)
 mesh = SubResource("box_21")
 
 [node name="CoreNorth" type="StaticBody3D" parent="Walls" unique_id=2030177675]
@@ -2222,11 +2222,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3990016, 1.8, 0)
 shape = SubResource("box_129")
 
 [node name="Baseboard1" type="MeshInstance3D" parent="Walls/WestHall" unique_id=73623006]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8995, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.901, 0.045, 0)
 mesh = SubResource("box_54")
 
 [node name="Baseboard2" type="MeshInstance3D" parent="Walls/WestHall" unique_id=73623007]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4005013, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3990016, 0.045, 0)
 mesh = SubResource("box_54")
 
 [node name="HallFoyer" type="StaticBody3D" parent="Walls" unique_id=364684797]
@@ -2257,11 +2257,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.349, 1.8, 0)
 shape = SubResource("box_131")
 
 [node name="Baseboard1" type="MeshInstance3D" parent="Walls/HallFoyer" unique_id=1523202624]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6495, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.651, 0.045, 0)
 mesh = SubResource("box_57")
 
 [node name="Baseboard2" type="MeshInstance3D" parent="Walls/HallFoyer" unique_id=1523202625]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.3505, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.348999, 0.045, 0)
 mesh = SubResource("box_57")
 
 [node name="HallNorth" type="StaticBody3D" parent="Walls" unique_id=374165027]
@@ -2292,11 +2292,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.324, 1.8, 0)
 shape = SubResource("box_134")
 
 [node name="Baseboard1" type="MeshInstance3D" parent="Walls/HallNorth" unique_id=1522646694]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42450002, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.426, 0.045, 0)
 mesh = SubResource("box_61")
 
 [node name="Baseboard2" type="MeshInstance3D" parent="Walls/HallNorth" unique_id=1522646695]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.3255, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.323999, 0.045, 0)
 mesh = SubResource("box_62")
 
 [node name="HallEast" type="StaticBody3D" parent="Walls" unique_id=10999685]
@@ -2372,11 +2372,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.69825, 1.8, 0)
 shape = SubResource("box_138")
 
 [node name="Baseboard1" type="MeshInstance3D" parent="Walls/FoyerEast" unique_id=2081840236]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30025002, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30175, 0.045, 0)
 mesh = SubResource("box_71")
 
 [node name="Baseboard2" type="MeshInstance3D" parent="Walls/FoyerEast" unique_id=2081840237]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.69975, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6982498, 0.045, 0)
 mesh = SubResource("box_71")
 
 [node name="SalonEast" type="StaticBody3D" parent="Walls" unique_id=550593249]
@@ -2407,11 +2407,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.348998, 3.8, 0)
 shape = SubResource("box_142")
 
 [node name="Baseboard1" type="MeshInstance3D" parent="Walls/SalonEast" unique_id=582000804]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6995, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7010002, 0.045, 0)
 mesh = SubResource("box_75")
 
 [node name="Baseboard2" type="MeshInstance3D" parent="Walls/SalonEast" unique_id=582000805]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.350498, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.348999, 0.045, 0)
 mesh = SubResource("box_76")
 
 [node name="SalonBrow" type="StaticBody3D" parent="Walls" unique_id=550503822]
@@ -2442,11 +2442,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.974, 3.8, 0)
 shape = SubResource("box_143")
 
 [node name="Baseboard1" type="MeshInstance3D" parent="Walls/SalonBrow" unique_id=2105285937]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0245, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.026, 0.045, 0)
 mesh = SubResource("box_79")
 
 [node name="Baseboard2" type="MeshInstance3D" parent="Walls/SalonBrow" unique_id=2105285938]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9755, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.973999, 0.045, 0)
 mesh = SubResource("box_79")
 
 [node name="TowerListening" type="StaticBody3D" parent="Walls" unique_id=304206133]
@@ -2477,11 +2477,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.299, 1.8, 0)
 shape = SubResource("box_145")
 
 [node name="Baseboard1" type="MeshInstance3D" parent="Walls/TowerListening" unique_id=1140519544]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6995, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.701, 0.045, 0)
 mesh = SubResource("box_82")
 
 [node name="Baseboard2" type="MeshInstance3D" parent="Walls/TowerListening" unique_id=1140519545]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.3005, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.299, 0.045, 0)
 mesh = SubResource("box_82")
 
 [node name="ListeningStudy" type="StaticBody3D" parent="Walls" unique_id=202119933]
@@ -2515,11 +2515,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7865, 1.8, 0)
 shape = SubResource("box_147")
 
 [node name="Baseboard1" type="MeshInstance3D" parent="Walls/ListeningStudy" unique_id=459706176]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.212, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2135, 0.045, 0)
 mesh = SubResource("box_85")
 
 [node name="Baseboard2" type="MeshInstance3D" parent="Walls/ListeningStudy" unique_id=459706177]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.788, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7865, 0.045, 0)
 mesh = SubResource("box_85")
 
 [node name="StudySouth" type="StaticBody3D" parent="Walls" unique_id=2054671843]
@@ -2553,11 +2553,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.28575, 1.8, 0)
 shape = SubResource("box_151")
 
 [node name="Baseboard1" type="MeshInstance3D" parent="Walls/StudySouth" unique_id=42264166]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.71274996, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.71424997, 0.045, 0)
 mesh = SubResource("box_89")
 
 [node name="Baseboard2" type="MeshInstance3D" parent="Walls/StudySouth" unique_id=42264167]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.28725, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.28575, 0.045, 0)
 mesh = SubResource("box_90")
 
 [node name="LibraryNorth" type="StaticBody3D" parent="Walls" unique_id=951427255]
@@ -2607,7 +2607,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.349, 1.8, 0)
 shape = SubResource("box_155")
 
 [node name="Baseboard1" type="MeshInstance3D" parent="Walls/LibraryNorth" unique_id=1824836794]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.71199995, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.71349996, 0.045, 0)
 mesh = SubResource("box_96")
 
 [node name="Baseboard2" type="MeshInstance3D" parent="Walls/LibraryNorth" unique_id=1824836795]
@@ -2615,7 +2615,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9375, 0.045, 0)
 mesh = SubResource("box_97")
 
 [node name="Baseboard3" type="MeshInstance3D" parent="Walls/LibraryNorth" unique_id=1824836796]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.3505, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.349, 0.045, 0)
 mesh = SubResource("box_98")
 
 [node name="ModelWest" type="StaticBody3D" parent="Walls" unique_id=1379967915]

@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 03e07a00472f07110ac761d3a275a1e7 as d763bf6bea8271981d38cbaaf619043d
+; built from e5d9a48ab8e407da49d3ebacc179881b as 52c907040796d87f9f9ca62d29c57441
 
 [ext_resource type="Material" path="res://art/materials/airport_aluminum.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/airport_bridge.tres" id="ext_2"]
@@ -279,7 +279,7 @@ size = Vector3(19.498, 3, 0.19999999)
 lightmap_size_hint = Vector2i(22, 23)
 material = ExtResource("ext_7")
 add_uv2 = true
-size = Vector3(1.5949999, 0.089999996, 0.22399999)
+size = Vector3(1.592, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_29"]
 lightmap_size_hint = Vector2i(91, 92)
@@ -291,7 +291,7 @@ size = Vector3(8.4939995, 0.089999996, 0.22399999)
 lightmap_size_hint = Vector2i(201, 202)
 material = ExtResource("ext_7")
 add_uv2 = true
-size = Vector3(19.494999, 0.089999996, 0.22399999)
+size = Vector3(19.491999, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_31"]
 lightmap_size_hint = Vector2i(407, 467)
@@ -306,7 +306,7 @@ size = Vector3(40.196, 3, 0.19999999)
 lightmap_size_hint = Vector2i(408, 409)
 material = ExtResource("ext_7")
 add_uv2 = true
-size = Vector3(40.196, 0.089999996, 0.22399999)
+size = Vector3(40.19, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_33"]
 lightmap_size_hint = Vector2i(130, 190)
@@ -321,7 +321,7 @@ size = Vector3(12.495999, 3, 0.19999999)
 lightmap_size_hint = Vector2i(131, 132)
 material = ExtResource("ext_7")
 add_uv2 = true
-size = Vector3(12.495999, 0.089999996, 0.22399999)
+size = Vector3(12.49, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_35"]
 lightmap_size_hint = Vector2i(170, 230)
@@ -336,7 +336,7 @@ size = Vector3(16.496, 3, 0.19999999)
 lightmap_size_hint = Vector2i(171, 172)
 material = ExtResource("ext_7")
 add_uv2 = true
-size = Vector3(16.496, 0.089999996, 0.22399999)
+size = Vector3(16.49, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_37"]
 lightmap_size_hint = Vector2i(127, 187)
@@ -351,7 +351,7 @@ size = Vector3(12.196, 3, 0.19999999)
 lightmap_size_hint = Vector2i(128, 129)
 material = ExtResource("ext_7")
 add_uv2 = true
-size = Vector3(12.196, 0.089999996, 0.22399999)
+size = Vector3(12.19, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_39"]
 lightmap_size_hint = Vector2i(50, 110)
@@ -366,7 +366,7 @@ size = Vector3(4.496, 3, 0.19999999)
 lightmap_size_hint = Vector2i(51, 52)
 material = ExtResource("ext_7")
 add_uv2 = true
-size = Vector3(4.496, 0.089999996, 0.22399999)
+size = Vector3(4.49, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_41"]
 lightmap_size_hint = Vector2i(67, 127)
@@ -381,7 +381,7 @@ size = Vector3(6.1959996, 3, 0.19999999)
 lightmap_size_hint = Vector2i(68, 69)
 material = ExtResource("ext_7")
 add_uv2 = true
-size = Vector3(6.1959996, 0.089999996, 0.22399999)
+size = Vector3(6.19, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_43"]
 lightmap_size_hint = Vector2i(50, 120)
@@ -558,10 +558,10 @@ add_uv2 = true
 size = Vector3(3.744, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_64"]
-lightmap_size_hint = Vector2i(14, 16)
+lightmap_size_hint = Vector2i(14, 15)
 material = ExtResource("ext_7")
 add_uv2 = true
-size = Vector3(0.82, 0.089999996, 0.22399999)
+size = Vector3(0.817, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_65"]
 lightmap_size_hint = Vector2i(30, 100)
@@ -641,7 +641,7 @@ size = Vector3(13.896, 3.5, 0.19999999)
 lightmap_size_hint = Vector2i(145, 146)
 material = ExtResource("ext_7")
 add_uv2 = true
-size = Vector3(13.896, 0.089999996, 0.22399999)
+size = Vector3(13.889999, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_74"]
 lightmap_size_hint = Vector2i(170, 240)
@@ -674,7 +674,7 @@ size = Vector3(5.036, 1.15, 0.12)
 lightmap_size_hint = Vector2i(55, 58)
 material = ExtResource("ext_7")
 add_uv2 = true
-size = Vector3(5.036, 0.089999996, 0.144)
+size = Vector3(5.0299997, 0.089999996, 0.144)
 
 [sub_resource type="BoxMesh" id="box_78"]
 lightmap_size_hint = Vector2i(23, 47)
@@ -689,7 +689,7 @@ size = Vector3(1.816, 1.15, 0.12)
 lightmap_size_hint = Vector2i(23, 25)
 material = ExtResource("ext_7")
 add_uv2 = true
-size = Vector3(1.816, 0.089999996, 0.144)
+size = Vector3(1.81, 0.089999996, 0.144)
 
 [sub_resource type="StandardMaterial3D" id="paint_90d513bf5a"]
 resource_name = "#7d8f8a r0.95"
@@ -709,7 +709,7 @@ size = Vector3(4.796, 2.8999999, 0.19999999)
 lightmap_size_hint = Vector2i(54, 55)
 material = ExtResource("ext_7")
 add_uv2 = true
-size = Vector3(4.796, 0.089999996, 0.22399999)
+size = Vector3(4.79, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_82"]
 lightmap_size_hint = Vector2i(37, 95)
@@ -724,7 +724,7 @@ size = Vector3(3.1959999, 2.8999999, 0.19999999)
 lightmap_size_hint = Vector2i(38, 39)
 material = ExtResource("ext_7")
 add_uv2 = true
-size = Vector3(3.1959999, 0.089999996, 0.22399999)
+size = Vector3(3.1899998, 0.089999996, 0.22399999)
 
 [sub_resource type="StandardMaterial3D" id="paint_7b0a7aed17"]
 resource_name = "#c2ab7a r0.7"
@@ -744,7 +744,7 @@ size = Vector3(4.5959997, 3, 0.19999999)
 lightmap_size_hint = Vector2i(52, 53)
 material = ExtResource("ext_7")
 add_uv2 = true
-size = Vector3(4.5959997, 0.089999996, 0.22399999)
+size = Vector3(4.5899997, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_86"]
 lightmap_size_hint = Vector2i(61, 121)
@@ -759,7 +759,7 @@ size = Vector3(5.5959997, 3, 0.19999999)
 lightmap_size_hint = Vector2i(62, 63)
 material = ExtResource("ext_7")
 add_uv2 = true
-size = Vector3(5.5959997, 0.089999996, 0.22399999)
+size = Vector3(5.5899997, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_88"]
 lightmap_size_hint = Vector2i(72, 130)
@@ -774,7 +774,7 @@ size = Vector3(6.6959996, 2.8999999, 0.19999999)
 lightmap_size_hint = Vector2i(73, 74)
 material = ExtResource("ext_7")
 add_uv2 = true
-size = Vector3(6.6959996, 0.089999996, 0.22399999)
+size = Vector3(6.69, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_90"]
 lightmap_size_hint = Vector2i(52, 110)
@@ -789,7 +789,7 @@ size = Vector3(4.696, 2.8999999, 0.19999999)
 lightmap_size_hint = Vector2i(53, 54)
 material = ExtResource("ext_7")
 add_uv2 = true
-size = Vector3(4.696, 0.089999996, 0.22399999)
+size = Vector3(4.69, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_92"]
 lightmap_size_hint = Vector2i(165, 214)
@@ -804,7 +804,7 @@ size = Vector3(15.995999, 2.45, 0.19999999)
 lightmap_size_hint = Vector2i(166, 167)
 material = ExtResource("ext_7")
 add_uv2 = true
-size = Vector3(15.995999, 0.089999996, 0.22399999)
+size = Vector3(15.99, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_94"]
 lightmap_size_hint = Vector2i(165, 214)
@@ -819,7 +819,7 @@ size = Vector3(15.993, 2.45, 0.197)
 lightmap_size_hint = Vector2i(166, 167)
 material = ExtResource("ext_7")
 add_uv2 = true
-size = Vector3(15.993, 0.089999996, 0.221)
+size = Vector3(15.9869995, 0.089999996, 0.221)
 
 [sub_resource type="BoxMesh" id="box_96"]
 lightmap_size_hint = Vector2i(14, 63)
@@ -1301,7 +1301,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.349, 1.5, 0)
 shape = SubResource("box_135")
 
 [node name="Baseboard1" type="MeshInstance3D" parent="Walls/ClaimNorth" unique_id=349795979]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.69949996, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.701, 0.045, 0)
 mesh = SubResource("box_28")
 
 [node name="Baseboard2" type="MeshInstance3D" parent="Walls/ClaimNorth" unique_id=349795980]
@@ -1309,7 +1309,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.15, 0.045, 0)
 mesh = SubResource("box_29")
 
 [node name="Baseboard3" type="MeshInstance3D" parent="Walls/ClaimNorth" unique_id=349795981]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.3505, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.349, 0.045, 0)
 mesh = SubResource("box_30")
 
 [node name="ClaimSouth" type="StaticBody3D" parent="Walls" unique_id=95148656]
@@ -1616,7 +1616,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.6865, 1.75, 0)
 shape = SubResource("box_157")
 
 [node name="Baseboard1" type="MeshInstance3D" parent="Walls/UpNorth" unique_id=1829155338]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.69949996, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.701, 0.045, 0)
 mesh = SubResource("box_28")
 
 [node name="Baseboard2" type="MeshInstance3D" parent="Walls/UpNorth" unique_id=1829155339]
@@ -1644,7 +1644,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.35, 0.045, 0)
 mesh = SubResource("box_63")
 
 [node name="Baseboard8" type="MeshInstance3D" parent="Walls/UpNorth" unique_id=1829155345]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.688, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.6865, 0.045, 0)
 mesh = SubResource("box_64")
 
 [node name="UpSouth" type="StaticBody3D" parent="Walls" unique_id=947994447]
@@ -2329,11 +2329,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1865, 1.225, 0)
 shape = SubResource("box_176")
 
 [node name="Baseboard1" type="MeshInstance3D" parent="Walls/BridgeNorth" unique_id=2053244914]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.312, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3135, 0.045, 0)
 mesh = SubResource("box_64")
 
 [node name="Baseboard2" type="MeshInstance3D" parent="Walls/BridgeNorth" unique_id=2053244915]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.188, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1865, 0.045, 0)
 mesh = SubResource("box_64")
 
 [node name="Props" type="Node3D" parent="." unique_id=1279332406]

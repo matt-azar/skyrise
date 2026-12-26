@@ -139,11 +139,13 @@ func build_floors() -> Dictionary[String, String]:
 		var storeys := Building.storeys(id).size()
 		var lifts := range(storeys).map(func(storey: int) -> float: return Building.lift(id, storey))
 		var inputs: Array = [data, kinds, lifts]
+		_floor = data
 		var back := _set_back(data.walls, data.height)
 		if not back.is_empty():
 			inputs.append(back)
-		if data.has("baseboard") or data.get("wells", []).any(func(well: Dictionary) -> bool: return well.material == NOTHING):
-			inputs.append(SET_BACK) # These changed after VERSION, which would build every other scene again.
+		if data.has("baseboard") or data.walls.any(func(wall: Dictionary) -> bool: return _reaches_floor_above(wall, data.height) or wall.get("bottom", 0.0) < 0.0) \
+				or data.get("wells", []).any(func(well: Dictionary) -> bool: return well.material == NOTHING):
+			inputs.append([SET_BACK, 2]) # These changed after VERSION, which would build every other scene again.
 		_build(result, floors_out + id + "/generated.tscn", inputs, _build_floor.bind(data))
 	return result
 
@@ -798,10 +800,15 @@ func _set_back(walls: Array, default_height: float) -> Dictionary[String, float]
 	return result
 
 
+## Whether a wall's top would lie in the floor of the storey above, and flicker there.
+func _reaches_floor_above(wall: Dictionary, default_height: float) -> bool:
+	var top := _lift(wall) + float(wall.get("height", default_height))
+	return range(1, Building.storeys(_floor.get("id", "")).size()).any(func(storey: int) -> bool:
+		return absf(Building.lift(_floor.id, storey) - top) < 0.0005)
+
+
 ## Whether two walls have a face in the same plane and overlap there.
-static func _faces_meet(one: Dictionary, two: Dictionary, default_height: float) -> bool:
-	if one.get("storey", 0) != two.get("storey", 0):
-		return false
+func _faces_meet(one: Dictionary, two: Dictionary, default_height: float) -> bool:
 	var from := _point(one.from)
 	var along := (_point(one.to) - from).normalized()
 	var ends := [_point(two.from) - from, _point(two.to) - from]
@@ -816,8 +823,8 @@ static func _faces_meet(one: Dictionary, two: Dictionary, default_height: float)
 	var stops := maxf(along.dot(ends[0]), along.dot(ends[1])) + other_half
 	var length := from.distance_to(_point(one.to))
 	return minf(stops, length + half) - maxf(starts, -half) > 0.005 \
-			and minf(one.get("height", default_height), two.get("height", default_height)) \
-			- maxf(one.get("bottom", 0.0), two.get("bottom", 0.0)) > 0.01
+			and minf(_lift(one) + one.get("height", default_height), _lift(two) + two.get("height", default_height)) \
+			- maxf(_lift(one) + one.get("bottom", 0.0), _lift(two) + two.get("bottom", 0.0)) > 0.01
 
 
 func _build_wall(parent: Node3D, wall: Dictionary, default_height: float, baseboard: String, set_back := 0.0) -> void:
@@ -825,6 +832,8 @@ func _build_wall(parent: Node3D, wall: Dictionary, default_height: float, basebo
 	var along := _point(wall.to) - from
 	var length := along.length()
 	var height := float(wall.get("height", default_height))
+	if _reaches_floor_above(wall, default_height):
+		height -= SET_BACK
 	var thickness := float(wall.get("thickness", 0.2)) - set_back
 	var material := String(wall.get("material", "plaster"))
 	var body := StaticBody3D.new()
@@ -844,7 +853,8 @@ func _build_wall(parent: Node3D, wall: Dictionary, default_height: float, basebo
 		var top := sill + float(opening.height)
 		number += 1
 		_span(body, "Part%d" % number, cursor, middle - width / 2.0, bottom, height, thickness, material)
-		_span(body, id + "Below", middle - width / 2.0, middle + width / 2.0, bottom, sill, thickness, material)
+		# Under a way through, it stays just below the floor on both sides.
+		_span(body, id + "Below", middle - width / 2.0, middle + width / 2.0, bottom, sill if sill > 0.0 else -SET_BACK, thickness, material)
 		_span(body, id + "Above", middle - width / 2.0, middle + width / 2.0, top, height, thickness, material)
 		cursor = middle + width / 2.0
 		if opening.kind == "door":
@@ -874,14 +884,13 @@ func _build_wall(parent: Node3D, wall: Dictionary, default_height: float, basebo
 ## One strip along each stretch of wall that has no way through.
 func _build_baseboard(body: StaticBody3D, wall: Dictionary, length: float, thickness: float,
 		material: String) -> void:
-	var cursor := -thickness / 2.0 + 0.002
+	var cursor := -thickness / 2.0 + 0.002 + SET_BACK # Just short of the wall's own ends.
 	var number := 0
 	var ends: Array[Vector2] = []
 	for opening: Dictionary in _openings(wall, length):
 		if opening.get("sill", 0.0) < BASEBOARD.x:
-			# Just short of the wall's own end, or the two would flicker there.
 			ends.append(Vector2(opening.at - opening.width / 2.0 - SET_BACK, opening.at + opening.width / 2.0 + SET_BACK))
-	ends.append(Vector2(length + thickness / 2.0 - 0.002, 0))
+	ends.append(Vector2(length + thickness / 2.0 - 0.002 - SET_BACK, 0))
 	for gap: Vector2 in ends:
 		number += 1
 		if gap.x - cursor > 0.001:

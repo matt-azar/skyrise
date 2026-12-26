@@ -131,7 +131,7 @@ def report(folder):
     seen = [f for f in json.loads((folder / "planes.json").read_text()) if f.get("seen") and f["materials"][0] != f["materials"][1]]
     print(f"{len(seen)} pairs of surfaces of different materials in one plane, where the player can see them:")
     for f in seen:
-        print(f"{f['area']:8.3f} m2  {f['one']}  +  {f['two']}  {f['materials'][0]} + {f['materials'][1]}  at {f['points'][0]}")
+        print(f"{f['area']:8.3f} m2, {f['seen']} of {len(f['points'])} points seen  {f['one']}  +  {f['two']}  {f['materials'][0]} + {f['materials'][1]}  at {f['points'][0]}")
 
 
 if __name__ == "__main__":

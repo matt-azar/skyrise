@@ -4,7 +4,7 @@
 [ext_resource type="LightmapGIData" path="res://floors/moby_dick/light.lmbake" id="2_58pdq"]
 
 [node name="MobyDick" type="Node3D" unique_id=972325331]
-metadata/bake_key = "fe2ae08441bbd630fd801dd8c6ef3129"
+metadata/bake_key = "ca17450b2a0ccf226f4bf46aa66b1c3d"
 
 [node name="Floor" parent="." unique_id=744543404 instance=ExtResource("1_m2mx2")]
 
