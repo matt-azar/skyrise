@@ -58,7 +58,10 @@ func test_purgatorio_stones_lie_on_the_ground() -> void:
 		check(pride._shades[i].visible, "stone %d has no dark at its foot" % i)
 	for i: int in P80Pride.STONES.size():
 		game.player.place(pride.to_global(P80Pride.on(10.0 + i * 5.0, 2.6, 0.1)))
+		if i == 0:
+			Hands.of(game.player).take(Held.new(&"test_thing", "Thing"))
 		pride.take(game.player, i)
+		check(Hands.carried(pride) == null, "something else is still in the hands under the stone")
 		check(pride.carrying, "stone %d isn't taken" % i)
 		await wait_until(func() -> bool: return not pride._stones[i].visible, 4.0, "stone %d to come onto the back" % i)
 		pride.put_down()

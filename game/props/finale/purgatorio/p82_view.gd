@@ -73,6 +73,11 @@ func show_far(on: bool, behind: bool) -> void:
 			node.visible = behind
 
 
+## Whether `show_far` shows and hides it.
+func is_far_off(node: Node3D) -> bool:
+	return node in _far or node in _behind
+
+
 ## On Low less grass, which is strewn at random, and plainer trees far away.
 func _thin() -> void:
 	var low: bool = Settings.in_use().finale_detail < 0.25

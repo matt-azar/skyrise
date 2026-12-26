@@ -112,9 +112,9 @@ for name, (source, where, color, normal) in OF.items():
     text = re.sub(r'#include "(res://game/finale/)?finale_light.gdshaderinc"', '#include "res://game/finale/finale_light.gdshaderinc"\n#include "p82_smoke.gdshaderinc"', text)
     text = text.replace('#include "figure_carving', '#include "res://game/finale/figure_carving')
     if name == "p82_marble":
-        seam = "second_tint.rgb, second);\n"
+        seam = "\tvec2 reaches = max(COLOR.gb, seen);\n"
         assert seam in text
-        text = text.replace(seam, seam + SLABS.lstrip("\n"), 1).replace("varying vec3 place;", "uniform float slabs = 0.0; // Flagstones on level ground.\n\nvarying vec3 place;", 1)
+        text = text.replace(seam, SLABS.lstrip("\n") + seam, 1).replace("varying vec3 place;", "uniform float slabs = 0.0; // Flagstones on level ground.\n\nvarying vec3 place;", 1)
         lit = "	vec3 light = finale_light(place, bent, COLOR.r, reaches, 0.12);\n"
         assert lit in text
         text = text.replace(lit, "	float near_foot = 1.0;\n	if (slabs > 0.0 && COLOR.g > 0.01) {\n		reaches.x *= p82_shade(place - smoke_base, near_foot);\n	}\n"

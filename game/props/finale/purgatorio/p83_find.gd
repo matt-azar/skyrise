@@ -20,6 +20,7 @@ var _wreath: Node3D
 var _use: Interactable
 var _water: MeshInstance3D
 var _drinking := 0.0
+var _until_look := 0.0
 
 
 func _ready() -> void:
@@ -35,6 +36,7 @@ func _ready() -> void:
 			_make_shell()
 		"post", "goal":
 			remember()
+			add_to_group(WREATH)
 			_make_post()
 
 
@@ -218,6 +220,27 @@ func _process(delta: float) -> void:
 		"post", "goal":
 			if not _wreath.visible:
 				_say_what()
+				_until_look -= delta
+				if what == "post" and _until_look <= 0.0:
+					_until_look = 1.0
+					_bring_back()
+
+
+## A wreath thrown into the sea, or left behind on another level, hangs on its first post again once nobody is near.
+func _bring_back() -> void:
+	var player := get_tree().get_first_node_in_group(&"player") as Player
+	if player == null or Hands.has(self, WREATH) or to_local(player.global_position).length() < 12.0:
+		return
+	for post: P83Find in get_tree().get_nodes_in_group(WREATH):
+		if post._wreath.visible:
+			return
+	for loose: Hands.Dropped in get_tree().get_nodes_in_group(Hands.Dropped.GROUP):
+		if loose.item != null and loose.item.id == WREATH:
+			if to_local(loose.global_position).y > -20.0:
+				return
+			loose.queue_free()
+	_wreath.visible = true
+	_say_what()
 
 
 func _stone(color: Color, roughness := 0.6) -> ShaderMaterial:
