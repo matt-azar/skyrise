@@ -420,7 +420,6 @@ func load_floor(new_level: int, riding := false, underfoot := Callable()) -> boo
 		node.process_mode = Node.PROCESS_MODE_INHERIT
 	is_complete = true
 	_loading = null
-	_finish_uploads()
 	# Set here, because only tall floors have something to hide behind.
 	get_viewport().use_occlusion_culling = floor_root.find_child("Occluder", true, false) != null
 	_is_swap = false
@@ -642,19 +641,6 @@ static func _read_together(paths: Array[String]) -> Array[Resource]:
 			result.append(QuickScenes.take(asked.pop_front()))
 			_read_share = float(result.size()) / paths.size()
 	return result
-
-
-## Makes Godot finish what it is still copying to the card. It copies each layer of a
-## picture on its own but only keeps track of the last one, so it can crash once a
-## picture with layers, such as baked light, is freed (godotengine/godot#126386).
-## Freeing any picture finishes one of its copiers, and there is one for each core.
-func _finish_uploads() -> void:
-	if RenderingServer.get_rendering_device() == null: # Without a card, or without a screen.
-		return
-	var dot := Image.create_empty(1, 1, false, Image.FORMAT_RGBA8)
-	for i: int in OS.get_processor_count():
-		ImageTexture.create_from_image(dot)
-		await _frame
 
 
 ## Lets a frame pass if this one has done its share, or in any case with `always`.
