@@ -2,6 +2,8 @@
 
 Read [docs/design.md](docs/design.md) first. The game is Godot 4.7, Forward+, in typed GDScript.
 
+Work to do later is in [docs/backlog.md](docs/backlog.md). Add to it when something is put off, and remove an item in the commit that finishes it.
+
 Step-by-step instructions for common jobs are skills in `.claude/skills/`: `cloud` (set up a machine without a graphics card), `add-floor`, `add-prop`, `add-art`, `check-work`, `land-changes`, `dev-notes`, `bake-and-bench` and `work-in-a-copy`. Use the one that fits before starting, and correct it when it turns out wrong.
 
 ## Rules
