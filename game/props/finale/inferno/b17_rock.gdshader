@@ -73,7 +73,7 @@ void fragment() {
 	if (COLOR.a - fwidth(COLOR.a) < 0.46) { // With these two pictures there is never any leaf above that.
 		worn = dot(three(second_color, q, w), vec3(0.333));
 		float fine = dot(three(rock_color, p * 2.7 + 0.2, w), vec3(0.333)) * 0.5;
-		gilt = smoothstep(0.52, 0.64, (1.0 - COLOR.a) * 0.95 + (worn - 0.13) * 1.6 - (fine - 0.05) * 3.5 - 0.10);
+		gilt = 0.8 * smoothstep(0.52, 0.92, (1.0 - COLOR.a) * 0.95 + (worn - 0.13) * 1.6 - (fine - 0.05) * 3.5 - 0.10);
 	}
 	vec3 bent = n;
 	// On Low the grain stops bending the light where it is finer than the dots of the screen.
@@ -81,7 +81,7 @@ void fragment() {
 	if (bumps + fwidth(bumps) > 0.0) {
 		bent = normalize(n + depth * bumps * mix(1.0, second_depth, gilt) * three_bump(rock_normal, p, w));
 	}
-	color = mix(color, second_tint.rgb * mix(0.25, 1.6, clamp(worn * 3.0, 0.0, 1.0)) * 0.45, gilt);
+	color = mix(color, second_tint.rgb * mix(0.25, 1.6, clamp(worn * 3.0, 0.0, 1.0)) * 0.26, gilt);
 	// Bedding: dark seams that follow the layers, as an engraver would draw them.
 	float layer = place.y * 0.62 + dot(wide, vec3(0.333)) * 0.7 + sin(place.x * 0.11 + place.z * 0.08) * 1.3;
 	float seam = abs(fract(layer) - 0.5) * 2.0;
@@ -91,12 +91,12 @@ void fragment() {
 	vec3 light = finale_light(place, bent, open, COLOR.gb * vec2(1.0 / (1.0 + 7.0 * dot(low, vec3(0.4))), 1.0), 0.10) + low * open;
 	vec3 view = normalize(CAMERA_POSITION_WORLD - place);
 	vec3 way_a = normalize(finale_key_a.xyz - place);
-	float glint = pow(max(dot(bent, normalize(view + way_a)), 0.0), mix(26.0, 22.0, gilt)) * COLOR.g * mix(shine, 0.9, gilt) * exp(-far * 0.02);
+	float glint = pow(max(dot(bent, normalize(view + way_a)), 0.0), mix(26.0, 22.0, gilt)) * COLOR.g * mix(shine, 0.4, gilt) * exp(-far * 0.02);
 	vec3 shines = mix(vec3(0.5), second_tint.rgb * 1.6, gilt) * finale_key_a_color.rgb * glint;
 	if (gilt > 0.0) { // Only leaf mirrors the second light and the ditch.
 		vec3 way_b = normalize(finale_key_b.xyz - place);
-		float glint_b = pow(max(dot(bent, normalize(view + way_b)), 0.0), 18.0) * COLOR.b * gilt * exp(-far * 0.03);
-		shines += mix(vec3(0.5), second_tint.rgb * 1.6, gilt) * (finale_key_b_color.rgb * glint_b + low * gilt * open * 0.8 * pow(max(dot(reflect(-view, bent), vec3(0.0, -1.0, 0.0)) + 0.4, 0.0), 2.0));
+		float glint_b = pow(max(dot(bent, normalize(view + way_b)), 0.0), 18.0) * COLOR.b * gilt * 0.4 * exp(-far * 0.03);
+		shines += mix(vec3(0.5), second_tint.rgb * 1.6, gilt) * (finale_key_b_color.rgb * glint_b + low * gilt * open * 0.35 * pow(max(dot(reflect(-view, bent), vec3(0.0, -1.0, 0.0)) + 0.4, 0.0), 2.0));
 	}
 	vec4 before = low_card ? air : pit_air(CAMERA_POSITION_WORLD, place);
 	ALBEDO = color * 0.4 * exp(-far * 0.03);

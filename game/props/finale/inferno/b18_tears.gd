@@ -49,7 +49,7 @@ func _break(_player: Player) -> void:
 		var bit := _bits[i]
 		var side := -1.0 if i % 2 == 0 else 1.0
 		var from := Vector3(side * randf_range(0.01, 0.05), 0.35, -0.32 + randf_range(-0.03, 0.03))
-		var to := Vector3(side * randf_range(0.14, 0.42), 0.075, -0.3 + randf_range(-0.3, 0.3))
+		var to := Vector3(side * randf_range(0.14, 0.42), 0.06, -0.3 + randf_range(-0.3, 0.3))
 		bit.visible = true
 		bit.position = from
 		bit.rotation = Vector3(randf() * 6.0, randf() * 6.0, 0)

@@ -13,6 +13,7 @@ const MIST := preload("res://game/props/finale/inferno/b17_mist.gdshader")
 const THINGS := "res://art/models/finale_rock/b17_things.glb"
 const PLACES := "res://data/finale/b17.json"
 const GLOW := preload("res://game/props/finale/inferno/b17_glow.gdshader")
+const UNDER := preload("res://game/props/finale/inferno/b17_under.gdshader")
 const SHAFT := preload("res://game/props/finale/inferno/b17_shaft.gdshader")
 const SPANS := "res://art/models/finale_rock/b17_span_%s.glb"
 const LAND: Array[String] = ["b17_cliff", "b17_bridges", "b17_road", "b17_far"]
@@ -458,8 +459,18 @@ func _add_others() -> void:
 	var staked := FinaleFigures.one("b17_staked", pale)
 	# On a slab that leans toward the road, his feet to it. The monks go by below him.
 	staked.basis = Basis(Vector3.UP, deg_to_rad(STAKED.x + 180.0)) * Basis(Vector3.RIGHT, 0.346) * Basis.from_scale(Vector3.ONE * 1.5)
-	staked.position = on(STAKED.x, STAKED.y, -17.5)
+	staked.position = on(STAKED.x, STAKED.y, -17.5) - staked.basis.y * 0.065 # His back rests on it.
 	add_child(staked)
+	var under := PlaneMesh.new()
+	under.size = Vector2(1.9, 2.4)
+	var shade := MeshInstance3D.new()
+	shade.mesh = under
+	var dark := ShaderMaterial.new()
+	dark.shader = UNDER
+	shade.material_override = dark
+	shade.position.y = 0.085
+	shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	staked.add_child(shade)
 	var gray := stone(Color("#8d8c8c"), 0.0, Vector2(0.8, 0.4))
 	for row: Array in [["b17_leaning", 46.0, 11.4, 100.0], ["b17_leaning", 43.9, 11.4, 280.0]]:
 		var one := FinaleFigures.one(row[0], gray)
