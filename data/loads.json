@@ -1,5 +1,16 @@
 {
   "grand_library": [
+    "res://art/models/lib_things/apron.glb",
+    "res://art/models/lib_things/mug.glb",
+    "res://art/models/lib_things/books.glb",
+    "res://art/models/lib_things/train.glb",
+    "res://art/models/lib_things/rag.glb",
+    "res://art/models/lib_things/boat_cushions.glb",
+    "res://art/models/lib_things/kettle.glb",
+    "res://art/models/basement_umbrella_black/basement_umbrella_black.gltf",
+    "res://art/models/basement_umbrella_red/basement_umbrella_red.gltf",
+    "res://art/models/basement_fedora_gray/basement_fedora_gray.gltf",
+    "res://art/models/basement_glove_kid/basement_glove_kid.gltf",
     "res://game/props/lib/bindery_print.gdshader",
     "res://art/fonts/serif_italic.ttf",
     "res://art/grand_library/bindery/ornaments/anchor.webp",
@@ -3723,6 +3734,11 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "cathedral": [
+    "res://art/models/cathedral_things/hassock.glb",
+    "res://art/models/cathedral_things/loaves.glb",
+    "res://art/models/cathedral_things/folded_cope.glb",
+    "res://art/models/cathedral_things/hammock_things.glb",
+    "res://art/models/cathedral_things/kettle_blue.glb",
     "res://art/models/cathedral_pipes/parts.glb",
     "res://art/materials/metal.tres",
     "res://game/props/cathedral/glass.gdshader",

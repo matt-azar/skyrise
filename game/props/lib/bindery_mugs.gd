@@ -11,12 +11,10 @@ func _ready() -> void:
 	remember()
 	for i: int in 2:
 		var at := Vector3((i - 0.5) * 0.14, 0, 0.02 if i == 0 else -0.03)
-		var mug: Array[Array] = [
-			[Ironwork.spun([Vector2(0, 0), Vector2(0.034, 0), Vector2(0.037, 0.004), Vector2(0.037, 0.085), Vector2(0.034, 0.087), Vector2(0.032, 0.083), Vector2(0.032, 0.008), Vector2(0, 0.008)], "#e9e4d6 r0.25"), Vector3.ZERO],
-			[Shapes.tube(PackedVector3Array([Vector3(0.035, 0.07, 0), Vector3(0.056, 0.066, 0), Vector3(0.06, 0.045, 0), Vector3(0.054, 0.026, 0), Vector3(0.035, 0.02, 0)]), 0.0045, Blocks.material("#e9e4d6 r0.25"), 8), Vector3.ZERO],
-			[Blocks.cylinder_mesh(Vector3(0.064, 0.003, 0.064), "#c9b48c r0.3"), Vector3(0, 0.07, 0)],
-		]
-		part(Ironwork.join(mug, "lib_bindery_mug"), at).rotation.y = 0.5 - i * 1.4
+		var mug := pivot(at)
+		mug.rotation.y = 0.5 - i * 1.4
+		part(LibThings.mesh("mug", "Mug"), Vector3.ZERO, mug)
+		cylinder(0.0325, 0.003, Vector3(0, 0.0715, 0), "#c9b48c r0.3", mug)
 		handle("Try the mug", Vector3(0.12, 0.13, 0.12), at + Vector3(0, 0.06, 0), _try.bind(i))
 	set_process(false)
 

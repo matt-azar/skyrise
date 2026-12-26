@@ -1,13 +1,9 @@
 [gd_scene format=4]
-; built from c5b10359ef3115bca3f81348b6f6a742 as 6a92e4161e8ce77d46c1b8f2b12d03a4
+; built from e4ac21227df55e16b270e8da225db6e1 as 0a6c21a1df324eed9a4aad56eaf94915
 
-[ext_resource type="Material" path="res://art/materials/cathedral_oak_loose.tres" id="ext_1"]
-[ext_resource type="Material" path="res://art/materials/cathedral_pipes_deal.tres" id="ext_2"]
-
-[sub_resource type="StandardMaterial3D" id="paint_3bb5b6e16b"]
-resource_name = "#5c4329 r0.8"
-albedo_color = Color(0.36078432, 0.2627451, 0.16078432, 1)
-roughness = 0.8
+[ext_resource type="Material" path="res://art/materials/cathedral_deal_old.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/cathedral_oak_loose.tres" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/cathedral_pipes_deal.tres" id="ext_3"]
 
 [sub_resource type="StandardMaterial3D" id="paint_bb3d254e1d"]
 resource_name = "#17120e r1"
@@ -25,8 +21,8 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 72,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A"),
-"material": SubResource("paint_3bb5b6e16b"),
-"name": "#5c4329 r0.8",
+"material": ExtResource("ext_1"),
+"name": "cathedral_deal_old",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 48,
@@ -37,7 +33,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 180,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4AYABhAGIAYQBjAGIAZABlAGYAZQBnAGYAaABpAGoAaQBrAGoAbABtAG4AbQBvAG4AcABxAHIAcQBzAHIAdAB1AHYAdQB3AHYA"),
-"material": ExtResource("ext_2"),
+"material": ExtResource("ext_3"),
 "name": "cathedral_pipes_deal",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -61,7 +57,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 180,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4AYABhAGIAYQBjAGIAZABlAGYAZQBnAGYAaABpAGoAaQBrAGoAbABtAG4AbQBvAG4AcABxAHIAcQBzAHIAdAB1AHYAdQB3AHYA"),
-"material": ExtResource("ext_1"),
+"material": ExtResource("ext_2"),
 "name": "cathedral_oak_loose",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),

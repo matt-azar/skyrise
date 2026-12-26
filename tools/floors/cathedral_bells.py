@@ -58,8 +58,7 @@ def bench(long, seats):
     q = [s(long, .045, .38, 0, .43, .21, OAK, r=.01), b(long, .5, .03, 0, .5, .03, OAK), b(long, .05, .06, 0, 1.0, .035, OAK, r=.01), b(long - .1, .07, .03, 0, .35, .36, OAK), hit(long, .43, .3, 0, 0, .2)]
     for x in ([-long / 2 + .12, long / 2 - .12] + ([0] if long > 2 else [])):
         q += [b(.05, .43, .34, x, 0, .2, OAK), b(.07, .05, .38, x, 0, .2, OAK)]
-    q.append(b(long - .16, .03, .32, 0, .472, .215, COBALT_LOOSE, r=.012))
-    return prop(q, seats=[{"at": [rn((i - (seats - 1) / 2) * (long - .1) / seats), .5, .2], "size": [.6, .9, .42]} for i in range(seats)])
+    return prop(q, models=[made_of("pad_bells_long" if long > 2 else "pad_bells_short", 0, .474, .215)], seats=[{"at": [rn((i - (seats - 1) / 2) * (long - .1) / seats), .5, .2], "size": [.6, .9, .42]} for i in range(seats)])
 
 
 def table(w, d):
@@ -134,12 +133,7 @@ def tools():
 
 
 def stool():
-    q = [cyl(.34, .035, 0, .45, 0, OAK_LOOSE), cyl(.3, .02, 0, .485, 0, LEATHER)] + [tube([[.13 * math.cos(a), 0, .13 * math.sin(a)], [0, -.44, 0]], .016, OAK_LOOSE) for a in ()]
-    for k in range(4):
-        a = math.pi / 4 + k * math.pi / 2
-        q.append(tube([[.17 * math.cos(a), 0, .17 * math.sin(a)], [.11 * math.cos(a), .455, .11 * math.sin(a)]], .015, OAK_LOOSE, sides=8))
-    q += [tube([[.15 * math.cos(math.pi / 4 + k * math.pi / 2), .15, .15 * math.sin(math.pi / 4 + k * math.pi / 2)] for k in range(5)], .009, OAK_LOOSE, sides=6), hit(.32, .45, .32, 0, 0, 0)]
-    return prop(q, seats=[{"at": [0, .505, 0], "size": [.42, .7, .42]}])
+    return prop([hit(.32, .45, .32, 0, 0, 0)], models=[made_of("stool_wine")], seats=[{"at": [0, .505, 0], "size": [.42, .7, .42]}])
 
 
 # --- The belfry ---------------------------------------------------------------------------------

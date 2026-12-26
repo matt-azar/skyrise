@@ -102,13 +102,8 @@ add("cart", [hit(.94, .9, .5, 0, 0, 0), *[b(.92, .02, .24, 0, y, sz * .115, OAK,
     *[cyl(.11, .03, sx * .42, .003, sz * .17, BLACK, turn=[0, 0, 90]) for sx in (-1, 1) for sz in (-1, 1)], *[b(.05, .06, .05, sx * .42, .09, sz * .17, IRON) for sx in (-1, 1) for sz in (-1, 1)],
     tube([[.5, 1.02, -.16], [.57, 1.03, -.14], [.57, 1.03, .14], [.5, 1.02, .16]], .012, BRASS)], script="cart")
 def leg(x, z, h, w=.055): return [b(w, h, w, x, 0, z, OAK_DARK, r=.006), b(w + .016, .05, w + .016, x, .06, z, OAK_DARK, r=.008)]
-def books(x, y, z, colors, w=.2, d=.14): # A pile, a little untidy
-    q = []
-    for i, c in enumerate(colors):
-        turn = [0, (-6, 5, -2, 9, 3)[i % 5], 0]
-        q += [b(w, .004, d, x, y, z, c + " r0.7", turn=turn), b(w - .008, .026, d - .008, x, y + .004, z + .003, PAPER, turn=turn), b(w, .004, d, x, y + .03, z, c + " r0.7", turn=turn), b(w, .034, .004, x, y, z - d / 2, c + " r0.7", turn=turn)]
-        y += .034
-    return q
+LOOK = {"#5a2a1f": "Brown", "#3a2a20": "Brown", "#54402c": "Brown", "#34453f": "Green", "#2f3d36": "Green", "#6b7f73": "Sage", "#8c7350": "Ochre", "#7a5a3a": "Ochre", "#a08a62": "Ochre", "#22355c": "Blue", "#6e2a22": "Oxblood"}
+def books(x, y, z, colors): return pile([LOOK[c] for c in colors], x, y, z, (84, 95, 88, 99, 93)) # A pile, a little untidy
 add("table", [hit(1.6, .78, .8, 0, 0, 0), b(1.6, .035, .8, 0, .74, 0, OAK, r=.01), b(1.5, .1, .7, 0, .64, 0, OAK_DARK), *[q for x in (-.72, .72) for z in (-.33, .33) for q in leg(x, z, .74)],
     b(1.0, .003, .56, 0, .775, 0, LEATHER), *books(-.6, .776, -.22, ["#5a2a1f", "#34453f", "#8c7350"]), *books(.56, .776, -.24, ["#22355c", "#6e2a22", "#a08a62", "#3a2a20", "#54402c"]), *books(.62, .776, .12, ["#7a5a3a"]),
     # Marking things: paste pot, brush, labels, an ink pad
@@ -126,15 +121,14 @@ add("desk", [hit(1.5, .78, .72, 0, 0, 0), b(1.5, .035, .72, 0, .74, 0, OAK, r=.0
     # Ink, pens in a jar, a rack of rubber stamps and the green lamp
     lathe([[0, 0], [.03, 0], [.032, .035], [.014, .045], [.016, .055], [0, .055]], -.38, .778, -.06, "#1a2438 r0.15", sides=14), lathe([[0, 0], [.032, 0], [.036, .09], [.032, .09], [.03, .01], [0, .01]], .3, .778, -.08, "#cfc4a8 r0.4", sides=14),
     *[tube([[0, .01, 0], [dx, .19, dz]], .0035, c, .3, .778, -.08, sides=6) for dx, dz, c in ((.02, .01, WOOD_FLAT), (-.02, .015, "#7a2a22 r0.4"), (.005, -.022, BLACK))]], script="desk_drawers")
-add("chair", [hit(.44, .46, .44, 0, 0, 0), hit(.44, 1.0, .08, 0, 0, -.2), b(.44, .035, .43, 0, .43, 0, OAK_DARK, r=.012), *[tube([[sx * .16, .43, sz * .16], [sx * .2, 0, sz * .2]], .017, OAK_DARK) for sx in (-1, 1) for sz in (-1, 1)],
-    *[tube([[x, .46, -.18], [x * 1.12, .96, -.25]], .0095, OAK_DARK, sides=6) for x in (-.17, -.1, -.03, .03, .1, .17)], b(.48, .07, .024, 0, .94, -.252, OAK_DARK, r=.01), b(.4, .03, .38, 0, .465, .01, LEATHER, r=.012)], seats=[{"at": [0, .495, .02], "size": [.46, 1.0, .46]}])
+add("chair", [hit(.44, .46, .44, 0, 0, 0), hit(.44, 1.0, .08, 0, 0, -.2)], models=[art("stacks_chair")], seats=[{"at": [0, .495, .02], "size": [.46, 1.0, .46]}])
 add("spectacles", script="spectacles")
 add("lamp", [lathe([[0, 0], [.09, 0], [.09, .012], [.03, .03], [.012, .05], [.01, .3], [.016, .31], [0, .312]], 0, 0, 0, BRASS, sides=20), tube([[0, .3, 0], [0, .38, 0], [0, .385, .07]], .007, BRASS)], script="lamp")
 add("kettle", [b(.42, .16, .36, 0, 0, 0, OAK_DARK), b(.42, .16, .36, 0, .64, 0, OAK_DARK), b(.42, .48, .02, 0, .16, -.17, OAK_DARK), *[b(.04, .48, .36, sx * .19, .16, 0, OAK_DARK) for sx in (-1, 1)], *books(-.05, .16, 0, ["#6b7f73", "#8c7350"]), cyl(.1, .14, .09, .16, -.02, "#7a2a22 r0.4"), cyl(.104, .02, .09, .3, -.02, "#c39a4a r0.4 m0.6"), b(.46, .03, .4, 0, .8, 0, OAK, r=.008), hit(.44, .84, .38, 0, 0, 0), b(.34, .012, .3, 0, .83, 0, IRON), lathe([[.07, 0], [.075, .02], [.05, .035], [.04, .03], [0, .03]], -.02, .842, 0, IRON, sides=16),
     *[tube([[.03 * math.cos(a), .055, .03 * math.sin(a)], [.085 * math.cos(a), .055, .085 * math.sin(a)], [.095 * math.cos(a), 0, .095 * math.sin(a)]], .006, IRON, -.02, .842, 0, sides=5) for a in [math.radians(90 * i + 45) for i in range(4)]], tube([[.05, .855, 0], [.19, .86, 0], [.215, .6, 0], [.215, .1, -.1]], .009, BRASS)], script="kettle")
 add("tube", [b(.16, .3, .02, 0, 1.38, 0, OAK, r=.008), tube([[0, 1.62, .03], [0, 1.9, .03], [0, 3.6, .03], [0, 4.0, .03]], .02, BRASS), *[cyl(.055, .03, 0, y, .03, BRASS) for y in (1.9, 2.9, 3.7)], lathe([[.02, 0], [.02, .03], [.03, .05], [.055, .09], [.058, .095], [.05, .09], [.022, .05], [0, .05]], 0, 1.5, .05, BRASS, sides=20, turn=[58, 0, 0])], script="tube")
-add("window_seat", [hit(1.5, .44, .42, 0, 0, 0), b(1.5, .4, .4, 0, .03, 0, OAK), b(1.56, .035, .44, 0, .42, 0, OAK_DARK, r=.01), *[b(.42, .26, .01, x, .1, .2, OAK_DARK) for x in (-.48, 0, .48)], b(1.44, .07, .4, 0, .45, 0, LEATHER, r=.03),
-    b(.36, .32, .12, -.52, .53, -.08, "#33508c r0.95", r=.05, turn=[-14, 0, 0]), *books(.56, .52, .02, ["#8c7350", "#2f3d36"])], seats=[{"at": [.02, .52, .03], "size": [1.1, 1.0, .5]}])
+add("window_seat", [hit(1.5, .44, .42, 0, 0, 0), b(1.5, .4, .4, 0, .03, 0, OAK), b(1.56, .035, .44, 0, .42, 0, OAK_DARK, r=.01), *[b(.42, .26, .01, x, .1, .2, OAK_DARK) for x in (-.48, 0, .48)],
+    *books(.56, .52, .02, ["#8c7350", "#2f3d36"])], models=[art("bench_pad_stacks", 0, .454, 0), art("seat_pillow", -.52, .515, -.05)], seats=[{"at": [.02, .52, .03], "size": [1.1, 1.0, .5]}])
 add("blind", [b(.84, .09, .09, 0, 3.38, .06, IRON, r=.03), *[b(.03, .06, .1, sx * .41, 3.4, .05, BRASS) for sx in (-1, 1)]], script="blind")
 add("trap", [b(.055, .009, .1, 0, 0, 0, "#b08a58 r0.8")], script="trap")
 add("dust", [hit(1.2, .8, .62, 0, 0, 0), b(1.2, .04, .62, 0, .76, 0, OAK_DARK, r=.012), b(1.1, .1, .52, 0, .66, 0, OAK_DARK), *[q for x in (-.52, .52) for z in (-.24, .24) for q in leg(x, z, .76)]], script="dust")

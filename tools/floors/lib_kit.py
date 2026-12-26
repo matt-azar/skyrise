@@ -53,3 +53,28 @@ def case(bays, shelves, depth=0.34, wood=OAK, dark=OAK_DARK, cornice=True, rail_
 
 def shelf_height(shelf, base=0.0): return base + SHELF_FIRST + shelf * SHELF_STEP
 def glow(id, x, z, y, e=1.0, r=6, c=LAMPLIGHT, rep=None): return Lt(id, x, z, y, (0.2, 0.2), e, r, c, panel=False, rep=rep)
+
+
+# Models from tools/library/things.py
+def art(name, x=0, y=0, z=0, yaw=0, turn=None, scale=None, only=None):
+    return {**model(name, x, y, z, yaw, scale, only, turn), "scene": f"res://art/models/lib_things/{name}.glb"}
+
+
+BOOKS = {"Red": (.15, .032, .2), "Blue": (.14, .028, .19), "Ochre": (.13, .025, .17), "Green": (.13, .034, .2), "Oxblood": (.125, .03, .18), "Brown": (.15, .042, .23), "Sage": (.16, .022, .22), "Plum": (.14, .03, .21)}
+def book(name, x, y, z, yaw=0, tip=None, stand=False, solid=False):
+    """A closed book. Lying down, its spine is to -X. Standing, its spine is to +Z."""
+    w, h, d = BOOKS[name]
+    if stand: w, h, d = h, d, w
+    return b(w, h, d, x, y, z, "none", turn=tip or ([0, yaw, 0] if yaw else None), solid=solid, shape="model", scene="res://art/models/lib_things/books.glb", only=("Stand" if stand else "") + name)
+def pile(names, x, y, z, yaws=(12, -8, 20, -14, 5)):
+    """Books lying on each other."""
+    made = []
+    for i, name in enumerate(names):
+        made.append(book(name, x, y, z, yaws[i % len(yaws)])); y += BOOKS[name][1] + .0005
+    return made
+def row(names, x, y, z):
+    """Books standing side by side from x on, spines to +Z."""
+    made = []
+    for name in names:
+        w = BOOKS[name][1]; made.append(book(name, x + w / 2, y, z, stand=True)); x += w + .0015
+    return made

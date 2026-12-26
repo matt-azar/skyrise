@@ -300,19 +300,9 @@
       {"size": [0.66, 1, 0.66], "at": [0, 0, 0.45], "material": "none"},
       {"size": [0.18, 3.2, 0.18], "at": [0, 0.9, 0.34], "material": "none"}
     ]},
-    "cathedral_school_chair": {"merge": true, "lods": true, "seats": [{"at": [0, 0.497, 0.02], "size": [0.5, 1.0, 0.5]}], "boxes": [
-      {"size": [0.43, 0.035, 0.41], "at": [0, 0.44, 0], "material": "cathedral_oak", "radius": 0.012},
-      {"size": [0.0558, 0.44, 0.0558], "at": [-0.18, 0, 0.165], "material": "cathedral_oak", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0225, 0], [0.0279, 0.02], [0.0279, 0.05], [0.0171, 0.08], [0.0225, 0.132], [0.0279, 0.242], [0.018, 0.3256], [0.0279, 0.352], [0.0279, 0.44], [0, 0.44]], "sides": 12},
-      {"size": [0.0558, 0.44, 0.0558], "at": [0.18, 0, 0.165], "material": "cathedral_oak", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0225, 0], [0.0279, 0.02], [0.0279, 0.05], [0.0171, 0.08], [0.0225, 0.132], [0.0279, 0.242], [0.018, 0.3256], [0.0279, 0.352], [0.0279, 0.44], [0, 0.44]], "sides": 12},
-      {"size": [0.036, 0.98, 0.036], "at": [-0.185, 0, -0.18], "material": "cathedral_oak", "turn": [-4, 0, 0], "solid": false},
-      {"size": [0.036, 0.98, 0.036], "at": [0.185, 0, -0.18], "material": "cathedral_oak", "turn": [-4, 0, 0], "solid": false},
-      {"size": [0.38, 0.055, 0.02], "at": [0, 0.62, -0.2154], "material": "cathedral_oak", "solid": false},
-      {"size": [0.38, 0.055, 0.02], "at": [0, 0.76, -0.2252], "material": "cathedral_oak", "solid": false},
-      {"size": [0.38, 0.055, 0.02], "at": [0, 0.89, -0.2343], "material": "cathedral_oak", "solid": false},
-      {"size": [0.02, 0.02, 0.32], "at": [-0.18, 0.18, 0], "material": "#4a3322 r0.6", "solid": false},
-      {"size": [0.02, 0.02, 0.32], "at": [0.18, 0.18, 0], "material": "#4a3322 r0.6", "solid": false},
-      {"size": [0.34, 0.02, 0.02], "at": [0, 0.24, 0.165], "material": "#4a3322 r0.6", "solid": false},
-      {"size": [0.36, 0.022, 0.34], "at": [0, 0.475, 0.01], "material": "#1f2f63 r1", "radius": 0.01, "solid": false}
+    "cathedral_school_chair": {"models": [{"scene": "res://art/models/cathedral_things/chair_oak.glb", "at": [0, 0, 0]}], "seats": [{"at": [0, 0.475, 0.02], "size": [0.5, 1.0, 0.5]}], "boxes": [
+      {"size": [0.42, 0.46, 0.4], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.42, 0.5, 0.06], "at": [0, 0.46, -0.2], "material": "none"}
     ]},
     "cathedral_school_desk": {"merge": true, "lods": true, "script": "res://game/props/cathedral/school_desk.gd", "boxes": [
       {"size": [1.5, 0.045, 0.74], "at": [0, 0.75, 0], "material": "cathedral_oak", "radius": 0.01},
@@ -701,13 +691,8 @@
       {"size": [0.17, 0.06, 0.17], "at": [-0.4, 0.24, 0.32], "material": "#c9bfa6 r0.4", "solid": false, "shape": "lathe", "points": [[0, 0], [0.05, 0], [0.085, 0.06], [0.08, 0.06], [0.045, 0.012], [0, 0.012]], "sides": 18},
       {"size": [0.24, 0.16, 0.24], "at": [0.15, 0.24, 0.32], "material": "#7a5a3c r0.7", "solid": false, "shape": "lathe", "points": [[0, 0], [0.09, 0], [0.12, 0.16], [0.115, 0.16], [0.085, 0.012], [0, 0.012]], "sides": 18}
     ]},
-    "cathedral_school_stool": {"merge": true, "lods": true, "seats": [{"at": [0, 0.525, 0], "size": [0.42, 0.9, 0.42]}], "boxes": [
-      {"size": [0.35, 0.04, 0.35], "at": [0, 0.47, 0], "material": "cathedral_oak", "solid": false, "shape": "lathe", "points": [[0, 0], [0.17, 0], [0.175, 0.03], [0.165, 0.04], [0, 0.034]], "sides": 20},
-      {"size": [0.2806, 0.47, 0.192], "at": [0, 0, 0], "material": "#4a3322 r0.6", "radius": 0.016, "solid": false, "shape": "tube", "points": [[0.0743, 0.47, 0.0508], [0.1403, 0, 0.096]], "sides": 8},
-      {"size": [0.3074, 0.47, 0.1453], "at": [0, 0, 0], "material": "#4a3322 r0.6", "radius": 0.016, "solid": false, "shape": "tube", "points": [[-0.0814, 0.47, 0.0385], [-0.1537, 0, 0.0727]], "sides": 8},
-      {"size": [0.0297, 0.47, 0.3387], "at": [0, 0, 0], "material": "#4a3322 r0.6", "radius": 0.016, "solid": false, "shape": "tube", "points": [[0.0079, 0.47, -0.0897], [0.0149, 0, -0.1693]], "sides": 8},
-      {"size": [0.3, 0.48, 0.3], "at": [0, 0, 0], "material": "none"},
-      {"size": [0.33, 0.03, 0.33], "at": [0, 0.507, 0], "material": "#1f2f63 r1", "solid": false, "shape": "lathe", "points": [[0, 0], [0.16, 0], [0.165, 0.015], [0, 0.03]], "sides": 18}
+    "cathedral_school_stool": {"models": [{"scene": "res://art/models/cathedral_things/stool_cobalt.glb", "at": [0, 0, 0]}], "seats": [{"at": [0, 0.525, 0], "size": [0.42, 0.9, 0.42]}], "boxes": [
+      {"size": [0.3, 0.48, 0.3], "at": [0, 0, 0], "material": "none"}
     ]},
     "cathedral_school_table": {"merge": true, "lods": true, "boxes": [
       {"size": [2.3, 0.055, 0.95], "at": [0, 0.72, 0], "material": "cathedral_oak", "radius": 0.012},
@@ -720,9 +705,9 @@
       {"size": [0.07, 0.06, 0.68], "at": [-1, 0.1, 0], "material": "#4a3322 r0.6", "solid": false},
       {"size": [0.07, 0.06, 0.68], "at": [1, 0.1, 0], "material": "#4a3322 r0.6", "solid": false},
       {"size": [2.2, 0.72, 0.85], "at": [0, 0, 0], "material": "none"},
-      {"size": [0.24, 0.05, 0.32], "at": [0.72, 0.775, -0.06], "material": "#4a2c1e r0.6", "radius": 0.006, "turn": [0, 8, 0], "solid": false},
-      {"size": [0.24, 0.05, 0.32], "at": [0.73, 0.827, -0.06], "material": "#1f3a7a r0.7", "radius": 0.006, "turn": [0, -6, 0], "solid": false},
-      {"size": [0.24, 0.05, 0.32], "at": [0.74, 0.879, -0.06], "material": "#5b4a32 r0.7", "radius": 0.006, "turn": [0, -20, 0], "solid": false},
+      {"size": [0.15, 0.042, 0.23], "at": [0.72, 0.775, -0.06], "material": "none", "turn": [0, 8, 0], "solid": false, "shape": "model", "scene": "res://art/models/lib_things/books.glb", "only": "Brown"},
+      {"size": [0.14, 0.028, 0.19], "at": [0.73, 0.8175, -0.06], "material": "none", "turn": [0, -6, 0], "solid": false, "shape": "model", "scene": "res://art/models/lib_things/books.glb", "only": "Blue"},
+      {"size": [0.13, 0.034, 0.2], "at": [0.725, 0.846, -0.055], "material": "none", "turn": [0, 14, 0], "solid": false, "shape": "model", "scene": "res://art/models/lib_things/books.glb", "only": "Green"},
       {"size": [0.15, 0.14, 0.15], "at": [-0.2, 0.775, -0.2], "material": "#a8843f r0.32 m0.9", "solid": false, "shape": "lathe", "points": [[0, 0], [0.07, 0], [0.075, 0.015], [0.02, 0.03], [0.014, 0.1], [0.022, 0.12], [0.045, 0.13], [0.045, 0.14], [0, 0.135]], "sides": 16},
       {"size": [0.03, 0.16, 0.03], "at": [-0.2, 0.91, -0.2], "material": "#e8dcbd r0.55", "solid": false, "shape": "lathe", "points": [[0, 0], [0.015, 0], [0.015, 0.16], [0, 0.16]], "sides": 12},
       {"size": [0.018, 0.05, 0.018], "at": [-0.2, 1.075, -0.2], "material": "#ffc477 g3", "solid": false, "shape": "lathe", "points": [[0, 0], [0.009, 0.01], [0.006, 0.03], [0, 0.05]], "sides": 8}

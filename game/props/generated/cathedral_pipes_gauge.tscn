@@ -1,12 +1,8 @@
 [gd_scene format=4]
-; built from 9e28f6f71a71f4613f0f90c522751526 as de78faf0ed71e71a127596041f950053
+; built from ee6d2ddfd1ef506f115b03a9e5665eb5 as a8ab170a1a126e666cc09807731e07fe
 
-[ext_resource type="Script" path="res://game/props/cathedral/pipes_gauge.gd" id="ext_1"]
-
-[sub_resource type="StandardMaterial3D" id="paint_d2e5d9cbbe"]
-resource_name = "#6f5335 r0.7"
-albedo_color = Color(0.43529412, 0.3254902, 0.20784314, 1)
-roughness = 0.7
+[ext_resource type="Material" path="res://art/materials/cathedral_deal_old.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/cathedral/pipes_gauge.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_6fb0973e5d"]
 resource_name = "#8a6a45 r0.7"
@@ -43,8 +39,8 @@ _surfaces = [{
 "index_count": 72,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A"),
 "lods": [0.3211308, PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA")],
-"material": SubResource("paint_d2e5d9cbbe"),
-"name": "#6f5335 r0.7",
+"material": ExtResource("ext_1"),
+"name": "cathedral_deal_old",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 48,
@@ -119,7 +115,7 @@ blend_shape_mode = 0
 size = Vector3(0.099999994, 1.9499999, 0.07)
 
 [node name="CathedralPipesGauge" type="StaticBody3D" unique_id=807561702]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

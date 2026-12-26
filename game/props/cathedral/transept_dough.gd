@@ -16,7 +16,7 @@ var _blocks: Array[Node3D] = []
 
 func _ready() -> void:
 	remember()
-	var dough := Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.066, 0), Vector2(0.076, 0.012), Vector2(0.07, 0.027), Vector2(0.05, 0.033), Vector2(0, 0.034)]), Blocks.material("#d8c49a r0.95"), 18)
+	var dough := LibThings.cathedral("loaves", "Dough")
 	var rounds := CathedralTransept.many(dough, ROUNDS, self)
 	for i: int in ROUNDS:
 		rounds.set_instance_transform(i, Transform3D(Basis.IDENTITY, _spot(i)))

@@ -69,17 +69,12 @@ PROPS = {
     "cathedral_glass_desk": prop([
         *legs(1.12, .56, .72, CASE, .055), s(1.16, .04, .6, 0, .72, 0, OAK_LOOSE, r=.01), b(1.06, .12, .5, 0, .6, 0, CASE, r=.01), *[sph(.028, .028, .02, x, .64, .265, BRASS) for x in (-.27, .27)],
         lathe([[0, 0], [.03, 0], [.034, .025], [.014, .045], [.016, .055], [0, .055]], .42, .76, -.14, "#1a1c22 r0.2"), tube([[0, 0, 0], [.02, .1, 0], [.06, .2, .01]], .003, "#e8e2d2 r0.7", .42, .8, -.14),
-        lathe([[0, 0], [.036, 0], [.04, .08], [.036, .09], [.033, .09], [.032, .012], [0, .012]], -.44, .76, -.12, "#1f3f94 r0.2"), b(.2, .03, .14, -.42, .76, .12, "#1f3f94 r0.7", r=.006, turn=[0, 12, 0]), b(.19, .028, .13, -.42, .79, .12, "#7d1d2a r0.7", r=.006, turn=[0, -7, 0]),
+        lathe([[0, 0], [.036, 0], [.04, .08], [.036, .09], [.033, .09], [.032, .012], [0, .012]], -.44, .76, -.12, "#1f3f94 r0.2"), closed("Blue", -.42, .76, .12, 102), closed("Oxblood", -.42, .7885, .12, 83),
         # Squares of sample glass on a string, for the color merchant.
         *[b(.05, .004, .05, .1 + .056 * i, .7605, .2, q + " r0.1") for i, q in enumerate(("#1f3f94", "#16306e", "#3c62b8", "#0f2456"))],
     ]),
-    "cathedral_glass_chair": prop([
-        *[s(.045, .44, .045, x, 0, z, CASE, r=.008) for x in (-.19, .19) for z in (-.18, .18)], b(.46, .035, .44, 0, .43, 0, CASE, r=.012, solid=True), *[b(.045, .52, .04, x, .46, -.19, CASE, r=.01, turn=[-6, 0, 0]) for x in (-.19, .19)],
-        *[b(.36, .07, .02, 0, y, -.2 - .1 * (y - .46), CASE, r=.008, turn=[-6, 0, 0]) for y in (.64, .84)], b(.4, .035, .38, 0, .462, .01, CUSHION, r=.015),
-    ], seats=[{"at": [0, .5, .02], "yaw": 0, "size": [.5, .9, .5]}]),
-    "cathedral_glass_stool": prop([
-        *[tube([[x * 1.25, 0, z * 1.25], [x, .6, z]], .018, CASE) for x in (-.13, .13) for z in (-.13, .13)], lathe([[0, 0], [.17, 0], [.18, .02], [.17, .04], [0, .035]], 0, .59, 0, CASE, 18, solid=True), lathe([[.16, 0], [.17, .012], [.16, .024]], 0, .2, 0, CASE, 14), hit(.3, .6, .3, 0, 0, 0),
-    ], seats=[{"at": [0, .63, 0], "yaw": 0, "size": [.4, .8, .4]}]),
+    "cathedral_glass_chair": prop([hit(.44, .46, .42, 0, 0, 0), hit(.42, .46, .06, 0, .46, -.2)], models=[made_of("chair_dark")], seats=[{"at": [0, .5, .02], "yaw": 0, "size": [.5, .9, .5]}]),
+    "cathedral_glass_stool": prop([hit(.3, .6, .3, 0, 0, 0)], models=[made_of("stool_glass")], seats=[{"at": [0, .63, 0], "yaw": 0, "size": [.4, .8, .4]}]),
     "cathedral_glass_hanging": prop([ # An old light hung up before the clear windows, to be looked at
         b(.86, .03, .03, 0, 0, 0, "cathedral_iron"), b(.86, .03, .03, 0, 2.05, 0, "cathedral_iron"), *[b(.03, 2.05, .03, x, .015, 0, "cathedral_iron") for x in (-.42, .42)],
         *[b(.006, 2.4, .006, x, 2.08, 0, "cathedral_iron") for x in (-.36, .36)],
@@ -88,8 +83,7 @@ PROPS = {
     # The museum
     "cathedral_glass_settle": prop([ # A plain bench of oak and stone under a window
         s(1.3, .06, .42, 0, .42, 0, OAK_LOOSE, r=.015), *[s(.12, .42, .36, x, 0, 0, "cathedral_carved_loose", r=.02) for x in (-.48, .48)], b(.9, .06, .05, 0, .22, 0, OAK_LOOSE, r=.01),
-        *[b(.5, .035, .36, x, .48, 0, CUSHION, r=.015) for x in (-.31, .31)],
-    ], seats=[{"at": [x, .515, 0], "yaw": 0, "size": [.6, 1.0, .5]} for x in (-.31, .31)]),
+    ], models=[made_of("pad_glass_settle", x, .479, 0, yaw) for x, yaw in ((-.31, 1), (.31, -2))], seats=[{"at": [x, .515, 0], "yaw": 0, "size": [.6, 1.0, .5]} for x in (-.31, .31)]),
     "cathedral_glass_daylight": prop([*cabinet(1.24, .62, 2.24, .2), *framed(.98, 1.16, 1.52, .115, "#2a1d14 r0.5")], script="cathedral/glass_daylight"),
     "cathedral_glass_roundel": prop([*cabinet(1.1, .74, 2.14, .2), lathe([[.45, 0], [.5, .012], [.5, .03], [.45, .04]], 0, 1.56, .1, "#8a6a30 r0.4 m0.7", 32, turn=[90, 0, 0])], script="cathedral/glass_roundel"),
     "cathedral_glass_stages": prop([*cabinet(1.72, .86, 1.84, .16), *framed(1.52, .47, 1.42, .075, "#2a1d14 r0.5"), *[b(.012, .47, .03, x, 1.185, .08, "#2a1d14 r0.5") for x in (-.38, 0, .38)]], script="cathedral/glass_panel"),
