@@ -488,15 +488,15 @@ def dis():
     # The leaves: ribs, and rows of studs. Light comes between them. The gate to walk through is in their middle.
     made.add([(-4, 4.4, z0 + 0.55), (4, 4.4, z0 + 0.55), (4, 10.8, z0 + 0.55), (-4, 10.8, z0 + 0.55)], [(0, 0, 1)] * 4, [(0.8, 0, 0, 0.62)] * 4, [[0, 1, 2], [0, 2, 3]])
     for x in np.arange(-3.75, 4, 0.75):
-        made.block((x - 0.29, 3.2, z0 + 0.6), (x + 0.29, 10.8, z0 + 0.85), color=(0.8, 0, 0, 0.05))
+        made.block((x - 0.29, 3.55, z0 + 0.6), (x + 0.29, 10.8, z0 + 0.85), color=(0.8, 0, 0, 0.05))
     for y in (4.6, 6.4, 8.2, 9.6):
         made.block((-4, y - 0.2, z0 + 0.8), (4, y + 0.2, z0 + 1.0), color=(0.9, 0, 0, 0))
         for x in np.arange(-3.75, 4, 0.75):
             made.block((x - 0.1, y - 0.1, z0 + 0.9), (x + 0.1, y + 0.1, z0 + 1.15))
-    made.quad((-1.2, 0.9, z0 + 0.12), (1.2, 0.9, z0 + 0.12), (1.2, 3.4, z0 + 0.12), (-1.2, 3.4, z0 + 0.12), (0.03, 0, 0, 0)) # Black behind it.
+    made.quad((-1.2, 0.9, z0 + 0.12), (1.2, 0.9, z0 + 0.12), (1.2, 3.7, z0 + 0.12), (-1.2, 3.7, z0 + 0.12), (0.03, 0, 0, 0)) # Black behind it.
     for side in (-1, 1): # Beside the way in.
         made.block((side * 2.95 - 1.1, -0.5, z0), (side * 2.95 + 1.1, 4.4, z0 + 1.3), color=(0.8, 0, 0, 0))
-    made.block((-4, 3.2, z0), (4, 4.4, z0 + 1.3), color=(0.8, 0, 0, 0))
+    made.block((-4, 3.55, z0), (4, 4.4, z0 + 1.3), color=(0.8, 0, 0, 0))
     # Behind the walls.
     for i, (x, back, r, h, cap) in enumerate([(-16, 18, 4.5, 33, "dome"), (13, 22, 5.2, 38, "dome"), (-1, 34, 5.0, 47, "cone"), (-31, 22, 3.8, 29, "cone"), (30, 18, 4.2, 30, "dome"), (-46, 16, 4.6, 27, "dome"), (47, 20, 3.8, 31, "cone"),
                                           (-24, 40, 4.4, 42, "dome"), (22, 42, 3.6, 45, "cone"), (-60, 24, 4.0, 30, "cone"), (62, 20, 4.4, 28, "dome"), (-9, 26, 2.2, 36, "open"), (6, 16, 2.0, 30, "open")]):

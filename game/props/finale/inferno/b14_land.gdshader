@@ -38,17 +38,29 @@ void fragment() {
 	vec3 n = normalize(facing);
 	vec3 w = pow(abs(n), vec3(5.0));
 	w = sides_that_count(w);
+	bvec3 shown = sides_shown(w);
 	vec3 p = at / meters;
-	vec3 near = three(rock_color, p, w);
+	vec3 near = three_of(rock_color, p, w, shown);
 	vec3 far_ = three(rock_color, p.zxy * 0.23 + 0.37, w.zxy);
 	vec3 color = near * mix(vec3(0.6), vec3(1.4), dot(far_, vec3(0.333))) * tint.rgb * bright;
 	float level = smoothstep(0.55, 0.85, n.y);
 	float patchy = b14_cloud3(at * 0.7) * 0.6 + b14_cloud3(at * 2.9) * 0.4;
 	float mud = level * smoothstep(0.75 - roughness * 0.6, 1.0 - roughness * 0.6, patchy + dot(near, vec3(0.3)) * 0.3);
-	vec3 bent = normalize(n + depth * mix(three_bump(rock_normal, p, w), three_bump(second_normal, at / second_meters, w) * 1.3, mud));
-	color = mix(color, three(second_color, at / second_meters, w) * second_tint.rgb, mud);
+	// Each kind of ground is read only where it shows. The answer is the same for all four pixels that a card
+	// shades together, so that it still knows how far away the texture is.
+	float turns = fwidth(mud);
+	vec3 bend = vec3(0.0);
+	if (mud - turns < 1.0) {
+		bend = three_bump_of(rock_normal, p, w, shown) * (1.0 - mud);
+	}
+	if (mud + turns > 0.0) {
+		bend += three_bump_of(second_normal, at / second_meters, w, shown) * 1.3 * mud;
+		color = mix(color, three_of(second_color, at / second_meters, w, shown) * second_tint.rgb, mud);
+	}
+	vec3 bent = normalize(n + depth * bend);
 	// Moss where water runs, and slime up to where the marsh sometimes stands.
-	float moss = smoothstep(0.42, 0.85, b14_cloud3(at * vec3(0.5, 0.3, 0.5) + 7.0) * 0.5 + b14_cloud3(at * 3.1) * 0.3 + b14_cloud3(at * 11.0) * 0.2 + n.y * 0.12);
+	float fine = finale_detail > 0.25 ? b14_cloud3(at * 11.0) : 0.5; // Too fine to be seen on Low.
+	float moss = smoothstep(0.42, 0.85, b14_cloud3(at * vec3(0.5, 0.3, 0.5) + 7.0) * 0.5 + b14_cloud3(at * 3.1) * 0.3 + fine * 0.2 + n.y * 0.12);
 	color = mix(color, color * vec3(0.62, 0.78, 0.42) + vec3(0.004, 0.007, 0.002), moss);
 	float wet = smoothstep(0.55, 0.05, high + (patchy - 0.5) * 0.3);
 	color *= mix(1.0, 0.42, wet);

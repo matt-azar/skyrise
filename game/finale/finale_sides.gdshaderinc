@@ -9,10 +9,13 @@ vec3 sides_that_count(vec3 w) {
 	return w / (w.x + w.y + w.z);
 }
 
-// Reads only the sides that count. The answer is the same for all four pixels that a card shades together,
-// so that it still knows how far away the texture is.
-vec3 three(sampler2D from, vec3 p, vec3 w) {
-	bvec3 shown = greaterThan(w + fwidth(w), vec3(0.0));
+// Which sides to read. The answer is the same for all four pixels that a card shades together,
+// so that it still knows how far away the texture is. Work it out before any `if` that not every pixel takes.
+bvec3 sides_shown(vec3 w) {
+	return greaterThan(w + fwidth(w), vec3(0.0));
+}
+
+vec3 three_of(sampler2D from, vec3 p, vec3 w, bvec3 shown) {
 	vec3 sum = vec3(0.0);
 	if (shown.x) {
 		sum += texture(from, p.zy).rgb * w.x;
@@ -26,9 +29,12 @@ vec3 three(sampler2D from, vec3 p, vec3 w) {
 	return sum;
 }
 
+vec3 three(sampler2D from, vec3 p, vec3 w) {
+	return three_of(from, p, w, sides_shown(w));
+}
+
 // The way a normal picture bends the surface.
-vec3 three_bump(sampler2D from, vec3 p, vec3 w) {
-	bvec3 shown = greaterThan(w + fwidth(w), vec3(0.0));
+vec3 three_bump_of(sampler2D from, vec3 p, vec3 w, bvec3 shown) {
 	vec3 sum = vec3(0.0);
 	if (shown.x) {
 		vec2 bump = texture(from, p.zy).xy * 2.0 - 1.0;
@@ -43,4 +49,8 @@ vec3 three_bump(sampler2D from, vec3 p, vec3 w) {
 		sum += vec3(bump.x, bump.y, 0.0) * w.z;
 	}
 	return sum;
+}
+
+vec3 three_bump(sampler2D from, vec3 p, vec3 w) {
+	return three_bump_of(from, p, w, sides_shown(w));
 }
