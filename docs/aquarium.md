@@ -32,8 +32,8 @@ Plan coordinates are `[x, z]`. Level 4 is storey 0 with its floor at y 0. Level 
 | The Well (`well_*`) | no depth | 1 | x 8..20, z -15..-5 | An open pool and a diving bell |
 | Keepers (`keepers`) | staff | 1 | x 8..20, z -5..1.6 | Kitchen, lighting desk, the octopus |
 | Shop (`shop`) | 0 m, "Into something rich and strange" | 1 | x 8..20, z 1.6..15 | Gift shop, cafe, windows |
-| Blue Hour (`blue_hour`) | 30 m | 0 | x -8..8, z 1.3..6.8 | Benches before the whole height of the Ocean tank |
-| Holdfast (`holdfast`) | 30 m | 0 | x -20..-8, z -5..1.6 | The foot of the kelp |
+| Blue Hour (`blue_hour`) | 30 m | 0 | x -8..8, z 1.3..6.8 | Benches before the whole height of the Ocean tank, and the school lamp (`play_lamp`), which the sardines follow |
+| Holdfast (`holdfast`) | 30 m | 0 | x -20..-8, z -5..1.6 | The foot of the kelp, and six garibaldi that come to a hand on the glass (`play_hand`) |
 | Twilight (`twilight`) | 200 m, "Those are pearls that were his eyes" | 0 | x -20..-8, z 1.6..15 | Jellyfish columns that are also an instrument, west end of the tunnel |
 | Midnight (`midnight`) | 1,000 m, "Nothing of him that doth fade" | 0 | x -8..8, z -15..-5 | Four portholes |
 | Undertow (`undertow`) | "But doth suffer a sea-change" | 0 | x 8..20, z -15..-5 | Round windows into the Well |

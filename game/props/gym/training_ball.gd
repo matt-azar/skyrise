@@ -20,6 +20,7 @@ static func held(pounds: float, id: String, title: String) -> Held:
 	node.position.y = 0.0
 	made.add_child(node)
 	made.verb = "Throw"
+	made.own_throw = true
 	made.mass = pounds * GymIron.POUND
 	made.data["radius"] = radius
 	made.data["catches"] = 0

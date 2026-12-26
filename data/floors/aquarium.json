@@ -108,6 +108,8 @@
     {"id": "depth_blue", "kind": "aq_letters", "at": [-4.5, 1.41], "y": 2.55, "set": {"text": "30 m", "height": 0.45}},
     {"id": "bench_blue_west", "kind": "aq_bench", "at": [-5.3, 4.5]},
     {"id": "bench_blue", "kind": "aq_bench", "at": [-1.6, 4.7]},
+    {"id": "play_lamp", "kind": "aq_play_lamp", "at": [-1.5, 6.1], "yaw": 180},
+    {"id": "play_hand", "kind": "aq_play_hand", "at": [-8.75, -1.9], "yaw": -90},
     {"id": "sign_sardine", "kind": "aq_sign_lectern", "at": [-7.1, 6.2], "yaw": 180, "set": {"species": "sardine"}},
     {"id": "sign_cownose_ray", "kind": "aq_sign_lectern", "at": [-3.4, 6.2], "yaw": 180, "set": {"species": "cownose_ray"}},
     {"id": "sign_sunfish", "kind": "aq_sign_lectern", "at": [0.3, 6.2], "yaw": 180, "set": {"species": "sunfish"}},

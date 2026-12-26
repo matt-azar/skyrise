@@ -6,6 +6,7 @@
     "empty_avenue": {"game": "empty_avenue", "body": "driving", "sides": "#7a1f2c", "trim": "#ffb14a"},
     "night_watch": {"game": "night_watch", "body": "upright", "sides": "#123048", "trim": "#8fd0ff"},
     "dead_orbit": {"game": "dead_orbit", "body": "upright", "sides": "#0c2a1c", "trim": "#7dffb0"},
+    "high_iron": {"game": "high_iron", "body": "upright", "sides": "#7c1712", "trim": "#efe4c8"},
     "cave_explorer": {
       "game": "chip8_game", "body": "upright", "sides": "#5a3a10", "trim": "#ffcc00",
       "program": "caveexplorer", "title": "CAVE EXPLORER", "credit": "JOHN EARNEST, 2014\nPUBLIC DOMAIN (CC0)",

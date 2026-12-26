@@ -18,16 +18,40 @@ func _ready() -> void:
 			_thing.scale = Vector3.ONE * 1.25
 			_use = handle("Blow the horn", Vector3(0.75, 0.5, 0.5), Vector3(0, 0.12, 0), _blow)
 		"stone":
-			var ball := SphereMesh.new()
-			ball.radius = 0.2
-			ball.height = 0.3
-			ball.radial_segments = 9
-			ball.rings = 5
-			_thing = part(ball, Vector3(0, 0.13, 0))
-			(_thing as MeshInstance3D).material_override = B17Pit.of(self).stone(Color("#6d6d70"))
+			var block := part(_rock(), Vector3(0, 0.13, 0))
+			var gray := B17Pit.of(self).stone(Color("#2c2c2f"), 0.0, Vector2(0.35, 0.2))
+			gray.set_shader_parameter(&"roughness", 0.95)
+			block.material_override = gray
+			_thing = block
 			_use = handle("Push the stone off", Vector3(0.6, 0.5, 0.6), Vector3(0, 0.15, 0), _push)
 		"flake":
 			FloorManager.when_complete(_hang)
+
+
+## A broken block with flat faces, 0.4 m wide.
+static func _rock() -> ArrayMesh:
+	var ball := SphereMesh.new()
+	ball.radius = 0.23
+	ball.height = 0.36
+	ball.radial_segments = 14
+	ball.rings = 8
+	var dice := RandomNumberGenerator.new()
+	dice.seed = 21
+	var cuts: Array[Plane] = []
+	for i: int in 11:
+		cuts.append(Plane(Vector3(dice.randfn(), dice.randfn(), dice.randfn()).normalized(), dice.randf_range(0.11, 0.17)))
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_smooth_group(-1)
+	tool.set_color(Color(0.8, 0.8, 0.8))
+	for at: Vector3 in ball.get_faces():
+		for cut: Plane in cuts:
+			var over := cut.distance_to(at)
+			if over > 0.0:
+				at -= cut.normal * over
+		tool.add_vertex(at)
+	tool.generate_normals()
+	return tool.commit()
 
 
 func _show(id: String, color: Color, gilt: float) -> MeshInstance3D:

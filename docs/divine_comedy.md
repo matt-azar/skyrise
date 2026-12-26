@@ -100,6 +100,8 @@ A player who falls out of the land is put back by the act, gently. Sound comes l
 | B17 | Fraud. 18 to 30 | Eight ditches round a well, seen from above first as rings of light, like Doré's and Botticelli's. The last two of the ten are single people on the bank by the well. Flames that speak, people with their heads turned back, gilded monks | **Weight.** Five bridges are whole. The sixth is broken, and the way leads down among the hypocrites, who let nobody through but their own. Put on a gilded cloak of lead. Every step is slow, along their road and over a fallen bridge, until the well with the giants, where it falls off |
 | B18 | Treachery. 31 to 34 | Giants stand round a well. Below is a lake of ice with faces under it, and a wind. In the middle, too large to see at once, the one with three faces | **Reversal.** Climb down his flank through the ice. Halfway, down becomes up, and the player climbs out at his feet, under stars seen through a small round hole. The elevator is there |
 
+On B18 broken ice lies by the way (`b18_shards.gd`). A piece can be thrown over the lake, which sings where it is struck.
+
 The lamp weakens with each circle. By B18 it lights little more than the hand.
 
 ## Purgatorio

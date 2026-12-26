@@ -29,7 +29,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	var car := _driven()
+	var car := driven_by_player(self)
 	if car == null:
 		going = false
 		_last.clear()
@@ -64,8 +64,9 @@ func _crossed() -> void:
 	_sides = {}
 
 
-func _driven() -> GarageCar:
-	var player := get_tree().get_first_node_in_group(&"player") as Player
+## The car the player drives, or nothing.
+static func driven_by_player(from: Node) -> GarageCar:
+	var player := from.get_tree().get_first_node_in_group(&"player") as Player
 	var seat := player.station as GarageDriver if player != null else null
 	return seat.car if seat != null else null
 

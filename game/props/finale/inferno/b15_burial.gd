@@ -95,7 +95,8 @@ func _build() -> void:
 	sheet.set_shader_parameter(&"depth", 0.12)
 	for i: int in (field.places.shelves as Array).size():
 		var shelf: Array = field.places.shelves[i]
-		var sleeper := part(B15Field.thing("asleep"), Vector3(TOMB.x + float(shelf[0]) * 2.08, float(shelf[2]) + 0.01, shelf[1]), _down)
+		# The sheet hangs just before the front of the shelf.
+		var sleeper := part(B15Field.thing("asleep"), Vector3(TOMB.x + float(shelf[0]) * 2.01, float(shelf[2]) + 0.01, shelf[1]), _down)
 		sleeper.material_override = sheet
 		sleeper.rotation.y = PI / 2.0 * (1.0 if i % 3 else -1.0)
 		sleeper.scale = Vector3(0.98, 1.0, 0.9)

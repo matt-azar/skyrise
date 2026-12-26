@@ -175,6 +175,7 @@ static func make_jar(which: int, home: Node) -> Node3D:
 
 func _take(player: Player, which: int, spot: Node3D) -> void:
 	var held := Held.new(&"specimen_jar", LOOSE[which][1] if which != 2 else "Jar of sea water", Vector3(0.13, 0.23, 0.13))
+	held.precious = true
 	var jar := make_jar(which, self)
 	held.add_child(jar)
 	held.mass = 0.8

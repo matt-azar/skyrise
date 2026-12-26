@@ -90,6 +90,15 @@
       { "text": "A full battery lasts under four seconds. Tap the button instead of holding it. Spare cells are worth 250.", "points": 34 }
     ]]
   },
+  "high_iron_slip": {
+    "name": "repair slip", "style": "typed", "size": [0.13, 0.17],
+    "pages": [[
+      { "title": "REPAIR SLIP 0419", "points": 48 }, { "line": true },
+      { "text": "ITEM: High Iron, upright" },
+      { "text": "FAULT: The picture rolls and leans." },
+      { "text": "FOUND: The game chips are in the wrong sockets. Each one draws a quarter of the screen. One is dead. The spare is in the tray." }
+    ]]
+  },
   "repair_slip": {
     "name": "repair slip", "style": "typed", "size": [0.13, 0.17],
     "pages": [[

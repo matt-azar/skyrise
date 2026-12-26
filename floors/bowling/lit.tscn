@@ -4,7 +4,7 @@
 [ext_resource type="LightmapGIData" path="res://floors/bowling/light.lmbake" id="2_08toq"]
 
 [node name="Bowling" type="Node3D" unique_id=1366720858]
-metadata/bake_key = "994711f331d0d1db05bcf1270f0c6e4c"
+metadata/bake_key = "8bea6279475a1186bfe8e86ddf85b967"
 
 [node name="Floor" parent="." unique_id=1460410481 instance=ExtResource("1_jtpwx")]
 

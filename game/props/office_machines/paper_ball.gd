@@ -11,6 +11,7 @@ const GIVE_UP := 6.0 # Seconds before a throw stops counting.
 func _init() -> void:
 	super(&"paper_ball", "Crumpled paper", Vector3.ONE * RADIUS * 1.7)
 	verb = "Throw"
+	own_throw = true
 	mass = 0.05
 	on_use = _throw
 	OfficeItems.add(self, mesh(randi() % 3), OfficeItems.at(0, RADIUS, 0, randf() * TAU))

@@ -11,6 +11,8 @@ static var _lump: ArrayMesh
 static func held() -> Held:
 	var earth := Held.new(&"earth", "Earth", Vector3(0.22, 0.1, 0.2))
 	earth.verb = "Throw"
+	earth.own_throw = true
+	earth.made_of = &"soft"
 	earth.pose = Transform3D(Basis(Vector3.RIGHT, 0.32), Vector3(0.0, -0.27, -0.44))
 	for side: float in [-1.0, 1.0]:
 		var skin := B12Weather.stone(Color("#8a6048"), -100.0, 0.0)

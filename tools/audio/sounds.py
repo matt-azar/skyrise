@@ -2010,6 +2010,54 @@ def aquarium_shutter():
     return mix(0.2, (0, decay(band(noise(0.06), 700, 3500), 0.02), 1), (0.05, ring(700, METAL, 0.12), 0.35))
 
 
+# Things the player throws or drops, by what they are made of. See game/core/stuff.gd.
+
+def throw():
+    x = band(noise(0.32), 350, 2600) * np.sin(np.pi * np.linspace(0, 1, int(0.32 * RATE)) ** 0.7) ** 2
+    return shape(x, 0.03, 0.08)
+
+
+def land_glass():
+    return mix(0.6, (0, ring(2350, GLASS, 0.4), 0.55), (0, decay(band(noise(0.05), 700, 5000), 0.015), 0.6),
+               (0.085, ring(2480, GLASS, 0.3), 0.22), (0.15, ring(2420, GLASS, 0.25), 0.1))
+
+
+def land_metal():
+    return mix(0.7, (0, ring(980, METAL, 0.45, 0.01), 0.7), (0, decay(band(noise(0.05), 500, 6000), 0.012), 0.7),
+               (0.1, ring(1010, METAL, 0.35, 0.01), 0.3), (0.17, ring(995, METAL, 0.3, 0.01), 0.14))
+
+
+def land_wood():
+    return mix(0.45, (0, ring(310, WOOD, 0.25), 1), (0, decay(band(noise(0.06), 200, 2600), 0.018), 0.7),
+               (0.09, ring(340, WOOD, 0.2), 0.35), (0.15, ring(325, WOOD, 0.2), 0.15))
+
+
+def land_paper():
+    return mix(0.35, (0, decay(band(noise(0.2), 900, 7000), 0.07, 0.006), 0.7), (0.05, decay(band(noise(0.15), 1800, 8000), 0.04), 0.35),
+               (0, decay(band(noise(0.08), 120, 600), 0.03), 0.4))
+
+
+def land_soft():
+    return mix(0.35, (0, decay(band(noise(0.25), 70, 480), 0.07, 0.006), 1), (0.01, decay(band(noise(0.2), 500, 2200), 0.05, 0.01), 0.15))
+
+
+def land_ball():
+    return mix(0.3, (0, decay(sine(slide(330, 210, 0.2, 0.5), 0.2), 0.07), 1), (0, decay(band(noise(0.04), 400, 3000), 0.01), 0.4))
+
+
+def land_stone():
+    return mix(0.45, (0, ring(720, WOOD, 0.2), 0.8), (0, decay(band(noise(0.08), 250, 4500), 0.022), 1),
+               (0.075, ring(810, WOOD, 0.15), 0.35), (0.075, decay(band(noise(0.05), 400, 4500), 0.015), 0.3))
+
+
+def land_break():
+    parts = [(0, decay(band(noise(0.3), 1200, 9000), 0.09), 1.0), (0, decay(band(noise(0.1), 200, 1500), 0.03), 0.7)]
+    for _ in range(26):
+        at = 0.02 + dice.exponential(0.16)
+        parts.append((at, ring(dice.uniform(2200, 6500), GLASS, 0.25), 0.4 * np.exp(-at * 3.0)))
+    return mix(1.1, *parts)
+
+
 SHORT = 0.7
 QUIET = {"loop_muzak": 0.5, "loop_freezer": 0.4, "aquarium_suckers": 0.35, "aquarium_jar_twist": 0.35,
          "loop_aquarium_jelly": 0.5, "loop_aquarium_hum": 0.4, "loop_aquarium_squeak": 0.4,

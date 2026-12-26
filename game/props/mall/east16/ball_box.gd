@@ -53,6 +53,7 @@ func _hold(player: Player) -> void:
 	_shape(held, Vector3(0, RADIUS, 0))
 	held.pose = Transform3D(Basis.IDENTITY, Vector3(0.17, -0.2, -0.42))
 	held.verb = "Throw"
+	held.own_throw = true
 	held.on_use = throw
 	Hands.of(player).take(held)
 

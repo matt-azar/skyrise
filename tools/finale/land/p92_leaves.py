@@ -20,6 +20,7 @@ OUT = ROOT / "art/textures/finale_p92"
 SKIN = np.array([0.80, 0.81, 0.83])
 GOLD = np.array([0.93, 0.62, 0.21])
 FINE = 52 # Dots to a meter on the leaf one can walk up to.
+FAR = 36 # And on the others.
 own = np.random.default_rng(92)
 
 
@@ -170,9 +171,9 @@ def spheres():
 
 
 def verses():
-    page = Leaf(58.0, 97.0, 22)
+    page = Leaf(58.0, 97.0, FAR)
     x, y = page.x, page.y
-    font = ImageFont.truetype(str(SCRIPT), int(3.0 * 22))
+    font = ImageFont.truetype(str(SCRIPT), int(3.0 * FAR))
     picture = Image.new("L", (page.w, page.h))
     drawing = ImageDraw.Draw(picture)
     words = WORDS.replace(",", "").split(" ")
@@ -185,12 +186,12 @@ def verses():
                 at += 11.0
             while True:
                 word = words[k % len(words)]
-                wide = font.getlength(word + " ") / 22
+                wide = font.getlength(word + " ") / FAR
                 if at + wide > column + 21.5:
                     break
                 if word[0].isupper():
                     blue.append((at, base))
-                drawing.text((at * 22, base * 22), word, font=font, fill=255, anchor="ls")
+                drawing.text((at * FAR, base * FAR), word, font=font, fill=255, anchor="ls")
                 at += wide
                 k += 1
             if column + 21.0 - at > 1.6:
@@ -213,7 +214,7 @@ def verses():
         wave = np.abs(x - column - 0.4 * np.sin(y * 1.3)) - 0.06
         page.paint(page.cover(wave) * (y > 6) * (y < 92), [0.12, 0.18, 0.42])
         page.paint(page.leaves([(column + 0.4 * np.sin(v * 1.3), v, (0.4 if i % 2 else np.pi - 0.4), 1.0) for i, v in enumerate(np.arange(7, 91, 1.25))]), GOLD, 1.0)
-    page.save("verses", (1024, 1712))
+    page.save("verses", (2048, 3424))
 
 
 if __name__ == "__main__":

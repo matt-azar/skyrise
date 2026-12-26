@@ -346,6 +346,11 @@ props += up(P("up_em_mess", "basement_emergency", 15.88, 10.6, -90, 2.4), P("up_
 put("balcony_chair", "old_chair", 21.4, -19.5, 90, storey=1), paper("doc_counts", 20.12, -21.4, 90, "counts", 1.5, 1, True), sconce("balcony_sconce", 20.12, -26, 90, 1, 2.0, .3, 4)
 props += up(P("up_em_balcony", "basement_emergency", 20.12, -14, 90, 2.5))
 
+# --- Things to work with, added after the light was baked: only props with "moves"
+for i, pounds in enumerate([181, 161, 192, 176, 165]):
+    put(f"safety_valve_{i + 1}", "safety_valve", -33.74, -1 + 6.7 * i, 90, storey=1, number=i + 1, lifts_at=pounds)
+put("coal_bucket", "coal_bucket", -33.72, -15.4, 90, storey=1), put("coal_feed", "stoker", -35, -6, storey=1), put("ice_lane", "ice_lane", -15.4, -28)
+
 # --- Things on the catwalk edges that the light needs
 ids = [p["id"] for p in props]
 assert len(ids) == len(set(ids)), [i for i in ids if ids.count(i) > 1]

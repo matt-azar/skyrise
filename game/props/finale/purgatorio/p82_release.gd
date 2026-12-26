@@ -175,7 +175,7 @@ func _physics_process(delta: float) -> void:
 	_time += delta
 	if _canto != null: # Its letters shine through the smoke, so it is only there from close by.
 		_canto.visible = rope >= P82Knot.ROPES or player_at().distance_to(_canto.position) < 6.5
-	_knot.visible = rope > 0 or player_at().z < 10.0 # Until then the smoke hides it.
+	_knot.visible = rope > 0 or player_at().z < (5.0 if Settings.in_use().finale_detail < 0.25 else 10.0) # Until then the smoke hides it, on Low a little longer.
 	if player_at().y < -9.0 or player_at().y > 60.0:
 		player().place(to_global(Vector3(P82Knot.MIDDLE.x, 0.3, P82Knot.MIDDLE.z) + P82Knot.way(mini(rope, 6)) * 5.4))
 	if is_holding:

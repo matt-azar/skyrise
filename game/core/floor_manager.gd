@@ -278,8 +278,13 @@ func _free_old() -> void:
 	_clearing = false
 
 
+## Hands over the old floor, which has just left the tree.
 func _let_go() -> Node3D:
 	var old := _holder
+	# A reflection may still wait to be drawn, and Godot goes on trying until it is freed.
+	for group: Node in _groups_of(old):
+		if group.name == &"Reflections":
+			group.free()
 	_holder = null
 	floor_root = null
 	is_complete = false
@@ -335,9 +340,6 @@ func load_floor(new_level: int, riding := false, underfoot := Callable()) -> boo
 		capture()
 		remove_child(_holder)
 		_old = _let_go()
-		for group: Node in _groups_of(_old): # Godot goes on trying to draw one of these.
-			if group.name == &"Reflections":
-				group.free()
 	else:
 		unload_floor()
 	_loading = self

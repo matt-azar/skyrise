@@ -2,10 +2,13 @@
 """Makes what stands and turns on B13: weights, purses, chests, the scale, the steps and Fortune's wheel.
 
   tools/finale/b13_things.py          art/models/finale_rock/b13_things.glb, one node for each thing
+  tools/finale/b13_things.py --treads Only the paving over the stair. The rest stays as it is in the file
   tools/finale/b13_things.py --coins  Also art/textures/finale_coins/, the ground of trodden coins
 
 The points' red is how open they are, and their alpha is 0 where they are gold.
 """
+import json
+import struct
 import sys
 from pathlib import Path
 
@@ -26,7 +29,7 @@ def add(name, mesh, faces=None, size=1.0, gold=None, lit=1.0):
     if faces and len(mesh.faces) > faces:
         mesh = mesh.simplify_quadric_decimation(face_count=faces)
     small = trimesh.Trimesh(mesh.vertices / size, mesh.faces, process=False)
-    tone = shade(small, [small])
+    tone = shade(small, [small])[:, 0]
     color = np.ones((len(mesh.vertices), 4))
     color[:, 0] = tone
     color[:, 1:3] = lit # For those that use the land's own material.
@@ -262,6 +265,58 @@ def step(seed):
     return block
 
 
+def treads():
+    """The paving over the stair, cut into a beam for each step. Closed, they are the ground itself: as level,
+    with the same coins and light. Origins are in the middle of each, on the ground, and they are not turned."""
+    from importlib.util import module_from_spec, spec_from_file_location
+    spec = spec_from_file_location("b13_land", HERE / "land/b13.py")
+    land = module_from_spec(spec)
+    spec.loader.exec_module(land)
+    count, wide, across, deep = 24, 1.96, 48, 0.75 # The ends are in the rock. `count` is STEPS in b13_weight.gd.
+    pitch = (land.STAIR_TOP - land.STAIR_END) / count
+    xs = np.linspace(-wide, wide, across + 1)
+    made = []
+
+    def joint(i): # They were broken off, not sawn. The first and the last reach under the rock.
+        z = np.full(across + 1, land.STAIR_TOP - i * pitch + 0.14 * (i == 0) - 0.14 * (i == count))
+        return z + 0.03 * noise(np.column_stack([xs, z * 0, z]), 0.45, 31 + i, 3)
+
+    for i in range(count):
+        z = np.linspace(joint(i), joint(i + 1), 5)
+        x = np.tile(xs, (5, 1))
+        p = np.column_stack([x.ravel(), np.zeros(x.size), z.ravel()])
+        p[:, 1] = land.ground(p[:, 0], p[:, 2]) - 0.02 * np.clip((np.abs(p[:, 0]) - 1.7) / 0.1, 0, 1)
+        up = np.tile((0.0, 1.0, 0.0), (len(p), 1))
+        alpha = land.paint(p, up)
+        ids = np.arange(len(p)).reshape(x.shape)
+        a, b, c, d = ids[:-1, :-1].ravel(), ids[:-1, 1:].ravel(), ids[1:, 1:].ravel(), ids[1:, :-1].ravel()
+        points, normals, paint, faces = [p], [up], [alpha], [np.stack([a, b, c], 1), np.stack([a, c, d], 1)]
+        open_ = [np.full(len(p), 0.88)]
+        for row, way in ((0, 1.0), (-1, -1.0)):
+            top = p[ids[row]]
+            side = np.concatenate([top, top - [0, 0.3, 0], top - [0, deep, 0]])
+            n = across + 1
+            k = np.arange(across)
+            start = sum(map(len, points))
+            for r in (0, n):
+                quad = np.stack([k + r, k + r + 1, k + r + n + 1, k + r + n], 1) + start
+                quad = quad if way > 0 else quad[:, ::-1]
+                faces += [quad[:, [0, 2, 1]], quad[:, [0, 3, 2]]]
+            points.append(side)
+            normals.append(np.tile((0.0, 0.0, way), (len(side), 1)))
+            paint.append(np.ones(len(side)))
+            open_.append(np.repeat((0.85, 0.7, 0.45), n))
+        points, normals, faces = np.concatenate(points) - [0, 0, land.STAIR_TOP - (i + 0.5) * pitch], np.concatenate(normals), np.concatenate(faces)
+        # Turned the way their normals look.
+        q = points[faces]
+        wrong = (np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]) * normals[faces[:, 0]]).sum(1) < 0
+        faces[wrong] = faces[wrong][:, ::-1]
+        color = np.ones((len(points), 4))
+        color[:, 0], color[:, 1], color[:, 3] = np.concatenate(open_), 0.67, np.concatenate(paint)
+        made.append((f"tread_{i}", points, normals, color, faces))
+    return made
+
+
 def coins_texture():
     """Coins lying in layers, 0.8 m across, that repeats on all sides."""
     from PIL import Image
@@ -319,7 +374,28 @@ def coins_texture():
     Image.fromarray(((normal * 0.5 + 0.5) * 255).astype(np.uint8)).save(folder / "normal.jpg", quality=94)
 
 
+def kept(path):
+    """The things in the file as they are, but for the treads."""
+    data = path.read_bytes()
+    long = struct.unpack("<I", data[12:16])[0]
+    head, start = json.loads(data[20:20 + long]), 28 + long
+
+    def get(index):
+        a = head["accessors"][index]
+        kind, wide = {5126: "<f4", 5123: "<u2", 5125: "<u4"}[a["componentType"]], {"VEC3": 3, "VEC4": 4, "SCALAR": 3}[a["type"]]
+        return np.frombuffer(data, kind, a["count"] * (1 if a["type"] == "SCALAR" else wide), start + head["bufferViews"][a["bufferView"]]["byteOffset"]).reshape(-1, wide)
+
+    for mesh in head["meshes"]:
+        if not mesh["name"].startswith("tread_"):
+            part = mesh["primitives"][0]
+            yield mesh["name"], get(part["attributes"]["POSITION"]), get(part["attributes"]["NORMAL"]), get(part["attributes"]["COLOR_0"]) / 65535, get(part["indices"])
+
+
 if __name__ == "__main__":
+    if "--treads" in sys.argv:
+        everything = [*kept(ROOT / "art/models/finale_rock/b13_things.glb"), *treads()]
+        print(write("b13_things", everything) // 1024, "KB")
+        sys.exit()
     if "--coins" in sys.argv:
         coins_texture()
     for i, name in enumerate("abc"):
@@ -340,6 +416,7 @@ if __name__ == "__main__":
     add("coin_big", trimesh.Trimesh(coin().vertices * 1.6, coin().faces, process=False))
     for i in range(3):
         add(f"step_{'abc'[i]}", step(i), 900)
+    PARTS += treads()
     add("spill", spill(), lit=0.4, gold=lambda p, n: np.ones(len(p)))
     add("hoard", hoard(), lit=0.7, gold=lambda p, n: np.ones(len(p)))
     add("wheel", wheel(), size=3.0)

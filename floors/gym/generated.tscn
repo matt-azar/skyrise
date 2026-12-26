@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 00ddcc8563a00e9a3d9a72e1d98fdd73 as f834a719015cee7822f72c8e4ea8a357
+; built from cee4374bc48941c4d3ce76df3039de6d as 9ea7435d3198605ec2e1bed781d165d2
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_2"]
@@ -320,38 +320,39 @@
 [ext_resource type="PackedScene" path="res://game/props/generated/gym_training_frame_poster.tscn" id="ext_317"]
 [ext_resource type="PackedScene" path="res://game/props/generated/gym_training_gantry.tscn" id="ext_318"]
 [ext_resource type="PackedScene" path="res://game/props/generated/gym_training_globes.tscn" id="ext_319"]
-[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_jump_seat.tscn" id="ext_320"]
-[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_kettlebell_rack.tscn" id="ext_321"]
-[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_leg_press.tscn" id="ext_322"]
-[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_low_bench.tscn" id="ext_323"]
-[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_magazine_table.tscn" id="ext_324"]
-[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_mat_sky.tscn" id="ext_325"]
-[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_mat_wide.tscn" id="ext_326"]
-[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_mat_yellow.tscn" id="ext_327"]
-[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_mirror.tscn" id="ext_328"]
-[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_pace_box.tscn" id="ext_329"]
-[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_panel_light.tscn" id="ext_330"]
-[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_plate_tree.tscn" id="ext_331"]
-[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_pull_up.tscn" id="ext_332"]
-[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_pulldown.tscn" id="ext_333"]
-[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_radio.tscn" id="ext_334"]
-[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_rower.tscn" id="ext_335"]
-[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_scale.tscn" id="ext_336"]
-[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_settee.tscn" id="ext_337"]
-[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_squat_rack.tscn" id="ext_338"]
-[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_stool.tscn" id="ext_339"]
-[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_stopwatch_hook.tscn" id="ext_340"]
-[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_telescope.tscn" id="ext_341"]
-[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_timekeeper.tscn" id="ext_342"]
-[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_towels.tscn" id="ext_343"]
-[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_treadmill.tscn" id="ext_344"]
-[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_view_plaque.tscn" id="ext_345"]
-[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_wall_baton.tscn" id="ext_346"]
-[ext_resource type="PackedScene" path="res://game/props/generated/raised_letters.tscn" id="ext_347"]
-[ext_resource type="PackedScene" path="res://game/props/wall_clock.tscn" id="ext_348"]
-[ext_resource type="PackedScene" path="res://game/stations/magazine_idle_hour.tscn" id="ext_349"]
-[ext_resource type="PackedScene" path="res://game/stations/magazine_slow_supper.tscn" id="ext_350"]
-[ext_resource type="PackedScene" path="res://game/stations/magazine_vantage.tscn" id="ext_351"]
+[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_hurdles.tscn" id="ext_320"]
+[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_jump_seat.tscn" id="ext_321"]
+[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_kettlebell_rack.tscn" id="ext_322"]
+[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_leg_press.tscn" id="ext_323"]
+[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_low_bench.tscn" id="ext_324"]
+[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_magazine_table.tscn" id="ext_325"]
+[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_mat_sky.tscn" id="ext_326"]
+[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_mat_wide.tscn" id="ext_327"]
+[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_mat_yellow.tscn" id="ext_328"]
+[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_mirror.tscn" id="ext_329"]
+[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_pace_box.tscn" id="ext_330"]
+[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_panel_light.tscn" id="ext_331"]
+[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_plate_tree.tscn" id="ext_332"]
+[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_pull_up.tscn" id="ext_333"]
+[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_pulldown.tscn" id="ext_334"]
+[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_radio.tscn" id="ext_335"]
+[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_rower.tscn" id="ext_336"]
+[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_scale.tscn" id="ext_337"]
+[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_settee.tscn" id="ext_338"]
+[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_squat_rack.tscn" id="ext_339"]
+[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_stool.tscn" id="ext_340"]
+[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_stopwatch_hook.tscn" id="ext_341"]
+[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_telescope.tscn" id="ext_342"]
+[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_timekeeper.tscn" id="ext_343"]
+[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_towels.tscn" id="ext_344"]
+[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_treadmill.tscn" id="ext_345"]
+[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_view_plaque.tscn" id="ext_346"]
+[ext_resource type="PackedScene" path="res://game/props/generated/gym_training_wall_baton.tscn" id="ext_347"]
+[ext_resource type="PackedScene" path="res://game/props/generated/raised_letters.tscn" id="ext_348"]
+[ext_resource type="PackedScene" path="res://game/props/wall_clock.tscn" id="ext_349"]
+[ext_resource type="PackedScene" path="res://game/stations/magazine_idle_hour.tscn" id="ext_350"]
+[ext_resource type="PackedScene" path="res://game/stations/magazine_slow_supper.tscn" id="ext_351"]
+[ext_resource type="PackedScene" path="res://game/stations/magazine_vantage.tscn" id="ext_352"]
 
 [sub_resource type="BoxMesh" id="box_1"]
 lightmap_size_hint = Vector2i(301, 170)
@@ -7950,7 +7951,7 @@ transform = Transform3D(0.4226183, 0, 0.90630776, 0, 1, 0, -0.90630776, 0, 0.422
 [node name="ReceptionSeat4" parent="Props" unique_id=1445592210 instance=ExtResource("ext_225")]
 transform = Transform3D(-0.76604456, 0, 0.6427875, 0, 1, 0, -0.6427875, 0, -0.76604456, -0.287, 0, 13.5071)
 
-[node name="ReceptionMagazineVantage" parent="Props" unique_id=1370384867 instance=ExtResource("ext_351")]
+[node name="ReceptionMagazineVantage" parent="Props" unique_id=1370384867 instance=ExtResource("ext_352")]
 transform = Transform3D(0.90630776, 0, 0.42261827, 0, 1, 0, -0.42261827, 0, 0.90630776, 0.32, 0.405, 12.65)
 collision_layer = 2
 collision_mask = 0
@@ -7960,7 +7961,7 @@ hint = "[A] [D]  Turn pages      [Esc]  Put down"
 event_name = &"item_read"
 prompt = "Read magazine"
 
-[node name="ReceptionMagazineIdle" parent="Props" unique_id=629531355 instance=ExtResource("ext_349")]
+[node name="ReceptionMagazineIdle" parent="Props" unique_id=629531355 instance=ExtResource("ext_350")]
 transform = Transform3D(0.81915206, 0, -0.57357645, 0, 1, 0, 0.57357645, 0, 0.81915206, 0.9, 0.405, 12.33)
 collision_layer = 2
 collision_mask = 0
@@ -9350,7 +9351,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.4
 [node name="BathsTileBenchD" parent="Props" unique_id=1068305676 instance=ExtResource("ext_64")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.4, 0, -4.4)
 
-[node name="BathsClock" parent="Props" unique_id=982760614 instance=ExtResource("ext_348")]
+[node name="BathsClock" parent="Props" unique_id=982760614 instance=ExtResource("ext_349")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.1, 2.45, -9.6)
 
 [node name="BathsLinesD" parent="Props" unique_id=567472889 instance=ExtResource("ext_41")]
@@ -9407,7 +9408,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.4, 3.75, 9.2)
 [node name="BathsDrum14" parent="Props" unique_id=265321111 instance=ExtResource("ext_26")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.4, 3.75, 12.6)
 
-[node name="S1TrainingMirror" parent="Props" unique_id=93060547 instance=ExtResource("ext_328")]
+[node name="S1TrainingMirror" parent="Props" unique_id=93060547 instance=ExtResource("ext_329")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.35, 4, 1.402)
 
 [node name="S1TrainingDumbbells" parent="Props" unique_id=2086767842 instance=ExtResource("ext_314")]
@@ -9416,10 +9417,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.35, 4, 1.702)
 [node name="S1TrainingDesk" parent="Props" unique_id=1817921071 instance=ExtResource("ext_312")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 4, 1.742)
 
-[node name="S1TrainingStool" parent="Props" unique_id=2027660601 instance=ExtResource("ext_339")]
+[node name="S1TrainingStool" parent="Props" unique_id=2027660601 instance=ExtResource("ext_340")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 4, 2.3)
 
-[node name="S1TrainingRadio" parent="Props" unique_id=2025779703 instance=ExtResource("ext_334")]
+[node name="S1TrainingRadio" parent="Props" unique_id=2025779703 instance=ExtResource("ext_335")]
 transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, 2.62, 4.755, 1.642)
 
 [node name="S1TrainingClipA" parent="Props" unique_id=2008391825 instance=ExtResource("ext_311")]
@@ -9441,10 +9442,10 @@ fixed = true
 [node name="S1TrainingFountain" parent="Props" unique_id=2001514572 instance=ExtResource("ext_315")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9, 4, 1.402)
 
-[node name="S1TrainingScale" parent="Props" unique_id=2027034320 instance=ExtResource("ext_336")]
+[node name="S1TrainingScale" parent="Props" unique_id=2027034320 instance=ExtResource("ext_337")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 4, 1.742)
 
-[node name="S1TrainingClock" parent="Props" unique_id=2008397972 instance=ExtResource("ext_348")]
+[node name="S1TrainingClock" parent="Props" unique_id=2008397972 instance=ExtResource("ext_349")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 6.12, 1.432)
 
 [node name="S1TrainingClipBench" parent="Props" unique_id=605084912 instance=ExtResource("ext_311")]
@@ -9457,34 +9458,34 @@ text = "gym_training/plan_member"
 [node name="S1TrainingBench" parent="Props" unique_id=2006959400 instance=ExtResource("ext_307")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, 4, 6.6)
 
-[node name="S1TrainingRack" parent="Props" unique_id=1818419305 instance=ExtResource("ext_338")]
+[node name="S1TrainingRack" parent="Props" unique_id=1818419305 instance=ExtResource("ext_339")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, 4, 9.9)
 squat = true
 
-[node name="S1TrainingTree" parent="Props" unique_id=1818509752 instance=ExtResource("ext_331")]
+[node name="S1TrainingTree" parent="Props" unique_id=1818509752 instance=ExtResource("ext_332")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.75, 4, 8.1)
 
 [node name="S1TrainingChalk" parent="Props" unique_id=2008239275 instance=ExtResource("ext_309")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 4, 9.5)
 
-[node name="S1TrainingBells" parent="Props" unique_id=2006957530 instance=ExtResource("ext_321")]
+[node name="S1TrainingBells" parent="Props" unique_id=2006957530 instance=ExtResource("ext_322")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 4, 13.1)
 stock = "kettlebell"
 
-[node name="S1TrainingBenchLow" parent="Props" unique_id=861726266 instance=ExtResource("ext_323")]
+[node name="S1TrainingBenchLow" parent="Props" unique_id=861726266 instance=ExtResource("ext_324")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.9, 4, 13.2)
 
-[node name="S1TrainingPulldown" parent="Props" unique_id=1787905597 instance=ExtResource("ext_333")]
+[node name="S1TrainingPulldown" parent="Props" unique_id=1787905597 instance=ExtResource("ext_334")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.9, 4, 6.7)
 
-[node name="S1TrainingLegPress" parent="Props" unique_id=1548300205 instance=ExtResource("ext_322")]
+[node name="S1TrainingLegPress" parent="Props" unique_id=1548300205 instance=ExtResource("ext_323")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.5, 4, 9.3)
 press = true
 
-[node name="S1TrainingPullUp" parent="Props" unique_id=224474762 instance=ExtResource("ext_332")]
+[node name="S1TrainingPullUp" parent="Props" unique_id=224474762 instance=ExtResource("ext_333")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.7, 4, 12.2)
 
-[node name="S1TrainingMatWide" parent="Props" unique_id=611825907 instance=ExtResource("ext_326")]
+[node name="S1TrainingMatWide" parent="Props" unique_id=611825907 instance=ExtResource("ext_327")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 4, 11.6)
 
 [node name="S1TrainingBalls" parent="Props" unique_id=2006813782 instance=ExtResource("ext_303")]
@@ -9494,16 +9495,16 @@ stock = "ball"
 [node name="S1TrainingBelt" parent="Props" unique_id=1817848975 instance=ExtResource("ext_306")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 4, 14.05)
 
-[node name="S1TrainingTowels" parent="Props" unique_id=374289254 instance=ExtResource("ext_343")]
+[node name="S1TrainingTowels" parent="Props" unique_id=374289254 instance=ExtResource("ext_344")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.3, 4, 7.2)
 
-[node name="S1TrainingSettee" parent="Props" unique_id=323202930 instance=ExtResource("ext_337")]
+[node name="S1TrainingSettee" parent="Props" unique_id=323202930 instance=ExtResource("ext_338")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.45, 4, 14.35)
 
-[node name="S1TrainingTable" parent="Props" unique_id=2028149456 instance=ExtResource("ext_324")]
+[node name="S1TrainingTable" parent="Props" unique_id=2028149456 instance=ExtResource("ext_325")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 4, 14.1)
 
-[node name="S1TrainingVantage" parent="Props" unique_id=1491537422 instance=ExtResource("ext_351")]
+[node name="S1TrainingVantage" parent="Props" unique_id=1491537422 instance=ExtResource("ext_352")]
 transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, -1.92, 4.415, 14.05)
 collision_layer = 2
 collision_mask = 0
@@ -9513,7 +9514,7 @@ hint = "[A] [D]  Turn pages      [Esc]  Put down"
 event_name = &"item_read"
 prompt = "Read magazine"
 
-[node name="S1TrainingSupper" parent="Props" unique_id=342029575 instance=ExtResource("ext_350")]
+[node name="S1TrainingSupper" parent="Props" unique_id=342029575 instance=ExtResource("ext_351")]
 transform = Transform3D(-0.8660254, 0, 0.50000006, 0, 1, 0, -0.50000006, 0, -0.8660254, -1.72, 4.418, 14.25)
 collision_layer = 2
 collision_mask = 0
@@ -9550,17 +9551,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 7.04, 7.6)
 [node name="S1TrainingDrum22" parent="Props" unique_id=1899099236 instance=ExtResource("ext_313")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 7.04, 11.6)
 
-[node name="S2TrainingRun1" parent="Props" unique_id=1002586159 instance=ExtResource("ext_344")]
+[node name="S2TrainingRun1" parent="Props" unique_id=1002586159 instance=ExtResource("ext_345")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.9, 8, 10.9)
 left_running = true
 
-[node name="S2TrainingRun2" parent="Props" unique_id=1002586160 instance=ExtResource("ext_344")]
+[node name="S2TrainingRun2" parent="Props" unique_id=1002586160 instance=ExtResource("ext_345")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.5, 8, 10.9)
 
-[node name="S2TrainingRun3" parent="Props" unique_id=1002586161 instance=ExtResource("ext_344")]
+[node name="S2TrainingRun3" parent="Props" unique_id=1002586161 instance=ExtResource("ext_345")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.1, 8, 10.9)
 
-[node name="S2TrainingRun4" parent="Props" unique_id=1002586162 instance=ExtResource("ext_344")]
+[node name="S2TrainingRun4" parent="Props" unique_id=1002586162 instance=ExtResource("ext_345")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7, 8, 10.9)
 
 [node name="S2TrainingBike1" parent="Props" unique_id=853681045 instance=ExtResource("ext_308")]
@@ -9572,10 +9573,10 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.9
 [node name="S2TrainingBike3" parent="Props" unique_id=853681047 instance=ExtResource("ext_308")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.95, 8, 5.1)
 
-[node name="S2TrainingRow1" parent="Props" unique_id=1002579922 instance=ExtResource("ext_335")]
+[node name="S2TrainingRow1" parent="Props" unique_id=1002579922 instance=ExtResource("ext_336")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.4, 8, 6.7)
 
-[node name="S2TrainingRow2" parent="Props" unique_id=1002579923 instance=ExtResource("ext_335")]
+[node name="S2TrainingRow2" parent="Props" unique_id=1002579923 instance=ExtResource("ext_336")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.4, 8, 8.1)
 
 [node name="S2TrainingClimber" parent="Props" unique_id=1205085031 instance=ExtResource("ext_310")]
@@ -9584,19 +9585,19 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.9,
 [node name="S2TrainingBalance" parent="Props" unique_id=1633750895 instance=ExtResource("ext_302")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 8, 6.9)
 
-[node name="S2TrainingMatA" parent="Props" unique_id=1002384908 instance=ExtResource("ext_327")]
+[node name="S2TrainingMatA" parent="Props" unique_id=1002384908 instance=ExtResource("ext_328")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 8, 8.6)
 
-[node name="S2TrainingMatB" parent="Props" unique_id=1002384909 instance=ExtResource("ext_325")]
+[node name="S2TrainingMatB" parent="Props" unique_id=1002384909 instance=ExtResource("ext_326")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 8, 9.3)
 
-[node name="S2TrainingRailSeat" parent="Props" unique_id=1264130366 instance=ExtResource("ext_337")]
+[node name="S2TrainingRailSeat" parent="Props" unique_id=1264130366 instance=ExtResource("ext_338")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.35, 8, 3.6)
 
-[node name="S2TrainingRailTable" parent="Props" unique_id=915155865 instance=ExtResource("ext_324")]
+[node name="S2TrainingRailTable" parent="Props" unique_id=915155865 instance=ExtResource("ext_325")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.3, 8, 4.95)
 
-[node name="S2TrainingIdle" parent="Props" unique_id=1002244199 instance=ExtResource("ext_349")]
+[node name="S2TrainingIdle" parent="Props" unique_id=1002244199 instance=ExtResource("ext_350")]
 transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, 7.25, 8.415, 4.95)
 collision_layer = 2
 collision_mask = 0
@@ -9612,7 +9613,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.95, 8, 1.402)
 [node name="S2TrainingBell" parent="Props" unique_id=1001993736 instance=ExtResource("ext_305")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.55, 9.6, 1.402)
 
-[node name="S2TrainingClockUp" parent="Props" unique_id=1211850458 instance=ExtResource("ext_348")]
+[node name="S2TrainingClockUp" parent="Props" unique_id=1211850458 instance=ExtResource("ext_349")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.95, 10.1, 1.432)
 
 [node name="S2TrainingRulesFrame" parent="Props" unique_id=304625343 instance=ExtResource("ext_317")]
@@ -9642,7 +9643,7 @@ text = "gym_training/floors_climbed"
 standing = true
 fixed = true
 
-[node name="S2TrainingWallBench" parent="Props" unique_id=1655030073 instance=ExtResource("ext_323")]
+[node name="S2TrainingWallBench" parent="Props" unique_id=1655030073 instance=ExtResource("ext_324")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 8, 1.75)
 
 [node name="S2TrainingGlobes00" parent="Props" unique_id=10068581 instance=ExtResource("ext_319")]
@@ -9666,20 +9667,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 10.98, 8.6)
 [node name="S2TrainingTrack" parent="Props" unique_id=875340158 instance=ExtResource("ext_318")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0)
 
-[node name="S2TrainingPace" parent="Props" unique_id=1002492194 instance=ExtResource("ext_329")]
+[node name="S2TrainingPace" parent="Props" unique_id=1002492194 instance=ExtResource("ext_330")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.35, 8, 12.75)
+
+[node name="S2TrainingHurdles" parent="Props" unique_id=1582553216 instance=ExtResource("ext_320")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0)
 
 [node name="S2TrainingBatonNear" parent="Props" unique_id=1179733763 instance=ExtResource("ext_304")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 8, 12.8)
 
-[node name="S2TrainingBatonFar" parent="Props" unique_id=556342774 instance=ExtResource("ext_346")]
+[node name="S2TrainingBatonFar" parent="Props" unique_id=556342774 instance=ExtResource("ext_347")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, -14.75)
 has_baton = false
 
-[node name="S2TrainingKeeper" parent="Props" unique_id=601460101 instance=ExtResource("ext_342")]
+[node name="S2TrainingKeeper" parent="Props" unique_id=601460101 instance=ExtResource("ext_343")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 8, 12.55)
 
-[node name="S2TrainingWatch" parent="Props" unique_id=878307680 instance=ExtResource("ext_340")]
+[node name="S2TrainingWatch" parent="Props" unique_id=878307680 instance=ExtResource("ext_341")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 9, 12.395)
 
 [node name="S2TrainingClipTrack" parent="Props" unique_id=326345158 instance=ExtResource("ext_311")]
@@ -9689,101 +9693,101 @@ transform = Transform3D(0.9945219, 0, 0.104528464, 0, 1, 0, -0.104528464, 0, 0.9
 transform = Transform3D(0.9945219, 0, 0.104528464, 0, 1, 0, -0.104528464, 0, 0.9945219, 2.82, 8.899, 12.56)
 text = "gym_training/lap_sheet"
 
-[node name="S2TrainingTelescope" parent="Props" unique_id=693715757 instance=ExtResource("ext_341")]
+[node name="S2TrainingTelescope" parent="Props" unique_id=693715757 instance=ExtResource("ext_342")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.6, 8, 12.55)
 
-[node name="S2TrainingPlaque" parent="Props" unique_id=805296369 instance=ExtResource("ext_345")]
+[node name="S2TrainingPlaque" parent="Props" unique_id=805296369 instance=ExtResource("ext_346")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.55, 8, 12.7)
 
 [node name="S2TrainingPlaqueWords" parent="Props" unique_id=439827392 instance=ExtResource("ext_18")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.55, 8.899, 12.7)
 text = "gym_training/view_south"
 
-[node name="S2TrainingTrackSeats" parent="Props" unique_id=1782202462 instance=ExtResource("ext_323")]
+[node name="S2TrainingTrackSeats" parent="Props" unique_id=1782202462 instance=ExtResource("ext_324")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, 8, 12.75)
 
-[node name="S2TrainingJump0" parent="Props" unique_id=863602197 instance=ExtResource("ext_320")]
+[node name="S2TrainingJump0" parent="Props" unique_id=863602197 instance=ExtResource("ext_321")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.85, 8, -4.5)
 
-[node name="S2TrainingJump1" parent="Props" unique_id=863602198 instance=ExtResource("ext_320")]
+[node name="S2TrainingJump1" parent="Props" unique_id=863602198 instance=ExtResource("ext_321")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.85, 8, 4.5)
 
-[node name="S2TrainingJump2" parent="Props" unique_id=863602199 instance=ExtResource("ext_320")]
+[node name="S2TrainingJump2" parent="Props" unique_id=863602199 instance=ExtResource("ext_321")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.85, 8, -4.5)
 
-[node name="S2TrainingJump3" parent="Props" unique_id=863602200 instance=ExtResource("ext_320")]
+[node name="S2TrainingJump3" parent="Props" unique_id=863602200 instance=ExtResource("ext_321")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.85, 8, 4.5)
 
-[node name="S2TrainingJump4" parent="Props" unique_id=863602201 instance=ExtResource("ext_320")]
+[node name="S2TrainingJump4" parent="Props" unique_id=863602201 instance=ExtResource("ext_321")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 8, -14.85)
 
-[node name="S2TrainingJump5" parent="Props" unique_id=863602202 instance=ExtResource("ext_320")]
+[node name="S2TrainingJump5" parent="Props" unique_id=863602202 instance=ExtResource("ext_321")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 8, -14.85)
 
-[node name="S2TrainingPanelN0" parent="Props" unique_id=389462295 instance=ExtResource("ext_330")]
+[node name="S2TrainingPanelN0" parent="Props" unique_id=389462295 instance=ExtResource("ext_331")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.2, 11.69, -14.1)
 
-[node name="S2TrainingPanelN1" parent="Props" unique_id=389462296 instance=ExtResource("ext_330")]
+[node name="S2TrainingPanelN1" parent="Props" unique_id=389462296 instance=ExtResource("ext_331")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.1, 11.69, -14.1)
 
-[node name="S2TrainingPanelN2" parent="Props" unique_id=389462297 instance=ExtResource("ext_330")]
+[node name="S2TrainingPanelN2" parent="Props" unique_id=389462297 instance=ExtResource("ext_331")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 11.69, -14.1)
 
-[node name="S2TrainingPanelN3" parent="Props" unique_id=389462298 instance=ExtResource("ext_330")]
+[node name="S2TrainingPanelN3" parent="Props" unique_id=389462298 instance=ExtResource("ext_331")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.05, 11.69, -14.1)
 
-[node name="S2TrainingPanelN4" parent="Props" unique_id=389462299 instance=ExtResource("ext_330")]
+[node name="S2TrainingPanelN4" parent="Props" unique_id=389462299 instance=ExtResource("ext_331")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.1, 11.69, -14.1)
 
-[node name="S2TrainingPanelN5" parent="Props" unique_id=389462300 instance=ExtResource("ext_330")]
+[node name="S2TrainingPanelN5" parent="Props" unique_id=389462300 instance=ExtResource("ext_331")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.2, 11.69, -14.1)
 
-[node name="S2TrainingPanelS0" parent="Props" unique_id=389462460 instance=ExtResource("ext_330")]
+[node name="S2TrainingPanelS0" parent="Props" unique_id=389462460 instance=ExtResource("ext_331")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.2, 11.69, 14.1)
 
-[node name="S2TrainingPanelS1" parent="Props" unique_id=389462461 instance=ExtResource("ext_330")]
+[node name="S2TrainingPanelS1" parent="Props" unique_id=389462461 instance=ExtResource("ext_331")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.1, 11.69, 14.1)
 
-[node name="S2TrainingPanelS2" parent="Props" unique_id=389462462 instance=ExtResource("ext_330")]
+[node name="S2TrainingPanelS2" parent="Props" unique_id=389462462 instance=ExtResource("ext_331")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 11.69, 14.1)
 
-[node name="S2TrainingPanelS3" parent="Props" unique_id=389462463 instance=ExtResource("ext_330")]
+[node name="S2TrainingPanelS3" parent="Props" unique_id=389462463 instance=ExtResource("ext_331")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.05, 11.69, 14.1)
 
-[node name="S2TrainingPanelS4" parent="Props" unique_id=389462464 instance=ExtResource("ext_330")]
+[node name="S2TrainingPanelS4" parent="Props" unique_id=389462464 instance=ExtResource("ext_331")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.1, 11.69, 14.1)
 
-[node name="S2TrainingPanelS5" parent="Props" unique_id=389462465 instance=ExtResource("ext_330")]
+[node name="S2TrainingPanelS5" parent="Props" unique_id=389462465 instance=ExtResource("ext_331")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.2, 11.69, 14.1)
 
-[node name="S2TrainingPanelW0" parent="Props" unique_id=389462592 instance=ExtResource("ext_330")]
+[node name="S2TrainingPanelW0" parent="Props" unique_id=389462592 instance=ExtResource("ext_331")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.1, 11.69, -10.4)
 
-[node name="S2TrainingPanelW1" parent="Props" unique_id=389462593 instance=ExtResource("ext_330")]
+[node name="S2TrainingPanelW1" parent="Props" unique_id=389462593 instance=ExtResource("ext_331")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.1, 11.69, -5.2)
 
-[node name="S2TrainingPanelW2" parent="Props" unique_id=389462594 instance=ExtResource("ext_330")]
+[node name="S2TrainingPanelW2" parent="Props" unique_id=389462594 instance=ExtResource("ext_331")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.1, 11.69, 0)
 
-[node name="S2TrainingPanelW3" parent="Props" unique_id=389462595 instance=ExtResource("ext_330")]
+[node name="S2TrainingPanelW3" parent="Props" unique_id=389462595 instance=ExtResource("ext_331")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.1, 11.69, 5.2)
 
-[node name="S2TrainingPanelW4" parent="Props" unique_id=389462596 instance=ExtResource("ext_330")]
+[node name="S2TrainingPanelW4" parent="Props" unique_id=389462596 instance=ExtResource("ext_331")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.1, 11.69, 10.4)
 
-[node name="S2TrainingPanelE0" parent="Props" unique_id=389461998 instance=ExtResource("ext_330")]
+[node name="S2TrainingPanelE0" parent="Props" unique_id=389461998 instance=ExtResource("ext_331")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 19.1, 11.69, -10.4)
 
-[node name="S2TrainingPanelE1" parent="Props" unique_id=389461999 instance=ExtResource("ext_330")]
+[node name="S2TrainingPanelE1" parent="Props" unique_id=389461999 instance=ExtResource("ext_331")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 19.1, 11.69, -5.2)
 
-[node name="S2TrainingPanelE2" parent="Props" unique_id=389462000 instance=ExtResource("ext_330")]
+[node name="S2TrainingPanelE2" parent="Props" unique_id=389462000 instance=ExtResource("ext_331")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 19.1, 11.69, 0)
 
-[node name="S2TrainingPanelE3" parent="Props" unique_id=389462001 instance=ExtResource("ext_330")]
+[node name="S2TrainingPanelE3" parent="Props" unique_id=389462001 instance=ExtResource("ext_331")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 19.1, 11.69, 5.2)
 
-[node name="S2TrainingPanelE4" parent="Props" unique_id=389462002 instance=ExtResource("ext_330")]
+[node name="S2TrainingPanelE4" parent="Props" unique_id=389462002 instance=ExtResource("ext_331")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 19.1, 11.69, 10.4)
 
 [node name="S1HallClimbingWall" parent="Props" unique_id=2102305986 instance=ExtResource("ext_138")]
@@ -10093,7 +10097,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9
 [node name="RingStripesBetween" parent="Props" unique_id=1264685996 instance=ExtResource("ext_295")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.4, 0, -9.97)
 
-[node name="RingMotto" parent="Props" unique_id=1034642187 instance=ExtResource("ext_347")]
+[node name="RingMotto" parent="Props" unique_id=1034642187 instance=ExtResource("ext_348")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.76, 2.86, -5.106)
 text = "PROTECT YOURSELF AT ALL TIMES"
 height = 0.36
@@ -10102,7 +10106,7 @@ material = "#f1ece0 r0.7"
 font = "round"
 spacing = 0.03
 
-[node name="RingMottoWest" parent="Props" unique_id=463299182 instance=ExtResource("ext_347")]
+[node name="RingMottoWest" parent="Props" unique_id=463299182 instance=ExtResource("ext_348")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.894, 2.86, -11.9)
 text = "3 ON  1 OFF"
 height = 0.36

@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 81dd5c0323f9d2c6997186412e6a5786 as cce26bf599043dce84e80256ee3b6748
+; built from f9dfb462277e42ad9e16e1defb14d1e5 as e11828d2168e3ba161c22633e745e914
 
 [ext_resource type="Material" path="res://art/materials/arcade_carpet.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/arcade_ceiling.tres" id="ext_2"]
@@ -57,7 +57,8 @@
 [ext_resource type="PackedScene" path="res://game/props/generated/prize_wall.tscn" id="ext_54"]
 [ext_resource type="PackedScene" path="res://game/props/generated/round_table.tscn" id="ext_55"]
 [ext_resource type="PackedScene" path="res://game/props/generated/workbench.tscn" id="ext_56"]
-[ext_resource type="PackedScene" path="res://game/props/steel_shelves.tscn" id="ext_57"]
+[ext_resource type="PackedScene" path="res://game/props/generated/workshop_high_iron.tscn" id="ext_57"]
+[ext_resource type="PackedScene" path="res://game/props/steel_shelves.tscn" id="ext_58"]
 
 [sub_resource type="BoxMesh" id="box_1"]
 lightmap_size_hint = Vector2i(301, 170)
@@ -2128,10 +2129,10 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6, 0
 [node name="WorkStool" parent="Props" unique_id=1263625692 instance=ExtResource("ext_31")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -6.5)
 
-[node name="WorkShelves_1_1" parent="Props" unique_id=413794949 instance=ExtResource("ext_57")]
+[node name="WorkShelves_1_1" parent="Props" unique_id=413794949 instance=ExtResource("ext_58")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.5, 0, -5.4)
 
-[node name="WorkShelves_2_1" parent="Props" unique_id=413796038 instance=ExtResource("ext_57")]
+[node name="WorkShelves_2_1" parent="Props" unique_id=413796038 instance=ExtResource("ext_58")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.8, 0, -5.4)
 
 [node name="WorkCovered_1_1" parent="Props" unique_id=1889989299 instance=ExtResource("ext_35")]
@@ -2375,6 +2376,9 @@ fixed = true
 
 [node name="MemoControllers" parent="Props" unique_id=1110506285 instance=ExtResource("ext_37")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.37, 0, -10.2)
+
+[node name="WorkshopHighIron" parent="Props" unique_id=1803065469 instance=ExtResource("ext_57")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7, 0, -9.6)
 
 [node name="MemoRepairs" parent="Props" unique_id=31816428 instance=ExtResource("ext_45")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.5, 0, -5.38)

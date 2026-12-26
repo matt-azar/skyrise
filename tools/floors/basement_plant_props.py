@@ -288,6 +288,11 @@ for kind, boxes in {
     "works": [], "sign": [], "gauge_wall": [], "organ": [], "whistle": [], "listening_pipe": [], "tubes": [], "phone": [], "recorder": [], "punch_clock": [], "coal_heap": [], "shovels": [], "chess": [], "coffee": [],
     "unknown": [], "oil_can": [], "cards": [], "autostart": [], "poster": []}.items():
     P1["plant_" + kind] = prop(boxes, script=SCRIPT + kind)
+# Added after the light was baked, so they stay out of the bake.
+P1["plant_safety_valve"] = prop([hit(.44, 1.3, .3, 0, 0, 0)], script=SCRIPT + "safety_valve") | {"moves": True}
+P1["plant_coal_bucket"] = prop([hit(.7, 1.8, .34, 0, 0, -.03)], script=SCRIPT + "coal_bucket") | {"moves": True}
+P1["plant_stoker"] = prop([], script=SCRIPT + "stoker") | {"moves": True}
+P1["plant_ice_lane"] = prop([], script=SCRIPT + "ice_lane") | {"moves": True}
 P1["plant_tap"] = {"boxes": [], "script": "res://game/props/tap.gd"}
 P1["plant_old_chair"] = P1["plant_chair"] | {"boxes": [{**q, "material": "#2d2119 r0.9"} if q["material"] == WOOD else q for q in P1["plant_chair"]["boxes"]]}
 

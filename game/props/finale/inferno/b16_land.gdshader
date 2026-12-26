@@ -19,6 +19,8 @@ uniform float second_roughness : hint_range(0.0, 1.0) = 0.9;
 uniform float shine = 0.0;
 uniform float beds = 0.0; // How much a cliff shows its beds from far off.
 
+uniform float foot = 0.0; // How much lighter the cliff is round the landing.
+
 uniform bool loose = false; // The last stone moves, and its grain with it.
 uniform vec3 hung = vec3(0.0); // Where it was carved.
 
@@ -75,24 +77,29 @@ void fragment() {
 		block.y += 0.5 * mod(floor(block.x), 2.0) + 0.13 * floor(block.x);
 		vec2 gap = min(fract(block), 1.0 - fract(block)) * vec2(0.95, 1.7) + 0.035 * (f_cloud(place.xz * 5.0) - 0.5);
 		float joint = smoothstep(0.045, 0.015, min(gap.x, gap.y)) * (1.0 - sand);
-		color *= (1.0 - 0.8 * joint) * mix(0.72, 1.18, f_hash(floor(block) + 0.5));
-		bent.xz += (f_hash(floor(block) + 7.5) - 0.5) * 0.22;
+		color *= (1.0 - 0.8 * joint) * mix(1.0, mix(0.72, 1.18, f_hash(floor(block) + 0.5)), 1.0 - sand);
+		bent.xz += (f_hash(floor(block) + 7.5) - 0.5) * 0.22 * (1.0 - sand);
 	}
 	if (beds > 0.0) {
 		float round_ = atan(place.x, place.z - MIDDLE) * 48.0;
 		float lift = place.y - base;
 		// Beds of uneven thickness, thrown a little here and there where the rock has cracked.
-		float slip = floor(round_ * 0.09 + f_cloud(vec2(round_ * 0.05, lift * 0.03)) * 2.0);
-		float at_ = lift + f_cloud(vec2(round_ * 0.03, lift * 0.02)) * 7.0 + f_hash(vec2(slip, 4.0)) * 2.4;
+		// Near a crack they bend, so that no layer ends at a straight line.
+		float crack = round_ * 0.09 + f_cloud(vec2(round_ * 0.05, lift * 0.03)) * 2.0;
+		float turn = smoothstep(0.7, 1.0, fract(crack));
+		float slip = floor(crack);
+		float thrown = mix(f_hash(vec2(slip, 4.0)), f_hash(vec2(slip + 1.0, 4.0)), turn);
+		float at_ = lift + f_cloud(vec2(round_ * 0.03, lift * 0.02)) * 7.0 + thrown * 2.4;
 		float thick = f_cloud(vec2(at_ * 0.33, 3.0)) * 0.55 + f_cloud(vec2(at_ * 1.15, 11.0 + round_ * 0.012)) * 0.45;
 		float seam = smoothstep(0.35, 0.65, f_cloud(vec2(round_ * 0.06, at_ * 0.21))) * smoothstep(0.10, 0.0, abs(fract(at_ * 0.21 + 0.3 * f_cloud(vec2(at_ * 0.1, 5.0))) - 0.5));
-		float broken = f_cloud(vec2(round_ * 0.8 + slip * 3.0, lift * 0.45)) * 0.6 + f_cloud(vec2(round_ * 2.6, lift * 1.6)) * 0.4;
+		float broken = f_cloud(vec2(round_ * 0.8 + (slip + turn) * 3.0, lift * 0.45)) * 0.6 + f_cloud(vec2(round_ * 2.6, lift * 1.6)) * 0.4;
 		float steep = smoothstep(0.75, 0.35, abs(n.y)) * beds;
 		color *= mix(1.0, (0.42 + 1.05 * smoothstep(0.25, 0.75, thick)) * (0.50 + 1.0 * broken) * (1.0 - 0.65 * seam), steep);
 		bent.y += ((thick - 0.5) * 1.0 - seam * 0.8) * steep;
 		bent.xz += (broken - 0.5) * 0.9 * steep;
 	}
 	bent = normalize(bent);
+	color *= 1.0 + foot * smoothstep(1.0, 0.55, length((place - vec3(-6.0, base - 128.0, -70.0)) / vec3(12.0, 29.0, 14.0)));
 	vec3 light = finale_light(place, bent, COLOR.r, loose ? vec2(0.9, 0.0) : COLOR.gb, 0.1);
 	vec4 fire = fire_light(place, bent, TIME);
 	light += fire.rgb * mix(0.35, 1.0, COLOR.r);
@@ -106,7 +113,7 @@ void fragment() {
 	light += BLOOD * 0.28 * exp(-to_water * 0.75) * smoothstep(2.5, -0.5, y) * (0.12 + 0.88 * smoothstep(-26.0, -3.0, y)) * COLOR.r * (0.6 + 0.4 * f_cloud(place.xz * 0.7 + TIME * 0.4));
 	vec3 view = normalize(CAMERA_POSITION_WORLD - place);
 	vec3 way = normalize(finale_key_a.xyz - place);
-	float glint = pow(max(dot(bent, normalize(view + way)), 0.0), 40.0) * (shine * (1.0 - sand) + wet * 0.5) * COLOR.g * exp(-far * 0.05);
+	float glint = min(pow(max(dot(bent, normalize(view + way)), 0.0), 40.0), 0.3) * (shine * (1.0 - sand) + wet * 0.5) * COLOR.g * exp(-far * 0.05);
 	ALBEDO = color * (1.0 - 0.75 * min(fire.w, 1.0));
 	NORMAL = normalize((VIEW_MATRIX * vec4(bent, 0.0)).xyz);
 	ROUGHNESS = mix(mix(roughness, second_roughness, sand), 0.35, wet);

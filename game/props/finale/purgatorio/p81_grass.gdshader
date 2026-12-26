@@ -2,6 +2,7 @@ shader_type spatial;
 // Thin dry grass on the bare terrace, bent by the wind from the sea. UV.x is a tone, UV.y the height.
 render_mode cull_disabled;
 #include "res://game/finale/finale_light.gdshaderinc"
+#include "res://game/finale/finale_detail.gdshaderinc"
 
 uniform float sunlit = 0.0;
 
@@ -11,7 +12,14 @@ void vertex() {
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	float gust = 0.5 + 0.5 * sin(at.x * 0.7 - at.z * 0.4 + TIME * 1.6) + 0.3 * sin(at.z * 2.3 + TIME * 4.1);
 	vec3 blow = vec3(-0.05, -0.012, 0.028) * gust * UV.y * UV.y;
-	VERTEX += inverse(mat3(MODEL_MATRIX)) * blow;
+	// The tufts are only turned and scaled, so this is what the inverse would give.
+	VERTEX += (blow * mat3(MODEL_MATRIX)) / dot(MODEL_MATRIX[1].xyz, MODEL_MATRIX[1].xyz);
+	if (finale_detail < 0.25) {
+		// On Low one tuft after another shrinks away with the distance.
+		vec3 root = MODEL_MATRIX[3].xyz;
+		float each = fract(sin(dot(root.xz, vec2(12.99, 78.23))) * 43758.55);
+		VERTEX *= clamp((mix(7.0, 17.0, each) - distance(CAMERA_POSITION_WORLD, root)) / 3.0, 0.0, 1.0);
+	}
 }
 
 void fragment() {

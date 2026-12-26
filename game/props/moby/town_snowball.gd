@@ -25,6 +25,7 @@ static func hold(player: Player, count := 3) -> void:
 		held.add_child(one)
 	held.pose = Transform3D(Basis.IDENTITY, Vector3(0.2, -0.24, -0.45))
 	held.verb = "Throw"
+	held.own_throw = true
 	held.data = {"left": count}
 	held.on_use = func(by: Player) -> void:
 		launch(by)

@@ -230,6 +230,29 @@ def shelter():
          model("handsaw_wood",.45,.17,.055,turn=[0,90,0]),model("cross_pein_hammer",-.45,.1,.055,scale=1.2),model("cross_pein_hammer",-.2,.1,.055,scale=.95)],merge=True)
     P["vault_paper_stack"]=prop([*[b(.23,.006+.012*(i%3),.3,.02*((i*7)%3-1),sum(.006+.012*(j%3) for j in range(i)),.0,["#e9dfc4 r0.9","#dccfae r0.9","#efe6cf r0.9"][i%3],turn=[0,((i*37)%17)-8,0]) for i in range(9)]],merge=True)
     P["vault_mirror_shelf"]=prop([b(.5,.7,.02,0,.3,.01,"#b8c4c2 r0.05 m0.8"),b(.54,.03,.14,0,.22,.07,"chrome")],merge=True)
+    # Half a tennis table on its own legs, with the other half folded up behind it.
+    green,line,leg="#1f4a3a r0.45","#e6e4d8 r0.5","#30352f r0.45 m0.5"
+    P["vault_table_tennis"]=prop([b(1.525,.022,1.37,0,.738,.805,green,solid=True),*[b(.02,.0024,1.37,k*.7525,.7588,.805,line) for k in (-1,1)],b(1.485,.0024,.02,0,.7588,1.48,line),
+        *[b(.03,.05,1.3,k*.72,.688,.805,leg) for k in (-1,0,1)],*[b(1.47,.05,.03,0,.688,z,leg) for z in (.16,1.45)],
+        *[tube([[k*.62,.7,1.3],[k*.62,.05,1.36]],.016,leg) for k in (-1,1)],*[tube([[k*.62,.7,.3],[k*.62,.05,.24]],.016,leg) for k in (-1,1)],*[tube([[-.62,.2,z],[.62,.2,z]],.011,leg) for z in (.255,1.345)],
+        *[tube([[k*.62,.62,1.3],[k*.62,.62,.32]],.009,leg) for k in (-1,1)],*[cyl(.06,.022,k*.62-.011,.03,z,"#1a1b1a r0.7",turn=[0,0,90]) for k in (-1,1) for z in (.24,1.36)],hit(1.3,.7,.05,0,0,1.33),hit(1.3,.7,.05,0,0,.27),
+        b(1.525,1.37,.022,0,.765,.108,green,solid=True),*[b(.02,1.37,.0024,k*.7525,.765,.1204,line) for k in (-1,1)],b(1.485,.02,.0024,0,2.115,.1204,line),b(.003,1.33,.002,0,.77,.1202,line),
+        *[b(.03,2.1,.03,k*.6,.03,.078,leg) for k in (-1,1)],*[tube([[k*.6,1.7,.09],[k*.6,1.72,.0]],.012,leg) for k in (-1,1)],*[cyl(.03,.12,k*.66-.06,.735,.112,"#8b938a r0.35 m0.7",turn=[0,0,90]) for k in (-1,1)],
+        b(1.0,.15,.018,0,2.15,.11,line,r=.004),b(1.03,.18,.012,0,2.135,.104,leg)],script=S+"table_tennis",merge=True,moves=True)
+    # A board with chutes bent from ration tins, and jam jars to catch the marbles.
+    ply,frame="maple","#7a5a38 r0.75"
+    jar=lambda x:[lathe([[0,0],[.046,0],[.052,.008],[.052,.088],[.044,.098],[.044,.114],[.041,.114],[.041,.097],[.049,.086],[.049,.01],[0,.006]],x,.502,.085,"glass",18),
+        lathe([[.044,.1],[.047,.1],[.047,.106],[.044,.106]],x,.502,.085,"#b9bdb2 r0.35 m0.7",18)]
+    P["vault_marble_run"]=prop([b(1.7,1.56,.018,0,.46,.012,ply),*[b(.045,1.62,.05,k*.845,.43,.025,frame) for k in (-1,1)],b(1.735,.045,.05,0,2.03,.025,frame),b(1.735,.03,.15,0,.47,.075,frame),b(1.735,.036,.02,0,.469,.155,frame),
+        *[b(.05,.47,.05,k*.8,0,.03,frame) for k in (-1,1)],hit(1.74,1.62,.12,0,.43,.06),hit(1.74,.43,.05,0,0,.03),*[q for x in (-.6,-.3,0,.3,.6) for q in jar(x)],
+        # A patch of paint behind each jar, in the color of its marble.
+        *[b(.17,.2,.0016,x,.5,.0218,m,turn=[0,0,a]) for x,m,a in ((-.6,"#5d86ae r0.8",1),(-.3,"#b5655c r0.8",-2),(0,"#dcb765 r0.8",1),(.3,"#6f9c7c r0.8",2),(.6,"#927aa6 r0.8",-1))],
+        # A shaded lamp on an arm over the board. Its light is the script's.
+        tube([[0,2.07,.03],[0,2.2,.05],[0,2.23,.2],[0,2.2,.32]],.009,"#30352f r0.45 m0.5"),lathe([[.09,0],[.095,0],[.06,.05],[.025,.075],[0,.078],[0,.07],[.055,.045]],0,2.11,.34,"#1f4a3a r0.4",24,turn=[12,0,0]),
+        # The tin the marbles start from.
+        lathe([[.018,0],[.02,0],[.045,.05],[.045,.12],[.043,.12],[.043,.051],[.018,.004]],-.5,1.88,.085,"#6d7350 r0.5 m0.3",20),lathe([[.0445,.09],[.047,.093],[.0445,.096]],-.5,1.88,.085,"#a9aea2 r0.35 m0.7",20),*[sph(.028,.028,.028,-.5+x,1.98,.085+z,m,12) for x,z,m in ((-.018,.01,"#2f6fae r0.08 m0.1"),(.016,.014,"#b8322a r0.08 m0.1"),(0,-.02,"#e0a92a r0.08 m0.1"))],
+        b(.02,.05,.06,-.5,1.93,.03,"#a9aea2 r0.35 m0.7"),
+        b(.36,.17,.002,.585,1.83,.0225,"#e9e2cc r0.85",turn=[0,0,-1.5]),*[cyl(.012,.006,.585+k*.165,1.99,.0235,"#c23a2c r0.4",turn=[90,0,0]) for k in (-1,1)]],script=S+"marble_run",merge=True,moves=True)
     return P
 
 def write():

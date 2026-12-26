@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from c3c34bfbc4bb84d61a93b0ff278c5868 as a7ab224e3fdee5ee91f8d42ac968d65e
+; built from cd49bb39e7d9e2d9d64a5721111c402f as 501d0dccb5d233e08d85a8f0ea572999
 
 [ext_resource type="PackedScene" path="res://game/props/generated/b12_feast.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/b12_feeding.tscn" id="ext_2"]
@@ -41,6 +41,7 @@ transform = Transform3D(0.9063077, 0, -0.42261845, 0, 1, 0, 0.42261845, 0, 0.906
 canto = 6
 stone = "#8a8478"
 ink = "#fff4dc"
+key_a = 0.35
 
 [node name="Lights" type="Node3D" parent="." unique_id=1248269165]
 

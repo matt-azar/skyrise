@@ -13,6 +13,7 @@ const GLOW := preload("res://game/props/finale/purgatorio/purgatorio_glow.gdshad
 const SHADE := preload("res://game/props/finale/purgatorio/p80_shade.gdshader")
 const FRIEZE := "res://art/models/finale_rock/p80_frieze.glb"
 const PANELS := "res://art/models/finale_rock/p80_floor.glb"
+const SEEN_BELOW: Array[String] = ["stone_0", "stone_1"] ## The parts of the wall of which something shows from the beach or from Peter's gate.
 const PICTURE := "res://art/textures/finale_p80/%s.webp"
 const MARBLE := "res://art/textures/hotel_marble_cream/color.jpg"
 const HIGH := 12.0
@@ -46,6 +47,7 @@ var _solids: Array[CollisionShape3D] = []
 var _burden: Node3D # On the camera.
 var _rise: Tween # Of the stone, onto the back.
 var _relief: Array[ShaderMaterial] = []
+var _above: Array[MeshInstance3D] = [] # The parts of the wall that only show from the crack and the terrace.
 var _floor: Array[ShaderMaterial] = []
 var _place_glow: ShaderMaterial
 var _place_lamp: OmniLight3D
@@ -178,9 +180,28 @@ func _raise_frieze() -> void:
 		piece.visibility_range_end = 0.0
 		piece.material_override = kinds[String(node.name).get_slice("_", 0)]
 		piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if String(node.name) not in SEEN_BELOW:
+			_above.append(piece)
 	scene.free()
 	for s: float in range(3, 46, 2):
 		_block(Vector3(0.7, 4.0, 2.1), on(s, -0.2, 2.0), turn(s) - PI / 2.0)
+
+
+## Whether an eye at a place is on the beach, the path or before the gate, where the edge of the terrace and the
+## rock round the gate hide all of the wall but its south end. Rays from everywhere one can stand there have
+## shown it. The first glimpses are from the sea 1.5 m farther east, in a jump, and from within the crack.
+static func is_below(eye: Vector3) -> bool:
+	return eye.z > 1.8 and eye.x < 10.0 and eye.y < HIGH - 0.7
+
+
+func _process(_delta: float) -> void:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return
+	var shown := not is_below(to_local(camera.global_position))
+	if _above[0].visible != shown:
+		for piece: MeshInstance3D in _above:
+			piece.visible = shown
 
 
 func _lay_floor() -> void:
@@ -302,6 +323,7 @@ func _block(size: Vector3, at: Vector3, yaw: float) -> void:
 func take(who: Player, which: int) -> void:
 	if carrying or is_set or who.frozen:
 		return
+	Hands.of(who).put_down() # It takes both arms, and Q sets down only one thing.
 	carrying = true
 	_held = which
 	sound("finale_p80_lift", _stones[which].position, -2.0)

@@ -117,6 +117,7 @@
     {"id": "memo_frame", "kind": "memo_frame", "at": [-0.1, -9.02], "y": 1.25, "yaw": -90},
     {"id": "memo_clipping", "kind": "document", "at": [-0.118, -9.02], "y": 1.55, "yaw": -90, "set": {"text": "arcade_decor/clipping", "standing": true, "fixed": true}},
     {"id": "memo_controllers", "kind": "memo_controllers", "at": [-0.37, -10.2], "yaw": -90},
+    {"id": "workshop_high_iron", "kind": "workshop_high_iron", "at": [5.7, -9.6]},
     {"id": "memo_repairs", "kind": "memo_repairs", "at": [2.5, -5.38], "yaw": 180}
   ],
   "lights": [

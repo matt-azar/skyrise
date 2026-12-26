@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 634dc94b108ca64dca0d82c6a8d4a101 as 7ecf08edcce6cc8e74564bdb61a933de
+; built from 2f03876f2d772113634bfa2d186507e2 as e7d551d8347af6604d6dde6a8b2874e2
 
 [ext_resource type="Material" path="res://art/materials/basement_floor.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/basement_rock.tres" id="ext_2"]
@@ -105,63 +105,65 @@
 [ext_resource type="PackedScene" path="res://game/props/generated/vault_locker.tscn" id="ext_102"]
 [ext_resource type="PackedScene" path="res://game/props/generated/vault_locker_row.tscn" id="ext_103"]
 [ext_resource type="PackedScene" path="res://game/props/generated/vault_long_bench.tscn" id="ext_104"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_medicine.tscn" id="ext_105"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_mess_bench.tscn" id="ext_106"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_mess_table.tscn" id="ext_107"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_mirror_shelf.tscn" id="ext_108"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_money_bags.tscn" id="ext_109"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_night_chute.tscn" id="ext_110"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_outside.tscn" id="ext_111"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_pans.tscn" id="ext_112"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_paper_stack.tscn" id="ext_113"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_periscope.tscn" id="ext_114"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_phone.tscn" id="ext_115"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_picture.tscn" id="ext_116"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_pilaster.tscn" id="ext_117"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_pipes.tscn" id="ext_118"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_plank_shelf.tscn" id="ext_119"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_plot.tscn" id="ext_120"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_plot_map.tscn" id="ext_121"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_plot_pieces.tscn" id="ext_122"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_radio.tscn" id="ext_123"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_range.tscn" id="ext_124"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_ration_rack.tscn" id="ext_125"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_rock_wall.tscn" id="ext_126"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_rubble.tscn" id="ext_127"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_school_desk.tscn" id="ext_128"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_sconce.tscn" id="ext_129"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_screen.tscn" id="ext_130"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_seal.tscn" id="ext_131"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_shaft.tscn" id="ext_132"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_shoe_bin.tscn" id="ext_133"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_shower.tscn" id="ext_134"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_shower_stall.tscn" id="ext_135"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_sink.tscn" id="ext_136"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_steel_desk.tscn" id="ext_137"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_steel_ribs.tscn" id="ext_138"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_stethoscope.tscn" id="ext_139"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_stool.tscn" id="ext_140"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_stove.tscn" id="ext_141"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_strong_shelf.tscn" id="ext_142"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_suits.tscn" id="ext_143"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_tank.tscn" id="ext_144"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_teller.tscn" id="ext_145"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_teller_desk.tscn" id="ext_146"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_teller_gate.tscn" id="ext_147"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_ticker.tscn" id="ext_148"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_tools.tscn" id="ext_149"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_toys.tscn" id="ext_150"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_trolley.tscn" id="ext_151"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_tube.tscn" id="ext_152"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_two_dollars.tscn" id="ext_153"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_vent.tscn" id="ext_154"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_view_table.tscn" id="ext_155"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_washline.tscn" id="ext_156"]
-[ext_resource type="PackedScene" path="res://game/props/generated/vault_way.tscn" id="ext_157"]
-[ext_resource type="PackedScene" path="res://game/props/generated/waste_bin.tscn" id="ext_158"]
-[ext_resource type="PackedScene" path="res://game/props/generated/workbench.tscn" id="ext_159"]
-[ext_resource type="PackedScene" path="res://game/props/tall_plant.tscn" id="ext_160"]
-[ext_resource type="PackedScene" path="res://game/props/wall_clock.tscn" id="ext_161"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_marble_run.tscn" id="ext_105"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_medicine.tscn" id="ext_106"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_mess_bench.tscn" id="ext_107"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_mess_table.tscn" id="ext_108"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_mirror_shelf.tscn" id="ext_109"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_money_bags.tscn" id="ext_110"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_night_chute.tscn" id="ext_111"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_outside.tscn" id="ext_112"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_pans.tscn" id="ext_113"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_paper_stack.tscn" id="ext_114"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_periscope.tscn" id="ext_115"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_phone.tscn" id="ext_116"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_picture.tscn" id="ext_117"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_pilaster.tscn" id="ext_118"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_pipes.tscn" id="ext_119"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_plank_shelf.tscn" id="ext_120"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_plot.tscn" id="ext_121"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_plot_map.tscn" id="ext_122"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_plot_pieces.tscn" id="ext_123"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_radio.tscn" id="ext_124"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_range.tscn" id="ext_125"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_ration_rack.tscn" id="ext_126"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_rock_wall.tscn" id="ext_127"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_rubble.tscn" id="ext_128"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_school_desk.tscn" id="ext_129"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_sconce.tscn" id="ext_130"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_screen.tscn" id="ext_131"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_seal.tscn" id="ext_132"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_shaft.tscn" id="ext_133"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_shoe_bin.tscn" id="ext_134"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_shower.tscn" id="ext_135"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_shower_stall.tscn" id="ext_136"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_sink.tscn" id="ext_137"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_steel_desk.tscn" id="ext_138"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_steel_ribs.tscn" id="ext_139"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_stethoscope.tscn" id="ext_140"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_stool.tscn" id="ext_141"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_stove.tscn" id="ext_142"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_strong_shelf.tscn" id="ext_143"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_suits.tscn" id="ext_144"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_table_tennis.tscn" id="ext_145"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_tank.tscn" id="ext_146"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_teller.tscn" id="ext_147"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_teller_desk.tscn" id="ext_148"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_teller_gate.tscn" id="ext_149"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_ticker.tscn" id="ext_150"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_tools.tscn" id="ext_151"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_toys.tscn" id="ext_152"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_trolley.tscn" id="ext_153"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_tube.tscn" id="ext_154"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_two_dollars.tscn" id="ext_155"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_vent.tscn" id="ext_156"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_view_table.tscn" id="ext_157"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_washline.tscn" id="ext_158"]
+[ext_resource type="PackedScene" path="res://game/props/generated/vault_way.tscn" id="ext_159"]
+[ext_resource type="PackedScene" path="res://game/props/generated/waste_bin.tscn" id="ext_160"]
+[ext_resource type="PackedScene" path="res://game/props/generated/workbench.tscn" id="ext_161"]
+[ext_resource type="PackedScene" path="res://game/props/tall_plant.tscn" id="ext_162"]
+[ext_resource type="PackedScene" path="res://game/props/wall_clock.tscn" id="ext_163"]
 
 [sub_resource type="BoxMesh" id="box_1"]
 lightmap_size_hint = Vector2i(291, 170)
@@ -4363,46 +4365,46 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -24.
 [node name="BooksDesk5" parent="Props" unique_id=1662372930 instance=ExtResource("ext_91")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -21.4, 0, -3)
 
-[node name="BooksStool4" parent="Props" unique_id=1775897675 instance=ExtResource("ext_140")]
+[node name="BooksStool4" parent="Props" unique_id=1775897675 instance=ExtResource("ext_141")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.5, 0, -3.75)
 
-[node name="BooksStool5" parent="Props" unique_id=1775897676 instance=ExtResource("ext_140")]
+[node name="BooksStool5" parent="Props" unique_id=1775897676 instance=ExtResource("ext_141")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.4, 0, -3.75)
 
-[node name="BooksCounter_1_1" parent="Props" unique_id=369075654 instance=ExtResource("ext_146")]
+[node name="BooksCounter_1_1" parent="Props" unique_id=369075654 instance=ExtResource("ext_148")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -27.95, 0, 0.8)
 
-[node name="BooksCounter_2_1" parent="Props" unique_id=369076743 instance=ExtResource("ext_146")]
+[node name="BooksCounter_2_1" parent="Props" unique_id=369076743 instance=ExtResource("ext_148")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -26, 0, 0.8)
 
-[node name="BooksPaper0" parent="Props" unique_id=1635984238 instance=ExtResource("ext_113")]
+[node name="BooksPaper0" parent="Props" unique_id=1635984238 instance=ExtResource("ext_114")]
 transform = Transform3D(0.9848077, 0, 0.17364818, 0, 1, 0, -0.17364818, 0, 0.9848077, -28.4, 0.97, 0.8)
 
-[node name="BooksPaper1" parent="Props" unique_id=1635984239 instance=ExtResource("ext_113")]
+[node name="BooksPaper1" parent="Props" unique_id=1635984239 instance=ExtResource("ext_114")]
 transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, -27.5, 0.97, 0.75)
 
-[node name="BooksPaper2" parent="Props" unique_id=1635984240 instance=ExtResource("ext_113")]
+[node name="BooksPaper2" parent="Props" unique_id=1635984240 instance=ExtResource("ext_114")]
 transform = Transform3D(-0.9848077, 0, 0.1736483, 0, 1, 0, -0.1736483, 0, -0.9848077, -26, 0.97, 0.85)
 
-[node name="BooksPaper3" parent="Props" unique_id=1635984241 instance=ExtResource("ext_113")]
+[node name="BooksPaper3" parent="Props" unique_id=1635984241 instance=ExtResource("ext_114")]
 transform = Transform3D(-0.08715577, 0, 0.9961947, 0, 1, 0, -0.9961947, 0, -0.08715577, -25.5, 0.97, 0.8)
 
-[node name="BooksPaper4" parent="Props" unique_id=1635984242 instance=ExtResource("ext_113")]
+[node name="BooksPaper4" parent="Props" unique_id=1635984242 instance=ExtResource("ext_114")]
 transform = Transform3D(0.9961947, 0, 0.08715574, 0, 1, 0, -0.08715574, 0, 0.9961947, -20.9, 0.97, 0.85)
 
-[node name="BooksPaper5" parent="Props" unique_id=1635984243 instance=ExtResource("ext_113")]
+[node name="BooksPaper5" parent="Props" unique_id=1635984243 instance=ExtResource("ext_114")]
 transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -27.6, 0, -1.9)
 
-[node name="BooksPaper6" parent="Props" unique_id=1635984244 instance=ExtResource("ext_113")]
+[node name="BooksPaper6" parent="Props" unique_id=1635984244 instance=ExtResource("ext_114")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.4, 0, -2.4)
 
-[node name="BooksPaper7" parent="Props" unique_id=1635984245 instance=ExtResource("ext_113")]
+[node name="BooksPaper7" parent="Props" unique_id=1635984245 instance=ExtResource("ext_114")]
 transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, -29.35, 0, -2.75)
 
 [node name="BooksRack" parent="Props" unique_id=1482528935 instance=ExtResource("ext_24")]
 transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, -19.6, 0, -0.4)
 
-[node name="BooksClock" parent="Props" unique_id=1661434002 instance=ExtResource("ext_161")]
+[node name="BooksClock" parent="Props" unique_id=1661434002 instance=ExtResource("ext_163")]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -24.5, 3.15, -8.89)
 
 [node name="ManagerTable" parent="Props" unique_id=863979531 instance=ExtResource("ext_54")]
@@ -4417,7 +4419,7 @@ transform = Transform3D(0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.499
 [node name="ManagerTableLamp" parent="Props" unique_id=1926606197 instance=ExtResource("ext_21")]
 transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -10, 0.74, -2.6)
 
-[node name="ManagerStove" parent="Props" unique_id=863490900 instance=ExtResource("ext_141")]
+[node name="ManagerStove" parent="Props" unique_id=863490900 instance=ExtResource("ext_142")]
 transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, -18.4, 0, -7.9)
 prompt = "Open the stove"
 noise = "greenhouse_creak"
@@ -4425,10 +4427,10 @@ says = ["Ash, and the corner of a letter."]
 size = Vector3(0.7, 0.9, 0.7)
 at = Vector3(0, 0.45, 0)
 
-[node name="ManagerPalm" parent="Props" unique_id=1262467757 instance=ExtResource("ext_160")]
+[node name="ManagerPalm" parent="Props" unique_id=1262467757 instance=ExtResource("ext_162")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.75, 0, -8.25)
 
-[node name="ManagerPalmB" parent="Props" unique_id=859246735 instance=ExtResource("ext_160")]
+[node name="ManagerPalmB" parent="Props" unique_id=859246735 instance=ExtResource("ext_162")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.63, 0, -2.6)
 
 [node name="ManagerFiles" parent="Props" unique_id=847674806 instance=ExtResource("ext_27")]
@@ -4446,10 +4448,10 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.
 work = "venice"
 long = 1.1
 
-[node name="ManagerCabinet" parent="Props" unique_id=1943141529 instance=ExtResource("ext_146")]
+[node name="ManagerCabinet" parent="Props" unique_id=1943141529 instance=ExtResource("ext_148")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -16.4, 0, 0.85)
 
-[node name="ManagerPaper" parent="Props" unique_id=859250875 instance=ExtResource("ext_113")]
+[node name="ManagerPaper" parent="Props" unique_id=859250875 instance=ExtResource("ext_114")]
 transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, -16.8, 0.97, 0.8)
 
 [node name="GuardTable" parent="Props" unique_id=1066727939 instance=ExtResource("ext_54")]
@@ -4461,7 +4463,7 @@ transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.1736
 [node name="GuardChairB" parent="Props" unique_id=185244676 instance=ExtResource("ext_26")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -3.2, 0, 18)
 
-[node name="GuardLedgers" parent="Props" unique_id=442484097 instance=ExtResource("ext_113")]
+[node name="GuardLedgers" parent="Props" unique_id=442484097 instance=ExtResource("ext_114")]
 transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -4.1, 0.74, 18.1)
 
 [node name="GuardRug" parent="Props" unique_id=1302483273 instance=ExtResource("ext_30")]
@@ -4470,28 +4472,28 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 18.2)
 [node name="GuardCupboard" parent="Props" unique_id=55862923 instance=ExtResource("ext_22")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.7, 0, 20.6)
 
-[node name="CageShelfW" parent="Props" unique_id=273439617 instance=ExtResource("ext_142")]
+[node name="CageShelfW" parent="Props" unique_id=273439617 instance=ExtResource("ext_143")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -45.6, 0, 21.6)
 
-[node name="CageShelfE" parent="Props" unique_id=273439599 instance=ExtResource("ext_142")]
+[node name="CageShelfE" parent="Props" unique_id=273439599 instance=ExtResource("ext_143")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -37.5, 0, 22.4)
 
-[node name="CageBagsC" parent="Props" unique_id=1744908280 instance=ExtResource("ext_109")]
+[node name="CageBagsC" parent="Props" unique_id=1744908280 instance=ExtResource("ext_110")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.4, 0, 17)
 
 [node name="CageCrates" parent="Props" unique_id=1806481146 instance=ExtResource("ext_67")]
 transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, -45.2, 0, 16.8)
 
-[node name="CageStool" parent="Props" unique_id=1765760361 instance=ExtResource("ext_140")]
+[node name="CageStool" parent="Props" unique_id=1765760361 instance=ExtResource("ext_141")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -41.3, 0, 20.7)
 
-[node name="BoxesStoolA" parent="Props" unique_id=2024736795 instance=ExtResource("ext_140")]
+[node name="BoxesStoolA" parent="Props" unique_id=2024736795 instance=ExtResource("ext_141")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -42.3, 0, 10.4)
 
-[node name="BoxesStoolB" parent="Props" unique_id=2024736796 instance=ExtResource("ext_140")]
+[node name="BoxesStoolB" parent="Props" unique_id=2024736796 instance=ExtResource("ext_141")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -40.7, 0, 11.7)
 
-[node name="BoxesStoolC" parent="Props" unique_id=2024736797 instance=ExtResource("ext_140")]
+[node name="BoxesStoolC" parent="Props" unique_id=2024736797 instance=ExtResource("ext_141")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -41, 0, 3.1)
 
 [node name="FoyerBench" parent="Props" unique_id=1568376141 instance=ExtResource("ext_37")]
@@ -4503,16 +4505,16 @@ transform = Transform3D(-0.9848077, 0, 0.1736483, 0, 1, 0, -0.1736483, 0, -0.984
 [node name="RationFront_1_2" parent="Props" unique_id=2125362207 instance=ExtResource("ext_67")]
 transform = Transform3D(-0.9848077, 0, 0.1736483, 0, 1, 0, -0.1736483, 0, -0.9848077, -14.8, 0, -14.75)
 
-[node name="RationWall_1_1" parent="Props" unique_id=1511675813 instance=ExtResource("ext_125")]
+[node name="RationWall_1_1" parent="Props" unique_id=1511675813 instance=ExtResource("ext_126")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -10.45, 0, -20.4)
 
-[node name="RationWall_1_2" parent="Props" unique_id=1511675814 instance=ExtResource("ext_125")]
+[node name="RationWall_1_2" parent="Props" unique_id=1511675814 instance=ExtResource("ext_126")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -10.45, 0, -17.3)
 
 [node name="WaterCrates" parent="Props" unique_id=1816896013 instance=ExtResource("ext_67")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -26.8, 0, -28.2)
 
-[node name="AirPipes" parent="Props" unique_id=1302341637 instance=ExtResource("ext_118")]
+[node name="AirPipes" parent="Props" unique_id=1302341637 instance=ExtResource("ext_119")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.9, 0, -26)
 prompt = "Turn the valve"
 noise = "aquarium_valve"
@@ -4520,7 +4522,7 @@ says = ["Water moves along the pipe.", "The needle goes to 40 and drops back."]
 size = Vector3(1.4, 0.6, 0.4)
 at = Vector3(-0.2, 1.25, 0.2)
 
-[node name="AirPipesB" parent="Props" unique_id=27601127 instance=ExtResource("ext_118")]
+[node name="AirPipesB" parent="Props" unique_id=27601127 instance=ExtResource("ext_119")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 5.9, 0, -27)
 prompt = "Turn the valve"
 noise = "aquarium_valve"
@@ -4528,13 +4530,13 @@ says = ["The valve is already open."]
 size = Vector3(1.4, 0.6, 0.4)
 at = Vector3(-0.2, 1.25, 0.2)
 
-[node name="AirTank" parent="Props" unique_id=1536330898 instance=ExtResource("ext_144")]
+[node name="AirTank" parent="Props" unique_id=1536330898 instance=ExtResource("ext_146")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0, -29.2)
 
-[node name="AirTools" parent="Props" unique_id=1307300085 instance=ExtResource("ext_149")]
+[node name="AirTools" parent="Props" unique_id=1307300085 instance=ExtResource("ext_151")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.2, 1.1, -14.1)
 
-[node name="AirBench" parent="Props" unique_id=1285592740 instance=ExtResource("ext_159")]
+[node name="AirBench" parent="Props" unique_id=1285592740 instance=ExtResource("ext_161")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.2, 0, -14.7)
 
 [node name="AirDrums" parent="Props" unique_id=1288439727 instance=ExtResource("ext_79")]
@@ -4546,10 +4548,10 @@ transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9
 [node name="AirFiltersC" parent="Props" unique_id=1018472672 instance=ExtResource("ext_83")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, -28.6)
 
-[node name="PowerTank" parent="Props" unique_id=284015267 instance=ExtResource("ext_144")]
+[node name="PowerTank" parent="Props" unique_id=284015267 instance=ExtResource("ext_146")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -29.1)
 
-[node name="PowerPipes" parent="Props" unique_id=778115126 instance=ExtResource("ext_118")]
+[node name="PowerPipes" parent="Props" unique_id=778115126 instance=ExtResource("ext_119")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 15.9, 0, -18.5)
 prompt = "Turn the valve"
 noise = "aquarium_valve"
@@ -4557,7 +4559,7 @@ says = ["Fuel moves along the pipe.", "The valve turns a quarter of the way."]
 size = Vector3(1.4, 0.6, 0.4)
 at = Vector3(-0.2, 1.25, 0.2)
 
-[node name="PowerPipesB" parent="Props" unique_id=2055479096 instance=ExtResource("ext_118")]
+[node name="PowerPipesB" parent="Props" unique_id=2055479096 instance=ExtResource("ext_119")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.1, 0, -27)
 prompt = "Turn the valve"
 noise = "aquarium_valve"
@@ -4565,10 +4567,10 @@ says = ["The valve is stiff."]
 size = Vector3(1.4, 0.6, 0.4)
 at = Vector3(-0.2, 1.25, 0.2)
 
-[node name="PowerTools" parent="Props" unique_id=783073574 instance=ExtResource("ext_149")]
+[node name="PowerTools" parent="Props" unique_id=783073574 instance=ExtResource("ext_151")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 15.9, 1.35, -22.5)
 
-[node name="PowerRack" parent="Props" unique_id=283943030 instance=ExtResource("ext_125")]
+[node name="PowerRack" parent="Props" unique_id=283943030 instance=ExtResource("ext_126")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8.2, 0, -14.45)
 
 [node name="PowerCrates" parent="Props" unique_id=1556869143 instance=ExtResource("ext_67")]
@@ -4580,7 +4582,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2, 0, -29.2)
 [node name="PowerSeat" parent="Props" unique_id=283983266 instance=ExtResource("ext_84")]
 transform = Transform3D(-0.76604444, 0, 0.64278764, 0, 1, 0, -0.64278764, 0, -0.76604444, 9.2, 0, -20.6)
 
-[node name="AirlockSuits" parent="Props" unique_id=1547616293 instance=ExtResource("ext_143")]
+[node name="AirlockSuits" parent="Props" unique_id=1547616293 instance=ExtResource("ext_144")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 0, 8.1)
 prompt = "Feel a sleeve"
 noise = "rustle"
@@ -4588,13 +4590,13 @@ says = ["The rubber is stiff.", "The sleeve is damp.", "There are five suits. Th
 size = Vector3(3, 1.4, 0.4)
 at = Vector3(0, 1.1, 0.15)
 
-[node name="IntakeDeskB" parent="Props" unique_id=1442137709 instance=ExtResource("ext_137")]
+[node name="IntakeDeskB" parent="Props" unique_id=1442137709 instance=ExtResource("ext_138")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 16.4, 0, 1.6)
 
 [node name="IntakeChairB" parent="Props" unique_id=309679117 instance=ExtResource("ext_84")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.4, 0, 0.7)
 
-[node name="IntakePaper" parent="Props" unique_id=1456221596 instance=ExtResource("ext_113")]
+[node name="IntakePaper" parent="Props" unique_id=1456221596 instance=ExtResource("ext_114")]
 transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 16.8, 0.76, 1.55)
 
 [node name="IntakeLockers" parent="Props" unique_id=644165111 instance=ExtResource("ext_103")]
@@ -4609,10 +4611,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 4.9)
 [node name="IntakeBenchC_1_2" parent="Props" unique_id=1859684456 instance=ExtResource("ext_104")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 6.2)
 
-[node name="CommandDeskC" parent="Props" unique_id=273949937 instance=ExtResource("ext_137")]
+[node name="CommandDeskC" parent="Props" unique_id=273949937 instance=ExtResource("ext_138")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.2, 0, -1.65)
 
-[node name="CommandPaper" parent="Props" unique_id=288033823 instance=ExtResource("ext_113")]
+[node name="CommandPaper" parent="Props" unique_id=288033823 instance=ExtResource("ext_114")]
 transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, 8.7, 0.76, -3.9)
 
 [node name="CommandChairsB_1_1" parent="Props" unique_id=1476617699 instance=ExtResource("ext_84")]
@@ -4639,16 +4641,16 @@ says = ["Civil defense manuals, one to ten.", "A telephone book for 1961."]
 size = Vector3(1.2, 1.3, 0.36)
 at = Vector3(0, 0.65, 0)
 
-[node name="SickScreen" parent="Props" unique_id=291215154 instance=ExtResource("ext_130")]
+[node name="SickScreen" parent="Props" unique_id=291215154 instance=ExtResource("ext_131")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 29, 0, -8.6)
 
-[node name="SickTrolley" parent="Props" unique_id=747881949 instance=ExtResource("ext_151")]
+[node name="SickTrolley" parent="Props" unique_id=747881949 instance=ExtResource("ext_153")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.3, 0, -10.6)
 
-[node name="SickTrolleyB" parent="Props" unique_id=1057784255 instance=ExtResource("ext_151")]
+[node name="SickTrolleyB" parent="Props" unique_id=1057784255 instance=ExtResource("ext_153")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 25.4, 0, -6.9)
 
-[node name="SickStool" parent="Props" unique_id=1831540035 instance=ExtResource("ext_140")]
+[node name="SickStool" parent="Props" unique_id=1831540035 instance=ExtResource("ext_141")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 30.6, 0, -8.2)
 
 [node name="SickCots" parent="Props" unique_id=1226275659 instance=ExtResource("ext_62")]
@@ -4661,7 +4663,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 23.3
 [node name="SickBenches" parent="Props" unique_id=613504810 instance=ExtResource("ext_104")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 28.9, 0, -4.6)
 
-[node name="SickMirror" parent="Props" unique_id=63532813 instance=ExtResource("ext_108")]
+[node name="SickMirror" parent="Props" unique_id=63532813 instance=ExtResource("ext_109")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 25.4, 1.35, -1.3)
 
 [node name="ClassBenches" parent="Props" unique_id=1905543670 instance=ExtResource("ext_104")]
@@ -4670,13 +4672,13 @@ transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 44.9
 [node name="ClassLockers" parent="Props" unique_id=166431281 instance=ExtResource("ext_103")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 43.6, 0, -1.55)
 
-[node name="RecTableB" parent="Props" unique_id=317985868 instance=ExtResource("ext_107")]
+[node name="RecTableB" parent="Props" unique_id=317985868 instance=ExtResource("ext_108")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.2, 0, 19.6)
 
-[node name="RecBenchC" parent="Props" unique_id=1766197669 instance=ExtResource("ext_106")]
+[node name="RecBenchC" parent="Props" unique_id=1766197669 instance=ExtResource("ext_107")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.2, 0, 18.95)
 
-[node name="RecBenchD" parent="Props" unique_id=1766197670 instance=ExtResource("ext_106")]
+[node name="RecBenchD" parent="Props" unique_id=1766197670 instance=ExtResource("ext_107")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 16.2, 0, 20.2)
 
 [node name="RecRug" parent="Props" unique_id=1227174992 instance=ExtResource("ext_30")]
@@ -4688,22 +4690,22 @@ transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.3420
 [node name="RecChairsB" parent="Props" unique_id=1696149918 instance=ExtResource("ext_20")]
 transform = Transform3D(-0.34202012, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, -0.34202012, 9.2, 0, 16.3)
 
-[node name="WashMirror" parent="Props" unique_id=1295958870 instance=ExtResource("ext_108")]
+[node name="WashMirror" parent="Props" unique_id=1295958870 instance=ExtResource("ext_109")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 19.88, 1.35, 22.8)
 
-[node name="WashMirrorB" parent="Props" unique_id=1964453464 instance=ExtResource("ext_108")]
+[node name="WashMirrorB" parent="Props" unique_id=1964453464 instance=ExtResource("ext_109")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 19.88, 1.35, 23.8)
 
-[node name="CanteenRack_1_1" parent="Props" unique_id=754433863 instance=ExtResource("ext_125")]
+[node name="CanteenRack_1_1" parent="Props" unique_id=754433863 instance=ExtResource("ext_126")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 21.7, 0, 25.55)
 
-[node name="CanteenRack_2_1" parent="Props" unique_id=754434952 instance=ExtResource("ext_125")]
+[node name="CanteenRack_2_1" parent="Props" unique_id=754434952 instance=ExtResource("ext_126")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 24.800001, 0, 25.55)
 
-[node name="CanteenTrolley" parent="Props" unique_id=356995345 instance=ExtResource("ext_151")]
+[node name="CanteenTrolley" parent="Props" unique_id=356995345 instance=ExtResource("ext_153")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 34.8, 0, 21.9)
 
-[node name="CanteenToys" parent="Props" unique_id=71894549 instance=ExtResource("ext_150")]
+[node name="CanteenToys" parent="Props" unique_id=71894549 instance=ExtResource("ext_152")]
 transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, 33.6, 0, 25.2)
 prompt = "Wind the truck"
 noise = "penthouse_clock_wind"
@@ -4711,25 +4713,25 @@ says = ["The truck rolls under the table."]
 size = Vector3(1, 0.3, 0.4)
 at = Vector3(0, 0.1, 0.05)
 
-[node name="KitchenTable" parent="Props" unique_id=1621340790 instance=ExtResource("ext_107")]
+[node name="KitchenTable" parent="Props" unique_id=1621340790 instance=ExtResource("ext_108")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.2, 0, 22.3)
 
-[node name="KitchenBenches" parent="Props" unique_id=954914246 instance=ExtResource("ext_106")]
+[node name="KitchenBenches" parent="Props" unique_id=954914246 instance=ExtResource("ext_107")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.2, 0, 21.6)
 
-[node name="KitchenBenchesB" parent="Props" unique_id=1447399112 instance=ExtResource("ext_106")]
+[node name="KitchenBenchesB" parent="Props" unique_id=1447399112 instance=ExtResource("ext_107")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 41.2, 0, 23)
 
-[node name="KitchenTrolley" parent="Props" unique_id=1089291385 instance=ExtResource("ext_151")]
+[node name="KitchenTrolley" parent="Props" unique_id=1089291385 instance=ExtResource("ext_153")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 0, 20.6)
 
-[node name="KitchenPaper" parent="Props" unique_id=1616612134 instance=ExtResource("ext_113")]
+[node name="KitchenPaper" parent="Props" unique_id=1616612134 instance=ExtResource("ext_114")]
 transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.99026805, 42.9, 0.94, 14.55)
 
 [node name="SurfaceCrates" parent="Props" unique_id=1505072915 instance=ExtResource("ext_67")]
 transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, 7.15, 0, 23.2)
 
-[node name="SurfaceSuits" parent="Props" unique_id=1496355305 instance=ExtResource("ext_143")]
+[node name="SurfaceSuits" parent="Props" unique_id=1496355305 instance=ExtResource("ext_144")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.16, 0, 19)
 prompt = "Feel a sleeve"
 noise = "rustle"
@@ -4756,49 +4758,49 @@ leads_to = -7
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -30.1)
 leads_to = -7
 
-[node name="VestibuleSeal" parent="Props" unique_id=1552111456 instance=ExtResource("ext_131")]
+[node name="VestibuleSeal" parent="Props" unique_id=1552111456 instance=ExtResource("ext_132")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.6)
 
 [node name="VestibuleLight" parent="Props" unique_id=1819402963 instance=ExtResource("ext_50")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 7.6)
 
-[node name="VestibulePilaster0" parent="Props" unique_id=137178031 instance=ExtResource("ext_117")]
+[node name="VestibulePilaster0" parent="Props" unique_id=137178031 instance=ExtResource("ext_118")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, 1.4)
 
-[node name="VestibulePilaster1" parent="Props" unique_id=137178032 instance=ExtResource("ext_117")]
+[node name="VestibulePilaster1" parent="Props" unique_id=137178032 instance=ExtResource("ext_118")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, 1.4)
 
-[node name="VestibulePilaster2" parent="Props" unique_id=137178033 instance=ExtResource("ext_117")]
+[node name="VestibulePilaster2" parent="Props" unique_id=137178033 instance=ExtResource("ext_118")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, 1.4)
 
-[node name="VestibulePilaster3" parent="Props" unique_id=137178034 instance=ExtResource("ext_117")]
+[node name="VestibulePilaster3" parent="Props" unique_id=137178034 instance=ExtResource("ext_118")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9, 0, 1.4)
 
-[node name="VestibulePilaster4" parent="Props" unique_id=137178035 instance=ExtResource("ext_117")]
+[node name="VestibulePilaster4" parent="Props" unique_id=137178035 instance=ExtResource("ext_118")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7, 0, 13.9)
 
-[node name="VestibulePilaster5" parent="Props" unique_id=137178036 instance=ExtResource("ext_117")]
+[node name="VestibulePilaster5" parent="Props" unique_id=137178036 instance=ExtResource("ext_118")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.6, 0, 13.9)
 
-[node name="VestibulePilaster6" parent="Props" unique_id=137178037 instance=ExtResource("ext_117")]
+[node name="VestibulePilaster6" parent="Props" unique_id=137178037 instance=ExtResource("ext_118")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.6, 0, 13.86)
 
-[node name="VestibulePilaster7" parent="Props" unique_id=137178038 instance=ExtResource("ext_117")]
+[node name="VestibulePilaster7" parent="Props" unique_id=137178038 instance=ExtResource("ext_118")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.2, 0, 13.86)
 
-[node name="VestibulePilaster8" parent="Props" unique_id=137178039 instance=ExtResource("ext_117")]
+[node name="VestibulePilaster8" parent="Props" unique_id=137178039 instance=ExtResource("ext_118")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 7.9, 0, 4)
 
-[node name="VestibulePilaster9" parent="Props" unique_id=137178040 instance=ExtResource("ext_117")]
+[node name="VestibulePilaster9" parent="Props" unique_id=137178040 instance=ExtResource("ext_118")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 7.9, 0, 8.6)
 
-[node name="VestibulePilaster10" parent="Props" unique_id=231907808 instance=ExtResource("ext_117")]
+[node name="VestibulePilaster10" parent="Props" unique_id=231907808 instance=ExtResource("ext_118")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 0, 4)
 
-[node name="VestibulePilaster11" parent="Props" unique_id=231907809 instance=ExtResource("ext_117")]
+[node name="VestibulePilaster11" parent="Props" unique_id=231907809 instance=ExtResource("ext_118")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 0, 8.2)
 
-[node name="VestibuleWay" parent="Props" unique_id=893016332 instance=ExtResource("ext_157")]
+[node name="VestibuleWay" parent="Props" unique_id=893016332 instance=ExtResource("ext_159")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 0, 11)
 
 [node name="VestibuleWaySign" parent="Props" unique_id=231165661 instance=ExtResource("ext_100")]
@@ -4819,7 +4821,7 @@ text = "basement_vault/closed"
 standing = true
 fixed = true
 
-[node name="VestibuleNight" parent="Props" unique_id=1821774805 instance=ExtResource("ext_110")]
+[node name="VestibuleNight" parent="Props" unique_id=1821774805 instance=ExtResource("ext_111")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1, 1.3, 1.4)
 
 [node name="VestibuleBench" parent="Props" unique_id=1807407451 instance=ExtResource("ext_37")]
@@ -4828,7 +4830,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.9,
 [node name="VestibuleBenchB" parent="Props" unique_id=1662387453 instance=ExtResource("ext_37")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 7.5, 0, 6.3)
 
-[node name="VestibulePalm" parent="Props" unique_id=1551999653 instance=ExtResource("ext_160")]
+[node name="VestibulePalm" parent="Props" unique_id=1551999653 instance=ExtResource("ext_162")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3, 0, 13.2)
 
 [node name="VestibuleBlastDoor" parent="Props" unique_id=1230547973 instance=ExtResource("ext_38")]
@@ -4839,7 +4841,7 @@ transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 7.88
 text = "FALLOUT SHELTER"
 letter = 0.26
 
-[node name="VestibulePoster" parent="Props" unique_id=74856664 instance=ExtResource("ext_116")]
+[node name="VestibulePoster" parent="Props" unique_id=74856664 instance=ExtResource("ext_117")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 7.88, 1.6, 9.25)
 
 [node name="VestibuleTorch" parent="Props" unique_id=1829117755 instance=ExtResource("ext_19")]
@@ -4848,16 +4850,16 @@ transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 7.88
 [node name="VestibuleEmergency" parent="Props" unique_id=1137341050 instance=ExtResource("ext_17")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.4, 2.4, 13.9)
 
-[node name="VestibuleSconces" parent="Props" unique_id=1575120009 instance=ExtResource("ext_129")]
+[node name="VestibuleSconces" parent="Props" unique_id=1575120009 instance=ExtResource("ext_130")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 2.3, 3.3)
 
-[node name="VestibuleSconceB" parent="Props" unique_id=1575119960 instance=ExtResource("ext_129")]
+[node name="VestibuleSconceB" parent="Props" unique_id=1575119960 instance=ExtResource("ext_130")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 2.3, 7.1)
 
 [node name="HallVault" parent="Props" unique_id=1091622421 instance=ExtResource("ext_76")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -29.98, 0, 11)
 
-[node name="HallMural" parent="Props" unique_id=1081664234 instance=ExtResource("ext_116")]
+[node name="HallMural" parent="Props" unique_id=1081664234 instance=ExtResource("ext_117")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -29.88, 5.15, 11)
 file = "mural.jpg"
 across = 1
@@ -4903,45 +4905,45 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.099999, 0, 7.4)
 [node name="HallColumns_3_2" parent="Props" unique_id=1125719021 instance=ExtResource("ext_60")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.099999, 0, 14.8)
 
-[node name="HallTeller1" parent="Props" unique_id=928762594 instance=ExtResource("ext_145")]
+[node name="HallTeller1" parent="Props" unique_id=928762594 instance=ExtResource("ext_147")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, 4.8)
 
-[node name="HallTeller2" parent="Props" unique_id=928762595 instance=ExtResource("ext_145")]
+[node name="HallTeller2" parent="Props" unique_id=928762595 instance=ExtResource("ext_147")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, 4.8)
 number = 2
 
-[node name="HallTeller3" parent="Props" unique_id=928762596 instance=ExtResource("ext_145")]
+[node name="HallTeller3" parent="Props" unique_id=928762596 instance=ExtResource("ext_147")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 4.8)
 number = 3
 
-[node name="HallTeller4" parent="Props" unique_id=928762597 instance=ExtResource("ext_145")]
+[node name="HallTeller4" parent="Props" unique_id=928762597 instance=ExtResource("ext_147")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 4.8)
 number = 4
 
-[node name="HallTeller5" parent="Props" unique_id=928762598 instance=ExtResource("ext_145")]
+[node name="HallTeller5" parent="Props" unique_id=928762598 instance=ExtResource("ext_147")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 4.8)
 number = 5
 
-[node name="HallTeller6" parent="Props" unique_id=928762599 instance=ExtResource("ext_145")]
+[node name="HallTeller6" parent="Props" unique_id=928762599 instance=ExtResource("ext_147")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 4.8)
 number = 6
 
-[node name="HallTeller7" parent="Props" unique_id=928762600 instance=ExtResource("ext_145")]
+[node name="HallTeller7" parent="Props" unique_id=928762600 instance=ExtResource("ext_147")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 4.8)
 number = 7
 
-[node name="HallTeller8" parent="Props" unique_id=928762601 instance=ExtResource("ext_145")]
+[node name="HallTeller8" parent="Props" unique_id=928762601 instance=ExtResource("ext_147")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 4.8)
 number = 8
 
-[node name="HallTeller9" parent="Props" unique_id=928762602 instance=ExtResource("ext_145")]
+[node name="HallTeller9" parent="Props" unique_id=928762602 instance=ExtResource("ext_147")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 4.8)
 number = 9
 
-[node name="HallTellerGate" parent="Props" unique_id=751383538 instance=ExtResource("ext_147")]
+[node name="HallTellerGate" parent="Props" unique_id=751383538 instance=ExtResource("ext_149")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.35, 0, 4.8)
 
-[node name="HallSeal" parent="Props" unique_id=1334480590 instance=ExtResource("ext_131")]
+[node name="HallSeal" parent="Props" unique_id=1334480590 instance=ExtResource("ext_132")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 11.1)
 
 [node name="HallClock" parent="Props" unique_id=1069478389 instance=ExtResource("ext_55")]
@@ -4968,10 +4970,10 @@ transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9
 [node name="HallTickerStand" parent="Props" unique_id=1381722821 instance=ExtResource("ext_25")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -15.3, 0, 16.95)
 
-[node name="HallTicker" parent="Props" unique_id=1594369771 instance=ExtResource("ext_148")]
+[node name="HallTicker" parent="Props" unique_id=1594369771 instance=ExtResource("ext_150")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -15.3, 0.84, 16.92)
 
-[node name="HallPoster" parent="Props" unique_id=1445528518 instance=ExtResource("ext_116")]
+[node name="HallPoster" parent="Props" unique_id=1445528518 instance=ExtResource("ext_117")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -16.6, 1.75, 17.18)
 index = 5
 width = 0.8
@@ -4984,28 +4986,28 @@ text = "basement_vault/rates"
 standing = true
 fixed = true
 
-[node name="HallPalmA" parent="Props" unique_id=1084497076 instance=ExtResource("ext_160")]
+[node name="HallPalmA" parent="Props" unique_id=1084497076 instance=ExtResource("ext_162")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.2, 0, 16.5)
 
-[node name="HallPalmB" parent="Props" unique_id=1084497077 instance=ExtResource("ext_160")]
+[node name="HallPalmB" parent="Props" unique_id=1084497077 instance=ExtResource("ext_162")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 0, 16.4)
 
-[node name="HallPalmC" parent="Props" unique_id=1084497078 instance=ExtResource("ext_160")]
+[node name="HallPalmC" parent="Props" unique_id=1084497078 instance=ExtResource("ext_162")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.2, 0, 6)
 
-[node name="HallSconce0" parent="Props" unique_id=1710134516 instance=ExtResource("ext_129")]
+[node name="HallSconce0" parent="Props" unique_id=1710134516 instance=ExtResource("ext_130")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -28.9, 2.7, 17.2)
 
-[node name="HallSconce1" parent="Props" unique_id=1710134517 instance=ExtResource("ext_129")]
+[node name="HallSconce1" parent="Props" unique_id=1710134517 instance=ExtResource("ext_130")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -21.8, 2.7, 17.2)
 
-[node name="HallSconce2" parent="Props" unique_id=1710134518 instance=ExtResource("ext_129")]
+[node name="HallSconce2" parent="Props" unique_id=1710134518 instance=ExtResource("ext_130")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12, 2.7, 17.2)
 
-[node name="HallSconceW0" parent="Props" unique_id=599865515 instance=ExtResource("ext_129")]
+[node name="HallSconceW0" parent="Props" unique_id=599865515 instance=ExtResource("ext_130")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -29.9, 2.7, 6.6)
 
-[node name="HallSconceW1" parent="Props" unique_id=599865516 instance=ExtResource("ext_129")]
+[node name="HallSconceW1" parent="Props" unique_id=599865516 instance=ExtResource("ext_130")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -29.9, 2.7, 15.6)
 
 [node name="HallEmergency" parent="Props" unique_id=2139324072 instance=ExtResource("ext_17")]
@@ -5023,49 +5025,49 @@ text = "COUPON ROOMS"
 letter = 0.16
 bank = true
 
-[node name="TellersDeskA" parent="Props" unique_id=709159339 instance=ExtResource("ext_146")]
+[node name="TellersDeskA" parent="Props" unique_id=709159339 instance=ExtResource("ext_148")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, 1.78)
 
-[node name="TellersDeskB" parent="Props" unique_id=709159340 instance=ExtResource("ext_146")]
+[node name="TellersDeskB" parent="Props" unique_id=709159340 instance=ExtResource("ext_148")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.5, 0, 1.78)
 
-[node name="TellersDeskC" parent="Props" unique_id=709159341 instance=ExtResource("ext_146")]
+[node name="TellersDeskC" parent="Props" unique_id=709159341 instance=ExtResource("ext_148")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 0, 1.78)
 
-[node name="TellersDeskD" parent="Props" unique_id=709159342 instance=ExtResource("ext_146")]
+[node name="TellersDeskD" parent="Props" unique_id=709159342 instance=ExtResource("ext_148")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 1.78)
 
-[node name="TellersStool1" parent="Props" unique_id=384619845 instance=ExtResource("ext_140")]
+[node name="TellersStool1" parent="Props" unique_id=384619845 instance=ExtResource("ext_141")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, 3.95)
 
-[node name="TellersStool2" parent="Props" unique_id=384619846 instance=ExtResource("ext_140")]
+[node name="TellersStool2" parent="Props" unique_id=384619846 instance=ExtResource("ext_141")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.75, 0, 3.95)
 
-[node name="TellersStool3" parent="Props" unique_id=384619847 instance=ExtResource("ext_140")]
+[node name="TellersStool3" parent="Props" unique_id=384619847 instance=ExtResource("ext_141")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 3.95)
 
-[node name="TellersStool4" parent="Props" unique_id=384619848 instance=ExtResource("ext_140")]
+[node name="TellersStool4" parent="Props" unique_id=384619848 instance=ExtResource("ext_141")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 3.95)
 
-[node name="TellersStool5" parent="Props" unique_id=384619849 instance=ExtResource("ext_140")]
+[node name="TellersStool5" parent="Props" unique_id=384619849 instance=ExtResource("ext_141")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.75, 0, 3.95)
 
-[node name="TellersStool6" parent="Props" unique_id=384619850 instance=ExtResource("ext_140")]
+[node name="TellersStool6" parent="Props" unique_id=384619850 instance=ExtResource("ext_141")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 3.95)
 
-[node name="TellersStool7" parent="Props" unique_id=384619851 instance=ExtResource("ext_140")]
+[node name="TellersStool7" parent="Props" unique_id=384619851 instance=ExtResource("ext_141")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 3.95)
 
-[node name="TellersStool8" parent="Props" unique_id=384619852 instance=ExtResource("ext_140")]
+[node name="TellersStool8" parent="Props" unique_id=384619852 instance=ExtResource("ext_141")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.75, 0, 3.95)
 
-[node name="TellersStool9" parent="Props" unique_id=384619853 instance=ExtResource("ext_140")]
+[node name="TellersStool9" parent="Props" unique_id=384619853 instance=ExtResource("ext_141")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 3.95)
 
 [node name="TellersCoins" parent="Props" unique_id=708322047 instance=ExtResource("ext_58")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.35, 0.97, 1.8)
 
-[node name="TellersBags" parent="Props" unique_id=1127692512 instance=ExtResource("ext_109")]
+[node name="TellersBags" parent="Props" unique_id=1127692512 instance=ExtResource("ext_110")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.2, 0, 1.8)
 
 [node name="TellersAdding" parent="Props" unique_id=1808289962 instance=ExtResource("ext_34")]
@@ -5074,7 +5076,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.95, 0.97, 1.84)
 [node name="TellersChecks" parent="Props" unique_id=1891333748 instance=ExtResource("ext_52")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.05, 0.97, 1.84)
 
-[node name="TellersTube" parent="Props" unique_id=1128360979 instance=ExtResource("ext_152")]
+[node name="TellersTube" parent="Props" unique_id=1128360979 instance=ExtResource("ext_154")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.6, 0, 1.4)
 
 [node name="TellersAlarm" parent="Props" unique_id=705833808 instance=ExtResource("ext_35")]
@@ -5091,7 +5093,7 @@ transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.939
 box_number = 801
 hangs = false
 
-[node name="TellersBin" parent="Props" unique_id=164323292 instance=ExtResource("ext_158")]
+[node name="TellersBin" parent="Props" unique_id=164323292 instance=ExtResource("ext_160")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0, 1.8)
 
 [node name="TellersSign" parent="Props" unique_id=1128312148 instance=ExtResource("ext_100")]
@@ -5125,23 +5127,23 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -21.
 [node name="BooksDesk3" parent="Props" unique_id=1662372928 instance=ExtResource("ext_91")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -27.6, 0, -3)
 
-[node name="BooksStool0" parent="Props" unique_id=1775897671 instance=ExtResource("ext_140")]
+[node name="BooksStool0" parent="Props" unique_id=1775897671 instance=ExtResource("ext_141")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.6, 0, -6.55)
 
-[node name="BooksStool1" parent="Props" unique_id=1775897672 instance=ExtResource("ext_140")]
+[node name="BooksStool1" parent="Props" unique_id=1775897672 instance=ExtResource("ext_141")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.5, 0, -6.55)
 
-[node name="BooksStool2" parent="Props" unique_id=1775897673 instance=ExtResource("ext_140")]
+[node name="BooksStool2" parent="Props" unique_id=1775897673 instance=ExtResource("ext_141")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.4, 0, -6.55)
 
-[node name="BooksStool3" parent="Props" unique_id=1775897674 instance=ExtResource("ext_140")]
+[node name="BooksStool3" parent="Props" unique_id=1775897674 instance=ExtResource("ext_141")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.6, 0, -3.75)
 
 [node name="BooksLedger" parent="Props" unique_id=1483756921 instance=ExtResource("ext_16")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -24.5, 1.12, -5.8)
 text = "basement_vault/ledger"
 
-[node name="BooksTable" parent="Props" unique_id=1681185486 instance=ExtResource("ext_146")]
+[node name="BooksTable" parent="Props" unique_id=1681185486 instance=ExtResource("ext_148")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -20, 0, 0.86)
 
 [node name="BooksRegister" parent="Props" unique_id=1183974187 instance=ExtResource("ext_16")]
@@ -5151,7 +5153,7 @@ text = "basement_vault/register"
 [node name="BooksLamp" parent="Props" unique_id=1482313648 instance=ExtResource("ext_21")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -19.6, 0.97, 0.9)
 
-[node name="BooksTube" parent="Props" unique_id=1482622550 instance=ExtResource("ext_152")]
+[node name="BooksTube" parent="Props" unique_id=1482622550 instance=ExtResource("ext_154")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -19.15, 0, -1.6)
 title = "Main office"
 
@@ -5175,7 +5177,7 @@ face = 0.24
 holds = ["cards", "buttons", "", "cards"]
 titles = ["401 - 600", "601 - 800", "801 - 940", "Closed"]
 
-[node name="BooksStove" parent="Props" unique_id=1680696855 instance=ExtResource("ext_141")]
+[node name="BooksStove" parent="Props" unique_id=1680696855 instance=ExtResource("ext_142")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -29.3, 0, 0.5)
 prompt = "Open the stove"
 noise = "greenhouse_creak"
@@ -5472,7 +5474,7 @@ fixed = true
 [node name="BoothsBench" parent="Props" unique_id=813741527 instance=ExtResource("ext_37")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.6, 0, 17.75)
 
-[node name="BoothsBin" parent="Props" unique_id=1822854704 instance=ExtResource("ext_158")]
+[node name="BoothsBin" parent="Props" unique_id=1822854704 instance=ExtResource("ext_160")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.9, 0, 17.8)
 
 [node name="BoothsEmergency" parent="Props" unique_id=2028088566 instance=ExtResource("ext_17")]
@@ -5524,7 +5526,7 @@ box_number = 940
 [node name="GuardHats" parent="Props" unique_id=31894443 instance=ExtResource("ext_89")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -0.15, 1.7, 17.2)
 
-[node name="GuardDesk" parent="Props" unique_id=31755010 instance=ExtResource("ext_146")]
+[node name="GuardDesk" parent="Props" unique_id=31755010 instance=ExtResource("ext_148")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.55, 0, 15.6)
 
 [node name="GuardBook" parent="Props" unique_id=31693894 instance=ExtResource("ext_16")]
@@ -5534,10 +5536,10 @@ text = "basement_vault/pike"
 [node name="GuardLamp" parent="Props" unique_id=32037957 instance=ExtResource("ext_21")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.6, 0.97, 15.1)
 
-[node name="GuardStool" parent="Props" unique_id=1066239084 instance=ExtResource("ext_140")]
+[node name="GuardStool" parent="Props" unique_id=1066239084 instance=ExtResource("ext_141")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -6.75, 0, 15.6)
 
-[node name="GuardStove" parent="Props" unique_id=1066239308 instance=ExtResource("ext_141")]
+[node name="GuardStove" parent="Props" unique_id=1066239308 instance=ExtResource("ext_142")]
 transform = Transform3D(-0.7660445, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, -0.7660445, -0.8, 0, 21.2)
 prompt = "Open the stove"
 noise = "greenhouse_creak"
@@ -5566,10 +5568,10 @@ text = "GUARD"
 letter = 0.1
 bank = true
 
-[node name="FoyerRibsN" parent="Props" unique_id=1587482059 instance=ExtResource("ext_138")]
+[node name="FoyerRibsN" parent="Props" unique_id=1587482059 instance=ExtResource("ext_139")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, 7.1)
 
-[node name="FoyerRibsS" parent="Props" unique_id=1587482064 instance=ExtResource("ext_138")]
+[node name="FoyerRibsS" parent="Props" unique_id=1587482064 instance=ExtResource("ext_139")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -34, 0, 14.9)
 
 [node name="FoyerGate" parent="Props" unique_id=503228910 instance=ExtResource("ext_73")]
@@ -5605,7 +5607,7 @@ transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -37.
 [node name="BoxesGuardB" parent="Props" unique_id=1555797886 instance=ExtResource("ext_88")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -37.1, 1.45, 5.2)
 
-[node name="BoxesTableA" parent="Props" unique_id=2040869010 instance=ExtResource("ext_155")]
+[node name="BoxesTableA" parent="Props" unique_id=2040869010 instance=ExtResource("ext_157")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -41.5, 0, 11)
 
 [node name="BoxesOldA" parent="Props" unique_id=2133414217 instance=ExtResource("ext_44")]
@@ -5626,7 +5628,7 @@ box_width = 0.42
 box_height = 0.32
 metal = Color(0.65882355, 0.5176471, 0.24705882, 1)
 
-[node name="BoxesTableB" parent="Props" unique_id=2040869011 instance=ExtResource("ext_155")]
+[node name="BoxesTableB" parent="Props" unique_id=2040869011 instance=ExtResource("ext_157")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.5, 0, 2.2)
 
 [node name="BoxesLights_1_1" parent="Props" unique_id=1186561396 instance=ExtResource("ext_75")]
@@ -5662,29 +5664,29 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -38.
 [node name="BoxesEmergencyB" parent="Props" unique_id=106736106 instance=ExtResource("ext_17")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -37.1, 2.5, -3)
 
-[node name="CageShelf_1_1" parent="Props" unique_id=1862170570 instance=ExtResource("ext_142")]
+[node name="CageShelf_1_1" parent="Props" unique_id=1862170570 instance=ExtResource("ext_143")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -44.6, 0, 23.6)
 
-[node name="CageShelf_2_1" parent="Props" unique_id=1862171659 instance=ExtResource("ext_142")]
+[node name="CageShelf_2_1" parent="Props" unique_id=1862171659 instance=ExtResource("ext_143")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -42, 0, 23.6)
 
-[node name="CageShelf_3_1" parent="Props" unique_id=1862172748 instance=ExtResource("ext_142")]
+[node name="CageShelf_3_1" parent="Props" unique_id=1862172748 instance=ExtResource("ext_143")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -39.399998, 0, 23.6)
 
 [node name="CageTable" parent="Props" unique_id=1766249216 instance=ExtResource("ext_59")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.5, 0, 19.8)
 
-[node name="CageNight" parent="Props" unique_id=1759426514 instance=ExtResource("ext_110")]
+[node name="CageNight" parent="Props" unique_id=1759426514 instance=ExtResource("ext_111")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -45.85, 1.1, 18.6)
 is_box = true
 
-[node name="CageBags" parent="Props" unique_id=638553365 instance=ExtResource("ext_109")]
+[node name="CageBags" parent="Props" unique_id=638553365 instance=ExtResource("ext_110")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -37.5, 0, 18.5)
 
-[node name="CageBagsB" parent="Props" unique_id=1744908279 instance=ExtResource("ext_109")]
+[node name="CageBagsB" parent="Props" unique_id=1744908279 instance=ExtResource("ext_110")]
 transform = Transform3D(-0.13917325, 0, -0.99026805, 0, 1, 0, 0.99026805, 0, -0.13917325, -37.5, 0, 20.2)
 
-[node name="CageDollars" parent="Props" unique_id=671150825 instance=ExtResource("ext_153")]
+[node name="CageDollars" parent="Props" unique_id=671150825 instance=ExtResource("ext_155")]
 transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, -41.2, 0.91, 19.8)
 prompt = "Count the money"
 noise = "hotel_coin"
@@ -5712,19 +5714,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.5, 0, -4)
 [node name="BreachEdgeB" parent="Props" unique_id=210428740 instance=ExtResource("ext_45")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.5, 0, -11.4)
 
-[node name="BreachRockW" parent="Props" unique_id=226236883 instance=ExtResource("ext_126")]
+[node name="BreachRockW" parent="Props" unique_id=226236883 instance=ExtResource("ext_127")]
 transform = Transform3D(-3.7591793e-08, 0, 0.86, 0, 0.86, 0, -0.86, 0, -3.7591793e-08, -43.9, 0, -7.7)
 
-[node name="BreachRockE" parent="Props" unique_id=226236865 instance=ExtResource("ext_126")]
+[node name="BreachRockE" parent="Props" unique_id=226236865 instance=ExtResource("ext_127")]
 transform = Transform3D(1.0255397e-08, 0, -0.86, 0, 0.86, 0, 0.86, 0, 1.0255397e-08, -39.1, 0, -7.7)
 
-[node name="BreachRubbleA" parent="Props" unique_id=1792158986 instance=ExtResource("ext_127")]
+[node name="BreachRubbleA" parent="Props" unique_id=1792158986 instance=ExtResource("ext_128")]
 transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, -43.1, 0, -10.2)
 
-[node name="BreachRubbleB" parent="Props" unique_id=1792158987 instance=ExtResource("ext_127")]
+[node name="BreachRubbleB" parent="Props" unique_id=1792158987 instance=ExtResource("ext_128")]
 transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, -39.9, 0, -5.4)
 
-[node name="BreachRubbleC" parent="Props" unique_id=1792158988 instance=ExtResource("ext_127")]
+[node name="BreachRubbleC" parent="Props" unique_id=1792158988 instance=ExtResource("ext_128")]
 transform = Transform3D(0.7878462, 0, 0.13891855, 0, 0.8, 0, -0.13891855, 0, 0.7878462, -38.3, 0, -3.35)
 
 [node name="BreachTools" parent="Props" unique_id=228621854 instance=ExtResource("ext_74")]
@@ -5826,19 +5828,19 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8.5,
 [node name="GalleryEmergency3" parent="Props" unique_id=1998172682 instance=ExtResource("ext_17")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 32, 2.05, -11.5)
 
-[node name="GalleryPosterA" parent="Props" unique_id=1275457878 instance=ExtResource("ext_116")]
+[node name="GalleryPosterA" parent="Props" unique_id=1275457878 instance=ExtResource("ext_117")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -22, 1.5, -11.52)
 index = 1
 
-[node name="GalleryPosterB" parent="Props" unique_id=1275457879 instance=ExtResource("ext_116")]
+[node name="GalleryPosterB" parent="Props" unique_id=1275457879 instance=ExtResource("ext_117")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6, 1.5, -11.52)
 index = 2
 
-[node name="GalleryPosterC" parent="Props" unique_id=1275457880 instance=ExtResource("ext_116")]
+[node name="GalleryPosterC" parent="Props" unique_id=1275457880 instance=ExtResource("ext_117")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 1.5, -13.88)
 index = 3
 
-[node name="GalleryPosterD" parent="Props" unique_id=1275457881 instance=ExtResource("ext_116")]
+[node name="GalleryPosterD" parent="Props" unique_id=1275457881 instance=ExtResource("ext_117")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.5, 1.5, -13.88)
 index = 4
 
@@ -6004,7 +6006,7 @@ what = "cup"
 size = Vector3(0.24, 0.3, 0.2)
 at = Vector3(0.04, 0.12, 0)
 
-[node name="WaterShelf" parent="Props" unique_id=659354269 instance=ExtResource("ext_119")]
+[node name="WaterShelf" parent="Props" unique_id=659354269 instance=ExtResource("ext_120")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -34.15, 1.17, -14.1)
 
 [node name="WaterSign" parent="Props" unique_id=1842088924 instance=ExtResource("ext_100")]
@@ -6043,55 +6045,55 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 3.4, -20.4)
 [node name="WaterLamps_2_4" parent="Props" unique_id=1621217324 instance=ExtResource("ext_47")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 3.4, -17.1)
 
-[node name="RationRacks_1_1" parent="Props" unique_id=559428041 instance=ExtResource("ext_125")]
+[node name="RationRacks_1_1" parent="Props" unique_id=559428041 instance=ExtResource("ext_126")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.6, 0, -28.7)
 
-[node name="RationRacks_1_2" parent="Props" unique_id=559428042 instance=ExtResource("ext_125")]
+[node name="RationRacks_1_2" parent="Props" unique_id=559428042 instance=ExtResource("ext_126")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.6, 0, -25.900002)
 
-[node name="RationRacks_1_3" parent="Props" unique_id=559428043 instance=ExtResource("ext_125")]
+[node name="RationRacks_1_3" parent="Props" unique_id=559428043 instance=ExtResource("ext_126")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.6, 0, -23.1)
 
-[node name="RationRacks_1_4" parent="Props" unique_id=559428044 instance=ExtResource("ext_125")]
+[node name="RationRacks_1_4" parent="Props" unique_id=559428044 instance=ExtResource("ext_126")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.6, 0, -20.300001)
 
-[node name="RationRacks_2_1" parent="Props" unique_id=559429130 instance=ExtResource("ext_125")]
+[node name="RationRacks_2_1" parent="Props" unique_id=559429130 instance=ExtResource("ext_126")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 0, -28.7)
 
-[node name="RationRacks_2_2" parent="Props" unique_id=559429131 instance=ExtResource("ext_125")]
+[node name="RationRacks_2_2" parent="Props" unique_id=559429131 instance=ExtResource("ext_126")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 0, -25.900002)
 
-[node name="RationRacks_2_3" parent="Props" unique_id=559429132 instance=ExtResource("ext_125")]
+[node name="RationRacks_2_3" parent="Props" unique_id=559429132 instance=ExtResource("ext_126")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 0, -23.1)
 
-[node name="RationRacks_2_4" parent="Props" unique_id=559429133 instance=ExtResource("ext_125")]
+[node name="RationRacks_2_4" parent="Props" unique_id=559429133 instance=ExtResource("ext_126")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 0, -20.300001)
 
-[node name="RationRacks_3_1" parent="Props" unique_id=559430219 instance=ExtResource("ext_125")]
+[node name="RationRacks_3_1" parent="Props" unique_id=559430219 instance=ExtResource("ext_126")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.400002, 0, -28.7)
 
-[node name="RationRacks_3_2" parent="Props" unique_id=559430220 instance=ExtResource("ext_125")]
+[node name="RationRacks_3_2" parent="Props" unique_id=559430220 instance=ExtResource("ext_126")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.400002, 0, -25.900002)
 
-[node name="RationRacks_3_3" parent="Props" unique_id=559430221 instance=ExtResource("ext_125")]
+[node name="RationRacks_3_3" parent="Props" unique_id=559430221 instance=ExtResource("ext_126")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.400002, 0, -23.1)
 
-[node name="RationRacks_3_4" parent="Props" unique_id=559430222 instance=ExtResource("ext_125")]
+[node name="RationRacks_3_4" parent="Props" unique_id=559430222 instance=ExtResource("ext_126")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.400002, 0, -20.300001)
 
-[node name="RationRacks_4_1" parent="Props" unique_id=559431308 instance=ExtResource("ext_125")]
+[node name="RationRacks_4_1" parent="Props" unique_id=559431308 instance=ExtResource("ext_126")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.300001, 0, -28.7)
 
-[node name="RationRacks_4_2" parent="Props" unique_id=559431309 instance=ExtResource("ext_125")]
+[node name="RationRacks_4_2" parent="Props" unique_id=559431309 instance=ExtResource("ext_126")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.300001, 0, -25.900002)
 
-[node name="RationRacks_4_3" parent="Props" unique_id=559431310 instance=ExtResource("ext_125")]
+[node name="RationRacks_4_3" parent="Props" unique_id=559431310 instance=ExtResource("ext_126")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.300001, 0, -23.1)
 
-[node name="RationRacks_4_4" parent="Props" unique_id=559431311 instance=ExtResource("ext_125")]
+[node name="RationRacks_4_4" parent="Props" unique_id=559431311 instance=ExtResource("ext_126")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.300001, 0, -20.300001)
 
-[node name="RationTable" parent="Props" unique_id=2109955389 instance=ExtResource("ext_107")]
+[node name="RationTable" parent="Props" unique_id=2109955389 instance=ExtResource("ext_108")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.6, 0, -15.2)
 
 [node name="RationCrackers" parent="Props" unique_id=1733269475 instance=ExtResource("ext_66")]
@@ -6177,7 +6179,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 4.3, -22.1)
 [node name="AirDuctB" parent="Props" unique_id=1288528118 instance=ExtResource("ext_80")]
 transform = Transform3D(-3.934025e-08, 0, 0.9, 0, 0.9, 0, -0.9, 0, -3.934025e-08, -3.2, 4.36, -27.4)
 
-[node name="AirDesk" parent="Props" unique_id=1535760427 instance=ExtResource("ext_137")]
+[node name="AirDesk" parent="Props" unique_id=1535760427 instance=ExtResource("ext_138")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.4, 0, -17.6)
 
 [node name="AirChair" parent="Props" unique_id=1286872523 instance=ExtResource("ext_84")]
@@ -6202,11 +6204,11 @@ is_on = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.3, 0, -24.6)
 says = "The blanket is folded. It is warm."
 
-[node name="AirPhone" parent="Props" unique_id=1302304894 instance=ExtResource("ext_115")]
+[node name="AirPhone" parent="Props" unique_id=1302304894 instance=ExtResource("ext_116")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.9, 1.5, -16.2)
 extension = 2
 
-[node name="AirBin" parent="Props" unique_id=567138237 instance=ExtResource("ext_158")]
+[node name="AirBin" parent="Props" unique_id=567138237 instance=ExtResource("ext_160")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6, 0, -19.2)
 
 [node name="AirDynamoA" parent="Props" unique_id=1069252813 instance=ExtResource("ext_81")]
@@ -6222,7 +6224,7 @@ reach = 11.0
 [node name="AirEmergency" parent="Props" unique_id=1886366787 instance=ExtResource("ext_17")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.6, 2.5, -14.1)
 
-[node name="AirPoster" parent="Props" unique_id=34840385 instance=ExtResource("ext_116")]
+[node name="AirPoster" parent="Props" unique_id=34840385 instance=ExtResource("ext_117")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.3, 1.55, -14.12)
 index = 2
 
@@ -6250,7 +6252,7 @@ fixed = true
 [node name="PowerDrums" parent="Props" unique_id=764213216 instance=ExtResource("ext_79")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -29)
 
-[node name="PowerBench" parent="Props" unique_id=761366229 instance=ExtResource("ext_159")]
+[node name="PowerBench" parent="Props" unique_id=761366229 instance=ExtResource("ext_161")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 15.3, 0, -22.5)
 
 [node name="PowerKey" parent="Props" unique_id=8596862 instance=ExtResource("ext_93")]
@@ -6258,7 +6260,7 @@ transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49
 box_number = 455
 hangs = false
 
-[node name="PowerPhone" parent="Props" unique_id=778078383 instance=ExtResource("ext_115")]
+[node name="PowerPhone" parent="Props" unique_id=778078383 instance=ExtResource("ext_116")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.6, 1.5, -14.1)
 extension = 3
 
@@ -6341,23 +6343,23 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 34.6
 [node name="NorthLockersB_2_1" parent="Props" unique_id=1908612553 instance=ExtResource("ext_103")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 36.449997, 0, -14.35)
 
-[node name="NorthTable" parent="Props" unique_id=1956416219 instance=ExtResource("ext_107")]
+[node name="NorthTable" parent="Props" unique_id=1956416219 instance=ExtResource("ext_108")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -17.3)
 
-[node name="NorthTableBench" parent="Props" unique_id=566239323 instance=ExtResource("ext_106")]
+[node name="NorthTableBench" parent="Props" unique_id=566239323 instance=ExtResource("ext_107")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -18)
 
-[node name="NorthTableBenchB" parent="Props" unique_id=1506028541 instance=ExtResource("ext_106")]
+[node name="NorthTableBenchB" parent="Props" unique_id=1506028541 instance=ExtResource("ext_107")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 30, 0, -16.6)
 
-[node name="NorthWash" parent="Props" unique_id=1230748422 instance=ExtResource("ext_156")]
+[node name="NorthWash" parent="Props" unique_id=1230748422 instance=ExtResource("ext_158")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.4, 0, -17.6)
 
-[node name="NorthPhone" parent="Props" unique_id=1951938317 instance=ExtResource("ext_115")]
+[node name="NorthPhone" parent="Props" unique_id=1951938317 instance=ExtResource("ext_116")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 24.3, 1.5, -14.1)
 extension = 6
 
-[node name="NorthToys" parent="Props" unique_id=1230656066 instance=ExtResource("ext_150")]
+[node name="NorthToys" parent="Props" unique_id=1230656066 instance=ExtResource("ext_152")]
 transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 37.5, 0, -18)
 prompt = "Wind the truck"
 noise = "penthouse_clock_wind"
@@ -6365,11 +6367,14 @@ says = ["The truck rolls a little way.", "The truck rolls into the wall."]
 size = Vector3(1, 0.3, 0.4)
 at = Vector3(0, 0.1, 0.05)
 
-[node name="NorthPoster" parent="Props" unique_id=2145390512 instance=ExtResource("ext_116")]
+[node name="NorthMarbles" parent="Props" unique_id=1949252569 instance=ExtResource("ext_105")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 32.4, 0, -14.1)
+
+[node name="NorthPoster" parent="Props" unique_id=2145390512 instance=ExtResource("ext_117")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 45.88, 1.5, -17)
 index = 2
 
-[node name="NorthPosterB" parent="Props" unique_id=2078410226 instance=ExtResource("ext_116")]
+[node name="NorthPosterB" parent="Props" unique_id=2078410226 instance=ExtResource("ext_117")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16.12, 1.5, -18)
 index = 3
 
@@ -6480,7 +6485,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 40.7
 [node name="SouthCrib" parent="Props" unique_id=1991112123 instance=ExtResource("ext_68")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 45.4, 0, 3.2)
 
-[node name="SouthWash" parent="Props" unique_id=1991812686 instance=ExtResource("ext_156")]
+[node name="SouthWash" parent="Props" unique_id=1991812686 instance=ExtResource("ext_158")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 44.6, 0, 8.5)
 
 [node name="SouthNames" parent="Props" unique_id=1294629391 instance=ExtResource("ext_16")]
@@ -6525,14 +6530,14 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 37.2
 [node name="SouthLamps_2_3" parent="Props" unique_id=600555419 instance=ExtResource("ext_47")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 37.2, 2.7, 11.5)
 
-[node name="SouthPoster" parent="Props" unique_id=2015685880 instance=ExtResource("ext_116")]
+[node name="SouthPoster" parent="Props" unique_id=2015685880 instance=ExtResource("ext_117")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 45.88, 1.5, 6.2)
 index = 1
 
-[node name="CommandPlot" parent="Props" unique_id=854718662 instance=ExtResource("ext_120")]
+[node name="CommandPlot" parent="Props" unique_id=854718662 instance=ExtResource("ext_121")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -6.2)
 
-[node name="CommandMap" parent="Props" unique_id=25896933 instance=ExtResource("ext_121")]
+[node name="CommandMap" parent="Props" unique_id=25896933 instance=ExtResource("ext_122")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.905, -6.2)
 file = "plot.jpg"
 across = 1
@@ -6541,7 +6546,7 @@ width = 2.95
 height = 1.97
 flat = true
 
-[node name="CommandPieces" parent="Props" unique_id=924271136 instance=ExtResource("ext_122")]
+[node name="CommandPieces" parent="Props" unique_id=924271136 instance=ExtResource("ext_123")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.2, 0.915, -6.1)
 prompt = "Move a marker"
 noise = "penthouse_chess"
@@ -6549,10 +6554,10 @@ says = ["The marker goes back to its square.", "The red marker is this building.
 size = Vector3(1.8, 0.12, 1.3)
 at = Vector3(0, 0.06, 0.1)
 
-[node name="CommandRadioDesk" parent="Props" unique_id=1619356733 instance=ExtResource("ext_137")]
+[node name="CommandRadioDesk" parent="Props" unique_id=1619356733 instance=ExtResource("ext_138")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.72, 0, -7.5)
 
-[node name="CommandRadio" parent="Props" unique_id=290392726 instance=ExtResource("ext_123")]
+[node name="CommandRadio" parent="Props" unique_id=290392726 instance=ExtResource("ext_124")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.6, 0.76, -7.5)
 
 [node name="CommandRadioChair" parent="Props" unique_id=1898066973 instance=ExtResource("ext_84")]
@@ -6562,7 +6567,7 @@ transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 9.65
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.85, 0.765, -6.92)
 text = "basement_vault/radio_card"
 
-[node name="CommandDeskB" parent="Props" unique_id=273949936 instance=ExtResource("ext_137")]
+[node name="CommandDeskB" parent="Props" unique_id=273949936 instance=ExtResource("ext_138")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.72, 0, -4.4)
 
 [node name="CommandChairB" parent="Props" unique_id=414188272 instance=ExtResource("ext_84")]
@@ -6575,22 +6580,22 @@ text = "basement_vault/roll"
 [node name="CommandAlert" parent="Props" unique_id=270628767 instance=ExtResource("ext_36")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 19.88, 1.55, -6.2)
 
-[node name="CommandPhone" parent="Props" unique_id=288284577 instance=ExtResource("ext_115")]
+[node name="CommandPhone" parent="Props" unique_id=288284577 instance=ExtResource("ext_116")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 19.9, 1.5, -8)
 
 [node name="CommandClockRow" parent="Props" unique_id=1490916331 instance=ExtResource("ext_56")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15.6, 1.95, -1.1)
 
-[node name="CommandClock0" parent="Props" unique_id=419428291 instance=ExtResource("ext_161")]
+[node name="CommandClock0" parent="Props" unique_id=419428291 instance=ExtResource("ext_163")]
 transform = Transform3D(-0.95, 0, -8.305164e-08, 0, 0.95, 0, 8.305164e-08, 0, -0.95, 16.5, 2.1, -1.13)
 
-[node name="CommandClock1" parent="Props" unique_id=419428292 instance=ExtResource("ext_161")]
+[node name="CommandClock1" parent="Props" unique_id=419428292 instance=ExtResource("ext_163")]
 transform = Transform3D(-0.95, 0, -8.305164e-08, 0, 0.95, 0, 8.305164e-08, 0, -0.95, 15.9, 2.1, -1.13)
 
-[node name="CommandClock2" parent="Props" unique_id=419428293 instance=ExtResource("ext_161")]
+[node name="CommandClock2" parent="Props" unique_id=419428293 instance=ExtResource("ext_163")]
 transform = Transform3D(-0.95, 0, -8.305164e-08, 0, 0.95, 0, 8.305164e-08, 0, -0.95, 15.3, 2.1, -1.13)
 
-[node name="CommandClock3" parent="Props" unique_id=419428294 instance=ExtResource("ext_161")]
+[node name="CommandClock3" parent="Props" unique_id=419428294 instance=ExtResource("ext_163")]
 transform = Transform3D(-0.95, 0, -8.305164e-08, 0, 0.95, 0, 8.305164e-08, 0, -0.95, 14.7, 2.1, -1.13)
 
 [node name="CommandClockName0" parent="Props" unique_id=104992260 instance=ExtResource("ext_100")]
@@ -6637,7 +6642,7 @@ face = 0.24
 holds = ["cards", "keys", "buttons", "cards"]
 titles = ["Passes", "Keys", "Lost property", "Receipts"]
 
-[node name="CommandMapWall" parent="Props" unique_id=556266069 instance=ExtResource("ext_116")]
+[node name="CommandMapWall" parent="Props" unique_id=556266069 instance=ExtResource("ext_117")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1.65, -11.28)
 file = "plot.jpg"
 across = 1
@@ -6646,7 +6651,7 @@ width = 1.9
 height = 1.27
 frame = "metal_dark"
 
-[node name="CommandPoster" parent="Props" unique_id=931908292 instance=ExtResource("ext_116")]
+[node name="CommandPoster" parent="Props" unique_id=931908292 instance=ExtResource("ext_117")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 1.6, -11.28)
 index = 4
 
@@ -6668,7 +6673,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14, 
 [node name="CommandLamps_1_2" parent="Props" unique_id=1796298149 instance=ExtResource("ext_47")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14, 3.2, -4.2)
 
-[node name="EntryShoes" parent="Props" unique_id=1105844028 instance=ExtResource("ext_133")]
+[node name="EntryShoes" parent="Props" unique_id=1105844028 instance=ExtResource("ext_134")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 12.9, 0, 13.2)
 prompt = "Look for your size"
 noise = "rustle"
@@ -6682,7 +6687,7 @@ text = "basement_vault/shower_sign"
 standing = true
 fixed = true
 
-[node name="EntryPoster" parent="Props" unique_id=2024169559 instance=ExtResource("ext_116")]
+[node name="EntryPoster" parent="Props" unique_id=2024169559 instance=ExtResource("ext_117")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.25, 1.5, 9.2)
 index = 3
 
@@ -6692,22 +6697,22 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.5,
 [node name="EntryEmergency" parent="Props" unique_id=530767257 instance=ExtResource("ext_17")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 2.3, 8.1)
 
-[node name="ShowersA" parent="Props" unique_id=419888500 instance=ExtResource("ext_134")]
+[node name="ShowersA" parent="Props" unique_id=419888500 instance=ExtResource("ext_135")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 14.5, 0, 13.88)
 
-[node name="ShowersB" parent="Props" unique_id=419888501 instance=ExtResource("ext_134")]
+[node name="ShowersB" parent="Props" unique_id=419888501 instance=ExtResource("ext_135")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15.8, 0, 13.88)
 
-[node name="ShowersC" parent="Props" unique_id=419888502 instance=ExtResource("ext_134")]
+[node name="ShowersC" parent="Props" unique_id=419888502 instance=ExtResource("ext_135")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17.1, 0, 13.88)
 
-[node name="ShowersStalls_1_1" parent="Props" unique_id=2045062694 instance=ExtResource("ext_135")]
+[node name="ShowersStalls_1_1" parent="Props" unique_id=2045062694 instance=ExtResource("ext_136")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.15, 0, 13.35)
 
-[node name="ShowersStalls_2_1" parent="Props" unique_id=2045063783 instance=ExtResource("ext_135")]
+[node name="ShowersStalls_2_1" parent="Props" unique_id=2045063783 instance=ExtResource("ext_136")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.449999, 0, 13.35)
 
-[node name="ShowersStalls_3_1" parent="Props" unique_id=2045064872 instance=ExtResource("ext_135")]
+[node name="ShowersStalls_3_1" parent="Props" unique_id=2045064872 instance=ExtResource("ext_136")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.75, 0, 13.35)
 
 [node name="ShowersBench" parent="Props" unique_id=381416275 instance=ExtResource("ext_104")]
@@ -6716,7 +6721,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.7, 0, 8.35)
 [node name="ShowersEmergency" parent="Props" unique_id=1563936882 instance=ExtResource("ext_17")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 19.9, 2.3, 9.6)
 
-[node name="IntakeDesk" parent="Props" unique_id=369077451 instance=ExtResource("ext_137")]
+[node name="IntakeDesk" parent="Props" unique_id=369077451 instance=ExtResource("ext_138")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 14.2, 0, 1.6)
 
 [node name="IntakeChair" parent="Props" unique_id=1441039979 instance=ExtResource("ext_84")]
@@ -6725,7 +6730,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.2, 0, 0.7)
 [node name="IntakeDays" parent="Props" unique_id=369073301 instance=ExtResource("ext_72")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.6, 1.75, -0.9)
 
-[node name="IntakePhone" parent="Props" unique_id=1456472350 instance=ExtResource("ext_115")]
+[node name="IntakePhone" parent="Props" unique_id=1456472350 instance=ExtResource("ext_116")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.24, 1.5, 4.9)
 extension = 7
 
@@ -6747,10 +6752,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.799999, 0, 5)
 [node name="IntakeBenches_2_2" parent="Props" unique_id=448488670 instance=ExtResource("ext_104")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.799999, 0, 6.5)
 
-[node name="IntakePoster" parent="Props" unique_id=827399137 instance=ExtResource("ext_116")]
+[node name="IntakePoster" parent="Props" unique_id=827399137 instance=ExtResource("ext_117")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.25, 1.55, 6.5)
 
-[node name="IntakePosterB" parent="Props" unique_id=1534367811 instance=ExtResource("ext_116")]
+[node name="IntakePosterB" parent="Props" unique_id=1534367811 instance=ExtResource("ext_117")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 19.88, 1.55, 6.4)
 index = 1
 
@@ -6772,11 +6777,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 2.7, 2.6)
 [node name="IntakeLamps_2_1" parent="Props" unique_id=1999696354 instance=ExtResource("ext_47")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 2.7, 2.6)
 
-[node name="StreetPosterA" parent="Props" unique_id=1027658941 instance=ExtResource("ext_116")]
+[node name="StreetPosterA" parent="Props" unique_id=1027658941 instance=ExtResource("ext_117")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 20.12, 1.5, -5)
 index = 1
 
-[node name="StreetPosterB" parent="Props" unique_id=1027658942 instance=ExtResource("ext_116")]
+[node name="StreetPosterB" parent="Props" unique_id=1027658942 instance=ExtResource("ext_117")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 22.48, 1.5, 7)
 index = 4
 
@@ -6843,11 +6848,11 @@ transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 22.4
 text = "BUNKS"
 letter = 0.09
 
-[node name="StreetPosterC" parent="Props" unique_id=1027658943 instance=ExtResource("ext_116")]
+[node name="StreetPosterC" parent="Props" unique_id=1027658943 instance=ExtResource("ext_117")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 1.5, -1.08)
 index = 3
 
-[node name="StreetPlantNo" parent="Props" unique_id=888705755 instance=ExtResource("ext_158")]
+[node name="StreetPlantNo" parent="Props" unique_id=888705755 instance=ExtResource("ext_160")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.6, 0, 0.7)
 
 [node name="SickCot0" parent="Props" unique_id=1226275592 instance=ExtResource("ext_62")]
@@ -6873,10 +6878,10 @@ high = 0.74
 wide = 0.68
 says = "The paper cover is new."
 
-[node name="SickMedicine" parent="Props" unique_id=1185329584 instance=ExtResource("ext_105")]
+[node name="SickMedicine" parent="Props" unique_id=1185329584 instance=ExtResource("ext_106")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 32.7, 0, -7.6)
 
-[node name="SickMedicineB" parent="Props" unique_id=461170674 instance=ExtResource("ext_105")]
+[node name="SickMedicineB" parent="Props" unique_id=461170674 instance=ExtResource("ext_106")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 32.7, 0, -6.6)
 
 [node name="SickChart" parent="Props" unique_id=1812118916 instance=ExtResource("ext_16")]
@@ -6896,7 +6901,7 @@ hold_size = Vector3(0.9, 0.6, 0.14)
 hold_at = Vector3(0, 0.3, 0.06)
 title = "light box"
 
-[node name="SickDesk" parent="Props" unique_id=1226300665 instance=ExtResource("ext_137")]
+[node name="SickDesk" parent="Props" unique_id=1226300665 instance=ExtResource("ext_138")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 31.2, 0, -1.8)
 
 [node name="SickChair" parent="Props" unique_id=1812118617 instance=ExtResource("ext_84")]
@@ -6906,13 +6911,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.2, 0, -2.7)
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 31.1, 0.765, -1.85)
 text = "basement_vault/sick_book"
 
-[node name="SickStethoscope" parent="Props" unique_id=1974359843 instance=ExtResource("ext_139")]
+[node name="SickStethoscope" parent="Props" unique_id=1974359843 instance=ExtResource("ext_140")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 29.7, 1.6, -1.3)
 
 [node name="SickSink" parent="Props" unique_id=1226843911 instance=ExtResource("ext_31")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 25.4, 0, -1.6)
 
-[node name="SickPhone" parent="Props" unique_id=1827550988 instance=ExtResource("ext_115")]
+[node name="SickPhone" parent="Props" unique_id=1827550988 instance=ExtResource("ext_116")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 26.6, 1.5, -1.3)
 extension = 5
 
@@ -6931,40 +6936,40 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 22.7
 [node name="ClassLecture" parent="Props" unique_id=1922901842 instance=ExtResource("ext_98")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 40.3, 0, -6.3)
 
-[node name="ClassDesk0" parent="Props" unique_id=98782229 instance=ExtResource("ext_128")]
+[node name="ClassDesk0" parent="Props" unique_id=98782229 instance=ExtResource("ext_129")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 35.9, 0, -9.4)
 
-[node name="ClassDesk1" parent="Props" unique_id=98782230 instance=ExtResource("ext_128")]
+[node name="ClassDesk1" parent="Props" unique_id=98782230 instance=ExtResource("ext_129")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 35.9, 0, -7.9)
 
-[node name="ClassDesk2" parent="Props" unique_id=98782231 instance=ExtResource("ext_128")]
+[node name="ClassDesk2" parent="Props" unique_id=98782231 instance=ExtResource("ext_129")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 35.9, 0, -4.7)
 
-[node name="ClassDesk3" parent="Props" unique_id=98782232 instance=ExtResource("ext_128")]
+[node name="ClassDesk3" parent="Props" unique_id=98782232 instance=ExtResource("ext_129")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 35.9, 0, -3.2)
 
-[node name="ClassDesk4" parent="Props" unique_id=98782233 instance=ExtResource("ext_128")]
+[node name="ClassDesk4" parent="Props" unique_id=98782233 instance=ExtResource("ext_129")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 37.7, 0, -9.4)
 
-[node name="ClassDesk5" parent="Props" unique_id=98782234 instance=ExtResource("ext_128")]
+[node name="ClassDesk5" parent="Props" unique_id=98782234 instance=ExtResource("ext_129")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 37.7, 0, -7.9)
 
-[node name="ClassDesk6" parent="Props" unique_id=98782235 instance=ExtResource("ext_128")]
+[node name="ClassDesk6" parent="Props" unique_id=98782235 instance=ExtResource("ext_129")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 37.7, 0, -4.7)
 
-[node name="ClassDesk7" parent="Props" unique_id=98782236 instance=ExtResource("ext_128")]
+[node name="ClassDesk7" parent="Props" unique_id=98782236 instance=ExtResource("ext_129")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 37.7, 0, -3.2)
 
-[node name="ClassDesk8" parent="Props" unique_id=98782237 instance=ExtResource("ext_128")]
+[node name="ClassDesk8" parent="Props" unique_id=98782237 instance=ExtResource("ext_129")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 39.5, 0, -9.4)
 
-[node name="ClassDesk9" parent="Props" unique_id=98782238 instance=ExtResource("ext_128")]
+[node name="ClassDesk9" parent="Props" unique_id=98782238 instance=ExtResource("ext_129")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 39.5, 0, -7.9)
 
-[node name="ClassDesk10" parent="Props" unique_id=1112329990 instance=ExtResource("ext_128")]
+[node name="ClassDesk10" parent="Props" unique_id=1112329990 instance=ExtResource("ext_129")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 39.5, 0, -4.7)
 
-[node name="ClassDesk11" parent="Props" unique_id=1112329991 instance=ExtResource("ext_128")]
+[node name="ClassDesk11" parent="Props" unique_id=1112329991 instance=ExtResource("ext_129")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 39.5, 0, -3.2)
 
 [node name="ClassChair0" parent="Props" unique_id=1076105461 instance=ExtResource("ext_84")]
@@ -7026,14 +7031,14 @@ says = ["Forty copies of the same reader.", "An atlas from 1958."]
 size = Vector3(1.2, 1.3, 0.36)
 at = Vector3(0, 0.65, 0)
 
-[node name="ClassPoster" parent="Props" unique_id=1593825499 instance=ExtResource("ext_116")]
+[node name="ClassPoster" parent="Props" unique_id=1593825499 instance=ExtResource("ext_117")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 33.13, 1.5, -2.6)
 index = 1
 
-[node name="ClassPosterB" parent="Props" unique_id=1056633981 instance=ExtResource("ext_116")]
+[node name="ClassPosterB" parent="Props" unique_id=1056633981 instance=ExtResource("ext_117")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 45.88, 1.5, -4)
 
-[node name="ClassToys" parent="Props" unique_id=1695536301 instance=ExtResource("ext_150")]
+[node name="ClassToys" parent="Props" unique_id=1695536301 instance=ExtResource("ext_152")]
 transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, 44.6, 0, -2.3)
 prompt = "Straighten the blocks"
 noise = "penthouse_chess"
@@ -7089,7 +7094,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.6, 0, 17.2)
 [node name="RecBenches_1_2" parent="Props" unique_id=2080126203 instance=ExtResource("ext_104")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.6, 0, 18.2)
 
-[node name="RecToys" parent="Props" unique_id=1842135121 instance=ExtResource("ext_150")]
+[node name="RecToys" parent="Props" unique_id=1842135121 instance=ExtResource("ext_152")]
 transform = Transform3D(0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.4999999, 18.7, 0, 19.3)
 prompt = "Roll the ball"
 noise = "hotel_knock"
@@ -7097,11 +7102,11 @@ says = ["The ball rolls to the wall and back."]
 size = Vector3(1, 0.3, 0.4)
 at = Vector3(0, 0.1, 0.05)
 
-[node name="RecPoster" parent="Props" unique_id=178666879 instance=ExtResource("ext_116")]
+[node name="RecPoster" parent="Props" unique_id=178666879 instance=ExtResource("ext_117")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 14.6, 1.5, 20.88)
 index = 3
 
-[node name="RecPosterB" parent="Props" unique_id=1601039777 instance=ExtResource("ext_116")]
+[node name="RecPosterB" parent="Props" unique_id=1601039777 instance=ExtResource("ext_117")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.12, 1.5, 15.4)
 index = 1
 
@@ -7185,10 +7190,10 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17.1
 [node name="WashToilets_3_1" parent="Props" unique_id=295935841 instance=ExtResource("ext_32")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 18.6, 0, 25.5)
 
-[node name="WashStalls_1_1" parent="Props" unique_id=530564142 instance=ExtResource("ext_135")]
+[node name="WashStalls_1_1" parent="Props" unique_id=530564142 instance=ExtResource("ext_136")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.35, 0, 25.3)
 
-[node name="WashStalls_2_1" parent="Props" unique_id=530565231 instance=ExtResource("ext_135")]
+[node name="WashStalls_2_1" parent="Props" unique_id=530565231 instance=ExtResource("ext_136")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.85, 0, 25.3)
 
 [node name="WashSink" parent="Props" unique_id=930206992 instance=ExtResource("ext_31")]
@@ -7200,88 +7205,91 @@ transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 19.6
 [node name="WashEmergency" parent="Props" unique_id=997440890 instance=ExtResource("ext_17")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.2, 2.3, 21.1)
 
-[node name="WashBin" parent="Props" unique_id=1720126388 instance=ExtResource("ext_158")]
+[node name="WashBin" parent="Props" unique_id=1720126388 instance=ExtResource("ext_160")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4, 0, 21.5)
 
-[node name="CanteenTables_1_1" parent="Props" unique_id=1163626657 instance=ExtResource("ext_107")]
+[node name="CanteenTennis" parent="Props" unique_id=971496151 instance=ExtResource("ext_145")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, 14.1)
+
+[node name="CanteenTables_1_1" parent="Props" unique_id=1163626657 instance=ExtResource("ext_108")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.6, 0, 18.4)
 
-[node name="CanteenTables_1_2" parent="Props" unique_id=1163626658 instance=ExtResource("ext_107")]
+[node name="CanteenTables_1_2" parent="Props" unique_id=1163626658 instance=ExtResource("ext_108")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.6, 0, 21.199999)
 
-[node name="CanteenTables_1_3" parent="Props" unique_id=1163626659 instance=ExtResource("ext_107")]
+[node name="CanteenTables_1_3" parent="Props" unique_id=1163626659 instance=ExtResource("ext_108")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.6, 0, 24)
 
-[node name="CanteenTables_2_1" parent="Props" unique_id=1163627746 instance=ExtResource("ext_107")]
+[node name="CanteenTables_2_1" parent="Props" unique_id=1163627746 instance=ExtResource("ext_108")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.2, 0, 18.4)
 
-[node name="CanteenTables_2_2" parent="Props" unique_id=1163627747 instance=ExtResource("ext_107")]
+[node name="CanteenTables_2_2" parent="Props" unique_id=1163627747 instance=ExtResource("ext_108")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.2, 0, 21.199999)
 
-[node name="CanteenTables_2_3" parent="Props" unique_id=1163627748 instance=ExtResource("ext_107")]
+[node name="CanteenTables_2_3" parent="Props" unique_id=1163627748 instance=ExtResource("ext_108")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.2, 0, 24)
 
-[node name="CanteenTables_3_1" parent="Props" unique_id=1163628835 instance=ExtResource("ext_107")]
+[node name="CanteenTables_3_1" parent="Props" unique_id=1163628835 instance=ExtResource("ext_108")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 0, 18.4)
 
-[node name="CanteenTables_3_2" parent="Props" unique_id=1163628836 instance=ExtResource("ext_107")]
+[node name="CanteenTables_3_2" parent="Props" unique_id=1163628836 instance=ExtResource("ext_108")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 0, 21.199999)
 
-[node name="CanteenTables_3_3" parent="Props" unique_id=1163628837 instance=ExtResource("ext_107")]
+[node name="CanteenTables_3_3" parent="Props" unique_id=1163628837 instance=ExtResource("ext_108")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 0, 24)
 
-[node name="CanteenBenches_1_1" parent="Props" unique_id=264230462 instance=ExtResource("ext_106")]
+[node name="CanteenBenches_1_1" parent="Props" unique_id=264230462 instance=ExtResource("ext_107")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.6, 0, 17.75)
 
-[node name="CanteenBenches_1_2" parent="Props" unique_id=264230463 instance=ExtResource("ext_106")]
+[node name="CanteenBenches_1_2" parent="Props" unique_id=264230463 instance=ExtResource("ext_107")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.6, 0, 20.55)
 
-[node name="CanteenBenches_1_3" parent="Props" unique_id=264230464 instance=ExtResource("ext_106")]
+[node name="CanteenBenches_1_3" parent="Props" unique_id=264230464 instance=ExtResource("ext_107")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.6, 0, 23.35)
 
-[node name="CanteenBenches_2_1" parent="Props" unique_id=264231551 instance=ExtResource("ext_106")]
+[node name="CanteenBenches_2_1" parent="Props" unique_id=264231551 instance=ExtResource("ext_107")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.2, 0, 17.75)
 
-[node name="CanteenBenches_2_2" parent="Props" unique_id=264231552 instance=ExtResource("ext_106")]
+[node name="CanteenBenches_2_2" parent="Props" unique_id=264231552 instance=ExtResource("ext_107")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.2, 0, 20.55)
 
-[node name="CanteenBenches_2_3" parent="Props" unique_id=264231553 instance=ExtResource("ext_106")]
+[node name="CanteenBenches_2_3" parent="Props" unique_id=264231553 instance=ExtResource("ext_107")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.2, 0, 23.35)
 
-[node name="CanteenBenches_3_1" parent="Props" unique_id=264232640 instance=ExtResource("ext_106")]
+[node name="CanteenBenches_3_1" parent="Props" unique_id=264232640 instance=ExtResource("ext_107")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 0, 17.75)
 
-[node name="CanteenBenches_3_2" parent="Props" unique_id=264232641 instance=ExtResource("ext_106")]
+[node name="CanteenBenches_3_2" parent="Props" unique_id=264232641 instance=ExtResource("ext_107")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 0, 20.55)
 
-[node name="CanteenBenches_3_3" parent="Props" unique_id=264232642 instance=ExtResource("ext_106")]
+[node name="CanteenBenches_3_3" parent="Props" unique_id=264232642 instance=ExtResource("ext_107")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 0, 23.35)
 
-[node name="CanteenBenchesB_1_1" parent="Props" unique_id=96883520 instance=ExtResource("ext_106")]
+[node name="CanteenBenchesB_1_1" parent="Props" unique_id=96883520 instance=ExtResource("ext_107")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 24.6, 0, 19.05)
 
-[node name="CanteenBenchesB_1_2" parent="Props" unique_id=96883521 instance=ExtResource("ext_106")]
+[node name="CanteenBenchesB_1_2" parent="Props" unique_id=96883521 instance=ExtResource("ext_107")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 24.6, 0, 21.849998)
 
-[node name="CanteenBenchesB_1_3" parent="Props" unique_id=96883522 instance=ExtResource("ext_106")]
+[node name="CanteenBenchesB_1_3" parent="Props" unique_id=96883522 instance=ExtResource("ext_107")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 24.6, 0, 24.65)
 
-[node name="CanteenBenchesB_2_1" parent="Props" unique_id=96884609 instance=ExtResource("ext_106")]
+[node name="CanteenBenchesB_2_1" parent="Props" unique_id=96884609 instance=ExtResource("ext_107")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 28.2, 0, 19.05)
 
-[node name="CanteenBenchesB_2_2" parent="Props" unique_id=96884610 instance=ExtResource("ext_106")]
+[node name="CanteenBenchesB_2_2" parent="Props" unique_id=96884610 instance=ExtResource("ext_107")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 28.2, 0, 21.849998)
 
-[node name="CanteenBenchesB_2_3" parent="Props" unique_id=96884611 instance=ExtResource("ext_106")]
+[node name="CanteenBenchesB_2_3" parent="Props" unique_id=96884611 instance=ExtResource("ext_107")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 28.2, 0, 24.65)
 
-[node name="CanteenBenchesB_3_1" parent="Props" unique_id=96885698 instance=ExtResource("ext_106")]
+[node name="CanteenBenchesB_3_1" parent="Props" unique_id=96885698 instance=ExtResource("ext_107")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 31.8, 0, 19.05)
 
-[node name="CanteenBenchesB_3_2" parent="Props" unique_id=96885699 instance=ExtResource("ext_106")]
+[node name="CanteenBenchesB_3_2" parent="Props" unique_id=96885699 instance=ExtResource("ext_107")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 31.8, 0, 21.849998)
 
-[node name="CanteenBenchesB_3_3" parent="Props" unique_id=96885700 instance=ExtResource("ext_106")]
+[node name="CanteenBenchesB_3_3" parent="Props" unique_id=96885700 instance=ExtResource("ext_107")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 31.8, 0, 24.65)
 
 [node name="CanteenMenu" parent="Props" unique_id=71631739 instance=ExtResource("ext_16")]
@@ -7290,17 +7298,17 @@ text = "basement_vault/menu"
 standing = true
 fixed = true
 
-[node name="CanteenPoster" parent="Props" unique_id=826999875 instance=ExtResource("ext_116")]
+[node name="CanteenPoster" parent="Props" unique_id=826999875 instance=ExtResource("ext_117")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 20.12, 1.6, 21)
 
-[node name="CanteenPosterB" parent="Props" unique_id=1521192165 instance=ExtResource("ext_116")]
+[node name="CanteenPosterB" parent="Props" unique_id=1521192165 instance=ExtResource("ext_117")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 28, 1.6, 25.88)
 index = 1
 
-[node name="CanteenVents_1_1" parent="Props" unique_id=875179926 instance=ExtResource("ext_154")]
+[node name="CanteenVents_1_1" parent="Props" unique_id=875179926 instance=ExtResource("ext_156")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 24, 2.6, 25.9)
 
-[node name="CanteenVents_2_1" parent="Props" unique_id=875181015 instance=ExtResource("ext_154")]
+[node name="CanteenVents_2_1" parent="Props" unique_id=875181015 instance=ExtResource("ext_156")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 32, 2.6, 25.9)
 
 [node name="CanteenEmergency" parent="Props" unique_id=531237381 instance=ExtResource("ext_17")]
@@ -7330,7 +7338,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 31.8
 [node name="CanteenHatch" parent="Props" unique_id=210296430 instance=ExtResource("ext_90")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 36, 0, 18.5)
 
-[node name="KitchenRange" parent="Props" unique_id=1618981851 instance=ExtResource("ext_124")]
+[node name="KitchenRange" parent="Props" unique_id=1618981851 instance=ExtResource("ext_125")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 0, 14.6)
 
 [node name="KitchenRangeB" parent="Props" unique_id=1886793597 instance=ExtResource("ext_64")]
@@ -7345,13 +7353,13 @@ text = "basement_vault/range_card"
 standing = true
 fixed = true
 
-[node name="KitchenSink" parent="Props" unique_id=1090308899 instance=ExtResource("ext_136")]
+[node name="KitchenSink" parent="Props" unique_id=1090308899 instance=ExtResource("ext_137")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 45.5, 0, 18.4)
 
 [node name="KitchenSinkCounter" parent="Props" unique_id=2134411683 instance=ExtResource("ext_64")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 45.55, 0, 20.2)
 
-[node name="KitchenPans" parent="Props" unique_id=1090192384 instance=ExtResource("ext_112")]
+[node name="KitchenPans" parent="Props" unique_id=1090192384 instance=ExtResource("ext_113")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.8, 2.1, 14.12)
 
 [node name="KitchenIsland" parent="Props" unique_id=1555843561 instance=ExtResource("ext_64")]
@@ -7370,13 +7378,13 @@ transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.9902
 size = Vector3(0.56, 0.36, 0.4)
 at = Vector3(0, 0.18, 0)
 
-[node name="KitchenRack_1_1" parent="Props" unique_id=1297883055 instance=ExtResource("ext_125")]
+[node name="KitchenRack_1_1" parent="Props" unique_id=1297883055 instance=ExtResource("ext_126")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 41.42, 0, 25.5)
 
-[node name="KitchenRack_2_1" parent="Props" unique_id=1297884144 instance=ExtResource("ext_125")]
+[node name="KitchenRack_2_1" parent="Props" unique_id=1297884144 instance=ExtResource("ext_126")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 44.42, 0, 25.5)
 
-[node name="KitchenPhone" parent="Props" unique_id=1616862888 instance=ExtResource("ext_115")]
+[node name="KitchenPhone" parent="Props" unique_id=1616862888 instance=ExtResource("ext_116")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.5, 1.5, 14.1)
 extension = 4
 
@@ -7392,13 +7400,13 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 41, 
 [node name="KitchenCrates" parent="Props" unique_id=1319470384 instance=ExtResource("ext_67")]
 transform = Transform3D(-0.9848077, 0, -0.17364822, 0, 1, 0, 0.17364822, 0, -0.9848077, 37, 0, 25.4)
 
-[node name="SurfaceScope" parent="Props" unique_id=1495714827 instance=ExtResource("ext_114")]
+[node name="SurfaceScope" parent="Props" unique_id=1495714827 instance=ExtResource("ext_115")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 18.4)
 
 [node name="SurfaceDoor" parent="Props" unique_id=1476454469 instance=ExtResource("ext_82")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, 14.24)
 
-[node name="SurfaceLadder" parent="Props" unique_id=1837221181 instance=ExtResource("ext_132")]
+[node name="SurfaceLadder" parent="Props" unique_id=1837221181 instance=ExtResource("ext_133")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, 14.2)
 prompt = "Try the ladder"
 noise = "hotel_knock"
@@ -7406,10 +7414,10 @@ says = ["The hatch at the top is locked.", "There are seventeen rungs."]
 size = Vector3(0.6, 2, 0.3)
 at = Vector3(0, 1.1, 0.15)
 
-[node name="SurfaceBoard" parent="Props" unique_id=1475970233 instance=ExtResource("ext_111")]
+[node name="SurfaceBoard" parent="Props" unique_id=1475970233 instance=ExtResource("ext_112")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4, 1.65, 23.88)
 
-[node name="SurfacePhone" parent="Props" unique_id=1492336683 instance=ExtResource("ext_115")]
+[node name="SurfacePhone" parent="Props" unique_id=1492336683 instance=ExtResource("ext_116")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.16, 1.5, 17.2)
 extension = 8
 
@@ -7423,7 +7431,7 @@ fixed = true
 transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, 1.05, 0.765, 23.2)
 text = "basement_vault/letter_up"
 
-[node name="SurfaceDesk" parent="Props" unique_id=1476443704 instance=ExtResource("ext_137")]
+[node name="SurfaceDesk" parent="Props" unique_id=1476443704 instance=ExtResource("ext_138")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.2, 0, 23.4)
 
 [node name="SurfaceChair" parent="Props" unique_id=1476904312 instance=ExtResource("ext_84")]
@@ -7432,7 +7440,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0, 22.5)
 [node name="SurfaceBench" parent="Props" unique_id=1475624529 instance=ExtResource("ext_104")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 7.6, 0, 21.5)
 
-[node name="SurfacePoster" parent="Props" unique_id=2010922126 instance=ExtResource("ext_116")]
+[node name="SurfacePoster" parent="Props" unique_id=2010922126 instance=ExtResource("ext_117")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 7.88, 1.6, 19.6)
 index = 4
 

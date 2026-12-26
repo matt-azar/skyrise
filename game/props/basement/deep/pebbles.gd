@@ -28,6 +28,7 @@ func _ready() -> void:
 func _on_used(player: Player) -> void:
 	var item := Held.new(ID, "Flat stone", Vector3(0.1, 0.03, 0.08))
 	item.verb = "Skip it"
+	item.own_throw = true
 	var mesh := MeshInstance3D.new()
 	mesh.mesh = Shapes.sphere(Vector3(0.1, 0.028, 0.08), Blocks.material("#3d4142 r0.45"), 10)
 	mesh.position.y = 0.014

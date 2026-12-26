@@ -7,7 +7,8 @@
                                        shadow stays on the floor until the next bake
 
 Run it after scripts/generate. A merged prop is unwrapped again when any part of it moves, which would put
-its light in the wrong places. Where only points moved, by at most 6 mm, the old unwrapping is put back.
+its light in the wrong places. Where only points moved, by at most 6 mm (10 cm with --moved), the old
+unwrapping is put back.
 """
 import base64
 import hashlib
@@ -21,6 +22,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 STAMP = "; built from "
 MOST = 0.006
+MOST_MOVED = 0.1
 MESH = re.compile(r'"attribute_data": PackedByteArray\("([^"]*)"\),\n"format": (\d+),\n"index_count": (\d+),\n"index_data": PackedByteArray\("([^"]*)"\)'
                   r'(.*?)"vertex_count": (\d+),\n"vertex_data": PackedByteArray\("([^"]*)"\)', re.S)
 
@@ -34,21 +36,45 @@ def plain(text):
     return lines[0] + "\n" + lines[2] if len(lines) > 2 and lines[1].startswith(STAMP) else text
 
 
-def keep_unwrapping(old, new):
+def points(mesh):
+    count = int(mesh[6])
+    data = base64.b64decode(mesh[7])
+    return np.frombuffer(data[:count * 12], dtype=np.float32).reshape(-1, 3), data[count * 12:]
+
+
+def move_old(old, new):
+    """The old mesh with its points where the new one has them, or nothing. For a mesh that was cut into
+    other pieces when it was unwrapped again, though its shape is nearly the same."""
+    if old[2] != new[2]:
+        return None
+    one, rest = points(old)
+    two = points(new)[0]
+    away = np.linalg.norm(one[:, None] - two[None], axis=2)
+    nearest = away.argmin(axis=1)
+    if away.min(axis=1).max() > MOST or away.min(axis=0).max() > MOST or len(np.unique(two[nearest], axis=0)) < 0.99 * len(np.unique(two, axis=0)):
+        return None
+    text = old[0]
+    return text.replace(old[7], base64.b64encode(two[nearest].tobytes() + rest).decode())
+
+
+def keep_unwrapping(old, new, most=MOST):
     """The new text with the old places on the lightmap, and whether that was possible."""
     before, after = list(MESH.finditer(old)), list(MESH.finditer(new))
     if len(before) != len(after):
         return new, False
     out, at = [], 0
     for a, b in zip(before, after):
-        if a[2] != b[2] or a[4] != b[4] or a[6] != b[6] or len(a[1]) != len(b[1]):
-            return new, False
-        count = int(a[6])
-        one, two = (np.frombuffer(base64.b64decode(m[7])[:count * 12], dtype=np.float32) for m in (a, b))
-        if np.abs(one - two).max(initial=0) > MOST:
-            return new, False
-        out += [new[at:b.start(1)], a[1]]
-        at = b.end(1)
+        if a[2] == b[2] and a[4] == b[4] and a[6] == b[6] and len(a[1]) == len(b[1]):
+            if np.abs(points(a)[0] - points(b)[0]).max(initial=0) > most:
+                return new, False
+            out += [new[at:b.start(1)], a[1]]
+            at = b.end(1)
+        else:
+            text = move_old(a, b)
+            if text is None:
+                return new, False
+            out += [new[at:b.start()], text]
+            at = b.end()
     return "".join(out) + new[at:], True
 
 
@@ -79,7 +105,7 @@ def main():
             bad[path] = "new"
             continue
         new = (ROOT / path).read_text()
-        text, kept = keep_unwrapping(plain(old), plain(new))
+        text, kept = keep_unwrapping(plain(old), plain(new), MOST_MOVED if moved else MOST)
         if not kept:
             bad[path] = "another shape"
         elif text != plain(new) and write:

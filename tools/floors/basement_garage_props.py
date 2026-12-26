@@ -143,6 +143,8 @@ def build(ramp):
         "garage_bike": prop([tube([[0, .33 + .32 * math.sin(math.tau * i / 24), z + .32 * math.cos(math.tau * i / 24)] for i in range(25)], .014, "#1b1b1b r0.8") for z in (-.52, .52)]
                             + [tube(p, .015, "#2c6b4a r0.4") for p in ([[0, .33, -.52], [0, .85, -.2], [0, .82, .32], [0, .33, .02], [0, .85, -.2]], [[0, .33, -.52], [0, .33, .02]], [[0, .82, .32], [0, .33, .52]])] + [tube([[-.26, .98, .22], [-.2, 1.0, .34], [.2, 1.0, .34], [.26, .98, .22]], .012, "chrome"), tube([[0, .82, .32], [0, 1.0, .34]], .012, "chrome"), b(.14, .05, .26, 0, .9, -.24, "#1b1b1b r0.7", r=.02), tube([[0, .85, -.2], [0, .92, -.22]], .012, "chrome"), hit(.3, .95, 1.6, 0, 0, 0)], merge=True),
     }
+    # Added after the light was baked, so they are lit by probes.
+    for name in ("course", "loose", "tire_alley"): P_["garage_" + name] = script(name) | {"moves": True}
     return P_
 
 

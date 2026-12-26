@@ -262,6 +262,37 @@ def vault_tin():
     return mix(0.9, (0, shape(band(noise(0.35), 1400, 7000), 0.03, 0.05), 0.5), (0.36, ring(610, METAL, 0.45), 0.8), (0.4, ring(870, METAL, 0.3), 0.4))
 
 
+def vault_pong_bat():
+    """A rubber bat against a celluloid ball."""
+    return mix(0.16, (0, ring(820, [(1, 1, 0.035), (1.9, 0.5, 0.02), (3.3, 0.2, 0.01)], 0.12), 1.0), (0, hit(0.03, 500, 4200, 0.006), 0.6))
+
+
+def vault_pong_table():
+    """The ball on a painted table."""
+    return mix(0.16, (0, ring(1180, [(1, 1, 0.03), (2.3, 0.4, 0.014)], 0.12), 1.0), (0, ring(240, WOOD, 0.1), 0.5), (0, hit(0.02, 1200, 7000, 0.004), 0.5))
+
+
+def vault_marble_tap():
+    """A glass marble on a strip of tin."""
+    return mix(0.3, (0, ring(1720, METAL, 0.14) * 0.6, 0.8), (0, ring(4300, GLASS, 0.05), 0.4), (0, hit(0.02, 2500, 9000, 0.004), 0.5))
+
+
+def vault_marble_jar():
+    """A marble drops into a jam jar and settles."""
+    x = silence(1.1)
+    for at, loud in ((0, 1.0), (0.11, 0.55), (0.19, 0.32), (0.245, 0.2), (0.28, 0.12)):
+        x += mix(1.1, (at, ring(2350, GLASS, 0.6), loud), (at, hit(0.015, 3000, 9000, 0.003), 0.4 * loud))
+    return x
+
+
+def vault_marble_floor():
+    """A marble hops on linoleum and is caught."""
+    x = silence(0.9)
+    for at, loud in ((0, 1.0), (0.2, 0.6), (0.34, 0.36), (0.44, 0.2), (0.5, 0.12)):
+        x += mix(0.9, (at, ring(980, WOOD, 0.1), loud), (at, ring(3900, GLASS, 0.04), 0.25 * loud))
+    return x
+
+
 def main():
     made = {name: made_by for name, made_by in globals().items() if name.startswith(("vault_", "loop_vault_"))}
     wanted = sys.argv[1:] or [name for name in made if not (OUT / f"{name}.ogg").exists()]

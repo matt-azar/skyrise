@@ -370,6 +370,51 @@ def subway_climb():
     return mix(0.8, (0, ring(410, IRON, 0.2), 0.3), (0, _thud(120, 0.08, 1400), 0.7), (0.26, ring(440, IRON, 0.2), 0.3), (0.26, _thud(124, 0.08, 1400), 0.7), (0.52, _thud(90, 0.12, 900), 0.9))
 
 
+# The wheel shop and the horseshoes
+
+def subway_wheels_push():
+    """Two hands on cold iron, and the first grind of a wheel on its rail."""
+    grind = shape(band(noise(0.5), 90, 700), 0.12, 0.3) * _drift(0.5, 30, 0.4)
+    return mix(0.6, (0, _thud(120, 0.07, 500), 0.4), (0.03, grind, 0.8), (0.05, shape(ring(196, IRON, 0.4), 0.1, 0.25), 0.12))
+
+
+def subway_wheels_meet():
+    """Half a ton of iron knocking against another."""
+    return room(mix(2.0, (0, _thud(70, 0.2, 900), 0.9), (0, ring(233, IRON, 1.4), 0.7), (0.006, ring(311, [(1, 1, 1.1), (2.4, 0.5, 0.8), (4.1, 0.3, 0.4)], 1.4), 0.4), (0, _tick(800, 6000, 0.02), 0.7)), 1.2, 0.2)
+
+
+def subway_table_turn():
+    """The turntable goes round on its rollers and drops into its catch."""
+    n = 1.7
+    rumble = shape(band(noise(n), 40, 260) * _drift(n, 11, 0.5), 0.2, 0.25) * 1.4
+    creak = shape(sine(slide(310, 265, 0.5), 0.5) * _drift(0.5, 40, 0.8), 0.1, 0.2)
+    x = mix(n + 0.5, (0, rumble, 0.9), (0.5, creak, 0.06), (n, _thud(95, 0.12, 1200), 0.8), (n, ring(420, IRON, 0.4), 0.25))
+    for i in range(12):
+        x += mix(n + 0.5, (0.08 + i * 0.133, _tick(500, 2600, 0.014), 0.22))
+    return x
+
+
+def subway_shoe_pick():
+    return mix(0.5, (0, ring(1310, IRON, 0.3), 0.5), (0.05, ring(1480, IRON, 0.3), 0.35), (0, _tick(2000, 8000, 0.006), 0.4))
+
+
+def subway_shoe_stake():
+    """A horseshoe against an iron stake."""
+    return room(mix(1.8, (0, ring(1568, [(1, 1, 1.0), (2.41, 0.7, 0.7), (3.9, 0.4, 0.35)], 1.5), 0.9), (0.03, ring(1840, IRON, 0.7), 0.4), (0.09, ring(1568, IRON, 0.5), 0.25), (0, _tick(1800, 9000, 0.01), 0.9)), 1.0, 0.2)
+
+
+def subway_shoe_sand():
+    return mix(0.45, (0, _thud(62, 0.12, 420), 0.9), (0.004, decay(band(noise(0.3), 900, 5200), 0.07, 0.004), 0.5))
+
+
+def subway_shoe_ground():
+    """A horseshoe on cobbles."""
+    x = silence(1.0)
+    for at, loud, pitch in ((0, 1.0, 1180), (0.13, 0.5, 1290), (0.21, 0.28, 1240), (0.26, 0.14, 1330)):
+        x += mix(1.0, (at, ring(pitch, IRON, 0.3), 0.6 * loud), (at, _tick(1200, 7000, 0.012), loud))
+    return room(x, 1.0, 0.2, tail=False)
+
+
 def main():
     wanted = sys.argv[1:]
     for name, made in list(globals().items()):

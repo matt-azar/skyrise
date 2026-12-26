@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 8f1d60d567d9b786165dbe6461e37c1d as c6eb57c64f19f3ac82c173737327dba6
+
+[ext_resource type="Script" path="res://game/props/basement/plant/ice_lane.gd" id="ext_1"]
+
+[node name="PlantIceLane" type="StaticBody3D" unique_id=327075748]
+script = ExtResource("ext_1")

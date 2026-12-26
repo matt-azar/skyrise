@@ -29,6 +29,19 @@ func test_a_ride_brings_the_whole_floor() -> void:
 	equal(found.size(), saved.size(), "things that keep their state")
 
 
+## Godot goes on trying to draw a reflection that left the tree, and complains, until
+## it is freed.
+func test_no_reflection_outlives_its_floor() -> void:
+	await start_on(12)
+	var reflections := game.floors.floor_root.find_children("*", "ReflectionProbe", true, false)
+	check(not reflections.is_empty(), "the floor has no reflections")
+	var left: Array[int] = []
+	game.floors.changed.connect(func() -> void:
+		left.append(reflections.filter(func(probe: Variant) -> bool: return is_instance_valid(probe)).size()), CONNECT_ONE_SHOT)
+	await ride_to(52)
+	equal(left, [0] as Array[int], "reflections left as the floor went")
+
+
 func test_a_second_ride_waits_its_turn() -> void:
 	await start_game()
 	game.player.place(game.elevator.global_position + Vector3.UP * 0.02, PI, 0.0)
