@@ -1,6 +1,6 @@
 {
 	"tombs": [
-		{"x":7.4,"z":6.2,"yaw":-62,"size":1.3,"design":0,"lid":1,"lies":"fallen","fire":0.8,"heat":0.75,"who":"","lean":[0.0,0.0],"open":62.0,"sunk":0.25,"y":-0.306},
+		{"x":7.4,"z":6.2,"yaw":-62,"size":1.3,"design":0,"lid":1,"lies":"fallen","fire":0.8,"heat":0.75,"who":"","lean":[0.0,0.0],"open":62.0,"sunk":0.1,"y":-0.156},
 		{"x":-5.0,"z":-7.2,"yaw":18,"size":1.4,"design":3,"lid":6,"lies":"against","fire":1.0,"heat":0.5,"who":"","lean":[0.0,0.0],"open":62.0,"sunk":0.1,"y":-0.039},
 		{"x":-3.6,"z":16.2,"yaw":12,"size":1.05,"design":1,"lid":7,"lies":"none","fire":1.0,"heat":0.7,"who":"","lean":[0.0,0.0],"open":62.0,"sunk":0.1,"y":-0.226},
 		{"x":-4.9,"z":22.6,"yaw":24,"size":1.15,"design":0,"lid":0,"lies":"open","fire":1.0,"heat":0.7,"who":"","lean":[3.0,-4.0],"open":58,"sunk":0.12,"y":-0.207},

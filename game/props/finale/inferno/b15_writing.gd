@@ -31,7 +31,7 @@ func _ready() -> void:
 	# Its long side is level, and its face looks out from the tomb.
 	var up := -lid.basis.x.normalized()
 	var out := lid.basis.y.normalized()
-	var face := pivot(lid * Vector3(0, 0.183, 0)) # Just over the highest point of the worn stone.
+	var face := pivot(lid * Vector3(0, 0.197, 0)) # Just over the highest point of the worn stone.
 	face.basis = Basis(up.cross(out), up, out)
 	var quad := QuadMesh.new()
 	quad.size = SIZE * lid.basis.x.length()
