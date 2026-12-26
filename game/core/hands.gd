@@ -131,7 +131,7 @@ func put_down() -> Dropped:
 
 ## Throws the item where the player looks. `strength` runs from 0 to 1. Null if it flies in a way of its own.
 func throw(strength: float) -> Dropped:
-	if item != null and item.own_throw:
+	if _flies_itself():
 		item.on_use.call(_player)
 		return null
 	var dropped := put_down()
@@ -151,6 +151,14 @@ func throw(strength: float) -> Dropped:
 	Sounds.play(self, "throw", Vector3(0.2, -0.1, -0.3), lerpf(-26.0, -14.0, strength), randf_range(0.9, 1.1))
 	_learned(THROWN)
 	return dropped
+
+
+## False once the floor whose script throws the item is gone. Then it is thrown like anything else.
+func _flies_itself() -> bool:
+	if item == null or not item.own_throw or not item.on_use.is_valid():
+		return false
+	var thrower := item.on_use.get_object() as Node
+	return thrower == null or thrower.is_inside_tree()
 
 
 func _learned(what: String) -> void:
@@ -177,7 +185,7 @@ func describe() -> void:
 	if not Facts.has(EXAMINED):
 		words += "     [R]  Hold to look closely"
 	words += "     [Q]  Put down"
-	if not Facts.has(THROWN) and not item.own_throw:
+	if not Facts.has(THROWN) and not _flies_itself():
 		words += ", hold to throw"
 	Captions.carry(self, words)
 

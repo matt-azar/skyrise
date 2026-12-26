@@ -17,6 +17,7 @@ var _turn := 0.0
 static func make() -> Held:
 	var held := Held.new(&"paper_dart", "Paper dart", Vector3(0.1, 0.04, 0.24))
 	held.verb = "Throw"
+	held.own_throw = true
 	var dart := MeshInstance3D.new()
 	dart.mesh = shape()
 	held.add_child(dart)

@@ -17,6 +17,7 @@ func _ready() -> void:
 func _take(player: Player) -> void:
 	var held := Held.new(&"rome_tiber_pebble", "Pebble", Vector3(0.07, 0.025, 0.06))
 	held.verb = "Throw it, low and level"
+	held.own_throw = true
 	held.mass = 0.1
 	held.pose = Transform3D(Basis.IDENTITY, Vector3(0.18, -0.17, -0.38))
 	_stone(held).position.y = 0.012

@@ -447,6 +447,7 @@ func _make_dish() -> void:
 func _new_coin() -> Held:
 	var coin := Held.new(COIN_ID, "Coin", Vector3(0.036, 0.012, 0.036))
 	coin.verb = "Toss"
+	coin.own_throw = true
 	coin.pose = Transform3D(Basis.from_euler(Vector3(1.05, 0.3, 0)), Vector3(0.13, -0.15, -0.36))
 	coin.mass = 0.05
 	coin.on_use = func(player: Player) -> void: toss(player)

@@ -176,6 +176,7 @@ func _pick_up(by: Player) -> void:
 	item.pose = Transform3D(Basis(Vector3.UP, 0.5), Vector3(0, -0.52, -0.55))
 	item.mass = 5.0
 	item.verb = "Throw"
+	item.own_throw = true
 	item.on_use = _throw
 	Hands.of(by).take(item)
 	body.visible = false

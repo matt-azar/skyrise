@@ -9,6 +9,7 @@ const TRIM := 2.0 # Meters a second at which it holds itself up.
 func _init() -> void:
 	super(&"moon_plane", "Paper plane", Vector3(0.19, 0.06, 0.28))
 	verb = "Throw"
+	own_throw = true
 	mass = 0.02
 	on_use = _throw
 	pose = Transform3D(Basis.from_euler(Vector3(0.12, 0.1, 0)), Vector3(0.17, -0.12, -0.42))
@@ -24,7 +25,7 @@ func _throw(player: Player) -> void:
 	var way := -player.camera.global_basis.z
 	Hands.of(player).give()
 	var flight := Flight.new(self, way)
-	FloorManager.containing(player.get_tree().get_first_node_in_group(MoonBase.GROUP)).floor_root.add_child(flight)
+	(player.get_tree().get_first_node_in_group(FloorManager.GROUP) as FloorManager).floor_root.add_child(flight)
 	flight.global_transform = Transform3D(Basis.looking_at(way), from.origin + way * 0.1)
 	Sounds.play(flight, "moon_living_whoosh", Vector3.ZERO, -8.0)
 
