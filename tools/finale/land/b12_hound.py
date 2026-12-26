@@ -519,6 +519,7 @@ def neck(look=False):
         return w / np.linalg.norm(w, axis=1, keepdims=True)
     size = lambda p: np.clip((p[:, 1] + 0.5) * 1.6, 0, 1) * (0.55 + 0.6 * np.clip(p[:, 1], 0, 1)) + 0.35 * (p[:, 1] < -0.62)
     c.fur(flow, size, 1.5, 0.2, 4, curl=0.55, lift=0.75, steps=11, rooted=True, where=lambda p: (p[:, 2] > 0.2) & (p[:, 2] < 5.25), order=lambda p: -p[:, 2])
+    c.close(0.12)
     c.model("neck", 15000, look=look)
 
 
