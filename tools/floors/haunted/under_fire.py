@@ -81,12 +81,7 @@ def line_posts():
 
 def trunks():
     """Left by guests of the firm, and never asked for."""
-    p = []
-    for x, y, w, h, d, turn, mat in ((0, 0, 1.0, 0.48, 0.55, 0, "#3a2c22 r0.7"), (0.05, 0.48, 0.8, 0.34, 0.46, 7, "#2c3a34 r0.7"), (-0.04, 0.82, 0.56, 0.2, 0.38, -9, "#5a3422 r0.6")):
-        p += [s(w, h, d, x, y, 0.3, mat, r=0.02, turn=[0, turn, 0])]
-        p += [b(0.045, h + 0.012, d + 0.014, x + k * w * 0.3, y - 0.002, 0.3 - k * w * 0.3 * math.sin(math.radians(turn)), BOARDS, turn=[0, turn, 0]) for k in (-1, 1)]
-        p.append(b(0.08, 0.07, 0.02, x + math.sin(math.radians(turn)) * d / 2, y + h * 0.62, 0.3 + d / 2 * math.cos(math.radians(turn)), BRASS, turn=[0, turn, 0]))
-    return p
+    return [s(w, h, d, x, y, 0.3, "none", turn=[0, turn, 0]) for x, y, w, h, d, turn in ((0, 0, 1.0, 0.48, 0.55, 0), (0.05, 0.48, 0.8, 0.34, 0.46, 7), (-0.04, 0.82, 0.56, 0.2, 0.38, -9))]
 
 
 def meter():
@@ -113,7 +108,7 @@ PROPS = {
     "haunted_under_fire_bench": prop(bench(), models=[model("bench_vice_01", 0.62, 0.98, 0.42)]),
     "haunted_under_fire_tools": prop(tool_wall()),
     "haunted_under_fire_washing": prop(line_posts(), script=SCRIPTS + "washing", merge=True),
-    "haunted_under_fire_trunks": prop(trunks()),
+    "haunted_under_fire_trunks": prop(trunks(), models=[model("trunk_stack")], merge=True),
     "haunted_under_fire_meter": prop(meter(), script=SCRIPTS + "gas_meter"),
     "haunted_under_fire_lunch": prop(mug(), script=SCRIPTS + "lunch"),
     "haunted_under_fire_table": prop([hit(1.1, 0.78, 0.66, 0, 0, 0)], models=[model("wooden_table_02")]),

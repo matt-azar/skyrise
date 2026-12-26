@@ -279,7 +279,9 @@
     "res://art/textures/basement_paint/roughness.jpg",
     "res://art/materials/basement_floor.tres",
     "res://art/sounds/elevator_ding.ogg",
-    "res://art/sounds/elevator_doors.ogg"
+    "res://art/sounds/elevator_doors.ogg",
+    "res://art/models/wall_telephone/wall_telephone.gltf",
+    "res://art/models/handcar/handcar.gltf"
   ],
   "basement_vault": [
     "res://art/models/basement_fedora_gray/basement_fedora_gray.gltf",
@@ -325,7 +327,10 @@
     "res://art/sounds/loop_hotel_kettle.ogg",
     "res://art/textures/basement_vault/street.jpg",
     "res://art/sounds/elevator_ding.ogg",
-    "res://art/sounds/elevator_doors.ogg"
+    "res://art/sounds/elevator_doors.ogg",
+    "res://art/models/shelter_telephone/shelter_telephone.gltf",
+    "res://art/models/telephone_handset/telephone_handset.gltf",
+    "res://art/models/shelter_range/shelter_range.gltf"
   ],
   "basement_plant": [
     "res://art/models/basement_coal_shovel/basement_coal_shovel.gltf",
@@ -358,7 +363,8 @@
     "res://art/sounds/loop_plant_hoist.ogg",
     "res://art/sounds/elevator_ding.ogg",
     "res://art/sounds/elevator_doors.ogg",
-    "res://art/textures/plant_safety.webp"
+    "res://art/textures/plant_safety.webp",
+    "res://art/models/wall_telephone/wall_telephone.gltf"
   ],
   "basement_freight": [
     "res://art/models/basement_extinguisher/basement_extinguisher.gltf",
@@ -392,7 +398,8 @@
     "res://art/models/crowbar_01/textures/crowbar_01_arm_1k.jpg",
     "res://art/models/crowbar_01/textures/crowbar_01_nor_gl_1k.jpg",
     "res://art/sounds/elevator_ding.ogg",
-    "res://art/sounds/elevator_doors.ogg"
+    "res://art/sounds/elevator_doors.ogg",
+    "res://art/models/horn_gramophone/horn_gramophone.gltf"
   ],
   "basement_garage": [
     "res://art/models/basement_extinguisher/basement_extinguisher.gltf",
@@ -422,7 +429,8 @@
     "res://art/sounds/loop_garage_roll.ogg",
     "res://art/sounds/loop_garage_air.ogg",
     "res://art/sounds/elevator_ding.ogg",
-    "res://art/sounds/elevator_doors.ogg"
+    "res://art/sounds/elevator_doors.ogg",
+    "res://art/models/creeper/creeper.gltf"
   ],
   "restaurant": [
     "res://art/materials/metal.tres",
@@ -1582,7 +1590,8 @@
     "res://art/pictures/hotel/andes.jpg",
     "res://art/pictures/hotel/boulevard.jpg",
     "res://art/sounds/elevator_ding.ogg",
-    "res://art/sounds/elevator_doors.ogg"
+    "res://art/sounds/elevator_doors.ogg",
+    "res://art/models/barber_bottles/barber_bottles.gltf"
   ],
   "office80": [
     "res://art/textures/office80_posters/evening_star.webp",
@@ -1648,7 +1657,8 @@
     "res://art/sounds/loop_office80_film_wind.ogg",
     "res://art/sounds/loop_office80_reader_fan.ogg",
     "res://art/sounds/elevator_ding.ogg",
-    "res://art/sounds/elevator_doors.ogg"
+    "res://art/sounds/elevator_doors.ogg",
+    "res://art/models/tower_globe/tower_globe.gltf"
   ],
   "office": [
     "res://art/sounds/loop_fridge.ogg",
@@ -2333,7 +2343,8 @@
     "res://art/textures/security/workshop_cards.png",
     "res://art/sounds/elevator_ding.ogg",
     "res://art/sounds/elevator_doors.ogg",
-    "res://art/sounds/clock_tick.ogg"
+    "res://art/sounds/clock_tick.ogg",
+    "res://art/models/laced_boots/laced_boots.gltf"
   ],
   "secret_lab": [
     "res://game/props/secret_lab/files_marks.gdshader",
@@ -3480,7 +3491,9 @@
     "res://art/textures/haunted_corridor/faces.webp",
     "res://art/sounds/loop_penthouse_music_box.ogg",
     "res://art/sounds/elevator_ding.ogg",
-    "res://art/sounds/elevator_doors.ogg"
+    "res://art/sounds/elevator_doors.ogg",
+    "res://art/models/basement_coal_shovel/basement_coal_shovel.gltf",
+    "res://art/models/basement_spade/basement_spade.gltf"
   ],
   "suburb": [
     "res://art/materials/suburb_paint_sky.tres",
@@ -4087,7 +4100,15 @@
     "res://art/sounds/moon_living_record_silvery.ogg",
     "res://game/props/moon/rover_tracks.gdshader",
     "res://art/sounds/elevator_ding.ogg",
-    "res://art/sounds/elevator_doors.ogg"
+    "res://art/sounds/elevator_doors.ogg",
+    "res://art/models/moon_lettuce/moon_lettuce.gltf",
+    "res://art/models/moon_cake/moon_cake.gltf",
+    "res://art/models/moon_supper/moon_supper.gltf",
+    "res://art/models/moon_bedding/moon_bedding.gltf",
+    "res://art/models/moon_sock/moon_sock.gltf",
+    "res://art/models/moon_locker_things/moon_locker_things.gltf",
+    "res://art/models/moon_glove_box/moon_glove_box.gltf",
+    "res://art/models/moon_hamper/moon_hamper.gltf"
   ],
   "jazz_club": [
     "res://art/models/jazz_band_bass/bass.glb",

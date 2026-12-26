@@ -1065,13 +1065,7 @@
     ]},
     "freight_telephone": {"merge": true, "script": "res://game/props/basement/freight/telephone.gd", "models": [{"scene": "res://art/models/basement_telephone/basement_telephone.gltf", "at": [0, 0, 0]}], "boxes": [
     ]},
-    "freight_gramophone": {"merge": true, "script": "res://game/props/basement/freight/gramophone.gd", "boxes": [
-      {"size": [0.42, 0.26, 0.42], "at": [0, 0, 0], "material": "#6b4727 r0.55", "radius": 0.02, "solid": false},
-      {"size": [0.46, 0.03, 0.46], "at": [0, 0, 0], "material": "#6b4727 r0.55", "solid": false},
-      {"size": [0.3, 0.02, 0.3], "at": [0, 0.27, 0.02], "material": "#2f4a38 r0.95", "solid": false, "shape": "cylinder"},
-      {"size": [0.28, 0.44, 0.36], "at": [0, 0, 0], "material": "#a9abad r0.35 m0.8", "radius": 0.012, "solid": false, "shape": "tube", "points": [[0, 0.31, 0.06], [0.14, 0.36, -0.06], [0.1, 0.44, -0.18]], "sides": 8},
-      {"size": [0.2, 0.78, 0.48], "at": [0, 0, 0], "material": "#b08a3c r0.35 m0.9", "radius": 0.025, "solid": false, "shape": "tube", "points": [[0.1, 0.44, -0.18], [0.02, 0.6, -0.24], [0, 0.78, -0.16]], "sides": 8},
-      {"size": [0.58, 0.4, 0.58], "at": [0, 0.74, -0.18], "material": "#b08a3c r0.35 m0.9", "turn": [58, 0, 0], "solid": false, "shape": "lathe", "points": [[0.03, 0], [0.05, 0.12], [0.1, 0.24], [0.19, 0.34], [0.29, 0.4], [0.28, 0.4], [0.17, 0.33], [0.08, 0.22], [0, 0.08]], "sides": 18},
+    "freight_gramophone": {"merge": true, "script": "res://game/props/basement/freight/gramophone.gd", "models": [{"scene": "res://art/models/horn_gramophone/horn_gramophone.gltf", "at": [0, 0, 0], "only": ["horn_gramophone"]}], "boxes": [
       {"size": [0.44, 0.3, 0.44], "at": [0, 0, 0], "material": "none"}
     ]},
     "freight_sign": {"script": "res://game/props/basement/freight/sign.gd", "boxes": [
@@ -1143,27 +1137,7 @@
       {"size": [0.05, 0.07, 0.002], "at": [0.97, 1.2, 0.27], "material": "#d9c594 r0.9", "solid": false},
       {"size": [2.2, 1.75, 0.45], "at": [0, 0, 0], "material": "none"}
     ]},
-    "freight_bicycle": {"merge": true, "boxes": [
-      {"size": [0.67, 0.012, 0.67], "at": [0, 0.34, -0.52], "material": "#1e1c1b r0.5", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0.31, -0.012], [0.335, 0], [0.31, 0.012], [0.305, 0]], "sides": 22},
-      {"size": [0.003, 0.62, 0.003], "at": [0, 0.03, -0.52], "material": "#a9abad r0.35 m0.8", "turn": [0, 0, 0], "solid": false},
-      {"size": [0.003, 0.62, 0.003], "at": [0, 0.03, -0.52], "material": "#a9abad r0.35 m0.8", "turn": [30, 0, 0], "solid": false},
-      {"size": [0.003, 0.62, 0.003], "at": [0, 0.03, -0.52], "material": "#a9abad r0.35 m0.8", "turn": [60, 0, 0], "solid": false},
-      {"size": [0.003, 0.62, 0.003], "at": [0, 0.03, -0.52], "material": "#a9abad r0.35 m0.8", "turn": [90, 0, 0], "solid": false},
-      {"size": [0.003, 0.62, 0.003], "at": [0, 0.03, -0.52], "material": "#a9abad r0.35 m0.8", "turn": [120, 0, 0], "solid": false},
-      {"size": [0.003, 0.62, 0.003], "at": [0, 0.03, -0.52], "material": "#a9abad r0.35 m0.8", "turn": [150, 0, 0], "solid": false},
-      {"size": [0.67, 0.012, 0.67], "at": [0, 0.34, 0.52], "material": "#1e1c1b r0.5", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0.31, -0.012], [0.335, 0], [0.31, 0.012], [0.305, 0]], "sides": 22},
-      {"size": [0.003, 0.62, 0.003], "at": [0, 0.03, 0.52], "material": "#a9abad r0.35 m0.8", "turn": [0, 0, 0], "solid": false},
-      {"size": [0.003, 0.62, 0.003], "at": [0, 0.03, 0.52], "material": "#a9abad r0.35 m0.8", "turn": [30, 0, 0], "solid": false},
-      {"size": [0.003, 0.62, 0.003], "at": [0, 0.03, 0.52], "material": "#a9abad r0.35 m0.8", "turn": [60, 0, 0], "solid": false},
-      {"size": [0.003, 0.62, 0.003], "at": [0, 0.03, 0.52], "material": "#a9abad r0.35 m0.8", "turn": [90, 0, 0], "solid": false},
-      {"size": [0.003, 0.62, 0.003], "at": [0, 0.03, 0.52], "material": "#a9abad r0.35 m0.8", "turn": [120, 0, 0], "solid": false},
-      {"size": [0.003, 0.62, 0.003], "at": [0, 0.03, 0.52], "material": "#a9abad r0.35 m0.8", "turn": [150, 0, 0], "solid": false},
-      {"size": [0.01, 0.82, 1.04], "at": [0, 0, 0], "material": "#7a2a22 r0.35", "radius": 0.015, "solid": false, "shape": "tube", "points": [[0, 0.34, 0.52], [0, 0.32, 0.08], [0, 0.82, 0.2], [0, 0.34, 0.52]], "sides": 8},
-      {"size": [0.01, 0.84, 0.72], "at": [0, 0, 0], "material": "#7a2a22 r0.35", "radius": 0.015, "solid": false, "shape": "tube", "points": [[0, 0.32, 0.08], [0, 0.78, -0.36], [0, 0.84, 0.2]], "sides": 8},
-      {"size": [0.01, 0.94, 1.04], "at": [0, 0, 0], "material": "#7a2a22 r0.35", "radius": 0.015, "solid": false, "shape": "tube", "points": [[0, 0.34, -0.52], [0, 0.94, -0.3]], "sides": 8},
-      {"size": [0.52, 1, 0.6], "at": [0, 0, 0], "material": "#a9abad r0.35 m0.8", "radius": 0.011, "solid": false, "shape": "tube", "points": [[-0.26, 0.98, -0.16], [-0.2, 1, -0.3], [0.2, 1, -0.3], [0.26, 0.98, -0.16]], "sides": 8},
-      {"size": [0.14, 0.05, 0.25], "at": [0, 0.88, 0.24], "material": "#3b2417 r0.6", "radius": 0.02, "solid": false},
-      {"size": [0.17, 0.006, 0.17], "at": [0.03, 0.317, 0.08], "material": "#a9abad r0.35 m0.8", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
+    "freight_bicycle": {"merge": true, "models": [{"scene": "res://art/models/roadster_bicycle/roadster_bicycle.gltf", "at": [0, 0, 0]}], "boxes": [
       {"size": [0.3, 0.95, 1.6], "at": [0, 0, 0], "material": "none"}
     ]},
     "freight_canoe": {"merge": true, "models": [{"scene": "res://art/models/basement_canoe/basement_canoe.gltf", "at": [0, 0, 0]}], "boxes": [

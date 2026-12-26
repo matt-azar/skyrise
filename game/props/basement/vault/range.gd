@@ -1,7 +1,8 @@
 extends Prop
-## The kitchen range, with a kettle that takes water from a tap or a cup. The still
-## parts are the prop's boxes.
+## The kitchen range, with a kettle that takes water from a tap or a cup. The rest
+## is the prop's model.
 
+const Pieces := preload("res://game/props/mall/pieces.gd")
 const BOIL := 14.0
 
 var is_on := false
@@ -17,12 +18,9 @@ var _said := false
 
 func _ready() -> void:
 	remember()
-	_ring = cylinder(0.1, 0.008, Vector3(-0.22, 0.915, 0.08), "#ff5a24 r0.6 g2.2")
-	_kettle = pivot(Vector3(-0.22, 0.92, 0.08))
-	lathe([Vector2(0, 0), Vector2(0.105, 0), Vector2(0.115, 0.03), Vector2(0.1, 0.1), Vector2(0.05, 0.14), Vector2(0.045, 0.15), Vector2(0, 0.155)], Vector3.ZERO, "#7f8a80 r0.35 m0.3", _kettle)
-	tube([Vector3(0.09, 0.05, 0), Vector3(0.14, 0.09, 0), Vector3(0.155, 0.13, 0)], 0.014, "#7f8a80 r0.35 m0.3", _kettle)
-	tube([Vector3(-0.07, 0.12, 0), Vector3(-0.06, 0.2, 0), Vector3(0.06, 0.2, 0), Vector3(0.07, 0.12, 0)], 0.008, "#16171a r0.5", _kettle)
-	BarMesh.merge(_kettle)
+	_ring = cylinder(0.112, 0.008, Vector3(-0.22, 0.922, 0.08), "#ff5a24 r0.6 g2.2")
+	_kettle = pivot(Vector3(-0.22, 0.925, 0.08))
+	part(Pieces.of("shelter_range", "Kettle"), Vector3.ZERO, _kettle)
 	_steam = lathe([Vector2(0, 0), Vector2(0.012, 0.02), Vector2(0.05, 0.2), Vector2(0, 0.26)], Vector3(-0.055, 1.05, 0.08), "#ffffff r1 a0.12")
 	_whistle = loop("loop_hotel_kettle", Vector3(-0.22, 1.05, 0.08), -8.0, 20.0)
 	_knob = handle("Light the range", Vector3(0.7, 0.14, 0.12), Vector3(0, 0.8, 0.36), func(_player: Player) -> void:

@@ -6636,3 +6636,35 @@ art/sounds/d91_horn.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyri
 art/sounds/d91_sword.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work
 art/sounds/d91_bell.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work
 art/sounds/d91_name.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work
+art/models/megaphone/,"A brass megaphone on a stand, 1.6 m high, made by tools/assets/old_machines.py",Made for Skyrise,Skyrise,Own work
+art/models/horn_gramophone/,"A phonograph with a flower horn, wound by a crank. Its record and crank are apart, made by tools/assets/old_machines.py",Made for Skyrise,Skyrise,Own work
+art/models/roadster_bicycle/,"An old roadster bicycle, 1.7 m long, facing -Z. Its wheels touch y = 0, made by tools/assets/old_machines.py",Made for Skyrise,Skyrise,Own work
+art/models/wall_telephone/,"An oak wall telephone with a crank and two bells. Its back is at z = 0, made by tools/assets/old_machines.py",Made for Skyrise,Skyrise,Own work
+art/models/creeper/,"A mechanic's creeper on casters, 1.15 long with its head at -X, made by tools/assets/old_machines.py",Made for Skyrise,Skyrise,Own work
+art/models/handcar/,"A pump car for the railway, without its beam. The beam and one wheel are apart, made by tools/assets/old_machines.py",Made for Skyrise,Skyrise,Own work
+art/models/shelter_range/,"An enameled electric range from the 1950s with a pot on it, 0.9 wide. Its kettle is apart, with the spout at +X, made by tools/assets/house_things.py",Made for Skyrise,Skyrise,Own work
+art/models/examination_couch/,"A doctor's examination couch with paper on it, 1.9 long with its head at -Z, made by tools/assets/house_things.py",Made for Skyrise,Skyrise,Own work
+art/models/hospital_crib/,"A white iron hospital crib with bedding, 1.1 long, made by tools/assets/house_things.py",Made for Skyrise,Skyrise,Own work
+art/models/walnut_club_chair/,"A club chair with a walnut frame and leather cushions, seat 0.46 high, made by tools/assets/house_things.py",Made for Skyrise,Skyrise,Own work
+art/models/shelter_telephone/,"A shelter's iron wall telephone without its handset, 0.22 wide. Its back is at z = 0 and its face at 0.09, made by tools/assets/old_machines.py",Made for Skyrise,Skyrise,Own work
+art/models/stage_sandbags/,"Three sandbags for a stage, tied at the neck, 0.3 high, made by tools/assets/house_things.py",Made for Skyrise,Skyrise,Own work
+art/models/scenery_rolls/,"Two rolls of painted scenery standing on end, tied with tape, 2.1 m high, made by tools/assets/house_things.py",Made for Skyrise,Skyrise,Own work
+art/models/barber_bottles/,"Six barbers' bottles of colored glass with stoppers and blank labels, each a part standing at the origin, made by tools/assets/house_things.py",Made for Skyrise,Skyrise,Own work
+art/models/cellar_dresser/,"A keeper's dresser of old dark wood with plates, cups and a jug, 2.05 high, made by tools/assets/house_things.py",Made for Skyrise,Skyrise,Own work
+art/models/trunk_stack/,"Three old trunks and a case, one on another, 1 m wide and high. Their backs are at z = 0.02, made by tools/assets/house_things.py",Made for Skyrise,Skyrise,Own work
+art/models/stage_crates/,"A crate and a hamper with a coil of rope on it, for a stage's stores, 0.9 high, made by tools/assets/house_things.py",Made for Skyrise,Skyrise,Own work
+art/models/laced_boots/,"A pair of polished lace-up boots, 0.2 high with their toes at +Z, made by tools/assets/house_things.py",Made for Skyrise,Skyrise,Own work
+art/models/tower_globe/,"A snow globe with a tower in it, on a turned base. Its glass is up to the script. The tower stands on y = 0.032, made by tools/assets/house_things.py",Made for Skyrise,Skyrise,Own work
+art/models/sailors_fiddle/,"A sailor's fiddle and its bow, thinned from the hotel's violin. Its lowest point is y = 0, made by tools/assets/house_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moon_cake/,"A chocolate cake 0.28 across on its stand: Stand, and a Slice of an eighth whose point is the origin, made by tools/assets/moon_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moon_sock/,"A sock and its clothespin, hung from the line at the origin with the toe at +X. The sock is dyed, with its heel, toe and cuff pale, made by tools/assets/moon_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moon_locker_things/,"What the crew keeps in its lockers: Dress (to dye, hung like a coat from the origin), Blankets, GolfBag, and five Rocks in a row 0.34 long, made by tools/assets/moon_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moon_glove_box/,"What a glove box needs: Glove, a rubber gauntlet with its fingers at -Z and its thumb at -X, and Below, the nitrogen bottle and waste can under the box, made by tools/assets/moon_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moon_bench_things/,"Mr. Pokorny's bench things: a tin tool case, three spools, and the fixed half of a vise, at their places in the prop, made by tools/assets/moon_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moon_galley_goods/,"What stands on the moon base galley's two shelves and in the cupboards below, at its place in the prop, made by tools/assets/moon_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moon_supper/,"Supper on the moon: Tray (with its plate, knife, fork and spoon), Meal, Lid and Mug, each about its own place, a frozen Dinner in foil and a Tube of applesauce, made by tools/assets/moon_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moon_bedding/,"A bunk's bed, 1.86 long with its head at -X, its top at the origin: Bed (mattress, sheet and pillow) and two blankets to dye with their straps, Neat and Slept, made by tools/assets/moon_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moon_lab_stores/,"What a laboratory's supply locker holds: a sample case, a steel flask, rolled charts, a long-handled scoop and two logbooks, at their places in the prop, made by tools/assets/moon_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moon_pegboard_tools/,"Tools for the works' pegboard, 1.55 wide: four wrenches, four screwdrivers, a hammer, pliers, a rule and two rolls of tape, on the shadows painted for them, made by tools/assets/moon_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moon_lettuce/,"A head of lettuce 0.2 across. Its points go from pale ribs to full color, for a tint, made by tools/assets/moon_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moon_hamper/,"A wicker hamper 0.64 wide: Basket, with a cloth in it, a Lid that turns about its back edge at the origin, and a sage Thermos with a cup for a cap, made by tools/assets/moon_things.py",Made for Skyrise,Skyrise,Own work

@@ -5,7 +5,7 @@
     "office80_wall_calendar": {"script": "res://game/props/office80/wall_calendar.gd", "boxes": []},
     "office80_photo_frame": {"script": "res://game/props/office80/photo_frame.gd", "boxes": []},
     "office80_puzzle_cube": {"script": "res://game/props/office80/puzzle_cube.gd", "boxes": []},
-    "office80_snow_globe": {"script": "res://game/props/office80/snow_globe.gd", "boxes": [{"size": [0.085, 0.03, 0.085], "at": [0, 0, 0], "material": "#3a2418 r0.4", "shape": "cylinder", "solid": false}, {"size": [0.07, 0.006, 0.07], "at": [0, 0.029, 0], "material": "#b08a44 r0.35 m1", "shape": "cylinder", "solid": false}]},
+    "office80_snow_globe": {"script": "res://game/props/office80/snow_globe.gd", "models": [{"scene": "res://art/models/tower_globe/tower_globe.gltf", "at": [0, 0, 0]}], "boxes": []},
     "office80_nameplate": {"script": "res://game/props/office80/nameplate.gd", "boxes": []},
     "office80_pencil_cup": {"models": [{"scene": "res://art/models/office80_pencil_cup/office80_pencil_cup.gltf", "at": [0, 0, 0]}], "boxes": [
 

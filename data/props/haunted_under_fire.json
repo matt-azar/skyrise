@@ -147,19 +147,10 @@
       {"size": [0.36, 0.2, 0.3], "at": [2.2, 0.12, 0.1], "material": "#cfc4ac r0.95", "solid": false, "shape": "sphere", "sides": 12},
       {"size": [0.45, 0.25, 0.45], "at": [2.2, 0, 0.1], "material": "none"}
     ]},
-    "haunted_under_fire_trunks": {"merge": true, "boxes": [
-      {"size": [1, 0.48, 0.55], "at": [0, 0, 0.3], "material": "#3a2c22 r0.7", "radius": 0.02, "turn": [0, 0, 0]},
-      {"size": [0.045, 0.492, 0.564], "at": [-0.3, -0.002, 0.3], "material": "haunted_boards", "turn": [0, 0, 0], "solid": false},
-      {"size": [0.045, 0.492, 0.564], "at": [0.3, -0.002, 0.3], "material": "haunted_boards", "turn": [0, 0, 0], "solid": false},
-      {"size": [0.08, 0.07, 0.02], "at": [0, 0.2976, 0.575], "material": "haunted_brass", "turn": [0, 0, 0], "solid": false},
-      {"size": [0.8, 0.34, 0.46], "at": [0.05, 0.48, 0.3], "material": "#2c3a34 r0.7", "radius": 0.02, "turn": [0, 7, 0]},
-      {"size": [0.045, 0.352, 0.474], "at": [-0.19, 0.478, 0.3292], "material": "haunted_boards", "turn": [0, 7, 0], "solid": false},
-      {"size": [0.045, 0.352, 0.474], "at": [0.29, 0.478, 0.2708], "material": "haunted_boards", "turn": [0, 7, 0], "solid": false},
-      {"size": [0.08, 0.07, 0.02], "at": [0.078, 0.6908, 0.5283], "material": "haunted_brass", "turn": [0, 7, 0], "solid": false},
-      {"size": [0.56, 0.2, 0.38], "at": [-0.04, 0.82, 0.3], "material": "#5a3422 r0.6", "radius": 0.02, "turn": [0, -9, 0]},
-      {"size": [0.045, 0.212, 0.394], "at": [-0.208, 0.818, 0.2737], "material": "haunted_boards", "turn": [0, -9, 0], "solid": false},
-      {"size": [0.045, 0.212, 0.394], "at": [0.128, 0.818, 0.3263], "material": "haunted_boards", "turn": [0, -9, 0], "solid": false},
-      {"size": [0.08, 0.07, 0.02], "at": [-0.0697, 0.944, 0.4877], "material": "haunted_brass", "turn": [0, -9, 0], "solid": false}
+    "haunted_under_fire_trunks": {"merge": true, "models": [{"scene": "res://art/models/trunk_stack/trunk_stack.gltf", "at": [0, 0, 0]}], "boxes": [
+      {"size": [1, 0.48, 0.55], "at": [0, 0, 0.3], "material": "none", "turn": [0, 0, 0]},
+      {"size": [0.8, 0.34, 0.46], "at": [0.05, 0.48, 0.3], "material": "none", "turn": [0, 7, 0]},
+      {"size": [0.56, 0.2, 0.38], "at": [-0.04, 0.82, 0.3], "material": "none", "turn": [0, -9, 0]}
     ]},
     "haunted_under_fire_meter": {"merge": true, "script": "res://game/props/haunted/under/gas_meter.gd", "boxes": [
       {"size": [0.42, 0.62, 0.02], "at": [0, -0.26, 0.01], "material": "haunted_boards", "radius": 0.006, "solid": false},
