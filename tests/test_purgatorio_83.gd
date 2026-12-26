@@ -51,6 +51,14 @@ func test_purgatorio_track_finds() -> void:
 	await physics_frames(3)
 	_use("find_goal", "Hang up the wreath")
 	check(not Hands.has(game, "p83_wreath"), "the wreath is still in the hands")
+	# Thrown off the terrace, it comes back to its first post.
+	await physics_frames(3)
+	_use("find_goal", "Take the wreath")
+	var thrown := Hands.of(game.player).throw(1.0)
+	await physics_frames(3)
+	check(not _hangs("find_post"), "the wreath hangs on its post and lies on the ground too")
+	thrown.global_position = lap.to_global(Vector3(0, -40, 0))
+	await wait_until(func() -> bool: return _hangs("find_post"), 4.0, "the wreath to come back")
 	for id: String in ["start", "spout", "shell"]:
 		_use("find_" + id, "")
 	await physics_frames(5)
@@ -72,6 +80,10 @@ func test_purgatorio_track_afterward() -> void:
 
 func _angle() -> float:
 	return P83Plan.angle_of(act().player_at())
+
+
+func _hangs(id: String) -> bool:
+	return bool(prop(id).call(&"capture").wreath)
 
 
 func _use(id: String, prompt: String) -> void:
