@@ -1129,9 +1129,8 @@
       {"size": [0.02, 0.02, 0.014], "at": [0.35, 0.6, -0.208], "material": "#b08d4a r0.35 m0.85", "solid": false, "shape": "sphere", "sides": 6},
       {"size": [0.02, 0.02, 0.014], "at": [0.57, 0.6, -0.208], "material": "#b08d4a r0.35 m0.85", "solid": false, "shape": "sphere", "sides": 6},
       {"size": [0.02, 0.02, 0.014], "at": [0.79, 0.6, -0.208], "material": "#b08d4a r0.35 m0.85", "solid": false, "shape": "sphere", "sides": 6},
-      {"size": [0.4, 0.05, 0.46], "at": [-0.5, 0.44, 0.06], "material": "#7c7a70 r0.95", "radius": 0.02, "solid": false},
-      {"size": [0.402, 0.012, 0.05], "at": [-0.5, 0.48, 0.2], "material": "#e4dfcd r0.5", "solid": false},
-      {"size": [0.36, 0.1, 0.3], "at": [-0.5, 0.49, 0.02], "material": "#d8d2c0 r0.95", "radius": 0.045, "solid": false}
+      {"size": [0.44467, 0.079746, 0.44467], "at": [-0.5, 0.435, 0.06], "material": "none", "turn": [0, 90, 0], "solid": false, "shape": "model", "scene": "res://art/models/lab_things/lab_things.glb", "only": "blanket"},
+      {"size": [0.38525, 0.110223, 0.38525], "at": [-0.5, 0.51, 0.04], "material": "none", "turn": [0, 4, 0], "solid": false, "shape": "model", "scene": "res://art/models/lab_things/lab_things.glb", "only": "pillow"}
     ]},
     "lab_files_liquor": {"merge": true, "script": "res://game/props/secret_lab/files_liquor.gd", "boxes": [
       {"size": [1.1, 0.03, 0.46], "at": [0, 0.86, 0], "material": "lab_files_walnut", "solid": false},

@@ -840,11 +840,8 @@
       {"size": [0.018, 0.018, 0.012], "at": [-0.12, 0.76, -0.2259], "material": "#5a3c22 r0.5", "solid": false, "shape": "sphere", "sides": 8},
       {"size": [0.018, 0.018, 0.012], "at": [0.12, 0.6, -0.1955], "material": "#5a3c22 r0.5", "solid": false, "shape": "sphere", "sides": 8},
       {"size": [0.018, 0.018, 0.012], "at": [0.12, 0.76, -0.2259], "material": "#5a3c22 r0.5", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.5, 0.22, 0.02], "at": [0.05, 0.86, -0.27], "material": "#5d6d5c r0.95", "turn": [-11, 0, 3], "solid": false},
-      {"size": [0.5, 0.03, 0.2], "at": [0.05, 1.03, -0.38], "material": "#5d6d5c r0.95", "radius": 0.014, "turn": [0, 0, 3], "solid": false},
-      {"size": [0.5, 0.4, 0.02], "at": [0.05, 0.62, -0.47], "material": "#5d6d5c r0.95", "turn": [-8, 0, 3], "solid": false},
-      {"size": [0.09, 0.05, 0.25], "at": [-0.12, 0, 0.62], "material": "#8a3a2a r0.95", "radius": 0.024, "turn": [0, 9, 0], "solid": false},
-      {"size": [0.09, 0.05, 0.25], "at": [0.03, 0, 0.64], "material": "#8a3a2a r0.95", "radius": 0.024, "turn": [0, -4, 0], "solid": false}
+      {"size": [0.48283, 0.054384, 0.48283], "at": [0.0391, 1.0246, -0.3797], "material": "none", "turn": [-10, 0, 2], "solid": false, "shape": "model", "scene": "res://art/models/lab_things/lab_things.glb", "only": "cardigan"},
+      {"size": [0.2674, 0.05533, 0.2674], "at": [-0.05, 0, 0.63], "material": "none", "turn": [0, 6, 0], "solid": false, "shape": "model", "scene": "res://art/models/lab_things/lab_things.glb", "only": "slippers"}
     ]},
     "lab_signals_side": {"merge": true, "script": "res://game/props/secret_lab/signals_lamp.gd", "boxes": [
       {"size": [0.5, 0.025, 0.5], "at": [0, 0.54, 0], "material": "#8a6238 r0.55", "solid": false, "shape": "cylinder"},

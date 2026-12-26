@@ -121,7 +121,7 @@ sink = bench(BENCHES["sink"][0], hole=(.06, .05, .5, .4)) + tiles_behind(2.0) + 
     # Soap, a brush in a jar, a folded towel
     b(.09, .012, .06, -.36, .9, .02, ENAMEL, .005), b(.065, .024, .042, -.36, .911, .02, "#d8a44c r0.5", .009),
     *vessel(BEAKER, .5, .9, -.12, 1.1), *[cyl(.007, .2, .49 + i * .016, .91, -.12, BIRCH, turn=[4 - 7 * i, 0, 8 * i - 9]) for i in range(3)], *[cyl(.026, .06, .475 + i * .03, 1.09, -.118, "#e8e0cc r0.95", turn=[4 - 7 * i, 0, 8 * i - 9]) for i in range(3)],
-    b(.24, .03, .16, .78, .9, .02, LINEN, .012), b(.24, .028, .16, .78, .93, .02, LINEN, .012), b(.03, .0605, .162, .72, .9, .02, COBALT, .004),
+    *folds(["fold_towel", "fold_towel"], .78, .9, .02, .24),
 ]
 
 
@@ -183,7 +183,7 @@ autoclave = [
     cyl(.022, .16, 0, 1.27, .06, BRASS), cyl(.15, .03, 0, 1.435, .09, BRASS, turn=FLAT), cyl(.13, .032, 0, 1.434, .1015, "#f4ecd4 r0.5", turn=FLAT),
     *[b(.0025, .012, .001, .052 * math.sin(math.radians(a)), 1.444 + .052 * math.cos(math.radians(a)), .1185, "#2a2622 r0.8", None, [0, 0, -a]) for a in range(-120, 121, 30)],
     tube([[.12, .27, 0], [.12, .4, 0], [.16, .45, 0], [.2, .5, -.1], [.2, 1.4, -.24]], .014, "#b8744a r0.3 m0.8", 0, 1.0, 0, 8), lathe([[0, 0], [.02, 0], [.024, .02], [.012, .05], [0, .06]], -.12, 1.27, .02, BRASS),
-    b(.36, .1, .26, 0, .33, 0, LINEN, .02), b(.36, .09, .26, 0, .43, 0, LINEN, .02), b(.06, .192, .262, .1, .33, 0, COBALT, .01),
+    *folds(["fold_towel"] * 4, 0, .33, 0, .36),
 ]
 JARS = [("SODIUM CHLORIDE", "#f0eee8 r0.9"), ("CLEAN SAND", "#d8b878 r0.95"), ("COPPER SULFATE", "#2860c0 r0.4"), ("SULFUR", "#e8d048 r0.9"), ("CORKS", CORK), ("AGAR", "#e4d2a8 r0.9"),
         ("COTTON", "#f8f8f4 r1"), ("DISTILLED WATER", "#c8dce8 r0.05"), ("CHARCOAL", "#242424 r1"), ("IODINE", "#5a2a14 r0.1"), ("GELATIN", "#e8c890 r0.5"), ("COBALT CHLORIDE", "#a02050 r0.5")]

@@ -656,16 +656,11 @@
       {"size": [0.08, 0.07, 0.08], "at": [-0.36, 0.755, -0.21], "material": "#17307f r0.22", "solid": false, "shape": "lathe", "points": [[0, 0], [0.035, 0], [0.04, 0.03], [0.03, 0.06], [0.032, 0.07], [0, 0.07]], "sides": 16},
       {"size": [0.008, 0.13, 0.008], "at": [-0.35, 0.78, -0.21], "material": "hospital_birch", "turn": [0, 0, -14], "solid": false, "shape": "cylinder"}
     ]},
-    "hospital_pharmacy_typewriter": {"merge": true, "script": "res://game/props/hospital/pharmacy_typewriter.gd", "boxes": [
-      {"size": [0.36, 0.025, 0.34], "at": [0, 0.012, 0.02], "material": "#17307f r0.3", "radius": 0.008, "solid": false},
-      {"size": [0.35, 0.1, 0.16], "at": [0, 0.03, -0.06], "material": "#17307f r0.3", "radius": 0.012, "solid": false},
-      {"size": [0.35, 0.045, 0.2], "at": [0, 0.025, 0.09], "material": "#17307f r0.3", "radius": 0.01, "solid": false},
-      {"size": [0.15, 0.012, 0.15], "at": [0, 0.128, -0.035], "material": "#b9bcbc r0.28 m0.85", "solid": false, "shape": "lathe", "points": [[0.06, 0], [0.075, 0.004], [0.07, 0.012], [0.055, 0.01]], "sides": 20},
-      {"size": [0.12, 0.014, 0.003], "at": [0, 0.092, 0.0215], "material": "#b58a3e r0.32 m0.85", "solid": false},
-      {"size": [0.03, 0.012, 0.03], "at": [-0.15, 0, -0.11], "material": "#1c1a19 r0.8", "solid": false, "shape": "cylinder"},
-      {"size": [0.03, 0.012, 0.03], "at": [-0.15, 0, 0.15], "material": "#1c1a19 r0.8", "solid": false, "shape": "cylinder"},
-      {"size": [0.03, 0.012, 0.03], "at": [0.15, 0, -0.11], "material": "#1c1a19 r0.8", "solid": false, "shape": "cylinder"},
-      {"size": [0.03, 0.012, 0.03], "at": [0.15, 0, 0.15], "material": "#1c1a19 r0.8", "solid": false, "shape": "cylinder"}
+    "hospital_pharmacy_typewriter": {"script": "res://game/props/hospital/pharmacy_typewriter.gd", "boxes": [
+      {"size": [0.382, 0.127, 0.382], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/hospital_things/hospital_things.glb", "only": "typewriter"},
+      {"size": [0.33, 0.0505, 0.33], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/hospital_things/hospital_things.glb", "only": "typewriter__2"},
+      {"size": [0.33, 0.132, 0.33], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/hospital_things/hospital_things.glb", "only": "typewriter__3"},
+      {"size": [0.12, 0.014, 0.003], "at": [0, 0.052, 0.1925], "material": "#b58a3e r0.32 m0.85", "solid": false}
     ]},
     "hospital_pharmacy_chair": {"merge": true, "seats": [{"at": [0, 0.5, 0], "size": [0.5, 1.0, 0.8]}], "boxes": [
       {"size": [0.44, 0.06, 0.42], "at": [0, 0.44, 0], "material": "#4c1712 r0.5", "radius": 0.025},

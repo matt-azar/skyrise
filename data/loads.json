@@ -294,7 +294,8 @@
     "res://art/textures/basement_paint/roughness.jpg",
     "res://art/materials/basement_floor.tres",
     "res://art/sounds/elevator_ding.ogg",
-    "res://art/sounds/elevator_doors.ogg"
+    "res://art/sounds/elevator_doors.ogg",
+    "res://art/models/tap/tap.glb"
   ],
   "basement_vault": [
     "res://art/sounds/loop_haunted_nursery_marble.ogg",
@@ -344,7 +345,8 @@
     "res://art/sounds/loop_hotel_kettle.ogg",
     "res://art/textures/basement_vault/street.jpg",
     "res://art/sounds/elevator_ding.ogg",
-    "res://art/sounds/elevator_doors.ogg"
+    "res://art/sounds/elevator_doors.ogg",
+    "res://art/models/tap/tap.glb"
   ],
   "basement_plant": [
     "res://art/models/basement_coal_shovel/basement_coal_shovel.gltf",
@@ -382,7 +384,8 @@
     "res://art/sounds/loop_plant_ice.ogg",
     "res://art/sounds/elevator_ding.ogg",
     "res://art/sounds/elevator_doors.ogg",
-    "res://art/textures/plant_safety.webp"
+    "res://art/textures/plant_safety.webp",
+    "res://art/models/tap/tap.glb"
   ],
   "basement_freight": [
     "res://art/models/basement_extinguisher/basement_extinguisher.gltf",
@@ -449,6 +452,7 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "restaurant": [
+    "res://art/models/tap/tap.glb",
     "res://art/materials/metal.tres",
     "res://art/fonts/serif_italic.ttf",
     "res://art/sounds/loop_restaurant_bar_trickle.ogg",
@@ -633,6 +637,7 @@
     "res://art/sounds/loop_radio_static.ogg"
   ],
   "museum": [
+    "res://art/models/tap/tap.glb",
     "res://game/core/sculpted.gdshader",
     "res://art/models/hung_coats/hung_coats.glb",
     "res://art/models/museum_lab_jackets/museum_lab_jackets.glb",
@@ -1061,6 +1066,7 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "mall": [
+    "res://art/models/tap/tap.glb",
     "res://game/core/sculpted.gdshader",
     "res://art/models/arcade_things/arcade_things.glb",
     "res://art/sounds/loop_water_tap.ogg",
@@ -1248,6 +1254,7 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "gym": [
+    "res://art/models/tap/tap.glb",
     "res://art/materials/metal.tres",
     "res://art/sounds/loop_phone_dial.ogg",
     "res://art/sounds/loop_phone_ringback.ogg",
@@ -1410,6 +1417,7 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "hotel": [
+    "res://art/models/tap/tap.glb",
     "res://art/materials/metal.tres",
     "res://art/textures/hotel_phones/plate.png",
     "res://art/textures/hotel_phones/wheel.png",
@@ -1620,6 +1628,7 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "office80": [
+    "res://art/models/tap/tap.glb",
     "res://art/textures/office80_posters/evening_star.webp",
     "res://art/textures/office80_posters/staff.webp",
     "res://art/textures/office80_posters/tubes.webp",
@@ -2004,6 +2013,12 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "hospital": [
+    "res://art/models/hospital_clothes/hospital_clothes.glb",
+    "res://art/models/hospital_things/hospital_things.glb",
+    "res://art/models/basement_fedora_gray/basement_fedora_gray.gltf",
+    "res://art/models/white_room_hats/white_room_hats.gltf",
+    "res://art/models/food_bread_slice/food_bread_slice.gltf",
+    "res://art/models/tap/tap.glb",
     "res://art/materials/metal.tres",
     "res://art/sounds/loop_hospital_front_morning.ogg",
     "res://art/sounds/loop_phone_dial.ogg",
@@ -2311,6 +2326,7 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "security": [
+    "res://art/models/tap/tap.glb",
     "res://art/models/basement_extinguisher/basement_extinguisher.gltf",
     "res://art/models/basement_flashlight/basement_flashlight.gltf",
     "res://game/props/security/screen_wall.gdshader",
@@ -2371,6 +2387,8 @@
     "res://art/sounds/clock_tick.ogg"
   ],
   "secret_lab": [
+    "res://art/models/lab_things/lab_things.glb",
+    "res://art/models/tap/tap.glb",
     "res://game/props/secret_lab/files_marks.gdshader",
     "res://art/textures/lab_files/stencils.png",
     "res://art/materials/lab_files_board.tres",
@@ -2527,6 +2545,7 @@
     "res://art/sounds/lab_front_tick.ogg"
   ],
   "radio": [
+    "res://art/models/tap/tap.glb",
     "res://art/fonts/round.ttf",
     "res://art/sounds/loop_radio_runout.ogg",
     "res://art/music/radio/blue_hour_standing.ogg",
@@ -2795,6 +2814,7 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "diner": [
+    "res://art/models/tap/tap.glb",
     "res://art/fonts/round.ttf",
     "res://art/textures/diner_signs/glow_blade.png",
     "res://art/textures/diner_signs/glow_arrow.png",
@@ -3095,6 +3115,7 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "haunted_house": [
+    "res://art/models/tap/tap.glb",
     "res://game/props/generated/haunted_corridor_rooms_cabin.tscn",
     "res://game/props/generated/haunted_corridor_rooms_child.tscn",
     "res://game/props/generated/haunted_corridor_rooms_furniture.tscn",
@@ -3548,6 +3569,7 @@
     "res://art/sounds/suburb_bark.ogg"
   ],
   "reststop": [
+    "res://art/models/tap/tap.glb",
     "res://art/materials/metal.tres",
     "res://game/props/reststop/halo.tres",
     "res://game/props/reststop/halo.gdshader",
@@ -3989,6 +4011,7 @@
     "res://art/textures/moby_library/paper.jpg"
   ],
   "moon_base": [
+    "res://art/models/tap/tap.glb",
     "res://art/materials/metal.tres",
     "res://game/props/moon/sky.gdshader",
     "res://art/textures/moon/earth.jpg",
@@ -4130,6 +4153,7 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "jazz_club": [
+    "res://art/models/tap/tap.glb",
     "res://art/models/jazz_band_bass/bass.glb",
     "res://art/models/jazz_band_clarinet/clarinet.glb",
     "res://art/models/jazz_band_cover/cover.glb",
