@@ -7,14 +7,21 @@ func test_finale_opens_when_everything_was_seen() -> void:
 	await start_game()
 	var stops := Building.stops()
 	equal(Finale.served().size(), stops.size(), "stops before anything was seen")
-	var last := int(stops[-1].level)
+	# One storey of each floor is enough.
 	for stop: Dictionary in stops:
-		if int(stop.level) != 12:
+		if int(stop.level) != 12 and int(stop.get("storey", 0)) == 0:
 			Facts.put("floor_entered:%d" % int(stop.level), 1, ["floor_entered"])
-	check(game.elevator.get_node_or_null(^"Panel/Stop-10") == null, "a button for B10 too early")
+	check(not Finale.is_open(), "open before the last floor")
 	await ride_to(12)
 	await settle()
-	check(Finale.is_open(), "not open after the last level, %d" % last)
+	check(Finale.is_open(), "not open after the last floor")
+	check(game.elevator.get_node_or_null(^"Panel/Stop-10") == null and ElevatorPanel.find("B10").is_empty(), "a button for B10 before the first visit")
+	game.player.place(game.elevator.global_position + Vector3(0.2, 0.02, -0.1))
+	await physics_frames(2)
+	await use(game.elevator.get_node(^"Panel/QuestionButton") as Interactable, "the question mark")
+	equal(game.elevator.destination, Finale.FIRST, "where the question mark goes")
+	await wait_until(func() -> bool: return game.elevator.destination == 0, 60.0, "the ride to B10")
+	equal(game.floors.level, Finale.FIRST, "level")
 	check(game.elevator.get_node_or_null(^"Panel/Stop-10") != null, "no button for B10")
 	equal(Finale.served().size(), stops.size() + 1, "stops once it is open")
 	await end_finale()

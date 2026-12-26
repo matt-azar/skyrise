@@ -6,8 +6,9 @@ extends Node
 ##
 ## Each level is a floor of its own and asks for one act (FinaleAct) before its way on
 ## opens (FinaleGate). The gates swap the floors behind a veil of darkness, mist or
-## light. The main elevator serves none of these levels until every other one has been
-## visited, then B10, and after the first time through all three entrances.
+## light. Once every other floor has been visited, the question mark in the main elevator
+## goes to B10. B10 has a button from then on, and the other two entrances get theirs
+## after the first time through.
 ##
 ## This is the only part of the building where story decides where the player can go.
 ## `./play --finale` tries it out at once, with a save of its own.
@@ -76,15 +77,21 @@ static func served() -> Array[Dictionary]:
 	var result := Building.stops()
 	if not Building.with_finale:
 		return result
-	for level: int in ([FIRST, SHORE, MOON] if is_done() else [FIRST] if is_open() else []):
+	for level: int in ([FIRST, SHORE, MOON] if is_done() else [FIRST] if Visited.has(FIRST) else []):
 		result.append(Building.stop_at(level))
 	result.sort_custom(func(one: Dictionary, other: Dictionary) -> bool: return int(one.level) < int(other.level))
 	return result
 
 
-## Once open it stays open, even if the building gets new floors.
+## Opens once every floor has been visited, on any of its storeys, and stays open even
+## if the building gets new ones.
 static func is_open() -> bool:
-	return Facts.has(OPEN)
+	return Facts.has(OPEN) or Building.stops().all(func(stop: Dictionary) -> bool: return Visited.has_floor(stop.floor))
+
+
+## Whether the finale is the next new place, once no other floor is left.
+static func is_next() -> bool:
+	return Building.with_finale and is_open() and not Visited.has(FIRST)
 
 
 ## True from the first time the player sat down in the rose.
@@ -361,7 +368,7 @@ func _on_floor_entered(level: int) -> void:
 	if not Building.with_finale:
 		return
 	_arrange()
-	if not is_open() and Building.stops().all(func(stop: Dictionary) -> bool: return Visited.has(int(stop.level))):
+	if is_open() and not Facts.has(OPEN):
 		Facts.put(OPEN, true, ["finale"])
 	if includes(level):
 		_show_lamp()

@@ -2,7 +2,8 @@ class_name ElevatorPanel
 extends Prop
 ## The buttons in the elevator, on both sides of its door, facing +Z. One panel
 ## has a button for every stop. The other has a display and a big question
-## mark, which goes to a floor the player has not been to.
+## mark, which goes to a floor the player has not been to. It is the only way to
+## a new one: the others work once any storey of their floor has been visited.
 ##
 ## Typing a floor's number on the keyboard works anywhere in the cab, and goes
 ## there after a moment, or at once with Enter.
@@ -20,6 +21,7 @@ const BRASS := "hotel_gold"
 const ONYX := "#15110e r0.16 m0.25"
 const IVORY := Color("#f4e6c8")
 const AMBER := Color(1.0, 0.72, 0.3)
+const UNLIT := Color("#5d564a") ## The number of a floor not visited yet.
 
 ## Whether the passenger can type now.
 var may_type := func() -> bool: return false
@@ -37,6 +39,7 @@ var _face: Mesh
 var _only := 0
 var _made: Array[Node] = [] # All of the panel with the stops, which is built again when they change.
 var _single: Node3D
+var _question: Interactable
 
 
 func _ready() -> void:
@@ -92,7 +95,7 @@ func offer_only(level: int) -> void:
 func light(level: int, lit: bool) -> void:
 	if not _numbers.has(level):
 		return
-	_numbers[level].modulate = AMBER if lit else IVORY
+	_numbers[level].modulate = AMBER if lit else _color_of(level)
 	if lit and not _halos.has(level):
 		var glow := Shapes.lathe([Vector2(0.0255, 0.0062), Vector2(0.0275, 0.0062), Vector2(0.0275, 0.0102), Vector2(0.0255, 0.0102)],
 				Blocks.material("#ffb84d g2.6"), 32)
@@ -112,10 +115,37 @@ func show_ride(stop: Dictionary) -> void:
 	_small.text = Visited.name_of(stop).to_upper()
 
 
-## Levels get their names once the player has been there.
+## Levels get their names once the player has been there, and their buttons light up
+## once the floor has been visited.
 func _show_names() -> void:
 	for level: int in _numbers:
-		(_numbers[level].get_parent() as Interactable).prompt = Visited.line_of(Building.stop_at(level))
+		var stop := Building.stop_at(level)
+		(_numbers[level].get_parent() as Interactable).prompt = Visited.line_of(stop) + ("" if can_choose(stop) else "  (not visited)")
+		_numbers[level].modulate = _color_of(level)
+	_question.prompt = "Go to a new floor" if has_new_floors() else "Go to a random floor"
+
+
+func _color_of(level: int) -> Color:
+	return IVORY if can_choose(Building.stop_at(level)) else UNLIT
+
+
+## Whether a stop's own button and number work.
+static func can_choose(stop: Dictionary) -> bool:
+	return Visited.has_floor(stop.floor)
+
+
+## Rides to a stop the player chose by its number, if they have been to that floor.
+func _choose(stop: Dictionary) -> void:
+	_typed = ""
+	set_process(false)
+	if can_choose(stop):
+		show_level(_level)
+		show_ride(stop)
+		chosen.emit(int(stop.level))
+		return
+	_display(String(stop.label), "NOT VISITED")
+	_tell("Press the question mark to visit a new floor.")
+	sound("office80_buzzer", Vector3(-APART, 1.5, 0), -18.0)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -165,9 +195,7 @@ func go() -> void:
 		_tell("The elevator does not stop at %s." % asked)
 		sound("office80_buzzer", Vector3(-APART, 1.5, 0), -18.0)
 		return
-	show_level(_level)
-	show_ride(stop)
-	chosen.emit(int(stop.level))
+	_choose(stop)
 
 
 ## Rides to a floor the player has not been to, picked at random.
@@ -180,14 +208,18 @@ func go_somewhere_new() -> void:
 	chosen.emit(int(stop.level))
 
 
+static func has_new_floors() -> bool:
+	return Finale.is_next() or Building.stops().any(func(stop: Dictionary) -> bool: return not Visited.has_floor(stop.floor))
+
+
 ## A stop on a floor nobody has visited. Every such floor is as likely as the next,
-## however many storeys it has. Once all are visited it is a level not yet seen,
-## and after those any other floor than the one at `level`.
+## however many storeys it has. Once all are visited it is the start of the finale,
+## and after that any other floor than the one at `level`.
 static func somewhere_new(level: int) -> Dictionary:
-	var stops := Finale.served()
+	var stops := Building.stops()
 	var left := stops.filter(func(stop: Dictionary) -> bool: return not Visited.has_floor(stop.floor))
-	if left.is_empty():
-		left = stops.filter(func(stop: Dictionary) -> bool: return not Visited.has(int(stop.level)))
+	if left.is_empty() and Finale.is_next():
+		return Building.stop_at(Finale.FIRST)
 	if left.is_empty():
 		var here: String = Building.stop_at(level).get("floor", "")
 		left = stops.filter(func(stop: Dictionary) -> bool: return stop.floor != here)
@@ -245,9 +277,7 @@ func _build_stops() -> void:
 		var stop: Dictionary = stops[i]
 		var level := int(stop.level)
 		var at := Vector3(APART + ((i % COLUMNS) - (COLUMNS - 1) / 2.0) * 0.092, foot + floori(i / float(COLUMNS)) * step, 0.006)
-		var button := _button(stop.label, "", at, small, func() -> void:
-			show_ride(stop)
-			chosen.emit(level), Vector3(0.078, minf(0.078, step), 0.02))
+		var button := _button(stop.label, "", at, small, func() -> void: _choose(stop), Vector3(0.078, minf(0.078, step), 0.02))
 		button.name = "Stop%d" % level
 		_numbers[level] = button.get_node(^"Label")
 	var open := _button("", "Open doors", Vector3(APART - 0.07, 0.86, 0.006), 1.1, func() -> void: doors_wanted.emit(true))
@@ -275,6 +305,7 @@ func _build_question() -> void:
 		sound("button", at, -14.0)
 		go_somewhere_new())
 	button.name = "QuestionButton"
+	_question = button
 	var cap := pivot(Vector3.ZERO, button)
 	cap.name = "Cap"
 	var turned := pivot(Vector3.ZERO, cap)
