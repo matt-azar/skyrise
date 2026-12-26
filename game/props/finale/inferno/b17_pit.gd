@@ -458,7 +458,7 @@ func _add_others() -> void:
 	var staked := FinaleFigures.one("b17_staked", pale)
 	# On a slab that leans toward the road, his feet to it. The monks go by below him.
 	staked.basis = Basis(Vector3.UP, deg_to_rad(STAKED.x + 180.0)) * Basis(Vector3.RIGHT, 0.346) * Basis.from_scale(Vector3.ONE * 1.5)
-	staked.position = on(STAKED.x, STAKED.y, -17.5)
+	staked.position = on(STAKED.x, STAKED.y, -17.5) - staked.basis.y * 0.065 # His back rests on it.
 	add_child(staked)
 	var gray := stone(Color("#8d8c8c"), 0.0, Vector2(0.8, 0.4))
 	for row: Array in [["b17_leaning", 46.0, 11.4, 100.0], ["b17_leaning", 43.9, 11.4, 280.0]]:

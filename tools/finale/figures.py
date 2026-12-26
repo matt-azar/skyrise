@@ -18,6 +18,7 @@ Each file in tools/finale/figures/ holds a dictionary FIGURES, and each entry ma
     "add": [function(body) -> trimesh.Trimesh],             things worn or held, placed by body.at and body.turned
     "cut": {"above": 1.0},                                  a bust, or somebody sunk in ice
     "faces": 6000,
+    "shell": True,                                          one closed skin round it all, for somebody in cloth with few faces
   }
 
 A cloak hangs from the neck and leaves the head bare. A shroud covers the head, and with "face": True
@@ -349,6 +350,7 @@ def carve(name, how):
     places += [(body.at["wrist" + mark] * 0.3 + body.at["finger3-1" + mark] * 0.7 - sink, 0.10, 1.5) for mark in (".L", ".R")]
     lens = sculpt.Lens(places)
     lens.of_hair = of_hair # Which faces are hair.
+    lens.shell = how.get("shell", False)
     lens.favor = how.get("favor", 1.0) # How far the face and hands are finer than the rest.
     ahead = body.turned["head"] @ np.array([0, 0, 1.0])
     lens.yaw = float(np.degrees(np.arctan2(ahead[0], ahead[2]))) # Which way it looks.
@@ -387,11 +389,38 @@ def gray_of(tone):
     return tone[:, 0] if tone.ndim == 2 else tone
 
 
+def shell_of(whole, want, cell=0.018):
+    """One closed skin round everything. Folded cloth falls into scraps when so few faces are left of it."""
+    from scipy.ndimage import distance_transform_edt, gaussian_filter, label
+    from skimage.measure import marching_cubes
+    dots = np.concatenate([whole.vertices, trimesh.sample.sample_surface_even(whole, 60000, seed=1)[0]])
+    low = dots.min(0) - 4 * cell
+    count = np.ceil((dots.max(0) + 4 * cell - low) / cell).astype(int)
+    free = np.ones(count, bool)
+    free[tuple(np.floor((dots - low) / cell).astype(int).T)] = False
+    free = distance_transform_edt(free) > 1.5
+    under = int(np.ceil((dots[:, 1].min() - low[1]) / cell)) # Nothing gets in under the hem.
+    parts, _ = label(free[:, under:])
+    solid = np.ones(count, bool)
+    solid[:, under:] = parts != parts[0, -1, 0]
+    solid[:, :under - 1] = False
+    solid[:, under - 1] = solid[:, under]
+    deep = distance_transform_edt(solid) - distance_transform_edt(~solid)
+    v, f, _, _ = marching_cubes(gaussian_filter(deep, 0.7), 1.0) # As far in as the dots were spread out.
+    skin = trimesh.Trimesh(v * cell + low + cell / 2, f, process=True)
+    if skin.volume < 0:
+        skin.invert()
+    skin = max(skin.split(only_watertight=False), key=lambda m: len(m.faces))
+    return skin.simplify_quadric_decimation(face_count=want)
+
+
 def thinned(whole, tone, lens, want):
     if want > 700:
         want = min(int(want * np.interp(want, [700, 800, 2000, 4500, 9000, 16000], [1.0, 1.7, 2.3, 2.3, 1.9, 1.6])), 26000)
     thin = whole
-    if len(whole.faces) > want:
+    if lens.shell:
+        thin = shell_of(whole, want)
+    elif len(whole.faces) > want:
         # Hair is so finely cut that it would take most of them.
         hair = whole.submesh([np.flatnonzero(lens.of_hair)], append=True, repair=False) if lens.of_hair.any() else None
         for_hair = min(int(want * np.interp(want, [700, 3000, 9000], [0.13, 0.24, 0.32])), len(hair.faces)) if hair is not None else 0
