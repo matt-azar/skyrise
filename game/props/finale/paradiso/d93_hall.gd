@@ -166,7 +166,7 @@ func _light() -> void:
 	sun.directional_shadow_fade_start = 0.9
 	sun.shadow_bias = 0.09
 	sun.shadow_normal_bias = 2.2
-	sun.shadow_blur = 0.6
+	sun.shadow_blur = 0.2 # A wide edge breaks up into dots on the piers.
 	sun.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
 	add_child(sun)
 	sun.look_at_from_position(SUN.normalized() * 50.0, Vector3.ZERO)

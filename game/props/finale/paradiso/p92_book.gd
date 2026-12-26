@@ -61,6 +61,7 @@ func _leaves() -> void:
 		paint.set_shader_parameter(&"painting", load(MAPS % ("spheres" if which == "leaf_0" else "verses")))
 		paint.set_shader_parameter(&"clouds", load(MARBLE % "color"))
 		if which != "leaf_0":
+			paint.set_shader_parameter(&"scale", Vector2(-1.0, 1.0)) # Their front is the side whose U runs backward.
 			paint.set_shader_parameter(&"move", Vector2(0.0, which.right(1).to_int() * 0.031))
 		leaf.material_override = paint
 		leaf.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

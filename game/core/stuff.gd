@@ -20,8 +20,8 @@ const KINDS: Dictionary[StringName, Dictionary] = {
 const WORDS: Dictionary[StringName, String] = {
 	&"paper": "paper|card|cards|ticket|tickets|page|photograph|photo|print|note|letter|envelope|form|receipt|book|magazine|map|postcard|slip|menu|program|playbill|folder|stub|pass|certificate|label|tag|chart|poster|sheet|napkin|tissue|script|carton|fortune|message|wrapper|bookmark|money|dollars",
 	&"rubber": "tennis ball|rubber ball|golf ball|red ball|playground ball|polo ball|answer ball|basketball|gumball|balloon|rubber duck|rubber chicken",
-	&"plain": "plastic|snow globe|spectacles|magnifying|looking|light bulb|disk pack|record",
-	&"soft": "towel|cloth|coat|hat|cap|glove|gloves|mitten|scarf|scarves|pillow|blanket|shirt|gown|jacket|robe|plush|bear|handkerchief|bandage|sponge|laundry|apron|sandbag|bag|flower|flowers|lily|carnation|bouquet|wreath|bread|loaf|cake|sandwich|marshmallow|popcorn|croissant|doughnut|foam|toast|shavings|hay|costume|dress|quilt|socks|rope|snowball|egg|taffy|butter",
+	&"plain": "plastic|spray bottle|coin cup|puzzle jar|jar lid|snow globe|spectacles|magnifying|looking|light bulb|disk pack|record",
+	&"soft": "hot-water bottle|towel|cloth|coat|hat|cap|glove|gloves|mitten|scarf|scarves|pillow|blanket|shirt|gown|jacket|robe|plush|bear|handkerchief|bandage|sponge|laundry|apron|sandbag|bag|flower|flowers|lily|carnation|bouquet|wreath|bread|loaf|cake|sandwich|marshmallow|popcorn|croissant|doughnut|foam|toast|shavings|hay|costume|dress|quilt|socks|rope|snowball|egg|taffy|butter",
 	&"glass": "glass|cup|mug|teacup|saucer|plate|tumbler|goblet|coupe|bottle|vase|jar|carafe|champagne|decanter",
 	&"stone": "stone|rock|pebble|brick|tile|coal|marble|boulder|hailstone|ice",
 	&"metal": "key|keys|coin|coins|cent|nickel|quarter|token|wrench|can|tin|kettle|bucket|lantern|flashlight|bell|hammer|crowbar|horseshoe|trophy|pot|pan|tray|extinguisher|dagger|sword|scissors|snips|whistle|watch|clock|fuse|cartridge|spoon|fork|knife|ladle|shovel|trowel|badge|medal|gold|brass|silver|iron|steel|geiger|lb plate|reel",

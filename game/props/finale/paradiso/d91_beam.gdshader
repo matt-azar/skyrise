@@ -2,10 +2,12 @@ shader_type spatial;
 // One of the shafts of white light in dust. The mesh is only the box that is looked through. For each dot
 // the way through the light is worked out from how near it passes to the middle, so it is the same from
 // outside and from within, and soft everywhere: a fine bright core, streaks of dust, and a wide faint veil.
-// It is as far away as its core, or a little nearer, so rock in front of it hides it.
+// Rock hides only the light behind it. On Low it is instead as far away as its core, or a little nearer, and
+// ends in a hard line where it meets the rock.
 render_mode unshaded, blend_add, cull_front, depth_draw_never, shadows_disabled, fog_disabled;
 #include "res://game/finale/finale_detail.gdshaderinc"
 
+uniform sampler2D seen_depth : hint_depth_texture, repeat_disable, filter_nearest;
 uniform float ground = 1000.0; // How far below the core the ground is.
 uniform sampler2D dust : repeat_enable, filter_linear_mipmap;
 uniform float half_long = 27.0; // The shaft runs along Y.
@@ -50,6 +52,11 @@ float near_eye(float k) {
 void fragment() {
 	vec3 way = normalize(there - from);
 	float stop = way.z < -0.0001 ? max((-ground - from.z) / way.z, 0.0) : 100000.0;
+	bool soft = finale_detail > 0.25;
+	if (soft) {
+		vec4 rock = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, textureLod(seen_depth, SCREEN_UV, 0.0).r, 1.0);
+		stop = min(stop, length(rock.xyz) / max(abs(rock.w), 0.000001));
+	}
 	float aslant = max(1.0 - way.y * way.y, 0.0006);
 	float middle = -dot(from.xz, way.xz) / aslant; // Where the way passes nearest to the core.
 	float slant = sqrt(max(aslant, 0.0));
@@ -109,7 +116,7 @@ void fragment() {
 		light += gold * warm * (exp(-off * off * 0.16) * 2.0 + exp(-off * 0.4) * 0.8);
 	}
 	float depth = clamp(max(middle, 0.0), low, max(high, low));
-	depth = max(depth - (ground < 100.0 ? 2.5 : 0.8), 0.3);
+	depth = soft ? 0.3 : max(depth - (ground < 100.0 ? 2.5 : 0.8), 0.3);
 	vec4 on_screen = PROJECTION_MATRIX * VIEW_MATRIX * vec4(CAMERA_POSITION_WORLD + mat3(MODEL_MATRIX) * way * depth, 1.0);
 	DEPTH = on_screen.z / on_screen.w;
 	ALBEDO = light * energy;

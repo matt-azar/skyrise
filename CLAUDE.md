@@ -75,7 +75,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 ## Lobby
 
 - Levels 1 and 2. `left_behind` is something from another floor lying about, picked by its `thing` from `LOOKS` in `game/props/lobby/left_behind.gd`. These hints never name a floor, and those of the finale are the faintest.
-- They are lit by probes, not baked. After adding only such things, put the new `Building.bake_key("lobby")` in `lit.tscn` instead of baking.
+- `lost_skates` and `night_radio` are hints that are used where they stand. They are lit by probes, not baked. After adding only such things, put the new `Building.bake_key("lobby")` in `lit.tscn` instead of baking.
 
 ## 1980s office
 
