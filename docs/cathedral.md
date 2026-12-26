@@ -27,7 +27,7 @@ Maren kept the harbor lamp on the island of Sund. One midwinter night the oil fr
 
 ## People who left things
 
-None of them is here now. They write about their work: dates, materials, repairs and requests. They differ in what they care about, not in wit. Use these names and don't add more than one of your own.
+None of them is here now. They write about their work: dates, materials, repairs and requests. They differ in what they care about, not in wit. Use these names before inventing another.
 
 | Who | What |
 |---|---|
@@ -66,8 +66,9 @@ Ivy appears at most once on each storey, in the same writing as the names around
 | `bells_home` | bells | the last change was rung, which completes the peal |
 | `hour` | bells | `{"hour"}`, the clock strikes |
 | `sung` | choir | `{"piece"}`, the choir finished |
-| `window` | glass | the player's own window was put in |
-| `carved` | roof | the player's own stone was put up |
+| `window` | glass | `{"cartoon"}`, the player's own window was put in |
+| `carved` | roof | `{"design"}`, the player's own stone was put up |
+| `lamp` | crypt | Saint Maren's lamp was lit |
 
 ## Plan
 
@@ -89,7 +90,7 @@ Coordinates are `[x, z]`: +x east, +z south. Heights in the data count from the 
 
 ## Areas
 
-Each has one owner file, `tools/floors/cathedral_<area>.py`.
+Each has its own file, `tools/floors/cathedral_<area>.py`.
 
 | Area | Where | Duties | What it holds |
 |---|---|---|---|
@@ -104,9 +105,9 @@ Each has one owner file, `tools/floors/cathedral_<area>.py`.
 | `glass` | `glass_loft`, every window, `south_gallery` | `window` | All the painted glass, its colored light on the floors, and the glazier's workshop, where the player designs a window that is put in |
 | `school` | `song_school`, `library`, both passages, `north_gallery` | `handbells`, `scribe` | Singing school and music library, handbells, the scriptorium and chained books, a model of the cathedral, a whispering gallery that carries real sounds from one end to the other |
 | `roof` | `roof_walk`, `attic`, `transept_attic`, `lodge` | `carving` | Gargoyles, buttresses, the roof's timbers over the vault, a crane wheel, the masons' lodge and tracing floor, a stone to carve and put up |
-| `bible` | the nave at x 0.58, z 6.35 | | The whole King James Bible on an eagle lectern, with places to keep and a card of lessons |
+| `bible` | the nave at x 0.58, z 6.35 | | The whole King James Bible on an eagle lectern, in the library's reader, with places to keep and a card of lessons |
 
-## Building an area
+## Changing an area
 
 - `tools/floors/cathedral_<area>.py` has `PROPS`, `place()` and `VIEWS`, and may have `FLOORS`, as `tools/floors/cathedral.py` explains. Edit the Python, never the JSON. Ids on the floor start with the area's name, and kinds of prop with `cathedral_<area>_`.
 - Scripts are `game/props/cathedral/<area>_*.gd` with classes `Cathedral<Area>...`. Words are in `data/documents/cathedral_<area>.json` and `data/voices/cathedral_<area>.json`, sounds `cathedral_<area>_*.ogg` from `tools/audio/cathedral_<area>.py`, pictures and models from `tools/cathedral/<area>_*.py`, tests in `tests/test_cathedral_<area>.gd`, which extend `CathedralSuite`.

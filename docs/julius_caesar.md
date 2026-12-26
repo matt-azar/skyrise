@@ -10,7 +10,7 @@ Rome in a stormy dusk. Weathered stone, basalt paving, plaster walls red below a
 - **No people and no gore.** The murder is shown by what it left: a mantle with holes, daggers laid in a row, a stain that washes off. Keep it quiet. The play's own omens stay as the play has them, with no extra effects.
 - Shakespeare's Rome, not the real one. The play has a striking clock, hats, chimneys, books with pages and a doublet, and so do we. They are noted in the tiring house’s inventory of errors.
 - Materials, colors and stonework come from `tools/floors/rome_kit.py`. Add wear by hand: a chipped corner, a crooked shutter, ivy.
-- Textures ending the name of a material with nothing are fixed to the world, so moving parts use `rome_marble_carved`, `rome_timber_moving`, `rome_canvas`, `rome_crimson` or flat paint.
+- The materials of walls and floors, and `rome_marble`, `rome_blocks`, `rome_roof` and `rome_timber`, are fixed to the world. Small and moving parts use `rome_marble_carved`, `rome_timber_moving`, `rome_bark`, `rome_canvas`, `rome_crimson` or flat paint.
 - Fonts: `serif_bold` for carved letters (all capitals, V for U on public buildings), `serif` for books, `hand` for handwriting.
 - Lights: torches and lamps are lit by baked lights in the floor's data (`glow`). A prop's own `lamp` costs speed, so at most two or three in a room, small. Matt also plays on a laptop with built-in Intel graphics: merge still parts, keep an area under about 250,000 triangles, and add no 3D `SubViewport`.
 
@@ -22,7 +22,7 @@ The top level is the Heavens: the loft over a playhouse stage, where the thunder
 
 - The play is in `data/julius_caesar/play.json`, from Project Gutenberg's text, public domain. `Rome.speeches("3.2")` gives a scene. **Quote exactly**, from that file. Never quote from memory, and never use a modern edition's notes, a translation or a film.
 - Our own words (labels, notes, prompts) are short, plain American English, in whole sentences, as `docs/writing.md` says: no jokes, no closing lines, and nobody remarks on anything strange. Quotations keep their own spelling. The text spells her Calphurnia. Our own labels say Calpurnia.
-- Voices, for `data/voices/rome_<area>.json`. `tools/audio/voices.py rome_<area>` records them, and the model is already in `~/.cache/skyrise-tools`. Lines can be shortened to one or two verses but not reworded. Keep a file under 25 lines.
+- Voices are in `data/voices/rome_<area>.json`, and in further files such as `rome_camp_quarrel.json` where an area has many. `tools/audio/voices.py rome_<area>` records them. Lines can be shortened to one or two verses but not reworded. Keep a file to 25 lines.
 
 | Who | Voice | Who | Voice |
 |---|---|---|---|
@@ -39,8 +39,8 @@ The top level is the Heavens: the loft over a playhouse stage, where the thunder
 
 `Rome.of(self)` is the floor (`game/props/rome/rome.gd`), and null when a prop is tested alone.
 
-- `Rome.play(self, "3.2")` when the player has finished a scene's activity. A playbill beside the elevator keeps count.
-- `rome.tell(&"speech", {"side": "antony"})` sends news, and `rome.news` hears it. `rome.memory` is saved.
+- `Rome.play(self, "3.2")` when the player has finished a scene's activity. A playbill beside the elevator on every level keeps count.
+- `rome.tell(&"speech", {"side": "antony"})` sends news, and `rome.news` hears it. `rome.memory` is saved. After a `speech`, the pegs in the model Forum under the trap of the Heavens stand round the rostra.
 - `rome.storm`, `rome.set_storm(x)`, `rome.strike(strength)` are the weather. `rome.lightning` lets a prop answer a flash.
 - `rome.when_unseen(self, at, action)`: things change by themselves only while nobody is looking.
 - `RomeFlame.add(parent, at, height)` puts a flame anywhere. `rome_flame.gd` and its small children (`rome_oil_lamp`, `rome_lamp_stand`, `rome_torch`, `rome_brazier`) are ready-made.
@@ -61,21 +61,21 @@ Coordinates are `[x, z]`, storeys are 4 m apart and the plan repeats. Ceilings a
 
 Keep clear: 1.5 m in front of every opening and of the elevator, x 10.8 to 12.4 beside the stairs from z -6.5 to 3, and 1.2 m along every walk.
 
-| Area | Where | Scenes |
-|---|---|---|
-| `forum` | 31, 32: -8, 1.3, 8, 15 | 3.2, 2.3 |
-| `street` | 31: -20, -15, -8, 15 | 1.1, 3.3 |
-| `tiber` | 31: -8, -15, 8, -5 and 8, -15, 20, 15 | 1.2 |
-| `brutus` | 32: -20, -15, -8, 15 | 2.1, 2.4 |
-| `capitol` | 32: -8, -15, 8, -5, 7.75 m high | 1.3, 3.1 |
-| `caesar` | 32: 8, -15, 20, 15 | 2.2 |
-| `camp` | 33: -20, -15, -8, 15 | 4.2, 4.3 |
-| `field` | 33: -8, 1.3, 8, 15 and 8, -15, 20, 15 (the Capitol is behind the wall) | 4.1, 5.1 to 5.5 |
-| `heavens` | 34: -20, -15, -8, 15 and -8, 1.3, 8, 15 | the weather and the stars |
-| `tiring` | 34: -8, -15, 8, -5 and 8, -15, 20, 15 | the company's rooms |
+| Area | Where | Scenes | What there is to do |
+|---|---|---|---|
+| `forum` | 31, 32: -8, 1.3, 8, 15 | 3.2, 2.3 | Speak to the people from the rostra, look at the bier and the mantle, count out Caesar's bequest, wait with Artemidorus, read the sundial, set back the water clock |
+| `street` | 31: -20, -15, -8, 15 | 1.1, 3.3 | Mend shoes, take the scarves off the images, finish Cinna's verse and answer the crowd, bake a loaf, stir the stew, sit for a haircut, play knucklebones |
+| `tiber` | 31: -8, -15, 8, -5 and 8, -15, 20, 15 | 1.2 | Offer the crown, ask the soothsayer, swim the river with Cassius, race a chariot, fish, skip pebbles |
+| `brutus` | 32: -20, -15, -8, 15 | 2.1, 2.4 | Compare the letters, take the conspirators' vote, point the sword to the east, answer Portia, weave, take honeycomb |
+| `capitol` | 32: -8, -15, 8, -5, 7.75 m high | 1.3, 3.1 | Hear the motions from Caesar's chair, vote with a pebble, meet the portents of the night before, count the daggers, scrub the stain |
+| `caesar` | 32: 8, -15, 20, 15 | 2.2 | Piece Calpurnia's dream together, read the birds and the sacred chickens, go to the Senate or stay at home, turn the cipher wheel, open the strongbox |
+| `camp` | 33: -20, -15, -8, 15 | 4.2, 4.3 | Take a side in the quarrel, argue over the map, read by the taper until the ghost comes, play the lute, drill the guard, choose the password, pay the army, play dice |
+| `field` | 33: -8, 1.3, 8, 15 and 8, -15, 20, 15 (the Capitol is behind the wall) | 4.1, 5.1 to 5.5 | Go through the list of those to die, trade words before the battle, fight it on the table, look out for Pindarus, say you are Brutus, lay the sword on the rock |
+| `heavens` | 34: -20, -15, -8, 15 and -8, 1.3, 8, 15 | the weather and the stars | Work the storm from a cue sheet, roll the thunder, throw resin for lightning, turn the stars and the moon, hang Caesar's comet, make the sun rise |
+| `tiring` | 34: -8, -15, 8, -5 and 8, -15, 20, 15 | the company's rooms | Play any scene in the toy theater, read the prompt-book, print a playbill, dress the wooden actor, try on costumes, open the chest of errors |
 
-## Building an area
+## Changing an area
 
 - `tools/floors/rome_<area>.py` has `PROPS`, `place()` and `VIEWS`, as `julius_caesar.py` explains, and `tools/floors/julius_caesar.py` puts the floor together. Edit the Python, not the JSON.
-- Ids on the floor start with the area's name, and kinds of prop with `rome_<area>_`. Scripts are `game/props/rome/<area>_*.gd` with classes `Rome<Area>...`. Words are in `data/documents/rome_<area>.json` and `data/voices/rome_<area>.json`, sounds in `tools/audio/rome_<area>.py`, pictures drawn by `tools/rome/<area>_*.py`, tests in `tests/test_rome_<area>.gd`.
+- Ids on the floor start with the area's name, and kinds of prop with `rome_<area>_`. Scripts are `game/props/rome/<area>_*.gd` with classes `Rome<Area>...`. Words are in `data/documents/rome_<area>.json` and `data/voices/rome_<area>.json`, sounds in `tools/audio/rome_<area>.py`, pictures drawn by `tools/rome/<area>_*.py`, tests in `tests/test_rome_<area>.gd`, based on `RomeSuite`.
 - An area that gives `rooms` for a storey replaces the bare room there, so give rooms that cover its whole rectangle. It may add its own inner walls. The outside walls belong to the shell.

@@ -22,3 +22,18 @@ Nine levels below the lobby, B1 to B9. The tower above is 40 by 30 m. The baseme
 - `basement_torch` is a flashlight on a hook, and it can be carried anywhere.
 - A floor with `"underground": true` may reach past the tower's walls. The city and sky are hidden below the street, and `art/underground.tres` replaces them.
 - A section with one storey may have ceilings of any height, because nothing is drawn above it.
+
+## What there is to do
+
+Every section's machines and games work, and none of them blocks the way.
+
+| Section | Activities |
+|---|---|
+| Garage | Cars to drive, a car wash, a hoist and a turntable. A timed lap through the wash and between the cones (`garage_course`), with drums and tires to knock about. Tires to roll at oil pails (`garage_tire_alley`) |
+| Freight | A forklift and shipping orders, letters to sort, pneumatic tubes, a parcel conveyor and packing table, and claim tickets for the lost and found |
+| Machine halls | Boilers to stoke, a traveling crane, a steam organ and a chess problem. A coal bucket on a rail that feeds all five boilers (`plant_coal_bucket`, `plant_stoker`), safety valves to set (`plant_safety_valve`) and blocks of ice to slide at a target (`plant_ice_lane`) |
+| Vault and shelter | The vault door, deposit boxes and their keys, the shelter's own power, a filmstrip and a periscope. Table tennis in the canteen (`vault_table_tennis`) and a marble run in the dormitory (`vault_marble_run`) |
+| Subway | A car to ride or drive, a handcar, the signal tower and a telegraph. Horseshoes in the carriage court (`subway_horseshoe_pit`) and wheels to test and sort in the workshop (`subway_wheel_shop`) |
+| Waterworks | A rowboat, sluices, a beam engine, fishing, stones to skip and a dig. Floating lights on the lost pool (`deep_pool_lights`) and a row of sounding stones with one missing (`deep_stone_row`) |
+
+`tools/floors/basement_<section>.py` lays out each section, with scripts in `game/props/basement/<section>/` and tests in `tests/test_basement_<section>*.gd`.
