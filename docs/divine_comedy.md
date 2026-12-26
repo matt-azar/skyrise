@@ -2,9 +2,9 @@
 
 The end of the game: nine levels down, seven up, nine more up. **Inferno** is B10 to B18 (levels -10 to -18), **Purgatorio** 80 to 86 and **Paradiso** 87 to 95. Each level is a floor of its own: `inferno_1` to `inferno_9`, `purgatorio_1` to `purgatorio_7`, `paradiso_1` to `paradiso_9`.
 
-It stands in the building since the penthouse closed. `./play --finale` tries it out at once: it has its own save, starts on B10 and borrows the visits of the real one. There, **Page Down** finishes a level's act and goes on, and **Page Up** goes back. The penthouse's floor stays in the repository for its props, which Limbo's castle and other floors use, and for their tests. Saves from before forget its two levels (`"closed"` in `data/building.json`).
+It took the place of the penthouse. `./play --finale` tries it out at once: it has its own save, starts on B10 and borrows the visits of the real one. In dev mode, **Page Down** finishes a level's act and goes on, and **Page Up** goes back. The penthouse's floor stays in the repository for its props, which Limbo's castle and other floors use, and for their tests. Saves from before forget its two levels (`"closed"` in `data/building.json`).
 
-`tests/test_finale_route.gd` plays the whole way, each level by its own test, in one game that is closed and started again on the way. Run it after any change to `game/finale/`.
+`tests/test_finale_route.gd` plays the whole way, each level by its own test, closing the game and starting it again on the way. It comes in three parts, one for each set, or in one game with `SKYRISE_WHOLE_ROUTE=1`. Run it after any change to `game/finale/`.
 
 ## What Matt asked for
 
@@ -15,9 +15,9 @@ It stands in the building since the penthouse closed. `./play --finale` tries it
 
 ## How it runs
 
-- It opens when every other floor has been visited, on any of its storeys. Then the question mark in the main elevator goes to B10, whose button works from then on. All 25 levels are on the elevator's panel and diagram from the start, dim.
+- It opens when every other floor has been visited, on any of its storeys. Then the question mark in the main elevator goes to B10. The button for B10 works once the player has been there. All 25 levels are on the elevator's panel and diagram from the start, dim.
 - The player can't leave the Inferno before its bottom, or Purgatorio and Paradiso before their tops. At the bottom of the Inferno an elevator waits with one button, 80. At the top of Paradiso one waits with the lobby.
-- Within a set the player may walk back, but for the ferry on B10. Nobody goes back from one set to another.
+- Within a set the player may walk back, but for the ferry on B10, which goes back only once the whole journey is done. Nobody goes back from one set to another.
 - Afterward everything stays, and the main elevator stops at B10, 80 and 87.
 
 `game/finale/` holds the rules. `Finale.of(node)` has them: `finish(level)`, `cross(level)`, `focus()`, `marks()`, `news`. It works the elevator. Nothing else should.
@@ -29,10 +29,10 @@ It stands in the building since the penthouse closed. `./play --finale` tries it
 3. **Nobody is told what to do.** The place shows it: one light, one open way, one thing within reach. The lamp's flame leans toward `focus()`, and after the lamp is gone the light of the place does the same. A prompt says what the key does.
 4. **Never by sound alone**, and nothing has to be carried from another level.
 5. The way on opens as part of the act and can be seen from it.
-6. Everything but the way out can be passed by, and there is enough to look at to stay a while.
+6. Everything but the way out can be passed by, and there is enough to look at to stay a while. Every level has small things to find that work, and none of them is needed.
 7. Coming back, the act is done and stays done. The place still works and still looks its best.
 
-An act extends `FinaleAct`: `_build()` makes it, `finish()` when it is done, `focus()` where to turn, `_show_done()` for a player who returns. The prop's id on the floor is `act`. Ways between levels are `finale_gate` (ids `on` and `back`), placed with `gate()` in `tools/floors/finale_kit.py`. A gate is a carved stone doorway with a hooded or robed figure on each side (`guards=False` leaves them out where there is no room). Give it rock to stand in with `gate_rock()` in `tools/finale/rock.py`, or a wall. It can be hidden in something larger with `bare`, or worked by a script with `go()`. The player comes out of the gate that leads back to where they were, facing its +Z, so keep 2.5 m in front of it clear.
+An act extends `FinaleAct`: `_build()` makes it, `finish()` when it is done, `focus()` where to turn, `_show_done()` for a player who returns. The prop's id on the floor is `act`. Ways between levels are `finale_gate` (ids `on` and `back`), placed with `gate()` in `tools/floors/finale_kit.py`. A gate is a carved stone doorway with a hooded or robed figure on each side (`guards=False` leaves them out where there is no room). Give it rock to stand in with `gate_rock()` in `tools/finale/rock.py`, or a wall. It can be hidden in something larger with `bare`, or worked by a script with `go()`. The player comes out of the gate that leads back to where they were, facing its +Z, so keep 2.5 m in front of it clear. The doorway shows a stair in the Inferno and Purgatorio, and bright smoke in Paradiso.
 
 Only one level is loaded at a time, behind a veil, so a hall may be as wide and as high as it needs, below ground or above. The tower and city are not seen from any of them until 95. Levels with an elevator (B10, B18, 80, 87, 95) keep its opening at z = 1.3 and the cab at `[0, 0]`.
 
@@ -44,7 +44,7 @@ One idea of light for each set, and one picture for each level that somebody wou
 
 **Purgatorio: marble and dawn.** A white mountain in an open sea under a real sky. Every terrace has a cliff on one side and the sky on the other. The hour moves on by one step a level: 80 before sunrise, 81 gray morning, 82 smoke, 83 noon to moonrise in one lap, 84 dusk, 85 golden evening, 86 night with fire and then the sunrise in the garden. Warm stone, grass, mosaic and water.
 
-All seven terraces are one mountain. East is +x on each. Going on, the mountain is on the left and the open sea on the right. The marble is `purgatorio_marble.gdshader` with the rock `hotel_marble_cream`, the second texture `reststop_grass` and the tint `#f3ebdf`. Sky and sea are the prop `heavens()`, which comes right after the ground, with `look(..., heavens={...})`: its values are at the top of `purgatorio_sky.gdshaderinc` and `purgatorio_sea.gdshader`, and `PurgatorioHeavens.of(self).blend(...)` moves the hour. The sea lies at 0 on 80, whose terrace is about 12 m up, then 60 m lower on each level, down to -360 on 86. 83 ends with a full, cream white moon low in the east and the last red in the west, and 84 opens with it.
+All seven terraces are one mountain. East is +x on each. Going on, the mountain is on the left and the open sea on the right. On 80 and 83 the marble is `purgatorio_marble.gdshader` with the rock `hotel_marble_cream`, the second texture `reststop_grass` and a tint such as `#f3ebdf`. 82 has a version of it that knows the smoke, and the other terraces have shaders of their own. `purgatorio_low.gdshaderinc` has what makes the marble cheaper on Low. Sky and sea are the prop `heavens()`, which comes right after the ground, with `look(..., heavens={...})`: its values are at the top of `purgatorio_sky.gdshaderinc` and `purgatorio_sea.gdshader`, and `PurgatorioHeavens.of(self).blend(...)` moves the hour. The sea lies at 0 on 80, whose terrace is about 12 m up, then 60 m lower on each level, down to -360 on 86. 83 ends with a full, cream white moon low in the east and the last red in the west, and 84 opens with it.
 
 **Paradiso: Giovanni di Paolo and Blake.** Lapis, gold leaf and light with no lamp to be seen. Circles inside circles. Each sphere has a color and a metal, and is lighter, larger and emptier than the one before. Curved floors, gilded ribs, painted stars. On 95 there is no more architecture, only light, and then a real window.
 
@@ -52,11 +52,11 @@ Pictures by Gustave Doré, William Blake and Giovanni di Paolo may hang or be ca
 
 **No living people.** The dead are carved stone or metal in the Inferno, which move only as stone would: driven by wind, frozen, rolling. In Purgatorio they are carvings and voices. In Paradiso they are lights.
 
-`tools/finale/figures.py` sculpts people in any pose, with cloth that falls by itself. Add yours in `tools/finale/figures/<level>.py` and look at them with `--look`. Whoever is left without an age, build, face, hair or beard gets their own from their name, so give only what matters: `"face": "grief"` (also `calm`, `stern`, `weeping`, `anger`, `fear`, `pain`, `sleep`), `"hair": "long"`, `"beard": 0.06`, or another `"seed"` for another person. `FinaleFigures` puts one or a crowd in the game, and each of a crowd differs a little. `FinaleFigures.look("bronze")` is their material: `ash`, `marble`, `limestone`, `bronze`, `gilt` or `ice`. A level with a shader of its own for its people should include `figure_carving.gdshaderinc`, which has the tool marks, dirt and shadows. They are good enough to stand in front of, so use them.
+`tools/finale/figures.py` sculpts people in any pose, with cloth that falls by itself. Those of a level are in `tools/finale/figures/<level>.py`, and `--look` makes a picture of them. Whoever is left without an age, build, face, hair or beard gets their own from their name, so give only what matters: `"face": "grief"` (also `calm`, `stern`, `weeping`, `anger`, `fear`, `pain`, `sleep`), `"hair": "long"`, `"beard": 0.06`, or another `"seed"` for another person. `FinaleFigures` puts one or a crowd in the game, and each of a crowd differs a little. `FinaleFigures.look("bronze")` is their material: `ash`, `marble`, `limestone`, `bronze`, `gilt` or `ice`. A level with a shader of its own for its people should include `figure_carving.gdshaderinc`, which has the tool marks, dirt and shadows. They are good enough to stand in front of.
 
 ## The poem
 
-The words are Longfellow's, exactly. `data/finale/poem.json` has all of it by part, canto and line (`tools/finale/poem.py`). Each level has the cantos that take place there, readable where they belong: cut in stone, set in brass, or written in light. The three lines between two levels are in `crossings.json`. The whole poem is a book in the last room. Our own words are only prompts. Nothing explains the poem.
+The words are Longfellow's, exactly. `data/finale/poem.json` has all of it by part, canto and line (`tools/finale/poem.py`). Each level has stones with the cantos that take place there. Only cantos 3 to 8 of Purgatorio have none. The lines shown between two levels are in `crossings.json`. The whole poem is a book in the last room. Our own words are only prompts. Nothing explains the poem.
 
 **As a book.** `FinalePoem.open(player, "inferno", 5, 31)` opens it in the library's reader at a canto and a line, and without them where the reader stopped. `FinalePoem.lines("inferno", 5)` gives the words of a canto. After changing `poem.json`, run `tools/finale/poem_book.py` and then `tools/finale/poem_pages.gd`. An export needs `data/finale/*.json.gz` in its include filter.
 
@@ -64,25 +64,26 @@ The words are Longfellow's, exactly. `data/finale/poem.json` has all of it by pa
 
 ## Sound
 
-`tools/audio/finale.py` makes what all levels share. The gate's slab, the veil between levels, taking the lamp, its going out and a mark leaving the hand play by themselves. `loop_finale_inferno`, `loop_finale_purgatorio` and `loop_finale_paradiso` are quiet beds to lie under a level's own sounds, at -14 dB or less. Leave one out where the level is loud by itself, and on 93, which is silent.
+`tools/audio/finale.py` makes what all levels share. The gate's slab, the veil between levels, taking the lamp, its going out and a mark leaving the hand play by themselves. `loop_finale_inferno`, `loop_finale_purgatorio` and `loop_finale_paradiso` are quiet beds to lie under a level's own sounds, at -14 dB or less. Leave one out where the level is loud by itself, and on 93, which is nearly silent.
 
 ## Being light enough
 
-It must hold 60 fps at 1080p on a GTX 1660 Ti, and still run on built-in Intel graphics. One floor's `light.res` stays under about 15 MB. Crowds are `MultiMesh`, far things have simpler versions or are painted, and at most two live lamps cast shadows. Fire, water, rain, wind and sky are shaders in `.gdshader` files. Reuse a material before making one. Nothing runs in `_process` while nobody is near.
+It must hold 60 fps at 1080p on a GTX 1660 Ti, and still run on built-in Intel graphics. A view should stay under about 400 draw calls and 700,000 triangles, which `scripts/shots` prints for each picture. Crowds are `MultiMesh`, far things have simpler versions or are painted, and at most two live lamps cast shadows. No level has a `SubViewport` with 3D in it. Fire, water, rain, wind and sky are shaders in `.gdshader` files. Reuse a material before making one. Nothing runs in `_process` while nobody is near. `finale_detail` is 1 on High, 0.5 on Medium and 0 on Low, and shaders use it to leave work out. `scripts/bench --finale --route=inferno_1` measures a level.
 
-## Building a level
+## Changing a level
 
-B11 is the example. Read its files before starting: `tools/finale/land/b11.py`, `tools/finale/figures/b11.py`, `tools/floors/inferno_b11.py` and `game/props/finale/inferno/b11_*`.
+B11 is a good example to read first: `tools/finale/land/b11.py`, `tools/finale/figures/b11.py`, `tools/floors/inferno_b11.py` and `game/props/finale/inferno/b11_*`. Files are named after their level: `b11` in the Inferno, `p80` in Purgatorio and `d87` in Paradiso, but `p92` for 92 and, in the tools, also `p94` and `p95`.
 
-1. **Land.** `tools/finale/land/<level>.py` describes the place as a distance function and calls `carve()` from `tools/finale/rock.py`. It takes some seconds, so try things. Rock, cliffs, ice, dunes, water beds, shells of marble and gold can all be made this way. Halls with straight lines, columns and carving are better built with `tools/cathedral/mesh.py`.
-2. **Light.** It is painted into the land by `carve()`, so there is no bake. A level has two key lights with soft shadows and light from above and below, set by `look()` in `tools/floors/finale_kit.py`, which also sets the fog, the air and the sky. `FinaleGround.of(self).shine("key_a", color, energy)` changes them while the player is there. Every shader of ours includes `game/finale/finale_light.gdshaderinc` and calls `finale_light()`, or it is not lit by them. Ordinary materials get the light from above only, and live lamps.
+1. **Land.** `tools/finale/land/<level>.py` describes the place as a distance function and calls `carve()` from `tools/finale/rock.py`. It takes some seconds, so try things. Rock, cliffs, ice, dunes, water beds, shells of marble and gold can all be made this way. A large level has up to about 150,000 `faces` and a `cell` of 0.2 to 0.35, with a second, finer model for what is near. Halls with straight lines, columns and carving are better built with `tools/cathedral/mesh.py`.
+2. **Light.** It is painted into the land by `carve()`, so only B10 is baked, for the lamps in the castle's rooms. A level has two key lights with soft shadows and light from above and below, set by `look()` in `tools/floors/finale_kit.py`, which also sets the fog, the air and the sky. The `keys` of `carve()` must be at the same places as `key_a` and `key_b` there. `FinaleGround.of(self).shine("key_a", color, energy)` changes them while the player is there. A shader is lit by them only if it includes `game/finale/finale_light.gdshaderinc` and calls `finale_light()`. Ordinary materials get the light from above only, and live lamps, so carved things use `FinaleFigures.stone(...)`.
 3. **People.** `tools/finale/figures/<level>.py`, then `figures.py NAME --look`. `FinaleFigures.look(...)` or `stone(...)` is their material.
-4. **Floor.** A file for the level beside `tools/floors/<set>.py`, such as `inferno_b12.py`, `purgatorio_80.py` or `paradiso_87.py`, with a `build()`: `look()`, the gates, the act, other props, `looks()` for its views, then `level()`. Rooms and walls can be left out where the land is the place. `python3 tools/floors/inferno.py 12` writes that level alone. Its views go to `data/finale/views/`.
+4. **Floor.** A file for the level beside `tools/floors/<set>.py`, such as `inferno_b12.py`, `purgatorio_80.py` or `paradiso_87.py`, with a `build()`: `look()`, the gates, the act, other props, `looks()` for its views, then `level()`. Rooms and walls can be left out where the land is the place. `python3 tools/floors/inferno.py 12` writes that level alone. Its views go to `data/finale/views/`. Then run `scripts/generate`.
 5. **Act**, in `game/props/finale/<set>/`.
-6. **Pictures.** `.claude/skills/cloud/picture.sh inferno_2` takes the level's views. Look at each one as a painter would, and go round again until it is as good as this can be. Compare it with Doré, Blake or di Paolo. Add `"done": true` to a view for the level after its act.
-7. **Test** the act the way a player does it.
+6. **Sound**, in `tools/audio/finale_<level>.py`.
+7. **Pictures.** `scripts/shots --finale --only=inferno_2_` takes the level's views, or `.claude/skills/cloud/picture.sh inferno_2_` without a graphics card. Look at each one as a painter would, and go round again until it is as good as this can be. Compare it with Doré, Blake or di Paolo. `"done": True` in a view shows the level after its act. After changing shaders, `tools/finale/shaders.gd` names those that don't compile.
+8. **Test** the act the way a player does it, also falling, coming back and the things to find. Run `scripts/test inferno_b11` and `scripts/test finale`.
 
-A player who falls out of the land is put back by the act, gently. Sound comes last, in `tools/audio/finale_<level>.py`.
+A player who falls out of the land is put back by the act, gently.
 
 ## Inferno
 
@@ -93,7 +94,7 @@ A player who falls out of the land is put back by the act, gently. Sound comes l
 | B10 | Limbo. Cantos 1 to 4 | A dark wood of stone trees, a gate with the words over it, the river, and on the far shore a castle with seven walls and a green lawn under a light with no source. Cypresses, asphodels and ivy grow there (`land/b10.py places ivy` puts them down again after the walls change). Inside are the best rooms of the penthouse: library, study, listening room, model room and piano, all usable | **Commitment.** A guide in the wood holds out the lamp. Behind the gate a ferry waits. Whoever takes the pole and pushes off crosses by their own strokes, and it does not come back. For somebody who comes again by the elevator, it waits once more |
 | B11 | Lust. 5 | A high black shaft with a ledge winding round it, past the ruins of a hall. In the middle stands a bright column of mist, and round it two rivers of souls rise into the light. Minos sits at the entrance. The two lovers pass close, and answer whoever calls to them. A book lies open, and torn cloth on the ruins can be let go | **Resistance.** Cross three gaps where the wind blows. It comes in gusts that can be seen far off, the cloth on the ruins stirs before them, and arches and pillars give shelter. A gust only pushes the player back to the last pillar |
 | B12 | Gluttony. 6 | A low field of mud under an everlasting rain. Figures lie face down in it. At the end stands a hound of black stone with three heads, larger than a house | **Appetite.** Take earth in both hands and throw it into each of the three jaws. Each closes as it is fed, and when all three do the beast lies down and the way is over its back |
-| B13 | Greed. 7 | Two half circles of a ring, one side hoarders and one side wasters, in dull gold: coins trodden into the floor, stopped scales, purses of stone. A great wheel of Fortune turns overhead, and Plutus sits over the way down | **Futility.** Push a boulder all the way round until it meets another, pushed by nobody that can be seen. They strike, and the floor opens where they do |
+| B13 | Greed. 7 | Two half circles of a ring, one side hoarders and one side wasters, in dull gold: coins trodden into the floor, stopped scales, purses of stone. A great wheel of Fortune turns overhead, with kings who rise and fall on it | **Futility.** Push a boulder all the way round until it meets another, pushed by nobody that can be seen. They strike, and the floor opens where they do |
 | B14 | Wrath. 8 | A marsh at night, a tower, and across the water the iron walls of a city glowing red. Faces under the surface, bubbles | **Patience.** Light two flames in the tower. A third answers from across the water, and a boat comes. It comes only while the player stands still, and stops when they pace |
 | B15 | Heresy. 9 to 11 | A cemetery of open stone tombs inside the walls, each with fire in it and its lid leaning. One is dark | **Burial.** Climb into the one tomb without fire, lie down, and the lid closes. Below is the stair |
 | B16 | Violence. 12 to 17 | Three rings in one view: the red river, the wood of thorn trees that were people, and a desert under slow flakes of fire. It ends at a cliff | **Surrender.** Step off the edge. Something with a painted back comes up out of the dark and carries the player down in wide circles |
@@ -102,13 +103,13 @@ A player who falls out of the land is put back by the act, gently. Sound comes l
 
 On B18 broken ice lies by the way (`b18_shards.gd`). A piece can be thrown over the lake, which sings where it is struck.
 
-The lamp weakens with each circle. By B18 it lights little more than the hand.
+The lamp weakens with each circle. By B18 it has less than half its light.
 
 ## Purgatorio
 
 `tools/floors/purgatorio.py`, `game/props/finale/purgatorio/` (`p80_pride.gd`), `tests/test_purgatorio_80.gd`.
 
-An angel's sword has cut seven marks in the player's hand, seen as seven lines of light on it. The first steps are heavy (`Player.pace`), and each act takes one mark away, so walking gets quicker and Space jumps higher. `Finale` does that. Show the marks and how each goes.
+An angel's sword has cut seven marks in the player's hand, seen as seven lines of light on it. The first steps are heavy (`Player.pace`), and each act takes one mark away, so walking gets quicker and Space jumps higher. `Finale` does that. `PurgatorioMark` shows the hand and how each mark leaves it.
 
 | Level | Terrace | The place | The act |
 |---|---|---|---|
@@ -126,7 +127,7 @@ An angel's sword has cut seven marks in the player's hand, seen as seven lines o
 
 Each act asks for less than the one before. The light of the place leans toward what matters, as the lamp's flame did.
 
-**What its levels share.** The gate between them is gold rings round a slab with the nine heavens on it, without guards. `finale_gilt.gdshader` is for carved land, as `"shader"` in a model of `look()`: a stone (`rock`, `tint`) with metal leaf (`second_tint`, such as `#f29a2e` for gold or `#c9d4e6` for silver) where `paint` is 1. `FinaleSouls.crowd(places, color, size)` are the blessed, who are lights. A script can move, color and dim each one. `FinaleMotes` are specks in the air that drift toward `focus()`, which is how the place leans. Every level has them.
+**What its levels share.** The gate between them is gold rings round a slab with the nine heavens on it, without guards. Its `finale_gilt.gdshader` is lapis with gold leaf. It can also be the `"shader"` of a model in `look()`: a stone (`rock`, `tint`) with metal leaf (`second_tint`, such as `#f29a2e` for gold or `#c9d4e6` for silver) where `paint` is 1. `FinaleSouls.crowd(places, color, size)` are the blessed, who are lights. A script can move, color and dim each one. `FinaleMotes` are specks in the air that drift toward `focus()`, which is how the place leans. Every level has them.
 
 **How the light grows.** The average brightness of a level's main picture (0 to 1), and how wide it is. Lapis `#16244d` is the shadow everywhere, never black. Gold thins out going up.
 
@@ -143,8 +144,8 @@ Each act asks for less than the one before. The light of the place leans toward 
 | 90 | Sun. 10 to 14 | Twenty-four lamps in two rings, and round them a clock of gold as large as the hall | **Sharing.** Light one lamp. The other twenty-three take the flame from it, and the clock starts |
 | 91 | Mars. 14 to 18 | A crater in red dusk, ringed by eight kneeling warriors, with a stair up a crag to where two colossal beams of white dust cross in a gold circle | **Joining.** Stand still where the beams meet. The player's own light becomes one of the sparks, and the upright beam lifts the player to the way on |
 | 92 | Jupiter. 18 to 20 | White silver. Birds of light over a page as large as a field | **Speech.** At the well of ink, write any word on the empty line. The lights form it in the sky, and its last letter becomes an M, and the M an eagle, on whose wing the way leads up. The word stays (`finale:word`) |
-| 93 | Saturn. 21, 22 | A round cloister of 36 bays, 52 m wide, in pale gold and lapis. Its floor is the seven heavens so far, and outside it Saturn's rings tilt off into the light. A golden ladder in the middle goes up 230 m to a crown with the gate. No music, and no sound but the player's own | **Silence.** Climb with forward. With each rung the body weighs less and the rungs lie further apart, until the player only has to look up. "Go down" at the crown's opening floats back to the floor |
-| 94 | Fixed stars. 22 to 27 | The whole sky, the seven spheres far below, and at the rail of a gilded ring the building, small enough to hold, with a window for every floor visited | **Recognition.** Pass a hand over it, and the windows light one after another in the order they were visited. The one given up stays dark |
+| 93 | Saturn. 21, 22 | A round cloister of 36 bays, 52 m wide, in pale gold and lapis. Its floor is the seven heavens so far, and outside it Saturn's rings tilt off into the light. A golden ladder in the middle goes up 230 m to a crown with the gate. No music, and hardly a sound but the player's own | **Silence.** Climb with forward. With each rung the body weighs less and the rungs lie further apart, until the player only has to look up. "Go down" at the crown's opening floats back to the floor |
+| 94 | Fixed stars. 22 to 27 | The whole sky, the seven spheres far below, and at the rail of a gilded ring the building, small enough to hold, with a window for every floor visited | **Recognition.** Hold out a hand to it, and the windows light one after another in the order they were visited. The one given up stays dark |
 | 95 | The point, and the rose. 28 to 33 | A point of light with nine rings of fire. Then a white rose the size of an arena, with one empty seat. Then a real window, over the real city at night | **Return.** Touch the point, and the nine rings begin to move. Sit in the empty seat. The dark window comes back, and then the windows of the city, and they stay on for good. The book lies there, and the elevator to the lobby is open (`Finale.end`) |
 
 ## Checking

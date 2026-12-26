@@ -2,7 +2,7 @@
 
 It fills two storeys, levels 5 and 4, and a visit goes down. You step out at the surface on level 5, and each room is deeper than the last. Stairs along the glass of the Ocean tank lead to level 4 and the dark rooms, and the last stairs bring you back up into the shop, daylight and the city. The Well is an open shaft with a diving bell on 43 m of cable.
 
-The name is from *The Tempest*: "Full fathom five thy father lies." The floor is the fifth, and the song runs through the rooms, a line on each wall.
+The name is from *The Tempest*: "Full fathom five thy father lies." The floor is the fifth, and the song runs through the rooms, with a line on the wall in six of them.
 
 ## Look
 
@@ -24,12 +24,12 @@ Plan coordinates are `[x, z]`. Level 4 is storey 0 with its floor at y 0. Level 
 
 | Room | Wall says | Storey | Where | What is there |
 |---|---|---|---|---|
-| Surface (`hall`) | 0 m | 1 | x -8..8, z 1.3..6.8 | Ticket desk, the top of the Ocean tank, stairs down along the glass |
+| Surface (`hall`) | "Full Fathom" | 1 | x -8..8, z 1.3..6.8 | Ticket desk, the top of the Ocean tank, stairs down along the glass |
 | Harbor (`harbor`) | 5 m, "Full fathom five thy father lies" | 1 | x -20..-8, z 1.6..15 | Harbor tank with the city behind it, Exhibit 9 behind dirty glass |
 | Reef (`reef`) | 10 m | 1 | x -20..-8, z -5..1.6 | Reef tank, the top of the kelp |
 | Shallows (`shallows`) | 1 m | 1 | x -20..-8, z -15..-5 | Touch pool, windows |
 | Bone Room (`bones`) | "Of his bones are coral made" | 1 | x -8..8, z -15..-5 | Hanging whale skeleton, specimen jars, microscope, diving suit |
-| The Well (`well_*`) | no depth | 1 | x 8..20, z -15..-5 | An open pool and a diving bell |
+| The Well (`well`) | "The Well", no depth | 1 | x 8..20, z -15..-5 | An open pool and a diving bell |
 | Keepers (`keepers`) | staff | 1 | x 8..20, z -5..1.6 | Kitchen, lighting desk, the octopus |
 | Shop (`shop`) | 0 m, "Into something rich and strange" | 1 | x 8..20, z 1.6..15 | Gift shop, cafe, windows |
 | Blue Hour (`blue_hour`) | 30 m | 0 | x -8..8, z 1.3..6.8 | Benches before the whole height of the Ocean tank, and the school lamp (`play_lamp`), which the sardines follow |
@@ -39,7 +39,8 @@ Plan coordinates are `[x, z]`. Level 4 is storey 0 with its floor at y 0. Level 
 | Undertow (`undertow`) | "But doth suffer a sea-change" | 0 | x 8..20, z -15..-5 | Round windows into the Well |
 | Listening Room (`listening`) | - | 0 | x 8..20, z -5..1.6 | Hydrophones |
 | Tide Room (`tide`) | rising | 0 | x 8..20, z 1.6..15 | Tide table, east end of the tunnel, stairs up to the shop |
-| Pump room (`pumps`) | staff | 0 | x -20..-8, z -15..-5 | Pipes, valves and gauges |
+| Passage (`descent`) | - | 0 | x -11.5..-8, z -15..-5 | The way from Holdfast to Midnight, and the door of the pump room |
+| Pump room (`pumps`) | staff | 0 | x -20..-11.5, z -15..-5 | Pipes, valves and gauges |
 
 The tunnel runs through the foot of the Ocean tank from Twilight to the Tide Room at z 10.6 to 13.
 
@@ -56,6 +57,7 @@ Water is not drawn. Everything in a tank uses a material from `tank.wet()`, whos
 - What stands in a tank is sculpted by `game/props/aquarium/scenery_sculptor.gd` and saved in `generated/`. After changing it, run `scripts/scenery` or `scripts/scenery reef` and commit both. `scenery.gd` only gives the shapes their materials and adds snow, bubbles, kelp and light beams.
 - The far walls use `scenery_backdrop.gdshader`, which draws open water, sand and far rocks past the wall. `Tank.BACKDROPS` sets how each looks.
 - `tank.set_lights(&"moon")` takes `day`, `dusk`, `moon`, `black` (ultraviolet) or `off`. Listen to `lights_changed`. `tank.glow` runs from 0 to 1 under black light or in the dark, for things that shine by themselves.
+- `tank.set_lamp(at, reach, color)` moves the one lamp a tank can have under its water, in world space, such as the diving bell's. A reach of 0 puts it out. `tank.set_waves(on)` starts or stops the wave machine, which makes the moving light.
 - `tank.feed(&"shrimp", at)` drops food, which sinks. Animals call `tank.nearest_morsel(at, diet)` and `morsel.eat()`. `fed` says when.
 - `tank.startle(at)` is a tap on the glass, sent on as `startled`.
 - `tank.awake` is false when nobody can see the tank. Do no work then.

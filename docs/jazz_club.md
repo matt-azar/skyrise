@@ -27,32 +27,32 @@ At 1:47 one night the band went on a break. The sign on the stand says "Back in 
 
 One storey. Coordinates are `[x, z]`, +x east, +z south. The elevator opens at (0, 1.3) into the shop. The way in is a loop: shop, foyer, hall, stage, band room, alley, cellar, telephone booth, gallery, foyer.
 
-| Room | Rectangle [west, north, east, south] | Ceiling | Area |
-|---|---|---|---|
-| Shop, stock room, foyer with hat check | -5, 1.3, 5, 5.6 · 5, 1.3, 8, 5.6 · -14, 1.3, -5, 5.6 | 3.6 | `front` |
-| Hall, west end: the bar | -20, 5.6, -12.6, 15 | 5.2 | `bar` |
-| Hall, middle: tables, booths, dance floor (x -3.4 to 2.8) | -12.6, 5.6, 3, 15 | 5.2 | `hall` |
-| Stage, 0.6 m high | 3, 7.2, 7.85, 14.85 | 5.2 | `band` |
-| Kitchen | -20, -3, -14, 5.6 | 3.6 | `kitchen` |
-| Gallery with two telephone booths, ladies', gents' | -14, -9, -8, 1.3 · -20, -6, -14, -3 · -20, -9, -14, -6 | 3.6 | `gallery` |
-| Camera girl's studio, darkroom | -16, -15, -8, -9 · -20, -15, -16, -9 | 3.6 | `camera` |
-| Cellar: still, barrels, label press | -8, -15, 8, -5 | 3.6 | `cellar` |
-| Alley, built indoors | 8, -15, 20, -6 | 5.2 | `alley` |
-| Band room, corridor, star's dressing room | 8, 1.3, 20, 9.5 · 8, -6, 10, 1.3 · 14, 9.5, 20, 15 | 3.6 | `back` |
-| Recording booth, with a window on the stage | 8, 9.5, 14, 15 | 3.6 | `booth` |
-| Arranger's room | 10, -6, 15, 1.3 | 3.6 | `desk` |
-| Gus Lull's office | 15, -6, 20, 1.3 | 3.6 | `office` |
+| Room | Rectangle [west, north, east, south] | Ceiling | Area | What there is to do |
+|---|---|---|---|---|
+| Shop, stock room, foyer with hat check | -5, 1.3, 5, 5.6 · 5, 1.3, 8, 5.6 · -14, 1.3, -5, 5.6 | 3.6 | `front` | Find the way in, cut cloth, sew, check a hat or mind the counter |
+| Hall, west end: the bar | -20, 5.6, -12.6, 15 | 5.2 | `bar` | Mix drinks, serve the tables, hide the club |
+| Hall, middle: tables, booths, dance floor (x -3.4 to 2.8) | -12.6, 5.6, 3, 15 | 5.2 | `hall` | Dance, call another table, run the spotlight |
+| Stage, 0.6 m high | 3, 7.2, 7.85, 14.85 | 5.2 | `band` | Sit in on any part, sing, call a tune |
+| Kitchen | -20, -3, -14, 5.6 | 3.6 | `kitchen` | Cook chicken and waffles, fill the band's slips |
+| Gallery with two telephone booths, ladies', gents' | -14, -9, -8, 1.3 · -20, -6, -14, -3 · -20, -9, -14, -6 | 3.6 | `gallery` | Look at photographs and stereo cards, telephone, shine shoes |
+| Camera girl's studio, darkroom | -16, -15, -8, -9 · -20, -15, -16, -9 | 3.6 | `camera` | Take pictures anywhere in the club, develop and print them |
+| Cellar: still, barrels, label press | -8, -15, 8, -5 | 3.6 | `cellar` | Distill gin, print its label, find the vault |
+| Alley, built indoors | 8, -15, 20, -6 | 5.2 | `alley` | Befriend the cat, mend the neon sign, pitch pennies, practice the cornet |
+| Band room, corridor, star's dressing room | 8, 1.3, 20, 9.5 · 8, -6, 10, 1.3 · 14, 9.5, 20, 15 | 3.6 | `back` | Tap dance in fours, mend a trumpet, read the board |
+| Recording booth, with a window on the stage | 8, 9.5, 14, 15 | 3.6 | `booth` | Mix the band, cut a record and play it |
+| Arranger's room | 10, -6, 15, 1.3 | 3.6 | `desk` | Write a riff for the band |
+| Gus Lull's office | 15, -6, 20, 1.3 | 3.6 | `office` | Open the safe, read the count, look through the periscope, type a membership card |
 
 Openings are in `WALLS` in `tools/floors/jazz_club.py`. Keep 1.2 m clear in front of every one, and a 1.2 m walk through every room. Clear the way from the foyer (x -9.5) and the kitchen door (x -15.2) into the hall, and along the hall's north side to the stage way (x 8, z 6.4). The tier under the booths is 0.3 m high, from (-11.5, 12.7) to (1.6, 14.85). Outside walls have windows on the west (kitchen, washrooms, darkroom), the south (hall, booth, dressing room) and the east (office, band room, dressing room). Cover them where a dark room or a club would: with something that opens, if it can.
 
-Four openings have no door of their own, and an area fills them: `hidden` (x -5, z 3.6, `front`: shelves that swing), `booth_way` (x -8, z -7, `gallery`: the back of the second telephone booth), `iron_way` (x 8, z -10, `cellar`: an iron door). They start shut and are easy to open from both sides. **Nothing may lock the player in or keep them out**: a secret has a second, plain way round, or opens by itself after a moment. The tests walk everywhere, so read how they open hinged and secret doors before making one.
+Three openings have no door of their own, and an area fills them: `hidden` (x -5, z 3.6, `front`: shelves that swing), `booth_way` (x -8, z -7, `gallery`: the back of the second telephone booth), `iron_way` (x 8, z -10, `cellar`: an iron door). They start shut and are easy to open from both sides. **Nothing may lock the player in or keep them out**: a secret has a second, plain way round, or opens by itself after a moment. The tests walk everywhere, so read how they open hinged and secret doors before making one.
 
 ## Sharing
 
 `Lull.of(self)` is the club (`game/props/jazz_club/lull.gd`), null when a prop is tested alone.
 
 - `Lull.mark(self, "gin")` when the player has done one of the things in `Lull.NIGHT`. The board in the band room shows them.
-- `club.tell(&"order", {...})` and `club.news` carry news. `club.memory` is saved: keep yours under your area's name.
+- `club.tell(&"tip", {...})` and `club.news` carry news. Others listen for `tip` (a table left one), `raid_warning` (the lever is about to be thrown), `back_full` (everything on the board is done) and `bottle` (gin was labeled, for the bar's shelf). `club.memory` is saved: keep yours under your area's name.
 - `club.raided(hiding)`: the bar's lever hides the club. The lights go out, everything that listens changes at once in the dark, and they come back. Bottles become a soda fountain, the stage a reading circle, the tables checkers and tea. **Every area in the hall answers it**, and others may. Everything stays usable, and the lever puts it back. After a load, `raided` is sent again if the club was hiding.
 
 `LullBand.of(self)` is the band (`game/props/jazz_club/band/lull_band.gd`), also null when alone.
@@ -69,19 +69,23 @@ func chord_now() -> Dictionary # name, root (0 to 11), tones and scale (each not
 func next_solo(part: StringName) -> float # Beats until this part's next solo chorus, or -1.
 func scale_note(part: StringName, step: int) -> int # A MIDI note that fits the chord now. Higher steps are higher notes.
 func sit_in(part: StringName) -> void; func get_up() -> void # The band leaves that part to the player.
-func sound_note(part: StringName, note: int, force: float) -> void; func let_go(part: StringName, note: int) -> void
+func sound_note(part: StringName, note: int, force: float, scoop := 0.0) -> void; func let_go(part: StringName, note: int, falling := 0.0) -> void
+func pedal(part: StringName, down: bool) -> void
 func takes(tune_id: String) -> Dictionary # What the player has played, by part: [[from, to], [beat, note, force, beats], ...]. Saved.
+func forget_take(tune_id: String, part: StringName) -> void
 func set_level(part: StringName, volume_db: float) -> void # For the booth's mixing desk.
 func duck(by_db: float) -> void # Quieter, such as while the raid is on.
 # And these:
 signal sat(part: StringName) # "" when they get up.
-signal applauded(part: StringName) # After the player's solo.
+signal soloed(part: StringName) # The player's solo ended, and they played in it.
 var sitting: StringName # The player's part, or "".
 var alone: bool # It plays quietly by itself, and nobody asked.
 func count_in(tune_id: String) -> void # Four on the sticks, then the tune.
 func section_now() -> Dictionary # id, name, bar, bars, lead and solos (each part, bar and bars)
 func leader_now() -> StringName; func chord_next() -> Dictionary # A chord, and beats until it.
 func wave() -> bool # The player asks for the next chorus.
+func solo_left() -> float # Beats left of the solo that is going on.
+func up_next() -> String # The next tune on the list.
 func is_free(part: StringName) -> bool # False for the player's part.
 func riff_now() -> Dictionary # The chorus of nobody_blues that the player's own riff belongs in: from, beats, solo.
 ```
@@ -90,8 +94,7 @@ func riff_now() -> Dictionary # The chorus of nobody_blues that the player's own
 
 `LullBandPlaying` turns the keys of any station into one part (`LullBandChair`, `LullBandPiano`), and `LullBandSheet` shows the bar, the chord and the solos on a stand. The instruments are models from `tools/jazz_club/band_models.py`, and the crest is the material `jazz_band_crest`.
 
-`LullRecord` (`band/lull_record.gd`) is a node that plays a tune from anywhere, as a gramophone would: `setup(tune_id, takes, old)`, `play()`, `stop()`, `clock` and the signal `ended`.
-
+`LullRecord` (`band/lull_record.gd`) is a node that plays a tune from anywhere, as a gramophone would: `setup(tune_id, takes, old)`, `play(from)`, `set_volume(db)`, `stop()`, `clock` and the signal `ended`.
 
 Each part of each tune is its own recording made by `tools/audio/jazz_club_band.py`, and all start together, so leaving one out is silence on that player's speaker. What the player plays is live.
 
@@ -103,8 +106,8 @@ Tunes are in the public domain in the United States (published by 1930, or tradi
 
 Old records played on machines must be out of copyright in the United States: released by 1925.
 
-## Building an area
+## Changing an area
 
 - `tools/floors/jazz_<area>.py` has `PROPS`, `place()` and `VIEWS`, as `jazz_club.py` explains. Edit the Python, not the JSON. To give a room of `ROOMS` another floor, ceiling or height, return a `room` with the same id. Inner walls go in `walls`.
-- Ids on the floor start with `<area>_`, and kinds of prop with `jazz_<area>_`. Scripts are `game/props/jazz_club/<area>/*.gd` with classes `Lull<Area>...`. Words are in `data/documents/jazz_<area>.json` and `data/voices/jazz_<area>.json`, other data in `data/jazz_club/`, sounds `jazz_<area>_*` from `tools/audio/jazz_<area>.py`, pictures from `tools/jazz_club/<area>*.py` into `art/textures/jazz_<area>/`, tests in `tests/test_jazz_<area>.gd`.
+- Ids on the floor start with `<area>_`, and kinds of prop with `jazz_<area>_`. Scripts are `game/props/jazz_club/<area>/*.gd` with classes `Lull<Area>...`. Words are in `data/documents/jazz_<area>.json` and `data/voices/jazz_<area>.json`, other data in `data/jazz_club/`, sounds `jazz_<area>_*` from `tools/audio/jazz_<area>.py`, pictures from `tools/jazz_club/<area>*.py` into `art/textures/jazz_<area>/`, tests in `tests/test_jazz_<area>.gd`. Those of the booth and the arranger's room are based on `JazzStudioSuite`.
 - Every asset gets its line in `docs/assets.csv`.

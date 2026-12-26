@@ -33,13 +33,13 @@ The craft (always "the Article" on paper) came down in 1947, undamaged, with its
 - If a paper or line has nothing to say, remove it.
 
 - People, only ever in paper and voices: **Col. Amos Tull**, in command, stiff and secretly sentimental. **Dr. Lenore Vail**, physics, impatient and brilliant. **Dr. Iwo Halasz**, signals, a listener. **Dr. June Okafor**, life sciences, kind to everything. **Pete Rourke**, hangar crew chief. **Edith Crane**, front office, who truly loves weights and measures. **Sgt. Dell**, the guard, and cook.
-- **Ivy** turns up on other floors and is never explained. Only the `files` area may have one trace of her here.
+- **Ivy** turns up on other floors and is never explained. Her one trace here is a signature on the sign-in sheet in the `files` area. Add no more.
 - The real place that this resembles is never named. Neither are real people, agencies or cases, except on real vintage posters and photographs. Use nothing from any film, show or game: no famous greys, tunes or props.
 - New writing is short, plain American English. Player text is short.
 
 **The clearance card.** Each area's main thing stamps the visitor's card once: `SecretLab.stamp(self, "weights")`. The ids are in `SecretLab.STAMPS`. Nothing is scored. With all eight, a drawer in the colonel's office opens (`is_cleared()`, `stamped`).
 
-`SecretLab.of(node)` also has `memory`, which is saved, `tell` and `news` for word between areas, and `is_watched` and `when_unseen` for changes nobody may see. It is null in a test of one prop, so check. News that exists:
+`SecretLab.of(node)` also has `memory`, which is saved, `tell` and `news` for word between areas, and `is_watched` and `when_unseen` for changes nobody may see. It is null in a test of one prop, so check. The news:
 
 | News | From | About |
 |---|---|---|
@@ -87,22 +87,22 @@ Each has one owner file, `tools/floors/lab_<area>.py`.
 | Area | Where | What it holds | Stamp |
 |---|---|---|---|
 | `front` | office, airlock, both passages | The cover office, where weighing things is a real job: balances, a set of brass weights, a yardstick of record, a counter bell, forms, Miss Crane's desk. The false cabinet, slightly ajar with light behind it, which opens by itself if nobody tries it. Decontamination: a shower of air and light, suits to put on, the clearance card and its board of eight lamps, the test alarm. The passages: colored lines on the floor that lead to each room, wall telephones that reach the staff's recorded voices, lockers, a drinking fountain, a public address system, door signs | `weights` |
-| `hangar` | hangar, gallery | The bay doors, floodlights, the lifting field and its consoles in the gallery, things on the floor that rise when it is on, a crane to drive, workbenches where the scrap heals after it is cut, a tow tractor to sit in, tool chests, tape round the craft, the flight recorder's plot, what lies under the gallery | `field` |
+| `hangar` | hangar, gallery | The bay doors, floodlights, the lifting field and its consoles in the gallery, things on the floor that rise when it is on, a crane to drive, workbenches where the scrap heals after it is cut, a tow tractor to sit in, tool chests, a floor scale, a surveyor's transit, tape round the craft, the flight recorder's plot, the front porch the crew built under the gallery | `field` |
 | `saucer` | the craft at -9, -8.6, and the city | The craft inside and out: hatch, ramp, a room that is a little too large, a seat that fits, controls that answer to hands. **Flying it out over Manhattan** and back is the floor's main activity | `flight` |
-| `physics` | physics, centrifuge, test_cell | Ride the centrifuge. Raise the sample's power in the test cell until things in there float and fall sideways. A cloud chamber, a wind tunnel with smoke over a model of the craft, a great spark generator, blackboards, an element that isn't on the periodic table on the wall | `spin` |
-| `signals` | signals | The receiver: turn the dish, find the signal among the noise, decode its picture, write an answer and send it. A room-sized computer with tapes and punched cards that runs, chart recorders, oscilloscopes, a teleprinter, headphones, a star map | `signal` |
-| `life` | life, specimens | Specimen 9, which is glad to be fed. A glove box, a microscope, an X-ray light box, seeds that grow into something that turns toward you when you look away, a scale and height chart for a visitor, incubators, tanks, a garden under lamps | `life` |
-| `files` | crates, briefing, colonel | A film projector with the Annex's own film, slides, rows of briefing chairs, the map of sightings with pins and string, a warehouse of numbered crates to open with a crowbar, the colonel's desk with its red telephone, safe and the drawer that opens last | `film` |
-| `talks` | observation, interview, canteen | The interview: sit down and be asked questions by a recorded voice, answer or don't, on the record, with a polygraph and a tape machine. Then hear it from the other side of the glass. The canteen: coffee, pie, soup, a radio, Sgt. Dell's menu for a guest whose tastes are not known, a chess game by mail | `interview` |
-| `prints` | the walls | Real vintage posters and photographs (see below), clocks, notice boards, door calendars and room signs that nobody else makes | |
+| `physics` | physics, centrifuge, test_cell | Ride the centrifuge. Raise the sample's power in the test cell until things in there float and fall sideways. A cloud chamber, a wind tunnel with smoke over a model of the craft, a great spark generator, pendulums, magnets and a gyroscope, a spectroscope, a Geiger counter to carry, blackboards, an element that isn't on the periodic table on the wall | `spin` |
+| `signals` | signals | The receiver: turn the dish, find the signal among the noise, decode its picture, write an answer and send it. A room-sized computer with tapes and punched cards that runs, chart recorders, oscilloscopes, a teleprinter, headphones, a tape library, Dr. Halasz's dictation, a star map | `signal` |
+| `life` | life, specimens | Specimen 9, which is glad to be fed. A glove box, a microscope, an X-ray light box, seeds that grow into something that turns toward you when you look away, a scale and height chart for staff and for Specimen 9, incubators, tanks, a garden under lamps | `life` |
+| `files` | crates, briefing, colonel | A film projector with the Annex's own film, slides, rows of briefing chairs, the map of sightings with pins and string, a warehouse of numbered crates to open with a crowbar, stencils to mark crates with, the colonel's desk with its red telephone, safe and the drawer that opens last | `film` |
+| `talks` | observation, interview, canteen | The interview: sit down and be asked questions by a recorded voice, answer or don't, on the record, with a polygraph and a tape machine. Then hear it from the other side of the glass. The canteen: coffee, pie, soup, a radio, Sgt. Dell's menu for a guest whose tastes are not known, taste samples to mark, a vending machine, a chess game by mail | `interview` |
+| `prints` | the walls | Real vintage posters and photographs (see below), clocks, notice boards, a page-a-day calendar and room signs | |
 
 ## Pictures
 
-Matt wants **real vintage posters**, not invented ones. `lab_prints_poster` shows any from `data/secret_lab/prints.json`: American government posters on security and safety from the 1940s to 60s, and photographs of the time (disc aircraft that were really built, radio telescopes, test ranges). All are works of the US government or otherwise public domain or CC0, each with its source in `docs/assets.csv`. Only the `prints` area hangs them, after the others are in place. Other areas make their own diagrams, maps and labels.
+Matt wants **real vintage posters**, not invented ones. `lab_prints_poster` shows any from `data/secret_lab/prints.json`: American government posters on security and safety from the 1940s to 60s, and photographs of the time (disc aircraft that were really built, radio telescopes, test ranges). All are works of the US government or otherwise public domain or CC0, each with its source in `docs/assets.csv`. Only the `prints` area hangs them, by the list `HUNG` in `lab_prints.py`. Other areas make their own diagrams, maps and labels.
 
-## Building an area
+## Changing an area
 
 - `tools/floors/lab_<area>.py` has `PROPS`, `place()` and `VIEWS` (see `secret_lab.py`). Edit the Python, never the JSON it writes. Ids on the floor start with `<area>_`, kinds of prop with `lab_<area>_`.
 - Scripts are `game/props/secret_lab/<area>_*.gd` with classes `Lab<Area>...`. Documents are in `data/documents/lab_<area>.json`, voices in `data/voices/lab_<area>.json`, other data in `data/secret_lab/`. Sounds are `lab_<area>_*.ogg` (`loop_lab_<area>_*.ogg` if they repeat) from `tools/audio/lab_<area>.py`, pictures come from `tools/assets/lab_<area>.py` into `art/textures/lab_<area>/`, and tests are `tests/test_lab_<area>.gd`, based on `LabSuite`.
 - Everything with an obvious use works. Every seat can be sat on, every door, lid, tap, switch and lamp does something. Papers can be read.
-- An area may add walls and rails of its own inside its rooms, but not change the shell. Ask instead.
+- An area may add walls and rails of its own inside its rooms. The shell is in `secret_lab.py`.

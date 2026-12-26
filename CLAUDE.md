@@ -294,7 +294,7 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - `suburb` (70, 71): don't bake it, because its light is live and the hour changes. `house()` in `suburb.py` writes both houses. `SuburbTown.of(node)` holds the hour, lamps and `memory`. `SuburbStill` joins parts at load, so keep a part in a script variable if it moves.
 - `reststop` (72, 73): `RestStop.of(node)` holds the night, quarters and `memory`. Wet ground mirrors its `LAMPS` list, so move a lamp in both places.
 - `waiting` (74): `WaitingBureau` in `floor.tscn` holds the errand. Its forms, clerks and drawers are in `data/waiting.json`.
-- Their models are sculpted by `tools/<id>/models/*.py` with Blender. See "Sculpted models" below.
+- Their models are sculpted by `tools/<id>/models/*.py` with Blender. See "Sculpted models" above.
 - `reststop`'s motel props are in `reststop_motel.py`. The walls and sky are `night.gdshader`, which draws the land past the edges by where the eye looks, so anything seen out there is added in the shader.
 - `liminal_balloon` is on all six. Its `spots` are `[x, z, storey]`, and `tests/test_liminal.gd` checks there is room at each.
 
