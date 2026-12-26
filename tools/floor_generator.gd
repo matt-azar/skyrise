@@ -138,7 +138,13 @@ func build_floors() -> Dictionary[String, String]:
 			kinds[prop.kind] = [_scene_of(prop.kind), _props[prop.kind].get("script", "")]
 		var storeys := Building.storeys(id).size()
 		var lifts := range(storeys).map(func(storey: int) -> float: return Building.lift(id, storey))
-		_build(result, floors_out + id + "/generated.tscn", [data, kinds, lifts], _build_floor.bind(data))
+		var inputs: Array = [data, kinds, lifts]
+		var back := _set_back(data.walls, data.height)
+		if not back.is_empty():
+			inputs.append(back)
+		if data.has("baseboard") or data.get("wells", []).any(func(well: Dictionary) -> bool: return well.material == NOTHING):
+			inputs.append(SET_BACK) # These changed after VERSION, which would build every other scene again.
+		_build(result, floors_out + id + "/generated.tscn", inputs, _build_floor.bind(data))
 	return result
 
 
@@ -442,8 +448,11 @@ func _build_slab(body: StaticBody3D, id: String, room: Dictionary, above: bool, 
 	for well: Dictionary in _floor.get("wells", []):
 		if storey > int(well.from) and storey <= int(well.to):
 			var left: Array[Rect2] = []
+			var hole := _rect(well.rect)
+			if above and well.material == NOTHING: # Or its edge would flicker with that of the floor above.
+				hole = hole.grow(SET_BACK)
 			for piece: Rect2 in pieces:
-				left.append_array(_without(piece, _rect(well.rect)))
+				left.append_array(_without(piece, hole))
 			pieces = left
 	for i: int in pieces.size():
 		var center := pieces[i].get_center() - whole.get_center()
@@ -870,7 +879,8 @@ func _build_baseboard(body: StaticBody3D, wall: Dictionary, length: float, thick
 	var ends: Array[Vector2] = []
 	for opening: Dictionary in _openings(wall, length):
 		if opening.get("sill", 0.0) < BASEBOARD.x:
-			ends.append(Vector2(opening.at - opening.width / 2.0, opening.at + opening.width / 2.0))
+			# Just short of the wall's own end, or the two would flicker there.
+			ends.append(Vector2(opening.at - opening.width / 2.0 - SET_BACK, opening.at + opening.width / 2.0 + SET_BACK))
 	ends.append(Vector2(length + thickness / 2.0 - 0.002, 0))
 	for gap: Vector2 in ends:
 		number += 1

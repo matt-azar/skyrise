@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Keeps the baked light of floors whose parts moved by a few millimeters, without baking.
+
+  tools/keep_light.py [REF]            Lists the floors that differ from REF (origin/master), and why
+  tools/keep_light.py [REF] --write    Keeps the light of those where nothing baked changed its shape
+  tools/keep_light.py [REF] --write --moved FLOOR...  Also of these, where furniture was moved: its old
+                                       shadow stays on the floor until the next bake
+
+Run it after scripts/generate. A merged prop is unwrapped again when any part of it moves, which would put
+its light in the wrong places. Where only points moved, by at most 6 mm, the old unwrapping is put back.
+"""
+import base64
+import hashlib
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+STAMP = "; built from "
+MOST = 0.006
+MESH = re.compile(r'"attribute_data": PackedByteArray\("([^"]*)"\),\n"format": (\d+),\n"index_count": (\d+),\n"index_data": PackedByteArray\("([^"]*)"\)'
+                  r'(.*?)"vertex_count": (\d+),\n"vertex_data": PackedByteArray\("([^"]*)"\)', re.S)
+
+
+def git(*arguments):
+    return subprocess.run(["git", "-C", str(ROOT), *arguments], capture_output=True, text=True, check=True).stdout
+
+
+def plain(text):
+    lines = text.split("\n", 2)
+    return lines[0] + "\n" + lines[2] if len(lines) > 2 and lines[1].startswith(STAMP) else text
+
+
+def keep_unwrapping(old, new):
+    """The new text with the old places on the lightmap, and whether that was possible."""
+    before, after = list(MESH.finditer(old)), list(MESH.finditer(new))
+    if len(before) != len(after):
+        return new, False
+    out, at = [], 0
+    for a, b in zip(before, after):
+        if a[2] != b[2] or a[4] != b[4] or a[6] != b[6] or len(a[1]) != len(b[1]):
+            return new, False
+        count = int(a[6])
+        one, two = (np.frombuffer(base64.b64decode(m[7])[:count * 12], dtype=np.float32) for m in (a, b))
+        if np.abs(one - two).max(initial=0) > MOST:
+            return new, False
+        out += [new[at:b.start(1)], a[1]]
+        at = b.end(1)
+    return "".join(out) + new[at:], True
+
+
+def key_of(floor):
+    text = "".join(plain((ROOT / f"floors/{floor}/{name}").read_text()) for name in ("generated.tscn", "floor.tscn"))
+    total = hashlib.md5(text.encode())
+    for path in re.findall(r'type="PackedScene".* path="res://(game/[^"]+)"', text):
+        total.update(plain((ROOT / path).read_text()).encode())
+    return total.hexdigest()
+
+
+def main():
+    words = [w for w in sys.argv[1:] if not w.startswith("--")]
+    write = "--write" in sys.argv
+    moved = []
+    if "--moved" in sys.argv:
+        moved = [w for w in sys.argv[sys.argv.index("--moved") + 1:] if not w.startswith("--")]
+        words = [w for w in words if w not in moved]
+    ref = words[0] if words else "origin/master"
+    changed = set(git("diff", "--name-only", ref, "--", "game/props/generated", "floors").split())
+    bad = {}
+    for path in sorted(changed):
+        if not path.startswith("game/props/generated/") or not (ROOT / path).exists():
+            continue
+        try:
+            old = git("show", f"{ref}:{path}")
+        except subprocess.CalledProcessError:
+            bad[path] = "new"
+            continue
+        new = (ROOT / path).read_text()
+        text, kept = keep_unwrapping(plain(old), plain(new))
+        if not kept:
+            bad[path] = "another shape"
+        elif text != plain(new) and write:
+            first, rest = text.split("\n", 1)
+            inputs = new.split("\n", 2)[1].split(" as ")[0]
+            (ROOT / path).write_text(f"{first}\n{inputs} as {hashlib.md5(text.encode()).hexdigest()}\n{rest}")
+    for lit in sorted((ROOT / "floors").glob("*/lit.tscn")):
+        floor = lit.parent.name
+        text = lit.read_text()
+        baked = re.search(r'metadata/bake_key = "(\w+)"', text)[1]
+        key = key_of(floor)
+        if key == baked:
+            continue
+        old_lit = git("show", f"{ref}:floors/{floor}/lit.tscn")
+        used = plain((ROOT / f"floors/{floor}/generated.tscn").read_text())
+        shapes = [p for p in bad if p in used]
+        places = furniture(git("show", f"{ref}:floors/{floor}/generated.tscn"), used)
+        say = []
+        if shapes:
+            say.append(f"{len(shapes)} props have another shape: " + ", ".join(Path(p).stem for p in shapes[:8]))
+        if places:
+            say.append(f"{len(places)} props moved, came or went: " + ", ".join(places[:12]))
+        if not say or floor in moved:
+            say.append("light kept" if write else "light can be kept")
+            if write:
+                lit.write_text(text.replace(baked, key))
+        print(f"{floor}: " + "; ".join(say))
+
+
+def furniture(old, new):
+    """The props whose place differs."""
+    def places(text):
+        return {m[1]: m[2] for m in re.finditer(r'\[node name="([^"]+)" parent="Props" [^\]]*\]\n((?:(?!\[).*\n)*)', text)}
+    one, two = places(old), places(new)
+    return sorted(name for name in {*one, *two} if re.findall(r"^transform.*|^visible.*", one.get(name, "-"), re.M) != re.findall(r"^transform.*|^visible.*", two.get(name, "-"), re.M) or (name in one) != (name in two))
+
+
+if __name__ == "__main__":
+    main()

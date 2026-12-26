@@ -7,6 +7,7 @@ extends Node
 const LANE := 0.05 # The grid that a doorway is tried on.
 const PLAN_CUT := 2.15 # Plans show what is below this height.
 const SAMPLES := 300 # Points on the surface of each prop.
+const SEEN := 1 << 19 # A layer for what hides other things.
 const NEAR_WALL := 0.03
 
 var _game: Game
@@ -293,7 +294,7 @@ func _meshes_in(root: Node) -> Array[Dictionary]:
 				for n: int in arrays[Mesh.ARRAY_INDEX] as PackedInt32Array:
 					corners.append(points[n])
 			var material := shown.get_active_material(i)
-			out.append({"node": shown, "corners": corners.slice(0, corners.size() / 3 * 3), "flipped": place.basis.determinant() < 0.0,
+			out.append({"node": shown, "surface": i, "corners": corners.slice(0, corners.size() / 3 * 3), "flipped": place.basis.determinant() < 0.0,
 					"material": "" if material == null else (material.resource_path.get_file() if material.resource_path != "" else str(material.get_instance_id()))})
 	return out
 
@@ -323,6 +324,9 @@ func _ask_what_flickers(folder: String) -> void:
 	var eyes: Array[Vector3] = []
 	for at: Vector3 in reached.values():
 		eyes.append(at + Vector3.UP * 1.6)
+	_make_all_solid()
+	await get_tree().physics_frame
+	await get_tree().physics_frame
 	var planes: Array = JSON.parse_string(FileAccess.get_file_as_string(folder.path_join("planes.json")))
 	for fault: Dictionary in planes:
 		var seen := 0
@@ -338,12 +342,37 @@ func _ask_what_flickers(folder: String) -> void:
 				tried += 1
 				if tried > 60:
 					break
-				var ray := PhysicsRayQueryParameters3D.create(eyes[i], at + normal * 0.01, 1)
+				var ray := PhysicsRayQueryParameters3D.create(eyes[i], at + normal * 0.002, SEEN)
 				if _space.intersect_ray(ray).is_empty():
 					seen += 1
 					break
 		fault["seen"] = seen
 	_store(folder.path_join("planes.json"), JSON.stringify(planes, " "))
+
+
+## Gives everything that can't be seen through a body of its exact shape, on a layer of its own.
+func _make_all_solid() -> void:
+	var body := StaticBody3D.new()
+	body.collision_layer = SEEN
+	_game.floors.add_child(body)
+	body.global_transform = Transform3D.IDENTITY
+	for part: Dictionary in _meshes_in(_root()) + _meshes_in(_game.elevator):
+		var plain := (part.node as MeshInstance3D).get_active_material(part.surface) as BaseMaterial3D
+		if plain != null and plain.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+			continue
+		var faces := PackedVector3Array()
+		var corners: PackedVector3Array = part.corners
+		for i: int in range(0, corners.size(), 3): # A shape of nothing but slivers is an error.
+			if (corners[i + 1] - corners[i]).cross(corners[i + 2] - corners[i]).length() > 0.00001:
+				faces.append_array(corners.slice(i, i + 3))
+		if faces.is_empty():
+			continue
+		var shape := ConcavePolygonShape3D.new()
+		shape.backface_collision = true
+		shape.set_faces(faces)
+		var solid := CollisionShape3D.new()
+		solid.shape = shape
+		body.add_child(solid)
 
 
 func _take_pictures(folder: String) -> void:

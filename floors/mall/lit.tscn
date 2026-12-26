@@ -4,7 +4,7 @@
 [ext_resource type="LightmapGIData" path="res://floors/mall/light.lmbake" id="2_8dhj8"]
 
 [node name="Mall" type="Node3D" unique_id=352210189]
-metadata/bake_key = "9124678f19eae9cd2840414232d1ce0a"
+metadata/bake_key = "0627baf0d6a2547e2971a0ca316d64dd"
 
 [node name="Floor" parent="." unique_id=1590485278 instance=ExtResource("1_oa2xk")]
 

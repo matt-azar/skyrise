@@ -13,7 +13,7 @@ import numpy as np
 
 SAME = 0.0003  # Meters between two planes that flicker.
 CELL = 0.02
-LEAST = 0.002  # Square meters.
+LEAST = 0.004  # Square meters.
 
 
 def planes(folder):
@@ -39,7 +39,7 @@ def planes(folder):
                 continue
             look(run, corners, which, normal[run[0]], parts, found)
     out = [{"one": parts[a][0], "two": parts[b][0], "materials": [parts[a][1], parts[b][1]], "area": round(f["area"], 4),
-            "normal": [round(float(q), 4) for q in f["normal"]], "points": f["points"]} for (a, b), f in found.items() if f["area"] >= LEAST]
+            "normal": [round(float(q), 4) for q in f["normal"]], "points": f["points"]} for (a, b, _), f in found.items() if f["area"] >= LEAST]
     out.sort(key=lambda f: -f["area"])
     (folder / "planes.json").write_text(json.dumps(out))
 
@@ -64,6 +64,7 @@ def look(run, corners, which, normal, parts, found):
         if len(active) > 3000:
             active = active[-3000:]
     owners = {}
+    plane = (*np.round(normal * 100).astype(int), round(float(corners[run[0]][0] @ normal), 2))
     for i in np.flatnonzero(near):
         a, b, c = flat[i]
         first, last = np.floor(low[i] / CELL).astype(int), np.ceil(high[i] / CELL).astype(int)
@@ -75,7 +76,7 @@ def look(run, corners, which, normal, parts, found):
         for cell in map(tuple, np.column_stack([u.ravel(), v.ravel()])[inside]):
             other = owners.setdefault(cell, me)
             if other != me:
-                f = found.setdefault((min(me, other), max(me, other)), {"cells": set(), "area": 0.0, "points": [], "normal": normal})
+                f = found.setdefault((min(me, other), max(me, other), plane), {"cells": set(), "area": 0.0, "points": [], "normal": normal})
                 if cell in f["cells"]:
                     continue
                 f["cells"].add(cell)
@@ -127,8 +128,8 @@ def report(folder):
     order = ["doorway", "door", "through_wall", "inside", "hangs"]
     for f in sorted(json.loads((folder / "faults.json").read_text())["faults"], key=lambda f: order.index(f["what"])):
         print(json.dumps(f))
-    seen = [f for f in json.loads((folder / "planes.json").read_text()) if f.get("seen")]
-    print(f"{len(seen)} pairs of surfaces in one plane, where the player can see them:")
+    seen = [f for f in json.loads((folder / "planes.json").read_text()) if f.get("seen") and f["materials"][0] != f["materials"][1]]
+    print(f"{len(seen)} pairs of surfaces of different materials in one plane, where the player can see them:")
     for f in seen:
         print(f"{f['area']:8.3f} m2  {f['one']}  +  {f['two']}  {f['materials'][0]} + {f['materials'][1]}  at {f['points'][0]}")
 

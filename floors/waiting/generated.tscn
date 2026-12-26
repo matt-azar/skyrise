@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 508e29f65567247934a5b5a46d457c34 as c45769231117ec0c8878da2ed24cab55
+; built from 4ff2eaab9eb2b0eb95c7d1b1fcb83588 as ec50110304776f3b528c2b85553a8929
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/light_panel.tres" id="ext_2"]
@@ -398,7 +398,7 @@ size = Vector3(1.1999999, 0.39999998, 0.19999999)
 lightmap_size_hint = Vector2i(31, 32)
 material = SubResource("paint_c23bb3dfda")
 add_uv2 = true
-size = Vector3(2.498, 0.089999996, 0.22399999)
+size = Vector3(2.495, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_40"]
 lightmap_size_hint = Vector2i(42, 94)
@@ -526,13 +526,13 @@ size = Vector3(1.423, 2.6, 0.19999999)
 lightmap_size_hint = Vector2i(384, 386)
 material = SubResource("paint_c23bb3dfda")
 add_uv2 = true
-size = Vector3(37.822998, 0.089999996, 0.22399999)
+size = Vector3(37.82, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_55"]
-lightmap_size_hint = Vector2i(20, 22)
+lightmap_size_hint = Vector2i(20, 21)
 material = SubResource("paint_c23bb3dfda")
 add_uv2 = true
-size = Vector3(1.423, 0.089999996, 0.22399999)
+size = Vector3(1.42, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_56"]
 lightmap_size_hint = Vector2i(28, 80)
@@ -559,7 +559,7 @@ size = Vector3(1.423, 2.6, 0.19999999)
 lightmap_size_hint = Vector2i(28, 30)
 material = SubResource("paint_c23bb3dfda")
 add_uv2 = true
-size = Vector3(2.223, 0.089999996, 0.22399999)
+size = Vector3(2.22, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_60"]
 lightmap_size_hint = Vector2i(18, 70)
@@ -610,19 +610,19 @@ size = Vector3(7.098, 2.6, 0.19999999)
 lightmap_size_hint = Vector2i(19, 20)
 material = SubResource("paint_c23bb3dfda")
 add_uv2 = true
-size = Vector3(1.298, 0.089999996, 0.22399999)
+size = Vector3(1.295, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_66"]
 lightmap_size_hint = Vector2i(288, 289)
 material = SubResource("paint_c23bb3dfda")
 add_uv2 = true
-size = Vector3(28.199999, 0.089999996, 0.22399999)
+size = Vector3(28.193998, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_67"]
 lightmap_size_hint = Vector2i(77, 78)
 material = SubResource("paint_c23bb3dfda")
 add_uv2 = true
-size = Vector3(7.098, 0.089999996, 0.22399999)
+size = Vector3(7.095, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_68"]
 lightmap_size_hint = Vector2i(119, 171)
@@ -676,13 +676,13 @@ size = Vector3(2.123, 2.6, 0.19999999)
 lightmap_size_hint = Vector2i(117, 119)
 material = SubResource("paint_c23bb3dfda")
 add_uv2 = true
-size = Vector3(11.123, 0.089999996, 0.22399999)
+size = Vector3(11.12, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_75"]
 lightmap_size_hint = Vector2i(27, 29)
 material = SubResource("paint_c23bb3dfda")
 add_uv2 = true
-size = Vector3(2.123, 0.089999996, 0.22399999)
+size = Vector3(2.12, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_76"]
 lightmap_size_hint = Vector2i(25, 77)
@@ -703,16 +703,16 @@ size = Vector3(2.323, 2.6, 0.19999999)
 size = Vector3(2.323, 2.6, 0.19999999)
 
 [sub_resource type="BoxMesh" id="box_78"]
-lightmap_size_hint = Vector2i(25, 27)
+lightmap_size_hint = Vector2i(25, 26)
 material = SubResource("paint_c23bb3dfda")
 add_uv2 = true
-size = Vector3(1.923, 0.089999996, 0.22399999)
+size = Vector3(1.92, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_79"]
 lightmap_size_hint = Vector2i(29, 31)
 material = SubResource("paint_c23bb3dfda")
 add_uv2 = true
-size = Vector3(2.323, 0.089999996, 0.22399999)
+size = Vector3(2.32, 0.089999996, 0.22399999)
 
 [sub_resource type="BoxMesh" id="box_80"]
 lightmap_size_hint = Vector2i(81, 133)
@@ -1486,11 +1486,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.849, 1.3, 0)
 shape = SubResource("box_106")
 
 [node name="Baseboard1" type="MeshInstance3D" parent="Walls/CoreSouth" unique_id=155809622]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.151, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1495, 0.045, 0)
 mesh = SubResource("box_39")
 
 [node name="Baseboard2" type="MeshInstance3D" parent="Walls/CoreSouth" unique_id=155809623]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.849, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8505, 0.045, 0)
 mesh = SubResource("box_39")
 
 [node name="CoreWest" type="StaticBody3D" parent="Walls" unique_id=647510467]
@@ -1897,11 +1897,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.3865, 1.3, 0)
 shape = SubResource("box_117")
 
 [node name="Baseboard1" type="MeshInstance3D" parent="Walls/Counter" unique_id=249580474]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.8135, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.812, 0.045, 0)
 mesh = SubResource("box_54")
 
 [node name="Baseboard2" type="MeshInstance3D" parent="Walls/Counter" unique_id=249580475]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.386497, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.388, 0.045, 0)
 mesh = SubResource("box_55")
 
 [node name="CustodyWall" type="StaticBody3D" parent="Walls" unique_id=2035988562]
@@ -1935,11 +1935,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7864997, 1.3, 0)
 shape = SubResource("box_117")
 
 [node name="Baseboard1" type="MeshInstance3D" parent="Walls/CustodyWall" unique_id=1560743285]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0135, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.012, 0.045, 0)
 mesh = SubResource("box_59")
 
 [node name="Baseboard2" type="MeshInstance3D" parent="Walls/CustodyWall" unique_id=1560743286]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7865, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7879999, 0.045, 0)
 mesh = SubResource("box_55")
 
 [node name="HallNorth" type="StaticBody3D" parent="Walls" unique_id=374165027]
@@ -1986,7 +1986,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.549, 1.3, 0)
 shape = SubResource("box_123")
 
 [node name="Baseboard1" type="MeshInstance3D" parent="Walls/HallNorth" unique_id=1522646694]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.551, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5495, 0.045, 0)
 mesh = SubResource("box_65")
 
 [node name="Baseboard2" type="MeshInstance3D" parent="Walls/HallNorth" unique_id=1522646695]
@@ -1994,7 +1994,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.9, 0.045, 0)
 mesh = SubResource("box_66")
 
 [node name="Baseboard3" type="MeshInstance3D" parent="Walls/HallNorth" unique_id=1522646696]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.549, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.5505, 0.045, 0)
 mesh = SubResource("box_67")
 
 [node name="CorridorNorth" type="StaticBody3D" parent="Walls" unique_id=146296038]
@@ -2058,11 +2058,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.0365, 1.3, 0)
 shape = SubResource("box_127")
 
 [node name="Baseboard1" type="MeshInstance3D" parent="Walls/IdentNorth" unique_id=129717305]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4635, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4620004, 0.045, 0)
 mesh = SubResource("box_74")
 
 [node name="Baseboard2" type="MeshInstance3D" parent="Walls/IdentNorth" unique_id=129717306]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.0365, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.038, 0.045, 0)
 mesh = SubResource("box_75")
 
 [node name="RecordsEast" type="StaticBody3D" parent="Walls" unique_id=176706038]
@@ -2096,11 +2096,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9365, 1.3, 0)
 shape = SubResource("box_129")
 
 [node name="Baseboard1" type="MeshInstance3D" parent="Walls/RecordsEast" unique_id=113957017]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8635, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.862, 0.045, 0)
 mesh = SubResource("box_78")
 
 [node name="Baseboard2" type="MeshInstance3D" parent="Walls/RecordsEast" unique_id=113957018]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9365, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9380002, 0.045, 0)
 mesh = SubResource("box_79")
 
 [node name="RecordsWest" type="StaticBody3D" parent="Walls" unique_id=177357260]

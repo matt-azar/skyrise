@@ -4,7 +4,7 @@
 [ext_resource type="LightmapGIData" path="res://floors/jazz_club/light.lmbake" id="2_eqpa5"]
 
 [node name="JazzClub" type="Node3D" unique_id=931309339]
-metadata/bake_key = "f422686c12c11e7ae1c8468118c5f2ba"
+metadata/bake_key = "3afd8b627de4ed2fc8fde03aa66d9996"
 
 [node name="Floor" parent="." unique_id=1519853393 instance=ExtResource("1_2n3xl")]
 

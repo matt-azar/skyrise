@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from c4f4e7d272ac93a6e2f2dc1ba16421c5 as 907c38764fdef14accbf2c005861bef0
+; built from 8866190e755b5772eceb3078296e9c47 as 1ae85095a0daf7d47d8ab30428880e7a
 
 [ext_resource type="Material" path="res://art/materials/carpet.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_2"]
@@ -674,19 +674,19 @@ size = Vector3(0.798, 3.75, 0.19999999)
 lightmap_size_hint = Vector2i(46, 121)
 material = SubResource("paint_9442250341")
 add_uv2 = true
-size = Vector3(4.098, 3.75, 0.19999999)
+size = Vector3(4.0965, 3.75, 0.197)
 
 [sub_resource type="BoxShape3D" id="box_114"]
-size = Vector3(4.098, 3.75, 0.19999999)
+size = Vector3(4.0965, 3.75, 0.197)
 
 [sub_resource type="BoxMesh" id="box_62"]
-lightmap_size_hint = Vector2i(26, 49)
+lightmap_size_hint = Vector2i(25, 49)
 material = SubResource("paint_9442250341")
 add_uv2 = true
-size = Vector3(2, 1.15, 0.19999999)
+size = Vector3(2, 1.15, 0.197)
 
 [sub_resource type="BoxShape3D" id="box_115"]
-size = Vector3(2, 1.15, 0.19999999)
+size = Vector3(2, 1.15, 0.197)
 
 [sub_resource type="BoxMesh" id="box_63"]
 lightmap_size_hint = Vector2i(22, 97)
@@ -1545,11 +1545,11 @@ shape = SubResource("box_113")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 0, -15)
 
 [node name="Part1" type="MeshInstance3D" parent="Walls/StoresWest" unique_id=582717361]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.951, 1.875, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.95175, 1.875, 0)
 mesh = SubResource("box_61")
 
 [node name="Part1Shape" type="CollisionShape3D" parent="Walls/StoresWest" unique_id=1145481986]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.951, 1.875, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.95175, 1.875, 0)
 shape = SubResource("box_114")
 
 [node name="OfficeToStoresAbove" type="MeshInstance3D" parent="Walls/StoresWest" unique_id=1739189637]
@@ -1561,11 +1561,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.175, 0)
 shape = SubResource("box_115")
 
 [node name="Part2" type="MeshInstance3D" parent="Walls/StoresWest" unique_id=582717362]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.049, 1.875, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.04825, 1.875, 0)
 mesh = SubResource("box_61")
 
 [node name="Part2Shape" type="CollisionShape3D" parent="Walls/StoresWest" unique_id=1184617379]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.049, 1.875, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.04825, 1.875, 0)
 shape = SubResource("box_114")
 
 [node name="DarkSouth" type="StaticBody3D" parent="Walls" unique_id=272520524]

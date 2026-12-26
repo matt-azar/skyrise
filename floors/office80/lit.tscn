@@ -4,7 +4,7 @@
 [ext_resource type="LightmapGIData" path="res://floors/office80/light.lmbake" id="2_06p8y"]
 
 [node name="Office80" type="Node3D" unique_id=616880732]
-metadata/bake_key = "1ad6abc3a461b9da794717513e4815e6"
+metadata/bake_key = "31219168c936a2e4deed3c345b2d03a3"
 
 [node name="Floor" parent="." unique_id=98786855 instance=ExtResource("1_k3iyo")]
 
