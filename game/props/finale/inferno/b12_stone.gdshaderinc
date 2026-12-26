@@ -61,7 +61,11 @@ void stone(vec3 camera, bool front, vec4 points, mat4 view_matrix, out vec3 albe
 	bent = normalize(bent);
 	float soft = b12_cloud3(inside * 2.3) * 0.6 + a * 0.4;
 	vec3 base = color;
-	base = mix(base, vec3(0.42, 0.37, 0.27), points.g * hound);
+	if (hound * points.g > 0.01) { // Horn: grained lengthwise, stained by the mud and dark where it leaves the toe.
+		float grain = b12_cloud3(inside * vec3(26.0, 15.0, 2.2) + (vec3(a, b, c) - 0.5) * 0.5);
+		vec3 horn = mix(vec3(0.1, 0.068, 0.042), vec3(0.4, 0.34, 0.24), smoothstep(0.25, 0.75, grain * 0.6 + soft * 0.4) * smoothstep(0.3, 1.0, points.g));
+		base = mix(base, horn, clamp(points.g, 0.0, 1.0));
+	}
 	base = mix(base, vec3(0.075, 0.018, 0.014), points.b * hound);
 	base *= mix(0.65, 1.2, soft) * mix(0.3, 1.0, max(open, carved * 0.7));
 	float worn = 1.0;

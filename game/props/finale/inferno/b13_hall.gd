@@ -143,7 +143,7 @@ func _hang_wheel() -> void:
 			"clinging":
 				up = out
 				front = Vector3.FORWARD
-				at = out * 6.7 + Vector3(0, 0, 0.42 * FIGURE)
+				at = out * 5.65 + Vector3(0, 0, 0.42 * FIGURE) # From the inner ring to just below the rim.
 		var figure := FinaleFigures.one("b13_" + who[i], kings)
 		figure.transform = Transform3D(Basis(up.cross(front), up, front).scaled(Vector3.ONE * FIGURE), at)
 		_wheel.add_child(figure)
@@ -152,7 +152,11 @@ func _hang_wheel() -> void:
 	fortune.position = CENTER + Vector3(0, -4.7, 3.5)
 	fortune.scale = Vector3.ONE * 5.0
 	add_child(fortune)
-	put("corbel", gold, CENTER + Vector3(0, -4.7, 3.3))
+	var foot := stone(Color("#2a221a"), 0.0, 0.62, 0.0, Vector2(0.12, 0)) # It stands in her shade.
+	foot.set_shader_parameter(&"below_wheel", false)
+	foot.set_shader_parameter(&"rim", 1.0)
+	foot.set_shader_parameter(&"bounce", 0.6)
+	put("corbel", foot, CENTER + Vector3(0, -4.68, 3.55)).scale = Vector3(2.15, 0.6, 2.15) # As wide as her cloak, which is only a shell from below.
 	put("hanger", gold, CENTER + Vector3(0, 0, -2.6)).scale = Vector3(1, 1.8, 1)
 	var bars := put("hanger", gold, CENTER + Vector3(0, -4.9, 2.7))
 	bars.scale = Vector3(1, 0.42, 0.7)

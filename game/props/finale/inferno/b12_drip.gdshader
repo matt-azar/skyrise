@@ -1,6 +1,6 @@
 shader_type spatial;
 // Water that runs from the roof in a thread and breaks up on its way down.
-render_mode unshaded, world_vertex_coords, cull_disabled, depth_draw_never, blend_add, shadows_disabled;
+render_mode unshaded, world_vertex_coords, cull_disabled, depth_draw_never, blend_add, shadows_disabled, fog_disabled;
 #include "b12_wet.gdshaderinc"
 
 varying float bright;
