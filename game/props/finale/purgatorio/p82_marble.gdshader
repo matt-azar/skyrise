@@ -157,6 +157,7 @@ void fragment() {
 		bent = normalize(bent);
 		if (!low || second + fwidth(second) > 0.0) {
 			color = mix(color, three(second_color, place / second_meters, w) * second_tint.rgb, second);
+		}
 		float laid = smoothstep(0.30, 0.52, wide + 0.10) * smoothstep(0.80, 0.93, n.y) * slabs; // At most. On Low nothing is worked out where none show.
 		if (slabs > 0.0 && (finale_detail >= 0.25 || laid + fwidth(laid) > 0.0)) {
 			// Old flagstones, laid in rows, with grass in the joints and bare rock where they are worn away.
@@ -181,7 +182,6 @@ void fragment() {
 				color = mix(color, mix(color * 0.42, moss, smoothstep(0.35, 0.65, fract(own * 5.3 + wide))), grown);
 			}
 			bent = normalize(bent - vec3((in_.x > 0.5 ? -1.0 : 1.0) * step(off.x, off.y), 0.0, (in_.y > 0.5 ? -1.0 : 1.0) * step(off.y, off.x)) * brink * 0.18);
-		}
 		}
 		vec2 reaches = max(COLOR.gb, seen);
 		float near_foot = 1.0;

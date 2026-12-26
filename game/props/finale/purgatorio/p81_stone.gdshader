@@ -53,8 +53,8 @@ void fragment() {
 	float dist = distance(CAMERA_POSITION_WORLD, at);
 	float close = exp(-dist * 0.09);
 	float small = 0.45;
-	if (!low || close > 0.2) {
-		small = mix(0.45, level(three(rock_color, place.yzx / 0.62, w.yzx)), low ? smoothstep(0.2, 0.35, close) : 1.0);
+	if (!low || close > 0.38) {
+		small = mix(0.45, level(three(rock_color, place.yzx / 0.62, w.yzx)), low ? smoothstep(0.38, 0.55, close) : 1.0);
 	}
 	vec3 far;
 	if (low) {
@@ -104,17 +104,17 @@ void fragment() {
 	float second = 1.0 - smoothstep(0.30, 0.70, COLOR.a + (gray - 0.5) * 0.5 - creep);
 	second *= smoothstep(0.3, 0.7, n.y);
 	vec3 bent = vec3(0.0);
-	if (!low || dist < 45.0) { // Farther off it only shimmers.
-		bent = depth * mix(1.0, second_depth, second) * three_bump(rock_normal, p, w) * (low ? smoothstep(45.0, 30.0, dist) : 1.0);
+	if (!low || dist < 26.0) { // Farther off it only shimmers.
+		bent = depth * mix(1.0, second_depth, second) * three_bump(rock_normal, p, w) * (low ? smoothstep(26.0, 14.0, dist) : 1.0);
 	}
 	bent = normalize(normalize(facing) + bent - vec3(0.0, joint * 0.4, 0.0));
 	if (!low || counts(second)) {
 		vec3 over = three(second_color, place / second_meters, w);
 		color = mix(color, mix(over, vec3(dot(over, vec3(0.4, 0.5, 0.1))), 0.45 * (1.0 - sunlit * 0.6)) * second_tint.rgb * mix(1.0, 1.35, sunlit), second);
 	}
-	if (!low || close > 0.3) {
+	if (!low || close > 0.5) {
 		vec2 chip = texture(rock_normal, (w.y > 0.5 ? place.xz : run) / 0.62).xy * 2.0 - 1.0;
-		bent = normalize(bent + (low ? smoothstep(0.3, 0.45, close) : 1.0) * close * 0.7 * smoothstep(0.55, 0.9, max(w.x, max(w.y, w.z))) * (1.0 - second) * (w.y > 0.5 ? vec3(chip.x, 0.0, chip.y) : (w.x > w.z ? vec3(0.0, chip.y, chip.x) : vec3(chip.x, chip.y, 0.0))));
+		bent = normalize(bent + (low ? smoothstep(0.5, 0.65, close) : 1.0) * close * 0.7 * smoothstep(0.55, 0.9, max(w.x, max(w.y, w.z))) * (1.0 - second) * (w.y > 0.5 ? vec3(chip.x, 0.0, chip.y) : (w.x > w.z ? vec3(0.0, chip.y, chip.x) : vec3(chip.x, chip.y, 0.0))));
 	}
 	vec3 light = finale_light(at, bent, COLOR.r, COLOR.gb, 0.12);
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
