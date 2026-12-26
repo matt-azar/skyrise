@@ -12,9 +12,7 @@ var _handle: Interactable
 
 
 func _ready() -> void:
-	tube([spout + Vector3(0, -0.2, -0.16), spout + Vector3(0, 0.08, -0.16), spout + Vector3(0, 0.12, -0.12), spout + Vector3(0, 0.11, -0.03), spout], 0.012, "chrome")
-	for side: float in [-1.0, 1.0]:
-		cylinder(0.02, 0.03, spout + Vector3(side * 0.1, -0.17, -0.16), "chrome")
+	_make_faucet()
 	_stream = cylinder(0.006, fall, spout + Vector3(0, -fall / 2.0, 0), "#d8ecf4 r0.05 a0.5")
 	_stream.hide()
 	_hiss = loop("loop_water_tap", spout, -12.0, 12.0)
@@ -31,6 +29,23 @@ func _ready() -> void:
 			_run(false)
 			return
 		_run(not running))
+
+
+## A swan-necked spout on a plate, with a lever on each side.
+func _make_faucet() -> void:
+	var foot := spout + Vector3(0, -0.2, -0.16)
+	var path: Array[Vector3] = [foot, foot + Vector3(0, 0.21, 0)]
+	for i: int in 9: # Up, over, and down to the spout.
+		var turn := PI * (i + 1) / 10.0
+		path.append(foot + Vector3(0, 0.21 + sin(turn) * 0.095, 0.08 - cos(turn) * 0.08))
+	path.append(spout)
+	tube(path, 0.0105, "chrome").name = "Neck"
+	lathe([Vector2(0, 0), Vector2(0.026, 0), Vector2(0.026, 0.006), Vector2(0.018, 0.012), Vector2(0.015, 0.036), Vector2(0.0105, 0.044)], foot, "chrome")
+	lathe([Vector2(0.009, -0.002), Vector2(0.0135, 0.0), Vector2(0.0135, 0.018), Vector2(0.0105, 0.02)], spout, "chrome")
+	for side: float in [-1.0, 1.0]:
+		var at := foot + Vector3(side * 0.1, 0, 0)
+		lathe([Vector2(0, 0), Vector2(0.023, 0), Vector2(0.023, 0.005), Vector2(0.015, 0.011), Vector2(0.013, 0.03), Vector2(0.017, 0.034), Vector2(0.016, 0.046), Vector2(0, 0.05)], at, "chrome")
+		tube([at + Vector3(0, 0.04, 0), at + Vector3(side * 0.02, 0.046, 0.012), at + Vector3(side * 0.045, 0.052, 0.026)], 0.0055, "chrome")
 
 
 func _run(now: bool) -> void:

@@ -2848,7 +2848,8 @@
     "res://art/films/diner_destination.ogv",
     "res://art/sounds/diner_juke_one_more_song.ogg",
     "res://art/sounds/elevator_ding.ogg",
-    "res://art/sounds/elevator_doors.ogg"
+    "res://art/sounds/elevator_doors.ogg",
+    "res://art/models/diner_letter_jacket/diner_letter_jacket.gltf"
   ],
   "greenhouse": [
     "res://game/core/sculpted.gdshader",

@@ -2,6 +2,7 @@ class_name DinerJukeHats
 extends Prop
 ## Coats and hats that nobody came back for. Borrow a hat, and mind your manners in it.
 
+const Pieces := preload("res://game/props/mall/pieces.gd")
 const HATS: Array[String] = ["fedora", "sailor", "cowboy"]
 const TITLES: Array[String] = ["Gray fedora", "Sailor's cap", "Straw cowboy hat"]
 const ARMS: Array[int] = [0, 2, 3]
@@ -22,16 +23,9 @@ func _ready() -> void:
 		hook.rotation.x = 0.0
 		_hung.append(hook)
 		_handles.append(handle("Borrow the hat", Vector3(0.3, 0.2, 0.3), hook.position, _on_used.bind(i)))
-	var coat := BowlingAssembly.new() # Somebody's letter jacket
-	coat.rounded(Vector3(0.36, 0.52, 0.09), 0.04, Vector3(0, -0.31, 0.0), "#7a1f2a r0.95")
-	for side: float in [-1.0, 1.0]:
-		coat.rounded(Vector3(0.1, 0.5, 0.1), 0.045, Vector3(side * 0.2, -0.32, 0.01), "#e8dcc0 r0.7", Vector3(0, 0, side * 7))
-	coat.rounded(Vector3(0.36, 0.05, 0.095), 0.02, Vector3(0, -0.56, 0.0), "#e8dcc0 r0.95")
-	coat.box(Vector3(0.004, 0.46, 0.004), Vector3(0, -0.3, 0.046), "#e8dcc0 r0.9")
-	coat.text("C", 0.12, Vector3(-0.09, -0.2, 0.048), "#e8dcc0 r0.95", "sign")
 	var hang := pivot(Vector3(cos(TAU * 5.0 / 6.0) * 0.2, 1.46, sin(TAU * 5.0 / 6.0) * 0.2))
 	hang.rotation.y = 0.6
-	part(coat.build(), Vector3.ZERO, hang)
+	part(Pieces.of("diner_letter_jacket", "diner_letter_jacket"), Vector3.ZERO, hang) # Somebody's letter jacket
 
 
 func capture() -> Variant:
