@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 91fde4c51fd835dee07acee0f4d59fff as 3b9b77aa197fffcc6c121c9ad58d8802
+
+[ext_resource type="Script" path="res://game/props/lobby/dust_prints.gd" id="ext_1"]
+
+[node name="DustPrints" type="StaticBody3D" unique_id=2096790644]
+script = ExtResource("ext_1")

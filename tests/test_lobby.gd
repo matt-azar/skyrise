@@ -307,3 +307,42 @@ func _reload() -> void:
 	await game.floors.load_floor(30)
 	await game.floors.load_floor(1)
 	await physics_frames(2)
+
+
+func test_things_left_behind() -> void:
+	await start_game()
+	var hands := Hands.of(game.player)
+	var root := game.floors.floor_root
+	var seen := 0
+	for node: Node in root.find_children("*", "StaticBody3D", true, false):
+		var left := node as LeftBehind
+		if left == null:
+			continue
+		seen += 1
+		var grip := left.find_children("*", "Interactable", false, false)[0] as Interactable
+		check(grip.prompt.begins_with("Pick up "), "%s has no prompt" % left.thing)
+		_use(grip)
+		check(hands.item != null and left.is_ancestor_of(grip) and not grip.enabled, "%s was not taken" % left.thing)
+		if hands.item != null and hands.item.on_use.is_valid() and left.thing != "suitcase":
+			hands.item.on_use.call(game.player)
+		await get_tree().process_frame
+	equal(seen, LeftBehind.LOOKS.size(), "things left on both storeys")
+	hands.discard()
+
+
+func test_left_suitcase_opens() -> void:
+	await start_game()
+	var hands := Hands.of(game.player)
+	_use(_handle(_prop("LeftSuitcase"), "Pick up tan suitcase"))
+	hands.item.on_use.call(game.player)
+	await get_tree().create_timer(2.0).timeout
+	check(not game.floors.floor_root.find_children("OpenCase*", "", true, false).is_empty(), "the suitcase stayed shut")
+
+
+func test_harpoon_can_be_reached() -> void:
+	await start_game()
+	game.player.place(Vector3(5.45, 0.02, -13.4))
+	await physics_frames(3)
+	await _aim_and_use(_handle(_prop("LeftHarpoon"), "Pick up harpoon"))
+	equal(Hands.of(game.player).item.id, &"harpoon", "in hand")
+	Hands.of(game.player).put_down()

@@ -1,0 +1,10 @@
+[gd_scene format=3]
+; built from 4a5c1dce9f43da7e5efeb4e27b6ffbf6 as dede406aa17dea000267cdf74c45a34a
+
+[ext_resource type="PackedScene" path="res://art/models/watering_can_metal_01/watering_can_metal_01.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/lobby/carried_in.gd" id="ext_2"]
+
+[node name="LobbyWateringCan" type="StaticBody3D" unique_id=708195679]
+script = ExtResource("ext_2")
+
+[node name="WateringCanMetal010" parent="." unique_id=1747590553 instance=ExtResource("ext_1")]

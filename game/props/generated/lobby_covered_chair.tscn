@@ -1,0 +1,27 @@
+[gd_scene format=3]
+; built from 5135125f2d2e49c441cae8173e01ed0a as 5f91658fdd01447daa8989aed6df0969
+
+[ext_resource type="PackedScene" path="res://art/models/haunted_sheeted_chair/haunted_sheeted_chair.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/lobby/carried_in.gd" id="ext_3"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.86, 0.95, 0.84)
+
+[node name="LobbyCoveredChair" type="StaticBody3D" unique_id=594341851]
+script = ExtResource("ext_3")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("box_1")
+
+[node name="HauntedSheetedChair1" parent="." unique_id=1135155493 instance=ExtResource("ext_1")]
+
+[node name="Seat1" type="Area3D" parent="." unique_id=1282407808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0.05)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(0.86, 1.05, 0.84)
+prompt = "Sit down"
