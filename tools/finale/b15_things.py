@@ -106,10 +106,10 @@ def arcade(u, v, side):
     column = np.abs(np.abs(w) - every / 2)
     out += 0.030 * np.sqrt(np.clip(1 - (column / 0.024) ** 2, 0, 1)) * (v > 0.17) * (v < 0.67) * (np.abs(u) < every * 3.62)
     out += 0.036 * (column < 0.036) * (((v > 0.635) & (v < 0.69)) | ((v > 0.15) & (v < 0.19))) * (np.abs(u) < every * 3.65)
-    for i in range(7):
+    for i in range(7): # Nobody reaches past the edge of their arch, or they and its columns together stand out too far to be carved.
         mine = (k == i - 3) & inside
         if mine.any():
-            out[mine] += FIGURES[(i * 3 + (5 if side > 0 else 0)) % len(FIGURES)](w[mine], v[mine] - 0.175)
+            out[mine] += smooth(0.128 - arch[mine], 0, 0.012) * FIGURES[(i * 3 + (5 if side > 0 else 0)) % len(FIGURES)](w[mine], v[mine] - 0.175)
     return out
 
 

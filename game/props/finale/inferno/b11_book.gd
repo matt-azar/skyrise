@@ -4,6 +4,7 @@ extends Prop
 ## day they read in it, and afterward it lies still.
 
 const LINE := 127
+const LIES := Vector3(0.005, 0, -0.258)
 
 var is_read := false
 
@@ -15,8 +16,11 @@ var _over := 0.0
 func _ready() -> void:
 	var paper := FinaleFigures.stone(Color("#7f786c"), 0.8, 0.0, 0.05)
 	paper.set_shader_parameter(&"seen", Vector2(0.3, 0.8))
-	part(B11Wind.thing("book"), Vector3.ZERO).material_override = paper
-	_leaf = pivot(Vector3(0, 0.055, 0))
+	# The column under it broke off aslant, higher to one side, and the book lies as the stone does.
+	var lying := pivot(Vector3.ZERO)
+	lying.rotation = LIES
+	part(B11Wind.thing("book"), Vector3.ZERO, lying).material_override = paper
+	_leaf = pivot(Vector3(0, 0.055, 0), lying)
 	part(B11Wind.thing("leaf"), Vector3.ZERO, _leaf).material_override = paper
 	handle("Read", Vector3(0.75, 0.3, 0.6), Vector3(0, 0.1, 0), _read)
 	remember()

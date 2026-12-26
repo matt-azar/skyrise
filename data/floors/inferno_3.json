@@ -14,7 +14,7 @@
     {"id": "act", "kind": "b12_feeding", "at": [0, 0]},
     {"id": "people", "kind": "b12_people", "at": [0, 0]},
     {"id": "feast", "kind": "b12_feast", "at": [4.9, 6.3], "yaw": 200},
-    {"id": "canto_6", "kind": "finale_canto", "at": [3.7, 19.3], "y": 0.1, "yaw": 335, "set": {"part": "inferno", "canto": 6, "ink": "#fff4dc", "stone": "#8a8478"}}
+    {"id": "canto_6", "kind": "finale_canto", "at": [3.7, 19.3], "y": 0.1, "yaw": 335, "set": {"part": "inferno", "canto": 6, "ink": "#fff4dc", "stone": "#8a8478", "key_a": 0.35}}
   ],
   "lights": [
   ]

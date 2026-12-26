@@ -1,6 +1,6 @@
 shader_type spatial;
 // Rain near the eyes. The drops fall in a box that goes along with the camera, but stay where they are in the world.
-render_mode unshaded, world_vertex_coords, cull_disabled, depth_draw_never, blend_add, shadows_disabled;
+render_mode unshaded, world_vertex_coords, cull_disabled, depth_draw_never, blend_add, shadows_disabled, fog_disabled;
 #include "b12_wet.gdshaderinc"
 
 uniform vec3 room = vec3(17.0, 9.0, 17.0);

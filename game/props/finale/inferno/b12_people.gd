@@ -12,6 +12,16 @@ const NEAR := 4.6
 const RISES := 3.4 ## Seconds.
 const SITS := 13.0
 const FLESH := Color("#6f6353")
+const FINE: Array[float] = [5.0, 9.0] ## How near those drawn in full are, in meters, on Low and on High.
+
+
+## Those who lie alike. Where they are near they are drawn in full, and beyond that plainly.
+class Alike:
+	var fine: MultiMesh
+	var plain: MultiMesh
+	var places: Array[Transform3D] = []
+	var own: Array[Color] = []
+	var is_near: Array[bool] = []
 
 var ciacco: B12Mover
 
@@ -21,6 +31,8 @@ var _sat := 0.0
 var _may_rise := true
 var _buried: ShaderMaterial
 var _clean := 0.0
+var _alike: Array[Alike] = []
+var _looked_from := Vector3.INF
 var _linear := 0.0 # How far he has risen, before it is eased.
 
 
@@ -28,7 +40,7 @@ func _ready() -> void:
 	var base := global_position.y
 	var kinds: Dictionary[String, Array] = {}
 	for entry: Array in JSON.parse_string(FileAccess.get_file_as_string(FILE)) as Array:
-		var kind := String(entry[0])
+		var kind := String(entry[0]).trim_suffix("_far") # Those were far from the way, but the player may leave it.
 		if not kinds.has(kind):
 			kinds[kind] = []
 		(kinds[kind] as Array).append(entry)
@@ -53,6 +65,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
+	_draw_near_ones_in_full()
 	for i: int in _turners.size(): # Each turns over now and then, and back.
 		var at := fposmod(_time + i * 11.0, 34.0)
 		_turners[i].risen = smoothstep(4.0, 9.0, at) * (1.0 - smoothstep(20.0, 25.0, at))
@@ -104,19 +117,72 @@ func _mover(figure: String, at: Vector3, yaw: float, material: Material, sink: f
 
 
 func _lay(kind: String, entries: Array, skin: Material) -> void:
-	var many := MultiMesh.new()
-	many.transform_format = MultiMesh.TRANSFORM_3D
-	many.use_custom_data = true
-	many.mesh = FinaleFigures.mesh(kind)
-	many.instance_count = entries.size()
+	var alike := Alike.new()
+	var bounds := AABB()
 	for i: int in entries.size():
 		var e: Array = entries[i]
 		var lean := Vector3(-float(e[5]), 1.0, -float(e[6])).normalized()
 		var basis_ := Basis(Quaternion(Vector3.UP, lean)) * Basis(Vector3.UP, e[4])
-		many.set_instance_transform(i, Transform3D(basis_.scaled(Vector3.ONE * float(e[7])), Vector3(e[1], e[2], e[3])))
-		many.set_instance_custom_data(i, Color(e[8], e[9], fposmod(i * 0.618, 1.0), 1.0))
+		alike.places.append(Transform3D(basis_.scaled(Vector3.ONE * float(e[7])), Vector3(e[1], e[2], e[3])))
+		alike.own.append(Color(e[8], e[9], fposmod(i * 0.618, 1.0), 1.0))
+		alike.is_near.append(false)
+		var spot := AABB(alike.places[i].origin, Vector3.ZERO).grow(2.0)
+		bounds = spot if i == 0 else bounds.merge(spot)
+	alike.fine = _many(FinaleFigures.mesh(kind), entries.size(), bounds, skin)
+	if ResourceLoader.exists(FinaleFigures.FOLDER % (kind + "_far")):
+		alike.plain = _many(FinaleFigures.mesh(kind + "_far"), entries.size(), bounds, skin)
+		_alike.append(alike)
+	_deal(alike)
+
+
+func _many(mesh: Mesh, count: int, bounds: AABB, skin: Material) -> MultiMesh:
+	var many := MultiMesh.new()
+	many.transform_format = MultiMesh.TRANSFORM_3D
+	many.use_custom_data = true
+	many.mesh = mesh
+	many.instance_count = count
+	many.custom_aabb = bounds
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = many
 	node.material_override = skin
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(node)
+	return many
+
+
+## Puts everybody in one of the two crowds.
+func _deal(alike: Alike) -> void:
+	var fine := 0
+	var plain := 0
+	for i: int in alike.places.size():
+		if alike.is_near[i] or alike.plain == null:
+			alike.fine.set_instance_transform(fine, alike.places[i])
+			alike.fine.set_instance_custom_data(fine, alike.own[i])
+			fine += 1
+		else:
+			alike.plain.set_instance_transform(plain, alike.places[i])
+			alike.plain.set_instance_custom_data(plain, alike.own[i])
+			plain += 1
+	alike.fine.visible_instance_count = fine
+	if alike.plain != null:
+		alike.plain.visible_instance_count = plain
+
+
+func _draw_near_ones_in_full() -> void:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return
+	var from := to_local(camera.global_position)
+	if from.distance_squared_to(_looked_from) < 0.1:
+		return
+	_looked_from = from
+	var near := lerpf(FINE[0], FINE[1], float(Settings.in_use().finale_detail))
+	for alike: Alike in _alike:
+		var changed := false
+		for i: int in alike.places.size():
+			var far := alike.places[i].origin.distance_to(from)
+			if alike.is_near[i] != (far < near + (0.6 if alike.is_near[i] else 0.0)):
+				alike.is_near[i] = not alike.is_near[i]
+				changed = true
+		if changed:
+			_deal(alike)

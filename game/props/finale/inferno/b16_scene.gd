@@ -7,11 +7,12 @@ extends Prop
 
 const FOLDER := "res://game/props/finale/inferno/b16_%s.gdshader"
 const STONE := preload("res://game/props/finale/inferno/b16_stone.gdshader")
-const MIST := preload("res://game/props/finale/inferno/b10_mist.gdshader")
+const MIST := preload("res://game/props/finale/inferno/b16_mist.gdshader")
 const NEAR := 15.0 ## Within this, the finer model.
 const AGAIN := 0.25 # Seconds between two looks at who is near.
 const RINGS_AT := Vector3(0, -236, -108)
 const FLAKES := 3
+const LIP := -61.75 # Where the brook goes over the edge.
 const CELL := 5.0 # As in b16_fire.gdshaderinc.
 ## Kinds: color, second color, roughness, bark, grain.
 const LOOKS := {
@@ -50,7 +51,8 @@ func _ready() -> void:
 	_read_ground(data.ground)
 	var ground := FinaleGround.of(self)
 	for model: String in ["b16_deep", "b16_shelf"]:
-		ground.material_of(model).set_shader_parameter(&"beds", 1.0 if model == "b16_deep" else 0.7)
+		ground.material_of(model).set_shader_parameter(&"beds", 1.0)
+		ground.material_of(model).set_shader_parameter(&"foot", 0.76)
 	for model: String in ["b16_west", "b16_east", "b16_far"]:
 		ground.material_of(model).set_shader_parameter(&"beds", 0.9)
 	for model: String in ["b16", "b16_west", "b16_east", "b16_far", "b16_deep", "b16_shelf"]:
@@ -304,14 +306,18 @@ func _pour() -> void:
 	_show(tool.commit(), _shader("river"))
 	tool = SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	steps = 76
+	steps = 82
 	for i: int in steps:
 		for corner: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 0), Vector2i(1, 1), Vector2i(0, 1)] as Array[Vector2i]:
-			var z := 11.5 - (i + corner.x)
 			var side := corner.y * 2.0 - 1.0
+			var z := maxf(11.5 - (i + corner.x), LIP)
+			var half := lerpf(1.75, 1.5, smoothstep(58.0, -LIP, -z))
+			# Past the lip it bends down behind the fall, and gets narrower until that hides it.
+			var over := maxf((i + corner.x - 74.0) / (steps - 74.0), 0.0)
+			var down := 2.2 * pow(over, 1.6)
 			tool.set_normal(Vector3.UP)
-			tool.set_uv(Vector2(side * 1.6, -z))
-			tool.add_vertex(Vector3(B16Plan.bend(z) + B16Plan.BROOK + side * 1.75, B16Plan.WATER - 0.01, maxf(z, -62.6)))
+			tool.set_uv(Vector2(side * 1.6, -z + down * 1.1))
+			tool.add_vertex(Vector3(B16Plan.bend(z) + B16Plan.BROOK + side * lerpf(half, 0.8, over), B16Plan.WATER - 0.01 - down, z - _forward(down, 0) + 0.06 * minf(over * 4.0, 1.0)))
 	var brook := _shader("river")
 	brook.set_shader_parameter(&"brook", 1.0)
 	_show(tool.commit(), brook)
@@ -323,6 +329,11 @@ func _pour() -> void:
 		_show(_fall_mesh(sheet), fall)
 	loop("loop_b16_fall", Vector3(4.1, -8, -64), -4.0, 60.0).play()
 	loop("loop_b16_fall", Vector3(4.1, -110, -68), -2.0, 80.0).play()
+
+
+## How far from the lip the fall is when it has dropped so far.
+static func _forward(down: float, sheet: int) -> float:
+	return 1.15 * sqrt(down) * (0.42 + 0.10 * sheet) + sheet * 0.18 * smoothstep(0.0, 4.0, down)
 
 
 ## A curved sheet that leaves the edge and drops. UV.y is meters down.
@@ -337,12 +348,11 @@ func _fall_mesh(sheet: int) -> Mesh:
 				var t := pow((i + corner.y) / float(rows), 1.8)
 				var down := t * 150.0
 				var side := (j + corner.x) / float(across) * 2.0 - 1.0
-				var wide := lerpf(1.35, 2.9, smoothstep(0.0, 60.0, down)) * (1.0 + 0.28 * sheet)
-				var forward := 1.15 * sqrt(down) * (0.42 + 0.10 * sheet) + sheet * 0.18 * smoothstep(0.0, 4.0, down)
+				var wide := lerpf(1.5, 2.9, smoothstep(0.0, 60.0, down)) * (1.0 + 0.28 * sheet)
 				var bow := (1.0 - side * side) * 0.55 * smoothstep(0.0, 5.0, down)
 				tool.set_uv(Vector2((side + 1.0) / 2.0, down))
 				tool.set_normal(Vector3.BACK)
-				tool.add_vertex(Vector3(B16Plan.BROOK + side * wide + 2.6 * smoothstep(20.0, 110.0, down), B16Plan.WATER - down, -62.3 - forward - bow))
+				tool.add_vertex(Vector3(B16Plan.BROOK + side * wide + 2.6 * smoothstep(20.0, 110.0, down), B16Plan.WATER - down, LIP - _forward(down, sheet) - bow))
 	return tool.commit()
 
 

@@ -129,8 +129,11 @@ func put_down() -> Dropped:
 	return dropped
 
 
-## Throws the item where the player looks. `strength` runs from 0 to 1.
+## Throws the item where the player looks. `strength` runs from 0 to 1. Null if it flies in a way of its own.
 func throw(strength: float) -> Dropped:
+	if item != null and item.own_throw:
+		item.on_use.call(_player)
+		return null
 	var dropped := put_down()
 	if dropped == null:
 		return null
@@ -174,7 +177,7 @@ func describe() -> void:
 	if not Facts.has(EXAMINED):
 		words += "     [R]  Hold to look closely"
 	words += "     [Q]  Put down"
-	if not Facts.has(THROWN):
+	if not Facts.has(THROWN) and not item.own_throw:
 		words += ", hold to throw"
 	Captions.carry(self, words)
 

@@ -140,6 +140,7 @@ func _take_shoe(player: Player) -> void:
 	_pick.collision_layer = 0
 	var held := Held.new(&"horseshoe", "Silver horseshoe", Vector3(0.14, 0.03, 0.16))
 	held.verb = "Throw"
+	held.own_throw = true
 	held.pose = Transform3D(Basis.from_euler(Vector3(1.1, 0.3, 0.0)), Vector3(0.2, -0.2, -0.45))
 	_marsh.add_carved("b14_shoe", _silver(), held)
 	held.on_use = _throw

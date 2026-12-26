@@ -25,6 +25,8 @@ const PUSH := 2.75
 const DRAG := 0.42
 const SHAKES_AT := 0.42 # Of the way over.
 const POLE := 5.4
+const HELD := Vector3(-0.241, -0.08, 0.523) # The pole's foot, from the ferryman's feet, and how far it leans, so that it goes
+const HELD_LEANS := 0.06 # through his right hand: see "b10_ferryman" in tools/finale/figures/b10.py.
 const HIDDEN := 91.0 # The middle of the river. The rooms of the castle are only drawn beyond it.
 const IN_SIGHT := 30.0 # From here on the far shore can be seen, first through the great gate,
 const LOST := 113.0 # and up to here the near one.
@@ -49,6 +51,7 @@ var _rest := 0.0
 var _time := 0.0
 var _boat: Node3D
 var _pole: Node3D
+var _ferryman: Node3D
 var _take: Interactable
 var _solid: CollisionShape3D
 var _was := 0.0 # The boat between two steps.
@@ -82,17 +85,17 @@ func _build() -> void:
 	_data = B10Scene.data()
 	var old := FinaleFigures.stone(Color("#4c504a"), 0.8, 0.0, 0.15)
 	old.set_shader_parameter(&"seen", B10Scene.BEHIND_THE_GATE)
-	var ferryman := FinaleFigures.one("b10_ferryman", old)
-	ferryman.position = Vector3(-0.75, float(_data.jetty) - 0.02, 64.7)
-	ferryman.rotation.y = PI - 0.35
-	add_child(ferryman)
+	_ferryman = FinaleFigures.one("b10_ferryman", old)
+	_ferryman.position = Vector3(-0.75, float(_data.jetty) - 0.02, 64.7)
+	_ferryman.rotation.y = PI - 0.35
+	add_child(_ferryman)
 	var oak := FinaleFigures.stone(Color("#37332c"), 0.7, 0.0, 0.0)
 	oak.set_shader_parameter(&"seen", Vector2(0.0, 0.8))
 	_boat = pivot(Vector3.ZERO)
 	B10Scene.carved("b10_boat", oak, _boat)
 	var soul := FinaleFigures.stone(Color("#454843"), 0.9, 0.0, 0.1)
 	soul.set_shader_parameter(&"seen", B10Scene.BEHIND_THE_GATE)
-	for seat: Vector3 in [Vector3(0.12, -0.32, 0.45), Vector3(-0.1, -0.28, 1.72)]:
+	for seat: Vector3 in [Vector3(0.12, 0.03, 0.46), Vector3(-0.1, 0.07, 1.86)]:
 		var passenger := FinaleFigures.one("b10_seated_soul", soul)
 		passenger.position = seat
 		passenger.rotation.y = 0.15 * signf(seat.x)
@@ -103,7 +106,7 @@ func _build() -> void:
 	shape.size = Vector3(2.0, 2.4, 7.7)
 	_solid.shape = shape
 	add_child(_solid)
-	_block(Vector3(0.6, 1.9, 0.6), ferryman.position + Vector3.UP * 0.95)
+	_block(Vector3(0.6, 1.9, 0.6), _ferryman.position + Vector3.UP * 0.95)
 	_pole = pivot(Vector3.ZERO)
 	var shaft := part(Shapes.tube(PackedVector3Array([Vector3(0, 0, 0), Vector3(0.012, POLE * 0.33, 0.01), Vector3(-0.008, POLE * 0.7, 0.0), Vector3(0, POLE, 0.006)]), 0.026, Blocks.material("wood")), Vector3.ZERO, _pole)
 	shaft.material_override = FinaleFigures.stone(Color("#3b352b"), 0.7, 0.0, 0.0)
@@ -144,8 +147,8 @@ func _moor(at: float) -> void:
 	_take.enabled = true
 	_pole.visible = true
 	if way > 0.0: # In the ferryman's hand.
-		_pole.transform = Transform3D(Basis.from_euler(Vector3(0.03, 0, 0.03)), Vector3(-0.63, float(_data.jetty) - 0.1, 63.98))
-		_take.position = Vector3(-0.6, float(_data.jetty) + 1.3, 63.95)
+		_pole.transform = _ferryman.transform * Transform3D(Basis.from_euler(Vector3(HELD_LEANS, 0, 0)), HELD)
+		_take.position = Vector3(_pole.position.x, float(_data.jetty) + 1.3, _pole.position.z - 0.05)
 	else: # Standing in the bottom beside the boat.
 		_pole.transform = Transform3D(Basis.from_euler(Vector3(0, 0, 0.12)), Vector3(1.35, float(_data.water) - 0.6, 121.0))
 		_take.position = Vector3(1.2, float(_data.jetty) + 1.2, 121.0)

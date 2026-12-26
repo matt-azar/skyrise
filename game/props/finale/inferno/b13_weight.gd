@@ -37,6 +37,7 @@ var _leaning := false # By the key, rather than by walking.
 var _leaned := 0.0
 var _struck := false
 var _steps: Array[Node3D] = []
+var _shade: StandardMaterial3D # At the foot of each step, once they are steps.
 var _plank: AnimatableBody3D
 var _shells: Array[Node3D] = []
 var _spills: Array[Node3D] = []
@@ -264,13 +265,25 @@ func _open_ways() -> void:
 		solid.disabled = false
 
 
-## The paving over the stair, one beam for each step. They sink until they are one.
+## The paving over the stair, one beam for each step. They sink until they are one. Until then
+## they look like the rest of the ground, with the same coins trodden into them.
 func _add_stair() -> void:
-	var material := _hall.stone(Color("#191612"), 1.0, 0.0, 0.0, Vector2(0.95, 1.0))
+	var ground := FinaleGround.of(self).material_of("b13")
 	for i: int in STEPS:
-		var step := _hall.put("step_" + "abc"[(i * 2 + i / 3) % 3], material, Vector3.ZERO, self)
-		step.rotation.y = PI if i % 2 else 0.0
-		_steps.append(step)
+		_steps.append(_hall.put("tread_%d" % i, ground, Vector3.ZERO, self))
+	_shade = StandardMaterial3D.new()
+	_shade.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_shade.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_shade.vertex_color_use_as_albedo = true
+	_shade.disable_fog = true
+	_shade.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var strip := _foot_shade()
+	for i: int in range(1, STEPS):
+		var dark := MeshInstance3D.new()
+		dark.mesh = strip
+		dark.material_override = _shade
+		dark.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_steps[i].add_child(dark)
 	_plank = AnimatableBody3D.new()
 	_plank.sync_to_physics = false
 	var solid := CollisionShape3D.new()
@@ -284,6 +297,22 @@ func _add_stair() -> void:
 	_sink(0.0)
 
 
+## The shade that a step throws on the one below it, and a dark band behind its own edge, which is
+## what somebody going down sees. Without them the coins hide where each begins.
+func _foot_shade() -> Mesh:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var half := (STAIR_TOP - STAIR_END) / STEPS / 2.0
+	var rows: Array[Vector2] = [Vector2(half + 0.05, 0.9), Vector2(half - 0.05, 0.72), Vector2(half - 0.13, 0.3), Vector2(half - 0.22, 0.1), Vector2(-half + 0.11, 0.22), Vector2(-half + 0.05, 0.78), Vector2(-half + 0.03, 0.0)] # Where, and how dark.
+	for i: int in rows.size() - 1:
+		for corner: Vector2i in [Vector2i(0, 0), Vector2i(1, 1), Vector2i(0, 1), Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1)] as Array[Vector2i]:
+			var row := rows[i + corner.y]
+			tool.set_color(Color(0.02, 0.014, 0.006, row.y))
+			tool.set_normal(Vector3.UP)
+			tool.add_vertex(Vector3((corner.x * 2.0 - 1.0) * (STAIR_WIDE + 0.1), 0.012, row.x))
+	return tool.commit()
+
+
 ## How far the steps have gone down, from 0 to 1.
 func _sink(t: float) -> void:
 	var slope := STAIR_DEEP / (STAIR_TOP - STAIR_END)
@@ -293,6 +322,9 @@ func _sink(t: float) -> void:
 		var mine := clampf(t * 1.25 - share * 0.25, 0.0, 1.0)
 		mine = mine * mine * (3.0 - 2.0 * mine)
 		_steps[i].position = Vector3(0, -STAIR_DEEP * (i + 1.0) / STEPS * mine, lerpf(STAIR_TOP, STAIR_END, share))
+	_shade.albedo_color.a = smoothstep(0.1, 0.7, t)
+	for i: int in range(1, STEPS):
+		(_steps[i].get_child(0) as Node3D).visible = t > 0.1
 	var whole := clampf(t * 1.1, 0.0, 1.0)
 	_plank.rotation.x = -atan(slope * whole * whole * (3.0 - 2.0 * whole))
 

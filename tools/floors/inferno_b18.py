@@ -30,16 +30,17 @@ def build():
               P("canto_33", "finale_canto", -3.4, -204.5, 50, -.04, part="inferno", canto=33), P("canto_34", "finale_canto", 3.4, -220.5, 310, -.04, part="inferno", canto=34)]
     props = [ground, P("lake", "b18_lake", 0, 0), P("cave", "b18_cave", 0, 0), P("act", "b18_climb", 0, 0), gate(-18, -1, (gx, gz), 180, gy, stone="#646c78"),
              P("horn", "b18_horn", *mouth, 0, horn[0][1] + 1.6), P("alberigo", "b18_tears", friar[0], friar[1], 118),
-             P("line", "b18_line", 0, 2.2, 0, 3.65),
+             P("line", "b18_line", 0, 2.24, 0, 3.65),
              P("glass_1", "b18_glass", 3.2, -160.5, 20, which=0), P("glass_2", "b18_glass", -1.9, -189.5, 200, which=1), P("glass_3", "b18_glass", 2.4, -218.5, 100, which=2, figure="b18_supine", deep=1.0),
+             P("shards_1", "b18_shards", 6.6, -157.5, 0), P("shards_2", "b18_shards", -2.6, -186.0, 0), P("shards_3", "b18_shards", -3.2, -214.0, 0),
              ] + cantos
-    kinds = {k: script(k) for k in ("b18_lake", "b18_cave", "b18_climb", "b18_horn", "b18_tears", "b18_glass", "b18_line")}
+    kinds = {k: script(k) for k in ("b18_lake", "b18_cave", "b18_climb", "b18_horn", "b18_tears", "b18_glass", "b18_line", "b18_shards")}
     lights = [Lt("cab_door", 0, 2.1, 2.35, (.3, .3), .5, 4.5, "#ffd9a8", panel=False)]
     e = 1.67
     looks(-18,
           # Close to somebody.
           ("by_bent", (1.78, -167.22), 44, -31, 1.03, {"fov": 38}), ("by_reversed", (-0.33, -202.37), 80, -35, 1.12, {"fov": 38}), ("by_bocca", (2.78, -182.13), -31, -31, 1.1, {"fov": 38}), ("by_turned", (5.18, -190.65), 111, -31, 1.03, {"fov": 38}), ("start", (0, -123), 0, 9, gy + e), ("nimrod", (-6.5, -121.8), 40, 24, gy + e), ("ephialtes", (6.5, -128), -52, 22, .9 + e), ("antaeus", (7, -152), 62, 8, .2 + e), ("shore", (4.6, -150), 2, 2, .1 + e),
-          ("ice", (4.0, -166), 12, -24), ("down", (1.0, -181), 25, -62), ("caina", (3.2, -163), 28, -8), ("brothers", (-1.6, -170.2), 55, -28), ("ugolino", (-1.2, -194.2), 50, -24), ("alberigo", (1.9, -210.4), -50, -38),
+          ("ice", (4.0, -166), 12, -24), ("down", (1.0, -181), 25, -62), ("shards", (5.4, -155.4), -28, -34), ("caina", (3.2, -163), 28, -8), ("brothers", (-1.6, -170.2), 55, -28), ("ugolino", (-1.2, -194.2), 50, -24), ("alberigo", (1.9, -210.4), -50, -38),
           ("mill", (4.6, -160), 3, 6), ("middle", (.5, -190), 1, 9), ("lucifer", (0, -212), 0, 20), ("before", (0, -226), 0, 34), ("face", (0, -231), 0, 50), ("side", (12, -205), 14, 16), ("flank", (4.5, -238.5), -42, 6), ("gap", (8.4, -242.8), 48, -36),
           ("back", (0, -206), 180, 6), ("canto_31", (3.4, -125.4), 235, -12, gy + e), ("canto_34", (2.1, -219.4), 310, -14),
           ("cave_out", (-.5, 28.6), 0, 26, e, {"done": True}), ("cave_legs", (.8, 11), 180, 20, e, {"done": True}), ("cave_legs_near", (3.5, 24.5), 162, 34, e, {"done": True}), ("cave_stars", (.5, 20), 0, 52, e, {"done": True}), ("cave_brook", (4, 19.5), 60, -14, e, {"done": True}), ("cave_elevator", (1.5, 12.5), 5, 6, e, {"done": True}), ("cave_from", (0, 2.6), 180, 14, e, {"done": True}), ("cave_gap", (-.5, 28.0), 180, -30, e, {"done": True}))

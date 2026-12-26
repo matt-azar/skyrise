@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 3fc449ec53559ae72a54a1e6d805c954 as a8ade80bcf40bee6aaf898fe69bf3326
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b18_shards.gd" id="ext_1"]
+
+[node name="B18Shards" type="StaticBody3D" unique_id=1412952964]
+script = ExtResource("ext_1")

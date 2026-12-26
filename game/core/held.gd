@@ -20,6 +20,8 @@ var pose := Transform3D(Basis.IDENTITY, Vector3(0.2, -0.3, -0.5))
 var mass := 0.3
 ## A kind from Stuff.KINDS, if its name doesn't say it well enough.
 var made_of: StringName
+## Using it throws it in a way of its own, so holding Q does the same.
+var own_throw := false
 ## Never breaks, because something on its floor waits for it.
 var precious := false
 

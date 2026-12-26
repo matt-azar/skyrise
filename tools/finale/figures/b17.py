@@ -183,7 +183,7 @@ def stakes(body):
     """Three stakes, through the hands and the feet."""
     parts = []
     for at in (_grip(body, "L"), _grip(body, "R"), (body.at["foot.L"] + body.at["foot.R"]) / 2 + [0, 0.02, 0.06]):
-        parts.append(bar([at - [0.02, 0.2, 0], at + [0.02, 0.3, 0.03]], [0.026, 0.034], 5))
+        parts.append(bar([at - [0.02, 0.34, 0], at + [0.02, 0.26, 0.03]], [0.026, 0.034], 5))
     return trimesh.util.concatenate(parts)
 
 
@@ -267,8 +267,8 @@ FIGURES = {
     "b17_monk_b": {"hair": False, "body": {"weight": 1.0, "old": 0.9, "height": 1.74}, "pose": {"tilt": (8, 0, 3), "bend": (14, 10, 5), "head": (10, 24, 0), "arm_l": ((0.5, -0.8, 0.5), (-0.3, 0.1, 0.95)), "arm_r": ((-0.35, -0.9, 0.3), (0.55, -0.3, 0.8)),
                    "leg_l": ((0.1, -1, -0.1), (0.02, -0.9, -0.4)), "leg_r": ((-0.12, -0.95, 0.35), (-0.03, -1, -0.1))}, "cloth": {"kind": "shroud", "length": 1.66, "face": True, "folds": 11}, "add": [cowl], "faces": 7000},
     # Caiaphas, on his back across the way.
-    "b17_staked": {"body": {"old": 0.8, "muscle": 0.3, "weight": 0.1}, "hair": True, "pose": {"tilt": (-90, 0, 0), "bend": (-10, 8, 0), "head": (10, 38, 0), "arm_l": ((1, 0.08, 0.35), (1, -0.02, 0.45)), "arm_r": ((-1, 0.06, 0.4), (-1, -0.02, 0.35)), "hand_l": (1, 0.02, 0.3), "hand_r": (-1, 0.02, 0.3), "curl_l": 0.6, "curl_r": 0.6, "mouth": 0.7,
-                   "leg_l": ((0.14, 0.25, 1), (-0.1, -0.22, 1)), "leg_r": ((-0.1, 0.03, 1), (0.05, -0.02, 1)), "foot_l": (0, 0.8, 0.6), "foot_r": (0, 0.8, 0.6)}, "add": [stakes], "faces": 12000},
+    "b17_staked": {"body": {"old": 0.8, "muscle": 0.3, "weight": 0.1}, "hair": True, "pose": {"tilt": (-90, 0, 0), "bend": (-2, 6, 0), "head": (10, 38, 0), "arm_l": ((1, -0.09, 0.35), (1, -0.10, 0.45)), "arm_r": ((-1, -0.08, 0.4), (-1, -0.12, 0.35)), "hand_l": (1, 0.02, 0.3), "hand_r": (-1, 0.02, 0.3), "curl_l": 0.6, "curl_r": 0.6, "mouth": 0.7,
+                   "leg_l": ((0.14, 0.14, 1), (-0.1, -0.28, 1)), "leg_r": ((-0.1, -0.05, 1), (0.05, -0.07, 1)), "foot_l": (0, 0.8, 0.6), "foot_r": (0, 0.8, 0.6)}, "add": [stakes], "faces": 12000},
     # Among the serpents.
     "b17_thief_a": {"body": {"muscle": 0.4, "weight": -0.2}, "pose": {"tilt": (14, 0, 0), "bend": (-12, 12, 0), "head": (-14, 40, 0), "arm_l": ((0.35, -0.7, -0.6), (-0.65, -0.35, -0.45)), "arm_r": ((-0.35, -0.7, -0.6), (0.65, -0.35, -0.45)), "mouth": 0.9, "curl_l": 0.7, "curl_r": 0.7,
                     "leg_l": ((0.12, -0.3, 1), (0.02, -0.95, -0.3)), "leg_r": ((-0.1, -0.95, -0.4), (-0.03, -0.7, -0.75)), "foot_l": (0.1, -0.4, 0.9), "foot_r": (-0.1, -0.85, 0.5)}, "add": [bound], "faces": 3200},
@@ -287,4 +287,4 @@ FIGURES = {
 # Plainer ones, for the far side of the pit.
 FAR = {"driven_a": 260, "driven_b": 280, "driven_c": 260, "demon_whip": 700, "mired_a": 160, "mired_b": 160, "buried_a": 150, "buried_b": 150, "turned_a": 380, "turned_b": 280, "turned_c": 280, "turned_d": 420, "turned_e": 300, "turned_f": 320, "boiled_a": 160, "boiled_b": 130, "boiled_c": 180,
        "monk_a": 420, "monk_b": 420, "thief_a": 380, "thief_b": 420}
-FIGURES.update({f"b17_{name}_far": {**FIGURES[f"b17_{name}"], "faces": faces} for name, faces in FAR.items()})
+FIGURES.update({f"b17_{name}_far": {**FIGURES[f"b17_{name}"], "faces": faces, **({"shell": True} if "cloth" in FIGURES[f"b17_{name}"] else {})} for name, faces in FAR.items()})
