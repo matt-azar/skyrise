@@ -8,6 +8,8 @@ extends Prop
 const VEIL := preload("res://game/props/finale/purgatorio/p82_veil.gdshader")
 const STONE := preload("res://game/props/finale/purgatorio/p82_stone.gdshader")
 const BANK := preload("res://game/props/finale/purgatorio/p82_bank.gdshader")
+const THICK := AABB(Vector3(-30, -0.5, -50), Vector3(35.4, 6.8, 63)) ## Within it the smoke is whole until the first rope is out.
+const SHUTS := 10.0 ## Meters of whole smoke that hide all behind them on Low. The shader shuts at 8.
 const NOISE := preload("res://art/textures/p82_smoke/noise.png")
 const SLICES := 64
 const PARTS := 7
@@ -22,6 +24,10 @@ var is_gone := false
 
 var _veil := ShaderMaterial.new()
 var _bank: MeshInstance3D
+var _hides := false ## On Low, while the smoke is whole.
+var _bell: Tween
+var _hideable: Array[MeshInstance3D] = [] ## On Low: what stands in the smoke.
+var _turn := 0 # Which quarter of them comes next.
 var _materials: Array[ShaderMaterial] = []
 var _covered: Array[GeometryInstance3D] = []
 var _inside := -1.0
@@ -89,6 +95,69 @@ func _ready() -> void:
 	_set_steps()
 
 
+## Whether things are hidden behind the smoke. Nothing shows through it, so they can come and go at any moment.
+func _set_hiding() -> void:
+	var is_whole: bool = not is_gone and Array(cleared).max() <= 0.0 and (_bell == null or not _bell.is_running())
+	var on: bool = is_whole and Settings.in_use().finale_detail < 0.25
+	if _hides == on:
+		return
+	_hides = on
+	for piece: MeshInstance3D in _hideable:
+		piece.show()
+	_hideable.clear()
+	if on:
+		_find_hideable()
+
+
+## Stone people, trees, ground and gates, but nothing that another script shows and hides by itself.
+func _find_hideable() -> void:
+	var owners: Array[Node] = [P82People.of(self), P82View.of(self), _ground]
+	owners.append_array(get_tree().get_nodes_in_group(&"finale_gates"))
+	owners.append_array(get_parent().get_children().filter(func(node: Node) -> bool: return node is P82Angel))
+	for owner_: Node in owners:
+		for node: Node in owner_.find_children("*", "MeshInstance3D", true, false):
+			var piece := node as MeshInstance3D
+			if not P82View.of(self).is_far_off(piece):
+				_hideable.append(piece)
+
+
+## Takes away what stands wholly behind thick smoke, a quarter of it in each frame.
+func _hide_behind(eye: Vector3) -> void:
+	_turn += 1
+	var from := global_transform.affine_inverse()
+	for i: int in range(_turn % 4, _hideable.size(), 4):
+		var piece := _hideable[i]
+		var shown := not _is_behind(eye, from * piece.global_transform * piece.get_aabb())
+		if piece.visible != shown:
+			piece.visible = shown
+
+
+static func _is_behind(eye: Vector3, box_: AABB) -> bool:
+	if eye.distance_to(box_.get_center()) < SHUTS:
+		return false
+	for i: int in 8:
+		if waded(eye, box_.get_endpoint(i)) < SHUTS:
+			return false
+	return true
+
+
+## How many meters of the way from the eye to a place are within thick smoke.
+static func waded(eye: Vector3, to: Vector3) -> float:
+	var way := to - eye
+	var from := 0.0
+	var until := 1.0
+	for axis: int in 3:
+		if absf(way[axis]) < 0.0001:
+			if eye[axis] < THICK.position[axis] or eye[axis] > THICK.end[axis]:
+				return 0.0
+			continue
+		var one := (THICK.position[axis] - eye[axis]) / way[axis]
+		var other := (THICK.end[axis] - eye[axis]) / way[axis]
+		from = maxf(from, minf(one, other))
+		until = minf(until, maxf(one, other))
+	return maxf(until - from, 0.0) * way.length()
+
+
 ## A material with the smoke's shader code in it, which needs its values.
 func share(material: ShaderMaterial) -> void:
 	material.set_shader_parameter(&"smoke_base", global_position)
@@ -129,6 +198,7 @@ func cover(node: Node) -> void:
 func clear(which: int, amount: float) -> void:
 	cleared[which] = amount
 	tell(&"smoke_cleared", cleared)
+	_set_hiding()
 	_inside = -1.0
 
 
@@ -147,6 +217,7 @@ func vanish() -> void:
 	tell(&"smoke_thick", 0.0)
 	set_ember(0.0)
 	_bank.hide()
+	_set_hiding()
 	for each: GeometryInstance3D in _covered:
 		if is_instance_valid(each):
 			each.material_overlay = null
@@ -163,6 +234,8 @@ func ring(at: Vector3) -> void:
 		return
 	var there := at
 	var tween := create_tween()
+	_bell = tween
+	_set_hiding()
 	tween.tween_method(func(far: float) -> void: tell(&"smoke_ring", Vector4(there.x, there.y, there.z, far)), 0.0, 6.4, 2.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_method(func(far: float) -> void: tell(&"smoke_ring", Vector4(there.x, there.y, there.z, far)), 6.4, 9.0, 5.0)
 
@@ -173,10 +246,13 @@ static func body(p: Vector3) -> float:
 
 
 func _process(_delta: float) -> void:
+	_set_hiding()
 	var camera := get_viewport().get_camera_3d()
 	if camera == null:
 		return
 	var at := to_local(camera.global_position)
+	if _hides:
+		_hide_behind(at)
 	var done_ := cleared[1] + cleared[2] + cleared[3] + cleared[4] + cleared[5] + cleared[6]
 	var inside := smoothstep(0.05, 1.0, body(at))
 	if absf(inside - _inside) > 0.004:
