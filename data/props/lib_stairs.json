@@ -573,7 +573,7 @@
       {"size": [0.012, 0.28, 0.5], "at": [-0.322, 0.26, 0], "material": "#c9bd9c r0.85", "radius": 0.004, "solid": false},
       {"size": [0.012, 0.28, 0.5], "at": [0.322, 0.26, 0], "material": "#c9bd9c r0.85", "radius": 0.004, "solid": false}
     ]},
-    "lib_stairs_booth": {"merge": true, "script": "res://game/props/lib/stairs_booth.gd", "boxes": [
+    "lib_stairs_booth": {"merge": true, "script": "res://game/props/lib/stairs_booth.gd", "models": [{"scene": "res://art/models/lib_things/booth_stool.glb", "at": [0, 0, 0.22]}], "boxes": [
       {"size": [0.05, 2, 1.24], "at": [-0.515, 0, 0], "material": "lib_oak"},
       {"size": [0.05, 2, 1.24], "at": [0.515, 0, 0], "material": "lib_oak"},
       {"size": [1.08, 2, 0.05], "at": [0, 0, -0.595], "material": "lib_oak"},
@@ -598,13 +598,7 @@
       {"size": [0.54, 0.68, 0.012], "at": [0.13, 0.96, -0.532], "material": "#e4d9bd r0.95", "solid": false},
       {"size": [0.18, 0.034, 0.18], "at": [-0.32, 0.9, -0.545], "material": "lib_brass", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.085, 0], [0.09, 0.015], [0.075, 0.03], [0, 0.034]], "sides": 28},
       {"size": [0.64, 1.33, 1.12], "at": [0, 0, 0], "material": "lib_brass", "radius": 0.012, "solid": false, "shape": "tube", "points": [[-0.32, 1.1, -0.56], [-0.32, 1.14, -0.48], [-0.32, 1.24, -0.46], [-0.32, 1.33, -0.44]], "sides": 10},
-      {"size": [0.236, 0.18, 0.236], "at": [-0.32, 1.33, -0.44], "material": "lib_brass", "turn": [62, 0, 0], "solid": false, "shape": "lathe", "points": [[0.012, 0], [0.016, 0.05], [0.03, 0.1], [0.06, 0.145], [0.115, 0.18], [0.118, 0.176], [0.064, 0.138], [0.034, 0.094], [0.02, 0.045]], "sides": 20},
-      {"size": [0.3, 0.05, 0.3], "at": [0, 0.46, 0.22], "material": "lib_leather", "solid": false, "shape": "cylinder"},
-      {"size": [0.31, 0.03, 0.31], "at": [0, 0.435, 0.22], "material": "lib_oak_dark", "solid": false, "shape": "cylinder"},
-      {"size": [0.2121, 0.44, 0.2121], "at": [0, 0, 0.22], "material": "lib_oak", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0.0707, 0.44, 0.0707], [0.1061, 0, 0.1061]], "sides": 8},
-      {"size": [0.2121, 0.44, 0.2121], "at": [0, 0, 0.22], "material": "lib_oak", "radius": 0.014, "solid": false, "shape": "tube", "points": [[-0.0707, 0.44, 0.0707], [-0.1061, 0, 0.1061]], "sides": 8},
-      {"size": [0.2121, 0.44, 0.2121], "at": [0, 0, 0.22], "material": "lib_oak", "radius": 0.014, "solid": false, "shape": "tube", "points": [[-0.0707, 0.44, -0.0707], [-0.1061, 0, -0.1061]], "sides": 8},
-      {"size": [0.2121, 0.44, 0.2121], "at": [0, 0, 0.22], "material": "lib_oak", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0.0707, 0.44, -0.0707], [0.1061, 0, -0.1061]], "sides": 8}
+      {"size": [0.236, 0.18, 0.236], "at": [-0.32, 1.33, -0.44], "material": "lib_brass", "turn": [62, 0, 0], "solid": false, "shape": "lathe", "points": [[0.012, 0], [0.016, 0.05], [0.03, 0.1], [0.06, 0.145], [0.115, 0.18], [0.118, 0.176], [0.064, 0.138], [0.034, 0.094], [0.02, 0.045]], "sides": 20}
     ]},
     "lib_stairs_poster": {"script": "res://game/props/lib/stairs_poster.gd", "boxes": [
     ]},
@@ -743,27 +737,23 @@
       {"size": [0.34, 1.16, 0.14], "at": [0, 0, 0], "material": "lib_brass", "radius": 0.004, "solid": false, "shape": "tube", "points": [[-0.17, 1.16, 0.03], [-0.17, 1.13, 0.05], [-0.17, 1.12, 0.07]], "sides": 8},
       {"size": [0.072, 0.066, 0.072], "at": [-0.17, 1.04, 0.07], "material": "lib_brass", "solid": false, "shape": "lathe", "points": [[0, 0], [0.026, 0], [0.032, 0.06], [0.036, 0.066], [0.033, 0.066], [0.029, 0.06], [0.024, 0.004], [0, 0.004]], "sides": 16}
     ]},
-    "lib_stairs_bench": {"merge": true, "seats": [{"at": [-0.34, 0.485, 0.02], "size": [0.62, 0.8, 0.5]}, {"at": [0.34, 0.485, 0.02], "size": [0.62, 0.8, 0.5]}], "boxes": [
+    "lib_stairs_bench": {"merge": true, "models": [{"scene": "res://art/models/lib_things/bench_pad_stone.glb", "at": [0, 0.458, 0], "scale": [1, 0.7, 1]}], "seats": [{"at": [-0.34, 0.485, 0.02], "size": [0.62, 0.8, 0.5]}, {"at": [0.34, 0.485, 0.02], "size": [0.62, 0.8, 0.5]}], "boxes": [
       {"size": [1.4, 0.45, 0.42], "at": [0, 0, 0], "material": "none"},
       {"size": [1.4, 0.09, 0.44], "at": [0, 0.37, 0], "material": "lib_stone", "radius": 0.02, "solid": false},
-      {"size": [1.3, 0.03, 0.38], "at": [0, 0.455, 0], "material": "lib_leather", "radius": 0.012, "solid": false},
       {"size": [0.12, 0.37, 0.36], "at": [-0.52, 0, 0], "material": "lib_stone", "radius": 0.015, "solid": false},
       {"size": [0.12, 0.37, 0.36], "at": [0.52, 0, 0], "material": "lib_stone", "radius": 0.015, "solid": false},
       {"size": [0.15, 0.045, 0.15], "at": [-0.52, 0.2, 0.18], "material": "lib_stone", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.07, 0], [0.075, 0.02], [0.06, 0.04], [0, 0.045]], "sides": 16},
       {"size": [0.15, 0.045, 0.15], "at": [0.52, 0.2, 0.18], "material": "lib_stone", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.07, 0], [0.075, 0.02], [0.06, 0.04], [0, 0.045]], "sides": 16}
     ]},
-    "lib_stairs_window_seat": {"merge": true, "seats": [{"at": [-0.36, 0.53, 0.03], "size": [0.7, 0.9, 0.5]}, {"at": [0.36, 0.53, 0.03], "size": [0.7, 0.9, 0.5]}], "boxes": [
+    "lib_stairs_window_seat": {"merge": true, "models": [{"scene": "res://art/models/lib_things/bench_pad_window.glb", "at": [0, 0.443, 0]}, {"scene": "res://art/models/lib_things/seat_pillow_sage.glb", "at": [-0.6, 0.53, -0.06], "turn": [0, 24, 0]}, {"scene": "res://art/models/lib_things/seat_pillow_gold.glb", "at": [0.62, 0.53, -0.08], "turn": [0, -20, 0]}], "seats": [{"at": [-0.36, 0.53, 0.03], "size": [0.7, 0.9, 0.5]}, {"at": [0.36, 0.53, 0.03], "size": [0.7, 0.9, 0.5]}], "boxes": [
       {"size": [1.66, 0.42, 0.52], "at": [0, 0, 0], "material": "lib_oak", "radius": 0.006},
       {"size": [1.7, 0.035, 0.56], "at": [0, 0.41, 0.01], "material": "lib_oak_dark", "radius": 0.01, "solid": false},
-      {"size": [1.6, 0.09, 0.5], "at": [0, 0.44, 0], "material": "#22355c r0.95", "radius": 0.035, "solid": false},
       {"size": [0.46, 0.28, 0.012], "at": [-0.53, 0.07, 0.262], "material": "lib_oak_dark", "radius": 0.005, "solid": false},
       {"size": [0.46, 0.28, 0.012], "at": [0, 0.07, 0.262], "material": "lib_oak_dark", "radius": 0.005, "solid": false},
       {"size": [0.46, 0.28, 0.012], "at": [0.53, 0.07, 0.262], "material": "lib_oak_dark", "radius": 0.005, "solid": false},
       {"size": [0.4, 0.22, 0.012], "at": [-0.53, 0.1, 0.268], "material": "lib_oak", "radius": 0.004, "solid": false},
       {"size": [0.4, 0.22, 0.012], "at": [0, 0.1, 0.268], "material": "lib_oak", "radius": 0.004, "solid": false},
-      {"size": [0.4, 0.22, 0.012], "at": [0.53, 0.1, 0.268], "material": "lib_oak", "radius": 0.004, "solid": false},
-      {"size": [0.36, 0.32, 0.12], "at": [-0.6, 0.54, -0.1], "material": "#5c7f73 r0.95", "radius": 0.05, "turn": [-14, 24, 6], "solid": false},
-      {"size": [0.34, 0.3, 0.12], "at": [0.62, 0.54, -0.12], "material": "#c39a4a r0.95", "radius": 0.05, "turn": [-12, -20, -5], "solid": false}
+      {"size": [0.4, 0.22, 0.012], "at": [0.53, 0.1, 0.268], "material": "lib_oak", "radius": 0.004, "solid": false}
     ]}
   }
 }

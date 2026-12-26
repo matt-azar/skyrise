@@ -91,7 +91,7 @@ for x in (-0.87, 0.87):
     lectern += [b(0.06, 1.12, 0.4, x, 0, -0.02, OAK), b(0.05, 0.05, 0.34, x, 0.6, 0.15, GREEN)]
 lectern += [tube([[-0.9, 0.62, 0.3], [0.9, 0.62, 0.3]], 0.011, IRON), sph(0.05, 0.05, 0.05, -0.91, 0.595, 0.3, IRON), sph(0.05, 0.05, 0.05, 0.91, 0.595, 0.3, IRON), b(1.7, 0.03, 0.03, 0, 0.885, 0.24, OAK_DARK)]
 for i in range(3): # Books lying on the shelf below, too worn to stand
-    lectern.append(b(0.26, 0.07, 0.32, -0.5 + i * 0.5, 0.47, -0.02, LEATHER, r=0.01))
+    lectern += pile((("Brown", "Oxblood"), ("Green",), ("Brown", "Green"))[i], -0.5 + i * 0.5, 0.47, -0.02, (4 - 7 * i, -6, 3))
 
 vitrine = [hit(2.2, 0.98, 0.64, 0, 0, 0), b(2.2, 0.08, 0.62, 0, 0, 0, OAK_DARK), b(2.24, 0.06, 0.66, 0, 0.76, 0, OAK, r=0.008), b(2.16, 0.03, 0.58, 0, 0.82, 0, LAPIS_DARK), b(2.18, 0.004, 0.6, 0, 0.978, 0, GLASS)]
 vitrine += [b(2.22, 0.14, 0.018, 0, 0.82, z, OAK) for z in (-0.311,)] + [b(2.22, 0.022, 0.022, 0, 0.962, z, BRASS) for z in (-0.31, 0.31)] + [b(0.022, 0.022, 0.62, x, 0.962, 0, BRASS) for x in (-1.1, 1.1)]
@@ -112,7 +112,7 @@ for i in range(8):
     x, y = (i % 4 - 1.5) * 0.38, (0.5 - i // 4) * 0.4
     frames += [b(0.29, 0.29, 0.012, x, y - 0.145, 0.004, LAPIS_DARK)] + [b(0.33, 0.025, 0.03, x, y + o, 0.015, GILT, r=0.004) for o in (0.14, -0.165)] + [b(0.025, 0.28, 0.03, x + o, y - 0.14, 0.015, GILT, r=0.004) for o in (-0.1525, 0.1525)]
 
-stool = [hit(0.36, 0.5, 0.36, 0, 0, 0), lathe([[0, 0.46], [0.17, 0.46], [0.185, 0.475], [0.18, 0.5], [0.12, 0.515], [0, 0.518]], 0, 0, 0, LEATHER, sides=20)] + [tube([[0.17 * math.cos(a), 0, 0.17 * math.sin(a)], [0.09 * math.cos(a), 0.47, 0.09 * math.sin(a)]], 0.014, OAK_DARK) for a in (0.8, 2.37, 3.94, 5.5)] + [tube([[0.13 * math.cos(a / 6 * math.pi), 0.2, 0.13 * math.sin(a / 6 * math.pi)] for a in range(13)], 0.008, GREEN, sides=6)]
+stool = [hit(0.36, 0.5, 0.36, 0, 0, 0)]
 
 lantern = [tube([[0, 0.42, 0], [0, 1.5, 0]], 0.006, IRON, sides=5), lathe([[0.02, 0.44], [0.12, 0.34], [0.15, 0.33], [0.14, 0.32], [0, 0.32]], 0, 0, 0, GREEN, sides=6), lathe([[0, 0], [0.09, 0.0], [0.11, 0.03], [0, 0.03]], 0, 0, 0, GREEN, sides=6), lathe([[0.075, 0.03], [0.115, 0.32]], 0, 0, 0, "#ffd9a0 r0.3 g1.1", sides=6)]
 for k in range(6):
@@ -125,7 +125,7 @@ watermarks += [slope(0.28, [[-0.18, 0.84], [0.18, 0.84], [0.18, 0.8535 - 0.18 * 
 watermarks += [slope(0.24, [[-0.16, 0.84], [0.16, 0.84], [0.16, 0.858 - 0.16 * tilt + k * 0.003], [-0.16, 0.858 + 0.16 * tilt + k * 0.003]], 0.42 + k * 0.008, 0, "#d9c9a0 r0.95") for k in range(3)]
 
 PROPS = {
-    "lib_rare_island": prop(island), "lib_rare_codex": prop([], script="lib/rare_codex"), "lib_rare_screen": prop(screen(3.5)), "lib_rare_stool": prop(stool, seats=[{"at": [0, 0.52, 0], "size": [0.4, 0.6, 0.4]}]), "lib_rare_lantern": prop(lantern),
+    "lib_rare_island": prop(island), "lib_rare_codex": prop([], script="lib/rare_codex"), "lib_rare_screen": prop(screen(3.5)), "lib_rare_stool": prop(stool, models=[art("rare_stool")], seats=[{"at": [0, 0.52, 0], "size": [0.4, 0.6, 0.4]}]), "lib_rare_lantern": prop(lantern),
     "lib_rare_panel_long": prop(panels(4.0)), "lib_rare_panel": prop(panels(2.0)), "lib_rare_panel_low": prop(panels(1.0)),
     "lib_rare_case": case(3, 7), "lib_rare_grille": prop([], script="lib/rare_grille"),
     "lib_rare_palimpsest": prop(desk(1.05, 0.66, 16, 0.823, 0.02, 0.46, drawers=1) + [tube([[0.45, 0.72, -0.25], [0.45, 1.2, -0.25], [0.3, 1.24, -0.2]], 0.008, BRASS)], script="lib/rare_palimpsest"),
@@ -133,13 +133,13 @@ PROPS = {
     "lib_rare_mender": prop(desk(1.75, 0.72, 8, 0.784, 0.04, 0.52, drawers=3) + [slope(0.98, [[-0.22, 0.78], [0.3, 0.7], [0.3, 0.7862 - 0.26 * math.tan(math.radians(8))], [-0.22, 0.7862 + 0.26 * math.tan(math.radians(8))]], 0, 0, "#33473f r0.95")] + lamp(-0.74, 0.76, -0.18, 1.0), script="lib/rare_mender"),
     "lib_rare_sealing": prop([hit(0.95, 0.76, 0.56, 0, 0, 0), b(0.95, 0.035, 0.56, 0, 0.735, 0, OAK, r=0.006), b(0.88, 0.1, 0.48, 0, 0.635, 0, OAK_DARK), b(0.6, 0.005, 0.36, 0, 0.77, 0.04, "#33473f r0.95")] + [lathe([[0, 0], [0.026, 0], [0.018, 0.06], [0.03, 0.4], [0.034, 0.64], [0, 0.64]], x, 0, z, OAK_DARK, sides=12) for x in (-0.41, 0.41) for z in (-0.22, 0.22)], script="lib/rare_sealing"),
     "lib_rare_postbox": prop([hit(0.3, 0.42, 0.14, 0, -0.21, 0.07)], script="lib/rare_postbox"),
-    "lib_rare_press": prop([hit(0.42, 0.92, 0.4, 0, 0, 0), b(0.44, 0.03, 0.4, 0, 0.89, 0, OAK, r=0.006), b(0.36, 0.1, 0.32, 0, 0.79, 0, OAK_DARK), b(0.36, 0.025, 0.32, 0, 0.3, 0, OAK)] + [b(0.03, 0.89, 0.03, x, 0, z, OAK_DARK) for x in (-0.18, 0.18) for z in (-0.155, 0.155)] + [b(0.2, 0.05, 0.26, 0.02, 0.325 + 0.05 * k, 0, m, r=0.006) for k, m in enumerate((LEATHER, LAPIS, "#5a2a1f r0.7", CREAM))], script="lib/rare_press"),
+    "lib_rare_press": prop([hit(0.42, 0.92, 0.4, 0, 0, 0), b(0.44, 0.03, 0.4, 0, 0.89, 0, OAK, r=0.006), b(0.36, 0.1, 0.32, 0, 0.79, 0, OAK_DARK), b(0.36, 0.025, 0.32, 0, 0.3, 0, OAK)] + [b(0.03, 0.89, 0.03, x, 0, z, OAK_DARK) for x in (-0.18, 0.18) for z in (-0.155, 0.155)] + pile(("Brown", "Blue", "Oxblood", "Green", "Ochre"), 0.02, 0.325, 0), script="lib/rare_press"),
     "lib_rare_watermarks": prop(watermarks, script="lib/rare_watermarks"), "lib_rare_counter": prop([], script="lib/rare_counter"),
     "lib_rare_reading_desk": prop(desk(2.0, 0.78, 12, 0.79, 0.04, 0.56, drawers=3)),
     "lib_rare_lectern": prop(lectern, script="lib/rare_chained"), "lib_rare_vitrine": prop(vitrine, script="lib/rare_vitrine"), "lib_rare_sorrel": prop(sorrel, script="lib/rare_sorrel"),
     "lib_rare_visitors": prop([hit(0.6, 0.9, 0.42, 0, 0, 0), b(0.56, 0.05, 0.42, 0, 0, 0, OAK_DARK, r=0.01), lathe([[0, 0], [0.12, 0], [0.08, 0.06], [0.045, 0.14], [0.06, 0.4], [0.04, 0.6], [0.07, 0.8], [0, 0.8]], 0, 0.05, 0, OAK, sides=20), slope(0.62, [[-0.2, 0.84], [0.22, 0.84], [0.22, 0.877], [0.205, 0.90], [0.19, 0.872], [-0.2, 0.983]], 0, 0, OAK_DARK), sph(0.05, 0.04, 0.05, 0.27, 0.97, -0.14, LAPIS_DARK)], script="lib/rare_visitors"),
     "lib_rare_air": prop([], script="lib/rare_air"), "lib_rare_gate": prop([], script="lib/rare_gate"), "lib_rare_lamp": prop(lamp(0, 0, 0)),
-    "lib_rare_chair": prop([hit(0.44, 0.45, 0.42, 0, 0, 0), b(0.44, 0.04, 0.42, 0, 0.42, 0, OAK, r=0.01), b(0.38, 0.03, 0.36, 0, 0.455, 0.01, LAPIS, r=0.012), b(0.4, 0.07, 0.03, 0, 0.93, -0.2, OAK, r=0.01), b(0.34, 0.04, 0.02, 0, 0.62, -0.2, OAK)] + [b(0.035, 0.98 if z < 0 else 0.42, 0.035, x, 0, z, OAK_DARK) for x in (-0.195, 0.195) for z in (-0.195, 0.185)] + [b(0.02, 0.28, 0.012, x, 0.65, -0.2, OAK_DARK) for x in (-0.1, 0, 0.1)], seats=[{"at": [0, 0.485, 0.02], "size": [0.46, 0.9, 0.46]}]),
+    "lib_rare_chair": prop([hit(0.44, 0.45, 0.42, 0, 0, 0)], models=[art("reading_chair")], seats=[{"at": [0, 0.485, 0.02], "size": [0.46, 0.9, 0.46]}]),
     "lib_rare_beam": prop([b(11.9, 0.16, 0.18, 0, 0, 0, OAK_DARK), b(11.9, 0.03, 0.22, 0, 0, 0, OAK)]),
 }
 

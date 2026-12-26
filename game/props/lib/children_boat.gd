@@ -110,13 +110,7 @@ func _quad(tool: SurfaceTool, corners: Array[Vector3], flipped: bool) -> void:
 
 
 func _cushions() -> void:
-	for one: Array in [[Vector3(0.62, 0.15, 0.62), Vector3(0, 0.29, 0.72), "#8e3b32 r0.95", 0.0], [Vector3(0.56, 0.14, 0.52), Vector3(0, 0.26, 0.12), "#2b4270 r0.95", 0.1], [Vector3(0.54, 0.14, 0.42), Vector3(0, 0.27, -0.24), "#a8823e r0.95", -0.08],
-		[Vector3(0.44, 0.36, 0.13), Vector3(0.03, 0.5, 1.13), "#c4a25a r0.95", 0.12], [Vector3(0.3, 0.3, 0.12), Vector3(-0.3, 0.42, 0.98), "#5c7f73 r0.95", 0.6], [Vector3(0.34, 0.3, 0.12), Vector3(0.33, 0.42, 0.42), "#6e4a6a r0.95", -1.3]]:
-		var size: Vector3 = one[0]
-		var cushion := rounded(size, minf(size.y, size.z) * 0.46, one[1], one[2], _hull)
-		cushion.rotation.y = one[3]
-		if size.z < 0.2:
-			cushion.rotation.x = -0.25
+	part(LibThings.mesh("boat_cushions", "Cushions"), Vector3.ZERO, _hull)
 
 
 func _make_mast() -> void:

@@ -5,8 +5,8 @@ extends LibDeskProp
 
 ## Each thing's place, on the shelves behind the doors or in the drawer.
 const PLACES: Dictionary[String, Array] = {
-	"umbrella_black": [Vector3(-0.29, 0.56, 0.05), Vector3(-1.45, 0, 0), false], "umbrella_red": [Vector3(-0.2, 0.56, 0.06), Vector3(-1.5, 0, 0.06), false],
-	"skate": [Vector3(0.17, 0.485, 0.04), Vector3(0, 0.5, 0), false], "hat": [Vector3(0.18, 0.998, 0.0), Vector3(0, 0.3, 0), false],
+	"umbrella_black": [Vector3(0, 0.485, -0.145), Vector3(0, PI / 2.0, 0), false], "umbrella_red": [Vector3(0, 0.485, -0.045), Vector3(0, -PI / 2.0, 0), false],
+	"skate": [Vector3(0.17, 0.485, 0.11), Vector3(0, 1.25, 0), false], "hat": [Vector3(0.18, 0.998, 0.0), Vector3(0, 0.3, 0), false],
 	"spectacles": [Vector3(-0.22, 0.15, 0.02), Vector3(0, 0.25, 0), true], "teeth": [Vector3(0.0, 0.15, 0.05), Vector3(0, -0.2, 0), true], "glove": [Vector3(0.22, 0.15, 0.04), Vector3(0, 0.6, 0), true],
 }
 

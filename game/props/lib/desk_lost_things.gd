@@ -2,6 +2,10 @@ class_name LibDeskLostThings
 ## The things in the lost property cupboard, to look at and to carry.
 
 const BRASS := "#b8924a r0.35 m0.55"
+## The things that are whole models.
+const MODELS: Dictionary[String, String] = {
+	"umbrella_black": "basement_umbrella_black", "umbrella_red": "basement_umbrella_red", "hat": "basement_fedora_gray", "glove": "basement_glove_kid",
+}
 
 
 static func name_of(id: String) -> String:
@@ -11,7 +15,7 @@ static func name_of(id: String) -> String:
 static func grab(id: String) -> Vector3:
 	match id:
 		"umbrella_black", "umbrella_red":
-			return Vector3(0.08, 0.8, 0.1)
+			return Vector3(0.74, 0.09, 0.08)
 		"hat":
 			return Vector3(0.3, 0.16, 0.3)
 		"skate":
@@ -22,6 +26,14 @@ static func grab(id: String) -> Vector3:
 ## Its origin is the middle of its underside, except the umbrellas', which lie along Z.
 static func build(id: String) -> Node3D:
 	var root := Node3D.new()
+	if MODELS.has(id):
+		var model := (load("res://art/models/%s/%s.gltf" % [MODELS[id], MODELS[id]]) as PackedScene).instantiate() as Node3D
+		if id.begins_with("umbrella"): # The model lies along X.
+			model.transform = Transform3D(Basis(Vector3.UP, -PI / 2.0).scaled(Vector3.ONE * 0.85), Vector3(0, 0.005, 0))
+		for part: GeometryInstance3D in model.find_children("*", "GeometryInstance3D", true, false):
+			part.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+		root.add_child(model)
+		return root
 	var body := MeshInstance3D.new()
 	body.mesh = _mesh(id)
 	body.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
@@ -31,11 +43,6 @@ static func build(id: String) -> Node3D:
 
 static func _mesh(id: String) -> Mesh:
 	match id:
-		"umbrella_black", "umbrella_red":
-			return _umbrella(Color("1b1c20") if id == "umbrella_black" else Color("8a2a22"))
-		"hat":
-			return Ironwork.join([[Ironwork.spun([Vector2(0.075, 0.0), Vector2(0.14, 0.004), Vector2(0.145, 0.012), Vector2(0.14, 0.012), Vector2(0.088, 0.01), Vector2(0.084, 0.04), Vector2(0.078, 0.1), Vector2(0.062, 0.125), Vector2(0, 0.13)] as Array[Vector2], "#4a443c r0.95", 28), Vector3.ZERO],
-					[Ironwork.spun([Vector2(0.0865, 0.012), Vector2(0.0885, 0.012), Vector2(0.0855, 0.038), Vector2(0.0835, 0.038)] as Array[Vector2], "#22355c r0.7", 28), Vector3.ZERO]])
 		"skate":
 			var pieces: Array[Array] = [[Ironwork.box(Vector3(0.075, 0.008, 0.24), 0.002, "#7f8284 r0.4 m0.8"), Vector3(0, 0.062, 0)], [Ironwork.box(Vector3(0.082, 0.03, 0.012), 0.002, "#7f8284 r0.4 m0.8"), Vector3(0, 0.078, -0.115)],
 					[Ironwork.box(Vector3(0.088, 0.02, 0.02), 0.004, "#6a3a22 r0.8"), Vector3(0, 0.08, 0.05)], [Ironwork.box(Vector3(0.088, 0.02, 0.02), 0.004, "#6a3a22 r0.8"), Vector3(0, 0.08, -0.06)]]
@@ -59,12 +66,7 @@ static func _mesh(id: String) -> Mesh:
 						pieces.append([Ironwork.box(Vector3(0.0065, 0.011, 0.005), 0.0018, "#ece2c4 r0.25"), Transform3D(Basis(Vector3.UP, PI / 2.0 - angle), at + Vector3(0, 0.0065 if jaw == 0.0 else -0.0065, 0))])
 				pieces.append([Shapes.tube(gum, 0.0065, Blocks.material("#b0504e r0.35"), 8), Vector3.ZERO])
 			return Ironwork.join(pieces)
-	# One glove, for the left hand.
-	var fingers: Array[Array] = [[Ironwork.box(Vector3(0.075, 0.018, 0.085), 0.008, "#6a3a22 r0.75"), Vector3(0, 0.01, 0)], [Ironwork.box(Vector3(0.082, 0.02, 0.045), 0.008, "#5a2f1a r0.75"), Vector3(0, 0.01, 0.06)], [Shapes.sphere(Vector3.ONE * 0.009, Blocks.material(BRASS), 8), Vector3(0, 0.021, 0.06)]]
-	for i: int in 4:
-		fingers.append([Ironwork.rod(Vector3(-0.028 + i * 0.0185, 0.01, -0.035), Vector3(-0.032 + i * 0.021, 0.008, -0.095 - [0.0, 0.014, 0.018, 0.004][i]), 0.0088, "#6a3a22 r0.75"), Vector3.ZERO])
-	fingers.append([Ironwork.rod(Vector3(0.03, 0.01, 0.01), Vector3(0.066, 0.008, -0.035), 0.0098, "#6a3a22 r0.75"), Vector3.ZERO])
-	return Ironwork.join(fingers)
+	return null
 
 
 static func _spectacles() -> Array[Array]:
@@ -80,16 +82,13 @@ static func _spectacles() -> Array[Array]:
 	return pieces
 
 
-static func _umbrella(cloth: Color) -> Mesh:
-	return Ironwork.join([[Shapes.tube(PackedVector3Array([Vector3(0, 0, -0.42), Vector3(0, 0, 0.3), Vector3(0, -0.012, 0.335), Vector3(0, -0.035, 0.34), Vector3(0, -0.05, 0.32), Vector3(0, -0.05, 0.3)]), 0.007, Blocks.material("#5a3a22 r0.4")), Vector3.ZERO],
-			[Shapes.lathe(PackedVector2Array([Vector2(0.024, 0), Vector2(0.03, 0.03), Vector2(0.012, 0.52), Vector2(0.004, 0.54)]), Blocks.material("#%s r0.8" % cloth.to_html(false)), 8), Transform3D(Basis(Vector3.RIGHT, -PI / 2.0), Vector3(0, 0, 0.16))]])
-
-
 static func make(id: String) -> Held:
 	var words: Dictionary = (LibDeskWords.all().lost as Dictionary)[id]
 	var held := Held.new(StringName("lib_lost:" + id), String(words.name).capitalize() if id != "teeth" else "Set of teeth", grab(id) if not id.begins_with("umbrella") else Vector3(0.08, 0.08, 0.7))
 	held.verb = String(words.verb)
 	var body := build(id)
+	if id.begins_with("umbrella"):
+		body.position.y = -0.043
 	held.add_child(body)
 	match id:
 		"umbrella_black", "umbrella_red":

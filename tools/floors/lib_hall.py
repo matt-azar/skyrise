@@ -162,19 +162,13 @@ for x in SEATS:
         table += [b(0.055, 0.002, 0.036, x, 0.7365, side * 0.6265, BRASS, turn=[90, 0, 0])]
 BAG["lib_hall_table"] = prop(table, script="lib/hall_table", lods=True)
 
-chair = [hit(0.44, 0.46, 0.42, 0, 0, 0), b(0.45, 0.045, 0.43, 0, 0.415, 0, "lib_oak"), b(0.4, 0.035, 0.38, 0, 0.455, 0.005, "lib_leather", r=0.015)]
-for sx in (-1, 1):
-    chair += [b(0.04, 0.42, 0.04, sx * 0.195, 0, 0.18, "lib_oak"), b(0.04, 0.45, 0.045, sx * 0.195, 0, -0.195, "lib_oak", turn=[-4, 0, 0]), b(0.04, 0.5, 0.035, sx * 0.195, 0.43, -0.235, "lib_oak", turn=[8, 0, 0]), b(0.025, 0.03, 0.36, sx * 0.195, 0.16, 0, "lib_oak")]
-chair += [b(0.4, 0.13, 0.025, 0, 0.8, -0.27, "lib_oak", turn=[8, 0, 0]), b(0.36, 0.04, 0.02, 0, 0.53, -0.222, "lib_oak", turn=[8, 0, 0])] + [b(0.05, 0.25, 0.014, x, 0.56, -0.243, "lib_oak", turn=[8, 0, 0]) for x in (-0.1, 0, 0.1)]
-chair += [b(0.36, 0.02, 0.025, 0, 0.2, 0.18, "lib_oak"), b(0.06, 0.004, 0.04, 0, 0.865, -0.262, BRASS, turn=[98, 0, 0])]
-BAG["lib_hall_chair"] = prop(chair, seats=[{"at": [0, 0.49, 0], "size": [0.46, 0.95, 0.46]}])
+BAG["lib_hall_chair"] = prop([hit(0.44, 0.46, 0.42, 0, 0, 0)], models=[art("reading_chair")], seats=[{"at": [0, 0.49, 0], "size": [0.46, 0.95, 0.46]}])
 BAG["lib_hall_lamps"] = prop(script="lib/hall_lamps")
 BAG["lib_hall_night"] = prop(script="lib/hall_night")
 
 # Left things
 BAG["lib_hall_spectacles"] = prop([hit(0.14, 0.03, 0.12, 0, 0, 0)], models=[model("round_spectacles", 0, 0, 0)])
-BAG["lib_hall_glove"] = prop([b(0.085, 0.014, 0.11, 0, 0, 0, "#5a2a2e r0.95", r=0.006), b(0.075, 0.016, 0.05, 0, 0, 0.07, "#6a3438 r0.95", r=0.007), b(0.022, 0.012, 0.06, 0.055, 0, 0.0, "#5a2a2e r0.95", r=0.005, turn=[0, -35, 0])]
-    + [b(0.018, 0.012, 0.07 - abs(i - 1.3) * 0.008, -0.031 + i * 0.0205, 0, -0.082, "#5a2a2e r0.95", r=0.005, turn=[0, 6 - i * 4, 0]) for i in range(4)])
+BAG["lib_hall_glove"] = prop([hit(0.1, 0.02, 0.2, 0, 0, 0)], models=[model("basement_glove_kid", 0, 0, 0)])
 BAG["lib_hall_rest"] = prop([b(0.34, 0.012, 0.22, 0, 0, 0, "lib_oak_loose"), b(0.34, 0.012, 0.26, 0, 0.07, -0.02, "lib_oak_loose", turn=[38, 0, 0]), b(0.34, 0.03, 0.014, 0, 0.012, 0.096, "lib_oak_loose"), b(0.3, 0.12, 0.012, 0, 0.01, -0.09, "lib_oak_dark_loose")], script="lib/hall_rest")
 BAG["lib_hall_stool"] = prop([hit(0.34, 0.3, 0.34, 0, 0, 0), cyl(0.36, 0.03, 0, 0.27, 0, "lib_oak_loose"), cyl(0.3, 0.02, 0, 0.3, 0, "lib_leather_loose")] + [b(0.03, 0.28, 0.03, x * 0.12, 0, z * 0.12, "lib_iron_loose") for x in (-1, 1) for z in (-1, 1)])
 
@@ -192,21 +186,17 @@ def mantel():
     q += [b(0.3, 0.12, 0.03, 0, 1.15, 0.545, GILT), bar(-1.2, 1.2, 3.86, 4.08, 0.42, 0.5, OAK_DARK)]
     for sx in (-1, 1): # Fire dogs
         q += [b(0.03, 0.05, 0.3, sx * 0.24, 0.09, 0.22, "#1b1a19 r0.6 m0.5"), lathe([[0.03, 0], [0.018, 0.05], [0.018, 0.22], [0.035, 0.26], [0.01, 0.31]], sx * 0.24, 0.03, 0.39, "lib_brass", sides=8)]
-    q += [lathe([[0.16, 0], [0.19, 0.3], [0.2, 0.32]], -0.95, 0.05, 0.82, "#6a4a2c r0.9", sides=12)] + [cyl(0.075, 0.42, -0.95 + dx, 0.12, 0.82 + dz, "#4a3526 r0.95", turn=[t, 0, u]) for dx, dz, t, u in ((-0.06, 0, 6, 8), (0.05, 0.05, -5, -8), (0.02, -0.07, -7, 4))]
+    # The basket of logs is a model.
     q += [b(0.22, 0.02, 0.16, 0.95, 0.05, 0.8, "#1b1a19 r0.6 m0.5"), cyl(0.02, 0.7, 0.95, 0.05, 0.74, "lib_brass"), b(0.2, 0.015, 0.02, 0.95, 0.68, 0.76, "lib_brass")]
     q += [cyl(0.012, 0.6, 0.95 + dx, 0.1, 0.79, "#1b1a19 r0.6 m0.5") for dx in (-0.08, 0, 0.08)] + [b(0.09, 0.12, 0.02, 0.87, 0.07, 0.79, "#1b1a19 r0.6 m0.5"), b(0.08, 0.13, 0.03, 1.03, 0.07, 0.79, "#3a2a1c r1")]
     return q
 
 
-BAG["lib_hall_fire"] = prop(mantel(), script="lib/hall_fire")
+BAG["lib_hall_fire"] = prop(mantel(), script="lib/hall_fire", models=[art("log_basket", -0.95, 0.05, 0.82, 12)])
 BAG["lib_hall_picture"] = prop(script="lib/hall_picture")
-LEATHER_CHAIR = [hit(0.8, 0.42, 0.75, 0, 0, 0), hit(0.8, 0.7, 0.16, 0, 0.4, -0.36), b(0.84, 0.24, 0.8, 0, 0.13, 0, LEATHER, r=0.05), b(0.52, 0.13, 0.6, 0, 0.35, 0.07, LEATHER, r=0.05), b(0.74, 0.72, 0.17, 0, 0.34, -0.36, LEATHER, r=0.07, turn=[-9, 0, 0])]
-for sx in (-1, 1):
-    LEATHER_CHAIR += [b(0.16, 0.3, 0.74, sx * 0.35, 0.33, 0.02, LEATHER, r=0.06), cyl(0.15, 0.03, sx * 0.35, 0.49, 0.385, BRASS, turn=[90, 0, 0])]
-    LEATHER_CHAIR += [lathe([[0.02, 0], [0.032, 0.05], [0.025, 0.13]], sx * 0.33, 0, z, OAK_DARK, sides=8) for z in (0.32, -0.32)]
-BAG["lib_hall_armchair"] = prop(LEATHER_CHAIR, seats=[{"at": [0, 0.47, 0.08], "size": [0.84, 1.05, 0.86]}])
+BAG["lib_hall_armchair"] = prop([hit(0.8, 0.42, 0.75, 0, 0, 0), hit(0.8, 0.7, 0.16, 0, 0.4, -0.36)], models=[art("hall_armchair")], seats=[{"at": [0, 0.47, 0.08], "size": [0.84, 1.05, 0.86]}])
 BAG["lib_hall_side_table"] = prop([hit(0.44, 0.6, 0.44, 0, 0, 0), cyl(0.46, 0.025, 0, 0.575, 0, "lib_oak"), lathe([[0.17, 0], [0.15, 0.04], [0.04, 0.09], [0.03, 0.3], [0.05, 0.36], [0.03, 0.42], [0.06, 0.575]], 0, 0, 0, "lib_oak_dark", sides=12),
-                                       b(0.13, 0.03, 0.2, 0.02, 0.6, 0.0, "#34453f r0.7", turn=[0, 25, 0]), b(0.12, 0.025, 0.18, 0.02, 0.63, 0.01, "#6e2a22 r0.7", turn=[0, 8, 0])])
+                                       *pile(["Green", "Oxblood"], 0.02, 0.6, 0.0, (25, 8))])
 def rug(w, d): return prop([b(w, 0.01, d, 0, 0.002, 0, CARPET), b(w - 0.2, 0.003, d - 0.2, 0, 0.011, 0, GILT_FLAT), b(w - 0.28, 0.004, d - 0.28, 0, 0.0115, 0, CARPET), b(w - 0.7, 0.003, d - 0.7, 0, 0.0145, 0, "#8a7a58 r1"), b(w - 0.74, 0.004, d - 0.74, 0, 0.015, 0, CARPET)], merge=True)
 BAG["lib_hall_rug_hearth"] = rug(3.3, 2.3)
 BAG["lib_hall_rug_tables"] = rug(9.7, 7.4)
@@ -263,7 +253,7 @@ BAG["lib_hall_dictionary"] = prop([hit(0.8, 1.05, 0.5, 0, 0, 0), b(0.7, 0.07, 0.
     b(0.86, 0.03, 0.56, 0, 0.98, 0, "lib_oak", turn=[24, 0, 0]), b(0.86, 0.035, 0.025, 0, 0.885, 0.262, "lib_oak_dark", turn=[24, 0, 0])], script="lib/hall_dictionary")
 BAG["lib_hall_bust"] = prop([hit(0.44, 1.7, 0.44, 0, 0, 0), b(0.5, 0.12, 0.5, 0, 0, 0, STONE), b(0.4, 0.9, 0.4, 0, 0.12, 0, STONE), b(0.5, 0.05, 0.5, 0, 1.02, 0, STONE), b(0.24, 0.1, 0.01, 0, 0.72, 0.2, BRASS)], models=[model("marble_bust_01", 0, 1.1, 0, scale=1.15)], script="lib/hall_bust")
 BAG["lib_hall_bust_veiled"] = prop([hit(0.44, 1.7, 0.44, 0, 0, 0), b(0.5, 0.12, 0.5, 0, 0, 0, STONE), b(0.4, 0.9, 0.4, 0, 0.12, 0, STONE), b(0.5, 0.05, 0.5, 0, 1.02, 0, STONE), b(0.24, 0.1, 0.01, 0, 0.72, 0.2, BRASS)], models=[{"scene": "res://art/models/rome_bust/rome_bust.glb", "at": [0, 1.07, 0], "scale": 0.95}], script="lib/hall_bust")
-BAG["lib_hall_bench"] = prop([hit(1.9, 0.44, 0.5, 0, 0, 0), b(1.9, 0.08, 0.5, 0, 0.32, 0, OAK, r=0.012), b(1.84, 0.07, 0.46, 0, 0.4, 0, LEATHER, r=0.03)] + [b(0.08, 0.32, 0.42, x, 0, 0, OAK_DARK) for x in (-0.8, 0.8)] + [b(1.55, 0.06, 0.05, 0, 0.12, 0, OAK_DARK)],
+BAG["lib_hall_bench"] = prop([hit(1.9, 0.44, 0.5, 0, 0, 0), b(1.9, 0.08, 0.5, 0, 0.32, 0, OAK, r=0.012), ] + [b(0.08, 0.32, 0.42, x, 0, 0, OAK_DARK) for x in (-0.8, 0.8)] + [b(1.55, 0.06, 0.05, 0, 0.12, 0, OAK_DARK)], models=[art("bench_pad_hall", 0, 0.399, 0)],
     seats=[{"at": [x, 0.47, 0], "size": [0.8, 0.8, 0.5]} for x in (-0.46, 0.46)])
 BAG["lib_hall_echo"] = prop([cyl(0.9, 0.004, 0, 0.001, 0, "#22355c r0.4"), cyl(0.82, 0.004, 0, 0.0025, 0, "#b08c46 r0.35 m0.8"), cyl(0.74, 0.004, 0, 0.004, 0, "#22355c r0.4")]
     + [prism([[-0.075, 0], [0.075, 0], [0, 0.34]], 0.004, math.sin(a * math.pi / 4) * 0.16, 0.0075 - 0.17, math.cos(a * math.pi / 4) * 0.16, "#b08c46 r0.35 m0.8", turn=[90, a * 45, 0]) for a in range(0)] + [b(0.5, 0.004, 0.09, 0, 0.0055, 0, "#b08c46 r0.35 m0.8", turn=[0, a * 45, 0]) for a in range(4)] + [cyl(0.2, 0.004, 0, 0.0075, 0, "#22355c r0.4")], script="lib/hall_echo", merge=True)

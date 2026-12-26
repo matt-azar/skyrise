@@ -114,8 +114,7 @@ q += [b(.66, .04, .54, 5.0, y, -4.42, DARK) for y in (.06, .4)] + [b(.3, .1, .00
 q += [s(.9, .3, .3, 6.05, 0, -.5, "lib_oak_dark", r=.01), s(.32, .26, .3, 5.9, .3, -.5, "lib_brick")] # Bricks left over
 q += [b(.22, .07, .1, 5.2 + .24 * i, .0, -.32 - .03 * (i % 2), "lib_brick", turn=[0, 9 * i, 0]) for i in range(2)]
 PROPS["lib_walls_low"] = prop(q)
-PROPS["lib_walls_chair"] = prop([b(.42, .03, .4, 0, .43, 0, DARK_L, r=.01), b(.36, .03, .34, 0, .455, .01, LEATHER_L, r=.014)] + [b(.035, .43, .035, sx * .18, 0, .17, DARK_L, r=.006) for sx in (-1, 1)] + [b(.035, .95, .035, sx * .18, 0, -.18, DARK_L, r=.006, turn=[-4, 0, 0]) for sx in (-1, 1)]
-    + [b(.36, .1, .02, 0, .82, -.208, DARK_L, r=.008), b(.34, .05, .016, 0, .66, -.197, DARK_L, r=.006)] + [b(.02, .02, .33, sx * .18, .18, -.01, DARK_L) for sx in (-1, 1)] + [hit(.42, .48, .42, 0, 0, 0)], seats=[{"at": [0, .485, .02], "size": [.5, .95, .5]}])
+PROPS["lib_walls_chair"] = prop([hit(.42, .48, .42, 0, 0, 0)], models=[art("stacks_chair")], seats=[{"at": [0, .485, .02], "size": [.5, .95, .5]}])
 
 # --- The room of lost books: an octagon 4.6 m across, about (-5, -2.4)
 OX, OZ, FLAT, SIDE = -5.0, -2.4, 2.3, 1.905
@@ -203,7 +202,7 @@ q += [tube([[-.18, .93, -.02], [-.18, 1.0, -.06], [-.16, 1.06, -.1]], .009, "#1c
 q += [b(.3, .02, .13, .22, .735, .06, OAK_L, r=.004), b(.2, .13, .012, -.18, .19, .0, CARD)]
 PROPS["lib_walls_cylinders"] = prop(q, script="lib/walls_cylinders")
 PROPS["lib_walls_book"] = prop(script="lib/walls_book")
-PROPS["lib_walls_daybed"] = prop([hit(1.95, .46, .82, 0, 0, 0), hit(.1, .8, .82, -.94, 0, 0), b(.5, .11, .34, .66, .47, -.1, LAPIS, r=.05, turn=[0, 0, 14]), b(.75, .03, .84, -.5, .45, -.04, "#5c7f73 r0.95", r=.014)], models=[model("vintage_day_bed")], script="lib/walls_daybed", seats=[{"at": [-.25, .47, .05], "size": [1.0, .9, .85]}])
+PROPS["lib_walls_daybed"] = prop([hit(1.95, .46, .82, 0, 0, 0), hit(.1, .8, .82, -.94, 0, 0)], models=[model("vintage_day_bed"), art("daybed_things", 0, .455, 0)], script="lib/walls_daybed", seats=[{"at": [-.25, .47, .05], "size": [1.0, .9, .85]}])
 PROPS["lib_walls_armchair"] = prop([hit(.82, .42, .74, 0, 0, 0), hit(.82, 1.0, .16, 0, 0, -.32)], models=[model("ArmChair_01")], seats=[{"at": [0, .46, .02], "size": [.85, 1.0, .8]}])
 # Paneling, ceiling and everything that keeps the study a room, in plan coordinates
 X0, X1, Z0, Z1, TOP = -7.86, -2.14, -4.86, 1.16, 3.02
@@ -227,10 +226,9 @@ PROPS["lib_walls_study"] = prop(q)
 PROPS["lib_walls_low_case"] = prop([hit(1.5, .95, .3, 0, 0, 0), b(1.5, .95, .02, 0, 0, -.14, DARK_L), b(1.54, .08, .32, 0, 0, 0, DARK_L, r=.008), b(1.56, .04, .33, 0, .92, 0, OAK_L, r=.01)] + [b(.03, .9, .3, x, .05, 0, OAK_L) for x in (-.735, 0, .735)] + [b(1.46, .02, .28, 0, y - .02, 0, OAK_L) for y in (.1, .5)], script="lib/walls_books")
 q = [s(.42, .03, .42, 0, .58, 0, DARK_L, r=.01), b(.36, .02, .36, 0, .18, 0, OAK_L)] + [b(.035, .58, .035, sx * .17, 0, sz * .17, DARK_L, r=.006) for sx in (-1, 1) for sz in (-1, 1)] # What is beside the armchair
 q += [lathe([[0, 0], [.07, 0], [.078, .008], [0, .006]], .06, .61, .07, "#e6e2d6 r0.25", sides=20), lathe([[0, 0], [.022, 0], [.042, .045], [.038, .045], [.02, .006], [0, .006]], .06, .618, .07, "#e6e2d6 r0.25", sides=20), lathe([[0, 0], [.036, 0], [0, .001]], .06, .654, .07, "#5a3010 r0.2", sides=16)]
-q += [b(.13, .024, .19, -.09, .61, -.05, "#6b3a25 r0.8", turn=[0, 20, 0]), b(.122, .018, .182, -.09, .613, -.05, PAPER, turn=[0, 20, 0]), b(.14, .03, .2, 0, .2, 0, "#22355c r0.8", turn=[0, -15, 0]), b(.13, .026, .19, .01, .23, 0, "#5c7f73 r0.8", turn=[0, 8, 0])]
+q += [book("Oxblood", -.09, .61, -.05, 20), *pile(("Blue", "Sage"), 0, .2, 0, (-15, 8))]
 PROPS["lib_walls_side_table"] = prop(q)
-q = [lathe([[.0, 0], [.11, 0], [.14, .3], [.132, .3], [.104, .01], [0, .01]], 0, 0, 0, "#8a6a42 r0.9", sides=14), hit(.24, .3, .24, 0, 0, 0)] + [sph(.075, .065, .07, x, y, z, "#e4d9bd r0.95", 7) for x, y, z in ((.02, .05, .03), (-.05, .09, -.03), (.05, .12, -.04), (0, .16, .05), (-.03, .21, 0))]
-PROPS["lib_walls_basket"] = prop(q)
+PROPS["lib_walls_basket"] = prop([hit(.24, .3, .24, 0, 0, 0)], models=[art("yarn_basket")])
 q = [b(.12, .012, .12, 0, 0, 0, WORN, r=.004), b(.092, .13, .092, 0, .016, 0, "#ffb868 g1.1"), b(.12, .012, .12, 0, .148, 0, WORN, r=.004), lathe([[0, 0], [.062, 0], [.03, .035], [.012, .045], [0, .045]], 0, .16, 0, WORN, sides=4), tube([[-.03, .2, 0], [-.028, .24, 0], [0, .256, 0], [.028, .24, 0], [.03, .2, 0]], .0035, WORN, sides=6)] # A lanthorn
 q += [b(.01, .14, .01, sx * .05, .012, sz * .05, WORN) for sx in (-1, 1) for sz in (-1, 1)]
 PROPS["lib_walls_lantern"] = prop(q)

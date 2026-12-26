@@ -135,8 +135,7 @@ q += [lathe([[0, 0], [.085, 0], [.09, .015], [.075, .03], [0, .034]], -.32, .9, 
 # The horn: brass petals over the dial, turned to whoever sits here
 q += [tube([[-.32, 1.1, -D / 2 + .06], [-.32, 1.14, -D / 2 + .14], [-.32, 1.24, -D / 2 + .16], [-.32, 1.33, -D / 2 + .18]], .012, BRASS, sides=10),
       lathe([[.012, 0], [.016, .05], [.03, .1], [.06, .145], [.115, .18], [.118, .176], [.064, .138], [.034, .094], [.02, .045]], -.32, 1.33, -D / 2 + .18, BRASS, sides=20, turn=[62, 0, 0])]
-q += [cyl(.3, .05, 0, .46, .22, LEATHER), cyl(.31, .03, 0, .435, .22, OAK_DARK), *[tube([[.1 * math.cos(a), .44, .1 * math.sin(a)], [.15 * math.cos(a), 0, .15 * math.sin(a)]], .014, OAK, z=.22) for a in (math.radians(d) for d in (45, 135, 225, 315))]]
-add("booth", q, script="booth")
+add("booth", q, script="booth", models=[art("booth_stool", 0, 0, .22)])
 
 add("poster", script="poster")
 add("carving", script="carving")
@@ -179,10 +178,10 @@ add("fountain", [b(.62, 1.5, .03, 0, .12, .015, STONE, r=.01), prism([[-.31, 0],
     tube([[-.17, 1.16, .03], [-.17, 1.13, .05], [-.17, 1.12, .07]], .004, BRASS), lathe([[0, 0], [.026, 0], [.032, .06], [.036, .066], [.033, .066], [.029, .06], [.024, .004], [0, .004]], -.17, 1.04, .07, BRASS, sides=16)], script="fountain")
 
 # Seats: a stone bench below, a cushioned one in the window
-add("bench", [hit(1.4, .45, .42, 0, 0, 0), b(1.4, .09, .44, 0, .37, 0, STONE, r=.02), b(1.3, .03, .38, 0, .455, 0, LEATHER, r=.012), *[b(.12, .37, .36, sx * .52, 0, 0, STONE, r=.015) for sx in (-1, 1)], *[lathe([[0, 0], [.07, 0], [.075, .02], [.06, .04], [0, .045]], sx * .52, .2, .18, STONE, sides=16, turn=[90, 0, 0]) for sx in (-1, 1)]],
+add("bench", [hit(1.4, .45, .42, 0, 0, 0), b(1.4, .09, .44, 0, .37, 0, STONE, r=.02), *[b(.12, .37, .36, sx * .52, 0, 0, STONE, r=.015) for sx in (-1, 1)], *[lathe([[0, 0], [.07, 0], [.075, .02], [.06, .04], [0, .045]], sx * .52, .2, .18, STONE, sides=16, turn=[90, 0, 0]) for sx in (-1, 1)]], models=[art("bench_pad_stone", 0, .458, 0, scale=[1, .7, 1])],
     seats=[{"at": [x, .485, .02], "size": [.62, .8, .5]} for x in (-.34, .34)])
-add("window_seat", [s(1.66, .42, .52, 0, 0, 0, OAK, r=.006), b(1.7, .035, .56, 0, .41, .01, OAK_DARK, r=.01), b(1.6, .09, .5, 0, .44, 0, "#22355c r0.95", r=.035), *[b(.46, .28, .012, (i - 1) * .53, .07, .262, OAK_DARK, r=.005) for i in range(3)], *[b(.4, .22, .012, (i - 1) * .53, .1, .268, OAK, r=.004) for i in range(3)],
-    b(.36, .32, .12, -.6, .54, -.1, "#5c7f73 r0.95", r=.05, turn=[-14, 24, 6]), b(.34, .3, .12, .62, .54, -.12, "#c39a4a r0.95", r=.05, turn=[-12, -20, -5])],
+add("window_seat", [s(1.66, .42, .52, 0, 0, 0, OAK, r=.006), b(1.7, .035, .56, 0, .41, .01, OAK_DARK, r=.01), *[b(.46, .28, .012, (i - 1) * .53, .07, .262, OAK_DARK, r=.005) for i in range(3)], *[b(.4, .22, .012, (i - 1) * .53, .1, .268, OAK, r=.004) for i in range(3)],
+    ], models=[art("bench_pad_window", 0, .443, 0), art("seat_pillow_sage", -.6, .53, -.06, 24), art("seat_pillow_gold", .62, .53, -.08, -20)],
     seats=[{"at": [x, .53, .03], "size": [.7, .9, .5]} for x in (-.36, .36)])
 
 
