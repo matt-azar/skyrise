@@ -564,6 +564,7 @@
     {"id": "s2_training_globes_2_1", "kind": "gym_training_globes", "at": [4.2, 8.6], "y": 2.98, "storey": 2},
     {"id": "s2_training_track", "kind": "gym_training_gantry", "at": [0, 0], "storey": 2},
     {"id": "s2_training_pace", "kind": "gym_training_pace_box", "at": [1.35, 12.75], "yaw": 180, "storey": 2},
+    {"id": "s2_training_hurdles", "kind": "gym_training_hurdles", "at": [0, 0], "storey": 2},
     {"id": "s2_training_baton_near", "kind": "gym_training_baton", "at": [-0.55, 12.8], "storey": 2},
     {"id": "s2_training_baton_far", "kind": "gym_training_wall_baton", "at": [0, -14.75], "y": 0, "set": {"has_baton": false}, "storey": 2},
     {"id": "s2_training_keeper", "kind": "gym_training_timekeeper", "at": [2.6, 12.55], "storey": 2},

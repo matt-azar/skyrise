@@ -18,6 +18,10 @@ var size := Vector3(0.12, 0.12, 0.12)
 ## Where it sits in front of the eyes.
 var pose := Transform3D(Basis.IDENTITY, Vector3(0.2, -0.3, -0.5))
 var mass := 0.3
+## A kind from Stuff.KINDS, if its name doesn't say it well enough.
+var made_of: StringName
+## Never breaks, because something on its floor waits for it.
+var precious := false
 
 
 func _init(new_id: StringName = &"", new_title := "", new_size := Vector3.ONE * 0.12) -> void:

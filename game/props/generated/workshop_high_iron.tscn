@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from 95e7a1218367c62b0c7cca5f49d15a45 as 52de88c093a1e676c08af9cc2cdd1c31
+
+[ext_resource type="Script" path="res://game/props/arcade/decor/high_iron_repair.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.74, 0.86, 0.5)
+
+[node name="WorkshopHighIron" type="StaticBody3D" unique_id=1300757577]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.74, 0.43, 0.2)
+shape = SubResource("box_1")

@@ -6,6 +6,10 @@ extends Prop
 ## tools/floors/basement_deep.py writes. Points here are Vector2(x, z) on the plan.
 
 signal changed(what: StringName)
+## Anything that makes a ring on the water, and where.
+signal rippled(at: Vector2, strength: float)
+## Something the player dropped or threw went under.
+signal fell_in(thing: RigidBody3D)
 
 const DATA := "res://data/basement/deep_waters.json"
 const GROUP := &"deep_waters"
@@ -132,19 +136,26 @@ func _add_water(area: Dictionary) -> void:
 ## Which lamps each water shows: the strongest in its own space.
 func _light_waters() -> void:
 	for area: Dictionary in _areas:
-		var found: Array[Vector4] = []
+		_light_water(area)
+
+
+func _light_water(area: Dictionary) -> void:
+	var found: Array[Vector4] = []
+	if not area.has("fixed"):
 		for lamp_data: Array in data().lamps:
 			var at := Vector2(lamp_data[0], lamp_data[2])
 			if (area.box as Rect2).has_point(at) and lamp_data[1] > -3.0:
 				var place := to_global(Vector3(lamp_data[0], lamp_data[1], lamp_data[2]))
 				found.append(Vector4(place.x, place.y, place.z, lamp_data[3]))
-		for extra: Vector4 in _extra.values():
-			if (area.box as Rect2).has_point(Vector2(extra.x, extra.z)):
-				found.push_front(extra)
-		var list := PackedVector4Array(found.slice(0, LAMPS))
-		area.paint.set_shader_parameter(&"lamp_count", list.size())
-		list.resize(LAMPS)
-		area.paint.set_shader_parameter(&"lamps", list)
+		area["fixed"] = found
+	found = (area.fixed as Array[Vector4]).duplicate()
+	for extra: Vector4 in _extra.values():
+		if (area.box as Rect2).has_point(Vector2(extra.x, extra.z)):
+			found.push_front(extra)
+	var list := PackedVector4Array(found.slice(0, LAMPS))
+	area.paint.set_shader_parameter(&"lamp_count", list.size())
+	list.resize(LAMPS)
+	area.paint.set_shader_parameter(&"lamps", list)
 
 
 ## A lamp that scripts light, so the water shows it. Strength 0 takes it away.
@@ -154,6 +165,17 @@ func show_lamp(id: String, at: Vector3, strength: float) -> void:
 	else:
 		_extra[id] = Vector4(at.x, at.y, at.z, strength)
 	_light_waters()
+
+
+## The same for a lamp that moves on one water, which costs less.
+func move_lamp(water: String, id: String, at: Vector3, strength: float) -> void:
+	if strength <= 0.0 and not _extra.has(id):
+		return
+	if strength <= 0.0:
+		_extra.erase(id)
+	else:
+		_extra[id] = Vector4(at.x, at.y, at.z, strength)
+	_light_water(area_named(water))
 
 
 ## Deep water holds waders up. The lock's bottom rises and falls with it.
@@ -234,6 +256,7 @@ static func _away(at: Vector2, from: Vector2, radius: float) -> Vector2:
 func ripple(at: Vector2, strength: float) -> void:
 	_ripples[_next] = Vector4(at.x, at.y, _clock, strength)
 	_next = (_next + 1) % RIPPLES
+	rippled.emit(at, strength)
 	for area: Dictionary in _areas:
 		area.paint.set_shader_parameter(&"ripples", _ripples)
 
@@ -245,6 +268,11 @@ func show_boat(at: Vector2, heading: Vector2) -> void:
 		area.paint.set_shader_parameter(&"boat_there", 1.0 if near else 0.0)
 		if near:
 			area.paint.set_shader_parameter(&"boat", _boat)
+
+
+## Where the boat is and which way it points, as x, z and x, z.
+func boat_place() -> Vector4:
+	return _boat
 
 
 func landing(id: String) -> Dictionary:
@@ -279,7 +307,29 @@ func _process(delta: float) -> void:
 			area.paint.set_shader_parameter(&"now", _clock)
 
 
+## What the player drops in the water splashes, slows down and sinks.
+func _catch_loose() -> void:
+	for node: Node in get_tree().get_nodes_in_group(&"loose_things"):
+		var thing := node as RigidBody3D
+		if thing == null or thing.has_meta(&"sunk") or thing.sleeping:
+			continue
+		var local := to_local(thing.global_position)
+		var at := Vector2(local.x, local.z)
+		var level := level_at(at)
+		if is_nan(level) or local.y > level or local.y < level - 1.0:
+			continue
+		var speed := thing.linear_velocity.length()
+		thing.set_meta(&"sunk", true)
+		thing.linear_velocity *= 0.3
+		thing.linear_damp = 5.0
+		thing.angular_damp = 5.0
+		sound("deep_plop", Vector3(local.x, level, local.z), clampf(-16.0 + speed * 1.6, -16.0, -3.0), randf_range(0.85, 1.05))
+		ripple(at, clampf(0.4 + speed * 0.14, 0.5, 1.6))
+		fell_in.emit(thing)
+
+
 func _physics_process(delta: float) -> void:
+	_catch_loose()
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	if player == null:
 		return

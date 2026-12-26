@@ -52,6 +52,7 @@ var _heaving := 0.0
 var _push := Vector2.ZERO # Acceleration forward and to the left, for the springs.
 var _shift := 0.0
 var _trail: Array[Vector3] = []
+var _through: Array[RID] = [] # Loose things that fly off instead of stopping it.
 
 
 func setup(car: GarageCar, spec: Dictionary, model: String) -> void:
@@ -61,6 +62,7 @@ func setup(car: GarageCar, spec: Dictionary, model: String) -> void:
 	_base = float(spec.wheels[1][1]) - float(spec.wheels[0][1])
 	halt()
 	_trail = [car.global_position]
+	_through = GarageLoose.everything(car)
 
 
 func halt() -> void:
@@ -218,6 +220,7 @@ func _move(delta: float) -> void:
 	ask.margin = 0.02
 	ask.max_collisions = 6
 	ask.recovery_as_collision = true
+	ask.exclude_bodies = _through
 	var answer := PhysicsTestMotionResult3D.new()
 	scraping = 0.0
 	var moved := motion
@@ -276,6 +279,7 @@ func _knock(normal: Vector3, arm: Vector3, point: Vector3, facing: Vector3, left
 func _on_ground(at: Transform3D) -> Transform3D:
 	var space := _car.get_world_3d().direct_space_state
 	var ignored: Array[RID] = [_car.get_rid()]
+	ignored.append_array(_through)
 	var driver := _car.driver.player
 	if driver != null:
 		ignored.append(driver.get_rid())

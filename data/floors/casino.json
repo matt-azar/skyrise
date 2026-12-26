@@ -171,6 +171,8 @@
     {"id": "back_bulb_walk", "kind": "casino_back_bulb", "at": [0, -11.3], "y": 2.98, "storey": 1},
     {"id": "back_reels", "kind": "casino_back_reels", "at": [7.6, -6.3], "yaw": -90, "set": {"cans": true}, "storey": 1},
     {"id": "back_hush", "kind": "casino_sign", "at": [1.85, -14.78], "y": 2.2, "set": {"text": "WALK SOFTLY", "width": 2.4, "height": 0.62, "style": "plain", "board": "#3a1730 r0.6", "small": ""}, "storey": 1},
+    {"id": "gallery_orbit", "kind": "casino_gallery_orbit", "at": [-2.7, 10.35]},
+    {"id": "gallery_tosser", "kind": "casino_gallery_tosser", "at": [-2.7, 13.02], "storey": 1},
     {"id": "keno_parlor", "kind": "casino_keno_parlor", "at": [-19.84, 8], "y": 0, "yaw": 90, "storey": 1},
     {"id": "keno_desk_1", "kind": "casino_keno_desk", "at": [-17.64, 6.4], "y": 0, "yaw": 90, "set": {"at_counter": true, "pad": [0, 1.062, 0.0], "slope": 14.0}, "storey": 1},
     {"id": "keno_desk_2", "kind": "casino_keno_desk", "at": [-17.64, 9.6], "y": 0, "yaw": 90, "set": {"at_counter": true, "pad": [0, 1.062, 0.0], "slope": 14.0}, "storey": 1},

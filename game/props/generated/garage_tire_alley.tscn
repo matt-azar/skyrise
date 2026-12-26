@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 7302e6af07400bbdfb03ab2775e1ed20 as 1eb38177857a16ed020d904ad6022c36
+
+[ext_resource type="Script" path="res://game/props/basement/garage/tire_alley.gd" id="ext_1"]
+
+[node name="GarageTireAlley" type="StaticBody3D" unique_id=879119078]
+script = ExtResource("ext_1")

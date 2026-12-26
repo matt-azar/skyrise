@@ -302,6 +302,80 @@ def plant_tick():
     return mix(.12, (0, ring(2300, WOOD, .04), 1), (0, decay(band(noise(.02), 2000), .005), .6))
 
 
+# Safety valves, the coal bucket and the ice
+
+def loop_plant_blowoff():
+    """A safety valve wide open: a deep roar with a hiss on top."""
+    x = band(noise(5), 70, 420) * 1.5 + band(noise(5), 400, 2600) * .7 + band(noise(5), 2600, 10000) * .3
+    return seamless(x * (1 + .12 * np.sin(2 * np.pi * 9 * times(5)) * np.sin(2 * np.pi * .7 * times(5))), 1)
+
+
+def plant_pop():
+    return room(mix(1.4, (0, thump(130, 45, .35, .16), 1.2), (0, puff(1.2, 120, 5000, .5), 1), (.01, ring(410, IRON, .4), .3)), 1.6, .35)
+
+
+def plant_reseat():
+    return room(mix(.9, (0, puff(.2, 500, 5000, .07), .5), (.05, ring(690, IRON, .35), .8), (.05, thump(170, 80, .15, .06), .7), (.13, ring(720, IRON, .2), .25)), 1.2, .3)
+
+
+def _lumps(seconds, count, loud=lambda t: 1):
+    """Coal knocking on coal and on iron."""
+    x = silence(seconds)
+    for _ in range(count):
+        at = dice.uniform(0, seconds - .1)
+        p = dice.uniform(180, 1100)
+        knock = mix(.08, (0, ring(p, IRON if dice.random() < .25 else WOOD, .06), .5), (0, decay(band(noise(.07), p, p * 5), .018), 1))
+        i = int(at * RATE)
+        knock = knock[:len(x) - i]
+        x[i:i + len(knock)] += knock * dice.uniform(.1, .7) * loud(at / seconds)
+    return x
+
+
+def loop_plant_coal():
+    """Coal running down an iron chute."""
+    return seamless(_lumps(4, 420) * .6 + band(noise(4), 90, 900) * .5 + band(noise(4), 1200, 5000) * .12, 1)
+
+
+def plant_coal_fall():
+    """A whole bucket let go at once."""
+    fall = lambda k: min(k / .12, 1) * (1 - k) ** 1.4
+    n = 2.6
+    swell = np.interp(times(n) / n, [0, .12, .4, 1], [0, 1, .5, 0])
+    return room(_lumps(n, 420, fall) * .8 + band(noise(n), 50, 700) * swell * 1.1 + mix(n, (.25, thump(90, 38, .5, .3), 1)), 1.8, .3)
+
+
+def loop_plant_rail():
+    """A loaded trolley on an overhead rail, with a joint now and then."""
+    t = times(3)
+    x = seamless(band(noise(4), 120, 1300), 1) * .5 + sum(np.sin(2 * np.pi * f * t) * a for f, a in ((72, 1), (144, .5), (433, .12))) * .35
+    for at in (.2, .32, 1.7, 1.82):
+        knock = mix(.2, (0, ring(330, IRON, .16), 1), (0, thump(140, 80, .16, .05), 1))
+        i = int(at * RATE)
+        x[i:i + len(knock)] += knock * .5
+    return x
+
+
+def loop_plant_screw():
+    """A long screw pushing coal along a trough."""
+    turn = 1 + .5 * np.sin(2 * np.pi * 1.25 * times(5))
+    return seamless(band(noise(5), 150, 1600) * turn * .6 + _lumps(5, 150) * .4 + sine(63, 5) * .25, 1)
+
+
+def loop_plant_ice():
+    """A block of ice sliding on wet tile."""
+    return seamless(band(noise(4), 250, 1500) * .5 + band(noise(4), 3000, 8000) * (.25 + .1 * np.sin(2 * np.pi * 11 * times(4))), 1)
+
+
+def plant_ice_knock():
+    return room(mix(.6, (0, ring(980, GLASS, .12), .8), (0, ring(410, WOOD, .15), 1), (0, decay(band(noise(.06), 1500, 7000), .012), .6)), .9, .25)
+
+
+def plant_ice_out():
+    """A block letting go of its can."""
+    scrape = band(noise(.6), 400, 2600) * np.interp(times(.6), [0, .1, .5, .6], [0, 1, .7, 0])
+    return room(mix(1.3, (0, scrape, .5), (.55, thump(120, 55, .25, .1), 1), (.55, ring(520, WOOD, .2), .7), (.57, ring(1250, GLASS, .15), .4)), 1.0, .25)
+
+
 if __name__ == "__main__":
     known = [n for n, f in list(globals().items()) if n.startswith(("plant_", "loop_plant_")) and callable(f)]
     for name in sys.argv[1:] or known:

@@ -44,6 +44,7 @@ static func plate(pounds: float) -> Mesh:
 static func held_plate(pounds: float) -> Held:
 	var radius: float = PLATES[pounds][0]
 	var held := Held.new(StringName("gym_plate:" + name_of(pounds)), name_of(pounds) + " lb plate", Vector3(radius * 2.0, PLATES[pounds][1], radius * 2.0))
+	held.made_of = &"metal"
 	var node := _node(plate(pounds), held)
 	node.rotation.z = PI / 2.0
 	node.position.y = float(PLATES[pounds][1]) / 2.0

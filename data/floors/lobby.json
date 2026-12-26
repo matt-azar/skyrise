@@ -226,6 +226,7 @@
     {"id": "exhibition_plants", "kind": "tall_plant", "at": [19.2, -14.3], "storey": 1},
     {"id": "exhibition_bench", "kind": "bench", "at": [17.6, -10.3], "yaw": 90, "storey": 1},
     {"id": "bridge_chair_west", "kind": "lounge_chair", "at": [-18.8, 2.7], "yaw": 50, "storey": 1},
+    { "id": "bridge_pendulums", "kind": "bridge_pendulums", "at": [15.1, 2.02], "storey": 1 },
     {"id": "bridge_chair_east", "kind": "lounge_chair", "at": [18.8, 2.7], "yaw": -50, "storey": 1},
     {"id": "bridge_planters", "kind": "long_planter", "at": [-6.5, 1.75], "repeat": {"count": [2, 1], "step": [13, 0]}, "storey": 1},
     {"id": "spot_cans", "kind": "mezz_spot_cans", "at": [0, 0], "storey": 1},
