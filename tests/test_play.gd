@@ -56,7 +56,7 @@ func test_every_stop_has_a_button_in_reach() -> void:
 	await start_game()
 	game.player.place(game.elevator.global_position + Vector3(-0.2, 0.02, -0.1))
 	await physics_frames(2)
-	for stop: Dictionary in Building.stops():
+	for stop: Dictionary in Building.levels():
 		var button := game.elevator.get_node_or_null("Panel/Stop%d" % stop.level) as Interactable
 		check(button != null, "no button for %s" % stop.label)
 		if button != null:
@@ -117,6 +117,8 @@ func test_numbers_only_go_to_visited_floors() -> void:
 	await _type("30")
 	panel.go()
 	equal(game.elevator.destination, 0, "destination of a number not visited")
+	await use(panel.get_node(^"Stop-18") as Interactable, "the button for B18")
+	equal(game.elevator.destination, 0, "destination of a level of the finale")
 	# One storey of a floor is enough for all of them.
 	_visited_before(23)
 	await use(panel.get_node(^"Stop25") as Interactable, "the button for 25")
