@@ -320,6 +320,7 @@ def carve(name, how):
     kinds = [one for one in kinds if len(one[0].faces)]
     pieces = [one[0] for one in kinds]
     of_hair, thin = (np.concatenate([np.full(len(one[0].faces), one[i]) for one in kinds]) for i in (1, 2))
+    of_skin = np.concatenate([np.full(len(one[0].faces), one[0] is skin) for one in kinds])
     whole = trimesh.util.concatenate([trimesh.Trimesh(m.vertices, m.faces, process=False) for m in pieces])
     sheet = np.zeros(len(whole.vertices), bool)
     sheet[whole.faces[thin].ravel()] = True
@@ -327,10 +328,12 @@ def carve(name, how):
     if how.get("only") == "add":
         added = np.concatenate([np.full(len(m.faces), any(m is other for other in drapes[worn:])) for m, *_ in kinds])
         whole.update_faces(added)
-        of_hair, thin = of_hair[added], thin[added]
+        of_hair, thin, of_skin = of_hair[added], thin[added], of_skin[added]
     cut = how.get("cut", {})
     # Nobody will see what no light finds, such as the inside of a shut mouth.
     keep = (np.asarray(tone)[:, 0][whole.faces] > 0.041).any(1) | thin
+    if cloths:
+        keep &= ~crumbs(whole, of_skin & keep)
     whole.update_faces(keep)
     of_hair = of_hair[keep]
     if cut:
@@ -373,6 +376,20 @@ def shade(mesh, others, sheet=None):
     raised = sculpt.shape_of(mesh.vertices, mesh.faces)
     open_ = np.clip(open_ * (1 + 0.45 * np.minimum(raised, 0)), 0.04, 1)
     return Tone(np.column_stack([open_, way, raised]))
+
+
+def crumbs(mesh, faces, least=0.006):
+    """Which of these faces belong to shreds smaller than that many square meters, cut off from the rest. They are bits
+    of skin that lie under cloth. They look like holes, and thinning can't merge them, so they take the faces of all else."""
+    ids = np.flatnonzero(faces)
+    if not len(ids):
+        return np.zeros(len(mesh.faces), bool)
+    some = mesh.faces[ids]
+    group = trimesh.graph.connected_component_labels(np.concatenate([some[:, :2], some[:, 1:]]), node_count=len(mesh.vertices))[some[:, 0]]
+    small = np.bincount(group, mesh.area_faces[ids]) < least
+    result = np.zeros(len(mesh.faces), bool)
+    result[ids[small[group]]] = True
+    return result
 
 
 class Tone(np.ndarray):

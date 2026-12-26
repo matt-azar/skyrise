@@ -598,7 +598,59 @@ def foot(place, x, z, low, high):
     return found
 
 
+STONE = (3.7, 55.0) # The stone with the third canto. It is kept free, and so is the way to it, which is toward `READER`.
+READER = (1.4, 54.0)
 TRAIN = (-6.4, 55.4) # Where the one with the banner runs.
+
+
+def by_the_stone(x, z):
+    a, b = np.array(READER), np.array(STONE)
+    t = np.clip((np.array([x, z]) - a) @ (b - a) / ((b - a) @ (b - a)), 0, 1)
+    return np.hypot(*(np.array([x, z]) - a - t * (b - a))) < 1.3
+
+
+def settle():
+    """Sets those who wait and run on the shore as it was carved, which is plainer than what `places` measured."""
+    import struct
+    path = ROOT / "data/finale/b10.json"
+    lines = path.read_text().split("\n")
+    raw = (ROOT / "art/models/finale_rock/b10_shore.glb").read_bytes()
+    size = struct.unpack("<I", raw[12:16])[0]
+    head, blob = json.loads(raw[20:20 + size]), raw[28 + size:]
+    corners = []
+    for node in head["nodes"]:
+        if not node.get("name", "").startswith("part_"):
+            continue
+        for made in head["meshes"][node["mesh"]]["primitives"]:
+            read = []
+            for id_, wide in ((made["attributes"]["POSITION"], 3), (made["indices"], 1)):
+                entry = head["accessors"][id_]
+                view = head["bufferViews"][entry["bufferView"]]
+                read.append(np.frombuffer(blob, {5126: "<f4", 5125: "<u4", 5123: "<u2"}[entry["componentType"]], entry["count"] * wide, view["byteOffset"] + entry.get("byteOffset", 0)))
+            corners.append((read[0].reshape(-1, 3).astype(float) + node.get("translation", [0, 0, 0]))[read[1].reshape(-1, 3).astype(int)])
+    a, b, c = np.moveaxis(np.concatenate(corners), 1, 0)
+    whole = (b[:, 0] - a[:, 0]) * (c[:, 2] - a[:, 2]) - (b[:, 2] - a[:, 2]) * (c[:, 0] - a[:, 0])
+    whole[np.abs(whole) < 1e-9] = np.inf
+
+    def ground(x, y, z):
+        u = ((x - a[:, 0]) * (c[:, 2] - a[:, 2]) - (z - a[:, 2]) * (c[:, 0] - a[:, 0])) / whole
+        w = ((b[:, 0] - a[:, 0]) * (z - a[:, 2]) - (b[:, 2] - a[:, 2]) * (x - a[:, 0])) / whole
+        hit = (u >= 0) & (w >= 0) & (u + w <= 1) & np.isfinite(whole)
+        up = (a[:, 1] + u * (b[:, 1] - a[:, 1]) + w * (c[:, 1] - a[:, 1]))[hit]
+        return up[np.abs(up - y).argmin()] if len(up) and np.abs(up - y).min() < 1.2 else y
+
+    for n, line in enumerate(lines):
+        key = line.split(":")[0].strip('"')
+        if key in ("waiting", "running"):
+            rows, moved = json.loads(line.rstrip(",").split(":", 1)[1]), []
+            for row in rows:
+                under = [ground(row[1] + i, row[2], row[3] + k) for i, k in ((0, 0), (0.13, 0), (-0.13, 0), (0, 0.13), (0, -0.13))]
+                y = round(float(max(min(under), under[0] - 0.14)) - 0.02, 2) # On a slope the lower foot stands, and the other sinks in.
+                moved.append(abs(y - row[2]))
+                row[2] = y
+            lines[n] = f'"{key}": {json.dumps(rows, separators=(",", ":"))}' + ("," if line.endswith(",") else "")
+            print("settle", key, len(rows), "moved by up to", round(max(moved), 2))
+    path.write_text("\n".join(lines))
 
 
 def standing(who):
@@ -722,9 +774,10 @@ def places():
     river = [[str(dice.choice(["b10_wait_b", "b10_hood", "b10_weep", "b10_wait_c", "b10_reach"])) + ("" if abs(x - 2.7) < 7 else "_far"), round(x, 2), round(WATER - dice.uniform(0.55, 1.15), 2), round(z, 2), round(dice.normal(0, 16), 1), round(dice.uniform(0.95, 1.1), 2)] for x, z in stands]
     made = {"way": [[float(a), float(b)] for a, b in WAY], "water": WATER, "gate": GATE, "gate_floor": GATE_FLOOR, "jetty": JETTY, "landing": LANDING, "far_landing": FAR_LANDING, "stream": STREAM, "walls": WALLS, "house": HOUSE, "on": ON,
             "twigs": ends.round(2).tolist(), "train": [round(TRAIN[0], 2), round(float(foot(shore, [TRAIN[0]], [TRAIN[1]], -4.5, 2)[0]), 2), TRAIN[1]],
-            "waiting": crowd(shore, waiting, lambda x, z: (2.7, 66 + abs(x) * 0.2), -4.6, 1.5, rags, lambda x, z: np.hypot(x, z - 61) < 6.3 or np.hypot(x + 4, z - 57.5) < 3.4, NEAR), "running": running, "river": river,
+            "waiting": crowd(shore, waiting, lambda x, z: (2.7, 66 + abs(x) * 0.2), -4.6, 1.5, rags, lambda x, z: np.hypot(x, z - 60) < 9.2, NEAR), "running": running, "river": river,
             "ghosts": crowd(land, ghosts, lambda x, z: (0, z - 7), -4, 1, quiet, lambda x, z: abs(x) < 8, FAR, 40), "grass": grow(grass) + grow(sparse, -4, -1.5), "flowers": grow(flowers) + grow(early, -4, -1.5),
             "cypresses": [[x, round(float(foot(land, [x], [z], -4, 1.5)[0]), 2), z, high] for x, z, high in CYPRESSES]}
+    made["waiting"] = [q for q in made["waiting"] if not by_the_stone(q[1], q[3])]
     path = ROOT / "data/finale/b10.json"
     path.write_text("{\n" + ",\n".join(f'"{k}": {json.dumps(v, separators=(",", ":"))}' for k, v in made.items()) + "\n}\n")
     print("places", {k: len(v) for k, v in made.items() if isinstance(v, list)}, path.stat().st_size // 1024, "KB")
@@ -819,6 +872,7 @@ if __name__ == "__main__":
         "pier": lambda: carve("b10_pier", pier, ((-1.9, WATER - 1.5, -10.2), (1.9, -2.3, 0.2)), cell=0.045, faces=30000, solid=300, chunk=1000),
         "gate": lambda: carve("b10_gate", gate, ((-8.2, -2.4, 41.6), (8.2, 13.6, 52.5)), cell=0.085, keys=NEAR, faces=110000, solid=16000, chunk=40),
         "shore": lambda: carve("b10_shore", shore, ((-46, -6.5, 47), (46, 25, 94)), cell=0.34, keys=NEAR, faces=80000, solid=24000, chunk=16, stands=crowds("waiting", "running")),
+        "settle": settle, # After `places` and the shore.
         "boat": lambda: carve("b10_boat", boat, ((-1.2, -0.4, -4.1), (1.2, 2.3, 4.1)), cell=0.028, faces=16000, solid=300, chunk=1000),
         "leaf": lambda: carve("b10_leaf", leaf, ((-0.15, -0.15, -0.2), (1.9, 6.4, 0.2)), cell=0.028, faces=9000, solid=300, chunk=1000),
         "stack": lambda: carve("b10_stack", stack, ((-2.6, -1.4, -2.4), (3.4, 5.8, 2.6)), cell=0.07, faces=5000, solid=100, chunk=1000),
