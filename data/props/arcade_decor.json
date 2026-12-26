@@ -214,6 +214,9 @@
       {"size": [0.03, 0.6, 0.03], "at": [0.215, 0, 0.018], "material": "walnut", "radius": 0.006, "solid": false},
       {"size": [0.42, 0.56, 0.006], "at": [0, 0.02, 0.01], "material": "#e9e2d0 r0.9", "solid": false}
     ]},
+    "workshop_high_iron": {"script": "res://game/props/arcade/decor/high_iron_repair.gd", "moves": true, "boxes": [
+      {"size": [0.74, 0.86, 0.5], "at": [0.74, 0, 0.2], "material": "none"}
+    ]},
     "memo_repairs": {"merge": true, "script": "res://game/props/arcade/decor/repairs.gd", "boxes": [
       {"size": [2.4, 0.045, 0.55], "at": [0, 0.815, 0.02], "material": "wood", "radius": 0.008, "solid": false},
       {"size": [0.06, 0.815, 0.06], "at": [-1.12, 0, -0.18], "material": "metal_dark", "radius": 0.008, "solid": false},

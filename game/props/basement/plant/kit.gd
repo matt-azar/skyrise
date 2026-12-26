@@ -75,6 +75,24 @@ static func steam(parent: Node3D, at: Vector3, way := Vector3.UP, amount := 26, 
 	return made
 
 
+## A tapering square box from an outline, as a lathe would make a round one. The
+## outline's distances are to its flat sides.
+static func square(outline: Array[Vector2]) -> Mesh:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_smooth_group(-1)
+	for side: int in 4:
+		var turn := Basis(Vector3.UP, side * PI / 2.0)
+		for i: int in outline.size() - 1:
+			var low := outline[i]
+			var high := outline[i + 1]
+			var corners: Array[Vector3] = [Vector3(-low.x, low.y, low.x), Vector3(-high.x, high.y, high.x), Vector3(low.x, low.y, low.x), Vector3(high.x, high.y, high.x)]
+			for corner: int in [0, 1, 2, 2, 1, 3]:
+				tool.add_vertex(turn * corners[corner])
+	tool.generate_normals()
+	return tool.commit()
+
+
 ## Bright bits thrown off by a tool or a switch.
 static func sparks(parent: Node3D, at: Vector3, way: Vector3) -> CPUParticles3D:
 	var made := CPUParticles3D.new()

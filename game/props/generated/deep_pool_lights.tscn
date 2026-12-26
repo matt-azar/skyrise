@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from e3bd8a1e846791288649a0418d59ba25 as 190f6bd9b5a300dd6462d9945a2c2110
+
+[ext_resource type="Script" path="res://game/props/basement/deep/pool_lights.gd" id="ext_1"]
+
+[node name="DeepPoolLights" type="StaticBody3D" unique_id=833697143]
+script = ExtResource("ext_1")

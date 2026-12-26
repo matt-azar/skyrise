@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 65a59fa5e13c08d13d70b3ed95fc4b31 as b58162fdf69be11ce4c144ee59854ffe
+
+[ext_resource type="Script" path="res://game/props/basement/garage/loose.gd" id="ext_1"]
+
+[node name="GarageLoose" type="StaticBody3D" unique_id=675916925]
+script = ExtResource("ext_1")

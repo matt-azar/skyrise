@@ -58,6 +58,8 @@ var morsels: Array[Morsel] = []
 var awake := true
 ## False while the wave machine is off: the water stands still.
 var waves := true
+## The lamp under the water, as last given to `set_lamp`.
+var lamp_now: Array = [Vector3.ZERO, 0.0, Color.WHITE]
 
 var _materials: Array[ShaderMaterial] = []
 var _lamps: Array[OmniLight3D] = []
@@ -177,6 +179,15 @@ func set_lights(mode: StringName, instant := false) -> void:
 	lights_changed.emit(mode)
 
 
+## Turns the lights over the tank down by this much, 0 to 1, for a light of somebody's own. It
+## is still the same time of day for the animals.
+func shade(amount: float) -> void:
+	if _fade != null:
+		_fade.kill()
+	var full := LOOKS[lights]
+	_apply([(full[0] as Color).lerp(Color(0.45, 0.62, 1.0), 0.6 * amount), float(full[1]) * lerpf(1.0, 0.3, amount), full[2]])
+
+
 ## Starts or stops the wave machine. Still water throws no moving light.
 func set_waves(on: bool, instant := false) -> void:
 	if waves == on:
@@ -196,6 +207,7 @@ func set_waves(on: bool, instant := false) -> void:
 ## Moves a lamp under the water, such as the one on the diving bell. In the
 ## world's space. A reach of 0 puts it out.
 func set_lamp(at: Vector3, reach: float, color := Color.WHITE) -> void:
+	lamp_now = [at, reach, color]
 	for material: ShaderMaterial in _materials:
 		material.set_shader_parameter(&"lamp", Vector4(at.x, at.y, at.z, reach))
 		material.set_shader_parameter(&"lamp_color", color)

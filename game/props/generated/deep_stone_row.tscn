@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 246e942b72f343dad62861c3453a131c as b282a5fbe85f46ee92ae2a9b5f764768
+
+[ext_resource type="Script" path="res://game/props/basement/deep/stone_row.gd" id="ext_1"]
+
+[node name="DeepStoneRow" type="StaticBody3D" unique_id=837457459]
+script = ExtResource("ext_1")

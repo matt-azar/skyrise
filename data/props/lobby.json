@@ -1,6 +1,17 @@
 {
   "$schema": "../schema/props.schema.json",
   "props": {
+    "bridge_pendulums": {"script": "res://game/props/mezzanine/pendulum_row.gd", "moves": true, "merge": true, "boxes": [
+      {"size": [3.94, 0.09, 0.62], "at": [0, 0, 0], "material": "travertine", "radius": 0.01},
+      {"size": [3.8, 0.05, 0.5], "at": [0, 0.09, 0], "material": "#3d2416 r0.35", "radius": 0.01},
+      {"size": [3.66, 2.0, 0.4], "at": [0, 0, 0], "material": "#c39a55 r0.22 m0.8", "radius": 0.019, "solid": false, "shape": "tube", "points": [[-1.83, 0.13, -0.2], [-1.83, 1.9, -0.035], [-1.83, 2.0, 0], [-1.83, 1.9, 0.035], [-1.83, 0.13, 0.2]], "sides": 16},
+      {"size": [3.66, 0.62, 0.31], "at": [0, 0, 0], "material": "#c39a55 r0.22 m0.8", "radius": 0.01, "solid": false, "shape": "tube", "points": [[-1.83, 0.62, -0.155], [-1.83, 0.62, 0.155]], "sides": 16},
+      {"size": [3.66, 2.0, 0.4], "at": [0, 0, 0], "material": "#c39a55 r0.22 m0.8", "radius": 0.019, "solid": false, "shape": "tube", "points": [[1.83, 0.13, -0.2], [1.83, 1.9, -0.035], [1.83, 2.0, 0], [1.83, 1.9, 0.035], [1.83, 0.13, 0.2]], "sides": 16},
+      {"size": [3.66, 0.62, 0.31], "at": [0, 0, 0], "material": "#c39a55 r0.22 m0.8", "radius": 0.01, "solid": false, "shape": "tube", "points": [[1.83, 0.62, -0.155], [1.83, 0.62, 0.155]], "sides": 16},
+      {"size": [3.86, 2.0, 0.032], "at": [0, 0, 0], "material": "#c39a55 r0.22 m0.8", "radius": 0.016, "solid": false, "shape": "tube", "points": [[-1.93, 2.0, 0], [1.93, 2.0, 0]], "sides": 16},
+      {"size": [0.08, 2.05, 0.44], "at": [-1.83, 0, 0], "material": "none"},
+      {"size": [0.08, 2.05, 0.44], "at": [1.83, 0, 0], "material": "none"}
+    ]},
     "desk_bell": {"script": "res://game/props/lobby/desk_bell.gd"},
     "visitor_book": {"script": "res://game/props/lobby/visitor_book.gd"},
     "visitor_badges": {"script": "res://game/props/lobby/visitor_badges.gd"},

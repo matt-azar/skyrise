@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 893c7f5ae7aba5354e35c4f96f704e82 as 9012da1abae1c563fbcf1498c4c9b4bf
+
+[ext_resource type="Script" path="res://game/props/basement/plant/stoker.gd" id="ext_1"]
+
+[node name="PlantStoker" type="StaticBody3D" unique_id=161518187]
+script = ExtResource("ext_1")

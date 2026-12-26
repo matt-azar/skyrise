@@ -64,11 +64,22 @@ func feed(side: int) -> bool:
 	fires[side] = minf(fires[side] + (0.22 if on_shovel else 0.05), 1.0)
 	_works.add_coal()
 	sound("plant_throw", Vector3(DOORS[side], HIGH, 0), -2.0, randf_range(0.93, 1.07))
+	_flare()
+	fact("plant_boiler_fed")
+	return true
+
+
+## Coal comes in from the feed over the door, for both fires.
+func stoke(tons: float) -> void:
+	for side: int in 2:
+		fires[side] = minf(fires[side] + tons * 0.5, 1.0)
+	_flare()
+
+
+func _flare() -> void:
 	var flare := create_tween()
 	flare.tween_property(_light, "light_energy", 5.0, 0.15)
 	flare.tween_property(_light, "light_energy", 2.5, 1.2)
-	fact("plant_boiler_fed")
-	return true
 
 
 func _build_door(side: int) -> void:

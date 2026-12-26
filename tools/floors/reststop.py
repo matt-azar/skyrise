@@ -136,6 +136,9 @@ props["reststop_string_lights"] = prop([hit(.05, 2.33, .05, x, 0, 0) for x in (-
 props["reststop_parapet"] = prop([hit(2.0, .46, .27, 0, 0, 0)], art("parapet"))
 props["reststop_vent"] = prop([hit(.98, .66, .98, 0, 0, 0), hit(.7, .2, .7, 0, .66, 0)], art("vent"))
 
+# Cans on the wall and a bucket of stones to throw at them. The script makes all of it.
+props["reststop_roof_cans"] = prop([hit(.2, .16, .2, -.6, 0, 6.3)], script="reststop/roof_cans", moves=True)
+
 # --- The roof and the back
 
 props["reststop_lawn_chair"] = prop([hit(.56, .38, .54, 0, 0, 0)], art("lawn_chair"), seats=[{"at": [0, .4, .02], "size": [.56, .9, .56]}])
@@ -244,6 +247,7 @@ placed = [
     P("bed202", "reststop_bed_slept", -12.35, -2.42, room="202", slept_in=True), P("stand202", "reststop_nightstand", -13.5, -3.27), P("lamp202", "reststop_lamp", -13.37, -3.3, y=.535, on=False), P("dresser202", "reststop_dresser", -15.05, -1.6, 90), P("tv202", "reststop_tv", -15.05, -1.78, 90, y=.62, on=True), P("bucket202", "reststop_bucket", -15.08, -1.15, y=.63), P("chair202", "reststop_chair", -11.4, .3, -120), P("drapes202", "reststop_drapes", -12.5, 1.13, 180, y=1.52, drawn=True), P("air202", "reststop_air", -12.5, 1.05, 180), P("picture202", "reststop_picture", -12.35, -3.47, y=1.35),
     P("shower202", "reststop_shower", -11.75, -5.7), P("toilet202", "food_toilet", -13.4, -5.75), P("basin202", "food_basin", -14.6, -5.83), P("mirror202", "reststop_mirror", -14.6, -6.07, y=1.15),
     P("parapet_east", "reststop_parapet", 19.88, 2.0, -90, rep=(1, 5, 0, -2.0)), P("parapet_north", "reststop_parapet", 10.0, -6.08, rep=(5, 1, 2.0, 0)),
+    P("roof_cans", "reststop_roof_cans", 13.4, -6.08),
     P("lawn_chair1", "reststop_lawn_chair", 12.6, 1.9, 10), P("lawn_chair2", "reststop_lawn_chair", 13.6, 1.9, -8), P("roof_lights", "reststop_string_lights", 14.0, .3), P("roof_vent", "reststop_vent", 17.6, -4.0), P("roof_vent2", "reststop_vent", 11.2, -4.6), P("antenna", "reststop_antenna", 15.4, -5.2, 25), P("roof_picnic", "reststop_side_table", 13.1, 1.5, scale=.7))
 
 COLD, FLUO, WARM, SODIUM = "#e8f4ff", "#dff2ee", "#ffc98a", "#ff9a3c"
