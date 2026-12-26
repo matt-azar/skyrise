@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 044af9bfb4aa85a4dc56d9be56ea4423 as 767a9d0e973e8a39a938d322bd6a46e0
+; built from 57f47edde77710623434a8bb99b8f8ec as 9c27a9ba864db09900b033ced3f376ca
 
 [ext_resource type="Material" path="res://art/materials/deep_ashlar.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/deep_brick.tres" id="ext_2"]
@@ -8,19 +8,19 @@
 lightmap_size_hint = Vector2i(41, 58)
 material = ExtResource("ext_2")
 add_uv2 = true
-size = Vector3(3.3999999, 0.94, 0.34)
+size = Vector3(3.4039998, 0.94, 0.34)
 
 [sub_resource type="BoxShape3D" id="box_4"]
-size = Vector3(3.3999999, 0.94, 0.34)
+size = Vector3(3.4039998, 0.94, 0.34)
 
 [sub_resource type="BoxMesh" id="box_2"]
 lightmap_size_hint = Vector2i(42, 43)
 material = ExtResource("ext_1")
 add_uv2 = true
-size = Vector3(3.3999999, 0.16, 0.42)
+size = Vector3(3.408, 0.16, 0.42)
 
 [sub_resource type="BoxShape3D" id="box_5"]
-size = Vector3(3.3999999, 0.16, 0.42)
+size = Vector3(3.408, 0.16, 0.42)
 
 [sub_resource type="StandardMaterial3D" id="paint_0f5ba97bdb"]
 resource_name = "#20261f r0.35"
@@ -44,11 +44,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48, -0.17)
 shape = SubResource("box_4")
 
 [node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0015, -0.065, -0.17)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.065, -0.17)
 mesh = SubResource("box_2")
 
 [node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0015, -0.065, -0.17)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.065, -0.17)
 shape = SubResource("box_5")
 
 [node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]

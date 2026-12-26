@@ -77,7 +77,7 @@ for i in range(len(o)):
     q += [b(wide - .5, .5, .012, 0, .2, -.515, OAK, r=.004)] # The staff's side
     desk += [spin(p, mx, mz, yaw) for p in q]
 for sx in (-1, 1): # Ends beside the way in
-    desk += [b(.03, .9, DEEP - .16, sx * .735, .06, HZ - .31, OAK), b(.02, .56, .3, sx * .722, .2, HZ - .31, OAK_DARK, r=.006), lathe([[0, 0], [.05, 0], [.055, .02], [.03, .05], [.05, .09], [.05, .11], [.02, .14], [0, .145]], sx * .82, TOP, HZ - .1, BRASS, sides=16)]
+    desk += [b(.03, .9, DEEP - .16, sx * .733, .06, HZ - .31, OAK), b(.02, .56, .3, sx * .722, .2, HZ - .31, OAK_DARK, r=.006), lathe([[0, 0], [.05, 0], [.055, .02], [.03, .05], [.05, .09], [.05, .11], [.02, .14], [0, .145]], sx * .82, TOP, HZ - .1, BRASS, sides=16)]
 rr = ring(.03) # A low brass gallery on the outer edge of the diagonals and sides
 def gallery(a, c, posts):
     q = [tube([[a[0], TOP + .1, a[1]], [c[0], TOP + .1, c[1]]], .009, BRASS)]

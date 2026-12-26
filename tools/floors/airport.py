@@ -109,7 +109,7 @@ def props():
         "airport_shelves_more": prop([hit(3.06, 2.3, .46, 0, 0, 0)], models=[M("rooms/large", "shelves_more")]),
         "airport_sign": prop([], script="airport/airport_sign"),
         "airport_poster": prop([], script="airport/airport_poster"),
-        "airport_meeting": prop([prism(circle, .003, 0, 0, 0, YELLOW, turn=[90, 0, 0]), prism([[p[0] * .84, p[1] * .84] for p in circle], .003, 0, .0005, 0, "#8f8c83 r0.5", turn=[90, 0, 0])], script="airport/airport_meeting"),
+        "airport_meeting": prop([prism(circle, .003, 0, 0, 0, YELLOW, turn=[90, 0, 0]), prism([[p[0] * .84, p[1] * .84] for p in circle], .003, 0, .0025, 0, "#8f8c83 r0.5", turn=[90, 0, 0])], script="airport/airport_meeting"),
         "airport_bin": prop([hit(.42, 1.16, .42, 0, 0, 0)], models=[M("machines/machines", "bin")], script="waste_bin"),
         "airport_portal": prop([], models=[M("rooms/large", "portal")]),
         "airport_rope": prop([hit(1.86, .95, .06, 0, 0, 0)], models=[M("security/security", "rope")]),

@@ -617,7 +617,7 @@
       {"size": [0.052, 0.413, 0.006], "at": [0.828, 0.46, 0.0118], "material": "#3f7a4a r0.6", "turn": [0, 658, 5.943644134169222], "solid": false, "shape": "prism", "points": [[-0.022, 0], [0.022, 0], [0.026, 0.2478], [0.004, 0.413], [-0.02, 0.2478]]},
       {"size": [0.052, 0.3092, 0.006], "at": [0.955, 0.46, 0.0467], "material": "#8aa14e r0.6", "turn": [0, 705, 3.901727040942701], "solid": false, "shape": "prism", "points": [[-0.022, 0], [0.022, 0], [0.026, 0.1855], [0.004, 0.3092], [-0.02, 0.1855]]}
     ]},
-    "casino_keno_plant": {"merge": true, "models": [{"scene": "res://art/models/fern_02/fern_02.gltf", "at": [0, 0.42, 0], "scale": 1.1}], "boxes": [
+    "casino_keno_plant": {"merge": true, "models": [{"scene": "res://art/models/fern_02/fern_02.gltf", "at": [0, 0.42, 0], "scale": 1.1, "only": ["fern_02_b"]}], "boxes": [
       {"size": [0.4, 0.3, 0.4], "at": [0, 0.14, 0], "material": "#2fa39b r0.45", "solid": false, "shape": "lathe", "points": [[0.16, 0], [0.2, 0.3], [0.185, 0.3], [0.17, 0.26], [0.0001, 0.26]]},
       {"size": [0.3132, 0.2, 0.1324], "at": [0, 0, 0], "material": "walnut", "radius": 0.012, "solid": false, "shape": "tube", "points": [[0.1197, 0.2, 0.0506], [0.1566, 0, 0.0662]], "sides": 6},
       {"size": [0.2724, 0.2, 0.2035], "at": [0, 0, 0], "material": "walnut", "radius": 0.012, "solid": false, "shape": "tube", "points": [[-0.1041, 0.2, 0.0778], [-0.1362, 0, 0.1017]], "sides": 6},

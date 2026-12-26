@@ -42,10 +42,11 @@ def banks(outside):
             if wet(x + dx, z + dz):
                 continue
             long = (x1 - x0 if along else z1 - z0) + BANK * 1.9
-            w, d = (long, BANK) if along else (BANK, long)
+            thin, low = (BANK, 0) if outside else (BANK - 0.004, 0.002) # The two meet under the wall, where equal boards would flicker.
+            w, d = (long, thin) if along else (thin, long)
             cx, cz = x + dx * BANK * 50, z + dz * BANK * 50
             parts += [b(w, RIM - 0.03, d, cx, 0, cz, WALL["teal"] if outside else "#2b3436 r0.9"),
-                      b(w + 0.03, 0.035, d + 0.03, cx, RIM - 0.03, cz, WOOD if outside else "#4a4238 r0.9"),
+                      b(w + 0.03, 0.035, d + 0.03, cx, RIM - 0.03 - low, cz, WOOD if outside else "#4a4238 r0.9"),
                       b(w + 0.006, 0.05, d + 0.006, cx, WATER - 0.025, cz, "#20291c r0.35")] # Where the water stands
     return parts
 

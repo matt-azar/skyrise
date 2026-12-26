@@ -5,7 +5,7 @@ extends Prop
 
 const RADIUS := 0.2
 ## Where each belt goes: the machine's pulley, from this prop, and its size.
-const BELTS: Array[Array] = [[Vector3(-4.7, -1.93, 1.6), 0.17], [Vector3(1.0, -0.89, 1.3), 0.15], [Vector3(4.6, -1.97, 1.6), 0.12]]
+const BELTS: Array[Array] = [[Vector3(-4.7, -1.93, 1.65), 0.17], [Vector3(1.0, -0.89, 1.35), 0.15], [Vector3(4.6, -1.97, 1.65), 0.12]]
 
 var speed := 1.0
 

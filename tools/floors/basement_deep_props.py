@@ -42,7 +42,8 @@ def portal(w, h, spring, rise, wet, thick, mat):
     trim = STONE if mat != STONE else PALE
     ring = [[p[0] * (w + .5) / w, spring + (p[1] - spring) * (rise + .27) / rise] for p in arch]
     hall = [[-w / 2, h], *arch, [w / 2, h]]
-    parts = [prism(hall, thick - .01, 0, 0, 0, mat), prism(arch + ring[::-1], thick + .12, 0, 0, 0, trim),
+    face = [arch[0], *ellipse(w - .003, spring, rise - .0015, 12)[1:-1], arch[-1]]  # The arch's stones stand 1.5 mm proud of the wall.
+    parts = [prism(hall, thick - .01, 0, 0, 0, mat), prism(face + ring[::-1], thick + .12, 0, 0, 0, trim),
              b(.3, .5, thick + .18, 0, spring + rise - .04, 0, trim), hit(w, h - spring - rise, thick, 0, spring + rise, 0)]
     for s_ in (-1, 1):
         parts += [s(.25, spring - foot, thick + .12, s_ * (w / 2 + .125), foot, 0, trim), b(.34, .13, thick + .2, s_ * (w / 2 + .12), spring - .13, 0, trim)]
@@ -60,7 +61,7 @@ def quay(long):
     """The canal's side under a towpath. The front, at z = 0, faces +Z... the path is behind it."""
     long = round(long, 2); name = f"deep_quay_{tag(long)}"
     if name in K: return name
-    return add(name, [s(long, .94, .34, 0, -.95, -.17, BRICK), s(long, .16, .42, 0, -.145, -.17, STONE), b(long, .13, .012, 0, -.47, .004, WATERLINE)], merge=False)
+    return add(name, [s(long + .004, .94, .34, 0, -.95, -.17, BRICK), s(long + .008, .16, .42, 0, -.145, -.17, STONE), b(long, .13, .012, 0, -.47, .004, WATERLINE)], merge=False)
 
 
 def bridge(span):
@@ -68,12 +69,13 @@ def bridge(span):
     name = f"deep_bridge_{tag(span)}"
     if name in K: return name
     half, top, long, n = span / 2, 1.34, span / 2 + 1.95, 16
+    proud = 1 + .0025 / long  # The stone's ends stand a little out of the brick's.
     deck = lambda x: top * (.5 + .5 * math.cos(math.pi * min(1, abs(x) / long))) ** .82
     xs = [-long + 2 * long * i / n for i in range(n + 1)]
     up = [[x, max(.012, deck(x))] for x in xs]
     under = [[x, 1.02 - 1.0 * (1 - math.sqrt(max(0, 1 - (x / (half + .02)) ** 2)))] for x in [half * math.cos(math.pi * i / 12) for i in range(13)]]
     parts = [prism(up + [[long, 0], [half, 0]] + under + [[-half, 0], [-long, 0]], 1.5, 0, 0, 0, BRICK),
-             prism([[p[0], p[1] + .02] for p in up] + [[p[0], max(0, p[1] - .06)] for p in up[::-1]], 1.6, 0, 0, 0, STONE)]
+             prism([[p[0] * proud, p[1] + .02] for p in up] + [[p[0] * proud, max(0, p[1] - .06)] for p in up[::-1]], 1.604, 0, 0, 0, STONE)]
     for i in range(n):
         (xa, ya), (xb, yb) = up[i], up[i + 1]
         run_, a = math.hypot(xb - xa, yb - ya), math.degrees(math.atan2(yb - ya, xb - xa))
@@ -122,7 +124,9 @@ add("deep_column", [cyl(.8, 10.2, 0, -8, 0, STONE, True), lathe([[.75, 0], [.75,
 def pier_arch(long):
     w = long - .8; a = ellipse(w, 2.86, 1.55, 12); outer = [[-long / 2, 2.86], *a, [long / 2, 2.86], [long / 2, 5], [-long / 2, 5]]
     ring = [[p[0] * (w + .4) / w, 2.86 + (p[1] - 2.86) * 1.75 / 1.55] for p in a]
-    return [prism(outer, .56, 0, 0, 0, BRICK), prism(a + ring[::-1], .66, 0, 0, 0, STONE), b(long, .2, 1.1, 0, 4.8, 0, VAULT), b(long, .2, .85, 0, 4.6, 0, VAULT)]
+    face = ellipse(w - .005, 2.86, 1.5475, 12)  # 2.5 mm proud of the brick, and the slabs 2 mm longer at each end.
+    for q in (face[0], face[-1], ring[0], ring[-1]): q[1] -= .002  # Also underneath, where no column stands.
+    return [prism(outer, .56, 0, 0, 0, BRICK), prism(face + ring[::-1], .66, 0, 0, 0, STONE), b(long + .004, .2, 1.1, 0, 4.8, 0, VAULT), b(long + .004, .2, .85, 0, 4.6, 0, VAULT)]
 add("deep_arch_x", pier_arch(14 / 3), merge=True); add("deep_arch_z", pier_arch(4.4), merge=True)
 add("deep_island", [s(3.2, 8.3, 3.2, 0, -8, 0, STONE), b(3.34, .14, 3.34, 0, .17, 0, STONE), s(1.7, .35, 1.7, 0, .3, 0, STONE)], merge=False)
 add("deep_porthole", [s(3.0, 1.0, .5, 0, -.02, 0, BRICK), *[s(.75, 1.8, .5, sx * 1.125, .98, 0, BRICK) for sx in (-1, 1)], hit(1.5, 1.8, .1, 0, .98, -.1),
@@ -140,7 +144,7 @@ add("deep_shoring", [s(.18, 2.1, .18, -1.12, 0, 0, OLDWOOD), s(.18, 2.1, .18, 1.
 D = -6.0
 def tread_shaft():
     top = 2.55
-    return [s(9.6, top - D + .3, .5, 7.2, D - .3, 15.75, STONE), s(14.4, top - D + .3, .5, 4.8, D - .3, 18.45, STONE), s(.5, top - D + .3, 4.2, -2.65, D - .3, 16.5, STONE), s(14.6, .3, 4.3, 4.7, top, 16.8, STONE),
+    return [s(9.6, top - D + .3, .5, 7.2, D - .3, 15.753, STONE), s(14.4, top - D + .3, .5, 4.8, D - .3, 18.447, STONE), s(.5, top - D + .3, 4.2, -2.65, D - .3, 16.5, STONE), s(14.6, .3, 4.3, 4.7, top, 16.8, STONE),
             s(.5, 6.6, .5, 2.4, D - .3, 15.75, STONE), s(4.8, top - D - 3.4, .5, 0, D + 3.4, 15.65, STONE),
             *[b(.24, .3, 2.2, 2.9 + i * 2.3, top - .3, 17.1, STONE) for i in range(4)]]
 add("deep_shaft", tread_shaft())
@@ -171,7 +175,7 @@ add("deep_hall_shell", chamber(), merge=False, seats=[{"at": [x, .44, -14.2], "y
 add("deep_hall_roof", [s(40.8, .3, 30.8, 0, 4.6, 0, PALE)] + [b(.6, .35, 30, x, 4.25, 0, PALE) for x in (-13.8, -9.7, 9.7, 13.8)] + [b(40, .35, .6, 0, 4.25, z, PALE) for z in (-10, 5, 9.1)])
 
 # ---- Scripted things, whose still parts are often here too
-scripted("lock", "lock"); scripted("weir", "weir", [s(3.0, .2, 3.2, 0, -.75, 1.6, "deep_bed"), s(.3, .95, 3.2, -1.65, -.95, 1.6, BRICK), s(.3, .95, 3.2, 1.65, -.95, 1.6, BRICK), s(3.0, 2.6, .3, 0, -3.15, 3.2, BRICK), b(3.0, .14, .5, 0, -.62, 3.2, STONE),
+scripted("lock", "lock"); scripted("weir", "weir", [s(3.0, .2, 3.2, 0, -.75, 1.6, "deep_bed"), s(.3, .95, 3.2, -1.647, -.953, 1.597, BRICK), s(.3, .95, 3.2, 1.647, -.953, 1.597, BRICK), s(3.0, 2.6, .3, 0, -3.15, 3.2, BRICK), b(3.0, .14, .5, 0, -.62, 3.2, STONE),
     prism([[-1.5, 2.4 + 2.05], [-1.5, 1.0], *ellipse(3.0, 1.0, .7, 10)[1:-1], [1.5, 1.0], [1.5, 4.45]], .3, 0, 0, 3.2, BRICK),
     *[b(3.0, .05, .05, 0, -.05, .12 + i * .15, IRON) for i in range(10)], *[b(.05, .07, 1.6, x, -.12, .8, IRON) for x in (-1.45, -.5, .5, 1.45)], hit(3.0, .1, 1.6, 0, -.1, .8)], merge=True)
 scripted("chamber", "chamber")

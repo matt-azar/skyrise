@@ -53,7 +53,7 @@ func _ready() -> void:
 		if String(one[0]) != "drawer":
 			var dark := "#ff7a2c r0.6 g1.4" if look == "stove" else "#17120d r0.9"
 			var lid := String(one[0]) == "lid"
-			part(Blocks.box_mesh(Vector3(size.x - 0.03, 0.002 if lid else size.y - 0.03, size.z - 0.03 if lid else 0.004), dark), at + (Vector3(0, -0.012, size.z / 2.0) if lid else Vector3(0, 0, -0.012))).visibility_range_end = 20.0
+			part(Blocks.box_mesh(Vector3(size.x - 0.03, 0.002 if lid else size.y - 0.03, size.z - 0.03 if lid else 0.004), dark), at + (Vector3(0, -0.012, size.z / 2.0) if lid else Vector3(0, 0, -0.0095))).visibility_range_end = 20.0
 		_movers.append(mover)
 		_open.append(false)
 		var reach := Vector3(size.x, size.y, 0.06) if String(one[0]) != "lid" else Vector3(size.x, 0.1, size.z)

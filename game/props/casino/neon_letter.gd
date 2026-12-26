@@ -14,6 +14,6 @@ func _ready() -> void:
 		var line := PackedVector2Array()
 		for point: Vector2 in CasinoNeonLook.line_of(flat):
 			line.append(Vector2(at.x + (point.x - float(known.wide) / 2.0) * tall, at.y + point.y * tall))
-		glass.add(line, at.z + 0.05, Color("ffb45c"), 1048575, 0.0, 0.03, 0.01, 0.16)
+		glass.add(line, at.z + 0.05, Color("ffb45c"), 1048575, 0.0, 0.028, 0.01, 0.16)
 	glass.build(self)
 	glass.power(0.0)

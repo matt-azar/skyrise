@@ -6,7 +6,7 @@ extends Prop
 
 const INNER := 2.6
 const OUTER := 3.87
-const WATER := 0.31
+const WATER := 0.312 # Just above the lining, which ends at 0.31.
 const BED := 0.045
 ## Half the width of the bridge and its walls, where there is no water.
 const GAP := 1.0

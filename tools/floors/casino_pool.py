@@ -162,7 +162,7 @@ def basin():
     for side, x in ((west, W), (east[::-1], E)):
         for cut in (0,):
             shape = [[tips[0][0], NN + 0.0001]] + side + [[tips[1][0], S], [x, S], [x, NN + 0.0001]]
-            q += [flat(shape, 3.80, TOP - 0.001, TERRAZZO), flat(shape, 3.745, 3.80, CEILING)]
+            q += [flat(shape, 3.80, TOP + 0.001, TERRAZZO), flat(shape, 3.745, 3.80, CEILING)]
     for a, c in ((0, N // 2), (N // 2, N)): # Coping
         q += [flat(band(a, c, -0.015, 0.26), TOP - 0.05, TOP + 0.004, "#ecdcb6 r0.45"), flat(band(a, c, 0.26, 0.34), TOP - 0.01, TOP + 0.003, TURQUOISE)]
     q.append(tube([[p[0], 0.03, p[1]] for p in [off(i, -0.012) for i in range(N + 1)]], 0.03, "#ecdcb6 r0.35", 0, TOP - 0.055, 0, sides=8))
@@ -436,7 +436,7 @@ def place():
     deck += [P("pool_fire", "casino_pool_fire", -4.6, 5.6)] + [P(f"pool_bench_{i + 1}", "casino_pool_bench", -4.6, 5.6, yaw) for i, yaw in enumerate((180, 270, 90))]
     deck += [P("pool_telescope", "casino_pool_telescope", 3.6, 8.2, 193), P("pool_shuffle", "casino_pool_shuffle", -1.6, 12.6), P("pool_music_box", "casino_pool_music_box", 4.1, 1.75), P("pool_ice", "casino_pool_ice", 6.6, 1.8),
              P("pool_towels", "casino_pool_towels", 10.65, -1.0, 90), P("pool_prints", "casino_pool_prints", 0, 0)]
-    deck += [P(f"pool_palm_{i + 1}", "casino_pool_palm", x, z, yaw, size=h) for i, (x, z, yaw, h) in enumerate(((-6.9, 2.6, 0, 3.9), (6.9, 9.6, 130, 4.1), (19.0, 11.6, 60, 4.2), (19.0, 1.0, 200, 3.8), (7.0, 13.4, 300, 3.7), (12.2, -3.9, 90, 4.0)))]
+    deck += [P(f"pool_palm_{i + 1}", "casino_pool_palm", x, z, yaw, size=h) for i, (x, z, yaw, h) in enumerate(((-6.9, 2.6, 0, 3.9), (6.9, 9.6, 130, 4.1), (18.75, 11.6, 60, 4.2), (19.0, 1.0, 200, 3.8), (7.0, 13.4, 300, 3.7), (12.2, -3.9, 90, 4.0)))]
     deck += [P("pool_cactus_1", "casino_pool_cactus_tall", -3.4, 1.95, 0), P("pool_cactus_2", "casino_pool_cactus_small", -7.2, 11.0, 40), P("pool_cactus_3", "casino_pool_cactus_tall", 13.75, 14.1, 0), P("pool_cactus_4", "casino_pool_cactus_small", 19.1, 8.4, 0), P("pool_cactus_5", "casino_pool_cactus_small", 19.1, 4.6, 90)]
     deck += [P("pool_rules", "document", 10.65, -1.62, 90, 1.0, text="casino_pool/rules", standing=True), P("pool_scope_note", "document", 14.25, -2.3, 20, 0.462, text="casino_pool/scope")]
     deck += [P(f"pool_star_{i + 1}", "casino_pool_starlight", x, z, yaw) for i, (x, z, yaw) in enumerate(((19.3, -1.4, 0), (8.6, 10.9, 45), (3.5, 14.2, 0), (-7.0, 14.0, 45)))]

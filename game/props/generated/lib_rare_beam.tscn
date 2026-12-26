@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 9c531be91cbe44e91868ee58b0953a60 as 2d0ba1090649e57031892c7c8deca458
+; built from 65424c091796e33db1311d621e232f16 as cdf760e69547f12a620b50205763ecdd
 
 [ext_resource type="Material" path="res://art/materials/lib_oak.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lib_oak_dark.tres" id="ext_2"]
@@ -23,5 +23,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
 mesh = SubResource("box_1")
 
 [node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0015, 0.015, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0015, 0.012, 0)
 mesh = SubResource("box_2")

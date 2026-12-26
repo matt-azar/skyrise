@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from e4da0ad98159609296174dc0fb9495a1 as ac8d7834ac4d3e3205f29092b20e83a0
+; built from cff9514b06d09bafb90e11f3256d3002 as 3f314353205cd5afd0aca059dcb47454
 
 [ext_resource type="Script" path="res://game/props/airport/airport_meeting.gd" id="ext_1"]
 
@@ -51,5 +51,5 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0
 mesh = SubResource("box_1")
 
 [node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.002000004, 0)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.004000008, 0)
 mesh = SubResource("box_2")

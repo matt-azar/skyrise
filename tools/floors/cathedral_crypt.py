@@ -581,7 +581,7 @@ def place():
     put("rubble", "rubble", -5.9, -8.0, 40), put("rubble_2", "rubble", 3.6, -8.2, -20)
     put("crate_seat_1", "crate_seat", 2.2, -8.35, 230), put("crate_seat_2", "crate_seat", 3.6, -11.0, -70), put("crate_seat_3", "crate_seat", -2.3, -11.3, 100)
     read("manifest", "manifest", -7.88, -7.7, 90, 1.5, standing=True)
-    for i, (x, y, z, yaw, text) in enumerate(((-6.82, .22, -13.94, 0, "SUND  3,107"), (-4.1, .28, -13.94, 0, "SUND  3,108"), (3.78, .22, -13.94, 0, "SUND  9,660"), (6.6, .28, -13.94, 0, "SUND  11,214"), (-6.99, .28, -12.6, 90, "THIS WAY UP"))):
+    for i, (x, y, z, yaw, text) in enumerate(((-6.82, .22, -13.9885, 0, "SUND  3,107"), (-4.1, .28, -13.9885, 0, "SUND  3,108"), (3.78, .22, -13.9885, 0, "SUND  9,660"), (6.6, .28, -13.9885, 0, "SUND  11,214"), (-7.0385, .28, -12.6, 90, "THIS WAY UP"))):
         p.append(carve(f"crypt_stencil_{i}", x, z, yaw, y + .08, text, .1, material="#241f1b r1", depth=.001, font="bold"))
     for i, (sx, sz, yaw) in enumerate(((-7.9, -8.2, 90), (7.9, -7.1, -90), (.0, -14.85, 0), (-.4, -5.1, 180))):
         p.append(flames(f"crypt_sconce_ossuary_{i}", "sconce", SCONCE[1], sx, sz, yaw, 2.05, thing="candle"))

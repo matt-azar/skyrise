@@ -161,7 +161,7 @@ def screen_of_fins(n=6):
     w = n * .34
     q = [s(w + .06, .32, .22, 0, 0, 0, WALNUT, r=.02), b(w + .08, .02, .24, 0, .32, 0, BRASS), b(w, .02, .18, 0, .325, 0, "#2a1c16 r1")]
     for i in range(n):
-        q.append(fin(.36, 1.0, .03, (i - (n - 1) / 2) * .34, .34, 0, [CORAL_VINYL, MIDNIGHT, "#2fa39b r0.45"][i % 3]))
+        q.append(fin(.36, 1.0, .03, (i - (n - 1) / 2) * .34, .34, i % 2 * .003, [CORAL_VINYL, MIDNIGHT, "#2fa39b r0.45"][i % 3]))
         q += bullet(.024, (i - (n - 1) / 2) * .34 + .13, .72, .02)
     q.append(hit(w, 1.2, .12, 0, 0, 0))
     return q
@@ -481,7 +481,7 @@ def cooler():
 
 
 def pass_window():
-    return [b(3.1, .05, .5, 0, 1.05, 0, "#c9ccd0 r0.3 m0.7"), b(3.0, 1.68, .1, 0, 2.08, 0, "hotel_kitchen_tile"), b(3.1, .06, .16, 0, 2.05, 0, WALNUT), *[b(.05, 1.0, .14, sx * 1.52, 1.07, 0, WALNUT) for sx in (-1, 1)],
+    return [b(3.1, .05, .5, 0, 1.05, 0, "#c9ccd0 r0.3 m0.7"), b(3.0, 1.68, .1, 0, 2.08, 0, "hotel_kitchen_tile"), b(3.1, .06, .166, 0, 2.05, 0, WALNUT), *[b(.05, 1.0, .14, sx * 1.52, 1.07, 0, WALNUT) for sx in (-1, 1)],
             *[lathe([[.1, 0], [.105, 0], [.03, .12], [0, .13]], x, 1.86, 0, "chrome", sides=14) for x in (-.8, 0, .8)], *[lathe([[0, 0], [.06, 0], [.03, .04], [0, .05]], x, 1.865, 0, "#ff8a4a g1.8", sides=10) for x in (-.8, 0, .8)],
             *[lathe([[0, 0], [.13, .012], [.125, .014], [0, .006]], -1.1, 1.1 + i * .014, 0, "#ecdcb6 r0.25", sides=16) for i in range(12)]]
 

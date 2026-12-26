@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 9c5693202b2241727d8a5b3b74767eb4 as 9f7dbacc81cfbb8a372412aac34f6e03
+; built from b10edba74f022592e0f5e794fdf908ab as d92dcc124589d4f52ffb6f26c2e64786
 
 [ext_resource type="Material" path="res://art/materials/basement_brick.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/basement_concrete.tres" id="ext_2"]
@@ -5609,34 +5609,34 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0, -7.6)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 0, -8.4)
 
 [node name="ChillPipes_1_1" parent="Props" unique_id=1599175445 instance=ExtResource("ext_81")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -22.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -21.2)
 
 [node name="ChillPipes_2_1" parent="Props" unique_id=1599176534 instance=ExtResource("ext_81")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -22.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -21.2)
 
 [node name="ChillPipes_3_1" parent="Props" unique_id=1599177623 instance=ExtResource("ext_81")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -22.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -21.2)
 
 [node name="ChillPipes_4_1" parent="Props" unique_id=1599178712 instance=ExtResource("ext_81")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -22.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -21.2)
 
 [node name="ChillPipes_5_1" parent="Props" unique_id=1599179801 instance=ExtResource("ext_81")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -22.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -21.2)
 
 [node name="ChillPipes2_1_1" parent="Props" unique_id=1181420263 instance=ExtResource("ext_81")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -16)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -15.4)
 
 [node name="ChillPipes2_2_1" parent="Props" unique_id=1181421352 instance=ExtResource("ext_81")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -16)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -15.4)
 
 [node name="ChillPipes2_3_1" parent="Props" unique_id=1181422441 instance=ExtResource("ext_81")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -16)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -15.4)
 
 [node name="ChillPipes2_4_1" parent="Props" unique_id=1181423530 instance=ExtResource("ext_81")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -16)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -15.4)
 
 [node name="ChillPipes2_5_1" parent="Props" unique_id=1181424619 instance=ExtResource("ext_81")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -16)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -15.4)
 
 [node name="ChillPipes3_1_1" parent="Props" unique_id=1182606184 instance=ExtResource("ext_81")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -10)
@@ -5904,7 +5904,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 2.5, -29.88)
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.88, 1.4, -18.4)
 
 [node name="LineShaft" parent="Props" unique_id=2122241414 instance=ExtResource("ext_66")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.05, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.05, 2.95)
 
 [node name="Lathe" parent="Props" unique_id=1266377046 instance=ExtResource("ext_65")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 0, 4.6)
@@ -6419,7 +6419,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.
 
 [node name="Lockers5" parent="Props" unique_id=557500144 instance=ExtResource("ext_68")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.22, 4, -5.1)
-first = 7
+first = 31
 
 [node name="ShiftBench2" parent="Props" unique_id=1959176664 instance=ExtResource("ext_27")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12.4, 4, 7.4)
@@ -6955,7 +6955,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 5.4, -27.38)
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.6, 4, 0.6)
 
 [node name="MessThings" parent="Props" unique_id=1438939853 instance=ExtResource("ext_72")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.6, 4, 0.9)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.6, 4.006, 0.9)
 
 [node name="MessChairsWest_1_1" parent="Props" unique_id=1204652925 instance=ExtResource("ext_33")]
 transform = Transform3D(0.17192912, 0, 0.9851093, 0, 1, 0, -0.9851093, 0, 0.17192912, 11.7, 4, -0.1)
@@ -6970,7 +6970,7 @@ transform = Transform3D(-0.14262892, 0, -0.98977625, 0, 1, 0, 0.98977625, 0, -0.
 transform = Transform3D(-0.0069812406, 0, -0.9999756, 0, 1, 0, 0.9999756, 0, -0.0069812406, 13.5, 4, 1.1999999)
 
 [node name="Cards" parent="Props" unique_id=1255701461 instance=ExtResource("ext_32")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 4.765, -0.15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 4.771, -0.15)
 
 [node name="MessCounter" parent="Props" unique_id=48448512 instance=ExtResource("ext_42")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.45, 4, -2.4)
@@ -9709,7 +9709,7 @@ mesh = SubResource("box_210")
 [node name="Stairs" type="Node3D" parent="." unique_id=1535047448]
 
 [node name="UpGallery" type="StaticBody3D" parent="Stairs" unique_id=1901336383]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.8, 0, 16.2)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.797, 0, 16.2)
 
 [node name="Steps" type="MeshInstance3D" parent="Stairs/UpGallery" unique_id=18877021]
 mesh = SubResource("box_211")
@@ -9733,7 +9733,7 @@ transform = Transform3D(0.8400228, -0.5425511, 0, 0.5425511, 0.8400228, 0, 0, 0,
 shape = SubResource("box_398")
 
 [node name="UpSwitches" type="StaticBody3D" parent="Stairs" unique_id=1174288121]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 0, 32.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.797, 0, 32.6)
 
 [node name="Steps" type="MeshInstance3D" parent="Stairs/UpSwitches" unique_id=1752534423]
 mesh = SubResource("box_214")
@@ -9757,7 +9757,7 @@ transform = Transform3D(0.8400228, -0.5425511, 0, 0.5425511, 0.8400228, 0, 0, 0,
 shape = SubResource("box_398")
 
 [node name="UpBoilers" type="StaticBody3D" parent="Stairs" unique_id=283301567]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.8, 0, 9.5)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.797, 0, 9.5)
 
 [node name="Steps" type="MeshInstance3D" parent="Stairs/UpBoilers" unique_id=1134586333]
 mesh = SubResource("box_215")
@@ -9781,7 +9781,7 @@ transform = Transform3D(0.8400228, -0.5425511, 0, 0.5425511, 0.8400228, 0, 0, 0,
 shape = SubResource("box_398")
 
 [node name="UpChillers" type="StaticBody3D" parent="Stairs" unique_id=2125167077]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.3, 0, -9.3)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.297, 0, -9.3)
 
 [node name="Steps" type="MeshInstance3D" parent="Stairs/UpChillers" unique_id=691818883]
 mesh = SubResource("box_218")
@@ -9805,7 +9805,7 @@ transform = Transform3D(0.8400228, -0.5425511, 0, 0.5425511, 0.8400228, 0, 0, 0,
 shape = SubResource("box_398")
 
 [node name="UpBalcony" type="StaticBody3D" parent="Stairs" unique_id=1886134807]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 29.2, 0, -9.3)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 29.197, 0, -9.3)
 
 [node name="Steps" type="MeshInstance3D" parent="Stairs/UpBalcony" unique_id=733665077]
 mesh = SubResource("box_219")

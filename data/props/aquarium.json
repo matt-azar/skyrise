@@ -4,7 +4,7 @@
     "aq_shells": {"merge": true, "boxes": [
       {"size": [15.8, 0.1, 8], "at": [0, -0.12, 10.9], "material": "aq_wall_midnight", "solid": false},
       {"size": [16, 0.1, 8.2], "at": [0, 7.42, 10.9], "material": "aq_wall_midnight", "solid": false},
-      {"size": [16, 0.6, 0.2], "at": [0, 3.45, 6.8], "material": "aq_wall_reef", "solid": false},
+      {"size": [16, 0.6, 0.2], "at": [0, 3.45, 6.803], "material": "aq_wall_reef", "solid": false},
       {"size": [0.2, 0.6, 8.2], "at": [-8, 3.45, 10.9], "material": "aq_wall_reef", "solid": false},
       {"size": [0.2, 0.6, 8.2], "at": [8, 3.45, 10.9], "material": "aq_wall_reef", "solid": false},
       {"size": [16, 0.6, 0.3], "at": [0, 3.4515, 15], "material": "aq_wall_midnight", "solid": false},
@@ -356,7 +356,7 @@
     ]},
     "aq_planter": {"merge": true, "boxes": [
       {"size": [0.6, 0.56, 0.6], "at": [0, 0, 0], "material": "aq_brass", "solid": false, "shape": "lathe", "points": [[0.24, 0], [0.24, 0.06], [0.27, 0.1], [0.3, 0.52], [0.3, 0.56], [0.27, 0.56], [0.24, 0.52], [0, 0.52]], "sides": 32},
-      {"size": [0.5, 0.02, 0.5], "at": [0, 0.5, 0], "material": "#2a2018 r0.95", "solid": false, "shape": "cylinder"},
+      {"size": [0.5, 0.02, 0.5], "at": [0, 0.504, 0], "material": "#2a2018 r0.95", "solid": false, "shape": "cylinder"},
       {"size": [0.55, 1.2, 0.55], "at": [0, 0, 0], "material": "none"}
     ]},
     "aq_inlay_low": {"merge": true, "boxes": [

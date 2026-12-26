@@ -192,11 +192,12 @@ def stonework():
             for side, x, yaw in (("west", CROSS_WEST, 90), ("east", CROSS_EAST, -90)):
                 put(f"pier_{side}_{i}", "pier", x, TRANSEPT_LINES[i])
                 put(f"shafts_{side}_{i}", "bay_shafts", x, TRANSEPT_LINES[i], yaw)
-    put("loft_front", "loft_front", PIERS[0] + 0.02, MIDDLE, 0, 0, GALLERIES)
+    put("loft_front", "loft_front", PIERS[0] + 0.02, MIDDLE, 0, -0.003, GALLERIES)
     # Windows. Each glass is named for the glass area, which paints its picture.
     def window(id, frame, x, z, yaw, w, h, y, storey=NAVE, base=0):
         if frame:
-            put(f"frame_{id}", frame, x, z, yaw, base or None, storey)
+            # 3 mm back, or its edge flickers with the face of the wall
+            put(f"frame_{id}", frame, rn(x - 0.003 * math.sin(math.radians(yaw))), rn(z - 0.003 * math.cos(math.radians(yaw))), yaw, base or None, storey)
         put(f"glass_{id}", "glass", x, z, yaw, y, storey, picture=id, width=rn(w), height=rn(h))
     square = lambda q: (q[0] * 2 + 0.06, q[2] + q[3] - q[1] + 0.06, q[1] - 0.03)
     for i, x in enumerate(SOUTH_BAYS):

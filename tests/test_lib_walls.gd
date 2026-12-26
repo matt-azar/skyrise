@@ -71,6 +71,19 @@ func test_lib_walls_player_walks_in() -> void:
 	door.close(true)
 
 
+func test_lib_walls_player_walks_through_every_door() -> void:
+	for id: String in DOORS:
+		var door := await enter(id) as LibWallsDoor
+		door.open(null, true)
+		for way: float in [1.0, -1.0]: # Out, then in.
+			await stand(door, Vector3(0, 0, -0.9 * way))
+			look_at_point(door.to_global(Vector3(0, 1.6, 4.0 * way)))
+			Input.action_press(&"forward")
+			await wait_until(func() -> bool: return door.to_local(game.player.global_position).z * way > 0.6, 4.0, "a way through " + id)
+			Input.action_release(&"forward")
+		door.close(true)
+
+
 func test_lib_walls_chalk_counts_the_visits() -> void:
 	var passage := await enter("WallsPassage") as LibWallsPassage
 	await stand_on(1, 0, 5.0)

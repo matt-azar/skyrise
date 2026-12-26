@@ -57,7 +57,7 @@ static func _rim(mold: PierWheelMold, x: float) -> void:
 		elif i in [33, 34]:
 			paint = IRON
 		mold.bar(at(x, RADIUS, a), at(x, RADIUS, b), 0.07, 0.1, paint)
-		mold.bar(at(x + out * 0.035, RADIUS + 0.045, a), at(x + out * 0.035, RADIUS + 0.045, b), 0.1, 0.014, CREAM)
+		mold.bar(at(x + out * 0.035, RADIUS + 0.047, a), at(x + out * 0.035, RADIUS + 0.047, b), 0.1, 0.014, CREAM)
 		var inner := 5.5
 		if i % 2 == 0:
 			mold.bar(at(x, inner, a), at(x, inner, TAU * (i + 2) / STEPS), 0.05, 0.05, TEAL)

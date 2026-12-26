@@ -68,7 +68,7 @@ func _book(i: int) -> Node3D:
 	var pieces: Array[Array] = [
 		[Ironwork.box(Vector3(size.x, 0.009, size.z), 0.003, skin), Vector3(0, 0.0045, 0)], [Ironwork.box(Vector3(size.x, 0.009, size.z), 0.003, skin), Vector3(0, size.y - 0.0045, 0)],
 		[Ironwork.box(Vector3(0.012, size.y, size.z), 0.005, skin), Vector3(-size.x / 2.0, size.y / 2.0, 0)], [Ironwork.box(Vector3(size.x - 0.014, size.y - 0.016, size.z - 0.016), 0.0, "#cdbd96 r0.95"), Vector3(0, size.y / 2.0, 0)],
-		[Ironwork.box(Vector3(size.x * 0.62, 0.0012, size.z * 0.68), 0.0, skin.replace("r0.6", "r0.42")), Vector3(0, size.y + 0.0002, 0)],
+		[Ironwork.box(Vector3(size.x * 0.62, 0.003, size.z * 0.68), 0.0, skin.replace("r0.6", "r0.42")), Vector3(0, size.y + 0.0003, 0)],
 		[Ironwork.box(Vector3(0.05, 0.003, 0.03), 0.0, brass), Vector3(0, size.y + 0.001, size.z / 2.0 - 0.02)]]
 	for band: float in [-0.34, -0.12, 0.12, 0.34]:
 		pieces.append([Ironwork.rod(Vector3(-size.x / 2.0 - 0.005, 0.004, band * size.z), Vector3(-size.x / 2.0 - 0.005, size.y - 0.004, band * size.z), 0.005, skin), Vector3.ZERO])
@@ -90,7 +90,7 @@ func _book(i: int) -> Node3D:
 	title.width = size.x * 0.56 / title.pixel_size
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD
 	title.modulate = Color("c9a55a")
-	title.transform = Transform3D(Basis(Vector3.RIGHT, -PI / 2.0), Vector3(0, size.y + 0.0016, -size.z * 0.1))
+	title.transform = Transform3D(Basis(Vector3.RIGHT, -PI / 2.0), Vector3(0, size.y + 0.0024, -size.z * 0.1))
 	title.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	title.visibility_range_end = 5.0
 	root.add_child(title)

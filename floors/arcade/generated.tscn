@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from b9fc6251154800721799c9b760ec0290 as b91733304b8524b0cc740daca89b04da
+; built from 81dd5c0323f9d2c6997186412e6a5786 as cce26bf599043dce84e80256ee3b6748
 
 [ext_resource type="Material" path="res://art/materials/arcade_carpet.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/arcade_ceiling.tres" id="ext_2"]
@@ -1931,16 +1931,16 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.4
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.45, 0, 13.25)
 
 [node name="HallNeonWest" parent="Props" unique_id=543553820 instance=ExtResource("ext_51")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.88, 2.75, 13)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.875, 2.75, 13)
 
 [node name="HallNeonEast" parent="Props" unique_id=542902598 instance=ExtResource("ext_50")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.88, 2.75, 13)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.875, 2.75, 13)
 
 [node name="HallNeonCore_1_1" parent="Props" unique_id=1881620930 instance=ExtResource("ext_50")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 2.75, 1.42)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 2.75, 1.425)
 
 [node name="HallNeonCore_2_1" parent="Props" unique_id=1881622019 instance=ExtResource("ext_50")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 2.75, 1.42)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 2.75, 1.425)
 
 [node name="CaveExplorer" parent="Props" unique_id=254285592 instance=ExtResource("ext_18")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.55, 0, 3.6)
@@ -1979,13 +1979,13 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.35, 0, 1.8499999)
 
 [node name="WestNeon_1_1" parent="Props" unique_id=1414285755 instance=ExtResource("ext_51")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.83, 2.75, 1)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.825, 2.75, 1)
 
 [node name="WestNeon_1_2" parent="Props" unique_id=1414285756 instance=ExtResource("ext_51")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.83, 2.75, 5)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.825, 2.75, 5)
 
 [node name="WestNeon_1_3" parent="Props" unique_id=1414285757 instance=ExtResource("ext_51")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.83, 2.75, 9)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.825, 2.75, 9)
 
 [node name="WestStools_1_1" parent="Props" unique_id=1878836175 instance=ExtResource("ext_31")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, 10.6)
@@ -2003,13 +2003,13 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 13.4
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 13.4, 0, 6.3)
 
 [node name="EastNeon_1_1" parent="Props" unique_id=1304224741 instance=ExtResource("ext_50")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.83, 2.75, 1)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.825, 2.75, 1)
 
 [node name="EastNeon_1_2" parent="Props" unique_id=1304224742 instance=ExtResource("ext_50")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.83, 2.75, 5)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.825, 2.75, 5)
 
 [node name="EastNeon_1_3" parent="Props" unique_id=1304224743 instance=ExtResource("ext_50")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.83, 2.75, 9)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.825, 2.75, 9)
 
 [node name="CoveredEast_1_1" parent="Props" unique_id=1722227421 instance=ExtResource("ext_35")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.35, 0, -1.5)

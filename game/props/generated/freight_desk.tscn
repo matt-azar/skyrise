@@ -1,5 +1,7 @@
 [gd_scene format=4]
-; built from 9bd50d0a40a38d9b439b02b83f9dcdc6 as 47a203578add5b8fb9f120ecd2deb4de
+; built from 45aba4eafeaf6c79fcf3704b461981fd as 0bd564cedc0d323bd15d2f1e7db95b33
+
+[ext_resource type="Script" path="res://game/props/basement/freight/desk.gd" id="ext_1"]
 
 [sub_resource type="StandardMaterial3D" id="paint_c09462f185"]
 resource_name = "#4c5a4c r0.4"
@@ -76,6 +78,7 @@ _surfaces = [{
 size = Vector3(1.5, 0.76, 0.76)
 
 [node name="FreightDesk" type="StaticBody3D" unique_id=1763251108]
+script = ExtResource("ext_1")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

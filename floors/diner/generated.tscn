@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 4a0b26e68edfea41cbdc4309ba6c1b8a as 487e6200d181f28cbba8098cd61824ef
+; built from 6a766a25c8f4ea74d6d47599cb3701bb as e05f49cb32005e273492c4e315469a41
 
 [ext_resource type="Material" path="res://art/materials/diner_asphalt.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/diner_ceiling.tres" id="ext_2"]
@@ -3213,7 +3213,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -15.
 slot = Vector3(0, 0.92, 0.225)
 
 [node name="CarsBinWest" parent="Props" unique_id=1830339373 instance=ExtResource("ext_22")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.7, 0, 1.9)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.6, 0, 1.9)
 slot = Vector3(0, 0.92, 0.225)
 
 [node name="CarsSpace3" parent="Props" unique_id=1834893232 instance=ExtResource("ext_23")]
@@ -3494,7 +3494,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 18.3
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.84, 2.35, 9.05)
 
 [node name="GrillStores" parent="Props" unique_id=659086242 instance=ExtResource("ext_72")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.95, 0, 1.5)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.8, 0, 2.1)
 
 [node name="GrillStaffTable" parent="Props" unique_id=179859518 instance=ExtResource("ext_70")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.6, 0, 12.2)
@@ -3710,7 +3710,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.795, 0, 13.865)
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.35, 0.746, -1)
 
 [node name="CounterDiningCaddy2" parent="Props" unique_id=2086580312 instance=ExtResource("ext_32")]
-transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 11.1, 0.746, -0.75)
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 10.5, 0.746, 0.95)
 
 [node name="CounterDiningCaddy3" parent="Props" unique_id=2086580313 instance=ExtResource("ext_32")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.35, 0.746, 1.35)
@@ -3917,7 +3917,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2, 3.19, -12.4)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.35, 0, -1)
 
 [node name="JukeDiningTable2" parent="Props" unique_id=1170302282 instance=ExtResource("ext_135")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.1, 0, -0.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, 0.95)
 
 [node name="JukeDiningTable3" parent="Props" unique_id=1170302283 instance=ExtResource("ext_135")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.35, 0, 1.35)
@@ -3932,13 +3932,13 @@ transform = Transform3D(-0.06975648, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, -0.06
 transform = Transform3D(-0.99939084, 0, 0.03489945, 0, 1, 0, -0.03489945, 0, -0.99939084, 6.3, 0, -0.3)
 
 [node name="JukeDiningChair4" parent="Props" unique_id=513263275 instance=ExtResource("ext_112")]
-transform = Transform3D(0.9961947, 0, -0.08715574, 0, 1, 0, 0.08715574, 0, 0.9961947, 11.1, 0, -1.45)
+transform = Transform3D(0.9961947, 0, -0.08715574, 0, 1, 0, 0.08715574, 0, 0.9961947, 10.5, 0, 0.25)
 
 [node name="JukeDiningChair5" parent="Props" unique_id=513263276 instance=ExtResource("ext_112")]
-transform = Transform3D(-0.9945219, 0, -0.104528435, 0, 1, 0, 0.104528435, 0, -0.9945219, 11.15, 0, -0.05)
+transform = Transform3D(-0.9945219, 0, -0.104528435, 0, 1, 0, 0.104528435, 0, -0.9945219, 10.55, 0, 1.65)
 
 [node name="JukeDiningChair6" parent="Props" unique_id=513263277 instance=ExtResource("ext_112")]
-transform = Transform3D(0.06975651, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975651, 10.4, 0, -0.8)
+transform = Transform3D(0.06975651, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975651, 9.8, 0, 0.9)
 
 [node name="JukeDiningChair7" parent="Props" unique_id=513263278 instance=ExtResource("ext_112")]
 transform = Transform3D(0.9986295, 0, -0.05233596, 0, 1, 0, 0.05233596, 0, 0.9986295, 6.3, 0, 0.65)

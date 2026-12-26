@@ -17,7 +17,7 @@ func _ready() -> void:
 	for y: float in [0.33, 2.87]:
 		made.box(Vector3(6.8, 0.07, 0.12), Vector3(0, y, 0.05), PlantKit.BRASS)
 	for x: float in [-3.35, 3.35]:
-		made.box(Vector3(0.1, 2.6, 0.12), Vector3(x, 1.6, 0.05), PlantKit.GREEN)
+		made.box(Vector3(0.104, 2.6, 0.124), Vector3(x, 1.6, 0.05), PlantKit.GREEN)
 	made.text("PRESSURE BY FLOOR", 0.16, Vector3(0, 2.7, 0.064), "#1a1814 r0.6", "deco")
 	for i: int in NAMES.size():
 		var at := Vector3((i % 6 - 2.5) * 1.04, 2.24 - i / 6 * 0.76, 0.06)

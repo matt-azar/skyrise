@@ -39,7 +39,7 @@ def iron_end(x, side, deep, high, iron):
     q += [tube([[o, 2.06, 0], [o, 2.06 + .33 * math.cos(a), .3 * math.sin(a)]], .009, PALE, face, 0, 0, sides=4) for a in [math.radians(d) for d in (-46, -23, 0, 23, 46)]]
     q += [tube([[o, 2.06 + .2 * math.cos(a), .2 * math.sin(a)] for a in [math.radians(-60 + 20 * i) for i in range(7)]], .009, PALE, face, 0, 0, sides=4)]
     # The brass frame. Its words come from the script.
-    q += [b(.006, .19, .3, x + side * .032, 1.5, 0, BRASS if iron == IRON else BRASS_L), b(.008, .16, .27, x + side * .033, 1.515, 0, CARD)]
+    q += [b(.006, .19, .3, x + side * .032, 1.5, 0, BRASS if iron == IRON else BRASS_L), b(.008, .16, .27, x + side * .0345, 1.515, 0, CARD)]
     return q
 
 

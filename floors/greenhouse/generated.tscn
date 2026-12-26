@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from a339c3c2ea968f28f581c0c85cc5dc49 as 73be599c34d0d2b795425ec2bc7ed796
+; built from f4ed7350d4d1ee1fa5dc40654a94f16c as 016bb5709854260889f02d79cb0c6634
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/greenhouse_brick.tres" id="ext_2"]
@@ -7456,13 +7456,13 @@ theme = "tropics"
 seed = 4
 
 [node name="PalmOne" parent="Props" unique_id=1261677748 instance=ExtResource("ext_71")]
-transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 7.1, 0.34, 8.4)
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 6.6, 0.34, 8.4)
 
 [node name="PalmTwo" parent="Props" unique_id=1261683500 instance=ExtResource("ext_71")]
-transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, 7.1, 0.34, 12.2)
+transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, 6.6, 0.34, 12.2)
 
 [node name="PalmTubTwo" parent="Props" unique_id=1294935767 instance=ExtResource("ext_72")]
-transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 7.3, 0, 14.3)
+transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 6.75, 0, 13.75)
 
 [node name="PotsUnderStairs" parent="Props" unique_id=585949762 instance=ExtResource("ext_81")]
 transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, -7.3, 0, 8.6)
@@ -7495,13 +7495,13 @@ chain = 0.5
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 1.75, 2)
 text = "Propagation"
 small = "Planting and watering"
-arrow = "right"
+arrow = "left"
 
 [node name="SignEast" parent="Props" unique_id=1386431590 instance=ExtResource("ext_97")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.9, 1.9, 2.2)
 text = "Fernery"
 small = "Desert house beyond"
-arrow = "left"
+arrow = "right"
 
 [node name="ArchWest" parent="Props" unique_id=1628907945 instance=ExtResource("ext_17")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 0, 4.6)
@@ -8476,15 +8476,15 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.9
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.9, 4, 12.2)
 
 [node name="CanopyPalm" parent="Props" unique_id=1286411804 instance=ExtResource("ext_72")]
-transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -7.3, 4, 14.3)
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -7.05, 4, 13.97)
 tall = 1.6
 
 [node name="CanopyPalmTwo" parent="Props" unique_id=900605366 instance=ExtResource("ext_72")]
-transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, 7.3, 4, 2.1)
+transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, 7.15, 4, 2.4)
 tall = 1.6
 
 [node name="CanopyPlant" parent="Props" unique_id=1649783697 instance=ExtResource("ext_74")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 4, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.15, 4, 2.2)
 kind = "tree_fern"
 seed = 5
 pot = "glazed"
@@ -8499,12 +8499,12 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8, 4
 [node name="CanopySignWest" parent="Props" unique_id=208922630 instance=ExtResource("ext_97")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 5.9, 2.75)
 text = "Orchids & Tea"
-arrow = "right"
+arrow = "left"
 
 [node name="CanopySignEast" parent="Props" unique_id=208271408 instance=ExtResource("ext_97")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.9, 5.9, 2.9)
 text = "Study Room"
-arrow = "left"
+arrow = "right"
 
 [node name="TeaBushes" parent="Props" unique_id=963562796 instance=ExtResource("ext_110")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.4, 4, -4.55)
@@ -8759,13 +8759,13 @@ theme = "tropics"
 seed = 21
 
 [node name="TeaPalm" parent="Props" unique_id=127572492 instance=ExtResource("ext_72")]
-transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -19.2, 4, 14)
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -17.9, 4, 13.65)
 
 [node name="TeaPalmTwo" parent="Props" unique_id=1842635686 instance=ExtResource("ext_72")]
-transform = Transform3D(0.9848077, 0, 0.17364818, 0, 1, 0, -0.17364818, 0, 0.9848077, -8.9, 4, -4.2)
+transform = Transform3D(0.9848077, 0, 0.17364818, 0, 1, 0, -0.17364818, 0, 0.9848077, -9.65, 4, -3.6)
 
 [node name="TeaPalmThree" parent="Props" unique_id=880002468 instance=ExtResource("ext_72")]
-transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, -19.2, 4, -0.9)
+transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, -18.95, 4, -0.9)
 tall = 1.6
 
 [node name="TeaFloor0" parent="Props" unique_id=1109295316 instance=ExtResource("ext_74")]
@@ -9045,12 +9045,12 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8, 8
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 9.9, 2.75)
 text = "Moon Garden"
 small = "Night switch inside"
-arrow = "right"
+arrow = "left"
 
 [node name="CrownSignEast" parent="Props" unique_id=860321615 instance=ExtResource("ext_97")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.9, 9.9, 2.5)
 text = "Seed Vault"
-arrow = "left"
+arrow = "right"
 
 [node name="MoonSwitch" parent="Props" unique_id=795918707 instance=ExtResource("ext_68")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.11, 8, 7)
@@ -9395,7 +9395,7 @@ seed = 5
 pot = "none"
 
 [node name="MoonFern5" parent="Props" unique_id=1569870753 instance=ExtResource("ext_74")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.2, 8, -4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.95, 8, -4)
 kind = "tree_fern"
 seed = 6
 pot = "none"
@@ -9464,7 +9464,7 @@ transform = Transform3D(-0.9396927, 0, 0.34202006, 0, 1, 0, -0.34202006, 0, -0.9
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.4, 8, 11)
 
 [node name="SeedPalm" parent="Props" unique_id=425792083 instance=ExtResource("ext_72")]
-transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 19.1, 8, -4.1)
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 18.55, 8, -2.7)
 
 [node name="SeedBedMid" parent="Props" unique_id=1435123470 instance=ExtResource("ext_24")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.6, 8, 4)
@@ -9480,7 +9480,7 @@ seed = 6
 pot = "brass"
 
 [node name="SeedFloorPlantTwo" parent="Props" unique_id=1961278852 instance=ExtResource("ext_74")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.1, 8, 14)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.95, 8, 14)
 kind = "banana"
 seed = 6
 pot = "glazed"
@@ -10462,7 +10462,7 @@ mesh = SubResource("box_52")
 [node name="Stairs" type="Node3D" parent="." unique_id=1535047448]
 
 [node name="UpWest" type="StaticBody3D" parent="Stairs" unique_id=2027466962]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.12, 0, 13.5)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.12, 0, 13.503)
 
 [node name="Steps" type="MeshInstance3D" parent="Stairs/UpWest" unique_id=1571046960]
 mesh = SubResource("box_53")
@@ -10479,7 +10479,7 @@ transform = Transform3D(0.8400228, -0.5425511, 0, 0.5425511, 0.8400228, 0, 0, 0,
 shape = SubResource("box_97")
 
 [node name="UpEast" type="StaticBody3D" parent="Stairs" unique_id=2026815740]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.12, 4, 13.5)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.12, 4, 13.503)
 
 [node name="Steps" type="MeshInstance3D" parent="Stairs/UpEast" unique_id=1123306970]
 mesh = SubResource("box_55")

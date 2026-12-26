@@ -60,7 +60,7 @@ func _ready() -> void:
 	add_to_group(GROUP)
 	var data: Dictionary = CasinoNeonLook.data().signs["old_sign"]
 	for tube_data: Dictionary in data.tubes:
-		_glass.add(CasinoNeonLook.line_of(tube_data.points), tube_data.z, Color(String(tube_data.gas)), int(tube_data.mask), 0.0, 0.035, 0.013, 0.17)
+		_glass.add(CasinoNeonLook.line_of(tube_data.points), tube_data.z, Color(String(tube_data.gas)), int(tube_data.mask), 0.0, 0.028, 0.013, 0.17)
 	_glass.build(self)
 	for row: Dictionary in data.bulbs:
 		var places := PackedVector3Array()

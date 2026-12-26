@@ -37,6 +37,8 @@ func _ready() -> void:
 		ball(0.0075, Vector3(0, 0, -0.004), "#d9b27a r0.5", stick)
 		_sticks.append(stick)
 	_rest()
+	# The bass drum's head. The baked one lies in the plane of its hoop, and the two would flicker.
+	cylinder(0.2725, 0.002, Vector3(0, 0.28, 0.2515), "#f1e7d0 r0.6").rotation.x = PI / 2.0
 	words("The", 0.075, Vector3(-0.1, 0.38, 0.284), Color("2aa39b"), "script").visibility_range_end = 12.0
 	words("Tailfins", 0.15, Vector3(0, 0.275, 0.284), Color("c4202b"), "script").visibility_range_end = 16.0
 	_station = station("Sit in", HINT, Vector3(1.3, 0.95, 1.0), Vector3(0, 0.5, -0.1), Vector3(0, 1.4, -0.92), Vector3(0.04, 0.6, 0.16))

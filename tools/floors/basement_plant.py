@@ -141,7 +141,7 @@ wells += [well("coal_west", [-44, -27, -34, -6], 0, 1, "plant_iron"), well("coal
           well("boilers_west", [-44, -6, -34, 34], 0, 1, "plant_iron"), well("boilers_north", [-32, -6, -20, 13], 0, 1, "plant_iron"), well("boilers_south", [-32, 15, -20, 34], 0, 1, "plant_iron"),
           well("generators", [-9, 15, 20, 34], 0, 1, "plant_enamel"), well("chillers", [-17.5, -27, -8, -8], 0, 1, "plant_iron"), well("unknown", [23, -30, 46, -8], 0, 1, "plant_iron")]
 step = lambda id, x, z, yaw, width=1.8: stairs(id, x, z, yaw, width, 4, 6.2, PLATE, rail="#1d4537 r0.32")
-flights += [step("up_gallery", -2.8, 16.2, 90), step("up_switches", 13.8, 32.6, -90), step("up_boilers", -25.8, 9.5, 90, 1.5), step("up_chillers", -11.3, -9.3, 90, 1.5), step("up_balcony", 29.2, -9.3, 90, 1.5)]
+flights += [step("up_gallery", -2.797, 16.2, 90), step("up_switches", 13.797, 32.6, -90), step("up_boilers", -25.797, 9.5, 90, 1.5), step("up_chillers", -11.297, -9.3, 90, 1.5), step("up_balcony", 29.197, -9.3, 90, 1.5)] # The last riser stands 3 mm in front of the well's edge.
 for id, a, c in [("coal_1", [-44, -27], [-34, -27]), ("coal_2", [-34, -27], [-34, -6]), ("coal_3", [-32, -27], [-32, -6]), ("coal_4", [-32, -27], [-20, -27]),
                  ("boil_1", [-34, -6], [-34, 34]), ("boil_2", [-32, -6], [-32, 8.7]), ("boil_3", [-32, 10.3], [-32, 13]), ("boil_4", [-32, 13], [-20, 13]), ("boil_5", [-32, 15], [-20, 15]), ("boil_6", [-32, 15], [-32, 34]),
                  ("gen_1", [-9, 15], [20, 15]), ("gen_2", [-9, 17.15], [-9, 34]), ("gen_3", [20, 15], [20, 31.65]),
@@ -232,7 +232,7 @@ props += [P("em_coal", "basement_emergency", -20.12, -14, -90, 2.6), P("em_coal_
 put("chiller_1", "chiller", -14.8, -18.6, sound_name="loop_plant_chiller", axle=[.1, 2.6, .7]), put("chiller_2", "chiller", -10.4, -18.6)
 put("pumps", "pump", -3.2, -25.4, rep=(3, 1, 4.9, 0), axle=[.1, .85, 0], axis="x", sound_name="loop_plant_drill", volume=-22), put("pumps_2", "pump", -3.2, -19.4, 180, rep=(3, 1, 4.9, 0), axle=[.1, .85, 0], axis="x"), put("pumps_3", "pump", -3.2, -13, rep=(3, 1, 4.9, 0), axle=[.1, .85, 0], axis="x")
 put("chill_tank", "tank", -6.2, -7.6), put("chill_tank_2", "tank", 9.8, -8.4)
-put("chill_pipes", "pipes", -6, -22.4, rep=(5, 1, 4, 0)), put("chill_pipes_2", "pipes", -6, -16, rep=(5, 1, 4, 0)), put("chill_pipes_3", "pipes", -6, -10, rep=(5, 1, 4, 0)), put("chill_wall_pipes", "pipes_wall", -17.8, -29.88, rep=(7, 1, 4, 0))
+put("chill_pipes", "pipes", -6, -21.2, rep=(5, 1, 4, 0)), put("chill_pipes_2", "pipes", -6, -15.4, rep=(5, 1, 4, 0)), put("chill_pipes_3", "pipes", -6, -10, rep=(5, 1, 4, 0)), put("chill_wall_pipes", "pipes_wall", -17.8, -29.88, rep=(7, 1, 4, 0))
 lamp("chill_lamps", -4.5, -27.6, 3.75, .65, 6.2, rep=(3, 4, 6.2, 5.6), c=COLD), lamp("chill_high", -12.6, -23.5, 9, 1.3, 11, rep=(1, 2, 0, 11), kind="lamp_long", c=COLD)
 lamp("chill_west", -18.8, -25, 3.75, .5, 5, rep=(1, 3, 0, 7), c=COLD)
 put("chill_poster", "poster", 5, -5.62, 180, 1.3, picture="cold"), put("chill_bench", "bench", 2, -6.1, 180), put("chill_can", "oil_can", -8.7, -5.62, 180, 1.1)
@@ -247,7 +247,7 @@ sign("sign_stores_unknown", 19.88, -17, -90, "ROOM 5-E", 2.6, under="STAIRS DOWN
 props += [P("em_stores", "basement_emergency", 16, -5.62, 180, 2.5), P("em_stores_2", "basement_emergency", 16, -29.88, 0, 2.5), P("torch_stores", "basement_torch", 19.88, -18.4, -90, 1.4)]
 
 # --- B5: workshop
-put("line_shaft", "line_shaft", 17, 3.0, y=3.05), put("lathe", "lathe", 13.4, 4.6), put("drill", "drill", 18, 4.6), put("grinder", "grinder", 21.6, 4.6)
+put("line_shaft", "line_shaft", 17, 2.95, y=3.05), put("lathe", "lathe", 13.4, 4.6), put("drill", "drill", 18, 4.6), put("grinder", "grinder", 21.6, 4.6)
 put("shop_bench", "workbench", 17.4, -4.95), put("shop_bench_2", "workbench", 24.9, 0, -90), put("tag_bench", "tag_bench", 20.6, -4.95), put("shop_tools", "toolboard", 17.4, -5.38, 0, 1.2), put("shop_tools_2", "toolboard", 25.88, 0, -90, 1.2)
 put("shop_shelves", "shelves", 25.55, 4.4, -90, rep=(1, 3, 0, 2.2)), put("shop_crate", "crate", 9.6, -4.4, 5), put("shop_drums", "drum", 11, -4.7), put("shop_can", "oil_can", 23.6, -5.38, 0, 1.1)
 put("shop_bench_3", "workbench", 10.9, 11.4, 180), put("shop_poster", "poster", 8.12, 8.2, 90, 1.3, picture="sleeves"), put("shop_stools", "chair", 20.6, -3.6, 170)
@@ -291,7 +291,7 @@ put("gallery_buckets", "fire_buckets", -10.4, 12.12, storey=1), put("gallery_pos
 put("lockers_1", "lockers", -19.62, -3.9, 90, storey=1, first=1), put("lockers_2", "lockers", -19.62, -1.4, 90, storey=1, first=7), put("lockers_3", "lockers", -15.2, -2.6, -90, storey=1, first=13), put("lockers_4", "lockers", -14.7, -2.6, 90, storey=1, first=19)
 put("shift_benches", "bench", -17.5, -2.6, 90, storey=1, rep=(1, 2, 0, 2.2)), put("shift_bench", "bench", -12.6, 0, 90, storey=1), put("punch_clock", "punch_clock", -8.13, 4.4, -90, 0, 1)
 put("shift_lamps_sink", "counter", -19.55, 6.4, 90, storey=1, look="counter"), put("shift_can", "oil_can", -18, 11.88, 180, 1.1, 1), put("shift_poster", "poster", -19.88, 9.6, 90, 1.3, 1, picture="sleeves"), put("shift_poster_2", "poster", -8.13, 9.6, -90, 1.3, 1, picture="eyes")
-put("shift_coats", "coats", -19.88, 2.4, 90, storey=1), put("shift_coats_2", "coats", -8.13, -2.4, -90, storey=1), put("shift_stove", "stove", -12.4, 5.2, 180, storey=1, look="stove"), put("shift_table", "table", -15.4, 5.4, 90, storey=1), put("shift_chairs", "chair", -16.4, 4.8, 90, storey=1, rep=(1, 2, 0, 1.1), vary=14), put("shift_chairs_2", "chair", -14.4, 5.4, -96, storey=1), put("shift_tap", "tap", -19.55, 6.9, 90, storey=1), put("lockers_5", "lockers", -10.22, -5.1, storey=1, first=7), put("shift_bench_2", "bench", -12.4, 7.4, 180, storey=1)
+put("shift_coats", "coats", -19.88, 2.4, 90, storey=1), put("shift_coats_2", "coats", -8.13, -2.4, -90, storey=1), put("shift_stove", "stove", -12.4, 5.2, 180, storey=1, look="stove"), put("shift_table", "table", -15.4, 5.4, 90, storey=1), put("shift_chairs", "chair", -16.4, 4.8, 90, storey=1, rep=(1, 2, 0, 1.1), vary=14), put("shift_chairs_2", "chair", -14.4, 5.4, -96, storey=1), put("shift_tap", "tap", -19.55, 6.9, 90, storey=1), put("lockers_5", "lockers", -10.22, -5.1, storey=1, first=31), put("shift_bench_2", "bench", -12.4, 7.4, 180, storey=1)
 lamp("shift_lamps", -17.4, -2.6, 3.4, .6, 5.6, 1, rep=(2, 3, 6, 5.2))
 paper("doc_notices", -13.4, 11.88, 180, "notices", 1.55, 1, True), paper("doc_roster", -12.4, 11.88, 180, "roster", 1.55, 1, True)
 sign("sign_shift_lift", -8.12, 7, -90, "ELEVATOR", 2.75, 1), sign("sign_shift_control", -16, 11.88, 180, "CONTROL  BOILERS", 2.6, 1, wide=2), sign("sign_shift_pipes", -12, -5.38, 0, "PIPE GALLERY", 2.4, 1)
@@ -332,7 +332,7 @@ lamp("chief_lamps", -2, -23.4, 3.2, .6, 6, 1, rep=(2, 1, 8, 0)), sconce("chief_s
 props += up(P("up_em_hoist", "basement_emergency", 4, -5.62, 180, 2.5), P("up_em_hoist_2", "basement_emergency", -4, -19.88, 0, 2.5), P("up_em_chief", "basement_emergency", 10, -20.12, 180, 2.4), P("up_torch_chief", "basement_torch", 3.2, -27.38, 0, 1.4))
 
 # --- B4: mess and bunks
-put("mess_table", "table", 12.6, .6, 90, storey=1), put("mess_things", "mess_things", 12.6, .9, 90, storey=1), put("mess_chairs_west", "chair", 11.7, -.1, 90, storey=1, rep=(1, 2, 0, 1.3), vary=12), put("mess_chairs_east", "chair", 13.5, -.1, -90, storey=1, rep=(1, 2, 0, 1.3), vary=12), put("cards", "cards", 12.6, -.15, 0, .765, 1)
+put("mess_table", "table", 12.6, .6, 90, storey=1), put("mess_things", "mess_things", 12.6, .9, 90, .006, 1), put("mess_chairs_west", "chair", 11.7, -.1, 90, storey=1, rep=(1, 2, 0, 1.3), vary=12), put("mess_chairs_east", "chair", 13.5, -.1, -90, storey=1, rep=(1, 2, 0, 1.3), vary=12), put("cards", "cards", 12.6, -.15, 0, .771, 1)
 put("mess_counter", "counter", 8.45, -2.4, 90, storey=1, look="counter"), put("coffee", "coffee", 8.45, -2.95, 90, .9, 1), put("icebox", "icebox", 8.45, -4.7, 90, storey=1, look="icebox"), put("mess_bench", "bench", 15.5, 8.6, -90, storey=1), put("mess_poster", "poster", 15.88, 6.2, -90, 1.3, 1, picture="coffee"), paper("doc_menu", 8.12, .5, 90, "menu", 1.5, 1, True)
 put("mess_tap", "tap", 8.45, -2.9 + 1.0, 90, storey=1), put("mess_table_2", "table", 11.6, 9.4, storey=1), put("mess_benches", "bench", 11.6, 8.5, storey=1, rep=(1, 2, 0, 1.8)), put("mess_stove", "stove", 15.2, -3.4, -90, storey=1, look="stove"), put("mess_shelves", "shelves", 15.62, .1, -90, storey=1)
 lamp("mess_lamps", 12.4, .6, 3.2, .7, 6, 1, rep=(1, 2, 0, 7.4)), sign("sign_mess_lift", 8.12, 7, 90, "ELEVATOR", 2.75, 1), sign("sign_mess_gallery", 12, 11.88, 180, "SWITCHBOARD", 2.6, 1), sign("sign_mess_cross", 13.5, -5.38, 0, "HOISTS  TUNNEL", 2.5, 1, wide=1.8)

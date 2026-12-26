@@ -1,5 +1,7 @@
 [gd_scene format=4]
-; built from 14ae5249142b5d06fc46dbfacb02ce2b as 1bc1b74e55582f8391a2967fc5e05567
+; built from 6d3eeddcebada9aeadfbe8d038f3cdc7 as c95daf7b7ea61b09a0c9cd08bdbc7b6a
+
+[ext_resource type="Script" path="res://game/props/basement/freight/urn_table.gd" id="ext_1"]
 
 [sub_resource type="StandardMaterial3D" id="paint_6907b8e59d"]
 resource_name = "#6b4727 r0.55"
@@ -75,6 +77,7 @@ _surfaces = [{
 size = Vector3(1.5, 0.9, 0.55)
 
 [node name="FreightUrnTable" type="StaticBody3D" unique_id=1023631258]
+script = ExtResource("ext_1")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

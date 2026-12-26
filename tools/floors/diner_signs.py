@@ -154,10 +154,12 @@ poster("block_west", -15.6, 1.5, 12.5, -90, "paste", "gun_crazy hiker montana zo
 # ---- The edge of the world: a fence, with brush, poles and what stands behind it.
 def fence(count, seed):
     """A panel of planks along x, facing +z, that nobody has painted since the war."""
-    luck, boxes, long = random.Random(seed), [], count * .2
+    luck, boxes, long, last = random.Random(seed), [], count * .2, 1.0
     for i in range(count):
         mat = luck.choice([BOARDS] * 5 + [PAINT_OLD, PAINT_GREEN, PAINT_PALE])
-        boxes.append(b(.192, 1.74 + luck.uniform(-.06, .08), .024, -long / 2 + .1 + i * .2, 0, luck.uniform(0, .008), mat, turn=[0, 0, round(luck.uniform(-.6, .6), 2)]))
+        tall, out = 1.74 + luck.uniform(-.06, .08), luck.uniform(0, .008)
+        last = out + .002 if abs(out - last) < .0012 else out # Two leaning planks in one plane would flicker.
+        boxes.append(b(.192, tall, .024, -long / 2 + .1 + i * .2, 0, last, mat, turn=[0, 0, round(luck.uniform(-.6, .6), 2)]))
     boxes += [b(long, .09, .03, 0, y, .025, BOARDS) for y in (.35, 1.35)] + [hit(long, 1.8, .06, 0, 0, .02)]
     return prop(boxes, merge=True)
 for name, count, seed in (("a", 25, 1), ("b", 25, 5), ("c", 22, 9), ("d", 10, 4)): kinds["diner_signs_fence_" + name] = fence(count, seed)

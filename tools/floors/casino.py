@@ -73,8 +73,8 @@ def storey(n):
     if n:
         rails.append(rail(name("stair_edge"), [t[2] + 0.05, t[1]], [t[2] + 0.05, t[3]], BRASS))
     if n == 3:
-        rails += [rail(name("stair_end"), [t[0], t[3] + 0.05], [t[2] + 0.05, t[3] + 0.05], BRASS), rail(name("balcony_front"), [-19.85, 4.05], [-8.1, 4.05], BRASS)]
-    flights = [] if n == 3 else [stairs(name("stairs"), 9.1, t[3], 0, 1.7, 4.0, 6.2, TERRAZZO, rail=BRASS)]
+        rails += [rail(name("stair_end"), [t[0], t[3] + 0.05], [t[2] + 0.05, t[3] + 0.05], BRASS), rail(name("balcony_front"), [-19.85, 4.05], [-8.095, 4.05], BRASS)]
+    flights = [] if n == 3 else [stairs(name("stairs"), 9.1, t[3] + 0.003, 0, 1.7, 4.0, 6.2, TERRAZZO, rail=BRASS)]
     y = tall - 0.3
     lights = [
         Lt(name("arrival"), -3.2, 2.7, y, (0.2, 0.2), 1.1, 6, WARM, panel=False, rep=(2, 1, 6.4, 0)),

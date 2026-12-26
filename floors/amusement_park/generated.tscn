@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from abec3b25b140ec6c3dba116639880de9 as f7ebe49f8a4600e5052f33040bca1c32
+; built from 665a0af5556e49b34f87e3890f8d8813 as 6471cdcb04290485ba398d68812683ec
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/metal_dark.tres" id="ext_2"]
@@ -10571,7 +10571,7 @@ text = "pier_bumpers/place"
 standing = true
 
 [node name="BumpersShelf" parent="Props" unique_id=1711332216 instance=ExtResource("ext_30")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 13.85, -5.08)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 13.85, -5.1)
 
 [node name="BumpersCake" parent="Props" unique_id=1222630842 instance=ExtResource("ext_17")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.5, 12, -11.4)
@@ -10587,7 +10587,7 @@ board = "pier_wall_teal"
 bulbs = false
 
 [node name="BumpersTeaNote" parent="Props" unique_id=793230486 instance=ExtResource("ext_13")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.9, 13.5, -12.75)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.89, 13.5, -12.75)
 text = "pier_bumpers/cups"
 standing = true
 
@@ -10613,7 +10613,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0, 4)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.63, 0, 4)
 
 [node name="CarouselFenceEnd" parent="Props" unique_id=1829273022 instance=ExtResource("ext_36")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.36, 0, 4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.362, 0, 4.002)
 
 [node name="CarouselFenceWest" parent="Props" unique_id=237105258 instance=ExtResource("ext_41")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.5, 0, 9)
@@ -10622,7 +10622,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.5
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.5, 0, 8.5)
 
 [node name="CarouselFenceSouth" parent="Props" unique_id=1377640538 instance=ExtResource("ext_40")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.002, 0, 13.002)
 
 [node name="CarouselLever" parent="Props" unique_id=1877805156 instance=ExtResource("ext_48")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.35, 0, 4.2)
@@ -10687,7 +10687,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.125, 0, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.125, 0, 0)
 
 [node name="CoasterFenceSouth" parent="Props" unique_id=466991149 instance=ExtResource("ext_52")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.125, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.123, 0, 0.002)
 
 [node name="CoasterPlatform" parent="Props" unique_id=1179569886 instance=ExtResource("ext_56")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.125, 0, 0)

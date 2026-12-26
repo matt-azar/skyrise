@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 4a3ccd96c42b1b291077d5c9fb12be2f as ae479b4b3bd97fa6c34d9da4f35df175
+; built from 02d26b95cdf24467f845b3bf8d27a751 as 57158052a4579ad570a9af2ea88a780f
 
 [ext_resource type="Material" path="res://art/materials/basement_brick.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/basement_concrete.tres" id="ext_2"]
@@ -5623,7 +5623,7 @@ tuned = 3
 glove = "A trip sheet. The last fare is at 11:40 p.m., around the block."
 
 [node name="RosePickup" parent="Props" unique_id=937461933 instance=ExtResource("ext_35")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 0, -27.325)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 0, -26.975)
 model = "pickup"
 paint = "8a4a5a"
 dust = 0.5
@@ -5648,7 +5648,7 @@ key = "board"
 glove = "The manual, in four languages."
 
 [node name="WarmOne" parent="Props" unique_id=1719134465 instance=ExtResource("ext_35")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6, 0, -15.83)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6, 0, -16.18)
 model = "fins"
 paint = "2c5a58"
 dust = 0.95
@@ -5660,7 +5660,7 @@ glove = "A book of matches and a pencil."
 warm = true
 
 [node name="RestlessWagon" parent="Props" unique_id=917243513 instance=ExtResource("ext_35")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.4, 4, 0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.4, 4, -0.25)
 model = "wagon"
 paint = "6b7a4a"
 second = "7a4a26"
@@ -5672,7 +5672,7 @@ tuned = 1
 glove = "A spare fan belt."
 
 [node name="SleeperVan" parent="Props" unique_id=1027650141 instance=ExtResource("ext_35")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.4, 0, -27.475)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.4, 0, -27.125)
 model = "van"
 paint = "b0562a"
 second = "d9c9a0"
@@ -5682,7 +5682,7 @@ plate = "VAN-1969"
 glove = "Incense, and a list of cities. Some are crossed out."
 
 [node name="BoothCar" parent="Props" unique_id=55186778 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 21, 0, -27.04)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 21, 0, -26.69)
 paint = "4f3a2a"
 second = "2a2320"
 plate = "8R-404"
@@ -5691,7 +5691,7 @@ battery = "weak"
 glove = "Eleven parking tickets, all from this garage."
 
 [node name="Car201" parent="Props" unique_id=635902289 instance=ExtResource("ext_35")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.9801, 4, -27.4229)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.9801, 4, -27.0729)
 model = "coupe"
 paint = "a8763a"
 second = "2a2320"
@@ -5701,7 +5701,7 @@ plate = "4PE-653"
 tuned = 4
 
 [node name="Car203" parent="Props" unique_id=635902291 instance=ExtResource("ext_35")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.3563, 4, -27.0858)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.3563, 4, -26.7358)
 model = "wagon"
 paint = "8f8a7c"
 second = "d9c9a0"
@@ -5712,7 +5712,7 @@ battery = "dead"
 tuned = 4
 
 [node name="Car204" parent="Props" unique_id=635902292 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -40.6083, 4, -27.3527)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -40.6083, 4, -27.0027)
 model = "pickup"
 paint = "3a2a22"
 second = "2a2320"
@@ -5723,7 +5723,7 @@ battery = "weak"
 tuned = 3
 
 [node name="Car207" parent="Props" unique_id=635902295 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -32.3024, 4, -27.137)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -32.3024, 4, -26.787)
 model = "fins"
 paint = "27435a"
 second = "2a2320"
@@ -5734,7 +5734,7 @@ battery = "weak"
 tuned = 2
 
 [node name="Car210" parent="Props" unique_id=635902321 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -23.7808, 4, -27.032)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -23.7808, 4, -26.682)
 model = "wagon"
 paint = "b0562a"
 second = "7a4a26"
@@ -5745,7 +5745,7 @@ battery = "dead"
 tuned = 2
 
 [node name="Car211" parent="Props" unique_id=635902322 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -21.0367, 4, -27.3539)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -21.0367, 4, -27.0039)
 model = "pickup"
 paint = "78909a"
 rust = 0.15
@@ -5754,7 +5754,7 @@ battery = "dead"
 tuned = 3
 
 [node name="Car214" parent="Props" unique_id=635902325 instance=ExtResource("ext_35")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6236, 4, -27.1126)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6236, 4, -26.7626)
 paint = "9aa7a8"
 second = "d9c9a0"
 dust = 0.63
@@ -5764,7 +5764,7 @@ tuned = 1
 glove = "A flashlight without batteries."
 
 [node name="Car217" parent="Props" unique_id=635902328 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -4.264, 4, -27.0522)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -4.264, 4, -26.7022)
 model = "fins"
 paint = "b0562a"
 second = "d9c9a0"
@@ -5784,7 +5784,7 @@ rust = 0.23
 plate = "5XN-163"
 
 [node name="Car221" parent="Props" unique_id=635902355 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 6.9064, 4, -27.5195)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 6.9064, 4, -27.1695)
 model = "coupe"
 paint = "4f3a2a"
 second = "2a2320"
@@ -5795,7 +5795,7 @@ tuned = 4
 glove = "A pair of driving gloves."
 
 [node name="Car224" parent="Props" unique_id=635902358 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 15.3405, 4, -27.3522)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 15.3405, 4, -27.0022)
 model = "pickup"
 paint = "c9b98c"
 dust = 0.69
@@ -5805,7 +5805,7 @@ tuned = 1
 glove = "A note: 'Back in five minutes.'"
 
 [node name="Car226" parent="Props" unique_id=635902360 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 21.0577, 4, -27.0016)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 21.0577, 4, -26.6516)
 paint = "6e2230"
 dust = 0.43
 rust = 0.48
@@ -5813,7 +5813,7 @@ plate = "4EZ-656"
 tuned = 4
 
 [node name="Car229" parent="Props" unique_id=635902363 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 29.4872, 4, -27.1478)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 29.4872, 4, -26.7978)
 model = "wagon"
 paint = "86311f"
 second = "2a2320"
@@ -5823,7 +5823,7 @@ plate = "6TL-751"
 tuned = 4
 
 [node name="Car233" parent="Props" unique_id=635902390 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 40.6764, 4, -27.4947)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 40.6764, 4, -27.1447)
 model = "coupe"
 paint = "6e2230"
 second = "7a4a26"
@@ -5833,7 +5833,7 @@ plate = "2JS-365"
 tuned = 4
 
 [node name="Car235" parent="Props" unique_id=635902392 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 46.3049, 4, -27.009)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 46.3049, 4, -26.659)
 model = "wagon"
 paint = "86311f"
 dust = 0.44
@@ -5843,7 +5843,7 @@ tuned = 3
 glove = "Eleven parking tickets, all from this garage."
 
 [node name="Car238" parent="Props" unique_id=635902395 instance=ExtResource("ext_35")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.0997, 4, -15.748)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.0997, 4, -16.098)
 model = "fins"
 paint = "8f8a7c"
 second = "7a4a26"
@@ -5854,7 +5854,7 @@ battery = "dead"
 tuned = 3
 
 [node name="Car241" parent="Props" unique_id=635902421 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -12.6996, 4, -15.7014)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -12.6996, 4, -16.0514)
 model = "wagon"
 paint = "6b7a4a"
 second = "2a2320"
@@ -5865,7 +5865,7 @@ battery = "dead"
 tuned = 2
 
 [node name="Car244" parent="Props" unique_id=635902424 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 12.5114, 4, -15.7658)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 12.5114, 4, -16.1158)
 paint = "c9b98c"
 second = "2a2320"
 dust = 0.52
@@ -5886,7 +5886,7 @@ tuned = 4
 glove = "A postcard of the lobby."
 
 [node name="Car251" parent="Props" unique_id=635902454 instance=ExtResource("ext_35")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.1944, 4, -10.152)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.1944, 4, -9.802)
 paint = "5a7a78"
 dust = 0.66
 rust = 0.12
@@ -5895,7 +5895,7 @@ tuned = 4
 glove = "Sunglasses."
 
 [node name="Car254" parent="Props" unique_id=635902457 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -9.7956, 4, -10.4831)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -9.7956, 4, -10.1331)
 model = "coupe"
 paint = "c9b98c"
 dust = 0.45
@@ -5904,7 +5904,7 @@ plate = "8DT-563"
 glove = "Napkins from the food court."
 
 [node name="Car258" parent="Props" unique_id=635902461 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 18.3136, 4, -10.4851)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 18.3136, 4, -10.1351)
 model = "pickup"
 paint = "b0562a"
 second = "7a4a26"
@@ -5915,7 +5915,7 @@ tuned = 4
 glove = "Two ticket stubs from The Halcyon."
 
 [node name="Car261" parent="Props" unique_id=635902487 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -23.8871, 4, 0.4284)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -23.8871, 4, 0.0784)
 model = "coupe"
 paint = "7d3b22"
 second = "2a2320"
@@ -5926,7 +5926,7 @@ battery = "weak"
 tuned = 1
 
 [node name="Car268" parent="Props" unique_id=635902494 instance=ExtResource("ext_35")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.8878, 4, 6.1905)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.8878, 4, 6.5405)
 model = "wagon"
 paint = "4a5a3a"
 second = "7a4a26"
@@ -5937,7 +5937,7 @@ battery = "dead"
 tuned = 2
 
 [node name="Car271" parent="Props" unique_id=635902520 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -12.6436, 4, 5.7789)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -12.6436, 4, 6.1289)
 model = "pickup"
 paint = "d9d4c4"
 second = "7a4a26"
@@ -5947,7 +5947,7 @@ plate = "4TW-402"
 glove = "A folded map of Manhattan."
 
 [node name="Car274" parent="Props" unique_id=635902523 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 20.9051, 4, 0.3479)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 20.9051, 4, -0.0021)
 model = "coupe"
 paint = "5a7a78"
 second = "d9c9a0"
@@ -5957,7 +5957,7 @@ plate = "8YJ-515"
 tuned = 4
 
 [node name="Car277" parent="Props" unique_id=635902526 instance=ExtResource("ext_35")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.0481, 4, 5.6365)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.0481, 4, 5.9865)
 model = "van"
 paint = "5a7a78"
 second = "7a4a26"
@@ -5976,7 +5976,7 @@ rust = 0.17
 plate = "3BT-826"
 
 [node name="Car284" parent="Props" unique_id=635902556 instance=ExtResource("ext_35")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -52.5165, 4, -6.9743)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -52.1665, 4, -6.5543)
 model = "coupe"
 paint = "6e2230"
 second = "2a2320"
@@ -5987,7 +5987,7 @@ tuned = 2
 glove = "A cassette without a label."
 
 [node name="Car288" parent="Props" unique_id=635902560 instance=ExtResource("ext_35")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 52.0959, 4, -21.0621)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 51.7459, 4, -21.0621)
 paint = "1f2426"
 second = "2a2320"
 dust = 0.72
@@ -5998,7 +5998,7 @@ tuned = 4
 glove = "Handwritten directions to a house in Yonkers."
 
 [node name="Car291" parent="Props" unique_id=635902586 instance=ExtResource("ext_35")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 52.2789, 4, -12.6541)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 51.9289, 4, -12.6541)
 model = "pickup"
 paint = "8f8a7c"
 second = "2a2320"
@@ -6009,7 +6009,7 @@ battery = "weak"
 tuned = 3
 
 [node name="Car294" parent="Props" unique_id=635902589 instance=ExtResource("ext_35")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 52.4797, 4, -4.1988)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 52.1297, 4, -4.1988)
 model = "coupe"
 paint = "d2c8b0"
 second = "2a2320"
@@ -6020,7 +6020,7 @@ tuned = 2
 glove = "The registration, expired in 1978."
 
 [node name="Car298" parent="Props" unique_id=635902593 instance=ExtResource("ext_35")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.2866, 4, 18.5489)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.2866, 4, 18.1989)
 model = "wagon"
 paint = "d2c8b0"
 second = "2a2320"
@@ -6030,7 +6030,7 @@ plate = "5CS-385"
 tuned = 1
 
 [node name="Car300" parent="Props" unique_id=635903377 instance=ExtResource("ext_35")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.8982, 4, 18.9038)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.8982, 4, 18.5538)
 model = "van"
 paint = "4f3a2a"
 dust = 0.51
@@ -6039,7 +6039,7 @@ plate = "7HC-699"
 tuned = 4
 
 [node name="Car303" parent="Props" unique_id=635903380 instance=ExtResource("ext_35")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.347, 4, 18.5568)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.347, 4, 18.2068)
 model = "wagon"
 paint = "78909a"
 second = "2a2320"
@@ -6049,7 +6049,7 @@ plate = "6XP-851"
 tuned = 4
 
 [node name="Car307" parent="Props" unique_id=635903384 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 12.6751, 4, 19.0123)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 12.6751, 4, 18.6623)
 model = "van"
 paint = "3a2a22"
 dust = 0.36
@@ -6059,7 +6059,7 @@ battery = "dead"
 tuned = 4
 
 [node name="Car310" parent="Props" unique_id=635903410 instance=ExtResource("ext_35")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.0303, 4, 18.5379)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.0303, 4, 18.1879)
 paint = "6b7a4a"
 second = "7a4a26"
 dust = 0.67
@@ -6068,7 +6068,7 @@ plate = "6UC-775"
 tuned = 3
 
 [node name="Car313" parent="Props" unique_id=635903413 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 29.4831, 4, 18.6513)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 29.4831, 4, 18.3013)
 model = "wagon"
 paint = "3a2a22"
 second = "7a4a26"
@@ -6077,7 +6077,7 @@ plate = "5YK-885"
 tuned = 4
 
 [node name="Car317" parent="Props" unique_id=635903417 instance=ExtResource("ext_35")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.6846, 4, 24.2086)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.6846, 4, 24.5586)
 model = "coupe"
 paint = "d2c8b0"
 second = "2a2320"
@@ -6088,7 +6088,7 @@ tuned = 3
 glove = "A ring of keys."
 
 [node name="Car320" parent="Props" unique_id=635903443 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -18.2515, 4, 24.5534)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -18.2515, 4, 24.9034)
 model = "wagon"
 paint = "d9d4c4"
 second = "2a2320"
@@ -6098,7 +6098,7 @@ plate = "5AK-569"
 tuned = 4
 
 [node name="Car326" parent="Props" unique_id=635903449 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 15.3728, 4, 24.3611)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 15.3728, 4, 24.7111)
 model = "pickup"
 paint = "7d3b22"
 dust = 0.41
@@ -6107,7 +6107,7 @@ plate = "4EW-939"
 battery = "weak"
 
 [node name="Car330" parent="Props" unique_id=635903476 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 26.6954, 4, 24.435)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 26.6954, 4, 24.785)
 model = "fins"
 paint = "6b7a4a"
 second = "7a4a26"
@@ -6119,7 +6119,7 @@ tuned = 2
 glove = "Fuses, a comb and a dime from 1981."
 
 [node name="Car334" parent="Props" unique_id=635903480 instance=ExtResource("ext_35")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.3196, 4, 35.1078)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.3196, 4, 34.7578)
 paint = "c9b98c"
 second = "2a2320"
 dust = 0.64
@@ -6140,7 +6140,7 @@ tuned = 4
 glove = "A pair of wool gloves."
 
 [node name="Car347" parent="Props" unique_id=635903516 instance=ExtResource("ext_35")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.7696, 4, 35.1469)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.7696, 4, 34.7969)
 model = "fins"
 paint = "4a5a3a"
 second = "2a2320"
@@ -6151,7 +6151,7 @@ tuned = 2
 glove = "A bus schedule."
 
 [node name="Car350" parent="Props" unique_id=635903542 instance=ExtResource("ext_35")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.3024, 4, 35.3194)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.3024, 4, 34.9694)
 model = "pickup"
 paint = "27435a"
 second = "d9c9a0"
@@ -6162,7 +6162,7 @@ tuned = 2
 glove = "A tape measure."
 
 [node name="Car353" parent="Props" unique_id=635903545 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 40.5746, 4, 35.0323)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 40.5746, 4, 34.6823)
 model = "wagon"
 paint = "8f8a7c"
 second = "7a4a26"
@@ -6172,7 +6172,7 @@ plate = "4RP-242"
 tuned = 1
 
 [node name="Car2" parent="Props" unique_id=103126768 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -46.1866, 0, -27.0663)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -46.1866, 0, -26.7163)
 paint = "4f3a2a"
 second = "2a2320"
 dust = 0.9
@@ -6182,7 +6182,7 @@ tuned = 3
 glove = "A list: milk, bread, move the car."
 
 [node name="Car4" parent="Props" unique_id=103126770 instance=ExtResource("ext_35")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.7051, 0, -27.0065)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.7051, 0, -26.6565)
 model = "wagon"
 paint = "35506b"
 second = "2a2320"
@@ -6196,7 +6196,7 @@ tuned = 2
 glove = "A library book, due in 1974."
 
 [node name="Car15" parent="Props" unique_id=1255699716 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -9.818, 0, -26.9792)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -9.818, 0, -26.6292)
 paint = "4f3a2a"
 second = "7a4a26"
 rust = 0.23
@@ -6204,7 +6204,7 @@ plate = "8TR-559"
 glove = "A tide table for the North River."
 
 [node name="Car16" parent="Props" unique_id=1255699717 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -6.9946, 0, -27.0117)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -6.9946, 0, -26.6617)
 model = "wagon"
 paint = "c08a2e"
 dust = 0.77
@@ -6214,7 +6214,7 @@ tuned = 2
 glove = "An unopened tin of car wax."
 
 [node name="Car17" parent="Props" unique_id=1255699718 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -4.1932, 0, -26.9872)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -4.1932, 0, -26.6372)
 paint = "c9b98c"
 dust = 0.67
 rust = 0.47
@@ -6234,7 +6234,7 @@ battery = "weak"
 glove = "The owner's manual."
 
 [node name="Car28" parent="Props" unique_id=1255699752 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 26.5266, 0, -27.0106)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 26.5266, 0, -26.6606)
 paint = "7d3b22"
 second = "d9c9a0"
 dust = 0.64
@@ -6246,7 +6246,7 @@ battery = "weak"
 tuned = 3
 
 [node name="Car35" parent="Props" unique_id=1255699782 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 46.2438, 0, -27.2656)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 46.2438, 0, -26.9156)
 model = "pickup"
 paint = "6e2230"
 dust = 0.63
@@ -6257,7 +6257,7 @@ key = "board"
 tuned = 2
 
 [node name="Car38" parent="Props" unique_id=1255699785 instance=ExtResource("ext_35")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.0938, 0, -15.808)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.0938, 0, -16.158)
 model = "fins"
 paint = "3a2a22"
 second = "7a4a26"
@@ -6277,7 +6277,7 @@ battery = "weak"
 tuned = 1
 
 [node name="Car47" parent="Props" unique_id=1255699817 instance=ExtResource("ext_35")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.0366, 0, -15.4665)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.0366, 0, -15.8165)
 model = "coupe"
 paint = "d2c8b0"
 second = "7a4a26"
@@ -6287,7 +6287,7 @@ plate = "5FD-102"
 tuned = 2
 
 [node name="Car50" parent="Props" unique_id=1255699843 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -21.0356, 0, -10.2153)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -21.0356, 0, -9.8653)
 paint = "8f8a7c"
 second = "7a4a26"
 dust = 0.69
@@ -6297,7 +6297,7 @@ battery = "dead"
 tuned = 1
 
 [node name="Car53" parent="Props" unique_id=1255699846 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -12.59, 0, -10.4603)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -12.59, 0, -10.1103)
 model = "pickup"
 paint = "1f2426"
 dust = 0.8
@@ -6306,7 +6306,7 @@ plate = "7NB-484"
 tuned = 3
 
 [node name="Car57" parent="Props" unique_id=1255699850 instance=ExtResource("ext_35")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4728, 0, -10.201)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4728, 0, -9.851)
 paint = "7d3b22"
 second = "d9c9a0"
 dust = 0.7
@@ -6315,7 +6315,7 @@ battery = "weak"
 tuned = 2
 
 [node name="Car63" parent="Props" unique_id=1255699879 instance=ExtResource("ext_35")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.3191, 0, 0.1833)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.3191, 0, -0.1667)
 model = "wagon"
 paint = "7d3b22"
 dust = 0.88
@@ -6325,7 +6325,7 @@ battery = "weak"
 tuned = 3
 
 [node name="Car66" parent="Props" unique_id=1255699882 instance=ExtResource("ext_35")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8882, 0, 0.3767)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8882, 0, 0.0267)
 model = "van"
 paint = "d2c8b0"
 second = "2a2320"
@@ -6334,7 +6334,7 @@ plate = "4RM-902"
 tuned = 4
 
 [node name="Car69" parent="Props" unique_id=1255699885 instance=ExtResource("ext_35")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.226, 0, 5.7416)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.226, 0, 6.0916)
 model = "coupe"
 paint = "a8763a"
 second = "7a4a26"
@@ -6343,7 +6343,7 @@ plate = "5DC-371"
 tuned = 1
 
 [node name="Car72" parent="Props" unique_id=1255699911 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -9.8189, 0, 6.2544)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -9.8189, 0, 6.6044)
 paint = "5a7a78"
 second = "2a2320"
 dust = 0.6
@@ -6352,7 +6352,7 @@ plate = "7HU-967"
 tuned = 2
 
 [node name="Car74" parent="Props" unique_id=1255699913 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 20.9471, 0, 0.0508)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 20.9471, 0, -0.2992)
 model = "wagon"
 paint = "b0562a"
 second = "2a2320"
@@ -6362,7 +6362,7 @@ plate = "3EK-692"
 tuned = 2
 
 [node name="Car78" parent="Props" unique_id=1255699917 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 23.7751, 0, 6.1615)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 23.7751, 0, 6.5115)
 paint = "3a2a22"
 dust = 0.81
 rust = 0.5
@@ -6370,7 +6370,7 @@ plate = "2AS-938"
 tuned = 3
 
 [node name="Car80" parent="Props" unique_id=1255699942 instance=ExtResource("ext_35")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -52.4353, 0, -18.2762)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -52.0853, 0, -15.4762)
 model = "pickup"
 paint = "8f8a7c"
 second = "2a2320"
@@ -6380,7 +6380,7 @@ plate = "8FR-717"
 battery = "weak"
 
 [node name="Car83" parent="Props" unique_id=1255699945 instance=ExtResource("ext_35")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -52.007, 0, -9.8301)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -51.657, 0, -9.8301)
 paint = "a8763a"
 second = "d9c9a0"
 dust = 0.69
@@ -6388,7 +6388,7 @@ rust = 0.07
 plate = "4BW-849"
 
 [node name="Car87" parent="Props" unique_id=1255699949 instance=ExtResource("ext_35")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -52.1218, 0, 1.4242)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -51.7718, 0, 1.4242)
 model = "wagon"
 paint = "7d3b22"
 second = "2a2320"
@@ -6399,7 +6399,7 @@ battery = "dead"
 tuned = 4
 
 [node name="Car91" parent="Props" unique_id=1255699976 instance=ExtResource("ext_35")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 52.0734, 0, -12.6673)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 51.7234, 0, -12.6673)
 paint = "b0562a"
 second = "7a4a26"
 dust = 0.95
@@ -6409,7 +6409,7 @@ battery = "weak"
 tuned = 3
 
 [node name="Car93" parent="Props" unique_id=1255699978 instance=ExtResource("ext_35")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 52.2094, 0, -6.9396)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 51.8594, 0, -6.5196)
 model = "pickup"
 paint = "8f8a7c"
 second = "7a4a26"
@@ -6418,7 +6418,7 @@ rust = 0.14
 plate = "2PF-533"
 
 [node name="Car98" parent="Props" unique_id=1255699983 instance=ExtResource("ext_35")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.7813, 0, 18.8546)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.7813, 0, 18.5046)
 model = "wagon"
 paint = "35506b"
 dust = 0.57
@@ -6428,7 +6428,7 @@ battery = "weak"
 tuned = 4
 
 [node name="Car101" parent="Props" unique_id=635901200 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.485, 0, 19.1442)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.485, 0, 18.7942)
 model = "coupe"
 paint = "7d3b22"
 dust = 0.7
@@ -6437,7 +6437,7 @@ plate = "8GK-229"
 tuned = 3
 
 [node name="Car108" parent="Props" unique_id=635901207 instance=ExtResource("ext_35")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 51.9928, 0, 14.7776)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 51.6428, 0, 14.7776)
 model = "wagon"
 paint = "78909a"
 second = "2a2320"
@@ -6447,7 +6447,7 @@ plate = "6NW-966"
 tuned = 3
 
 [node name="Car109" parent="Props" unique_id=635901208 instance=ExtResource("ext_35")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 52.4557, 0, 17.6877)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 52.1057, 0, 17.6877)
 model = "coupe"
 paint = "5a7a78"
 second = "7a4a26"
@@ -6457,7 +6457,7 @@ plate = "7GB-675"
 tuned = 2
 
 [node name="Car112" parent="Props" unique_id=635901234 instance=ExtResource("ext_35")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 52.0136, 0, 26.0698)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 51.6636, 0, 23.2698)
 paint = "d2c8b0"
 second = "7a4a26"
 dust = 0.67
@@ -6476,7 +6476,7 @@ plate = "2H-1177"
 lifted = true
 
 [node name="NobodysCar" parent="Props" unique_id=686706364 instance=ExtResource("ext_35")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 48.2, 0, 35)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 48.2, 0, 34.75)
 paint = "060606"
 second = "060606"
 dust = 0.0
@@ -6978,7 +6978,7 @@ transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.939
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 4, 37.52)
 
 [node name="LoungeRota" parent="Props" unique_id=1648750920 instance=ExtResource("ext_16")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.1, 5.5, 33)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.112, 5.5, 33)
 text = "basement_garage/rota"
 standing = true
 
@@ -6992,7 +6992,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13,
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, 4, 34.9)
 
 [node name="LoungeMag1" parent="Props" unique_id=1648555512 instance=ExtResource("ext_104")]
-transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -8.4, 4.43, 34.8)
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -8.4, 4.392, 34.8)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
@@ -7071,7 +7071,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.4, 4, 32)
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.5, 4, 35.4)
 
 [node name="LostNotice" parent="Props" unique_id=504773260 instance=ExtResource("ext_16")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12, 5.5, 37.9)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12, 5.5, 37.888)
 text = "basement_garage/notice"
 standing = true
 
@@ -7483,7 +7483,7 @@ size = Vector3(2.6, 2.3, 0.3)
 hears = "garage_thud"
 
 [node name="StableLedger" parent="Props" unique_id=1155692822 instance=ExtResource("ext_16")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.7, 1.5, 38.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.7, 1.5, 38.112)
 text = "basement_garage/stable"
 standing = true
 
@@ -7504,7 +7504,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 38.4
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 49.6, 0, 43)
 
 [node name="FanNote" parent="Props" unique_id=1233192787 instance=ExtResource("ext_16")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 38.1, 1.5, 44)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 38.112, 1.5, 44)
 text = "basement_garage/fan"
 standing = true
 

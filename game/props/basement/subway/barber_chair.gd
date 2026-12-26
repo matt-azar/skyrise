@@ -22,7 +22,7 @@ func _ready() -> void:
 	rounded(Vector3(0.46, 0.03, 0.3), 0.01, Vector3(0, 0.22, 0.56), "#b9b4a8 r0.25 m0.9", _top)
 	tube([Vector3(-0.18, 0.5, 0.26), Vector3(-0.18, 0.24, 0.5)], 0.016, "#b9b4a8 r0.25 m0.9", _top)
 	tube([Vector3(0.18, 0.5, 0.26), Vector3(0.18, 0.24, 0.5)], 0.016, "#b9b4a8 r0.25 m0.9", _top)
-	cylinder(0.1, 0.5, Vector3(0, 0.3, 0), "#b9b4a8 r0.2 m0.9", _top)
+	cylinder(0.097, 0.5, Vector3(0, 0.3, 0), "#b9b4a8 r0.2 m0.9", _top)
 	_seat = Seat.new()
 	_seat.position = Vector3(0, 0.63, 0)
 	_seat.size = Vector3(0.7, 1.5, 0.6)

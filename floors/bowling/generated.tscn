@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 981e95bd6fcb975ae7e7fab332c3848c as c67008df7d8a80ca36c45a173593c6b6
+; built from 2c5868557ade942cc185e90ef19b758b as e6af38db427e2e995c7051faf84aaf22
 
 [ext_resource type="Material" path="res://art/materials/bowling_carpet.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/bowling_lounge_carpet.tres" id="ext_2"]
@@ -4374,7 +4374,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.84, 2.8, 11)
 
 [node name="Lockers" parent="Props" unique_id=927947611 instance=ExtResource("ext_60")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12.6, 0, -5.35)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.12, 0, -5.35)
 
 [node name="TrophyCase" parent="Props" unique_id=1949296362 instance=ExtResource("ext_115")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.4, 0, -5.35)
@@ -4422,7 +4422,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.5
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7, 0, -5.8)
 
 [node name="LeagueRacks" parent="Props" unique_id=683419503 instance=ExtResource("ext_25")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14.1, 0, -5.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.55, 0, -14.55)
 
 [node name="LeagueBench" parent="Props" unique_id=664600219 instance=ExtResource("ext_17")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.4, 0, -8.2)
@@ -4503,7 +4503,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.6,
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0, -10.4)
 
 [node name="WorkshopStool" parent="Props" unique_id=1012097110 instance=ExtResource("ext_37")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0, -11.3)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.8, 0, -11.3)
 
 [node name="NeonBilliards" parent="Props" unique_id=909414094 instance=ExtResource("ext_64")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.88, 2.88, 3.7)

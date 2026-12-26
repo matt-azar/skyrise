@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 0b0cdf86080e02e83cb86b9364cfc998 as 2c9e33cc51d20fa58079ee45e782663a
+; built from 55a52ffc42fe017da7ea69d4ad1381d4 as 5344288afe67b8beb53d9015de150503
 
 [ext_resource type="Material" path="res://art/materials/aq_brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/aq_terrazzo.tres" id="ext_2"]
@@ -4822,7 +4822,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -16.
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12, 0, -12.4)
 
 [node name="PumpStool" parent="Props" unique_id=809232251 instance=ExtResource("ext_120")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12.9, 0, -12.4)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.9, 0, -12.4)
 
 [node name="Coat" parent="Props" unique_id=103141519 instance=ExtResource("ext_35")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.1, 0, -5.12)
@@ -4972,7 +4972,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.6
 species = "sand_tiger"
 
 [node name="SignGreenTurtle" parent="Props" unique_id=885661130 instance=ExtResource("ext_94")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.2, 4, 6.2)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.7, 4, 6.2)
 species = "green_turtle"
 
 [node name="FeedOcean" parent="Props" unique_id=1528856834 instance=ExtResource("ext_53")]
@@ -5163,7 +5163,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1, 5
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5, 4, -5.55)
 
 [node name="MicroscopeStool" parent="Props" unique_id=1388649421 instance=ExtResource("ext_120")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.1, 4, -5.7)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.1, 4, -5.7)
 
 [node name="BenchBones" parent="Props" unique_id=1750998367 instance=ExtResource("ext_27")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 4, -11.6)
@@ -5184,7 +5184,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 4, -14.82)
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 9.4, 4, -7)
 
 [node name="SignUnnamed" parent="Props" unique_id=114853441 instance=ExtResource("ext_93")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2, 5.55, -14.88)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2, 5.55, -14.83)
 species = "unnamed"
 
 [node name="LineWell" parent="Props" unique_id=1821483268 instance=ExtResource("ext_69")]
@@ -5227,10 +5227,10 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.8
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 4, -1.5)
 
 [node name="TableChairs" parent="Props" unique_id=936913514 instance=ExtResource("ext_21")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.1, 4, -1.5)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 12.1, 4, -1.5)
 
 [node name="TableChairTwo" parent="Props" unique_id=244054225 instance=ExtResource("ext_21")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 13.9, 4, -1.5)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 13.9, 4, -1.5)
 
 [node name="DenSlot" parent="Props" unique_id=954458337 instance=ExtResource("ext_50")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.11, 4, -0.8)

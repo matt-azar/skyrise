@@ -94,6 +94,8 @@ func prepare() -> void:
 	_noise.seed = seed
 	_noise.frequency = 1.0
 	_plan(BUDGET * _wide.x * _wide.y - _lay_ground())
+	if backed:
+		_clear_wall()
 	for kind: String in planted:
 		_draw(kind, planted[kind])
 
@@ -186,6 +188,20 @@ func _plan(left: float) -> void:
 			taken.append(Vector3(at.x, at.y, radius))
 			var lean := Basis(Vector3(_random.randf_range(-1, 1), 0, _random.randf_range(-1, 1)).normalized(), _random.randf_range(0.0, 0.07))
 			planted[kind].append(Transform3D(lean * Basis(Vector3.UP, _random.randf() * TAU) * Basis.from_scale(Vector3.ONE * grown), Vector3(at.x, height(at) - 0.008, at.y)))
+
+
+## Moves plants that would grow through the wall behind the bed toward the front.
+## Their stems stay at least 0.3 m from the front edge.
+func _clear_wall() -> void:
+	for kind: String in planted:
+		var bounds := GreenhousePlants.grow(kind, _which(kind), 1.0, true).get_aabb()
+		var places: Array = planted[kind]
+		for i: int in places.size():
+			var place: Transform3D = places[i]
+			var reach := (bounds.size.x + bounds.size.z) / 4.0 * place.basis.get_scale().x
+			var z := minf(reach - _wide.y / 2.0, _wide.y / 2.0 - 0.3)
+			if z > place.origin.z:
+				places[i] = Transform3D(place.basis, Vector3(place.origin.x, height(Vector2(place.origin.x, z)) - 0.008, z))
 
 
 ## What nothing may grow into: x, z and radius.

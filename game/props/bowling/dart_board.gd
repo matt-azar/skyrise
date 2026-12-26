@@ -52,7 +52,7 @@ func _ready() -> void:
 	print_on.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 	print_on.roughness = 0.9
 	face.material = print_on
-	part(face, MIDDLE + Vector3.BACK * 0.0004)
+	part(face, MIDDLE + Vector3.BACK * 0.0015)
 	for i: int in 3:
 		var dart := _make_dart("#1d6b6e r0.5")
 		_darts.append(dart)

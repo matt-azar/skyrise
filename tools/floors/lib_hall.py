@@ -341,7 +341,7 @@ def place():
         low(f"fire_{side}", "fire", x, 1.4, lit=side == "west")
         low(f"picture_{side}", "picture", x, 1.83, y=2.32, work=work, tall=1.0)
         low(f"rug_{side}_hearth", "rug_hearth", x, 3.75)
-        low(f"armchair_{side}_1", "armchair", x - 1.2, 3.75, 155); low(f"armchair_{side}_2", "armchair", x + 1.2, 3.75, 205)
+        low(f"armchair_{side}_1", "armchair", x - (0.88 if side == "west" else 1.2), 3.75, 155); low(f"armchair_{side}_2", "armchair", x + (1.2 if side == "west" else 0.98), 3.75, 205) # Clear of the columns
         low(f"side_table_{side}", "side_table", x + (1.95 if side == "west" else -1.95), 3.55)
     paper("note_fire", -9.85, 2.0, 0, 1.412, text="lib_hall/fires")
     # Chandeliers, clock, windows

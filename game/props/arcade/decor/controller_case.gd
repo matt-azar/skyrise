@@ -76,4 +76,4 @@ func _open_cartridge(kit: ModelKit) -> void:
 		kit.rod(0.0025, 0.008, Vector3(x, 0.016, 0.026), "#c98a3a", Vector3(0, 0, 90), ModelKit.Look.GLOSS, -1.0, 8)
 	# Its lid lies beside it, label up.
 	kit.box(Vector3(0.112, 0.006, 0.104), Vector3(0.14, 0.003, 0.004), "#5b4632", 0.0025, Vector3(0, -9, 0))
-	kit.art("label/pretzel_panic", 0.07, Vector3(0.14, 0.0064, 0.006), Vector3(-90, -9, 0))
+	kit.art("label/pretzel_panic", 0.07, Vector3(0.14, 0.0075, 0.006), Vector3(-90, -9, 0))

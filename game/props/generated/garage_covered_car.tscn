@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 922a1578611e23cd6c749dfb8b104356 as 44fbfac20aae1fb15a418108e0586607
+; built from 7253323915b3f3ba0286a8d8eac92e48 as 181cc544d6fe2b6530b16ebd4ee784a8
 
 [ext_resource type="PackedScene" path="res://art/models/covered_car/covered_car.gltf" id="ext_1"]
 
@@ -13,4 +13,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("box_1")
 
 [node name="CoveredCar1" parent="." unique_id=1982509169 instance=ExtResource("ext_1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)

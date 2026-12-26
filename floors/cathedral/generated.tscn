@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 7f595af7cd1515cc11e0816bebd628b1 as c0f4d6c75a74652ad1cdac8d7bc1cbcc
+; built from e12cd5b80a96c6b36da02a17c184b6ad as 683d0d7be7b704e8dc40748c2e810c9c
 
 [ext_resource type="Material" path="res://art/materials/cathedral_ashlar.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/cathedral_boards.tres" id="ext_2"]
@@ -9952,10 +9952,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.3, 4, -11.02)
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15.3, 4, -11.02)
 
 [node name="LoftFront" parent="Props" unique_id=1112524806 instance=ExtResource("ext_219")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.28, 9, 8.15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.28, 8.997, 8.15)
 
 [node name="FrameAisle1" parent="Props" unique_id=615577810 instance=ExtResource("ext_407")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.325, 4, 15)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.325, 4, 15.003)
 
 [node name="GlassAisle1" parent="Props" unique_id=1359517473 instance=ExtResource("ext_197")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.325, 5.47, 15)
@@ -9964,7 +9964,7 @@ width = 1.96
 height = 3.01
 
 [node name="FrameGallery1" parent="Props" unique_id=641242228 instance=ExtResource("ext_410")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.325, 9, 15)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.325, 9, 15.003)
 
 [node name="GlassGallery1" parent="Props" unique_id=1190199939 instance=ExtResource("ext_197")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.325, 9.97, 15)
@@ -9979,7 +9979,7 @@ width = 2.78
 height = 3.26
 
 [node name="FrameAisle2" parent="Props" unique_id=615577811 instance=ExtResource("ext_407")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -14.975, 4, 15)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -14.975, 4, 15.003)
 
 [node name="GlassAisle2" parent="Props" unique_id=1359517474 instance=ExtResource("ext_197")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -14.975, 5.47, 15)
@@ -9988,7 +9988,7 @@ width = 1.96
 height = 3.01
 
 [node name="FrameGallery2" parent="Props" unique_id=641242229 instance=ExtResource("ext_410")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -14.975, 9, 15)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -14.975, 9, 15.003)
 
 [node name="GlassGallery2" parent="Props" unique_id=1190199940 instance=ExtResource("ext_197")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -14.975, 9.97, 15)
@@ -10003,7 +10003,7 @@ width = 2.78
 height = 3.26
 
 [node name="FrameAisle3" parent="Props" unique_id=615577812 instance=ExtResource("ext_407")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.4, 4, 15)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.4, 4, 15.003)
 
 [node name="GlassAisle3" parent="Props" unique_id=1359517475 instance=ExtResource("ext_197")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.4, 5.47, 15)
@@ -10012,7 +10012,7 @@ width = 1.96
 height = 3.01
 
 [node name="FrameGallery3" parent="Props" unique_id=641242230 instance=ExtResource("ext_410")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.4, 9, 15)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.4, 9, 15.003)
 
 [node name="GlassGallery3" parent="Props" unique_id=1190199941 instance=ExtResource("ext_197")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.4, 9.97, 15)
@@ -10027,7 +10027,7 @@ width = 2.78
 height = 3.26
 
 [node name="FrameAisle4" parent="Props" unique_id=615577813 instance=ExtResource("ext_407")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.6, 4, 15)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.6, 4, 15.003)
 
 [node name="GlassAisle4" parent="Props" unique_id=1359517476 instance=ExtResource("ext_197")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.6, 5.47, 15)
@@ -10036,7 +10036,7 @@ width = 1.96
 height = 3.01
 
 [node name="FrameGallery4" parent="Props" unique_id=641242231 instance=ExtResource("ext_410")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.6, 9, 15)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.6, 9, 15.003)
 
 [node name="GlassGallery4" parent="Props" unique_id=1190199942 instance=ExtResource("ext_197")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.6, 9.97, 15)
@@ -10051,7 +10051,7 @@ width = 2.78
 height = 3.26
 
 [node name="FrameAisle5" parent="Props" unique_id=615577814 instance=ExtResource("ext_407")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.8, 4, 15)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.8, 4, 15.003)
 
 [node name="GlassAisle5" parent="Props" unique_id=1359517477 instance=ExtResource("ext_197")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.8, 5.47, 15)
@@ -10060,7 +10060,7 @@ width = 1.96
 height = 3.01
 
 [node name="FrameGallery5" parent="Props" unique_id=641242232 instance=ExtResource("ext_410")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.8, 9, 15)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.8, 9, 15.003)
 
 [node name="GlassGallery5" parent="Props" unique_id=1190199943 instance=ExtResource("ext_197")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.8, 9.97, 15)
@@ -10075,7 +10075,7 @@ width = 2.78
 height = 3.26
 
 [node name="FrameAisle6" parent="Props" unique_id=615577815 instance=ExtResource("ext_407")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 4, 15)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 4, 15.003)
 
 [node name="GlassAisle6" parent="Props" unique_id=1359517478 instance=ExtResource("ext_197")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 5.47, 15)
@@ -10084,7 +10084,7 @@ width = 1.96
 height = 3.01
 
 [node name="FrameGallery6" parent="Props" unique_id=641242233 instance=ExtResource("ext_410")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 9, 15)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 9, 15.003)
 
 [node name="GlassGallery6" parent="Props" unique_id=1190199944 instance=ExtResource("ext_197")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 9.97, 15)
@@ -10099,7 +10099,7 @@ width = 2.78
 height = 3.26
 
 [node name="FrameAisle7" parent="Props" unique_id=615577816 instance=ExtResource("ext_407")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.8, 4, 15)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.8, 4, 15.003)
 
 [node name="GlassAisle7" parent="Props" unique_id=1359517479 instance=ExtResource("ext_197")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.8, 5.47, 15)
@@ -10108,7 +10108,7 @@ width = 1.96
 height = 3.01
 
 [node name="FrameGallery7" parent="Props" unique_id=641242234 instance=ExtResource("ext_410")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.8, 9, 15)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.8, 9, 15.003)
 
 [node name="GlassGallery7" parent="Props" unique_id=1190199945 instance=ExtResource("ext_197")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.8, 9.97, 15)
@@ -10123,7 +10123,7 @@ width = 2.78
 height = 3.26
 
 [node name="FrameAisle8" parent="Props" unique_id=615577817 instance=ExtResource("ext_407")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.6, 4, 15)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.6, 4, 15.003)
 
 [node name="GlassAisle8" parent="Props" unique_id=1359517480 instance=ExtResource("ext_197")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.6, 5.47, 15)
@@ -10132,7 +10132,7 @@ width = 1.96
 height = 3.01
 
 [node name="FrameGallery8" parent="Props" unique_id=641242235 instance=ExtResource("ext_410")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.6, 9, 15)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.6, 9, 15.003)
 
 [node name="GlassGallery8" parent="Props" unique_id=1190199946 instance=ExtResource("ext_197")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.6, 9.97, 15)
@@ -10147,7 +10147,7 @@ width = 2.78
 height = 3.26
 
 [node name="FrameAisle9" parent="Props" unique_id=615577818 instance=ExtResource("ext_407")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.4, 4, 15)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.4, 4, 15.003)
 
 [node name="GlassAisle9" parent="Props" unique_id=1359517481 instance=ExtResource("ext_197")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.4, 5.47, 15)
@@ -10156,7 +10156,7 @@ width = 1.96
 height = 3.01
 
 [node name="FrameGallery9" parent="Props" unique_id=641242236 instance=ExtResource("ext_410")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.4, 9, 15)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.4, 9, 15.003)
 
 [node name="GlassGallery9" parent="Props" unique_id=1190199947 instance=ExtResource("ext_197")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.4, 9.97, 15)
@@ -10171,7 +10171,7 @@ width = 2.78
 height = 3.26
 
 [node name="FrameAisle10" parent="Props" unique_id=986714946 instance=ExtResource("ext_407")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17.65, 4, 15)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17.65, 4, 15.003)
 
 [node name="GlassAisle10" parent="Props" unique_id=1914403697 instance=ExtResource("ext_197")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17.65, 5.47, 15)
@@ -10180,7 +10180,7 @@ width = 1.96
 height = 3.01
 
 [node name="FrameGallery10" parent="Props" unique_id=1833640740 instance=ExtResource("ext_410")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17.65, 9, 15)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17.65, 9, 15.003)
 
 [node name="GlassGallery10" parent="Props" unique_id=621892371 instance=ExtResource("ext_197")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17.65, 9.97, 15)
@@ -10195,7 +10195,7 @@ width = 2.78
 height = 3.26
 
 [node name="FrameChapel1" parent="Props" unique_id=1361830961 instance=ExtResource("ext_407")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, 4, 2.91)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20.003, 4, 2.91)
 
 [node name="GlassChapel1" parent="Props" unique_id=142036064 instance=ExtResource("ext_197")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, 5.47, 2.91)
@@ -10204,7 +10204,7 @@ width = 1.96
 height = 3.01
 
 [node name="FrameChapel2" parent="Props" unique_id=1361830962 instance=ExtResource("ext_407")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, 4, -1.07)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20.003, 4, -1.07)
 
 [node name="GlassChapel2" parent="Props" unique_id=142036065 instance=ExtResource("ext_197")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, 5.47, -1.07)
@@ -10213,7 +10213,7 @@ width = 1.96
 height = 3.01
 
 [node name="FrameChapel3" parent="Props" unique_id=1361830963 instance=ExtResource("ext_407")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, 4, -5.05)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20.003, 4, -5.05)
 
 [node name="GlassChapel3" parent="Props" unique_id=142036066 instance=ExtResource("ext_197")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, 5.47, -5.05)
@@ -10222,7 +10222,7 @@ width = 1.96
 height = 3.01
 
 [node name="FrameChapel4" parent="Props" unique_id=1361830964 instance=ExtResource("ext_407")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, 4, -9.03)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20.003, 4, -9.03)
 
 [node name="GlassChapel4" parent="Props" unique_id=142036067 instance=ExtResource("ext_197")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, 5.47, -9.03)
@@ -10231,7 +10231,7 @@ width = 1.96
 height = 3.01
 
 [node name="FrameChapel5" parent="Props" unique_id=1361830965 instance=ExtResource("ext_407")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, 4, -13.01)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20.003, 4, -13.01)
 
 [node name="GlassChapel5" parent="Props" unique_id=142036068 instance=ExtResource("ext_197")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, 5.47, -13.01)
@@ -10240,7 +10240,7 @@ width = 1.96
 height = 3.01
 
 [node name="FrameEastAisle" parent="Props" unique_id=792902702 instance=ExtResource("ext_407")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, 4, 13.2)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20.003, 4, 13.2)
 
 [node name="GlassEastAisle" parent="Props" unique_id=1728637981 instance=ExtResource("ext_197")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, 5.47, 13.2)
@@ -10249,7 +10249,7 @@ width = 1.96
 height = 3.01
 
 [node name="FrameEastGallery" parent="Props" unique_id=1167592144 instance=ExtResource("ext_410")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, 9, 13.2)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20.003, 9, 13.2)
 
 [node name="GlassEastGallery" parent="Props" unique_id=128578175 instance=ExtResource("ext_197")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, 9.97, 13.2)
@@ -10258,7 +10258,7 @@ width = 1.66
 height = 2.56
 
 [node name="FrameEast" parent="Props" unique_id=1024156704 instance=ExtResource("ext_408")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, 4, 8.15)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20.003, 4, 8.15)
 
 [node name="GlassEast" parent="Props" unique_id=922297007 instance=ExtResource("ext_197")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20, 7.17, 8.15)
@@ -10267,7 +10267,7 @@ width = 5.16
 height = 9.66
 
 [node name="FrameNorth" parent="Props" unique_id=1596091934 instance=ExtResource("ext_409")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 4, -15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 4, -15.003)
 
 [node name="GlassNorth" parent="Props" unique_id=382205581 instance=ExtResource("ext_197")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 10.27, -15)
@@ -11676,7 +11676,7 @@ text = "cathedral_crypt/manifest"
 standing = true
 
 [node name="CryptStencil0" parent="Props" unique_id=1370364220 instance=ExtResource("ext_218")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.82, 0.3, -13.94)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.82, 0.3, -13.9885)
 text = "SUND  3,107"
 height = 0.1
 depth = 0.001
@@ -11685,7 +11685,7 @@ font = "bold"
 spacing = 0.08
 
 [node name="CryptStencil1" parent="Props" unique_id=1370364221 instance=ExtResource("ext_218")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 0.36, -13.94)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 0.36, -13.9885)
 text = "SUND  3,108"
 height = 0.1
 depth = 0.001
@@ -11694,7 +11694,7 @@ font = "bold"
 spacing = 0.08
 
 [node name="CryptStencil2" parent="Props" unique_id=1370364222 instance=ExtResource("ext_218")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.78, 0.3, -13.94)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.78, 0.3, -13.9885)
 text = "SUND  9,660"
 height = 0.1
 depth = 0.001
@@ -11703,7 +11703,7 @@ font = "bold"
 spacing = 0.08
 
 [node name="CryptStencil3" parent="Props" unique_id=1370364223 instance=ExtResource("ext_218")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0.36, -13.94)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0.36, -13.9885)
 text = "SUND  11,214"
 height = 0.1
 depth = 0.001
@@ -11712,7 +11712,7 @@ font = "bold"
 spacing = 0.08
 
 [node name="CryptStencil4" parent="Props" unique_id=1370364224 instance=ExtResource("ext_218")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.99, 0.36, -12.6)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.0385, 0.36, -12.6)
 text = "THIS WAY UP"
 height = 0.1
 depth = 0.001
@@ -11950,7 +11950,7 @@ transform = Transform3D(-0.9781476, 0, 0.20791161, 0, 1, 0, -0.20791161, 0, -0.9
 text = "cathedral_glass/reply"
 
 [node name="GlassOrder" parent="Props" unique_id=383483582 instance=ExtResource("ext_17")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.72, 10.62, -5.62)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.838, 10.62, -6.3)
 text = "cathedral_glass/how"
 standing = true
 fixed = true
@@ -12841,7 +12841,7 @@ transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.939
 text = "cathedral_roof/chess"
 
 [node name="RoofBossesList" parent="Props" unique_id=469990249 instance=ExtResource("ext_17")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.55, 19.9, 4.72)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.9, 19.9, 4.72)
 text = "cathedral_roof/bosses"
 standing = true
 
@@ -12894,7 +12894,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.55, 21.52, -14.62)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 18.4, -7.04)
 
 [node name="RoofCrates" parent="Props" unique_id=908216768 instance=ExtResource("ext_315")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.75, 18.4, -4.3)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.9, 18.4, -4.3)
 marks = [["2,204", 0.1, 0.0, 0.28, 0.3, 0.0, 0.0, 0.0], ["2,205", 0.1, 0.9, 0.28, 0.36, 0.0, 0.0, 0.0], ["9,411", 0.1, 0.42, 0.86, 0.28, 0.0, 0.0, 180.0], ["40", 0.16, -0.94, 0.28, 0.275, 0.0, 0.0, 0.0], ["SUND", 0.13, -1.9, 0.3, 0.325, 0.0, 0.0, 0.0]]
 
 [node name="RoofCrate" parent="Props" unique_id=287822765 instance=ExtResource("ext_314")]
@@ -12904,7 +12904,7 @@ transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.3420
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.83, 18.4, -2)
 
 [node name="RoofCentering" parent="Props" unique_id=749828349 instance=ExtResource("ext_310")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.5, 18.4, -7.9)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.41, 18.4, -7.9)
 
 [node name="RoofPlanks" parent="Props" unique_id=1409855015 instance=ExtResource("ext_334")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.4, 18.4, -14.2)
@@ -12916,7 +12916,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.6, 18.4, -14.3)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 20.8, -3.06)
 
 [node name="RoofScaffoldTag" parent="Props" unique_id=1558825308 instance=ExtResource("ext_17")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.7, 19.9, -12.58)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.7, 19.9, -12.645)
 text = "cathedral_roof/scaffold"
 standing = true
 

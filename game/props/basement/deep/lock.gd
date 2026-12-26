@@ -28,7 +28,7 @@ func _ready() -> void:
 	for side: float in [-1.0, 1.0]: # The chamber's sides and bottom.
 		if side < 0.0:
 			continue
-		Blocks.add_box(self, "Wall", Vector3(0.35, 2.95, 9.4), Vector3(HALF + 0.175, -1.475, 0.4), "deep_ashlar")
+		Blocks.add_box(self, "Wall", Vector3(0.35, 2.95, 9.4), Vector3(HALF + 0.172, -1.475, 0.4), "deep_ashlar")
 	Blocks.add_box(self, "Bed", Vector3(3.6, 0.2, 7.6), Vector3(0, -3.05, 0.6), "deep_bed")
 	Blocks.add_box(self, "Sill", Vector3(3.2, 2.0, 0.3), Vector3(0, -1.95, -GATE + 0.05), "deep_ashlar")
 	box(Vector3(0.5, 0.05, 9.0), Vector3(HALF + 0.2, 0.02, 0.4), "deep_ashlar")

@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from d8fa423eb058ed003909a5949af255fa as 4e0ee8e55b7324ed4106c1abd8ae1936
+; built from b61bf250f4026668592b2d494e493513 as aa9b3db232505f51bd284ca7b677592e
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lib_brick.tres" id="ext_2"]
@@ -4854,7 +4854,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 0, -14.42)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 0, -14.42)
 
 [node name="BinderyBenchStool" parent="Props" unique_id=63251078 instance=ExtResource("ext_46")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.05, 0, -13.6)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.05, 0, -13.6)
 
 [node name="BinderyNip" parent="Props" unique_id=62140572 instance=ExtResource("ext_32")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.65, 0, -14.42)
@@ -4872,7 +4872,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 0, -11.6)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 0, -11.6)
 
 [node name="BinderyIslandStool" parent="Props" unique_id=205291873 instance=ExtResource("ext_46")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -10.6)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.5, 0, -10.6)
 
 [node name="BinderyMarbling" parent="Props" unique_id=259518465 instance=ExtResource("ext_30")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0, -11.35)
@@ -5135,13 +5135,13 @@ transform = Transform3D(0.99026805, 0, -0.1391731, 0, 1, 0, 0.1391731, 0, 0.9902
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.5, 0, -10)
 
 [node name="ChildrenStool1" parent="Props" unique_id=1118254035 instance=ExtResource("ext_70")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 0, -13.62)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.6, 0, -13.62)
 
 [node name="ChildrenStool2" parent="Props" unique_id=1118254036 instance=ExtResource("ext_71")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0, -13.55)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13.5, 0, -13.55)
 
 [node name="ChildrenStool3" parent="Props" unique_id=1118254037 instance=ExtResource("ext_72")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 0, -13.68)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 14.5, 0, -13.68)
 
 [node name="ChildrenStool4" parent="Props" unique_id=1118254038 instance=ExtResource("ext_70")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.6, 0, -9.45)
@@ -5842,7 +5842,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 2.32, 1.83)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 0, 3.75)
 
 [node name="HallArmchairWest1" parent="Props" unique_id=98554180 instance=ExtResource("ext_99")]
-transform = Transform3D(-0.90630776, 0, 0.42261833, 0, 1, 0, -0.42261833, 0, -0.90630776, -11.7, 0, 3.75)
+transform = Transform3D(-0.90630776, 0, 0.42261833, 0, 1, 0, -0.42261833, 0, -0.90630776, -11.38, 0, 3.75)
 
 [node name="HallArmchairWest2" parent="Props" unique_id=98554181 instance=ExtResource("ext_99")]
 transform = Transform3D(-0.9063078, 0, -0.42261827, 0, 1, 0, 0.42261827, 0, -0.9063078, -9.3, 0, 3.75)
@@ -5864,7 +5864,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.4, 0, 3.75)
 transform = Transform3D(-0.90630776, 0, 0.42261833, 0, 1, 0, -0.42261833, 0, -0.90630776, 9.2, 0, 3.75)
 
 [node name="HallArmchairEast2" parent="Props" unique_id=77063855 instance=ExtResource("ext_99")]
-transform = Transform3D(-0.9063078, 0, -0.42261827, 0, 1, 0, 0.42261827, 0, -0.9063078, 11.6, 0, 3.75)
+transform = Transform3D(-0.9063078, 0, -0.42261827, 0, 1, 0, 0.42261827, 0, -0.9063078, 11.38, 0, 3.75)
 
 [node name="HallSideTableEast" parent="Props" unique_id=2016347203 instance=ExtResource("ext_134")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.45, 0, 3.55)
