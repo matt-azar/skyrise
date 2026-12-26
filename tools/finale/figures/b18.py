@@ -32,8 +32,8 @@ FIGURES = {
                       "leg_l": ((0.15, -0.8, 0.6), (0.0, -0.9, -0.5)), "leg_r": ((-0.15, -1, 0.0), (0.0, -0.75, -0.7))}, "faces": 3200},
     "b18_curled": {"body": {"sex": "female", "weight": -0.4}, "hair": True, "pose": {"tilt": (20, 0, 75), "leg_l": ((0.45, 0.35, 0.85), (-0.5, -0.4, -0.6)), "leg_r": ((0.3, -0.1, 0.95), (-0.5, -0.4, -0.7)), "bend": (50, 0, 0), "head": (40, 0, 0), "arm_l": ((0.2, 0.1, 1), (-0.8, 0.2, 0.2)), "arm_r": ((0.1, -0.5, 0.9), (0.5, 0.7, 0.2))}, "faces": 1100},
     # Caina: sunk to the breast, the face held down.
-    "b18_bent": {"body": {"old": 0.5, "weight": -0.3}, "hair": True, "pose": {**STILL, "bend": (16, 0, 0), "head": (52, 8, 4), "arm_l": ((0.2, -1, 0.0), (0, -1, 0.1)), "arm_r": ((-0.2, -1, 0.0), (0, -1, 0.1)), "mouth": 0.2}, "cut": {"above": 1.12}, "stand": False, "sink": 1.30, "faces": 1500},
-    "b18_turned": {"body": {"weight": -0.7, "muscle": 0.3}, "pose": {**STILL, "bend": (8, -10, 12), "head": (24, -46, 16), "arm_l": ((0.2, -1, 0.0), (0, -1, 0.1)), "arm_r": ((-0.2, -1, 0.0), (0, -1, 0.1)), "mouth": 0.55}, "cut": {"above": 1.05}, "stand": False, "sink": 1.24, "faces": 1500},
+    "b18_bent": {"body": {"old": 0.5, "weight": -0.3}, "hair": True, "pose": {**STILL, "bend": (16, 0, 0), "head": (52, 8, 4), "arm_l": ((0.2, -1, 0.0), (0, -1, 0.1)), "arm_r": ((-0.2, -1, 0.0), (0, -1, 0.1)), "mouth": 0.2}, "cut": {"above": 1.12}, "stand": False, "sink": 1.30, "faces": 3400},
+    "b18_turned": {"body": {"weight": -0.7, "muscle": 0.3}, "pose": {**STILL, "bend": (8, -10, 12), "head": (24, -46, 16), "arm_l": ((0.2, -1, 0.0), (0, -1, 0.1)), "arm_r": ((-0.2, -1, 0.0), (0, -1, 0.1)), "mouth": 0.55}, "cut": {"above": 1.05}, "stand": False, "sink": 1.24, "faces": 3400},
     # Bocca, who keeps his eyes down.
     "b18_bocca": {"body": {"old": 0.25, "weight": 0.2, "muscle": 0.4}, "hair": True, "pose": {**STILL, "bend": (10, 0, 0), "head": (22, 0, 0), "arm_l": ((0.2, -1, 0.0), (0, -1, 0.1)), "arm_r": ((-0.2, -1, 0.0), (0, -1, 0.1)), "mouth": 0.35}, "cut": {"above": 1.2}, "stand": False, "sink": 1.40, "faces": 11000},
     # Ptolomea: thrown back, and the eyes under a visor of ice.

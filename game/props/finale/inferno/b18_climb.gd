@@ -54,6 +54,18 @@ func _build() -> void:
 		var material := B18Lake.freeze(B18Lake.paint("shaft"))
 		material.set_shader_parameter(&"deep", DEEP)
 		B18Lake.body("shaft", material, shaft, false)
+		var lip := MeshInstance3D.new()
+		lip.mesh = _lip()
+		var snow := B18Lake.snow()
+		if i == 1: # The cave is darker, and its light warm.
+			snow.set_shader_parameter(&"seen", Vector2(0.12, 0.7))
+			snow.set_shader_parameter(&"tint", Color("#8f989c"))
+			snow.set_shader_parameter(&"thin", Color("#7c8488"))
+			snow.set_shader_parameter(&"snowy", 0.0)
+		lip.material_override = snow
+		lip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(lip)
+		lip.transform = Transform3D(Basis(Vector3.UP, turn + PI), B18Lake.place(mouth if i == 0 else out_at))
 		_shafts.append(shaft)
 		_materials.append(material)
 		var hold := B18Hold.new()
@@ -90,6 +102,29 @@ func _build() -> void:
 	layer.add_child(_veil)
 	_breathing = loop("loop_b18_shaft", Vector3(0, -8, 0), -60.0, 60.0, _shafts[0])
 	set_process(false)
+
+
+## Ice that has crept over the edge of the gap. It hides where the shaft meets the lake, and the rock of the cave.
+## The hide is at +Z.
+static func _lip() -> ArrayMesh:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var around := 72
+	var outline: Array[Vector3] = [Vector3(0.80, -0.75, 1.0), Vector3(0.88, -0.24, 1.0), Vector3(0.94, 0.0, 1.0), Vector3(1.05, 0.075, 1.0), Vector3(1.18, 0.085, 1.0), Vector3(1.33, 0.05, 0.75), Vector3(1.5, 0.02, 0.35), Vector3(1.8, 0.008, 0.0)] # How far out, how high, and how much lies there.
+	for ring: Vector3 in outline:
+		for i: int in around:
+			var a := TAU * i / around
+			var out := ring.x * (1.0 + 0.035 * sin(a * 5.0 + 1.0) + 0.025 * sin(a * 11.0 + 2.0) + (ring.x - 0.8) * 0.16 * sin(a * 3.0))
+			tool.set_color(Color(0.95, 0.9, 0.9, ring.z))
+			tool.add_vertex(Vector3(sin(a) * out * 1.72, ring.y * (1.0 + 0.4 * sin(a * 7.0 + ring.x * 9.0)), cos(a) * out * 1.5 - 0.42))
+	for j: int in outline.size() - 1:
+		for i: int in around:
+			var a := j * around + i
+			var b := j * around + (i + 1) % around
+			for index: int in [a, b, a + around, b, b + around, a + around]:
+				tool.add_index(index)
+	tool.generate_normals()
+	return tool.commit()
 
 
 func length() -> float:
