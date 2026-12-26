@@ -19,9 +19,13 @@ void vertex() {
 	float t = shine * 1.35 - mine * 0.35;
 	float size;
 	if (k < 0.5) {
-		at += normalize(CAMERA_POSITION_WORLD - at) * 0.05;
-		bright = smoothstep(0.0, 0.3, t) * (1.0 - smoothstep(0.42, 0.75, t)) * 0.55;
-		size = 0.17;
+		// In front of the whole face, or the chin would stand out of the glow as a gray patch. It looks no larger for that.
+		vec3 eye = CAMERA_POSITION_WORLD - at;
+		float off = min(0.22, length(eye) * 0.4);
+		float faces = smoothstep(0.0, 0.45, dot(normalize(eye), normalize(MODEL_MATRIX[2].xyz)));
+		at += normalize(eye) * off;
+		bright = smoothstep(0.0, 0.3, t) * (1.0 - smoothstep(0.42, 0.75, t)) * 0.42 * faces;
+		size = 0.17 * (1.0 - off / max(length(eye), 0.001));
 	} else {
 		float a = chance(k * 7.31 + mine * 50.0);
 		float b = chance(k * 3.17 + mine * 91.0);

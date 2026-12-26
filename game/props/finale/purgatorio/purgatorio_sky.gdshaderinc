@@ -120,17 +120,17 @@ vec3 purgatorio_sky(vec3 way, float fine) {
 	}
 	float t = TIME * 0.0006 * drift;
 	// On Low the clouds are read fewer times: without what bends and frays them, and for the sea, once.
-	bool low = finale_detail < 0.25;
+	bool sparing = finale_detail < 0.25;
 	if (cirrus > 0.0 && way.y > 0.0) {
 		vec2 p = way.xz / (way.y + 0.16) * vec2(0.11, 0.20);
 		vec2 bent = p;
-		if (!low || fine > 0.5) {
+		if (!sparing || fine > 0.5) {
 			bent += (texture(clouds, p * 0.6 - t).rb - 0.5) * 0.12;
 		}
 		float thick = texture(clouds, bent + vec2(t, t * 0.4)).r * 0.66;
 		if (fine < 0.5) {
 			thick += 0.12;
-		} else if (low) {
+		} else if (sparing) {
 			thick += texture(clouds, bent * 2.7 + vec2(t * 2.0, 0.0)).r * 0.24 + 0.05;
 		} else {
 			thick += texture(clouds, bent * 2.7 + vec2(t * 2.0, 0.0)).r * 0.24 + texture(clouds, bent * 6.1).b * 0.10;
@@ -142,16 +142,16 @@ vec3 purgatorio_sky(vec3 way, float fine) {
 	}
 	if (deck > 0.0 && way.y > 0.0) {
 		vec2 p = way.xz / (way.y + 0.13) * mat2(vec2(0.15, 0.06), vec2(-0.08, 0.19)) + t * 1.6;
-		if (!low) {
+		if (!sparing) {
 			p += (texture(clouds, p * 0.45 + t).rg - 0.5) * 0.05;
 		}
 		vec2 to_lamp = normalize(lamp.xz + vec2(0.0001)) * mat2(vec2(0.15, 0.06), vec2(-0.08, 0.19)) * 0.15;
 		float roll = texture(clouds, p).g * 0.62;
 		float beyond = texture(clouds, p + to_lamp).g * 0.62;
-		if (low && fine < 0.5) {
+		if (sparing && fine < 0.5) {
 			roll += 0.13;
 			beyond += 0.13;
-		} else if (low) { // The finer rolls darken nothing beyond themselves.
+		} else if (sparing) { // The finer rolls darken nothing beyond themselves.
 			float small = texture(clouds, p * 2.7 + 0.4).g * 0.26;
 			roll += small;
 			beyond += mix(small, 0.13, 0.5);
@@ -160,7 +160,7 @@ vec3 purgatorio_sky(vec3 way, float fine) {
 			beyond += texture(clouds, (p + to_lamp) * 2.7 + 0.4).g * 0.26;
 		}
 		float thick = roll;
-		if (fine > 0.5 && !low) {
+		if (fine > 0.5 && !sparing) {
 			thick += texture(clouds, p * 3.1).r * 0.30 - 0.15;
 		}
 		float much = smoothstep(0.0, 0.30, thick - (1.0 - deck) * 1.0 + deck * 0.12);
@@ -173,7 +173,7 @@ vec3 purgatorio_sky(vec3 way, float fine) {
 		float round_ = atan(way.z, way.x) / TAU;
 		vec2 p = vec2(round_ * 5.0 + t * 1.5, way.y * 2.4);
 		float mass = texture(clouds, vec2(round_ * 2.0 + t, 0.37)).r; // Some stand higher than others.
-		float body = texture(clouds, p).g * 0.62 + texture(clouds, p * 2.9 + 0.3).g * 0.28 + (low ? 0.05 : texture(clouds, p * 7.0).b * 0.1);
+		float body = texture(clouds, p).g * 0.62 + texture(clouds, p * 2.9 + 0.3).g * 0.28 + (sparing ? 0.05 : texture(clouds, p * 7.0).b * 0.1);
 		float crest = way.y / heaps_high;
 		float much = smoothstep(0.0, 0.10 + 0.1 * crest, body * (0.35 + mass) * 1.15 - crest * 0.8 - (1.0 - heaps) * 0.55);
 		vec2 to_lamp = vec2((lamp.x * way.z - lamp.z * way.x) * -0.012, 0.02);

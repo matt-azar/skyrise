@@ -29,14 +29,14 @@ void fragment() {
 	float far = length(to);
 	vec3 way = to / far;
 	vec2 p = at.xz / wide;
-	bool low = finale_detail < 0.25;
+	bool sparing = finale_detail < 0.25;
 	vec2 s = slope(p.yx * 0.41 + 0.3, vec2(-0.005, 0.007)) * 0.5 + slope(p, vec2(0.013, 0.017)) * 0.5;
-	if (!low) {
+	if (!sparing) {
 		s += slope(p * 0.13, vec2(0.002, 0.004)) * 0.55;
 	}
 	float ripples = exp(-far * 0.012);
-	if (!low || ripples > 0.1) {
-		s += slope(p.yx * 3.3, vec2(-0.05, 0.035)) * 0.35 * (low ? max(ripples - 0.1, 0.0) : ripples);
+	if (!sparing || ripples > 0.1) {
+		s += slope(p.yx * 3.3, vec2(-0.05, 0.035)) * 0.35 * (sparing ? max(ripples - 0.1, 0.0) : ripples);
 	}
 	s *= 0.16 * steep;
 	// Far waves are too small to see one by one, and only blur what they mirror.
@@ -52,7 +52,7 @@ void fragment() {
 	vec3 moon = normalize(moon_way);
 	// The road of light: every wave that leans the right way gives back the lamp.
 	vec2 finest = slope(p * 7.0, vec2(0.06, 0.08));
-	if (!low) {
+	if (!sparing) {
 		finest.y = slope(p.yx * 6.1, vec2(0.07, -0.05)).x;
 	}
 	vec3 fine = normalize(normal + vec3(finest.x, 0.0, finest.y) * 0.10 * steep);
