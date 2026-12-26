@@ -1,3 +1,4 @@
+class_name GarageCones
 extends Prop
 ## A line of traffic cones that a car can knock about. The sign at the end sets them
 ## up again.
@@ -70,8 +71,19 @@ func _on_hit(_body: Node, cone: RigidBody3D) -> void:
 		sound("garage_cone", cone.position, -4.0, randf_range(0.85, 1.2))
 
 
-## Stands them all up where they belong.
+## How many are no longer standing where they belong.
+func fallen() -> int:
+	var count := 0
+	for i: int in _cones.size():
+		var off := _cones[i].position - Vector3(places[i][0], _cones[i].position.y, places[i][1])
+		if off.length() > 0.12 or _cones[i].transform.basis.y.y < 0.8:
+			count += 1
+	return count
+
+
+## Stands them all up where they belong, and what else cars knock about here.
 func set_up() -> void:
+	get_tree().call_group(GarageLoose.GROUP, &"set_up")
 	for i: int in _cones.size():
 		_cones[i].linear_velocity = Vector3.ZERO
 		_cones[i].angular_velocity = Vector3.ZERO

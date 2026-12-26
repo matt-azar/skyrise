@@ -48,6 +48,8 @@ var yaw := 0.0
 var pitch := 0.0
 ## Stops walking and using things, but not looking.
 var frozen := false
+## True while the look controls turn what the player carries instead. Set by Hands.
+var turning := false
 ## Camera vibration in metres, such as in a moving elevator.
 var rumble := 0.0
 var station: ActivityStation
@@ -185,13 +187,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		pause_requested.emit()
 	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var motion := event as InputEventMouseMotion
-		_look(-motion.screen_relative * MOUSE_RADIANS * Settings.mouse_sensitivity)
+		if not turning:
+			_look(-motion.screen_relative * MOUSE_RADIANS * Settings.mouse_sensitivity)
 	elif event.is_action_pressed(&"interact") and target != null and not frozen:
 		target.use(self)
 
 
 func _process(delta: float) -> void:
-	if station == null:
+	if station == null and not turning:
 		var stick := Input.get_vector(&"look_right", &"look_left", &"look_down", &"look_up")
 		_look(stick * stick.length() * STICK_RADIANS * delta)
 	_update_camera(delta)

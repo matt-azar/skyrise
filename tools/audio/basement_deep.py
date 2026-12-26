@@ -130,6 +130,20 @@ def loop_deep_water():
     return seamless(x, 1.5)
 
 
+def deep_stone_note():
+    """A sound block of stone struck with a mallet: low and dry, with a long hum. A G."""
+    knock = decay(band(noise(.12), 200, 1700), .035) * .8 + decay(sine(slide(150, 90, .12), .12), .06) * .8
+    hum = ring(196, [(.5, .25, 3.2), (1, 1, 3.6), (2.0, .22, 1.8), (2.76, .4, 1.1), (5.4, .14, .4), (8.9, .07, .15)], 4.2)
+    return _vault(mix(4.4, (0, knock, 1), (.002, shape(hum, .004, .6), .9)), 3.2, .3, 2000)
+
+
+def loop_deep_rollers():
+    """A block of stone creeping over logs on planks."""
+    long = 6
+    knocks = mix(long, *[(at + dice.uniform(-.05, .05), _wood(dice.uniform(58, 96), .35), dice.uniform(.25, .7)) for at in np.arange(.2, long - .4, .31)])
+    return echo_loop(seamless(band(noise(long + 1), 45, 260) * 1.3 + band(noise(long + 1), 300, 900) * .12, 1)[:int(long * RATE)] + knocks, 1.6, .25, 1500)
+
+
 def loop_deep_cistern():
     """A very large room holding its breath, with drips a long way off."""
     long = 23

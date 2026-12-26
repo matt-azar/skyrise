@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from 2fdfd0c9a605bb2ea1c291a2376975b4 as 0eb46e1d5b778c27558c22fc54178203
+
+[ext_resource type="Script" path="res://game/props/reststop/roof_cans.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.2, 0.16, 0.2)
+
+[node name="ReststopRoofCans" type="StaticBody3D" unique_id=278217267]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.08, 6.3)
+shape = SubResource("box_1")

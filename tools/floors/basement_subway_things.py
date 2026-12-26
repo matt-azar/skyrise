@@ -164,6 +164,60 @@ def round_bench():
     return prop(parts, merge=True, seats=places)
 
 
+def wheel_shop():
+    """Track for loose wheelsets, with a turntable at the origin. The main track runs along X and the scrap siding along +Z."""
+    rail, tie, timber = "#837c70 r0.32 m0.8", "#3a2c21 r0.9", "subway_planks"
+    parts = []
+
+    def track(start, end, south=False):
+        def lay(long, h, wide, along, y, across, m, **k):
+            return b(wide, h, long, across, y, along, m, **k) if south else b(long, h, wide, along, y, across, m, **k)
+        mid, long = (start + end) / 2, abs(end - start)
+        for side in (-0.72, 0.72):
+            parts.extend([lay(long, 0.03, 0.062, mid, 0.03, side, rail), lay(long, 0.018, 0.022, mid, 0.014, side, IRON), lay(long, 0.014, 0.12, mid, 0.004, side, IRON)])
+        n = round(long / 0.62)
+        for i in range(n):
+            parts.append(lay(0.2, 0.012, 2.0, min(start, end) + (i + 0.5) * long / n, 0, 0, tie))
+
+    track(-7.02, -1.02)
+    track(1.02, 6.42)
+    track(1.02, 5.37, True)
+    parts.append(lathe([[1.24, 0], [1.24, 0.05], [1.36, 0.05], [1.4, 0]], 0, 0, 0, IRON, sides=48))
+    # Baulks across the ends, bolted down, and one beyond the table.
+    for x, z, across, wide in ((-7.17, 0, False, 1.9), (6.57, 0, False, 1.9), (0, 5.52, True, 1.9), (0, -1.5, True, 1.7)):
+        size = lambda w, h, d, y, m, o=0.0, solid=False: b(*((w, h, d, x + o, y, z) if across else (d, h, w, x, y, z + o)), m, solid=solid, r=0.012 if h > 0.2 else None)
+        parts.append(size(wide, 0.52, 0.28, 0, timber, solid=True))
+        parts += [size(0.08, 0.54, 0.3, 0, IRON, o) for o in (-0.72, 0.72)]
+    # What each siding is for.
+    for x, z, yaw in ((6.86, 0, -90), (0, 5.81, 180)):
+        parts += [b(0.07, 1.45, 0.07, x + (0.06 if x else 0), 0, z + (0 if x else 0.06), IRON, solid=True), b(1.1, 0.3, 0.035, x, 1.15, z, GREEN, turn=[0, yaw, 0]), b(1.14, 0.34, 0.02, x, 1.13, z, BRASS, turn=[0, yaw, 0])]
+    # The lever's stand and the slate.
+    parts += [b(0.34, 0.03, 0.26, 1.62, 0, -1.3, IRON), s(0.16, 0.5, 0.12, 1.62, 0.03, -1.3, IRON, r=0.02), cyl(0.07, 0.17, 1.62, 0.41, -1.3, STEEL, turn=[90, 0, 0])]
+    parts += [b(0.05, 1.5, 0.05, 2.62 + k * 0.36, 0, -1.36, timber, solid=True) for k in (-1, 1)] + [b(0.05, 0.05, 0.5, 2.62 + k * 0.36, 0, -1.36, timber) for k in (-1, 1)]
+    parts += [b(0.92, 0.66, 0.03, 2.62, 0.79, -1.26, timber, turn=[-7, 0, 0]), b(0.84, 0.58, 0.034, 2.62, 0.83, -1.257, "#23272a r0.8", turn=[-7, 0, 0]), hit(0.9, 1.5, 0.12, 2.62, 0, -1.3)]
+    return prop(parts, merge=True, script=PATH + "wheel_shop", moves=True)
+
+
+def horseshoe_pit():
+    """A stake in a box of sand, with the line and the pegs 5.8 m away at +Z."""
+    timber, post = "subway_planks", "#3f2e21 r0.85"
+    import random
+    dice = random.Random(1904)
+    parts = [b(1.9, 0.05, 2.2, 0, 0, 0, "greenhouse_sand")]
+    parts += [sph(dice.uniform(0.3, 0.7), dice.uniform(0.04, 0.08), dice.uniform(0.3, 0.7), dice.uniform(-0.6, 0.6), 0.034, dice.uniform(-0.75, 0.75), "greenhouse_sand", sides=14) for _ in range(9)]
+    parts += [b(0.09, 0.09, 2.38, x * 1.0, 0, 0, timber, r=0.012) for x in (-1, 1)] + [b(1.92, 0.09, 0.09, 0, 0, z * 1.15, timber, r=0.012) for z in (-1, 1)]
+    parts += [b(0.02, 0.012, 0.02, x, 0.086, z, STEEL) for x in (-1, 1) for z in (-1.05, 0, 1.05)]
+    # Boards behind it stop a long throw.
+    parts += [s(0.1, 0.95, 0.1, x, 0, -1.72, post) for x in (-1.25, 0, 1.25)] + [b(2.7, 0.19, 0.035, 0, 0.08 + 0.21 * i, -1.65, timber, turn=[0, 0, 0.3 * (-1) ** i]) for i in range(4)] + [hit(2.7, 0.92, 0.08, 0, 0, -1.67)]
+    parts += [b(1.9, 0.014, 0.12, 0, 0, 5.8, "#c9bfa4 r0.8")]
+    # The pegs and the slate.
+    x, y, z = 1.32, 1.02, 6.0
+    parts += [s(0.08, 1.3, 0.08, x + k * 0.52, 0, z - 0.02, post) for k in (-1, 1)] + [lathe([[0, 0], [0.05, 0], [0.055, 0.02], [0.03, 0.05], [0, 0.07]], x + k * 0.52, 1.3, z - 0.02, IRON, sides=10) for k in (-1, 1)]
+    parts += [b(1.04, 0.11, 0.035, x, y - 0.055, z - 0.015, timber), b(0.98, 0.34, 0.03, x, y - 0.53, z - 0.012, post), b(0.9, 0.27, 0.034, x, y - 0.495, z - 0.008, "#23272a r0.8")]
+    parts += [cyl(0.014, 0.06, x + (i - 1.5) * 0.19, y - 0.03, z + 0.025, IRON, turn=[90, 0, 0]) for i in range(4)]
+    return prop(parts, merge=True, script=PATH + "horseshoe_pit", moves=True)
+
+
 KINDS = {
     **car.KINDS,
     "subway_train": prop([], script=PATH + "train"),
@@ -171,6 +225,7 @@ KINDS = {
     "subway_keeper": prop([], script=PATH + "keeper"),
     "subway_water": prop([], script=PATH + "water"),
     "subway_steam": prop([], script=PATH + "steam"),
+    "subway_wheel_shop": wheel_shop(), "subway_horseshoe_pit": horseshoe_pit(),
     "subway_print": prop([], script=PATH + "print"),
     "subway_rungs": prop([], script=PATH + "rungs"),
     "subway_glove": prop([], script=PATH + "glove"),
@@ -480,6 +535,7 @@ def build(props, lights):
     pic("court_seaside", "seaside", 27.5, 12.87, 180, 2.6, across=1.3)
     pic("court_comet", "vaudeville", 18, -13.87, 0, 2.6, across=1.3)
     pic("s_signals", "signals", 32, 12.85, 180, 2.55, frame="none")
+    put("horseshoes", "horseshoe_pit", 19, -8.6)
     paper("coach_rules", "coach_rules", 34.2, 12.86, 180, 1.95, True)
     # The lobby with the unfinished mosaic.
     put("mosaic", "mosaic", 33.13, -21, 90, y=2.1)
@@ -564,6 +620,7 @@ def build(props, lights):
     put("glove_driver", "glove", -60.4, 13.75, 130, y=0.905, which=2)
     paper("inspection", "inspection", -56.3, 13.75, 0, BED + 0.905)
     put("shop_lockers", "lockers", -77.6, 24, 90)
+    put("wheel_shop", "wheel_shop", -66, 19.5)
     # Under the river, and what is there.
     put("ghost_phone", "telephone", 173.4, 37.13, 0, floor=-1.35, place="tallow")
     put("ghost_call", "call_button", 174.6, 37.13, 0, floor=-1.55, stop="tallow")

@@ -4,7 +4,7 @@
 [ext_resource type="LightmapGIData" path="res://floors/casino/light.lmbake" id="2_cjvrk"]
 
 [node name="Casino" type="Node3D" unique_id=1579727524]
-metadata/bake_key = "92ebb5b94525e88952bb9b2347ac302d"
+metadata/bake_key = "89a1302096321b61a06368abb5f55811"
 
 [node name="Floor" parent="." unique_id=1321185389 instance=ExtResource("1_6wpya")]
 
