@@ -50,10 +50,11 @@ vec4 fires(vec3 from, vec3 way) {
 		float line = smoothstep(0.10 * it.y, 0.0, abs(r - it.x + it.y * 0.36));
 		float band = smoothstep(it.x - it.y * 0.42, it.x - it.y * 0.2, r) * smoothstep(it.x + it.y * (0.62 * (it.z - 1.0) + 0.75), it.x + it.y * (0.62 * (it.z - 1.0) + 0.3), r);
 		if (band + line > 0.0) {
-			float x = fract((a - spin[i]) / TAU_ * it.w + 0.5);
-			float y = fract((r - it.x + it.y * 0.4) / (it.y * 0.62));
-			float body = smoothstep(0.42, 0.12, abs(x - 0.5)) * 0.5 + 0.5 * smoothstep(0.2, 0.6, y);
-			found = vec4(ember(float(i)) * (band * (0.25 + 0.65 * body) + line * 0.9), clamp(band * 0.8 + line, 0.0, 1.0));
+			float high = (r - it.x + it.y * 0.4) / (it.y * 0.62);
+			float x = fract((a - spin[i]) / TAU_ * it.w + 0.5 + 0.5 * floor(high)); // Each row stands between those of the last.
+			float y = fract(high);
+			float body = smoothstep(1.1, 0.0, length(vec2((x - 0.5) * 2.4, (y - 0.5) * 2.0)));
+			found = vec4(ember(float(i)) * (band * (0.42 + 0.40 * body) + line * 0.9), clamp(band * 0.8 + line, 0.0, 1.0));
 		}
 	}
 	return found;
@@ -90,7 +91,7 @@ vec3 rose(vec3 from, vec3 way, vec2 shift, mat4 to_clip, mat4 from_clip) {
 		vec4 back = from_clip * vec4(uv * 2.0 - 1.0, texture(depth, uv).r, 1.0);
 		float is_far = -back.z / back.w;
 		vec2 inside = smoothstep(vec2(0.0), vec2(0.07), uv) * smoothstep(vec2(1.0), vec2(0.93), uv);
-		float good = inside.x * inside.y * smoothstep(0.62, 0.72, is_far / clip.w);
+		float good = inside.x * inside.y * smoothstep(0.24, 0.30, is_far / clip.w); // Seraphs and angels before it count too, or they would cut holes.
 		color = mix(color, textureLod(drawn, uv, 1.0).rgb, good);
 	}
 	return color;

@@ -17,7 +17,7 @@ open a point is, green and blue how much of the first and second key light reach
 shadows. The colors and strengths belong to the level (`finale_ground`'s `set`) and can change
 while the game runs. Live lamps come on top.
 
-Needs numpy, scipy, scikit-image, trimesh and fast-simplification.
+Needs numpy, scipy, scikit-image, trimesh and fast-simplification, and land/d88.py also meshoptimizer.
 """
 import json
 import struct
