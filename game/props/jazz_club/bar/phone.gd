@@ -8,6 +8,13 @@ func _init() -> void:
 	own = "2740147"
 	paint = "#0e0d10 r0.2"
 	answers = ["phone_2", "phone_1", "phone_3"]
+	dial_at = Vector3(0, 0.0625, 0.0655)
+	slope = PI / 4.0
+
+
+func _make_phone() -> void:
+	_receiver = pivot(Vector3(0, 0.122, -0.011))
+	part(LullShapes.mesh("PhoneHandset"), Vector3.ZERO, _receiver)
 
 
 func _say(line: String) -> void:

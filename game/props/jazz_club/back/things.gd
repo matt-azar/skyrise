@@ -142,10 +142,7 @@ func _lost() -> void:
 		made.box(Vector3(0.03, 0.65, 0.024), Vector3(side * 0.465, 0, 0.012), "#5a3a22 r0.5")
 	made.box(Vector3(0.36, 0.07, 0.002), Vector3(0, 0.25, 0.016), "#e9dfc4 r0.9")
 	# A glove, an earring, a key, a harmonica, a feather and a ticket.
-	made.rounded(Vector3(0.075, 0.1, 0.012), 0.005, Vector3(-0.33, 0.02, 0.022), "#e6dabd r0.8")
-	for n: int in 4:
-		made.rounded(Vector3(0.016, 0.07, 0.012), 0.005, Vector3(-0.36 + n * 0.0195, 0.1 - 0.008 * absf(n - 1.5), 0.022), "#e6dabd r0.8")
-	made.rounded(Vector3(0.016, 0.055, 0.012), 0.005, Vector3(-0.283, 0.05, 0.022), "#e6dabd r0.8", Vector3(0, 0, -28))
+	made.whole(LullShapes.mesh("RaisedGlove"), Transform3D(Basis(Vector3.BACK, 0.12).scaled_local(Vector3(0.85, 0.62, 0.45)), Vector3(-0.33, -0.08, 0.028)))
 	made.ball(Vector3(0.014, 0.014, 0.008), Vector3(-0.13, 0.1, 0.02), BRASS, Vector3.ZERO, 10)
 	made.ball(Vector3(0.016, 0.026, 0.012), Vector3(-0.13, 0.075, 0.022), "#7fc4b0 r0.05 m0.2", Vector3.ZERO, 10)
 	made.tube([Vector3(0.05, 0.1, 0.02), Vector3(0.05, 0.035, 0.02)], 0.004, BRASS, 8)
@@ -156,7 +153,7 @@ func _lost() -> void:
 	for n: int in 9:
 		made.box(Vector3(0.03 - absf(n - 4) * 0.004, 0.017, 0.001), Vector3(-0.14 + n * 0.012, -0.1 - n * 0.013, 0.02), "#2f5a6e r0.8", Vector3(0, 0, 40))
 	made.box(Vector3(0.1, 0.055, 0.0015), Vector3(0.12, -0.13, 0.017), "#d9694f r0.9", Vector3(0, 0, 6))
-	made.lathe([Vector2(0.09, 0), Vector2(0.092, 0.004), Vector2(0.055, 0.01), Vector2(0.05, 0.05), Vector2(0.03, 0.06), Vector2(0, 0.055)], Vector3(0.32, -0.12, 0.02), "#3f5a48 r0.95", Vector3(90, 0, 0), 22)
+	made.whole(LullShapes.mesh("HatGreen"), Transform3D(Basis(Vector3.RIGHT, PI / 2.0).scaled_local(Vector3.ONE * 0.75), Vector3(0.32, -0.14, 0.018)))
 	put(made)
 	words("LEFT BEHIND", 0.036, Vector3(0, 0.25, 0.0175), Color("2a2620"), "typed")
 	words("ADMIT ONE\nMARCH 1", 0.013, Vector3(0.12, -0.13, 0.0183), Color("2a1a14"), "deco").rotation.z = deg_to_rad(6)
@@ -198,18 +195,7 @@ func _warm() -> void:
 func _flowers() -> void:
 	var made := BowlingAssembly.new()
 	made.lathe([Vector2(0.045, 0), Vector2(0.05, 0.01), Vector2(0.036, 0.08), Vector2(0.05, 0.19), Vector2(0.062, 0.21), Vector2(0.056, 0.21), Vector2(0.045, 0.19), Vector2(0, 0.18)], Vector3.ZERO, "#cfdfe0 r0.05 m0.1", Vector3.ZERO, 22)
-	var dark := Color(paint.get_slice(" ", 0)).darkened(0.35)
-	for i: int in 15:
-		var a := i * 2.4
-		var out := 0.03 * sqrt(float(i))
-		var tip := Vector3(cos(a) * out * 1.15, 0.37 - out * 0.75 + 0.012 * sin(i * 2.0), sin(a) * out * 1.15)
-		made.tube([Vector3(cos(a) * 0.012, 0.16, sin(a) * 0.012), tip], 0.0028, "#4a6a3a r0.8", 5)
-		var lean := Vector3(sin(a) * out * 260.0, 0, -cos(a) * out * 260.0)
-		made.ball(Vector3(0.052, 0.046, 0.052), tip + Vector3(0, 0.012, 0), paint, lean, 10) # A rose: a bud in two cups of petals.
-		made.lathe([Vector2(0.008, -0.012), Vector2(0.026, 0.004), Vector2(0.03, 0.03), Vector2(0.026, 0.028), Vector2(0.02, 0.012)], tip + Vector3(0, 0.006, 0), paint, lean, 9)
-		made.ball(Vector3(0.022, 0.012, 0.022), tip + Vector3(0, 0.036, 0), "#" + dark.to_html(false) + " r0.8", lean, 8)
-		if i % 2 == 0:
-			made.ball(Vector3(0.028, 0.004, 0.06), tip * Vector3(1.3, 0.78, 1.3), "#3f5f38 r0.7", Vector3(25, -rad_to_deg(a) + 90.0, 0), 8)
+	made.whole(LullShapes.mesh("RosesRed" if Color(paint.get_slice(" ", 0)).g < 0.5 else "RosesCream"), Transform3D.IDENTITY)
 	made.box(Vector3(0.09, 0.055, 0.0012), Vector3(0.05, 0.24, 0.085), "#efe7d0 r0.9", Vector3(-14, 18, 5))
 	put(made)
 	look("Read the card", Vector3(0.14, 0.09, 0.08), Vector3(0.05, 0.24, 0.09), [card])
@@ -225,9 +211,8 @@ func _hats() -> void:
 	put(made)
 	var hat := pivot(Vector3(0, 0.02, 0))
 	var felt := BowlingAssembly.new()
-	felt.lathe([Vector2(0.15, 0.06), Vector2(0.152, 0.066), Vector2(0.085, 0.075), Vector2(0.08, 0.12), Vector2(0.05, 0.145), Vector2(0, 0.14)], Vector3.ZERO, "#18203f r0.95", Vector3.ZERO, 26)
-	felt.lathe([Vector2(0.086, 0.076), Vector2(0.084, 0.095)], Vector3.ZERO, "#d9694f r0.6", Vector3.ZERO, 26)
-	felt.tube([Vector3(0.08, 0.09, 0), Vector3(0.12, 0.15, -0.03), Vector3(0.1, 0.21, -0.09)], 0.004, "#e9dfc4 r0.9", 6)
+	felt.whole(LullShapes.mesh("HatNavy"), Transform3D(Basis(Vector3.UP, 0.6), Vector3(0, 0.035, 0)))
+	felt.tube([Vector3(0.08, 0.06, 0), Vector3(0.12, 0.12, -0.03), Vector3(0.1, 0.18, -0.09)], 0.004, "#e9dfc4 r0.9", 6)
 	put(felt, hat)
 	var lid := pivot(Vector3(0, 0.16, 0))
 	var top := BowlingAssembly.new()
@@ -241,19 +226,11 @@ func _hats() -> void:
 
 
 func _shoes() -> void:
-	var paints: Array[String] = ["#c79a4a r0.3 m0.7", "#7a2430 r0.3", "#e6dabd r0.35"]
-	for i: int in paints.size():
-		for side: float in [-1.0, 1.0]:
-			var made := BowlingAssembly.new() # Evening shoes, with a heel and a strap.
-			var p := paints[i]
-			made.tube([Vector3(0, 0.062, 0.075), Vector3(0, 0.05, 0.03), Vector3(0, 0.02, -0.03), Vector3(0, 0.009, -0.1)], 0.022, p, 10)
-			made.ball(Vector3(0.062, 0.034, 0.1), Vector3(0, 0.02, -0.085), p, Vector3(4, 0, 0), 14)
-			made.lathe([Vector2(0.006, 0), Vector2(0.008, 0.02), Vector2(0.018, 0.06)], Vector3(0, 0, 0.08), p, Vector3.ZERO, 10)
-			made.lathe([Vector2(0.024, 0), Vector2(0.027, 0.03), Vector2(0.024, 0.032)], Vector3(0, 0.06, 0.075), p, Vector3.ZERO, 12)
-			made.ball(Vector3(0.036, 0.01, 0.07), Vector3(0, 0.062, 0.05), "#e6c9c0 r0.9", Vector3(18, 0, 0), 10)
-			made.tube([Vector3(-0.026, 0.05, 0.04), Vector3(0, 0.085, 0.025), Vector3(0.026, 0.05, 0.04)], 0.003, p, 6)
-			var shoe := put(made, self, Vector3(-0.26 + i * 0.26 + side * 0.045, 0, 0))
-			shoe.rotation.y = PI + side * 0.1
+	var made := BowlingAssembly.new()
+	var pairs: Array[String] = ["PumpsGold", "PumpsRed", "PumpsIvory"]
+	for i: int in pairs.size():
+		made.whole(LullShapes.mesh(pairs[i]), Transform3D(Basis(Vector3.UP, 0.12 * (i - 1)), Vector3(-0.26 + i * 0.26, 0, 0)))
+	put(made)
 	look("Look at the stage shoes", Vector3(0.78, 0.16, 0.26), Vector3(0, 0.08, 0), ["Evening shoes in gold, red and ivory. The soles are worn."])
 
 
@@ -262,10 +239,7 @@ func _gloves() -> void:
 	for side: float in [-1.0, 1.0]: # On a stand of two wooden hands.
 		var x := side * 0.075
 		made.cylinder(0.034, 0.012, Vector3(x, 0.006, 0), "#5a3a22 r0.4", Vector3.ZERO, 18)
-		made.lathe([Vector2(0.03, 0), Vector2(0.034, 0.05), Vector2(0.026, 0.2), Vector2(0.03, 0.24), Vector2(0.024, 0.27), Vector2(0, 0.27)], Vector3(x, 0.01, 0), "#e6dabd r0.35", Vector3.ZERO, 16)
-		for n: int in 4:
-			made.tube([Vector3(x - 0.02 + n * 0.0135, 0.262, 0), Vector3(x - 0.025 + n * 0.017, 0.335 - 0.006 * absf(n - 1.5) * 2.0, 0.006)], 0.0068, "#e6dabd r0.35", 8)
-		made.tube([Vector3(x + side * -0.024, 0.225, 0.006), Vector3(x + side * -0.044, 0.265, 0.02)], 0.0072, "#e6dabd r0.35", 8)
+		made.whole(LullShapes.mesh("RaisedGlove"), Transform3D(Basis(Vector3.UP, 0.0 if side > 0.0 else PI), Vector3(x, 0.006, 0)))
 	put(made)
 	look("Try on the gloves", Vector3(0.24, 0.36, 0.12), Vector3(0, 0.18, 0), ["Long satin gloves. They are too small for you."], self, "hotel_coat", -14.0)
 

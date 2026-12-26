@@ -122,14 +122,6 @@ def sputnik():
     return parts
 
 
-def leaf(i):
-    """One blade of a snake plant, leaning out of its pot."""
-    tall, wide, lean, way = 0.5 + (i * 37 % 7) * 0.06, 0.028 + (i % 3) * 0.004, 4 + (i * 5 % 12), i * 137.5
-    r = 0.03 + (i % 4) * 0.02 + tall / 2 * math.sin(math.radians(lean))
-    a = math.radians(way)
-    return prism([[-wide * 0.6, 0], [wide * 0.6, 0], [wide, tall * 0.4], [wide * 0.7, tall * 0.8], [0, tall], [-wide * 0.7, tall * 0.8], [-wide, tall * 0.4]], 0.006, r * math.sin(a), 0.36, r * math.cos(a), ["#2f6b3c r0.5", "#4a8a4c r0.5", "#254f30 r0.5"][i % 3], turn=[lean, way % 360, 0])
-
-
 ROUND = [[0.86 * math.cos(a), 0.86 * math.sin(a)] for a in (2 * math.pi * i / 36 for i in range(36))]
 SMALL = [[0.88 * math.cos(a), 0.88 * math.sin(a)] for a in (2 * math.pi * i / 36 for i in range(36))]
 
@@ -167,7 +159,7 @@ PROPS = {
     "casino_poker_ashstand": prop([cyl(0.26, 0.02, 0, 0, 0, BRASS), cyl(0.022, 0.55, 0, 0.02, 0, BRASS), lathe([[0.001, 0], [0.05, 0], [0.12, 0.045], [0.115, 0.05], [0.05, 0.015], [0.001, 0.014]], 0, 0.56, 0, CHROME, 18), hit(0.2, 0.6, 0.2, 0, 0, 0)]),
     "casino_poker_planter": prop([lathe([[0.001, 0.12], [0.13, 0.12], [0.2, 0.42], [0.185, 0.42], [0.16, 0.36], [0.001, 0.36]], 0, 0, 0, TURQUOISE, 20), cyl(0.33, 0.02, 0, 0.36, 0, "#2a1d14 r1"), hit(0.36, 0.9, 0.36, 0, 0, 0)]
         + [tube([[0.1 * math.cos(a), 0.14, 0.1 * math.sin(a)], [0.17 * math.cos(a), 0, 0.17 * math.sin(a)]], 0.012, BRASS, sides=6) for a in (0.6, 2.7, 4.8)]
-        + [leaf(i) for i in range(15)]),
+        , models=[model("snake_plant", 0, 0.355, 0, 40, 1.3)]),
     "casino_poker_wires": prop([cyl(0.01, 0.5, 0, 0, 0, BRASS), cyl(0.05, 0.015, 0, 0.455, 0, BRASS)], merge=True),
 }
 

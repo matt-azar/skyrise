@@ -167,9 +167,7 @@
       {"size": [0.024, 0.024, 0.012], "at": [0.12, 0.67, -0.221], "material": "#3f1c15 r0.4", "solid": false, "shape": "sphere", "sides": 8},
       {"size": [0.024, 0.024, 0.012], "at": [0.36, 0.67, -0.221], "material": "#3f1c15 r0.4", "solid": false, "shape": "sphere", "sides": 8},
       {"size": [0.024, 0.024, 0.012], "at": [0.6, 0.67, -0.221], "material": "#3f1c15 r0.4", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.06, 0.02, 0.8], "at": [0.32, 0.43, 0.09], "material": "#7a2f3a r0.95", "radius": 0.008, "solid": false},
-      {"size": [0.62, 0.05, 0.66], "at": [0.44, 0.425, 0.09], "material": "#33486a r0.95", "radius": 0.024, "solid": false},
-      {"size": [0.5, 0.045, 0.6], "at": [0.46, 0.465, 0.07], "material": "#3b5278 r0.95", "radius": 0.022, "turn": [0, 5, 1], "solid": false}
+      {"shape": "model", "scene": "res://art/models/jazz_things/jazz_things.gltf", "only": "ThrowBlue", "size": [0.57264, 0.08409, 0.60912], "at": [0.45, 0.428, 0.08], "material": "none", "solid": false, "turn": [0, 4, 0]}
     ]},
     "jazz_office_recorder": {"merge": true, "lods": true, "script": "res://game/props/jazz_club/office/recorder.gd", "boxes": [
       {"size": [0.4, 0.025, 0.4], "at": [0, 0.55, 0], "material": "#7a4a28 r0.45", "radius": 0.008},
@@ -286,14 +284,14 @@
       {"size": [2.3, 0.0084, 1.4], "at": [0, 0, 0], "material": "#b98a52 r0.98", "solid": false},
       {"size": [2.27, 0.0092, 1.37], "at": [0, 0, 0], "material": "#5a1f2a r0.98", "solid": false}
     ]},
-    "jazz_office_basket": {"merge": true, "lods": true, "script": "res://game/props/jazz_club/office/basket.gd", "boxes": [
+    "jazz_office_basket": {"script": "res://game/props/jazz_club/office/basket.gd", "boxes": [
       {"size": [0.3, 0.31, 0.3], "at": [0, 0, 0], "material": "#8a6a42 r0.95", "solid": false, "shape": "lathe", "points": [[0.1, 0], [0.145, 0.3], [0.15, 0.31], [0.14, 0.31], [0.095, 0.01], [0, 0.01], [0, 0]], "sides": 20},
       {"size": [0.26, 0.3, 0.26], "at": [0, 0, 0], "material": "none"},
-      {"size": [0.075, 0.06, 0.07], "at": [-0.017, 0.12, 0.0298], "material": "#e8dfc6 r0.9", "solid": false, "shape": "sphere", "sides": 7},
-      {"size": [0.075, 0.06, 0.07], "at": [-0.0435, 0.15, -0.0009], "material": "#e8dfc6 r0.9", "solid": false, "shape": "sphere", "sides": 7},
-      {"size": [0.075, 0.06, 0.07], "at": [-0.0099, 0.18, -0.0198], "material": "#e8dfc6 r0.9", "solid": false, "shape": "sphere", "sides": 7},
-      {"size": [0.075, 0.06, 0.07], "at": [0.0383, 0.21, -0.005], "material": "#e8dfc6 r0.9", "solid": false, "shape": "sphere", "sides": 7},
-      {"size": [0.075, 0.06, 0.07], "at": [-0.0183, 0.24, -0.0368], "material": "#e8dfc6 r0.9", "solid": false, "shape": "sphere", "sides": 7}
+      {"shape": "model", "scene": "res://art/models/jazz_things/jazz_things.gltf", "only": "PaperA", "size": [0.07226, 0.07734, 0.07849], "at": [0.045, 0.13, 0], "material": "none", "solid": false, "turn": [118.76526889714131, 287.15437215234635, 0]},
+      {"shape": "model", "scene": "res://art/models/jazz_things/jazz_things.gltf", "only": "PaperB", "size": [0.07093, 0.07901, 0.07755], "at": [-0.0332, 0.156, 0.0304], "material": "none", "solid": false, "turn": [23.549154864921483, 176.80956146088653, 0]},
+      {"shape": "model", "scene": "res://art/models/jazz_things/jazz_things.gltf", "only": "PaperA", "size": [0.07226, 0.07734, 0.07849], "at": [0.0039, 0.182, -0.0448], "material": "none", "solid": false, "turn": [144.41827762954762, 108.77251414178171, 0]},
+      {"shape": "model", "scene": "res://art/models/jazz_things/jazz_things.gltf", "only": "PaperB", "size": [0.07093, 0.07901, 0.07755], "at": [0.0274, 0.208, 0.0357], "material": "none", "solid": false, "turn": [317.7499963300521, 161.92208846061212, 0]},
+      {"shape": "model", "scene": "res://art/models/jazz_things/jazz_things.gltf", "only": "PaperA", "size": [0.07226, 0.07734, 0.07849], "at": [-0.0443, 0.234, -0.0078], "material": "none", "solid": false, "turn": [114.26290669123156, 47.41576090198178, 0]}
     ]},
     "jazz_office_cartons": {"merge": true, "lods": true, "boxes": [
       {"size": [0.42, 0.3, 0.32], "at": [-0.02, 0, 0], "material": "#8a6a42 r0.95", "radius": 0.004, "turn": [0, 3, 0], "solid": false},
@@ -449,8 +447,7 @@
       {"size": [0.21, 0.018, 0.018], "at": [0, 0.18, -0.12], "material": "#4a2a18 r0.5", "solid": false}
     ]},
     "jazz_office_hat": {"script": "res://game/props/jazz_club/office/hat.gd", "boxes": [
-      {"size": [0.316, 0.105, 0.316], "at": [0.1, 0, 0.1], "material": "#4a4640 r0.95", "solid": false, "shape": "lathe", "points": [[0.075, 0], [0.145, 0.004], [0.158, 0.014], [0.146, 0.012], [0.09, 0.008], [0.086, 0.07], [0.075, 0.105], [0.04, 0.095], [0, 0.09]], "sides": 28},
-      {"size": [0.183, 0.034, 0.183], "at": [0.1, 0, 0.1], "material": "#1c1a1c r0.6", "solid": false, "shape": "lathe", "points": [[0.0915, 0.01], [0.0885, 0.034]], "sides": 28}
+      {"shape": "model", "scene": "res://art/models/jazz_wear/jazz_wear.gltf", "only": "HatBrown", "size": [0.279, 0.12221, 0.33], "at": [0.1, 0, 0.1], "material": "none", "solid": false, "turn": [0, -30, 0]}
     ]},
     "jazz_office_licence_frame": {"merge": true, "lods": true, "boxes": [
       {"size": [0.38, 0.46, 0.008], "at": [0, -0.23, 0.0025], "material": "#4a2a18 r0.5", "solid": false},

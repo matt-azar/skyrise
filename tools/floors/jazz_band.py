@@ -12,14 +12,9 @@ B = "jazz_club/band/"
 STAGE_Y, WEST = 0.6, -90
 
 
-def chair(seat=OXHIDE, z=0.0):
+def chair():
     """A bentwood chair facing +Z."""
-    legs = [tube([[x * 0.15, 0, f * 0.15 + z], [x * 0.155, 0.44, f * 0.13 + z]], 0.012, WOOD_LOOSE) for x in (-1, 1) for f in (1,)]
-    back = [tube([[-0.17, 0, -0.19 + z], [-0.165, 0.45, -0.15 + z], [-0.17, 0.72, -0.2 + z], [-0.135, 0.85, -0.225 + z], [0, 0.89, -0.235 + z], [0.135, 0.85, -0.225 + z], [0.17, 0.72, -0.2 + z], [0.165, 0.45, -0.15 + z], [0.17, 0, -0.19 + z]], 0.0125, WOOD_LOOSE),
-            tube([[-0.1, 0.45, -0.155 + z], [-0.1, 0.66, -0.19 + z], [0, 0.78, -0.213 + z], [0.1, 0.66, -0.19 + z], [0.1, 0.45, -0.155 + z]], 0.009, WOOD_LOOSE)]
-    ring = [tube([[0.15 * math.cos(a), 0, 0.15 * math.sin(a) + z] for a in (i * math.pi / 10 for i in range(21))], 0.007, WOOD_LOOSE, y=0.22)]
-    seat_ = [lathe([[0, 0], [0.19, 0], [0.2, 0.01], [0.2, 0.026], [0.19, 0.034], [0, 0.034]], 0, 0.425, z, WOOD_LOOSE, sides=28), lathe([[0, 0], [0.165, 0], [0.17, 0.01], [0.15, 0.02], [0, 0.026]], 0, 0.455, z, seat, sides=28)]
-    return legs + back + ring + seat_ + [s(0.36, 0.86, 0.4, 0, 0, -0.03 + z, "none")]
+    return cafe_chair(OXHIDE) + [s(0.36, 0.86, 0.4, 0, 0, -0.03, "none")]
 
 
 def front():

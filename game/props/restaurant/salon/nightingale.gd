@@ -6,7 +6,6 @@ extends Prop
 const PERCH := Vector3(0, 1.33, 0)
 const TURNS := 3
 const SONG := 15.0
-const BLUE := "#1f6f78 r0.3 m0.5"
 const GOLD := "#c79a4e r0.28 m0.9"
 
 var wound := 0
@@ -46,22 +45,16 @@ func _ready() -> void:
 func _build_bird() -> void:
 	_bird = pivot(PERCH)
 	_bird.rotation.y = -0.35
-	var body := part(Shapes.sphere(Vector3(0.05, 0.055, 0.088), Blocks.material(BLUE), 18), Vector3(0, 0.034, 0), _bird)
-	body.rotation.x = -0.45
-	var breast := part(Shapes.sphere(Vector3(0.04, 0.042, 0.04), Blocks.material(GOLD), 14), Vector3(0, 0.034, 0.02), _bird)
-	breast.rotation.x = -0.45
+	part(RestShapes.mesh("BirdBody"), Vector3(0, 0.034, 0), _bird)
 	for side: float in [-1.0, 1.0]:
 		tube([Vector3(side * 0.009, 0.0, 0.0), Vector3(side * 0.01, 0.02, -0.002)], 0.0018, GOLD, _bird)
 		var wing := pivot(Vector3(side * 0.024, 0.045, 0.006), _bird)
-		var feathers := part(Shapes.prism(PackedVector2Array([Vector2(0.014, 0.012), Vector2(0.018, -0.008), Vector2(-0.03, -0.022), Vector2(-0.056, -0.018), Vector2(-0.03, 0.006)]), 0.004, Blocks.material("#154f58 r0.3 m0.5")), Vector3.ZERO, wing)
-		feathers.rotation = Vector3(0, -PI / 2.0, 0)
+		part(RestShapes.mesh("BirdWing"), Vector3.ZERO, wing).scale.x = -side
 		_wings.append(wing)
 	_tail = pivot(Vector3(0, 0.022, -0.036), _bird)
-	for i: int in 3:
-		var feather := part(Shapes.prism(PackedVector2Array([Vector2(-0.004, 0), Vector2(0.004, 0), Vector2(0.007, 0.05), Vector2(0, 0.058), Vector2(-0.007, 0.05)]), 0.002, Blocks.material("#154f58 r0.3 m0.5")), Vector3.ZERO, _tail)
-		feather.rotation = Vector3(-PI / 2.0 - 0.25, (i - 1) * 0.22, 0)
+	part(RestShapes.mesh("BirdTail"), Vector3.ZERO, _tail).rotation.x = -0.25
 	_head = pivot(Vector3(0, 0.068, 0.022), _bird)
-	part(Shapes.sphere(Vector3(0.036, 0.034, 0.038), Blocks.material(BLUE), 16), Vector3.ZERO, _head)
+	part(RestShapes.mesh("BirdHead"), Vector3.ZERO, _head)
 	for side: float in [-1.0, 1.0]:
 		ball(0.0042, Vector3(side * 0.0155, 0.005, 0.008), "#a02030 r0.05 g0.3", _head)
 	for jaw: float in [1.0, -1.0]:

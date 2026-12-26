@@ -176,10 +176,7 @@ def stool():
 
 
 def corks():
-    parts = [lathe([[0, 0], [0.17, 0], [0.2, 0.3], [0.21, 0.31], [0.19, 0.3], [0.18, 0.24], [0, 0.24]], 0, 0, 0, "#8a6636 r0.95", sides=18), hit(0.36, 0.3, 0.36, 0, 0, 0)]
-    for i in range(38):
-        a, r = i * 2.4, 0.165 * math.sqrt((i % 19) / 19)
-        parts.append(b(0.045, 0.022, 0.022, r * math.cos(a), 0.235 + 0.02 * (i // 19) + 0.02 * (1 - r / 0.17), r * math.sin(a), CORK if i % 3 else "#8a5a3a r0.95", r=0.008, turn=[0, i * 53, i * 29 % 60 - 30]))
+    parts = [shaped("CorkBasket"), hit(0.36, 0.3, 0.36, 0, 0, 0)]
     return prop(parts, script=S + "remark", merge=True)
 
 
@@ -274,7 +271,7 @@ def bench():
 
 
 def cot():
-    parts = [b(2.0, 0.05, 0.78, 0, 0.26, 0, IRON), b(1.94, 0.15, 0.76, 0, 0.31, 0, "#e6dcc4 r0.95", r=0.05), b(1.45, 0.05, 0.82, 0.24, 0.43, 0, PEACOCK, r=0.02), b(0.42, 0.1, 0.6, -0.74, 0.45, 0, LINEN, r=0.045), b(0.05, 0.02, 0.82, -0.46, 0.475, 0, LINEN, r=0.008)]
+    parts = [b(2.0, 0.05, 0.78, 0, 0.26, 0, IRON), b(1.94, 0.15, 0.76, 0, 0.31, 0, "#e6dcc4 r0.95", r=0.05), shaped("Bedspread", 0.24, 0.47, 0), shaped("BedPillow", -0.74, 0.44, 0)]
     for x, h in ((-1.0, 0.95), (1.0, 0.75)):
         parts += [tube(bend([x, 0, -0.36], [x, h * 0.6, -0.38], [x, h, -0.2], [x, h * 0.94, 0], [x, h, 0.2], [x, h * 0.6, 0.38], [x, 0, 0.36]), 0.016, IRON, sides=8), tube(bend([x, 0.3, -0.2], [x, h * 0.7, -0.08], [x, h * 0.92, 0]), 0.009, IRON, sides=6), tube(bend([x, 0.3, 0.2], [x, h * 0.7, 0.08], [x, h * 0.92, 0]), 0.009, IRON, sides=6)]
     return prop([*parts, hit(2.0, 0.46, 0.78, 0, 0, 0)], script=S + "remark", merge=True, seats=[{"at": [x, 0.49, 0.18], "size": [0.6, 0.8, 0.5]} for x in (0.0, 0.62)])
@@ -436,8 +433,7 @@ def staff_pegs():
 
 
 def log_basket():
-    parts = [lathe([[0, 0], [0.16, 0], [0.2, 0.26], [0.21, 0.27], [0.19, 0.26], [0.17, 0.12], [0, 0.12]], 0, 0, 0, "#8a6636 r0.95", sides=16), hit(0.34, 0.27, 0.34, 0, 0, 0)]
-    parts += [cyl(0.07, 0.34, x, y - 0.17, z, mat, turn=[14 * x / 0.1, 0, 90 - 60 * abs(z) / 0.1]) for x, y, z, mat in ((0, 0.25, -0.05, OAK), (0.02, 0.26, 0.05, "#6f5236 r0.95"), (-0.01, 0.31, 0, OAK_DARK))]
+    parts = [shaped("LogBasket"), hit(0.34, 0.27, 0.34, 0, 0, 0)]
     return prop(parts, merge=True)
 
 

@@ -777,12 +777,10 @@
       {"size": [0.034, 1.95, 0.034], "at": [0, -0.61, 0.34], "material": "jazz_wood_loose", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.017, 0], [0.017, 1.95], [0, 1.95]], "sides": 12},
       {"size": [1.91, 0.02, 0.68], "at": [0, 0.35, 0], "material": "#8b8a72 r0.95", "solid": false},
       {"size": [1.85, 0.07, 0.66], "at": [0, 0.37, 0], "material": "#e6dabd r0.6", "radius": 0.03, "solid": false},
-      {"size": [1.2, 0.03, 0.72], "at": [0.32, 0.435, 0], "material": "#18203f r0.6", "radius": 0.014, "solid": false},
-      {"size": [1.2, 0.16, 0.02], "at": [0.32, 0.3, 0.35], "material": "#18203f r0.6", "radius": 0.008, "solid": false},
-      {"size": [0.09, 0.034, 0.72], "at": [-0.2, 0.435, 0], "material": "#d9694f r0.55", "radius": 0.014, "solid": false},
-      {"size": [0.4, 0.1, 0.5], "at": [-0.72, 0.43, 0], "material": "#ece4d0 r0.95", "radius": 0.045, "solid": false},
-      {"size": [0.19, 0.006, 0.26], "at": [0.4, 0.468, 0.05], "material": "#efe6cf r0.9", "turn": [0, 24, 0], "solid": false},
-      {"size": [0.19, 0.003, 0.26], "at": [0.43, 0.474, 0.02], "material": "#e6dabd r0.9", "turn": [0, 9, 0], "solid": false}
+      {"shape": "model", "scene": "res://art/models/jazz_things/jazz_things.gltf", "only": "SpreadCot", "size": [1.20812, 0.01733, 0.83308], "at": [0.32, 0.44, 0], "material": "none", "solid": false},
+      {"shape": "model", "scene": "res://art/models/jazz_things/jazz_things.gltf", "only": "PillowCot", "size": [0.368, 0.14092, 0.575], "at": [-0.73, 0.436, 0], "material": "none", "solid": false, "turn": [0, 4, 0]},
+      {"size": [0.19, 0.006, 0.26], "at": [0.4, 0.459, 0.05], "material": "#efe6cf r0.9", "turn": [0, 24, 0], "solid": false},
+      {"size": [0.19, 0.003, 0.26], "at": [0.43, 0.465, 0.02], "material": "#e6dabd r0.9", "turn": [0, 9, 0], "solid": false}
     ]},
     "jazz_desk_coat": {"merge": true, "lods": true, "script": "res://game/props/jazz_club/desk/coat.gd", "boxes": [
       {"size": [0.34, 1.75, 0.34], "at": [0, 0, 0], "material": "none"},
@@ -799,15 +797,9 @@
       {"size": [0.1791, 0.16, 0.4237], "at": [0, 0, 0], "material": "jazz_wood_loose", "radius": 0.013, "solid": false, "shape": "tube", "points": [[0, 0.16, 0], [0.0389, 0.15, -0.0921], [0.0779, 0.02, -0.1842], [0.0896, 0.02, -0.2118]], "sides": 7},
       {"size": [0.1168, 1.68, 0.2763], "at": [0, 0, 0], "material": "jazz_wood_loose", "radius": 0.009, "solid": false, "shape": "tube", "points": [[0, 1.6, 0], [0.0389, 1.6, -0.0921], [0.0584, 1.68, -0.1382]], "sides": 6},
       {"size": [0.024, 0.024, 0.024], "at": [0.0584, 1.675, -0.1382], "material": "#c77a55 r0.3 m0.9", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.34, 1, 0.34], "at": [0.1474, 0.62, 0.0623], "material": "#5a5f6a r0.95", "solid": false, "shape": "lathe", "points": [[0.17, 0], [0.165, 0.3], [0.13, 0.7], [0.14, 0.86], [0.1, 0.95], [0.04, 1], [0, 1]], "sides": 16},
-      {"size": [0.34, 0.9, 0.1], "at": [0.1474, 0.62, 0.0623], "material": "#5a5f6a r0.95", "radius": 0.045, "solid": false, "shape": "tube", "points": [[-0.11, 0.9, 0], [-0.17, 0.6, 0.03], [-0.15, 0.3, 0.05]], "sides": 9},
-      {"size": [0.34, 0.9, 0.1], "at": [0.1474, 0.62, 0.0623], "material": "#5a5f6a r0.95", "radius": 0.045, "solid": false, "shape": "tube", "points": [[0.11, 0.9, 0], [0.17, 0.6, 0.03], [0.15, 0.3, 0.05]], "sides": 9},
-      {"size": [0.1, 0.4, 0.02], "at": [0.1474, 1.06, 0.2123], "material": "#d9694f r0.55", "radius": 0.008, "turn": [-4, 0, 3], "solid": false},
-      {"size": [0.02, 0.02, 0.01], "at": [0.1474, 0.85, 0.2143], "material": "#17130f r0.24", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.02, 0.02, 0.01], "at": [0.1474, 0.97, 0.2023], "material": "#17130f r0.24", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.02, 0.02, 0.01], "at": [0.1474, 1.09, 0.1903], "material": "#17130f r0.24", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.31, 0.112, 0.31], "at": [-0.1197, 1.68, -0.0506], "material": "#3b4358 r0.95", "turn": [8, 0, 6], "solid": false, "shape": "lathe", "points": [[0, 0], [0.15, 0.004], [0.155, 0.012], [0.09, 0.012], [0.082, 0.1], [0.05, 0.112], [0, 0.1]], "sides": 22},
-      {"size": [0.183, 0.022, 0.183], "at": [-0.1197, 1.692, -0.0506], "material": "#17130f r0.24", "turn": [8, 0, 6], "solid": false, "shape": "lathe", "points": [[0.0915, 0], [0.0905, 0.022]], "sides": 22}
+      {"shape": "model", "scene": "res://art/models/jazz_wear/jazz_wear.gltf", "only": "CoatGray", "size": [0.526, 1.108, 0.24745], "at": [0.1428, 0.582, 0.0604], "material": "none", "solid": false, "turn": [0, 67.08168819476707, 0]},
+      {"shape": "model", "scene": "res://art/models/jazz_wear/jazz_wear.gltf", "only": "Scarf", "size": [0.17307, 0.67818, 0.04755], "at": [-0.0576, 1.0218, 0.1363], "material": "none", "solid": false, "turn": [0, -22.918311805232918, 0]},
+      {"shape": "model", "scene": "res://art/models/jazz_wear/jazz_wear.gltf", "only": "HatGray", "size": [0.279, 0.12221, 0.33], "at": [-0.1105, 1.7, -0.0467], "material": "none", "solid": false, "turn": [8, 40, 6]}
     ]},
     "jazz_desk_bin": {"merge": true, "lods": true, "script": "res://game/props/jazz_club/desk/bin.gd", "boxes": [
       {"size": [0.3, 0.36, 0.3], "at": [0, 0, 0], "material": "none"},
@@ -815,23 +807,18 @@
       {"size": [0.24, 0.01, 0.24], "at": [0, 0.04, 0], "material": "jazz_wood_loose", "solid": false, "shape": "lathe", "points": [[0.115, 0], [0.12, 0.005], [0.115, 0.01]], "sides": 20},
       {"size": [0.268, 0.01, 0.268], "at": [0, 0.18, 0], "material": "jazz_wood_loose", "solid": false, "shape": "lathe", "points": [[0.129, 0], [0.134, 0.005], [0.129, 0.01]], "sides": 20},
       {"size": [0.299, 0.01, 0.299], "at": [0, 0.33, 0], "material": "jazz_wood_loose", "solid": false, "shape": "lathe", "points": [[0.1445, 0], [0.1495, 0.005], [0.1445, 0.01]], "sides": 20},
-      {"size": [0.0749, 0.0636, 0.0749], "at": [-0.0505, 0.3531, -0.0492], "material": "#efe6cf r0.9", "solid": false, "shape": "sphere", "sides": 6},
-      {"size": [0.0612, 0.052, 0.0612], "at": [0.0396, 0.2462, -0.0622], "material": "#e6dabd r0.9", "solid": false, "shape": "sphere", "sides": 6},
-      {"size": [0.0612, 0.052, 0.0612], "at": [0.0338, 0.3053, 0.0291], "material": "#e6dabd r0.9", "solid": false, "shape": "sphere", "sides": 6},
-      {"size": [0.062, 0.0527, 0.062], "at": [0.0205, 0.35, 0.0017], "material": "#dccfae r0.9", "solid": false, "shape": "sphere", "sides": 6},
-      {"size": [0.0585, 0.0497, 0.0585], "at": [0.0407, 0.3141, 0.0638], "material": "#e6dabd r0.9", "solid": false, "shape": "sphere", "sides": 6},
-      {"size": [0.0551, 0.0469, 0.0551], "at": [0.0623, 0.3328, 0.0682], "material": "#e6dabd r0.9", "solid": false, "shape": "sphere", "sides": 6},
-      {"size": [0.079, 0.0672, 0.079], "at": [0.0191, 0.3047, -0.0197], "material": "#e6dabd r0.9", "solid": false, "shape": "sphere", "sides": 6},
-      {"size": [0.0599, 0.0509, 0.0599], "at": [0.0383, 0.3558, 0.0837], "material": "#dccfae r0.9", "solid": false, "shape": "sphere", "sides": 6},
-      {"size": [0.0591, 0.0503, 0.0591], "at": [-0.0104, 0.2575, 0.0327], "material": "#efe6cf r0.9", "solid": false, "shape": "sphere", "sides": 6},
-      {"size": [0.0697, 0.0592, 0.0697], "at": [-0.0382, 0.3115, 0.0676], "material": "#f3ecd8 r0.9", "solid": false, "shape": "sphere", "sides": 6},
-      {"size": [0.0627, 0.0533, 0.0627], "at": [0.0309, 0.3236, 0.0136], "material": "#e6dabd r0.9", "solid": false, "shape": "sphere", "sides": 6},
-      {"size": [0.0564, 0.048, 0.0564], "at": [-0.0665, 0.357, 0.0079], "material": "#efe6cf r0.9", "solid": false, "shape": "sphere", "sides": 6},
-      {"size": [0.0651, 0.0553, 0.0651], "at": [0.0323, 0.3059, -0.0107], "material": "#dccfae r0.9", "solid": false, "shape": "sphere", "sides": 6},
-      {"size": [0.0552, 0.0469, 0.0552], "at": [-0.0367, 0.2456, 0.041], "material": "#e6dabd r0.9", "solid": false, "shape": "sphere", "sides": 6},
-      {"size": [0.058, 0.0493, 0.058], "at": [0.24, 0, 0.08], "material": "#dccfae r0.9", "solid": false, "shape": "sphere", "sides": 6},
-      {"size": [0.0681, 0.0579, 0.0681], "at": [0.2, 0, -0.16], "material": "#efe6cf r0.9", "solid": false, "shape": "sphere", "sides": 6},
-      {"size": [0.0642, 0.0546, 0.0642], "at": [-0.13, 0, 0.23], "material": "#dccfae r0.9", "solid": false, "shape": "sphere", "sides": 6}
+      {"shape": "model", "scene": "res://art/models/jazz_things/jazz_things.gltf", "only": "PaperA", "size": [0.07218, 0.07724, 0.07839], "at": [0.082, 0.24, 0], "material": "none", "solid": false, "turn": [224.2446101602927, 267.04331613386256, 0]},
+      {"shape": "model", "scene": "res://art/models/jazz_things/jazz_things.gltf", "only": "PaperB", "size": [0.0731, 0.08143, 0.07992], "at": [0.0219, 0.24, 0.079], "material": "none", "solid": false, "turn": [339.2821021597381, 266.36348690637504, 0]},
+      {"shape": "model", "scene": "res://art/models/jazz_things/jazz_things.gltf", "only": "PaperA", "size": [0.07485, 0.08011, 0.0813], "at": [-0.0703, 0.24, 0.0423], "material": "none", "solid": false, "turn": [10.441882182101306, 167.62415557611791, 0]},
+      {"shape": "model", "scene": "res://art/models/jazz_things/jazz_things.gltf", "only": "PaperB", "size": [0.05875, 0.06545, 0.06424], "at": [-0.0595, 0.24, -0.0564], "material": "none", "solid": false, "turn": [233.63083912929272, 324.3241770302242, 0]},
+      {"shape": "model", "scene": "res://art/models/jazz_things/jazz_things.gltf", "only": "PaperA", "size": [0.06763, 0.07238, 0.07346], "at": [0.0384, 0.24, -0.0724], "material": "none", "solid": false, "turn": [168.86485720157896, 88.76621974313892, 0]},
+      {"shape": "model", "scene": "res://art/models/jazz_things/jazz_things.gltf", "only": "PaperB", "size": [0.06059, 0.06749, 0.06624], "at": [0.0488, 0.295, 0.0108], "material": "none", "solid": false, "turn": [206.61882765411627, 4.721108252004793, 0]},
+      {"shape": "model", "scene": "res://art/models/jazz_things/jazz_things.gltf", "only": "PaperA", "size": [0.07164, 0.07667, 0.07782], "at": [0.0027, 0.295, 0.0499], "material": "none", "solid": false, "turn": [100.61365176399971, 329.8843338510787, 0]},
+      {"shape": "model", "scene": "res://art/models/jazz_things/jazz_things.gltf", "only": "PaperB", "size": [0.0592, 0.06595, 0.06473], "at": [-0.0474, 0.295, 0.016], "material": "none", "solid": false, "turn": [57.45751644889376, 286.9729169152336, 0]},
+      {"shape": "model", "scene": "res://art/models/jazz_things/jazz_things.gltf", "only": "PaperA", "size": [0.05784, 0.0619, 0.06283], "at": [-0.028, 0.295, -0.0414], "material": "none", "solid": false, "turn": [222.28290736780198, 45.611723718097096, 0]},
+      {"shape": "model", "scene": "res://art/models/jazz_things/jazz_things.gltf", "only": "PaperB", "size": [0.06046, 0.06735, 0.0661], "at": [0.24, 0, 0.08], "material": "none", "solid": false, "turn": [0, 313.70570810074156, 0]},
+      {"shape": "model", "scene": "res://art/models/jazz_things/jazz_things.gltf", "only": "PaperA", "size": [0.07556, 0.08086, 0.08207], "at": [0.2, 0, -0.16], "material": "none", "solid": false, "turn": [0, 77.57322092090361, 0]},
+      {"shape": "model", "scene": "res://art/models/jazz_things/jazz_things.gltf", "only": "PaperB", "size": [0.06187, 0.06892, 0.06765], "at": [-0.13, 0, 0.23], "material": "none", "solid": false, "turn": [0, 314.06679555724867, 0]}
     ]},
     "jazz_desk_wheel": {"merge": true, "lods": true, "script": "res://game/props/jazz_club/desk/wheel.gd", "boxes": [
       {"size": [0.7, 0.92, 0.02], "at": [0, -0.52, 0.01], "material": "jazz_wood_loose", "radius": 0.01, "solid": false},
@@ -843,14 +830,7 @@
     ]},
     "jazz_desk_chair": {"merge": true, "lods": true, "seats": [{"at": [0, 0.465, 0], "size": [0.42, 0.9, 0.42]}], "boxes": [
       {"size": [0.4, 0.45, 0.4], "at": [0, 0, 0], "material": "none"},
-      {"size": [0.42, 0.03, 0.42], "at": [0, 0.435, 0], "material": "jazz_wood_loose", "solid": false, "shape": "lathe", "points": [[0, 0], [0.2, 0], [0.21, 0.014], [0.2, 0.03], [0, 0.026]]},
-      {"size": [0.34, 0.016, 0.34], "at": [0, 0.2, 0], "material": "jazz_wood_loose", "solid": false, "shape": "lathe", "points": [[0.16, 0], [0.17, 0.008], [0.16, 0.016]], "sides": 22},
-      {"size": [0.38, 0.44, 0.38], "at": [0, 0, 0], "material": "jazz_wood_loose", "radius": 0.014, "solid": false, "shape": "tube", "points": [[-0.13, 0.44, -0.13], [-0.155, 0.2, -0.155], [-0.19, 0, -0.19]], "sides": 8},
-      {"size": [0.38, 0.44, 0.38], "at": [0, 0, 0], "material": "jazz_wood_loose", "radius": 0.014, "solid": false, "shape": "tube", "points": [[-0.13, 0.44, 0.13], [-0.155, 0.2, 0.155], [-0.19, 0, 0.19]], "sides": 8},
-      {"size": [0.38, 0.44, 0.38], "at": [0, 0, 0], "material": "jazz_wood_loose", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0.13, 0.44, -0.13], [0.155, 0.2, -0.155], [0.19, 0, -0.19]], "sides": 8},
-      {"size": [0.38, 0.44, 0.38], "at": [0, 0, 0], "material": "jazz_wood_loose", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0.13, 0.44, 0.13], [0.155, 0.2, 0.155], [0.19, 0, 0.19]], "sides": 8},
-      {"size": [0.38, 0.93, 0.48], "at": [0, 0, 0], "material": "jazz_wood_loose", "radius": 0.013, "solid": false, "shape": "tube", "points": [[-0.17, 0.44, -0.12], [-0.19, 0.7, -0.19], [-0.14, 0.88, -0.23], [0, 0.93, -0.24], [0.14, 0.88, -0.23], [0.19, 0.7, -0.19], [0.17, 0.44, -0.12]], "sides": 8},
-      {"size": [0.2, 0.78, 0.45], "at": [0, 0, 0], "material": "jazz_wood_loose", "radius": 0.01, "solid": false, "shape": "tube", "points": [[-0.09, 0.45, -0.15], [-0.1, 0.65, -0.2], [0, 0.78, -0.225], [0.1, 0.65, -0.2], [0.09, 0.45, -0.15]], "sides": 7}
+      {"shape": "model", "scene": "res://art/models/jazz_bentwood/jazz_bentwood.gltf", "only": "Frame", "size": [0.42772, 0.91648, 0.4978], "at": [0, 0, 0], "material": "none", "solid": false}
     ]},
     "jazz_desk_metronome": {"merge": true, "lods": true, "script": "res://game/props/penthouse/listening_metronome.gd", "boxes": [
       {"size": [0.12, 0.05, 0.11], "at": [0, 0, 0], "material": "none"},

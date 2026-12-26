@@ -19,9 +19,7 @@ func _ready() -> void:
 		@warning_ignore("integer_division")
 		var row := 0 if i < 3 else 1 if i < 5 else 2
 		var x := [-0.07, 0.0, 0.07, -0.035, 0.035, 0.0][i] as float
-		var roll := cylinder(0.034, 0.19, Vector3(-0.29 + x, TOP + 0.036 + row * 0.059, 0), "#ebe4d4 r0.98")
-		roll.rotation.x = PI / 2.0
-		_rolls.append(roll)
+		_rolls.append(part(LullShapes.mesh("TowelRoll"), Vector3(-0.29 + x, TOP + row * 0.059, 0)))
 	handle("Take a towel", Vector3(0.24, 0.2, 0.22), Vector3(-0.29, TOP + 0.09, 0), take_towel)
 	var jar := pivot(Vector3(-0.07, TOP, 0.02))
 	lathe([Vector2(0, 0), Vector2(0.034, 0), Vector2(0.036, 0.006), Vector2(0.036, 0.13), Vector2(0.039, 0.135)], Vector3.ZERO, "#3f86c8 r0.05 a0.45", jar)

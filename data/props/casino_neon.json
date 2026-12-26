@@ -447,9 +447,9 @@
       {"size": [0.22, 0.03, 0.22], "at": [0, 0, 0], "material": "#17130f r0.6", "radius": 0.01, "solid": false},
       {"size": [0.17, 0.225, 0.17], "at": [0, 0.03, 0], "material": "#8fb0ac r0.08 m0.3", "solid": false, "shape": "lathe", "points": [[0, 0], [0.075, 0], [0.085, 0.02], [0.08, 0.1], [0.05, 0.17], [0.045, 0.2], [0.055, 0.22], [0, 0.225]], "sides": 18},
       {"size": [0.03, 0.02, 0.03], "at": [0, 0.25, 0], "material": "#17130f r0.6", "solid": false, "shape": "cylinder"},
-      {"size": [0.26, 0.19, 0.01], "at": [0, 0, 0], "material": "#17130f r0.6", "radius": 0.008, "solid": false, "shape": "tube", "points": [[0.075, 0.06, 0], [0.13, 0.08, 0], [0.13, 0.17, 0], [0.055, 0.19, 0]], "sides": 6},
-      {"size": [0.076, 0.08, 0.076], "at": [-0.2, 0, 0.03], "material": "#2fa39b r0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.076, 0.08, 0.076], "at": [-0.21, 0, -0.07], "material": "#ecdcb6 r0.3", "solid": false, "shape": "cylinder"}
+      {"size": [0.264, 0.19, 0.01], "at": [0, 0, 0], "material": "#17130f r0.6", "radius": 0.008, "solid": false, "shape": "tube", "points": [[0.075, 0.06, 0], [0.1, 0.062, 0], [0.122, 0.078, 0], [0.132, 0.105, 0], [0.13, 0.14, 0], [0.115, 0.17, 0], [0.09, 0.186, 0], [0.055, 0.19, 0]], "sides": 8},
+      {"shape": "model", "scene": "res://art/models/casino_things/casino_things.gltf", "only": "MugTurquoise", "size": [0.11344, 0.0915, 0.081], "at": [-0.2, 0, 0.035], "material": "none", "solid": false, "turn": [0, 200, 0]},
+      {"shape": "model", "scene": "res://art/models/casino_things/casino_things.gltf", "only": "MugCream", "size": [0.11344, 0.0915, 0.081], "at": [-0.215, 0, -0.075], "material": "none", "solid": false, "turn": [0, 140, 0]}
     ]},
     "casino_neon_apron": {"merge": true, "script": "res://game/props/casino/neon_things.gd", "boxes": [
       {"size": [0.12, 0.05, 0.02], "at": [0, 0.05, 0.01], "material": "walnut", "solid": false},

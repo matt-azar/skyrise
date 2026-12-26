@@ -17,7 +17,7 @@ const ANSWERING: Array[int] = [1, 4, 8, 10, 11]
 const CHECKERS: Array[int] = [2, 6]
 const KNITTING: Array[int] = [4, 8, 11]
 const PHONE := Transform3D(Basis(Vector3.UP, PI), Vector3(0.03, TOP + 0.008, -0.245))
-const REST := Vector3(0, 0.112, -0.012)
+const REST := Vector3(0, 0.122, -0.011)
 const LIFTED := Transform3D(Basis(Vector3(0.25, 0.9, 0.35), Vector3(-0.92, 0.33, -0.2), Vector3(-0.3, -0.27, 0.9)), Vector3(0.19, 0.27, 0.14))
 const LAMP_AT := Vector3(0.0, TOP + 0.008, 0.03)
 const JEWEL_OFF := "#4a1c16 r0.2"
@@ -74,7 +74,7 @@ func _ready() -> void:
 	_phone.transform = PHONE
 	add_child(_phone)
 	BarMesh.once("jazz_hall_phone", _phone, _make_phone)
-	part(BarMesh.shared("jazz_hall_dial", func() -> Mesh: return LullHallPrint.sheet("dial", Vector2(0.088, 0.088), [Transform3D.IDENTITY], true)), Vector3(0, 0.0665, 0.0685), _phone).rotation.x = deg_to_rad(-48)
+	part(BarMesh.shared("jazz_hall_dial", func() -> Mesh: return LullHallPrint.sheet("dial", Vector2(0.088, 0.088), [Transform3D.IDENTITY], true)), Vector3(0, 0.0632, 0.0662), _phone).rotation.x = deg_to_rad(-45)
 	_handset = pivot(REST, _phone)
 	BarMesh.once("jazz_hall_handset", _handset, _make_handset)
 	_jewel = part(BarMesh.shared("jazz_hall_jewel", func() -> Mesh: return Shapes.sphere(Vector3.ONE * 0.026, Blocks.material(JEWEL_OFF), 10)), Vector3(0, 0.2, 0), _phone)
@@ -403,18 +403,12 @@ func _make_shade() -> Mesh:
 
 
 func _make_phone() -> void:
-	part(Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.098, 0), Vector2(0.1, 0.012), Vector2(0.088, 0.02), Vector2(0.066, 0.055), Vector2(0.046, 0.085), Vector2(0.034, 0.092), Vector2(0, 0.092)]), Blocks.material(PAINT), 20), Vector3.ZERO, _phone)
-	var face := cylinder(0.047, 0.012, Vector3(0, 0.06, 0.062), PAINT, _phone)
-	face.rotation.x = deg_to_rad(42)
-	for side: float in [-1.0, 1.0]:
-		tube([Vector3(side * 0.02, 0.085, -0.012), Vector3(side * 0.045, 0.1, -0.012), Vector3(side * 0.048, 0.118, -0.012)] as Array[Vector3], 0.006, "#c77a55 r0.3 m0.9", _phone)
+	part(LullShapes.mesh("PhoneBody"), Vector3.ZERO, _phone)
 	tube([Vector3(0, 0.085, -0.05), Vector3(0, 0.15, -0.055), Vector3(0, 0.19, 0)] as Array[Vector3], 0.004, "#c77a55 r0.3 m0.9", _phone)
 
 
 func _make_handset() -> void:
-	part(Shapes.tube(PackedVector3Array([Vector3(-0.08, 0, 0), Vector3(-0.045, 0.014, 0), Vector3(0.045, 0.014, 0), Vector3(0.08, 0, 0)]), 0.011, Blocks.material(PAINT), 8), Vector3.ZERO, _handset)
-	for side: float in [-1.0, 1.0]:
-		part(Shapes.lathe(PackedVector2Array([Vector2(0, -0.022), Vector2(0.025, -0.024), Vector2(0.028, -0.016), Vector2(0.012, 0.014)]), Blocks.material(PAINT), 14), Vector3(side * 0.086, -0.006, 0), _handset).rotation.z = side * 0.3
+	part(LullShapes.mesh("PhoneHandset"), Vector3.ZERO, _handset)
 
 
 func _lay_day() -> void:

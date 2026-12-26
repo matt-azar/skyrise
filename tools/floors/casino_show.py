@@ -188,7 +188,7 @@ def dressing_table():
 
 
 def stool():
-    return [cyl(0.36, 0.09, 0, 0.42, 0, VINYL["red"], True), cyl(0.37, 0.015, 0, 0.42, 0, BRASS), cyl(0.05, 0.4, 0, 0.02, 0, CHROME), lathe([[0.2, 0.0], [0.19, 0.02], [0.03, 0.05]], 0, 0, 0, CHROME, 18)]
+    return [shaped("SeatRed", 0, 0.42, 0, scale=0.95), hit(0.36, 0.09, 0.36, 0, 0.42, 0), cyl(0.37, 0.015, 0, 0.42, 0, BRASS), cyl(0.05, 0.4, 0, 0.02, 0, CHROME), lathe([[0.2, 0.0], [0.19, 0.02], [0.03, 0.05]], 0, 0, 0, CHROME, 18)]
 
 
 def form():
@@ -217,7 +217,7 @@ def hat_shelf():
 
 
 def hat_stand():
-    return [lathe([[0.08, 0.0], [0.075, 0.015], [0.012, 0.03], [0.012, 0.24]], 0, 0, 0, BRASS, 14), sph(0.165, 0.22, 0.18, 0, 0.2, 0, "#d9b98a r0.5", 14)]
+    return [shaped("HeadBlock"), shaped("HeadFoot")]
 
 
 def shoe_rack():
@@ -249,7 +249,7 @@ def screen():
     parts = []
     for i, (x, z, yaw) in enumerate(((-0.52, 0.1, 25), (0.0, 0.1, -25), (0.52, 0.1, 25))):
         parts += [b(0.56, 1.7, 0.03, x, 0.05, z, "#12595c r0.6", 0.01, [0, yaw, 0], True), b(0.44, 1.5, 0.036, x, 0.15, z, "#ecdcb6 r0.7", 0.01, [0, yaw, 0]), starburst(0.16, 0.044, x, 0.9 - 0.16 + 0.2, z, CORAL, turn=[0, yaw, 0])]
-    return parts + [b(0.4, 0.75, 0.09, -0.52, 1.03, 0.12, "#c8203a r0.4", 0.04, [0, 25, 0])]
+    return parts + [shaped("Robe", -0.52, 1.755, 0.1, 25)]
 
 
 def crates():

@@ -19,16 +19,10 @@ var _turned := false
 func _ready() -> void:
 	remember()
 	_form = pivot(Vector3.ZERO)
-	var linen := "#d8c8a6 r0.95"
-	part(Shapes.lathe(PackedVector2Array([Vector2(0, 0.83), Vector2(0.15, 0.83), Vector2(0.168, 0.86), Vector2(0.172, 0.93), Vector2(0.155, 1.02), Vector2(0.122, 1.12), Vector2(0.128, 1.2), Vector2(0.155, 1.3), Vector2(0.162, 1.36),
-			Vector2(0.15, 1.43), Vector2(0.115, 1.475), Vector2(0.06, 1.495), Vector2(0.05, 1.54), Vector2(0.046, 1.56), Vector2(0, 1.565)]), Blocks.material(linen), 28, Vector2(1.06, 0.78)), Vector3.ZERO, _form)
-	for side: float in [-1.0, 1.0]:
-		part(Shapes.sphere(Vector3(0.12, 0.12, 0.09), Blocks.material(linen), 16), Vector3(side * 0.065, 1.325, 0.085), _form)
-		part(Shapes.sphere(Vector3(0.07, 0.125, 0.1), Blocks.material(linen), 16), Vector3(side * 0.143, 1.385, 0), _form) # Where the arms end.
+	part(LullShapes.mesh("Form"), Vector3.ZERO, _form)
 	cylinder(0.05, 0.02, Vector3(0, 1.57, 0), LullFront.WOOD, _form)
 	ball(0.02, Vector3(0, 1.595, 0), LullFront.WOOD, _form)
-	for i: int in 3: # Seams, and a tape measure around the neck.
-		box(Vector3(0.0015, 0.5, 0.002), Vector3((i - 1) * 0.07, 1.1, 0.13 if i == 1 else 0.118), "#a08c66 r0.9", _form).rotation.x = -0.03
+	# A tape measure around the neck.
 	tube([Vector3(-0.09, 1.16, 0.122), Vector3(-0.085, 1.34, 0.145), Vector3(-0.055, 1.48, 0.06), Vector3(0, 1.505, -0.055), Vector3(0.055, 1.48, 0.06), Vector3(0.085, 1.32, 0.145), Vector3(0.095, 1.02, 0.14)], 0.005, "#d9b04a r0.7", _form)
 	LullFront.merge(_form)
 	_gown = pivot(Vector3.ZERO, _form)
