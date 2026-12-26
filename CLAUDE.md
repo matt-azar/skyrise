@@ -72,6 +72,11 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - Walls and slabs hide what is behind them on these floors, so closed rooms cost little to draw.
 - `tools/floor_kit.py` has `on(storey, ...)`, `well`, `stairs`, `landing` and `rail`.
 
+## Lobby
+
+- Levels 1 and 2. `left_behind` is something from another floor lying about, picked by its `thing` from `LOOKS` in `game/props/lobby/left_behind.gd`. These hints never name a floor, and those of the finale are the faintest.
+- They are lit by probes, not baked. After adding only such things, put the new `Building.bake_key("lobby")` in `lit.tscn` instead of baking.
+
 ## 1980s office
 
 - Floor `office80`, levels 26 and 27. Its props are split by area in `data/props/office80*.json`, scripts are in `game/props/office80/`, and words and tables in `data/office80/`, `data/documents/office80_*.json` and `data/voices/`.
@@ -82,7 +87,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 
 ## Elevator
 
-- `game/core/elevator.gd` is the ride and the cab. `ElevatorPanel` makes a button for every stop, a display for typed floor numbers and a "?" button that goes to a floor not visited yet. `ElevatorDirectory` draws the tower. All follow `data/building.json`, so a new stop needs nothing else. A floor is listed by its first stop's name, or by its entry under `directory`.
+- `game/core/elevator.gd` is the ride and the cab. `ElevatorPanel` makes a button for every level, the finale's included, a display for typed floor numbers and a "?" button that goes to a floor not visited yet, or to the finale once there are none. Only the "?" goes to new floors: numbers work once any storey of the floor has been visited (`Visited.has_floor`), and in the finale only where `Finale.is_served`. `ElevatorDirectory` draws the tower. All follow `data/building.json`, so a new stop needs nothing else. A floor is listed by its first stop's name, or by its entry under `directory`.
 - The player only learns a level's name by going there. Anything that shows the name of a stop takes it from `Visited` (`name_of`, `title_of` or `line_of`), never from `stop.name`. `Visited.whenever(node, show)` calls again when a level is entered. `tests/test_visited.gd` looks for names given away.
 - Number keys choose a floor while standing in the cab, unless `Captions` is offering numbered answers.
 
@@ -370,7 +375,7 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 ## The Divine Comedy
 
 - The end of the game, 25 floors: `inferno_1` to `_9` (B10 to B18), `purgatorio_1` to `_7` (80 to 86) and `paradiso_1` to `_9` (87 to 95). Read `docs/divine_comedy.md` before changing it: it has the look, the rules for an act and what each level is.
-- The way opens when every other level has been visited. `./play --finale` tries it out at once, with a save of its own. Its levels are under `"finale"` in `data/building.json`, not `"stops"`. After a change to `game/finale/`, run `scripts/test finale_route`, which plays the whole way.
+- The way opens when every other floor has been visited, on any of its storeys. The elevator's "?" then goes to B10. `./play --finale` tries it out at once, with a save of its own. Its levels are under `"finale"` in `data/building.json`, not `"stops"`. After a change to `game/finale/`, run `scripts/test finale_route`, which plays the whole way.
 - `python3 tools/floors/inferno.py`, `purgatorio.py` and `paradiso.py` write the floors, with `finale_kit.py` and a file for each level such as `inferno_b11.py`. Edit those, not the JSON, then run `scripts/generate`. Scripts are in `game/props/finale/<set>/`, and tests extend `FinaleSuite`.
 - `Finale.of(node)` is the route: what is done, the elevator, the lamp and the marks. `finish(level)` ends a level's act. An act extends `FinaleAct`, and a way between levels is a `FinaleGate`.
 - Here story does decide where the player can go. It is the only place.

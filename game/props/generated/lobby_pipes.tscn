@@ -1,0 +1,210 @@
+[gd_scene format=3]
+; built from e3493e83f1578aa42111c8725f93c632 as a2496b9f5e200fedb1d95d04ac447192
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral_pipes/parts.glb" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/wooden_crate_02/wooden_crate_02.gltf" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/lobby/carried_in.gd" id="ext_3"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.53, 0.44, 1.16)
+
+[node name="LobbyPipes" type="StaticBody3D" unique_id=631848493]
+script = ExtResource("ext_3")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+shape = SubResource("box_1")
+
+[node name="WoodenCrate021" parent="." unique_id=1966587088 instance=ExtResource("ext_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+
+[node name="wooden_crate_02_lid" parent="WoodenCrate021" index="1" unique_id=1337821845]
+visible = false
+
+[node name="Parts2" parent="." unique_id=1395731646 instance=ExtResource("ext_1")]
+transform = Transform3D(0.7482594, -0.076228835, 0.27257493, 0.055592824, 0.7950145, 0.06972459, -0.27752003, -0.04627359, 0.74889344, -0.12, 0.06, -0.36)
+
+[node name="mouth" parent="Parts2" index="0" unique_id=1643165693]
+visible = false
+
+[node name="tube" parent="Parts2" index="1" unique_id=440501920]
+visible = false
+
+[node name="mouth_spotted" parent="Parts2" index="2" unique_id=870755423]
+visible = false
+
+[node name="tube_spotted" parent="Parts2" index="3" unique_id=174157314]
+visible = false
+
+[node name="wood" parent="Parts2" index="5" unique_id=440603625]
+visible = false
+
+[node name="wood_mouth" parent="Parts2" index="6" unique_id=139722869]
+visible = false
+
+[node name="stopper" parent="Parts2" index="7" unique_id=2048347613]
+visible = false
+
+[node name="reed" parent="Parts2" index="8" unique_id=440412720]
+visible = false
+
+[node name="pipe" parent="Parts2" index="9" unique_id=440345566]
+visible = false
+
+[node name="Parts3" parent="." unique_id=1395731647 instance=ExtResource("ext_1")]
+transform = Transform3D(0.6938331, 0.049379196, -0.18589579, -0.0375901, 0.7172618, 0.05022466, 0.18863334, -0.03869402, 0.69377255, 0.1, 0.06, -0.3)
+
+[node name="mouth" parent="Parts3" index="0" unique_id=787150014]
+visible = false
+
+[node name="tube" parent="Parts3" index="1" unique_id=479637313]
+visible = false
+
+[node name="mouth_spotted" parent="Parts3" index="2" unique_id=1462639136]
+visible = false
+
+[node name="tube_spotted" parent="Parts3" index="3" unique_id=1168222115]
+visible = false
+
+[node name="wood" parent="Parts3" index="5" unique_id=479739018]
+visible = false
+
+[node name="wood_mouth" parent="Parts3" index="6" unique_id=960978390]
+visible = false
+
+[node name="stopper" parent="Parts3" index="7" unique_id=1855176414]
+visible = false
+
+[node name="reed" parent="Parts3" index="8" unique_id=479548113]
+visible = false
+
+[node name="pipe" parent="Parts3" index="9" unique_id=479480959]
+visible = false
+
+[node name="Parts4" parent="." unique_id=1395731648 instance=ExtResource("ext_1")]
+transform = Transform3D(0.47175476, -0.07335866, 0.39555773, 0.03220643, 0.6145352, 0.075559, -0.4010114, -0.036944862, 0.47140735, -0.1, 0.06, -0.08)
+
+[node name="mouth" parent="Parts4" index="0" unique_id=2078617983]
+visible = false
+
+[node name="tube" parent="Parts4" index="1" unique_id=518772706]
+visible = false
+
+[node name="mouth_spotted" parent="Parts4" index="2" unique_id=2054522849]
+visible = false
+
+[node name="tube_spotted" parent="Parts4" index="3" unique_id=14803268]
+visible = false
+
+[node name="wood" parent="Parts4" index="5" unique_id=518874411]
+visible = false
+
+[node name="wood_mouth" parent="Parts4" index="6" unique_id=1782233911]
+visible = false
+
+[node name="stopper" parent="Parts4" index="7" unique_id=1662005215]
+visible = false
+
+[node name="reed" parent="Parts4" index="8" unique_id=518683506]
+visible = false
+
+[node name="pipe" parent="Parts4" index="9" unique_id=518616352]
+visible = false
+
+[node name="Parts5" parent="." unique_id=1395731649 instance=ExtResource("ext_1")]
+transform = Transform3D(0.46454582, 0.060775813, -0.26852092, -0.037462145, 0.53573364, 0.05644537, 0.27275223, -0.029929802, 0.46509188, 0.12, 0.06, -0.02)
+
+[node name="mouth" parent="Parts5" index="0" unique_id=1222602304]
+visible = false
+
+[node name="tube" parent="Parts5" index="1" unique_id=557908099]
+visible = false
+
+[node name="mouth_spotted" parent="Parts5" index="2" unique_id=498922914]
+visible = false
+
+[node name="tube_spotted" parent="Parts5" index="3" unique_id=1008868069]
+visible = false
+
+[node name="wood" parent="Parts5" index="5" unique_id=558009804]
+visible = false
+
+[node name="wood_mouth" parent="Parts5" index="6" unique_id=456005784]
+visible = false
+
+[node name="stopper" parent="Parts5" index="7" unique_id=1468834016]
+visible = false
+
+[node name="reed" parent="Parts5" index="8" unique_id=557818899]
+visible = false
+
+[node name="pipe" parent="Parts5" index="9" unique_id=557751745]
+visible = false
+
+[node name="Parts6" parent="." unique_id=1395731650 instance=ExtResource("ext_1")]
+transform = Transform3D(0.4615571, -0.03697405, 0.08060983, 0.02429506, 0.46357733, 0.07352421, -0.08529229, -0.068036586, 0.45716107, -0.08, 0.06, 0.18)
+
+[node name="mouth" parent="Parts6" index="0" unique_id=366586625]
+visible = false
+
+[node name="tube" parent="Parts6" index="1" unique_id=597043492]
+visible = false
+
+[node name="mouth_spotted" parent="Parts6" index="2" unique_id=1090806627]
+visible = false
+
+[node name="tube_spotted" parent="Parts6" index="3" unique_id=2002932870]
+visible = false
+
+[node name="wood" parent="Parts6" index="5" unique_id=597145197]
+visible = false
+
+[node name="wood_mouth" parent="Parts6" index="6" unique_id=1277261305]
+visible = false
+
+[node name="stopper" parent="Parts6" index="7" unique_id=1275662817]
+visible = false
+
+[node name="reed" parent="Parts6" index="8" unique_id=596954292]
+visible = false
+
+[node name="pipe" parent="Parts6" index="9" unique_id=596887138]
+visible = false
+
+[node name="Parts7" parent="." unique_id=1395731651 instance=ExtResource("ext_1")]
+transform = Transform3D(0.41245526, 0.03304064, -0.072034314, -0.02171048, 0.41426057, 0.065702476, 0.07621864, -0.060798652, 0.4085269, 0.12, 0.06, 0.22)
+
+[node name="mouth" parent="Parts7" index="0" unique_id=1658054594]
+visible = false
+
+[node name="tube" parent="Parts7" index="1" unique_id=636178885]
+visible = false
+
+[node name="mouth_spotted" parent="Parts7" index="2" unique_id=1682690340]
+visible = false
+
+[node name="tube_spotted" parent="Parts7" index="3" unique_id=849514023]
+visible = false
+
+[node name="wood" parent="Parts7" index="5" unique_id=636280590]
+visible = false
+
+[node name="wood_mouth" parent="Parts7" index="6" unique_id=2098516826]
+visible = false
+
+[node name="stopper" parent="Parts7" index="7" unique_id=1082491618]
+visible = false
+
+[node name="reed" parent="Parts7" index="8" unique_id=636089685]
+visible = false
+
+[node name="pipe" parent="Parts7" index="9" unique_id=636022531]
+visible = false
+
+[editable path="WoodenCrate021"]
+[editable path="Parts2"]
+[editable path="Parts3"]
+[editable path="Parts4"]
+[editable path="Parts5"]
+[editable path="Parts6"]
+[editable path="Parts7"]

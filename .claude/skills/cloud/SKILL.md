@@ -26,6 +26,8 @@ Run one Godot job at a time when a floor is large. A picture of the hotel can ne
 
 `picture.sh` ends a game that is still open 90 seconds after its last picture, or after an hour (`SKYRISE_PICTURE_LIMIT`, in seconds), and closes its Xvfb. "Aborted" after the pictures are saved comes from the software driver. The pictures are fine.
 
+If `picture.sh` ends with "Illegal instruction" before any picture, the driver kept shaders made for another processor. Run it with `MESA_SHADER_CACHE_DIR=/tmp/mesa`, a new empty folder.
+
 Shaders that read the depth picture (`hint_depth_texture`) get a blank one here, so thin water looks deep and solid black. Judge such water on dellpc, or hide it to see what is under it.
 
 ## Tests that fail only here

@@ -15,6 +15,7 @@ const BOOKS: Array[Array] = [
 	["Collected Letters of C. Hale", "\"I enclose the drawings for the stairs. The bridge can be left out if the money is short.\""],
 	["Birds of the Upper Floors", "\"Peregrine falcons nest on ledges above the fortieth floor. The young leave the nest in June.\""],
 	["Travertine and Its Uses", "\"Keep vinegar and lemon away from the stone. Both leave a dull mark that has to be polished out.\""],
+	["Dante, in Longfellow's Translation", "\"Midway upon the journey of our life I found myself within a forest dark, for the straightforward pathway had been lost.\""],
 ]
 
 var _next := 0

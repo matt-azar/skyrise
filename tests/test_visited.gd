@@ -8,7 +8,7 @@ func test_names_come_with_the_first_visit() -> void:
 	var button := panel.get_node(^"Stop12") as Interactable
 	var plate := game.elevator.get_node(^"Directory") as ElevatorDirectory
 	equal((panel.get_node(^"Stop1") as Interactable).prompt, "L  Lobby", "the lobby's button")
-	equal(button.prompt, "Level 12", "a button before the visit")
+	equal(button.prompt, "Level 12  (not visited)", "a button before the visit")
 	check(not _text_in(plate).contains("Arcade"), "the cab's plate names the arcade")
 	check(_text_in(plate).contains("Lobby and Mezzanine"), "the cab's plate doesn't name the lobby")
 	var board := _text_in(game.floors.floor_root.get_node(^"Generated/Props/Directory"))

@@ -2,7 +2,7 @@
 
 ## The game
 
-You are alone in a huge Manhattan skyscraper. You ride the elevator, wander, and use what you find: log on to a computer, play an arcade cabinet, run a projector, play a piano. There is no combat, no enemy and no way to fail. Every floor is open from the start. The elevator, directories and maps give only a floor's number until the player has been there, and its name from then on.
+You are alone in a huge Manhattan skyscraper. You ride the elevator, wander, and use what you find: log on to a computer, play an arcade cabinet, run a projector, play a piano. There is no combat, no enemy and no way to fail. The elevator's question mark goes to a floor not visited yet, picked at random, and the number buttons go back to floors already visited. The elevator, directories and maps give only a floor's number until the player has been there, and its name from then on.
 
 The mood is quiet. The building is well kept and nearly everything in it is ordinary. A few windows are lit, the traffic signals still work, and there are no people and no wreckage. Any unease comes from being alone in large rooms made for many people. An area has one or two small oddities at most, and many have none. Nothing in the game points them out or comments on them.
 

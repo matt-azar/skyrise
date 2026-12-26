@@ -61,10 +61,19 @@ static func stops() -> Array[Dictionary]:
 
 
 ## The levels of the finale, in the order they are walked. The main elevator serves
-## few of them, and only at times. See Finale.served().
+## few of them, and only at times. See Finale.is_served().
 static func finale() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	result.assign(data().finale)
+	return result
+
+
+## Every level there is, lowest first: the stops and the finale's levels among them.
+static func levels() -> Array[Dictionary]:
+	var result := stops()
+	if with_finale:
+		result.append_array(finale())
+		result.sort_custom(func(one: Dictionary, other: Dictionary) -> bool: return int(one.level) < int(other.level))
 	return result
 
 

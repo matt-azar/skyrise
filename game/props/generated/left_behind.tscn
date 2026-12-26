@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c74e3df2d5948ed1f6286f1bdf7e37be as 22d3659205266dbb90b99bab1eb391d0
+
+[ext_resource type="Script" path="res://game/props/lobby/left_behind.gd" id="ext_1"]
+
+[node name="LeftBehind" type="StaticBody3D" unique_id=882641961]
+script = ExtResource("ext_1")

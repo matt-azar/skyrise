@@ -20,6 +20,7 @@ func test_walk_call_and_ride() -> void:
 			"stepping in")
 	Input.action_release(&"forward")
 	await physics_frames(20)
+	_visited_before(30)
 	await use(game.elevator.get_node(^"Panel/Stop30") as Interactable, "the button for 30")
 	equal(game.elevator.destination, 30, "destination")
 	await wait_until(func() -> bool: return game.elevator.destination == 0 and game.elevator.is_open(),
@@ -34,6 +35,7 @@ func test_walk_call_and_ride() -> void:
 
 func test_a_floor_can_be_typed() -> void:
 	await start_game()
+	_visited_before(30)
 	var player := game.player
 	var display := game.elevator.get_node(^"Panel") as ElevatorPanel
 	await _type("30")
@@ -54,7 +56,7 @@ func test_every_stop_has_a_button_in_reach() -> void:
 	await start_game()
 	game.player.place(game.elevator.global_position + Vector3(-0.2, 0.02, -0.1))
 	await physics_frames(2)
-	for stop: Dictionary in Building.stops():
+	for stop: Dictionary in Building.levels():
 		var button := game.elevator.get_node_or_null("Panel/Stop%d" % stop.level) as Interactable
 		check(button != null, "no button for %s" % stop.label)
 		if button != null:
@@ -93,17 +95,39 @@ func test_question_mark_runs_out_of_new_floors() -> void:
 		_visit(int(stop.level))
 	for id: String in floors:
 		check(Visited.has_floor(id), "%s never came up" % id)
-	# Then the levels the player missed.
-	var missed := Building.stops().filter(func(stop: Dictionary) -> bool: return not Visited.has(int(stop.level))).size()
-	for i: int in missed:
-		var stop := ElevatorPanel.somewhere_new(Visited.here)
-		check(not Visited.has(int(stop.level)), "%s was visited before" % stop.label)
-		_visit(int(stop.level))
+	# Then the start of the finale, though most storeys were never seen.
+	equal(int(ElevatorPanel.somewhere_new(Visited.here).level), Finale.FIRST, "the level after every floor")
+	_visit(Finale.FIRST)
 	# Then any other floor.
+	check(not ElevatorPanel.has_new_floors(), "new floors after the last one")
 	for i: int in 200:
-		check(ElevatorPanel.somewhere_new(23).floor != "hotel", "picked the floor the player is on")
+		var stop := ElevatorPanel.somewhere_new(23)
+		check(stop.floor != "hotel" and not Finale.includes(int(stop.level)), "picked %s" % stop.floor)
 	Facts.restore(before)
 	Visited.here = was_here
+
+
+func test_numbers_only_go_to_visited_floors() -> void:
+	await start_game()
+	game.player.place(game.elevator.global_position + Vector3(-0.2, 0.02, -0.1))
+	await physics_frames(2)
+	var panel := game.elevator.get_node(^"Panel") as ElevatorPanel
+	await use(panel.get_node(^"Stop30") as Interactable, "the button for 30")
+	equal(game.elevator.destination, 0, "destination of a button not visited")
+	await _type("30")
+	panel.go()
+	equal(game.elevator.destination, 0, "destination of a number not visited")
+	await use(panel.get_node(^"Stop-18") as Interactable, "the button for B18")
+	equal(game.elevator.destination, 0, "destination of a level of the finale")
+	# One storey of a floor is enough for all of them.
+	_visited_before(23)
+	await use(panel.get_node(^"Stop25") as Interactable, "the button for 25")
+	equal(game.elevator.destination, 25, "destination of another storey")
+	await wait_until(func() -> bool: return game.elevator.destination == 0, 60.0, "the ride")
+
+
+func _visited_before(level: int) -> void:
+	Facts.announce(&"floor_entered", str(level))
 
 
 func _visit(level: int) -> void:

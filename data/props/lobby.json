@@ -15,6 +15,13 @@
     "stock_box": {"script": "res://game/props/lobby/stock_box.gd"},
     "mop_bucket": {"script": "res://game/props/lobby/mop_bucket.gd", "boxes": [{"size": [0.42, 0.5, 0.5], "at": [0, 0, 0], "material": "none"}]},
     "entrance_doors": {"script": "res://game/props/lobby/entrance_doors.gd", "boxes": [{"size": [5.6, 2.4, 0.06], "at": [0, 0, 0], "material": "none"}]},
-    "grand_piano": {"scene": "res://game/music/grand_piano.tscn"}
+    "grand_piano": {"scene": "res://game/music/grand_piano.tscn"},
+    "left_behind": {"script": "res://game/props/lobby/left_behind.gd"},
+    "dust_prints": {"script": "res://game/props/lobby/dust_prints.gd"},
+    "stray_balloon": {"script": "res://game/props/lobby/stray_balloon.gd"},
+    "lobby_wheelchair": {"script": "res://game/props/lobby/carried_in.gd", "moves": true, "models": [{"scene": "res://art/models/wheelchair_01/wheelchair_01.gltf", "at": [0, 0, 0]}], "seats": [{"at": [0, 0.52, 0.0], "size": [0.6, 1.0, 0.8]}], "boxes": [{"size": [0.6, 0.5, 0.7], "at": [0, 0, 0], "material": "none"}]},
+    "lobby_covered_chair": {"script": "res://game/props/lobby/carried_in.gd", "moves": true, "models": [{"scene": "res://art/models/haunted_sheeted_chair/haunted_sheeted_chair.gltf", "at": [0, 0, 0]}], "seats": [{"at": [0, 0.55, 0.05], "size": [0.86, 1.05, 0.84]}], "boxes": [{"size": [0.86, 0.95, 0.84], "at": [0, 0, 0], "material": "none"}]},
+    "lobby_pipes": {"script": "res://game/props/lobby/carried_in.gd", "moves": true, "models": [{"scene": "res://art/models/wooden_crate_02/wooden_crate_02.gltf", "at": [0, 0.01, 0], "only": ["wooden_crate_02_crate"]}, {"scene": "res://art/models/cathedral_pipes/parts.glb", "at": [-0.12, 0.06, -0.36], "turn": [-5, 20, 4], "scale": 0.8, "only": ["pipe_spotted"]}, {"scene": "res://art/models/cathedral_pipes/parts.glb", "at": [0.1, 0.06, -0.3], "turn": [-4, -15, -3], "scale": 0.72, "only": ["pipe_spotted"]}, {"scene": "res://art/models/cathedral_pipes/parts.glb", "at": [-0.1, 0.06, -0.08], "turn": [-7, 40, 3], "scale": 0.62, "only": ["pipe_spotted"]}, {"scene": "res://art/models/cathedral_pipes/parts.glb", "at": [0.12, 0.06, -0.02], "turn": [-6, -30, -4], "scale": 0.54, "only": ["pipe_spotted"]}, {"scene": "res://art/models/cathedral_pipes/parts.glb", "at": [-0.08, 0.06, 0.18], "turn": [-9, 10, 3], "scale": 0.47, "only": ["pipe_spotted"]}, {"scene": "res://art/models/cathedral_pipes/parts.glb", "at": [0.12, 0.06, 0.22], "turn": [-9, -10, -3], "scale": 0.42, "only": ["pipe_spotted"]}], "boxes": [{"size": [0.53, 0.44, 1.16], "at": [0, 0, 0], "material": "none"}]},
+    "lobby_watering_can": {"script": "res://game/props/lobby/carried_in.gd", "moves": true, "models": [{"scene": "res://art/models/watering_can_metal_01/watering_can_metal_01.gltf", "at": [0, 0, 0]}], "boxes": [{"size": [0.18, 0.19, 0.3], "at": [0, 0, 0.03], "material": "none", "solid": false}]}
   }
 }

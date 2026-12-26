@@ -1,0 +1,27 @@
+[gd_scene format=3]
+; built from 2a2b40c03704f2c8be898a6ebcc14ff4 as 5fdce564c8e8320d6c52dd75edcaef00
+
+[ext_resource type="PackedScene" path="res://art/models/wheelchair_01/wheelchair_01.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/lobby/carried_in.gd" id="ext_3"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.6, 0.5, 0.7)
+
+[node name="LobbyWheelchair" type="StaticBody3D" unique_id=402101000]
+script = ExtResource("ext_3")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("box_1")
+
+[node name="Wheelchair011" parent="." unique_id=339469360 instance=ExtResource("ext_1")]
+
+[node name="Seat1" type="Area3D" parent="." unique_id=1282407808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(0.6, 1, 0.8)
+prompt = "Sit down"
