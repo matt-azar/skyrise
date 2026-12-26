@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 930e9a14ba289752731792a2da17e2ab as ac66edd96fe2ba747233a46d1010e492
+
+[ext_resource type="Script" path="res://game/props/lobby/stray_balloon.gd" id="ext_1"]
+
+[node name="StrayBalloon" type="StaticBody3D" unique_id=704123182]
+script = ExtResource("ext_1")

@@ -72,6 +72,11 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - Walls and slabs hide what is behind them on these floors, so closed rooms cost little to draw.
 - `tools/floor_kit.py` has `on(storey, ...)`, `well`, `stairs`, `landing` and `rail`.
 
+## Lobby
+
+- Levels 1 and 2. `left_behind` is something from another floor lying about, picked by its `thing` from `LOOKS` in `game/props/lobby/left_behind.gd`. These hints never name a floor, and those of the finale are the faintest.
+- They are lit by probes, not baked. After adding only such things, put the new `Building.bake_key("lobby")` in `lit.tscn` instead of baking.
+
 ## 1980s office
 
 - Floor `office80`, levels 26 and 27. Its props are split by area in `data/props/office80*.json`, scripts are in `game/props/office80/`, and words and tables in `data/office80/`, `data/documents/office80_*.json` and `data/voices/`.
