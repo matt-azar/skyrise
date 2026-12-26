@@ -131,20 +131,20 @@ def soft(p):
     """The snail itself: a long foot, a raised neck, four horns, and a cowl."""
     x, y, z = p.T
     d = tube(p, [(0, 0.10, -1.55), (0, 0.17, -0.9), (0, 0.24, 0.1), (0, 0.26, 0.85), (0, 0.62, 1.32), (0, 0.98, 1.52)], [0.04, 0.16, 0.27, 0.27, 0.215, 0.18])
-    foot = np.maximum(np.sqrt((x / 0.42) ** 2 + ((z + 0.12) / 1.62) ** 2) * 0.42 - 0.42, np.abs(y - 0.07) - 0.07)
+    foot = np.hypot(np.maximum(np.sqrt((x / 0.42) ** 2 + ((z + 0.12) / 1.62) ** 2) * 0.42 - 0.36, 0), np.maximum(np.abs(y - 0.07) - 0.01, 0)) - 0.06 # With a round edge.
     d = join(d, foot, k=0.12)
     d = join(d, sphere(p, (0, 1.05, 1.60), 0.20), k=0.1)
     for side in (-1, 1):
         d = join(d, tube(p, [(side * 0.08, 1.16, 1.62), (side * 0.20, 1.50, 1.78), (side * 0.27, 1.72, 1.80)], [0.045, 0.03, 0.026]), k=0.04)
         d = np.minimum(d, sphere(p, (side * 0.275, 1.76, 1.80), 0.055))
         d = join(d, tube(p, [(side * 0.09, 0.98, 1.74), (side * 0.15, 0.88, 1.98)], [0.035, 0.022]), k=0.03)
-    # Wrinkles.
-    d = d + 0.009 * np.sin(z * 34 + np.sin(x * 9) * 2) * (y < 1.0)
+    # Wrinkles, but none on the foot, which is too thin for them.
+    d = d + 0.009 * np.sin(z * 34 + np.sin(x * 9) * 2) * (y < 1.0) * np.clip((y - 0.15) * 9, 0, 1)
     return d
 
 
 def horned(p, _):
-    return np.where((p[:, 1] > 1.69) | (p[:, 1] < 0.055), 1.0, 0.0)
+    return np.where(p[:, 1] > 1.69, 1.0, 0.0)
 
 
 if __name__ == "__main__":

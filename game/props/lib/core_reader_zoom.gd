@@ -24,7 +24,10 @@ func _init() -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
 	clip_contents = true
 	hide()
-	set_process(false)
+
+
+func _ready() -> void:
+	set_process(false) # Here, because Godot turns it on just before.
 
 
 ## Shows a picture. `on` is where the player pointed, from 0 to 1 across the picture.

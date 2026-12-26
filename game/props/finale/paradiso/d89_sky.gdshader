@@ -64,6 +64,7 @@ void sky() {
 		float size = 0.115 + 0.085 * float(i) + 0.007 * float(i * i);
 		float thick = i % 3 == 0 ? 0.0019 : 0.0009;
 		hoops += smoothstep(thick + 0.0012, thick, abs(apart - size)) * (i % 3 == 0 ? 0.75 : 0.5);
+		if (abs(apart - size) > 0.0135) continue; // No star of this circle comes here.
 		float count = 5.0 + float(i) * 2.0;
 		float turn = a / 6.2831853 * count + finale_clock * (i % 2 == 0 ? 0.004 : -0.003) * count * 0.3 + float(i) * 0.37;
 		vec2 p = vec2((fract(turn) - 0.5) / count * 6.2831853 * sin(size), apart - size);

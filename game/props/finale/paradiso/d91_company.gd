@@ -63,7 +63,7 @@ func _ready() -> void:
 		_paint.append(paint)
 		_named.append(0.0)
 		var figure := FinaleFigures.one("d91_" + FIGURES[i], paint)
-		figure.position = at + Vector3.UP * DRUM_TOP
+		figure.position = at + Vector3.UP * (DRUM_TOP + 0.02)
 		figure.rotation.y = turn
 		figure.scale = Vector3.ONE * SCALE
 		add_child(figure)
@@ -77,7 +77,7 @@ func _ready() -> void:
 		add_child(solid)
 		var front := pivot(at + Vector3.UP * 1.5)
 		front.rotation.y = turn
-		var words_ := words(NAMES[i].to_upper(), 0.4 if NAMES[i].length() < 12 else 0.29, Vector3(0, 0, 4.02), Color("#ffcf86"), "garamond", front)
+		var words_ := words(NAMES[i].to_upper(), 0.4 if NAMES[i].length() < 10 else 0.35 if NAMES[i].length() < 12 else 0.29, Vector3(0, 0, 4.02), Color("#ffcf86"), "garamond", front)
 		words_.shaded = false
 		handle("Touch the name", Vector3(3.2, 1.6, 0.4), Vector3(0, 0, 4.3), func(_player: Player) -> void: call_name(i), front)
 	_many(drum, drums, red)

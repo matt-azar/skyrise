@@ -94,6 +94,7 @@ void fragment() {
 		float fine = mix(0.42, 0.13, clamp(s / whole, 0.0, 1.0));
 		float lively = 0.55 + 0.9 * texture(dust, vec2(s * 0.012 - t * 0.006, 0.31)).r;
 		float core = exp(-dot(p.xz, p.xz) / (fine * fine)) * min(1.77 * fine / slant, 9.0) * core_gain * along(s) * near_eye(k) * smoothstep(-0.4, 0.4, stop - k) * lively;
+		core *= smoothstep(0.10, 0.26, slant); // Seen along the shaft it has no nearest place, and would end in a round hole.
 		veil = 1.0 - exp(-veil * 0.07);
 		streaks = 1.0 - exp(-streaks * 0.36);
 		core = 1.0 - exp(-core * 1.6);

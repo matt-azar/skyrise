@@ -37,7 +37,7 @@ void fragment() {
 		discard;
 	}
 	vec3 n = normalize(facing);
-	n *= dot(n, normalize(CAMERA_POSITION_WORLD - place)) < -0.2 ? -1.0 : 1.0;
+	n *= FRONT_FACING ? 1.0 : -1.0;
 	float barb = (along - edge * 1.15) * 10.0;
 	float wide = fwidth(barb);
 	float soft = clamp(1.3 - wide * 1.3, 0.0, 1.0);

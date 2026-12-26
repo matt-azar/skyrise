@@ -61,8 +61,7 @@ def shoulders(body):
     for mark, side in ((".L", 1), (".R", -1)):
         for i, (r, low) in enumerate(((0.098, 0.0), (0.09, -0.045), (0.082, -0.085))):
             ball = trimesh.creation.icosphere(4, 1.0)
-            ball.update_faces((ball.triangles_center[:, 1] > -0.1))
-            ball.remove_unreferenced_vertices()
+            ball.vertices[:, 1] = np.maximum(ball.vertices[:, 1], -0.1) # Closed below.
             p = ball.vertices * [r * 1.02, r * 0.95, r * 1.2]
             head, tail = body.head("upperarm01" + mark), body.head("lowerarm01" + mark)
             way = (tail - head) / np.linalg.norm(tail - head)
@@ -103,22 +102,6 @@ def helmet(body):
     whole = trimesh.util.concatenate([dome, nose])
     whole.vertices = _placed(body, "head", whole.vertices)
     return whole
-
-
-def beard(long=0.2, wide=0.075):
-    def make(body):
-        top, middle = _skull(body)
-        ball = trimesh.creation.icosphere(5, 1.0)
-        p = ball.vertices.copy()
-        down = np.clip(-p[:, 1], 0, 1)
-        around = np.arctan2(p[:, 0], p[:, 2])
-        lock = np.sin(around * 13 + down * 5 + np.sin(p[:, 1] * 9) * 1.2)
-        p[:, 0] *= wide * (1 - 0.55 * down ** 1.5) * (1 + 0.09 * lock)
-        p[:, 2] = p[:, 2] * 0.05 * (1 + 0.12 * lock) + 0.02 * down
-        p[:, 1] = np.where(p[:, 1] > 0, p[:, 1] * 0.03, p[:, 1] * long)
-        ball.vertices = _placed(body, "head", p + [middle[0], top - 0.195, middle[2] + 0.088])
-        return ball
-    return make
 
 
 def _sword(long=1.0, broad=0.032):
@@ -222,7 +205,7 @@ def shield_leaning(body):
     s.vertices = s.vertices @ np.array([[1, 0, 0], [0, np.cos(a), -np.sin(a)], [0, np.sin(a), np.cos(a)]]).T
     b = np.radians(38)
     s.vertices = s.vertices @ np.array([[np.cos(b), 0, np.sin(b)], [0, 1, 0], [-np.sin(b), 0, np.cos(b)]]).T
-    s.vertices += [0.42, 0.33, 0.42]
+    s.vertices += [0.33, 0.335, 0.2]
     return s
 
 
@@ -268,9 +251,10 @@ BOTH = {"leg_l": ((0.16, -1, 0.22), (0.05, -0.14, -1)), "leg_r": ((-0.16, -1, 0.
 ON_HILT = {"arm_l": ((0.5, -0.62, 0.55), (-0.74, 0.02, 0.7)), "arm_r": ((-0.5, -0.62, 0.55), (0.74, 0.06, 0.7)), "hand_l": (-0.75, -0.3, 0.45), "hand_r": (0.75, -0.25, 0.45), "curl_l": 0.75, "curl_r": 0.75}
 
 
-def knight(pose, body, *add, cloak=None, hair=True, faces=26000):
-    cloak = {"kind": "cloak", "length": 1.35, "open": 0.55, "collar": 0.105, "wind": (0, 0, -2.2), **(cloak or {})}
-    return {"body": body, "hair": hair, "pose": pose, "cloth": cloak, "add": [armor(pose), shoulders, *add], "faces": faces}
+def knight(pose, body, *add, cloak=None, hair=True, beard=None, faces=26000):
+    # The drum in the game ends 0.72 from the middle, and what hangs over its edge falls to the long steps, which rise behind him.
+    cloak = {"edge": (0.735, -0.25, 0.265), "kind": "cloak", "length": 1.24, "open": 0.55, "collar": 0.105, "wind": (0, 0, -2.2), **(cloak or {})}
+    return {"body": body, "hair": hair, "beard": beard, "pose": pose, "cloth": cloak, "add": [armor(pose), shoulders, *add], "faces": faces}
 
 
 _josh = {**RIGHT, "bend": (-6, 0, 4), "head": (-16, 0, 0), "arm_r": ((-0.45, 0.85, 0.55), (0.0, 0.9, 0.45)), "hand_r": (0.0, 0.9, 0.1), "curl_r": 0.05, "arm_l": ((0.4, -0.85, 0.35), (-0.55, -0.05, 0.85)), "curl_l": 0.6}
@@ -280,16 +264,16 @@ _orla = {**RIGHT, "bend": (2, 0, 0), "head": (-10, 0, 0), "arm_l": ((0.42, -0.4,
 _will = {**BOTH, "bend": (6, 0, 0), "head": (14, 0, 0), "arm_l": ((0.35, -0.75, 0.6), (0.1, 0.15, 1)), "arm_r": ((-0.35, -0.75, 0.6), (-0.1, 0.15, 1)), "hand_l": (-0.1, 0.05, 1), "hand_r": (0.1, 0.05, 1), "curl_l": 0.2, "curl_r": 0.2}
 _reno = {**LEFT, "bend": (8, 8, 0), "head": (4, 6, 0), "arm_r": ((-0.75, -0.35, 0.55), (-0.2, 0.75, 0.6)), "hand_r": (0.1, 0.9, 0.35), "curl_r": 0.9, "arm_l": ((0.35, -0.7, 0.6), (-0.35, -0.45, 0.8)), "curl_l": 0.3}
 _godf = {**RIGHT, "bend": (14, 0, 0), "head": (22, 0, 0), "arm_l": ((0.4, -0.75, 0.55), (-0.3, -0.1, 0.95)), "arm_r": ((-0.4, -0.75, 0.55), (0.3, -0.1, 0.95)), "hand_l": (-0.35, 0.05, 0.9), "hand_r": (0.35, 0.05, 0.9), "curl_l": 0.35, "curl_r": 0.35}
-_guis = {**LEFT, "bend": (20, 0, 0), "head": (20, -6, 0), "arm_l": ((0.45, -0.45, 0.78), (0.0, 0.12, 1)), "hand_l": (-0.3, 0.1, 0.95), "curl_l": 0.7, "arm_r": ((-0.5, -0.8, 0.35), (0.72, 0.4, 0.55)), "hand_r": (0.75, 0.55, 0.1), "curl_r": 0.15}
+_guis = {**LEFT, "bend": (20, 0, 0), "head": (20, -6, 0), "arm_l": ((0.5, -0.7, 0.5), (0.0, 0.12, 1)), "hand_l": (-0.3, 0.1, 0.95), "curl_l": 0.7, "arm_r": ((-0.5, -0.8, 0.35), (0.72, 0.4, 0.55)), "hand_r": (0.75, 0.55, 0.1), "curl_r": 0.15}
 
 FIGURES = {
     # He bade the sun stand still.
-    "d91_joshua": knight(_josh, {"old": 0.6, "muscle": 0.3}, beard(0.24), horn((0.05, 0.0, 0.17), 20), sword_down(-0.1, 0.72, 90), cloak={"length": 1.5}),
-    "d91_maccabeus": knight(_macc, {"muscle": 0.7}, beard(0.09), shield_leaning, sword_down(-0.45, 0.35, 8)),
-    "d91_charlemagne": knight(_char, {"old": 0.7, "weight": 0.2, "height": 1.84}, crown, beard(0.27, 0.085), sword_planted, cloak={"length": 1.6, "open": 0.4}),
+    "d91_joshua": knight(_josh, {"old": 0.6, "muscle": 0.3}, horn((0.05, 0.0, 0.17), 20), sword_down(-0.5, -0.05, 20), beard=0.17, cloak={"length": 1.3}),
+    "d91_maccabeus": knight(_macc, {"muscle": 0.7}, shield_leaning, sword_down(-0.42, -0.15, 8), beard=0.06),
+    "d91_charlemagne": knight(_char, {"old": 0.7, "weight": 0.2, "height": 1.84}, crown, sword_planted, beard=0.2, cloak={"length": 1.38, "open": 0.4}),
     "d91_orlando": knight(_orla, {"muscle": 0.6}, sword_raised, horn((-0.12, -0.02, 0.18), -30)),
     "d91_william": knight(_will, {"muscle": 0.5, "old": 0.3}, helmet, sword_offered, hair=False),
-    "d91_renouard": knight(_reno, {"muscle": 1.0, "weight": 0.5, "height": 1.95}, beard(0.13, 0.085), club, cloak={"length": 1.2, "open": 0.8}),
-    "d91_godfrey": knight(_godf, {"muscle": 0.3}, small_crown, sword_down(0.1, 0.9, -90), cloak={"length": 1.45}),
-    "d91_guiscard": knight(_guis, {"muscle": 0.8, "weight": 0.1}, helmet, shield_planted, sword_down(-0.5, 0.45, 4), hair=False),
+    "d91_renouard": knight(_reno, {"muscle": 1.0, "weight": 0.5, "height": 1.95}, club, beard=0.08, cloak={"length": 1.2, "open": 0.8}),
+    "d91_godfrey": knight(_godf, {"muscle": 0.3}, small_crown, sword_down(-0.42, 0.1, 35), cloak={"length": 1.27}),
+    "d91_guiscard": knight(_guis, {"muscle": 0.8, "weight": 0.1}, helmet, shield_planted, sword_down(-0.5, -0.2, 8), hair=False),
 }

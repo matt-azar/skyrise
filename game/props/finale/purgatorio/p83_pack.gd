@@ -14,6 +14,7 @@ const SHADE := preload("res://game/props/finale/purgatorio/p83_shade.gdshader")
 const REACH := 47.0 ## Degrees to each side of the player that have runners.
 const SHAPES: Array[String] = ["near", "mid", "far", "tiny"]
 const UP_TO: Array[float] = [4.0, 9.5, 24.0] ## Meters to which a runner is drawn with each of the finer shapes.
+const ROOM := 3.2 ## Meters round the middle of a runner that hold them, their arms and their cloak.
 const GATE_ON := 303.0 ## Degrees, as in tools/finale/land/p83.py.
 const STOPPING := 1.7 ## Seconds.
 const FRAMES := 16.0
@@ -214,6 +215,9 @@ func _process(_delta: float) -> void:
 		return
 	var from := to_local(eye.global_position)
 	var ahead := -eye.global_basis.z
+	var sides: Array[Plane] = []
+	for side: Plane in eye.get_frustum(): # They look outward.
+		sides.append(global_transform.affine_inverse() * side)
 	var counts := PackedInt32Array()
 	counts.resize(KINDS.size() * (SHAPES.size() + 2))
 	for one: Runner in runners:
@@ -221,6 +225,11 @@ func _process(_delta: float) -> void:
 		var off := at - from
 		if off.dot(ahead) < -2.5 or one.out < 31.0:
 			continue
+		var seen := true
+		for side: Plane in sides:
+			if side.distance_to(at + Vector3.UP) > ROOM:
+				seen = false # Only the shadow may be in the picture.
+				break
 		var turn := deg_to_rad(one.angle) + PI # +Z is ahead, and +X toward the mountain.
 		var body := Transform3D(Basis(Vector3.UP, turn).scaled(Vector3.ONE * one.scale), at)
 		var frame := fposmod(one.phase, 1.0) * FRAMES
@@ -236,7 +245,8 @@ func _process(_delta: float) -> void:
 		var shape := 0
 		while shape < UP_TO.size() and off.length() > UP_TO[shape]:
 			shape += 1
-		_put(_bodies, counts, 0, shape * KINDS.size() + one.kind, body, about)
+		if seen:
+			_put(_bodies, counts, 0, shape * KINDS.size() + one.kind, body, about)
 		if off.length() < 22.0:
 			var after := _bodies.size()
 			if one.out > 31.9:

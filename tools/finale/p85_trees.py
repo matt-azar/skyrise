@@ -166,12 +166,12 @@ def chains(bones):
     return result
 
 
-def tube(mesh, points, radii, births, sides, bark=1.0, open_=1.0, flare=0.0, gnarl=0.0, cap=True):
+def tube(mesh, points, radii, births, sides, bark=1.0, open_=1.0, flare=0.0, gnarl=0.0, fine=None):
     p, r, b = np.array(points, float), np.array(radii, float), np.array(births, float)
     # A soft line through them.
     far = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))])
     if len(p) > 2:
-        want = max(2, int(far[-1] / np.clip(r.max() * 2.4, 0.15, 0.32)))
+        want = max(2, int(far[-1] / (fine or np.clip(r.max() * 2.4, 0.15, 0.32))))
         t = np.linspace(0, far[-1], min(want, len(p) * 3) + 1)
         from scipy.interpolate import CubicSpline
         keep = np.concatenate([[True], np.diff(far) > 1e-5])
@@ -218,12 +218,17 @@ def tube(mesh, points, radii, births, sides, bark=1.0, open_=1.0, flare=0.0, gna
 
 def bark(bones, thinnest=0.006, open_at=None, flare=0.0, gnarl=0.10, many=1.0, bark_=0.9):
     mesh = Mesh()
+    bones.drawn = set()
+    kids = bones.children()
     for run in chains(bones):
         r = np.array([bones.r[i] for i in run])
         if len(run) < 2 or r[1:].max() < thinnest:
             continue
+        bones.drawn.update(run)
         if bones.up[run[1]] == run[0] and bones.up[run[0]] >= -1 and len(run) > 1 and r[0] > r[1] * 1.15:
             r[0] = r[1] * 1.12
+        if not kids[run[-1]]: # A bough ends in a point.
+            r[-1] *= 0.3
         sides = int(np.clip(round((3.2 + 42 * r.max()) * many), 3, 18))
         p = np.array([bones.p[i] for i in run])
         open_ = np.ones(len(run)) if open_at is None else open_at(p)
@@ -283,7 +288,7 @@ def hang(bones, count, dice, size, drop, apart, thick=0.018, only=None, late=0.1
     """Fruit on thin wood, hanging, some way from one another."""
     good = [i for i, u in enumerate(bones.up) if u >= 0 and 0.004 < bones.r[i] < thick and (only is None or only(bones.p[i]))]
     dice.shuffle(good)
-    taken, at = [], []
+    taken, at, held = [], [], []
     for i in good:
         q = bones.p[i] - [0, drop, 0]
         if len(taken) >= count:
@@ -291,13 +296,40 @@ def hang(bones, count, dice, size, drop, apart, thick=0.018, only=None, late=0.1
         if taken and np.linalg.norm(np.array(taken) - q, axis=1).min() < apart * (0.45 if dice.random() < 0.25 else 1):
             continue
         taken.append(q)
+        held.append(i)
         at.append(bones.birth[i] + late)
     at_ = np.array(taken)
     a, lean = dice.uniform(0, 6.3, len(at_)), dice.normal(0, 0.16, (len(at_), 2))
     y = unit(np.stack([lean[:, 0], np.ones(len(at_)), lean[:, 1]], 1))
     x = unit(np.cross(y, np.stack([np.sin(a), np.zeros(len(a)), np.cos(a)], 1)))
     turned = np.stack([x, y, np.cross(x, y)], -1)
-    return rows(at_, turned, size * dice.uniform(0.82, 1.12, len(at_)), np.stack([dice.random(len(at_)), np.ones(len(at_)), dice.random(len(at_)), np.array(at)], 1))
+    fruit = rows(at_, turned, size * dice.uniform(0.82, 1.12, len(at_)), np.stack([dice.random(len(at_)), np.ones(len(at_)), dice.random(len(at_)), np.array(at)], 1))
+    bones.held = getattr(bones, "held", []) + [(i, *one) for i, one in zip(held, fruit)]
+    return fruit
+
+
+STEM = {"orange": 0.045, "fig": 0.050} # How high over the middle of a fruit its stalk begins, or 0.058.
+
+
+def stalks(mesh, bones, stem=0.058, larger=1.0):
+    """The twig each fruit hangs from. Wood too thin to be drawn is drawn where it carries one."""
+    for i, *one in bones.held:
+        m = np.array(one[:12]).reshape(3, 4)
+        foot, up = m[:, 3], m[:, 1] * larger
+        path = [i]
+        while path[-1] not in bones.drawn and bones.up[path[-1]] >= 0:
+            path.append(bones.up[path[-1]])
+        thick = 0.0042 * np.linalg.norm(up) ** 0.5
+        if len(path) > 1:
+            bones.drawn.update(path)
+            run = path[::-1]
+            tube(mesh, [bones.p[j] for j in run], np.linspace(max(thick * 1.9, 0.0075), thick * 1.1, len(run)), [bones.birth[j] for j in run], 3, bark=0.9, open_=0.8)
+        twig, top = bones.p[i], foot + up * stem
+        # Out of the wood, over, and down to the fruit.
+        aside = unit((top - twig) * [1, 0, 1] + [1e-4, 0, 0]) * 0.012
+        middle = (twig + top) / 2 + aside + [0, 0.10 * np.linalg.norm(top - twig), 0]
+        line = np.array([twig - aside * 0.3, middle, top, foot + up * (stem - 0.030)])
+        tube(mesh, line, np.array([1.25, 0.8, 0.62, 0.62]) * thick, [bones.birth[i]] * 4, 3, bark=0.9, open_=0.8)
 
 
 def ball_goals(dice, count, middle, radii, inner=0.35, low=-0.75):
@@ -345,6 +377,7 @@ def orchard(kind, seed, trunk, forks, middle, radii, goals, size, cells, per_met
         some = sprays(bones, blossoms, size * 0.9, per_meter * 0.10, dice, middle=np.array(middle) - [0, radii[1] * 0.6, 0], up=leaf_up, radii=radii)
         leaves = np.concatenate([leaves, some])[dice.permutation(len(leaves) + len(some))]
     fruits = hang(bones, fruit, dice, 1.0, drop, apart)
+    stalks(mesh, bones, STEM.get(kind, 0.058))
     write(kind, {"bark": mesh})
     save(kind, leaves=leaves, fruit=fruits)
     print(kind, len(bones.p), "bones,", sum(len(p[5]) for p in mesh.parts), "triangles of bark,", len(leaves), "sprays,", len(fruits), "fruit, trunk", round(bones.r[0], 3))
@@ -399,24 +432,79 @@ def dante():
         tube(mesh, run, np.linspace(0.15, 0.035, 8), np.zeros(8), 7, bark=0.9, open_=0.7, gnarl=0.2)
     leaves = sprays(bones, [11, 14, 15], 0.50, 4.6, dice, thick=0.022, middle=[0, 4, 0], up=0.42, outward=0.9, flat=0.9, radii=(5, 4, 5))
     fruits = hang(bones, 150, dice, 1.1, 0.10, 0.75, only=lambda p: np.hypot(p[0], p[2]) > 0.55 * (0.8 + 0.62 * (p[1] - 2.6)))
+    stalks(mesh, bones)
     write("dante", {"bark": mesh})
     save("dante", leaves=leaves, fruit=fruits)
-    # The bough that bends down with one ripe fruit: from its hinge along +Z.
-    bough = Bones()
-    ids = bough.line([[0.05 * np.sin(t * 6), 0.42 * np.sin(t * 2.3), 2.5 * t] for t in np.linspace(0, 1, 13)], [0] * 13)
-    for k in range(3, 13):
-        for side in (-1, 1):
-            u = ids[k]
-            w = bough.p[u].copy()
-            for m in range(int(2 + 3 * (1 - k / 13))):
-                w = w + unit([side, 0.12, 0.75]) * 0.17 + dice.normal(0, 0.012, 3)
-                u = bough.add(w, u)
-    thicken(bough, 0.006, 2.3, 0.06)
-    write("bough", {"bark": bark(bough, 0.005, gnarl=0.1)})
-    save("bough", leaves=sprays(bough, [11, 14, 15], 0.42, 7.5, dice, thick=0.03, middle=[0, -1, 1], up=0.35, flat=0.9, only=lambda p: p[2] > 0.5), fruit=hang(bough, 4, dice, 1.0, 0.1, 0.4))
+    bough()
     print("dante", len(bones.p), "bones,", sum(len(p[5]) for p in mesh.parts), "triangles of bark,", len(leaves), "sprays,", len(fruits), "fruit")
 
 
+def bough():
+    """The bough that bends down with one ripe fruit: from its hinge along +Z, and to be bent by p85_bend.gdshaderinc,
+    which keeps lengths. It ends at (0, 0, LONG), where the fruit hangs by a stalk of its own."""
+    dice = np.random.default_rng(23)
+    bones, LONG = Bones(), 2.4
+    n = 22
+    t = np.linspace(0, 1, n + 1)
+    ease = np.sin(np.pi * t) # Straight at both ends.
+    stem = np.stack([0.075 * np.sin(t * 8.5) * ease ** 0.6, 0.050 * np.sin(t * 11 + 1.2) * ease, LONG * t], 1)
+    ids = bones.line(stem, list(0.050 * (1 - t) ** 0.85 + 0.0042))
+    side = 1
+    for k in range(4, n + 1): # Side boughs in turn, the longest in the middle, each with twigs that part again.
+        along = unit(stem[min(k + 1, n)] - stem[k - 1])
+        for one in ((side,) if k < n - 5 else (1, -1)):
+            far = t[k]
+            reach = (0.22 + 0.62 * np.sin(np.pi * min(far * 0.92 + 0.06, 1)) ** 0.8) * dice.uniform(0.72, 1.08) * (1 - 0.72 * far ** 3)
+            way = unit([one * dice.uniform(0.75, 1.0), dice.uniform(-0.12, 0.34), 0.62 - 0.25 * far])
+            way = unit(way + along * 0.25)
+            steps = max(2, int(reach / 0.105))
+            q, u = stem[k].copy(), ids[k]
+            thick = 0.40 * bones.r[ids[k]] + 0.0028
+            for m in range(steps):
+                way = unit(way + [0, 0.055, 0.075 * (1 - far)] + dice.normal(0, 0.085, 3))
+                q = q + way * reach / steps
+                u = bones.add(q, u, max(thick * (1 - 0.8 * (m + 1) / steps), 0.0024))
+                if m in (1, 3, 5) and m < steps - 1:
+                    off = unit(way + unit(np.cross(way, [0, 1, 0])) * (-1) ** (m // 2 + k) * 0.95 + [0, dice.uniform(-0.1, 0.3), 0])
+                    w, v = q.copy(), u
+                    for _ in range(2 if reach > 0.4 else 1):
+                        w = w + off * 0.085
+                        off = unit(off + dice.normal(0, 0.12, 3) + way * 0.2)
+                        v = bones.add(w, v, 0.0028)
+        side = -side
+    for i, r in enumerate(bones.r): # The game shows it 1.6 times as large.
+        bones.r[i] = r * 0.95
+    mesh = Mesh()
+    for run in chains(bones):
+        r = np.array([bones.r[i] for i in run])
+        if run[1] != ids[1]:
+            r[0] = min(r[0], r[1] * 1.35)
+        r[-1] *= 0.35
+        tube(mesh, [bones.p[i] for i in run], r, np.zeros(len(run)), int(np.clip(3 + 170 * r.max(), 3, 11)), bark=0.62, open_=np.linspace(0.55, 1, 4) if run[0] == ids[0] else 0.95, gnarl=0.16 if r.max() > 0.03 else 0, fine=0.075)
+    # A stalk to hang the fruit by, from (0, 0, 0) down to its foot, in the game's own meters.
+    stalk = Mesh()
+    k = np.linspace(0, 1, 9)
+    line = np.stack([0.016 * np.sin(k * 3.0) * (1 - k), -STALK * k, 0.020 * np.sin(k * 2.4 + 0.4) * (1 - k)], 1)
+    line -= line[0] * (1 - k)[:, None]
+    tube(stalk, line, 0.0052 - 0.0026 * k + 0.0022 * np.exp(-k * 14) + 0.0012 * np.exp(-(1 - k) * 18), np.zeros(9), 7, bark=0.4, open_=0.95, fine=0.016)
+    write("bough", {"bark": mesh, "stalk": stalk})
+    leaves = sprays(bones, [11, 14, 15], 0.42, 9.5, dice, thick=0.019, middle=[0, -1, 1], up=0.30, flat=0.95, only=lambda p: p[2] > 0.45)
+    # Smaller toward the end, and none before the fruit.
+    z = leaves[:, 11]
+    leaves[:, [0, 1, 2, 4, 5, 6, 8, 9, 10]] *= (1 - 0.45 * np.clip((z - 0.9) / 1.3, 0, 1))[:, None]
+    ends = leaves[:, [3, 7, 11]] + leaves[:, [1, 5, 9]] * 0.62
+    leaves = leaves[~((ends[:, 2] > LONG - 0.03) | (ends[:, 2] > LONG - 0.34) & (np.abs(ends[:, 0]) < 0.16) & (ends[:, 1] < -0.04))]
+    # A few leaves close over the fruit, which leave it free.
+    low = []
+    for a in (0.5, 2.2, 3.7, 5.3):
+        way = np.array([np.sin(a) * 0.9, 0.30, np.cos(a) * 0.5 + 0.1])
+        low.append((np.array([0, 0.0, LONG - 0.02]), unit(way), unit([0.2 * np.sin(a), 1, 0.1]), 14 if a > 3 else 15))
+    more = rows(np.array([o[0] for o in low]), frame(np.array([o[1] for o in low]), np.array([o[2] for o in low])), np.full(4, 0.16), np.array([[o[3], 1.0, 0.3 + 0.12 * j, 0.0] for j, o in enumerate(low)]))
+    save("bough", leaves=np.concatenate([leaves, more]))
+    print("bough", sum(len(p[5]) for p in mesh.parts), "triangles of bark,", len(leaves) + 4, "sprays")
+
+
+STALK = 0.13
 HELIX_R, HELIX_TURNS, WALK = 2.4, 1.4, 0.80 # The stair round the trunk: how far out, how often round, and half its width.
 
 
@@ -576,6 +664,9 @@ def grown():
     bloom = np.concatenate([bloom, buds])[dice.permutation(len(bloom) + len(buds))]
     fruits = hang(bones, 260, dice, 1.7, 0.15, 0.75, thick=0.03)
     low = hang(leafy, 34, dice, 1.0, 0.08, 1.1, thick=0.03)
+    stalks(mesh, bones, larger=1.45)
+    leafy.drawn = set(range(len(leafy.p))) # The rail.
+    stalks(mesh, leafy, larger=1.45)
     fruits = np.concatenate([fruits, low])
     fruits[:, 15] = dice.uniform(0.92, 0.97, len(fruits))
     a, b, _ = strip(way, WALK + 0.1)
@@ -594,7 +685,7 @@ KINDS = {
     "pomegranate": lambda: orchard("pomegranate", 5, 0.75, 5, (0, 2.6, 0), (2.15, 1.85, 2.1), 760, 0.40, [8, 9, 10], 15.0, 38, 0.10, 0.34, sag=0.10),
     "fig": lambda: orchard("fig", 12, 0.95, 5, (0, 2.8, 0), (2.9, 1.75, 2.8), 520, 0.58, [12, 13], 8.5, 52, 0.05, 0.26, leaf_up=0.5),
     "old": lambda: orchard("old", 14, 2.35, 3, (0.2, 4.0, 0), (2.6, 1.5, 2.5), 560, 0.40, [0, 1, 2], 13.0, 26, 0.09, 0.4, sag=0.12, lean=0.35),
-    "dante": dante, "grown": grown,
+    "dante": dante, "bough": bough, "grown": grown,
 }
 
 if __name__ == "__main__":

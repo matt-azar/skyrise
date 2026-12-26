@@ -2,7 +2,7 @@
 """82, the smoke: a terrace at the corner of a spur, a hollow under a brow of rock where the knot
 hangs, and across a bay the whole mountain, from its beach to the garden. See docs/divine_comedy.md.
 
-  p82.py [near] [floor] [far] [shore] [surf] [plants]
+  p82.py [near] [doors] [floor] [far] [shore] [surf] [plants]
 """
 import json
 import sys
@@ -292,11 +292,42 @@ def surf():
     print("surf:", write("p82_surf", parts) // 1024, "KB in", len(parts))
 
 
+def doors():
+    """Sinks the rock in the two doorways. Its floor there is as high as the terrace's, but carved much coarser, so that
+    it lay over the flagstones in torn sheets and came up before the lowest steps of the stair. Runs after `near`."""
+    import struct
+    path = ROOT / "art/models/finale_rock/p82.glb"
+    blob = bytearray(path.read_bytes())
+    size = struct.unpack_from("<I", blob, 12)[0]
+    head, start = json.loads(blob[20:20 + size]), 28 + size
+    moved = 0
+    for mesh in head["meshes"]:
+        accessor = head["accessors"][mesh["primitives"][0]["attributes"]["POSITION"]]
+        v = np.frombuffer(blob, "<f4", accessor["count"] * 3, start + head["bufferViews"][accessor["bufferView"]]["byteOffset"]).reshape(-1, 3)
+        for (at, yaw), high in ((BACK, 0.0), (ON, ON_HIGH)):
+            a = np.radians(yaw)
+            x, y, z = v[:, 0] - at[0], v[:, 1] - high, v[:, 2] - at[1]
+            side, ahead = x * np.cos(a) - z * np.sin(a), x * np.sin(a) + z * np.cos(a)
+            floor = (np.abs(side) < 1.45) & (ahead > -1.42) & (ahead < 0.6) & (np.abs(y) < 0.28)
+            foot = (np.abs(side) < 1.45) & (ahead > -1.62) & (ahead <= -1.42) & (y > -0.28) & (y < 0.9)
+            v[floor, 1] -= 0.4
+            v[foot] -= np.array([np.sin(a), 0, np.cos(a)], "<f4") * 0.3 # Back behind the picture of the stair.
+            moved += floor.sum() + foot.sum()
+        accessor.update(min=v.min(0).tolist(), max=v.max(0).tolist())
+    text = json.dumps(head).encode()
+    text += b" " * (-len(text) % 4)
+    rest = bytes(blob[start:])
+    path.write_bytes(struct.pack("<4sII", b"glTF", 2, 28 + len(text) + len(rest)) + struct.pack("<I4s", len(text), b"JSON") + text + bytes(blob[start - 8:start]) + rest)
+    print("doors:", moved, "points")
+
+
 if __name__ == "__main__":
-    asked = sys.argv[1:] or ["near", "floor", "far", "shore", "surf", "plants"]
+    asked = sys.argv[1:] or ["near", "doors", "floor", "far", "shore", "surf", "plants"]
     both = lambda p: np.minimum(rock_near(p), ground(p))
     if "near" in asked:
         carve("p82", rock_near, ((-27, -26, -50), (15, 34, 37)), cell=0.33, keys=KEYS, faces=80000, solid=30000, paint=near_green, stands=lambda p: np.minimum(ground(p), olives(p)))
+    if "doors" in asked:
+        doors()
     if "floor" in asked:
         carve("p82_floor", ground, ((-20, -1.0, -48.5), (12, 1.6, 34)), cell=0.12, keys=KEYS, faces=60000, solid=26000, paint=near_green, stands=over_floor)
     if "far" in asked:

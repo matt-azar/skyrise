@@ -44,37 +44,61 @@ void fragment() {
 		discard;
 	}
 	vec3 q = p / meters;
+	float far = distance(place, CAMERA_POSITION_WORLD);
+	bool low_ = finale_detail < 0.25;
+	bvec3 shown = greaterThan(w + fwidth(w), vec3(0.0)); // The same for the four pixels shaded together, or a texture's size is lost.
 	vec3 near = three(marble, q * 0.8, w);
 	float wide = dot(three(marble, q.zxy * 0.17 + 0.37, w.zxy), vec3(0.333));
 	vec3 color = near * mix(vec3(0.76, 0.77, 0.80), vec3(1.16, 1.15, 1.11), smoothstep(0.40, 0.75, wide)) * tint.rgb * bright;
-	if (paving > 0.0) {
+	if (paving > 0.0 && shown.y) {
 		float slab = dot(texture(rock_color, q.xz).rgb, vec3(0.333));
 		color *= mix(1.0, smoothstep(0.04, 0.42, slab) * 0.75 + 0.45, w.y);
 	}
 	// Beds that dip gently, warmer and grayer in turn, with rain stains hanging from the joints.
 	float bed = p.y * 0.95 + p.z * 0.055 + wide * 1.1;
 	float steep = 1.0 - smoothstep(0.35, 0.75, n.y);
-	float stripe = texture(second_color, vec2(bed * 0.23, 0.31)).g;
-	color *= mix(vec3(1.0), mix(vec3(0.80, 0.77, 0.74), vec3(1.10, 1.05, 0.98), smoothstep(0.2, 0.6, stripe)), steep * 0.8);
-	float run = texture(marble, vec2(p.z * 0.16 + p.x * 0.09, p.y * 0.012)).g;
-	color *= mix(1.0, 0.80, smoothstep(0.68, 0.45, run) * steep);
-	vec2 bump_x = texture(rock_normal, q.zy).xy * 2.0 - 1.0;
-	vec2 bump_y = texture(rock_normal, q.xz).xy * 2.0 - 1.0;
-	vec2 bump_z = texture(rock_normal, q.xy).xy * 2.0 - 1.0;
+	if (steep + fwidth(steep) > 0.0) {
+		float stripe = texture(second_color, vec2(bed * 0.23, 0.31)).g;
+		color *= mix(vec3(1.0), mix(vec3(0.80, 0.77, 0.74), vec3(1.10, 1.05, 0.98), smoothstep(0.2, 0.6, stripe)), steep * 0.8);
+		float run = texture(marble, vec2(p.z * 0.16 + p.x * 0.09, p.y * 0.012)).g;
+		color *= mix(1.0, 0.80, smoothstep(0.68, 0.45, run) * steep);
+	}
+	vec2 bump_x = vec2(0.0);
+	vec2 bump_y = vec2(0.0);
+	vec2 bump_z = vec2(0.0);
+	float relief = low_ ? smoothstep(16.0, 9.0, far * 3.0 / meters) : 1.0; // On Low the cracks far off are left to the color.
+	if (relief + fwidth(relief) > 0.0) {
+		if (shown.x) {
+			bump_x = (texture(rock_normal, q.zy).xy * 2.0 - 1.0) * relief;
+		}
+		if (shown.y) {
+			bump_y = (texture(rock_normal, q.xz).xy * 2.0 - 1.0) * relief;
+		}
+		if (shown.z) {
+			bump_z = (texture(rock_normal, q.xy).xy * 2.0 - 1.0) * relief;
+		}
+	}
 	vec3 cut = vec3(length(bump_x), length(bump_y), length(bump_z));
 	color *= 1.0 - 0.42 * smoothstep(0.25, 0.85, dot(cut, w)); // Dirt in the cracks.
 	float second = 1.0 - smoothstep(0.30, 0.62, COLOR.a + (dot(near, vec3(0.333)) - 0.6) * 0.7);
 	vec3 bent = normalize(n + depth * (1.0 - second * 0.7) * (vec3(0.0, bump_x.y, bump_x.x) * w.x + vec3(bump_y.x, 0.0, bump_y.y) * w.y + vec3(bump_z.x, bump_z.y, 0.0) * w.z));
-	float lichen = smoothstep(0.50, 0.30, texture(second_color, p.xz * 0.13 + p.y * 0.09).g) * smoothstep(0.55, 0.8, wide);
-	color = mix(color, vec3(0.56, 0.47, 0.25), lichen * 0.30);
-	vec3 turf = three(second_color, p / second_meters, w);
-	vec3 turf_wide = three(second_color, p.zxy / second_meters * 0.17, w.zxy);
-	turf = turf * (0.55 + turf_wide * 1.6) * second_tint.rgb;
-	color = mix(color, turf, second);
+	if (wide + fwidth(wide) > 0.55) {
+		float lichen = smoothstep(0.50, 0.30, texture(second_color, p.xz * 0.13 + p.y * 0.09).g) * smoothstep(0.55, 0.8, wide);
+		color = mix(color, vec3(0.56, 0.47, 0.25), lichen * 0.30);
+	}
+	if (second + fwidth(second) > 0.0) {
+		vec3 turf = three(second_color, p / second_meters, w);
+		vec3 turf_wide = low_ ? texture(second_color, p.zx / second_meters * 0.17).rgb : three(second_color, p.zxy / second_meters * 0.17, w.zxy);
+		turf = turf * (0.55 + turf_wide * 1.6) * second_tint.rgb;
+		color = mix(color, turf, second);
+	}
 	float open = COLOR.r;
-	float seen = distant > 0.5 ? COLOR.g : sunlight_on(place, n, dot(n, sun_way));
-	if (distant < 0.5) { // Grass is lit even where the ground is nearly level.
-		seen = mix(seen, sunlight(place + n * 0.05, 0.08, 1), second);
+	float seen = COLOR.g;
+	if (distant < 0.5) {
+		seen = low_ && second > 0.97 ? 0.0 : sunlight_on(place, n, dot(n, sun_way));
+		if (second > 0.0) { // Grass is lit even where the ground is nearly level.
+			seen = mix(seen, sunlight(place + n * 0.05, 0.08, low_ && far > 20.0 ? 0 : 1), second);
+		}
 	}
 	float onto = clamp((dot(bent, sun_way) + 0.06) / 1.06, 0.0, 1.0);
 	// Grass stands up and catches the low sun that the ground would not.
@@ -91,7 +115,6 @@ void fragment() {
 	AO_LIGHT_AFFECT = 0.5;
 	vec3 lit = color * light + finale_key_a_color.rgb * glint;
 	// Air lies before whatever is far off, gold where the sun stands in it.
-	float far = distance(place, CAMERA_POSITION_WORLD);
 	float toward = dot(normalize(-view.xz + vec2(0.0001)), normalize(sun_way.xz + vec2(1e-12))) * 0.5 + 0.5;
 	vec3 air = low + band * band_bright * (0.12 + 0.88 * toward * toward * toward);
 	lit = mix(lit, air * 0.86, 0.72 * (1.0 - exp(-max(far - 22.0, 0.0) / 170.0)));

@@ -50,6 +50,7 @@ void fragment() {
 	}
 	float wing = step(0.5, seen.b);
 	float open_ = clamp((seen.b - wing * 0.5) * 2.05, 0.0, 1.0);
+	open_ = mix(open_, max(open_, 0.6), wing); // Between robe and wing the picture blends to a wing without light.
 	vec3 n = vec3((seen.rg * 2.0 - 1.0) , 0.0);
 	n.z = sqrt(max(1.0 - dot(n.xy, n.xy), 0.0));
 	float turned = dot(n, normalize(vec3(0.3, 0.75, 0.5))) * 0.5 + 0.5;

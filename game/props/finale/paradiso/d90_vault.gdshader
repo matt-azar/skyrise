@@ -38,7 +38,7 @@ void fragment() {
 	n = dot(n, view) < 0.0 ? -n : n;
 	float r = length(at.xz - home.xz);
 	vec2 flat_ = vec2(on.x * 240.0, on.y);
-	float soft = cloud(flat_ * 0.35) * 0.5 + cloud(flat_ * 1.3) * 0.3 + cloud(flat_ * 5.0) * 0.2;
+	float soft = cloud(flat_ * 0.35) * 0.5 + cloud(flat_ * 1.3) * 0.3 + (finale_detail > 0.25 ? cloud(flat_ * 5.0) : 0.5) * 0.2;
 	vec3 color = mix(vec3(0.012, 0.035, 0.22), vec3(0.04, 0.13, 0.54), smoothstep(0.25, 0.75, soft));
 	// Each row has as many stars, so that they shrink as the ribs draw together.
 	float row = on.y / 1.45;
@@ -56,7 +56,7 @@ void fragment() {
 	color = mix(color, METAL, gold);
 	float crest;
 	float day = d90_day(at, crest);
-	vec3 sent = d90_shade(at, n, view, color, gold, 0.6, 1.0);
+	vec3 sent = finale_detail > 0.25 ? d90_shade(at, n, view, color, gold, 0.6, 1.0) : d90_far(at, n, color, gold);
 	// The blue itself holds light, most toward the crown.
 	float up = smoothstep(18.0, 50.0, at.y - home.y);
 	sent += color * mix(vec3(0.16, 0.17, 0.24), vec3(0.8, 0.85, 1.0) * mix(0.55, 1.15, up), day) * (1.0 - gold * 0.6);

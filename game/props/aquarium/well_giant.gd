@@ -36,7 +36,10 @@ func _init(material: ShaderMaterial) -> void:
 	gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	hide()
-	set_process(false)
+
+
+func _ready() -> void:
+	set_process(false) # Here, because Godot turns it on just before.
 
 
 ## Sends it by, in a way that differs from the last time.

@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 52175c4f53017965fea51d27c67b053d as 45e37082b826c9428cd41516b6e747ca
+; built from 606c085ca3642bab07450dc472de1c6d as 45e37082b826c9428cd41516b6e747ca
 
 [ext_resource type="PackedScene" path="res://game/props/generated/b13_chest.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/b13_hall.tscn" id="ext_2"]

@@ -17,11 +17,17 @@ const float PAIRS = 11.0;
 
 void vertex() {
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	vec3 at_rest = at;
 	float gust = sin(TIME * 0.9 + at.x * 0.35 + at.z * 0.22) + 0.5 * sin(TIME * 2.1 + at.x * 1.1 - at.z * 0.7);
 	float shiver = sin(TIME * 6.0 + COLOR.b * 40.0) * 0.012 * (0.7 + 0.3 * gust);
 	at += (vec3(-0.035, -0.008, 0.012) * gust + vec3(shiver, shiver * 0.8, -shiver)) * COLOR.a * (1.0 - bark);
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
-	VERTEX = (inverse(MODEL_MATRIX) * vec4(at, 1.0)).xyz;
+	if (finale_detail < 0.25) { // The same, without the work of turning the whole matrix round for each point.
+		at_rest = at - at_rest;
+		VERTEX += vec3(dot(MODEL_MATRIX[0].xyz, at_rest) / dot(MODEL_MATRIX[0].xyz, MODEL_MATRIX[0].xyz), dot(MODEL_MATRIX[1].xyz, at_rest) / dot(MODEL_MATRIX[1].xyz, MODEL_MATRIX[1].xyz), dot(MODEL_MATRIX[2].xyz, at_rest) / dot(MODEL_MATRIX[2].xyz, MODEL_MATRIX[2].xyz));
+	} else {
+		VERTEX = (inverse(MODEL_MATRIX) * vec4(at, 1.0)).xyz;
+	}
 }
 
 void fragment() {

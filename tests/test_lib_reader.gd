@@ -187,6 +187,25 @@ func test_lib_reader_over_another_station_and_away() -> void:
 	equal(library().memory.ribbons[TEST].chapter, left.chapter, "the ribbon in the library's memory")
 
 
+## A key held to turn pages must not move a picture that isn't there.
+func test_lib_reader_zoom_rests() -> void:
+	await start_on_floor()
+	add_test_book()
+	var reader := LibReader.open(game.player, TEST)
+	await settle()
+	check(not reader._zoom.is_processing(), "the large picture is at work with none to show")
+	Input.action_press(&"right")
+	for i: int in 5:
+		await get_tree().process_frame
+	Input.action_release(&"right")
+	await landed(reader, "the page")
+	reader._zoom.look(PlaceholderTexture2D.new(), "")
+	check(reader._zoom.is_processing(), "a picture that can't be moved")
+	reader._zoom.leave()
+	check(not reader._zoom.is_processing(), "still at work after the picture went")
+	reader.close()
+
+
 # At real speed: the pages are set on another thread.
 func test_lib_reader_open_book() -> void:
 	await start_on_floor()

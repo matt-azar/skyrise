@@ -12,6 +12,7 @@ const STAND := 4.35 # From the middle of the knot to who pulls.
 const CLEARS := 3.4
 const FIRST_FREE := 7.0 # Seconds until the last smoke is over the edge.
 const FLASH := 1.9
+const GRIP := Vector3(0.108, -0.082, 0.0) ## From the wrist to the middle of the rope in the hand, for the left. See tools/finale/p82_hand.py.
 const HINT := "Hold [E] or walk backward  Pull"
 const RINGS: Array[Vector3] = [Vector3(0.24, 0.62, 6.6), Vector3(1.24, 3.5, 8.25), Vector3(2.27, 3.9, 8.1), Vector3(3.27, 0.62, 6.6), Vector3(4.27, 0.62, 6.4), Vector3(4.86, 0.62, 6.3), Vector3(5.76, 0.62, 6.6)] ## How far round, from the south by the west, how high and how far out.
 
@@ -379,13 +380,13 @@ func _add_iron_ring(at: Vector3, through: Vector3, wide: float, thick: float) ->
 	_smoke.cover(ring)
 
 
-## Two hands on the rope, and the sleeves of a pilgrim's gown. Both models are of the left.
+## Two hands on the rope, and the sleeves of a pilgrim's gown.
 func _make_hands() -> void:
 	_hands = pivot(Vector3.ZERO)
 	for left: bool in [true, false]:
-		var skin := FinaleFigures.stone(Color("#d9ab8c"), 0.55, 0.0, 0.0, Color(0.030, 0.012, 0.008))
+		var skin := FinaleFigures.stone(Color("#d9ab8c"), 0.55, 0.0, 0.0, Color(0.075, 0.038, 0.026))
 		skin.set_shader_parameter(&"seen", Vector2(0.7, 0.5))
-		var wool := FinaleFigures.stone(Color("#8f8a80"), 1.0, 0.0, 0.0, Color(0.012, 0.011, 0.010))
+		var wool := FinaleFigures.stone(Color("#8f8a80"), 1.0, 0.0, 0.0, Color(0.035, 0.031, 0.027))
 		wool.set_shader_parameter(&"seen", Vector2(0.8, 0.35))
 		var both := Node3D.new()
 		both.name = "Left" if left else "Right"
@@ -395,11 +396,10 @@ func _make_hands() -> void:
 				material.set_shader_parameter(of_stone, 0.0)
 			material.set_shader_parameter(&"grime", 0.35)
 			material.set_shader_parameter(&"dust", Color(0.5, 0.48, 0.44, 0.0))
-			var shape := FinaleFigures.one(made[0], material)
+			material.set_shader_parameter(&"differ", 0.0) # Both sleeves are of one gown.
+			var shape := FinaleFigures.one(made[0] if left else String(made[0]) + "_r", material)
 			shape.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			both.add_child(shape)
-		if not left:
-			both.scale.x = -1.0
 		_hands.add_child(both)
 	_hands.hide()
 
@@ -415,5 +415,12 @@ func _move_hands(pulling: bool) -> void:
 		var beat := sin(_time * 2.7 + PI * i) if pulling and _speed > 0.0 else -0.35 + 0.7 * i
 		var reach := clampf(beat * 1.5, -1.0, 1.0)
 		var lifted := 0.05 * maxf(cos(_time * 2.7 + PI * i), 0.0) if _speed > 0.0 else 0.0
-		var held := _knot.along(rope, meters - 0.26 - 0.14 * reach) if meters > 0.5 else _hand_at() + out * (0.26 + 0.14 * reach)
-		hand.position = _hands.transform.affine_inverse() * held + Vector3(side * 0.150, 0.070 + lifted, 0.0)
+		var held := _hand_at() + out * (0.24 + 0.14 * reach)
+		var ahead := -out
+		if meters > 0.5:
+			# It lies along the rope, which bends behind the hands on its way to the coil.
+			var s := meters - 0.24 - 0.14 * reach
+			held = _knot.along(rope, s)
+			ahead = _knot.along(rope, s + 0.07) - _knot.along(rope, s - 0.07)
+		hand.basis = Basis.looking_at(_hands.basis.inverse() * ahead, Vector3.UP)
+		hand.position = _hands.transform.affine_inverse() * held + Vector3.UP * lifted - hand.basis * Vector3(-side * GRIP.x, GRIP.y, GRIP.z)

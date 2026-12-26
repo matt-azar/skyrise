@@ -57,8 +57,9 @@ void vertex() {
 
 void fragment() {
 	float open = COLOR.r;
-	float soft = cloud(place * 5.0) * 0.6 + cloud(place * 19.0) * 0.4;
-	float vein = smoothstep(0.05, 0.0, abs(cloud(place * 3.2 + soft) - 0.5)) * veins;
+	bool plain = finale_detail < 0.25 && distance(at, CAMERA_POSITION_WORLD) > 9.0; // Far off on Low, the fine grain is left out.
+	float soft = cloud(place * 5.0) * 0.6 + (plain ? 0.2 : cloud(place * 19.0) * 0.4);
+	float vein = veins > 0.0 && !plain ? smoothstep(0.05, 0.0, abs(cloud(place * 3.2 + soft) - 0.5)) * veins : 0.0;
 	vec3 n = normalize(FRONT_FACING ? facing : -facing);
 	vec3 paint = color * mix(0.86, 1.08, soft) * mix(vec3(1.0), vec3(0.72, 0.70, 0.72), vein);
 	// Rain has washed what is open and left gray and gold in the folds.
@@ -87,8 +88,10 @@ void fragment() {
 		paint = mix(paint, vec3(0.62, 0.4, 0.12) * (0.7 + 0.5 * thread), max(cords, leaves * band) * linen);
 		n = normalize(n + (vec3(crease, soft, 1.0 - crease) - 0.5) * 0.55 * linen);
 	}
-	float lichen = smoothstep(0.56, 0.68, cloud(place * 7.0 + 3.0) * 0.7 + cloud(place * 31.0) * 0.3 + n.y * 0.09) * weather;
-	paint = mix(paint, vec3(0.62, 0.52, 0.26), lichen * 0.55);
+	if (weather > 0.0) {
+		float lichen = smoothstep(0.56, 0.68, cloud(place * 7.0 + 3.0) * 0.7 + (plain ? 0.15 : cloud(place * 31.0) * 0.3) + n.y * 0.09) * weather;
+		paint = mix(paint, vec3(0.62, 0.52, 0.26), lichen * 0.55);
+	}
 	if (wood.r > 0.0) {
 		float ridge = cloud(vec3(place.x * 26.0, place.y * 5.0, place.z * 26.0)) * 0.6 + cloud(vec3(place.x * 60.0, place.y * 14.0, place.z * 60.0)) * 0.4;
 		paint = wood * mix(0.45, 1.35, ridge) * mix(0.35, 1.0, open);
@@ -108,8 +111,10 @@ void fragment() {
 		paint = mix(mix(vec3(0.16, 0.06, 0.01), second * 1.25, full), vec3(0.90, 0.62, 0.22), smoothstep(0.34, 0.44, side));
 	}
 	paint = mix(paint, paint * vec3(1.18, 0.88, 0.74), warmth);
-	float sun = sunlight(at + n * 0.03, 0.06, 1) * seen.x;
 	float onto = dot(n, sun_way);
+	float edge_on = pow(1.0 - clamp(dot(n, normalize(CAMERA_POSITION_WORLD - at)), 0.0, 1.0), 3.0);
+	// What is turned from the sun shows none of it but at its edges.
+	float sun = plain && onto < -0.45 && edge_on < 0.3 ? 0.0 : sunlight(at + n * 0.03, 0.06, plain ? 0 : 1) * seen.x;
 	vec3 light = mix(finale_ground.rgb, finale_sky.rgb, n.y * 0.5 + 0.5) * open * open;
 	light += finale_key_b_color.rgb * max(dot(n, finale_key_b.xyz), 0.0) * open * seen.y;
 	light += finale_key_a_color.rgb * sun * clamp((onto + 0.08) / 1.08, 0.0, 1.0);

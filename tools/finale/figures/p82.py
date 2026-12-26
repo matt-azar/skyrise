@@ -5,7 +5,15 @@ import trimesh
 
 STEP_L = {"leg_l": ((0.09, -1, 0.34), (0.02, -1, -0.06)), "leg_r": ((-0.09, -1, -0.14), (-0.02, -1, -0.42)), "foot_r": (-0.1, -0.45, 1)}
 STEP_R = {"leg_r": ((-0.09, -1, 0.34), (-0.02, -1, -0.06)), "leg_l": ((0.09, -1, -0.14), (0.02, -1, -0.42)), "foot_l": (0.1, -0.45, 1)}
-ON_SHOULDER = {"arm_l": ((0.0, -0.36, 1), (-0.12, 0.10, 1)), "hand_l": (-0.12, -0.22, 1), "curl_l": 0.22}
+# The hand lies on the shoulder of whoever goes before, 0.64 m ahead: its knuckles are 1.53 m up, on the crest of
+# that shoulder, and the fingers go over it. All four are of a height with their shoulders, so that any can follow any.
+ARMS = {
+    "a": ((0.043, 0.058, 0.997), (-0.1, 0.364, 0.926)),
+    "b": ((0.08, 0.147, 0.986), (-0.068, 0.445, 0.893)),
+    "c": ((0.052, 0.11, 0.993), (-0.092, 0.411, 0.907)),
+    "d": ((0.065, 0.001, 0.998), (-0.113, 0.384, 0.916)),
+}
+ON_SHOULDER = {who: {"arm_l": arm, "hand_l": (-0.05, 0.12, 1), "curl_l": 0.34} for who, arm in ARMS.items()}
 KNEEL = {"leg_l": ((0.12, -1, 0.25), (0.05, -0.12, -1)), "leg_r": ((-0.12, -1, 0.25), (-0.05, -0.12, -1)), "foot_l": (0, -0.3, -1), "foot_r": (0, -0.3, -1)}
 
 
@@ -98,10 +106,10 @@ def cross(body):
 
 FIGURES = {
     # The row in the smoke.
-    "p82_led_a": {"body": {"old": 0.3}, "hair": True, "pose": {**STEP_L, **ON_SHOULDER, "bend": (7, 0, 0), "head": (17, 6, 0), "arm_r": ((-0.25, -1, 0.1), (0.55, -0.1, 1)), "curl_r": 0.6}, "cloth": {"kind": "cloak", "length": 1.38, "wind": (0, 0, -1.2)}, "faces": 11000},
-    "p82_led_b": {"body": {"sex": "female", "height": 1.7}, "hair": True, "pose": {**STEP_R, **ON_SHOULDER, "bend": (9, 0, 0), "head": (20, -8, 4), "arm_r": ((-0.2, -1, 0.35), (0.5, 0.5, 0.75)), "curl_r": 0.3}, "cloth": {"kind": "cloak", "length": 1.36, "wind": (0, 0, -1.3)}, "faces": 11000},
-    "p82_led_c": {"body": {"old": 1.0, "weight": -0.5, "height": 1.7}, "hair": "tonsure", "pose": {**STEP_L, **ON_SHOULDER, "bend": (18, 0, 0), "head": (6, 10, 0), "arm_r": ((-0.3, -1, 0.3), (0.1, -0.6, 1)), "curl_r": 0.2}, "cloth": {"kind": "cloak", "length": 1.34, "wind": (0, 0, -1.0)}, "faces": 11000},
-    "p82_led_d": {"body": {"muscle": 0.6, "height": 1.8}, "hair": True, "pose": {**STEP_R, **ON_SHOULDER, "bend": (4, -4, 0), "head": (24, 0, -6), "arm_r": ((-0.35, -1, -0.05), (0.2, -1, 0.35)), "curl_r": 0.75}, "cloth": {"kind": "cloak", "length": 1.42, "open": 0.35, "wind": (0, 0, -1.6)}, "faces": 11000},
+    "p82_led_a": {"body": {"old": 0.3}, "hair": True, "pose": {**STEP_L, **ON_SHOULDER["a"], "bend": (7, 0, 0), "head": (17, 6, 0), "arm_r": ((-0.25, -1, 0.1), (0.55, -0.1, 1)), "curl_r": 0.6}, "cloth": {"kind": "cloak", "length": 1.38, "wind": (0, 0, -1.2)}, "faces": 11000},
+    "p82_led_b": {"body": {"sex": "female", "height": 1.75}, "hair": True, "pose": {**STEP_R, **ON_SHOULDER["b"], "bend": (9, 0, 0), "head": (20, -8, 4), "arm_r": ((-0.2, -1, 0.35), (0.5, 0.5, 0.75)), "curl_r": 0.3}, "cloth": {"kind": "cloak", "length": 1.36, "wind": (0, 0, -1.3)}, "faces": 11000},
+    "p82_led_c": {"body": {"old": 1.0, "weight": -0.5, "height": 1.77}, "hair": "tonsure", "pose": {**STEP_L, **ON_SHOULDER["c"], "bend": (13, 0, 0), "head": (6, 10, 0), "arm_r": ((-0.3, -1, 0.15), (0.2, -0.9, 0.75)), "curl_r": 0.2}, "cloth": {"kind": "cloak", "length": 1.34, "wind": (0, 0, -0.6)}, "faces": 11000},
+    "p82_led_d": {"body": {"muscle": 0.6, "height": 1.785}, "hair": True, "pose": {**STEP_R, **ON_SHOULDER["d"], "bend": (4, -4, 0), "head": (24, 0, -6), "arm_r": ((-0.35, -1, -0.05), (0.2, -1, 0.35)), "curl_r": 0.75}, "cloth": {"kind": "cloak", "length": 1.42, "open": 0.35, "wind": (0, 0, -1.2)}, "faces": 11000},
     # He who goes first, with a hand out before him.
     "p82_first": {"body": {"old": 0.6}, "hair": True, "pose": {**STEP_L, "bend": (6, 0, 0), "head": (-6, 0, 0), "arm_l": ((0.12, -0.35, 1), (0.0, 0.25, 1)), "hand_l": (0, 0.8, 0.8), "curl_l": 0.05, "arm_r": ((-0.25, -0.9, 0.5), (0.1, -0.1, 1)), "curl_r": 0.1},
                   "cloth": {"kind": "cloak", "length": 1.4, "wind": (0, 0, -1.6)}, "faces": 10000},

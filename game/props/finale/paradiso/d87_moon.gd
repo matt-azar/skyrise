@@ -35,6 +35,7 @@ var _drift := Vector3.ZERO
 var _again := false # Not the first time, so it goes quicker.
 var _mask := 1
 var _air := ShaderMaterial.new()
+var _sheet: ColorRect
 var _narrow := 0.0
 var _beds: Array[AudioStreamPlayer] = []
 var _loud := 1.0
@@ -64,6 +65,7 @@ func _build() -> void:
 	sheet.material = _air
 	layer.add_child(sheet)
 	add_child(layer)
+	_sheet = sheet
 	for bed: Array in [["loop_finale_paradiso", -15.0], ["loop_d87_pearl", -17.0]]:
 		var speaker := AudioStreamPlayer.new()
 		speaker.stream = Sounds.stream(bed[0])
@@ -89,7 +91,9 @@ func _process(delta: float) -> void:
 	var y := to_local(eye.global_position).y
 	_narrow = move_toward(_narrow, 1.0 if state == FALLING else 0.0, delta * (0.85 if state == FALLING else 0.5))
 	_air.set_shader_parameter(&"narrow", smoothstep(0.0, 1.0, _narrow) * 0.86)
-	_air.set_shader_parameter(&"white", smoothstep(6.0, 1.6, absf(y - CLOUD)) * 0.9)
+	var white := smoothstep(6.0, 1.6, absf(y - CLOUD)) * 0.9
+	_air.set_shader_parameter(&"white", white)
+	_sheet.visible = _narrow > 0.0 or white > 0.0 # It covers the whole screen, and most of the time does nothing.
 	_loud = move_toward(_loud, 0.0 if state == FALLING or state == SLOWING else 1.0, delta * (1.6 if state == FALLING else 0.25))
 	for bed: AudioStreamPlayer in _beds:
 		bed.volume_db = float(bed.get_meta(&"usual")) + linear_to_db(maxf(_loud, 0.004))

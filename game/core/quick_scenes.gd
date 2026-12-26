@@ -17,9 +17,8 @@ static var _mutex := Mutex.new()
 ## scene keeps the same contents for as long as the game runs.
 static var _copies: Dictionary[String, String] = {}
 static var _is_there: Dictionary[String, bool] = {}
-
-
 static var _missed: Array[String] = []
+static var _asked: Dictionary[String, int] = {} # Copies on their way, by the scene's own path.
 
 
 static func start() -> void:
@@ -100,6 +99,40 @@ static func tidy(paths: Array[String]) -> void:
 	for file: String in DirAccess.get_files_at(COPIES):
 		if not wanted.has(file):
 			DirAccess.remove_absolute(COPIES + file)
+
+
+## Asks for a file on Godot's threads, or for the copy of a scene that has one. Answer
+## with `take`, once for each.
+##
+## Going through `_load` there would have one thread wait for another that reads the copy,
+## and take up other files meanwhile. Godot 4.7 can mistake that for a deadlock and read
+## a file twice at once: "Another resource is loaded from path".
+static func ask(path: String) -> Error:
+	if _loader == null or not is_wanted(path) or ResourceLoader.has_cached(path) or not has_copy(path):
+		return ResourceLoader.load_threaded_request(path)
+	_mutex.lock()
+	_asked[path] = _asked.get(path, 0) + 1
+	_mutex.unlock()
+	return ResourceLoader.load_threaded_request(copy_of(path), "PackedScene", false, ResourceLoader.CACHE_MODE_IGNORE)
+
+
+## Waits for what `ask` asked for. A scene is known by its own path afterwards, as if
+## its text had been read.
+static func take(path: String) -> Resource:
+	_mutex.lock()
+	var is_copy := _asked.has(path)
+	if is_copy:
+		_asked[path] -= 1
+		if _asked[path] == 0:
+			_asked.erase(path)
+	_mutex.unlock()
+	if not is_copy:
+		return ResourceLoader.load_threaded_get(path)
+	var scene := ResourceLoader.load_threaded_get(copy_of(path))
+	if scene == null or ResourceLoader.has_cached(path): # Somebody else was faster.
+		return load(path)
+	scene.take_over_path(path)
+	return scene
 
 
 static func _name(path: String, contents: String) -> String:

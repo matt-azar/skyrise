@@ -199,7 +199,7 @@ func _start() -> void:
 	var start: Dictionary = Building.data().start
 	var saved := Save.section("player")
 	var level := int(Args.value("level", str(int(saved.get("level", start.level)))))
-	if Args.has("finale") and not Args.has("level") and saved.is_empty() and Game.dev_mode() and not Args.has("save-dir"):
+	if Args.has("finale") and not Args.has("level") and not Args.has("rides") and saved.is_empty() and Game.dev_mode() and not Args.has("save-dir"):
 		level = Finale.FIRST # Somebody trying out the finale.
 	if Building.stop_at(level).is_empty():
 		level = int(start.level)

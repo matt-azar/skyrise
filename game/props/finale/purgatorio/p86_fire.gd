@@ -14,6 +14,7 @@ const SPARK := preload("res://game/props/finale/purgatorio/p86_spark.gdshader")
 const BURNING := preload("res://game/props/finale/purgatorio/p86_burning.gdshader")
 const GLASS := preload("res://game/props/finale/purgatorio/p86_glass.gdshader")
 const SOUL := preload("res://game/props/finale/purgatorio/p86_soul.gdshader")
+const JET := preload("res://game/props/finale/purgatorio/p86_jet.gdshader")
 const HEAT := preload("res://game/props/finale/purgatorio/p86_heat.gdshader")
 const HAND := preload("res://game/props/finale/purgatorio/p86_hand.gdshader")
 const FRONT := 5.6 ## Where the fire begins, on either side of x = 0.
@@ -25,6 +26,11 @@ const SLOW := 0.5 ## How much of the player's pace is left in the fire.
 const SHEETS: Array[Array] = [[0.0, 4.2, 4.6, 0.0, 0.7, 0.95, 0.65], [0.5, 9.5, 7.5, 1.7, 1.8, 0.95, 0.75], [1.1, 13.0, 9.0, 3.1, 2.6, 1.0, 0.85], [1.9, 15.5, 11.0, 4.4, 3.2, 1.05, 0.9]]
 ## Who walks there: figure, size, and whether they come from the cliff.
 const WALKERS: Array[Array] = [["p86_walk_a", 1.0, true], ["p86_walk_b", 1.0, false], ["p86_walk_c", 0.98, true], ["p86_walk_b", 1.04, false], ["p86_walk_a", 0.97, true], ["p86_walk_c", 1.02, false]]
+const BURSTS := 22 ## Of fire on their way out of each crack at once.
+## Who is in the glass: figure, x, how far from the middle of the hall, and the way they look. The glass is
+## uneven, so each stands where hall() in tools/finale/land/p86.py has its wall.
+const SUNK: Array[Array] = [["walk_a", -3.7, -2.36, 55.0], ["embrace_a", -2.54, -1.93, 90.0], ["embrace_b", -2.06, -1.93, -90.0], ["elder_c", -0.9, -1.82, 12.0], ["lady", 0.35, -2.35, -10.0], ["embrace_b", 1.45, -2.39, 90.0], ["embrace_a", 1.93, -2.39, -90.0],
+	["look_out", 3.2, -2.12, -20.0], ["look_out", -3.35, 2.22, 165.0], ["dance_c", -1.9, 1.91, 180.0], ["walk_b", -0.45, 2.03, 115.0], ["elder_c", 0.8, 2.45, 190.0], ["walk_c", 2.0, 2.31, -115.0], ["lady", 3.3, 2.07, 200.0]]
 const ROUND := 17.0 ## Seconds in which two come, meet, embrace and go on.
 
 var inside := false
@@ -34,6 +40,7 @@ var _fronts: Array[ShaderMaterial] = []
 var _pairs: Array[Dictionary] = []
 var _watcher: MeshInstance3D
 var _hall: Node3D
+var _terrace: Array[MeshInstance3D] = [] # Its rock would come up through the floor of the hall.
 var _over := ColorRect.new()
 var _paint := ShaderMaterial.new()
 var _roar: AudioStreamPlayer3D
@@ -108,7 +115,10 @@ func _process(delta: float) -> void:
 	var at := scene.eye()
 	_inside(at)
 	_sheets.visible = seen and not inside
-	_hall.visible = inside
+	if _hall.visible != inside:
+		_hall.visible = inside
+		for rock: MeshInstance3D in _terrace:
+			rock.visible = not inside
 	if not seen:
 		return
 	_sheets.scale.x = 1.0 if at.x < 0.0 else -1.0 # Mirrored for whoever is behind it.
@@ -271,37 +281,41 @@ func _flame(moment: float, wide: float, across: float, tall: float, lean: float,
 ## "There the embankment shoots forth flames of fire": out of the cracks in the cliff, too.
 func _open_cracks() -> void:
 	var scene := P86Scene.of(self)
-	for row: Array in (P86Scene.data().jets as Array):
-		var x: float = row[0]
+	var cracks: Array = P86Scene.data().jets
+	var many := MultiMesh.new()
+	many.transform_format = MultiMesh.TRANSFORM_3D
+	many.use_custom_data = true
+	var quad := QuadMesh.new()
+	quad.size = Vector2(2, 2)
+	many.mesh = quad
+	many.instance_count = cracks.size() * BURSTS
+	var dice := RandomNumberGenerator.new()
+	dice.seed = 25
+	var mouths := PackedVector4Array()
+	for c: int in cracks.size():
+		var row: Array = cracks[c]
+		var high: float = row[1]
 		var size: float = row[2]
-		var a := asin(x / P86Scene.TURN)
-		var out := Vector3(sin(a), 0, cos(a))
-		var root := pivot(Vector3(P86Scene.MIDDLE.x, float(row[1]) - 0.4 * size, P86Scene.MIDDLE.y) + out * (P86Scene.TURN - 3.9), scene.night)
-		for k: int in 2:
-			var tall := size * (2.6 + k * 0.9)
-			var tongue := part(_tongue(size * (1.5 + 0.3 * k), tall, out), Vector3(0.1 * k, 0, 0), root)
-			var paint := _flame(x + k * 2.0, 3.4, size * (1.5 + 0.3 * k) + 1.6, tall, 0.0, 1.1, 0.8)
-			paint.render_priority = -2 - k
-			tongue.material_override = paint
-			tongue.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-
-
-## A flame that comes out of the rock and turns up: a bent sheet, seen from the terrace.
-func _tongue(wide: float, tall: float, out: Vector3) -> Mesh:
-	var tool := SurfaceTool.new()
-	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var side := Vector3(out.z, 0, -out.x)
-	var at := func(i: int, j: int) -> Vector3:
-		var up := j / 10.0
-		var bow := sin(minf(up * 2.2, 1.0) * PI / 2.0) * 0.75 * tall * 0.3
-		return side * (i / 4.0 - 0.5) * wide * (0.7 + 0.8 * up) + out * (bow * (1.0 - 0.8 * up * up) + 0.05) + Vector3.UP * tall * pow(up, 1.35)
-	for i: int in 4:
-		for j: int in 10:
-			for corner: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 0), Vector2i(1, 1), Vector2i(0, 1)] as Array[Vector2i]:
-				tool.set_uv(Vector2((i + corner.x) / 4.0, 1.0 - (j + corner.y) / 10.0))
-				tool.set_normal(out)
-				tool.add_vertex(at.call(i + corner.x, j + corner.y) as Vector3)
-	return tool.commit()
+		var turn := asin(float(row[0]) / P86Scene.TURN)
+		var out := Vector3(sin(turn), 0, cos(turn))
+		var mouth := Vector3(P86Scene.MIDDLE.x, high, P86Scene.MIDDLE.y) + out * (P86Scene.TURN - 3.5 - 0.1 * high)
+		var light := to_global(mouth + out * 0.5 * size + Vector3.UP * 0.4 * size)
+		mouths.append(Vector4(light.x, light.y, light.z, size))
+		for i: int in BURSTS:
+			var at := c * BURSTS + i
+			many.set_instance_transform(at, Transform3D(Basis(Vector3.UP, turn), mouth - out * 0.55 * size + Vector3(out.z, 1.6, -out.x) * dice.randf_range(-0.16, 0.16) * size))
+			many.set_instance_custom_data(at, Color(c * 2.3, float(i) / BURSTS, dice.randf(), size))
+	many.custom_aabb = AABB(Vector3(-24, -1, 12), Vector3(20, 14, 9))
+	var bursts := MultiMeshInstance3D.new()
+	bursts.multimesh = many
+	var paint := ShaderMaterial.new()
+	paint.shader = JET
+	paint.set_shader_parameter(&"flames", FLAMES)
+	paint.render_priority = 1
+	bursts.material_override = paint
+	bursts.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	scene.night.add_child(bursts)
+	FinaleGround.of(self).material_of("p86_terrace").set_shader_parameter(&"jets", mouths)
 
 
 func _send_walkers() -> void:
@@ -382,26 +396,25 @@ func _blow_hall() -> void:
 		end.material_override = light
 	var faint := ShaderMaterial.new()
 	faint.shader = SOUL
-	# Faces, sunk in the glass. They look at whoever goes by.
-	var dice := RandomNumberGenerator.new()
-	dice.seed = 27
-	var kinds: Array[String] = ["p86_look_out", "p86_walk_b", "p86_embrace_b", "p86_elder_c", "p86_lady", "p86_dance_c", "p86_walk_a", "p86_embrace_a"]
-	for i: int in 14:
-		var side := -1.0 if i % 2 == 0 else 1.0
-		var x := -4.2 + i * 0.64
-		var one := FinaleFigures.one(kinds[i % kinds.size()], faint)
-		one.position = Vector3(x, dice.randf_range(-0.25, 0.5) + (1.3 if i % 5 == 3 else 0.0), P86Scene.arc(x) + side * dice.randf_range(1.95, 2.2))
-		one.rotation.y = (PI if side > 0.0 else 0.0) + dice.randf_range(-0.5, 0.5) - side * 0.3
+	# They stand on its floor and lean back into the glass, and look at whoever goes by.
+	for row: Array in SUNK:
+		var x: float = row[1]
+		var one := FinaleFigures.one("p86_" + String(row[0]), faint)
+		one.position = Vector3(x, 0.07, P86Scene.arc(x) + float(row[2]))
+		one.rotation.y = deg_to_rad(row[3])
 		one.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_hall.add_child(one)
+	for node: Node in FinaleGround.of(self).find_children("*", "MeshInstance3D", true, false):
+		if (node as MeshInstance3D).material_override == FinaleGround.of(self).material_of("p86_terrace"):
+			_terrace.append(node as MeshInstance3D)
 	_hall.visible = false
 
 
 ## Nobody walks out of the side of the hall.
 func _wall_in() -> void:
 	for side: float in [-1.0, 1.0]:
-		for row: Array in [[Vector3(0, 1.5, P86Scene.arc(0.0) + side * 2.45), Vector3(9.4, 3.0, 0.3), 0.0], [Vector3(-5.5, 1.5, P86Scene.arc(-5.5) + side * 2.85), Vector3(1.9, 3.0, 0.3), side * 0.55],
-				[Vector3(5.5, 1.5, P86Scene.arc(5.5) + side * 2.85), Vector3(1.9, 3.0, 0.3), -side * 0.55]]:
+		for row: Array in [[Vector3(0, 1.5, P86Scene.arc(0.0) + side * 2.15), Vector3(9.4, 3.0, 0.3), 0.0], [Vector3(-5.5, 1.5, P86Scene.arc(-5.5) + side * 2.85), Vector3(2.1, 3.0, 0.3), side * 0.7],
+				[Vector3(5.5, 1.5, P86Scene.arc(5.5) + side * 2.85), Vector3(2.1, 3.0, 0.3), -side * 0.7]]:
 			var solid := CollisionShape3D.new()
 			var shape := BoxShape3D.new()
 			shape.size = row[1]

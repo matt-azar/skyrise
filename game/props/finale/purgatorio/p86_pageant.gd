@@ -30,6 +30,7 @@ var _seen := false
 
 func _ready() -> void:
 	remember()
+	add_to_group(&"p86_pageant")
 	_scene = P86Scene.of(self)
 	_garden = P86Garden.of(self)
 	_data = P86Scene.data()
@@ -384,17 +385,63 @@ func _raise_tree() -> void:
 		bark.set_shader_parameter(row[0], row[1])
 	_put(P86Garden.mesh_of(P86Garden.TREES, "bare_wood"), place, bark)
 	_blossom = P86Garden.paint("leaf")
-	_blossom.set_shader_parameter(&"leaves", load(P86Garden.PICTURE % "leaves"))
+	_blossom.set_shader_parameter(&"leaves", load(P86Garden.PICTURE % "blossom"))
 	_blossom.set_shader_parameter(&"blossom", 1.0)
 	_blossom.set_shader_parameter(&"grown", 0.0)
 	var leaves := _put(P86Garden.mesh_of(P86Garden.TREES, "bare_leaf"), place, _blossom)
 	leaves.name = "Blossom"
 	leaves.visible = false
 	_leaves = leaves
+	_shed(place.origin)
 	_garden.stop(place.origin + Vector3.UP * 1.5, 0.75, 3.4)
 
 
 var _leaves: MeshInstance3D
+var _falling: MultiMeshInstance3D
+var _fallen := P86Garden.paint("petals")
+
+
+## Petals come down from the tree once it is in flower, and lie in the grass below it.
+func _shed(foot: Vector3) -> void:
+	var petal := QuadMesh.new()
+	petal.size = Vector2(0.046, 0.038)
+	var dice := RandomNumberGenerator.new()
+	dice.seed = 32
+	for lies: bool in [false, true]:
+		var many := MultiMesh.new()
+		many.transform_format = MultiMesh.TRANSFORM_3D
+		many.use_custom_data = true
+		many.mesh = petal
+		many.instance_count = 1900 if lies else 260
+		for i: int in many.instance_count:
+			var place := Transform3D.IDENTITY
+			var out := Vector2.from_angle(dice.randf() * TAU) * sqrt(dice.randf_range(0.01, 1.0)) * 6.5
+			if lies:
+				var at := Vector2(foot.x - 0.8 + out.x, foot.z + out.y)
+				var size := dice.randf_range(0.9, 1.6)
+				place = Transform3D(Basis(Vector3.UP, dice.randf() * TAU) * Basis(Vector3.RIGHT, PI / 2.0 + dice.randf_range(-0.5, 0.5)) * Basis.from_scale(Vector3.ONE * size), Vector3(at.x, P86Garden.height(at) + dice.randf_range(0.02, 0.22) * dice.randf(), at.y))
+			many.set_instance_transform(i, place)
+			many.set_instance_custom_data(i, Color(clampf(out.length() / 6.5 * 0.5 + dice.randf() * 0.4, 0.0, 0.9) if lies else dice.randf(), dice.randf(), dice.randf(), dice.randf()))
+		many.custom_aabb = AABB(foot - Vector3(9, 2, 9), Vector3(18, 17, 18))
+		var paint := _fallen if lies else P86Garden.paint("petals")
+		paint.set_shader_parameter(&"blossom", 1.0)
+		paint.set_shader_parameter(&"middle", to_global(foot + Vector3(-1.0, 6.0, 0.0)))
+		paint.set_shader_parameter(&"cloud_size", Vector3(15.0, 12.0, 15.0))
+		var node := _garden._show(many, paint)
+		node.visible = false
+		if lies:
+			_ground_petals = node
+		else:
+			_falling = node
+
+
+var _ground_petals: MultiMeshInstance3D
+
+
+## For the pictures of the tree in flower.
+func show_blossom() -> void:
+	bloomed = true
+	_open_tree(0.0)
 
 
 func _touch() -> void:
@@ -410,10 +457,16 @@ func _open_tree(seconds: float) -> void:
 	_leaves.visible = true
 	if seconds <= 0.0:
 		_blossom.set_shader_parameter(&"grown", 1.0)
+		_fallen.set_shader_parameter(&"lie", 1.0)
+		_falling.visible = true
+		_ground_petals.visible = true
 		return
 	sound("p86_blossom", _spot("tree").origin + Vector3.UP * 6.0, 2.0)
 	var tween := create_tween()
 	tween.tween_method(func(value: float) -> void: _blossom.set_shader_parameter(&"grown", value), 0.0, 1.0, seconds).set_trans(Tween.TRANS_SINE)
+	tween.tween_callback(_falling.show)
+	tween.tween_callback(_ground_petals.show)
+	tween.tween_method(func(value: float) -> void: _fallen.set_shader_parameter(&"lie", value), 0.01, 1.0, 45.0)
 
 
 ## --- The fountain ---

@@ -3,6 +3,7 @@ shader_type spatial;
 // when each part comes out, and how thick the wood is there, so that it can come out of its own middle.
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "p85_sun.gdshaderinc"
+#include "p85_bend.gdshaderinc"
 
 uniform sampler2D bark_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D bark_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -33,6 +34,13 @@ void vertex() {
 		size = smoothstep(0.0, 0.09, grow - INSTANCE_CUSTOM.w);
 		VERTEX *= size;
 		fresh = 1.0 - size;
+	}
+	if (arch != 0.0) {
+		vec2 turn;
+		VERTEX = bend_down(VERTEX, turn);
+		NORMAL = bend_way(NORMAL, turn);
+		TANGENT = bend_way(TANGENT, turn);
+		BINORMAL = bend_way(BINORMAL, turn);
 	}
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);

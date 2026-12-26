@@ -6361,7 +6361,7 @@ art/textures/p86_leaves/,"Leaves or flowers of searsia_lucida, laid together by 
 art/textures/p86_leaves/,"Leaves or flowers of flower_gazania, laid together by tools/finale/p86_art.py",https://polyhaven.com/a/flower_gazania,James Ray Cock and Jenelle van Heerden,CC0
 art/textures/p86_leaves/,"Leaves or flowers of dandelion_01, laid together by tools/finale/p86_art.py",https://polyhaven.com/a/dandelion_01,Rob Tuytel and Rico Cilliers,CC0
 art/textures/p86_leaves/,"Leaves or flowers of celandine_01, laid together by tools/finale/p86_art.py",https://polyhaven.com/a/celandine_01,Rob Tuytel and Rico Cilliers,CC0
-art/textures/p86_leaves/,"Needles, blossom and most flower heads by tools/finale/p86_art.py, and ground.png by p86_garden.py",Made for Skyrise,Skyrise,Own work
+art/textures/p86_leaves/,"Needles, blossom.png and most flower heads by tools/finale/p86_art.py, and ground.png by p86_garden.py",Made for Skyrise,Skyrise,Own work
 art/textures/p86_fire/,Flames from a fluid simulation in tools/finale/p86_fire.py,Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/p86*.glb,"The land, trees and things of 86, by tools/finale/land/p86.py, p86_garden.py and p86_things.py",Made for Skyrise,Skyrise,Own work
 data/finale/p86*,The plan and the plants of 86 by tools/finale/p86_garden.py,Made for Skyrise,Skyrise,Own work
@@ -6624,7 +6624,7 @@ art/sounds/d90_tooth.ogg,"A great wheel that goes on by a tooth, made by tools/a
 art/sounds/loop_d90_clock.ogg,"A great clock that runs, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/d90_clock.glb,"The great clock of 90 with its lamps, carved by tools/finale/land/d90.py",Made for Skyrise,Skyrise,Own work
 art/pictures/finale_d90/*,"The letters and signs of 90, and what its gold mirrors, drawn by tools/finale/d90_signs.py",Made for Skyrise,Skyrise,Own work
-data/documents/finale_d90.json,"Boethius, The Consolation of Philosophy, Book II, Song VIII, translated by H. R. James 1897",https://www.gutenberg.org/ebooks/14328,"Boethius, H. R. James",Public domain
+art/pictures/finale_d90/book.png,"Boethius, The Consolation of Philosophy, Book II, Song VIII, translated by H. R. James 1897, painted by tools/finale/d90_book.py",https://www.gutenberg.org/ebooks/14328,"Boethius, H. R. James",Public domain
 art/models/finale_rock/d91*.glb,"The crater, stairs, stones and things of Mars, carved by tools/finale/land/d91.py",Made for Skyrise,Skyrise,Own work
 art/textures/d91/dust.webp,Dust for the beams. Made by tools/finale/land/d91.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_d91_strings.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work

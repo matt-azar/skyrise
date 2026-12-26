@@ -32,7 +32,10 @@ func _init() -> void:
 	_low = made.get_node(^"Low") as MeshInstance3D
 	_high = made.get_node(^"High") as MeshInstance3D
 	on_use = _spend
-	set_process(false)
+
+
+func _ready() -> void:
+	set_process(false) # Here, because Godot turns it on just before.
 
 
 func _spend(_player: Player) -> void:

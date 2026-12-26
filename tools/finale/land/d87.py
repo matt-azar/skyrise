@@ -109,7 +109,7 @@ def make_gallery():
     for t in np.linspace(0, 1, 18)[1:]:
         u = t * np.pi / 2
         flat = np.sin(u)
-        drop = 1 - (1 - flat) ** 1.2 # Deep enough to hide the gate's slab when it has sunk.
+        drop = 1 - (1 - flat) ** 2.0 # Deep enough to hide the gate's slab when it has sunk.
         p = start.copy()
         p[:, [0, 2]] += (foot[:, [0, 2]] - start[:, [0, 2]]) * flat
         p[:, 1] += (foot[:, 1] - start[:, 1]) * drop
@@ -318,6 +318,41 @@ def grow_laurel(own):
     return stems, leaves, blooms
 
 
+def on_turf(p):
+    """The height of the carved ground under each place, and whether there is ground a hand's breadth around it.
+    The outline alone is not enough: the brink is broken, and the model is simpler than the shape it was made from."""
+    import trimesh
+    scene = trimesh.load(ROOT / "art/models/finale_rock/d87.glb", force="scene", process=False)
+    ground = trimesh.util.concatenate([trimesh.Trimesh(m.vertices, m.faces, process=False) for name, m in scene.geometry.items() if "solid" not in name])
+    a, b, c = (ground.vertices[ground.faces[:, i]] for i in range(3))
+    flat = np.cross(b - a, c - a)
+    up = (np.abs(flat[:, 1]) > 0.5 * np.linalg.norm(flat, axis=1)) & (np.maximum(np.maximum(a, b), c)[:, 1] < 1.6) & (np.minimum(np.minimum(a, b), c)[:, 1] > -0.7)
+    a, b, c = a[up][:, [0, 2]], b[up][:, [0, 2]], c[up][:, [0, 2]]
+    highs = ground.vertices[ground.faces[up]][:, :, 1]
+    # The heights drawn from above on a grid of 1 cm.
+    low, size = np.array([-8.0, -5.0]), 0.01
+    field = np.full((1600, 2000), -9.0)
+    for A, B, C, h in zip(a, b, c, highs):
+        i0, j0 = np.maximum(np.floor((np.minimum(np.minimum(A, B), C) - low) / size).astype(int), 0)
+        i1, j1 = np.minimum(np.ceil((np.maximum(np.maximum(A, B), C) - low) / size).astype(int) + 1, field.shape)
+        if i1 <= i0 or j1 <= j0:
+            continue
+        x, z = np.meshgrid(low[0] + np.arange(i0, i1) * size, low[1] + np.arange(j0, j1) * size, indexing="ij")
+        whole = (B[1] - C[1]) * (A[0] - C[0]) + (C[0] - B[0]) * (A[1] - C[1])
+        if abs(whole) < 1e-12:
+            continue
+        u = ((B[1] - C[1]) * (x - C[0]) + (C[0] - B[0]) * (z - C[1])) / whole
+        v = ((C[1] - A[1]) * (x - C[0]) + (A[0] - C[0]) * (z - C[1])) / whole
+        inside = (u >= -0.001) & (v >= -0.001) & (u + v <= 1.001)
+        field[i0:i1, j0:j1] = np.where(inside, np.maximum(field[i0:i1, j0:j1], u * h[0] + v * h[1] + (1 - u - v) * h[2]), field[i0:i1, j0:j1])
+    read = lambda q: field[tuple(np.clip(np.round((q[:, [0, 2]] - low) / size).astype(int), 0, np.array(field.shape) - 1).T)]
+    high = read(p)
+    ok = np.abs(high - top(p)) < 0.3
+    for turn_ in np.arange(10) / 10 * 2 * np.pi:
+        ok &= np.abs(read(p + np.array([np.sin(turn_), 0, np.cos(turn_)]) * 0.075) - high) < 0.1
+    return high, ok
+
+
 def scatter(own):
     """Grass and flowers on the turf, thick at the brink and short where people walk."""
     p = np.column_stack([own.uniform(-7.5, 7.5, 60000), np.zeros(60000), own.uniform(-4.5, 14, 60000)])
@@ -325,8 +360,10 @@ def scatter(own):
     core = np.maximum(np.abs(p[:, 0]) - 3.0, np.maximum(p[:, 2] - 2.0, -2.8 - p[:, 2]))
     bank = np.maximum(np.maximum(1.8 - p[:, 0], p[:, 0] - 3.6), p[:, 2] - 1.8)
     ok = (d2 < -0.05) & (far > 0.24) & (core > 0.1) & (bank > 0) & ~((np.abs(p[:, 0]) < 0.75) & (p[:, 2] < 2.2))
+    high, held = on_turf(p)
+    ok &= held
     p, d2, far = p[ok], d2[ok], far[ok]
-    p[:, 1] = top(p) - 0.02
+    p[:, 1] = high[ok] - 0.015
     path = np.abs(p[:, 0] - np.interp(p[:, 2], [2, *PATH[:, 1]], [0, *PATH[:, 0]]))
     tongue = step(6.6, 7.8, p[:, 2]) * step(2.0, 1.5, path)
     size = np.clip(0.27 + 0.45 * step(0.45, 1.5, path) - 0.12 * step(-1.4, -0.3, d2) + 0.25 * noise(p, 1.3, 4, 2), 0.3, 1.5)
@@ -336,7 +373,7 @@ def scatter(own):
     grass = np.column_stack([p, size])[take][:6800]
     patch = noise(p, 1.7, 44, 2)
     likely = np.clip(0.05 + 0.4 * step(0.0, 0.35, patch) + 0.35 * step(1.5, 0.8, path) + 0.3 * step(-0.8, -0.15, d2) + 0.5 * tongue, 0, 1) * step(0.22, 0.6, path + 0.6 * step(12.0, 12.8, p[:, 2]))
-    take = own.random(len(p)) < likely * 0.36
+    take = own.random(len(p)) < likely * (0.36 + 0.2 * tongue)
     flowers = np.column_stack([p, size * 0.8 + 0.25 - 0.06 * tongue, (noise(p, 2.3, 61, 1) + own.normal(0, 0.25, len(p)) > 0.1).astype(float)])[take]
     return grass, flowers
 

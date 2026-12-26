@@ -31,8 +31,11 @@ func _init(paint: String, which: int) -> void:
 	hoop.position.y = 0.02
 	_ring.add_child(hoop)
 	on_use = _spin
-	set_process(false)
 	_rest()
+
+
+func _ready() -> void:
+	set_process(false) # Here, because Godot turns it on just before.
 
 
 func _rest() -> void:

@@ -12,9 +12,12 @@ const STONE := preload("res://game/props/finale/purgatorio/p80_stone.gdshader")
 const GLOW := preload("res://game/props/finale/purgatorio/purgatorio_glow.gdshader")
 const DEW := preload("res://game/props/finale/purgatorio/p80_dew.gdshader")
 const THINGS := "res://art/models/finale_rock/p80_things.glb" ## Not preloaded: see "Code" in CLAUDE.md.
+const SPARSE := "res://art/models/finale_rock/p80_sparse.glb" ## Plants with fewer leaves, for Low.
 const DATA := "res://data/finale/p80.json"
 const PATCH := 9.0 # Plants are drawn by the patch.
 const PLANTS_FAR := {"grass": 24.0, "grass_long": 34.0, "flowers_a": 20.0, "flowers_b": 16.0, "reeds": 0.0, "pebbles": 26.0}
+const THINS: Array[String] = ["grass", "grass_long", "flowers_a", "flowers_b"]
+const THIN_LOW := 0.75 # On Low these are gone after this part of the way.
 const PINES: Array[Vector4] = [Vector4(-15.2, 6.4, 15.6, 0.5), Vector4(-4.6, 7.3, -0.6, 2.9), Vector4(1.6, 8.1, -1.2, 2.4)] # x, y, z, turn.
 const DRIFTWOOD: Array[Vector4] = [Vector4(6.3, -0.42, 9.8, 0.7), Vector4(-0.6, -0.2, 15.9, 2.4)]
 const REED := Vector3(4.7, -0.45, 12.0)
@@ -30,6 +33,8 @@ var is_near := false ## The boat has come closer, as somebody looked at it for a
 
 var _meshes: Dictionary[String, ArrayMesh] = {}
 var _growth: Dictionary[String, ShaderMaterial] = {}
+var _patches: Dictionary[MultiMeshInstance3D, String] = {} # And their kind.
+var _sparse: Dictionary[String, ArrayMesh] = {}
 var _boat: Node3D
 var _boat_light: ShaderMaterial
 var _boat_glow: ShaderMaterial
@@ -90,6 +95,8 @@ func _ready() -> void:
 	for kind: String in PLANTS_FAR:
 		_plant(kind, places[kind])
 		await FloorManager.breathe(self)
+	_thin_out()
+	Settings.graphics_changed.connect(_thin_out)
 	_grow_pines()
 	_stand_cato()
 	_launch_boat()
@@ -173,12 +180,14 @@ func _paint(kind: String) -> ShaderMaterial:
 	if not _growth.has(kind):
 		var paint := ShaderMaterial.new()
 		paint.shader = GROWTH
-		var colors: Array = {"reeds": ["#2b3318", "#8a8a4c"], "grass": ["#2a3a14", "#7d8f3c"], "grass_long": ["#3a401c", "#b3a761"], "flowers_a": ["#2f4a1c", "#5d7d34"], "flowers_b": ["#2f4a1c", "#5d7d34"],
+		var colors: Array = {"reeds": ["#2b3318", "#8a8a4c"], "grass": ["#2a3a14", "#7d8f3c"], "dewy": ["#2a3a14", "#7d8f3c"], "grass_long": ["#3a401c", "#b3a761"], "flowers_a": ["#2f4a1c", "#5d7d34"], "flowers_b": ["#2f4a1c", "#5d7d34"],
 			"needles": ["#101c10", "#33502b"]}[kind]
 		paint.set_shader_parameter(&"root", Color(String(colors[0])))
 		paint.set_shader_parameter(&"tip", Color(String(colors[1])))
 		paint.set_shader_parameter(&"petal", Color("#efe9ff") if kind == "flowers_a" else Color("#e9a7b8"))
 		paint.set_shader_parameter(&"sway", {"reeds": 0.16, "grass_long": 0.10, "needles": 0.10}.get(kind, 0.035))
+		if kind in THINS:
+			paint.set_shader_parameter(&"thins", float(PLANTS_FAR[kind]) * THIN_LOW)
 		_growth[kind] = paint
 	return _growth[kind]
 
@@ -204,9 +213,24 @@ func _plant(kind: String, rows: Array) -> void:
 		node.multimesh = many
 		node.material_override = pebble if kind == "pebbles" else _paint(kind)
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		if float(PLANTS_FAR[kind]) > 0.0:
-			node.visibility_range_end = float(PLANTS_FAR[kind]) + PATCH * 0.7
+		_patches[node] = kind
 		add_child(node)
+
+
+## Grass is most of the work here for a small card. On Low it has fewer leaves, and its tufts shrink away one by one
+## with the distance (see the shader), so that a whole patch can end sooner and nobody sees it go.
+func _thin_out() -> void:
+	var low := float(Settings.in_use().finale_detail) < 0.25
+	if low and _sparse.is_empty():
+		var scene := (load(SPARSE) as PackedScene).instantiate()
+		for node: Node in scene.get_children():
+			_sparse[String(node.name)] = (node as MeshInstance3D).mesh as ArrayMesh
+		scene.free()
+	for node: MultiMeshInstance3D in _patches:
+		var kind := _patches[node]
+		node.multimesh.mesh = _sparse[kind] if low and kind in _sparse else _mesh(kind)
+		if float(PLANTS_FAR[kind]) > 0.0:
+			node.visibility_range_end = float(PLANTS_FAR[kind]) * (THIN_LOW if low and kind in THINS else 1.0) + PATCH * 0.7
 
 
 func _grow_pines() -> void:
@@ -346,7 +370,7 @@ func _offer_dew() -> void:
 		tufts.append(Transform3D(Basis(Vector3.UP, dice.randf() * TAU).scaled(Vector3.ONE * dice.randf_range(0.9, 1.6)), at))
 		for k: int in 5:
 			drops.append(Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * dice.randf_range(0.5, 1.2)), at + Vector3(dice.randfn(0.0, 0.12), dice.randf_range(0.04, 0.26), dice.randfn(0.0, 0.12))))
-	_many(_mesh("grass_long"), tufts, _paint("grass"))
+	_many(_mesh("grass_long"), tufts, _paint("dewy")) # The drops stay on it, so it never thins.
 	var bead := SphereMesh.new()
 	bead.radius = 0.009
 	bead.height = 0.018

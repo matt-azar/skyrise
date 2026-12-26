@@ -114,14 +114,14 @@ FIGURES = {
     # Cunizza, who laughs at her own fault, dancing.
     "d89_cunizza": {"seed": 1, "face": "calm", "hair": "loose", "body": {"sex": "female", "old": 0.0, "height": 1.7}, "pose": {"tilt": (0, 0, 6), "bend": (-10, 22, 14), "head": (-14, 24, 10), "arm_l": ((0.8, 0.75, 0.2), (-0.35, 0.95, 0.2)), "arm_r": ((-0.95, 0.1, 0.25), (-0.75, 0.65, 0.3)), "curl_l": 0.1, "curl_r": 0.1,
                     "leg_l": ((0.12, -1, -0.1), (0.05, -1, -0.12)), "leg_r": ((-0.3, -0.85, 0.35), (0.35, -0.9, -0.35)), "foot_r": (-0.2, -0.75, 0.6)},
-                    "cloth": {"kind": "cloak", "length": 1.42, "wind": (-7.5, 1.5, 1.0)}, "faces": 8000},
+                    "cloth": {"kind": "cloak", "length": 1.38, "wind": (-4.2, 0.8, 1.0)}, "faces": 8000},
     "d89_folco": {"body": {"old": 0.6, "weight": 0.2}, "pose": {"bend": (3, 8, 0), "head": (14, 14, 0), "arm_l": ((0.35, -0.9, 0.4), (-0.4, 0.3, 0.9)), "arm_r": ((-0.35, -0.9, 0.4), (0.4, 0.3, 0.9)), "curl_l": 0.4, "curl_r": 0.4, **STILL},
                   "cloth": {"kind": "cloak", "length": 1.46}, "add": [mitre, open_book], "faces": 8000},
     "d89_rahab": {"seed": 12, "face": "calm", "hair": "loose", "body": {"sex": "female", "old": 0.0, "height": 1.69}, "pose": {"bend": (6, 12, -6), "head": (16, 30, 0), "arm_l": ((0.75, 0.55, 0.35), (0.25, 0.9, 0.35)), "arm_r": ((-0.3, -0.9, 0.3), (0.65, 0.35, 0.7)), "curl_l": 0.9, "curl_r": 0.15, **STILL},
                   "cloth": {"kind": "cloak", "length": 1.42, "wind": (-3.0, 0, 0)}, "add": [cord], "faces": 8000},
     # Two who hold each other. He faces +X and she -X, a little apart in depth.
     "d89_he": {"seed": 2, "face": "calm", "beard": False, "hair": "curly", "body": {"old": 0.0, "muscle": 0.2}, "pose": {"tilt": (6, 68, 0), "bend": (4, 4, 0), "head": (22, 6, 10), "arm_l": ((0.75, -0.3, -0.35), (0.85, 0.3, -0.35)), "arm_r": ((0.55, -0.55, 0.65), (0.95, 0.35, 0.1)), "curl_l": 0.15, "curl_r": 0.15,
-                "leg_l": ((0.02, -1, -0.1), (-0.1, -1, 0.0)), "leg_r": ((0.16, -1, 0.1), (-0.05, -1, 0))}, "cloth": {"kind": "cloak", "length": 1.38, "wind": (-4.5, 0, 0)}, "faces": 8000},
-    "d89_she": {"seed": 9, "face": "calm", "hair": "loose", "body": {"sex": "female", "old": 0.0, "height": 1.66}, "pose": {"tilt": (5, -66, 0), "bend": (-4, 0, 0), "head": (-8, 0, -12), "arm_l": ((-0.5, 0.15, 0.7), (-0.85, 0.7, -0.1)), "arm_r": ((-0.75, 0.2, -0.3), (-0.8, 0.55, -0.25)), "curl_l": 0.1, "curl_r": 0.1,
-                 "leg_l": ((-0.05, -1, 0.1), (0.05, -1, 0)), "leg_r": ((-0.02, -1, -0.05), (0.12, -1, 0))}, "cloth": {"kind": "cloak", "length": 1.4, "wind": (5.0, 0, 0)}, "faces": 8000},
+                "leg_l": ((0.02, -1, -0.1), (-0.1, -1, 0.0)), "leg_r": ((0.16, -1, 0.1), (-0.05, -1, 0))}, "cloth": {"kind": "cloak", "length": 1.38, "wind": (-2.6, 0, 0)}, "faces": 8000},
+    "d89_she": {"seed": 9, "face": "calm", "hair": "loose", "body": {"sex": "female", "old": 0.0, "height": 1.66}, "pose": {"tilt": (5, -66, 0), "bend": (-4, 0, 0), "head": (-8, 0, -12), "arm_l": ((-0.55, -0.42, 0.62), (-0.96, 0.22, -0.12)), "arm_r": ((-0.75, 0.2, -0.3), (-0.8, 0.55, -0.25)), "curl_l": 0.1, "curl_r": 0.1,
+                 "leg_l": ((-0.05, -1, 0.1), (0.05, -1, 0)), "leg_r": ((-0.02, -1, -0.05), (0.12, -1, 0))}, "cloth": {"kind": "cloak", "length": 1.4, "wind": (2.8, 0, 0)}, "faces": 8000},
 }

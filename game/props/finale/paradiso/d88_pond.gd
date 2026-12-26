@@ -231,7 +231,7 @@ func _line_shore() -> void:
 		_models[model] = (load(LAND % model) as PackedScene).instantiate()
 		for node: Node in _models[model].get_children():
 			if node is MeshInstance3D and node.name != &"solid":
-				show_piece((node as MeshInstance3D).mesh, Transform3D.IDENTITY, material, _mirror)
+				show_piece((node as MeshInstance3D).mesh, Transform3D.IDENTITY, material, _mirror).lod_bias = COPY_DETAIL
 	var plain := paint("land")
 	for i: int in 15:
 		mirror(piece("d88_frieze", "part_%d" % i), Transform3D.IDENTITY, plain, piece("d88_frieze", "far_%d" % i))
@@ -252,19 +252,14 @@ func _fill_niches() -> void:
 	# Those who were active for fame and honor stand in every second niche.
 	var people := paint("people", {"reads": 2, "carved": true, "whole": SILVER, "loose": true})
 	var who: Array[String] = ["d88_emperor", "d88_lawgiver", "d88_soldier", "d88_lady"]
-	for side: int in 4: # In quarters, so that only those in view are drawn.
-		for kind: int in who.size():
-			var places: Array[Transform3D] = []
-			for k: int in range(3, 46, 2):
-				if ((k - 3) / 2) % who.size() == kind and floori(k / 12.0) == side:
-					places.append(facing(7.5 * k, WALL + 0.42, 0.6, 1.1, 8.0 * sin(k * 1.7)))
-			if not places.is_empty():
-				_many(FinaleFigures.mesh(who[kind]), places, people)
-	mirror(FinaleFigures.mesh("d88_justinian"), facing(0.0, WALL + 0.1, 1.24, 2.25), paint("justinian", {"reads": 2, "carved": true, "whole": SILVER, "loose": true, "silver": Color("#e6e2d6")}))
+	for k: int in range(3, 46, 2): # Each by itself, so that those far off can be plainer.
+		var name_of := who[((k - 3) / 2) % who.size()]
+		mirror(FinaleFigures.mesh(name_of), facing(7.5 * k, WALL + 0.42, 0.6, 1.1, 8.0 * sin(k * 1.7)), people, piece("d88_people", name_of.trim_prefix("d88_")))
+	mirror(FinaleFigures.mesh("d88_justinian"), facing(0.0, WALL + 0.68, 1.24, 2.25), paint("justinian", {"reads": 2, "carved": true, "whole": SILVER, "loose": true, "silver": Color("#e6e2d6")}), piece("d88_people", "justinian"))
 	var name_ := words("CAESAR I WAS, AND AM JUSTINIAN", 0.2, at(0.0, WALL - 1.15, 0.83), Color("#ffc870"), "garamond")
 	name_.shaded = false
 	var romeo := facing(74.0, 23.0, 0.0, 1.06)
-	mirror(FinaleFigures.mesh("d88_romeo"), romeo, paint("romeo", {"reads": 2, "carved": true, "whole": Vector2(0, 0), "loose": true, "stone": Color("#b9c4ba")}))
+	mirror(FinaleFigures.mesh("d88_romeo"), romeo, paint("romeo", {"reads": 2, "carved": true, "whole": Vector2(0, 0), "loose": true, "stone": Color("#b9c4ba")}), piece("d88_people", "romeo"))
 	_solid_post(romeo.origin, 0.34, 1.8)
 
 
@@ -310,7 +305,7 @@ func _turn_rings(delta: float) -> void:
 
 
 func _plant() -> void:
-	var material := paint("plants", {"loose": true, "stone": Color("#5f8a68"), "silver": Color("#b9d2bd")})
+	var material := paint("plants", {"loose": true, "stone": Color("#5f8a68"), "silver": Color("#b9d2bd"), "lapis": Color(1.7, 1.58, 1.68), "laid": 0.0})
 	var dice := RandomNumberGenerator.new()
 	dice.seed = 88
 	for kind: String in ["reeds_a", "reeds_b", "lily_a", "lily_b"]:

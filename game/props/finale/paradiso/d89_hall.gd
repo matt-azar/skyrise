@@ -33,6 +33,7 @@ var _painted: Array[ShaderMaterial] = []
 var _petals: Array[ShaderMaterial] = []
 var _doors: Array[Node3D] = []
 var _door_solid: CollisionShape3D
+var _fan: ShaderMaterial # Of the shell round the way on.
 
 
 static func of(node: Node) -> D89Hall:
@@ -108,8 +109,10 @@ func open(amount: float) -> void:
 	var way := smoothstep(0.0, 1.0, amount)
 	for side: int in 2:
 		var turn := -1.0 if side == 0 else 1.0
-		_doors[side].rotation = Vector3(-0.30 * way, 0.0, -turn * way * 1.12)
-		_doors[side].position = DOOR + Vector3(turn * (2.5 + 1.1 * way), D89Strings.bowl(23.7) - 1.2 * way, side * 0.28 + 1.0 * way)
+		_doors[side].rotation = Vector3(-0.12 * way, 0.0, -turn * way * 0.7) # Their feet stay below the floor.
+		_doors[side].position = DOOR + Vector3(turn * (2.5 + 2.8 * way), D89Strings.bowl(23.7) - 1.6 * way, side * 0.28 + 1.0 * way)
+	if _fan != null:
+		_fan.set_shader_parameter(&"fold", 1.0 - smoothstep(0.30, 1.0, amount)) # Once the petals have made room.
 	_door_solid.disabled = amount > 0.55
 
 
@@ -179,10 +182,13 @@ func _add_doors() -> void:
 
 
 func _add_shells() -> void:
-	var paint := ShaderMaterial.new()
-	paint.shader = preload("res://game/props/finale/paradiso/d89_shell.gdshader")
-	hear(paint)
 	for south: bool in [false, true]:
+		var paint := ShaderMaterial.new()
+		paint.shader = preload("res://game/props/finale/paradiso/d89_shell.gdshader")
+		hear(paint)
+		if not south:
+			_fan = paint
+			_fan.set_shader_parameter(&"fold", 1.0)
 		var shell := part(mesh("d89_shell", "shell"), Vector3.ZERO)
 		shell.material_override = paint
 		shell.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

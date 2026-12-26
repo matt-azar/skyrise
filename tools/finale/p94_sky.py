@@ -104,14 +104,15 @@ def smooth(low, high, x):
     return x * x * (3 - 2 * x)
 
 
-def ink_of(path, left_out):
-    """The black lines of a print from 0 to 1, without numbers, lettering and what lies in the polygons."""
+def ink_of(path, left_out, faint=0.30, full=0.62):
+    """The black lines of a print from 0 to 1, without numbers, lettering and what lies in the polygons. Ink
+    darker than `full` counts wholly, and what is lighter than `faint` not at all."""
     gray = Image.open(path).convert("L")
     scale = gray.size[1] / 1400
     a = np.asarray(gray, np.float32)
     paper = ndimage.gaussian_filter(ndimage.maximum_filter(a[::8, ::8], 5), 6)
     paper = ndimage.zoom(paper, (a.shape[0] / paper.shape[0], a.shape[1] / paper.shape[1]), order=1)[:a.shape[0], :a.shape[1]]
-    ink = smooth(0.30, 0.62, 1 - a / paper)
+    ink = smooth(faint, full, 1 - a / paper)
     mask = Image.new("L", gray.size, 0)
     draw = ImageDraw.Draw(mask)
     for polygon in left_out:
@@ -223,31 +224,57 @@ def figures(folder):
         middles[name] = [round(math.degrees(math.atan2(v[1], v[0])) % 360, 1), round(math.degrees(math.asin(v[2])), 1)]
     (ROOT / "data/finale/p94_sky.json").write_text(json.dumps({"about": "Written by tools/finale/p94_sky.py: the figures by number, from 1, with the longitude and latitude of their middles",
         "figures": [{"name": n, "at": middles[n]} for n in everyone]}, indent="\t") + "\n")
-    signs(*kept["north"])
+    signs(folder)
 
 
-def signs(ink, scale):
-    """The zodiac for the ring underfoot: 1024 for each sign, as the distance to the nearest edge of a line."""
-    size = 1024
-    sheet = np.zeros((size * 3, size * 4), np.uint8)
-    whose = owners(ink.shape, NORTH_FIGURES, 1, scale)
+# What belongs to each sign, in five hundredths of its square, or the feet of its neighbors would lie in the floor.
+SIGN_PARTS = {
+    "Aries": [[(75, 178), (110, 152), (160, 138), (250, 142), (262, 85), (330, 65), (400, 85), (410, 130), (425, 235), (472, 240), (472, 278), (440, 305), (330, 362), (280, 400), (225, 368), (125, 328), (75, 290)]],
+    "Taurus": [[(0, 140), (40, 160), (110, 188), (112, 152), (50, 90), (58, 62), (92, 78), (190, 102), (228, 78), (280, 70), (388, 104), (388, 200), (425, 215), (425, 280), (455, 300), (430, 330), (412, 410), (330, 388), (270, 352), (225, 332), (206, 402), (170, 442), (152, 425), (158, 350), (200, 302), (110, 306), (94, 250), (40, 204), (0, 184)]],
+    "Gemini": [[(75, 90), (83, 32), (140, 32), (146, 82), (185, 58), (257, 72), (262, 130), (290, 110), (292, 68), (342, 58), (332, 160), (292, 190), (272, 240), (380, 288), (402, 328), (480, 345), (474, 374), (405, 405), (350, 405), (270, 372), (278, 485), (240, 485), (205, 377), (108, 374), (108, 240), (138, 210), (82, 160)]],
+    "Cancer": [[(38, 108), (90, 88), (118, 98), (107, 193), (140, 213), (188, 203), (208, 163), (268, 130), (285, 138), (395, 75), (428, 108), (420, 190), (386, 225), (390, 280), (352, 330), (285, 317), (227, 402), (238, 497), (152, 497), (152, 420), (158, 372), (76, 358), (72, 270), (52, 210)]],
+    "Leo": [[(110, 78), (150, 72), (172, 122), (215, 118), (290, 158), (370, 152), (472, 178), (477, 240), (437, 262), (442, 355), (410, 378), (270, 352), (242, 302), (168, 290), (164, 322), (100, 302), (14, 298), (38, 218), (100, 213), (124, 184), (98, 158), (130, 138)]],
+    "Virgo": [[(138, 35), (200, 10), (247, 14), (275, 58), (290, 18), (322, 48), (332, 150), (347, 250), (367, 350), (347, 447), (300, 442), (230, 462), (148, 457), (143, 400), (184, 330), (178, 230), (148, 190), (143, 110)]],
+    "Libra": [[(290, 88), (347, 73), (347, 180), (427, 203), (432, 330), (422, 378), (360, 378), (250, 348), (240, 312), (180, 378), (88, 363), (88, 300), (128, 250), (205, 250), (183, 180), (215, 163), (290, 180)]],
+    "Scorpio": [[(23, 240), (70, 222), (127, 275), (132, 312), (112, 312), (122, 348), (170, 363), (208, 310), (233, 235), (280, 193), (310, 190), (310, 108), (402, 108), (412, 180), (470, 198), (467, 310), (500, 370), (500, 404), (430, 408), (290, 388), (288, 327), (252, 312), (212, 388), (140, 398), (38, 340)]],
+    "Sagittarius": [[(0, 213), (60, 188), (120, 188), (230, 193), (245, 152), (148, 112), (148, 48), (210, 53), (290, 98), (358, 103), (363, 53), (397, 58), (482, 118), (500, 148), (500, 260), (482, 352), (415, 398), (388, 372), (367, 424), (318, 418), (318, 340), (230, 348), (172, 332), (177, 380), (208, 420), (208, 462), (163, 463), (138, 432), (83, 424), (73, 332), (40, 352), (0, 332)]],
+    "Capricornus": [[(33, 138), (117, 148), (117, 245), (225, 268), (308, 205), (328, 190), (318, 140), (302, 70), (325, 58), (375, 178), (403, 73), (432, 73), (428, 185), (457, 205), (452, 237), (407, 242), (399, 295), (354, 342), (352, 430), (285, 458), (225, 450), (150, 388), (73, 388), (58, 300)]],
+    "Aquarius": [[(178, 185), (228, 108), (275, 93), (288, 48), (347, 43), (357, 110), (352, 128), (438, 138), (438, 108), (470, 88), (500, 88), (500, 165), (430, 182), (337, 162), (322, 230), (307, 300), (282, 320), (297, 367), (265, 378), (233, 337), (170, 327), (167, 345), (228, 430), (222, 458), (175, 452), (125, 354), (0, 345), (0, 250), (20, 245), (5, 180), (110, 168), (150, 163)]],
+    "Pisces": [[(445, 58), (467, 68), (464, 115), (455, 172), (410, 238), (338, 262), (225, 332), (198, 330), (188, 310), (300, 230), (315, 185), (368, 100)],
+               [(60, 140), (75, 116), (135, 122), (165, 175), (196, 230), (196, 278), (160, 292), (116, 264), (104, 215), (66, 186)],
+               [(108, 262), (152, 262), (142, 325), (200, 312), (302, 338), (292, 402), (237, 402), (162, 462), (98, 457), (102, 380), (133, 368), (112, 318)]],
+}
+
+
+def signs(folder):
+    """The zodiac for the ring underfoot: 1024 for each sign, as the distance to the nearest edge of a line.
+    Red alone and `channel_pack` 1 in its .import, or the card keeps it so coarsely that the lines get teeth."""
+    size, fine = 1024, 2048
+    # Dürer's thin lines are gray in the scan. Without them every fold and hoof breaks up into crumbs.
+    ink, scale = ink_of(get(MAPS["north"], folder, "nga_north.jpg"), OUT_NORTH, 0.20, 0.50)
+    # The ecliptic runs through all of them and stays, but not the straight lines between the signs.
+    away = np.hypot(np.arange(ink.shape[1]) / scale - NORTH["center"][0], np.arange(ink.shape[0])[:, None] / scale - NORTH["center"][1])
+    ink = np.where((away > NORTH["band"][0]) & (away < NORTH["band"][1]), ink, split(NORTH, ink, scale)[0])
+    ink = ndimage.gaussian_filter(ink, 0.9)
+    sheet = np.zeros((size * 3, size * 4, 3), np.uint8)
     for i, (name, middle, wide, up) in enumerate(SIGNS):
-        fine = 2048
         v, u = np.mgrid[0:fine, 0:fine] / fine - 0.5
         # Seen from inside, like the sky: left and right change places.
         a = math.radians(up)
         right, top = np.array([math.sin(a), math.cos(a)]), np.array([math.cos(a), -math.sin(a)])
         x = middle[0] + wide * (-u * right[0] - v * top[0])
         y = middle[1] + wide * (-u * right[1] - v * top[1])
-        here = ndimage.map_coordinates(ndimage.gaussian_filter(ink, 1.0), [y * scale, x * scale], order=1, cval=0) > 0.42
-        rows, cols = (np.clip(q * scale / 4, 0, m - 1).astype(int) for q, m in ((y, whose.shape[0]), (x, whose.shape[1])))
-        here &= whose[rows, cols] == 1 + list(NORTH_FIGURES).index(name)
+        here = ndimage.map_coordinates(ink, [y * scale, x * scale], order=3, cval=0)
+        part = Image.new("L", (fine, fine), 0)
+        for polygon in SIGN_PARTS[name]:
+            ImageDraw.Draw(part).polygon([(px * fine / 500, py * fine / 500) for px, py in polygon], fill=255)
+        here = (ndimage.gaussian_filter(here, 2.0) > 0.38) & (np.asarray(part) > 0)
         label, count = ndimage.label(here, np.ones((3, 3)))
         sizes = ndimage.sum(here, label, range(1, count + 1))
-        here = np.isin(label, 1 + np.nonzero(sizes > 90)[0])
-        far = ndimage.distance_transform_edt(here) - ndimage.distance_transform_edt(~here)
+        here = np.isin(label, 1 + np.nonzero(sizes > 300)[0])
+        far = ndimage.gaussian_filter(ndimage.distance_transform_edt(here) - ndimage.distance_transform_edt(~here), 1.6)
         far = np.clip(128 + far * 5.0, 0, 255).reshape(size, 2, size, 2).mean((1, 3))
-        sheet[i // 4 * size:(i // 4 + 1) * size, i % 4 * size:(i % 4 + 1) * size] = far
+        sheet[i // 4 * size:(i // 4 + 1) * size, i % 4 * size:(i % 4 + 1) * size, 0] = far
     Image.fromarray(sheet).save(OUT / "signs.png", optimize=True)
 
 

@@ -46,6 +46,7 @@ const LONG_FRAME := 25000
 ## The part of loading a floor that is reading it. The rest is adding it.
 const READING := 0.6
 
+const NOWHERE := Vector3(0, -20000, 0)
 const NEAR := 0.4 # Metres from a storey's floor that count as being on it.
 
 ## The loaded level, or 0 while there is none.
@@ -411,6 +412,8 @@ func load_floor(new_level: int, riding := false, underfoot := Callable()) -> boo
 		await _breathe(true)
 	Shapes.forget()
 	_came.clear()
+	_doing = "making solid"
+	await _make_solid()
 	_doing = "waking"
 	_holder.process_mode = Node.PROCESS_MODE_INHERIT
 	for node: Node in awake:
@@ -429,6 +432,24 @@ func load_floor(new_level: int, riding := false, underfoot := Callable()) -> boo
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	return true
+
+
+## The physics engine works out what it needs of a mesh to stand on when that first counts
+## as solid, some 1 ms for each 1000 triangles. A floor wakes all at once, so this has each
+## worked out before, by asking what it touches far away from everything.
+func _make_solid() -> void:
+	var space := get_world_3d().direct_space_state
+	var question := PhysicsShapeQueryParameters3D.new()
+	question.transform.origin = NOWHERE
+	question.collision_mask = 0
+	for node: Node in floor_root.find_children("*", "CollisionShape3D", true, false):
+		if not is_instance_valid(node) or (node as CollisionShape3D).disabled:
+			continue
+		var shape := (node as CollisionShape3D).shape
+		if shape is ConcavePolygonShape3D or shape is HeightMapShape3D:
+			question.shape = shape
+			space.intersect_shape(question, 1)
+			await _breathe()
 
 
 func _spare_lamps(lightmap: LightmapGI) -> void:
@@ -514,8 +535,8 @@ static func _read(floor_id: String) -> Reading:
 		for path: String in Building.read_json(LOADS).get(floor_id, []):
 			if path not in paths and ResourceLoader.exists(path):
 				paths.append(path)
-		paths.append("res://floors/%s/generated.tscn" % floor_id)
 		found.kept = _read_together(paths)
+		found.kept.append_array(_read_together(["res://floors/%s/generated.tscn" % floor_id])) # Finds all those.
 		var read := QuickScenes.missed() # Quicker the next time.
 		for thing: Resource in found.kept:
 			if thing != null and thing.resource_path in read and not _is_closing:
@@ -615,10 +636,10 @@ static func _read_together(paths: Array[String]) -> Array[Resource]:
 	var result: Array[Resource] = []
 	var asked: Array[String] = []
 	for i: int in paths.size() + READERS:
-		if i < paths.size() and not _is_closing and ResourceLoader.load_threaded_request(paths[i]) == OK:
+		if i < paths.size() and not _is_closing and QuickScenes.ask(paths[i]) == OK:
 			asked.append(paths[i])
 		if asked.size() >= READERS or (i >= paths.size() and not asked.is_empty()):
-			result.append(ResourceLoader.load_threaded_get(asked.pop_front()))
+			result.append(QuickScenes.take(asked.pop_front()))
 			_read_share = float(result.size()) / paths.size()
 	return result
 

@@ -214,10 +214,10 @@ func _bloom() -> Mesh:
 func _leaf(wide: float) -> Mesh:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var points: Array[Vector3] = [Vector3.ZERO, Vector3(-wide, 0.42, 0.1), Vector3(wide, 0.42, 0.1), Vector3(0, 0.5, 0), Vector3(0, 1, 0.12)]
-	for corners: Array in [[0, 1, 3], [0, 3, 2], [1, 4, 3], [3, 4, 2]]:
-		var normal := (points[corners[2]] - points[corners[0]]).cross(points[corners[1]] - points[corners[0]]).normalized()
-		for corner: int in corners:
+	var points: Array[Vector3] = [Vector3.ZERO, Vector3(-wide * 0.86, 0.26, 0.07), Vector3(wide * 0.86, 0.26, 0.07), Vector3(-wide * 0.84, 0.62, 0.1), Vector3(wide * 0.84, 0.62, 0.1), Vector3(0, 0.45, 0), Vector3(0, 1, 0.12)]
+	for corners: Array in [[0, 1, 5], [0, 5, 2], [1, 3, 5], [5, 4, 2], [3, 6, 5], [5, 6, 4]]:
+		for corner: int in corners: # The two halves lean, and are round in themselves.
+			var normal := Vector3(-signf(points[corner].x) * 0.55, 0.12 - points[corner].y * 0.3, 1.0).normalized()
 			tool.set_normal(normal)
 			tool.set_color(Color.WHITE)
 			tool.add_vertex(points[corner])
@@ -248,16 +248,18 @@ func _run_stream() -> void:
 	for sheet: int in 2: # A second one across it, once it is in the air.
 		for i: int in steps:
 			var a := whole * i / steps
-			if sheet == 1 and a < brink - 0.2:
+			if sheet == 1 and a + whole / steps < brink:
 				continue
 			for corner: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 0), Vector2i(1, 1), Vector2i(0, 1)] as Array[Vector2i]:
 				var far := whole * (i + corner.x) / steps
 				var free := maxf(far - brink, 0.0) / (whole - brink)
 				var way := (bed.sample_baked(far + 0.05) - bed.sample_baked(far - 0.05)).normalized()
-				var side := way.cross(Vector3.UP if free == 0.0 else Vector3(0.3, 1, 0.2).lerp(Vector3(0.7, 0.05, -0.6), minf(free * 3.0, 1.0))).normalized()
+				var side := way.cross(Vector3.UP.lerp(Vector3(0.7, 0.05, -0.6), minf(free * 3.0, 1.0))).normalized()
 				if sheet == 1:
 					side = side.cross(way).normalized()
 				var wide := lerpf(0.31, 0.13, minf(free * 4.0, 1.0)) * (1.0 - free * 0.6)
+				if sheet == 1: # It opens out of the other, without an edge of its own.
+					wide *= smoothstep(brink, brink + 1.8, far)
 				tool.set_uv(Vector2(corner.y, far / brink if far < brink else 1.0 + free))
 				tool.set_uv2(Vector2(far, 0))
 				tool.set_normal(side.cross(way).normalized())

@@ -380,28 +380,50 @@ def way():
     parts = []
     points, normals, colors, uvs, tris = [], [], [], [], []
     base = 0
-    # Coverts at the root and long primaries over their whole length. Those in front lie on top.
-    rows = [(9, 0.0, 1.0, 1.35, 0.0, 0.0), (9, 0.0, 0.46, 1.25, 0.10, 0.4), (9, 0.0, 0.27, 1.2, 0.18, 0.7), (10, 0.0, 0.13, 1.1, 0.25, 1.0)]
-    for count, u0, u1, wide, over, layer in rows:
+    # Coverts at the root and long primaries over their whole length. Each row lies on what is under it, and what a row covers is flat.
+    rows = [(9, 1.0, 1.35, 0.0), (9, 0.46, 1.25, 0.4), (9, 0.27, 1.2, 0.7), (10, 0.13, 1.1, 1.0)]
+    long_way = FOOT[2] - CREST[2] + 4.2
+    dots = 25 # To a meter, in the picture of how high the rows so far are.
+    corner = np.array([-9.0, CREST[2] - 3.6])
+    highest = np.zeros((int(50 * dots), int(24 * dots)))
+    for number, (count, u1, wide, layer) in enumerate(rows):
+        under = ndimage.gaussian_filter(ndimage.maximum_filter(highest, int(0.20 * dots)), 0.07 * dots)
+        lies = highest.copy()
         for i in range(count):
             spread = (i / (count - 1)) * 2 - 1
-            n = max(10, int(60 * (u1 - u0)))
+            n = 60 if u1 == 1.0 else int(18 + 50 * u1)
             m = 9
             u, v = np.meshgrid(np.linspace(0, 1, n), np.linspace(-1, 1, m), indexing="ij")
+            if layer > 0:
+                u = 1 - (1 - u) ** 1.7 # Closer together toward the tip, which is round.
             reach = u1 - 0.14 * spread ** 2 * u1 + 0.02 * np.sin(i * 2.4) * (layer > 0)
-            z = CREST[2] - 2.6 + (FOOT[2] - CREST[2] + 4.2) * u * reach
+            z = CREST[2] - 2.6 + long_way * u * reach
             k = np.clip((z - CREST[2]) / (FOOT[2] - CREST[2]), 0, 1.05)
             lane = spread * (3.3 + 4.0 * k ** 1.5)
             half = wide * (0.62 + 0.55 * k) * np.sin(np.pi * np.clip(0.10 + 0.90 * u, 0, 1) ** 1.6) ** 0.42
+            if layer > 0:
+                half = wide * (0.62 + 0.55 * k) * np.minimum(ease(-0.7, 0.35, u), np.sqrt(np.clip(1 - np.clip((u - 1) * long_way * reach / (wide * 1.5) + 1, 0, 1) ** 1.8, 0.0001, 1)))
             x = way_middle(z) + lane + v * half
-            ridge = 0.075 * np.exp(-(v / 0.07) ** 2) + 0.10 * (1 - v * v) * (0.5 + 0.5 * u)
-            y = way_height(z) + over * (1 - 0.5 * u) + ridge - 0.05 - 0.05 * v * np.sign(spread + 0.01) - 0.10 * ease(0.9, 1.0, k)
-            y = np.where(z < CREST[2], CREST[1] - (CREST[2] - z) * 0.09, y) + np.where(z < CREST[2], over * (1 - 0.5 * u) + ridge - 0.05, 0) * 1.0
+            ridge = 0.075 * np.exp(-(v / 0.07) ** 2) + 0.10 * (1 - v * v) * (0.5 + 0.5 * u) - 0.05 * v * np.sign(spread + 0.01)
+            if layer > 0:
+                ridge = 0.015 + 0.05 * np.exp(-(v / 0.09) ** 2) + 0.07 * (1 - v * v) - 0.02 * v * np.sign(spread + 0.01)
+                ridge = 0.012 + (ridge - 0.012) * ease(0.0, 0.9, (1 - u) * long_way * reach) # The tip lies close.
+            if number + 1 < len(rows):
+                after = rows[number + 1][1]
+                ridge = np.where(ridge > 0, ridge * (0.25 + 0.75 * ease(-0.09, -0.03, u * reach - after * (1 - 0.14 * spread ** 2) + 0.02)), ridge)
+            on = ndimage.map_coordinates(under, [(z - corner[1]) * dots, (x - corner[0]) * dots], order=1, mode="nearest")
+            up = on + ridge - 0.10 * ease(0.9, 1.0, k)
+            y = np.where(z < CREST[2], CREST[1] - (CREST[2] - z) * 0.09, way_height(z)) - 0.05 + up
+            # Into the picture, by many points on it.
+            fine = ndimage.zoom(np.stack([x, z, up]), (1, 12, 14), order=1).reshape(3, -1)
+            np.maximum.at(lies, (((fine[1] - corner[1]) * dots + 0.5).astype(int), ((fine[0] - corner[0]) * dots + 0.5).astype(int)), fine[2])
             p = np.stack([x, y, z], -1)
             du, dv = np.gradient(p, axis=0), np.gradient(p, axis=1)
             normal = np.cross(du, dv)
             normal /= np.maximum(np.linalg.norm(normal, axis=-1, keepdims=True), 1e-9)
             normal *= np.sign(normal[..., 1:2] + 1e-9)
+            if layer > 0:
+                normal[-1] = normal[-2]
             long = (z.max() - z.min()) * 1.08
             shade = np.clip(1 - 0.45 * np.abs(v) ** 3 * (layer < 1) - 0.25 * (u < 0.1), 0, 1)
             color = np.stack([shade, np.full_like(u, layer), np.full_like(u, own.random()), u], -1)
@@ -409,6 +431,7 @@ def way():
             uvs.append(np.column_stack([v.ravel(), (u * long).ravel()]))
             tris.append(land.net(n, m)[:, ::-1] + base)
             base += n * m
+        highest = lies
     z = np.linspace(CREST[2] - 3.0, FOOT[2] + 2.0, 40)
     k = np.clip((z - CREST[2]) / (FOOT[2] - CREST[2]), 0, 1)
     side = 4.1 + 4.2 * k ** 1.5

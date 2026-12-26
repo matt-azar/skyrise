@@ -14,13 +14,13 @@ FIGURES = {
                   "cloth": {"kind": "cloak", "length": 1.28, "open": 0.32, "wind": (0.6, 0, -1.6)}, "faces": 11000},
     # On the knees, palms open under what does not fall.
     "p85_kneels": {"body": OLD, "hair": "tonsure", "pose": {**KNEEL, "bend": (-6, 0, 0), "head": (-32, 0, 6), "arm_l": ((0.28, -0.30, 1), (-0.12, 0.62, 1)), "arm_r": ((-0.28, -0.30, 1), (0.12, 0.62, 1)), "hand_l": (-0.15, 0.15, 1), "hand_r": (0.15, 0.15, 1), "curl_l": 0.25, "curl_r": 0.25, "mouth": 0.25},
-                   "cloth": {"kind": "cloak", "length": 1.18, "open": 0.4}, "faces": 11000},
+                   "cloth": {"kind": "cloak", "length": 0.93, "open": 0.4}, "faces": 11000},
     # On one knee, an arm up, the other hand on the empty belly.
     "p85_one_knee": {"body": THIN, "hair": True, "pose": {"leg_l": ((0.18, -0.12, 1), (0.05, -1, 0.02)), "leg_r": ((-0.12, -1, 0.02), (-0.03, -0.10, -1)), "foot_r": (0, -0.4, -1), "bend": (4, 10, 0), "head": (-34, 10, 0), "arm_r": ((-0.25, 0.95, 0.5), (0.05, 1, 0.35)), "hand_r": (0.05, 0.8, 0.6),
                      "arm_l": ((0.35, -1, 0.18), (-0.85, 0.05, 0.55)), "curl_l": 0.2, "curl_r": 0.15}, "faces": 9000},
     # He has given up for now, and holds on to the rim with a hand.
     "p85_leans": {"body": OLD, "hair": True, "pose": {**KNEEL, "bend": (34, -10, 0), "head": (18, 22, 0), "arm_l": ((0.45, -0.55, 0.9), (0.05, -0.30, 1)), "arm_r": ((-0.20, -0.75, 0.7), (0.65, 0.30, 0.7)), "hand_l": (0, -0.5, 1), "curl_l": 0.4, "curl_r": 0.3},
-                  "cloth": {"kind": "cloak", "length": 1.15, "open": 0.3}, "faces": 10000},
+                  "cloth": {"kind": "cloak", "length": 0.90, "open": 0.3}, "faces": 10000},
     # Forese, who knows the one that comes: he turns from the tree and holds out an open hand.
     "p85_forese": {"body": {**THIN, "old": 0.45}, "hair": True, "pose": {**STAND, "leg_r": ((-0.12, -1, 0.18), (-0.02, -1, -0.12)), "bend": (8, 12, 0), "head": (2, 10, 4), "arm_r": ((-0.18, -0.72, 0.72), (0.10, 0.10, 1)), "hand_r": (0.06, 0.02, 1), "curl_r": 0.22,
                    "arm_l": ((0.22, -1, 0.10), (-0.70, 0.42, 0.62)), "curl_l": 0.2, "mouth": 0.2}, "cloth": {"kind": "cloak", "length": 1.34, "open": 0.18, "wind": (0.4, 0, -1.2)}, "faces": 13000},

@@ -1,5 +1,7 @@
 // The low sun of 85. tools/finale/p85_sun.py drew how near to it the first thing is along each ray.
 // P85.material() sets all of this. Nothing here needs a live lamp.
+#include "res://game/finale/finale_detail.gdshaderinc"
+
 uniform sampler2D sun_map : filter_nearest, repeat_disable;
 uniform sampler2D sun_grown : filter_nearest, repeat_disable; // The same for the tree that the player plants.
 uniform vec4 sun_box; // The least u and v, and one divided by the width and height, in meters.
@@ -36,6 +38,9 @@ float sun_seen(sampler2D from, vec4 box, vec3 p, float bias, int fineness) {
 	float wide = 0.024 + height * 0.004;
 	float a;
 	vec2 r = box.zw * wide;
+	if (finale_detail < 0.25) { // Low asks three times, along the slant of most edges.
+		return (reached + sun_dots(from, uv + r * vec2(0.8, 0.7), far, a) + sun_dots(from, uv - r * vec2(0.8, 0.7), far, a)) / 3.0;
+	}
 	reached += sun_dots(from, uv + r * vec2(1.0, 0.35), far, a);
 	reached += sun_dots(from, uv + r * vec2(-0.35, 1.0), far, a);
 	reached += sun_dots(from, uv + r * vec2(-1.0, -0.35), far, a);
@@ -55,6 +60,9 @@ float sunlight(vec3 at, float bias, int fineness) {
 
 // The same for a surface. One that the light only grazes would shade itself in streaks, so it is asked farther off.
 float sunlight_on(vec3 at, vec3 n, float onto) {
+	if (onto <= 0.02) {
+		return 0.0;
+	}
 	float graze = 1.0 - clamp(onto, 0.0, 1.0);
 	return sunlight(at + n * (0.03 + 0.10 * graze * graze), 0.05 + 0.16 * graze, 1) * smoothstep(0.02, 0.24, onto);
 }

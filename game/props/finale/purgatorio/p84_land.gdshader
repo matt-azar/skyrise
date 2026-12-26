@@ -16,7 +16,13 @@ uniform float depth = 1.0;
 uniform float bright = 1.0; // 1 where the dust is, 0 for rock.
 uniform float drawn = 0.0;
 
+// How high the dust lies, for the stones along the sea, which are buried in it a little.
+uniform sampler2D heights : filter_linear, repeat_disable;
+uniform vec4 heights_at = vec4(0.0, 0.0, 1.0, 1.0); // Its corner, and how wide and deep it is.
+uniform float settles = 0.0; // 1 for what is buried.
+
 // For each row of the drawing: how bright, how large, a number of the floor's own, and how far it has been put out.
+// The second line has how warm the dust there is, from all the rows around.
 uniform sampler2D levels : filter_nearest, repeat_disable;
 uniform vec4 hand = vec4(0.0, 0.0, 4.0, 0.0); // Where the light is that is being put out (x, z), and how far its windows reach.
 
@@ -52,6 +58,19 @@ float carved(vec3 l) {
 	return high;
 }
 
+// The same for Low, where what bends the beds and joints is read once for all four places, and the finest grain only
+// from close by. `bends` are the two clouds that carved() reads first.
+float carved_plainly(vec3 l, vec2 bends, bool fine) {
+	float bed = l.y + 0.10 * l.x + 0.06 * l.z + (bends.x - 0.5) * 0.9;
+	float layer = floor(bed / 0.78);
+	float in_ = fract(bed / 0.78);
+	float long = (l.x + l.z * 0.9) / (1.3 + 1.9 * p84_hash(vec2(layer, 3.0))) + p84_hash(vec2(layer, 8.0)) * 7.0 + (bends.y - 0.5) * 0.35;
+	float joint = abs(fract(long) - 0.5);
+	float high = 0.10 * p84_hash(vec2(layer, floor(long + 0.5)));
+	high -= 0.075 * smoothstep(0.10, 0.0, in_) + 0.03 * smoothstep(0.03, 0.0, joint) * step(0.72, p84_hash(vec2(layer + 0.5, floor(long))));
+	return high + 0.05 * p84_cloud(vec2(bed * 6.0, long * 1.5)) + (fine ? 0.035 * p84_cloud(l.xy * 5.0 + l.z * 4.0) : 0.0175) + 0.009;
+}
+
 // Small stones in the dust, one in some cells of a net: rg how it leans, b how much of it shows here, a its luck.
 vec4 pebble(vec2 at, float size, float share) {
 	vec2 cell = floor(at / size);
@@ -79,12 +98,26 @@ void fragment() {
 	vec3 local = place - vec3(0.0, base, 0.0);
 	float away = distance(CAMERA_POSITION_WORLD, place);
 	vec3 p = place / meters;
+	bool low = finale_detail < 0.25;
 
 	// The marble. Its beds slope, and each is a little warmer or grayer than the next.
 	vec3 marble = vec3(0.0);
 	float grit = 0.0;
+	float buried = 0.0;
+	float over = 0.0; // How high above the dust.
 	if (bright < 1.0) {
 		grit = dot(three(rock_color, p, w), vec3(0.333)) * 3.6;
+	}
+	float second = max(1.0 - smoothstep(0.35, 0.65, COLOR.a + (clamp(grit, 0.0, 1.5) - 0.8) * 0.35), bright);
+	if (settles > 0.0 && local.z > -3.0 && local.y < 1.5) {
+		// Dust has blown against the foot of the stones and lies in what is hollow there.
+		over = local.y - texture(heights, (local.xz - heights_at.xy) / heights_at.zw).r;
+		buried = smoothstep(0.17, 0.03, over + (p84_cloud(local.xz * 2.3 + local.y) - 0.5) * 0.20 + (clamp(grit, 0.0, 1.5) - 0.8) * 0.06);
+		second = max(second, buried);
+	}
+	// What shows less than this is left out on Low. The answer is the same for all four pixels that a card shades together.
+	float edge_ = low ? fwidth(second) + 0.02 : 1.0;
+	if (bright < 1.0 && second - edge_ < 0.98) {
 		float wide = dot(three(rock_color, p.zxy * 0.21 + 0.37, w.zxy), vec3(0.333)) * 3.6;
 		float bed = local.y + 0.10 * local.x + 0.06 * local.z + (p84_cloud(local.xy * 0.23 + local.z * 0.2) - 0.5) * 0.9;
 		float band = p84_cloud(vec2(bed * 1.9, local.x * 0.05)) * 0.6 + p84_cloud(vec2(bed * 7.0, local.x * 0.11 + 4.0)) * 0.4;
@@ -100,16 +133,23 @@ void fragment() {
 
 	// Dust, soft and pale, with coarser grain blown together in the hollows. On the rock dry earth and grass grow on it.
 	vec3 q = place / second_meters;
-	vec3 sand = texture(second_color, q.xz).rgb;
-	vec3 sand_far = texture(second_color, q.zx * 0.19 + 0.21).rgb;
-	float lies = p84_clouds(local.xz * 0.55);
-	vec3 powder = mix(vec3(dot(sand, vec3(0.333))), sand, 0.45) * mix(0.8, 1.25, dot(sand_far, vec3(0.333))) * second_tint.rgb * mix(0.86, 1.1, lies);
-	powder = mix(powder, powder * vec3(0.52, 0.56, 0.36), (1.0 - bright) * smoothstep(0.42, 0.66, lies) * smoothstep(0.2, 1.4, abs(local.y)) * 0.85);
-	float second = max(1.0 - smoothstep(0.35, 0.65, COLOR.a + (clamp(grit, 0.0, 1.5) - 0.8) * 0.35), bright);
+	q.xz += over / second_meters * vec2(0.6, 0.8); // Up a side it would be drawn out into streaks.
+	vec3 powder = vec3(0.0);
+	vec2 grain = vec2(0.0);
+	float lies = 0.0;
+	if (second + edge_ > 0.04) {
+		lies = p84_clouds(local.xz * 0.55);
+		vec3 sand = texture(second_color, q.xz).rgb;
+		vec3 sand_far = texture(second_color, q.zx * 0.19 + 0.21).rgb;
+		powder = mix(vec3(dot(sand, vec3(0.333))), sand, 0.45) * mix(0.8, 1.25, dot(sand_far, vec3(0.333))) * second_tint.rgb * mix(0.86, 1.1, lies);
+		powder = mix(powder, powder * vec3(0.52, 0.56, 0.36), (1.0 - bright) * smoothstep(0.42, 0.66, lies) * smoothstep(0.2, 1.4, abs(local.y)) * 0.85);
+		if (!low || away < 14.0) {
+			grain = texture(second_normal, q.xz).xy * 2.0 - 1.0;
+		}
+	}
 	vec3 color = mix(marble, powder, second);
 
-	vec2 grain = texture(second_normal, q.xz).xy * 2.0 - 1.0;
-	vec3 rugged = bright < 1.0 ? three_bump(rock_normal, p, w) : vec3(0.0);
+	vec3 rugged = bright < 1.0 && second - edge_ < 0.98 && (!low || away < meters * 12.0) ? three_bump(rock_normal, p, w) : vec3(0.0);
 	vec3 bent = n + mix(rugged * depth, vec3(grain.x, 0.0, grain.y) * 0.4, second);
 
 	vec3 fire = vec3(0.0);
@@ -117,8 +157,17 @@ void fragment() {
 	float reach_ = 90.0 * mix(0.3, 1.0, finale_detail); // How far off the beds are still carved.
 	if (bright < 0.5 && second < 0.99 && away < reach_) {
 		float e = 0.02 + away * 0.0016;
-		float here = carved(local);
-		vec3 slopes = vec3(carved(local + vec3(e, 0, 0)), carved(local + vec3(0, e, 0)), carved(local + vec3(0, 0, e))) - here;
+		float here;
+		vec3 slopes;
+		if (low) {
+			vec2 bends = vec2(p84_cloud(local.xy * 0.23 + local.z * 0.2), p84_cloud(local.xy * 1.3 + local.z));
+			bool fine = away < 9.0;
+			here = carved_plainly(local, bends, fine);
+			slopes = vec3(carved_plainly(local + vec3(e, 0, 0), bends, fine), carved_plainly(local + vec3(0, e, 0), bends, fine), carved_plainly(local + vec3(0, 0, e), bends, fine)) - here;
+		} else {
+			here = carved(local);
+			slopes = vec3(carved(local + vec3(e, 0, 0)), carved(local + vec3(0, e, 0)), carved(local + vec3(0, 0, e))) - here;
+		}
 		slopes = clamp(slopes / e, vec3(-1.6), vec3(1.6));
 		slopes -= n * dot(slopes, n);
 		bent -= slopes * 0.75 * (1.0 - second) * smoothstep(reach_, reach_ * 0.5, away);
@@ -139,9 +188,13 @@ void fragment() {
 			bent = mix(bent, normalize(vec3(stone.r, 0.85, stone.g)), stone.b);
 		}
 	}
-	if (drawn > 0.5 && abs(local.z) < 9.4 && local.x > FOOT - 1.0 && local.x < 17.4) {
+	// On Low only as far as the drawing and its warm light reach: the street is wider than the rest.
+	if (drawn > 0.5 && abs(local.z) < 9.4 && local.x > FOOT - 1.0 && local.x < 17.4 && (!low || abs(local.z) < (local.x < FOOT + 2.6 ? 6.5 : 5.2) || abs(local.x - FOOT - 2.5) < 0.6)) {
 		// Drawn by hand, so no line is quite straight, and the dust has blown over some of it.
-		vec2 at = local.xz + (vec2(p84_cloud(local.xz * 1.7), p84_cloud(local.zx * 1.7 + 9.0)) - 0.5) * 0.05 + (vec2(p84_cloud(local.xz * 11.0), p84_cloud(local.zx * 11.0)) - 0.5) * 0.016;
+		vec2 at = local.xz + (vec2(p84_cloud(local.xz * 1.7), p84_cloud(local.zx * 1.7 + 9.0)) - 0.5) * 0.05;
+		if (!low || away < 6.0) {
+			at += (vec2(p84_cloud(local.xz * 11.0), p84_cloud(local.zx * 11.0)) - 0.5) * 0.016;
+		}
 		vec2 step_ = max(fwidth(local.xz), vec2(0.0005));
 		float soft = max(step_.x, step_.y);
 		float up = (at.x - FOOT) / ROW;
@@ -161,6 +214,9 @@ void fragment() {
 		float ends[5] = float[](0.0, 10.0, 97.0, 101.0, 105.0);
 		float wides[5] = float[](4.1, 4.1, 2.9, 1.9, 1.05);
 		for (int i = 0; i < 5; i++) {
+			if (low && abs(at.x - FOOT - ends[i] * ROW) > 0.3 + soft * 3.0) {
+				continue;
+			}
 			line = scratch(at.x - FOOT - ends[i] * ROW + (i == 1 ? 0.06 : 0.0), i == 1 ? 0.05 : 0.03, step_.x) * step(abs(at.y), i == 1 ? 9.0 - p84_cloud(at.xy * 3.0) : wides[i] + 0.06);
 			deep = max(deep, line.x); lean.x += line.y;
 		}
@@ -193,19 +249,18 @@ void fragment() {
 			float alive = of.a > 0.0 ? smoothstep(0.0, 0.10, left - of.a * 1.12 + 0.12) : 1.0;
 			float beat = 1.0 + 0.10 * sin(TIME * (0.5 + of.b) + seed.y * 9.0) + 0.06 * sin(TIME * 2.3 + seed.x * 5.0);
 			float power = of.r * mix(0.55, 1.15, p84_hash(seed + 40.0)) * beat * lit * alive * embers;
-			float coals = mix(1.0, 0.62 + 0.75 * p84_clouds(local.xz * 26.0 + TIME * 0.05), clear_);
-			float ash = mix(1.0, 0.45, blown) * mix(1.0, 0.75 + 0.25 * smoothstep(0.3, 0.6, p84_cloud(local.xz * 34.0)), clear_);
+			float coals = 1.0;
+			float ash = mix(1.0, 0.45, blown);
+			if (!low || (clear_ > 0.02 && inside > 0.0)) {
+				coals = mix(1.0, 0.62 + 0.75 * p84_clouds(local.xz * 26.0 + TIME * 0.05), clear_);
+				ash *= mix(1.0, 0.75 + 0.25 * smoothstep(0.3, 0.6, p84_cloud(local.xz * 34.0)), clear_);
+			}
 			vec3 gold = mix(vec3(1.0, 0.36, 0.075), vec3(1.0, 0.60, 0.22), clamp(power * 0.75, 0.0, 1.0));
 			fire += gold * power * open_ * coals * ash * mix(3.4, 1.35, clear_) * mix(1.0, 1.0 - 0.35 * smoothstep(0.03, 0.0, -far), clear_); // From close by they are embers in a hollow.
 			fire += gold * power * exp(-max(far, 0.0) * 26.0) * (1.0 - open_) * 0.30 * inside * color;
 		}
 		// The dust between them is lit too.
-		float warm = 0.0;
-		for (int i = -3; i <= 3; i++) {
-			int other = clamp(row + i, 0, ROWS);
-			vec4 of = texelFetch(levels, ivec2(other, 0), 0);
-			warm += of.r * of.r * (1.0 - of.a) * (row + i >= 0 && row + i < ROWS ? 1.0 : 0.0) * exp(-float(i * i) * 0.16);
-		}
+		float warm = row >= -4 && row <= ROWS + 3 ? texelFetch(levels, ivec2(row + 4, 1), 0).r : 0.0;
 		fire += color * vec3(1.0, 0.44, 0.13) * warm * 0.085 * embers * exp(-max(abs(at.y) - hw + 0.3, 0.0) * 1.6);
 		deep *= 1.0 - blown * 0.8;
 		lean *= 1.0 - blown * 0.8;
@@ -213,15 +268,19 @@ void fragment() {
 		bent.xz += lean;
 	}
 	bent = normalize(bent);
-	// In the dust the shade of those who lie there is only faint.
-	float open_air = mix(COLOR.r, 1.0, bright * 0.62);
-	vec2 reach = mix(COLOR.gb, vec2(1.0), bright * 0.35);
+	// In the dust the shade of those who lie there is only faint. What has blown against a stone is as light as the rest.
+	float open_air = mix(COLOR.r, 1.0, max(bright * 0.62, buried * 0.55));
+	vec2 reach = mix(COLOR.gb, vec2(1.0), max(bright * 0.35, buried * 0.8));
+	bent = normalize(mix(bent, vec3(n.x * 0.35, 1.0, n.z * 0.35), buried * 0.85));
 	vec3 light = finale_light(place, bent, open_air, reach * vec2(p84_last(local.y), 1.0), 0.12) + p84_warm(place, n) * COLOR.r * (1.0 - drawn * smoothstep(3.4, 2.4, abs(local.z)));
 	light += vec3(1.0, 0.86, 0.62) * gloria * 0.10 * COLOR.r;
 	// Crystals in the marble catch the light close by.
-	vec3 view = normalize(CAMERA_POSITION_WORLD - place);
-	float spark = step(0.985, p84_hash(floor(place.xz * 210.0) + floor(place.y * 210.0))) * smoothstep(5.0, 1.0, away);
-	spark *= pow(max(sin(dot(view, vec3(41.0, 67.0, 53.0)) + p84_hash(floor(place.xz * 210.0)) * 40.0), 0.0), 8.0);
+	float spark = 0.0;
+	if (away < 5.0) {
+		vec3 view = normalize(CAMERA_POSITION_WORLD - place);
+		spark = step(0.985, p84_hash(floor(place.xz * 210.0) + floor(place.y * 210.0))) * smoothstep(5.0, 1.0, away);
+		spark *= pow(max(sin(dot(view, vec3(41.0, 67.0, 53.0)) + p84_hash(floor(place.xz * 210.0)) * 40.0), 0.0), 8.0);
+	}
 	ALBEDO = color * shade;
 	NORMAL = normalize((VIEW_MATRIX * vec4(bent, 0.0)).xyz);
 	ROUGHNESS = mix(0.8, 0.96, second);

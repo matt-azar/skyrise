@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Paradiso 88, Mercury: a round hall about a still pond. See docs/divine_comedy.md.
 
-  tools/finale/land/d88.py [hall bay throne kneel island rings eagle frieze reeds things]
+  tools/finale/land/d88.py [hall bay throne kneel island rings eagle frieze reeds people things]
+
+Needs meshoptimizer besides what rock.py does.
 
 Everything stands on circles about the middle. Places in the drum are told by the compass: 0 is north
 (-Z), 90 east, so that whoever stands in the middle sees them run to the right. `at(turn, r, y)` gives the point.
@@ -40,9 +42,34 @@ def color(open_, seen, kind):
     return c
 
 
+def fewer(v, f, want):
+    """The same with about `want` triangles. meshoptimizer keeps thin cloth, legs and feathers whole, where fast_simplification tears them."""
+    import meshoptimizer
+    if len(f) <= want:
+        return np.asarray(v, np.float32), np.asarray(f, np.int32)
+    v, f = np.ascontiguousarray(v, np.float32), np.ascontiguousarray(f, np.uint32).ravel()
+    kept = np.zeros_like(f)
+    kept = kept[:meshoptimizer.simplify(kept, f, v, target_index_count=int(want) * 3, target_error=1.0)]
+    used, back = np.unique(kept, return_inverse=True)
+    return v[used], back.reshape(-1, 3).astype(np.int32)
+
+
+def light_of(place, v, n, off, key=KEY):
+    """How open points are, and how much of the high light they get, among what `place` describes."""
+    open_ = np.ones(len(v))
+    for reach, amount in ((0.08, 0.18), (0.25, 0.22), (0.7, 0.24), (1.8, 0.2)):
+        open_ -= amount * np.clip(1 - place(v + n * reach) / reach, 0, 1)
+    way = np.array(key) - v
+    far = np.linalg.norm(way, axis=1)
+    way /= far[:, None]
+    seen = np.zeros(len(v))
+    near = (n * way).sum(1) > -0.2
+    seen[near] = _march(place, v[near] + n[near] * off, way[near], np.minimum(far[near] - 0.3, 14), 0.12)
+    return open_, seen
+
+
 def shape(place, low, high, cell, faces, paint, key=KEY, keep=None, thin_to=()):
     """Carves like rock.carve, but gives the parts back: a list of (points, normals, colors, triangles), one for each count of faces."""
-    import fast_simplification
     from skimage.measure import marching_cubes
     low, high = np.array(low, float), np.array(high, float)
     count = np.ceil((high - low) / cell).astype(int) + 1
@@ -62,20 +89,12 @@ def shape(place, low, high, cell, faces, paint, key=KEY, keep=None, thin_to=()):
         used, back = np.unique(tris, return_inverse=True)
         points, tris = points[used], back.reshape(-1, 3)
     made = []
-    for i, want in enumerate((faces, *thin_to)):
-        v, f = fast_simplification.simplify(points, tris.astype(np.int32), target_reduction=1 - want / len(tris), agg=3 + 4 * i) if len(tris) > want else (points, tris)
+    for want in (faces, *thin_to):
+        v, f = fewer(points, tris, want)
         e = cell * 0.7
         n = np.column_stack([place(v + e * np.eye(3)[i]) - place(v - e * np.eye(3)[i]) for i in range(3)])
         n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
-        open_ = np.ones(len(v))
-        for reach, amount in ((0.08, 0.18), (0.25, 0.22), (0.7, 0.24), (1.8, 0.2)):
-            open_ -= amount * np.clip(1 - place(v + n * reach) / reach, 0, 1)
-        way = np.array(key) - v
-        far = np.linalg.norm(way, axis=1)
-        way /= far[:, None]
-        seen = np.zeros(len(v))
-        near = (n * way).sum(1) > -0.2
-        seen[near] = _march(place, v[near] + n[near] * cell * 0.6, way[near], np.minimum(far[near] - 0.3, 14), 0.12)
+        open_, seen = light_of(place, v, n, cell * 0.6, key)
         made.append((v, n, color(open_, seen, paint(v, n)), f))
     return made
 
@@ -91,13 +110,17 @@ class Pile:
         return self
 
     def thinner(self, most):
-        """The same with fewer triangles, `most` in all, taken from the large pieces first."""
-        import fast_simplification
-        made, share = Pile(), min(1.0, most / sum(len(m.faces) for m, _, _ in self.parts))
+        """The same with fewer triangles, about `most` in all, taken from the large pieces first."""
+        made = Pile()
+        own = sum(len(m.metadata["far"].faces) for m, _, _ in self.parts if "far" in m.metadata)
+        share = min(1.0, max(most - own, 800) / max(1, sum(len(m.faces) for m, _, _ in self.parts if "far" not in m.metadata)))
         for m, kind, open_ in self.parts:
-            want = max(int(len(m.faces) * (1.0 if m.metadata.get("fine") and most > 9000 else share)), 40)
-            if len(m.faces) > want + 40:
-                v, f = fast_simplification.simplify(np.asarray(m.vertices, np.float32), np.asarray(m.faces, np.int32), target_reduction=1 - want / len(m.faces), agg=5)
+            if "far" in m.metadata: # People and birds have a plainer one of their own.
+                made.add(m.metadata["far"], kind, open_)
+                continue
+            want = max(int(len(m.faces) * share), 40)
+            if len(m.faces) > want + 40 and len(m.vertices) < 2 * len(m.faces): # Those with hard edges stay as they are.
+                v, f = fewer(m.vertices, m.faces, want)
                 m = mesh(v, f) if len(f) else m
             made.add(m, kind, open_)
         return made
@@ -147,10 +170,15 @@ def bar(path, r, sides=8, closed=False):
     r = np.broadcast_to(np.asarray(r, float), len(path))
     way = np.gradient(path, axis=0) if not closed else np.roll(path, -1, 0) - np.roll(path, 1, 0)
     way /= np.maximum(np.linalg.norm(way, axis=1, keepdims=True), 1e-9)
-    side = np.cross(way, [0.013, 1, 0.02])
-    weak = np.linalg.norm(side, axis=1) < 0.15
-    side[weak] = np.cross(way[weak], [1, 0, 0])
-    side /= np.linalg.norm(side, axis=1, keepdims=True)
+    # The first cut is carried along the path, so that it never turns over. A ring that closes stands level with its own plane.
+    side = np.zeros_like(path)
+    across = np.cross(way[0], [0.013, 1, 0.02]) if abs(way[0][1]) < 0.95 else np.cross(way[0], [1, 0, 0])
+    if closed:
+        across = np.linalg.svd(path - path.mean(0), full_matrices=False)[2][2]
+    for i in range(len(path)):
+        across = across - way[i] * (across @ way[i])
+        across /= max(np.linalg.norm(across), 1e-9)
+        side[i] = across
     over = np.cross(side, way)
     a = np.linspace(0, 2 * np.pi, sides, endpoint=False)
     rows = path[:, None] + r[:, None, None] * (np.cos(a)[None, :, None] * side[:, None] + np.sin(a)[None, :, None] * over[:, None])
@@ -216,15 +244,16 @@ def curve(r0, y0, r1, y1, o0, o1, bulge, steps=6):
 
 def hall():
     """The shore and its steps, the moldings of the drum and the ground of the frieze."""
-    shore = [(STONE, [[17.75, WATER - 0.5, 0.35], [17.75, WATER + 0.10, 0.9]]), (GOLD, curve(17.75, WATER + 0.10, 17.93, WATER + 0.16, 0.95, 1, 0.28)),
+    shore = [(STONE, [[17.75, WATER - 0.01, 0.6], [17.75, WATER + 0.10, 0.9]]), (GOLD, curve(17.75, WATER + 0.10, 17.93, WATER + 0.16, 0.95, 1, 0.28)),
              (STONE, [[17.93, WATER + 0.16, 1], [18.3, WATER + 0.16, 1], [18.55, WATER + 0.16, 0.72]]), (LAPIS, [[18.55, WATER + 0.16, 0.8], [18.55, WATER + 0.30, 1]]), (GOLD, [[18.55, WATER + 0.30, 1], [18.55, WATER + 0.33, 1], [18.59, WATER + 0.331, 1]]),
              (STONE, [[18.55, WATER + 0.33, 1], [18.95, WATER + 0.33, 1], [19.2, WATER + 0.33, 0.72]]), (LAPIS, [[19.2, WATER + 0.33, 0.8], [19.2, -0.03, 1]]), (GOLD, [[19.2, -0.03, 1], [19.2, 0.0, 1], [19.24, 0.001, 1]]),
              (STONE, [[19.2, 0, 1], [21, 0, 1], [23, 0, 1], [25, 0, 0.95], [25.7, 0, 0.8], [26.02, 0, 0.5], [26.5, 0, 0.3]])]
-    shore = lathe_part(shore, 288)
-    low = lathe_part([(STONE, [[25.98, 0, 0.45], [25.98, 0.36, 0.9]]), (GOLD, curve(25.98, 0.36, 25.98, 0.5, 0.9, 1, 0.45)), (STONE, [[25.98, 0.5, 0.95], [26.25, 0.5, 0.8], [26.5, 0.5, 0.5]]), (GOLD, curve(26.52, 5.08, 26.12, 5.32, 0.55, 0.95, -0.2)), (STONE, [[26.12, 5.32, 0.95], [26.12, 5.42, 1]]), (GOLD, curve(26.12, 5.42, 26.2, 5.5, 1, 1, 0.5)), (STONE, [[26.2, 5.5, 1], [26.75, 5.5, 0.6]]),
-                       (LAPIS, [[26.75, 5.5, 0.62], [26.75, 5.75, 0.9], [26.75, 6.6, 1], [26.75, 7.55, 0.95], [26.75, 7.9, 0.75]])], 220, 11.25, 348.75)
-    high = lathe_part([(SILVER, curve(26.75, 7.9, 26.42, 8.05, 0.7, 0.9, -0.25)), (GOLD, curve(26.42, 8.05, 26.42, 8.2, 0.95, 1, 0.5)), (STONE, [[26.42, 8.2, 1], [26.3, 8.36, 1]]), (GOLD, curve(26.3, 8.36, 26.36, 8.46, 1, 1, 0.5)),
-                        (STONE, [[26.36, 8.46, 1], [27.6, 8.46, 0.8]])], 240)
+    # What stands above the water is drawn once more below it, so nothing of the shore goes deeper.
+    bench = ([(STONE, [[25.98, 0, 0.45], [25.98, 0.36, 0.9]]), (GOLD, curve(25.98, 0.36, 25.98, 0.5, 0.9, 1, 0.45)), (STONE, [[25.98, 0.5, 0.95], [26.25, 0.5, 0.8], [26.5, 0.5, 0.5]])], 60, 0.0, 360.0)
+    low = ([(GOLD, curve(26.52, 5.08, 26.12, 5.32, 0.55, 0.95, -0.2)), (STONE, [[26.12, 5.32, 0.95], [26.12, 5.42, 1]]), (GOLD, curve(26.12, 5.42, 26.2, 5.5, 1, 1, 0.5)), (STONE, [[26.2, 5.5, 1], [26.75, 5.5, 0.6]]),
+                       (LAPIS, [[26.75, 5.5, 0.62], [26.75, 5.75, 0.9], [26.75, 6.6, 1], [26.75, 7.55, 0.95], [26.75, 7.9, 0.75]])], 55, 11.25, 348.75)
+    high = ([(SILVER, curve(26.75, 7.9, 26.42, 8.05, 0.7, 0.9, -0.25)), (GOLD, curve(26.42, 8.05, 26.42, 8.2, 0.95, 1, 0.5)), (STONE, [[26.42, 8.2, 1], [26.3, 8.36, 1]]), (GOLD, curve(26.3, 8.36, 26.36, 8.46, 1, 1, 0.5)),
+                        (STONE, [[26.36, 8.46, 1], [27.6, 8.46, 0.8]])], 60, 0.0, 360.0)
     # What the player stands on: ramps rather than steps, and a shallow bottom under the whole pond.
     rows = [(27.6, 0), (19.2, 0), (17.9, WATER + 0.16), (15.9, WATER - 0.42), (0, WATER - 0.42)]
     a = np.linspace(0, 360, 97)[:-1]
@@ -233,197 +262,34 @@ def hall():
         ground = mesh(ground.vertices, ground.faces[:, ::-1])
     drum = grid(np.stack([at(a, 25.95, y) for y in (-1.0, 9.0)]), True)
     solid = trimesh.util.concatenate([ground, double(drum)])
-    write("d88_shore", [("shore", *shore), ("solid", solid.vertices, None, None, solid.faces)])
-    write("d88_drum", [("part_low", *low), ("part_high", *high)])
-    print("hall", len(shore[3]), len(low[3]) + len(high[3]))
-
-
-def unrolled(p):
-    """Along the wall, up, and out of it toward the middle."""
-    r = np.hypot(p[:, 0], p[:, 2])
-    return np.arctan2(p[:, 0], -p[:, 2]) * WALL, p[:, 1], WALL - r
-
-
-HALF = np.radians(3.75) * WALL
-
-
-def bay_place(p):
-    x, y, z = unrolled(p)
-    fold = np.abs((x + HALF) % (2 * HALF) - HALF) # Its neighbors are its mirror image.
-    spring = 3.3
-    o = np.where(y > spring, np.hypot(x, y - spring), np.abs(x))
-    o = np.where(np.abs(x) > HALF, np.where(y > spring, np.hypot(2 * HALF - np.abs(x), y - spring), 2 * HALF - np.abs(x)), o)
-    d = np.maximum(z + 0.12, y - 5.2)
-    d = np.maximum(d, -np.maximum(np.maximum(o - 1.5, -0.32 - z), 0.6 - y)) # The first step.
-    back = np.minimum((z + 0.2) * 1.12, 0)
-    up = np.maximum(y - spring, 0)
-    fan = np.arctan2(fold, np.maximum(y - spring, 0.001))
-    shell = np.where(y > spring, 0.045 * np.cos(fan * 20) * np.clip(np.hypot(fold, up) / 0.8, 0, 1), 0)
-    hollow = np.sqrt(fold ** 2 + up ** 2 + back ** 2) - 1.31 - shell
-    d = np.maximum(d, -np.maximum(np.where(z > -0.2, o - 1.31, hollow), 0.6 - y))
-    d = np.minimum(d, np.hypot(np.hypot(fold, back) - 1.31, y - spring) - 0.045 + 100 * (z > -0.2))
-    d = np.minimum(d, np.hypot(o - 1.4, z + 0.27) - 0.05 + 100 * (y < 0.62)) # Beads round the edge.
-    band = np.maximum(np.maximum(np.abs(np.hypot(fold, y - spring) - 1.61) - 0.105, z - 0.06), spring - y)
-    d = np.minimum(d, np.maximum(band, -0.4 - z))
-    d = np.minimum(d, np.hypot(np.hypot(fold, y - spring) - 1.7, z - 0.06) - 0.045 + 100 * (y < spring))
-    # The bench that all stands on. What shows of it is spun with the drum, in hall().
-    d = np.minimum(d, np.maximum(z - 0.24, y - 0.45))
-    # Two slender columns on each side, before the wall.
-    cx, cz = fold - 1.6, z - 0.1
-    r = np.hypot(cx, cz)
-    twist = 0.012 * np.cos(np.arctan2(cz, cx) * 4 + y * 7)
-    d = np.minimum(d, np.maximum(r - 0.082 - twist, np.maximum(0.5 - y, y - 2.9)))
-    for h, wide, high in ((0.56, 0.135, 0.045), (0.64, 0.115, 0.03), (2.72, 0.11, 0.028)):
-        d = np.minimum(d, np.hypot(np.maximum(r - wide + high, 0), y - h) - high)
-    leaf = 0.03 * np.cos(np.arctan2(cz, cx) * 8) * np.clip((y - 2.8) / 0.25, 0, 1)
-    bell = r - 0.085 - 0.085 * np.clip((y - 2.76) / 0.32, 0, 1) ** 2 - leaf
-    d = np.minimum(d, np.maximum(bell, np.maximum(2.74 - y, y - 3.1)))
-    square = np.maximum(np.abs(fold - HALF) - 0.36, np.abs(z - 0.02) - 0.26)
-    d = np.minimum(d, np.maximum(square, np.maximum(3.09 - y, y - 3.3)))
-    # A star in a ring above the columns.
-    q, h = fold - HALF, y - 4.72
-    ring_, turn = np.hypot(q, h), np.arctan2(q, h)
-    d = np.minimum(d, np.hypot(ring_ - 0.21, z + 0.12) - 0.03)
-    d = np.minimum(d, np.maximum(ring_ - 0.095 - 0.055 * np.cos(turn * 8), np.abs(z + 0.12) - 0.035))
-    return d * 0.8
-
-
-def bay_paint(v, n):
-    x, y, z = unrolled(v)
-    fold = np.abs((x + HALF) % (2 * HALF) - HALF)
-    o = np.where(y > 3.3, np.hypot(fold, y - 3.3), fold)
-    kind = np.zeros((len(v), 2))
-    kind[(o < 1.33) & (z < -0.2) & (y > 0.6)] = LAPIS
-    kind[(o < 1.33) & (z < -0.2) & (y > 3.3)] = SILVER
-    r = np.hypot(fold - 1.6, z - 0.1)
-    column = (r < 0.2) & (z > -0.1) & (y > 0.5) & (y < 3.09)
-    kind[column] = SILVER
-    kind[column & ((y > 2.68) | (y < 0.7))] = GOLD
-    kind[(np.hypot(o - 1.4, z + 0.27) < 0.075) & (y > 0.6)] = GOLD
-    kind[(np.hypot(np.hypot(fold, y - 3.3) - 1.7, z - 0.06) < 0.06) & (y > 3.3)] = GOLD
-    kind[(np.hypot(fold - HALF, y - 4.72) < 0.26) & (z > -0.112)] = GOLD
-    kind[(o < 1.33) & (z < -0.2) & (np.abs(y - 3.3) < 0.055)] = GOLD
-    return kind
+    # In quarters, so that only those in view are drawn.
+    def quarters(name, rows, turns, first, last):
+        a = np.linspace(first, last, 5)
+        return [(f"{name}_{i}", *lathe_part(rows, turns, a[i], a[i + 1])) for i in range(4)]
+    write("d88_shore", [*quarters("shore", shore, 72, 0.0, 360.0), ("solid", solid.vertices, None, None, solid.faces)])
+    write("d88_drum", [*quarters("bench", *bench), *quarters("low", *low), *quarters("high", *high)])
+    print("hall")
 
 
 def bay():
-    keep = lambda m: np.abs(unrolled(m)[0]) < HALF + 0.12
-    fine, plain = shape(bay_place, (-1.95, -0.05, -28.2), (1.95, 5.2, -25.85), 0.029, 8000, bay_paint, keep=keep, thin_to=(2600,))
-    write("d88_bay", [("fine", *fine), ("plain", *plain)])
-    print("bay", len(fine[3]), len(plain[3]))
-
-
-def throne_place(p):
-    """The place of honor: a tall niche that breaks through the frieze, on three steps."""
-    x, y, z = unrolled(p)
-    a = np.abs(x)
-    spring = 4.9
-    d = np.maximum(np.maximum(z + 0.12, y - 7.92), a - 5.25)
-    o = np.where(y > spring, np.hypot(a, y - spring), a)
-    for half, deep in ((3.0, -0.3), (2.8, -0.55)):
-        d = np.maximum(d, -np.maximum(np.maximum(o - half, deep - z), 0.6 - y))
-    back = np.minimum((z + 0.45) * 1.25, 0)
-    up = np.maximum(y - spring, 0)
-    fan = np.arctan2(a, np.maximum(y - spring, 0.001))
-    shell = np.where(y > spring, 0.09 * np.cos(fan * 26) * np.clip(np.hypot(a, up) / 1.6, 0, 1), 0)
-    d = np.maximum(d, -np.maximum(np.where(z > -0.45, o - 2.6, np.sqrt(a ** 2 + up ** 2 + back ** 2) - 2.6 - shell), 0.6 - y))
-    for half, front, r in ((2.7, -0.5, 0.07), (2.9, -0.25, 0.07), (3.12, -0.1, 0.09)):
-        d = np.minimum(d, np.hypot(o - half, z - front) - r + 100 * (y < 0.62))
-    # Rays over the arch.
-    q = np.hypot(a, y - spring)
-    ray = (fan / np.pi * 30 + 0.5) % 1 - 0.5
-    long_ = np.where(np.round(fan / np.pi * 30) % 2 == 0, 0.75, 0.45)
-    d = np.minimum(d, np.maximum(np.maximum(np.abs(ray) * q * np.pi / 30 - 0.11 * np.clip(1 - (q - 3.2) / long_, 0, 1), np.abs(z + 0.1) - 0.045), np.maximum(3.18 - q, spring - y)) * 0.8)
-    for step, (front, top, wide) in enumerate(((2.3, 0.18, 4.4), (1.9, 0.36, 4.0), (1.5, 0.54, 3.6))):
-        d = np.minimum(d, np.maximum(np.maximum(np.maximum(z - front, y - top), a - wide), -3 - z))
-    d = np.minimum(d, box(np.column_stack([x, y, z]), (-1.75, 0.4, -1.6), (1.75, 1.15, 1.05), 0.03))
-    d = np.minimum(d, np.maximum(z - 0.3, y - 0.42) + 100 * (a > 5.25))
-    for cx0 in (3.5, 4.85):
-        r = np.hypot(a - cx0, z - 0.12)
-        twist = 0.02 * np.cos(np.arctan2(z - 0.12, a - cx0) * 6 + y * 4)
-        d = np.minimum(d, np.maximum(r - 0.15 - twist, np.maximum(0.4 - y, y - 4.6)))
-        for h, wide, high in ((0.52, 0.25, 0.08), (0.68, 0.21, 0.05), (4.3, 0.19, 0.045)):
-            d = np.minimum(d, np.hypot(np.maximum(r - wide + high, 0), y - h) - high)
-        bell = r - 0.15 - 0.17 * np.clip((y - 4.34) / 0.5, 0, 1) ** 2 - 0.05 * np.cos(np.arctan2(z - 0.12, a - cx0) * 8) * np.clip((y - 4.4) / 0.4, 0, 1)
-        d = np.minimum(d, np.maximum(bell, np.maximum(4.32 - y, y - 4.8)))
-    d = np.minimum(d, np.maximum(np.maximum(np.abs(a - 4.18) - 1.03, np.abs(z - 0.05) - 0.34), np.maximum(4.79 - y, y - 5.1)))
-    # Between the columns, a panel with circles in it, and one above.
-    for cy in (1.6, 2.6, 3.6):
-        ring_ = np.hypot(a - 4.18, y - cy)
-        for r in (0.42, 0.26, 0.08):
-            d = np.minimum(d, np.hypot(ring_ - r, z + 0.12) - 0.03)
-    return d * 0.8
-
-
-def throne_paint(v, n):
-    x, y, z = unrolled(v)
-    a = np.abs(x)
-    o = np.where(y > 4.9, np.hypot(a, y - 4.9), a)
-    kind = np.zeros((len(v), 2))
-    kind[(o < 2.63) & (z < -0.5) & (y > 0.62)] = LAPIS
-    fan = np.arctan2(a, np.maximum(y - 4.9, 0.001))
-    kind[(o < 2.63) & (z < -0.5) & (y > 4.9)] = SILVER
-    kind[(o < 2.63) & (z < -0.5) & (y > 4.9) & (np.cos(fan * 26) < -0.35)] = GOLD
-    kind[(y > 5.1) & (z > -0.13) & (o > 3.2)] = LAPIS
-    for cx0 in (3.5, 4.85):
-        c = (np.hypot(a - cx0, z - 0.12) < 0.36) & (z > -0.1) & (y > 0.45) & (y < 4.79)
-        kind[c] = SILVER
-        kind[c & ((y > 4.24) | (y < 0.74))] = GOLD
-    for half, front, r in ((2.7, -0.5, 0.07), (2.9, -0.25, 0.07), (3.12, -0.1, 0.09)):
-        kind[(np.hypot(o - half, z - front) < r + 0.02) & (y > 0.6)] = GOLD
-    kind[(z > -0.095) & (z < 0.0) & (y > 4.9) & (np.hypot(a, y - 4.9) > 3.18)] = GOLD
-    for cy in (1.6, 2.6, 3.6):
-        kind[(np.hypot(a - 4.18, y - cy) < 0.5) & (z > -0.115) & (z < 0.0)] = GOLD
-    return kind
+    import d88_cut
+    d88_cut.bay()
 
 
 def throne():
-    fine, plain = shape(throne_place, (-5.35, -0.05, -29.6), (5.35, 7.92, -23.9), 0.05, 42000, throne_paint, keep=lambda m: np.abs(unrolled(m)[0]) < 5.2, thin_to=(12000,))
-    solid = trimesh.util.concatenate([block((-1.8, 0.0, -28), (1.8, 6.0, -25.2)), block((-3.4, 0.0, -27), (3.4, 0.54, -24.9))])
-    ramp = mesh([[-4.4, 0, -23.6], [4.4, 0, -23.6], [3.4, 0.54, -24.9], [-3.4, 0.54, -24.9], [-5.2, 0, -25.2], [5.2, 0, -25.2]], [[0, 1, 2], [0, 2, 3], [4, 0, 3], [1, 5, 2]])
-    if ramp.face_normals[0][1] < 0:
-        ramp = mesh(ramp.vertices, ramp.faces[:, ::-1])
-    solid = trimesh.util.concatenate([solid, double(ramp)])
-    write("d88_throne", [("fine", *fine), ("plain", *plain), ("solid", solid.vertices, None, None, solid.faces)])
-    print("throne", len(fine[3]), len(plain[3]))
-
-
-def kneel_place(p):
-    """A round tongue of stone that reaches out into the pond, with two hollows worn by knees."""
-    x, y, z = p.T
-    q = z - 17.7
-    r = np.hypot(x, q)
-    d = np.maximum(r - 1.55, y - (WATER + 0.16))
-    d = np.minimum(d, np.hypot(np.maximum(r - 1.5, 0) + np.minimum(r - 1.5, 0) * (y < WATER + 0.16), y - WATER - 0.13) - 0.055)
-    for side in (-1, 1):
-        dent = np.sqrt(((x - side * 0.17) / 0.8) ** 2 + ((q + 0.55) / 1.7) ** 2 + ((y - WATER - 0.31) / 0.95) ** 2) - 0.19
-        d = np.maximum(d, -dent * 0.8 + 0.0)
-    worn = np.sqrt((x / 2.2) ** 2 + ((q + 0.5) / 1.5) ** 2 + ((y - WATER - 0.62) * 1.0) ** 2) - 0.485
-    return np.maximum(d, -worn * 0.6)
-
-
-def kneel_paint(v, n):
-    r = np.hypot(v[:, 0], v[:, 2] - 17.7)
-    kind = np.zeros((len(v), 2))
-    kind[(r > 1.47)] = GOLD
-    return kind
+    import d88_cut
+    d88_cut.throne()
 
 
 def kneel():
-    made = shape(kneel_place, (-1.75, WATER - 0.5, 16.0), (1.75, WATER + 0.3, 18.5), 0.022, 16000, kneel_paint, keep=lambda m: (m[:, 1] > WATER - 0.45) & (m[:, 2] < 18.45))[0]
-    flat = at(np.linspace(0, 360, 25)[:-1], 1.5, WATER + 0.14) + [0, 0, 17.7]
-    low = at(np.linspace(0, 360, 25)[:-1], 2.9, WATER - 0.43) + [0, 0, 17.7]
-    solid = grid(np.stack([flat, low]), True)
-    lid = mesh(np.concatenate([flat, [[0, WATER + 0.13, 17.7]]]), [[i, (i + 1) % 24, 24] for i in range(24)])
-    solid = double(trimesh.util.concatenate([solid, lid]))
-    write("d88_kneel", [("part_0", *made), ("solid", solid.vertices, None, None, solid.faces)])
-    print("kneel", len(made[3]))
+    import d88_cut
+    d88_cut.kneel()
 
 
 def island():
     """Three round steps in the middle of the pond, with the gate on them."""
     y = WATER
-    rows = [(LAPIS, [[4.3, y - 0.1, 1.0], [4.3, y + 0.07, 1.0]]), (GOLD, curve(4.3, y + 0.07, 4.3, y + 0.1, 1, 1, -0.5)), (GOLD, curve(4.3, y + 0.1, 4.14, y + 0.15, 0.95, 1, -0.3)), (STONE, [[4.14, y + 0.15, 1], [3.95, y + 0.15, 0.95], [3.75, y + 0.15, 0.65]]),
+    rows = [(LAPIS, [[4.3, y - 0.01, 1.0], [4.3, y + 0.07, 1.0]]), (GOLD, curve(4.3, y + 0.07, 4.3, y + 0.1, 1, 1, -0.5)), (GOLD, curve(4.3, y + 0.1, 4.14, y + 0.15, 0.95, 1, -0.3)), (STONE, [[4.14, y + 0.15, 1], [3.95, y + 0.15, 0.95], [3.75, y + 0.15, 0.65]]),
             (LAPIS, [[3.75, y + 0.15, 0.8], [3.75, y + 0.26, 1]]), (GOLD, [[3.75, y + 0.26, 1], [3.75, y + 0.29, 1], [3.72, y + 0.291, 1]]), (STONE, [[3.75, y + 0.29, 1], [3.55, y + 0.29, 0.95], [3.35, y + 0.29, 0.65]]), (LAPIS, [[3.35, y + 0.29, 0.8], [3.35, y + 0.4, 1]]),
             (GOLD, curve(3.35, y + 0.4, 3.27, y + 0.44, 1, 1, -0.3)), (STONE, [[3.27, y + 0.44, 1], [2.4, y + 0.44, 1], [1.2, y + 0.44, 1], [0.01, y + 0.44, 1]])]
     v, n, c, f = lathe_part(rows, 120)
@@ -520,7 +386,7 @@ def rings():
     print("rings", sum(len(p[4]) for p in parts))
 
 
-def feather_shapes(root, way, long_, wide, thick, p, curl=0.0):
+def feather_shapes(root, way, long_, wide, thick, p, curl=0.0, barbs=1.0):
     """How far points are from one feather: flat, with a ridge and a round end."""
     way = np.array(way, float) / np.linalg.norm(way)
     side = np.array([-way[1], way[0], 0.0])
@@ -528,14 +394,14 @@ def feather_shapes(root, way, long_, wide, thick, p, curl=0.0):
     t = q @ way / long_
     s = q @ side - curl * np.clip(t, 0, 1) ** 2 * long_
     half = wide * (0.62 + 0.5 * np.clip(t, 0, 1)) * np.sqrt(np.clip(1 - np.clip((t - 0.72) / 0.28, 0, 1) ** 2, 0, 1))
-    barb = 0.006 * np.cos((np.abs(s) * 1.1 + t * long_) * 95)
+    barb = 0.006 * barbs * np.cos((np.abs(s) * 1.1 + t * long_) * 95)
     h = q[:, 2] - thick * (1.0 - 0.75 * np.clip(np.abs(s) / np.maximum(half, 0.01), 0, 1) ** 1.5) - barb * (np.abs(s) > 0.018)
     ridge = np.hypot(s, q[:, 2] - thick) - 0.013
     d = np.maximum(np.maximum(np.abs(s) - half, np.maximum(-t, t - 1) * long_), np.maximum(h, -q[:, 2] - 0.02))
     return np.minimum(d, np.maximum(ridge, np.maximum(-t, t - 0.94) * long_)) * 0.75
 
 
-def eagle_wing(p, lift, spread):
+def eagle_wing(p, lift, spread, barbs=1.0):
     """The left wing, from the shoulder at (0.28, 0.35). `lift` raises it, in degrees, and `spread` opens its feathers."""
     d = np.full(len(p), 9.0)
     a = np.radians(lift)
@@ -548,13 +414,13 @@ def eagle_wing(p, lift, spread):
         t = i / (n - 1)
         r = along(t)
         turn = np.radians(-97 + spread * t ** 1.25 + lift * 0.3 * t)
-        d = np.minimum(d, feather_shapes([r[0], r[1], 0.0 + 0.012 * (i % 2)], [np.cos(turn), np.sin(turn), 0], 0.95 + 0.85 * np.sin(np.clip(t * 1.1, 0, 1) * np.pi * 0.62), 0.095, 0.035, p, 0.05))
+        d = np.minimum(d, feather_shapes([r[0], r[1], 0.0 + 0.012 * (i % 2)], [np.cos(turn), np.sin(turn), 0], 0.95 + 0.85 * np.sin(np.clip(t * 1.1, 0, 1) * np.pi * 0.62), 0.095, 0.035, p, 0.05, barbs))
     for row, (count, long_, z) in enumerate(((13, 0.62, 0.05), (11, 0.34, 0.09))):
         for i in range(count):
             t = i / (count - 1)
             r = along(t)
             turn = np.radians(-95 + spread * 0.92 * t ** 1.25 + lift * 0.3 * t)
-            d = np.minimum(d, feather_shapes([r[0], r[1], z + 0.01 * (i % 2)], [np.cos(turn), np.sin(turn), 0], long_ * (0.85 + 0.3 * t), 0.085, 0.035, p))
+            d = np.minimum(d, feather_shapes([r[0], r[1], z + 0.01 * (i % 2)], [np.cos(turn), np.sin(turn), 0], long_ * (0.85 + 0.3 * t), 0.085, 0.035, p, 0.0, barbs))
     flat = np.column_stack([p[:, 0], p[:, 1], p[:, 2] * 0.8])
     return join(d, tube(flat, [[*arm[0], 0.06], [*arm[1], 0.09], [*arm[2], 0.08]], [0.14, 0.13, 0.05]), k=0.03)
 
@@ -584,7 +450,7 @@ def eagle_place(p):
     return np.minimum(d, tube(m, [[0.37, -0.95, 0.1], [0.37, -1.02, -0.09], [0.37, -1.15, -0.1]], [0.04, 0.032, 0.008]))
 
 
-def flying_place(p):
+def flying_place(p, near=(155, 0.9), far=(38, 0.7)):
     """In flight from left to right, seen from its side, for the frieze: +X is the way it goes."""
     x, y, z = p.T
     q = p.copy()
@@ -593,14 +459,13 @@ def flying_place(p):
         a = np.radians(lean)
         u = (x - origin[0]) * np.cos(a) + (y - origin[1]) * np.sin(a)
         v = -(x - origin[0]) * np.sin(a) + (y - origin[1]) * np.cos(a)
-        return eagle_wing(np.column_stack([u / wide + 0.22, -v / wide + 0.3, z - depth]), 12, 84) * min(wide, 1)
-    d = np.minimum(wing((0.12, 0.12), 128, 0.95, 0.06), wing((0.28, 0.12), 82, 0.8, -0.05))
+        return eagle_wing(np.column_stack([u / wide + 0.22, -v / wide + 0.3, z - depth]), 12, 84, 0.0) * min(wide, 1)
+    d = np.minimum(wing((0.12, 0.12), *near, 0.06), wing((0.28, 0.12), *far, -0.05))
     for i in range(5):
         turn = np.radians(172 + i * 7)
-        d = np.minimum(d, feather_shapes([-0.55, 0.02 - 0.02 * i, 0.01 * i], [np.cos(turn), np.sin(turn), 0], 0.8, 0.09, 0.03, p))
+        d = np.minimum(d, feather_shapes([-0.55, 0.02 - 0.02 * i, 0.01 * i], [np.cos(turn), np.sin(turn), 0], 0.8, 0.09, 0.03, p, 0.0, 0.0))
     body = np.sqrt((x / 0.72) ** 2 + ((y - 0.02) / 0.25) ** 2 + ((z - 0.03) / 0.22) ** 2)
-    scale = 0.013 * np.cos(x * 30) * np.cos(y * 34 + np.round(x * 30 / np.pi) * np.pi)
-    d = join(d, (body - 1) * 0.22 - scale, k=0.05)
+    d = join(d, (body - 1) * 0.22, k=0.05)
     d = join(d, tube(p, [[0.5, 0.08, 0.05], [0.78, 0.16, 0.08], [0.95, 0.17, 0.09]], [0.17, 0.12, 0.115]), k=0.07)
     d = np.minimum(d, tube(p, [[1.0, 0.18, 0.09], [1.14, 0.16, 0.09], [1.2, 0.09, 0.09]], [0.065, 0.045, 0.006]))
     d = np.maximum(d, -sphere(p, (1.02, 0.2, 0.2), 0.024))
@@ -609,8 +474,8 @@ def flying_place(p):
 
 def eagle():
     gold = lambda v, n: np.tile(GOLD, (len(v), 1))
-    fine, plain = shape(eagle_place, (-2.9, -1.75, -0.35), (2.9, 2.6, 0.6), 0.02, 46000, gold, key=(0, 24, 8), thin_to=(12000,))
-    fly, turned = shape(flying_place, (-3.0, -1.0, -0.4), (1.5, 3.0, 0.5), 0.02, 7000, gold, key=(0, 24, 20), thin_to=(4500,))
+    fine, plain = shape(eagle_place, (-2.9, -1.75, -0.35), (2.9, 2.6, 0.6), 0.02, 32000, gold, key=(0, 24, 8), thin_to=(9000,))
+    fly, turned = shape(flying_place, (-2.8, -1.1, -0.4), (2.4, 2.2, 0.5), 0.024, 4500, gold, key=(0, 24, 20), thin_to=(1500,))
     write("d88_eagle", [("fine", *fine), ("plain", *plain), ("flying", *fly), ("flying_far", *turned)])
     print("eagle", fine[0].min(0).round(2), fine[0].max(0).round(2), fly[0].min(0).round(2), fly[0].max(0).round(2))
 
@@ -620,41 +485,83 @@ def eagle():
 _kept = {}
 
 
-def person(name, faces=1500):
-    """One of the sculpted figures, thinned."""
+def person(name, faces=1700):
+    """One of the sculpted figures, thinned once, and thinner still for far away."""
     if (name, faces) not in _kept:
         where = ROOT / "art/models" / (name if "/" in name else f"finale_figures/{name}.glb")
         scene = trimesh.load(where)
         m = scene.to_mesh() if hasattr(scene, "to_mesh") else scene
-        m = trimesh.Trimesh(m.vertices, m.faces, process=True)
-        _kept[name, faces] = m.simplify_quadric_decimation(face_count=faces) if len(m.faces) > faces else m
+        if name.startswith("horse"): # Without the stand that it comes on.
+            m = trimesh.Trimesh(m.vertices - [0, 0.021, 0], m.faces[m.triangles_center[:, 1] > 0.023], process=False)
+        _kept[name, faces] = thinned(m, faces)
     return _kept[name, faces]
+
+
+def thinned(m, faces, far=600):
+    """Its points are joined first, or the edges between its parts would tear open."""
+    m = trimesh.Trimesh(m.vertices, m.faces, process=False)
+    m.merge_vertices(merge_norm=True, merge_tex=True)
+    made = [mesh(*fewer(m.vertices, m.faces, want)) for want in (faces, far)]
+    made[0].metadata["far"] = made[1]
+    return made[0]
+
+
+def elephant_place(p):
+    """Walking, seen from its side: +X is the way it goes, and it is 1.2 m high at the shoulder."""
+    x, y, z = p.T
+    d = (np.sqrt(((x + 0.02) / 0.6) ** 2 + ((y - 0.8) / 0.37) ** 2 + (z / 0.3) ** 2) - 1) * 0.32
+    d = join(d, sphere(p, (0.4, 0.88, 0), 0.3), sphere(p, (-0.36, 0.78, 0), 0.29), k=0.12)
+    d = join(d, sphere(p, (0.68, 1.02, 0), 0.2), sphere(p, (0.66, 1.12, 0.05), 0.14), k=0.08)
+    d = join(d, tube(p, [[0.8, 0.98, 0], [0.93, 0.78, 0.01], [0.97, 0.5, 0.02], [0.98, 0.26, 0.03], [1.06, 0.14, 0.04], [1.14, 0.18, 0.04]], [0.13, 0.1, 0.075, 0.055, 0.045, 0.035]), k=0.06)
+    for hip, knee, foot, side in (((0.42, 0.7), (0.5, 0.36), (0.56, 0.07), 0.15), ((0.34, 0.7), (0.3, 0.36), (0.2, 0.07), -0.14), ((-0.42, 0.7), (-0.36, 0.38), (-0.5, 0.07), 0.15), ((-0.36, 0.7), (-0.24, 0.38), (-0.2, 0.07), -0.14)):
+        d = join(d, tube(p, [[*hip, side], [*knee, side], [*foot, side]], [0.17, 0.105, 0.1]), k=0.05)
+        d = np.minimum(d, box(p, (foot[0] - 0.09, 0.0, side - 0.09), (foot[0] + 0.12, 0.09, side + 0.09), 0.04))
+    ear = np.sqrt(((x - 0.5 + 0.25 * (y - 1.0)) / 0.2) ** 2 + ((y - 0.98) / 0.29) ** 2) - 1
+    d = join(d, np.maximum(ear * 0.2, np.abs(z - 0.22 - 0.25 * np.clip(0.55 - x, 0, 0.3)) - 0.025), k=0.02)
+    return join(d, tube(p, [[-0.6, 0.95, 0], [-0.7, 0.7, 0.03], [-0.68, 0.45, 0.04]], [0.035, 0.022, 0.03]), k=0.02)
+
+
+def elephant():
+    if "elephant" not in _kept:
+        near, far = shape(elephant_place, (-0.85, -0.05, -0.45), (1.3, 1.45, 0.45), 0.03, 1900, lambda v, n: np.tile(SILVER, (len(v), 1)), thin_to=(600,))
+        _kept["elephant"] = mesh(near[0], near[3])
+        _kept["elephant"].metadata["far"] = mesh(far[0], far[3])
+    return _kept["elephant"]
 
 
 class Scene(Pile):
     """A stretch of the frieze: x along it, y up from its ground line, z out of the wall. `person` stands on the ground."""
     WIDE = 10.2
 
-    def put(self, m, kind, x, y=0.0, scale=1.0, turn=0.0, z=0.0, flat=0.42, lean=0.0, flip=False):
+    def put(self, m, kind, x, y=0.0, scale=1.0, turn=0.0, z=0.0, flat=0.42, lean=0.0, flip=False, low=None):
+        """`low` is where its back lies, for what belongs to another thing."""
         a, b = np.radians(turn), np.radians(lean)
-        v = np.asarray(m.vertices, float) * scale
-        v = v @ np.array([[np.cos(a), 0, -np.sin(a)], [0, 1, 0], [np.sin(a), 0, np.cos(a)]])
-        v = v @ np.array([[np.cos(b), np.sin(b), 0], [-np.sin(b), np.cos(b), 0], [0, 0, 1]])
-        f = np.asarray(m.faces)
-        if flip:
-            v, f = v * [-1, 1, 1], f[:, ::-1]
-        v = v * [1, 1, flat]
-        v[:, 2] += z - v[:, 2].min() - 0.03
-        return self.add(mesh(v + [x, y, 0], f), kind)
+        turned = np.array([[np.cos(a), 0, -np.sin(a)], [0, 1, 0], [np.sin(a), 0, np.cos(a)]]) @ np.array([[np.cos(b), np.sin(b), 0], [-np.sin(b), np.cos(b), 0], [0, 0, 1]])
+        made = []
+        for one in (m, m.metadata.get("far")):
+            if one is None:
+                continue
+            v, f = np.asarray(one.vertices, float) * scale @ turned, np.asarray(one.faces)
+            if flip:
+                v, f = v * [-1, 1, 1], f[:, ::-1]
+            v = v * [1, 1, flat]
+            v[:, 2] += z - (v[:, 2].min() if low is None else low * scale * flat) - 0.03
+            made.append(mesh(v + [x, y, 0], f))
+        if len(made) > 1:
+            made[0].metadata["far"] = made[1]
+        return self.add(made[0], kind)
 
-    def people(self, *rows, scale=0.95, faces=1500):
+    def people(self, *rows, scale=0.95, faces=1700):
         for name, x, turn, *more in rows:
-            self.put(person(name, faces), SILVER, x, 0.1, scale, turn, **(more[0] if more else {}))
+            self.put(person(name, max(faces, 2600) if name in ("d88_emperor", "d88_justinian") and faces == 1700 else faces), SILVER, x, 0.1, scale, turn, **(more[0] if more else {}))
         return self
 
     def eagle(self, x, y, scale=0.62, lean=0.0, back=False):
-        part = _eagle_part("flying")
-        return self.put(part, GOLD, x, y - 0.08, scale * 1.28, 0, 0.02, 0.6, lean, back)
+        """It keeps below the cornice, which begins at 2.4."""
+        part, scale = _eagle_part("flying"), scale * 0.78
+        b = np.radians(lean)
+        top = (np.asarray(part.vertices) @ [np.sin(b), np.cos(b), 0]).max() * scale
+        return self.put(part, GOLD, x, min(y, 2.3 - top), scale, 0, 0.02, 0.6, lean, back)
 
     def ground(self, heights=None, kind=STONE, deep=0.3):
         x = np.linspace(-self.WIDE / 2, self.WIDE / 2, 81)
@@ -672,7 +579,7 @@ class Scene(Pile):
         dice = np.random.default_rng(seed)
         x = np.linspace(-self.WIDE / 2, self.WIDE / 2, count)
         h = height(x) + dice.uniform(-0.05, 0.05, count) * rough_
-        rows = [np.stack([x, h * t + 0.02 * np.sin(x * 9 + t * 11) * rough_, deep * (1 - t) ** 0.6 + 0.02 * np.cos(x * 7 + t * 23) * rough_], 1) for t in np.linspace(0, 1, 7)]
+        rows = [np.stack([x, h * t + 0.02 * np.sin(x * 9 + t * 11) * rough_, 0.05 + deep * (1 - t) ** 0.6 + 0.02 * np.cos(x * 7 + t * 23) * min(rough_, 1.5)], 1) for t in np.linspace(0, 1, 7)]
         g = grid(np.stack(rows))
         if g.face_normals[:, 2].mean() < 0:
             g = mesh(g.vertices, g.faces[:, ::-1])
@@ -681,13 +588,12 @@ class Scene(Pile):
 
     def waves(self, low=0.05, rows=4, first=-5.1, last=5.1, kind=SILVER, step=0.13, z=0.05):
         """Lines of water with curled heads, one above another."""
-        x = np.linspace(first, last, int((last - first) * 8))
+        long_ = 0.74
+        u = np.linspace(first, last, int((last - first) / long_ * 9) + 1)
         for i in range(rows):
-            t = (x * 1.35 + i * 0.5) % 1
-            y = low + i * step + 0.09 * t ** 2.2 + 0.03
-            line = bar(np.stack([x, y, np.full(len(x), z + 0.03 * (rows - i))], 1), 0.026, 4)
-            line.metadata["fine"] = True
-            self.add(line, kind)
+            a = 2 * np.pi * (u / long_ + i * 0.37)
+            x = np.clip(u - 0.085 * np.sin(a + 0.5), first, last)
+            self.add(bar(np.stack([x, low + i * step + 0.05 + 0.045 * np.cos(a), np.full(len(x), z + 0.03 * (rows - i))], 1), 0.024 + 0.008 * np.cos(a), 4), kind)
         return self
 
     def tower(self, x, wide, high, kind=STONE, z=0.12, roof=None, y=0.1):
@@ -760,7 +666,10 @@ class Scene(Pile):
         for i in range(count):
             a = np.radians(first + (last - first) * i / max(1, count - 1))
             w = np.array([np.sin(a), np.cos(a), 0])
-            self.add(bar([w * near + [x, y, 0.02], w * (near + long_ * (1 if i % 2 else 0.6)) + [x, y, 0.02]], [0.016, 0.004], 5), GOLD, 1.0)
+            end = near + long_ * (1 if i % 2 else 0.6)
+            end = min(end, (2.32 - y) / w[1] if w[1] > 0.01 else (0.14 - y) / w[1] if w[1] < -0.01 else end) # Between the ground and the cornice.
+            if end > near + 0.05:
+                self.add(bar([w * near + [x, y, 0.02], w * end + [x, y, 0.02]], [0.016, 0.004], 5), GOLD, 1.0)
         return self
 
     def spears(self, x0, x1, count, high=1.75, lean=0.06):
@@ -772,9 +681,7 @@ class Scene(Pile):
 
 def _eagle_part(name):
     if name not in _kept:
-        scene = trimesh.load(ROOT / "art/models/finale_rock/d88_eagle.glb")
-        m = scene.geometry[name]
-        _kept[name] = trimesh.Trimesh(m.vertices, m.faces, process=True)
+        _kept[name] = thinned(trimesh.load(ROOT / "art/models/finale_rock/d88_eagle.glb").geometry[name], 4500, 1400)
     return _kept[name]
 
 
@@ -811,17 +718,27 @@ def scenes():
         a = np.linspace(-np.pi / 2, np.pi / 2, 15)
         s.add(bar(np.stack([x + np.sin(a) * 0.42, 1.55 + np.cos(a) * 0.42, np.full(15, 0.06)], 1), 0.028, 6), GOLD)
         s.add(bar([[x + 0.49, 0.1, 0.06], [x + 0.49, 1.55, 0.06]], 0.032, 7), STONE)
-        s.people((E if i % 2 else N, x, 0), scale=0.76 if i % 2 else 0.86, faces=1100)
+        s.people((E if i % 2 else N, x, 0), scale=0.76 if i % 2 else 0.86, faces=2100 if i % 2 else 1300)
     s.people(("d88_fallen", 3.3, 90), (K, 4.4, -80)).eagle(3.5, 1.5, 0.55, -8)
     # Hannibal's elephants pass the Alps.
     s = new().hills(lambda x: 1.35 * np.abs(((x * 0.42 + 0.3) % 1) - 0.5) * 2 + 0.35, 11, deep=0.2, rough_=2).ground(lambda x: 0.12 + 0.12 * np.sin(x * 0.8))
-    for x, k in ((-3.8, 4.0), (-1.7, 4.4), (0.7, 3.7)):
-        s.put(person("hospital_children/elephant.glb", 2200), SILVER, x, 0.14, k * 0.85, 90)
-        s.put(person(S, 900), SILVER, x - 0.05, 0.1 + k * 0.27, 0.42, 60)
+    q, t = np.radians(np.linspace(-22, 80, 9)), np.linspace(-0.36, 0.2, 7)
+    hang = lambda t, q: np.stack(np.broadcast_arrays(t, 0.81 + np.sin(q) * 0.41, np.cos(q) * 0.35), -1)
+    cloth = grid(hang(t[None], q[:, None]))
+    if cloth.face_normals[:, 2].mean() < 0:
+        cloth = mesh(cloth.vertices, cloth.faces[:, ::-1])
+    hem = trimesh.util.concatenate([bar(hang(t, q[0]), 0.018, 5), bar(hang(t[0], q), 0.014, 5), bar(hang(t[-1], q), 0.014, 5)])
+    tusk = bar([[0.78, 0.9, 0.15], [0.94, 0.74, 0.2], [1.12, 0.74, 0.21], [1.24, 0.84, 0.2]], [0.034, 0.03, 0.02, 0.004], 6)
+    for x, k in ((-3.9, 1.0), (-1.75, 1.1), (0.55, 0.92)):
+        low = np.asarray(elephant().vertices)[:, 2].min()
+        for part, kind in ((elephant(), SILVER), (cloth, LAPIS), (hem, GOLD), (tusk, GOLD)):
+            s.put(part, kind, x, 0.14, k, 0, 0.12, 0.6, low=low)
+        s.put(person(S, 900), SILVER, x - 0.1 * k, 0.14 + 1.08 * k, 0.44 * k, 60, 0.18)
+        s.add(block((x - 0.36 * k, 0.14 + 1.1 * k, 0.1), (x + 0.2 * k, 0.14 + 1.4 * k, 0.36)), STONE).add(block((x - 0.4 * k, 0.14 + 1.36 * k, 0.09), (x + 0.24 * k, 0.14 + 1.42 * k, 0.375)), GOLD)
     s.people((S, -2.75, 70), (S, -0.55, 70), (F, 2.7, -80), (S, 3.7, -60), (S, 4.4, -60)).eagle(3.0, 1.85, 0.62, -14)
     # Caesar at the Rubicon.
     s = new().ground().waves(0.05, 5, -0.6, 1.5).spears(-4.8, -2.6, 9).people((S, -4.5, 70), (S, -3.8, 75), (S, -3.1, 70))
-    s.put(person("horse_statue_01/horse_statue_01.gltf", 2200), SILVER, -1.5, 0.1, 6.2, 90).people((C, 2.3, 200), (S, 3.3, 80), (S, 4.1, 80)).eagle(0.9, 1.5, 0.85, 14)
+    s.put(person("horse_statue_01/horse_statue_01.gltf", 2600), SILVER, -1.2, 0.1, 8.6, 180).people((C, 2.3, 200), (S, 3.3, 80), (S, 4.1, 80)).eagle(0.7, 1.5, 0.72, 8)
     # The Nile, and Cleopatra.
     s = new().ground().waves(0.05, 3, -5.1, -1.6)
     for x, w in ((-3.6, 1.5), (-2.3, 1.0)):
@@ -851,13 +768,13 @@ def scenes():
     q = np.linspace(0, np.pi, 21)
     s.add(bar(np.stack([4.3 + np.cos(q) * 0.5, 1.2 + np.sin(q) * 0.5, np.full(21, 0.08)], 1), 0.05, 7), STONE).tower(3.7, 0.22, 1.2).tower(4.9, 0.22, 1.2).eagle(2.0, 1.75, 0.55, 6)
     # Constantine turns it against the course of heaven.
-    new().waves(0.03, 5).ship(2.9, 0.34, 0.9, -1).ship(-0.2, 0.4, 1.05, -1, SILVER).ship(-3.4, 0.32, 0.75, -1).eagle(0.9, 1.6, 0.82, 6, True)
+    new().waves(0.03, 5).ship(2.9, 0.34, 0.9, -1).ship(-0.2, 0.4, 1.05, -1, SILVER).ship(-3.4, 0.32, 0.75, -1).eagle(1.35, 1.6, 0.66, 6, True)
     # Justinian's people: the church with its dome, the laws, and Belisarius with the arms.
     s = new().ground()
     s.add(spin([(0.95, 0), (0.93, 0.2), (0.82, 0.45), (0.6, 0.66), (0.3, 0.78), (0.0, 0.82)], 28, middle=(0, 1.25, -0.55)), GOLD).tower(0.0, 2.3, 1.12, STONE, 0.14).tower(-1.4, 0.4, 0.85, STONE, 0.2, GOLD).tower(1.4, 0.4, 0.85, STONE, 0.2, GOLD)
     s.people((L, -2.3, 40), ("d88_justinian", -3.5, 25), (L, -4.6, 50), (S, 2.4, -60), (K, 3.3, -80), (S, 4.3, -60)).eagle(3.4, 1.78, 0.5, 0)
     # It alights on his hand, among lights.
-    s = new().ground().rays(2.6, 1.35, 0, 360, 41, 1.0, 0.7).eagle(2.5, 1.12, 1.0, 5).people((K, -0.6, 85), (K, -1.7, 85), ("d88_lady", -2.7, 80), (L, -3.6, 80), ("standing_robed", -4.5, 80), (K, 4.3, -80))
+    s = new().ground().rays(2.6, 1.35, 0, 360, 41, 1.0, 0.7).eagle(2.4, 1.3, 0.9, 5).people((K, -0.6, 85), (K, -1.7, 85), ("d88_lady", -2.7, 80), (L, -3.6, 80), ("standing_robed", -4.5, 80), (K, 4.3, -80))
     dice = np.random.default_rng(5)
     for _ in range(26):
         x, y = dice.uniform(-4.9, 0.8), dice.uniform(1.7, 2.3)
@@ -880,8 +797,8 @@ def frieze():
         # A gilded post between one stretch and the next.
         for x in (-5.24,) + ((5.24,) if i == 14 else ()):
             s.add(block((x - 0.09, 0, -0.02), (x + 0.09, 2.4, 0.2)), GOLD).add(bar([[x, 0, 0.2], [x, 2.4, 0.2]], 0.06, 8), SILVER)
-        for name, most in (("part", 15000), ("far", 5000)):
-            v, n, c, f = bend(*s.thinner(most).done(), i)
+        for name, most in (("part", 0), ("far", 6000)):
+            v, n, c, f = bend(*(s if name == "part" else s.thinner(most)).done(), i)
             parts.append((f"{name}_{i}", v, n, c, f))
             count += len(f)
     size = write("d88_frieze", parts)
@@ -890,12 +807,12 @@ def frieze():
 
 # What grows and what lies there ------------------------------------------------
 
-def blade(root, way, long_, wide, bend, twist=0.0, steps=9):
+def blade(root, way, long_, wide, bend, twist=0.0, steps=13):
     t = np.linspace(0, 1, steps)
     out = np.array([np.cos(way), 0, np.sin(way)])
     side = np.array([-np.sin(way + twist), 0, np.cos(way + twist)])
     middle = np.array(root, float) + np.outer(t ** 2.2 * bend, out) + np.outer(long_ * (t - 0.12 * bend * t ** 3), [0, 1, 0])
-    half = wide * np.sin(np.pi * np.clip(0.18 + 0.82 * t, 0, 1)) ** 0.7
+    half = wide * np.sin(np.pi * np.clip(0.18 + 0.82 * t, 0, 1)) ** 0.7 + 0.0006
     rows = np.stack([middle - half[:, None] * side, middle + out * 0.012 * np.sin(np.pi * t)[:, None], middle + half[:, None] * side], 1)
     return double(grid(rows))
 
@@ -928,13 +845,14 @@ def reeds():
     for name, seed in (("reeds_a", 1), ("reeds_b", 2)):
         dice, p = np.random.default_rng(seed), Pile()
         for i in range(17):
-            root = [dice.normal(0, 0.2), -0.12, dice.normal(0, 0.13)]
+            root = [dice.normal(0, 0.2), -0.005, dice.normal(0, 0.13)] # They end on the water, as their copies do.
             p.add(blade(root, dice.uniform(0, 6.3), dice.uniform(0.7, 1.75), 0.018, dice.uniform(0.1, 0.55), dice.uniform(-0.5, 0.5)), SILVER if i % 3 else GOLD, 0.95)
         for i in range(4):
             x, z, h, b = dice.normal(0, 0.15), dice.normal(0, 0.1), dice.uniform(1.3, 1.9), dice.uniform(-0.12, 0.12)
             t = np.linspace(0, 1, 7)
-            p.add(bar(np.stack([x + b * t ** 2, h * t - 0.1, np.full(7, z)], 1), 0.007, 5), SILVER, 0.95)
-            p.add(bar([[x + b, h - 0.12, z], [x + b, h - 0.1, z], [x + b, h + 0.1, z], [x + b, h + 0.12, z]], [0.004, 0.024, 0.024, 0.004], 9), GOLD, 1.0)
+            p.add(bar(np.stack([x + b * t ** 2, -0.005 + (h - 0.09) * t, np.full(7, z)], 1), 0.007, 5), SILVER, 0.95)
+            q = np.linspace(0, np.pi, 11)
+            p.add(bar(np.stack([np.full(11, x + b), h - 0.12 * np.cos(q), np.full(11, z)], 1), 0.024 * np.sin(q) ** 0.45 + 0.003, 9), GOLD, 1.0)
             p.add(bar([[x + b, h + 0.1, z], [x + b, h + 0.26, z]], [0.005, 0.001], 5), GOLD, 1.0)
         parts.append((name, *p.done()))
     for name, seed in (("lily_a", 3), ("lily_b", 4)):
@@ -950,11 +868,29 @@ def reeds():
             p.add(pad([x, 0, z], dice.uniform(0.17, 0.27), dice.uniform(0, 6.3)), STONE if i % 3 else SILVER, 1.0)
         for i, size in enumerate((0.3, 0.2)):
             x, z = spots[i * 2]
-            p.add(flower([x + 0.04, 0.03, z], size, 1.0 - 0.35 * i), SILVER)
+            p.add(flower([x + 0.04, 0.03, z], size, 1.0 - 0.35 * i), LAPIS, 1.0)
             p.add(ball([x + 0.04, 0.05, z], [size * 0.28, size * 0.3, size * 0.28], 2), GOLD, 1.0)
         parts.append((name, *p.done()))
     write("d88_reeds", parts)
     print("reeds", [len(q[4]) for q in parts])
+
+
+def people():
+    """The statues as the pond shows them, with fewer triangles."""
+    parts = []
+    for name, faces in (("emperor", 3000), ("lawgiver", 3000), ("soldier", 3500), ("lady", 3000), ("justinian", 5000), ("romeo", 3500)):
+        m = trimesh.load(ROOT / f"art/models/finale_figures/d88_{name}.glb", process=False).to_mesh()
+        c = np.asarray(m.visual.vertex_attributes["color"]) / 255.0
+        _, first, same = np.unique(np.round(np.asarray(m.vertices), 5), axis=0, return_index=True, return_inverse=True)
+        n = np.zeros((len(first), 3))
+        np.add.at(n, same.ravel(), np.asarray(m.vertex_normals))
+        n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
+        joined = np.hstack([np.asarray(m.vertices)[first], n, c[first]])
+        v, f = fewer(joined[:, :3], same.ravel()[np.asarray(m.faces)], faces)
+        at_ = cKDTree(joined[:, :3]).query(v)[1]
+        parts.append((name, v, n[at_], c[first][at_], f))
+    write("d88_people", parts)
+    print("people", [len(q[4]) for q in parts])
 
 
 def stand(high, top, pile):
@@ -983,6 +919,8 @@ def things():
     stand(0.78, 0.1, p)
     a = np.linspace(-np.pi * 0.95, -np.pi * 0.05, 30)
     p.add(bar(np.stack([np.cos(a) * 0.52, 1.36 + np.sin(a) * 0.52, np.zeros(30)], 1), 0.016, 8), GOLD)
+    for q in (0, -1):
+        p.add(ball([np.cos(a[q]) * 0.52, 1.36 + np.sin(a[q]) * 0.52, 0], 0.027, 2), GOLD, 1.0)
     b = np.linspace(0, 2 * np.pi, 80, endpoint=False)
     level_ = lambda r, y: np.stack([np.cos(b) * r, np.full(80, y), np.sin(b) * r], 1)
     p.add(bar(level_(0.52, 1.36), 0.012, 8, True), SILVER).add(bar(level_(0.56, 1.36), 0.008, 6, True), GOLD)
@@ -1039,6 +977,6 @@ def things():
 
 
 if __name__ == "__main__":
-    asked = sys.argv[1:] or ["hall", "bay", "throne", "kneel", "island", "rings", "eagle", "frieze", "reeds", "things"]
+    asked = sys.argv[1:] or ["hall", "bay", "throne", "kneel", "island", "rings", "eagle", "frieze", "reeds", "people", "things"]
     for name in asked:
         globals()[name]()

@@ -24,6 +24,7 @@ float luck(vec2 p) {
 void fragment() {
 	vec2 p = vec2(UV.x * 2.0 - 1.0, 1.0 - UV.y * 2.0) * size;
 	float r = length(p);
+	if (r > 12.2) discard; // Past the longest ray.
 	float a = atan(p.x, p.y);
 	float slot = fract(a / TURN + 1.0) * 12.0;
 	float number = mod(floor(slot + 0.5), 12.0);

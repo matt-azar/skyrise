@@ -8,9 +8,16 @@ const WATER := preload("res://game/props/finale/purgatorio/p85_water.gdshader")
 const FAR_TREE := preload("res://game/props/finale/purgatorio/p85_far_tree.gdshader")
 const SPREAD := {"apple": "apple", "orange": "orange", "pomegranate": "pomegranate", "fig": "fig", "old": "apple"} ## The fruit of each kind.
 const FAR := 8.5 ## Where plainer leaves take over.
+const FAR_LOW := 5.0 ## The same on Low.
+const DANTE_FAR := 17.0
+const DANTE_FAR_LOW := 8.0
 const PATCH := 7.0 ## Grass is drawn by the patch.
 const GRASS_NEAR := 6.5
 const GRASS_ENDS := 26.0
+const GRASS_NEAR_LOW := 3.0
+const FLOWERS_END := GRASS_ENDS * 0.6
+const FLOWERS_END_LOW := 11.0
+const FRUIT_ENDS_LOW := 30.0 ## Smaller than a dot from there.
 const PETALS: Array[Color] = [Color("#f4ecd8"), Color("#8a6fc0"), Color("#d8442c"), Color("#f0c23a")]
 const TRUNKS := {"apple": 0.2, "orange": 0.16, "pomegranate": 0.17, "fig": 0.18, "old": 0.52, "dante": 0.33}
 
@@ -22,6 +29,13 @@ var forese: MeshInstance3D
 var basins: Array[ShaderMaterial] = [] ## The water in each.
 
 var _data: Dictionary
+var _ranges: Array[Array] = [] # What is drawn, from where and to where on High, and the same on Low.
+var _crowds: Array[MultiMeshInstance3D] = [] # Of which Low draws a part.
+var _far_trees: Array[MultiMeshInstance3D] = []
+var _tufts: Array[MultiMesh] = [] # The plain grass farther off.
+var _plainer: Array[GeometryInstance3D] = [] # Whose own plainer meshes come sooner on Low.
+var _blades: ShaderMaterial
+var _petals: ShaderMaterial
 
 
 static func of(node: Node) -> P85Orchard:
@@ -48,7 +62,45 @@ func _ready() -> void:
 	_pour()
 	await FloorManager.breathe(self)
 	_stand_people()
+	for model: String in ["p85_cliff", "p85_far"]:
+		_plainer.append_array(_pieces_of(model))
 	FloorManager.when_complete(_sun_on_others)
+	Settings.graphics_changed.connect(_by_graphics)
+	_by_graphics()
+
+
+## Low has fewer triangles: plain leaves and grass begin nearer, and a far tree is plainer.
+func _by_graphics() -> void:
+	var low := P85.is_low()
+	for one: Array in _ranges:
+		var node: GeometryInstance3D = one[0]
+		node.visibility_range_begin = one[3] if low else one[1]
+		node.visibility_range_end = one[4] if low else one[2]
+	for crowd: MultiMeshInstance3D in _crowds:
+		crowd.multimesh.visible_instance_count = crowd.multimesh.instance_count * 7 / 10 if low else -1
+	for crowd: MultiMeshInstance3D in _far_trees:
+		crowd.lod_bias = 0.35 if low else 128.0
+	for tufts: MultiMesh in _tufts:
+		tufts.visible_instance_count = tufts.instance_count * (7 if low else 4) / 10
+	for one: GeometryInstance3D in _plainer:
+		one.lod_bias = 0.45 if low else 1.0
+	_blades.set_shader_parameter(&"ends", (GRASS_NEAR_LOW if low else GRASS_NEAR) + PATCH * 0.7)
+	_petals.set_shader_parameter(&"ends", FLOWERS_END_LOW if low else FLOWERS_END)
+
+
+## The meshes of the land that have the material of `model`.
+func _pieces_of(model: String) -> Array[GeometryInstance3D]:
+	var made := FinaleGround.of(self).material_of(model)
+	var result: Array[GeometryInstance3D] = []
+	for node: Node in FinaleGround.of(self).find_children("*", "MeshInstance3D", true, false):
+		var piece := node as MeshInstance3D
+		if piece.material_override == made or piece.mesh != null and piece.get_active_material(0) == made:
+			result.append(piece)
+	return result
+
+
+func _ranged(node: GeometryInstance3D, from: float, to: float, from_low: float, to_low: float) -> void:
+	_ranges.append([node, from, to, from_low, to_low])
 
 
 func _exit_tree() -> void:
@@ -97,11 +149,11 @@ func _grow_trees() -> void:
 			clouds[kind + "_fruit"] = P85.cloud(kind + "_fruit", P85.mesh("fruit", fruits))
 			clouds[kind + "_fruit_far"] = P85.cloud(kind + "_fruit", P85.mesh("fruit", fruits + "_far"), 0.7)
 		var at := P85.turned(Vector3(tree[1], tree[2], tree[3]), tree[4], tree[5])
-		P85.shown(P85.mesh(kind, "bark"), woods[kind], self, at)
-		P85.strew(clouds[kind], leaves[kind], self, at, 0.0, FAR)
-		P85.strew(clouds[kind + "_far"], leaves[kind + "_far"], self, at, FAR)
+		_plainer.append(P85.shown(P85.mesh(kind, "bark"), woods[kind], self, at))
+		_ranged(P85.strew(clouds[kind], leaves[kind], self, at), 0.0, FAR, 0.0, FAR_LOW)
+		_ranged(P85.strew(clouds[kind + "_far"], leaves[kind + "_far"], self, at), FAR, 0.0, FAR_LOW, 0.0)
 		P85.strew(clouds[kind + "_fruit"], fruit[kind], self, at, 0.0, 7.0)
-		P85.strew(clouds[kind + "_fruit_far"], fruit[kind + "_far"], self, at, 7.0)
+		_ranged(P85.strew(clouds[kind + "_fruit_far"], fruit[kind + "_far"], self, at), 7.0, 0.0, 7.0, FRUIT_ENDS_LOW)
 		_post(at.origin, TRUNKS[kind], 2.2)
 		if kind == "old":
 			P85.carved("hollow", P85.marble(self, Color.WHITE, 0.85, {"wood": Color("#6d5a44"), "weather": 0.0}), self, at)
@@ -109,50 +161,40 @@ func _grow_trees() -> void:
 
 func _grow_dante() -> void:
 	var at := Transform3D(Basis.IDENTITY, P85.place(_data.tree))
-	P85.shown(P85.mesh("dante", "bark"), P85.bark(self, true, {"bright": 1.15, "gray": 0.35, "tint": Color("#e0c6a4"), "wet_below": 0.55, "mossy": 0.5}), self, at)
+	_plainer.append(P85.shown(P85.mesh("dante", "bark"), P85.bark(self, true, {"bright": 1.15, "gray": 0.35, "tint": Color("#e0c6a4"), "wet_below": 0.55, "mossy": 0.5}), self, at))
 	leaves["dante"] = P85.leaf(self, {"glow": 1.25, "larger": 1.12})
 	fruit["dante"] = P85.fruit(self, "dante")
-	P85.strew(P85.cloud("dante_leaves", P85.mesh("spray", "near"), 0.8), leaves["dante"], self, at, 0.0, 17.0)
+	_ranged(P85.strew(P85.cloud("dante_leaves", P85.mesh("spray", "near"), 0.8), leaves["dante"], self, at), 0.0, DANTE_FAR, 0.0, DANTE_FAR_LOW)
 	leaves["dante_far"] = P85.leaf(self, {"glow": 1.25, "larger": 1.35, "sway": 0.0})
-	P85.strew(P85.cloud("dante_leaves", P85.mesh("spray", "far"), 0.6), leaves["dante_far"], self, at, 17.0)
-	P85.strew(P85.cloud("dante_fruit", P85.mesh("fruit", "apple")), fruit["dante"], self, at, 0.0, 7.5)
-	P85.strew(P85.cloud("dante_fruit", P85.mesh("fruit", "apple_far")), fruit["dante"], self, at, 7.5)
+	_ranged(P85.strew(P85.cloud("dante_leaves", P85.mesh("spray", "far"), 0.6), leaves["dante_far"], self, at), DANTE_FAR, 0.0, DANTE_FAR_LOW, 0.0)
+	_ranged(P85.strew(P85.cloud("dante_fruit", P85.mesh("fruit", "apple")), fruit["dante"], self, at), 0.0, 7.5, 0.0, 4.5)
+	_ranged(P85.strew(P85.cloud("dante_fruit", P85.mesh("fruit", "apple_far")), fruit["dante"], self, at), 7.5, 0.0, 4.5, FRUIT_ENDS_LOW)
 	_post(at.origin, TRUNKS["dante"], 8.0)
 	leaves["herbs"] = P85.leaf(self, {"sway": 0.5})
-	P85.strew(P85.cloud("herbs_leaves", P85.mesh("spray", "far")), leaves["herbs"], self)
+	_crowds = P85.strew_in_parts((load(P85.CLOUDS % "herbs_leaves") as P85Cloud).buffer, 14.0, P85.mesh("spray", "far"), leaves["herbs"], self)
 	var woods := P85.material(FAR_TREE, self)
 	for value: StringName in [&"low", &"band", &"band_bright"]:
 		woods.set_shader_parameter(value, PurgatorioHeavens.of(self).values[String(value)])
 	for kind: String in ["pine", "cypress"]:
-		_plant_far(kind, woods)
-
-
-## In three parts, so that those behind the player aren't drawn.
-func _plant_far(kind: String, woods: ShaderMaterial) -> void:
-	var from := (load(P85.CLOUDS % (kind + "_places")) as P85Cloud).buffer
-	var parts: Array[PackedFloat32Array] = [PackedFloat32Array(), PackedFloat32Array(), PackedFloat32Array()]
-	for i: int in range(0, from.size(), 16):
-		var z := from[i + 11]
-		parts[0 if z < -30.0 else (2 if z > 30.0 else 1)].append_array(from.slice(i, i + 16))
-	for part_: PackedFloat32Array in parts:
-		P85.strew(P85.many(part_, P85.mesh("spray", kind)), woods, self)
+		_far_trees.append_array(P85.strew_in_parts((load(P85.CLOUDS % (kind + "_places")) as P85Cloud).buffer, 60.0, P85.mesh("spray", kind), woods, self))
 
 
 func _grow_grass() -> void:
-	var blades := P85.material(GRASS, self, {"ends": GRASS_NEAR + PATCH * 0.7})
+	_blades = P85.material(GRASS, self, {"ends": GRASS_NEAR + PATCH * 0.7})
 	var tall := P85.material(GRASS, self, {"ends": GRASS_ENDS})
-	var petals := P85.material(GRASS, self, {"flowers": true, "petals": PETALS, "ends": GRASS_ENDS * 0.6})
+	_petals = P85.material(GRASS, self, {"flowers": true, "petals": PETALS, "ends": FLOWERS_END})
 	var near := P85.mesh("grass", "near")
 	var far := P85.mesh("grass", "far")
 	var patches := _by_patch((load(P85.CLOUDS % "grass_places") as P85Cloud).buffer)
 	for spot: Vector2i in patches:
 		var middle := Vector3(spot.x + 0.5, 0, spot.y + 0.5) * PATCH
-		P85.strew(P85.many(_moved(patches[spot], middle), near), blades, self, Transform3D(Basis.IDENTITY, middle), 0.0, GRASS_NEAR + PATCH * 0.5)
-		P85.strew(P85.many(_moved(patches[spot].slice(0, patches[spot].size() / 40 * 16), middle), far), tall, self, Transform3D(Basis.IDENTITY, middle), GRASS_NEAR + PATCH * 0.5, GRASS_ENDS)
+		_ranged(P85.strew(P85.many(_moved(patches[spot], middle), near), _blades, self, Transform3D(Basis.IDENTITY, middle)), 0.0, GRASS_NEAR + PATCH * 0.5, 0.0, GRASS_NEAR_LOW + PATCH * 0.5)
+		_tufts.append(P85.many(_moved(patches[spot], middle), far))
+		_ranged(P85.strew(_tufts[-1], tall, self, Transform3D(Basis.IDENTITY, middle)), GRASS_NEAR + PATCH * 0.5, GRASS_ENDS, 0.0, GRASS_ENDS) # On Low among the finer tufts too, which sink away sooner.
 	patches = _by_patch((load(P85.CLOUDS % "flower_places") as P85Cloud).buffer)
 	for spot: Vector2i in patches:
 		var middle := Vector3(spot.x + 0.5, 0, spot.y + 0.5) * PATCH
-		P85.strew(P85.many(_moved(patches[spot], middle), P85.mesh("grass", "flower")), petals, self, Transform3D(Basis.IDENTITY, middle), 0.0, GRASS_ENDS * 0.6)
+		_ranged(P85.strew(P85.many(_moved(patches[spot], middle), P85.mesh("grass", "flower")), _petals, self, Transform3D(Basis.IDENTITY, middle)), 0.0, FLOWERS_END, 0.0, FLOWERS_END_LOW)
 
 
 func _by_patch(from: PackedFloat32Array) -> Dictionary[Vector2i, PackedFloat32Array]:
@@ -166,6 +208,7 @@ func _by_patch(from: PackedFloat32Array) -> Dictionary[Vector2i, PackedFloat32Ar
 
 
 func _moved(buffer: PackedFloat32Array, middle: Vector3) -> PackedFloat32Array:
+	buffer = buffer.duplicate() # Or the patch itself would be moved, and again at the next call.
 	for i: int in range(0, buffer.size(), 16):
 		buffer[i + 3] -= middle.x
 		buffer[i + 11] -= middle.z

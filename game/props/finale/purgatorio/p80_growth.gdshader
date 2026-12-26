@@ -2,6 +2,7 @@ shader_type spatial;
 // Reeds, grass and flowers. The points' alpha is 1 at the root, and their green is 0 on petals.
 render_mode cull_disabled;
 #include "res://game/finale/finale_light.gdshaderinc"
+#include "res://game/finale/finale_detail.gdshaderinc"
 
 uniform vec3 root : source_color = vec3(0.16, 0.2, 0.09);
 uniform vec3 tip : source_color = vec3(0.55, 0.58, 0.3);
@@ -10,6 +11,10 @@ uniform vec2 seen = vec2(0.8, 0.9);
 uniform float sway = 0.12;
 uniform float glow = 0.35; // Light that comes through the leaves.
 uniform vec3 wind = vec3(-0.8, 0.0, 0.4);
+uniform float thins = 0.0; // On Low, how far off the last of the tufts sinks into the ground. 0 keeps them all.
+
+const float THINS_FROM = 6.0; // Meters. Here the first begins,
+const float THINS_OVER = 3.0; // and takes this long.
 
 varying vec3 at;
 varying float each;
@@ -23,8 +28,19 @@ void vertex() {
 	float push = (0.35 + gust * 0.8 + 0.35 * sin(TIME * (1.7 + each) + each * 30.0 + at.x * 1.3) + 0.12 * sin(TIME * 5.3 + at.z * 6.0));
 	vec3 moved = normalize(wind) * push * sway * far;
 	moved.y -= length(moved) * 0.35;
-	VERTEX = (inverse(MODEL_MATRIX) * vec4(at + moved, 1.0)).xyz;
-	at += moved;
+	if (finale_detail < 0.25) {
+		// One tuft after another shrinks away with the distance.
+		float stays = thins > 0.0 ? clamp((mix(THINS_FROM, thins - THINS_OVER, each) + THINS_OVER - distance(CAMERA_POSITION_WORLD, place)) / THINS_OVER, 0.0, 1.0) : 1.0;
+		at = mix(place, at + moved, stays);
+		// What inverse(MODEL_MATRIX) gives for something turned and scaled, without working it out for every point.
+		vec3 from = at - place;
+		VERTEX = vec3(dot(MODEL_MATRIX[0].xyz, from) / dot(MODEL_MATRIX[0].xyz, MODEL_MATRIX[0].xyz),
+				dot(MODEL_MATRIX[1].xyz, from) / dot(MODEL_MATRIX[1].xyz, MODEL_MATRIX[1].xyz),
+				dot(MODEL_MATRIX[2].xyz, from) / dot(MODEL_MATRIX[2].xyz, MODEL_MATRIX[2].xyz));
+	} else {
+		VERTEX = (inverse(MODEL_MATRIX) * vec4(at + moved, 1.0)).xyz;
+		at += moved;
+	}
 }
 
 void fragment() {
