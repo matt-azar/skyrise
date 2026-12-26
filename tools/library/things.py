@@ -15,6 +15,7 @@ IRON = "#1f2226 r0.4 m0.4"
 
 def write(file, nodes, reach=.1, strength=.55):
     for things in nodes.values():
+        outward(things)
         shade(things, reach, strength)
     export(OUT + file + ".glb", nodes)
 
@@ -328,9 +329,9 @@ def rag_bin():
     write("rag_bin", {"Bin": [*made, *heap]})
 
 
-def kettle():
+def kettle(skin="#3f6b5c r0.22", file="kettle"):
     """A green enamel kettle on the stove, its spout to +X. 0.2 high to the knob."""
-    skin, black = "#3f6b5c r0.22", "#1c1d1f r0.35"
+    black = "#1c1d1f r0.35"
     made = [lathe([(0, .002), (.1, .002), (.104, 0), (.108, .004), (.112, .02), (.112, .05), (.104, .085), (.086, .112), (.066, .126), (.062, .128), (0, .128)], skin, sides=22, crease=45),
             tube([[.1045 * math.cos(math.tau * i / 22), .004, .1045 * math.sin(math.tau * i / 22)] for i in range(23)], .004, black, sides=6, caps=False),
             lathe([(.066, .126), (.069, .127), (.068, .132), (.058, .141), (.03, .15), (.01, .153), (.008, .16), (.016, .168), (.017, .176), (.01, .183), (0, .185)], skin, sides=28, crease=45),
@@ -352,7 +353,7 @@ def kettle():
     chips = lambda p, c: Vector(kit._linear("#23262a")) if noise.noise(p / .013 + Vector((2, 5, 1))) > .56 and p.y < .1 else c
     modify(made[0], "SUBSURF", levels=1, render_levels=1, subdivision_type="SIMPLE")
     tint(made[0], chips)
-    write("kettle", {"Kettle": made}, .05, .45)
+    write(file, {"Kettle": made}, .05, .45)
 
 
 BOOKS = [ # Colors by which books in heaps are told apart: cover, size, bands
@@ -368,8 +369,7 @@ def books():
             cloudy(made, .2, .05, i)
             shade(made, .02, .5)
             if stands: # Its spine to +Z
-                move(made, (thick / 2, high / 2, 0), (0, 0, 0))
-                move(made, (0, 0, 0), (0, 0, 0))
+                move(made, (thick / 2, 0, high / 2))
                 for thing in made:
                     thing.data.transform(thing.matrix_world)
                     thing.matrix_world = Matrix.Identity(4)
@@ -653,13 +653,14 @@ def boat_cushions():
     write("boat_cushions", {"Cushions": cloudy(made, .1, .07, 2)}, .1, .6)
 
 
-def bench_pad(file, wide, deep, high, finish, edge, sits, buttons=True):
-    """A long boxed pad for a bench, corded at both edges, with a row of buttons and hollows where people sit."""
+def bench_pad(file, wide, deep, high, finish, edge, sits, buttons=True, plain=False):
+    """A long boxed pad for a bench, corded at both edges, with a row of buttons and hollows where people sit.
+    `plain` is made with fewer faces, for a big room with much to draw."""
     spots = [(((i + .5) / sits / 2 - .5) * wide, z * deep * .19) for i in range(sits * 2) for z in (-1, 1)] if buttons else []
-    near = lambda places, half: [(p + d) / half for p in sorted(set(places)) for d in (-.035, -.015, 0, .015, .035)]
+    near = lambda places, half: [(p + d) / half for p in sorted(set(places)) for d in ((-.03, 0, .03) if plain else (-.035, -.015, 0, .015, .035))]
     fill = lambda n, taken: [x for x in [i / n * 2 - 1 for i in range(1, n)] if all(abs(x - t) > .5 / n for t in taken)]
     cols, rows_ = near([p[0] for p in spots], wide / 2), near([p[1] for p in spots], deep / 2)
-    us = sorted([-1, -.992, -.97, *cols, *fill(round(wide / .1), cols), .97, .992, 1])
+    us = sorted([-1, -.992, -.97, *cols, *fill(round(wide / (.16 if plain else .1)), cols), .97, .992, 1])
     vs = sorted([-1, -.97, -.9, -.78, *rows_, *fill(6, rows_)[1:-1], .78, .9, .97, 1])
     def top(u, v):
         x, z = u * wide / 2, v * deep / 2
@@ -678,7 +679,7 @@ def bench_pad(file, wide, deep, high, finish, edge, sits, buttons=True):
         x, y, z = top(u, v)
         return [x + (out if u == 1 else -out if u == -1 else 0), y * h, z + (out if v == 1 else -out if v == -1 else 0)]
     made.append(surface([[side(u, v, h, o) for u, v in ring] for h, o in ((0, -.004), (.12, 0), (.5, .004), (1, 0))], finish, closed=True, crease=80))
-    for h in (.12, 1): # Cords
+    for h in ((1,) if plain else (.12, 1)): # Cords
         made.append(tube([side(u, v, h, .002) for u, v in [*ring, ring[0]]], .0038, edge, sides=4, caps=False))
     for a, b in spots:
         made.append(lathe([(0, 0), (.009, .001), (.0095, .004), (.005, .007), (0, .0075)], edge, at=(a, top(a * 2 / wide, b * 2 / deep)[1] - .001, b), sides=7))
@@ -688,7 +689,7 @@ def bench_pad(file, wide, deep, high, finish, edge, sits, buttons=True):
 def bench_pads():
     """Pads for the hall's benches, the stone bench on the stairs, and the two window seats."""
     navy = LEATHER + "#1a2c54"
-    for name, wide, deep, high, finish, edge, sits in (("hall", 1.84, .46, .075, navy, LEATHER + "#10192e", 3), ("stone", 1.3, .38, .05, navy, LEATHER + "#10192e", 2),
+    for name, wide, deep, high, finish, edge, sits in (("hall", 1.84, .46, .075, navy, LEATHER + "#10192e", 3), ("stone", 1.3, .38, .034, navy, LEATHER + "#10192e", 2),
             ("window", 1.6, .5, .09, CLOTH + "#30508a", CLOTH + "#c9b27a", 2), ("stacks", 1.44, .4, .07, navy, LEATHER + "#10192e", 2)):
         start()
         bench_pad("bench_pad_" + name, wide, deep, high, finish, edge, sits)

@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 06ce496fb34d43b72ee6e4f528c3c973 as e2d0d9ba3ef1badb8ee2f6127839f773
+; built from 14008b2a45a8ec18304bf3fafcbc5454 as e2d0d9ba3ef1badb8ee2f6127839f773
 
 [ext_resource type="Material" path="res://art/materials/lib_iron.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lib_oak.tres" id="ext_2"]

@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from e4eef70ba29530f05bf13753601cae22 as fa86d3820c17cb1fd263e698c2be50f0
+; built from b6d089aa707469cce68d9de8f42009a1 as fa86d3820c17cb1fd263e698c2be50f0
 
 [ext_resource type="PackedScene" path="res://art/models/lib_things/bindery_chair.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

@@ -20,12 +20,8 @@ func _take(player: Player) -> void:
 	loaf.verb = "Break off some"
 	loaf.data = {"left": 5}
 	loaf.pose = Transform3D(Basis.from_euler(Vector3(0.2, 0.4, 0)), Vector3(0.2, -0.27, -0.48))
-	var made := BowlingAssembly.new()
-	made.ball(Vector3(0.21, 0.12, 0.17), Vector3(0, 0.06, 0), "#a06a34 r0.85")
-	for i: int in 3:
-		made.box(Vector3(0.1, 0.008, 0.012), Vector3(0, 0.116, -0.035 + i * 0.035), "#d8b27a r0.9", Vector3(0, 20, 0))
 	var body := MeshInstance3D.new()
-	body.mesh = made.build()
+	body.mesh = LibThings.cathedral("loaves", "Cob")
 	loaf.add_child(body)
 	loaf.on_use = _break
 	Hands.of(player).take(loaf)

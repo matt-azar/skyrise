@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 7972d995466da29470c00dffffd5d531 as 422b068207c7806899c53f54ea49aa5e
+; built from d13fc5639b269d3559ea90d3ad77baf5 as 422b068207c7806899c53f54ea49aa5e
 
 [ext_resource type="PackedScene" path="res://art/models/lib_things/stacks_chair.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

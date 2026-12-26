@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from d132e17f9c6bc780ca3337bf042b1f42 as 82386a4c0378665c8eb663d457c243ca
+; built from 52051c6241035ccd1182b8de3e326156 as 82386a4c0378665c8eb663d457c243ca
 
 [ext_resource type="PackedScene" path="res://art/models/lib_things/floor_cushion_lapis.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

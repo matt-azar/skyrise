@@ -266,6 +266,35 @@ def rag(wide, high, finish, at=(0, 0, 0), seed=1, rim=None, parts=(12, 26), tilt
     return sharpen(thing, 80)
 
 
+def outward(things):
+    """Turns over each skin that shows its back to the outside, which the game would not draw."""
+    from mathutils.bvhtree import BVHTree
+    bpy.context.view_layer.update()
+    dots, faces = [], []
+    for thing in things:
+        first = len(dots)
+        dots += [thing.matrix_world @ v.co for v in thing.data.vertices]
+        faces += [[first + i for i in f.vertices] for f in thing.data.polygons]
+    whole = BVHTree.FromPolygons(dots, faces)
+    ways = []
+    for i in range(20):
+        z = 1 - 2 * (i + .5) / 20
+        ways.append(Vector((math.cos(i * 2.4) * math.sqrt(1 - z * z), math.sin(i * 2.4) * math.sqrt(1 - z * z), z)))
+    for thing in things:
+        spin = thing.matrix_world.to_3x3()
+        front = back = 0.0
+        for f in list(thing.data.polygons)[::max(1, len(thing.data.polygons) // 60)]:
+            n, at = (spin @ f.normal).normalized(), thing.matrix_world @ f.center
+            for way in ways:
+                k = way.dot(n)
+                if abs(k) > .2 and whole.ray_cast(at + n * math.copysign(1e-4, k), way)[0] is None:
+                    if k > 0: front += f.area
+                    else: back += f.area
+        if back > front * 1.5:
+            thing.data.flip_normals()
+    return things
+
+
 def cloudy(things, by=.12, size=.05, seed=0):
     """Fades and darkens a color here and there, as use does."""
     away = Vector((seed * 3.1, seed * 5.3, seed * 1.7))

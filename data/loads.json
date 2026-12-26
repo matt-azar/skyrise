@@ -3710,6 +3710,11 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "cathedral": [
+    "res://art/models/cathedral_things/hassock.glb",
+    "res://art/models/cathedral_things/loaves.glb",
+    "res://art/models/cathedral_things/folded_cope.glb",
+    "res://art/models/cathedral_things/hammock_things.glb",
+    "res://art/models/cathedral_things/kettle_blue.glb",
     "res://art/models/cathedral_pipes/parts.glb",
     "res://art/materials/metal.tres",
     "res://game/props/cathedral/glass.gdshader",

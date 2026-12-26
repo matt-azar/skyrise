@@ -109,11 +109,10 @@
     ]},
     "cathedral_organ_fittings": {"script": "res://game/props/cathedral/organ_fittings.gd", "boxes": [
     ]},
-    "cathedral_organ_settle": {"merge": true, "lods": true, "seats": [{"at": [-0.54, 0.485, 0.24], "size": [0.5, 0.92, 0.42]}, {"at": [0, 0.485, 0.24], "size": [0.5, 0.92, 0.42]}, {"at": [0.54, 0.485, 0.24], "size": [0.5, 0.92, 0.42]}], "boxes": [
+    "cathedral_organ_settle": {"merge": true, "lods": true, "models": [{"scene": "res://art/models/cathedral_things/pad_organ_settle.glb", "at": [0, 0.454, 0.225]}], "seats": [{"at": [-0.54, 0.485, 0.24], "size": [0.5, 0.92, 0.42]}, {"at": [0, 0.485, 0.24], "size": [0.5, 0.92, 0.42]}, {"at": [0.54, 0.485, 0.24], "size": [0.5, 0.92, 0.42]}], "boxes": [
       {"size": [1.66, 0.045, 0.42], "at": [0, 0.415, 0.22], "material": "cathedral_oak_loose", "radius": 0.012, "solid": false},
       {"size": [1.66, 0.62, 0.03], "at": [0, 0.44, 0.015], "material": "cathedral_oak_loose", "radius": 0.008, "solid": false},
       {"size": [1.74, 0.05, 0.07], "at": [0, 1.05, 0.02], "material": "#33231a r0.6", "radius": 0.015, "solid": false},
-      {"size": [1.6, 0.03, 0.36], "at": [0, 0.455, 0.225], "material": "cathedral_cobalt_loose", "radius": 0.014, "solid": false},
       {"size": [1.6, 0.3, 0.02], "at": [0, 0.1, 0.08], "material": "cathedral_oak_loose", "solid": false},
       {"size": [0.5, 0.03, 0.012], "at": [-0.53, 0.52, 0.034], "material": "cathedral_oak_loose", "radius": 0.004, "solid": false},
       {"size": [0.5, 0.03, 0.012], "at": [-0.53, 0.99, 0.034], "material": "cathedral_oak_loose", "radius": 0.004, "solid": false},

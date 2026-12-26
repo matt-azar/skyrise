@@ -6,8 +6,8 @@ The case and the chair organ come from tools/cathedral/pipes_case.py. The consol
 from cathedral_kit import *
 
 S = "cathedral/pipes_"
-DEAL, OILCLOTH, TINPLATE = "#8a6a45 r0.7", "#3c4a3a r0.5", "#9ea3a8 r0.35 m0.8"
-BENCH, SPLIT = "#6f5335 r0.7", "#5c4329 r0.8"
+DEAL, OILCLOTH, TINPLATE = "cathedral_deal", "#3c4a3a r0.5", "#9ea3a8 r0.35 m0.8"
+BENCH, SPLIT = "cathedral_deal_old", "cathedral_deal_old"
 RED = "#6d2f24 r0.5 m0.3"
 
 
@@ -172,12 +172,9 @@ def stores():
 
 
 def crates():
-    q = []
-    for x, y, z, w, h, d, yaw in ((0, 0, 0, 0.95, 0.6, 0.7, 0), (0.06, 0.6, 0.02, 0.8, 0.5, 0.6, 6), (-0.95, 0, 0.05, 0.75, 0.75, 0.7, -4)):
-        t = [0, yaw, 0] if yaw else None
-        q += [s(w, h, d, x, y, z, SPLIT, turn=t)] + [b(w + 0.02, 0.09, d + 0.02, x, y + k * (h - 0.09), z, DEAL, turn=t) for k in (0, 0.5, 1)]
+    q = [s(w, h, d, x, y, z, "none", turn=[0, yaw, 0] if yaw else None) for x, y, z, w, h, d, yaw in ((0, 0, 0, 0.95, 0.6, 0.7, 0), (0.06, 0.6, 0.02, 0.8, 0.5, 0.6, 6), (-0.95, 0, 0.05, 0.75, 0.75, 0.7, -4))]
     q += [b(0.5, 0.05, 0.4, -0.95, 0.75, 0.05, "#b9b2a3 r0.9", turn=[0, 20, 0]), b(0.38, 0.2, 0.3, -0.98, 0.8, 0.05, "#b9b2a3 r0.9", turn=[0, 20, 0])]
-    return prop(q)
+    return prop(q, models=[made_of("crates", only="Pipes")])
 
 
 # --- Workshop -----------------------------------------------------------------------------------
@@ -217,7 +214,7 @@ def voicing():
 
 
 def stool():
-    return prop([lathe([[0, 0], [0.16, 0], [0.17, 0.02], [0.17, 0.045], [0, 0.045]], 0, 0.56, 0, BENCH, 16)] + [tube([[0.17 * math.cos(a), 0, 0.17 * math.sin(a)], [0.09 * math.cos(a), 0.57, 0.09 * math.sin(a)]], 0.016, SPLIT) for a in (0.5, 2.07, 3.64, 5.21)] + [ring_flat(0.135, 0.01, 0.2), hit(0.3, 0.6, 0.3, 0, 0, 0)],
+    return prop([hit(0.3, 0.6, 0.3, 0, 0, 0)], models=[made_of("stool_bench")],
                 seats=[{"at": [0, 0.605, 0], "size": [0.4, 0.95, 0.4]}])
 
 
@@ -226,9 +223,7 @@ def ring_flat(r, rad, y, mat=SPLIT, sides=16):
 
 
 def chair():
-    q = [b(0.44, 0.04, 0.42, 0, 0.43, 0, BENCH, r=0.012)] + [b(0.04, 0.43, 0.04, sx * 0.19, 0, sz * 0.18, SPLIT) for sx in (-1, 1) for sz in (-1, 1)] + [b(0.04, 0.5, 0.035, sx * 0.19, 0.45, -0.19, SPLIT, turn=[-6, 0, 0]) for sx in (-1, 1)]
-    q += [b(0.4, 0.07, 0.022, 0, y, -0.2 - (y - 0.45) * 0.1, BENCH, turn=[-6, 0, 0]) for y in (0.62, 0.78, 0.9)] + [b(0.36, 0.03, 0.34, 0, 0.465, 0.01, "cathedral_cobalt_loose", r=0.012), hit(0.42, 0.48, 0.4, 0, 0, 0)]
-    return prop(q, seats=[{"at": [0, 0.495, 0.0], "size": [0.45, 0.95, 0.45]}])
+    return prop([hit(0.42, 0.48, 0.4, 0, 0, 0)], models=[made_of("chair_oak")], seats=[{"at": [0, 0.495, 0.0], "size": [0.45, 0.95, 0.45]}])
 
 
 def table():

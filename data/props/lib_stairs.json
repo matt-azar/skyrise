@@ -737,7 +737,7 @@
       {"size": [0.34, 1.16, 0.14], "at": [0, 0, 0], "material": "lib_brass", "radius": 0.004, "solid": false, "shape": "tube", "points": [[-0.17, 1.16, 0.03], [-0.17, 1.13, 0.05], [-0.17, 1.12, 0.07]], "sides": 8},
       {"size": [0.072, 0.066, 0.072], "at": [-0.17, 1.04, 0.07], "material": "lib_brass", "solid": false, "shape": "lathe", "points": [[0, 0], [0.026, 0], [0.032, 0.06], [0.036, 0.066], [0.033, 0.066], [0.029, 0.06], [0.024, 0.004], [0, 0.004]], "sides": 16}
     ]},
-    "lib_stairs_bench": {"merge": true, "models": [{"scene": "res://art/models/lib_things/bench_pad_stone.glb", "at": [0, 0.458, 0], "scale": [1, 0.7, 1]}], "seats": [{"at": [-0.34, 0.485, 0.02], "size": [0.62, 0.8, 0.5]}, {"at": [0.34, 0.485, 0.02], "size": [0.62, 0.8, 0.5]}], "boxes": [
+    "lib_stairs_bench": {"merge": true, "models": [{"scene": "res://art/models/lib_things/bench_pad_stone.glb", "at": [0, 0.458, 0]}], "seats": [{"at": [-0.34, 0.485, 0.02], "size": [0.62, 0.8, 0.5]}, {"at": [0.34, 0.485, 0.02], "size": [0.62, 0.8, 0.5]}], "boxes": [
       {"size": [1.4, 0.45, 0.42], "at": [0, 0, 0], "material": "none"},
       {"size": [1.4, 0.09, 0.44], "at": [0, 0.37, 0], "material": "lib_stone", "radius": 0.02, "solid": false},
       {"size": [0.12, 0.37, 0.36], "at": [-0.52, 0, 0], "material": "lib_stone", "radius": 0.015, "solid": false},

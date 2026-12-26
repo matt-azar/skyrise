@@ -178,7 +178,7 @@ add("fountain", [b(.62, 1.5, .03, 0, .12, .015, STONE, r=.01), prism([[-.31, 0],
     tube([[-.17, 1.16, .03], [-.17, 1.13, .05], [-.17, 1.12, .07]], .004, BRASS), lathe([[0, 0], [.026, 0], [.032, .06], [.036, .066], [.033, .066], [.029, .06], [.024, .004], [0, .004]], -.17, 1.04, .07, BRASS, sides=16)], script="fountain")
 
 # Seats: a stone bench below, a cushioned one in the window
-add("bench", [hit(1.4, .45, .42, 0, 0, 0), b(1.4, .09, .44, 0, .37, 0, STONE, r=.02), *[b(.12, .37, .36, sx * .52, 0, 0, STONE, r=.015) for sx in (-1, 1)], *[lathe([[0, 0], [.07, 0], [.075, .02], [.06, .04], [0, .045]], sx * .52, .2, .18, STONE, sides=16, turn=[90, 0, 0]) for sx in (-1, 1)]], models=[art("bench_pad_stone", 0, .458, 0, scale=[1, .7, 1])],
+add("bench", [hit(1.4, .45, .42, 0, 0, 0), b(1.4, .09, .44, 0, .37, 0, STONE, r=.02), *[b(.12, .37, .36, sx * .52, 0, 0, STONE, r=.015) for sx in (-1, 1)], *[lathe([[0, 0], [.07, 0], [.075, .02], [.06, .04], [0, .045]], sx * .52, .2, .18, STONE, sides=16, turn=[90, 0, 0]) for sx in (-1, 1)]], models=[art("bench_pad_stone", 0, .458, 0)],
     seats=[{"at": [x, .485, .02], "size": [.62, .8, .5]} for x in (-.34, .34)])
 add("window_seat", [s(1.66, .42, .52, 0, 0, 0, OAK, r=.006), b(1.7, .035, .56, 0, .41, .01, OAK_DARK, r=.01), *[b(.46, .28, .012, (i - 1) * .53, .07, .262, OAK_DARK, r=.005) for i in range(3)], *[b(.4, .22, .012, (i - 1) * .53, .1, .268, OAK, r=.004) for i in range(3)],
     ], models=[art("bench_pad_window", 0, .443, 0), art("seat_pillow_sage", -.6, .53, -.06, 24), art("seat_pillow_gold", .62, .53, -.08, -20)],

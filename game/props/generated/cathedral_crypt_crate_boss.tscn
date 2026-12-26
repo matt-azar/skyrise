@@ -1,13 +1,9 @@
 [gd_scene format=4]
-; built from e086a6b508ac4677728b9df2c43e9d3a as 264b41ab69ac6b79cf6510a2cca05c06
+; built from 73fbdd8d94bb041c29221299e3449b76 as 4c8ef20790efe4ff17cf2f4a30a0989b
 
-[ext_resource type="PackedScene" path="res://art/models/cathedral_crypt/boss_bell.glb" id="ext_1"]
-[ext_resource type="Script" path="res://game/props/cathedral/crypt_leaf.gd" id="ext_2"]
-
-[sub_resource type="StandardMaterial3D" id="paint_a0a5d6f112"]
-resource_name = "#7b6040 r0.9"
-albedo_color = Color(0.48235294, 0.3764706, 0.2509804, 1)
-roughness = 0.9
+[ext_resource type="Material" path="res://art/materials/cathedral_deal_old.tres" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/cathedral_crypt/boss_bell.glb" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/cathedral/crypt_leaf.gd" id="ext_3"]
 
 [sub_resource type="StandardMaterial3D" id="paint_82ba072af0"]
 resource_name = "#a08a4c r1"
@@ -21,8 +17,8 @@ _surfaces = [{
 "index_count": 288,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4AYABhAGIAYQBjAGIAZABlAGYAZQBnAGYAaABpAGoAaQBrAGoAbABtAG4AbQBvAG4AcABxAHIAcQBzAHIAdAB1AHYAdQB3AHYAeAB5AHoAeQB7AHoAfAB9AH4AfQB/AH4AgACBAIIAgQCDAIIAhACFAIYAhQCHAIYAiACJAIoAiQCLAIoAjACNAI4AjQCPAI4AkACRAJIAkQCTAJIAlACVAJYAlQCXAJYAmACZAJoAmQCbAJoAnACdAJ4AnQCfAJ4AoAChAKIAoQCjAKIApAClAKYApQCnAKYAqACpAKoAqQCrAKoArACtAK4ArQCvAK4AsACxALIAsQCzALIAtAC1ALYAtQC3ALYAuAC5ALoAuQC7ALoAvAC9AL4AvQC/AL4A"),
 "lods": [0.43165383, PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A")],
-"material": SubResource("paint_a0a5d6f112"),
-"name": "#7b6040 r0.9",
+"material": ExtResource("ext_1"),
+"name": "cathedral_deal_old",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 192,
@@ -53,7 +49,7 @@ size = Vector3(0.03, 0.62, 0.59999996)
 size = Vector3(0.89, 0.35999998, 0.59999996)
 
 [node name="CathedralCryptCrateBoss" type="StaticBody3D" unique_id=645120276]
-script = ExtResource("ext_2")
+script = ExtResource("ext_3")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")
@@ -78,5 +74,5 @@ shape = SubResource("box_3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
 shape = SubResource("box_4")
 
-[node name="BossBell6" parent="." unique_id=1043433102 instance=ExtResource("ext_1")]
+[node name="BossBell6" parent="." unique_id=1043433102 instance=ExtResource("ext_2")]
 transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 0, 0.33, 0)

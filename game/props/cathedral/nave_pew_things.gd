@@ -128,15 +128,7 @@ func _paint(on: Control) -> void:
 # --- Hassocks ----------------------------------------------------------------------------
 
 func _hassock_mesh() -> Mesh:
-	var made := BowlingAssembly.new()
-	made.rounded(Vector3(0.30, 0.10, 0.22), 0.03, Vector3(0, 0.05, 0), "#1b3272 r0.95")
-	made.box(Vector3(0.303, 0.012, 0.223), Vector3(0, 0.03, 0), "#c9b27a r0.9")
-	for i: int in 9: # A boat, in stitches
-		var at := Vector2(-0.08 + 0.02 * i, 0.02 + 0.03 * absf(i - 4) / 4.0)
-		made.box(Vector3(0.016, 0.002, 0.012), Vector3(at.x, 0.1005, 0.05 - at.y), "#e0cf9c r0.9")
-	for i: int in 4:
-		made.box(Vector3(0.012, 0.002, 0.016), Vector3(0, 0.1005, 0.01 - 0.018 * i), "#e0cf9c r0.9")
-	return made.build()
+	return LibThings.cathedral("hassock", "Hassock")
 
 
 func _add_hassock(i: int, step: float, mesh: Mesh) -> void:

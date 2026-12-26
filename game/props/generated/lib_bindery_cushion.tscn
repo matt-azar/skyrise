@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 3ac8045dfa4fecf525bb651d6d3f2899 as b2e5b2d8cc68466fdbdfdfb5069d9767
+; built from 8ab2f6254cf263b25f59ac162ecf350a as b2e5b2d8cc68466fdbdfdfb5069d9767
 
 [ext_resource type="PackedScene" path="res://art/models/lib_things/cat_bed.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/lib/bindery_cushion.gd" id="ext_2"]

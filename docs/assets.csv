@@ -6637,3 +6637,4 @@ art/sounds/d91_sword.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyr
 art/sounds/d91_bell.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work
 art/sounds/d91_name.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work
 art/models/lib_things/,"The Lanthorn Library's chairs, stools, cushions, books, toys, kettle and other small things, made by tools/library/things.py",Made for Skyrise,Skyrise,Own work
+art/models/cathedral_things/,"The cathedral's stools, chairs, cushions, bread, hives, packing cases and other small things, made by tools/cathedral/things.py",Made for Skyrise,Skyrise,Own work

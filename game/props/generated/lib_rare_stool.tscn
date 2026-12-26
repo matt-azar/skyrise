@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 7583c2e0385b3fa501af8ebbf0718ccc as af663d4031eb3913a3e9b792bb12c3fa
+; built from 8526900cf551e13f81eb7880c2135884 as af663d4031eb3913a3e9b792bb12c3fa
 
 [ext_resource type="PackedScene" path="res://art/models/lib_things/rare_stool.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

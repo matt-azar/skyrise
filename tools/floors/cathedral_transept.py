@@ -40,31 +40,22 @@ def dais():
 
 def chair():
     """An oak chair with a rush seat, facing +Z."""
-    q = []
-    for side in (-1, 1):
-        q += [cyl(.036, .44, side * .19, 0, .16, OAKL), cyl(.036, .93, side * .185, 0, -.18, OAKL, turn=[4, 0, 0]), sph(.045, .055, .045, side * .185, .915, -.21, OAKL, 10),
-              b(.02, .022, .33, side * .19, .14, 0, OAKL), b(.02, .022, .33, side * .19, .26, 0, OAKL)]
-    q += [b(.38, .022, .02, 0, .2, .16, OAKL), b(.37, .022, .02, 0, .2, -.17, OAKL), b(.43, .035, .4, 0, .425, 0, "#a98d56 r0.95", r=.014), b(.34, .007, .3, 0, .457, 0, "#96794a r1")]
-    q += [b(.35, .075, .016, 0, .62 + .13 * i, -.188 - .009 * i, OAKL, r=.007) for i in range(3)]
-    q += [b(.3, .02, .1, 0, .75, -.25, OAKL), b(.3, .06, .012, 0, .76, -.3, OAKL)] # A shelf for the next row's hymnal
-    return prop(q + [hit(.42, .46, .4, 0, 0, 0), hit(.42, .5, .06, 0, .46, -.2)], seats=[{"at": [0, .465, .02], "size": [.44, .8, .42]}])
+    return prop([hit(.42, .46, .4, 0, 0, 0), hit(.42, .5, .06, 0, .46, -.2)], models=[made_of("chair_row")], seats=[{"at": [0, .465, .02], "size": [.44, .8, .42]}])
 
 
 def kneeler():
-    q = [b(.6, .05, .5, 0, 0, .1, OAKL, r=.01), b(.5, .11, .3, 0, .05, .16, CLOTH, r=.04)]
+    q = [b(.6, .05, .5, 0, 0, .1, OAKL, r=.01)]
     for side in (-1, 1):
         q.append(prism([[-.2, 0], [.14, 0], [.02, .3], [.06, .78], [-.2, .78], [-.17, .4]], .03, side * .28, .05, -.05, OAKL, turn=[0, -90, 0]))
-    q += [b(.62, .025, .27, 0, .82, -.12 + .05, OAKL, turn=[14, 0, 0]), b(.56, .62, .018, 0, .1, -.2, OAKL), b(.6, .02, .02, 0, .79, .05, OAKL), b(.11, .025, .16, .12, .845, -.08, "#1d2f66 r0.8", turn=[14, 8, 0])]
-    return prop(q + [hit(.6, .16, .5, 0, 0, .1), hit(.6, .85, .22, 0, 0, -.12)], script=SCRIPT + "kneeler", seats=[{"at": [0, .3, .2], "size": [.55, .5, .36], "yaw": 180}])
+    q += [b(.62, .025, .27, 0, .82, -.12 + .05, OAKL, turn=[14, 0, 0]), b(.56, .62, .018, 0, .1, -.2, OAKL), b(.6, .02, .02, 0, .79, .05, OAKL), closed("Blue", .12, .846, -.08, turn=[14, 98, 0])]
+    return prop(q + [hit(.6, .16, .5, 0, 0, .1), hit(.6, .85, .22, 0, 0, -.12)], models=[made_of("kneeling_pad_transept", 0, .049, .17)], script=SCRIPT + "kneeler", seats=[{"at": [0, .3, .2], "size": [.55, .5, .36], "yaw": 180}])
 
 
 def bench(long=1.15, deep=.36, blue=False):
     q = [b(long, .05, deep, 0, .41, 0, OAKL, r=.012)] + [prism([[-deep / 2 + .02, 0], [deep / 2 - .02, 0], [deep / 2 - .05, .2], [deep / 2 - .02, .41], [-deep / 2 + .02, .41], [-deep / 2 + .05, .2]], .045, s_ * (long / 2 - .12), 0, 0, OAKL, turn=[0, 90, 0]) for s_ in (-1, 1)]
     q += [b(long - .24, .07, .03, 0, .33, 0, OAKL)]
-    if blue:
-        q.append(b(long - .06, .045, deep - .04, 0, .46, 0, CLOTH, r=.02))
     n, top = max(1, round(long / .6)), .5 if blue else .46
-    return prop(q + [hit(long, .46, deep, 0, 0, 0)], seats=[{"at": [rn((i - (n - 1) / 2) * long / n), top, 0], "size": [rn(long / n - .02), .7, deep + .06]} for i in range(n)])
+    return prop(q + [hit(long, .46, deep, 0, 0, 0)], models=[made_of("pad_transept_bench", 0, .459, 0)] if blue else None, seats=[{"at": [rn((i - (n - 1) / 2) * long / n), top, 0], "size": [rn(long / n - .02), .7, deep + .06]} for i in range(n)])
 
 
 def altar(extra=(), models=(), script=None, cloth=True, **k):
@@ -132,8 +123,8 @@ def table(w=1.35, d=.55):
 
 
 def dough_table():
-    q = table() + [b(.62, .018, .44, .28, .861, 0, "#b98f5c r0.8", r=.004), b(.24, .1, .16, -.5, .861, -.14, "#cdb98e r0.95", r=.03), lathe([[0, 0], [.06, 0], [.085, .06], [.08, .065], [.055, .02], [0, .015]], -.22, .861, -.13, "#8a6a45 r0.8", 16), sph(.11, .05, .11, -.22, .885, -.13, "#e6dfcf r1", 12)]
-    return prop(q, script=SCRIPT + "dough", merge=True)
+    q = table() + [b(.62, .018, .44, .28, .861, 0, "#b98f5c r0.8", r=.004), lathe([[0, 0], [.06, 0], [.085, .06], [.08, .065], [.055, .02], [0, .015]], -.22, .861, -.13, "#8a6a45 r0.8", 16), sph(.11, .05, .11, -.22, .885, -.13, "#e6dfcf r1", 12)]
+    return prop(q, models=[made_of("sack", -.5, .861, -.15, 12, scale=.62)], script=SCRIPT + "dough", merge=True)
 
 
 def scales_table():
@@ -184,14 +175,7 @@ def card_stand():
 
 def flowers():
     """Honesty and dried grasses in a stone jar."""
-    q = [lathe([[0, 0], [.05, 0], [.075, .05], [.08, .11], [.05, .18], [.055, .2], [.045, .2], [.04, .18], [0, .17]], 0, 0, 0, "#8f8778 r0.8", 16)]
-    for i in range(16):
-        a, l = i * 2.4, .06 + .012 * (i % 5)
-        x, z, y = math.cos(a) * l * 1.6, math.sin(a) * l * 1.6, .42 + .05 * (i % 4)
-        q.append(tube([[0, .16, 0], [x * .4, .3, z * .4], [x, y, z]], .0016, "#8a8052 r0.9", sides=5))
-        for k in range(3):
-            q.append(sph(.034, .038, .006, x * (.75 + .13 * k) + .012 * (k - 1), y - .03 - .035 * (2 - k), z * (.75 + .13 * k), "#d9d2bf r0.6" if i % 3 else "#8a5f92 r0.9", 8))
-    return prop(q)
+    return prop([hit(.16, .2, .16, 0, 0, 0)], models=[made_of("honesty")])
 
 
 PROPS = {

@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from bf24b14e8c6d31f980c6b30e62e5e1e0 as fcb4d25ff934628576dda29dcf6e4c5a
+; built from 17308d78a5b8c71ed8215389e7125bca as fcb4d25ff934628576dda29dcf6e4c5a
 
 [ext_resource type="PackedScene" path="res://art/models/lib_things/hall_armchair.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

@@ -450,7 +450,7 @@
       {"size": [0.072, 0.003, 0.072], "at": [-0.12, 0.825, -0.14], "material": "#4a2a14 r0.2", "solid": false, "shape": "lathe", "points": [[0, 0], [0.036, 0], [0.036, 0.003], [0, 0.003]], "sides": 18},
       {"size": [0.164, 0.82, 0.28], "at": [0, 0, 0], "material": "#c9c2ae r0.3", "radius": 0.005, "solid": false, "shape": "tube", "points": [[-0.082, 0.82, -0.14], [-0.055, 0.81, -0.14], [-0.055, 0.785, -0.14], [-0.08, 0.775, -0.14]], "sides": 6}
     ]},
-    "lib_walls_shelf": {"merge": true, "boxes": [
+    "lib_walls_shelf": {"merge": true, "models": [{"scene": "res://art/models/basement_coat_navy/basement_coat_navy.gltf", "at": [-0.35, 1.2, 0.1]}, {"scene": "res://art/models/basement_flat_cap_brown/basement_flat_cap_brown.gltf", "at": [0, 1.215, 0.09], "turn": [68, 0, 0]}], "boxes": [
       {"size": [1.5, 0.03, 0.22], "at": [0, 1.55, 0.11], "material": "lib_oak_dark_loose", "solid": false},
       {"size": [0.03, 0.16, 0.18], "at": [-0.6, 1.39, 0.1], "material": "lib_iron_loose", "solid": false},
       {"size": [0.03, 0.16, 0.18], "at": [0.6, 1.39, 0.1], "material": "lib_iron_loose", "solid": false},
@@ -458,16 +458,12 @@
       {"size": [0.7, 1.21, 0.2], "at": [0, 0, 0], "material": "lib_brass_loose", "radius": 0.008, "solid": false, "shape": "tube", "points": [[-0.35, 1.18, 0.03], [-0.35, 1.18, 0.08], [-0.35, 1.21, 0.1]], "sides": 6},
       {"size": [0.01, 1.21, 0.2], "at": [0, 0, 0], "material": "lib_brass_loose", "radius": 0.008, "solid": false, "shape": "tube", "points": [[0, 1.18, 0.03], [0, 1.18, 0.08], [0, 1.21, 0.1]], "sides": 6},
       {"size": [0.7, 1.21, 0.2], "at": [0, 0, 0], "material": "lib_brass_loose", "radius": 0.008, "solid": false, "shape": "tube", "points": [[0.35, 1.18, 0.03], [0.35, 1.18, 0.08], [0.35, 1.21, 0.1]], "sides": 6},
-      {"size": [0.3, 0.9, 0.1], "at": [-0.35, 0.3, 0.1], "material": "#2a3040 r0.95", "radius": 0.045, "solid": false},
-      {"size": [0.12, 0.75, 0.09], "at": [-0.51, 0.36, 0.1], "material": "#2a3040 r0.95", "radius": 0.04, "solid": false},
-      {"size": [0.12, 0.75, 0.09], "at": [-0.19, 0.36, 0.1], "material": "#2a3040 r0.95", "radius": 0.04, "solid": false},
-      {"size": [0.24, 0.06, 0.11], "at": [-0.35, 1.15, 0.1], "material": "#1e2432 r0.95", "radius": 0.025, "solid": false},
-      {"size": [0.31, 0.115, 0.31], "at": [0, 1.13, 0.11], "material": "#23262c r0.95", "turn": [62, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.15, 0], [0.155, 0.006], [0.09, 0.012], [0.08, 0.1], [0.04, 0.115], [0, 0.105]], "sides": 22},
       {"size": [0.16, 0.22, 0.1], "at": [-0.5, 1.58, 0.11], "material": "#6e2a22 r0.5 m0.2", "radius": 0.01, "solid": false},
       {"size": [0.104, 0.15, 0.104], "at": [0, 1.58, 0.1], "material": "#c9c2ae r0.35", "solid": false, "shape": "lathe", "points": [[0, 0], [0.05, 0], [0.052, 0.14], [0.04, 0.15], [0, 0.15]], "sides": 16},
-      {"size": [0.03, 0.2, 0.14], "at": [0.3, 1.58, 0.1], "material": "#34453f r0.7", "solid": false},
-      {"size": [0.035, 0.19, 0.14], "at": [0.336, 1.58, 0.1], "material": "#5a2a1f r0.7", "solid": false},
-      {"size": [0.14, 0.035, 0.2], "at": [0.5, 1.58, 0.11], "material": "#7a5a3a r0.7", "turn": [0, 12, 0], "solid": false}
+      {"size": [0.034, 0.2, 0.13], "at": [0.297, 1.58, 0.1], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lib_things/books.glb", "only": "StandGreen"},
+      {"size": [0.03, 0.18, 0.125], "at": [0.3305, 1.58, 0.1], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lib_things/books.glb", "only": "StandOxblood"},
+      {"size": [0.028, 0.19, 0.14], "at": [0.361, 1.58, 0.1], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lib_things/books.glb", "only": "StandBlue"},
+      {"size": [0.15, 0.042, 0.23], "at": [0.52, 1.58, 0.11], "material": "none", "turn": [0, 12, 0], "solid": false, "shape": "model", "scene": "res://art/models/lib_things/books.glb", "only": "Brown"}
     ]},
     "lib_walls_desk": {"merge": true, "script": "res://game/props/lib/walls_desk.gd", "boxes": [
       {"size": [1.42, 0.045, 0.76], "at": [0, 0.72, 0], "material": "lib_oak_dark_loose", "radius": 0.012, "solid": false},

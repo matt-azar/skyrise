@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 06f1a539dc535111bfa5c983c6cbfdca as 00859414f280c08f1419e4796b41026a
+; built from 5e281f03eb4492c274117e31556cd829 as 00859414f280c08f1419e4796b41026a
 
 [ext_resource type="PackedScene" path="res://art/models/lib_things/maps_stool.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

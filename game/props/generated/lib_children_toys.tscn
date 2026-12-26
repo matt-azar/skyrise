@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from b6cb64da2baaf587a5339a84b5a90ed4 as 2b5c0859e9776d4fed524a7a3d5d6bb7
+; built from 579a04d23f54e512e1b15f80ec53da5f as 2b5c0859e9776d4fed524a7a3d5d6bb7
 
 [ext_resource type="PackedScene" path="res://art/models/lib_things/toys.glb" id="ext_1"]
 

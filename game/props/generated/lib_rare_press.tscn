@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 4bc6140180d8e561b9dda96bad8cb824 as 4d98e574673de1c524938ff737afc247
+; built from ab91501029be776babc362ebd20710c5 as 4d98e574673de1c524938ff737afc247
 
 [ext_resource type="Material" path="res://art/materials/lib_oak.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lib_oak_dark.tres" id="ext_2"]

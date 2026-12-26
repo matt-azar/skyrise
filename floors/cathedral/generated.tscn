@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 4c84d105767b642e5fa97b1536295303 as 2a94ec5c80144327c2d96f2a9f111366
+; built from 3586826fe139a25ae3b33016f2382bab as e1d8cd2d4d876cbdfb0520ca887337cc
 
 [ext_resource type="Material" path="res://art/materials/cathedral_ashlar.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/cathedral_boards.tres" id="ext_2"]
@@ -11602,13 +11602,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 0, -12.9)
 leaves = [{
 "angle": -104.0,
 "axis": "x",
-"bands": [[[0.09, 0.02, 0.68], [-0.36, 0.022, 0.0], "#96794f r0.85"], [[0.09, 0.02, 0.68], [0.36, 0.022, 0.0], "#96794f r0.85"]],
+"bands": [[[0.09, 0.02, 0.68], [-0.36, 0.022, 0.0], "cathedral_deal_pale"], [[0.09, 0.02, 0.68], [0.36, 0.022, 0.0], "cathedral_deal_pale"]],
 "hinge": [0.0, 0.62, -0.34],
 "middle": [0.0, 0.014, 0.34],
 "size": [0.97, 0.028, 0.7]
 }]
 title = "crate"
-material = "#96794f r0.85"
+material = "cathedral_deal_pale"
 says = "A stone gull for the roof, packed in straw."
 
 [node name="CryptCrate2" parent="Props" unique_id=1291317275 instance=ExtResource("ext_134")]
@@ -11616,13 +11616,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0, -12.9)
 leaves = [{
 "angle": -104.0,
 "axis": "x",
-"bands": [[[0.09, 0.02, 0.68], [-0.36, 0.022, 0.0], "#8b6f4b r0.85"], [[0.09, 0.02, 0.68], [0.36, 0.022, 0.0], "#8b6f4b r0.85"]],
+"bands": [[[0.09, 0.02, 0.68], [-0.36, 0.022, 0.0], "cathedral_deal"], [[0.09, 0.02, 0.68], [0.36, 0.022, 0.0], "cathedral_deal"]],
 "hinge": [0.0, 0.62, -0.34],
 "middle": [0.0, 0.014, 0.34],
 "size": [0.97, 0.028, 0.7]
 }]
 title = "crate"
-material = "#8b6f4b r0.85"
+material = "cathedral_deal"
 says = "The masons' tea things."
 
 [node name="CryptCrate3" parent="Props" unique_id=1291317276 instance=ExtResource("ext_133")]
@@ -11630,13 +11630,13 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.3,
 leaves = [{
 "angle": -104.0,
 "axis": "x",
-"bands": [[[0.09, 0.02, 0.68], [-0.36, 0.022, 0.0], "#7b6040 r0.9"], [[0.09, 0.02, 0.68], [0.36, 0.022, 0.0], "#7b6040 r0.9"]],
+"bands": [[[0.09, 0.02, 0.68], [-0.36, 0.022, 0.0], "cathedral_deal_old"], [[0.09, 0.02, 0.68], [0.36, 0.022, 0.0], "cathedral_deal_old"]],
 "hinge": [0.0, 0.62, -0.34],
 "middle": [0.0, 0.014, 0.34],
 "size": [0.97, 0.028, 0.7]
 }]
 title = "crate"
-material = "#7b6040 r0.9"
+material = "cathedral_deal_old"
 says = "A spare boss for the vault, with a bell on it."
 
 [node name="CryptCasts1" parent="Props" unique_id=1271803945 instance=ExtResource("ext_128")]

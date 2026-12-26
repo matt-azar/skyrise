@@ -125,11 +125,8 @@ def skeps():
     """Two straw hives on a stone shelf, with a board for the rule."""
     q = [s(1.35, 0.07, 0.5, 0, 0.48, 0, CARVED), *[s(0.13, 0.48, 0.42, x, 0, 0, CARVED) for x in (-0.55, 0.55)], b(1.39, 0.03, 0.54, 0, 0.455, 0, CARVED)]
     for x, k in ((-0.34, 1.0), (0.32, 0.88)):
-        rings = (0.165, 0.18, 0.186, 0.187, 0.184, 0.176, 0.163, 0.144, 0.118, 0.085, 0.045)
-        q += [lathe([[0, 0], [r * k, 0], [r * k + 0.013, 0.012], [r * k + 0.013, 0.026], [r * k, 0.038], [0, 0.038]], x, 0.565 + i * 0.036 * k, 0, STRAW if i % 2 else STRAW_DARK, 18) for i, r in enumerate(rings)]
-        q += [b(0.075, 0.03, 0.012, x, 0.567, 0.19 * k, "#1b140d r1"), b(0.2, 0.012, 0.14, x, 0.553, 0.2, OAK), cyl(0.025, 0.05, x, 0.565 + 0.4 * k, 0, STRAW_DARK)]
         q += [hit(0.4 * k, 0.44 * k, 0.4 * k, x, 0.55, 0)]
-    return prop(q, script=SCRIPT + "bees")
+    return prop(q, models=[made_of("skeps", 0, 0.56, 0)], script=SCRIPT + "bees")
 
 
 def sundial():
@@ -158,18 +155,18 @@ def carrel():
     q += [lathe([[0, 0], [0.028, 0], [0.03, 0.02], [0.018, 0.034], [0.02, 0.04], [0, 0.036]], 0.5, 0.735, 0.14, BRONZE, 12), tube([[0.5, 0.76, 0.14], [0.54, 0.88, 0.11], [0.56, 0.95, 0.09]], 0.003, "#d8cfb8 r0.8", sides=5), tube([[0.5, 0.76, 0.14], [0.47, 0.87, 0.10], [0.45, 0.93, 0.09]], 0.003, "#3a3a40 r0.8", sides=5)]
     q += [lathe([[0, 0], [0.05, 0], [0.055, 0.008], [0.02, 0.014], [0.014, 0.03], [0.02, 0.036], [0, 0.034]], -0.52, 0.735, 0.14, BRASS, 14), *candle(-0.52, 0.768, 0.14, 0.09)]
     # A stool on a sledge, with a cobalt cushion
-    q += [s(0.42, 0.035, 0.3, 0, 0.425, 0.60, OAK, r=0.008), b(0.38, 0.035, 0.27, 0, 0.46, 0.60, COBALT, r=0.015), *[b(0.035, 0.425, 0.26, x, 0, 0.60, OAK) for x in (-0.17, 0.17)], b(0.34, 0.05, 0.03, 0, 0.14, 0.60, OAK)]
-    return prop(q, seats=[{"at": [0, 0.49, 0.62], "yaw": 180, "size": [0.5, 0.75, 0.4]}], merge=True)
+    q += [s(0.42, 0.035, 0.3, 0, 0.425, 0.60, OAK, r=0.008), *[b(0.035, 0.425, 0.26, x, 0, 0.60, OAK) for x in (-0.17, 0.17)], b(0.34, 0.05, 0.03, 0, 0.14, 0.60, OAK)]
+    return prop(q, models=[made_of("pad_carrel", 0, 0.459, 0.60)], seats=[{"at": [0, 0.49, 0.62], "yaw": 180, "size": [0.5, 0.75, 0.4]}], merge=True)
 
 
 def potting_bench():
     q = table(1.5, 0.5, 0.86)
     pot = lambda x, z, k: lathe([[0, 0], [0.045 * k, 0], [0.06 * k, 0.1 * k], [0.067 * k, 0.1 * k], [0.067 * k, 0.125 * k], [0.058 * k, 0.125 * k], [0.05 * k, 0.09 * k], [0, 0.09 * k]], x, 0.86, z, CLAYPOT, 16)
-    q += [pot(-0.62, -0.1, 1), pot(-0.62 + 0.004, -0.1, 0.98), pot(-0.47, -0.13, 0.8), pot(-0.57, 0.1, 0.7), b(1.42, 0.03, 0.4, 0, 0.2, 0, OAK), b(0.42, 0.2, 0.3, -0.4, 0.23, 0, "#7a6a4a r1", r=0.06), b(0.36, 0.17, 0.28, 0.05, 0.23, 0.02, "#6f6047 r1", r=0.06)]
+    q += [pot(-0.62, -0.1, 1), pot(-0.62 + 0.004, -0.1, 0.98), pot(-0.47, -0.13, 0.8), pot(-0.57, 0.1, 0.7), b(1.42, 0.03, 0.4, 0, 0.2, 0, OAK)]
     q += [cyl(0.07, 0.09, 0.62, 0.86, -0.12, STRAW), cyl(0.02, 0.1, 0.62, 0.86, -0.12, OAK), b(0.24, 0.004, 0.17, -0.18, 0.86, 0.08, PAPER, turn=[0, 12, 0])]
     # Trowel and dibber
     q += [tube([[0.34, 0.875, 0.12], [0.44, 0.875, 0.14]], 0.011, OAK), prism([[-0.022, 0], [0.022, 0], [0.026, 0.05], [0, 0.11], [-0.026, 0.05]], 0.004, 0.27, 0.823, 0.105, STEEL, turn=[90, 0, 78]), tube([[0.3, 0.872, 0.2], [0.42, 0.872, 0.19]], 0.01, PALEOAK)]
-    return prop(q, merge=True)
+    return prop(q, models=[made_of("sack", -0.38, 0.23, 0.0, 5), made_of("sack", 0.1, 0.23, 0.02, 184, scale=0.85)], merge=True)
 
 
 HANG = 0.95 # How far below the rafters a lantern hangs
@@ -209,15 +206,15 @@ def candle_stand(tall=1.35):
 def clerk_table():
     q = table(1.7, 0.72, 0.78)
     q += [lathe([[0, 0], [0.05, 0], [0.055, 0.008], [0.02, 0.014], [0.014, 0.05], [0.026, 0.06], [0, 0.058]], x, 0.78, -0.24, BRASS, 14) for x in (-0.72, 0.72)] + [r for x in (-0.72, 0.72) for r in candle(x, 0.835, -0.24, 0.17)]
-    q += [b(0.21, 0.016, 0.15, 0.38, 0.78, -0.2, LEATHER, r=0.004), b(0.2, 0.03, 0.14, 0.38, 0.796, -0.2, PAPER), b(0.21, 0.012, 0.15, 0.38, 0.826, -0.2, LEATHER, r=0.004)]
+    q += [closed("Brown", 0.38, 0.78, -0.2, 95)]
     return prop(q, merge=True)
 
 
 def clerk_chair():
-    q = [s(0.5, 0.05, 0.46, 0, 0.42, 0, OAK, r=0.01), b(0.44, 0.045, 0.4, 0, 0.465, 0.01, COBALT, r=0.02), s(0.5, 0.8, 0.045, 0, 0.45, -0.21, OAK), *[b(0.05, 1.32, 0.05, x, 0, -0.21, OAK) for x in (-0.24, 0.24)], *[turned(0.42, 0.026, x, 0, 0.19, OAK) for x in (-0.22, 0.22)]]
+    q = [s(0.5, 0.05, 0.46, 0, 0.42, 0, OAK, r=0.01), s(0.5, 0.8, 0.045, 0, 0.45, -0.21, OAK), *[b(0.05, 1.32, 0.05, x, 0, -0.21, OAK) for x in (-0.24, 0.24)], *[turned(0.42, 0.026, x, 0, 0.19, OAK) for x in (-0.22, 0.22)]]
     q += [b(0.06, 0.035, 0.44, x, 0.68, 0.0, OAK, r=0.01) for x in (-0.25, 0.25)] + [turned(0.22, 0.02, x, 0.46, 0.18, OAK) for x in (-0.25, 0.25)] + [sph(0.06, 0.07, 0.06, x, 1.31, -0.21, OAK, 10) for x in (-0.24, 0.24)]
     q += [prism(pointed_outline(0.15, 0.32, 0.2), 0.02, 0, 0.62, -0.18, DARKOAK), hit(0.5, 0.45, 0.46, 0, 0, 0)]
-    return prop(q, seats=[{"at": [0, 0.51, 0.02], "size": [0.55, 1.1, 0.55]}], merge=True)
+    return prop(q, models=[made_of("pad_clerk_chair", 0, 0.463, 0.01)], seats=[{"at": [0, 0.51, 0.02], "size": [0.55, 1.1, 0.55]}], merge=True)
 
 
 def ballot_table():
@@ -257,8 +254,7 @@ def press():
     q = [s(w + 0.06, 0.07, d + 0.03, 0, 0, d / 2, OAK), s(w + 0.1, 0.05, d + 0.06, 0, h - 0.05, d / 2 + 0.01, OAK, r=0.012), b(w, h - 0.12, 0.02, 0, 0.07, 0.01, OAK), *[b(0.06, h - 0.12, d - 0.03, x, 0.07, d / 2, OAK) for x in (-w / 2 + 0.03, w / 2 - 0.03)], hit(w, h, d - 0.05, 0, 0, d / 2)]
     # On top: a mirror for the last look, a clothes brush, a pincushion
     q += [prism(pointed_outline(0.24, 0.42, 0.26), 0.03, 0.55, h + 0.02, 0.05, OAK), prism(pointed_outline(0.2, 0.38, 0.22), 0.01, 0.55, h + 0.06, 0.07, "#a9b0b8 r0.08 m1"), b(0.2, 0.02, 0.06, 0.12, h, 0.5, DARKOAK, r=0.006), b(0.19, 0.02, 0.05, 0.12, h + 0.02, 0.5, "#c2ae86 r1"), sph(0.1, 0.055, 0.1, -0.12, h, 0.42, BLUE), *[cyl(0.0025, 0.035, -0.12 + 0.03 * math.cos(i * 2.1), h + 0.04, 0.42 + 0.03 * math.sin(i * 2.1), STEEL) for i in range(5)]]
-    q += [b(0.42, 0.012, 0.3, -0.7, h + i * 0.012, 0.4, LINEN if i % 2 else "#e6e1d4 r0.95", r=0.004) for i in range(5)] # Folded linen
-    return prop(q, script=SCRIPT + "press", merge=True)
+    return prop(q, models=[made_of("linen", -0.7, h, 0.4, 3)], script=SCRIPT + "press", merge=True)
 
 
 def robe_stand():
@@ -294,11 +290,10 @@ def hearth():
 def bread_shelf():
     w = 1.25
     q = [*[s(0.04, 1.6, 0.36, k * w / 2, 0, 0.19, OAK) for k in (-1, 1)], *[b(w, 0.03, 0.36, 0, y, 0.19, OAK) for y in (0.12, 0.5, 0.88, 1.26)], b(w + 0.1, 0.04, 0.42, 0, 1.6, 0.2, OAK, r=0.01), b(w, 1.5, 0.015, 0, 0.1, 0.015, OAK), hit(w, 1.6, 0.34, 0, 0, 0.18)]
-    crust = ("#9a6330 r0.85", "#a86f3a r0.85", "#8a5528 r0.85")
-    loaf = lambda x, y, z, k, c: [sph(0.24 * k, 0.13 * k, 0.2 * k, x, y, z, c, 14)] + [b(0.12 * k, 0.012, 0.014, x, y + 0.121 * k, z + o, "#d8b27a r0.9", turn=[0, 20, 0], r=0.004) for o in (-0.04, 0.0, 0.04)]
-    q += loaf(-0.42, 0.53, 0.2, 1, crust[0]) + loaf(-0.13, 0.53, 0.19, 0.92, crust[1]) + loaf(0.36, 0.53, 0.2, 1.05, crust[2]) + loaf(-0.4, 0.15, 0.2, 1.1, crust[2])
-    q += [b(0.5, 0.2, 0.28, 0.2, 0.15, 0.19, "#c9bb98 r1", r=0.05), lathe([[0, 0], [0.09, 0], [0.11, 0.14], [0.09, 0.2], [0.1, 0.22], [0, 0.22]], -0.45, 1.29, 0.19, "#7a6250 r0.4", 18), lathe([[0, 0], [0.09, 0], [0.11, 0.14], [0.09, 0.2], [0.1, 0.22], [0, 0.22]], -0.2, 1.29, 0.19, "#8a7a66 r0.4", 18), cyl(0.18, 0.09, 0.12, 1.29, 0.19, TIN), cyl(0.186, 0.014, 0.12, 1.375, 0.19, TIN), tube([[0.32, 1.33, 0.2], [0.55, 1.33, 0.2]], 0.024, PALEOAK)]
-    return prop(q, script=SCRIPT + "bread", merge=True)
+    loaf = lambda only, x, y, z, k, yaw: [lying("loaves", only, x, y, z, yaw, k)]
+    q += loaf("Cob", -0.45, 0.53, 0.2, 1.1, 0) + loaf("Farmhouse", -0.16, 0.53, 0.19, 1.08, 20) + loaf("Cob", 0.38, 0.53, 0.2, 1.16, 70) + loaf("Farmhouse", 0.1, 0.53, 0.2, 1.05, -65) + loaf("Farmhouse", -0.42, 0.15, 0.2, 1.2, -12)
+    q += [lathe([[0, 0], [0.09, 0], [0.11, 0.14], [0.09, 0.2], [0.1, 0.22], [0, 0.22]], -0.45, 1.29, 0.19, "#7a6250 r0.4", 18), lathe([[0, 0], [0.09, 0], [0.11, 0.14], [0.09, 0.2], [0.1, 0.22], [0, 0.22]], -0.2, 1.29, 0.19, "#8a7a66 r0.4", 18), cyl(0.18, 0.09, 0.12, 1.29, 0.19, TIN), cyl(0.186, 0.014, 0.12, 1.375, 0.19, TIN), tube([[0.32, 1.33, 0.2], [0.55, 1.33, 0.2]], 0.024, PALEOAK)]
+    return prop(q, models=[made_of("sack", 0.2, 0.15, 0.19, 4)], script=SCRIPT + "bread", merge=True)
 
 
 def flower_bench():
@@ -319,7 +314,7 @@ def beam(long): return prop([b(long, 0.2, 0.18, 0, -0.2, 0, OAK), *[b(0.16, 0.3,
 
 
 SACRISTY = {"press": press(), "robe_stand": robe_stand(), "censer": censer_shelf(), "keys": key_board(), "hearth": hearth(), "bread": bread_shelf(), "flowers": flower_bench(), "safe": safe(), "beam": beam(4.4),
-    "stool": prop([lathe([[0, 0], [0.17, 0], [0.18, 0.02], [0.17, 0.04], [0, 0.04]], 0, 0.44, 0, OAK, 20), *[tube([[0.09 * math.cos(a), 0.45, 0.09 * math.sin(a)], [0.17 * math.cos(a), 0, 0.17 * math.sin(a)]], 0.016, OAK, sides=7) for a in (0.4, 2.5, 4.6)], hit(0.3, 0.46, 0.3, 0, 0, 0)], seats=[{"at": [0, 0.48, 0], "size": [0.4, 0.6, 0.4]}], merge=True)}
+    "stool": prop([hit(0.3, 0.46, 0.3, 0, 0, 0)], models=[made_of("stool_plain")], seats=[{"at": [0, 0.48, 0], "size": [0.4, 0.6, 0.4]}])}
 
 PROPS = {f"cathedral_cloister_{id}": made for id, made in {**CLOISTER, **CHAPTER_HOUSE, **SACRISTY}.items()}
 FLOORS = {"chapter_house": {"floor": "cathedral_cloister_tiles"}, "cloister": {"echo": 0.35}}
