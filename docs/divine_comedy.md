@@ -15,7 +15,7 @@ It stands in the building since the penthouse closed. `./play --finale` tries it
 
 ## How it runs
 
-- It opens when every other floor has been visited, on any of its storeys. Then the question mark in the main elevator goes to B10, which has a button of its own from then on.
+- It opens when every other floor has been visited, on any of its storeys. Then the question mark in the main elevator goes to B10, whose button works from then on. All 25 levels are on the elevator's panel and diagram from the start, dim.
 - The player can't leave the Inferno before its bottom, or Purgatorio and Paradiso before their tops. At the bottom of the Inferno an elevator waits with one button, 80. At the top of Paradiso one waits with the lobby.
 - Within a set the player may walk back, but for the ferry on B10. Nobody goes back from one set to another.
 - Afterward everything stays, and the main elevator stops at B10, 80 and 87.

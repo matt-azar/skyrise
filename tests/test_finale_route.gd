@@ -60,7 +60,7 @@ func test_finale_route(part: String) -> void:
 		equal(game.floors.level, 1, "the level at the end")
 		check(Finale.is_done(), "the finale isn't over")
 		for level: int in [Finale.FIRST, Finale.SHORE, Finale.MOON, 12]:
-			check(game.elevator.get_node_or_null("Panel/Stop%d" % level) != null, "no button for %d afterward" % level)
+			check(ElevatorPanel.can_choose(Building.stop_at(level)), "no working button for %d afterward" % level)
 		await _close_and_start_again()
 		await ride_to(12)
 		equal(game.floors.level, 12, "a ride after the end")
