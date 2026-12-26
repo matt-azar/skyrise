@@ -595,7 +595,18 @@
     "res://art/models/seeding_tray_01/textures/seeding_tray_01_nor_gl_1k.jpg",
     "res://art/models/pier_toys/pier_toys.glb",
     "res://art/models/white_room_slippers/white_room_slippers.gltf",
-    "res://art/models/liminal_balloon/balloon.glb"
+    "res://art/models/liminal_balloon/balloon.glb",
+    "res://art/models/basement_table_radio/basement_table_radio.gltf",
+    "res://art/models/basement_lantern_yellow/basement_lantern_yellow.gltf",
+    "res://art/textures/basement_things/enamel.webp",
+    "res://art/textures/basement_things/worn.webp",
+    "res://art/textures/basement_things/wood.webp",
+    "res://art/textures/basement_things/cloth.webp",
+    "res://art/textures/basement_things/paper.webp",
+    "res://art/models/school_things/things.glb",
+    "res://art/models/suburb_things/model.glb",
+    "res://art/sounds/loop_radio_lonely.ogg",
+    "res://art/sounds/loop_radio_static.ogg"
   ],
   "museum": [
     "res://game/core/sculpted.gdshader",
