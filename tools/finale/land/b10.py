@@ -475,7 +475,8 @@ def keep(p):
         s = {"n": z + 15.4, "s": z - 15.4, "e": x - 20.4, "w": x + 8.4}[side]
         c = half * 0.8
         arch = np.where(y > spring, np.hypot(np.abs(a - middle) + c, y - spring) - c, np.abs(a - middle)) - half
-        outer = np.maximum(np.abs(arch - 0.22) - 0.12, np.abs(s) - 0.52)
+        outward = -s if side in "nw" else s
+        outer = np.maximum(np.abs(arch - 0.22) - 0.12, np.abs(outward - 0.21) - 0.31) # Not so deep that it comes through the glass.
         return np.maximum(np.maximum(arch, sill - y), np.abs(s) - 1.4), np.maximum(outer, sill - 0.2 - y)
     holes = []
     for a, b, side in ((-4.5, 7.5, "n"), (7.5, 20, "n"), (8, 20, "s"), (-15, -5, "e"), (0, 15, "e")):
@@ -562,13 +563,13 @@ def twigs():
         side = np.cross(way, [0.3, 1, 0.2])
         side /= np.linalg.norm(side)
         other = np.cross(way, side)
-        n = len(points)
-        for q, w in ((a, r), (b, r * 0.62)):
-            for t in range(3):
-                points.append(q + (side * np.cos(t * 2.094) + other * np.sin(t * 2.094)) * w)
-        for t in range(3):
-            u = (t + 1) % 3
-            faces.extend([(n + t, n + u, n + 3 + t), (n + u, n + 3 + u, n + 3 + t)])
+        n, sides = len(points), 6 if deep > 2 else 3 # The thick ones hang low enough to see that they are round.
+        for q, w in ((a - way * r * 0.5, r), (b, r * 0.62)):
+            for t in np.arange(sides) * 2 * np.pi / sides:
+                points.append(q + (side * np.cos(t) + other * np.sin(t)) * w)
+        for t in range(sides):
+            u = (t + 1) % sides
+            faces.extend([(n + t, n + u, n + sides + t), (n + u, n + sides + u, n + sides + t)])
         if deep:
             for _ in range(2):
                 w = way + dice.normal(0, 0.52, 3)
