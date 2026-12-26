@@ -346,7 +346,7 @@ def spread(name, wide, deep, drop_front, drop_back, color, band=None):
         soft = max(0, 1 - min(abs(s), abs(s - deep)) / r)
         y += 0.013 - 0.009 * soft ** 2
         if out:
-            z += out * (0.004 + 0.012 * wave * min(1, -y / 0.12 + 0.1))
+            z += out * (0.018 + 0.009 * wave * min(1, -y / 0.12 + 0.1))
         else:
             y += 0.0045 * noise.noise(Vector((x * 6, s * 6, 1))) + 0.0035 * wave * (abs(s - deep / 2) / (deep / 2)) ** 3
         return [x + 0.004 * math.sin(s * 9), y, z]

@@ -12,6 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "blender"))
 from clay import *
 from hung_coats import coat
+from garment_kit import Garment, lathe as button_of, mesh as skin_of, mix, tint as dye
 
 
 def _button(self, at, size, color="", ring=None, out=.25, rough=.12, sides=6):
@@ -267,10 +268,71 @@ def striped(wide, deep, layers, thick, base, seed, bands, count=420):
     return [thing]
 
 
+def tailored(cloth, dark, long, button, pocket="", belt=False, wide=1.0):
+    """A long coat of thin cloth on a hook. The hook is at 0. `pocket` is the color of what is clipped to the breast pocket."""
+    k = (long - .2) / .9
+    down = lambda y: y if y > -.24 else -.24 + (y + .24) * k
+    front = Garment([[-long, .235 * wide, .112], [down(-.8), .205 * wide, .1], [down(-.56), .182 * wide, .09], [-.36, .182, .09], [-.24, .182, .085], [-.18, .152, .074], [-.11, .1, .06], [-.05, .05, .045], [-.012, .03, .036]],
+                    folds=.017, waves=5, color=f"#{cloth}", dark=f"#{dark}", rough=.95, seed=4, count=30)
+    seam, pale = mix(f"#{cloth}", f"#{dark}", .4), mix(f"#{cloth}", "#ffffff", .1)
+    made = [front.body(14)]
+    cloth_of = made[0].data.attributes["tint"].data
+    for v in made[0].data.vertices: # Between the lapels its back shows, in shade.
+        if v.co.y > -.48 and v.co.z > 0 and abs(v.co.x) < .012 + (v.co.y + .5) * .24:
+            cloth_of[v.index].vector = [c * .3 for c in cloth_of[v.index].vector]
+    for s in (1, -1):
+        made.append(front.sleeve(s, [[.194, -.8, .05], [.206, -.68, .042], [.211, -.52, .02], [.203, -.38, 0], [.185, -.27, -.004], [.16, -.2, -.005], [.132, -.15, -.005]], [.05, .05, .053, .056, .055, .044, .012]))
+        made.append(dye(front.sleeve(s, [[.194, -.803, .05], [.203, -.74, .047]], [.053, .053]), mix(f"#{cloth}", f"#{dark}", .15), .95)) # A cuff
+        made.append(front.strip([[s * .06, -.5], [s * .22, -.39], [s * .42, -.29], [s * .56, -.2], [s * .7, -.12]], [.005, .024, .036, .042, .03], .011, .004, pale, 2)) # A lapel
+        made.append(front.strip([[s * .5, -.15], [s * .9, -.085], [s * 1.7, -.05], [s * 3.12, -.045]], [.02, .026, .028, .028], .012, .005, pale, 2)) # The collar
+        made.append(front.strip([[s * .62, -.81 if long > 1.05 else -.79], [s * .62, -.72], [s * .62, -.645]], [.06, .062, .062], .007, .004, f"#{cloth}", 2)) # A pocket and its welt
+        made.append(front.strip([[s * .62, -.652], [s * .62, -.632]], [.065, .065], .012, .004, pale, 2))
+    made.append(front.strip([[.05, -long + .015], [.05, -.75], [.05, -.5]], [.003] * 3, .004, .004, seam, 1)) # Where it closes
+    if belt:
+        made.append(dye(band([[front.at(a, y, .013) for a in np.linspace(-math.pi, math.pi, 25)] for y in (-.57, -.53)]), pale, .95))
+        made.append(front.strip([[.05, -.578], [.05, -.522]], [.026, .026], .018, .005, f"#{button}", 1))
+    if pocket:
+        made.append(front.strip([[.5, -.41], [.5, -.36], [.5, -.315]], [.042] * 3, .007, .004, f"#{cloth}", 2))
+        made.append(front.strip([[.5, -.322], [.5, -.308]], [.044] * 2, .011, .004, pale, 2))
+        made.append(front.strip([[.5, -.3], [.5, -.282]], [.03] * 2, .012, .004, f"#{pocket}", 1))
+    for i in range(4):
+        x, y, z = front.at(.1, -.53 - .115 * i, .008)
+        made.append(dye(button_of([[0, 0], [.01, 0], [.011, .003], [.007, .004], [0, .003]], [x, y, z], 8, [90, 0, 0]), f"#{button}", .95))
+    return [joined(made)]
+
+
+def band(rows):
+    n = len(rows[0])
+    return skin_of([p for row in rows for p in row], [(i, i + 1, n + i + 1, n + i) for i in range(n - 1)], "belt", 60)
+
+
+def joined(made):
+    """The garment kit's things as one thing of kit.py, their colors kept."""
+    spots, faces, colors = [], [], []
+    for thing in made:
+        layer, first = thing.data.attributes["tint"], len(spots)
+        spots += [tuple(game(*(thing.matrix_world @ v.co))) for v in thing.data.vertices]
+        for face in thing.data.polygons:
+            faces.append([first + v for v in face.vertices])
+            colors += [(*layer.data[v].vector, 1) for v in face.vertices]
+        bpy.data.objects.remove(thing)
+    data = bpy.data.meshes.new("coat")
+    data.from_pydata(spots, [], faces)
+    one = kit._add("coat", data, "#ffffff r0.95", (0, 0, 0), (0, 0, 0))
+    layer = one.data.color_attributes["Color"]
+    for loop_, color in zip(one.data.loops, colors):
+        layer.data[loop_.index].color = color
+    for face in one.data.polygons:
+        face.use_smooth = True
+    one.data.set_sharp_from_angle(angle=.7) # The lapels and pockets lie on the coat, and their edges show.
+    shade([one], .04, .5)
+    return one
+
+
 MAKE = {
-    "coat_white": lambda: soft(coat("e6e3d9", "b9b6ab", "f4f2ea", long=10.2, chest=True, lapel=2.7, tag="1c3580", folds=1.15, faces=1500), rough=.95),
-    "coat_blue": lambda: soft(coat("274284", "172650", "11162a", long=10.0, big_collar=True, lapel=2.5, folds=1.0, faces=1500), rough=.95),
-    "coat_tan": lambda: soft(coat("8f7c5c", "4e4434", "3a2a1c", long=9.6, belt=True, big_collar=True, lapel=2.3, faces=1500), rough=.95),
+    "coat_white": lambda: tailored("e6e3d9", "a5a398", 1.03, "f4f2ea", pocket=COBALT),
+    "coat_blue": lambda: tailored("274284", "121c3c", 1.0, "11162a"),
+    "coat_tan": lambda: tailored("8f7c5c", "4e4434", .98, "3a2a1c", belt=True),
     "coat_frock": lambda: soft(coat("1d1c22", "33313c", "0c0c10", long=11.4, double=True, lapel=3.6, wide=2.0, folds=.8, trim="2a2933", faces=1700), rough=.95),
     **{f"coat_{name}": (lambda c=c, long=long, d=d: soft(coat(c, "2a2622", "171310", long=long, double=d, lapel=2.4, faces=420), rough=.95, most=1000))
        for name, c, long, d in (("small_white", "e2ddd0", 9.4, False), ("small_red", "8a2a20", 9.4, True), ("small_brown", "5a3a24", 8.8, False), ("small_slate", "3a4a5a", 9.6, False), ("small_ink", "2a2c34", 9.8, True), ("small_khaki", "6a6256", 9.2, False))},

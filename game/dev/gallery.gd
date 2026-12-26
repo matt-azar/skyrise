@@ -46,6 +46,7 @@ func _ready() -> void:
 		if prop is Node3D:
 			(prop as Node3D).hide()
 	game.elevator.hide()
+	await get_tree().create_timer(2.0).timeout # The loading screen fades out over the first pictures.
 	var taken := {}
 	for prop: Node in props.get_children():
 		var kind := String(kinds.get(String(prop.name), ""))
