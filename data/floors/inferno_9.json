@@ -20,7 +20,7 @@
     {"id": "back", "kind": "finale_gate", "at": [0, -120.5], "y": 1.2, "yaw": 180, "set": {"leads_to": -17, "stone": "#646c78"}},
     {"id": "horn", "kind": "b18_horn", "at": [-10.8816, -125.0289], "y": 2.2},
     {"id": "alberigo", "kind": "b18_tears", "at": [3.1, -211.5], "yaw": 118},
-    {"id": "line", "kind": "b18_line", "at": [0, 2.2], "y": 3.65},
+    {"id": "line", "kind": "b18_line", "at": [0, 2.24], "y": 3.65},
     {"id": "glass_1", "kind": "b18_glass", "at": [3.2, -160.5], "yaw": 20, "set": {"which": 0}},
     {"id": "glass_2", "kind": "b18_glass", "at": [-1.9, -189.5], "yaw": 200, "set": {"which": 1}},
     {"id": "glass_3", "kind": "b18_glass", "at": [2.4, -218.5], "yaw": 100, "set": {"which": 2, "figure": "b18_supine", "deep": 1.0}},
