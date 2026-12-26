@@ -8,6 +8,7 @@ space of the whole figure, which is easy to imagine and needs no angles:
 
   {"arm_l": (upper, lower), "leg_r": (thigh, shin)}   directions [x, y, z] of any length
   {"hand_l": direction, "foot_l": direction}          otherwise they follow the limb
+  {"turn_l": degrees}                                 rolls the hand about the way it points, with half of it in the forearm
   {"bend": (forward, turn, side)}                     the back, in degrees over its whole length
   {"head": (forward, turn, side)}                     the head and neck, on top of that
   {"curl_l": 0 to 1}                                  the fingers, open to fist (0.25 if left out)
@@ -319,7 +320,10 @@ class Body:
             if bone in aims:
                 a, b, way = aims[bone]
                 r = _onto(r @ (self.head(b) - self.head(a)), way) @ r
-            elif bone.startswith("finger"):
+            if bone[:-2] in ("lowerarm02", "wrist") and how.get(f"turn_{bone[-1].lower()}"):
+                end = self.head(f"finger3-1{bone[-2:]}" if bone.startswith("wrist") else f"wrist{bone[-2:]}")
+                r = _about(r @ (end - self.head(bone)), how[f"turn_{bone[-1].lower()}"] / 2) @ r
+            if bone.startswith("finger"):
                 side = "l" if bone.endswith(".L") else "r"
                 curl = how.get(f"curl_{side}", 0.25)
                 digit, part = int(bone[6]), int(bone[8])

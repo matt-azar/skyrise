@@ -75,13 +75,17 @@ def undress(v, f, tone):
     groups = trimesh.graph.connected_component_labels(trimesh.Trimesh(v, f, process=False).edges, node_count=len(v))
     sizes = {g: np.flatnonzero(groups == g) for g in np.unique(groups)}
     body = max(sizes, key=lambda g: len(sizes[g]))
+    area = np.bincount(groups[f[:, 0]], trimesh.Trimesh(v, f, process=False).area_faces, minlength=groups.max() + 1)
     extra, gone, locks = [], np.zeros(len(v), bool), 0
     for g, ids in sizes.items():
-        if g == body or len(ids) < 8:
+        if g == body:
+            continue
+        if area[g] < 0.004: # Shreds and eyes. They can't be made plainer, and take the triangles of the rest.
+            gone[ids] = True
             continue
         low, high = v[ids].min(0), v[ids].max(0)
         long, wide = high[2] - low[2], high[0] - low[0]
-        if long > 1.2 and wide > 0.2:
+        if long > 1.2 and wide > 0.2 and len(ids) < 600: # More points than that are a body, or a cloak.
             gone[ids] = True
             rows = []
             for t in np.linspace(0, 1, 14):

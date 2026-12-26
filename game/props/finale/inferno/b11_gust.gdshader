@@ -18,6 +18,7 @@ const float SLOPE = 0.0144033;
 varying float here;
 varying float own;
 varying float near;
+varying float thin; // How much of a dot on the screen a streak covers. Far off it would else break into dashes.
 
 void vertex() {
 	vec4 way = INSTANCE_CUSTOM;
@@ -31,6 +32,9 @@ void vertex() {
 	vec3 goes = vec3(sin(a), 0.05 + 0.12 * wave, -cos(a)); // Toward the start of the ledge.
 	vec3 view = CAMERA_POSITION_WORLD - middle;
 	near = smoothstep(puffs ? 1.0 : 0.35, puffs ? 3.0 : 1.2, length(view));
+	float dot_ = length(view) * 2.0 / max(abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y, 1.0);
+	float wide = max(0.011, dot_ * 1.6);
+	thin = 0.011 / wide;
 	view = normalize(view);
 	float reached = smoothstep(1.0 - front * 1.15, 1.0 - front * 1.15 + 0.12, t) * step(front, 0.999) * 0.5;
 	here = max(strength, reached) * smoothstep(0.0, 0.1, t) * (1.0 - smoothstep(0.93, 1.0, t));
@@ -40,7 +44,7 @@ void vertex() {
 		vec3 up = cross(view, side);
 		p = (side * VERTEX.y + up * VERTEX.x) * (1.1 + 1.3 * way.w);
 	} else {
-		p = goes * VERTEX.x * (0.35 + 0.75 * way.w) * (0.4 + 0.6 * here) + side * VERTEX.y * 0.011;
+		p = goes * VERTEX.x * (0.35 + 0.75 * way.w) * (0.4 + 0.6 * here) + side * VERTEX.y * wide;
 	}
 	if (here < 0.004) {
 		p = vec3(0.0);
@@ -58,7 +62,7 @@ void fragment() {
 		ALPHA = room * here * near * (1.0 - smoothstep(0.1, 1.0, length(q))) * smoothstep(0.3, 0.75, cloudy) * 0.3;
 		ALBEDO = color * 0.62;
 	} else {
-		ALPHA = here * near * (1.0 - q.x * q.x) * (1.0 - q.y * q.y) * 0.6;
+		ALPHA = here * near * (1.0 - q.x * q.x) * (1.0 - q.y * q.y) * 0.6 * thin;
 		ALBEDO = color;
 	}
 }

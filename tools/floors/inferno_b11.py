@@ -40,5 +40,5 @@ def build():
     minos_at, minos_y, _ = on(53, 18.5)
     level(-11, 30, [], [], [ground, gate(-11, -1, first, yaw0 % 360, y0, guards=False, stone="#55505f"), gate(-11, 1, last, (yaw1 + 180) % 360, y1, guards=False, stone="#55505f"), P("act", "b11_wind", 0, 0),
                           P("canto_5", "finale_canto", *canto_at, canto_yaw % 360, canto_y, part="inferno", canto=5, stone="#5a5660", key_a=0.4, key_b=0.6), P("lovers", "b11_lovers", 0, 0), P("minos", "b11_minos", *minos_at, (-200 - 53 - 90 - 8) % 360, minos_y),
-                          P("book", "b11_book", *book_at, (-200 - 290 - 90 + 12) % 360, book_y + 0.94), *cloths], [],
+                          P("book", "b11_book", *book_at, (-200 - 290 - 90 + 12) % 360, book_y + 1.0), *cloths], [],
           kinds={f"b11_{kind}": {"script": HERE + f"b11_{kind}.gd", "boxes": []} for kind in ("wind", "lovers", "minos", "book", "cloth")})

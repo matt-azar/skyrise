@@ -138,6 +138,7 @@ func _grow_crowns() -> void:
 	var paint := ShaderMaterial.new()
 	paint.shader = TWIG
 	paint.set_shader_parameter(&"color", Color("#24262a"))
+	paint.set_shader_parameter(&"bark", load(FinaleGround.TEXTURES % ["museum_bark", "color"]))
 	var dice := RandomNumberGenerator.new()
 	dice.seed = 5
 	var places: Array[Transform3D] = []
