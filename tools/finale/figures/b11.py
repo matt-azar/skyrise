@@ -135,7 +135,7 @@ FIGURES = {
     "b11_spread": flying({"tilt": (56, 0, -8), "bend": (-26, 0, 0), "head": (-28, -12, 0), "arm_l": ((1, 0.25, 0.1), (0.9, 0.5, -0.3)), "arm_r": ((-1, 0.1, 0.0), (-0.9, 0.4, -0.35)), "curl_l": 0.05, "curl_r": 0.05,
                           "leg_l": ((0.2, -0.5, -0.9), (0.1, 0.0, -1)), "leg_r": ((-0.14, -0.35, -1), (-0.1, 0.3, -1)), "foot_l": (0, 0.1, -1), "foot_r": (0, 0.3, -1)}, face="pain", wind=(0, 7.5, -7), length=1.7, body={"old": 0.8, "weight": 0.2}),
     # Minos sits at the entrance and sends each one down.
-    "b11_minos": {"face": "stern", "beard": 0.16, "body": {"old": 0.6, "muscle": 0.9, "weight": 0.35, "height": 1.95}, "hair": True, "pose": {"bend": (16, 0, -4), "head": (18, 16, 0), "arm_l": ((0.55, -0.75, 0.35), (-0.15, -0.35, 1)), "arm_r": ((-0.6, -0.6, 0.55), (-0.25, 0.75, 0.75)), "curl_l": 0.75, "curl_r": 0.35,
+    "b11_minos": {"face": "stern", "beard": 0.16, "body": {"old": 0.6, "muscle": 0.9, "weight": 0.35, "height": 1.95}, "hair": "curly", "pose": {"bend": (16, 0, -4), "head": (18, 16, 0), "arm_l": ((0.55, -0.75, 0.35), (-0.15, -0.35, 1)), "arm_r": ((-0.6, -0.6, 0.55), (-0.25, 0.75, 0.75)), "curl_l": 0.75, "curl_r": 0.35,
                   "leg_l": ((0.42, -0.18, 1), (0.05, -1, 0.0)), "leg_r": ((-0.45, -0.12, 1), (-0.08, -1, -0.25)), "foot_l": (0.2, -0.1, 1), "foot_r": (-0.25, -0.15, 1)}, "cloth": {"kind": "cloak", "length": 0.74, "open": 0.8, "wind": (0, 0, -3)}, "add": [tail, crown], "faces": 16000},
 }
 
