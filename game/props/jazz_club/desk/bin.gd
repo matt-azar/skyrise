@@ -13,7 +13,7 @@ var _busy := false
 
 func _ready() -> void:
 	_ideas = Building.read_json(LullDeskTable.WORDS).rejected
-	_ball = ball(0.04, MOUTH, "#efe6cf r0.9")
+	_ball = part(LullShapes.mesh("PaperA"), MOUTH)
 	_ball.visible = false
 	_flat = pivot(MOUTH + Vector3(0, 0.45, 0))
 	box(Vector3(0.2, 0.26, 0.001), Vector3.ZERO, "#efe6cf r0.9", _flat)

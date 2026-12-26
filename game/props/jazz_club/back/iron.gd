@@ -24,14 +24,7 @@ var _changing := false
 func _ready() -> void:
 	remember()
 	_jacket = pivot(Vector3(0, TOP, 0))
-	var cloth := BowlingAssembly.new() # Laid flat, collar to the left.
-	var navy := "#18203f r0.8"
-	cloth.prism(PackedVector2Array([Vector2(-0.3, -0.07), Vector2(-0.26, -0.15), Vector2(0.3, -0.16), Vector2(0.31, 0.0), Vector2(0.3, 0.16), Vector2(-0.26, 0.15), Vector2(-0.3, 0.07)]), 0.012, Vector3(0, 0.006, 0), navy, Vector3(-90, 0, 0))
-	for side: float in [-1.0, 1.0]:
-		cloth.rounded(Vector3(0.42, 0.014, 0.085), 0.006, Vector3(-0.02, 0.016, side * 0.112), navy, Vector3(0, side * 5, 0))
-		cloth.prism(PackedVector2Array([Vector2(-0.31, side * 0.012), Vector2(-0.3, side * 0.07), Vector2(-0.1, side * 0.055), Vector2(0.08, side * 0.004)]), 0.004, Vector3(0, 0.0145, 0), "#d9694f r0.5", Vector3(-90, 0, 0))
-	cloth.ball(Vector3(0.016, 0.008, 0.016), Vector3(0.09, 0.015, 0), "#b8924e r0.32 m0.9", Vector3.ZERO, 10)
-	put(cloth, _jacket)
+	part(LullShapes.mesh("JacketFlat"), Vector3.ZERO, _jacket) # Its collar to the left.
 	for i: int in CREASES:
 		creases.append(1.0)
 		var at := _crease(i)

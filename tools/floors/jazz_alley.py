@@ -118,24 +118,17 @@ for a in range(4):
 for y, r in ((0.2, 0.178), (0.4, 0.155)):
     stool.append(tube([[r * math.cos(math.radians(30 * k)), y, r * math.sin(math.radians(30 * k))] for k in range(13)], 0.009, "#5a3826 r0.6", sides=6))
 stool.append(hit(0.34, 0.6, 0.34, 0, 0, 0))
-stool += [b(0.3, 0.03, 0.28, 0.0, 0.632, 0.0, "#4a5a48 r0.95", 0.014)] # A folded coat for a cushion
+stool += [shaped("CoatFolded", 0, 0.632, 0)] # A folded coat for a cushion
 PROPS["jazz_alley_stool"] = prop(stool, seats=[{"at": [0, 0.66, 0], "size": [0.4, 0.75, 0.4]}])
 PROPS["jazz_alley_sheet"] = prop([b(0.34, 0.46, 0.014, 0, 0, 0.01, "#6e4f34 r0.7", 0.003), b(0.12, 0.035, 0.02, 0, 0.425, 0.02, NICKEL, 0.005), b(0.02, 0.02, 0.03, 0, 0.47, 0.012, IRON)], script=S + "sign_sheet")
 
 
 # --- Band cases
 
-HIDE, TWEED = "#231c1a r0.6", "#6b5638 r0.9"
-cases = [s(1.02, 0.2, 0.42, 0, 0, 0.24, TWEED, 0.05), b(1.03, 0.012, 0.43, 0, 0.1, 0.24, HIDE), s(0.82, 0.17, 0.36, -0.06, 0.2, 0.24, HIDE, 0.05)]
-cases += [b(0.03, 0.05, 0.012, x, 0.08, 0.456, BRASS_PAINT, 0.003) for x in (-0.35, 0.35)] + [tube([[-0.07, 0.12, 0.455], [-0.05, 0.15, 0.49], [0.05, 0.15, 0.49], [0.07, 0.12, 0.455]], 0.009, HIDE)]
+cases = [shaped("CaseTweed", 0, 0, 0.24), hit(1.02, 0.2, 0.42, 0, 0, 0.24), shaped("CaseBlack", -0.06, 0.2, 0.235), hit(0.82, 0.17, 0.36, -0.06, 0.2, 0.24)]
 cases += [lathe([[0, 0], [0.3, 0], [0.31, 0.02], [0.31, 0.26], [0.3, 0.28], [0, 0.28]], 0.83, 0.02, 0.26, "#2c2523 r0.7", 34, turn=[90, 0, 0])] # A drum case, on its edge
 cases += [hit(0.62, 0.62, 0.3, 0.83, 0.0, 0.26), lathe([[0.3105, 0], [0.316, 0.004], [0.316, 0.02], [0.3105, 0.024]], 0.83, 0.15, 0.26, "#574030 r0.6", 34, turn=[90, 0, 0])]
-# A bass fiddle in its cloth, against the wall
-bass = [(0, 0.03), (0.1, 0.0), (0.2, 0.01), (0.28, 0.06), (0.325, 0.14), (0.335, 0.24), (0.32, 0.36), (0.28, 0.47), (0.24, 0.56), (0.222, 0.65), (0.228, 0.74), (0.248, 0.83), (0.248, 0.92), (0.22, 1.0), (0.165, 1.07), (0.11, 1.13), (0.08, 1.2), (0.066, 1.3), (0.06, 1.72), (0.05, 1.81), (0.028, 1.85), (0.0, 1.86)]
-outline = [[x, y] for x, y in bass] + [[-x, y] for x, y in reversed(bass[1:-1])]
-lean = [-4, 0, 0]
-cases += [prism(outline, 0.15, -0.98, 0.0, 0.17, "#2b2622 r0.75", turn=lean), prism([[x * 0.95, 0.025 + y * 0.973] for x, y in outline], 0.2, -0.98, 0.0, 0.17, "#332c26 r0.7", turn=lean), hit(0.6, 1.75, 0.24, -0.98, 0, 0.17)]
-cases += [b(0.024, 0.06, 0.02, -0.98 + side * x, y, 0.172 - y * 0.07 + 0.09, BRASS_PAINT, 0.004) for side in (-1, 1) for x, y in ((0.305, 0.3), (0.205, 0.68), (0.225, 0.93))] + [tube([[-1.06, 0.72, 0.225], [-1.06, 0.735, 0.262], [-0.9, 0.735, 0.262], [-0.9, 0.72, 0.225]], 0.011, "#5a3a24 r0.6")]
+cases += [shaped("FiddleCover", -0.98, 0, 0.19, turn=[-4, 0, 0]), hit(0.6, 1.75, 0.24, -0.98, 0, 0.17)] # A bass fiddle in its cloth, against the wall
 PROPS["jazz_alley_cases"] = prop(cases, script=S + "band_cases")
 
 
@@ -175,12 +168,8 @@ PROPS["jazz_alley_fire_escape"] = prop(escape, script=S + "fire_escape", seats=[
 
 # --- Things that stand about
 
-can = [lathe([[0, 0], [0.2, 0], [0.205, 0.02], [0.225, 0.3], [0.232, 0.31], [0.232, 0.33], [0.227, 0.34], [0.245, 0.6], [0.255, 0.61], [0.25, 0.625], [0.238, 0.62], [0.215, 0.06], [0, 0.06]], 0, 0, 0, ZINC, 26)]
-for k in range(18): # Ribs
-    a = math.radians(20 * k)
-    can.append(b(0.014, 0.52, 0.01, math.sin(a) * 0.233, 0.05, math.cos(a) * 0.233, "#5c6063 r0.55 m0.7", 0.004, turn=[2.4 * math.cos(a), 20 * k, -2.4 * math.sin(a)] if k % 9 == 0 else [0, 20 * k, 0]))
-can += [tube([[side * 0.24, 0.5, -0.06], [side * 0.29, 0.47, -0.04], [side * 0.29, 0.47, 0.04], [side * 0.24, 0.5, 0.06]], 0.007, IRON, sides=6) for side in (-1, 1)] + [hit(0.48, 0.62, 0.48, 0, 0, 0)]
-PROPS["jazz_alley_can"] = prop(can, script=S + "ash_can")
+can = [shaped("AshCan"), hit(0.48, 0.62, 0.48, 0, 0, 0)]
+PROPS["jazz_alley_can"] = prop(can, script=S + "ash_can", merge=True)
 
 milk = [b(0.4, 0.02, 0.3, 0, 0, 0, SLAT)] + [b(0.4, 0.05, 0.014, 0, y, z, CRATE) for y in (0.06, 0.16) for z in (-0.145, 0.145)] + [b(0.014, 0.05, 0.29, x, y, 0, CRATE) for y in (0.06, 0.16) for x in (-0.195, 0.195)]
 milk += [b(0.03, 0.22, 0.03, x, 0, z, SLAT) for x in (-0.18, 0.18) for z in (-0.13, 0.13)] + [hit(0.4, 0.22, 0.3, 0, 0, 0)]

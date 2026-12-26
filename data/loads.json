@@ -4090,6 +4090,8 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "jazz_club": [
+    "res://art/models/jazz_wear/jazz_wear.gltf",
+    "res://art/models/jazz_things/jazz_things.gltf",
     "res://art/models/jazz_band_bass/bass.glb",
     "res://art/models/jazz_band_clarinet/clarinet.glb",
     "res://art/models/jazz_band_cover/cover.glb",

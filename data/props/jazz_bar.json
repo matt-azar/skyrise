@@ -180,8 +180,7 @@
       {"size": [0.6, 0.6, 0.42], "at": [0.07, 0, 0.04], "material": "none"}
     ]},
     "jazz_bar_phone": {"script": "res://game/props/jazz_club/bar/phone.gd", "boxes": [
-      {"size": [0.21, 0.105, 0.19], "at": [0, 0, 0], "material": "#0e0d10 r0.2", "turn": [0, 90, 0], "solid": false, "shape": "prism", "points": [[-0.105, 0], [-0.105, 0.018], [-0.03, 0.105], [0.06, 0.105], [0.085, 0.05], [0.09, 0]]},
-      {"size": [0.215, 0.014, 0.215], "at": [0, 0, 0.008], "material": "#0e0d10 r0.2", "radius": 0.006, "solid": false},
+      {"shape": "model", "scene": "res://art/models/jazz_things/jazz_things.gltf", "only": "PhoneBody", "size": [0.204, 0.13088, 0.204], "at": [0, 0, 0], "material": "none", "solid": false},
       {"size": [0.2, 0.1, 0.2], "at": [0, 0, 0], "material": "none"}
     ]},
     "jazz_bar_stool": {"merge": true, "lods": true, "script": "res://game/props/jazz_club/bar/stool.gd", "seats": [{"at": [0, 0.78, 0], "yaw": 180, "size": [0.42, 1.0, 0.42]}], "boxes": [

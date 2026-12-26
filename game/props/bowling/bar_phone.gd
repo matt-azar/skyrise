@@ -18,6 +18,9 @@ var own := OWN
 var answers: Array[String] = ANSWERS
 var paint := "#6e1d1e r0.2"
 
+var dial_at := DIAL
+var slope := SLOPE
+
 var _receiver: Node3D
 var _rest: Transform3D
 var _wheel: Node3D
@@ -32,13 +35,7 @@ var _call := 0
 
 
 func _ready() -> void:
-	for x: float in [-0.06, 0.06]:
-		for z: float in [-0.028, 0.012]:
-			tube([Vector3(x, 0.1, z), Vector3(x, 0.124, z)], 0.007, paint)
-	_receiver = pivot(Vector3(0, 0.13, -0.008))
-	tube([Vector3(-0.085, 0.004, 0), Vector3(-0.05, 0.02, 0), Vector3(0.05, 0.02, 0), Vector3(0.085, 0.004, 0)], 0.012, paint, _receiver)
-	for side: float in [-1.0, 1.0]:
-		lathe([Vector2(0, -0.022), Vector2(0.024, -0.022), Vector2(0.028, -0.016), Vector2(0.024, 0.004), Vector2(0.012, 0.012), Vector2(0, 0.013)], Vector3(side * 0.09, 0, 0), paint, _receiver)
+	_make_phone()
 	BarMesh.merge(_receiver)
 	_rest = _receiver.transform
 	var cord: Array[Vector3] = []
@@ -46,8 +43,8 @@ func _ready() -> void:
 		var along := i / 89.0
 		cord.append(Vector3(-0.115 - 0.05 * sin(along * PI) + cos(i * 0.9) * 0.005, 0.02 + 0.1 * along * along + sin(i * 0.9) * 0.005, -0.03 + 0.03 * along))
 	tube(cord, 0.0016, "#3a1010 r0.5")
-	var plate := pivot(DIAL)
-	plate.rotation.x = SLOPE
+	var plate := pivot(dial_at)
+	plate.rotation.x = slope
 	cylinder(0.046, 0.006, Vector3.ZERO, "#efe2c6 r0.4", plate)
 	_wheel = pivot(Vector3(0, 0.006, 0), plate)
 	# The finger wheel: a hub and spokes between ten holes.
@@ -77,6 +74,17 @@ func _ready() -> void:
 	station_view.finished.connect(_hang_up)
 	station_view.pressed.connect(_on_pressed)
 	set_process(false)
+
+
+## The rests and the receiver. The body is in the prop's boxes.
+func _make_phone() -> void:
+	for x: float in [-0.06, 0.06]:
+		for z: float in [-0.028, 0.012]:
+			tube([Vector3(x, 0.1, z), Vector3(x, 0.124, z)], 0.007, paint)
+	_receiver = pivot(Vector3(0, 0.13, -0.008))
+	tube([Vector3(-0.085, 0.004, 0), Vector3(-0.05, 0.02, 0), Vector3(0.05, 0.02, 0), Vector3(0.085, 0.004, 0)], 0.012, paint, _receiver)
+	for side: float in [-1.0, 1.0]:
+		lathe([Vector2(0, -0.022), Vector2(0.024, -0.022), Vector2(0.028, -0.016), Vector2(0.024, 0.004), Vector2(0.012, 0.012), Vector2(0, 0.013)], Vector3(side * 0.09, 0, 0), paint, _receiver)
 
 
 func _lift() -> void:
