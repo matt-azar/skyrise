@@ -59,6 +59,7 @@ func _take(who: Player) -> void:
 		return
 	var held := Held.new(&"ice_shard", TITLE, Vector3(0.14, 0.04, 0.14))
 	held.verb = "Throw"
+	held.own_throw = true
 	held.mass = 0.5
 	held.pose = Transform3D(Basis.from_euler(Vector3(0.5, 0.4, 0.15)), Vector3(0.19, -0.2, -0.45))
 	var one := _piece(randi() % 3, 1.0)

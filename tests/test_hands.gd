@@ -144,3 +144,16 @@ func test_things_stack() -> void:
 	var high := Hands.of(game.player).put_down()
 	await get_tree().create_timer(1.0).timeout
 	check(high.global_position.y > low.global_position.y + 0.15, "the second box is not on the first")
+
+
+func test_what_flies_in_its_own_way_does_so_from_both_keys() -> void:
+	await _stand()
+	var held := _made("Paper plane")
+	var flown := [0]
+	held.own_throw = true
+	held.on_use = func(who: Player) -> void:
+		flown[0] += 1
+		Hands.of(who).discard()
+	Hands.of(game.player).throw(1.0)
+	equal(flown[0], 1, "throws")
+	equal(Hands.of(game.player).item, null, "in hand after it")

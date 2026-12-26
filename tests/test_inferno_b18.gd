@@ -148,7 +148,7 @@ func test_inferno_ice_sings() -> void:
 	await physics_frames(10)
 	heap.call("_take", game.player)
 	check(Hands.has(climb, "ice_shard"), "no ice in the hand")
-	Hands.of(game.player).item.on_use.call(game.player)
+	Hands.of(game.player).throw(1.0)
 	check(Hands.of(game.player).item == null, "it is still in the hand")
 	await wait_until(func() -> bool: return (heap.get("_flights") as Array).is_empty(), 26.0, "the ice to lie still")
 	check(heap.struck >= 2, "it doesn't skip")
