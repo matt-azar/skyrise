@@ -255,16 +255,9 @@
       {"size": [2, 0.1, 0.3], "at": [0, 2.5, 0], "material": "walnut", "solid": false},
       {"size": [1.8, 0.014, 0.312], "at": [0, 2.486, 0], "material": "#a9854a r0.32 m1", "solid": false}
     ]},
-    "mezz_club_chair": {"merge": true, "seats": [{"at": [0, 0.46, 0.02], "size": [0.6, 0.92, 0.62]}], "boxes": [
-      {"size": [0.5, 0.09, 0.5], "at": [0, 0.37, 0], "material": "#7a3f1f r0.42", "radius": 0.04, "solid": false},
-      {"size": [0.5, 0.44, 0.08], "at": [0, 0.44, -0.24], "material": "#7a3f1f r0.42", "radius": 0.035, "turn": [-9, 0, 0], "solid": false},
-      {"size": [0.56, 0.035, 0.54], "at": [0, 0.335, 0], "material": "walnut", "radius": 0.01, "solid": false},
-      {"size": [0.04, 0.7, 0.04], "at": [-0.27, 0, -0.24], "material": "walnut", "radius": 0.008, "solid": false},
-      {"size": [0.04, 0.62, 0.04], "at": [-0.27, 0, 0.24], "material": "walnut", "radius": 0.008, "solid": false},
-      {"size": [0.04, 0.7, 0.04], "at": [0.27, 0, -0.24], "material": "walnut", "radius": 0.008, "solid": false},
-      {"size": [0.04, 0.62, 0.04], "at": [0.27, 0, 0.24], "material": "walnut", "radius": 0.008, "solid": false},
-      {"size": [0.05, 0.035, 0.56], "at": [-0.27, 0.61, 0], "material": "walnut", "radius": 0.012, "solid": false},
-      {"size": [0.05, 0.035, 0.56], "at": [0.27, 0.61, 0], "material": "walnut", "radius": 0.012, "solid": false},
+    "mezz_club_chair": {"merge": true, "seats": [{"at": [0, 0.46, 0.02], "size": [0.6, 0.92, 0.62]}], "models": [
+      {"scene": "res://art/models/walnut_club_chair/walnut_club_chair.gltf", "at": [0, 0, 0]}
+    ], "boxes": [
       {"size": [0.56, 0.8, 0.56], "at": [0, 0, 0], "material": "none"}
     ]},
     "mezz_cafe_table": {"merge": true, "boxes": [

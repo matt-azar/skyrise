@@ -1,6 +1,7 @@
 extends Prop
 ## A wall telephone with a crank. It reaches the dispatcher, from anywhere.
 
+const Pieces := preload("res://game/props/mall/pieces.gd")
 const ASK: Array[String] = ["Where is the car?", "Send the car here.", "When does the last car leave?", "Who am I speaking to?"]
 
 @export_enum("dispatcher", "tower", "larkspur", "harbor", "tallow") var place := "larkspur"
@@ -15,11 +16,9 @@ var _open := false
 
 func _ready() -> void:
 	_cone = pivot(Vector3(-0.15, 0.08, 0.06))
-	lathe([Vector2(0, 0), Vector2(0.018, 0), Vector2(0.016, 0.1), Vector2(0.034, 0.16), Vector2(0.034, 0.17), Vector2(0, 0.17)], Vector3(0, -0.12, 0), "#14110f r0.3", _cone)
-	_crank = pivot(Vector3(0.13, 0.02, 0.06))
-	box(Vector3(0.02, 0.012, 0.012), Vector3(0.01, 0, 0), "brass", _crank)
-	box(Vector3(0.012, 0.09, 0.012), Vector3(0.02, 0.04, 0), "brass", _crank)
-	cylinder(0.01, 0.04, Vector3(0.04, 0.08, 0), "#1a1512 r0.4", _crank).rotation.z = PI / 2.0
+	part(Pieces.of("wall_telephone", "Receiver"), Vector3.ZERO, _cone)
+	_crank = pivot(Vector3(0.115, 0.02, 0.06))
+	part(Pieces.of("wall_telephone", "Crank"), Vector3.ZERO, _crank)
 	_line = loop("loop_subway_line", Vector3(0, 0, 0.2), -20.0, 5.0)
 	_station = station("Use the telephone", "[1] to [4]  Speak     [Esc]  Hang up", Vector3(0.4, 0.6, 0.24), Vector3(0, 0, 0.1), Vector3(0, 0.1, 0.62), Vector3(0, 0.02, 0.05))
 	_station.began.connect(_ring_up)

@@ -149,15 +149,12 @@ board.append(tube([[0, 0, -.62], [0, 1.6, -.1]], .018, "#8f6c41 r0.75", sides=8)
 add("log", board, "log")
 plaid = [b(1.34, .012, 1.72, 0, 0, 0, "#8a2c30 r0.95", r=.004)]
 for i in range(5): plaid += [b(1.341, .0125, .07, 0, .0003, -.68 + i * .34, "#33524e r0.95", r=.004), b(.07, .0128, 1.721, -.52 + i * .26, .0005, 0, "#d8c48e r0.95", r=.004)]
-plaid += [b(.46, .1, .3, -.1, .01, -.64, "#e8dcc0 r0.9", r=.048), lathe([[.045, 0], [.047, .02], [.047, .2], [.034, .235], [.034, .26], [.04, .262], [.04, .31], [0, .315]], -.5, .012, .5, "#3a6a5c r0.35 m0.2", 22), lathe([[.0475, .06], [.0475, .13]], -.5, .012, .5, CREAM, 22),
+plaid += [lathe([[.045, 0], [.047, .02], [.047, .2], [.034, .235], [.034, .26], [.04, .262], [.04, .31], [0, .315]], -.5, .012, .5, "#3a6a5c r0.35 m0.2", 22), lathe([[.0475, .06], [.0475, .13]], -.5, .012, .5, CREAM, 22),
           b(.19, .012, .24, .44, .012, .62, "#1f2a3f r0.6", r=.003, turn=[0, 12, 0]), b(.176, .024, .226, .44, .022, .62, "#e8e2d0 r0.9", turn=[0, 12, 0]),
           lathe([[.013, 0], [.013, .1], [.022, .13], [.022, .15], [.019, .15], [0, .135]], .38, .03, .36, STEEL, 16, turn=[90, 40, 0])]
-add("blanket", plaid, "blanket")
+add("blanket", plaid, "blanket", models=[model("diner_bedding", -.1, .014, -.64, only=["Pillow"])])
 add("lamp", [cyl(.13, .02, 0, .19, .012, TURQUOISE, turn=[90, 0, 0]), tube([[0, .2, 0], [0, .23, .12], [0, .24, .28], [0, .2, .39], [0, .1, .42]], .013, TURQUOISE, sides=10), lathe([[.17, 0], [.155, .02], [.09, .07], [.045, .095], [.035, .14], [0, .142]], 0, 0, .42, TURQUOISE, 28), lathe([[.166, .004], [0, .05]], 0, 0, .42, "#fff2cc r0.5 g0.5", 28), sph(.075, .1, .075, 0, -.05, .42, "#ffe9b4 r0.3 g3", sides=14)], "lamp")
-owl = [lathe([[.02, 0], [.06, .02], [.075, .08], [.068, .15], [.06, .175], [.066, .21], [.05, .25], [0, .262]], 0, 0, 0, "#6d5a44 r0.95", 18), sph(.09, .13, .03, 0, .045, .062, "#cdbd9c r0.95", sides=12)]
-for x in (-1, 1): owl += [sph(.05, .055, .02, x * .025, .185, .055, "#d8ccb0 r0.95", sides=12), sph(.024, .024, .012, x * .024, .2, .064, "#e8a020 r0.2 g0.5", sides=10), sph(.012, .012, .008, x * .024, .206, .0695, "#050505 r0.2", sides=8), prism([[-.014, 0], [.014, 0], [x * .006, .045]], .012, x * .04, .238, .02, "#5a4936 r0.95"), sph(.03, .14, .1, x * .07, .05, -.01, "#54432f r0.95", sides=10)]
-owl.append(prism([[-.008, .02], [.008, .02], [0, 0]], .02, 0, .178, .068, "#c8a050 r0.6"))
-add("owl", owl)
+add("owl", [hit(.12, .26, .11, 0, 0, 0)], models=[model("diner_owl")])
 
 # --- The telephones. The back is at z 0 and the front faces +z.
 
@@ -208,8 +205,8 @@ couch = [b(1.86, .16, .78, 0, .14, 0, OFFICE, r=.03, solid=True), b(1.86, .46, .
 for x in (-.46, .46): couch += [b(.88, .16, .62, x, .29, .07, VINYL, r=.06, solid=True)]
 for x in (-1, 1): couch += [b(.12, .1, .72, x * .92, .5, .0, "#8a6a48 r0.45", r=.03, solid=True), tube([[x * .92, .5, -.3], [x * .92, .14, -.3]], .015, "chrome", sides=8), tube([[x * .92, .5, .3], [x * .92, .02, .3]], .015, "chrome", sides=8)]
 for x in (-.75, .75): couch += [cyl(.03, .14, x, 0, z, "chrome") for z in (-.3,)]
-couch += [b(.44, .1, .34, -.66, .47, .04, "#e8dcc0 r0.9", r=.045, turn=[10, 18, 0]), b(.6, .03, .6, .55, .455, .08, "#d8c48e r0.95", r=.012, turn=[0, 6, 0])] # Mel sleeps here on Saturdays.
-add("couch", couch, seats=[{"at": [-.1, .46, .08], "size": [.6, 1.0, .7]}, {"at": [.55, .49, .08], "size": [.6, 1.0, .7]}])
+# Mel sleeps here on Saturdays.
+add("couch", couch, models=[model("diner_bedding", -.66, .465, .04, turn=[8, 18, 0], only=["Pillow"]), model("diner_bedding", .55, .452, .07, 6, only=["Throw"])], seats=[{"at": [-.1, .46, .08], "size": [.6, 1.0, .7]}, {"at": [.55, .49, .08], "size": [.6, 1.0, .7]}])
 low = [s(.84, .025, .44, 0, .38, 0, LAMINATE, r=.01), b(.85, .014, .45, 0, .384, 0, STEEL, r=.006)]
 for x in (-.34, .34):
     for z in (-.15, .15): low.append(tube([[x, .38, z], [x * 1.12, 0, z * 1.15]], .009, DARK, sides=8))
@@ -289,9 +286,7 @@ crate = [hit(.6, .32, .42, 0, 0, 0), b(.58, .02, .4, 0, .02, 0, WOOD)]
 for s_ in (-1, 1):
     for i in range(3): crate += [b(.6, .085, .014, 0, .02 + i * .1, s_ * .2, "#a5804f r0.8"), b(.014, .085, .4, s_ * .293, .02 + i * .1, 0, "#a5804f r0.8")]
 # In it: an umbrella, a glove, a shoe in bronze, a hat, a house key on the rim.
-crate += [tube([[-.24, .2, -.12], [.2, .36, .08]], .022, "#1c2b4a r0.8", sides=10), tube([[.2, .36, .08], [.29, .4, .12], [.31, .37, .13]], .009, WOOD, sides=8), lathe([[.15, 0], [.15, .008], [.085, .012], [.08, .09], [0, .1]], -.1, .24, .06, "#6a5a44 r0.95", 24), lathe([[.0815, .014], [.0805, .035]], -.1, .24, .06, "#2a2018 r0.7", 24),
-          b(.07, .05, .13, .14, .22, -.09, "#9a6a34 r0.3 m0.85", r=.022), b(.1, .02, .16, .05, .25, .12, "#8a2c30 r0.9", r=.009, turn=[0, 30, 8])]
-add("lost_box", crate)
+add("lost_box", crate, models=[model("diner_lost_things")])
 top = [lathe([[0, 0], [.17, 0], [.17, .1], [.165, .1], [.165, .01], [0, .01]], 0, 0, 0, "#b8892f r0.4 m0.5", 28)] # On the highest shelf: a round tin of gold paper stars, never opened, and a doll of the sky.
 for i in range(16): top.append(prism(star(.022), .0015, .1 * math.cos(i * 2.4) * (i / 16) ** .5, .03, .1 * math.sin(i * 2.4) * (i / 16) ** .5, "#ecc860 r0.3 m0.6", turn=[-90 + 8 * (i % 3), 25 * i, 0]))
 add("star_tin", top)
@@ -308,8 +303,7 @@ stand += [lathe([[.15, .005], [.155, .012], [.09, .014], [.083, .11], [.05, .118
 add("coat_stand", stand)
 K["diner_yard_coat_stand"]["script"] = "res://game/props/coat_stand.gd"
 basket = [lathe([[.11, 0], [.15, .3], [.146, .3], [.107, .01], [0, .01]], 0, 0, 0, OFFICE, 24), hit(.24, .3, .24, 0, 0, 0)] # Letters he began.
-for i in range(9): basket.append(b(.085, .07, .08, .06 * math.cos(i * 2.2), .12 + .02 * i, .06 * math.sin(i * 2.2), "#efe9da r0.95", r=.03, turn=[i * 40, i * 70, i * 25]))
-add("basket", basket)
+add("basket", basket, models=[model("diner_bedding", only=["Papers"])])
 
 wprops(apart=True, name="diner_yard", props=K)
 

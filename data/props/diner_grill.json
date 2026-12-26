@@ -540,14 +540,8 @@
       {"size": [0.076, 0.07, 0.076], "at": [0.03, 0.3, 0.34], "material": "#79a84c r0.6", "solid": false, "shape": "lathe", "points": [[0, 0], [0.025, 0.006], [0.038, 0.034], [0.025, 0.064], [0, 0.07]], "sides": 12},
       {"size": [0.076, 0.07, 0.076], "at": [0.13, 0.3, 0.34], "material": "#79a84c r0.6", "solid": false, "shape": "lathe", "points": [[0, 0], [0.025, 0.006], [0.038, 0.034], [0.025, 0.064], [0, 0.07]], "sides": 12}
     ]},
-    "diner_grill_stores": {"merge": true, "lods": true, "boxes": [
+    "diner_grill_stores": {"merge": true, "models": [{"scene": "res://art/models/diner_flour_sacks/diner_flour_sacks.gltf", "at": [0, 0, 0]}, {"scene": "res://art/models/food_potatoes/food_potatoes.gltf", "at": [0.7, 0.215, 0], "turn": [0, 40, 0]}], "lods": true, "boxes": [
       {"size": [0.9, 0.75, 0.6], "at": [0, 0, 0], "material": "none"},
-      {"size": [0.5, 0.3, 0.5], "at": [-0.2, 0, 0], "material": "#cdb68a r1", "radius": 0.096, "turn": [0, 0, 0], "solid": false},
-      {"size": [0.275, 0.09, 0.004], "at": [-0.2, 0.108, 0.25], "material": "#c4202b r0.3", "turn": [0, 0, 0], "solid": false},
-      {"size": [0.4, 0.34, 0.46], "at": [0.24, 0, 0.02], "material": "#cdb68a r1", "radius": 0.10880000000000001, "turn": [0, 12, 0], "solid": false},
-      {"size": [0.22, 0.102, 0.004], "at": [0.2878, 0.1224, 0.245], "material": "#3fb5ac r0.35", "turn": [0, 12, 0], "solid": false},
-      {"size": [0.48, 0.28, 0.44], "at": [-0.12, 0.29, -0.03], "material": "#cdb68a r1", "radius": 0.08960000000000001, "turn": [0, -8, 0], "solid": false},
-      {"size": [0.264, 0.084, 0.004], "at": [-0.1506, 0.3908, 0.1879], "material": "#c4202b r0.3", "turn": [0, -8, 0], "solid": false},
       {"size": [0.42, 0.25, 0.38], "at": [0.7, 0.01, 0], "material": "#4a3522 r0.9", "solid": false},
       {"size": [0.44, 0.0753, 0.014], "at": [0.7, 0.006, -0.2], "material": "#b98a55 r0.6", "solid": false},
       {"size": [0.44, 0.0753, 0.014], "at": [0.7, 0.006, 0.2], "material": "#b98a55 r0.6", "solid": false},
@@ -561,19 +555,6 @@
       {"size": [0.44, 0.0753, 0.014], "at": [0.7, 0.1927, 0.2], "material": "#b98a55 r0.6", "solid": false},
       {"size": [0.014, 0.0753, 0.4], "at": [0.48, 0.1927, 0], "material": "#b98a55 r0.6", "solid": false},
       {"size": [0.014, 0.0753, 0.4], "at": [0.92, 0.1927, 0], "material": "#b98a55 r0.6", "solid": false},
-      {"size": [0.075, 0.06, 0.07], "at": [0.7, 0.25, 0], "material": "#a47a48 r0.9", "solid": false, "shape": "sphere", "sides": 9},
-      {"size": [0.085, 0.06, 0.07], "at": [0.7312, 0.262, -0.0298], "material": "#a47a48 r0.9", "solid": false, "shape": "sphere", "sides": 9},
-      {"size": [0.095, 0.06, 0.07], "at": [0.6349, 0.274, 0.005], "material": "#a47a48 r0.9", "solid": false, "shape": "sphere", "sides": 9},
-      {"size": [0.075, 0.06, 0.07], "at": [0.7635, 0.25, 0.0426], "material": "#a47a48 r0.9", "solid": false, "shape": "sphere", "sides": 9},
-      {"size": [0.085, 0.06, 0.07], "at": [0.6839, 0.262, -0.0796], "material": "#a47a48 r0.9", "solid": false, "shape": "sphere", "sides": 9},
-      {"size": [0.095, 0.06, 0.07], "at": [0.6446, 0.274, 0.0763], "material": "#a47a48 r0.9", "solid": false, "shape": "sphere", "sides": 9},
-      {"size": [0.075, 0.06, 0.07], "at": [0.8093, 0.25, -0.0257], "material": "#a47a48 r0.9", "solid": false, "shape": "sphere", "sides": 9},
-      {"size": [0.085, 0.06, 0.07], "at": [0.5915, 0.262, -0.0493], "material": "#a47a48 r0.9", "solid": false, "shape": "sphere", "sides": 9},
-      {"size": [0.095, 0.06, 0.07], "at": [0.7449, 0.274, 0.1074], "material": "#a47a48 r0.9", "solid": false, "shape": "sphere", "sides": 9},
-      {"size": [0.075, 0.06, 0.07], "at": [0.7528, 0.25, -0.1121], "material": "#a47a48 r0.9", "solid": false, "shape": "sphere", "sides": 9},
-      {"size": [0.085, 0.06, 0.07], "at": [0.5677, 0.262, 0.0542], "material": "#a47a48 r0.9", "solid": false, "shape": "sphere", "sides": 9},
-      {"size": [0.095, 0.06, 0.07], "at": [0.8462, 0.274, 0.0401], "material": "#a47a48 r0.9", "solid": false, "shape": "sphere", "sides": 9},
-      {"size": [0.075, 0.06, 0.07], "at": [0.6197, 0.25, -0.1211], "material": "#a47a48 r0.9", "solid": false, "shape": "sphere", "sides": 9},
       {"size": [0.46, 0.3, 0.42], "at": [0.7, 0, 0], "material": "none"}
     ]},
     "diner_grill_staff_table": {"merge": true, "lods": true, "boxes": [

@@ -1,46 +1,10 @@
 [gd_scene format=3]
-; built from dc6c30a6d7e7313404329857d0880b91 as b414708c0d7179340f7cb44d7044a4f1
+; built from 31098ebbd7cb7d557a51d70c610f478a as f1db6879415902bce9eda5cb0af77ebe
 
-[ext_resource type="Script" path="res://game/props/office80/snow_globe.gd" id="ext_1"]
-
-[sub_resource type="StandardMaterial3D" id="paint_c0ef06ea26"]
-resource_name = "#3a2418 r0.4"
-albedo_color = Color(0.22745098, 0.14117648, 0.09411765, 1)
-roughness = 0.4
-
-[sub_resource type="CylinderMesh" id="box_1"]
-lightmap_size_hint = Vector2i(5, 5)
-material = SubResource("paint_c0ef06ea26")
-add_uv2 = true
-top_radius = 0.0425
-bottom_radius = 0.0425
-height = 0.03
-radial_segments = 32
-rings = 0
-
-[sub_resource type="StandardMaterial3D" id="paint_d938964901"]
-resource_name = "#b08a44 r0.35 m1"
-albedo_color = Color(0.6901961, 0.5411765, 0.26666668, 1)
-metallic = 1.0
-roughness = 0.35
-
-[sub_resource type="CylinderMesh" id="box_2"]
-lightmap_size_hint = Vector2i(5, 4)
-material = SubResource("paint_d938964901")
-add_uv2 = true
-top_radius = 0.035
-bottom_radius = 0.035
-height = 0.006
-radial_segments = 32
-rings = 0
+[ext_resource type="PackedScene" path="res://art/models/tower_globe/tower_globe.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/office80/snow_globe.gd" id="ext_2"]
 
 [node name="Office80SnowGlobe" type="StaticBody3D" unique_id=1391488312]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 
-[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
-mesh = SubResource("box_1")
-
-[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.031999998, 0)
-mesh = SubResource("box_2")
+[node name="TowerGlobe0" parent="." unique_id=8212268 instance=ExtResource("ext_1")]

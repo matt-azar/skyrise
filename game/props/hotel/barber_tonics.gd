@@ -1,13 +1,15 @@
 extends Prop
 ## Bottles of tonic to take down, splash on and put back.
 
+const Pieces := preload("res://game/props/mall/pieces.gd")
+## Each one's name, and what it does. Their shapes are Tonic0 to Tonic5 of the model.
 const TONICS: Array[Array] = [
-	["Merrow's Bay Water", "#2f6a58 r0.1 a0.85", "It smells of cloves and bay leaves."],
-	["Dr. Pell's Restorative", "#8a4a1c r0.1 a0.88", "It stings for a moment."],
-	["Violet Hour", "#5a3a78 r0.1 a0.85", "It smells of violets."],
-	["Old Lamplight", "#b8862c r0.1 a0.85", "It smells of oranges."],
-	["Second Wind", "#a8c4c8 r0.1 a0.75", "It smells of peppermint."],
-	["Gentleman's Alibi", "#201c22 r0.12", "It smells of cigars."],
+	["Merrow's Bay Water", "It smells of cloves and bay leaves."],
+	["Dr. Pell's Restorative", "It stings for a moment."],
+	["Violet Hour", "It smells of violets."],
+	["Old Lamplight", "It smells of oranges."],
+	["Second Wind", "It smells of peppermint."],
+	["Gentleman's Alibi", "It smells of cigars."],
 ]
 const STEP := 0.105
 
@@ -47,7 +49,7 @@ func _make(i: int) -> Held:
 	held.verb = "Splash some on"
 	held.on_use = func(player: Player) -> void:
 		Sounds.play(held, "splat", Vector3.ZERO, -20.0, 1.7)
-		Captions.say(player, TONICS[i][2])
+		Captions.say(player, TONICS[i][1])
 		var tween := held.create_tween()
 		tween.tween_property(held, "rotation:z", 1.0, 0.18)
 		tween.tween_property(held, "rotation:z", 0.0, 0.3)
@@ -57,10 +59,7 @@ func _make(i: int) -> Held:
 func _fill(bottle: Node3D, i: int) -> void:
 	var wide := 0.036 + 0.004 * (i % 3)
 	var tall := 0.13 + 0.02 * (i % 2)
-	var outline := PackedVector2Array([Vector2(0, 0), Vector2(wide, 0), Vector2(wide, tall * 0.8), Vector2(wide * 0.8, tall * 0.95), Vector2(0.013, tall), Vector2(0.012, tall + 0.05), Vector2(0.0, tall + 0.05)])
-	Blocks.add_mesh(bottle, "Glass", Shapes.lathe(outline, Blocks.material(TONICS[i][1]), 16), Vector3.ZERO)
-	Blocks.add_mesh(bottle, "Cap", Shapes.lathe(PackedVector2Array([Vector2(0.016, 0), Vector2(0.018, 0.02), Vector2(0.008, 0.035), Vector2(0, 0.036)]), Blocks.material("hotel_gold"), 12), Vector3(0, tall + 0.048, 0))
-	Blocks.add_mesh(bottle, "Label", Shapes.lathe(PackedVector2Array([Vector2(wide + 0.0008, tall * 0.2), Vector2(wide + 0.0008, tall * 0.68)]), Blocks.material("#e9dcb8 r0.8"), 16), Vector3.ZERO)
+	Blocks.add_mesh(bottle, "Glass", Pieces.of("barber_bottles", "Tonic%d" % i), Vector3.ZERO)
 	var label := Label3D.new()
 	label.text = String(TONICS[i][0]).replace(" ", "\n")
 	label.font = Lettering.font("deco")

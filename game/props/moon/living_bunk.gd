@@ -77,15 +77,9 @@ func _show() -> void:
 func _make_bed() -> void:
 	var blanket: String = ["#4f6256", "#a84e2a", "#6f7a3a", "#c89a34", "#8fa392", "#3f4a52", "#8a4a2c"][who]
 	var neat := who == 0
-	rounded(Vector3(1.86, 0.1, 0.82), 0.035, Vector3(0, TOP - 0.05, -0.46), "#e9ebe5 r0.9")
-	rounded(Vector3(0.36, 0.1, 0.56), 0.045, Vector3(-0.72, TOP + 0.045, -0.46), "#f0efe8 r0.9").rotation.y = 0.0 if neat else 0.12
-	rounded(Vector3(1.34, 0.03, 0.845), 0.012, Vector3(0.265, TOP + 0.012, -0.458), blanket + " r0.95")
-	rounded(Vector3(0.2, 0.034, 0.848), 0.012, Vector3(-0.38, TOP + 0.0125, -0.458), "#f0efe8 r0.9")
-	if not neat:
-		rounded(Vector3(0.5, 0.05, 0.62), 0.024, Vector3(0.1, TOP + 0.035, -0.5), blanket + " r0.95").rotation.y = 0.3
-	for x: float in [-0.2, 0.62]: # Straps, or the blankets would drift off with the sleeper.
-		box(Vector3(0.05, 0.004, 0.852), Vector3(x, TOP + (0.03 if neat else 0.029), -0.458), "#2a2d2e r0.8")
-		rounded(Vector3(0.06, 0.012, 0.045), 0.004, Vector3(x, TOP + 0.034, -0.16), "#b4b9bb r0.3 m0.8")
+	var bed := pivot(Vector3(0, TOP, 0))
+	part(MoonLivingKit.Pieces.of("moon_bedding", "Bed"), Vector3.ZERO, bed)
+	bed.add_child(MoonLivingKit.dyed("moon_bedding", "Neat" if neat else "Slept", blanket + " r0.95"))
 	_bed = station("Lie down", "", Vector3(1.5, 0.06, 0.7), Vector3(-0.05, TOP + 0.045, -0.42), Vector3(-0.62, TOP + 0.24, -0.46), Vector3(0.9, TOP + 0.34, -0.3))
 	_bed.field_of_view = 78.0
 	_bed.began.connect(func() -> void:
@@ -248,10 +242,10 @@ func _make_calloway() -> void:
 	_pin("ranger", 0.22, Vector3(HALF - 0.012, TOP + 0.42, -0.28), true, -0.05)
 	_paper("calloway", Vector3(0.38, TOP + 0.064, -0.4), -0.25, true)
 	# Rocks, along the foot of the bed.
-	for i: int in 5:
-		var rock := ball(0.03 + 0.008 * (i % 3), Vector3(0.84 - 0.03 * (i % 2), TOP + 0.05, -0.76 + i * 0.13), ["#8d8a84 r1", "#6d6a66 r1", "#a8a49a r1"][i % 3])
-		rock.scale = Vector3(1.0, 0.7, 1.25)
-		rock.rotation.y = i * 1.2
+	var rocks := pivot(Vector3(0.84, TOP + 0.03, -0.5))
+	rocks.rotation.y = PI / 2.0
+	rocks.scale = Vector3(1.5, 1.2, 1.2)
+	part(MoonLivingKit.Pieces.of("moon_locker_things", "Rocks"), Vector3.ZERO, rocks)
 
 
 func _make_pokorny() -> void:
@@ -302,7 +296,7 @@ func _make_achterberg() -> void:
 		cylinder(0.026, 0.05, at + Vector3(0, 0.025, 0), "#e9ebe5 r0.4")
 		var sprout := MeshInstance3D.new()
 		sprout.mesh = MoonLivingKit.lettuce()
-		sprout.material_override = MoonLivingKit.thin("#93b84a", 0.65)
+		sprout.material_override = MoonLivingKit.leaf("#93b84a")
 		sprout.scale = Vector3.ONE * (0.3 + 0.08 * i)
 		sprout.rotation.y = i * 2.0
 		pivot(at + Vector3(0, 0.048, 0)).add_child(sprout)
@@ -361,7 +355,7 @@ func _make_ivy() -> void:
 	_pin("yellowstone", 0.28, Vector3(-0.45, TOP + 0.4, -DEEP + 0.004), false, 0.02)
 	_shelf(-0.2, 0.6)
 	var end := _books(-0.17, ["#3a4a34", "#c8b88a", "#4a2a22", "#23364a"])
-	MoonLivingKit.mug(self, pivot(Vector3(end + 0.12, TOP + 0.348, -DEEP + 0.075)), "#e9ebe5 r0.35")
+	part(MoonLivingKit.Pieces.of("moon_supper", "Mug"), Vector3.ZERO, pivot(Vector3(end + 0.12, TOP + 0.348, -DEEP + 0.075)))
 
 
 func _make_linen() -> void:

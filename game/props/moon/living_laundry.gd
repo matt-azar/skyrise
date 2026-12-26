@@ -23,11 +23,10 @@ func _ready() -> void:
 		var at := (i - 3) * 0.42
 		var pair := pivot(Vector3(at, HIGH + 0.04 * pow(at / LONG * 2.0, 2.0), 0))
 		for side: float in [-1.0, 1.0]:
-			var sock := part(Shapes.prism(PackedVector2Array([Vector2(-0.04, 0), Vector2(0.04, 0), Vector2(0.036, -0.2), Vector2(0.05, -0.24), Vector2(0.115, -0.265), Vector2(0.125, -0.295), Vector2(0.105, -0.318), Vector2(0.0, -0.318), Vector2(-0.035, -0.29), Vector2(-0.038, -0.2)]), 0.02, Blocks.material(colors[i] + " r0.95")), Vector3(side * 0.05 - 0.02, 0, side * 0.012), pair)
+			var sock := MoonLivingKit.dyed("moon_sock", "moon_sock", colors[i] + " r0.95")
+			sock.position = Vector3(side * 0.05 - 0.02, 0, side * 0.012)
 			sock.rotation.y = side * 0.12
-			box(Vector3(0.082, 0.02, 0.022), Vector3(side * 0.05 - 0.02, -0.03, side * 0.012), "#e9ebe5 r0.95", pair)
-			rounded(Vector3(0.014, 0.06, 0.03), 0.004, Vector3(side * 0.05 - 0.02, 0.005, side * 0.012), "#b08a5c r0.7", pair)
-		MoonLivingKit.Squash.parts(pair)
+			pair.add_child(sock)
 		_pairs.append(pair)
 		_swing.append(0.0)
 		_phase.append(0.0)

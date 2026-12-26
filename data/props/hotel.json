@@ -617,21 +617,13 @@
       {"size": [1.08, 1.7, 1.8], "at": [0, 0, 0], "material": "hotel_walnut", "radius": 0.018, "solid": false, "shape": "tube", "points": [[-0.54, 1.7, -0.06], [-0.54, 0.05, -0.9]], "sides": 8},
       {"size": [1.08, 1.7, 1.8], "at": [0, 0, 0], "material": "hotel_walnut", "radius": 0.018, "solid": false, "shape": "tube", "points": [[0.54, 1.7, -0.06], [0.54, 0.05, -0.9]], "sides": 8}
     ]},
-    "hotel_stage_stores": {"merge": true, "boxes": [
-      {"size": [0.7, 0.5, 0.5], "at": [0, 0, 0], "material": "wood"},
-      {"size": [0.5, 0.4, 0.45], "at": [0.03, 0.5, 0.02], "material": "#6a5a44 r0.8"},
-      {"size": [0.72, 0.05, 0.52], "at": [0, 0.1, 0], "material": "#4a3a28 r0.8", "solid": false},
-      {"size": [0.72, 0.05, 0.52], "at": [0, 0.36, 0], "material": "#4a3a28 r0.8", "solid": false},
-      {"size": [0.04, 0.41, 0.46], "at": [0.03, 0.5, 0.02], "material": "#3a2a1c r0.7", "solid": false},
-      {"size": [0.22, 1.9, 0.22], "at": [0.62, 0, 0.02], "material": "#7a2430 r0.9", "solid": false, "shape": "cylinder"},
-      {"size": [0.18, 2.1, 0.18], "at": [0.86, 0, -0.05], "material": "#2a4a5a r0.9", "solid": false, "shape": "cylinder"},
-      {"size": [0.02, 2.1, 0.02], "at": [0.86, 0.02, -0.05], "material": "#e9ddc2 r0.6", "solid": false, "shape": "cylinder"},
-      {"size": [0.3, 0.28, 0.3], "at": [-0.55, 0, 0.15], "material": "#b09a70 r0.95", "solid": false, "shape": "lathe", "points": [[0.0001, 0], [0.13, 0.01], [0.15, 0.1], [0.1, 0.2], [0.03, 0.24], [0.04, 0.28]], "sides": 12},
-      {"size": [0.3, 0.28, 0.3], "at": [-0.62, 0, -0.15], "material": "#b09a70 r0.95", "solid": false, "shape": "lathe", "points": [[0.0001, 0], [0.13, 0.01], [0.15, 0.1], [0.1, 0.2], [0.03, 0.24], [0.04, 0.28]], "sides": 12},
-      {"size": [0.3, 0.28, 0.3], "at": [-0.85, 0, 0.05], "material": "#b09a70 r0.95", "solid": false, "shape": "lathe", "points": [[0.0001, 0], [0.13, 0.01], [0.15, 0.1], [0.1, 0.2], [0.03, 0.24], [0.04, 0.28]], "sides": 12},
-      {"size": [0.26, 0.02, 0.26], "at": [0, 0.93, 0.02], "material": "#c0a878 r0.95", "solid": false, "shape": "lathe", "points": [[0.1, -0.02], [0.13, 0], [0.1, 0.02], [0.07, 0], [0.1, -0.02]], "sides": 16},
-      {"size": [0.26, 0.02, 0.26], "at": [0, 0.965, 0.02], "material": "#c0a878 r0.95", "solid": false, "shape": "lathe", "points": [[0.1, -0.02], [0.13, 0], [0.1, 0.02], [0.07, 0], [0.1, -0.02]], "sides": 16},
-      {"size": [0.26, 0.02, 0.26], "at": [0, 1, 0.02], "material": "#c0a878 r0.95", "solid": false, "shape": "lathe", "points": [[0.1, -0.02], [0.13, 0], [0.1, 0.02], [0.07, 0], [0.1, -0.02]], "sides": 16},
+    "hotel_stage_stores": {"merge": true, "models": [
+      {"scene": "res://art/models/stage_crates/stage_crates.gltf", "at": [0, 0, 0]},
+      {"scene": "res://art/models/scenery_rolls/scenery_rolls.gltf", "at": [0.74, 0, -0.015]},
+      {"scene": "res://art/models/stage_sandbags/stage_sandbags.gltf", "at": [-0.55, 0, 0]}
+    ], "boxes": [
+      {"size": [0.7, 0.5, 0.5], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.5, 0.4, 0.45], "at": [0.03, 0.5, 0.02], "material": "none"},
       {"size": [0.5, 1.9, 0.3], "at": [0.72, 0, 0], "material": "none"}
     ]},
     "hotel_stage_board": {"merge": true, "script": "res://game/props/hotel/ball_light_board.gd", "boxes": [
@@ -7482,13 +7474,14 @@
       {"size": [0.012, 0.128, 0.01], "at": [0.108, 0.15, 0.094], "material": "hotel_walnut", "solid": false},
       {"size": [0.18, 0.05, 0.006], "at": [0, 0.098, 0.0925], "material": "hotel_gold", "solid": false}
     ]},
-    "hotel_barber_shelf": {"merge": true, "boxes": [
+    "hotel_barber_shelf": {"merge": true, "models": [
+      {"scene": "res://art/models/barber_bottles/barber_bottles.gltf", "at": [0.17, 0.03, 0.12], "only": ["Tonic3"]},
+      {"scene": "res://art/models/barber_bottles/barber_bottles.gltf", "at": [0.27, 0.03, 0.13], "turn": [0, 12, 0], "only": ["Tonic0"]},
+      {"scene": "res://art/models/barber_bottles/barber_bottles.gltf", "at": [0.36, 0.03, 0.12], "turn": [0, -20, 0], "scale": 0.9, "only": ["Tonic1"]}
+    ], "boxes": [
       {"size": [0.9, 0.03, 0.26], "at": [0, 0, 0.13], "material": "hotel_walnut", "radius": 0.008, "solid": false},
       {"size": [0.72, 0.01, 0.4], "at": [0, 0, 0], "material": "hotel_gold", "radius": 0.009, "solid": false, "shape": "tube", "points": [[-0.36, -0.18, 0.01], [-0.36, -0.05, 0.08], [-0.36, 0, 0.2]], "sides": 8},
-      {"size": [0.72, 0.01, 0.4], "at": [0, 0, 0], "material": "hotel_gold", "radius": 0.009, "solid": false, "shape": "tube", "points": [[0.36, -0.18, 0.01], [0.36, -0.05, 0.08], [0.36, 0, 0.2]], "sides": 8},
-      {"size": [0.07, 0.2, 0.07], "at": [0.25, 0.03, 0.12], "material": "#2f6a58 r0.1", "solid": false, "shape": "lathe", "points": [[0, 0], [0.035, 0], [0.035, 0.15], [0.012, 0.18], [0.012, 0.2], [0, 0.2]], "sides": 14},
-      {"size": [0.06, 0.16, 0.06], "at": [0.34, 0.03, 0.12], "material": "#8a4a1c r0.1", "solid": false, "shape": "lathe", "points": [[0, 0], [0.03, 0], [0.03, 0.12], [0.012, 0.144], [0.012, 0.16], [0, 0.16]], "sides": 14},
-      {"size": [0.044, 0.13, 0.044], "at": [0.4, 0.03, 0.12], "material": "#5a3a78 r0.1", "solid": false, "shape": "lathe", "points": [[0, 0], [0.022, 0], [0.022, 0.0975], [0.012, 0.117], [0.012, 0.13], [0, 0.13]], "sides": 14}
+      {"size": [0.72, 0.01, 0.4], "at": [0, 0, 0], "material": "hotel_gold", "radius": 0.009, "solid": false, "shape": "tube", "points": [[0.36, -0.18, 0.01], [0.36, -0.05, 0.08], [0.36, 0, 0.2]], "sides": 8}
     ]},
     "hotel_barber_bench": {"merge": true, "seats": [{"at": [-0.77, 0.45, 0.05], "size": [0.7, 1.0, 0.55]}, {"at": [0, 0.45, 0.05], "size": [0.7, 1.0, 0.55]}, {"at": [0.77, 0.45, 0.05], "size": [0.7, 1.0, 0.55]}], "boxes": [
       {"size": [2.3, 0.09, 0.5], "at": [0, 0.36, 0], "material": "leather", "radius": 0.035},

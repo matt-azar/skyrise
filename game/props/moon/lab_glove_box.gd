@@ -1,6 +1,7 @@
 extends Prop
 ## A glove box with bean plants growing in lunar soil.
 
+const Pieces := preload("res://game/props/mall/pieces.gd")
 const DUST_AT := 0.9
 const REACH := Vector3(0.36, 0.14, 0.17)
 
@@ -43,13 +44,7 @@ func _ready() -> void:
 
 
 func _make_glove(glove: Node3D, side: float) -> void:
-	var rubber := "#26292a r0.55"
-	rounded(Vector3(0.085, 0.045, 0.1), 0.02, Vector3(0, 0, 0), rubber, glove)
-	for i: int in 4:
-		var x := -0.032 + i * 0.0215
-		tube([Vector3(x, 0, -0.04), Vector3(x, 0.004, -0.085), Vector3(x * 0.9, -0.018, -0.118 - (0.008 if i in [1, 2] else 0.0))], 0.0115, rubber, glove)
-	tube([Vector3(-side * 0.035, 0, 0.02), Vector3(-side * 0.066, -0.002, -0.02), Vector3(-side * 0.062, -0.014, -0.055)], 0.013, rubber, glove)
-	tube([Vector3(0, 0, 0.04), Vector3(0, 0.006, 0.13), Vector3(0, 0.01, 0.22), Vector3(0, 0.0, 0.34)], 0.05, rubber, glove)
+	part(Pieces.of("moon_glove_box", "Glove"), Vector3.ZERO, glove).scale.x = side
 
 
 ## Three seedlings, each with pairs of leaves up its stem.

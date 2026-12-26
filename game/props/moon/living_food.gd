@@ -153,11 +153,11 @@ func _make(tint: String) -> void:
 		Kind.LEAF:
 			var leaf := MeshInstance3D.new()
 			leaf.mesh = MoonLivingKit.lettuce()
-			leaf.material_override = MoonLivingKit.thin(tint, 0.6)
+			leaf.material_override = MoonLivingKit.leaf(tint)
 			add_child(leaf)
 			pose = Transform3D(Basis.from_euler(Vector3(0.5, 0, 0)), Vector3(0.17, -0.24, -0.42))
 		Kind.CAKE:
-			_add(self, MoonLivingKit.wedge(0.13, 0.075, TAU / 8.0, tint), Vector3(0, 0.008, -0.07))
+			_add(self, MoonLivingKit.Pieces.of("moon_cake", "Slice"), Vector3(0, 0.008, -0.07)).scale = Vector3.ONE * 0.92
 			_add(self, Blocks.cylinder_mesh(Vector3(0.16, 0.008, 0.16), "#e9ebe5 r0.4"), Vector3(0, 0.004, 0))
 			pose = Transform3D(Basis.from_euler(Vector3(0.4, 0.4, 0)), Vector3(0.16, -0.25, -0.45))
 		Kind.POUCH:
@@ -171,15 +171,11 @@ func _make(tint: String) -> void:
 			_label("ADD %s WATER" % String(FOODS[food][2]).to_upper(), Vector3(0, 0.029, 0.052), 0.006)
 			pose = Transform3D(Basis.from_euler(Vector3(0.75, 0.15, 0)), Vector3(0.17, -0.2, -0.42))
 		Kind.TUBE:
-			_add(self, Blocks.rounded_mesh(Vector3(0.045, 0.026, 0.13), 0.01, "#b4b9bb r0.3 m0.7"), Vector3(0, 0.014, 0))
-			_add(self, Blocks.cylinder_mesh(Vector3(0.02, 0.022, 0.02), "#d2571e r0.4"), Vector3(0, 0.014, -0.075)).rotation.x = PI / 2.0
-			_label("APPLESAUCE", Vector3(0, 0.029, 0.0), 0.009, PI / 2.0)
+			_add(self, MoonLivingKit.Pieces.of("moon_supper", "Tube"), Vector3.ZERO)
+			_label("APPLESAUCE", Vector3(0, 0.0325, -0.008), 0.009, PI / 2.0)
 			pose = Transform3D(Basis.from_euler(Vector3(0.9, 0.3, 0)), Vector3(0.17, -0.2, -0.42))
 		Kind.DINNER:
-			_add(self, Blocks.rounded_mesh(Vector3(0.23, 0.018, 0.17), 0.008, "#c9cdd0 r0.25 m0.8"), Vector3(0, 0.01, 0))
-			_add(self, Blocks.rounded_mesh(Vector3(0.1, 0.014, 0.075), 0.006, tint + " r0.6"), Vector3(-0.045, 0.022, 0.03))
-			_add(self, Blocks.rounded_mesh(Vector3(0.075, 0.012, 0.075), 0.005, "#7d9a3e r0.6"), Vector3(0.06, 0.021, 0.03))
-			_add(self, Blocks.rounded_mesh(Vector3(0.19, 0.014, 0.05), 0.006, "#ece2c4 r0.7"), Vector3(0, 0.022, -0.045))
+			_add(self, MoonLivingKit.Pieces.of("moon_supper", "Dinner"), Vector3.ZERO)
 			size = Vector3(0.23, 0.04, 0.17)
 			pose = Transform3D(Basis.from_euler(Vector3(0.45, 0.1, 0)), Vector3(0.14, -0.26, -0.5))
 

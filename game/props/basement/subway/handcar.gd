@@ -2,6 +2,7 @@ class_name SubwayHandcar
 extends Prop
 ## A pump car on track 2, between the workshop and the end of the siding.
 
+const Pieces := preload("res://game/props/mall/pieces.gd")
 const LOW := -53.0
 const HIGH := 60.0
 const EASY := 0.42 ## Lost speed each second.
@@ -23,15 +24,11 @@ var _roll: AudioStreamPlayer3D
 func _ready() -> void:
 	remember()
 	_beam = pivot(Vector3(0, 1.45, 0))
-	rounded(Vector3(1.7, 0.07, 0.09), 0.015, Vector3.ZERO, "subway_slats", _beam)
+	part(Pieces.of("handcar", "Beam"), Vector3.ZERO, _beam)
 	for end: float in [-1.0, 1.0]:
-		cylinder(0.019, 0.8, Vector3(end * 0.82, 0.02, 0), "#b9b4a8 r0.3 m0.8", _beam).rotation.x = PI / 2.0
 		for z: float in [-0.72, 0.72]:
 			var wheel := pivot(Vector3(end * 0.6, 0.5, z))
-			cylinder(0.215, 0.06, Vector3.ZERO, "#57514b r0.4 m0.8", wheel).rotation.x = PI / 2.0
-			for k: int in 3:
-				var spoke := box(Vector3(0.4, 0.035, 0.066), Vector3.ZERO, "#8f2018 r0.5", wheel)
-				spoke.rotation.z = PI * k / 3.0
+			part(Pieces.of("handcar", "Wheel"), Vector3.ZERO, wheel).rotation.y = 0.0 if z > 0.0 else PI # The flange runs inside the rail.
 			_wheels.append(wheel)
 	_roll = loop("loop_subway_handcar", Vector3(0, 0.4, 0), -14.0, 30.0)
 	_station = station("Ride the handcar", "", Vector3(1.8, 0.9, 1.1), Vector3(0, 1.15, 0.2), Vector3(-0.85, 2.35, 0), Vector3(6, 1.6, 0))

@@ -2,6 +2,8 @@ extends Prop
 ## A mechanic's creeper: lie down on it and roll under the car beside it with W and
 ## S. It slides along its own -X, `far` meters.
 
+const Pieces := preload("res://game/props/mall/pieces.gd")
+
 @export var far := 1.7
 @export var says := ""
 
@@ -15,11 +17,7 @@ var _roll: AudioStreamPlayer3D
 
 func _ready() -> void:
 	_board = pivot(Vector3.ZERO)
-	rounded(Vector3(1.15, 0.03, 0.44), 0.012, Vector3(0, 0.085, 0), "#8a5a2a r0.6", _board)
-	rounded(Vector3(0.24, 0.06, 0.34), 0.025, Vector3(-0.42, 0.125, 0), "#7a1f18 r0.5", _board)
-	for x: float in [-0.5, 0.0, 0.5]:
-		for z: float in [-0.18, 0.18]:
-			cylinder(0.03, 0.02, Vector3(x, 0.03, z), "#1b1b1b r0.8", _board).rotation.x = PI / 2.0
+	part(Pieces.of("creeper", "creeper"), Vector3.ZERO, _board)
 	_station = station("Lie down on the creeper", "W and S roll     Mouse  Look     Esc  Get up", Vector3(1.2, 0.35, 0.55), Vector3(0, 0.16, 0), Vector3(0.2, 0.36, 0), Vector3(-0.3, 1.0, 0))
 	_station.pressed.connect(func(event: InputEvent) -> void:
 		if event is InputEventMouseMotion:

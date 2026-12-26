@@ -1434,10 +1434,8 @@
       {"size": [0.08, 1.95, 0.1], "at": [1.44, -0.75, 0.05], "material": "#6b4226 r0.4", "solid": false},
       {"size": [2.75, 0.3, 0.02], "at": [0, 0.84, 0.062], "material": "#26382f r0.4", "solid": false}
     ]},
-    "subway_megaphone": {"merge": true, "script": "res://game/props/basement/subway/megaphone.gd", "boxes": [
-      {"size": [0.3, 0.04, 0.3], "at": [0, 0, 0], "material": "#33191a r0.5 m0.2", "solid": false, "shape": "cylinder"},
-      {"size": [0.04, 1.2, 0.04], "at": [0, 0.04, 0], "material": "brass", "shape": "cylinder"},
-      {"size": [0.42, 0.66, 0.42], "at": [0, 1.02, 0.22], "material": "brass", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0.03, 0], [0.05, 0.1], [0.1, 0.42], [0.21, 0.66], [0.2, 0.66], [0.09, 0.42], [0.04, 0.1], [0.03, 0]]}
+    "subway_megaphone": {"merge": true, "script": "res://game/props/basement/subway/megaphone.gd", "models": [{"scene": "res://art/models/megaphone/megaphone.gltf", "at": [0, 0, 0]}], "boxes": [
+      {"size": [0.06, 1.2, 0.06], "at": [0, 0.04, 0], "material": "none"}
     ]},
     "subway_shoeshine": {"merge": true, "script": "res://game/props/basement/subway/shoeshine.gd", "seats": [{"at": [0, 0.9, -0.05], "size": [0.6, 2.0, 0.6]}], "boxes": [
       {"size": [0.9, 0.3, 0.9], "at": [0, 0, 0], "material": "subway_oak"},
@@ -1477,14 +1475,7 @@
       {"size": [0.05, 1.6, 0.05], "at": [0, 0.33, 0], "material": "#33191a r0.5 m0.2", "solid": false, "shape": "cylinder"},
       {"size": [0.16, 0.14, 0.16], "at": [0, 0.33, 0], "material": "brass", "solid": false, "shape": "lathe", "points": [[0, 0], [0.05, 0], [0.08, 0.05], [0.03, 0.12], [0, 0.14]]}
     ]},
-    "subway_telephone": {"merge": true, "script": "res://game/props/basement/subway/telephone.gd", "boxes": [
-      {"size": [0.24, 0.42, 0.13], "at": [0, -0.2, 0.065], "material": "subway_oak", "solid": false},
-      {"size": [0.28, 0.03, 0.18], "at": [0, 0.22, 0.08], "material": "subway_oak", "solid": false},
-      {"size": [0.28, 0.03, 0.2], "at": [0, -0.23, 0.09], "material": "subway_oak", "solid": false},
-      {"size": [0.08, 0.08, 0.05], "at": [-0.055, 0.1, 0.14], "material": "brass", "solid": false, "shape": "sphere", "sides": 12},
-      {"size": [0.08, 0.08, 0.05], "at": [0.055, 0.1, 0.14], "material": "brass", "solid": false, "shape": "sphere", "sides": 12},
-      {"size": [0.08, 0.13, 0.08], "at": [0, -0.06, 0.2], "material": "#1a1614 r0.5", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.015, 0], [0.015, 0.08], [0.04, 0.13], [0.03, 0.13], [0, 0.1]]},
-      {"size": [0.2, 0.012, 0.012], "at": [-0.12, 0.03, 0.06], "material": "brass", "solid": false}
+    "subway_telephone": {"merge": true, "script": "res://game/props/basement/subway/telephone.gd", "models": [{"scene": "res://art/models/wall_telephone/wall_telephone.gltf", "at": [0, 0, 0], "only": ["wall_telephone"]}], "boxes": [
     ]},
     "subway_call_button": {"script": "res://game/props/basement/subway/call_button.gd", "boxes": [
       {"size": [0.24, 0.34, 0.03], "at": [0, -0.17, 0.015], "material": "brass", "radius": 0.012, "solid": false},
@@ -1634,20 +1625,8 @@
       {"size": [0.3, 0.03, 0.24], "at": [-0.34, 0.45, -0.68], "material": "#1a1614 r0.5", "solid": false},
       {"size": [0.3, 0.03, 0.24], "at": [-0.34, 0.45, 0.68], "material": "#1a1614 r0.5", "solid": false}
     ]},
-    "subway_handcar": {"merge": true, "script": "res://game/props/basement/subway/handcar.gd", "boxes": [
-      {"size": [2.3, 0.07, 1.5], "at": [0, 0.72, 0], "material": "subway_varnish"},
-      {"size": [2.4, 0.14, 0.12], "at": [0, 0.58, -0.6], "material": "subway_varnish", "solid": false},
-      {"size": [2.4, 0.14, 0.12], "at": [0, 0.58, 0.6], "material": "subway_varnish", "solid": false},
-      {"size": [0.06, 1.5, 0.06], "at": [-0.6, -0.25, 0], "material": "#57514b r0.4 m0.8", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.06, 1.5, 0.06], "at": [0.6, -0.25, 0], "material": "#57514b r0.4 m0.8", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.1, 0.72, 0.08], "at": [-0.18, 0.79, -0.12], "material": "subway_varnish", "turn": [0, 0, 10.799999999999999], "solid": false},
-      {"size": [0.1, 0.72, 0.08], "at": [-0.18, 0.79, 0.12], "material": "subway_varnish", "turn": [0, 0, 10.799999999999999], "solid": false},
-      {"size": [0.1, 0.72, 0.08], "at": [0.18, 0.79, -0.12], "material": "subway_varnish", "turn": [0, 0, -10.799999999999999], "solid": false},
-      {"size": [0.1, 0.72, 0.08], "at": [0.18, 0.79, 0.12], "material": "subway_varnish", "turn": [0, 0, -10.799999999999999], "solid": false},
-      {"size": [0.14, 0.12, 0.36], "at": [0, 1.38, 0], "material": "#33191a r0.5 m0.2", "solid": false},
-      {"size": [0.05, 0.7, 0.05], "at": [0.35, 0.6, 0], "material": "#57514b r0.4 m0.8", "solid": false, "shape": "cylinder"},
-      {"size": [0.16, 0.24, 0.16], "at": [1, 0.79, 0.55], "material": "#7a2018 r0.5", "solid": false},
-      {"size": [0.1, 0.02, 0.1], "at": [1.09, 0.88, 0.55], "material": "#ffd9a0 r0.2 g2", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"}
+    "subway_handcar": {"merge": true, "script": "res://game/props/basement/subway/handcar.gd", "models": [{"scene": "res://art/models/handcar/handcar.gltf", "at": [0, 0, 0], "only": ["handcar"]}], "boxes": [
+      {"size": [2.3, 0.07, 1.5], "at": [0, 0.72, 0], "material": "none"}
     ]},
     "subway_toilet": {"merge": true, "script": "res://game/props/basement/subway/flush.gd", "boxes": [
       {"size": [0.42, 0.4, 0.42], "at": [0, 0, 0.36], "material": "#e4ddcc r0.15", "solid": false, "shape": "lathe", "points": [[0, 0], [0.16, 0], [0.12, 0.12], [0.11, 0.2], [0.2, 0.34], [0.21, 0.4], [0.17, 0.4], [0.12, 0.28], [0, 0.26]]},
