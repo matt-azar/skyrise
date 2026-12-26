@@ -36,7 +36,7 @@
       {"size": [3.3, 0.07, 0.11], "at": [0.35, 3.41, -0.62], "material": "#f3f1ea r0.18", "radius": 0.012, "solid": false},
       {"size": [3.3, 0.014, 0.02], "at": [0.35, 3.396, -0.655], "material": "#b9bcbc r0.28 m0.85", "radius": 0.004, "solid": false},
       {"size": [3.3, 0.014, 0.02], "at": [0.35, 3.396, -0.585], "material": "#b9bcbc r0.28 m0.85", "radius": 0.004, "solid": false},
-      {"size": [0.47905, 0.125276, 0.47905], "at": [-0.78, 0.79, 0], "material": "none", "turn": [0, 90, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "pillow"},
+      {"size": [0.47886, 0.125311, 0.47886], "at": [-0.78, 0.79, 0], "material": "none", "turn": [0, 90, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "pillow"},
       {"size": [0.32, 0.012, 0.5], "at": [-0.78, 0.858, 0], "material": "#dfd8c4 r0.95", "radius": 0.006, "solid": false},
       {"size": [0.3, 0.05, 0.44], "at": [0.8, 0.792, 0], "material": "#e9e5d8 r0.95", "radius": 0.012, "solid": false},
       {"size": [0.302, 0.01, 0.442], "at": [0.8, 0.808, 0], "material": "#17307f r0.22", "radius": 0.004, "solid": false},

@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 54639bde90c548ccda1a0816ef839d70 as 9e4fce27584a51f00315a8253c5f0780
+; built from bdf725194787e0debb71c723806c76a0 as 9e4fce27584a51f00315a8253c5f0780
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/hospital/night_tray.gd" id="ext_2"]

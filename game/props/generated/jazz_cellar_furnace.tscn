@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from e899d528f16469e7185acfb5533d05b0 as 15d09b612347402b3549618df899bc0e
+; built from 1e62fa4621ae4a2380023c7596f557c7 as 15d09b612347402b3549618df899bc0e
 
 [ext_resource type="Material" path="res://art/materials/deep_ashlar.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/jazz_club/cellar/furnace.gd" id="ext_2"]

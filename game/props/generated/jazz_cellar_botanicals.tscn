@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from f4ed0158f230e3fe4d0a09ec766fc22d as 3b64f4dadb4bec7136830f6fff2b52f1
+; built from 4839b9dd136c2f31099ebc90131573d9 as 3b64f4dadb4bec7136830f6fff2b52f1
 
 [ext_resource type="Material" path="res://art/materials/jazz_lacquer.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/jazz_wood.tres" id="ext_2"]

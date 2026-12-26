@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 7173f2e523d7d9a5d5695c7a121f653a as fe9ec9a5b5a9354a914b86b5ad1c3238
+; built from 292a65da49b853e2de1f87d0976748da as fe9ec9a5b5a9354a914b86b5ad1c3238
 
 [ext_resource type="Material" path="res://art/materials/jazz_front_calico.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/jazz_club/front/raid.gd" id="ext_2"]

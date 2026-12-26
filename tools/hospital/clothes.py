@@ -12,7 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "blender"))
 from clay import *
 from hung_coats import coat
-from garment_kit import Garment, lathe as button_of, mesh as skin_of, mix, tint as dye
+from garment_kit import Garment, lathe as button_of, mesh as skin_of, mix, tint as dye, tube as tube_of
 
 
 def _button(self, at, size, color="", ring=None, out=.25, rough=.12, sides=6):
@@ -298,6 +298,7 @@ def tailored(cloth, dark, long, button, pocket="", belt=False, wide=1.0):
     for i in range(4):
         x, y, z = front.at(.1, -.53 - .115 * i, .008)
         made.append(dye(button_of([[0, 0], [.01, 0], [.011, .003], [.007, .004], [0, .003]], [x, y, z], 8, [90, 0, 0]), f"#{button}", .95))
+    made.append(dye(tube_of([[-.02, -.012, -.02], [-.012, .02, -.012], [.012, .02, -.012], [.02, -.012, -.02]], .0045, 5, steps=2), seam, .95)) # The loop it hangs by
     return [joined(made)]
 
 

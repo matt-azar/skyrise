@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 52d7a73e9b67c46484a83daa7afc9f35 as aa6968aa786b68092cf83146396382e5
+; built from d8ec91fa4012386e3a1b680c31754bd2 as aa6968aa786b68092cf83146396382e5
 
 [ext_resource type="Material" path="res://art/materials/jazz_wood_loose.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/jazz_club/desk/bin.gd" id="ext_2"]

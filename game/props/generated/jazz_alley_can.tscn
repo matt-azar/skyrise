@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 239548d846f20178cafd44b1ed080db2 as 6fa2eb99e993c3d67520d0625e55b52b
+; built from 24b99b087b96260753d6cc23d07505be as 6fa2eb99e993c3d67520d0625e55b52b
 
 [ext_resource type="Script" path="res://game/props/jazz_club/alley/ash_can.gd" id="ext_1"]
 

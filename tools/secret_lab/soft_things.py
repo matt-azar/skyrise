@@ -84,9 +84,9 @@ def lettered(row): return [-.125 + i * .0225 + row * .006 for i in range(11)]
 
 
 MAKE = {
-    "coat_rain": lambda: soft(coat("8c8063", "4e4434", "3a2c1c", long=9.9, belt=True, big_collar=True, lapel=2.3, faces=1500), rough=.95),
+    "coat_rain": lambda: tailored("8c8063", "4e4434", 1.0, "3a2c1c", belt=True),
     "coat_officer": lambda: soft(coat("5a5a48", "3a3a2c", "b08d4a", long=11.0, double=True, big_collar=True, lapel=2.8, trim="4e4e3e", faces=1600), rough=.95),
-    "coat_lab": lambda: soft(coat("e6e3d9", "b9b6ab", "f4f2ea", long=9.6, chest=True, lapel=2.7, tag="31506b", folds=1.15, faces=1400), rough=.95),
+    "coat_lab": lambda: tailored("e6e3d9", "a5a398", 1.0, "f4f2ea", pocket="31506b"),
     "coat_yellow": lambda: soft(coat("d8a81c", "8a6a14", "4a3a14", long=9.0, wide=2.4, lapel=.8, big_collar=True, faces=1400), rough=.35),
     "cardigan": lambda: soft(over_chair("5d6d5c", seed=1.0, half=1.02)),
     "slippers": lambda: soft(mules("8a3a2a", "3a2a1c", "cdbb98", .1, .03, .5)),

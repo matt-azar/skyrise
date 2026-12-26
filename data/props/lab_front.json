@@ -214,7 +214,7 @@
       {"size": [0.026, 0.026, 0.026], "at": [-0.14, 1.66, 0], "material": "#7d5f3c r0.5", "solid": false, "shape": "sphere", "sides": 8},
       {"size": [0.01, 0.09, 0.28], "at": [0, 1.58, 0], "material": "#7d5f3c r0.5", "radius": 0.008, "solid": false, "shape": "tube", "points": [[0, 0, -0.012], [0, 0.02, -0.1], [0, 0.09, -0.14]], "sides": 7},
       {"size": [0.026, 0.026, 0.026], "at": [0, 1.66, -0.14], "material": "#7d5f3c r0.5", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.54469, 0.026702, 0.54469], "at": [0.13, 1.645, 0], "material": "none", "turn": [0, 90, 0], "solid": false, "shape": "model", "scene": "res://art/models/lab_things/lab_things.glb", "only": "coat_rain"},
+      {"size": [0.528, 0.028412, 0.528], "at": [0.13, 1.645, 0], "material": "none", "turn": [0, 90, 0], "solid": false, "shape": "model", "scene": "res://art/models/lab_things/lab_things.glb", "only": "coat_rain"},
       {"size": [0.338, 0.135303, 0.338], "at": [-0.0063, 1.7095, 0.0053], "material": "none", "turn": [0, 40, 7], "solid": false, "shape": "model", "scene": "res://art/models/basement_fedora_gray/basement_fedora_gray.gltf", "only": "basement_fedora_gray"}
     ]},
     "lab_front_binders": {"merge": true, "lods": true, "boxes": [

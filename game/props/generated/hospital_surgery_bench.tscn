@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from a7ae191cf4b3093f1f6f321618468f6e as 8bd6f9d4e3a504e63a66ee62fe21a26a
+; built from 22a02199279fd3d990205a1b09814b5e as 8bd6f9d4e3a504e63a66ee62fe21a26a
 
 [ext_resource type="Material" path="res://art/materials/hospital_birch.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

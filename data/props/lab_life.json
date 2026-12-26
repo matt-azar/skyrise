@@ -861,8 +861,8 @@
       {"size": [0.01, 0.77, 0.17], "at": [0, 0, 0], "material": "#b8924a r0.3 m0.9", "radius": 0.006, "solid": false, "shape": "tube", "points": [[0, 0.76, 0.02], [0, 0.745, 0.07], [0, 0.77, 0.085]], "sides": 8},
       {"size": [0.8, 0.77, 0.17], "at": [0, 0, 0], "material": "#b8924a r0.3 m0.9", "radius": 0.006, "solid": false, "shape": "tube", "points": [[0.4, 0.76, 0.02], [0.4, 0.745, 0.07], [0.4, 0.77, 0.085]], "sides": 8},
       {"size": [1, 0.77, 0.17], "at": [0, 0, 0], "material": "#b8924a r0.3 m0.9", "radius": 0.006, "solid": false, "shape": "tube", "points": [[0.5, 0.76, 0.02], [0.5, 0.745, 0.07], [0.5, 0.77, 0.085]], "sides": 8},
-      {"size": [0.46868, 0.022964, 0.46868], "at": [-0.4, 0.77, 0.075], "material": "none", "turn": [0, 8, 0], "solid": false, "shape": "model", "scene": "res://art/models/lab_things/lab_things.glb", "only": "coat_lab"},
-      {"size": [0.45233, 0.022163, 0.45233], "at": [0, 0.77, 0.075], "material": "none", "turn": [0, -6, 0], "solid": false, "shape": "model", "scene": "res://art/models/lab_things/lab_things.glb", "only": "coat_lab"},
+      {"size": [0.45408, 0.024434, 0.45408], "at": [-0.4, 0.77, 0.075], "material": "none", "turn": [0, 8, 0], "solid": false, "shape": "model", "scene": "res://art/models/lab_things/lab_things.glb", "only": "coat_lab"},
+      {"size": [0.43824, 0.023582, 0.43824], "at": [0, 0.77, 0.075], "material": "none", "turn": [0, -6, 0], "solid": false, "shape": "model", "scene": "res://art/models/lab_things/lab_things.glb", "only": "coat_lab"},
       {"size": [0.44525, 0.021896, 0.44525], "at": [0.4, 0.77, 0.075], "material": "none", "turn": [0, 5, 0], "solid": false, "shape": "model", "scene": "res://art/models/lab_things/lab_things.glb", "only": "coat_yellow"}
     ]},
     "lab_life_drawings": {"merge": true, "boxes": [

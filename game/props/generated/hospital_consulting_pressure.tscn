@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 9cf78b02c8bdb5e251c6e62b5255f8c5 as 9204b62e19a04f4bb93e224fe837f8dd
+; built from 0dbee764988731b9992130c3da17c764 as 9204b62e19a04f4bb93e224fe837f8dd
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/hospital/consulting_pressure.gd" id="ext_2"]

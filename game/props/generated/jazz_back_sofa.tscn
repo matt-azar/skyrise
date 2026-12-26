@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 5b3c74c699e1c83b2748f6f6d80f15df as 4ac0058b5c3264b1abaa0c82d4f15906
+; built from bdbfbbef36079f6c219574934db1e963 as 4ac0058b5c3264b1abaa0c82d4f15906
 
 [ext_resource type="PackedScene" path="res://art/models/Sofa_01/Sofa_01.gltf" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

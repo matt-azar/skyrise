@@ -6674,7 +6674,6 @@ art/sounds/land_stone.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise
 art/sounds/land_break.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/models/lib_things/,"The Lanthorn Library's chairs, stools, cushions, books, toys, kettle and other small things, made by tools/library/things.py",Made for Skyrise,Skyrise,Own work
 art/models/cathedral_things/,"The cathedral's stools, chairs, cushions, bread, hives, packing cases and other small things, made by tools/cathedral/things.py",Made for Skyrise,Skyrise,Own work
-art/models/lab_things/,"The secret lab's coats, bedding, sacks and typewriter, made by tools/secret_lab/soft_things.py",Made for Skyrise,Skyrise,Own work
 art/models/tap/,"A mixer tap with cross handles, made by tools/hospital/things.py",Made for Skyrise,Skyrise,Own work
 art/models/hospital_things/,"The hospital's typewriters, wool, flowers and guinea pig, made by tools/hospital/things.py",Made for Skyrise,Skyrise,Own work
 art/models/jazz_bentwood/,"A bentwood cafe chair's frame, made by tools/assets/jazz_things.py",Made for Skyrise,Skyrise,Own work
@@ -6719,5 +6718,6 @@ art/models/diner_lost_things/,"What is in the lost and found box: an umbrella, a
 art/models/diner_letter_jacket/,"A letter jacket of red wool with cream sleeves, hung by its collar at the origin, made by tools/assets/diner_things.py",Made for Skyrise,Skyrise,Own work
 art/models/diner_bedding/,"What makes a bed of the office couch: a Pillow 0.44 wide, a folded Throw 0.6 wide, and Papers, letters crumpled in a basket, made by tools/assets/diner_things.py",Made for Skyrise,Skyrise,Own work
 art/models/diner_flour_sacks/,"Three printed flour sacks lying in a heap, 0.9 wide, at their place in the diner's kitchen, made by tools/assets/diner_things.py",Made for Skyrise,Skyrise,Own work
-art/models/hospital_clothes/,"The hospital's coats, gowns, shoes and folded linen, made by tools/hospital/clothes.py",Made for Skyrise,Skyrise,Own work
 art/models/jazz_things/,"Bedding, baskets, sacks, coal, a telephone and more for the jazz club, made by tools/assets/jazz_things.py",Made for Skyrise,Skyrise,Own work
+art/models/hospital_clothes/,"The hospital's coats, gowns, shoes and folded linen, made by tools/hospital/clothes.py",Made for Skyrise,Skyrise,Own work
+art/models/lab_things/,"The secret lab's coats, bedding, sacks and typewriter, made by tools/secret_lab/soft_things.py",Made for Skyrise,Skyrise,Own work

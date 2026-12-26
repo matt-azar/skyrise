@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 363a294ffb3b19c1ee6516101011247a as 490c4267f74561a6781b6e76439b653c
+; built from adc410cfa4cd92a1843c78b0a92fe235 as 490c4267f74561a6781b6e76439b653c
 
 [ext_resource type="Script" path="res://game/props/hospital/lab_autoclave.gd" id="ext_1"]
 

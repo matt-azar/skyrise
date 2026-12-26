@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 696700fda8eacef944f47e127c2e556b as 5515f955c09223de78b555d094c8963e
+; built from 8d69487a5a1c5dcd1a3bd48d39f5ae9d as 5515f955c09223de78b555d094c8963e
 
 [ext_resource type="Script" path="res://game/props/jazz_club/alley/band_cases.gd" id="ext_1"]
 

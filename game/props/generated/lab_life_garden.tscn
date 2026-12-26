@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 382fda339865a22e86291867276fed53 as 13e9a3e2d1c8ea12da8170bcb52dd1e5
+; built from 6d44a49c97ca1474e3d1a4bdc407be31 as 13e9a3e2d1c8ea12da8170bcb52dd1e5
 
 [ext_resource type="Script" path="res://game/props/secret_lab/life_garden.gd" id="ext_1"]
 

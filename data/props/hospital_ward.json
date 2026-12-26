@@ -96,8 +96,8 @@
       {"size": [0.01, 0.05, 0.1], "at": [-0.02, 0.715, 0.14], "material": "hospital_birch", "radius": 0.003, "solid": false, "shape": "tube", "points": [[0, 0.05, -0.05], [0, 0.05, 0.05]], "sides": 6},
       {"size": [0.01, 0.025, 0.05], "at": [-0.02, 0.74, 0.07], "material": "#b9bcbc r0.28 m0.85", "radius": 0.0015, "solid": false, "shape": "tube", "points": [[0, 0.025, -0.025], [0, 0.025, 0.025]], "sides": 6},
       {"size": [0.01, 0.024, 0.01], "at": [-0.05, 0.76, 0.17], "material": "#1c1a19 r0.8", "radius": 0.015, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.024, 0]], "sides": 8},
-      {"size": [0.33, 0.041829, 0.33], "at": [-0.01, 0.294, 0], "material": "none", "turn": [0, -0.2246963729950276, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_cream"},
-      {"size": [0.33, 0.04338, 0.33], "at": [-0.01, 0.3346, 0], "material": "none", "turn": [0, 2.0064276656168682, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_towel"}
+      {"size": [0.33, 0.041953, 0.33], "at": [-0.01, 0.294, 0], "material": "none", "turn": [0, -0.2246963729950276, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_cream"},
+      {"size": [0.33, 0.04338, 0.33], "at": [-0.01, 0.3347, 0], "material": "none", "turn": [0, 2.0064276656168682, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_towel"}
     ]},
     "hospital_ward_stand_renner": {"merge": true, "script": "res://game/props/hospital/ward_stand.gd", "lods": true, "boxes": [
       {"size": [0.44, 0.76, 0.42], "at": [0, 0, 0], "material": "none"},
@@ -125,8 +125,8 @@
       {"size": [0.01, 0.02, 0.01], "at": [0.2, 0, 0.185], "material": "#1c1a19 r0.8", "radius": 0.016, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.02, 0]], "sides": 8},
       {"size": [0.076, 0.06, 0.076], "at": [0.03, 0.76, 0.17], "material": "#ece9de r0.22", "solid": false, "shape": "lathe", "points": [[0, 0], [0.022, 0], [0.034, 0.012], [0.038, 0.06], [0.036, 0.06], [0.031, 0.014], [0, 0.008]], "sides": 16},
       {"size": [0.11, 0.05, 0.01], "at": [0.03, 0.76, 0.17], "material": "#ece9de r0.22", "radius": 0.004, "solid": false, "shape": "tube", "points": [[0.036, 0.05, 0], [0.055, 0.045, 0], [0.055, 0.02, 0], [0.034, 0.016, 0]], "sides": 6},
-      {"size": [0.33, 0.041829, 0.33], "at": [-0.01, 0.294, 0], "material": "none", "turn": [0, -0.2246963729950276, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_cream"},
-      {"size": [0.33, 0.04338, 0.33], "at": [-0.01, 0.3346, 0], "material": "none", "turn": [0, 2.0064276656168682, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_towel"}
+      {"size": [0.33, 0.041953, 0.33], "at": [-0.01, 0.294, 0], "material": "none", "turn": [0, -0.2246963729950276, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_cream"},
+      {"size": [0.33, 0.04338, 0.33], "at": [-0.01, 0.3347, 0], "material": "none", "turn": [0, 2.0064276656168682, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_towel"}
     ]},
     "hospital_ward_stand_tull": {"merge": true, "script": "res://game/props/hospital/ward_stand.gd", "lods": true, "boxes": [
       {"size": [0.44, 0.76, 0.42], "at": [0, 0, 0], "material": "none"},
@@ -156,8 +156,8 @@
       {"size": [0.01, 0.01, 0.01], "at": [0.075, 0.862, 0.102], "material": "#ffe2b0 r0.4 g0.9", "radius": 0.025, "solid": false, "shape": "tube", "points": [[0, 0.002, -0.002], [0, 0.002, 0.002]], "sides": 12},
       {"size": [0.01, 0.02, 0.01], "at": [-0.15, 0.76, 0.14], "material": "#b58a3e r0.32 m0.85", "radius": 0.012, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.02, 0]], "sides": 8},
       {"size": [0.024, 0.01, 0.024], "at": [-0.16, 0.768, 0.118], "material": "#b58a3e r0.32 m0.85", "radius": 0.002, "solid": false, "shape": "tube", "points": [[0.012, 0, 0], [0.0114, 0, 0.0037], [0.0097, 0, 0.0071], [0.0071, 0, 0.0097], [0.0037, 0, 0.0114], [0, 0, 0.012], [-0.0037, 0, 0.0114], [-0.0071, 0, 0.0097], [-0.0097, 0, 0.0071], [-0.0114, 0, 0.0037], [-0.012, 0, 0], [-0.0114, 0, -0.0037], [-0.0097, 0, -0.0071], [-0.0071, 0, -0.0097], [-0.0037, 0, -0.0114], [0, 0, -0.012], [0.0037, 0, -0.0114], [0.0071, 0, -0.0097], [0.0097, 0, -0.0071], [0.0114, 0, -0.0037], [0.012, 0, 0]], "sides": 6},
-      {"size": [0.33, 0.041829, 0.33], "at": [-0.01, 0.294, 0], "material": "none", "turn": [0, -0.2246963729950276, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_cream"},
-      {"size": [0.33, 0.04338, 0.33], "at": [-0.01, 0.3346, 0], "material": "none", "turn": [0, 2.0064276656168682, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_towel"},
+      {"size": [0.33, 0.041953, 0.33], "at": [-0.01, 0.294, 0], "material": "none", "turn": [0, -0.2246963729950276, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_cream"},
+      {"size": [0.33, 0.04338, 0.33], "at": [-0.01, 0.3347, 0], "material": "none", "turn": [0, 2.0064276656168682, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_towel"},
       {"size": [0.208, 0.085278, 0.208], "at": [0.02, 0.912, 0.04], "material": "none", "turn": [0, 12, 0], "solid": false, "shape": "model", "scene": "res://art/models/basement_guard_cap_navy/basement_guard_cap_navy.gltf", "only": "basement_guard_cap_navy"}
     ]},
     "hospital_ward_stand_moss": {"merge": true, "script": "res://game/props/hospital/ward_stand.gd", "lods": true, "boxes": [
@@ -190,8 +190,8 @@
       {"size": [0.01, 0.02, 0.01], "at": [-0.2, 0, 0.185], "material": "#1c1a19 r0.8", "radius": 0.016, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.02, 0]], "sides": 8},
       {"size": [0.01, 0.02, 0.01], "at": [0.2, 0, -0.185], "material": "#1c1a19 r0.8", "radius": 0.016, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.02, 0]], "sides": 8},
       {"size": [0.01, 0.02, 0.01], "at": [0.2, 0, 0.185], "material": "#1c1a19 r0.8", "radius": 0.016, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.02, 0]], "sides": 8},
-      {"size": [0.33, 0.041829, 0.33], "at": [-0.01, 0.294, 0], "material": "none", "turn": [0, -0.2246963729950276, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_cream"},
-      {"size": [0.33, 0.04338, 0.33], "at": [-0.01, 0.3346, 0], "material": "none", "turn": [0, 2.0064276656168682, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_towel"}
+      {"size": [0.33, 0.041953, 0.33], "at": [-0.01, 0.294, 0], "material": "none", "turn": [0, -0.2246963729950276, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_cream"},
+      {"size": [0.33, 0.04338, 0.33], "at": [-0.01, 0.3347, 0], "material": "none", "turn": [0, 2.0064276656168682, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_towel"}
     ]},
     "hospital_ward_stand_dray": {"merge": true, "script": "res://game/props/hospital/ward_stand.gd", "lods": true, "boxes": [
       {"size": [0.44, 0.76, 0.42], "at": [0, 0, 0], "material": "none"},
@@ -224,8 +224,8 @@
       {"size": [0.128, 0.045, 0.128], "at": [-0.12, 0.76, 0.12], "material": "#ece9de r0.22", "solid": false, "shape": "lathe", "points": [[0, 0], [0.035, 0], [0.06, 0.035], [0.064, 0.045], [0.06, 0.045], [0.03, 0.006], [0, 0.006]], "sides": 20},
       {"size": [0.01, 0.01, 0.01], "at": [-0.12, 0.796, 0.11], "material": "#7a4a2a r0.9", "radius": 0.006, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.003, 0]], "sides": 6},
       {"size": [0.056, 0.01, 0.056], "at": [0, 0.764, -0.03], "material": "#b9bcbc r0.28 m0.85", "radius": 0.0025, "solid": false, "shape": "tube", "points": [[0.028, 0, 0], [0.0266, 0, 0.0087], [0.0227, 0, 0.0165], [0.0165, 0, 0.0227], [0.0087, 0, 0.0266], [0, 0, 0.028], [-0.0087, 0, 0.0266], [-0.0165, 0, 0.0227], [-0.0227, 0, 0.0165], [-0.0266, 0, 0.0087], [-0.028, 0, 0], [-0.0266, 0, -0.0087], [-0.0227, 0, -0.0165], [-0.0165, 0, -0.0227], [-0.0087, 0, -0.0266], [0, 0, -0.028], [0.0087, 0, -0.0266], [0.0165, 0, -0.0227], [0.0227, 0, -0.0165], [0.0266, 0, -0.0087], [0.028, 0, 0]], "sides": 6},
-      {"size": [0.33, 0.041829, 0.33], "at": [-0.01, 0.294, 0], "material": "none", "turn": [0, -0.2246963729950276, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_cream"},
-      {"size": [0.33, 0.04338, 0.33], "at": [-0.01, 0.3346, 0], "material": "none", "turn": [0, 2.0064276656168682, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_towel"}
+      {"size": [0.33, 0.041953, 0.33], "at": [-0.01, 0.294, 0], "material": "none", "turn": [0, -0.2246963729950276, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_cream"},
+      {"size": [0.33, 0.04338, 0.33], "at": [-0.01, 0.3347, 0], "material": "none", "turn": [0, 2.0064276656168682, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_towel"}
     ]},
     "hospital_ward_stand_abbott": {"merge": true, "script": "res://game/props/hospital/ward_stand.gd", "lods": true, "boxes": [
       {"size": [0.44, 0.76, 0.42], "at": [0, 0, 0], "material": "none"},
@@ -274,8 +274,8 @@
       {"size": [0.08, 0.15, 0.002], "at": [0.03, 0.785, 0.0762], "material": "#e6d9b8 r0.6", "solid": false, "shape": "prism", "points": [[-0.04, 0], [0.04, 0], [0.02, 0.15], [-0.02, 0.15]]},
       {"size": [0.076, 0.06, 0.076], "at": [0.17, 0.76, 0.13], "material": "#e6d9b8 r0.3", "solid": false, "shape": "lathe", "points": [[0, 0], [0.022, 0], [0.034, 0.012], [0.038, 0.06], [0.036, 0.06], [0.031, 0.014], [0, 0.008]], "sides": 16},
       {"size": [0.11, 0.05, 0.01], "at": [0.17, 0.76, 0.13], "material": "#e6d9b8 r0.3", "radius": 0.004, "solid": false, "shape": "tube", "points": [[0.036, 0.05, 0], [0.055, 0.045, 0], [0.055, 0.02, 0], [0.034, 0.016, 0]], "sides": 6},
-      {"size": [0.33, 0.041829, 0.33], "at": [-0.01, 0.294, 0], "material": "none", "turn": [0, -0.2246963729950276, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_cream"},
-      {"size": [0.33, 0.04338, 0.33], "at": [-0.01, 0.3346, 0], "material": "none", "turn": [0, 2.0064276656168682, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_towel"}
+      {"size": [0.33, 0.041953, 0.33], "at": [-0.01, 0.294, 0], "material": "none", "turn": [0, -0.2246963729950276, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_cream"},
+      {"size": [0.33, 0.04338, 0.33], "at": [-0.01, 0.3347, 0], "material": "none", "turn": [0, 2.0064276656168682, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_towel"}
     ]},
     "hospital_ward_stand_visitor": {"merge": true, "script": "res://game/props/hospital/ward_stand.gd", "lods": true, "boxes": [
       {"size": [0.44, 0.76, 0.42], "at": [0, 0, 0], "material": "none"},
@@ -299,8 +299,8 @@
       {"size": [0.01, 0.02, 0.01], "at": [0.2, 0, 0.185], "material": "#1c1a19 r0.8", "radius": 0.016, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.02, 0]], "sides": 8},
       {"size": [0.064, 0.09, 0.064], "at": [0.12, 0.76, 0.08], "material": "#dcecf0 r0.05 a0.35", "solid": false, "shape": "lathe", "points": [[0, 0], [0.026, 0], [0.032, 0.09], [0.029, 0.09], [0.024, 0.006], [0, 0.006]], "sides": 16},
       {"size": [0.01, 0.06, 0.01], "at": [0.12, 0.766, 0.08], "material": "#bcd8e4 r0.02 a0.45", "radius": 0.025, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.06, 0]], "sides": 12},
-      {"size": [0.33, 0.041829, 0.33], "at": [-0.01, 0.294, 0], "material": "none", "turn": [0, -0.2246963729950276, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_cream"},
-      {"size": [0.33, 0.04338, 0.33], "at": [-0.01, 0.3346, 0], "material": "none", "turn": [0, 2.0064276656168682, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_towel"},
+      {"size": [0.33, 0.041953, 0.33], "at": [-0.01, 0.294, 0], "material": "none", "turn": [0, -0.2246963729950276, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_cream"},
+      {"size": [0.33, 0.04338, 0.33], "at": [-0.01, 0.3347, 0], "material": "none", "turn": [0, 2.0064276656168682, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_towel"},
       {"size": [0.2674, 0.05533, 0.2674], "at": [0, 0, 0.33], "material": "none", "turn": [0, -4, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "slippers_blue"}
     ]},
     "hospital_ward_stand_lindgren": {"merge": true, "script": "res://game/props/hospital/ward_stand.gd", "lods": true, "boxes": [
@@ -335,8 +335,8 @@
       {"size": [0.076, 0.06, 0.076], "at": [0.16, 0.76, 0.02], "material": "#ece9de r0.22", "solid": false, "shape": "lathe", "points": [[0, 0], [0.022, 0], [0.034, 0.012], [0.038, 0.06], [0.036, 0.06], [0.031, 0.014], [0, 0.008]], "sides": 16},
       {"size": [0.11, 0.05, 0.01], "at": [0.16, 0.76, 0.02], "material": "#ece9de r0.22", "radius": 0.004, "solid": false, "shape": "tube", "points": [[0.036, 0.05, 0], [0.055, 0.045, 0], [0.055, 0.02, 0], [0.034, 0.016, 0]], "sides": 6},
       {"size": [0.1, 0.05, 0.07], "at": [-0.13, 0.76, 0.05], "material": "#d8b45a r1", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.33, 0.041829, 0.33], "at": [-0.01, 0.294, 0], "material": "none", "turn": [0, -0.2246963729950276, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_cream"},
-      {"size": [0.33, 0.04338, 0.33], "at": [-0.01, 0.3346, 0], "material": "none", "turn": [0, 2.0064276656168682, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_towel"}
+      {"size": [0.33, 0.041953, 0.33], "at": [-0.01, 0.294, 0], "material": "none", "turn": [0, -0.2246963729950276, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_cream"},
+      {"size": [0.33, 0.04338, 0.33], "at": [-0.01, 0.3347, 0], "material": "none", "turn": [0, 2.0064276656168682, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_towel"}
     ]},
     "hospital_ward_stand_ivy": {"merge": true, "script": "res://game/props/hospital/ward_stand.gd", "lods": true, "boxes": [
       {"size": [0.44, 0.76, 0.42], "at": [0, 0, 0], "material": "none"},
@@ -362,8 +362,8 @@
       {"size": [0.01, 0.02, 0.01], "at": [0.2, 0, 0.185], "material": "#1c1a19 r0.8", "radius": 0.016, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.02, 0]], "sides": 8},
       {"size": [0.068, 0.12, 0.068], "at": [0.1, 0.76, 0.08], "material": "#dcecf0 r0.05 a0.35", "solid": false, "shape": "lathe", "points": [[0, 0], [0.028, 0], [0.034, 0.12], [0.031, 0.12], [0.026, 0.006], [0, 0.006]], "sides": 20},
       {"size": [0.01, 0.072, 0.01], "at": [0.1, 0.767, 0.08], "material": "#f8f4ea r0.4", "radius": 0.026, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.072, 0]], "sides": 12},
-      {"size": [0.33, 0.041829, 0.33], "at": [-0.01, 0.294, 0], "material": "none", "turn": [0, -0.2246963729950276, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_cream"},
-      {"size": [0.33, 0.04338, 0.33], "at": [-0.01, 0.3346, 0], "material": "none", "turn": [0, 2.0064276656168682, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_towel"}
+      {"size": [0.33, 0.041953, 0.33], "at": [-0.01, 0.294, 0], "material": "none", "turn": [0, -0.2246963729950276, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_cream"},
+      {"size": [0.33, 0.04338, 0.33], "at": [-0.01, 0.3347, 0], "material": "none", "turn": [0, 2.0064276656168682, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_towel"}
     ]},
     "hospital_ward_stand_crane": {"merge": true, "script": "res://game/props/hospital/ward_stand.gd", "lods": true, "boxes": [
       {"size": [0.44, 0.76, 0.42], "at": [0, 0, 0], "material": "none"},
@@ -386,8 +386,8 @@
       {"size": [0.01, 0.02, 0.01], "at": [-0.2, 0, 0.185], "material": "#1c1a19 r0.8", "radius": 0.016, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.02, 0]], "sides": 8},
       {"size": [0.01, 0.02, 0.01], "at": [0.2, 0, -0.185], "material": "#1c1a19 r0.8", "radius": 0.016, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.02, 0]], "sides": 8},
       {"size": [0.01, 0.02, 0.01], "at": [0.2, 0, 0.185], "material": "#1c1a19 r0.8", "radius": 0.016, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.02, 0]], "sides": 8},
-      {"size": [0.33, 0.041829, 0.33], "at": [-0.01, 0.294, 0], "material": "none", "turn": [0, -0.2246963729950276, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_cream"},
-      {"size": [0.33, 0.04338, 0.33], "at": [-0.01, 0.3346, 0], "material": "none", "turn": [0, 2.0064276656168682, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_towel"},
+      {"size": [0.33, 0.041953, 0.33], "at": [-0.01, 0.294, 0], "material": "none", "turn": [0, -0.2246963729950276, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_cream"},
+      {"size": [0.33, 0.04338, 0.33], "at": [-0.01, 0.3347, 0], "material": "none", "turn": [0, 2.0064276656168682, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_towel"},
       {"size": [0.19505, 0.057616, 0.19505], "at": [-0.13, 0.76, 0.1], "material": "none", "turn": [0, 8, 0], "solid": false, "shape": "model", "scene": "res://art/models/basement_flashlight/basement_flashlight.gltf", "only": "basement_flashlight"}
     ]},
     "hospital_ward_curtain": {"script": "res://game/props/hospital/ward_curtain.gd", "boxes": [
@@ -480,29 +480,29 @@
       {"size": [0.01, 0.015, 0.03], "at": [-0.35, 1, 0.12], "material": "#7a1c14 r0.6", "radius": 0.016, "solid": false, "shape": "tube", "points": [[0, 0.015, -0.015], [0, 0.015, 0.015]], "sides": 8},
       {"size": [0.01, 0.015, 0.03], "at": [-0.23, 1, 0.12], "material": "#7a1c14 r0.6", "radius": 0.016, "solid": false, "shape": "tube", "points": [[0, 0.015, -0.015], [0, 0.015, 0.015]], "sides": 8},
       {"size": [0.01, 0.015, 0.03], "at": [-0.11, 1, 0.12], "material": "#7a1c14 r0.6", "radius": 0.016, "solid": false, "shape": "tube", "points": [[0, 0.015, -0.015], [0, 0.015, 0.015]], "sides": 8},
-      {"size": [0.44911, 0.117446, 0.44911], "at": [-0.25, 1.26, -0.02], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "pillow"},
-      {"size": [0.44911, 0.117446, 0.44911], "at": [0.25, 1.26, -0.02], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "pillow"},
-      {"size": [0.42, 0.075936, 0.42], "at": [-0.25, 0.12, -0.01], "material": "none", "turn": [0, -1.945182992219803, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_blanket"},
-      {"size": [0.42, 0.075936, 0.42], "at": [-0.25, 0.1939, -0.01], "material": "none", "turn": [0, 0.12494792317669537, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_blanket"},
-      {"size": [0.42, 0.075936, 0.42], "at": [-0.25, 0.2677, -0.01], "material": "none", "turn": [0, 1.7786833819771117, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_blanket"},
-      {"size": [0.42, 0.075936, 0.42], "at": [0.25, 0.12, -0.01], "material": "none", "turn": [0, 1.945182992219803, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_blanket"},
-      {"size": [0.42, 0.075936, 0.42], "at": [0.25, 0.1939, -0.01], "material": "none", "turn": [0, -2.4671096462580913, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_blanket"},
-      {"size": [0.42, 0.075936, 0.42], "at": [0.25, 0.2677, -0.01], "material": "none", "turn": [0, 1.3423690061200275, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_blanket"},
-      {"size": [0.42, 0.075936, 0.42], "at": [-0.25, 0.49, -0.01], "material": "none", "turn": [0, -1.945182992219803, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_blanket"},
-      {"size": [0.42, 0.075936, 0.42], "at": [-0.25, 0.5639, -0.01], "material": "none", "turn": [0, 0.12494792317669537, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_blanket"},
-      {"size": [0.42, 0.075936, 0.42], "at": [-0.25, 0.6377, -0.01], "material": "none", "turn": [0, 1.7786833819771117, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_blanket"},
-      {"size": [0.42, 0.075936, 0.42], "at": [0.25, 0.49, -0.01], "material": "none", "turn": [0, 1.945182992219803, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_blanket"},
-      {"size": [0.42, 0.075936, 0.42], "at": [0.25, 0.5639, -0.01], "material": "none", "turn": [0, -2.4671096462580913, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_blanket"},
-      {"size": [0.42, 0.075936, 0.42], "at": [0.25, 0.6377, -0.01], "material": "none", "turn": [0, 1.3423690061200275, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_blanket"},
-      {"size": [0.41, 0.052206, 0.41], "at": [0.25, 0.88, -0.01], "material": "none", "turn": [0, 1.945182992219803, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_linen"},
-      {"size": [0.41, 0.067899, 0.41], "at": [0.25, 0.9307, -0.01], "material": "none", "turn": [0, -2.4671096462580913, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_linen_thick"},
-      {"size": [0.41, 0.052206, 0.41], "at": [0.25, 0.9965, -0.01], "material": "none", "turn": [0, 1.3423690061200275, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_linen"},
-      {"size": [0.41, 0.052206, 0.41], "at": [0.25, 1.0472, -0.01], "material": "none", "turn": [0, 0.6783330852840861, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_linen"},
-      {"size": [0.41, 0.067899, 0.41], "at": [0.25, 1.0979, -0.01], "material": "none", "turn": [0, -2.2462831444511218, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_linen_thick"},
-      {"size": [0.44911, 0.117446, 0.44911], "at": [-0.25, 1.37, -0.02], "material": "none", "turn": [0, 3, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "pillow"},
-      {"size": [0.44911, 0.117446, 0.44911], "at": [0.25, 1.37, -0.02], "material": "none", "turn": [0, 3, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "pillow"},
-      {"size": [0.38, 0.048167, 0.38], "at": [0.25, 1.62, -0.02], "material": "none", "turn": [0, 1.945182992219803, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_cream"},
-      {"size": [0.38, 0.048167, 0.38], "at": [0.25, 1.6667, -0.02], "material": "none", "turn": [0, -2.4671096462580913, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_cream"}
+      {"size": [0.44893, 0.117479, 0.44893], "at": [-0.25, 1.26, -0.02], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "pillow"},
+      {"size": [0.44893, 0.117479, 0.44893], "at": [0.25, 1.26, -0.02], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "pillow"},
+      {"size": [0.42, 0.075974, 0.42], "at": [-0.25, 0.12, -0.01], "material": "none", "turn": [0, -1.945182992219803, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_blanket"},
+      {"size": [0.42, 0.075974, 0.42], "at": [-0.25, 0.1937, -0.01], "material": "none", "turn": [0, 0.12494792317669537, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_blanket"},
+      {"size": [0.42, 0.075974, 0.42], "at": [-0.25, 0.2674, -0.01], "material": "none", "turn": [0, 1.7786833819771117, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_blanket"},
+      {"size": [0.42, 0.075974, 0.42], "at": [0.25, 0.12, -0.01], "material": "none", "turn": [0, 1.945182992219803, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_blanket"},
+      {"size": [0.42, 0.075974, 0.42], "at": [0.25, 0.1937, -0.01], "material": "none", "turn": [0, -2.4671096462580913, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_blanket"},
+      {"size": [0.42, 0.075974, 0.42], "at": [0.25, 0.2674, -0.01], "material": "none", "turn": [0, 1.3423690061200275, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_blanket"},
+      {"size": [0.42, 0.075974, 0.42], "at": [-0.25, 0.49, -0.01], "material": "none", "turn": [0, -1.945182992219803, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_blanket"},
+      {"size": [0.42, 0.075974, 0.42], "at": [-0.25, 0.5637, -0.01], "material": "none", "turn": [0, 0.12494792317669537, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_blanket"},
+      {"size": [0.42, 0.075974, 0.42], "at": [-0.25, 0.6374, -0.01], "material": "none", "turn": [0, 1.7786833819771117, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_blanket"},
+      {"size": [0.42, 0.075974, 0.42], "at": [0.25, 0.49, -0.01], "material": "none", "turn": [0, 1.945182992219803, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_blanket"},
+      {"size": [0.42, 0.075974, 0.42], "at": [0.25, 0.5637, -0.01], "material": "none", "turn": [0, -2.4671096462580913, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_blanket"},
+      {"size": [0.42, 0.075974, 0.42], "at": [0.25, 0.6374, -0.01], "material": "none", "turn": [0, 1.3423690061200275, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_blanket"},
+      {"size": [0.41, 0.052107, 0.41], "at": [0.25, 0.88, -0.01], "material": "none", "turn": [0, 1.945182992219803, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_linen"},
+      {"size": [0.41, 0.068033, 0.41], "at": [0.25, 0.9306, -0.01], "material": "none", "turn": [0, -2.4671096462580913, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_linen_thick"},
+      {"size": [0.41, 0.052107, 0.41], "at": [0.25, 0.9966, -0.01], "material": "none", "turn": [0, 1.3423690061200275, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_linen"},
+      {"size": [0.41, 0.052107, 0.41], "at": [0.25, 1.0473, -0.01], "material": "none", "turn": [0, 0.6783330852840861, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_linen"},
+      {"size": [0.41, 0.068033, 0.41], "at": [0.25, 1.0979, -0.01], "material": "none", "turn": [0, -2.2462831444511218, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_linen_thick"},
+      {"size": [0.44893, 0.117479, 0.44893], "at": [-0.25, 1.37, -0.02], "material": "none", "turn": [0, 3, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "pillow"},
+      {"size": [0.44893, 0.117479, 0.44893], "at": [0.25, 1.37, -0.02], "material": "none", "turn": [0, 3, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "pillow"},
+      {"size": [0.38, 0.048309, 0.38], "at": [0.25, 1.62, -0.02], "material": "none", "turn": [0, 1.945182992219803, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_cream"},
+      {"size": [0.38, 0.048309, 0.38], "at": [0.25, 1.6669, -0.02], "material": "none", "turn": [0, -2.4671096462580913, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_cream"}
     ]},
     "hospital_ward_sink": {"merge": true, "script": "res://game/props/tap.gd", "boxes": [
       {"size": [0.62, 0.92, 0.46], "at": [0, 0, 0], "material": "none"},
@@ -594,8 +594,8 @@
       {"size": [0.024, 0.016, 0.024], "at": [0.2262, 0.953, 0.0534], "material": "#f6f1e6 r0.5", "solid": false, "shape": "sphere", "sides": 8},
       {"size": [0.024, 0.016, 0.024], "at": [0.2682, 0.961, 0.0903], "material": "#f6f1e6 r0.5", "solid": false, "shape": "sphere", "sides": 8},
       {"size": [0.3, 0.1, 0.3], "at": [0.18, 0.254, 0], "material": "#ece9de r0.22", "solid": false, "shape": "lathe", "points": [[0, 0], [0.1, 0], [0.14, 0.09], [0.15, 0.1], [0.136, 0.09], [0.096, 0.008], [0, 0.008]]},
-      {"size": [0.33, 0.042019, 0.33], "at": [-0.16, 0.254, 0], "material": "none", "turn": [0, -2.478645870479216, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_linen"},
-      {"size": [0.33, 0.04338, 0.33], "at": [-0.16, 0.2948, 0], "material": "none", "turn": [0, 1.894606407238192, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_towel"}
+      {"size": [0.33, 0.04194, 0.33], "at": [-0.16, 0.254, 0], "material": "none", "turn": [0, -2.478645870479216, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_linen"},
+      {"size": [0.33, 0.04338, 0.33], "at": [-0.16, 0.2947, 0], "material": "none", "turn": [0, 1.894606407238192, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_towel"}
     ]},
     "hospital_ward_book_cart": {"merge": true, "script": "res://game/props/hospital/ward_rolling.gd", "boxes": [
       {"size": [0.78, 0.95, 0.4], "at": [0, 0.04, 0], "material": "none"},
