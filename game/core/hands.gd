@@ -304,6 +304,7 @@ class Dropped extends RigidBody3D:
 			var ball := SphereShape3D.new()
 			ball.radius = maxf(item.size.y / 2.0, 0.008)
 			var shape := CollisionShape3D.new()
+			shape.name = "Shape"
 			shape.shape = ball
 			shape.position.y = ball.radius
 			add_child(shape)
