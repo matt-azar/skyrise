@@ -20,7 +20,16 @@ const LOOKS: Dictionary[String, Array] = {
 	"seedlings": ["Tray of seedlings", Vector3(0.23, 0.1, 0.23), 0.8],
 	"octopus": ["Stuffed octopus", Vector3(0.24, 0.14, 0.24), 0.2],
 	"slippers": ["Pair of slippers", Vector3(0.23, 0.09, 0.27), 0.2],
-	"suitcase": [], # It brings its own.
+	"lunchbox": ["Lunchbox", Vector3(0.24, 0.22, 0.11), 0.6],
+	"weight": ["Brass weight", Vector3(0.06, 0.09, 0.06), 1.0],
+	"cloche": ["Silver cover", Vector3(0.31, 0.19, 0.31), 0.7],
+	"house": ["Model house", Vector3(0.48, 0.28, 0.17), 0.4],
+	"lantern": ["Lantern", Vector3(0.22, 0.36, 0.17), 1.3, "Switch on"],
+	# These bring their own.
+	"suitcase": [],
+	"capsule": [],
+	"book": [],
+	"film": [],
 }
 
 var _held: Held
@@ -32,7 +41,8 @@ func _ready() -> void:
 	add_child(_held)
 	_held.transform = Transform3D.IDENTITY
 	Blocks.light_from_probes(_held)
-	_handle = handle("Pick up " + _held.title.to_lower(), _held.size.max(Vector3.ONE * 0.1), Vector3.UP * _held.size.y / 2.0, _take)
+	var called: String = {"book": "book", "film": "film can"}.get(thing, _held.title.to_lower())
+	_handle = handle("Pick up " + called, _held.size.max(Vector3.ONE * 0.1), Vector3.UP * _held.size.y / 2.0, _take)
 
 
 func _take(player: Player) -> void:
@@ -43,8 +53,15 @@ func _take(player: Player) -> void:
 
 
 func _make() -> Held:
-	if thing == "suitcase":
-		return AirportCase.new("tan")
+	match thing:
+		"suitcase":
+			return AirportCase.new("tan")
+		"capsule":
+			return Office80Capsule.make()
+		"book":
+			return LibVolume.make("walden")
+		"film":
+			return Reels.held("manhatta")
 	var about := LOOKS[thing]
 	var held := Held.new(StringName(thing), about[0], about[1])
 	held.mass = about[2]
@@ -86,6 +103,27 @@ func _make() -> Held:
 			part((pairs.find_child("Pair", true, false) as MeshInstance3D).mesh, Vector3.ZERO, held)
 			pairs.free()
 			held.pose = Transform3D(Basis.from_euler(Vector3(0.5, 2.8, 0)), Vector3(0.18, -0.32, -0.55))
+		"lunchbox":
+			part(SchoolKit.shape("things/things", "Lunchbox"), Vector3.ZERO, held)
+			held.pose = Transform3D(Basis.from_euler(Vector3(0.1, 0.5, 0)), Vector3(0.2, -0.4, -0.5))
+		"weight":
+			_weight(held)
+			held.pose = Transform3D(Basis(Vector3.RIGHT, 0.3), Vector3(0.12, -0.2, -0.36))
+		"cloche":
+			var outline := PackedVector2Array([Vector2(0.15, 0.002), Vector2(0.155, 0.006), Vector2(0.146, 0.02), Vector2(0.138, 0.07), Vector2(0.1, 0.118), Vector2(0.05, 0.14),
+				Vector2(0.01, 0.146), Vector2(0.009, 0.158), Vector2(0.018, 0.17), Vector2(0.01, 0.182), Vector2(0, 0.184)])
+			part(Shapes.lathe(outline, Blocks.material(RestKitchen.SILVER), 30), Vector3.ZERO, held)
+			held.pose = Transform3D(Basis(Vector3.RIGHT, 0.25), Vector3(0.2, -0.36, -0.55))
+		"house":
+			var models := (load(MODELS + "suburb_things/model.glb") as PackedScene).instantiate()
+			part((models.find_child("house_ten", true, false) as MeshInstance3D).mesh, Vector3.ZERO, held)
+			models.free()
+			# Only a front, held up from behind.
+			box(Vector3(0.441, 0.247, 0.045), Vector3(0, 0.1235, 0), "#cfc6b0 r0.85", held)
+			held.pose = Transform3D(Basis.from_euler(Vector3(0.35, 0.4, 0)), Vector3(0.14, -0.34, -0.6))
+		"lantern":
+			_lantern(held)
+			held.pose = Transform3D(Basis(Vector3.UP, 0.3), Vector3(0.28, -0.48, -0.6))
 	return held
 
 
@@ -133,3 +171,26 @@ func _chip(held: Held) -> void:
 	made.cylinder(0.0125, 0.0038, Vector3(0, 0.0017, 0), "#efe2c6 r0.45", Vector3.ZERO, 32)
 	part(made.build(), Vector3.ZERO, held)
 	words("25", 0.011, Vector3(0, 0.0038, 0), Color("12605c"), "deco", held).rotation.x = -PI / 2.0
+
+
+## A kilogram from a set for a balance.
+func _weight(held: Held) -> void:
+	var r := 0.0251
+	var tall := r * 2.4
+	var outline := PackedVector2Array([Vector2(0, 0), Vector2(r * 0.94, 0), Vector2(r, r * 0.08), Vector2(r, tall * 0.94), Vector2(r * 0.92, tall), Vector2(r * 0.34, tall * 1.02),
+		Vector2(r * 0.26, tall * 1.15), Vector2(r * 0.46, tall * 1.27), Vector2(r * 0.44, tall * 1.42), Vector2(0, tall * 1.5)])
+	part(Shapes.lathe(outline, Blocks.material("brass"), 24), Vector3.ZERO, held)
+	words("1000", r * 0.8, Vector3(0, tall * 0.5, r + 0.0006), Color("3a2c10"), "serif_bold", held).visibility_range_end = 3.0
+
+
+## It lights the way while it is carried, and stays as it is when put down.
+func _lantern(held: Held) -> void:
+	_model("basement_lantern_yellow/basement_lantern_yellow.gltf", held)
+	var glow := cylinder(0.034, 0.1, Vector3(0, 0.15, 0), "#6a675c r0.5", held)
+	var light := lamp(Vector3(0, 0.2, 0), Color("ffdca0"), 1.1, 6.0, held)
+	light.hide()
+	held.on_use = func(by: Player) -> void:
+		light.visible = not light.visible
+		glow.material_override = Blocks.material("#ffdca0 r0.4 g1.6") if light.visible else null
+		held.verb = "Switch off" if light.visible else "Switch on"
+		Sounds.play(by, "switch", Vector3(0.2, 1.3, 0), -12.0)

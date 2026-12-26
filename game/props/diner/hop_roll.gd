@@ -174,6 +174,8 @@ func _roll(from: Vector3, input: Vector2, delta: float) -> Vector3:
 
 ## Gravel, as opposed to asphalt and tiles.
 func is_rough() -> bool:
+	if Diner.of(self) == null:
+		return false
 	var at := player.global_position
 	return DinerHop.LOT.has_point(Vector2(at.x, at.z)) and not Rect2(-15.5, 11.4, 8, 3.6).has_point(Vector2(at.x, at.z))
 

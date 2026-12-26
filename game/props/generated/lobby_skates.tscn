@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from f677d919d1196c2edf3faf6309addf4a as 77826fe003bac8fcd15664b37cfe6f24
+
+[ext_resource type="Script" path="res://game/props/lobby/lost_skates.gd" id="ext_1"]
+
+[node name="LobbySkates" type="StaticBody3D" unique_id=1642902391]
+script = ExtResource("ext_1")

@@ -323,11 +323,30 @@ func test_things_left_behind() -> void:
 		check(grip.prompt.begins_with("Pick up "), "%s has no prompt" % left.thing)
 		_use(grip)
 		check(hands.item != null and left.is_ancestor_of(grip) and not grip.enabled, "%s was not taken" % left.thing)
-		if hands.item != null and hands.item.on_use.is_valid() and left.thing != "suitcase":
+		if hands.item != null and hands.item.on_use.is_valid() and left.thing not in ["suitcase", "book"]:
 			hands.item.on_use.call(game.player)
 		await get_tree().process_frame
 	equal(seen, LeftBehind.LOOKS.size(), "things left on both storeys")
 	hands.discard()
+
+
+func test_lost_skates() -> void:
+	await start_game()
+	var skates := _prop("LeftSkates") as LostSkates
+	game.player.place(skates.global_position + Vector3(-1.5, 0.05, 0.5))
+	await physics_frames(3)
+	_use(_handle(skates, "Put on roller skates"))
+	await physics_frames(10)
+	check(is_instance_valid(skates.roll), "the skates came off by themselves")
+	skates.roll.end()
+	_handle(skates, "Put on roller skates")
+
+
+func test_night_radio() -> void:
+	await start_game()
+	var radio := _prop("LeftRadio")
+	for prompt: String in ["Switch on the radio", "Turn the knob", "Switch off the radio", "Switch on the radio"]:
+		_use(_handle(radio, prompt))
 
 
 func test_left_suitcase_opens() -> void:
