@@ -5,12 +5,21 @@ const WIDE := 0.46
 var _open: Array[bool] = []
 var _doors: Array[Node3D] = []
 var _uses: Array[Interactable] = []
+var _things: Array[Node3D] = [] # What hangs and stands in each, drawn only while its door is open.
 
 
 func _ready() -> void:
 	for i: int in 7:
 		var x := (3 - i) * WIDE
+		var before := get_child_count()
 		_fill(i, x)
+		var things := Node3D.new()
+		for part: Node in get_children().slice(before):
+			if not part is MeshInstance3D:
+				part.reparent(things, false)
+		add_child(things)
+		things.hide()
+		_things.append(things)
 	MoonLivingKit.Squash.parts(self)
 	for i: int in 7:
 		var x := (3 - i) * WIDE
@@ -31,6 +40,10 @@ func _turn(i: int) -> void:
 	_open[i] = not _open[i]
 	sound("cupboard_open" if _open[i] else "cupboard_close", _doors[i].position, -8.0, 0.8)
 	MoonLivingKit.swing(_doors[i], "y", -1.9 if _open[i] else 0.0, 0.55)
+	if _open[i]:
+		_things[i].show()
+	else: # Once the door has shut.
+		get_tree().create_timer(0.6).timeout.connect(func() -> void: _things[i].visible = _open[i])
 	_uses[i].prompt = "Close the locker" if _open[i] else "Open the locker"
 
 
@@ -64,8 +77,9 @@ func _fill(i: int, x: float) -> void:
 		1:
 			for y: float in [0.7, 1.18]:
 				rounded(Vector3(WIDE - 0.05, 0.015, 0.34), 0.004, Vector3(x, y, 0), "#b4b9bb r0.4 m0.7")
-				_place("Rocks", Vector3(x, y + 0.008, 0.02), 0.0 if y > 1.0 else PI)
-				_place("Rocks", Vector3(x, y + 0.008, -0.09), PI if y > 1.0 else 0.0)
+				var way := 1.0 if y > 1.0 else -1.0 # The five begin at their own origin.
+				_place("Rocks", Vector3(x - 0.142 * way, y + 0.03, 0.05), 0.0 if way > 0.0 else PI)
+				_place("Rocks", Vector3(x + 0.142 * way, y + 0.03, -0.07), PI if way > 0.0 else 0.0)
 		2:
 			_garment(x, "liner", "#d8dad2")
 			_shoes(x, "#5a4030")
