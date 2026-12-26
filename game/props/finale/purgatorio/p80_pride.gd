@@ -323,6 +323,7 @@ func _block(size: Vector3, at: Vector3, yaw: float) -> void:
 func take(who: Player, which: int) -> void:
 	if carrying or is_set or who.frozen:
 		return
+	Hands.of(who).put_down() # It takes both arms, and Q sets down only one thing.
 	carrying = true
 	_held = which
 	sound("finale_p80_lift", _stones[which].position, -2.0)
