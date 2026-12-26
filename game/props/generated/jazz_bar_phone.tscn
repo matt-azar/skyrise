@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 104fd69875711dcef4fcd4ac9f7b2ebc as ac80ed69227668f862533b6a67d432d7
+; built from e940071eb17dbbb9a99d11e87f625ea1 as ac80ed69227668f862533b6a67d432d7
 
 [ext_resource type="Script" path="res://game/props/jazz_club/bar/phone.gd" id="ext_1"]
 

@@ -56,8 +56,7 @@ PROPS["casino_vows_phone_shelf"] = prop([
     *[b(.012, .012, .02, x + i * .16, y, .055, GOLD) for x in (-.415, .415) for i in (-1, 0, 1) for y in (1.25, 1.45)],
     *[tube([[x, .92, .3], [x, .5, .04]], .012, BRASS) for x in (-.7, .7)]], merge=True)
 PROPS["casino_vows_chair"] = prop([
-    hit(.62, .42, .6, 0, 0, 0), b(.62, .1, .58, 0, .34, .01, VINYL["teal"], r=.045),
-    plate([[-.3, -.2], [-.34, -.3], [0, -.36], [.34, -.3], [.3, -.2], [0, -.26]], .4, .48, VINYL["teal"]),
+    hit(.62, .42, .6, 0, 0, 0), shaped("LoungeChair"),
     *splayed_legs(.56, .52, .35)], seats=[{"at": [0, .45, .02], "size": [.6, 1, .56]}], merge=True)
 PROPS["casino_vows_ash_table"] = prop([
     s(.5, .5, .5, 0, 0, 0, "none"), plate([[p[0] * .34, p[1] * .27] for p in arc(0, 0, 1, 0, 340, 20)], .5, .03, CORAL),
@@ -140,7 +139,7 @@ PROPS["casino_vows_bar"] = prop([
     b(2.6, 1.3, .03, 0, 1.2, -.23, "#12595c r0.3", r=.01), *[b(2.4, .025, .2, 0, y, -.12, "#d9f3ee r0.1") for y in (1.55, 1.95)], *[b(2.4, .012, .012, 0, y, -.02, "#ffc978 g1.6") for y in (1.538, 1.938)],
     tube([[-1.2, .2, .42], [1.2, .2, .42]], .02, BRASS), *[tube([[x, .2, .42], [x, .28, .25]], .014, BRASS) for x in (-1.1, 0, 1.1)]], script=SCRIPT + "bar", merge=True)
 PROPS["casino_vows_stool"] = prop([
-    hit(.36, .7, .36, 0, 0, 0), lathe([[.2, 0], [.2, .02], [.035, .05], [.03, .68]], 0, 0, 0, CHROME, sides=18), lathe([[0, 0], [.17, 0], [.2, .04], [.19, .09], [0, .1]], 0, .67, 0, VINYL["red"], sides=20),
+    hit(.36, .7, .36, 0, 0, 0), lathe([[.2, 0], [.2, .02], [.035, .05], [.03, .68]], 0, 0, 0, CHROME, sides=18), shaped("SeatRed", 0, .675, 0, scale=1.03),
     tube([[p[0], .28, p[1]] for p in arc(0, 0, .15, 0, 360, 16)], .009, CHROME, sides=5)], seats=[{"at": [0, .77, 0], "yaw": 180, "size": [.42, 1, .42]}], merge=True)
 PROPS["casino_vows_redcard"] = prop([
     hit(1.36, .74, 1.1, 0, 0, 0), plate([[p[0] * .8, p[1] * .62] for p in arc(0, 0, 1, 0, 350, 35)], .7, .05, WALNUT), plate([[p[0] * .7, p[1] * .52] for p in arc(0, 0, 1, 0, 350, 35)], .75, .008, FELT["night"]),

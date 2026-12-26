@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from b75cfe51e0ca0fcaece0c0d033e2599c as b32757ade9d804d5659054b036015ba5
+; built from fc3963080be5224c2996c7e3aaedb639 as b32757ade9d804d5659054b036015ba5
 
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/jazz_club/office/couch.gd" id="ext_2"]

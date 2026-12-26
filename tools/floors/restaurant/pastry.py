@@ -200,9 +200,8 @@ def icebox():
 def sacks():
     """Flour, and one of sugar, slumped in a corner."""
     parts = []
-    for x, y, z, r, h, turn, mat in ((0, 0, 0, 0.2, 0.52, 0, "#e8dcc4 r0.95"), (0.4, 0, -0.03, 0.19, 0.48, 0, "#dfd0b4 r0.95"), (0.2, 0.0, 0.3, 0.17, 0.4, 0, "#eee6d4 r0.95")):
-        parts += [lathe([[0, 0], [r * 0.8, 0], [r, h * 0.12], [r * 1.02, h * 0.5], [r * 0.88, h * 0.78], [r * 0.4, h * 0.9], [r * 0.3, h * 0.94], [r * 0.5, h], [0, h]], x, y, z, mat, sides=14),
-                  tube([[r * 0.33 * math.cos(a), 0, r * 0.33 * math.sin(a)] for a in (0, 1, 2, 3, 4, 5, 6.28)], 0.008, "#1f6468 r0.8", x, y + h * 0.93, z, sides=5), hit(r * 1.8, h, r * 1.8, x, y, z)]
+    for x, z, r, h, yaw, part in ((0, 0, 0.2, 0.52, 0, "FlourA"), (0.4, -0.03, 0.19, 0.48, 70, "FlourB"), (0.2, 0.3, 0.17, 0.4, 20, "FlourC")):
+        parts += [shaped(part, x, 0, z, yaw), hit(r * 1.8, h, r * 1.8, x, 0, z)]
     return prop(parts, merge=True, lods=True)
 
 

@@ -136,7 +136,8 @@ def bin_():
     r = random.Random(5)
     parts = [hit(0.3, 0.36, 0.3, 0, 0, 0), lathe([[0.11, 0], [0.145, 0.34], [0.15, 0.35], [0.143, 0.35], [0.105, 0.012], [0, 0.012]], 0, 0, 0, "#8a6a48 r0.9", sides=20), *[lathe([[q, 0], [q + 0.005, 0.005], [q, 0.01]], 0, y, 0, WOOD_LOOSE, sides=20) for y, q in ((0.04, 0.115), (0.18, 0.129), (0.33, 0.1445))]]
     for i in range(12):
-        x, y, z = r.uniform(-0.06, 0.06), 0.23 + 0.012 * i, r.uniform(-0.06, 0.06)
+        ring, a = (0.082, 0.24) if i < 5 else (0.05, 0.295), i * 1.3 # Five below and four on top
+        x, y, z = ring[0] * math.cos(a), ring[1], ring[0] * math.sin(a)
         if i > 8: # Three that missed.
             x, y, z = ((0.24, 0, 0.08), (0.2, 0, -0.16), (-0.13, 0, 0.23))[i - 9]
         parts.append(shaped(["PaperA", "PaperB"][i % 2], x, y, z, turn=[0 if i > 8 else r.uniform(0, 360), r.uniform(0, 360), 0], scale=r.uniform(0.8, 1.05)))

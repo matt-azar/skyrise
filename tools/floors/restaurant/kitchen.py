@@ -388,8 +388,8 @@ def coat_rail():
     out += [b(0.03, 0.42, 0.24, i * (w / 2 - 0.05), 0, 0.12, WOOD_) for i in (-1, 1)]
     out += [tube(bend([0, 1.76, 0.01], [0, 1.72, 0.07], [0, 1.78, 0.09], steps=4), 0.006, BRASS, -0.48 + 0.24 * k, 0, 0, sides=6) for k in range(5)]
     for k, x in enumerate((-0.4, -0.12, 0.2, 0.45)): # Shoes, very clean.
-        out += [q for i in (-1, 1) for q in (b(0.075, 0.05, 0.22, x + i * 0.045, 0.02 + 0.0, 0.12, "#121112 r0.15", r=0.022), b(0.07, 0.06, 0.1, x + i * 0.045, 0.04, 0.06, "#121112 r0.15", r=0.025))]
-    out += [lathe([[0.1, 0], [0.105, 0.005], [0.08, 0.02], [0.08, 0.1], [0, 0.105]], x, 1.93, 0.08, "#17161a r0.7", sides=16) for x in (-0.4, 0.42)]
+        out += [shaped("ShoesBlack", x, 0, 0.12, (-4, 3, 0, 6)[k], file="jazz_wear")]
+    out += [shaped("Bowler", x, 1.93, 0.08, 60 * x) for x in (-0.4, 0.42)]
     return out
 
 

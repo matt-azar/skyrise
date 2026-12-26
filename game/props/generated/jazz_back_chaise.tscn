@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from b34b6b21bae0a514a1e6c32f20158959 as c445e29a448590c635a22b9dac72bf84
+; built from daaaac95ef679aa016cb3243579bee9c as c445e29a448590c635a22b9dac72bf84
 
 [ext_resource type="PackedScene" path="res://art/models/vintage_day_bed/vintage_day_bed.gltf" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

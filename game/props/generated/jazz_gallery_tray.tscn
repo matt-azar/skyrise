@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 1f80b82e0017016b7411329614f05197 as 77e77863ef7ae827859071b0102a4979
+; built from 0b61e34f0c820d056d9313a73ed3849c as 77e77863ef7ae827859071b0102a4979
 
 [ext_resource type="Material" path="res://art/materials/jazz_wood.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/jazz_club/gallery/tray.gd" id="ext_2"]

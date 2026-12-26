@@ -146,9 +146,9 @@ def ivy():
     ]
 
 
-def stool(vinyl):
+def stool(part):
     return [
-        lathe([[0.17, 0], [0.185, 0.02], [0.185, 0.05], [0.165, 0.075], [0.0001, 0.08]], 0, 0.55, 0, vinyl), lathe([[0.18, 0], [0.188, 0.01], [0.18, 0.02]], 0, 0.54, 0, BRASS),
+        shaped(part, 0, 0.55, 0, scale=0.97), lathe([[0.18, 0], [0.188, 0.01], [0.18, 0.02]], 0, 0.54, 0, BRASS),
         lathe([[0.19, 0], [0.19, 0.012], [0.05, 0.035], [0.022, 0.06], [0.022, 0.54]], 0, 0, 0, BRASS), tube([[0.15 * math.cos(math.tau * i / 16), 0, 0.15 * math.sin(math.tau * i / 16)] for i in range(17)], 0.009, BRASS, 0, 0.2, 0, sides=6),
         *[tube([[0, 0, 0], [0.15 * math.cos(a), 0, 0.15 * math.sin(a)]], 0.006, BRASS, 0, 0.2, 0, sides=5) for a in (0, 2.09, 4.19)], hit(0.34, 0.6, 0.34, 0, 0, 0),
     ]
@@ -189,7 +189,7 @@ PROPS = {
     "casino_pit_birdcage": prop(birdcage(), script=SCRIPT + "birdcage"),
     "casino_pit_boss": prop(stand(), script=SCRIPT + "boss"),
     "casino_pit_ivy": prop(ivy(), script=SCRIPT + "ivy", seats=[{"at": [0, 0.49, 0.78], "yaw": 180, "size": [0.52, 0.95, 0.5]}]),
-    "casino_pit_stool": prop(stool(VINYL["red"]), seats=[{"at": [0, 0.63, 0], "yaw": 180, "size": [0.4, 0.72, 0.4]}]),
+    "casino_pit_stool": prop(stool("SeatRed"), seats=[{"at": [0, 0.63, 0], "yaw": 180, "size": [0.4, 0.72, 0.4]}]),
     "casino_pit_lamp": prop(lamp(), lods=True),
     "casino_pit_bench": prop(bench(), seats=[{"at": [x, 0.44, 0.04], "size": [0.8, 0.9, 0.62]} for x in (-0.9, 0, 0.9)]),
     "casino_pit_wires": prop([tube([[x, 0, 0], [x, 0.56, 0]], 0.004, BRASS, sides=5) for x in (-0.6, 0.6)]),

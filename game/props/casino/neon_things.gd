@@ -72,11 +72,7 @@ func _show_radio() -> void:
 
 func _apron() -> void:
 	var cloth := pivot(Vector3(0, -0.02, 0.05))
-	part(Shapes.prism(PackedVector2Array([Vector2(-0.13, 0), Vector2(0.13, 0), Vector2(0.17, -0.26), Vector2(0.31, -0.36), Vector2(0.33, -0.98), Vector2(0.14, -1.0), Vector2(-0.12, -0.99), Vector2(-0.33, -0.97), Vector2(-0.3, -0.36), Vector2(-0.17, -0.26)]), 0.03, Blocks.material("#8a5a34 r0.85")), Vector3.ZERO, cloth)
-	part(Shapes.prism(PackedVector2Array([Vector2(-0.17, -0.5), Vector2(0.17, -0.5), Vector2(0.16, -0.72), Vector2(-0.16, -0.72)]), 0.012, Blocks.material("#74482a r0.85")), Vector3(0, 0, 0.02), cloth)
-	tube([Vector3(-0.12, 0, 0), Vector3(-0.05, 0.1, 0), Vector3(0.05, 0.1, 0), Vector3(0.12, 0, 0)], 0.009, "#5b3820 r0.8", cloth)
-	for spot: Vector2 in [Vector2(0.1, -0.4), Vector2(-0.08, -0.82), Vector2(0.18, -0.86)]:
-		part(Shapes.sphere(Vector3(0.05, 0.04, 0.008), Blocks.material("#2a1a10 r0.95"), 10), Vector3(spot.x, spot.y, 0.0165), cloth)
+	part(CasinoShapes.mesh("WorkApron"), Vector3(0, -0.055, -0.01), cloth)
 	_moving.append(cloth)
 	_handle = handle("Put on the apron", Vector3(0.6, 1.0, 0.16), Vector3(0, -0.5, 0.06), func(_player: Player) -> void:
 		state = 1 - state

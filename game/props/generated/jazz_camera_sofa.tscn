@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from ebd6cd59241bc1f5c4c6e659de36b2fb as 5947542100b1597ce218b97334947cbe
+; built from b7c2209f35b365662a67493cdc32eb43 as 5947542100b1597ce218b97334947cbe
 
 [ext_resource type="Material" path="res://art/materials/jazz_copper.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/jazz_velvet.tres" id="ext_2"]

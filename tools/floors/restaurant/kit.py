@@ -20,6 +20,20 @@ MIRROR = "#c9cfca r0.04 m1" # The room's reflection probe is what it shows.
 LAMP, DAY, FIRE = "#ffd49a", "#93aede", "#ff9a4e" # Colors of light: lamps, windows at blue hour, flames.
 
 
+_sizes = {}
+
+
+def shaped(part, x=0, y=0, z=0, yaw=0, scale=1.0, file="rest_things"):
+    """A part of the model from tools/assets/rest_things.py, or another file of single parts, merged with a prop's
+    boxes. Its foot is at y."""
+    if file not in _sizes:
+        model = json.loads((R / f"art/models/{file}/{file}.gltf").read_text())
+        spots = {n["name"]: model["accessors"][model["meshes"][n["mesh"]]["primitives"][0]["attributes"]["POSITION"]] for n in model["nodes"] if "mesh" in n}
+        _sizes[file] = {name: [spot["max"][0] - spot["min"][0], spot["max"][1], spot["max"][2] - spot["min"][2]] for name, spot in spots.items()}
+    made = {"shape": "model", "scene": f"res://art/models/{file}/{file}.gltf", "only": part, "size": [round(v * scale, 5) for v in _sizes[file][part]], "at": [rn(x), rn(y), rn(z)], "material": "none", "solid": False}
+    return {**made, "turn": [0, yaw, 0]} if yaw else made
+
+
 def glow(id, x, z, y=2.4, e=0.9, r=6.0, c=LAMP, rep=None):
     """The baked light of a lamp. Costs nothing while playing."""
     return Lt(id, x, z, y, (0.15, 0.15), e, r, c, panel=False, rep=rep)

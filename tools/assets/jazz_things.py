@@ -47,7 +47,7 @@ def stood(name): # For data, which places a part by its foot.
 
 def finish(name, about, shade=0.65):
     save(name, about, shade=shade, parts=dict(PARTS))
-    if name == "jazz_things": # Petals are seen from both sides.
+    if name in ("jazz_things", "rest_things"): # Petals are seen from both sides.
         path = ROOT / "art/models" / name / f"{name}.gltf"
         model = json.loads(path.read_text())
         for surface in model["materials"]:
@@ -797,7 +797,7 @@ if __name__ == "__main__":
         folded("ThrowBlue", 0.56, 0.6, 3, 0.026, "#3f5880")
         folded("CoatFolded", 0.3, 0.27, 2, 0.017, "#566650")
         spread("SpreadChaise", 0.9, 0.82, 0.3, 0.05, "#26305a")
-        spread("SpreadCot", 1.2, 0.72, 0.16, 0.16, "#26305a", CORAL)
+        spread("SpreadCot", 1.2, 0.79, 0.16, 0.16, "#26305a", CORAL)
         pillow("PillowCoral", 0.5, 0.13, 0.36, CORAL, piping="#b04c36")
         roses("RosesRed", "#b3303a", "#6d1a22")
         roses("RosesCream", "#f0e0c8", "#d9b98a")

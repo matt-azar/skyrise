@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 9f9667ee53d12b8bb57a194700c8038a as 4ed16f4a752a4e8a5c8774065e564405
+; built from c6d221b0df8688d489bd6295ad1efc3a as 4ed16f4a752a4e8a5c8774065e564405
 
 [ext_resource type="Script" path="res://game/props/jazz_club/office/basket.gd" id="ext_1"]
 
