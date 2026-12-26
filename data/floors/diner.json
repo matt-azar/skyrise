@@ -180,7 +180,7 @@
     {"id": "show_port", "kind": "diner_show_port", "at": [-14.85, 11.4], "y": 1.22},
     {"id": "show_rack", "kind": "diner_show_rack", "at": [-12.45, 14.78], "yaw": 180},
     {"id": "show_bench", "kind": "rewind_bench", "at": [-14.25, 14.62], "yaw": 180},
-    {"id": "show_stool", "kind": "diner_show_stool", "at": [-15.1, 13.75]},
+    {"id": "show_stool", "kind": "diner_show_stool", "at": [-13.75, 14.05]},
     {"id": "show_desk", "kind": "diner_show_desk", "at": [-13.2, 11.6], "y": 1.06},
     {"id": "show_log", "kind": "document", "at": [-13.2, 11.61], "y": 1.087, "set": {"text": "diner_show/log_1"}},
     {"id": "show_cue", "kind": "document", "at": [-13.2, 11.475], "y": 1.72, "set": {"text": "diner_show/cue", "standing": true}},
