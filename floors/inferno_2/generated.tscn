@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 410a697ff7accf7c7bf224ed591ae457 as 77c04c26f0399195fcbd2d5e24a1f4b4
+; built from de5929b736fff5dbb5ce68c80ed5a7e4 as b6ea75df92c39276b9521384327e6fe8
 
 [ext_resource type="PackedScene" path="res://game/props/generated/b11_book.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/b11_cloth.tscn" id="ext_2"]
@@ -47,7 +47,7 @@ key_b = 0.6
 transform = Transform3D(0.98768836, 0, 0.15643448, 0, 1, 0, -0.15643448, 0, 0.98768836, -5.4089, -0.7634, -17.6916)
 
 [node name="Book" parent="Props" unique_id=103106035 instance=ExtResource("ext_1")]
-transform = Transform3D(-0.88294756, 0, 0.46947157, 0, 1, 0, -0.46947157, 0, -0.88294756, -10.9274, -3.237, 13.0228)
+transform = Transform3D(-0.88294756, 0, 0.46947157, 0, 1, 0, -0.46947157, 0, -0.88294756, -10.9274, -3.177, 13.0228)
 
 [node name="Cloth1" parent="Props" unique_id=648913331 instance=ExtResource("ext_2")]
 transform = Transform3D(-0.12186912, 0, -0.9925462, 0, 1, 0, 0.9925462, 0, -0.12186912, 1.75, 1.1409, -14.253)

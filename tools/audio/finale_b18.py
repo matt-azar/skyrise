@@ -83,6 +83,41 @@ def b18_ice_break():
     return room(x, 1.4, 0.2, 6000), 0.6
 
 
+def _sing(late, seconds=2.6):
+    """Thick ice when it is struck: what is high runs ahead through it, so a blow comes from far off as a falling note.
+    `late` is how many seconds after the blow 500 Hz arrives."""
+    n = int(seconds * RATE)
+    total = np.zeros(n)
+    for echo, (far, loud) in enumerate(((1.0, 1.0), (2.1, 0.4), (3.4, 0.2))): # Also by way of the shores.
+        f = np.maximum(np.fft.rfftfreq(n, 1 / RATE), 1.0)
+        arrives = late * far * np.sqrt(500 / f)
+        around = 2 * np.pi * np.concatenate([[0], np.cumsum(arrives[1:] * np.diff(f))])
+        strong = np.clip((f - 130) / 150, 0, 1) * np.exp(-f / (3800 / far)) * (arrives < seconds * 0.8)
+        x = np.fft.irfft(strong * np.exp(-1j * around), n)
+        total += x / np.abs(x).max() * loud
+    knock = decay(band(noise(0.05), 600, 5000), 0.008, 0.0004)
+    return room(total + mix(seconds, (0.0, knock / np.abs(knock).max(), 0.35)), 3.0, 0.22, 5000), 0.7
+
+
+def b18_sing_0():
+    return _sing(0.10)
+
+
+def b18_sing_1():
+    return _sing(0.17)
+
+
+def b18_sing_2():
+    return _sing(0.27)
+
+
+def loop_b18_slide():
+    """A piece of ice that slides over ice."""
+    long = 4.0
+    x = band(noise(long), 700, 2600) + 0.5 * band(noise(long), 3000, 7000) + 1.2 * band(noise(long), 120, 330)
+    return seamless(x, 0.8), 0.4
+
+
 def b18_wipe():
     """A sleeve over snow and ice."""
     return mix(0.8, (0.0, _rub(0.55, 900, 5200, 40), 1.0), (0.30, _rub(0.4, 2200, 8000, 60), 0.4)), 0.4

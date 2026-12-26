@@ -75,7 +75,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 ## Lobby
 
 - Levels 1 and 2. `left_behind` is something from another floor lying about, picked by its `thing` from `LOOKS` in `game/props/lobby/left_behind.gd`. These hints never name a floor, and those of the finale are the faintest.
-- They are lit by probes, not baked. After adding only such things, put the new `Building.bake_key("lobby")` in `lit.tscn` instead of baking.
+- `lost_skates` and `night_radio` are hints that are used where they stand. They are lit by probes, not baked. After adding only such things, put the new `Building.bake_key("lobby")` in `lit.tscn` instead of baking.
 
 ## 1980s office
 
@@ -107,6 +107,8 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - `Hands.of(player).take(held)` gives the player something to carry. F uses it, Q puts it down, and other things can ask `Hands.has(self, "id")`. `Captions` shows subtitles and numbered answers.
 - A prop's script extends `Prop`, which makes parts, lamps, sounds and words. `handle("Open", size, at, action)` is something to use, and `station(...)` holds the camera and sends keys to its `pressed` signal. Call `remember()` and write `capture()` and `restore(state)` to keep its state.
 - `game/props/` has parts for any floor: `hinged.gd` (cupboards, fridges, ovens), `tap.gd` and `waste_bin.gd`.
+- Q held throws what the player carries, and R held turns it before the eyes. `Stuff` guesses from an item's title what it is made of, which decides its sound, bounce, rolling and breaking. Set `made_of` where the title misleads, and `precious` on anything glass that can't be fetched again. Set `own_throw` where F already throws it, so that Q does the same. A thrown thing also works bells and switches (`Interactable.KNOCKED`), and loose things are in the group `loose_things`.
+- After adding only props with `"moves": true` to a baked floor, run `tools/rekey.py FLOOR` instead of baking. It checks that nothing in the baked light changed.
 - `Hands` items with `data["water"]` can be filled at a tap.
 - Floors come in one prop at a time while the elevator moves. In `_ready`, don't look for props beside you; use `FloorManager.when_complete(action)`. A long `_ready` calls `await FloorManager.breathe(self)` between its parts, or does work that needs no scene tree in `prepare()`, which runs on the reading thread. Never put a `Label3D` or `Sprite3D` in a scene file, or make one in `_init` or `prepare()`: use `SignWords` there, because those two draw themselves from the main thread while the reading thread still builds them, and that crashes the game. Where the player walks from one floor to another, give `load_floor` its `underfoot`: it swaps what the player is shut in within one frame and brings the rest in behind it, so nothing may open or be seen through until `is_complete`.
 - On Medium and Low, `LampLight` (`game/core/lamp_light.gd`) lights whatever the bake left out from a grid, and the floor's baked lamps aren't drawn. If a script switches or dims lamps from the floor's data, add the floor to its `SWITCHED`. Make big loose things in patches of a few meters: one longer than `lamps_from` in `Settings.GRAPHICS` keeps every lamp near it.
@@ -181,7 +183,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - Freight: finds, claims and orders are in `data/basement_freight/`. `FreightFloor` fills shelves only near the player, and aisle 12 repeats every 8 bays. Vehicles stay out of `KEEP_CLEAR` in `vehicle.gd`.
 - Everything in the lost and found is shaped by `tools/assets/freight_finds.py`, which packs it all into `art/models/freight_finds/`. The size a thing takes on a shelf is in `FreightThings.ROOM`. Saves name things by their place, so don't change those numbers.
 - `tools/assets/basement_things.py` makes the small models of the basement and the security floor: coats, bedding, tins, tools, lanterns. `thing("mug_blue", x, y, z)` in `basement_kit.py` places one.
-- Machine halls: `PlantWorks.of(node)` holds generator speed, steam and the hall-by-hall lights. Workshop machines ask `PlantLineShaft.turning(self)`. `PlantSqueak.ALL` must match the number of dry bearings.
+- Machine halls: `PlantWorks.of(node)` holds generator speed, steam and the hall-by-hall lights. Workshop machines ask `PlantLineShaft.turning(self)`. `PlantSqueak.ALL` must match the number of dry bearings. `PlantStoker.of(node).add(tons)` sends coal to all five boilers.
 - Vault: box stories are in `data/basement_vault/boxes.json`. Each needs one `vault_key` on the floor and its number in a `vault_boxes` wall. `VaultDynamo` lights the shelter apart from the building's power. `vault_gadget` makes a small thing usable.
 - Subway: the track's path is in both `basement_subway_kit.py` and `line.gd`, so change them together. Only scripts use the `subway_car_*` props, so run the whole `scripts/generate` after changing the car.
 - Waterworks: `deep_waters` must stay the first prop. `DeepWaters.of(node)` holds levels, gates and ripples, from `data/basement/deep_waters.json`, which the layout script writes.

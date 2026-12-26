@@ -528,6 +528,9 @@
       {"size": [0.98, 0.66, 0.98], "at": [0, 0, 0], "material": "none"},
       {"size": [0.7, 0.2, 0.7], "at": [0, 0.66, 0], "material": "none"}
     ]},
+    "reststop_roof_cans": {"script": "res://game/props/reststop/roof_cans.gd", "moves": true, "boxes": [
+      {"size": [0.2, 0.16, 0.2], "at": [-0.6, 0, 6.3], "material": "none"}
+    ]},
     "reststop_lawn_chair": {"models": [{"scene": "res://art/models/reststop_lawn_chair/lawn_chair.glb", "at": [0, 0, 0]}], "seats": [{"at": [0, 0.4, 0.02], "size": [0.56, 0.9, 0.56]}], "boxes": [
       {"size": [0.56, 0.38, 0.54], "at": [0, 0, 0], "material": "none"}
     ]},

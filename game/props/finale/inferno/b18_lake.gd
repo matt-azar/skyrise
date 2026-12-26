@@ -68,6 +68,15 @@ static func freeze(material: ShaderMaterial) -> ShaderMaterial:
 	return material
 
 
+## Snow and ice that have gathered somewhere.
+static func snow() -> ShaderMaterial:
+	var material := paint("collar")
+	material.set_shader_parameter(&"frost", load(TEXTURE % ["finale_ice/frost", "png"]))
+	material.set_shader_parameter(&"rock_color", load(TEXTURE % ["moby_snow/color", "jpg"]))
+	material.render_priority = 1 # On the ice.
+	return material
+
+
 func _ready() -> void:
 	add_to_group(&"b18_lake")
 	set_process(false)
@@ -281,9 +290,13 @@ func _put_in_ice() -> void:
 		_stop(place(row.slice(1)))
 	var n := 0
 	for name_: String in kinds:
-		var heads := FinaleFigures.crowd(name_, _transforms(kinds[name_]), skins[n % 2])
-		heads.lod_bias = 0.4 # One patch holds near ones and far ones.
-		add_child(heads)
+		var near: Dictionary[Vector2i, Array] = {} # In patches, so that only those close by are drawn finely.
+		for row: Array in kinds[name_]:
+			near.get_or_add(Vector2i(floori(row[1] / CELL), floori(row[3] / CELL)), []).append(row)
+		for patch: Vector2i in near:
+			var heads := FinaleFigures.crowd(name_, _transforms(near[patch]), skins[n % 2])
+			heads.lod_bias = 0.6
+			add_child(heads)
 		n += 1
 	# Those the poem stops for.
 	var set_: Dictionary = data().set
@@ -310,9 +323,7 @@ func _put_in_ice() -> void:
 	add_child(him)
 	collars.append(_collar(bocca, 1.0))
 	_stop(bocca)
-	var snow := freeze(paint("crust"))
-	snow.set_shader_parameter(&"rock_color", load(TEXTURE % ["moby_snow/color", "jpg"]))
-	snow.set_shader_parameter(&"rock_normal", load(TEXTURE % ["moby_snow/normal", "jpg"]))
+	collars.append(_collar(Vector3(set_.alberigo[0], 0, set_.alberigo[1]), 1.0)) # He is b18_tears.gd's.
 	var many := MultiMesh.new()
 	many.transform_format = MultiMesh.TRANSFORM_3D
 	many.mesh = _ring()
@@ -321,7 +332,7 @@ func _put_in_ice() -> void:
 		many.set_instance_transform(i, collars[i])
 	var rings := MultiMeshInstance3D.new()
 	rings.multimesh = many
-	rings.material_override = snow
+	rings.material_override = snow()
 	rings.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(rings)
 
@@ -347,23 +358,23 @@ func _stop(at: Vector3, wide := 0.3) -> void:
 	add_child(solid)
 
 
-## Ice that has risen a little round a neck, thinning out to nothing.
+## Snow and ice that have gathered round a neck, thinning out to nothing.
 static func _ring() -> ArrayMesh:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var around := 28
-	var outline: Array[Vector2] = [Vector2(0.10, 0.055), Vector2(0.24, 0.085), Vector2(0.33, 0.075), Vector2(0.43, 0.03), Vector2(0.56, 0.004), Vector2(0.66, -0.02)]
-	for ring: Vector2 in outline:
+	var around := 36
+	var outline: Array[Vector3] = [Vector3(0.02, 0.030, 1.0), Vector3(0.16, 0.034, 1.0), Vector3(0.27, 0.040, 1.0), Vector3(0.36, 0.030, 0.8), Vector3(0.48, 0.014, 0.35), Vector3(0.68, 0.006, 0.0)] # How far out, how high, and how much lies there.
+	for ring: Vector3 in outline:
 		for i: int in around:
 			var a := TAU * i / around
-			var r := ring.x * (1.0 + 0.16 * sin(a * 3.0 + 1.0) + 0.09 * sin(a * 7.0) * ring.x * 2.0)
-			tool.set_color(Color(0.95, 0.9, 0.9, 0.25 + 0.75 * smoothstep(0.35, 0.5, ring.x) + 0.2 * sin(a * 5.0)))
-			tool.add_vertex(Vector3(cos(a) * r, ring.y * (1.0 + 0.45 * sin(a * 5.0 + ring.x * 9.0)), sin(a) * r))
+			var r := ring.x * (1.0 + 0.13 * sin(a * 3.0 + 1.0) + 0.07 * sin(a * 7.0 + 2.0))
+			tool.set_color(Color(0.95, 0.9, 0.9, ring.z))
+			tool.add_vertex(Vector3(cos(a) * r, ring.y * (1.0 + 0.4 * sin(a * 5.0 + ring.x * 9.0) * smoothstep(0.1, 0.3, ring.x)), sin(a) * r))
 	for j: int in outline.size() - 1:
 		for i: int in around:
 			var a := j * around + i
 			var b := j * around + (i + 1) % around
-			for index: int in [a, b, a + around, b, b + around, a + around]:
+			for index: int in [a, a + around, b, b, a + around, b + around]: # Seen from above.
 				tool.add_index(index)
 	tool.generate_normals()
 	return tool.commit()

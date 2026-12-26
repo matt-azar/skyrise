@@ -286,6 +286,11 @@ def pace_box():
     return prop([lathe([[0, 0], [0.17, 0], [0.17, 0.02], [0.03, 0.05], [0.026, 0.08], [0.026, 0.8], [0, 0.8]], 0, 0, 0, CHROME), b(0.34, 0.44, 0.12, 0, 0.8, 0, FRAME, r=0.04), b(0.342, 0.05, 0.122, 0, 1.18 - 0.36, 0, YELLOW, r=0.02), hit(0.32, 1.2, 0.3, 0, 0, 0)], script=G + "pace_box")
 
 
+def hurdles():
+    # On the track's own origin: ten hurdles on the rail and the lever for them, all from the script.
+    return prop([hit(0.3, 1.2, 0.2, 3.72, 0, 12.75)], script=G + "hurdles", moves=True)
+
+
 def jump_seat():
     return prop([b(0.5, 0.05, 0.03, 0, 0.4, 0.015, CHROME, r=0.008)] + [b(0.03, 0.4, 0.03, x, 0.02, 0.015, CHROME, r=0.008) for x in (-0.2, 0.2)], script=G + "jump_seat")
 
@@ -328,7 +333,7 @@ wprops("gym_training", {"gym_training_" + k: v for k, v in {
     "balance": balance(), "mirror": mirror(), "mat_yellow": mat(YELLOW), "mat_sky": mat(SKY), "mat_wide": mat(INK, 3.4, 2.5, YELLOW),
     "treadmill": treadmill(), "bike": bike(), "rower": rower(), "climber": climber(), "towels": towels(), "scale": scale(), "fountain": fountain(), "bell": bell(),
     "radio": radio(), "desk": desk(), "stool": stool(), "settee": settee(), "low_bench": low_bench(), "magazine_table": magazine_table(),
-    "drum_light": drum_light(), "globes": globes(), "panel_light": panel_light(2.4), "gantry": gantry(), "pace_box": pace_box(), "jump_seat": jump_seat(),
+    "drum_light": drum_light(), "globes": globes(), "panel_light": panel_light(2.4), "gantry": gantry(), "pace_box": pace_box(), "hurdles": hurdles(), "jump_seat": jump_seat(),
     "baton": baton(), "wall_baton": wall_baton(), "stopwatch_hook": stopwatch_hook(), "telescope": telescope(), "timekeeper": timekeeper(), "view_plaque": view_plaque(),
     "clipboard": clipboard(), "frame_chart": frame(0.9, 0.7), "frame_poster": frame(0.62, 0.86),
 }.items()}, apart=True)
@@ -384,7 +389,7 @@ cardio = [
     *[T(f"globes_{i}_{j}", "globes", x, z, y=2.98) for i, x in enumerate((-4.6, 0, 4.2)) for j, z in enumerate((3.8, 8.6))],
 ]
 track = [
-    T("track", "gantry", 0, 0), T("pace", "pace_box", 1.35, 12.75, 180), T("baton_near", "baton", -0.55, 12.8), T("baton_far", "wall_baton", 0, -14.75, y=0.0, has_baton=False),
+    T("track", "gantry", 0, 0), T("pace", "pace_box", 1.35, 12.75, 180), T("hurdles", "hurdles", 0, 0), T("baton_near", "baton", -0.55, 12.8), T("baton_far", "wall_baton", 0, -14.75, y=0.0, has_baton=False),
     T("keeper", "timekeeper", 2.6, 12.55), T("watch", "stopwatch_hook", 2.4, 12.395, y=1.0),
     T("clip_track", "clipboard", 2.82, 12.55, 6, y=0.89), doc("lap_sheet", "lap_sheet", 2.82, 12.56, 6, y=0.899),
     T("telescope", "telescope", 4.6, 12.55, 180), T("plaque", "view_plaque", 5.55, 12.7), doc("plaque_words", "view_south", 5.55, 12.7, y=0.899),

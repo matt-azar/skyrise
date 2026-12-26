@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "aq_play_lamp": {"merge": true, "script": "res://game/props/aquarium/play_lamp.gd", "moves": true, "boxes": [
+      {"size": [0.34, 0.79, 0.34], "at": [0, 0, -0.02], "material": "aq_brass", "solid": false, "shape": "lathe", "points": [[0.17, 0], [0.17, 0.012], [0.15, 0.025], [0.05, 0.045], [0.026, 0.07], [0.026, 0.72], [0.045, 0.74], [0.045, 0.77], [0.02, 0.79]]},
+      {"size": [0.46, 0.2, 0.18], "at": [0, 0.785, 0], "material": "#0d2e2c r0.4", "radius": 0.014, "solid": false},
+      {"size": [0.48, 0.018, 0.2], "at": [0, 0.978, 0], "material": "aq_brass", "radius": 0.006, "solid": false},
+      {"size": [0.48, 0.018, 0.2], "at": [0, 0.774, 0], "material": "aq_brass", "radius": 0.006, "solid": false},
+      {"size": [0.15, 0.078, 0.012], "at": [-0.105, 0.856, 0.0865], "material": "aq_brass", "radius": 0.005, "solid": false},
+      {"size": [0.15, 0.078, 0.012], "at": [0.105, 0.856, 0.0865], "material": "aq_brass", "radius": 0.005, "solid": false},
+      {"size": [0.13, 0.06, 0.004], "at": [-0.105, 0.865, 0.0925], "material": "#ddd5bd r0.5 g0.3", "solid": false},
+      {"size": [0.13, 0.06, 0.004], "at": [0.105, 0.865, 0.0925], "material": "#ddd5bd r0.5 g0.3", "solid": false},
+      {"size": [0.0015, 0.06, 0.0045], "at": [-0.1265, 0.865, 0.0928], "material": "#8a836e r0.6", "solid": false},
+      {"size": [0.0015, 0.06, 0.0045], "at": [-0.0835, 0.865, 0.0928], "material": "#8a836e r0.6", "solid": false},
+      {"size": [0.0015, 0.06, 0.0045], "at": [0.0835, 0.865, 0.0928], "material": "#8a836e r0.6", "solid": false},
+      {"size": [0.0015, 0.06, 0.0045], "at": [0.1265, 0.865, 0.0928], "material": "#8a836e r0.6", "solid": false},
+      {"size": [0.1, 0.03, 0.1], "at": [0, 0.992, -0.02], "material": "aq_brass", "solid": false, "shape": "lathe", "points": [[0.05, 0], [0.05, 0.01], [0.024, 0.02], [0.02, 0.03], [0, 0.03]]},
+      {"size": [0.46, 1.32, 0.24], "at": [0, 0, 0], "material": "none"}
+    ]},
+    "aq_play_hand": {"merge": true, "script": "res://game/props/aquarium/play_hand.gd", "moves": true, "boxes": [
+      {"size": [0.34, 0.93, 0.34], "at": [0, 0, -0.02], "material": "aq_brass", "solid": false, "shape": "lathe", "points": [[0.17, 0], [0.17, 0.012], [0.15, 0.025], [0.05, 0.045], [0.026, 0.07], [0.026, 0.86], [0.045, 0.88], [0.045, 0.91], [0.02, 0.93]]},
+      {"size": [0.66, 0.4, 0.03], "at": [0, 0.785, 0], "material": "#0d2e2c r0.4", "radius": 0.012, "solid": false, "turn": [-52, 0, 0]},
+      {"size": [0.68, 0.024, 0.045], "at": [0, 1.0964, -0.1492], "material": "aq_brass", "radius": 0.009, "solid": false, "turn": [-52, 0, 0]},
+      {"size": [0.68, 0.024, 0.045], "at": [0, 0.8496, 0.1666], "material": "aq_brass", "radius": 0.009, "solid": false, "turn": [-52, 0, 0]},
+      {"size": [0.024, 0.4, 0.045], "at": [-0.329, 0.7882, 0.0025], "material": "aq_brass", "radius": 0.009, "solid": false, "turn": [-52, 0, 0]},
+      {"size": [0.024, 0.4, 0.045], "at": [0.329, 0.7882, 0.0025], "material": "aq_brass", "radius": 0.009, "solid": false, "turn": [-52, 0, 0]},
+      {"size": [0.62, 1.05, 0.3], "at": [0, 0, 0], "material": "none"}
+    ]}
+  }
+}

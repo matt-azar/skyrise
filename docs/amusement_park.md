@@ -56,6 +56,7 @@ Keep 1.3 m or more clear in front of the elevator, all round the stairs, and alo
 | `rolling` | Roll-a-ball, water race, duck pond, whack-a-gull, coin pusher, claw, tickets and prizes | 36 and 35 |
 | `fun_house` | Topsy-Turvy House | North room of 37 |
 | `food` | Cotton candy, popcorn, lemonade, hot dogs, candy apples, picnic tables | East side of 35, south of 38 |
+| `play` | Flea circus, electric eel, target kite | West side of 36, 37 and 38 |
 | `story` | Ticket booth and turnstiles, lost children's room, workshop, office, fortune teller, posters, damage and litter | All over |
 
 ## Building an area

@@ -169,6 +169,16 @@ def garage_key(): return mix(0.5, *[(0.03 * i + dice.uniform(0, 0.02), ring(dice
 def garage_arm(): return room(mix(1.2, (0, shape(np.sign(sine(slide(70, 92, 0.8), 0.8)) * 0.2 + band(noise(0.8), 300, 1500) * 0.4, 0.05, 0.1), 0.7), (0.8, decay(sine(slide(130, 70, 0.15), 0.15), 0.1), 1.1), (0.8, ring(380, METAL, 0.3), 0.3)), 1.0, 0.3)
 
 
+def garage_pail():
+    """An empty oil pail knocked over on concrete."""
+    return room(mix(0.8, (0, ring(dice.uniform(400, 440), METAL, 0.5, 0.04), 0.9), (0, decay(band(noise(0.08), 500, 6000), 0.025), 0.8), (0.004, ring(172, METAL, 0.3, 0.05), 0.5), (0.11, ring(505, METAL, 0.3, 0.05), 0.35), (0.19, ring(470, METAL, 0.25, 0.05), 0.2)), 1.1, 0.3)
+
+
+def garage_tire():
+    """A loose tire landing on its tread."""
+    return room(mix(0.5, (0, decay(sine(slide(118, 70, 0.2), 0.2), 0.12), 1.3), (0, decay(band(noise(0.15), 120, 1100), 0.05), 0.9), (0.02, ring(205, [(1, 1, 0.1), (1.7, 0.5, 0.06)], 0.2), 0.4)), 0.8, 0.25)
+
+
 def garage_can(): return room(mix(1.1, (0, decay(sine(slide(140, 70, 0.15), 0.15), 0.08), 0.8), (0.35, ring(620, METAL, 0.3), 0.6), (0.42, decay(band(noise(0.2), 400, 4000), 0.08), 1.0), (0.62, ring(560, METAL, 0.25), 0.4)), 0.5, 0.2)
 
 

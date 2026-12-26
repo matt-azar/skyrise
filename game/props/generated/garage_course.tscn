@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ea993331979b2f15ad6c85868704884e as d2ecf52945e74441a72dc592aec9a566
+
+[ext_resource type="Script" path="res://game/props/basement/garage/course.gd" id="ext_1"]
+
+[node name="GarageCourse" type="StaticBody3D" unique_id=478418604]
+script = ExtResource("ext_1")

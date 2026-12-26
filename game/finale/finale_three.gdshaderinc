@@ -4,7 +4,7 @@
 // How much each side counts. Those that hardly count are left out, more of them on Low.
 vec3 three_sides(vec3 normal) {
 	vec3 a = normal * normal;
-	vec3 w = max(a * a * abs(normal) - mix(0.075, 0.03, finale_detail), vec3(0.0));
+	vec3 w = max(a * a * abs(normal) - mix(0.06, 0.03, finale_detail), vec3(0.0));
 	return w / (w.x + w.y + w.z);
 }
 

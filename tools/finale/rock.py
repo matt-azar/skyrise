@@ -17,7 +17,7 @@ open a point is, green and blue how much of the first and second key light reach
 shadows. The colors and strengths belong to the level (`finale_ground`'s `set`) and can change
 while the game runs. Live lamps come on top.
 
-Needs numpy, scipy, scikit-image, trimesh and fast-simplification.
+Needs numpy, scipy, scikit-image, trimesh and fast-simplification, and land/d88.py also meshoptimizer.
 """
 import json
 import struct
@@ -204,11 +204,13 @@ def without_crumbs(f, least):
     return f[np.bincount(which[f[:, 0]], minlength=n)[which[f[:, 0]]] >= least]
 
 
-def carve(name, place, bounds, cell=0.25, keys=(), faces=60000, solid=None, chunk=14.0, paint=None, stands=None, longest=None, crumbs=0):
+def carve(name, place, bounds, cell=0.25, keys=(), faces=60000, solid=None, chunk=14.0, paint=None, stands=None, longest=None, crumbs=0, without=None):
     """Makes the model. `solid` is the number of triangles the player stands on, a third of `faces` if left out.
     `paint(p, normal)` can give the points' alpha from 0 to 1, for a second material: moss, snow, gilding.
     `stands(p)` is how far the things are that stand there, such as figures: they are not carved, but give shade.
-    `longest` is how long an edge may be in meters, which large flat places need, and `crumbs` how small a loose piece is left out."""
+    `longest` is how long an edge may be in meters, which large flat places need, and `crumbs` how small a loose piece is left out.
+    `without` is a box, (low, high), that another model fills with the same place, finer: nothing is made wholly inside it. Let the
+    other reach about a cell of this one past the box, so that no gap shows."""
     import fast_simplification
     from skimage.measure import marching_cubes
     low, high = np.array(bounds[0], float), np.array(bounds[1], float)
@@ -230,6 +232,11 @@ def carve(name, place, bounds, cell=0.25, keys=(), faces=60000, solid=None, chun
     points, tris = points.astype(np.float32), tris.astype(np.int32)
     if crumbs:
         tris = without_crumbs(tris, crumbs)
+    if without is not None:
+        hidden = ((points > np.array(without[0])) & (points < np.array(without[1]))).all(1)
+        tris = tris[~hidden[tris].all(1)]
+        used, back = np.unique(tris, return_inverse=True)
+        points, tris = points[used], back.reshape(-1, 3).astype(np.int32)
 
     def thin(target):
         if len(tris) <= target:

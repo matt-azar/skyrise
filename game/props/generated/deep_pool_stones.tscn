@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0238f0767b47a1d8a7a0b6dbc410df94 as 7aa5c22ff8e9e1d04f60226bfb4af862
+
+[ext_resource type="Script" path="res://game/props/basement/deep/pebbles.gd" id="ext_1"]
+
+[node name="DeepPoolStones" type="StaticBody3D" unique_id=1120983560]
+script = ExtResource("ext_1")

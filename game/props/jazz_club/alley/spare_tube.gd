@@ -35,6 +35,7 @@ func _on_take(player: Player) -> void:
 	taken = true
 	_show()
 	var letter := Held.new(&"jazz_neon_letter", "Glass letter L", Vector3(0.24, 0.04, 0.36))
+	letter.precious = true
 	_add_letter(letter, 0.36)
 	letter.pose = Transform3D(Basis(Vector3.RIGHT, 1.1), Vector3(0.2, -0.24, -0.6))
 	Hands.of(player).take(letter)

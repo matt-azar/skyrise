@@ -136,6 +136,18 @@
 		"pitch": -62
 	},
 	{
+		"name": "inferno_9_shards",
+		"level": -18,
+		"finale": true,
+		"at": [
+			5.4,
+			1.67,
+			-155.4
+		],
+		"yaw": -28,
+		"pitch": -34
+	},
+	{
 		"name": "inferno_9_caina",
 		"level": -18,
 		"finale": true,

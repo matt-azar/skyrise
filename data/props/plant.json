@@ -1482,6 +1482,16 @@
     ]},
     "plant_poster": {"script": "res://game/props/basement/plant/poster.gd", "boxes": [
     ]},
+    "plant_safety_valve": {"script": "res://game/props/basement/plant/safety_valve.gd", "moves": true, "boxes": [
+      {"size": [0.44, 1.3, 0.3], "at": [0, 0, 0], "material": "none"}
+    ]},
+    "plant_coal_bucket": {"script": "res://game/props/basement/plant/coal_bucket.gd", "moves": true, "boxes": [
+      {"size": [0.7, 1.8, 0.34], "at": [0, 0, -0.03], "material": "none"}
+    ]},
+    "plant_stoker": {"script": "res://game/props/basement/plant/stoker.gd", "moves": true, "boxes": [
+    ]},
+    "plant_ice_lane": {"script": "res://game/props/basement/plant/ice_lane.gd", "moves": true, "boxes": [
+    ]},
     "plant_tap": {"script": "res://game/props/tap.gd", "boxes": [
     ]},
     "plant_old_chair": {"merge": true, "seats": [{"at": [0, 0.48, 0], "size": [0.5, 1.0, 0.5]}], "boxes": [

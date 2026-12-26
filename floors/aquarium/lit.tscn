@@ -4,7 +4,7 @@
 [ext_resource type="LightmapGIData" path="res://floors/aquarium/light.lmbake" id="2_hngb6"]
 
 [node name="Aquarium" type="Node3D" unique_id=3531552]
-metadata/bake_key = "f344d5abff509076594d5b35e9e355f6"
+metadata/bake_key = "365d0e249d9bc842d6836a69cd42a0e6"
 
 [node name="Floor" parent="." unique_id=1668000056 instance=ExtResource("1_uoswe")]
 

@@ -1027,6 +1027,12 @@
     ]},
     "deep_sign": {"script": "res://game/props/basement/deep/sign.gd", "boxes": [
     ]},
+    "deep_stone_row": {"script": "res://game/props/basement/deep/stone_row.gd", "moves": true, "boxes": [
+    ]},
+    "deep_pool_lights": {"script": "res://game/props/basement/deep/pool_lights.gd", "moves": true, "boxes": [
+    ]},
+    "deep_pool_stones": {"script": "res://game/props/basement/deep/pebbles.gd", "moves": true, "boxes": [
+    ]},
     "deep_bench": {"merge": true, "seats": [{"at": [-0.42, 0.46, 0], "yaw": 0, "size": [0.8, 1.0, 0.6]}, {"at": [0.42, 0.46, 0], "yaw": 0, "size": [0.8, 1.0, 0.6]}], "boxes": [
       {"size": [1.7, 0.06, 0.36], "at": [0, 0.4, 0], "material": "deep_wood_own"},
       {"size": [0.09, 0.4, 0.32], "at": [-0.7, 0, 0], "material": "deep_ashlar"},

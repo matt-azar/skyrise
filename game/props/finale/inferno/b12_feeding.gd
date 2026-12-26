@@ -199,6 +199,7 @@ func _lay_ice(at: Vector2) -> void:
 		stone.visible = false
 		var ice := Held.new(&"hailstone", "Hailstone", Vector3.ONE * 0.13)
 		ice.verb = "Throw"
+		ice.own_throw = true
 		ice.pose.origin = Vector3(0.16, -0.24, -0.45)
 		var ball := _ice_ball(0.06)
 		ball.position.y = 0.06

@@ -49,6 +49,7 @@ static func labeled_bottle(which: int) -> Held:
 	var labels: Array = data().labels
 	var line: String = labels[posmod(which, labels.size())]
 	var held := Held.new(&"wine_bottle", "Dusty bottle", Vector3(0.08, TALL, 0.08))
+	held.precious = true
 	bottle(held, ["#20331f r0.35", "#2f2414 r0.35", "#33402a r0.4"][posmod(which, 3)], ["#d9ceb0 r0.95", "#c9b98e r0.95", "#e4dcc6 r0.95"][posmod(which, 3)], ["#5a1c22 r0.6", "#1f4a4c r0.6", "#2a2624 r0.6"][posmod(which / 3, 3)])
 	held.pose = Transform3D(Basis.from_euler(Vector3(0.12, 0.3, -0.12)), Vector3(0.2, -0.36, -0.5))
 	held.verb = "Read the label"

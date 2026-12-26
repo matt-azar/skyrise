@@ -31,12 +31,12 @@ vec2 boil(vec2 p, float time) {
 		if (f_hash(seed + 2.0) < (k == 0 ? 0.7 : 0.55)) {
 			continue;
 		}
-		vec2 d = fract(q) - 0.5 - (vec2(f_hash(seed), f_hash(seed + 8.0)) - 0.5) * 0.45;
+		vec2 d = fract(q) - 0.5 - (vec2(f_hash(seed), f_hash(seed + 8.0)) - 0.5) * 0.24; // A ring at its widest stays inside its cell.
 		float r = length(d);
 		float size = 0.24 * sqrt(max(life, 0.0)) * step(life, 0.72);
 		sum.x += sqrt(max(size * size - r * r, 0.0)) * (k == 0 ? 2.6 : 1.4);
 		float after = max(life - 0.72, 0.0) / 0.28;
-		float ring = exp(-pow(abs((r - 0.24 - after * 0.2) * 22.0), 2.0)) * step(0.001, after) * (1.0 - after);
+		float ring = exp(-pow(abs((r - 0.24 - after * 0.1) * 22.0), 2.0)) * step(0.001, after) * (1.0 - after);
 		sum.x += ring * 0.05;
 		sum.y += (ring * 0.12 + exp(-r * r * 90.0) * step(0.001, after) * (1.0 - after) * 2.2) * (k == 0 ? 1.0 : 0.6);
 	}

@@ -22,6 +22,13 @@ var mood: ShoalMood
 var bed: ShoalBed
 ## Each animal, except in a school.
 var swimmers: Array[Swimmer] = []
+## Somebody else who may tell an animal what to do. Gets the swimmer and its number, a few
+## times a second, and gives true if it has told it.
+var minder := Callable()
+## Where a visitor's light is in the water, for a school to gather around, or INF.
+var lure := Vector3.INF
+## 0 to 1. How much they care for it. They crowd closer as it grows.
+var keen := 0.0
 
 var _diet: Array = []
 var _length := 1.0
@@ -277,7 +284,8 @@ func _move_swimmers(delta: float) -> void:
 		swimmer.breath -= delta
 		if swimmer.think <= 0.0:
 			swimmer.think = 0.22
-			_decide(swimmer)
+			if not minder.is_valid() or not bool(minder.call(swimmer, number)):
+				_decide(swimmer)
 		_steer(swimmer, number)
 		if habit.style == ShoalHabits.Style.CRAWL:
 			_crawl(swimmer, delta)
@@ -376,7 +384,7 @@ func _steer(swimmer: Swimmer, number: int) -> void:
 		Swimmer.Doing.FLEE:
 			swimmer.pace = habit.speed * 4.0
 		Swimmer.Doing.LOOK:
-			swimmer.pace = habit.speed * 1.2
+			swimmer.pace = habit.speed * 1.2 * swimmer.hurry
 		Swimmer.Doing.WATCH:
 			swimmer.pace = habit.speed
 			swimmer.face = mood.eye
@@ -603,6 +611,15 @@ func _lead(delta: float) -> void:
 		_guide.goal = _food.at
 		_guide.pace = habit.speed * 1.8
 		_snug = move_toward(_snug, 0.45, delta * 0.5)
+	elif lure != Vector3.INF:
+		# Round and round the light. The leader hurries to where it is.
+		var from := _guide.at - lure
+		var off := Vector2(from.x, from.z).length()
+		var round_ := lerpf(1.15, 0.75, keen)
+		var angle := atan2(from.z, from.x) + (0.95 if off < 2.0 else 0.25)
+		_guide.goal = tank.keep_in(lure + Vector3(cos(angle) * round_, 0.25 * sin(_clock * 0.9), sin(angle) * round_), margin * 0.8)
+		_guide.pace = habit.speed * calm * lerpf(1.1, 1.7, smoothstep(0.8, 2.5, off))
+		_snug = move_toward(_snug, lerpf(1.2, 0.5, keen), delta * 0.35)
 	elif _hiding > 0.0 and species == "chromis":
 		# Down into the coral.
 		_guide.goal = Vector3(_guide.at.x, tank.water.position.y + 0.45, _guide.at.z) - Vector3(0.4, 0, 0)
@@ -615,7 +632,7 @@ func _lead(delta: float) -> void:
 		elif _guide.left <= 0.0 or _guide.at.distance_to(_guide.goal) < 0.5:
 			_guide.left = 25.0
 			_guide.goal = _far_end() if species == "menhaden" else _somewhere()
-	_stretch = move_toward(_stretch, 1.45 if _circling else 1.0, delta * 0.08)
+	_stretch = move_toward(_stretch, 1.45 if _circling and lure == Vector3.INF else 1.0, delta * 0.08)
 	var keep := habit.margin
 	habit.margin = margin
 	_guide.goal = _over(_guide.goal)

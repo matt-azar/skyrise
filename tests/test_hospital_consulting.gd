@@ -208,7 +208,6 @@ func test_hospital_consulting_stethoscope() -> void:
 	equal(_held(), "", "hung up")
 
 
-# At real speed: the dish can only be aimed at a moment after the glasses are in hand.
 func test_hospital_consulting_glasses() -> void:
 	await _enter()
 	await _stand(Vector3(13.8, 0, 0.7))
@@ -223,6 +222,7 @@ func test_hospital_consulting_glasses() -> void:
 	await _wait(0.8)
 	await press(&"fire")
 	equal(_held(), "hospital_consulting_glasses", "behind the liver")
+	await _leave() # Taking them ends the station, and the camera takes a moment to come back.
 	var saved: Variant = JSON.parse_string(JSON.stringify(man.call(&"capture")))
 	man.call(&"restore", saved)
 	check(man.is_out[3] and man.glasses_gone and not man.is_out[1], "he forgot which pieces are out")

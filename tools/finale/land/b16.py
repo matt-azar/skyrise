@@ -27,6 +27,8 @@ FORD = 1.0
 SHELF = -128.0        # The landing below, and where its gate stands.
 GATE_Z = -66.0
 SHELF_X = -6.0
+FOOT = ((-18.2, -151, -82), (6.2, -98.5, -56)) # The cliff and the landing round that gate.
+END = -178.0          # Where the cliff ends, too far down to be seen past the edge of the landing.
 PERCH = (4.7, 53.0, 17.1)
 KEYS = [Key((0, 46, -112), 260, 0.16), Key((0, 3.0, 19), 46, 0.3)]
 DEEP_KEYS = [Key((0, 60, -112), 330, 0.2), Key((0, -196, -112), 200, 0.35)]
@@ -57,8 +59,8 @@ def flat_noise(x, z, wide, seed, octaves=3):
     return noise(np.column_stack([x, np.zeros_like(x), z]), wide, seed, octaves)
 
 
-def blocks(x, z, wide, seed):
-    """Broken slabs: a height for each cell of an uneven net, tilted, from -1 to 1."""
+def blocks(x, z, wide, seed, joint=0.09, deep=1.1):
+    """Broken slabs: a height for each cell of an uneven net, tilted, from -1 to 1. A joint narrower than the carving's cell comes out in tatters."""
     best, second, height = np.full(len(x), 1e9), np.full(len(x), 1e9), np.zeros(len(x))
     ix, iz = np.floor(x / wide).astype(np.int64), np.floor(z / wide).astype(np.int64)
     for dx in (-1, 0, 1):
@@ -72,7 +74,7 @@ def blocks(x, z, wide, seed):
             second = np.where(near, best, np.minimum(second, far))
             height = np.where(near, up, height)
             best = np.minimum(best, far)
-    return height - 1.1 * np.exp(-((second - best) / 0.09) ** 2)
+    return height - deep * np.exp(-((second - best) / joint) ** 2)
 
 
 def ground(x, z):
@@ -133,10 +135,15 @@ def pipes(x, y, z):
     """Basalt, which stands in columns, each broken off at its own heights."""
     column_ = np.floor(x / 1.45 + 0.35 * np.sin(z * 0.9))
     tier = np.floor((y + 5.0 * _hash(np.column_stack([column_, 0 * x, 0 * x]).astype(np.int64), 5)) / 5.2)
-    return blocks(x + 0.2 * np.sin(y * 0.21), tier * 23.7 + z * 0.4, 1.45, 63)
+    return blocks(x + 0.2 * np.sin(y * 0.21), tier * 23.7 + z * 0.4, 1.45, 63, 0.24, 0.6)
 
 
-def abyss(p, fine=True):
+def at_foot(x, y, z):
+    """1 where the cliff comes forward round the gate at its foot. All of it is inside FOOT, which is carved finer."""
+    return (1 - smooth(np.abs(x - SHELF_X), 5.5, 11.5)) * smooth(-y, 100, 116) * (1 - smooth(-y, 138, 149)) * (z > MIDDLE)
+
+
+def abyss(p):
     """How far inside the shaft a point is: positive in the open."""
     x, y, z = p.T
     r = np.hypot(x, z - MIDDLE)
@@ -148,12 +155,12 @@ def abyss(p, fine=True):
     cleft = np.abs(noise(q + [9, 0, 5], 21, 77, 2))
     # Beds of harder stone stand out, and each is broken off somewhere.
     level_ = (y + 0.22 * x + 9 * noise(q, 34, 75, 2)) / 19
-    bed = (level_ - np.floor(level_)) ** 3 * smooth(noise(np.column_stack([q[:, 0], np.floor(level_) * 40, q[:, 2]]), 15, 76, 2), -0.12, 0.10)
+    share = level_ - np.floor(level_)
+    bed = share ** 3 * (1 - smooth(share, 0.93, 1.0)) * smooth(noise(np.column_stack([q[:, 0], np.floor(level_) * 40, q[:, 2]]), 15, 76, 2), -0.12, 0.10)
     wall = ABYSS + deep * (7.0 - 5.5 * np.clip(ridge, 0, 1) + 5.5 * (1 - smooth(cleft, 0.0, 0.12)) - 5.0 * bed + 1.6 * noise(q, 8, 71, 2)) + 0.5 * noise(q, 4.5, 72, 2)
     wall = wall + deep * 1.8 * np.exp(-((x - 4.2) / 3.4) ** 2) * (z > MIDDLE) # The gully behind the fall.
-    # The cliff comes forward round the gate at its foot.
-    foot = (1 - smooth(np.abs(x - SHELF_X), 5.5, 11.5)) * smooth(-y, 100, 116) * (z > MIDDLE)
-    near = (44.0 + 0.7 * noise(q, 6, 78, 3) - 1.7 * pipes(x, y, z) - 0.55 * smooth(np.abs(x - SHELF_X), 3.0, 8.0)) if fine else 44.9
+    foot = at_foot(x, y, z)
+    near = 44.0 + 0.7 * noise(q, 6, 78, 3) - 1.7 * pipes(x, y, z) - 0.55 * smooth(np.abs(x - SHELF_X), 3.0, 8.0)
     wall = wall + (near - wall) * foot
     wall = np.maximum(wall, ABYSS - 3.2)
     return wall - r
@@ -190,15 +197,15 @@ def shelf(p):
     return np.where(y > SHELF - 1, np.where((np.abs(x) < wide - 0.8) & (z > end + 0.8), y - SHELF - 0.05 * noise(p, 1.2, 86, 2), np.maximum(d, y - SHELF)), np.minimum(d, flat + 0.5))
 
 
-def below(p, fine=True):
+def below(p):
     x, y, z = p.T
     turned_ = np.column_stack([x * 0.8 + z * 0.6, y * 0.94 + x * 0.34, z * 0.8 - x * 0.6])
-    d = abyss(p, fine)
-    foot = (1 - smooth(np.abs(x - SHELF_X), 5.5, 11.5)) * smooth(-y, 100, 116) * (z > MIDDLE)
+    d = abyss(p)
+    foot = at_foot(x, y, z)
     d = rough(turned_, d, 2.2, 7.0, 81, 4) * (1 - foot) + rough(turned_, d, 0.35, 1.7, 82, 3) * foot
-    d = np.minimum(d, shelf(p) if fine else shelf(p) + 0.7)
+    d = np.minimum(d, shelf(p))
     d = gate_rock(p, d, (SHELF_X, GATE_Z), 180, SHELF, wide=2.9, tall=4.6, deep=6, seed=7)
-    d = np.maximum(d, -(y + 152 + 3 * noise(p * [1, 0, 1], 9, 88, 2)))
+    d = np.maximum(d, -(y - END + 3 * noise(p * [1, 0, 1], 9, 88, 2)))
     return d
 
 
@@ -249,6 +256,8 @@ HAND_PLACED = {
     "wheel_a": [(12.6, -31.0, 160, 1.05)], "wheel_b": [(14.6, -33.2, 40, 1.05)], "wheel_c": [(11.7, -33.8, -80, 1.05)],
     "guide": [(2.35, -60.6, 200, 1.04)],
 }
+# These step back from the water, so that their front hooves are on the bank. Moving them above would plant the whole wood anew.
+BACK = {(5.8, 9.9): 0.6, (-4.9, 9.9): 0.6, (12.0, 9.2): 0.6}
 TREES = [(-3.7, 6.3, 60, 0), (0.1, 0.5, -70, 1), (-5.4, -0.4, 80, 2), (1.2, 4.6, -30, 3), (-3.9, -5.6, 40, 1), (1.3, -5.0, -60, 2), (6.6, 4.4, -80, 0), (7.4, -3.0, -90, 3), (-6.8, 4.2, 70, 3)]
 
 
@@ -275,7 +284,8 @@ def people():
 
     for kind, rows in HAND_PLACED.items():
         for x, z, yaw, size in rows:
-            put(kind, x, z, yaw, size)
+            back, a = BACK.get((x, z), 0.0), np.radians(yaw)
+            put(kind, x - back * np.sin(a), z - back * np.cos(a), yaw, size)
     # Trees.
     for x, z, yaw, kind in TREES:
         put(f"tree_{kind}", x, z, yaw, dice.uniform(0.95, 1.08))
@@ -464,5 +474,5 @@ if __name__ == "__main__":
                 carve("b16_" + id_, place, ((low, -7, -168), (high, 38, 67)), cell=0.75 * quick, keys=KEYS, faces=34000, solid=12000, paint=paint, stands=stands, chunk=48)
             carve("b16_tip", tip, ((-1.7, -1.0, -1.9), (1.7, 0.4, 0.4)), cell=0.06, faces=5000, solid=10, chunk=1000)
             carve("b16_far", place, ((-30, -7, -168), (30, 38, -140)), cell=0.75 * quick, keys=KEYS, faces=12000, solid=4000, paint=paint, stands=stands, chunk=48)
-        carve("b16_deep", lambda p: below(p, False), ((-64, -157, -172), (64, -4.5, -44)), cell=0.8 * quick, keys=DEEP_KEYS, faces=110000, solid=30000, chunk=40)
-        carve("b16_shelf", below, ((-17, -134, -81), (5, -104, -56)), cell=0.22 * quick, keys=DEEP_KEYS, faces=60000, solid=16000, chunk=1000)
+        carve("b16_deep", below, ((-64, -183, -172), (64, -4.5, -44)), cell=0.8 * quick, keys=DEEP_KEYS, faces=110000, solid=30000, chunk=40, crumbs=400, without=tuple(np.array(FOOT) + [[1.2], [-1.2]]))
+        carve("b16_shelf", below, FOOT, cell=0.22 * quick, keys=DEEP_KEYS, faces=66000, solid=16000, chunk=1000, crumbs=400)

@@ -317,6 +317,7 @@ dorms=[
     P("north_table","vault_mess_table",30,-17.3),P("north_table_bench","vault_mess_bench",30,-18.0,0),P("north_table_bench_b","vault_mess_bench",30,-16.6,180),
     P("north_wash","vault_washline",42.4,-17.6),P("north_phone","vault_phone",24.3,-14.1,180,1.5,extension=6),
     P("north_toys","vault_toys",37.5,-18,30,prompt="Wind the truck",noise="penthouse_clock_wind",size=[1.0,.3,.4],at=[0,.1,.05],says=["The truck rolls a little way.","The truck rolls into the wall."]),
+    P("north_marbles","vault_marble_run",32.4,-14.1,180),
     poster("north_poster",2,45.88,-17,270,1.5),poster("north_poster_b",3,16.12,-18,90,1.5),
     P("north_dynamo_a","vault_dynamo_lamp",16.1,-20,90,2.2),P("north_dynamo_b","vault_dynamo_lamp",45.9,-23,270,2.2),
     P("north_emergency","basement_emergency",31.2,-14.1,180,2.3),P("north_emergency_b","basement_emergency",37,-29.9,0,2.3),
@@ -409,6 +410,7 @@ common=[
     P("wash_bin","waste_bin",15.4,21.5),
 ]
 canteen=[
+    P("canteen_tennis","vault_table_tennis",26,14.1),
     P("canteen_tables","vault_mess_table",24.6,18.4,rep=(3,3,3.6,2.8)),P("canteen_benches","vault_mess_bench",24.6,17.75,0,rep=(3,3,3.6,2.8)),P("canteen_benches_b","vault_mess_bench",24.6,19.05,180,rep=(3,3,3.6,2.8)),
     doc("canteen_menu","menu",35.88,21.4,270,1.6,True),poster("canteen_poster",0,20.12,21,90,1.6),poster("canteen_poster_b",1,28,25.88,180,1.6),
     P("canteen_vents","vault_vent",24,25.9,180,2.6,rep=(2,1,8,0)),P("canteen_emergency","basement_emergency",26,14.1,0,2.5),P("canteen_dynamo","vault_dynamo_lamp",20.1,23.5,90,2.4),

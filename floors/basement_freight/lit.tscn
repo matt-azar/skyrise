@@ -3,11 +3,11 @@
 [ext_resource type="PackedScene" path="res://floors/basement_freight/floor.tscn" id="1_pbn7a"]
 [ext_resource type="LightmapGIData" path="res://floors/basement_freight/light.lmbake" id="2_rabli"]
 
-[node name="BasementFreight" type="Node3D" unique_id=1485089479]
-metadata/bake_key = "4820aead0561cb9169d4d301a62a7403"
+[node name="BasementFreight" type="Node3D" unique_id=817086222]
+metadata/bake_key = "e7a4427c7761f6d68f7d7d2b28c72015"
 
-[node name="Floor" parent="." unique_id=1391015391 instance=ExtResource("1_pbn7a")]
+[node name="Floor" parent="." unique_id=1276979170 instance=ExtResource("1_pbn7a")]
 
-[node name="Lightmap" type="LightmapGI" parent="." unique_id=1191567329]
+[node name="Lightmap" type="LightmapGI" parent="." unique_id=968073016]
 quality = 2
 light_data = ExtResource("2_rabli")

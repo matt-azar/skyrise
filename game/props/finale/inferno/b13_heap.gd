@@ -18,6 +18,7 @@ func _ready() -> void:
 static func coin(from: Node) -> Held:
 	var held := Held.new(&"b13_coin", "Gold coin", Vector3(0.08, 0.02, 0.08))
 	held.verb = "Throw"
+	held.own_throw = true
 	held.pose = Transform3D(Basis.from_euler(Vector3(1.0, 0.3, 0.2)), Vector3(0.17, -0.17, -0.42))
 	held.add_child(_disc(from))
 	held.on_use = func(who: Player) -> void: _throw(who)

@@ -28,5 +28,5 @@ void fragment() {
 	vec3 color = mix(vec3(0.035, 0.004, 0.003), vec3(0.95, 0.40, 0.28), foam) * light * 1.0 + vec3(0.20, 0.008, 0.003) * (0.06 + foam) * exp(-down * 0.03);
 	color *= 0.35 + 0.65 * smoothstep(0.35, 0.62, strands);
 	ALBEDO = color;
-	ALPHA = open * mix(0.96, 0.4, thin) * smoothstep(150.0, 118.0, down);
+	ALPHA = open * mix(0.96, 0.4, thin) * smoothstep(150.0, 118.0, down) * smoothstep(0.0, 0.7, down); // The brook goes on under its beginning.
 }

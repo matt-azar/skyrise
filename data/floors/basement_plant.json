@@ -553,7 +553,15 @@
     {"id": "balcony_chair", "kind": "plant_old_chair", "at": [21.4, -19.5], "yaw": 90, "storey": 1},
     {"id": "doc_counts", "kind": "document", "at": [20.12, -21.4], "y": 1.5, "yaw": 90, "set": {"text": "basement_plant/counts", "standing": true, "fixed": true}, "storey": 1},
     {"id": "balcony_sconce", "kind": "plant_sconce", "at": [20.12, -26], "y": 2, "yaw": 90, "storey": 1},
-    {"id": "up_em_balcony", "kind": "basement_emergency", "at": [20.12, -14], "y": 2.5, "yaw": 90, "storey": 1}
+    {"id": "up_em_balcony", "kind": "basement_emergency", "at": [20.12, -14], "y": 2.5, "yaw": 90, "storey": 1},
+    {"id": "safety_valve_1", "kind": "plant_safety_valve", "at": [-33.74, -1], "yaw": 90, "set": {"number": 1, "lifts_at": 181}, "storey": 1},
+    {"id": "safety_valve_2", "kind": "plant_safety_valve", "at": [-33.74, 5.7], "yaw": 90, "set": {"number": 2, "lifts_at": 161}, "storey": 1},
+    {"id": "safety_valve_3", "kind": "plant_safety_valve", "at": [-33.74, 12.4], "yaw": 90, "set": {"number": 3, "lifts_at": 192}, "storey": 1},
+    {"id": "safety_valve_4", "kind": "plant_safety_valve", "at": [-33.74, 19.1], "yaw": 90, "set": {"number": 4, "lifts_at": 176}, "storey": 1},
+    {"id": "safety_valve_5", "kind": "plant_safety_valve", "at": [-33.74, 25.8], "yaw": 90, "set": {"number": 5, "lifts_at": 165}, "storey": 1},
+    {"id": "coal_bucket", "kind": "plant_coal_bucket", "at": [-33.72, -15.4], "yaw": 90, "storey": 1},
+    {"id": "coal_feed", "kind": "plant_stoker", "at": [-35, -6], "storey": 1},
+    {"id": "ice_lane", "kind": "plant_ice_lane", "at": [-15.4, -28]}
   ],
   "lights": [
     {"id": "entry_sconce_1", "at": [-1.7, 1.77], "y": 2.3, "size": [1.2, 0.3], "energy": 0.35, "range": 4.5, "color": "#ffb066", "panel": false},

@@ -20,6 +20,8 @@ var doing := Doing.ROAM
 var goal := Vector3.ZERO
 ## Meters a second it wants to make.
 var pace := 0.0
+## How much faster than usual it goes to look at something.
+var hurry := 1.0
 ## What to turn to once it is where it wants to be.
 var face := Vector3.INF
 var left := 0.0 ## Seconds until it thinks of something else.

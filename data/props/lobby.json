@@ -1,6 +1,17 @@
 {
   "$schema": "../schema/props.schema.json",
   "props": {
+    "bridge_pendulums": {"script": "res://game/props/mezzanine/pendulum_row.gd", "moves": true, "merge": true, "boxes": [
+      {"size": [3.94, 0.09, 0.62], "at": [0, 0, 0], "material": "travertine", "radius": 0.01},
+      {"size": [3.8, 0.05, 0.5], "at": [0, 0.09, 0], "material": "#3d2416 r0.35", "radius": 0.01},
+      {"size": [3.66, 2.0, 0.4], "at": [0, 0, 0], "material": "#c39a55 r0.22 m0.8", "radius": 0.019, "solid": false, "shape": "tube", "points": [[-1.83, 0.13, -0.2], [-1.83, 1.9, -0.035], [-1.83, 2.0, 0], [-1.83, 1.9, 0.035], [-1.83, 0.13, 0.2]], "sides": 16},
+      {"size": [3.66, 0.62, 0.31], "at": [0, 0, 0], "material": "#c39a55 r0.22 m0.8", "radius": 0.01, "solid": false, "shape": "tube", "points": [[-1.83, 0.62, -0.155], [-1.83, 0.62, 0.155]], "sides": 16},
+      {"size": [3.66, 2.0, 0.4], "at": [0, 0, 0], "material": "#c39a55 r0.22 m0.8", "radius": 0.019, "solid": false, "shape": "tube", "points": [[1.83, 0.13, -0.2], [1.83, 1.9, -0.035], [1.83, 2.0, 0], [1.83, 1.9, 0.035], [1.83, 0.13, 0.2]], "sides": 16},
+      {"size": [3.66, 0.62, 0.31], "at": [0, 0, 0], "material": "#c39a55 r0.22 m0.8", "radius": 0.01, "solid": false, "shape": "tube", "points": [[1.83, 0.62, -0.155], [1.83, 0.62, 0.155]], "sides": 16},
+      {"size": [3.86, 2.0, 0.032], "at": [0, 0, 0], "material": "#c39a55 r0.22 m0.8", "radius": 0.016, "solid": false, "shape": "tube", "points": [[-1.93, 2.0, 0], [1.93, 2.0, 0]], "sides": 16},
+      {"size": [0.08, 2.05, 0.44], "at": [-1.83, 0, 0], "material": "none"},
+      {"size": [0.08, 2.05, 0.44], "at": [1.83, 0, 0], "material": "none"}
+    ]},
     "desk_bell": {"script": "res://game/props/lobby/desk_bell.gd"},
     "visitor_book": {"script": "res://game/props/lobby/visitor_book.gd"},
     "visitor_badges": {"script": "res://game/props/lobby/visitor_badges.gd"},
@@ -22,6 +33,8 @@
     "lobby_wheelchair": {"script": "res://game/props/lobby/carried_in.gd", "moves": true, "models": [{"scene": "res://art/models/wheelchair_01/wheelchair_01.gltf", "at": [0, 0, 0]}], "seats": [{"at": [0, 0.52, 0.0], "size": [0.6, 1.0, 0.8]}], "boxes": [{"size": [0.6, 0.5, 0.7], "at": [0, 0, 0], "material": "none"}]},
     "lobby_covered_chair": {"script": "res://game/props/lobby/carried_in.gd", "moves": true, "models": [{"scene": "res://art/models/haunted_sheeted_chair/haunted_sheeted_chair.gltf", "at": [0, 0, 0]}], "seats": [{"at": [0, 0.55, 0.05], "size": [0.86, 1.05, 0.84]}], "boxes": [{"size": [0.86, 0.95, 0.84], "at": [0, 0, 0], "material": "none"}]},
     "lobby_pipes": {"script": "res://game/props/lobby/carried_in.gd", "moves": true, "models": [{"scene": "res://art/models/wooden_crate_02/wooden_crate_02.gltf", "at": [0, 0.01, 0], "only": ["wooden_crate_02_crate"]}, {"scene": "res://art/models/cathedral_pipes/parts.glb", "at": [-0.12, 0.06, -0.36], "turn": [-5, 20, 4], "scale": 0.8, "only": ["pipe_spotted"]}, {"scene": "res://art/models/cathedral_pipes/parts.glb", "at": [0.1, 0.06, -0.3], "turn": [-4, -15, -3], "scale": 0.72, "only": ["pipe_spotted"]}, {"scene": "res://art/models/cathedral_pipes/parts.glb", "at": [-0.1, 0.06, -0.08], "turn": [-7, 40, 3], "scale": 0.62, "only": ["pipe_spotted"]}, {"scene": "res://art/models/cathedral_pipes/parts.glb", "at": [0.12, 0.06, -0.02], "turn": [-6, -30, -4], "scale": 0.54, "only": ["pipe_spotted"]}, {"scene": "res://art/models/cathedral_pipes/parts.glb", "at": [-0.08, 0.06, 0.18], "turn": [-9, 10, 3], "scale": 0.47, "only": ["pipe_spotted"]}, {"scene": "res://art/models/cathedral_pipes/parts.glb", "at": [0.12, 0.06, 0.22], "turn": [-9, -10, -3], "scale": 0.42, "only": ["pipe_spotted"]}], "boxes": [{"size": [0.53, 0.44, 1.16], "at": [0, 0, 0], "material": "none"}]},
+    "lobby_skates": {"script": "res://game/props/lobby/lost_skates.gd"},
+    "lobby_radio": {"script": "res://game/props/lobby/night_radio.gd", "moves": true, "models": [{"scene": "res://art/models/basement_table_radio/basement_table_radio.gltf", "at": [0, 0, 0]}], "boxes": [{"size": [0.3, 0.23, 0.17], "at": [0, 0, 0], "material": "none", "solid": false}]},
     "lobby_watering_can": {"script": "res://game/props/lobby/carried_in.gd", "moves": true, "models": [{"scene": "res://art/models/watering_can_metal_01/watering_can_metal_01.gltf", "at": [0, 0, 0]}], "boxes": [{"size": [0.18, 0.19, 0.3], "at": [0, 0, 0.03], "material": "none", "solid": false}]}
   }
 }

@@ -10,6 +10,9 @@ def define(g):
     WOOD, STONE, VAULT, ROCK = "deep_wood_own", "deep_ashlar", "deep_vault", "deep_rock"
     for name in ("waters", "boat", "sluice", "mooring", "matches", "lantern", "engine", "pebbles", "echo", "thing", "bell", "sounding", "fishing", "chalk", "bottle", "patch", "coin_well", "dig", "kit", "table", "cornerstone", "map", "sign"):
         scripted(name, name)
+    # Added after the light was baked, so they are lit by probes.
+    for name in ("stone_row", "pool_lights"): scripted(name, name, moves=True)
+    scripted("pool_stones", "pebbles", moves=True)
     seat = lambda x, y, z, yaw=0, w=.6: {"at": [x, y, z], "yaw": yaw, "size": [w, 1.0, .6]}
     add("deep_bench", [s(1.7, .06, .36, 0, .4, 0, WOOD), s(.09, .4, .32, -.7, 0, 0, STONE), s(.09, .4, .32, .7, 0, 0, STONE)], merge=True, seats=[seat(-.42, .46, 0, w=.8), seat(.42, .46, 0, w=.8)])
     add("deep_stool", models=[model("wooden_stool_01")], seats=[seat(0, .44, 0)])
@@ -105,6 +108,9 @@ DOCS = {
 }
 
 
+LAMP_STONES = [(-38.0, 26.2), (-37.2, 21.6), (-34.2, 20.3), (-25.7, 20.6), (-25.6, 25.4)]
+
+
 def fill(g):
     put, lights, on, R, on = g["put"], g["lights"], g["on"], g["R"], g["on"]
     wat = -.35
@@ -168,6 +174,10 @@ def fill(g):
     put("doc_glass", "document", 20.62, -6.86, 0, 1.55, 0, text="basement_deep/glass", standing=True, fixed=True); put("glass_bench", "deep_bench", 20.75, 1.6, 90, 0, 0)
     for i, (k, x, z, yaw) in enumerate([("deep_lintel_stone", -17, -13.6, 0), ("deep_boulders", 17.4, 5.6, 0), ("deep_lintel_stone", 11.4, 14.0, 5), ("deep_boulders", -13.2, 7.8, 60), ("deep_lintel_stone", -13.2, -10.6, 90), ("deep_boulders", -40.2, 33, 0), ("deep_crate", -30.6, 28, 90), ("deep_barrel", -40.4, 4.9, 0), ("deep_bench", 0, 14.2, 180), ("deep_bench", 0, -6.0, 180), ("deep_bench", 16, 20.6, 180), ("deep_boulders", -18.6, 13.6, 20), ("deep_barrel", 2.4, -15.5, 0)]): put(f"old_{i}", k, x, z, yaw, 0, 0)
     put("doc_last", "document", 16.5, 20.62, 180, .47, 0, text="basement_deep/last")
+    # Things to do in the lost pool and the second ring. LAMP_STONES also keep the boat off.
+    put("pool_lights", "deep_pool_lights", 0, 0, stones=[list(at) for at in LAMP_STONES]); put("pool_stones", "deep_pool_stones", -28.2, 32.4, 180)
+    for x, z in LAMP_STONES: g["circles"].append([x, z, .26])
+    put("stone_row", "deep_stone_row", -5.5, -10.5, 0, 0, 0)
     (R / "data/documents/basement_deep.json").write_text(json.dumps(DOCS, indent=1, ensure_ascii=False) + "\n")
 
 
