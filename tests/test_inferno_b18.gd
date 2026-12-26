@@ -137,3 +137,25 @@ func _walk_to(climb: B18Climb, place: Vector2, seconds: float) -> void:
 		return way.length() < 0.45, seconds, "walking to %s" % place)
 	Input.action_release(&"forward")
 	await physics_frames(20)
+
+
+func test_inferno_ice_sings() -> void:
+	await start_finale(-18)
+	var climb := act() as B18Climb
+	var heap := climb.get_parent().get_node_or_null(^"Shards1") as B18Shards
+	check(heap != null, "no broken ice")
+	game.player.place(climb.to_global(Vector3(5.4, 0.05, -158.5)), 0.0, -0.12)
+	await physics_frames(10)
+	heap.call("_take", game.player)
+	check(Hands.has(climb, "ice_shard"), "no ice in the hand")
+	Hands.of(game.player).item.on_use.call(game.player)
+	check(Hands.of(game.player).item == null, "it is still in the hand")
+	await wait_until(func() -> bool: return (heap.get("_flights") as Array).is_empty(), 26.0, "the ice to lie still")
+	check(heap.struck >= 2, "it doesn't skip")
+	var lying := heap.get("_lying") as Array
+	check(lying.size() == 1, "it is gone")
+	if lying.size() == 1:
+		var at := climb.to_local((lying[0] as Node3D).global_position)
+		check(absf(at.y) < 0.2, "it lies %.2f m above the ice" % at.y)
+		check(at.distance_to(Vector3(5.4, 0, -158.5)) > 12.0, "it only got to %s" % at)
+	await end_finale()

@@ -14,6 +14,8 @@
     "b18_glass": {"script": "res://game/props/finale/inferno/b18_glass.gd", "boxes": [
     ]},
     "b18_line": {"script": "res://game/props/finale/inferno/b18_line.gd", "boxes": [
+    ]},
+    "b18_shards": {"script": "res://game/props/finale/inferno/b18_shards.gd", "boxes": [
     ]}
   }
 }

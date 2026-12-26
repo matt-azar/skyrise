@@ -6487,6 +6487,7 @@ art/sounds/b17_leaf.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyri
 art/sounds/b17_plunge.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
 art/sounds/b17_scrape.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/b18_*.glb,"The land, the giants and Lucifer of B18, carved and sculpted by tools/finale/land/b18.py and tools/finale/b18_titans.py, from the base mesh of MakeHuman",https://github.com/makehumancommunity/makehuman,MakeHuman Team and Skyrise,CC0
+art/models/finale_rock/b18_shards.glb,"Pieces of broken ice, made by tools/finale/b18_shards.py",Made for Skyrise,Skyrise,Own work
 art/textures/finale_ice/,"Ice, frost and bubbles drawn by tools/finale/b18_ice.py",Made for Skyrise,Skyrise,Own work
 art/pictures/finale/b18_stars.png,"The last line of the Inferno as depth, drawn by tools/finale/b18_words.py",Made for Skyrise,Skyrise,Own work
 data/finale/b18_stars.json,"The stars near the Southern Cross, typed in from their well-known places (J2000)",Made for Skyrise,Skyrise,Own work
