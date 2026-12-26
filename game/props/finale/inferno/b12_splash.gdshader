@@ -1,6 +1,6 @@
 shader_type spatial;
 // Where drops strike the mud. Each splash leaps to another place round the camera when it is over.
-render_mode unshaded, world_vertex_coords, cull_disabled, depth_draw_never, blend_add, shadows_disabled;
+render_mode unshaded, world_vertex_coords, cull_disabled, depth_draw_never, blend_add, shadows_disabled, fog_disabled;
 #include "b12_wet.gdshaderinc"
 
 uniform sampler2D heights : filter_linear, repeat_disable;
@@ -35,9 +35,10 @@ void fragment() {
 	float light = 0.0;
 	for (int i = 0; i < 6; i++) { // Droplets thrown up in a crown.
 		float r = b12_grain(vec2(float(i) * 7.3, floor(own * 100.0)));
-		float way = (float(i) - 2.5) / 3.0;
-		vec2 at = vec2(way * life * 0.95, life * (1.0 - life) * (2.2 + 1.6 * r));
-		light += smoothstep(0.075, 0.02, length((p - at) * vec2(1.6, 1.0)));
+		float r2 = b12_grain(vec2(float(i) * 3.1 + 40.0, floor(own * 100.0)));
+		float way = (float(i) - 2.5 + (r2 - 0.5) * 1.5) / 3.4;
+		vec2 at = vec2(way * life * 0.95, life * (1.0 - life) * (0.9 + 2.9 * r)); // No two leap as high or as far.
+		light += smoothstep(0.03 + 0.05 * r2, 0.01, length((p - at) * vec2(1.6, 1.0)));
 	}
 	light += smoothstep(0.12, 0.0, abs(length(p * vec2(1.0, 4.0)) - life * 0.9)) * 0.4 * (1.0 - life);
 	ALBEDO = (finale_key_a_color.rgb * 0.09 + finale_sky.rgb * 1.1) * light * (1.0 - life) * bright;

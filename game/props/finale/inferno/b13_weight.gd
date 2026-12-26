@@ -264,13 +264,12 @@ func _open_ways() -> void:
 		solid.disabled = false
 
 
-## The paving over the stair, one beam for each step. They sink until they are one.
+## The paving over the stair, one beam for each step. They sink until they are one. Until then
+## they look like the rest of the ground, with the same coins trodden into them.
 func _add_stair() -> void:
-	var material := _hall.stone(Color("#191612"), 1.0, 0.0, 0.0, Vector2(0.95, 1.0))
+	var ground := FinaleGround.of(self).material_of("b13")
 	for i: int in STEPS:
-		var step := _hall.put("step_" + "abc"[(i * 2 + i / 3) % 3], material, Vector3.ZERO, self)
-		step.rotation.y = PI if i % 2 else 0.0
-		_steps.append(step)
+		_steps.append(_hall.put("tread_%d" % i, ground, Vector3.ZERO, self))
 	_plank = AnimatableBody3D.new()
 	_plank.sync_to_physics = false
 	var solid := CollisionShape3D.new()

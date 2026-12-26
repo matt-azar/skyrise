@@ -156,9 +156,17 @@ class Clay:
         far *= self.cell
         self.d = np.where(np.abs(self.d) < 1.5 * self.cell, self.d, far).astype(np.float32)
 
-    def fur(self, flow, size, long, thick, seed=0, where=None, lift=0.5, curl=0.35, steps=9, k=0.0, flat=0.55, order=None, apart=1.25):
+    def close(self, wide):
+        """Fills slits narrower than `wide`, such as those under a lock that stands off the skin. Thinning
+        a model tears thin locks with air under them into flaps."""
+        self.true()
+        near = distance_transform_edt(self.d < wide / 2) * self.cell
+        self.d = np.minimum(self.d, gaussian_filter(wide / 2 - near + 0.6 * self.cell, 0.8)).astype(np.float32)
+
+    def fur(self, flow, size, long, thick, seed=0, where=None, lift=0.5, curl=0.35, steps=9, k=0.0, flat=0.55, order=None, apart=1.25, rooted=False):
         """Lays locks over the surface, each tapering along `flow(points)`. `size(points)` says how large there, and none
-        where it is 0. `long` and `thick` are in meters at size 1. The first laid are farthest along the flow."""
+        where it is 0. `rooted` leaves no air under a lock, for what is walked on or seen close by.
+        `long` and `thick` are in meters at size 1. The first laid are farthest along the flow."""
         from skimage.measure import marching_cubes
         self.true()
         dice = np.random.default_rng(seed)
@@ -207,6 +215,9 @@ class Clay:
             across /= np.maximum(np.linalg.norm(across, axis=1, keepdims=True), 1e-6)
             for s, up in ((-0.62, 0.0), (0.62, 0.0), (0.0, 0.22)):
                 self.bar(paths[i] + across * (s * r)[:, None] + sides[i] * (up * r)[:, None], r * 0.62, k, -1, flat=flat, side=sides[i])
+            if rooted: # Hair below it too, down to the skin.
+                for share in np.arange(0.3, 1.01, 0.35):
+                    self.bar(paths[i] - sides[i] * (share * thick * big[i] * height[i] * (0.05 + lift * t ** 1.4))[:, None], r * 1.1, k, -1, flat=0.75, side=sides[i])
         return len(rank)
 
     def model(self, name, faces, look=False):
@@ -220,7 +231,10 @@ class Clay:
         v, f, _, _ = marching_cubes(self.d, 0.0)
         v = (v * self.cell + self.low).astype(np.float32)
         f = _biggest(v, f[:, ::-1].astype(np.int32))
-        v, f = fast_simplification.simplify(v, f, target_reduction=max(0, 1 - faces / len(f)), agg=5)
+        whole, hard = (v, f), 3 # The least hard thinning that gets as far as it should.
+        while len(f) > faces * 1.02 and hard < 9:
+            v, f = fast_simplification.simplify(*whole, target_reduction=1 - faces / len(whole[1]), agg=hard)
+            hard += 1
         n = self.out(v, self.cell * 0.9)
         # Turned the right way round.
         a, b, c = v[f[:, 0]], v[f[:, 1]], v[f[:, 2]]
@@ -504,7 +518,7 @@ def neck(look=False):
         w = np.column_stack([p[:, 0] * 0.45, -0.35 - 0.35 * np.abs(p[:, 0]), np.full(len(p), -1.0)])
         return w / np.linalg.norm(w, axis=1, keepdims=True)
     size = lambda p: np.clip((p[:, 1] + 0.5) * 1.6, 0, 1) * (0.55 + 0.6 * np.clip(p[:, 1], 0, 1)) + 0.35 * (p[:, 1] < -0.62)
-    c.fur(flow, size, 1.5, 0.2, 4, curl=0.55, lift=0.95, steps=11, where=lambda p: (p[:, 2] > 0.2) & (p[:, 2] < 5.25), order=lambda p: -p[:, 2])
+    c.fur(flow, size, 1.5, 0.2, 4, curl=0.55, lift=0.75, steps=11, rooted=True, where=lambda p: (p[:, 2] > 0.2) & (p[:, 2] < 5.25), order=lambda p: -p[:, 2])
     c.model("neck", 15000, look=look)
 
 
@@ -551,7 +565,8 @@ def body(look=False):
         belly = 0.42 * (noise(p, 0.9, 12, 2) > 0.02) * (a > 1.0) * (p[:, 1] > 0.5) # Tufts between the ribs, as Doré has them.
         middle = np.where((a < 0.95) & (p[:, 1] > 1.6) & (p[:, 2] < 0.8), 0.45, 1) # Short where feet go.
         return np.maximum.reduce([shoulders, crest, thigh, elbow, tail, fringe, belly]) * middle * (p[:, 1] > 0.05)
-    c.fur(flow, size, 1.9, 0.3, 6, curl=0.5, lift=0.85, steps=12, apart=1.5, order=lambda p: -p[:, 2] * 1.0 - p[:, 1] * 0.7)
+    c.fur(flow, size, 1.9, 0.3, 6, curl=0.5, lift=0.6, steps=12, apart=1.5, rooted=True, order=lambda p: -p[:, 2] * 1.0 - p[:, 1] * 0.7)
+    c.close(0.14)
     c.model("body", 42000, look=look)
 
 
@@ -568,7 +583,7 @@ def _toes(c, at, size, both=False, claws=0.62):
 
 def leg(look=False):
     """The left foreleg, from the elbow at the origin forward along the ground."""
-    c = Clay((-1.4, -0.75, -1.6), (1.4, 2.6, 5.6), 0.045)
+    c = Clay((-1.4, -0.75, -1.6), (1.4, 2.6, 5.6), 0.034)
     c.bar([(0.0, 1.7, -0.5), (0, 0.95, -0.7), (0.0, 0.62, -0.5)], (0.95, 0.75, 0.55), 0.3)
     c.bar([(0, 0.62, -0.5), (0.02, 0.6, 0.7), (0, 0.5, 2.0), (0, 0.42, 2.9), (0, 0.45, 3.5)], (0.58, 0.6, 0.46, 0.4, 0.5), 0.2)
     c.bar([(0.24, 0.85, -0.2), (0.22, 0.72, 1.2), (0.12, 0.6, 2.6)], (0.32, 0.26, 0.12), 0.18) # Muscle, with a sinew beside it.
@@ -579,7 +594,7 @@ def leg(look=False):
     c.bar([(-0.5, 0.75, 2.7), (-0.66, 0.6, 2.95), (-0.68, 0.38, 3.12)], (0.1, 0.07, 0.012), 0.03, Clay.TOOTH) # Dewclaw.
     c.push(lambda p: 0.03 * noise(p, 0.6, 5, 3) + 0.009 * noise(p, 0.13, 6, 2), 0.3)
     flow = lambda p: _unit(np.column_stack([np.sign(p[:, 0]) * 0.2, -0.45 * np.ones(len(p)), -np.ones(len(p))]))
-    c.fur(flow, lambda p: np.clip((3.0 - p[:, 2]) / 1.2, 0, 1) * (0.45 + 0.6 * np.clip((1.0 - p[:, 2]) / 1.5, 0, 1)) * (p[:, 1] > 0.15) * (0.4 + 0.6 * ((np.abs(p[:, 0]) > 0.2) | (p[:, 2] < 0.6))), 1.25, 0.2, 8, curl=0.5, lift=0.8, order=lambda p: -p[:, 2])
+    c.fur(flow, lambda p: np.clip((3.0 - p[:, 2]) / 1.2, 0, 1) * (0.45 + 0.6 * np.clip((1.0 - p[:, 2]) / 1.5, 0, 1)) * (p[:, 1] > 0.15) * (0.4 + 0.6 * ((np.abs(p[:, 0]) > 0.2) | (p[:, 2] < 0.6))), 1.25, 0.2, 8, curl=0.5, lift=0.6, rooted=True, order=lambda p: -p[:, 2])
     c.model("leg", 14000, look=look)
 
 
@@ -607,7 +622,8 @@ def mane(look=False):
     c.true()
     c.push(lambda p: 0.07 * noise(p, 1.1, 21, 3), 0.4)
     flow = lambda p: _unit(np.column_stack([0.16 * p[:, 0], -0.5 * np.ones(len(p)), np.ones(len(p))]))
-    c.fur(flow, lambda p: np.where(np.abs(p[:, 0]) < 9, 0.8 + 0.35 * np.clip((np.abs(p[:, 0]) - 1.2) / 1.2, 0, 1) + 0.25 * np.clip((p[:, 2] - 4.5) / 2, 0, 1), 0) * (c.out(p)[:, 1] > -0.4), 2.2, 0.34, 9, curl=0.7, lift=0.9, steps=12, apart=1.9, order=lambda p: p[:, 2])
+    c.fur(flow, lambda p: np.where(np.abs(p[:, 0]) < 9, 0.8 + 0.35 * np.clip((np.abs(p[:, 0]) - 1.2) / 1.2, 0, 1) + 0.25 * np.clip((p[:, 2] - 4.5) / 2, 0, 1), 0) * (c.out(p)[:, 1] > -0.4), 2.2, 0.34, 9, curl=0.5, lift=0.6, steps=12, apart=1.45, rooted=True, order=lambda p: p[:, 2])
+    c.close(0.14)
     c.model("mane", 16000, look=look)
 
 
