@@ -372,11 +372,7 @@ func _show_trays() -> void:
 
 func _make_sink() -> void:
 	# The basin itself is a hole in the counter.
-	part(LabTalksKit.join([
-		[LabTalksKit.tube([Vector3(0, 0, -0.16), Vector3(0, 0.2, -0.16), Vector3(0, 0.25, -0.13), Vector3(0, 0.26, -0.07), Vector3(0, 0.235, -0.02), Vector3(0, 0.215, -0.012)], 0.011, "chrome", 10), Transform3D.IDENTITY],
-		[LabTalksKit.lathe([[0, 0.0], [0.03, 0.0], [0.026, 0.02], [0, 0.024]], "chrome", 16), Vector3(0, 0.004, -0.16)]]), Vector3.ZERO)
-	for x: float in [-0.09, 0.09]:
-		part(LabTalksKit.join([[LabTalksKit.lathe([[0, 0], [0.016, 0], [0.012, 0.03], [0, 0.032]], "chrome", 12), Vector3.ZERO], [LabTalksKit.box(Vector3(0.055, 0.01, 0.012), "chrome"), Vector3(0, 0.034, 0)], [LabTalksKit.box(Vector3(0.012, 0.01, 0.055), "chrome"), Vector3(0, 0.034, 0)]]), Vector3(x, 0.004, -0.16))
+	MadeModel.add(self, "res://art/models/tap/tap.glb", "tap", Vector3(0, 0.204, -0.012))
 	# The drying rack, with room for eight.
 	var wires: Array = []
 	for i: int in 9:

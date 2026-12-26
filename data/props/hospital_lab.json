@@ -551,9 +551,8 @@
       {"size": [0.026, 0.06, 0.026], "at": [0.475, 1.09, -0.118], "material": "#e8e0cc r0.95", "turn": [4, 0, -9], "solid": false, "shape": "cylinder"},
       {"size": [0.026, 0.06, 0.026], "at": [0.505, 1.09, -0.118], "material": "#e8e0cc r0.95", "turn": [-3, 0, -1], "solid": false, "shape": "cylinder"},
       {"size": [0.026, 0.06, 0.026], "at": [0.535, 1.09, -0.118], "material": "#e8e0cc r0.95", "turn": [-10, 0, 7], "solid": false, "shape": "cylinder"},
-      {"size": [0.24, 0.03, 0.16], "at": [0.78, 0.9, 0.02], "material": "#e9e5d8 r0.95", "radius": 0.012, "solid": false},
-      {"size": [0.24, 0.028, 0.16], "at": [0.78, 0.93, 0.02], "material": "#e9e5d8 r0.95", "radius": 0.012, "solid": false},
-      {"size": [0.03, 0.0605, 0.162], "at": [0.72, 0.9, 0.02], "material": "#17307f r0.22", "radius": 0.004, "solid": false}
+      {"size": [0.24, 0.031549, 0.24], "at": [0.78, 0.9, 0.02], "material": "none", "turn": [0, 1.6798306142071553, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_towel"},
+      {"size": [0.24, 0.031549, 0.24], "at": [0.78, 0.9307, 0.02], "material": "none", "turn": [0, 0.26146587470908816, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_towel"}
     ]},
     "hospital_lab_tap": {"script": "res://game/props/tap.gd", "boxes": [
     ]},
@@ -1134,9 +1133,10 @@
       {"size": [0.0025, 0.012, 0.001], "at": [0.045, 1.418, 0.1185], "material": "#2a2622 r0.8", "turn": [0, 0, -120], "solid": false},
       {"size": [0.4, 1.4, 0.48], "at": [0, 1, 0], "material": "#b8744a r0.3 m0.8", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0.12, 0.27, 0], [0.12, 0.4, 0], [0.16, 0.45, 0], [0.2, 0.5, -0.1], [0.2, 1.4, -0.24]], "sides": 8},
       {"size": [0.048, 0.06, 0.048], "at": [-0.12, 1.27, 0.02], "material": "#b58a3e r0.32 m0.85", "solid": false, "shape": "lathe", "points": [[0, 0], [0.02, 0], [0.024, 0.02], [0.012, 0.05], [0, 0.06]]},
-      {"size": [0.36, 0.1, 0.26], "at": [0, 0.33, 0], "material": "#e9e5d8 r0.95", "radius": 0.02, "solid": false},
-      {"size": [0.36, 0.09, 0.26], "at": [0, 0.43, 0], "material": "#e9e5d8 r0.95", "radius": 0.02, "solid": false},
-      {"size": [0.06, 0.192, 0.262], "at": [0.1, 0.33, 0], "material": "#17307f r0.22", "radius": 0.01, "solid": false}
+      {"size": [0.36, 0.047323, 0.36], "at": [0, 0.33, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_towel"},
+      {"size": [0.36, 0.047323, 0.36], "at": [0, 0.3761, 0], "material": "none", "turn": [0, 1.8642630304418006, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_towel"},
+      {"size": [0.36, 0.047323, 0.36], "at": [0, 0.4221, 0], "material": "none", "turn": [0, -2.484227509083661, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_towel"},
+      {"size": [0.36, 0.047323, 0.36], "at": [0, 0.4682, 0], "material": "none", "turn": [0, 1.4460994109704985, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_towel"}
     ]},
     "hospital_lab_jars": {"merge": true, "script": "res://game/props/hospital/lab_words.gd", "lods": true, "boxes": [
       {"size": [1.1, 2, 0.36], "at": [0, 0, 0], "material": "none"},

@@ -1,6 +1,8 @@
 extends Prop
 ## A faucet over a sink. It fills anything held under it that can be filled.
 
+const MODEL := "res://art/models/tap/tap.glb"
+
 @export var spout := Vector3(0, 1.12, 0.05)
 @export var fall := 0.2
 
@@ -12,9 +14,7 @@ var _handle: Interactable
 
 
 func _ready() -> void:
-	tube([spout + Vector3(0, -0.2, -0.16), spout + Vector3(0, 0.08, -0.16), spout + Vector3(0, 0.12, -0.12), spout + Vector3(0, 0.11, -0.03), spout], 0.012, "chrome")
-	for side: float in [-1.0, 1.0]:
-		cylinder(0.02, 0.03, spout + Vector3(side * 0.1, -0.17, -0.16), "chrome")
+	MadeModel.add(self, MODEL, "tap", spout)
 	_stream = cylinder(0.006, fall, spout + Vector3(0, -fall / 2.0, 0), "#d8ecf4 r0.05 a0.5")
 	_stream.hide()
 	_hiss = loop("loop_water_tap", spout, -12.0, 12.0)

@@ -682,14 +682,15 @@
       {"size": [0.144, 0.05, 0.144], "at": [0, 2.92, 0], "material": "#b9bcbc r0.28 m0.85", "solid": false, "shape": "cylinder"},
       {"size": [0.36, 0.3312, 0.36], "at": [0, 2.626, 0], "material": "#fff0d0 r0.3 g1.4", "solid": false, "shape": "sphere"}
     ]},
-    "hospital_children_baskets": {"merge": true, "lods": true, "boxes": [
-      {"size": [0.48, 0.26, 0.48], "at": [0, 0, 0], "material": "#b98a52 r0.7", "shape": "lathe", "points": [[0, 0], [0.19, 0], [0.23, 0.12], [0.24, 0.26], [0.22, 0.26], [0.2, 0.05], [0, 0.03]]},
-      {"size": [0.17, 0.16, 0.17], "at": [0.1, 0.17, 0], "material": "#22459c r0.98", "solid": false, "shape": "sphere", "sides": 14},
-      {"size": [0.17, 0.16, 0.17], "at": [-0.0505, 0.2, 0.0863], "material": "#efe4c8 r0.98", "solid": false, "shape": "sphere", "sides": 14},
-      {"size": [0.17, 0.16, 0.17], "at": [-0.049, 0.17, -0.0872], "material": "#7a221a r0.98", "solid": false, "shape": "sphere", "sides": 14},
-      {"size": [0.17, 0.16, 0.17], "at": [0.1, 0.2, 0.0017], "material": "#e0b04a r0.98", "solid": false, "shape": "sphere", "sides": 14},
-      {"size": [0.32, 0.46, 0.2], "at": [0, 0, 0], "material": "#d9a866 r0.5", "radius": 0.005, "solid": false, "shape": "tube", "points": [[0.05, 0.2, -0.05], [0.16, 0.46, -0.1]], "sides": 6},
-      {"size": [0.44, 0.46, 0.28], "at": [0, 0, 0], "material": "#d9a866 r0.5", "radius": 0.005, "solid": false, "shape": "tube", "points": [[0.1, 0.2, -0.05], [0.22, 0.46, -0.14]], "sides": 6}
+    "hospital_children_baskets": {"lods": true, "boxes": [
+      {"size": [0.49539, 0.238418, 0.49539], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/hospital_things/hospital_things.glb", "only": "basket"},
+      {"size": [0.46, 0.24, 0.46], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.20519, 0.152287, 0.20519], "at": [0.0783, 0.1, 0.0331], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/hospital_things/hospital_things.glb", "only": "yarn_blue"},
+      {"size": [0.20576, 0.154906, 0.20576], "at": [-0.033, 0.112, 0.0783], "material": "none", "turn": [0, 95, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_things/hospital_things.glb", "only": "yarn_cream"},
+      {"size": [0.20581, 0.154809, 0.20581], "at": [-0.0783, 0.1, -0.033], "material": "none", "turn": [0, 190, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_things/hospital_things.glb", "only": "yarn_red"},
+      {"size": [0.20294, 0.152908, 0.20294], "at": [0.0329, 0.112, -0.0784], "material": "none", "turn": [0, 285, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_things/hospital_things.glb", "only": "yarn_gold"},
+      {"size": [0.24, 0.46, 0.2], "at": [0, 0, 0], "material": "#d9a866 r0.5", "radius": 0.005, "solid": false, "shape": "tube", "points": [[0.03, 0.18, -0.04], [0.12, 0.46, -0.1]], "sides": 6},
+      {"size": [0.36, 0.46, 0.28], "at": [0, 0, 0], "material": "#d9a866 r0.5", "radius": 0.005, "solid": false, "shape": "tube", "points": [[0.07, 0.18, -0.04], [0.18, 0.46, -0.14]], "sides": 6}
     ]}
   }
 }

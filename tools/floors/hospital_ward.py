@@ -100,7 +100,7 @@ OWN = {
         + [cyl(.012, .62, .245, .3, .2, BIRCH, turn=[8, 0, 0]), b(.02, .05, .05, .245, .92, .245, STEEL, r=.006), *cup(.03, .17)],
     # A railwayman's cap, timetable, whistle and his radio
     "tull": [b(.24, .15, .1, 0, T, .05, BIRCH, r=.02), b(.13, .1, .006, -.04, T + .025, .1, "#6a5a3a r1"), cyl(.05, .004, .075, T + .104 - .002, .102, "#ffe2b0 r0.4 g0.9", turn=FLAT), b(.002, .02, .003, .078, T + .096, .105, OXBLOOD), b(.13, .006, .012, 0, T + .15, .05, STEEL)]
-        + [cyl(.17, .05, .02, T + .152, .03, "#17223f r0.9"), cyl(.19, .02, .02, T + .19, .03, "#17223f r0.9"), cyl(.173, .012, .02, T + .156, .03, BRASS), lathe([[0, 0], [.085, 0], [.1, .008], [0, .012]], .02, T + .15, .07, INK, sides=20)]
+        + made("basement_guard_cap_navy", .02, T + .152, .04, 12, .8, kit="basement_guard_cap_navy")
         + [cyl(.024, .02, -.15, T, .14, BRASS), b(.012, .012, .05, -.143, T + .005, .165, BRASS, r=.003), ring(.012, .002, T + .008, BRASS, -.16, .118), b(.09, .006, .14, .15, T, .13, "#8c2f2b r0.8", turn=[0, 12, 0]), b(.07, .001, .02, .15, T + .006, .1, PAPER, turn=[0, 12, 0])],
     # Library books, one open
     "moss": sum([book(-.13, T + y, .09, w, h, d, c, yaw) for y, w, h, d, c, yaw in ((0, .12, .034, .17, OXBLOOD, 4), (.034, .11, .026, .16, "#17307f r0.7", -7), (.06, .115, .03, .165, "#8a6a2e r0.7", 10), (.09, .1, .02, .15, "#5a4a3a r0.7", -3))], [])
@@ -116,7 +116,7 @@ OWN = {
         + [b(.2, .004, .15, -.08, T, .13, PAPER, turn=[0, 14, 0]), b(.19, .003, .145, -.075, T + .004, .125, "#f3eee0 r0.9", turn=[0, 7, 0])] + [b(.15, .0008, .001, -.075, T + .0072, .07 + i * .004 + (i // 5) * .014, INK, turn=[0, 7, 0]) for i in range(15)] + cup(.17, .13, color="#e6d9b8 r0.3"),
     # Yours: water, a folded card, slippers beneath
     "visitor": glass_of(.12, .08) + [cyl(.05, .06, .12, T + .006, .08, "#bcd8e4 r0.02 a0.45")] + [b(.12, .07, .002, -.05, T + .0, .1, "#f6f0dc r0.9", turn=[-16, 10, 0]), b(.12, .07, .002, -.055, T, .075, "#f6f0dc r0.9", turn=[16, 10, 0])]
-        + [b(.085, .03, .25, x, .0, .31, "#17307f r1", r=.014) for x in (-.06, .06)] + [b(.09, .055, .12, x, .004, .36, "#1c3a94 r1", r=.026) for x in (-.06, .06)],
+        + cloth("slippers_blue", 0, 0, .33, -4),
     # Two of everything, and the tools of his trade
     "lindgren": [lathe([[0, 0], [.014, 0], [.012, .012], [.007, .02], [.018, .032], [.022, .05], [.019, .05], [.014, .036], [0, .03]], x, T, .16, ENAMEL, sides=14) for x in (.08, .15)] + [sph(.036, .046, .036, x, T + .034, .16, "#d9b48a r0.7", sides=12) for x in (.08, .15)]
         + [b(.012, .003, .1, x, T, .08, STEEL, r=.001) for x in (.09, .115)] + cup(.05, -.02) + cup(.16, .02)
@@ -125,7 +125,7 @@ OWN = {
     "ivy": [lathe([[0, 0], [.028, 0], [.034, .12], [.031, .12], [.026, .006], [0, .006]], .1, T, .08, "#dcecf0 r0.05 a0.35", sides=20), cyl(.085, .006, .1, T - .001, .08, "#efe7d2 r1"), cyl(.052, .072, .1, T + .007, .08, "#f8f4ea r0.4")]
         + [cyl(.007, .045, -.06, T - .019, .15, "#d8a838 r0.6", turn=[90, 60, 0]), cyl(.0072, .008, -.04, T - .0, .162, "#c86a6a r0.8", turn=[90, 60, 0]), b(.1, .002, .13, -.1, T, .1, PAPER, turn=[0, -8, 0])],
     # A watchman's flashlight, thermos and case
-    "crane": [cyl(.036, .15, -.15, T + .024 - .075, .1, STEEL, turn=FLAT), cyl(.05, .03, -.15, T + .024 - .015, .17, STEEL, turn=FLAT), cyl(.037, .02, -.15, T + .014, .04, INK, turn=FLAT), b(.01, .006, .024, -.15, T + .04, .12, COBALT)]
+    "crane": made("basement_flashlight", -.13, T, .1, 8, kit="basement_flashlight")
         + [cyl(.08, .19, .0, T, -.1, "#17307f r0.3"), cyl(.074, .05, .0, T + .19, -.1, STEEL), cyl(.082, .012, 0, T + .14, -.1, STEEL)],
 }
 
@@ -134,7 +134,7 @@ def stand(who):
     q = [hit(.44, T, .42, 0, 0, 0), b(.44, .02, .42, 0, T - .02, 0, ENAMEL, r=.008), b(.42, .012, .4, 0, T - .034, 0, COBALT, r=.004)]
     q += [b(.014, .44, .38, x, .29, 0, ENAMEL) for x in (-.2, .2)] + [b(.4, .44, .014, 0, .29, -.185, ENAMEL), b(.4, .014, .38, 0, .53, 0, ENAMEL), b(.4, .014, .38, 0, .28, 0, ENAMEL), b(.4, .02, .36, 0, .12, 0, ENAMEL)]
     q += [tube([[x, .73, z], [x, .0, z]], .012, ENAMEL, sides=8) for x in (-.2, .2) for z in (-.185, .185)] + [cyl(.032, .02, x, 0, z, RUBBER) for x in (-.2, .2) for z in (-.185, .185)]
-    q += [b(.3, .05, .22, -.02, .294, .02, WOOL, r=.018), b(.3, .052, .03, -.02, .293, .02, STRIPE, r=.018), b(.24, .06, .2, .02, .344, .02, LINEN, r=.02)]
+    q += folds(["fold_cream", "fold_towel"], -.01, .294, 0, .33)
     KINDS["hospital_ward_stand_" + who] = prop(clean(q + OWN[who]), script="hospital/ward_stand", lods=True)
 
 
@@ -174,23 +174,16 @@ def chairs():
     add("chair", q, seats=[seat(0, .48, 0, w=.48, d=.5)])
 
 
-def folded(x, y, h, mat):
-    """A folded blanket or sheet on a shelf, its fold to the front."""
-    return [b(.42, h - .004, .31, x, y, -.01, mat), tube([[-.21, h / 2, 0], [.21, h / 2, 0]], h / 2 - .002, mat, x, y, .147, sides=10)]
-
-
 def linen():
     q = [hit(1.04, 1.95, .44, 0, 0, 0), b(1.04, .03, .46, 0, 1.92, 0, ENAMEL, r=.01), b(1.04, .08, .4, 0, .02, 0, "#cfc8b4 r0.5"), b(1.0, 1.82, .02, 0, .1, -.21, ENAMEL)]
     q[0] = hit(1.04, 1.95, .3, 0, 0, -.07)
     q += [b(.02, 1.84, .43, x, .1, -.01, ENAMEL) for x in (-.51, .51)] + [b(1.0, .02, .4, 0, y, -.02, ENAMEL) for y in (.1, .47, .86, 1.24, 1.6)]
-    for y, n in ((.12, 3), (.49, 4)):
+    for y, n in ((.12, 3), (.49, 3)):
         for x in (-.25, .25):
-            for i in range(n):
-                q += folded(x, y + i * .078, .078, WOOL) + [b(.05, .06, .004, x + dx, y + i * .078 + .008, .186, STRIPE) for dx in (-.1, .0, .1)]
-    for x in (.24,):
-        q += [c for i in range(5) for c in folded(x, .88 + i * .058, .058, LINEN)]
+            q += folds(["fold_blanket"] * n, x, y, -.01, .42)
+    q += folds(["fold_linen", "fold_linen_thick", "fold_linen", "fold_linen", "fold_linen_thick"], .25, .88, -.01, .41)
     q += [b(.17, .05, .24, -.35 + i * .12, .89, 0, c, r=.022, turn=[0, 0, 80]) for i, c in enumerate((STRIPE, WOOL, STRIPE))] + [cyl(.032, .03, -.35 + i * .12, 1.0, .12, "#7a1c14 r0.6", turn=FLAT) for i in range(3)]
-    q += [b(.44, .13, .36, x, 1.26 + i * .11, -.02, LINEN, r=.055) for x in (-.25, .25) for i in range(2)] + [b(.4, .16, .3, -.25, 1.62, -.02, BIRCH, r=.01), b(.36, .06, .32, .25, 1.62, -.02, WOOL, r=.025)]
+    q += [c for x in (-.25, .25) for i in range(2) for c in cloth("pillow", x, 1.26 + i * .11, -.02, 3 * i, .9)] + [b(.4, .16, .3, -.25, 1.62, -.02, BIRCH, r=.01), *folds(["fold_cream", "fold_cream"], .25, 1.62, -.02, .38)]
     add("cupboard", q, script="cupboard", lods=True)
 
 
@@ -225,8 +218,8 @@ def trolley():
     # Peppermints, for staff
     q += [lathe([[0, 0], [.035, 0], [.062, .03], [.07, .055], [.066, .055], [.056, .03], [0, .01]], .24, .914, .08, COBALT_GLASS, sides=20)] + [sph(.024, .016, .024, .24 + .03 * math.cos(i * 2.4), .945 + (i % 3) * .008, .08 + .03 * math.sin(i * 2.4), "#f6f1e6 r0.5", sides=8) for i in range(9)]
     q += [b(.13, .09, .1, .22, .914, -.12, ENAMEL, r=.012), b(.05, .012, .003, .22, .955, -.069, OXBLOOD), b(.012, .05, .003, .22, .936, -.069, OXBLOOD)]
-    q += [b(.3, .05, .3, -.15, .254, 0, LINEN, r=.02), b(.28, .05, .28, -.14, .304, .01, LINEN, r=.02), lathe([[0, 0], [.1, 0], [.14, .09], [.15, .1], [.136, .09], [.096, .008], [0, .008]], .18, .254, 0, ENAMEL, sides=24), cyl(.3, .006, .18, .345, 0, "none")]
-    q = [k for k in q if not (k["material"] == "none" and k.get("shape"))]
+    q += [*folds(["fold_linen", "fold_towel"], -.16, .254, 0, .33), lathe([[0, 0], [.1, 0], [.14, .09], [.15, .1], [.136, .09], [.096, .008], [0, .008]], .18, .254, 0, ENAMEL, sides=24), cyl(.3, .006, .18, .345, 0, "none")]
+    q = [k for k in q if not (k["material"] == "none" and k.get("shape") not in (None, "model"))]
     add("trolley", q, script="rolling", lods=True)
 
 
@@ -317,11 +310,7 @@ def middle():
     add("runner", q)
     q = [cyl(.9, .72, 0, 0, 0, "none"), cyl(.9, .03, 0, .7, 0, BIRCH), cyl(.09, .66, 0, .04, 0, BIRCH), cyl(.5, .04, 0, 0, 0, BIRCH)]
     q += [lathe([[0, 0], [.05, 0], [.085, .05], [.09, .11], [.05, .19], [.065, .23], [.055, .23], [.042, .19], [0, .1]], 0, .73, 0, COBALT, sides=24)]
-    for i in range(13):
-        a, r = i * 2.4, .05 + .012 * (i % 5) + .03 * (i % 3)
-        x, y, z = math.cos(a) * r, .17 + .035 * (i * 5 % 4), math.sin(a) * r
-        q += [tube([[0, 0, 0], [x * .35, y * .6, z * .35], [x, y, z]], .003, "#3f6a3a r0.8", 0, .92, 0, sides=5), sph(.07, .05, .07, x, .92 + y - .02, z, ["#f3efe2 r0.8", "#2a56a0 r0.8", "#d8a838 r0.8", "#f3efe2 r0.8"][i % 4], sides=8)]
-        q += [sph(.05, .015, .1, x * .7, .92 + y * .5, z * .7, "#3f6a3a r0.8", sides=6)] if i % 2 else []
+    q += made("posy", 0, .745, 0, 30, 1.12)
     add("flowers", q, lods=True)
 
 

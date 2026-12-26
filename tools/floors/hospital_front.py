@@ -103,7 +103,7 @@ def desk_things():
     q = [rb(0.3, 0.02, 0.2, 0, 0, 0, BIRCH, 0.006), {**rb(0.3, 0.4, 0.014, 0, 0.012, -0.045, BIRCH, 0.005), "turn": [-14, 0, 0]}, rb(0.3, 0.018, 0.03, 0, 0.018, 0.028, BIRCH, 0.005)]
     add("easel", q, script="chart_easel")
     # The typewriter that types from a punched tape
-    q = [rb(0.5, 0.07, 0.44, 0, 0, 0, COBALT, 0.025), rb(0.5, 0.12, 0.2, 0, 0.05, -0.1, COBALT, 0.035), rb(0.4, 0.05, 0.07, 0, 0.115, 0.02, "#1d1a18 r0.5", 0.012), b(0.46, 0.012, 0.012, 0, 0.072, 0.212, STEEL)]
+    q = made("typewriter_tape", 0, 0, 0)
     q += [rb(0.13, 0.12, 0.16, 0.325, 0, -0.08, COBALT, 0.02), cyl(0.1, 0.02, 0.325, 0.18, -0.1, STEEL, turn=FLAT), cyl(0.07, 0.026, 0.325, 0.16, 0.0, "#d9c891 r0.9", turn=FLAT), hit(0.62, 0.2, 0.42, 0.05, 0, 0)]
     add("typewriter", q, script="typewriter")
 
@@ -233,8 +233,7 @@ def passage():
     q += [b(0.86, 0.02, 0.48, 0, y, 0, STEEL) for y in (0.16, 0.52, 0.88)] + [hit(0.88, 1.0, 0.5, 0, 0, 0)] + [cyl(0.09, 0.03, x, 0.0, z, RUBBER, turn=[0, 0, 90]) for x in (-0.42, 0.42) for z in (-0.22, 0.22)]
     for shelf, y in enumerate((0.18, 0.54)):
         for col in range(3):
-            for k in range(5 - (col + shelf) % 2):
-                q.append(rb(0.25, 0.048, 0.4, -0.27 + col * 0.27, y + k * 0.05, 0, [LINEN, "#d9d3c2 r0.95", LINEN, "#c9d0e0 r0.95"][(k + col) % 4], 0.018))
+            q += folds([["fold_linen", "fold_cream", "fold_linen_thick", "fold_cobalt"][(k + col) % 4] for k in range(5 - (col + shelf) % 2)], -0.27 + col * 0.27, y, 0, 0.36, 90)
     add("linen", q, script="linen")
     q = [rb(1.2, 0.12, 0.025, 0, 1.62, 0.013, BIRCH, 0.01), b(1.2, 0.018, 0.2, 0, 1.8, 0.1, BIRCH, r=0.006)]
     for i in range(6):

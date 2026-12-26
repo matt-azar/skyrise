@@ -208,7 +208,7 @@ KINDS = {
         lathe([[0, 0], [.03, 0], [.034, .08], [.03, .08], [.028, .01], [0, .01]], -.28, .755, -.2, "#7a221a r0.3"), *[tube([[-.28 + .01 * i, .77, -.2], [-.29 + .025 * i, .92, -.205 + .01 * i]], .0035, c, sides=6) for i, c in enumerate(("#e6b84a r0.4", "#22459c r0.4", "#d9a866 r0.6"))]], lods=True),
     "hospital_children_chair": prop([b(.4, .05, .4, 0, .43, 0, LEATHER, r=.02), *[tube([[x, 0, .19], [x, .44, .17]], .013, STEEL) for x in (-.18, .18)], *[tube([[x, 0, -.21], [x, .44, -.18], [x * .95, .86, -.25]], .013, STEEL) for x in (-.18, .18)], b(.38, .16, .03, 0, .68, -.225, LEATHER, r=.012, turn=[-8, 0, 0]), hit(.42, .46, .42, 0, 0, 0)], seats=[seat(0, .48, .02)], lods=True),
     "hospital_children_globe": prop(globe(0, 3.5, 0, .55, .36), lods=True),
-    "hospital_children_baskets": prop([lathe([[0, 0], [.19, 0], [.23, .12], [.24, .26], [.22, .26], [.2, .05], [0, .03]], 0, 0, 0, CANE, solid=True), *[sph(.17, .16, .17, .1 * math.cos(i * 2.1), .17 + .03 * (i % 2), .1 * math.sin(i * 2.1), c, sides=14) for i, c in enumerate(("#22459c r0.98", "#efe4c8 r0.98", "#7a221a r0.98", "#e0b04a r0.98"))], *[tube([[.05 + .05 * i, .2, -.05], [.16 + .06 * i, .46, -.1 - .04 * i]], .005, "#d9a866 r0.5", sides=6) for i in range(2)]], lods=True),
+    "hospital_children_baskets": prop([*made("basket", 0, 0, 0, scale=1.3), hit(.46, .24, .46, 0, 0, 0), *[q for i, c in enumerate(("blue", "cream", "red", "gold")) for q in made("yarn_" + c, .085 * math.cos(i * 1.57 + .4), .1 + .012 * (i % 2), .085 * math.sin(i * 1.57 + .4), i * 95, 1.5)], *[tube([[.03 + .04 * i, .18, -.04], [.12 + .06 * i, .46, -.1 - .04 * i]], .005, "#d9a866 r0.5", sides=6) for i in range(2)]], lods=True),
 }
 
 BENCH_X, TABLE = 10.35, (9.55, -11.85)

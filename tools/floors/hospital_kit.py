@@ -54,3 +54,23 @@ def seat(x, y, z, yaw=None, w=.5, d=.8):
     if yaw:
         o["yaw"] = yaw
     return o
+
+
+# Models ---------------------------------------------------------------------------
+from made_things import extent, made
+
+
+def cloth(name, *at, **more):
+    """Something from tools/hospital/clothes.py. Coats hang from their origin, and folded things stand on it."""
+    return made(name, *at, kit="hospital_clothes", **more)
+
+
+def folds(names, x, y, z, wide, yaw=0, askew=2.5):
+    """Folded linen in a pile, the first at the bottom, all `wide` across. The folded edges face +Z."""
+    parts = []
+    for i, name in enumerate(names):
+        size = extent(name, "hospital_clothes")
+        scale = wide / size[0]
+        parts += cloth(name, x, y, z, yaw + askew * math.sin(i * 2.3 + x * 9), scale)
+        y += size[1] * scale * .97
+    return parts
