@@ -12,6 +12,8 @@ func _ready() -> void:
 		held.pose = Transform3D(Basis.IDENTITY, Vector3(0.0, -0.25 - size * 0.62, -0.55 - size * 0.5))
 		held.mass = 0.4
 		held.verb = "Throw"
+		held.own_throw = true
+		held.made_of = &"soft"
 		held.on_use = func(by: Player) -> void: _throw(by)
 		Hands.of(player).take(held)
 		if not Facts.has("tv.boulder"):

@@ -20,6 +20,7 @@ var _from := Vector3.ZERO
 static func make() -> Held:
 	var held := Held.new(&"paper_plane", "Paper airplane", Vector3(0.13, 0.04, 0.24))
 	held.verb = "Throw"
+	held.own_throw = true
 	held.mass = 0.02
 	held.pose = Transform3D(Basis(Vector3.UP, 0.12), Vector3(0.18, -0.17, -0.42))
 	held.add_child(_folded())

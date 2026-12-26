@@ -157,3 +157,14 @@ func test_what_flies_in_its_own_way_does_so_from_both_keys() -> void:
 	Hands.of(game.player).throw(1.0)
 	equal(flown[0], 1, "throws")
 	equal(Hands.of(game.player).item, null, "in hand after it")
+
+
+func test_a_thing_from_a_floor_that_is_gone_is_thrown_like_any_other() -> void:
+	await _stand()
+	var held := _made("Flat stone")
+	var gone := Interactable.new() # Stands for the pile it came from, no longer in the tree.
+	held.own_throw = true
+	held.on_use = gone.use
+	check(Hands.of(game.player).throw(0.5) != null, "it stays in the hand")
+	equal(Hands.of(game.player).item, null, "in hand after it")
+	gone.free()

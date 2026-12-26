@@ -45,6 +45,7 @@ func fold(player: Player) -> void:
 	var made := Held.new(&"school_plane", "Paper airplane", Vector3(0.1, 0.04, 0.2))
 	Blocks.add_mesh(made, "Mesh", SchoolPlane.mesh(), Vector3(0, 0.03, 0))
 	made.verb = "Throw"
+	made.own_throw = true
 	made.pose.origin = Vector3(0.17, -0.2, -0.45)
 	made.on_use = throw
 	Hands.of(player).take(made)
