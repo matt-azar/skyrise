@@ -186,9 +186,14 @@ func test_jazz_hall_hides_in_a_raid() -> void:
 	var table := await _enter("HallTable2") as LullHallTable
 	var knitters := await _enter("HallTable8") as LullHallTable
 	var club := Lull.of(table)
+	await _stand(-19.0, 8.6) # At the lever.
 	club.throw_lever()
 	await wait_until(func() -> bool: return club.hiding, 2.0, "the raid")
 	check(not table.shines(), "a coral lamp gave the club away")
+	var rings := func() -> bool:
+		return get_tree().get_nodes_in_group(LullHallTable.GROUP).any(func(node: Node) -> bool: return (node as LullHallTable).is_ringing)
+	await wait_until(rings, 8.0, "the call about the raid")
+	await wait_until(func() -> bool: return not rings.call(), 20.0, "the ringing to stop")
 	var board := table.find_children("Checkers", "", true, false)[0] as VaultCheckers
 	await wait_until(func() -> bool: return not bool(club.get(&"_throwing")), 6.0, "the lights")
 	await _stand(table.position.x - 1.0, table.position.z)
@@ -198,10 +203,34 @@ func test_jazz_hall_hides_in_a_raid() -> void:
 	await use(_handle(knitters, "Knit"), "the knitting")
 	equal(knitters.rows, 1, "rows")
 	await use(knitters.get_node(^"Station") as Interactable, "the telephone under the cozy")
+	check((club.memory["hall_calls"] as Array).has("call_raid"), "the call about the raid is lost")
 	await press(&"leave")
 	club.throw_lever()
 	await wait_until(func() -> bool: return not club.hiding, 2.0, "the club to come back")
 	check(table.shines(), "the lamp did not come back")
+	await wait_until(func() -> bool: return not bool(club.get(&"_throwing")), 6.0, "the lights again")
+	club.throw_lever()
+	await get_tree().create_timer(12.0).timeout
+	check(club.hiding and not rings.call(), "the second raid rings too")
+
+
+func test_jazz_hall_calls_wait_on_the_line() -> void:
+	var table := await _enter("HallTable1") as LullHallTable
+	var exchange := LullHallExchange.of(table)
+	Lull.of(table).memory.erase("hall_calls")
+	exchange._greeted = false
+	var station := table.get_node(^"Station") as PropStation
+	await _stand(table.position.x + 0.9, table.position.z + 0.1)
+	await get_tree().create_timer(30.0).timeout
+	check(not table.is_ringing, "it rings by itself")
+	var heard: Array[String] = []
+	table._voice.said.connect(func(id: String) -> void: heard.append(id.get_file()))
+	for turn: int in 5:
+		station.use(game.player)
+		await wait_until(func() -> bool: return heard.size() == turn + 1, 15.0, "somebody on the line, turn %d" % turn)
+		station.leave()
+		await get_tree().process_frame
+	equal(heard, ["op_hello", "call_bar", "call_dolly", "call_gus", "op_again"] as Array[String], "who was on the line")
 
 
 func test_jazz_hall_small_things() -> void:

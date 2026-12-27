@@ -162,18 +162,16 @@ func test_hospital_consulting_measure() -> void:
 	await _enter()
 	await _stand(Vector3(14.05, 0, 4.5))
 	var scale := _thing("measure") as HospitalConsultingMeasure
-	var empty := scale.weigh()
 	Hands.of(game.player).take(HospitalConsultingStethoscope.new())
-	check(scale.weigh() > empty, "what is carried weighs nothing")
 	await use(_station("measure"), "the scale")
-	for i: int in int(scale.weight / HospitalConsultingMeasure.NOTCH):
+	for i: int in int(Player.POUNDS / HospitalConsultingMeasure.NOTCH):
 		await press(&"forward")
-	scale.set_small(fmod(scale.weight, HospitalConsultingMeasure.NOTCH))
+	scale.set_small(fmod(Player.POUNDS, HospitalConsultingMeasure.NOTCH))
 	await wait_until(func() -> bool: return scale.phase == &"weighed", 8.0, "the beam to float")
 	await press(&"fire")
 	await wait_until(func() -> bool: return scale.phase == &"done", 5.0, "the rod")
 	check(_hospital.result("measure").begins_with("5 ft 11 in"), "the chart says " + _hospital.result("measure"))
-	check(_hospital.result("measure").contains("stethoscope"), "it doesn't mention what was carried")
+	check(_hospital.result("measure").ends_with("%d lb" % Player.POUNDS), "the weight on the chart: " + _hospital.result("measure"))
 	await _leave()
 
 

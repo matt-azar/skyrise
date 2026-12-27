@@ -189,26 +189,34 @@ func has_asked(id: String) -> bool:
 func _start() -> void:
 	set_process(true)
 	if phone() != null:
-		phone().hurry()
+		phone().seat(true)
+		if not phone().rang.is_connected(_say_hint):
+			phone().rang.connect(_say_hint)
 	_point_at(_items[0] if _at == null else _at)
 	_say_hint()
 
 
 func _stop() -> void:
 	_in_hand = ""
+	if is_inside_tree() and phone() != null:
+		phone().seat(false)
 	_halo.hide()
 	_show()
 	set_process(false)
 
 
 func _say_hint() -> void:
+	if not _station.in_use():
+		return
 	var words_now := "Click a card, then a table.  Or WASD and Space.   [Q]  Step back"
 	if not _in_hand.is_empty():
 		words_now = "Choose a table for " + String(RestFoyerSeating.party(_in_hand).name)
-	elif done:
-		words_now = "Everybody is seated.   [Q]  Step back"
 	elif phone() != null and phone().is_ringing():
 		words_now = "The telephone is ringing.  Click it, or press [R]"
+	elif done:
+		words_now = "Everybody is seated.   [Q]  Step back"
+	elif phone() != null and not phone().caller().is_empty() and not phone()._lifted:
+		words_now = "Click a card, then a table.   [R]  Pick up the telephone   [Q]  Step back"
 	_station.say_hint(words_now)
 
 

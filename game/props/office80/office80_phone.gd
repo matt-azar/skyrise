@@ -1,7 +1,9 @@
 extends Prop
 ## A desk telephone. Lift the handset, dial, and somebody answers. The numbers
-## are in data/office80/phones.json. Rarely, somebody calls in.
+## are in data/office80/phones.json. Three calls wait on line
+## 2, one for each time it is pressed.
 
+const HINT := "[0]-[9]  Dial     [Q]  Hang up"
 const TILT := -1.2275 # The face leans back 19.7 degrees from flat.
 const FACE := Vector3(0, 0.0737, 0.036)
 const PITCH := Vector2(0.0205, 0.0185)
@@ -10,20 +12,13 @@ const REST := Vector3(0, 0.112, -0.078)
 const LINES_Y := -0.058
 const EAR := Vector3(-0.168, -0.035, -0.25)
 const JACK := Vector3(-0.1, 0.022, -0.035)
-const MAYBE_RING := 5.0
-const RINGS_APART := 1800.0
-const QUIET_START := 300.0
-const NEAR := 5.5
-
-static var _last_ring := -INF
 
 ## This phone's own number.
 @export var extension := "118"
-## Whether it may ring by itself while the player is near.
+## Whether waiting calls can be taken here. It never rings by itself.
 @export var can_ring := true
 
 var is_lifted := false
-var is_ringing := false
 var digits := ""
 
 var _station: PropStation
@@ -34,7 +29,6 @@ var _keys: MultiMeshInstance3D
 var _lamps: Dictionary[String, MeshInstance3D] = {}
 var _ear: AudioStreamPlayer3D
 var _pip: AudioStreamPlayer3D
-var _bell: AudioStreamPlayer3D
 var _cue: Office80Cue
 var _line := "1"
 var _held := false
@@ -43,7 +37,6 @@ var _until_dialed := 0.0
 var _from: Transform3D
 var _to: Transform3D
 var _moved := 1.0
-var _since := 0.0
 
 
 func _ready() -> void:
@@ -60,7 +53,7 @@ func _ready() -> void:
 			Vector3(0.0, 0.37, 0.25), Vector3(-0.01, 0.058, 0.02))
 	_station.field_of_view = 41.0
 	_station.wants_mouse = true
-	_station.hint = "[0]-[9]  Dial     [Q]  Hang up"
+	_station.hint = HINT
 	_buttons = Office80Buttons.add_to(self, FACE, TILT, _station)
 	await FloorManager.breathe(self)
 	for i: int in 12:
@@ -73,24 +66,18 @@ func _ready() -> void:
 	_station.finished.connect(_put_back, CONNECT_DEFERRED)
 	_ear = _speaker(-9.0, _handset)
 	_pip = _speaker(-8.0, _handset)
-	_bell = _speaker(0.0, self)
 	_cue = Office80Cue.add_to(self, Voice.add_to(_handset, Vector3.ZERO, -3.0))
 	_cue.voice.earshot = 2.0
 	_pose(Transform3D(Basis.IDENTITY, REST))
 	set_process(false)
-	var clock := Timer.new()
-	clock.wait_time = MAYBE_RING
-	clock.autostart = true
-	clock.timeout.connect(_maybe_ring)
-	add_child(clock)
 
 
 func _speaker(volume_db: float, parent: Node3D) -> AudioStreamPlayer3D:
 	var speaker := AudioStreamPlayer3D.new()
 	speaker.bus = Sounds.ROOM_BUS
 	speaker.volume_db = volume_db
-	speaker.unit_size = 4.0 if parent == self else 0.5
-	speaker.max_distance = 26.0 if parent == self else 4.0
+	speaker.unit_size = 0.5
+	speaker.max_distance = 4.0
 	parent.add_child(speaker)
 	return speaker
 
@@ -103,11 +90,11 @@ func _lift() -> void:
 	Sounds.set_up()
 	sound("office80_hook", REST, -8.0)
 	_move(_at_ear())
-	if is_ringing:
-		_answer()
-		return
 	_line = "1"
 	_light("line1", true)
+	_show_waiting()
+	if is_call_waiting():
+		_station.say_hint("A call is waiting on line 2.     " + HINT)
 	_cue.add([0.35, _dial_tone])
 
 
@@ -127,7 +114,6 @@ func _reset() -> void:
 	_cue.stop()
 	_ear.stop()
 	_ear.stream_paused = false
-	_bell.stop()
 	digits = ""
 	_menu = 0
 	_held = false
@@ -137,6 +123,7 @@ func _reset() -> void:
 func hang_up() -> void:
 	_reset()
 	sound("office80_hook", REST, -8.0, 0.92)
+	_show_waiting()
 	_cue.add([0.45, _dial_tone])
 
 
@@ -254,48 +241,18 @@ func _wrong_tone() -> void:
 
 ## Calls coming in
 
-func _maybe_ring() -> void:
-	_since += MAYBE_RING
-	if not can_ring or is_ringing or is_lifted or _since < QUIET_START:
-		return
-	if Time.get_ticks_msec() / 1000.0 - _last_ring < RINGS_APART or randf() > 0.03:
-		return
-	var player := get_tree().get_first_node_in_group(&"player") as Player
-	if player != null and player.station == null and player.global_position.distance_to(global_position) < NEAR:
-		ring()
+func is_call_waiting() -> bool:
+	return can_ring and int(Facts.value("office80.calls.in", 0)) < (Office80Calls.book().rings as Array).size()
 
 
-func ring() -> void:
-	_last_ring = Time.get_ticks_msec() / 1000.0
-	is_ringing = true
-	_station.prompt = "Answer the phone"
-	var steps: Array = []
-	for i: int in 7:
-		steps += [_ring_once, 0.5, _light.bind("line1", false), 0.4, _light.bind("line1", true), 0.5, _light.bind("line1", false), 0.4,
-				_light.bind("line1", true), 0.5, _light.bind("line1", false), 1.8]
-	steps.append(_stop_ringing)
-	_cue.add(steps)
+func _take_call() -> void:
+	var lines: Array = Office80Calls.book().rings[Office80Calls._count("in")]
+	_line = "1" # Afterward it dials out like any other.
+	_cue.add([0.5, _click] + lines + [0.5, _click, 0.9, _wrong_tone, _show_waiting])
 
 
-func _ring_once() -> void:
-	Sounds.set_up()
-	_bell.stream = Sounds.stream("office80_phone_ring")
-	_bell.play()
-	_light("line1", true)
-
-
-func _stop_ringing() -> void:
-	is_ringing = false
-	_station.prompt = "Use the phone"
-
-
-func _answer() -> void:
-	_stop_ringing()
-	_reset()
-	_light("line1", true)
-	var rings: Array = Office80Calls.book().rings
-	var lines: Array = rings[Office80Calls._count("in") % rings.size()]
-	_cue.add([0.7, _click] + lines + [0.5, _click, 0.9, _wrong_tone])
+func _show_waiting() -> void:
+	_light("line2", is_call_waiting())
 
 
 ## Keys and line buttons
@@ -324,7 +281,9 @@ func _on_button(id: String) -> void:
 		_light("line" + _line, false)
 		_line = id.right(1)
 		_light(id, true)
-		match _line: # Two of the other lines are in use.
+		match _line: # Two of the other lines are in use, and calls may wait on line 2.
+			"2" when is_call_waiting():
+				_take_call()
 			"3":
 				_cue.add([0.3, _click, 0.4, "party_1", 0.6, _click, 0.6, _wrong_tone])
 			"4":
@@ -332,6 +291,8 @@ func _on_button(id: String) -> void:
 			_:
 				_line = "1" # A free line dials out like any other.
 				_cue.add([0.35, _dial_tone])
+		if id != "line2":
+			_show_waiting()
 
 
 func _hold(on: bool) -> void:

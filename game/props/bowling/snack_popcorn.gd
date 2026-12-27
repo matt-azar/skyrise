@@ -19,6 +19,7 @@ var _glow: OmniLight3D
 var _switch: Interactable
 var _scoop: Interactable
 var _switch_mesh: Node3D
+var _lit: MeshInstance3D # The switch's lamp, burning.
 var _next_pop := 0.0
 
 static var _kernel: Mesh
@@ -75,13 +76,31 @@ func _ready() -> void:
 	add_child(_hopping)
 	_kettle_loop = loop("loop_bowling_kettle", Vector3(0, 1.25, 0), -14.0, 9.0)
 	_glow = lamp(Vector3(0, 1.43, 0.08), Color("ffc070"), 0.55, 1.3)
-	_switch_mesh = pivot(Vector3(0.24, 0.79, 0.244))
-	rounded(Vector3(0.06, 0.04, 0.008), 0.003, Vector3(0.24, 0.79, 0.242), "#23211f r0.5")
-	rounded(Vector3(0.03, 0.022, 0.016), 0.004, Vector3.ZERO, "#b02a22 r0.3", _switch_mesh)
-	_switch = handle("Start the kettle", Vector3(0.12, 0.09, 0.05), Vector3(0.24, 0.79, 0.255), func(_player: Player) -> void: _run(not running))
-	_scoop = handle("", Vector3(0.6, 0.6, 0.04), Vector3(0, 1.17, 0.245), _fill_bag)
+	_make_switch()
+	_scoop = handle("", Vector3(0.6, 0.35, 0.04), Vector3(0, 1.045, 0.245), _fill_bag)
 	handle("Take a bag of popcorn", Vector3(0.18, 0.12, 0.26), Vector3(0.45, 0.88, 0.02), _fill_bag)
 	_show()
+
+
+## A plate over the glass, below the sign. The kettle hangs behind it, and pointing at the
+## kettle works it too: only the lower glass, with the heap behind it, is for the scoop.
+func _make_switch() -> void:
+	var plate := BowlingAssembly.new()
+	plate.rounded(Vector3(0.6, 0.09, 0.014), 0.006, Vector3(0, 1.43, 0.241), "chrome")
+	plate.rounded(Vector3(0.58, 0.072, 0.004), 0.002, Vector3(0, 1.43, 0.2485), "#1b1a19 r0.5")
+	plate.text("KETTLE", 0.05, Vector3(-0.17, 1.43, 0.2512), "#efe2c6 r0.5", "bold")
+	plate.text("ON", 0.022, Vector3(0.105, 1.446, 0.2512), "#efe2c6 r0.5", "bold")
+	plate.text("OFF", 0.022, Vector3(0.105, 1.416, 0.2512), "#efe2c6 r0.5", "bold")
+	plate.rounded(Vector3(0.06, 0.066, 0.008), 0.003, Vector3(0.045, 1.43, 0.252), "chrome")
+	plate.lathe([Vector2(0, 0), Vector2(0.021, 0), Vector2(0.021, 0.006), Vector2(0.016, 0.009), Vector2(0, 0.009)], Vector3(0.21, 1.43, 0.25), "chrome", Vector3(90, 0, 0))
+	plate.ball(Vector3(0.028, 0.028, 0.02), Vector3(0.21, 1.43, 0.259), "#5a2a12 r0.25")
+	part(plate.build(), Vector3.ZERO)
+	_switch_mesh = pivot(Vector3(0.045, 1.43, 0.256))
+	rounded(Vector3(0.042, 0.052, 0.018), 0.005, Vector3.ZERO, "#c22a20 r0.3", _switch_mesh)
+	_switch_mesh.rotation.x = 0.25
+	_lit = part(Shapes.sphere(Vector3(0.03, 0.03, 0.022), Blocks.material("#ffa030 r0.3 g3")), Vector3(0.21, 1.43, 0.259))
+	_lit.hide()
+	_switch = handle("Start the kettle", Vector3(0.62, 0.5, 0.06), Vector3(0, 1.47, 0.255), func(_player: Player) -> void: _run(not running))
 
 
 func capture() -> Variant:
@@ -111,6 +130,7 @@ func _run(now: bool) -> void:
 	running = now
 	_switch.prompt = "Stop the kettle" if now else "Start the kettle"
 	_switch_mesh.rotation.x = -0.25 if now else 0.25
+	_lit.visible = now
 	sound("bowling_switch", _switch_mesh.position, -8.0)
 	if now:
 		_heat = 0.0

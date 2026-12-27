@@ -188,9 +188,9 @@ func test_gym_training_small_machines() -> void:
 	var scale := _prop("S1TrainingScale")
 	var step := _find(scale, "Step on") as PropStation
 	step.use(game.player)
-	scale.set(&"big", 3)
-	scale.set(&"small", 1)
-	await wait_until(func() -> bool: return Captions.showing(self).contains("151"), 8.0, "the beam to level")
+	scale.set(&"big", Player.POUNDS / 50)
+	scale.set(&"small", Player.POUNDS % 50)
+	await wait_until(func() -> bool: return Captions.showing(self).contains(str(Player.POUNDS)), 8.0, "the beam to level")
 	step.leave()
 	var radio := _prop("S1TrainingRadio")
 	_find(radio, "Turn on").use(game.player)

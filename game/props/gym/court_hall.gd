@@ -17,7 +17,8 @@ const RULES: Array[String] = [
 const LOW := AABB(Vector3(-6.85, -0.5, -15.0), Vector3(12.0, 4.35, 30.0)) ## Under the track, from the origin.
 const HIGH := AABB(Vector3(-5.05, 3.85, -13.2), Vector3(10.2, 4.1, 26.4)) ## In the open middle.
 const FREE_THROW := 4.2 ## From the line to under the middle of the hoop.
-const THREE := 6.2
+const THREE := 6.2 ## Beyond the arc, from under the middle of the hoop.
+const CORNER := 3.8 ## Where the arc gives way to a straight line near the sides.
 const PERIOD := 480.0
 ## Where VISITOR likes to shoot from: how far to the side of the hoop, and how far out.
 const SPOTS: Array[Vector2] = [Vector2(0, 4.3), Vector2(2.6, 2.6), Vector2(-2.6, 2.6), Vector2(3.3, 0.9), Vector2(-3.3, 0.9), Vector2(1.6, 5.6), Vector2(-3.4, 5.0)]
@@ -72,7 +73,31 @@ func _ready() -> void:
 	watch.timeout.connect(_watch.bind(0.4))
 	add_child(watch)
 	set_physics_process(false)
+	FloorManager.when_complete(_paint_floor)
 	FloorManager.when_complete(_find_parts)
+
+
+## Lays the lines, the stain and the badge into the floor's own material, where the floor's
+## baked light falls on them. The plain shapes the light was baked with are put away.
+func _paint_floor() -> void:
+	var generated := get_parent().get_parent()
+	var maple := generated.get_node_or_null(^"Rooms/S1Court/Floor") as MeshInstance3D
+	if maple == null:
+		return
+	var plain := maple.get_active_material(0) as StandardMaterial3D
+	var paint := ShaderMaterial.new()
+	paint.shader = load("res://game/props/gym/court_floor.gdshader") as Shader
+	paint.set_shader_parameter(&"wood", plain.albedo_texture)
+	paint.set_shader_parameter(&"wood_normal", plain.normal_texture)
+	paint.set_shader_parameter(&"wood_tint", plain.albedo_color)
+	paint.set_shader_parameter(&"badge", load("res://art/textures/gym_court/court_badge.png"))
+	paint.set_shader_parameter(&"name_plate", load("res://art/textures/gym_court/court_name.png"))
+	paint.set_shader_parameter(&"middle", Vector2(global_position.x, global_position.z))
+	maple.set_surface_override_material(0, paint)
+	for old: NodePath in [^"Props/S1CourtMarkings/Model", ^"Props/S1GraphicsCourtBadge/Model"]:
+		var shapes := generated.get_node_or_null(old) as MeshInstance3D
+		if shapes != null:
+			shapes.hide()
 
 
 func _find_parts() -> void:
@@ -223,10 +248,9 @@ func on_basket(hoop: GymHoop, ball: GymBall) -> void:
 	GymClub.tell(self, &"basket", {"by": by, "clean": not ball.touched})
 	if by != "you" and by != "visitor":
 		return
-	var away := _flat_distance(ball.from, hoop.rim())
 	match mode:
 		Mode.OPEN:
-			_set_home(home + (3 if away > THREE else 2) if by == "you" else home)
+			_set_home(home + (3 if is_three(hoop, ball.from) else 2) if by == "you" else home)
 		Mode.FREE_THROWS:
 			if not _is_free_throw(ball):
 				_say("Shoot from behind the line.")
@@ -245,6 +269,12 @@ func on_basket(hoop: GymHoop, ball: GymBall) -> void:
 
 func on_dunk(_hoop: GymHoop) -> void:
 	fact("gym_court:dunk")
+
+
+## True if somebody standing here is behind the three-point line.
+func is_three(hoop: GymHoop, feet: Vector3) -> bool:
+	var from := hoop.near_side(feet)
+	return absf(from.x) > CORNER or Vector2(from.x, from.z).length() > THREE
 
 
 func _is_free_throw(ball: GymBall) -> bool:

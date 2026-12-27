@@ -73,6 +73,9 @@ func _ready() -> void:
 				(piece as MeshInstance3D).gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 		weld(spot)
 		_shown.append(spot)
-		handle("Take " + String(ALL[i].title), Vector3(0.15, 0.17, 0.08), spot.position + Vector3(0, 0.07, 0.03), func(player: Player) -> void:
+		var take := handle("Take " + String(ALL[i].title), Vector3(0.15, 0.17, 0.08), spot.position + Vector3(0, 0.07, 0.03), func(player: Player) -> void:
 			sound("mall_v_cart", spot.position, -12.0, 1.3)
 			Hands.of(player).take(hold(ALL[i].id)))
+		var kept := KeptPlace.make(take, [spot], "cart:" + String(ALL[i].id))
+		kept.elsewhere = func() -> bool: return get_tree().get_nodes_in_group(&"mall_console").any(func(console: Node) -> bool: return console.get(&"inside") == ALL[i].id)
+		take.add_child(kept)

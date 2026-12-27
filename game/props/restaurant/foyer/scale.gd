@@ -1,6 +1,5 @@
 extends Prop
-## A penny scale that needs no penny. It weighs the player, and everything they carry, and
-## prints a card with their fortune.
+## A penny scale that needs no penny. It weighs the player and prints a card with their fortune.
 
 const FACE := Vector3(0, 1.335, -0.028)
 const STEP := 0.0118 # Radians for each pound.
@@ -51,11 +50,7 @@ func _weigh(player: Player) -> void:
 	if _busy:
 		return
 	_busy = true
-	var held := Hands.of(player).item
-	var pounds := 154.0 + (roundf(held.mass * 2.2) if held != null else 0.0)
-	var hat := RestFoyerHat.worn(player)
-	if hat == "diver": # Copper is heavy.
-		pounds += 38.0
+	var pounds := Player.POUNDS
 	sound("hotel_scale", Vector3(0, 1.2, 0), -6.0)
 	var tween := create_tween()
 	tween.tween_property(_needle, "rotation:z", _angle(pounds + 24.0), 0.45).set_trans(Tween.TRANS_SINE)
@@ -64,7 +59,7 @@ func _weigh(player: Player) -> void:
 	var line := FORTUNES[weighed % FORTUNES.size()]
 	weighed += 1
 	sound("hotel_card", Vector3(0, 1.0, 0.03), -8.0)
-	Hands.of(player).take(_card("%d lb" % int(pounds), line))
+	Hands.of(player).take(_card("%d lb" % pounds, line))
 	var back := create_tween()
 	back.tween_interval(1.2)
 	back.tween_property(_needle, "rotation:z", _angle(0.0), 0.7).set_trans(Tween.TRANS_SINE)
