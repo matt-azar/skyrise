@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 779a414185eb7ecbde1f8809545e6868 as e97ca3d3ec0a6103689f55cdb67383a4
+; built from 960bcdae60faaad03d86f94777d0bd98 as 4fc0b431fe9d8b30dc7b9ca52007475e
 
 [ext_resource type="Material" path="res://art/materials/arcade_carpet.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/arcade_ceiling.tres" id="ext_2"]
@@ -2182,6 +2182,45 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.2
 
 [node name="WorkCovered_2_3" parent="Props" unique_id=1889990390 instance=ExtResource("ext_35")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.2, 0, -11.3)
+
+[node name="WorkWaitingSouth_1_1" parent="Props" unique_id=472973745 instance=ExtResource("ext_35")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 0, -9.9)
+
+[node name="WorkWaitingSouth_2_1" parent="Props" unique_id=472974834 instance=ExtResource("ext_35")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.85, 0, -9.9)
+
+[node name="WorkWaitingSouth_3_1" parent="Props" unique_id=472975923 instance=ExtResource("ext_35")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.9, 0, -9.9)
+
+[node name="WorkWaitingSouth_4_1" parent="Props" unique_id=472977012 instance=ExtResource("ext_35")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.95, 0, -9.9)
+
+[node name="WorkWaitingNorth_1_1" parent="Props" unique_id=1859393129 instance=ExtResource("ext_35")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8.8, 0, -10.9)
+
+[node name="WorkWaitingNorth_2_1" parent="Props" unique_id=1859394218 instance=ExtResource("ext_35")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.85, 0, -10.9)
+
+[node name="WorkWaitingNorth_3_1" parent="Props" unique_id=1859395307 instance=ExtResource("ext_35")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.9, 0, -10.9)
+
+[node name="WorkWaitingNorth_4_1" parent="Props" unique_id=1859396396 instance=ExtResource("ext_35")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.95, 0, -10.9)
+
+[node name="WorkParts_1_1" parent="Props" unique_id=1274869237 instance=ExtResource("ext_58")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.4, 0, -9.4)
+
+[node name="WorkParts_1_2" parent="Props" unique_id=1274869238 instance=ExtResource("ext_58")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.4, 0, -8.099999)
+
+[node name="WorkTable" parent="Props" unique_id=1264114547 instance=ExtResource("ext_55")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, -13)
+
+[node name="WorkTableStool1" parent="Props" unique_id=1573417141 instance=ExtResource("ext_31")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, -13.2)
+
+[node name="WorkTableStool2" parent="Props" unique_id=1573417142 instance=ExtResource("ext_31")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 0, -12.6)
 
 [node name="CoveredBehind_1_1" parent="Props" unique_id=598664282 instance=ExtResource("ext_35")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14.7, 0, 4.6)
