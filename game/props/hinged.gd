@@ -26,9 +26,19 @@ func _ready() -> void:
 	if drops:
 		rounded(Vector3(door.x * 0.7, 0.02, 0.025), 0.008, middle + Vector3(0, door.y * 0.38, door.z / 2.0 + 0.02), "chrome", _hinge)
 	else:
-		rounded(Vector3(0.02, minf(door.y * 0.35, 0.3), 0.025), 0.008, middle + Vector3(-side * (door.x / 2.0 - 0.045), 0, door.z / 2.0 + 0.02), "chrome", _hinge)
+		_pull(minf(door.y * 0.35, 0.3), middle + Vector3(-side * (door.x / 2.0 - 0.045), 0, door.z / 2.0))
 	_handle = handle("", door + Vector3(0, 0, 0.05), middle, func(_player: Player) -> void: _swing(not is_open), _hinge)
 	_swing(false, true)
+
+
+## A round bar that stands off the door on two posts, each with a collar against the wood.
+func _pull(long: float, foot: Vector3) -> void:
+	var chrome := Blocks.material("chrome")
+	var half := long / 2.0
+	var bow := minf(0.014, half * 0.4)
+	part(Shapes.tube(PackedVector3Array([Vector3(0, -half, 0), Vector3(0, -half, 0.022), Vector3(0, -half + bow, 0.032), Vector3(0, half - bow, 0.032), Vector3(0, half, 0.022), Vector3(0, half, 0)]), 0.006, chrome, 8), foot, _hinge)
+	for end: float in [-half, half]:
+		part(Shapes.tube(PackedVector3Array([Vector3(0, end, 0), Vector3(0, end, 0.005)]), 0.011, chrome, 10), foot, _hinge)
 
 
 func capture() -> Variant:
