@@ -5,6 +5,7 @@ through diner.py. See docs/diner.md. Scripts are game/props/diner/yard_*.gd.
 What crosses the sky is DinerMoonwatch (yard_moonwatch.gd), at the floor's origin.
 """
 from diner_kit import *
+from made_things import file_box, standing_book
 
 SOIL, WOOD, DARK = "#5f4e38 r1", "#8a6a48 r0.75", "#2a2c30 r0.6"
 OFFICE, LAMINATE = "#4c9a94 r0.4 m0.2", "#d9cba6 r0.35"
@@ -213,7 +214,7 @@ for x in (-.34, .34):
 low += [lathe([[.055, 0], [.075, .012], [.078, .028], [.066, .026], [.05, .012], [0, .01]], .3, .405, -.08, "#c98a2e r0.12", 22)]
 add("low_table", low)
 add("radio_table", [s(1.36, .035, .6, 0, .7, 0, WOOD, r=.008), hit(1.3, .7, .3, 0, 0, -.1)] + [b(.05, .7, .05, x, 0, z, WOOD, r=.008) for x in (-.62, .62) for z in (-.24, .24)] + [b(1.2, .08, .02, 0, .62, .26, WOOD), b(1.24, .02, .5, 0, .2, 0, WOOD),
-    b(.26, .19, .3, -.4, .22, 0, "#5a2a20 r0.8", r=.01), b(.2, .24, .16, .05, .22, .05, "#33524e r0.8", r=.008), b(.04, .23, .16, .19, .22, .05, "#c9b58c r0.8", r=.004), b(.05, .21, .16, .24, .22, .05, "#8a2c30 r0.8", r=.004)])
+    *file_box(.26, .19, .3, -.4, .22, 0, tone="rust"), *file_box(.2, .24, .16, .05, .22, .05, tone="green"), *standing_book(.04, .23, .16, .19, .22, .05, "buff"), *standing_book(.05, .21, .16, .24, .22, .05, "red")])
 # A receiver in gray wrinkle paint, with a grille at the side.
 GRAY = "#4a5052 r0.75 m0.2"
 radio = [b(.62, .32, .29, 0, .035, 0, GRAY, r=.012, solid=True), b(.58, .285, .012, 0, .05, .146, "#6a7274 r0.55 m0.3", r=.004), b(.47, .1, .01, 0, .222, .148, "chrome", r=.004), b(.055, .06, .012, -.15, .085, .1455, "chrome", r=.004), b(.048, .052, .013, -.15, .089, .1456, "#efe6cc r0.5 g0.25", r=.003)]
