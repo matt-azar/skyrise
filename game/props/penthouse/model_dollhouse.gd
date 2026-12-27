@@ -15,6 +15,7 @@ var storeys: Array[PenthouseMini.Storey] = []
 ## Kept for the next visit, since reading them takes about a second.
 static var _kept: Array[PenthouseMini.Storey] = []
 static var _kept_paths := PackedStringArray()
+static var _kept_castle := false ## Whether those are the rooms in the finale's castle, which has one storey.
 ## Where the green figure is: storey and room.
 var other_storey := 0
 var other_room := ""
@@ -65,6 +66,10 @@ func _ready() -> void:
 	_station.pressed.connect(_on_pressed)
 	_station.began.connect(_begin)
 	_station.finished.connect(func() -> void: _lens.show())
+	if _kept_castle != Building.with_finale:
+		_kept_castle = Building.with_finale
+		_kept = []
+		_kept_paths = PackedStringArray()
 	if _kept.is_empty():
 		_task = WorkerThreadPool.add_task(func() -> void: _paths = _kept_paths if not _kept_paths.is_empty() else PenthouseMini.models())
 	else:
