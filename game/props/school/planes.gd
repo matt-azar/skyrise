@@ -113,5 +113,7 @@ func _land(where: Vector3) -> void:
 	_way.y = 0.0
 	_plane.global_transform = Transform3D(Basis.looking_at(_way.normalized() if _way.length() > 0.01 else Vector3.FORWARD), where + Vector3.UP * 0.03)
 	var far := Vector2(where.x - _from.x, where.z - _from.z).length()
-	Captions.say(self, "%d feet.%s" % [roundi(far * 3.281), " The best one yet." if far > best and best > 0.0 else ""])
+	var best_feet := roundi(best * 3.281)
+	var record := "" if best <= 0.0 else " That is your best." if far > best else " Your best is %d feet." % best_feet
+	Captions.say(self, "It flew %d feet.%s" % [roundi(far * 3.281), record])
 	best = maxf(best, far)

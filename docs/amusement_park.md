@@ -53,13 +53,13 @@ Keep 1.3 m or more clear in front of the elevator, all round the stairs, and alo
 | `bumpers` | Bumper cars, Tea Party cups | North rooms of 36 and 38 |
 | `moon` | A Trip to the Moon, a boat ride | North room of 35 |
 | `throwing` | Milk bottles, ring toss, balloon darts, shooting gallery, high striker | 36, and the striker on 35 |
-| `rolling` | Roll-a-ball, water race, duck pond, whack-a-gull, coin pusher, claw, tickets and prizes | 36 and 35 |
-| `fun_house` | Topsy-Turvy House | North room of 37 |
-| `food` | Cotton candy, popcorn, lemonade, hot dogs, candy apples, picnic tables | East side of 35, south of 38 |
+| `rolling` | Roll-a-ball, water race, duck pond, whack-a-gull, coin pusher, claw, tickets and prizes | West side of 36, east side of 37 |
+| `fun_house` | Topsy-Turvy House, and a hall of bent mirrors | North room and west side of 37 |
+| `food` | Cotton candy, popcorn, hot dogs, lemonade and soda. Above, a garden with tables, candy apples, taffy and a bandstand | East side of 35, southeast of 38 |
 | `play` | Flea circus, electric eel, target kite | West side of 36, 37 and 38 |
-| `story` | Ticket booth and turnstiles, lost children's room, workshop, office, fortune teller, posters, damage and litter | All over |
+| `story` | Ticket booth and turnstiles, lost children's room, workshop, office, telescopes, fortune teller and penny machines, posters, damage and litter | All over |
 
-## Building an area
+## Changing an area
 
 - `tools/floors/pier_<area>.py` makes the area's props and says where they stand. `tools/floors/amusement_park.py` puts the whole floor together from them. Edit the Python, not the JSON.
 - Ids on the floor start with the area's name, and kinds of prop with `pier_<area>_`. Scripts are `game/props/pier/<area>_*.gd` with classes `Pier<Area>...`. Words are in `data/documents/pier_<area>.json` and `data/voices/pier_<area>.json`, sounds in `tools/audio/pier_<area>.py`, tests in `tests/test_pier_<area>.gd`.

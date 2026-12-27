@@ -132,7 +132,10 @@ func _show() -> void:
 			_darts[i].transform = Transform3D(Basis.from_euler(Vector3(-0.05, 0.04 * (i - 1), i)), Vector3(out.x, out.y, 0.026))
 		elif i != _flying:
 			_darts[i].hide()
-	_card.text = "%d of 3:  %d\nBest:  %d" % [thrown, score, best]
+	var worths := PackedStringArray()
+	for i: int in mini(thrown, stuck.size()):
+		worths.append(str(points(Vector2(float(stuck[i][0]), float(stuck[i][1])))))
+	_card.text = "%s\nTotal:  %d\nBest:  %d" % [" + ".join(worths) if not worths.is_empty() else "--", score, best]
 	_station.say_hint("[W] [A] [S] [D] or mouse  Aim   [Space]  %s   [Esc]  Leave" % ("Throw" if thrown < 3 else "Pull them out"))
 
 
@@ -161,7 +164,7 @@ func throw_at(goal: Vector2) -> void:
 	dart.position = FROM + Vector3(0.12, -0.16, -0.3)
 	var way := Vector3(goal.x, goal.y, 0.034) - dart.position
 	var seconds := way.length() / SPEED
-	_speed = way / seconds + Vector3(0, 0.5 * G * seconds * 0.86, 0) # The hand allows for most of the drop by itself.
+	_speed = way / seconds + Vector3(0, 0.5 * G * seconds, 0) # The hand allows for the drop by itself, so it lands where the ring was.
 	sound("moon_living_whoosh", FROM, -14.0, 1.3)
 
 

@@ -35,6 +35,8 @@ var _deck: Node3D
 var _mallet: Node3D
 var _meshes: Array[Mesh] = [] # Plain, with a chip, and hit.
 var _reels: PierRollingReels
+var _timer: PierBulbs # Along the foot of the sign. One goes out every few seconds.
+var _lit := 0
 var _swing := -1.0
 var _landed := false
 var _follow := Vector2.ZERO
@@ -56,7 +58,9 @@ func _ready() -> void:
 		birds.append(bird)
 	_make_mallet()
 	picture("gulls", Vector2(1.34, 0.62), Vector3(0, 1.62, -0.335))
-	PierBulbs.along(self, PackedVector3Array([Vector3(-0.7, 1.29, -0.325), Vector3(-0.7, 1.95, -0.325), Vector3(0.7, 1.95, -0.325), Vector3(0.7, 1.29, -0.325)]), 0.11, Color("ffb860"), 3.0, 0.017, true)
+	PierBulbs.along(self, PackedVector3Array([Vector3(-0.7, 1.29, -0.325), Vector3(-0.7, 1.95, -0.325), Vector3(0.7, 1.95, -0.325), Vector3(0.7, 1.29, -0.325)]), 0.11, Color("ffb860"), 3.0, 0.017)
+	_timer = PierBulbs.along(self, PackedVector3Array([Vector3(-0.6, 1.29, -0.325), Vector3(0.601, 1.29, -0.325)]), 0.08, Color("ffb860"), 0.0, 0.017)
+	_light_timer(1.0)
 	_reels = PierRollingReels.add(self, 2, Vector3(0.0, 1.195, -0.352), 0.095)
 	_reels.clicked.connect(func() -> void: sound("pier_rolling_reel", _reels.position, -14.0, randf_range(0.95, 1.05)))
 	add_voice(Vector3(0.62, 2.1, -0.3))
@@ -83,8 +87,20 @@ func _begin() -> void:
 ## Leaving halfway sends every gull home. The next round starts clean.
 func _stop() -> void:
 	clock = -1.0
+	_light_timer(1.0)
 	for bird: Bird in birds:
 		bird.is_up = false
+
+
+## Lights this share of the bulbs along the foot of the sign, from the left.
+func _light_timer(share: float) -> void:
+	var count := _timer.multimesh.instance_count
+	var lit := ceili(clampf(share, 0.0, 1.0) * count)
+	if lit == _lit:
+		return
+	_lit = lit
+	for i: int in count:
+		_timer.multimesh.set_instance_custom_data(i, Color(0, 1.0 if i < lit else 0.0, 0, 0))
 
 
 func _on_pressed(event: InputEvent) -> void:
@@ -103,8 +119,9 @@ func _start() -> void:
 	score = 0
 	_next = 0.5
 	_reels.turn_to(0)
+	_light_timer(1.0)
 	sound("pier_rolling_buzzer", Vector3(0, 1.3, -0.3), -8.0)
-	desk.say_hint(HINT)
+	desk.say_hint(HINT + "     The round lasts as long as the row of bulbs")
 	if best == 0:
 		say("gull_start")
 
@@ -136,6 +153,7 @@ func _play(delta: float) -> void:
 		_finish_round()
 		return
 	var haste := clock / LENGTH
+	_light_timer(1.0 - haste)
 	_next -= delta
 	if _next > 0.0 or up_count() >= 1 + int(haste * 3.2):
 		return
@@ -227,6 +245,7 @@ func _land() -> void:
 
 func _finish_round() -> void:
 	clock = -1.0
+	_light_timer(0.0)
 	_rest = 0.9 # So the last swing does not start another round.
 	for bird: Bird in birds:
 		bird.is_up = false

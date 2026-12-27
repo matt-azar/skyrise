@@ -20,8 +20,6 @@ func _ready() -> void:
 		_handles.append(handle("", Vector3(0.36, 0.26, 0.22), at + Vector3(0, 0.13, 0), _use.bind(i)))
 	pieces[2] = {"kind": "swan", "parts": [1.0, 0.7, 0.75, 0.9, 0.95, 1.1, 1.1], "shine": 1.0}
 	await FloorManager.breathe(self)
-	pieces[1] = {"kind": "rose", "parts": [0.9, 1.0, 0.8, 1.0, 1.1, 0.9, 1.2, 1.0, 1.0], "shine": 1.0} # SAMPLE
-	pieces[5] = {"kind": "bubble", "parts": [1.0], "shine": 1.0} # SAMPLE
 	_show()
 
 

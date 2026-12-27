@@ -74,7 +74,6 @@ func _ready() -> void:
 	plane = 0.94
 	Blocks.light_from_probes(self)
 	_show()
-	restore({"step": 2, "kind": "rose", "parts": [0.9, 1.0, 0.8, 1.0, 1.1, 0.9, 1.2, 1.0, 1.0], "shine": 1.0}) # SAMPLE
 
 
 func capture() -> Variant:

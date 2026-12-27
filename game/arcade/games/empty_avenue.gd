@@ -229,6 +229,8 @@ func _tick() -> void:
 		_lay_strip()
 	if now / STAGE > before / STAGE:
 		_stage += 1
+		# The car may still roll over the line after the time is up.
+		_time = maxf(_time, 0.0)
 		var bonus := int(_time) * 100
 		score += bonus
 		_time += maxf(33.0 - _stage * 0.8, 24.0)
@@ -422,6 +424,11 @@ func _paint_dash() -> void:
 	text("%02d" % ceili(maxf(_time, 0.0)), Vector2(160, 2), Color("ff4d5e") if low else ink, 2, 0.5)
 	text("%d MPH" % int(_speed / TOP_SPEED * 120), Vector2(314, 5), Color.WHITE, 1, 1.0)
 	text("STAGE %d" % _stage, Vector2(6, 21), Color("a9b0c0"))
+	# How far it is to the next checkpoint.
+	var road := Rect2(80, 23, 160, 3)
+	draw_rect(road.grow(1), Color(0, 0, 0, 0.55))
+	draw_rect(Rect2(road.position, Vector2(road.size.x * fposmod(_at / STRIP / STAGE, 1.0), 3)), ink)
+	draw_rect(Rect2(road.end.x, road.position.y - 3, 2, 9), Color.WHITE)
 	if _notice_for > 0.0:
 		text(_notice, Vector2(160, 60), ink, 2 if _notice.length() < 14 else 1, 0.5)
 	if _time <= 0.0:

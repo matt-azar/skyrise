@@ -25,17 +25,17 @@ Matt's rules for all text (documents, signs, prompts, captions, voices): direct 
 
 ## Your chart
 
-The front desk admits the visitor and gives them a chart. Ten tests can be done in any order, by anybody, with or without the chart. Each writes a line on it, and the front desk discharges the visitor with a letter made from the results. A test that is played badly still gives a kind and slightly odd result: nobody can fail.
+The front desk admits the visitor and gives them a chart. Ten tests can be done in any order, by anybody, with or without the chart. Each writes a line on it, and the front desk discharges the visitor with a letter made from the results. A test that is played badly still gives a plain result, such as "Overexposed. Repeat": nobody can fail. Discharge with all ten done brings morning to the glass in the lobby's ceiling for a while.
 
 | Test | Where | Call |
 |---|---|---|
-| `measure` `eyes` `hearing` `reflexes` `pressure` | Consulting | `hospital.record("eyes", "20/20, and one letter nobody else can see")` |
+| `measure` `eyes` `hearing` `reflexes` `pressure` | Consulting | `hospital.record("eyes", "20/20, both eyes")` |
 | `blood` `heart` | Laboratory | |
 | `xray` | X-ray: your own hand | |
 | `medicine` | Pharmacy: fill the visitor's own prescription | |
 | `rest` | Ward: lie down in bed 7 | |
 
-Anything else worth noting is a remark: `hospital.remark("Fixed a clock that was not broken.")`. Results and remarks are at most about 60 letters.
+Anything else worth noting is a remark: `hospital.remark("Completed the night round.")`. Results and remarks are at most about 60 letters.
 
 ## What the areas share
 
@@ -44,20 +44,20 @@ Anything else worth noting is a remark: `hospital.remark("Fixed a clock that was
 - `record`, `remark`, `result(test)`, `chart()`, `clear_chart()`, and the signal `charted`.
 - `Hospital.patient(id)`, `Hospital.in_bed(9)`, `Hospital.medicine(id)`.
 - `memory`, kept in the save. Keys start with the area's name. Read it when `restored` arrives.
-- `tell(&"filled", {"medicine": "iron"})` and the signal `news`. Known news: `admitted`, `discharged`, `rx` (written), `filled`, `given` {"bed"}, `developed` {"film"}, `tested`, `called` {"bed"} (a call light), `page` {"line"}, `operated`.
+- `tell(&"filled", {"medicine": "iron"})` and the signal `news`. Known news: `admitted`, `discharged` {"tests"}, `rx` {"medicine", "patient"} (written), `filled` {"medicine"}, `given` {"bed", "medicine"}, `developed` {"film"}, `tested` {"test"}, or {"patient"} for a blood sample, `called` {"bed"} (a call light), `page` {"line"}, `operated`, `slept` {"minutes"} (in the night room), `front_flowers` {"bed", "stems", "ribbon"} (sent up to the ward), `consulting_glasses` (returned).
 - `page("hospital_night/page_farrow")` speaks a voice line from the nearest loudspeaker, after a chime.
 - `clock_time()`, and the prop `hospital_clock`.
 - `when_unseen(prop, at, action)` and `is_watched(point)`.
-- `Hospital.listen_to(node, "loop_...", "words")` lets the stethoscope hear something. Consulting owns the stethoscope. Give your area two or three things worth listening to.
+- `Hospital.listen_to(node, "loop_...", "words")` lets the stethoscope hear something. The stethoscope hangs in the consulting room.
 
 `HospitalThings.make("hospital_film:quill")` makes what is carried between areas, and `HospitalThings.carried(self, "hospital_film")` says which one the player holds:
 
 | Thing | Made by | Taken by |
 |---|---|---|
 | `hospital_rx:<medicine>` | Consulting (written at the desk), the pharmacy's own spike | Pharmacy |
-| `hospital_medicine:<medicine>` | Pharmacy | The bedside tables on the ward; the visitor can drink their own |
-| `hospital_film:<patient>` | X-ray, once developed | Any light box: film room, ward, consulting |
-| `hospital_sample:<patient>` | Laboratory's rack, consulting | Laboratory |
+| `hospital_medicine:<medicine>` | Pharmacy | The bedside tables on the ward, and the pigeonholes by the hatch; the visitor can drink their own |
+| `hospital_film:<patient>` | X-ray, once developed | Any light box: film room, ward, consulting, operating room |
+| `hospital_sample:<patient>` | Laboratory's rack | Laboratory |
 
 No area may need another one to be finished. Whatever comes from elsewhere is a bonus.
 
@@ -88,19 +88,19 @@ Keep 1.3 m clear at every way in and a walk of 1.2 m through each room. At least
 
 | Area | Holds |
 |---|---|
-| `front` | The lobby: admissions, your chart and discharge, waiting, gift and flower counter, a wheelchair to drive; and the passage |
-| `night` | The night room: switchboard and paging, night kitchen, a bunk, staff lockers, Miss Greer's desk |
-| `ward` | Ten beds, night rounds, bed 9 |
-| `children` | Children's ward and newborn nursery, and toys to mend |
+| `front` | The lobby: admissions, your chart and discharge, waiting, flowers and cards to send to the ward, a wheelchair to drive, lost property; and the passage, with a gurney and a laundry chute |
+| `night` | The night room: switchboard and paging, night kitchen and patients' trays, a bunk, staff lockers, a card game, the master clock, Miss Greer's desk |
+| `ward` | Ten beds, night rounds, medicines to give out, a jigsaw, bed 9 |
+| `children` | Children's ward and newborn nursery, eight toys to mend, a plaster corner |
 | `pharmacy` | Shelves to sort, prescriptions to make up, the hatch |
-| `xray` | Machine, booth, darkroom, light boxes |
-| `consulting` | Five tests, the stethoscope, prescriptions |
-| `lab` | Blood types, microscope, cardiogram, cultures |
-| `surgery` | Scrubbing in, the great lamp, a practice patient |
-| `theater` | The old operating theater and its small museum |
+| `xray` | Machine, booth, darkroom, light boxes, ten closed boxes to match with their films |
+| `consulting` | Five tests, the stethoscope, prescriptions, Dr. Farrow's lost glasses |
+| `lab` | Blood types, microscope, cardiogram, cultures, cabbage water, Dr. Pym the guinea pig |
+| `surgery` | Scrubbing in, the great lamp, a drill with the instruments, Mr. Pemberton the practice patient and his six operations |
+| `theater` | The old operating theater: gaslight, the magic lantern and Dr. Hale's lecture, teaching models, a small museum |
 | `prints` | Real vintage posters and plates on every wall |
 
-## Building an area
+## Changing an area
 
 - `tools/floors/hospital_<area>.py` has `KINDS`, `PROPS`, `LIGHTS` and `VIEWS`. `python3 tools/floors/hospital.py && scripts/generate` puts the floor together. Edit the Python, not the JSON.
 - Kinds of prop are `hospital_<area>_...`, and ids on the floor start with `<area>_`. Scripts are `game/props/hospital/<area>_*.gd` with classes `Hospital<Area>...`. Words are in `data/documents/hospital_<area>.json` and `data/voices/hospital_<area>.json`, sounds are `hospital_<area>_*` from `tools/audio/hospital_<area>.py`, tests are `tests/test_hospital_<area>.gd`.

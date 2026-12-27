@@ -11,6 +11,8 @@ const BODY := 1.05 # From the bar to the middle of the body, for the speed of th
 const PUSH := 0.95
 const FASTEST := 8.6
 
+const HINT := "[Space] at the bottom of the swing  Go higher     [Q]  Let go"
+
 @export var high_only := true
 
 var bars: Array[Vector2] = [] ## Each bar: height, and place along z.
@@ -41,8 +43,7 @@ func _ready() -> void:
 		var rod := cylinder(0.016 if high_only else 0.022, 2.4, Vector3.ZERO, "chrome" if high_only else "#d9b98a r0.45", node)
 		rod.rotation.z = PI / 2.0
 		_bend.append(node)
-	var hint := "[Space] at the bottom of the swing  Go higher     [Q]  Let go"
-	open_desk("Swing on the high bar" if high_only else "Swing on the bars", hint, Vector3(2.0, 0.7, 0.5),
+	open_desk("Swing on the high bar" if high_only else "Swing on the bars", HINT, Vector3(2.0, 0.7, 0.5),
 			Vector3(0, minf(bars[0].x - 0.25, 1.9), bars[0].y + 0.1), Vector3(0, 1.8, 0), Vector3(0, 1.8, -1))
 
 
@@ -115,7 +116,7 @@ func _ride(delta: float) -> void:
 			if absf(_turned) >= TAU:
 				_turned = fmod(_turned, TAU)
 				giants += 1
-				desk.say_hint("Round.  %d" % giants)
+				desk.say_hint("Times round: %d     %s" % [giants, HINT])
 				sound("gym_hall_whoosh", _eye, -8.0, 0.8)
 			if before < 0.0 and angle >= 0.0 or before > 0.0 and angle <= 0.0:
 				if absf(speed) > 1.4 and absf(before) < 1.0:

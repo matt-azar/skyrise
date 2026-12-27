@@ -7,16 +7,21 @@ const TOP := 0.045
 const MAN := 1
 const KING := 2
 const SEARCH := 3
+const DRAWN := 80 # Moves in a row, both sides counted, with only kings moving and nothing taken.
 
 ## 64 squares from the far left: 1 and 2 are the player's, -1 and -2 are not.
 var board: Array = []
 var my_turn := true
 var over := false
+## Where the last blue piece went from and to.
+var last_move: Array[int] = []
+var quiet := 0
 
 var _pieces: Dictionary[int, Node3D] = {}
 var _station: PropStation
 var _cursor: MeshInstance3D
 var _marks: Array[MeshInstance3D] = []
+var _trail: Array[MeshInstance3D] = []
 var _at := Vector2i(2, 5)
 var _picked := -1
 var _must_go_on := false
@@ -29,6 +34,8 @@ func _ready() -> void:
 	_cursor = _mark("#ffd28a g1.6", 0.026)
 	for i: int in 4:
 		_marks.append(_mark("#7ad0c8 g1.2", 0.009))
+	for i: int in 2:
+		_trail.append(_mark("#6f9cff g1.4", 0.016 if i == 0 else 0.0245))
 	_station = station("Play checkers", "", Vector3(0.48, 0.16, 0.48), Vector3(0, 0.08, 0), Vector3(0, 0.56, 0.36), Vector3(0, 0.02, 0.02))
 	_station.field_of_view = 55.0
 	_station.wants_mouse = true
@@ -42,13 +49,15 @@ func _ready() -> void:
 
 
 func capture() -> Variant:
-	return {"board": board.duplicate(), "mine": my_turn, "over": over}
+	return {"board": board.duplicate(), "mine": my_turn, "over": over, "last": last_move.duplicate(), "quiet": quiet}
 
 
 func restore(state: Variant) -> void:
 	board = (state.board as Array).map(func(piece: Variant) -> int: return int(piece))
 	my_turn = bool(state.mine)
 	over = bool(state.over)
+	last_move.assign((state.get("last", []) as Array).map(func(square: Variant) -> int: return int(square)))
+	quiet = int(state.get("quiet", 0))
 	_lay_out()
 
 
@@ -60,6 +69,8 @@ func set_up() -> void:
 		board.append(-MAN if dark and row < 3 else (MAN if dark and row > 4 else 0))
 	my_turn = true
 	over = false
+	last_move.clear()
+	quiet = 0
 	_picked = -1
 	_must_go_on = false
 	_lay_out()
@@ -155,12 +166,21 @@ func their_move() -> void:
 	if best.is_empty():
 		_end("You win.")
 		return
+	_count(best)
 	board = after(board, best)
+	last_move = [best[0], best[-1]]
 	my_turn = true
 	sound("tv_attic_piece", Vector3(0, TOP, 0), -4.0, randf_range(0.9, 1.05))
 	_lay_out()
 	if moves(board, 1).is_empty():
 		_end("You lose.")
+	elif quiet >= DRAWN:
+		_end("The game is a draw.")
+
+
+## Counts moves that bring the end no nearer. A step by a man or a jump starts again.
+func _count(path: Array) -> void:
+	quiet = quiet + 1 if absi(board[path[0]]) == KING and absi(path[1] / 8 - path[0] / 8) == 1 else 0
 
 
 func _end(words_said: String) -> void:
@@ -175,7 +195,9 @@ func move_to(to: int) -> bool:
 	for path: Array in moves(board, 1):
 		if path[0] != _picked or path[1] != to:
 			continue
+		_count([_picked, to])
 		board = after(board, [_picked, to], path.size() == 2)
+		last_move.clear()
 		sound("tv_attic_piece", _place(to), -4.0, randf_range(1.0, 1.15))
 		_must_go_on = path.size() > 2
 		_picked = to if _must_go_on else -1
@@ -314,6 +336,10 @@ func _show() -> void:
 		_marks[i].visible = using and i < targets.size()
 		if i < targets.size():
 			_marks[i].position = _place(targets[i]) + Vector3.UP * 0.003
+	for i: int in _trail.size():
+		_trail[i].visible = using and last_move.size() == 2
+		if last_move.size() == 2:
+			_trail[i].position = _place(last_move[i]) + Vector3.UP * 0.002
 	if using:
 		var turn := "[Space]  Play again" if over else ("[Space]  Pick and place" if my_turn else "[Q]  Look away")
 		_station.say_hint(turn + "     [Esc]  Get up")

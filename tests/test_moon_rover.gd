@@ -110,6 +110,21 @@ func test_moon_rover_goes_round_the_course() -> void:
 	check(absf(course.best - best) < 0.001, "the course forgot the time")
 
 
+func test_moon_rover_course_shows_the_way() -> void:
+	await _rover()
+	var course := _course()
+	var lines := _trail().get_node_or_null(^"CourseLines") as MultiMeshInstance3D
+	check(lines != null and lines.multimesh.visible_instance_count == course.gate_count() * (MoonRoverCourse.PIECES * 2 + MoonRoverCourse.ARROWS), "no lines on the ground")
+	course.begin_at(3)
+	var lamp := course._lamps[0].global_position
+	check(absf(Vector2(lamp.x - course.gate_at(3).x, lamp.z - course.gate_at(3).z).length() - MoonRoverCourse.HALF) < 0.1, "the lamps are not at the next gate")
+	var beyond := Vector3(sin(course.gate_yaw(4)), 0, cos(course.gate_yaw(4))) * 0.2
+	course._on_moved(course.gate_at(4) - beyond, course.gate_at(4) + beyond)
+	equal(course._told, 3, "the gate that was missed")
+	equal(course.next_gate(), course.gate_at(3), "the next gate")
+	course.stop()
+
+
 ## Into rocks, the base, craters and the limit from everywhere, at full speed.
 func test_moon_rover_is_never_stuck() -> void:
 	var rover := await _rover()

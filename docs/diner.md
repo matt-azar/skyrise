@@ -47,22 +47,22 @@ Keep these clear: 1.5 m in front of the elevator and every door, a way of 1.3 m 
 
 **The lot.** The screen is on the north wall, its middle at x -11.3, 8.0 m wide and 6.0 m high (4:3), y 1.35 to 7.35, facing south. Cars park facing it (yaw 180) in two rows of five spaces, at x -17.7, -14.5, -11.3, -8.1 and -4.9: the front row at z -2.7 and the back row at z 6.4. Spaces are numbered 1 to 5 in front, from the west, and 6 to 10 behind. Speaker posts stand between spaces. Lanes run at z -5.6 to -9, z 0.2 to 3.6 and z 9.2 to 11.2, and the west edge. The player's own car, the turquoise convertible, is in space 3. Cars stand in 1, 4, 6, 9 and 10. Space 10 is Ivy's.
 
-**The dining room.** Booths along the windows, x 5.1 to 7.0, z 4.8 to 14.8. Aisle x 7.0 to 8.2. Stools x 8.4. Counter x 8.8 to 9.5, z 4.2 to 13.4. Behind it, a way x 9.6 to 11.1 and the back bar x 11.2 to 12.3. On the back bar, the **grill has z 4.2 to 8.0** in full view of the stools with the order wheel over it, the pass is at z 8.5, and the **soda fountain has z 9.4 to 13.2**. The register is at the north end of the counter by the street door. The way behind the counter is open at both ends. Six booths, `booth:1` to `booth:6` from the north, have their tables' middles at x 5.8 and z 5.615, 7.265, 8.915, 10.565, 12.215 and 13.865. A table is 0.77 high, 0.6 wide and reaches from x 5.12 to 6.47. Its window end is kept clear for a wall box, 0.3 along z and 0.2 along x. Stools `stool:1` to `stool:8` stand from z 5.4 to 12.89, 1.07 apart.
+**The dining room.** Booths along the windows, x 5.1 to 7.0, z 4.8 to 14.8. Aisle x 7.0 to 8.2. Stools x 8.4. Counter x 8.8 to 9.5, z 4.2 to 13.4. Behind it, a way x 9.6 to 11.1 and the back bar x 11.2 to 12.3. On the back bar, the **grill has z 4.2 to 8.0** in full view of the stools, the pass is at z 8.5 with the order wheel over it, and the **soda fountain has z 9.4 to 13.2**. The register is at the north end of the counter by the street door. The way behind the counter is open at both ends. Six booths, `booth:1` to `booth:6` from the north, have their tables' middles at x 5.8 and z 5.615, 7.265, 8.915, 10.565, 12.215 and 13.865. A table is 0.77 high, 0.6 wide and reaches from x 5.12 to 6.47. Its window end is kept clear for a wall box, 0.3 along z and 0.2 along x. Stools `stool:1` to `stool:8` stand from z 5.4 to 12.89, 1.07 apart.
 
 ## Areas
 
-Each area owns `tools/floors/diner_<area>.py` (its props, lights and views), `data/props/diner_<area>.json`, scripts `game/props/diner/<area>_*.gd` with classes `Diner<Area>...`, `data/documents/diner_<area>.json`, `data/voices/diner_<area>.json`, `tools/audio/diner_<area>.py` with sounds named `diner_<area>_...`, and `tests/test_diner_<area>.gd`. Kinds of prop start with `diner_<area>_`, and ids on the floor with `<area>_`.
+Each area has `tools/floors/diner_<area>.py` (its props, lights and views), which writes `data/props/diner_<area>.json`, scripts `game/props/diner/<area>_*.gd` with classes `Diner<Area>...`, `tools/audio/diner_<area>.py` with sounds named `diner_<area>_...`, and `tests/test_diner_<area>.gd`. `shell` has only the first two. Areas with papers or voices keep the words in `data/documents/diner_<area>.json` and `data/voices/diner_<area>.json`. Kinds of prop start with `diner_<area>_`, and ids on the floor with `<area>_`.
 
 | Area | What it holds | Where |
 |---|---|---|
 | `shell` | Rooms, walls, sky, roofs, first lights | `diner.py`, `diner_shell.py` |
-| `show` | The screen and its light, the films, the projection booth, speaker posts, sound | North wall, posts, booth |
+| `show` | The screen and its light, the films, two projectors to run by hand, glass slides, speaker posts, sound | North wall, posts, booth |
 | `cars` | New 1950s car models, the convertible that drives, everything usable in a car | The lot |
-| `hop` | Roller skates, order posts and horns, trays, serving cars and tables, tips, the canopy in the forecourt, the snack bar | Forecourt, lot, snack bar |
-| `grill` | Griddle, fryer, toaster, order wheel, pass, the back kitchen, dishwashing, the cold room | Back bar z 4.2 to 8, kitchen, walk-in |
-| `counter` | Counter, stools, booths, soda fountain, shakes, coffee, pies, register | The rest of the dining room |
-| `juke` | Jukebox, records, wall boxes, dance floor | `juke_room`, booth tables |
-| `signs` | The neon tower and roof sign, menu boards, real vintage posters, fences, trim, clocks, restroom | Everywhere |
+| `hop` | Roller skates, a delivery bicycle, order posts, trays, serving cars, tips, the canopy and mechanical horse in the forecourt, the snack bar | Forecourt, lot, snack bar |
+| `grill` | Griddle, fryer, toaster, order wheel, pass, the cook's test of ten tasks, the back kitchen, dishwashing, the cold room | Back bar z 4.2 to 8, kitchen, walk-in |
+| `counter` | Counter, stools, booths and who orders there, soda fountain, shakes, coffee, pies, doughnuts, register | The rest of the dining room |
+| `juke` | Jukebox, wall boxes, records to try on a portable player, a dance floor that teaches six dances, a bandstand with drums, bass, guitar and microphone | `juke_room`, booth tables |
+| `signs` | The neon tower and roof sign, menu boards, real vintage posters, fences and the loose board with the real city behind it, trim, clocks, restroom | Everywhere |
 | `yard` | Playground, satellite watch, short-wave radio, office, store room, telephone, story papers, night sounds | Yard, alley, office, store room |
 
 ## What the areas share
@@ -82,7 +82,8 @@ Each area owns `tools/floors/diner_<area>.py` (its props, lights and views), `da
 | `song` | juke | `id`, `title`, or empty when it ends |
 | `skates` | hop | `on` |
 | `satellite` | yard | `up`: it is crossing now |
-| `neon` | signs | `on` |
+| `neon` | signs | `on`, and `tower`, `roof` and `eaves` for each switch |
+| `cook_test` | grill | `task`, and `done`, how many of the ten |
 | `dark` | yard | `on`: for about a minute every sign and lamp that a script lights goes out, and the stars come out |
 
 - `DinerShow.of(node)` (`show`) is the screen: `is_playing()`, `film`, `light()` from 0 to 1. `DinerCar` (`cars`) is any car on the lot, in the group `diner_cars`, with `space` (1 to 10) and `window()`, a `Marker3D` at the driver's window where a tray or a speaker hangs.

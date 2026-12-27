@@ -65,6 +65,7 @@ var _ducked := false
 var _cloak_at := Vector2.ZERO
 var _said: Dictionary[String, bool] = {}
 var _veil: Veil
+var _told := "" # The hint now shown.
 
 
 func _ready() -> void:
@@ -133,6 +134,7 @@ func _begin() -> void:
 	_wave_in = 9.0
 	_hit = true
 	_said.clear()
+	_told = ""
 	seat.field_of_view = 0.0
 	seat.view.position = Vector3(0, 1.72, 0.15) - seat.position
 	seat.view.basis = Basis.looking_at(Vector3(1.6, -0.8, -4.0))
@@ -301,6 +303,7 @@ func _dive() -> void:
 	speed = _ahead() * 1.5
 	_wake(Vector2.ZERO, 1.5)
 	seat.say_hint(COMMON + "[Space]  Duck under a wave      [Esc]  Give it up")
+	_told = seat.hint
 	if is_instance_valid(_veil):
 		_veil.lift()
 	Sounds.play(seat.view, "rome_tiber_gasp", Vector3.ZERO, -2.0)
@@ -338,6 +341,7 @@ func _swim(delta: float) -> void:
 	_bob = lerpf(_bob, here, 1.0 - exp(-7.0 * delta))
 	_wet = move_toward(_wet, 0.0, delta * 0.45)
 	_tell_story()
+	_guide()
 
 
 func _run_waves(delta: float) -> void:
@@ -382,7 +386,6 @@ func _tell_story() -> void:
 				_voice.quiet()
 				_say("help")
 				_flash()
-				seat.say_hint(COMMON + "Caesar is behind you, to the " + ("right" if side > 0.0 else "left"))
 		SEEKING:
 			_cloak_at += Vector2(0.15, 0.0) * get_process_delta_time()
 			if _phase_time > 9.0 and not _voice.is_speaking() and not _said.has("again"):
@@ -397,10 +400,38 @@ func _tell_story() -> void:
 				_say("aeneas")
 				_wake(_cloak_at, 1.3)
 				Sounds.play(seat.view, "rome_tiber_plunge", Vector3.ZERO, -8.0, 1.4)
-				seat.say_hint(COMMON + "Bring him in to the fire")
 		HOME:
 			if left_to_go() < REACHED:
 				_land()
+
+
+## Says what matters now: a great wave, or which way to swim.
+func _guide() -> void:
+	var text := COMMON
+	if not _hit and _wave_past > -20.0:
+		text = "A great wave is coming. Hold [Space] as it reaches you."
+	elif phase == SEEKING:
+		text += "Caesar is %s." % _bearing(_cloak_at)
+	elif phase == HOME:
+		text += "Bring him to the fire."
+	elif phase == OUT and _phase_time > 6.0:
+		text += "Swim to the fire."
+	else:
+		return
+	if text != _told:
+		_told = text
+		seat.say_hint(text)
+
+
+## Where a place lies from the way the swimmer faces.
+func _bearing(place: Vector2) -> String:
+	var way := place - at
+	var off := wrapf(atan2(-way.x, -way.y) - heading, -PI, PI)
+	if absf(off) < 0.5:
+		return "ahead"
+	if absf(off) > 2.4:
+		return "behind you"
+	return "to the left" if off > 0.0 else "to the right"
 
 
 func _flash() -> void:

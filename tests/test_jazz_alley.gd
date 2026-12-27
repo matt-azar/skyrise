@@ -140,6 +140,8 @@ func test_jazz_alley_pennies() -> void:
 	for penny: LullAlleyPennies.Penny in wall.pennies:
 		check(penny.at.z > 0.0 and penny.at.y > 0.0, "a penny went through the wall")
 	check(wall.best < 60.0, "the best throw is near the wall")
+	var hint := (find(wall, "Pitch pennies") as PropStation).hint
+	check(hint.contains("Penny 5 of 5") and hint.contains(LullAlleyPennies.inches(wall.best)), "the distances aren't shown: " + hint)
 	game.player.station.leave()
 	var kept := float(JSON.parse_string(JSON.stringify(wall.capture())))
 	wall.restore(-1.0)

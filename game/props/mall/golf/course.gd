@@ -17,7 +17,7 @@ const GROUP := &"mall_golf"
 const INSIDE := Rect2(-19.55, -14.7, 9.1, 29.3) # Where the camera may go.
 const FULL := 1.15 # Seconds of holding for the hardest putt.
 const MOST := 10 # Strokes that fit in a box on the card.
-const HINT := "[Mouse] or [A] [D]  Aim     [W] [S]  Tilt     hold [Space] or click, then let go  Putt     [Esc]  Step away"
+const HINT := "[Mouse] or [A] [D]  Aim   [W] [S]  Tilt   Hold [Space]  Putt   [Esc]  Step away"
 const BALLS: Array[Array] = [["Green", "#8dff4a"], ["Pink", "#ff4fa8"], ["Blue", "#35f0e4"], ["Orange", "#ff9a2e"], ["White", "#f4f6ff"]]
 ## The best rounds. Nobody remembers the first one being put up.
 const CREWS: Array[Array] = [["IVY", 8], ["GLENN W.", 19], ["COMET", 21], ["R. AND R.", 22], ["PETE", 26], ["MARIE", 25], ["KEV", 31]]
@@ -142,19 +142,30 @@ func play_hole(number: int, player: Player) -> void:
 	var lane := lanes[hole]
 	if doing != Doing.ROLLING:
 		doing = Doing.AIMING
-		var way := Vector2(lane.data.aim[0], lane.data.aim[1])
-		if lane.at.distance_to(lane.tee) > 0.3:
-			way = lane.cup - lane.at
-		aim = way.angle()
+		_aim_ball(lane)
 	_mouse = false
 	power = 0.0
 	_show_ball()
 	_place_eye(true)
 	playing.position = _spot(lane.at) + Vector3.UP * 0.2
 	playing.use(player)
+	_say_stroke()
 	_name_handles()
 	if strokes == 0:
 		Captions.say(self, "%d. %s. Par %d. %s" % [hole + 1, lane.data.name, int(lane.data.par), lane.data.tip])
+
+
+## The keys, and the stroke that comes next.
+func _say_stroke() -> void:
+	playing.say_hint("Stroke %d, par %d   %s" % [strokes + 1, int(lanes[hole].data.par), HINT])
+
+
+## Points from the ball at the cup, or along the lane from the tee.
+func _aim_ball(lane: RefCounted) -> void:
+	var way := Vector2(lane.data.aim[0], lane.data.aim[1])
+	if lane.at.distance_to(lane.tee) > 0.3:
+		way = lane.cup - lane.at
+	aim = way.angle()
 
 
 ## Hits the ball. `way` is an angle on the plan, `hard` from 0 to 1.
@@ -275,7 +286,9 @@ func _roll(delta: float) -> void:
 			else:
 				doing = Doing.AIMING if playing.in_use() else Doing.NOTHING
 				if lane.at.distance_to(lane.tee) > 0.3:
-					aim = (lane.cup - lane.at).angle()
+					_aim_ball(lane)
+				if playing.in_use():
+					_say_stroke()
 		Lane.Now.WET:
 			_rolling.stop()
 			sound("mall_golf_splash", at, -4.0)
@@ -283,7 +296,9 @@ func _roll(delta: float) -> void:
 			Captions.say(self, "In the water. One extra stroke.")
 			lane.place(lane.last_putt())
 			doing = Doing.AIMING if playing.in_use() else Doing.NOTHING
-			aim = Vector2(lane.data.aim[0], lane.data.aim[1]).angle()
+			_aim_ball(lane)
+			if playing.in_use():
+				_say_stroke()
 		Lane.Now.SUNK:
 			_rolling.stop()
 			_swirl.stop()

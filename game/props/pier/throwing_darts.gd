@@ -218,6 +218,8 @@ func _hit(at: Vector3) -> void:
 		sound("pier_throwing_stick", at)
 	if darts_left == 0 or not post.in_use():
 		_end_round()
+	else:
+		_say_points(points)
 
 
 func _pop(balloon: int) -> void:
@@ -240,6 +242,7 @@ func _end_round() -> void:
 			sound("pier_bell", Vector3(0, 2.4, -0.5), -6.0)
 		var tickets := maxi(TICKETS[popped], mini(points, 12))
 		finish(points, mini(tickets + 3, 15) if popped == DARTS else tickets)
+		_say_points(points)
 	_ending = 0.0
 	set_process(true)
 

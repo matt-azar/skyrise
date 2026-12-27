@@ -230,6 +230,7 @@ func test_rome_camp_drill() -> void:
 	var station := await _at_station(drill, Vector3(0, 0, 4.4), "the drill")
 	await wait_until(func() -> bool: return drill.running, 8.0, "the line to stand")
 	var given := 0
+	var told: Array[String] = []
 	while drill.running and given < 40:
 		await wait_until(func() -> bool: return drill.order >= 0 or not drill.running, 4.0, "an order")
 		if not drill.running:
@@ -237,7 +238,10 @@ func test_rome_camp_drill() -> void:
 		given += 1
 		var right := drill.order
 		await press(RomeCampDrill.KEYS[right if given != 3 else (right + 1) % 4]) # One mistake.
+		told.append(station.hint)
 	equal(drill.best, RomeCampDrill.ORDERS - 1, "orders kept")
+	check(told.any(func(text: String) -> bool: return text.contains("Wrong way")), "the mistake is not named")
+	check("2 of 2 orders kept" in told, "the count is not shown while drilling")
 	equal(drill._men.filter(func(man: RomeCampMan) -> bool: return man.fallen).size(), 1, "crests down")
 	await wait_until(func() -> bool: return rome().has_played("4.2"), 5.0, "the scene")
 	_same_after_saving(drill)

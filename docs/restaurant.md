@@ -52,16 +52,16 @@ Seven courses, in any order, each made by hand somewhere on the floor. A finishe
 
 | Room | Built by | What there is to do |
 |---|---|---|
-| Dining room | `dining` | Lay a table to Anselme's ruler, fold napkins, ring for service, eat the seven courses |
+| Dining room | `dining` | Lay a table to Anselme's ruler, fold napkins, order a course at the lectern, ring for service, eat the seven courses |
 | on wheels there | `carts` | Duck press, crêpes Suzette in flames, cheese trolley, dessert trolley |
-| Bar | `bar` | The absinthe ritual, a zinc counter, a machine that plays the violin |
-| Foyer, cloakroom, washroom | `foyer` | The reservation book, seating plan, telephone, coats and tickets, perfume |
-| Kitchen and passage | `kitchen` | The great range, consommé, sole, order tickets, the pass, washing up, silver polishing |
-| Pastry kitchen | `pastry` | Soufflé, pulled sugar, a tower of cream puffs, tempering chocolate |
-| Cold larder | `larder` | Oysters, ice carving, the ice cream churn, the lobster tank |
-| Private salon and winter garden | `salon` | The table for thirteen and its fourteenth guest, the scratched mirror, coffee under palms |
-| Cellar and office | `cellar` | Opening champagne with a saber, blind tasting, decanting by candle, writing and printing the menu, the *Guide* |
-| Everywhere | `prints` | Real posters of the 1890s and 1900s |
+| Bar | `bar` | The absinthe ritual, bottles and beer at a zinc counter, dominoes against an empty chair, a machine that plays three violins |
+| Foyer, cloakroom, washroom | `foyer` | The reservation book, seating plan, telephone, coats and tickets, hats to try on, a shoe-shine, perfume |
+| Kitchen and passage | `kitchen` | The great range, consommé, sole, order tickets, the pass, sauces, chopping, washing up, silver polishing |
+| Pastry kitchen | `pastry` | Soufflé, pulled sugar, a tower of cream puffs, tempering chocolate, a cake to write on, dough to roll |
+| Cold larder | `larder` | Oysters, ice carving, the sorbet churn, the lobster tank, a ham slicer, Gaspard's knots and cylinders |
+| Private salon and winter garden | `salon` | The table for thirteen and its fourteenth guest, the scratched mirror, musical glasses, a clockwork nightingale, coffee under palms |
+| Cellar and office | `cellar` | Opening champagne with a saber, blind tasting, decanting by candle, writing and printing the menu, the *Guide*, the locked bottle kept for M. Personne |
+| Everywhere | `prints` | Real posters of the 1890s and 1900s, and a folder of more |
 
 ## Sharing
 
@@ -70,11 +70,13 @@ Seven courses, in any order, each made by hand somewhere on the floor. A finishe
 
 | News | From | Means |
 |---|---|---|
-| `bell` {"at"} | any service bell | Somebody rang. The kitchen, dining room or cloakroom may answer |
-| `ticket` {"course"} | dining, foyer | An order for the kitchen's rail |
+| `bell` {"at"} | any service bell | Somebody rang. The bell for that room swings in the kitchen |
+| `ticket` {"course"}, and from the foyer {"table", "for"} | dining, foyer | An order for the kitchen's rail |
 | `menu` {"title", "motto"} | cellar (office) | The menu was printed again. It is also in `memory.menu`, and every menu card shows it |
 | `wine` {"id", "name"} | cellar | A bottle was decanted. It is also in `memory.wine` |
 | `star` {} | Personne | All seven courses have been served. `has_star()` stays true |
+
+`bar_tab`, `coats`, `plate_back`, `reservation` and `seated` are heard only in the room that sends them.
 
 - `served(course, quality)` is emitted each time a course has been eaten.
 - `RestPlace.add_to(prop, "Place", at)` puts a place for a plate on a table top.
@@ -84,4 +86,4 @@ Seven courses, in any order, each made by hand somewhere on the floor. A finishe
 
 ## Building it
 
-`tools/floors/restaurant/build.py` puts the floor together from one file for each area, and runs `scripts/generate`. Edit those, not the JSON. Scripts are in `game/props/restaurant/<area>/`, words in `data/documents/restaurant_<area>.json` and `data/voices/restaurant_<area>.json`, sounds in `tools/audio/restaurant_<area>.py`, tests in `tests/test_restaurant_<area>.gd`.
+`tools/floors/restaurant/build.py` puts the floor together from one file for each area, and runs `scripts/generate`. Edit those, not the JSON. Scripts are in `game/props/restaurant/<area>/`, words in `data/documents/restaurant_<area>.json` and `data/voices/restaurant_<area>.json`, sounds in `tools/audio/restaurant_<area>.py`, tests in `tests/test_restaurant_<area>.gd`, based on `RestaurantSuite`.

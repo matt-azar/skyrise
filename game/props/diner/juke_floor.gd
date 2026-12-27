@@ -39,7 +39,7 @@ func _ready() -> void:
 	_make_prints()
 	_make_partner()
 	_said = _lettering(0.16, Vector3(0, 0.0085, 0.78), "script")
-	_name = _lettering(0.085, Vector3(0, 0.0085, 1.0), "sign")
+	_name = _lettering(0.075, Vector3(0, 0.0085, 0.62), "sign")
 	_station = station("Dance", HINT, Vector3(1.5, 0.3, 1.5), Vector3(0, 0.1, 0), Vector3(0, 1.78, 1.12), Vector3(0, 0, -0.33))
 	_station.field_of_view = 66.0
 	_station.pressed.connect(_on_pressed)
@@ -125,6 +125,8 @@ func step(to: int) -> void:
 	if good < 0.0:
 		if steps == null or not steps.has_steps():
 			_partner_steps(to) # Following you, for a change
+		elif not steps.fault.is_empty():
+			_say(steps.fault)
 		return
 	if steps.streak > 0 and steps.streak % 8 == 0:
 		_say(["On the beat", "Good", "Smooth", "Very good", "Perfect"][(steps.streak / 8 - 1) % 5])
@@ -139,7 +141,8 @@ func _process(delta: float) -> void:
 		_sum_up()
 		steps = DinerJukeSteps.new(_box.current, DinerJukeRecords.beat_at(_box.current, seconds))
 		_led = -1.0
-		_name.text = steps.dance_name()
+		var danced := float(best.get(String(DinerJukeRecords.side(steps.side).id), 0.0))
+		_name.text = steps.dance_name() + ("     Best %d%%" % roundi(danced * 100.0) if danced > 0.0 and steps.has_steps() else "")
 		_say("" if steps.has_steps() else "No set steps for this record.")
 	var near: Array[float] = [INF, INF, INF, INF, INF]
 	if steps != null:
@@ -168,7 +171,7 @@ func _sum_up() -> void:
 	var better := steps.share() > float(best.get(id, 0.0))
 	best[id] = maxf(steps.share(), float(best.get(id, 0.0)))
 	fact("diner_danced:" + id)
-	Captions.say(self, DinerJukeSteps.praise(steps.share()) + ("  Your best yet." if better and best.size() > 1 else ""), 4.0)
+	Captions.say(self, DinerJukeSteps.praise(steps.share()) + "  %d of %d steps." % [steps.hits, steps.hits + steps.missed] + ("  Your best yet." if better and best.size() > 1 else ""), 4.0)
 
 
 func _say(text: String) -> void:

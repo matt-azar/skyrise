@@ -3,6 +3,7 @@ extends GymHallRig
 ## pressed as it reaches that side. In time, it swings round; out of time, off.
 
 const TOP := 1.15
+const HINT := "Swing in time:  [A]  far left     [D]  far right     [Q]  Get off"
 
 var circles := 0
 var misses := 0
@@ -15,7 +16,7 @@ var _off := -1.0
 
 
 func _ready() -> void:
-	open_desk("Get on the horse", "Swing in time:  [A]  far left     [D]  far right     [Q]  Get off", Vector3(1.5, 0.7, 0.45),
+	open_desk("Get on the horse", HINT, Vector3(1.5, 0.7, 0.45),
 			Vector3(0, TOP - 0.2, 0.05), Vector3(0, 1.95, 0.35), Vector3(0, 1.1, -1.4))
 
 
@@ -55,7 +56,7 @@ func _swing(to: float) -> void:
 		_pace = minf(_pace + 0.025, 1.75)
 		sound("gym_hall_grab", Vector3(to * 0.2, TOP + 0.1, 0), -10.0, 1.0 + 0.1 * to)
 		if circles % 2 == 0:
-			desk.say_hint("%d" % (circles / 2))
+			desk.say_hint("Times round: %d     %s" % [circles / 2, HINT])
 	else:
 		_miss()
 

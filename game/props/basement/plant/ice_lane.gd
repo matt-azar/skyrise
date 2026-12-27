@@ -25,7 +25,7 @@ const FREEZES := 28.0 # Seconds.
 const SLOWS := 0.5 # Meters a second, each second.
 const SOFTEST := 1.4
 const HARDEST := 6.4
-const DRAWS := 1.7 # Seconds to pull the pole all the way back.
+const DRAWS := 2.9 # Seconds to pull the pole all the way back.
 const WIDEST := 0.12 # Radians to either side.
 const MELTS := 14.0
 const LASTS := 150.0
@@ -50,6 +50,7 @@ var _water: Array[StandardMaterial3D] = []
 var _hook: Node3D
 var _chain: MeshInstance3D
 var _pole: Node3D
+var _rider: MeshInstance3D # On the brass strip, where the last shove was let go.
 var _slide: AudioStreamPlayer3D
 var _motor: AudioStreamPlayer3D
 var _pipe: StandardMaterial3D
@@ -231,6 +232,8 @@ func _build_pole() -> void:
 	made.tube([Vector3(-0.44, 0.17, -0.12), Vector3(-0.56, 0.18, 0), Vector3(-0.44, 0.17, 0.12)], 0.011, PlantKit.STEEL)
 	made.cylinder(0.026, 0.12, Vector3(-0.58, 0.19, 0), PlantKit.BRASS, Vector3(0, 0, 105), 12)
 	part(made.build(), Vector3.ZERO, _pole)
+	_rider = box(Vector3(0.018, 0.014, 0.1), Vector3.ZERO, "#b8442c r0.5")
+	_rider.hide()
 	_stow_pole()
 
 
@@ -359,6 +362,8 @@ func shove(strength: float) -> void:
 	var block := _ready_block
 	_ready_block = null
 	_shoving = true
+	_rider.position = Vector3(-0.43 - 0.6 * strength, 0.01, -0.3)
+	_rider.show()
 	var push := create_tween()
 	push.tween_property(self, "drawn", -0.12, 0.09)
 	await push.finished
@@ -391,12 +396,24 @@ func set_points() -> int:
 	return sum
 
 
+## Says where the last block lies if it missed the target, so the next can do better.
+func _miss() -> String:
+	var block := _set.back() as Block if not _set.is_empty() and is_instance_valid(_set.back()) else null
+	if block == null or points(block) > 0:
+		return ""
+	var along := block.position.x - TARGET
+	var side := block.position.z
+	var feet := maxi(roundi(maxf(absf(along), absf(side)) * 3.281), 1)
+	var where := ("short of" if along < 0.0 else "past") if absf(along) >= absf(side) else ("to the left of" if side < 0.0 else "to the right of")
+	return "The block stopped %d feet %s the middle. " % [feet, where]
+
+
 func _count_up(quietly := false) -> void:
 	var sum := set_points()
-	var line := "%d of %d blocks. %d points so far." % [_set.size(), CANS, sum]
+	var line := _miss() + "%d of %d blocks. %d points so far." % [_set.size(), CANS, sum]
 	if _set.size() >= CANS:
 		last = sum
-		line = "%d points for four blocks." % sum
+		line = _miss() + "%d points for four blocks." % sum
 		if sum > best:
 			best = sum
 			line += " That is the best set yet."

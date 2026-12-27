@@ -10,6 +10,7 @@ const LOOSE: Array[Array] = [[0.014, 9, Vector2(-0.053, -0.05)], [0.02, 13, Vect
 const RIGHT := 1
 const EVEN := 0.045
 const NEEDED := 4
+const NEARLY := 0.22
 
 var phase := 0 ## 0 the wheel, 1 the regulator
 var carried := -1
@@ -173,8 +174,10 @@ func _judge(off: float) -> void:
 		_finish()
 	elif even > 0:
 		said.emit("The beat is even. Hold it there.")
+	elif off < NEARLY:
+		said.emit("The beat is nearly even. Move a little.")
 	else:
-		said.emit("Move left or right to even the beat.")
+		said.emit("The beat is uneven. Move left or right.")
 
 
 func _fit() -> void:

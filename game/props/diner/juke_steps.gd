@@ -6,6 +6,7 @@ enum To { LEFT, RIGHT, FORWARD, BACK, CLAP }
 
 const NEAR := 0.17 # Seconds off the beat that still count.
 const SHARP := 0.075
+const NEAR_MISS := 0.4 # Off the beat by no more than this, a step is called early or late.
 const AHEAD := 9.0 # Beats to know in advance.
 const LESSON := 2 # Rounds of a dance before the hard steps join in.
 ## L, R, F and B are steps, C is a clap or a slap, and lower case joins in after a while. The number before each
@@ -25,12 +26,14 @@ var hits := 0
 var sharp := 0
 var missed := 0
 var streak := 0
+var fault := "" ## Why the last step didn't count, or "" if it wasn't near one.
 
 var _pattern: Array[Dictionary] = []
 var _loop := 8.0
 var _round := 0
 var _next := 0.0
 var _last := 0.0
+var _went_by: Dictionary = {} # The last step that was missed.
 
 
 func _init(new_side: int, from_beat: float) -> void:
@@ -72,6 +75,7 @@ func follow(seconds: float) -> int:
 			gone += 1
 			missed += 1
 			streak = 0
+			_went_by = steps[0]
 		steps.pop_front()
 	return gone
 
@@ -83,6 +87,11 @@ func step(to: int, seconds: float) -> float:
 		if due.to == to and not due.done and absf(float(due.at) - seconds) <= NEAR and (best.is_empty() or absf(float(due.at) - seconds) < absf(float(best.at) - seconds)):
 			best = due
 	if best.is_empty():
+		fault = ""
+		if not _went_by.is_empty() and _went_by.to == to and seconds - float(_went_by.at) < NEAR_MISS:
+			fault = "Too late"
+		elif steps.any(func(due: Dictionary) -> bool: return due.to == to and not due.done and float(due.at) > seconds and float(due.at) - seconds < NEAR_MISS):
+			fault = "Too early"
 		return -1.0
 	best.done = true
 	hits += 1

@@ -141,10 +141,19 @@ func _count(shoe: Hands.Dropped) -> void:
 	points.append(made)
 	sound("bowling_chalk", PEGS, -14.0)
 	fact("subway_horseshoe_%d" % made)
-	Captions.say(self, ["No points.", "Close to the stake. One point.", "It leans on the stake. Two points.", "A ringer. Three points."][made] as String)
+	Captions.say(self, ["No points. " + _miss(to_local(shoe.global_position)), "Close to the stake. One point.", "It leans on the stake. Two points.", "A ringer. Three points."][made] as String)
 	if points.size() == 4:
 		best = maxi(best, _sum())
 	_show()
+
+
+## Where a shoe lies, as seen from the line.
+static func _miss(at: Vector3) -> String:
+	var feet := maxi(roundi(maxf(absf(at.x), absf(at.z)) * 3.281), 1)
+	var far := "1 foot" if feet == 1 else "%d feet" % feet
+	if absf(at.z) >= absf(at.x):
+		return "The shoe is %s %s the stake." % [far, "short of" if at.z > 0.0 else "past"]
+	return "The shoe is %s to the %s of the stake." % [far, "right" if at.x > 0.0 else "left"]
 
 
 func _sum() -> int:

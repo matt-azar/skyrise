@@ -234,6 +234,7 @@ func _paint() -> void:
 		draw_rect(Rect2(spark.x, spark.y, 2, 2), Color("ffd27a"))
 	text(str(score), Vector2(8, 6), CREAM, 2.0)
 	text("STORY %d" % height(), Vector2(size.x - 8, 6), CREAM, 1.0, 1.0)
+	text("BEST %d" % maxi(table()[0][1], score), Vector2(8, size.y - 12), CREAM)
 	for i: int in loads:
 		draw_rect(Rect2(size.x - 20 - i * 15, 18, 12, 4), RED)
 	if _cheer > 0.0:

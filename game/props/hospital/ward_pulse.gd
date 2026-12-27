@@ -145,6 +145,6 @@ func count() -> void:
 
 func _finish() -> void:
 	_over = true
-	last = "Your pulse is 74, and regular." if counted >= BEATS / 2 else "You lost count."
+	last = "You counted %d of %d beats. " % [counted, BEATS] + ("Your pulse is 74, and regular." if counted >= BEATS / 2 else "Count again to be sure.")
 	Captions.say(self, last, 5.0)
 	_station.say_hint("[Space]  Count again      [Esc]  Stop")

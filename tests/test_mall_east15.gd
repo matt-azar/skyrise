@@ -72,6 +72,7 @@ func test_the_claw_gives_prizes() -> void:
 	await get_tree().create_timer(0.3).timeout
 	Input.action_release(&"right")
 	check((claw.get(&"_at") as Vector2).x > before.x, "the claw does not steer")
+	check((claw.get(&"_beam_down") as Node3D).visible, "no light under the claw")
 	for attempt: int in 12:
 		var toy: Vector3 = claw.get(&"_prizes")[0][1]
 		claw.set(&"_at", Vector2(toy.x, toy.z))
@@ -82,6 +83,9 @@ func test_the_claw_gives_prizes() -> void:
 			break
 	check(int(claw.get(&"won")) > 0, "twelve perfect drops won nothing")
 	station.leave()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	check(not (claw.get(&"_beam_down") as Node3D).visible, "the light stays on")
 	_handle(claw, "Take your prize").use(game.player)
 	_carries_kind("plush:")
 	Engine.time_scale = 1.0

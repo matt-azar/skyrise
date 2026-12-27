@@ -96,7 +96,6 @@ func _ready() -> void:
 	open_work("Make a soufflé", Vector3(1.2, 0.4, 0.3), Vector3(0, 1.1, 0.22), Vector3(0, 1.56, 0.78), Vector3(0, 0.93, 0.03))
 	Blocks.light_from_probes(self)
 	_show()
-	restore({"step": 0, "foam": 0.95}) # SAMPLE
 
 
 func _make_whisk() -> Node3D:

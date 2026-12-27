@@ -40,8 +40,11 @@ A Beaux-Arts reading room at blue hour. **Cream limestone, honey oak, verdigris 
 | `borrowed`, `returned` | desk | `{"id"}` |
 | `slip` | desk | `{"id"}`, a call slip was sent down. `stacks` sends the book up |
 | `sent` | stacks | `{"id"}`, the book is in the lift at the desk |
+| `bindery` | bindery | `{"stage"}`, the book in hand moved on |
 | `bound` | bindery | `{"id"}`, the player's own book was finished |
-| `passage` | walls | `{"open": bool}` |
+| `maps_drawn` | maps | the player finished a map |
+| `passage` | walls | `{"open": bool, "door"}`, a hidden door moved |
+| `bell` | walls | `{"room"}`, a bell push was pressed |
 
 ## Books
 
@@ -49,12 +52,12 @@ A Beaux-Arts reading room at blue hour. **Cream limestone, honey oak, verdigris 
 
 ```json
 {"id": "time_machine", "title": "The Time Machine", "author": "Wells, H. G.", "year": 1895,
- "mark": "C 14", "case": "gallery_west", "kind": "words", "cloth": "#34453f", "size": [0.13, 0.2, 0.03],
- "subjects": ["Time travel", "London"], "note": "One plain line about the book.", "source": "https://www.gutenberg.org/ebooks/35"}
+ "mark": "C 53", "case": "hall_gallery_east", "kind": "words", "cloth": "#34453f", "size": [0.12, 0.185, 0.016],
+ "subjects": ["Time travel", "The future", "Machines", "London"], "note": "The author's first novel.", "source": "https://www.gutenberg.org/ebooks/35", "words": 32740}
 ```
 
 - `kind` `words` is text in `data/grand_library/books/<id>.json.gz`, in the form of `data/moby_dick/book.json` (`_emphasis_`, `\n` for lines of verse, `*` for footnotes) plus `"front"`, the title page's lines. A paragraph that starts with `![name.webp](caption)` is a picture from `art/grand_library/plates/<id>/`. `kind` `plates` is a book of pictures: `"plates": [{"file", "caption"}]`, one to a page.
-- `mark` is the class letter and number on the spine, the catalog card and the shelf. `case` is the id on the floor of the `LibCase` it lives in. The case finds its own books and puts them at its shelves in the order of their marks.
+- `mark` is the class letter and number on the spine, the catalog card and the shelf. `case` is the `case_id` of the `LibCase` it lives in. `words` is counted by `tools/library/books.py`. The case finds its own books and puts them at its shelves in the order of their marks.
 
 | Class | Where | What | Cases |
 |---|---|---|---|
@@ -66,8 +69,9 @@ A Beaux-Arts reading room at blue hour. **Cream limestone, honey oak, verdigris 
 | F | Children's room | Children's books | `children_case_1`, `children_case_2` |
 | G | Map room | Atlases and the city | `maps_case_1` |
 | H | Rare books | Plate books and curiosities | `rare_case_1`, `rare_case_2` |
+| Z | Bindery | Books the player bound, kept in `Lanthorn.memory.own_books` | `bindery_case_1` |
 
-`LibVolume.make("time_machine")` makes a book to hold, open or lay down. In the hand, F opens it anywhere. `LibReader` is the open book before the eyes, and every book keeps its own ribbon in `Lanthorn.memory`.
+`LibVolume.make("time_machine", self)` makes a book to hold, open or lay down. In the hand, F opens it anywhere. `LibReader` is the open book before the eyes, and every book keeps its own ribbon in `Lanthorn.memory`.
 
 ## Plan
 
@@ -89,17 +93,17 @@ Each has one owner file, `tools/floors/lib_<area>.py`.
 |---|---|---|
 | `core` | shared | Shell, materials, `Lanthorn`, `LibBooks`, `LibCase` and its ladder, `LibVolume`, `LibReader` |
 | `books` | data | The texts and plates, and the catalog |
-| `hall` | `hall`, `gallery` | The Reading Room: oak tables with lapis lamps and numbered chairs, wall cases with rolling ladders on both storeys, coffers and a painted sky from a real ceiling painting, chandeliers, a great clock, two fireplaces to light, newspapers on sticks from real days, a dictionary on its stand to look words up in, the night reader at seat 29, shh, an echo to try from the gallery |
+| `hall` | `hall`, `gallery` | The Reading Room: oak tables with lapis lamps and numbered chairs, wall cases with rolling ladders on both storeys, coffers and a painted sky from a real ceiling painting, chandeliers, a great clock, two fireplaces to light, newspapers on sticks from real days, a dictionary on its stand to look words up in, the night reader at seat 29, an echo to try from the gallery |
 | `desk` | the middle of the hall, x -7..7, z 1.3..11 | The circulation desk: be issued a ticket, borrow and return with a date stamp, sort returns, the book lift, the register with the one overdue loan, lost property. The card catalog in the core's south wall: drawers of real cards for every real book by author, title and subject, call slips |
 | `stacks` | `stacks_low`, `stacks_high`, the iron stair | Iron stacks on glass floors: narrow aisles of books, lights on clockwork timers with pull cords, sliding presses moved by a hand wheel, a book lift to load, a cart of books to put back by their marks, one aisle that is longer than the room |
-| `children` | `children` | Mrs. Adeyemi's room: picture books by Potter, Crane, Caldecott and Greenaway, a story rug where a voice reads aloud, a giant pop-up book whose pages stand up around the player, a reading boat, a dollhouse of the library with its own tiny library, rubber stamps |
-| `bindery` | `bindery` | Main workshop: set type by hand and print a page or a bookplate on an iron press, fold, sew, press and gild. **Write and bind a book of your own**, which gets a mark, a card in the catalog and a place on a shelf for good |
-| `stairs` | `stair_hall`, `stair_top` | The great stair between two stone owls, busts, listening booths where real recorded voices read poems, vintage library and reading posters, a donors' wall, a case of things found in books |
-| `maps` | `maps` | Dr. Halloran's room: real maps of New York from four centuries laid over each other on a table with a dial for the year, drawers of sheets, a great globe, a stereoscope with real views of the city, a drafting table to draw a map of your own, measuring instruments |
-| `rare` | `rare` | Miss Sorrel's room: illuminated manuscripts to leaf through and gild, chained books, a lamp that shows what was scraped away, a cipher manuscript nobody has read, a magnifier, wax and seals, a paper-mender's bench, plate books |
-| `walls` | the core, both storeys | The way through: hidden doors, brick passages with spy holes into the rooms, the hidden stair, a room of lost books (real ones that history lost, with what survives of them) and Augusta's study with the overdue book |
+| `children` | `children` | Mrs. Adeyemi's room: picture books by Potter, Crane, Caldecott and Greenaway, a story rug where a voice reads aloud, a giant pop-up book whose pages stand up around the player, a reading boat, a dollhouse of the library with its own tiny library, a hollow tree to sit in, a shadow theater for hands, a train that spells words, rubber stamps |
+| `bindery` | `bindery` | Main workshop: set type by hand and print a page or a bookplate on an iron press, fold, sew, press and gild. A tray for marbling paper. **Write and bind a book of your own**, which gets a mark, a card in the catalog and a place on a shelf for good |
+| `stairs` | `stair_hall`, `stair_top` | The great stair between two stone owls, busts, listening booths where real recorded voices read poems, vintage library and reading posters, a crate for the wartime book drive, a donors' wall, a case of things found in books |
+| `maps` | `maps` | Dr. Halloran's room: real maps of New York from four centuries laid over each other on a table with a dial for the year, drawers of sheets, a great globe, a stereoscope with real views of the city, a drafting table to draw a map of your own, a pantograph, a sextant, a barometer and tide clock |
+| `rare` | `rare` | Miss Sorrel's room: illuminated manuscripts to leaf through and gild, chained books, a lamp that shows what was scraped away, a cipher manuscript nobody has read, watermarks on a lit table, wax and seals, a paper-mender's bench, a flower press, plate books |
+| `walls` | the core, both storeys | The way through: hidden doors, brick passages with spy holes into the rooms, the hidden stair, a room of lost books (real ones that history lost, with what survives of them), bell pushes for every room, and Augusta's study with the overdue book and her wax cylinders |
 
-## Building an area
+## Changing an area
 
 - `tools/floors/lib_<area>.py` has `PROPS`, `place()` and `VIEWS`. Edit the Python, never the JSON it writes. Then run `python3 tools/floors/grand_library.py && scripts/generate --floor=grand_library`. Ids on the floor start with the area's name, and kinds of prop with `lib_<area>_`.
 - Words are in `data/documents/lib_<area>.json` and `data/voices/lib_<area>.json`, other data in `data/grand_library/`, sounds are `lib_<area>_*.ogg` from `tools/audio/lib_<area>.py`, pictures from `tools/assets/lib_<area>.py` in `art/grand_library/<area>/`, tests in `tests/test_lib_<area>.gd`, based on `LibSuite`.

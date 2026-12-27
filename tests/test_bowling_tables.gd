@@ -139,6 +139,16 @@ func test_rules_of_eight() -> void:
 	equal(rules.winner, 1, "winner when the eight goes too early")
 
 
+func test_what_to_shoot_at() -> void:
+	var rules := PoolRules.new()
+	equal(rules.duty([1, 8, 9]), "Shoot at solids or stripes.", "an open table")
+	rules.groups = [1, 0]
+	equal(rules.duty([1, 8, 9]), "Shoot at stripes.", "with stripes left")
+	equal(rules.duty([1, 8]), "Shoot the eight.", "with none left")
+	rules.game = PoolRules.NINE
+	equal(rules.duty([4, 7, 9]), "Hit the 4 first.", "nine-ball")
+
+
 func test_rules_of_nine() -> void:
 	var rules := PoolRules.new()
 	rules.game = PoolRules.NINE
@@ -298,6 +308,16 @@ func test_shuffleboard() -> void:
 	await _sit_at(board, Vector3(0, 0, 1.4))
 	await _answer(1)
 	equal(board.phase, PuckShuffleboard.Phase.AIM, "phase when starting")
+	check(Captions.showing(board).contains("farthest puck"), "said: " + Captions.showing(board))
+	Input.action_press(&"fire")
+	await wait_until(func() -> bool: return board._power > 0.05, 3.0, "the pull to begin")
+	var short := board._line.basis.z.length()
+	await wait_until(func() -> bool: return board._power > 0.4, 3.0, "a longer pull")
+	check(board._line.basis.z.length() > short + 0.2, "the line did not grow with the pull")
+	await press(&"extra")
+	Input.action_release(&"fire")
+	await get_tree().process_frame
+	equal(board.phase, PuckShuffleboard.Phase.AIM, "phase after starting over")
 	await _hold_fire(1.1)
 	equal(board.phase, PuckShuffleboard.Phase.SLIDE, "phase after pushing")
 	Engine.time_scale = 6.0

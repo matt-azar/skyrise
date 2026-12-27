@@ -125,11 +125,12 @@ func start(kind: String) -> void:
 	Captions.offer(self, [])
 	rules = DartRules.new(kind)
 	_write([NAMES[kind]], true)
-	desk.say_hint(HINT)
 	_begin_turn()
 
 
 func _begin_turn() -> void:
+	var clock := rules.game == DartRules.CLOCK
+	desk.say_hint(("Throw at %s.     " % ("the bull" if rules.target == 21 else str(rules.target)) if clock else "") + HINT)
 	for i: int in _darts.size():
 		_darts[i].transform = _homes[i]
 	_thrown = 0
@@ -224,7 +225,7 @@ func _score() -> void:
 	var result := rules.throw(bed)
 	_turn_points += bed.points()
 	_thrown += 1
-	Captions.say(self, bed.words(), 1.4)
+	Captions.say(self, bed.words() + _standing(), 1.8)
 	if rules.game == DartRules.CLOCK:
 		if result.hit and not rules.done:
 			_write([_target_name()])
@@ -244,6 +245,16 @@ func _score() -> void:
 		_end_turn()
 	else:
 		_take_dart()
+
+
+## What is still to do, after the words for a dart.
+func _standing() -> String:
+	match rules.game:
+		DartRules.CLOCK:
+			return "" if rules.done else ". Next is the bull." if rules.target == 21 else ". Next is %d." % rules.target
+		DartRules.FREE:
+			return ". %d so far." % _turn_points
+	return ". %d left." % rules.left
 
 
 func _end_turn() -> void:

@@ -131,10 +131,12 @@ func _on_pressed(event: InputEvent) -> void:
 func _answer(which: int) -> void:
 	var right := which == order
 	order = -1
+	if right:
+		kept += 1
+	_station.say_hint("%d of %d orders kept" % [kept, _given] + ("" if right else "      Too late" if which < 0 else "      Wrong way"))
 	_between = lerpf(0.75, 0.4, float(_given) / ORDERS)
 	_move_standard(Transform3D(Basis.IDENTITY, Vector3(0, 0, -0.72)))
 	if right:
-		kept += 1
 		for i: int in MEN:
 			_men[i].take(POSES[which], 0.16 + i * 0.025)
 		sound("rome_camp_arms", Vector3(0, 1, 0), -2.0, randf_range(0.92, 1.06))
@@ -163,7 +165,7 @@ func _finish() -> void:
 	if mine != _round:
 		return
 	_voice.speak("rome_camp_guard/gallant" if kept * 4 >= ORDERS * 3 else "rome_camp_guard/crests")
-	_station.say_hint("%d of %d orders kept      [Space]  Again      [Esc]  Dismiss" % [kept, ORDERS])
+	_station.say_hint("%d of %d orders kept      Best: %d      [Space]  Again      [Esc]  Dismiss" % [kept, ORDERS, best])
 	Rome.play(self, "4.2")
 
 

@@ -248,6 +248,7 @@ func test_school_carrying() -> void:
 	Hands.of(game.player).item.on_use.call(game.player)
 	await wait_until(func() -> bool: return not planes.call(&"is_flying"), 12.0, "the plane to land")
 	check(float(planes.get("best")) > 1.0, "it flew only %.1f m" % float(planes.get("best")))
+	check(Captions.showing(planes).contains("It flew"), "the throw is not measured: " + Captions.showing(planes))
 
 
 func test_school_hopscotch() -> void:

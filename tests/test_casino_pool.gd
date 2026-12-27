@@ -279,6 +279,16 @@ func test_casino_pool_shuffleboard() -> void:
 		if not court._over:
 			court.push(0.0, CasinoPoolShuffle._strength_for(-1.95))
 	equal(court.frame, 8, "discs played")
+	check(_station(court).hint.contains("Again"), "no word on playing again")
+	check(is_equal_approx(CasinoPoolShuffle._reach_of(CasinoPoolShuffle._strength_for(-2.5)), -2.5), "the strip doesn't end where the disc does")
+	court._home() # Leaving while the house plays must not leave the aim lying there.
+	court.push(0.0, CasinoPoolShuffle._strength_for(-2.5))
+	await wait_until(func() -> bool: return court._house_waits >= 0.0, 20.0, "the house's turn")
+	check(_station(court).hint.contains("You 8, the house 0"), "the score isn't shown: " + _station(court).hint)
+	await press(&"leave")
+	await wait_until(func() -> bool: return court._my_turn() and court.frame == 2, 20.0, "the house to have played")
+	check(not court._aim.visible, "the aim shows with nobody playing")
+	await use(_station(court), "the court again")
 	equal(CasinoPoolShuffle.worth(Vector2(-2.5, 0)), 8, "the middle of the 8")
 	equal(CasinoPoolShuffle.worth(Vector2(-3.7, 0.1)), -10, "ten off")
 	equal(CasinoPoolShuffle.worth(Vector2(-1.9, 0.5)), 0, "beside the triangle")

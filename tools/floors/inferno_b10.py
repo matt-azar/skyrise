@@ -62,7 +62,7 @@ def house():
               P("hall_sconce_4", "listening_sconce", *at(-3.6, 1.2), 180, 1.9), P("hall_bench", "passage_bench", *at(-3.6, 0.95), 180), P("tower_lamp", "library_lamp_floor", *at(-7.3, -14.2)),
               P("tower_chair", "library_club_chair", *at(-6.4, -13.6), 30), P("tower_seat_rug", "library_rug", *at(-6.25, -11.5), scale=.6)]
     props += [P(f"hall_pilaster_{i + 1}", "library_pilaster", *at(x, -4.9)) for i, x in enumerate((-5.2, -3.55, 0.25, 2.2, 5.9))] + [P("hall_palm_1", "salon_planter", *at(7.1, -4.1), 20), P("hall_palm_2", "salon_planter", *at(-7.2, 0.5), 130)]
-    # There is no baked light, so each lamp does more than it did in the penthouse.
+    # Each lamp does more than it did in the penthouse.
     lights = [moved(l, energy=round(l["energy"] * 1.3, 2), range=round(l["range"] * 1.15, 1)) for l in ROOMS["lights"]]
     for id, x, z, y, e, r in (("hall_1", -4.4, -4.5, 2.1, 1.1, 6), ("hall_2", -0.7, -4.5, 2.1, 1.1, 6), ("hall_3", 3.0, -4.5, 2.1, 1.1, 6), ("hall_4", -3.6, 0.8, 2.1, .9, 6), ("hall_chess", 5.6, -1.6, 2.6, 1.0, 5), ("hall_lamp", 4.3, .75, 1.7, .8, 4.5),
                               ("tower_light", -7.2, -14.1, 1.7, 1.2, 6), ("tower_way", -6.2, -7.5, 2.9, .9, 5.5), ("listening_fill", 1.5, -10.5, 2.9, 1.0, 8), ("salon_fill", 0, 9.4, 5.6, 2.4, 12), ("salon_piano_fill", -3, 11.3, 2.7, 1.0, 5.5),

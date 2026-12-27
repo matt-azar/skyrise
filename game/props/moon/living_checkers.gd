@@ -25,6 +25,7 @@ var _cursor := Vector2i(3, 5)
 var _picked := -1
 var _mark: MeshInstance3D
 var _hold: MeshInstance3D
+var _ways: MultiMeshInstance3D ## The squares that can be chosen now.
 var _tape: Label3D
 var _paper: MeshInstance3D
 var _score: Label3D
@@ -39,6 +40,17 @@ func _ready() -> void:
 	_hold = _frame("#9fe0a0 g1.6")
 	_mark.hide()
 	_hold.hide()
+	_ways = MultiMeshInstance3D.new()
+	_ways.name = "Ways"
+	_ways.multimesh = MultiMesh.new()
+	_ways.multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	var pattern := _frame("#9fe0a0 g0.7")
+	_ways.multimesh.mesh = pattern.mesh
+	pattern.queue_free()
+	_ways.multimesh.instance_count = 16
+	_ways.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_ways.hide()
+	add_child(_ways)
 	rounded(Vector3(0.3, 0.05, 0.09), 0.012, PRINTER + Vector3(0, 0.025, 0), "#8fa392 r0.5")
 	words("CHECKERS", 0.0125, PRINTER + Vector3(0, 0.017, 0.0465), Color("22302a"), "sign")
 	_paper = box(Vector3(0.3, 0.0015, 0.045), PRINTER + Vector3(0, 0.063, 0.02), "#f2ead2 r0.9")
@@ -53,6 +65,7 @@ func _ready() -> void:
 	_station.finished.connect(func() -> void:
 		_mark.hide()
 		_hold.hide()
+		_ways.hide()
 		_picked = -1
 		set_process(false))
 	set_process(false)
@@ -174,6 +187,26 @@ func _show_marks() -> void:
 	_hold.visible = _picked >= 0
 	if _picked >= 0:
 		_hold.position = _at(_picked) + Vector3(0, 0.005, 0)
+	var squares: Array[int] = []
+	if _station.in_use() and not _busy:
+		squares = choices()
+	_ways.visible = not squares.is_empty()
+	_ways.multimesh.visible_instance_count = mini(squares.size(), _ways.multimesh.instance_count)
+	for i: int in _ways.multimesh.visible_instance_count:
+		_ways.multimesh.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3(0.86, 1, 0.86)), _at(squares[i]) + Vector3(0, 0.003, 0)))
+
+
+## The pieces the player may pick up, or where the one in hand may go.
+func choices() -> Array[int]:
+	var squares: Array[int] = []
+	if _game.turn != 1:
+		return squares
+	for way: Vector3i in _game.moves():
+		if _picked < 0 or way.x == _picked:
+			var square := way.x if _picked < 0 else way.y
+			if not square in squares:
+				squares.append(square)
+	return squares
 
 
 func _on_pressed(event: InputEvent) -> void:

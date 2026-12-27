@@ -22,8 +22,8 @@ Atomic-age Las Vegas, looked after ever since. Walnut and brass, splayed legs, s
 ## Chips and stars
 
 - `Casino.of(node)` joins the areas. `Casino.chips(self)` is what the player owns, `Casino.stake(self)` tops them up when they sit down with less than 5, and `Casino.pay(self, change)` settles a bet. Settle only when a round ends, so leaving halfway costs nothing.
-- `Casino.win(self, "craps", 40)` tells the others and lights that game's star on the great comet over the well. The ids are in `Casino.STARS`, and each area must make its own reachable with ordinary play in a few minutes, by skill, patience or fair odds.
-- When the last star is lit, `Casino` sends the news `comet`. Areas should answer it with something small, such as a bell, a chase or a light.
+- `Casino.win(self, "craps", 40)` tells the others and lights that game's star on the great comet over the well. The ids are in `Casino.STARS`, and each can be lit with ordinary play in a few minutes, by skill, patience or fair odds. There are 16. A game without a star, such as the Orbit, only pays.
+- When the last star is lit, `Casino` sends the news `comet`. The areas answer it with something small, such as a bell, a chase or a light.
 - `Casino.book(self, "keno")` is a lasting dictionary for one area. Keep a prop's own state in its `capture()` and `restore()`.
 - Draw chips with `HotelChipStack.new()` and `show_amount(n)`, and cards with `HotelPlayingCard`. Don't use the hotel's other functions: its chips are its own. `game/props/hotel/blackjack.gd` and `roulette.gd` show how a table is played with a `PropStation`.
 - Odds are honest and as in a real casino of the time, unless something says otherwise. Money is only chips. Nothing is ever for sale.
@@ -40,7 +40,7 @@ Coordinates are `[x, z]`, storeys are 4 m apart. The ceiling is 3.75 m on 61 to 
 | West side | -20, -15, -8, 15 | Open to the middle on 61 and 62 |
 | Middle | -8, 1.3, 8, 15 | A foyer to z 5.5 with the suite behind it on 63 |
 | East side | 8, -5, 20, 15 | Open to the middle on 61, 62 and 64 |
-| Northeast | 8, -15, 20, -5 | No wall toward the east side: an area may add its own, keeping x 8 to 11.3 open as a passage |
+| Northeast | 8, -15, 20, -5 | The shell has no wall toward the east side. The bar, the buffet and the chapel add their own on 61 to 63. Keep x 8 to 11.3 open as a passage |
 | Comet well | -5.5, 4.4, 5.5, 12.6 | 61 to 62. The chandelier hangs 3 m or more above the floor of 61, and its plate stands at x 0, z 12.6 |
 | Showroom well | -19.85, -14.85, -8.1, 4 | 63 to 64 |
 | Pool well | 11.5, 0, 18, 10 | 63 to 64 |
@@ -56,12 +56,13 @@ Coordinates are `[x, z]`, storeys are 4 m apart. The ceiling is 3.75 m on 61 to 
 | `show` | The Perihelion Room: stage, tables, wings, dressing rooms, balcony, light booth | 63 west and north, 64 west |
 | `vows` | The Chapel of the Eleven Minutes, and the high roller's suite | 63 northeast and south middle, the foyer |
 | `pool` | The Porthole bar around the pool's glass, and the pool under a painted desert night | 63 east, 64 middle and east |
+| `gallery` | The Orbit: chips let go from a chute on the gallery's rail, onto a turning table below | The chute on 62, the table under the well on 61 |
 | `neon` | The sign yard, Hob Pickett's workshop and the old roadside sign | 64 north and northeast |
 
-## Building an area
+## Changing an area
 
 - `tools/floors/casino_<area>.py` starts with `from casino_kit import *` and has `PROPS`, `place()` and `VIEWS`. `tools/floors/casino.py` puts the floor together. Edit the Python, not the JSON.
 - Ids on the floor start with the area's name, and kinds of prop with `casino_<area>_`. Scripts are `game/props/casino/<area>_*.gd` with classes `Casino<Area>...`. Words are in `data/documents/casino_<area>.json` and `data/voices/casino_<area>.json`, sounds in `tools/audio/casino_<area>.py` as `casino_<area>_*`, pictures in `tools/casino/<area>*.py`, and tests in `tests/test_casino_<area>.gd`, which start with `enter("Prop")` from `tests/casino_suite.gd`.
 - Lena Quill's voice is `af_bella` with the effect `speaker`. Use her for every table's calls.
-- Pictures on walls are real vintage posters, not invented ones. `posters` (`tools/floors/casino_posters.py`) hangs them last, so other areas leave some wall bare. Signs that belong to the casino itself are invented.
+- Pictures on walls are real vintage posters, not invented ones. `posters` (`tools/floors/casino_posters.py`) hangs them all from its list `PLACES`, and `tools/casino/posters.py` fetches them. Signs that belong to the casino itself are invented.
 - Matt also plays on a laptop with Intel graphics. Signs, bulbs and screens glow and light nothing. An area may have about 8 lights in its floor data for each room, and two `lamp`s of its own at most, on only while in use. Use one mesh for many alike things (`"merge": true`, `MultiMesh`), no mirrors, no 3D `SubViewport`, and nothing in `_process` while nobody is using it.

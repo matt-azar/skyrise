@@ -90,6 +90,8 @@ var loudness: Dictionary[StringName, float] = {}
 var _stroke := 0.6
 var _knocked := false
 var _judged := false
+var _missed := 0 # Pulls out of time, one after another.
+var _sent := false # To port or starboard, and not yet on course.
 var _smooth := Transform3D.IDENTITY
 var _breath := 3.0
 var _wake_gap := 0.0
@@ -283,6 +285,10 @@ func chase(place: Vector3, top_speed: float, delta: float, help := 0.35) -> void
 	speed = move_toward(speed, wanted, delta * 1.1)
 	if absf(off) > 0.42 and t > 6.0 and fmod(t, 7.0) < delta:
 		hint("D: starboard. He is to the right." if off > 0.0 else "A: port. He is to the left.")
+		_sent = true
+	elif _sent and absf(off) < 0.15:
+		_sent = false
+		hint("He is dead ahead. Pull!")
 
 
 ## Carries the boat to a place, softly.
@@ -496,6 +502,8 @@ func _reset() -> void:
 	heel = 0.0
 	zeal = 0.0
 	good_pulls = 0
+	_missed = 0
+	_sent = false
 	forward = 0.0
 	forward_wanted = 0.0
 	sway = Vector3.ZERO
@@ -600,11 +608,16 @@ func _judge_pull() -> void:
 	_judged = true
 	if off < GOOD:
 		good_pulls += 1
+		_missed = 0
 		zeal = minf(zeal + 0.24, 1.0)
 		sound("heave", Vector3.INF, -8.0 + 4.0 * zeal, _dice.randf_range(0.95, 1.05))
 	else:
 		zeal = move_toward(zeal, 0.0, 0.06)
 		sound("crab", Vector3.INF, -9.0)
+		_missed += 1
+		if _missed >= 3:
+			_missed = 0
+			hint("You pull too early. Press Space as the blades drop." if _stroke > 0.5 else "You pull too late. Press Space as the blades drop.")
 
 
 func _move_boat(delta: float) -> void:

@@ -137,6 +137,8 @@ func test_basement_subway_horseshoes() -> void:
 	equal(pit.worth(shoe), 2, "leaning on the stake")
 	shoe.position = Vector3(0.6, 0.06, 0)
 	equal(pit.worth(shoe), 0, "far from the stake")
+	equal(SubwayHorseshoePit._miss(Vector3(0.1, 0, 0.62)), "The shoe is 2 feet short of the stake.", "a short throw")
+	equal(SubwayHorseshoePit._miss(Vector3(-0.35, 0, 0.1)), "The shoe is 1 foot to the left of the stake.", "a crooked throw")
 	pit.best = 7
 	var kept: Variant = JSON.parse_string(JSON.stringify(pit.capture()))
 	await _stand(pit, Vector3(1.3, 0, 7.1))
