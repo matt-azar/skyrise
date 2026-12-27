@@ -29,8 +29,18 @@ func _ready() -> void:
 	lathe([Vector2(0.085, -0.15), Vector2(0.055, -0.1), Vector2(0.045, -0.03), Vector2(0.02, 0)] as Array[Vector2], Vector3.ZERO, "#8a7547 r0.36 m0.75", _bell)
 	ball(0.018, Vector3(0, -0.14, 0), "#1c1f20 r0.5 m0.6", _bell)
 	handle("Ring for the boat", Vector3(0.34, 0.5, 0.34), post + Vector3(0, 1.35, 0) - edge * 0.2, _on_used)
-	var plate := words(String(place.name).to_upper(), 0.055, post + Vector3(0, 1.08, 0) - edge * 0.084, Color("d8cda8"), "serif_bold")
-	plate.rotation.y = atan2(-edge.x, -edge.z)
+	# The name is painted on a board, as wide as the words need.
+	var turn := atan2(-edge.x, -edge.z)
+	var named := String(place.name).to_upper()
+	var font := Lettering.font("serif_bold")
+	var wide := font.get_string_size(named, HORIZONTAL_ALIGNMENT_LEFT, -1, 64).x / 64.0 * 0.055 + 0.11
+	var board := rounded(Vector3(wide, 0.15, 0.028), 0.006, post + Vector3(0, 1.08, 0) - edge * 0.094, "#22302b r0.6")
+	board.rotation.y = turn
+	for side: float in [-1.0, 1.0]:
+		var nail := ball(0.007, post + Vector3(0, 1.08, 0) - edge * 0.109 + along * side * (wide / 2.0 - 0.022), "#8a7547 r0.4 m0.7")
+		nail.scale.z = 0.5
+	var plate := words(named, 0.055, post + Vector3(0, 1.08, 0) - edge * 0.1095, Color("d8cda8"), "serif_bold")
+	plate.rotation.y = turn
 	plate.visibility_range_end = 9.0
 	Blocks.light_from_probes(self)
 

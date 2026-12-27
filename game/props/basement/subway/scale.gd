@@ -13,7 +13,6 @@ var _needle: Node3D
 var _weight := 0.0
 var _shown := 0.0
 var _speed := 0.0
-var _basis_weight := 148.0
 
 
 func _ready() -> void:
@@ -53,8 +52,7 @@ func _angle(pounds: float) -> float:
 func _step_on() -> void:
 	visits += 1
 	set_process(true)
-	var held := Hands.carried(self)
-	_weight = _basis_weight + (held.mass * 2.2 if held != null else 0.0)
+	_weight = Player.POUNDS
 	sound("subway_coin", Vector3(0, 1.0, 0.1), -10.0)
 	sound("subway_scale", Vector3(0, 0.3, 0.2), -5.0)
 	await get_tree().create_timer(2.4).timeout

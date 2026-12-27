@@ -34,7 +34,7 @@ func test_minerals_scales_weigh() -> void:
 	var scales := _add("museum_scales")
 	scales.call(&"choose", 1)
 	scales.call(&"step_on", true)
-	await wait_until(func() -> bool: return absf(scales.call(&"reading") - 26.6) < 0.5, 8.0, "the needle to settle on the Moon's weight")
+	await wait_until(func() -> bool: return absf(scales.call(&"reading") - Player.POUNDS * 0.166) < 0.5, 8.0, "the needle to settle on the Moon's weight")
 	scales.call(&"step_on", false)
 	await wait_until(func() -> bool: return not scales.is_processing(), 8.0, "the scales to rest")
 	scales.queue_free()

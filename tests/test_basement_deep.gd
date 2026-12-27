@@ -666,3 +666,27 @@ func _try_sail(point: Array, seconds: float) -> bool:
 			check(false, "the boat left the water at %s" % boat.at)
 			return false
 	return false
+
+
+func test_basement_deep_openings_are_clear() -> void:
+	# Pillars of the vaults once stood in the arches, one of them at the foot of a bridge.
+	await _arrive()
+	var space := game.player.get_world_3d().direct_space_state
+	var query := PhysicsShapeQueryParameters3D.new()
+	var body := CylinderShape3D.new()
+	body.radius = 0.3
+	body.height = 0.5
+	query.shape = body
+	query.collision_mask = 1
+	var found := 0
+	for portal: Node3D in game.floors.floor_root.get_node(^"Generated/Props").get_children():
+		if not portal.scene_file_path.contains("/deep_portal_"):
+			continue
+		found += 1
+		for lane: float in [-0.4, 0.0, 0.4]:
+			for depth: float in [-0.45, 0.0, 0.45]:
+				query.transform.origin = portal.to_global(Vector3(lane, 1.75, depth))
+				for hit: Dictionary in space.intersect_shape(query, 8):
+					var thing := hit.collider as Node
+					check(not (thing.scene_file_path + thing.get_parent().scene_file_path).contains("/deep_vault_"), "%s stands in %s" % [thing.name, portal.name])
+	check(found >= 25, "only %d arches found" % found)

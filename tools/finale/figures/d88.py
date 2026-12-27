@@ -6,6 +6,8 @@ from pathlib import Path
 import numpy as np
 import trimesh
 
+from plate import crown
+
 DOWN = (0, -1, 0)
 STAND = {"leg_l": ((0.1, -1, 0.06), (0.02, -1, -0.04)), "leg_r": ((-0.1, -1, 0.16), (-0.02, -1, -0.14))}
 LAP = {"leg_l": ((0.26, -0.06, 1), (0.03, -1, 0.1)), "leg_r": ((-0.26, -0.06, 1), (-0.03, -1, 0.22)), "foot_l": (0.15, -0.1, 1), "foot_r": (-0.15, -0.1, 1)}
@@ -13,7 +15,7 @@ LAP = {"leg_l": ((0.26, -0.06, 1), (0.03, -1, 0.1)), "leg_r": ((-0.26, -0.06, 1)
 _spec = importlib.util.spec_from_file_location("b13_things_of", Path(__file__).with_name("b13.py"))
 _b13 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_b13)
-crown, _slab = _b13.crown, _b13._slab
+_slab = _b13._slab
 
 
 def _bar(a, b, r, sides=12):
@@ -167,7 +169,7 @@ def menorah(body):
 FIGURES = {
     # He sits frontal, as in Ravenna, with the laws open on his left knee and his right hand raised.
     "d88_justinian": {"body": {"old": 0.35, "height": 1.8}, "hair": True, "pose": {**LAP, "arm_r": ((-0.45, -0.75, 0.35), (-0.12, 0.85, 0.7)), "hand_r": (0.02, 1, 0.3), "curl_r": 0.12,
-                      "arm_l": ((0.38, -0.85, 0.35), (-0.15, -0.12, 1)), "hand_l": (-0.4, -0.1, 0.9), "curl_l": 0.2, "head": (5, 0, 0)}, "cloth": {"kind": "cloak", "length": 1.36, "fine": 200}, "add": [crown, book, throne], "faces": 26000},
+                      "arm_l": ((0.38, -0.85, 0.35), (-0.15, -0.12, 1)), "hand_l": (-0.4, -0.1, 0.9), "curl_l": 0.2, "head": (5, 0, 0)}, "cloth": {"kind": "cloak", "length": 1.09, "floor": 0.108, "fine": 200}, "add": [crown, book, throne], "faces": 26000},
     # Romeo, a poor man and a pilgrim, stricken in years. One hand is on his staff and the other is open.
     "d88_romeo": {"body": {"old": 1.0, "weight": -0.4, "height": 1.72}, "hair": True, "pose": {"leg_l": ((0.08, -1, 0.35), (0.02, -1, -0.1)), "leg_r": ((-0.08, -1, -0.1), (-0.02, -0.9, -0.45)), "foot_r": (0, -0.6, 1), "bend": (18, 6, 0), "head": (10, -8, 0),
                   "arm_r": ((-0.4, -0.6, 0.6), (-0.05, 0.25, 1)), "curl_r": 0.9, "arm_l": ((0.3, -0.85, 0.45), (0.15, -0.05, 1)), "hand_l": (0.1, 0.05, 1), "curl_l": 0.2}, "cloth": {"kind": "shroud", "length": 1.5, "face": True, "fine": 190},

@@ -1,6 +1,6 @@
 class_name HotelWeighingMachine
 extends Prop
-## Tells the player's weight and prints a fortune. It weighs what they carry too.
+## Tells the player's weight and prints a fortune.
 
 const FORTUNES: Array[String] = [
 	"You will hear from an old friend this week.",
@@ -55,7 +55,7 @@ func _weigh(player: Player) -> void:
 		return
 	_busy = true
 	var hands := Hands.of(player)
-	var pounds := 154.0 + (roundf(hands.item.mass * 2.2) if hands.item != null else 0.0)
+	var pounds := Player.POUNDS
 	sound("hotel_scale", Vector3(0, 1.2, 0), -5.0)
 	var tween := create_tween()
 	tween.tween_property(_needle, "rotation:z", _angle(pounds + 22.0), 0.45).set_trans(Tween.TRANS_SINE)

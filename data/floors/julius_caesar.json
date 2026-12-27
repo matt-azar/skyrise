@@ -577,6 +577,7 @@
     {"id": "capitol_torch_10", "kind": "rome_torch", "at": [7.8, -12.1], "y": 3.6, "yaw": -90, "storey": 1},
     {"id": "capitol_torch_11", "kind": "rome_torch", "at": [7.8, -9.8], "y": 3.6, "yaw": -90, "storey": 1},
     {"id": "field_ground", "kind": "rome_field_ground", "at": [0, 0], "storey": 2},
+    {"id": "field_fallen", "kind": "rome_field_fallen", "at": [0, 0], "storey": 2},
     {"id": "field_far_capitol", "kind": "rome_field_far_capitol", "at": [8.13, -10], "storey": 2},
     {"id": "field_far_core", "kind": "rome_field_far_core", "at": [-5.75, 1.43], "storey": 2},
     {"id": "field_far_camp", "kind": "rome_field_far_camp", "at": [-7.88, 8.15], "storey": 2},

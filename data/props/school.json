@@ -1509,6 +1509,64 @@
    "script": "res://game/props/school/tone.gd",
    "boxes": []
   },
+  "school_gift": {
+   "script": "res://game/props/school/gift.gd",
+   "moves": true,
+   "boxes": [
+    {
+     "size": [
+      0.36,
+      0.13,
+      0.01
+     ],
+     "at": [
+      0,
+      0,
+      -0.115
+     ],
+     "material": "none"
+    },
+    {
+     "size": [
+      0.36,
+      0.13,
+      0.01
+     ],
+     "at": [
+      0,
+      0,
+      0.115
+     ],
+     "material": "none"
+    },
+    {
+     "size": [
+      0.01,
+      0.13,
+      0.22
+     ],
+     "at": [
+      -0.175,
+      0,
+      0
+     ],
+     "material": "none"
+    },
+    {
+     "size": [
+      0.01,
+      0.13,
+      0.22
+     ],
+     "at": [
+      0.175,
+      0,
+      0
+     ],
+     "material": "none"
+    }
+   ]
+  },
   "school_exit": {
    "script": "res://game/props/school/exit.gd",
    "boxes": []

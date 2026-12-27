@@ -4,12 +4,16 @@ extends Prop
 ## stops when the player is near enough to look over.
 
 const NAME := "BISCUIT"
+const LEASH := Vector3(-0.75, 0, 0.55)
 
 @export var hush := 4.6
 
 var full := true
+var leash_gone := false ## Taken, and not put back yet.
 
 var _water: MeshInstance3D
+var _leash: MeshInstance3D
+var _leash_handle: Interactable
 var _wait := 6.0
 var _heard := false
 
@@ -23,9 +27,38 @@ func _ready() -> void:
 	part(SuburbKit.mesh("street/yard", "bowl"), Vector3(0.75, 0.01, 0.5))
 	_water = cylinder(0.092, 0.004, Vector3(0.75, 0.075, 0.5), "#86a5b0 r0.02")
 	handle("Dog bowl", Vector3(0.32, 0.2, 0.32), Vector3(0.75, 0.08, 0.5), _drink).name = "Bowl"
-	part(SuburbKit.mesh("street/yard", "leash"), Vector3(-0.75, 0, 0.55))
-	handle("Pick up the leash", Vector3(0.36, 0.16, 0.36), Vector3(-0.75, 0.06, 0.55), func(player: Player) -> void:
-		sound("suburb_leash", Vector3(-0.75, 0.1, 0.55), -6.0)
+	_leash = part(SuburbKit.mesh("street/yard", "leash"), LEASH)
+	_leash_handle = handle("Pick up the leash", Vector3(0.36, 0.16, 0.36), LEASH + Vector3(0, 0.06, 0), _use_leash)
+	_leash_handle.name = "Leash"
+	SuburbTown.of(self).whenever_unseen(self, 25.0, Vector3(0.75, 0.1, 0.5), func() -> void:
+		if full and SuburbTown.of(self).distance_to_player(self) > 6.0:
+			_fill(false)
+		if leash_gone and not _leash_is_about(): # Left on another floor, so it is found here again.
+			leash_gone = false
+			_show_leash())
+	_fill(true)
+
+
+func capture() -> Variant:
+	return [full, leash_gone]
+
+
+func restore(state: Variant) -> void:
+	if state is Array:
+		_fill(bool(state[0]))
+		leash_gone = bool(state[1])
+	else: # An older save has only the bowl.
+		_fill(bool(state))
+		leash_gone = false
+	_show_leash()
+
+
+func _use_leash(player: Player) -> void:
+	if leash_gone:
+		if not Hands.has(self, "suburb_leash"):
+			return
+		Hands.of(player).discard()
+	else:
 		var held := Held.new(&"suburb_leash", "Leash", Vector3(0.26, 0.06, 0.26))
 		part(SuburbKit.mesh("street/yard", "leash"), Vector3.ZERO, held)
 		held.verb = "Jingle"
@@ -33,19 +66,23 @@ func _ready() -> void:
 			sound("suburb_leash", Vector3.ZERO, -6.0)
 			_wait = 1.2 # It barks at the leash.
 			_heard = true
-		Hands.of(player).take(held)).name = "Leash"
-	SuburbTown.of(self).whenever_unseen(self, 25.0, Vector3(0.75, 0.1, 0.5), func() -> void:
-		if full and SuburbTown.of(self).distance_to_player(self) > 6.0:
-			_fill(false))
-	_fill(true)
+		Hands.of(player).take(held)
+	sound("suburb_leash", LEASH + Vector3(0, 0.1, 0), -6.0)
+	leash_gone = not leash_gone
+	_show_leash()
 
 
-func capture() -> Variant:
-	return full
+func _leash_is_about() -> bool:
+	return Hands.has(self, "suburb_leash") or get_tree().get_nodes_in_group(Hands.Dropped.GROUP).any(func(lying: Node) -> bool:
+		var item := (lying as Hands.Dropped).item
+		return item != null and item.id == &"suburb_leash")
 
 
-func restore(state: Variant) -> void:
-	_fill(bool(state))
+## Where it lay can only be used again with the leash in hand.
+func _show_leash() -> void:
+	_leash.visible = not leash_gone
+	_leash_handle.prompt = "Put the leash back" if leash_gone else "Pick up the leash"
+	_leash_handle.collision_layer = Interactable.LAYER if not leash_gone or Hands.has(self, "suburb_leash") else 0
 
 
 func _drink(player: Player) -> void:
@@ -69,6 +106,8 @@ func _fill(now: bool) -> void:
 
 
 func _process(delta: float) -> void:
+	if leash_gone:
+		_show_leash()
 	_wait -= delta
 	if _wait > 0.0:
 		return

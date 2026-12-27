@@ -41,8 +41,8 @@ func step_on() -> void:
 		return
 	_on = true
 	sound("haunted_lab_scale", Vector3.ZERO, -8.0)
-	_swing(120.0 - 158.0 / 40.0 * 30.0, 1.2)
-	_paper.text = "158 lb"
+	_swing(120.0 - Player.POUNDS / 40.0 * 30.0, 1.2)
+	_paper.text = "%d lb" % Player.POUNDS
 
 
 func step_off() -> void:

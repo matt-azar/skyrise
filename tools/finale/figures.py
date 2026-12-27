@@ -25,6 +25,7 @@ A cloak hangs from the neck and leaves the head bare. A shroud covers the head, 
 leaves the face open, like a hood. With "follows" the opening is where the head is turned. For a raised chin "face" can say where: (from the crown to its middle, half its width,
 half its height). With "brow": 0.1 it is a veil that ends that far in front of the crown. "wide" cuts a cloak off at both sides.
 "cloth" can be a list, and one with "over": True lies on those before it. "under" is a list like "add", worn under the cloth.
+plate.py makes armor for "under", and helmets, crowns and shields. Each thing worn or held is thinned by itself and keeps its edges.
 "edge": (0.7, -0.4, 0.1) is for somebody on a drum: how wide it is, how high the ground round it is, and how much higher for each meter behind.
 "only": "add" makes only what is worn or held, for a material of its own. "cut" also takes "ahead": 0.3, which keeps what is
 farther forward, such as a hand held out. Lengths are from the neck or crown to the hem, in meters.
@@ -279,16 +280,17 @@ def carve(name, how):
             joint[1] -= low
     body.posed = posed # For things worn.
     under = [thing(body) for thing in how.get("under", [])]
+    bears = [thing.metadata.get("bears", thing) for thing in under]
     pieces, drapes, hair = [skin, balls], [], None
     cloths = how.get("cloth", [])
     cloths = cloths if isinstance(cloths, list) else [cloths]
     if cloths:
         plain = trimesh.Trimesh(posed, triangles("body"), process=False)
         plain.remove_unreferenced_vertices()
-        surface = Skin(trimesh.util.concatenate([plain] + under))
+        surface = Skin(trimesh.util.concatenate([plain] + bears))
         for cloth in cloths:
             if cloth.get("over"): # Lies on what is worn already.
-                surface = Skin(trimesh.util.concatenate([plain] + under + drapes))
+                surface = Skin(trimesh.util.concatenate([plain] + bears + drapes))
             drapes.append(crisp(drape(cloth, body, surface)))
     style, beard = sculpt.choose(how, body, seed)
     adds = [thing(body) for thing in how.get("add", [])]
@@ -302,6 +304,12 @@ def carve(name, how):
         hair = sculpt.locks(body, skin, style, beard, seed, trimesh.util.concatenate(drapes) if drapes else None, next((c["wind"] for c in cloths if "wind" in c), None))
         if hair is not None:
             pieces.append(hair)
+    for worn_ in under: # Skin under plates would only come through them.
+        hides = worn_.metadata.get("plate")
+        if hides is not None:
+            covered = hides[cKDTree(posed).query(skin.vertices)[1]]
+            skin.update_faces(~covered[skin.faces].all(1))
+            skin.remove_unreferenced_vertices()
     if drapes:
         # What the cloth hides is left out.
         cover = cKDTree(np.concatenate([m.vertices for m in drapes]))
@@ -317,11 +325,13 @@ def carve(name, how):
         if added.volume < 0: # Inside out.
             added.invert()
         drapes.append(added)
-    kinds = [(m, m is hair, False) for m in pieces] + [(m, False, True) for m in drapes]
+    kinds = [(m, m is hair, False) for m in pieces] + [(m, False, "plate" not in m.metadata) for m in drapes]
     kinds = [one for one in kinds if len(one[0].faces)]
     pieces = [one[0] for one in kinds]
     of_hair, thin = (np.concatenate([np.full(len(one[0].faces), one[i]) for one in kinds]) for i in (1, 2))
     of_skin = np.concatenate([np.full(len(one[0].faces), one[0] is skin) for one in kinds])
+    made = {id(m): n + 1 for n, m in enumerate([m for m in under if "plate" in m.metadata] + adds)} # Things, not people or cloth.
+    of_thing = np.concatenate([np.full(len(one[0].faces), made.get(id(one[0]), 0)) for one in kinds])
     whole = trimesh.util.concatenate([trimesh.Trimesh(m.vertices, m.faces, process=False) for m in pieces])
     sheet = np.zeros(len(whole.vertices), bool)
     sheet[whole.faces[thin].ravel()] = True
@@ -329,14 +339,14 @@ def carve(name, how):
     if how.get("only") == "add":
         added = np.concatenate([np.full(len(m.faces), any(m is other for other in drapes[worn:])) for m, *_ in kinds])
         whole.update_faces(added)
-        of_hair, thin, of_skin = of_hair[added], thin[added], of_skin[added]
+        of_hair, thin, of_skin, of_thing = of_hair[added], thin[added], of_skin[added], of_thing[added]
     cut = how.get("cut", {})
     # Nobody will see what no light finds, such as the inside of a shut mouth.
     keep = (np.asarray(tone)[:, 0][whole.faces] > 0.041).any(1) | thin
     if cloths:
         keep &= ~crumbs(whole, of_skin & keep)
     whole.update_faces(keep)
-    of_hair = of_hair[keep]
+    of_hair, of_thing = of_hair[keep], of_thing[keep]
     if cut:
         keep = np.ones(len(whole.faces), bool)
         for key, y in cut.items():
@@ -346,13 +356,14 @@ def carve(name, how):
             height = whole.vertices[whole.faces][:, :, 1]
             keep &= (height.max(1) > y) if key == "above" else (height.min(1) < y)
         whole.update_faces(keep)
-        of_hair = of_hair[keep]
+        of_hair, of_thing = of_hair[keep], of_thing[keep]
     sink = np.array([0, how.get("sink", 0), 0])
     whole.vertices = whole.vertices - sink
     places = [(body.at["head"] + body.turned["head"] @ np.array([0, 0.075, 0.03]) - sink, 0.15, 2.7)]
     places += [(body.at["wrist" + mark] * 0.3 + body.at["finger3-1" + mark] * 0.7 - sink, 0.10, 1.5) for mark in (".L", ".R")]
     lens = sculpt.Lens(places)
     lens.of_hair = of_hair # Which faces are hair.
+    lens.of_thing = of_thing # Which belong to something made, by its number, or 0.
     lens.shell = how.get("shell", False)
     lens.favor = how.get("favor", 1.0) # How far the face and hands are finer than the rest.
     ahead = body.turned["head"] @ np.array([0, 0, 1.0])
@@ -431,24 +442,55 @@ def shell_of(whole, want, cell=0.018):
     return skin.simplify_quadric_decimation(face_count=want)
 
 
+def edged(mesh, angle=52):
+    """The same with its own normals, and a sharp edge wherever two faces meet at more than that angle."""
+    mesh = trimesh.Trimesh(mesh.vertices, mesh.faces, process=True)
+    mesh.update_faces(mesh.nondegenerate_faces())
+    parts = trimesh.graph.smooth_shade(mesh, angle=np.radians(angle))
+    return trimesh.Trimesh(parts.vertices, parts.faces, vertex_normals=parts.vertex_normals, process=False)
+
+
+def thing_of(whole, faces, want):
+    """Something worn or held, thinned by itself. Little is lost of what has few faces, and flat sides stay flat."""
+    thing = whole.submesh([np.flatnonzero(faces)], append=True, repair=False)
+    thing = trimesh.Trimesh(thing.vertices, thing.faces, process=True)
+    if len(thing.faces) > want:
+        thing = thing.simplify_quadric_decimation(face_count=want)
+    return edged(thing)
+
+
 def thinned(whole, tone, lens, want):
     if want > 700:
         want = min(int(want * np.interp(want, [700, 800, 2000, 4500, 9000, 16000], [1.0, 1.7, 2.3, 2.3, 1.9, 1.6])), 26000)
-    thin = whole
+    thin, things = whole, []
     if lens.shell:
         thin = shell_of(whole, want)
     elif len(whole.faces) > want:
+        # What is made has edges and flat sides, which folds and skin have not, so it gets faces of its own.
+        numbers = [n for n in np.unique(lens.of_thing) if n]
+        for n in numbers:
+            mine = lens.of_thing == n
+            share = 1.4 if mine.sum() > 20000 else 0.45 # Armor, or something smaller.
+            things.append(thing_of(whole, mine, max(int(want * share), 220)))
         # Hair is so finely cut that it would take most of them.
         hair = whole.submesh([np.flatnonzero(lens.of_hair)], append=True, repair=False) if lens.of_hair.any() else None
         for_hair = min(int(want * np.interp(want, [700, 3000, 9000], [0.13, 0.24, 0.32])), len(hair.faces)) if hair is not None else 0
-        rest = whole.submesh([np.flatnonzero(~lens.of_hair)], append=True, repair=False)
+        rest = whole.submesh([np.flatnonzero(~lens.of_hair & (lens.of_thing == 0))], append=True, repair=False)
         near = lens.eased(np.interp(want, [900, 4000, 9000], [0.12, 0.6, 1.0]) * lens.favor)
-        rest = trimesh.Trimesh(near.swell(rest.vertices), rest.faces, process=False).simplify_quadric_decimation(face_count=want - for_hair)
+        rest = trimesh.Trimesh(near.swell(rest.vertices), rest.faces, process=False)
+        if len(rest.faces) > want - for_hair:
+            rest = rest.simplify_quadric_decimation(face_count=want - for_hair)
         thin = trimesh.Trimesh(near.shrink(rest.vertices), rest.faces, process=False)
         if hair is not None:
             thin = trimesh.util.concatenate([thin, hair.simplify_quadric_decimation(face_count=for_hair)])
     thin = thin.copy()
     thin.remove_unreferenced_vertices()
+    own = np.zeros(len(thin.vertices), bool)
+    if things:
+        normals = np.concatenate([thin.vertex_normals] + [m.vertex_normals for m in things])
+        own = np.arange(len(normals)) >= len(thin.vertices)
+        thin = trimesh.util.concatenate([trimesh.Trimesh(m.vertices, m.faces, process=False) for m in [thin] + things])
+        thin = trimesh.Trimesh(thin.vertices, thin.faces, vertex_normals=normals, process=False)
     # The nearest few points that face the same way say what light it gets.
     near = cKDTree(whole.vertices).query(thin.vertices, k=4)[1]
     alike = np.clip((whole.vertex_normals[near] * thin.vertex_normals[:, None]).sum(2), 0.02, 1)
@@ -456,6 +498,7 @@ def thinned(whole, tone, lens, want):
     # The detail that is thinned away still bends the light.
     normal = (whole.vertex_normals[near] * alike[:, :, None]).sum(1)
     normal = normal / np.maximum(np.linalg.norm(normal, axis=1, keepdims=True), 1e-9) * 0.7 + thin.vertex_normals * 0.3
+    normal[own] = thin.vertex_normals[own]
     thin = trimesh.Trimesh(thin.vertices, thin.faces, vertex_normals=normal / np.maximum(np.linalg.norm(normal, axis=1, keepdims=True), 1e-9), process=False)
     values[:, 1:4] /= np.maximum(np.linalg.norm(values[:, 1:4], axis=1, keepdims=True), 1e-6)
     return thin, Tone(values)

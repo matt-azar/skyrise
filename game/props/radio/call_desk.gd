@@ -3,7 +3,7 @@ extends Prop
 ## The call-in line. People ring about what is on the air. If the desk has PHONE open, everyone hears them; if not, only the
 ## headset does.
 ##
-## Lines 1 to 3 ring. Line 4 is not connected.
+## Lines 1 to 3 ring while the player sits here, and only then. Line 4 is not connected.
 
 enum Lamp {OFF, RINGING, TALKING, HELD}
 
@@ -88,7 +88,6 @@ func _ready() -> void:
 	_ring = _timer(20.0, true, _bring_call)
 	_beat = _timer(1.0, true, _take_step)
 	_clock.start()
-	_ring.start(randf_range(12.0, 22.0))
 	_show_reels()
 	FloorManager.when_complete(_find_air)
 
@@ -212,11 +211,13 @@ func _on_aired(kind: StringName, id: String) -> void:
 		return
 	_topic = RadioCallers.topic_of(kind, id)
 	# People need a moment to find the phone.
-	if _free_line() >= 0 and (_ring.is_stopped() or _ring.time_left > 12.0):
+	if _station.in_use() and _free_line() >= 0 and (_ring.is_stopped() or _ring.time_left > 12.0):
 		_ring.start(randf_range(5.0, 11.0))
 
 
 func _bring_call() -> void:
+	if not _station.in_use():
+		return
 	_ring.start(randf_range(20.0, 40.0))
 	var line := _free_line()
 	var ringing := lines.filter(func(one: Dictionary) -> bool: return one.lamp == Lamp.RINGING).size()
@@ -251,7 +252,7 @@ func _tick() -> void:
 		waiting = true
 		one.blinks += 1
 		if one.lamp == Lamp.RINGING:
-			if one.blinks % 10 == 1 and active < 0:
+			if one.blinks % 10 == 1 and active < 0 and _station.in_use():
 				sound("radio_phone_ring", FACE, -15.0, 1.0 + line * 0.03)
 			if one.blinks > RING_BLINKS:
 				_clear(line)
@@ -361,7 +362,7 @@ func _close(whole: bool) -> void:
 	_clear(line)
 	_let_go()
 	_update_log()
-	if _ring.is_stopped() or _ring.time_left < 8.0:
+	if _station.in_use() and (_ring.is_stopped() or _ring.time_left < 8.0):
 		_ring.start(randf_range(12.0, 25.0))
 
 
@@ -404,6 +405,7 @@ func _slide_drawer(now: bool, instant := false) -> void:
 
 func _sit_down() -> void:
 	_headset.visible = false
+	_ring.start(randf_range(1.5, 3.0))
 	_show_all()
 
 
@@ -412,6 +414,7 @@ func _step_away() -> void:
 	if not is_inside_tree():
 		return
 	_headset.visible = true
+	_ring.stop()
 	if active >= 0:
 		hold()
 	else:

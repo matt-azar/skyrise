@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from d7aa80fd754c8e21d359a3b184e440e2 as 42850c07c8066ae34fa9bde9284148c6
+
+[ext_resource type="PackedScene" path="res://art/models/deep_rock/lost_foot.glb" id="ext_1"]
+
+[node name="DeepRockLostFoot" type="StaticBody3D" unique_id=173746651]
+
+[node name="LostFoot0" parent="." unique_id=1303446732 instance=ExtResource("ext_1")]

@@ -17,9 +17,9 @@ def add(name, *a, **k):
 def ellipse(w, spring, rise, n=14): return [[-w / 2 * math.cos(math.pi * i / n), spring + rise * math.sin(math.pi * i / n)] for i in range(n + 1)]
 
 
-def barrel(w, spring, rise, long, ribs, mat, foot):
-    """A length of vault along z, with an arch on pillars in its middle."""
-    name = f"deep_vault_{tag(w, spring, rise, long, foot)}_{mat[-4:]}{'_r' if ribs else ''}"
+def barrel(w, spring, rise, long, ribs, mat, foot, rib=0.0):
+    """A length of vault along z, with an arch on pillars. rib is how far that stands from the middle."""
+    name = f"deep_vault_{tag(w, spring, rise, long, foot)}_{mat[-4:]}{'_r' if ribs else ''}{tag(rib) if ribs and rib else ''}"
     if name in K: return name
     arch = ellipse(w, spring, rise, 16)
     outer = [[p[0] * (1 + .12 / w), p[1] + .06] for p in arch]
@@ -28,9 +28,9 @@ def barrel(w, spring, rise, long, ribs, mat, foot):
         t, k = .2, .26
         inner = ellipse(w - 2 * t, spring, rise - t, 16)
         trim = mat if mat == ROCK else BRICK
-        parts.append(prism(inner + arch[::-1], .55, 0, 0, 0, trim))
+        parts.append(prism(inner + arch[::-1], .55, 0, 0, rib, trim))
         for s_ in (-1, 1):
-            parts += [b(t, spring - foot - .16, .55, s_ * (w / 2 - t / 2), foot, 0, trim), b(t + .07, .16, .67, s_ * (w / 2 - t / 2 - .035), spring - .16, 0, STONE if mat != ROCK else mat)]
+            parts += [b(t, spring - foot - .16, .55, s_ * (w / 2 - t / 2), foot, rib, trim), b(t + .07, .16, .67, s_ * (w / 2 - t / 2 - .035), spring - .16, rib, STONE if mat != ROCK else mat)]
     return add(name, parts, merge=True)
 
 
@@ -42,11 +42,11 @@ def portal(w, h, spring, rise, wet, thick, mat):
     trim = STONE if mat != STONE else PALE
     ring = [[p[0] * (w + .5) / w, spring + (p[1] - spring) * (rise + .27) / rise] for p in arch]
     hall = [[-w / 2, h], *arch, [w / 2, h]]
-    face = [arch[0], *ellipse(w - .003, spring, rise - .0015, 12)[1:-1], arch[-1]]  # The arch's stones stand 1.5 mm proud of the wall.
+    face = ellipse(w - .04, spring, rise - .02, 12)  # The stones stand 2 cm proud of the wall, whose cut end would flicker through them.
     parts = [prism(hall, thick - .01, 0, 0, 0, mat), prism(face + ring[::-1], thick + .12, 0, 0, 0, trim),
              b(.3, .5, thick + .18, 0, spring + rise - .04, 0, trim), hit(w, h - spring - rise, thick, 0, spring + rise, 0)]
     for s_ in (-1, 1):
-        parts += [s(.25, spring - foot, thick + .12, s_ * (w / 2 + .125), foot, 0, trim), b(.34, .13, thick + .2, s_ * (w / 2 + .12), spring - .13, 0, trim)]
+        parts += [s(.25, spring - foot, thick + .12, s_ * (w / 2 + .105), foot, 0, trim), b(.34, .13, thick + .2, s_ * (w / 2 + .1), spring - .13, 0, trim)]
     return add(name, parts, merge=True)
 
 
@@ -127,6 +127,11 @@ def pier_arch(long):
     face = ellipse(w - .005, 2.86, 1.5475, 12)  # 2.5 mm proud of the brick, and the slabs 2 mm longer at each end.
     for q in (face[0], face[-1], ring[0], ring[-1]): q[1] -= .002  # Also underneath, where no column stands.
     return [prism(outer, .56, 0, 0, 0, BRICK), prism(face + ring[::-1], .66, 0, 0, 0, STONE), b(long + .004, .2, 1.1, 0, 4.8, 0, VAULT), b(long + .004, .2, .85, 0, 4.6, 0, VAULT)]
+def wall_arch(long):
+    """The last arch of a row. It runs on over the rim to a stone in the wall, at its +x end."""
+    end = long / 2
+    return pier_arch(long) + [b(.42, .42, .62, end - .21, 2.44, 0, STONE), b(.28, .26, .5, end - .14, 2.18, 0, STONE), b(2.0, .11, .56, end - 1.0, 5.0, 0, BRICK)]
+add("deep_arch_wall_x", wall_arch(6.52), merge=True); add("deep_arch_wall_z", wall_arch(6.25), merge=True)
 add("deep_arch_x", pier_arch(14 / 3), merge=True); add("deep_arch_z", pier_arch(4.4), merge=True)
 add("deep_island", [s(3.2, 8.3, 3.2, 0, -8, 0, STONE), b(3.34, .14, 3.34, 0, .17, 0, STONE), s(1.7, .35, 1.7, 0, .3, 0, STONE)], merge=False)
 add("deep_porthole", [s(3.0, 1.0, .5, 0, -.02, 0, BRICK), *[s(.75, 1.8, .5, sx * 1.125, .98, 0, BRICK) for sx in (-1, 1)], hit(1.5, 1.8, .1, 0, .98, -.1),

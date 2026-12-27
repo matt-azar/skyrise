@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from 3cbf78926e15e458b393a9ea3ee7cdbb as ffa54c2c402d061fb97083d608d59ef4
+
+[ext_resource type="PackedScene" path="res://art/models/deep_stone/sill.glb" id="ext_1"]
+
+[node name="DeepSill" type="StaticBody3D" unique_id=1759436326]
+
+[node name="Sill0" parent="." unique_id=1282563270 instance=ExtResource("ext_1")]

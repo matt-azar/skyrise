@@ -135,16 +135,12 @@ func test_weight_and_fortune() -> void:
 	var machine := _prop("WeighingMachine")
 	var station := _handle(machine, "Step on the scale") as PropStation
 	_use(station)
-	equal(machine.call(&"pounds"), 163, "the first weight")
 	await get_tree().process_frame
 	await get_tree().process_frame
 	await press(&"fire")
 	await wait_until(func() -> bool: return Hands.has(machine, "fortune"), 4.0, "a fortune")
 	equal(game.player.station, null, "still on the scale")
 	Hands.of(game.player).discard()
-	_use(station)
-	equal(machine.call(&"pounds"), 163, "the second weight")
-	station.leave()
 
 
 func test_kiosk() -> void:

@@ -108,6 +108,8 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - New activities extend `ActivityStation`, or `ScreenStation` if they have an interface on a screen. Don't write separate camera or input handling.
 - Things whose state should be remembered join the `persist` group and provide `capture()` and `restore(state)`.
 - `Hands.of(player).take(held)` gives the player something to carry. F uses it, Q puts it down, and other things can ask `Hands.has(self, "id")`. `Captions` shows subtitles and numbered answers.
+- Every scale shows `Player.POUNDS`, and what the player carries counts nowhere. A telephone rings only to answer something the player did, or once in a save for a step of a story.
+- A thing taken from its place and put back uses `game/props/kept_place.gd`, so that no second one is left behind.
 - A prop's script extends `Prop`, which makes parts, lamps, sounds and words. `handle("Open", size, at, action)` is something to use, and `station(...)` holds the camera and sends keys to its `pressed` signal. Call `remember()` and write `capture()` and `restore(state)` to keep its state.
 - `game/props/` has parts for any floor: `hinged.gd` (cupboards, fridges, ovens), `tap.gd` and `waste_bin.gd`.
 - Q held throws what the player carries, and R held turns it before the eyes. `Stuff` guesses from an item's title what it is made of, which decides its sound, bounce, rolling and breaking. Set `made_of` where the title misleads, and `precious` on anything glass that can't be fetched again. Set `own_throw` where F already throws it, so that Q does the same. A thrown thing also works bells and switches (`Interactable.KNOCKED`), and loose things are in the group `loose_things`.

@@ -38,7 +38,7 @@ def define(g):
         *[lathe([[0, 0], [.07, 0], [.09, .05], [.07, .1], [.04, .12], [.055, .2], [.035, .32], [.03, .32]], -1.0 + i * .27, .39 + r * .55, 0, "#7d6a45 r0.38 m0.7" if (i + r) % 3 else "#3a4a44 r0.4 m0.5", 10) for r in range(3) for i in range(8) if (i * 5 + r * 3) % 7 != 0 and i != 4]], merge=True)
     add("deep_cask", [s(.6, .3, .12, 0, 0, -.3, WOOD), s(.6, .3, .12, 0, 0, .3, WOOD), tube([[0, .42, .5], [0, .42, .6], [0, .36, .6]], .016, "#7d6a45 r0.38 m0.7"), hit(.55, .8, 1.0, 0, 0, 0)], [thing("barrel_oak", 0, .6, -.46, 0, 1.1, turn=[90, 0, 0])], merge=True)
     # Fallen vault: broken stone and brick from wall to wall.
-    add("deep_rubble", [hit(4.6, 1.5, 1.4, 0, 0, -.8), hit(4.2, 1.0, .7, 0, 0, .25), hit(3.6, .5, .5, 0, 0, .85), b(.22, .22, 3.0, .6, 1.1, .2, WOOD, turn=[35, 20, 0]), b(.2, .2, 2.6, -1.2, .8, .3, WOOD, turn=[-28, -30, 10])], [stone("fallen_vault")], merge=True)
+    add("deep_rubble", [hit(4.1, .75, 1.2, 0, 0, -.14), hit(2.95, 1.08, 1.1, 0, 0, -.14), hit(1.8, 1.4, .9, -.1, 0, -.2), hit(2.9, .55, .5, .2, 0, .68), hit(3.4, .25, .55, 0, 0, -.98), b(.22, .22, 3.0, .6, 1.1, .2, WOOD, turn=[35, 20, 0]), b(.2, .2, 2.6, -1.2, .8, .3, WOOD, turn=[-28, -30, 10])], [stone("fallen_vault")], merge=True)
     add("deep_boulders", [hit(1.0, .7, .8, 0, 0, 0), hit(.5, .4, .5, .7, 0, .26)], [stone("boulders_a")]); add("deep_boulders_b", [hit(1.1, .5, .6, .05, 0, -.05), hit(.5, .4, .5, -.42, 0, .3), hit(.4, .3, .4, .72, 0, .22)], [stone("boulders_b")])
     for name in ("edge_a", "edge_b", "edge_c", "edge_brick", "sill"): add("deep_" + name, models=[stone(name)])
     for wide in (1.6, 2.0): add(f"deep_sill_timber_{int(wide * 10)}", [b(wide + .1, .12, .2, 0, -.075, z, "deep_wood", r=.03, turn=[0, a, 0]) for z, a in ((-.105, .6), (.105, -.5))], [stone("sill_litter")], merge=True)
@@ -65,7 +65,7 @@ def define(g):
     ring_ = lambda n, r, y, z=0: [[math.cos(math.tau * i / n) * r, y, z + math.sin(math.tau * i / n) * r] for i in range(n + 1)]
     pipe = [cyl(.42, 4.0, 0, .62 - 2.0, 0, IRON, turn=[0, 0, 90]), cyl(.56, .07, -1.96, .62 - .035, 0, IRON, turn=[0, 0, 90]), cyl(.56, .07, 1.96, .62 - .035, 0, IRON, turn=[0, 0, 90]), s(.3, .42, .6, -1.2, 0, 0, STONE), s(.3, .42, .6, 1.2, 0, 0, STONE), *[{**cyl(.03, .16, x, .62 + math.sin(a) * .245 - .08, math.cos(a) * .245, "#6d6f68 r0.4 m0.7"), "turn": [0, 0, 90]} for x in (-1.96, 1.96) for a in [math.tau * i / 8 for i in range(8)]]]
     add("deep_main_pipe", pipe, merge=True)
-    add("deep_pipe_bend", [cyl(.42, 3.2, 0, 0, 0, IRON), cyl(.56, .08, 0, .9, 0, IRON), cyl(.56, .08, 0, 2.4, 0, IRON), sph(.44, .44, .44, 0, .4, 0, IRON, 16), {**cyl(.42, .8, 0, .22, 0, IRON), "turn": [0, 0, 90]}, cyl(.62, .1, 0, 0, 0, STONE)], merge=True)
+    add("deep_pipe_bend", [cyl(.42, 3.2, 0, 0, 0, IRON), cyl(.56, .08, 0, .9, 0, IRON), cyl(.56, .08, 0, 2.4, 0, IRON), sph(.44, .44, .44, 0, .4, 0, IRON, 16), {**cyl(.412, .8, 0, .22, 0, IRON), "turn": [0, 0, 90]}, cyl(.62, .1, 0, 0, 0, STONE)], merge=True)
     add("deep_coal_heap", [s(.12, 1.0, 2.4, -1.3, 0, 0, WOOD), s(.12, 1.0, 2.4, 1.3, 0, 0, WOOD), s(2.6, 1.0, .12, 0, 0, -1.2, WOOD), hit(2.4, .7, 1.4, 0, 0, -.5)], [thing("coal_heap")], merge=True)
     # A boat only just begun: a keel and ribs on blocks.
     ribs = [b(3.6, .12, .09, 0, .45, 0, WOOD), *[s(.3, .45, .3, x, 0, 0, WOOD) for x in (-1.3, 0, 1.3)]]
@@ -123,7 +123,7 @@ def fill(g):
     for i, (x, z, yaw, st, y) in enumerate([(-14.94, -6.4, -90, 1, 1.35), (-10.3, -12.14, 180, 1, 1.35), (-39.34, -6, 90, 1, 1.35), (.84, 21, -90, 1, 1.35), (3.16, 24, 90, 1, 1.35), (20.66, -2, 90, 1, 1.35), (-26.16, .5, -90, 0, 1.35), (2.84, -17.9, -90, 0, 1.35), (47.84, 25.4, -90, 1, -.65)]): put(f"matches_{i}", "deep_matches", x, z, yaw, y, st)
     put("chalk", "deep_chalk", -10.9, -18.35, 0, .94); put("chalk_low", "deep_chalk", -35.0, 5.4, 0, .02, 0)
     for n, x, z, hung, st, y in [("quay", 6.9, 7.6, False, 1, 0), ("porch", -11.3, 16.2, False, 1, 0), ("boathouse", 4.0, 26.9, False, 1, 0), ("west", -42.4, -16.9, False, 1, 0), ("passage", 5.4, -10.6, True, 1, 0), ("cistern", 51.8, -11, False, 1, 0), ("cistern_s", 34.4, 3.9, False, 1, 0),
-                                 ("sump", 23, 33.4, False, 1, -2), ("pool", -32, 32.2, False, 1, 0), ("ring", -10, -8, False, 0, 0), ("piles", -34.9, 16, False, 0, 0), ("last", 12.7, 20.4, False, 0, 0)]:
+                                 ("sump", 23, 33.4, False, 1, -2), ("pool", -29.6, 32.5, False, 1, 0), ("ring", -10, -8, False, 0, 0), ("piles", -34.9, 16, False, 0, 0), ("last", 12.7, 20.4, False, 0, 0)]:
         put(f"lantern_{n}", "deep_lantern", x, z, 0, y, st, hung=hung)
     for i, (x, z, y) in enumerate([(-22.6, 13.2, wat), (14.2, -23.3, wat), (-45.9, -9.4, wat), (31, 24.6, wat - 2), (-37.8, 20.4, wat)]): put(f"bottle_{i + 1}", "deep_bottle", x, z, 0, y, note=f"bottle_{i + 1}")
     for n, x, z, yaw, text in SIGNS: put(f"sign_{n}", "deep_sign", x, z, yaw, 2.05 if n not in ("passage", "well") else 1.7, text=text)

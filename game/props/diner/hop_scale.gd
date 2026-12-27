@@ -1,7 +1,7 @@
 class_name DinerHopScale
 extends Prop
-## A penny scale that tells fortunes. The needle goes all the way round and always
-## comes back to the same two words.
+## A penny scale that tells fortunes. The needle goes almost all the way round before it
+## comes back to the weight.
 
 const DIAL := Vector3(0, 1.42, 0.125)
 const FORTUNES: Array[String] = [
@@ -42,9 +42,9 @@ func _weigh(_player: Player) -> void:
 	_tween.tween_property(_needle, "rotation:z", -TAU * 0.86, 1.1).set_trans(Tween.TRANS_QUAD)
 	_tween.tween_property(_needle, "rotation:z", -TAU * 0.36, 0.7).set_trans(Tween.TRANS_SINE)
 	_tween.tween_property(_needle, "rotation:z", -TAU * 0.53, 0.5).set_trans(Tween.TRANS_SINE)
-	_tween.tween_property(_needle, "rotation:z", -TAU * 0.5, 0.4).set_trans(Tween.TRANS_SINE)
+	_tween.tween_property(_needle, "rotation:z", -TAU * Player.POUNDS / 300.0, 0.4).set_trans(Tween.TRANS_SINE)
 	_tween.tween_callback(func() -> void:
-		Captions.say(self, "Just right. The card says: “%s”" % FORTUNES[_next % FORTUNES.size()], 5.0)
+		Captions.say(self, "%d pounds. The card says: “%s”" % [Player.POUNDS, FORTUNES[_next % FORTUNES.size()]], 5.0)
 		_next += 1)
 	_tween.tween_interval(4.0)
 	_tween.tween_property(_needle, "rotation:z", 0.0, 0.9).set_trans(Tween.TRANS_QUAD)
