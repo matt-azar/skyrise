@@ -50,6 +50,9 @@ func _on_used(player: Player) -> void:
 		sound("subway_chop", Vector3(0, 1.0, 0), -2.0)
 		Captions.say(self, "Chopped. Good for one passage.")
 		fact("subway_ticket_chopped")
+	elif Hands.has(self, "subway_pass"):
+		sound("subway_notch", Vector3(0, 1.0, 0), -8.0)
+		Captions.say(self, "Passes are not chopped. You may go through.")
 	else:
 		sound("subway_lever_stuck", Vector3(0, 1.0, 0), -12.0)
 		Captions.say(self, "You need a ticket. They are sold at the window.")

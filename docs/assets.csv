@@ -6777,6 +6777,49 @@ art/models/moon_shell/,"The moon base's coves, frames, ducts, lamps, doors and a
 art/models/moon_outside/,"The moon base's hull, yard, chairs, markers and rocks, sculpted by tools/moon/models/outside_*.py",Made for Skyrise,Skyrise,Own work
 art/textures/moon_outside/,"Hull panels, quilted blankets, foil and stencils, drawn by tools/moon/models/outside_skins.py",Made for Skyrise,Skyrise,Own work
 art/models/moon_living/,"Kitchen, table, lounge, bunk bay, washroom, laundry and personal things for the moon base's living quarters, made by tools/moon/models/living_*.py",Made for Skyrise,Skyrise,Own work
+art/models/subway_wheelset/,"Pair of subway wheels on an axle, made by tools/subway/models.py",Made for Skyrise,Skyrise,Own work
+art/models/subway_river_column/,"Riveted column on a granite footing, made by tools/subway/models.py",Made for Skyrise,Skyrise,Own work
+art/models/subway_larkspur/,"Brass urn of larkspur, made by tools/subway/models.py",Made for Skyrise,Skyrise,Own work
+art/models/subway_backbar/,"Barber's back bar with a basin, made by tools/subway/models.py",Made for Skyrise,Skyrise,Own work
+art/models/subway_barber_chair/,"Barber's chair of 1904, made by tools/subway/models.py",Made for Skyrise,Skyrise,Own work
+art/models/subway_inspection_lamp/,"Arc lamp on a wall arm, made by tools/subway/models.py",Made for Skyrise,Skyrise,Own work
+art/models/subway_company_model/,"Model of the towns and the line on a table, made by tools/subway/models.py",Made for Skyrise,Skyrise,Own work
+art/textures/deep_ground/earth*.webp,"dry_ground_rocks, toned by tools/assets/deep_ground.py",https://polyhaven.com/a/dry_ground_rocks,Rob Tuytel,CC0
+art/textures/deep_ground/stony*.webp,"rocky_trail, toned by tools/assets/deep_ground.py",https://polyhaven.com/a/rocky_trail,Amal Kumar,CC0
+art/textures/deep_ground/mud*.webp,"brown_mud_03, toned by tools/assets/deep_ground.py",https://polyhaven.com/a/brown_mud_03,Rob Tuytel,CC0
+art/models/deep_stone/,"namaqualand_boulder_03, a scan made smaller by tools/assets/deep_stone.py",https://polyhaven.com/a/namaqualand_boulder_03,Jenelle van Heerden and Dario Barresi,CC0
+art/textures/deep_stone/,"namaqualand_boulder_03, a scan made smaller by tools/assets/deep_stone.py",https://polyhaven.com/a/namaqualand_boulder_03,Jenelle van Heerden and Dario Barresi,CC0
+art/models/deep_stone/,"namaqualand_boulder_04, a scan made smaller by tools/assets/deep_stone.py",https://polyhaven.com/a/namaqualand_boulder_04,Jenelle van Heerden,CC0
+art/textures/deep_stone/,"namaqualand_boulder_04, a scan made smaller by tools/assets/deep_stone.py",https://polyhaven.com/a/namaqualand_boulder_04,Jenelle van Heerden,CC0
+art/models/deep_stone/,"namaqualand_boulder_05, a scan made smaller by tools/assets/deep_stone.py",https://polyhaven.com/a/namaqualand_boulder_05,Jenelle van Heerden and Dario Barresi,CC0
+art/textures/deep_stone/,"namaqualand_boulder_05, a scan made smaller by tools/assets/deep_stone.py",https://polyhaven.com/a/namaqualand_boulder_05,Jenelle van Heerden and Dario Barresi,CC0
+art/models/deep_stone/,"namaqualand_boulder_06, a scan made smaller by tools/assets/deep_stone.py",https://polyhaven.com/a/namaqualand_boulder_06,Jenelle van Heerden and Greg Zaal,CC0
+art/textures/deep_stone/,"namaqualand_boulder_06, a scan made smaller by tools/assets/deep_stone.py",https://polyhaven.com/a/namaqualand_boulder_06,Jenelle van Heerden and Greg Zaal,CC0
+art/models/deep_stone/,"namaqualand_boulders_01, a scan made smaller by tools/assets/deep_stone.py",https://polyhaven.com/a/namaqualand_boulders_01,Jenelle van Heerden and Greg Zaal,CC0
+art/textures/deep_stone/,"namaqualand_boulders_01, a scan made smaller by tools/assets/deep_stone.py",https://polyhaven.com/a/namaqualand_boulders_01,Jenelle van Heerden and Greg Zaal,CC0
+art/models/deep_stone/,"namaqualand_rocks_01, a scan made smaller by tools/assets/deep_stone.py",https://polyhaven.com/a/namaqualand_rocks_01,Jenelle van Heerden and Greg Zaal,CC0
+art/textures/deep_stone/,"namaqualand_rocks_01, a scan made smaller by tools/assets/deep_stone.py",https://polyhaven.com/a/namaqualand_rocks_01,Jenelle van Heerden and Greg Zaal,CC0
+art/models/deep_stone/,"namaqualand_stones_01, a scan made smaller by tools/assets/deep_stone.py",https://polyhaven.com/a/namaqualand_stones_01,Jenelle van Heerden and Greg Zaal,CC0
+art/textures/deep_stone/,"namaqualand_stones_01, a scan made smaller by tools/assets/deep_stone.py",https://polyhaven.com/a/namaqualand_stones_01,Jenelle van Heerden and Greg Zaal,CC0
+art/models/deep_stone/,"Blocks, bricks, broken brickwork and pebbles, sculpted by tools/assets/deep_stone.py",Made for Skyrise,Skyrise,Own work
+art/textures/deep_stone/,"worn_rock_natural_01, the grain of the blocks",https://polyhaven.com/a/worn_rock_natural_01,Rob Tuytel and Dimitrios Savva,CC0
+art/textures/deep_ground/map.png,"What the ground is where, painted by tools/assets/deep_ground.py",Made for Skyrise,Skyrise,Own work
+art/models/deep_cornerstone/,"The cornerstones, their lime and crumbs, sculpted by tools/assets/deep_cornerstone.py",Made for Skyrise,Skyrise,Own work
+art/textures/deep_cornerstone/,"Letters, lime and baked relief, made by tools/assets/deep_cornerstone.py",Made for Skyrise,Skyrise,Own work
+art/textures/deep_cornerstone/block*.webp,"worn_rock_natural_01, the grain of the stone",https://polyhaven.com/a/worn_rock_natural_01,Rob Tuytel and Dimitrios Savva,CC0
+art/models/deep_rock/,"Rock walls and the cut bank, sculpted by tools/assets/deep_rock.py and deep_strata.py",Made for Skyrise,Skyrise,Own work
+art/textures/deep_strata/,"Layers of the ground, made by tools/assets/deep_strata.py",Made for Skyrise,Skyrise,Own work
+art/textures/deep_strata/,"excavated_soil_wall, the grain of the earth",https://polyhaven.com/a/excavated_soil_wall,Amal Kumar,CC0
+art/textures/deep_cornerstone/baulks*.webp,"oak_veneer_01, the grain of the timber",https://polyhaven.com/a/oak_veneer_01,Jenelle van Heerden,CC0
+art/pictures/deep_views/,"Manhattan in six years, modeled and rendered by tools/deep/views.py, with skies and plants from Poly Haven (kloppenheim_06, kloofendal_48d_partly_cloudy, evening_road_01, belfast_sunset, qwantani_dusk_2 and qwantani_moonrise skies; jacaranda_tree, tree_small_02, fir_sapling_medium, searsia_lucida, grass_medium_02, namaqualand_boulder_02, rock_moss_set_01, dead_tree_trunk_02)",https://polyhaven.com,"Skyrise; Greg Zaal, Jarod Guest, Sergej Majboroda, Dimitrios Savva, Rob Tuytel, Rico Cilliers, James Ray Cock, Jenelle van Heerden and Kless Gyzen",Own work with CC0 parts
+art/models/deep_chamber/,"The stone slab, panel, cab and table of the lowest chamber, and what lies on the table, made by tools/deep/chamber_models.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_deep_year_1609.ogg,"Waves, reeds and geese at dawn, made by tools/audio/basement_chamber.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_deep_year_1664.ogg,"Gulls, a mallet and a mill, made by tools/audio/basement_chamber.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_deep_year_1791.ogg,"Carts, a church bell and rigging, made by tools/audio/basement_chamber.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_deep_year_1846.ogg,"Carts and a paddle steamer, made by tools/audio/basement_chamber.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_deep_year_1931.ogg,"Traffic, horns and rivets, made by tools/audio/basement_chamber.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_deep_year_2091.ogg,"Still water and a buoy, made by tools/audio/basement_chamber.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_elevated.ogg,"A train on the elevated railway, made by tools/audio/basement_chamber.py",Made for Skyrise,Skyrise,Own work
 art/models/stepping_stone/,"A worn stepping stone, made by tools/assets/stepping_stone.py",Made for Skyrise,Skyrise,Own work
 art/models/studio_things/,"Mugs, pencils, headphones, a hair dryer, cushions, snacks and a foam boulder of the television studio, made by tools/assets/studio_things.py",Made for Skyrise,Skyrise,Own work
 art/models/white_room_table/,"Food, silver, bedding, giant books and door furniture of the white room, made by tools/assets/white_room_table.py",Made for Skyrise,Skyrise,Own work

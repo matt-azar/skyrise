@@ -1,20 +1,22 @@
 [gd_scene format=3]
-; built from 5b25b75312c521ba60cf46984fd38ceb as 7dde1dc83b840cdd663a761bfed9926e
+; built from b88d54c28f9e6ab89f2eda654ca20243 as 609b629f22945b552722b472e973d478
 
-[ext_resource type="PackedScene" path="res://art/models/basement_boulders/basement_boulders.gltf" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/deep_stone/boulders_a.glb" id="ext_1"]
 
-[sub_resource type="ArrayMesh" id="box_1"]
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1, 0.7, 0.8)
 
 [sub_resource type="BoxShape3D" id="box_2"]
-size = Vector3(1.2, 0.6, 0.9)
+size = Vector3(0.5, 0.4, 0.5)
 
 [node name="DeepBoulders" type="StaticBody3D" unique_id=243452690]
 
-[node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
-mesh = SubResource("box_1")
-
 [node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.2, 0.26)
 shape = SubResource("box_2")
 
-[node name="BasementBoulders2" parent="." unique_id=1324216835 instance=ExtResource("ext_1")]
+[node name="BouldersA2" parent="." unique_id=291579861 instance=ExtResource("ext_1")]

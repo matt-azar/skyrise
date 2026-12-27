@@ -344,25 +344,9 @@ func _build_pair(number: int) -> void:
 	add_child(body)
 	Blocks.add_shape(body, "Solid", Vector3(0.8, 0.8, 1.6), Vector3(0, RAIL + 0.4, 0))
 	var axle := pivot(Vector3(0, RAIL + RADIUS, 0), body)
-	BarMesh.once("subway_wheel_pair", axle, _build_wheels.bind(axle))
+	part(SubwayModels.mesh("wheelset", "Wheelset"), Vector3.ZERO, axle)
 	_pairs.append(body)
 	_axles.append(axle)
 	handle("Push the wheels", Vector3(0.94, 0.86, 1.44), Vector3(0, RAIL + 0.43, 0), _on_pushed.bind(number), body)
 	for side: int in 2:
 		handle("Strike the wheel", Vector3(0.66, 0.66, 0.16), Vector3(0, RAIL + RADIUS, 0.86 * (-1.0 if side == 0 else 1.0)), _on_struck.bind(number, side), body)
-
-
-func _build_wheels(axle: Node3D) -> void:
-	cylinder(0.062, 1.36, Vector3.ZERO, STEEL, axle).rotation.x = PI / 2.0
-	cylinder(0.05, 1.78, Vector3.ZERO, STEEL, axle).rotation.x = PI / 2.0
-	for side: float in [-1.0, 1.0]:
-		# The outline runs from the inner face to the outer one: flange, tread, rim.
-		var rim := lathe([Vector2(0.33, -0.055), Vector2(0.435, -0.055), Vector2(0.442, -0.04), Vector2(0.41, -0.022), Vector2(0.405, 0.055), Vector2(0.395, 0.062), Vector2(0.34, 0.062), Vector2(0.33, 0.05), Vector2(0.33, -0.055)], Vector3(0, 0, side * 0.72), STEEL, axle)
-		rim.rotation.x = side * PI / 2.0
-		var hub := lathe([Vector2(0, -0.075), Vector2(0.115, -0.075), Vector2(0.125, -0.06), Vector2(0.12, 0.06), Vector2(0.095, 0.085), Vector2(0.06, 0.09), Vector2(0, 0.09)], Vector3(0, 0, side * 0.72), CAST, axle)
-		hub.rotation.x = side * PI / 2.0
-		for i: int in 9:
-			var turned := TAU * i / 9.0
-			var way := Vector3(cos(turned), sin(turned), 0)
-			var spoke := rounded(Vector3(0.25, 0.062, 0.05), 0.02, way * 0.222 + Vector3(0, 0, side * 0.72), CAST, axle)
-			spoke.rotation.z = turned

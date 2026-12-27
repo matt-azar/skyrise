@@ -1,0 +1,61 @@
+[gd_scene format=3]
+; built from 8f02cccd99207cd073261dbb5d5b1c89 as 6992355336d628b594fb3a8f1a5fd01a
+
+[ext_resource type="PackedScene" path="res://art/models/subway_company_model/company_model.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/basement/subway/company_model.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(2.7, 0.7, 1.42)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(1.42, 0.7, 2.7)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(1.95, 0.7, 1.95)
+
+[sub_resource type="BoxShape3D" id="box_4"]
+size = Vector3(3.4, 0.16, 1.41)
+
+[sub_resource type="BoxShape3D" id="box_5"]
+size = Vector3(1.41, 0.16, 3.4)
+
+[node name="SubwayCompanyModel" type="StaticBody3D" unique_id=242681303]
+script = ExtResource("ext_2")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("box_3")
+
+[node name="Box4Shape" type="CollisionShape3D" parent="." unique_id=760532560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)
+shape = SubResource("box_4")
+
+[node name="Box5Shape" type="CollisionShape3D" parent="." unique_id=799667953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)
+shape = SubResource("box_5")
+
+[node name="Box6Shape" type="CollisionShape3D" parent="." unique_id=838803346]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 0.78, 0)
+shape = SubResource("box_4")
+
+[node name="Box7Shape" type="CollisionShape3D" parent="." unique_id=877938739]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 0.78, 0)
+shape = SubResource("box_5")
+
+[node name="CompanyModel7" parent="." unique_id=581472225 instance=ExtResource("ext_1")]
+
+[node name="Car" parent="CompanyModel7" index="0" unique_id=682977065]
+visible = false
+
+[node name="Ferry" parent="CompanyModel7" index="2" unique_id=736386971]
+visible = false
+
+[editable path="CompanyModel7"]

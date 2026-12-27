@@ -138,28 +138,6 @@ def rowboat():
     return prop([cyl(0.085, 0.112, -0.45, 0.388, 0, "#ffc070 r0.3 g3")], [thing("rowboat"), thing("lantern_red", -0.45, 0.296, 0)], merge=True)
 
 
-def round_bench():
-    parts, places = [], []
-    for i in range(8):
-        a = math.tau * (i + 0.5) / 8
-        x, z = math.sin(a), math.cos(a)
-        yaw = math.degrees(a)
-        parts += [b(0.98, 0.06, 0.5, x * 1.05, 0.42, z * 1.05, WOOD, turn=[0, yaw, 0]), b(0.7, 0.5, 0.05, x * 0.82, 0.48, z * 0.82, WOOD, turn=[0, yaw, 0]), b(0.08, 0.42, 0.4, 1.02 * math.sin(math.tau * i / 8), 0, 1.02 * math.cos(math.tau * i / 8), WOOD, turn=[0, math.degrees(math.tau * i / 8), 0])]
-        places.append({"at": [rn(x * 1.1), 0.48, rn(z * 1.1)], "yaw": rn(yaw), "size": [0.75, 1.2, 0.6]})
-    parts += [cyl(1.5, 0.1, 0, 0.95, 0, WOOD), hit(1.7, 0.95, 1.7, 0, 0, 0), lathe([[0, 0], [0.3, 0], [0.26, 0.1], [0.5, 0.4], [0.54, 0.44], [0.46, 0.44], [0, 0.38]], 0, 1.05, 0, "#8a6a34 r0.4 m0.6")]
-    import random
-    dice = random.Random(4)
-    for i in range(26): # Larkspur, cut this morning.
-        a, r, h = dice.uniform(0, math.tau), dice.uniform(0, 0.34), dice.uniform(0.35, 0.8)
-        x, z = r * math.cos(a), r * math.sin(a)
-        parts.append(tube([[x * 0.4, 0, z * 0.4], [x * 1.5, h, z * 1.5]], 0.007, "#3a6a3c r0.8", y=1.42, sides=4))
-        for k in range(5):
-            t = 0.45 + 0.13 * k
-            w = 0.085 - 0.012 * k
-            parts.append(sph(w, w * 0.8, w, x * (0.4 + 1.1 * t), 1.42 + h * t, z * (0.4 + 1.1 * t), "#4b4aa0 r0.8" if (i + k) % 3 else "#7a5fae r0.8", sides=6))
-    return prop(parts, merge=True, seats=places)
-
-
 def wheel_shop():
     """Track for loose wheelsets, with a turntable at the origin. The main track runs along X and the scrap siding along +Z."""
     rail, tie, timber = "#837c70 r0.32 m0.8", "#3a2c21 r0.9", "subway_planks"
@@ -254,11 +232,17 @@ KINDS = {
     "subway_track_board": prop([], script=PATH + "track_board"),
     "subway_signals": prop([s(2.7, 0.42, 0.6, 0, 0, 0.0, IRON), b(2.8, 0.05, 0.72, 0, 0.4, 0, "#57514b r0.45 m0.6"), *[b(0.05, 0.03, 0.6, (i - 4.5) * 0.27, 0.45, 0, IRON) for i in range(10)], b(2.6, 0.06, 0.06, 0, 0.86, -0.34, BRASS), *[cyl(0.03, 0.42, x, 0.45, -0.34, BRASS) for x in (-1.28, 0, 1.28)]], merge=True, script=PATH + "signals"),
     "subway_signal": prop([b(0.3, 0.62, 0.16, 0, -0.31, 0.02, BLACK, r=0.03), *[lathe([[0.1, 0], [0.12, 0.1], [0.11, 0.1], [0.095, 0]], 0, y - 0.05, 0.15, BLACK, turn=[90, 0, 0]) for y in (0.12, -0.12)], s(0.1, 2.5, 0.1, 0, -2.8, 0, IRON)], merge=True, script=PATH + "signal_lamp"),
-    "subway_barber_chair": prop([cyl(0.62, 0.06, 0, 0, 0, NICKEL), cyl(0.2, 0.4, 0, 0.06, 0, NICKEL), hit(0.6, 0.5, 0.6, 0, 0, 0)], script=PATH + "barber_chair"),
-    "subway_barber_shelf": prop([s(2.0, 0.05, 0.42, 0, 0.9, 0.1, "#cfc8b8 r0.2"), b(2.0, 0.24, 0.36, 0, 0.66, 0.08, WOOD), s(0.08, 0.9, 0.34, -0.9, 0, 0.08, WOOD), s(0.08, 0.9, 0.34, 0.9, 0, 0.08, WOOD), b(1.4, 1.1, 0.02, 0, 1.12, -0.08, "#a9b4b0 r0.04 m1"), b(1.52, 0.06, 0.05, 0, 2.22, -0.07, WOOD), b(1.52, 0.06, 0.05, 0, 1.06, -0.07, WOOD), *[b(0.06, 1.1, 0.05, x * 0.73, 1.12, -0.07, WOOD) for x in (-1, 1)],
-                                 *[cyl(0.06, 0.16 + 0.03 * (i % 3), -0.5 + 0.11 * i, 0.95, 0.0, ["#7a3a1c r0.15", "#2b4a4a r0.15", "#c79a45 r0.15", "#e4ddcc r0.2"][i % 4]) for i in range(5)], cyl(0.1, 0.07, -0.3, 0.95, 0.2, "#e4ddcc r0.2"), b(0.02, 0.02, 0.16, 0.34, 0.95, 0.14, NICKEL), b(0.03, 0.03, 0.08, -0.72, 1.28, 0.16, BRASS)], merge=True, script=PATH + "barber_things"),
+    "subway_barber_chair": prop([hit(0.66, 0.5, 0.66, 0, 0, 0)], script=PATH + "barber_chair"),
+    "subway_barber_shelf": prop([b(1.48, 0.86, 0.006, 0, 1.08, -0.178, "#93a09c r0.06 m0.7"), b(1.64, 1.0, 0.08, 0, 1.01, -0.235, "#33200f r0.6"), hit(2.0, 0.92, 0.46, 0, 0, 0), hit(1.9, 1.4, 0.12, 0, 0.92, -0.14)],
+                                [sculpted("backbar"), *[model("barber_bottles", x, 1.518, -0.115, i * 50, only=[f"Tonic{n}"], scale=0.8) for i, (x, n) in enumerate(((-0.77, 0), (-0.67, 1), (-0.56, 2), (0.56, 3), (0.67, 4), (0.77, 5)))],
+                                 *[model("barber_bottles", x, 0.91, z, i * 70, only=[f"Tonic{n}"]) for i, (x, z, n) in enumerate(((-0.86, -0.08, 3), (-0.72, -0.1, 5), (-0.62, -0.06, 0)))]], merge=False, script=PATH + "barber_things"),
+    "subway_larkspur": prop([hit(0.4, 0.45, 0.4, 0, 0, 0)], [sculpted("larkspur")]),
+    "subway_drowned_car": prop([], script=PATH + "drowned_car"),
+    "subway_inspection_lamp": prop([], [sculpted("inspection_lamp", only=["Arm"])], script=PATH + "inspection_lamp"),
+    "subway_company_model": prop([hit(2.7, 0.7, 1.42, 0, 0, 0), hit(1.42, 0.7, 2.7, 0, 0, 0), hit(1.95, 0.7, 1.95, 0, 0, 0), hit(3.4, 0.16, 1.41, 0, 0.7, 0), hit(1.41, 0.16, 3.4, 0, 0.7, 0), {**hit(3.4, 0.16, 1.41, 0, 0.7, 0), "turn": [0, 45, 0]}, {**hit(1.41, 0.16, 3.4, 0, 0.7, 0), "turn": [0, 45, 0]}],
+                                 [sculpted("company_model", only=["Table", "City"])], script=PATH + "company_model"),
     "subway_barber_pole": prop([lathe([[0, 0], [0.04, 0], [0.09, 0.06], [0.09, 0.1], [0, 0.1]], 0, 0.02, 0.16, BRASS), lathe([[0, 0], [0.09, 0], [0.09, 0.04], [0.05, 0.1], [0.07, 0.15], [0.05, 0.2], [0, 0.21]], 0, 0.78, 0.16, BRASS), b(0.05, 0.05, 0.16, 0, 0.06, 0.08, BRASS), b(0.05, 0.05, 0.16, 0, 0.82, 0.08, BRASS), b(0.12, 0.95, 0.02, 0, 0.0, 0.01, WOOD)], merge=True, script=PATH + "barber_pole"),
-    "subway_brougham": brougham(), "subway_handcar": handcar(), "subway_toilet": toilet(), "subway_stove": stove(), "subway_rowboat": rowboat(), "subway_round_bench": round_bench(),
+    "subway_brougham": brougham(), "subway_handcar": handcar(), "subway_toilet": toilet(), "subway_stove": stove(), "subway_rowboat": rowboat(),
     "subway_basin": prop([b(0.62, 0.14, 0.46, 0, 0.72, 0.0, "#e4ddcc r0.15", r=0.05), b(0.46, 0.02, 0.32, 0, 0.845, 0.02, "#b8b2a2 r0.15"), b(0.62, 0.22, 0.04, 0, 0.84, -0.21, "#e4ddcc r0.15"), cyl(0.12, 0.72, 0, 0, -0.04, "#e4ddcc r0.15"), hit(0.6, 0.86, 0.46, 0, 0, 0), b(0.5, 0.7, 0.015, 0, 1.3, -0.215, "#a9b4b0 r0.05 m1"), b(0.56, 0.04, 0.03, 0, 2.0, -0.21, WOOD), b(0.56, 0.04, 0.03, 0, 1.26, -0.21, WOOD)], merge=True, script="tap", ),
     "subway_mutoscope": prop([lathe([[0, 0], [0.24, 0], [0.18, 0.08], [0.08, 0.16], [0.07, 0.6], [0.16, 0.72], [0, 0.74]], 0, 0, 0, IRON, solid=True), cyl(0.62, 0.3, 0, 0.92, 0, DEEP_RED, turn=[0, 0, 90]), b(0.3, 0.3, 0.02, 0, 0.9, 0.31, BRASS), b(0.3, 0.24, 0.26, 0, 1.34, 0.12, DEEP_RED, turn=[-20, 0, 0]), b(0.24, 0.1, 0.03, 0, 1.44, 0.27, BLACK, turn=[-20, 0, 0]), b(0.5, 0.16, 0.06, 0, 1.66, 0.03, DEEP_RED, r=0.02), b(0.04, 0.2, 0.04, 0, 1.5, 0.0, IRON), hit(0.5, 1.6, 0.5, 0, 0, 0)], merge=True, script=PATH + "mutoscope"),
     "subway_urn": prop([*table(1.8, 0.7, 0.84, "#cfc8b8 r0.2"), lathe([[0, 0], [0.13, 0], [0.13, 0.04], [0.06, 0.08], [0.17, 0.18], [0.18, 0.42], [0.13, 0.5], [0.05, 0.54], [0.03, 0.6], [0, 0.61]], 0, 0.84, 0, NICKEL), tube([[0, 0.07, 0.14], [0, 0.07, 0.22], [0, 0.03, 0.22]], 0.012, BRASS, y=0.88), cyl(0.3, 0.02, -0.5, 0.84, 0, "#ece6d6 r0.2")], [*[thing("mug_white", 0.42 + 0.12 * (i % 3), 0.84, -0.1 + 0.14 * (i // 3), yaw=i * 70, scale=0.85) for i in range(6)], *[model("food_roll", x, 0.858, z, yaw, scale=0.95) for x, z, yaw in ((-0.57, 0.02, 0), (-0.48, -0.05, 80), (-0.45, 0.05, 200))]], merge=True, script=PATH + "urn"),
@@ -273,14 +257,14 @@ KINDS = {
                                b(0.4, 0.14, 0.26, 0.55, 0.29, 0, DEEP_RED)],
                               [*[thing("wrench", -1.0 + 0.16 * i, 1.72 - 0.2 * size, -0.342, scale=size) for i, size in enumerate((1.25, 1.1, 0.95, 0.8, 0.7))], *[model("cross_pein_hammer", x, 1.45, -0.32, scale=size) for x, size in ((0.0, 1.5), (0.2, 1.3), (0.38, 1.1))],
                                model("handsaw_wood", 0.78, 1.5, -0.32, turn=[0, 90, 0]), thing("rope_coil", 1.02, 1.8, -0.343), thing("wrench", 0.3, 0.9, 0.1, scale=0.7, turn=[-90, 30, 0]), thing("can_red", 0.8, 0.9, 0.05, scale=0.7)], merge=True),
-    "subway_wheelset": prop([cyl(0.12, 1.66, 0, 0.41 - 0.83, 0, STEEL, turn=[90, 0, 0]), *[cyl(0.82, 0.1, 0, 0.41 - 0.05, z, STEEL, turn=[90, 0, 0]) for z in (-0.72, 0.72)], *[cyl(0.54, 0.112, 0, 0.41 - 0.056, z, "#2a211c r0.8", turn=[90, 0, 0]) for z in (-0.72, 0.72)], hit(0.8, 0.8, 1.6, 0, 0, 0)], merge=True),
+    "subway_wheelset": prop([hit(0.8, 0.8, 1.6, 0, 0, 0), *[b(0.12, 0.05, 0.16, x, 0, z, "subway_planks", solid=True, turn=[0, 0, 18 if x < 0 else -18]) for x in (-0.24, 0.24) for z in (-0.72, 0.72)]], [sculpted("wheelset", 0, 0.41, 0, turn=[0, 0, 13])]),
     "subway_lockers": prop([s(2.4, 1.9, 0.45, 0, 0, 0, GREEN), *[b(0.36, 1.7, 0.02, -1.0 + 0.4 * i, 0.1, 0.225, "#2e4438 r0.4") for i in range(6)], *[b(0.03, 0.1, 0.03, -0.87 + 0.4 * i, 0.95, 0.24, BRASS) for i in range(6)], *[b(0.2, 0.012, 0.022, -1.0 + 0.4 * i, 1.55 + 0.05 * k, 0.227, BLACK) for i in range(6) for k in range(3)]], merge=True),
     "subway_cot": prop([s(1.95, 0.06, 0.8, 0, 0.36, 0, IRON), *[cyl(0.035, h, x * 0.96, 0, z * 0.38, IRON) for x, h in ((-1, 0.95), (1, 0.7)) for z in (-1, 1)], *[b(0.02, 0.02, 0.76, x * 0.96, y, 0, IRON) for x, y in ((-1, 0.9), (-1, 0.72), (1, 0.66))]], [thing("bedding_rust", 0, 0.415)], merge=True, seats=seats(2, 1.6, 0.56, 0.1, deep_=0.7)),
     "subway_coats": prop([lathe([[0, 0], [0.24, 0], [0.22, 0.03], [0.04, 0.08], [0.025, 0.2], [0.025, 1.75], [0.04, 1.78], [0, 1.84]], 0, 0, 0, WOOD), *[tube([[0, 0, 0], [0.12 * x, 0.02, 0.12 * z], [0.16 * x, 0.1, 0.16 * z]], 0.01, BRASS, y=1.6) for x, z in ((1, 0), (-1, 0), (0, 1), (0, -1))], hit(0.3, 1.7, 0.3, 0, 0, 0)], [thing("coat_black", 0.17, 1.68, 0, yaw=90), thing("top_hat_black", -0.15, 1.7, 0, turn=[0, 0, 8], scale=0.85)], merge=True),
     "subway_settee": prop([hit(1.7, 0.46, 0.7, 0, 0, 0), hit(1.7, 0.6, 0.14, 0, 0.42, -0.32), *[hit(0.16, 0.36, 0.68, x * 0.77, 0.3, 0) for x in (-1, 1)], *stored("settee", 1.76, 1.03, 0.76, 0, 0, -0.03)], merge=True, seats=seats(2, 1.4, 0.52, 0.05)),
     "subway_rug": prop([b(5.0, 0.012, 3.4, 0, 0, 0, "#5a1c1c r0.98"), b(4.7, 0.014, 3.1, 0, 0, 0, "#22283a r0.98"), b(4.5, 0.016, 2.9, 0, 0, 0, "#5a1c1c r0.98"), b(1.6, 0.018, 1.6, 0, 0, 0, "#a88a50 r0.98", turn=[0, 45, 0]), b(1.3, 0.02, 1.3, 0, 0, 0, "#22283a r0.98", turn=[0, 45, 0])], merge=True),
     "subway_fireplace": prop([s(1.9, 1.15, 0.3, 0, 0, 0, "hotel_marble"), b(2.1, 0.08, 0.42, 0, 1.15, 0.03, "hotel_marble"), b(0.95, 0.78, 0.06, 0, 0.0, 0.14, "#14110f r0.9"), b(1.6, 0.03, 0.5, 0, 0, 0.38, "hotel_marble"), *[cyl(0.09, 0.6, -0.22 + 0.15 * i, -0.18, 0.2, "#2a1c14 r0.9", turn=[0, 0, 84]) for i in range(1)], b(0.5, 0.05, 0.14, 0, 0.1, 0.2, "#ff6a28 r0.8 g1.6"), b(1.3, 0.9, 0.02, 0, 1.5, -0.05, "#a9b4b0 r0.05 m1"), b(1.42, 1.02, 0.02, 0, 1.44, -0.065, "#a88a50 r0.4 m0.6"), *[cyl(0.1, 0.26, x * 0.8, 1.23, 0.03, "#2b344a r0.2") for x in (-1, 1)]], merge=True),
-    "subway_street_steps": prop([*[b(1.7, 0.18 * (i + 1), 0.3, 0, 0, 1.9 - 0.3 * i, STONE) for i in range(16)], hit(1.7, 3.5, 5.0, 0, 0, -0.4), *[b(0.03, 1.9, 0.03, -0.8 + 0.16 * i, 0, 2.12, IRON) for i in range(11)], *[b(1.7, 0.05, 0.05, 0, y, 2.12, IRON) for y in (0.1, 1.0, 1.85)], b(0.12, 0.16, 0.06, 0.1, 0.95, 2.15, BRASS), b(0.1, 3.5, 5.0, -0.86, 0, -0.4, CREAM), b(1.8, 0.8, 0.2, 0, 2.7, -2.75, "subway_brick"), b(1.3, 0.012, 0.03, 0, 2.95, -2.64, "#bfe0ff r0.5 g4")], merge=True),
+    "subway_street_steps": prop([*[b(1.7, 0.18 * (i + 1), 0.3, 0, 0, 1.9 - 0.3 * i, STONE) for i in range(16)], *[b(1.5, 0.007, 0.07, 0.04, 0.18 * (i + 1), 1.99 - 0.3 * i, IRON) for i in range(16)], *[b(1.66, 0.036, 0.05, 0.02, 0.18 * (i + 1) - 0.034, 2.044 - 0.3 * i, STONE, r=0.012) for i in range(16)], hit(1.7, 3.5, 5.0, 0, 0, -0.4), *[b(0.03, 1.9, 0.03, -0.8 + 0.16 * i, 0, 2.12, IRON) for i in range(11)], *[b(1.7, 0.05, 0.05, 0, y, 2.12, IRON) for y in (0.1, 1.0, 1.85)], b(0.12, 0.16, 0.06, 0.1, 0.95, 2.15, BRASS), b(0.1, 3.5, 5.0, -0.86, 0, -0.4, CREAM), b(1.8, 0.8, 0.2, 0, 2.7, -2.75, "subway_brick"), b(1.3, 0.012, 0.03, 0, 2.95, -2.64, "#bfe0ff r0.5 g4")], merge=True),
     "subway_shutter": prop([b(2.2, 2.5, 0.04, 0, 0, 0.02, "#3c4a40 r0.5 m0.4"), *[b(2.2, 0.03, 0.02, 0, 0.08 + 0.11 * i, 0.05, "#2a352d r0.5 m0.4") for i in range(22)], b(2.5, 0.4, 0.1, 0, 2.5, 0.05, WOOD), *[b(0.14, 2.5, 0.08, x * 1.17, 0, 0.04, WOOD) for x in (-1, 1)]], merge=True),
     "subway_trough": prop([s(1.8, 0.6, 0.7, 0, 0, 0.1, "#6a6458 r0.8"), b(1.6, 0.02, 0.5, 0, 0.59, 0.1, "#1c2a2a r0.05"), s(0.4, 1.3, 0.24, 0, 0, -0.3, "#6a6458 r0.8")], merge=True, script="tap"),
     "subway_hay": prop([hit(1.0, 0.4, 0.5, 0, 0, 0), hit(1.0, 0.4, 0.5, 0.15, 0, 0.55), hit(1.0, 0.4, 0.5, 0.05, 0.4, 0.25)], [thing("straw_bale", x, y, z, yaw, 1.05) for x, y, z, yaw in ((0, 0, 0, 0), (0.15, 0, 0.55, 180), (0.05, 0.4, 0.25, 3))], merge=True),
@@ -303,7 +287,7 @@ VIEWS = [
     view("waiting", -15.5, 1.67, 11.5, 50, 0), view("parcels", -9.2, 1.67, 0.6, 40, -6), view("dispatcher", 8.6, 1.67, -14.6, 128, -4), view("passage", 12, 1.67, -18.2, 90, 0), view("washroom", -21, 1.67, -7, 320, -6), view("parlor", 18, 1.67, -16.5, 300, -4),
     view("street_foot", -33, 1.67, -20.8, 325, 0), view("map_lobby", 41, 1.67, -15.5, 40, 2), view("tower", 47.5, 1.67, 14, 165, -10), view("relay", 40.5, 1.67, 15, 90, 0), view("porters", -27, 1.67, 14, 105, -4), view("barber", -10.5, -1.33, 36.2, 235, -4),
     view("lanterns", 14, -1.33, 35.8, 195, -3), view("workshop", -43.5, 1.67, 16, 105, -22), view("pit", -57.6, -3.7, 27.95, 90, 8), view("junction", 44, -1.33, 22.2, 262, 0), view("bend", 84, -1.33, 23.4, 255, 0), view("ghost", 172, -1.33, 39.5, 258, 0),
-    view("crossing", 201.5, -1.33, 43, 218, -6), view("terminus", 246, -1.33, 37, 262, 3), view("rotunda", 267, -1.33, 33, 0, 6), view("track_end", 280, -1.33, 42, 240, -4), view("bed", -30, -2.4, 26.2, 270, 5),
+    view("crossing", 201.5, -1.33, 43, 218, -6), view("terminus", 246, -1.33, 37, 262, 3), view("rotunda", 267, -1.33, 33.4, 0, 4), view("track_end", 280, -1.33, 42, 240, -4), view("bed", -30, -2.4, 26.2, 270, 5),
 ]
 
 
@@ -311,7 +295,7 @@ def fill(put, lit, lights):
     """What stands about in the larger rooms, and the light that comes back from pale tiles."""
     things = {
         "crates": [(-4.3, 13.75, 0), (12.6, 36.2, 20), (9.3, 36.1, 0), (-76.5, 31, 0), (-50, 36, 40), (-46, 13.9, 0), (-60, 24.6, 10), (15.4, 5.6, 80), (38.4, 11.6, 0), (177, 38.0, 5), (62, 29.5, 0)],
-        "trunks": [(-16.4, 12.2, 180), (-27.5, -5.3, 0), (31.4, -4.6, 30), (22, 17.7, 0), (247, 34.8, 0), (-21.6, 17.75, 0), (15.2, -24.8, 90)],
+        "trunks": [(-16.4, 12.2, 180), (-27.5, -5.3, 0), (31.4, -4.6, 30), (33, 17.7, 0), (247, 34.8, 0), (-27, 17.75, 0), (15.2, -24.8, 90)],
         "barrel": [(8.9, 41.4, 0), (-77, 33, 0), (-54, 13.6, 0), (-63.6, 36.4, 0), (17, -13.3, 0), (183.6, 37.6, 0), (-39.8, 34.3, 0)],
         "table": [(-3.2, -11.8, 0), (-10.7, 40.8, 90), (19, -19.4, 0), (15, 38.4, 0), (36, 15, 0), (-18, -11, 0)],
         "chair": [(-3.2, -12.7, 0), (-3.2, -10.9, 180), (18.6, -18.5, 180), (19.4, -20.3, 0), (14.7, 39.3, 180), (15.3, 37.5, 0), (-1.6, 41.3, 180), (6.2, -15.8, 0), (44, 13.6, 0)],
@@ -319,14 +303,14 @@ def fill(put, lit, lights):
         "book_shelf": [(25, -25.66, 0), (28.5, -14.33, 180), (-9.6, -8.6, 90)],
         "can_shelf": [(15.6, 41.6, 180), (-74, 13.4, 0), (-57.6, 36.55, 180)],
         "coats": [(7.2, -6.2, 0), (42.6, 13.6, 0), (21.5, 35.5, 0)],
-        "bench": [(-11.6, 37.2, 90), (35.4, -14.45, 180), (41.0, -29.55, 0), (-18, -8.6, 0), (-18, -13.2, 180), (-12.4, 13.45, 0), (-31.6, 12.55, 180), (260.4, 24, 90), (34.6, -13.5, 0)],
+        "bench": [(-11.6, 37.2, 90), (35.4, -14.45, 180), (41.0, -29.55, 0), (-18, -8.6, 0), (-18, -13.2, 180), (-11.6, 13.45, 0), (-32.2, 12.55, 180), (34.6, -13.5, 0)],
         "bench_double": [(38, -20, 90), (38, -25, 90), (0, 9.4, 0)],
         "settee": [(20.4, -14.6, 180), (17.4, -19.4, 90)],
         "lockers": [(-69.3, 36.6, 180), (-33.4, 16.6, 180)],
         "stove": [(8.8, -13.9, 0), (-46.6, 25.6, 0)],
         "wheelset": [(-69, 31.4, 0), (-54, 24, 40)],
         "rug": [(-3.4, -11.4, 0)],
-        "parcel_shelf": [(12.6, 13.33, 0), (-36.4, 13.33, 0)],
+        "parcel_shelf": [(-3.9, 13.33, 0), (-36.4, 13.33, 0)],
     }
     for kind, places in things.items():
         for i, (x, z, yaw) in enumerate(places):
@@ -375,7 +359,7 @@ def build(props, lights):
     # The train, the track and the signals.
     put("train", "train", 10, TRACK1)
     put("handcar", "handcar", -20, TRACK2)
-    put("dead_car", "dead_car", -67, TRACK2, floor=BED)
+    put("dead_car", "dead_car", -66.5, TRACK2, floor=BED)
     put("points", "points", 56, (TRACK1 + TRACK2) / 2, floor=BED)
     for lever, s_at, side, yaw in ((1, 80, 1.75, -90), (4, 97, 1.75, -90), (5, 214, 1.78, -90), (6, 301, 1.78, -90), (7, 124, 1.78, 90)):
         x, z, way = track_point(s_at)
@@ -581,13 +565,13 @@ def build(props, lights):
     pic("s_tunnel", "tunnel", 41.86, 19, -90, -0.7, frame="none", across=3.0)
     pic("s_barber", "barber", -9, 34.85, 180, -0.16, frame="none")
     pic("s_lanterns", "lanterns", 15, 34.85, 180, -0.36, frame="none")
-    pic("s_way_out", "way_out", 22.5, 17.14, 0, -0.08, frame="none")
-    pic("s_way_out_w", "way_out", -22.5, 17.14, 0, -0.08, frame="none")
+    pic("s_way_out", "way_out", 22.5, 17.165, 0, 0.17, frame="none")
+    pic("s_way_out_w", "way_out", -22.5, 17.165, 0, 0.17, frame="none")
     # The barber and the lantern room.
     put("barber_chair_a", "barber_chair", -7.6, 39.6)
     put("barber_chair_b", "barber_chair", -4.4, 39.6)
-    put("barber_shelf_a", "barber_shelf", -7.6, 41.72, 180)
-    put("barber_shelf_b", "barber_shelf", -4.4, 41.72, 180)
+    put("barber_shelf_a", "barber_shelf", -7.6, 41.62, 180)
+    put("barber_shelf_b", "barber_shelf", -4.4, 41.62, 180)
     put("barber_pole", "barber_pole", -6.9, 34.87, 180, floor=-1.75)
     put("barber_wait_a", "chair", -0.5, 37.0, -90)
     put("barber_wait_b", "chair", -0.5, 37.8, -90)
@@ -630,8 +614,11 @@ def build(props, lights):
     put("ghost_crates", "crates", 197.4, 38.4)
     put("tile", "mosaic_tile", 195.7, 38.9, 25)
     paper("ghost_note", "ghost_note", 181.6, 37.5, 10, PLATFORM + 0.475)
-    put("rowboat", "rowboat", 209, 50.2, 12, floor=-4.86)
-    lights.append(Lt("boat_lamp", 208.3, 50.2, -3.6, e=2.2, r=8, c="#ffb45e", panel=False))
+    put("rowboat", "rowboat", 208.6, 62.9, 4, floor=-4.86)
+    put("inspection_lamp", "inspection_lamp", 213, 42.12, floor=-1.55)
+    paper("lamp_card", "lamp_card", 214.1, 42.12, 0, -1.5, True)
+    paper("track_card", "track_card", 233.4, 42.12, 0, -1.4, True)
+    lights.append(Lt("boat_lamp", 208.1, 62.9, -3.6, e=2.0, r=7, c="#ffb45e", panel=False))
     # Harbor End.
     for i, x in enumerate((252.6, 281.3)):
         pic(f"name_end{i}", "name_far", x, 34.12, 0, -0.98, frame="stone")
@@ -643,24 +630,26 @@ def build(props, lights):
     put("call_end", "call_button", 271.2, 34.13, 0, floor=-1.55, stop="harbor")
     put("end_mouth", "track_mouth", 289.88, FAR, -90, floor=BED)
     put("end_stop", "buffer", 287.0, FAR, floor=BED)
-    put("end_phone", "telephone", 259.13, 30.5, 90, floor=-1.35, place="harbor")
-    put("flowers", "round_bench", 267, 26.5)
-    pic("stars", "stars", 267, 26.5, 0, 5.3, frame="none", down=True, glow=0.5)
-    put("urn", "urn", 271, 19.5)
-    put("urn_steam", "steam", 271, 19.5, y=1.5)
-    put("mutoscope", "mutoscope", 262.4, 19.6)
-    put("mutoscope_b", "scale", 260.2, 19.45)
-    put("end_table", "table", 273.9, 27, -90)
-    put("end_chair", "chair", 273.0, 27, 90)
-    paper("visitors", "visitors", 273.9, 26.8, -90, PLATFORM + 0.765)
-    paper("news_end", "tomorrow", 273.9, 27.45, -90, PLATFORM + 0.765)
-    put("end_clock", "wall_clock", 267, 19.13, 0, floor=0.1)
-    pic("end_map", "line_map", 274.87, 30.8, -90, -0.7)
+    put("end_phone", "telephone", 270.6, 33.87, 180, floor=-1.35, place="harbor")
+    put("company_model", "company_model", 267, 26.5)
+    put("urn", "urn", 269.9, 19.55)
+    put("urn_steam", "steam", 269.9, 19.55, y=1.5)
+    put("mutoscope", "mutoscope", 264.1, 19.6)
+    put("mutoscope_b", "scale", 265.2, 19.45)
+    put("end_table", "table", 274.35, 27, -90)
+    put("end_chair", "chair", 273.45, 27, 90)
+    paper("visitors", "visitors", 274.35, 26.8, -90, PLATFORM + 0.765)
+    paper("news_end", "tomorrow", 274.35, 27.45, -90, PLATFORM + 0.765)
+    put("end_clock", "wall_clock", 267, 19.13, 0, floor=0.35)
+    pic("end_name", "name_far", 267, 19.12, 0, -0.62, frame="stone")
+    pic("end_map", "line_map", 274.87, 24.6, -90, -0.7)
+    put("rotunda_settee_a", "settee", 259.6, 24.3, 90)
+    put("rotunda_settee_b", "settee", 259.6, 28.7, 90)
     paper("end_timetable", "timetable", 270.2, 34.14, 0, -1.4, True)
     fill(put, lit, lights)
     # For when the power is off.
     for i, (x, z, yaw, y) in enumerate(((0.95, 1.42, 0, 2.55), (-13.87, 9.6, 90, 2.4), (13.87, 4.4, -90, 2.4), (-33.87, 11.4, 90, 2.4), (-14.13, 4.4, -90, 2.4), (-21.3, -16.62, 180, 2.4), (6, -16.62, 180, 2.4), (-26.13, -29, -90, 2.4), (14.13, 5, 90, 2.4), (41.87, -10, -90, 2.4), (42.87, -28.5, -90, 2.4), (20, 13.13, 0, 0.9), (-20, 13.13, 0, 0.9),
-                                            (-8, 17.13, 0, -0.35), (15.4, 17.13, 0, -0.35), (-38, 17.13, 0, -0.35), (33, 17.134, 0, -0.35), (-14, 34.87, 180, -0.35), (12, 34.87, 180, -0.35), (-42.13, 21.6, -90, -1.6), (-77.87, 27, 90, -1.6), (58, 21.13, 0, -0.9), (171.5, 37.13, 0, -0.6), (208, 42.13, 0, -0.6), (246, 34.13, 0, -0.6), (284, 34.13, 0, -0.6), (274.87, 24, -90, -0.4), (9.88, -8, -90, 2.4), (49.87, 18.5, -90, 2.4))):
+                                            (-8, 17.13, 0, -0.35), (15.4, 17.13, 0, -0.35), (-38, 17.13, 0, -0.35), (33, 17.134, 0, -0.35), (-14, 34.87, 180, -0.35), (12, 34.87, 180, -0.35), (-42.13, 21.6, -90, -1.6), (-77.87, 27, 90, -1.6), (58, 21.13, 0, -0.9), (171.5, 37.13, 0, -0.6), (208, 42.13, 0, -0.6), (246, 34.13, 0, -0.6), (284, 34.13, 0, -0.6), (274.87, 29.4, -90, -0.4), (9.88, -8, -90, 2.4), (49.87, 18.5, -90, 2.4))):
         put(f"emergency_{i}", "basement_emergency", x, z, yaw, floor=y)
     s_at, n = track_length(90), 0
     while s_at < track_length(STRAIGHT):

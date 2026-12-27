@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from de408132edf410b0a00bf18c446d8458 as 01a1c5fe2d0dc80d8c6f1edd8ece7b6e
+
+[ext_resource type="PackedScene" path="res://art/models/deep_rock/dig.glb" id="ext_1"]
+
+[node name="DeepRockDig" type="StaticBody3D" unique_id=1582395829]
+
+[node name="Dig0" parent="." unique_id=1990584134 instance=ExtResource("ext_1")]

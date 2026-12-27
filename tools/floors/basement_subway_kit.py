@@ -13,7 +13,8 @@ BENT = RADIUS * math.sin(BEND)      # How far east each bend reaches.
 STRAIGHT = CURVE + 2 * BENT
 FAR_EDGE = FAR - LIP
 IRON, STEEL, OAK, BRASS = "#33191a r0.5 m0.2", "#57514b r0.4 m0.8", "subway_oak", "brass"
-STONE = "#a89b84 r0.7"
+STONE = "subway_step"
+TREAD = "#8a7d66 r0.35 m0.7"
 CREAM, OX, GRIMY = "subway_cream", "subway_oxblood", "subway_grimy"
 
 ROOMS = []
@@ -73,6 +74,25 @@ class Area:
 
     def place(self):
         return P("set_" + self.id, "subway_set_" + self.id, self.x, self.z, y=-ground(self.x, self.z) or None)
+
+
+def sculpted(name, x=0, y=0, z=0, yaw=0, only=None, scale=None, turn=None):
+    """One of the models of tools/subway/models.py."""
+    made = model("subway_" + name, x, y, z, yaw, scale, only, turn)
+    return {**made, "scene": f"res://art/models/subway_{name}/{name}.glb"}
+
+
+def treads(x0, y0, z, width, rise, run, way=1):
+    """The edges of a flight of stone steps that goes up along X from x0, as floor data's `stairs` builds it: a rounded
+    lip on each step and an iron plate with ribs let into it."""
+    steps = round(rise / 0.178)
+    high, deep_ = rise / steps, run / (steps - 1)
+    parts = []
+    for i in range(steps):
+        x, y = x0 + way * i * deep_, y0 + (i + 1) * high
+        parts += [b(0.05, 0.036, width, x + way * 0.012, y - 0.033, z, STONE, r=0.012), b(0.07, 0.007, width - 0.16, x + way * 0.055, y, z, IRON)]
+        parts += [b(0.008, 0.004, width - 0.18, x + way * (0.032 + 0.0155 * k), y + 0.007, z, TREAD) for k in range(4)]
+    return parts
 
 
 def trim(area, rect, y, gaps=None, high=1.15, mat=OX, cap="#8d7448 r0.5", frieze=None, deep_=0.03, sides="nswe"):

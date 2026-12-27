@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from 17b97f73becfcee9adcd7e707d5f0dff as e5d8d6b9291083e4b4413e7f9f5b6c5a
+
+[ext_resource type="PackedScene" path="res://art/models/deep_rock/squeeze.glb" id="ext_1"]
+
+[node name="DeepRockSqueeze" type="StaticBody3D" unique_id=1056346019]
+
+[node name="Squeeze0" parent="." unique_id=2122464116 instance=ExtResource("ext_1")]

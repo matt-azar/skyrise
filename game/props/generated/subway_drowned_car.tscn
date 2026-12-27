@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 6c35f06da07eeb2a82fb5efd05a45fa3 as e3af2bb32031507db6040c24bb8ac7ab
+
+[ext_resource type="Script" path="res://game/props/basement/subway/drowned_car.gd" id="ext_1"]
+
+[node name="SubwayDrownedCar" type="StaticBody3D" unique_id=1576100216]
+script = ExtResource("ext_1")

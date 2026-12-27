@@ -85,7 +85,7 @@ static func build(prop: Prop, parent: Node3D, paint: String, inside := "deep_woo
 			var path := PackedVector3Array()
 			for j: int in 6:
 				path.append(_point(along, 0.12 + 0.16 * j, side, 0.035, 0.0))
-			ribs.append_from(Shapes.tube(path, 0.015, Blocks.material(planks), 5), 0, Transform3D.IDENTITY)
+			ribs.append_from(Shapes.loose(Shapes.tube(path, 0.015, Blocks.material(planks), 5)), 0, Transform3D.IDENTITY)
 	ribs.set_material(Blocks.material(planks))
 	prop.part(ribs.commit(), Vector3.ZERO, parent)
 	for i: int in 4:

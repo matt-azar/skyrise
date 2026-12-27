@@ -33,7 +33,22 @@ Every section's machines and games work, and none of them blocks the way.
 | Freight | A forklift and shipping orders, letters to sort, pneumatic tubes, a parcel conveyor and packing table, and claim tickets for the lost and found |
 | Machine halls | Boilers to stoke, a traveling crane, a steam organ and a chess problem. A coal bucket on a rail that feeds all five boilers (`plant_coal_bucket`, `plant_stoker`), safety valves to set (`plant_safety_valve`) and blocks of ice to slide at a target (`plant_ice_lane`) |
 | Vault and shelter | The vault door, deposit boxes and their keys, the shelter's own power, a filmstrip and a periscope. Table tennis in the canteen (`vault_table_tennis`) and a marble run in the dormitory (`vault_marble_run`) |
-| Subway | A car to ride or drive, a handcar, the signal tower and a telegraph. Horseshoes in the carriage court (`subway_horseshoe_pit`) and wheels to test and sort in the workshop (`subway_wheel_shop`) |
+| Subway | A car to ride or drive, a handcar, the signal tower and a telegraph. Horseshoes in the carriage court (`subway_horseshoe_pit`) and wheels to test and sort in the workshop (`subway_wheel_shop`). An arc lamp to turn on the drowned car at the river crossing (`subway_inspection_lamp`), and at Harbor End the company's model of the line, whose drawer opens when its car stands at Tallow Street (`subway_company_model`) |
 | Waterworks | A rowboat, sluices, a beam engine, fishing, stones to skip and a dig. Floating lights on the lost pool (`deep_pool_lights`) and a row of sounding stones with one missing (`deep_stone_row`) |
 
 `tools/floors/basement_<section>.py` lays out each section, with scripts in `game/props/basement/<section>/` and tests in `tests/test_basement_<section>*.gd`.
+
+The ground of B9 is one material, `deep_ground`, in every room: worn earth, gravel along the walls, and mud and puddles between the piles. A painted map (`art/textures/deep_ground/map.png`) says what lies where, so nothing changes at a doorway. After moving a wall, a doorway or a lamp down there, run `tools/assets/deep_ground.py --map`, and `tools/assets/deep_rock.py` for the rooms cut in rock. The stones come from `tools/assets/deep_stone.py` and the six cornerstones from `deep_cornerstone.py`. Each of these files says at its top how to run it.
+
+The vaults over B8 get an arch on two pillars about every 4 m. `raise_vaults()` in `basement_deep.py` moves each one clear of openings, lamps and furniture, or leaves it out, so run the script again after moving any of these.
+
+## The chamber
+
+Six meters under B9 is the tower's lobby again, cut in stone. It opens once the six cornerstones are read, so it has to be worth the search.
+
+- The stone cab has a button for each cornerstone's year: 1609, 1664, 1791, 1846, 1931 and 2091. The slab closes, the cab rumbles, and when it opens the windows look out on Manhattan in that year. The worn button leads back to today, with the dark lake behind the glass.
+- Each year leaves one thing on the table, which can be carried off. After all six, a small stone tower stands in the middle. Turned, it runs the windows through the years. Nothing down there is explained in words.
+- `DeepChamber` (`chamber.gd`) is the room and the ride. `DeepYears` (`years.gd`) has each year's light, birds, smoke and what passes by. `DeepKeepsake` is a thing from the table.
+- `panes.gdshader` puts three round pictures at 46, 170 and 1300 m, so the view shifts as the player walks. Only the current year's pictures are in memory.
+- The pictures are rendered from models: `tools/deep/views_fetch.py` gets the skies and plants, `views.py YEAR` renders and `views_grade.py YEAR` makes the game's pictures. Then run `tools/assets/compress.py art/pictures/deep_views`. A place or size of something that moves is in both `views.py` and `years.gd`.
+- `tools/deep/chamber_models.py` carves the slab, panel, cab, table and keepsakes. `tools/audio/basement_chamber.py` makes the sounds.

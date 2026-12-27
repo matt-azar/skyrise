@@ -5,6 +5,8 @@ extends Prop
 
 const ID := &"deep_stone"
 const SPEED := 11.0
+const HEAP := "res://art/models/deep_stone/pebbles.glb" ## From tools/assets/deep_stone.py.
+const STONE := "res://art/models/deep_stone/pebble.glb"
 
 var best := 0
 var _slate: Label3D
@@ -12,12 +14,7 @@ var _slate: Label3D
 
 func _ready() -> void:
 	remember()
-	for i: int in 22:
-		var turn := i * 2.4
-		var out := sqrt(i / 22.0) * 0.32
-		var stone := part(Shapes.sphere(Vector3(0.13, 0.035, 0.1), Blocks.material("#3d4142 r0.45" if i % 3 else "#55534c r0.5"), 9),
-				Vector3(cos(turn) * out, 0.02 + 0.1 * (1.0 - out / 0.32), sin(turn) * out))
-		stone.rotation = Vector3(sin(turn) * 0.3, turn, cos(turn) * 0.3)
+	part(_stone(HEAP), Vector3.ZERO)
 	handle("Take a flat stone", Vector3(0.8, 0.35, 0.8), Vector3(0, 0.15, 0), _on_used)
 	box(Vector3(0.5, 0.36, 0.02), Vector3(0, 0.62, -0.42), "#1d2422 r0.7")
 	box(Vector3(0.56, 0.42, 0.012), Vector3(0, 0.62, -0.43), "deep_wood_own")
@@ -25,13 +22,19 @@ func _ready() -> void:
 	_show()
 
 
+static func _stone(path: String) -> Mesh:
+	var scene := (load(path) as PackedScene).instantiate()
+	var mesh := (scene.get_child(0) as MeshInstance3D).mesh
+	scene.free()
+	return mesh
+
+
 func _on_used(player: Player) -> void:
 	var item := Held.new(ID, "Flat stone", Vector3(0.1, 0.03, 0.08))
 	item.verb = "Skip it"
 	item.own_throw = true
 	var mesh := MeshInstance3D.new()
-	mesh.mesh = Shapes.sphere(Vector3(0.1, 0.028, 0.08), Blocks.material("#3d4142 r0.45"), 10)
-	mesh.position.y = 0.014
+	mesh.mesh = _stone(STONE)
 	item.add_child(mesh)
 	item.on_use = _throw
 	Hands.of(player).take(item)
@@ -82,7 +85,7 @@ class Skipper extends Node3D:
 
 	func _ready() -> void:
 		var mesh := MeshInstance3D.new()
-		mesh.mesh = Shapes.sphere(Vector3(0.1, 0.028, 0.08), Blocks.material("#3d4142 r0.45"), 8)
+		mesh.mesh = DeepPebbles._stone(STONE)
 		mesh.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 		add_child(mesh)
 

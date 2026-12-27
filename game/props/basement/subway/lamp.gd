@@ -37,11 +37,11 @@ func _make() -> Mesh:
 	match style:
 		"chandelier":
 			for i: int in 8:
-				tool.append_from(bulb, 0, Transform3D(Basis.IDENTITY, Vector3(cos(TAU * i / 8.0), 0, sin(TAU * i / 8.0)) * 0.45 + Vector3.UP * 0.02))
+				tool.append_from(Shapes.loose(bulb), 0, Transform3D(Basis.IDENTITY, Vector3(cos(TAU * i / 8.0), 0, sin(TAU * i / 8.0)) * 0.45 + Vector3.UP * 0.02))
 		"bracket":
-			tool.append_from(bulb, 0, Transform3D(Basis.IDENTITY, Vector3(0, 0.05, 0.2)))
+			tool.append_from(Shapes.loose(bulb), 0, Transform3D(Basis.IDENTITY, Vector3(0, 0.05, 0.2)))
 		"globe":
-			tool.append_from(Shapes.sphere(Vector3.ONE * 0.26, null, 16), 0, Transform3D(Basis.IDENTITY, Vector3(0, 0.27, 0.26)))
+			tool.append_from(Shapes.loose(Shapes.sphere(Vector3.ONE * 0.26, null, 16)), 0, Transform3D(Basis.IDENTITY, Vector3(0, 0.27, 0.26)))
 		"shade":
-			tool.append_from(bulb, 0, Transform3D(Basis.IDENTITY, Vector3(0, 0.12, 0)))
+			tool.append_from(Shapes.loose(bulb), 0, Transform3D(Basis.IDENTITY, Vector3(0, 0.12, 0)))
 	return tool.commit()

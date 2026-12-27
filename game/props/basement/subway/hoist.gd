@@ -14,10 +14,7 @@ var _goal := 0.0
 func _ready() -> void:
 	remember()
 	_load = pivot(Vector3.ZERO)
-	cylinder(0.055, 1.6, Vector3(0, 0.41, 0), "#57514b r0.4 m0.8", _load).rotation.x = PI / 2.0
-	for z: float in [-0.72, 0.72]:
-		cylinder(0.41, 0.1, Vector3(0, 0.41, z), "#57514b r0.4 m0.8", _load).rotation.x = PI / 2.0
-		cylinder(0.27, 0.112, Vector3(0, 0.41, z), "#2a211c r0.8", _load).rotation.x = PI / 2.0
+	part(SubwayModels.mesh("wheelset", "Wheelset"), Vector3(0, 0.41, 0), _load)
 	tube([Vector3(0, 0.45, -0.5), Vector3(0, 1.0, 0), Vector3(0, 0.45, 0.5)], 0.016, "#33191a r0.5 m0.2", _load)
 	_chain = box(Vector3(0.03, 1.0, 0.03), Vector3.ZERO, "#57514b r0.4 m0.8")
 	_rattle = loop("loop_subway_chain", Vector3(0, 4.0, 0), -6.0, 24.0)

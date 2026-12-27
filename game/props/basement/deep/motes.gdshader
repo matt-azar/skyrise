@@ -3,6 +3,7 @@ shader_type spatial;
 render_mode unshaded, blend_add, depth_draw_never, shadows_disabled, cull_disabled;
 
 uniform float shown = 0.0;
+uniform vec3 tone : source_color = vec3(1.0, 0.95, 0.83);
 varying float glow;
 
 void vertex() {
@@ -18,5 +19,5 @@ void vertex() {
 
 void fragment() {
 	float d = length(UV - 0.5) * 2.0;
-	ALBEDO = vec3(1.0, 0.9, 0.66) * (1.0 - smoothstep(0.0, 1.0, d)) * max(glow, 0.0) * shown;
+	ALBEDO = tone * (1.0 - smoothstep(0.0, 1.0, d)) * max(glow, 0.0) * shown;
 }

@@ -132,18 +132,11 @@ def trucks():
 
 
 def wheels():
-    parts = []
-    for e in (-1, 1):
-        for d in (-0.95, 0.95):
-            x = e * 5.0 + d
-            parts.append(cyl(0.12, 1.7, x, 0.62 - 0.85, 0, STEEL, turn=[90, 0, 0]))
-            for z in (-0.75, 0.75):
-                parts += [cyl(0.74, 0.1, x, 0.655 - 0.05, z, STEEL, turn=[90, 0, 0]), cyl(0.82, 0.03, x, 0.655 - 0.015, z * 0.92, STEEL, turn=[90, 0, 0]), cyl(0.5, 0.112, x, 0.655 - 0.056, z, "#2a211c r0.8", turn=[90, 0, 0])]
-    return parts
+    return [sculpted("wheelset", e * 5.0 + d, 0.655, 0, scale=0.92) for e in (-1, 1) for d in (-0.95, 0.95)]
 
 
 def shell(dead=False):
-    parts = [s(2 * LONG, 0.16, 2 * HALF - 0.1, 0, FLOOR - 0.16, 0, "subway_slats"), hit(2 * LONG, 0.3, 2 * HALF - 0.1, 0, FLOOR - 0.46, 0)]
+    parts = [s(2 * LONG, 0.16, 2 * HALF - 0.1, 0, FLOOR - 0.16, 0, "subway_slats"), hit(2 * LONG - 1.6, 0.3, 2 * HALF - 0.1, 0, FLOOR - 0.46, 0)]
     parts += side_wall(-HALF, -1) + side_wall(HALF, 1)
     for x, w in DOORS: # The south doors stay shut.
         parts += [{**q, "at": [rn(q["at"][0] + x), rn(q["at"][1] + FLOOR), rn(q["at"][2] + HALF - 0.045)]} for q in door_leaf(w)]
@@ -154,11 +147,11 @@ def shell(dead=False):
             parts += seat(*sorted((e * 0.72, e * 5.68)), out)
     for x in (-6.3, 0, 6.3):
         parts.append(s(0.036, 2.1, 0.036, x, FLOOR, 0.0, BRASS))
-    return parts + roof() + trucks() + wheels()
+    return parts + roof() + trucks()
 
 
 KINDS = {
-    "subway_car_shell": prop(shell(), merge=True, seats=[{"at": [rn(e * (1.05 + 0.605 * i)), FLOOR + 0.46, z], "yaw": yaw, "size": [0.56, 2.0, 0.5]}
+    "subway_car_shell": prop(shell(), wheels(), merge=True, seats=[{"at": [rn(e * (1.05 + 0.605 * i)), FLOOR + 0.46, z], "yaw": yaw, "size": [0.56, 2.0, 0.5]}
                                                          for z, yaw in ((-1.0, 0), (1.0, 180)) for e in (-1, 1) for i in range(8)]),
     "subway_car_door": prop(door_leaf(1.0), merge=True),
     "subway_car_door_wide": prop(door_leaf(1.2), merge=True),

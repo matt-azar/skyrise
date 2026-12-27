@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from 7a301bd5610d5fa5fec52dcd8b6c4d43 as 888aa97d4b864c092daa2f78ff5d9732
+
+[ext_resource type="PackedScene" path="res://art/models/deep_stone/edge_a.glb" id="ext_1"]
+
+[node name="DeepEdgeA" type="StaticBody3D" unique_id=62552072]
+
+[node name="EdgeA0" parent="." unique_id=968386792 instance=ExtResource("ext_1")]

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from c059a04918d6cabdb0cb3fc3dc7ba8f2 as 15caae209b6e407a8538181b0e3d0462
+
+[ext_resource type="PackedScene" path="res://art/models/deep_rock/long_low.glb" id="ext_1"]
+
+[node name="DeepRockLongLow" type="StaticBody3D" unique_id=519476899]
+
+[node name="LongLow0" parent="." unique_id=1585652340 instance=ExtResource("ext_1")]

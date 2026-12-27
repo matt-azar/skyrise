@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from f6ebed57379368338d5d0c89ae0206d2 as bfde7e60bebf63bbdba31ea341da2bef
+
+[ext_resource type="PackedScene" path="res://art/models/subway_inspection_lamp/inspection_lamp.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/basement/subway/inspection_lamp.gd" id="ext_2"]
+
+[node name="SubwayInspectionLamp" type="StaticBody3D" unique_id=531914133]
+script = ExtResource("ext_2")
+
+[node name="InspectionLamp0" parent="." unique_id=1929406488 instance=ExtResource("ext_1")]
+
+[node name="Head" parent="InspectionLamp0" index="1" unique_id=22876348]
+visible = false
+
+[editable path="InspectionLamp0"]
