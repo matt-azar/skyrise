@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 287fbf202f07d7b13c18c882ec041816 as 436a5e0f2197b60f45427e31e05c387a
+; built from 2dce2365b9ab6b0e6df3c40e94dc9c86 as 84278ddf6161e2369dd6ebe6578bd587
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/ceiling.tres" id="ext_2"]
@@ -4766,7 +4766,7 @@ transform = Transform3D(-2.7101061e-08, 0, -0.62, 0, 0.62, 0, 0.62, 0, -2.710106
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.8, 0, -8)
 plays = "foley_door"
 prompt = "Slam the little door"
-reach = PackedFloat32Array(0.6, 0.9, 0.2)
+reach = PackedFloat32Array(0.7, 1.3, 0.2)
 middle = PackedFloat32Array(0, 0.7, 0)
 
 [node name="PadN0" parent="Props" unique_id=1271102395 instance=ExtResource("ext_72")]

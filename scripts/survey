@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Looks floors over for faults of layout. Works without a graphics card. Needs Pillow and numpy.
 #   scripts/survey FLOOR...            Lists blocked doorways, doors that swing into things, props inside
-#                                      walls or in the air, and surfaces in one plane, which flicker
+#                                      walls or in the air, surfaces in one plane, which flicker, solid things nobody can
+#                                      see, and how much room each stair has at both ends
 #   scripts/survey --plans FLOOR...    Plans of each storey seen from above, with and without names
 #   scripts/survey --rooms FLOOR...    The same, and two pictures of every room
 # The pictures use the plainest renderer, which needs 4 GB instead of 8. They show layout, not light.

@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 0b8076a80ff85b1536418143dd722944 as 3b8a6250cfb4204834de1fb9db1db0aa
+; built from ba0b3fe4d9ecb9e871c561e9ec82a96f as b4c9ec27997dede85b5a5875cb08b659
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/gym_pool_grate.tres" id="ext_2"]
@@ -161,7 +161,7 @@ _surfaces = [{
 }]
 
 [sub_resource type="BoxShape3D" id="box_2"]
-size = Vector3(0.2, 4, 25.4)
+size = Vector3(0.2, 4, 16.9)
 
 [sub_resource type="BoxShape3D" id="box_3"]
 size = Vector3(7.5, 4, 0.2)
@@ -181,6 +181,9 @@ size = Vector3(1.5, 0.2, 2.5314)
 [sub_resource type="BoxShape3D" id="box_8"]
 size = Vector3(0.05, 1, 0.5)
 
+[sub_resource type="BoxShape3D" id="box_9"]
+size = Vector3(0.2, 1.6, 8.5)
+
 [node name="GymPoolBasin" type="StaticBody3D" unique_id=217842472]
 script = ExtResource("ext_7")
 
@@ -188,11 +191,11 @@ script = ExtResource("ext_7")
 mesh = SubResource("box_1")
 
 [node name="Box227Shape" type="CollisionShape3D" parent="." unique_id=497918103]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 2, -4.25)
 shape = SubResource("box_2")
 
 [node name="Box228Shape" type="CollisionShape3D" parent="." unique_id=537053496]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2, 2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2, 2, -4.25)
 shape = SubResource("box_2")
 
 [node name="Box229Shape" type="CollisionShape3D" parent="." unique_id=576188889]
@@ -222,3 +225,11 @@ shape = SubResource("box_7")
 [node name="Box268Shape" type="CollisionShape3D" parent="." unique_id=1407958076]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.04, 4.5, 12.7)
 shape = SubResource("box_8")
+
+[node name="Box285Shape" type="CollisionShape3D" parent="." unique_id=1726004187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 3.2, 8.45)
+shape = SubResource("box_9")
+
+[node name="Box286Shape" type="CollisionShape3D" parent="." unique_id=1765139580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2, 3.2, 8.45)
+shape = SubResource("box_9")

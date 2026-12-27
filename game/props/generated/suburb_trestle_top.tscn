@@ -1,0 +1,23 @@
+[gd_scene format=3]
+; built from 2c23f9396a36d96627231f974a03b5d4 as 5d4aeef0aacb532d4b1c76078b094e06
+
+[ext_resource type="Material" path="res://art/materials/suburb_ply.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(29, 22)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(1.5999999, 0.02, 0.9)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(1.5999999, 0.02, 0.9)
+
+[node name="SuburbTrestleTop" type="StaticBody3D" unique_id=1689550109]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.761, 0)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.761, 0)
+shape = SubResource("box_2")
