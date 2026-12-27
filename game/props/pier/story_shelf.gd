@@ -1,6 +1,8 @@
 extends Prop
 ## Unclaimed things. The bear can be carried about, the drum and the shell still work.
 
+const Pieces := preload("res://game/props/mall/pieces.gd")
+
 var _bear: MeshInstance3D
 var _bear_handle: Interactable
 var _drum: Node3D
@@ -26,14 +28,14 @@ func _ready() -> void:
 		var hop := create_tween()
 		hop.tween_property(_drum, "position:y", 0.912, 0.03)
 		hop.tween_property(_drum, "position:y", 0.906, 0.05), _drum)
-	var shell := BowlingAssembly.new()
-	for i: int in 26: # A whelk, coil by coil
-		var t := i / 25.0
-		var a := t * TAU * 3.2
-		var r := 0.052 * pow(1.0 - t, 1.25)
-		shell.ball(Vector3.ONE * lerpf(0.085, 0.008, pow(t, 0.7)), Vector3(cos(a) * r * 0.6 + t * 0.11, 0.045 + sin(a) * r * 0.55, 0), "#cfa98a r0.55" if i % 2 == 0 else "#e0c8a8 r0.55", Vector3.ZERO, 12)
-	shell.ball(Vector3(0.05, 0.05, 0.016), Vector3(-0.02, 0.036, 0.042), "#c4705c r0.35")
-	part(shell.build(), Vector3(-0.12, 0.906, 0.17))
+	var umbrella := pivot(Vector3(-0.09, 0.519, 0.18))
+	umbrella.rotation = Vector3(0, 0.06, PI / 2.0)
+	umbrella.scale = Vector3.ONE * 0.74
+	part(Pieces.of("gym_things", "UmbrellaShut"), Vector3.ZERO, umbrella).material_override = Pieces.paint(Color("2f4a63"), 0.85)
+	part(Pieces.of("gym_things", "UmbrellaRod"), Vector3.ZERO, umbrella)
+	var shell := part(Sculpted.mesh("aquarium_sea_things", "whelk"), Vector3(-0.1, 0.95, 0.17))
+	shell.rotation = Vector3(0, 0, -1.35)
+	shell.scale = Vector3.ONE * 1.2
 	handle("Listen to the shell", Vector3(0.18, 0.13, 0.16), Vector3(-0.08, 0.96, 0.17), func(player: Player) -> void:
 		sound("museum_off_shell", Vector3(-0.08, 1.0, 0.2), -4.0)
 		Captions.say(player, "It sounds like the crowd on a pier."))

@@ -885,6 +885,7 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "bowling": [
+    "res://art/models/jazz_wear/jazz_wear.gltf",
     "res://game/core/sculpted.gdshader",
     "res://art/models/arcade_things/arcade_things.glb",
     "res://art/models/CashRegister_01/CashRegister_01.gltf",
@@ -959,6 +960,7 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "theater": [
+    "res://art/models/theater_noisemakers/theater_noisemakers.gltf",
     "res://game/core/sculpted.gdshader",
     "res://art/models/arcade_things/arcade_things.glb",
     "res://game/theater/screen.gdshader",
@@ -1081,6 +1083,9 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "mall": [
+    "res://art/models/mall_goods/mall_goods.gltf",
+    "res://art/models/mall_magic_things/mall_magic_things.gltf",
+    "res://art/models/gym_things/gym_things.gltf",
     "res://art/models/tap/tap.glb",
     "res://game/core/sculpted.gdshader",
     "res://art/models/arcade_things/arcade_things.glb",
@@ -1270,6 +1275,7 @@
     "res://art/models/rest_things/rest_things.gltf"
   ],
   "gym": [
+    "res://art/models/gym_things/gym_things.gltf",
     "res://art/models/tap/tap.glb",
     "res://art/materials/metal.tres",
     "res://art/sounds/loop_phone_dial.ogg",
@@ -1895,6 +1901,9 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "amusement_park": [
+    "res://art/models/aquarium_sea_things/aquarium_sea_things.glb",
+    "res://art/models/pier_fun_things/pier_fun_things.gltf",
+    "res://art/models/gym_things/gym_things.gltf",
     "res://game/core/sculpted.gdshader",
     "res://art/models/pier_toys/pier_toys.glb",
     "res://art/models/pier_food_things/pier_food_things.glb",

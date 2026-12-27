@@ -13,6 +13,7 @@ import importlib
 from pathlib import Path
 
 from pier_kit import *
+from made_things import bent
 
 FLOOR = "amusement_park"
 HERE = Path(__file__).resolve().parent
@@ -101,8 +102,10 @@ SHELL = {
     "pier_sign": prop([], script="pier/pier_sign"),
     "pier_string": prop([], script="pier/pier_string"),
     # A ship's lantern on a bracket, for walls.
-    "pier_lantern": prop([b(0.12, 0.3, 0.02, 0, 0, 0.01, GOLD, r=0.008), tube([[0, 0.25, 0.02], [0, 0.32, 0.1], [0, 0.28, 0.16]], 0.01, GOLD),
-                          cyl(0.13, 0.02, 0, 0.06, 0.16, GOLD), cyl(0.1, 0.15, 0, 0.08, 0.16, "#ffcf8e g1.8"), lathe([[0.075, 0], [0.05, 0.04], [0.012, 0.06]], 0, 0.23, 0.16, GOLD, sides=12)], merge=True),
+    "pier_lantern": prop([b(0.12, 0.3, 0.02, 0, 0, 0.01, GOLD, r=0.008), tube(bent([[0, 0.235, 0.02], [0, 0.285, 0.05], [0, 0.318, 0.1], [0, 0.31, 0.15], [0, 0.285, 0.16]]), 0.009, GOLD, sides=8),
+                          lathe([[0.03, 0.0], [0.055, 0.008], [0.066, 0.016], [0.066, 0.026], [0.058, 0.032], [0, 0.032]], 0, 0.05, 0.16, GOLD, sides=24), cyl(0.1, 0.15, 0, 0.08, 0.16, "#ffcf8e g1.8"),
+                          *[tube([[math.sin(a) * 0.055, 0.075, 0.16 + math.cos(a) * 0.055], [math.sin(a) * 0.055, 0.236, 0.16 + math.cos(a) * 0.055]], 0.0035, GOLD, sides=6) for a in (0.785, 2.356, 3.927, 5.498)],
+                          lathe([[0.056, 0.006], [0.072, 0], [0.076, 0.004], [0.07, 0.018], [0.052, 0.036], [0.028, 0.048], [0.014, 0.054], [0.012, 0.064], [0, 0.066]], 0, 0.228, 0.16, GOLD, sides=24)], merge=True),
 }
 
 # --- Putting it together

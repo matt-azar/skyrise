@@ -257,20 +257,21 @@ def shell(color, scale=1.0):
             y += 0.03 * abs(x) ** 3 * (0.3 + t)
             z += 0.045 * abs(x) ** 2.4 * step(0.6, 1.0, t)
         else:
-            t = (j - 0.5) / 0.5
+            t = 1 - (1 - (j - 0.5) / 0.5) ** 1.6 # Closer together near the top, where the corners turn.
             z, y = -0.16 - 0.055 * math.sin(math.pi / 2 * min(1, t * 2.2)) - 0.045 * t, 0.012 + 0.4 * t ** 1.05
-            wide = 0.212 - 0.004 * t - 0.05 * step(0.8, 1.0, t) * abs(x) ** 2
-            y -= 0.045 * step(0.75, 1.0, t) * abs(x) ** 3
-            z += 0.045 * abs(x) ** 2.4
+            down = max(0.0, 1 - (0.412 - y) / 0.095)
+            wide = 0.212 - 0.004 * t - 0.095 * (1 - math.sqrt(max(0, 1 - down * down)))
+            y += 0.012 * (1 - x * x) * step(0.6, 1.0, t)
+            z += 0.045 * abs(x) ** 2.4 * (wide / 0.21)
             y += 0.039 * abs(x) ** 3 * step(0.3, 0.0, t)
         return (x * wide * scale, y * scale, z * scale)
-    sheet = skin(20, 14, at, False)
+    sheet = skin(26, 14, at, False)
     solid = sheet.modifiers.new("thick", "SOLIDIFY")
     solid.thickness = 0.007
     solid.offset = 0
     apply(sheet)
     sheet["smooth"] = 60
-    return [tint(sheet, mottled(color, mix(color, "#000000", 0.14), 0.09), 0.38)]
+    return [tint(sheet, mottled(color, mix(color, "#000000", 0.035), 0.12), 0.38)]
 
 
 def legs(height, scale=1.0):
