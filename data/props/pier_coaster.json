@@ -2060,13 +2060,10 @@
       {"size": [0.05, 1.3, 0.05], "at": [0.25, 0, -0.16], "material": "#7d7264 r0.9", "turn": [8, 0, 0], "solid": false}
     ]},
     "pier_coaster_crate": {"merge": true, "boxes": [
-      {"size": [0.5, 0.36, 0.36], "at": [0, 0, 0], "material": "#8a7a5e r0.95"},
-      {"size": [0.52, 0.09, 0.02], "at": [0, 0.03, -0.18], "material": "#a08c69 r0.95", "solid": false},
-      {"size": [0.52, 0.09, 0.02], "at": [0, 0.03, 0.18], "material": "#a08c69 r0.95", "solid": false},
-      {"size": [0.52, 0.09, 0.02], "at": [0, 0.145, -0.18], "material": "#a08c69 r0.95", "solid": false},
-      {"size": [0.52, 0.09, 0.02], "at": [0, 0.145, 0.18], "material": "#a08c69 r0.95", "solid": false},
-      {"size": [0.52, 0.09, 0.02], "at": [0, 0.26, -0.18], "material": "#a08c69 r0.95", "solid": false},
-      {"size": [0.52, 0.09, 0.02], "at": [0, 0.26, 0.18], "material": "#a08c69 r0.95", "solid": false},
+      {"size": [0.5, 0.36, 0.36], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.48312, 0.342, 0.34627], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "crate_pine", "fit": [0.51948, 0.45, 0.4497]},
+      {"size": [0.52, 0.36, 0.3782], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "crate_pine__2", "fit": [0.51948, 0.45, 0.4497]},
+      {"size": [0.48262, 0.26415, 0.38], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "crate_pine__3", "fit": [0.51948, 0.45, 0.4497]},
       {"size": [0.11, 0.24, 0.11], "at": [-0.14, 0.36, 0.02], "material": "#7a4a2a r0.5 m0.6", "solid": false, "shape": "lathe", "points": [[0.055, 0], [0.055, 0.07], [0.02, 0.11], [0.008, 0.13], [0.004, 0.24]], "sides": 14},
       {"size": [0.12, 0.1, 0.12], "at": [0.14, 0.36, -0.06], "material": "#33506a r0.6 m0.3", "solid": false, "shape": "cylinder"},
       {"size": [0.1, 0.004, 0.1], "at": [0.14, 0.46, -0.06], "material": "#1a1512 r0.25", "solid": false, "shape": "cylinder"}

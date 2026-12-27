@@ -33,7 +33,7 @@ static func mesh(kind: String) -> ArrayMesh:
 		for face: int in 6:
 			var turn := Basis(Quaternion(Vector3.UP, FACES[face])) if face != 5 else Basis(Vector3.RIGHT, PI)
 			for at: Vector2 in PIPS[face]:
-				pips.append_from(pip, 0, Transform3D(turn, turn * Vector3(at.x * SIZE * 0.27, SIZE / 2.0, at.y * SIZE * 0.27)))
+				pips.append_from(Shapes.loose(pip), 0, Transform3D(turn, turn * Vector3(at.x * SIZE * 0.27, SIZE / 2.0, at.y * SIZE * 0.27)))
 		pips.set_material(Blocks.material(paint[2]))
 		_meshes[kind] = pips.commit(body.commit())
 	return _meshes[kind]

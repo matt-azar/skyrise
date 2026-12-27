@@ -15,9 +15,9 @@ S = "res://game/props/white_room/suite_"
 def leg(tall, x, z, thick=1.0, y=0):
     """A tapering turned leg with a gilt foot and collar."""
     t = thick
-    return [lathe([[0.012 * t, 0], [0.017 * t, 0.012], [0.012 * t, 0.03], [0, 0.03]], x, y, z, GOLD, sides=12),
-            lathe([[0.012 * t, 0.028], [0.024 * t, tall - 0.1], [0.018 * t, tall - 0.085], [0.029 * t, tall - 0.07], [0.029 * t, tall]], x, y, z, WHITE, sides=12),
-            lathe([[0.02 * t, 0], [0.026 * t, 0.006], [0.02 * t, 0.012]], x, y + tall - 0.094, z, GOLD, sides=12)]
+    return [lathe([[0.012 * t, 0], [0.017 * t, 0.012], [0.012 * t, 0.03], [0, 0.03]], x, y, z, GOLD, sides=18),
+            lathe([[0.012 * t, 0.028], [0.024 * t, tall - 0.1], [0.018 * t, tall - 0.085], [0.029 * t, tall - 0.07], [0.029 * t, tall]], x, y, z, WHITE, sides=18),
+            lathe([[0.02 * t, 0], [0.026 * t, 0.006], [0.02 * t, 0.012]], x, y + tall - 0.094, z, GOLD, sides=18)]
 
 
 def bow(w, y, z, x=0):
@@ -66,14 +66,14 @@ def chest(w, d, h, legs):
 
 def round_table():
     top, high = 1.24, 0.74
-    parts = [cyl(top - 0.1, 0.06, 0, high - 0.092, 0, WHITE), cyl(top - 0.09, 0.006, 0, high - 0.075, 0, GOLD),
+    parts = [lathe([[0, 0], [top / 2 - 0.053, 0], [top / 2 - 0.05, 0.003], [top / 2 - 0.05, 0.06]], 0, high - 0.092, 0, WHITE, sides=56), lathe([[top / 2 - 0.05, 0], [top / 2 - 0.044, 0.003], [top / 2 - 0.05, 0.006]], 0, high - 0.075, 0, GOLD, sides=56),
              lathe([[0, 0], [top / 2 - 0.03, 0], [top / 2 - 0.004, 0.012], [top / 2, 0.022], [top / 2 - 0.006, 0.032], [0, 0.032]], 0, high - 0.032, 0, WHITE, sides=56)]
     for i in range(4):
         a = math.pi / 4 + i * math.pi / 2
         parts += leg(high - 0.05, math.cos(a) * 0.5, math.sin(a) * 0.5, 1.35)
     for i in range(24): # Beads round the apron.
         a = i * math.pi / 12
-        parts.append(sph(0.016, 0.016, 0.016, math.cos(a) * 0.572, high - 0.07, math.sin(a) * 0.572, GOLD, sides=6))
+        parts.append(sph(0.016, 0.016, 0.016, math.cos(a) * 0.572, high - 0.07, math.sin(a) * 0.572, GOLD, sides=10))
     return parts + [hit(1.1, high, 0.6, 0, 0, 0), hit(0.6, high, 1.1, 0, 0, 0)]
 
 

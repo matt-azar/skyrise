@@ -366,7 +366,7 @@
       {"size": [0.06, 0.855, 0.06], "at": [-0.72, 0, 0.22], "material": "#cfd6b8 r0.5", "radius": 0.008, "solid": false},
       {"size": [0.06, 0.855, 0.06], "at": [0.72, 0, -0.22], "material": "#cfd6b8 r0.5", "radius": 0.008, "solid": false},
       {"size": [0.06, 0.855, 0.06], "at": [0.72, 0, 0.22], "material": "#cfd6b8 r0.5", "radius": 0.008, "solid": false},
-      {"size": [0.4, 0.25, 0.32], "at": [-0.45, 0.23, 0], "material": "#a88452 r0.85", "radius": 0.01, "solid": false},
+      {"size": [0.4, 0.25, 0.32], "at": [-0.45, 0.23, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "carton_folded", "fit": [1.0101, 0.79199, 1.01266]},
       {"shape": "model", "scene": "res://art/models/food_potatoes/food_potatoes.gltf", "only": "food_potatoes", "size": [0.32364, 0.1247, 0.30612], "at": [-0.45, 0.42, 0], "material": "none", "solid": false},
       {"size": [0.28, 0.34, 0.28], "at": [0.08, 0.23, 0], "material": "#c23a28 r0.35 m0.2", "solid": false, "shape": "lathe", "points": [[0, 0], [0.13, 0], [0.135, 0.3], [0.14, 0.31], [0.14, 0.33], [0, 0.34]]},
       {"size": [0.16, 0.09, 0.004], "at": [0.08, 0.35, 0.137], "material": "#f0e4c4 r0.6", "solid": false},

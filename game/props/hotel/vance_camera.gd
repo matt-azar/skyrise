@@ -4,6 +4,7 @@ extends HotelStory
 ## bathroom.
 
 const EXPOSURES := 6
+const THINGS := "res://art/models/evening_things/evening_things.glb"
 
 var _here: Node3D
 var _handle: Interactable
@@ -20,14 +21,7 @@ func _ready() -> void:
 
 ## Its body, with the lens toward -Z like a camera held up.
 func _make_camera(home: Node3D) -> void:
-	rounded(Vector3(0.15, 0.085, 0.05), 0.012, Vector3(0, 0.05, 0), "leather", home)
-	rounded(Vector3(0.152, 0.014, 0.052), 0.005, Vector3(0, 0.098, 0), "chrome", home)
-	rounded(Vector3(0.05, 0.022, 0.034), 0.006, Vector3(0, 0.114, 0), "chrome", home)
-	for i: int in 3: # The lens in its bellows.
-		cylinder(0.034 - i * 0.004, 0.02, Vector3(0, 0.05, -0.032 - i * 0.017), "marble_black" if i < 2 else "chrome", home).rotation.x = PI / 2.0
-	cylinder(0.02, 0.003, Vector3(0, 0.05, -0.0765), "#20304a r0.05 m0.6", home).rotation.x = PI / 2.0
-	cylinder(0.008, 0.012, Vector3(0.05, 0.11, 0), "hotel_brass", home)
-	cylinder(0.012, 0.01, Vector3(-0.055, 0.11, 0), "hotel_brass", home)
+	MadeModel.add(home, THINGS, "folding_camera", Vector3(0, 0.003, 0), Vector3(0, 180, 0), 1.1)
 	tube([Vector3(-0.075, 0.09, 0), Vector3(-0.1, 0.03, 0.04), Vector3(-0.06, 0.006, 0.09), Vector3(0.05, 0.005, 0.1), Vector3(0.1, 0.03, 0.04), Vector3(0.075, 0.09, 0)] as Array[Vector3], 0.004, "leather", home)
 
 

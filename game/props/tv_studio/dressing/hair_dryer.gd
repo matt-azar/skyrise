@@ -26,13 +26,7 @@ func _ready() -> void:
 
 
 func _build(on: Node3D) -> void:
-	var barrel := lathe([Vector2(0, 0), Vector2(0.03, 0.002), Vector2(0.042, 0.02), Vector2(0.044, 0.06), Vector2(0.034, 0.13), Vector2(0.03, 0.18), Vector2(0.025, 0.18), Vector2(0.025, 0.1)], Vector3(0, 0, 0.07), "#c9652a r0.3", on)
-	barrel.rotation.x = -PI / 2.0
-	var ring := lathe([Vector2(0.0315, 0), Vector2(0.0315, 0.02)], Vector3(0, 0, -0.09), "chrome", on)
-	ring.rotation.x = -PI / 2.0
-	var grip := rounded(Vector3(0.03, 0.12, 0.042), 0.012, Vector3(0, -0.085, 0.03), "#e2d8c2 r0.35", on)
-	grip.rotation.x = 0.16
-	rounded(Vector3(0.012, 0.028, 0.008), 0.003, Vector3(0, -0.055, 0.006), "#14213d r0.3", on)
+	MadeModel.add(on, "res://art/models/studio_things/studio_things.glb", "dryer")
 
 
 class Wind extends Node3D:

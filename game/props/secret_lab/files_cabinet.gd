@@ -23,13 +23,10 @@ func _ready() -> void:
 		var slide := pivot(Vector3(0, y, 0))
 		_slides.append(slide)
 		var art := LabFilesArt.new()
-		var paint := "#a89b74 r0.45 m0.2"
-		art.rounded(Vector3(0.425, HIGH - 0.012, 0.022), 0.005, Vector3(0, HIGH / 2, 0.272), paint)
+		part(LabFrontKit.model("cabinet_face", "lab_files"), Vector3.ZERO, slide)
 		art.box(Vector3(0.39, 0.012, 0.5), Vector3(0, 0.02, 0.015), "#7d745a r0.6")
 		for side: float in [-1.0, 1.0]:
 			art.box(Vector3(0.01, 0.2, 0.5), Vector3(side * 0.193, 0.11, 0.015), "#7d745a r0.6")
-		art.tube([Vector3(-0.05, 0.12, 0.283), Vector3(-0.05, 0.12, 0.305), Vector3(0.05, 0.12, 0.305), Vector3(0.05, 0.12, 0.283)], 0.0055, "#a9adae r0.3 m0.85", 6)
-		art.box(Vector3(0.12, 0.05, 0.003), Vector3(0, 0.215, 0.2845), "#ece6d4 r0.8")
 		art.text(DRAWERS[which][i][0], 0.022, Vector3(0, 0.224, 0.2868), "#26241f r0.8", "typed")
 		art.text(DRAWERS[which][i][1], 0.0085, Vector3(0, 0.203, 0.2868), "#26241f r0.8", "typed")
 		for k: int in 13:

@@ -7,6 +7,7 @@ data/voices/jazz_back.json.
 import pathlib
 
 from jazz_kit import *
+from made_things import bound, carton, file_box
 
 B = "jazz_club/back/"
 TRIM, OAK, PINE = "#54382a r0.55", "#6b4629 r0.55", "#a5814f r0.6"
@@ -166,7 +167,7 @@ PROPS["jazz_back_ironing"] = prop(ironing, script=B + "iron")
 
 bench = [s(1.7, 0.05, 0.6, 0, 0.81, 0, "#8a6238 r0.6", r=0.008), b(1.6, 0.03, 0.5, 0, 0.2, 0, PINE), b(1.7, 0.12, 0.02, 0, 0.86, -0.29, "#8a6238 r0.6"), hit(1.6, 0.8, 0.4, 0, 0, -0.06)]
 bench += [b(0.08, 0.81, 0.08, x, 0, z, "#7a5530 r0.65") for x in (-0.78, 0.78) for z in (-0.24, 0.24)]
-bench += [b(0.34, 0.012, 0.24, -0.06, 0.86, 0.06, "#4f6a58 r1"), b(0.2, 0.16, 0.3, -0.6, 0.23, 0, "#7a2430 r0.6"), b(0.3, 0.1, 0.22, -0.2, 0.23, 0.05, "#b08a5a r0.9"), b(0.24, 0.2, 0.3, 0.4, 0.23, 0, "#3f5a48 r0.7")]
+bench += [b(0.34, 0.012, 0.24, -0.06, 0.86, 0.06, "#4f6a58 r1"), *file_box(0.2, 0.16, 0.3, -0.6, 0.23, 0, tone="rust"), *carton(0.3, 0.1, 0.22, -0.2, 0.23, 0.05), *file_box(0.24, 0.2, 0.3, 0.4, 0.23, 0, tone="green")]
 bench += [cyl(0.05, 0.075, 0.7 - i * 0.075, 0.86, -0.2, c) for i, c in enumerate(["#8f938e r0.4 m0.7", "#c9a24a r0.5", "#7a2430 r0.5"])] # Tins of screws and corks.
 bench += [tube([[0, 0, 0], [0.004 * (i % 2), 0.15, 0.01 * i - 0.02]], 0.004, c, 0.7 + 0.008 * i - 0.01, 0.9, -0.2, sides=6) for i, c in enumerate(["#c9a24a r0.5", "#7a2430 r0.5", "#c9c8c4 r0.25 m1"])]
 bench += [tube([[0, 0, 0], [0, 0.3, 0], [0.02, 0.36, 0.05], [0.05, 0.38, 0.14]], 0.008, BRASS_PAINT, 0.24, 0.86, -0.22), lathe([[0.03, 0.09], [0.05, 0.085], [0.085, 0.0], [0.08, 0.002], [0.045, 0.075], [0, 0.08]], 0.3, 1.16, -0.06, "#4f6a58 r0.4", sides=20), cyl(0.12, 0.02, 0.24, 0.86, -0.22, BRASS_PAINT), sph(0.05, 0.05, 0.05, 0.3, 1.165, -0.06, GLASS_BULB, sides=12)]
@@ -251,8 +252,8 @@ gram = [*[b(0.03, 0.86, 0.5, x, 0.0, -0.02, OAK, solid=True) for x in (-0.27, 0.
         b(0.42, 0.1, 0.4, 0, 0.88, 0.0, "#7a4a28 r0.3", r=0.01), b(0.45, 0.02, 0.43, 0, 0.88, 0.0, "#5a3218 r0.3", r=0.006), b(0.45, 0.014, 0.43, 0, 0.97, 0.0, "#5a3218 r0.3", r=0.005), b(0.54, 0.24, 0.02, 0, 0.065, 0.24, "#7a4a28 r0.35"), b(0.1, 0.02, 0.02, 0, 0.2, 0.26, GOLD, r=0.006), cyl(0.04, 0.01, 0.12, 0.984, 0.17, "#c9c8c4 r0.25 m1")]
 PROPS["jazz_back_gramophone"] = prop(gram, script=B + "gramophone")
 shelf = [*[s(0.03, 0.8, 0.34, x, 0, 0, IV) for x in (-0.5, 0.5)], *[b(1.0, 0.025, 0.34, 0, y, 0, IV, solid=True) for y in (0.05, 0.4)], s(1.06, 0.03, 0.36, 0, 0.8, 0, "#e9dfc6 r0.25", r=0.008), b(1.0, 0.76, 0.012, 0, 0.04, -0.16, CORAL_WALL)]
-shelf += [*[b(0.035, 0.2, 0.15, -0.42 + i * 0.045, 0.425, -0.04, c) for i, c in enumerate(["#7a2430 r0.7", "#18203f r0.7", "#c9a24a r0.7", "#4f6a58 r0.7", "#e6dabd r0.8", "#7a2430 r0.7"])], b(0.36, 0.14, 0.24, 0.24, 0.425, 0, "#b08a5a r0.8", r=0.01)]
-PROPS["jazz_back_shelf"] = prop(shelf)
+shelf += [*[b(0.035, 0.2, 0.15, -0.42 + i * 0.045, 0.425, -0.04, c) for i, c in enumerate(["#7a2430 r0.7", "#18203f r0.7", "#c9a24a r0.7", "#4f6a58 r0.7", "#e6dabd r0.8", "#7a2430 r0.7"])], *file_box(0.36, 0.14, 0.24, 0.24, 0.425, 0)]
+PROPS["jazz_back_shelf"] = prop(bound(shelf))
 PROPS["jazz_back_chaise"] = prop([s(1.96, 0.45, 0.84, 0, 0, -0.03, "none"), shaped("PillowCoral", -0.66, 0.49, 0, 90), shaped("SpreadChaise", 0.42, 0.47, 0.0, hung=False)], [model("vintage_day_bed")], script=B + "chaise", seats=[{"at": [0.35, 0.5, 0.0], "size": [1.2, 0.9, 0.8]}])
 PROPS["jazz_back_side_table"] = prop([hit(0.34, 0.74, 0.34, 0, 0, 0)], [model("side_table_tall_01")])
 PROPS["jazz_back_nightstand"] = prop([hit(0.56, 0.7, 0.42, 0, 0, 0)], [model("ClassicNightstand_01")])

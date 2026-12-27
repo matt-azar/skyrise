@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 8309c5422dd635943e11aa9046d14836 as 348e329203f6f6b22c5b824663dd5284
+; built from 32efa6e99d66a73804a7840c06d0a432 as f14a1d0660383a7e775a43f8995454ff
 
 [ext_resource type="Material" path="res://art/materials/ceiling.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/light_panel.tres" id="ext_2"]
@@ -3057,13 +3057,13 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9.96, 0, -7.99)
 
 [node name="CheckoutCounter" parent="Props" unique_id=828188446 instance=ExtResource("ext_30")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.4, 0, -2.6)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -11.6, 0, -2.2)
 
 [node name="Checkout" parent="Props" unique_id=1009741054 instance=ExtResource("ext_27")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.2, 0.94, -2.65)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -11.65, 0.94, -2.4)
 
 [node name="LibraryChair" parent="Props" unique_id=663006884 instance=ExtResource("ext_12")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.4, 0, -1.6)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.6, 0, -2.2)
 
 [node name="StoryRug" parent="Props" unique_id=879872983 instance=ExtResource("ext_69")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.9, 0, -4.4)
@@ -3175,10 +3175,10 @@ text = "school/sign_in"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, -5.9)
 
 [node name="OfficeDesk" parent="Props" unique_id=1944750139 instance=ExtResource("ext_32")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13.6, 0, -2.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.6, 0, -2.1)
 
 [node name="OfficeDeskChair" parent="Props" unique_id=1112998114 instance=ExtResource("ext_21")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.6, 0, -1.2)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13.6, 0, -3)
 
 [node name="LostFound" parent="Props" unique_id=721637926 instance=ExtResource("ext_51")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.65, 0, -4.3)
@@ -3950,16 +3950,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 4.94, -14.5)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.4, 4.94, -14.55)
 
 [node name="LoungeSofa" parent="Props" unique_id=1648786395 instance=ExtResource("ext_85")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.2, 4, -13.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.2, 4, -14.2)
 
 [node name="LoungeArmchair" parent="Props" unique_id=830975801 instance=ExtResource("ext_11")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.6, 4, -11.4)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.3, 4, -13)
 
 [node name="LoungeTable" parent="Props" unique_id=723538746 instance=ExtResource("ext_13")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.2, 4, -11.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.2, 4, -13)
 
 [node name="LoungeMagazine" parent="Props" unique_id=434535838 instance=ExtResource("ext_88")]
-transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, 16, 4.392, -11.6)
+transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, 16, 4.392, -13)
 collision_layer = 2
 collision_mask = 0
 monitoring = false

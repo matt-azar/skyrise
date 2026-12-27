@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 3ff4686ebb050a46c3f660529bffbaac as dd436556de381de1f87df8ccb5cefcc9
+; built from 6c77239cb9a6546186268005ab410f54 as f376abf951af060638c91fce3498c8ad
 
 [ext_resource type="Material" path="res://art/materials/ceiling.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_2"]
@@ -4068,19 +4068,22 @@ transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9
 
 [node name="LobbyPortraitBix" parent="Props" unique_id=924303864 instance=ExtResource("ext_172")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 1.22, 4.4)
-says = "Bix Halloran, Early Breakfast."
+says = "Bix Halloran, Early Breakfast. The poster is from New York, about 1942."
 plate = "BIX HALLORAN"
+picture = "bix"
 
 [node name="LobbyPortraitOdette" parent="Props" unique_id=2080654906 instance=ExtResource("ext_177")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 1.22, 5.33)
-says = "Odette Crane, The Late Weather."
+says = "Odette Crane, The Late Weather. The poster was made for a library in Illinois in the 1930s."
 plate = "ODETTE CRANE"
+picture = "odette"
 
 [node name="LobbyPortraitDel" parent="Props" unique_id=924305898 instance=ExtResource("ext_173")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 1.22, 6.26)
-says = "Del Marrow, Overnight."
+says = "Del Marrow, Overnight. The poster is for the Adler Planetarium, from 1939."
 plate = "DEL MARROW"
 shining = true
+picture = "del"
 
 [node name="LobbyPortraitEmpty" parent="Props" unique_id=1548257380 instance=ExtResource("ext_174")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 1.22, 7.19)
@@ -4089,13 +4092,15 @@ plate = "NEWS"
 
 [node name="LobbyPortraitMarguerite" parent="Props" unique_id=142512490 instance=ExtResource("ext_176")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 1.22, 8.12)
-says = "Marguerite Toll, Evening Traffic."
+says = "Marguerite Toll, Evening Traffic. The poster is from Pennsylvania, about 1937."
 plate = "M. TOLL"
+picture = "marguerite"
 
 [node name="LobbyPortraitLund" parent="Props" unique_id=437628648 instance=ExtResource("ext_175")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 1.22, 9.05)
-says = "Professor Lund, Rooms I Have Been In."
+says = "Professor Lund, Rooms I Have Been In. The poster is from Chicago, about 1938."
 plate = "PROF. LUND"
+picture = "lund"
 
 [node name="LobbyBench" parent="Props" unique_id=1698050560 instance=ExtResource("ext_19")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.45, 0, 6.75)

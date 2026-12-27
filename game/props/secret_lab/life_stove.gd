@@ -25,8 +25,7 @@ var _drawn_warm := false
 func _ready() -> void:
 	remember()
 	# The hot plate
-	rounded(Vector3(0.34, 0.075, 0.32), 0.015, PLATE + Vector3(0, -0.055, 0), "#e4dfcd r0.4")
-	cylinder(0.105, 0.012, PLATE + Vector3(0, -0.012, 0), "#26282a r0.5 m0.3")
+	model("hotplate", Vector3(PLATE.x, 0.9, PLATE.z))
 	_ring = part(Shapes.tube(_coil(), 0.0055, Blocks.material("#3a3532 r0.6"), 6), PLATE + Vector3(0, -0.006, 0))
 	_knob = pivot(PLATE + Vector3(0.09, -0.055, 0.164))
 	_knob.rotation.x = PI / 2.0
@@ -36,11 +35,11 @@ func _ready() -> void:
 	_pilot = cylinder(0.006, 0.004, PLATE + Vector3(-0.1, -0.055, 0.162), "#4a3412 r0.3")
 	_pilot.rotation.x = PI / 2.0
 	# The thermometer: a dial on a stand, with the part that matters painted in
-	tube([Vector3(DIAL.x, 0.925, DIAL.z), DIAL], 0.008, "#7f8486 r0.4 m0.8")
-	cylinder(0.05, 0.012, Vector3(DIAL.x, 0.92, DIAL.z), "#26282a r0.6")
+	tube([Vector3(DIAL.x, 0.925, DIAL.z), DIAL], 0.008, "lab_steel")
+	cylinder(0.05, 0.012, Vector3(DIAL.x, 0.92, DIAL.z), "lab_black")
 	var face := pivot(DIAL)
 	face.rotation.y = 0.35
-	var case_ := lathe([Vector2(0, -0.02), Vector2(0.066, -0.02), Vector2(0.07, -0.01), Vector2(0.07, 0.012), Vector2(0.064, 0.014), Vector2(0.063, 0.006), Vector2(0, 0.006)], Vector3.ZERO, "#b9bcbd r0.35 m0.85", face)
+	var case_ := lathe([Vector2(0, -0.02), Vector2(0.066, -0.02), Vector2(0.07, -0.01), Vector2(0.07, 0.012), Vector2(0.064, 0.014), Vector2(0.063, 0.006), Vector2(0, 0.006)], Vector3.ZERO, "lab_aluminum", face)
 	case_.rotation.x = PI / 2.0
 	var disc := cylinder(0.063, 0.002, Vector3(0, 0, 0.007), "#efe8d4 r0.7", face)
 	disc.rotation.x = PI / 2.0
@@ -61,8 +60,8 @@ func _ready() -> void:
 	# Clean dishes, and a bucket for what nobody wanted
 	for i: int in 4:
 		part(LabLifeDish._bowl(), Vector3(-0.04, 0.905 + i * 0.016, -0.12))
-	lathe([Vector2(0, 0), Vector2(0.095, 0), Vector2(0.12, 0.2), Vector2(0.126, 0.205), Vector2(0.118, 0.206), Vector2(0.094, 0.012), Vector2(0, 0.012)], BUCKET, "#b9bcbd r0.45 m0.7")
-	words("Scraps", 0.028, BUCKET + Vector3(0, 0.12, 0.112), Color("26304a"), "hand")
+	model("pail", BUCKET)
+	words("Scraps", 0.028, BUCKET + Vector3(0, 0.12, 0.119), Color("26304a"), "hand")
 	_simmer = loop("loop_lab_life_simmer", PLATE, -13.0, 8.0)
 	_bowl = handle("", Vector3(0.3, 0.16, 0.3), PLATE + Vector3(0, 0.05, 0), _use_dish)
 	_knob_handle = handle("", Vector3(0.16, 0.07, 0.08), PLATE + Vector3(0.05, -0.058, 0.2), func(_player: Player) -> void: _turn(not is_on))

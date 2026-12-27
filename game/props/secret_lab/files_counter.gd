@@ -12,8 +12,8 @@ func _ready() -> void:
 	ready.connect(LabFilesKit.letters.bind(self), CONNECT_ONE_SHOT)
 	remember()
 	var art := LabFilesArt.new()
-	art.text("DAYS SINCE ARRIVAL", 0.06, Vector3(0, 0.15, 0.0415), "#e4dfcd r0.6")
-	art.text("Change each morning at 8:00.  E.C.", 0.022, Vector3(0, -0.185, 0.0415), "#b7a27c r0.6", "typed")
+	art.text("DAYS SINCE ARRIVAL", 0.06, Vector3(0, 0.15, 0.0415), "#e4dfcd r0.5")
+	art.text("Change each morning at 8:00.  E.C.", 0.022, Vector3(0, -0.185, 0.0415), "#b7a27c r0.45", "typed")
 	for i: int in 4:
 		art.tube([Vector3(-0.27 + i * 0.18 - 0.03, 0.07, 0.045), Vector3(-0.27 + i * 0.18 - 0.03, 0.095, 0.06), Vector3(-0.27 + i * 0.18 - 0.03, 0.07, 0.07)], 0.003, "#a9adae r0.3 m0.85", 5)
 		art.tube([Vector3(-0.27 + i * 0.18 + 0.03, 0.07, 0.045), Vector3(-0.27 + i * 0.18 + 0.03, 0.095, 0.06), Vector3(-0.27 + i * 0.18 + 0.03, 0.07, 0.07)], 0.003, "#a9adae r0.3 m0.85", 5)

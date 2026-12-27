@@ -1,4 +1,5 @@
 from floor_kit import *
+from made_things import made, carton, parcel, standing_book, nearest_cover
 import math
 WAL="radio_walnut"; ORG="radio_orange"; TEAL="radio_teal"; BAF="radio_baffle"
 CREAM="#e4d8bc r0.5"; BLACK="#1a1816 r0.5"; BRASS="#c9a25a r0.3 m0.8"; AMB="#ffb04a g1.6"
@@ -98,7 +99,7 @@ couch=[s(1.9,.12,.78,0,.14,0,WAL,.02), *[b(.6,.17,.68,(i-1)*.61,.25,.03,ORG if i
  s(.07,.44,.76,-.955,.14,0,WAL,.02), s(.07,.44,.76,.955,.14,0,WAL,.02), s(1.9,.5,.05,0,.2,-.385,WAL,.015),
  *[cyl(.035,.14,x,0,z,BRASS) for x in(-.86,.86) for z in(-.3,.3)], b(.4,.38,.13,-.66,.42,-.08,TEAL,.055,turn=[-16,14,0]),
  # someone has slept here
- b(.62,.035,.6,.6,.415,.08,"#d8ccae r0.95",.016), b(.6,.03,.42,.61,.445,.1,"#1f4a4c r0.95",.014), hit(1.7,.4,.7,0,0,0)]
+ *made("ThrowBlue",.61,.42,.06,4,.95,kit="jazz_things"), hit(1.7,.4,.7,0,0,0)]
 
 # ---- racks ----
 def rack(kind):

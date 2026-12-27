@@ -293,7 +293,7 @@ func _raise_banner() -> void:
 	cloth.subdivide_width = 56
 	cloth.subdivide_depth = 14
 	var tool := SurfaceTool.new() # Hung from its edge.
-	tool.append_from(cloth, 0, Transform3D(Basis.IDENTITY, Vector3(2.6, 0, 0)))
+	tool.append_from(Shapes.loose(cloth), 0, Transform3D(Basis.IDENTITY, Vector3(2.6, 0, 0)))
 	var flag := part(tool.commit(), Vector3(0, 4.05, 0), pole)
 	flag.rotation.y = PI / 2.0 # It streams back over those who follow.
 	flag.custom_aabb = AABB(Vector3(-1, -4, -3), Vector3(8, 7, 6))

@@ -5,6 +5,7 @@ origin, and game/props/haunted/corridor/upside_room.gd hangs it from the ceiling
 room 3 is a small room inside the real one. Its origin is the doorway, and it goes toward -Z.
 """
 from floor_kit import *
+from made_things import pillow, stored
 from haunted.corridor import WOOD, BRASS, IRON, UP, GAS, leg, legs, book, round_table, urn, lily, frame, hall_chair
 
 GOLD, LINEN, CHINA, BLUE, RED = "hotel_gold", "hotel_linen", "hotel_china", "haunted_paper_blue", "haunted_paper_red"
@@ -59,7 +60,7 @@ def bookcase(w=1.1, h=1.95, d=.32):
 
 
 def bed():
-    p = [b(.98, .2, 1.95, 0, .3, 0, "#d8cfba r0.9", r=.06), b(1.0, .09, 1.45, 0, .45, .24, "haunted_velvet_green", r=.04), b(1.02, .28, .03, 0, .22, .97, "haunted_velvet_green", r=.012), b(.7, .13, .36, 0, .49, -.74, LINEN, r=.06), hit(1.0, .54, 1.95, 0, 0, 0)]
+    p = [b(.98, .2, 1.95, 0, .3, 0, "#d8cfba r0.9", r=.06), *stored("cover_green", 1.07, .545, 1.56, 0, 0, .23, kit="evening_things"), *pillow(.7, .17, .4, 0, .47, -.74), hit(1.0, .54, 1.95, 0, 0, 0)]
     for z, h in ((-1.0, 1.35), (1.0, .95)):
         p += [lathe([[0, 0], [.02, 0], [.03, .05], [.018, .1], [.018, h - .1], [.028, h - .06], [.02, h - .03], [.032, h], [.02, h + .04], [0, h + .05]], x, 0, z, IRON, sides=12) for x in (-.5, .5)]
         p += [tube([[-.5, h - .1, 0], [-.3, h + .02, 0], [0, h + .08, 0], [.3, h + .02, 0], [.5, h - .1, 0]], .013, IRON, z=z), tube([[-.5, .4, 0], [.5, .4, 0]], .011, IRON, z=z)]

@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 2dce2365b9ab6b0e6df3c40e94dc9c86 as 84278ddf6161e2369dd6ebe6578bd587
+; built from 17d582b564ecbd62efd8909be8653461 as ebf0a6d1b5699ebdefd29f4c32a19428
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/ceiling.tres" id="ext_2"]
@@ -5160,13 +5160,34 @@ transform = Transform3D(-4.8956753e-08, 0, 1.12, 0, 1.12, 0, -1.12, 0, -4.895675
 transform = Transform3D(-4.8956753e-08, 0, -1.12, 0, 1.12, 0, 1.12, 0, -4.8956753e-08, 7.86, 4, 13.5)
 
 [node name="PromenadeSofaW" parent="Props" unique_id=816057027 instance=ExtResource("ext_101")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.9, 4, 6)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.45, 4, 6)
 
 [node name="PromenadeSofaE" parent="Props" unique_id=816057009 instance=ExtResource("ext_101")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.9, 4, 10.2)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.45, 4, 10.6)
 
 [node name="PromenadeSofaS" parent="Props" unique_id=816057023 instance=ExtResource("ext_101")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 4, 14.2)
+
+[node name="PromenadeSideW" parent="Props" unique_id=815839359 instance=ExtResource("ext_99")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.6, 4, 7.2)
+
+[node name="PromenadeTableW" parent="Props" unique_id=1182479394 instance=ExtResource("ext_98")]
+transform = Transform3D(0.72, 0, 0, 0, 0.72, 0, 0, 0, 0.72, -5.2, 4, 13.9)
+
+[node name="PromenadeChairW1" parent="Props" unique_id=159663570 instance=ExtResource("ext_92")]
+transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, -6.3, 4, 14.1)
+
+[node name="PromenadeChairW2" parent="Props" unique_id=159663571 instance=ExtResource("ext_92")]
+transform = Transform3D(0.17364822, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, 0.17364822, -4.1, 4, 14.1)
+
+[node name="PromenadeTableE" parent="Props" unique_id=1182479376 instance=ExtResource("ext_98")]
+transform = Transform3D(0.72, 0, 0, 0, 0.72, 0, 0, 0, 0.72, 5.2, 4, 13.9)
+
+[node name="PromenadeChairE1" parent="Props" unique_id=159662976 instance=ExtResource("ext_92")]
+transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 4.1, 4, 14.1)
+
+[node name="PromenadeChairE2" parent="Props" unique_id=159662977 instance=ExtResource("ext_92")]
+transform = Transform3D(0.17364822, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, 0.17364822, 6.3, 4, 14.1)
 
 [node name="PromenadeVaseW" parent="Props" unique_id=819125961 instance=ExtResource("ext_102")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 4, 14.4)

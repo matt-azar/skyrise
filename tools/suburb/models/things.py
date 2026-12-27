@@ -4,6 +4,7 @@
   blender-python tools/suburb/models/things.py [picture.png] [only these groups]
 """
 from parts import *
+from clay import Toy, drop_uvs, leaning, np, soft
 from kitchen import plate, mug
 from street import move, IRONWORK, GALV
 
@@ -46,11 +47,118 @@ def spoon(x, z, y=0.0):
     return [loft(rows, SILVER, low=True, high=True, crease=70)]
 
 
+def _noise(p, grain, seed=0):
+    """Soft noise from 0 to 1 at a place."""
+    return .5 + .5 * noise.noise(Vector(p) / grain + Vector((seed * 3.7, seed * 1.9, seed * 5.3)))
+
+
+def _mix(a, b, t):
+    t = min(1, max(0, t))
+    return Vector(kit._linear(a)) * (1 - t) + Vector(kit._linear(b)) * t
+
+
+def _leg_of_chicken():
+    """A roast leg, thigh and drumstick, lying about .125 long with its bone toward +x."""
+    t = Toy((-.75, -.05, -.5), (.95, .55, .5), .0125)
+    c = t.clay
+    c.egg((-.22, .19, .02), (.34, .19, .27), .05, leaning(0, 12, -4))
+    c.chain([[-.05, .19, -.02, .17], [.18, .18, -.1, .165], [.42, .15, -.19, .095], [.56, .13, -.235, .055]], .05)
+    c.chain([[.52, .13, -.22, .045], [.7, .115, -.275, .038]], .02)
+    c.ball((.74, .13, -.262), .055, .015)
+    c.ball((.735, .1, -.305), .05, .015)
+    # The fold between thigh and drumstick, and skin that has shrunk back from the bone.
+    t.seam(lambda x, y, z: (x - .03) + (z + .02) * .9, .06, .035, only=lambda x, y, z: -z - .02 + x * 0)
+    x, y, z = (t.p[..., i] for i in range(3))
+    c.field += (.007 * np.sin(x * 31 + 4 * np.sin(z * 17)) * np.sin(z * 27 + 3 * np.sin(y * 19)) * (x < .5)).astype(np.float32)
+    c.field += (.004 * np.sin(x * 71 + 5 * np.sin(y * 37)) * np.sin(z * 63) * (x < .55)).astype(np.float32)
+    t.skin("ffffff", 2600, .35)
+    leg = soft(t.out, dark=.6)
+
+    def roast(at, old):
+        far = at.x - at.z * .3
+        if far > .0585:  # The bone.
+            return _mix("#e9dcc0", "#b98f5c", _noise(at, .008)) * (old.x ** .5)
+        up = at.y / .038
+        brown = _mix("#d08a3a", "#8c4316", _noise(at, .019, 1) * 1.2 - .15 + .25 * (up - .5))
+        brown = brown.lerp(Vector(kit._linear("#4f220d")), .75 * max(0, _noise(at, .0075, 3) - .56) * 3 * min(1, up))
+        brown = brown.lerp(Vector(kit._linear("#e8b765")), .5 * max(0, .5 - up))
+        return brown * (old.x ** .6)
+    return [tint(one, roast) for one in leg]
+
+
+def _heaped(r, u=None):
+    """How high the mash is at a distance from its middle."""
+    u = 1 - (r / .0415) ** 1.25 if u is None else u
+    return .0235 * math.sin(max(0, min(1, u * 1.12)) * math.pi / 2) ** .75 - .007 * max(0, (u - .62) / .38) ** 1.3
+
+
+def _mash():
+    """A spoonful of mashed potato, with the spoon's ridges, a well of gravy and butter on its way down."""
+    n, m, dots, faces = 26, 44, [], []
+    for j in range(n + 1):
+        u = j / n
+        for i in range(m):
+            a = math.tau * i / m
+            r = .0415 * (1 - u) ** .8 * (1 + .07 * math.sin(3 * a + 1) + .035 * math.sin(7 * a + 2)) if j < n else 0
+            ridge = .0013 * math.sin(a * 2 + u * 17) * math.sin(math.pi * u)
+            y = _heaped(0, u)
+            q = Vector((math.cos(a) * r, y + ridge, math.sin(a) * r))
+            q.y += .0016 * noise.noise(q / .006) * min(1, u * 6) + .0012 * noise.noise(q / .0026) * min(1, u * 6)
+            dots.append(game(*q))
+        if j:
+            faces += [((j - 1) * m + i, (j - 1) * m + (i + 1) % m, j * m + (i + 1) % m, j * m + i) for i in range(m)]
+    mesh = bpy.data.meshes.new("mash")
+    mesh.from_pydata(dots, [], faces)
+    heap = sharpen(tidy(kit._add("mash", mesh, "#ffffff r0.5")), 75)
+    tint(heap, lambda p, c: _mix("#f3e6bd", "#dcc48a", _noise(p, .006) * .9 - .1 + .35 * (1 - min(1, p.y / .012))))
+    # Gravy fills the well and has run over one side.
+    ring_ = []
+    for q in (1, .93, .8, .65, .5, .35, .2, .0001):
+        row = []
+        for i in range(30):
+            a = math.tau * i / 30
+            run = max(0, math.cos(a - .9)) ** 9
+            r = (.0145 + .0015 * math.sin(5 * a) + .027 * run) * q
+            level = max(.0189, _heaped(r / 1.04) + .0021 * (q < 1) + .0006)
+            row.append((math.cos(a) * r, level - (.0025 if q == 1 else 0), math.sin(a) * r))
+        ring_.append(row)
+    gravy = loft(ring_, "#ffffff r0.3", high=True, crease=80)
+    tint(gravy, lambda p, c: _mix("#7a4116", "#4c230b", _noise(p, .009)))
+    pat = box((.0125, .0052, .0105), (-.004, .0192, -.002), "#ffffff r0.3", r=.0016, turn=(6, 25, 9))
+    tint(pat, lambda p, c: _mix("#f7dc6a", "#eec23f", _noise(p, .006)))
+    leaves = []
+    for i in range(5, 24):  # Chopped chives.
+        a, r = i * 2.4, .008 + .0065 * math.sqrt(i)
+        x, z = math.cos(a) * r, math.sin(a) * r
+        y = _heaped(r) + .0012
+        leaves.append(box((.0036, .0009, .0014), (x, y, z), ("#4c8a2e r0.5", "#6aa03e r0.5")[i % 2], turn=(20 * math.sin(i * 3), i * 67, 25 * math.sin(i * 5))))
+    return [heap, gravy, pat, *leaves]
+
+
+def _greens():
+    """Peas and diced carrots, glossy with butter."""
+    made = []
+    for i in range(52):
+        top = i >= 34
+        k = i - 34 if top else i
+        r, a = .0067 * math.sqrt(k + .4) * (.95 if not top else .92), k * 2.39996 + (1.1 if top else 0)
+        s = .0049 + .0005 * math.sin(i * 7.1)
+        at = (math.cos(a) * r, (.0052 if not top else .0128) + .0007 * math.sin(i * 3.3), math.sin(a) * r * .92)
+        if i % 6 == 2:
+            cube = box((.0098, .0086, .009), (at[0], at[1] - .0042, at[2]), "#ffffff r0.3", r=.0016, steps=1, turn=(25 * math.sin(i), i * 40, 20 * math.cos(i * 2)))
+            made.append(tint(cube, lambda p, c: _mix("#ef8a2a", "#d2600f", _noise(p, .004, i))))
+            continue
+        pea = lathe([(0, -s), (s * .6, -s * .8), (s * .95, -s * .31), (s * .95, s * .31), (s * .6, s * .8), (0, s * .96)], "#ffffff r0.3", at, (i * 40, i * 25, i * 70), sides=9, crease=90)
+        deep = .5 * math.sin(i * 12.7) + .5
+        made.append(tint(pea, lambda p, c: _mix("#7fb23a", "#4b7f22", deep * .8 + .5 * (_noise(p, .004) - .5))))
+    return made
+
+
 def dinner():
-    """One place, its plate at the origin, the food in three helpings, and the dish in the middle of the table.
+    """One place, its plate at the origin, the food in three helpings, and what stands in the middle of the table.
     The side of the table is where the eater sits at +x."""
-    made = [plate((0, 0, 0), .122)]
-    made += [lathe([(.1105, .0166), (.113, .0172), (.1145, .0174)], "#5f9a8c r0.3", sides=26)]
+    made = [plate((0, 0, 0), .122, sides=48)]
+    made += [lathe([(.1105, .0168), (.113, .0178), (.1145, .0181)], "#5f9a8c r0.3", sides=48)]
     # Cutlery beside it on a folded napkin. It lies along x, as the eater sits at the side.
     napkin = box((.125, .005, .085), (.0, 0, .185), "#ffffff", r=.002, steps=1)
     made += [cloth(napkin, "#b9c9a8"), cloth(box((.12, .003, .08), (.002, .005, .186), "#ffffff", r=.001, steps=1), "#c3d2b3")]
@@ -58,45 +166,100 @@ def dinner():
     left = move(fork(0, 0), (.0, .008, .185), (0, 90, 0))
     made += right + left
     shade(made, .02, .35)
-    glass = [lathe([(0, .008), (.0245, .008), (.026, .012), (.0305, .1), (.0315, .1015), (.0325, .1), (.029, .01), (.027, 0), (0, 0)], "#dfeaec r0.05 a0.3", sides=20)]
+    # A glass of iced tea.
+    glass = [lathe([(0, .008), (.0245, .008), (.026, .012), (.0305, .1), (.0315, .1015), (.0325, .1), (.029, .01), (.027, 0), (0, 0)], "#dfeaec r0.05 a0.3", sides=26)]
+    glass.append(lathe([(0, .0085), (.0238, .0085), (.0252, .013), (.0284, .0765), (.027, .0772), (0, .0768)], "#7c3a10 r0.05 a0.86", sides=26))
+    for i, (x, y, z) in enumerate(((.009, .0655, .006), (-.011, .068, -.003), (.002, .067, -.013))):
+        glass.append(box((.0155, .015, .0155), (x, y, z), "#e9f1f2 r0.1 a0.55", r=.003, turn=(14 * i - 9, 37 * i, 11 - 9 * i), steps=1))
     out = {"place": made, "glass": glass}
     # The food, each helping round the plate's middle as dinner.gd turns it.
     def at(bite, r=.045): a = math.tau * bite / 3 + .4; return math.cos(a) * r, math.sin(a) * r
     x, z = at(0)
-    loaf = []
-    for i in range(2):
-        s = box((.082, .016, .05), (x - .004 + .012 * i, .006 + .011 * i, z + .002), "#8d5230 r0.5", r=.007, turn=(0, 12 * i, 4))
-        modify(s, "SUBSURF", levels=1, subdivision_type="SIMPLE")
-        rumple(s, .003, .012, i)
-        tint(s, lambda p, c: c * (1.15 if noise.noise(Vector(p) * 160) > .15 else .85))
-        loaf.append(s)
-    gravy = lathe([(.04, 0), (.036, .003), (.02, .0045), (0, .0045)], "#5e3219 r0.3", (x, .0055, z), sides=18)
-    out["food_1"] = shade(loaf + [rumple(gravy, .004, .02, 2)], .02, .4)
+    sauce = loft([[(math.cos(a) * r * (1 + .1 * math.sin(3 * a) + .06 * math.sin(7 * a + 1)), y, math.sin(a) * r * .86 * (1 + .08 * math.sin(4 * a)) - .004) for a in (math.tau * i / 30 for i in range(30))] for r, y in ((.043, .0002), (.0415, .0022), (.03, .0027), (.0001, .0027))], "#ffffff r0.3", high=True, crease=80)
+    tint(sauce, lambda p, c: _mix("#8a4a18", "#5a2a0c", _noise(p, .012)))
+    out["food_1"] = shade(move([sauce, *_leg_of_chicken()], (x * .9, .006, z * .9), (0, -38, 0)), .02, .35)
     x, z = at(1)
-    mash = lathe([(.034, 0), (.036, .006), (.03, .016), (.018, .023), (.008, .021), (0, .0185)], "#efe2b8 r0.9", (x, .005, z), sides=20, crease=80)
-    rumple(mash, .006, .014, 3)
-    butter = box((.011, .005, .009), (x, .0245, z), "#f0cf57 r0.3", r=.002, turn=(4, 20, 6))
-    out["food_2"] = shade([mash, butter], .02, .4)
+    out["food_2"] = shade(move(_mash(), (x, .0062, z)), .012, .35)
     x, z = at(2)
-    peas = []
-    for i in range(24):
-        r = .0062 * math.sqrt(i)
-        a = i * 2.4
-        peas.append(lathe([(0, -.0052), (.0045, -.0026), (.0052, 0), (.0045, .0026), (0, .0052)], "#6a9a40 r0.3", (x + math.cos(a) * r, .0108 + (.0075 if i < 7 else 0), z + math.sin(a) * r), (i * 40, i * 25, 0), sides=7, crease=80))
-    out["food_3"] = shade(peas, .012, .45)
-    # A pot pie in a green dish with two ears.
-    dish = [lathe([(0, 0), (.088, 0), (.094, .004), (.128, .04), (.136, .056), (.141, .058), (.142, .063), (.137, .066), (.13, .062), (.122, .045)], "#5f9a8c r0.3", sides=36, crease=60)]
+    out["food_3"] = shade(move(_greens(), (x, .0066, z)), .009, .55)
+    # A pot pie in a green dish with two ears: a crimped edge, glazed crust and juice at the slits.
+    dish = [lathe([(0, 0), (.088, 0), (.094, .004), (.128, .04), (.136, .056), (.141, .058), (.142, .063), (.137, .066), (.13, .062), (.122, .045)], "#5f9a8c r0.3", sides=48, crease=60)]
     for s in (-1, 1):
         dish.append(loft([[(s * (.136 + k * .034), .056 + q * .004, w) for k, q, w in ((0, -1, w0), (1, -1, w1), (1, 1, w1), (0, 1, w0))] for w0, w1 in ((-.036, -.026), (-.03, -.02), (.03, .02), (.036, .026))], "#5f9a8c r0.3", low=True, high=True, crease=50))
-    crust = lathe([(.127, .054), (.124, .062), (.118, .061), (.11, .064), (.08, .078), (.04, .086), (0, .087)], "#c48a48 r0.9", sides=36, crease=80)
-    modify(crust, "SUBSURF", levels=1, subdivision_type="SIMPLE")
-    bend(crust, lambda p: Vector((p.x, p.y + (.0035 * math.cos(math.atan2(p.z, p.x) * 24) if math.hypot(p.x, p.z) > .115 else 0), p.z)))
-    rumple(crust, .004, .03, 5)
-    tint(crust, lambda p, c: c * (.72 + .5 * min(1, max(0, .5 + noise.noise(Vector(p) * 28) + (.09 - math.hypot(p.x, p.z)) * -3))) if math.hypot(p.x, p.z) > .02 else c * .5)
-    cuts = [box((.004, .003, .05), (.045 * math.cos(a), .0815, .045 * math.sin(a)), "#6e3d1d r0.9", r=.001, steps=1, turn=(0, 90 - math.degrees(a), 0)) for a in (math.tau * i / 4 + .3 for i in range(4))]
-    out["dish"] = shade(dish, .04, .4) + [crust] + cuts
+    turns, rows, slits = 144, 30, [(.047, math.tau * i / 5 + .3) for i in range(5)]
+    dots, faces, juice = [], [], {}
+    for j in range(rows + 1):
+        q = 1 - j / rows
+        r = .134 * q
+        for i in range(turns):
+            a = math.tau * i / turns
+            if r > .112:  # Pinched between finger and thumb all the way round.
+                k = (r - .112) / .022
+                y = .066 + .0085 * math.sin(math.pi * k) + .0042 * math.sin(a * 30) * math.sin(math.pi * min(1, k * 1.1)) - .006 * k * k
+                rr = r + .003 * math.sin(a * 30) * k
+            else:
+                y, rr = .064 + .021 * (1 - (r / .112) ** 2) ** .8 + .0014 * noise.noise(Vector((math.cos(a) * r, 0, math.sin(a) * r)) / .016) + .0007 * noise.noise(Vector((math.cos(a) * r, 0, math.sin(a) * r)) / .005), r
+            px, pz = math.cos(a) * rr, math.sin(a) * rr
+            wet = 0
+            for far, b in slits:
+                along, off = px * math.cos(b) + pz * math.sin(b), -px * math.sin(b) + pz * math.cos(b)
+                gape = .0062 * max(0, 1 - ((along - far) / .021) ** 2)
+                if gape > 0:
+                    cut = max(0, 1 - abs(off) / (gape + .0025))
+                    y += .0035 * max(0, 1 - abs(abs(off) - gape - .003) / .004) * min(1, gape / .003) - .006 * (abs(off) < gape)
+                    wet = max(wet, 1 if abs(off) < gape else .0)
+                    wet = max(wet, .35 * max(0, 1 - (abs(off) - gape) / .006) if abs(off) >= gape else wet)
+            juice[len(dots)] = wet
+            dots.append(game(px, y, pz))
+        if j == rows:
+            faces.append([(j - 1) * turns + i for i in range(turns)])
+        elif j:
+            faces += [((j - 1) * turns + i, (j - 1) * turns + (i + 1) % turns, j * turns + (i + 1) % turns, j * turns + i) for i in range(turns)]
+    mesh = bpy.data.meshes.new("crust")
+    mesh.from_pydata(dots, [], faces)
+    crust = kit._add("crust", mesh, "#ffffff r0.5")
+    layer = crust.data.color_attributes["Color"]
+    for corner in crust.data.loops:
+        p = Vector(crust.data.vertices[corner.vertex_index].co)
+        p = Vector((p.x, p.z, -p.y))
+        r = math.hypot(p.x, p.z)
+        high = (p.y - .064) / .018
+        brown = _noise(p, .021) * .75 + _noise(p, .007, 2) * .35 + .4 * (r > .112) * max(0, high) + .05 + .12 * high
+        tone_ = _mix("#e2ad5c", "#96480f", brown)
+        tone_ = tone_.lerp(Vector(kit._linear("#5e2c10")), max(0, _noise(p, .004, 5) - .72) * 2.4)
+        layer.data[corner.index].color = (*tone_.lerp(Vector(kit._linear("#8a2f0c")), min(1, juice[corner.vertex_index])), 1)
+    modify(crust, "DECIMATE", ratio=.42)
+    crust.data.shade_smooth()
+    # Rolls in a basket with a cloth, and salt and pepper.
+    basket, at_ = [], (0, 0, .43)
+    straw = ("#b98a4c r0.9", "#a87a3e r0.9", "#c79a5c r0.9")
+    for k in range(7):
+        r, y = .058 + .0026 * k, .004 + .0062 * k
+        basket.append(tube([(math.cos(a) * (r + .0016 * (-1) ** (i + k)), y, math.sin(a) * (r + .0016 * (-1) ** (i + k))) for i, a in enumerate(math.tau * i / 28 for i in range(29))], .0036, straw[k % 3], sides=5, caps=False))
+    basket += [tube([(math.cos(a) * .0745, .047 + .0022 * math.sin(i * 2.1), math.sin(a) * .0745) for i, a in enumerate(math.tau * i / 36 for i in range(37))], .005, straw[0], sides=6, caps=False), lathe([(0, .003), (.06, .003)], straw[1], sides=20)]
+    linen = sheet((.19, .19), "#ffffff", (0, .034, 0), parts=(30, 30))
+    bend(linen, lambda p: Vector((p.x * (1 - .16 * min(1, math.hypot(p.x, p.z) / .1)), .012 + .036 * min(1, (math.hypot(p.x, p.z) / .068) ** 3) - .55 * max(0, math.hypot(p.x, p.z) - .079) + .0035 * math.sin(math.atan2(p.z, p.x) * 9) * min(1, math.hypot(p.x, p.z) / .06), p.z * (1 - .16 * min(1, math.hypot(p.x, p.z) / .1)))))
+    basket.append(cloth(linen, "#efe9da"))
+    basket[-1].data.shade_smooth()
+    for i in range(5):
+        a = math.tau * i / 4 + .5
+        x, z, y = (math.cos(a) * .034, math.sin(a) * .034, .016) if i < 4 else (.002, -.003, .042)
+        roll = lathe([(0, .0), (.02, .001), (.029, .009), (.0305, .018), (.026, .029), (.015, .0365), (0, .0385)], "#ffffff r0.5", (0, 0, 0), sides=20, crease=90)
+        modify(roll, "SUBSURF", levels=1, subdivision_type="SIMPLE")
+        bend(roll, lambda p: Vector((p.x * 1.06, p.y - .003 * max(0, 1 - abs(p.x * .8 + p.z * .6) / .005) * max(0, p.y / .038), p.z * .97)))
+        rumple(roll, .0012, .012, i)
+        tint(roll, lambda p, c: _mix("#efd09a", "#b06a24", p.y / .03 * .85 - .22 + .5 * (_noise(p, .012, i) - .4) + .4 * (p.y > .034)))
+        basket += move([roll], (x, y, z), (14 * math.sin(a), 70 * i, -14 * math.cos(a)))
+    move(basket, at_)
+    shakers = []
+    for s, top in ((-1, "#2b2a28 r0.5"), (1, "#c9ccce r0.3 m0.9")):
+        x = s * .03
+        shakers += [lathe([(0, 0), (.0165, 0), (.018, .003), (.0165, .012), (.0125, .036), (.0135, .043)], "#f3f1ea r0.3", (x, 0, -.43), sides=8, crease=20), lathe([(.0145, .042), (.0148, .05), (.012, .0575), (.005, .0605), (0, .061)], "#c9ccce r0.3 m0.9", (x, 0, -.43), sides=16)]
+        shakers += [lathe([(.0009, 0), (0, .0004)], "#1f1d1b r0.5", (x + .0045 * math.cos(a), .0601, -.43 + .0045 * math.sin(a)), sides=5) for a in (math.tau * i / 5 for i in range(5))]
+        shakers.append(lathe([(.0148, .02), (.0143, .026)], "#5f9a8c r0.3", (x, 0, -.43), sides=8, crease=20))
+    out["dish"] = shade(dish + shakers, .04, .4) + shade([crust] + basket, .02, .45)
     export(WHERE + "dinner.glb", out)
-    return {}, (.32, .3, .4), (.0, .02, 0)
+    return {"dish": (.6, 0)}, (.75, .5, .75), (.4, .02, .05)
 
 
 def desk():
@@ -296,103 +459,12 @@ def bench():
 
 
 def model():
-    """The street at .045 of its size, for model.gd: the table with its turf, and each house's roof and trim."""
-    k, top, out = .045, .806, {}
-    trim, dark = "#f3f0e7 r0.5", "#39424e r0.3"
-    def at(x, z, y=0.0): return (x * k, top + y, z * k)
-    made = [box((1.96, .035, 1.5), (0, .765, 0), "#ffffff", r=.008), box((1.99, .016, 1.53), (0, .752, 0), "#ffffff", r=.006)]
-    made += [box((1.8, .09, .022), (0, .665, s * .66), "#ffffff", r=.003, steps=1) for s in (-1, 1)] + [box((.022, .09, 1.3), (s * .9, .665, 0), "#ffffff", r=.003, steps=1) for s in (-1, 1)]
-    for sx in (-1, 1):
-        for sz in (-1, 1):
-            made.append(loft([ring(.036, .036, .005, 0, sx * .9, sz * .66, 2), ring(.06, .06, .008, .6, sx * .9, sz * .66, 2), ring(.06, .06, .008, .752, sx * .9, sz * .66, 2)], "#ffffff"))
-        made.append(box((.05, .03, 1.28), (sx * .9, .16, 0), "#ffffff", r=.005))
-    made = [wood(one, WALNUT) for one in made]
-    # A low rim holds the turf, which is flock: a little uneven.
-    made += [box((1.9, .018, .018), (0, .797, s * .712), "#c9a254 r0.5", r=.003, steps=1) for s in (-1, 1)] + [box((.018, .018, 1.424), (s * .942, .797, 0), "#c9a254 r0.5", r=.003, steps=1) for s in (-1, 1)]
-    turf = sheet((1.87, 1.41), "#6aa84a r0.9", (0, .8055, 0), parts=(48, 36))
-    rumple(turf, .0016, .05, 3)
-    tint(turf, lambda p, c: Vector(c) * (.82 + .3 * (.5 + .5 * math.sin(p.x * 71 + 3 * math.sin(p.z * 43)) * math.sin(p.z * 67))))
-    made.append(turf)
-    asphalt, walk = "#4a4c50 r0.9", "#b9b6ae r0.9"
-    made += [lathe([(3.72 * k, 0), (3.72 * k, .0062), (3.55 * k, .0062)], walk, at(-.4, 7.9, -.001), sides=48), lathe([(3.56 * k, .0), (3.56 * k, .0045), (0, .005)], asphalt, at(-.4, 7.9), sides=48)]
-    made += [box((4.8 * k, .006, 4.2 * k), at(.3, 13.2, -.0012), walk), box((4.4 * k, .0062, 6 * k), at(.3, 12.2, -.001), asphalt), box((3 * k, .006, 5.4 * k), at(-4.6, 4.2, -.0005), walk)]
-    made += [box((.12 * k, .0066, .7 * k), at(.3, 11.4 + 1.3 * i, -.001), "#e9d27a r0.5") for i in range(3)]
-    made += [box((abs(a - c) * k, .0055, .8 * k), at((a + c) / 2, z), walk) for a, c, z in ((-11, -3.9, 8), (3.1, 11, 9))] + [box((.9 * k, .0055, 1.8 * k), at(2.75, 3.6), walk)]
-    for x0, z0, x1, z1 in ((-11, -4.4, -11, 1.4), (-19.6, -10.6, -14.8, -10.6), (-14.8, -14.9, -14.8, -10.6)):  # Fences.
-        n = max(2, round(math.dist((x0, z0), (x1, z1)) / .55))
-        made += [box((.05 * k if x0 == x1 else .3 * k, 1 * k, .3 * k if x0 == x1 else .05 * k), at(x0 + (x1 - x0) * i / n, z0 + (z1 - z0) * i / n), trim) for i in range(n + 1)]
-        made.append(box((max(abs(x1 - x0), .06) * k, .1 * k, max(abs(z1 - z0), .06) * k), at((x0 + x1) / 2, (z0 + z1) / 2, .6 * k), trim))
-    for x, z in ((-4.75, 5.2), (4.9, 11.6), (-6.4, -9.1), (9.2, -9.2)):  # Lamps.
-        made += [tube([at(x, z), at(x, z, 2.9 * k)], .0016, IRON, sides=6), box((.011, .013, .011), at(x, z, 2.9 * k), "#fff2d8 r0.3", r=.002, steps=1), lathe([(.009, 0), (.0, .007)], IRON, at(x, z, 3.2 * k), sides=6)]
-    for x, z in ((2.75, 3.4), (-5.55, 9.15), (5.3, 7.85), (3.4, -8.95)):
-        made += [box((.004, .045, .004), at(x, z), trim), box((.009, .009, .018), at(x, z, .042), trim, r=.002, steps=1)]
-    for a, z in ((-1, 4.4), (-1, 6.6), (-1, 10.4), (-1, 12.6), (1, 4.4), (1, 6.4), (1, 10.6), (1, 12.6)):  # Hedges.
-        made.append(rumple(box((.55 * k, .62 * k, 1.3 * k), at(a * 10.5, z), "#3f7431 r0.9", r=.006, steps=3), .002, .012, int(z * 3)))
-    out["table"] = shade(made, .05, .5)
-
-    def opening(x, y, w, h, z, shutters=None):
-        t = .1
-        got = [box((t * k, (h + .2) * k, .1 * k), ((x + s * (w / 2 + t / 2)) * k, (y - .1) * k, z), trim) for s in (-1, 1)] + [box(((w + .3) * k, t * k, .14 * k), (x * k, yy * k, z), trim) for yy in (y - .1, y + h)]
-        got += [box((.05 * k, h * k, .06 * k), (x * k, y * k, z + .001), trim), box((w * k, .05 * k, .06 * k), (x * k, (y + h / 2) * k, z + .001), trim)]
-        got += [box((.36 * k, (h + .1) * k, .06 * k), ((x + s * (w / 2 + .32)) * k, (y - .05) * k, z), shutters) for s in (-1, 1)] if shutters else []
-        return got
-
-    def pane(x, y, w, h, z): return box((w * k, h * k, .0008), (x * k, y * k, z), dark)
-
-    def house(w, d, rise, shutters, front):
-        """A house whose front faces +z, w wide and d deep: roof, corners, bands and what `front` adds."""
-        tall, over, got = 5.5 * k, .4 * k, []
-        W, D = w * k / 2, d * k / 2
-        run = D + over
-        lean = math.degrees(math.atan2(rise, run))
-        for s in (-1, 1):
-            for i in range(9):  # Courses of shingles.
-                t = (i + .5) / 9
-                got.append(box((2 * (W + over), .0035, run / math.cos(math.radians(lean)) / 9 + .003), (0, tall + rise * (1 - t) - .006, s * run * t), ("#6d6a72 r0.9", "#67646c r0.9", "#73707a r0.9")[i % 3], turn=(s * (lean - 2.5), 0, 0)))
-            got += [box((2 * (W + over), .008, .003), (0, tall - .0095, s * (run + .001)), trim), box((2 * (W + over), .0015, over), (0, tall - .006, s * (D + over / 2)), trim)]
-            got.append(cut_out([(-D, -.004), (D, -.004), (0, rise - .008)], .003, "#ffffff r0.5", (s * (W - .001), tall, 0), (0, 90, 0)))
-            got += [box((.003, .007, run / math.cos(math.radians(lean))), (e * (W + over), tall + rise / 2 - .0095, s * run / 2), trim, turn=(s * lean, 0, 0)) for e in (-1, 1)]
-            got += [box((.006, tall - .006, .006), (e * W, 0, s * D), trim) for e in (-1, 1)] + [box((2 * W + .004, .006, .003), (0, 2.86 * k, s * D), trim)]
-            got += [box((.003, .006, 2 * D + .004), (s * W, 2.86 * k, 0), trim)]
-        got.append(box((2 * (W + over), .003, .012), (0, tall + rise - .004, 0), "#64616a r0.9", r=.001, steps=1))
-        return shade(got + front(W, D, shutters), .02, .45)
-
-    def hollis(W, D, shutters):
-        got, f = [], D + .0012
-        for x in (3, -3): got += opening(x, .7, 1.2, 1.4, f, shutters)
-        for x in (3, 0, -3): got += opening(x, 3.7, 1.2, 1.3, f, shutters)
-        got += [box((.95 * k, 2.1 * k, .002), (.5 * k, 0, f - .001), "#8c2f2b r0.5"), box((2.1 * k, .16 * k, 1.35 * k), (.5 * k, 2.42 * k, D + .68 * k), trim), cut_out([(-1.1 * k, 0), (1.1 * k, 0), (0, .42 * k)], 1.3 * k, "#6d6a72 r0.9", (.5 * k, 2.58 * k, D + .68 * k))]
-        got += [box((.14 * k, 2.42 * k, .14 * k), ((.5 + s * .85) * k, 0, D + 1.22 * k), trim) for s in (-1, 1)] + [box((1.9 * k, .003, 1.3 * k), (.5 * k, 0, D + .65 * k), walk)]
-        for x in (2.2, -2.2):  # The back.
-            for y in (.75, 3.7): got += [*opening(x, y, 1.2, 1.3, -f), pane(x, y, 1.2, 1.3, -D - .0004)]
-        return got
-
-    def office(W, D, shutters):
-        got, f = [], D + .0012
-        for i in range(6): got += [*opening(-1 + i * 1.44, 3.7, 1.1, 1.3, f), pane(-1 + i * 1.44, 3.7, 1.1, 1.3, D + .0004)]
-        got += opening(1.2, 1.2, 1.0, 1.6, f) + opening(4.6, .8, .9, 1.3, f) + [pane(4.6, .8, .9, 1.3, D + .0004)]
-        got += [box((2.8 * k, 2.25 * k, .002), (-4.6 * k, 0, f - .001), trim), *[box((2.8 * k, .02 * k, .0026), (-4.6 * k, (.55 * i) * k, f - .001), "#8f8c84 r0.9") for i in (1, 2, 3)]]
-        got += [box((9.3 * k, .12 * k, 1.1 * k), (2.6 * k, 2.6 * k, D + .5 * k), trim), *[box((.14 * k, 2.6 * k, .14 * k), (x * k, 0, D + .95 * k), trim) for x in (-1.92, 1.92, 4.55, 7.12)], box((2.6 * k, .4 * k, .03 * k), (4.3 * k, 2.66 * k, D + 1.07 * k), "#8c2f2b r0.5")]
-        for x in (-4, 0, 4): got += [*opening(x, 3.7, 1.2, 1.3, -f), pane(x, 3.7, 1.2, 1.3, -D - .0004)]
-        return got
-
-    def ten(W, D, shutters):
-        got, f = [], D + .0012
-        for x, y in ((3, .7), (-3, .7), (3, 3.7), (0, 3.7), (-3, 3.7)): got += [*opening(x, y, 1.2, 1.3, f, shutters), pane(x, y, 1.2, 1.3, D + .0004)]
-        got += opening(1.2, 1.2, 1.0, 1.6, f)
-        for x in (-4.6, -2, 1.4, 4.6):  # The braces that keep it up.
-            got += [tube([(x * k, 3.9 * k, -D), (x * k, 0, -D - 2.2 * k)], .0018, "#c9a271 r0.9", sides=4)]
-        return got
-    out["house_two"] = house(9.8, 8.4, .075, "#59463f r0.5", hollis)
-    out["house_four"] = house(14.4, 7.5, .075, None, office)
-    out["house_ten"] = house(9.8, 1.0, .03, "#4a5670 r0.5", ten)
-    crown = []
-    for i, (x, y, z, r) in enumerate(((0, .13, 0, .042), (.022, .112, .01, .03), (-.02, .115, .014, .031), (.004, .11, -.024, .03), (-.006, .158, -.004, .027))):
-        ball_ = lathe([(r * math.sin(math.pi * j / 8), -r * math.cos(math.pi * j / 8)) for j in range(9)], ("#4f8a3c r0.9", "#467e35 r0.9", "#588f42 r0.9")[i % 3], (x, y, z), sides=14)
-        crown.append(rumple(ball_, .007, .014, i))
-    out["tree"] = shade(crown + [tube([(0, 0, 0), (.002, .05, 0), (0, .1, 0)], .0045, "#6a4e36 r0.9", sides=7), *[tube([(0, .06, 0), (.02 * math.cos(a), .1, .02 * math.sin(a))], .002, "#6a4e36 r0.9", sides=5) for a in (.5, 2.6, 4.7)]], .03, .5)
-    out["figure"] = [lathe([(0, 0), (.0135, 0), (.014, .002), (.0105, .012), (.0075, .03), (.0085, .038), (.0065, .044), (.0035, .047), (.006, .05), (.0088, .056), (.0075, .062), (.003, .0655), (0, .066)], "#c8322a r0.3", sides=18)]
-    export(WHERE + "model.glb", out)
+    """The street at .045 of its size, for model.gd."""
+    import json
+    import small_street
+    floor = json.loads((Path(__file__).resolve().parents[3] / "data/floors/suburb.json").read_text())
+    export(WHERE + "model.glb", small_street.build(floor["props"]))
+    drop_uvs(kit.ROOT / WHERE / "model.glb", plain=True)
     return {"table": (0, 0), "house_two": (-.6, .82), "house_four": (0, .82), "house_ten": (.1, .82), "tree": (.6, .82), "figure": (.7, .82)}, (.2, 1.7, 1.6), (0, .8, 0)
 
 

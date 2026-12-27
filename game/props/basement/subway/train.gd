@@ -474,7 +474,7 @@ func _build_straps() -> void:
 	var path := PackedVector3Array()
 	for i: int in 21:
 		path.append(Vector3(sin(TAU * i / 20.0) * 0.075, cos(TAU * i / 20.0) * 0.06, 0))
-	ring.append_from(Shapes.tube(path, 0.011, null, 8), 0, Transform3D(Basis.IDENTITY, Vector3(0, -0.255, 0)))
+	ring.append_from(Shapes.loose(Shapes.tube(path, 0.011, null, 8)), 0, Transform3D(Basis.IDENTITY, Vector3(0, -0.255, 0)))
 	ring.set_material(Blocks.material("#ece6d6 r0.18"))
 	ring.commit(mesh)
 	var many := MultiMesh.new()
@@ -507,7 +507,7 @@ func _build_lights() -> void:
 	for i: int in 12:
 		for z: float in [-0.68, 0.68]:
 			var at := Vector3(-6.6 + 1.2 * i, 3.375, z)
-			tool.append_from(bulb, 0, Transform3D(Basis.IDENTITY, at - Vector3.UP * 0.03))
+			tool.append_from(Shapes.loose(bulb), 0, Transform3D(Basis.IDENTITY, at - Vector3.UP * 0.03))
 			cups.append_from(Blocks.cylinder_mesh(Vector3(0.07, 0.05, 0.07), "brass"), 0, Transform3D(Basis.IDENTITY, at))
 	cups.set_material(Blocks.material("brass"))
 	part(cups.commit(), Vector3.ZERO, _sway)

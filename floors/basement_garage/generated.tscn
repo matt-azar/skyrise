@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 4b0014a58ae4ece1e585c56e2f145032 as 8a90bcd689d77738b92f92cd4eeaad91
+; built from 93c135447559a2e0dc0c0ad1e0786f09 as 0e3246bc19b3f8ad6d1b1b54a69240f5
 
 [ext_resource type="Material" path="res://art/materials/basement_brick.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/basement_concrete.tres" id="ext_2"]
@@ -7051,6 +7051,21 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.6,
 [node name="WatchLocker" parent="Props" unique_id=650817375 instance=ExtResource("ext_63")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.6, 4, 35)
 
+[node name="WatchLocker2" parent="Props" unique_id=2136945 instance=ExtResource("ext_63")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.6, 4, 36.25)
+
+[node name="WatchBench" parent="Props" unique_id=1959772735 instance=ExtResource("ext_28")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.65, 4, 33.6)
+
+[node name="WatchTable" parent="Props" unique_id=1980962791 instance=ExtResource("ext_90")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 4, 34)
+
+[node name="WatchTableChair1" parent="Props" unique_id=225426943 instance=ExtResource("ext_37")]
+transform = Transform3D(-0.9945219, 0, 0.104528494, 0, 1, 0, -0.104528494, 0, -0.9945219, -1.5, 4, 34.8)
+
+[node name="WatchTableChair2" parent="Props" unique_id=225426944 instance=ExtResource("ext_37")]
+transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, -0.8, 4, 33.2)
+
 [node name="WatchLamp" parent="Props" unique_id=1751698857 instance=ExtResource("ext_17")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 6.4, 31.6)
 
@@ -7091,7 +7106,7 @@ standing = true
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.1, 5.25, 33.6)
 
 [node name="LostWheel" parent="Props" unique_id=741529311 instance=ExtResource("ext_68")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 4, 34.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.4, 4, 37.45)
 
 [node name="LostBike" parent="Props" unique_id=1193071909 instance=ExtResource("ext_29")]
 transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 15.6, 4, 37.2)
@@ -7388,7 +7403,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.8
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12.6, 1.7, 51.9)
 
 [node name="PartsWheel" parent="Props" unique_id=935750151 instance=ExtResource("ext_68")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 43)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0, 45.4)
 
 [node name="PartsLamp" parent="Props" unique_id=1199308124 instance=ExtResource("ext_17")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.5, 2.4, 45.9)

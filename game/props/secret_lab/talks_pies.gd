@@ -16,22 +16,17 @@ var _door_handle: Interactable
 
 func _ready() -> void:
 	remember()
-	var parts: Array = [[LabTalksKit.soft(Vector3(0.38, 0.026, 0.36), 0.006, LabTalksKit.ALUMINUM), Vector3(0, 0.013, 0)], [LabTalksKit.soft(Vector3(0.38, 0.022, 0.36), 0.006, LabTalksKit.ALUMINUM), Vector3(0, 0.545, 0)]]
-	for x: float in [-0.182, 0.182]:
-		for z: float in [-0.172, 0.172]:
-			parts.append([LabTalksKit.box(Vector3(0.012, 0.52, 0.012), "chrome"), Vector3(x, 0.28, z)])
-	for y: float in SHELVES.slice(1):
-		parts.append([LabTalksKit.box(Vector3(0.36, 0.006, 0.34), "#b8c8c6 r0.1 m0.3"), Vector3(0, y - 0.004, 0)])
+	LabTalksKit.model(self, "pie_case")
+	var parts: Array = []
 	for i: int in 3:
-		parts.append([LabTalksKit.printed(KINDS[i], 0.02), Vector3(-0.0, SHELVES[i] + 0.012, 0.17)])
-		parts.append([LabTalksKit.lathe([[0, 0], [0.12, 0], [0.135, 0.02], [0.137, 0.02], [0.122, 0.002], [0, 0.002]], "#a9afae r0.35 m0.8", 24), Vector3(0, SHELVES[i], 0)])
+		parts.append([LabTalksKit.printed(KINDS[i], 0.02), Vector3(0, SHELVES[i] + 0.0115, 0.1725)])
 		var pie := MultiMesh.new()
 		pie.transform_format = MultiMesh.TRANSFORM_3D
-		pie.mesh = LabTalksFood.wedge(KINDS[i])
+		pie.mesh = LabTalksKit.model_mesh("pie_" + KINDS[i])
 		pie.instance_count = SLICES
 		for n: int in SLICES:
 			var turn := Basis(Vector3.UP, TAU * n / 8.0 + 0.5)
-			pie.set_instance_transform(n, Transform3D(turn, turn * Vector3(0, 0, -0.056)))
+			pie.set_instance_transform(n, Transform3D(turn))
 		var node := MultiMeshInstance3D.new()
 		node.multimesh = pie
 		node.position = Vector3(0, SHELVES[i] + 0.004, 0)
@@ -41,13 +36,8 @@ func _ready() -> void:
 		_pies[KINDS[i]] = pie
 		_handles[KINDS[i]] = handle("", Vector3(0.32, 0.13, 0.24), Vector3(0, SHELVES[i] + 0.07, 0.03), _take.bind(KINDS[i]))
 	part(LabTalksKit.join(parts), Vector3.ZERO)
-	var glass: Array = [] # The sides are one see-through mesh.
-	for x: float in [-0.184, 0.184]:
-		glass.append([LabTalksKit.box(Vector3(0.003, 0.5, 0.33), LabTalksKit.GLASS), Vector3(x, 0.28, 0)])
-	part(LabTalksKit.join(glass), Vector3.ZERO).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_door = pivot(Vector3(-0.182, 0.28, 0.176))
-	part(LabTalksKit.box(Vector3(0.36, 0.5, 0.004), LabTalksKit.GLASS), Vector3(0.182, 0, 0), _door).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	part(LabTalksKit.join([[LabTalksKit.box(Vector3(0.364, 0.01, 0.01), "chrome"), Vector3(0.182, 0.25, 0)], [LabTalksKit.box(Vector3(0.364, 0.01, 0.01), "chrome"), Vector3(0.182, -0.25, 0)], [LabTalksKit.lathe([[0, 0], [0.006, 0], [0.012, 0.014], [0.008, 0.022], [0, 0.024]], "chrome", 12), LabTalksKit.at(0.34, 0, 0.002, Vector3(PI / 2.0, 0, 0))]]), Vector3.ZERO, _door)
+	LabTalksKit.model(_door, "pie_door")
 	_door_handle = handle("", Vector3(0.36, 0.5, 0.03), Vector3(0.182, 0, 0.012), func(_player: Player) -> void:
 		is_open = not is_open
 		sound("lab_talks_case", Vector3(0, 0.3, 0.17), -8.0, 1.0 if is_open else 0.9)

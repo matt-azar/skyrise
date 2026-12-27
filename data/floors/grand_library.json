@@ -761,12 +761,12 @@
     {"id": "hall_well", "rect": [-17, 4.1, 17, 15], "from": 0, "to": 1, "material": "lib_stone"},
     {"id": "stair_well", "rect": [11.2, -4.92, 18.2, -2.4], "from": 0, "to": 1, "material": "lib_stone"},
     {"id": "iron_well", "rect": [-9.3, -6.2, -8.08, 0.2], "from": 0, "to": 1, "material": "lib_iron"},
-    {"id": "hidden_well", "rect": [2.0, -4.95, 7.0, -3.85], "from": 0, "to": 1, "material": "lib_brick"}
+    {"id": "hidden_well", "rect": [1.9, -4.95, 6.7, -3.85], "from": 0, "to": 1, "material": "lib_brick"}
   ],
   "stairs": [
     {"id": "great_stair", "at": [18.2, -3.65], "yaw": 90, "width": 2.3, "rise": 4.4, "run": 7.0, "material": "lib_stone", "runner": "lib_carpet", "rails": "none"},
-    {"id": "iron_stair", "at": [-8.7, 0.2], "yaw": 0, "width": 0.95, "rise": 4.4, "run": 6.4, "material": "lib_iron", "rail": "lib_iron"},
-    {"id": "hidden_stair", "at": [7, -4.4], "yaw": 90, "width": 0.95, "rise": 4.4, "run": 5.0, "material": "lib_brick", "rail": "lib_iron", "rails": "left"}
+    {"id": "iron_stair", "at": [-8.7, -0.3], "yaw": 0, "width": 0.95, "rise": 4.4, "run": 5.9, "material": "lib_iron", "rail": "lib_iron"},
+    {"id": "hidden_stair", "at": [6.7, -4.4], "yaw": 90, "width": 0.95, "rise": 4.4, "run": 4.8, "material": "lib_brick", "rail": "lib_iron", "rails": "left"}
   ],
   "landings": [
   ],
@@ -776,7 +776,7 @@
     {"id": "gallery_edge_east", "from": [17.05, 4.05], "to": [17.05, 14.8], "material": "lib_iron", "storey": 1},
     {"id": "iron_edge", "from": [-9.35, -6.2], "to": [-9.35, 0.25], "material": "lib_iron", "storey": 1},
     {"id": "iron_end", "from": [-9.35, 0.25], "to": [-8.1, 0.25], "material": "lib_iron", "storey": 1},
-    {"id": "hidden_edge", "from": [2.0, -3.8], "to": [7.05, -3.8], "material": "lib_iron", "storey": 1},
-    {"id": "hidden_end", "from": [7.05, -4.9], "to": [7.05, -3.8], "material": "lib_iron", "storey": 1}
+    {"id": "hidden_edge", "from": [1.9, -3.8], "to": [6.75, -3.8], "material": "lib_iron", "storey": 1},
+    {"id": "hidden_end", "from": [6.75, -4.9], "to": [6.75, -3.8], "material": "lib_iron", "storey": 1}
   ]
 }

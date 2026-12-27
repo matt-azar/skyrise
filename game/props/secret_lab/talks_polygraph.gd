@@ -61,7 +61,7 @@ func _ready() -> void:
 	var labels: Array = []
 	for i: int in 4:
 		labels.append([LabTalksKit.printed(["breath", "heart", "hand", "other"][i], 0.014), LabTalksKit.at((i - 1.5) * PAPER.x / 4.0, TOP + 0.0305, PENS - ARM - 0.006, Vector3(-0.5, 0, 0))])
-	labels.append([LabTalksKit.printed("polygraph", 0.021), Vector3(-0.05, 0.03, 0.2015)])
+	labels.append([LabTalksKit.printed("polygraph", 0.021), Vector3(-0.05, 0.03, 0.2035)])
 	labels.append([LabTalksKit.printed("power", 0.013), LabTalksKit.at(0.198, TOP + 0.0015, 0.125, Vector3(-PI / 2.0, 0, 0))])
 	labels.append([LabTalksKit.printed("gain", 0.013), LabTalksKit.at(0.198, TOP + 0.0015, 0.04, Vector3(-PI / 2.0, 0, 0))])
 	labels.append([LabTalksKit.printed("mark", 0.013), LabTalksKit.at(0.198, TOP + 0.0015, -0.045, Vector3(-PI / 2.0, 0, 0))])

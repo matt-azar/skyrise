@@ -286,7 +286,7 @@ func _make_water() -> void:
 	straw.cap_bottom = false
 	# Standing on its end, so that height runs from 0 to 1.
 	var tool := SurfaceTool.new()
-	tool.append_from(straw, 0, Transform3D(Basis.IDENTITY, Vector3(0, 0.5, 0)))
+	tool.append_from(Shapes.loose(straw), 0, Transform3D(Basis.IDENTITY, Vector3(0, 0.5, 0)))
 	many.mesh = tool.commit()
 	many.instance_count = JETS
 	for i: int in JETS:

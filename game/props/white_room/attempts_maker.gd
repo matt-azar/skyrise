@@ -219,7 +219,7 @@ func _edges(size: Vector3) -> Mesh:
 				var at := Vector3.UP * size.y / 2.0
 				at[(axis + 1) % 3] += a * size[(axis + 1) % 3]
 				at[(axis + 2) % 3] += b * size[(axis + 2) % 3]
-				tool.append_from(bar, 0, Transform3D(Basis.IDENTITY, at))
+				tool.append_from(Shapes.loose(bar), 0, Transform3D(Basis.IDENTITY, at))
 	return tool.commit()
 
 

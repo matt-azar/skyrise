@@ -2,6 +2,7 @@
 import math
 
 from floor_kit import *
+from made_things import bent
 from haunted.table import BAND, BRASS, CHINA, DARK, FIRELIGHT, GLASS, IRON, SILVER, WOOD, cobweb, goblet, knob, leg, panel, soup_plate
 
 PINE = "haunted_boards"
@@ -126,7 +127,7 @@ def kitchen_chair():
     for x in (-.15, .15):
         out += [tube([[x * 1.2, 0, .19], [x, .2, .165], [x * .95, .44, .14]], .015, wood), tube([[x * 1.2, 0, -.2], [x, .2, -.17], [x * .95, .44, -.14]], .015, wood), tube([[x * 1.12, .15, .175], [x * 1.12, .15, -.18]], .008, wood)]
     out.append(tube([[-.19, .15, 0], [.19, .15, 0]], .008, wood))
-    out.append(tube([[-.19, .46, -.17], [-.2, .72, -.22], [-.15, .9, -.25], [0, .96, -.26], [.15, .9, -.25], [.2, .72, -.22], [.19, .46, -.17]], .013, wood))
+    out.append(tube(bent([[-.19, .46, -.17], [-.2, .72, -.22], [-.15, .9, -.25], [0, .96, -.26], [.15, .9, -.25], [.2, .72, -.22], [.19, .46, -.17]], 5), .013, wood))
     for i in range(5):
         x = -.12 + i * .06
         out.append(tube([[x, .46, -.17], [x * 1.1, .93 - abs(i - 2) * .012, -.252]], .006, wood, sides=6))
@@ -171,7 +172,7 @@ PROPS = {
     "haunted_table_kitchen_knives": prop([b(.72, .5, .02, 0, -.25, .01, WOOD, r=.006), b(.66, .44, .006, 0, -.22, .022, "#241812 r0.9")], script="haunted/table/knives"),
     "haunted_table_kitchen_trap": prop([b(.09, .012, .17, 0, 0, 0, "#9a7a50 r0.8")], script="haunted/table/trap"),
     "haunted_table_kitchen_rocker": prop([hit(.5, .5, .5, 0, 0, 0)], models=[model("Rockingchair_01", 0, -.1, 0)], script="haunted/table/rocker"),
-    "haunted_table_kitchen_coal": prop([lathe([[0, 0], [.13, 0], [.12, .03], [.16, .12], [.17, .28], [.16, .28], [.15, .12], [0, .1]], 0, 0, 0, "#1a1a1c r0.4 m0.6", sides=18), tube([[-.16, .26, 0], [-.12, .4, 0], [0, .46, 0], [.12, .4, 0], [.16, .26, 0]], .007, BRASS)]
+    "haunted_table_kitchen_coal": prop([lathe([[0, 0], [.13, 0], [.12, .03], [.16, .12], [.17, .28], [.16, .28], [.15, .12], [0, .1]], 0, 0, 0, "#1a1a1c r0.4 m0.6", sides=18), tube(bent([[-.16, .26, 0], [-.12, .4, 0], [0, .46, 0], [.12, .4, 0], [.16, .26, 0]], 5), .007, BRASS)]
         + [b(.07, .06, .06, math.cos(k * 2.4) * .02 * k ** .6, .2 + .012 * (k % 4), math.sin(k * 2.4) * .024 * k ** .6, "#0d0d0e r0.35", r=.01, turn=[k * 40, k * 25, 0]) for k in range(12)] + [hit(.3, .3, .3, 0, 0, 0)], merge=True),
     "haunted_table_kitchen_settle": prop([b(1.2, .04, .4, 0, .43, .2, WOOD, r=.01), hit(1.2, .43, .4, 0, 0, .2), s(1.2, .7, .03, 0, .43, .02, WOOD)] + [q for x in (-.4, 0, .4) for q in panel(.38, .6, x, .5, .04)]
         + [b(.04, 1.13, .42, x, 0, .2, WOOD, r=.01) for x in (-.6, .6)] + [b(1.14, .4, .02, 0, .03, .38, WOOD)], merge=True, seats=[dict(at=[x, .47, .22], size=[.55, 1.1, .45]) for x in (-.3, .3)]),

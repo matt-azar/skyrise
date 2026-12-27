@@ -4,6 +4,7 @@
   blender-python tools/suburb/models/street.py [picture.png] [only these groups]
 """
 from parts import *
+import bmesh  # After Blender's own module.
 
 WHERE = "art/models/suburb_street/"
 IRONWORK = "#22242a r0.5"
@@ -232,6 +233,159 @@ def yard():
     return {"swings": (-1.6, 0), "swing": (-2.22, 2.02), "doghouse": (1.2, 0), "bowl": (1.95, 0), "leash": (.5, 0)}, (.6, 1.6, 4.6), (.0, .8, 0)
 
 
+def _painted(size, at, color, seed, turn=(0, 0, 0), along="x"):
+    """A board with a coat of paint that has worn through to the wood along its edges and at some knots."""
+    thing = board(size, (0, 0, 0), (1, 1, 1), .004, along=along)
+    long = max(size)
+    cuts = [min(30, max(1, round(s / .034))) for s in size]
+    grid = bmesh.new()
+    grid.from_mesh(thing.data)
+    for k, (axis, n) in enumerate(((Vector((1, 0, 0)), cuts[0]), (Vector((0, 0, 1)), cuts[1]), (Vector((0, 1, 0)), cuts[2]))):
+        for i in range(1, n):
+            where = axis * (size[(0, 1, 2)[k]] * (i / n - (.5 if k != 1 else 0)))
+            bmesh.ops.bisect_plane(grid, geom=grid.verts[:] + grid.edges[:] + grid.faces[:], plane_co=where, plane_no=axis)
+    grid.to_mesh(thing.data)
+    grid.free()
+    paint(thing, "suburb_old_paint")
+    coat, bare = Vector(kit._linear(color)), Vector((.21, .13, .075))
+    away = Vector((seed * 5.1, seed * 2.3, seed * 9.7))
+
+    def worn(p, old):
+        q = [abs(v) for v in (p.x / size[0] * 2, p.y / size[1] * 2 - 1, p.z / size[2] * 2)]
+        edge = max(sorted(q)[1] - .93, 0) * 9
+        streak = noise.noise(Vector((p.x * (3 if along == "x" else 30), p.y * (3 if along == "y" else 30), p.z * (3 if along == "z" else 30))) + away)
+        spot = noise.noise(p * 11 + away)
+        gone = min(1, max(0, (edge * .5 + streak * .75 + spot * .45 - .5) * 3.2))
+        tone = .93 + .12 * streak
+        return coat * tone * (1 - gone) + bare * (1 + .5 * streak) * gone
+    tint(thing, worn)
+    thing.matrix_world = Matrix.Translation(game(*at)) @ turned(*turn)
+    bpy.context.view_layer.update()
+    return thing
+
+
+def _nail(at, turn=(90, 0, 0)):
+    return lathe([(.0052, 0), (.0046, .0014), (0, .0018)], "#6a5a4c r0.5", at, turn, sides=6)
+
+
+def _lemon(at, turn=(0, 0, 0), s=1.0, seed=0, finish="#ffffff r0.5"):
+    """A whole lemon lying on its side along x: its nipple, its stalk end and pores in the peel."""
+    row = [(0, -.0385), (.0035, -.038), (.0075, -.0345), (.0155, -.029), (.0225, -.019), (.0262, -.006), (.0265, .006), (.0225, .019), (.0145, .029), (.0078, .0345), (.0052, .0385), (.0032, .0415), (0, .0422)]
+    fruit = lathe([(r * s, h * s) for r, h in row], finish, sides=26, crease=90)
+    modify(fruit, "SUBSURF", levels=1, subdivision_type="SIMPLE")
+    rumple(fruit, .0011 * s, .017, seed)
+    rumple(fruit, .0007 * s, .0032, seed + 3)
+    fair, deep, green = (Vector(kit._linear(c)) for c in ("#f7d93c", "#e3ac14", "#b9b63a"))
+    away = Vector((seed * 3.1, seed, 0))
+
+    def peel(p, c):
+        k = .5 + .5 * noise.noise(p / .013 + away)
+        end = max(0, (abs(p.y) - .027 * s) / (.013 * s))
+        return fair.lerp(deep, .55 * k).lerp(green, .45 * min(1, end)) * (1 - .22 * max(0, noise.noise(p / .0036 + away)))
+    tint(fruit, peel)
+    modify(fruit, "DECIMATE", ratio=.45)
+    fruit.matrix_world = Matrix.Translation(game(at[0], at[1] + .0262 * s, at[2])) @ turned(*turn) @ turned(0, 0, 90)
+    bpy.context.view_layer.update()
+    return fruit
+
+
+def _cut_lemon(at, turn=(0, 0, 0), thick=.0045, r=.026, half=False):
+    """A slice of lemon lying flat, or half a lemon with its cut face up."""
+    pith, flesh = "#fbf3cf r0.5", "#f3d95a r0.3"
+    if half:
+        made = [_lemon((0, 0, 0), s=1.0, seed=7)]
+        grid = bmesh.new()
+        whole = made[0]
+        whole.matrix_world = turned(0, 0, 0)
+        grid.from_mesh(whole.data)
+        bmesh.ops.bisect_plane(grid, geom=grid.verts[:] + grid.edges[:] + grid.faces[:], plane_co=(0, 0, 0), plane_no=(0, 0, 1), clear_outer=True)
+        grid.to_mesh(whole.data)
+        grid.free()
+        base, top = -.036, 0
+        whole.matrix_world = Matrix.Translation(game(0, 0, 0))
+    else:
+        made = [lathe([(0, 0), (r * .97, 0), (r, thick * .5), (r * .97, thick), (r * .9, thick)], "#f0c728 r0.5", sides=20, crease=60)]
+        base, top = 0, thick
+    faces = (top + .0004,) if half else (top + .0004, -.0004)
+    for y in faces[:1]:
+        way = 1 if y > thick / 2 or half else -1
+        disk = [(0, 0), (r * .955, 0)] if way < 0 else [(r * .955, 0), (0, 0)]
+        made.append(lathe(disk, pith, (0, y, 0), sides=20))
+        for i in range(9):
+            a, wide = math.tau * i / 9 + .2, math.tau / 9 * .5 - .055
+            edge = [(math.cos(a) * r * .13, math.sin(a) * r * .13)] + [(math.cos(a + wide * t) * r * (.8 + .05 * (1 - abs(t))), math.sin(a + wide * t) * r * (.8 + .05 * (1 - abs(t)))) for t in (-1, -.6, 0, .6, 1)]
+            seg = cut_out(edge, .0012, flesh, (0, y, 0), (-90, 0, 0))
+            tint(seg, lambda p, c: c * (.86 + .3 * abs(noise.noise(p / .0035))))
+            made.append(seg)
+    lift = .036 * .9 if half else 0
+    for one in made:
+        one.matrix_world = Matrix.Translation(game(at[0], at[1] + lift, at[2])) @ turned(*turn) @ one.matrix_world
+    bpy.context.view_layer.update()
+    return made
+
+
+def _stand():
+    """Facing +z, with the seller behind it. lemonade.gd puts the jar, the pitcher and the cups on it."""
+    cream, yellow, red = "#f2ecdb", "#edd277", "#b8453a"
+    made = [_painted((1.3 + .012 * math.sin(i * 5), .022, .162), (.004 * math.sin(i * 3), .755 + .0006 * i, -.167 + .167 * i), cream, i, (0, .15 * math.sin(i * 7), 0)) for i in range(3)]
+    made += [_nail((s * .605, .7765, -.167 + .167 * i + q), (0, 0, 0)) for s in (-1, 1) for i in range(3) for q in (-.045, .045)]
+    made += [_painted((1.24, .16, .018), (0, .06 + .168 * i, .232), yellow, 10 + i, (0, 0, .35 * math.sin(i * 2.3))) for i in range(4)]
+    for s in (-1, 1):
+        made += [board((.045, 1.6 if z > 0 else .755, .035), (s * .618, 0, z), PINE, .004, along="y") for z in (.262, -.2)]
+        made += [board((.03, .06, .42), (s * .605, .68, .02), PINE, .003, along="z"), board((.03, .06, .42), (s * .605, .12, .02), PINE, .003, along="z")]
+        made += [_nail((s * (.6 - .02 * q), .11 + .168 * i + .05 * q, .2415)) for i in range(4) for q in (0, 1)]
+        made += [_nail((s * .618, y, .2795)) for y in (.19, .71)]
+    # The sign is two boards on battens, with their screws through to the back.
+    made += [_painted((1.36, .145, .018), (0, 1.28 + .152 * i, .292), yellow, 20 + i, (0, 0, .3 * (-1) ** i)) for i in (0, 1)]
+    made += [board((.05, .27, .016), (x, 1.29, .275), PINE, .003, along="y") for x in (-.3, .3)]
+    made += [_nail((x + q, y, .2668), (-90, 0, 0)) for x in (-.3, .3) for y in (1.33, 1.38, 1.48, 1.53) for q in (-.012, .012)]
+    # A scalloped edge along the counter, pinned at the top.
+    scallop = [(-.65, .0)] + [(-.65 + 1.3 * i / 130, -.05 - .034 * abs(math.sin(math.pi * i / 13))) for i in range(131)] + [(.65, 0)]
+    frill = cut_out(scallop, .003, "#ffffff", (0, .776, .258))
+    modify(frill, "REMESH", mode="VOXEL", voxel_size=.0065)
+    modify(frill, "DECIMATE", ratio=.3)
+    bend(frill, lambda p: Vector((p.x, p.y, p.z + (.004 * math.sin(p.x * 29) + .003 * math.sin(p.x * 61 + 1)) * min(1, -p.y * 14))))
+    made.append(cloth(frill, red))
+    # A shelf under the counter for a crate of lemons, and a bucket's worth of sugar.
+    made += [board((1.2, .018, .1), (0, .18, -.12 + .11 * i), PINE, .002, along="x") for i in range(3)]
+    for z in (-.15, .1):
+        made += [board((.5, .05, .01), (-.28, .2 + .062 * k, z), (.98, .82, .58), .002, along="x") for k in range(3)]
+    for x in (-.525, -.035):
+        made += [board((.012, .18, .25), (x, .2, -.025), (.98, .82, .58), .002, along="z")]
+    for i in range(18):
+        a = i * 2.39996
+        made.append(_lemon((-.28 + .19 * math.cos(a) * math.sqrt((i % 9 + .5) / 9), .3 + .03 * (i // 9), -.025 + .085 * math.sin(a) * math.sqrt((i % 9 + .5) / 9)), (40 * math.sin(i), 77 * i, 30 * math.cos(i * 3)), 1.0, i))
+        modify(made[-1], "DECIMATE", ratio=.11)
+    sack = lathe([(.0, 0), (.075, .002), (.095, .03), (.098, .09), (.09, .15), (.062, .185), (.03, .2), (.034, .214), (.05, .235), (.044, .236), (.02, .212), (0, .21)], "#ffffff", (.32, .198, -.02), sides=30, crease=80)
+    modify(sack, "SUBSURF", levels=1, subdivision_type="SIMPLE")
+    rumple(sack, .012, .06, 2)
+    rumple(sack, .005, .02, 5)
+    made += [cloth(sack, "#e9e1cd"), tube([(.32 + .031 * math.cos(a), .4, -.02 + .031 * math.sin(a)) for a in (math.tau * i / 14 for i in range(15))], .0035, "#a98a58 r0.9", sides=5)]
+    # On the counter: a board with a lemon being cut, more lemons, a saucer of slices and paper napkins under a stone.
+    top = .778
+    chop = board((.25, .014, .17), (0, 0, 0), (.62, .4, .22), .006, along="x")
+    made += move([chop], (.2, top, -.135), (0, 7, 0))
+    made += [_lemon((.262, top + .014, -.165), (0, 35, 0), 1.0, 31), *_cut_lemon((.165, top + .014, -.16), (0, 0, 0), half=True), *_cut_lemon((.205, top + .0144, -.1), (0, 20, 0)), *_cut_lemon((.226, top + .0172, -.112), (0, 75, -11))]
+    blade = loft([[(x, y, z) for y, z in ((0, -w), (.0012, -w * .2), (.0016, w), (0, w))] for x, w in ((0, .0085), (.07, .0082), (.1, .006), (.115, .0006))], "#d4d6d8 r0.3 m0.9", low=True, high=True, crease=20)
+    grip = loft([[(x, .0045 + math.sin(a) * h, math.cos(a) * w) for a in (math.tau * i / 12 for i in range(12))] for x, w, h in ((-.095, .003, .002), (-.092, .008, .0045), (-.05, .0078, .0048), (-.01, .0095, .0045), (.002, .0088, .003))], "#6b3a22 r0.5", low=True, high=True, crease=50)
+    made += move([blade, grip], (.14, top + .015, -.095), (0, 14, 0))
+    for i, (x, z, a) in enumerate(((-.58, -.17, 20), (-.52, -.2, 110), (-.6, -.105, 70), (-.545, -.135, 160))):
+        made.append(_lemon((x, top + (.032 if i == 3 else 0), z), (0, a, 8 if i == 3 else 0), 1.0, 40 + i))
+    saucer = lathe([(0, .002), (.034, .002), (.038, 0), (.042, .002), (.072, .012), (.0735, .0138), (.071, .014), (.04, .006), (0, .0055)], "#dfe9ea r0.3", (-.2, top, -.165), sides=36, crease=60)
+    made.append(saucer)
+    for i in range(5):
+        a = i * 1.25
+        made += _cut_lemon((-.2 + .024 * math.cos(a), top + .0072 + .0036 * i, -.165 + .024 * math.sin(a)), (5 * math.sin(i * 2), 40 * i, 9 * math.cos(i)))
+    for i in range(9):
+        made.append(cloth(box((.115, .0022, .115), (-.4, top + .0021 * i, -.185), "#ffffff", r=.0008, steps=1, turn=(0, 5 * math.sin(i * 2.7), 0)), ("#f3efe4", "#eadfca")[i % 2]))
+    stone = lathe([(0, 0), (.022, .001), (.031, .01), (.027, .021), (.012, .027), (0, .028)], "#8b8a84 r0.9", (-.395, top + .019, -.187), sides=20, crease=90)
+    rumple(stone, .005, .025, 4)
+    made.append(tint(stone, lambda p, c: c * (.8 + .5 * (.5 + .5 * noise.noise(p / .006)))))
+    # A ring or two where wet cups have stood.
+    made += [lathe([(.0245, 0), (.0275, .0002)][::-1], "#d9c9a4 r0.5", (x, top + .0012, z), sides=26) for x, z in ((-.06, .17), (-.3, .1), (.27, .16))]
+    return shade(made, .06, .5)
+
+
 def lawn():
     """The clothesline and what hangs on it, the sprinkler, the lemonade stand, the sawhorse."""
     out = {}
@@ -299,21 +453,8 @@ def lawn():
     out["timer"] = shade(timer, .03, .4)
     dial = [lathe([(.036, -.004), (.036, .003), (.033, .006), (.018, .007), (0, .007)], green, (0, 0, 0), (90, 0, 0), sides=24), loft([ring(.064, .014, .006, 0, 0, 0, 2), ring(.06, .01, .004, .016, 0, 0, 2)], green, (0, 0, .005), (90, 0, 90), high=True), box((.004, .012, .002), (0, .017, .0205), "#f4f0e4 r0.5")]
     out["timer_dial"] = shade(dial, .02, .4)
-    # The lemonade stand: painted boards, a sign, and a cloth.
-    yellow, made = "#f3e3a0 r0.9", []
-    for i in range(3):
-        made.append(box((1.3, .022, .162), (0, .755, -.167 + .167 * i), "#f4f1e6 r0.5", r=.004, steps=1))
-    for i in range(4):
-        made.append(box((1.24, .16, .018), (0, .06 + .168 * i, .232), yellow, r=.004, steps=1, turn=(0, 0, .25 * math.sin(i * 2.3))))
-    for s in (-1, 1):
-        made += [board((.045, 1.6 if z > 0 else .755, .035), (s * .618, 0, z), PINE, .004, along="y") for z in (.262 - .0, -.2)]
-        made += [board((.03, .06, .42), (s * .605, .68, .02), PINE, .003, along="z"), board((.03, .06, .42), (s * .605, .12, .02), PINE, .003, along="z")]
-        made += [lathe([(.0045, 0), (.004, .0015), (0, .002)], "#6d6f70 r0.3 m0.9", (s * .6, .14 + .168 * i, .2415), (90, 0, 0), sides=6) for i in range(4)]
-    made += [box((1.36, .145, .018), (0, 1.28 + .152 * i, .292), yellow, r=.004, steps=1, turn=(0, 0, .3 * (-1) ** i)) for i in (0, 1)]
-    # A scalloped edge along the counter.
-    scallop = [(-.65, .0)] + [(-.65 + 1.3 * i / 65, -.052 - .03 * abs(math.sin(math.pi * i / 6.5))) for i in range(66)] + [(.65, 0)]
-    made.append(cloth(cut_out(scallop, .003, "#ffffff", (0, .776, .258)), "#b8453a"))
-    out["stand"] = shade(made, .08, .45)
+    # The lemonade stand: old boards, painted once by hand, and what is laid out on it.
+    out["stand"] = _stand()
     # A sawhorse.
     made = [board((1.1, .088, .04), (0, .66, 0), PINE, .003, along="x")]
     for x in (-.42, .42):
@@ -377,20 +518,41 @@ def mower():
 
 
 def lemonade():
-    """The jar and the pitcher, of glass, and a paper cup."""
+    """The jar and the pitcher, of glass, what is in the pitcher, and a paper cup."""
     cream = "#f7f4ec r0.5"
-    jar = [lathe([(0, .004), (.046, .004), (.05, 0), (.055, .006), (.057, .02), (.057, .095), (.05, .112), (.046, .118), (.046, .124), (.05, .126), (.05, .131), (.046, .135), (.043, .131), (.043, .115), (.053, .094), (.053, .02), (.046, .01), (0, .01)], "glass", sides=28, crease=70)]
-    outline = [(.0, .004), (.056, .004), (.06, 0), (.068, .008), (.077, .035), (.077, .06), (.07, .12), (.062, .17), (.061, .195), (.067, .226), (.066, .23), (.063, .226), (.057, .195), (.058, .168), (.066, .119), (.073, .06), (.073, .036), (.062, .012), (0, .012)]
-    pitcher = lathe(outline, "glass", sides=36, crease=70)
+    jar = [lathe([(0, .004), (.046, .004), (.05, 0), (.055, .006), (.057, .02), (.057, .095), (.05, .112), (.046, .118), (.046, .124), (.05, .126), (.05, .131), (.046, .135), (.043, .131), (.043, .115), (.053, .094), (.053, .02), (.046, .01), (0, .01)], "glass", sides=36, crease=70)]
+    # The jar's thread, and a paper label tied round its neck.
+    jar += [tube([(.0475 * math.cos(a), .1195 + .003 * a / math.tau, .0475 * math.sin(a)) for a in (math.tau * i / 28 for i in range(43))], .0012, "glass", sides=5)]
+    label = loft([[(.0582 * math.sin(a), y, .0582 * math.cos(a)) for a in (-.62 + 1.24 * i / 14 for i in range(15))] for y in (.036, .078)], "#f1e7c9 r0.9", crease=80)
+    jar += [label, tube([(.0495 * math.cos(a), .1135, .0495 * math.sin(a)) for a in (math.tau * i / 24 for i in range(25))], .0016, "#b9935a r0.9", sides=5)]
+    # A pitcher pressed with flutes, a thick foot and a rolled lip.
+    outline = [(.0, .006), (.056, .006), (.06, 0), (.068, .004), (.071, .012), (.077, .035), (.0785, .06), (.071, .12), (.063, .17), (.0615, .195), (.067, .226), (.0685, .23), (.067, .2335), (.063, .23), (.057, .195), (.058, .168), (.066, .119), (.073, .06), (.072, .036), (.062, .016), (0, .015)]
+    pitcher = lathe(outline, "glass", sides=72, crease=70)
+
     def lip(p):
+        far = math.hypot(p.x, p.z)
+        if far > .0665 and p.y < .15:
+            a = math.atan2(p.z, p.x)
+            p = p * (1 - .022 * abs(math.sin(a * 12)) * min(1, (.15 - p.y) / .03) * min(1, p.y / .012)) + Vector((0, p.y * .022 * abs(math.sin(a * 12)) * min(1, (.15 - p.y) / .03) * min(1, p.y / .012), 0))
         k = max(0, (p.y - .185) / .045) * max(0, p.x / .066) ** 6
         return Vector((p.x + .024 * k, p.y + .004 * k, p.z))
-    pitcher = [bend(pitcher, lip) or pitcher, tube([(-.058, .195, 0), (-.085, .205, 0), (-.118, .19, 0), (-.122, .14, 0), (-.1, .09, 0), (-.074, .068, 0)], .0085, "glass", sides=12, smooth=4)]
-    cup = [lathe([(0, .005), (.0255, .005), (.026, 0), (.0275, 0), (.037, .09), (.0385, .092), (.038, .095), (.036, .094), (.0355, .09), (.0265, .008), (0, .008)], cream, sides=22, crease=60), lathe([(.0325, .043), (.0352, .068), (.0348, .068)], "#ecc84a r0.5", sides=22)]
-    slice_ = [lathe([(0, -.0025), (.026, -.0025), (.027, 0), (.026, .0025), (0, .0025)], "#ecd04a r0.5", sides=20), *[lathe([(.0232, s * .0026), (0, s * .0027)][::1 if s > 0 else -1], "#f7eeb0 r0.5", sides=20) for s in (-1, 1)]]
-    slice_ += [cut_out([(.004, .0015), (.021, .0068), (.0215, 0), (.021, -.0068), (.004, -.0015)][::-1], .0056, "#efd868 r0.3", turn=(90, 60 * i, 0)) for i in range(6)]
-    export(WHERE + "lemonade.glb", {"jar": jar, "pitcher": pitcher, "cup": cup, "slice": slice_})
-    return {"jar": (.2, 0), "pitcher": (0, 0), "cup": (-.2, 0), "slice": (.32, .03)}, (.1, .35, .6), (.05, .1, 0)
+    bend(pitcher, lip)
+    grip = tube([(-.058, .195, 0), (-.085, .205, 0), (-.118, .19, 0), (-.122, .14, 0), (-.1, .09, 0), (-.074, .068, 0)], .0085, "glass", sides=14, smooth=5)
+    # Lemonade with cubes of ice, slices and a sprig of mint, still full to two thirds.
+    full = [lathe([(0, 0), (.0612, .0005), (.071, .021), (.072, .045), (.0655, .102), (.0605, .1395), (.059, .1405), (0, .1405)], "#ecd060 r0.05 a0.62", (0, .0155, 0), sides=40, crease=60)]
+    for i in range(7):
+        a, r = i * 2.4, .013 + .0125 * math.sqrt(i)
+        full.append(box((.021, .02, .021), (math.cos(a) * r, .1425 + .003 * math.sin(i * 2) - .004 * (i % 2), math.sin(a) * r), "#eef5f4 r0.05 a0.5", r=.004, turn=(17 * math.sin(i), 50 * i, 15 * math.cos(i * 2))))
+    for i, (x, y, z, lean) in enumerate(((.03, .147, .02, 24), (-.026, .149, -.024, -20), (.046, .085, -.02, 82), (-.03, .07, .046, 78), (.004, .05, .062, 84))):
+        full += _cut_lemon((x, y, z), (lean, 55 * i + 20, 10), .0042, .0245)
+    for i in range(6):
+        a = i * 1.1
+        leaf = loft([[(w, .0015 * math.sin(math.pi * t) + abs(k) * .002, t * .028) for k, w in ((-1, -wide), (0, 0), (1, wide))] + [(0, -.0004, t * .028)] for t, wide in ((0, .001), (.3, .0075), (.65, .0085), (1, .0005))], "#4f8a34 r0.5", crease=80)
+        full += move([leaf], (-.006, .1605 + .003 * i, .012), (-30 + 8 * i, 60 * i, 0))
+    full.append(tube([(-.006, .14, .012), (-.007, .165, .013), (-.004, .182, .012)], .0014, "#5d8f3e r0.5", sides=6))
+    cup = [lathe([(0, .005), (.0255, .005), (.026, 0), (.0275, 0), (.037, .09), (.0385, .092), (.038, .095), (.036, .094), (.0355, .09), (.0265, .008), (0, .008)], cream, sides=30, crease=60), lathe([(.0295, .016), (.03, .0215), (.0296, .0215)], "#5f9a8c r0.5", sides=30), lathe([(.0322, .04), (.0352, .0675), (.0348, .0675)], "#ecc84a r0.5", sides=30)]
+    export(WHERE + "lemonade.glb", {"jar": jar, "pitcher": [pitcher, grip], "full": full, "cup": cup})
+    return {"jar": (.2, 0), "pitcher": (0, 0), "full": (0, 0), "cup": (-.2, 0)}, (.1, .35, .6), (.05, .1, 0)
 
 
 def tree():

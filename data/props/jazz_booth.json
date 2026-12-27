@@ -1341,8 +1341,10 @@
       {"size": [0.05, 0.1, 0.05], "at": [-0.28, 0.312, 0], "material": "#d8c49a r0.85", "turn": [0, -1, 0], "solid": false},
       {"size": [0.05, 0.1, 0.05], "at": [-0.225, 0.312, 0], "material": "#c25a42 r0.85", "turn": [0, 1, 0], "solid": false},
       {"size": [0.05, 0.1, 0.05], "at": [-0.17, 0.312, 0], "material": "#2b3a63 r0.85", "turn": [0, 1, 0], "solid": false},
-      {"size": [0.4, 0.2, 0.3], "at": [0.3, 0.21, 0], "material": "#b49a70 r0.92", "radius": 0.004, "solid": false},
-      {"size": [0.42, 0.012, 0.32], "at": [0.3, 0.41, 0], "material": "#b49a70 r0.92", "turn": [0, 3, 0], "solid": false},
+      {"size": [0.4, 0.21, 0.3], "at": [0.3, 0.21, 0], "material": "none", "turn": [0, 3, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_tan", "fit": [0.99651, 0.75, 0.93342]},
+      {"size": [0.39043, 0.1065, 0.29197], "at": [0.3, 0.21, 0], "material": "none", "turn": [0, 3, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_tan__2", "fit": [0.99651, 0.75, 0.93342]},
+      {"size": [0.38964, 0.01755, 0.0224], "at": [0.3, 0.21, 0], "material": "none", "turn": [0, 3, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_tan__3", "fit": [0.99651, 0.75, 0.93342]},
+      {"size": [0.09965, 0.0375, 0.00047], "at": [0.3, 0.21, 0], "material": "none", "turn": [0, 3, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_tan__4", "fit": [0.99651, 0.75, 0.93342]},
       {"size": [0.6, 0.07, 0.26], "at": [-0.22, 0.815, -0.06], "material": "#7d8488 r0.4 m0.7", "radius": 0.006, "solid": false},
       {"size": [0.6, 0.006, 0.27], "at": [-0.22, 0.812, -0.06], "material": "#0e0d10 r0.2", "solid": false},
       {"size": [0.09, 0.1, 0.09], "at": [-0.46, 0.885, -0.08], "material": "#0e0d10 r0.2", "radius": 0.006, "solid": false},
@@ -1391,7 +1393,10 @@
       {"size": [0.075, 0.03, 0.075], "at": [0.205, 0.761, -0.1], "material": "#7f8f86 r0.85", "turn": [0, -9, 0], "solid": false},
       {"size": [0.075, 0.03, 0.075], "at": [0.28, 0.73, -0.1], "material": "#d9694f r0.55", "turn": [0, -8, 0], "solid": false},
       {"size": [0.075, 0.03, 0.075], "at": [0.285, 0.761, -0.1], "material": "#e8dcbc r0.85", "turn": [0, 5, 0], "solid": false},
-      {"size": [0.4, 0.26, 0.26], "at": [0.02, 0.22, 0], "material": "#5a4a3a r0.85", "radius": 0.006, "solid": false}
+      {"size": [0.4, 0.26, 0.2591], "at": [0.02, 0.22, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "carton_label", "fit": [0.96154, 0.86638, 0.81993]},
+      {"size": [0.38692, 0.06065, 0.041], "at": [0.02, 0.22, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "carton_label__2", "fit": [0.96154, 0.86638, 0.81993]},
+      {"size": [0.125, 0.07797, 0.0], "at": [0.02, 0.22, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "carton_label__3", "fit": [0.96154, 0.86638, 0.81993]},
+      {"size": [0.08269, 0.03466, 0.0], "at": [0.02, 0.22, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "carton_label__4", "fit": [0.96154, 0.86638, 0.81993]}
     ]},
     "jazz_booth_couch": {"merge": true, "lods": true, "seats": [{"at": [-0.6, 0.47, 0.12], "size": [0.58, 0.9, 0.7]}, {"at": [0, 0.47, 0.12], "size": [0.58, 0.9, 0.7]}, {"at": [0.6, 0.47, 0.12], "size": [0.58, 0.9, 0.7]}], "boxes": [
       {"size": [2, 0.44, 0.72], "at": [0, 0, 0.02], "material": "none"},

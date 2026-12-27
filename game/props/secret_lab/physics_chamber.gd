@@ -48,7 +48,7 @@ func _ready() -> void:
 	box(Vector3(0.007, 0.003, 0.003), Vector3.ZERO, "#8d8a9c r0.2 m0.8", _sources[2])
 	_bar = pivot(Vector3(-0.255, 0.1, 0))
 	rounded(Vector3(0.05, 0.12, 0.07), 0.008, Vector3(0, 0.05, 0), "#a8332a r0.45", _bar)
-	box(Vector3(0.052, 0.028, 0.072), Vector3(0, 0.118, 0), "#b9bcbd r0.3 m0.9", _bar)
+	box(Vector3(0.052, 0.028, 0.072), Vector3(0, 0.118, 0), "lab_aluminum", _bar)
 	_station = station("Look into the cloud chamber", "[1]  Empty      [2]  Watch dial      [3]  Filing      [Space]  Magnet      [Esc]  Step back",
 			Vector3(0.45, 0.34, 0.46), Vector3(0, 0.18, 0), Vector3(0, TOP + 0.36, 0.19), Vector3(0, TOP - 0.06, -0.005))
 	_station.pressed.connect(_on_pressed)

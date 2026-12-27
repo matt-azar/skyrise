@@ -136,8 +136,8 @@ func _build() -> void:
 		"coconuts":
 			for side: float in [-1.0, 1.0]:
 				var half := pivot(Vector3(side * 0.085, 0, 0), _move)
-				lathe([Vector2(0.0, 0.085), Vector2(0.035, 0.08), Vector2(0.06, 0.055), Vector2(0.068, 0.0), Vector2(0.06, 0.0), Vector2(0.052, 0.05), Vector2(0.0, 0.075)], Vector3.ZERO, "#5a3b22 r0.95", half)
-				tube([Vector3(-0.03, 0.075, 0), Vector3(0, 0.1, 0), Vector3(0.03, 0.075, 0)], 0.007, "#c9652a r0.6", half)
+				MadeModel.add(half, "res://art/models/studio_things/studio_things.glb", "coconut", Vector3.ZERO, Vector3(0, 70.0 * side, 0))
+				part(Shapes.tube(Shapes.bent(PackedVector3Array([Vector3(-0.034, 0.066, 0), Vector3(-0.022, 0.091, 0), Vector3(0, 0.1, 0), Vector3(0.022, 0.091, 0), Vector3(0.034, 0.066, 0)])), 0.007, Blocks.material("#c9652a r0.6")), Vector3.ZERO, half)
 		"washboard":
 			_board(Vector3(0.3, 0.56, 0.026))
 			_middle = Vector3(0, 0.29, 0.02)
@@ -184,10 +184,7 @@ func _build() -> void:
 			rounded(Vector3(0.32, 0.026, 0.3), 0.006, Vector3(0, 0.013, 0), "wood")
 			for side: float in [-1.0, 1.0]:
 				var shoe := pivot(Vector3(side * 0.07, 0, 0), _move)
-				rounded(Vector3(0.08, 0.014, 0.25), 0.006, Vector3(0, 0.034, 0), "#1a1410 r0.6", shoe)
-				part(Shapes.sphere(Vector3(0.08, 0.08, 0.15), Blocks.material("#3a2014 r0.15"), 16), Vector3(0, 0.055, 0.055), shoe)
-				rounded(Vector3(0.072, 0.065, 0.13), 0.02, Vector3(0, 0.074, -0.055), "#3a2014 r0.15", shoe)
-				rounded(Vector3(0.048, 0.004, 0.09), 0.0015, Vector3(0, 0.107, -0.055), "#121316 r0.9", shoe)
+				TintedModel.add(shoe, "costume_oxford", "#3a2014 r0.15", Transform3D(Basis.from_scale(Vector3(side, 1, 1)), Vector3(0, 0.027, 0)))
 		"door":
 			rounded(Vector3(0.28, 0.02, 0.16), 0.006, Vector3(0, 0.01, 0), "walnut")
 			for side: float in [-1.0, 1.0]:

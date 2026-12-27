@@ -148,10 +148,7 @@
       {"size": [1.06, 0.85, 0.306], "at": [0, 0, 0], "material": "#7a2f1e r0.4", "radius": 0.008, "solid": false, "shape": "tube", "points": [[0.44, 0.85, 0.134], [0.53, 0.85, 0.153]], "sides": 8},
       {"size": [0.052, 0.035, 0.052], "at": [-0.62, 0.84, 0.1], "material": "#141216 r0.4", "solid": false, "shape": "lathe", "points": [[0.016, 0], [0.02, 0], [0.026, 0.035], [0.022, 0.035]], "sides": 16},
       {"size": [0.3, 0.004, 0.22], "at": [-0.1, 0.841, 0.18], "material": "haunted_velvet_green", "turn": [0, 4, 0], "solid": false},
-      {"size": [0.13, 0.022, 0.182], "at": [0.55, 0.843, -0.18], "material": "#d8ccb0 r0.9", "turn": [0, 8, 0], "solid": false},
-      {"size": [0.134, 0.003, 0.19], "at": [0.55, 0.84, -0.18], "material": "book_green", "turn": [0, 8, 0], "solid": false},
-      {"size": [0.134, 0.003, 0.19], "at": [0.55, 0.865, -0.18], "material": "book_green", "turn": [0, 8, 0], "solid": false},
-      {"size": [0.004, 0.028, 0.19], "at": [0.4856, 0.84, -0.171], "material": "book_green", "turn": [0, 8, 0], "solid": false},
+      {"size": [0.19, 0.028, 0.13], "at": [0.5368, 0.84, -0.2741], "material": "none", "turn": [0, -82, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_green_lying", "fit": [0.76, 0.68835, 0.76246]},
       {"size": [0.17, 0.02, 0.17], "at": [0.3, 0.84, -0.16], "material": "haunted_wood", "solid": false, "shape": "cylinder"},
       {"size": [0.155, 0.004, 0.155], "at": [0.3, 0.86, -0.16], "material": "haunted_velvet_plum", "solid": false, "shape": "cylinder"}
     ]},

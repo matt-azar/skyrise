@@ -47,7 +47,7 @@ func _grow() -> void:
 			for k: int in range(0, stroke.size(), 2):
 				var at := left + Vector2(stroke[k], stroke[k + 1]) * unit
 				path.append(Vector3(at.x, at.y, 0.016))
-			tool.append_from(HauntedShapes.tube(path, 0.007, null, 5), 0, Transform3D.IDENTITY)
+			tool.append_from(Shapes.loose(HauntedShapes.tube(path, 0.007, null, 5)), 0, Transform3D.IDENTITY)
 			for k: int in path.size() - 1:
 				var steps := ceili(path[k].distance_to(path[k + 1]) / 0.012)
 				for n: int in steps:

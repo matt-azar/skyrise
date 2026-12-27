@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes the athletic club's soft things: towels, boxing gloves, chairs, coats and ballet shoes.
+"""Makes the athletic club's soft things: towels, boxing gloves, chairs and ballet shoes.
 
   tools/assets/gym_models.py [NAME ...]
 """
@@ -140,72 +140,6 @@ def gym_chair():
     parts = {name: [place(thing, (0, 0.455, 0)) for thing in shell(color)] for name, color in (("Orange", ORANGE), ("Blue", COBALT), ("Sky", SKY))}
     parts["Legs"] = legs(0.458)
     return parts
-
-
-def hung_coat(color, long, shoulder, hem, sleeve, seed, lines):
-    """A coat hanging by its collar loop from the origin, its front to +z."""
-    dark = mix(color, "#000000", 0.32)
-    rows, count = 13, 26
-
-    def at(j, i):
-        a = math.tau * i
-        y = -long * j
-        drop = step(0.0, 0.24, j)
-        wide = 0.055 + (shoulder - 0.055) * drop ** 0.8 + (hem - shoulder) * step(0.2, 1, j)
-        deep = 0.04 + 0.035 * drop + 0.03 * j
-        fold = 1 + (0.13 * step(0.15, 0.9, j)) * math.sin(a * 5 + seed + j * 1.3) + 0.05 * step(0.1, 0.5, j) * math.sin(a * 9 + seed * 2)
-        front = math.cos(a)
-        z = front * deep * fold + 0.025 - (0.02 * drop if front < 0 else 0) # Flat against the wall behind.
-        return (math.sin(a) * wide * (1 + 0.4 * (fold - 1)), y - 0.045 * abs(math.sin(a)) ** 2 * (1 - drop) + 0.012 * math.sin(a * 3 + seed) * j, max(z, -0.035))
-    body = skin(rows, count, at)
-    body["smooth"] = 70
-    out = [tint(body, lambda p, n: mix(dark, color, 0.45 + 0.55 * step(-0.1, 0.8, abs(n.z))), lines["rough"])]
-    for side in (-1, 1):
-        path = [(side * (shoulder - 0.085), -0.12, 0.024), (side * (shoulder - 0.012), -0.178, 0.03), (side * (shoulder + 0.03), -0.32, 0.04), (side * (shoulder + 0.028), -sleeve * 0.75, 0.05), (side * (shoulder + 0.012), -sleeve, 0.062)]
-        arm = tube(path, [0.022, 0.053, 0.052, 0.047, 0.05], 10, steps=3)
-        rough_up(arm, 0.006, 0.07, seed + side)
-        out.append(tint(arm, lambda p, n: mix(dark, color, 0.4 + 0.6 * step(-0.1, 0.8, abs(n.z))), lines["rough"]))
-        if "cuff" in lines:
-            out.append(tint(tube([(side * (shoulder + 0.0145), -sleeve + 0.045, 0.0595), (side * (shoulder + 0.0115), -sleeve - 0.008, 0.0625)], [0.0585, 0.055], 10, steps=1), lines["cuff"], 0.85))
-    return out
-
-
-@model("A yellow raincoat and a blue track top, hanging from hooks, and both folded")
-def gym_coats():
-    yellow, blue = "#e3b53a", COBALT
-    rain = hung_coat(yellow, 0.95, 0.18, 0.235, 0.66, 1.0, {"rough": 0.42})
-    dark = mix(yellow, "#4a3000", 0.35)
-    # A hood fallen back, a placket with buttons, and pocket flaps.
-    hood = skin(6, 14, lambda j, i: ((0.045 + 0.075 * math.sin(math.pi * min(1, j * 0.8 + 0.1))) * math.sin(math.tau * i), -0.02 - 0.15 * j, 0.035 + (0.035 + 0.05 * math.sin(math.pi * j)) * math.cos(math.tau * i)))
-    rain.append(tint(hood, lambda p, n: mix(dark, yellow, 0.3 + 0.7 * step(-0.1, 0.8, abs(n.z))), 0.42))
-    rain.append(tint(tube([(0.0, -0.17, 0.106), (0.003, -0.4, 0.112), (0.0, -0.7, 0.124), (0, -0.92, 0.133)], [0.014, 0.014, 0.015, 0.015], 5, steps=2), mix(yellow, "#000000", 0.08), 0.42))
-    for i in range(5):
-        rain.append(tint(ball([0.02, 0.02, 0.008], (0.002, -0.24 - i * 0.145, 0.124 + i * 0.0045), 8, 4), INK, 0.35))
-    for side in (-1, 1):
-        rain.append(tint(box([0.1, 0.045, 0.012], (side * 0.115, -0.64, 0.094), 0.004, 1, (-4, side * 26, 0)), mix(yellow, "#000000", 0.12), 0.42))
-    top = hung_coat(blue, 0.62, 0.178, 0.185, 0.6, 2.4, {"rough": 0.8, "cuff": WHITE})
-    top.append(tint(tube([(0, -0.03, 0.075), (0.001, -0.3, 0.1055), (0, -0.6, 0.117)], 0.0045, 5, steps=2), "#c4c8ca", 0.3, 0.8))
-    collar = lathe([[0.05, 0], [0.058, 0.004], [0.05, 0.05], [0.043, 0.048], [0.046, 0.004]], (0, -0.045, 0.03), 14)
-    top.append(tint(collar, WHITE, 0.85))
-    for y, color in ((-0.245, WHITE), (-0.275, ORANGE)):
-        ring = []
-        for i in range(27):
-            a = math.tau * i / 26
-            j = -y / 0.62
-            fold = 1 + (0.13 * step(0.15, 0.9, j)) * math.sin(a * 5 + 2.4 + j * 1.3) + 0.05 * step(0.1, 0.5, j) * math.sin(a * 9 + 4.8)
-            drop = step(0.0, 0.24, j)
-            wide = 0.055 + (0.178 - 0.055) * drop ** 0.8 + 0.007 * step(0.2, 1, j)
-            deep = 0.04 + 0.035 * drop + 0.03 * j
-            c = math.cos(a)
-            if c > -0.15:
-                ring.append((a if a < math.pi else a - math.tau, (math.sin(a) * wide * (1 + 0.4 * (fold - 1)) * 1.012, y, c * deep * fold + 0.028)))
-        top.append(tint(tube([p for _, p in sorted(ring)][::1], 0.0095, 5, steps=1), color, 0.8))
-    rain.append(tint(ball([0.09, 0.02, 0.075], (0, -0.025, 0.028), 10, 4), "#5a4410", 0.9))
-    top.append(tint(ball([0.088, 0.02, 0.088], (0, -0.022, 0.03), 10, 4), "#12336a", 0.9))
-    tabs = [tint(tube([(-0.012, -0.04, 0), (0, 0.004, 0.0), (0.012, -0.04, 0)], 0.0025, 4, steps=2), INK, 0.8)]
-    rain += [copy(tabs[0])]
-    top += tabs
-    return {"Raincoat": rain, "TrackTop": top, "RaincoatFolded": towel([0.36, 0.1, 0.26], yellow, None), "TrackTopFolded": towel([0.34, 0.09, 0.26], blue, WHITE)}
 
 
 @model("A pair of pink ballet shoes hung up by their ribbons")

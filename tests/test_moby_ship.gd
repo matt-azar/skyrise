@@ -178,3 +178,27 @@ func test_moby_ship_boat_parts() -> void:
 	var still := MobyShipBoat.still()
 	check(still.get_aabb().size.z > 7.0, "the boat is %.1f m long" % still.get_aabb().size.z)
 	still.free()
+
+
+## The companionway goes down through her at the height of the water outside.
+func test_moby_ship_hold_is_dry() -> void:
+	var water := await _prop("ShipWater") as MobyShipWater
+	var sea := Building.elevation(53) + HEIGHTS[2] - 1.2
+	var inside := Rect2(-14.0, 5.8, 24.0, 7.2) # Well within her planks
+	var seen := 0
+	for prop: Node3D in [water, await enter("ShipQuay", 2), await enter("ShipHull", 2)]:
+		for node: Node in prop.find_children("*", "MeshInstance3D", true, false):
+			var drawn := node as MeshInstance3D
+			if drawn.mesh == null or not drawn.is_visible_in_tree():
+				continue
+			var faces := drawn.mesh.get_faces()
+			for i: int in range(0, faces.size(), 3):
+				var middle := drawn.global_transform * ((faces[i] + faces[i + 1] + faces[i + 2]) / 3.0)
+				if absf(middle.y - sea) > 0.5:
+					continue
+				seen += 1
+				if inside.has_point(Vector2(middle.x, middle.z)):
+					var place := "%s of %s at %s" % [drawn.name, prop.name, middle]
+					check(not Rect2(-6.0, 8.7, 5.2, 1.4).grow(0.4).has_point(Vector2(middle.x, middle.z)), "something crosses the companionway: " + place)
+					check(prop != water, "water in the hold: " + place)
+	check(seen > 300, "no water at all")

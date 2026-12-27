@@ -2,6 +2,7 @@
 import math
 
 from floor_kit import *
+from made_things import stored
 from haunted.lab import BRASS, IRON, LAB, PAPER, WARM, WOOD, leg, legs, shelf, table
 
 BRICK, STONE, BOARDS = "haunted_brick", "stone_dark", "haunted_boards"
@@ -167,10 +168,7 @@ def desk():
 
 
 def crate(w, h, d, x, z, y=0, yaw=0):
-    c = "#6a5436 r0.9"
-    p = [b(w, h, d, x, y, z, "#4a3a26 r0.95", turn=[0, yaw, 0])]
-    p += [b(w + .02, h / 3 - .015, d + .02, x, y + i * h / 3 + .007, z, c, .004, turn=[0, yaw, 0]) for i in range(3)]
-    return p + [hit(w, h, d, x, y, z)]
+    return stored("crate_pine", w + .02, h, d + .02, x, y, z, yaw) + [hit(w, h, d, x, y, z)]
 
 
 def crates():
@@ -180,9 +178,9 @@ def crates():
 def shovels():
     p = [b(.8, .08, .03, 0, 1.3, .015, WOOD, .008)]
     for i, x in enumerate((-.24, .02, .26)):
-        p.append(tube([[x, .28, .1], [x, 1.42, .05]], .014, "#8a6a40 r0.85"))
+        blade = stored("basement_spade", .21, .3, .02, x, 0, .105, kit="basement_spade")
+        p += [tube([[x, .28, .1], [x, 1.42, .05]], .014, "#8a6a40 r0.85"), *blade]
         p.append(tube([[x - .05, 1.46, .05], [x + .05, 1.46, .05]], .013, "#8a6a40 r0.85") if i != 1 else sph(.03, .03, .03, x, 1.42, .05, "#8a6a40 r0.85", sides=8))
-        p.append(prism([[-.09, .1], [.09, .1], [.1, .3], [-.1, .3]] if i == 1 else [[-.1, .3], [-.105, .1], [-.05, .02], [0, 0], [.05, .02], [.105, .1], [.1, .3]], .006, x, 0, .1, "#5a5650 r0.6 m0.7"))
     return p
 
 

@@ -49,7 +49,7 @@ static func package(id: String) -> ArrayMesh:
 					[Ironwork.spun([Vector2(0.041, 0.138), Vector2(0.042, 0.142), Vector2(0.042, 0.158), Vector2(0.04, 0.16), Vector2(0, 0.161)], "#c8b273 r0.35 m0.7", 14), Vector3.ZERO],
 					[wrapped(0.0508, 0.08, 0.62, cell, label), Vector3(0, 0.022, 0)]]
 		_:
-			pieces = [[Ironwork.spun([Vector2(0, 0.003), Vector2(0.046, 0.003), Vector2(0.046, 0), Vector2(0.0495, 0), Vector2(0.0495, 0.004), Vector2(0.048, 0.006), Vector2(0.048, 0.122), Vector2(0.0495, 0.124), Vector2(0.0495, 0.128), Vector2(0.046, 0.128), Vector2(0.046, 0.125), Vector2(0, 0.125)], "#b9bcbd r0.3 m0.85", 14), Vector3.ZERO],
+			pieces = [[Ironwork.spun([Vector2(0, 0.003), Vector2(0.046, 0.003), Vector2(0.046, 0), Vector2(0.0495, 0), Vector2(0.0495, 0.004), Vector2(0.048, 0.006), Vector2(0.048, 0.122), Vector2(0.0495, 0.124), Vector2(0.0495, 0.128), Vector2(0.046, 0.128), Vector2(0.046, 0.125), Vector2(0, 0.125)], "lab_aluminum", 14), Vector3.ZERO],
 					[wrapped(0.0486, 0.108, 1.0, cell.grow_side(SIDE_LEFT, 0.0), label), Vector3(0, 0.01, 0)]]
 	return _joined(pieces, key)
 

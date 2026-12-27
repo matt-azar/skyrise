@@ -184,12 +184,12 @@
       {"size": [0.54, 0.52, 0.03], "at": [0, 0.54, -0.285], "material": "#e2d8c2 r0.3", "radius": 0.012, "turn": [-8, 0, 0], "solid": false}
     ]},
     "tv_tl_lamp": {"script": "res://game/props/tv_studio/tapes/switch_lamp.gd", "boxes": [
-      {"size": [0.16, 0.02, 0.16], "at": [0, 0, 0], "material": "#b08a45 r0.3 m1", "solid": false, "shape": "cylinder"},
-      {"size": [0.15, 0.34, 0.15], "at": [0, 0.02, 0], "material": "#2f6f73 r0.6", "solid": false, "shape": "lathe", "points": [[0, 0], [0.05, 0], [0.075, 0.09], [0.05, 0.2], [0.018, 0.26], [0.012, 0.34], [0, 0.34]]}
+      {"size": [0.16, 0.02, 0.16], "at": [0, 0, 0], "material": "#b08a45 r0.3 m1", "solid": false, "shape": "lathe", "points": [[0, 0.0], [0.03663, -0.00025], [0.074, 0.0], [0.08169, 0.0015], [0.08, 0.004], [0.08169, 0.00788], [0.079, 0.012], [0.06569, 0.01537], [0.05, 0.018], [0.04006, 0.01937], [0.03, 0.02], [0.01375, 0.02013], [0, 0.02]], "sides": 40},
+      {"size": [0.15, 0.34, 0.15], "at": [0, 0.02, 0], "material": "#2f6f73 r0.6", "solid": false, "shape": "lathe", "points": [[0.05, 0.0], [0.0542, 0.01192], [0.0606, 0.02856], [0.0674, 0.04824], [0.0728, 0.06928], [0.075, 0.09], [0.07331, 0.11152], [0.06894, 0.13496], [0.0629, 0.15864], [0.05625, 0.18088], [0.05, 0.2], [0.04363, 0.21488], [0.03646, 0.22664], [0.02926, 0.23696], [0.02285, 0.24752], [0.018, 0.26], [0.01504, 0.276], [0.01344, 0.2944], [0.01272, 0.3128], [0.0124, 0.3288], [0.012, 0.34], [0, 0.34]], "sides": 40}
     ]},
     "tv_ep_lamp": {"script": "res://game/props/tv_studio/tapes/switch_lamp.gd", "boxes": [
-      {"size": [0.16, 0.02, 0.16], "at": [0, 0, 0], "material": "#b08a45 r0.3 m1", "solid": false, "shape": "cylinder"},
-      {"size": [0.15, 0.34, 0.15], "at": [0, 0.02, 0], "material": "#d06a28 r0.25", "solid": false, "shape": "lathe", "points": [[0, 0], [0.05, 0], [0.075, 0.09], [0.05, 0.2], [0.018, 0.26], [0.012, 0.34], [0, 0.34]]}
+      {"size": [0.16, 0.02, 0.16], "at": [0, 0, 0], "material": "#b08a45 r0.3 m1", "solid": false, "shape": "lathe", "points": [[0, 0.0], [0.03663, -0.00025], [0.074, 0.0], [0.08169, 0.0015], [0.08, 0.004], [0.08169, 0.00788], [0.079, 0.012], [0.06569, 0.01537], [0.05, 0.018], [0.04006, 0.01937], [0.03, 0.02], [0.01375, 0.02013], [0, 0.02]], "sides": 40},
+      {"size": [0.15, 0.34, 0.15], "at": [0, 0.02, 0], "material": "#d06a28 r0.25", "solid": false, "shape": "lathe", "points": [[0.05, 0.0], [0.0542, 0.01192], [0.0606, 0.02856], [0.0674, 0.04824], [0.0728, 0.06928], [0.075, 0.09], [0.07331, 0.11152], [0.06894, 0.13496], [0.0629, 0.15864], [0.05625, 0.18088], [0.05, 0.2], [0.04363, 0.21488], [0.03646, 0.22664], [0.02926, 0.23696], [0.02285, 0.24752], [0.018, 0.26], [0.01504, 0.276], [0.01344, 0.2944], [0.01272, 0.3128], [0.0124, 0.3288], [0.012, 0.34], [0, 0.34]], "sides": 40}
     ]},
     "tv_ep_floor_lamp": {"merge": true, "script": "res://game/props/tv_studio/tapes/switch_lamp.gd", "boxes": [
       {"size": [0.3, 0.025, 0.3], "at": [0, 0, 0], "material": "#b08a45 r0.3 m1", "shape": "cylinder"},
@@ -641,16 +641,16 @@
       {"size": [1.8, 0.0237, 0.7], "at": [0, 0, 0], "material": "#14213d r0.7", "radius": 0.004, "solid": false}
     ]},
     "tv_ep_shelf_books": {"merge": true, "boxes": [
-      {"size": [0.03, 0.2, 0.17], "at": [-0.24, 0, 0], "material": "#14213d r0.7", "solid": false},
-      {"size": [0.042, 0.29, 0.17], "at": [-0.188, 0, 0], "material": "#d9cfb8 r0.75", "solid": false},
-      {"size": [0.054, 0.26, 0.17], "at": [-0.136, 0, 0], "material": "#c9652a r0.6", "solid": false},
-      {"size": [0.03, 0.23, 0.17], "at": [-0.084, 0, 0], "material": "#c79a3a r0.6", "solid": false},
-      {"size": [0.042, 0.2, 0.17], "at": [-0.032, 0, 0], "material": "#2f6f73 r0.6", "solid": false},
-      {"size": [0.054, 0.29, 0.17], "at": [0.02, 0, 0], "material": "#14213d r0.7", "solid": false},
-      {"size": [0.03, 0.26, 0.17], "at": [0.072, 0, 0], "material": "#d9cfb8 r0.75", "solid": false},
-      {"size": [0.042, 0.23, 0.17], "at": [0.124, 0, 0], "material": "#c9652a r0.6", "solid": false},
-      {"size": [0.054, 0.2, 0.17], "at": [0.176, 0, 0], "material": "#c79a3a r0.6", "solid": false},
-      {"size": [0.03, 0.29, 0.17], "at": [0.228, 0, 0], "material": "#2f6f73 r0.6", "solid": false}
+      {"size": [0.03, 0.2, 0.17], "at": [-0.24, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_blue_plain", "fit": [0.73752, 0.8, 0.99707]},
+      {"size": [0.042, 0.29, 0.17], "at": [-0.188, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_buff_bands", "fit": [0.98911, 1.16, 0.99183]},
+      {"size": [0.054, 0.26, 0.17], "at": [-0.136, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_buff_bands", "fit": [1.27171, 1.04, 0.99183]},
+      {"size": [0.03, 0.23, 0.17], "at": [-0.084, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_buff_plain", "fit": [0.73752, 0.92, 0.99707]},
+      {"size": [0.042, 0.2, 0.17], "at": [-0.032, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_gray_bands", "fit": [0.98911, 0.8, 0.99183]},
+      {"size": [0.054, 0.29, 0.17], "at": [0.02, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_blue_bands", "fit": [1.27171, 1.16, 0.99183]},
+      {"size": [0.03, 0.26, 0.17], "at": [0.072, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_buff_plain", "fit": [0.73752, 1.04, 0.99707]},
+      {"size": [0.042, 0.23, 0.17], "at": [0.124, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_buff_bands", "fit": [0.98911, 0.92, 0.99183]},
+      {"size": [0.054, 0.2, 0.17], "at": [0.176, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_buff_bands", "fit": [1.27171, 0.8, 0.99183]},
+      {"size": [0.03, 0.29, 0.17], "at": [0.228, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_gray_plain", "fit": [0.73752, 1.16, 0.99707]}
     ]},
     "tv_ep_phone": {"script": "res://game/props/telephone.gd", "boxes": []},
     "tv_poster_tapes": {"script": "res://game/props/tv_studio/tapes/poster.gd", "boxes": [
@@ -704,16 +704,11 @@
       {"size": [0.15, 0.0005, 0.05], "at": [0, 0.024, -0.06], "material": "#2f6f73 r0.6", "turn": [0, 16, 0], "solid": false}
     ]},
     "tv_pencils": {"merge": true, "boxes": [
-      {"size": [0.07, 0.1, 0.07], "at": [0, 0, 0], "material": "#d06a28 r0.25", "solid": false, "shape": "cylinder"},
-      {"size": [0.008, 0.17, 0.008], "at": [0.018, 0.02, 0], "material": "#c79a3a r0.6", "turn": [0.0, 0, -8.0], "solid": false, "shape": "cylinder"},
-      {"size": [0.008, 0.17, 0.008], "at": [-0.0005, 0.02, 0.018], "material": "#14213d r0.7", "turn": [7.996588824332041, 0, 0.23359617841031052], "solid": false, "shape": "cylinder"},
-      {"size": [0.008, 0.17, 0.008], "at": [-0.018, 0.02, -0.0011], "material": "#d9cfb8 r0.75", "turn": [-0.4669931474206407, 0, 7.986358206358025], "solid": false, "shape": "cylinder"},
-      {"size": [0.008, 0.17, 0.008], "at": [0.0016, 0.02, -0.0179], "material": "#2f6f73 r0.6", "turn": [-7.969316870686725, 0, -0.6999918675155782], "solid": false, "shape": "cylinder"}
+      {"size": [0.08204, 0.186838, 0.08204], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/studio_things/studio_things.glb", "only": "pot_orange"}
     ]},
     "tv_mug": {"merge": true, "boxes": [
-      {"size": [0.08, 0.09, 0.08], "at": [0, 0, 0], "material": "#2f6f73 r0.6", "solid": false, "shape": "lathe", "points": [[0, 0], [0.034, 0], [0.04, 0.09], [0.036, 0.09], [0.03, 0.01], [0, 0.01]]},
-      {"size": [0.07, 0.004, 0.07], "at": [0, 0.07, 0], "material": "#7a4416 r0.1", "solid": false, "shape": "cylinder"},
-      {"size": [0.13, 0.07, 0.01], "at": [0, 0, 0], "material": "#2f6f73 r0.6", "radius": 0.006, "solid": false, "shape": "tube", "points": [[0.04, 0.02, 0], [0.065, 0.03, 0], [0.065, 0.06, 0], [0.038, 0.07, 0]], "sides": 8}
+      {"size": [0.11191, 0.092, 0.11191], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/studio_things/studio_things.glb", "only": "mug_teal"},
+      {"size": [0.0744, 0.0012, 0.0744], "at": [0, 0.07, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/studio_things/studio_things.glb", "only": "coffee"}
     ]},
     "tv_mc_turret": {"merge": true, "script": "res://game/props/tv_studio/tapes/turret.gd", "boxes": [
       {"size": [1.5, 0.44, 0.34], "at": [0.0015, 0, -0.04], "material": "#a79f8d r0.55", "radius": 0.03},

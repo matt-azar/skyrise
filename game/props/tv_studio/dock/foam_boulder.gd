@@ -39,38 +39,8 @@ static func _throw(by: Player) -> void:
 	Sounds.play(by.camera, "tv_attic_curtain", Vector3(0, 0, -0.5), -14.0, 2.0)
 
 
-## A round stone, knocked about, with one chipped corner showing yellow foam.
+## A sculpted stone, with one chipped corner showing yellow foam.
 static func _rock(wide: float) -> Node3D:
 	var root := Node3D.new()
-	var bumps := FastNoiseLite.new()
-	bumps.seed = 11
-	bumps.frequency = 1.1
-	var arrays := Shapes.arrays_of(Shapes.sphere(Vector3.ONE, null, 14), 0)
-	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
-	var tools: Array[SurfaceTool] = []
-	for paint: String in ["#77757a r0.95", "#d8b85a r1"]:
-		var tool := SurfaceTool.new()
-		tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-		tool.set_material(Blocks.material(paint))
-		tools.append(tool)
-	for i: int in range(0, points.size(), 3):
-		var corners: Array[Vector3] = []
-		for j: int in 3:
-			var point := points[i + j]
-			var dent := 1.0 + bumps.get_noise_3dv(point * 1.3) * 0.5
-			point = (point * dent * Vector3(1.0, 0.84, 0.95)).clamp(Vector3(-0.52, -0.36, -0.52), Vector3(0.52, 0.5, 0.52))
-			corners.append((point + Vector3(0, 0.36, 0)) * wide)
-		var normal := (corners[2] - corners[0]).cross(corners[1] - corners[0]).normalized()
-		if normal.is_zero_approx():
-			continue
-		var middle := (corners[0] + corners[1] + corners[2]) / 3.0 / wide
-		var tool := tools[1 if middle.distance_to(Vector3(0.3, 0.62, 0.3)) < 0.15 else 0]
-		for corner: Vector3 in corners:
-			tool.set_normal(normal)
-			tool.add_vertex(corner)
-	for tool: SurfaceTool in tools:
-		var node := MeshInstance3D.new()
-		node.mesh = tool.commit()
-		node.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
-		root.add_child(node)
+	MadeModel.add(root, "res://art/models/studio_things/studio_things.glb", "boulder", Vector3.ZERO, Vector3.ZERO, wide)
 	return root

@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from a07179ea7471317ab49df38cc2384fe9 as 0032b651eeee5635beff20a99eae4a46
+; built from 5cfed67254d72bf8f163494a5c40e3cc as 0032b651eeee5635beff20a99eae4a46
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/mall_shell_chair/mall_shell_chair.gltf" id="ext_2"]

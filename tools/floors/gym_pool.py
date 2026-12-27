@@ -392,11 +392,11 @@ add("filters", filters(), script="gym/pool_filters")
 def lining():
     """Dark tile on the dry side of the gallery, in the floor's own coordinates. Doors stay clear."""
     q = []
-    for a, c in ((-14.85, -7.93), (-6.87, 4.1)):
+    for a, c in ((-14.85, -7.93), (-6.87, 2.15), (3.65, 4.1)):
         q += [b(0.02, 3.72, c - a, 8.11, 0.02, (a + c) / 2, "gym_tile_cobalt")]
-    q += [b(0.02, 1.57, 1.06, 8.11, 2.17, -7.4, "gym_tile_cobalt")]
+    q += [b(0.02, 1.57, 1.06, 8.11, 2.17, -7.4, "gym_tile_cobalt"), b(0.02, 1.34, 1.5, 8.11, 2.4, 2.9, "gym_tile_cobalt")] # Over the locker rooms' door and the lobby's
     q += [b(0.55, 3.72, 0.02, 8.39, 0.02, 4.09, "gym_tile_cobalt"), b(0.65, 3.72, 0.02, 10.06, 0.02, 4.09, "gym_tile_cobalt"), b(1.07, 1.57, 0.02, 9.2, 2.17, 4.09, "gym_tile_cobalt")]
-    for a, c in ((-14.8, -8.1), (-6.7, 4.0)): # A white line to walk along in the dark
+    for a, c in ((-14.8, -8.1), (-6.7, 2.05), (3.75, 4.0)): # A white line to walk along in the dark
         q += [b(0.012, 0.07, c - a, 8.125, 1.0, (a + c) / 2, WHITE_PAINT)]
     return q
 

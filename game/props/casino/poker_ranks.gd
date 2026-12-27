@@ -20,6 +20,6 @@ func _ready() -> void:
 		var codes: Array = ROWS[row][1]
 		for i: int in codes.size():
 			# Cards face up, and here up is out of the wall.
-			tool.append_from(HotelPlayingCard._mesh(codes[i]), 0, Transform3D(Basis(Vector3.RIGHT, PI / 2.0).scaled(Vector3.ONE * SCALE), Vector3(0.02 + i * 0.112, y, 0.036)))
+			tool.append_from(Shapes.loose(HotelPlayingCard._mesh(codes[i])), 0, Transform3D(Basis(Vector3.RIGHT, PI / 2.0).scaled(Vector3.ONE * SCALE), Vector3(0.02 + i * 0.112, y, 0.036)))
 	tool.set_material(HotelPlayingCard._paper)
 	part(tool.commit(), Vector3.ZERO)

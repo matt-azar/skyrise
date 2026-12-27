@@ -46,6 +46,11 @@ _subresources={
 "use_external/fallback_path": "res://art/materials/suburb_fabric.tres",
 "use_external/path": "res://art/materials/suburb_fabric.tres"
 },
+"suburb_old_paint": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://art/materials/suburb_old_paint.tres",
+"use_external/path": "res://art/materials/suburb_old_paint.tres"
+},
 "suburb_wood": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://art/materials/suburb_wood.tres",

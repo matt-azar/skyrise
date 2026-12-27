@@ -34,7 +34,7 @@ func _ready() -> void:
 	_nozzle = pivot(Vector3(0.62, 0.912, 0.12))
 	var can := LabFilesArt.new()
 	can.lathe([Vector2(0.0, 0.0), Vector2(0.034, 0.0), Vector2(0.034, 0.13), Vector2(0.02, 0.15), Vector2(0.0, 0.15)], Vector3.ZERO, "#b4b8b9 r0.35 m0.8", Vector3.ZERO, 18)
-	can.cylinder(0.009, 0.02, Vector3(0, 0.16, 0), "#e4dfcd r0.5", Vector3.ZERO, 10)
+	can.cylinder(0.009, 0.02, Vector3(0, 0.16, 0), "lab_ivory", Vector3.ZERO, 10)
 	part(can.build(), Vector3.ZERO, _nozzle)
 	_can = cylinder(0.0345, 0.08, Vector3(0, 0.065, 0), "#26201c r0.5", _nozzle)
 	_coat = LabFilesKit.own_paint(_can, Color("2a231d"))

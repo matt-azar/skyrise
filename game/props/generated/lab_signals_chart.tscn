@@ -1,18 +1,9 @@
 [gd_scene format=4]
-; built from 8212ac4aa72aff03da82f917ead2524a as c54b097899968b61c1b1ad3fd92e15d5
+; built from eb25d8e3cf30cd34cd724e9dc086d225 as b2cd4a772a7a0f824f66fc401d46c13b
 
-[ext_resource type="Script" path="res://game/props/secret_lab/signals_chart.gd" id="ext_1"]
-
-[sub_resource type="StandardMaterial3D" id="paint_ad16a38ec3"]
-resource_name = "#26282a r0.6"
-albedo_color = Color(0.14901961, 0.15686275, 0.16470589, 1)
-roughness = 0.6
-
-[sub_resource type="StandardMaterial3D" id="paint_7a8054ce47"]
-resource_name = "#b9bcbd r0.35 m0.85"
-albedo_color = Color(0.7254902, 0.7372549, 0.7411765, 1)
-metallic = 0.85
-roughness = 0.35
+[ext_resource type="Material" path="res://art/materials/lab_aluminum.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/lab_black.tres" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/secret_lab/signals_chart.gd" id="ext_3"]
 
 [sub_resource type="StandardMaterial3D" id="paint_14a89e259f"]
 resource_name = "#f4f0dc g1.2"
@@ -30,7 +21,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_ad16a38ec3"),
+"material": ExtResource("ext_2"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -41,7 +32,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 396,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4AYABhAGIAYQBjAGIAZABlAGYAZQBnAGYAaABpAGoAaQBrAGoAbABtAG4AbQBvAG4AcABxAHIAcQBzAHIAdAB1AHYAdQB3AHYAeAB5AHoAeAB6AHsAfAB9AH4AfAB+AH8AgACBAIIAgACCAIMAgQCEAIUAgQCFAIIAhgCHAIgAhgCIAIkAigB4AHsAigB7AIsAewB6AIwAewCMAI0AjgCPAJAAjgCQAJEAgwCCAJIAgwCSAJMAggCFAJQAggCUAJIAiQCIAJUAiQCVAJYAiwB7AI0AiwCNAJcAmACZAJoAmACbAJkAmACcAJsAmACdAJwAmACeAJ0AmACaAJ4AnwCgAKEAnwChAKIAnwCiAKMAnwCjAKQAnwCkAKUAnwClAKAApgCnAKgApgCoAKkAqgCrAKwAqgCsAK0ArgCvALAArgCwALEArwCyALMArwCzALAAtAC1ALYAtAC2ALcAuACmAKkAuACpALkAqQCoALoAqQC6ALsAvAC9AL4AvAC+AL8AsQCwAMAAsQDAAMEAsACzAMIAsADCAMAAtwC2AMMAtwDDAMQAuQCpALsAuQC7AMUAxgDHAMgAxgDJAMcAxgDKAMkAxgDLAMoAxgDMAMsAxgDIAMwAzQDOAM8AzQDPANAAzQDQANEAzQDRANIAzQDSANMAzQDTAM4A"),
-"material": SubResource("paint_7a8054ce47"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 212,
@@ -63,7 +54,7 @@ _surfaces = [{
 size = Vector3(2.9199998, 1.4699999, 0.03)
 
 [node name="LabSignalsChart" type="StaticBody3D" unique_id=433830598]
-script = ExtResource("ext_1")
+script = ExtResource("ext_3")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

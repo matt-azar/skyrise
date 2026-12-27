@@ -36,7 +36,7 @@ static func joined(parts: Array) -> ArrayMesh:
 			mesh = indexed.commit()
 		if not tools.has(material):
 			tools[material] = SurfaceTool.new()
-		tools[material].append_from(mesh, 0, part[1])
+		tools[material].append_from(Shapes.loose(mesh), 0, part[1])
 	var made := ArrayMesh.new()
 	for material: Material in tools:
 		tools[material].set_material(material)

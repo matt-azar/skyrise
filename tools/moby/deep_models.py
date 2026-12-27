@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Sculpts what lies on the sea floor of the Moby Dick floor: sand, cliffs, the Pequod's keel from
-below, a whale-fall, a stove boat and lost things. Writes game/props/moby/deep_models.glb, and the
-picture the water shaders share, art/textures/moby_deep_grain.png.
+"""Sculpts what lies on the sea floor of the Moby Dick floor: sand, cliffs, a whale-fall, a stove
+boat and lost things. Writes game/props/moby/deep_models.glb, and the picture the water shaders share,
+art/textures/moby_deep_grain.png.
 
   tools/moby/deep_models.py [--grain]
+
+The ship overhead has a file of her own, deep_hull.py.
 
 Everything is colored at its corners and drawn by game/props/moby/deep_thing.gdshader.
 Plan coordinates are the floor's: +x east, +z south, the sand at y = 0.
@@ -109,40 +111,10 @@ def rocks():
     return join(parts)
 
 
-# The ship above ------------------------------------------------------------------------------
-
-def hull():
-    top, z0, stern, bow = 5.62, 9.4, -16.3, 12.6
-    u, v = np.meshgrid(np.linspace(0, 1, 90), np.linspace(-1, 1, 33))
-    x = stern + (bow - stern) * u
-    b = 2.45 * np.clip(1 - np.abs(2 * u - 0.96) ** 4.5, 0, 1) ** 0.75 + 0.07
-    deep = 0.92 * np.clip(1 - np.abs(2 * u - 1) ** 7, 0, 1) ** 0.6 + 0.02
-    side = np.sign(v) * np.abs(v) ** 1.15
-    y = top - deep * (1 - np.abs(side) ** 2.6)
-    lap = (np.abs(v) * 9) % 1
-    y -= 0.012 * lap
-    s = face(sheet(np.stack([x, y, z0 + side * b], -1), "#33423c"), (0, -1, 0))
-    plate = np.floor(u * 40 + np.floor(np.abs(v) * 9) * 0.5) * 13 + np.floor(np.abs(v) * 9) * 7
-    s.shade(lambda p, n: (0.55 + 0.8 * _pick(plate) + 0.0 * p[:, 0]) * np.where(lap.reshape(-1) > 0.85, 0.4, 1))
-    parts = [crusted(s, 0.3, 1.4, 21, "#7f8b78"),
-        crusted(beam((stern - 0.1, 4.62, z0), (bow - 0.9, 4.62, z0), 0.34, 0.34, DARK_WOOD, 0.01), 0.35, 2, 22)]
-    parts.append(crusted(beam((bow - 1.0, 4.62, z0), (bow + 0.55, 5.66, z0), 0.3, 0.34, DARK_WOOD, 0.01), 0.35, 2, 23)) # The forefoot
-    parts.append(crusted(beam((stern - 0.02, 4.45, z0), (stern - 0.02, 5.62, z0), 0.24, 0.36, DARK_WOOD, 0.01, (1, 0, 0)), 0.35, 2, 24))
-    blade = [[0, 0], [-1.05, 0.02], [-1.2, 0.35], [-0.95, 1.2], [0, 1.2]]
-    p = np.array([[stern - 0.24 + a, 4.44 + c, z0 + w] for w in (-0.09, 0.09) for a, c in blade])
-    f = [[0, 1, 2], [0, 2, 3], [0, 3, 4], [5, 7, 6], [5, 8, 7], [5, 9, 8]] + [q for i in range(5) for q in ([i, i + 5, (i + 1) % 5], [(i + 1) % 5, i + 5, (i + 1) % 5 + 5])]
-    parts.append(crusted(outward(flat(p, "#3c4a42", f)), 0.35, 2.5, 25))
-    for y in (4.75, 5.2): # The rudder's iron straps
-        parts.append(box(0.62, 0.07, 0.24, RUST).move(stern - 0.34, y, z0))
-    for i in range(70): # Weed and goose barnacles that hang from her
-        a, side_ = rng.uniform(0.06, 0.94), rng.uniform(-0.9, 0.9)
-        bx = 2.45 * (1 - abs(2 * a - 0.96) ** 4.5) ** 0.75
-        px, pz = stern + (bow - stern) * a, z0 + side_ * bx
-        py = top - 0.92 * (1 - abs(2 * a - 1) ** 7) ** 0.6 * (1 - abs(side_) ** 2.6)
-        long = rng.uniform(0.12, 0.5)
-        q = [[px, py + 0.02, pz], [px + 0.03, py - long / 2, pz + 0.03], [px - 0.03, py - long, pz]]
-        parts.append(sweep(q, [0.018, 0.022, 0.004], "#4a5a34" if i % 3 else "#a59b86", 4))
-    return join(parts)
+def skip(count):
+    """Passes over dice that a shape once took, so that those after it stay as they were."""
+    rng.uniform(size=count)
+    return {}
 
 
 def _pick(n):
@@ -799,7 +771,7 @@ if __name__ == "__main__":
     made = {
         "sand": sand(),
         "cliffs": join([cliff((-20, 1.3), (8.1, 1.3), (0, 1), [(4.72, 7.28, 2.86), (19.28, 20.72, 2.32)], 0.26, 101), cliff((8, -5), (20, -5), (0, 1), [(6.72, 8.28, 2.46)], 0.24, 107), cliff((8, -5), (8, 1.4), (1, 0), [], 0.035, 109)]),
-        "hull": hull(), "link": link(), "anchor": anchor(), "ribs": ribs(), "skull": thin(skull(), 0.42), "jaw": jaw(),
+        **skip(330), "link": link(), "anchor": anchor(), "ribs": ribs(), "skull": thin(skull(), 0.42), "jaw": jaw(),
         "boat": boat(), "oar": oar(), "tub": tub(), "line": run_line(LINE), "iron": iron(), "bent_iron": bent_iron(),
         "table": table(), "chair": chair(), "lamp": lamp(), "flame": flame(), "street_lamp": street_lamp(), "lamp_glass": lamp_glass(),
         "bell_frame": bell_frame(), "bell": bell(), "clapper": clapper(), "chest": chest(), "chest_lid": chest_lid(), "hoard": hoard(),

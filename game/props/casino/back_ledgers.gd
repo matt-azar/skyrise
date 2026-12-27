@@ -54,15 +54,14 @@ func _build_cans() -> void:
 func _build_ledgers() -> void:
 	var luck := RandomNumberGenerator.new()
 	luck.seed = 17
-	var art := BowlingAssembly.new()
+	var art := BoundBooks.new()
 	var x := -0.82
 	while x < 0.74:
 		var wide := luck.randf_range(0.035, 0.06)
 		var tall := luck.randf_range(0.27, 0.33)
-		var color: String = ["#5e1c22 r0.6", "#1d4a48 r0.6", "#2a211a r0.6", "#6b4a2e r0.6"][luck.randi_range(0, 3)]
+		var cover: String = ["red", "green", "gray", "brown"][luck.randi_range(0, 3)]
 		var lean := 9.0 if luck.randf() < 0.12 else 0.0
-		art.box(Vector3(wide, tall, 0.2), Vector3(x + wide / 2.0, 0.03 + tall / 2.0, 0.12), color, Vector3(0, 0, -lean))
-		art.box(Vector3(wide * 0.96, 0.02, 0.202), Vector3(x + wide / 2.0, 0.03 + tall * 0.8, 0.12), "#d9a441 r0.6", Vector3(0, 0, -lean))
+		art.stand(Vector3(wide, tall, 0.2), Vector3(x + wide / 2.0, 0.03, 0.12), cover, "bands", lean)
 		x += wide + (0.05 if lean > 0.0 else 0.003)
 	part(art.build(), Vector3.ZERO)
 	handle("Open an old ledger", Vector3(1.6, 0.34, 0.2), Vector3(0, 0.2, 0.12), _read)

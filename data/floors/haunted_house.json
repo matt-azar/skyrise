@@ -1938,15 +1938,15 @@
     {"id": "yard_west", "rect": [-12, 1.38, -1.3, 7.42], "from": 1, "to": 2, "material": "haunted_siding"},
     {"id": "yard_east", "rect": [1.3, 1.38, 12, 7.42], "from": 1, "to": 2, "material": "haunted_siding"},
     {"id": "hall_well", "rect": [-3.85, 9.7, 3.85, 14.8], "from": 1, "to": 2, "material": "haunted_wood"},
-    {"id": "cellar_well", "rect": [18.2, -12.8, 19.8, -6.1], "from": 0, "to": 1, "material": "haunted_boards"},
-    {"id": "servants_well", "rect": [10.4, -13.55, 12.6, -8.8], "from": 1, "to": 2, "material": "haunted_wood"},
+    {"id": "cellar_well", "rect": [18.2, -13.3, 19.8, -6.6], "from": 0, "to": 1, "material": "haunted_boards"},
+    {"id": "servants_well", "rect": [10.4, -13.55, 12.6, -8.65], "from": 1, "to": 2, "material": "haunted_wood"},
     {"id": "attic_well", "rect": [8.1, -4.1, 9.9, 1.0], "from": 2, "to": 3, "material": "haunted_wood"}
   ],
   "stairs": [
     {"id": "hall_low", "at": [2.95, 9.9], "yaw": 180, "width": 1.7, "rise": 2, "run": 3.0, "material": "haunted_wood", "runner": "haunted_velvet_plum", "rail": "haunted_wood", "storey": 1},
     {"id": "hall_high", "at": [-2.95, 12.9], "yaw": 0, "width": 1.7, "rise": 2, "run": 3.2, "material": "haunted_wood", "y": 2, "runner": "haunted_velvet_plum", "rail": "haunted_wood", "storey": 1},
-    {"id": "servants", "at": [11.5, -13.4], "yaw": 180, "width": 1.2, "rise": 4, "run": 4.6, "material": "haunted_boards", "rail": "haunted_wood", "storey": 1},
-    {"id": "cellar_steps", "at": [19, -6.4], "yaw": 0, "width": 1.3, "rise": 4, "run": 6.4, "material": "haunted_boards", "rail": "haunted_wood"},
+    {"id": "servants", "at": [11.5, -13.35], "yaw": 180, "width": 1.2, "rise": 4, "run": 4.7, "material": "haunted_boards", "rail": "haunted_wood", "storey": 1},
+    {"id": "cellar_steps", "at": [19, -6.9], "yaw": 0, "width": 1.3, "rise": 4, "run": 6.4, "material": "haunted_boards", "rail": "haunted_wood"},
     {"id": "attic_steps", "at": [9, -4], "yaw": 180, "width": 1.2, "rise": 4, "run": 5.0, "material": "haunted_boards", "rail": "haunted_wood", "storey": 2}
   ],
   "landings": [
@@ -1954,12 +1954,14 @@
   ],
   "rails": [
     {"id": "turn_edge", "from": [-2.05, 12.95], "to": [2.05, 12.95], "material": "haunted_wood", "y": 2, "storey": 1},
-    {"id": "cellar_side", "from": [18.15, -12.8], "to": [18.15, -6.05], "material": "haunted_wood", "storey": 1},
-    {"id": "cellar_end", "from": [18.15, -6.05], "to": [19.85, -6.05], "material": "haunted_wood", "storey": 1},
+    {"id": "cellar_side", "from": [18.15, -13.3], "to": [18.15, -6.55], "material": "haunted_wood", "storey": 1},
+    {"id": "cellar_end", "from": [18.15, -6.55], "to": [19.85, -6.55], "material": "haunted_wood", "storey": 1},
     {"id": "gallery_edge", "from": [-2.0, 9.66], "to": [3.85, 9.66], "material": "haunted_wood", "storey": 2},
     {"id": "plank_west", "from": [-1.26, 1.4], "to": [-1.26, 7.4], "material": "haunted_boards", "storey": 2},
     {"id": "plank_east", "from": [1.26, 1.4], "to": [1.26, 7.4], "material": "haunted_boards", "storey": 2},
     {"id": "servants_end", "from": [10.4, -13.53], "to": [12.6, -13.53], "material": "haunted_wood", "storey": 2},
+    {"id": "servants_head_west", "from": [10.4, -8.61], "to": [10.86, -8.61], "material": "haunted_wood", "storey": 2},
+    {"id": "servants_head_east", "from": [12.14, -8.61], "to": [12.6, -8.61], "material": "haunted_wood", "storey": 2},
     {"id": "attic_side", "from": [9.95, -4.1], "to": [9.95, 1.0], "material": "haunted_wood", "storey": 3},
     {"id": "attic_end", "from": [8.1, -4.15], "to": [9.95, -4.15], "material": "haunted_wood", "storey": 3}
   ]

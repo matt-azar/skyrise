@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 60503c0cb54e7fb39d57b79958c6cbd0 as ba913c9f8f34a9779ba088f5295fa916
+; built from 41fb21011b36726766d7c095f299fa34 as ba913c9f8f34a9779ba088f5295fa916
 
 [ext_resource type="PackedScene" path="res://art/models/suburb_street/lawn.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/suburb/lemonade.gd" id="ext_2"]

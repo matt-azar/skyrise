@@ -6,6 +6,7 @@ its flap at the east end. What stands on it is placed with `on_desk`. The desk's
 must agree with reception_desk.gd, and the juice bar's with reception_juice.gd.
 """
 from gym_kit import *
+from made_things import made, stored
 
 GLOSS, PAPER = "#f5f2ea r0.25", "#efe9dc r0.9"
 CHROME, STEEL = "#d3d7db r0.2 m0.55", "#c3c8cc r0.35 m0.3" # Bright even before the light is baked
@@ -221,7 +222,7 @@ def juice_bar():
     for i in range(6): # Tins
         q += [cyl(0.15, 0.17, -0.2 + i * 0.36, 1.705, -0.08, STRIPES[i % 5]), cyl(0.156, 0.018, -0.2 + i * 0.36, 1.872, -0.08, CHROME)]
     q += [b(0.6, 0.012, 0.32, -1.5, 0.9395, 0.0, CHROME), b(0.5, 0.006, 0.24, -1.5, 0.949, 0.01, "#6f747a r0.4 m0.8")] # A sink
-    q += [b(0.5, 0.18, 0.32, 1.55, 0.94, 0.0, "#c39a63 r0.9")] + [sph(0.085, 0.085, 0.085, 1.36 + (i % 5) * 0.093, 1.09 + (i // 10) * 0.05, -0.09 + ((i // 5) % 2) * 0.1 + 0.03, "#ec8f25 r0.55", 12) for i in range(15)]
+    q += stored("crate_pine", 0.5, 0.18, 0.32, 1.55, 0.94, 0.0) + [part for i in range(15) for part in made("Orange", 1.36 + (i % 5) * 0.093, 1.133 + (i // 10) * 0.05, -0.06 + ((i // 5) % 2) * 0.1, i * 77 % 360, 1.13, kit="gym_things")]
     add("juice_shelves", q, merge=True)
     q = [b(1.5, 0.84, 0.03, 0, 0, 0.015, INK, r=0.012), b(1.54, 0.02, 0.04, 0, -0.01, 0.02, CHROME), b(1.54, 0.02, 0.04, 0, 0.83, 0.02, CHROME)]
     add("prices", q, script="sign")

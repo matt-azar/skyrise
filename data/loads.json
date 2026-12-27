@@ -491,6 +491,9 @@
     "res://art/models/creeper/creeper.gltf"
   ],
   "restaurant": [
+    "res://art/models/evening_things/evening_things.glb",
+    "res://art/models/pier_food_things/pier_food_things.glb",
+    "res://art/models/food_ham_cut/food_ham_cut.gltf",
     "res://art/models/tap/tap.glb",
     "res://art/materials/metal.tres",
     "res://art/fonts/serif_italic.ttf",
@@ -678,6 +681,7 @@
     "res://art/models/rest_things/rest_things.gltf"
   ],
   "museum": [
+    "res://art/textures/museum_portrait/rubens_peale.webp",
     "res://art/models/tap/tap.glb",
     "res://game/core/sculpted.gdshader",
     "res://art/models/hung_coats/hung_coats.glb",
@@ -911,6 +915,7 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "bowling": [
+    "res://art/models/jazz_wear/jazz_wear.gltf",
     "res://game/core/sculpted.gdshader",
     "res://art/models/arcade_things/arcade_things.glb",
     "res://art/models/CashRegister_01/CashRegister_01.gltf",
@@ -985,6 +990,7 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "theater": [
+    "res://art/models/theater_noisemakers/theater_noisemakers.gltf",
     "res://game/core/sculpted.gdshader",
     "res://art/models/arcade_things/arcade_things.glb",
     "res://game/theater/screen.gdshader",
@@ -1107,6 +1113,9 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "mall": [
+    "res://art/models/mall_goods/mall_goods.gltf",
+    "res://art/models/mall_magic_things/mall_magic_things.gltf",
+    "res://art/models/gym_things/gym_things.gltf",
     "res://art/models/tap/tap.glb",
     "res://game/core/sculpted.gdshader",
     "res://art/models/arcade_things/arcade_things.glb",
@@ -1296,6 +1305,7 @@
     "res://art/models/rest_things/rest_things.gltf"
   ],
   "gym": [
+    "res://art/models/gym_things/gym_things.gltf",
     "res://art/models/tap/tap.glb",
     "res://art/materials/metal.tres",
     "res://art/sounds/loop_phone_dial.ogg",
@@ -1382,6 +1392,7 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "white_room": [
+    "res://art/models/white_room_table/white_room_table.glb",
     "res://art/materials/metal.tres",
     "res://game/props/white_room/far_point.gdshader",
     "res://art/sounds/loop_white_room_passage.ogg",
@@ -1462,6 +1473,9 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "hotel": [
+    "res://art/models/evening_things/evening_things.glb",
+    "res://art/models/store_things/store_things.glb",
+    "res://art/models/basement_umbrella_green/basement_umbrella_green.gltf",
     "res://art/models/tap/tap.glb",
     "res://art/materials/metal.tres",
     "res://art/textures/hotel_phones/plate.png",
@@ -1771,6 +1785,7 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "julius_caesar": [
+    "res://art/models/rome_things/rome_things.glb",
     "res://game/props/rome/rome_flame.gdshader",
     "res://art/pictures/rome_brutus/cassius.webp",
     "res://art/pictures/rome_brutus/awake.webp",
@@ -1922,6 +1937,9 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "amusement_park": [
+    "res://art/models/aquarium_sea_things/aquarium_sea_things.glb",
+    "res://art/models/pier_fun_things/pier_fun_things.gltf",
+    "res://art/models/gym_things/gym_things.gltf",
     "res://game/core/sculpted.gdshader",
     "res://art/models/pier_toys/pier_toys.glb",
     "res://art/models/pier_food_things/pier_food_things.glb",
@@ -2295,6 +2313,10 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "tv_studio": [
+    "res://art/models/studio_things/studio_things.glb",
+    "res://art/models/white_room_table/white_room_table.glb",
+    "res://art/models/food_grapes/food_grapes.gltf",
+    "res://art/models/costume_oxford/costume_oxford.gltf",
     "res://art/models/Rockingchair_01/Rockingchair_01.gltf",
     "res://art/models/Rockingchair_01/textures/Rockingchair_01_diff_1k.jpg",
     "res://art/models/Rockingchair_01/textures/Rockingchair_01_arm_1k.jpg",
@@ -2443,6 +2465,9 @@
     "res://art/models/laced_boots/laced_boots.gltf"
   ],
   "secret_lab": [
+    "res://art/models/lab_hangar/lab_hangar_moving.glb",
+    "res://art/models/lab_life/lab_life.glb",
+    "res://art/models/lab_talks/lab_talks.glb",
     "res://art/models/cross_pein_hammer/cross_pein_hammer.gltf",
     "res://art/models/basement_oil_can_copper/basement_oil_can_copper.gltf",
     "res://art/models/basement_flat_cap_brown/basement_flat_cap_brown.gltf",
@@ -2452,9 +2477,16 @@
     "res://art/models/cathedral_things/stool_plain.glb",
     "res://art/models/store_things/store_things.glb",
     "res://art/models/seat_things/seat_things.glb",
-    "res://art/models/food_pie/food_pie.gltf",
-    "res://art/models/food_pie_lemon/food_pie_lemon.gltf",
     "res://art/models/lab_things/lab_things.glb",
+    "res://art/models/lab_front/lab_front.glb",
+    "res://art/models/basement_shoes_black/basement_shoes_black.gltf",
+    "res://art/models/basement_shoes_brown/basement_shoes_brown.gltf",
+    "res://art/models/lab_files/lab_files.glb",
+    "res://art/models/telephone_plain/telephone_plain.gltf",
+    "res://art/models/telephone_handset/telephone_handset.gltf",
+    "res://art/models/hand_truck/hand_truck.gltf",
+    "res://art/materials/lab_files_rug.tres",
+    "res://art/textures/lab_files/rug.jpg",
     "res://art/models/tap/tap.glb",
     "res://game/props/secret_lab/files_marks.gdshader",
     "res://art/textures/lab_files/stencils.png",
@@ -2584,6 +2616,7 @@
     "res://art/textures/lab_signals/board.webp",
     "res://art/sounds/loop_lab_signals_drive.ogg",
     "res://game/props/secret_lab/signals_lamps.gdshader",
+    "res://game/props/generated/lab_signals_frame_door.tscn",
     "res://game/props/secret_lab/signals_tube.gdshader",
     "res://art/sounds/loop_lab_signals_printer.ogg",
     "res://art/textures/lab_signals/plates.webp",
@@ -2612,6 +2645,11 @@
     "res://art/sounds/lab_front_tick.ogg"
   ],
   "radio": [
+    "res://art/pictures/radio_lobby/bix.webp",
+    "res://art/pictures/radio_lobby/odette.webp",
+    "res://art/pictures/radio_lobby/del.webp",
+    "res://art/pictures/radio_lobby/marguerite.webp",
+    "res://art/pictures/radio_lobby/lund.webp",
     "res://art/models/tap/tap.glb",
     "res://art/fonts/round.ttf",
     "res://art/sounds/loop_radio_runout.ogg",
@@ -2746,7 +2784,14 @@
     "res://game/props/moby/deep_sand.gdshaderinc",
     "res://art/textures/moby_deep_grain.png",
     "res://game/props/moby/deep_models.glb",
+    "res://game/props/moby/deep_hull.glb",
+    "res://art/models/moby_diving_dress/moby_diving_dress.gltf",
     "res://game/props/moby/deep_thing.gdshader",
+    "res://game/props/moby/deep_thing.gdshaderinc",
+    "res://game/props/moby/deep_hung.gdshader",
+    "res://game/props/moby/deep_hull.gdshader",
+    "res://game/props/moby/deep_through.gdshaderinc",
+    "res://game/props/moby/deep_surface.gdshaderinc",
     "res://game/props/moby/deep_rock.gdshaderinc",
     "res://game/props/moby/deep_beyond.gdshader",
     "res://game/props/moby/deep_drift.gdshader",
@@ -2794,6 +2839,7 @@
     "res://game/props/moby/library_spines.gdshader",
     "res://art/textures/moby_library/spines.png",
     "res://game/props/generated/moby_library_ladder_body.tscn",
+    "res://art/models/moby_jonah/moby_jonah.gltf",
     "res://art/textures/moby_library/plates.jpg",
     "res://art/textures/moby_library/globe.jpg",
     "res://art/textures/moby_library/chart.jpg",
@@ -3027,6 +3073,10 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "casino": [
+    "res://art/models/evening_things/evening_things.glb",
+    "res://art/models/store_things/store_things.glb",
+    "res://art/models/casino_fixtures/casino_fixtures.glb",
+    "res://art/models/casino_mermaid/casino_mermaid.glb",
     "res://art/models/casino_things/casino_things.gltf",
     "res://art/materials/metal.tres",
     "res://art/textures/casino_back/money.jpg",
@@ -3184,6 +3234,9 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "haunted_house": [
+    "res://art/models/evening_gowns/evening_gowns.glb",
+    "res://art/models/evening_things/evening_things.glb",
+    "res://art/models/casino_things/casino_things.gltf",
     "res://art/models/tap/tap.glb",
     "res://game/props/generated/haunted_corridor_rooms_cabin.tscn",
     "res://game/props/generated/haunted_corridor_rooms_child.tscn",
@@ -3610,6 +3663,7 @@
     "res://art/models/basement_spade/basement_spade.gltf"
   ],
   "suburb": [
+    "res://art/materials/suburb_old_paint.tres",
     "res://art/materials/suburb_paint_sky.tres",
     "res://game/props/suburb/sky.gdshader",
     "res://art/textures/suburb_sky/land.webp",
@@ -4232,6 +4286,9 @@
     "res://art/models/moon_hamper/moon_hamper.gltf"
   ],
   "jazz_club": [
+    "res://art/models/evening_gowns/evening_gowns.glb",
+    "res://art/models/costume_oxford/costume_oxford.gltf",
+    "res://art/models/evening_things/evening_things.glb",
     "res://art/models/tap/tap.glb",
     "res://art/models/jazz_band_bass/bass.glb",
     "res://art/models/jazz_band_clarinet/clarinet.glb",

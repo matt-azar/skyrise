@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 068f6677e6f4fdbf5a4245c2102e0d0e as b603b2a3ac4add4e81461aa932a99882
+; built from 4d46231b452e87a811fca11af37e37bf as b603b2a3ac4add4e81461aa932a99882
 
 [ext_resource type="PackedScene" path="res://art/models/mall_shell_chair/mall_shell_chair.gltf" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

@@ -33,9 +33,9 @@ func _ready() -> void:
 		tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for note: int in range(LOWEST, HIGHEST + 1):
 		if _is_black(note):
-			black.append_from(Blocks.box_mesh(Vector3(0.019, 0.014, 0.085), "#141418 r0.3"), 0, Transform3D(Basis.IDENTITY, Vector3(_x(note), 0.982, 0.066)))
+			black.append_from(Shapes.loose(Blocks.box_mesh(Vector3(0.019, 0.014, 0.085), "#141418 r0.3")), 0, Transform3D(Basis.IDENTITY, Vector3(_x(note), 0.982, 0.066)))
 		else:
-			white.append_from(Blocks.box_mesh(Vector3(WHITE - 0.0015, 0.016, 0.135), "#f4f0e6 r0.3"), 0, Transform3D(Basis.IDENTITY, Vector3(_x(note), 0.97, 0.09)))
+			white.append_from(Shapes.loose(Blocks.box_mesh(Vector3(WHITE - 0.0015, 0.016, 0.135), "#f4f0e6 r0.3")), 0, Transform3D(Basis.IDENTITY, Vector3(_x(note), 0.97, 0.09)))
 	part(white.commit(), Vector3.ZERO).material_override = Blocks.material("#f4f0e6 r0.3")
 	part(black.commit(), Vector3.ZERO).material_override = Blocks.material("#141418 r0.3")
 	for i: int in 8:

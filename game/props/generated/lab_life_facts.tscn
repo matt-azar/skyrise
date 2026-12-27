@@ -1,18 +1,13 @@
 [gd_scene format=4]
-; built from 1cdd33577dc0199954b9979737050183 as 60c289e20e8fcf9e2a5d7bc2724ac9c8
+; built from c1e967c7203cce40a75702fcb9469c08 as fd6c075b986988afc9a1ee2f56095b16
 
-[ext_resource type="Script" path="res://game/props/secret_lab/life_chart.gd" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/lab_steel.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/secret_lab/life_chart.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_b233015eca"]
 resource_name = "#8a6440 r0.6"
 albedo_color = Color(0.5411765, 0.39215687, 0.2509804, 1)
 roughness = 0.6
-
-[sub_resource type="StandardMaterial3D" id="paint_608672b70f"]
-resource_name = "#7f8486 r0.4 m0.8"
-albedo_color = Color(0.49803922, 0.5176471, 0.5254902, 1)
-metallic = 0.8
-roughness = 0.4
 
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(46, 46)
@@ -33,7 +28,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 384,
 "index_data": PackedByteArray("AAABAAIAAAACAAMAAAADAAQAAAAEAAUAAAAFAAYAAAAGAAcAAAAHAAgAAAAIAAEACQAKAAsACQAMAAoACwANAA4ACwAKAA0ADwAQABEADwASABAAEQATABQAEQAQABMAFAAVABYAFAATABUAFwAYABkAFwAaABgAGQAbABwAGQAYABsAHQAeAB8AHQAgAB4AIQAiACMAIwAiACQAJAAiACUAJQAiACYAJgAiACcAJwAiACgAKAAiACkAKQAiACEAKgArACwAKgAsAC0AKgAtAC4AKgAuAC8AKgAvADAAKgAwADEAKgAxADIAKgAyACsAMwA0ADUAMwA2ADQANwA4ADkANwA6ADgAOQA7ADwAOQA4ADsAPQA+AD8APQBAAD4APwBBAEIAPwA+AEEAQwBEAEUAQwBGAEQARQBHAEgARQBEAEcASQA2ADMASQBKADYASwBMAE0ATQBMAE4ATgBMAE8ATwBMAFAAUABMAFEAUQBMAFIAUgBMAFMAUwBMAEsAVABVAFYAVABWAFcAVABXAFgAVABYAFkAVABZAFoAVABaAFsAVABbAFwAVABcAFUAXQBeAF8AXQBgAF4AXwBhAGIAXwBeAGEAYwBkAGUAYwBmAGQAZQBnAGgAZQBkAGcAaQBqAGsAaQBsAGoAawBtAG4AawBqAG0AbwBwAHEAbwByAHAAcQBzAHQAcQBwAHMAdQB2AHcAdwB2AHgAeAB2AHkAeQB2AHoAegB2AHsAewB2AHwAfAB2AH0AfQB2AHUAfgB/AIAAfgCAAIEAfgCBAIIAfgCCAIMAfgCDAIQAfgCEAIUAfgCFAIYAfgCGAH8AhwCIAIkAhwCKAIgAiwCMAI0AiwCOAIwAjQCPAJAAjQCMAI8AkQCSAJMAkQCUAJIAkwCVAJYAkwCSAJUAlwCYAJkAlwCaAJgAmQCbAJwAmQCYAJsAnQCKAIcAnQCeAIoAnwCgAKEAoQCgAKIAogCgAKMAowCgAKQApACgAKUApQCgAKYApgCgAKcApwCgAJ8A"),
-"material": SubResource("paint_608672b70f"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 168,
@@ -41,7 +36,7 @@ _surfaces = [{
 }]
 
 [node name="LabLifeFacts" type="StaticBody3D" unique_id=876788340]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

@@ -20,9 +20,9 @@
     {"small": "All coins go to the roof fund."}
   ]]},
   "founder": {"name": "plaque", "style": "plaque", "size": [0.32, 0.24], "pages": [[
-    {"title": "Augustus Wexcombe", "points": 54}, {"line": true},
-    {"text": "Button maker, collector, founder."},
-    {"small": "He bought his first fossil at nine. His daughter Maud became curator in 1931."}
+    {"title": "Rubens Peale with a Geranium", "points": 44}, {"line": true},
+    {"text": "After Rembrandt Peale, 1801."},
+    {"small": "Rubens Peale managed his family's natural history museum in Philadelphia. The original is in the National Gallery of Art, Washington. Our founder, Augustus Wexcombe, had this copy made."}
   ]]},
   "stops": {"name": "list of audio stops", "style": "deco", "size": [0.2, 0.26], "pages": [[
     {"title": "Audio Guide"}, {"small": "Put it on, then type two digits."}, {"line": true},

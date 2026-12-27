@@ -1,0 +1,36 @@
+[gd_scene format=3]
+; built from 613fca78109d992ea2a628542a43b2d3 as 3a636ba09b7c3aa3c6fc813ea940a337
+
+[ext_resource type="Material" path="res://art/materials/moby_board.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(19, 98)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(1.525, 3.8799999, 0.02)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(13, 51)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.95, 1.78, 0.02)
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(20, 99)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(1.625, 3.8799999, 0.02)
+
+[node name="MobyTownLiningOffice" type="StaticBody3D" unique_id=1400008704]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2875, 1.94, 0.01)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 2.9899998, 0.01)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2375, 1.94, 0.01)
+mesh = SubResource("box_3")

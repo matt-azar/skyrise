@@ -30,7 +30,7 @@ static func parts(node: Node3D, keep: Array = []) -> void:
 		arrays[Mesh.ARRAY_COLOR] = tint
 		var plain := ArrayMesh.new()
 		plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-		tool.append_from(plain, 0, part.transform)
+		tool.append_from(Shapes.loose(plain), 0, part.transform)
 		used.append(part)
 	if used.size() < 2:
 		return

@@ -118,7 +118,7 @@
     {"id": "desk_d1", "kind": "airport_gate_desk", "at": [-18.6, 13.2], "yaw": 180, "set": {"gate": "D1"}, "storey": 1},
     {"id": "desk_d2", "kind": "airport_gate_desk", "at": [-5.4, 13.2], "yaw": 180, "set": {"gate": "D2"}, "storey": 1},
     {"id": "desk_d3", "kind": "airport_gate_desk", "at": [11.2, 13.2], "yaw": 180, "set": {"gate": "D3"}, "storey": 1},
-    {"id": "desk_d4", "kind": "airport_gate_desk", "at": [17.2, 1.75], "set": {"gate": "D4", "reader": true}, "storey": 1},
+    {"id": "desk_d4", "kind": "airport_gate_desk", "at": [17.2, 2.4], "set": {"gate": "D4", "reader": true}, "storey": 1},
     {"id": "bridge", "kind": "airport_bridge", "at": [18.75, -6.6], "storey": 1},
     {"id": "over_west", "kind": "airport_sign", "at": [-4.9, 5], "y": 2.75, "yaw": 90, "set": {"front": "gates_west", "back": "rest_west", "hanging": true, "rods": 0.56}, "storey": 1},
     {"id": "over_east", "kind": "airport_sign", "at": [4.9, 5], "y": 2.75, "yaw": -90, "set": {"front": "gates_east", "back": "rest_east", "hanging": true, "rods": 0.56}, "storey": 1},

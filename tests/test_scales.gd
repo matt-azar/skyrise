@@ -26,7 +26,6 @@ const STAND: Dictionary[String, Vector3] = {"moon_suits_scale": Vector3(0, 0.1, 
 	"museum_scales": Vector3(0, 0.1, 0.52)}
 ## Scripts that speak of the visitor's weight in their own way, and why that is right.
 const APART_FROM: Dictionary[String, String] = {
-	"res://game/props/secret_lab/life_scale.gd": "its floor is changed apart from the rest",
 }
 
 var _made := 0

@@ -2,6 +2,8 @@ extends Prop
 ## Something to take from a shelf. `make` builds any of the small things sold,
 ## found or pulled out of hats here.
 
+const Pieces := preload("res://game/props/mall/pieces.gd")
+const THINGS := "mall_magic_things"
 const Kit := preload("res://game/props/mall/magic/kit.gd")
 const NOVELTY := "res://game/props/mall/magic/novelty.gd"
 const SCARVES: Array[String] = ["#a8282c", "#f0b040", "#1f8a86", "#d86c9c", "#4a6ab8", "#e8662c", "#58a050"]
@@ -113,24 +115,10 @@ static func _cast(held: Held, player: Player) -> void:
 
 static func _flowers() -> Held:
 	var held := Held.new(&"mall_flowers", "Paper flowers", Vector3(0.2, 0.3, 0.2))
-	var stems := Kit.Join.new()
 	var bloom := Node3D.new()
 	held.add_child(bloom)
-	for i: int in 7:
-		var angle := TAU * i / 6.0
-		var lean := 0.0 if i == 6 else 0.075
-		var top := Vector3(sin(angle) * lean, 0.24 + 0.02 * (i % 2), cos(angle) * lean)
-		stems.tube([Vector3.ZERO, Vector3(top.x * 0.4, 0.12, top.z * 0.4), top], 0.003, "#3a7a44 r0.8", 5)
-		var tint: String = SCARVES[i] + " r0.9"
-		for leaf: int in 6:
-			var a := TAU * leaf / 6.0
-			stems.ball(Vector3(0.036, 0.012, 0.024), top + Vector3(sin(a), 0.1, cos(a)) * 0.02, tint, Vector3(0, a + PI / 2.0, 0.4))
-		stems.ball(Vector3.ONE * 0.018, top + Vector3.UP * 0.006, "#f6e08a r0.8")
-	stems.cylinder(0.012, 0.09, Vector3(0, 0.045, 0), "#1f8a86 r0.4")
-	var mesh := MeshInstance3D.new()
-	mesh.mesh = stems.done()
-	mesh.visibility_range_end = 14.0
-	bloom.add_child(mesh)
+	var mesh := _show(held, Pieces.of(THINGS, "Flowers"))
+	mesh.reparent(bloom, false)
 	held.pose = Transform3D(Basis.from_euler(Vector3(-0.2, 0, -0.15)), Vector3(0.18, -0.34, -0.5))
 	held.verb = "Fold up"
 	held.on_use = func(player: Player) -> void:
@@ -144,18 +132,7 @@ static func _flowers() -> Held:
 
 static func _chicken() -> Held:
 	var held := Held.new(&"mall_chicken", "Rubber chicken", Vector3(0.12, 0.1, 0.4))
-	var join := Kit.Join.new()
-	var skin := "#ecc45a r0.35"
-	join.ball(Vector3(0.1, 0.085, 0.2), Vector3(0, 0.05, 0.0), skin)
-	join.tube([Vector3(0, 0.05, -0.08), Vector3(0, 0.06, -0.15), Vector3(0, 0.05, -0.2)], 0.018, skin)
-	join.ball(Vector3(0.045, 0.045, 0.055), Vector3(0, 0.05, -0.215), skin)
-	join.ball(Vector3(0.012, 0.04, 0.05), Vector3(0, 0.078, -0.21), "#c8382c r0.4")
-	join.ball(Vector3(0.018, 0.012, 0.035), Vector3(0, 0.045, -0.25), "#e8862c r0.4")
-	for side: float in [-1.0, 1.0]:
-		join.tube([Vector3(side * 0.025, 0.045, 0.08), Vector3(side * 0.03, 0.04, 0.17), Vector3(side * 0.035, 0.03, 0.2)], 0.008, "#e8862c r0.4", 6)
-		join.ball(Vector3(0.03, 0.05, 0.11), Vector3(side * 0.05, 0.055, 0.0), skin)
-		join.ball(Vector3.ONE * 0.009, Vector3(side * 0.018, 0.06, -0.23), "#101014 r0.2")
-	_show(held, join.done())
+	_show(held, Pieces.of(THINGS, "Chicken"))
 	held.pose = Transform3D(Basis.from_euler(Vector3(1.1, 0.4, 0)), Vector3(0.2, -0.2, -0.5))
 	held.verb = "Squeeze"
 	held.on_use = func(_player: Player) -> void:
@@ -185,15 +162,8 @@ static func _egg(big: float) -> Held:
 
 static func _clock() -> Held:
 	var held := Held.new(&"mall_clock", "Alarm clock", Vector3(0.12, 0.16, 0.07))
-	var join := Kit.Join.new()
-	join.cylinder(0.055, 0.05, Vector3(0, 0.075, 0), "#a8282c r0.3", Vector3(PI / 2.0, 0, 0))
-	join.cylinder(0.047, 0.004, Vector3(0, 0.075, 0.026), "#f6f0e0 r0.5", Vector3(PI / 2.0, 0, 0))
-	join.box(Vector3(0.004, 0.03, 0.002), Vector3(0.007, 0.087, 0.029), "#1d1f24", Vector3(0, 0, -0.5))
-	join.box(Vector3(0.003, 0.04, 0.002), Vector3(-0.014, 0.088, 0.029), "#1d1f24", Vector3(0, 0, 0.8))
-	for side: float in [-1.0, 1.0]:
-		join.ball(Vector3(0.05, 0.036, 0.05), Vector3(side * 0.032, 0.14, 0), "chrome", Vector3(0, 0, -side * 0.5))
-		join.tube([Vector3(side * 0.03, 0.03, 0), Vector3(side * 0.045, 0.0, 0)], 0.005, "chrome", 6)
-	_show(held, join.done())
+	_show(held, Pieces.of("gym_things", "ClockCase")).material_override = Pieces.paint(Color("a8282c"), 0.3)
+	_show(held, Pieces.of("gym_things", "ClockTrim"))
 	held.pose = Transform3D(Basis.from_euler(Vector3(0.1, -0.2, 0)), Vector3(0.17, -0.28, -0.45))
 	held.verb = "Set it off"
 	held.on_use = func(_player: Player) -> void:
@@ -219,16 +189,23 @@ static func _scarf() -> Held:
 	return held
 
 
+## Silks tied end to end, each dyed in the colors of its points so that all are one mesh.
 static func _scarves(count: int) -> ArrayMesh:
-	var join := Kit.Join.new()
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_material(Pieces.paint(Color.WHITE, 0.6))
+	var silk := Shapes.arrays_of(Pieces.of(THINGS, "Silk"))
+	var white: PackedColorArray = silk[Mesh.ARRAY_COLOR]
 	for i: int in count:
 		var lane := i / 5
-		var x := lane * 0.045 * (1.0 if lane % 2 == 0 else -1.0)
-		var y := 0.02 - (i % 5) * 0.075
-		var sway := sin(i * 1.7) * 0.012
-		join.ball(Vector3(0.06, 0.085, 0.02), Vector3(x + sway, y, lane * 0.012), SCARVES[i % SCARVES.size()] + " r0.7", Vector3(0, i * 0.8, 0.2))
-		join.ball(Vector3.ONE * 0.017, Vector3(x + sway, y - 0.037, lane * 0.012), SCARVES[i % SCARVES.size()] + " r0.7")
-	return join.done()
+		var x := lane * 0.045 * (1.0 if lane % 2 == 0 else -1.0) + sin(i * 1.7) * 0.012
+		var tint := Color(SCARVES[i % SCARVES.size()]).srgb_to_linear()
+		var dyed := PackedColorArray()
+		for shade: Color in white:
+			dyed.append(shade * tint)
+		silk[Mesh.ARRAY_COLOR] = dyed
+		tool.append_from(LooseMesh.of(silk), 0, Transform3D(Basis(Vector3.UP, i * 0.8), Vector3(x, 0.05 - (i % 5) * 0.072, lane * 0.012)))
+	return tool.commit()
 
 
 ## A hat with a hat in it.
@@ -365,11 +342,7 @@ static func santa_hat_mesh() -> ArrayMesh:
 
 static func _carrot() -> Held:
 	var held := Held.new(&"mall_carrot", "Carrot, bitten", Vector3(0.05, 0.04, 0.2))
-	var join := Kit.Join.new()
-	join.lathe([Vector2(0.004, 0.0), Vector2(0.012, 0.05), Vector2(0.019, 0.12), Vector2(0.016, 0.135), Vector2(0.0, 0.138)], Vector3(0, 0.02, -0.07), "#e8742c r0.6", 12, Vector3(PI / 2.0, 0, 0))
-	for i: int in 5:
-		join.tube([Vector3(0, 0.02, 0.06), Vector3(sin(i * 1.3) * 0.02, 0.02 + cos(i * 1.3) * 0.02, 0.12)], 0.0025, "#4a9a44 r0.8", 5)
-	_show(held, join.done())
+	_show(held, Pieces.of(THINGS, "Carrot"), Vector3(0, 0.02, 0))
 	held.pose = Transform3D(Basis.from_euler(Vector3(0.9, 0.5, 0)), Vector3(0.16, -0.2, -0.42))
 	held.verb = "Bite"
 	held.on_use = func(_player: Player) -> void:

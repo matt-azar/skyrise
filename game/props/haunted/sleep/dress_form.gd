@@ -29,12 +29,11 @@ func _ready() -> void:
 			_stand(one, which != SHEET)
 			match which:
 				BLACK:
-					_gown(one, "haunted_velvet_black", "#0e0c10 r0.7")
+					_gown(one, "mourning_black")
 				GRAY:
-					_gown(one, "#575361 r0.95", "#2c2833 r0.9")
+					_gown(one, "mourning_gray")
 		if which == SHEET:
-			part(folded([Vector2(0.36, 0.05), Vector2(0.31, 0.4), Vector2(0.25, 0.85), Vector2(0.21, 1.1), Vector2(0.225, 1.3), Vector2(0.21, 1.41), Vector2(0.1, 1.49), Vector2(0.075, 1.56), Vector2(0.09, 1.66), Vector2(0.075, 1.74), Vector2(0.02, 1.78)] as Array[Vector2],
-					Vector2(1.0, 0.82), 9, 0.13, cloth("dust_sheet")), Vector3.ZERO, one)
+			MadeModel.add(one, "res://art/models/evening_things/evening_things.glb", "sheeted", Vector3.ZERO, Vector3.ZERO, 1.04)
 		fuse(one)
 		_looks.append(one)
 	_heap = pivot(Vector3.ZERO)
@@ -118,15 +117,5 @@ func _stand(at: Node3D, with_body: bool) -> void:
 	tube([Vector3(0, 0.86, 0.128), Vector3(0, 1.08, 0.093), Vector3(0, 1.3, 0.122), Vector3(0, 1.42, 0.1)] as Array[Vector3], 0.0015, "#4a3a2c r1", at)
 
 
-func _gown(at: Node3D, stuff: String, trimming: String) -> void:
-	part(folded([Vector2(0.4, 0.02), Vector2(0.35, 0.25), Vector2(0.27, 0.6), Vector2(0.2, 0.9), Vector2(0.135, 1.08)] as Array[Vector2], Vector2(1.0, 1.0), 13, 0.09, cloth(stuff)), Vector3(0, 0, -0.02), at)
-	part(HauntedShapes.lathe(PackedVector2Array([Vector2(0.138, 1.05), Vector2(0.132, 1.09), Vector2(0.165, 1.24), Vector2(0.172, 1.33), Vector2(0.158, 1.41), Vector2(0.076, 1.465), Vector2(0.062, 1.54), Vector2(0.055, 1.545)]), Blocks.material(stuff), 26, Vector2(1.0, 0.75)), Vector3.ZERO, at)
-	lathe([Vector2(0.142, 1.045), Vector2(0.146, 1.06), Vector2(0.142, 1.085)] as Array[Vector2], Vector3.ZERO, trimming, at)
-	for side: float in [-1.0, 1.0]: # Sleeves full at the shoulder, empty at the wrist.
-		part(HauntedShapes.sphere(Vector3(0.17, 0.2, 0.17), Blocks.material(stuff), 14), Vector3(side * 0.2, 1.34, 0), at)
-		tube([Vector3(side * 0.22, 1.3, 0), Vector3(side * 0.265, 1.1, 0.02), Vector3(side * 0.255, 0.9, 0.06)] as Array[Vector3], 0.042, stuff, at)
-		tube([Vector3(side * 0.257, 0.92, 0.055), Vector3(side * 0.255, 0.885, 0.062)] as Array[Vector3], 0.047, trimming, at)
-	for i: int in 9:
-		ball(0.007, Vector3(0, 1.1 + 0.042 * i, 0.105 + 0.022 * sin(i * 0.42)), "#1a161c r0.1", at)
-	for y: float in [0.07, 0.13]:
-		part(folded([Vector2(0.402 - y * 0.08, y), Vector2(0.4 - y * 0.12, y + 0.03)] as Array[Vector2], Vector2.ONE, 13, 0.09, cloth(trimming)), Vector3(0, 0, -0.02), at)
+func _gown(at: Node3D, gown: String) -> void:
+	MadeModel.add(at, "res://art/models/evening_gowns/evening_gowns.glb", gown)

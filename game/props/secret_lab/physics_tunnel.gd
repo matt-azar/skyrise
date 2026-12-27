@@ -49,7 +49,7 @@ func _ready() -> void:
 	rounded(Vector3(0.2, 0.1, 0.16), 0.004, Vector3.ZERO, "#9c4a34 r0.9", _models[2])
 	lathe([Vector2(0, -0.022), Vector2(0.05, -0.02), Vector2(0.1, -0.01), Vector2(0.125, 0), Vector2(0.1, 0.008), Vector2(0.05, 0.016), Vector2(0.04, 0.028), Vector2(0.022, 0.036), Vector2(0, 0.038)] as Array[Vector2],
 			Vector3.ZERO, "#b9bcbd r0.2 m0.9", _models[3])
-	var post := cylinder(0.005, 0.24, MIDDLE + Vector3(0, -0.125, -0.02), "#7f8486 r0.4 m0.8")
+	var post := cylinder(0.005, 0.24, MIDDLE + Vector3(0, -0.125, -0.02), "lab_steel")
 	post.name = "Post"
 	_look.shader = preload("res://game/props/secret_lab/physics_smoke.gdshader")
 	_sheet = part(_smoke, MIDDLE)
@@ -60,7 +60,7 @@ func _ready() -> void:
 	LabPhysicsKit.label(self, "SMOKE TUNNEL", 0.035, Vector3(-0.98, 1.72, 0.36))
 	_fan = pivot(Vector3(1.5, 1.32, 0))
 	for i: int in 5:
-		var blade := box(Vector3(0.012, 0.3, 0.085), Vector3.ZERO, "#8d8b80 r0.5", _fan)
+		var blade := box(Vector3(0.012, 0.3, 0.085), Vector3.ZERO, "lab_stone", _fan)
 		blade.basis = Basis(Vector3.RIGHT, TAU * i / 5.0) * Basis(Vector3.UP, 0.6)
 		blade.position = Basis(Vector3.RIGHT, TAU * i / 5.0) * Vector3(0, 0.19, 0)
 	_station = station("Run the wind tunnel", "[W] [S]  Wind      [A] [D]  Tip the model      [Space]  Next model      [Esc]  Step back",

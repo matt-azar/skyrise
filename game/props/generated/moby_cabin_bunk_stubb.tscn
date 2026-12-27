@@ -1,8 +1,8 @@
 [gd_scene format=4]
-; built from c03baa28893760ce8e0fc7a23bd18b93 as f25f08dcad6149b387dcaa935bfadc03
+; built from a951aaef3953dd80478ff9170bc5d4b4 as 583e4596ddacb5b7b106ce6a490c3e9b
 
 [ext_resource type="Material" path="res://art/materials/moby_beam_loose.tres" id="ext_1"]
-[ext_resource type="Material" path="res://art/materials/moby_white.tres" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/moby_board_loose.tres" id="ext_2"]
 [ext_resource type="Script" path="res://game/props/moby/cabin_bunk.gd" id="ext_3"]
 
 [sub_resource type="StandardMaterial3D" id="paint_5511104f81"]

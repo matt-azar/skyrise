@@ -5,7 +5,8 @@ other way up. Two and three are put together by scripts from the suite's own fur
 they follow any change to it.
 """
 from floor_kit import *
-from white_room_shell import GOLD, WHITE, QUILT, LINEN
+from made_things import extent, fair, made, stored
+from white_room_shell import GOLD, WHITE, QUILT, LINEN, TABLE
 
 G = "#8f9295 r0.95"
 A = "white_room/attempts_"
@@ -91,23 +92,9 @@ def chandelier():
 
 def vase():
     """A white vase of flowers that have not quite opened."""
-    parts = [lathe([[0, 0], [0.05, 0], [0.052, 0.012], [0.03, 0.03], [0.07, 0.11], [0.082, 0.17], [0.06, 0.23], [0.04, 0.26], [0.055, 0.29], [0.05, 0.29], [0.034, 0.262], [0, 0.262]], 0, 0, 0, "#f0f1ee r0.2", sides=28),
+    parts = [lathe([[0, 0], [0.05, 0]] + fair([[0.052, 0.012], [0.03, 0.03], [0.07, 0.11], [0.082, 0.17], [0.06, 0.23], [0.04, 0.26], [0.055, 0.29]]) + [[0.05, 0.29], [0.034, 0.262], [0, 0.262]], 0, 0, 0, "#f0f1ee r0.2", sides=40),
              lathe([[0.053, 0], [0.057, 0.004], [0.053, 0.008]], 0, 0.284, 0, GOLD), lathe([[0.083, 0], [0.086, 0.004], [0.083, 0.008]], 0, 0.166, 0, GOLD)]
-    for i in range(13):
-        a = i * 2.399963
-        r = 0.035 + 0.145 * math.sqrt(i / 13)
-        top = 0.66 - 0.2 * (i / 13) ** 1.2 + 0.03 * math.sin(i * 5)
-        x, z = r * math.sin(a), r * math.cos(a)
-        parts.append(tube([[0, 0, 0], [x * 0.35, (top - 0.27) * 0.6, z * 0.35], [x, top - 0.27, z]], 0.003, "#6b8a5a r0.8", 0, 0.27, 0, sides=5))
-        size = 0.058 + 0.016 * math.sin(i * 7)
-        color = ["#f2efe6 r0.8", "#efd9d3 r0.8", "#f2efe6 r0.8", "#dfe3cf r0.8"][i % 4]
-        for k in range(5): # Petals round a middle.
-            p = a + k * 2 * math.pi / 5
-            parts.append(sph(size * 0.72, size * 0.5, size * 0.72, x + math.sin(p) * size * 0.4, top - size * 0.2, z + math.cos(p) * size * 0.4, color, sides=8))
-        parts.append(sph(size * 0.42, size * 0.4, size * 0.42, x, top + size * 0.02, z, "#d9bf74 r0.8", sides=8))
-        if i % 2:
-            parts.append(b(0.035, 0.006, 0.11, x * 0.75, 0.27 + (top - 0.27) * 0.55, z * 0.75, "#6b8a5a r0.8", turn=[25, math.degrees(a), 0], shape="sphere", sides=8))
-    return parts
+    return parts + made("RosesCream", 0, 0.083, 0, scale=1.2, kit="jazz_things")
 
 
 def dinner():
@@ -116,18 +103,11 @@ def dinner():
     z0 = -0.36
     parts = [lathe([[0, 0], [0.075, 0], [0.09, 0.008], [0.138, 0.018], [0.138, 0.021], [0.088, 0.012], [0, 0.006]], 0, 0, z0, china, sides=36),
              lathe([[0.128, 0], [0.133, 0.0015], [0.133, 0.003]], 0, 0.019, z0, GOLD, sides=36),
-             b(0.075, 0.03, 0.055, 0.025, 0.012, z0 + 0.02, "#7a4a34 r0.7", r=0.013), *[sph(0.03, 0.026, 0.042, -0.05 + i * 0.022, 0.011, z0 - 0.025 - (i % 2) * 0.02, "#dcc78c r0.7", sides=8) for i in range(3)],
-             *[sph(0.011, 0.011, 0.011, 0.02 + 0.013 * (i % 4), 0.011, z0 - 0.045 + 0.012 * (i // 4), "#6d8f4a r0.6", sides=6) for i in range(10)],
-             lathe([[0, 0], [0.05, 0], [0.085, 0.012], [0.085, 0.014], [0.048, 0.006], [0, 0.004]], 0.27, 0, z0 + 0.13, china, sides=28), sph(0.075, 0.05, 0.06, 0.27, 0.006, z0 + 0.13, "#c08a4a r0.8", sides=12),
-             b(0.1, 0.012, 0.16, 0.29, 0, z0 - 0.02, LINEN, r=0.004)]
-    for x, kind in ((0.18, "fork"), (-0.18, "knife"), (-0.215, "spoon")):
-        parts.append(b(0.008, 0.003, 0.12, x, 0.001, z0 - 0.04, silver, r=0.0014))
-        if kind == "fork":
-            parts += [b(0.022, 0.003, 0.02, x, 0.001, z0 + 0.03, silver, r=0.0014), *[b(0.0035, 0.003, 0.045, x + e * 0.0092, 0.001, z0 + 0.06, silver) for e in (-1, 0, 1)]]
-        elif kind == "knife":
-            parts.append(b(0.017, 0.003, 0.11, x, 0.001, z0 + 0.075, silver, r=0.0014))
-        else:
-            parts.append(sph(0.034, 0.008, 0.054, x, 0.0, z0 + 0.045, silver, sides=14))
+             *[p for i in range(3) for p in made("beef", 0.02 + 0.004 * i, 0.008 + 0.006 * i, z0 + 0.045 - 0.018 * i, yaw=8 * i, tip=(14, 0), kit=TABLE)],
+             *[p for i in range(3) for p in made("potato", -0.052 + i * 0.02, 0.007, z0 - 0.012 - (i % 2) * 0.034, yaw=70 * i, kit=TABLE)], *made("peas_stuck", 0.03, 0.007, z0 - 0.045, scale=0.8, kit=TABLE),
+             lathe([[0, 0], [0.05, 0], [0.085, 0.012], [0.085, 0.014], [0.048, 0.006], [0, 0.004]], 0.27, 0, z0 + 0.13, china, sides=36),
+             *[p for i in range(2) for p in made("bread", 0.264 + i * 0.01, 0.0, z0 + 0.12 + i * 0.012, scale=1.0, kit=TABLE)],
+             *made("napkin", 0.29, 0, z0 - 0.02, kit=TABLE), *made("fork", 0.18, 0, z0 + 0.01, kit=TABLE), *made("knife", -0.18, 0, z0 + 0.01, kit=TABLE), *made("spoon", -0.215, 0, z0 + 0.01, kit=TABLE)]
     for x in (-0.22, 0.22): # Two candlesticks.
         parts += [lathe([[0, 0], [0.045, 0], [0.045, 0.008], [0.014, 0.02], [0.02, 0.05], [0.011, 0.07], [0.013, 0.16], [0.024, 0.175], [0.02, 0.18], [0, 0.18]], x, 0, 0.26, GOLD, sides=16), cyl(0.02, 0.15, x, 0.175, 0.26, LINEN)]
     return parts
@@ -135,15 +115,12 @@ def dinner():
 
 TIMES = 2.45 # How much too large the second try is.
 SEAT_TOP, BED_TOP = 0.47 * TIMES, 0.6 * TIMES
-BOOKS = ["#5d4a3c r0.7", "#46594c r0.75", "#7a3f38 r0.75", "#3f4c5c r0.75", "#a08a5c r0.75", "#6f6a62 r0.75"]
+BOOKS = ["brown", "green", "red", "blue", "ochre", "gray"]
 
 
 def book(w, h, d, x, y, z, number, turn=0.0):
     """A closed book lying down, its spine toward +Z."""
-    cover, a = BOOKS[number % len(BOOKS)], math.radians(turn)
-    put = lambda ww, hh, dd, px, py, pz, mat, **k: b(ww, hh, dd, x + px * math.cos(a) + pz * math.sin(a), y + py, z - px * math.sin(a) + pz * math.cos(a), mat, turn=[0, turn, 0], **k)
-    return [put(w, 0.018, d, 0, 0, 0, cover), put(w, 0.018, d, 0, h - 0.018, 0, cover), put(w, h, 0.02, 0, 0, d / 2 - 0.01, cover), put(w - 0.05, h - 0.036, d - 0.04, 0, 0.018, 0, PAGE),
-            *[put(0.012, h + 0.003, 0.012, e * w * 0.32, -0.001, d / 2, GOLD) for e in (-1, 1)]]
+    return stored("big_book_" + BOOKS[number % len(BOOKS)], w, h, d, x, y, z, turn, kit=TABLE)
 
 
 def ramp(width, rise, run, z):
@@ -183,23 +160,18 @@ def bed_steps():
 
 def big_glass():
     t = TIMES
-    bowl = [[0.004, 0], [0.034, 0], [0.034, 0.003], [0.006, 0.008], [0.004, 0.09], [0.012, 0.1], [0.033, 0.13], [0.036, 0.16], [0.03, 0.2], [0.028, 0.2], [0.034, 0.16], [0.031, 0.132], [0.01, 0.104], [0, 0.102]]
-    wine = [[0, 0], [0.009, 0.003], [0.028, 0.026], [0.032, 0.045], [0, 0.045]]
-    return [lathe([[p[0] * t, p[1] * t] for p in bowl], 0, 0, 0, "#e6eef0 r0.05 a0.32", sides=36), lathe([[p[0] * t, p[1] * t] for p in wine], 0, 0.105 * t, 0, "#5a1420 r0.1", sides=36)]
+    bowl = [[0.004, 0], [0.034, 0], [0.034, 0.002]] + fair([[0.03, 0.004], [0.008, 0.009], [0.0045, 0.02], [0.004, 0.06], [0.0045, 0.092], [0.012, 0.1], [0.026, 0.115], [0.034, 0.135], [0.036, 0.158], [0.033, 0.18], [0.0302, 0.199]])
+    bowl += [[0.0296, 0.2002], [0.0289, 0.1994]] + fair([[0.0288, 0.199], [0.0315, 0.18], [0.0343, 0.158], [0.0323, 0.1355], [0.0245, 0.117], [0.0105, 0.1035], [0, 0.102]])
+    wine = fair([[0, 0], [0.01, 0.0025], [0.0235, 0.015], [0.0312, 0.033], [0.0322, 0.044]]) + [[0.0318, 0.0446], [0.029, 0.0436], [0, 0.0435]]
+    return [lathe([[p[0] * t, p[1] * t] for p in bowl], 0, 0, 0, "#e6eef0 r0.05 a0.32", sides=56), lathe([[p[0] * t, p[1] * t] for p in wine], 0, 0.1035 * t, 0, "#5a1420 r0.1", sides=56)]
 
 
 def big_pear():
-    t = TIMES * 1.15
-    out = [[0, 0.004], [0.018, 0], [0.034, 0.014], [0.039, 0.034], [0.034, 0.054], [0.022, 0.074], [0.016, 0.09], [0.008, 0.1], [0, 0.098]]
-    return [lathe([[p[0] * t, p[1] * t] for p in out], 0, 0, 0, "#b9b45a r0.5", sides=28), sph(0.05 * t, 0.045 * t, 0.03 * t, 0.012 * t, 0.012 * t, 0.024 * t, "#c98f5a r0.55", sides=16),
-            tube([[0, 0, 0], [0.004 * t, 0.012 * t, 0], [0.012 * t, 0.024 * t, 0]], 0.0022 * t, "#5a4530 r0.8", 0, 0.096 * t, 0)]
+    return made("pear", 0, 0, 0, scale=round(TIMES * 1.2, 3), kit=TABLE)
 
 
 def big_spoon():
-    t = TIMES
-    silver = "#c9ccca r0.22 m1"
-    return [sph(0.04 * t, 0.012 * t, 0.062 * t, 0, 0, 0.08 * t, silver, sides=28), tube([[0, 0.006 * t, 0.052 * t], [0, 0.014 * t, 0.03 * t], [0, 0.009 * t, -0.04 * t], [0, 0.005 * t, -0.1 * t]], 0.0042 * t, silver),
-            sph(0.018 * t, 0.007 * t, 0.034 * t, 0, 0.002 * t, -0.105 * t, silver, sides=16)]
+    return made("spoon", 0, 0, 0, scale=TIMES, kit=TABLE)
 
 
 def wool():

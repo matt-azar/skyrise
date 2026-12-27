@@ -18,20 +18,15 @@ const TITLES: Array[Array] = [
 
 
 func _ready() -> void:
-	var shelf := Node3D.new()
-	add_child(shelf)
+	# The books themselves are data, by stock() in tools/floors/white_room_behind.py.
 	for row: int in 2:
 		for i: int in TITLES.size() * 2:
 			var k := (i * 5 + row * 7) % TITLES.size()
 			var tall := 0.22 + 0.05 * fmod(k * 0.37, 1.0)
 			var at := Vector3((i - TITLES.size() + 0.5) * 0.043, [0.92, 1.38][row] + tall / 2.0, 0.03)
-			box(Vector3(0.038, tall, 0.17), at, TITLES[k][1] + " r0.7", shelf)
-			box(Vector3(0.0385, 0.003, 0.1702), at + Vector3(0, tall * 0.36, 0), WhiteRoomKit.GOLD, shelf)
-			box(Vector3(0.0385, 0.003, 0.1702), at - Vector3(0, tall * 0.36, 0), WhiteRoomKit.GOLD, shelf)
-			var title := words(String(TITLES[k][0]).to_upper(), 0.017, at + Vector3(0, 0, 0.0865), Color("ecdcb4"), "serif_bold")
+			var title := words(String(TITLES[k][0]).to_upper(), 0.017, at + Vector3(0, 0, 0.0885), Color("ecdcb4"), "serif_bold")
 			title.rotation.z = -PI / 2.0
 			title.visibility_range_end = 5.0
-	part(WhiteRoomKit.join(shelf), Vector3.ZERO)
 	for row: int in 2:
 		handle("Take a book", Vector3(1.06, 0.32, 0.24), Vector3(0, [1.06, 1.52][row], 0.04), func(player: Player) -> void:
 			sound("page", Vector3(0, 1.2, 0), -12.0, 0.8)

@@ -2,7 +2,7 @@ extends Prop
 ## Caps the citizens left behind. Thrown up over the square, as they threw them for Caesar.
 
 const MOST := 12
-const COLORS: Array[String] = ["#8c8068 r1", "#6d5a44 r1", "#a39471 r1", "#75323a r1", "#5a6250 r1"]
+const KINDS: Array[String] = ["cap_gray", "cap_brown", "cap_tan", "cap_wine", "cap_green"]
 
 var thrown := 0
 
@@ -23,7 +23,7 @@ func _throw(player: Player) -> void:
 	cap.linear_damp = 0.35
 	cap.angular_damp = 1.2
 	Blocks.add_shape(cap, "Shape", Vector3(0.2, 0.09, 0.2), Vector3(0, 0.045, 0))
-	part(Shapes.lathe(PackedVector2Array([Vector2(0.09, 0.012), Vector2(0.1, 0), Vector2(0.105, 0.015), Vector2(0.09, 0.05), Vector2(0.055, 0.1), Vector2(0, 0.125)]), Blocks.material(COLORS[thrown % COLORS.size()]), 14), Vector3.ZERO, cap)
+	part(RomeTiringShapes.model(KINDS[thrown % KINDS.size()]), Vector3.ZERO, cap)
 	add_child(cap)
 	cap.top_level = true
 	var out := (global_basis * Vector3(0, 0, 1)).rotated(Vector3.UP, randf_range(-0.5, 0.5))

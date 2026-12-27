@@ -732,13 +732,16 @@
     ]},
     "gym_pool_lining": {"merge": true, "boxes": [
       {"size": [0.02, 3.72, 6.92], "at": [8.11, 0.02, -11.39], "material": "gym_tile_cobalt", "solid": false},
-      {"size": [0.02, 3.72, 10.97], "at": [8.11, 0.02, -1.385], "material": "gym_tile_cobalt", "solid": false},
+      {"size": [0.02, 3.72, 9.02], "at": [8.11, 0.02, -2.36], "material": "gym_tile_cobalt", "solid": false},
+      {"size": [0.02, 3.72, 0.45], "at": [8.11, 0.02, 3.875], "material": "gym_tile_cobalt", "solid": false},
       {"size": [0.02, 1.57, 1.06], "at": [8.11, 2.17, -7.4], "material": "gym_tile_cobalt", "solid": false},
+      {"size": [0.02, 1.34, 1.5], "at": [8.11, 2.4, 2.9], "material": "gym_tile_cobalt", "solid": false},
       {"size": [0.55, 3.72, 0.02], "at": [8.39, 0.02, 4.09], "material": "gym_tile_cobalt", "solid": false},
       {"size": [0.65, 3.72, 0.02], "at": [10.06, 0.02, 4.09], "material": "gym_tile_cobalt", "solid": false},
       {"size": [1.07, 1.57, 0.02], "at": [9.2, 2.17, 4.09], "material": "gym_tile_cobalt", "solid": false},
       {"size": [0.012, 0.07, 6.7], "at": [8.125, 1, -11.45], "material": "#f1ece0 r0.35", "solid": false},
-      {"size": [0.012, 0.07, 10.7], "at": [8.125, 1, -1.35], "material": "#f1ece0 r0.35", "solid": false}
+      {"size": [0.012, 0.07, 8.75], "at": [8.125, 1, -2.325], "material": "#f1ece0 r0.35", "solid": false},
+      {"size": [0.012, 0.07, 0.25], "at": [8.125, 1, 3.875], "material": "#f1ece0 r0.35", "solid": false}
     ]},
     "gym_pool_spares": {"merge": true, "boxes": [
       {"size": [1.7, 0.08, 0.02], "at": [0, 1.82, 0.01], "material": "#f1ece0 r0.35", "solid": false},

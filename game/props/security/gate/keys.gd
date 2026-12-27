@@ -52,10 +52,10 @@ static func _key_mesh() -> Mesh:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	tool.set_material(steel)
-	tool.append_from(Shapes.lathe(PackedVector2Array([Vector2(0.009, 0), Vector2(0.016, 0), Vector2(0.016, 0.004), Vector2(0.009, 0.004)]), steel, 12), 0, Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3(0, -0.012, 0)))
-	tool.append_from(Shapes.tube(PackedVector3Array([Vector3(0, -0.026, 0.002), Vector3(0, -0.095, 0.002)]), 0.0036, steel, 6), 0, Transform3D.IDENTITY)
+	tool.append_from(Shapes.loose(Shapes.lathe(PackedVector2Array([Vector2(0.009, 0), Vector2(0.016, 0), Vector2(0.016, 0.004), Vector2(0.009, 0.004)]), steel, 12)), 0, Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3(0, -0.012, 0)))
+	tool.append_from(Shapes.loose(Shapes.tube(PackedVector3Array([Vector3(0, -0.026, 0.002), Vector3(0, -0.095, 0.002)]), 0.0036, steel, 6)), 0, Transform3D.IDENTITY)
 	for y: float in [-0.078, -0.092]:
-		tool.append_from(Shapes.prism(PackedVector2Array([Vector2(0, -0.005), Vector2(0.017, -0.005), Vector2(0.017, 0.004), Vector2(0, 0.004)]), 0.004, steel), 0, Transform3D(Basis.IDENTITY, Vector3(0, y, 0.002)))
+		tool.append_from(Shapes.loose(Shapes.prism(PackedVector2Array([Vector2(0, -0.005), Vector2(0.017, -0.005), Vector2(0.017, 0.004), Vector2(0, 0.004)]), 0.004, steel)), 0, Transform3D(Basis.IDENTITY, Vector3(0, y, 0.002)))
 	return tool.commit()
 
 

@@ -16,13 +16,7 @@ var _switch: Interactable
 func _ready() -> void:
 	remember()
 	_head = pivot(Vector3(0, 2.05, 0))
-	var made := BowlingAssembly.new()
-	made.box(Vector3(0.95, 0.04, 0.05), Vector3.ZERO, LabHangarKit.STEEL)
-	for x: float in [-0.27, 0.27]:
-		made.lathe([Vector2(0.05, 0), Vector2(0.09, 0.03), Vector2(0.17, 0.16), Vector2(0.18, 0.24), Vector2(0.17, 0.24), Vector2(0.15, 0.17), Vector2(0, 0.1)], Vector3(x, 0.06, -0.06), LabHangarKit.SAND, Vector3(98, 0, 0), 22)
-		made.box(Vector3(0.012, 0.12, 0.05), Vector3(x - 0.19, 0.05, 0), LabHangarKit.STEEL)
-		made.box(Vector3(0.012, 0.12, 0.05), Vector3(x + 0.19, 0.05, 0), LabHangarKit.STEEL)
-	part(made.build(), Vector3.ZERO, _head)
+	LabHangarKit.model(_head, "flood_head")
 	for x: float in [-0.27, 0.27]:
 		var glass := cylinder(0.165, 0.01, Vector3(x, 0.033, 0.155), "#d8d2bd r0.2", _head)
 		glass.rotation_degrees.x = 98.0

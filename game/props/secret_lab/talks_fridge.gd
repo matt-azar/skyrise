@@ -18,14 +18,9 @@ var _hum: AudioStreamPlayer3D
 
 func _ready() -> void:
 	remember()
-	var enamel := "#e9e4d3 r0.25"
 	var half := SIZE / 2.0
-	var parts: Array = [
-		[LabTalksKit.box(Vector3(0.05, SIZE.y - 0.1, SIZE.z - 0.06), enamel), Vector3(-half.x + 0.025, 0.1 + (SIZE.y - 0.1) / 2.0, -0.03)], [LabTalksKit.box(Vector3(0.05, SIZE.y - 0.1, SIZE.z - 0.06), enamel), Vector3(half.x - 0.025, 0.1 + (SIZE.y - 0.1) / 2.0, -0.03)],
-		[LabTalksKit.box(Vector3(SIZE.x, SIZE.y - 0.1, 0.05), enamel), Vector3(0, 0.1 + (SIZE.y - 0.1) / 2.0, -half.z + 0.025)], [LabTalksKit.soft(Vector3(SIZE.x, 0.09, SIZE.z - 0.04), 0.03, enamel), Vector3(0, SIZE.y - 0.045, -0.02)],
-		[LabTalksKit.box(Vector3(SIZE.x, 0.44, SIZE.z - 0.06), enamel), Vector3(0, 0.32, -0.03)], [LabTalksKit.box(Vector3(SIZE.x - 0.08, 0.1, SIZE.z - 0.12), LabTalksKit.DARK), Vector3(0, 0.05, -0.03)]]
-	for y: float in [0.56, 0.77, 1.05, 1.3]:
-		parts.append([LabTalksKit.box(Vector3(SIZE.x - 0.1, 0.006, 0.5), "#c9d2d0 r0.3 m0.5"), Vector3(0, y, 0.0)])
+	LabTalksKit.model(self, "fridge")
+	var parts: Array = []
 	# What nobody else may eat.
 	parts.append([LabTalksKit.soft(Vector3(0.18, 0.09, 0.13), 0.012, "#5d7a86 r0.4 m0.3"), Vector3(0.2, 1.1, 0.08)])
 	parts.append([LabTalksKit.soft(Vector3(0.3, 0.07, 0.2), 0.012, "#d5dcd4 r0.4"), Vector3(0.05, 1.345, 0.06)])
@@ -50,9 +45,8 @@ func _ready() -> void:
 		player_takes(player, crust)))
 	_door = pivot(Vector3(-half.x, 0.56, half.z - 0.06))
 	var middle := Vector3(half.x, 0.5, 0.035)
-	part(LabTalksKit.join([[LabTalksKit.soft(Vector3(SIZE.x, 1.03, 0.07), 0.028, enamel), middle], [LabTalksKit.box(Vector3(SIZE.x - 0.05, 0.96, 0.004), "#d6d2c4 r0.4"), middle + Vector3(0, 0, -0.036)],
-		[LabTalksKit.soft(Vector3(0.03, 0.2, 0.04), 0.01, "chrome"), middle + Vector3(half.x - 0.07, 0.1, 0.05)], [LabTalksKit.soft(Vector3(0.16, 0.03, 0.006), 0.003, "chrome"), middle + Vector3(-0.2, 0.4, 0.037)]]), Vector3.ZERO, _door)
-	words("Polar Bureau", 0.018, middle + Vector3(-0.2, 0.4, 0.0412), Color("26241f"), "script", _door)
+	LabTalksKit.model(_door, "fridge_door")
+	words("Polar Bureau", 0.018, middle + Vector3(-0.2, 0.4, 0.0436), Color("26241f"), "script", _door)
 	_pull = handle("", Vector3(SIZE.x, 1.03, 0.09), middle + Vector3(0, 0, 0.01), func(_player: Player) -> void: _swing(not is_open), _door)
 	_hum = loop("loop_lab_talks_fridge", Vector3(0, 0.3, 0), -24.0, 6.0)
 	_hum.autoplay = true

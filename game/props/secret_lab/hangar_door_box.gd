@@ -10,23 +10,19 @@ var buttons: Array[Interactable] = []
 
 var _doors: LabHangarDoors
 var _lamps: Array[MeshInstance3D] = []
-var _caps: Array[MeshInstance3D] = []
+var _caps: Array[Node3D] = []
 var _voice: Voice
 
 
 func _ready() -> void:
 	var face := pivot(Vector3(0, 1.32, 0.075) if hangs else Vector3(0, 1.0, 0.03))
 	face.rotation_degrees.x = 0.0 if hangs else -58.0
-	var made := BowlingAssembly.new()
-	made.rounded(Vector3(0.46, 0.44, 0.12), 0.02, Vector3(0, 0, -0.063), LabHangarKit.SAND)
-	made.box(Vector3(0.44, 0.012, 0.004), Vector3(0, 0.0, 0.0), LabHangarKit.SAND)
-	part(made.build(), Vector3.ZERO, face)
+	LabHangarKit.model(face, "button_box")
 	LabHangarKit.faces(face, [["door_plate", Vector2(0.42, 0.4), Vector3(0, 0, 0.0035)]])
 	for i: int in 3:
 		var x := -0.13 + i * 0.13
-		cylinder(0.034, 0.012, Vector3(x, -0.005, 0.008), LabHangarKit.ALUMINUM, face).rotation.x = PI / 2.0
-		var cap := cylinder(0.026, 0.026, Vector3(x, -0.005, 0.02), ["#4d7a52 r0.4", "#2a2a2a r0.4", LabHangarKit.MAGENTA][i], face)
-		cap.rotation.x = PI / 2.0
+		var cap := pivot(Vector3(x, -0.005, 0.02), face)
+		LabHangarKit.model(cap, "button_cap")[0].material_override = Blocks.material(["#4d7a52 r0.4", "#2a2a2a r0.4", LabHangarKit.MAGENTA][i])
 		_caps.append(cap)
 		buttons.append(handle(["Open the bay doors", "Stop the doors", "Shut the bay doors"][i], Vector3(0.11, 0.12, 0.08), Vector3(x, -0.005, 0.03), _press.bind(i), face))
 		_lamps.append(LabHangarKit.pilot(self, face, Vector2(-0.115 + i * 0.115, 0.108), 0.013))

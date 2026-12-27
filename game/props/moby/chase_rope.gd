@@ -21,7 +21,7 @@ func _init(radius := 0.0095, color := Color("a08850")) -> void:
 		bar.cap_top = false
 		bar.cap_bottom = false
 		var tool := SurfaceTool.new()
-		tool.append_from(bar, 0, Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3.ZERO))
+		tool.append_from(Shapes.loose(bar), 0, Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3.ZERO))
 		_bars[radius] = tool.commit()
 	mesh = _bars[radius]
 	_look.shader = load("res://game/props/moby/chase_rope.gdshader")

@@ -34,7 +34,7 @@ func _ready() -> void:
 
 func _build_rack() -> void:
 	var wood := SurfaceTool.new()
-	var add := func(size: Vector3, at: Vector3) -> void: wood.append_from(Blocks.box_mesh(size, "haunted_wood"), 0, Transform3D(Basis.IDENTITY, at))
+	var add := func(size: Vector3, at: Vector3) -> void: wood.append_from(Shapes.loose(Blocks.box_mesh(size, "haunted_wood")), 0, Transform3D(Basis.IDENTITY, at))
 	add.call(Vector3(1.42, 2.1, 0.02), Vector3(0.71, 1.05, -0.13))
 	for x: float in [0.02, 1.4]:
 		add.call(Vector3(0.04, 2.1, 0.24), Vector3(x, 1.05, -0.01))
@@ -49,7 +49,7 @@ func _build_rack() -> void:
 		for row: int in 10:
 			if column == 3 and row == 6 or (column * 5 + row * 3) % 11 == 0:
 				continue
-			glass.append_from(end, 0, Transform3D(Basis(Vector3.RIGHT, -PI / 2.0), Vector3(0.71 + (column - 3) * 0.2, 0.111 + row * 0.202, 0.075)))
+			glass.append_from(Shapes.loose(end), 0, Transform3D(Basis(Vector3.RIGHT, -PI / 2.0), Vector3(0.71 + (column - 3) * 0.2, 0.111 + row * 0.202, 0.075)))
 	part(glass.commit(), Vector3.ZERO, _door).material_override = Blocks.material("#1a2c1c r0.08")
 
 

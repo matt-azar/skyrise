@@ -61,7 +61,7 @@ func fuse(piece: Node3D) -> void:
 			tools[paint].set_material(paint)
 		var plain := ArrayMesh.new()
 		plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-		tools[paint].append_from(plain, 0, home * node.global_transform)
+		tools[paint].append_from(Shapes.loose(plain), 0, home * node.global_transform)
 		node.free()
 	var whole := ArrayMesh.new()
 	for paint: Material in tools:

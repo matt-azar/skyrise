@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from 2797a4710de73795dd4f29f43fe5233d as 229118da2329c3fb273dafcce3abe8fc
+
+[ext_resource type="PackedScene" path="res://art/models/lab_signals/frame_door.glb" id="ext_1"]
+
+[node name="LabSignalsFrameDoor" type="StaticBody3D" unique_id=1318930323]
+
+[node name="FrameDoor0" parent="." unique_id=1456777905 instance=ExtResource("ext_1")]
