@@ -553,10 +553,16 @@
       {"size": [0.04, 0.95, 0.3], "at": [-1, 0, 0], "material": "walnut"},
       {"size": [0.04, 0.95, 0.3], "at": [1, 0, 0], "material": "walnut"}
     ]},
-    "casino_show_ledge": {"boxes": [
-      {"size": [0.95, 0.03, 0.3], "at": [0, 0.92, 0], "material": "walnut"},
-      {"size": [0.03, 0.14, 0.24], "at": [-0.4, 0.78, -0.03], "material": "pent_brass", "solid": false},
-      {"size": [0.03, 0.14, 0.24], "at": [0.4, 0.78, -0.03], "material": "pent_brass", "solid": false}
+    "casino_show_ledge": {"merge": true, "boxes": [
+      {"size": [0.95, 0.03, 0.3], "at": [0, 0.92, 0], "material": "walnut", "radius": 0.012},
+      {"size": [0.93, 0.05, 0.02], "at": [0, 0.87, -0.14], "material": "walnut", "radius": 0.006, "solid": false},
+      {"size": [0.9, 0.962, 0.24], "at": [0, 0, 0], "material": "pent_brass", "radius": 0.007, "solid": false, "shape": "tube", "points": [[-0.45, 0.962, 0.12], [0.45, 0.962, 0.12]], "sides": 8},
+      {"size": [0.9, 0.962, 0.24], "at": [0, 0, 0], "material": "pent_brass", "radius": 0.006, "solid": false, "shape": "tube", "points": [[-0.45, 0.95, 0.12], [-0.45, 0.962, 0.12]], "sides": 8},
+      {"size": [0.9, 0.962, 0.24], "at": [0, 0, 0], "material": "pent_brass", "radius": 0.006, "solid": false, "shape": "tube", "points": [[0.45, 0.95, 0.12], [0.45, 0.962, 0.12]], "sides": 8},
+      {"size": [0.8, 0.915, 0.28], "at": [0, 0, 0], "material": "pent_brass", "radius": 0.011, "solid": false, "shape": "tube", "points": [[-0.4, 0.76, -0.14], [-0.4, 0.8, -0.08], [-0.4, 0.87, -0.06], [-0.4, 0.91, 0.02], [-0.4, 0.915, 0.1]], "sides": 8},
+      {"size": [0.8, 0.915, 0.28], "at": [0, 0, 0], "material": "pent_brass", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0.4, 0.76, -0.14], [0.4, 0.8, -0.08], [0.4, 0.87, -0.06], [0.4, 0.91, 0.02], [0.4, 0.915, 0.1]], "sides": 8},
+      {"size": [0.8, 0.91, 0.28], "at": [0, 0, 0], "material": "pent_brass", "radius": 0.011, "solid": false, "shape": "tube", "points": [[-0.4, 0.74, -0.14], [-0.4, 0.91, -0.14]], "sides": 8},
+      {"size": [0.8, 0.91, 0.28], "at": [0, 0, 0], "material": "pent_brass", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0.4, 0.74, -0.14], [0.4, 0.91, -0.14]], "sides": 8}
     ]},
     "casino_show_side": {"merge": true, "boxes": [
       {"size": [0.6, 0.04, 0.5], "at": [0, 0.715, 0], "material": "walnut", "radius": 0.015},

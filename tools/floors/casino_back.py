@@ -86,15 +86,27 @@ def pendant():
 
 # --- The count room
 
+def sack(x, y, z, mat, size=1.0, lean=0.0):
+    """A coin bag: slumped, tied at the neck, with the mouth gathered above the string."""
+    profile = [[0.095, 0], [0.13, 0.03], [0.128, 0.085], [0.09, 0.15], [0.042, 0.19], [0.03, 0.205], [0.032, 0.22], [0.068, 0.262], [0.05, 0.268], [0.02, 0.24], [0.001, 0.238]]
+    turn = [0, lean * 57, 0]
+    return [lathe([[r * size, h * size] for r, h in profile], x, y, z, mat, sides=11, turn=turn),
+            cyl(0.078 * size, 0.014 * size, x, y + 0.202 * size, z, "#d8c48a r0.8"),
+            tube([[0, 0.21, 0.036], [0.022, 0.17, 0.07], [0.028, 0.12, 0.115]], 0.0045, "#d8c48a r0.8", x, y, z, sides=4)]
+
+
 def long_bench():
     p = [s(4.0, 0.06, 0.65, 0, 0.86, 0, WALNUT), b(4.0, 0.02, 0.67, 0, 0.845, 0, BRASS), s(3.9, 0.04, 0.55, 0, 0.28, 0, WALNUT)]
     for x in (-1.95, -0.65, 0.65, 1.95):
         p += [s(0.06, 0.86, 0.06, x, 0, 0.27, WALNUT), s(0.06, 0.86, 0.06, x, 0, -0.27, WALNUT)]
     for i, x in enumerate((-1.6, -1.2, -0.85, -0.3, 0.1, 0.95, 1.3, 1.62)): # Bags and boxes underneath
         if i % 3 == 2:
-            p.append(b(0.3, 0.2, 0.4, x, 0.32, 0, ["#3c5f55 r0.6", "#7c5a34 r0.7"][i % 2]))
+            paint = ["#3c5f55 r0.6", "#7c5a34 r0.7"][i % 2] # A strongbox: a lid, straps, a clasp and end handles
+            p += [b(0.3, 0.15, 0.4, x, 0.32, 0, paint, r=0.012), b(0.315, 0.055, 0.415, x, 0.467, 0, paint, r=0.018)]
+            p += [b(0.028, 0.012, 0.425, x + dx, 0.515, 0, STEEL) for dx in (-0.09, 0.09)] + [b(0.05, 0.05, 0.012, x, 0.44, 0.208, BRASS, r=0.004)]
+            p += [tube([[dx, 0.43, -0.06], [dx * 1.18, 0.415, 0], [dx, 0.43, 0.06]], 0.008, STEEL, x, 0, 0) for dx in (-0.155, 0.155)]
         else:
-            p.append(lathe([[0.12, 0], [0.16, 0.05], [0.15, 0.15], [0.05, 0.23], [0.07, 0.27], [0.001, 0.26]], x, 0.32, 0.02, ["#6b4a2e r0.75", "#82613c r0.75"][i % 2], sides=10))
+            p += sack(x, 0.32, 0.02, ["#b7a178 r0.95", "#9c8560 r0.95"][i % 2], 1.05, i * 1.3)
     return prop(p)
 
 
@@ -169,7 +181,7 @@ def hoard():
                     z += 0.5
                 elif kind == "bags":
                     for i in range(2):
-                        p.append(lathe([[0.1, 0], [0.135, 0.05], [0.12, 0.15], [0.04, 0.21], [0.06, 0.25], [0.001, 0.24]], x + dice.uniform(-0.03, 0.03), y, z + 0.05 + i * 0.28, dice.choice(("#6b4a2e r0.75", "#82613c r0.75", "#5f3a28 r0.75")), sides=9))
+                        p += sack(x + dice.uniform(-0.03, 0.03), y, z + 0.05 + i * 0.28, dice.choice(("#b7a178 r0.95", "#9c8560 r0.95", "#c4b08a r0.95")), 1.0, dice.uniform(-1.6, 1.6))
                     z += 0.62
                 elif kind == "rolls":
                     for i in range(8):

@@ -378,7 +378,10 @@ def place():
              P("show_stool_dinah", "casino_show_stool", 5.3, -13.7, 180), P("show_makeup_dinah", "casino_show_makeup", 5.2, -14.4, 0, 0.752), P("show_form_dinah", "casino_show_form", 7.2, -13.9, -40, dinah=True),
              P("show_chaise", "casino_show_chaise", 7.35, -11.3, -90), P("show_screen", "casino_show_screen", 3.4, -13.2, 30), P("show_wig_shelf", "casino_show_ledge", 3.3, -14.6),
              doc("telegram_1", 4.75, -14.32, 0.752, 12, "telegram_marlowe"), doc("dinah", 7.3, -11.75, 0.485, -70, "dinah")]
-    PROPS["casino_show_ledge"] = prop([s(0.95, 0.03, 0.3, 0, 0.92, 0, WALNUT), b(0.03, 0.14, 0.24, -0.4, 0.78, -0.03, BRASS), b(0.03, 0.14, 0.24, 0.4, 0.78, -0.03, BRASS)])
+    PROPS["casino_show_ledge"] = prop([s(0.95, 0.03, 0.3, 0, 0.92, 0, WALNUT, r=0.012), b(0.93, 0.05, 0.02, 0, 0.87, -0.14, WALNUT, r=0.006),
+        tube([[-0.45, 0.962, 0.12], [0.45, 0.962, 0.12]], 0.007, BRASS), *[tube([[x, 0.95, 0.12], [x, 0.962, 0.12]], 0.006, BRASS) for x in (-0.45, 0.45)],
+        *[tube([[x, 0.76, -0.14], [x, 0.8, -0.08], [x, 0.87, -0.06], [x, 0.91, 0.02], [x, 0.915, 0.1]], 0.011, BRASS) for x in (-0.4, 0.4)],
+        *[tube([[x, 0.74, -0.14], [x, 0.91, -0.14]], 0.011, BRASS) for x in (-0.4, 0.4)]], merge=True)
     # The balcony and the booth
     up = [P("show_booth_desk", "casino_show_desk", SX, 5.15), P("show_spot_1", "casino_show_spot", -17.5, 4.9, which=0), P("show_spot_2", "casino_show_spot", -11.7, 4.9, which=1),
           P("show_dimmer", "casino_show_dimmer", -19.7, 7.2, 90), P("show_tape", "casino_show_tape", -19.6, 9.2, 90), doc("cues_booth", -13.75, 5.1, 0.76, 0, "cue_sheet"), doc("booth_note", -13.5, 5.3, 0.76, 15, "booth_note"), P("show_side_table", "casino_show_side", -13.62, 5.15)]
