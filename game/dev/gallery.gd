@@ -33,7 +33,8 @@ func _ready() -> void:
 	camera.make_current()
 	var kinds := {}
 	for prop: Dictionary in Building.read_json("res://data/floors/%s.json" % Building.stop_at(game.floors.level).floor).props:
-		kinds[String(prop.id).to_pascal_case()] = prop.kind
+		# Of a repeated prop, the first copy is enough.
+		kinds[String(prop.id).to_pascal_case() + ("_1_1" if prop.has("repeat") else "")] = prop.kind
 	var props := game.floors.floor_root.find_child("Props", true, false)
 	for part: Node in props.get_parent().get_children():
 		if part != props and part is Node3D:
