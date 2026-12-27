@@ -6751,18 +6751,13 @@
       {"size": [0.46, 0.02, 0.3], "at": [0, 0.033, 0], "material": "hotel_gold"}
     ]},
     "hotel_library_club": {"merge": true, "seats": [{"at": [0, 0.46, 0.05], "size": [0.7, 1.0, 0.75]}], "boxes": [
-      {"size": [0.86, 0.1, 0.8], "at": [0, 0.06, 0], "material": "hotel_walnut", "radius": 0.02},
-      {"size": [0.88, 0.02, 0.82], "at": [0, 0.1, 0], "material": "hotel_gold", "radius": 0.008, "solid": false},
-      {"size": [0.84, 0.24, 0.78], "at": [0, 0.12, 0], "material": "leather", "radius": 0.05},
-      {"size": [0.58, 0.14, 0.62], "at": [0, 0.32, 0.06], "material": "leather", "radius": 0.055, "solid": false},
-      {"size": [0.17, 0.4, 0.76], "at": [-0.335, 0.2, 0.01], "material": "leather", "radius": 0.075},
-      {"size": [0.17, 0.4, 0.76], "at": [0.335, 0.2, 0.01], "material": "leather", "radius": 0.075},
-      {"size": [0.84, 0.66, 0.2], "at": [0, 0.22, -0.33], "material": "leather", "radius": 0.09, "turn": [-7, 0, 0]},
-      {"size": [0.56, 0.44, 0.12], "at": [0, 0.44, -0.21], "material": "leather", "radius": 0.055, "turn": [-9, 0, 0], "solid": false},
-      {"size": [0.05, 0.06, 0.05], "at": [-0.36, 0, -0.32], "material": "hotel_gold", "solid": false},
-      {"size": [0.05, 0.06, 0.05], "at": [-0.36, 0, 0.32], "material": "hotel_gold", "solid": false},
-      {"size": [0.05, 0.06, 0.05], "at": [0.36, 0, -0.32], "material": "hotel_gold", "solid": false},
-      {"size": [0.05, 0.06, 0.05], "at": [0.36, 0, 0.32], "material": "hotel_gold", "solid": false}
+      {"size": [0.86, 0.44, 0.8], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.17, 0.26, 0.78], "at": [-0.34500000000000003, 0.44, 0], "material": "none"},
+      {"size": [0.17, 0.26, 0.78], "at": [0.34500000000000003, 0.44, 0], "material": "none"},
+      {"size": [0.8400000000000001, 0.48, 0.2], "at": [0, 0.44, -0.31], "material": "none"},
+      {"size": [0.9008, 0.935, 0.9008], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/fitted_things/fitted_things.glb", "only": "chester_chair"},
+      {"size": [0.87266, 0.809185, 0.87266], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/fitted_things/fitted_things.glb", "only": "chester_chair__2"},
+      {"size": [0.89613, 0.698053, 0.89613], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/fitted_things/fitted_things.glb", "only": "chester_chair__3"}
     ]},
     "hotel_library_chair": {"models": [{"scene": "res://art/models/ArmChair_01/ArmChair_01.gltf", "at": [0, 0, 0]}], "seats": [{"at": [0, 0.47, 0.0], "size": [0.55, 1.05, 0.6]}], "boxes": [
       {"size": [0.5, 0.46, 0.5], "at": [0, 0, 0], "material": "none"},
@@ -7238,20 +7233,13 @@
       {"size": [0.4, 0.03, 0.4], "at": [0, 3.0715, 0], "material": "hotel_gold", "solid": false}
     ]},
     "hotel_library_sofa": {"merge": true, "seats": [{"at": [-0.425, 0.46, 0.05], "size": [0.8, 1.0, 0.75]}, {"at": [0.425, 0.46, 0.05], "size": [0.8, 1.0, 0.75]}], "boxes": [
-      {"size": [2.05, 0.1, 0.8], "at": [0, 0.06, 0], "material": "hotel_walnut", "radius": 0.02},
-      {"size": [2.07, 0.02, 0.82], "at": [0, 0.1, 0], "material": "hotel_gold", "radius": 0.008, "solid": false},
-      {"size": [2.03, 0.24, 0.78], "at": [0, 0.12, 0], "material": "leather", "radius": 0.05},
-      {"size": [0.84, 0.14, 0.62], "at": [-0.425, 0.32, 0.06], "material": "leather", "radius": 0.055, "solid": false},
-      {"size": [0.84, 0.14, 0.62], "at": [0.425, 0.32, 0.06], "material": "leather", "radius": 0.055, "solid": false},
-      {"size": [0.17, 0.4, 0.76], "at": [-0.935, 0.2, 0.01], "material": "leather", "radius": 0.075},
-      {"size": [0.17, 0.4, 0.76], "at": [0.935, 0.2, 0.01], "material": "leather", "radius": 0.075},
-      {"size": [2.03, 0.62, 0.2], "at": [0, 0.22, -0.33], "material": "leather", "radius": 0.09, "turn": [-7, 0, 0]},
-      {"size": [0.82, 0.4, 0.12], "at": [-0.425, 0.44, -0.21], "material": "leather", "radius": 0.055, "turn": [-9, 0, 0], "solid": false},
-      {"size": [0.82, 0.4, 0.12], "at": [0.425, 0.44, -0.21], "material": "leather", "radius": 0.055, "turn": [-9, 0, 0], "solid": false},
-      {"size": [0.05, 0.06, 0.05], "at": [-0.95, 0, -0.32], "material": "hotel_gold", "solid": false},
-      {"size": [0.05, 0.06, 0.05], "at": [-0.95, 0, 0.32], "material": "hotel_gold", "solid": false},
-      {"size": [0.05, 0.06, 0.05], "at": [0.95, 0, -0.32], "material": "hotel_gold", "solid": false},
-      {"size": [0.05, 0.06, 0.05], "at": [0.95, 0, 0.32], "material": "hotel_gold", "solid": false}
+      {"size": [2.03, 0.44, 0.8], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.17, 0.26, 0.78], "at": [-0.9299999999999999, 0.44, 0], "material": "none"},
+      {"size": [0.17, 0.26, 0.78], "at": [0.9299999999999999, 0.44, 0], "material": "none"},
+      {"size": [2.01, 0.48, 0.2], "at": [0, 0.44, -0.31], "material": "none"},
+      {"size": [2.0708, 0.935, 2.0708], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/fitted_things/fitted_things.glb", "only": "chester_sofa"},
+      {"size": [2.04266, 0.809217, 2.04266], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/fitted_things/fitted_things.glb", "only": "chester_sofa__2"},
+      {"size": [2.06613, 0.698053, 2.06613], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/fitted_things/fitted_things.glb", "only": "chester_sofa__3"}
     ]},
     "hotel_library_notice_frame": {"boxes": [
       {"size": [0.26, 0.34, 0.02], "at": [0, -0.17, 0.01], "material": "hotel_gold", "radius": 0.005, "solid": false}

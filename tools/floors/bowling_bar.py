@@ -196,14 +196,30 @@ props["bowling_beer_taps"] = prop([
 
 
 # Small things for the bar top and behind it.
-props["bowling_bar_ice_well"] = prop([
-    s(.5, .72, .02, 0, .07, .13, STEEL, .004), s(.5, .72, .02, 0, .07, -.13, STEEL, .004), s(.02, .72, .26, -.24, .07, 0, STEEL, .004), s(.02, .72, .26, .24, .07, 0, STEEL, .004),
-    b(.48, .02, .26, 0, .6, 0, "#8f9497 r0.3 m1"), b(.52, .02, .03, 0, .79, .135, STEEL, .006), b(.52, .02, .03, 0, .79, -.135, STEEL, .006), b(.03, .02, .28, -.245, .79, 0, STEEL, .006), b(.03, .02, .28, .245, .79, 0, STEEL, .006)],
-    script=SCRIPTS + "bar_ice_well")
-props["bowling_bar_sink"] = prop([
-    s(.5, .72, .02, 0, .07, .13, STEEL, .004), s(.5, .72, .02, 0, .07, -.13, STEEL, .004), s(.02, .72, .26, -.24, .07, 0, STEEL, .004), s(.02, .72, .26, .24, .07, 0, STEEL, .004),
-    b(.48, .02, .26, 0, .58, 0, "#8f9497 r0.25 m1"), cyl(.05, .006, 0, .6, 0, "#3a3c3e r0.4 m1"), b(.52, .02, .03, 0, .79, .135, STEEL, .006), b(.52, .02, .05, 0, .79, -.125, STEEL, .006), b(.03, .02, .28, -.245, .79, 0, STEEL, .006), b(.03, .02, .28, .245, .79, 0, STEEL, .006)],
-    script=SCRIPTS + "bar_sink")
+def under_counter():
+    """A steel unit's frame: round legs on feet, braces, and the pipe from its bowl."""
+    out = []
+    for x in (-.24, .24):
+        for z in (-.125, .125):
+            out += [cyl(.028, .57, x, .022, z, STEEL), cyl(.042, .022, x, 0, z, "#3a3c3e r0.4 m1")]
+        out.append(tube([[x, .18, -.125], [x, .18, .125]], .009, STEEL))
+    out += [tube([[-.24, .18, z], [.24, .18, z]], .009, STEEL) for z in (-.125, .125)]
+    out += [s(.49, .012, .27, 0, .2, 0, STEEL, .004)]
+    out += [tube([[0, .6, 0], [0, .5, 0], [0, .47, -.03], [0, .46, -.07], [0, .48, -.11], [0, .48, -.16]], .02, "#8f9497 r0.3 m1"), cyl(.055, .025, 0, .575, 0, "#8f9497 r0.3 m1")]
+    # A rolled rim all round, and the rivets of the bowl's skirt.
+    out.append(tube([[-.26, .8, -.145], [.26, .8, -.145], [.26, .8, .145], [-.26, .8, .145], [-.26, .8, -.145]], .014, STEEL))
+    out += [sph(.012, .012, .006, x * .07, .77, z, "#8f9497 r0.3 m1", sides=8) for x in range(-3, 4) for z in (-.142, .142)]
+    return out
+
+
+def bowl(floor, mat):
+    """The four sides and the floor of the bowl."""
+    deep = .79 - floor
+    return [s(.5, deep, .016, 0, floor, .132, STEEL, .006), s(.5, deep, .016, 0, floor, -.132, STEEL, .006), s(.016, deep, .264, -.242, floor, 0, STEEL, .006), s(.016, deep, .264, .242, floor, 0, STEEL, .006), b(.48, .02, .26, 0, floor, 0, mat)]
+
+
+props["bowling_bar_ice_well"] = prop([*under_counter(), *bowl(.6, "#8f9497 r0.3 m1"), hit(.52, .6, .29, 0, 0, 0)], script=SCRIPTS + "bar_ice_well")
+props["bowling_bar_sink"] = prop([*under_counter(), *bowl(.58, "#8f9497 r0.25 m1"), cyl(.05, .006, 0, .6, 0, "#3a3c3e r0.4 m1"), b(.52, .02, .05, 0, .79, -.125, STEEL, .006), hit(.52, .6, .29, 0, 0, 0)], script=SCRIPTS + "bar_sink")
 props["bowling_bar_fridge"] = prop([
     s(.58, .02, .44, 0, .1, 0, "#d9dcd8 r0.4"), s(.58, .02, .44, 0, .83, 0, "#d9dcd8 r0.4"), s(.02, .74, .44, -.28, .1, 0, "#d9dcd8 r0.4"), s(.02, .74, .44, .28, .1, 0, "#d9dcd8 r0.4"), s(.58, .74, .02, 0, .1, -.21, "#d9dcd8 r0.4"),
     b(.54, .006, .38, 0, .46, 0, "chrome"), b(.4, .02, .02, 0, .805, .1, "#eaf6ff g1.2"), b(.56, .1, .4, 0, 0, -.02, CHAR)], script=SCRIPTS + "bar_fridge")

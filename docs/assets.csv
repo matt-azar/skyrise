@@ -7065,3 +7065,4 @@ art/models/lab_files/,"The secret lab's crate store, briefing room and colonel's
 art/models/lab_front/,"The secret lab's front office, airlock and passages: counter, desks, cabinets, lockers and fittings, made by tools/secret_lab/office_front.py",Made for Skyrise,Skyrise,Own work
 art/models/lab_life/,"Benches, equipment and glassware of the secret lab's life sciences rooms, made by tools/secret_lab/life_models.py",Made for Skyrise,Skyrise,Own work
 art/models/lab_talks/,"Furniture, kitchen equipment and pies of the secret lab's canteen and interview rooms, made by tools/secret_lab/talks_models.py",Made for Skyrise,Skyrise,Own work
+art/models/fitted_things/,"A buttoned leather chair and sofa, a joiner's bench with its tools, a drinking fountain, a desk lamp and a stool, made by tools/assets/fitted_things.py",Made for Skyrise,Skyrise,Own work
