@@ -6733,3 +6733,4 @@ art/pictures/radio_lobby/del.webp,"The drama of the heavens, poster of the WPA F
 art/textures/museum_portrait/rubens_peale.webp,"Rubens Peale with a Geranium, by Rembrandt Peale, 1801 (accession 1985.59.1)",https://api.nga.gov/iiif/4edf65ab-136c-4c73-a6c1-57630a3e8fcb/full/!1700,1700/0/default.jpg,"National Gallery of Art, Washington",CC0
 art/textures/rome_easel/tree.webp,"The Oak Tree, by Théodore Rousseau, cut and faded at the edges by tools/rome/easel.py",https://clevelandart.org/art/1916.1052,Cleveland Museum of Art,CC0
 art/models/rome_things/,"Awnings, hides, tunics and washing, sandals, saddles, potted plants, caps, and the players' hats, beards, lute, throne and lion, made by tools/rome/things.py",Made for Skyrise,Skyrise,Own work
+art/models/rome_easel/,"The canvas on the easel, made by tools/rome/easel.py",Made for Skyrise,Skyrise,Own work
