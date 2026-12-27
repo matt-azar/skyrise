@@ -130,3 +130,8 @@ def bent(points, steps=4):
             t = k / steps
             path.append([round(.5 * (2 * q + (r - p) * t + (2 * p - 5 * q + 4 * r - u) * t * t + (3 * q - p - 3 * r + u) * t ** 3), 5) for p, q, r, u in zip(before, a, c, after)])
     return path + [list(points[-1])]
+
+
+def fair(outline, steps=4):
+    """An outline for `lathe` with its curves eased, where a round thing is seen from close by."""
+    return [[max(0, p[0]), p[1]] for p in bent([[r, y, 0] for r, y in outline], steps)]

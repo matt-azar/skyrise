@@ -2,6 +2,7 @@ extends Prop
 ## The newsroom coffee maker. The pot is always fresh.
 
 const SIPS := 4
+const STUDIO := "res://art/models/studio_things/studio_things.glb"
 
 var _pot: Node3D
 var _busy := false
@@ -45,12 +46,8 @@ func _pour(player: Player) -> void:
 func _mug() -> Held:
 	var mug := Held.new(&"coffee_mug", "Coffee", Vector3(0.1, 0.1, 0.09))
 	mug.pose = Transform3D(Basis(Vector3.UP, 0.4), Vector3(0.2, -0.27, -0.45))
-	lathe([Vector2(0.0, 0.0), Vector2(0.036, 0.0), Vector2(0.041, 0.006), Vector2(0.041, 0.092), Vector2(0.036, 0.092), Vector2(0.036, 0.008), Vector2(0.0, 0.008)], Vector3.ZERO, "#e2d8c2 r0.3", mug)
-	for band: Array in [[0.034, "#c9652a r0.4"], [0.045, "#c79a3a r0.4"], [0.056, "#2f6f73 r0.4"]]:
-		cylinder(0.0415, 0.008, Vector3(0, band[0], 0), band[1], mug)
-	tube([Vector3(0.039, 0.075, 0), Vector3(0.068, 0.07, 0), Vector3(0.068, 0.03, 0), Vector3(0.039, 0.022, 0)], 0.005, "#e2d8c2 r0.3", mug)
-	var coffee := cylinder(0.0355, 0.004, Vector3(0, 0.08, 0), "#2a1509 r0.15", mug)
-	coffee.name = "Coffee"
+	MadeModel.add(mug, STUDIO, "mug_cream")
+	MadeModel.add(mug, STUDIO, "coffee", Vector3(0, 0.08, 0)).name = "Coffee"
 	mug.on_use = func(player: Player) -> void:
 		if int(mug.data.sips) <= 0:
 			return

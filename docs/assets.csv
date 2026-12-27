@@ -6725,3 +6725,6 @@ art/models/dig_brush/,"Soft brush for dusting finds, made by tools/assets/store_
 art/models/store_things/,"Cartons, file boxes, books, tool boxes, wooden chairs and benches, a barrow, an ash cart and spare parts, made by tools/assets/store_things.py",Made for Skyrise,Skyrise,Own work
 art/models/seat_things/,"Office chairs, steel and folding chairs, padded benches, armchairs and a couch of the 1950s, made by tools/assets/seat_things.py",Made for Skyrise,Skyrise,Own work
 art/models/broken_stone/,"Broken blocks of rock, concrete and marble, made by tools/assets/broken_stone.py",Made for Skyrise,Skyrise,Own work
+art/models/stepping_stone/,"A worn stepping stone, made by tools/assets/stepping_stone.py",Made for Skyrise,Skyrise,Own work
+art/models/studio_things/,"Mugs, pencils, headphones, a hair dryer, cushions, snacks and a foam boulder of the television studio, made by tools/assets/studio_things.py",Made for Skyrise,Skyrise,Own work
+art/models/white_room_table/,"Food, silver, bedding, giant books and door furniture of the white room, made by tools/assets/white_room_table.py",Made for Skyrise,Skyrise,Own work

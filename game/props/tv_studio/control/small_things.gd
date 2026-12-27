@@ -4,6 +4,8 @@ extends Prop
 
 @export var thing := "mug"
 
+const STUDIO := "res://art/models/studio_things/studio_things.glb"
+
 ## What the tapes in the stack are called.
 const TAPES: Array[String] = ["TUES. SHOW", "WED. SHOW", "THURS. SHOW", "HARBOR FILM", "PROMOS  2/2"]
 
@@ -40,22 +42,8 @@ func _ready() -> void:
 
 
 static func make_mug(parent: Node3D) -> void:
-	var paint := Blocks.material("#c9652a r0.3")
-	var cup := MeshInstance3D.new()
-	cup.mesh = Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.036, 0), Vector2(0.04, 0.006), Vector2(0.041, 0.092),
-			Vector2(0.037, 0.092), Vector2(0.036, 0.01), Vector2(0, 0.01)]), paint)
-	parent.add_child(cup)
-	var band := MeshInstance3D.new()
-	band.mesh = Shapes.lathe(PackedVector2Array([Vector2(0.0415, 0.05), Vector2(0.0417, 0.066)]), Blocks.material("#e2d8c2 r0.3"))
-	parent.add_child(band)
-	var ear := MeshInstance3D.new()
-	ear.mesh = Shapes.tube(PackedVector3Array([Vector3(0.039, 0.075, 0), Vector3(0.062, 0.072, 0), Vector3(0.068, 0.05, 0), Vector3(0.06, 0.028, 0), Vector3(0.039, 0.022, 0)]), 0.0055, paint)
-	parent.add_child(ear)
-	var coffee := MeshInstance3D.new()
-	coffee.name = "Coffee"
-	coffee.mesh = Blocks.cylinder_mesh(Vector3(0.072, 0.002, 0.072), "#2a1509 r0.1")
-	coffee.position.y = 0.078
-	parent.add_child(coffee)
+	MadeModel.add(parent, STUDIO, "mug_orange").name = "Mug"
+	MadeModel.add(parent, STUDIO, "coffee", Vector3(0, 0.078, 0)).name = "Coffee"
 	Blocks.light_from_probes(parent)
 
 
@@ -75,9 +63,8 @@ func _take_mug(player: Player) -> void:
 		(mug.get_node(^"Coffee") as Node3D).position.y -= 0.022
 		(mug.get_node(^"Coffee") as Node3D).visible = mug.data.left > 0
 	Hands.of(player).take(mug)
-	for child: Node in get_children():
-		if child is MeshInstance3D:
-			(child as MeshInstance3D).hide()
+	for part_name: String in ["Mug", "Coffee"]:
+		(get_node(part_name) as Node3D).hide()
 	_handle.enabled = false
 
 

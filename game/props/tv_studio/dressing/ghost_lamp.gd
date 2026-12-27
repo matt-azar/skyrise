@@ -10,7 +10,10 @@ var _handle: Interactable
 
 func _ready() -> void:
 	remember()
-	lathe([Vector2(0, 0), Vector2(0.06, 0), Vector2(0.062, 0.012), Vector2(0.03, 0.03), Vector2(0.045, 0.08), Vector2(0.05, 0.12), Vector2(0.03, 0.18), Vector2(0.01, 0.2), Vector2(0.008, 0.26)], Vector3.ZERO, "#2f6f73 r0.2", self)
+	var body := PackedVector2Array()
+	for point: Vector3 in Shapes.bent(PackedVector3Array([Vector3(0, 0, 0), Vector3(0.058, 0, 0), Vector3(0.062, 0.004, 0), Vector3(0.06, 0.013, 0), Vector3(0.034, 0.026, 0), Vector3(0.034, 0.042, 0), Vector3(0.046, 0.08, 0), Vector3(0.05, 0.118, 0), Vector3(0.036, 0.168, 0), Vector3(0.014, 0.192, 0), Vector3(0.009, 0.21, 0), Vector3(0.008, 0.26, 0)])):
+		body.append(Vector2(maxf(point.x, 0.0), point.y))
+	part(Shapes.lathe(body, Blocks.material("#2f6f73 r0.2"), 40), Vector3.ZERO)
 	_shade.albedo_color = Color("#e2d0a8")
 	_shade.roughness = 0.9
 	_shade.cull_mode = BaseMaterial3D.CULL_DISABLED

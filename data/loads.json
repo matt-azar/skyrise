@@ -2259,6 +2259,10 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "tv_studio": [
+    "res://art/models/studio_things/studio_things.glb",
+    "res://art/models/white_room_table/white_room_table.glb",
+    "res://art/models/food_grapes/food_grapes.gltf",
+    "res://art/models/costume_oxford/costume_oxford.gltf",
     "res://art/models/Rockingchair_01/Rockingchair_01.gltf",
     "res://art/models/Rockingchair_01/textures/Rockingchair_01_diff_1k.jpg",
     "res://art/models/Rockingchair_01/textures/Rockingchair_01_arm_1k.jpg",
