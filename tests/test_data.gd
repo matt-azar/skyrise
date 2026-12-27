@@ -110,7 +110,7 @@ func test_sloped_floors_match_the_ground_props_stand_on() -> void:
 func test_scenes_are_rebuilt_only_when_they_should_be() -> void:
 	var generator := FloorGenerator.new()
 	generator._load_props()
-	var bench: Dictionary = generator._props["bench"]
+	var bench: Dictionary = generator._props["meeting_table"]
 	var right := _built(generator, bench, "")
 	var body := Building.without_stamp(right)
 	var key := right.get_slice("\n", 1).trim_prefix(Building.STAMP).get_slice(" as ", 0)
