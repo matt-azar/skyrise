@@ -3,6 +3,7 @@ import math
 import random
 
 from floor_kit import *
+from made_things import evening
 
 IRON, BRASS, STONE, BOARDS, CONCRETE = "haunted_iron", "haunted_brass", "stone_dark", "haunted_boards", "haunted_concrete"
 BARK = "museum_bark"
@@ -243,7 +244,7 @@ def clutter():
     dice = random.Random(8)
     parts = [b(2.4, 0.045, 0.2, dice.uniform(-0.05, 0.05), i * 0.047, 0.1 + dice.uniform(-0.03, 0.03), BOARDS, turn=[0, dice.uniform(-2, 2), 0]) for i in range(6)]
     parts += [b(0.21, 0.065, 0.1, 1.65 + (i % 4) * 0.22, (i // 8) * 0.068, 0.0 + ((i // 4) % 2) * 0.11, "haunted_brick", turn=[0, dice.uniform(-4, 4), 0]) for i in range(30)]
-    parts += [b(0.55, 0.17, 0.36, -1.7, y, 0.06, "#8c8472 r1", r=0.07, turn=[0, t, 0]) for y, t in ((0, 4), (0.15, -7), (0.3, 3))]
+    parts += [b(0.6, 0.17, 0.4, -1.7, y, 0.06, "none", turn=[0, t, 0], shape="model", scene="res://art/models/cathedral_things/sack.glb", only="Sack") for y, t in ((0, 4), (0.15, 187), (0.3, 3))]
     parts += [hit(2.4, 0.3, 0.3, 0, 0, 0.1), hit(0.9, 0.3, 0.25, 1.98, 0, 0.05), hit(0.6, 0.45, 0.4, -1.7, 0, 0.06)]
     return parts
 
@@ -272,8 +273,7 @@ PROPS = {
     "haunted_front_yard_angel": statue(),
     "haunted_front_yard_clutter": prop(clutter(), merge=True),
     "haunted_front_yard_rocker": prop([hit(0.6, 0.45, 0.6, 0, 0, 0)], [model("Rockingchair_01")], script=F + "front_rocker", seats=[{"at": [0, 0.47, 0.04], "size": [0.75, 1.1, 0.75]}]),
-    "haunted_front_yard_milk": prop([lathe([[0, 0], [0.042, 0], [0.043, 0.13], [0.02, 0.19], [0.022, 0.23], [0, 0.23]], x, 0, z, "#d8d8d0 r0.15 a0.55", sides=14) for x, z in ((0, 0), (0.1, 0.03), (0.04, 0.1))]
-                                   + [lathe([[0, 0], [0.038, 0], [0.039, h], [0, h]], x, 0.006, z, "#e8e0c8 r0.7", sides=12) for x, z, h in ((0, 0, 0.12), (0.1, 0.03, 0.03))], merge=True),
+    "haunted_front_yard_milk": prop([q for x, z in ((0, 0), (0.1, 0.03), (0.04, 0.1)) for q in evening("milk_bottle", x, 0, z)], merge=True),
 }
 
 GRAVES = (("biscuit", "round", -11.1, 6.5), ("duchess", "shoulders", -10.3, 6.45), ("admiral", "point", -9.5, 6.5), ("canary", "round", -8.7, 6.45),

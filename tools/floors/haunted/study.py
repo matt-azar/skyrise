@@ -2,6 +2,7 @@
 import math
 
 from floor_kit import *
+from made_things import pillow, standing_book, stored
 
 WOOD, IRON, BRASS, PLUM, GREEN = "haunted_wood", "haunted_iron", "haunted_brass", "haunted_velvet_plum", "haunted_velvet_green"
 DARK, PAPER, LEATHER = "#1a100a r0.6", "#d8cba8 r0.95", "#3a1418 r0.45"
@@ -258,9 +259,7 @@ def books_stack(n, seed):
     p, y = [], 0
     for i in range(n):
         t, w, d = 0.028 + 0.012 * ((i * 7 + seed) % 3), 0.15 + 0.02 * ((i * 5 + seed) % 3), 0.21 + 0.015 * ((i * 3 + seed) % 3)
-        c = ["#3a1c28", "#24352c", "#4a3420", "#2a3040", "#5a2620", "#6b4c2c"][(i * 5 + seed) % 6] + " r0.75"
-        turn = [0, 16 * math.sin(i * 2.7 + seed), 0]
-        p += [b(w, t, d, 0, y, 0, c, r=0.004, turn=turn), b(w - 0.012, t - 0.01, d + 0.002, 0.004, y + 0.005, 0, PAPER, turn=turn)]
+        p += standing_book(d, t, w, 0, y, 0, ("red", "green", "brown", "blue", "red", "buff")[(i * 5 + seed) % 6], "lying", 90 + 16 * math.sin(i * 2.7 + seed))
         y += t
     return p
 
@@ -339,7 +338,7 @@ def cot():
     for x in (-0.92, 0.92):
         p += [tube([[x, 0, -0.36], [x, 0.78, -0.36], [x, 0.86, -0.26], [x, 0.88, 0], [x, 0.86, 0.26], [x, 0.78, 0.36], [x, 0, 0.36]], 0.014, IRON)]
         p += [tube([[x, 0.3, z], [x, 0.86, z]], 0.007, IRON) for z in (-0.18, 0, 0.18)] + [tube([[x, 0.36, -0.36], [x, 0.36, 0.36]], 0.012, IRON)]
-    p += [b(1.8, 0.03, 0.7, 0, 0.32, 0, IRON), b(1.8, 0.14, 0.7, 0, 0.35, 0, "#8a8068 r1", r=0.05), b(0.36, 0.1, 0.52, -0.68, 0.47, 0, "#c8bfa8 r1", r=0.045), b(1.1, 0.05, 0.74, 0.32, 0.45, 0, GREEN, r=0.02), b(1.1, 0.2, 0.02, 0.32, 0.27, 0.365, GREEN, r=0.008), hit(1.86, 0.5, 0.74, 0, 0, 0)]
+    p += [b(1.8, 0.03, 0.7, 0, 0.32, 0, IRON), b(1.8, 0.14, 0.7, 0, 0.35, 0, "#8a8068 r1", r=0.05), *pillow(0.54, 0.13, 0.38, -0.68, 0.475, 0, 90), *stored("cover_green", 0.8, 0.505, 1.18, 0.32, 0, 0, 90, kit="evening_things"), hit(1.86, 0.5, 0.74, 0, 0, 0)]
     return p
 
 
@@ -366,11 +365,8 @@ def opening():
 
 
 def crates():
-    p = []
-    for x, y, z, w, h, d, t in ((0, 0, 0, 0.5, 0.34, 0.4, 0), (0.02, 0.34, 0.01, 0.42, 0.28, 0.34, 7)):
-        p.append(s(w, h, d, x, y, z, "#6a5232 r0.9", turn=[0, t, 0] if t else None))
-        for side in (-1, 1):
-            p += [b(w + 0.01, 0.05, 0.012, x, y + k, z + side * (d / 2 + 0.004), "#7a6240 r0.9", turn=[0, t, 0] if t else None) for k in (0.02, h - 0.07)]
+    p = [hit(0.5, 0.34, 0.4, 0, 0, 0), hit(0.42, 0.28, 0.34, 0.02, 0.34, 0.01)]
+    p += stored("crate_dark", 0.52, 0.34, 0.42, 0, 0, 0) + stored("crate_pine", 0.44, 0.28, 0.36, 0.02, 0.34, 0.01, 7)
     p += [cyl(0.05, 0.9, -0.16 + i * 0.055, 0.62, 0.02, PAPER if i % 2 else "#2c4c74 r0.9", turn=[4 * i - 5, 0, 7 * i - 9]) for i in range(3)]
     return p
 

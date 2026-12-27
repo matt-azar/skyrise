@@ -82,8 +82,8 @@
     "haunted_under_coal_scuttle": {"script": "res://game/props/haunted/under/scuttle_spot.gd", "boxes": [
     ]},
     "haunted_under_coal_basket": {"boxes": [
-      {"size": [0.53, 0.33, 0.53], "at": [0, 0, 0], "material": "#7a6240 r0.95", "solid": false, "shape": "lathe", "points": [[0, 0], [0.2, 0], [0.25, 0.3], [0.265, 0.31], [0.26, 0.33], [0.235, 0.3], [0.21, 0.2], [0, 0.22]], "sides": 18},
-      {"size": [0.42, 0.2, 0.42], "at": [0, 0.16, 0], "material": "haunted_under_coal", "solid": false, "shape": "sphere", "sides": 9},
+      {"size": [0.5, 0.31, 0.5], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/hospital_things/hospital_things.glb", "only": "basket", "fit": [1.32496, 1.69031, 1.31209]},
+      {"size": [0.46, 0.2, 0.46], "at": [0, 0.17, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/basement_coal_heap/basement_coal_heap.gltf", "only": "basement_coal_heap", "fit": [0.19167, 0.20827, 0.19153]},
       {"size": [0.45, 0.3, 0.45], "at": [0, 0, 0], "material": "none"}
     ]},
     "haunted_under_coal_sieve": {"merge": true, "boxes": [

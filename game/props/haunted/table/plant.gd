@@ -21,14 +21,7 @@ func _ready() -> void:
 	remember()
 	_size = 1.35 if looks in ["tree", "shrub"] else 1.0
 	_dead = pivot(Vector3(0, TOP * _size, 0))
-	for i: int in 8:
-		var way := i * 2.4
-		var out := Vector3(cos(way), 0, sin(way))
-		var high := (0.42 + 0.09 * (i % 3)) * _size
-		var path: Array[Vector3] = [out * 0.02, out * 0.06 + Vector3(0, high * 0.7, 0), out * 0.16 + Vector3(0, high, 0), out * 0.27 + Vector3(0, high * 0.75, 0)]
-		HotelFood.bar(_dead, path, 0.004, "#4a3a26 r1")
-		var leaf := part(HauntedShapes.sphere(Vector3(0.05, 0.12, 0.01), Blocks.material("#5a4428 r1"), 8), out * 0.28 + Vector3(0, high * 0.62, 0), _dead)
-		leaf.rotation = Vector3(0.2, -way, 0.3)
+	MadeModel.add(_dead, "res://art/models/evening_things/evening_things.glb", "dead_plant", Vector3.ZERO, Vector3(0, get_index() * 77.0, 0), _size)
 	_alive = pivot(Vector3(0, TOP * _size, 0))
 	_wet = cylinder(0.172 * _size, 0.003, Vector3(0, (TOP + 0.012) * _size, 0), "#14100c r0.15")
 	_handle = handle("", Vector3(0.44, 0.9, 0.44) * _size, Vector3(0, 0.45, 0) * _size, _use)

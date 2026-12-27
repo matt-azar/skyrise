@@ -2,6 +2,7 @@
 import math
 
 from floor_kit import *
+from made_things import stored
 
 IRON, BRASS, WOOD, BOARDS = "haunted_iron", "haunted_brass", "haunted_wood", "haunted_boards"
 SCRIPTS = "haunted/under/"
@@ -53,7 +54,7 @@ def mine():
     return p
 
 
-def baskets(): return [lathe([[0, 0], [0.2, 0], [0.25, 0.3], [0.265, 0.31], [0.26, 0.33], [0.235, 0.3], [0.21, 0.2], [0, 0.22]], 0, 0, 0, "#7a6240 r0.95", sides=18), sph(0.42, 0.2, 0.42, 0, 0.16, 0, "haunted_under_coal", sides=9), hit(0.45, 0.3, 0.45, 0, 0, 0)]
+def baskets(): return [*stored("basket", 0.5, 0.31, 0.5, 0, 0, 0, kit="hospital_things"), *stored("basement_coal_heap", 0.46, 0.2, 0.46, 0, 0.17, 0, kit="basement_coal_heap"), hit(0.45, 0.3, 0.45, 0, 0, 0)]
 
 
 def sieve():

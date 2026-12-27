@@ -2,6 +2,7 @@
 import math
 
 from floor_kit import *
+from made_things import bound, stored
 
 BRASS, IRON, WOOD, BONE = "haunted_brass", "haunted_iron", "haunted_wood", "haunted_bone"
 RED, BLUE, OCHRE, GREEN, CREAM = "#7a2622 r0.55", "#28455a r0.55", "#a8802e r0.55", "#2c4a34 r0.55", "#d8ccb0 r0.8"
@@ -172,11 +173,10 @@ def wardrobe():
     for x in (-0.52, 0.52):
         for z in (-0.2, 0.22):
             out.append(sph(0.08, 0.07, 0.08, x, 0, z, WOOD))
-    colors = ["#e0d8c4 r1", "#17151a r1", "#5c6e80 r1", "#17151a r1", "#8a5a5e r1", "#e0d8c4 r1", "#17151a r1", "#17151a r1"]
+    colors = ["ivory", "black", "gray", "black", "plum", "ivory", "black", "black"]
     for i, color in enumerate(colors): # They get longer from left to right.
-        x, long = -0.46 + i * 0.131, 0.62 + i * 0.09
-        out += [tube([[x, 1.82, -0.02], [x, 1.76, -0.02]], 0.003, IRON, sides=5), b(0.03, 0.04, 0.24, x, 1.73, -0.02, color, r=0.014), b(0.05, 0.2, 0.22, x, 1.55, -0.02, color, r=0.022), b(0.028, 0.24, 0.05, x, 1.5, 0.12, color, r=0.012, turn=[-8, 0, 0]),
-                b(0.066, long - 0.16, 0.27, x, 1.74 - long, -0.02, color, r=0.024), b(0.07, 0.018, 0.28, x, 1.75 - long, -0.02, CREAM, r=0.006)]
+        x, high = -0.46 + i * 0.131, (0.70 + i * 0.09) / 0.946
+        out += stored("small_" + color, 0.34, high, 0.13, x, 1.832 - high, -0.02, 90, kit="evening_gowns")
     for i in range(3): # Boots, in three sizes.
         for side in (-1, 1):
             out += [b(0.05, 0.03, 0.12 + i * 0.012, -0.35 + i * 0.32 + side * 0.035, 0.15, 0.05, "#17130f r0.3", r=0.012), cyl(0.05, 0.08 + i * 0.01, -0.35 + i * 0.32 + side * 0.035, 0.165, 0.02, "#17130f r0.3")]
@@ -248,7 +248,7 @@ PROPS = {
     "haunted_nursery_mobile": prop(script="haunted/nursery/mobile"),
     "haunted_nursery_nightstand": prop(models=[model("ClassicNightstand_01")], boxes=[hit(0.54, 0.69, 0.4, 0, 0, 0)]),
     "haunted_nursery_night_light": prop(script="haunted/nursery/night_light"),
-    "haunted_nursery_toys": prop(toy_shelf()),
+    "haunted_nursery_toys": prop(bound(toy_shelf())),
     "haunted_nursery_jack_box": prop(script="haunted/nursery/jack_box"),
     "haunted_nursery_top": prop(script="haunted/nursery/top"),
     "haunted_nursery_kaleidoscope": prop(script="haunted/nursery/kaleidoscope"),

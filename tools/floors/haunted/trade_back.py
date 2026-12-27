@@ -3,6 +3,7 @@ import math
 import random
 
 from floor_kit import *
+from made_things import oak_barrel
 from haunted.trade import BLACK, BRASS, GILT, IRON, PLUM, SILVER, WARM, WOOD, folds, note, pic, side, slab
 
 B = "haunted_trade_back_"
@@ -137,7 +138,7 @@ def broom_corner():
 
 
 def bucket():
-    return prop([lathe([[0, 0], [.13, 0], [.165, .3], [.155, .3], [.125, .02], [0, .02]], 0, 0, 0, PINE), lathe([[.148, 0], [.153, 0], [.158, .025], [.15, .025]], 0, .14, 0, IRON), lathe([[.135, 0], [.14, 0], [.143, .025], [.136, .025]], 0, .03, 0, IRON), hit(.28, .3, .28, 0, 0, 0)], script=SCRIPT + "apples")
+    return prop([*oak_barrel(.168, .3, open_top=True), hit(.28, .3, .28, 0, 0, 0)], script=SCRIPT + "apples")
 
 
 def trade_sign():

@@ -1,5 +1,6 @@
 """Room 4 on the upstairs corridor: let by the week."""
 from floor_kit import *
+from made_things import pillow, standing_book, stored
 from haunted.corridor import WOOD, BRASS, UP, GAS, leg, legs, book, urn
 from haunted.corridor_rooms import moved, chair
 
@@ -9,10 +10,10 @@ W, N, E, S = 12.78, -14.845, 19.845, -7.58
 
 def brass_bed():
     """Made, with the corners tucked, and nobody has sat on it since."""
-    p = [b(.96, .18, 1.94, 0, .34, 0, "#ded5bd r0.9", r=.05), b(1.0, .06, 1.96, 0, .5, .01, "#6a3a5a r0.95", r=.028), b(1.05, .3, .02, 0, .24, .99, "#6a3a5a r0.95", r=.009), b(.02, .3, 1.7, -.505, .24, .1, "#6a3a5a r0.95", r=.009), b(.02, .3, 1.7, .505, .24, .1, "#6a3a5a r0.95", r=.009)]
-    p += [b(1.02, .02, .3, 0, .553, -.45, "#ded5bd r0.9", r=.009), b(.74, .15, .38, 0, .55, -.76, LINEN, r=.07), hit(1.0, .56, 1.98, 0, 0, 0)]
+    p = [b(.96, .18, 1.94, 0, .34, 0, "#ded5bd r0.9", r=.05), *stored("cover_plum", 1.08, .558, 1.66, 0, 0, .18, kit="evening_things")]
+    p += [b(1.02, .02, .3, 0, .553, -.45, "#ded5bd r0.9", r=.009), *pillow(.74, .18, .42, 0, .525, -.76), hit(1.0, .56, 1.98, 0, 0, 0)]
     for i in range(5):
-        for j in range(4): p.append(sph(.12, .012, .12, -.36 + i * .18, .555, -.12 + j * .28, "#c8a46a r0.95" if (i + j) % 2 else "#4a6a5a r0.95", sides=8))
+        for j in range(4): p.append(sph(.12, .010, .12, -.36 + i * .18, .5545, -.12 + j * .28, "#c8a46a r0.95" if (i + j) % 2 else "#4a6a5a r0.95", sides=8))
     for z, h in ((-1.02, 1.3), (1.02, .92)):
         p += [lathe([[0, 0], [.022, 0], [.022, .03], [.016, .05], [.016, h], [.03, h + .01], [.034, h + .04], [.024, h + .07], [0, h + .08]], x, 0, z, BRASS, sides=16) for x in (-.5, .5)]
         p += [tube([[-.5, y, 0], [.5, y, 0]], .013, BRASS, z=z) for y in (.36, h - .06)] + [tube([[-.5, h - .3, 0], [-.35, h - .16, 0], [0, h - .1, 0], [.35, h - .16, 0], [.5, h - .3, 0]], .008, BRASS, z=z)]
@@ -55,7 +56,7 @@ def looking_glass():
 
 def valise():
     p = [b(.5, .02, .36, 0, 0, 0, "#5a3a22 r0.6", r=.008), b(.5, .14, .015, 0, .01, .172, "#5a3a22 r0.6", r=.005), b(.5, .14, .015, 0, .01, -.172, "#5a3a22 r0.6", r=.005), b(.015, .14, .35, -.243, .01, 0, "#5a3a22 r0.6", r=.005), b(.015, .14, .35, .243, .01, 0, "#5a3a22 r0.6", r=.005), hit(.5, .16, .36, 0, 0, 0)]
-    p += [b(.46, .004, .32, 0, .03, 0, "#c8b48a r0.9"), b(.22, .045, .28, -.11, .035, 0, "#4a2a4a r0.85", r=.018), b(.2, .035, .26, -.11, .08, 0, "#e6dcc4 r0.9", r=.014), b(.16, .03, .12, .12, .035, -.08, "#7a2420 r0.6", r=.004), b(.065, .02, .095, .16, .035, .07, "#1f3a5a r0.5", r=.003), b(.045, .001, .075, .16, .0555, .07, "#efe6cf r0.6")]
+    p += [b(.46, .004, .32, 0, .03, 0, "#c8b48a r0.9"), *stored("fold_cobalt", .28, .045, .22, -.11, .034, 0, 90, kit="hospital_clothes"), *stored("fold_cream", .26, .04, .2, -.11, .078, 0, 90, kit="hospital_clothes"), *standing_book(.16, .03, .12, .12, .035, -.08, "red", "lying"), b(.065, .02, .095, .16, .035, .07, "#1f3a5a r0.5", r=.003), b(.045, .001, .075, .16, .0555, .07, "#efe6cf r0.6")]
     p += [tube([[-.07, .1, .18], [-.06, .1, .21], [.06, .1, .21], [.07, .1, .18]], .009, "#3a2414 r0.5")] + [b(.03, .035, .008, x, .1, .182, BRASS, r=.003) for x in (-.16, .16)]
     return p
 
@@ -76,7 +77,7 @@ PROPS = {
     "haunted_corridor_lodger_rug": prop(rug(), merge=True),
     "haunted_corridor_lodger_typewriter": json.loads((R / "data/props/hotel.json").read_text())["props"]["hotel_library_typewriter"] | {"script": "res://game/props/haunted/corridor/lodger_typewriter.gd"},
     "haunted_corridor_lodger_lamp": prop([], script="haunted/corridor/lodger_lamp", models=[model("vintage_oil_lamp", scale=.55, only=["vintage_oil_lamp", "vintage_oil_lamp_glass"])]),
-    "haunted_corridor_lodger_diary": prop([b(.125, .024, .17, 0, .002, 0, "#d8ccb0 r0.9"), b(.135, .003, .18, 0, 0, 0, "#4a1f3a r0.6"), b(.135, .003, .18, 0, .026, 0, "#4a1f3a r0.6"), b(.004, .029, .18, -.067, 0, 0, "#4a1f3a r0.6"), b(.03, .032, .035, .06, -.0015, 0, "#4a1f3a r0.6", r=.004), b(.02, .004, .022, .055, .03, 0, BRASS, r=.0015)], script="haunted/corridor/diary", merge=True),
+    "haunted_corridor_lodger_diary": prop([*standing_book(.18, .029, .135, 0, 0, 0, "red", "lying", -90), b(.03, .032, .035, .06, -.0015, 0, "#4a1f3a r0.6", r=.004), b(.02, .004, .022, .055, .03, 0, BRASS, r=.0015)], script="haunted/corridor/diary", merge=True),
     "haunted_corridor_lodger_tally": prop([], script="haunted/corridor/tally"),
     "haunted_corridor_lodger_glasses": prop([lathe([[.02, 0], [.022, 0], [.017, .06], [.013, .06]], x, 0, 0, BRASS, sides=16) for x in (-.024, .024)] + [b(.03, .006, .012, 0, .045, 0, BRASS), cyl(.012, .02, 0, .035, 0, "#141216 r0.4")], script="haunted/corridor/opera_glasses", merge=True),
 }

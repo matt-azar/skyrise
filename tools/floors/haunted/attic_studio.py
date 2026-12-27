@@ -2,6 +2,7 @@
 import math
 
 from floor_kit import *
+from made_things import bound, carton
 from haunted._attic_parts import *
 
 ATTIC = 3
@@ -48,7 +49,7 @@ def darkroom():
     out += [b(0.24, 0.26, 0.02, 0.86, 1.25, -0.16, "#1c1714 r0.9")] # A slate for the count.
     # The red lamp on its bracket.
     out += [b(0.15, 0.2, 0.13, 0, 2.0, -0.18, IRON, r=0.01), b(0.11, 0.13, 0.01, 0, 2.03, -0.112, "#8a0a04 r0.4 g0.3"), cyl(0.05, 0.08, 0, 2.2, -0.18, IRON)]
-    out += [lathe([[0, 0], [0.08, 0], [0.1, 0.14], [0.104, 0.15], [0.09, 0.15], [0.07, 0.01], [0, 0.01]], 0.92, 0.89, 0.05, "haunted_silver"), cyl(0.09, 0.32, -0.95, 0.29, 0.0, "#3a3028 r0.6"), cyl(0.12, 0.24, -0.6, 0.29, 0.02, "#6a4a2a r0.7"), b(0.3, 0.2, 0.3, 0.6, 0.29, 0, "#4a3a2c r0.9")]
+    out += [lathe([[0, 0], [0.08, 0], [0.1, 0.14], [0.104, 0.15], [0.09, 0.15], [0.07, 0.01], [0, 0.01]], 0.92, 0.89, 0.05, "haunted_silver"), cyl(0.09, 0.32, -0.95, 0.29, 0.0, "#3a3028 r0.6"), cyl(0.12, 0.24, -0.6, 0.29, 0.02, "#6a4a2a r0.7"), *carton(0.3, 0.2, 0.3, 0.6, 0.29, 0)]
     return out
 
 
@@ -179,13 +180,13 @@ PROPS = {
     K + "sitter": prop(sitter(), [model("ArmChair_01", 0, 0, 0, 0, 0.94)], script="haunted/attic/clamp", seats=[{"at": [0, 0.46, 0.03], "size": [0.72, 1.0, 0.7]}]),
     K + "backdrop": prop(backdrop(), script="haunted/attic/backdrop"),
     K + "cartes": prop(cartes(), script="haunted/attic/cartes"),
-    K + "console": prop(console()),
+    K + "console": prop(bound(console())),
     K + "box_camera": prop([], script="haunted/attic/box_camera"),
     K + "light_table": prop(light_table(), script="haunted/attic/retouch"),
     K + "desk": prop(desk()),
     K + "walter": prop([lathe([[0, 0], [0.22, 0], [0.22, 0.03], [0.02, 0.07], [0.02, 1.4], [0, 1.4]], 0, 0, 0, WOOD), hit(0.46, 1.5, 0.4, 0, 0, 0)], script="haunted/attic/walter"),
     K + "moon": prop(moon(), seats=[{"at": [0.1, 0.5, 0.16], "size": [0.9, 1.1, 0.6]}]),
-    K + "pedestal": prop(pedestal()),
+    K + "pedestal": prop(bound(pedestal())),
     K + "reflector": prop(reflector()),
     K + "shelf": prop(shelf()),
     K + "chair": prop(ladder_back() + [hit(0.46, 0.46, 0.44, 0, 0, 0)], seats=[{"at": [0, 0.46, 0.04], "size": [0.5, 0.95, 0.56]}]),

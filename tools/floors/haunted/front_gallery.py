@@ -2,6 +2,7 @@
 import math
 
 from floor_kit import *
+from made_things import evening, stored
 
 WOOD, IRON, BRASS, PLUM, BLACK, BOARDS = "haunted_wood", "haunted_iron", "haunted_brass", "haunted_velvet_plum", "haunted_velvet_black", "haunted_boards"
 F = "haunted/front/"
@@ -63,11 +64,7 @@ def trestle():
 
 
 def crate(h=0.46):
-    parts = [b(0.44, h, 0.4, 0, 0, 0, "#3f3526 r1", solid=True)]
-    for y in (0.0, h * 0.34, h * 0.68):
-        parts += [b(0.47, h * 0.3, 0.012, 0, y + 0.005, z, BOARDS) for z in (-0.206, 0.206)] + [b(0.012, h * 0.3, 0.42, x, y + 0.005, 0, BOARDS) for x in (-0.228, 0.228)]
-    parts += [b(0.11, 0.014, 0.43, (i - 1.5) * 0.119, h, 0, BOARDS) for i in range(4)]
-    return parts
+    return [hit(0.44, h, 0.4, 0, 0, 0), *stored("crate_dark", 0.47, h + 0.014, 0.42, 0, 0, 0)]
 
 
 def hoist():
@@ -82,7 +79,7 @@ def gibbet():
 
 
 def hard_hat():
-    return [lathe([[0, 0], [0.155, 0], [0.16, 0.008], [0.125, 0.02], [0.122, 0.05], [0.105, 0.1], [0.06, 0.135], [0, 0.145]], 0, 0, 0, "#5a4028 r0.5", sides=24), b(0.022, 0.012, 0.23, 0, 0.128, 0, "#4a3420 r0.5", r=0.005)]
+    return evening("hard_hat")
 
 
 def rivets():
