@@ -15,6 +15,7 @@ var _space: PhysicsDirectSpaceState3D
 var _walk: Node # Its way of finding where the player can get to is the test's own.
 var _eye: SubViewport
 var _faults: Array[Dictionary] = []
+var _stairs: Array[Dictionary] = []
 var _data: Dictionary
 
 
@@ -42,9 +43,11 @@ func _ready() -> void:
 		for i: int in 3:
 			await get_tree().physics_frame
 		_look_at_openings()
+		_look_at_stairs()
 		_look_at_props()
 		_write_geometry(folder)
-		_store(folder.path_join("faults.json"), JSON.stringify({"base": Building.elevation(_game.floors.base), "faults": _faults}, " "))
+		_write_solids(folder)
+		_store(folder.path_join("faults.json"), JSON.stringify({"base": Building.elevation(_game.floors.base), "faults": _faults, "stairs": _stairs}, " "))
 		await _ask_what_flickers(folder)
 	else:
 		await _take_pictures(folder)
@@ -163,6 +166,43 @@ func _look_at_openings() -> void:
 			if not through:
 				in_way.erase("Walls/" + String(wall.id).to_pascal_case())
 				_faults.append({"what": "doorway", "wall": wall.id, "opening": opening.id, "at": _spot(middle), "in_way": in_way})
+
+
+## Measures how far somebody can walk straight on from the foot and from the head of each
+## flight, up to 3 m, in three lanes. Less than about 1.2 m feels cramped.
+func _look_at_stairs() -> void:
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = _walk.call(&"_body")
+	query.collision_mask = 1
+	for flight: Dictionary in _data.get("stairs", []):
+		var foot := Transform3D(Basis(Vector3.UP, deg_to_rad(flight.get("yaw", 0.0))), Vector3(flight.at[0],
+				Building.elevation(_game.floors.base) + Building.lift(_data.id, flight.get("storey", 0)) + flight.get("y", 0.0), flight.at[1]))
+		for end: String in ["foot", "head"]:
+			var way := 1.0 if end == "foot" else -1.0
+			var start := Vector3.ZERO if end == "foot" else Vector3(0, flight.rise, -flight.run)
+			var free: Array[float] = []
+			var in_way := {}
+			for lane: float in [-1.0, 0.0, 1.0]:
+				var gone := Player.RADIUS + 0.03
+				var height := (foot * start).y
+				while gone < 3.0:
+					var at := foot * (start + Vector3(lane * maxf(flight.width / 2.0 - Player.RADIUS - 0.12, 0.0), 0, way * gone))
+					at.y = height
+					var ground: float = _walk.call(&"_ground", _space, at, {} as Dictionary[Vector3, float])
+					if is_nan(ground) or absf(ground - height) > 0.25:
+						in_way["an edge or a step"] = true
+						break
+					height = ground
+					query.transform.origin = Vector3(at.x, ground + 0.95, at.z)
+					var hits := _space.intersect_shape(query, 4)
+					if not hits.is_empty():
+						for hit: Dictionary in hits:
+							in_way[_owner_of(hit.collider)] = true
+						break
+					gone += 0.05
+				free.append(snappedf(gone + Player.RADIUS, 0.01))
+			_stairs.append({"flight": flight.id, "end": end, "at": _spot(foot * start), "width": flight.width, "free": free, "in_way": in_way.keys(),
+					"steep": snappedf(rad_to_deg(atan2(flight.rise, flight.run)), 0.1)})
 
 
 ## Finds props that stand inside something, poke through a wall or hang in the air.
@@ -315,6 +355,22 @@ func _write_geometry(folder: String) -> void:
 		file.store_buffer(corners.to_byte_array())
 		list.append([String(_root().get_path_to(part.node)).trim_prefix("Generated/"), part.material, corners.size() / 3, part.flipped])
 	_store(folder.path_join("geometry.json"), JSON.stringify(list))
+
+
+## What stops the player: the size and place of every upright box, and whose it is.
+## tools/survey.py finds those that show nothing where they stand.
+func _write_solids(folder: String) -> void:
+	var list: Array = []
+	for node: Node in _root().find_children("*", "CollisionShape3D", true, false):
+		var solid := node as CollisionShape3D
+		var body := solid.get_parent() as PhysicsBody3D
+		if body == null or solid.disabled or body.collision_layer & 1 == 0 or solid.shape == null or solid.shape is ConcavePolygonShape3D:
+			continue
+		var around := solid.shape.get_debug_mesh().get_aabb()
+		var place := solid.global_transform * Transform3D(Basis.from_scale(around.size), around.get_center())
+		list.append([String(_root().get_path_to(solid)).trim_prefix("Generated/"),
+				[place.basis.x, place.basis.y, place.basis.z, place.origin].map(func(v: Vector3) -> Array: return [v.x, v.y, v.z])])
+	_store(folder.path_join("solids.json"), JSON.stringify(list))
 
 
 ## tools/survey.py finds surfaces in the same plane. Those that the player can see count.

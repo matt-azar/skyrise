@@ -108,7 +108,7 @@ def basin():
     q += basin_wall("z", E, 4.2, 12.7, 2.4, [], 1, CONCRETE)
     q += basin_wall("x", N, W, E, 0, NORTH_HOLES, -1, "gym_tile_cobalt")
     q += basin_wall("x", S, W, E, 2.4, [], 1, CONCRETE)
-    q += [hit(t, 4, 25.4, W - t / 2, 0, 0), hit(t, 4, 25.4, E + t / 2, 0, 0), hit(7.5, 4, t, 14.35, 0, N - t / 2), hit(7.5, 1.6, t, 14.35, 2.4, S + t / 2)]
+    q += [hit(t, 4, 16.9, W - t / 2, 0, -4.25), hit(t, 4, 16.9, E + t / 2, 0, -4.25), hit(7.5, 4, t, 14.35, 0, N - t / 2), hit(7.5, 1.6, t, 14.35, 2.4, S + t / 2)]
     q += [b(0.2, 4 - 0.06, 0.012, x, 0, -12.706, "gym_tile_cobalt") for x in (W - 0.1, E + 0.1)] # The corners seen from the gallery
     # The bottom: shallow, falling, deep.
     long, tilt = math.hypot(6, 2.4), math.degrees(math.atan2(2.4, 6))
@@ -147,6 +147,8 @@ def basin():
         q += [ring(0.09, 0.09, 0.045, E, 3.3 if z > 2 else 2.0, z, "x", 0.012, STEEL), sph(0.06, 0.09, 0.09, E, (3.3 if z > 2 else 2.0) - 0.045, z, RUBBER)]
     for x, z in ((12.4, -9.5), (16.3, -9.5)): # Drains
         q += [b(0.45, 0.012, 0.45, x, 0.28, z, DARK, r=0.005)] + [b(0.4, 0.006, 0.02, x, 0.291, z - 0.17 + i * 0.057, STEEL) for i in range(7)]
+    # In the pump room the sides hang under the deck, and people walk beneath them.
+    q += [hit(t, 1.6, 8.5, x, 2.4, 8.45) for x in (W - t / 2, E + t / 2)]
     return q
 
 

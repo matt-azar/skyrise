@@ -22,7 +22,10 @@ func _ready() -> void:
 	_document.fixed = true
 	panel.add_child(_document)
 	var shape := _document.size()
-	rounded(Vector3(shape.x + 0.03, shape.y + 0.03, 0.02), 0.006, Vector3(0, 0, -0.013), "museum_brass", panel)
+	var more := 0.1 if stop > 0 else 0.0 # The plate also holds the number.
+	rounded(Vector3(shape.x + 0.03 + more, shape.y + 0.03, 0.02), 0.006, Vector3(more / 2.0, 0, -0.013), "museum_brass", panel)
+	if height > 0.0: # It stands in the middle of its foot.
+		panel.position.x -= more / 2.0
 	if stop <= 0:
 		return
 	var badge := pivot(Vector3(shape.x / 2.0 + 0.07, 0, 0), panel)

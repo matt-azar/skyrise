@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 945be8f0c6951b0603832f4f30642542 as 9a98d4348b73b40b66f28df8bde6e7f6
+; built from cbcbc89790c618b084581c4ea9f56956 as b6cd358ea06217a5393be72a2ee8c6c7
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/metal_dark.tres" id="ext_2"]
@@ -97,13 +97,14 @@
 [ext_resource type="PackedScene" path="res://game/props/generated/suburb_toilet.tscn" id="ext_94"]
 [ext_resource type="PackedScene" path="res://game/props/generated/suburb_town.tscn" id="ext_95"]
 [ext_resource type="PackedScene" path="res://game/props/generated/suburb_tree.tscn" id="ext_96"]
-[ext_resource type="PackedScene" path="res://game/props/generated/suburb_tricycle.tscn" id="ext_97"]
-[ext_resource type="PackedScene" path="res://game/props/generated/suburb_trolley.tscn" id="ext_98"]
-[ext_resource type="PackedScene" path="res://game/props/generated/suburb_tv.tscn" id="ext_99"]
-[ext_resource type="PackedScene" path="res://game/props/generated/suburb_wardrobe.tscn" id="ext_100"]
-[ext_resource type="PackedScene" path="res://game/props/generated/suburb_workbench.tscn" id="ext_101"]
-[ext_resource type="PackedScene" path="res://game/props/generated/waste_bin.tscn" id="ext_102"]
-[ext_resource type="PackedScene" path="res://game/props/suburb/front_door.tscn" id="ext_103"]
+[ext_resource type="PackedScene" path="res://game/props/generated/suburb_trestle_top.tscn" id="ext_97"]
+[ext_resource type="PackedScene" path="res://game/props/generated/suburb_tricycle.tscn" id="ext_98"]
+[ext_resource type="PackedScene" path="res://game/props/generated/suburb_trolley.tscn" id="ext_99"]
+[ext_resource type="PackedScene" path="res://game/props/generated/suburb_tv.tscn" id="ext_100"]
+[ext_resource type="PackedScene" path="res://game/props/generated/suburb_wardrobe.tscn" id="ext_101"]
+[ext_resource type="PackedScene" path="res://game/props/generated/suburb_workbench.tscn" id="ext_102"]
+[ext_resource type="PackedScene" path="res://game/props/generated/waste_bin.tscn" id="ext_103"]
+[ext_resource type="PackedScene" path="res://game/props/suburb/front_door.tscn" id="ext_104"]
 
 [sub_resource type="BoxMesh" id="box_1"]
 lightmap_size_hint = Vector2i(331, 230)
@@ -7158,7 +7159,7 @@ lamp_id = "w_up_hall"
 switch_at = Vector3(0.45, 1.2, -1.09)
 height = 2.4
 
-[node name="WFrontDoor" parent="Props" unique_id=6074556 instance=ExtResource("ext_103")]
+[node name="WFrontDoor" parent="Props" unique_id=6074556 instance=ExtResource("ext_104")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11, 0, 8)
 
 [node name="WLantern" parent="Props" unique_id=1030527219 instance=ExtResource("ext_67")]
@@ -7196,7 +7197,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.3, 0, 5.25)
 transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, -13.1, 0.4, 5.25)
 text = "suburb/brochure"
 
-[node name="WTv" parent="Props" unique_id=2085554793 instance=ExtResource("ext_99")]
+[node name="WTv" parent="Props" unique_id=2085554793 instance=ExtResource("ext_100")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -14.3, 0, 7.03)
 other = "ETv"
 
@@ -7272,7 +7273,7 @@ title = "cupboard"
 transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, -18.88, 0.922, 4.62)
 text = "suburb/note_kitchen"
 
-[node name="WKitchenBin" parent="Props" unique_id=1017521534 instance=ExtResource("ext_102")]
+[node name="WKitchenBin" parent="Props" unique_id=1017521534 instance=ExtResource("ext_103")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.6, 0, 7.05)
 
 [node name="WPhone" parent="Props" unique_id=1398158649 instance=ExtResource("ext_78")]
@@ -7354,7 +7355,7 @@ faces = [[0.46, 0.225, -0.2375, 0.22, 0.215], [0.46, 0.225, 0.2375, 0.22, 0.215]
 deep = 0.39
 holds = ["cloth", "cloth", "cloth", "cloth", "cloth", "cloth"]
 
-[node name="WWardrobe" parent="Props" unique_id=437127797 instance=ExtResource("ext_100")]
+[node name="WWardrobe" parent="Props" unique_id=437127797 instance=ExtResource("ext_101")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -14.67, 3, 7.02)
 front = "kitchen/fronts wardrobe"
 door = Vector3(0.48, 1.88, 0.022)
@@ -7541,7 +7542,7 @@ lamp_id = "e_up_hall"
 switch_at = Vector3(0.45, 1.2, -1.09)
 height = 2.4
 
-[node name="EFrontDoor" parent="Props" unique_id=933133418 instance=ExtResource("ext_103")]
+[node name="EFrontDoor" parent="Props" unique_id=933133418 instance=ExtResource("ext_104")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 11, 0, 9)
 address = "8"
 paint = "#2f5a78"
@@ -7581,7 +7582,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13.3
 transform = Transform3D(-0.97814757, 0, -0.20791179, 0, 1, 0, 0.20791179, 0, -0.97814757, 13.1, 0.4, 11.75)
 text = "suburb/brochure"
 
-[node name="ETv" parent="Props" unique_id=2085535191 instance=ExtResource("ext_99")]
+[node name="ETv" parent="Props" unique_id=2085535191 instance=ExtResource("ext_100")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.3, 0, 9.97)
 other = "WTv"
 
@@ -7658,7 +7659,7 @@ title = "cupboard"
 transform = Transform3D(-0.17364813, 0, -0.9848078, 0, 1, 0, 0.9848078, 0, -0.17364813, 18.88, 0.922, 12.38)
 text = "suburb/note_kitchen"
 
-[node name="EKitchenBin" parent="Props" unique_id=1545692908 instance=ExtResource("ext_102")]
+[node name="EKitchenBin" parent="Props" unique_id=1545692908 instance=ExtResource("ext_103")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15.6, 0, 9.95)
 
 [node name="EPhone" parent="Props" unique_id=693721575 instance=ExtResource("ext_78")]
@@ -7742,7 +7743,7 @@ faces = [[0.46, 0.225, -0.2375, 0.22, 0.215], [0.46, 0.225, 0.2375, 0.22, 0.215]
 deep = 0.39
 holds = ["cloth", "cloth", "cloth", "cloth", "cloth", "cloth"]
 
-[node name="EWardrobe" parent="Props" unique_id=1766725731 instance=ExtResource("ext_100")]
+[node name="EWardrobe" parent="Props" unique_id=1766725731 instance=ExtResource("ext_101")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.67, 3, 9.98)
 front = "kitchen/fronts wardrobe"
 door = Vector3(0.48, 1.88, 0.022)
@@ -7937,7 +7938,7 @@ lines = [["EVENING ACRES", 0.2, 0.0, 0.32, 0.022, "#8c2f2b", "serif_bold"], ["SA
 transform = Transform3D(0.9848078, 0, -0.17364797, 0, 1, 0, 0.17364797, 0, 0.9848078, 5.6, 0, 3.35)
 lines = [["MODEL", 0.13, 0.0, 0.83, 0.075, "#8c2f2b", "serif_bold"], ["HOMES", 0.13, 0.0, 0.69, 0.1, "#8c2f2b", "serif_bold"], ["walk right in", 0.08, 0.0, 0.52, 0.13, "#2b2d33", "script"]]
 
-[node name="Tricycle" parent="Props" unique_id=2008091399 instance=ExtResource("ext_97")]
+[node name="Tricycle" parent="Props" unique_id=2008091399 instance=ExtResource("ext_98")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 5.3)
 
 [node name="GarageDoor" parent="Props" unique_id=1103145795 instance=ExtResource("ext_59")]
@@ -7947,7 +7948,7 @@ button_at = Vector3(-1.75, 1.25, -0.27)
 [node name="Mower" parent="Props" unique_id=1268069266 instance=ExtResource("ext_75")]
 transform = Transform3D(-0.9848077, 0, 0.1736483, 0, 1, 0, -0.1736483, 0, -0.9848077, -3, 0, -0.4)
 
-[node name="Workbench" parent="Props" unique_id=1280873963 instance=ExtResource("ext_101")]
+[node name="Workbench" parent="Props" unique_id=1280873963 instance=ExtResource("ext_102")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.8, 0, -1.7)
 
 [node name="BenchDrawers" parent="Props" unique_id=409819232 instance=ExtResource("ext_35")]
@@ -8010,7 +8011,7 @@ deep = 0.44
 shape = "furniture/chests files_drawer"
 holds = ["paper", "paper", "paper"]
 
-[node name="OfficeBin" parent="Props" unique_id=969983437 instance=ExtResource("ext_102")]
+[node name="OfficeBin" parent="Props" unique_id=969983437 instance=ExtResource("ext_103")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, -4.2)
 
 [node name="OfficePicture" parent="Props" unique_id=1381156368 instance=ExtResource("ext_79")]
@@ -8076,7 +8077,7 @@ tap_yaw = 180.0
 [node name="FrontTen" parent="Props" unique_id=450521464 instance=ExtResource("ext_58")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, -10.9)
 
-[node name="FrontTenDoor" parent="Props" unique_id=1820956204 instance=ExtResource("ext_103")]
+[node name="FrontTenDoor" parent="Props" unique_id=1820956204 instance=ExtResource("ext_104")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, -10.88)
 address = "10"
 paint = "#c8a23a"
@@ -8095,10 +8096,11 @@ lines = [["No. 10", 0.3, 1.0, 1.5, 0.02, "#1d1d1f"], ["FRONT", 0.3, 1.0, 1.1, 0.
 [node name="Bones" parent="Props" unique_id=1255014335 instance=ExtResource("ext_40")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 11, 0, -2.1)
 
-[node name="BonesDoor" parent="Props" unique_id=2103244787 instance=ExtResource("ext_103")]
+[node name="BonesDoor" parent="Props" unique_id=2103244787 instance=ExtResource("ext_104")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 11, 0, -1.6)
 address = "12"
 paint = "#b9b6ae"
+bell_at = Vector3(0.65, 1.15, 0.075)
 
 [node name="SawhorseA" parent="Props" unique_id=161699925 instance=ExtResource("ext_82")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 13.4, 0, -0.4)
@@ -8106,11 +8108,11 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 13.4
 [node name="SawhorseB" parent="Props" unique_id=161699926 instance=ExtResource("ext_82")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14.5, 0, -0.4)
 
-[node name="SawhorseTop" parent="Props" unique_id=2145067303 instance=ExtResource("ext_66")]
+[node name="SawhorseTop" parent="Props" unique_id=2145067303 instance=ExtResource("ext_97")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.95, 0, -0.4)
 
 [node name="Plan" parent="Props" unique_id=103605427 instance=ExtResource("ext_25")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 13.95, 0.8, -0.4)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 13.95, 0.774, -0.4)
 text = "suburb/plan"
 
 [node name="BonesChair" parent="Props" unique_id=686148326 instance=ExtResource("ext_43")]
@@ -8200,7 +8202,7 @@ standing = true
 [node name="SkyChair" parent="Props" unique_id=329100166 instance=ExtResource("ext_43")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 19.3, 3, 14.25)
 
-[node name="Trolley" parent="Props" unique_id=653953491 instance=ExtResource("ext_98")]
+[node name="Trolley" parent="Props" unique_id=653953491 instance=ExtResource("ext_99")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 3, 14.85)
 
 [node name="BackLight1" parent="Props" unique_id=416737506 instance=ExtResource("ext_70")]

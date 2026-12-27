@@ -1465,7 +1465,7 @@
     {"id": "trade_back_tools", "kind": "haunted_trade_back_tools", "at": [8.09, -11.5], "y": 1.65, "yaw": 90, "storey": 1},
     {"id": "trade_back_boards", "kind": "haunted_trade_back_boards", "at": [8.6, -14.75], "storey": 1},
     {"id": "trade_back_shavings", "kind": "haunted_trade_back_shavings", "at": [9.35, -11.6], "storey": 1},
-    {"id": "trade_back_lid", "kind": "haunted_trade_back_sawhorse_lid", "at": [13, -13.95], "yaw": 90, "storey": 1},
+    {"id": "trade_back_lid", "kind": "haunted_trade_back_sawhorse_lid", "at": [15, -13.9], "yaw": 90, "storey": 1},
     {"id": "trade_back_clock", "kind": "haunted_trade_back_clock", "at": [8.09, -8.3], "y": 1.5, "yaw": 90, "storey": 1},
     {"id": "trade_back_broom", "kind": "haunted_trade_back_broom", "at": [8.1, -9.55], "yaw": 90, "storey": 1},
     {"id": "trade_back_boots", "kind": "haunted_trade_back_boots", "at": [10.6, -5.28], "yaw": 180, "storey": 1},
