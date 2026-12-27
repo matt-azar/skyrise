@@ -953,7 +953,15 @@
       {"size": [1.2, 0.84, 0.7], "at": [0, 0, 0], "material": "#f2e6d6 r0.4", "radius": 0.02},
       {"size": [1.28, 0.05, 0.78], "at": [0, 0.84, 0], "material": "#1d1f24 r0.4", "solid": false},
       {"size": [1.18, 0.006, 0.68], "at": [0, 0.888, 0], "material": "#f4f8ff g0.9", "solid": false},
-      {"size": [1, 0.5, 0.012], "at": [0, 0.2, 0.352], "material": "#eaa888 r0.6", "solid": false}
+      {"size": [1, 0.5, 0.012], "at": [0, 0.2, 0.352], "material": "#eaa888 r0.6", "solid": false},
+      {"size": [1.16, 0.07, 0.66], "at": [0, 0, 0], "material": "#1d1f24 r0.4", "solid": false, "radius": 0.01},
+      {"size": [0.008, 0.68, 0.008], "at": [-0.54, 0.1, 0.353], "material": "#cbbfae r0.5", "solid": false},
+      {"size": [0.008, 0.68, 0.008], "at": [0, 0.1, 0.353], "material": "#cbbfae r0.5", "solid": false},
+      {"size": [0.008, 0.68, 0.008], "at": [0.54, 0.1, 0.353], "material": "#cbbfae r0.5", "solid": false},
+      {"size": [1.12, 0.008, 0.008], "at": [0, 0.12, 0.353], "material": "#cbbfae r0.5", "solid": false},
+      {"size": [1.12, 0.008, 0.008], "at": [0, 0.77, 0.353], "material": "#cbbfae r0.5", "solid": false},
+      {"size": [0.035, 0.016, 0.035], "at": [0.56, 0.78, 0.358], "material": "#c84a38 r0.4", "solid": false, "turn": [90, 0, 0], "shape": "cylinder"},
+      {"size": [0.016, 0.008, 0.016], "at": [0.49, 0.78, 0.355], "material": "#7ae08a r0.4 g1.5", "solid": false, "turn": [90, 0, 0], "shape": "cylinder"}
     ]},
     "mall_photo_frames": {"merge": true, "script": "res://game/props/mall/west16/photo_wall.gd", "boxes": [
       {"size": [0.66, 0.51, 0.02], "at": [-2.0985, 1.495, 0.01], "material": "#f8f4ea r0.7", "solid": false},
