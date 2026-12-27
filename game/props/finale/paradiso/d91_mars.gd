@@ -16,6 +16,7 @@ const THREAD := preload("res://game/props/finale/paradiso/d91_thread.gdshader")
 const HALO := preload("res://game/props/finale/paradiso/d91_halo.gdshader")
 const HALO_LOW := preload("res://game/props/finale/paradiso/d91_halo_low.gdshader")
 const LAND := preload("res://game/props/finale/paradiso/d91_land.gdshader")
+const LAND_LOW := preload("res://game/props/finale/paradiso/d91_land_low.gdshader")
 const DUST := preload("res://art/textures/d91/dust.webp")
 const MEET := Vector3(0, 19.4, -4) # These are the same as in tools/finale/land/d91.py.
 const REACH := 54.0
@@ -43,6 +44,7 @@ var lifting := 0 ## 1 up, -1 down.
 var _beams: Array[ShaderMaterial] = []
 var _worn: Array[ShaderMaterial] = [] # Everything that mirrors the beams.
 var _sparks: ShaderMaterial
+var _was_low := _is_low()
 var _thread: ShaderMaterial
 var _halo: ShaderMaterial
 var _own: FinaleSouls
@@ -401,11 +403,13 @@ func _shine() -> void:
 		worn.set_shader_parameter(&"cross_energy", glow)
 		worn.set_shader_parameter(&"wave", _wave)
 		worn.set_shader_parameter(&"together", _burst)
-	var beam_shader := BEAM_LOW if _is_low() else BEAM
-	if _beams[0].shader != beam_shader:
+	if _is_low() != _was_low:
+		_was_low = _is_low()
 		for beam: ShaderMaterial in _beams:
-			beam.shader = beam_shader
-		_halo.shader = HALO_LOW if _is_low() else HALO
+			beam.shader = BEAM_LOW if _was_low else BEAM
+		_halo.shader = HALO_LOW if _was_low else HALO
+		for worn: ShaderMaterial in _worn:
+			_suit(worn)
 	for beam: ShaderMaterial in _beams:
 		beam.set_shader_parameter(&"energy", (glow - 0.75 * _burst) * (1.0 - 0.6 * _gather)) # The sparks have left them, or make room.
 		beam.set_shader_parameter(&"own", mine)
@@ -421,12 +425,19 @@ func _shine() -> void:
 	_thread.set_shader_parameter(&"energy", 0.95 + 0.35 * _dusk + 0.8 * _burst)
 
 
-## Low has shaders of its own for the beams and the brightness where they meet. The choice can change at any time.
+## Low has shaders of its own for the stone, the beams and the brightness where they meet. The choice can change at any time.
 func _is_low() -> bool:
 	return float(Settings.in_use().finale_detail) < 0.25
 
 
+## Gives the stone the shader that goes with the graphics chosen.
+func _suit(material: ShaderMaterial) -> void:
+	if material.shader == LAND or material.shader == LAND_LOW:
+		material.shader = LAND_LOW if _is_low() else LAND
+
+
 func _dress(material: ShaderMaterial) -> void:
+	_suit(material)
 	var there := to_global(MEET)
 	material.set_shader_parameter(&"cross_at", Vector4(there.x, there.y, there.z, REACH))
 	_worn.append(material)
