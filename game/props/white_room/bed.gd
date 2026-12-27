@@ -45,7 +45,7 @@ func _ready() -> void:
 
 func _grow_old(age: int, _instant: bool) -> void:
 	_slept_in = age == WhiteRoom.ABED
-	_cover.rotation.y = 0.035 if age >= WhiteRoom.ABED else 0.0
+	_cover.rotation.y = 0.018 if age >= WhiteRoom.ABED else 0.0
 
 
 ## Someone is in the bed only while the player is somewhere else.
