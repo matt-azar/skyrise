@@ -263,7 +263,7 @@ func test_lab_hangar_small_things_work() -> void:
 	equal(days.days, LabHangarDays.DAYS + 1, "days on the board")
 	equal(JSON.parse_string(JSON.stringify(days.capture())) as float, LabHangarDays.DAYS + 1.0, "days saved")
 	var tractor := await enter("HangarTractor") as LabHangarTractor
-	await stand(tractor, Vector3(1.0, 0, -0.35))
+	await stand(tractor, Vector3(1.25, 0, -0.55))
 	await use(tractor.get_node(^"Seat1") as Interactable, "the tractor's seat")
 	await get_tree().create_timer(0.8).timeout
 	for what: String in ["Start the engine", "Turn on the headlamps", "Sound the horn"]:

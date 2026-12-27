@@ -16,9 +16,6 @@ var _rest := 0.0
 func _ready() -> void:
 	var face := pivot(Vector3(-0.98, 1.36, 0))
 	face.rotation_degrees = Vector3(0, 90, 0)
-	var made := BowlingAssembly.new()
-	made.lathe([Vector2(0.27, 0), Vector2(0.27, 0.1), Vector2(0.25, 0.12), Vector2(0.235, 0.12), Vector2(0.235, 0.105), Vector2(0, 0.105)], Vector3(0, 0, -0.105), LabHangarKit.SAND, Vector3(90, 0, 0), 32)
-	part(made.build(), Vector3.ZERO, face)
 	LabHangarKit.faces(face, [["scale", Vector2(0.33, 0.33), Vector3(0, 0, 0.004)]])
 	_needle = LabHangarKit.needle(face, Vector2.ZERO, 0.165, 0.0)
 	handle("Tap the dial", Vector3(0.5, 0.5, 0.2), Vector3(0, 0, 0.04), func(_player: Player) -> void:

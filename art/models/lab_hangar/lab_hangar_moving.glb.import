@@ -1,0 +1,43 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://bygdlw7dcywfd"
+path="res://.godot/imported/lab_hangar_moving.glb-823893ec0b10bb1d6a473e447ce795ce.scn"
+
+[deps]
+
+source_file="res://art/models/lab_hangar/lab_hangar_moving.glb"
+dest_files=["res://.godot/imported/lab_hangar_moving.glb-823893ec0b10bb1d6a473e447ce795ce.scn"]
+
+[params]
+
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.05
+meshes/generate_lods=true
+animation/import=false
+_subresources={
+"materials": {
+"lab_model_crackle": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://art/materials/lab_model_crackle.tres",
+"use_external/path": "res://art/materials/lab_model_crackle.tres"
+},
+"lab_model_enamel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://art/materials/lab_model_enamel.tres",
+"use_external/path": "res://art/materials/lab_model_enamel.tres"
+},
+"lab_model_steel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://art/materials/lab_model_steel.tres",
+"use_external/path": "res://art/materials/lab_model_steel.tres"
+},
+"lib_model_oak": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://art/materials/lib_model_oak.tres",
+"use_external/path": "res://art/materials/lib_model_oak.tres"
+}
+}
+}

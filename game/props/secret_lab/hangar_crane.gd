@@ -22,7 +22,7 @@ const LOADS: Array[Dictionary] = [
 ]
 ## Where nothing may be set down.
 const TAKEN: Array[Rect2] = [
-	Rect2(-20, -12.6, 1.75, 8.3), Rect2(-20, -15, 2.9, 2.6), Rect2(-4.6, -4.4, 3.8, 2.2), Rect2(-4.6, -15, 5.2, 2.6), Rect2(-2.7, -11.0, 2.3, 3.2),
+	Rect2(-20, -12.6, 1.75, 8.3), Rect2(-20, -15, 2.9, 2.6), Rect2(-4.5, -5.0, 3.5, 2.8), Rect2(-3.6, -15, 4.4, 2.6), Rect2(-2.7, -11.0, 2.3, 3.2), Rect2(-17.7, -7.55, 2.4, 1.1),
 	Rect2(-14.9, -15, 11.9, 2.4), Rect2(-12.2, -4.2, 6.6, 2.2),
 ]
 
@@ -258,7 +258,7 @@ func _is_blocked(at: Vector3) -> bool:
 	var flat := Vector2(at.x, at.z)
 	if foot < OVER and flat.distance_to(MIDDLE) < ROUND + wide:
 		return true
-	for i: int in TAKEN.size() - 2: # Benches, the tractor, the stairs
+	for i: int in TAKEN.size() - 2: # Benches, the tractor, the stairs, the work stand
 		if foot < (4.0 if i == 3 else 2.3) and TAKEN[i].grow(wide - 0.3).has_point(flat):
 			return true
 	for i: int in _loads.size():
@@ -304,24 +304,14 @@ func _build_bridge() -> void:
 			made.cylinder(0.09, 0.07, Vector3(x, 0.01, z), LabHangarKit.STEEL, Vector3(90, 0, 0), 16)
 	made.box(Vector3(0.012, 0.18, 0.9), Vector3(-0.45, 0.14, 0), LabHangarKit.HAZARD)
 	made.box(Vector3(0.012, 0.18, 0.9), Vector3(0.45, 0.14, 0), LabHangarKit.HAZARD)
-	made.text("2 TONS", 0.2, Vector3(0.452, 0.14, 2.2), "#2b2a27 r0.9", "bold", Vector3(0, 90, 0))
-	made.text("2 TONS", 0.2, Vector3(-0.452, 0.14, -2.2), "#2b2a27 r0.9", "bold", Vector3(0, -90, 0))
+	made.text("2 TONS", 0.2, Vector3(0.4262, 0.14, 2.2), "#2b2a27 r0.9", "bold", Vector3(0, 90, 0))
+	made.text("2 TONS", 0.2, Vector3(-0.4262, 0.14, -2.2), "#2b2a27 r0.9", "bold", Vector3(0, -90, 0))
 	part(made.build(), Vector3.ZERO, _bridge)
 	_trolley = pivot(Vector3.ZERO, _bridge)
-	var car := BowlingAssembly.new()
-	car.box(Vector3(1.0, 0.04, 0.62), Vector3(0, -0.02, 0), LabHangarKit.DARK)
-	car.cylinder(0.12, 0.44, Vector3(0, 0.1, 0), LabHangarKit.STEEL, Vector3(0, 0, 90))
-	car.rounded(Vector3(0.24, 0.2, 0.24), 0.03, Vector3(0.05, 0.09, 0.26), "#5f6a5e r0.45")
-	car.cylinder(0.05, 0.16, Vector3(0, -0.08, 0), LabHangarKit.STEEL, Vector3(0, 0, 90), 14)
-	part(car.build(), Vector3.ZERO, _trolley)
+	LabHangarKit.model(_trolley, "hoist")
 	_cable = cylinder(0.012, 1.0, Vector3.ZERO, "#2a2c2c r0.5 m0.5")
 	_block = pivot(Vector3.ZERO)
-	var gear := BowlingAssembly.new()
-	gear.rounded(Vector3(0.2, 0.26, 0.11), 0.02, Vector3(0, 0.3, 0), LabHangarKit.YELLOW)
-	gear.box(Vector3(0.202, 0.05, 0.112), Vector3(0, 0.3, 0), LabHangarKit.MAGENTA)
-	gear.cylinder(0.075, 0.13, Vector3(0, 0.36, 0), LabHangarKit.STEEL, Vector3(90, 0, 0), 16)
-	gear.tube([Vector3(0, 0.18, 0), Vector3(0, 0.1, 0), Vector3(0.06, 0.05, 0), Vector3(0.07, -0.02, 0), Vector3(0.03, -0.075, 0), Vector3(-0.03, -0.075, 0), Vector3(-0.065, -0.03, 0), Vector3(-0.05, 0.015, 0)], 0.02, LabHangarKit.STEEL, 10)
-	part(gear.build(), Vector3.ZERO, _block)
+	LabHangarKit.model(_block, "hook")
 
 
 func _build_load(i: int) -> void:
@@ -332,57 +322,15 @@ func _build_load(i: int) -> void:
 	add_child(body)
 	body.position = Vector3(one.at.x, 0, one.at.y)
 	Blocks.add_shape(body, "Shape", size, Vector3(0, size.y / 2.0, 0))
-	var made := BowlingAssembly.new()
-	match i:
-		0:
-			made.lathe([Vector2(0.3, 0), Vector2(0.36, 0.03), Vector2(0.37, 0.08), Vector2(0.37, 0.5), Vector2(0.34, 0.56), Vector2(0.17, 0.62), Vector2(0.12, 0.68), Vector2(0.12, 0.71), Vector2(0.17, 0.75), Vector2(0.16, 0.8), Vector2(0, 0.8)], Vector3.ZERO, "#34373a r0.55 m0.45", Vector3.ZERO, 36)
-			made.text("1 TON", 0.2, Vector3(0, 0.34, 0.374), "#d8cfa8 r0.7", "serif_bold")
-			made.text("PROPERTY OF THE FRONT OFFICE", 0.034, Vector3(0, 0.17, 0.374), "#d8cfa8 r0.7", "sign")
-			made.text("1 TON", 0.2, Vector3(0.374, 0.34, 0), "#d8cfa8 r0.7", "serif_bold", Vector3(0, 90, 0))
-		1:
-			made.box(Vector3(1.04, 0.84, 0.84), Vector3(0, 0.46, 0), "#a5814f r0.85")
-			for y: float in [0.09, 0.45, 0.82]:
-				made.box(Vector3(1.1, 0.1, 0.9), Vector3(0, y, 0), "#8b6a3e r0.85")
-			for x: float in [-0.45, 0.45]:
-				made.box(Vector3(0.1, 0.86, 0.91), Vector3(x, 0.45, 0), "#8b6a3e r0.85")
-			for turn: float in [0.0, 90.0, 180.0]:
-				var way := Basis(Vector3.UP, deg_to_rad(turn))
-				var out := 0.425 if turn != 90.0 else 0.525
-				made.text("LIGHT BULBS", 0.085, way * Vector3(0, 0.68, out), "#2a2118 r0.9", "bold", Vector3(0, turn, 0))
-				made.text("100 W   5 GROSS", 0.05, way * Vector3(0, 0.25, out), "#2a2118 r0.9", "bold", Vector3(0, turn, 0))
-		2:
-			for z: float in [-0.4, 0.0, 0.4]:
-				made.box(Vector3(1.0, 0.09, 0.1), Vector3(0, 0.045, z), "#8b6a3e r0.85")
-			for x: int in 6:
-				made.box(Vector3(0.14, 0.022, 1.0), Vector3(-0.43 + x * 0.172, 0.1, 0), "#a5814f r0.85")
-			for k: int in 4:
-				var at := Vector3(-0.24 + k % 2 * 0.48, 0.11, -0.24 + k / 2 * 0.48)
-				made.lathe([Vector2(0.22, 0), Vector2(0.23, 0.01), Vector2(0.23, 0.28), Vector2(0.238, 0.29), Vector2(0.23, 0.3), Vector2(0.23, 0.72), Vector2(0.2, 0.74), Vector2(0, 0.735)], at, "#5a3626 r0.45 m0.2" if k != 2 else "#6b4631 r0.45 m0.2", Vector3.ZERO, 22)
-				made.text("COFFEE", 0.09, at + Vector3(0, 0.5, 0.2325), "#e6dfc9 r0.8", "bold")
-				made.text("COFFEE", 0.09, at + Vector3(0.2325, 0.5, 0), "#e6dfc9 r0.8", "bold", Vector3(0, 90, 0))
-			made.box(Vector3(0.98, 0.02, 0.05), Vector3(0, 0.88, 0), LabHangarKit.STEEL)
-			made.box(Vector3(0.05, 0.02, 0.98), Vector3(0, 0.89, 0), LabHangarKit.STEEL)
-	made.tube([Vector3(-0.07, size.y - 0.02, 0), Vector3(-0.05, size.y + 0.1, 0), Vector3(0.05, size.y + 0.1, 0), Vector3(0.07, size.y - 0.02, 0)], 0.014, LabHangarKit.STEEL)
-	if i == 2:
-		for x: float in [-0.45, 0.45]:
-			made.box(Vector3(0.012, 0.35, 0.012), Vector3(x * 0.5, 0.96, 0), LabHangarKit.STEEL, Vector3(0, 0, x * 130))
-	part(made.build(), Vector3.ZERO, body)
+	LabHangarKit.model(body, ["weight", "bulb_crate", "coffee"][i])
 	_loads.append(body)
 
 
 ## The box of buttons that hangs by the south wall.
 func _build_pendant() -> void:
 	const AT := Vector3(-5.2, 0, -2.42)
-	var made := BowlingAssembly.new()
-	made.box(Vector3(0.36, 0.5, 0.02), Vector3(0, 1.75, 0.055), LabHangarKit.SAND)
-	made.box(Vector3(0.05, 0.05, 0.24), Vector3(0, 1.45, -0.05), LabHangarKit.STEEL)
-	made.tube([Vector3(0, 6.1, 0.0), Vector3(0, 3.0, 0.02), Vector3(0.02, 1.7, -0.12), Vector3(0, 1.42, -0.14)], 0.012, LabHangarKit.RUBBER, 6)
-	made.rounded(Vector3(0.12, 0.34, 0.09), 0.02, Vector3(0, 1.24, -0.14), LabHangarKit.YELLOW)
-	for k: int in 6:
-		made.cylinder(0.016, 0.012, Vector3(-0.024 + k % 2 * 0.048, 1.35 - k / 2 * 0.055, -0.19), LabHangarKit.DARK if k < 4 else LabHangarKit.STEEL, Vector3(90, 0, 0), 12)
-	made.cylinder(0.022, 0.016, Vector3(0, 1.14, -0.19), LabHangarKit.MAGENTA, Vector3(90, 0, 0), 14)
 	var box_here := pivot(AT)
-	part(made.build(), Vector3.ZERO, box_here)
+	LabHangarKit.model(box_here, "pendant")
 	LabHangarKit.faces(box_here, [["crane_plate", Vector2(0.3, 0.42), Vector3(0, 1.75, 0.043), Vector3(0, 180, 0)]])
 	_station = station("Drive the crane", "[W] [A] [S] [D]  Travel      [Shift] up  [Ctrl] down      [Space]  Hook on or let go      [Esc]  Step back",
 			Vector3(0.3, 0.5, 0.3), AT + Vector3(0, 1.28, -0.15), AT + Vector3(0, 1.6, -1.0), AT + Vector3(0, 1.3, 0))

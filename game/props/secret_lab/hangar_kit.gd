@@ -4,6 +4,7 @@ class_name LabHangarKit
 
 const SHEETS := "res://data/secret_lab/hangar_sheets.json"
 const FOLDER := "res://art/textures/lab_hangar/"
+const MODELS := "res://art/models/lab_hangar/lab_hangar_moving.glb" # By tools/secret_lab/hangar_models.py
 const IVORY := "lab_ivory"
 const SAND := "#b7a27c r0.45"
 const STONE := "#8d8b80 r0.55"
@@ -23,7 +24,32 @@ const LAMP_GREEN := "#7dffa0 g2"
 const LAMP_RED := "#ff4a3a g2"
 
 static var _places: Dictionary = {}
+static var _models: Dictionary[String, Array] = {} # The meshes of each named model
 static var _papers: Dictionary[String, StandardMaterial3D] = {}
+
+
+## Hangs a sculpted model on something that moves. Gives its meshes, one for each finish.
+static func model(parent: Node3D, thing: String, at := Vector3.ZERO, turn := Vector3.ZERO) -> Array[MeshInstance3D]:
+	if _models.is_empty():
+		var found: Dictionary[String, Array] = {} # Given over whole, because floors are also read on other threads
+		var scene := (load(MODELS) as PackedScene).instantiate()
+		for child: Node in scene.get_children():
+			var id := String(child.name).get_slice("__", 0)
+			if not found.has(id):
+				found[id] = []
+			found[id].append((child as MeshInstance3D).mesh)
+		scene.free()
+		_models = found
+	var made: Array[MeshInstance3D] = []
+	for mesh: Mesh in _models[thing]:
+		var one := MeshInstance3D.new()
+		one.mesh = mesh
+		one.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+		one.position = at
+		one.rotation_degrees = turn
+		parent.add_child(one)
+		made.append(one)
+	return made
 
 
 ## Printed faces as one mesh for each sheet. Each is [name, size, at, turn in degrees].

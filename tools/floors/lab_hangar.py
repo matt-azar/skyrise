@@ -12,6 +12,11 @@ UP = GALLERY
 script = lambda name: f"secret_lab/hangar_{name}"
 
 
+def sculpted(name, x=0, y=0, z=0, yaw=0):
+    """A model of tools/secret_lab/hangar_models.py among a prop's boxes."""
+    return made(name, x, y, z, yaw, kit="lab_hangar")
+
+
 def ngon(cx, cz, r, start, end, n): return [(cx + r * math.sin(math.radians(a)), cz - r * math.cos(math.radians(a)), a) for a in (start + (end - start) * (i + .5) / n for i in range(n))]
 
 
@@ -69,9 +74,9 @@ def floor_marks():
     for x in (-10.7, -7.3): line(x, -3.2, x, -2.45)
     for k in range(5): line(-10.2 + k * .6, -2.95, -9.9 + k * .6, -2.95, .1)
     line(-14.6, -14.55, -3.4, -14.55, .1, "#a81f6b r0.7")
-    for x0, z0, x1, z1 in ((-19.4, -3.95, -18, -2.6), (-16.85, -3.95, -15.75, -2.75), (-2.2, -7.0, -.8, -5.6), (-3.9, -4.15, -1.4, -2.5)): # Where the loads and the tractor stand
+    for x0, z0, x1, z1 in ((-19.4, -3.95, -18, -2.6), (-16.85, -3.95, -15.75, -2.75), (-2.2, -7.0, -.8, -5.6), (-4.35, -4.95, -1.1, -3.05)): # Where the loads and the tractor stand
         for a in ((x0, z0, x1, z0), (x0, z1, x1, z1), (x0, z0, x0, z1), (x1, z0, x1, z1)): line(*a, .06)
-    p += [b(4.0, .022, .3, -1.72 - ox, 0, -8.6 - oz, RUBBER, r=.01), b(4.0, .024, .03, -1.72 - ox, 0, -8.76 - oz, paint), b(4.0, .024, .03, -1.72 - ox, 0, -8.44 - oz, paint)] # The coils' cables, on their way to the gallery
+    for k in range(4): p += sculpted("cable_ramp", -3.22 + k - ox, 0, -8.6 - oz) # Over the coils' cables, on their way to the gallery
     for k in range(3): p.append(tube([[.24 - ox, .02, -8.68 + k * .08 - oz], [.3 - ox, .4, -8.68 + k * .08 - oz], [.3 - ox, 2.95, -8.68 + k * .08 - oz]], .022, RUBBER, sides=6))
     # Drains and a plate or two, so the slab isn't bare
     for x, z in ((-16.6, -7.4), (-1.0, -11.4)):
@@ -80,140 +85,81 @@ def floor_marks():
 
 
 # --- Furniture
-def console():
-    p = []
-    for i, x in enumerate((-2.07, -.69, .69, 2.07)):
-        shape = [(-.27, 0), (-.27, .09), (-.33, .1), (-.33, .775), (-.033, .895), (.01, 1.092), (.05, 1.11), (.31, 1.11), (.31, 0)]
-        p.append(prism(shape, 1.34, x, 0, 0, SAND, turn=[0, 90, 0]))
-        p += [b(1.3, .5, .012, x, .19, .331, IVORY), b(.5, .012, .012, x, .6, .34, ALUMINUM), b(1.36, .03, .05, x, .765, .33, ALUMINUM, r=.01)]
-        p += [b(.4, .012, .006, x - .3, .27 + k * .03, .339, DARK) for k in range(5)] + [b(.4, .012, .006, x + .3, .27 + k * .03, .339, DARK) for k in range(5)]
-        p.append(b(.03, .3, .008, x - .57, .27, .335, HAZARD))
-    for x in (-2.75, -1.38, 0, 1.38, 2.75): p.append(prism([(-.335, 0), (-.335, .785), (-.036, .905), (.007, 1.1), (.05, 1.12), (.32, 1.12), (.32, 0)], .035, x, 0, 0, STONE, turn=[0, 90, 0]))
-    p.append(hit(5.54, 1.1, .64, 0, 0, 0))
-    return prop(p, merge=True, lods=True, script=script("console"))
+def console(): return prop([*sculpted("console"), hit(5.54, 1.1, .64, 0, 0, 0)], merge=True, lods=True, script=script("console"))
 
 
 def chair():
     return prop([hit(.44, .45, .44, 0, 0, 0), *seat("steno_olive")], merge=True, seats=[{"at": [0, .48, .02], "size": [.52, .95, .52]}])
 
 
-def racks():
-    p = []
-    for x in (-.7, 0, .7):
-        if x:
-            p += [b(.66, 2.0, .56, x, .06, 0, IVORY, r=.012), b(.56, .7, .008, x, .2, .283, SAND)]
-            p += [b(.46, .014, .008, x, .3 + k * .045, .288, DARK) for k in range(10)]
-            p += [b(.05, .012, .02, x + .2, 1.2, .29, ALUMINUM)]
-        else: # The rectifier is hollow
-            p += [b(.66, 2.0, .02, 0, .06, -.27, DARK), b(.02, 2.0, .56, -.32, .06, 0, IVORY), b(.02, 2.0, .56, .32, .06, 0, IVORY), b(.66, .2, .56, 0, 1.87, 0, IVORY), b(.66, .12, .56, 0, .06, 0, IVORY), b(.62, .02, .5, 0, .6, 0, STEEL), b(.62, .02, .5, 0, 1.1, 0, STEEL)]
-    p += [b(2.1, .06, .5, 0, 0, 0, DARK), b(2.0, .1, .012, 0, 1.94, .286, STONE), hit(2.08, 2.06, .58, 0, 0, 0)]
-    p += [tube([[x, 2.05, -.1], [x, 2.6, -.12], [x, 2.9, -.14]], .03, RUBBER, sides=6) for x in (-.8, -.6, -.1, .1, .6, .8)]
-    return prop(p, merge=True, lods=True, script=script("racks"))
+def racks(): return prop([*sculpted("racks"), hit(2.08, 2.06, .58, 0, 0, 0)], merge=True, lods=True, script=script("racks"))
 
 
-def table():
-    return prop([b(1.5, .04, .62, 0, .72, 0, "#8a7a5c r0.45", r=.008), b(1.44, .1, .56, 0, .62, 0, STONE)] + [b(.04, .62, .04, x, 0, z, STEEL) for x in (-.7, .7) for z in (-.25, .25)]
-                + [b(1.4, .02, .02, 0, .2, -.25, STEEL), *standing_book(.28, .024, .21, .5, .761, -.12, "brown", "lying", 8), *standing_book(.26, .022, .2, .5, .785, -.12, "green", "lying", -5), b(.2, .05, .1, -.6, .76, -.18, STONE, r=.01)] + [cyl(.012, .15, -.62 + k * .03, .8, -.18, m) for k, m in enumerate(("#e0b01c r0.5", "#7a2b22 r0.5", "lab_black"))] + [hit(1.5, .76, .62, 0, 0, 0)], merge=True)
+def table(): return prop([*sculpted("table"), hit(1.5, .76, .62, 0, 0, 0)], merge=True, lods=True)
 
 
 def binders():
-    p = [b(.03, 1.9, .3, x, 0, 0, STEEL) for x in (-.5, .5)] + [b(1.0, .02, .3, 0, y, 0, STEEL) for y in (.1, .5, .9, 1.3, 1.7)] + [hit(1.03, 1.9, .3, 0, 0, 0)]
-    inks = (STONE, "#4b5864 r0.7", "#5d4a3a r0.7", "#6d7a5c r0.7", STONE)
+    p = [*sculpted("bookcase"), hit(1.03, 1.9, .3, 0, 0, 0)]
+    kinds = (("gray", .06), ("blue", .075), ("brown", .05), ("green", .065), ("gray", .06))
     for row in range(4):
-        x = -.45
-        k = row
-        while x < .4:
-            w = (.05, .065, .08, .06)[k % 4]
-            if (k * 7 + row) % 6: p.append(b(w - .004, .3 + (k % 3) * .015, .22, x + w / 2, .12 + row * .4, .02, inks[(k * 3 + row) % 5])); p.append(b(w * .6, .08, .004, x + w / 2, .28 + row * .4, .131, PAPER))
-            x += w; k += 1
-    return prop(p, merge=True)
+        x, k = -.475, row
+        while True:
+            name, w = kinds[(k * 3 + row) % 5]
+            if x + w > .475: break
+            if (k * 7 + row) % 6: p += sculpted(f"binder_{name}", x + w / 2, .1005 + row * .4, .004 + (k * 5 % 3) * .006)
+            x += w + .003; k += 1
+    return prop(p, merge=True, lods=True)
 
 
 def scrap_bench():
-    p = [b(2.1, .07, .78, 0, .85, 0, "#6b6d6c r0.45 m0.7", r=.01), b(2.0, .06, .68, 0, .25, 0, STEEL)] + [b(.09, .85, .09, x, 0, z, STONE) for x in (-.95, .95) for z in (-.3, .3)]
-    p += [b(2.1, .75, .03, 0, 1.0, -.375, STONE), b(2.1, .03, .1, 0, 1.75, -.35, STEEL), hit(2.1, .92, .78, 0, 0, 0), hit(2.1, .85, .06, 0, .92, -.36)]
-    # The clamp at the sheet's left end
-    p += [b(.07, .12, .3, -.315, .92, .02, "#4f5a4e r0.45 m0.3", r=.01), b(.07, .035, .3, -.315, 1.055, .02, "#4f5a4e r0.45 m0.3", r=.01), cyl(.02, .12, -.33, 1.06, .02, STEEL), b(.02, .02, .14, -.33, 1.17, .02, STEEL)]
-    # Bins of scrap that nobody has managed to use up
-    for x in (-.8, .78):
-        p += [b(.3, .14, .02, x, .92, -.02 + dz, SAND) for dz in (-.25, -.02)] + [b(.02, .14, .25, x + dx, .92, -.155, SAND) for dx in (-.15, .15)]
-        p += [b(.12 + k * .01, .003, .1, x - .06 + k * .025, .95 + k * .018, -.15, "#b9bcc6 r0.22 m0.9", turn=[20 * (k % 3 - 1), 37 * k, 14 * (k % 2)]) for k in range(6)]
-    # Gas bottles beside it, and the hoses' gauges
-    for x, m in ((1.25, "#7a2b22 r0.5"), (1.5, "#3c5a44 r0.5")): p += [lathe([[.1, 0], [.11, .02], [.11, 1.05], [.08, 1.17], [.03, 1.22], [.03, 1.3], [0, 1.3]], x, 0, -.2, m, sides=20), cyl(.05, .03, x, 1.3, -.2, STEEL), cyl(.06, .025, x + .06, 1.22, -.14, IVORY, turn=[90, 0, 0])]
-    p += [b(.56, .03, .02, 1.375, .8, -.08, STEEL), hit(.5, 1.3, .26, 1.375, 0, -.2)]
-    p += [b(.16, .012, .16, x, .94, .3, STONE) for x in ()]
-    # A magnifier lamp on an arm
-    p += [cyl(.09, .03, -.62, .92, -.27, STONE), tube([[-.62, .94, -.27], [-.6, 1.4, -.3], [-.36, 1.62, -.16]], .012, STEEL, sides=6), lathe([[.1, 0], [.11, .02], [.07, .06], [.02, .08], [0, .08]], -.32, 1.6, -.14, SAND, sides=20), cyl(.16, .006, -.32, 1.598, -.14, "#fff0d0 g1.4")]
+    p = [*sculpted("scrap_bench"), hit(2.1, .92, .78, 0, 0, 0), hit(2.1, .82, .06, 0, .92, -.36), hit(.54, 1.3, .3, 1.37, 0, -.2)]
+    p += stored("crate_dark", .42, .24, .34, -.6, .3, 0) + file_box(.34, .22, .28, -.12, .3, .02, tone="gray") + stored("tool_box_green", .42, .2, .2, .42, .3, .02)
     return prop(p, merge=True, lods=True, script=script("scrap"))
 
 
 def workbench():
-    p = [b(2.2, .07, .72, 0, .85, 0, WOOD, r=.008), b(2.1, .05, .6, 0, .2, 0, OLDWOOD)] + [b(.1, .85, .1, x, 0, z, OLDWOOD) for x in (-1.0, 0, 1.0) for z in (-.28, .28)] + [hit(2.2, .92, .72, 0, 0, 0)]
-    # Drill press
-    g = "#5f6a5e r0.45 m0.2"
-    p += [b(.3, .04, .36, .62, .92, -.04, g, r=.01), cyl(.06, .78, .62, .96, -.18, ALUMINUM), b(.24, .025, .22, .62, 1.1, .0, STEEL, r=.006), b(.16, .22, .42, .62, 1.42, -.06, g, r=.03), b(.18, .07, .46, .62, 1.62, -.07, g, r=.03), cyl(.12, .16, .62, 1.38, -.26, DARK), b(.1, .05, .1, .62, 1.12, .0, WOOD)]
-    # Vise
-    p += [b(.17, .05, .2, .12, .92, .18, "#4f5a4e r0.45 m0.3", r=.01), b(.14, .1, .06, .12, 1.0, .18, "#4f5a4e r0.45 m0.3", r=.008), b(.06, .04, .2, .12, .99, .2, STEEL)]
-    # Hot plate, percolator and mugs
-    p += [b(.24, .05, .24, -.52, .92, .02, IVORY, r=.012), cyl(.17, .012, -.52, .97, .02, DARK), cyl(.13, .004, -.52, .981, .02, "#ff7a3a g1.2"), cyl(.02, .014, -.44, .94, .142, BAKELITE, turn=[90, 0, 0])]
-    p += [lathe([[.07, 0], [.075, .01], [.06, .16], [.056, .2], [.05, .22], [.02, .235], [.018, .25], [0, .25]], -.52, .986, .02, ALUMINUM, sides=22), tube([[-.45, 1.03, .02], [-.41, 1.1, .02], [-.39, 1.17, .02]], .012, ALUMINUM), tube([[-.58, 1.16, .02], [-.65, 1.15, .02], [-.65, 1.03, .02], [-.595, 1.01, .02]], .01, BAKELITE), cyl(.034, .045, -.52, 1.235, .02, "#d8d2c0 r0.1")]
-    for k in range(3): p += made("basement_mug_white", -.88 + k * .11, .92, -.22, 60 + k * 70, .9, kit="basement_mug_white")
-    # Pegboard with the tools' shapes painted on it
-    p += [b(2.2, .9, .03, 0, 1.0, -.345, "#b9a889 r0.85"), hit(2.2, .9, .06, 0, .95, -.34)]
-    for x, w, h in ((-.95, .05, .26), (-.84, .04, .3), (-.74, .045, .22), (-.2, .06, .3), (-.08, .05, .24), (.98, .05, .3)): p += [b(w, h, .004, x, 1.45, -.329, "#7d6d51 r0.9"), b(w * .6, h * .94, .014, x, 1.455, -.32, STEEL), b(w * .8, h * .35, .022, x, 1.44, -.32, "#7a2b22 r0.6")]
-    p += [b(.3, .02, .15, -.45, 1.5, -.27, STEEL)] + [cyl(.06, .1, -.55 + k * .075, 1.52, -.27, m) for k, m in enumerate(("#a9712e r0.5", ALUMINUM, "#3c5a44 r0.6"))]
-    p += stored("tool_box_green", .36, .2, .2, -.52, .25, 0) + file_box(.3, .16, .24, -.1, .25, 0, tone="gray") + stored("crate_dark", .32, .18, .26, .3, .25, 0) + stored("tool_box_red", .36, .2, .2, .7, .25, 0)
+    p = [*sculpted("workbench"), *sculpted("percolator_glass", -.52, .92 + .066 + .226, .02), hit(2.2, .92, .72, 0, 0, 0), hit(2.2, .9, .06, 0, .95, -.34)]
+    for x, z, yaw in ((-.71, -.23, 70), (-.62, -.27, 200)): p += made("basement_mug_white", x, .92, z, yaw, .9, kit="basement_mug_white")
+    p += stored("tool_box_green", .40, .2, .2, -.66, .272, .02, 4) + file_box(.3, .2, .26, -.24, .272, 0, tone="gray") + stored("crate_dark", .36, .24, .3, .34, .272, 0) + stored("tool_box_red", .40, .2, .2, .76, .272, .03, -6)
     return prop(p, merge=True, lods=True, script=script("workbench"))
 
 
-def chest():
-    p = [b(.86, .86, .5, 0, .16, -.02, STONE, r=.012), b(.88, .03, .54, 0, 1.07, -.01, STEEL, r=.008), b(.8, .05, .46, 0, 1.1, -.02, SAND, r=.01), hit(.88, 1.1, .52, 0, 0, -.02)]
-    p = [b(.03, .94, .5, x, .14, -.02, STONE) for x in (-.425, .425)] + [b(.86, .94, .02, 0, .14, -.26, STONE), b(.86, .03, .5, 0, .13, -.02, STONE), b(.89, .05, .53, 0, 1.075, -.01, STONE, r=.01), hit(.88, 1.12, .5, 0, 0, -.03)]
-    p += [q for x in (-.36, .36) for z in (-.2, .17) for q in (cyl(.1, .04, x, .03, z, RUBBER, turn=[0, 0, 90]), b(.06, .05, .06, x, .09, z, STEEL))]
-    p += [tube([[.45, .75, -.16], [.5, .77, -.16], [.5, .77, .12], [.45, .75, .12]], .012, ALUMINUM, sides=6), b(.3, .06, .16, -.15, 1.125, -.1, "#7a2b22 r0.5", r=.01), cyl(.09, .05, .26, 1.125, -.05, YELLOW)]
-    return prop(p, merge=True, lods=True, script=script("chest"))
+def chest(): return prop([*sculpted("chest_body"), hit(.88, 1.12, .5, 0, 0, -.03)], merge=True, lods=True, script=script("chest"))
 
 
 def locker(n):
-    p = [b(.44, 1.8, .02, 0, .1, -.23, STONE), b(.02, 1.8, .46, -.21, .1, 0, STONE), b(.02, 1.8, .46, .21, .1, 0, STONE), b(.44, .02, .46, 0, .1, 0, STONE), b(.44, .02, .46, 0, 1.88, 0, STONE), b(.4, .015, .4, 0, 1.55, -.02, STONE), b(.44, .1, .4, 0, 0, -.02, DARK), hit(.44, 1.9, .44, 0, 0, -.01)]
-    if n == 0: p += [b(.3, .9, .1, 0, .55, -.05, "#5d6b78 r0.95", r=.04), b(.08, .5, .08, -.17, .85, -.05, "#5d6b78 r0.95", r=.035, turn=[0, 0, -6]), b(.08, .5, .08, .16, .85, -.05, "#5d6b78 r0.95", r=.035, turn=[0, 0, 6]), b(.11, .1, .28, -.08, .12, 0, "#3a2a1e r0.6", r=.03), b(.11, .1, .28, .08, .12, 0, "#3a2a1e r0.6", r=.03), b(.22, .13, .2, 0, 1.565, 0, "#2e3b45 r0.4 m0.3", r=.01)]
-    else: p += [q for k in range(12) for q in (b(.115, .115, .115, -.13 + k % 3 * .125, .12 + k // 3 * .12, -.06, ("#c9b18a r0.9", "#d6c39f r0.9")[k % 2]),)] + [b(.2, .24, .02, 0, 1.0, -.21, PAPER), b(.3, .06, .2, 0, 1.565, 0, "#7a2b22 r0.9", r=.02)]
-    return prop(p, merge=True, script="hinged")
+    p = [*sculpted("locker_body"), hit(.44, 1.9, .44, 0, 0, -.01)]
+    if n == 0: return prop(p + made("coat_rain", .02, 1.44, -.04, 78, .72), [model("basement_boots_black", 0, .114, .02), model("basement_thermos_red", -.1, 1.564, -.02)], merge=True, script=script("locker"))
+    for row in range(5): p += carton(.19, .15, .19, -.097, .114 + row * .152, -.08, seed=0) + (carton(.19, .15, .19, .099, .114 + row * .152, -.08, seed=0) if row < 4 else [])
+    return prop(p + stored("file_gray", .34, .2, .28, 0, 1.564, -.02), merge=True, script=script("locker"))
 
 
-def trolley():
-    p = [b(.95, .03, .55, 0, y, 0, STONE, r=.006) for y in (.35, .83)] + [b(.95, .05, .012, 0, y, z, STONE) for y in (.35, .81) for z in (-.27, .27)] + [cyl(.028, .84, x, .06, z, STEEL) for x in (-.45, .45) for z in (-.25, .25)]
-    p += [cyl(.1, .035, x, .0, z, RUBBER, turn=[0, 0, 90]) for x in (-.45, .45) for z in (-.25, .25)] + [tube([[-.47, .84, -.22], [-.58, .95, -.22], [-.58, .95, .22], [-.47, .84, .22]], .012, STEEL, sides=6), hit(.95, .86, .55, 0, 0, 0)]
-    p += [*carton(.36, .16, .24, .15, .38, 0), b(.2, .1, .2, -.25, .38, .05, "#7a2b22 r0.5", r=.01), b(.3, .004, .24, .3, .86, .05, "#7a7468 r0.95", turn=[0, 12, 0])]
-    return prop(p, merge=True)
+def trolley(): return prop([*sculpted("trolley"), hit(.95, .86, .55, 0, 0, 0), hit(.12, .95, .5, -.53, 0, 0)], merge=True, lods=True)
 
 
 def scale():
-    m = "#7d7f7c r0.5 m0.5"
-    p = [b(1.5, .045, 1.5, 0, 0, 0, m, solid=True), b(1.42, .003, 1.42, 0, .045, 0, "plant_plate")] + [b(1.52, .05, .05, 0, 0, z, YELLOW) for z in (-.76, .76)] + [b(.05, .05, 1.52, .76, 0, 0, YELLOW)]
-    p += [b(.16, .06, .5, -.86, 0, 0, STONE), b(.12, 1.05, .16, -1.0, 0, 0, SAND, r=.02), hit(.26, 1.7, .5, -1.0, 0, 0)]
-    return prop(p, merge=True, script=script("scale"))
+    return prop([*sculpted("scale"), b(1.5, .044, 1.5, 0, 0, 0, "none", solid=True), hit(.26, 1.7, .5, -1.0, 0, 0)], merge=True, lods=True, script=script("scale"))
 
 
 def tractor():
-    body, dark = SAND, DARK
-    p = [b(.94, .3, 1.94, 0, .3, .05, body, r=.05), b(.72, .42, .9, 0, .56, .56, body, r=.06), b(.5, .34, .02, 0, .56, 1.015, dark)] + [b(.46, .016, .03, 0, .6 + k * .045, 1.02, ALUMINUM) for k in range(7)]
-    p += [b(.98, .12, .12, 0, .3, 1.04, dark, r=.03), b(.98, .1, .02, 0, .31, 1.105, HAZARD), b(.9, .05, .9, 0, .58, -.45, dark, r=.02), b(.7, .32, .06, 0, .55, .17, body, r=.02), b(.46, .24, .1, 0, .86, .24, body, r=.03, turn=[25, 0, 0])]
-    for x in (-.43, .43):
-        for z, r in ((.72, .24), (-.6, .29)):
-            p += [lathe([[r * .62, 0], [r * .9, .005], [r, .04], [r, .13], [r * .9, .165], [r * .62, .17], [0, .17]], x + (.085 if x > 0 else -.085), r - .085, z, RUBBER, sides=26, turn=[0, 0, -90 if x > 0 else 90]), cyl(r * 1.1, .02, x + (.085 if x > 0 else -.085) * 2.05, r - .01, z, IVORY, turn=[0, 0, 90]), cyl(.09, .03, x + (.085 if x > 0 else -.085) * 2.2, r - .015, z, STEEL, turn=[0, 0, 90])]
-        p.append(b(.2, .04, .62, x * 1.05, .6, -.6, body, r=.02))
-        p += [lathe([[.05, 0], [.085, .02], [.09, .07], [.08, .075], [0, .07]], x * .7, .8 - .035, .985, dark, sides=20, turn=[90, 0, 0])]
-    p += [b(.5, .1, .46, 0, .66, -.42, "#5d4a3a r0.7", r=.04), b(.48, .42, .1, 0, .78, -.68, "#5d4a3a r0.7", r=.04, turn=[-8, 0, 0]), b(.3, .06, .3, 0, .62, -.42, dark)]
-    p += [tube([[0, .7, .2], [0, .92, .13], [0, 1.05, .035]], .02, dark), tube([[.36, .8, .7], [.36, 1.25, .7]], .025, STEEL), b(.1, .06, .2, 0, .35, -1.0, STEEL), cyl(.03, .16, 0, .36, -1.06, STEEL)]
-    p += [b(.09, .012, .14, x, .63, .05, STEEL, turn=[28, 0, 0]) for x in (-.16, .12)] + [hit(1.0, .62, 2.1, 0, 0, 0), hit(.7, .42, .7, 0, .6, .66)]
-    return prop(p, merge=True, lods=True, script=script("tractor"), seats=[{"at": [0, .76, -.4], "size": [.96, 1.2, .8]}])
+    p = [*sculpted("tractor"), hit(1.26, .62, 2.6, 0, 0, .02), hit(.72, .46, 1.2, 0, .6, .6), hit(.5, .5, .1, 0, .62, -.9)]
+    return prop(p, merge=True, lods=True, script=script("tractor"), seats=[{"at": [0, .76, -.6], "size": [.96, 1.2, .8]}])
 
 
-def flood():
-    p = [cyl(.05, 1.95, 0, .1, 0, STEEL)] + [tube([[0, .55, 0], [math.sin(a) * .42, .02, math.cos(a) * .42]], .018, STEEL, sides=6) for a in (.5, .5 + math.tau / 3, .5 + math.tau * 2 / 3)]
-    p += [b(.18, .24, .12, 0, .93, .06, STONE, r=.01), b(.03, .05, .03, .04, 1.03, .13, RUBBER), tube([[0, .93, .06], [.05, .5, .1], [.1, .03, .2], [.6, .012, .3]], .012, RUBBER, sides=6), hit(.3, 2.1, .3, 0, 0, 0)]
-    return prop(p, merge=True, script=script("flood"))
+def stand():
+    """The rolling work stand. Its steps are walked on as a slope."""
+    lean, side = [0, 0, 41.4], .44
+    p = [*sculpted("stand"), hit(.96, 1.202, .9, .62, 0, 0), {**hit(1.82, .05, .84, -.5035, .556, 0), "turn": lean}, hit(.55, .5, .84, -.1, 0, 0)]
+    p += [hit(.96, 1.0, .04, .62, 1.2, s * side) for s in (-1, 1)] + [hit(.04, 1.0, .9, 1.09, 1.2, 0)] + [{**hit(1.7, .9, .04, -.76, .45, s * side), "turn": lean} for s in (-1, 1)]
+    return prop(p, merge=True, lods=True)
+
+
+def steelwork():
+    """What holds up the gallery. Its columns stand at x -1.7, z -3.72, .52 and 3.72 of its middle."""
+    return prop([*sculpted("steelwork"), *(hit(.15, 2.68, .15, -1.7, 0, z) for z in (-3.72, .52, 3.72))], merge=True, lods=True)
+
+
+def flood(): return prop([*sculpted("flood_stand"), hit(.3, 2.1, .3, 0, 0, 0)], merge=True, lods=True, script=script("flood"))
 
 
 def porch():
@@ -245,30 +191,18 @@ def porch():
     return prop(p, merge=True, lods=True, script=script("porch"))
 
 
-def plot():
-    tilt = dict(turn=[-38, 0, 0])
-    p = [b(1.974, 1.54, .04, 0, 1.0 - .77, -.005, WOOD, **tilt)]
-    c, sn = math.cos(math.radians(38)), math.sin(math.radians(38))
-    for y in (-.75, .75): p.append(b(1.98, .06, .06, 0, 1.0 + y * c - .03, .02 - y * sn + .02, OLDWOOD, turn=[-38, 0, 0]))
-    for x in (-.96, .96): p.append(b(.06, 1.54, .06, x, 1.0 - .77, .0 + .02, OLDWOOD, **tilt))
-    p += [b(.06, 1.35, .06, x, 0, -.42, STONE) for x in (-.8, .8)] + [b(.06, .62, .06, x, 0, .4, STONE) for x in (-.8, .8)] + [b(.05, .05, .84, x, .1, 0, STONE) for x in (-.8, .8)] + [b(1.6, .05, .05, 0, .1, -.42, STONE)]
-    p += [b(1.7, .16, .2, 0, .34, .5, SAND, r=.015), b(.34, .02, .16, .62, .5, .52, DARK), b(.02, .1, .02, .62, .5, .56, STEEL, turn=[30, 0, 0]), sph(.045, .045, .045, .62, .585, .585, MAGENTA, 12)]
-    p += [b(.5, .5, .4, -.3, .13, -.15, STONE, r=.02), hit(1.98, 1.1, .5, 0, 0, -.2), hit(1.7, .5, .7, 0, 0, .2)] + [cyl(.02, .02, -.6 + k * .12, .49, .54, m) for k, m in enumerate((AMBER, OFF_AMBER, AMBER))]
-    return prop(p, merge=True, script=script("plot"))
+def plot(): return prop([*sculpted("plot"), hit(1.98, 1.1, .5, 0, 0, -.2), hit(1.7, .5, .7, 0, 0, .2)], merge=True, lods=True, script=script("plot"))
 
 
-def transit():
-    p = [tube([[0, 1.2, 0], [math.sin(a) * .3, .01, math.cos(a) * .3]], .016, WOOD, sides=8) for a in (.4, .4 + math.tau / 3, .4 + math.tau * 2 / 3)]
-    p += [cyl(.13, .03, 0, 1.19, 0, "#a9712e r0.3 m0.85"), cyl(.09, .05, 0, 1.22, 0, STEEL), b(.016, .2, .04, -.05, 1.25, 0, "#a9712e r0.3 m0.85"), b(.016, .2, .04, .05, 1.25, 0, "#a9712e r0.3 m0.85"), b(.11, .02, .04, 0, 1.26, 0, "#a9712e r0.3 m0.85"), hit(.3, 1.2, .3, 0, 0, 0)]
-    return prop(p, merge=True, script=script("transit"))
+def transit(): return prop([*sculpted("transit_stand"), hit(.3, 1.2, .3, 0, 0, 0)], merge=True, lods=True, script=script("transit"))
 
 
 def cartons():
-    p = [b(1.6, .03, .5, 0, y, 0, STEEL) for y in (.15, .75, 1.35)] + [b(.04, 1.9, .04, x, 0, z, STEEL) for x in (-.78, .78) for z in (-.23, .23)] + [hit(1.6, 1.9, .5, 0, 0, 0)]
+    p = [*sculpted("shelving"), hit(1.6, 1.95, .5, 0, 0, 0)]
     for y in (.18, .78, 1.38):
         for k in range(5):
-            if (k + int(y * 10)) % 5: p += carton(.28, .3 + (k % 2) * .06, .36, -.62 + k * .31, y, 0, tone=(None, "white", None)[(k + int(y * 3)) % 3], seed=(2, 0, 1)[(k + int(y * 10)) % 3] * 2)
-    return prop(p, merge=True)
+            if (k + int(y * 10)) % 5: p += carton(.28, .3 + (k % 2) * .06, .36, -.62 + k * .31, y, 0, (k * 7 + int(y * 10)) % 5 - 2, tone=(None, "white", None)[(k + int(y * 3)) % 3], seed=(2, 0, 1)[(k + int(y * 10)) % 3] * 2)
+    return prop(p, merge=True, lods=True)
 
 
 def board(): return prop([b(1.5, .95, .03, 0, 1.15, .015, "#a5835a r0.95"), *(b(1.56, .05, .05, 0, y, .025, OLDWOOD) for y in (1.12, 2.08)), *(b(.05, .95, .05, x, 1.15, .025, OLDWOOD) for x in (-.76, .76))], merge=True)
@@ -277,17 +211,18 @@ def board(): return prop([b(1.5, .95, .03, 0, 1.15, .015, "#a5835a r0.95"), *(b(
 def bare(**k): return prop([hit(.1, .1, .1, 0, 0, 0)], **k) if k.pop("solid", False) else prop([], **k)
 
 
-def recorder(): return prop([b(.44, .09, .36, 0, 0, 0, "#6b6256 r0.5", r=.015), b(.42, .008, .34, 0, .088, 0, ALUMINUM), b(.4, .004, .07, 0, .096, .12, DARK), b(.05, .02, .03, 0, .096, .045, STEEL), cyl(.026, .012, -.15, .1, .12, IVORY), cyl(.026, .012, .15, .1, .12, IVORY), tube([[.22, .05, .0], [.27, .04, .05], [.27, .01, .14]], .006, RUBBER, sides=5)], merge=True, script=script("tape"))
+def recorder(): return prop(sculpted("recorder"), merge=True, lods=True, script=script("tape"))
 
 
 PROPS = {
     "lab_hangar_roof": roof(), "lab_hangar_floor": floor_marks(), "lab_hangar_marks": bare(script=script("marks")), "lab_hangar_doors": bare(script=script("doors")),
-    "lab_hangar_door_post": prop([b(.1, .95, .1, 0, 0, 0, STONE), b(.34, .03, .3, 0, 0, 0, STONE), hit(.4, .84, .3, 0, 0, 0)], script=script("door_box")), "lab_hangar_door_wall": prop([b(.06, 1.2, .06, 0, 1.55, .03, STEEL)], script=script("door_box")),
+    "lab_hangar_door_post": prop([*sculpted("post"), hit(.4, .84, .3, 0, 0, 0)], merge=True, script=script("door_box")), "lab_hangar_door_wall": prop([cyl(.034, 1.2, 0, 1.56, .03, STEEL), *(b(.07, .02, .05, 0, y, .025, STEEL, r=.004) for y in (1.7, 2.6))], script=script("door_box")),
+    "lab_hangar_steelwork": steelwork(), "lab_hangar_stand": stand(),
     "lab_hangar_console": console(), "lab_hangar_chair": chair(), "lab_hangar_racks": racks(), "lab_hangar_table": table(), "lab_hangar_binders": binders(), "lab_hangar_tape": recorder(), "lab_hangar_transit": transit(),
     "lab_hangar_loose": bare(script=script("loose")), "lab_hangar_crane": bare(script=script("crane")), "lab_hangar_scale": scale(), "lab_hangar_scrap": scrap_bench(), "lab_hangar_workbench": workbench(), "lab_hangar_chest": chest(),
     "lab_hangar_locker_0": locker(0), "lab_hangar_locker_1": locker(1), "lab_hangar_trolley": trolley(), "lab_hangar_tractor": tractor(), "lab_hangar_flood": flood(), "lab_hangar_tarp": bare(script=script("tarp")),
     "lab_hangar_porch": porch(), "lab_hangar_plot": plot(), "lab_hangar_cartons": cartons(), "lab_hangar_board": board(), "lab_hangar_days": prop([b(1.16, .7, .025, 0, 1.95, .015, DARK), b(.14, .16, .04, 0, 1.42, .02, STONE, r=.01), cyl(.05, .02, 0, 1.475, .05, MAGENTA, turn=[90, 0, 0]), b(.025, .4, .02, 0, 1.56, .012, STEEL)], merge=True, script=script("days")),
-    "lab_hangar_extinguisher": prop([b(.2, .7, .02, 0, .75, .01, "#8c2a20 r0.6"), b(.18, .03, .2, 0, .77, .1, STEEL), b(.2, .025, .16, 0, 1.12, .08, STEEL)], merge=True, script=script("extinguisher")),
+    "lab_hangar_extinguisher": prop(sculpted("bracket"), merge=True, script=script("extinguisher")),
 }
 
 
@@ -296,7 +231,7 @@ def doc(id, text, x, z, yaw=0, y=0, up=False): return P(f"hangar_{id}", "documen
 
 def place():
     west, south, north = -19.85, -2.3, -14.85
-    locks = {"door": [.4, 1.74, .02], "at": [0, 1.0, .235], "material": "#a89f86 r0.5"}
+    locks = {"door": [.4, 1.74, .02], "at": [0, 1.0, .235]}
     return {
         "props": [
             P("hangar_doors", "lab_hangar_doors", -9, -15), P("hangar_console", "lab_hangar_console", .72, -9.4, 90, y=UP), P("hangar_loose", "lab_hangar_loose", 0, 0), P("hangar_crane", "lab_hangar_crane", 0, 0),
@@ -313,9 +248,9 @@ def place():
             # South wall
             P("hangar_flood", "lab_hangar_flood", -14.9, -4.6, 124), P("hangar_board", "lab_hangar_board", -14.2, south, 180), P("hangar_extinguisher", "lab_hangar_extinguisher", -12.85, south, 180), P("hangar_days", "lab_hangar_days", -4.1, south, 180),
             doc("rules", "rules", -13.98, south - .036, 180, 1.62, True), doc("crane_card", "crane_card", -14.42, south - .036, 180, 1.6, True),
-            P("hangar_tractor", "lab_hangar_tractor", -2.65, -3.33, -90), P("hangar_trolley", "lab_hangar_trolley", -1.45, -8.72),
+            P("hangar_tractor", "lab_hangar_tractor", -2.7, -4.0, -90), P("hangar_trolley", "lab_hangar_trolley", -1.6, -9.4), P("hangar_stand", "lab_hangar_stand", -16.45, -7.0),
             # Under the gallery
-            P("hangar_porch", "lab_hangar_porch", 3.9, -11.1, -90), P("hangar_plot", "lab_hangar_plot", 3.1, -7.25, -90), P("hangar_cartons", "lab_hangar_cartons", 3.05, -14.55, 0),
+            P("hangar_steelwork", "lab_hangar_steelwork", 2.08, -9.5), P("hangar_porch", "lab_hangar_porch", 3.9, -11.1, -90), P("hangar_plot", "lab_hangar_plot", 3.1, -7.25, -90), P("hangar_cartons", "lab_hangar_cartons", 3.05, -14.55, 0),
             doc("plot_note", "plot_note", 3.9 - .012, -5.4, -90, 1.6, True),
         ],
         "lights": [desk_glow("hangar_porch_glow", 3.3, -10.0, 1.9, .5, 3.2), tubes("hangar_under_light", 1.2, -6.9, 2.8, .5, 4), desk_glow("hangar_bench_glow", -19.3, -5.6, 1.6, .35, 2.2)],
@@ -329,12 +264,12 @@ def view(name, x, y, z, yaw, pitch, **k): return {"name": name, "at": [x, y, z],
 E = 1.67
 VIEWS = [
     view("wide", -1, 2.4, -3.0, 62, 2), view("arrival", -9, E, -1.2, 0, 8), view("west", -11.5, E, -3.2, 78, 0), view("scrap", -17.9, E, -5.6, 90, -18), view("bench", -17.6, E, -9.4, 90, -10), view("tarp", -16.3, E, -11.9, 48, -14), view("scale", -14.6, 1.8, -9.4, 60, -12),
-    view("south", -15.6, E, -6.6, 195, 2), view("southeast", -3.6, E, -7.4, 160, 2), view("east", -3.7, E, -7.6, 270, 2), view("porch", -.4, E, -11.2, 270, -4), view("porch_near", 2.1, E, -10.4, 280, -4), view("plot", 1.2, E, -7.2, 270, -14),
+    view("south", -14.6, E, -7.0, 180, 2), view("southeast", -3.6, E, -7.4, 160, 2), view("east", -3.7, E, -7.6, 270, 2), view("porch", -.4, E, -11.2, 270, -4), view("porch_near", 2.1, E, -10.4, 280, -4), view("plot", 1.2, E, -7.2, 270, -14),
     view("gallery", 2.6, UP + E, -13.7, 150, -14), view("gallery_back", 1.5, UP + E, -6.2, 335, -8), view("over", 1.6, UP + E, -9, 78, -20), view("chairs", -2.4, E, -12.6, 200, -12), view("roof", -12, E, -5, 320, 38),
     view("doors", -5, E, -10.5, 20, 4),
     view("up_0", 0, 5, 0, 0, 0, station="Generated/Props/HangarConsole/Field", call=["start_up", 1.0]), view("up_east", -5.5, E, -5.2, 290, 6), view("up_west", -11.5, E, -4.2, 85, 6), view("up_over", 1.0, UP + E, -5.9, 70, -14), view("up_tarp", -16.0, E, -11.6, 48, -4),
     view("crane", -5.2, E, -4, 180, 0, station="Generated/Props/HangarCrane/Station", use=True, call=["restore", {"hook": [-13.6, 3.4, -5.2], "carried": 0, "loads": [[-13.6, 2.4, -5.2], [-18.7, 0, -3.3], [-1.5, 0, -6.3]]}]), view("scrap_use", -17.9, E, -5.6, 90, -18, station="Generated/Props/HangarScrap/Station", use=True, call=["work", 0.5]),
-    view("dash", -2.25, 1.55, -3.33, 90, -38),
+    view("dash", -2.1, 1.55, -4.0, 90, -38), view("tractor", -4.9, 1.5, -5.6, 230, -18), view("tractor_back", -.4, 1.5, -5.2, 60, -18), view("stand", -18.4, E, -4.6, 325, -8), view("stairs", -1.6, E, -9.4, 335, -2), view("loads", -17.2, 1.5, -5.4, 180, -16), view("gallery_edge", -3.2, E, -4.6, 300, 4),
     view("power", 1.6, UP + E, -7.4, 90, -28, station="Generated/Props/HangarConsole/Power", use=True), view("coils", 1.6, UP + E, -7.4, 90, -28, station="Generated/Props/HangarConsole/Coils", use=True),
     view("tuning", 1.6, UP + E, -7.4, 90, -28, station="Generated/Props/HangarConsole/Tuning", use=True), view("field", 1.6, UP + E, -7.4, 90, -28, station="Generated/Props/HangarConsole/Field", use=True, call=["start_up", 1.0]),
 ]

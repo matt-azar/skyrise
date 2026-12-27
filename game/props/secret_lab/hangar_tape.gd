@@ -17,13 +17,7 @@ func _ready() -> void:
 	remember()
 	for x: float in [-0.1, 0.1]:
 		var reel := pivot(Vector3(x, 0.105, -0.03))
-		var made := BowlingAssembly.new()
-		made.cylinder(0.026, 0.012, Vector3.ZERO, LabHangarKit.IVORY, Vector3.ZERO, 18)
-		made.cylinder(0.055 if x < 0 else 0.07, 0.009, Vector3.ZERO, "#4a2f22 r0.35", Vector3.ZERO, 24)
-		for k: int in 3:
-			made.box(Vector3(0.02, 0.003, 0.08), Vector3(sin(TAU * k / 3.0) * 0.045, 0.008, cos(TAU * k / 3.0) * 0.045), LabHangarKit.ALUMINUM, Vector3(0, 120.0 * k, 0))
-		made.lathe([Vector2(0.08, 0), Vector2(0.084, 0), Vector2(0.084, 0.003), Vector2(0.08, 0.003), Vector2(0.08, 0)], Vector3(0, 0.0065, 0), LabHangarKit.ALUMINUM, Vector3.ZERO, 26)
-		part(made.build(), Vector3.ZERO, reel)
+		LabHangarKit.model(reel, "reel_small" if x < 0 else "reel_large")
 		_reels.append(reel)
 	_key = rounded(Vector3(0.05, 0.02, 0.035), 0.005, Vector3(0.0, 0.106, 0.115), LabHangarKit.MAGENTA)
 	_voice = Voice.add_to(self, Vector3(0, 0.1, 0))

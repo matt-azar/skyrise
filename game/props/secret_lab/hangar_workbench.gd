@@ -20,37 +20,19 @@ var _clock := 0.0
 func _ready() -> void:
 	remember()
 	_spindle = pivot(Vector3(0.62, TOP + 0.44, 0.0))
-	var made := BowlingAssembly.new()
-	made.cylinder(0.022, 0.16, Vector3(0, 0, 0), LabHangarKit.ALUMINUM, Vector3.ZERO, 16)
-	made.lathe([Vector2(0.008, -0.05), Vector2(0.02, -0.03), Vector2(0.026, 0.0), Vector2(0, 0.0)], Vector3(0, -0.08, 0), LabHangarKit.STEEL, Vector3.ZERO, 14)
-	made.box(Vector3(0.008, 0.1, 0.003), Vector3(0, -0.17, 0), LabHangarKit.STEEL)
-	made.box(Vector3(0.003, 0.1, 0.008), Vector3(0, -0.17, 0), LabHangarKit.STEEL)
-	part(made.build(), Vector3.ZERO, _spindle)
+	LabHangarKit.model(_spindle, "drill_spindle")
 	_levers = pivot(Vector3(0.76, TOP + 0.55, 0.02))
-	made = BowlingAssembly.new()
-	made.cylinder(0.026, 0.05, Vector3.ZERO, LabHangarKit.STEEL, Vector3(0, 0, 90), 16)
-	for i: int in 3:
-		var way := TAU * i / 3.0
-		made.cylinder(0.007, 0.17, Vector3(0.015, cos(way) * 0.085, sin(way) * 0.085), LabHangarKit.STEEL, Vector3(rad_to_deg(way), 0, 0), 8)
-		made.ball(Vector3.ONE * 0.034, Vector3(0.015, cos(way) * 0.17, sin(way) * 0.17), LabHangarKit.BAKELITE, Vector3.ZERO, 10)
-	part(made.build(), Vector3.ZERO, _levers)
+	LabHangarKit.model(_levers, "drill_levers")
 	_motor = loop("loop_plant_drill", Vector3(0.62, TOP + 0.4, 0), -12.0, 12.0)
 	handle("Pull the drill down", Vector3(0.34, 0.62, 0.36), Vector3(0.68, TOP + 0.5, 0.05), func(_player: Player) -> void:
 		_until = 1.6
 		_motor.play())
 	_jaw = pivot(Vector3(0.12, TOP + 0.14, 0.27))
-	made = BowlingAssembly.new()
-	made.rounded(Vector3(0.14, 0.09, 0.045), 0.008, Vector3.ZERO, "#4f5a4e r0.45 m0.3")
-	made.cylinder(0.014, 0.13, Vector3(0, -0.02, 0.07), LabHangarKit.STEEL, Vector3(90, 0, 0), 12)
-	part(made.build(), Vector3.ZERO, _jaw)
+	LabHangarKit.model(_jaw, "vise_jaw")
 	_bar = pivot(Vector3(0, -0.02, 0.135), _jaw)
-	made = BowlingAssembly.new()
-	made.cylinder(0.006, 0.2, Vector3.ZERO, LabHangarKit.STEEL, Vector3(0, 0, 90), 8)
-	made.ball(Vector3.ONE * 0.02, Vector3(0.1, 0, 0), LabHangarKit.STEEL, Vector3.ZERO, 8)
-	made.ball(Vector3.ONE * 0.02, Vector3(-0.1, 0, 0), LabHangarKit.STEEL, Vector3.ZERO, 8)
-	part(made.build(), Vector3.ZERO, _bar)
+	LabHangarKit.model(_bar, "vise_bar")
 	handle("Turn the vise", Vector3(0.24, 0.22, 0.3), Vector3(0.12, TOP + 0.12, 0.26), func(_player: Player) -> void: _squeeze(not _shut))
-	_brew = part(Shapes.sphere(Vector3.ONE * 0.036, Blocks.material("#4a2f1c r0.1"), 10), Vector3(-0.52, TOP + 0.355, 0.02))
+	_brew = part(Shapes.sphere(Vector3.ONE * 0.02, Blocks.material("#4a2f1c r0.1"), 10), Vector3(-0.52, TOP + 0.3, 0.02))
 	_pour = handle("Pour a cup of coffee", Vector3(0.24, 0.36, 0.24), Vector3(-0.52, TOP + 0.2, 0.02), pour)
 
 
@@ -97,7 +79,7 @@ func _process(delta: float) -> void:
 	if _until <= 0.0 and _down <= 0.0:
 		if LabHangarKit.is_near(self, 4.0): # The coffee goes on perking.
 			_clock += delta
-			_brew.position.y = TOP + 0.35 + maxf(sin(_clock * 5.0), 0.0) * 0.018
+			_brew.position.y = TOP + 0.298 + maxf(sin(_clock * 5.0), 0.0) * 0.008
 		return
 	_until -= delta
 	_down = move_toward(_down, 1.0 if _until > 0.4 else 0.0, delta * 2.0)
