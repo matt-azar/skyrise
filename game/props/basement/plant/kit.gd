@@ -12,6 +12,9 @@ const RED := "#8a2d1c r0.55"
 const LAMP_ON := "#ffb14a r0.4 g3"
 const LAMP_OFF := "#4a3518 r0.3"
 
+const WORKS := "res://art/models/works_things/works_things.gltf"
+
+static var _works: Dictionary[String, Mesh] = {}
 static var _puff: QuadMesh
 
 
@@ -122,3 +125,19 @@ static func is_near(prop: Node3D, reach: float) -> bool:
 
 static func elevator(node: Node) -> Elevator:
 	return (FloorManager.containing(node).get_parent() as Game).elevator
+
+
+## A thing from tools/assets/works_things.py as one mesh, with a surface for each finish.
+static func works(name: String) -> Mesh:
+	if not _works.has(name):
+		var whole := (load(WORKS) as PackedScene).instantiate()
+		var made := ArrayMesh.new()
+		for node: Node in whole.find_children("*", "MeshInstance3D", true, false):
+			if String(node.name).get_slice("__", 0) != name:
+				continue
+			var mesh := (node as MeshInstance3D).mesh
+			made.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, mesh.surface_get_arrays(0))
+			made.surface_set_material(made.get_surface_count() - 1, mesh.surface_get_material(0))
+		whole.free()
+		_works[name] = made
+	return _works[name]

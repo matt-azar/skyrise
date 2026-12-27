@@ -732,6 +732,7 @@
     "res://art/models/shelter_range/shelter_range.gltf"
   ],
   "basement_plant": [
+    "res://art/models/works_things/works_things.gltf",
     "res://art/models/basement_coal_shovel/basement_coal_shovel.gltf",
     "res://art/models/basement_flashlight/basement_flashlight.gltf",
     "res://art/models/basement_mug_white/basement_mug_white.gltf",
