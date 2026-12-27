@@ -28,7 +28,7 @@ float cloud(vec2 p) {
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(dice(i), dice(i + vec2(1, 0)), f.x), mix(dice(i + vec2(0, 1)), dice(i + vec2(1, 1)), f.x), f.y);
+	return mix(mix(dice(i), dice(floor(i + vec2(1, 0) + 0.5)), f.x), mix(dice(floor(i + vec2(0, 1) + 0.5)), dice(floor(i + vec2(1, 1) + 0.5)), f.x), f.y);
 }
 
 // Whether something is seen through the window. Then the real city is there instead.

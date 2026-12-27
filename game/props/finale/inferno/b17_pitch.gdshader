@@ -36,7 +36,7 @@ float high(vec2 p) {
 		vec2 q = p * (k == 0 ? 0.75 : 1.9) + float(k) * 4.7;
 		vec2 cell = floor(q);
 		for (int j = 0; j < 9; j++) {
-			vec2 c = cell + vec2(float(j % 3) - 1.0, float(j / 3) - 1.0);
+			vec2 c = floor(cell + vec2(float(j % 3) - 1.0, float(j / 3) - 1.0) + 0.5);
 			vec2 r = rand(c);
 			float life = fract(t * (0.10 + 0.12 * r.x) * boils + r.y * 7.0);
 			float size = 0.42 * smoothstep(0.0, 0.75, life) * step(life, 0.86) * step(0.45, r.x);

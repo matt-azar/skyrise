@@ -22,7 +22,7 @@ void fragment() {
 	vec2 id = cell;
 	for (int i = -1; i <= 1; i++) {
 		for (int j = -1; j <= 1; j++) {
-			vec2 c = cell + vec2(float(i), float(j));
+			vec2 c = floor(cell + vec2(float(i), float(j)) + 0.5);
 			vec2 h = hash(c);
 			vec2 at = c + 0.5 + 0.38 * sin(turn * (1.5 + h.x * 2.0) + 6.28 * h);
 			float d = length(at - q);

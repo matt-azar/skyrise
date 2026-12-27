@@ -22,7 +22,7 @@ vec2 hash2(vec2 p) {
 float noise(vec2 p) {
 	vec2 i = floor(p), f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0)), f.x), f.y);
+	return mix(mix(hash(i), hash(floor(i + vec2(1.0, 0.0) + 0.5)), f.x), mix(hash(floor(i + vec2(0.0, 1.0) + 0.5)), hash(floor(i + vec2(1.0) + 0.5)), f.x), f.y);
 }
 
 float fbm(vec2 p) {
@@ -50,7 +50,7 @@ vec4 cells(vec2 p) {
 	vec4 best = vec4(9.0, 9.0, 0.0, 0.0);
 	for (int y = -1; y <= 1; y++) {
 		for (int x = -1; x <= 1; x++) {
-			vec2 cell = home + vec2(float(x), float(y));
+			vec2 cell = floor(home + vec2(float(x), float(y)) + 0.5);
 			float d = distance(p, cell + 0.15 + 0.7 * hash2(cell));
 			if (d < best.x) {
 				best = vec4(d, best.x, cell);
@@ -87,7 +87,7 @@ vec3 pond(vec2 p, float px) {
 	vec2 tiny = p * 2.6;
 	vec2 cell = floor(tiny);
 	for (int i = 0; i < 9; i++) {
-		vec2 n = cell + vec2(float(i % 3) - 1.0, float(i / 3) - 1.0);
+		vec2 n = floor(cell + vec2(float(i % 3) - 1.0, float(i / 3) - 1.0) + 0.5);
 		vec2 h = hash2(n + 3.0);
 		vec2 at = n + 0.5 + 0.42 * vec2(sin(clock * (0.7 + h.x) + h.y * 40.0), cos(clock * (0.9 + h.y) + h.x * 50.0));
 		vec2 q = (tiny - at) * vec2(1.0, 1.5);
@@ -97,7 +97,7 @@ vec3 pond(vec2 p, float px) {
 	// Paramecia.
 	vec2 wide_cell = floor(p / 2.0);
 	for (int i = 0; i < 9; i++) {
-		vec2 n = wide_cell + vec2(float(i % 3) - 1.0, float(i / 3) - 1.0);
+		vec2 n = floor(wide_cell + vec2(float(i % 3) - 1.0, float(i / 3) - 1.0) + 0.5);
 		vec2 h = hash2(n * 1.7 + 0.31);
 		if (h.x < 0.3) {
 			continue;
@@ -277,7 +277,7 @@ vec3 forams(vec2 p, float px) {
 	c = mix(c, vec3(0.34, 0.30, 0.24) * (0.6 + 0.6 * hash(sand.zw)) * (1.1 - sand.x * 1.6), smoothstep(0.05, 0.12, sand.y - sand.x) * step(0.72, hash(sand.zw + 2.0)));
 	vec2 home = floor(p / 1.15);
 	for (int i = 0; i < 9; i++) {
-		vec2 n = home + vec2(float(i % 3) - 1.0, float(i / 3) - 1.0);
+		vec2 n = floor(home + vec2(float(i % 3) - 1.0, float(i / 3) - 1.0) + 0.5);
 		vec2 h = hash2(n + 0.7);
 		if (h.x < 0.18) {
 			continue;

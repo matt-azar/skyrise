@@ -27,7 +27,7 @@ float noise(vec2 q) {
 	vec2 i = floor(q);
 	vec2 f = fract(q);
 	f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+	return mix(mix(hash(i), hash(floor(i + vec2(1, 0) + 0.5)), f.x), mix(hash(floor(i + vec2(0, 1) + 0.5)), hash(floor(i + vec2(1, 1) + 0.5)), f.x), f.y);
 }
 
 // How near the edge of its crystal a point is, and which crystal.
@@ -39,7 +39,7 @@ vec2 crystal(vec2 q) {
 	float id = 0.0;
 	for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) {
 		vec2 g = vec2(float(x), float(y));
-		float h = hash(i + g);
+		float h = hash(floor(i + g + 0.5));
 		vec2 o = g + vec2(h, fract(h * 97.31)) * 0.86 + 0.07 - f;
 		float d = dot(o, o) * (0.7 + 0.6 * fract(h * 41.7));
 		if (d < one) { two = one; one = d; id = h; } else if (d < two) two = d;
@@ -52,7 +52,7 @@ vec2 round_one(vec2 q, float share) {
 	vec2 i = floor(q);
 	vec2 best = vec2(-1.0, 0.0);
 	for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) {
-		vec2 g = i + vec2(float(x), float(y));
+		vec2 g = floor(i + vec2(float(x), float(y)) + 0.5);
 		float h = hash(g + 5.0);
 		if (h > share) continue;
 		float r = 0.2 + 0.28 * fract(h * 57.9);
@@ -91,7 +91,7 @@ vec3 slice(vec2 q) {
 		vec2 cell = q * (3.4 + float(layer) * 1.7) + float(layer) * 17.0;
 		vec2 i = floor(cell);
 		for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) {
-			vec2 g = i + vec2(float(x), float(y));
+			vec2 g = floor(i + vec2(float(x), float(y)) + 0.5);
 			float h = hash(g + 40.0);
 			if (h > laths) continue;
 			float way = fract(h * 83.1) * PI;

@@ -292,3 +292,27 @@ func test_no_sky_reads_the_time() -> void:
 			if file.get_extension() == "gdshader":
 				var text := FileAccess.get_file_as_string(folder.path_join(file))
 				check(not text.contains("shader_type sky;") or not RegEx.create_from_string("\\bTIME\\b").search(text), "%s is a sky that reads TIME" % folder.path_join(file))
+
+
+## Neighboring cells of noise meet at corners that each works out for itself. Where the hash isn't given
+## the very same number, some graphics cards draw lines along the cells.
+func test_corners_of_noise_are_whole_numbers() -> void:
+	var step := "\\w+ \\+ (?:vec[23]\\([01](?:\\.0)?(?:, ?[01](?:\\.0)?)*\\)|[a-z]\\.[xy]{2,3})"
+	var loose := RegEx.create_from_string("\\w*(?:hash|grain|rand|chance|dice|luck|speck)\\w*\\(%s\\)|hash\\(vec2\\(\\w+ \\+ 1\\.0,|= \\w+ \\+ vec[23]\\(float\\(" % step)
+	for bad: String in ["hash(i + vec2(1, 0))", "grain(p + vec3(1.0, 0.0, 1.0))", "grain(p + e.xyy)", "hash(vec2(i + 1.0, seed))", "vec2 c = cell + vec2(float(x), float(y));"]:
+		check(loose.search(bad) != null, "%s is found" % bad)
+	for good: String in ["hash(floor(i + vec2(1, 0) + 0.5))", "vec2 c = floor(cell + vec2(float(x), float(y)) + 0.5);", "hash(cell + 7.0)"]:
+		check(loose.search(good) == null, "%s is fine" % good)
+	var folders: Array[String] = ["res://game", "res://floors", "res://art"]
+	while not folders.is_empty():
+		var folder: String = folders.pop_back()
+		for inner: String in DirAccess.get_directories_at(folder):
+			folders.append(folder.path_join(inner))
+		for file: String in DirAccess.get_files_at(folder):
+			if not file.get_extension() in ["gdshader", "gdshaderinc", "gd"]:
+				continue
+			var text := FileAccess.get_file_as_string(folder.path_join(file))
+			if file.get_extension() == "gd" and not text.contains("shader_type"):
+				continue
+			var found := loose.search(text)
+			check(found == null, "%s takes a corner of its noise without floor(... + 0.5): %s" % [folder.path_join(file), found.get_string() if found != null else ""])

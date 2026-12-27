@@ -13,8 +13,8 @@ float chance(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p
 float cloud(vec3 p) {
 	vec3 i = floor(p), f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(mix(chance(i), chance(i + vec3(1, 0, 0)), f.x), mix(chance(i + vec3(0, 1, 0)), chance(i + vec3(1, 1, 0)), f.x), f.y),
-			mix(mix(chance(i + vec3(0, 0, 1)), chance(i + vec3(1, 0, 1)), f.x), mix(chance(i + vec3(0, 1, 1)), chance(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+	return mix(mix(mix(chance(i), chance(floor(i + vec3(1, 0, 0) + 0.5)), f.x), mix(chance(floor(i + vec3(0, 1, 0) + 0.5)), chance(floor(i + vec3(1, 1, 0) + 0.5)), f.x), f.y),
+			mix(mix(chance(floor(i + vec3(0, 0, 1) + 0.5)), chance(floor(i + vec3(1, 0, 1) + 0.5)), f.x), mix(chance(floor(i + vec3(0, 1, 1) + 0.5)), chance(floor(i + vec3(1, 1, 1) + 0.5)), f.x), f.y), f.z);
 }
 
 // Through four colors at 0, 0.6, 1.1 and 2 of doneness, and nearly black at 3.

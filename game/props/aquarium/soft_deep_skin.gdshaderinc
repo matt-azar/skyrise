@@ -9,11 +9,12 @@ float grain(vec3 p) {
 }
 
 float cloud(vec3 p) {
+	vec3 i = floor(p);
 	vec3 f = smoothstep(0.0, 1.0, fract(p));
 	vec2 e = vec2(0.0, 1.0);
 	return mix(
-		mix(mix(grain(p), grain(p + e.yxx), f.x), mix(grain(p + e.xyx), grain(p + e.yyx), f.x), f.y),
-		mix(mix(grain(p + e.xxy), grain(p + e.yxy), f.x), mix(grain(p + e.xyy), grain(p + e.yyy), f.x), f.y), f.z);
+		mix(mix(grain(i), grain(floor(i + e.yxx + 0.5)), f.x), mix(grain(floor(i + e.xyx + 0.5)), grain(floor(i + e.yyx + 0.5)), f.x), f.y),
+		mix(mix(grain(floor(i + e.xxy + 0.5)), grain(floor(i + e.yxy + 0.5)), f.x), mix(grain(floor(i + e.xyy + 0.5)), grain(floor(i + e.yyy + 0.5)), f.x), f.y), f.z);
 }
 
 vec3 deep_shine(vec3 normal, vec3 world, vec3 camera) {

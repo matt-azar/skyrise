@@ -15,7 +15,7 @@ float drift(vec2 p) {
 	vec2 cell = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(chance(cell), chance(cell + vec2(1.0, 0.0)), f.x), mix(chance(cell + vec2(0.0, 1.0)), chance(cell + vec2(1.0, 1.0)), f.x), f.y);
+	return mix(mix(chance(cell), chance(floor(cell + vec2(1.0, 0.0) + 0.5)), f.x), mix(chance(floor(cell + vec2(0.0, 1.0) + 0.5)), chance(floor(cell + vec2(1.0, 1.0) + 0.5)), f.x), f.y);
 }
 
 void vertex() {

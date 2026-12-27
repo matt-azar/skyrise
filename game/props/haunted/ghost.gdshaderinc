@@ -55,8 +55,8 @@ float mist(vec3 p) {
 	vec3 i = floor(p);
 	vec3 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(mix(hash3(i), hash3(i + vec3(1, 0, 0)), f.x), mix(hash3(i + vec3(0, 1, 0)), hash3(i + vec3(1, 1, 0)), f.x), f.y),
-			mix(mix(hash3(i + vec3(0, 0, 1)), hash3(i + vec3(1, 0, 1)), f.x), mix(hash3(i + vec3(0, 1, 1)), hash3(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+	return mix(mix(mix(hash3(i), hash3(floor(i + vec3(1, 0, 0) + 0.5)), f.x), mix(hash3(floor(i + vec3(0, 1, 0) + 0.5)), hash3(floor(i + vec3(1, 1, 0) + 0.5)), f.x), f.y),
+			mix(mix(hash3(floor(i + vec3(0, 0, 1) + 0.5)), hash3(floor(i + vec3(1, 0, 1) + 0.5)), f.x), mix(hash3(floor(i + vec3(0, 1, 1) + 0.5)), hash3(floor(i + vec3(1, 1, 1) + 0.5)), f.x), f.y), f.z);
 }
 
 /// Wisps from 0 to 1 which rise through the figure.

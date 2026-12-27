@@ -14,7 +14,7 @@ float noise(vec2 p) {
 	vec2 cell = floor(p);
 	vec2 part = fract(p);
 	part = part * part * (3.0 - 2.0 * part);
-	return mix(mix(hash(cell), hash(cell + vec2(1.0, 0.0)), part.x), mix(hash(cell + vec2(0.0, 1.0)), hash(cell + 1.0), part.x), part.y);
+	return mix(mix(hash(cell), hash(floor(cell + vec2(1.0, 0.0) + 0.5)), part.x), mix(hash(floor(cell + vec2(0.0, 1.0) + 0.5)), hash(floor(cell + 1.0 + 0.5)), part.x), part.y);
 }
 
 void vertex() {

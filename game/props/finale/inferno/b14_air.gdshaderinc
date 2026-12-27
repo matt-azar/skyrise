@@ -21,9 +21,10 @@ float b14_cloud(vec2 p) {
 	if (grain_is_read()) {
 		return grain_read(p);
 	}
+	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(b14_grain(p), b14_grain(p + vec2(1, 0)), f.x), mix(b14_grain(p + vec2(0, 1)), b14_grain(p + vec2(1, 1)), f.x), f.y);
+	return mix(mix(b14_grain(i), b14_grain(floor(i + vec2(1, 0) + 0.5)), f.x), mix(b14_grain(floor(i + vec2(0, 1) + 0.5)), b14_grain(floor(i + vec2(1, 1) + 0.5)), f.x), f.y);
 }
 
 float b14_grain3(vec3 p) {
@@ -34,10 +35,11 @@ float b14_cloud3(vec3 p) {
 	if (grain_is_read()) {
 		return grain_read_3(p);
 	}
+	vec3 i = floor(p);
 	vec3 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
-	float low = mix(mix(b14_grain3(p), b14_grain3(p + vec3(1, 0, 0)), f.x), mix(b14_grain3(p + vec3(0, 1, 0)), b14_grain3(p + vec3(1, 1, 0)), f.x), f.y);
-	float high = mix(mix(b14_grain3(p + vec3(0, 0, 1)), b14_grain3(p + vec3(1, 0, 1)), f.x), mix(b14_grain3(p + vec3(0, 1, 1)), b14_grain3(p + vec3(1, 1, 1)), f.x), f.y);
+	float low = mix(mix(b14_grain3(i), b14_grain3(floor(i + vec3(1, 0, 0) + 0.5)), f.x), mix(b14_grain3(floor(i + vec3(0, 1, 0) + 0.5)), b14_grain3(floor(i + vec3(1, 1, 0) + 0.5)), f.x), f.y);
+	float high = mix(mix(b14_grain3(floor(i + vec3(0, 0, 1) + 0.5)), b14_grain3(floor(i + vec3(1, 0, 1) + 0.5)), f.x), mix(b14_grain3(floor(i + vec3(0, 1, 1) + 0.5)), b14_grain3(floor(i + vec3(1, 1, 1) + 0.5)), f.x), f.y);
 	return mix(low, high, f.z);
 }
 

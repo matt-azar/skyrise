@@ -22,6 +22,15 @@ float f_hash(vec2 p) {
 	return fract((q.x + q.y) * q.z);
 }
 
+// Chance for the corners of a cloud's cells, worked out in whole numbers: the river takes its slope from
+// f_cloud, and where two cells differ by a hair at the corner they share, a dark line runs along their edge.
+float f_corner(vec2 p) {
+	uvec2 q = uvec2(ivec2(p)) * uvec2(1597334677u, 3812015801u);
+	uint n = (q.x ^ q.y) * 1597334677u;
+	n = (n ^ (n >> 15u)) * 2246822519u;
+	return float((n ^ (n >> 13u)) >> 8u) / 16777216.0;
+}
+
 float f_cloud(vec2 p) {
 	if (grain_is_read()) {
 		return grain_read(p);
@@ -29,7 +38,7 @@ float f_cloud(vec2 p) {
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(f_hash(i), f_hash(i + vec2(1, 0)), f.x), mix(f_hash(i + vec2(0, 1)), f_hash(i + vec2(1, 1)), f.x), f.y);
+	return mix(mix(f_corner(i), f_corner(floor(i + vec2(1, 0) + 0.5)), f.x), mix(f_corner(floor(i + vec2(0, 1) + 0.5)), f_corner(floor(i + vec2(1, 1) + 0.5)), f.x), f.y);
 }
 
 float dike_bend(float z) {
@@ -75,7 +84,7 @@ vec4 fire_light(vec3 at, vec3 normal, float time) {
 	ivec2 to = few ? from + 1 : ivec2(1);
 	for (int x = from.x; x <= to.x; x++) {
 		for (int y = from.y; y <= to.y; y++) {
-			vec2 cell = here + vec2(float(x), float(y));
+			vec2 cell = floor(here + vec2(float(x), float(y)) + 0.5);
 			float t = time / PERIOD + f_hash(cell * 1.7 + 3.0);
 			float n = floor(t);
 			float age = fract(t) * PERIOD;

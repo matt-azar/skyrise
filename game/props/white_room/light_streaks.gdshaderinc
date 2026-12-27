@@ -12,8 +12,8 @@ float streak_noise(vec2 at) {
 	vec2 cell = floor(at);
 	vec2 part = fract(at);
 	part = part * part * (3.0 - 2.0 * part);
-	return mix(mix(streak_hash(cell), streak_hash(cell + vec2(1, 0)), part.x),
-			mix(streak_hash(cell + vec2(0, 1)), streak_hash(cell + vec2(1, 1)), part.x), part.y);
+	return mix(mix(streak_hash(cell), streak_hash(floor(cell + vec2(1, 0) + 0.5)), part.x),
+			mix(streak_hash(floor(cell + vec2(0, 1) + 0.5)), streak_hash(floor(cell + vec2(1, 1) + 0.5)), part.x), part.y);
 }
 
 vec3 streak_color(float where) {

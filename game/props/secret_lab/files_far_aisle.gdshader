@@ -37,7 +37,7 @@ void fragment() {
 		float high = 0.45 + 0.4 * hash(cell);
 		float back = 0.0;
 		if (in_cell.x < wide && in_cell.y < high && hash(cell + 7.0) > 0.06) {
-			color = mix(vec3(0.56, 0.42, 0.25), vec3(0.42, 0.3, 0.17), hash(cell + 1.0));
+			color = mix(vec3(0.56, 0.42, 0.25), vec3(0.42, 0.3, 0.17), hash(floor(cell + 1.0 + 0.5)));
 			vec2 rim = min(in_cell, vec2(wide, high) - in_cell);
 			color *= 0.82 + 0.3 * step(0.07, min(rim.x * 0.86, rim.y * 1.05));
 			color *= 0.9 + 0.1 * step(0.06, fract(in_cell.y * 7.0));

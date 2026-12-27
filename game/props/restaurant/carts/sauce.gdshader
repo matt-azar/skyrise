@@ -21,7 +21,7 @@ float noise(vec2 p) {
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+	return mix(mix(hash(i), hash(floor(i + vec2(1, 0) + 0.5)), f.x), mix(hash(floor(i + vec2(0, 1) + 0.5)), hash(floor(i + vec2(1, 1) + 0.5)), f.x), f.y);
 }
 
 // How a layer of bubbles tilts the surface, and how much film is there.
@@ -30,7 +30,7 @@ vec3 bubbles(vec2 p, float size, float pace, float salt) {
 	vec3 best = vec3(0.0);
 	for (int x = -1; x <= 1; x++) {
 		for (int y = -1; y <= 1; y++) {
-			vec2 id = cell + vec2(float(x), float(y));
+			vec2 id = floor(cell + vec2(float(x), float(y)) + 0.5);
 			float luck = hash(id + salt);
 			float clock = TIME * pace * (0.6 + 0.8 * luck) + luck * 9.0;
 			float turn = floor(clock);

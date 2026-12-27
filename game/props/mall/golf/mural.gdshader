@@ -12,14 +12,14 @@ float hash(vec2 p) {
 float noise(float x) {
 	float i = floor(x);
 	float f = fract(x);
-	return mix(hash(vec2(i, 1.7)), hash(vec2(i + 1.0, 1.7)), f * f * (3.0 - 2.0 * f));
+	return mix(hash(vec2(i, 1.7)), hash(vec2(floor(i + 1.0 + 0.5), 1.7)), f * f * (3.0 - 2.0 * f));
 }
 
 float noise2(vec2 p) {
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+	return mix(mix(hash(i), hash(floor(i + vec2(1, 0) + 0.5)), f.x), mix(hash(floor(i + vec2(0, 1) + 0.5)), hash(floor(i + vec2(1, 1) + 0.5)), f.x), f.y);
 }
 
 float star(vec2 p, float many) {
@@ -34,7 +34,7 @@ float star(vec2 p, float many) {
 float ridge(float x, float size, float seed) {
 	float i = floor(x / size);
 	float f = fract(x / size);
-	return mix(hash(vec2(i, seed)), hash(vec2(i + 1.0, seed)), f);
+	return mix(hash(vec2(i, seed)), hash(vec2(floor(i + 1.0 + 0.5), seed)), f);
 }
 
 // A line of paint `wide` meters across, with a soft glow around it.

@@ -20,7 +20,7 @@ float cloud(vec3 at) {
 	vec3 part = fract(at);
 	part = part * part * (3.0 - 2.0 * part);
 	return mix(
-		mix(mix(grain(cell), grain(cell + vec3(1, 0, 0)), part.x), mix(grain(cell + vec3(0, 1, 0)), grain(cell + vec3(1, 1, 0)), part.x), part.y),
-		mix(mix(grain(cell + vec3(0, 0, 1)), grain(cell + vec3(1, 0, 1)), part.x), mix(grain(cell + vec3(0, 1, 1)), grain(cell + vec3(1, 1, 1)), part.x), part.y),
+		mix(mix(grain(cell), grain(floor(cell + vec3(1, 0, 0) + 0.5)), part.x), mix(grain(floor(cell + vec3(0, 1, 0) + 0.5)), grain(floor(cell + vec3(1, 1, 0) + 0.5)), part.x), part.y),
+		mix(mix(grain(floor(cell + vec3(0, 0, 1) + 0.5)), grain(floor(cell + vec3(1, 0, 1) + 0.5)), part.x), mix(grain(floor(cell + vec3(0, 1, 1) + 0.5)), grain(floor(cell + vec3(1, 1, 1) + 0.5)), part.x), part.y),
 		part.z);
 }

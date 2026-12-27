@@ -29,8 +29,8 @@ float noise(vec3 q) {
 	vec3 i = floor(q);
 	vec3 f = fract(q);
 	f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(mix(hash(i), hash(i + vec3(1, 0, 0)), f.x), mix(hash(i + vec3(0, 1, 0)), hash(i + vec3(1, 1, 0)), f.x), f.y),
-			mix(mix(hash(i + vec3(0, 0, 1)), hash(i + vec3(1, 0, 1)), f.x), mix(hash(i + vec3(0, 1, 1)), hash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+	return mix(mix(mix(hash(i), hash(floor(i + vec3(1, 0, 0) + 0.5)), f.x), mix(hash(floor(i + vec3(0, 1, 0) + 0.5)), hash(floor(i + vec3(1, 1, 0) + 0.5)), f.x), f.y),
+			mix(mix(hash(floor(i + vec3(0, 0, 1) + 0.5)), hash(floor(i + vec3(1, 0, 1) + 0.5)), f.x), mix(hash(floor(i + vec3(0, 1, 1) + 0.5)), hash(floor(i + vec3(1, 1, 1) + 0.5)), f.x), f.y), f.z);
 }
 
 // The nearest grain: how far, which, and how far the next one is.
@@ -40,7 +40,7 @@ vec3 grains(vec3 q) {
 	vec3 best = vec3(9.0, 0.0, 9.0);
 	for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) for (int z = -1; z <= 1; z++) {
 		vec3 g = vec3(float(x), float(y), float(z));
-		float id = hash(i + g + 7.0);
+		float id = hash(floor(i + g + 0.5) + 7.0);
 		vec3 o = g + vec3(id, fract(id * 57.3), fract(id * 131.7)) - f;
 		float d = dot(o, o);
 		if (d < best.x) best = vec3(d, fract(id * 911.3), best.x);
