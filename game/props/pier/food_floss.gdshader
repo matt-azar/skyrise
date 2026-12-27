@@ -15,8 +15,8 @@ float chance(vec3 p) { return fract(sin(dot(p, vec3(41.3, 289.1, 117.7))) * 4375
 
 float cloud(vec3 p) {
 	vec3 i = floor(p), f = smoothstep(0.0, 1.0, fract(p));
-	return mix(mix(mix(chance(i), chance(i + vec3(1, 0, 0)), f.x), mix(chance(i + vec3(0, 1, 0)), chance(i + vec3(1, 1, 0)), f.x), f.y),
-		mix(mix(chance(i + vec3(0, 0, 1)), chance(i + vec3(1, 0, 1)), f.x), mix(chance(i + vec3(0, 1, 1)), chance(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+	return mix(mix(mix(chance(i), chance(floor(i + vec3(1, 0, 0) + 0.5)), f.x), mix(chance(floor(i + vec3(0, 1, 0) + 0.5)), chance(floor(i + vec3(1, 1, 0) + 0.5)), f.x), f.y),
+		mix(mix(chance(floor(i + vec3(0, 0, 1) + 0.5)), chance(floor(i + vec3(1, 0, 1) + 0.5)), f.x), mix(chance(floor(i + vec3(0, 1, 1) + 0.5)), chance(floor(i + vec3(1, 1, 1) + 0.5)), f.x), f.y), f.z);
 }
 
 vec3 surface(float a, float t) {

@@ -22,7 +22,7 @@ float hash(vec2 p) {
 float value(vec2 p) {
 	vec2 i = floor(p);
 	vec2 f = smoothstep(0.0, 1.0, fract(p));
-	return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+	return mix(mix(hash(i), hash(floor(i + vec2(1.0, 0.0) + 0.5)), f.x), mix(hash(floor(i + vec2(0.0, 1.0) + 0.5)), hash(floor(i + vec2(1.0, 1.0) + 0.5)), f.x), f.y);
 }
 
 // Stars sit in cells on the faces of a cube, one in a few of them.

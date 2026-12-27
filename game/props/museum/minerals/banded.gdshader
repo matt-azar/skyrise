@@ -27,7 +27,7 @@ void fragment() {
 	for (int x = -1; x <= 1; x++) {
 		for (int y = -1; y <= 1; y++) {
 			for (int z = -1; z <= 1; z++) {
-				vec3 at = cell + vec3(float(x), float(y), float(z));
+				vec3 at = floor(cell + vec3(float(x), float(y), float(z)) + 0.5);
 				near = min(near, distance(p, at + scatter(at)));
 			}
 		}

@@ -15,8 +15,8 @@ float well_cloud(vec3 p) {
 	vec3 f = smoothstep(0.0, 1.0, fract(p));
 	vec2 e = vec2(0.0, 1.0);
 	return mix(
-		mix(mix(well_grain(i), well_grain(i + e.yxx), f.x), mix(well_grain(i + e.xyx), well_grain(i + e.yyx), f.x), f.y),
-		mix(mix(well_grain(i + e.xxy), well_grain(i + e.yxy), f.x), mix(well_grain(i + e.xyy), well_grain(i + e.yyy), f.x), f.y), f.z);
+		mix(mix(well_grain(i), well_grain(floor(i + e.yxx + 0.5)), f.x), mix(well_grain(floor(i + e.xyx + 0.5)), well_grain(floor(i + e.yyx + 0.5)), f.x), f.y),
+		mix(mix(well_grain(floor(i + e.xxy + 0.5)), well_grain(floor(i + e.yxy + 0.5)), f.x), mix(well_grain(floor(i + e.xyy + 0.5)), well_grain(floor(i + e.yyy + 0.5)), f.x), f.y), f.z);
 }
 
 // Light that the lamp scatters toward the camera along the way to a point.

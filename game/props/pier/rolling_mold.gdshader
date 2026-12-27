@@ -17,8 +17,8 @@ float patches(vec3 p) {
 	vec3 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
 	return mix(
-		mix(mix(dice(cell), dice(cell + vec3(1, 0, 0)), f.x), mix(dice(cell + vec3(0, 1, 0)), dice(cell + vec3(1, 1, 0)), f.x), f.y),
-		mix(mix(dice(cell + vec3(0, 0, 1)), dice(cell + vec3(1, 0, 1)), f.x), mix(dice(cell + vec3(0, 1, 1)), dice(cell + vec3(1, 1, 1)), f.x), f.y), f.z);
+		mix(mix(dice(cell), dice(floor(cell + vec3(1, 0, 0) + 0.5)), f.x), mix(dice(floor(cell + vec3(0, 1, 0) + 0.5)), dice(floor(cell + vec3(1, 1, 0) + 0.5)), f.x), f.y),
+		mix(mix(dice(floor(cell + vec3(0, 0, 1) + 0.5)), dice(floor(cell + vec3(1, 0, 1) + 0.5)), f.x), mix(dice(floor(cell + vec3(0, 1, 1) + 0.5)), dice(floor(cell + vec3(1, 1, 1) + 0.5)), f.x), f.y), f.z);
 }
 
 void vertex() {

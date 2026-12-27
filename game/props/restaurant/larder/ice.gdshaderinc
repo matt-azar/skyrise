@@ -57,6 +57,6 @@ float cloud(vec3 p) {
 	vec3 c = floor(p);
 	vec2 e = vec2(0.0, 1.0);
 	return mix(
-		mix(mix(random(c), random(c + e.yxx), f.x), mix(random(c + e.xyx), random(c + e.yyx), f.x), f.y),
-		mix(mix(random(c + e.xxy), random(c + e.yxy), f.x), mix(random(c + e.xyy), random(c + e.yyy), f.x), f.y), f.z);
+		mix(mix(random(c), random(floor(c + e.yxx + 0.5)), f.x), mix(random(floor(c + e.xyx + 0.5)), random(floor(c + e.yyx + 0.5)), f.x), f.y),
+		mix(mix(random(floor(c + e.xxy + 0.5)), random(floor(c + e.yxy + 0.5)), f.x), mix(random(floor(c + e.xyy + 0.5)), random(floor(c + e.yyy + 0.5)), f.x), f.y), f.z);
 }

@@ -7,8 +7,9 @@ float grain(vec2 p) {
 }
 
 float cloud(vec2 p) {
+	vec2 i = floor(p);
 	vec2 f = smoothstep(0.0, 1.0, fract(p));
-	return mix(mix(grain(p), grain(p + vec2(1.0, 0.0)), f.x), mix(grain(p + vec2(0.0, 1.0)), grain(p + vec2(1.0, 1.0)), f.x), f.y);
+	return mix(mix(grain(i), grain(floor(i + vec2(1.0, 0.0) + 0.5)), f.x), mix(grain(floor(i + vec2(0.0, 1.0) + 0.5)), grain(floor(i + vec2(1.0, 1.0) + 0.5)), f.x), f.y);
 }
 
 void fragment() {

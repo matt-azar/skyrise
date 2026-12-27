@@ -36,8 +36,8 @@ float cloud(vec3 p) {
 	vec3 i = floor(p);
 	vec3 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
-	float low = mix(mix(grain(i).x, grain(i + vec3(1, 0, 0)).x, f.x), mix(grain(i + vec3(0, 1, 0)).x, grain(i + vec3(1, 1, 0)).x, f.x), f.y);
-	float high = mix(mix(grain(i + vec3(0, 0, 1)).x, grain(i + vec3(1, 0, 1)).x, f.x), mix(grain(i + vec3(0, 1, 1)).x, grain(i + vec3(1, 1, 1)).x, f.x), f.y);
+	float low = mix(mix(grain(i).x, grain(floor(i + vec3(1, 0, 0) + 0.5)).x, f.x), mix(grain(floor(i + vec3(0, 1, 0) + 0.5)).x, grain(floor(i + vec3(1, 1, 0) + 0.5)).x, f.x), f.y);
+	float high = mix(mix(grain(floor(i + vec3(0, 0, 1) + 0.5)).x, grain(floor(i + vec3(1, 0, 1) + 0.5)).x, f.x), mix(grain(floor(i + vec3(0, 1, 1) + 0.5)).x, grain(floor(i + vec3(1, 1, 1) + 0.5)).x, f.x), f.y);
 	return mix(low, high, f.z);
 #endif
 }

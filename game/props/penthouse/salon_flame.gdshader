@@ -13,8 +13,8 @@ float hash(vec2 p) {
 float noise(vec2 p) {
 	vec2 cell = floor(p);
 	vec2 at = smoothstep(vec2(0.0), vec2(1.0), fract(p));
-	return mix(mix(hash(cell), hash(cell + vec2(1, 0)), at.x),
-			mix(hash(cell + vec2(0, 1)), hash(cell + vec2(1, 1)), at.x), at.y);
+	return mix(mix(hash(cell), hash(floor(cell + vec2(1, 0) + 0.5)), at.x),
+			mix(hash(floor(cell + vec2(0, 1) + 0.5)), hash(floor(cell + vec2(1, 1) + 0.5)), at.x), at.y);
 }
 
 void fragment() {

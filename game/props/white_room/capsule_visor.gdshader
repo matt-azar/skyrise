@@ -14,7 +14,7 @@ float speck(vec2 at) {
 float haze(vec2 at) {
 	vec2 cell = floor(at);
 	vec2 part = smoothstep(0.0, 1.0, fract(at));
-	return mix(mix(speck(cell), speck(cell + vec2(1, 0)), part.x), mix(speck(cell + vec2(0, 1)), speck(cell + vec2(1, 1)), part.x), part.y);
+	return mix(mix(speck(cell), speck(floor(cell + vec2(1, 0) + 0.5)), part.x), mix(speck(floor(cell + vec2(0, 1) + 0.5)), speck(floor(cell + vec2(1, 1) + 0.5)), part.x), part.y);
 }
 
 void fragment() {

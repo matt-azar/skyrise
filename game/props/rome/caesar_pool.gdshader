@@ -16,7 +16,7 @@ vec2 rings(vec2 p, float size, float speed, float seed) {
 	vec2 push = vec2(0.0);
 	for (int x = -1; x <= 1; x++) {
 		for (int y = -1; y <= 1; y++) {
-			vec2 c = cell + vec2(float(x), float(y));
+			vec2 c = floor(cell + vec2(float(x), float(y)) + 0.5);
 			vec2 luck = hash(c + seed);
 			float beat = TIME * speed + luck.x * 7.0;
 			vec2 now = hash(c + seed + floor(beat) * 3.7);

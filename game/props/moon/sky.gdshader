@@ -35,8 +35,8 @@ float starfield(vec3 way, float scale, float chance) {
 float cloud(vec3 p) {
 	vec3 cell = floor(p), part = smoothstep(0.0, 1.0, fract(p));
 	vec4 near_z, far_z;
-	near_z = vec4(hash3(cell).x, hash3(cell + vec3(1, 0, 0)).x, hash3(cell + vec3(0, 1, 0)).x, hash3(cell + vec3(1, 1, 0)).x);
-	far_z = vec4(hash3(cell + vec3(0, 0, 1)).x, hash3(cell + vec3(1, 0, 1)).x, hash3(cell + vec3(0, 1, 1)).x, hash3(cell + vec3(1, 1, 1)).x);
+	near_z = vec4(hash3(cell).x, hash3(floor(cell + vec3(1, 0, 0) + 0.5)).x, hash3(floor(cell + vec3(0, 1, 0) + 0.5)).x, hash3(floor(cell + vec3(1, 1, 0) + 0.5)).x);
+	far_z = vec4(hash3(floor(cell + vec3(0, 0, 1) + 0.5)).x, hash3(floor(cell + vec3(1, 0, 1) + 0.5)).x, hash3(floor(cell + vec3(0, 1, 1) + 0.5)).x, hash3(floor(cell + vec3(1, 1, 1) + 0.5)).x);
 	vec4 deep = mix(near_z, far_z, part.z);
 	vec2 high = mix(deep.xy, deep.zw, part.y);
 	return mix(high.x, high.y, part.x);

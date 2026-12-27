@@ -19,7 +19,7 @@ float swell(vec2 p) {
 	vec2 cell = floor(p);
 	vec2 f = fract(p);
 	f = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
-	return mix(mix(dice(cell), dice(cell + vec2(1, 0)), f.x), mix(dice(cell + vec2(0, 1)), dice(cell + vec2(1, 1)), f.x), f.y);
+	return mix(mix(dice(cell), dice(floor(cell + vec2(1, 0) + 0.5)), f.x), mix(dice(floor(cell + vec2(0, 1) + 0.5)), dice(floor(cell + vec2(1, 1) + 0.5)), f.x), f.y);
 }
 
 float height(vec2 place, vec2 world) {

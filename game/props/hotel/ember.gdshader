@@ -12,8 +12,8 @@ float noise(vec3 at) {
 	vec3 cell = floor(at);
 	vec3 part = fract(at);
 	part = part * part * (3.0 - 2.0 * part);
-	float low = mix(mix(hash(cell), hash(cell + vec3(1, 0, 0)), part.x), mix(hash(cell + vec3(0, 1, 0)), hash(cell + vec3(1, 1, 0)), part.x), part.y);
-	float high = mix(mix(hash(cell + vec3(0, 0, 1)), hash(cell + vec3(1, 0, 1)), part.x), mix(hash(cell + vec3(0, 1, 1)), hash(cell + vec3(1, 1, 1)), part.x), part.y);
+	float low = mix(mix(hash(cell), hash(floor(cell + vec3(1, 0, 0) + 0.5)), part.x), mix(hash(floor(cell + vec3(0, 1, 0) + 0.5)), hash(floor(cell + vec3(1, 1, 0) + 0.5)), part.x), part.y);
+	float high = mix(mix(hash(floor(cell + vec3(0, 0, 1) + 0.5)), hash(floor(cell + vec3(1, 0, 1) + 0.5)), part.x), mix(hash(floor(cell + vec3(0, 1, 1) + 0.5)), hash(floor(cell + vec3(1, 1, 1) + 0.5)), part.x), part.y);
 	return mix(low, high, part.z);
 }
 

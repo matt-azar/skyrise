@@ -21,7 +21,7 @@ float cells(vec2 p) {
 	float next = 1.0;
 	for (int y = -1; y <= 1; y++) {
 		for (int x = -1; x <= 1; x++) {
-			vec2 cell = base + vec2(float(x), float(y));
+			vec2 cell = floor(base + vec2(float(x), float(y)) + 0.5);
 			vec2 spot = cell + 0.5 + 0.42 * sin(6.283 * fract(sin(vec2(dot(cell, vec2(127.1, 311.7)), dot(cell, vec2(269.5, 183.3)))) * 43758.5));
 			float far = distance(p, spot);
 			if (far < near) {

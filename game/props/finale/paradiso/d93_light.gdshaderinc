@@ -19,8 +19,8 @@ float d93_cloud(vec3 p) {
 	vec3 i = floor(p);
 	vec3 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
-	float low = mix(mix(d93_grain(i), d93_grain(i + vec3(1, 0, 0)), f.x), mix(d93_grain(i + vec3(0, 1, 0)), d93_grain(i + vec3(1, 1, 0)), f.x), f.y);
-	float high = mix(mix(d93_grain(i + vec3(0, 0, 1)), d93_grain(i + vec3(1, 0, 1)), f.x), mix(d93_grain(i + vec3(0, 1, 1)), d93_grain(i + vec3(1, 1, 1)), f.x), f.y);
+	float low = mix(mix(d93_grain(i), d93_grain(floor(i + vec3(1, 0, 0) + 0.5)), f.x), mix(d93_grain(floor(i + vec3(0, 1, 0) + 0.5)), d93_grain(floor(i + vec3(1, 1, 0) + 0.5)), f.x), f.y);
+	float high = mix(mix(d93_grain(floor(i + vec3(0, 0, 1) + 0.5)), d93_grain(floor(i + vec3(1, 0, 1) + 0.5)), f.x), mix(d93_grain(floor(i + vec3(0, 1, 1) + 0.5)), d93_grain(floor(i + vec3(1, 1, 1) + 0.5)), f.x), f.y);
 	return mix(low, high, f.z);
 }
 

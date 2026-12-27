@@ -29,10 +29,11 @@ float cloud(vec3 p) {
 	if (grain_is_read()) {
 		return grain_read_3(p);
 	}
+	vec3 i = floor(p);
 	vec3 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(mix(grain(p), grain(p + vec3(1, 0, 0)), f.x), mix(grain(p + vec3(0, 1, 0)), grain(p + vec3(1, 1, 0)), f.x), f.y),
-			mix(mix(grain(p + vec3(0, 0, 1)), grain(p + vec3(1, 0, 1)), f.x), mix(grain(p + vec3(0, 1, 1)), grain(p + vec3(1, 1, 1)), f.x), f.y), f.z);
+	return mix(mix(mix(grain(i), grain(floor(i + vec3(1, 0, 0) + 0.5)), f.x), mix(grain(floor(i + vec3(0, 1, 0) + 0.5)), grain(floor(i + vec3(1, 1, 0) + 0.5)), f.x), f.y),
+			mix(mix(grain(floor(i + vec3(0, 0, 1) + 0.5)), grain(floor(i + vec3(1, 0, 1) + 0.5)), f.x), mix(grain(floor(i + vec3(0, 1, 1) + 0.5)), grain(floor(i + vec3(1, 1, 1) + 0.5)), f.x), f.y), f.z);
 }
 
 void fragment() {

@@ -8,9 +8,10 @@ float hair_cloud(vec2 p) {
 	if (grain_is_read()) {
 		return grain_read(p);
 	}
+	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(hair_grain(p), hair_grain(p + vec2(1, 0)), f.x), mix(hair_grain(p + vec2(0, 1)), hair_grain(p + vec2(1, 1)), f.x), f.y);
+	return mix(mix(hair_grain(i), hair_grain(floor(i + vec2(1, 0) + 0.5)), f.x), mix(hair_grain(floor(i + vec2(0, 1) + 0.5)), hair_grain(floor(i + vec2(1, 1) + 0.5)), f.x), f.y);
 }
 
 float hair_strands(vec2 p, float fine) {

@@ -12,7 +12,7 @@ float hash(vec2 p) {
 float value(float x, float seed) {
 	float i = floor(x);
 	float f = smoothstep(0.0, 1.0, fract(x));
-	return mix(hash(vec2(i, seed)), hash(vec2(i + 1.0, seed)), f);
+	return mix(hash(vec2(i, seed)), hash(vec2(floor(i + 1.0 + 0.5), seed)), f);
 }
 
 void vertex() {

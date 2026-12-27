@@ -24,7 +24,7 @@ float stars(vec3 way, float many, float often) {
 	vec3 off = fract(p) - 0.5;
 	float have = step(1.0 - often, chance(cell));
 	float far = length(off - (vec3(chance(cell + 3.0), chance(cell + 5.0), chance(cell + 9.0)) - 0.5) * 0.5);
-	return have * smoothstep(0.16, 0.02, far) * (0.3 + 0.7 * chance(cell + 1.0));
+	return have * smoothstep(0.16, 0.02, far) * (0.3 + 0.7 * chance(floor(cell + 1.0 + 0.5)));
 }
 
 // The Twins, Dante's own stars, where he comes to next.

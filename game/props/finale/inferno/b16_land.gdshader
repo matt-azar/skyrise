@@ -88,7 +88,7 @@ void fragment() {
 		float crack = round_ * 0.09 + f_cloud(vec2(round_ * 0.05, lift * 0.03)) * 2.0;
 		float turn = smoothstep(0.7, 1.0, fract(crack));
 		float slip = floor(crack);
-		float thrown = mix(f_hash(vec2(slip, 4.0)), f_hash(vec2(slip + 1.0, 4.0)), turn);
+		float thrown = mix(f_hash(vec2(slip, 4.0)), f_hash(vec2(floor(slip + 1.0 + 0.5), 4.0)), turn);
 		float at_ = lift + f_cloud(vec2(round_ * 0.03, lift * 0.02)) * 7.0 + thrown * 2.4;
 		float thick = f_cloud(vec2(at_ * 0.33, 3.0)) * 0.55 + f_cloud(vec2(at_ * 1.15, 11.0 + round_ * 0.012)) * 0.45;
 		float seam = smoothstep(0.35, 0.65, f_cloud(vec2(round_ * 0.06, at_ * 0.21))) * smoothstep(0.10, 0.0, abs(fract(at_ * 0.21 + 0.3 * f_cloud(vec2(at_ * 0.1, 5.0))) - 0.5));

@@ -34,7 +34,7 @@ vec2 hash2(vec2 p) {
 float noise(vec2 p) {
 	vec2 i = floor(p), f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0)), f.x), f.y);
+	return mix(mix(hash(i), hash(floor(i + vec2(1.0, 0.0) + 0.5)), f.x), mix(hash(floor(i + vec2(0.0, 1.0) + 0.5)), hash(floor(i + vec2(1.0) + 0.5)), f.x), f.y);
 }
 
 float fbm(vec2 p) {
@@ -66,7 +66,7 @@ vec4 cells(vec2 p) {
 	vec4 best = vec4(9.0, 9.0, 0.0, 0.0);
 	for (int y = -1; y <= 1; y++) {
 		for (int x = -1; x <= 1; x++) {
-			vec2 cell = home + vec2(float(x), float(y));
+			vec2 cell = floor(home + vec2(float(x), float(y)) + 0.5);
 			float d = distance(p, cell + 0.15 + 0.7 * hash2(cell));
 			if (d < best.x) {
 				best = vec4(d, best.x, cell);
@@ -107,7 +107,7 @@ Seen pond(vec2 p, float px) {
 	}
 	vec2 small = floor(p / 0.8);
 	for (int i = 0; i < 9; i++) { // Euglena, green and spindle-shaped, corkscrewing.
-		vec2 n = small + vec2(float(i % 3) - 1.0, float(i / 3) - 1.0);
+		vec2 n = floor(small + vec2(float(i % 3) - 1.0, float(i / 3) - 1.0) + 0.5);
 		vec2 h = hash2(n + 0.9);
 		if (h.x < 0.62) {
 			continue;
@@ -127,7 +127,7 @@ Seen pond(vec2 p, float px) {
 	}
 	vec2 home = floor(p / 1.9);
 	for (int i = 0; i < 9; i++) {
-		vec2 n = home + vec2(float(i % 3) - 1.0, float(i / 3) - 1.0);
+		vec2 n = floor(home + vec2(float(i % 3) - 1.0, float(i / 3) - 1.0) + 0.5);
 		vec2 h = hash2(n + 4.1);
 		if (h.x < 0.22) {
 			continue;
@@ -188,7 +188,7 @@ Seen blood(vec2 p, float px) {
 		vec2 q = turned(float(layer) * 0.9) * p + drift;
 		vec2 home = floor(q / pitch);
 		for (int i = 0; i < 9; i++) {
-			vec2 n = home + vec2(float(i % 3) - 1.0, float(i / 3) - 1.0);
+			vec2 n = floor(home + vec2(float(i % 3) - 1.0, float(i / 3) - 1.0) + 0.5);
 			vec2 h = hash2(n + float(layer) * 31.0);
 			if (h.x < 0.38 + 0.35 * noise(n * 0.21 + float(layer) * 3.0)) {
 				continue;
@@ -209,7 +209,7 @@ Seen blood(vec2 p, float px) {
 	}
 	vec2 wide = floor(p / 1.7);
 	for (int i = 0; i < 9; i++) {
-		vec2 n = wide + vec2(float(i % 3) - 1.0, float(i / 3) - 1.0);
+		vec2 n = floor(wide + vec2(float(i % 3) - 1.0, float(i / 3) - 1.0) + 0.5);
 		vec2 h = hash2(n + 2.2);
 		if (h.x < 0.45 && length(n) > 0.5) {
 			continue;
@@ -403,7 +403,7 @@ Seen crystals(vec2 p, float px) {
 	s.tint = vec3(0.85, 0.93, 1.0);
 	vec2 home = floor(p / 1.05);
 	for (int i = 0; i < 9; i++) {
-		vec2 n = home + vec2(float(i % 3) - 1.0, float(i / 3) - 1.0);
+		vec2 n = floor(home + vec2(float(i % 3) - 1.0, float(i / 3) - 1.0) + 0.5);
 		vec2 h = hash2(n + 12.7);
 		if (h.x < 0.14) {
 			continue;
@@ -532,7 +532,7 @@ Seen yeast(vec2 p, float px) {
 	float pitch = 0.25;
 	vec2 home = floor(p / pitch);
 	for (int i = 0; i < 25; i++) {
-		vec2 n = home + vec2(float(i % 5) - 2.0, float(i / 5) - 2.0);
+		vec2 n = floor(home + vec2(float(i % 5) - 2.0, float(i / 5) - 2.0) + 0.5);
 		vec2 h = hash2(n + 6.6);
 		if (h.x < 0.2 + 0.5 * smoothstep(0.35, 0.65, noise(n * 0.17 + 3.0))) {
 			continue;

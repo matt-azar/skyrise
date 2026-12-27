@@ -28,7 +28,7 @@ float noise(vec2 p) {
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+	return mix(mix(hash(i), hash(floor(i + vec2(1.0, 0.0) + 0.5)), f.x), mix(hash(floor(i + vec2(0.0, 1.0) + 0.5)), hash(floor(i + vec2(1.0, 1.0) + 0.5)), f.x), f.y);
 }
 
 float cloud(vec2 p) {
@@ -48,7 +48,7 @@ vec4 cells(vec2 p, float loose, vec2 size) {
 	float best = 99.0;
 	for (int y = -1; y <= 1; y++) {
 		for (int x = -1; x <= 1; x++) {
-			vec2 cell = home + vec2(float(x), float(y));
+			vec2 cell = floor(home + vec2(float(x), float(y)) + 0.5);
 			vec2 way = cell + 0.5 + (hash2(cell) - 0.5) * loose - p;
 			if (dot(way, way) < best) {
 				best = dot(way, way);
@@ -60,7 +60,7 @@ vec4 cells(vec2 p, float loose, vec2 size) {
 	float wall = 9999.0;
 	for (int y = -2; y <= 2; y++) {
 		for (int x = -2; x <= 2; x++) {
-			vec2 cell = near + vec2(float(x), float(y));
+			vec2 cell = floor(near + vec2(float(x), float(y)) + 0.5);
 			vec2 way = cell + 0.5 + (hash2(cell) - 0.5) * loose - p;
 			vec2 between = way - to_near;
 			if (dot(between, between) > 0.0001) {
@@ -82,7 +82,7 @@ float grains(vec2 p, float size, float radius, float soft, float speed) {
 	float best = 99.0;
 	for (int y = -1; y <= 1; y++) {
 		for (int x = -1; x <= 1; x++) {
-			vec2 c = cell + vec2(float(x), float(y));
+			vec2 c = floor(cell + vec2(float(x), float(y)) + 0.5);
 			vec2 h = hash2(c);
 			vec2 at = c + 0.5 + (h - 0.5) * 0.6 + 0.16 * vec2(sin(seconds * speed + h.x * 40.0), cos(seconds * speed * 0.8 + h.y * 40.0));
 			best = min(best, length((p / size - at) * vec2(1.0, 1.15 + h.x * 0.3)) * size - radius * (0.75 + 0.5 * h.y));
@@ -122,7 +122,7 @@ vec3 stomata(vec2 p, float px) {
 	vec2 home = floor(p / grid);
 	for (int y = -1; y <= 1; y++) {
 		for (int x = -1; x <= 1; x++) {
-			vec2 c = home + vec2(float(x), float(y));
+			vec2 c = floor(home + vec2(float(x), float(y)) + 0.5);
 			vec2 h = hash2(c + 3.0);
 			vec2 s = (p - (c + 0.5 + (h - 0.5) * 0.62) * grid) * spin(0.5 * (h.x - 0.5) + 0.25);
 			if (abs(s.x) > 46.0 || abs(s.y) > 46.0) {
@@ -181,7 +181,7 @@ vec3 pollen(vec2 p, float px) {
 	vec2 home = floor(p / grid);
 	for (int y = -1; y <= 1; y++) {
 		for (int x = -1; x <= 1; x++) {
-			vec2 c = home + vec2(float(x), float(y));
+			vec2 c = floor(home + vec2(float(x), float(y)) + 0.5);
 			vec2 h = hash2(c + 11.0);
 			float kind = hash(c + 27.0);
 			if (kind < 0.14) {

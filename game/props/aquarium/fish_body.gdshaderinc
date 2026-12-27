@@ -129,7 +129,7 @@ float hash(vec2 at) {
 float patchy(vec2 at) {
 	vec2 cell = floor(at);
 	vec2 f = smoothstep(0.0, 1.0, fract(at));
-	return mix(mix(hash(cell), hash(cell + vec2(1, 0)), f.x), mix(hash(cell + vec2(0, 1)), hash(cell + vec2(1, 1)), f.x), f.y);
+	return mix(mix(hash(cell), hash(floor(cell + vec2(1, 0) + 0.5)), f.x), mix(hash(floor(cell + vec2(0, 1) + 0.5)), hash(floor(cell + vec2(1, 1) + 0.5)), f.x), f.y);
 }
 
 // Uneven plates: how near a point is to a seam (x), and a number for its plate (y).
@@ -139,7 +139,7 @@ vec2 plates(vec2 at) {
 	float next = 8.0;
 	float own = 0.0;
 	for (int i = 0; i < 9; i++) {
-		vec2 other = cell + vec2(float(i % 3) - 1.0, float(i / 3) - 1.0);
+		vec2 other = floor(cell + vec2(float(i % 3) - 1.0, float(i / 3) - 1.0) + 0.5);
 		vec2 middle = other + 0.5 + 0.34 * (vec2(hash(other), hash(other + 7.7)) * 2.0 - 1.0);
 		float away = distance(at, middle);
 		if (away < near) {

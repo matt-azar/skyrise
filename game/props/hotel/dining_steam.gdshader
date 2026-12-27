@@ -10,7 +10,7 @@ float noise(vec2 at) {
 	vec2 cell = floor(at);
 	vec2 part = fract(at);
 	part = part * part * (3.0 - 2.0 * part);
-	return mix(mix(random(cell), random(cell + vec2(1, 0)), part.x), mix(random(cell + vec2(0, 1)), random(cell + vec2(1, 1)), part.x), part.y);
+	return mix(mix(random(cell), random(floor(cell + vec2(1, 0) + 0.5)), part.x), mix(random(floor(cell + vec2(0, 1) + 0.5)), random(floor(cell + vec2(1, 1) + 0.5)), part.x), part.y);
 }
 
 void vertex() {

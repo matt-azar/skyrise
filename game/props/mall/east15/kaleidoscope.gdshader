@@ -27,7 +27,7 @@ void fragment() {
 	vec2 owner = cell;
 	for (int x = -1; x <= 1; x++) {
 		for (int y = -1; y <= 1; y++) {
-			vec2 there = cell + vec2(float(x), float(y));
+			vec2 there = floor(cell + vec2(float(x), float(y)) + 0.5);
 			vec2 r = scatter(there);
 			vec2 spot = there + 0.5 + 0.42 * sin(slip * (0.6 + r) + r * TAU);
 			float away = length(spot - p);
