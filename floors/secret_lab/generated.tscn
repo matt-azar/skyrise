@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from ad3853a7692371d841c9382d1dea9480 as f4cf389e43ddc3af5d7a82694584439b
+; built from 09214c096adacbedf3be14a095656cd7 as 23ed784b2ce9ac3832271544d088c099
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lab_apron.tres" id="ext_2"]
@@ -4591,7 +4591,7 @@ transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 8.89
 stopped_at = [10.0, 47.0]
 
 [node name="PrintsOrderly" parent="Props" unique_id=22039849 instance=ExtResource("ext_198")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.602, 1.55, 6.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.55, 1.402)
 print = "orderly"
 
 [node name="PrintsCensored" parent="Props" unique_id=1205748091 instance=ExtResource("ext_198")]
@@ -4814,31 +4814,31 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.82
 text = "lab_talks/colonel_card"
 
 [node name="TalksChairA" parent="Props" unique_id=237113839 instance=ExtResource("ext_253")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.8, 1.55, 14.845)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.8, 1.55, 14.815)
 words_on = "chair_a"
 frame = "lab_aluminum"
 
 [node name="TalksChairB" parent="Props" unique_id=237113840 instance=ExtResource("ext_254")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.97, 0, 13.9)
-card = Vector3(0, 0.52, -0.3)
-tilt = 18.0
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.85, 0, 14.38)
+card = Vector3(0, 1.55, -0.434)
+tilt = 0.0
 
 [node name="TalksChairC" parent="Props" unique_id=237113841 instance=ExtResource("ext_264")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.05, 0, 12.95)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.65, 0, 14.5)
 letter = "C"
-card = Vector3(-0.36, 0.95, 0)
+card = Vector3(0, 1.55, -0.314)
 tilt = 0.0
 
 [node name="TalksChairD" parent="Props" unique_id=237113842 instance=ExtResource("ext_267")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.12, 0, 12.1)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.4, 0, 14.52)
 letter = "D"
-card = Vector3(0, 1.46, -0.178)
+card = Vector3(0, 1.95, -0.294)
 tilt = 0.0
 
 [node name="TalksChairE" parent="Props" unique_id=237113843 instance=ExtResource("ext_237")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.45, 0, 14.55)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.4, 0, 14.5)
 letter = "E"
-card = Vector3(0, 0.95, -0.325)
+card = Vector3(0, 1.55, -0.314)
 tilt = 0.0
 
 [node name="TalksWindow" parent="Props" unique_id=1021469311 instance=ExtResource("ext_253")]
@@ -4957,22 +4957,22 @@ tall = 0.66
 frame = "lab_aluminum"
 
 [node name="TalksFridge" parent="Props" unique_id=366660952 instance=ExtResource("ext_250")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.94, 0, 5.7)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.94, 0, 5.74)
 
 [node name="TalksCart" parent="Props" unique_id=915208305 instance=ExtResource("ext_241")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.78, 0, 1.62)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8.66, 0, 6.86)
 
 [node name="TalksSamples" parent="Props" unique_id=311486396 instance=ExtResource("ext_261")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.78, 0.86, 1.62)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8.66, 0.86, 6.86)
 
 [node name="TalksGuest" parent="Props" unique_id=142551343 instance=ExtResource("ext_15")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.05, 1.5, 1.403)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8.895, 1.5, 6.86)
 text = "lab_talks/guest"
 standing = true
 fixed = true
 
 [node name="TalksVending" parent="Props" unique_id=48216274 instance=ExtResource("ext_270")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0, 1.7)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.91, 0, 6.68)
 
 [node name="TalksEating" parent="Props" unique_id=307765887 instance=ExtResource("ext_249")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, 4)
@@ -5008,16 +5008,16 @@ standing = true
 fixed = true
 
 [node name="TalksChess" parent="Props" unique_id=137340477 instance=ExtResource("ext_243")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8.02, 1.6, 7.195)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.62, 1.6, 7.195)
 
 [node name="TalksBin" parent="Props" unique_id=1654614304 instance=ExtResource("ext_272")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.7, 0, 6.95)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.62, 0, 1.6)
 
 [node name="TalksCards" parent="Props" unique_id=137102580 instance=ExtResource("ext_240")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.06, 0, 6.72)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8.44, 0, 1.86)
 
 [node name="TalksChairCards" parent="Props" unique_id=335725947 instance=ExtResource("ext_242")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.64, 0, 6.72)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.86, 0, 1.86)
 
 [node name="Lights" type="Node3D" parent="." unique_id=1248269165]
 

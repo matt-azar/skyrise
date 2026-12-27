@@ -136,7 +136,7 @@ def casework(w, d, h, doors=3, drawers=False, top=LINO, body=IVORY, front=SAND, 
     out = [slab(w - .05, low + .01, d - .13, 0, 0, -.02 if not both else 0, DARK, .003)]
     if hole:
         hx, hz, hw, hd = hole
-        out += [slab(w, h - low - .28, d, 0, low, 0, body, .006)]
+        out += [slab(w - .012, h - low - .28, d - .012, 0, low, 0, body, .006)]
         for k in (-1, 1):
             out.append(slab(.02, h - low - .04, d, k * (w / 2 - .01), low, 0, body, .005))
             out.append(slab(w, .29, .02, 0, h - .33, k * (d / 2 - .01), body, .004))

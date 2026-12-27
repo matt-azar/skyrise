@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 88b1369e6788383a4f664faba8b15953 as 3978cef3de986f61d19dda1c2a3a222f
+; built from 45e9a43f12148fbd5608cfef75c13815 as 3978cef3de986f61d19dda1c2a3a222f
 
 [ext_resource type="Material" path="res://art/materials/lab_life_enamel.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/waste_bin.gd" id="ext_2"]

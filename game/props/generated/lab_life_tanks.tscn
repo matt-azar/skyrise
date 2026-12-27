@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from e2730c85fb8243528e6b0cf6b2324e0b as 144ada773d4a5db3c508a8bf63a95754
+; built from 15822b48c777ae2c9500af3919cb0aae as 144ada773d4a5db3c508a8bf63a95754
 
 [ext_resource type="Material" path="res://art/materials/lab_life_enamel.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lab_life_glow.tres" id="ext_2"]

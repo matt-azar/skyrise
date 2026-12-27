@@ -41,7 +41,7 @@ static func hold(id: String) -> Held:
 
 
 static func _box_of(id: String) -> ArrayMesh:
-	return LabTalksKit.join([[LabTalksKit.box(Vector3(0.18, 0.016, 0.18), "#c9bf9f r0.8"), Vector3(0, 0.008, 0)], [LabTalksKit.printed("t_" + id, 0.178), LabTalksKit.at(0, 0.0165, 0, Vector3(-PI / 2.0, 0, 0))]])
+	return LabTalksKit.join([[LabTalksKit.box(Vector3(0.18, 0.016, 0.18), "#c9bf9f r0.8"), Vector3(0, 0.008, 0)], [LabTalksKit.printed("t_" + id, 0.178), LabTalksKit.at(0, 0.0185, 0, Vector3(-PI / 2.0, 0, 0))]])
 
 
 func _ready() -> void:

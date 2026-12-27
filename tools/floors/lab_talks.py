@@ -2,12 +2,10 @@
 from lab_kit import *
 
 S = "secret_lab/talks_"
-FLUTE = "#a89a78 r0.5"
-SEAT, SEAT_DARK, OLIVE = "#7c6f52 r0.6", "#4c4a40 r0.7", "#6c7058 r0.75"
 TILE_WALL = "lab_talks_acoustic"
 
 
-_kit_b, _kit_cyl = b, cyl
+_kit_b = b
 
 
 def b(w, h, d, *a, r=None, **k):
@@ -15,19 +13,9 @@ def b(w, h, d, *a, r=None, **k):
     return _kit_b(w, h, d, *a, r=r if r and min(w, h, d) >= 0.045 and r >= 0.01 else None, **k)
 
 
-def s(*a, **k):
-    return b(*a, solid=True, **k)
-
-
-def cyl(dia, h, x, y, z, mat, solid=False, turn=None):
-    """Narrow bars and feet have few sides."""
-    if dia > 0.15:
-        return _kit_cyl(dia, h, x, y, z, mat, solid=solid, turn=turn)
-    return lathe([[0, 0], [dia / 2, 0], [dia / 2, h], [0, h]], x, y, z, mat, 12 if dia > 0.04 else 8, solid=solid, turn=turn)
-
-
-def legs(w, d, h, mat=STEEL, dia=0.028):
-    return [cyl(dia, h, x * w / 2, 0, z * d / 2, mat) for x in (-1, 1) for z in (-1, 1)] + [cyl(0.036, 0.015, x * w / 2, 0, z * d / 2, RUBBER) for x in (-1, 1) for z in (-1, 1)]
+def shown(name, *at, **more):
+    """A model from tools/secret_lab/talks_models.py, among a prop's boxes. It is only seen: give it a `hit` as well."""
+    return made(name, *(at or (0, 0, 0)), kit="lab_talks", **more)
 
 
 def side_chair(kind="steel_tan", z=0.0, turn=0):
@@ -37,12 +25,7 @@ def side_chair(kind="steel_tan", z=0.0, turn=0):
 
 
 def interview_table():
-    parts = [s(2.0, 0.035, 0.9, 0, 0.71, 0, "#8f9378 r0.6", r=0.008), b(2.02, 0.026, 0.92, 0, 0.7145, 0, ALUMINUM, r=0.006),
-             b(1.86, 0.07, 0.78, 0, 0.642, 0, SAND, r=0.004), *legs(1.8, 0.72, 0.645, STEEL, 0.045), hit(1.86, 0.6, 0.74, 0, 0.05, 0)]
-    for z in (-0.36, 0.36):
-        parts.append(b(1.8, 0.02, 0.02, 0, 0.16, z, STEEL))
-    # A drawer.
-    parts += [b(0.34, 0.055, 0.012, 0, 0.648, 0.392, "#a8946f r0.45", r=0.003), cyl(0.014, 0.012, 0, 0.67, 0.404, "chrome", turn=[90, 0, 0])]
+    parts = [*shown("table"), hit(2.0, 0.12, 0.9, 0, 0.625, 0), hit(1.86, 0.6, 0.74, 0, 0.03, 0)]
     # The visitor's chair faces the glass. The colonel's faces the visitor.
     visitor = side_chair("steel_brown", 0.95, 180)
     colonel = side_chair("steel_dark", -0.95)
@@ -53,33 +36,24 @@ def interview_table():
 
 
 def polygraph():
-    return prop([b(0.48, 0.108, 0.4, 0, 0.004, 0, SAND, r=0.012), b(0.32, 0.006, 0.31, 0, 0.1055, 0.03, "#3a3a36 r0.6"), b(0.32, 0.026, 0.045, 0, 0.11, -0.172, IVORY, r=0.006),
-                 cyl(0.022, 0.3, 0, -0.03, 0.183, ALUMINUM, turn=[0, 0, 90]), b(0.085, 0.004, 0.33, 0.198, 0.1085, 0.0, IVORY, r=0.0015),
-                 *[cyl(0.02, 0.008, x, 0, z, RUBBER) for x in (-0.2, 0.2) for z in (-0.16, 0.16)], hit(0.48, 0.11, 0.4, 0, 0, 0)], script=S + "polygraph")
+    return prop([*shown("polygraph"), hit(0.48, 0.11, 0.4, 0, 0, 0)], script=S + "polygraph")
 
 
 def deck():
-    return prop([b(0.48, 0.145, 0.42, 0, 0.004, 0, "#8d8067 r0.5", r=0.012), b(0.46, 0.006, 0.3, 0, 0.1465, -0.05, "#c3c4be r0.35 m0.6", r=0.002), b(0.15, 0.026, 0.05, 0, 0.15, 0.085, "#d6d6cf r0.3 m0.6", r=0.008),
-                 b(0.45, 0.115, 0.006, 0, 0.022, 0.2085, IVORY, r=0.002), *[cyl(0.018, 0.012, x, 0.152, 0.075, "chrome") for x in (-0.1, 0.1)], hit(0.48, 0.15, 0.42, 0, 0, 0)], script=S + "deck")
+    return prop([*shown("deck"), hit(0.48, 0.15, 0.42, 0, 0, 0)], script=S + "deck")
 
 
 # --- Chairs for any visitor. The card with the letter comes from the script.
 def low_chair():
-    return prop([s(0.62, 0.12, 0.6, 0, 0.1, 0, OLIVE, r=0.05), b(0.62, 0.4, 0.12, 0, 0.2, -0.27, OLIVE, r=0.05, turn=[-18, 0, 0]), b(0.5, 0.1, 0.5, 0, 0, 0, "walnut"), hit(0.62, 0.3, 0.14, 0, 0.2, -0.28)],
-                script=S + "chair", seats=[{"at": [0, 0.23, 0.03], "size": [0.64, 0.6, 0.62]}])
+    return prop([*shown("low_chair"), hit(0.62, 0.22, 0.6, 0, 0, 0.01), hit(0.62, 0.36, 0.16, 0, 0.22, -0.3)], script=S + "chair", seats=[{"at": [0, 0.23, 0.03], "size": [0.64, 0.6, 0.62]}])
 
 
 def stool():
-    return prop([cyl(0.36, 0.06, 0, 0.42, 0, "#7a3f34 r0.55", solid=True), cyl(0.375, 0.02, 0, 0.425, 0, "chrome"), cyl(0.05, 0.4, 0, 0.03, 0, STEEL), lathe([[0, 0], [0.19, 0], [0.19, 0.012], [0.05, 0.045], [0, 0.05]], 0, 0, 0, STEEL)],
-                script=S + "chair", seats=[{"at": [0, 0.48, 0], "size": [0.42, 0.6, 0.42]}])
+    return prop([*shown("stool"), hit(0.36, 0.48, 0.36, 0, 0, 0)], script=S + "chair", seats=[{"at": [0, 0.48, 0], "size": [0.42, 0.6, 0.42]}])
 
 
 def tall_chair():
-    parts = [s(0.4, 0.04, 0.38, 0, 0.72, 0, "walnut", r=0.01), b(0.4, 0.07, 0.03, 0, 1.62, -0.2, "walnut", r=0.01)]
-    for x in (-0.18, 0.18):
-        parts += [b(0.035, 1.72, 0.035, x, 0, -0.19, "walnut", r=0.006), b(0.035, 0.72, 0.035, x, 0, 0.17, "walnut", r=0.006), b(0.022, 0.03, 0.33, x, 0.3, -0.01, "walnut")]
-    parts += [b(0.022, 0.86, 0.016, x, 0.76, -0.2, "walnut") for x in (-0.09, 0, 0.09)] + [b(0.34, 0.025, 0.05, 0, 0.32, 0.19, "walnut"), hit(0.4, 0.95, 0.04, 0, 0.76, -0.2)]
-    return prop(parts, script=S + "chair", seats=[{"at": [0, 0.77, 0.03], "size": [0.44, 1.2, 0.44]}])
+    return prop([*shown("tall_chair"), hit(0.4, 0.76, 0.38, 0, 0, 0), hit(0.4, 0.95, 0.05, 0, 0.76, -0.2)], script=S + "chair", seats=[{"at": [0, 0.77, 0.03], "size": [0.44, 1.2, 0.44]}])
 
 
 def bench():
@@ -89,27 +63,15 @@ def bench():
 
 # --- The observers' room
 def booth():
-    parts = [s(2.9, 0.035, 0.5, 0, 0.71, 0, "#6f6a58 r0.55", r=0.008), b(2.92, 0.02, 0.52, 0, 0.7175, 0, ALUMINUM, r=0.005), b(2.8, 0.09, 0.02, 0, 0.62, 0.2, SAND),
-             b(2.86, 0.6, 0.015, 0, 0.1, -0.2, SAND), *[s(0.03, 0.71, 0.44, x, 0, 0, SAND, r=0.004) for x in (-1.42, -0.5, 0.5, 1.42)]]
-    for i in range(3): # Drawers at one end
-        parts += [b(0.86, 0.18, 0.014, 0.96, 0.08 + i * 0.2, 0.215, "#c2ad85 r0.45", r=0.004), b(0.12, 0.014, 0.018, 0.96, 0.165 + i * 0.2, 0.228, "chrome", r=0.005)]
-    parts.append(hit(0.9, 0.62, 0.42, 0.96, 0.08, 0))
-    return prop(parts, script=S + "booth")
+    return prop([*shown("booth"), hit(2.9, 0.035, 0.5, 0, 0.71, 0), hit(0.9, 0.71, 0.42, 0.96, 0, 0), hit(2.86, 0.6, 0.02, 0, 0.1, -0.2), *[hit(0.03, 0.71, 0.44, x, 0, 0) for x in (-1.41, -0.49)]], script=S + "booth")
 
 
 def recorder():
-    return prop([b(0.6, 0.35, 0.24, 0, 0.006, 0, "#7d8a7c r0.5", r=0.014), b(0.57, 0.225, 0.006, 0, 0.12, 0.1175, "#c3c4be r0.35 m0.6", r=0.002), b(0.57, 0.1, 0.006, 0, 0.016, 0.1175, "#3a3d3a r0.5", r=0.002),
-                 *[b(0.03, 0.03, 0.02, x, 0.36, 0, "chrome", r=0.006) for x in (-0.12, 0.12)], tube([[-0.12, 0.37, 0], [-0.1, 0.395, 0], [0.1, 0.395, 0], [0.12, 0.37, 0]], 0.009, BAKELITE), hit(0.6, 0.35, 0.24, 0, 0, 0)], script=S + "recorder")
+    return prop([*shown("recorder"), hit(0.6, 0.35, 0.24, 0, 0, 0)], script=S + "recorder")
 
 
 def typist():
-    parts = [b(0.44, 0.13, 0.32, 0, 0.004, 0, "#6d7268 r0.5", r=0.02), b(0.4, 0.06, 0.2, 0, 0.125, -0.05, "#7b8075 r0.5", r=0.018), cyl(0.045, 0.34, 0, 0.022, -0.045, BAKELITE, turn=[0, 0, 90])]
-    parts[-1]["at"][1] = 0.03
-    parts += [cyl(0.05, 0.03, x, 0.185, -0.045, BAKELITE, turn=[0, 0, 90]) for x in (-0.19, 0.19)]
-    for r in range(3): # It has keys, though nobody presses them
-        parts += [cyl(0.017, 0.012, (i - 4.5) * 0.034 + r * 0.008, 0.1305, 0.085 + r * 0.026, IVORY) for i in range(10)]
-    parts += [b(0.29, 0.02, 0.09, 0, 0.004, -0.2, "#e6dfc9 r0.9"), hit(0.44, 0.17, 0.32, 0, 0, 0)]
-    return prop(parts, script=S + "typist")
+    return prop([*shown("typist"), hit(0.44, 0.17, 0.32, 0, 0, 0)], script=S + "typist")
 
 
 def swivel():
@@ -117,84 +79,40 @@ def swivel():
 
 
 def tape_rack():
-    return prop([s(0.86, 0.02, 0.16, 0, 0, 0, "walnut", r=0.004), b(0.86, 0.2, 0.012, 0, 0.01, -0.074, "walnut"), b(0.86, 0.03, 0.01, 0, 0.012, 0.072, "walnut"), *[b(0.008, 0.12, 0.14, x, 0.01, 0, "walnut") for x in (-0.426, -0.2, 0, 0.2, 0.426)]], script=S + "tapes")
+    return prop([*shown("tape_rack"), hit(0.88, 0.05, 0.17, 0, 0, 0), hit(0.88, 0.2, 0.02, 0, 0, -0.075)], script=S + "tapes")
 
 
 def cabinets():
     """Low steel cabinets with a flat top along the observers' back wall."""
-    parts = [s(1.7, 0.86, 0.36, 0, 0.06, 0, SAND, r=0.008), b(1.64, 0.06, 0.32, 0, 0, 0, DARK), b(1.72, 0.02, 0.38, 0, 0.915, 0, "#6f6a58 r0.55", r=0.005)]
-    for i in range(4):
-        x = -0.6375 + i * 0.425
-        for k in range(3):
-            parts += [b(0.41, 0.27, 0.014, x, 0.075 + k * 0.28, 0.182, "#c2ad85 r0.45", r=0.004), b(0.1, 0.034, 0.004, x, 0.27 + k * 0.28, 0.19, PAPER), b(0.12, 0.014, 0.02, x, 0.215 + k * 0.28, 0.194, "chrome", r=0.005)]
-    return prop(parts)
+    return prop([*shown("cabinets"), hit(1.73, 0.935, 0.385, 0, 0, 0)])
 
 
 # --- The canteen
 def counter():
     """Sgt. Dell's counter, 3.9 m of it, with a sink let into the top near its right-hand end."""
-    L, METAL = 3.9, "#c3c7c6 r0.28 m0.6"
-    sink, w, d = 3.35 - 1.84, 0.34, 0.28 # The middle of the hole, and its size.
-    left, right = -L / 2, L / 2
-    parts = [s(sink - w / 2 - left, 0.8, 0.6, (left + sink - w / 2) / 2, 0.08, -0.02, "#cfc6ab r0.45"), s(right - sink - w / 2, 0.8, 0.6, (right + sink + w / 2) / 2, 0.08, -0.02, "#cfc6ab r0.45"),
-             s(w, 0.6, 0.6, sink, 0.08, -0.02, "#cfc6ab r0.45"), b(w, 0.2, 0.02, sink, 0.68, 0.27, "#cfc6ab r0.45"), b(L - 0.04, 0.08, 0.54, 0, 0, -0.02, DARK)]
-    for a, c in ((left - 0.01, sink - w / 2), (sink + w / 2, right + 0.01)):
-        parts.append(s(c - a, 0.03, 0.66, (a + c) / 2, 0.87, 0, METAL, r=0.004))
-    parts += [s(w, 0.03, 0.33 - d / 2, sink, 0.87, k * (0.33 + d / 2) / 2, METAL) for k in (-1, 1)]
-    for k in (-1, 1): # The basin's sides
-        parts += [b(w, 0.19, 0.006, sink, 0.69, k * d / 2, "#aeb3b2 r0.3 m0.6"), b(0.006, 0.19, d, sink + k * w / 2, 0.69, 0, "#aeb3b2 r0.3 m0.6")]
-    parts += [b(w, 0.008, d, sink, 0.682, 0, "#9da2a1 r0.35 m0.6"), cyl(0.045, 0.004, sink, 0.69, 0, DARK), b(L + 0.02, 0.1, 0.02, 0, 0.9, -0.32, METAL, r=0.004)]
-    parts += [b(0.05, 0.7, 0.012, left + 0.05 + i * 0.095, 0.14, 0.288, FLUTE, r=0.005) for i in range(41)]
-    parts += [cyl(0.025, L - 0.1, 0, 0.8 - (L - 0.1) / 2, z, "chrome", turn=[0, 0, 90]) for z in (0.37, 0.44)]
-    parts += [b(0.02, 0.05, 0.18, left + 0.3 + i * 0.82, 0.75, 0.37, "chrome", r=0.004) for i in range(5)]
-    return prop(parts)
+    left, right, sink, w = -1.97, 1.97, 1.51, 0.34
+    return prop([*shown("counter"), *shown("splash", 0, 0.998, -0.326), hit(3.94, 0.7, 0.62, 0, 0, 0), hit(sink - w / 2 - left, 0.2, 0.65, (left + sink - w / 2) / 2, 0.7, 0), hit(right - sink - w / 2, 0.2, 0.65, (right + sink + w / 2) / 2, 0.7, 0),
+                 *[hit(w, 0.2, 0.18, sink, 0.7, k * 0.235) for k in (-1, 1)], hit(3.8, 0.13, 0.17, 0, 0.7, 0.4)])
 
 
 def shelf():
-    parts = [s(2.2, 0.03, 0.26, 0, 0, 0, "#c3c7c6 r0.25 m0.8", r=0.006)]
-    parts += [prism([[0, 0], [0.012, 0], [0.012, 0.16], [0, 0.16]], 0.24, x, -0.16, 0, STEEL) for x in (-0.95, 0, 0.95)]
-    tins = (("#b03a26", 0.1, 0.13), ("#d8b04a", 0.09, 0.11), ("#4d6a58", 0.12, 0.16), ("#c8bfa4", 0.1, 0.12), ("#8c4a3a", 0.08, 0.1), ("#3f5468", 0.11, 0.15))
-    x = 0.2
-    for i, (c, d, h) in enumerate(tins * 2):
-        x += d / 2
-        if x < 1.05:
-            parts += [cyl(d, h, x, 0.03, 0.01 * (-1) ** i, f"{c} r0.5"), cyl(d + 0.004, 0.006, x, 0.03 + h, 0.01 * (-1) ** i, "chrome"), cyl(d + 0.003, h * 0.4, x, 0.03 + h * 0.3, 0.01 * (-1) ** i, "#efe6cc r0.8")]
-        x += d / 2 + 0.015
-    return prop(parts)
-
-
-def table(w, d, top="#8fa08c r0.4"):
-    return [s(w, 0.03, d, 0, 0.705, 0, top, r=0.01), b(w + 0.016, 0.022, d + 0.016, 0, 0.709, 0, ALUMINUM, r=0.006), cyl(0.07, 0.68, 0, 0.03, 0, "chrome"), lathe([[0, 0], [0.24, 0], [0.24, 0.012], [0.06, 0.05], [0, 0.055]], 0, 0, 0, STEEL), hit(w * 0.5, 0.6, d * 0.5, 0, 0.1, 0)]
+    return prop([*shown("shelf"), hit(2.2, 0.03, 0.26, 0, 0, 0), hit(0.92, 0.12, 0.12, 0.62, 0.03, 0)])
 
 
 def eating_table():
-    parts = table(0.8, 1.2) + [b(0.14, 0.09, 0.05, -0.02, 0.735, 0, "chrome", r=0.01), b(0.12, 0.1, 0.03, -0.02, 0.745, 0, "#f1ede0 r0.9")]
-    for x, c in ((0.07, "#f2f0e8 r0.3"), (0.115, "#5a4636 r0.3")):
-        parts += [lathe([[0, 0], [0.018, 0], [0.014, 0.05], [0, 0.052]], x, 0.735, 0.01, c, 12), lathe([[0.0145, 0.05], [0.015, 0.062], [0, 0.068]], x, 0.735, 0.01, "chrome", 12)]
-    parts += [lathe([[0, 0], [0.026, 0], [0.028, 0.09], [0.012, 0.12], [0.007, 0.16], [0, 0.161]], 0.16, 0.735, -0.02, "#b3281e r0.35", 14)]
-    return prop(parts)
+    return prop([*shown("eating_table"), hit(0.81, 0.045, 1.21, 0, 0.69, 0), hit(0.4, 0.6, 0.6, 0, 0.09, 0), hit(0.3, 0.12, 0.1, 0.05, 0.735, 0)])
 
 
 def card_table():
-    parts = [s(0.84, 0.03, 0.84, 0, 0.7, 0, "walnut", r=0.012), b(0.76, 0.004, 0.76, 0, 0.7305, 0, "#3f5a48 r0.95"), hit(0.7, 0.62, 0.7, 0, 0.06, 0)]
-    for x in (-1, 1):
-        for z in (-1, 1):
-            parts.append(tube([[x * 0.37, 0, z * 0.37], [x * 0.34, 0.7, z * 0.34]], 0.014, STEEL))
-    return prop(parts, script=S + "cards")
+    return prop([*shown("card_table"), hit(0.84, 0.035, 0.84, 0, 0.7, 0), hit(0.7, 0.62, 0.7, 0, 0.06, 0)], script=S + "cards")
 
 
 def cart():
-    parts = [s(0.74, 0.02, 0.42, 0, 0.84, 0, "#c3c7c6 r0.25 m0.8", r=0.006), b(0.7, 0.016, 0.38, 0, 0.3, 0, "#c3c7c6 r0.25 m0.8"), hit(0.7, 0.5, 0.38, 0, 0.3, 0)]
-    for x in (-0.34, 0.34):
-        for z in (-0.18, 0.18):
-            parts += [cyl(0.02, 0.8, x, 0.06, z, "chrome"), cyl(0.07, 0.025, x, 0.024, z, RUBBER, turn=[0, 0, 90])]
-    parts += [b(0.2, 0.05, 0.28, -0.17 + i * 0.02, 0.316 + i * 0.05, 0, c, r=0.004) for i, c in enumerate(("#e9e4d4 r0.9", "#dcd6c4 r0.9", "#e9e4d4 r0.9"))]
-    parts += [lathe([[0, 0], [0.09, 0], [0.11, 0.14], [0, 0.142]], 0.17, 0.316, 0, "#a9afae r0.35 m0.8", 20)]
-    return prop(parts)
+    return prop([*shown("cart"), hit(0.74, 0.02, 0.42, 0, 0.84, 0), hit(0.74, 0.48, 0.42, 0, 0, 0)])
 
 
 def snackery():
-    return prop([s(0.8, 1.72, 0.58, 0, 0.06, 0.0, "#8f3a2c r0.4", r=0.03), b(0.74, 0.06, 0.52, 0, 0, 0, DARK), b(0.76, 0.02, 0.02, 0, 1.3, 0.295, "chrome", r=0.004), b(0.7, 0.28, 0.004, 0, 0.12, 0.292, "#7a3024 r0.4", r=0.001)], script=S + "vending")
+    return prop([*shown("vending"), hit(0.8, 1.78, 0.58, 0, 0, 0)], script=S + "vending")
 
 
 def cork():
@@ -207,11 +125,11 @@ def panels(w, h):
 
 
 def clipboard():
-    return prop([b(0.24, 0.006, 0.33, 0, 0, 0, "walnut", r=0.002), b(0.1, 0.012, 0.03, 0, 0.006, -0.15, "chrome", r=0.004)])
+    return prop(shown("clipboard"))
 
 
 def clock():
-    return prop([cyl(0.33, 0.04, 0, -0.02, 0.02, DARK, turn=[90, 0, 0]), lathe([[0.15, 0], [0.165, 0], [0.165, 0.012], [0.15, 0.012], [0.15, 0]], 0, 0, 0.04, "chrome", 28, turn=[90, 0, 0])], script=S + "clock")
+    return prop(shown("clock", 0, -0.176, 0), script=S + "clock")
 
 
 def bare(script, **k):
@@ -250,11 +168,11 @@ def place():
     put("pendant", "+pendant", tx, tz, y=1.95)
     put("glass", "+glass", 0.8, 10.3)
     paper("colonel_card", tx + 0.02, top + 0.001, tz - 0.4, 180, "colonel_card")
-    label("chair_a", 0.8, 1.55, 14.845, 180, "chair_a", 0.2, frame=ALUMINUM)
-    put("chair_b", "+low_chair", -0.97, 13.9, 90, letter="B", card=[0, 0.52, -0.3], tilt=18)
-    put("chair_c", "+stool", -1.05, 12.95, 90, letter="C", card=[-0.36, 0.95, 0], tilt=0)
-    put("chair_d", "+tall_chair", -1.12, 12.1, 90, letter="D", card=[0, 1.46, -0.178], tilt=0)
-    put("chair_e", "+bench", 3.45, 14.55, 180, letter="E", card=[0, 0.95, -0.325], tilt=0)
+    label("chair_a", 0.8, 1.55, 14.815, 180, "chair_a", 0.2, frame=ALUMINUM)
+    put("chair_b", "+low_chair", 1.85, 14.38, 180, letter="B", card=[0, 1.55, -0.434], tilt=0)
+    put("chair_c", "+stool", 2.65, 14.5, 180, letter="C", card=[0, 1.55, -0.314], tilt=0)
+    put("chair_d", "+tall_chair", 3.4, 14.52, 180, letter="D", card=[0.0, 1.95, -0.294], tilt=0)
+    put("chair_e", "+bench", -0.4, 14.5, 180, letter="E", card=[0, 1.55, -0.314], tilt=0)
     label("window", 2.75, 1.62, 10.405, 0, "window", 0.17)
     put("panel_south", "+panel_long", 1.5, 14.835, 180, 1.32)
     put("panel_east", "+panel_long", 4.385, 12.7, -90, 1.32)
@@ -289,21 +207,21 @@ def place():
     put("shelf", "+shelf", 4.735, 2.52, 90, 1.52)
     put("radio", "+radio", 4.75, 3.3, 90, 1.55)
     label("menu", 4.605, 2.42, 2.7, 90, "menu", 0.66, frame=ALUMINUM)
-    put("fridge", "+fridge", 4.94, 5.7, 90)
-    put("cart", "+cart", 5.78, 1.62)
-    put("samples", "+samples", 5.78, 1.62, 0, 0.86)
-    paper("guest", 6.05, 1.5, 1.403, 0, "guest", lying=False)
-    put("vending", "+vending", 8.4, 1.7)
+    put("fridge", "+fridge", 4.94, 5.74, 90)
+    put("cart", "+cart", 8.66, 6.86, -90)
+    put("samples", "+samples", 8.66, 6.86, -90, 0.86)
+    paper("guest", 8.895, 1.5, 6.86, -90, "guest", lying=False)
+    put("vending", "+vending", 4.91, 6.68, 90)
     put("eating", "+eating_table", 8.5, 4.0)
     for id, x, z, yaw in (("north", 8.5, 3.11, 0), ("south", 8.5, 4.89, 180), ("west", 7.86, 4.0, 90)):
         put("chair_" + id, "+chair", x, z, yaw)
     put("cork", "+cork", 8.888, 4.0, -90, 1.55)
     for id, dz, y in (("hours", -0.42, 1.715), ("roster", 0.13, 1.67), ("chess", 0.42, 1.78)):
         paper("board_" + id, 8.873, y, 4.0 + dz, -90, id, lying=False)
-    put("chess", "+chess", 8.02, 7.195, 180, 1.6)
-    put("bin", "waste_bin", 8.7, 6.95)
-    put("cards", "+cards", 5.06, 6.72, 90)
-    put("chair_cards", "+chair", 5.64, 6.72, -90)
+    put("chess", "+chess", 7.62, 7.195, 180, 1.6)
+    put("bin", "waste_bin", 7.62, 1.6)
+    put("cards", "+cards", 8.44, 1.86, -90)
+    put("chair_cards", "+chair", 7.86, 1.86, 90)
     lights = [desk_glow("talks_booth_glow", 0.2, 9.7, 1.25, 0.35, 2.2, "#ff9a78"), desk_glow("talks_counter_glow", 5.0, 3.2, 1.45, 0.4, 2.4)]
     return {"props": props, "lights": lights}
 
@@ -313,7 +231,7 @@ VIEWS = [
     {"name": "seat", "at": [0.8, 1.21, 13.26], "yaw": 0, "pitch": -14},
     {"name": "table", "at": [0.8, 1.5, 13.15], "yaw": 0, "pitch": -48},
     {"name": "pens", "at": [1.5, 1.2, 12.75], "yaw": 0, "pitch": -48},
-    {"name": "chairs", "at": [2.6, 1.6, 12.6], "yaw": 100, "pitch": -12},
+    {"name": "chairs", "at": [0.2, 1.6, 11.6], "yaw": 212, "pitch": -12},
     {"name": "booth", "at": [2.9, 1.67, 8.2], "yaw": 128, "pitch": -14},
     {"name": "through_glass", "at": [0.9, 1.5, 9.35], "yaw": 180, "pitch": -10},
     {"name": "pool", "at": [1.5, 1.6, 9.0], "yaw": 0, "pitch": -8},
@@ -322,8 +240,10 @@ VIEWS = [
     {"name": "counter", "at": [6.4, 1.6, 3.2], "yaw": 90, "pitch": -14},
     {"name": "counter_north", "at": [5.9, 1.5, 2.7], "yaw": 60, "pitch": -26},
     {"name": "counter_south", "at": [5.75, 1.5, 4.2], "yaw": 95, "pitch": -26},
-    {"name": "samples", "at": [5.78, 1.5, 2.25], "yaw": 0, "pitch": -40},
+    {"name": "samples", "at": [8.0, 1.5, 6.86], "yaw": 270, "pitch": -40},
     {"name": "east", "at": [5.7, 1.6, 4.6], "yaw": 298, "pitch": -10},
-    {"name": "chess", "at": [8.02, 1.55, 6.3], "yaw": 180, "pitch": -5},
-    {"name": "cards", "at": [5.65, 1.45, 6.72], "yaw": 90, "pitch": -50},
+    {"name": "south_west", "at": [7.4, 1.6, 4.6], "yaw": 122, "pitch": -10},
+    {"name": "pies", "at": [5.55, 1.35, 4.6], "yaw": 90, "pitch": -16},
+    {"name": "chess", "at": [7.62, 1.55, 6.3], "yaw": 180, "pitch": -5},
+    {"name": "cards", "at": [7.85, 1.45, 1.86], "yaw": 270, "pitch": -50},
 ]

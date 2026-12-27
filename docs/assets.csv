@@ -6727,3 +6727,4 @@ art/models/seat_things/,"Office chairs, steel and folding chairs, padded benches
 art/models/broken_stone/,"Broken blocks of rock, concrete and marble, made by tools/assets/broken_stone.py",Made for Skyrise,Skyrise,Own work
 art/textures/lab_paint/,"Worn enamel, brushed metal and crackle paint for the secret lab, made by tools/assets/lab_paint.py",Made for Skyrise,Skyrise,Own work
 art/models/lab_life/,"Benches, equipment and glassware of the secret lab's life sciences rooms, made by tools/secret_lab/life_models.py",Made for Skyrise,Skyrise,Own work
+art/models/lab_talks/,"Furniture, kitchen equipment and pies of the secret lab's canteen and interview rooms, made by tools/secret_lab/talks_models.py",Made for Skyrise,Skyrise,Own work
