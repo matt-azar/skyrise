@@ -41,6 +41,11 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
+"suburb_fabric": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://art/materials/suburb_fabric.tres",
+"use_external/path": "res://art/materials/suburb_fabric.tres"
+},
 "suburb_wood": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://art/materials/suburb_wood.tres",

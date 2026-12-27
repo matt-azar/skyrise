@@ -1,6 +1,6 @@
 class_name SuburbModel
 extends Prop
-## The street, a thirtieth of its size. Its windows are lit when the real ones
+## The street, at a twentieth of its size. Its windows are lit when the real ones
 ## are, a push on a roof turns on one of that house's lamps, and there is a
 ## little figure in red that stands where the player stands.
 
@@ -26,12 +26,16 @@ func _ready() -> void:
 		var house := HOUSES[id]
 		var size := Vector2(house[1]) * SCALE
 		var tall := 5.5 * SCALE
-		var walls := box(Vector3(size.x, tall, size.y), _at(house[0], tall / 2 + 0.005), String(house[2]) + " r0.7")
-		_walls[id] = walls
 		var across := id in ["6", "8"]
-		var trim := part(SuburbKit.mesh("things/model", "house_" + ("two" if across else ("four" if id == "4" else "ten"))), _at(house[0], 0.005))
-		trim.rotation.y = 0.0 if not across else (PI / 2.0 if id == "6" else -PI / 2.0)
+		var which := "two" if across else ("four" if id == "4" else "ten")
+		var walls := part(SuburbKit.mesh("things/model", "walls_" + which), _at(house[0], 0.005))
+		walls.material_override = SuburbKit.painted(house[2], 0.7)
+		_walls[id] = walls
+		var trim := part(SuburbKit.mesh("things/model", "house_" + which), _at(house[0], 0.005))
 		trim.visibility_range_end = 0.0
+		if across:
+			trim.rotation.y = PI / 2.0 if id == "6" else -PI / 2.0
+			walls.rotation.y = trim.rotation.y
 		var lamps: Array = house[3]
 		for i: int in lamps.size():
 			var pane := StandardMaterial3D.new()
@@ -88,7 +92,10 @@ func _process(delta: float) -> void:
 	for id: String in HOUSES:
 		var away := (Vector2(local.x, local.z) - Vector2(HOUSES[id][0])).abs()
 		if away.x < Vector2(HOUSES[id][1]).x / 2 and away.y < Vector2(HOUSES[id][1]).y / 2:
-			_figure.position.y += 5.5 * SCALE + 0.045
+			# How far down the roof it stands, across the ridge.
+			var ridged_along_z := id in ["6", "8"]
+			var down := (away.x if ridged_along_z else away.y) / (minf(Vector2(HOUSES[id][1]).x, Vector2(HOUSES[id][1]).y) / 2 + 0.4)
+			_figure.position.y += 5.5 * SCALE + (0.03 if id == "10" else 0.075) * (1.0 - down)
 
 
 func _at(plan: Vector2, high: float) -> Vector3:

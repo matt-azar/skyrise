@@ -1350,6 +1350,7 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "white_room": [
+    "res://art/models/white_room_table/white_room_table.glb",
     "res://art/materials/metal.tres",
     "res://game/props/white_room/far_point.gdshader",
     "res://art/sounds/loop_white_room_passage.ogg",
@@ -3573,6 +3574,7 @@
     "res://art/models/basement_spade/basement_spade.gltf"
   ],
   "suburb": [
+    "res://art/materials/suburb_old_paint.tres",
     "res://art/materials/suburb_paint_sky.tres",
     "res://game/props/suburb/sky.gdshader",
     "res://art/textures/suburb_sky/land.webp",
