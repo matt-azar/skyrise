@@ -400,6 +400,75 @@ def stone_bench():
     part("stone_bench", out)
 
 
+def lobby_bench():
+    """2.2 m: walnut slats on two bronze castings with splayed feet. The seat is 0.465 up."""
+    bronze = dict(color="#8c713f", rough=0.32, metal=0.9)
+    out = [put(box([2.2, 0.045, 0.118], [0, 0.42, z], round=0.016), dict(color="#8a5a37", rough=0.4, texture="wood", tile=0.9)) for z in (-0.21, -0.07, 0.07, 0.21)]
+    side = [[0.29, 0.0], [0.29, 0.03], [0.21, 0.06], [0.15, 0.14], [0.13, 0.27], [0.18, 0.36], [0.27, 0.4], [0.27, 0.425]]
+    outline = side + [[-z, y] for z, y in side[::-1]]
+    for x in (-0.82, 0.82):
+        frame = slab(outline[::-1], 0.06, [x, 0, 0], round=0.01, turn=[0, 90, 0])
+        cut(frame, box([0.2, 0.17, 0.13], [x, 0.14, 0], round=0.05))
+        out.append(put(frame, bronze))
+        out += [put(lathe([[0.016, 0], [0.012, 0.006], [0, 0.009]], [x, 0.465, z], 8), bronze) for z in (-0.21, -0.07, 0.07, 0.21)]
+    out.append(put(tube([[-0.82, 0.34, 0], [0.82, 0.34, 0]], 0.018, 6, steps=1), bronze))
+    part("lobby_bench", out)
+
+
+def buildings():
+    """Buildings of a city model, each 0.125 by 0.2 by 0.082 before it is stretched."""
+    dark = dict(color="#4a4b45", rough=0.4)
+    tin = dict(color="#5e7d6c", rough=0.45, metal=0.4)
+    stones = ["#c9bfa6", "#d6cdb6", "#bdb299", "#b59f8a"]
+
+    def block(at, size, look):
+        return put(shape_kit.box(size, at, 0.0015, 1), look)
+
+    def windows(x, z, w, d, y0, y1, n):
+        made = []
+        for i in range(n):
+            dx = -w / 2 + w * (i + 0.5) / n
+            for side in (-1, 1):
+                made.append(put(shape_kit.box([w / n * 0.45, y1 - y0, 0.001], [x + dx, y0, z + side * (d / 2 + 0.0003)], 0), dark))
+        for i in range(max(2, int(n * d / w))):
+            m = max(2, int(n * d / w))
+            dz = -d / 2 + d * (i + 0.5) / m
+            for side in (-1, 1):
+                made.append(put(shape_kit.box([0.001, y1 - y0, d / m * 0.45], [x + side * (w / 2 + 0.0003), y0, z + dz], 0), dark))
+        return made
+
+    for k, color in enumerate(stones):
+        look = dict(color=color, rough=0.85)
+        out = []
+        if k == 0: # A tower that steps back twice, with a water tank.
+            for (w, d, y0, y1, n) in ((0.125, 0.082, 0, 0.11, 6), (0.09, 0.062, 0.11, 0.165, 4), (0.055, 0.044, 0.165, 0.19, 3)):
+                out.append(block([0, y0, 0], [w, y1 - y0, d], look))
+                out.append(block([0, y1 - 0.003, 0], [w + 0.005, 0.004, d + 0.005], look))
+                out += windows(0, 0, w, d, y0 + 0.008, y1 - 0.01, n)
+            out.append(put(lathe([[0.009, 0.19], [0.009, 0.198], [0, 0.206]], [0.012, 0, 0], 8, sharp=30), tin))
+        elif k == 1: # Two slabs about a court, flat roofs with sheds.
+            for x in (-0.033, 0.033):
+                out.append(block([x, 0, 0], [0.056, 0.19, 0.082], look))
+                out.append(block([x, 0.187, 0], [0.062, 0.006, 0.087], look))
+                out += windows(x, 0, 0.056, 0.082, 0.014, 0.172, 3)
+            out.append(block([0, 0, -0.022], [0.012, 0.16, 0.03], look))
+            out.append(block([0.03, 0.19, 0.01], [0.02, 0.012, 0.025], tin))
+        elif k == 2: # A row of three houses with pitched roofs.
+            for i, x in enumerate((-0.042, 0, 0.042)):
+                h = 0.15 + 0.012 * (i % 2)
+                out.append(block([x, 0, 0], [0.038, h, 0.074], look))
+                out += windows(x, 0, 0.038, 0.074, 0.02, h - 0.015, 2)
+                out.append(put(slab([[-0.021, h], [0.021, h], [0, h + 0.035]], 0.078, [x, 0, 0], round=0), tin))
+        else: # An office block with a cornice and a lantern on top.
+            out.append(block([0, 0, 0], [0.118, 0.176, 0.076], look))
+            out.append(block([0, 0.022, 0], [0.123, 0.004, 0.081], look))
+            out.append(block([0, 0.172, 0], [0.127, 0.008, 0.084], look))
+            out += windows(0, 0, 0.118, 0.076, 0.032, 0.162, 5)
+            out.append(block([-0.02, 0.18, 0], [0.042, 0.016, 0.036], look))
+            out.append(put(lathe([[0.012, 0.196], [0.009, 0.206], [0, 0.214]], [-0.02, 0, 0], 8), tin))
+        part(f"building_{k}", out)
+
+
 def lathe_machine():
     """3 m long. The chuck turns at [-0.55, 1.12, 0], the tool stands at [0.1, 1.11, 0.14]."""
     out = []
@@ -521,6 +590,8 @@ fan()
 bench("bench_trestle", 2.0, 0.47, 0.34, "oak")
 bench("bench_mess", 2.3, 0.46, 0.3, "steel")
 stone_bench()
+lobby_bench()
+buildings()
 lathe_machine()
 drill_press()
 grinder()
