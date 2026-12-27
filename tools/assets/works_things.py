@@ -300,6 +300,106 @@ def workbench(name="workbench"):
     part(name, out)
 
 
+def drum(name, color):
+    """A 55 gallon drum 0.57 across and 0.88 high: rolling hoops, rims, two bungs."""
+    look = dict(color=color, rough=0.45, metal=0.2)
+    r = 0.278
+    outline = [[0, 0.012], [r - 0.012, 0.012], [r - 0.008, 0], [r + 0.008, 0.004], [r + 0.006, 0.022], [r - 0.004, 0.03]]
+    for y in (0.29, 0.59):
+        outline += [[r - 0.004, y - 0.028], [r + 0.012, y - 0.012], [r + 0.012, y + 0.012], [r - 0.004, y + 0.028]]
+    outline += [[r - 0.004, 0.85], [r + 0.006, 0.858], [r + 0.008, 0.876], [r - 0.008, 0.88], [r - 0.012, 0.866], [0, 0.866]]
+    out = [put(lathe(outline, [0, 0, 0], 24), look)]
+    for x, z, bung in ((0.13, 0.08, 0.034), (-0.16, -0.05, 0.022)):
+        out.append(put(lathe([[bung, 0.866], [bung, 0.878], [bung * 0.6, 0.882], [0, 0.882]], [x, 0, z], 8, sharp=30), STEEL))
+    part(name, out)
+
+
+def pressure_tank():
+    """2.5 m of horizontal tank on two cradles, its middle 0.7 up."""
+    paint_ = dict(color="#7d877c", rough=0.42, metal=0.25)
+    cy, r = 0.7, 0.6
+    shell = [[0, 0], [0.2, 0.015], [0.4, 0.06], [0.53, 0.12], [r, 0.2], [r, 0.22], [r + 0.012, 0.225], [r + 0.012, 0.255], [r, 0.26],
+             [r, 1.22], [r + 0.012, 1.225], [r + 0.012, 1.275], [r, 1.28],
+             [r, 2.24], [r + 0.012, 2.245], [r + 0.012, 2.275], [r, 2.28], [r, 2.3], [0.53, 2.38], [0.4, 2.44], [0.2, 2.485], [0, 2.5]]
+    out = [put(lathe(shell, [-1.25, cy, 0], 32, turn=[0, 0, -90]), paint_)]
+    for x in (-0.75, 0.75):
+        saddle = [[-0.5, 0], [0.5, 0], [0.5, 0.45]] + [[0.585 * math.cos(math.radians(a)), cy + 0.605 * math.sin(math.radians(a))] for a in range(-32, -149, -13)] + [[-0.5, 0.45]]
+        out.append(put(slab(saddle, 0.11, [x, 0, 0], round=0.008, turn=[0, 90, 0]), IRON))
+        out.append(put(box([0.24, 0.035, 1.08], [x, 0, 0], round=0.008), IRON))
+        out += [put(lathe([[0.022, 0], [0.022, 0.02], [0, 0.023]], [x + dx, 0.035, dz], 6, sharp=30), STEEL) for dx in (-0.08, 0.08) for dz in (-0.48, 0.48)]
+    # Manhole with its bolts, a nozzle, a gauge and the drain cock.
+    out.append(put(lathe([[0.19, 0], [0.19, 0.07], [0.23, 0.072], [0.23, 0.1], [0.2, 0.108], [0, 0.125]], [0.3, cy + r - 0.02, 0], 24), IRON))
+    out += [put(lathe([[0.016, 0], [0.016, 0.02], [0, 0.022]], [0.3 + 0.21 * math.cos(math.tau * i / 10), cy + r + 0.08, 0.21 * math.sin(math.tau * i / 10)], 6, sharp=30), STEEL) for i in range(10)]
+    out.append(put(tube([[-0.6, cy + r - 0.02, 0], [-0.6, cy + r + 0.2, 0], [-0.6, cy + r + 0.2, -0.45]], 0.055, 8), dict(color="#7a3a30", rough=0.5)))
+    out.append(put(lathe([[0.1, 0], [0.1, 0.03], [0, 0.032]], [-0.6, cy + r - 0.01, 0], 14), IRON))
+    out.append(put(facing([[0.02, 0], [0.02, 0.04], [0.085, 0.045], [0.09, 0.08], [0.075, 0.088], [0.07, 0.082]], [0.55, cy + 0.2, 0.555], 24), BRASS))
+    out.append(put(facing([[0.072, 0.082], [0, 0.083]], [0.55, cy + 0.2, 0.555], 24), FACE))
+    out.append(put(slab([[-0.004, -0.015], [0.004, -0.015], [0.001, 0.055], [-0.001, 0.055]], 0.002, [0.55, cy + 0.2, 0.642], round=0, turn=[0, 0, -40]), INK))
+    out.append(put(tube([[0.95, 0.14, 0.2], [0.95, 0.12, 0.6], [0.95, 0.12, 0.66]], 0.032, 8, steps=1), BRASS))
+    out += wheel_small([0.95, 0.19, 0.64], 0.055, "z", RED)
+    part("tank", out)
+
+
+def fan():
+    """A drum fan 0.9 across, its hub 0.45 up and facing +Z."""
+    out = [put(facing([[0.42, -0.1], [0.455, -0.09], [0.46, -0.07], [0.445, -0.05], [0.445, 0.09], [0.46, 0.11], [0.455, 0.13], [0.42, 0.14], [0.415, 0.02], [0.42, -0.1]], [0, 0.45, 0], 36), GREEN)]
+    out.append(put(facing([[0, -0.12], [0.09, -0.11], [0.11, -0.05], [0.1, -0.03], [0, -0.03]], [0, 0.45, 0], 18), IRON))
+    out.append(put(facing([[0.075, -0.03], [0.08, 0.04], [0.05, 0.08], [0, 0.09]], [0, 0.45, 0], 18), IRON))
+    for k in range(4):
+        blade = slab([[0.04, -0.04], [0.14, -0.1], [0.3, -0.16], [0.385, -0.09], [0.39, 0.03], [0.33, 0.12], [0.18, 0.11], [0.06, 0.05]], 0.006, round=0)
+        bend(blade, lambda x, y, z: [x, y * 0.82, z - y * 0.45 * min(1.0, x / 0.25)])
+        place(blade, [0, 0.45, 0.01], [0, 0, k * 90 + 20])
+        out.append(put(blade, STEEL))
+    for r in (0.1, 0.19, 0.28, 0.37, 0.43):
+        out.append(ring(r, 0.0045, [0, 0.45, 0.145], IRON, 32))
+    for i in range(12):
+        a = math.tau * i / 12
+        out.append(put(tube([[0.04 * math.cos(a), 0.45 + 0.04 * math.sin(a), 0.17], [0.3 * math.cos(a), 0.45 + 0.3 * math.sin(a), 0.155], [0.44 * math.cos(a), 0.45 + 0.44 * math.sin(a), 0.135]], 0.004, 5), IRON))
+    out.append(put(facing([[0.055, 0.155], [0.05, 0.175], [0, 0.182]], [0, 0.45, 0], 16), BRASS))
+    for x in (-0.28, 0.28):
+        out.append(put(box([0.07, 0.11, 0.24], [x, 0, 0], round=0.012), IRON))
+    part("fan", out)
+
+
+def bench(name, long, high, deep, legs):
+    """A seat of long planks on `legs`: "oak" trestles or bent "steel" tube."""
+    top = []
+    wide = (deep - 0.014) / 3
+    for i in range(3):
+        top.append(put(box([long, 0.045, wide], [0, high - 0.045, -deep / 2 + wide / 2 + i * (wide + 0.007)], round=0.012), PLANK if legs == "oak" else PLANK_DARK))
+    out = top
+    ends = [-long / 2 + 0.2, long / 2 - 0.2] + ([0.0] if long > 2.1 else [])
+    for x in ends:
+        out.append(put(box([0.06, 0.045, deep * 0.92], [x, high - 0.09, 0], round=0.008), PLANK_DARK if legs == "oak" else IRON))
+        if legs == "oak":
+            for s_ in (-1, 1):
+                leg = slab([[s_ * 0.02, high - 0.09], [s_ * 0.1, high - 0.09], [s_ * (deep * 0.62), 0], [s_ * (deep * 0.42), 0]][::-1 if s_ < 0 else 1], 0.048, [x, 0, 0], round=0.008, turn=[0, 90, 0])
+                out.append(put(leg, PLANK_DARK))
+            out.append(put(box([0.035, 0.06, deep * 0.7], [x, 0.14, 0], round=0.008), PLANK_DARK))
+        else:
+            z = deep * 0.4
+            out.append(put(tube([[x, high - 0.09, -z * 0.7], [x, 0.03, -z], [x, 0.018, -z * 0.8], [x, 0.018, z * 0.8], [x, 0.03, z], [x, high - 0.09, z * 0.7]], 0.017, 6, steps=1), IRON))
+            out += [put(box([0.05, 0.012, 0.045], [x, 0, s_ * z * 0.85], round=0.002), IRON) for s_ in (-1, 1)]
+    if legs == "oak":
+        out.append(put(box([long - 0.4, 0.07, 0.03], [0, 0.19, 0], round=0.008), PLANK_DARK))
+        out += [put(box([0.05, 0.05, 0.012], [x + (0.045 if x < 0 else -0.045), 0.2, 0], round=0.006, turn=[0, 90, 45]), PLANK) for x in (-long / 2 + 0.2, long / 2 - 0.2)]
+    part(name, out)
+
+
+def stone_bench():
+    """1.8 m of marble with a molded edge, on two scrolled black supports. The seat is 0.49 up."""
+    marble = dict(color="#cdc6b4", rough=0.25, texture="hotel_marble_cream", tile=1.2)
+    edge = [[-0.26, 0.405], [-0.245, 0.4], [-0.235, 0.415], [-0.255, 0.45], [-0.25, 0.48], [-0.23, 0.49], [0.23, 0.49], [0.25, 0.48], [0.255, 0.45], [0.235, 0.415], [0.245, 0.4], [0.26, 0.405]]
+    slab_ = slab([[z, y] for z, y in edge][::-1], 1.84, [0, 0, 0], round=0.004, turn=[0, 90, 0])
+    out = [put(slab_, marble)]
+    side = [[0.0, 0.0], [0.2, 0.0], [0.215, 0.03], [0.2, 0.07], [0.15, 0.09], [0.12, 0.16], [0.125, 0.27], [0.165, 0.33], [0.215, 0.355], [0.225, 0.4]]
+    outline = side + [[-z, y] for z, y in side[::-1]]
+    for x in (-0.66, 0.66):
+        out.append(put(slab(outline[1:-1], 0.13, [x, 0, 0], round=0.016, turn=[0, 90, 0]), SLATE))
+        out += [put(lathe([[0.033, 0], [0.026, 0.012], [0, 0.018]], [x + s_ * 0.064, 0.22, 0], 12, turn=[0, 0, -90 * s_]), BRASS) for s_ in (-1, 1)]
+    part("stone_bench", out)
+
+
 def lathe_machine():
     """3 m long. The chuck turns at [-0.55, 1.12, 0], the tool stands at [0.1, 1.11, 0.14]."""
     out = []
@@ -414,6 +514,13 @@ knife_switch("knife_switch", 0.3, 0.46, 3)
 knife_switch("knife_switch_small", 0.2, 0.34, 2)
 toolboard()
 workbench()
+for name_, color_ in (("drum", "#5c6648"), ("drum_blue", "#35566a"), ("drum_red", "#7c3a2c"), ("drum_green", "#23382f")):
+    drum(name_, color_)
+pressure_tank()
+fan()
+bench("bench_trestle", 2.0, 0.47, 0.34, "oak")
+bench("bench_mess", 2.3, 0.46, 0.3, "steel")
+stone_bench()
 lathe_machine()
 drill_press()
 grinder()

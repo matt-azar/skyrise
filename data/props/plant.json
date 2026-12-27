@@ -908,12 +908,8 @@
     ]},
     "plant_drum": {"merge": true, "boxes": [
       {"size": [0.58, 0.88, 0.58], "at": [0, 0, 0], "material": "none"},
-      {"size": [0.58, 0.88, 0.58], "at": [0, 0, 0], "material": "#23382f r0.45 m0.2", "solid": false, "shape": "cylinder"},
-      {"size": [0.61, 0.03, 0.61], "at": [0, 0, 0], "material": "#54585a r0.5 m0.6", "solid": false, "shape": "cylinder"},
-      {"size": [0.61, 0.03, 0.61], "at": [0, 0.28, 0], "material": "#54585a r0.5 m0.6", "solid": false, "shape": "cylinder"},
-      {"size": [0.61, 0.03, 0.61], "at": [0, 0.57, 0], "material": "#54585a r0.5 m0.6", "solid": false, "shape": "cylinder"},
-      {"size": [0.61, 0.03, 0.61], "at": [0, 0.853, 0], "material": "#54585a r0.5 m0.6", "solid": false, "shape": "cylinder"},
-      {"size": [0.06, 0.02, 0.06], "at": [0.16, 0.88, 0], "material": "#b8893e r0.28 m0.85", "solid": false, "shape": "cylinder"}
+      {"size": [0.58, 0.88, 0.58], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "drum_green", "fit": [1.0, 1.0, 1.0]},
+      {"size": [0.346, 0.016, 0.186], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "drum_green__2", "fit": [1.0, 1.0, 1.0]}
     ]},
     "plant_battery": {"merge": true, "boxes": [
       {"size": [3, 1.55, 0.62], "at": [0, 0, 0], "material": "none"},

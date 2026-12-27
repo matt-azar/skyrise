@@ -707,18 +707,14 @@
       {"size": [0.4, 1.9, 0.45], "at": [0, 0, 0], "material": "none"}
     ]},
     "freight_drum_blue": {"merge": true, "boxes": [
-      {"size": [0.57, 0.88, 0.57], "at": [0, 0, 0], "material": "#35566a r0.45 m0.2", "shape": "cylinder"},
-      {"size": [0.585, 0.025, 0.585], "at": [0, 0, 0], "material": "#35566a r0.45 m0.2", "solid": false, "shape": "cylinder"},
-      {"size": [0.585, 0.025, 0.585], "at": [0, 0.29, 0], "material": "#35566a r0.45 m0.2", "solid": false, "shape": "cylinder"},
-      {"size": [0.585, 0.025, 0.585], "at": [0, 0.58, 0], "material": "#35566a r0.45 m0.2", "solid": false, "shape": "cylinder"},
-      {"size": [0.585, 0.025, 0.585], "at": [0, 0.86, 0], "material": "#35566a r0.45 m0.2", "solid": false, "shape": "cylinder"}
+      {"size": [0.57, 0.88, 0.57], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.58, 0.88, 0.58], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "drum_blue", "fit": [1.0, 1.0, 1.0]},
+      {"size": [0.346, 0.016, 0.186], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "drum_blue__2", "fit": [1.0, 1.0, 1.0]}
     ]},
     "freight_drum_red": {"merge": true, "boxes": [
-      {"size": [0.57, 0.88, 0.57], "at": [0, 0, 0], "material": "#7c3a2c r0.45 m0.2", "shape": "cylinder"},
-      {"size": [0.585, 0.025, 0.585], "at": [0, 0, 0], "material": "#7c3a2c r0.45 m0.2", "solid": false, "shape": "cylinder"},
-      {"size": [0.585, 0.025, 0.585], "at": [0, 0.29, 0], "material": "#7c3a2c r0.45 m0.2", "solid": false, "shape": "cylinder"},
-      {"size": [0.585, 0.025, 0.585], "at": [0, 0.58, 0], "material": "#7c3a2c r0.45 m0.2", "solid": false, "shape": "cylinder"},
-      {"size": [0.585, 0.025, 0.585], "at": [0, 0.86, 0], "material": "#7c3a2c r0.45 m0.2", "solid": false, "shape": "cylinder"}
+      {"size": [0.57, 0.88, 0.57], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.58, 0.88, 0.58], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "drum_red", "fit": [1.0, 1.0, 1.0]},
+      {"size": [0.346, 0.016, 0.186], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "drum_red__2", "fit": [1.0, 1.0, 1.0]}
     ]},
     "freight_cartons_a": {"merge": true, "boxes": [
       {"size": [0.43305, 0.27444, 0.39822], "at": [-0.45, 0, -0.1], "material": "none", "turn": [0, -6.210499125556615, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "carton_label", "fit": [1.04098, 0.91451, 1.26019]},
@@ -1156,18 +1152,10 @@
       {"size": [0.9, 0.05, 0.16], "at": [0, 0, 0.08], "material": "#8f2f22 r0.5", "solid": false}
     ]},
     "freight_fan": {"merge": true, "boxes": [
-      {"size": [0.9, 0.24, 0.9], "at": [0, 0.45, 0.02], "material": "#5f6d5c r0.5 m0.2", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0.42, 0], [0.45, 0.02], [0.45, 0.22], [0.42, 0.24]]},
-      {"size": [0.12, 0.1, 0.12], "at": [0, 0.4, 0.12], "material": "#2b2f2d r0.6 m0.3", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.36, 0.14, 0.012], "at": [0.2, 0.38, 0.12], "material": "#2b2f2d r0.6 m0.3", "turn": [18, 0, 0.0], "solid": false},
-      {"size": [0.36, 0.14, 0.012], "at": [-0.1, 0.5532, 0.12], "material": "#2b2f2d r0.6 m0.3", "turn": [18, 0, 119.99999999999999], "solid": false},
-      {"size": [0.36, 0.14, 0.012], "at": [-0.1, 0.2068, 0.12], "material": "#2b2f2d r0.6 m0.3", "turn": [18, 0, 239.99999999999997], "solid": false},
-      {"size": [0.86, 0.008, 0.008], "at": [0, 0.12, 0.26], "material": "#2b2f2d r0.6 m0.3", "solid": false},
-      {"size": [0.86, 0.008, 0.008], "at": [0, 0.23, 0.26], "material": "#2b2f2d r0.6 m0.3", "solid": false},
-      {"size": [0.86, 0.008, 0.008], "at": [0, 0.34, 0.26], "material": "#2b2f2d r0.6 m0.3", "solid": false},
-      {"size": [0.86, 0.008, 0.008], "at": [0, 0.45, 0.26], "material": "#2b2f2d r0.6 m0.3", "solid": false},
-      {"size": [0.86, 0.008, 0.008], "at": [0, 0.56, 0.26], "material": "#2b2f2d r0.6 m0.3", "solid": false},
-      {"size": [0.86, 0.008, 0.008], "at": [0, 0.67, 0.26], "material": "#2b2f2d r0.6 m0.3", "solid": false},
-      {"size": [0.86, 0.008, 0.008], "at": [0, 0.78, 0.26], "material": "#2b2f2d r0.6 m0.3", "solid": false}
+      {"size": [0.92, 0.92, 0.24], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "fan", "fit": [1.0, 1.0, 1.0]},
+      {"size": [0.88125, 0.89059, 0.29395], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "fan__2", "fit": [1.0, 1.0, 1.0]},
+      {"size": [0.77405, 0.77405, 0.132], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "fan__3", "fit": [1.0, 1.0, 1.0]},
+      {"size": [0.10462, 0.11, 0.027], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "fan__4", "fit": [1.0, 1.0, 1.0]}
     ]},
     "freight_spot": {"merge": true, "boxes": [
       {"size": [0.2, 0.003, 0.09], "at": [-0.65, 0.0035, -0.75], "material": "#c2862a r0.5 m0.1", "solid": false},

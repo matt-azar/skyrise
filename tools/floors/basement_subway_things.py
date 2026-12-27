@@ -2,7 +2,7 @@
 from basement_subway_kit import *
 import basement_subway_car as car
 import basement_subway_shapes as shapes
-from made_things import parcel, standing_book, stored
+from made_things import parcel, standing_book, stored, fixed
 
 PATH = "basement/subway/"
 WOOD, DEEP_RED, BLACK, PALE, NICKEL = OAK, "#7a2018 r0.5", "#1a1614 r0.5", "#d9ceb2 r0.8", "#b9b4a8 r0.28 m0.9"
@@ -253,10 +253,9 @@ KINDS = {
     "subway_trunks": prop([hit(0.95, 0.5, 0.55, 0, 0, 0), hit(0.8, 0.4, 0.5, 0.06, 0.5, 0)], [thing("trunk_brown", scale=1.1), thing("trunk_green", 0.06, 0.5, 0, yaw=4, scale=0.96), thing("suitcase_tan", -0.1, 1.03, 0.16, turn=[-90, -8, 0])], merge=True),
     "subway_crates": prop([hit(0.9, 0.7, 0.9, 0, 0, 0), hit(0.7, 0.55, 0.7, 0.05, 0.7, -0.05), hit(0.6, 0.5, 0.6, 0.85, 0, 0.1), *stored("crate_dark", 0.92, 0.7, 0.92, 0, 0, 0), *stored("crate_pine", 0.7, 0.55, 0.7, 0.05, 0.7, -0.05, 14), *stored("crate_dark", 0.6, 0.5, 0.6, 0.85, 0, 0.1, -9)], merge=True),
     "subway_barrel": prop([hit(0.6, 0.84, 0.6, 0, 0, 0)], [thing("barrel_oak")], merge=True),
-    "subway_bench_work": prop([s(2.6, 0.08, 0.75, 0, 0.82, 0, "subway_planks"), *[s(0.1, 0.82, 0.1, x * 1.2, 0, z * 0.3, "#3a2a1e r0.9") for x in (-1, 1) for z in (-1, 1)], b(2.4, 0.04, 0.6, 0, 0.25, 0, "subway_planks"), b(0.2, 0.18, 0.26, -0.9, 0.9, 0.2, IRON), b(0.26, 0.06, 0.06, -0.9, 1.0, 0.38, STEEL), b(2.4, 1.0, 0.03, 0, 1.15, -0.36, "subway_planks"),
-                               b(0.4, 0.14, 0.26, 0.55, 0.29, 0, DEEP_RED)],
-                              [*[thing("wrench", -1.0 + 0.16 * i, 1.72 - 0.2 * size, -0.342, scale=size) for i, size in enumerate((1.25, 1.1, 0.95, 0.8, 0.7))], *[model("cross_pein_hammer", x, 1.45, -0.32, scale=size) for x, size in ((0.0, 1.5), (0.2, 1.3), (0.38, 1.1))],
-                               model("handsaw_wood", 0.78, 1.5, -0.32, turn=[0, 90, 0]), thing("rope_coil", 1.02, 1.8, -0.343), thing("wrench", 0.3, 0.9, 0.1, scale=0.7, turn=[-90, 30, 0]), thing("can_red", 0.8, 0.9, 0.05, scale=0.7)], merge=True),
+    "subway_bench_work": prop([s(2.6, 0.08, 0.75, 0, 0.82, 0, "none"), *[s(0.1, 0.82, 0.1, x * 1.2, 0, z * 0.3, "none") for x in (-1, 1) for z in (-1, 1)],
+                               *stored("workbench", 2.6, 1.0, 0.78, 0, 0, 0, kit="works_things"), *fixed("toolboard", 0, 1.1, -0.375)],
+                              [thing("rope_coil", 1.3, 1.3, -0.343), thing("wrench", 0.3, 0.92, 0.1, scale=0.7, turn=[-90, 30, 0]), thing("can_red", 0.8, 0.92, 0.05, scale=0.7)], merge=True),
     "subway_wheelset": prop([hit(0.8, 0.8, 1.6, 0, 0, 0), *[b(0.12, 0.05, 0.16, x, 0, z, "subway_planks", solid=True, turn=[0, 0, 18 if x < 0 else -18]) for x in (-0.24, 0.24) for z in (-0.72, 0.72)]], [sculpted("wheelset", 0, 0.41, 0, turn=[0, 0, 13])]),
     "subway_lockers": prop([s(2.4, 1.9, 0.45, 0, 0, 0, GREEN), *[b(0.36, 1.7, 0.02, -1.0 + 0.4 * i, 0.1, 0.225, "#2e4438 r0.4") for i in range(6)], *[b(0.03, 0.1, 0.03, -0.87 + 0.4 * i, 0.95, 0.24, BRASS) for i in range(6)], *[b(0.2, 0.012, 0.022, -1.0 + 0.4 * i, 1.55 + 0.05 * k, 0.227, BLACK) for i in range(6) for k in range(3)]], merge=True),
     "subway_cot": prop([s(1.95, 0.06, 0.8, 0, 0.36, 0, IRON), *[cyl(0.035, h, x * 0.96, 0, z * 0.38, IRON) for x, h in ((-1, 0.95), (1, 0.7)) for z in (-1, 1)], *[b(0.02, 0.02, 0.76, x * 0.96, y, 0, IRON) for x, y in ((-1, 0.9), (-1, 0.72), (1, 0.66))]], [thing("bedding_rust", 0, 0.415)], merge=True, seats=seats(2, 1.6, 0.56, 0.1, deep_=0.7)),

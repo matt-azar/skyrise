@@ -4,7 +4,7 @@ import math, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from basement_kit import *
-from made_things import carton, parcel, stored
+from made_things import carton, fixed, parcel, stored
 
 SHELF, GREEN, DARK = "#707b69 r0.55 m0.2", "#5f6d5c r0.5 m0.2", "#2b2f2d r0.6 m0.3"
 CREAM, ORANGE, WOODY = "#cfc6a6 r0.7", "#c2862a r0.5 m0.1", "#8a6238 r0.7"
@@ -184,8 +184,8 @@ def locker_vents():
     return prop([b(0.2, 0.008, 0.004, 0, 1.5 + i * 0.03, 0.262, "#2a322a r0.8") for i in range(5)], merge=True)
 
 
-def tank(color):
-    return prop([cyl(0.57, 0.88, 0, 0, 0, color, solid=True)] + [cyl(0.585, 0.025, 0, y, 0, color) for y in (0, 0.29, 0.58, 0.86)], merge=True)
+def tank(name):
+    return prop([hit(0.57, 0.88, 0.57, 0, 0, 0), *fixed(name, 0, 0, 0)], merge=True)
 
 
 def carton_stack(seed):
@@ -377,10 +377,7 @@ def fire_point():
 
 
 def cage_drum_fan():
-    p = [lathe([[0.42, 0], [0.45, 0.02], [0.45, 0.22], [0.42, 0.24]], 0, 0.45, 0.02, GREEN, turn=[90, 0, 0]), cyl(0.12, 0.1, 0, 0.4, 0.12, DARK, turn=[90, 0, 0])]
-    p += [b(0.36, 0.14, 0.012, math.cos(a) * 0.2, 0.45 - 0.07 + math.sin(a) * 0.2, 0.12, DARK, turn=[18, 0, math.degrees(a)]) for a in (0, math.tau / 3, 2 * math.tau / 3)]
-    p += [b(0.86, 0.008, 0.008, 0, 0.12 + i * 0.11, 0.26, DARK) for i in range(7)]
-    return prop(p, merge=True)
+    return prop(fixed("fan", 0, 0, 0), merge=True)
 
 
 def crate_pile():
@@ -402,7 +399,7 @@ def props():
         "freight_forklift": forklift(), "freight_mail_cart": mail_cart(),
         "freight_hand_truck": prop([], [model("hand_truck", 0, 0, 0, 180)], S + "cart"),
         "freight_desk": desk(), "freight_chair": chair(), "freight_stool": stool(), "freight_bench": bench(), "freight_lunch_table": lunch_table(),
-        "freight_locker": lockers(), "freight_drum_blue": tank("#35566a r0.45 m0.2"), "freight_drum_red": tank("#7c3a2c r0.45 m0.2"),
+        "freight_locker": lockers(), "freight_drum_blue": tank("drum_blue"), "freight_drum_red": tank("drum_red"),
         "freight_cartons_a": carton_stack(4), "freight_cartons_b": carton_stack(9), "freight_crate_pile": crate_pile(), "freight_pipes": pipes(),
         "freight_counter": window_counter(), "freight_parcel_scale": bench_scale(), "freight_franker": franker(), "freight_stamps": prop([b(.62, .03, .34, 0, 0, 0, OAK, r=.01)], script=S + "stamps"),
         "freight_packing": packing_table(), "freight_tube_low": tube_station(3.0), "freight_tube_mid": tube_station(4.4), "freight_tube_tall": tube_station(5.0), "freight_tube_glass": tube_glass(),

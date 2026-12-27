@@ -7,7 +7,7 @@ import sys,random
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from floor_kit import *
-from made_things import carton,file_box,seat,standing_book,stored
+from made_things import carton,file_box,fixed,seat,standing_book,stored
 
 BRONZE,STEEL,BRASS="vault_bronze","vault_steel","hotel_brass"
 CREAM,BLACK,GREEN="hotel_marble_cream","marble_black","marble_green"
@@ -71,7 +71,7 @@ def bank():
         *[b(.24,.004,.16,x,1.112,z,"#efe6cc r0.8") for x in (-.5,.05,.55) for z in (-.28,.28)],*[lathe([[.03,0],[.034,.03],[.02,.045],[.018,.045]],x,1.11,z,"#16171a r0.2") for x in (-.26,.32) for z in (-.24,.24)],*[tube([[0,0,0],[.02,.07,.03],[.04,.15,.07]],.004,"#7a1c1c r0.3",x,1.13,z) for x in (-.26,.32) for z in (-.24,.24)]],merge=True)
     P["vault_clock_desk"]=prop([*P["vault_check_desk"]["boxes"],cyl(.12,.95,0,1.1,0,BRONZE),lathe([[.16,0],[.16,.04],[.08,.1],[.06,.2]],0,1.11,0,BRONZE),b(.4,.42,.4,0,2.21,0,BRONZE),b(.46,.04,.46,0,2.19,0,BRONZE),b(.46,.04,.46,0,2.61,0,BRONZE),lathe([[.16,0],[.1,.08],[.02,.12],[.0,.2]],0,2.64,0,BRONZE)],script=S+"bank_clock",merge=True)
     P["vault_pen"]=prop([],script=S+"gadget")
-    P["vault_bench"]=prop([b(1.8,.09,.5,0,.4,0,CREAM,solid=True),*[b(.12,.4,.44,k*.7,0,0,BLACK,solid=True) for k in (-1,1)]],merge=True,seats=[{"at":[x,.49,0],"size":[.8,.9,.5]} for x in (-.45,.45)])
+    P["vault_bench"]=prop([hit(1.8,.49,.5,0,0,0),*fixed("stone_bench",0,0,0)],merge=True,seats=[{"at":[x,.49,0],"size":[.8,.9,.5]} for x in (-.45,.45)])
     P["vault_chandelier"]=prop([cyl(.03,1.3,0,1.0,0,BRONZE),lathe([[0,.0],[.1,.02],[.42,.18],[.62,.42],[.6,.46],[.4,.24],[0,.08]],0,0,0,"#f6e2b4 r0.4 g0.9",32),lathe([[.6,.4],[.66,.42],[.66,.5],[.6,.52]],0,0,0,BRONZE,32),lathe([[0,-0.0],[.05,.02],[.04,.05]],0,-.02,0,BRONZE),*[tube([[.6*math.sin(a),.48,.6*math.cos(a)],[.3*math.sin(a),.8,.3*math.cos(a)],[0,1.05,0]],.01,BRONZE) for a in (0,2.09,4.19)]],merge=True)
     P["vault_dome_light"]=prop([lathe([[0,-.0],[.2,.03],[.3,.12],[.3,.16],[0,.16]],0,-.16,0,"#f6e2b4 r0.4 g0.7",24),lathe([[.29,0],[.33,0],[.33,.05],[.29,.05]],0,-.05,0,BRONZE,24)],merge=True)
     P["vault_sconce"]=prop([b(.12,.36,.04,0,-.18,.02,BRONZE,r=.01),tube([[0,-.06,.03],[0,-.08,.12],[0,.02,.14]],.012,BRONZE),lathe([[.03,0],[.09,.05],[.1,.16],[.09,.16],[.03,.04]],0,.0,.14,"#f6e2b4 r0.4 g0.9",16)],merge=True)
@@ -138,7 +138,7 @@ def shelter():
     P["vault_blower"]=prop([hit(1.5,1.7,.7,0,0,-.05),lathe([[0,.0],[.5,.0],[.56,.06],[.56,.42],[.5,.48],[.28,.48],[.26,.42]],0,.84,.0,GREY,36,turn=[90,0,0]),b(1.3,.5,.6,0,0,-.05,DARK,r=.02),b(.5,.9,.4,.55,1.1,-.12,GREY,r=.03),cyl(.42,3.0,.55,1.7,-.12,GREY),
         *[cyl(.46,.05,.55,2.0+i*.7,-.12,DARK) for i in range(4)],b(1.0,.5,.4,-.45,2.1,0,GREY,r=.02),b(.8,.3,.02,-.43,2.2,.2,"#101210 r0.9"),*[b(.8,.02,.03,-.43,2.22+i*.05,.21,DARK) for i in range(6)],b(1.6,.06,.9,0,0,.1,"basement_plate")],script=S+"blower",merge=True)
     P["vault_generator"]=prop([hit(2.4,1.3,.9,-.05,0,0),b(2.4,.14,.8,-.05,0,0,DARK),b(2.2,.24,.6,-.05,.14,0,DARK)],script=S+"generator",merge=True)
-    drum=lambda x,y,z,m=OLIVE:[cyl(.56,.86,x,y,z,m),*[cyl(.585,.03,x,y+h,z,m) for h in (.0,.28,.56,.83)]]
+    drum=lambda x,y,z:fixed("drum",x,y,z)
     P["vault_drums"]=prop([hit(2.4,1.76,1.2,0,0,0),*[p for i in range(4) for j in range(2) for k in range(2) for p in drum(-.9+i*.6,k*.88,-.3+j*.6)],*[b(.3,.16,.006,-.9+i*.6,.36+k*.88,.585,"#d8d0a8 r0.7") for i in range(4) for k in range(2)]],merge=True)
     P["vault_drums_low"]=prop([hit(2.4,.88,1.2,0,0,0),*[p for i in range(4) for j in range(2) for p in drum(-.9+i*.6,0,-.3+j*.6)]],merge=True)
     P["vault_drum_tap"]=prop([hit(.6,1.2,.6,0,0,0),*drum(0,.3,0),*[b(.08,.3,.6,k*.2,0,0,"wood") for k in (-1,1)],b(.34,.2,.006,0,.75,.285,"#d8d0a8 r0.7")],script=S+"drum_tap",merge=True)
@@ -174,7 +174,7 @@ def shelter():
     P["vault_hot_chair"]=prop(P["vault_folding_chair"]["boxes"],script=S+"hot_chair",merge=True,seats=[{"at":[0,.46,0],"size":[.46,.95,.46]}])
     P["vault_school_desk"]=prop([b(.6,.03,.44,0,.68,.0,"maple",solid=True),b(.56,.12,.4,0,.56,0,GREY),*[tube([[x,0,-.18],[x,.56,-.14]],.013,DARK) for x in (-.26,.26)],*[tube([[x,0,.2],[x,.56,.14]],.013,DARK) for x in (-.26,.26)],b(.16,.004,.21,.1,.711,.02,"#efe6cc r0.8",turn=[0,8,0]),tube([[0,0,0],[.12,0,.03]],.004,YELLOW,-.2,.714,.08)],merge=True)
     P["vault_mess_table"]=prop([b(2.4,.04,.8,0,.71,0,"#a9b09c r0.4",solid=True),b(2.44,.03,.84,0,.695,0,DARK),*[b(.05,.7,.6,k*.95,0,0,DARK,solid=True) for k in (-1,1)],b(1.9,.05,.05,0,.2,0,DARK)],[*[thing("mess_tray",x,.75,z,yaw=0 if z>0 else 180) for x in (-.8,0,.8) for z in (-.24,.24)],*[thing("mug_"+c,x+.26,.75,z*.8,yaw=i*70) for i,(x,z,c) in enumerate(((-.8,-.22,"white"),(-.8,.22,"green"),(0,-.22,"white"),(0,.22,"white"),(.8,-.22,"green"),(.8,.22,"white")))]],merge=True)
-    P["vault_mess_bench"]=prop([hit(2.3,.46,.28,0,0,0),*stored("bench_blue",2.3,.46,.3,0,0,0,kit="seat_things")],merge=True,seats=[{"at":[x,.46,0],"size":[.7,.9,.3]} for x in (-.78,0,.78)])
+    P["vault_mess_bench"]=prop([hit(2.3,.46,.28,0,0,0),*fixed("bench_mess",0,0,0)],merge=True,seats=[{"at":[x,.46,0],"size":[.7,.9,.3]} for x in (-.78,0,.78)])
     P["vault_steel_desk"]=prop([b(1.6,.04,.75,0,.72,0,"#8b9484 r0.4 m0.1",solid=True),*[b(.42,.72,.68,k*.56,0,0,GREY,solid=True) for k in (-1,1)],*[b(.36,.19,.012,k*.56,.08+i*.21,.345,"#76846f r0.45 m0.2") for k in (-1,1) for i in range(3)],*[b(.1,.015,.02,k*.56,.18+i*.21,.36,"chrome") for k in (-1,1) for i in range(3)],b(.7,.5,.02,0,.2,-.3,GREY)],merge=True)
     P["vault_plot"]=prop([hit(3.1,.9,2.1,0,0,0),b(3.1,.06,2.1,0,.84,0,DARK),*[b(.1,.84,.1,x,0,z,DARK) for x in (-1.4,1.4) for z in (-.9,.9)],b(3.0,.03,.06,0,.9,1.02,YELLOW),b(3.0,.03,.06,0,.9,-1.02,YELLOW)],merge=True)
     P["vault_plot_map"]=prop([],script=S+"picture")
@@ -187,7 +187,7 @@ def shelter():
     hazard=lambda x:[*[b(.1,.14,.004,x,.12+i*.3,z,"#1c1e1e r0.6",turn=[0,0,35]) for i in range(8) for z in ()]]
     P["vault_gallery_bay"]=prop([s(.24,2.5,.14,0,0,-1.23,DARK),s(.24,2.5,.14,0,0,1.23,DARK),b(.24,.18,2.5,0,2.32,0,DARK),*[b(.26,.1,.15,0,.5+i*.34,k*1.23,YELLOW) for i in range(3) for k in (-1,1)],
         tube([[-3,2.2,-.86],[3,2.2,-.86]],.07,"#8f8a72 r0.6"),tube([[-3,2.26,-.64],[3,2.26,-.64]],.045,"#7a3a30 r0.6"),tube([[-3,2.24,.9],[3,2.24,.9]],.055,GREY),tube([[-3,2.3,.74],[3,2.3,.74]],.02,DARK),*[b(.05,.2,.5,x,2.3,-.75,DARK) for x in (-1.5,1.5)],b(6.0,.003,.09,0,0,.0,YELLOW)],merge=True)
-    P["vault_long_bench"]=prop([hit(2.0,.47,.32,0,0,0),*stored("bench_oak",2.0,.47,.34,0,0,0)],merge=True,seats=[{"at":[x,.47,0],"size":[.85,.9,.36]} for x in (-.5,.5)])
+    P["vault_long_bench"]=prop([hit(2.0,.47,.32,0,0,0),*fixed("bench_trestle",0,0,0)],merge=True,seats=[{"at":[x,.47,0],"size":[.85,.9,.36]} for x in (-.5,.5)])
     P["vault_cage_lamp"]=prop([b(.34,.05,1.36,0,-.05,0,DARK),*[tube([[-.15,-.05,z],[-.12,-.16,z],[.12,-.16,z],[.15,-.05,z]],.006,DARK) for z in (-.6,-.3,0,.3,.6)]],merge=True)
     P["vault_range"]=prop([hit(.9,.9,.7,0,0,0)],[model("shelter_range",only=["shelter_range"])],script=S+"range",merge=True)
     P["vault_sink"]=prop([b(1.2,.9,.62,0,0,0,"#c9ccc4 r0.3 m0.1",solid=True),b(.7,.02,.42,0,.901,.02,"#7e877c r0.3 m0.5"),b(1.2,.24,.03,0,.9,-.3,"#c9ccc4 r0.3 m0.1"),b(1.24,.03,.66,0,.885,0,"chrome")],script="tap",merge=True)
@@ -232,10 +232,8 @@ def shelter():
     P["vault_screen"]=prop([hit(1.6,1.7,.1,0,0,0),*[b(.56,1.4,.012,-.54+i*.54,.24,.02*(-1)**i,"#a9b7a4 r0.95",turn=[0,(-1)**i*9,0]) for i in range(3)],*[b(.025,1.7,.025,-.81+i*.54,.02,.0,"#c9ccc4 r0.4 m0.3") for i in range(4)]],merge=True)
     P["vault_pipes"]=prop([*[tube([[-3,y,.12],[3,y,.12]],r,m) for y,r,m in ((2.5,.09,GREY),(2.26,.06,"#7a3a30 r0.6"),(2.08,.04,"#8f8a72 r0.6"))],tube([[-1.2,2.26,.12],[-1.2,.9,.12],[-1.2,.9,.3]],.045,"#7a3a30 r0.6"),tube([[.9,2.5,.12],[.9,.0,.12]],.07,GREY),*[b(.05,.62,.1,x,2.0,.06,DARK) for x in (-2.4,0,2.4)],
         *[lathe([[.15,0],[.17,.012],[.15,.024],[.135,.012],[.15,0]],x,y,z,"#c23a2c r0.4",20,turn=[90,0,0]) for x,y,z in ((-1.2,1.2,.2),(.9,1.3,.22))],*[b(.3,.02,.02,x,y-.01,z+.01,"#c23a2c r0.4",turn=[0,0,a]) for x,y,z in ((-1.2,1.2,.2),(.9,1.3,.22)) for a in (20,110)],cyl(.18,.05,.9,1.75,.2,"#e8e2cc r0.4",turn=[90,0,0])],script=S+"gadget",merge=True)
-    P["vault_tank"]=prop([hit(2.6,1.9,1.2,0,0,0),cyl(1.2,2.5,0,.1,0,GREY,turn=[0,0,90]),*[cyl(1.26,.06,x,.1,0,DARK,turn=[0,0,90]) for x in (-1.1,0,1.1)],*[b(.14,.4,1.0,x,0,0,DARK) for x in (-.8,.8)],b(.9,.3,.01,0,.65,.606,YELLOW),cyl(.3,.12,.5,1.28,0,DARK),tube([[.5,1.4,0],[.5,1.9,0],[.5,1.9,-.7]],.05,"#7a3a30 r0.6")],merge=True)
-    P["vault_tools"]=prop([b(1.8,1.0,.02,0,0,.01,"#8b9484 r0.6"),*[tube([[0,0,.02],[0,0,.05],[0,.02,.06]],.004,"steel",x,y,0,sides=5) for x,y in [(-.72+i*.17,.84) for i in range(5)]+[(.3,.8),(.66,.8)]]],
-        [*[thing("wrench",-.72+i*.17,.66-(1-size)*.18,.02,0,size,turn=[0,0,180]) for i,size in enumerate((1,.88,.76,.66,.56))],thing("rope_coil",.3,.7,.02),thing("rope_coil",.66,.7,.02,0,1.05,turn=[0,0,50]),
-         model("handsaw_wood",.45,.17,.055,turn=[0,90,0]),model("cross_pein_hammer",-.45,.1,.055,scale=1.2),model("cross_pein_hammer",-.2,.1,.055,scale=.95)],merge=True)
+    P["vault_tank"]=prop([hit(2.6,1.9,1.2,0,0,0),*fixed("tank",0,0,0),b(.9,.3,.01,0,.65,.606,YELLOW)],merge=True)
+    P["vault_tools"]=prop([*stored("toolboard",1.8,.95,.1,0,.03,0,kit="works_things")],merge=True)
     P["vault_paper_stack"]=prop([*[b(.23,.006+.012*(i%3),.3,.02*((i*7)%3-1),sum(.006+.012*(j%3) for j in range(i)),.0,["#e9dfc4 r0.9","#dccfae r0.9","#efe6cf r0.9"][i%3],turn=[0,((i*37)%17)-8,0]) for i in range(9)]],merge=True)
     P["vault_mirror_shelf"]=prop([b(.5,.7,.02,0,.3,.01,"#b8c4c2 r0.05 m0.8"),b(.54,.03,.14,0,.22,.07,"chrome")],merge=True)
     # Half a tennis table on its own legs, with the other half folded up behind it.
