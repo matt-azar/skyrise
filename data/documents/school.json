@@ -109,8 +109,12 @@
     "pages": [[ { "hand": "Marisol, my locker is 215 now.", "points": 62 }, { "hand": "The numbers are your birthday and then 27.", "points": 50 }, { "hand": "4 - 8 - 27", "points": 90 } ]]
   },
   "note_last": {
-    "name": "the folded note", "style": "note", "size": [0.14, 0.15], "paper": "d6e2ee",
-    "pages": [[ { "hand": "Marisol,", "points": 76 }, { "hand": "We put your chair in Room 27, in the North Hall. You have to walk backward down that hall.", "points": 50 }, { "hand": "- Dana and Theo", "points": 60 } ]]
+    "name": "the folded note", "style": "note", "size": [0.14, 0.17], "paper": "d6e2ee",
+    "pages": [[ { "hand": "Marisol,", "points": 76 }, { "hand": "We put your chair in Room 27, in the North Hall. Your present is next to it. You have to walk backward down that hall.", "points": 50 }, { "hand": "- Dana and Theo", "points": 60 } ]]
+  },
+  "stars": {
+    "name": "the card", "style": "note", "size": [0.13, 0.14], "paper": "d6e2ee",
+    "pages": [[ { "hand": "Marisol,", "points": 76 }, { "hand": "This is for your new room. Theo cut the stars and I did the colors.", "points": 50 }, { "hand": "Switch it on and put it in the middle of the floor.", "points": 50 }, { "hand": "- Dana", "points": 60 } ]]
   },
   "roll": {
     "name": "the attendance book", "style": "typed", "size": [0.21, 0.29],

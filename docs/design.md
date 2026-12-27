@@ -112,7 +112,7 @@ Each floor has one look, and new things on it keep to that. The looks of the aqu
 
 **Storeys.** A tall floor is one scene over several levels, joined by stairs. The current level follows the player from storey to storey, and the elevator's rig moves to the storey that calls it while shut landing doors stand in at the others.
 
-**Using things.** An `Interactable` is anything you can look at and use. An `ActivityStation` also moves the camera to its view, takes over input and hands both back on exit. A `ScreenStation` adds a real interface drawn on an in-world screen, which stops drawing when nobody is using it.
+**Using things.** An `Interactable` is anything you can look at and use. An `ActivityStation` also moves the camera to its view, takes over input and hands both back on exit. A `ScreenStation` adds a real interface drawn on an in-world screen, which stops drawing when nobody is using it. A telephone rings only to answer something the player did, or once in a save for a step of the story. Otherwise whoever is on the line waits until it is picked up.
 
 **Carrying things.** `Hands` holds one thing at a time, as a `Held`. The player can use it, turn it before their eyes, put it down on whatever they look at, or throw it. `Stuff` guesses what it is made of, which decides how it sounds, bounces, rolls and breaks. A thrown thing can ring a bell or work a switch.
 
@@ -146,7 +146,7 @@ Each floor has one look, and new things on it keep to that. The looks of the aqu
 
 - **The thirteenth floor** (13) was fitted out and never let. The hum never stops except in one room. Walls, lights and suite numbers change only behind the player's back, and there is always a way to the elevator. A guest book, a phone and a surveyor's case were left by people who measured it for the landlord.
 - **Concourse D** (40 and 41) is an airport with no other concourses, at 3:40 in the morning: baggage claim below, a 40 m concourse above. The one flight you can board brings you back to its own gate. Nothing said or written there mentions it.
-- **Harrow Pond Elementary** (42 and 43) is a school on the evening of the last day before summer. Clues lead to the North Hall, best walked backward, and to a seat in Room 27.
+- **Harrow Pond Elementary** (42 and 43) is a school on the evening of the last day before summer. Clues lead to the North Hall, best walked backward, and to a present in Room 27: a lamp that throws stars, which can be carried through the whole building.
 - **Evening Acres** (70 and 71) is a cul-de-sac of model homes built indoors under a painted sky, always ten to seven. Two houses open and are the same house, turned around. Upstairs in No. 6 a plain door leads behind the sky, where the hour is set.
 - **Exit 72** (72 and 73) is an all-night highway rest stop, always 2:41 a.m. Three pumps and a car stand under one white canopy, with a store, a laundry and the Halfway Motel around it. The road runs both ways into fog and comes back here.
 - **The Bureau of Pending Matters** (74) is a waiting room where nobody is ahead of you, with clerks who are only voices. Its words are those of a dull municipal office. A matter is written down, photographed, stamped and stored in a numbered drawer.

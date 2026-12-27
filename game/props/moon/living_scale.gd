@@ -3,7 +3,6 @@ extends Prop
 ## The base and post are in the data.
 
 const DIAL := Vector3(0, 1.34, -0.2)
-const POUNDS := 170.0
 
 var _needles: Array[Node3D] = []
 var _shown := 0.0
@@ -40,7 +39,7 @@ func _ready() -> void:
 	Blocks.add_shape(feet, "Shape", Vector3(0.3, 0.8, 0.3), Vector3.ZERO)
 	feet.body_entered.connect(func(body: Node3D) -> void:
 		if body is Player:
-			_load = POUNDS
+			_load = Player.POUNDS
 			_speed += 260.0
 			set_process(true))
 	feet.body_exited.connect(func(body: Node3D) -> void:
@@ -54,7 +53,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_speed += ((_load - _shown) * 26.0 - _speed * 3.2) * delta
 	_shown = maxf(_shown + _speed * delta, 0.0)
-	_plate.position.y = 0.085 - _shown / POUNDS * 0.012
+	_plate.position.y = 0.085 - _shown / Player.POUNDS * 0.012
 	_point()
 	if absf(_load - _shown) < 0.3 and absf(_speed) < 0.5:
 		set_process(false)

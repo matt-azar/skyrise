@@ -15,6 +15,7 @@ var _slot: Interactable
 
 func _ready() -> void:
 	remember()
+	add_to_group(&"mall_console")
 	_screen = ScreenOf.new()
 	_screen.name = "Screen"
 	_screen.position = Vector3(0, 0.79, 0.262)

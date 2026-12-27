@@ -152,8 +152,11 @@ func test_haunted_nursery_bathroom() -> void:
 	equal((_prop("NurseryBathToilet") as HauntedToilet).flushes, 1, "flushes")
 	var scale := _prop("NurseryBathScale")
 	(scale.find_children("*", "PropStation", true, false)[0] as PropStation).use(game.player)
-	await wait_until(func() -> bool: return news.has(&"weighed"), 8.0, "the scale to weigh you both")
+	await wait_until(func() -> bool: return absf(float(scale.get(&"_shown")) - Player.POUNDS) < 1.0 and bool(scale.get(&"_said")), 8.0, "the scale to weigh you")
 	await press(&"leave")
+	await wait_until(func() -> bool: return absf(float(scale.get(&"_shown")) - 47.0) < 1.0, 4.0, "the scale to weigh who is left")
+	check(news.has(&"weighed"), "nobody heard of it")
+	await wait_until(func() -> bool: return absf(float(scale.get(&"_shown"))) < 1.0, 10.0, "the scale to rest")
 	var duck := _prop("NurseryBathDuck") as HauntedDuck
 	check(duck.places.size() > 4, "the duck has nowhere to go")
 

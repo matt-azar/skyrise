@@ -91,11 +91,17 @@ func test_telephone_calls() -> void:
 	station.leave()
 	await get_tree().process_frame
 	check(not phone.get(&"is_lifted"), "the handset is still up")
-	phone.call(&"ring")
-	check(phone.get(&"is_ringing"), "it does not ring")
+	Facts.put("office80.calls.in", 0)
 	station.use(_player)
-	check(not phone.get(&"is_ringing"), "it still rings")
-	check(cue.rush()[0].begins_with("caller_"), "nobody called")
+	cue.rush()
+	var rings: Array = Office80Calls.book().rings
+	for turn: int in rings.size():
+		check(phone.call(&"is_call_waiting"), "call %d does not wait" % turn)
+		phone.call(&"_on_button", "line2")
+		equal(cue.rush(), PackedStringArray(rings[turn] as Array), "call %d on line 2" % turn)
+	check(not phone.call(&"is_call_waiting"), "a call waits after the last one")
+	phone.call(&"_on_button", "line2")
+	equal(cue.rush().size(), 0, "lines on the empty line 2")
 	station.leave()
 	await get_tree().process_frame
 

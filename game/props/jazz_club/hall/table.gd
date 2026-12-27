@@ -4,7 +4,7 @@ extends Prop
 ## that calls the other tables. In a raid the cloth and the drink give way to tea, and
 ## the telephone is under a tea cozy.
 ##
-## `LullHallExchange` lights whichever table's lamp is nearest, and places calls to the player.
+## `LullHallExchange` lights whichever table's lamp is nearest, and keeps the calls that wait for the player.
 
 const GROUP := &"jazz_hall_table"
 const TOP := 0.728
@@ -189,13 +189,21 @@ func _pick_up() -> void:
 	if is_ringing and not _message.is_empty():
 		var line := _message
 		hush()
+		if LullHallExchange.of(self) != null:
+			LullHallExchange.of(self).note_heard(line)
 		_station.say_hint("[Q]  Hang up")
 		fact("jazz_hall_call")
 		_say_soon(line, 0.8)
 		return
 	hush()
 	var exchange := LullHallExchange.of(self)
-	_say_soon("op_raid" if _hiding else "op_hello" if exchange == null or exchange.greet() else "op_again", 0.7)
+	if exchange == null or (not _hiding and exchange.greet()):
+		_say_soon("op_raid" if _hiding else "op_hello", 0.7)
+		return
+	var waits := exchange.next_caller(_hiding)
+	if not waits.is_empty():
+		fact("jazz_hall_call")
+	_say_soon(waits if not waits.is_empty() else "op_raid" if _hiding else "op_again", 0.7)
 
 
 func _hang_up() -> void:

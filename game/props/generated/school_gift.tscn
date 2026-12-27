@@ -1,0 +1,29 @@
+[gd_scene format=3]
+; built from 2ce14105ddb8e0b19e575d41519a568e as e4ad47d02a307422b816456d68cc95d1
+
+[ext_resource type="Script" path="res://game/props/school/gift.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.36, 0.13, 0.01)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.01, 0.13, 0.22)
+
+[node name="SchoolGift" type="StaticBody3D" unique_id=686969446]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, -0.115)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, 0.115)
+shape = SubResource("box_1")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.175, 0.065, 0)
+shape = SubResource("box_2")
+
+[node name="Box4Shape" type="CollisionShape3D" parent="." unique_id=760532560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.175, 0.065, 0)
+shape = SubResource("box_2")

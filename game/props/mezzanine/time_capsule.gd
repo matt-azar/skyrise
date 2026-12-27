@@ -50,6 +50,7 @@ func _ready() -> void:
 		sound("page", LID, -10.0)
 		Captions.say(self, "The back says \"Mezzanine, reading room.\""))
 	_photo.name = "Photo"
+	KeptPlace.of(_photo, [_print], "capsule_photo")
 	_swing(false, true)
 
 

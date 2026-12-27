@@ -190,3 +190,21 @@ func _go_to(id: String, spot: Vector3) -> Node3D:
 	_stand_by(id, spot)
 	await physics_frames(3)
 	return _prop(id)
+
+
+func test_haunted_trade_phone_waits() -> void:
+	await start_on(66)
+	var phones := game.floors.floor_root.find_children("*", "HauntedTradePhone", true, false)
+	var phone := phones[0] as HauntedTradePhone
+	var house := HauntedHouse.of(phone)
+	house.memory.erase(HauntedTradePhone.WRONG_NUMBER)
+	phone._was_heard = false
+	game.player.place(phone.to_global(Vector3(0, -0.7, 0.8)))
+	await physics_frames(2)
+	var station := phone.get_node(^"Station") as PropStation
+	for turn: int in 2:
+		station.use(game.player)
+		equal(phone._voice.is_speaking(), turn == 0, "the wrong number is on the line, turn %d" % turn)
+		station.leave()
+		await physics_frames(2)
+	check(house.memory.has(HauntedTradePhone.WRONG_NUMBER), "the wrong number is not remembered")

@@ -2,7 +2,6 @@ extends Prop
 ## A doctor's scale. Step on and the weights find the balance by themselves.
 
 const BEAM := Vector3(0, 1.42, 0.02)
-const OWN := 152.0 # Pounds, dressed.
 
 var visits := 0
 
@@ -53,8 +52,7 @@ func restore(state: Variant) -> void:
 
 func _step_on() -> void:
 	visits += 1
-	var held := Hands.carried(self)
-	_goal = OWN + (held.mass * 2.2 if held != null else 0.0)
+	_goal = Player.POUNDS
 	_said = false
 	_time = 0.0
 	sound("hotel_scale", Vector3(0, 0.1, 0.1), -8.0)

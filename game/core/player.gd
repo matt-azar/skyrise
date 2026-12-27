@@ -31,6 +31,8 @@ const STICK_RADIANS := 2.6
 const STATION_SECONDS := 0.45
 const SIT_SECONDS := 0.55
 const STEP_LENGTH := 0.75
+## What the visitor weighs, dressed. Every scale in the building reads this, whatever is in their hands.
+const POUNDS := 152
 const SWIM_SPEED := 1.5
 const SWIM_SPRINT := 1.9
 const SWIM_DEPTH := 1.35 # Water this far above the feet lifts them off the ground.
