@@ -8,6 +8,8 @@ extends Door
 @export var paint := "#8c2f2b"
 ## Which side of the opening the bell is on, as seen from outside.
 @export var bell_side := 1.0
+## Where the bell is on a house without walls, or zero for beside the door.
+@export var bell_at := Vector3.ZERO
 
 var _rung := 0.0
 
@@ -41,7 +43,7 @@ func _ready() -> void:
 	var bell := Interactable.new()
 	bell.name = "Bell"
 	bell.prompt = "Ring the bell"
-	bell.position = Vector3(bell_side * (width / 2.0 + 0.24), 1.15, 0.13)
+	bell.position = bell_at if bell_at != Vector3.ZERO else Vector3(bell_side * (width / 2.0 + 0.24), 1.15, 0.13)
 	add_child(bell)
 	Blocks.add_shape(bell, "Shape", Vector3(0.14, 0.18, 0.08), Vector3.ZERO)
 	Blocks.add_mesh(bell, "Plate", SuburbKit.mesh("doors/front", "bell"), Vector3(0, 0, -0.03))

@@ -37,7 +37,7 @@
   "props": [
     {"id": "skylight", "kind": "waiting_skylight", "at": [0, 4.6], "y": 2.54},
     {"id": "display", "kind": "waiting_display", "at": [0, 9], "y": 2.03, "yaw": 180},
-    {"id": "placard", "kind": "waiting_placard", "at": [1, 2], "yaw": 180},
+    {"id": "placard", "kind": "waiting_placard", "at": [1.45, 3.1], "yaw": 180},
     {"id": "dispenser", "kind": "waiting_dispenser", "at": [-3.32, 0], "yaw": -90},
     {"id": "clock", "kind": "waiting_clock", "at": [16.75, 10.5], "y": 2.1, "yaw": 180},
     {"id": "clock_back", "kind": "waiting_clock", "at": [5.2, -5.1], "y": 2.1},
