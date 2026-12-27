@@ -233,7 +233,7 @@ props = [
     P("shelves_west", "school_shelves", -19.62, -13, 90, rep=(1, 7, 0, 1.68)),
     P("shelves_north", "school_shelves", -17.8, -14.62, 0, rep=(3, 1, 1.68, 0)),
     *[P(f"stack_{i + 1}{side}", "school_shelves", -13.32, z + (0.19 if side == "a" else -0.19), 0 if side == "a" else 180, rep=(3, 1, 1.68, 0)) for i, z in enumerate((-10.6, -7.8)) for side in "ab"],
-    P("checkout_counter", "school_counter", -11.4, -2.6, 180), P("checkout", "school_checkout", -11.2, -2.65, 180, 0.94), P("library_chair", "chair", -11.4, -1.6, 0),
+    P("checkout_counter", "school_counter", -11.6, -2.2, -90), P("checkout", "school_checkout", -11.65, -2.4, -90, 0.94), P("library_chair", "chair", -10.6, -2.2, 90),
     P("story_rug", "school_rug", -16.9, -4.4), *[P(f"cushion_{i + 1}", "school_cushion", -16.9 + x, -4.4 + z, yaw) for i, (x, z, yaw) in enumerate(((-1.0, 0.4, 110), (-0.5, 1.05, 155), (0.45, 1.05, 205), (1.0, 0.35, 250)))],
     P("book_stand", "school_table_low", -16.9, -5.6, 0), P("picture_book", "school_picture_book", -16.9, -5.55, 0, 0.67),
     P("library_table", "round_table", -13.4, -4.9), P("library_table_chair_a", "chair", -14.2, -4.9, -90), P("library_table_chair_b", "chair", -12.6, -4.9, 90),
@@ -247,7 +247,7 @@ props = [
     P("clock_music", "school_clock", 3.5, -7.6, -90, 2.4),
     # Office
     P("reception", "school_counter", 13.8, 0.75, 0), doc("sign_in", "sign_in", 14.4, 0.95, 0.945, 0), P("master_clock", "school_master", 12.4, -5.9, 0),
-    P("office_desk", "school_desk", 13.6, -2.1, 180), P("office_desk_chair", "office_chair", 13.6, -1.2, 0), P("lost_found", "school_lost_found", 7.65, -4.3, 90),
+    P("office_desk", "school_desk", 13.6, -2.1, 0), P("office_desk_chair", "office_chair", 13.6, -3.0, 180), P("lost_found", "school_lost_found", 7.65, -4.3, 90),
     P("office_chairs", "chair", 7.75, -2.4, -90, rep=(1, 3, 0, 0.75)), P("office_cabinets", "cabinet", 18.3, -5.6, 0), P("office_plant", "tall_plant", 19.2, 0.4),
     P("office_window", "school_window_tall", WALL_E, -2.4, -90, 1.35), P("office_radiator", "school_radiator", WALL_E, -2.4, -90), P("bell_office", "school_bell", 7.31, -0.3, 90, 2.4), D("door_principal", "PRINCIPAL", 16.5, -6, 0),
     P("office_bin", "waste_bin", 14.9, -2.1), taped("office_fire", "note_fire", 9.0, 1.19, 180, 1.55, 0.4),
@@ -308,8 +308,8 @@ props += on(1,
     P("art_tables", "school_table", 10.6, -3.2, 0, rep=(2, 1, 3.0, 0)), P("art_stools_north", "school_stool", 10.2, -3.9, 0, rep=(2, 1, 0.8, 0)), P("art_stools_south", "school_stool", 13.2, -2.5, 180, rep=(2, 1, 0.8, 0)), P("art_shelves", "school_shelves", 15.4, 0.98, 180, rep=(2, 1, 1.7, 0)),
     P("art_window", "school_window_tall", WALL_E, -4.6, -90, 1.35, rep=(1, 2, 0, 3.0)), P("art_clock", "school_clock", 8.4, 1.2, 180, 2.5), P("art_bin", "waste_bin", 8.0, 0.7),
     # Lounge
-    P("lounge_counter", "school_counter", 10.4, -14.5, 0), P("ditto", "school_ditto", 9.8, -14.5, 0, 0.94), P("lounge_coffee", "kitchen_coffee_machine", 11.4, -14.55, 0, 0.94), P("lounge_sofa", "sofa", 16.2, -13.6, 0), P("lounge_armchair", "armchair", 18.6, -11.4, -90),
-    P("lounge_table", "low_table", 16.2, -11.6), P("lounge_magazine", "magazine_vantage", 16.0, -11.6, 14, 0.392), P("lounge_round", "round_table", 10.6, -10.6), P("lounge_chair_a", "chair", 9.8, -10.6, -90), P("lounge_chair_b", "chair", 11.4, -10.6, 90), doc("lounge_sign", "lounge", 12.6, WALL_N, 1.6, 0, True),
+    P("lounge_counter", "school_counter", 10.4, -14.5, 0), P("ditto", "school_ditto", 9.8, -14.5, 0, 0.94), P("lounge_coffee", "kitchen_coffee_machine", 11.4, -14.55, 0, 0.94), P("lounge_sofa", "sofa", 16.2, -14.2, 0), P("lounge_armchair", "armchair", 18.3, -13.0, -90),
+    P("lounge_table", "low_table", 16.2, -13.0), P("lounge_magazine", "magazine_vantage", 16.0, -13.0, 14, 0.392), P("lounge_round", "round_table", 10.6, -10.6), P("lounge_chair_a", "chair", 9.8, -10.6, -90), P("lounge_chair_b", "chair", 11.4, -10.6, 90), doc("lounge_sign", "lounge", 12.6, WALL_N, 1.6, 0, True),
     P("lounge_window", "school_window_tall", WALL_E, -11, -90, 1.35), P("lounge_window_north", "school_window_tall", 16.2, WALL_N, 0, 1.35), P("lounge_plant", "tall_plant", 19.1, -8.3), P("lounge_clock", "school_clock", 14, -7.61, 180, 2.5), taped("lounge_days", "note_days", 7.31, -12.0, 90, 1.55, 0.42),
     # Room 21
     P("board_21", "school_board", WALL_W, 9.0, 90, words_on_it="21"), P("erasers_21", "school_erasers", WALL_W + 0.07, 8.1, 90, 0.92), P("map", "school_map", WALL_W, 12.4, 90, 2.5), P("desks_21", "school_desks", -15.4, 10.0, 90, columns=5, rows=5, gap=[1.4, 1.35], shell=2, down=[7]),

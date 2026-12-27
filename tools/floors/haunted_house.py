@@ -237,25 +237,26 @@ WALLS = {
 WELLS = [
     well("yard_west", [-12, 1.38, -1.3, 7.42], GROUND, UPSTAIRS, SIDING), well("yard_east", [1.3, 1.38, 12, 7.42], GROUND, UPSTAIRS, SIDING),
     well("hall_well", [-3.85, 9.7, 3.85, 14.8], GROUND, UPSTAIRS, WOOD),
-    well("cellar_well", [18.2, -12.8, 19.8, -6.1], CELLAR, GROUND, BOARDS),
-    well("servants_well", [10.4, -13.55, 12.6, -8.8], GROUND, UPSTAIRS, WOOD),
+    well("cellar_well", [18.2, -13.3, 19.8, -6.6], CELLAR, GROUND, BOARDS),
+    well("servants_well", [10.4, -13.55, 12.6, -8.0], GROUND, UPSTAIRS, WOOD),
     well("attic_well", [8.1, -4.1, 9.9, 1.0], UPSTAIRS, ATTIC, WOOD),
 ]
 STAIRS = [
     # The hall: up along the east wall, across under the windows, and back along the west wall.
     *on(GROUND, stairs("hall_low", 2.95, 9.9, 180, 1.7, 2, 3.0, WOOD, runner="haunted_velvet_plum", rail=WOOD),
         stairs("hall_high", -2.95, 12.9, 0, 1.7, 2, 3.2, WOOD, y=2, runner="haunted_velvet_plum", rail=WOOD),
-        stairs("servants", 11.5, -13.4, 180, 1.2, 4, 4.6, BOARDS, rail=WOOD)),
-    *on(CELLAR, stairs("cellar_steps", 19.0, -6.4, 0, 1.3, 4, 6.4, BOARDS, rail=WOOD)),
+        stairs("servants", 11.5, -13.0, 180, 1.2, 4, 5.0, BOARDS, rail=WOOD)),
+    *on(CELLAR, stairs("cellar_steps", 19.0, -6.9, 0, 1.3, 4, 6.4, BOARDS, rail=WOOD)),
     *on(UPSTAIRS, stairs("attic_steps", 9.0, -4.0, 180, 1.2, 4, 5.0, BOARDS, rail=WOOD)),
 ]
 LANDINGS = on(GROUND, landing("hall_turn", [-3.85, 12.9, 3.85, 14.8], 2, WOOD))
 RAILS = [
     *on(GROUND, rail("turn_edge", [-2.05, 12.95], [2.05, 12.95], WOOD, y=2)),
-    *on(GROUND, rail("cellar_side", [18.15, -12.8], [18.15, -6.05], WOOD), rail("cellar_end", [18.15, -6.05], [19.85, -6.05], WOOD)),
+    *on(GROUND, rail("cellar_side", [18.15, -13.3], [18.15, -6.55], WOOD), rail("cellar_end", [18.15, -6.55], [19.85, -6.55], WOOD)),
     *on(UPSTAIRS, rail("gallery_edge", [-2.0, 9.66], [3.85, 9.66], WOOD),
         rail("plank_west", [-1.26, 1.4], [-1.26, 7.4], BOARDS), rail("plank_east", [1.26, 1.4], [1.26, 7.4], BOARDS),
-        rail("servants_end", [10.4, -13.53], [12.6, -13.53], WOOD)),
+        rail("servants_end", [10.4, -13.53], [12.6, -13.53], WOOD),
+        rail("servants_head_west", [10.4, -7.96], [10.86, -7.96], WOOD), rail("servants_head_east", [12.14, -7.96], [12.6, -7.96], WOOD)),
     *on(ATTIC, rail("attic_side", [9.95, -4.1], [9.95, 1.0], WOOD), rail("attic_end", [8.1, -4.15], [9.95, -4.15], WOOD)),
 ]
 
