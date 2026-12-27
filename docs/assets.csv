@@ -6725,3 +6725,52 @@ art/models/dig_brush/,"Soft brush for dusting finds, made by tools/assets/store_
 art/models/store_things/,"Cartons, file boxes, books, tool boxes, wooden chairs and benches, a barrow, an ash cart and spare parts, made by tools/assets/store_things.py",Made for Skyrise,Skyrise,Own work
 art/models/seat_things/,"Office chairs, steel and folding chairs, padded benches, armchairs and a couch of the 1950s, made by tools/assets/seat_things.py",Made for Skyrise,Skyrise,Own work
 art/models/broken_stone/,"Broken blocks of rock, concrete and marble, made by tools/assets/broken_stone.py",Made for Skyrise,Skyrise,Own work
+art/models/cathedral_treasury_chalice_gilt/,Chalice,https://sketchfab.com/3d-models/18d6d563555a423485104c638a5e3d57,Virtual Museums of Małopolska,CC0
+art/models/cathedral_treasury_chalice_basket/,Chalice,https://sketchfab.com/3d-models/5b64159df5624baaa369423db7235ee4,Virtual Museums of Małopolska,CC0
+art/models/cathedral_treasury_chalice_wawel/,Chalice,https://sketchfab.com/3d-models/a3257df530464f0fac388583081b177c,Virtual Museums of Małopolska,CC0
+art/models/cathedral_treasury_chalice_pewter/,Orthodox Church Chalice,https://sketchfab.com/3d-models/61fb8d4e16a54a85a8532073d5ffa364,Virtual Museums of Małopolska,CC0
+art/models/cathedral_treasury_chalice_abbot/,Chalice,https://sketchfab.com/3d-models/7e18ae2c3b574b20b4c86e50fc96cc6b,Virtual Museums of Małopolska,CC0
+art/models/cathedral_treasury_paten/,Paten,https://sketchfab.com/3d-models/8ea173e3495a4a4e8375b59f1bb9c7b5,Virtual Museums of Małopolska,CC0
+art/models/cathedral_treasury_pyx/,Pyx,https://sketchfab.com/3d-models/93906b47bf1a4383ab8730a724f9b9d8,Virtual Museums of Małopolska,CC0
+art/models/cathedral_treasury_monstrance/,Monstrance,https://sketchfab.com/3d-models/380ebe5e2bef43bd876b58f6c27adeea,Virtual Museums of Małopolska,CC0
+art/models/cathedral_school_anselm/,Saint Anselm of Canterbury,https://sketchfab.com/3d-models/10a1ad3209d84434ae826bf77fe820aa,Virtual Museums of Małopolska,CC0
+art/models/cathedral_treasury_altar_cross/,Altar cross (napriestolnyj),https://sketchfab.com/3d-models/c394785cdb6f4a01b4e804bd7c307ec9,Virtual Museums of Małopolska,CC0
+art/models/cathedral_school_simeon/,The Prophet Simeon,https://sketchfab.com/3d-models/51f06415321d42f0817097c3d8bcd792,Virtual Museums of Małopolska,CC0
+art/models/cathedral_treasury_three_bar/,Three-crossbeam cross,https://sketchfab.com/3d-models/ffb116f0338f4c8ca5850abe7b763083,Virtual Museums of Małopolska,CC0
+art/models/cathedral_school_zechariah/,Saint Zechariah,https://sketchfab.com/3d-models/6e7044bbb6cf4bf0b11b83aca9d191f8,Virtual Museums of Małopolska,CC0
+art/models/cathedral_treasury_guild_butchers/,Cross of butchers' guild in Kęty,https://sketchfab.com/3d-models/b3e4d2dd70304358af97825013b4973d,Virtual Museums of Małopolska,CC0
+art/models/cathedral_school_nicholas/,Sculpture “St. Nicholas”,https://sketchfab.com/3d-models/064ebb4ccf0a4a22b09a63c93ce9925d,Virtual Museums of Małopolska,CC0
+art/models/cathedral_treasury_guild_tailors/,Cross of tailors' guild in Kęty,https://sketchfab.com/3d-models/1978174d4c81402aab137a1768b01356,Virtual Museums of Małopolska,CC0
+art/models/cathedral_cloister_crucifix/,“Crucified Christ” from St. Jadwiga’s hospital,https://sketchfab.com/3d-models/d2404e52b2d144e18f0621903c98c06a,Virtual Museums of Małopolska,CC0
+art/models/cathedral_cloister_mary/,Sculpture “Our Lady of Sorrows”,https://sketchfab.com/3d-models/e601c914626e422c83ca161bb300b0f0,Virtual Museums of Małopolska,CC0
+art/models/cathedral_pipes_angel/,Grab Friedrich Wilhelm von Reden,https://sketchfab.com/3d-models/1ba6963e4dcf4846954d6d1c74d20539,noe-3d.at,CC0
+art/models/cathedral_treasury_antrim/,The Antrim Cross,https://sketchfab.com/3d-models/f67e05a1fdb841618c97178aff1c1e55,The Hunt Museum,CC0
+art/models/cathedral_roof_palmesel/,Jesus Christ Sitting on the Palm Sunday Donkey,https://sketchfab.com/3d-models/83db1624fe5443198b3dce6d9cdf31cc,Virtual Museums of Małopolska,CC0
+art/models/cathedral_cloister_skep/,Skep - Straw Beehive - Rothe House,https://sketchfab.com/3d-models/1c7fcf31196b42cdb6fdcafe7200b64a,Kilkenny3D,CC0
+art/models/cathedral_pipes_david/,David,https://sketchfab.com/3d-models/42fee8ebba6d46c981624da733d29b0f,Virtual Museums of Małopolska,CC0
+art/models/cathedral_treasury_crosier/,Abbot Ponętowski's Crosier,https://sketchfab.com/3d-models/3743a288ca86412bb80dd4844502c4ba,Virtual Museums of Małopolska,CC0
+art/models/cathedral_pipes_solomon/,King Solomon,https://sketchfab.com/3d-models/20ce07dff7bc49838402440b521ba0e8,Virtual Museums of Małopolska,CC0
+art/models/cathedral_treasury_crosier_abbot/,Parts of a Crosier,https://sketchfab.com/3d-models/f5ad52d4099443b29d372b11809941a9,Virtual Museums of Małopolska,CC0
+art/models/cathedral_treasury_mitre/,The miter of Abbot Ponętowski,https://sketchfab.com/3d-models/576134aa476f49418624bea05295c351,Virtual Museums of Małopolska,CC0
+art/models/cathedral_treasury_chasuble_red/,Red chasuble,https://sketchfab.com/3d-models/ea1e83748fdb42ddaa588970059f3a47,Virtual Museums of Małopolska,CC0
+art/models/cathedral_treasury_chasuble_green/,Green chasuble,https://sketchfab.com/3d-models/380ca0a10a4a4c85ae00c547b489afe2,Virtual Museums of Małopolska,CC0
+art/models/cathedral_cloister_chasuble/,Red chasuble,https://sketchfab.com/3d-models/ea1e83748fdb42ddaa588970059f3a47,Virtual Museums of Małopolska,CC0
+art/models/cathedral_treasury_cope/,Red cope,https://sketchfab.com/3d-models/b088d87257a14d7db6b490910b4063ed,Virtual Museums of Małopolska,CC0
+art/models/cathedral_cloister_lavabo/,Dolphin-shaped lavabo with a bowl,https://sketchfab.com/3d-models/5ef651186340437bbb4419933abe8125,Virtual Museums of Małopolska,CC0
+art/models/cathedral_treasury_arm/,Reliquary with St. Stanislaus’s hand,https://sketchfab.com/3d-models/b6a9c2c8b4464aafb0a7c8ff1ef9b3b5,Virtual Museums of Małopolska,CC0
+art/models/cathedral_cloister_chair/,Wooden Chair 01,https://polyhaven.com/a/WoodenChair_01,Jake Mobley,CC0
+art/models/cathedral_treasury_bust/,Reliquary Bust,https://sketchfab.com/3d-models/68d977cec19c423e869fa911f5ca1a2f,The Hunt Museum,CC0
+art/models/cathedral_treasury_becket/,Ivory figure: St Thomas Becket,https://sketchfab.com/3d-models/b65f5831446c4b5fa14c42f3ed5b026d,The Hunt Museum,CC0
+art/models/cathedral_treasury_flask/,St. Menas’s flask,https://sketchfab.com/3d-models/d72a0edfbf0d47c28893c81f3fa2fbac,Virtual Museums of Małopolska,CC0
+art/models/cathedral_treasury_icon_deesis/,Deesis,https://sketchfab.com/3d-models/142364ab7b354e4ca64f82c5939ec234,Virtual Museums of Małopolska,CC0
+art/models/cathedral_treasury_icon_hodegetria/,"The Mother of God, Hodegetria",https://sketchfab.com/3d-models/e9dc547e1282402bbbec586c31d2c6d1,Virtual Museums of Małopolska,CC0
+art/models/cathedral_treasury_icon_protection/,Protection of the Mother of God,https://sketchfab.com/3d-models/9da3a0c9a5f547e58d663016ea097bc8,Virtual Museums of Małopolska,CC0
+art/models/cathedral_treasury_icon_nativity/,Nativity of the Immaculate Mother of God,https://sketchfab.com/3d-models/ed91dce1164d4e04962729f2f67d49cc,Virtual Museums of Małopolska,CC0
+art/models/cathedral_treasury_garden/,Relief “Agony in the Garden” by Veit Stoss,https://sketchfab.com/3d-models/9954259d0dbe4fe8bc8f2e8606a4d782,Virtual Museums of Małopolska,CC0
+art/models/cathedral_treasury_christ_risen/,Christ Risen,https://sketchfab.com/3d-models/32f0f727841c467e81ff2f522f75fcf0,Virtual Museums of Małopolska,CC0
+art/models/cathedral_treasury_christ_wood/,Sculpture “Christ Resurrected”,https://sketchfab.com/3d-models/f12646e4e84c4647b9da2b04a4dd931f,Virtual Museums of Małopolska,CC0
+art/models/cathedral_transept_madonna/,Sculpture “Madonna and Child”,https://sketchfab.com/3d-models/1c0ba2ddd6d642dc83630dd9877f4106,Virtual Museums of Małopolska,CC0
+art/models/cathedral_transept_ship_great/,Dutch Ship Large 02,https://polyhaven.com/a/dutch_ship_large_02,James Ray Cock and Rico Cilliers and Nicolò Zubbini,CC0
+art/models/cathedral_transept_ship_small/,Ship Pinnace,https://polyhaven.com/a/ship_pinnace,James Ray Cock and Rico Cilliers and Nicolò Zubbini and Yann Kervran,CC0
+art/models/cathedral_treasury_paul/,Saint Paul the Apostle,https://sketchfab.com/3d-models/2195c3c0b9a140628e938ddb146d00ca,Virtual Museums of Małopolska,CC0
+art/models/cathedral_nave_dove/,Голубь римский белый | Dove Roman white,https://sketchfab.com/3d-models/cc36e7c5445a4270b301f7ef938e671a,darwinmuseum.ru,CC0

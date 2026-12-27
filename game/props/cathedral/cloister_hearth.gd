@@ -1,20 +1,18 @@
 extends Prop
-## The sacristy's small fire, and the long irons that bake wafers in it, two at a time, with a picture
-## pressed into each: a lamp, a bell, a boat. They want about five seconds.
+## The sacristy's small fire, and the long irons that bake altar bread in it, two at a time. One wafer is
+## stamped with a cross and the other with IHS, for the name of Jesus. They take about five seconds.
 
 const FIRE := Vector3(0, 0.36, 0.27)
-const TABLE := Vector3(0.6, 1.58, 0.4) # The end of the hood's shelf
+const TABLE := Vector3(0.6, 1.58, 0.47) # The end of the hood's shelf
 const EARLY := 3.6
 const LATE := 7.0
 const MOST := 12
-const STAMPS: Array[String] = ["lamp", "bell", "boat"]
-const SAYS: Array[String] = ["Two wafers, stamped with a lamp.", "Two wafers, stamped with a bell.", "Two wafers, stamped with a boat."]
 
 var done := 0 # Good wafers in the dish
 
 var _irons: Node3D
 var _upper: Node3D
-var _flames: Array[MeshInstance3D] = []
+var _flames: Array[ShaderMaterial] = []
 var _glow: OmniLight3D
 var _fire: AudioStreamPlayer3D
 var _smoke: CPUParticles3D
@@ -28,15 +26,14 @@ var _near := false
 
 func _ready() -> void:
 	remember()
-	for i: int in 5:
-		_flames.append(part(Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.045, 0.05), Vector2(0.035, 0.13), Vector2(0, 0.28)]), Blocks.material(["#ff5a0c g0.6", "#ff7a18 g0.7"][i % 2]), 7), FIRE + Vector3(-0.16 + i * 0.08, -0.1, 0.02 * (i % 3 - 1))))
+	_flames = HotelFlames.lay(self, FIRE + Vector3(0, -0.12, -0.02), Vector2(0.62, 0.52))
 	_glow = lamp(FIRE + Vector3(0, 0.25, 0.45), Color("ff9a4a"), 0.6, 4.0)
 	_fire = loop("loop_fire", FIRE, -16.0, 7.0)
 	# The irons lie in a rest beside the fire, their plates over it when in use.
 	_irons = pivot(Vector3(0.36, 0.62, 0.72))
-	part(_plate(false), Vector3.ZERO, _irons)
-	_upper = pivot(Vector3(0, 0.014, -0.06), _irons)
-	part(_plate(true), Vector3(0, 0, 0.06), _upper)
+	part(LibThings.mesh("cloister_irons", "lower", "cathedral"), Vector3.ZERO, _irons)
+	_upper = pivot(Vector3(0, 0.0135, 0.125), _irons)
+	part(LibThings.mesh("cloister_irons", "upper", "cathedral"), Vector3(0, 0, -0.125), _upper)
 	var rest := BowlingAssembly.new()
 	rest.tube([Vector3(0.36, 0.08, 0.62), Vector3(0.36, 0.59, 0.62), Vector3(0.33, 0.62, 0.62)], 0.009, CathedralCloister.IRON)
 	rest.tube([Vector3(0.36, 0.59, 0.62), Vector3(0.39, 0.62, 0.62)], 0.009, CathedralCloister.IRON)
@@ -45,7 +42,7 @@ func _ready() -> void:
 	rest.lathe([Vector2(0, 0), Vector2(0.07, 0), Vector2(0.12, 0.018), Vector2(0.117, 0.021), Vector2(0.07, 0.006), Vector2(0, 0.006)], TABLE, "#b9bcc2 r0.25 m0.9", Vector3.ZERO, 26)
 	part(rest.build(), Vector3.ZERO)
 	for i: int in MOST:
-		var wafer := part(_wafer(i % 3), TABLE + Vector3(0.05 * cos(i * 2.4), 0.009 + i * 0.0042, 0.04 * sin(i * 2.4)))
+		var wafer := part(_wafer(i % 2), TABLE + Vector3(0.05 * cos(i * 2.4), 0.009 + i * 0.0042, 0.04 * sin(i * 2.4)))
 		wafer.rotation.y = i * 1.1
 		wafer.hide()
 		_dish.append(wafer)
@@ -53,41 +50,32 @@ func _ready() -> void:
 	_smoke.position = FIRE + Vector3(0, 0.15, 0.1)
 	add_child(_smoke)
 	_use = handle("", Vector3(0.36, 0.34, 0.7), Vector3(0.36, 0.7, 0.74), _work)
-	handle("Try a trimming", Vector3(0.28, 0.2, 0.24), TABLE + Vector3(0, 0.06, 0), _eat)
+	handle("Taste a broken wafer", Vector3(0.28, 0.2, 0.24), TABLE + Vector3(0, 0.06, 0), _eat)
 	handle("Warm your hands", Vector3(0.5, 0.45, 0.2), FIRE + Vector3(-0.12, 0.05, 0.25), func(_player: Player) -> void:
 		Captions.say(self, "The fire is warm."))
 	_ask()
 
 
-static func _plate(top: bool) -> Mesh:
-	var made := BowlingAssembly.new()
-	var y := 0.008 if top else 0.0
-	made.cylinder(0.085, 0.012, Vector3(0, y, 0), "#2b2c2e r0.5 m0.7")
-	if top:
-		made.cylinder(0.05, 0.004, Vector3(0, y + 0.008, 0), "#35373a r0.5 m0.7")
-	else:
-		for i: int in 2: # What it presses into the wafers
-			made.cylinder(0.034, 0.002, Vector3(-0.037 + i * 0.074, 0.0066, 0), "#17181a r0.6 m0.5")
-	made.tube([Vector3(0.01 if top else -0.01, y, 0.08), Vector3(0.012 if top else -0.012, y, 0.4), Vector3(0.02 if top else -0.02, y, 0.62)], 0.007, "#25272a r0.55 m0.7")
-	return made.build()
-
-
-## A thin round of bread with a picture raised on it.
+## A thin round of bread with a cross or the letters IHS raised on it.
 static func _wafer(kind: int) -> Mesh:
-	const PALE := "#e4d3a4 r0.9"
-	const DARK := "#b98d4e r0.9"
+	const PALE := "#e9dcb6 r0.9"
+	const DARK := "#cdae74 r0.9"
 	var made := BowlingAssembly.new()
-	made.cylinder(0.034, 0.004, Vector3.ZERO, PALE, Vector3.ZERO, 22)
-	made.lathe([Vector2(0.028, 0), Vector2(0.03, 0), Vector2(0.03, 0.001), Vector2(0.028, 0.001)], Vector3(0, 0.002, 0), DARK)
-	var line: PackedVector2Array
-	match STAMPS[kind]:
-		"lamp":
-			line = PackedVector2Array([Vector2(-0.009, -0.014), Vector2(0.009, -0.014), Vector2(0.011, 0.004), Vector2(0, 0.016), Vector2(-0.011, 0.004)])
-		"bell":
-			line = PackedVector2Array([Vector2(-0.015, -0.012), Vector2(0.015, -0.012), Vector2(0.009, -0.004), Vector2(0.007, 0.01), Vector2(0, 0.015), Vector2(-0.007, 0.01), Vector2(-0.009, -0.004)])
-		_:
-			line = PackedVector2Array([Vector2(-0.011, -0.012), Vector2(0.011, -0.012), Vector2(0.017, -0.003), Vector2(0.002, -0.003), Vector2(0.002, 0.016), Vector2(-0.01, -0.001), Vector2(-0.017, -0.003)])
-	made.prism(line, 0.0012, Vector3(0, 0.0025, 0), DARK, Vector3(-90, 0, 0))
+	made.cylinder(0.034, 0.003, Vector3.ZERO, PALE, Vector3.ZERO, 28)
+	made.lathe([Vector2(0.029, 0), Vector2(0.0305, 0), Vector2(0.0305, 0.0008), Vector2(0.029, 0.0008)], Vector3(0, 0.0015, 0), DARK, Vector3.ZERO, 28)
+	if kind == 0:
+		made.box(Vector3(0.004, 0.0009, 0.042), Vector3(0, 0.0018, 0), DARK)
+		made.box(Vector3(0.028, 0.0009, 0.004), Vector3(0, 0.0018, -0.006), DARK)
+	else:
+		for x: float in [-0.015, -0.0055, 0.0055]:
+			made.box(Vector3(0.0024, 0.0009, 0.02), Vector3(x, 0.0018, 0.002), DARK)
+		made.box(Vector3(0.011, 0.0009, 0.0024), Vector3(0, 0.0018, 0.002), DARK)
+		made.box(Vector3(0.0024, 0.0009, 0.012), Vector3(0, 0.0018, -0.013), DARK)
+		made.box(Vector3(0.009, 0.0009, 0.0022), Vector3(0, 0.0018, -0.015), DARK)
+		for row: int in 3: # S
+			made.box(Vector3(0.0075, 0.0009, 0.0022), Vector3(0.0155, 0.0018, 0.002 + (row - 1) * 0.0088), DARK)
+		made.box(Vector3(0.0022, 0.0009, 0.0088), Vector3(0.0128, 0.0018, -0.0024), DARK)
+		made.box(Vector3(0.0022, 0.0009, 0.0088), Vector3(0.0182, 0.0018, 0.0064), DARK)
 	return made.build()
 
 
@@ -100,8 +88,8 @@ func _work(_player: Player) -> void:
 		0:
 			_stage = 1
 			sound("greenhouse_pour", Vector3(0.36, 0.7, 0.7), -18.0, 1.5)
-			create_tween().tween_property(_upper, ^"rotation:x", -1.1, 0.25)
-			Captions.say(self, "The batter is flour and water.")
+			create_tween().tween_property(_upper, ^"rotation:x", 0.75, 0.25)
+			Captions.say(self, "The batter is only flour and water.")
 		1:
 			_stage = 2
 			_baked = 0.0
@@ -126,10 +114,9 @@ func _open() -> void:
 	else:
 		if done >= MOST:
 			done = 0 # The dish has been emptied into the box.
-		var kind := done / 2 % 3
 		done = mini(done + 2, MOST)
 		sound("crunch", TABLE, -22.0, 1.5)
-		Captions.say(self, SAYS[kind] if done < MOST else "The dish is full. Twelve wafers are made for each service.")
+		Captions.say(self, "Two wafers. One is stamped with a cross, and one with IHS, for the name of Jesus." if done < MOST else "The dish is full.", 4.5)
 		_fill()
 
 
@@ -138,7 +125,7 @@ func _eat(_player: Player) -> void:
 		Captions.say(self, "The dish is empty. Bake some wafers first.")
 		return
 	sound("crunch", TABLE, -16.0, 1.3)
-	Captions.say(self, "It is thin and plain.")
+	Captions.say(self, "It is thin and plain. It has not been blessed.")
 
 
 func _fill() -> void:
@@ -165,9 +152,6 @@ func _process(delta: float) -> void:
 	if not near:
 		return
 	_time += delta
-	for i: int in _flames.size():
-		var beat := 0.75 + 0.25 * sin(_time * (6.0 + i) + i * 2.0) + 0.12 * sin(_time * 13.0 + i)
-		_flames[i].scale = Vector3(0.9 + 0.15 * beat, beat, 0.9)
 	_glow.light_energy = 0.85 + 0.1 * sin(_time * 7.0) + 0.07 * sin(_time * 11.3)
 
 

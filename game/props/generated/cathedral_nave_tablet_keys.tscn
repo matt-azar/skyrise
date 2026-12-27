@@ -1,0 +1,46 @@
+[gd_scene format=3]
+; built from 4bf3c48f31e923100edf9beda483a880 as a7683a3b00e9b4de2d72340edfb32826
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral_nave_stone/cathedral_nave_stone.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/cathedral/nave_tablet.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.5, 1.34, 0.06)
+
+[node name="CathedralNaveTabletKeys" type="StaticBody3D" unique_id=755889022]
+script = ExtResource("ext_2")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.050000012, 0.03)
+shape = SubResource("box_1")
+
+[node name="CathedralNaveStone1" parent="." unique_id=273267278 instance=ExtResource("ext_1")]
+
+[node name="tablet_wide" parent="CathedralNaveStone1" index="1" unique_id=710271652]
+visible = false
+
+[node name="tablet_tall" parent="CathedralNaveStone1" index="2" unique_id=710155400]
+visible = false
+
+[node name="tablet_small" parent="CathedralNaveStone1" index="3" unique_id=1959525172]
+visible = false
+
+[node name="station" parent="CathedralNaveStone1" index="4" unique_id=206856770]
+visible = false
+
+[node name="honor" parent="CathedralNaveStone1" index="5" unique_id=1625692550]
+visible = false
+
+[node name="pedestal_wide" parent="CathedralNaveStone1" index="6" unique_id=1787386586]
+visible = false
+
+[node name="pedestal_slim" parent="CathedralNaveStone1" index="7" unique_id=1787246278]
+visible = false
+
+[node name="font" parent="CathedralNaveStone1" index="8" unique_id=960245207]
+visible = false
+
+[node name="cover" parent="CathedralNaveStone1" index="9" unique_id=1619771327]
+visible = false
+
+[editable path="CathedralNaveStone1"]

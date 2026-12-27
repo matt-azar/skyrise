@@ -1,0 +1,17 @@
+[gd_scene format=3]
+; built from eb029d9a04b2840c0a9c1a6458528fb9 as ae7be06b8c7032995d417d9a6f642f46
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/choir_credence.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/cathedral/choir_credence.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.9, 0.86, 0.42)
+
+[node name="CathedralChoirCredence" type="StaticBody3D" unique_id=848162890]
+script = ExtResource("ext_2")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0.21)
+shape = SubResource("box_1")
+
+[node name="ChoirCredence1" parent="." unique_id=1684193345 instance=ExtResource("ext_1")]

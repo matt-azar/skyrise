@@ -4,14 +4,14 @@ extends Prop
 ## waters it, and then stands up again.
 
 const ALL := 6
-const TITLES := {"rosemary": "Rosemary", "lavender": "Lavender", "sage": "Sage", "chamomile": "Chamomile", "fennel": "Fennel", "marigold": "Marigold"}
+const TITLES := {"rosemary": "Rosemary", "lavender": "Lavender", "lily": "Madonna lily", "marigold": "Marigold", "bedstraw": "Our Lady’s bedstraw", "mantle": "Our Lady’s mantle"}
 const SMELL := {
-	"rosemary": ["Rosemary, for remembrance.", "It smells of pine."],
-	"lavender": ["Lavender. It is dried and laid with the linen.", "It smells sweet and sharp."],
-	"sage": ["Sage, for coughs.", "The leaves are soft."],
-	"chamomile": ["Chamomile, for tea.", "It smells of apples and hay."],
-	"fennel": ["Fennel. The seeds were chewed during long sermons.", "It smells of licorice."],
-	"marigold": ["Marigolds, for dyeing wool.", "They smell of pepper."],
+	"rosemary": ["In an old story, Mary dried her blue cloak on a rosemary bush, and its flowers turned blue.", "It smells of pine."],
+	"lavender": ["Lavender. It is dried and laid between the vestments to keep moths away.", "It smells sweet and sharp."],
+	"lily": ["In paintings, the angel Gabriel often carries a white lily when he comes to Mary.", "It has a strong, sweet smell."],
+	"marigold": ["The name means Mary’s gold. People laid the flowers at her statues.", "They smell of pepper."],
+	"bedstraw": ["In an old legend, this was the straw in the manger at Bethlehem.", "It smells of honey and hay."],
+	"mantle": ["The pleated leaves were thought to look like Mary’s cloak.", "Drops of water stand on the leaves."],
 }
 
 @export var herb := "rosemary"
@@ -37,10 +37,10 @@ func _ready() -> void:
 	var sign_ := pivot(Vector3(side * 0.67, 0.13, 0.0))
 	sign_.rotation = Vector3(0, side * PI / 2.0, 0)
 	var slate := BowlingAssembly.new()
-	slate.box(Vector3(0.27, 0.1, 0.012), Vector3(0, 0.1, 0.03), "#3d4249 r0.8", Vector3(-24, 0, 0))
+	slate.box(Vector3(0.31, 0.1, 0.012), Vector3(0, 0.1, 0.03), "#3d4249 r0.8", Vector3(-24, 0, 0))
 	slate.box(Vector3(0.018, 0.2, 0.012), Vector3(0, 0.02, 0.01), "#6b5238 r0.9")
 	part(slate.build(), Vector3.ZERO, sign_)
-	var name_ := words(TITLES[herb], 0.045, Vector3(0, 0.103, 0.0385), Color("d9dcd6"), "hand", sign_)
+	var name_ := words(TITLES[herb], 0.045 if String(TITLES[herb]).length() < 13 else 0.034, Vector3(0, 0.103, 0.0385), Color("d9dcd6"), "hand", sign_)
 	name_.rotation.x = deg_to_rad(-24)
 	name_.shaded = true
 	name_.visibility_range_end = 9.0
@@ -55,8 +55,9 @@ func _process(_delta: float) -> void:
 
 func _ask() -> void:
 	var can := Hands.carried(self)
-	var name_ := String(TITLES[herb]).to_lower()
-	_touch.prompt = "Water the " + name_ if can != null and can.id == CathedralCloisterCan.ID and not watered else "Smell the " + name_
+	var title := String(TITLES[herb])
+	var name_ := title if title.begins_with("Our") or title.begins_with("Mad") else title.to_lower()
+	_touch.prompt = ("Water " if title.begins_with("Our") else "Water the ") + name_ if can != null and can.id == CathedralCloisterCan.ID and not watered else ("Smell " if title.begins_with("Our") else "Smell the ") + name_
 
 
 func _used(player: Player) -> void:

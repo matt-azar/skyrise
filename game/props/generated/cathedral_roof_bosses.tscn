@@ -1,16 +1,12 @@
 [gd_scene format=4]
-; built from f91156414ac325fb36ef324b7ba678ae as 0a01c8f1ac3985048cbdf63138d6f770
+; built from f9982fb6b28fb8379133902d904a9981 as 57cd164daab1ccf60e62a9302a11411e
 
-[ext_resource type="PackedScene" path="res://art/models/cathedral/roof_boss_bird.glb" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/cathedral_roof_deal_old.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/cathedral/roof_boss_blank.glb" id="ext_2"]
-[ext_resource type="PackedScene" path="res://art/models/cathedral/roof_boss_boat.glb" id="ext_3"]
-[ext_resource type="PackedScene" path="res://art/models/cathedral/roof_boss_leaf.glb" id="ext_4"]
-[ext_resource type="PackedScene" path="res://art/models/cathedral/roof_boss_wave.glb" id="ext_5"]
-
-[sub_resource type="StandardMaterial3D" id="paint_620874ac90"]
-resource_name = "#7a5d3c r0.85"
-albedo_color = Color(0.47843137, 0.3647059, 0.23529412, 1)
-roughness = 0.85
+[ext_resource type="PackedScene" path="res://art/models/cathedral/roof_boss_cross.glb" id="ext_3"]
+[ext_resource type="PackedScene" path="res://art/models/cathedral/roof_boss_dove.glb" id="ext_4"]
+[ext_resource type="PackedScene" path="res://art/models/cathedral/roof_boss_lamb.glb" id="ext_5"]
+[ext_resource type="PackedScene" path="res://art/models/cathedral/roof_boss_lily.glb" id="ext_6"]
 
 [sub_resource type="StandardMaterial3D" id="paint_da1d06343f"]
 resource_name = "#dccfae r0.9"
@@ -30,8 +26,8 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 108,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYA"),
-"material": SubResource("paint_620874ac90"),
-"name": "#7a5d3c r0.85",
+"material": ExtResource("ext_1"),
+"name": "cathedral_roof_deal_old",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 72,
@@ -86,16 +82,16 @@ shape = SubResource("box_2")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 shape = SubResource("box_3")
 
-[node name="RoofBossLeaf4" parent="." unique_id=84393915 instance=ExtResource("ext_4")]
+[node name="RoofBossCross4" parent="." unique_id=301233389 instance=ExtResource("ext_3")]
 transform = Transform3D(0.9945219, -0.104528464, 0, 0.07767978, 0.7390738, -0.6691306, 0.0699432, 0.66546506, 0.7431448, -1.56, 0.37, 0)
 
-[node name="RoofBossWave5" parent="." unique_id=97318135 instance=ExtResource("ext_5")]
+[node name="RoofBossLamb5" parent="." unique_id=84263104 instance=ExtResource("ext_5")]
 transform = Transform3D(0.9975641, 0.06975647, 0, -0.051839158, 0.74133456, -0.6691306, -0.046676192, 0.6675007, 0.7431448, -0.78, 0.37, 0)
 
-[node name="RoofBossBoat6" parent="." unique_id=72894539 instance=ExtResource("ext_3")]
+[node name="RoofBossDove6" parent="." unique_id=75288755 instance=ExtResource("ext_4")]
 transform = Transform3D(0.99939084, -0.034899496, 0, 0.02593538, 0.7426921, -0.6691306, 0.023352321, 0.668723, 0.7431448, 0, 0.37, 0)
 
-[node name="RoofBossBird7" parent="." unique_id=72696903 instance=ExtResource("ext_1")]
+[node name="RoofBossLily7" parent="." unique_id=84550272 instance=ExtResource("ext_6")]
 transform = Transform3D(0.99026805, 0.1391731, 0, -0.10342577, 0.73591256, -0.6691306, -0.093124986, 0.6626187, 0.7431448, 0.78, 0.37, 0)
 
 [node name="RoofBossBlank8" parent="." unique_id=254473647 instance=ExtResource("ext_2")]

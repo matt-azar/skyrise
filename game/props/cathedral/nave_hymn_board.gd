@@ -3,7 +3,7 @@ extends Prop
 ## A board with the numbers of three hymns. A row can be changed for another number, and the
 ## hymnals in the pews then open there.
 
-@export var rows: Array = [222, 27, 277]
+@export var rows: Array = [61, 67, 27]
 
 var _numbers: Array = []
 var _tiles: Array[Node3D] = []

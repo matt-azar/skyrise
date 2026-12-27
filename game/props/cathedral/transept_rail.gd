@@ -5,7 +5,7 @@ extends Prop
 
 const GROUP := &"cathedral_transept_rail"
 const ID := "cathedral_transept_rubbing"
-const ORDER: Array[String] = ["maren", "shipmaster", "baker", "mason", "ringer", "lost"]
+const ORDER: Array[String] = ["trumpington", "nelond", "cobham", "wensley", "wyvill", "corp"]
 const SHEET := Vector2(0.42, 0.945)
 const HOOK := 2.02
 const APART := 0.48
@@ -21,12 +21,22 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
+	var wax := PackedByteArray()
+	wax.resize(CathedralTranseptBrass.PIXELS.x * CathedralTranseptBrass.PIXELS.y)
+	wax.fill(170)
+	_keep("cobham", wax, 0) # One that somebody left, to show what the rail is for.
+	_show("cobham")
 	remember()
 
 
 func hang(which: String, wax: PackedByteArray, color: int) -> void:
-	hung[which] = {"wax": Marshalls.raw_to_base64(wax.compress(FileAccess.COMPRESSION_DEFLATE)), "color": color}
+	_keep(which, wax, color)
 	_show(which)
+	sound("cathedral_transept_paper", _place(which), -10.0)
+
+
+func _keep(which: String, wax: PackedByteArray, color: int) -> void:
+	hung[which] = {"wax": Marshalls.raw_to_base64(wax.compress(FileAccess.COMPRESSION_DEFLATE)), "color": color}
 
 
 func _place(which: String) -> Vector3:
@@ -57,13 +67,12 @@ func _show(which: String) -> void:
 	for side: float in [-1.0, 1.0]: # Clothes pegs
 		box(Vector3(0.014, 0.06, 0.02), Vector3(side * 0.14, SHEET.y / 2.0 + 0.005, 0), "#8a6a45 r0.7", holder)
 	handle("Take down the rubbing", Vector3(SHEET.x, SHEET.y, 0.05), Vector3.ZERO, func(player: Player) -> void: _take(player, which), holder)
-	sound("cathedral_transept_paper", _place(which), -10.0)
 
 
 func _take(player: Player, which: String) -> void:
 	_sheets[which].queue_free()
 	_sheets.erase(which)
-	var held := Held.new(StringName(ID + ":" + which), "Rubbing: " + CathedralTranseptBrass.NAMES[which].to_lower(), Vector3(0.21, 0.03, 0.48))
+	var held := Held.new(StringName(ID + ":" + which), "Rubbing: " + CathedralTranseptBrass.NAMES[which], Vector3(0.21, 0.03, 0.48))
 	var paper := _sheet_of(which, 0.5)
 	paper.rotation.x = -PI / 2.0
 	paper.position.y = 0.015
@@ -75,6 +84,7 @@ func _take(player: Player, which: String) -> void:
 		if CathedralTransept.is_near(self, 4.0):
 			Hands.of(by).discard()
 			_show(which)
+			sound("cathedral_transept_paper", _place(which), -10.0)
 		else:
 			Captions.say(self, "Hang it on the rail on the west wall.", 3.0)
 	Hands.of(player).take(held)
@@ -87,6 +97,11 @@ func capture() -> Dictionary:
 
 func restore(state: Dictionary) -> void:
 	hung = state.get("hung", {})
+	for which: String in _sheets.keys():
+		_sheets[which].queue_free()
+	_sheets.clear()
 	for which: String in hung.keys():
 		if which in ORDER:
 			_show(which)
+		else: # A save from before these brasses.
+			hung.erase(which)

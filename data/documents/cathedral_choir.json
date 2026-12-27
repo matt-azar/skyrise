@@ -16,29 +16,29 @@
           "line": true
         },
         {
-          "text": "1.  The blue frontal, hung from the front edge.",
-          "points": 34
+          "text": "1.  The white and gold frontal, hung from the front edge.",
+          "points": 32
         },
         {
           "text": "2.  The fair linen over it.",
-          "points": 34
+          "points": 32
         },
         {
-          "text": "3.  The two candles.",
-          "points": 34
+          "text": "3.  The six candles, three on each side of the cross.",
+          "points": 32
         },
         {
-          "text": "4.  The flowers.",
-          "points": 34
+          "text": "4.  The flowers, one jar at each end.",
+          "points": 32
         },
         {
-          "gap": 14
+          "gap": 12
         },
         {
-          "small": "The cloths and candles are in the vestry chest. The flowers are on the stool. Carry one thing at a time. Wash your hands first at the basin to the right of the altar."
+          "small": "White and gold are for Christmas and Easter. The cloths and candles are in the vestry chest. The flowers are on the stool. Carry one thing at a time. Wash your hands first at the side table to the right of the altar."
         },
         {
-          "gap": 14
+          "gap": 12
         },
         {
           "hand": "Tolliver",
@@ -58,26 +58,22 @@
     "pages": [
       [
         {
-          "title": "Notes for conducting evensong",
+          "title": "To whoever conducts evensong",
           "points": 46
         },
         {
           "line": true
         },
         {
-          "text": "Raise a voice and it comes in on the next note.",
-          "points": 34
+          "text": "The choir is on holiday until January 6. I recorded each part separately before they left. The recordings play from the four loudspeakers on the stalls.",
+          "points": 32
         },
         {
-          "text": "Each beat moves the choir on one step. The choir follows your speed.",
-          "points": 34
+          "text": "The lights on a loudspeaker show how strongly its part will sing.",
+          "points": 32
         },
         {
-          "text": "Hold the beat to hold a chord. Beat once more to end the last one.",
-          "points": 34
-        },
-        {
-          "gap": 12
+          "gap": 10
         },
         {
           "hand": "F. Hale",
@@ -87,30 +83,30 @@
       ],
       [
         {
-          "title": "Places",
+          "title": "How to conduct",
           "points": 46
         },
         {
           "line": true
         },
         {
-          "text": "To your left: trebles on the bench, tenors behind.",
-          "points": 34
+          "text": "Raise a part and it comes in on the next note.",
+          "points": 32
         },
         {
-          "text": "To your right: altos on the bench, basses behind.",
-          "points": 34
+          "text": "Each beat moves the music on one step. The recordings follow your speed.",
+          "points": 32
         },
         {
-          "gap": 14
+          "text": "Hold the beat to hold a chord. Beat once more to end the last one.",
+          "points": 32
         },
         {
-          "text": "The basses tend to come in early.",
-          "points": 34
+          "gap": 10
         },
         {
-          "text": "Peppermints: one each, after the service.",
-          "points": 34
+          "text": "From left to right the parts are tenors, trebles, altos and basses.",
+          "points": 32
         }
       ]
     ]
@@ -143,7 +139,7 @@
           "gap": 8
         },
         {
-          "small": "There are sixteen. Please lower the seats gently."
+          "small": "There are sixteen carvings. Most are from the Bible. Please lower the seats gently."
         }
       ]
     ]
@@ -159,37 +155,48 @@
     "pages": [
       [
         {
-          "title": "Psalm 107",
+          "title": "Psalm 100",
           "points": 50,
           "center": true
         },
         {
-          "text": "They that go down to the sea in ships, that do business in great waters; These see the works of the LORD, and his wonders in the deep.",
-          "points": 33
+          "text": "Make a joyful noise unto the LORD, all ye lands. Serve the LORD with gladness: come before his presence with singing.",
+          "points": 32
         },
         {
-          "text": "For he commandeth, and raiseth the stormy wind, which lifteth up the waves thereof. They mount up to the heaven, they go down again to the depths: their soul is melted because of trouble.",
-          "points": 33
+          "text": "Know ye that the LORD he is God: it is he that hath made us, and not we ourselves; we are his people, and the sheep of his pasture.",
+          "points": 32
         },
         {
-          "text": "They reel to and fro, and stagger like a drunken man, and are at their wit’s end.",
-          "points": 33
+          "text": "Enter into his gates with thanksgiving, and into his courts with praise: be thankful unto him, and bless his name.",
+          "points": 32
+        },
+        {
+          "text": "For the LORD is good; his mercy is everlasting; and his truth endureth to all generations.",
+          "points": 32
         }
       ],
       [
         {
-          "text": "Then they cry unto the LORD in their trouble, and he bringeth them out of their distresses.",
-          "points": 33
+          "title": "Psalm 121",
+          "points": 50,
+          "center": true
         },
         {
-          "text": "He maketh the storm a calm, so that the waves thereof are still. Then are they glad because they be quiet; so he bringeth them unto their desired haven.",
-          "points": 33
+          "text": "I will lift up mine eyes unto the hills, from whence cometh my help. My help cometh from the LORD, which made heaven and earth.",
+          "points": 31
         },
         {
-          "gap": 20
+          "text": "He will not suffer thy foot to be moved: he that keepeth thee will not slumber. Behold, he that keepeth Israel shall neither slumber nor sleep.",
+          "points": 31
         },
         {
-          "small": "Verses 23 to 30. Read on December 13."
+          "text": "The LORD is thy keeper: the LORD is thy shade upon thy right hand. The sun shall not smite thee by day, nor the moon by night.",
+          "points": 31
+        },
+        {
+          "text": "The LORD shall preserve thee from all evil: he shall preserve thy soul. The LORD shall preserve thy going out and thy coming in from this time forth, and even for evermore.",
+          "points": 31
         }
       ],
       [
@@ -246,15 +253,15 @@
       ],
       [
         {
-          "title": "For those at sea",
+          "title": "Adeste Fideles",
           "points": 46
         },
         {
-          "text": "Eternal Father, strong to save,\nWhose arm hath bound the restless wave,\nWho bidd’st the mighty ocean deep\nIts own appointed limits keep;\nOh, hear us when we cry to Thee,\nFor those in peril on the sea!",
-          "points": 32
+          "text": "O come, all ye faithful,\nJoyful and triumphant,\nO come ye, O come ye to Bethlehem;\nCome and behold him,\nBorn the King of angels;\nO come, let us adore him,\nChrist the Lord.",
+          "points": 30
         },
         {
-          "small": "William Whiting"
+          "small": "John Francis Wade, translated by Frederick Oakeley"
         },
         {
           "gap": 14
@@ -290,24 +297,103 @@
           "line": true
         },
         {
-          "text": "Weekdays: Tallis.",
+          "text": "Weekdays: Tallis’s Canon.",
           "points": 33
         },
         {
-          "text": "Sundays: Gibbons.",
+          "text": "Sundays in Advent: Conditor alme siderum.",
           "points": 33
         },
         {
-          "text": "December 13, Saint Maren's Day: the hymn for those at sea. The bell is rung twelve times after the last verse.",
+          "text": "Christmas Eve and Christmas Day: Adeste Fideles.",
           "points": 33
         },
         {
-          "gap": 10
+          "text": "December 31: Song 13, by Gibbons.",
+          "points": 33
+        },
+        {
+          "gap": 8
+        },
+        {
+          "small": "The choir is on holiday from December 27 to January 6. Evensong is sung from recordings."
+        },
+        {
+          "gap": 8
         },
         {
           "hand": "F. Hale",
           "points": 46,
           "color": "7a2a22"
+        }
+      ]
+    ]
+  },
+  "evensong": {
+    "name": "order for evensong",
+    "style": "letter",
+    "size": [
+      0.15,
+      0.21
+    ],
+    "pages": [
+      [
+        {
+          "title": "Magnificat",
+          "points": 52,
+          "center": true
+        },
+        {
+          "small": "Saint Luke 1"
+        },
+        {
+          "text": "My soul doth magnify the Lord: and my spirit hath rejoiced in God my Saviour. For he hath regarded: the lowliness of his handmaiden. For behold, from henceforth: all generations shall call me blessed.",
+          "points": 31
+        },
+        {
+          "text": "For he that is mighty hath magnified me: and holy is his Name. And his mercy is on them that fear him: throughout all generations.",
+          "points": 31
+        },
+        {
+          "text": "He hath showed strength with his arm: he hath scattered the proud in the imagination of their hearts.",
+          "points": 31
+        }
+      ],
+      [
+        {
+          "text": "He hath put down the mighty from their seat: and hath exalted the humble and meek. He hath filled the hungry with good things: and the rich he hath sent empty away.",
+          "points": 31
+        },
+        {
+          "text": "He remembering his mercy hath holpen his servant Israel: as he promised to our forefathers, Abraham and his seed, for ever.",
+          "points": 31
+        },
+        {
+          "gap": 14
+        },
+        {
+          "title": "Nunc dimittis",
+          "points": 52,
+          "center": true
+        },
+        {
+          "small": "Saint Luke 2:29"
+        },
+        {
+          "text": "Lord, now lettest thou thy servant depart in peace: according to thy word. For mine eyes have seen: thy salvation,",
+          "points": 31
+        }
+      ],
+      [
+        {
+          "text": "Which thou hast prepared: before the face of all people; To be a light to lighten the Gentiles: and to be the glory of thy people Israel.",
+          "points": 31
+        },
+        {
+          "gap": 16
+        },
+        {
+          "small": "From the Book of Common Prayer, 1662."
         }
       ]
     ]

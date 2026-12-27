@@ -1,7 +1,7 @@
 class_name CathedralTransept
 ## What the transept's scripts share: models, painted pictures, and who is near.
 
-const MODELS := "res://art/models/cathedral/"
+const APOSTLES := "res://art/models/cathedral_transept_apostles/cathedral_transept_apostles.glb"
 const PICTURES := "res://art/pictures/cathedral_transept/"
 const GILT := "cathedral_transept_gilt"
 const BRASS := "cathedral_transept_brass"
@@ -20,10 +20,10 @@ static func data() -> Dictionary:
 	return _data
 
 
-## One part of a model from tools/cathedral/transept_models.py.
+## One part of a model.
 static func model(file: String, part: String) -> Mesh:
 	if not _meshes.has(file + "/" + part):
-		var scene := (load(MODELS + "transept_%s.glb" % file) as PackedScene).instantiate()
+		var scene := (load(file) as PackedScene).instantiate()
 		for node: Node in scene.find_children("*", "MeshInstance3D", true, false):
 			_meshes[file + "/" + String(node.name)] = (node as MeshInstance3D).mesh
 		scene.free()

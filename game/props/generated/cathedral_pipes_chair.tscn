@@ -1,7 +1,9 @@
 [gd_scene format=3]
-; built from 6a9b158f356afe5a00ebda8cb2bd6e59 as d0e7fd7ef9f485eee369747ad547df37
+; built from e27252fbf47d32501bba20e374c84da6 as fbafe0c1fad57848134e842cb0ec60cf
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral_pipes/chair.glb" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/cathedral_pipes_david/cathedral_pipes_david.gltf" id="ext_2"]
+[ext_resource type="PackedScene" path="res://art/models/cathedral_pipes_solomon/cathedral_pipes_solomon.gltf" id="ext_3"]
 
 [sub_resource type="BoxShape3D" id="box_1"]
 size = Vector3(3.1, 1.9, 0.4)
@@ -13,3 +15,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0.2)
 shape = SubResource("box_1")
 
 [node name="Chair1" parent="." unique_id=894650042 instance=ExtResource("ext_1")]
+
+[node name="CathedralPipesDavid2" parent="." unique_id=939224901 instance=ExtResource("ext_2")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -1.33, 1.93, 0.18)
+
+[node name="CathedralPipesSolomon3" parent="." unique_id=457055813 instance=ExtResource("ext_3")]
+transform = Transform3D(-0.9, 0, -7.86805e-08, 0, 0.9, 0, 7.86805e-08, 0, -0.9, 1.33, 1.93, 0.18)

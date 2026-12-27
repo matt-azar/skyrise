@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 3af3c1e1ee2febf02a3cae535262fac8 as 71eabd4b73c5655b78dd43e2654f257a
+
+[ext_resource type="Script" path="res://game/props/cathedral/transept_picture.gd" id="ext_1"]
+
+[node name="CathedralTranseptPicture" type="StaticBody3D" unique_id=1447760137]
+script = ExtResource("ext_1")

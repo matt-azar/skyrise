@@ -1,0 +1,25 @@
+[gd_scene format=3]
+; built from 658650b8fb57c03d2d54300e150ab2e5 as c04ce873b503845bde7f1d0b63c699fc
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral_crypt/frame_lazarus.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/cathedral/crypt_picture.gd" id="ext_2"]
+
+[sub_resource type="StandardMaterial3D" id="paint_228b2d95a9"]
+resource_name = "#1f1712 r0.9"
+albedo_color = Color(0.12156863, 0.09019608, 0.07058824, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(20, 48)
+material = SubResource("paint_228b2d95a9")
+add_uv2 = true
+size = Vector3(1.62, 1.3, 0.012)
+
+[node name="CathedralCryptPictureLazarus" type="StaticBody3D" unique_id=613713772]
+script = ExtResource("ext_2")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.008)
+mesh = SubResource("box_1")
+
+[node name="FrameLazarus1" parent="." unique_id=2028477856 instance=ExtResource("ext_1")]

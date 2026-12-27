@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 0fec27625625f6687e4e9ca04ac490d2 as 1a6b39bc2b21cedc942241f8385ce602
+; built from 03c41cb047fa3cf0c366f53854d35d41 as 1a6b39bc2b21cedc942241f8385ce602
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral/cloister_well.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/cathedral/cloister_well.gd" id="ext_2"]

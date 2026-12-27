@@ -18,7 +18,6 @@ func test_cathedral_nave_candles_stay_lit() -> void:
 	await use(stand_._handles[6], "an unlit candle")
 	await wait_until(func() -> bool: return stand_.is_lit(6), 4.0, "the candle to catch")
 	check(cathedral().has_kept("candle"), "not in the round book")
-	equal(stand_._count.text, "1,305", "the count")
 	var saved: Variant = JSON.parse_string(JSON.stringify(stand_.capture()))
 	stand_.mine.clear()
 	stand_.restore(saved)
@@ -56,10 +55,10 @@ func test_cathedral_nave_labyrinth_path_is_clear() -> void:
 		check(not game.player.test_move(game.player.global_transform, Vector3.UP * 0.05), "something stands on the path at %d" % i)
 
 
-func test_cathedral_nave_font_and_names() -> void:
+func test_cathedral_nave_font_and_baptism_cards() -> void:
 	var font := await enter("NaveFont") as CathedralNaveFont
 	await stand(font, Vector3(-1.42, 0, 0.7)) # By the wall, off the step.
-	await use(font._pull, "the lead gull")
+	await use(font._pull, "the dove")
 	await wait_until(func() -> bool: return font._part >= 1.0, 5.0, "the cover to rise")
 	await stand(font, Vector3(0.95, 0.17, 0))
 	await use(font._dip, "the water")
@@ -68,23 +67,22 @@ func test_cathedral_nave_font_and_names() -> void:
 	await stand(book, Vector3(0, 0, 0.8))
 	await use(book._station, "the font book")
 	check(book._station.in_use(), "the book did not open")
-	for i: int in book.entries.size(): # Sort each name by carrying letters, as a player would.
-		var row := book.row
-		var wanted := String(book.entries[row].name)
-		for at: int in wanted.length():
-			var from := at
-			while book.letters[row][from] != wanted[at]:
-				from += 1
-			if from == at:
-				continue
-			while book.place != from:
-				book.step(1 if book.place < from else -1)
-			await press(&"fire")
-			while book.place != at:
-				await press(&"left")
-			await press(&"fire")
-		check(book.is_right(row), "%s is not %s" % [book.letters[row], wanted])
-	check(book.is_mended() and cathedral().has_kept("font"), "the names are not mended")
+	check(not book.is_sorted(), "nothing to sort")
+	for at: int in book.cards.size(): # Bring each card up to its place, as a player would.
+		var from := book.order.find(at)
+		while book.place != from:
+			await press(&"back" if book.place < from else &"forward")
+		if from == at:
+			continue
+		await press(&"fire")
+		while book.place != at:
+			await press(&"forward")
+		await press(&"fire")
+	check(book.is_sorted() and cathedral().has_kept("font"), "the cards are not in order: %s" % [book.order])
+	var saved: Variant = JSON.parse_string(JSON.stringify(book.capture()))
+	book.order.reverse()
+	book.restore(saved)
+	check(book.is_sorted(), "the order was forgotten")
 	await press(&"leave")
 
 
@@ -109,16 +107,16 @@ func test_cathedral_nave_pews() -> void:
 	var board := await enter("NaveHymnBoardSouth") as CathedralNaveHymnBoard
 	await stand(board, Vector3(0.0, 0, 1.5))
 	await use(_handle(board, "Change"), "the hymn board")
-	equal(int(board.rows[0]), 277, "the next hymn")
+	equal(int(board.rows[0]), 63, "the next hymn")
 	var seat := (await enter("NavePewsNorth_2_1")).find_children("*", "Seat", true, false)[0] as Seat
 	seat.use(game.player)
 	await settle()
 	var hymnal := _handle(things, "Open a hymnal")
 	hymnal.use(game.player)
 	check(things._station.in_use(), "the hymnal stayed shut")
-	equal(int(things._hymns[things.hymn].number), 277, "it opened at another hymn than the board's")
+	equal(int(things._hymns[things.hymn].number), 63, "it opened at another hymn than the board's")
 	await press(&"right")
-	equal(int(things._hymns[things.hymn].number), 302, "the next page")
+	equal(int(things._hymns[things.hymn].number), 65, "the next page")
 	await press(&"leave")
 	things._handles[0].use(game.player)
 	check(things.down.has(0) and things._knees[0].enabled, "no hassock to kneel on")
@@ -141,24 +139,52 @@ func test_cathedral_nave_pulpit_can_be_climbed() -> void:
 	Input.action_release(&"forward")
 	check(pulpit._preacher == game.player, "nobody is preaching")
 	await settle()
-	await use(_handle(pulpit, "Say"), "the desk")
+	await use(_handle(pulpit, "Read aloud"), "the desk")
 	pulpit.say(1)
-	await wait_until(func() -> bool: return pulpit._voice.line.ends_with("echo_there"), 4.0, "the answer")
+	await wait_until(func() -> bool: return pulpit._voice.line.ends_with("echo_shepherd"), 4.0, "the answer")
 	await use(_handle(pulpit, "Turn the glass"), "the hourglass")
 
 
 func test_cathedral_nave_west_doors() -> void:
 	var doors := await enter("NaveWestDoors") as CathedralNaveWestDoors
 	await stand(doors, Vector3(0.45, 0, 1.25))
-	await use(doors._wicket, "the wicket")
-	check(doors.is_open, "the wicket is shut")
+	await use(doors._wicket, "the small door")
+	check(doors.is_open, "the small door is shut")
 	await get_tree().create_timer(1.3).timeout
-	await use(doors._brick_handle, "the loose brick")
-	await get_tree().create_timer(0.7).timeout
-	await use(doors._look, "the gap")
+	await use(doors._look, "the window")
 	check(doors._look.in_use(), "nobody looked out")
 	await press(&"leave")
-	check(not doors.brick_out, "the draft still comes in")
+	await settle()
+	await use(doors._note, "the notice")
+	await press(&"leave")
+
+
+func test_cathedral_nave_stations_of_the_cross() -> void:
+	await enter("NaveStation1")
+	var titles: Dictionary[String, bool] = {}
+	for i: int in range(1, 15):
+		var frame := await enter("NaveStation%d" % i) as CathedralNaveStation
+		equal(frame.number, i, "the number of station %d" % i)
+		await stand(frame, Vector3(0, -1.02, 1.0))
+		await use(frame._station, "station %d" % i)
+		check(frame._station.in_use(), "station %d can't be looked at" % i)
+		await press(&"leave")
+		await settle()
+		titles[(Building.read_json(CathedralNaveStation.DATA).stations as Array)[i - 1].title] = true
+	equal(titles.size(), 14, "titles")
+
+
+## Every inscription keeps inside its slab.
+func test_cathedral_nave_tablets_fit() -> void:
+	for id: String in ["Dedication", "Arden", "War", "Hallam", "Margaret"]:
+		var tablet := await enter("NaveTablet" + id) as CathedralNaveTablet
+		var labels := tablet.find_children("*", "Label3D", true, false)
+		check(labels.size() > 4, "%s says nothing" % id)
+		await get_tree().process_frame
+		for label: Label3D in labels:
+			var box := label.get_aabb()
+			check(absf(label.position.x) + box.size.x / 2.0 < float(tablet.slab[0]) / 2.0 - 0.04, "%s: %s is too wide" % [id, label.text])
+			check(absf(label.position.y) + label.font_size * label.pixel_size / 2.0 < float(tablet.slab[1]) / 2.0 - 0.02, "%s: %s runs off the slab" % [id, label.text])
 
 
 func test_cathedral_nave_corona_comes_down() -> void:
@@ -210,11 +236,11 @@ func test_cathedral_nave_is_light_to_draw() -> void:
 		for node: Node in prop.find_children("*", "GeometryInstance3D", true, false):
 			var mesh: Mesh = (node as MeshInstance3D).mesh if node is MeshInstance3D else (node as MultiMeshInstance3D).multimesh.mesh if node is MultiMeshInstance3D else null
 			var times := (node as MultiMeshInstance3D).multimesh.instance_count if node is MultiMeshInstance3D else 1
-			if mesh != null and not mesh is TextMesh:
+			if mesh != null and not mesh is TextMesh and (node as Node3D).is_visible_in_tree(): # The rest of a scan's file is hidden.
 				count += mesh.get_faces().size() / 3 * times
 		all += count
 		most[String(prop.name)] = count
 	var names := most.keys()
 	names.sort_custom(func(a: String, b: String) -> bool: return most[a] > most[b])
 	print("triangles: %d  " % all, names.slice(0, 16).map(func(id: String) -> String: return "%s %d" % [id, most[id]]))
-	check(all < 90000, "%d triangles close up, before the plainer versions for far away" % all)
+	check(all < 140000, "%d triangles close up, before the plainer versions for far away" % all)

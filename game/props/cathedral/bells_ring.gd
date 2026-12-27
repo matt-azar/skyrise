@@ -1,7 +1,7 @@
 class_name CathedralBellsRing
 extends Prop
 ## Eight ropes in a circle, and the band that rings them. The player takes one rope, and
-## seven ringers nobody sees take the rest. The origin is on the floor in the middle.
+## the other seven are rung to go with it. The origin is on the floor in the middle.
 ##
 ## The band counts in beats, one for each blow, with an open beat before every
 ## handstroke lead. A bell sounds two beats after it is pulled. The others keep to
@@ -22,8 +22,7 @@ const CLEAN := 0.34
 const RAISE: Array[float] = [35.0, 65.0, 100.0, 135.0, 165.0, 180.0]
 const LOWER: Array[float] = [165.0, 135.0, 100.0, 65.0, 35.0, 0.0]
 const QUICK := 0.2 # Seconds to a beat while the bells are low
-const TOUCHES: Array[String] = ["rounds", "calls", "hunt", "bob", "last"]
-const PEAL := 5026 # Changes before the last lead of Hester Vane's peal
+const TOUCHES: Array[String] = ["rounds", "calls", "hunt", "bob", "course"]
 const STANDING := 25.0 # Seconds the bells are left up
 const ROPE_LOW := 0.92 # The foot of a sally at its lowest, in meters
 const ROPE_REACH := 0.6 # How far a rope runs for each radian
@@ -126,8 +125,6 @@ func remark() -> String:
 		return "The bells are up" if up else "The bells are down"
 	if row < _start:
 		return "Raising the bells"
-	if touch == "last":
-		return "%s of 5,040%s" % [_with_comma(PEAL + 1 + row - _start), "" if _late.is_empty() else "    " + _late]
 	return "%s    %d of %d%s" % ["Handstroke" if row % 2 == 0 else "Backstroke", row - _start + 1, rows.size() - _start, "" if _late.is_empty() else "    " + _late]
 
 
@@ -143,10 +140,6 @@ func my_place() -> int:
 
 func is_due() -> bool:
 	return mine > 0 and _my_row < rows.size() and _my_row >= _start and _beat >= _due(_my_row) - 0.45
-
-
-static func _with_comma(number: int) -> String:
-	return "%d,%03d" % [number / 1000, number % 1000]
 
 
 func _show() -> void:
@@ -252,15 +245,12 @@ func ask() -> void:
 	if _running:
 		stand()
 		return
-	begin(["rounds", "calls", "hunt", "bob"][_asked % 4])
+	begin(TOUCHES[_asked % TOUCHES.size()])
 	_asked += 1
 
 
 func begin(id: String) -> bool:
 	if _running:
-		return false
-	if id == "last" and mine == 1:
-		Captions.say(self, "The last change is rung from ropes 2 to 8.")
 		return false
 	touch = id
 	var made := CathedralBellsMethods.touch(id)
@@ -470,18 +460,17 @@ func _end() -> void:
 	if _joined and mine > 0:
 		if not rung.has(touch):
 			rung.append(touch)
-		if touch == "last":
+		Captions.say(self, "Clean blows: %d of %d." % [clean, pulled], 5.0)
+		if touch != "rounds":
 			_come_home()
-		else:
-			Captions.say(self, "Clean blows: %d of %d." % [clean, pulled], 5.0)
 	rows.clear()
 	_offer()
 	_show()
 	over.emit()
 
 
+## A whole touch, rung to the end, is the duty in the round book.
 func _come_home() -> void:
-	Captions.say(self, "5,040 changes. The peal is complete.", 5.0)
 	var here := Cathedral.of(self)
 	if here != null:
 		here.memory["bells_home"] = true

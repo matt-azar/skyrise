@@ -1,87 +1,154 @@
 {
- "steps": {
-  "name": "the note on the bricks",
-  "style": "note",
+ "doors": {
+  "name": "the notice in the doorway",
+  "style": "letter",
   "size": [
-   0.26,
-   0.34
+   0.24,
+   0.26
   ],
-  "paper": "e9dfc2",
   "pages": [
    [
     {
-     "title": "The west steps"
+     "title": "These doors are locked",
+     "points": 54
     },
     {
-     "text": "The 39 steps were not put up. They are stored in crates 9,012 to 9,050.",
-     "points": 46
+     "text": "They open in the outer wall of the tower, 76 floors above the street.",
+     "points": 42
     },
     {
-     "text": "These doors do not lead out. Please use the elevator.",
-     "points": 46
+     "text": "Please use the elevator.",
+     "points": 42
     },
     {
-     "gap": 8
-    },
-    {
-     "hand": "Tolliver",
-     "points": 60
+     "hand": "Tolliver, verger",
+     "points": 56
     }
    ]
   ]
  },
  "candles": {
-  "name": "the candle card",
-  "style": "note",
+  "name": "the card by the candles",
+  "style": "letter",
   "size": [
    0.2,
-   0.26
+   0.27
   ],
-  "paper": "ece3c8",
   "pages": [
    [
     {
-     "text": "Please take a taper and light a candle. There is no charge.",
-     "points": 54
+     "title": "Light a candle",
+     "center": true,
+     "points": 60
     },
     {
-     "text": "Candles are replaced when the stand is full.",
-     "points": 54
+     "text": "Take a taper, light a candle and say a prayer. The candles are free.",
+     "points": 44
     },
     {
-     "gap": 6
+     "line": 1
     },
     {
-     "hand": "Tolliver",
-     "points": 58
+     "text": "“My soul doth magnify the Lord, and my spirit hath rejoiced in God my Saviour.”",
+     "points": 42,
+     "center": true
+    },
+    {
+     "small": "Luke 1:46-47",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "nativity": {
+  "name": "the card by the Nativity",
+  "style": "letter",
+  "size": [
+   0.24,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "The Nativity",
+     "center": true,
+     "points": 56
+    },
+    {
+     "text": "“And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn.”",
+     "points": 34,
+     "center": true
+    },
+    {
+     "small": "Luke 2:7",
+     "center": true
+    },
+    {
+     "line": 1
+    },
+    {
+     "small": "Painted clay, from Estremoz in Portugal",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "pieta": {
+  "name": "the prayer card",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.27
+  ],
+  "pages": [
+   [
+    {
+     "title": "In time of sorrow",
+     "center": true,
+     "points": 56
+    },
+    {
+     "text": "“Come unto me, all ye that labour and are heavy laden, and I will give you rest.”",
+     "points": 42,
+     "center": true
+    },
+    {
+     "small": "Matthew 11:28",
+     "center": true
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "You are welcome to kneel here and pray for those who have died.",
+     "points": 40,
+     "center": true
     }
    ]
   ]
  },
  "labyrinth": {
   "name": "the card by the labyrinth",
-  "style": "note",
+  "style": "letter",
   "size": [
-   0.21,
-   0.28
+   0.24,
+   0.32
   ],
-  "paper": "ece3c8",
   "pages": [
    [
     {
      "title": "The labyrinth"
     },
     {
-     "text": "Start at the west side and follow the pale stone to the middle. There is only one path.",
-     "points": 46
+     "text": "Christians have walked labyrinths like this one as a prayer since the Middle Ages. The best known is in the floor of Chartres Cathedral in France.",
+     "points": 40
     },
     {
-     "text": "If you step off it, go back to the place where you left it.",
-     "points": 46
+     "text": "Enter at the west side and follow the pale stone to the middle. There is only one path. If you step off it, go back to the place where you left it.",
+     "points": 40
     },
     {
-     "hand": "Tolliver",
-     "points": 56
+     "small": "“I am the way, the truth, and the life.”  John 14:6"
     }
    ]
   ]
@@ -97,11 +164,11 @@
   "pages": [
    [
     {
-     "text": "To raise the cover, pull down the lead gull.",
+     "text": "To raise the cover, pull down the dove.",
      "points": 46
     },
     {
-     "text": "Some letters in the font book have come loose. If you have time, please put the names back in order.",
+     "text": "The cards for the first baptisms are out of order. Please sort them by date.",
      "points": 46
     },
     {
@@ -115,46 +182,104 @@
   "name": "the card over the box",
   "style": "letter",
   "size": [
-   0.2,
-   0.16
+   0.24,
+   0.19
   ],
   "pages": [
    [
     {
-     "text": "For candles and roof repairs",
-     "points": 58,
-     "center": true
-    },
-    {
-     "small": "The box is emptied on Fridays.",
-     "center": true
-    }
-   ]
-  ]
- },
- "cat": {
-  "name": "the note over the cushion",
-  "style": "note",
-  "size": [
-   0.19,
-   0.2
-  ],
-  "paper": "ece3c8",
-  "pages": [
-   [
-    {
-     "text": "The cat's saucer is filled every evening. Please do not move the cushion.",
+     "title": "For the poor of this parish",
+     "center": true,
      "points": 50
     },
     {
-     "hand": "Tolliver",
-     "points": 56
+     "text": "“God loveth a cheerful giver.”",
+     "points": 44,
+     "center": true
+    },
+    {
+     "small": "2 Corinthians 9:7",
+     "center": true
     }
    ]
   ]
  },
- "rota": {
-  "name": "the rota",
+ "times": {
+  "name": "the service times",
+  "style": "letter",
+  "size": [
+   0.3,
+   0.4
+  ],
+  "pages": [
+   [
+    {
+     "title": "Cathedral of Saint Peter",
+     "center": true,
+     "points": 50
+    },
+    {
+     "text": "Services",
+     "points": 44,
+     "center": true
+    },
+    {
+     "line": 1
+    },
+    {
+     "columns": [
+      [
+       "Sunday",
+       ""
+      ],
+      [
+       "Holy Communion",
+       "8:00 a.m."
+      ],
+      [
+       "Morning Prayer",
+       "10:30 a.m."
+      ],
+      [
+       "Evensong",
+       "4:00 p.m."
+      ],
+      [
+       "",
+       ""
+      ],
+      [
+       "Weekdays",
+       ""
+      ],
+      [
+       "Morning Prayer",
+       "7:30 a.m."
+      ],
+      [
+       "Holy Communion",
+       "12:15 p.m."
+      ],
+      [
+       "Evening Prayer",
+       "5:30 p.m."
+      ]
+     ],
+     "points": 34
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "The cathedral is open for private prayer at all hours.",
+     "points": 32,
+     "center": true
+    }
+   ]
+  ]
+ },
+ "christmas": {
+  "name": "the Christmas services",
   "style": "letter",
   "size": [
    0.26,
@@ -163,67 +288,97 @@
   "pages": [
    [
     {
-     "title": "This week",
+     "title": "Christmas",
      "center": true
     },
     {
      "columns": [
       [
-       "Organ",
-       "A. Quill"
+       "Christmas Eve",
+       ""
       ],
       [
-       "Choir",
-       "Dr. Hale"
+       "Lessons and carols",
+       "4:00 p.m."
       ],
       [
-       "Bells",
-       "H. Vane"
+       "Holy Communion",
+       "11:30 p.m."
       ],
       [
-       "Glass",
-       "I. Sorrel"
+       "",
+       ""
       ],
       [
-       "Stone",
-       "O. Lund"
+       "Christmas Day",
+       ""
       ],
       [
-       "Books",
-       "Br. Anselm"
+       "Holy Communion",
+       "8:00 a.m."
       ],
       [
-       "Doors, keys, candles",
-       "Tolliver"
+       "Sung service",
+       "10:30 a.m."
       ]
      ],
      "points": 36
-    }
-   ]
-  ]
- },
- "lost": {
-  "name": "the lost property list",
-  "style": "typed",
-  "size": [
-   0.22,
-   0.28
-  ],
-  "pages": [
-   [
-    {
-     "title": "LOST PROPERTY",
-     "points": 46
-    },
-    {
-     "text": "2 gloves, both left\n1 umbrella\n1 tin of peppermints\n3 hymnals from another church\n1 trombone\n1 oar",
-     "points": 34
     },
     {
      "line": 1
     },
     {
-     "text": "Please ask the verger.",
+     "text": "All the money collected on Christmas Day goes to the poor of this parish.",
+     "points": 34,
+     "center": true
+    }
+   ]
+  ]
+ },
+ "rota": {
+  "name": "the staff list",
+  "style": "letter",
+  "size": [
+   0.24,
+   0.32
+  ],
+  "pages": [
+   [
+    {
+     "title": "On duty this week",
+     "center": true,
+     "points": 52
+    },
+    {
+     "columns": [
+      [
+       "Organist",
+       "A. Quill"
+      ],
+      [
+       "Choirmaster",
+       "F. Hale"
+      ],
+      [
+       "Bell ringers",
+       "H. Vane"
+      ],
+      [
+       "Library",
+       "Br. Anselm"
+      ],
+      [
+       "Verger",
+       "Tolliver"
+      ]
+     ],
+     "points": 38
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "If you need help or want to speak with a priest, please ask the verger.",
      "points": 34
     }
    ]
@@ -239,10 +394,10 @@
   "pages": [
    [
     {
-     "title": "TREBLES"
+     "title": "The choir"
     },
     {
-     "text": "Practice is on Thursday at 4:00. Please be in your places by 3:55.",
+     "text": "We practice on Thursdays at 4:00 in the song school. New singers are welcome.",
      "points": 42
     },
     {
@@ -254,7 +409,7 @@
   ]
  },
  "welcome": {
-  "name": "the welcome note",
+  "name": "the welcome sheet",
   "style": "letter",
   "size": [
    0.21,
@@ -266,15 +421,15 @@
      "title": "Welcome"
     },
     {
-     "text": "Visitors may sit anywhere, play the organ and ring the bells.",
+     "text": "This is a house of prayer. You may sit, kneel and light a candle at any time.",
+     "points": 36
+    },
+    {
+     "text": "Visitors may play the organ, ring the bells and climb to the roof.",
      "points": 36
     },
     {
      "text": "The verger's daily duties are listed in the book by the elevator. You are welcome to help with any of them.",
-     "points": 36
-    },
-    {
-     "text": "The candles in the nave are lowered with the winch. Stand clear of the ring while it moves.",
      "points": 36
     },
     {
@@ -294,32 +449,37 @@
   "pages": [
    [
     {
-     "title": "Evening",
+     "title": "Evening Prayer",
      "center": true
     },
     {
-     "text": "in the Cathedral of Saint Maren",
-     "center": true,
-     "points": 32
+     "text": "at Christmas",
+     "points": 32,
+     "center": true
+    },
+    {
+     "text": "Cathedral of Saint Peter",
+     "points": 32,
+     "center": true
     },
     {
      "line": 1
     },
     {
-     "text": "Bell\nHymn 27\nThe lesson, from the great Bible\nHymn 222, for those at sea\nThe prayer for the night\nHymn 277\nSilence",
+     "text": "Hymn 61\nPsalm 98\nFirst lesson, Isaiah 9:2-7\nHymn 67\nSecond lesson, Luke 2:1-20\nThe collects\nHymn 27",
      "points": 38
     },
     {
      "line": 1
     },
     {
-     "small": "Hymn books are on the backs of the pews. Hassocks hang below them.",
+     "small": "Hymnals are on the backs of the pews. Hassocks for kneeling hang below them.",
      "center": true
     }
    ],
    [
     {
-     "title": "The prayer for the night",
+     "title": "The third collect",
      "points": 46
     },
     {
@@ -330,11 +490,18 @@
      "small": "The Book of Common Prayer"
     },
     {
-     "gap": 20
+     "line": 1
     },
     {
-     "text": "One lamp is left lit overnight.",
-     "points": 34
+     "title": "The Grace",
+     "points": 46
+    },
+    {
+     "text": "The grace of the Lord Jesus Christ, and the love of God, and the communion of the Holy Ghost, be with you all. Amen.",
+     "points": 38
+    },
+    {
+     "small": "2 Corinthians 13:14"
     }
    ]
   ]

@@ -150,7 +150,7 @@ func test_the_card_opens_a_lesson() -> void:
 	await stand(card, Vector3(0, -0.93, 0.75))
 	var handles := card.find_children("*", "Interactable", true, false)
 	equal(handles.size(), 8, "lessons")
-	await use(handles[2] as Interactable, "the lesson for Christmas Eve")
+	await use(handles[1] as Interactable, "the lesson for Christmas Day")
 	await wait_until(func() -> bool: return LibReader.is_open(game.player), 5.0, "the Bible to open")
 	equal(CathedralBible.name_of(int(reader().place().chapter)), "Luke 2", "the lesson")
 	reader().close()

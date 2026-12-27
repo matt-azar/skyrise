@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 3cca2b05a620aa3edc02d42e06a47861 as f796f676b20d71fc5b0b949350c6149e
+; built from c69e289a28c8220f5b15ca2c800f2979 as f796f676b20d71fc5b0b949350c6149e
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral/cloister_stalls_4.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

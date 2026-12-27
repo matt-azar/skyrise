@@ -1,6 +1,6 @@
 class_name CathedralRoofHoist
 extends Prop
-## A chain hoist on a beam, with a numbered stone on its hook. Pulling one side of the hand chain
+## A chain hoist on a beam, with a dressed stone on its hook. Pulling one side of the hand chain
 ## lifts it and the other side lets it down. The origin is on the floor below the hook.
 
 const BEAM := 3.12
@@ -35,7 +35,6 @@ func _ready() -> void:
 	_stone = pivot(Vector3.ZERO)
 	var stone := BowlingAssembly.new()
 	stone.rounded(Vector3(0.62, 0.4, 0.42), 0.015, Vector3(0, 0.2, 0), CathedralRoof.STONE)
-	stone.text("7,316", 0.12, Vector3(0, 0.2, 0.2115), "#5a2620 r0.95", "serif_bold", Vector3(0, 0, 180)) # Upside down. It often is.
 	stone.box(Vector3(0.05, 0.1, 0.02), Vector3(0, 0.43, 0), CathedralRoof.IRON)
 	stone.tube([Vector3(-0.045, 0.47, 0), Vector3(0, 0.53, 0), Vector3(0.045, 0.47, 0), Vector3(0, 0.45, 0), Vector3(-0.045, 0.47, 0)], 0.01, CathedralRoof.IRON, 6)
 	part(stone.build(), Vector3.ZERO, _stone)

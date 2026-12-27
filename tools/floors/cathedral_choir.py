@@ -1,14 +1,16 @@
 """The choir of the cathedral, on level 76: the stalls, the crossing, the sanctuary and the south aisle beside
 them. Run cathedral.py, not this.
 
-The carved models come from tools/cathedral/choir_models.py, the frontal and the music's pages from
-choir_art.py beside it, and the singing from tools/audio/cathedral_choir.py. The desk, the stalls and
+The carved models come from tools/cathedral/choir_models.py, the scanned statues and carvings from choir_finds.py
+beside it, the altarpiece, the frontal and the music's pages from choir_art.py, and the singing from
+tools/audio/cathedral_choir.py. The desk, the stalls and
 the voices count on where each other stand: see PLACES in choir_desk.gd before moving any of them.
 """
 from cathedral_kit import *
 
 C, SCRIPT = "cathedral_choir_", "cathedral/choir_"
-GILDED, WAXEN, MAREN, SHADE = "cathedral_choir_gilt", "cathedral_choir_wax", "cathedral_choir_blue", "cathedral_choir_shade"
+GILDED, WAXEN, SHADE = "cathedral_choir_gilt", "cathedral_choir_wax", "cathedral_choir_shade"
+CRIMSON, GOLD_BRAID, FIGURES = "#6d1822 r0.95", "#b28840 r0.6 m0.3", "cathedral_choir_figures"
 LOW, STEP_UP, ALTAR_UP = 0.15, 0.30, 0.45 # The sanctuary's steps
 ROW, PITCH = 5.36, 0.66 # How long a row of stalls is, and from seat to seat
 PLATFORM = 0.12
@@ -59,9 +61,17 @@ def platform():
     for w, d, x, y, top in ((4.10, 5.40, 0, LOW, CHECKER), (3.75, 4.70, .175, STEP_UP, CHECKER), (2.10, 3.50, 1.0, ALTAR_UP, CHECKER)):
         q += [s(w, y, d, x, 0, 0, top), b(.05, .045, d + .04, x - w / 2 + .005, y - .046, 0, CARVED, r=.018)]
         q += [b(w, .045, .05, x, y - .046, side * (d / 2 - .005), CARVED, r=.018) for side in (-1, 1)]
-    q.append(b(.62, .008, 2.2, 0.24, ALTAR_UP, 0, MAREN, r=.003)) # Where people kneel
-    q[-1]["at"][0] = 0.30
+    q += [b(.56, .008, 2.3, .30, ALTAR_UP, 0, CRIMSON, r=.003)] + [b(.03, .0095, 2.24, .30 + side * .245, ALTAR_UP, 0, GOLD_BRAID, r=.003) for side in (-1, 1)] # A carpet before the altar
     return prop(q)
+
+
+def rail():
+    """Half of the altar rail. People kneel on its -Z side."""
+    q = [hit(2.06, .74, .14, 0, 0, 0)]
+    for i in range(3):
+        x = (i - 1) * .66
+        q += [b(.62, .085, .27, x, 0, -.31, CRIMSON, r=.034)] + [b(.56, .008, .012, x, .040, -.31 + side * .134, GOLD_BRAID, r=.003) for side in (-1, 1)]
+    return prop(q, models=[model_of("rail")], script=SCRIPT + "rail", merge=False, seats=[{"at": [rn((i - 1) * .66), .09, -.33], "size": [.60, .5, .36], "yaw": 0} for i in range(3)])
 
 
 def bench(long, seats, back=True):
@@ -73,7 +83,7 @@ def bench(long, seats, back=True):
 
 
 def chest():
-    q = [s(1.60, .06, .56, 0, 0, .31, OAK), b(1.58, .66, .035, 0, .06, .572, OAK), b(1.58, .66, .035, 0, .06, .048, OAK), b(.035, .66, .50, -.772, .06, .31, OAK), b(.035, .66, .50, .772, .06, .31, OAK), b(1.52, .02, .50, 0, .37, .31, "#2f4f9a r0.95")]
+    q = [s(1.60, .06, .56, 0, 0, .31, OAK), b(1.58, .66, .035, 0, .06, .572, OAK), b(1.58, .66, .035, 0, .06, .048, OAK), b(.035, .66, .50, -.772, .06, .31, OAK), b(.035, .66, .50, .772, .06, .31, OAK), b(1.52, .02, .50, 0, .37, .31, "#4a4238 r0.95")]
     q += [hit(1.60, .38, .54, 0, 0, .31), hit(1.60, .70, .05, 0, 0, .05), hit(.05, .70, .54, -.77, 0, .31), hit(.05, .70, .54, .77, 0, .31)]
     q += [b(.05, .66, .008, x, .06, .592, IRON_MAT) for x in (-.55, .55)] + [b(.12, .14, .008, 0, .54, .592, IRON_MAT, r=.003)]
     for i in range(4): # Arches cut in the front, much rubbed
@@ -107,20 +117,23 @@ def press():
 
 def pegs():
     return prop([b(1.78, .16, .025, 0, 1.56, .0125, OAK, r=.006), b(1.86, .035, .12, 0, 1.76, .06, OAK, r=.008)]
-        + [cyl(.022, .09, (i - 3.5) * .21, 1.575, .055, OAK, turn=[80, 0, 0]) for i in range(8)] + [b(.15, .03, .002, (i - 3.5) * .21, 1.71, .0255, PAPER) for i in range(8)], script=SCRIPT + "pegs")
+        + [cyl(.022, .09, (i - 2.5) * .31, 1.575, .055, OAK, turn=[80, 0, 0]) for i in range(6)] + [b(.17, .03, .002, (i - 2.5) * .31, 1.71, .0255, PAPER) for i in range(6)], script=SCRIPT + "pegs")
 
 
 PROPS = {
-    C + "screen": prop([hit(1.55, 3.42, .12, side * 2.095, 0, 0) for side in (-1, 1)] + [hit(5.74, .55, .2, 0, 3.42, 0)], models=[model_of("screen")]),
+    # The great crucifix stands on the screen's beam and faces the nave.
+    C + "screen": prop([hit(1.55, 3.42, .12, side * 2.095, 0, 0) for side in (-1, 1)] + [hit(5.74, .55, .2, 0, 3.42, 0)], models=[model_of("screen"), model(FIGURES, 0, 3.81, 0, 180, only=["crucifix"])]),
     C + "stalls": stalls(), C + "conductor": conductor(),
     C + "candle_stand": prop([hit(.5, .5, .5, 0, 0, 0), hit(.2, 2.3, .2, 0, 0, 0)], models=[model_of("crown_foot")], script=SCRIPT + "candles"),
-    C + "gull": prop([hit(.44, 1.05, .44, 0, 0, 0)], models=[model_of("gull")], script=SCRIPT + "gull"),
+    C + "lectern": prop([hit(.56, 1.25, .46, 0, 0, 0)], models=[model_of("lectern")], script=SCRIPT + "lectern"),
     C + "steps": platform(),
-    C + "altar": prop([hit(2.62, 1.0, .86, 0, 0, 0)], models=[model_of("altar")], script=SCRIPT + "altar"),
-    C + "reredos": prop([hit(3.4, 2.1, .26, 0, 0, .13)], models=[model_of("reredos")]),
-    C + "throne": prop([hit(.82, 1.9, .06, 0, 0, .03), hit(.70, .44, .50, 0, 0, .30), hit(.09, .75, .60, -.38, 0, .30), hit(.09, .75, .60, .38, 0, .30), b(.64, .07, .46, 0, .455, .30, MAREN, r=.028)], models=[model_of("throne")], seats=[{"at": [0, .53, .30], "size": [.66, 1.2, .56]}]),
+    C + "altar": prop([hit(2.62, 1.0, .86, 0, 0, 0)], models=[model_of("altar"), model_of("tabernacle", 0, 1.0, -.22)], script=SCRIPT + "altar"),
+    # Peter is on the left of whoever looks at the altar, and Paul on the right.
+    C + "reredos": prop([hit(3.3, 3.0, .26, 0, 0, .13)] + [hit(.94, 3.0, .44, side * 2.06, 0, .22) for side in (-1, 1)], models=[model_of("reredos"), model(FIGURES, -2.0425, 1.105, .30, only=["peter"]), model(FIGURES, 2.0425, 1.105, .30, -25, only=["paul"])]),
+    C + "rail": rail(),
+    C + "throne": prop([hit(.82, 1.9, .06, 0, 0, .03), hit(.70, .44, .50, 0, 0, .30), hit(.09, .75, .60, -.38, 0, .30), hit(.09, .75, .60, .38, 0, .30), b(.64, .07, .46, 0, .455, .30, CRIMSON, r=.028)], models=[model_of("throne")], seats=[{"at": [0, .53, .30], "size": [.66, 1.2, .56]}]),
     C + "lamp": prop([], script=SCRIPT + "lamp"), C + "standard": standard(),
-    C + "piscina": prop([hit(.60, 1.15, .24, 0, .72, .12)], models=[model_of("piscina")], script=SCRIPT + "piscina"),
+    C + "credence": prop([hit(.90, .86, .42, 0, 0, .21)], models=[model_of("credence")], script=SCRIPT + "credence"),
     C + "chest": chest(), C + "press": press(), C + "pegs": pegs(),
     C + "bench": bench(1.9, 3), C + "form": bench(1.5, 2, False),
 }
@@ -130,13 +143,14 @@ def place():
     up = lambda id, kind, x, z, yaw, y, **k: P(id, C + kind, x, z, yaw, y, **k)
     props = on(NAVE,
         P("choir_screen", C + "screen", 1.9, MIDDLE, 90),
-        P("choir_stalls_north", C + "stalls", ROW_X, NORTH_BACK), P("choir_stalls_south", C + "stalls", ROW_X, SOUTH_BACK, 180, carvings="snail,loaves,sleeper,mouse,shoes,seal,knot,empty", back_part="tenor", bench_part="treble"),
+        P("choir_stalls_north", C + "stalls", ROW_X, NORTH_BACK), P("choir_stalls_south", C + "stalls", ROW_X, SOUTH_BACK, 180, carvings="angel,lion,ox,eagle,elephant,cherub,cherub_wings,leaves", back_part="tenor", bench_part="treble"),
         P("choir_desk", C + "conductor", 9.1, 7.05, 90),
-        P("choir_candles", C + "candle_stand", 11.75, 9.95), P("choir_gull", C + "gull", 14.0, 6.35, 90),
+        P("choir_candles", C + "candle_stand", 11.75, 9.95), P("choir_lectern", C + "lectern", 14.0, 6.35, 90),
         # The sanctuary
+        P("choir_rail_north", C + "rail", 15.60, 6.39, 90), P("choir_rail_south", C + "rail", 15.60, 9.91, 90),
         P("choir_steps", C + "steps", 17.8, MIDDLE),
-        up("choir_altar", "altar", 18.98, MIDDLE, -90, ALTAR_UP), up("choir_reredos", "reredos", 19.85, MIDDLE, -90, ALTAR_UP),
-        up("choir_throne", "throne", 17.0, 5.86, 0, STEP_UP), up("choir_sedilia", "bench", 17.0, 10.44, 180, STEP_UP), up("choir_piscina", "piscina", 19.85, 10.42, -90, STEP_UP),
+        up("choir_altar", "altar", 18.92, MIDDLE, -90, ALTAR_UP), up("choir_reredos", "reredos", 19.85, MIDDLE, -90, ALTAR_UP),
+        up("choir_throne", "throne", 17.0, 5.86, 0, STEP_UP), up("choir_sedilia", "bench", 17.0, 10.44, 180, STEP_UP), up("choir_credence", "credence", 18.72, 10.46, 180, STEP_UP),
         up("choir_standard_north", "standard", 16.36, 6.85, 0, STEP_UP), up("choir_standard_south", "standard", 16.36, 9.45, 0, STEP_UP),
         up("choir_lamp", "lamp", 16.75, MIDDLE, 0, STEP_UP, cleat=[-1.45, 1.2, 2.68]),
         # The south aisle
@@ -147,7 +161,8 @@ def place():
         {**P("choir_card", "document", 19.83, 11.86, -90, 1.5, text="cathedral_choir/altar", standing=True), "storey": NAVE},
         paper("choir_hale", 3.25, 9.30, 196, 0.445, "cathedral_choir/hale", NAVE), paper("choir_leaflet", 3.3, 7.02, 12, 0.445, "cathedral_choir/seats", NAVE), paper("choir_words", 7.9, 9.31, 172, 0.445, "cathedral_choir/words", NAVE),
         {**P("choir_list", "document", 10.0, 14.83, 180, 1.55, text="cathedral_choir/list", standing=True), "storey": NAVE},
-        *[carve(f"choir_ships_{i}", 15.0, 14.845, 180, 2.05 - 0.22 * i, line, 0.13, NAVE, spacing=0.06, depth=0.012) for i, line in enumerate(("THEY THAT GO DOWN", "TO THE SEA IN SHIPS"))],
+        paper("choir_evensong", 7.0, 7.02, 4, 0.445, "cathedral_choir/evensong", NAVE),
+        *[carve(f"choir_psalm_{i}", 15.0, 14.845, 180, 2.05 - 0.22 * i, line, h, NAVE, spacing=0.06, depth=0.012) for i, (line, h) in enumerate((("SERVE THE LORD WITH GLADNESS", 0.11), ("PSALM 100", 0.08)))],
     ]
     lights = [glow("choir_stall_glow_n", ROW_X, 6.9, 1.7, 0.5, 4.5, storey=NAVE), glow("choir_stall_glow_s", ROW_X, 9.4, 1.7, 0.5, 4.5, storey=NAVE), glow("choir_altar_glow", 18.0, MIDDLE, 2.6, 0.7, 6, storey=NAVE), glow("choir_aisle_glow", 12.4, 13.4, 2.4, 0.5, 5, storey=NAVE)]
     return {"props": props, "lights": lights}
@@ -157,13 +172,21 @@ VIEWS = [
     {"name": "stalls", "level": 76, "at": [9.4, 1.67, 8.3], "yaw": 90, "pitch": -4},
     {"name": "crossing", "level": 76, "at": [9.6, 1.67, 7.7], "yaw": 262, "pitch": 4},
     {"name": "sanctuary", "level": 76, "at": [14.6, 1.67, 9.0], "yaw": 280, "pitch": 6},
-    {"name": "from_nave", "level": 76, "at": [-2.2, 1.67, 8.15], "yaw": 270, "pitch": 6},
+    {"name": "from_nave", "level": 76, "at": [-6.5, 1.67, 8.15], "yaw": 270, "pitch": 9},
     {"name": "seats", "level": 76, "at": [6.9, 1.6, 7.4], "yaw": 25, "pitch": -28},
     {"name": "aisle", "level": 76, "at": [11.0, 1.67, 12.8], "yaw": 120, "pitch": -4},
     {"name": "altar", "level": 76, "at": [16.9, 1.97, 9.0], "yaw": 290, "pitch": -8},
     {"name": "candles", "level": 76, "at": [10.2, 1.67, 8.6], "yaw": 228, "pitch": 2},
     {"name": "conduct", "level": 76, "at": [0, 1.67, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/ChoirDesk/Station", "use": True},
     {"name": "misericord", "level": 76, "at": [0, 1.67, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/ChoirStallsNorth/Station", "use": True, "call": ["_show", 2]},
-    {"name": "misericord_empty", "level": 76, "at": [0, 1.67, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/ChoirStallsSouth/Station", "use": True, "call": ["_show", 7]},
+    {"name": "misericord_south", "level": 76, "at": [0, 1.67, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/ChoirStallsSouth/Station", "use": True, "call": ["_show", 7]},
     {"name": "chest", "level": 76, "at": [17.6, 1.67, 12.6], "yaw": 262, "pitch": -14},
+    {"name": "rood", "level": 76, "at": [-2.4, 1.67, 8.6], "yaw": 276, "pitch": 32},
+    {"name": "reredos", "level": 76, "at": [17.3, 1.97, 8.15], "yaw": 270, "pitch": 8},
+    {"name": "throne", "level": 76, "at": [17.6, 1.97, 8.4], "yaw": 12, "pitch": -8},
+    {"name": "credence", "level": 76, "at": [18.0, 1.97, 8.9], "yaw": 205, "pitch": -20},
+    {"name": "lectern", "level": 76, "at": [12.1, 1.67, 7.6], "yaw": 300, "pitch": -14},
+    {"name": "rail", "level": 76, "at": [13.4, 1.67, 8.9], "yaw": 235, "pitch": -20},
+    {"name": "speakers", "level": 76, "at": [6.4, 1.67, 8.0], "yaw": 160, "pitch": -4},
+    {"name": "press", "level": 76, "at": [6.7, 1.67, 12.6], "yaw": 180, "pitch": -8},
 ]

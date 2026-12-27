@@ -74,7 +74,7 @@ func _ready() -> void:
 	_speaker.max_distance = 45.0
 	_speaker.position = Vector3(0, 3.4, -0.3)
 	add_child(_speaker)
-	_card = words("", 0.034, Vector3(0, 1.54, -0.068), Color("2a241c"), "serif")
+	_card = words("", 0.031, Vector3(0, 1.54, -0.068), Color("2a241c"), "serif")
 	_card.width = 1100.0
 	_card.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_card.rotation.x = deg_to_rad(-11.0)

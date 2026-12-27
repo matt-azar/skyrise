@@ -1,24 +1,16 @@
 [gd_scene format=4]
-; built from 1d282224f3173e2b4be8150332d45093 as a5b48fb2665978a37019cc797ecba6b0
+; built from 703a289f75a2fcea19bf65e3a740ae82 as 12166fa4eb256820e7819740fd9c0bd9
 
 [ext_resource type="Material" path="res://art/materials/cathedral_oak.tres" id="ext_1"]
-[ext_resource type="Script" path="res://game/props/cathedral/roof_crane.gd" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/cathedral_roof_deal.tres" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/cathedral_roof_deal_old.tres" id="ext_3"]
+[ext_resource type="Script" path="res://game/props/cathedral/roof_crane.gd" id="ext_4"]
 
 [sub_resource type="StandardMaterial3D" id="paint_7d8f4baf6c"]
 resource_name = "#25272a r0.55 m0.7"
 albedo_color = Color(0.14509805, 0.15294118, 0.16470589, 1)
 metallic = 0.7
 roughness = 0.55
-
-[sub_resource type="StandardMaterial3D" id="paint_0901a4dabf"]
-resource_name = "#8d6f4a r0.85"
-albedo_color = Color(0.5529412, 0.43529412, 0.2901961, 1)
-roughness = 0.85
-
-[sub_resource type="StandardMaterial3D" id="paint_620874ac90"]
-resource_name = "#7a5d3c r0.85"
-albedo_color = Color(0.47843137, 0.3647059, 0.23529412, 1)
-roughness = 0.85
 
 [sub_resource type="ArrayMesh" id="box_1"]
 _surfaces = [{
@@ -53,8 +45,8 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 144,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4A"),
-"material": SubResource("paint_0901a4dabf"),
-"name": "#8d6f4a r0.85",
+"material": ExtResource("ext_2"),
+"name": "cathedral_roof_deal",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 96,
@@ -65,8 +57,8 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 72,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A"),
-"material": SubResource("paint_620874ac90"),
-"name": "#7a5d3c r0.85",
+"material": ExtResource("ext_3"),
+"name": "cathedral_roof_deal_old",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 48,
@@ -81,7 +73,7 @@ size = Vector3(3, 1.2, 0.2)
 size = Vector3(4.1, 4.3, 1.24)
 
 [node name="CathedralRoofCrane" type="StaticBody3D" unique_id=2069660603]
-script = ExtResource("ext_2")
+script = ExtResource("ext_4")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

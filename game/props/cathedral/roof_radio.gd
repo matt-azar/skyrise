@@ -1,9 +1,9 @@
 class_name CathedralRoofRadio
 extends Prop
-## Tolliver's radio: a dial with three stations and much weather between them.
+## The masons' radio: a dial with the weather forecast at one end and music at the other.
 
-const PLACES: Array[float] = [-0.75, -0.1, 0.62]
-const LINES: Array[String] = ["cathedral_roof/sund_1", "cathedral_roof/sund_2", "cathedral_roof/sund_3", "cathedral_roof/sund_4"]
+const PLACES: Array[float] = [-0.6, 0.45]
+const LINES: Array[String] = ["cathedral_roof/weather_1", "cathedral_roof/weather_2", "cathedral_roof/weather_3"]
 
 @export var high := 0.0
 
@@ -14,7 +14,6 @@ var _needle: MeshInstance3D
 var _glow: MeshInstance3D
 var _hiss: AudioStreamPlayer3D
 var _music: AudioStreamPlayer3D
-var _far: AudioStreamPlayer3D
 var _voice: Voice
 var _station: PropStation
 var _line := 0
@@ -39,7 +38,6 @@ func _ready() -> void:
 	_needle = box(Vector3(0.003, 0.048, 0.003), at + Vector3(0.1, 0.18, 0.101), "#7d1d2a r0.5")
 	_hiss = loop("loop_cathedral_roof_static", at, -16.0, 9.0)
 	_music = loop("loop_cathedral_roof_waltz", at, -10.0, 11.0)
-	_far = loop("loop_cathedral_roof_tolling", at, -10.0, 11.0)
 	_voice = Voice.add_to(self, at + Vector3(0, 0.15, 0.1), -6.0)
 	_station = station("Tune the radio", "[A] [D]  Tune      [Space]  On and off      [Esc]  Leave it", Vector3(0.46, 0.3, 0.24), at + Vector3(0, 0.15, 0.02), at + Vector3(0.08, 0.42, 0.62), at + Vector3(0.06, 0.13, 0))
 	_station.field_of_view = 46.0
@@ -69,7 +67,7 @@ func hears(which: int) -> float:
 func _switch(now: bool) -> void:
 	on = now
 	sound("cathedral_roof_tool", Vector3(0, high, 0), -14.0, 1.8)
-	for speaker: AudioStreamPlayer3D in [_hiss, _music, _far]:
+	for speaker: AudioStreamPlayer3D in [_hiss, _music]:
 		if on:
 			speaker.play()
 		else:
@@ -83,10 +81,9 @@ func _switch(now: bool) -> void:
 
 func _show() -> void:
 	_needle.position.x = 0.1 + dial * 0.075
-	var best := maxf(hears(0), maxf(hears(1), hears(2)))
+	var best := maxf(hears(0), hears(1))
 	_hiss.volume_db = linear_to_db(lerpf(0.16, 0.015, best))
 	_music.volume_db = linear_to_db(maxf(hears(1), 0.0001)) - 9.0
-	_far.volume_db = linear_to_db(maxf(hears(2), 0.0001)) - 9.0
 
 
 func _process(delta: float) -> void:
@@ -102,5 +99,5 @@ func _process(delta: float) -> void:
 	elif _voice.playing:
 		_voice.stop()
 		_wait = 0.0
-	if not CathedralRoof.near(self, 16.0): # He never leaves it on.
+	if not CathedralRoof.near(self, 16.0): # It is switched off when nobody is there.
 		_switch(false)

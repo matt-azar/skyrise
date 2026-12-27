@@ -12,28 +12,30 @@ const STEP := 0.12 # The back row stands on this.
 const HINGE := Vector3(0, STEP + 0.44, 0.075)
 const DEPTH := 0.37
 const MODELS := "res://art/models/cathedral/choir_%s.glb"
+const CARVINGS := "res://art/models/cathedral_choir_carvings/cathedral_choir_carvings.gltf"
+const SPEAKER := Vector3(1.65, STEP + 1.352, 0.055) ## The first one's foot. The second is as far to the other side.
 const NAMES: Dictionary[String, String] = {
-	"boat": "A boat under sail.",
-	"gull": "A gull with its wings half open.",
-	"cat": "The cathedral cat, asleep.",
-	"cook": "A cook tasting from a spoon.",
-	"bell": "A bell and its rope.",
-	"lamp": "The harbor lamp.",
-	"fish": "Three herring.",
-	"owl": "An owl, seen from behind.",
-	"snail": "A snail.",
-	"loaves": "A basket of loaves.",
-	"sleeper": "A chorister asleep on a psalm book.",
-	"mouse": "A mouse with a candle end.",
-	"shoes": "The organist’s shoes and two notes.",
-	"seal": "A seal.",
-	"knot": "A knotted bell rope.",
-	"empty": "An empty boat.",
+	"pelican": "A pelican, a sign of Christ, who gave his life for others.",
+	"dove": "The dove that came back to Noah. Genesis 8:11.",
+	"raven": "The raven that fed Elijah. 1 Kings 17:6.",
+	"whale": "The great fish that swallowed Jonah. Jonah 1:17.",
+	"hart": "A hart. “As the hart panteth after the water brooks.” Psalm 42:1.",
+	"david": "King David, who wrote psalms.",
+	"baptist": "John the Baptist.",
+	"fish": "A fish from the full net at Galilee. Luke 5:6.",
+	"angel": "An angel, the sign of Saint Matthew.",
+	"lion": "A lion, the sign of Saint Mark.",
+	"ox": "An ox, the sign of Saint Luke.",
+	"eagle": "An eagle, the sign of Saint John.",
+	"elephant": "An elephant, carved by somebody who had seen one.",
+	"cherub": "A cherub.",
+	"cherub_wings": "A cherub with raised wings.",
+	"leaves": "A vine and its leaves.",
 }
 
 ## The misericords from the sitters' right to their left, with commas between.
-@export var carvings := "boat,gull,cat,cook,bell,lamp,fish,owl"
-## Who sings here: the back row, then the bench.
+@export var carvings := "pelican,dove,raven,whale,hart,david,baptist,fish"
+## Whose loudspeakers stand on the back: the row's, then the bench's.
 @export var back_part := "bass"
 @export var bench_part := "alto"
 
@@ -47,7 +49,8 @@ var _names: PackedStringArray
 var _station: PropStation
 var _looking := 0
 var _lamp: OmniLight3D
-var _flames: Array[MeshInstance3D] = []
+var _meters: Dictionary[String, Array] = {} # Four small lights on each loudspeaker.
+var _carved: Array[Node3D] = []
 
 
 func _ready() -> void:
@@ -56,17 +59,26 @@ func _ready() -> void:
 	_names = carvings.split(",")
 	var plank := Blocks.rounded_mesh(Vector3(0.575, 0.035, DEPTH), 0.012, "cathedral_choir_seat")
 	var ledge := load(MODELS % "ledge") as PackedScene
+	var all := (load(CARVINGS) as PackedScene).instantiate()
 	for i: int in _names.size():
 		var x := (i - (_names.size() - 1) / 2.0) * PITCH
 		var hinge := pivot(HINGE + Vector3(x, 0, 0))
 		part(plank, Vector3(0, 0, DEPTH / 2.0), hinge)
-		for model: PackedScene in [ledge, load(MODELS % ("mis_" + _names[i])) as PackedScene]:
-			var carving := model.instantiate() as Node3D
-			carving.transform = Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3(0, -0.017, 0.185))
-			for mesh: Node in carving.find_children("*", "MeshInstance3D", true, false):
-				(mesh as MeshInstance3D).visibility_range_end = 8.0
-				(mesh as MeshInstance3D).gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
-			hinge.add_child(carving)
+		# Both hang under the seat, so they are drawn only when it is up.
+		var under := Node3D.new()
+		under.transform = Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3(0, -0.017, 0.185))
+		hinge.add_child(under)
+		under.add_child(ledge.instantiate())
+		var carving := all.get_node(NodePath(_names[i])) as Node3D
+		all.remove_child(carving)
+		carving.owner = null
+		carving.transform = Transform3D(Basis.IDENTITY, Vector3(0, -0.012, 0))
+		under.add_child(carving)
+		for mesh: Node in under.find_children("*", "MeshInstance3D", true, false):
+			(mesh as MeshInstance3D).visibility_range_end = 8.0
+			(mesh as MeshInstance3D).gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+		under.hide()
+		_carved.append(under)
 		_seats.append(hinge)
 		tipped.append(false)
 		_tweens.append(null)
@@ -77,6 +89,7 @@ func _ready() -> void:
 		seat.used.connect(func(_player: Player) -> void: _tip(i, false))
 		_sits.append(seat)
 		_tips.append(handle("Tip the seat up", Vector3(0.36, 0.09, 0.09), HINGE + Vector3(x, 0.0, DEPTH + 0.02), func(player: Player) -> void: _look(i, player)))
+	all.free()
 	_station = station("Look at the carving", "", Vector3(0.1, 0.1, 0.1), Vector3(0, 1.0, 1.95), Vector3(0, STEP + 0.98, 0.84), Vector3(0, STEP + 0.635, 0.12))
 	_station.collision_layer = 0 # It is started by a seat.
 	_station.field_of_view = 29.0
@@ -90,14 +103,37 @@ func _ready() -> void:
 	FloorManager.when_complete(_find_desk)
 
 
-## Candles along the desk, each in a glass. They burn up as their part sings.
+## Candles along the desk, each in a glass, and the loudspeakers on the back.
 func _make_lights() -> void:
-	var flame := CathedralChoirFlames.mesh()
+	var many := MultiMesh.new()
+	many.transform_format = MultiMesh.TRANSFORM_3D
+	many.mesh = CathedralChoirFlames.mesh()
+	many.instance_count = 8
 	for i: int in 8:
-		var part_of := part(flame, Vector3((i - 3.5) * 0.68, STEP + 1.072, 1.385))
-		part_of.scale = Vector3.ONE * 0.8
-		part_of.visibility_range_end = 0.0
-		_flames.append(part_of)
+		many.set_instance_transform(i, Transform3D(Basis.IDENTITY, Vector3((i - 3.5) * 0.68, STEP + 1.072, 1.385)))
+	var flames := MultiMeshInstance3D.new()
+	flames.multimesh = many
+	flames.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	flames.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(flames)
+	var is_south := back_part == "tenor" # The row's loudspeaker is the one nearer the desk.
+	for who: String in [back_part, bench_part]:
+		var side := 1.0 if (who == back_part) != is_south else -1.0
+		var case := pivot(Vector3(side * SPEAKER.x, SPEAKER.y, SPEAKER.z))
+		case.scale = Vector3.ONE * 0.86
+		case.add_child((load(MODELS % "speaker") as PackedScene).instantiate())
+		box(Vector3(0.13, 0.026, 0.003), Vector3(0, 0.068, 0.091), "#b18f4a r0.35 m0.8", case)
+		words(CathedralChoirDesk.NAMES[who], 0.017, Vector3(0, 0.068, 0.0935), Color("2c221c"), "serif_bold", case).visibility_range_end = 7.0
+		var lights: Array[Node3D] = []
+		for k: int in 4:
+			var at := Vector3((k - 1.5) * 0.024, 0.098, 0.0905)
+			for on: bool in [false, true]:
+				var dot := cylinder(0.005, 0.003, at + Vector3(0, 0, 0.001 if on else 0.0), "#ffb347 g2.5" if on else "#2a2118 r0.5", case)
+				dot.rotation.x = PI / 2.0
+				if on:
+					dot.hide()
+					lights.append(dot)
+		_meters[who] = lights
 
 
 ## Open books on the desk, for those who are there.
@@ -128,10 +164,11 @@ func _find_desk() -> void:
 		desk.raised.connect(_on_raised)
 
 
+## The lights on a loudspeaker show how strongly its part will sing.
 func _on_raised(who: String, level: float) -> void:
-	for i: int in _flames.size():
-		if who == (back_part if i % 2 == 0 else bench_part):
-			create_tween().tween_property(_flames[i], ^"scale", Vector3(0.8 + level * 0.35, 0.8 + level * 0.95, 0.8 + level * 0.35), 0.5)
+	if _meters.has(who):
+		for k: int in 4:
+			(_meters[who][k] as Node3D).visible = level > k * 0.25 + 0.01
 
 
 func _tip(i: int, up: bool, instant := false) -> void:
@@ -143,12 +180,16 @@ func _tip(i: int, up: bool, instant := false) -> void:
 	var turn := deg_to_rad(-86.0) if up else 0.0
 	if _tweens[i] != null:
 		_tweens[i].kill()
+	_carved[i].visible = true
 	if instant:
 		_seats[i].rotation.x = turn
+		_carved[i].visible = up
 		return
 	sound("cathedral_choir_seat_up" if up else "cathedral_choir_seat_down", _seats[i].position, -6.0 if up else -2.0, randf_range(0.93, 1.08))
 	_tweens[i] = create_tween()
 	_tweens[i].tween_property(_seats[i], ^"rotation:x", turn, 0.32 if up else 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT if up else Tween.EASE_IN)
+	if not up:
+		_tweens[i].tween_callback(_carved[i].hide)
 
 
 func _look(i: int, player: Player) -> void:
@@ -177,27 +218,6 @@ func _on_pressed(event: InputEvent) -> void:
 			_tip(_looking, false)
 		else:
 			_show(_looking)
-
-
-## Everyone gets up. It is heard, but a seat only moves while nobody can see it.
-func rise() -> void:
-	var here := Cathedral.of(self)
-	if here == null:
-		return
-	for i: int in _seats.size():
-		if not tipped[i] and _sits[i].sitter == null:
-			get_tree().create_timer(randf_range(0.1, 0.9), false).timeout.connect(func() -> void:
-				if tipped[i]:
-					return
-				sound("cathedral_choir_seat_up", _seats[i].position, -14.0, randf_range(0.9, 1.12))
-				here.when_unseen(self, _seats[i].position + Vector3(0, 0.2, 0.2), func() -> void:
-					if _sits[i].sitter == null and not _station.in_use():
-						_tip_quietly(i)))
-
-
-func _tip_quietly(i: int) -> void:
-	tipped[i] = false # So that it is set whichever way it is.
-	_tip(i, true, true)
 
 
 func capture() -> Variant:

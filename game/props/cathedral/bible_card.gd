@@ -3,11 +3,11 @@ extends Prop
 
 const LESSONS: Array[Array] = [
 	["Advent Sunday", "Isaiah 40:1"],
-	["Saint Maren, December 13", "Psalm 107:23"],
-	["Christmas Eve", "Luke 2:1"],
+	["Christmas Day", "Luke 2:1"],
 	["New Year’s Day", "Ecclesiastes 3:1"],
+	["Good Friday", "John 19:1"],
 	["Easter Day", "John 20:1"],
-	["Blessing of the boats", "Mark 4:35"],
+	["Saint Peter, June 29", "Matthew 16:13"],
 	["Harvest", "Ruth 2:1"],
 	["Funerals", "1 Corinthians 15:51"],
 ]

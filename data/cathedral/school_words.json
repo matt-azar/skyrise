@@ -1,129 +1,127 @@
 {
  "board": {
-  "title": "Exercise 6",
-  "below": "Breathe at the rest.   F.H."
+  "title": "Adeste Fideles",
+  "below": "Breathe after “faithful.”   F.H."
  },
  "stove": [
   "The stove is hot.",
   "The kettle is nearly boiling."
  ],
  "taken": [
-  "A toy frog, a top, marbles and paper darts, taken from the trebles.",
-  "The label in the lid says “To be returned in June.”"
+  "Marbles, a top, a toy frog and a paper dart. Dr. Hale took them from the choristers during practice."
  ],
  "bells_done": "All four lines are complete.",
  "robes": {
-  "robe": "A chorister's robe, in a child's size.",
-  "solo": "The red robe is for the soloist.",
-  "ruff": "A starched linen ruff."
+  "robe": "A chorister's cassock and surplice, in a child's size.",
+  "solo": "The head chorister's cassock and surplice.",
+  "surplice": "A clean surplice, in a child's size."
  },
  "marks": [
   "The choristers' heights, 1931 to 1960."
  ],
  "books": {
-  "creatures": [
-   "A child picking strawberries, and rabbits dancing.",
-   "A cook ladling soup, and a girl kneading bread.",
-   "Two calendar pages with work in the fields."
+  "bible": [
+   "The letter E shows Jonah and the great fish. Jonah 1:17. On the right, Saint Paul holds a sword and a book.",
+   "Two openings from the letters of Saint Paul. He holds the sword of his martyrdom."
   ],
   "hours": [
-   "The calendar pages for June and May. They are bound in the wrong order.",
-   "An ape fishing, and a decorated letter D.",
-   "A page of text, and a letter D with a border of leaves."
+   "The Annunciation. The angel Gabriel brings the news to Mary. Luke 1:26-38.",
+   "The angels appear to the shepherds. Luke 2:8-14.",
+   "The wise men bring their gifts. Matthew 2:11."
   ],
   "chant": [
    "Chant for the choir, with a floral initial.",
    "Chant in square notes.",
    "Text for the choir, and a decorated initial."
   ],
-  "oldest": [
-   "Chant written on purple parchment.",
-   "A table of degrees of kinship, and the title page of a book on the church modes."
+  "psalter": [
+   "King David prays at the altar. The page on the right has Psalm 150, “Praise him with stringed instruments and organs.”",
+   "Samuel anoints David. On the right, the letter D holds the Trinity."
   ]
  },
  "shelves": {
   "cases": [
-   "“A History of the Harbor of Sund.”",
-   "“The Mending of Bells.”",
-   "“Sermons for Advent.” Volume 9 of 40.",
-   "“The Packing and Shipping of the Cathedral.” 1911.",
-   "“Tide Tables, 1890 to 1910.”",
-   "“The Lamp-Keeper's Almanac.” 1904.",
-   "“Hymns for Seafarers.”",
-   "“The Vaulting of Churches, with Plates.”",
-   "“Parish Registers of Sund, 1712 to 1801.”",
-   "“Boats Registered at Sund, 1840 to 1900.”",
-   "“On the Choice of Building Stone.”",
-   "“Knots and Splices.”",
-   "“The Keeping of Bees.”"
+   "“The Holy Bible,” King James Version. 1611.",
+   "“The Confessions of Saint Augustine.”",
+   "“The City of God,” by Saint Augustine. Volume 2.",
+   "“The Pastoral Rule,” by Saint Gregory the Great.",
+   "“Letters of Saint Jerome.”",
+   "“On the Duties of the Clergy,” by Saint Ambrose.",
+   "“The Rule of Saint Benedict.”",
+   "“Homilies on Saint Matthew,” by Saint John Chrysostom.",
+   "“Lives of the Saints.” Volume 6.",
+   "“The Book of Common Prayer.”",
+   "“Sermons for Advent.”",
+   "“A Concordance to the Holy Scriptures.”",
+   "“The Vaulting of Churches, with Plates.”"
   ],
   "press": [
    "A psalter, chained by its front board.",
-   "A book of remedies, open at coughs and colds.",
-   "The cathedral's accounts for lamp oil, 1702 to 1709.",
-   "A commentary on the Psalms.",
-   "A calendar of feast days.",
-   "A Latin grammar."
+   "The four Gospels in Latin.",
+   "A missal, the book of prayers for the Mass.",
+   "Saint Augustine on the Psalms.",
+   "A calendar of the saints' days.",
+   "A commentary on Genesis."
   ],
   "partbooks": [
-   "Alto, 1931.",
-   "Bass, 1931.",
-   "Treble, 1931.",
-   "Tenor, 1931. One page is missing.",
-   "Descants for Christmas.",
-   "A book of rounds."
+   "“Hymns Ancient and Modern.”",
+   "“Carols for Choirs.”",
+   "The Psalms, pointed for singing.",
+   "Handel's “Messiah,” tenor part.",
+   "Anthems for Easter, treble part.",
+   "Tallis, “If Ye Love Me,” alto part."
   ]
  },
  "scribe": {
-  "begin": "The word “glacies” is unfinished, and the great L has no gold. Trace the dots with the quill.",
-  "finish": "The page is finished. “Glacies” is Latin for ice.",
-  "done": "The page is finished."
+  "begin": "The page is Psalm 1. Three words have no ink, and the great B has no gold. Trace the words with the quill, then rub on the gold.",
+  "finish": "The page is finished. “Beatus vir” means “Blessed is the man.” Psalm 1:1.",
+  "done": "The page is finished. It opens Psalm 1."
  },
  "pigment": {
   "begin": "Move the glass in circles to grind the pigment.",
   "colors": [
-   "The blue is ground. The scribe will use it for the great L.",
-   "The green is ground. The scribe will use it for the great L.",
-   "The red is ground. The scribe will use it for the great L."
+   "The blue is ground. The great B is now painted blue.",
+   "The green is ground. The great B is now painted green.",
+   "The red is ground. The great B is now painted red."
   ]
  },
  "globes": {
   "land": [
-   "Sund is marked in red. A dotted line shows the route of the crates to New York."
+   "The line shows Saint Paul's voyage to Rome. Acts 27 and 28."
   ],
   "sky": [
-   "A constellation near the south pole is labeled Duodecim Naves, the Twelve Boats."
+   "The stars are drawn as if seen from outside the sky, so the constellations are reversed."
   ]
  },
  "cards": [
-  "ACOUSTICS. Case 3, shelf 2. See also Echoes.",
-  "BELLS, casting and repair. Case 5, shelf 4.",
-  "CANDLES AND WAX. Case 6, shelf 1.",
-  "DRAINAGE of roofs. Case 7, shelf 3.",
-  "ECHOES. See Acoustics.",
-  "FROST, damage to stone by. Case 7, shelf 5.",
-  "GLASS, painted. Ask Miss Sorrel in the glass loft.",
-  "HYMNS. Case 2, shelves 1 to 4.",
-  "ISLANDS of the north. Case 9, shelf 2.",
-  "JOINERY. Case 7, shelf 1.",
-  "KEYS. Ask the verger.",
-  "LAMP OIL, accounts for. Press 2.",
-  "MAREN of Sund. Case 1, shelf 1.",
-  "NUMBERED STONES. 11,214 crates, listed in Case 8.",
-  "ORGAN BUILDING. Case 4, shelves 1 and 2.",
-  "PSALTERS. Press 1. These books are chained.",
-  "QUARRIES. Case 7, shelf 6.",
-  "ROPES. Case 5, shelf 6.",
-  "SERMONS. Case 10, all shelves.",
-  "TIDES. Case 9, shelf 4.",
+  "AUGUSTINE of Hippo. Case 1, shelves 1 to 3.",
+  "BIBLES. Case 2, all shelves. The oldest are in Press 2.",
+  "CANTERBURY Cathedral. Case 7, shelf 2.",
+  "DEVOTIONS for every day. Case 5, shelf 4.",
+  "EPISTLES, commentaries on. Case 3, shelf 5.",
+  "FATHERS of the Church. Case 1.",
+  "GOSPELS, commentaries on. Case 3, shelves 1 to 4.",
+  "HYMNS. Case 6, shelves 1 to 4.",
+  "ICONS. Case 8, shelf 1.",
+  "JEROME. Case 1, shelf 5.",
+  "KEYS, as a sign of Saint Peter. Case 4, shelf 2.",
+  "LITURGY. Case 5, shelves 1 to 3.",
+  "MISSALS. Press 3.",
+  "NAVES and vaults. Case 7, shelf 1.",
+  "ORGAN BUILDING. Case 6, shelf 6.",
+  "PSALTERS. Press 2. These books are chained.",
+  "QUIRE. See Choir.",
+  "REVELATION, commentaries on. Case 3, shelf 6.",
+  "SAINTS, lives of the. Case 4, all shelves.",
+  "THOMAS AQUINAS. Case 1, shelf 6.",
   "UNBOUND PAPERS. Ask at the desk.",
-  "VAULTS. Case 7, shelf 2.",
-  "WINDOWS. See Glass.",
-  "X-SHAPED BRACES. See Joinery.",
-  "YEARBOOKS of the choir. Case 2, shelf 6.",
-  "ZINC. See Roofs, covering of.",
-  "ÆOLIAN HARPS. Case 4, shelf 5.",
-  "ŒUVRES, collected works in French. Case 11, shelf 2.",
+  "VESTMENTS. Case 5, shelf 5.",
+  "WINDOWS. Case 8, shelf 3.",
+  "XAVIER, Francis. Case 4, shelf 5.",
+  "YEARBOOKS of the choir. Case 6, shelf 5.",
+  "ZECHARIAH. Case 3, shelf 2.",
+  "ÆTHELWOLD, Benedictional of. Press 3.",
+  "ŒCUMENICAL COUNCILS. Case 9, shelf 1.",
   "Works by two authors are filed under the first.",
   "Books of unknown authorship. Case 11, shelf 4."
  ],
@@ -134,49 +132,11 @@
  "heater": "An electric heater. It is switched on.",
  "blanket": "The blanket is warm from the heater.",
  "model": [
-  "75. The crypt: the founders' tombs, the shrine, the spring and the organ's blower.",
+  "75. The crypt: the bishops' tombs, Saint Peter's chapel, the baptistery and the organ's blower.",
   "76. The church: the nave, the choir, the transept and the cloister.",
   "77. The galleries, the organ loft, the song school and the glass loft.",
   "78. The high passages, the library, the ringing room and the clock.",
   "79. The attic over the vault, the masons' lodge and the belfry."
- ],
- "birds": [
-  [
-   "puffin",
-   "Puffin: D."
-  ],
-  [
-   "gull",
-   "Gull: E."
-  ],
-  [
-   "cormorant",
-   "Cormorant: F sharp."
-  ],
-  [
-   "gannet",
-   "Gannet: G."
-  ],
-  [
-   "tern",
-   "Tern: A."
-  ],
-  [
-   "guillemot",
-   "Guillemot: B."
-  ],
-  [
-   "pelican",
-   "Pelican: C."
-  ],
-  [
-   "eider",
-   "Eider: high D."
-  ],
-  [
-   "petrel",
-   "Storm petrel: high F sharp."
-  ]
  ],
  "instruments": [
   "A serpent, a wind instrument once used to support church choirs.",
@@ -187,11 +147,27 @@
  "sights": {
   "rose": "The rose window.",
   "organ": "The great organ.",
-  "east": "The east window. Its seven scenes read from bottom to top.",
+  "east": "The east window.",
   "altar": "The high altar.",
-  "boss": "A roof boss carved as a boat.",
+  "boss": "A carved boss, where the ribs of the vault meet.",
   "gallery": "The south gallery.",
   "windows": "The high windows."
  },
- "tea": "The tea is strong and sweet."
+ "tea": "The tea is strong and sweet.",
+ "pipes": [
+  "D",
+  "E",
+  "F sharp",
+  "G",
+  "A",
+  "B",
+  "C sharp",
+  "high D"
+ ],
+ "statues": {
+  "anselm": "Saint Anselm, Archbishop of Canterbury and Doctor of the Church. He died in 1109.",
+  "simeon": "Simeon, who held the infant Jesus in the temple. Luke 2:25-35.",
+  "zechariah": "Zechariah, the father of John the Baptist. Luke 1:5-25.",
+  "nicholas": "Saint Nicholas, Bishop of Myra."
+ }
 }

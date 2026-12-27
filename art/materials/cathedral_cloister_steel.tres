@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "cathedral_cloister_steel"
+albedo_color = Color(0.2, 0.2, 0.205, 1)
+metallic = 0.75
+roughness = 0.42

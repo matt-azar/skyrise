@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0f6d5a527b15b78ab3fe375356e75fcf as 11cc641cbbfd1bda5916fb1c8cf61752
+
+[ext_resource type="Script" path="res://game/props/cathedral/treasury_copy.gd" id="ext_1"]
+
+[node name="CathedralTreasuryCopy" type="StaticBody3D" unique_id=887212790]
+script = ExtResource("ext_1")

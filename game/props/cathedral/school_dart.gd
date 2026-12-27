@@ -1,6 +1,6 @@
 class_name CathedralSchoolDart
 extends Node3D
-## A paper dart folded from spoiled hymn sheets. Thrown, it glides until it meets
+## A paper dart folded from an old service sheet. Thrown, it glides until it meets
 ## something, and can be picked up where it lies.
 
 const MOST := 8

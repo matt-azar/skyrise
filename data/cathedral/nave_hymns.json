@@ -149,6 +149,121 @@
    ]
   },
   {
+   "number": 61,
+   "title": "Hark! the Herald Angels Sing",
+   "by": "Charles Wesley, 1739",
+   "verses": [
+    [
+     "Hark! the herald angels sing,",
+     "“Glory to the new-born King!",
+     "Peace on earth, and mercy mild,",
+     "God and sinners reconciled.”",
+     "Joyful all ye nations, rise;",
+     "Join the triumph of the skies!",
+     "With the angelic host proclaim,",
+     "Christ is born in Bethlehem."
+    ],
+    [
+     "See, he lays his glory by,",
+     "Born that man no more may die;",
+     "Born to raise the sons of earth,",
+     "Born to give them second birth.",
+     "Veiled in flesh the Godhead see;",
+     "Hail the incarnate Deity.",
+     "Pleased as man with men to dwell,",
+     "Jesus, our Immanuel."
+    ],
+    [
+     "Hail the heaven-born Prince of Peace!",
+     "Hail the Sun of Righteousness;",
+     "Light and life to all he brings,",
+     "Risen with healing in his wings.",
+     "Let us, then, with angels sing,",
+     "“Glory to the new-born King!",
+     "Peace on earth, and mercy mild,",
+     "God and sinners reconciled.”"
+    ]
+   ]
+  },
+  {
+   "number": 63,
+   "title": "Joy to the World",
+   "by": "Isaac Watts, 1719",
+   "verses": [
+    [
+     "Joy to the world! the Lord is come:",
+     "Let earth receive her King;",
+     "Let every heart prepare him room,",
+     "And heaven and nature sing."
+    ],
+    [
+     "Joy to the earth! the Savior reigns:",
+     "Let men their songs employ;",
+     "While fields and floods, rocks, hills, and plains,",
+     "Repeat the sounding joy."
+    ],
+    [
+     "No more let sins and sorrows grow,",
+     "Nor thorns infest the ground;",
+     "He comes to make his blessings flow,",
+     "Far as the curse is found."
+    ],
+    [
+     "He rules the world with truth and grace,",
+     "And makes the nations prove",
+     "The glories of his righteousness,",
+     "And wonders of his love."
+    ]
+   ]
+  },
+  {
+   "number": 65,
+   "title": "It Came upon the Midnight Clear",
+   "by": "Edmund Hamilton Sears, 1849",
+   "verses": [
+    [
+     "It came upon the midnight clear,",
+     "That glorious song of old,",
+     "From angels bending near the earth,",
+     "To touch their harps of gold;",
+     "“Peace to the earth, good-will to men,",
+     "From heaven’s all gracious King:”",
+     "The earth in solemn stillness lay,",
+     "To hear the angels sing."
+    ],
+    [
+     "Still through the cloven skies they come,",
+     "With peaceful wings unfurled;",
+     "And still celestial music floats",
+     "O’er all the weary world;",
+     "Above its sad and lowly plains",
+     "They bend on heavenly wing,",
+     "And ever o’er its Babel sounds,",
+     "The blessed angels sing."
+    ],
+    [
+     "O ye, beneath life’s crushing load,",
+     "Whose forms are bending low,",
+     "Who toil along the climbing way,",
+     "With painful steps and slow;",
+     "Look up! for glad and golden hours",
+     "Come swiftly on the wing;",
+     "Oh, rest beside the weary road,",
+     "And hear the angels sing!"
+    ],
+    [
+     "For lo! the days are hastening on,",
+     "By prophet-bards foretold,",
+     "When with the ever-circling years",
+     "Comes round the age of gold!",
+     "When peace shall over all the earth",
+     "Its final splendors fling,",
+     "And the whole world send back the song",
+     "Which now the angels sing!"
+    ]
+   ]
+  },
+  {
    "number": 67,
    "title": "In the Bleak Mid-winter",
    "by": "Christina Rossetti, 1872",
@@ -189,7 +304,7 @@
      "If I were a shepherd",
      "I would bring a lamb;",
      "If I were a wise man,",
-     "I would do my part,—",
+     "I would do my part,",
      "Yet what I can I give Him,",
      "Give my heart."
     ]

@@ -1,14 +1,16 @@
 # The cathedral
 
-Levels 75 to 79, floor id `cathedral`: the Cathedral of Saint Maren, a whole Gothic church built inside the tower, 40 m long and 14 m to the vault. Its stones were numbered on a far northern island in 1911, packed in 11,214 crates, shipped to Manhattan and put up again indoors. Nobody is here. The candles are lit, and the great organ has wind.
+Levels 75 to 79, floor id `cathedral`: the Cathedral of Saint Peter, a whole Christian church in the Gothic style, built inside the tower, 40 m long and 14 m to the vault. It was begun in 1908 and consecrated on June 29, 1931, the feast of Saint Peter and Saint Paul. It is in use. Nobody is here at the moment. The candles are lit, and the great organ has wind.
+
+**It is a Christian cathedral, and Matt asked for exactly that:** no pagan, occult or exorcism-like content, and no invented saint or folk ritual. Before adding anything, ask whether a visitor would find it in a real cathedral.
 
 ## Look
 
-**Pale limestone, dark oak, beeswax candles and jewel glass, with deep cobalt blue as the accent.** English Gothic of about 1390, mended by hand ever since. Blue dusk comes through the windows from the south, small warm flames burn low, and the vault goes up into shadow between them.
+**Pale limestone, dark oak, beeswax candles and jewel glass, with deep cobalt blue as the accent.** English Gothic, kept in good repair. Blue dusk comes through the windows from the south, small warm flames burn low, and the vault goes up into shadow between them.
 
 - Take materials, paint and light colors from `tools/floors/cathedral_kit.py`. The textured ones are fixed to the world, so anything that moves uses the same name with `_loose`, or plain paint.
-- Cobalt (`COBALT`) is Saint Maren's color: hassocks, bell-rope sallies, altar cloths, ribbons, the backs of books. One or two pieces in a view, never a room full.
-- Carving is leaves, waves, ropes, lamps, bells, boats and sea birds. Things are worn where hands and feet have been. Here and there a stone shows the number painted on it for the crates, sometimes upside down.
+- Cobalt (`COBALT`) is the house color: hassocks, bell-rope sallies, ribbons, the backs of books. One or two pieces in a view, never a room full. Vestments and altar cloths may be in the color of the season: it is Christmas, so white and gold.
+- Carving and ornament are Christian: crosses, the Chi-Rho, IHS, Alpha and Omega, the Lamb with a flag, the dove, the pelican, the crossed keys of Peter, vine and wheat, lilies, crowns, the four living creatures of the Evangelists, angels, the shields of the apostles. Plain leaf and rope moldings fill in between.
 - Fonts: `serif_bold` for carved capitals, `serif` and `serif_italic` for print, `script` for a flourish, `hand` for handwriting.
 - Matt also plays on a laptop with integrated graphics (Intel UHD), and the nave shows 30 m of building at once. The stonework alone is about 300,000 triangles there. **An area adds at most 60,000 to any view of the nave**, and at most two or three real lamps (`lamp`), small and without shadows. All other light goes in the floor's data (`glow`), which is baked. Glowing flames cost nothing. Merge small parts, share meshes, use `MultiMesh` for many of one thing (pews, pipes, books, candles). No 3D `SubViewport`, no screen or depth textures, no full-screen transparent layers. Nothing in `_process` while nobody is near or using it.
 
@@ -16,36 +18,34 @@ Levels 75 to 79, floor id `cathedral`: the Cathedral of Saint Maren, a whole Got
 
 - Everything the player reads or hears is direct and minimalist, in plain, whole sentences: what that person would really have written, for the reason they had. No fragments, jokes, sayings, retorts or closing lines. A label or list may be as short as a real one.
 - Captions tell the player something useful or are left out. Prompts say what the key does.
-- The building is kept up, works and has nobody in it. That is enough unease. An oddity is a fact the player can find, with a possible ordinary cause, and no caption, note, light or sound points to it. Nothing speaks to the player as if it knew them, and nothing whispers.
-- **It is a church, so treat it with respect.** Saint Maren and her cathedral are invented and belong to no real denomination. No mockery, no gore, no demons, no real saint, bishop or parish, and no crucifixion scenes. The altar has lamps, candles and flowers. Words that are said or sung are old and in the public domain (the King James Version, the 1662 Prayer Book, old hymns, Latin), quoted exactly and only from a source you have fetched, or else our own.
-- No other faces: the glass and the statues show people simply, from behind, hooded or in outline. The great effigies in the crypt have worn smooth.
-- Player text is short American English.
+- The building is kept up, works and has nobody in it. That is enough unease. Nothing speaks to the player as if it knew them, and nothing whispers.
+- **Treat the faith with respect.** Crosses and crucifixes, statues of Christ, Mary, the apostles and well known saints, and scenes from the Bible belong here, shown reverently as an old church shows them. No gore, no demons beyond an ordinary gargoyle, no exorcism, no spells, offerings or wishes, no jokes about belief. No denomination is named. The player may light a candle, kneel, read, sing, ring and make things, and never plays at giving a sacrament.
+- **Words are quoted exactly** from a source you have fetched: the King James Version (`data/cathedral/bible.json.gz` holds all of it), the 1662 Prayer Book, old hymns, Latin. A quotation carries its reference. Everything else is our own, plain and short.
+- People have faces. Statues, crucifixes and tomb figures are real scans of historic sculpture (CC0) wherever one can be found, never shapes put together from balls and tubes.
+- Nothing is strange here. There are no oddities on this floor, and no Ivy.
 
-## Saint Maren
+## Saint Peter
 
-Maren kept the harbor lamp on the island of Sund. One midwinter night the oil froze, and twelve boats were still out. She took the bell rope in her hands and rang from dusk until morning, so that they could steer by ear. Eleven boats came home. The twelfth was her brother's. They say she never stopped, only that it got harder to hear. Her signs are a **lamp**, a **bell** and **twelve boats, one of them empty**. Her day is December 13. Seven scenes, for the windows and anything else that tells it: the lamp, the frost, the dark harbor, the rope, the eleven, the morning, the ringing.
+A fisherman of Galilee, called with his brother Andrew to follow Jesus and named the rock on which the church is built. His signs are the **crossed keys**, the **boat and net**, the **rooster** and the **upside-down cross**. His story in the King James Version: the calling (Matthew 4:18-20), the great catch (Luke 5:1-11), walking on the water (Matthew 14:24-33), the keys (Matthew 16:13-19), the denial (Luke 22:54-62), "Feed my sheep" (John 21:1-17), the angel in the prison (Acts 12:1-11).
 
-## People who left things
+## People of the cathedral
 
-None of them is here now. They write about their work: dates, materials, repairs and requests. They differ in what they care about, not in wit. Use these names before inventing another.
+They write about their work: dates, materials, repairs and requests. Use these names before inventing another.
 
 | Who | What |
 |---|---|
+| Bishop Thomas Arden, 1841 to 1912 | The first bishop. Began the building in 1908. Buried in the crypt |
+| Bishop Edward Lisle, 1858 to 1934 | Consecrated it in 1931. Buried in the crypt |
+| Bishop Henry Wray, 1879 to 1952 | Gave the great Bible and the treasury. Buried in the crypt |
+| Margaret Arden, 1846 to 1920 | The bishop's wife. Founded the choir school. Buried in the crypt |
+| John Hallam, 1866 to 1949 | The architect |
 | Ambrose Quill | Organist for 41 years. Notes on fingering, pedaling and stops |
-| Tolliver | The verger. Keeps the round book, the keys and the candles. Notes telling visitors what they may use |
+| Tolliver | The verger. Keeps the round book, the keys and the candles |
 | Hester Vane | Captain of the bell ringers |
-| Dr. Fenwick Hale | Choirmaster. Corrections on the singers' parts, in red |
-| Ines Sorrel | Glazier. Letters to a color merchant about matching the old blue |
-| Osric Lund | The last mason. Instructions for the one niche he did not finish |
-| Brother Anselm Fay | The scribe. A letter asking for a stove, small drawings in the margins |
-| Ivy | A name among others, and never explained. See below |
-
-**Two oddities, never explained in the game or remarked on.**
-
-- **One short.** The peal board records 5,039 changes, one short of the 5,040 of a full peal, rung by eight, with *Ivy* on the treble. The player can ring the last one.
-- **The stop with no name.** One knob on the great organ is blank. It is connected to the echo organ in the crypt, which repeats the last few notes when the great organ falls silent.
-
-Ivy appears at most once on each storey, in the same writing as the names around it and never last.
+| Dr. Fenwick Hale | Choirmaster |
+| Ines Sorrel | Glazier |
+| Osric Lund | Master mason |
+| Brother Anselm Fay | The scribe |
 
 ## Sharing
 
@@ -59,16 +59,16 @@ Ivy appears at most once on each storey, in the same writing as the names around
 | `kept` | shell | `{"id"}`, a duty was ticked |
 | `organ_note` | organ | `{"note", "down"}`, a key on the great organ, by midi number. Sent for the player and for pieces that play themselves |
 | `organ_piece` | organ | `{"id", "playing"}` |
-| `organ_quiet` | organ | `{"notes": [...]}`, the last notes played, 12 seconds after the player stops with the nameless stop drawn |
+| `organ_quiet` | organ | `{"notes": [...]}`, the last notes played, 12 seconds after the player stops with the Echo stop drawn |
 | `organ_swell` | organ | `{"open"}`, how far the swell shutters stand open |
 | `wind` | pipes | `{"on": bool}`, the blower. Without it the bellows can be pumped by hand |
 | `rang` | bells | `{"bell"}`, 1 (treble) to 8 (tenor) |
-| `bells_home` | bells | the last change was rung, which completes the peal |
+| `bells_home` | bells | the player finished a peal |
 | `hour` | bells | `{"hour"}`, the clock strikes |
 | `sung` | choir | `{"piece"}`, the choir finished |
 | `window` | glass | `{"cartoon"}`, the player's own window was put in |
 | `carved` | roof | `{"design"}`, the player's own stone was put up |
-| `lamp` | crypt | Saint Maren's lamp was lit |
+| `lamp` | crypt | The sanctuary lamp in Saint Peter's chapel was lit |
 
 ## Plan
 
@@ -96,11 +96,12 @@ Each has its own file, `tools/floors/cathedral_<area>.py`.
 |---|---|---|---|
 | `organ` | `organ_loft`, east of x -17.4 | `organ` | **The main activity.** The console: three manuals, pedals, 41 drawknobs that each sound like themselves, couplers, combination pistons, swell and crescendo pedals, a mirror. The sound engine. Pieces that play themselves with the keys and stops moving, and pieces to learn with the next keys lit. A recorder for what the player plays. Quill's books and notes |
 | `pipes` | `organ_loft` west of x -17.4, both chambers, `organ_workshop`, `engine_room` | `wind`, `tune` | The organ's case and pipes, up to the vault around the rose window, the smaller case on the loft's front, ranks to walk among, swell shutters, trackers that move with the notes. The blower and hand bellows. The builder's workshop: voice a pipe, tune one, cast metal |
-| `nave` | `narthex`, `nave` | `candle`, `labyrinth`, `font` | West doors, font, pews with hymnals and hassocks that work, pulpit, hymn boards, the labyrinth in the floor, votive candles, guide stand, the round book by the elevator, chandeliers |
-| `choir` | `choir` and the nave from x 1.9 | `evensong`, `altar` | Stalls with carved tip-up seats, an open screen, the great candle stand, high altar and sanctuary lamp. Conducting the choir at evensong, voice by voice |
-| `transept` | `transept`, `transept_gallery`, `bridge` | `pendulum`, `clock`, `brass` | A pendulum 13 m long that shows the earth turn, an astronomical clock with a procession, brasses to rub, chapels, confessionals |
-| `cloister` | `cloister`, `chapter_house` | `garden`, `incense` | A garden under open arches, a well, herbs, bees. The chapter house with its ring of seats, the sacristy with vestments, thurible, bread |
-| `crypt` | storey 0 except the engine room | `crypt`, `lamp`, `spring`, `echo` | Founders' tombs, Saint Maren's shrine and lamp, a spring, the echo organ, a treasury, an ossuary of crates and casts, the numbered stones left over |
+| `nave` | `narthex`, `nave` | `candle`, `labyrinth`, `font` | West doors, font, pews with hymnals and hassocks that work, pulpit, hymn boards, the labyrinth in the floor, votive candles before a statue of Mary, the fourteen Stations of the Cross, a Nativity scene for Christmas, guide stand, the round book by the elevator, chandeliers |
+| `choir` | `choir` and the nave from x 1.9 | `evensong`, `altar` | Stalls with carved tip-up seats, an open screen with a great crucifix over it, the candle stand at the crossing, the high altar with its cross and reredos, the bishop's throne. Conducting the choir at evensong, voice by voice |
+| `transept` | `transept`, `transept_gallery`, `bridge` | `pendulum`, `clock`, `brass` | A pendulum 13 m long that shows the earth turn, an astronomical clock whose apostles pass before Christ, brasses to rub, chapels, confessionals |
+| `cloister` | `cloister`, `chapter_house` | `garden`, `incense` | A garden of Mary's flowers under open arches, a well, herbs, bees. The chapter house with its ring of seats, the sacristy with vestments, thurible, altar bread |
+| `crypt` | `crypt_hall`, `founders`, `spring` (the baptistery) | `crypt`, `lamp`, `spring` | The bishops' tombs, Saint Peter's chapel with its altar and sanctuary lamp, the baptistery |
+| `treasury` | `treasury`, `ossuary` (now the chapel of the Resurrection) | `echo` | The echo organ, the chapel, and the church's silver, vestments and relics of the building of it, in cases |
 | `bells` | `ringing_room`, `clock_room`, `belfry` | `bells`, `clockwork`, `carillon` | Eight ropes and change ringing, the great clock's works, eight swinging bells and a carillon's keyboard |
 | `glass` | `glass_loft`, every window, `south_gallery` | `window` | All the painted glass, its colored light on the floors, and the glazier's workshop, where the player designs a window that is put in |
 | `school` | `song_school`, `library`, both passages, `north_gallery` | `handbells`, `scribe` | Singing school and music library, handbells, the scriptorium and chained books, a model of the cathedral, a whispering gallery that carries real sounds from one end to the other |

@@ -4,7 +4,7 @@
   "style": "letter",
   "size": [
    0.2,
-   0.26
+   0.27
   ],
   "pages": [
    [
@@ -17,13 +17,13 @@
      "line": 1
     },
     {
-     "text": "A brass bob on 42 feet of wire. One full swing takes a little over 7 seconds."
+     "text": "In 1851 Léon Foucault hung a pendulum in the Panthéon in Paris to show that the earth turns. Others were soon hung in cathedrals, because few buildings are tall enough."
     },
     {
-     "text": "The pendulum keeps swinging in the same line while the earth turns under it. In New York the line appears to move 9.8 degrees an hour."
+     "text": "This one has a brass bob on 42 feet of wire. A full swing takes a little over 7 seconds."
     },
     {
-     "text": "The lever by the ring speeds the pendulum up, so that an hour passes in a minute."
+     "text": "It keeps swinging in the same line while the earth turns under it. In New York the line appears to move 9.8 degrees an hour."
     }
    ],
    [
@@ -48,7 +48,10 @@
      "gap": 10
     },
     {
-     "text": "Do not let go of the bob by hand. That pushes it sideways, and the swing becomes an oval."
+     "text": "Letting go by hand pushes the bob sideways, and the swing becomes an oval."
+    },
+    {
+     "text": "The lever by the ring speeds the pendulum up, so that an hour passes in a minute."
     }
    ]
   ]
@@ -58,7 +61,7 @@
   "style": "letter",
   "size": [
    0.2,
-   0.28
+   0.29
   ],
   "pages": [
    [
@@ -77,10 +80,10 @@
      "text": "Silver hand: the moon. When the two hands meet, the moon is new. When they are opposite, it is full."
     },
     {
-     "text": "Blue wheel: the stars. The sun's hand crosses the sign the sun is in."
+     "text": "Blue disc: the stars, with the North Star in the middle, as on a globe. The sun's hand crosses the constellation the sun is in front of."
     },
     {
-     "text": "The wheel goes round 366 times a year, and the sun 365."
+     "text": "The stars go round 366 times a year, and the sun 365."
     }
    ],
    [
@@ -93,13 +96,45 @@
      "line": 1
     },
     {
-     "text": "The four small dials show the hour, the moon's age, the day of the year, and the tide at Sund."
+     "text": "The four small dials show the hour, the moon's age, the date and the season of the church's year."
     },
     {
-     "text": "The red mark is December 13, Saint Maren's day."
+     "text": "The red marks on the date are the Epiphany, January 6, Saint Peter and Saint Paul, June 29, and Christmas Day."
     },
     {
-     "text": "Turn the crank to send the twelve boats round."
+     "text": "Advent, Lent, Easter and Pentecost move from year to year. The clock works out their dates."
+    }
+   ],
+   [
+    {
+     "title": "THE APOSTLES",
+     "center": true,
+     "points": 46
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "Turn the crank to send the twelve apostles past Christ. They also pass when the great clock strikes."
+    },
+    {
+     "text": "The rooster crows for Peter."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "text": "“And immediately, while he yet spake, the cock crew. And the Lord turned, and looked upon Peter.”"
+    },
+    {
+     "small": "Luke 22:60-61",
+     "center": true
+    },
+    {
+     "gap": 10
+    },
+    {
+     "text": "The clock in Strasbourg Cathedral has shown the same procession since 1842."
     }
    ]
   ]
@@ -109,7 +144,7 @@
   "style": "letter",
   "size": [
    0.2,
-   0.26
+   0.3
   ],
   "pages": [
    [
@@ -122,86 +157,18 @@
      "line": 1
     },
     {
-     "text": "There are six brasses in this floor. You may walk on them."
+     "text": "Engraved brass plates marked graves in many English churches in the Middle Ages. These six are copies. The first ones are still in their churches."
     },
     {
-     "text": "To take a rubbing, lay paper on the brass and rub it with wax. The metal comes up dark and the cuts stay white."
+     "text": "You may walk on them."
     },
     {
-     "text": "Finished rubbings hang on this rail."
-    },
-    {
-     "text": "The sixth has lost its metal. The stone under it can still be rubbed."
+     "text": "To take a rubbing, lay paper on the brass and rub it with wax. The metal comes up dark and the cuts stay white. Finished rubbings hang on this rail."
     }
-   ]
-  ]
- },
- "booth": {
-  "name": "the notice on the booth",
-  "style": "letter",
-  "size": [
-   0.2,
-   0.2
-  ],
-  "pages": [
+   ],
    [
     {
-     "title": "LISTENING BOOTH",
-     "center": true,
-     "points": 44
-    },
-    {
-     "line": 1
-    },
-    {
-     "text": "Left seat: readings from the Psalms.",
-     "center": true
-    },
-    {
-     "text": "Right seat: the story of Saint Maren.",
-     "center": true
-    },
-    {
-     "gap": 8
-    },
-    {
-     "small": "Recorded by the readers of this church.",
-     "center": true
-    }
-   ]
-  ]
- },
- "lamps": {
-  "name": "a note about the lamps",
-  "style": "note",
-  "size": [
-   0.15,
-   0.17
-  ],
-  "pages": [
-   [
-    {
-     "hand": "There is one lamp for each boat. Please light any that are out.",
-     "points": 58
-    },
-    {
-     "hand": "Tolliver",
-     "points": 56
-    }
-   ]
-  ]
- },
- "mariners": {
-  "name": "a notice about the ships",
-  "style": "letter",
-  "size": [
-   0.2,
-   0.24
-  ],
-  "pages": [
-   [
-    {
-     "title": "THE MARINERS' CHAPEL",
+     "title": "NEAR THE CROSSING",
      "center": true,
      "points": 40
     },
@@ -209,13 +176,302 @@
      "line": 1
     },
     {
-     "text": "Sailors made these ships in thanks for a safe return, and hung them here."
+     "text": "Sir Roger de Trumpington, 1289. Trumpington, Cambridgeshire."
     },
     {
-     "text": "The small white one is a rowing boat of the kind used on Sund."
+     "text": "Thomas Nelond, Prior of Lewes, 1433. Cowfold, Sussex."
     },
     {
-     "text": "Paper for boats is beside the model harbor."
+     "text": "Joan, Lady Cobham, about 1320. Cobham, Kent."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "title": "NEAR THE CLOCK",
+     "center": true,
+     "points": 40
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "A priest, about 1360. Wensley, Yorkshire."
+    },
+    {
+     "text": "Robert Wyvill, Bishop of Salisbury, 1375. Salisbury Cathedral."
+    },
+    {
+     "text": "John Corp and his granddaughter Eleanor, 1391. Stoke Fleming, Devon."
+    }
+   ]
+  ]
+ },
+ "lady": {
+  "name": "the card in the Lady Chapel",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.31
+  ],
+  "pages": [
+   [
+    {
+     "title": "THE LADY CHAPEL",
+     "center": true,
+     "points": 44
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "This chapel is dedicated to Mary, the mother of Jesus."
+    },
+    {
+     "text": "Statue: the Madonna and Child, from Lesser Poland."
+    },
+    {
+     "text": "Paintings: the Archangel Gabriel, and the Virgin Mary when he brings her the news that she will have a son. Masolino da Panicale, about 1430."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "text": "You may light a candle and say a prayer."
+    }
+   ],
+   [
+    {
+     "title": "THE SONG OF MARY",
+     "center": true,
+     "points": 40
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "My soul doth magnify the Lord, And my spirit hath rejoiced in God my Saviour. For he hath regarded the low estate of his handmaiden: for, behold, from henceforth all generations shall call me blessed. For he that is mighty hath done to me great things; and holy is his name. And his mercy is on them that fear him from generation to generation."
+    },
+    {
+     "text": "He hath shewed strength with his arm; he hath scattered the proud in the imagination of their hearts. He hath put down the mighty from their seats, and exalted them of low degree. He hath filled the hungry with good things; and the rich he hath sent empty away. He hath holpen his servant Israel, in remembrance of his mercy; As he spake to our fathers, to Abraham, and to his seed for ever."
+    },
+    {
+     "small": "Luke 1:46-55",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "nicholas": {
+  "name": "the card in the Chapel of Saint Nicholas",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.31
+  ],
+  "pages": [
+   [
+    {
+     "title": "SAINT NICHOLAS",
+     "center": true,
+     "points": 44
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "Nicholas was Bishop of Myra in the fourth century. He is the patron saint of sailors and of children. His day is December 6."
+    },
+    {
+     "text": "Sailors gave model ships to churches in thanks for a safe return. Two hang here."
+    },
+    {
+     "text": "Paintings: Saint Nicholas and Saint Anthony of Padua, Gerard David and his workshop, about 1500 to 1520. Christ at the Sea of Galilee, circle of Tintoretto, about 1570."
+    }
+   ],
+   [
+    {
+     "title": "PSALM 107",
+     "center": true,
+     "points": 40
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "They that go down to the sea in ships, that do business in great waters; These see the works of the LORD, and his wonders in the deep. For he commandeth, and raiseth the stormy wind, which lifteth up the waves thereof. They mount up to the heaven, they go down again to the depths: their soul is melted because of trouble."
+    },
+    {
+     "text": "They reel to and fro, and stagger like a drunken man, and are at their wits’ end. Then they cry unto the LORD in their trouble, and he bringeth them out of their distresses. He maketh the storm a calm, so that the waves thereof are still. Then are they glad because they be quiet; so he bringeth them unto their desired haven."
+    },
+    {
+     "small": "Verses 23 to 30",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "souls": {
+  "name": "the card in the Chapel of All Souls",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.29
+  ],
+  "pages": [
+   [
+    {
+     "title": "ALL SOULS",
+     "center": true,
+     "points": 44
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "This chapel is for praying for people who have died. All Souls' Day is November 2."
+    },
+    {
+     "text": "You may write a name in the book. The names are read aloud at the service on that day."
+    },
+    {
+     "text": "Altarpiece: the Crucifixion, with the Virgin, Saint John, Saint Jerome and Saint Mary Magdalene. Pietro Perugino, about 1482 to 1485."
+    }
+   ],
+   [
+    {
+     "title": "PSALM 23",
+     "center": true,
+     "points": 40
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "The LORD is my shepherd; I shall not want. He maketh me to lie down in green pastures: he leadeth me beside the still waters. He restoreth my soul: he leadeth me in the paths of righteousness for his name’s sake."
+    },
+    {
+     "text": "Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me; thy rod and thy staff they comfort me. Thou preparest a table before me in the presence of mine enemies: thou anointest my head with oil; my cup runneth over. Surely goodness and mercy shall follow me all the days of my life: and I will dwell in the house of the LORD for ever."
+    },
+    {
+     "small": "Psalm 23",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "joseph": {
+  "name": "the card in the Chapel of Saint Joseph",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.29
+  ],
+  "pages": [
+   [
+    {
+     "title": "SAINT JOSEPH",
+     "center": true,
+     "points": 44
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "Joseph, the husband of Mary, was a carpenter. He is the patron saint of workers and of families. His day is March 19."
+    },
+    {
+     "text": "Altarpiece: the Flight into Egypt. Vittore Carpaccio, about 1515."
+    },
+    {
+     "text": "North wall: the Holy Family on the Steps. A follower of Nicolas Poussin, 1648. Joseph sits in the shade with his compasses."
+    }
+   ],
+   [
+    {
+     "title": "PSALM 121",
+     "center": true,
+     "points": 40
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "I will lift up mine eyes unto the hills, from whence cometh my help. My help cometh from the LORD, which made heaven and earth. He will not suffer thy foot to be moved: he that keepeth thee will not slumber. Behold, he that keepeth Israel shall neither slumber nor sleep."
+    },
+    {
+     "text": "The LORD is thy keeper: the LORD is thy shade upon thy right hand. The sun shall not smite thee by day, nor the moon by night. The LORD shall preserve thee from all evil: he shall preserve thy soul. The LORD shall preserve thy going out and thy coming in from this time forth, and even for evermore."
+    },
+    {
+     "small": "Psalm 121",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "confession": {
+  "name": "the card on the confessional",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.29
+  ],
+  "pages": [
+   [
+    {
+     "title": "CONFESSIONS",
+     "center": true,
+     "points": 44
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "Saturdays, 4:00 to 5:00 in the afternoon.",
+     "center": true
+    },
+    {
+     "text": "The priest sits on the left. Kneel on the right.",
+     "center": true
+    },
+    {
+     "gap": 10
+    },
+    {
+     "text": "You may use this psalm to prepare. It is on the next page.",
+     "center": true
+    }
+   ],
+   [
+    {
+     "title": "PSALM 51",
+     "center": true,
+     "points": 40
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "Have mercy upon me, O God, according to thy lovingkindness: according unto the multitude of thy tender mercies blot out my transgressions."
+    },
+    {
+     "text": "Wash me throughly from mine iniquity, and cleanse me from my sin."
+    },
+    {
+     "text": "For I acknowledge my transgressions: and my sin is ever before me."
+    },
+    {
+     "text": "Create in me a clean heart, O God; and renew a right spirit within me."
+    },
+    {
+     "text": "Cast me not away from thy presence; and take not thy holy spirit from me."
+    },
+    {
+     "text": "Restore unto me the joy of thy salvation; and uphold me with thy free spirit."
+    },
+    {
+     "small": "Verses 1 to 3 and 10 to 12",
+     "center": true
     }
    ]
   ]
@@ -225,12 +481,12 @@
   "style": "letter",
   "size": [
    0.16,
-   0.18
+   0.2
   ],
   "pages": [
    [
     {
-     "title": "TWELVE LOAVES",
+     "title": "BREAD",
      "center": true,
      "points": 50
     },
@@ -238,11 +494,18 @@
      "line": 1
     },
     {
-     "text": "Free to anyone who is hungry. Filled every morning.",
+     "text": "Take a loaf if you need one. The cupboard is filled every morning.",
      "center": true
     },
     {
-     "small": "The Guild of Bakers",
+     "gap": 10
+    },
+    {
+     "text": "“Give us this day our daily bread.”",
+     "center": true
+    },
+    {
+     "small": "Matthew 6:11",
      "center": true
     }
    ]
@@ -252,8 +515,8 @@
   "name": "the list of the bosses",
   "style": "letter",
   "size": [
-   0.18,
-   0.24
+   0.2,
+   0.31
   ],
   "pages": [
    [
@@ -266,65 +529,13 @@
      "line": 1
     },
     {
-     "text": "The carved stones along the roof tell the story of Saint Maren."
+     "text": "A boss is the carved stone where the ribs of a vault meet. These seven tell the story of Saint Peter, from the crossing to this wall."
     },
     {
-     "text": "1. The lamp\n2. The frost\n3. The dark harbor\n4. The rope\n5. The eleven\n6. The morning\n7. The ringing"
+     "text": "1. Jesus calls him. Matthew 4:18-20\n2. The great catch of fish. Luke 5:1-11\n3. He walks on the water. Matthew 14:24-33\n4. He is given the keys. Matthew 16:13-19\n5. The rooster crows. Luke 22:54-62\n6. “Feed my sheep.” John 21:15-17\n7. An angel frees him from prison. Acts 12:1-11"
     },
     {
-     "small": "The first is by the crossing. The last is over the bridge."
-    }
-   ]
-  ]
- },
- "scales": {
-  "name": "the guild's card on the scales",
-  "style": "letter",
-  "size": [
-   0.16,
-   0.19
-  ],
-  "pages": [
-   [
-    {
-     "title": "A BAKER'S DOZEN",
-     "center": true,
-     "points": 44
-    },
-    {
-     "line": 1
-    },
-    {
-     "text": "The brass weight equals twelve loaves of full weight.",
-     "center": true
-    },
-    {
-     "text": "Bakers were fined for selling short weight, so they added a thirteenth loaf.",
-     "center": true
-    }
-   ]
-  ]
- },
- "level": {
-  "name": "a note on the mason's level",
-  "style": "note",
-  "size": [
-   0.15,
-   0.15
-  ],
-  "pages": [
-   [
-    {
-     "hand": "Push the line. If it comes to rest on the mark, the floor is level.",
-     "points": 54
-    },
-    {
-     "hand": "Checked every January.",
-     "points": 52
-    },
-    {
-     "hand": "Osric Lund",
-     "points": 52
+     "text": "The paintings in the gallery show the same stories."
     }
    ]
   ]

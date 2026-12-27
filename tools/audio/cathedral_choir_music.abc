@@ -1,7 +1,6 @@
 % The music of evensong, taken from the Open Hymnal Project, https://openhymnal.org (OpenHymnal2026.11.abc),
 % whose notes on these four say "copyright: public domain". Read by cathedral_choir.py. Only the first
-% verse of each is kept. The words of "melita" are William Whiting's of 1860, from Hymns Ancient and Modern,
-% 1861, on Wikisource, whose score there has the same notes.
+% verse of each is kept. In "adeste" the notes before a rest are held through it.
 
 X: canon
 C: Music: 'Tallis` Canon' Thomas Tallis, circa 1567.  Setting: "A Hymnal" (Episcopal), 1916.
@@ -37,29 +36,30 @@ w: Chase the shades of night a- way, Turn the * dark- ness in- to day.
 [V: S2V1]  B, A, G, E, | C C/B,/ A,2 | B, B, A, G, | C B,/A,/ G,2 |]
 [V: S2V2]  E, C, B,, A,, | C, C, F,2 | D,3/2 E,/ B,, C, | A,, B,, E,2 |]
 
-X: melita
-C: Music: 'Melita' John Bacchus Dykes, 1861.  Setting: "Hymns Ancient and Modern", 1869.
-C: Music copyright: public domain.  This score is a part of the Open Hymnal Project, 2006 Revision.
-S: Music source: Hymns Ancient and Modern, 1869 hymn 222.  Tune from Hymns Ancient and Modern, 1861.
+X: adeste
+C: Music: 'Adeste Fideles' or 'Portuguese Hymn' John F. Wade, 1743.  Setting: "A Hymnal" (Episcopal), 1916.
+C: Words: John F. Wade, circa 1743. Translated by Frederick Oakeley, 1841.
+C: copyright: public domain.  This score is a part of the Open Hymnal Project, 2007 Revision.
+S: Music source: "A Hymnal" (Episcopal), 1916 Hymn 72, alt.
 M: 4/4 % time signature
 L: 1/4 % default length
-K: C % key signature
-[V: S1V1]  [Q:1/4=100] C | E3/2 E/ G G | A A G G | c d B G |
-[V: S1V2]  C | C3/2 C/ E E | F F E G | G3/2 ^F/ G D/E/ |
-[V: S2V1]  E, | G,3/2 G,/ C3/2 B,/ | A,/B,/ C/D/ E D | C A, B, D/C/ |
-[V: S2V2]  C, | C,3/2 C,/ C, C, | F,/G,/ A,/B,/ C B, | A, D, G, B,,/C,/ |
-[V: S1V1]  G ^F G D | F3/2 F/ E E | G3/2 G/ ^F B |
-[V: S1V2]  D D D B, | D3/2 D/ C C | E3/2 E/ D ^F |
-[V: S2V1]  A, A, B, G, | G,3/2 G,/ G, G, | A,3/2 A,/ A, B, |
-[V: S2V2]  D, D, G, G, | B,,3/2 B,,/ C, C, | ^C,3/2 C,/ D, ^D, |
-[V: S1V1]  G ^F E A | G ^F E E | E3/2 E/ F F |
-[V: S1V2]  E3/2 ^D/ E3/2 ^F/ | E ^D E B, | _B,3/2 B,/ A, C |
-[V: S2V1]  B, A, B, C | B, B, G, G, | G,3/2 G,/ F, A, |
-[V: S2V2]  E, ^F, G, A, | B, B,, E, E, | C,3/2 C,/ F, F, |
-[V: S1V1]  ^F3/2 F/ G !sintro!G | G A G E | D3/2 C/ C !eintro!|]
-[V: S1V2]  C3/2 C/ =B, =F | E D E C | B,3/2 C/ C |]
-[V: S2V1]  A,3/2 A,/ G, D | C C C G, | F,3/2 E,/ E, |]
-[V: S2V2]  D,3/2 D,/ G, B,, | C, ^F,, G,, G,, | G,,3/2 C,/ C, |]
+K: G % key signature
+[V: S1V1] [Q:1/4=120] G | G2 D G | A2 D2 | B A B c | B2 A G |
+[V: S1V2]  D | D2 D D | D2 D2 | D D D E | D2 D B, |
+[V: S2V1]  B, | B,2 B, B, | A,2 A,2 | G, A, G, G, | G,2 F, G, |
+[V: S2V2]  G, | G,2 B, G, | F,2 F,2 | G, F, G, C, | D,2 D, E, |
+[V: S1V1]  G2 F E | F G A B | F2 E3/2 D/ | D4 | d2 c B |
+[V: S1V2]  B, ^C D ^C | D D D D | D2 ^C3/2 D/ | D4 | D2 E/F/ G |
+[V: S2V1]  G,2 A, A, | A, G, F, E, | A,2 G,3/2 F,/ | F,4 | B,2 C D |
+[V: S2V2]  E,2 D, A,, | D, B,, F,, G,, | A,,2 A,,3/2 D,/ | D,4 | B,2 A, G, |
+[V: S1V1]  c2 B2 | A B G A | F3/2 E/ D G | G F G A |
+[V: S1V2]  G F G2 | D D E E | D2 D D | D4 |
+[V: S2V1]  C2 D2 | A, G, B, C | A,3/2 G,/ F, B, | B, A, B, C |
+[V: S2V2]  A,2 G,2 | F, G, E, C, | D,2 D, B, | B, A, B, C |
+[V: S1V1]  G2 D B | B A B c | B2 A B | c B A G | F2 G c | B2 A3/2 G/ | G3 |]
+[V: S1V2]  D3 D | D D D D | D2 D G | F G D D/^C/ | D2 D E | D7/2 B,/ | B,3 |]
+[V: S2V1]  B,3 G, | G, F, G, A, | G,2 F, D | D D A, A, | A,2 G,2 | G,2 F,3/2 G,/ | G,3 |]
+[V: S2V2]  B,3 G, | G, F, G, A, | G,2 F, G, | A, G, F, E, | D, C, B,, C, | D,2 D,3/2 G,,/ | G,,3 |]
 
 X: conditor
 C: Music: 'Conditor Alme Siderum' Proper Sarum Melody.

@@ -78,19 +78,30 @@ func test_transept_clock() -> void:
 	await stand(clock, Vector3(1.2, 0, 1.6))
 	await use(clock.get_node(^"Crank") as Interactable, "the crank")
 	Input.action_press(&"fire")
-	await wait_until(func() -> bool: return clock.passed > 0.4, 20.0, "the boats to come out")
-	check(clock._boats.get_instance_transform(3).basis.get_scale().x > 0.5, "no boat is to be seen")
-	await wait_until(func() -> bool: return cathedral().has_kept("clock"), 30.0, "the procession")
+	await wait_until(func() -> bool: return clock.passed > 0.4, 30.0, "the apostles to come out")
+	check(clock._apostles.any(func(one: MeshInstance3D) -> bool: return one.visible), "no apostle is to be seen")
+	equal(clock._apostles.size(), 12, "apostles")
+	await wait_until(func() -> bool: return cathedral().has_kept("clock"), 45.0, "the procession")
 	Input.action_release(&"fire")
 	await press(&"leave")
 	check(clock.passed < 0.01, "the doors should have shut") # The crank may turn a moment longer.
 	cathedral().tell(&"hour", {"hour": 3})
 	check(clock.by_itself, "it did not follow the great clock")
-	await wait_until(func() -> bool: return clock.passed > 0.05, 5.0, "the boats to come out by themselves")
+	await wait_until(func() -> bool: return clock.passed > 0.05, 5.0, "the apostles to come out by themselves")
+
+
+func test_transept_church_year() -> void:
+	for q: Array in [["2025-04-20", "2024-12-01"], ["2026-04-05", "2025-11-30"], ["2027-03-28", "2026-11-29"], ["2038-04-25", "2037-11-29"]]: # Easter Day, and the Advent before it
+		var year := int(String(q[0]).left(4))
+		equal(CathedralTranseptSky.easter(year), int(Time.get_unix_time_from_datetime_string(q[0]) / 86400.0), "Easter in %d" % year)
+		equal(CathedralTranseptSky.advent(year - 1), int(Time.get_unix_time_from_datetime_string(q[1]) / 86400.0), "Advent in %d" % (year - 1))
+	for q: Array in [["2026-12-26", 1], ["2027-01-03", 1], ["2027-01-06", 2], ["2027-02-10", 3], ["2027-04-01", 4], ["2027-07-01", 5], ["2027-12-01", 0]]:
+		equal(CathedralTranseptSky.season(Time.get_unix_time_from_datetime_string("%sT12:00:00" % q[0]))[0], q[1], "the season on %s" % q[0])
+	check(CathedralTranseptSky.star_words(Time.get_unix_time_from_datetime_string("2026-12-25T12:00:00")).contains("Sagittarius"), "where the sun is at Christmas")
 
 
 func test_transept_brass() -> void:
-	var brass := await enter("TranseptBrassLost") as CathedralTranseptBrass
+	var brass := await enter("TranseptBrassCorp") as CathedralTranseptBrass
 	var rail := await enter("TranseptRail") as CathedralTranseptRail
 	await stand(brass, Vector3(0, 0, 1.2))
 	await use(_find(brass, "Lay paper"), "the brass")
@@ -103,31 +114,40 @@ func test_transept_brass() -> void:
 	_type(brass._station, KEY_3)
 	_type(brass._station, KEY_ENTER)
 	await physics_frames(3)
-	check(cathedral().has_kept("brass") and rail.hung.has("lost"), "it was not hung up")
+	check(cathedral().has_kept("brass") and rail.hung.has("corp"), "it was not hung up")
 	var saved: Dictionary = JSON.parse_string(JSON.stringify(rail.capture()))
 	rail.restore(saved)
 	await stand(rail, Vector3(1.2, 0, 1.0))
 	await use(_find(rail, "Take down"), "the rubbing")
 	check(Hands.has(rail, CathedralTranseptRail.ID), "it is not in the hand")
 	Hands.of(game.player).item.on_use.call(game.player)
-	check(rail._sheets.has("lost"), "it was not hung up again")
+	check(rail._sheets.has("corp"), "it was not hung up again")
 
 
 func test_transept_chapels() -> void:
-	var lamps := await enter("TranseptLamps") as CathedralTranseptLamps
-	await stand(lamps, Vector3(0, 0, 1.1))
-	await use(_find(lamps, "Light the Homeward"), "the twelfth lamp")
-	check(CathedralTranseptLamps.LAST in lamps.lit, "it did not light")
-	game.player.place(game.player.global_position, lamps.global_rotation.y + PI, 0.0) # Look away
-	await wait_until(func() -> bool: return not CathedralTranseptLamps.LAST in lamps.lit, CathedralTranseptLamps.SOON + 10.0, "the twelfth lamp to go out")
-	var harbor := await enter("TranseptHarbor") as CathedralTranseptHarbor
-	await stand(harbor, Vector3(0, 0, 0.8))
-	await use(_find(harbor, "Fold"), "the paper")
-	equal(harbor.afloat, 4, "boats")
+	var votives := await enter("TranseptVotives") as CathedralTranseptVotives
+	await stand(votives, Vector3(0, 0, 1.1))
+	var before := votives.lit.size()
+	await use(_find(votives, "Light a candle"), "a candle")
+	equal(votives.lit.size(), before + 1, "candles burning")
+	var card := await enter("TranseptSoulsStand") as CathedralTranseptReading
+	await stand(card, Vector3(0, 0, 0.8))
+	await use(_find(card, "Hear Psalm 23"), "the reading")
+	check(card.is_playing(), "nothing is read")
+	card.play()
+	check(not card.is_playing(), "the reading did not stop")
+	for node: Node in card.get_parent().get_children():
+		if node is CathedralTranseptReading:
+			for line: String in (node as CathedralTranseptReading).lines:
+				check(not Voice.text_of("cathedral_transept/" + line).is_empty(), "%s has no words" % line)
 	var ship := await enter("TranseptShipGreat") as CathedralTranseptShip
 	await stand(ship, Vector3(0, 0, -0.9))
 	await use(_find(ship, "sailing"), "the ship's cord")
 	check(ship.is_processing(), "the ship hangs still")
+	var picture := await enter("TranseptPictureGalilee") as CathedralTranseptPicture
+	await stand(picture, Vector3(0, -1.5, 1.5))
+	await use(picture.get_node(^"Station") as Interactable, "the picture")
+	await press(&"leave")
 	var book := await enter("TranseptBook") as CathedralTranseptBook
 	await stand(book, Vector3(0, -1.0, 0.8))
 	await use(book.get_node(^"Station") as Interactable, "the book")
@@ -138,24 +158,22 @@ func test_transept_chapels() -> void:
 	equal(book.lines()[-1][1], "Nan", "the last name")
 
 
-func test_transept_booth() -> void:
-	var booth := await enter("TranseptBooth") as CathedralTranseptBooth
-	await stand(booth, Vector3(-0.62, 0, 1.6))
-	var seat := booth._seats.filter(func(q: Seat) -> bool: return q.position.x < 0.0)[0] as Seat
-	seat.use(game.player)
-	await wait_until(func() -> bool: return Captions.is_asking(booth), 20.0, "the list of recordings")
-	booth.play(2)
-	check(booth._voice.is_speaking(), "nothing plays")
-	await wait_until(func() -> bool: return Captions.is_asking(booth), 90.0, "the recording to end")
-	booth.play(0)
-	game.player.stand()
-	await physics_frames(5)
-	equal(booth.side, -1, "who sits there")
-	check(not Captions.is_asking(booth), "the list stayed on screen")
-	check(not booth._voice.is_speaking(), "the recording went on")
+func test_transept_confessional() -> void:
+	var confessional := await enter("TranseptConfessional") as CathedralTranseptConfessional
+	await stand(confessional, Vector3(0.62, 0, 1.6))
+	await use(_find(confessional, "Draw the curtain"), "the curtain")
+	check(true in confessional._drawn, "the curtain did not move")
+	var seats := confessional.get_children().filter(func(one: Node) -> bool: return one is Seat)
+	equal(seats.size(), 2, "places")
+	for seat: Seat in seats:
+		seat.use(game.player)
+		await physics_frames(5)
+		check(game.player.seat != null, "nobody sits there")
+		game.player.stand()
+		await physics_frames(5)
 
 
-func test_transept_guilds() -> void:
+func test_transept_dole() -> void:
 	var dole := await enter("TranseptDole") as CathedralTranseptDole
 	await stand(dole, Vector3(0, 0, 1.25))
 	await use(_find(dole, "Open"), "the cupboard")
@@ -163,16 +181,6 @@ func test_transept_guilds() -> void:
 	await use(_find(dole, "Take a loaf"), "a loaf")
 	check(Hands.has(dole, "loaf"), "no loaf in the hand")
 	Hands.of(game.player).discard()
-	var scales := await enter("TranseptScales") as CathedralTranseptScales
-	await stand(scales, Vector3(0.5, 0, 0.9))
-	for i: int in 8:
-		await use(_find(scales, "Put a loaf"), "a loaf for the pan")
-	equal(scales.loaves, 13, "loaves")
-	equal(scales._goal(), 0.0, "the beam")
-	var dough := await enter("TranseptDough") as CathedralTranseptDough
-	await stand(dough, Vector3(-0.2, 0, 0.8))
-	await use(_find(dough, "bell stamp"), "a stamp")
-	equal(dough.pressed, [3], "what is pressed")
 
 
 func test_transept_telescope() -> void:
@@ -185,6 +193,6 @@ func test_transept_telescope() -> void:
 		await get_tree().process_frame
 		await get_tree().process_frame
 	equal(scope.seen.size(), 7, "bosses found")
-	var boss := await enter("TranseptBossEleven", 77)
+	var boss := await enter("TranseptBoss5", 77)
 	check(boss.global_position.distance_to(scope.to_global(scope.place(4))) < 0.2, "the telescope points beside the boss")
 	await press(&"leave")

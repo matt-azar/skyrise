@@ -1,0 +1,18 @@
+[gd_scene format=3]
+; built from c2b1f40ae1c8ebe978e87ec122f62637 as 3869e33b86a97daebb6dfa5dec8a99d4
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/cloister_prints.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/cathedral/cloister_look.gd" id="ext_2"]
+
+[node name="CathedralCloisterAnnunciation" type="StaticBody3D" unique_id=155167784]
+script = ExtResource("ext_2")
+
+[node name="CloisterPrints0" parent="." unique_id=1486251287 instance=ExtResource("ext_1")]
+
+[node name="nativity" parent="CloisterPrints0" index="1" unique_id=202555969]
+visible = false
+
+[node name="censer" parent="CloisterPrints0" index="2" unique_id=1526492937]
+visible = false
+
+[editable path="CloisterPrints0"]

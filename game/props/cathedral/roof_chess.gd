@@ -5,7 +5,7 @@ extends Prop
 
 const SQUARE := 0.0579
 const BOARDS: Array[String] = ["6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1", "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 1", "6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1", "7k/R7/5N2/8/8/8/8/6K1 w - - 0 1"]
-const WORDS: Array[String] = ["Checkmate. The next problem will come by post.", "Checkmate. The next problem will come by post.", "Checkmate. The next problem will come by post.", "Checkmate. That was the last problem."]
+const WORDS: Array[String] = ["Checkmate.", "Checkmate.", "Checkmate.", "Checkmate.", "Checkmate."]
 const NAMES: Array[String] = ["", "pawn", "knight", "bishop", "rook", "queen", "king"]
 
 @export var high := 0.0
@@ -46,7 +46,7 @@ func _ready() -> void:
 	_station.began.connect(func() -> void:
 		_picked = -1
 		set_process(true)
-		Captions.say(self, "White to move and mate in one." if not done else "This problem is solved. The next will come by post.", 3.0))
+		Captions.say(self, "White to move and mate in one." if not done else "This problem is solved.", 3.0))
 	_station.finished.connect(func() -> void:
 		_ring.hide()
 		_held_ring.hide()
@@ -63,7 +63,7 @@ func capture() -> Dictionary:
 func restore(state: Dictionary) -> void:
 	board = int(state.get("board", 0)) % BOARDS.size()
 	if bool(state.get("done", false)):
-		board = (board + 1) % BOARDS.size() # The post has come.
+		board = (board + 1) % BOARDS.size() # Somebody sets up the next one.
 	done = false
 	_lay_out()
 

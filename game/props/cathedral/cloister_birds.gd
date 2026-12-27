@@ -1,8 +1,8 @@
 class_name CathedralCloisterBirds
 extends Prop
-## Three small birds. They keep their distance, unless there are crumbs. The origin is the well's foot.
+## Three small birds. They keep their distance, unless there is seed. The origin is the well's foot.
 
-const PERCHES: Array[Vector3] = [Vector3(0, 2.37, -0.5), Vector3(0, 2.37, 0.35), Vector3(-1.55, 3.29, 1.6), Vector3(1.6, 3.27, -1.2), Vector3(0.7, 3.24, -6.0), Vector3(-1.55, 3.29, 4.2), Vector3(0.55, 0.05, -3.0), Vector3(-0.7, 0.05, -4.7), Vector3(1.6, 3.27, 3.3)]
+const PERCHES: Array[Vector3] = [Vector3(0, 2.37, -0.5), Vector3(0, 2.37, 0.35), Vector3(-1.55, 3.29, 6.25), Vector3(1.6, 3.27, 3.45), Vector3(0.7, 3.24, -1.35), Vector3(-1.55, 3.29, 8.85), Vector3(-1.1, 0.05, 0.1), Vector3(1.2, 0.05, 1.2), Vector3(1.6, 3.27, 7.95)]
 const SHY := 2.4
 
 var _birds: Array[Bird] = []
@@ -33,7 +33,7 @@ func _ready() -> void:
 		_birds.append(bird)
 
 
-## Scatters crumbs at a point in the world. The birds come down to it.
+## Scatters seed at a point in the world. The birds come down to it.
 func feed(at: Vector3) -> void:
 	var here := to_local(at)
 	for i: int in _birds.size():

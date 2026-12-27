@@ -164,11 +164,11 @@ def bench_seat():
 def stores():
     """The blowers' shelf: oil, leather, a lamp and their mugs."""
     q = [s(0.05, 1.7, 0.4, side * 0.95, 0, 0, BENCH) for side in (-1, 1)] + [s(1.9, 0.035, 0.4, 0, y, 0, BENCH) for y in (0.12, 0.62, 1.12, 1.6)]
-    q += [cyl(0.13, 0.17, -0.7, 0.655, 0.05, "#5f6c3a r0.4 m0.4"), lathe([[0.065, 0], [0.012, 0.06], [0.006, 0.2]], -0.7, 0.825, 0.05, "#5f6c3a r0.4 m0.4", 10), cyl(0.1, 0.2, -0.5, 0.655, -0.03, TINPLATE), cyl(0.18, 0.12, -0.2, 0.655, 0.02, "#7d5a32 r0.6")]
+    tins = [model("basement_oil_can_copper", -0.72, 0.655, 0.05, 25), model("basement_can_green", -0.48, 0.655, -0.02, 10), model("basement_can_ochre", -0.29, 0.655, 0.03, -35), model("basement_cracker_tin", 0.0, 1.155, 0, 12), model("basement_fire_bucket", -0.55, 0.155, 0.02, 30), *[model("basement_mug_" + c, x, 1.155, 0.06, yaw) for c, x, yaw in (("blue", -0.75, 20), ("white", -0.62, -30), ("green", -0.48, 50))]]
     q += [cyl(0.1, 0.55, 0.45, 0.62 + 0.03 - 0.22, 0.0, "#c9b48c r0.85", turn=[0, 0, 90]), cyl(0.12, 0.6, 0.45, 0.5, 0.12, "#b89a6c r0.9", turn=[0, 0, 90]), cyl(0.11, 0.5, 0.42, 0.58, -0.1, "#d8c7a2 r0.85", turn=[0, 0, 90])] # Rolled hides
-    q += [cyl(0.08, 0.09, x, 1.155, 0.06, m) for x, m in ((-0.75, "#1f3f94 r0.4"), (-0.62, "#d9d3c4 r0.4"), (-0.5, "#d9d3c4 r0.4"))] + [cyl(0.13, 0.19, 0.0, 1.155, 0, TINPLATE), b(0.34, 0.16, 0.22, 0.5, 1.155, 0, SPLIT)]
-    q += [cyl(0.28, 0.3, -0.55, 0.155, 0.02, RED), cyl(0.25, 0.01, -0.55, 0.43, 0.02, "#b9a77f r1"), b(0.42, 0.3, 0.3, 0.4, 0.155, 0, SPLIT)]
-    return prop(q)
+    q += [b(0.34, 0.16, 0.22, 0.5, 1.155, 0, SPLIT)]
+    q += [b(0.42, 0.3, 0.3, 0.4, 0.155, 0, SPLIT)]
+    return prop(q, models=tins)
 
 
 def crates():
@@ -229,9 +229,9 @@ def chair():
 def table():
     q = [s(1.9, 0.045, 0.95, 0, 0.72, 0, BENCH, r=0.01), *legs(1.8, 0.85, 0.72, SPLIT, 0.07), b(1.7, 0.09, 0.03, 0, 0.62, 0.4, BENCH), b(1.7, 0.09, 0.03, 0, 0.62, -0.4, BENCH), hit(1.8, 0.7, 0.85, 0, 0, 0)]
     q += [cyl(0.05, 0.8, 0.35, 0.39, -0.36, PAPER, turn=[0, 0, 90]), cyl(0.06, 0.7, 0.3, 0.445, -0.3, "#c9b48c r0.9", turn=[0, 0, 90])]
-    q += [cyl(0.07, 0.1, 0.78, 0.765, -0.32, "#d9d3c4 r0.4")] + [cyl(0.008, 0.17, 0.77 + 0.012 * i, 0.78, -0.33 + 0.01 * i, m, turn=[0, 0, 8 * i - 8]) for i, m in enumerate((RUBY, BLUE, AMBER))]
-    q += [b(0.5, 0.004, 0.035, -0.1, 0.766, 0.2, PALEOAK, turn=[0, 14, 0]), sph(0.09, 0.06, 0.09, -0.8, 0.765, -0.3, BRASS, 12)]
-    return prop(q)
+    q += [cyl(0.008, 0.17, 0.77 + 0.012 * i, 0.78, -0.33 + 0.01 * i, m, turn=[0, 0, 8 * i - 8]) for i, m in enumerate((RUBY, BLUE, AMBER))]
+    q += [b(0.5, 0.004, 0.035, -0.1, 0.766, -0.18, PALEOAK, turn=[0, 8, 0]), sph(0.09, 0.06, 0.09, -0.8, 0.765, -0.3, BRASS, 12)]
+    return prop(q, models=[model("basement_mug_white", 0.77, 0.765, -0.32, 120)])
 
 
 def pipe_rack():
@@ -251,10 +251,10 @@ def glue_bench():
     """Wooden pipes glued up in cramps, a glue pot and the smallest pipe there is, in its tray."""
     q = [s(1.7, 0.06, 0.6, 0, 0.82, 0, BENCH, r=0.01), *legs(1.6, 0.52, 0.82, SPLIT, 0.08), b(1.5, 0.03, 0.4, 0, 0.25, 0, SPLIT), hit(1.7, 0.85, 0.55, 0, 0, 0)]
     q += [b(1.2, 0.1, 0.12, -0.15, 0.88, -0.16, "cathedral_pipes_deal"), *[b(0.035, 0.17, 0.03, x, 0.88, -0.16 + side * 0.09, IRON) for x in (-0.6, -0.15, 0.3) for side in (-1, 1)], *[b(0.03, 0.02, 0.2, x, 1.0, -0.16, IRON) for x in (-0.6, -0.15, 0.3)]]
-    q += [cyl(0.14, 0.13, 0.65, 0.88, 0.02, "#8a4b2a r0.35 m0.8"), cyl(0.12, 0.006, 0.65, 0.995, 0.02, "#6b4318 r0.2"), cyl(0.014, 0.24, 0.68, 0.94, 0.02, SPLIT, turn=[0, 0, -20])]
+    q += [cyl(0.014, 0.24, 0.66, 0.90, 0.02, SPLIT, turn=[0, 0, -20])]
     q += [b(0.26, 0.012, 0.13, -0.5, 0.88, 0.17, "cathedral_cobalt_loose"), b(0.28, 0.02, 0.01, -0.5, 0.88, 0.24, SPLIT), b(0.28, 0.02, 0.01, -0.5, 0.88, 0.1, SPLIT)]
-    q += [cyl(0.4, 0.3, 0.45, 0.28, 0, SPLIT)] + [b(0.24, 0.05 + 0.02 * i, 0.18, -0.4 + 0.02 * i, 0.28 + 0.06 * i, 0, [DEAL, PALEOAK][i % 2]) for i in range(3)]
-    return prop(q, script=S + "whistle")
+    q += [b(0.24, 0.05 + 0.02 * i, 0.18, -0.4 + 0.02 * i, 0.28 + 0.06 * i, 0, [DEAL, PALEOAK][i % 2]) for i in range(3)]
+    return prop(q, script=S + "whistle", models=[model("brass_pot_01", 0.65, 0.88, 0.02, 40, 0.5), model("wooden_bucket_01", 0.45, 0.28, 0, 20, 0.62)])
 
 
 def shelf_pipes():
@@ -293,10 +293,8 @@ def toolboard():
         r = 0.02 + 0.011 * i
         q += [lathe([[0, 0], [r, 0], [0.004, r * 3.1]], -0.5 + 0.13 * i, 0.03, 0.055, BRASS, 12)]
     q += [b(0.02, 0.26 + 0.03 * i, 0.014, -0.52 + 0.09 * i, 0.42, 0.04, TINPLATE) for i in range(4)] + [b(0.032, 0.11, 0.03, -0.52 + 0.09 * i, 0.68 + 0.0 * i, 0.045, "#6f2f22 r0.5") for i in range(4)]
-    q += [tube([[0.0, 0.7, 0], [-0.07, 0.36, 0]], 0.007, IRON, 0.12, 0, 0.04), tube([[0.0, 0.7, 0], [0.07, 0.36, 0]], 0.007, IRON, 0.12, 0, 0.04), sph(0.04, 0.04, 0.03, 0.12, 0.68, 0.04, BRASS, 10)] # Compasses
-    q += [flat([[-0.16, 0], [0.18, 0.04], [0.18, 0.09], [-0.16, 0.13]], 0.004, 0.42, 0.52, 0.035, TINPLATE), b(0.1, 0.12, 0.024, 0.54, 0.53, 0.04, "#6f2f22 r0.5", r=0.01)] # A saw
-    q += [b(0.03, 0.26, 0.026, 0.34, 0.16, 0.045, SPLIT), b(0.05, 0.05, 0.11, 0.34, 0.4, 0.07, IRON), b(0.2, 0.05, 0.05, 0.5, 0.2, 0.05, "#6f4a2a r0.4", r=0.01), b(0.01, 0.08, 0.03, 0.5, 0.24, 0.05, TINPLATE, turn=[0, 0, 30])]
-    return prop(q)
+    q += [tube([[0.0, 0.7, 0], [-0.07, 0.36, 0]], 0.007, IRON, -0.06, 0, 0.04), tube([[0.0, 0.7, 0], [0.07, 0.36, 0]], 0.007, IRON, -0.06, 0, 0.04), sph(0.04, 0.04, 0.03, -0.06, 0.68, 0.04, BRASS, 10)] # Compasses
+    return prop(q, models=[model("handsaw_wood", 0.12, 0.60, 0.045, 90, 0.8), model("cross_pein_hammer", 0.24, 0.30, 0.045), model("wooden_hammer_01", 0.45, 0.30, 0.045)])
 
 
 def lamp(drop):
@@ -329,8 +327,8 @@ def mat():
 
 
 PROPS = {
-    "cathedral_pipes_case": prop([hit(6.0, 3.2, 1.9, 0, 0, -0.9), hit(0.8, 5.0, 0.8, 2.45, 3.0, -0.1), hit(0.8, 5.0, 0.8, -2.45, 3.0, -0.1)], models=[part("case")]),
-    "cathedral_pipes_chair": prop([hit(3.1, 1.9, 0.4, 0, -0.3, 0.2)], models=[part("chair")]),
+    "cathedral_pipes_case": prop([hit(6.0, 3.2, 1.9, 0, 0, -0.9), hit(0.8, 5.0, 0.8, 2.45, 3.0, -0.1), hit(0.8, 5.0, 0.8, -2.45, 3.0, -0.1)], models=[part("case"), *[{**model("cathedral_pipes_angel", side * 2.45, 7.74, 0, side * -14), "scale": 0.95} for side in (-1, 1)]]),
+    "cathedral_pipes_chair": prop([hit(3.1, 1.9, 0.4, 0, -0.3, 0.2)], models=[part("chair"), model("cathedral_pipes_david", -1.33, 1.93, 0.18, 0, 0.9), model("cathedral_pipes_solomon", 1.33, 1.93, 0.18, 180, 0.9)]),
     "cathedral_pipes_chest_nb": chest(3.2, 0.85, 0.86, NORTH_BACK, action=True), "cathedral_pipes_chest_nf": chest(3.0, 0.5, 0.62, NORTH_FRONT),
     "cathedral_pipes_chest_sb": chest(2.3, 0.55, 0.8, SOUTH_BACK), "cathedral_pipes_chest_sf": chest(3.0, 0.62, 0.62, SOUTH_FRONT), "cathedral_pipes_chest_bass": chest(1.75, 0.45, 0.2 + 0.1, BASS),
     "cathedral_pipes_action": prop([], script=S + "action"), "cathedral_pipes_shutters_north": shutters(-1), "cathedral_pipes_shutters_south": shutters(1), "cathedral_pipes_lung": prop([], script=S + "reservoir"), "cathedral_pipes_tuning": tuning(),
@@ -362,10 +360,10 @@ def place():
         K("blower", "blower", -16.9, -13.6, 0, wheel_at=[-0.62, 0.95, 0.33], switch_at=[1.75, 1.35, -1.2]), K("reservoir", "reservoir", -18.75, -9.0, 90, size=[3.0, 0.8, 1.6], base=0.34, folds=2, weights=8, scale_mark=True),
         K("ducts", "ducts", -18.75, -9.0, 90), K("bellows", "bellows", -18.5, -3.55, 90), K("gauge", "gauge", -16.95, -6.35, 90), K("bench", "bench", -12.72, -3.3, -90), K("stores", "stores", -14.0, -14.58, 0),
         K("crates", "crates", -13.1, -1.0, -90), K("print_bellows", "print", -12.46, -5.4, -90, picture="bellows", height=0.5, at=[0, 1.6, 0]),
-        paper("pipes_rules", -12.46, -3.3, -90, 1.62, "cathedral_pipes/rules", standing=True), paper("pipes_switch_card", -14.72, -14.83, 0, 1.45, "cathedral_pipes/switch", standing=True), paper("pipes_tally", -12.7, -2.72, -80, 0.485, "cathedral_pipes/tally"),
+        paper("pipes_rules", -12.46, -3.3, -90, 1.62, "cathedral_pipes/rules", standing=True), paper("pipes_switch_card", -15.74, -14.83, 0, 1.5, "cathedral_pipes/switch", standing=True), paper("pipes_tally", -12.7, -2.72, -80, 0.485, "cathedral_pipes/tally"),
         K("stack", "stack", -18.25, 0.3, 0), K("grate", "grate", -15.3, -9.6), K("mat", "mat", -16.15, -3.55, 90),
         K("lamp_d", "lamp_short", -16.2, -11.4, 0, 3.2), K("lamp_e", "lamp_short", -15.6, -3.6, 0, 3.2), K("lamp_f", "lamp_short", -14.6, -7.6, 0, 3.2),
-        carve("pipes_names", -12.46, -7.2, -90, 1.5, "HELD UP THE WIND", 0.07, material=GILT)]
+        *[carve("pipes_label_" + id, x, z, yaw, y, text, 0.17, material="#221a14 r0.9") for id, x, z, yaw, y, text in (("blower", -16.9, -14.86, 0, 2.45, "ORGAN BLOWER"), ("reservoir", -19.86, -9.0, 90, 2.45, "WIND RESERVOIR"), ("bellows", -19.86, -3.55, 90, 2.45, "HAND BELLOWS"))]]
     shop = on(GALLERIES,
         K("casting", "casting", -19.1, -3.75, 90), K("planing", "planing", -15.95, -5.2, 90), K("voicing", "voicing", -17.6, -14.35, 0), K("voicing_stool", "stool", -18.35, -13.55), K("stool", "stool", -14.9, -4.4),
         K("rack", "rack", -12.75, -5.3, -90, pipes=RACK), K("timber", "timber", -12.78, -1.4, 90), K("glue", "glue", -19.5, -10.6, 90, at=[-0.5, 0.892, 0.17]), K("table", "table", -14.1, -13.75, 0), K("chair_drawings", "seat", -14.2, -12.85, 180),
@@ -374,7 +372,7 @@ def place():
         K("trestles", "trestles", -16.2, -9.3, 0), K("rafters", "rafters", -16.15, -6.85), K("tools_a", "toolboard", -19.83, -9.25, 90, 1.25), K("tools_b", "toolboard", -19.83, -4.45, 90, 1.35),
         K("lamp_a", "lamp", -16.0, -4.6, 0, 3.28), K("lamp_b", "lamp", -14.3, -12.3, 0, 3.28), K("lamp_c", "lamp", -17.6, -12.8, 0, 3.28),
         paper("pipes_drawing", -14.35, -13.6, 4, 0.768, "cathedral_pipes/drawing"), paper("pipes_letter_quill", -13.55, -13.55, -12, 0.768, "cathedral_pipes/quill"), paper("pipes_letter_strake", -14.88, -13.75, 14, 0.768, "cathedral_pipes/strake"),
-        paper("pipes_voicer", -18.3, -14.22, -10, 0.955, "cathedral_pipes/voicing"), paper("pipes_recipe", -19.83, -6.75, 90, 1.5, "cathedral_pipes/metal", standing=True), paper("pipes_boats", -19.35, -10.95, 80, 0.885, "cathedral_pipes/twelfth"))
+        paper("pipes_voicer", -18.3, -14.22, -10, 0.934, "cathedral_pipes/voicing"), paper("pipes_recipe", -19.83, -6.75, 90, 1.5, "cathedral_pipes/metal", standing=True))
     lights = on(GALLERIES,
         glow("pipes_case_low", -16.9, 6.2, 3.4, 1.0, 7), glow("pipes_case_low2", -16.9, 10.1, 3.4, 1.0, 7), glow("pipes_case_high", -16.8, 5.9, 7.2, 0.8, 5.5), glow("pipes_case_high2", -16.8, 10.4, 7.2, 0.8, 5.5),
         glow("pipes_north", -19.3, 3.2, 2.2, 0.7, 4.5), glow("pipes_north_b", -16.1, 2.0, 2.2, 0.8, 5), glow("pipes_south", -15.9, 14.2, 2.2, 0.9, 5.5),
@@ -384,6 +382,7 @@ def place():
 
 
 VIEWS = [
+    {"name": "angel", "level": 78, "at": [-15.2, 1.67, 4.0], "yaw": 121, "pitch": 26, "fov": 40},
     {"name": "use_tuning", "level": 77, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/PipesTuning/Station", "use": True}, {"name": "use_voicing", "level": 77, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/PipesVoicing/Station", "use": True},
     {"name": "use_casting", "level": 77, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/PipesCasting/Station", "use": True}, {"name": "use_planing", "level": 77, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/PipesPlaning/Station", "use": True},
     {"name": "nave", "level": 76, "at": [-1.0, 1.67, 8.15], "yaw": 90, "pitch": 22}, {"name": "far", "level": 76, "at": [9.0, 1.67, 8.15], "yaw": 90, "pitch": 13, "fov": 40}, {"name": "loft", "level": 77, "at": [-14.2, 1.67, 9.9], "yaw": 72, "pitch": 24},

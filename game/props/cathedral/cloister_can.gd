@@ -55,14 +55,8 @@ static func make() -> Held:
 
 ## Points its spout along -x.
 static func _shape(to: Node3D) -> void:
-	const TIN := "#5f7078 r0.45 m0.6"
-	var made := BowlingAssembly.new()
-	made.lathe([Vector2(0, 0), Vector2(0.095, 0), Vector2(0.1, 0.01), Vector2(0.092, 0.17), Vector2(0.098, 0.18), Vector2(0.09, 0.182), Vector2(0.085, 0.17), Vector2(0, 0.12)], Vector3.ZERO, TIN)
-	made.tube([Vector3(-0.08, 0.05, 0), Vector3(-0.17, 0.11, 0), Vector3(-0.27, 0.21, 0)], 0.012, TIN)
-	made.lathe([Vector2(0, 0), Vector2(0.012, 0), Vector2(0.036, 0.03), Vector2(0.03, 0.038), Vector2(0, 0.042)], Vector3(-0.285, 0.21, 0), CathedralCloister.BRASS, Vector3(0, 0, 48))
-	made.tube([Vector3(0.09, 0.03, 0), Vector3(0.16, 0.08, 0), Vector3(0.16, 0.18, 0), Vector3(0.09, 0.235, 0), Vector3(-0.02, 0.25, 0), Vector3(-0.08, 0.18, 0)], 0.007, TIN)
-	made.tube([Vector3(-0.09, 0.15, 0), Vector3(-0.2, 0.165, 0)], 0.005, TIN)
-	var node := MeshInstance3D.new()
-	node.mesh = made.build()
-	node.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
-	to.add_child(node)
+	var can := (load("res://art/models/watering_can_metal_01/watering_can_metal_01.gltf") as PackedScene).instantiate() as Node3D
+	can.rotation.y = -PI / 2.0
+	for node: Node in can.find_children("*", "GeometryInstance3D", true, false):
+		(node as GeometryInstance3D).gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+	to.add_child(can)

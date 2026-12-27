@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/props.schema.json",
   "props": {
-    "cathedral_choir_screen": {"models": [{"scene": "res://art/models/cathedral/choir_screen.glb", "at": [0, 0, 0]}], "boxes": [
+    "cathedral_choir_screen": {"models": [{"scene": "res://art/models/cathedral/choir_screen.glb", "at": [0, 0, 0]}, {"scene": "res://art/models/cathedral_choir_figures/cathedral_choir_figures.gltf", "at": [0, 3.81, 0], "turn": [0, 180, 0], "only": ["crucifix"]}], "boxes": [
       {"size": [1.55, 3.42, 0.12], "at": [-2.095, 0, 0], "material": "none"},
       {"size": [1.55, 3.42, 0.12], "at": [2.095, 0, 0], "material": "none"},
       {"size": [5.74, 0.55, 0.2], "at": [0, 3.42, 0], "material": "none"}
@@ -69,8 +69,8 @@
       {"size": [0.5, 0.5, 0.5], "at": [0, 0, 0], "material": "none"},
       {"size": [0.2, 2.3, 0.2], "at": [0, 0, 0], "material": "none"}
     ]},
-    "cathedral_choir_gull": {"script": "res://game/props/cathedral/choir_gull.gd", "models": [{"scene": "res://art/models/cathedral/choir_gull.glb", "at": [0, 0, 0]}], "boxes": [
-      {"size": [0.44, 1.05, 0.44], "at": [0, 0, 0], "material": "none"}
+    "cathedral_choir_lectern": {"script": "res://game/props/cathedral/choir_lectern.gd", "models": [{"scene": "res://art/models/cathedral/choir_lectern.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [0.56, 1.25, 0.46], "at": [0, 0, 0], "material": "none"}
     ]},
     "cathedral_choir_steps": {"merge": true, "lods": true, "boxes": [
       {"size": [4.1, 0.15, 5.4], "at": [0, 0, 0], "material": "cathedral_checker"},
@@ -85,20 +85,36 @@
       {"size": [0.05, 0.045, 3.54], "at": [-0.045, 0.404, 0], "material": "cathedral_carved", "radius": 0.018, "solid": false},
       {"size": [2.1, 0.045, 0.05], "at": [1, 0.404, -1.745], "material": "cathedral_carved", "radius": 0.018, "solid": false},
       {"size": [2.1, 0.045, 0.05], "at": [1, 0.404, 1.745], "material": "cathedral_carved", "radius": 0.018, "solid": false},
-      {"size": [0.62, 0.008, 2.2], "at": [0.3, 0.45, 0], "material": "cathedral_choir_blue", "radius": 0.003, "solid": false}
+      {"size": [0.56, 0.008, 2.3], "at": [0.3, 0.45, 0], "material": "#6d1822 r0.95", "radius": 0.003, "solid": false},
+      {"size": [0.03, 0.0095, 2.24], "at": [0.055, 0.45, 0], "material": "#b28840 r0.6 m0.3", "radius": 0.003, "solid": false},
+      {"size": [0.03, 0.0095, 2.24], "at": [0.545, 0.45, 0], "material": "#b28840 r0.6 m0.3", "radius": 0.003, "solid": false}
     ]},
-    "cathedral_choir_altar": {"script": "res://game/props/cathedral/choir_altar.gd", "models": [{"scene": "res://art/models/cathedral/choir_altar.glb", "at": [0, 0, 0]}], "boxes": [
+    "cathedral_choir_altar": {"script": "res://game/props/cathedral/choir_altar.gd", "models": [{"scene": "res://art/models/cathedral/choir_altar.glb", "at": [0, 0, 0]}, {"scene": "res://art/models/cathedral/choir_tabernacle.glb", "at": [0, 1, -0.22]}], "boxes": [
       {"size": [2.62, 1, 0.86], "at": [0, 0, 0], "material": "none"}
     ]},
-    "cathedral_choir_reredos": {"models": [{"scene": "res://art/models/cathedral/choir_reredos.glb", "at": [0, 0, 0]}], "boxes": [
-      {"size": [3.4, 2.1, 0.26], "at": [0, 0, 0.13], "material": "none"}
+    "cathedral_choir_reredos": {"models": [{"scene": "res://art/models/cathedral/choir_reredos.glb", "at": [0, 0, 0]}, {"scene": "res://art/models/cathedral_choir_figures/cathedral_choir_figures.gltf", "at": [-2.0425, 1.105, 0.3], "only": ["peter"]}, {"scene": "res://art/models/cathedral_choir_figures/cathedral_choir_figures.gltf", "at": [2.0425, 1.105, 0.3], "turn": [0, -25, 0], "only": ["paul"]}], "boxes": [
+      {"size": [3.3, 3, 0.26], "at": [0, 0, 0.13], "material": "none"},
+      {"size": [0.94, 3, 0.44], "at": [-2.06, 0, 0.22], "material": "none"},
+      {"size": [0.94, 3, 0.44], "at": [2.06, 0, 0.22], "material": "none"}
+    ]},
+    "cathedral_choir_rail": {"script": "res://game/props/cathedral/choir_rail.gd", "models": [{"scene": "res://art/models/cathedral/choir_rail.glb", "at": [0, 0, 0]}], "seats": [{"at": [-0.66, 0.09, -0.33], "size": [0.6, 0.5, 0.36], "yaw": 0}, {"at": [0, 0.09, -0.33], "size": [0.6, 0.5, 0.36], "yaw": 0}, {"at": [0.66, 0.09, -0.33], "size": [0.6, 0.5, 0.36], "yaw": 0}], "boxes": [
+      {"size": [2.06, 0.74, 0.14], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.62, 0.085, 0.27], "at": [-0.66, 0, -0.31], "material": "#6d1822 r0.95", "radius": 0.034, "solid": false},
+      {"size": [0.56, 0.008, 0.012], "at": [-0.66, 0.04, -0.444], "material": "#b28840 r0.6 m0.3", "radius": 0.003, "solid": false},
+      {"size": [0.56, 0.008, 0.012], "at": [-0.66, 0.04, -0.176], "material": "#b28840 r0.6 m0.3", "radius": 0.003, "solid": false},
+      {"size": [0.62, 0.085, 0.27], "at": [0, 0, -0.31], "material": "#6d1822 r0.95", "radius": 0.034, "solid": false},
+      {"size": [0.56, 0.008, 0.012], "at": [0, 0.04, -0.444], "material": "#b28840 r0.6 m0.3", "radius": 0.003, "solid": false},
+      {"size": [0.56, 0.008, 0.012], "at": [0, 0.04, -0.176], "material": "#b28840 r0.6 m0.3", "radius": 0.003, "solid": false},
+      {"size": [0.62, 0.085, 0.27], "at": [0.66, 0, -0.31], "material": "#6d1822 r0.95", "radius": 0.034, "solid": false},
+      {"size": [0.56, 0.008, 0.012], "at": [0.66, 0.04, -0.444], "material": "#b28840 r0.6 m0.3", "radius": 0.003, "solid": false},
+      {"size": [0.56, 0.008, 0.012], "at": [0.66, 0.04, -0.176], "material": "#b28840 r0.6 m0.3", "radius": 0.003, "solid": false}
     ]},
     "cathedral_choir_throne": {"models": [{"scene": "res://art/models/cathedral/choir_throne.glb", "at": [0, 0, 0]}], "seats": [{"at": [0, 0.53, 0.3], "size": [0.66, 1.2, 0.56]}], "boxes": [
       {"size": [0.82, 1.9, 0.06], "at": [0, 0, 0.03], "material": "none"},
       {"size": [0.7, 0.44, 0.5], "at": [0, 0, 0.3], "material": "none"},
       {"size": [0.09, 0.75, 0.6], "at": [-0.38, 0, 0.3], "material": "none"},
       {"size": [0.09, 0.75, 0.6], "at": [0.38, 0, 0.3], "material": "none"},
-      {"size": [0.64, 0.07, 0.46], "at": [0, 0.455, 0.3], "material": "cathedral_choir_blue", "radius": 0.028, "solid": false}
+      {"size": [0.64, 0.07, 0.46], "at": [0, 0.455, 0.3], "material": "#6d1822 r0.95", "radius": 0.028, "solid": false}
     ]},
     "cathedral_choir_lamp": {"script": "res://game/props/cathedral/choir_lamp.gd", "boxes": [
     ]},
@@ -107,8 +123,8 @@
       {"size": [0.048, 0.436, 0.048], "at": [0, 1.085, 0], "material": "cathedral_choir_wax", "solid": false, "shape": "lathe", "points": [[0, 0], [0.024, 0], [0.0235, 0.43], [0.018, 0.436], [0, 0.43]], "sides": 12},
       {"size": [0.18, 1.1, 0.18], "at": [0, 0, 0], "material": "none"}
     ]},
-    "cathedral_choir_piscina": {"script": "res://game/props/cathedral/choir_piscina.gd", "models": [{"scene": "res://art/models/cathedral/choir_piscina.glb", "at": [0, 0, 0]}], "boxes": [
-      {"size": [0.6, 1.15, 0.24], "at": [0, 0.72, 0.12], "material": "none"}
+    "cathedral_choir_credence": {"script": "res://game/props/cathedral/choir_credence.gd", "models": [{"scene": "res://art/models/cathedral/choir_credence.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [0.9, 0.86, 0.42], "at": [0, 0, 0.21], "material": "none"}
     ]},
     "cathedral_choir_chest": {"merge": true, "lods": true, "script": "res://game/props/cathedral/choir_chest.gd", "boxes": [
       {"size": [1.6, 0.06, 0.56], "at": [0, 0, 0.31], "material": "cathedral_oak"},
@@ -116,7 +132,7 @@
       {"size": [1.58, 0.66, 0.035], "at": [0, 0.06, 0.048], "material": "cathedral_oak", "solid": false},
       {"size": [0.035, 0.66, 0.5], "at": [-0.772, 0.06, 0.31], "material": "cathedral_oak", "solid": false},
       {"size": [0.035, 0.66, 0.5], "at": [0.772, 0.06, 0.31], "material": "cathedral_oak", "solid": false},
-      {"size": [1.52, 0.02, 0.5], "at": [0, 0.37, 0.31], "material": "#2f4f9a r0.95", "solid": false},
+      {"size": [1.52, 0.02, 0.5], "at": [0, 0.37, 0.31], "material": "#4a4238 r0.95", "solid": false},
       {"size": [1.6, 0.38, 0.54], "at": [0, 0, 0.31], "material": "none"},
       {"size": [1.6, 0.7, 0.05], "at": [0, 0, 0.05], "material": "none"},
       {"size": [0.05, 0.7, 0.54], "at": [-0.77, 0, 0.31], "material": "none"},
@@ -235,22 +251,18 @@
     "cathedral_choir_pegs": {"merge": true, "lods": true, "script": "res://game/props/cathedral/choir_pegs.gd", "boxes": [
       {"size": [1.78, 0.16, 0.025], "at": [0, 1.56, 0.0125], "material": "cathedral_oak", "radius": 0.006, "solid": false},
       {"size": [1.86, 0.035, 0.12], "at": [0, 1.76, 0.06], "material": "cathedral_oak", "radius": 0.008, "solid": false},
-      {"size": [0.022, 0.09, 0.022], "at": [-0.735, 1.575, 0.055], "material": "cathedral_oak", "turn": [80, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.011, 0], [0.011, 0.09], [0, 0.09]], "sides": 8},
-      {"size": [0.022, 0.09, 0.022], "at": [-0.525, 1.575, 0.055], "material": "cathedral_oak", "turn": [80, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.011, 0], [0.011, 0.09], [0, 0.09]], "sides": 8},
-      {"size": [0.022, 0.09, 0.022], "at": [-0.315, 1.575, 0.055], "material": "cathedral_oak", "turn": [80, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.011, 0], [0.011, 0.09], [0, 0.09]], "sides": 8},
-      {"size": [0.022, 0.09, 0.022], "at": [-0.105, 1.575, 0.055], "material": "cathedral_oak", "turn": [80, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.011, 0], [0.011, 0.09], [0, 0.09]], "sides": 8},
-      {"size": [0.022, 0.09, 0.022], "at": [0.105, 1.575, 0.055], "material": "cathedral_oak", "turn": [80, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.011, 0], [0.011, 0.09], [0, 0.09]], "sides": 8},
-      {"size": [0.022, 0.09, 0.022], "at": [0.315, 1.575, 0.055], "material": "cathedral_oak", "turn": [80, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.011, 0], [0.011, 0.09], [0, 0.09]], "sides": 8},
-      {"size": [0.022, 0.09, 0.022], "at": [0.525, 1.575, 0.055], "material": "cathedral_oak", "turn": [80, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.011, 0], [0.011, 0.09], [0, 0.09]], "sides": 8},
-      {"size": [0.022, 0.09, 0.022], "at": [0.735, 1.575, 0.055], "material": "cathedral_oak", "turn": [80, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.011, 0], [0.011, 0.09], [0, 0.09]], "sides": 8},
-      {"size": [0.15, 0.03, 0.002], "at": [-0.735, 1.71, 0.0255], "material": "#dccfae r0.9", "solid": false},
-      {"size": [0.15, 0.03, 0.002], "at": [-0.525, 1.71, 0.0255], "material": "#dccfae r0.9", "solid": false},
-      {"size": [0.15, 0.03, 0.002], "at": [-0.315, 1.71, 0.0255], "material": "#dccfae r0.9", "solid": false},
-      {"size": [0.15, 0.03, 0.002], "at": [-0.105, 1.71, 0.0255], "material": "#dccfae r0.9", "solid": false},
-      {"size": [0.15, 0.03, 0.002], "at": [0.105, 1.71, 0.0255], "material": "#dccfae r0.9", "solid": false},
-      {"size": [0.15, 0.03, 0.002], "at": [0.315, 1.71, 0.0255], "material": "#dccfae r0.9", "solid": false},
-      {"size": [0.15, 0.03, 0.002], "at": [0.525, 1.71, 0.0255], "material": "#dccfae r0.9", "solid": false},
-      {"size": [0.15, 0.03, 0.002], "at": [0.735, 1.71, 0.0255], "material": "#dccfae r0.9", "solid": false}
+      {"size": [0.022, 0.09, 0.022], "at": [-0.775, 1.575, 0.055], "material": "cathedral_oak", "turn": [80, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.011, 0], [0.011, 0.09], [0, 0.09]], "sides": 8},
+      {"size": [0.022, 0.09, 0.022], "at": [-0.465, 1.575, 0.055], "material": "cathedral_oak", "turn": [80, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.011, 0], [0.011, 0.09], [0, 0.09]], "sides": 8},
+      {"size": [0.022, 0.09, 0.022], "at": [-0.155, 1.575, 0.055], "material": "cathedral_oak", "turn": [80, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.011, 0], [0.011, 0.09], [0, 0.09]], "sides": 8},
+      {"size": [0.022, 0.09, 0.022], "at": [0.155, 1.575, 0.055], "material": "cathedral_oak", "turn": [80, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.011, 0], [0.011, 0.09], [0, 0.09]], "sides": 8},
+      {"size": [0.022, 0.09, 0.022], "at": [0.465, 1.575, 0.055], "material": "cathedral_oak", "turn": [80, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.011, 0], [0.011, 0.09], [0, 0.09]], "sides": 8},
+      {"size": [0.022, 0.09, 0.022], "at": [0.775, 1.575, 0.055], "material": "cathedral_oak", "turn": [80, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.011, 0], [0.011, 0.09], [0, 0.09]], "sides": 8},
+      {"size": [0.17, 0.03, 0.002], "at": [-0.775, 1.71, 0.0255], "material": "#dccfae r0.9", "solid": false},
+      {"size": [0.17, 0.03, 0.002], "at": [-0.465, 1.71, 0.0255], "material": "#dccfae r0.9", "solid": false},
+      {"size": [0.17, 0.03, 0.002], "at": [-0.155, 1.71, 0.0255], "material": "#dccfae r0.9", "solid": false},
+      {"size": [0.17, 0.03, 0.002], "at": [0.155, 1.71, 0.0255], "material": "#dccfae r0.9", "solid": false},
+      {"size": [0.17, 0.03, 0.002], "at": [0.465, 1.71, 0.0255], "material": "#dccfae r0.9", "solid": false},
+      {"size": [0.17, 0.03, 0.002], "at": [0.775, 1.71, 0.0255], "material": "#dccfae r0.9", "solid": false}
     ]},
     "cathedral_choir_bench": {"merge": true, "lods": true, "seats": [{"at": [-0.62, 0.46, 0.22], "size": [0.58, 0.95, 0.44]}, {"at": [0, 0.46, 0.22], "size": [0.58, 0.95, 0.44]}, {"at": [0.62, 0.46, 0.22], "size": [0.58, 0.95, 0.44]}], "boxes": [
       {"size": [1.9, 0.045, 0.38], "at": [0, 0.415, 0.22], "material": "cathedral_oak", "radius": 0.012},

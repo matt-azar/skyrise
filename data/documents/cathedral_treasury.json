@@ -1,0 +1,684 @@
+{
+	"lesson": {
+		"name": "the lesson",
+		"style": "letter",
+		"size": [
+			0.42,
+			0.3
+		],
+		"paper": "efe6cf",
+		"pages": [
+			[
+				{
+					"title": "THE LESSON FOR EASTER DAY",
+					"points": 40,
+					"center": true
+				},
+				{
+					"text": "The Gospel according to Saint John, chapter 20, verses 1 to 18",
+					"points": 26,
+					"center": true
+				},
+				{
+					"line": 1
+				},
+				{
+					"text": "1 The first day of the week cometh Mary Magdalene early, when it was yet dark, unto the sepulchre, and seeth the stone taken away from the sepulchre.",
+					"points": 27
+				},
+				{
+					"text": "2 Then she runneth, and cometh to Simon Peter, and to the other disciple, whom Jesus loved, and saith unto them, They have taken away the Lord out of the sepulchre, and we know not where they have laid him.",
+					"points": 27
+				},
+				{
+					"text": "3 Peter therefore went forth, and that other disciple, and came to the sepulchre.",
+					"points": 27
+				},
+				{
+					"text": "4 So they ran both together: and the other disciple did outrun Peter, and came first to the sepulchre.",
+					"points": 27
+				},
+				{
+					"text": "5 And he stooping down, and looking in, saw the linen clothes lying; yet went he not in.",
+					"points": 27
+				}
+			],
+			[
+				{
+					"text": "6 Then cometh Simon Peter following him, and went into the sepulchre, and seeth the linen clothes lie,",
+					"points": 27
+				},
+				{
+					"text": "7 And the napkin, that was about his head, not lying with the linen clothes, but wrapped together in a place by itself.",
+					"points": 27
+				},
+				{
+					"text": "8 Then went in also that other disciple, which came first to the sepulchre, and he saw, and believed.",
+					"points": 27
+				},
+				{
+					"text": "9 For as yet they knew not the scripture, that he must rise again from the dead.",
+					"points": 27
+				},
+				{
+					"text": "10 Then the disciples went away again unto their own home.",
+					"points": 27
+				}
+			],
+			[
+				{
+					"text": "11 But Mary stood without at the sepulchre weeping: and as she wept, she stooped down, and looked into the sepulchre,",
+					"points": 27
+				},
+				{
+					"text": "12 And seeth two angels in white sitting, the one at the head, and the other at the feet, where the body of Jesus had lain.",
+					"points": 27
+				},
+				{
+					"text": "13 And they say unto her, Woman, why weepest thou? She saith unto them, Because they have taken away my Lord, and I know not where they have laid him.",
+					"points": 27
+				},
+				{
+					"text": "14 And when she had thus said, she turned herself back, and saw Jesus standing, and knew not that it was Jesus.",
+					"points": 27
+				},
+				{
+					"text": "15 Jesus saith unto her, Woman, why weepest thou? whom seekest thou? She, supposing him to be the gardener, saith unto him, Sir, if thou have borne him hence, tell me where thou hast laid him, and I will take him away.",
+					"points": 27
+				}
+			],
+			[
+				{
+					"text": "16 Jesus saith unto her, Mary. She turned herself, and saith unto him, Rabboni; which is to say, Master.",
+					"points": 27
+				},
+				{
+					"text": "17 Jesus saith unto her, Touch me not; for I am not yet ascended to my Father: but go to my brethren, and say unto them, I ascend unto my Father, and your Father; and to my God, and your God.",
+					"points": 27
+				},
+				{
+					"text": "18 Mary Magdalene came and told the disciples that she had seen the Lord, and that he had spoken these things unto her.",
+					"points": 27
+				}
+			]
+		]
+	},
+	"organs": {
+		"name": "the card",
+		"style": "letter",
+		"size": [
+			0.3,
+			0.36
+		],
+		"pages": [
+			[
+				{
+					"title": "THE ECHO ORGAN",
+					"center": true,
+					"points": 54
+				},
+				{
+					"line": 1
+				},
+				{
+					"text": "This organ and the great organ in the loft are connected by an electric cable.",
+					"points": 40
+				},
+				{
+					"text": "When the stop marked Echo is drawn upstairs, the pipes here sound with the great organ. When the organist stops, this organ repeats the last notes.",
+					"points": 40
+				},
+				{
+					"text": "Visitors are welcome to play. Pump the lever first. When you play the line on the music desk, the organ plays the line that follows it.",
+					"points": 40
+				}
+			]
+		]
+	},
+	"prayer_easter": {
+		"name": "the prayer card",
+		"style": "letter",
+		"size": [
+			0.17,
+			0.23
+		],
+		"pages": [
+			[
+				{
+					"title": "EASTER DAY",
+					"center": true,
+					"points": 60
+				},
+				{
+					"text": "Almighty God, who through thine only-begotten Son Jesus Christ hast overcome death, and opened unto us the gate of everlasting life; We humbly beseech thee, that, as by thy special grace preventing us thou dost put into our minds good desires, so by thy continual help we may bring the same to good effect; through Jesus Christ our Lord, who liveth and reigneth with thee and the Holy Ghost, ever one God, world without end. Amen.",
+					"points": 35
+				},
+				{
+					"small": "The Book of Common Prayer, 1662",
+					"center": true
+				}
+			]
+		]
+	},
+	"prayer_paul": {
+		"name": "the card",
+		"style": "letter",
+		"size": [
+			0.17,
+			0.23
+		],
+		"pages": [
+			[
+				{
+					"title": "SAINT PAUL",
+					"center": true,
+					"points": 60
+				},
+				{
+					"text": "But now is Christ risen from the dead, and become the firstfruits of them that slept.",
+					"points": 42
+				},
+				{
+					"text": "For since by man came death, by man came also the resurrection of the dead.",
+					"points": 42
+				},
+				{
+					"text": "For as in Adam all die, even so in Christ shall all be made alive.",
+					"points": 42
+				},
+				{
+					"small": "1 Corinthians 15:20-22",
+					"center": true
+				}
+			]
+		]
+	},
+	"card_disciples": {
+		"name": "the label",
+		"style": "letter",
+		"size": [
+			0.3,
+			0.19
+		],
+		"pages": [
+			[
+				{
+					"title": "The Two Disciples at the Tomb",
+					"points": 56
+				},
+				{
+					"text": "Henry Ossawa Tanner, about 1906. Art Institute of Chicago.",
+					"points": 44
+				},
+				{
+					"text": "Peter therefore went forth, and that other disciple, and came to the sepulchre. Saint John 20:3",
+					"points": 44
+				}
+			]
+		]
+	},
+	"card_magdalene": {
+		"name": "the label",
+		"style": "letter",
+		"size": [
+			0.3,
+			0.19
+		],
+		"pages": [
+			[
+				{
+					"title": "Noli Me Tangere",
+					"points": 56
+				},
+				{
+					"text": "Perugino, 1500 to 1505. Art Institute of Chicago. Shown larger than the original.",
+					"points": 44
+				},
+				{
+					"text": "Jesus saith unto her, Mary. Saint John 20:16",
+					"points": 44
+				}
+			]
+		]
+	},
+	"card_emmaus": {
+		"name": "the label",
+		"style": "letter",
+		"size": [
+			0.3,
+			0.19
+		],
+		"pages": [
+			[
+				{
+					"title": "The Supper at Emmaus",
+					"points": 56
+				},
+				{
+					"text": "Giovanni Battista Piazzetta, about 1720. Cleveland Museum of Art.",
+					"points": 44
+				},
+				{
+					"text": "And their eyes were opened, and they knew him. Saint Luke 24:31",
+					"points": 44
+				}
+			]
+		]
+	},
+	"card_galilee": {
+		"name": "the label",
+		"style": "letter",
+		"size": [
+			0.3,
+			0.19
+		],
+		"pages": [
+			[
+				{
+					"title": "Christ at the Sea of Galilee",
+					"points": 56
+				},
+				{
+					"text": "Circle of Jacopo Tintoretto, 1570s. National Gallery of Art, Washington.",
+					"points": 44
+				},
+				{
+					"text": "But when the morning was now come, Jesus stood on the shore. Saint John 21:4",
+					"points": 44
+				}
+			]
+		]
+	},
+	"card_introit": {
+		"name": "the label",
+		"style": "letter",
+		"size": [
+			0.3,
+			0.17
+		],
+		"pages": [
+			[
+				{
+					"title": "The Resurrection",
+					"points": 56
+				},
+				{
+					"text": "The first song of the Mass on Easter Day, from a choirbook of the middle 1300s. It begins with the word Resurrexi, \"I am risen.\" Cleveland Museum of Art.",
+					"points": 40
+				}
+			]
+		]
+	},
+	"card_marys": {
+		"name": "the label",
+		"style": "letter",
+		"size": [
+			0.3,
+			0.17
+		],
+		"pages": [
+			[
+				{
+					"title": "The Three Marys at the Tomb",
+					"points": 56
+				},
+				{
+					"text": "The same song in an older choirbook, about 1270 to 1300. Cleveland Museum of Art.",
+					"points": 40
+				}
+			]
+		]
+	},
+	"words_hallam": {
+		"name": "the brass",
+		"style": "plaque",
+		"size": [
+			0.62,
+			0.46
+		],
+		"paper": "9a7b3c",
+		"ink": "1d150a",
+		"accent": "1d150a",
+		"glow": 0.05,
+		"pages": [
+			[
+				{
+					"gap": 14
+				},
+				{
+					"text": "TO THE GLORY OF GOD",
+					"center": true,
+					"points": 38
+				},
+				{
+					"text": "AND IN MEMORY OF",
+					"center": true,
+					"points": 32
+				},
+				{
+					"title": "JOHN HALLAM",
+					"center": true,
+					"points": 64
+				},
+				{
+					"text": "ARCHITECT OF THIS CATHEDRAL",
+					"center": true,
+					"points": 38
+				},
+				{
+					"text": "BORN 1866. DIED 1949.",
+					"center": true,
+					"points": 36
+				},
+				{
+					"text": "I AM THE RESURRECTION, AND THE LIFE. SAINT JOHN 11:25",
+					"center": true,
+					"points": 32
+				}
+			]
+		]
+	},
+	"words_choir": {
+		"name": "the brass",
+		"style": "plaque",
+		"size": [
+			0.62,
+			0.46
+		],
+		"paper": "9a7b3c",
+		"ink": "1d150a",
+		"accent": "1d150a",
+		"glow": 0.05,
+		"pages": [
+			[
+				{
+					"gap": 14
+				},
+				{
+					"text": "THE ECHO ORGAN",
+					"center": true,
+					"points": 38
+				},
+				{
+					"text": "WAS GIVEN IN 1934 IN MEMORY OF",
+					"center": true,
+					"points": 32
+				},
+				{
+					"title": "MARGARET ARDEN",
+					"center": true,
+					"points": 64
+				},
+				{
+					"text": "FOUNDER OF THE CHOIR SCHOOL",
+					"center": true,
+					"points": 38
+				},
+				{
+					"text": "BORN 1846. DIED 1920.",
+					"center": true,
+					"points": 36
+				},
+				{
+					"text": "O SING UNTO THE LORD A NEW SONG. PSALM 96:1",
+					"center": true,
+					"points": 32
+				}
+			]
+		]
+	},
+	"welcome": {
+		"name": "the guide",
+		"style": "letter",
+		"size": [
+			0.42,
+			0.3
+		],
+		"pages": [
+			[
+				{
+					"title": "THE TREASURY",
+					"center": true,
+					"points": 52
+				},
+				{
+					"line": 1
+				},
+				{
+					"text": "This room shows what churches have used in worship over a thousand years. Bishop Henry Wray opened it in 1938.",
+					"points": 31
+				},
+				{
+					"text": "The pieces are exact copies. Each card names the museum that keeps the original.",
+					"points": 31
+				},
+				{
+					"text": "Left: cups and plates for the altar, and things from an abbot's grave. Right: crosses, reliquaries and icons. At the far end: vestments. The three pieces on the table by the west wall may be picked up.",
+					"points": 31
+				}
+			]
+		]
+	},
+	"card_handling": {
+		"name": "the card",
+		"style": "letter",
+		"size": [
+			0.3,
+			0.2
+		],
+		"pages": [
+			[
+				{
+					"title": "PLEASE TOUCH",
+					"center": true,
+					"points": 60
+				},
+				{
+					"text": "You may pick up these copies and turn them over. Please put them back on their mats.",
+					"points": 44,
+					"center": true
+				}
+			]
+		]
+	},
+	"card_hodegetria": {
+		"name": "the label",
+		"style": "letter",
+		"size": [
+			0.3,
+			0.19
+		],
+		"pages": [
+			[
+				{
+					"title": "The Mother of God, Hodegetria",
+					"points": 56
+				},
+				{
+					"text": "She points to her son. The name means \"she who shows the way.\"",
+					"points": 44
+				},
+				{
+					"text": "Nowy Sącz District Museum.",
+					"points": 44
+				}
+			]
+		]
+	},
+	"card_deesis": {
+		"name": "the label",
+		"style": "letter",
+		"size": [
+			0.3,
+			0.19
+		],
+		"pages": [
+			[
+				{
+					"title": "Deesis",
+					"points": 56
+				},
+				{
+					"text": "Christ is on the throne. Mary and John the Baptist stand beside him and pray for the world.",
+					"points": 44
+				},
+				{
+					"text": "Nowy Sącz District Museum.",
+					"points": 44
+				}
+			]
+		]
+	},
+	"card_protection": {
+		"name": "the label",
+		"style": "letter",
+		"size": [
+			0.3,
+			0.19
+		],
+		"pages": [
+			[
+				{
+					"title": "Protection of the Mother of God",
+					"points": 56
+				},
+				{
+					"text": "Mary holds out her veil over the people in church.",
+					"points": 44
+				},
+				{
+					"text": "Nowy Sącz District Museum.",
+					"points": 44
+				}
+			]
+		]
+	},
+	"card_nativity": {
+		"name": "the label",
+		"style": "letter",
+		"size": [
+			0.3,
+			0.19
+		],
+		"pages": [
+			[
+				{
+					"title": "Nativity of the Mother of God",
+					"points": 56
+				},
+				{
+					"text": "The birth of Mary, in its carved and painted frame.",
+					"points": 44
+				},
+				{
+					"text": "Nowy Sącz District Museum.",
+					"points": 44
+				}
+			]
+		]
+	},
+	"card_garden": {
+		"name": "the label",
+		"style": "letter",
+		"size": [
+			0.3,
+			0.21
+		],
+		"pages": [
+			[
+				{
+					"title": "The Agony in the Garden",
+					"points": 56
+				},
+				{
+					"text": "Relief by Veit Stoss, from the church of All Saints in Ptaszkowa. Jesus prays while Peter, James and John sleep. Saint Matthew 26:36-46",
+					"points": 44
+				}
+			]
+		]
+	},
+	"card_christ": {
+		"name": "the label",
+		"style": "letter",
+		"size": [
+			0.3,
+			0.15
+		],
+		"pages": [
+			[
+				{
+					"title": "Christ Risen",
+					"points": 56
+				},
+				{
+					"text": "Second half of the 18th century. Museum of the Benedictine Abbey, Tyniec.",
+					"points": 44
+				}
+			]
+		]
+	},
+	"card_leaves": {
+		"name": "the label",
+		"style": "letter",
+		"size": [
+			0.34,
+			0.25
+		],
+		"pages": [
+			[
+				{
+					"title": "Leaves from old books",
+					"points": 56
+				},
+				{
+					"text": "Left: the Nativity, from a book of hours, Metz, about 1420 to 1430. Middle: Saint Paul, from a Latin Bible, England, about 1230 to 1240. Right: the Visitation, from a book of hours, Paris, about 1415.",
+					"points": 38
+				},
+				{
+					"text": "Cleveland Museum of Art.",
+					"points": 38
+				}
+			]
+		]
+	},
+	"card_psalter": {
+		"name": "the label",
+		"style": "letter",
+		"size": [
+			0.3,
+			0.17
+		],
+		"pages": [
+			[
+				{
+					"title": "King David in Prayer",
+					"points": 56
+				},
+				{
+					"text": "Psalm 1, from a choir psalter. Italy, about 1460 to 1470. Cleveland Museum of Art.",
+					"points": 42
+				}
+			]
+		]
+	},
+	"card_embroidery": {
+		"name": "the label",
+		"style": "letter",
+		"size": [
+			0.3,
+			0.17
+		],
+		"pages": [
+			[
+				{
+					"title": "The Resurrection",
+					"points": 56
+				},
+				{
+					"text": "Embroidery from the front of an altar, 1375 to 1400. Cleveland Museum of Art.",
+					"points": 42
+				}
+			]
+		]
+	}
+}

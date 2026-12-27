@@ -1,22 +1,18 @@
 class_name CathedralNaveWestDoors
 extends Prop
-## The great west doors, barred since the church went up indoors. The wicket in the right-hand leaf
-## still opens, onto bricks, a note from the verger, and one brick that comes out.
+## The great west doors. They are kept locked, because they would open in the outer wall of the
+## tower. The small door in the right-hand leaf opens on a barred window with the city beyond.
 ##
 ## Its measures match west_doors() in tools/floors/cathedral_nave.py.
 
 const WICKET := Rect2(0.28, 0.12, 0.75, 1.76)
 const FACE := 0.10
-const BRICK := Vector3(0.705, 1.530, 0.006)
-const BRICK_SIZE := Vector3(0.204, 0.074, 0.05)
+const PANE := Rect2(0.395, 1.10, 0.52, 0.66) ## The window behind the small door.
 
 var is_open := false
-var brick_out := false
 
 var _hinge: Node3D
 var _wicket: Interactable
-var _brick: Node3D
-var _brick_handle: Interactable
 var _look: PropStation
 var _note: Document
 var _wind: AudioStreamPlayer3D
@@ -32,29 +28,22 @@ func _ready() -> void:
 	_wicket = handle("", Vector3(0.72, 1.7, 0.12), Vector3(-0.36, 1.0, 0.0), func(_player: Player) -> void: swing(not is_open), _hinge)
 	_note = Document.new()
 	_note.name = "Note"
-	_note.text = "cathedral_nave/steps"
+	_note.text = "cathedral_nave/doors"
 	_note.lying = false
 	_note.fixed = true
-	_note.position = Vector3(0.655, 1.24, 0.046)
+	_note.position = Vector3(0.655, 0.80, 0.030)
 	add_child(_note)
-	_brick = pivot(BRICK)
-	var one := BowlingAssembly.new()
-	one.box(BRICK_SIZE, Vector3.ZERO, "#8a5a46 r0.95")
-	one.box(Vector3(0.05, 0.03, 0.001), Vector3(0.05, 0.0, 0.0255), "#cbbfa4 r1")
-	part(one.build(), Vector3.ZERO, _brick)
 	var view := ShaderMaterial.new()
 	view.shader = load("res://game/props/cathedral/nave_peep.gdshader") as Shader
 	view.set_shader_parameter(&"out_way", -global_basis.z)
 	var pane := QuadMesh.new()
-	pane.size = Vector2(BRICK_SIZE.x, BRICK_SIZE.y) + Vector2.ONE * 0.012
+	pane.size = PANE.size
 	pane.material = view
-	part(pane, Vector3(BRICK.x, BRICK.y, 0.0065))
-	_brick_handle = handle("Pull out the loose brick", Vector3(0.24, 0.11, 0.08), BRICK + Vector3(0, 0, 0.03), func(_player: Player) -> void: pull(not brick_out))
-	_look = station("Look out", "[Esc]  Step back", Vector3(0.24, 0.11, 0.06), BRICK + Vector3(0, 0, 0.03), Vector3(BRICK.x, BRICK.y + 0.012, 0.165), BRICK)
-	_look.field_of_view = 42.0
-	_look.began.connect(func() -> void: Captions.say(self, "The street is 76 floors below.", 4.0))
-	_look.finished.connect(func() -> void: pull(false)) # Nobody wants the draft.
-	_wind = loop("loop_cathedral_nave_wind", BRICK, -8.0, 9.0)
+	var middle := Vector3(PANE.get_center().x, PANE.get_center().y, 0.012)
+	part(pane, middle)
+	_look = station("Look out of the window", "[Esc]  Step back", Vector3(PANE.size.x, PANE.size.y, 0.06), middle + Vector3(0, 0, 0.02), middle + Vector3(0, 0.03, 0.42), middle)
+	_look.field_of_view = 60.0
+	_wind = loop("loop_cathedral_nave_wind", middle, -14.0, 6.0)
 	_show()
 
 
@@ -77,14 +66,12 @@ func _wicket_mesh() -> Mesh:
 
 func _try(_player: Player) -> void:
 	sound("cathedral_nave_bar", Vector3(0, 1.6, 0.1), -2.0, randf_range(0.94, 1.05))
-	Captions.say(self, "The great doors are barred. The small door in them opens.", 3.5)
+	Captions.say(self, "The great doors are locked. The small door in them opens.", 3.5)
 
 
 func swing(now: bool) -> void:
 	is_open = now
 	sound("cathedral_nave_wicket", Vector3(WICKET.end.x, 1.0, 0.1), -4.0, 1.0 if now else 0.92)
-	if not now and brick_out:
-		pull(false)
 	if _bar != null:
 		_bar.kill()
 	_bar = create_tween()
@@ -96,31 +83,14 @@ func _angle() -> float:
 	return deg_to_rad(112.0) if is_open else 0.0
 
 
-func pull(now: bool) -> void:
-	if brick_out == now:
-		return
-	brick_out = now
-	sound("cathedral_nave_brick", BRICK, -6.0, 1.0 if now else 0.92)
-	create_tween().tween_property(_brick, ^"position", _brick_at(), 0.5).set_trans(Tween.TRANS_SINE)
-	if now:
+func _name_things() -> void:
+	_wicket.prompt = "Shut the small door" if is_open else "Open the small door"
+	_look.enabled = is_open
+	_look.collision_layer = Interactable.LAYER if is_open else 0
+	if is_open:
 		_wind.play()
 	else:
 		_wind.stop()
-	_name_things()
-
-
-## Out, it rests on the wicket's sill.
-func _brick_at() -> Vector3:
-	return Vector3(WICKET.position.x + 0.16, 0.165, 0.09) if brick_out else BRICK
-
-
-func _name_things() -> void:
-	_wicket.prompt = "Shut the wicket" if is_open else "Open the wicket"
-	var free := is_open and not brick_out
-	_brick_handle.enabled = free
-	_brick_handle.collision_layer = Interactable.LAYER if free else 0
-	_look.enabled = brick_out
-	_look.collision_layer = Interactable.LAYER if brick_out else 0
 	_note.enabled = is_open
 	_note.collision_layer = Interactable.LAYER if is_open else 0
 	_note.visible = is_open
@@ -128,7 +98,6 @@ func _name_things() -> void:
 
 func _show() -> void:
 	_hinge.rotation.y = _angle()
-	_brick.position = _brick_at()
 	_name_things()
 
 

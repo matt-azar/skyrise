@@ -1,14 +1,14 @@
 [gd_scene format=4]
-; built from 12b6c784d13a31a295c37074421806be as 768cee2edefd058c855a473135fa1359
+; built from 480a5ffb3775ee1f80f5b2867023b04a as d789f563e70f648f6e5bcf69b0d3a018
 
 [ext_resource type="Material" path="res://art/materials/cathedral_choir_shade.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/cathedral_iron.tres" id="ext_2"]
 [ext_resource type="Material" path="res://art/materials/cathedral_oak.tres" id="ext_3"]
 [ext_resource type="Script" path="res://game/props/cathedral/choir_chest.gd" id="ext_4"]
 
-[sub_resource type="StandardMaterial3D" id="paint_c4ebb1f125"]
-resource_name = "#2f4f9a r0.95"
-albedo_color = Color(0.18431373, 0.30980393, 0.6039216, 1)
+[sub_resource type="StandardMaterial3D" id="paint_57f1673fb9"]
+resource_name = "#4a4238 r0.95"
+albedo_color = Color(0.2901961, 0.25882354, 0.21960784, 1)
 roughness = 0.95
 
 [sub_resource type="ArrayMesh" id="box_1"]
@@ -31,8 +31,8 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_c4ebb1f125"),
-"name": "#2f4f9a r0.95",
+"material": SubResource("paint_57f1673fb9"),
+"name": "#4a4238 r0.95",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,

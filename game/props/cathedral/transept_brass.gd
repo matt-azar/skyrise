@@ -1,6 +1,6 @@
 class_name CathedralTranseptBrass
 extends Prop
-## A brass in the floor. The player lays paper over it and rubs it with wax, and the figure
+## A brass in the floor, a copy of a real one. The player lays paper over it and rubs it with wax, and the figure
 ## comes up under the hand. A finished rubbing goes to the rail by the wall.
 
 const SIZE := Vector2(0.66, 1.485)
@@ -10,9 +10,16 @@ const WHOLE := 0.62 ## The share of the paper that has to be rubbed.
 const RUBBED := 105 ## How thick the wax has to be there, of 255.
 const PLATES := "res://art/pictures/cathedral_transept/brass_%s.png"
 const COLORS: Array[Color] = [Color("201d20"), Color("7a5a20"), Color("1d3a86")]
-const NAMES: Dictionary[String, String] = {"maren": "Saint Maren", "shipmaster": "The shipmaster and his wife", "baker": "The baker", "mason": "The mason", "ringer": "The ringer", "lost": "The twelfth boat"}
+const NAMES: Dictionary[String, String] = {
+	"trumpington": "Sir Roger de Trumpington, 1289",
+	"nelond": "Thomas Nelond, Prior of Lewes, 1433",
+	"cobham": "Joan, Lady Cobham, about 1320",
+	"wensley": "A priest at Wensley, about 1360",
+	"wyvill": "Robert Wyvill, Bishop of Salisbury, 1375",
+	"corp": "John Corp and his granddaughter Eleanor, 1391",
+}
 
-@export var which := "maren"
+@export var which := "nelond"
 
 var wax: PackedByteArray = []
 var color := 0
@@ -34,7 +41,6 @@ func _ready() -> void:
 	var metal := ShaderMaterial.new()
 	metal.shader = load("res://game/props/cathedral/transept_brass.gdshader") as Shader
 	metal.set_shader_parameter(&"plate", load(PLATES % which))
-	metal.set_shader_parameter(&"lost", which == "lost")
 	part(CathedralTransept.sheet(SIZE, metal), Vector3(0, 0.004, 0)).rotation.x = -PI / 2.0
 	_station = station("Lay paper on the brass", "", Vector3(SIZE.x, 0.08, SIZE.y), Vector3(0, 0.04, 0), Vector3(0, 1.42, 0.42), Vector3(0, 0, 0.04))
 	_station.field_of_view = 66.0

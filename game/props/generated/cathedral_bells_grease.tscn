@@ -1,0 +1,16 @@
+[gd_scene format=3]
+; built from f001ebe83b4f7b17b173296e997e593c as f8bff51cb974aea12bb1be585caeddfb
+
+[ext_resource type="PackedScene" path="res://art/models/metal_toolbox/metal_toolbox.gltf" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.36, 0.2, 0.3)
+
+[node name="CathedralBellsGrease" type="StaticBody3D" unique_id=2117683685]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("box_1")
+
+[node name="MetalToolbox1" parent="." unique_id=197314765 instance=ExtResource("ext_1")]
+transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, 0, 0.051, 0)

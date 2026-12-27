@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from dcce4449a96ebbaea5e159711bff58a1 as d9ba073dfba0f7e820f304a033f46002
+; built from d73470df5b52eff7c7fe8641ee31b1eb as d9ba073dfba0f7e820f304a033f46002
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral/cloister_roof.glb" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/cathedral/cloister_walks.glb" id="ext_2"]

@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 7019589a8f626eea4353fc2429c2b28e as 21202d5f825a85256493082e21f58d0c
+; built from cefd9c13802ff2acff0c7d1265054010 as 21202d5f825a85256493082e21f58d0c
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral/choir_crown_foot.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/cathedral/choir_candles.gd" id="ext_2"]

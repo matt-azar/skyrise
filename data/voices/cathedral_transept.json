@@ -38,7 +38,7 @@
     "psalm_107_3": {
       "voice": "bm_lewis",
       "speed": 0.86,
-      "text": "They reel to and fro, and stagger like a drunken man, and are at their wit’s end. Then they cry unto the LORD in their trouble, and he bringeth them out of their distresses."
+      "text": "They reel to and fro, and stagger like a drunken man, and are at their wits’ end. Then they cry unto the LORD in their trouble, and he bringeth them out of their distresses."
     },
     "psalm_107_4": {
       "voice": "bm_lewis",
@@ -65,35 +65,25 @@
       "speed": 0.86,
       "text": "The LORD shall preserve thee from all evil: he shall preserve thy soul. The LORD shall preserve thy going out and thy coming in from this time forth, and even for evermore."
     },
-    "lamp_1": {
+    "magnificat_1": {
       "voice": "bf_emma",
-      "speed": 0.9,
-      "text": "Maren kept the harbor lamp on the island of Sund."
+      "speed": 0.86,
+      "text": "My soul doth magnify the Lord, And my spirit hath rejoiced in God my Saviour."
     },
-    "lamp_2": {
+    "magnificat_2": {
       "voice": "bf_emma",
-      "speed": 0.9,
-      "text": "One midwinter night the oil froze and the lamp went out. Twelve boats were still at sea."
+      "speed": 0.86,
+      "text": "For he hath regarded the low estate of his handmaiden: for, behold, from henceforth all generations shall call me blessed. For he that is mighty hath done to me great things; and holy is his name. And his mercy is on them that fear him from generation to generation."
     },
-    "bell_1": {
+    "magnificat_3": {
       "voice": "bf_emma",
-      "speed": 0.9,
-      "text": "Maren rang the harbor bell from dusk until morning, so that the boats could steer by the sound."
+      "speed": 0.86,
+      "text": "He hath shewed strength with his arm; he hath scattered the proud in the imagination of their hearts. He hath put down the mighty from their seats, and exalted them of low degree. He hath filled the hungry with good things; and the rich he hath sent empty away."
     },
-    "bell_2": {
+    "magnificat_4": {
       "voice": "bf_emma",
-      "speed": 0.9,
-      "text": "Eleven boats came home. The twelfth, the Homeward, was her brother's. It was not found."
-    },
-    "day_1": {
-      "voice": "bf_emma",
-      "speed": 0.9,
-      "text": "Saint Maren's day is December 13. Eleven lamps are lit in the morning, and the twelfth in the evening."
-    },
-    "day_2": {
-      "voice": "bf_emma",
-      "speed": 0.9,
-      "text": "The bell she rang is in the treasury, on the level below this one."
+      "speed": 0.86,
+      "text": "He hath holpen his servant Israel, in remembrance of his mercy; As he spake to our fathers, to Abraham, and to his seed for ever."
     }
   }
 }

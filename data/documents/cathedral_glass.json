@@ -2,14 +2,14 @@
   "letter_cobalt": {"name": "a letter to the color merchant", "style": "letter", "size": [0.17, 0.22], "pages": [[
     {"text": "Mr. Pell, Colors"},
     {"gap": 10},
-    {"hand": "The new cobalt arrived on Monday. It is lighter and greener than the old glass in the east window and does not match."},
+    {"hand": "The new cobalt arrived on Monday. It is lighter and greener than the old blue in Mary's robe in the Annunciation window and does not match."},
     {"hand": "I enclose a piece of the old blue. Please send samples of anything closer."},
     {"hand": "Ines Sorrel"}
   ]]},
   "letter_ruby": {"name": "a letter to the color merchant", "style": "letter", "size": [0.17, 0.22], "pages": [[
     {"text": "Mr. Pell, Colors"},
     {"gap": 10},
-    {"hand": "Eleven sheets of ruby arrived whole. The twelfth was broken in the crate. I can use the pieces, so please do not replace it."},
+    {"hand": "The sheets of ruby arrived. One was broken in the crate. I can use the pieces for small work, so please do not replace it."},
     {"hand": "The third blue sample is the closest so far."},
     {"hand": "Ines Sorrel"}
   ]]},
@@ -32,26 +32,28 @@
   "welcome": {"name": "the sign", "style": "plaque", "size": [0.3, 0.38], "pages": [[
     {"title": "THE GLASS GALLERY", "center": true, "points": 50},
     {"line": true},
-    {"text": "Stained glass from the cathedral's windows, and how it was made.", "center": true}
+    {"text": "Old stained glass, and how the cathedral's windows are made.", "center": true}
   ]]},
   "daylight": {"name": "the card", "style": "plain", "size": [0.2, 0.09], "pages": [[
     {"text": "Turn the crank to change the time of day.", "center": true, "points": 40}
   ]]},
-  "stages": {"name": "the card", "style": "plain", "size": [0.5, 0.13], "pages": [[
-    {"title": "Drawn, cut, painted, leaded", "center": true, "points": 36}
+  "stages": {"name": "the card", "style": "plain", "size": [0.5, 0.16], "pages": [[
+    {"title": "The Lamb of God", "center": true, "points": 70},
+    {"text": "It is drawn, cut, painted and leaded.", "center": true, "points": 52}
   ]]},
   "roundel": {"name": "the card", "style": "plain", "size": [0.2, 0.26], "pages": [[
-    {"title": "Roundel", "points": 60},
-    {"text": "About 1640. The rings were put back in the wrong order after a repair."},
+    {"title": "The Apostles", "points": 60},
+    {"text": "The rings of this window were put back in the wrong order after a repair."},
     {"text": "Turn them to restore the picture."}
   ]]},
   "faces": {"name": "the card", "style": "plain", "size": [0.42, 0.13], "pages": [[
-    {"title": "Figures on the harbor wall, about 1390", "center": true, "points": 32}
+    {"title": "The Annunciation and the Wise Men", "center": true, "points": 50},
+    {"text": "Austria, about 1415", "center": true, "points": 44}
   ]]},
   "fragments": {"name": "the card", "style": "plain", "size": [0.2, 0.26], "pages": [[
     {"title": "Fragments", "points": 60},
-    {"text": "Twenty-four pieces from at least nine windows."},
-    {"text": "Five of them have small marks left by the glaziers. Use the lens to find them."}
+    {"text": "These pieces come from old windows that were broken."},
+    {"text": "Use the lens to find a dove, a camel, a king, a bunch of grapes and the name Jeremiah."}
   ]]},
   "yours": {"name": "the card", "style": "plain", "size": [0.15, 0.19], "pages": [[
     {"title": "Empty window", "points": 54},

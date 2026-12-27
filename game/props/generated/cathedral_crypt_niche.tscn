@@ -1,0 +1,19 @@
+[gd_scene format=3]
+; built from 31a4f4a6627896be193a162f2031c00c as ca57e0a32e4dfef5a614336ce4b2388a
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral_crypt/niche.glb" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/cathedral_crypt_peter/cathedral_crypt_peter.gltf" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.7, 1.1, 0.56)
+
+[node name="CathedralCryptNiche" type="StaticBody3D" unique_id=870450997]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0.29)
+shape = SubResource("box_1")
+
+[node name="Niche1" parent="." unique_id=1326395642 instance=ExtResource("ext_1")]
+
+[node name="CathedralCryptPeter2" parent="." unique_id=1058591278 instance=ExtResource("ext_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.158, 0.27)

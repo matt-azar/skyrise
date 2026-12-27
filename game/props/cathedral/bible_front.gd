@@ -7,7 +7,7 @@ static func draw(leaf: LibLeaf) -> void:
 	match leaf.page:
 		0:
 			leaf.middle("This Bible belongs to the", 820.0, "garamond_italic", 48, ink)
-			leaf.middle("CATHEDRAL OF SAINT MAREN", 910.0, "garamond", 52, ink, 6.0)
+			leaf.middle("CATHEDRAL OF SAINT PETER", 910.0, "garamond", 52, ink, 6.0)
 			leaf.rule(960.0, 220.0, ink)
 			leaf.middle("Please leave it on the lectern.", 1040.0, "garamond_italic", 44, ink)
 		1:

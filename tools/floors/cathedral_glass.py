@@ -1,4 +1,4 @@
-"""The painted glass, the light it throws, Ines Sorrel's workshop in the glass loft and the glass museum in the
+"""The painted glass, the light it throws, the glazier's workshop in the glass loft and the glass museum in the
 south gallery. See cathedral.py and docs/cathedral.md.
 
 The windows themselves are placed by the shell and painted by tools/cathedral/glass_windows.py. Things here that
@@ -87,7 +87,7 @@ PROPS = {
     "cathedral_glass_daylight": prop([*cabinet(1.24, .62, 2.24, .2), *framed(.98, 1.16, 1.52, .115, "#2a1d14 r0.5")], script="cathedral/glass_daylight"),
     "cathedral_glass_roundel": prop([*cabinet(1.1, .74, 2.14, .2), lathe([[.45, 0], [.5, .012], [.5, .03], [.45, .04]], 0, 1.56, .1, "#8a6a30 r0.4 m0.7", 32, turn=[90, 0, 0])], script="cathedral/glass_roundel"),
     "cathedral_glass_stages": prop([*cabinet(1.72, .86, 1.84, .16), *framed(1.52, .47, 1.42, .075, "#2a1d14 r0.5"), *[b(.012, .47, .03, x, 1.185, .08, "#2a1d14 r0.5") for x in (-.38, 0, .38)]], script="cathedral/glass_panel"),
-    "cathedral_glass_case": prop([*cabinet(1.24, .7, 2.1, .16), *framed(1.0, 1.0, 1.46, .075, "#2a1d14 r0.5")], script="cathedral/glass_panel"),
+    "cathedral_glass_case": prop([*cabinet(1.3, .8, 2.0, .16), *framed(1.04, .74, 1.46, .075, "#2a1d14 r0.5")], script="cathedral/glass_panel"),
     "cathedral_glass_lens": prop([
         *legs(1.0, .6, .74, CASE, .06), s(1.06, .05, .66, 0, .72, 0, CASE, r=.012), s(1.02, .74, .09, 0, .681, -.047, CASE, turn=[-32, 0, 0]), hit(.96, .5, .25, 0, .77, -.1), *[b(.045, .6, .045, x, .77, -.24, CASE, r=.008) for x in (-.45, .45)],
     ], script="cathedral/glass_lens"),
@@ -107,12 +107,11 @@ def place():
         P("glass_easel", "cathedral_glass_easel", 19.5, -.98, -90), P("glass_rack_b", "cathedral_glass_rack", 19.62, 1.5, -90, first=9),
         P("glass_desk", "cathedral_glass_desk", 19.2, 4.28, 180), P("glass_chair", "cathedral_glass_chair", 19.15, 3.72, 0),
     )
-    # Lights that Ines took down to mend, hung where she can see them.
-    lights = lambda x, w: [x, .285, w, .705]
-    for i, (z, high, picture, side) in enumerate(((-11.9, 3.3, "chapel_1", 0), (-9.4, 4.2, "aisle_8", 1), (-6.6, 3.0, "aisle_9", 1), (-4.0, 4.3, "chapel_5", 0), (-1.0, 3.7, "aisle_10", 1), (1.6, 3.1, "east_aisle", 0), (3.9, 4.2, "chapel_3", 1))):
-        loft.append({**P(f"glass_hanging_{i}", "cathedral_glass_hanging", 19.55, z, -90, high, picture=picture, at=[0, 1.03, 0], width=.81, height=2.0, cell=[(.068, .517)[side], .292, .414, .664], glow=1.1, open=True), "storey": GALLERIES})
-    for i, (z, high) in enumerate(((-13.2, 1.9), (-7.3, 1.75), (-5.9, 1.95), (4.45, 1.7))):
-        loft.append({**P(f"glass_round_{i}", "cathedral_glass_round", 19.62, z, -90, high, picture=SHOP + "roundel" if i % 2 else ("rose", "rose", "north", "north")[i], at=[0, .22, 0], width=.42, height=.42, cell=[0, 0, 1, 1] if i % 2 else [.395, .395, .21, .21] if i == 0 else [.335, .115, .33, .202], glow=1.1, open=True, round=True), "storey": GALLERIES})
+    # Old lights taken down to be mended, hung where the glazier can see them.
+    for i, (z, high, picture) in enumerate(((-11.9, 3.3, "mary"), (-9.0, 4.1, "angel"), (-6.2, 3.2, "family"), (-2.7, 4.1, "baptist"), (1.5, 3.3, "augustine"))):
+        loft.append({**P(f"glass_hanging_{i}", "cathedral_glass_hanging", 19.55, z, -90, high, picture=SHOP + "hang_" + picture, at=[0, 1.03, 0], width=.81, height=2.0, glow=1.1, open=True), "storey": GALLERIES})
+    for i, (z, high, picture) in enumerate(((-13.2, 1.9, "jeremiah"), (-7.3, 1.75, "angel"), (4.45, 1.7, "george"))):
+        loft.append({**P(f"glass_round_{i}", "cathedral_glass_round", 19.62, z, -90, high, picture=SHOP + "round_" + picture, at=[0, .22, 0], width=.42, height=.42, glow=1.1, open=True, round=True), "storey": GALLERIES})
     y = .762
     loft += [paper("glass_letter_a", 19.12, 4.24, 176, y, "cathedral_glass/letter_cobalt", GALLERIES), paper("glass_letter_b", 18.86, 4.3, 190, y, "cathedral_glass/letter_ruby", GALLERIES), paper("glass_letter_c", 19.42, 4.36, 168, y + .001, "cathedral_glass/reply", GALLERIES),
              paper("glass_order", 19.838, -6.3, -90, 1.62, "cathedral_glass/how", GALLERIES, standing=True, fixed=True)]
@@ -122,10 +121,10 @@ def place():
         P("glass_daylight", "cathedral_glass_daylight", -9.5, wall, 180), P("glass_lens", "cathedral_glass_lens", -5.7, 14.42, 180),
         P("glass_stages", "cathedral_glass_stages", -1.9, wall, 180, picture=SHOP + "stages", at=[0, 1.42, .085], width=1.52, height=.47),
         P("glass_roundel", "cathedral_glass_roundel", 1.9, wall, 180),
-        P("glass_case", "cathedral_glass_case", 5.7, wall, 180, picture="aisle_3", at=[0, 1.46, .085], width=1.0, height=1.0, cell=[.09, .47, .4, .26], glow=.9),
+        P("glass_case", "cathedral_glass_case", 5.7, wall, 180, picture=SHOP + "leoben", at=[0, 1.46, .085], width=1.04, height=.74, glow=1.0),
     )
     museum += [label("glass_card_daylight", -9.62, 14.56, 180, .8, "daylight"), label("glass_card_stages", -1.9, wall - .068, 180, 1.02, "stages"), label("glass_card_roundel", 2.62, SOUTH_FACE - .012, 180, 1.4, "roundel"),
-               label("glass_card_case", 5.7, wall - .068, 180, .82, "faces"), label("glass_card_lens", -4.98, SOUTH_FACE - .012, 180, 1.5, "fragments"), label("glass_card_yours", 1.02, SOUTH_FACE - .012, 180, 1.3, "yours"), label("glass_card_stair", 9.2, SOUTH_FACE - .012, 180, 1.55, "welcome")]
+               label("glass_card_case", 5.7, wall - .068, 180, .96, "faces"), label("glass_card_lens", -4.98, SOUTH_FACE - .012, 180, 1.5, "fragments"), label("glass_card_yours", 1.02, SOUTH_FACE - .012, 180, 1.3, "yours"), label("glass_card_stair", 9.2, SOUTH_FACE - .012, 180, 1.55, "welcome")]
     lights = [glow("glass_loft_table", 17.6, -3.0, 1.9, .8, 4.5, "#ffe9c4", GALLERIES), glow("glass_loft_desk", 18.8, 3.4, 1.7, .5, 3.5, CANDLE, GALLERIES), glow("glass_loft_kiln", 18.2, -13.4, 1.6, .5, 3.5, "#ff9a5a", GALLERIES),
               *[glow(f"glass_museum_{i}", x, 13.9, 1.6, .45, 3.6, c, GALLERIES) for i, (x, c) in enumerate(((-9.5, "#ffd9a0"), (-5.7, "#fff0d0"), (-1.9, "#ffe9c4"), (1.9, "#ffc878"), (5.7, STAINED), (17.8, CANDLE)))]]
     return {"props": nave + loft + museum, "lights": lights}

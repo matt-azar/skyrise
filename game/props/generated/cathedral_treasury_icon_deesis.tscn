@@ -1,0 +1,9 @@
+[gd_scene format=3]
+; built from 5323eb10d14c630e449c9201d2ff2f06 as 60a9fb434362a4b3ba4b226099e9203d
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral_treasury_icon_deesis/cathedral_treasury_icon_deesis.gltf" id="ext_1"]
+
+[node name="CathedralTreasuryIconDeesis" type="StaticBody3D" unique_id=325788705]
+
+[node name="CathedralTreasuryIconDeesis0" parent="." unique_id=717095935 instance=ExtResource("ext_1")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)

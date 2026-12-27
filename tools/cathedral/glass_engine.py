@@ -123,6 +123,7 @@ class Glass(Drawing):
         self.stain = np.zeros(self.size[::-1], np.float32)
         self.pieces = [("black", 1.0)]
         self.fine = set() # Pieces whose lead is thin.
+        self.photos = [] # Real glass: (piece, box in the picture, its light)
 
     def _px(self, points):
         q = np.asarray([p[:2] for p in points], float) * self.k
@@ -204,6 +205,26 @@ class Glass(Drawing):
             paint[mask] *= np.clip(1 - np.clip(t + 0.15, 0, 1) * shade[2], 0.2, 1)
         return g
 
+    def photo(self, geometry, image, x0, y0, x1, y1, tone=1.0):
+        """Sets old glass in: a picture stretched over x0, y0 to x1, y1, seen where the shape is, with lead round it."""
+        g = self.within(geometry)
+        box, mask = self._mask(g)
+        if box is None or not mask.any():
+            return g
+        self.ids[box][mask] = len(self.pieces)
+        self.paint[box][mask], self.stain[box][mask] = 1.0, 0.0
+        a, c = int(round(x0 * self.k)), int(round(self.size[1] - y1 * self.k))
+        wide, tall = int(round((x1 - x0) * self.k)), int(round((y1 - y0) * self.k))
+        light = np.zeros((*mask.shape, 3), np.float32)
+        scaled = np.asarray(image.resize((wide, tall), Image.LANCZOS), np.float32) / 255
+        top, left = box[0].start, box[1].start
+        r0, r1, q0, q1 = max(top, c), min(box[0].stop, c + tall), max(left, a), min(box[1].stop, a + wide)
+        if r1 > r0 and q1 > q0:
+            light[r0 - top:r1 - top, q0 - left:q1 - left] = scaled[r0 - c:r1 - c, q0 - a:q1 - a] ** 2.2 * tone
+        self.photos.append((len(self.pieces), box, light))
+        self.pieces.append(("white", 1.0))
+        return g
+
     def brush(self, geometry, dark=0.85, on=None, soft=0.0, stain=0.0):
         """Paints over what is there: brown paint, or yellow stain."""
         g = geometry if on is None else geometry.intersection(on)
@@ -283,6 +304,9 @@ class Glass(Drawing):
         out *= np.clip(1 + 0.10 * s + np.clip(lean * 2.4, -0.25, 0.25), 0.45, 1.6)[..., None].astype(np.float32)
         # Thinner glass is paler as well as brighter.
         out += (np.clip(s, 0, 2) * 0.012 * np.clip(out.max(-1), 0, 1))[..., None]
+        for piece, box, light in self.photos:
+            here = ids[box] == piece
+            out[box][here] = light[here]
         yellow = np.array([0.98, 0.62, 0.09], np.float32)
         out = out * (1 - self.stain[..., None] * (1 - yellow))
         paint = self.paint

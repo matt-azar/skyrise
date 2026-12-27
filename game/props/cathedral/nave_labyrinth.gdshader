@@ -24,5 +24,5 @@ void fragment() {
 	float behind = walked - at.x;
 	float lit = smoothstep(0.0, 0.5, behind) * mix(0.32, 1.0, smoothstep(5.0, 0.0, behind));
 	float edge = smoothstep(0.5, 0.15, abs(at.y - 0.5));
-	EMISSION = vec3(1.0, 0.62, 0.26) * joint * edge * (lit * 0.30 + shine * 0.35);
+	EMISSION = vec3(1.0, 0.62, 0.26) * joint * edge * (lit * 0.14 + shine * 0.12);
 }

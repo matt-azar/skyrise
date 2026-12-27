@@ -1,7 +1,7 @@
 class_name CathedralSchoolBook
 extends Prop
-## A chained book of real old leaves. It opens on its desk, its leaves turn, and
-## Brother Anselm has had something to say about most of them.
+## A chained book of real old leaves: a Bible, a book of hours, a psalter or a book of
+## chant. It opens on its desk and its leaves turn.
 ##
 ## The origin is where the book's back lies on a desk that slopes down toward +Z.
 
@@ -12,15 +12,15 @@ const TURN := 0.75
 const BENDS := 10
 ## [a page's height, its width for that, leather, spreads]
 const BOOKS: Dictionary[String, Array] = {
-	"creatures": [0.345, 0.80, "#6b2a24 r0.6", 3],
+	"bible": [0.37, 0.70, "#6b2a24 r0.6", 2],
 	"hours": [0.37, 0.68, "#24458c r0.65", 3],
 	"chant": [0.40, 0.68, "#6b4a2c r0.7", 3],
-	"oldest": [0.37, 0.70, "#3a2a20 r0.7", 2],
+	"psalter": [0.37, 0.70, "#3a2a20 r0.7", 2],
 }
 
 static var _facts: Dictionary = {}
 
-@export var book := "creatures"
+@export var book := "bible"
 
 var is_open := false
 var spread := 0

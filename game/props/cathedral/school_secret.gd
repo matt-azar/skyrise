@@ -51,7 +51,7 @@ func _ready() -> void:
 	# The one that is not worn like the others
 	_book = pivot(Vector3(0.575, 0.026 + 3 * 0.385, -0.005), _hinge)
 	part(Ironwork.join([[Ironwork.box(Vector3(0.056, 0.29, 0.08), 0.008, "#24458c r0.55"), Vector3(0, 0.145, -0.035)], [Blocks.box_mesh(Vector3(0.04, 0.05, 0.002), "#c79a45 r0.35 m0.9"), Vector3(0, 0.2, 0.0055)], [Blocks.box_mesh(Vector3(0.058, 0.004, 0.003), "#c79a45 r0.35 m0.9"), Vector3(0, 0.05, 0.005)], [Blocks.box_mesh(Vector3(0.058, 0.004, 0.003), "#c79a45 r0.35 m0.9"), Vector3(0, 0.26, 0.005)]]), Vector3.ZERO, _book)
-	_latch = handle("Pull out “On Draughts”", Vector3(0.16, 0.4, 0.12), Vector3(0.575, 1.33, 0.0), func(_player: Player) -> void: _pull(), _hinge)
+	_latch = handle("Pull out “The Rule of Saint Benedict”", Vector3(0.16, 0.4, 0.12), Vector3(0.575, 1.33, 0.0), func(_player: Player) -> void: _pull(), _hinge)
 	# What is kept there
 	var iron := "#2b2d30 r0.5 m0.6"
 	part(Ironwork.join([
@@ -98,7 +98,7 @@ func _in_the_way() -> bool:
 
 func _swing(now: bool, instant := false) -> void:
 	is_open = now
-	_latch.prompt = "Shut the bookcase" if now else "Pull out “On Draughts”"
+	_latch.prompt = "Shut the bookcase" if now else "Pull out “The Rule of Saint Benedict”"
 	var to := -OPEN if now else 0.0
 	if instant:
 		_hinge.rotation.y = to

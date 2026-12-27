@@ -1,8 +1,8 @@
 [gd_scene format=4]
-; built from 5cccae9789a6032f86bf4b5c01c4b268 as f6f7048677f9d2a085372a455ca06dec
+; built from 8844a153f6603aef0e093358953130e2 as c6cd0a55378465b9680755d747030d84
 
 [ext_resource type="Material" path="res://art/materials/cathedral_carved.tres" id="ext_1"]
-[ext_resource type="PackedScene" path="res://art/models/cathedral_things/skeps.glb" id="ext_2"]
+[ext_resource type="PackedScene" path="res://art/models/cathedral_cloister_skep/cathedral_cloister_skep.gltf" id="ext_2"]
 [ext_resource type="Script" path="res://game/props/cathedral/cloister_bees.gd" id="ext_3"]
 
 [sub_resource type="ArrayMesh" id="box_1"]
@@ -29,10 +29,10 @@ size = Vector3(1.35, 0.07, 0.5)
 size = Vector3(0.13, 0.48, 0.42)
 
 [sub_resource type="BoxShape3D" id="box_4"]
-size = Vector3(0.4, 0.44, 0.4)
+size = Vector3(0.4, 0.38, 0.4)
 
 [sub_resource type="BoxShape3D" id="box_5"]
-size = Vector3(0.352, 0.3872, 0.352)
+size = Vector3(0.36, 0.34, 0.36)
 
 [node name="CathedralCloisterSkeps" type="StaticBody3D" unique_id=1474237799]
 script = ExtResource("ext_3")
@@ -53,12 +53,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.24, 0)
 shape = SubResource("box_3")
 
 [node name="Box5Shape" type="CollisionShape3D" parent="." unique_id=799667953]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 0.77, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 0.74, -0.02)
 shape = SubResource("box_4")
 
 [node name="Box6Shape" type="CollisionShape3D" parent="." unique_id=838803346]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 0.7436, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.72, -0.02)
 shape = SubResource("box_5")
 
-[node name="Skeps6" parent="." unique_id=1524525502 instance=ExtResource("ext_2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+[node name="CathedralCloisterSkep6" parent="." unique_id=801857080 instance=ExtResource("ext_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 0.55, -0.02)
+
+[node name="CathedralCloisterSkep7" parent="." unique_id=801857081 instance=ExtResource("ext_2")]
+transform = Transform3D(-0.68943995, 0, 0.57850885, 0, 0.9, 0, -0.57850885, 0, -0.68943995, 0.28, 0.55, -0.02)

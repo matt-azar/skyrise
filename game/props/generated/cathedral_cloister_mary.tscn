@@ -1,0 +1,35 @@
+[gd_scene format=3]
+; built from e837921205fac2078951b26ecaef98e6 as 6279889c38f850d3d40c0b369fcf104e
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/cloister_pedestal.glb" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/cathedral_cloister_mary/cathedral_cloister_mary.gltf" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/cathedral/cloister_look.gd" id="ext_3"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.92, 0.14, 0.92)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.72, 0.8, 0.72)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.5, 1.45, 0.4)
+
+[node name="CathedralCloisterMary" type="StaticBody3D" unique_id=890426202]
+script = ExtResource("ext_3")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54, 0)
+shape = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.645, 0)
+shape = SubResource("box_3")
+
+[node name="CloisterPedestal3" parent="." unique_id=1115286636 instance=ExtResource("ext_1")]
+
+[node name="CathedralCloisterMary4" parent="." unique_id=794396636 instance=ExtResource("ext_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)

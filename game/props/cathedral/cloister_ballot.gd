@@ -1,6 +1,7 @@
 extends Prop
-## The chapter votes with pebbles: white for, black against, dropped in a box where nobody can see.
-## Thirty-nine canons voted long ago. The fortieth pebble is the player's.
+## The chapter votes in secret, as cathedral chapters have for centuries: a white pebble for yes and a
+## black one for no, dropped in a box. The first vote is the election of a dean. Thirty-nine canons
+## have voted. The fortieth pebble is the player's.
 
 const WORDS := "res://data/cathedral/cloister.json"
 const STONES := 26 # In each bowl
@@ -41,7 +42,7 @@ func _ready() -> void:
 	_drawer = pivot(Vector3(BOX.x, 0.88, BOX.z))
 	var made := BowlingAssembly.new()
 	made.box(Vector3(0.314, 0.1, 0.016), Vector3(0, 0.05, 0.132), CathedralCloister.OAK)
-	made.box(Vector3(0.3, 0.01, 0.26), Vector3(0, 0.008, 0), "#1c2c5c r0.95")
+	made.box(Vector3(0.3, 0.01, 0.26), Vector3(0, 0.008, 0), "#6d1b22 r0.95")
 	for side: float in [-1.0, 1.0]:
 		made.box(Vector3(0.01, 0.06, 0.26), Vector3(side * 0.148, 0.035, 0), CathedralCloister.OAK)
 	made.box(Vector3(0.006, 0.05, 0.26), Vector3(0, 0.03, 0), CathedralCloister.OAK)
@@ -70,7 +71,7 @@ func _process(_delta: float) -> void:
 
 func _ask() -> void:
 	var held := _held()
-	_slot.prompt = "Drop the %s pebble in the box" % held if not held.is_empty() and cast.is_empty() else "Read the motion"
+	_slot.prompt = "Drop the %s pebble in the box" % held if not held.is_empty() and cast.is_empty() else "Read the question"
 
 
 func _held() -> String:
@@ -114,7 +115,7 @@ func _take(player: Player, color: String) -> void:
 func _drop(player: Player) -> void:
 	var held := _held()
 	if _busy or held.is_empty() or not cast.is_empty():
-		Captions.say(self, "“%s” White is for and black is against." % String(_motions[motion].text))
+		Captions.say(self, "“%s” White means yes and black means no." % String(_motions[motion].text))
 		return
 	Hands.of(player).discard()
 	cast = held
@@ -126,7 +127,7 @@ func _open(_player: Player) -> void:
 	if _busy:
 		return
 	if cast.is_empty():
-		Captions.say(self, "Thirty-nine of the forty votes are in. Take a pebble first.")
+		Captions.say(self, "Thirty-nine canons have voted. Yours is the last vote. Take a white or a black pebble.")
 		return
 	_busy = true
 	CathedralCloister.allow(_count, false)

@@ -3,7 +3,7 @@ extends Prop
 ## The vestry chest in the south aisle, with what the high altar wears. The flowers
 ## stand on the stool beside it.
 
-const TITLES: Dictionary[String, String] = {"frontal": "Blue frontal", "linen": "Fair linen", "candles": "Two brass candlesticks", "flowers": "Two jars of flowers"}
+const TITLES: Dictionary[String, String] = {"frontal": "White and gold frontal", "linen": "Fair linen", "candles": "Six brass candlesticks", "flowers": "Two jars of flowers"}
 const PLACES: Dictionary[String, Vector3] = {"frontal": Vector3(-0.42, 0.50, 0.29), "linen": Vector3(-0.02, 0.50, 0.29), "candles": Vector3(0.40, 0.50, 0.055), "flowers": Vector3(1.12, 0.64, 0.29)}
 
 var is_open := false
@@ -44,20 +44,23 @@ static func _make(id: String) -> Node3D:
 		made.add_child(node)
 	match id:
 		"frontal": # Rolled, never folded
-			add.call(Blocks.cylinder_mesh(Vector3(0.13, 0.42, 0.13), "#1e3886 r0.85"), Vector3(0, 0.07, 0), Vector3(PI / 2.0, 0, 0))
+			add.call(Blocks.cylinder_mesh(Vector3(0.13, 0.42, 0.13), "#dcd2b8 r0.8"), Vector3(0, 0.07, 0), Vector3(PI / 2.0, 0, 0))
 			for z: float in [-0.14, 0.14]:
-				add.call(Blocks.cylinder_mesh(Vector3(0.134, 0.02, 0.134), "#d9d3c4 r0.9"), Vector3(0, 0.07, z), Vector3(PI / 2.0, 0, 0))
+				add.call(Blocks.cylinder_mesh(Vector3(0.134, 0.02, 0.134), "#a98a45 r0.6 m0.3"), Vector3(0, 0.07, z), Vector3(PI / 2.0, 0, 0))
 			add.call(Blocks.cylinder_mesh(Vector3(0.136, 0.045, 0.136), "#b28840 r0.6 m0.4"), Vector3(0, 0.07, 0.195), Vector3(PI / 2.0, 0, 0))
 		"linen":
 			for i: int in 4:
 				add.call(Blocks.rounded_mesh(Vector3(0.30 - i * 0.004, 0.028, 0.40), 0.011, "#dcd7ca r0.95"), Vector3(i * 0.002, 0.014 + i * 0.028, 0))
 			add.call(Blocks.box_mesh(Vector3(0.302, 0.004, 0.03), "#b9b3a2 r0.95"), Vector3(0, 0.114, 0.1))
 		_:
+			var places: Array[Vector3] = [Vector3(-0.02, 0, -0.12), Vector3(0.02, 0, 0.12)]
+			if id == "candles":
+				places = [Vector3(-0.09, 0, 0), Vector3(0, 0, 0), Vector3(0.09, 0, 0), Vector3(-0.09, 0, -0.09), Vector3(0, 0, -0.09), Vector3(0.09, 0, -0.09)]
 			var model := load("res://art/models/cathedral/choir_%s.glb" % ("candlestick" if id == "candles" else "flowers")) as PackedScene
-			for side: float in [-1.0, 1.0]:
+			for place: Vector3 in places:
 				var one := model.instantiate() as Node3D
-				one.position = Vector3(side * 0.085, 0, 0) if id == "candles" else Vector3(side * 0.02, 0, side * 0.12)
-				one.scale = Vector3.ONE * (0.72 if id == "candles" else 0.85)
+				one.position = place
+				one.scale = Vector3.ONE * (0.66 if id == "candles" else 0.85)
 				made.add_child(one)
 	return made
 

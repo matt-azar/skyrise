@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from a87e0169303573708fb490c97ba95dc8 as 43a8da77a6d5082e1e658aeaf2758bdf
+; built from 9190dd4de2e604852f5983bff908480a as 43a8da77a6d5082e1e658aeaf2758bdf
 
 [ext_resource type="Script" path="res://game/props/cathedral/bells_board.gd" id="ext_1"]
 

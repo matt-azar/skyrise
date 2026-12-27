@@ -1,39 +1,31 @@
 class_name CathedralCloisterRobe
 extends Prop
-## The stand where the cope for the day hangs, so that its creases fall out.
+## The stand where the chasuble for the day hangs. Its back is to the room, with the cross on it.
 
-const COPE := "res://art/models/cathedral/cloister_cope.glb"
-const SAYS := {
-	"white": "The white cope, for feasts.",
-	"blue": "The blue cope, for Saint Maren’s day.",
-	"red": "The red cope. The gold thread is worn at the front.",
-	"green": "The green cope, for ordinary Sundays.",
-	"violet": "The violet cope, for Advent and Lent.",
-	"rose": "The rose cope, for two Sundays a year.",
-}
+var color := "white"
 
-var color := "green"
-
-var _cope: MeshInstance3D
+var _robe: MeshInstance3D
 
 
 func _ready() -> void:
 	add_to_group(&"cathedral_robe")
 	remember()
-	var scene := (load(COPE) as PackedScene).instantiate()
-	var found := scene.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
-	_cope = part(found.mesh, Vector3(0, 0.03, 0))
-	scene.free()
-	handle("Look at the cope", Vector3(0.8, 1.4, 0.7), Vector3(0, 0.75, 0), func(_player: Player) -> void:
-		Captions.say(self, String(SAYS[color])))
+	_robe = part(CathedralCloister.scan("cathedral_cloister_chasuble"), Vector3(0, 0.375, 0.0))
+	handle("Look at the chasuble", Vector3(0.68, 1.2, 0.46), Vector3(0, 0.95, 0), func(_player: Player) -> void:
+		Captions.say(self, "A chasuble, which the priest wears at the altar. " + _when()))
 	wear(color)
+
+
+func _when() -> String:
+	for row: Array in CathedralCloisterPress.COLORS:
+		if row[0] == color:
+			return String(row[3])
+	return ""
 
 
 func wear(new_color: String) -> void:
 	color = new_color
-	for i: int in _cope.mesh.get_surface_count():
-		if (_cope.mesh.surface_get_material(i) as Material).resource_path.contains("cobalt"):
-			_cope.set_surface_override_material(i, CathedralCloisterPress.cloth(color))
+	_robe.material_override = CathedralCloisterPress.cloth(color)
 
 
 func capture() -> Dictionary:
@@ -41,5 +33,5 @@ func capture() -> Dictionary:
 
 
 func restore(state: Dictionary) -> void:
-	var was := String(state.get("color", color))
-	wear(was if SAYS.has(was) else "green")
+	color = String(state.get("color", color))
+	wear("white" if _when().is_empty() else color)

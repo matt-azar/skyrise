@@ -15,7 +15,7 @@ sys.path[:0] = [str(HERE), str(HERE.parent / "floors")]
 from mesh import *
 
 OAK, COBALT = "cathedral_oak", "cathedral_pipes_blue"
-TIN, GILT, DARK, FLAME = "cathedral_pipes_tin", "cathedral_pipes_gilt", "cathedral_pipes_dark", "cathedral_pipes_flame"
+TIN, GILT, DARK = "cathedral_pipes_tin", "cathedral_pipes_gilt", "cathedral_pipes_dark"
 dice = np.random.default_rng(1911)
 
 
@@ -113,21 +113,15 @@ def leaf(h, w):
     return Polygon([(x * w, y * h) for x, y in right] + [(-x * w, y * h) for x, y in right[-2::-1]])
 
 
-def wave(w, h):
-    """One breaking wave."""
-    return Polygon([(0, 0), (w, 0), (w, h * 0.16), (w * 0.86, h * 0.3), (w * 0.8, h * 0.55), (w * 0.9, h * 0.72), (w * 1.02, h * 0.66), (w * 0.96, h * 0.92), (w * 0.78, h), (w * 0.52, h * 0.86), (w * 0.28, h * 0.48), (0, h * 0.18)])
-
-
-def boat(m, at, size, lean=0.0, sail=True, material=GILT, hull=OAK):
-    """A small fishing boat, side on. Eleven have sails."""
-    b = Mesh()
-    s = size
-    b.slab(Polygon([(-0.5 * s, 0.24 * s), (-0.36 * s, 0.03 * s), (-0.2 * s, 0), (0.24 * s, 0), (0.4 * s, 0.06 * s), (0.56 * s, 0.3 * s), (0.3 * s, 0.2 * s), (-0.2 * s, 0.17 * s)]), 0.2 * s, hull)
-    b.box((0.035 * s, 0.85 * s, 0.035 * s), (0.04 * s, 0.55 * s, 0), hull)
-    if sail:
-        b.slab(Polygon([(0.0, 0.3 * s), (0.0, 0.95 * s), (-0.22 * s, 0.68 * s), (-0.4 * s, 0.32 * s)]), 0.03 * s, material)
-        b.slab(Polygon([(0.08 * s, 0.3 * s), (0.42 * s, 0.34 * s), (0.08 * s, 0.86 * s)]), 0.03 * s, material)
-    m.placed(b, at, turn(z=lean))
+def cross(m, at, h, basis=None):
+    """A gilt Latin cross with a trefoil at each end, on a small foot."""
+    w = h * 0.1
+    ends = [(0, h * 0.93), (-h * 0.27, h * 0.66), (h * 0.27, h * 0.66)]
+    trefoils = [Point(x + dx * w * 0.8, y + dy * w * 0.8).buffer(w * 0.62, 4) for x, y in ends for dx, dy in ((0, 1), (-0.9, -0.3), (0.9, -0.3))]
+    shape = unary_union([rect(-w / 2, h * 0.08, w / 2, h * 0.95), rect(-h * 0.28, h * 0.66 - w / 2, h * 0.28, h * 0.66 + w / 2), Point(0, h * 0.66).buffer(w * 0.95, 6), *trefoils])
+    own = Mesh().slab(shape, w * 0.55, GILT)
+    own.lathe([[w * 1.5, 0], [w * 1.5, h * 0.03], [w * 0.8, h * 0.06], [w * 0.8, h * 0.1], [0, h * 0.11]], (0, 0, 0), GILT, 8)
+    m.placed(own, at, np.eye(3) if basis is None else basis)
 
 
 def blind(m, x0, x1, y0, y1, z, count):
@@ -149,27 +143,9 @@ def blind(m, x0, x1, y0, y1, z, count):
     m.box((x1 - x0, 0.12, 0.09), ((x0 + x1) / 2, y0 + 0.06, z + 0.03), OAK)
 
 
-def lantern(m, at, h):
-    """Saint Maren's lamp."""
-    r = h * 0.2
-    m.lathe([[r * 1.3, 0], [r * 1.3, h * 0.05], [r * 0.6, h * 0.1], [r * 0.6, h * 0.16], [r * 1.15, h * 0.2], [r * 1.15, h * 0.25], [0, h * 0.25]], at, GILT, 8)
-    for i in range(4):
-        a = math.pi / 4 + i * math.pi / 2
-        m.box((r * 0.16, h * 0.38, r * 0.16), np.add(at, (r * 0.95 * math.sin(a), h * 0.43, r * 0.95 * math.cos(a))), GILT)
-    m.lathe([[0, h * 0.26], [r * 0.42, h * 0.33], [r * 0.38, h * 0.42], [0, h * 0.58]], at, FLAME, 8, sharp=180)
-    m.lathe([[r * 1.25, h * 0.62], [r * 1.3, h * 0.66], [r * 0.7, h * 0.78], [r * 0.16, h * 0.9], [r * 0.16, h], [0, h]], at, GILT, 8)
-    m.add(GILT, [np.add(at, (r * 1.25 * math.sin(k), h * 0.62, r * 1.25 * math.cos(k))) for k in np.arange(8) * math.pi / 4], [(0, i + 1, i) for i in range(1, 7)])
-
-
-def bell(m, at, h):
-    """And her bell, hung in a little arch."""
-    m.lathe([[h * 0.24, 0], [h * 0.24, h * 0.06], [h * 0.12, h * 0.1], [0, h * 0.1]], at, GILT, 8)
-    for side in (-1, 1):
-        m.box((h * 0.05, h * 0.62, h * 0.06), np.add(at, (side * h * 0.24, h * 0.41, 0)), OAK)
-    m.slab(Polygon(arch(h * 0.29, h * 0.26, (0, h * 0.7), 4)), h * 0.08, OAK, at=at)
-    m.lathe([[h * 0.18, h * 0.22], [h * 0.165, h * 0.27], [h * 0.115, h * 0.38], [h * 0.09, h * 0.56], [h * 0.03, h * 0.64], [0, h * 0.64]], at, GILT, 10)
-    m.ball(h * 0.035, np.add(at, (0, h * 0.2, 0)), DARK, 6)
-    m.lathe([[h * 0.035, h * 0.9], [h * 0.06, h * 0.96], [0, h * 1.06]], at, GILT, 6)
+def pedestal(m, at, h):
+    """What a carved figure stands on. The figures are scans, placed in tools/floors/cathedral_pipes.py."""
+    m.lathe([[h * 0.26, 0], [h * 0.26, h * 0.05], [h * 0.2, h * 0.09], [h * 0.2, h * 0.17], [h * 0.27, h * 0.21], [h * 0.27, h * 0.25], [0, h * 0.25]], at, GILT, 8)
 
 
 def tower(m, x, z, r, base, top, pipes, d, finial, scale=1.0, culot=0.85, foot=0.42, sides=8, ears=True):
@@ -294,18 +270,15 @@ def case():
     m.grid(np.array([top + [0, 0.03, 0], back]), OAK, flip=True)
     m.grid(np.array([back, [(u, base - 0.2, -0.55) for u in us]]), OAK, flip=True)
     m.grid(np.array([[(u, base, depth(u) - 0.14) for u in us], [(u, crest(u), depth(u) - 0.14) for u in us]]), DARK, flip=True)
-    # Waves run along the crest toward the middle, and eleven boats ride them home
-    for i in range(24):
-        u = -edge + (i + 0.5) * 2 * edge / 24
-        slope = math.degrees(math.atan2(crest(u + 0.05) - crest(u - 0.05), 0.1))
-        own = Mesh().slab(wave(0.175, 0.1), 0.03, OAK, faces="front")
-        m.placed(own, (u - math.copysign(0.085, -u), crest(u) + 0.055, depth(u) + 0.1), turn(z=slope) @ np.diag([-1.0 if u > 0 else 1.0, 1, 1]))
-    for i in range(11):
-        u = (i - 5) * 0.36
-        slope = math.degrees(math.atan2(crest(u + 0.05) - crest(u - 0.05), 0.1))
-        boat(m, (u, crest(u) + 0.09, depth(u) + 0.03), 0.2, slope * 0.6 + (5 if i % 2 else -4))
-    for side, finial in ((-1, bell), (1, lantern)):
-        tower(m, side * side_x, 0.0, side_r, 2.28, 6.72, [3.55, 3.85, 4.0, 3.85, 3.55], 0.2, finial, sides=10)
+    # Leaves climb the crest from the middle to the towers, with a cross where it is lowest
+    for i in range(22):
+        u = -edge + (i + 0.5) * 2 * edge / 22
+        if abs(u) > 0.12:
+            slope = math.degrees(math.atan2(crest(u + 0.05) - crest(u - 0.05), 0.1))
+            m.slab(leaf(0.2, 0.15), 0.028, GILT if i % 2 else OAK, at=(u, crest(u) + 0.045, depth(u) + 0.09), basis=turn(z=slope * 0.75))
+    cross(m, (0, crest(0) + 0.05, depth(0) + 0.02), 0.42)
+    for side in (-1, 1):
+        tower(m, side * side_x, 0.0, side_r, 2.28, 6.72, [3.55, 3.85, 4.0, 3.85, 3.55], 0.2, pedestal, sides=10)
         # The case behind the tower, plain
         m.box((side_r * 2 + 0.1, 5.0, 0.02), (side * side_x, 4.5, -0.5), OAK)
         for q in (-1, 1):
@@ -354,11 +327,11 @@ def chair():
     molding(m, top, [(q[0] * 0.55, q[1] * 0.55) for q in CORNICE])
     m.grid(np.array([top, top * [1, 1, 0]]), OAK, flip=True)
     m.grid(np.array([top * [1, 1, 0], [(u, 0.9, 0) for u in us]]), OAK, flip=True)
-    for i, (x, high) in enumerate(towers):
-        tower(m, x, 0.18, r, base + 0.04, high, [0.95, 1.05, 1.12, 1.05, 0.95], 0.105, lantern if i else bell, 0.5, 0.5, 0.2, 6, False)
+    for x, high in towers:
+        tower(m, x, 0.18, r, base + 0.04, high, [0.95, 1.05, 1.12, 1.05, 0.95], 0.105, pedestal, 0.5, 0.5, 0.2, 6, False)
     for x in (-0.75, 0, 0.75):
         m.slab(leaf(0.24, 0.3), 0.025, GILT, at=(x, base - 0.6, 0.05), basis=turn(x=52), faces="front")
-    boat(m, (0, line(0) + 0.06, 0.33), 0.2, -5, sail=False) # The twelfth
+    cross(m, (0, line(0) + 0.04, 0.33), 0.17)
     return m
 
 

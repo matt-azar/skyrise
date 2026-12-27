@@ -24,7 +24,7 @@ func _ready() -> void:
 	room = room.grow(0.07)
 	_handle = handle("", room.size + Vector3(0, 0.08, 0), room.get_center() - Vector3(0, 0.03, 0), func(_player: Player) -> void:
 		_show(not lit)
-		sound("cathedral_crypt_light" if lit else "cathedral_crypt_sprig", room.get_center(), -8.0, randf_range(0.94, 1.08)))
+		sound("cathedral_crypt_light" if lit else "cathedral_crypt_out", room.get_center(), -8.0, randf_range(0.94, 1.08)))
 	_show(lit)
 
 

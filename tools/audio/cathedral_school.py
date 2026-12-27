@@ -67,10 +67,6 @@ drone = sum(sum(np.sin(2 * np.pi * hertz(q) * k * t + k * k) / k ** 0.8 for k in
 buzz = band(np.sign(np.sin(2 * np.pi * hertz(50) * t)) * np.clip(np.sin(2 * np.pi * 2 * t) - 0.3, 0, 1), 900, 5000)
 out(f"loop_{N}drone", seamless(band(drone, 90, 3500) + buzz * 0.9, 1.0), peak=0.45)
 
-u = times(1.1)
-whistle = np.sin(2 * np.pi * 880 * u + 0.05 * np.sin(2 * np.pi * 5.5 * u)) + 0.08 * np.sin(2 * np.pi * 1760 * u) + 0.05 * np.sin(2 * np.pi * 2640 * u)
-out(f"{N}bird", room(shape(whistle * (0.8 + 0.2 * np.exp(-u * 3)) + band(noise(1.1), 700, 3000) * 0.12, 0.05, 0.25), 1.8, 0.35), peak=0.6)
-
 out(f"{N}tick", ring(1250, WOOD, 0.2) + ring(2600, WOOD, 0.2) * 0.4, peak=0.7)
 out(f"{N}fork", decay(sine(440, 5), 4.5, 0.004) + decay(sine(440 * 6.27, 5), 0.35) * 0.3, peak=0.5)
 out(f"{N}chalk", shape(band(noise(0.12), 1500, 7000) * (1 + np.sin(2 * np.pi * 190 * times(0.12))) + 0, 0.004, 0.05), peak=0.45)
@@ -110,5 +106,3 @@ out(f"{N}pour", shape(pour, 0.08, 0.2), peak=0.45)
 out(f"{N}sip", shape(band(noise(0.5), 1200, 6000) * np.linspace(0.3, 1, int(0.5 * RATE)), 0.05, 0.05), peak=0.3)
 out(f"{N}cloth", shape(band(noise(0.45), 300, 3200) * np.abs(np.sin(np.pi * times(0.45) / 0.22)), 0.03, 0.12), peak=0.35)
 out(f"{N}lift", mix(0.9, (0, shape(band(noise(0.6), 100, 900), 0.1, 0.2), 0.35), (0.6, ring(2093, GLASS, 0.3), 0.5)), peak=0.4)
-air = band(noise(9), 120, 900) * (0.6 + 0.4 * np.sin(2 * np.pi * times(9) / 4.5))
-out(f"loop_{N}hush", seamless(air + sum(band(noise(9), f - 6, f + 6) * 4 for f in (294, 440)), 1.5), peak=0.3)

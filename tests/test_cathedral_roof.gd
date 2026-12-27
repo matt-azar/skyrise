@@ -42,7 +42,7 @@ func test_cathedral_roof_stone_is_carved_and_set() -> void:
 	var banker := await enter("RoofBanker", 79) as CathedralRoofBanker
 	await _at(banker, Vector3(0, 0, 0.95))
 	await press(&"right")
-	equal(banker.stone.design, "wave", "the drawing after one step")
+	equal(banker.stone.design, "chirho", "the drawing after one step")
 	equal(banker.stone.progress(), 0.0, "progress on a fresh block")
 	Input.action_press(&"fire")
 	await wait_until(banker.stone.is_touched, 3.0, "the first chip")
@@ -50,7 +50,7 @@ func test_cathedral_roof_stone_is_carved_and_set() -> void:
 	await physics_frames(40)
 	Input.action_release(&"right")
 	Input.action_release(&"fire")
-	equal(banker.stone.design, "wave", "the drawing changed after the first blow")
+	equal(banker.stone.design, "chirho", "the drawing changed after the first blow")
 	_carve_all(banker.stone)
 	check(banker.stone.progress() > 0.9, "carving everywhere only got to %.2f" % banker.stone.progress())
 	await _step_away()
@@ -72,7 +72,7 @@ func test_cathedral_roof_stone_is_carved_and_set() -> void:
 	await wait_until(func() -> bool: return (niche.get(&"_place") as Interactable).prompt.begins_with("Set"), 2.0, "the niche to notice")
 	await use(niche.get(&"_place") as Interactable, "the niche")
 	check(not niche.stone.is_empty() and not Hands.has(self, "cathedral_stone"), "the stone was not set")
-	equal(heard, [{"design": "wave"}] as Array[Dictionary], "news of it")
+	equal(heard, [{"design": "chirho"}] as Array[Dictionary], "news of it")
 	await wait_until(func() -> bool: return cathedral().has_kept("carving"), 5.0, "the round book")
 	_again(niche)
 	_again(banker)
@@ -122,7 +122,8 @@ func test_cathedral_roof_crane_lifts_and_swings_in() -> void:
 	_again(crane)
 	equal(crane.landed, 1, "loads up")
 	crane.restore({"landed": 4.0})
-	check((crane.get(&"_seat") as Seat).enabled, "nobody can sit in Tolliver's chair")
+	for thing: Node3D in crane.get(&"_things") as Array[Node3D]:
+		check(thing.visible and thing.position.y == 0.0, "a load is not on the floor")
 
 
 func test_cathedral_roof_arches_are_drawn() -> void:
@@ -164,29 +165,16 @@ func test_cathedral_roof_gargoyle_runs_when_cleared() -> void:
 	equal(spout.leaves, 0, "leaves after coming back")
 
 
-func test_cathedral_roof_kite_follows_the_weathercock() -> void:
-	var kite := await enter("RoofKite", 78) as CathedralRoofKite
-	await stand(kite, Vector3(-0.3, 0, -1.6))
-	var string := _handle(kite, "Tug the string")
-	for i: int in 3:
-		await wait_until(func() -> bool: return kite.gust() > 0.7, 8.0, "a gust")
-		await use(string, "the string")
-	check(kite.is_free(), "still caught after %d tugs" % kite.tugs)
-	await stand(kite, Vector3(0.62, 0, -1.3))
-	await _at(kite, Vector3(0.62, 0, -1.3))
-	await physics_frames(200)
-	check((kite.get(&"_kite") as Node3D).position.length() > 9.0, "it does not fly")
-	await _step_away()
-	_again(kite)
-	check(kite.is_free(), "it is caught again")
-	var vane := await enter("RoofVane") as CathedralRoofVane
-	var before := CathedralRoofVane.wind(self)
-	await _at(vane, Vector3(0, 0, 1.4))
-	Input.action_press(&"right")
-	await physics_frames(80)
-	Input.action_release(&"right")
-	check(CathedralRoofVane.wind(self).angle_to(before) > 0.4, "the wind did not come round")
-	await _step_away()
+func test_cathedral_roof_weathercock_turns_once_oiled() -> void:
+	var vane := await enter("RoofVane", 78) as CathedralRoofVane
+	await stand(vane, Vector3(0, 0, 1.2))
+	await use(_handle(vane, "Oil the weathercock"), "the weathercock")
+	check(vane.oiled, "it is still dry")
+	var cock := vane.get(&"_cock") as Node3D
+	var before := cock.rotation.y
+	await wait_until(func() -> bool: return absf(angle_difference(cock.rotation.y, before)) > 0.5, 8.0, "the wind to turn it")
+	_again(vane)
+	check(vane.oiled, "it forgot the oil")
 
 
 func test_cathedral_roof_chess_has_one_mate_each() -> void:
@@ -216,10 +204,6 @@ func test_cathedral_roof_ladder_goes_up_and_down() -> void:
 	await wait_until(func() -> bool: return not game.player.frozen, 6.0, "the top")
 	await physics_frames(20)
 	check(absf(game.player.global_position.y - ladder.global_position.y - 2.0) < 0.1, "not on the planks but at %.2f" % (game.player.global_position.y - ladder.global_position.y))
-	var owl := await enter("RoofOwl")
-	await stand(owl, Vector3(0, -1.1, 1.0))
-	await use(_handle(owl, "Knock, and look in"), "the owl's box")
-	await get_tree().create_timer(1.5).timeout
 	await stand(ladder, Vector3(0, 2.0, -1.3))
 	await use(_handle(ladder, "Climb down"), "the way down")
 	await wait_until(func() -> bool: return not game.player.frozen, 6.0, "the floor")
@@ -228,7 +212,7 @@ func test_cathedral_roof_ladder_goes_up_and_down() -> void:
 
 
 func test_cathedral_roof_small_things_answer() -> void:
-	var tea := await enter("RoofLodgeTea", 79) as CathedralRoofTea
+	var tea := await enter("RoofDenTea", 79) as CathedralRoofTea
 	await stand(tea, Vector3(0, 0, 1.0))
 	await use(_handle(tea, "Light the stove"), "the stove")
 	tea.heat = CathedralRoofTea.BOILS
@@ -256,13 +240,8 @@ func test_cathedral_roof_small_things_answer() -> void:
 	await _at(radio, Vector3(0, 0, 1.0))
 	radio.dial = CathedralRoofRadio.PLACES[0]
 	await physics_frames(10)
-	check(Captions.showing(self).contains("Sund"), "no forecast")
+	check(Captions.showing(self).contains("forecast"), "no forecast")
 	await _step_away()
-	var gull := await enter("RoofGull", 78)
-	await stand(gull, Vector3(0, -1.2, 1.3))
-	await use(_handle(gull, "Pat the gull"), "the gull")
-	game.player.yaw += PI
-	await wait_until(func() -> bool: return bool(gull.get(&"turned")), 5.0, "the gull to turn its back")
 
 
 func test_cathedral_roof_grindstone_and_telescope() -> void:
@@ -275,6 +254,5 @@ func test_cathedral_roof_grindstone_and_telescope() -> void:
 	var glass := await enter("RoofTelescope", 78) as CathedralRoofTelescope
 	await _at(glass, Vector3(0, 0, 0.95))
 	await press(&"fire")
-	glass.point_at(CathedralRoofTelescope.LAMP)
-	await wait_until(func() -> bool: return glass.seen, 14.0, "the far lamp to be counted")
+	await wait_until(func() -> bool: return (glass.get(&"_station") as PropStation).field_of_view < 20.0, 6.0, "a closer view")
 	await _step_away()

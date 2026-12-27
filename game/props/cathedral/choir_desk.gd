@@ -1,22 +1,23 @@
 class_name CathedralChoirDesk
 extends Prop
-## Dr. Hale's desk. Whoever stands here conducts: raise a voice, beat the pace, and
-## the choir, which nobody can see, follows. Four books on the shelf hold the music.
+## Dr. Hale's desk. The choir is on holiday, so whoever stands here conducts Dr. Hale's
+## recordings of it: raise a voice, beat the pace, and the four loudspeakers on the
+## stalls follow. Four books on the shelf hold the music.
 ##
 ## The conductor stands on the desk's +Z side and looks over it, toward -Z. The
-## trebles and tenors are to the left, the altos and basses to the right.
+## tenors and trebles are to the left, the altos and basses to the right.
 
 signal raised(part: String, level: float)
 
 const GROUP := &"cathedral_choir_desk"
 const NAMES: Dictionary[String, String] = {"treble": "Trebles", "alto": "Altos", "tenor": "Tenors", "bass": "Basses"}
 const MARKS: Array[String] = ["silent", "very softly", "softly", "well out", "full voice"]
-## How they stand, from left to right. An empty name is all of them.
+## The loudspeakers from left to right. An empty name is all of them.
 const ORDER: Array[String] = ["tenor", "treble", "", "alto", "bass"]
-## Where each part stands, from the desk.
-const PLACES: Dictionary[String, Vector3] = {"treble": Vector3(-2.75, 1.25, -3.6), "tenor": Vector3(-3.9, 1.5, -3.4), "alto": Vector3(0.15, 1.25, -3.6), "bass": Vector3(1.3, 1.5, -3.4)}
+## Where each part's loudspeaker is, from the desk. CathedralChoirStalls puts them there.
+const PLACES: Dictionary[String, Vector3] = {"tenor": Vector3(-3.75, 1.75, -1.81), "treble": Vector3(-3.75, 1.75, -5.11), "alto": Vector3(1.55, 1.75, -5.11), "bass": Vector3(1.55, 1.75, -1.81)}
 const EYE := Vector3(-0.98, 1.68, 0.72)
-const BOOKS: Array[String] = ["canon", "song13", "melita", "conditor"]
+const BOOKS: Array[String] = ["canon", "song13", "adeste", "conditor"]
 const BINDINGS: Array[String] = ["#1f3f94 r0.6", "#7d1d2a r0.6", "#23483a r0.6", "#4a2c1e r0.6"]
 
 var chosen := 2 ## In ORDER.
@@ -102,7 +103,7 @@ func _make_baton() -> void:
 ## Puts a piece on the desk.
 func _open(id: String, quietly := false) -> void:
 	if singers.is_singing:
-		Captions.say(self, "The choir is still singing.")
+		Captions.say(self, "The choir is still singing. Wait for the end of the piece.")
 		return
 	singers.open(id)
 	var about := singers.about(id)
@@ -124,15 +125,7 @@ func _on_began() -> void:
 	set_process(true)
 	if not singers.is_singing:
 		sound("cathedral_choir_tap", Vector3(0, 1.1, 0), -4.0)
-		_call_to_their_feet()
 	_station.say_hint("[A] [D]  Turn to a voice      [W] [S]  Raise or lower it      [Space]  Beat time. Hold it to hold a chord")
-
-
-## They get up as a choir does: everyone's seat, not quite together. The seats are
-## found tipped up afterward, by whoever was not looking.
-func _call_to_their_feet() -> void:
-	for stalls: Node in get_tree().get_nodes_in_group(CathedralChoirStalls.GROUP):
-		(stalls as CathedralChoirStalls).rise()
 
 
 func _on_left() -> void:
@@ -140,15 +133,15 @@ func _on_left() -> void:
 	if singers.is_singing:
 		singers.is_held = false
 		if singers.place < singers.beats():
-			Captions.say(self, "The choir will finish the piece by itself.", 5.0)
+			Captions.say(self, "The recording will play to the end.", 5.0)
 	else:
 		set_process(false)
 
 
 func _look(at: int) -> Transform3D:
-	var focus := Vector3(-0.98, 1.25, -4.0)
+	var focus := Vector3(-0.98, 1.3, -4.0)
 	if not ORDER[at].is_empty():
-		focus = PLACES[ORDER[at]] + Vector3(0, -0.15, 0.4)
+		focus = PLACES[ORDER[at]] + Vector3(0, -0.2, 0)
 	return Transform3D(Basis.looking_at(focus - EYE), EYE)
 
 
@@ -222,7 +215,8 @@ func beat() -> void:
 
 func _on_line(index: int) -> void:
 	var lines: Array = singers.about(singers.piece).lines
-	Captions.say(self, "“%s”" % lines[index], 60.0 / singers.pace * 8.0)
+	var ends: Array = singers.about(singers.piece).ends
+	Captions.say(self, "“%s”" % lines[index], 60.0 / singers.pace * (float(ends[index]) - (float(ends[index - 1]) if index > 0 else 0.0)))
 
 
 func _on_finished(piece: String, parts: Array[String]) -> void:

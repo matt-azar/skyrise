@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from 6adda882635bd4b0d3be29f154a1f754 as d028c7bab12f4c87adc65b2f9dad0e1f
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral_treasury_icon_hodegetria/cathedral_treasury_icon_hodegetria.gltf" id="ext_1"]
+
+[node name="CathedralTreasuryIconHodegetria" type="StaticBody3D" unique_id=1415690816]
+
+[node name="CathedralTreasuryIconHodegetria0" parent="." unique_id=1246131454 instance=ExtResource("ext_1")]

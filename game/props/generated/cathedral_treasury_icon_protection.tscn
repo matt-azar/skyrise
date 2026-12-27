@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from 96658c7e058519fece1e42f35e78dc9e as a3b65d76a7c1bff5eb8c328fbfbd73bd
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral_treasury_icon_protection/cathedral_treasury_icon_protection.gltf" id="ext_1"]
+
+[node name="CathedralTreasuryIconProtection" type="StaticBody3D" unique_id=1994040203]
+
+[node name="CathedralTreasuryIconProtection0" parent="." unique_id=1004308393 instance=ExtResource("ext_1")]

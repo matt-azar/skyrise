@@ -22,6 +22,17 @@ static func mesh(name: String) -> Mesh:
 	return made
 
 
+## One scan from a kit packed by tools/cathedral/roof_finds.py, such as "angel" from "saints". It stands on its origin.
+static func scan(kit: String, name: String) -> Mesh:
+	var scene := (load("res://art/models/cathedral_roof_%s/cathedral_roof_%s.gltf" % [kit, kit]) as PackedScene).instantiate()
+	var made: Mesh = null
+	for node: Node in scene.find_children("*", "MeshInstance3D", true, false):
+		if node.name == name:
+			made = (node as MeshInstance3D).mesh
+	scene.free()
+	return made
+
+
 static func near(node: Node3D, reach: float) -> bool:
 	var camera := node.get_viewport().get_camera_3d()
 	return camera != null and camera.global_position.distance_to(node.global_position) < reach

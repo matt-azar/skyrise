@@ -38,43 +38,41 @@ func test_cathedral_cloister_garden_is_watered() -> void:
 			var bed := beds[trip * 3 + i] as CathedralCloisterBed
 			await stand(bed, Vector3(bed.side * 1.13, 0, 0))
 			await physics_frames(3)
-			await _aim(_find(bed, "Water the"), "a bed")
+			await _aim(_find(bed, "Water "), "a bed")
 			check(bed.watered, "%s stayed dry" % bed.herb)
 	check(cathedral().has_kept("garden"), "the garden was not ticked")
 	var again := (beds[0] as CathedralCloisterBed).capture()
 	check(bool(again.watered), "the bed forgets")
 
 
-func test_cathedral_cloister_bees_hear_the_news() -> void:
+func test_cathedral_cloister_bees_give_honey_and_wax() -> void:
 	var hives := await enter("CloisterSkeps")
-	await stand(hives, Vector3(0, 0, 1.2))
-	await _aim(_find(hives, "Tell the bees"), "the hives")
-	equal((hives.get(&"told") as Array).size(), 1, "things told")
-	check(Captions.showing(game.player).contains("visit"), "they were told: " + Captions.showing(game.player))
-	Cathedral.keep(hives, "candle")
-	equal(hives.call(&"_next"), "A candle has been lit.", "the next news")
-	equal(hives.call(&"_next"), "", "news when there is none")
+	await stand(hives, Vector3(0, 0, 1.0))
+	await _aim(_find(hives, "Listen to the bees"), "the hives")
+	await _aim(_find(hives, "Listen to the bees"), "the hives")
+	check(Captions.showing(game.player).contains("candles"), "about the wax: " + Captions.showing(game.player))
+	await _aim(_find(hives, "Taste the honey"), "the honey")
 
 
-func test_cathedral_cloister_birds_come_for_bread() -> void:
+func test_cathedral_cloister_birds_come_for_seed() -> void:
 	var birds := await enter("CloisterBirds") as CathedralCloisterBirds
-	var shelf := await enter("CloisterBread")
-	await stand(shelf, Vector3(0, 0, 1.2))
-	await _aim(_find(shelf, "Take a loaf"), "the bread")
-	var loaf := Hands.carried(game.player)
-	check(loaf != null and loaf.id == &"cathedral_loaf", "no loaf was taken")
-	await stand(birds, Vector3(1.2, 0, -2.4))
-	loaf.on_use.call(game.player)
-	equal(int(loaf.data.left), 4, "bread left")
+	var shelf := await enter("CloisterPottingBench")
+	await stand(shelf, Vector3(0, 0, 0.9))
+	await _aim(_find(shelf, "Take a handful"), "the seed")
+	var seed_ := Hands.carried(game.player)
+	check(seed_ != null and seed_.id == &"cathedral_seed", "no seed was taken")
+	await stand(birds, Vector3(1.0, 0, 2.2))
+	seed_.on_use.call(game.player)
+	equal(int(seed_.data.left), 3, "seed left")
 	await wait_until(func() -> bool:
 		return birds.get_children().filter(func(child: Node) -> bool: return child is CathedralCloisterBirds.Bird and (child as Node3D).position.y < 0.3).size() == 3, 6.0, "the birds to come down")
 
 
-func test_cathedral_cloister_herbal_and_sundial() -> void:
-	var book := await enter("CloisterHerbal")
+func test_cathedral_cloister_hours_and_sundial() -> void:
+	var book := await enter("CloisterHours")
 	await stand(book, Vector3(0, -0.737, 1.0))
 	var station := book.get_node(^"Station") as PropStation
-	await _aim(station, "the herbal")
+	await _aim(station, "the book")
 	await press(&"right")
 	await wait_until(func() -> bool: return int(book.get(&"page")) == 1, 3.0, "the page to turn")
 	await press(&"leave")
@@ -95,16 +93,37 @@ func test_cathedral_cloister_chapter_votes() -> void:
 	equal(table.get(&"cast"), "black", "the pebble in the box")
 	check(Hands.carried(game.player) == null, "the pebble is still in the hand")
 	await _aim(_find(table, "Count the pebbles"), "the drawer")
-	check(Captions.showing(game.player).begins_with("38 white, 2 black"), "counted: " + Captions.showing(game.player))
+	check(Captions.showing(game.player).begins_with("37 white, 3 black"), "counted: " + Captions.showing(game.player))
 	var state := table.call(&"capture") as Dictionary
 	equal(int(state.motion), 1, "the motion after a count, as saved")
 	await wait_until(func() -> bool: return int(table.get(&"motion")) == 1, 12.0, "the next motion")
 
 
+func test_cathedral_cloister_lectern_cruets_and_basin() -> void:
+	var lectern := await enter("CloisterLectern")
+	await stand(lectern, Vector3(0, 0, -0.75))
+	var page := lectern.find_child("Reading", true, false) as Document
+	await _aim(page, "the reading")
+	equal((page.data.pages as Array).size(), 2, "pages of the reading")
+	await press(&"leave")
+	await physics_frames(5)
+	var cruets := await enter("CloisterCruets")
+	await stand(cruets, Vector3(0, -1.02, 1.0))
+	await _aim(_find(cruets, "Fill the cruets"), "the cruets")
+	check(bool(cruets.get(&"filled")), "the cruets stayed empty")
+	var basin := await enter("CloisterLavabo")
+	await stand(basin, Vector3(0, 0, 0.95))
+	await _aim(_find(basin, "Wash your hands"), "the basin")
+	check(bool(basin.get(&"_busy")), "no water ran")
+	var cupboard := await enter("CloisterCupboard")
+	await stand(cupboard, Vector3(-0.3, 0, 1.75))
+	await _aim(_find(cupboard, "Open the cupboard"), "the cupboard")
+
+
 func test_cathedral_cloister_thurible_is_swung() -> void:
 	var censer := await enter("CloisterCenser") as CathedralCloisterThurible
 	await stand(censer, Vector3(0, 0, 0.9))
-	for words: String in ["Put charcoal", "Light the charcoal", "Spoon in Rose"]:
+	for words: String in ["Put charcoal", "Light the charcoal", "Spoon in rose"]:
 		await _aim(_find(censer, words), words)
 	equal(censer.stage, CathedralCloisterThurible.FILLED, "the thurible")
 	var station := censer.get_node(^"Station") as PropStation
@@ -129,7 +148,7 @@ func test_cathedral_cloister_thurible_is_swung() -> void:
 	check(Hands.carried(censer) == null, "it cannot be hung up")
 
 
-func test_cathedral_cloister_safe_opens_with_the_dovecote_key() -> void:
+func test_cathedral_cloister_safe_opens_with_its_key() -> void:
 	var safe := await enter("CloisterSafe")
 	var board := await enter("CloisterKeys")
 	await stand(safe, Vector3(0, 0, 1.1))
@@ -139,8 +158,8 @@ func test_cathedral_cloister_safe_opens_with_the_dovecote_key() -> void:
 	var spot: Vector3 = board.call(&"_spot", 5)
 	for each: Node in board.find_children("*", "Interactable", true, false):
 		if (each as Node3D).position.distance_to(spot) < 0.06:
-			await _aim(each as Interactable, "the dovecote's key")
-	check(Hands.has(board, "cathedral_key:dovecote"), "no key in hand")
+			await _aim(each as Interactable, "the safe's key")
+	check(Hands.has(board, "cathedral_key:safe"), "no key in hand")
 	await stand(safe, Vector3(0, 0, 1.1))
 	await _aim(_find(safe, "Try the safe"), "the safe")
 	await _aim(_find(safe, "Open the safe"), "the safe")
@@ -162,15 +181,16 @@ func test_cathedral_cloister_wafers_vestments_and_flowers() -> void:
 	await stand(press_, Vector3(0, 0, 1.75))
 	await _aim(_find(press_, "Open the violet"), "a drawer")
 	await get_tree().create_timer(0.8).timeout
-	await _aim(_find(press_, "Hang the violet"), "the cope")
-	equal(robe.color, "violet", "the cope on the stand")
+	await _aim(_find(press_, "Hang the violet"), "the chasuble")
+	equal(robe.color, "violet", "the chasuble on the stand")
 	var bench := await enter("CloisterFlowers")
 	var pillar := await enter("CloisterFlowerStand")
 	await stand(bench, Vector3(0, 0, 0.8))
 	await _aim(_find(bench, "Add a rose"), "the roses")
 	await _aim(_find(bench, "Add a fern"), "the ferns")
 	await _aim(_find(bench, "Carry the flowers"), "the vase")
+	pillar.call(&"restore", {"stems": []}) # It begins with flowers of its own
 	await stand(pillar, Vector3(0.9, 0, 0))
 	await physics_frames(3)
-	await _aim(_find(pillar, "Stand the flowers"), "the stone stand")
+	await _aim(_find(pillar, "Stand the flowers"), "the oak stand")
 	equal((pillar.get(&"stems") as Array).size(), 2, "stems on the stand")

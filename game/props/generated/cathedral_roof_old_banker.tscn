@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from b71d60e45ef74c7f55ab856960c5fda4 as bfa46cf932171b184aa8977369513ce1
+; built from ca48df2326a9f7337681ff4bd70e7272 as bfa46cf932171b184aa8977369513ce1
 
 [ext_resource type="Material" path="res://art/materials/cathedral_oak_loose.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/cathedral/roof_boss_blank.glb" id="ext_2"]

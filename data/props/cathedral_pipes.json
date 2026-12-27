@@ -1,12 +1,12 @@
 {
   "$schema": "../schema/props.schema.json",
   "props": {
-    "cathedral_pipes_case": {"models": [{"scene": "res://art/models/cathedral_pipes/case.glb", "at": [0, 0, 0]}], "boxes": [
+    "cathedral_pipes_case": {"models": [{"scene": "res://art/models/cathedral_pipes/case.glb", "at": [0, 0, 0]}, {"scene": "res://art/models/cathedral_pipes_angel/cathedral_pipes_angel.gltf", "at": [-2.45, 7.74, 0], "turn": [0, 14, 0], "scale": 0.95}, {"scene": "res://art/models/cathedral_pipes_angel/cathedral_pipes_angel.gltf", "at": [2.45, 7.74, 0], "turn": [0, -14, 0], "scale": 0.95}], "boxes": [
       {"size": [6, 3.2, 1.9], "at": [0, 0, -0.9], "material": "none"},
       {"size": [0.8, 5, 0.8], "at": [2.45, 3, -0.1], "material": "none"},
       {"size": [0.8, 5, 0.8], "at": [-2.45, 3, -0.1], "material": "none"}
     ]},
-    "cathedral_pipes_chair": {"models": [{"scene": "res://art/models/cathedral_pipes/chair.glb", "at": [0, 0, 0]}], "boxes": [
+    "cathedral_pipes_chair": {"models": [{"scene": "res://art/models/cathedral_pipes/chair.glb", "at": [0, 0, 0]}, {"scene": "res://art/models/cathedral_pipes_david/cathedral_pipes_david.gltf", "at": [-1.33, 1.93, 0.18], "scale": 0.9}, {"scene": "res://art/models/cathedral_pipes_solomon/cathedral_pipes_solomon.gltf", "at": [1.33, 1.93, 0.18], "turn": [0, 180, 0], "scale": 0.9}], "boxes": [
       {"size": [3.1, 1.9, 0.4], "at": [0, -0.3, 0.2], "material": "none"}
     ]},
     "cathedral_pipes_chest_nb": {"merge": true, "lods": true, "script": "res://game/props/cathedral/pipes_ranks.gd", "boxes": [
@@ -378,27 +378,17 @@
       {"size": [0.42, 0.05, 0.36], "at": [-0.62, 0.48, 0], "material": "cathedral_cobalt_loose", "radius": 0.02, "solid": false},
       {"size": [1.9, 0.47, 0.4], "at": [0, 0, 0], "material": "none"}
     ]},
-    "cathedral_pipes_stores": {"merge": true, "lods": true, "boxes": [
+    "cathedral_pipes_stores": {"merge": true, "lods": true, "models": [{"scene": "res://art/models/basement_oil_can_copper/basement_oil_can_copper.gltf", "at": [-0.72, 0.655, 0.05], "turn": [0, 25, 0]}, {"scene": "res://art/models/basement_can_green/basement_can_green.gltf", "at": [-0.48, 0.655, -0.02], "turn": [0, 10, 0]}, {"scene": "res://art/models/basement_can_ochre/basement_can_ochre.gltf", "at": [-0.29, 0.655, 0.03], "turn": [0, -35, 0]}, {"scene": "res://art/models/basement_cracker_tin/basement_cracker_tin.gltf", "at": [0, 1.155, 0], "turn": [0, 12, 0]}, {"scene": "res://art/models/basement_fire_bucket/basement_fire_bucket.gltf", "at": [-0.55, 0.155, 0.02], "turn": [0, 30, 0]}, {"scene": "res://art/models/basement_mug_blue/basement_mug_blue.gltf", "at": [-0.75, 1.155, 0.06], "turn": [0, 20, 0]}, {"scene": "res://art/models/basement_mug_white/basement_mug_white.gltf", "at": [-0.62, 1.155, 0.06], "turn": [0, -30, 0]}, {"scene": "res://art/models/basement_mug_green/basement_mug_green.gltf", "at": [-0.48, 1.155, 0.06], "turn": [0, 50, 0]}], "boxes": [
       {"size": [0.05, 1.7, 0.4], "at": [-0.95, 0, 0], "material": "cathedral_deal_old"},
       {"size": [0.05, 1.7, 0.4], "at": [0.95, 0, 0], "material": "cathedral_deal_old"},
       {"size": [1.9, 0.035, 0.4], "at": [0, 0.12, 0], "material": "cathedral_deal_old"},
       {"size": [1.9, 0.035, 0.4], "at": [0, 0.62, 0], "material": "cathedral_deal_old"},
       {"size": [1.9, 0.035, 0.4], "at": [0, 1.12, 0], "material": "cathedral_deal_old"},
       {"size": [1.9, 0.035, 0.4], "at": [0, 1.6, 0], "material": "cathedral_deal_old"},
-      {"size": [0.13, 0.17, 0.13], "at": [-0.7, 0.655, 0.05], "material": "#5f6c3a r0.4 m0.4", "solid": false, "shape": "lathe", "points": [[0, 0], [0.065, 0], [0.065, 0.17], [0, 0.17]], "sides": 18},
-      {"size": [0.13, 0.2, 0.13], "at": [-0.7, 0.825, 0.05], "material": "#5f6c3a r0.4 m0.4", "solid": false, "shape": "lathe", "points": [[0.065, 0], [0.012, 0.06], [0.006, 0.2]], "sides": 10},
-      {"size": [0.1, 0.2, 0.1], "at": [-0.5, 0.655, -0.03], "material": "#9ea3a8 r0.35 m0.8", "solid": false, "shape": "lathe", "points": [[0, 0], [0.05, 0], [0.05, 0.2], [0, 0.2]], "sides": 18},
-      {"size": [0.18, 0.12, 0.18], "at": [-0.2, 0.655, 0.02], "material": "#7d5a32 r0.6", "solid": false, "shape": "cylinder"},
       {"size": [0.1, 0.55, 0.1], "at": [0.45, 0.43, 0], "material": "#c9b48c r0.85", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.05, 0], [0.05, 0.55], [0, 0.55]], "sides": 18},
       {"size": [0.12, 0.6, 0.12], "at": [0.45, 0.5, 0.12], "material": "#b89a6c r0.9", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.06, 0], [0.06, 0.6], [0, 0.6]], "sides": 18},
       {"size": [0.11, 0.5, 0.11], "at": [0.42, 0.58, -0.1], "material": "#d8c7a2 r0.85", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.055, 0], [0.055, 0.5], [0, 0.5]], "sides": 18},
-      {"size": [0.08, 0.09, 0.08], "at": [-0.75, 1.155, 0.06], "material": "#1f3f94 r0.4", "solid": false, "shape": "lathe", "points": [[0, 0], [0.04, 0], [0.04, 0.09], [0, 0.09]], "sides": 12},
-      {"size": [0.08, 0.09, 0.08], "at": [-0.62, 1.155, 0.06], "material": "#d9d3c4 r0.4", "solid": false, "shape": "lathe", "points": [[0, 0], [0.04, 0], [0.04, 0.09], [0, 0.09]], "sides": 12},
-      {"size": [0.08, 0.09, 0.08], "at": [-0.5, 1.155, 0.06], "material": "#d9d3c4 r0.4", "solid": false, "shape": "lathe", "points": [[0, 0], [0.04, 0], [0.04, 0.09], [0, 0.09]], "sides": 12},
-      {"size": [0.13, 0.19, 0.13], "at": [0, 1.155, 0], "material": "#9ea3a8 r0.35 m0.8", "solid": false, "shape": "lathe", "points": [[0, 0], [0.065, 0], [0.065, 0.19], [0, 0.19]], "sides": 18},
       {"size": [0.34, 0.16, 0.22], "at": [0.5, 1.155, 0], "material": "cathedral_deal_old", "solid": false},
-      {"size": [0.28, 0.3, 0.28], "at": [-0.55, 0.155, 0.02], "material": "#6d2f24 r0.5 m0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.25, 0.01, 0.25], "at": [-0.55, 0.43, 0.02], "material": "#b9a77f r1", "solid": false, "shape": "cylinder"},
       {"size": [0.42, 0.3, 0.3], "at": [0.4, 0.155, 0], "material": "cathedral_deal_old", "solid": false}
     ]},
     "cathedral_pipes_crates": {"models": [{"scene": "res://art/models/cathedral_things/crates.glb", "at": [0, 0, 0], "only": ["Pipes"]}], "boxes": [
@@ -523,7 +513,7 @@
     "cathedral_pipes_seat": {"models": [{"scene": "res://art/models/cathedral_things/chair_oak.glb", "at": [0, 0, 0]}], "seats": [{"at": [0, 0.495, 0.0], "size": [0.45, 0.95, 0.45]}], "boxes": [
       {"size": [0.42, 0.48, 0.4], "at": [0, 0, 0], "material": "none"}
     ]},
-    "cathedral_pipes_table": {"merge": true, "lods": true, "boxes": [
+    "cathedral_pipes_table": {"merge": true, "lods": true, "models": [{"scene": "res://art/models/basement_mug_white/basement_mug_white.gltf", "at": [0.77, 0.765, -0.32], "turn": [0, 120, 0]}], "boxes": [
       {"size": [1.9, 0.045, 0.95], "at": [0, 0.72, 0], "material": "cathedral_deal_old", "radius": 0.01},
       {"size": [0.07, 0.72, 0.07], "at": [-0.865, 0, -0.39], "material": "cathedral_deal_old", "solid": false},
       {"size": [0.07, 0.72, 0.07], "at": [-0.865, 0, 0.39], "material": "cathedral_deal_old", "solid": false},
@@ -534,11 +524,10 @@
       {"size": [1.8, 0.7, 0.85], "at": [0, 0, 0], "material": "none"},
       {"size": [0.05, 0.8, 0.05], "at": [0.35, 0.39, -0.36], "material": "#dccfae r0.9", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.025, 0], [0.025, 0.8], [0, 0.8]], "sides": 12},
       {"size": [0.06, 0.7, 0.06], "at": [0.3, 0.445, -0.3], "material": "#c9b48c r0.9", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.03, 0], [0.03, 0.7], [0, 0.7]], "sides": 12},
-      {"size": [0.07, 0.1, 0.07], "at": [0.78, 0.765, -0.32], "material": "#d9d3c4 r0.4", "solid": false, "shape": "lathe", "points": [[0, 0], [0.035, 0], [0.035, 0.1], [0, 0.1]], "sides": 12},
       {"size": [0.008, 0.17, 0.008], "at": [0.77, 0.78, -0.33], "material": "#7d1d2a r0.5", "turn": [0, 0, -8], "solid": false, "shape": "lathe", "points": [[0, 0], [0.004, 0], [0.004, 0.17], [0, 0.17]], "sides": 8},
       {"size": [0.008, 0.17, 0.008], "at": [0.782, 0.78, -0.32], "material": "#1f3f94 r0.5", "turn": [0, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.004, 0], [0.004, 0.17], [0, 0.17]], "sides": 8},
       {"size": [0.008, 0.17, 0.008], "at": [0.794, 0.78, -0.31], "material": "#b07a28 r0.5", "turn": [0, 0, 8], "solid": false, "shape": "lathe", "points": [[0, 0], [0.004, 0], [0.004, 0.17], [0, 0.17]], "sides": 8},
-      {"size": [0.5, 0.004, 0.035], "at": [-0.1, 0.766, 0.2], "material": "#8a6a45 r0.7", "turn": [0, 14, 0], "solid": false},
+      {"size": [0.5, 0.004, 0.035], "at": [-0.1, 0.766, -0.18], "material": "#8a6a45 r0.7", "turn": [0, 8, 0], "solid": false},
       {"size": [0.09, 0.06, 0.09], "at": [-0.8, 0.765, -0.3], "material": "#a8843f r0.32 m0.9", "solid": false, "shape": "sphere", "sides": 12}
     ]},
     "cathedral_pipes_rack": {"merge": true, "lods": true, "script": "res://game/props/cathedral/pipes_rack.gd", "boxes": [
@@ -573,7 +562,7 @@
       {"size": [0.09, 0.35, 0.36], "at": [1, 0, 0], "material": "cathedral_deal_old", "solid": false},
       {"size": [3, 0.64, 0.3], "at": [0, 0, 0], "material": "none"}
     ]},
-    "cathedral_pipes_glue": {"merge": true, "lods": true, "script": "res://game/props/cathedral/pipes_whistle.gd", "boxes": [
+    "cathedral_pipes_glue": {"merge": true, "lods": true, "script": "res://game/props/cathedral/pipes_whistle.gd", "models": [{"scene": "res://art/models/brass_pot_01/brass_pot_01.gltf", "at": [0.65, 0.88, 0.02], "turn": [0, 40, 0], "scale": 0.5}, {"scene": "res://art/models/wooden_bucket_01/wooden_bucket_01.gltf", "at": [0.45, 0.28, 0], "turn": [0, 20, 0], "scale": 0.62}], "boxes": [
       {"size": [1.7, 0.06, 0.6], "at": [0, 0.82, 0], "material": "cathedral_deal_old", "radius": 0.01},
       {"size": [0.08, 0.82, 0.08], "at": [-0.76, 0, -0.22], "material": "cathedral_deal_old", "solid": false},
       {"size": [0.08, 0.82, 0.08], "at": [-0.76, 0, 0.22], "material": "cathedral_deal_old", "solid": false},
@@ -591,13 +580,10 @@
       {"size": [0.03, 0.02, 0.2], "at": [-0.6, 1, -0.16], "material": "#25272a r0.55 m0.7", "solid": false},
       {"size": [0.03, 0.02, 0.2], "at": [-0.15, 1, -0.16], "material": "#25272a r0.55 m0.7", "solid": false},
       {"size": [0.03, 0.02, 0.2], "at": [0.3, 1, -0.16], "material": "#25272a r0.55 m0.7", "solid": false},
-      {"size": [0.14, 0.13, 0.14], "at": [0.65, 0.88, 0.02], "material": "#8a4b2a r0.35 m0.8", "solid": false, "shape": "lathe", "points": [[0, 0], [0.07, 0], [0.07, 0.13], [0, 0.13]], "sides": 18},
-      {"size": [0.12, 0.006, 0.12], "at": [0.65, 0.995, 0.02], "material": "#6b4318 r0.2", "solid": false, "shape": "lathe", "points": [[0, 0], [0.06, 0], [0.06, 0.006], [0, 0.006]], "sides": 18},
-      {"size": [0.014, 0.24, 0.014], "at": [0.68, 0.94, 0.02], "material": "cathedral_deal_old", "turn": [0, 0, -20], "solid": false, "shape": "lathe", "points": [[0, 0], [0.007, 0], [0.007, 0.24], [0, 0.24]], "sides": 8},
+      {"size": [0.014, 0.24, 0.014], "at": [0.66, 0.9, 0.02], "material": "cathedral_deal_old", "turn": [0, 0, -20], "solid": false, "shape": "lathe", "points": [[0, 0], [0.007, 0], [0.007, 0.24], [0, 0.24]], "sides": 8},
       {"size": [0.26, 0.012, 0.13], "at": [-0.5, 0.88, 0.17], "material": "cathedral_cobalt_loose", "solid": false},
       {"size": [0.28, 0.02, 0.01], "at": [-0.5, 0.88, 0.24], "material": "cathedral_deal_old", "solid": false},
       {"size": [0.28, 0.02, 0.01], "at": [-0.5, 0.88, 0.1], "material": "cathedral_deal_old", "solid": false},
-      {"size": [0.4, 0.3, 0.4], "at": [0.45, 0.28, 0], "material": "cathedral_deal_old", "solid": false, "shape": "cylinder"},
       {"size": [0.24, 0.05, 0.18], "at": [-0.4, 0.28, 0], "material": "cathedral_deal", "solid": false},
       {"size": [0.24, 0.07, 0.18], "at": [-0.38, 0.34, 0], "material": "#8a6a45 r0.7", "solid": false},
       {"size": [0.24, 0.09, 0.18], "at": [-0.36, 0.4, 0.0015], "material": "cathedral_deal", "solid": false}
@@ -692,7 +678,7 @@
       {"size": [0.14, 4.35, 0.14], "at": [1.272, 1.345, 0], "material": "#9ea3a8 r0.35 m0.6", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.07, 0], [0.07, 4.35], [0, 4.35]], "sides": 18},
       {"size": [0.16, 3.45, 0.16], "at": [1.424, 1.805, 0.7], "material": "cathedral_deal", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"}
     ]},
-    "cathedral_pipes_toolboard": {"merge": true, "lods": true, "boxes": [
+    "cathedral_pipes_toolboard": {"merge": true, "lods": true, "models": [{"scene": "res://art/models/handsaw_wood/handsaw_wood.gltf", "at": [0.12, 0.6, 0.045], "turn": [0, 90, 0], "scale": 0.8}, {"scene": "res://art/models/cross_pein_hammer/cross_pein_hammer.gltf", "at": [0.24, 0.3, 0.045]}, {"scene": "res://art/models/wooden_hammer_01/wooden_hammer_01.gltf", "at": [0.45, 0.3, 0.045]}], "boxes": [
       {"size": [1.25, 0.8, 0.025], "at": [0, 0, 0.0125], "material": "#8a6a45 r0.7", "radius": 0.006, "solid": false},
       {"size": [1.25, 0.03, 0.09], "at": [0, 0, 0.05], "material": "cathedral_deal_old", "solid": false},
       {"size": [0.04, 0.062, 0.04], "at": [-0.5, 0.03, 0.055], "material": "#a8843f r0.32 m0.9", "solid": false, "shape": "lathe", "points": [[0, 0], [0.02, 0], [0.004, 0.062]], "sides": 12},
@@ -708,15 +694,9 @@
       {"size": [0.032, 0.11, 0.03], "at": [-0.43, 0.68, 0.045], "material": "#6f2f22 r0.5", "solid": false},
       {"size": [0.032, 0.11, 0.03], "at": [-0.34, 0.68, 0.045], "material": "#6f2f22 r0.5", "solid": false},
       {"size": [0.032, 0.11, 0.03], "at": [-0.25, 0.68, 0.045], "material": "#6f2f22 r0.5", "solid": false},
-      {"size": [0.14, 0.7, 0.01], "at": [0.12, 0, 0.04], "material": "#25272a r0.55 m0.7", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0, 0.7, 0], [-0.07, 0.36, 0]], "sides": 8},
-      {"size": [0.14, 0.7, 0.01], "at": [0.12, 0, 0.04], "material": "#25272a r0.55 m0.7", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0, 0.7, 0], [0.07, 0.36, 0]], "sides": 8},
-      {"size": [0.04, 0.04, 0.03], "at": [0.12, 0.68, 0.04], "material": "#a8843f r0.32 m0.9", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.36, 0.13, 0.004], "at": [0.42, 0.52, 0.035], "material": "#9ea3a8 r0.35 m0.8", "solid": false, "shape": "prism", "points": [[-0.16, 0], [0.18, 0.04], [0.18, 0.09], [-0.16, 0.13]]},
-      {"size": [0.1, 0.12, 0.024], "at": [0.54, 0.53, 0.04], "material": "#6f2f22 r0.5", "radius": 0.01, "solid": false},
-      {"size": [0.03, 0.26, 0.026], "at": [0.34, 0.16, 0.045], "material": "cathedral_deal_old", "solid": false},
-      {"size": [0.05, 0.05, 0.11], "at": [0.34, 0.4, 0.07], "material": "#25272a r0.55 m0.7", "solid": false},
-      {"size": [0.2, 0.05, 0.05], "at": [0.5, 0.2, 0.05], "material": "#6f4a2a r0.4", "radius": 0.01, "solid": false},
-      {"size": [0.01, 0.08, 0.03], "at": [0.5, 0.24, 0.05], "material": "#9ea3a8 r0.35 m0.8", "turn": [0, 0, 30], "solid": false}
+      {"size": [0.14, 0.7, 0.01], "at": [-0.06, 0, 0.04], "material": "#25272a r0.55 m0.7", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0, 0.7, 0], [-0.07, 0.36, 0]], "sides": 8},
+      {"size": [0.14, 0.7, 0.01], "at": [-0.06, 0, 0.04], "material": "#25272a r0.55 m0.7", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0, 0.7, 0], [0.07, 0.36, 0]], "sides": 8},
+      {"size": [0.04, 0.04, 0.03], "at": [-0.06, 0.68, 0.04], "material": "#a8843f r0.32 m0.9", "solid": false, "shape": "sphere", "sides": 10}
     ]},
     "cathedral_pipes_lamp": {"merge": true, "lods": true, "boxes": [
       {"size": [0.014, 0.8, 0.014], "at": [0, 0, 0], "material": "#25272a r0.55 m0.7", "solid": false, "shape": "lathe", "points": [[0, 0], [0.007, 0], [0.007, 0.8], [0, 0.8]], "sides": 8},

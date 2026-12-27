@@ -1,0 +1,99 @@
+[gd_scene format=3]
+; built from e845abde628468dfed3bd0e8c05df5b0 as 4524ea95d3e1f4df6d2e7626fe3c744d
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/transept_bosses.glb" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/cathedral_roof_saints/cathedral_roof_saints.gltf" id="ext_2"]
+[ext_resource type="PackedScene" path="res://art/models/cathedral_transept_apostles/cathedral_transept_apostles.glb" id="ext_3"]
+
+[node name="CathedralTranseptBoss7" type="StaticBody3D" unique_id=107222107]
+
+[node name="TranseptBosses0" parent="." unique_id=313196818 instance=ExtResource("ext_1")]
+transform = Transform3D(-1, -8.742278e-08, 3.821371e-15, 0, -4.371139e-08, -1, 8.742278e-08, -1, 4.371139e-08, 0, 0, 0)
+
+[node name="boss_1" parent="TranseptBosses0" index="0" unique_id=1969417195]
+visible = false
+
+[node name="boss_2" parent="TranseptBosses0" index="1" unique_id=1969417196]
+visible = false
+
+[node name="boss_3" parent="TranseptBosses0" index="2" unique_id=1969417197]
+visible = false
+
+[node name="boss_4" parent="TranseptBosses0" index="3" unique_id=1969417198]
+visible = false
+
+[node name="boss_5" parent="TranseptBosses0" index="4" unique_id=1969417199]
+visible = false
+
+[node name="boss_6" parent="TranseptBosses0" index="5" unique_id=1969417200]
+visible = false
+
+[node name="CathedralRoofSaints1" parent="." unique_id=2007251011 instance=ExtResource("ext_2")]
+transform = Transform3D(-0.52565855, 4.832987e-08, -0.24511857, 0.24511857, -1.0714473e-08, -0.52565855, -4.832987e-08, -0.58, -1.0714473e-08, 0.13, -0.13, 0.2)
+
+[node name="peter" parent="CathedralRoofSaints1" index="0" unique_id=1196956693]
+visible = false
+
+[node name="paul" parent="CathedralRoofSaints1" index="1" unique_id=1663148647]
+visible = false
+
+[node name="bishop" parent="CathedralRoofSaints1" index="2" unique_id=301680730]
+visible = false
+
+[node name="benedict" parent="CathedralRoofSaints1" index="3" unique_id=1042261619]
+visible = false
+
+[node name="lion" parent="CathedralRoofSaints1" index="5" unique_id=1663013415]
+visible = false
+
+[node name="lion_old" parent="CathedralRoofSaints1" index="6" unique_id=797985829]
+visible = false
+
+[node name="lion_head" parent="CathedralRoofSaints1" index="7" unique_id=563469400]
+visible = false
+
+[node name="CathedralTranseptApostles2" parent="." unique_id=1762404120 instance=ExtResource("ext_3")]
+transform = Transform3D(-0.26282927, -2.4164935e-08, 0.12255929, -0.12255929, -5.3572364e-09, -0.26282927, 2.4164935e-08, -0.29, -5.3572364e-09, -0.15, -0.11, 0.2)
+
+[node name="andrew" parent="CathedralTranseptApostles2" index="1" unique_id=1008835915]
+visible = false
+
+[node name="james" parent="CathedralTranseptApostles2" index="2" unique_id=366162586]
+visible = false
+
+[node name="john" parent="CathedralTranseptApostles2" index="3" unique_id=596788281]
+visible = false
+
+[node name="philip" parent="CathedralTranseptApostles2" index="4" unique_id=1588924560]
+visible = false
+
+[node name="bartholomew" parent="CathedralTranseptApostles2" index="5" unique_id=1172985198]
+visible = false
+
+[node name="thomas" parent="CathedralTranseptApostles2" index="6" unique_id=1745682582]
+visible = false
+
+[node name="matthew" parent="CathedralTranseptApostles2" index="7" unique_id=1054849860]
+visible = false
+
+[node name="james_less" parent="CathedralTranseptApostles2" index="8" unique_id=1104212112]
+visible = false
+
+[node name="jude" parent="CathedralTranseptApostles2" index="9" unique_id=596794674]
+visible = false
+
+[node name="simon" parent="CathedralTranseptApostles2" index="10" unique_id=377123696]
+visible = false
+
+[node name="matthias" parent="CathedralTranseptApostles2" index="11" unique_id=450310757]
+visible = false
+
+[node name="christ" parent="CathedralTranseptApostles2" index="12" unique_id=1080484951]
+visible = false
+
+[node name="rooster" parent="CathedralTranseptApostles2" index="13" unique_id=1611681784]
+visible = false
+
+[editable path="TranseptBosses0"]
+[editable path="CathedralRoofSaints1"]
+[editable path="CathedralTranseptApostles2"]

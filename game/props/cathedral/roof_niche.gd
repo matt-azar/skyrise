@@ -1,6 +1,6 @@
 class_name CathedralRoofNiche
 extends Prop
-## The niche that Osric Lund never finished, on the roof walk. It takes the player's stone.
+## The empty niche on the roof walk. It takes the player's stone.
 
 const SHELF := Vector3(0, 0.985, 0.14)
 
@@ -60,7 +60,7 @@ func _show() -> void:
 func _use(player: Player) -> void:
 	if not Hands.has(self, "cathedral_stone"):
 		if stone.is_empty():
-			Captions.say(self, "The niche is empty. The right side of its canopy is not finished.", 5.0)
+			Captions.say(self, "The niche is empty. It needs a carved stone from the lodge.", 5.0)
 			return
 		var old := stone
 		stone = {}

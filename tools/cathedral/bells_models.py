@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
-"""Shapes the bells, their frame, the great clock's works, the carillon and the birds of the cathedral.
+"""Shapes the bells and their cast letters, their frame, the great clock's works and the carillon of the cathedral.
 
   python3 tools/cathedral/bells_models.py     writes art/models/cathedral_bells/*.glb
 
 Sizes shared with the scripts are at the top. Turning parts stand on their own axle, at the origin:
-bells turn about z, the clock's wheels about x.
+bells turn about z, the clock's wheels about x. Needs fonttools for the letters.
 """
+import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mesh import *
 import bells_clock as c
+from fontTools.pens.recordingPen import DecomposingRecordingPen
+from fontTools.ttLib import TTFont
 
 FOLDER = "cathedral_bells"
 OAK, OLD_OAK, IRON = "cathedral_oak_loose", "cathedral_oak", "cathedral_iron"
@@ -122,7 +125,7 @@ def frame():
             m.box((0.16, 0.16, FRAME_LONG), (x + side * (long / 2 - 0.12), AXLE - 0.0, 0), OLD_OAK)
             m.tube([(x + side * (long / 2 - 0.45), 0.72, -FRAME_LONG / 2 - 0.02), (x + side * (long / 2 - 0.45), 0.72, FRAME_LONG / 2 + 0.02)], 0.014, IRON, 6)
     for z in (-FRAME_LONG / 2 + 0.3, -0.95, 0.95, FRAME_LONG / 2 - 0.3):
-        m.box((5.3, 0.22, 0.26), (-0.06, 0.11, z), OLD_OAK)
+        m.box((4.95, 0.22, 0.26), (-0.125, 0.11, z), OLD_OAK)
     return m
 
 
@@ -364,56 +367,84 @@ def baton():
     return m
 
 
-# --- Birds
+# --- What is cast on the bells
 
-def body(rows, m, material, sides=12):
-    """A loft of rings (z, y, half width, half height)."""
-    a = 2 * math.pi * np.arange(sides) / sides
-    m.grid([[(w * math.cos(q), y + h * math.sin(q), z) for q in a] for z, y, w, h in rows], material, closed=True)
+NAME = 0.165 # How high the name's letters stand above the lip, and the verse's: low, where they show under the frame's beam
+BAND = 0.25
 
 
-def bird(feather, dark, neck, leg, tall=1.0, bill=0.018, gray_nape=None):
-    m = Mesh()
-    body([(-0.115, 0.10, 0.001, 0.001), (-0.10, 0.103, 0.022, 0.016), (-0.05, 0.112, 0.045, 0.038), (0.0, 0.118, 0.055, 0.052), (0.045, 0.13, 0.05, 0.052), (0.07, 0.15, 0.034, 0.042)], m, feather)
-    body([(0.05, 0.145, 0.036, 0.042), (0.075, 0.17, 0.028, 0.034), (0.084, 0.19, 0.022, 0.026)], m, neck)
-    m.ball((0.021, 0.022, 0.027), (0, 0.213, 0.09), gray_nape or feather, 12)
-    m.lathe([(0.008, 0), (0.005, bill * 0.6), (0, bill)], (0, 0.209, 0.113), dark, 8, basis=turn(98, 0, 0))
-    for s in (-1, 1):
-        m.ball(0.0035, (s * 0.0195, 0.217, 0.098), "cathedral_bells_leg" if gray_nape is None else "cathedral_bells_steel", 6)
-        m.tube([(s * 0.02, 0.08, 0.005), (s * 0.021, 0.035, 0.0), (s * 0.022, 0.006, 0.006)], 0.0042, leg, 6)
-        for t in (-0.5, 0, 0.5, 3.1):
-            m.tube([(s * 0.022, 0.005, 0.006), (s * 0.022 + 0.026 * math.sin(t), 0.003, 0.006 + 0.026 * math.cos(t))], 0.003, leg, 5)
-    m.box((0.05, 0.008, 0.11), (0, 0.096, -0.145), dark, turn(-7, 0, 0))
-    return m
+def cast(face, words, tall, foot, middle, m, space=0.0, sides=True):
+    """Raised letters around a bell of mouth 1, read from outside. `middle` is the way they face, in degrees from +z."""
+    glyphs, names = face.getGlyphSet(), face.getBestCmap()
+    scale = tall / face["OS/2"].sCapHeight
+    outer = np.array(bell_outline()[0])
+    order = np.argsort(outer[:19, 1])
+    radius = lambda h: np.interp(h, outer[order, 1], outer[order, 0])
+    x, made = 0.0, []
+    for c in words:
+        glyph = glyphs[names[ord(c)]]
+        pen = DecomposingRecordingPen(glyphs)
+        glyph.draw(pen)
+        made.append((x, pen.value))
+        x += glyph.width * scale + space
+    around = radius(foot + tall / 2)
+    for start, strokes in made:
+        shape = outline_of(strokes, scale)
+        if shape.is_empty:
+            continue
+        own = Mesh()
+        own.slab(shape, 0.007, BRASS, faces="front")
+        for p, n, uv, tri in own.parts[BRASS]:
+            if not sides and abs(n[0][2]) < 0.5:
+                continue
+            a = (p[:, 0] + start - x / 2) / around + math.radians(middle)
+            r = radius(foot + p[:, 1]) + (p[:, 2] + 0.0035 if sides else 0.004)
+            way = np.stack([np.sin(a), np.zeros(len(a)), np.cos(a)], 1)
+            across = np.stack([np.cos(a), np.zeros(len(a)), -np.sin(a)], 1)
+            m.parts.setdefault(BRASS, []).append((way * r[:, None] + [0, 1, 0] * (foot + p[:, 1] - CROWN)[:, None], across * n[:, :1] + [0, 1, 0] * n[:, 1:2] + way * n[:, 2:], uv, tri))
 
 
-def wing(feather, dark):
-    """The right wing, folded along the body. Its shoulder is the origin, and it opens to +x."""
-    m = Mesh()
-    shape = Polygon([(-0.036, 0.045), (0.0, 0.055), (0.028, 0.03), (0.034, -0.05), (0.02, -0.15), (-0.004, -0.172), (-0.02, -0.12), (-0.04, -0.02)])
-    m.slab(shape, 0.008, feather, basis=np.array([[0, 0, 1], [1, 0, 0], [0, 1, 0]], float))
-    for z in (-0.02, -0.065):
-        m.box((0.0095, 0.04, 0.014), (0, -0.002, z), dark, turn(-22, 0, 0))
-    m.box((0.0092, 0.02, 0.07), (0, -0.004, -0.13), dark, turn(4, 0, 0))
-    return m
+def outline_of(strokes, scale, steps=2):
+    """A letter's outline as a shapely shape."""
+    rings, ring = [], []
+    for what, points in strokes:
+        if what == "moveTo":
+            ring = [points[0]]
+        elif what == "lineTo":
+            ring.append(points[0])
+        elif what == "qCurveTo":
+            points = list(points)
+            while len(points) > 1:
+                control = points.pop(0)
+                end = points[0] if len(points) == 1 else ((control[0] + points[0][0]) / 2, (control[1] + points[0][1]) / 2)
+                begin = ring[-1]
+                ring += [tuple((1 - q) ** 2 * u + 2 * q * (1 - q) * v + q * q * w for u, v, w in zip(begin, control, end)) for q in (k / steps for k in range(1, steps + 1))]
+        elif what == "curveTo":
+            begin, (one, two, end) = ring[-1], points
+            ring += [tuple((1 - q) ** 3 * u + 3 * q * (1 - q) ** 2 * v + 3 * q * q * (1 - q) * w + q ** 3 * z for u, v, w, z in zip(begin, one, two, end)) for q in (k / steps for k in range(1, steps + 1))]
+        else:
+            rings.append(ring)
+    shape = Polygon()
+    for ring in rings: # Holes are drawn inside what they are cut from.
+        shape = shape.symmetric_difference(Polygon(np.array(ring) * scale).buffer(0))
+    return shape.simplify(0.0002)
 
 
-def nest():
-    own = np.random.default_rng(5)
-    m = Mesh()
-    for k in range(150):
-        a, r = own.uniform(0, 2 * math.pi), own.uniform(0.12, 0.215)
-        y = 0.015 + 0.11 * own.random() * (1 - abs(r - 0.165) * 8) + 0.02
-        way = a + math.pi / 2 + own.normal(0, 0.3)
-        half = own.uniform(0.045, 0.125)
-        d = np.array([math.cos(way) * half, own.normal(0, 0.03), math.sin(way) * half])
-        c = np.array([math.cos(a) * r, y, math.sin(a) * r])
-        c[1] = max(c[1], abs(d[1]) + 0.006)
-        m.tube([c - d, c + own.normal(0, 0.008, 3) * [1, 0.4, 1], c + d], own.uniform(0.0025, 0.0055), "cathedral_bells_straw", 5, caps=False)
-    m.lathe([(0.0, 0.03), (0.09, 0.035), (0.14, 0.075), (0.165, 0.11)], (0, 0, 0), "cathedral_bells_straw", 14)
-    outline = [(0.0, 0.032), (0.09, 0.04), (0.14, 0.08), (0.165, 0.11)]
-    m.lathe(outline[::-1], (0, 0, 0), "cathedral_bells_straw", 14)
-    return m
+def cast_letters():
+    """One node for each bell: its verse around the waist, and its name on both sides."""
+    face = TTFont(ROOT / "art/fonts/serif_bold.ttf")
+    about = json.loads((ROOT / "data/cathedral/bells_ring.json").read_text())
+    nodes = {}
+    for i, bell in enumerate(about["bells"]):
+        m = Mesh()
+        verse = bell["cast"] + ("  " + bell["from"].upper().replace(":", " ") if bell["from"][-1].isdigit() else "")
+        near = 90 if i + 1 in ROWS[1][2] else 270 # Toward +x or -x, where people walk
+        for middle in (near, near + 180) if len(verse) < 26 else (near,):
+            cast(face, verse, 0.03, BAND, middle, m, 0.0045, sides=False)
+        for middle in (90, 270):
+            cast(face, bell["name"].upper(), 0.062, NAME, middle, m, 0.01)
+        nodes[f"letters_{i + 1}"] = m
+    return nodes
 
 
 if __name__ == "__main__":
@@ -431,5 +462,4 @@ if __name__ == "__main__":
     write("dial", {"dial": dial()}, bake=2, texel=0.08, folder=FOLDER)
     write("hands", {"minute": hand(0.98, 0.085, 0.26), "hour": hand(0.66, 0.125, 0.18)}, bake=3, folder=FOLDER)
     write("carillon", {"bell": small_bell(), "clapper": small_clapper(), "baton": baton()}, bake=3, folder=FOLDER)
-    GRAY, DARK, SHEEN = "cathedral_bells_pigeon", "cathedral_bells_pigeon_dark", "cathedral_bells_sheen"
-    write("birds", {"pigeon": bird(GRAY, DARK, SHEEN, "cathedral_bells_leg"), "pigeon_wing": wing(GRAY, DARK), "jackdaw": bird(DARK, DARK, DARK, DARK, bill=0.03, gray_nape=GRAY), "jackdaw_wing": wing(DARK, DARK), "nest": nest()}, bake=3, folder=FOLDER)
+    write("letters", cast_letters(), bake=3, folder=FOLDER)

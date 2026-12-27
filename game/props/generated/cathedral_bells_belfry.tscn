@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from c7f5d989b41d025b5df33e2da0a373ac as c166725c284bf23ddb42be06d57475c5
+; built from c3a4d6bca9c5b7dc89a802e286565a3f as c166725c284bf23ddb42be06d57475c5
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral_bells/frame.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/cathedral/bells_belfry.gd" id="ext_2"]

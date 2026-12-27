@@ -26,7 +26,7 @@
      "text": "Keep the pointer above the red mark while the organ is playing."
     },
     {
-     "text": "Do not talk or whistle during services."
+     "text": "Please work quietly during services."
     },
     {
      "line": true
@@ -90,7 +90,7 @@
        "1,940"
       ],
       [
-       "Saint Maren's Day",
+       "Saint Peter's Day",
        "2,300"
       ],
       [
@@ -181,7 +181,7 @@
      "center": true
     },
     {
-     "small": "For the west wall of the Cathedral of Saint Maren. A. Strake, organ builder, 1911",
+     "small": "For the west wall of the Cathedral of Saint Peter. A. Strake, organ builder, 1911",
      "center": true
     },
     {
@@ -219,7 +219,7 @@
      "text": "The hollow follows the edge of the rose window. The whole window must be visible from the crossing."
     },
     {
-     "text": "Carving: a lamp on the north tower, a bell on the south tower, and oak boats with gilt sails along the hollow."
+     "text": "Carving: an angel with a trumpet on each tower, and a gilt cross in the middle. King David and King Solomon stand on the small case."
     },
     {
      "small": "The middle of the chair organ must be no higher than the stone parapet, so that the organist can see the choir."
@@ -371,30 +371,6 @@
     {
      "text": "Leave the sheet to cool before rolling it.",
      "points": 32
-    }
-   ]
-  ]
- },
- "twelfth": {
-  "name": "a note about the carving",
-  "style": "letter",
-  "size": [
-   0.15,
-   0.2
-  ],
-  "pages": [
-   [
-    {
-     "text": "Boats for the great case: eleven, with gilt sails.",
-     "points": 40
-    },
-    {
-     "text": "Boat for the small case: one, facing the altar. No sail, no gilding.",
-     "points": 40
-    },
-    {
-     "hand": "A.S.",
-     "points": 54
     }
    ]
   ]

@@ -19,10 +19,9 @@ func _mesh() -> Mesh:
 	var made := BowlingAssembly.new()
 	made.lathe([Vector2(0, 0), Vector2(0.014, 0), Vector2(0.016, 0.02), Vector2(0.012, 0.06), Vector2(0.013, 0.60), Vector2(0.017, 0.62), Vector2(0.017, 0.65), Vector2(0.013, 0.67), Vector2(0.012, 1.26), Vector2(0, 1.26)], Vector3.ZERO, "#1d1510 r0.35", Vector3.ZERO, 12)
 	made.lathe([Vector2(0.012, 0), Vector2(0.026, 0.02), Vector2(0.018, 0.05), Vector2(0.034, 0.07), Vector2(0.034, 0.075), Vector2(0.014, 0.09), Vector2(0, 0.09)], Vector3(0, 1.24, 0), "#c9ccd2 r0.25 m0.95", Vector3.ZERO, 14)
-	for i: int in 4: # A lamp in silver
-		made.cylinder(0.0025, 0.07, Vector3(sin(i * PI / 2.0) * 0.022, 1.355, cos(i * PI / 2.0) * 0.022), "#c9ccd2 r0.25 m0.95", Vector3.ZERO, 5)
-	made.lathe([Vector2(0.028, 0), Vector2(0.030, 0.006), Vector2(0.010, 0.035), Vector2(0.012, 0.045), Vector2(0, 0.055)], Vector3(0, 1.388, 0), "#c9ccd2 r0.25 m0.95", Vector3.ZERO, 12)
-	made.ball(Vector3(0.018, 0.03, 0.018), Vector3(0, 1.35, 0), "#c79a45 r0.35 m0.9")
+	made.ball(Vector3(0.030, 0.030, 0.030), Vector3(0, 1.345, 0), "#c9ccd2 r0.25 m0.95", Vector3.ZERO, 12)
+	made.prism(PackedVector2Array([Vector2(-0.008, 0), Vector2(0.008, 0), Vector2(0.006, 0.045), Vector2(0.036, 0.042), Vector2(0.036, 0.060), Vector2(0.006, 0.057), Vector2(0.009, 0.092), Vector2(-0.009, 0.092),
+			Vector2(-0.006, 0.057), Vector2(-0.036, 0.060), Vector2(-0.036, 0.042), Vector2(-0.006, 0.045)]), 0.007, Vector3(0, 1.355, 0), "#c9ccd2 r0.25 m0.95") # A cross in silver
 	return made.build()
 
 

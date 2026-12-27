@@ -1,49 +1,4 @@
 {
- "lines": {
-  "name": "a page of lines",
-  "style": "note",
-  "paper": "e9e2cc",
-  "size": [
-   0.2,
-   0.27
-  ],
-  "pages": [
-   [
-    {
-     "hand": "I must not throw darts in the choir.",
-     "points": 36
-    },
-    {
-     "hand": "I must not throw darts in the choir.",
-     "points": 36
-    },
-    {
-     "hand": "I must not throw darts in the choir.",
-     "points": 36
-    },
-    {
-     "hand": "I must not throw darts in the choir.",
-     "points": 36
-    },
-    {
-     "hand": "I must not throw darts in the choir.",
-     "points": 36
-    },
-    {
-     "hand": "I must not throw darts in the choir.",
-     "points": 36
-    },
-    {
-     "line": 1
-    },
-    {
-     "hand": "See me before evensong. F.H.",
-     "points": 40,
-     "color": "9c2c1c"
-    }
-   ]
-  ]
- },
  "rules": {
   "name": "the rules of the school",
   "style": "letter",
@@ -67,10 +22,10 @@
      "text": "2.  Put the handbells back on the table in order."
     },
     {
-     "text": "3.  Do not ring them out of the window."
+     "text": "3.  Mark the music in pencil only."
     },
     {
-     "text": "4.  Hang your robe on its own peg after evensong."
+     "text": "4.  Hang your surplice on its own peg after evensong."
     },
     {
      "text": "5.  The last to leave shuts the stove door."
@@ -99,14 +54,14 @@
      "center": true
     },
     {
-     "text": "Hold the A for eleven bars. Change to G at bar 12.",
+     "text": "“O Come, All Ye Faithful.” Stay under the melody in the refrain.",
      "center": true
     },
     {
      "gap": 20
     },
     {
-     "hand": "Count the bars. Do not wait for the trebles. F.H.",
+     "hand": "Sing the refrain softly the first time. F.H.",
      "points": 46,
      "color": "9c2c1c"
     },
@@ -133,14 +88,14 @@
      "center": true
     },
     {
-     "text": "Enter at bar 5 on low D.",
+     "text": "“O Come, All Ye Faithful.” Enter with the organ.",
      "center": true
     },
     {
      "gap": 20
     },
     {
-     "hand": "Breathe before the entry. F.H.",
+     "hand": "Breathe before the refrain. F.H.",
      "points": 46,
      "color": "9c2c1c"
     },
@@ -167,14 +122,14 @@
      "center": true
     },
     {
-     "text": "The melody. Enter at bar 1.",
+     "text": "“O Come, All Ye Faithful.” The melody throughout.",
      "center": true
     },
     {
      "gap": 20
     },
     {
-     "hand": "The high D is flat every week. F.H.",
+     "hand": "Keep the high D in tune. F.H.",
      "points": 46,
      "color": "9c2c1c"
     },
@@ -197,11 +152,11 @@
   "pages": [
    [
     {
-     "title": "GALLERY",
+     "title": "GALLERY CHOIR",
      "center": true
     },
     {
-     "text": "Three singers, placed in the north gallery. Enter at bar 12.",
+     "text": "Three singers stand in the north gallery for the last verse.",
      "center": true
     },
     {
@@ -232,11 +187,11 @@
      "color": "4a2f1c"
     },
     {
-     "text": "The library was 29 degrees on Monday morning and my ink had frozen. It froze again on Tuesday and on Thursday.",
+     "text": "The library was 29 degrees on Monday morning, and my ink was frozen. I could not finish the first verse of the psalm.",
      "points": 36
     },
     {
-     "text": "I ask for a stove, or for leave to work in the song school until March.",
+     "text": "I ask for a stove, or for permission to work in the song school until March.",
      "points": 36
     },
     {
@@ -268,7 +223,7 @@
      "points": 44
     },
     {
-     "text": "The great L is painted with the color ground last.",
+     "text": "The great B is painted with the color ground last.",
      "points": 44
     },
     {
@@ -293,12 +248,12 @@
   "pages": [
    [
     {
-     "title": "One to Twenty",
+     "title": "The Cathedral of Saint Peter",
      "center": true,
-     "points": 48
+     "points": 40
     },
     {
-     "text": "Made in 1912. Move the pointer to light a floor.",
+     "text": "A model at one twentieth of its size, made in 1912. Move the pointer to light a floor.",
      "center": true,
      "points": 34
     }
@@ -370,6 +325,130 @@
     {
      "hand": "Tolliver",
      "points": 60
+    }
+   ]
+  ]
+ },
+ "rota": {
+  "name": "the choir rota",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.29
+  ],
+  "pages": [
+   [
+    {
+     "title": "Choir Rota",
+     "center": true,
+     "points": 56
+    },
+    {
+     "small": "Cathedral of Saint Peter",
+     "center": true
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "Sunday.  Mass at 10. Everyone sings."
+    },
+    {
+     "text": "Monday.  No service. Handbells at 4."
+    },
+    {
+     "text": "Tuesday.  Evensong. Trebles only."
+    },
+    {
+     "text": "Wednesday.  Evensong. Full choir."
+    },
+    {
+     "text": "Thursday.  Practice at 4 in the song school."
+    },
+    {
+     "text": "Friday.  The Litany. Altos, tenors and basses."
+    },
+    {
+     "text": "Saturday.  Weddings, as posted."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "Please tell me by Friday if you cannot come. F.H.",
+     "points": 40,
+     "color": "25356b"
+    }
+   ]
+  ]
+ },
+ "pipes": {
+  "name": "the card on the pipes",
+  "style": "letter",
+  "size": [
+   0.24,
+   0.11
+  ],
+  "pages": [
+   [
+    {
+     "text": "These pipes are from the cathedral's first organ, built in 1912. You may blow them.",
+     "center": true,
+     "points": 40
+    }
+   ]
+  ]
+ },
+ "whisper_west": {
+  "name": "the whispering gallery's card",
+  "style": "letter",
+  "size": [
+   0.3,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "title": "Whispering Gallery",
+     "center": true,
+     "points": 54
+    },
+    {
+     "text": "The curved vault carries quiet sounds from one end of this passage to the other.",
+     "center": true,
+     "points": 38
+    },
+    {
+     "text": "Tap this bronze dish or listen at it. The matching dish is at the east end.",
+     "center": true,
+     "points": 38
+    }
+   ]
+  ]
+ },
+ "whisper_east": {
+  "name": "the whispering gallery's card",
+  "style": "letter",
+  "size": [
+   0.3,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "title": "Whispering Gallery",
+     "center": true,
+     "points": 54
+    },
+    {
+     "text": "The curved vault carries quiet sounds from one end of this passage to the other.",
+     "center": true,
+     "points": 38
+    },
+    {
+     "text": "Tap this bronze dish or listen at it. The matching dish is at the west end.",
+     "center": true,
+     "points": 38
     }
    ]
   ]

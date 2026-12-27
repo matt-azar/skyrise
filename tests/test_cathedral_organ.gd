@@ -227,7 +227,7 @@ func test_cathedral_organ_recorder() -> void:
 	await _leave()
 
 
-## The nameless stop tells the crypt what was played last, and without wind there is no sound.
+## The Echo tells the crypt what was played last, and without wind there is no sound.
 func test_cathedral_organ_quiet_and_wind() -> void:
 	var console := await _console()
 	var heard: Array = []

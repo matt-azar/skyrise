@@ -182,7 +182,7 @@ func _process(delta: float) -> void:
 		if _touched and not _praised and stone.progress() >= DONE:
 			_praised = true
 			sound("cathedral_roof_done", _touching(), -6.0)
-			Captions.say(self, "The stone is finished. There is an empty niche for it on the roof walk.", 5.0)
+			Captions.say(self, "The stone is finished. The empty niche on the roof walk is for it.", 5.0)
 			_show()
 
 

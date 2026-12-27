@@ -1,0 +1,29 @@
+[gd_scene format=3]
+; built from 8d8c0c43fd9ede76a45ee7e7d7bc1107 as 2300d39290e419860e82e642afc99808
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/transept_bosses.glb" id="ext_1"]
+
+[node name="CathedralTranseptBoss4" type="StaticBody3D" unique_id=107222104]
+
+[node name="TranseptBosses0" parent="." unique_id=313196818 instance=ExtResource("ext_1")]
+transform = Transform3D(-1, -8.742278e-08, 3.821371e-15, 0, -4.371139e-08, -1, 8.742278e-08, -1, 4.371139e-08, 0, 0, 0)
+
+[node name="boss_1" parent="TranseptBosses0" index="0" unique_id=1969417195]
+visible = false
+
+[node name="boss_2" parent="TranseptBosses0" index="1" unique_id=1969417196]
+visible = false
+
+[node name="boss_3" parent="TranseptBosses0" index="2" unique_id=1969417197]
+visible = false
+
+[node name="boss_5" parent="TranseptBosses0" index="4" unique_id=1969417199]
+visible = false
+
+[node name="boss_6" parent="TranseptBosses0" index="5" unique_id=1969417200]
+visible = false
+
+[node name="boss_7" parent="TranseptBosses0" index="6" unique_id=1969417201]
+visible = false
+
+[editable path="TranseptBosses0"]

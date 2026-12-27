@@ -1,7 +1,7 @@
 class_name CathedralGlassLens
 extends Prop
-## A panel of old fragments on a lit table, with a magnifier to slide over it. Some of
-## the people who painted the pieces left something small on them.
+## A panel of pieces from real old windows on a lit table, with a magnifier to slide over it.
+## Five of the pieces have something worth finding.
 
 const PANEL := Vector2(0.9, 0.62)
 const MIDDLE := Vector3(0, 1.08, 0.0)
@@ -11,11 +11,11 @@ const POWER := 3.4
 const NEAR := 0.03 ## How close, in meters, the lens must be to find something.
 ## Where things are, in meters from the panel's lower left. The order is that of `found`.
 const FINDS: Array[Array] = [
-	["mouse", Vector2(0.375, 0.238), "A mouse."],
-	["cold", Vector2(0.517, 0.381), "The words “so cold the paint froze.”"],
-	["thumb", Vector2(0.679, 0.077), "A thumbprint in the paint."],
-	["twelve", Vector2(0.231, 0.542), "Twelve boats."],
-	["lamp", Vector2(0.082, 0.394), "The word “lamp.”"],
+	["dove", Vector2(0.186, 0.555), "The dove from a window of the Baptism."],
+	["name", Vector2(0.235, 0.105), "The name Jeremiah."],
+	["grapes", Vector2(0.528, 0.175), "A bunch of grapes. They stand for the wine of Communion."],
+	["king", Vector2(0.705, 0.265), "King Solomon on his throne."],
+	["camel", Vector2(0.805, 0.4), "A camel from the story of Jacob."],
 ]
 
 var found: Array[String] = []

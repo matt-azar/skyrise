@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from 6aa8f25432389199c7970c2a12e8171f as ed8b26387e7e4184d7cfee11bf1417f1
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/cloister_rood.glb" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/cathedral_cloister_crucifix/cathedral_cloister_crucifix.gltf" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/cathedral/cloister_look.gd" id="ext_3"]
+
+[node name="CathedralCloisterRood" type="StaticBody3D" unique_id=890621013]
+script = ExtResource("ext_3")
+
+[node name="CathedralCloisterCrucifix0" parent="." unique_id=694867676 instance=ExtResource("ext_2")]
+transform = Transform3D(0.82, 0, 0, 0, 0.82, 0, 0, 0, 0.82, 0, 0.03, 0.02)
+
+[node name="CloisterRood1" parent="." unique_id=155477228 instance=ExtResource("ext_1")]

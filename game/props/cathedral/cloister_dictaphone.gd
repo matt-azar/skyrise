@@ -1,8 +1,7 @@
 extends Prop
-## The chapter clerk's dictating machine. Tolliver read the minutes into it, for the canons who lost
-## their glasses on the voyage.
+## The chapter clerk's dictating machine, with the minutes of the last meeting read onto a wax roll.
 
-const LINES: Array[String] = ["stones", "hens", "elevator", "draft", "close"]
+const LINES: Array[String] = ["open", "roof", "candles", "alms", "close"]
 
 var _roll: Node3D
 var _voice: Voice

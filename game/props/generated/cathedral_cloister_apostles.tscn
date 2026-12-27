@@ -1,0 +1,10 @@
+[gd_scene format=3]
+; built from 18e36e66c053f495220a9124919702b8 as f7191fc15ba74f06fe738f6b47fef504
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/cloister_apostles.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/cathedral/cloister_apostles.gd" id="ext_2"]
+
+[node name="CathedralCloisterApostles" type="StaticBody3D" unique_id=1191832844]
+script = ExtResource("ext_2")
+
+[node name="CloisterApostles0" parent="." unique_id=91885442 instance=ExtResource("ext_1")]

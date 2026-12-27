@@ -8,7 +8,8 @@ const SOUTH := -1.05
 const PATH := 0.45
 const CROSS := Vector2(-9.9, -8.55) # The path from the stairs
 const GREEN := Color(0.66, 0.95, 0.72)
-const BARE: Array[Vector3] = [Vector3(0, -6.75, 0.8), Vector3(0, -10.55, 0.3), Vector3(1.03, -12.35, 0.75), Vector3(-1.13, -1.86, 0.66), Vector3(1.13, -1.86, 0.66),
+const TO_WELL := -10.68 # Where the path goes on to the well
+const BARE: Array[Vector3] = [Vector3(0, -6.75, 0.5), Vector3(-1.08, -10.62, 0.3), Vector3(1.09, -12.45, 0.7), Vector3(0, -11.4, 0.72), Vector3(-1.13, -1.86, 0.66), Vector3(1.13, -1.86, 0.66),
 		Vector3(-1.13, -3.18, 0.66), Vector3(1.13, -3.18, 0.66), Vector3(-1.13, -4.5, 0.66), Vector3(1.13, -4.5, 0.66)] # x, z and how far
 
 
@@ -34,7 +35,7 @@ func _ready() -> void:
 
 
 func _is_grass(at: Vector2) -> bool:
-	if at.y > CROSS.x - 0.18 and at.y < CROSS.y + 0.18 or (at.y > CROSS.y and absf(at.x) < PATH + 0.18):
+	if at.y > CROSS.x - 0.18 and at.y < CROSS.y + 0.18 or (at.y > CROSS.y and absf(at.x) < PATH + 0.18) or (at.y > TO_WELL and at.y < CROSS.x and absf(at.x) < PATH + 0.18):
 		return false
 	for spot: Vector3 in BARE:
 		if maxf(absf(at.x - spot.x), absf(at.y - spot.y)) < spot.z + 0.1:

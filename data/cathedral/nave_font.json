@@ -1,10 +1,42 @@
 {
-  "entries": [
-    { "year": "1931", "name": "OSRIC", "stands": "SCIOR", "note": "Of the Lund family. March 8." },
-    { "year": "1938", "name": "AMBROSE", "stands": "SOMBERA", "note": "Of the Quill family. June 19." },
-    { "year": "1944", "name": "TOLLIVER", "stands": "VILLORET", "note": "Found in the vestry on October 3. Parents not known." },
-    { "year": "1952", "name": "HESTER", "stands": "THREES", "note": "Of the Vane family. April 27." },
-    { "year": "1961", "name": "INES", "stands": "SINE", "note": "Of the Sorrel family. August 6." },
-    { "year": "no year", "name": "MAREN", "stands": "NAMER", "note": "Of Sund. Copied from an older book." }
-  ]
+ "cards": [
+  {
+   "name": "Eleanor Grace Whitcomb",
+   "date": "July 5, 1931",
+   "parents": "Charles and Ruth Whitcomb"
+  },
+  {
+   "name": "Peter James Moreno",
+   "date": "September 13, 1931",
+   "parents": "Luis and Catherine Moreno"
+  },
+  {
+   "name": "Dorothy Anne Fisk",
+   "date": "December 20, 1931",
+   "parents": "Edwin and Alice Fisk"
+  },
+  {
+   "name": "Robert John Kowalski",
+   "date": "February 14, 1932",
+   "parents": "Stanley and Helen Kowalski"
+  },
+  {
+   "name": "Lucy Margaret Hallam",
+   "date": "April 3, 1932",
+   "parents": "George and Edith Hallam"
+  },
+  {
+   "name": "Samuel David Price",
+   "date": "June 12, 1932",
+   "parents": "Arthur and Naomi Price"
+  }
+ ],
+ "start": [
+  3,
+  0,
+  5,
+  1,
+  4,
+  2
+ ]
 }

@@ -1,8 +1,9 @@
 """The song school (77), the chained library (78), the north gallery and the high passages of the cathedral.
 
 Run cathedral.py, not this. Scripts are in game/props/cathedral/school_*.gd. Things that stand against a
-wall have the wall at their z = 0 and face +Z. Birds and instruments come from tools/cathedral/school_models.py,
-the leaves of the chained books from tools/cathedral/school_manuscripts.py.
+wall have the wall at their z = 0 and face +Z. The instruments come from tools/cathedral/school_models.py, the leaves
+of the chained books from school_manuscripts.py, the scribe's page from school_page.py and the pictures from
+school_pictures.py. The statues are scans, fetched with tools/assets/find_model.py.
 """
 from cathedral_kit import *
 
@@ -206,10 +207,10 @@ def tiny():
     # Nave: pews, the pulpit. Choir: stalls, the candle stand, the altar
     q += [b(.018, .040, .085, (-11.6 + i * .95) * K, up(4.0), .435, OAK) for i in range(13)] + [b(.022, .012, .085, (-11.75 + i * .95) * K, up(4.0) + .014, .435, OAK) for i in range(13)]
     q += [lathe([[0, 0], [.008, 0], [.008, .05], [.022, .065], [.022, .105], [0, .105]], .425, up(4.0), .40, OAK, 8), b(.07, .045, .03, .82, up(4.0), .38, OAK), cyl(.05, .006, .62, up(4.0), .345, IRON), b(.055, .012, .16, .93, up(4.0), .40, PALE), b(.032, .05, .11, .935, up(4.0) + .012, .40, "#1f3f94 r0.9"), b(.033, .004, .115, .935, up(4.0) + .062, .40, LINEN)]
-    # Crypt: columns, the shrine, the engine room's blower, crates
-    q += [cyl(.028, 3.7 * K, x * K, up(0), .36, "#a39a85 r0.9") for x in (-16, -12, -8, -4, 0, 4, 8, 12, 16)] + [b(.10, .05, .06, 0, up(0), .42, PALE), b(.09, .035, .05, -.55, up(0), .43, PALE), b(.09, .035, .05, -.72, up(0), .43, PALE), cyl(.10, .008, .62, up(0), .42, "#24458c r0.1"), *[b(.03, .028, .03, .74 + (i % 3) * .036, up(0) + i // 3 * .028, .22, WORN) for i in range(5)]]
-    # Galleries and passages: a table with something too small to see, the serpent's case, a red flask, a chair
-    q += [b(.05, .034, .018, -.30, up(9.0), .14, OAK), b(.034, .02, .012, -.30, up(9.0) + .034, .14, PALE), b(.05, .09, .014, .31, up(9.0), .125, OAK), *[sph(.01, .018, .012, (x) * K, up(9) + .07, .125, PALE, 6) for x in (-4.2, -3.55, -2.9, -2.25, 2.25, 2.9, 3.55, 4.2)], b(.016, .02, .014, -.197, up(13.4), .25, OAK), b(.004, .012, .004, -.17, up(13.4) + .01, .25, "#b0202c r0.4")]
+    # Crypt: columns, Saint Peter's altar, two tombs, the font
+    q += [cyl(.028, 3.7 * K, x * K, up(0), .36, "#a39a85 r0.9") for x in (-16, -12, -8, -4, 0, 4, 8, 12, 16)] + [b(.10, .05, .06, 0, up(0), .42, PALE), b(.09, .035, .05, -.55, up(0), .43, PALE), b(.09, .035, .05, -.72, up(0), .43, PALE), cyl(.10, .008, .62, up(0), .42, "#24458c r0.1")]
+    # Galleries and passages: this table, the case of instruments, the verger's chair and flask
+    q += [b(.05, .034, .018, -.30, up(9.0), .14, OAK), b(.034, .02, .012, -.30, up(9.0) + .034, .14, PALE), b(.05, .09, .014, .31, up(9.0), .125, OAK), b(.016, .02, .014, -.197, up(13.4), .25, OAK), b(.004, .012, .004, -.17, up(13.4) + .01, .25, "#b0202c r0.4")]
     # Roof: frames of oak, the crane's wheel, and the bells in their tower
     for i in range(20):
         x = -.93 + i * .098
@@ -224,14 +225,35 @@ def tiny():
 add("model", [s(MW, .06, .74, 0, .72, .39, OAK, r=.012), b(MW - .1, .11, .66, 0, .61, .39, OLDOAK), *[turned(x, z, .72, .09) for x in (-MW / 2 + .12, 0, MW / 2 - .12) for z in (.12, .66)], b(MW - .2, .04, .05, 0, .12, .66, OLDOAK), b(MW - .2, .04, .05, 0, .12, .12, OLDOAK),
     hit(MW, .75, .72, 0, 0, .38), hit(MW - .2, 1.25, .42, 0, .78, .30)] + tiny(), script="model")
 
-corbel = [b(.34, .06, .30, 0, -.06, .15, CARVED, r=.012), b(.27, .06, .23, 0, -.12, .115, CARVED, r=.02), b(.2, .07, .16, 0, -.19, .08, CARVED, r=.025), b(.12, .06, .09, 0, -.25, .045, CARVED, r=.02)]
-BIRDS = ["puffin", "gull", "cormorant", "gannet", "tern", "guillemot", "pelican", "eider"]
-for one in BIRDS + ["petrel"]:
-    add("bird_" + one, corbel + [hit(.3, .4, .26, 0, -.05, .14)], script="bird", models=[glb("birds", one, 0, .07, .15)], merge=True)
+# Eight small pipes to blow, D to D, on a chest against the wall. Their script is the organ workshop's rack.
+FIRST_PIPES = [["principal", note, rn(-.56 + i * .16), long] for i, (note, long) in enumerate(((74, .60), (76, .54), (78, .48), (79, .455), (81, .405), (83, .36), (85, .325), (86, .305)))]
+PROPS["cathedral_school_first_pipes"] = prop([s(1.5, .74, .42, 0, 0, .23, OAK), b(1.58, .1, .48, 0, 0, .24, OLDOAK, r=.012), b(1.6, .05, .5, 0, .74, .25, OLDOAK, r=.014), *[arch_panel(.38, .5, (i - 1.5) * .37, .16, .442, OLDOAK, .02) for i in range(4)],
+    b(1.34, .07, .16, 0, .79, .15, OAK, r=.008), b(1.36, .035, .022, 0, 1.12, .075, OAK, r=.006), *[b(.03, .36, .03, x, .79, .07, OAK) for x in (-.66, .66)], hit(1.5, .8, .46, 0, 0, .24)], script="cathedral/pipes_rack")
 
 CW = 2.3
 add("instruments", [s(CW, .7, .46, 0, 0, .23, OAK), b(CW + .06, .1, .5, 0, 0, .25, OLDOAK), b(CW + .08, .045, .52, 0, .7, .255, OAK, r=.01), *[arch_panel(.44, .46, (i - 2) * .455, .14, .462, OLDOAK, .02) for i in range(5)], b(CW, 1.35, .03, 0, .74, .015, OLDOAK), b(CW - .08, 1.27, .012, 0, .78, .036, FELT), *[b(.05, 1.35, .3, x * (CW / 2 - .025), .74, .15, OAK) for x in (-1, 1)],
     b(CW + .12, .07, .4, 0, 2.09, .19, OAK, r=.02), *[b(.03, 1.3, .16, x, .76, .1, OAK) for x in (-.38, .38)], *[arch_panel(.24, .22, x, 2.14, .2, OLDOAK, .05) for x in (-.76, 0, .76)], hit(CW, 2.1, .3, 0, 0, .15), hit(CW, .74, .46, 0, 0, .23)], script="instruments")
+
+PLINTH = "cathedral_carved"
+def statue(name, scale=1.0, turn=0, z=.28):
+    """A saint on a plinth against the wall. The top of the plinth is at .80."""
+    return dict(boxes=[s(.66, .12, .52, 0, 0, .27, PLINTH, r=.015), b(.60, .05, .46, 0, .12, .25, PLINTH, r=.02), s(.52, .5, .38, 0, .17, .22, PLINTH), b(.58, .05, .43, 0, .67, .235, PLINTH, r=.02), b(.64, .08, .49, 0, .72, .26, PLINTH, r=.018), hit(.42, 1.3, .3, 0, .8, .26)],
+        models=[{"scene": f"res://art/models/cathedral_school_{name}/cathedral_school_{name}.gltf", "at": [0, .80, z], **({"scale": scale} if scale != 1 else {}), **({"turn": turn} if turn else {})}])
+for name, scale in (("anselm", 1), ("simeon", 1), ("zechariah", .92), ("nicholas", 1)):
+    add("saint_" + name, **statue(name, scale, 0, .3 if name == "zechariah" else .25))
+add("picture", script="picture")
+
+def banner(x, cloth):
+    """A processional banner on a pole: a gilt cross on velvet, with a fringe."""
+    wavy = lambda i: .010 * math.sin(i * math.pi / 2.5)
+    front = [[-.40 + i * .04, wavy(i) + .006] for i in range(21)]
+    q = [prism(front + [[p, y - .012] for p, y in front[::-1]], 1.25, x, 1.655, .16, cloth, turn=[90, 0, 0])]
+    q += [cyl(.03, 2.36, x, .08, .12, OLDOAK), tube([[x - .44, 2.30, .15], [x + .44, 2.30, .15]], .012, BRASS), *[sph(.036, .036, .036, x + side * .45, 2.30, .15, BRASS, 10) for side in (-1, 1)]]
+    q += [b(.03, .20, .012, x, 2.46, .12, BRASS, r=.004), b(.12, .03, .012, x, 2.56, .12, BRASS, r=.004), lathe([[0, 0], [.02, .0], [.032, .02], [.02, .045], [0, .05]], x, 2.42, .12, BRASS, 12)]
+    q += [b(.075, .66, .012, x, 1.30, .176, GILT), b(.42, .075, .012, x, 1.66, .1765, GILT), b(.74, .022, .010, x, 2.21, .175, GILT), b(.74, .022, .010, x, 1.09, .175, GILT), *[b(.022, 1.10, .0104, x + side * .36, 1.11, .175, GILT) for side in (-1, 1)]]
+    return q + [b(.024, .075, .010, x - .385 + i * .035, .965, .16 + wavy(i * .875), GILT) for i in range(23)]
+add("banners", [s(2.0, .09, .34, 0, 0, .2, OLDOAK, r=.012), *[lathe([[0, 0], [.06, 0], [.065, .03], [.035, .06], [.03, .14], [0, .14]], x, .09, .12, OAK, 12) for x in (-.52, .52)], *banner(-.52, "#7a1f2a r1"), *banner(.52, VELVET), hit(1.9, 2.3, .2, 0, 0, .15)], merge=True)
+add("crucifix", [], models=[{"scene": "res://art/models/cathedral_cloister_crucifix/cathedral_cloister_crucifix.gltf", "at": [0, 0, .09], "scale": .6}])
 
 add("ledge", [s(1.5, .06, .36, 0, .42, 0, CARVED, r=.015), *[b(.2, .42, .28, x, 0, 0, CARVED, r=.02) for x in (-.52, .52)], b(1.0, .02, .26, 0, .48, 0, VELVET, r=.008)], seats=[{"at": [x, .50, 0], "size": [.6, 1.0, .5]} for x in (-.35, .35)], merge=True)
 
@@ -268,12 +290,15 @@ def place():
         put(G, f"stand_{i + 1}", "stand", x, z, yaw, sheet=i)
     for i, x in enumerate((-4.4, 3.4)):
         put(G, f"ring_{i + 1}", "ring", x, -9.6, 0, 2.6)
-    a.append(paper("school_lines", -4.95, -12.82, 188, .797, "cathedral_school/lines", G)); a.append(paper("school_rules", -1.2, S - .06, 180, 1.55, "cathedral_school/rules", G, standing=True, fixed=True))
+    hung = lambda storey, id, x, z, yaw, y, picture, height, **k: put(storey, "picture_" + id, "picture", x, z, yaw, y, picture=picture, height=height, **k)
+    a.append(paper("school_rota", -.35, S - .06, 180, 1.55, "cathedral_school/rota", G, standing=True, fixed=True)); a.append(paper("school_rules", -1.35, S - .06, 180, 1.55, "cathedral_school/rules", G, standing=True, fixed=True))
+    hung(G, "cecilia", -3.3, S, 180, 2.15, "cecilia", 1.05, painted=True); hung(G, "david", EA, -7.75, -90, 1.75, "david", .62)
+    put(G, "crucifix", "crucifix", -.85, S, 180, 2.05)
     # Library
     for i, x in enumerate((-5.3, -2.1, 1.1)):
         put(C, f"press_{i + 1}", "press", x, -12.9, 90, plan="press", number=i + 1)
     slope = lambda x, side: (x + side * .43, 90 * side)
-    for id, px, side, dz in (("chant", -5.3, 1, .1), ("creatures", -2.1, -1, -.05), ("oldest", -2.1, 1, .1), ("hours", 1.1, 1, 0)):
+    for id, px, side, dz in (("chant", -5.3, 1, .1), ("bible", -2.1, -1, -.05), ("psalter", -2.1, 1, .1), ("hours", 1.1, 1, 0)):
         x, yaw = slope(px, side)
         put(C, "book_" + id, "book", x, -12.9 + dz, yaw, 1.0, book=id)
     x, yaw = slope(1.1, -1)
@@ -290,11 +315,15 @@ def place():
     for i, x in enumerate((-3.7, 2.7)):
         put(C, f"lamp_{i + 1}", "ring", x, -9.6, 0, 3.2)
     a.append(paper("school_cold", .05, -8.55, 6, .778, "cathedral_school/cold", C)); a.append(paper("school_pigment_notes", EA - .32, -12.72, -85, .893, "cathedral_school/colors", C))
+    put(C, "anselm", "saint_anselm", WE, -7.6, 90); a.append({**carve("school_anselm_name", WE + .409, -7.6, 90, .44, "SAINT ANSELM", .045), "storey": C})
+    hung(C, "jerome", EA, -10.55, -90, 1.75, "jerome", .7)
     # North gallery
     WALL_N, ARCH = 1.42, 4.28
     put(G, "model", "model", -5.95, WALL_N)
-    for i, (one, x) in enumerate(zip(BIRDS, (-4.2, -3.55, -2.9, -2.25, 2.25, 2.9, 3.55, 4.2))):
-        put(G, f"bird_{i + 1}", "bird_" + one, x, WALL_N, 0, 1.3, number=i)
+    put(G, "first_pipes", "first_pipes", -3.35, WALL_N, pipes=FIRST_PIPES, foot=.86); a[-1]["set"]["z"] = .15
+    a.append(paper("school_pipes_card", -3.35, WALL_N + .40, 0, .792, "cathedral_school/pipes", G))
+    hung(G, "antwerp", -1.75, WALL_N, 0, 1.75, "antwerp", .8); hung(G, "vienna", 1.75, WALL_N, 0, 1.75, "vienna", .8); hung(G, "reims", 4.35, WALL_N, 0, 1.75, "reims", .8)
+    put(G, "simeon", "saint_simeon", 3.05, WALL_N); a.append(carve("school_simeon_name", 3.05, WALL_N + .409, 0, .44, "SIMEON", .05, storey=G)); a.append(carve("school_simeon_verse", 3.05, WALL_N + .409, 0, .34, "LUKE 2:25-35", .028, storey=G))
     put(G, "instruments", "instruments", 6.25, WALL_N)
     for i, x in enumerate((-11.4, -3.8, 3.8)):
         put(G, f"ledge_{i + 1}", "ledge", x, ARCH)
@@ -306,7 +335,12 @@ def place():
     for i, x in enumerate((-18.3, 3.8)):
         put(C, f"passage_ledge_{i + 1}", "ledge", x, ARCH)
     put(C, "end_ledge", "ledge", 8.68, -14.5, scale=.72)
-    put(C, "bird_9", "bird_petrel", 8.68, N, 0, 1.35, number=8)
+    for id, name, line, x in (("nicholas", "SAINT NICHOLAS", "BISHOP OF MYRA", -17.05), ("zechariah", "ZECHARIAH", "LUKE 1:5-25", 4.75)):
+        put(C, id, "saint_" + id, x, WALL_N); a.append(carve(f"school_{id}_name", x, WALL_N + .409, 0, .44, name, .042, storey=C)); a.append(carve(f"school_{id}_verse", x, WALL_N + .409, 0, .34, line, .028, storey=C))
+    put(C, "banners", "banners", -2.6, WALL_N)
+    for id, x, z, yaw, picture, high in (("canterbury", -14.15, WALL_N, 0, "canterbury", .8), ("wells", -12.75, WALL_N, 0, "wells", .8), ("paris", -6.35, WALL_N, 0, "paris", .5), ("salisbury", 2.2, WALL_N, 0, "salisbury", .55), ("lincoln", 8.08, -4.6, 90, "lincoln", .8), ("rome", 8.08, -6.8, 90, "rome", .75), ("neeffs", 8.08, -11.9, 90, "neeffs", .55)):
+        hung(C, id, x, z, yaw, 1.7, picture, high)
+    a.append(paper("school_whisper_card_west", -19.25, WALL_N - .01, 0, 1.5, "cathedral_school/whisper_west", C, standing=True, fixed=True)); a.append(paper("school_whisper_card_east", 6.2, WALL_N - .01, 0, 1.5, "cathedral_school/whisper_east", C, standing=True, fixed=True))
     a.append({**carve("school_whisper_west", -18.6, WALL_N - .015, 0, 1.86, "WHISPERING GALLERY", .07), "storey": C}); a.append({**carve("school_whisper_east", 6.9, WALL_N - .015, 0, 1.86, "WHISPERING GALLERY", .07), "storey": C})
     for storey, id, x, z, yaw in ((G, "a", -7.6, WALL_N, 0), (G, "b", 7.72, WALL_N, 0), (C, "c", -7.2, WALL_N, 0), (C, "d", 3.4, WALL_N, 0), (C, "e", -13.4, WALL_N, 0)):
         put(storey, "sconce_" + id, "sconce", x, z, yaw, 1.75)
@@ -319,6 +353,6 @@ def _view(name, level, x, z, yaw, pitch=-4, **k): return {"name": name, "level":
 def _using(name, level, node, fov): return {"name": name, "fov": fov, "level": level, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": f"Generated/Props/{node}/Station", "use": True}
 VIEWS = [_view("room", 77, -7.3, -10.0, -72), _view("room_back", 77, 7.2, -9.4, 108), _view("bells", 77, 1.0, -11.4, 0, -18), _view("desk", 77, -4.6, -11.9, 0, -24), _view("board", 77, 2.2, -9.4, 180, 0),
     _view("library", 78, -7.3, -9.6, -62), _view("library_back", 78, 7.0, -9.2, 100), _view("presses", 78, -3.7, -10.4, 20, -14), _view("cases", 78, .5, -9.4, 170, 4), _view("scribe", 78, 5.0, -12.7, 0, -20),
-    _view("gallery", 77, -8.0, 3.6, 290, -4), _view("model", 77, -5.95, 3.5, 0, -10), _view("birds", 77, -3.2, 3.2, 0, -2), _view("instruments", 77, 6.25, 3.4, 0, -6), _view("passage", 78, -7.6, 3.2, 270, -4), _view("perch", 78, -4.6, 2.2, 205, -14), _view("ear", 78, 6.2, 3.2, 338, -4), _view("petrel", 78, 8.7, -12.4, 0, -6),
+    _view("gallery", 77, -8.0, 3.6, 290, -4), _view("model", 77, -5.95, 3.5, 0, -10), _using("psalter", 78, "SchoolBookPsalter", 43), _using("hours", 78, "SchoolBookHours", 43), _view("first_pipes", 77, -3.0, 3.3, 5, -10), _view("gallery_east", 77, 1.0, 3.7, 300, -3), _view("instruments", 77, 6.25, 3.4, 0, -6), _view("passage", 78, -7.6, 3.2, 270, -4), _view("perch", 78, -4.6, 2.2, 205, -14), _view("ear", 78, 6.2, 3.2, 338, -4), _view("transept_passage", 78, 8.9, -2.6, 8, -4), _view("passage_east", 78, 1.4, 3.6, 292, -3), _view("passage_west", 78, -13.4, 3.6, 62, -3), _view("banners", 78, -2.6, 3.7, 0, -3), _view("cecilia", 77, -2.4, -8.6, 180, 4), _view("anselm", 78, -5.0, -7.9, 82, -4),
     _view("stove", 77, -5.0, -7.4, 142, -14), _view("robes", 77, -5.6, -12.75, 90, -4), _view("pigment", 78, 5.9, -11.6, 302, -16), _view("table", 78, .7, -10.6, 180, -22), _view("marks", 77, 6.6, -6.3, 270, -16),
-    _using("writing", 78, "SchoolScribe", 46), _using("reading", 78, "SchoolBookCreatures", 43), _using("model_near", 77, "SchoolModel", 62), _using("chalk", 77, "SchoolBoard", 58)]
+    _using("writing", 78, "SchoolScribe", 46), _using("reading", 78, "SchoolBookBible", 43), _using("model_near", 77, "SchoolModel", 62), _using("chalk", 77, "SchoolBoard", 58)]

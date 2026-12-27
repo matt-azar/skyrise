@@ -4,18 +4,42 @@ class_name CathedralCloister
 
 const GARDEN := "res://art/models/cathedral_cloister_garden/garden.glb"
 const LEAF := "res://game/props/cathedral/cloister_leaf.gdshader"
+const VESTMENT := "res://game/props/cathedral/cloister_vestment.gdshader"
 const SILVER := "#b9bcc2 r0.22 m0.95"
 const BRASS := "#a8843f r0.32 m0.9"
 const IRON := "#25272a r0.55 m0.7"
 const OAK := "cathedral_oak_loose"
 
 static var _meshes: Dictionary[String, Mesh] = {}
+static var _cloths: Dictionary[Color, ShaderMaterial] = {}
 static var _leaf: ShaderMaterial
 static var _puff: StandardMaterial3D
 
 
+## The mesh of a scan with one part, which every caller shares.
+static func scan(name: String) -> Mesh:
+	if not _meshes.has(name):
+		var scene := (load("res://art/models/%s/%s.gltf" % [name, name]) as PackedScene).instantiate()
+		_meshes[name] = (scene.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).mesh
+		scene.free()
+	return _meshes[name]
+
+
+## The cloth of a vestment, in one of the colors of the church's year.
+static func vestment(color: Color) -> ShaderMaterial:
+	if not _cloths.has(color):
+		var made := ShaderMaterial.new()
+		made.shader = load(VESTMENT) as Shader
+		var was := scan("cathedral_cloister_chasuble").surface_get_material(0) as BaseMaterial3D
+		made.set_shader_parameter(&"map", was.albedo_texture)
+		made.set_shader_parameter(&"bumps", was.normal_texture)
+		made.set_shader_parameter(&"cloth", color)
+		_cloths[color] = made
+	return _cloths[color]
+
+
 static func plant(id: String) -> Mesh:
-	if _meshes.is_empty():
+	if not _meshes.has(id):
 		var scene := (load(GARDEN) as PackedScene).instantiate()
 		for node: Node in scene.find_children("*", "MeshInstance3D", true, false):
 			_meshes[String(node.name)] = (node as MeshInstance3D).mesh

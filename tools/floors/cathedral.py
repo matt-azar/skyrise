@@ -17,7 +17,7 @@ import importlib
 from cathedral_kit import *
 
 HERE = Path(__file__).resolve().parent
-NAMES = ["Crypt", "Cathedral of Saint Maren", "Organ Loft and Galleries", "Roof Walk and Ringing Room", "Belfry"]
+NAMES = ["Crypt", "Cathedral of Saint Peter", "Organ Loft and Galleries", "Roof Walk and Ringing Room", "Belfry"]
 FULL = [LIFT[n + 1] - LIFT[n] for n in range(4)] + [5.4] # From one storey's floor to the next.
 VESSEL = WALL_TOP - 0.05 # Walls that go all the way up beside the open nave.
 WEST, EAST, NORTH, SOUTH = -20, 20, -15, 15

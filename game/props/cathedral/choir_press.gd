@@ -6,7 +6,7 @@ extends Prop
 const NOTES: Array[String] = [
 	"Treble part, Tallis. In pencil: “Tenors enter four beats later.”",
 	"Alto part, Gibbons. In pencil: “E natural.”",
-	"Tenor part, Dykes. In pencil: “Breathe after ‘Thee’.”",
+	"Tenor part, Adeste Fideles. In pencil: “Breathe after ‘triumphant’.”",
 	"Bass part, plainsong. In pencil: “Stagger the breathing.”",
 	"Treble part, second copy, Tallis. In pencil: “Practice is Thursday at four.”",
 ]

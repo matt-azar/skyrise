@@ -3,7 +3,7 @@
 
   python3 tools/cathedral/glass_workshop.py
 
-  art/pictures/cathedral_glass/shop/   pictures: the light on the easel, fragments, the broken roundel, paper cartoons, a sheet
+  art/pictures/cathedral_glass/shop/   pictures: the light on the easel, fragments, old glass, paper cartoons, a sheet
   data/cathedral/glass_cartoons.json   the drawings on the light table, piece by piece
   art/pictures/cathedral_glass/light.jpg and data/cathedral/glass_light.json
                                        the colored light the windows throw. Run this again after painting windows.
@@ -12,31 +12,36 @@ import json
 import sys
 
 from glass_windows import *
+from glass_signs import *
+from glass_photos import SOURCES, fetch
 from shapely.ops import split as cut_by
 
 SHOP = OUT / "shop"
 
 
 def easel():
-    """One tall light of three birds. Some of its pieces are kept back, to be waxed on one at a time."""
+    """One tall light with three signs of Christ. Some of its pieces are kept back, to be waxed on one at a time."""
     w, h = 0.86, 2.06
     g = Glass(w, h, 480, seed=5)
     light = blob([(0.03, 0.03, 1), (0.03, 1.5), (0.12, 1.8), (0.43, 2.03, 1), (0.74, 1.8), (0.83, 1.5), (0.83, 0.03, 1)])
     g.clip = light
-    field = border(g, light, 0.045, ("ruby", "gold", "green", "gold"), sign=small_fish)
+    field = border(g, light, 0.045, ("ruby", "gold", "green", "gold"), sign=small_cross)
     g.clip = field
     g.shape(field, "blue", 0.12, diaper=rinceau(0.08))
-    for y, kind, f in ((0.2, "puffin", False), (0.74, "gannet", True), (1.28, "tern", False)):
-        g.shape(limb([(0.1, y - 0.01), (0.43, y + 0.015), (0.76, y - 0.01)], [0.05, 0.06]), "stone")
-        seabird(g, At(0.43, y, 0.5 if kind != "puffin" else 0.54, f), kind)
+    for y, sign, color in ((0.42, pelican, "green"), (1.0, lamb, "ruby"), (1.6, dove, "deep")):
+        g.shape(ellipse(0.43, y, 0.285), "gold", cuts=[((0.43 - 1, y - 0.6), (0.43 + 1, y + 0.6)), ((0.43 - 1, y + 0.6), (0.43 + 1, y - 0.6))])
+        disc = g.shape(ellipse(0.43, y, 0.255), color, 0.1, diaper=rinceau(0.05))
+        g.clip = disc.intersection(field)
+        sign(g, At(0.43, y, 0.5))
+        g.clip = field
     full = g.finish()
-    # The kept pieces: the largest ones of the birds, from the bottom up.
+    # The kept pieces: the largest white ones of the signs, from the bottom up.
     ids = g.ids[OVER // 2::OVER, OVER // 2::OVER]
     size = np.bincount(ids.ravel(), minlength=len(g.pieces))
     ys = np.arange(ids.shape[0])[:, None] * np.ones_like(ids)
     middle = np.bincount(ids.ravel(), ys.ravel(), len(g.pieces)) / np.maximum(size, 1)
-    birds = [i for i, (c, _) in enumerate(g.pieces) if c in ("milk", "night", "white", "ice") and size[i] > 2600]
-    kept = sorted(sorted(birds, key=lambda i: -size[i])[:9], key=lambda i: -middle[i])
+    white = [i for i, (c, _) in enumerate(g.pieces) if c in ("milk", "brown") and size[i] > 700]
+    kept = sorted(sorted(white, key=lambda i: -size[i])[:KEPT], key=lambda i: -middle[i])
     mask = np.zeros(ids.shape, np.uint8)
     for k, i in enumerate(kept):
         mask[ndimage.binary_dilation(ids == i, iterations=2) & np.isin(ids, [i] + [j for j in range(len(size)) if j not in kept])] = 20 * (k + 1)
@@ -45,86 +50,99 @@ def easel():
     print("easel", full.size, len(kept), "kept back")
 
 
+KEPT = 8 # As many as CathedralGlassEasel.PIECES
+MUSEUM = "https://openaccess-cdn.clevelandart.org/"
+
+
 def fragments():
-    """A panel leaded up from broken bits by somebody long ago, with a few things worth finding under the lens."""
+    """A panel leaded up from pieces of old windows, to be looked at through the lens."""
     g = Glass(0.9, 0.62, 1100, lead=0.006, seed=14)
     whole = rect(0, 0, 0.9, 0.62)
-    names = ["blue", "ruby", "white", "gold", "green", "milk", "plum", "deep", "white", "amber", "sky", "milk"]
-    g.shape(whole, "white", 0.1, rough=True, mix=names, diaper=None)
+    g.shape(whole, "white")
     dice = np.random.default_rng(3)
     seeds = [(0.075 + 0.15 * i + dice.uniform(-0.02, 0.02), 0.08 + 0.155 * j + dice.uniform(-0.02, 0.02)) for j in range(4) for i in range(6)]
     from shapely.geometry import MultiPoint
     from shapely.ops import voronoi_diagram
     cells = [q.intersection(whole) for q in voronoi_diagram(MultiPoint(seeds), whole).geoms]
-    patterns = [rinceau(0.06), lozenge(0.04), scales(0.04), None, stars(0.05), None, ripples(0.04)]
-    def lay(i, q, color, draw=None):
-        g.clip = q
-        g.shape(q, color, diaper=patterns[i % len(patterns)] if draw is None else None)
-        if draw:
-            draw(q.centroid.x, q.centroid.y)
-        g.clip = whole
-    def mouse(x, y): # Eating the lead.
-        m = At(x, y, 0.07)
-        g.brush(m(blob([(-0.5, -0.2), (-0.3, 0.2), (0.1, 0.3), (0.4, 0.1), (0.62, -0.08, 1), (0.4, -0.22), (0, -0.28)])), 0.75)
-        g.brush(m(ellipse(0.25, 0.32, 0.13)), 0.8)
-        g.line(m([(-0.48, -0.15), (-0.8, 0.1), (-0.95, -0.15), (-1.15, 0.05)]), 0.004, 0.8)
-        g.scratch(m(ellipse(0.42, 0.06, 0.035)))
-    def cold(x, y):
-        g.words("so cold", x, y + 0.008, 0.017, "hand")
-        g.words("the paint froze", x, y - 0.018, 0.013, "hand")
-    def thumb(x, y): # Somebody's thumb, in brown paint, fired in for good.
-        for k in range(6):
-            g.brush(affinity.scale(ring(x, y, 0.007 + 0.0055 * k, 0.0018), 0.72, 1.0), 0.55)
-    def twelve(x, y):
-        for k in range(12):
-            small_boat(g, At(x - 0.036 + 0.024 * (k % 4), y - 0.024 + 0.024 * (k // 4), 0.018))
-        g.scratch(ellipse(x + 0.012, y, 0.011))
-    def seam(x, y): # Lettering, upside down.
-        g.words("LAMP", x, y - 0.012, 0.026, "serif_bold")
-    special = {8: mouse, 15: cold, 4: thumb, 19: twelve, 12: seam}
-    for i, q in enumerate(cells):
+    names = ["blue", "ruby", "white", "gold", "green", "milk", "plum", "deep", "ice", "amber", "sky", "milk"]
+    patterns = [rinceau(0.06), lozenge(0.04), scales(0.04), rinceau(0.05), stars(0.05), frost(0.07), ripples(0.04)]
+    spots = {}
+    for q in cells:
         near = min(range(len(seeds)), key=lambda k: Point(seeds[k]).distance(q.centroid))
-        lay(near, q, "milk" if near in special else names[(near * 7) % len(names)], special.get(near))
-    for near, at in ((1, 0), (10, 1), (21, 2)):
-        x, y = seeds[near]
-        g.clip = min(cells, key=lambda q: q.centroid.distance(Point(x, y)))
-        (lambda m: (hand(g, m, 0, 0, 40, 0.4) if at == 0 else bell(g, At(x, y - 0.04, 0.085)) if at == 1 else fish(g, m, "sky", "milk")))(At(x, y, 0.1))
+        if near in PIECES:
+            name, x, y, half, find = PIECES[near]
+            x0, y0, x1, y1 = q.bounds
+            up = (y1 - y0) / (x1 - x0)
+            g.clip = q
+            set_glass(g, x0, y0, x1, y1, name, (x - half, y - half * up, x + half, y + half * up), q, light=0.3)
+            if find:
+                spots[find] = [round(c, 3) for c in q.centroid.coords[0]]
+        else:
+            g.clip = q
+            g.shape(q, names[(near * 7) % len(names)], diaper=patterns[near % len(patterns)])
     g.clip = whole
-    g.finish().save(SHOP / "fragments.jpg", quality=84)
-    spots = {k: [round(c, 3) for c in min(cells, key=lambda q: q.centroid.distance(Point(seeds[i]))).centroid.coords[0]] for k, i in (("mouse", 8), ("cold", 15), ("thumb", 4), ("twelve", 19), ("lamp", 12))}
+    g.finish().save(SHOP / "fragments.jpg", quality=86)
     print("fragments", spots)
 
 
-def broken_roundel():
-    g = Glass(0.62, 0.62, 1000, lead=0.006, seed=9)
+# Which piece is what: the source, the middle of the part and half its width in a copy 1280 wide, and what the lens finds.
+PIECES = {
+    1: ("jeremiah", 705, 390, 150, "name"), 4: ("leoben_magi", 490, 340, 130, ""), 6: ("leoben_annunciation", 480, 560, 130, ""), 9: ("crucified", 790, 1680, 110, "grapes"), 10: ("solomon", 640, 720, 105, "king"),
+    12: ("angel_roundel", 640, 330, 150, ""), 14: ("gethsemane", 1060, 145, 62, ""), 15: ("catherine", 400, 1880, 120, ""), 17: ("jacob", 780, 560, 120, "camel"), 19: ("irissarry_baptism", 645, 545, 95, "dove"),
+    21: ("elijah", 270, 690, 130, ""), 22: ("george", 620, 720, 210, ""), 3: ("elijah", 700, 780, 150, ""), 23: ("gethsemane", 860, 380, 60, ""),
+}
+
+
+def disc_of(name, source, x, y, r, size, **k):
+    """A round window, cut out of its photograph."""
+    im = glass_of(source, (x - r, y - r, x + r, y + r), (size, size), **k)
+    yy, xx = np.mgrid[0:size, 0:size]
+    out = np.asarray(im).copy()
+    out[np.hypot(xx - size / 2, yy - size / 2) > size / 2 - 1] = 4
+    Image.fromarray(out).save(SHOP / f"{name}.jpg", quality=84)
+
+
+def old_glass():
+    """The panels hung in the loft, the rounds between them, the puzzle in the gallery and the two panels in its case."""
+    for name, source in (("mary", "hang_mary"), ("angel", "angel_trumpet"), ("family", "hang_family"), ("baptist", "hang_baptist"), ("augustine", "hang_augustine")):
+        glass_of(source, "all", (400, 988), light=0.28).save(SHOP / f"hang_{name}.jpg", quality=80)
+    disc_of("round_angel", "angel_roundel", 640, 645, 610, 320, light=0.3)
+    disc_of("round_jeremiah", "jeremiah", 648, 660, 535, 320, light=0.3)
+    disc_of("round_george", "george", 645, 655, 535, 320, light=0.3)
+    disc_of("roundel", "obersteigen_supper", 652, 880, 590, 620, light=0.28)
+    both = Image.new("RGB", (832, 592), (8, 8, 9))
+    for i, source in enumerate(("leoben_annunciation", "leoben_magi")):
+        both.paste(glass_of(source, "all", (400, 592), light=0.3), (432 * i, 0))
+    both.save(SHOP / "leoben.jpg", quality=84)
+    paper("cartoon_supper", "supper_cartoon", (740, 991))
+    paper("cartoon_nativity", "granville_cartoon", (640, 995))
+
+
+def lamb_roundel():
+    """The roundel in the kiln."""
+    g = Glass(0.62, 0.62, 720, lead=0.006, seed=9)
     c = 0.31
-    disc = ellipse(c, c, 0.3)
+    g.clip = ellipse(c, c, 0.305)
+    g.shape(g.clip, "gold", cuts=[((c - math.cos(a), c - math.sin(a)), (c + math.cos(a), c + math.sin(a))) for a in np.radians((22, 67, 112, 157))])
+    for i in range(24):
+        a = math.radians(15 * i)
+        small_cross(g, At(c + 0.279 * math.cos(a), c + 0.279 * math.sin(a), 0.03))
+    disc = g.shape(ellipse(c, c, 0.25), "ruby", 0.08, diaper=rinceau(0.05))
     g.clip = disc
-    g.shape(disc, "blue", 0.09, diaper=stars(0.06))
-    sea(g, disc.intersection(rect(0, 0, 1, 0.24)), 0.02, 0.22, 4, ("deep", "sea", "blue"), 0.12)
-    for i in range(16):
-        a = 22.5 * i
-        g.shape(wedge(c, c + 0.05, 0.08, 0.32 if i % 2 else 0.2, a - 5, a + 5, 3).intersection(rect(0, 0.2, 1, 1)), "gold" if i % 2 else "straw", fine=True)
-    lamp(g, At(c, c - 0.05, 0.22))
-    boat(g, At(c - 0.02, 0.15, 0.3), sail=("milk", "ruby"), crew=((-0.24, "green"),))
-    boat(g, At(c + 0.17, 0.2, 0.12, True), ("milk", "ice", "milk"), mast=False)
-    g.clip = rect(0, 0, 0.62, 0.62)
-    g.shape(ring(c, c, 0.305, 0.03), "gold", 0.1)
-    for i in range(12):
-        a = math.radians(30 * i + 15)
-        small_boat(g, At(c + 0.29 * math.cos(a), c + 0.29 * math.sin(a), 0.026)) if i != 5 else None
-    g.finish().save(SHOP / "roundel.jpg", quality=84)
+    lamb(g, At(c, c, 0.5))
+    g.clip = ellipse(c, c, 0.31)
+    g.finish().save(SHOP / "lamb.jpg", quality=84)
 
 
 def stages():
-    """One puffin four times: drawn, cut, painted, leaded."""
+    """The Lamb of God four times: drawn, cut, painted, leaded."""
     w, h = 0.5, 0.62
     strip = Image.new("RGB", (4 * 300, 372))
     for step in range(4):
         g = Glass(w, h, 600, seed=5)
         g.shape(rect(0, 0, w, h), "blue", 0.12, diaper=rinceau(0.08))
-        g.shape(limb([(0.03, 0.05), (0.25, 0.075), (0.47, 0.05)], [0.05, 0.06]), "stone")
-        seabird(g, At(0.24, 0.06, 0.52), "puffin")
+        g.shape(rect(0, 0, w, 0.11), "green", 0.12, mix=("leaf",))
+        lamb(g, At(0.255, 0.29, 0.5))
         if step == 1:
             g.paint[:] = 1
         a = np.asarray(g.finish(), np.float32)
@@ -143,36 +161,16 @@ def stages():
     strip.save(SHOP / "stages.jpg", quality=84)
 
 
-def paper_cartoon(name):
-    """The same window as an ink drawing at full size, with a letter for each color."""
-    q = AISLES[name]
-    w, h = size_of("aisle")
-    old = PPM["aisle"]
-    PPM["aisle"] = 330
-    g = aisle(name)
-    PPM["aisle"] = old
-    edge = np.zeros(g.ids.shape, bool)
-    edge[:, 1:] |= g.ids[:, 1:] != g.ids[:, :-1]
-    edge[1:] |= g.ids[1:] != g.ids[:-1]
-    ink = ndimage.binary_dilation(edge, iterations=1).astype(np.float32)
-    ink = np.maximum(ink * 0.9, (1 - g.paint) * 0.5 * (g.ids > 0))
-    wash = np.array([COLORS[c] for c, _ in g.pieces], np.float32)[g.ids] / 255
-    dice = np.random.default_rng(6)
-    done = g._noise(g.ids.shape, 0.5, 3)[..., None] + np.linspace(1.4, -1.8, g.ids.shape[0])[:, None, None] > 0.1 # Only the top has been tinted yet.
-    paper = np.array([0.86, 0.80, 0.66], np.float32) * (1 + 0.02 * g._noise(g.ids.shape, 0.08, 5)[..., None])
-    page = np.where(done & (g.ids > 0)[..., None], paper * (0.45 + 0.55 * wash), paper)
-    page = page * (1 - ink[..., None] * np.array([0.82, 0.86, 0.9]))
-    im = Image.fromarray((np.clip(page, 0, 1) * 255).astype(np.uint8)).resize((g.size[0] // OVER, g.size[1] // OVER), Image.LANCZOS)
-    d = ImageDraw.Draw(im)
-    f = ImageFont.truetype(str(ROOT / "art/fonts/hand.ttf"), 17)
-    small = g.ids[::OVER, ::OVER]
-    size = np.bincount(small.ravel(), minlength=len(g.pieces))
-    for i in dice.permutation(np.nonzero(size > 420)[0])[:170]:
-        if i:
-            ys, xs = np.nonzero(small == i)
-            k = len(xs) // 2
-            d.text((int(np.median(xs)), int(np.median(ys))), g.pieces[i][0][0].upper(), font=f, fill=(120, 40, 30), anchor="mm")
-    im.save(SHOP / f"cartoon_{name}.jpg", quality=78)
+def paper(name, source, size):
+    """A glazier's drawing at full size, on paper."""
+    x0, y0, x1, y1 = SOURCES[source]["parts"]["sheet"]
+    im = fetch(source)
+    k = im.width / 1280
+    im = im.crop([int(q * k) for q in (x0, y0, x1, y1)]).resize(size, Image.LANCZOS)
+    a = np.asarray(im, np.float32) / 255
+    a = a * 0.45 + a.mean(-1, keepdims=True) * 0.55 # Old tracing paper is very yellow.
+    a = np.clip((a - np.percentile(a, 0.5)) / (np.percentile(a, 97) - np.percentile(a, 0.5)), 0, 1) ** 1.25 * np.array([0.93, 0.88, 0.76])
+    Image.fromarray((a * 255).astype(np.uint8)).save(SHOP / f"{name}.jpg", quality=80)
 
 
 def sheet():
@@ -194,65 +192,111 @@ def sheet():
 
 # --- The light table's drawings
 
-def t_lamp(g, area):
-    g.shape(area, "blue", cuts=[((0, 1.6), (1, 1.75)), ((0, 1.75), (1, 1.55))])
-    w = g.w
-    for i in range(18):
-        a = 20 * i + 10
-        g.shape(wedge(w / 2, 1.32, 0.24, 1.5, a - 5, a + 5, 3), "straw" if i % 2 else "gold", cuts=[((0, 1.9), (1, 1.9))])
-    sea(g, area.intersection(rect(0, 0, w, 0.62)), 0.05, 0.55, 3, ("deep", "sea", "blue"), 0.34, crest=None, cells=0.4)
-    rocks(g, [(0.42, 0.0), (0.46, 0.42), (0.83, 0.62), (1.2, 0.42), (1.24, 0.0)], "stone", 0.22)
-    tower(g, At(w / 2, 0.52, 1.1), rays=0)
-    boat(g, At(0.42, 0.24, 0.5), sail=("milk", "ruby"))
-    boat(g, At(1.27, 0.2, 0.46, True), ("umber", "gold", "green"), sail=("gold",))
+def ground_of(g, area, color="blue", color2="deep", cells=0.36):
+    """A plain ground cut in broad pieces, with a colored edge."""
+    g.shape(area, "gold", cuts=[((0, y), (1.66, y)) for y in (0.4, 0.8, 1.2, 1.6, 2.0)])
+    g.shape(area.buffer(-0.055), color, cells)
+    return area.buffer(-0.055)
 
 
-def t_boat(g, area):
-    g.shape(area, "deep", 0.34)
-    for x, y, r in ((0.3, 1.5, 0.07), (0.52, 1.72, 0.05), (1.18, 1.62, 0.07), (1.36, 1.36, 0.05), (0.2, 1.18, 0.05), (0.42, 1.36, 0.045), (1.42, 1.02, 0.05), (1.02, 1.78, 0.05)):
-        g.shape(star(x, y, r, 6, 0.5), "straw")
-    moon(g, At(1.2, 1.42, 0.3))
-    sea(g, area.intersection(rect(0, 0, g.w, 0.8)), 0.05, 0.72, 4, ("blue", "sea", "deep"), 0.42, crest="ice", cells=0.46)
-    boat(g, At(0.83, 0.62, 1.28), sail=("milk", "ruby"), crew=((-0.26, "green"), (0.24, "plum")))
-    sea(g, area.intersection(rect(0, 0, g.w, 0.4)), 0.05, 0.34, 2, ("sea", "blue"), 0.42, crest="ice", cells=0.46)
+def medal(g, x, y, r, color, rim="ruby"):
+    """A roundel to stand a sign in."""
+    g.shape(ellipse(x, y, r), rim, cuts=[((x - 1, y - 1), (x + 1, y + 1)), ((x - 1, y + 1), (x + 1, y - 1)), ((x, 0), (x, 1)), ((0, y), (1, y))])
+    g.shape(ellipse(x, y, r * 0.86), color, cuts=[((x, 0), (x, 1)), ((0, y), (1, y))])
 
 
-def t_bell(g, area):
-    g.shape(area, "ruby", 0.36)
-    for i, color in enumerate(("blue", "gold", "deep", "straw", "blue", "gold", "deep")):
-        r = 1.35 - 0.13 * i
-        g.shape(ellipse(g.w / 2, 1.12, r), color, cuts=[((0.83, 1.12), (0.83 + math.cos(a), 1.12 + math.sin(a))) for a in np.radians((20, 65, 110, 155))])
-    bell(g, At(g.w / 2, 0.68, 0.86))
-    for x in (0.28, 1.38):
-        leaves(g, At(x, 0.24, 0.3), 6)
+ONE = 0.83 # The middle of the whole window, and of its two lights.
+SIDES = (0.455, 1.205)
+FOIL = (0.83, 2.09)
 
 
-def t_birds(g, area):
-    g.shape(area, "sky", 0.34)
-    sun(g, At(0.83, 1.62, 0.5), 10)
-    sea(g, area.intersection(rect(0, 0, g.w, 0.5)), 0.05, 0.42, 2, ("sea", "blue"), 0.36, crest=None, cells=0.4)
-    rocks(g, [(0.0, 0.0), (0.04, 0.36), (0.42, 0.46), (0.78, 0.3), (0.8, 0.0)], "stone", 0.2)
-    rocks(g, [(0.86, 0.0), (0.88, 0.24), (1.2, 0.34), (1.6, 0.26), (1.66, 0.0)], "stone", 0.2)
-    seabird(g, At(0.42, 0.42, 0.86), "puffin")
-    seabird(g, At(1.26, 0.32, 0.92, True), "gannet")
-    gull(g, At(0.5, 1.5, 0.42))
-    gull(g, At(1.24, 1.44, 0.4, True))
+def t_cross(g, area):
+    ground_of(g, area)
+    for i in range(16):
+        g.shape(wedge(ONE, 1.28, 0.2, 1.5, 22.5 * i + 5, 22.5 * i + 17.5, 3).intersection(area.buffer(-0.055)), "sky" if i % 2 else "ice", cuts=[((0, 1.8), (1, 1.8))])
+    for x in SIDES: # One cross to each light
+        g.shape(affinity.translate(affinity.scale(latin(0.2, 0.24, 0.62, 0.11), 1.45, 1.45, origin=(0, 0)), x, 1.05), "gold", cuts=[((0, 1.24), (1, 1.24)), ((0, 1.4), (1, 1.4)), ((0, 0.7), (1, 0.7)), ((0, 0.4), (1, 0.4))])
+        g.shape(ellipse(x, 1.3, 0.1), "ruby")
+    cross(g, At(*FOIL, 0.62))
 
 
-def t_flowers(g, area):
-    g.shape(area, "blue", 0.34)
-    for x, lean in ((0.44, 1), (1.22, -1)):
-        g.shape(blob([(x - 0.4, 0.0, 1), (x - 0.4, 0.22), (x, 0.3), (x + 0.4, 0.22), (x + 0.4, 0.0, 1)]), "green", 0.25)
-        g.shape(limb([(x, 0.24), (x + 0.08 * lean, 0.7), (x - 0.05 * lean, 1.2), (x, 1.7)], [0.045, 0.03]), "brown")
-        for i, y in enumerate((0.5, 0.78, 1.06, 1.34)):
-            s = 1 if i % 2 else -1
-            g.shape(ellipse(x + s * 0.12, y - 0.07, 0.1, 0.045, s * 30), "leaf")
-            f = At(x + s * 0.17, y + 0.09, 0.25)
-            for k in range(5):
-                a = math.radians(90 + 72 * k)
-                g.shape(f(ellipse(0.28 * math.cos(a), 0.28 * math.sin(a), 0.24, 0.2, 72 * k)), "rose" if lean > 0 else "milk")
-            g.shape(f(ellipse(0, 0, 0.17)), "gold")
-    seabird(g, At(0.72, 0.2, 0.34), "tern")
+def t_chi_rho(g, area):
+    ground_of(g, area, "ruby")
+    for x in SIDES:
+        medal(g, x, 1.22, 0.33, "blue", "straw")
+        chi_rho(g, At(x, 1.22, 0.6), sides=False)
+        medal(g, x, 0.52, 0.29, "green", "straw")
+    g.shape(affinity.translate(letters("A", 0.3), SIDES[0], 0.52), "milk")
+    g.shape(affinity.translate(letters("Ω", 0.3, "garamond"), SIDES[1], 0.52), "milk")
+    cross(g, At(*FOIL, 0.62), "gold", "blue")
+
+
+def t_lamb(g, area):
+    ground_of(g, area, "blue")
+    for x, flip in zip(SIDES, (False, True)):
+        g.shape(blob([(x - 0.4, 0.0, 1), (x - 0.4, 0.55), (x, 0.66), (x + 0.4, 0.55), (x + 0.4, 0.0, 1)]).intersection(area.buffer(-0.055)), "green", 0.26, mix=("leaf",))
+        lamb(g, At(x + (0.02 if not flip else -0.02), 0.93, 0.74, flip))
+        g.shape(star(x, 1.55, 0.1, 8), "straw")
+    cross(g, At(*FOIL, 0.62), "gold", "blue")
+
+
+def t_dove(g, area):
+    ground_of(g, area, "deep")
+    for x in SIDES:
+        for i in range(18):
+            g.shape(wedge(x, 1.12, 0.1, 0.6, 20 * i + 3, 20 * i + 17, 3).intersection(rect(x - 0.32, 0.3, x + 0.32, 1.8)).intersection(area.buffer(-0.055)), "gold" if i % 2 else "straw")
+        dove(g, At(x, 1.12, 0.74), True, False)
+        for dx, y in ((-0.17, 0.42), (0, 0.32), (0.17, 0.42)):
+            g.shape(blob([(x + dx, y + 0.15, 1), (x + dx + 0.05, y + 0.03), (x + dx, y - 0.05), (x + dx - 0.05, y + 0.03)]), "ruby")
+    cross(g, At(*FOIL, 0.62))
+
+
+def t_lily(g, area):
+    ground_of(g, area, "blue")
+    for x, flip in zip(SIDES, (False, True)):
+        lily(g, At(x, 0.94, 1.02, flip))
+        g.shape(blob([(x - 0.13, 0.42, 1), (x - 0.17, 0.3), (x - 0.1, 0.18), (x - 0.12, 0.14, 1), (x + 0.12, 0.14, 1), (x + 0.1, 0.18), (x + 0.17, 0.3), (x + 0.13, 0.42, 1)]), "ruby", cuts=[((0, 0.36), (1, 0.36)), ((0, 0.22), (1, 0.22))])
+    g.shape(star(*FOIL, 0.22, 6), "gold")
+
+
+def t_star(g, area):
+    field = ground_of(g, area, "night")
+    hills = blob([(0.0, 0.0, 1), (0.0, 0.42), (0.35, 0.52), (0.83, 0.4), (1.3, 0.54), (1.66, 0.42), (1.66, 0.0, 1)]).intersection(field)
+    g.shape(hills, "green", 0.3, mix=("leaf", "sea"))
+    for x, y, w, h in ((0.24, 0.42, 0.16, 0.2), (0.42, 0.46, 0.2, 0.3), (0.62, 0.42, 0.12, 0.16), (1.0, 0.42, 0.14, 0.18), (1.18, 0.46, 0.22, 0.26), (1.4, 0.44, 0.13, 0.2)): # Bethlehem
+        g.shape(rect(x - w / 2, y, x + w / 2, y + h).intersection(field), "milk")
+        g.shape(ellipse(x, y + h, w / 2, w * 0.42).intersection(rect(0, y + h, 2, 3)).intersection(field), "straw")
+        g.shape(rect(x - 0.025, y + 0.03, x + 0.025, y + 0.11), "deep")
+    for x in SIDES:
+        star_of_bethlehem(g, At(x, 1.36, 0.8))
+    for x, y in ((0.2, 1.1), (0.7, 1.0), (0.95, 1.05), (1.46, 1.12), (0.24, 1.5), (1.42, 1.5)):
+        g.shape(star(x, y, 0.045, 6, 0.5).intersection(field), "ice")
+    g.shape(star(*FOIL, 0.2, 8), "straw")
+
+
+def t_keys(g, area):
+    ground_of(g, area, "blue")
+    for x in SIDES:
+        medal(g, x, 1.2, 0.33, "ruby", "milk")
+        medal(g, x, 0.5, 0.28, "green", "milk")
+        keys(g, At(x, 1.2, 0.62))
+    for x, flip in zip(SIDES, (False, True)):
+        SIGNS["fish"](g, At(x, 0.52, 0.5, flip)) # He was a fisherman
+    cross(g, At(*FOIL, 0.62))
+
+
+def t_chalice(g, area):
+    ground_of(g, area, "ruby")
+    for x in SIDES:
+        for i in range(12):
+            g.shape(wedge(x, 1.3, 0.12, 0.36, 30 * i + 5, 30 * i + 25, 3).intersection(area.buffer(-0.055)), "straw" if i % 2 else "gold")
+        chalice(g, At(x, 1.02, 1.1), True)
+        for s in (-1, 1): # Grapes
+            for row, n in enumerate((3, 2, 1)):
+                for k in range(n):
+                    g.shape(ellipse(x + s * 0.2 + (k - (n - 1) / 2) * 0.075, 0.38 - 0.065 * row, 0.04), "plum")
+            g.shape(ellipse(x + s * 0.2, 0.455, 0.09, 0.04, s * 20), "leaf")
+    cross(g, At(*FOIL, 0.62), "gold", "blue")
 
 
 def t_quarries(g, area):
@@ -269,7 +313,8 @@ def t_blank(g, area):
     g.shape(area, "white")
 
 
-TABLE = [("lamp", "The harbor lamp", t_lamp), ("boat", "One boat", t_boat), ("bell", "The bell", t_bell), ("birds", "Two birds", t_birds), ("flowers", "The green months", t_flowers), ("quarries", "Plain quarries", t_quarries), ("blank", "Cut your own", t_blank)]
+TABLE = [("cross", "Two crosses", t_cross), ("chi_rho", "Chi-Rho, Alpha and Omega", t_chi_rho), ("lamb", "The Lamb of God", t_lamb), ("dove", "The dove", t_dove), ("lily", "Lilies for Mary", t_lily),
+    ("star", "The star over Bethlehem", t_star), ("keys", "The keys of Peter", t_keys), ("chalice", "Chalice and bread", t_chalice), ("quarries", "Plain quarries", t_quarries), ("blank", "Cut your own", t_blank)]
 
 
 def whole_pieces(p):
@@ -369,6 +414,6 @@ def light():
 
 if __name__ == "__main__":
     SHOP.mkdir(parents=True, exist_ok=True)
-    todo = {"easel": easel, "fragments": fragments, "roundel": broken_roundel, "cartoons": lambda: [paper_cartoon(n) for n in ("aisle_4", "aisle_6")], "sheet": sheet, "stages": stages, "table": table, "light": light}
+    todo = {"easel": easel, "fragments": fragments, "lamb": lamb_roundel, "old": old_glass, "sheet": sheet, "stages": stages, "table": table, "light": light}
     for name in sys.argv[1:] or todo:
         todo[name]()

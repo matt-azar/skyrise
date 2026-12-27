@@ -1,0 +1,73 @@
+[gd_scene format=3]
+; built from 9fbe8b845accb856d12bd69a33739f07 as 6936d6400a8d4b38f57ac7023841d655
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/transept_bosses.glb" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/cathedral_transept_apostles/cathedral_transept_apostles.glb" id="ext_2"]
+
+[node name="CathedralTranseptBoss5" type="StaticBody3D" unique_id=107222105]
+
+[node name="TranseptBosses0" parent="." unique_id=313196818 instance=ExtResource("ext_1")]
+transform = Transform3D(-1, -8.742278e-08, 3.821371e-15, 0, -4.371139e-08, -1, 8.742278e-08, -1, 4.371139e-08, 0, 0, 0)
+
+[node name="boss_1" parent="TranseptBosses0" index="0" unique_id=1969417195]
+visible = false
+
+[node name="boss_2" parent="TranseptBosses0" index="1" unique_id=1969417196]
+visible = false
+
+[node name="boss_3" parent="TranseptBosses0" index="2" unique_id=1969417197]
+visible = false
+
+[node name="boss_4" parent="TranseptBosses0" index="3" unique_id=1969417198]
+visible = false
+
+[node name="boss_6" parent="TranseptBosses0" index="5" unique_id=1969417200]
+visible = false
+
+[node name="boss_7" parent="TranseptBosses0" index="6" unique_id=1969417201]
+visible = false
+
+[node name="CathedralTranseptApostles1" parent="." unique_id=1762404119 instance=ExtResource("ext_2")]
+transform = Transform3D(-1.05, -9.1793915e-08, 4.012439e-15, 0, -4.5896957e-08, -1.05, 9.1793915e-08, -1.05, 4.5896957e-08, 0, -0.1, 0.2)
+
+[node name="peter" parent="CathedralTranseptApostles1" index="0" unique_id=1229445161]
+visible = false
+
+[node name="andrew" parent="CathedralTranseptApostles1" index="1" unique_id=1340065898]
+visible = false
+
+[node name="james" parent="CathedralTranseptApostles1" index="2" unique_id=1222178265]
+visible = false
+
+[node name="john" parent="CathedralTranseptApostles1" index="3" unique_id=557652888]
+visible = false
+
+[node name="philip" parent="CathedralTranseptApostles1" index="4" unique_id=1920154543]
+visible = false
+
+[node name="bartholomew" parent="CathedralTranseptApostles1" index="5" unique_id=1988840429]
+visible = false
+
+[node name="thomas" parent="CathedralTranseptApostles1" index="6" unique_id=2076912565]
+visible = false
+
+[node name="matthew" parent="CathedralTranseptApostles1" index="7" unique_id=1248021059]
+visible = false
+
+[node name="james_less" parent="CathedralTranseptApostles1" index="8" unique_id=282956591]
+visible = false
+
+[node name="jude" parent="CathedralTranseptApostles1" index="9" unique_id=557659281]
+visible = false
+
+[node name="simon" parent="CathedralTranseptApostles1" index="10" unique_id=1233139375]
+visible = false
+
+[node name="matthias" parent="CathedralTranseptApostles1" index="11" unique_id=382509380]
+visible = false
+
+[node name="christ" parent="CathedralTranseptApostles1" index="12" unique_id=1411714934]
+visible = false
+
+[editable path="TranseptBosses0"]
+[editable path="CathedralTranseptApostles1"]

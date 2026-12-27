@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The cathedral's bells, clock, ropes and birds. Writes art/sounds/cathedral_bells_*.ogg.
+"""The cathedral's bells, clock, ropes and wind. Writes art/sounds/cathedral_bells_*.ogg.
 
   tools/audio/cathedral_bells.py [NAME...]    all, or the groups named: ring_of_eight carillon clock small air
   tools/audio/cathedral_bells.py --check      measures the partials of the saved bells
@@ -90,7 +90,6 @@ def small():
     save("cathedral_bells_swing", shape((creak * 0.35 + rumble * 1.6) * np.sin(np.pi * t / 1.5) ** 1.5, 0.05, 0.2), 0.42)
     baton = mix(0.3, (0, ring_wood(190), 1), (0.03, ring_wood(133), 0.6))
     save("cathedral_bells_baton", baton, 0.4)
-    save("cathedral_bells_latch", mix(0.4, (0, ring_wood(260), 0.7), (0.09, ring_wood(210), 1)), 0.4)
     puff = band(noise(0.9), 300, 1900) * np.minimum(times(0.9) / 0.1, 1) * np.exp(-times(0.9) * 4)
     save("cathedral_bells_tube", puff + 0.25 * sine(410, 0.9) * np.exp(-times(0.9) * 5), 0.35)
     save("cathedral_bells_oil", mix(0.5, *[(0.05 + k * 0.13, ring_wood(900 - 90 * k), 0.8) for k in range(3)]), 0.25)
@@ -102,19 +101,6 @@ def ring_wood(pitch):
 
 
 def air():
-    flaps = silence(1.6)
-    for k in range(15):
-        flap = band(noise(0.075), 250, 2600) * np.sin(np.pi * times(0.075) / 0.075) ** 2
-        flaps = flaps + mix(1.6, (0.03 + k * (0.075 + 0.0016 * k), flap, np.exp(-k * 0.13)))
-    save("cathedral_bells_flap", room(flaps, 0.5, 0.15), 0.45)
-    def coo(pitch, long):
-        t = times(long)
-        f = pitch * (1 + 0.09 * np.sin(np.pi * t / long)) + 5 * np.sin(2 * np.pi * 24 * t)
-        return band(shape(sine(f, long) + 0.25 * sine(f * 2, long), 0.05, 0.09) * (0.72 + 0.28 * np.sin(2 * np.pi * 24 * t)), 200, 1500)
-    save("cathedral_bells_coo", room(mix(2.4, (0, coo(305, 0.34), 0.6), (0.42, coo(345, 0.75), 1), (1.28, coo(312, 0.3), 0.6), (1.66, coo(296, 0.36), 0.5)), 0.8, 0.3, 1800), 0.4)
-    t = times(0.17) # A jackdaw's "tchack"
-    chack = band((np.sign(sine(slide(1250, 820, 0.17), 0.17)) * 0.5 + noise(0.17) * 0.7) * np.exp(-((t - 0.05) / 0.045) ** 2), 900, 4200)
-    save("cathedral_bells_jackdaw", room(mix(0.8, (0, chack, 1), (0.3, chack, 0.7)), 0.7, 0.25), 0.4)
     x = band(noise(14), 110, 520) * (0.6 + 0.4 * np.sin(2 * np.pi * np.arange(14 * RATE) / RATE / 6.5)) + 0.18 * band(noise(14), 620, 760, 1) * (0.5 + 0.5 * np.sin(2 * np.pi * np.arange(14 * RATE) / RATE / 4.3 + 1))
     save("loop_cathedral_bells_wind", seamless(x, 2.0), 0.3)
 

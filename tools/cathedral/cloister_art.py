@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Paints the cloister's pictures into art/textures/cathedral_cloister/: the chapter house's floor tiles,
-the enamel plates with the names of its seats, and the herbal's pages.
+"""Paints the cloister's pictures into art/textures/cathedral_cloister/: the chapter house's floor tiles and the
+plates with the names of its seats. Given photographs, it also packs the woodcuts of the apostles, the three
+engravings of the sacristy and the pages of the Book of Hours.
 
   python3 tools/cathedral/cloister_art.py [FOLDER]
 
-FOLDER holds the herbal's photographs, downloaded from the Metropolitan Museum's open access pages (CC0).
-Their addresses are in HERBAL. Without it the pages are left as they are.
+FOLDER holds photographs of works in the public domain, from the Cleveland Museum of Art and the Art Institute
+of Chicago (both CC0), named as in APOSTLES, PRINTS and HOURS. Their addresses are in docs/assets.csv.
 """
 import math
 import sys
@@ -18,15 +19,17 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "art/textures/cathedral_cloister"
 dice = np.random.default_rng(76)
 
-SEATS = ["The Dean", "The Precentor", "The Chancellor", "The Treasurer", "The Verger", "Archdeacon of Sund", "Archdeacon of the Rocks", "Canon of the Harbor", "Canon of the Outer Harbor", "Canon of Low Water",
-         "Canon of High Water", "Canon of the Lamp", "Canon of the Oil", "Canon of the Rope", "The Almoner", "The Cellarer", "The Librarian", "Canon of Goat Hill", "Canon of East Hill", "Canon of the Ferry",
-         "Canon of the North Shore", "Canon of the South Shore", "Canon of the Quay", "Canon of the Churchyard", "Canon of the North Farm", "Canon of the South Farm", "Canon of the Moor", "Canon of the Mill", "Canon of the Well", "Canon of the School",
-         "The Sub-Dean", "The Succentor", "The Sacristan", "The Organist", "The Choirmaster", "The Bishop", "The Clerk of Works", "The Registrar", "The Clerk", "Visitor"]
+SEATS = ["The Dean", "The Precentor", "The Chancellor", "The Treasurer", "The Verger", "Archdeacon of the City", "Archdeacon of the River", "Canon of Saint Andrew", "Canon of Saint James", "Canon of Saint John",
+         "Canon of Saint Philip", "Canon of Saint Bartholomew", "Canon of Saint Thomas", "Canon of Saint Matthew", "The Almoner", "The Librarian", "Canon Theologian", "Canon of Saint Mark", "Canon of Saint Luke", "Canon of Saint Paul",
+         "Canon of Saint Stephen", "Canon of Saint Barnabas", "Canon of Saint Timothy", "Canon of Saint Titus", "Canon of Saint Clement", "Canon of Saint Cecilia", "Canon of Saint Agnes", "Canon of Saint Martin", "Canon of Saint Nicholas", "Canon of All Saints",
+         "The Subdean", "The Succentor", "The Sacristan", "The Organist", "The Choirmaster", "The Bishop", "The Clerk of Works", "The Registrar", "The Chapter Clerk", "Visitor"]
 
-HERBAL = [ # Object, picture and the part to keep. www.metmuseum.org/art/collection/search/<object>
-    ("343820", 9, (0.045, 0.03, 0.955, 0.975)), ("357167", 0, (0.02, 0.02, 0.98, 0.98)), ("343821", 6, (0.06, 0.03, 0.97, 0.97)), ("343820", 3, (0.06, 0.02, 0.97, 0.97)),
-    ("343821", 4, (0.07, 0.03, 0.97, 0.97)), ("343820", 5, (0.06, 0.02, 0.94, 0.97)), ("343821", 1, (0.10, 0.06, 0.97, 0.95)), ("343821", 5, (0.02, 0.03, 0.86, 0.97)),
-]
+# Cranach's Christ and the twelve apostles, printed at Wittenberg in 1563. Cleveland 2017.277.1 and .3 to .14.
+APOSTLES = ["a03", "a04", "a05", "a06", "a07", "a08", "a01", "a09", "a10", "a11", "a12", "a13", "a14"]
+# Schongauer: The Annunciation, The Nativity and The Censer. Art Institute of Chicago.
+PRINTS = ["aic62567", "aic82190", "aic86268"]
+# The Hours of Queen Isabella the Catholic, about 1500. Cleveland 1963.256, folios 14v to 258r.
+HOURS = ["14.b", "15.a", "126.b", "127.a", "131.b", "132.a", "257.b", "258.a"]
 
 
 def font(name, size): return ImageFont.truetype(str(ROOT / f"art/fonts/{name}.ttf"), size)
@@ -35,7 +38,7 @@ def font(name, size): return ImageFont.truetype(str(ROOT / f"art/fonts/{name}.tt
 # --- Tiles
 
 T, N = 170, 12 # Pixels of a tile while drawing, and tiles across the picture
-BODY, SLIP = (122, 58, 38), (214, 180, 122)
+BODY, SLIP = (108, 56, 40), (200, 172, 126)
 
 
 def ring(d, x, y, r, w, fill=255): d.ellipse((x - r, y - r, x + r, y + r), outline=fill, width=w)
@@ -60,35 +63,45 @@ def stamp(kind):
             leaf(d, 0, 0, a, T * 0.62, 17)
         disc(d, 0, 0, T * 0.12)
         leaf(d, T, T, math.pi * 1.25, T * 0.3, 14)
-    elif kind == "boat":
-        d.polygon([(28, 100), (142, 100), (124, 128), (48, 128)], fill=255)
-        d.polygon([(82, 28), (82, 92), (36, 92)], fill=255)
-        d.polygon([(90, 40), (90, 92), (126, 92)], fill=255)
-        for k in range(5):
-            d.arc((20 + k * 26, 132, 46 + k * 26, 150), 180, 360, fill=255, width=6)
-    elif kind == "bell":
-        d.polygon([(66, 48), (104, 48), (112, 96), (132, 122), (38, 122), (58, 96)], fill=255)
-        disc(d, c, 48, 19); disc(d, c, 132, 11); ring(d, c, 25, 10, 5)
-        d.line((42, 112, 128, 112), fill=0, width=4)
-    elif kind == "lamp":
-        d.polygon([(58, 62), (112, 62), (104, 126), (66, 126)], fill=255)
-        d.polygon([(48, 60), (122, 60), (c, 28)], fill=255)
-        d.rectangle((54, 128, 116, 140), fill=255)
-        leaf(d, c, 116, -math.pi / 2, 46, 11, 0)
-        for a in (0.0, math.pi, 0.5, math.pi - 0.5, -0.35, math.pi + 0.35):
-            d.line((c + 48 * math.cos(a), 92 + 48 * math.sin(a), c + 66 * math.cos(a), 92 + 66 * math.sin(a)), fill=255, width=6)
-    elif kind == "bird":
-        leaf(d, 28, 104, -0.5, 104, 24); disc(d, 112, 58, 15); d.polygon([(124, 52), (146, 58), (124, 64)], fill=255)
-        leaf(d, 84, 84, math.pi - 0.75, 72, 17, 255); leaf(d, 88, 82, math.pi - 0.75, 52, 9, 0); disc(d, 115, 55, 3, 0)
-        for k in range(5):
-            d.arc((20 + k * 26, 126, 46 + k * 26, 144), 180, 360, fill=255, width=6)
+    elif kind == "keys": # Saint Peter's, crossed
+        one = Image.new("L", (T, T), 0)
+        k = ImageDraw.Draw(one)
+        k.rectangle((c - 6, 34, c + 6, 128), fill=255)
+        ring(k, c, 136, 19, 10); disc(k, c, 116, 10)
+        k.rectangle((c, 26, c + 32, 56), fill=255); k.rectangle((c + 14, 38, c + 34, 44), fill=0)
+        one = one.rotate(38, center=(c, c + 4))
+        other = one.transpose(Image.FLIP_LEFT_RIGHT)
+        m.paste(255, mask=one); m.paste(0, mask=other.filter(ImageFilter.MaxFilter(9))); m.paste(255, mask=other)
+    elif kind == "cross": # With widening arms, in a ring
+        for a in range(4):
+            q = a * math.pi / 2
+            turned_ = lambda x, y: (c + x * math.cos(q) - y * math.sin(q), c + x * math.sin(q) + y * math.cos(q))
+            d.polygon([turned_(6, -7), turned_(50, -26), turned_(50, 26), turned_(6, 7)], fill=255)
+        disc(d, c, c, 10); ring(d, c, c, 68, 7)
+    elif kind == "lily":
+        leaf(d, c, 128, -math.pi / 2, 104, 21)
+        for s in (-1, 1):
+            d.line([(c + s * (10 + 40 * math.sin(t_ * 2.5)), 112 - 74 * t_) for t_ in np.linspace(0, 1, 14)], fill=255, width=17, joint="curve")
+            disc(d, c + s * 40, 48, 13)
+        d.rectangle((c - 38, 104, c + 38, 116), fill=255); leaf(d, c, 112, math.pi / 2, 38, 15)
+        for s in (-1, 1):
+            leaf(d, c, 112, math.pi / 2 - s * 0.75, 38, 9)
+    elif kind == "dove": # Flying down, with a halo
+        disc(d, c, 46, 14); ring(d, c, 46, 29, 6)
+        leaf(d, c, 46, math.pi / 2, 92, 17)
+        for s in (-1, 1):
+            for k in range(4):
+                leaf(d, c + s * 6, 76, (0.12 + 0.24 * k) if s > 0 else math.pi - (0.12 + 0.24 * k), 68 - k * 8, 9)
+        for k in (-0.35, 0, 0.35):
+            leaf(d, c, 118, math.pi / 2 + k, 38, 7)
     elif kind == "star":
         d.polygon([(c + (66 if k % 2 == 0 else 26) * math.cos(k * math.pi / 8), c + (66 if k % 2 == 0 else 26) * math.sin(k * math.pi / 8)) for k in range(16)], fill=255)
         disc(d, c, c, 13, 0)
-    elif kind == "waves":
-        for row in range(4):
-            y = 24 + row * 40
-            d.line([(x, y + 11 * math.sin(x / T * 4 * math.pi + row * math.pi)) for x in range(-4, T + 5, 3)], fill=255, width=11, joint="curve")
+    elif kind == "fish":
+        for y, s in ((56, 1), (114, -1)):
+            x0, x1 = (24, 118) if s > 0 else (146, 52)
+            leaf(d, x0, y, 0 if s > 0 else math.pi, 104, 23); leaf(d, x0 + s * 12, y, 0 if s > 0 else math.pi, 82, 13, 0)
+            d.polygon([(x1 - s * 4, y), (x1 + s * 30, y - 23), (x1 + s * 20, y), (x1 + s * 30, y + 23)], fill=255); disc(d, x0 + s * 22, y - 3, 5)
     elif kind == "rope":
         for k in range(-2, 6):
             leaf(d, k * 42 - 6, 118, -0.72, 92, 13)
@@ -100,7 +113,7 @@ def tiles():
     size = T * N
     color, high = np.zeros((size, size, 3)), np.zeros((size, size))
     # Panels of six by six, inside bands of rope tiles and plain ones.
-    single = ["boat", "bell", "lamp", "bird", "star", "waves"]
+    single = ["keys", "cross", "lily", "dove", "star", "fish"]
     for j in range(N):
         for i in range(N):
             u, v = i % 6, j % 6
@@ -115,7 +128,7 @@ def tiles():
             elif u == 3 and v == 3:
                 kind = single[(i // 6 + 2 * (j // 6)) % 6]
             elif u == 3 or v == 3:
-                kind = single[int(dice.integers(6))] if dice.random() < 0.8 else "waves"
+                kind = single[int(dice.integers(6))] if dice.random() < 0.8 else "cross"
             else:
                 kind, turn = "quarter", {(2, 2): 0, (4, 2): 270, (4, 4): 180, (2, 4): 90}[(u, v)]
             mask = np.asarray((stamp(kind) if kind != "plain" else Image.new("L", (T, T))).rotate(turn).filter(ImageFilter.GaussianBlur(1.1)), float) / 255
@@ -163,15 +176,36 @@ def names():
     Image.fromarray(a.clip(0, 255).astype("u1")).save(OUT / "names.webp", quality=88)
 
 
-def herbal(folder):
-    w, h = 512, 720
-    page = Image.new("RGB", (w * 4, h * 2))
-    for i, (thing, number, part) in enumerate(HERBAL):
-        photo = Image.open(folder / f"big_{thing}_{number:02d}.jpg").convert("RGB")
+def fitted(photo, w, h, margin, paper=(222, 212, 188), ragged=False):
+    """A print on its mount. `ragged` clears the photograph's gray ground from round a torn edge."""
+    photo = photo.convert("RGB")
+    if ragged:
+        photo.thumbnail((1200, 1600))
+        for at in ((2, 2), (photo.width - 3, 2), (2, photo.height - 3), (photo.width - 3, photo.height - 3), (2, photo.height // 2), (photo.width - 3, photo.height // 2)):
+            if max(photo.getpixel(at)) - min(photo.getpixel(at)) < 14:
+                ImageDraw.floodfill(photo, at, paper, thresh=26)
+    k = min((w - 2 * margin) / photo.width, (h - 2 * margin) / photo.height)
+    photo = photo.resize((round(photo.width * k), round(photo.height * k)), Image.LANCZOS)
+    page = Image.new("RGB", (w, h), paper)
+    page.paste(photo, ((w - photo.width) // 2, (h - photo.height) // 2))
+    return page
+
+
+def sheets(folder):
+    page = Image.new("RGB", (292 * 7, 512 * 2), (222, 212, 188))
+    for i, name in enumerate(APOSTLES):
+        page.paste(fitted(Image.open(folder / f"{name}.jpg"), 292, 512, 14, ragged=True), (i % 7 * 292, i // 7 * 512))
+    page.save(OUT / "apostles.webp", quality=84)
+    page = Image.new("RGB", (512 * 3, 720))
+    for i, name in enumerate(PRINTS):
+        page.paste(fitted(Image.open(folder / f"{name}.jpg"), 512, 720, 26), (i * 512, 0))
+    page.save(OUT / "prints.webp", quality=80)
+    page = Image.new("RGB", (512 * 4, 720 * 2))
+    for i, name in enumerate(HOURS):
+        photo = Image.open(folder / f"{name}.jpg").convert("RGB")
         x, y = photo.size
-        photo = photo.crop((int(x * part[0]), int(y * part[1]), int(x * part[2]), int(y * part[3]))).resize((w, h), Image.LANCZOS)
-        page.paste(photo, (i % 4 * w, i // 4 * h))
-    page.save(OUT / "herbal.webp", quality=84)
+        page.paste(photo.crop((int(x * 0.02), int(y * 0.015), int(x * 0.98), int(y * 0.94))).resize((512, 720), Image.LANCZOS), (i % 4 * 512, i // 4 * 720))
+    page.save(OUT / "hours.webp", quality=82)
 
 
 if __name__ == "__main__":
@@ -179,4 +213,4 @@ if __name__ == "__main__":
     tiles()
     names()
     if len(sys.argv) > 1:
-        herbal(Path(sys.argv[1]))
+        sheets(Path(sys.argv[1]))

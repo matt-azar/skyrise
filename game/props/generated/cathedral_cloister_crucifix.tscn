@@ -1,0 +1,11 @@
+[gd_scene format=3]
+; built from 768cebfe5203e5b7694c8497379593c4 as 5f4596d25faf0a0e299b30d91ff6758e
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral_cloister_crucifix/cathedral_cloister_crucifix.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/cathedral/cloister_look.gd" id="ext_2"]
+
+[node name="CathedralCloisterCrucifix" type="StaticBody3D" unique_id=1180261086]
+script = ExtResource("ext_2")
+
+[node name="CathedralCloisterCrucifix0" parent="." unique_id=694867676 instance=ExtResource("ext_1")]
+transform = Transform3D(0.53, 0, 0, 0, 0.53, 0, 0, 0, 0.53, 0, 0, 0.075)

@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from bcefabd4ede61c18e9f4131b59b5bcc2 as c5a48bdd65b6d1536b6e378393f6f8f5
+; built from d9a0637ddff362aea3ed4540b430db33 as c5a48bdd65b6d1536b6e378393f6f8f5
 
 [ext_resource type="Script" path="res://game/props/cathedral/transept_brass.gd" id="ext_1"]
 

@@ -5,9 +5,9 @@ extends Prop
 
 const INK := "#aab4c0 r0.45 m0.3"
 const OWN := Vector3(0.0, 0, 0)
-## Where, which way, how long, whose. All of them trades that have been up here.
-const TRACED: Array = [[Vector3(-1.5, 0, -0.5), 0.3, 0.28, "J.S.", "1912"], [Vector3(-1.2, 0, 0.35), -0.5, 0.25, "R.O.", "1912"], [Vector3(-0.75, 0, -0.6), 2.4, 0.3, "BIG TAM", "1926"],
-	[Vector3(0.75, 0, 0.42), 0.15, 0.27, "O.L.", "1951"], [Vector3(1.0, 0, 0.4), 0.05, 0.27, "O.L.", "1983"], [Vector3(1.25, 0, 0.44), 0.2, 0.26, "O.L.", "1998"], [Vector3(1.35, 0, -0.5), -1.1, 0.26, "W.", "1974"], [Vector3(-2.0, 0, 0.3), 1.2, 0.29, "T. PLUMBER", "1938"]]
+## Where, which way, how long, whose
+const TRACED: Array = [[Vector3(-1.5, 0, -0.5), 0.3, 0.28, "J.S.", "1931"], [Vector3(-1.2, 0, 0.35), -0.5, 0.25, "R.O.", "1931"], [Vector3(-0.75, 0, -0.6), 2.4, 0.3, "T. MOORE", "1938"],
+	[Vector3(0.8, 0, 0.42), 0.15, 0.27, "O. LUND", "1951"], [Vector3(1.25, 0, 0.3), 0.2, 0.26, "W.B.", "1974"], [Vector3(1.35, 0, -0.5), -1.1, 0.26, "M.C.", "1998"], [Vector3(-2.0, 0, 0.3), 1.2, 0.29, "P. REILLY", "1946"]]
 
 var traced := false
 

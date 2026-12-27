@@ -1,6 +1,6 @@
 class_name CathedralNaveVotives
 extends Prop
-## The candle stand opposite the elevator. Whoever lights a candle leaves it burning, and it still
+## The candle stand by the Virgin and Child. Whoever lights a candle leaves it burning, and it still
 ## burns next time. When every glass is lit, Tolliver sets out fresh ones while nobody is looking.
 ##
 ## Its measures match VOTIVE in tools/floors/cathedral_nave.py.
@@ -12,7 +12,6 @@ const LOW := 0.80
 const RISE := 0.105
 const DEEP := 0.12
 const BURNING: Array[int] = [1, 4, 5, 9, 12, 15, 16, 19, 23, 26, 28, 29, 32, 35, 37, 38, 42] ## Lit by others.
-const BEFORE := 1304 ## What the count says before the player adds to it.
 const WICK := 0.058
 
 var mine: Array[int] = [] ## Glasses the player lit since the stand was last cleared.
@@ -23,7 +22,6 @@ var _cups: MultiMesh
 var _handles: Array[Interactable] = []
 var _taper: Node3D
 var _taper_flame: CathedralNaveFlames
-var _count: Label3D
 var _busy := false
 var _light: OmniLight3D
 
@@ -42,8 +40,7 @@ func _ready() -> void:
 	stick.visibility_range_end = 6.0
 	_taper_flame = CathedralNaveFlames.add_to(_taper, [Vector3.ZERO], 0.022)
 	_taper.hide()
-	_count = words("", 0.052, Vector3(0, 1.305, -0.250), Color("2a1f14"), "serif_bold")
-	words("CANDLES LIT", 0.024, Vector3(0, 1.361, -0.250), Color("2a1f14"), "serif_bold")
+	words("LIGHT A CANDLE\nAND SAY A PRAYER", 0.029, Vector3(0, 1.300, -0.250), Color("2a1f14"), "serif_bold")
 	_light = lamp(Vector3(0, 1.45, 0.25), Color("ffb56b"), 0.9, 4.5)
 	_show()
 
@@ -131,8 +128,6 @@ func _show(instant := true) -> void:
 		_cups.set_instance_custom_data(i, Color(1.0 if is_lit(i) else 0.0, 0, 0))
 		_handles[i].prompt = "Look at the candle" if is_lit(i) else "Light a candle"
 	_light.light_energy = 0.55 + 0.02 * (BURNING.size() + mine.size())
-	var sum := str(BEFORE + total)
-	_count.text = sum.left(-3) + "," + sum.right(3)
 
 
 func capture() -> Variant:

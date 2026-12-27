@@ -9,43 +9,51 @@
   "pages": [
    [
     {
-     "title": "Chapter of St. Maren",
+     "title": "The Dean and Chapter",
      "points": 50,
      "center": true
     },
     {
-     "small": "In the chapter house, after evensong",
+     "small": "Cathedral of Saint Peter",
+     "center": true
+    },
+    {
+     "small": "In the chapter house, after morning prayer",
      "center": true
     },
     {
      "line": true
     },
     {
-     "text": "1. Apologies for absence.",
+     "text": "1. Prayer and the reading of a chapter of the Bible.",
      "points": 30
     },
     {
-     "text": "2. Minutes of the last meeting.",
+     "text": "2. Apologies for absence.",
      "points": 30
     },
     {
-     "text": "3. Repairs to the west door.",
+     "text": "3. Minutes of the last meeting.",
      "points": 30
     },
     {
-     "text": "4. Oil and candles for the winter.",
+     "text": "4. Services for Christmas and Epiphany.",
      "points": 30
     },
     {
-     "text": "5. Arrangements for December 13.",
+     "text": "5. The Christmas collection.",
      "points": 30
     },
     {
-     "text": "6. Voting pebbles. Members are asked to return them to the bowls.",
+     "text": "6. The west doors. Report from the clerk of works.",
      "points": 30
     },
     {
-     "text": "7. Any other business.",
+     "text": "7. Votes. Members are asked to return the pebbles to the bowls.",
+     "points": 30
+    },
+    {
+     "text": "8. Any other business. The grace.",
      "points": 30
     }
    ]
@@ -61,79 +69,174 @@
   "pages": [
    [
     {
-     "title": "Minutes, 1911",
-     "points": 48
+     "title": "Minutes of the Chapter",
+     "points": 46
+    },
+    {
+     "small": "The first meeting, October 1931"
     },
     {
      "line": true
     },
     {
-     "text": "The Dean reported that the cathedral will be moved to New York. Every stone will go.",
+     "text": "Bishop Lisle opened the meeting with prayer, and gave thanks that the cathedral is finished.",
      "points": 30
     },
     {
-     "text": "A canon asked what will be left on Sund. The Dean said that the island will keep the lamp and the churchyard.",
+     "text": "The chapter elected Henry Wray to be Dean. The vote was taken by pebbles, white for yes and black for no.",
      "points": 30
     },
     {
-     "text": "The mason reported that 11,213 crates were packed. The Verger counted 11,214. The mason will count again.",
-     "points": 30
-    },
-    {
-     "text": "Agreed: 11,214 crates.",
+     "text": "The Dean thanked the members, and asked for their prayers.",
      "points": 30
     }
    ],
    [
     {
-     "title": "Minutes, 1911, continued",
-     "points": 48
+     "title": "Minutes of the Chapter",
+     "points": 46
+    },
+    {
+     "small": "October 1931, continued"
     },
     {
      "line": true
     },
     {
-     "text": "The steamer can carry forty members of the chapter, with one trunk each.",
+     "text": "The architect, John Hallam, showed the chapter the plans for the song school.",
      "points": 30
     },
     {
-     "text": "The chapter’s hens cannot travel. They will be given to the harbor master.",
+     "text": "Agreed that one chapter of the Bible will be read aloud at the start of each meeting. The room is named for this custom.",
      "points": 30
     },
     {
-     "text": "The Cellarer asked for the wine to go in the last crate, so that it can be unpacked first. Agreed.",
-     "points": 30
-    }
-   ],
-   [
-    {
-     "title": "Minutes, 1913",
-     "points": 48
-    },
-    {
-     "line": true
-    },
-    {
-     "text": "First meeting in the tower. The Dean welcomed the canons and thanked the elevator company.",
+     "text": "Agreed that the cloister will be planted as a Mary garden. The Dean’s wife has offered the roses.",
      "points": 30
     },
     {
-     "text": "The mason reported that the walls are finished. Seven stones were not needed and are stored in the crypt.",
-     "points": 30
-    },
-    {
-     "text": "Services will begin on December 13.",
-     "points": 30
-    },
-    {
-     "text": "The meeting closed at nine.",
+     "text": "The meeting closed with the grace.",
      "points": 30
     }
    ]
   ]
  },
+ "ballot": {
+  "name": "how the chapter votes",
+  "style": "plain",
+  "size": [
+   0.17,
+   0.12
+  ],
+  "pages": [
+   [
+    {
+     "title": "Voting",
+     "points": 54,
+     "center": true
+    },
+    {
+     "text": "A white pebble means yes. A black pebble means no.",
+     "points": 40
+    },
+    {
+     "text": "Take one pebble from a bowl and drop it through the hole in the box. Nobody sees how you vote.",
+     "points": 40
+    }
+   ]
+  ]
+ },
+ "reading": {
+  "name": "the reading for today",
+  "style": "letter",
+  "size": [
+   0.206,
+   0.3
+  ],
+  "pages": [
+   [
+    {
+     "title": "Saint Luke",
+     "points": 52,
+     "center": true
+    },
+    {
+     "small": "Chapter 2, verses 8 to 14",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "And there were in the same country shepherds abiding in the field, keeping watch over their flock by night.",
+     "points": 33
+    },
+    {
+     "text": "And, lo, the angel of the Lord came upon them, and the glory of the Lord shone round about them: and they were sore afraid.",
+     "points": 33
+    },
+    {
+     "text": "And the angel said unto them, Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people.",
+     "points": 33
+    }
+   ],
+   [
+    {
+     "small": "Chapter 2, continued",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "For unto you is born this day in the city of David a Saviour, which is Christ the Lord.",
+     "points": 33
+    },
+    {
+     "text": "And this shall be a sign unto you; Ye shall find the babe wrapped in swaddling clothes, lying in a manger.",
+     "points": 33
+    },
+    {
+     "text": "And suddenly there was with the angel a multitude of the heavenly host praising God, and saying,",
+     "points": 33
+    },
+    {
+     "text": "Glory to God in the highest, and on earth peace, good will toward men.",
+     "points": 33
+    }
+   ]
+  ]
+ },
+ "collect": {
+  "name": "the prayer for Christmas",
+  "style": "letter",
+  "size": [
+   0.206,
+   0.3
+  ],
+  "pages": [
+   [
+    {
+     "title": "The Collect for Christmas",
+     "points": 44,
+     "center": true
+    },
+    {
+     "small": "From the Book of Common Prayer, 1662",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Almighty God, who hast given us thy only-begotten Son to take our nature upon him, and as at this time to be born of a pure Virgin: Grant that we being regenerate, and made thy children by adoption and grace, may daily be renewed by thy Holy Spirit; through the same our Lord Jesus Christ, who liveth and reigneth with thee and the same Spirit, ever one God, world without end. Amen.",
+     "points": 33
+    }
+   ]
+  ]
+ },
  "bees": {
-  "name": "the rule about the bees",
+  "name": "the card about the bees",
   "style": "plaque",
   "size": [
    0.17,
@@ -142,12 +245,12 @@
   "pages": [
    [
     {
-     "title": "Tell the Bees",
-     "points": 62,
+     "title": "The Bees",
+     "points": 60,
      "center": true
     },
     {
-     "text": "It is an old custom to tell the bees the news of the house. Please speak quietly and stand to one side of the hives.",
+     "text": "The wax from these hives is made into candles for the high altar. Please stand to one side of the hives.",
      "points": 42,
      "center": true
     }
@@ -155,7 +258,7 @@
   ]
  },
  "garden": {
-  "name": "Tolliver’s garden list",
+  "name": "the garden list",
   "style": "letter",
   "size": [
    0.16,
@@ -164,8 +267,12 @@
   "pages": [
    [
     {
-     "hand": "The garden",
-     "points": 66
+     "hand": "The Mary garden",
+     "points": 60
+    },
+    {
+     "hand": "Every plant here has an old name or story from Our Lady.",
+     "points": 46
     },
     {
      "hand": "Please water all six beds. A full can is enough for three.",
@@ -176,38 +283,14 @@
      "points": 46
     },
     {
-     "hand": "There is bread for the birds in the sacristy.",
+     "hand": "The seed in the tin is for the birds. Tolliver",
      "points": 46
-    },
-    {
-     "hand": "Thank you. T.",
-     "points": 46
-    }
-   ]
-  ]
- },
- "sky": {
-  "name": "notice about the sky",
-  "style": "plain",
-  "size": [
-   0.2,
-   0.14
-  ],
-  "pages": [
-   [
-    {
-     "title": "The Ceiling",
-     "points": 58
-    },
-    {
-     "text": "The sky is painted, and is repainted every spring. Please do not lean ladders on the west end.",
-     "points": 40
     }
    ]
   ]
  },
  "cold": {
-  "name": "a letter about the cold",
+  "name": "a letter about the desk",
   "style": "letter",
   "size": [
    0.18,
@@ -232,8 +315,8 @@
      "points": 42
     },
     {
-     "hand": "Anselm Fay",
-     "points": 52
+     "hand": "Brother Anselm Fay",
+     "points": 50
     }
    ],
    [
@@ -246,7 +329,7 @@
      "color": "7a2a22"
     },
     {
-     "hand": "Br. Anselm may use the library from November 1. The Cellarer will price a curtain.",
+     "hand": "Brother Anselm may use the library from the first of November. The Treasurer will ask the price of a curtain.",
      "points": 44,
      "color": "7a2a22"
     }
@@ -274,7 +357,11 @@
      "points": 36
     },
     {
-     "text": "Check that you have your book and glasses.",
+     "text": "Mark the readings in the Bible.",
+     "points": 36
+    },
+    {
+     "text": "Fill the cruets.",
      "points": 36
     },
     {
@@ -282,12 +369,108 @@
      "points": 36
     },
     {
-     "text": "Turn off the vestry tap.",
+     "text": "Stand together at the door. The Dean says a prayer.",
      "points": 36
+    }
+   ]
+  ]
+ },
+ "vesting": {
+  "name": "the vesting prayers",
+  "style": "plain",
+  "size": [
+   0.2,
+   0.3
+  ],
+  "pages": [
+   [
+    {
+     "title": "Prayers for Vesting",
+     "points": 46,
+     "center": true
     },
     {
-     "text": "Line up at the door in order of seat.",
-     "points": 36
+     "line": true
+    },
+    {
+     "small": "Washing the hands"
+    },
+    {
+     "text": "Da, Domine, virtutem manibus meis ad abstergendam omnem maculam, ut sine pollutione mentis et corporis valeam tibi servire.",
+     "points": 27
+    },
+    {
+     "small": "The amice"
+    },
+    {
+     "text": "Impone, Domine, capiti meo galeam salutis, ad expugnandos diabolicos incursus.",
+     "points": 27
+    },
+    {
+     "small": "The alb"
+    },
+    {
+     "text": "Dealba me, Domine, et munda cor meum; ut, in sanguine Agni dealbatus, gaudiis perfruar sempiternis.",
+     "points": 27
+    },
+    {
+     "small": "The stole"
+    },
+    {
+     "text": "Redde mihi, Domine, stolam immortalitatis, quam perdidi in praevaricatione primi parentis: et, quamvis indignus accedo ad tuum sacrum mysterium, merear tamen gaudium sempiternum.",
+     "points": 27
+    },
+    {
+     "small": "The chasuble"
+    },
+    {
+     "text": "Domine, qui dixisti: Iugum meum suave est et onus meum leve: fac, ut istud portare sic valeam, quod consequar tuam gratiam. Amen.",
+     "points": 27
+    }
+   ],
+   [
+    {
+     "title": "In English",
+     "points": 46,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "Washing the hands"
+    },
+    {
+     "text": "Give strength to my hands, Lord, to wipe away every stain, so that I may serve you with a clean mind and body.",
+     "points": 27
+    },
+    {
+     "small": "The amice"
+    },
+    {
+     "text": "Lord, set on my head the helmet of salvation.",
+     "points": 27
+    },
+    {
+     "small": "The alb"
+    },
+    {
+     "text": "Make me white, Lord, and cleanse my heart.",
+     "points": 27
+    },
+    {
+     "small": "The stole"
+    },
+    {
+     "text": "Lord, give back to me the stole of immortality.",
+     "points": 27
+    },
+    {
+     "small": "The chasuble"
+    },
+    {
+     "text": "Lord, you said, “My yoke is easy, and my burden is light.” Help me to carry it.",
+     "points": 27
     }
    ]
   ]
@@ -302,22 +485,22 @@
   "pages": [
    [
     {
-     "hand": "Light the coals first. Then add one spoon of incense.",
-     "points": 54
+     "hand": "The thurible is used at the high altar on Sundays and feast days.",
+     "points": 50
     },
     {
-     "hand": "Two spoons make too much smoke for the choir.",
-     "points": 54
+     "hand": "Light the charcoal first. Then add one spoon of incense.",
+     "points": 50
     },
     {
-     "hand": "Swing it slowly and let the chain do the work. T.",
-     "points": 54
+     "hand": "Swing it slowly, and let the chain do the work.",
+     "points": 50
     }
    ]
   ]
  },
  "silver": {
-  "name": "the silver list",
+  "name": "the list of altar vessels",
   "style": "letter",
   "size": [
    0.16,
@@ -326,26 +509,26 @@
   "pages": [
    [
     {
-     "title": "The Silver",
+     "title": "Altar Vessels",
      "points": 54
     },
     {
      "line": true
     },
     {
-     "text": "One great cup, given by the harbor pilots.",
+     "text": "Three chalices, for the wine.",
      "points": 36
     },
     {
-     "text": "Twelve small cups, one for each boat.",
+     "text": "Two patens, for the bread.",
      "points": 36
     },
     {
-     "text": "On December 13 eleven are used. The twelfth is filled and left on the altar overnight.",
+     "text": "One ciborium with a lid, for the bread that is kept.",
      "points": 36
     },
     {
-     "text": "Polish all twelve on December 14.",
+     "text": "They are used at the altar and nowhere else. Clean them with a soft cloth.",
      "points": 36
     }
    ]

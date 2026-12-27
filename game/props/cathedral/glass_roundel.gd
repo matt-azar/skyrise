@@ -1,6 +1,6 @@
 class_name CathedralGlassRoundel
 extends Prop
-## A roundel somebody leaded up in the wrong order. Its three rings turn by three brass
+## A round window of the apostles, leaded up in the wrong order. Its three rings turn by three brass
 ## knobs below, and it lights up when the picture is whole.
 
 const STEPS := 8

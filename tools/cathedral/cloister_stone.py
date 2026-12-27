@@ -13,10 +13,32 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "floors")]
 import cathedral_cloister as plan
 from mesh import *
+from mesh import Mesh as Plain
+from shapely import affinity
 
 ASHLAR, CARVED = "cathedral_ashlar", "cathedral_carved"
 OAK, LEAD, BOARDS, PLASTER = "cathedral_oak", "cathedral_lead", "cathedral_boards", "cathedral_plaster"
 ROLL = [(-0.05, -0.03), (-0.05, 0.03), (-0.025, 0.055), (0, 0.065), (0.025, 0.055), (0.05, 0.03), (0.05, -0.03)]
+class Mesh(Plain):
+    """Mesh.sweep winds its sides inward, so that only the far side of a molding is drawn. This turns them out,
+    and does nothing once mesh.py does so itself."""
+
+    def sweep(self, path, profile, material, *rest, **more):
+        bar = Plain().sweep([(0, 0, 0), (1, 0, 0)], [(-1, -1), (1, -1), (1, 1), (-1, 1)], "bar").parts["bar"]
+        inward = (bar[0][0].mean(0) @ bar[0][1][0]) < 0
+        before = {q: len(ps) for q, ps in self.parts.items()}
+        Plain.sweep(self, path, profile, material, *rest, **{**more, "caps": False})
+        if inward:
+            parts = self.parts[material]
+            for i in range(before.get(material, 0), len(parts)):
+                p, n, uv, t = parts[i]
+                parts[i] = (p, -n, uv, t[:, ::-1])
+        if more.get("caps"):
+            whole = Plain().sweep(path, profile, material, *rest, **more).parts[material]
+            self.parts[material] += whole[len(self.parts[material]) - before.get(material, 0):]
+        return self
+
+
 RIB = [(-0.07, -0.05), (-0.07, 0.02), (-0.04, 0.05), (-0.03, 0.09), (0, 0.11), (0.03, 0.09), (0.04, 0.05), (0.07, 0.02), (0.07, -0.05)]
 
 
@@ -56,7 +78,7 @@ def arcade(m, a, c, bays, ways):
             own.sweep(path if side > 0 else path[::-1], [(-0.045, 0), (-0.045, 0.02), (0, 0.045), (0.045, 0.02), (0.045, 0)], CARVED, up=(0, 0, side))
     own.slab(head, 0.26, ASHLAR, edge=CARVED)
     own.slab(web, 0.07, CARVED)
-    # Two eyes of a quatrefoil would be too much here, so there is one band of waves under the eaves.
+    # Two eyes of a quatrefoil would be too much here, so there is one plain band under the eaves.
     own.sweep([(0, top, 0), (long, top, 0)], [(-0.19, 0), (-0.19, 0.05), (-0.15, 0.09), (0.15, 0.09), (0.19, 0.05), (0.19, 0)], CARVED)
     for i in range(bays):
         if i in ways:
@@ -170,7 +192,8 @@ def stalls(count, plain=False):
     for x in middles:
         face = face.difference(opening(half, spring, rise, low - 0.1, x))
         web = web.difference(Polygon([(q[0] + x, q[1]) for q in trefoil(half, spring, rise).exterior.coords]))
-        path = [(x + half + 0.03, low + 0.1, deep)] + [(x + a, spring + b, deep) for a, b in arch(half + 0.03, rise + 0.04, steps=6)] + [(x - half - 0.03, low + 0.1, deep)]
+        z = deep - 0.004 # Let into the face, not laid on it
+        path = [(x + half + 0.03, low + 0.1, z)] + [(x + a, spring + b, z) for a, b in arch(half + 0.03, rise + 0.04, steps=6)] + [(x - half - 0.03, low + 0.1, z)]
         m.sweep(path[1:-1], [(-0.03, 0), (-0.03, 0.015), (0, 0.035), (0.03, 0.015), (0.03, 0)], CARVED, up=(0, 0, 1))
     m.slab(face, deep, ASHLAR, z=deep / 2, edge=CARVED, faces="front")
     m.slab(web, 0.04, CARVED, z=0.05)
@@ -181,7 +204,7 @@ def stalls(count, plain=False):
         x = (i - count / 2) * p
         column(m, x, deep + 0.045, low + 0.03, spring + 0.02, 0.032, 8)
         # An arm between the places, low enough to lean on, and a small leaf where the arches meet.
-        arm = Polygon([(0, 0.46), (0.36, 0.46), (0.38, 0.5), (0.36, 0.56), (0.31, 0.58), (0.29, 0.66), (0.23, 0.69), (0.1, 0.7), (0.06, 0.8), (0.06, 1.12), (0, 1.12)])
+        arm = Polygon([(0, 0.46), (0.36, 0.46), (0.38, 0.5), (0.36, 0.56), (0.31, 0.58), (0.29, 0.66), (0.23, 0.69), (0.1, 0.7), (0.067, 0.8), (0.067, 1.12), (0, 1.12)])
         m.slab(arm, 0.07, CARVED, at=(x, 0, 0), basis=np.array([[0, 0, 1], [0, 1, 0], [1, 0, 0]], float))
         for turn_ in (-0.7, 0, 0.7):
             m.ball((0.028, 0.055, 0.022), (x + math.sin(turn_) * 0.05, 3.0 + math.cos(turn_) * 0.05, deep + 0.01), CARVED, 8)
@@ -238,10 +261,10 @@ def vault():
         big = i % 2 == 0
         m.sweep(path, [(q[0] * (1 if big else 0.7), q[1] * (1 if big else 0.75)) for q in RIB], CARVED, up=np.array(ups))
     for radius, size in ((plan.FAN, 1.0), (2.35, 0.7)): # Rings that tie the ribs
-        y = next(y for (r, y) in reversed(curve) if r <= radius + 1e-6) if radius == plan.FAN else foot + (top - foot) * math.sin(math.acos((R - radius) / (R - r0)))
+        y = float(np.interp(radius, [q[0] for q in curve], [q[1] for q in curve])) - (0 if radius == plan.FAN else 0.035) # Clear of the flat web
         ring = [(radius * math.sin(q), y - 0.02, radius * math.cos(q)) for q in np.linspace(0, 2 * math.pi, 49)[:-1]]
         m.sweep(ring, [(q[0] * size, q[1] * size) for q in RIB], CARVED, up=(0, -1, 0), closed=True)
-    for i in range(ribs): # Bosses where they cross: a lamp, a bell, a boat would be lost up there, so leaves.
+    for i in range(ribs): # Leaves where they cross
         a = 2 * math.pi * i / ribs
         if i % 2 == 0:
             for q in range(5):
@@ -313,15 +336,15 @@ def well():
     m.lathe([[0.62, 0.16], [0.6, 0.22], [0.58, 0.66], [0.6, 0.7], [0.66, 0.73], [0.67, 0.8], [0.64, 0.83], [0.46, 0.83]], (0, 0, 0), ASHLAR, 8, turned=22.5)
     m.lathe([[0.74, 0.16], [0.6, 0.165]], (0, 0, 0), CARVED, 8, turned=22.5)
     m.lathe([[0.44, 0.83], [0.44, 0.1], [0.44, 0.02]], (0, 0, 0), "cathedral_crypt", 24)
-    for i in range(8): # A sunk panel on each side, with a wave in it
+    for i in range(8): # A sunk panel on each side, with a cross in it
         a = math.radians(45 * i)
         side, out = np.array([math.cos(a), 0, -math.sin(a)]), np.array([math.sin(a), 0, math.cos(a)])
         basis = np.column_stack([side, [0, 1, 0], out])
         frame = rect(-0.2, 0.24, 0.2, 0.64).difference(opening(0.15, 0.46, 0.13, 0.28))
         m.slab(frame, 0.03, CARVED, at=out * 0.553, basis=basis)
-        for y in (0.33, 0.41):
-            wave = [side * (x * 0.13) + out * 0.552 + np.array([0, y + 0.018 * math.sin(x * math.pi * 2), 0]) for x in np.linspace(-1, 1, 13)]
-            m.tube(wave, 0.009, CARVED, 5, caps=False)
+        arms = [Polygon([(-0.013, 0.02), (0.013, 0.02), (0.036, 0.1), (-0.036, 0.1)])]
+        cross = unary_union([rect(-0.022, 0.42, 0.022, 0.46)] + [affinity.translate(affinity.rotate(q, k * 90, origin=(0, 0)), 0, 0.44) for q in arms for k in range(4)])
+        m.slab(cross, 0.03, CARVED, at=out * 0.549, basis=basis)
     for s_ in (-1, 1): # Posts and a beam for the windlass
         m.box((0.13, 1.75, 0.13), (s_ * 0.66, 0.87, 0), OAK)
         m.sweep([(s_ * 0.66, 1.2, 0), (s_ * 0.4, 1.72, 0)], [(-0.035, -0.04), (-0.035, 0.04), (0.035, 0.04), (0.035, -0.04)], OAK, up=(0, 0, 1))
@@ -338,31 +361,7 @@ def well():
     return m
 
 
-def cope():
-    """A long cloak on its stand, open in front, with a gold band down each edge and a hood behind. It faces +z."""
-    m = Mesh()
-    def at(u, t, off=0.0): # u runs from one front edge round the back to the other, t from the neck to the hem.
-        a = u * math.radians(166)
-        r = np.interp(t, [0, 0.05, 0.13, 0.3, 1], [0.07, 0.14, 0.25, 0.29, 0.44])
-        y = np.interp(t, [0, 0.05, 0.13, 0.3, 1], [1.47, 1.45, 1.36, 1.15, 0.09])
-        fold = 0.034 * min(1, max(0, t - 0.1) * 1.6) * math.sin(a * 11 + 1.5 * math.sin(a * 3)) * (1 - max(0, abs(u) - 0.86) * 6)
-        r += fold + off
-        return (-math.sin(a) * r * 1.05, y + 0.02 * math.cos(a) * t * 0, -math.cos(a) * r * 0.8)
-    ts = [0, 0.025, 0.05, 0.09, 0.13, 0.2, 0.3, 0.45, 0.6, 0.8, 1]
-    m.grid([[at(u, t) for u in np.linspace(-1, 1, 73)] for t in ts], "cathedral_cobalt_loose", flip=False)
-    m.grid([[at(u, t, -0.006) for u in np.linspace(-1, 1, 73)] for t in ts], "cathedral_cobalt_loose", flip=True)
-    for a, b_ in ((-1, -0.93), (0.93, 1)):
-        m.grid([[at(u, t, 0.005) for u in np.linspace(a, b_, 4)] for t in ts], "cathedral_cloister_gold")
-    hem = [[at(u, t, 0.004) for u in np.linspace(-0.93, 0.93, 60)] for t in (0.955, 0.985)]
-    m.grid(hem, "cathedral_cloister_gold")
-    hood = [[at(u * (1 - max(0, t - 0.2) * 1.4) * 0.42, t, 0.02) for u in np.linspace(-1, 1, 15)] for t in np.linspace(0.05, 0.42, 9)]
-    m.grid(hood, "cathedral_cloister_gold")
-    m.ball((0.05, 0.035, 0.012), (0, 1.3, 0.235), "cathedral_cloister_gold", 14) # The clasp
-    return m
-
-
 if __name__ == "__main__":
-    write("cloister_cope", {"cope": cope()}, bake=3)
     write("cloister_walks", {"walks": walks()})
     write("cloister_roof", {"roof": roof()}, lods=False)
     for count, plain in sorted({q[:2] for q in plan.STALLS}):

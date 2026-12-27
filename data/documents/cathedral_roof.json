@@ -9,7 +9,7 @@
   "pages": [
    [
     {
-     "hand": "Dear Tolliver,",
+     "hand": "To the Dean,",
      "points": 40,
      "color": "3a2c20"
     },
@@ -17,7 +17,7 @@
      "gap": 8
     },
     {
-     "hand": "One niche on the south walk is still empty. Its drawing was spoiled by water in 1911, and there is no record of what it was to hold.",
+     "hand": "The south parapet is sound again. We replaced four stones of the coping and pointed the rest with lime. The rain now runs to the lion's head, as it should.",
      "points": 40,
      "color": "3a2c20"
     },
@@ -25,7 +25,7 @@
      "gap": 8
     },
     {
-     "hand": "I have built the frame and carved the left side of the canopy. I am going home at the end of the month and will not finish the right side.",
+     "hand": "The niche in the middle of the roof walk was left empty when the church was built. I ask that one stone be carved for it, about 16 inches square.",
      "points": 40,
      "color": "3a2c20"
     },
@@ -33,7 +33,7 @@
      "gap": 8
     },
     {
-     "hand": "It needs a stone about 16 inches square.\nO. Lund",
+     "hand": "Osric Lund, master mason",
      "points": 40,
      "color": "3a2c20"
     }
@@ -41,7 +41,7 @@
   ]
  },
  "osric_2": {
-  "name": "a second letter",
+  "name": "a list of repairs",
   "style": "letter",
   "size": [
    0.21,
@@ -50,7 +50,7 @@
   "pages": [
    [
     {
-     "hand": "Tolliver,",
+     "hand": "Work for this year",
      "points": 40,
      "color": "3a2c20"
     },
@@ -58,7 +58,7 @@
      "gap": 8
     },
     {
-     "hand": "Any of the five drawings will do for the niche. They are pinned up at the banker, and the blocks beside it are sound.",
+     "hand": "1. Clean the statues on the roof walk. Use water and a soft brush only.\n2. Bring up the angel from the west gable. Its left wing is cracked.\n3. Replace the lead over the third bay.\n4. Copy the worn capital in the cloister. The plaster cast is on the bench.\n5. Carve the stone for the niche.",
      "points": 40,
      "color": "3a2c20"
     },
@@ -66,7 +66,7 @@
      "gap": 8
     },
     {
-     "hand": "I have left the point, the flat chisel and the rasp there. The flat chisel will need sharpening.\nO. Lund",
+     "hand": "O. Lund",
      "points": 40,
      "color": "3a2c20"
     }
@@ -74,7 +74,7 @@
   ]
  },
  "osric_3": {
-  "name": "a letter not sent",
+  "name": "a mason's note",
   "style": "letter",
   "size": [
    0.21,
@@ -91,7 +91,7 @@
      "gap": 8
     },
     {
-     "hand": "Use the point first, to take off the waste. Then use the flat chisel, working along the shape. Use the rasp last, to smooth it.",
+     "hand": "Choose a drawing. Use the point first, to take off the waste. Then use the flat chisel, working along the shape. Use the rasp last, to smooth it.",
      "points": 40,
      "color": "3a2c20"
     },
@@ -99,7 +99,7 @@
      "gap": 8
     },
     {
-     "hand": "When it is finished, carry it out to the roof walk and set it in the empty niche.\nOsric Lund, mason",
+     "hand": "When it is finished, carry it to the roof walk and set it in the empty niche.\nOsric Lund",
      "points": 40,
      "color": "3a2c20"
     }
@@ -118,15 +118,15 @@
   "pages": [
    [
     {
-     "hand": "TO DRAW AN ARCH",
-     "points": 52,
+     "hand": "THE TRACING FLOOR",
+     "points": 50,
      "color": "3a2c20"
     },
     {
      "gap": 8
     },
     {
-     "hand": "1. Set the pin in the center.\n2. Set the point where the curve starts.\n3. Walk it round to where the curve ends.",
+     "hand": "Arches are drawn here at full size before the stone is cut.",
      "points": 42,
      "color": "3a2c20"
     },
@@ -134,7 +134,15 @@
      "gap": 8
     },
     {
-     "hand": "Five arches are begun on the floor.   O.L.",
+     "hand": "1. Set the pin at the center of the curve.\n2. Set the point where the curve starts.\n3. Walk the point round to where the curve ends.",
+     "points": 40,
+     "color": "3a2c20"
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Small marks show where the pins go.   O.L.",
      "points": 38,
      "color": "3a2c20"
     }
@@ -146,7 +154,7 @@
   "style": "typed",
   "size": [
    0.21,
-   0.27
+   0.29
   ],
   "pages": [
    [
@@ -155,19 +163,19 @@
      "points": 44
     },
     {
-     "small": "Waiting to be hung, in this order"
+     "small": "Copies of those in the nave vault, kept for repairs"
     },
     {
      "line": true
     },
     {
-     "text": "1. Leaf\n2. Waves\n3. Boat\n4. Gull\n5. Spare, not carved"
+     "text": "1. The cross\n2. The Lamb of God, John 1:29\n3. The dove, Matthew 3:16\n4. The lily, for Mary\n5. Not carved yet"
     },
     {
      "gap": 8
     },
     {
-     "hand": "The bell is still down in the vault's pocket. Raise it with the wheel. T.",
+     "hand": "The fifth will have the keys of Saint Peter, Matthew 16:19. The pattern for it is on the crane.",
      "points": 42,
      "color": "25356b"
     }
@@ -178,20 +186,24 @@
   "name": "a note on the floor",
   "style": "note",
   "size": [
-   0.18,
-   0.16
+   0.19,
+   0.17
   ],
   "paper": "e4dcc4",
+  "ink": "3a2c20",
   "pages": [
    [
     {
-     "hand": "The nave lamp is lowered through here for cleaning.",
+     "hand": "The opening in the vault",
      "points": 46,
      "color": "3a2c20"
     },
     {
-     "hand": "The petals are for visitors, one handful each.   Tolliver",
-     "points": 42,
+     "gap": 8
+    },
+    {
+     "hand": "The nave lamp is lowered through here for cleaning. At Pentecost, rose petals are let fall for the tongues of fire in Acts 2:3.",
+     "points": 40,
      "color": "3a2c20"
     }
    ]
@@ -205,31 +217,35 @@
    0.2
   ],
   "paper": "e4dcc4",
+  "ink": "3a2c20",
   "pages": [
    [
     {
-     "hand": "THE GREAT WHEEL",
-     "points": 54,
-     "color": "3a2c20"
-    },
-    {
-     "hand": "Walk forward to raise the load. The pawl holds it when you stop.",
-     "points": 44,
+     "hand": "THE TREADWHEEL CRANE",
+     "points": 48,
      "color": "3a2c20"
     },
     {
      "gap": 8
     },
     {
-     "hand": "The wheel weighs two tons. Do not run.   T.",
-     "points": 44,
+     "hand": "It lifted the stone and timber for the vault, and it still raises heavy loads.",
+     "points": 42,
+     "color": "3a2c20"
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Walk forward to raise the load. The pawl holds it when you stop.",
+     "points": 42,
      "color": "3a2c20"
     }
    ]
   ]
  },
  "chess": {
-  "name": "a postcard",
+  "name": "a card by the board",
   "style": "letter",
   "size": [
    0.2,
@@ -238,16 +254,16 @@
   "pages": [
    [
     {
-     "hand": "Tolliver, it is your move. You are White, and you can mate in one.",
-     "points": 46,
+     "hand": "White to move. Checkmate in one.",
+     "points": 50,
      "color": "3a2c20"
     },
     {
      "gap": 8
     },
     {
-     "hand": "Please send your answer by post.   O. Lund",
-     "points": 46,
+     "hand": "Please leave the pieces on the board.",
+     "points": 44,
      "color": "3a2c20"
     }
    ]
@@ -261,10 +277,11 @@
    0.2
   ],
   "paper": "e4dcc4",
+  "ink": "3a2c20",
   "pages": [
    [
     {
-     "hand": "Visitors may use the hammock and the stove.",
+     "hand": "Masons and visitors may rest here.",
      "points": 46,
      "color": "3a2c20"
     },
@@ -272,7 +289,7 @@
      "gap": 8
     },
     {
-     "hand": "Please put the stove out when you leave.   Tolliver",
+     "hand": "Please put out the stove before you leave.",
      "points": 42,
      "color": "3a2c20"
     }
@@ -283,24 +300,77 @@
   "name": "a tag on the scaffold",
   "style": "note",
   "size": [
-   0.16,
-   0.16
+   0.17,
+   0.17
   ],
   "paper": "e4dcc4",
+  "ink": "3a2c20",
   "pages": [
    [
     {
-     "hand": "An owl is nesting in the box.",
-     "points": 50,
+     "hand": "RAFTER REPAIR",
+     "points": 48,
      "color": "3a2c20"
     },
     {
      "gap": 8
     },
     {
-     "hand": "Please knock before you open it.   T.",
-     "points": 44,
+     "hand": "Rain got in at the third rafter. The new oak on the platform will replace it.",
+     "points": 42,
      "color": "3a2c20"
+    }
+   ]
+  ]
+ },
+ "nicholas": {
+  "name": "a card on the bench",
+  "style": "note",
+  "size": [
+   0.2,
+   0.2
+  ],
+  "paper": "e4dcc4",
+  "ink": "3a2c20",
+  "pages": [
+   [
+    {
+     "hand": "SAINT NICHOLAS",
+     "points": 48,
+     "color": "3a2c20"
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "The red of his cope is lifting. Fix it with glue before any new paint. He is wanted in the nave by December 6.",
+     "points": 42,
+     "color": "3a2c20"
+    }
+   ]
+  ]
+ },
+ "palm": {
+  "name": "a card",
+  "style": "plaque",
+  "size": [
+   0.3,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "PALM SUNDAY",
+     "center": true,
+     "points": 48
+    },
+    {
+     "text": "“Behold, thy King cometh unto thee, meek, and sitting upon an ass, and a colt the foal of an ass.”",
+     "center": true
+    },
+    {
+     "small": "Matthew 21:5. The figure leads the procession and is kept here for the rest of the year.",
+     "center": true
     }
    ]
   ]
@@ -310,21 +380,28 @@
   "style": "plaque",
   "size": [
    0.3,
-   0.2
+   0.24
   ],
   "pages": [
    [
     {
      "title": "THE ROOF WALK",
      "center": true,
-     "points": 54
+     "points": 52
     },
     {
-     "text": "Do not climb on the parapet.",
+     "text": "“Walk about Zion, and go round about her: tell the towers thereof.”",
      "center": true
     },
     {
-     "small": "The hopper by the third buttress needs clearing.  T.",
+     "small": "Psalm 48:12",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "Please do not climb on the parapet.",
      "center": true
     }
    ]

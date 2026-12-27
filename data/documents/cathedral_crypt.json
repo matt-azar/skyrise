@@ -1,266 +1,248 @@
 {
- "boatman": {
-  "name": "the stone",
-  "style": "plaque",
-  "size": [
-   0.54,
-   0.38
-  ],
-  "paper": "a89c86",
-  "ink": "3a332a",
-  "accent": "3a332a",
-  "glow": 0.06,
-  "pages": [
-   [
-    {
-     "gap": 4
-    },
-    {
-     "text": "THE BOATMAN. HE FOUND THIS ROCK EMPTY AND LANDED HERE.",
-     "center": true,
-     "points": 46
-    },
-    {
-     "text": "BURIED NEAR THE DOOR AT HIS OWN WISH.",
-     "center": true,
-     "points": 46
-    }
-   ]
-  ]
- },
- "mason": {
-  "name": "the stone",
-  "style": "plaque",
-  "size": [
-   0.54,
-   0.38
-  ],
-  "paper": "a89c86",
-  "ink": "3a332a",
-  "accent": "3a332a",
-  "glow": 0.06,
-  "pages": [
-   [
-    {
-     "gap": 4
-    },
-    {
-     "text": "THE MASON. THE BOATMAN ROWED HIM OVER WITH HIS TOOLS.",
-     "center": true,
-     "points": 46
-    },
-    {
-     "text": "HE LAID THE FIRST STONE OF THIS CHURCH.",
-     "center": true,
-     "points": 46
-    }
-   ]
-  ]
- },
- "abbess": {
-  "name": "the stone",
-  "style": "plaque",
-  "size": [
-   0.54,
-   0.38
-  ],
-  "paper": "a89c86",
-  "ink": "3a332a",
-  "accent": "3a332a",
-  "glow": 0.06,
-  "pages": [
-   [
-    {
-     "gap": 4
-    },
-    {
-     "text": "THE ABBESS. BAPTIZED IN THE FONT THE MASON MADE.",
-     "center": true,
-     "points": 46
-    },
-    {
-     "text": "SHE BURIED HIM HERE AND PAID FOR THE ROOF.",
-     "center": true,
-     "points": 46
-    }
-   ]
-  ]
- },
- "carpenter": {
-  "name": "the stone",
-  "style": "plaque",
-  "size": [
-   0.54,
-   0.38
-  ],
-  "paper": "a89c86",
-  "ink": "3a332a",
-  "accent": "3a332a",
-  "glow": 0.06,
-  "pages": [
-   [
-    {
-     "gap": 4
-    },
-    {
-     "text": "THE CARPENTER. THE ABBESS HIRED HIM.",
-     "center": true,
-     "points": 46
-    },
-    {
-     "text": "HE BUILT THE OAK ROOF.",
-     "center": true,
-     "points": 46
-    }
-   ]
-  ]
- },
- "founder": {
-  "name": "the stone",
-  "style": "plaque",
-  "size": [
-   0.54,
-   0.38
-  ],
-  "paper": "a89c86",
-  "ink": "3a332a",
-  "accent": "3a332a",
-  "glow": 0.06,
-  "pages": [
-   [
-    {
-     "gap": 4
-    },
-    {
-     "text": "THE BELLFOUNDER. BAPTIZED UNDER THE NEW OAK ROOF.",
-     "center": true,
-     "points": 46
-    },
-    {
-     "text": "HE CAST THE EIGHT BELLS.",
-     "center": true,
-     "points": 46
-    }
-   ]
-  ]
- },
- "keeper": {
-  "name": "the stone",
-  "style": "plaque",
-  "size": [
-   0.54,
-   0.38
-  ],
-  "paper": "a89c86",
-  "ink": "3a332a",
-  "accent": "3a332a",
-  "glow": 0.06,
-  "pages": [
-   [
-    {
-     "gap": 4
-    },
-    {
-     "text": "THE LAMPKEEPER. CAME TO SUND WHEN THE BELLS WERE ALREADY HUNG.",
-     "center": true,
-     "points": 46
-    },
-    {
-     "text": "TENDED SAINT MAREN'S LAMP FOR FORTY YEARS.",
-     "center": true,
-     "points": 46
-    }
-   ]
-  ]
- },
- "vergers": {
-  "name": "the floor stone",
-  "style": "plaque",
-  "size": [
-   0.9,
-   1.5
-  ],
-  "paper": "6f6a60",
-  "ink": "2b2824",
-  "accent": "3a332a",
-  "glow": 0.06,
-  "pages": [
-   [
-    {
-     "gap": 170
-    },
-    {
-     "text": "HERE LIE",
-     "center": true,
-     "points": 60
-    },
-    {
-     "text": "ELEVEN VERGERS",
-     "center": true,
-     "points": 74
-    },
-    {
-     "text": "OF THIS CHURCH",
-     "center": true,
-     "points": 60
-    }
-   ]
-  ]
- },
- "ropes": {
-  "name": "the floor stone",
-  "style": "plaque",
-  "size": [
-   0.9,
-   1.5
-  ],
-  "paper": "6f6a60",
-  "ink": "2b2824",
-  "accent": "3a332a",
-  "glow": 0.06,
-  "pages": [
-   [
-    {
-     "gap": 170
-    },
-    {
-     "text": "A RINGER",
-     "points": 74,
-     "center": true
-    },
-    {
-     "text": "OF THIS CHURCH",
-     "points": 60,
-     "center": true
-    },
-    {
-     "text": "FOR SIXTY YEARS",
-     "points": 60,
-     "center": true
-    }
-   ]
-  ]
- },
  "calling": {
-  "name": "Tolliver's note",
-  "style": "letter",
+  "name": "the brass plate",
+  "style": "plaque",
   "size": [
-   0.17,
-   0.21
+   0.46,
+   0.17
   ],
+  "paper": "8f6f34",
+  "ink": "1c150a",
+  "accent": "1c150a",
+  "glow": 0.04,
   "pages": [
    [
     {
-     "hand": "Please lay one sprig of rosemary on each tomb, in the order the founders lived.",
-     "points": 54
+     "title": "The Calling of Peter and Andrew",
+     "center": true,
+     "points": 44
     },
     {
-     "hand": "There are no dates. Each stone says something about who came before.",
-     "points": 54
+     "text": "Duccio, 1308 to 1311",
+     "center": true,
+     "points": 27
     },
     {
-     "hand": "T.",
-     "points": 56
+     "text": "“Follow me, and I will make you fishers of men.” Matthew 4:19",
+     "center": true,
+     "points": 27
+    }
+   ]
+  ]
+ },
+ "draught": {
+  "name": "the brass plate",
+  "style": "plaque",
+  "size": [
+   0.46,
+   0.17
+  ],
+  "paper": "8f6f34",
+  "ink": "1c150a",
+  "accent": "1c150a",
+  "glow": 0.04,
+  "pages": [
+   [
+    {
+     "title": "The Miraculous Draught of Fishes",
+     "center": true,
+     "points": 44
+    },
+    {
+     "text": "Jacopo Bassano, 1545",
+     "center": true,
+     "points": 27
+    },
+    {
+     "text": "“Fear not; from henceforth thou shalt catch men.” Luke 5:10",
+     "center": true,
+     "points": 27
+    }
+   ]
+  ]
+ },
+ "water": {
+  "name": "the brass plate",
+  "style": "plaque",
+  "size": [
+   0.46,
+   0.17
+  ],
+  "paper": "8f6f34",
+  "ink": "1c150a",
+  "accent": "1c150a",
+  "glow": 0.04,
+  "pages": [
+   [
+    {
+     "title": "Saint Peter Walking on the Water",
+     "center": true,
+     "points": 44
+    },
+    {
+     "text": "Dirk Vellert, 1525",
+     "center": true,
+     "points": 27
+    },
+    {
+     "text": "“Lord, save me.” Matthew 14:30",
+     "center": true,
+     "points": 27
+    }
+   ]
+  ]
+ },
+ "keys": {
+  "name": "the brass plate",
+  "style": "plaque",
+  "size": [
+   0.46,
+   0.17
+  ],
+  "paper": "8f6f34",
+  "ink": "1c150a",
+  "accent": "1c150a",
+  "glow": 0.04,
+  "pages": [
+   [
+    {
+     "title": "Christ Making Peter Head of the Church",
+     "center": true,
+     "points": 44
+    },
+    {
+     "text": "Diana Scultori after Raphael, about 1567",
+     "center": true,
+     "points": 27
+    },
+    {
+     "text": "“Feed my sheep.” John 21:17",
+     "center": true,
+     "points": 27
+    }
+   ]
+  ]
+ },
+ "prison": {
+  "name": "the brass plate",
+  "style": "plaque",
+  "size": [
+   0.46,
+   0.17
+  ],
+  "paper": "8f6f34",
+  "ink": "1c150a",
+  "accent": "1c150a",
+  "glow": 0.04,
+  "pages": [
+   [
+    {
+     "title": "Peter Delivered from Prison by an Angel",
+     "center": true,
+     "points": 44
+    },
+    {
+     "text": "Philip Galle after Jan van der Straet",
+     "center": true,
+     "points": 27
+    },
+    {
+     "text": "“And his chains fell off from his hands.” Acts 12:7",
+     "center": true,
+     "points": 27
+    }
+   ]
+  ]
+ },
+ "peter": {
+  "name": "the brass plate",
+  "style": "plaque",
+  "size": [
+   0.46,
+   0.17
+  ],
+  "paper": "8f6f34",
+  "ink": "1c150a",
+  "accent": "1c150a",
+  "glow": 0.04,
+  "pages": [
+   [
+    {
+     "title": "Saint Peter",
+     "center": true,
+     "points": 44
+    },
+    {
+     "text": "Studio of Peter Paul Rubens, about 1616",
+     "center": true,
+     "points": 27
+    },
+    {
+     "text": "“Thou art the Christ, the Son of the living God.” Matthew 16:16",
+     "center": true,
+     "points": 27
+    }
+   ]
+  ]
+ },
+ "lazarus": {
+  "name": "the brass plate",
+  "style": "plaque",
+  "size": [
+   0.5,
+   0.19
+  ],
+  "paper": "8f6f34",
+  "ink": "1c150a",
+  "accent": "1c150a",
+  "glow": 0.04,
+  "pages": [
+   [
+    {
+     "title": "The Raising of Lazarus",
+     "center": true,
+     "points": 44
+    },
+    {
+     "text": "Benozzo Gozzoli, 1490s",
+     "center": true,
+     "points": 27
+    },
+    {
+     "text": "“He that believeth in me, though he were dead, yet shall he live.” John 11:25",
+     "center": true,
+     "points": 27
+    }
+   ]
+  ]
+ },
+ "baptism": {
+  "name": "the brass plate",
+  "style": "plaque",
+  "size": [
+   0.46,
+   0.17
+  ],
+  "paper": "8f6f34",
+  "ink": "1c150a",
+  "accent": "1c150a",
+  "glow": 0.04,
+  "pages": [
+   [
+    {
+     "title": "The Baptism of Christ",
+     "center": true,
+     "points": 44
+    },
+    {
+     "text": "Juan de Flandes, about 1510",
+     "center": true,
+     "points": 27
+    },
+    {
+     "text": "“Jesus came from Nazareth of Galilee, and was baptized of John in Jordan.” Mark 1:9",
+     "center": true,
+     "points": 27
     }
    ]
   ]
@@ -275,295 +257,108 @@
   "pages": [
    [
     {
-     "title": "SAINT MAREN'S LAMP",
+     "title": "The Sanctuary Lamp",
      "center": true,
-     "points": 48
+     "points": 46
     },
     {
      "line": 1
     },
     {
-     "text": "1. Trim the wick."
+     "text": "This lamp burns before the altar."
     },
     {
-     "text": "2. Fill it with oil."
+     "text": "1. Fill it with oil."
     },
     {
-     "text": "3. Give it a flame."
+     "text": "2. Light it with the taper."
     },
     {
-     "text": "The tools are on the table by the boat. Please put them back."
+     "text": "Please put the oil and the taper back on this table."
     }
    ]
   ]
  },
- "coins": {
-  "name": "the card",
+ "font": {
+  "name": "the baptistery card",
   "style": "letter",
   "size": [
-   0.2,
-   0.13
-  ],
-  "pages": [
-   [
-    {
-     "text": "FOREIGN COINS",
-     "center": true,
-     "points": 54
-    },
-    {
-     "text": "We cannot bank these. Please take one for the spring.",
-     "center": true,
-     "points": 42
-    }
-   ]
-  ]
- },
- "spring": {
-  "name": "the plumber's report",
-  "style": "typed",
-  "size": [
-   0.21,
-   0.28
-  ],
-  "pages": [
-   [
-    {
-     "title": "RE: WATER, LEVEL 75",
-     "points": 40
-    },
-    {
-     "text": "I traced the damp to the stone bird on the east wall. I took the bird off and found no pipe behind it. I have put it back."
-    },
-    {
-     "text": "The tank on 76 is dry and is not the source."
-    },
-    {
-     "text": "The water is slightly salt. It is safe to drink."
-    },
-    {
-     "text": "No charge for this visit."
-    },
-    {
-     "hand": "The water started in 1913. I built the basin to hold it.  O. Lund",
-     "points": 48
-    }
-   ]
-  ]
- },
- "ledger": {
-  "name": "the treasury book",
-  "style": "letter",
-  "size": [
-   0.42,
+   0.24,
    0.3
   ],
-  "paper": "e2d6b8",
   "pages": [
    [
     {
-     "title": "THE TREASURY OF SAINT MAREN",
+     "title": "Holy Baptism",
      "center": true,
-     "points": 38
+     "points": 50
     },
     {
      "line": 1
     },
     {
-     "columns": [
-      [
-       "Two cups, one plate, one jug",
-       "silver"
-      ],
-      [
-       "Twelve boats, eleven with lights",
-       "silver"
-      ],
-      [
-       "End of a bell rope",
-       "hemp"
-      ],
-      [
-       "Drop of lamp oil",
-       "in glass"
-      ],
-      [
-       "Oar pin, found 1391",
-       "wood"
-      ],
-      [
-       "Three crowns",
-       "kelp"
-      ],
-      [
-       "Harbor bell of Sund",
-       "bronze, worn"
-      ]
-     ],
-     "points": 26
-    }
-   ],
-   [
-    {
-     "title": "LENT, AND RETURNED",
-     "center": true,
-     "points": 38
+     "text": "“Go ye therefore, and teach all nations, baptizing them in the name of the Father, and of the Son, and of the Holy Ghost.”",
+     "points": 32
     },
     {
-     "line": 1
+     "small": "Matthew 28:19"
     },
     {
-     "text": "Crown, small. To the school, for a pageant. Returned.",
-     "points": 26
+     "gap": 6
     },
     {
-     "text": "Oar pin. To the museum on Sund, for one month. Returned.",
-     "points": 26
+     "text": "Before a baptism, fill the ewer at the basin and pour it into the font. The shells and the clean towels are on this table.",
+     "points": 32
     },
     {
-     "text": "Harbor bell. To the founders, for a new clapper rope. Returned.",
-     "points": 26
-    },
-    {
-     "hand": "Checked on December 14. Everything is here.  Tolliver",
-     "points": 38
+     "text": "The Easter candle is lit at every baptism.",
+     "points": 32
     }
    ]
   ]
  },
- "crowns": {
-  "name": "the card",
-  "style": "letter",
-  "size": [
-   0.17,
-   0.11
-  ],
-  "pages": [
-   [
-    {
-     "text": "CROWNS FOR DECEMBER 13",
-     "center": true,
-     "points": 46
-    },
-    {
-     "text": "New ones are plaited each year. You may try on the one on the blue cushion.",
-     "center": true,
-     "points": 42
-    }
-   ]
-  ]
- },
- "bell": {
-  "name": "the plaque",
+ "hallam": {
+  "name": "the memorial",
   "style": "plaque",
   "size": [
-   0.36,
-   0.24
+   0.9,
+   0.62
   ],
+  "paper": "3f444b",
+  "ink": "e3d9bd",
+  "accent": "d8b768",
+  "glow": 0.05,
   "pages": [
    [
     {
-     "title": "THE HARBOR BELL OF SUND",
-     "center": true,
-     "points": 46
+     "gap": 10
     },
     {
-     "text": "Maren rang this bell from dusk until morning, one midwinter night.",
+     "title": "JOHN HALLAM",
      "center": true,
-     "points": 40
+     "points": 66
     },
     {
-     "text": "You may ring it.",
+     "text": "Architect of this cathedral",
      "center": true,
-     "points": 40
-    }
-   ]
-  ]
- },
- "drawing": {
-  "name": "Lund's drawing",
-  "style": "blueprint",
-  "size": [
-   0.46,
-   0.4
-  ],
-  "pages": [
-   [
+     "points": 38
+    },
     {
-     "title": "ONE ARCH, LEFT OVER",
+     "text": "1866 to 1949",
+     "center": true,
+     "points": 38
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "For other foundation can no man lay than that is laid, which is Jesus Christ.",
+     "center": true,
      "points": 36
     },
     {
-     "text": "Seven stones. Turn the numbers toward you.",
-     "points": 28
-    },
-    {
-     "text": "The low numbers go up the LEFT side, lowest at the foot. The high numbers go up the RIGHT side, highest at the foot. You may build either side first.",
-     "points": 28
-    },
-    {
-     "text": "88 is the keystone. Set it last, from above. Then knock out the wedges.",
-     "points": 28
-    },
-    {
-     "text": "THE BAR GOES UNDER THE NUMBER. Without it, 66 upside down reads as 99.",
-     "points": 28
-    },
-    {
-     "hand": "O. Lund",
-     "points": 40,
-     "color": "dce8f2"
-    }
-   ]
-  ]
- },
- "manifest": {
-  "name": "the packing list",
-  "style": "typed",
-  "size": [
-   0.24,
-   0.32
-  ],
-  "pages": [
-   [
-    {
-     "title": "SUND TO NEW YORK, 1911",
-     "points": 38
-    },
-    {
-     "columns": [
-      [
-       "Crates sent",
-       "11,214"
-      ],
-      [
-       "Crates arrived",
-       "11,214"
-      ],
-      [
-       "Crates opened",
-       "11,197"
-      ],
-      [
-       "Stones left over",
-       "7"
-      ],
-      [
-       "Teacups left over",
-       "4"
-      ],
-      [
-       "Birds left over",
-       "1"
-      ]
-     ]
-    },
-    {
-     "text": "The crates and stones left over are stored on level 75."
-    },
-    {
-     "hand": "I have checked the building. It is sound without them.  O. Lund",
-     "points": 46
+     "small": "1 Corinthians 3:11",
+     "center": true
     }
    ]
   ]
@@ -572,13 +367,13 @@
   "name": "the card",
   "style": "letter",
   "size": [
-   0.18,
-   0.11
+   0.16,
+   0.1
   ],
   "pages": [
    [
     {
-     "text": "Please return the lantern to this shelf.",
+     "text": "Take the lantern if you need it. Please bring it back.",
      "center": true,
      "points": 46
     }

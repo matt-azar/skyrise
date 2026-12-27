@@ -1,12 +1,12 @@
 class_name CathedralSchoolScribe
 extends Prop
-## Brother Anselm's desk by the window. The player writes the word he left out with
-## the quill and rubs gold on the great letter, and the page stays finished.
+## Brother Anselm's desk by the window. The player writes the words he left out with
+## the quill and rubs gold round the great letter, and the page stays finished.
 
 const LEAN := 28.0
 const SPOT := Vector3(-0.02, 0.9356, 0.3927)
 const PAGE := Vector2(0.355, 0.48)
-const HINT := "Hold [Click] to write or to rub on gold.      Trace the dots, then the red letter.      [Esc]  Step away"
+const HINT := "Hold [Click] to write or to rub on gold.      Trace the pale words, then rub the red ground of the letter.      [Esc]  Step away"
 const STICK_SPEED := 190.0
 
 var page: CathedralSchoolPage
@@ -19,7 +19,7 @@ var _stone: Node3D
 var _light: OmniLight3D
 var _is_down := false
 var _was := Vector2.INF
-var _at := Vector2(200, 600)
+var _at := Vector2(240, 520)
 var _scratch: AudioStreamPlayer3D
 var _rub: AudioStreamPlayer3D
 var _quiet := 0.0
@@ -30,7 +30,9 @@ func _ready() -> void:
 	_board = pivot(SPOT)
 	_board.rotation.x = deg_to_rad(LEAN)
 	_sheet = SubViewport.new()
-	_sheet.size = Vector2i(CathedralSchoolPage.SHEET)
+	_sheet.size = Vector2i(CathedralSchoolPage.SHEET * 1.5)
+	_sheet.size_2d_override = Vector2i(CathedralSchoolPage.SHEET)
+	_sheet.size_2d_override_stretch = true
 	_sheet.disable_3d = true
 	_sheet.render_target_update_mode = SubViewport.UPDATE_ONCE
 	add_child(_sheet)
@@ -50,9 +52,9 @@ func _ready() -> void:
 	var face := PlaneMesh.new()
 	face.size = PAGE
 	face.material = paint
-	part(face, Vector3(0, 0.004, 0), _board)
+	part(face, Vector3(0, 0.0046, 0), _board)
 	part(Ironwork.join([[Blocks.box_mesh(Vector3(PAGE.x + 0.004, 0.003, PAGE.y + 0.003), "#d2c39c r0.95"), Vector3(0, 0.0015, 0)],
-		[Blocks.box_mesh(Vector3(0.4, 0.002, 0.012), "#1f3f94 r0.8"), Vector3(0, 0.0055, -0.226)]]), Vector3.ZERO, _board)
+		[Blocks.box_mesh(Vector3(0.4, 0.002, 0.012), "#1f3f94 r0.8"), Vector3(0, 0.0068, -0.226)]]), Vector3.ZERO, _board)
 	_quill = pivot(Vector3.ZERO, _board)
 	var vane := PackedVector2Array([Vector2(0.0, 0.09), Vector2(0.012, 0.11), Vector2(0.018, 0.16), Vector2(0.015, 0.22), Vector2(0.004, 0.262), Vector2(-0.003, 0.25), Vector2(-0.007, 0.2), Vector2(-0.006, 0.13)])
 	var feather := Transform3D(Basis.from_euler(Vector3(0.55, 0.0, -0.62)), Vector3.ZERO)
@@ -84,7 +86,7 @@ func _ready() -> void:
 
 
 func _tint(color: int) -> void:
-	page.field = clampi(color, 0, 2)
+	page.field = clampi(color, -1, 2)
 	page.queue_redraw()
 
 
@@ -140,7 +142,7 @@ func _show_tool(is_pressed: bool) -> void:
 	var point := (_at / CathedralSchoolPage.SHEET - Vector2(0.5, 0.5)) * PAGE
 	_quill.visible = not gilding
 	_stone.visible = gilding
-	(_stone if gilding else _quill).position = Vector3(point.x, 0.0045 if is_pressed else 0.014, point.y)
+	(_stone if gilding else _quill).position = Vector3(point.x, 0.0052 if is_pressed else 0.014, point.y)
 
 
 func _process(delta: float) -> void:
@@ -173,7 +175,7 @@ func capture() -> Dictionary:
 
 
 func restore(state: Dictionary) -> void:
-	page.field = clampi(int(state.get("field", 0)), 0, 2)
+	page.field = clampi(int(state.get("field", -1)), -1, 2)
 	if bool(state.get("done", false)):
 		page.finish()
 		return

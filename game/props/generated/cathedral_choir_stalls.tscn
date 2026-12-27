@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 32d1a39f988ea03f3d3831786aaf9c23 as 2d979bb90d1e7474645ca554ef8889a9
+; built from 4d05c83619b1e08f6e638816104a1c3e as 2d979bb90d1e7474645ca554ef8889a9
 
 [ext_resource type="Material" path="res://art/materials/cathedral_boards.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/cathedral_choir_gilt.tres" id="ext_2"]

@@ -1,0 +1,33 @@
+[gd_scene format=3]
+; built from c82ecd83234040e6c91433b907df4ae4 as 75eb7d273193b546f03ccf0c66c85bca
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral_crypt/tomb_saints.glb" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/cathedral_crypt_saints/cathedral_crypt_saints.gltf" id="ext_2"]
+[ext_resource type="PackedScene" path="res://art/models/cathedral_crypt_wray/cathedral_crypt_wray.gltf" id="ext_3"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.34, 0.92, 2.6)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.55, 0.3, 1.9)
+
+[node name="CathedralCryptTombWray" type="StaticBody3D" unique_id=853502147]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.07, 0)
+shape = SubResource("box_2")
+
+[node name="TombSaints2" parent="." unique_id=419275768 instance=ExtResource("ext_1")]
+
+[node name="CathedralCryptWray3" parent="." unique_id=2123235442 instance=ExtResource("ext_3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.916, 0)
+
+[node name="CathedralCryptSaints4" parent="." unique_id=2131435170 instance=ExtResource("ext_2")]
+transform = Transform3D(-3.6061895e-08, 0, -0.825, 0, 0.825, 0, 0.825, 0, -3.6061895e-08, -0.468, 0.178, 0)
+
+[node name="CathedralCryptSaints5" parent="." unique_id=2131435171 instance=ExtResource("ext_2")]
+transform = Transform3D(-3.6061895e-08, 0, 0.825, 0, 0.825, 0, -0.825, 0, -3.6061895e-08, 0.468, 0.178, 0)

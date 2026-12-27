@@ -1,23 +1,23 @@
 {
  "lines": {
-  "echo_evening": {
+  "echo_word": {
    "voice": "bm_lewis",
-   "text": "“...evening.”",
-   "say": "Evening.",
-   "effect": "far",
-   "speed": 0.9
-  },
-  "echo_there": {
-   "voice": "bf_emma",
-   "text": "“...there.”",
-   "say": "There.",
+   "text": "“...the Word.”",
+   "say": "The Word.",
    "effect": "far",
    "speed": 0.85
   },
-  "echo_eleven": {
+  "echo_shepherd": {
+   "voice": "bf_emma",
+   "text": "“...my shepherd.”",
+   "say": "My shepherd.",
+   "effect": "far",
+   "speed": 0.85
+  },
+  "echo_highest": {
    "voice": "bm_lewis",
-   "text": "“...eleven.”",
-   "say": "Eleven.",
+   "text": "“...in the highest.”",
+   "say": "In the highest.",
    "effect": "far",
    "speed": 0.85
   }

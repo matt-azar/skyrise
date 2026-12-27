@@ -1,6 +1,7 @@
 class_name CathedralChoirSingers
 extends Node3D
-## Four parts of a choir that nobody can see, who follow whoever beats time.
+## Recordings of the four parts of a choir, which follow whoever beats time. Each part
+## comes from its own loudspeaker.
 ##
 ## A part's recording is a shelf of single notes (tools/audio/cathedral_choir.py), and
 ## this puts them together: each note starts on its beat and fades into the next, and
@@ -17,7 +18,7 @@ const PARTS: Array[String] = ["treble", "alto", "tenor", "bass"]
 const DATA := "res://data/cathedral/choir_pieces.json"
 const JOIN := 0.07 # Seconds to go from one note to the next.
 const BREATH := 0.2 # Seconds a line stops early, to breathe in.
-const LUNGS := 7.0 # Seconds they hold the last chord if nobody closes it.
+const LUNGS := 7.0 # Seconds the last chord is held if nobody closes it.
 const SLOWEST := 36.0
 const FASTEST := 132.0
 const FULL := 5.0 # Decibels at full voice.
@@ -80,7 +81,7 @@ func about(id: String) -> Dictionary:
 	return (_all.pieces as Dictionary).get(id, {})
 
 
-## Where a part stands, from this node.
+## Where a part's loudspeaker is, from this node.
 func stand(part: String, at: Vector3) -> void:
 	for player: AudioStreamPlayer3D in [_voices[part].players[0], _voices[part].players[1], _voices[part].ending]:
 		player.position = at

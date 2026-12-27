@@ -1,8 +1,10 @@
 """The nave and the narthex of the cathedral, on level 76, from the west doors to x 1.9. Run cathedral.py, not this.
 
 The west doors, font and font book stand under the organ loft, then the labyrinth in the floor, the
-pews, and a way across the nave opposite the elevator. Pews face the altar, +x. The middle way,
-z 7.45 to 8.85, stays free all along, and nothing stands on the labyrinth.
+pews, and a way across the nave opposite the elevator, which leads to the Nativity under a window.
+Pews face the altar, +x. The middle way, z 7.45 to 8.85, stays free all along, and nothing stands on
+the labyrinth. The Stations of the Cross hang on the piers, I to VII west along the north aisle and
+VIII to XIV back east along the south aisle. Statues stand by the south wall between the windows.
 """
 from cathedral_kit import *
 
@@ -10,7 +12,10 @@ C, SCRIPTS = "cathedral_nave_", "cathedral/nave_"
 OLDOAK = "#3a281c r0.5" # Rails and caps that hands have polished
 COBALT_CLOTH, COBALT_BOOK = "#1b3272 r0.95", "#1d3678 r0.75"
 STONE = "#bdb29c r0.85"
-BRICK = ["#7a4a38 r0.95", "#6d4032 r0.95", "#855442 r0.95"]
+CLOTH, GOLD = "#e9e3d3 r0.9", "#b98d3c r0.5 m0.4" # Christmas white, and its bands
+STONEWORK = "cathedral_nave_stone" # tools/cathedral/nave_stone.py
+MARBLES, PAINTED = "cathedral_nave_marble", "cathedral_nave_painted" # Scans, tools/cathedral/nave_finds.py
+stone_of = lambda only, x=0, y=0, z=0, yaw=0: {**model(STONEWORK, x, y, z, yaw, only=[only]), "scene": f"res://art/models/{STONEWORK}/{STONEWORK}.glb"}
 
 LABYRINTH = (-11.4, MIDDLE)
 PITCH, PEW = 0.98, 1.84
@@ -21,6 +26,12 @@ NORTH_PEWS, SOUTH_PEWS = 7.4 - PEW / 2, 8.9 + PEW / 2
 CORONAS, CORONA_Y, CORONA_R = [-11.4, -7.6, -3.8], 6.4, 0.92 # High enough to see the organ and the rose under them
 FONT, FONT_BOOK = (-18.15, 13.15), (-16.35, 14.25)
 PULPIT, DECK = (-1.95, 10.0), 1.3
+
+
+def cross(w, h, arm, y=0.0):
+    """A Latin cross as an outline for a prism, its foot at `y`."""
+    a, c = arm / 2, y + h * .64
+    return [[-a, y], [a, y], [a, c - a], [w / 2, c - a], [w / 2, c + a], [a, c + a], [a, y + h], [-a, y + h], [-a, c + a], [-w / 2, c + a], [-w / 2, c - a], [-a, c - a]]
 
 
 # --- Pews ---------------------------------------------------------------------------------------
@@ -87,9 +98,9 @@ def corona(top):
     for r, y, n, turn, mat in ((CORONA_R, .12, 12, 0, IRON), (.42, .84, 6, .26, IRON)):
         for x, z in ring_of(n, r, turn):
             q += [lathe([[0, 0], [.012, 0], [.052, .016], [.054, .028], [.044, .024], [0, .012]], x, y, z, mat, 9), lathe([[0, 0], [.018, 0], [.0165, .135], [.010, .142], [0, .137]], x, y + .014, z, WAX, 8)]
-    for i, (x, z) in enumerate(ring_of(12, CORONA_R + .004, math.pi / 12)): # Lamps cut in plate between the candles
+    for i, (x, z) in enumerate(ring_of(12, CORONA_R + .004, math.pi / 12)): # Crosses cut in plate between the candles
         turn = [0, rn(90 - math.degrees(math.atan2(z, x))), 0]
-        q.append(prism([[-.055, 0], [.055, 0], [.03, .05], [.045, .10], [0, .17], [-.045, .10], [-.03, .05]], .008, x, .115, z, GILT if i % 3 == 0 else IRON, turn=turn))
+        q.append(prism(cross(.10, .15, .026), .008, x, .115, z, GILT if i % 3 == 0 else IRON, turn=turn))
     for x, z in ring_of(6, CORONA_R - .006, .26):
         q.append(tube([[x, .07, z], [x * .80, .40, z * .80], [x * .455, .80, z * .455], [x * .26, 1.10, z * .26], [0, 1.52, 0]], .008, IRON, sides=5))
     q += [lathe([[0, 0], [.05, .02], [.075, .07], [.05, .12], [.02, .15], [.035, .19], [0, .22]], 0, 1.44, 0, IRON, 12), tube([[0, 1.6, 0], [0, top, 0]], .011, IRON, sides=5)]
@@ -112,7 +123,7 @@ def votives():
         q += [tube([[x, .02, .30], [x, .30, .26], [x, .74, .24], [x, .80, .22], [x, 1.14, -.20], [x, 1.42, -.24], [x, 1.50, -.22]], .012, IRON, sides=6), tube([[x, .02, -.28], [x, .6, -.22], [x, 1.14, -.20]], .012, IRON, sides=6), tube([[x, .30, .26], [x, .38, .08], [x, .30, -.10], [x, .25, -.24]], .008, IRON, sides=5)]
         q += [lathe([[0, 0], [.03, 0], [.035, .02], [0, .03]], x, 0, z, IRON, 8) for z in (.30, -.28)] + [sph(.05, .05, .05, x, 1.49, -.22, BRASS, 10)]
     q += [b(wide, .014, .46, 0, .30, .0, IRON), b(wide, .05, .012, 0, .31, .235, IRON), tube([[-wide / 2, 1.42, -.24], [0, 1.50, -.24], [wide / 2, 1.42, -.24]], .010, IRON, sides=6)]
-    q += [b(.34, .20, .012, 0, 1.20, -.262, DARKOAK), b(.30, .16, .006, 0, 1.22, -.254, BRASS)] # Where the count hangs
+    q += [b(.34, .20, .012, 0, 1.20, -.262, DARKOAK), b(.30, .16, .006, 0, 1.22, -.254, BRASS)] # Where the words hang
     q += [s(.42, .13, .16, -.5, .315, .02, OLDOAK), b(.38, .012, .12, -.5, .44, .02, "#1a1410 r0.9")] + [b(.36, .007, .007, -.5, .447 + (i % 2) * .005, -.02 + i * .012, WAX) for i in range(6)] # Tapers
     q += [b(.30, .10, .20, .45, .315, .0, "#6a4d33 r0.85"), b(.27, .02, .17, .45, .40, .0, WAX)] # Fresh candles
     q += [hit(wide + .06, 1.05, .46, 0, 0, -.0), b(wide * .6, .003, .30, .1, .001, .36, "#cbbd9b r0.8")] # Old wax on the floor
@@ -126,21 +137,14 @@ def octagon(r, h, y, mat, solid=False): return lathe([[0, 0], [r, 0], [r, h], [0
 
 def font():
     a = math.cos(math.pi / 8)
-    q = [octagon(1.12 / a, .15, 0, FLAGS), octagon(1.06 / a, .012, .15, CARVED), hit(1.9, .16, 1.9, 0, 0, 0)]
-    q += [lathe([[0, 0], [.40, 0], [.40, .07], [.34, .11], [.25, .17], [.22, .24], [.22, .46], [.26, .52], [.40, .60], [.47, .64], [.47, .92], [.50, .95], [.50, 1.0], [.37, 1.0], [.35, .84], [.0, .80]], 0, .162, 0, CARVED, 8, turn=[0, 22.5, 0])]
-    for i in range(8): # A sign in each panel: lamp, boat, bell, wave
+    q = [octagon(1.12 / a, .15, 0, FLAGS), octagon(1.06 / a, .012, .15, CARVED), hit(1.9, .16, 1.9, 0, 0, 0), hit(.80, .84, .80, 0, .16, 0)]
+    for i in (1, 3, 5, 7): # Crosses between the four Evangelists, whom nave_font.gd adds
         t = i * 45
         x, z = math.sin(math.radians(t)), math.cos(math.radians(t))
-        at = lambda r: (x * r, z * r)
-        r = .47 * a
-        q += [b(.30, .22, .012, *at(r)[:1], .835, at(r)[1], STONE, turn=[0, t, 0])]
-        sign = [[[-.03, 0], [.03, 0], [.018, .03], [.05, .07], [0, .15], [-.05, .07], [-.018, .03]], [[-.09, .06], [-.05, .01], [.05, .01], [.09, .06], [.012, .06], [.012, .15], [-.012, .15], [-.012, .06]],
-                [[-.075, 0], [.075, 0], [.05, .04], [.042, .10], [.012, .14], [.012, .16], [-.012, .16], [-.012, .14], [-.042, .10], [-.05, .04]], [[-.11, .02], [.11, .02], [.09, .08], [.05, .045], [.01, .10], [-.03, .05], [-.07, .11], [-.10, .06]]][i % 4]
-        q.append(prism(sign, .016, x * (r + .010), .868, z * (r + .010), CARVED, turn=[0, t, 0]))
-    q += [hit(.80, .84, .80, 0, .16, 0)]
+        q.append(prism(cross(.13, .17, .034, -.085), .018, x * .452, .162 + .79, z * .452, CARVED, turn=[0, t, 0]))
     # The pulleys in the vault, and the way the chain goes to its weight by the west wall
     q += [b(.10, .16, .10, 0, 4.28, 0, IRON), cyl(.16, .03, 0, 4.21, 0, OLDOAK, turn=[90, 0, 0]), b(.05, .12, .05, -1.42, 4.30, 0, IRON), cyl(.16, .03, -1.42, 4.21, 0, OLDOAK, turn=[90, 0, 0]), b(.24, .04, .05, -1.56, 4.30, 0, IRON), tube([[0, .16, 0], [-.7, .15, 0], [-1.42, .16, 0]], .007, IRON, 0, 4.21, 0, sides=5)]
-    return prop(q, script=SCRIPTS + "font")
+    return prop(q, models=[stone_of("font", 0, .162, 0)], script=SCRIPTS + "font")
 
 
 def book_stand(wide=.62, high=1.02, cloth=True):
@@ -177,6 +181,9 @@ def west_doors():
                 q += [prism(top(WICKET[3]), .07, 0, 0, z, OAK), b(c - a, WICKET[2] - .03, .07, (a + c) / 2, .03, z, OAK)]
             else:
                 q.append(prism(top(.03), .07, 0, 0, z, OAK))
+        for x in edges[1:-1]: # A strip behind each seam, or the stone shows through
+            low = 1.92 if side > 0 and WICKET[0] - .01 < x < WICKET[1] + .01 else .04
+            q.append(b(.04, door_top(x) - low - .05, .012, side * x, low, z - .041, DARKOAK))
         for y in (.45, 1.95, 2.55): # Strap hinges
             if side > 0 and y == .45:
                 continue
@@ -191,20 +198,12 @@ def west_doors():
         inner, outer = pointed_outline(DOOR_HALF + grow, DOOR_SPRING, DOOR_RISE + grow * 1.1, 0, 9), pointed_outline(DOOR_HALF + grow + .13, DOOR_SPRING, DOOR_RISE + (grow + .13) * 1.1, 0, 9)
         q.append(prism(inner + inner[:0] + outer[::-1], deep, 0, 0, deep / 2 - .01, mat))
     q += [b(.14, .16, .31, side * (DOOR_HALF + .19), 0, .15, CARVED) for side in (-1, 1)]
-    # What the builders found when they opened it: bricks
-    dice = 7
-    for row in range(21):
-        y, x = .10 + row * .087, WICKET[0] - .12 + (row % 2) * .11
-        while x < WICKET[1] + .02:
-            dice = (dice * 73 + 41) % 997
-            a, c = max(x, WICKET[0] - .03), min(x + .21, WICKET[1] + .03)
-            loose = row == 16 and a < .66 < c
-            if c - a > .03 and not loose:
-                q.append(b(c - a, .076, .05, (a + c) / 2, y, .005 + (dice % 7) * .001, BRICK[dice % 3]))
-            x += .22
-    q += [b(.82, 1.86, .02, .655, .08, -.005, "#9a9384 r1")]
+    # Behind the small door: a stone frame with a barred window, and a notice under it. As PANE in nave_west_doors.gd.
+    x0, y0, w, h = .395, 1.10, .52, .66
+    q += [b(.90, y0 - .06, .05, .655, .06, .003, CARVED), b(.90, .24, .05, .655, y0 + h, .003, CARVED)] + [b(.19, h, .05, x, y0, .003, CARVED) for x in (x0 - .095, x0 + w + .095)] + [b(w + .06, .025, .07, .655, y0 - .025, .012, CARVED)]
+    q += [b(.014, h, .014, rn(x0 + w * k / 4), y0, .026, IRON) for k in (1, 2, 3)] + [b(w, .014, .010, .655, rn(y0 + h * k / 4), .026, IRON) for k in (1, 2, 3)]
     # Solid round the wicket's upper part, so that what is behind it can be reached.
-    q += [hit(2.7, .95, .17, 0, 0, .06), hit(1.63, 2.25, .17, -.535, .95, .06), hit(.32, 2.25, .17, 1.19, .95, .06), hit(.75, 1.32, .17, .655, 1.88, .06), hit(.75, .93, .02, .655, .95, -.015)]
+    q += [hit(1.63, .95, .17, -.535, 0, .06), hit(.32, .95, .17, 1.19, 0, .06), hit(.75, .95, .02, .655, 0, -.015), hit(1.63, 2.25, .17, -.535, .95, .06), hit(.32, 2.25, .17, 1.19, .95, .06), hit(.75, 1.32, .17, .655, 1.88, .06), hit(.75, .93, .02, .655, .95, -.015)]
     return prop(q, script=SCRIPTS + "west_doors")
 
 
@@ -229,7 +228,7 @@ def pulpit():
                 px, pz = px + math.cos(t) * off, pz - math.sin(t) * off
                 p.append(prism(pointed_outline(each / 2 - .055, .52, .26, 0, 5), .016, px, y + .06, pz, DARKOAK, turn=[0, turn, 0]))
                 qx, qz = px + math.sin(t) * .012, pz + math.cos(t) * .012
-                p.append(prism([[-.03, 0], [.03, 0], [.018, .04], [.055, .09], [0, .20], [-.055, .09], [-.018, .04]], .016, qx, y + .22, qz, GILT, turn=[0, turn, 0]))
+                p.append(prism(cross(.13, .24, .032), .016, qx, y + .22, qz, GILT, turn=[0, turn, 0]))
         return p + [{**hit(wide, tall + .05, .05, x, y, z), "turn": [0, turn, 0]}]
     for turn in (0, 45, 90, 135, 180):
         t = math.radians(turn)
@@ -261,34 +260,46 @@ def pulpit():
     # The sounding board
     q += [b(.62, 1.42, .04, 0, DECK + 1.0, .63, OAK), prism(pointed_outline(.24, .70, .38, 0, 6), .014, 0, DECK + 1.12, .604, COBALT_CLOTH)] + [b(.05, 1.42, .07, sd * .30, DECK + 1.0, .625, OLDOAK) for sd in (-1, 1)] + [b(.03, .03, .16, 0, 3.4, .71, IRON)]
     q += [lathe([[0, 0], [.70, 0], [.76, .03], [.76, .10], [.70, .13], [.66, .16], [.40, .24], [.20, .42], [.10, .66], [.06, .72], [.10, .77], [.05, .84], [.0, .95]], 0, 3.72, 0, OAK, 8, turn=[0, 22.5, 0]), lathe([[0, 0], [.30, 0], [.30, .008], [0, .008]], 0, 3.712, 0, GILT, 16)]
-    for i in range(8): # A small lamp in plate on each side
+    for i in range(8): # A small gilded cross on each side
         t = math.radians(i * 45)
-        q.append(prism([[-.10, 0], [.10, 0], [.06, .06], [.03, .05], [0, .16], [-.03, .05], [-.06, .06]], .015, math.sin(t) * .70, 3.84, math.cos(t) * .70, GILT, turn=[0, i * 45, 0]))
+        q.append(prism(cross(.10, .16, .026), .015, math.sin(t) * .70, 3.84, math.cos(t) * .70, GILT, turn=[0, i * 45, 0]))
     # The desk, on the side toward the pews: they are west and north
     q += [b(.40, .025, .30, .0, DECK + 1.05, -.62, OAK, turn=[-14, 0, 0]), b(.36, .30, .006, 0, DECK + .74, -.652, COBALT_CLOTH), b(.36, .015, .010, 0, DECK + .74, -.655, "#c9b27a r0.9")]
     return prop(q, script=SCRIPTS + "pulpit", merge=True)
 
 
 def hymn_board():
-    q = [b(.42, .74, .025, 0, 0, .0125, OAK), prism([[-.25, 0], [.25, 0], [.25, .03], [.10, .09], [0, .17], [-.10, .09], [-.25, .03]], .05, 0, .74, .025, OLDOAK), b(.48, .045, .06, 0, -.045, .03, OLDOAK), prism([[-.02, 0], [.02, 0], [.012, .02], [.03, .045], [0, .09], [-.03, .045], [-.012, .02]], .012, 0, .765, .054, GILT)]
+    q = [b(.42, .74, .025, 0, 0, .0125, OAK), prism([[-.25, 0], [.25, 0], [.25, .03], [.10, .09], [0, .17], [-.10, .09], [-.25, .03]], .05, 0, .74, .025, OLDOAK), b(.48, .045, .06, 0, -.045, .03, OLDOAK), prism(cross(.062, .095, .016), .012, 0, .765, .054, GILT)]
     q += [b(.03, .74, .045, side * .215, 0, .0225, OLDOAK) for side in (-1, 1)] + [b(.40, .014, .022, 0, y, .034, OLDOAK) for y in (.045, .255, .275, .465, .485, .675)]
     return prop(q, script=SCRIPTS + "hymn_board")
 
 
-def tablet(w, h, top="square", mat="#e4dfd1 r0.35"):
-    edge = "#3f444d r0.45" if mat[1] == "e" else CARVED
-    q = [b(w, h, .045, 0, -h / 2, .0225, mat), b(w + .08, h + .04, .025, 0, -h / 2 - .02, .0125, edge), b(w + .10, .05, .085, 0, h / 2, .0425, edge), b(w + .07, .04, .07, 0, -h / 2 - .04, .035, edge)]
-    if top == "gable":
-        q += [prism([[-w / 2, 0], [w / 2, 0], [0, .20]], .06, 0, h / 2 + .05, .03, edge), prism([[-.09, .05], [-.05, .0], [.05, .0], [.09, .05], [.010, .05], [.010, .125], [-.010, .125], [-.010, .05]], .012, 0, h / 2 + .06, .064, mat)]
-    if top == "arch":
-        q += [prism(arc(0, 0, w / 2, 0, 180, 10), .045, 0, h / 2 + .05, .0225, mat), prism([[-.03, 0], [.03, 0], [.018, .04], [.055, .09], [0, .18], [-.055, .09], [-.018, .04]], .012, 0, h / 2 + .07, .05, edge)]
-    q += [prism([[-.05, .10], [.05, .10], [.03, .03], [0, 0], [-.03, .03]], .055, sd * (w / 2 - .09), -h / 2 - .14, .0275, edge) for sd in (-1, 1)]
-    return prop(q, script=SCRIPTS + "tablet")
+TABLETS = {"keys": (1.34, 1.04), "wide": (1.34, 1.04), "tall": (.98, 1.16), "small": (.86, .92)} # As in tools/cathedral/nave_stone.py
+
+
+def tablet(name): return prop([hit(TABLETS[name][0] + .16, TABLETS[name][1] + .3, .06, 0, -TABLETS[name][1] / 2 - .1, .03)], models=[stone_of("tablet_" + name)], script=SCRIPTS + "tablet")
+
+
+def statue(kit, who, base, high, size, *boxes, turn=0, z=0.0):
+    """A scanned figure on a stone pedestal, with its name on the front."""
+    w, d = size
+    return prop([hit(w + .1, high, d + .1, 0, 0, 0), hit(.5, 1.35, d * .7, 0, high, 0), *boxes], models=[stone_of("pedestal_" + base), model(kit, 0, high, z, turn, only=[who])], script=SCRIPTS + "plate")
+
+
+def nativity_table():
+    """A table in an altar cloth, white with gold bands, a painted Nativity on it and a candle at each side."""
+    L, D, H = 1.56, .74, .84
+    q = [b(L, .05, D, 0, H - .05, 0, OAK), b(L - .1, H - .05, D - .08, 0, 0, 0, DARKOAK), b(L + .012, .006, D + .012, 0, H, 0, CLOTH), b(L + .016, H - .06, .010, 0, .055, D / 2 + .006, CLOTH), b(.010, H - .06, D + .02, -L / 2 - .006, .055, 0, CLOTH), b(.010, H - .06, D + .02, L / 2 + .006, .055, 0, CLOTH)]
+    q += [b(L + .020, .10, .012, 0, H - .135, D / 2 + .007, GOLD), b(L + .020, .022, .012, 0, H - .165, D / 2 + .007, "#a5392f r0.8"), b(L + .018, .03, .012, 0, .055, D / 2 + .0065, GOLD)] + [b(.055, H - .22, .011, x, .06, D / 2 + .0075, GOLD) for x in (-.48, .48)]
+    q += [prism(cross(.26, .36, .05), .010, 0, .23, D / 2 + .012, GOLD), hit(L, H, D, 0, 0, 0), hit(.9, .8, .5, 0, H, -.05)]
+    for x in (-.66, .66):
+        q += [lathe([[0, 0], [.062, 0], [.066, .010], [.040, .022], [.018, .040], [.014, .075], [.026, .090], [.014, .105], [.012, .165], [.022, .180], [.040, .188], [.042, .198], [.0, .200]], x, H + .006, .14, BRASS, 14), lathe([[0, 0], [.016, 0], [.0155, .17], [.009, .178], [0, .172]], x, H + .204, .14, WAX, 10)]
+    return prop(q, models=[model(PAINTED, 0, H + .006, -.10, 0, .92, only=["nativity"])])
 
 
 PROPS = {
     C + "pew": pew(), C + "pew_front": pew_front(), C + "pricket": pricket(), C + "corona": corona(13.75 - CORONA_Y), C + "corona_low": corona(1.7),
-    C + "pew_things": prop([], script=SCRIPTS + "pew_things"), C + "flames": prop([], script=SCRIPTS + "flame_set"), C + "boats": prop([], script=SCRIPTS + "boats"),
+    C + "pew_things": prop([], script=SCRIPTS + "pew_things"), C + "flames": prop([], script=SCRIPTS + "flame_set"), C + "station": prop([hit(.52, 1.05, .05, 0, 0, .025)], models=[stone_of("station")], script=SCRIPTS + "station"),
     C + "labyrinth": prop([], script=SCRIPTS + "labyrinth"),
     C + "winch": prop([b(.16, .95, .22, 0, 0, .0, DARKOAK), hit(.2, 1.1, .24, 0, 0, 0), b(.20, .06, .26, 0, 0, 0, IRON), b(.05, .34, .025, -.0, .92, -.11, IRON), b(.05, .34, .025, -.0, .92, .11, IRON), b(.03, .03, .03, 0, 3.52, 0, BRASS), lathe([[.02, 0], [.04, 0], [.04, .03], [.02, .03]], 0, 3.50, 0, BRASS, 12)], script=SCRIPTS + "winch"),
     C + "votives": votives(),
@@ -308,19 +319,21 @@ PROPS = {
     C + "board": prop([b(1.30, .92, .03, 0, 0, .015, "#26406e r0.98"), b(1.40, .06, .06, 0, .92, .03, OAK), b(1.40, .05, .06, 0, -.05, .03, OAK), prism([[-.62, 0], [.62, 0], [0, .24]], .04, 0, .98, .02, OAK)] + [b(.06, .92, .05, side * .67, 0, .025, OAK) for side in (-1, 1)]),
     C + "table": prop(table(1.30, .42, .78) + [b(.44, .05, .30, .36, .78, 0, "#cfc4a6 r0.95")]),
     C + "bench": prop([s(1.7, .05, .36, 0, .41, 0, OAK), b(1.6, .08, .03, 0, .33, .12, DARKOAK), b(1.4, .04, .04, 0, .14, 0, DARKOAK)] + [prism([[-.17, 0], [-.06, 0], [0, .08], [.06, 0], [.17, 0], [.14, .20], [.16, .41], [-.16, .41], [-.14, .20]], .06, x, 0, 0, OAK, turn=[0, 90, 0]) for x in (-.70, .70)], models=[made_of("pad_nave_bench", 0, .459, 0)], seats=[{"at": [x, .495, 0], "size": [.6, 1.0, .5]} for x in (-.45, .45)]),
-    C + "cat_bed": prop([lathe([[0, 0], [.055, 0], [.075, .025], [.068, .025], [.05, .008], [0, .008]], .42, 0, .06, "#d9d3c4 r0.4", 14)], models=[made_of("cat_cushion")], script=SCRIPTS + "cat_bed", merge=True),
-    C + "tablet_wide": tablet(1.05, .66, mat=SLATE), C + "tablet_gable": tablet(.80, .86, "gable"), C + "tablet_arch": tablet(.74, .74, "arch"),
+    C + "tablet_keys": tablet("keys"), C + "tablet_wide": tablet("wide"), C + "tablet_tall": tablet("tall"), C + "tablet_small": tablet("small"),
+    C + "virgin": prop([hit(.9, .64, .74, 0, 0, 0), hit(.6, 1.4, .46, 0, .64, 0)], models=[stone_of("pedestal_wide"), stone_of("honor", 0, .84, -.385), model(MARBLES, 0, .64, -.02, 0, only=["madonna"])], script=SCRIPTS + "plate"),
+    C + "pieta": prop([hit(.9, .64, .74, 0, 0, 0), hit(.7, 1.2, .5, 0, .64, 0)], models=[stone_of("pedestal_wide"), model(MARBLES, 0, .64, 0, 0, only=["pieta"])], script=SCRIPTS + "plate"),
+    C + "anne": statue(PAINTED, "anne", "slim", .92, (.50, .46)), C + "veronica": statue(PAINTED, "veronica", "slim", .92, (.50, .46)),
+    C + "crucifix": prop([hit(.5, 1.3, .1, 0, 0, .05)], models=[{**model("cathedral_cloister_crucifix", 0, 0, .135, 0, .9)}]),
+    C + "nativity": nativity_table(),
 }
 
 
 # --- Where it all goes --------------------------------------------------------------------------
 
-def doc(id, text, x, z, y, yaw=0, **k): return paper(f"nave_{id}", x, z, yaw, y, f"cathedral_nave/{text}", NAVE, **k)
-
-
 def place():
     a = []
     put = lambda id, kind, x, z, yaw=0, y=None, **k: a.append({**P("nave_" + id, C + kind, x, z, yaw, y, **k), "storey": NAVE})
+    doc = lambda id, text, x, z, y, yaw=0, **k: a.append(paper(f"nave_{id}", x, z, yaw, y, f"cathedral_nave/{text}", NAVE, **k))
     flames = [] # x, y, z and height of every flame that always burns
 
     # Pews, the lights at their ends, and the things in them
@@ -339,68 +352,84 @@ def place():
         flames += [(x + p[0], CORONA_Y + p[1], MIDDLE + p[2], .085) for p in CORONA_FLAMES]
     put("corona_low", "corona_low", 0, MIDDLE, y=CORONA_Y)
     put("winch", "winch", 1.33, SOUTH_LINE, -90, corona=[rn(MIDDLE - SOUTH_LINE), CORONA_Y, 1.33], wicks=[[rn(c) for c in p] for p in CORONA_FLAMES])
-    # Twelve boats, hung in the arches. The last has no light.
-    bays = [-18.325, -14.975, -11.4, -7.6, -3.8, 0]
-    put("boats", "boats", 0, 0, spots=[c for z in (NORTH_LINE, SOUTH_LINE) for x in (reversed(bays) if z == NORTH_LINE else bays[1:] + bays[:1]) for c in (x, 3.15, z)])
-    # Opposite the elevator: candles
-    put("votives", "votives", 0, 14.42, 180)
-    put("prie_dieu", "prie_dieu", -1.75, 14.35)
-    doc("candle_card", "candles", 1.12, 14.80, 1.28, 180, lying=False, fixed=True)
-    # By the elevator
-    put("round_desk", "round_desk", -1.95, 4.02, 180)
-    flames.append((-1.95 - .37, 1.35, 4.02 + .20, .06))
-    put("guide", "guide", 1.62, 4.02, 180)
+    # Opposite the elevator, the Nativity. Beside it the Virgin and Child, with candles and a kneeler.
+    put("nativity", "nativity", 0, 14.42, 180)
+    flames += [(x, 1.232, 14.28, .06) for x in (-.66, .66)]
+    doc("nativity_card", "nativity", 1.12, 14.80, 1.22, 180, standing=True, fixed=True)
+    put("virgin", "virgin", -1.9, 14.42, 180, lines=[[.052, "MOTHER AND CHILD"], [.036, "“Behold the handmaid of the Lord.”"], [.030, "Luke 1:38"]], at=[0, .49, .312])
+    put("prie_dieu", "prie_dieu", -1.9, 13.46, 0)
+    put("votives", "votives", -3.8, 14.42, 180)
+    doc("candle_card", "candles", -5.0, 14.80, 1.28, 180, standing=True, fixed=True)
+    # The verger's book and the guide, seen from the elevator, with their backs to the arcade
+    put("round_desk", "round_desk", -2.92, 4.46, 180)
+    flames.append((-2.92 + .37, 1.35, 4.46 + .20, .06))
+    put("guide", "guide", 2.80, 4.46, 180)
+    # The Stations of the Cross, one to a pier
+    along = [5.7, 1.9, -1.9, -5.7, -9.5, -13.3, -16.65]
+    for i in range(14):
+        put(f"station_{i + 1}", "station", along[i] if i < 7 else along[13 - i], NORTH_LINE - .425 if i < 7 else SOUTH_LINE + .425, 180 if i < 7 else 0, 1.02, number=i + 1)
+    put("crucifix", "crucifix", -1.9, NORTH_LINE + .425, 0, 1.16)
     # The pulpit and hymn boards. The great Bible at 0.58, 6.35 is the `bible` area's.
     put("pulpit", "pulpit", *PULPIT)
-    put("hymn_board_north", "hymn_board", -5.7, 5.325, 0, 1.62, rows=[222, 27, 277])
-    put("hymn_board_south", "hymn_board", -5.7, 10.975, 180, 1.62, rows=[222, 27, 277])
+    put("hymn_board_north", "hymn_board", -5.7, 5.325, 0, 1.62, rows=[61, 67, 27])
+    put("hymn_board_south", "hymn_board", -5.7, 10.975, 180, 1.62, rows=[61, 67, 27])
     # The labyrinth
     put("labyrinth", "labyrinth", *LABYRINTH)
-    doc("labyrinth_card", "labyrinth", -14.02, 5.32, 1.25, 0, lying=False, fixed=True)
+    doc("labyrinth_card", "labyrinth", -14.02, 5.32, 1.25, 0, standing=True, fixed=True)
     # The font and its book
     put("font", "font", *FONT)
     put("font_book", "font_book", *FONT_BOOK, 180 + 25)
-    doc("font_note", "font_note", -15.30, 14.80, 1.32, 180, lying=False, fixed=True)
+    doc("font_note", "font_note", -15.30, 14.80, 1.32, 180, standing=True, fixed=True)
     put("bench_font", "bench", -14.975, 14.45, 180)
     # West doors and what stands by them
     put("west_doors", "west_doors", -19.85, MIDDLE, 90)
     put("staff", "staff", -19.85, 5.75, 90)
     put("chair", "chair", -19.45, 5.02, 90)
     put("alms", "alms", -19.55, 10.65, 90)
-    doc("alms_card", "alms", -19.83, 10.65, 1.50, 90, lying=False, fixed=True)
-    put("cat_bed", "cat_bed", -19.35, 1.95, 60)
-    doc("cat_note", "cat", -19.83, 2.05, 1.05, 90, lying=False, fixed=True)
-    put("board", "board", -18.0, 1.46, 0, 1.12)
-    for id, x, y, turn in (("rota", -18.38, 1.62, 0), ("lost", -17.98, 1.68, 0), ("choir", -17.62, 1.60, 0)):
-        doc(f"notice_{id}", id, x, 1.502, y, 0, lying=False, fixed=True)
-    put("table", "table", -18.0, 1.72)
-    doc("service", "service", -17.64, 1.72, .832)
-    doc("welcome", "welcome", -18.28, 1.74, .782, 6)
-    # Benches in the south aisle, and memorials
+    doc("alms_card", "alms", -19.83, 10.65, 1.50, 90, standing=True, fixed=True)
+    put("pieta", "pieta", -19.42, 2.75, 90, lines=[[.052, "THE BODY OF CHRIST"], [.040, "in the arms of his mother"], [.032, "John 19:38-40"]], at=[0, .47, .312])
+    put("prie_dieu_pieta", "prie_dieu", -18.42, 2.75, 270)
+    doc("pieta_card", "pieta", -19.83, 3.55, 1.30, 90, standing=True, fixed=True)
+    put("board", "board", -17.55, 1.46, 0, 1.12)
+    for id, x, y in (("times", -18.00, 1.61), ("christmas", -17.67, 1.635), ("rota", -17.37, 1.65), ("choir", -17.08, 1.68)):
+        doc(f"notice_{id}", id, x, 1.502, y, 0, standing=True, fixed=True)
+    put("table", "table", -17.55, 1.72)
+    doc("service", "service", -17.19, 1.72, .832)
+    doc("welcome", "welcome", -17.83, 1.74, .782, 6)
+    # Benches in the south aisle, statues between them, and memorials
     put("bench_a", "bench", -7.6, 14.48, 180)
     put("bench_b", "bench", -11.4, 14.48, 180)
-    for who, kind, x, z, yaw in (("eleven", "tablet_gable", -5.0, 1.45, 0), ("marrow", "tablet_wide", -3.1, 1.45, 0), ("odalisque", "tablet_wide", -7.0, 1.45, 0),
-                                 ("lisk", "tablet_arch", -5.7, 14.85, 180), ("pye", "tablet_gable", -9.5, 14.85, 180), ("crane", "tablet_arch", -13.3, 14.85, 180), ("cat", "tablet_arch", -19.85, 3.55, 90)):
-        put(f"tablet_{who}", kind, x, z, yaw, 1.95, who=who, pale=kind == "tablet_wide")
+    put("veronica", "veronica", -5.7, 14.56, 180, lines=[[.042, "SAINT VERONICA"]], at=[0, .56, .242])
+    put("anne", "anne", -9.5, 14.56, 180, lines=[[.042, "SAINT ANNE"], [.030, "and her daughter Mary"]], at=[0, .58, .242])
+    for who, kind, x, z, yaw in (("dedication", "keys", -3.7, 1.45, 0), ("arden", "tall", -6.3, 1.45, 0), ("war", "wide", 3.7, 1.45, 0), ("hallam", "small", 6.3, 1.45, 0), ("margaret", "small", -13.3, 14.85, 180)):
+        put(f"tablet_{who}", "tablet_" + kind, x, z, yaw, 1.72, who=who, slab=list(TABLETS[kind]))
     put("flames", "flames", 0, 0, points=[rn(c) for p in flames for c in p])
 
     g = lambda id, *q, **k: glow("nave_" + id, *q, **{"storey": NAVE, **k})
-    lights = [g("votives", 0, 13.95, 1.5, 1.2, 5.0), g("pew_light", -2.9, MIDDLE, 1.75, .5, 3.4, rep=(3, 1, -1.96, 0)), g("desk", -2.3, 3.6, 1.7, .35, 2.6), g("font", -18.1, 12.2, 2.9, .8, 4.6), g("doors", -18.6, MIDDLE, 2.9, .8, 5.0), g("porch", -15.4, MIDDLE, 3.1, .7, 5.0),
+    lights = [g("votives", -3.4, 13.7, 1.6, 1.1, 4.6), g("nativity", 0, 13.6, 1.7, .9, 3.6), g("tablets", -5.0, 2.6, 2.6, .6, 4.0), g("tablets_east", 5.0, 2.6, 2.6, .6, 4.0), g("pieta", -18.5, 3.2, 2.0, .5, 3.0), g("pew_light", -2.9, MIDDLE, 1.75, .5, 3.4, rep=(3, 1, -1.96, 0)), g("desk", -2.6, 3.7, 1.7, .35, 2.6), g("font", -18.1, 12.2, 2.9, .8, 4.6), g("doors", -18.6, MIDDLE, 2.9, .8, 5.0), g("porch", -15.4, MIDDLE, 3.1, .7, 5.0),
               g("board", -18.0, 2.6, 2.5, .5, 3.6), g("pulpit", -2.0, 9.6, 3.0, .5, 3.4), g("south_aisle", -11.4, 13.0, 2.9, .5, 4.6, rep=(3, 1, 3.8, 0)), g("labyrinth", LABYRINTH[0], MIDDLE, 2.6, .5, 5.0)]
     return {"props": a, "lights": lights}
 
 
 VIEWS = [
-    {"name": "arrival", "level": 76, "at": [0, 1.67, 1.9], "yaw": 180, "pitch": 6},
+    {"name": "arrival", "level": 76, "at": [0, 1.67, 1.9], "yaw": 180, "pitch": 4},
     {"name": "east", "level": 76, "at": [-14.9, 1.67, 8.15], "yaw": 270, "pitch": 6},
     {"name": "west", "level": 76, "at": [1.6, 1.67, 8.15], "yaw": 90, "pitch": 6},
-    {"name": "candles", "level": 76, "at": [-.5, 1.67, 12.6], "yaw": 170, "pitch": -8},
+    {"name": "nativity", "level": 76, "at": [-.4, 1.67, 12.3], "yaw": 180, "pitch": -8},
+    {"name": "virgin", "level": 76, "at": [-2.7, 1.67, 12.35], "yaw": 180, "pitch": -4},
+    {"name": "stations", "level": 76, "at": [-3.8, 1.67, 13.4], "yaw": 60, "pitch": -2},
+    {"name": "station", "level": 76, "at": [-5.7, 1.60, 3.5], "yaw": 180, "pitch": -2},
+    {"name": "crucifix", "level": 76, "at": [-2.6, 1.67, 8.15], "yaw": 345, "pitch": 6},
+    {"name": "wall", "level": 76, "at": [-4.9, 1.67, 3.3], "yaw": 0, "pitch": 2},
+    {"name": "war", "level": 76, "at": [4.5, 1.67, 3.4], "yaw": 0, "pitch": 2},
+    {"name": "statues", "level": 76, "at": [-7.4, 1.67, 12.4], "yaw": 150, "pitch": 0},
     {"name": "narthex", "level": 76, "at": [-14.6, 1.67, 9.6], "yaw": 100, "pitch": 2},
-    {"name": "font", "level": 76, "at": [-15.6, 1.67, 12.3], "yaw": 118, "pitch": -2},
+    {"name": "doors", "level": 76, "at": [-17.6, 1.67, 7.6], "yaw": 90, "pitch": -4},
+    {"name": "pieta", "level": 76, "at": [-17.2, 1.67, 3.5], "yaw": 72, "pitch": -6},
+    {"name": "board", "level": 76, "at": [-17.6, 1.67, 3.3], "yaw": 0, "pitch": -4},
+    {"name": "font", "level": 76, "at": [-15.9, 1.67, 13.6], "yaw": 84, "pitch": -4},
     {"name": "pulpit", "level": 76, "at": [-5.2, 1.67, 8.15], "yaw": 235, "pitch": 4},
     {"name": "labyrinth", "level": 76, "at": [-7.4, 3.5, 8.15], "yaw": 90, "pitch": -38},
     {"name": "pews", "level": 76, "at": [-6.6, 1.67, 8.15], "yaw": 325, "pitch": -20},
-    {"name": "hymns", "level": 76, "at": [-5.7, 1.67, 6.7], "yaw": 0, "pitch": 4},
-    {"name": "guide", "level": 76, "at": [1.62, 1.75, 3.3], "yaw": 180, "pitch": -48},
-    {"name": "wall", "level": 76, "at": [-5.0, 1.67, 3.9], "yaw": 0, "pitch": 2},
+    {"name": "guide", "level": 76, "at": [2.8, 1.75, 3.7], "yaw": 180, "pitch": -48},
 ]

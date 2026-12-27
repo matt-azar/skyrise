@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a1195ffa757871ec7210c83ec3b8eea7 as a721b66b334bd7e658675d02889ea60c
+
+[ext_resource type="Script" path="res://game/props/cathedral/treasury_picture.gd" id="ext_1"]
+
+[node name="CathedralTreasuryPictureResurrection" type="StaticBody3D" unique_id=2041362428]
+script = ExtResource("ext_1")

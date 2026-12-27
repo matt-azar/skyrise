@@ -1,7 +1,7 @@
 class_name CathedralCloisterThurible
 extends Prop
-## The thurible on its hook, with charcoal, a taper and three kinds of incense. Lit and filled, it can
-## be swung with the mouse, or carried about the church on its chain. A good swing is wide and even.
+## The thurible on its hook, with charcoal, matches and three kinds of incense. Lit and filled, it can be
+## swung with the mouse, or carried about the church on its chain. A good swing is wide and even.
 
 const HOOK := Vector3(0.17, 1.875, 0.05)
 const CHAIN := 0.62
@@ -11,9 +11,9 @@ const NEEDED := 8
 const WIDE := 0.42 # A swing this wide counts, in radians.
 const TOO_WIDE := 1.75
 const INCENSE := {
-	"sund": ["Sund", "#c9b07a", "It smells of peat, pine and salt."],
+	"frankincense": ["Frankincense", "#c9b07a", "It smells of resin and lemon."],
+	"myrrh": ["Myrrh", "#8a4a32", "It smells warm and bitter."],
 	"rose": ["Rose", "#a86a5e", "It smells of roses."],
-	"plain": ["Plain", "#b8a88a", "It smells of frankincense."],
 }
 const COAL := 1
 const LIT := 2
@@ -49,15 +49,15 @@ func _ready() -> void:
 	handle("Put charcoal in the thurible", Vector3(0.2, 0.22, 0.2), Vector3(-0.42, 0.96, -0.04), _coal)
 	# A box of long matches, and the jars
 	var made := BowlingAssembly.new()
-	made.box(Vector3(0.14, 0.025, 0.05), Vector3(-0.2, 0.885, 0.1), "#24386e r0.7")
+	made.box(Vector3(0.14, 0.025, 0.05), Vector3(-0.2, 0.885, 0.1), "#7a2a22 r0.7")
 	made.box(Vector3(0.142, 0.012, 0.03), Vector3(-0.2, 0.885, 0.1), "#c79a45 r0.6")
 	var x := 0.0
 	for id: String in INCENSE:
 		var at := Vector3(-0.17 + x * 0.115, 0.872, -0.08)
-		made.lathe([Vector2(0, 0), Vector2(0.036, 0), Vector2(0.042, 0.02), Vector2(0.036, 0.055), Vector2(0.04, 0.062), Vector2(0.034, 0.062), Vector2(0.03, 0.045), Vector2(0, 0.045)], at, "#4d6a86 r0.25")
+		made.lathe([Vector2(0, 0), Vector2(0.036, 0), Vector2(0.042, 0.02), Vector2(0.036, 0.055), Vector2(0.04, 0.062), Vector2(0.034, 0.062), Vector2(0.03, 0.045), Vector2(0, 0.045)], at, "#e2dcc8 r0.3")
 		made.lathe([Vector2(0, 0), Vector2(0.03, 0), Vector2(0, 0.012)], at + Vector3(0, 0.045, 0), String(INCENSE[id][1]) + " r1")
-		handle("Spoon in %s incense" % String(INCENSE[id][0]) if id != "plain" else "Spoon in plain incense", Vector3(0.11, 0.14, 0.14), at + Vector3(0, 0.05, 0), _spoon.bind(id))
-		var tag := words(String(INCENSE[id][0]), 0.018, at + Vector3(0, 0.03, 0.044), Color("e8dcbd"), "hand")
+		handle("Spoon in %s" % (String(INCENSE[id][0]).to_lower() + (" incense" if id == "rose" else "")), Vector3(0.11, 0.14, 0.14), at + Vector3(0, 0.05, 0), _spoon.bind(id))
+		var tag := words(String(INCENSE[id][0]), 0.013, at + Vector3(0, 0.03, 0.044), Color("33231a"), "serif")
 		tag.visibility_range_end = 3.0
 		x += 1.0
 	made.lathe([Vector2(0, 0), Vector2(0.013, 0.002), Vector2(0.015, 0.008), Vector2(0, 0.005)], Vector3(0.0, 0.872, 0.09), CathedralCloister.SILVER)
@@ -74,42 +74,22 @@ func _ready() -> void:
 
 ## Builds the bowl, its lid and its chains, hanging from a node. Returns the lid.
 static func shape(under: Node3D) -> Node3D:
-	const SILVER_ := "#a9adb4 r0.28 m0.95"
-	var made := BowlingAssembly.new()
 	var foot := -CHAIN - 0.07
-	made.lathe([Vector2(0, 0), Vector2(0.034, 0), Vector2(0.03, 0.01), Vector2(0.014, 0.018), Vector2(0.018, 0.026), Vector2(0.05, 0.045), Vector2(0.062, 0.075), Vector2(0.064, 0.086), Vector2(0.056, 0.086), Vector2(0.048, 0.06), Vector2(0, 0.045)], Vector3(0, foot, 0), SILVER_)
-	for i: int in 3:
-		var a := i * TAU / 3.0
-		var out := Vector3(cos(a), 0, sin(a))
-		made.tube([out * 0.064 + Vector3(0, foot + 0.08, 0), out * 0.05 + Vector3(0, -CHAIN * 0.5, 0), out * 0.016 + Vector3(0, -0.03, 0)], 0.0022, SILVER_, 5)
-		made.ball(Vector3.ONE * 0.012, out * 0.064 + Vector3(0, foot + 0.082, 0), SILVER_)
-	made.lathe([Vector2(0, 0), Vector2(0.024, 0.002), Vector2(0.02, 0.01), Vector2(0, 0.016)], Vector3(0, -0.035, 0), SILVER_)
-	var ring_: Array[Vector3] = []
-	for i: int in 13:
-		ring_.append(Vector3(cos(i * TAU / 12.0) * 0.014, sin(i * TAU / 12.0) * 0.014 - 0.012, 0))
-	made.tube(ring_, 0.0022, SILVER_, 5)
 	var body := MeshInstance3D.new()
-	body.mesh = made.build()
+	body.mesh = LibThings.mesh("cloister_thurible", "bowl", "cathedral")
 	body.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	under.add_child(body)
-	var lid := Node3D.new()
+	var lid := MeshInstance3D.new()
 	lid.name = "Lid"
-	lid.position = Vector3(0, foot + 0.086, 0)
+	lid.mesh = LibThings.mesh("cloister_thurible", "lid", "cathedral")
+	lid.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+	lid.position = Vector3(0, foot + 0.088, 0)
 	under.add_child(lid)
-	var top := BowlingAssembly.new()
-	top.lathe([Vector2(0.062, 0), Vector2(0.064, 0.006), Vector2(0.055, 0.02), Vector2(0.034, 0.04), Vector2(0.036, 0.046), Vector2(0.026, 0.066), Vector2(0.01, 0.085), Vector2(0.012, 0.094), Vector2(0, 0.102)], Vector3.ZERO, SILVER_)
-	for i: int in 6: # The holes the smoke leaves by
-		var a := i * TAU / 6.0
-		top.ball(Vector3(0.012, 0.018, 0.012), Vector3(cos(a) * 0.043, 0.031, sin(a) * 0.043), "#17130f r1")
-	var cover := MeshInstance3D.new()
-	cover.mesh = top.build()
-	cover.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
-	lid.add_child(cover)
 	var coals := MeshInstance3D.new()
 	coals.name = "Glow"
 	var heap := BowlingAssembly.new()
 	for i: int in 4:
-		heap.cylinder(0.016, 0.012, Vector3(cos(i * 1.7) * 0.02, foot + 0.062 + 0.004 * (i % 2), sin(i * 1.7) * 0.02), "#ffffff r1", Vector3(8 * i, 0, 5))
+		heap.cylinder(0.016, 0.012, Vector3(cos(i * 1.7) * 0.02, foot + 0.066 + 0.004 * (i % 2), sin(i * 1.7) * 0.02), "#ffffff r1", Vector3(8 * i, 0, 5))
 	coals.mesh = heap.build()
 	coals.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	under.add_child(coals)
@@ -168,7 +148,7 @@ func _show() -> void:
 	_censer.visible = not _away
 	_glow.visible = stage >= COAL
 	_glow.material_override = Blocks.material("#ff5a1e g2.4" if stage >= LIT else "#1b1a1a r1")
-	_lid.position.y = -CHAIN + 0.016 + (0.12 if stage in [COAL, LIT] else 0.0)
+	_lid.position.y = -CHAIN + 0.018 + (0.12 if stage in [COAL, LIT] else 0.0)
 	_smoke.emitting = stage >= FILLED and not _away
 	_smoke.visible = _smoke.emitting
 	CathedralCloister.allow(_station, stage >= FILLED and not _away)
@@ -238,7 +218,7 @@ func _turned() -> void:
 	swings += 1
 	sound("cathedral_cloister_chink", HAND + Vector3(0, -0.4, 0), -12.0 + minf(wide, 1.0) * 5.0, randf_range(0.95, 1.06))
 	if swings == NEEDED:
-		Captions.say(self, "The incense is burning well.")
+		Captions.say(self, "The incense is burning well. It is swung at the altar on feast days, as a sign of prayer rising to God.")
 		Cathedral.keep(self, "incense")
 
 

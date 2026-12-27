@@ -4,7 +4,7 @@ class_name CathedralOrganStops
 
 const FILE := "res://data/cathedral/organ_stops.json"
 const ORDER: Array[String] = ["pedal", "choir", "great", "swell"]
-const NAMELESS := "nameless"
+const NAMELESS := "nameless" ## The Echo, which sounds in the crypt. Saves know it by this name.
 
 static var _data: Dictionary = {}
 static var _by_id: Dictionary[String, Dictionary] = {}
@@ -40,6 +40,6 @@ static func one(id: String) -> Dictionary:
 
 static func title(id: String) -> String:
 	if id == NAMELESS:
-		return "No name"
+		return "Echo"
 	var what := one(id)
 	return String(what.name) + (" " + String(what.feet) if not String(what.get("feet", "")).is_empty() else "") if not what.is_empty() else id

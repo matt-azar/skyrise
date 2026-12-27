@@ -156,7 +156,7 @@ func test_cathedral_choir_candle_for_each_duty() -> void:
 	var here := cathedral()
 	here.restore({})
 	equal(candles.lit, 0, "candles at first")
-	Cathedral.keep(candles, "spring")
+	Cathedral.keep(candles, "candle")
 	equal(candles.lit, 1, "one duty")
 	equal(candles._flames.multimesh.visible_instance_count, 1, "flames")
 	await stand(candles, Vector3(-1.5, 0, 0))
@@ -166,8 +166,14 @@ func test_cathedral_choir_candle_for_each_duty() -> void:
 	for id: String in Cathedral.ROUND:
 		Cathedral.keep(candles, id)
 	equal(candles.lit, 24, "all")
-	await wait_until(func() -> bool: return candles._lamp_flame.visible, 6.0, "the lamp to light itself")
-	check(candles.is_home, "nobody came home")
+	check(not candles._middle.visible, "the large candle lit itself")
+	await stand(candles, Vector3(-1.5, 0, 0))
+	await use(_find(candles, "Christmas"), "the large candle")
+	check(candles.is_crowned and candles._middle.visible, "the large candle is not lit")
+	var state: Variant = JSON.parse_string(JSON.stringify(candles.capture()))
+	candles.restore(false)
+	candles.restore(state)
+	check(candles._middle.visible, "the large candle was not kept")
 	here.restore({})
 
 
@@ -187,6 +193,28 @@ func test_cathedral_choir_lamp_and_press() -> void:
 	await get_tree().create_timer(0.8).timeout
 	await use(_find(press, "Look through"), "the part books")
 	check(not Captions.showing(game.player).is_empty(), "nothing was in them")
-	var basin := await enter("ChoirPiscina")
+	var basin := await enter("ChoirCredence")
 	await stand(basin, Vector3(0, 0, 0.9))
-	await use(_find(basin, "Rinse"), "the basin")
+	await use(_find(basin, "Wash"), "the basin")
+
+
+func test_cathedral_choir_loudspeakers() -> void:
+	var desk := await enter("ChoirDesk") as CathedralChoirDesk
+	desk.set_level("tenor", 0.5, true)
+	var heard := 0
+	for each: Node in get_tree().get_nodes_in_group(CathedralChoirStalls.GROUP):
+		var stalls := each as CathedralChoirStalls
+		for part: String in stalls._meters:
+			heard += 1
+			var case := (stalls._meters[part][0] as Node3D).get_parent() as Node3D
+			check(case.global_position.distance_to(desk.to_global(CathedralChoirDesk.PLACES[part])) < 0.4, "the %s are not heard from their loudspeaker" % part)
+			equal((stalls._meters[part] as Array).filter(func(dot: Node3D) -> bool: return dot.visible).size(), 2 if part == "tenor" else 0, "lights of the " + part)
+	equal(heard, 4, "loudspeakers")
+
+
+func test_cathedral_choir_rail() -> void:
+	var rail := await enter("ChoirRailNorth")
+	var places := rail.find_children("*", "Seat", true, false)
+	equal(places.size(), 3, "places to kneel")
+	for place: Node in places:
+		equal((place as Seat).prompt, "Kneel", "prompt")

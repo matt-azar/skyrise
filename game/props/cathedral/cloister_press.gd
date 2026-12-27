@@ -1,15 +1,15 @@
 class_name CathedralCloisterPress
 extends Prop
-## A press of wide drawers, one for each color of the year. What is in the open one can be hung on
-## the stand beside it.
+## The vestment press. Each wide drawer holds the chasuble and stole for one color of the church's year,
+## laid flat. What is in the open one can be hung on the stand beside it.
 
-const COLORS: Array[Array] = [ # Id, the label, the cloth, what to know about it
-	["white", "White", "#cfc8b6", "White, for feasts."],
-	["blue", "Blue", "#0f2260", "Blue, for Saint Maren’s day, December 13."],
-	["red", "Red", "#6e1018", "Red, for martyrs. The lining has been mended."],
-	["green", "Green", "#17402a", "Green, for ordinary Sundays."],
-	["violet", "Violet", "#33194e", "Violet, for Advent and Lent. The hem is worn."],
-	["rose", "Rose", "#9a4a58", "Rose, for two Sundays a year."],
+const COLORS: Array[Array] = [ # Id, the label, the cloth, when it is worn
+	["white", "White", "#e6dfcc", "White, for Christmas, Easter, and the feasts of Our Lady."],
+	["red", "Red", "#8c1018", "Red, for Pentecost and for the feasts of martyrs."],
+	["green", "Green", "#1d5a34", "Green, for the ordinary Sundays of the year."],
+	["violet", "Violet", "#45206a", "Violet, for Advent and Lent."],
+	["rose", "Rose", "#c77a86", "Rose, for one Sunday in Advent and one in Lent."],
+	["black", "Black", "#1b1a1d", "Black, for Good Friday and for funerals."],
 ]
 const WIDE := 1.94
 const HIGH := 0.146
@@ -20,9 +20,6 @@ var _drawers: Array[Node3D] = []
 var _folded: Array[Node3D] = []
 var _pulls: Array[Interactable] = []
 var _hang: Interactable
-
-static var _cloths: Dictionary[String, StandardMaterial3D] = {}
-
 
 func _ready() -> void:
 	add_to_group(&"cathedral_press")
@@ -41,9 +38,18 @@ func _ready() -> void:
 		tag.shaded = true
 		tag.visibility_range_end = 6.0
 		var inside := pivot(Vector3(0, 0.018, 0), drawer)
-		var folds := part(LibThings.cathedral("folded_cope", "Cloth"), Vector3.ZERO, inside)
-		folds.material_override = cloth(COLORS[i][0])
-		part(LibThings.cathedral("folded_cope", "Bands"), Vector3.ZERO, inside)
+		# The chasuble lies on its face, so that the cross on its back shows.
+		var robe := part(CathedralCloister.scan("cathedral_cloister_chasuble"), Vector3.ZERO, inside)
+		robe.basis = Basis(Vector3(0, 0, 1), Vector3(-1, 0, 0), Vector3(0, -1, 0)).scaled_local(Vector3(1, 1, 0.13))
+		robe.position = Vector3(0.93, 0.030, -0.02)
+		robe.material_override = cloth(COLORS[i][0])
+		var stole := part(LibThings.mesh("cloister_stole", "cloth", "cathedral"), Vector3(-0.52, 0.004, 0.0), inside)
+		stole.rotation.y = PI / 2.0
+		stole.scale = Vector3(0.58, 1, 1.0)
+		stole.material_override = Blocks.material(String(COLORS[i][2]) + " r0.75")
+		var trim := part(LibThings.mesh("cloister_stole", "gold", "cathedral"), Vector3(-0.52, 0.004, 0.0), inside)
+		trim.rotation.y = PI / 2.0
+		trim.scale = stole.scale
 		inside.hide()
 		_drawers.append(drawer)
 		_folded.append(inside)
@@ -52,17 +58,11 @@ func _ready() -> void:
 	_ask()
 
 
-static func cloth(id: String) -> StandardMaterial3D:
-	if not _cloths.has(id):
-		var made := (load("res://art/materials/cathedral_cobalt_loose.tres") as StandardMaterial3D).duplicate() as StandardMaterial3D
-		for row: Array in COLORS:
-			if row[0] == id:
-				made.albedo_color = Color(String(row[2])).srgb_to_linear().lightened(0.12) if id != "blue" else Color(0.06, 0.12, 0.4)
-		if id == "white":
-			made.albedo_texture = null
-			made.albedo_color = Color("cfc8b6")
-		_cloths[id] = made
-	return _cloths[id]
+static func cloth(id: String) -> ShaderMaterial:
+	for row: Array in COLORS:
+		if row[0] == id:
+			return CathedralCloister.vestment(Color(String(row[2])))
+	return cloth("white")
 
 
 func pull(i: int) -> void:
@@ -88,7 +88,7 @@ func _ask() -> void:
 		_pulls[i].prompt = ("Close " if i == open else "Open ") + "the %s drawer" % String(COLORS[i][1]).to_lower()
 	CathedralCloister.allow(_hang, open >= 0)
 	if open >= 0:
-		_hang.prompt = "Hang the %s cope on the stand" % String(COLORS[open][1]).to_lower()
+		_hang.prompt = "Hang the %s chasuble on the stand" % String(COLORS[open][1]).to_lower()
 		_hang.position = Vector3(0, _drawers[open].position.y + 0.1, 1.08)
 
 

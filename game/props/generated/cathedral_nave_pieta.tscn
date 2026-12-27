@@ -1,0 +1,61 @@
+[gd_scene format=3]
+; built from 0c4cbf6ce2e65dbd74b3350bd11be1f5 as 953ca9cf08a0ecba33940c7ccef3f244
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral_nave_marble/cathedral_nave_marble.gltf" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/cathedral_nave_stone/cathedral_nave_stone.glb" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/cathedral/nave_plate.gd" id="ext_3"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.9, 0.64, 0.74)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.7, 1.2, 0.5)
+
+[node name="CathedralNavePieta" type="StaticBody3D" unique_id=1463418105]
+script = ExtResource("ext_3")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24, 0)
+shape = SubResource("box_2")
+
+[node name="CathedralNaveStone2" parent="." unique_id=273267279 instance=ExtResource("ext_2")]
+
+[node name="tablet_keys" parent="CathedralNaveStone2" index="0" unique_id=2041465176]
+visible = false
+
+[node name="tablet_wide" parent="CathedralNaveStone2" index="1" unique_id=2041900069]
+visible = false
+
+[node name="tablet_tall" parent="CathedralNaveStone2" index="2" unique_id=2041783817]
+visible = false
+
+[node name="tablet_small" parent="CathedralNaveStone2" index="3" unique_id=806106325]
+visible = false
+
+[node name="station" parent="CathedralNaveStone2" index="4" unique_id=13685571]
+visible = false
+
+[node name="honor" parent="CathedralNaveStone2" index="5" unique_id=769676871]
+visible = false
+
+[node name="pedestal_slim" parent="CathedralNaveStone2" index="7" unique_id=231646343]
+visible = false
+
+[node name="font" parent="CathedralNaveStone2" index="8" unique_id=999380600]
+visible = false
+
+[node name="cover" parent="CathedralNaveStone2" index="9" unique_id=763755648]
+visible = false
+
+[node name="CathedralNaveMarble3" parent="." unique_id=528575802 instance=ExtResource("ext_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 0)
+
+[node name="madonna" parent="CathedralNaveMarble3" index="0" unique_id=1817332170]
+visible = false
+
+[editable path="CathedralNaveStone2"]
+[editable path="CathedralNaveMarble3"]

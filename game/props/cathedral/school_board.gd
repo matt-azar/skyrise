@@ -17,8 +17,8 @@ const SCALE: Array[int] = [0, 2, 4, 5, 7, 9, 11]
 const BEAT := 0.46
 const CHALK := "#e9e7dc r0.95 g0.12"
 const HINT := "[Click] or [E]  Write or rub out a note      [Space]  Sing it      [V]  Voices or bells      [X]  Wipe the board"
-## An exercise of Dr. Hale's, a step for each column, or -1.
-const EXERCISE: Array[int] = [4, 5, 6, 7, 8, 6, 4, -1, 7, 6, 5, 4, 3, 5, 4, -1]
+## The first line of "Adeste Fideles," a step for each column, or -1.
+const EXERCISE: Array[int] = [7, 7, -1, 4, 7, 8, -1, 4, -1, 9, 8, 9, 10, 9, -1, 8]
 const BELLS: Dictionary = {62: "cathedral_school_bell_62", 67: "cathedral_school_bell_67", 71: "cathedral_school_bell_71", 74: "cathedral_school_bell_74"}
 
 var notes: Dictionary[Vector2i, bool] = {}

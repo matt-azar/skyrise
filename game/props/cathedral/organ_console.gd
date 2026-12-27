@@ -1,6 +1,6 @@
 class_name CathedralOrganConsole
 extends Prop
-## The console of the great organ: three manuals, pedals, forty-one knobs and one without a name, couplers,
+## The console of the great organ: three manuals, pedals, forty-two knobs, couplers,
 ## pistons, a swell and a crescendo pedal, a book of music, and pushes that let the organ play by itself,
 ## teach, record and repeat. The player sits on +Z. The still woodwork is in tools/floors/cathedral_organ.py.
 ##
@@ -38,12 +38,12 @@ const BOOK_LEAN := -0.34
 const PAGE := Vector2(0.215, 0.2795)
 const SHOES := Vector3(0, 0.27, 0.015)
 const PUSHES: Array[String] = ["play", "learn", "record", "hear"]
-const OPENINGS: Array[String] = ["contents", "toccata", "canon", "heaven", "adorn", "weep", "saviour", "prelude", "finale", "rejoicing", "passacaglia", "hundredth", "greensleeves", "rose", "praise", "own"]
+const OPENINGS: Array[String] = ["contents", "hundredth", "praise", "rose", "greensleeves", "saviour", "heaven", "adorn", "weep", "rejoicing", "prelude", "finale", "canon", "toccata", "passacaglia", "own"]
 const NAMES: Array[String] = ["Pedals", "Choir", "Great", "Swell"]
 const HINT := "[Z]–[/]  [Q]–[ ] ]  Play      [↑] [↓]  Keyboard      [←] [→]  Octave      [A]  Feet      [Space]  Hold      Click knobs, pushes and the book"
 const TAPE_MOST := 6000
 const DUTY_NOTES := 12 # Playing this many by hand is playing the organ.
-const QUIET := 12.0 # Seconds before the nameless stop answers. Long enough that few people wait for it.
+const QUIET := 12.0 # Seconds of silence before the Echo, in the crypt's chapel, answers.
 const NEAR := 11.0
 const LAST := 8 # Notes it is told.
 const GOLD := "#c79a45 r0.35 m0.9"
@@ -540,7 +540,7 @@ func draw_all(ids: Array) -> void:
 	_write([TAPE_STOPS, drawn.keys()])
 
 
-## The nameless stop stays as the player left it.
+## The Echo stays as the player left it.
 func draw_for_roll(ids: Array) -> void:
 	draw_all(ids + ([CathedralOrganStops.NAMELESS] if drawn.has(CathedralOrganStops.NAMELESS) else []))
 
@@ -875,7 +875,7 @@ func _describe(spot: Dictionary) -> String:
 	match what.get_slice(":", 0):
 		"stop":
 			var stop := CathedralOrganStops.one(id)
-			return "" if id == CathedralOrganStops.NAMELESS else CathedralOrganStops.title(id) + ("   " + NAMES[int(stop.division)] if stop.has("division") else "")
+			return CathedralOrganStops.title(id) + "   " + (NAMES[int(stop.division)] if stop.has("division") else "In the crypt")
 		"piston":
 			var names: Array = CathedralOrganStops.data().pistons
 			return "Piston %d" % (int(id) + 1) + ("   " + String(names[int(id)][0]) if _same(pistons[int(id)], names[int(id)][1]) else "   Yours")

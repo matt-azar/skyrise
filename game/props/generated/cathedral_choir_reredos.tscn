@@ -1,15 +1,48 @@
 [gd_scene format=3]
-; built from 2dff791190985cf99cc7192fd015474b as fb081d4f69e775d9e91867ccaaee5cd0
+; built from b22b6c8197cfb5d670008214eabe4bf4 as 60654d6116b56f1931c6c055f8611d78
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral/choir_reredos.glb" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/cathedral_choir_figures/cathedral_choir_figures.gltf" id="ext_2"]
 
 [sub_resource type="BoxShape3D" id="box_1"]
-size = Vector3(3.4, 2.1, 0.26)
+size = Vector3(3.3, 3, 0.26)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.94, 3, 0.44)
 
 [node name="CathedralChoirReredos" type="StaticBody3D" unique_id=2049920325]
 
 [node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0.13)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0.13)
 shape = SubResource("box_1")
 
-[node name="ChoirReredos1" parent="." unique_id=1905132508 instance=ExtResource("ext_1")]
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.06, 1.5, 0.22)
+shape = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.06, 1.5, 0.22)
+shape = SubResource("box_2")
+
+[node name="ChoirReredos3" parent="." unique_id=1905132510 instance=ExtResource("ext_1")]
+
+[node name="CathedralChoirFigures4" parent="." unique_id=542671752 instance=ExtResource("ext_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0425, 1.105, 0.3)
+
+[node name="crucifix" parent="CathedralChoirFigures4" index="0" unique_id=795337751]
+visible = false
+
+[node name="paul" parent="CathedralChoirFigures4" index="2" unique_id=1019563404]
+visible = false
+
+[node name="CathedralChoirFigures5" parent="." unique_id=542671753 instance=ExtResource("ext_2")]
+transform = Transform3D(0.90630776, 0, -0.42261827, 0, 1, 0, 0.42261827, 0, 0.90630776, 2.0425, 1.105, 0.3)
+
+[node name="crucifix" parent="CathedralChoirFigures5" index="0" unique_id=863139128]
+visible = false
+
+[node name="peter" parent="CathedralChoirFigures5" index="1" unique_id=577464475]
+visible = false
+
+[editable path="CathedralChoirFigures4"]
+[editable path="CathedralChoirFigures5"]

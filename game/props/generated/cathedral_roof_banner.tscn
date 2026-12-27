@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 084ab56ffdfd1b726add0a4929c2c6ba as 0ca3a4d2bed372d962da0b6706a787e6
+
+[ext_resource type="Script" path="res://game/props/cathedral/roof_sheet.gd" id="ext_1"]
+
+[node name="CathedralRoofBanner" type="StaticBody3D" unique_id=1667978056]
+script = ExtResource("ext_1")

@@ -1,14 +1,14 @@
 class_name CathedralNaveFontBook
 extends Prop
-## The register of names by the font. The damp gets into it, and the letters wander. The player
-## lifts them one at a time and sets them back in order.
+## The register of baptisms by the font. The cards for the first six baptisms lie in it out of
+## order, and the player sorts them by date. They run down the left page and then the right.
 
 const DATA := "res://data/cathedral/nave_font.json"
 const INK := Color("2a2a48")
+const ROWS := 3 ## Cards on a page.
 
-var entries: Array = []
-var letters: Array[String] = [] ## The names as they stand now.
-var row := 0
+var cards: Array = [] ## In order of date.
+var order: Array[int] = [] ## Which card lies at each place.
 var place := 0
 var held := false
 
@@ -18,18 +18,19 @@ var _leaves: CathedralNaveLeaves
 
 func _ready() -> void:
 	remember()
-	entries = Building.read_json(DATA).entries
-	for entry: Dictionary in entries:
-		letters.append(entry.stands)
+	var data := Building.read_json(DATA)
+	cards = data.cards
+	for i: Variant in data.start:
+		order.append(int(i))
 	var slope := pivot(Vector3(0, 1.043, 0))
 	slope.rotation_degrees.x = 22.0
 	_leaves = CathedralNaveLeaves.make(slope, Vector3.ZERO, Vector2(0.56, 0.40), _paint, "#4a2c1e r0.6")
-	_station = station("Mend the names", "[A] [D]  Choose a letter    [Space]  Lift it or set it down    [W] [S]  Choose a name    [Esc]  Step away",
+	_station = station("Sort the baptism cards", "[W] [A] [S] [D]  Choose a card, or move the one you lifted    [Space]  Lift it or set it down    [Esc]  Step away",
 			Vector3(0.6, 0.35, 0.5), Vector3(0, 1.12, 0.0), Vector3(0, 1.60, 0.36), Vector3(0, 1.055, 0.015))
 	_station.field_of_view = 58.0
 	_station.began.connect(func() -> void:
-		if is_mended():
-			Captions.say(self, "All the names are in order.", 3.0)
+		if is_sorted():
+			Captions.say(self, "The baptism cards are in order of date.", 3.0)
 		_leaves.redraw())
 	_station.finished.connect(func() -> void:
 		held = false
@@ -37,106 +38,92 @@ func _ready() -> void:
 	_station.pressed.connect(_on_pressed)
 
 
-func is_right(i: int) -> bool:
-	return letters[i] == String(entries[i].name)
-
-
-func is_mended() -> bool:
-	return range(entries.size()).all(is_right)
+func is_sorted() -> bool:
+	return range(order.size()).all(func(i: int) -> bool: return order[i] == i)
 
 
 func _on_pressed(event: InputEvent) -> void:
 	if event.is_action_pressed(&"right"):
-		step(1)
+		step(ROWS)
 	elif event.is_action_pressed(&"left"):
+		step(-ROWS)
+	elif event.is_action_pressed(&"back"):
+		step(1)
+	elif event.is_action_pressed(&"forward"):
 		step(-1)
 	elif event.is_action_pressed(&"fire") or event.is_action_pressed(&"interact"):
 		lift()
-	elif event.is_action_pressed(&"forward"):
-		choose(row - 1)
-	elif event.is_action_pressed(&"back"):
-		choose(row + 1)
 
 
-func choose(new_row: int) -> void:
-	if held:
+## Moves to another place, and takes the lifted card with it: the two change places.
+func step(by: int) -> void:
+	var to := place + by
+	if to < 0 or to >= order.size():
 		return
-	row = posmod(new_row, entries.size())
-	place = mini(place, letters[row].length() - 1)
+	if held:
+		var card := order[place]
+		order[place] = order[to]
+		order[to] = card
+	place = to
 	sound("page", _station.position, -20.0, 1.4)
 	_leaves.redraw()
 
 
-## Moves along the name, and takes the lifted letter with it.
-func step(by: int) -> void:
-	var to := place + by
-	if to < 0 or to >= letters[row].length():
-		return
-	if held:
-		var here := letters[row][place]
-		var there := letters[row][to]
-		letters[row][place] = there
-		letters[row][to] = here
-	place = to
-	sound("cathedral_nave_letter", _station.position, -14.0, 1.0 + 0.04 * place)
-	_leaves.redraw()
-
-
 func lift() -> void:
-	if is_right(row) and not held:
-		sound("cathedral_nave_letter", _station.position, -18.0, 0.7)
+	if is_sorted() and not held:
 		return
 	held = not held
-	sound("cathedral_nave_letter", _station.position, -10.0, 1.25 if held else 0.9)
-	if not held and is_right(row):
-		sound("cathedral_nave_ink", _station.position, -6.0, 1.0 + 0.05 * row)
+	sound("cathedral_nave_card", _station.position, -8.0, 1.2 if held else 0.95)
+	if not held:
 		remember()
-		if is_mended():
-			Captions.say(self, "All the names are in order.", 4.0)
+		if is_sorted():
+			Captions.say(self, "The baptism cards are in order of date.", 4.0)
 			Cathedral.keep(self, "font")
-		else:
-			for i: int in range(1, entries.size()):
-				if not is_right((row + i) % entries.size()):
-					row = (row + i) % entries.size()
-					place = 0
-					break
 	_leaves.redraw()
 
 
 func _paint(on: Control) -> void:
 	CathedralNaveLeaves.fill(on)
 	var half := on.size.x / 2.0
-	CathedralNaveLeaves.write(on, "Names given at this font", Vector2(60, 34), half - 120, "serif_bold", 36, Color("7a2a22"), HORIZONTAL_ALIGNMENT_CENTER)
-	CathedralNaveLeaves.write(on, "Letters have come loose. Please reorder them.", Vector2(half + 60, 38), half - 120, "hand", 40, INK, HORIZONTAL_ALIGNMENT_CENTER)
-	for i: int in entries.size():
-		var entry: Dictionary = entries[i]
-		var x := 64.0 if i < 3 else half + 60.0
-		var y := 112.0 + (i % 3) * 292.0
-		var mine := _station != null and _station.in_use() and i == row
-		CathedralNaveLeaves.write(on, entry.year, Vector2(x, y), 200, "serif", 30, Color("5a4c3c"))
-		if is_right(i):
-			CathedralNaveLeaves.write(on, "in order", Vector2(x + 360, y), half - 490, "serif_italic", 28, Color("4a6a4c"), HORIZONTAL_ALIGNMENT_RIGHT)
-		var wide := minf((half - 130.0) / letters[i].length(), 74.0)
-		for n: int in letters[i].length():
-			var at := Vector2(x + n * wide, y + 40)
-			var up := mine and n == place
-			if up:
-				on.draw_rect(Rect2(at + Vector2(0, -2.0 if not held else -14.0), Vector2(wide - 4.0, 82)), Color(0.12, 0.25, 0.58, 0.45 if held else 0.18))
-			var face := Lettering.font("serif_bold")
-			# Letters that have wandered don't stand quite straight.
-			var lean := 0.0 if is_right(i) else sin(n * 2.3 + i) * 7.0
-			on.draw_string(face, at + Vector2(0, 62.0 + lean - (12.0 if up and held else 0.0)), letters[i][n], HORIZONTAL_ALIGNMENT_CENTER, wide, 60, INK)
-		on.draw_line(Vector2(x, y + 126), Vector2(x + half - 130, y + 126), Color("b7a988"), 2.0)
-		CathedralNaveLeaves.write(on, entry.note, Vector2(x, y + 136), half - 130, "serif_italic", 32, Color("3a322a"))
+	CathedralNaveLeaves.write(on, "Register of Baptisms", Vector2(60, 28), half - 120, "serif_bold", 42, Color("7a2a22"), HORIZONTAL_ALIGNMENT_CENTER)
+	CathedralNaveLeaves.write(on, "The earliest date goes first.", Vector2(half + 60, 34), half - 120, "serif_italic", 36, INK, HORIZONTAL_ALIGNMENT_CENTER)
+	var using := _station != null and _station.in_use()
+	for i: int in order.size():
+		if not (using and held and i == place):
+			_paint_card(on, i, using and i == place, false)
+	if using and held:
+		_paint_card(on, place, true, true)
+
+
+func _paint_card(on: Control, i: int, chosen: bool, up: bool) -> void:
+	var card: Dictionary = cards[order[i]]
+	var half := on.size.x / 2.0
+	var box_ := Rect2((58.0 if i < ROWS else half + 58.0), 106.0 + (i % ROWS) * 290.0, half - 116.0, 268.0)
+	var shade := 4.0
+	if up:
+		box_.position += Vector2(-10, -16)
+		shade = 20.0
+	on.draw_rect(Rect2(box_.position + Vector2(shade, shade), box_.size), Color(0.15, 0.1, 0.05, 0.28))
+	on.draw_rect(box_, Color("f3ecd8"))
+	on.draw_rect(box_.grow(-10.0), Color("a98f5c"), false, 2.0)
+	if chosen:
+		on.draw_rect(box_, Color("1f3f94"), false, 8.0)
+	var wide := box_.size.x - 60.0
+	var at := box_.position + Vector2(30, 22)
+	CathedralNaveLeaves.write(on, card.date, at, wide, "serif_bold", 46, Color("7a2a22"), HORIZONTAL_ALIGNMENT_CENTER)
+	CathedralNaveLeaves.write(on, card.name, at + Vector2(0, 72), wide, "hand", 62, INK, HORIZONTAL_ALIGNMENT_CENTER)
+	CathedralNaveLeaves.write(on, "Child of " + String(card.parents), at + Vector2(0, 162), wide, "serif", 32, Color("3a322a"), HORIZONTAL_ALIGNMENT_CENTER)
 
 
 func capture() -> Variant:
-	return {"letters": letters}
+	return {"order": order}
 
 
 func restore(state: Variant) -> void:
-	var saved: Array = (state as Dictionary).get("letters", [])
-	for i: int in mini(saved.size(), entries.size()):
-		if String(saved[i]).length() == letters[i].length():
-			letters[i] = saved[i]
+	var saved: Array = (state as Dictionary).get("order", [])
+	var sorted: Array = saved.map(func(i: Variant) -> int: return int(i))
+	sorted.sort()
+	if sorted == range(cards.size()):
+		for i: int in order.size():
+			order[i] = int(saved[i])
 	_leaves.redraw()

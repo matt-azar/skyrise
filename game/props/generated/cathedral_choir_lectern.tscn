@@ -1,0 +1,17 @@
+[gd_scene format=3]
+; built from be2f964d121da8023854ea26ecad255a as cbfa3a5d0a6a177b3aa111deeab6f6ee
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/choir_lectern.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/cathedral/choir_lectern.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.56, 1.25, 0.46)
+
+[node name="CathedralChoirLectern" type="StaticBody3D" unique_id=726314878]
+script = ExtResource("ext_2")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.625, 0)
+shape = SubResource("box_1")
+
+[node name="ChoirLectern1" parent="." unique_id=1175825717 instance=ExtResource("ext_1")]

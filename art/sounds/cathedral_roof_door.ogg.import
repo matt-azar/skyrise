@@ -2,13 +2,12 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
-uid="uid://din4vde8oahwn"
-path="res://.godot/imported/cathedral_roof_door.ogg-28068e5eb8a4516827ee5d7939041a94.oggvorbisstr"
+uid="uid://ddqkbleut8b4c"
+valid=false
 
 [deps]
 
 source_file="res://art/sounds/cathedral_roof_door.ogg"
-dest_files=["res://.godot/imported/cathedral_roof_door.ogg-28068e5eb8a4516827ee5d7939041a94.oggvorbisstr"]
 
 [params]
 

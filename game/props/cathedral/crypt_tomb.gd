@@ -1,87 +1,58 @@
-class_name CathedralCryptTomb
+class_name CathedralCryptTombCandle
 extends Prop
-## A founder, worn smooth. Calling on all six in the order of their lives, with a sprig for each,
-## is one of the verger's duties. What each remembers says who was there before.
+## The candle that stands beside a bishop's tomb. Lighting all four is one of the verger's duties.
 
 const GROUP := &"cathedral_crypt_tomb"
-const WHO: Array[String] = ["the boatman", "the mason", "the abbess", "the carpenter", "the bellfounder", "the lampkeeper"]
-const NOW: Array[String] = ["The boatman, first.", "The mason, second.", "The abbess, third.", "The carpenter, fourth.", "The bellfounder, fifth.", "The lampkeeper, sixth."]
+const WHO: Dictionary[String, String] = {
+	"arden": "Bishop Thomas Arden began this cathedral in 1908.",
+	"lisle": "Bishop Edward Lisle consecrated this cathedral in 1931.",
+	"wray": "Bishop Henry Wray gave the cathedral its great Bible.",
+	"margaret": "Margaret Arden founded the choir school.",
+}
 
-@export var order := 0
+@export var bishop := "arden"
+@export var flames: Array = []
+@export var thing := "candle"
 
-var laid := false
-var bloomed := false
+var lit := false
 
-var _candle: MultiMeshInstance3D
-var _sprig: Node3D
+var _fire: MultiMeshInstance3D
+var _halo: MeshInstance3D
+var _handle: Interactable
 
 
 func _ready() -> void:
 	add_to_group(GROUP)
 	remember()
-	var wick: Array[Vector3] = [Vector3(0.40, 0.825, 1.06)]
-	_candle = CathedralCryptFlames.add(self, wick, 1.3)
-	handle("Lay a sprig", Vector3(0.8, 0.34, 1.7), Vector3(0, 0.95, 0.1), func(_player: Player) -> void: _call_on())
+	var at := Vector3(flames[0][0], flames[0][1], flames[0][2])
+	var wick: Array[Vector3] = [at]
+	_fire = CathedralCryptFlames.add(self, wick, 1.8)
+	_halo = CathedralCryptFlames.halo(self, at + Vector3(0, 0.03, 0), 0.4)
+	_handle = handle("", Vector3(0.24, 0.42, 0.24), at - Vector3(0, 0.1, 0), func(_player: Player) -> void: _use())
 	_show()
 
 
-func _call_on() -> void:
-	if laid:
-		Captions.say(self, NOW[order])
-		return
-	if not Hands.has(self, CathedralCryptSprigs.ID):
-		Captions.say(self, "The rosemary is in a jar at the end of the room.")
-		return
-	var before := called()
-	if order != before:
-		Captions.say(self, "Another founder came before %s." % WHO[order])
-		return
-	laid = true
-	sound("cathedral_crypt_sprig", Vector3(0, 0.95, 0), 0.0)
-	sound("cathedral_crypt_light", Vector3(0.4, 0.83, 1.06), -10.0)
-	Captions.say(self, NOW[order])
+func _use() -> void:
+	lit = not lit
+	sound("cathedral_crypt_light" if lit else "cathedral_crypt_out", _handle.position, -8.0, randf_range(0.94, 1.06))
 	_show()
-	if before + 1 == WHO.size():
-		_finish()
-
-
-## How many have been called on.
-func called() -> int:
-	return get_tree().get_nodes_in_group(GROUP).filter(func(each: CathedralCryptTomb) -> bool: return each.laid).size()
-
-
-func _finish() -> void:
-	Hands.of(get_tree().get_first_node_in_group(&"player") as Player).discard()
-	Cathedral.keep(self, "crypt")
-	var here := Cathedral.of(self)
-	for each: CathedralCryptTomb in get_tree().get_nodes_in_group(GROUP):
-		if here != null:
-			here.when_unseen(each, Vector3(0, 1.0, 0), each.bloom)
-
-
-## The sprigs come into flower, once nobody is watching them.
-func bloom() -> void:
-	bloomed = true
-	_show()
+	if not lit:
+		return
+	Captions.say(self, WHO[bishop])
+	if get_tree().get_nodes_in_group(GROUP).all(func(each: CathedralCryptTombCandle) -> bool: return each.lit):
+		Cathedral.keep(self, "crypt")
 
 
 func _show() -> void:
-	_candle.visible = laid
-	if _sprig != null:
-		_sprig.queue_free()
-		_sprig = null
-	if laid:
-		_sprig = CathedralCryptSprigs.make_sprig(bloomed)
-		_sprig.position = Vector3(0.11, 0.945, 0.02)
-		_sprig.rotation = Vector3(PI / 2.0 - 0.08, 0.5, 0)
-		add_child(_sprig)
+	_fire.visible = lit
+	_halo.visible = lit
+	_handle.prompt = ("Put out the " if lit else "Light the ") + thing
 
 
-func capture() -> Array:
-	return [laid, bloomed]
+func capture() -> Variant:
+	return lit
 
 
 func restore(state: Variant) -> void:
-	laid = bool((state as Array)[0])
-	bloomed = bool((state as Array)[1])
+	lit = bool(state)
 	_show()

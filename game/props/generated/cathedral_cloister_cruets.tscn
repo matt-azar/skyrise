@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from 924d0dbd60f7637367abe31f8160f24f as 430af8572af3aa8a039d1991d1173d76
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/cloister_cruets.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/cathedral/cloister_cruets.gd" id="ext_2"]
+
+[node name="CathedralCloisterCruets" type="StaticBody3D" unique_id=787905431]
+script = ExtResource("ext_2")
+
+[node name="CloisterCruets0" parent="." unique_id=1890944493 instance=ExtResource("ext_1")]
+
+[node name="cruet" parent="CloisterCruets0" index="0" unique_id=1165663746]
+visible = false
+
+[editable path="CloisterCruets0"]

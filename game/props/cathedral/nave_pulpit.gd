@@ -7,8 +7,8 @@ const DECK := 1.3
 const GLASS := Vector3(0.42, DECK + 1.075, -0.40)
 const RUNS := 60.0 ## Seconds for the sand.
 const BACK: Array[Vector3] = [Vector3(-7.0, 1.5, -2.0), Vector3(-15.0, 2.5, -1.0)] ## Where the echoes come from.
-const SAY: Array[String] = ["“Good evening.”", "“Is anyone there?”", "“Matins is at eleven.”"]
-const ANSWER: Array[String] = ["echo_evening", "echo_there", "echo_eleven"]
+const SAY: Array[String] = ["“In the beginning was the Word.”", "“The Lord is my shepherd.”", "“Glory to God in the highest.”"] ## John 1:1, Psalm 23:1, Luke 2:14
+const ANSWER: Array[String] = ["echo_word", "echo_shepherd", "echo_highest"]
 
 var _preacher: Player
 var _asking := false
@@ -37,18 +37,18 @@ func _ready() -> void:
 	_voice = Voice.add_to(self, BACK[1], 2.0)
 	_voice.earshot = 40.0
 	_voice.max_distance = 45.0
-	handle("Say something", Vector3(0.40, 0.16, 0.30), Vector3(0, DECK + 1.14, -0.60), func(_player: Player) -> void:
+	handle("Read aloud", Vector3(0.40, 0.16, 0.30), Vector3(0, DECK + 1.14, -0.60), func(_player: Player) -> void:
 		if _preacher != null:
 			_asking = true
 			Captions.offer(self, SAY))
-	# A sermon in progress
+	# The notes for a sermon
 	var made := BowlingAssembly.new()
 	for i: int in 3:
 		made.box(Vector3(0.17, 0.002, 0.23), Vector3(0.006 * i, 0.003 * i, 0.004 * i), "#d8caa6 r0.9", Vector3(0, 3.0 * i, 0))
 	var papers := pivot(Vector3(-0.06, DECK + 1.088, -0.62))
 	papers.rotation_degrees = Vector3(-14, 180, 0)
 	part(made.build(), Vector3.ZERO, papers)
-	words("Sunday\n\nPsalm 107\nv. 23 to 30", 0.022, Vector3(0.012, 0.0095, 0.008), Color("2c2a48"), "hand", papers).rotation.x = -PI / 2.0
+	words("Christmas Day\n\nLuke 2\nv. 1 to 20", 0.022, Vector3(0.012, 0.0095, 0.008), Color("2c2a48"), "hand", papers).rotation.x = -PI / 2.0
 	_build_glass()
 
 
@@ -102,9 +102,9 @@ func _step(speed: float) -> void:
 func say(pick: int) -> void:
 	_asking = false
 	Captions.offer(self, [])
-	Captions.say(self, SAY[pick], 1.6)
+	Captions.say(self, SAY[pick], 2.2)
 	sound("cathedral_nave_echo", BACK[0], -8.0, 1.4)
-	get_tree().create_timer(1.7, false).timeout.connect(func() -> void:
+	get_tree().create_timer(2.0, false).timeout.connect(func() -> void:
 		if is_inside_tree():
 			_voice.speak("cathedral_nave/" + ANSWER[pick]))
 

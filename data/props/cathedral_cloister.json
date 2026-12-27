@@ -33,12 +33,17 @@
       {"size": [0.24, 2, 0.24], "at": [-15.45, 0, -0.9], "material": "none"}
     ]},
     "cathedral_cloister_lawn": {"merge": true, "lods": true, "script": "res://game/props/cathedral/cloister_lawn.gd", "boxes": [
-      {"size": [3.45, 0.03, 3.0113], "at": [0, 0, -11.3444], "material": "cathedral_cloister_turf", "solid": false},
+      {"size": [3.45, 0.03, 2.17], "at": [0, 0, -11.765], "material": "cathedral_cloister_turf", "solid": false},
+      {"size": [1.305, 0.03, 0.8413], "at": [-1.0725, 0, -10.2594], "material": "cathedral_cloister_turf", "solid": false},
+      {"size": [1.305, 0.03, 0.8413], "at": [1.0725, 0, -10.2594], "material": "cathedral_cloister_turf", "solid": false},
       {"size": [1.305, 0.03, 7.5488], "at": [-1.077, 0, -4.8244], "material": "cathedral_cloister_turf", "solid": false},
       {"size": [1.305, 0.03, 7.5488], "at": [1.077, 0, -4.8244], "material": "cathedral_cloister_turf", "solid": false},
       {"size": [0.05, 0.045, 7.5488], "at": [-0.42, 0, -4.8229], "material": "cathedral_carved", "solid": false},
       {"size": [0.05, 0.045, 7.5488], "at": [0.42, 0, -4.8229], "material": "cathedral_carved", "solid": false},
-      {"size": [3.45, 0.045, 0.05], "at": [0.0015, 0, -9.8387], "material": "cathedral_carved", "solid": false},
+      {"size": [0.05, 0.045, 0.8413], "at": [-0.42, 0, -10.2594], "material": "cathedral_carved", "solid": false},
+      {"size": [0.05, 0.045, 0.8413], "at": [0.42, 0, -10.2594], "material": "cathedral_carved", "solid": false},
+      {"size": [1.305, 0.045, 0.05], "at": [-1.074, 0, -9.8387], "material": "cathedral_carved", "solid": false},
+      {"size": [1.305, 0.045, 0.05], "at": [1.074, 0, -9.8387], "material": "cathedral_carved", "solid": false},
       {"size": [1.305, 0.045, 0.05], "at": [-1.0725, 0, -8.5988], "material": "cathedral_carved", "solid": false},
       {"size": [1.305, 0.045, 0.05], "at": [1.0725, 0, -8.5988], "material": "cathedral_carved", "solid": false}
     ]},
@@ -49,13 +54,13 @@
       {"size": [1, 0.07, 1], "at": [0, 0, 0], "material": "greenhouse_soil", "solid": false},
       {"size": [1.24, 0.3, 1.24], "at": [0, 0, 0], "material": "none"}
     ]},
-    "cathedral_cloister_skeps": {"merge": true, "lods": true, "script": "res://game/props/cathedral/cloister_bees.gd", "models": [{"scene": "res://art/models/cathedral_things/skeps.glb", "at": [0, 0.56, 0]}], "boxes": [
+    "cathedral_cloister_skeps": {"merge": true, "lods": true, "script": "res://game/props/cathedral/cloister_bees.gd", "models": [{"scene": "res://art/models/cathedral_cloister_skep/cathedral_cloister_skep.gltf", "at": [-0.34, 0.55, -0.02]}, {"scene": "res://art/models/cathedral_cloister_skep/cathedral_cloister_skep.gltf", "at": [0.28, 0.55, -0.02], "turn": [0, 140, 0], "scale": 0.9}], "boxes": [
       {"size": [1.35, 0.07, 0.5], "at": [0, 0.48, 0], "material": "cathedral_carved"},
       {"size": [0.13, 0.48, 0.42], "at": [-0.55, 0, 0], "material": "cathedral_carved"},
       {"size": [0.13, 0.48, 0.42], "at": [0.55, 0, 0], "material": "cathedral_carved"},
       {"size": [1.39, 0.03, 0.54], "at": [0, 0.455, 0], "material": "cathedral_carved", "solid": false},
-      {"size": [0.4, 0.44, 0.4], "at": [-0.34, 0.55, 0], "material": "none"},
-      {"size": [0.352, 0.3872, 0.352], "at": [0.32, 0.55, 0], "material": "none"}
+      {"size": [0.4, 0.38, 0.4], "at": [-0.34, 0.55, -0.02], "material": "none"},
+      {"size": [0.36, 0.34, 0.36], "at": [0.28, 0.55, -0.02], "material": "none"}
     ]},
     "cathedral_cloister_sundial": {"merge": true, "lods": true, "script": "res://game/props/cathedral/cloister_sundial.gd", "boxes": [
       {"size": [0.54, 0.17, 0.54], "at": [0, 0, 0], "material": "cathedral_carved_loose", "solid": false, "shape": "lathe", "points": [[0.27, 0], [0.27, 0.07], [0.22, 0.09], [0.22, 0.13], [0.16, 0.17]], "sides": 8},
@@ -112,7 +117,7 @@
       {"size": [0.035, 0.425, 0.26], "at": [0.17, 0, 0.6], "material": "cathedral_oak", "solid": false},
       {"size": [0.34, 0.05, 0.03], "at": [0, 0.14, 0.6], "material": "cathedral_oak", "solid": false}
     ]},
-    "cathedral_cloister_potting_bench": {"merge": true, "lods": true, "models": [{"scene": "res://art/models/cathedral_things/sack.glb", "at": [-0.38, 0.23, 0], "turn": [0, 5, 0]}, {"scene": "res://art/models/cathedral_things/sack.glb", "at": [0.1, 0.23, 0.02], "turn": [0, 184, 0], "scale": 0.85}], "boxes": [
+    "cathedral_cloister_potting_bench": {"merge": true, "lods": true, "script": "res://game/props/cathedral/cloister_seed.gd", "models": [{"scene": "res://art/models/cathedral_things/sack.glb", "at": [-0.38, 0.23, 0], "turn": [0, 5, 0]}, {"scene": "res://art/models/cathedral_things/sack.glb", "at": [0.1, 0.23, 0.02], "turn": [0, 184, 0], "scale": 0.85}, {"scene": "res://art/models/trowel_01/trowel_01.gltf", "at": [0.36, 0.888, 0.1], "turn": [0, 74, 0]}, {"scene": "res://art/models/seeding_tray_01/seeding_tray_01.gltf", "at": [0.02, 0.86, -0.1], "turn": [0, 4, 0]}], "boxes": [
       {"size": [1.5, 0.045, 0.5], "at": [0, 0.815, 0], "material": "cathedral_oak", "radius": 0.01},
       {"size": [1.36, 0.09, 0.03], "at": [0, 0.725, 0.18], "material": "cathedral_oak", "solid": false},
       {"size": [1.36, 0.09, 0.03], "at": [0, 0.725, -0.18], "material": "cathedral_oak", "solid": false},
@@ -130,11 +135,7 @@
       {"size": [0.0938, 0.0875, 0.0938], "at": [-0.57, 0.86, 0.1], "material": "#9a5b3c r0.85", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0315, 0], [0.042, 0.07], [0.0469, 0.07], [0.0469, 0.0875], [0.0406, 0.0875], [0.035, 0.063], [0, 0.063]], "sides": 16},
       {"size": [1.42, 0.03, 0.4], "at": [0, 0.2, 0], "material": "cathedral_oak", "solid": false},
       {"size": [0.07, 0.09, 0.07], "at": [0.62, 0.86, -0.12], "material": "#b8924e r0.95", "solid": false, "shape": "lathe", "points": [[0, 0], [0.035, 0], [0.035, 0.09], [0, 0.09]], "sides": 12},
-      {"size": [0.02, 0.1, 0.02], "at": [0.62, 0.86, -0.12], "material": "cathedral_oak", "solid": false, "shape": "lathe", "points": [[0, 0], [0.01, 0], [0.01, 0.1], [0, 0.1]], "sides": 8},
-      {"size": [0.24, 0.004, 0.17], "at": [-0.18, 0.86, 0.08], "material": "#dccfae r0.9", "turn": [0, 12, 0], "solid": false},
-      {"size": [0.88, 0.875, 0.28], "at": [0, 0, 0], "material": "cathedral_oak", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0.34, 0.875, 0.12], [0.44, 0.875, 0.14]], "sides": 8},
-      {"size": [0.052, 0.11, 0.004], "at": [0.27, 0.823, 0.105], "material": "#8d9196 r0.35 m0.9", "turn": [90, 0, 78], "solid": false, "shape": "prism", "points": [[-0.022, 0], [0.022, 0], [0.026, 0.05], [0, 0.11], [-0.026, 0.05]]},
-      {"size": [0.84, 0.872, 0.4], "at": [0, 0, 0], "material": "#8a6a45 r0.7", "radius": 0.01, "solid": false, "shape": "tube", "points": [[0.3, 0.872, 0.2], [0.42, 0.872, 0.19]], "sides": 8}
+      {"size": [0.02, 0.1, 0.02], "at": [0.62, 0.86, -0.12], "material": "cathedral_oak", "solid": false, "shape": "lathe", "points": [[0, 0], [0.01, 0], [0.01, 0.1], [0, 0.1]], "sides": 8}
     ]},
     "cathedral_cloister_can": {"script": "res://game/props/cathedral/cloister_can.gd", "boxes": [
     ]},
@@ -163,25 +164,13 @@
     ]},
     "cathedral_cloister_evening": {"script": "res://game/props/cathedral/cloister_evening.gd", "boxes": [
     ]},
-    "cathedral_cloister_herbal": {"script": "res://game/props/cathedral/cloister_herbal.gd", "boxes": [
+    "cathedral_cloister_hours": {"script": "res://game/props/cathedral/cloister_hours.gd", "boxes": [
       {"size": [0.44, 0.02, 0.3], "at": [0, 0, 0], "material": "cathedral_oak_loose", "radius": 0.006, "solid": false}
     ]},
-    "cathedral_cloister_ladder": {"merge": true, "lods": true, "script": "res://game/props/cathedral/cloister_look.gd", "boxes": [
-      {"size": [0.4, 2.9, 0.84], "at": [0, 0, 0], "material": "#8a6a45 r0.7", "radius": 0.02, "solid": false, "shape": "tube", "points": [[-0.2, 0, 0.42], [-0.17, 2.9, 0]], "sides": 8},
-      {"size": [0.4, 2.9, 0.84], "at": [0, 0, 0], "material": "#8a6a45 r0.7", "radius": 0.02, "solid": false, "shape": "tube", "points": [[0.2, 0, 0.42], [0.17, 2.9, 0]], "sides": 8},
-      {"size": [0.39, 0.3, 0.754], "at": [0, 0, 0], "material": "#8a6a45 r0.7", "radius": 0.014, "solid": false, "shape": "tube", "points": [[-0.195, 0.3, 0.377], [0.195, 0.3, 0.377]], "sides": 6},
-      {"size": [0.384, 0.59, 0.67], "at": [0, 0, 0], "material": "#8a6a45 r0.7", "radius": 0.014, "solid": false, "shape": "tube", "points": [[-0.192, 0.59, 0.335], [0.192, 0.59, 0.335]], "sides": 6},
-      {"size": [0.378, 0.88, 0.586], "at": [0, 0, 0], "material": "#8a6a45 r0.7", "radius": 0.014, "solid": false, "shape": "tube", "points": [[-0.189, 0.88, 0.293], [0.189, 0.88, 0.293]], "sides": 6},
-      {"size": [0.372, 1.17, 0.502], "at": [0, 0, 0], "material": "#8a6a45 r0.7", "radius": 0.014, "solid": false, "shape": "tube", "points": [[-0.186, 1.17, 0.251], [0.186, 1.17, 0.251]], "sides": 6},
-      {"size": [0.366, 1.46, 0.418], "at": [0, 0, 0], "material": "#8a6a45 r0.7", "radius": 0.014, "solid": false, "shape": "tube", "points": [[-0.183, 1.46, 0.209], [0.183, 1.46, 0.209]], "sides": 6},
-      {"size": [0.36, 1.75, 0.334], "at": [0, 0, 0], "material": "#8a6a45 r0.7", "radius": 0.014, "solid": false, "shape": "tube", "points": [[-0.18, 1.75, 0.167], [0.18, 1.75, 0.167]], "sides": 6},
-      {"size": [0.354, 2.04, 0.25], "at": [0, 0, 0], "material": "#8a6a45 r0.7", "radius": 0.014, "solid": false, "shape": "tube", "points": [[-0.177, 2.04, 0.125], [0.177, 2.04, 0.125]], "sides": 6},
-      {"size": [0.348, 2.33, 0.166], "at": [0, 0, 0], "material": "#8a6a45 r0.7", "radius": 0.014, "solid": false, "shape": "tube", "points": [[-0.174, 2.33, 0.083], [0.174, 2.33, 0.083]], "sides": 6},
-      {"size": [0.342, 2.62, 0.082], "at": [0, 0, 0], "material": "#8a6a45 r0.7", "radius": 0.014, "solid": false, "shape": "tube", "points": [[-0.171, 2.62, 0.041], [0.171, 2.62, 0.041]], "sides": 6},
-      {"size": [0.15, 0.13, 0.15], "at": [0.33, 0, 0.3], "material": "#8b9094 r0.45 m0.8", "solid": false, "shape": "cylinder"},
-      {"size": [0.135, 0.004, 0.135], "at": [0.33, 0.115, 0.3], "material": "#24365e r0.4", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0675, 0], [0.0675, 0.004], [0, 0.004]], "sides": 18},
-      {"size": [0.76, 0.28, 0.66], "at": [0, 0, 0], "material": "#8a6a45 r0.7", "radius": 0.008, "solid": false, "shape": "tube", "points": [[0.33, 0.1, 0.3], [0.38, 0.28, 0.33]], "sides": 8},
-      {"size": [0.4, 1.8, 0.35], "at": [0, 0, 0.25], "material": "none"}
+    "cathedral_cloister_mary": {"script": "res://game/props/cathedral/cloister_look.gd", "models": [{"scene": "res://art/models/cathedral/cloister_pedestal.glb", "at": [0, 0, 0]}, {"scene": "res://art/models/cathedral_cloister_mary/cathedral_cloister_mary.gltf", "at": [0, 0.92, 0]}], "boxes": [
+      {"size": [0.92, 0.14, 0.92], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.72, 0.8, 0.72], "at": [0, 0.14, 0], "material": "none"},
+      {"size": [0.5, 1.45, 0.4], "at": [0, 0.92, 0], "material": "none"}
     ]},
     "cathedral_cloister_stalls_3_plain": {"models": [{"scene": "res://art/models/cathedral/cloister_stalls_3_plain.glb", "at": [0, 0, 0]}], "seats": [{"at": [-0.8, 0.46, 0.27], "size": [0.68, 0.95, 0.5]}, {"at": [0, 0.46, 0.27], "size": [0.68, 0.95, 0.5]}, {"at": [0.8, 0.46, 0.27], "size": [0.68, 0.95, 0.5]}], "boxes": [
       {"size": [2.4, 0.46, 0.46], "at": [0, 0, 0.23], "material": "none"}
@@ -258,21 +247,9 @@
       {"size": [0.018, 0.045, 0.018], "at": [0.72, 1.013, -0.24], "material": "#ffc477 g3", "solid": false, "shape": "lathe", "points": [[0, 0], [0.009, 0.0112], [0.0072, 0.0225], [0, 0.045]], "sides": 8},
       {"size": [0.15, 0.042, 0.23], "at": [0.38, 0.78, -0.2], "material": "none", "turn": [0, 95, 0], "solid": false, "shape": "model", "scene": "res://art/models/lib_things/books.glb", "only": "Brown"}
     ]},
-    "cathedral_cloister_clerk_chair": {"merge": true, "lods": true, "models": [{"scene": "res://art/models/cathedral_things/pad_clerk_chair.glb", "at": [0, 0.463, 0.01]}], "seats": [{"at": [0, 0.51, 0.02], "size": [0.55, 1.1, 0.55]}], "boxes": [
-      {"size": [0.5, 0.05, 0.46], "at": [0, 0.42, 0], "material": "cathedral_oak", "radius": 0.01},
-      {"size": [0.5, 0.8, 0.045], "at": [0, 0.45, -0.21], "material": "cathedral_oak"},
-      {"size": [0.05, 1.32, 0.05], "at": [-0.24, 0, -0.21], "material": "cathedral_oak", "solid": false},
-      {"size": [0.05, 1.32, 0.05], "at": [0.24, 0, -0.21], "material": "cathedral_oak", "solid": false},
-      {"size": [0.052, 0.42, 0.052], "at": [-0.22, 0, 0.19], "material": "cathedral_oak", "solid": false, "shape": "lathe", "points": [[0.0208, 0], [0.026, 0.0168], [0.0156, 0.0378], [0.026, 0.0672], [0.0187, 0.147], [0.0156, 0.2604], [0.026, 0.294], [0.0182, 0.3192], [0.026, 0.336], [0.026, 0.42]], "sides": 12},
-      {"size": [0.052, 0.42, 0.052], "at": [0.22, 0, 0.19], "material": "cathedral_oak", "solid": false, "shape": "lathe", "points": [[0.0208, 0], [0.026, 0.0168], [0.0156, 0.0378], [0.026, 0.0672], [0.0187, 0.147], [0.0156, 0.2604], [0.026, 0.294], [0.0182, 0.3192], [0.026, 0.336], [0.026, 0.42]], "sides": 12},
-      {"size": [0.06, 0.035, 0.44], "at": [-0.25, 0.68, 0], "material": "cathedral_oak", "radius": 0.01, "solid": false},
-      {"size": [0.06, 0.035, 0.44], "at": [0.25, 0.68, 0], "material": "cathedral_oak", "radius": 0.01, "solid": false},
-      {"size": [0.04, 0.22, 0.04], "at": [-0.25, 0.46, 0.18], "material": "cathedral_oak", "solid": false, "shape": "lathe", "points": [[0.016, 0], [0.02, 0.0088], [0.012, 0.0198], [0.02, 0.0352], [0.0144, 0.077], [0.012, 0.1364], [0.02, 0.154], [0.014, 0.1672], [0.02, 0.176], [0.02, 0.22]], "sides": 12},
-      {"size": [0.04, 0.22, 0.04], "at": [0.25, 0.46, 0.18], "material": "cathedral_oak", "solid": false, "shape": "lathe", "points": [[0.016, 0], [0.02, 0.0088], [0.012, 0.0198], [0.02, 0.0352], [0.0144, 0.077], [0.012, 0.1364], [0.02, 0.154], [0.014, 0.1672], [0.02, 0.176], [0.02, 0.22]], "sides": 12},
-      {"size": [0.06, 0.07, 0.06], "at": [-0.24, 1.31, -0.21], "material": "cathedral_oak", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.06, 0.07, 0.06], "at": [0.24, 1.31, -0.21], "material": "cathedral_oak", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.3, 0.52, 0.02], "at": [0, 0.62, -0.18], "material": "#33231a r0.6", "solid": false, "shape": "prism", "points": [[0.15, 0], [0.15, 0.32], [0.1473, 0.3534], [0.1393, 0.3859], [0.1262, 0.4167], [0.1083, 0.445], [0.0862, 0.4701], [0.0603, 0.4913], [0.0313, 0.5081], [0, 0.52], [-0.0313, 0.5081], [-0.0603, 0.4913], [-0.0862, 0.4701], [-0.1083, 0.445], [-0.1262, 0.4167], [-0.1393, 0.3859], [-0.1473, 0.3534], [-0.15, 0.32], [-0.15, 0]]},
-      {"size": [0.5, 0.45, 0.46], "at": [0, 0, 0], "material": "none"}
+    "cathedral_cloister_chair": {"models": [{"scene": "res://art/models/cathedral_cloister_chair/cathedral_cloister_chair.gltf", "at": [0, 0, 0]}], "seats": [{"at": [0, 0.5, 0.04], "size": [0.6, 1.2, 0.55]}], "boxes": [
+      {"size": [0.6, 0.46, 0.5], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.6, 1.9, 0.12], "at": [0, 0, -0.22], "material": "none"}
     ]},
     "cathedral_cloister_ballot": {"merge": true, "lods": true, "script": "res://game/props/cathedral/cloister_ballot.gd", "boxes": [
       {"size": [1.5, 0.045, 0.62], "at": [0, 0.815, 0], "material": "cathedral_oak", "radius": 0.01},
@@ -301,6 +278,13 @@
     ]},
     "cathedral_cloister_handbell": {"script": "res://game/props/cathedral/cloister_handbell.gd", "boxes": [
     ]},
+    "cathedral_cloister_rood": {"script": "res://game/props/cathedral/cloister_look.gd", "models": [{"scene": "res://art/models/cathedral_cloister_crucifix/cathedral_cloister_crucifix.gltf", "at": [0, 0.03, 0.02], "scale": 0.82}, {"scene": "res://art/models/cathedral/cloister_rood.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "cathedral_cloister_apostles": {"script": "res://game/props/cathedral/cloister_apostles.gd", "models": [{"scene": "res://art/models/cathedral/cloister_apostles.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "cathedral_cloister_lectern": {"script": "res://game/props/cathedral/cloister_lectern.gd", "models": [{"scene": "res://art/models/cathedral/cloister_lectern.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [0.6, 1.1, 0.45], "at": [0, 0, 0], "material": "none"}
+    ]},
     "cathedral_cloister_dictaphone": {"script": "res://game/props/cathedral/cloister_dictaphone.gd", "boxes": [
       {"size": [0.3, 0.02, 0.2], "at": [0, 0, 0], "material": "#33231a r0.6", "radius": 0.006, "solid": false},
       {"size": [0.27, 0.07, 0.17], "at": [0, 0.02, 0], "material": "#33231a r0.6", "radius": 0.01, "solid": false},
@@ -309,35 +293,34 @@
       {"size": [0.012, 0.05, 0.05], "at": [0.09, 0.1, -0.02], "material": "#a8843f r0.32 m0.9", "solid": false}
     ]},
     "cathedral_cloister_flower_stand": {"merge": true, "lods": true, "script": "res://game/props/cathedral/cloister_flower_stand.gd", "boxes": [
-      {"size": [0.36, 0.93, 0.36], "at": [0, 0, 0], "material": "cathedral_carved", "solid": false, "shape": "lathe", "points": [[0.17, 0], [0.17, 0.05], [0.12, 0.08], [0.075, 0.14], [0.06, 0.3], [0.075, 0.6], [0.06, 0.75], [0.1, 0.84], [0.17, 0.88], [0.18, 0.93], [0, 0.93]], "sides": 8},
+      {"size": [0.35, 0.93, 0.35], "at": [0, 0, 0], "material": "cathedral_oak_loose", "solid": false, "shape": "lathe", "points": [[0.17, 0], [0.175, 0.025], [0.16, 0.05], [0.09, 0.07], [0.04, 0.11], [0.032, 0.15], [0.045, 0.19], [0.032, 0.23], [0.026, 0.4], [0.034, 0.6], [0.05, 0.68], [0.034, 0.74], [0.03, 0.8], [0.07, 0.87], [0.155, 0.9], [0.165, 0.905], [0.165, 0.925], [0.16, 0.93], [0, 0.93]], "sides": 20},
       {"size": [0.3, 0.93, 0.3], "at": [0, 0, 0], "material": "none"}
     ]},
-    "cathedral_cloister_press": {"merge": true, "lods": true, "script": "res://game/props/cathedral/cloister_press.gd", "models": [{"scene": "res://art/models/cathedral_things/linen.glb", "at": [-0.7, 1.02, 0.4], "turn": [0, 3, 0]}], "boxes": [
+    "cathedral_cloister_press": {"merge": true, "lods": true, "script": "res://game/props/cathedral/cloister_press.gd", "models": [{"scene": "res://art/models/cathedral_things/linen.glb", "at": [-0.7, 1.02, 0.4], "turn": [0, 3, 0]}, {"scene": "res://art/models/cathedral_treasury_chalice_basket/cathedral_treasury_chalice_basket.gltf", "at": [0.28, 1.025, 0.34], "turn": [0, 20, 0]}, {"scene": "res://art/models/cathedral_treasury_paten/cathedral_treasury_paten.gltf", "at": [0.46, 1.025, 0.43]}], "boxes": [
       {"size": [2.16, 0.07, 0.89], "at": [0, 0, 0.43], "material": "cathedral_oak"},
       {"size": [2.2, 0.05, 0.92], "at": [0, 0.97, 0.44], "material": "cathedral_oak", "radius": 0.012},
       {"size": [2.1, 0.9, 0.02], "at": [0, 0.07, 0.01], "material": "cathedral_oak", "solid": false},
       {"size": [0.06, 0.9, 0.83], "at": [-1.02, 0.07, 0.43], "material": "cathedral_oak", "solid": false},
       {"size": [0.06, 0.9, 0.83], "at": [1.02, 0.07, 0.43], "material": "cathedral_oak", "solid": false},
       {"size": [2.1, 1.02, 0.81], "at": [0, 0, 0.43], "material": "none"},
-      {"size": [0.48, 0.68, 0.03], "at": [0.55, 1.04, 0.05], "material": "cathedral_oak", "solid": false, "shape": "prism", "points": [[0.24, 0], [0.24, 0.42], [0.2355, 0.4683], [0.2221, 0.515], [0.2003, 0.5583], [0.1708, 0.5969], [0.1347, 0.6294], [0.0932, 0.6546], [0.0478, 0.6716], [0, 0.68], [-0.0478, 0.6716], [-0.0932, 0.6546], [-0.1347, 0.6294], [-0.1708, 0.5969], [-0.2003, 0.5583], [-0.2221, 0.515], [-0.2355, 0.4683], [-0.24, 0.42], [-0.24, 0]]},
-      {"size": [0.4, 0.6, 0.01], "at": [0.55, 1.08, 0.07], "material": "#a9b0b8 r0.08 m1", "solid": false, "shape": "prism", "points": [[0.2, 0], [0.2, 0.38], [0.1963, 0.4205], [0.1851, 0.4597], [0.167, 0.4961], [0.1425, 0.5287], [0.1125, 0.5561], [0.0779, 0.5776], [0.04, 0.5924], [0, 0.6], [-0.04, 0.5924], [-0.0779, 0.5776], [-0.1125, 0.5561], [-0.1425, 0.5287], [-0.167, 0.4961], [-0.1851, 0.4597], [-0.1963, 0.4205], [-0.2, 0.38], [-0.2, 0]]},
-      {"size": [0.2, 0.02, 0.06], "at": [0.12, 1.02, 0.5], "material": "#33231a r0.6", "radius": 0.006, "solid": false},
-      {"size": [0.19, 0.02, 0.05], "at": [0.12, 1.04, 0.5], "material": "#c2ae86 r1", "solid": false},
-      {"size": [0.1, 0.055, 0.1], "at": [-0.12, 1.02, 0.42], "material": "#1f3f94 r0.5", "solid": false, "shape": "sphere"},
-      {"size": [0.0025, 0.035, 0.0025], "at": [-0.09, 1.06, 0.42], "material": "#8d9196 r0.35 m0.9", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0013, 0], [0.0013, 0.035], [0, 0.035]], "sides": 8},
-      {"size": [0.0025, 0.035, 0.0025], "at": [-0.1351, 1.06, 0.4459], "material": "#8d9196 r0.35 m0.9", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0013, 0], [0.0013, 0.035], [0, 0.035]], "sides": 8},
-      {"size": [0.0025, 0.035, 0.0025], "at": [-0.1347, 1.06, 0.3939], "material": "#8d9196 r0.35 m0.9", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0013, 0], [0.0013, 0.035], [0, 0.035]], "sides": 8},
-      {"size": [0.0025, 0.035, 0.0025], "at": [-0.09, 1.06, 0.4205], "material": "#8d9196 r0.35 m0.9", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0013, 0], [0.0013, 0.035], [0, 0.035]], "sides": 8},
-      {"size": [0.0025, 0.035, 0.0025], "at": [-0.1356, 1.06, 0.4456], "material": "#8d9196 r0.35 m0.9", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0013, 0], [0.0013, 0.035], [0, 0.035]], "sides": 8}
+      {"size": [0.2, 0.02, 0.06], "at": [0.12, 1.02, 0.66], "material": "#33231a r0.6", "radius": 0.006, "solid": false},
+      {"size": [0.19, 0.02, 0.05], "at": [0.12, 1.04, 0.66], "material": "#c2ae86 r1", "solid": false},
+      {"size": [0.112, 0.057, 0.112], "at": [-0.14, 1.02, 0.64], "material": "#6d1b22 r0.95", "solid": false, "shape": "lathe", "points": [[0, 0], [0.045, 0], [0.056, 0.018], [0.05, 0.042], [0.03, 0.054], [0, 0.057]], "sides": 18},
+      {"size": [0.0025, 0.035, 0.0025], "at": [-0.11, 1.065, 0.64], "material": "#93908a r0.4 m0.6", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0013, 0], [0.0013, 0.035], [0, 0.035]], "sides": 8},
+      {"size": [0.0025, 0.035, 0.0025], "at": [-0.1551, 1.065, 0.6659], "material": "#93908a r0.4 m0.6", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0013, 0], [0.0013, 0.035], [0, 0.035]], "sides": 8},
+      {"size": [0.0025, 0.035, 0.0025], "at": [-0.1547, 1.065, 0.6139], "material": "#93908a r0.4 m0.6", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0013, 0], [0.0013, 0.035], [0, 0.035]], "sides": 8},
+      {"size": [0.0025, 0.035, 0.0025], "at": [-0.11, 1.065, 0.6405], "material": "#93908a r0.4 m0.6", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0013, 0], [0.0013, 0.035], [0, 0.035]], "sides": 8},
+      {"size": [0.0025, 0.035, 0.0025], "at": [-0.1556, 1.065, 0.6656], "material": "#93908a r0.4 m0.6", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0013, 0], [0.0013, 0.035], [0, 0.035]], "sides": 8},
+      {"size": [0.42, 0.004, 0.36], "at": [0.37, 1.02, 0.38], "material": "#d9d3c4 r0.95", "radius": 0.001, "solid": false}
     ]},
     "cathedral_cloister_robe_stand": {"merge": true, "lods": true, "script": "res://game/props/cathedral/cloister_robe.gd", "boxes": [
       {"size": [0.4563, 0.2, 0.2493], "at": [0, 0, 0], "material": "cathedral_oak_loose", "radius": 0.016, "solid": false, "shape": "tube", "points": [[0, 0.2, 0], [0.1755, 0.05, 0.0959], [0.2282, 0, 0.1247]], "sides": 6},
       {"size": [0.2625, 0.2, 0.4489], "at": [0, 0, 0], "material": "cathedral_oak_loose", "radius": 0.016, "solid": false, "shape": "tube", "points": [[0, 0.2, 0], [-0.101, 0.05, 0.1726], [-0.1313, 0, 0.2244]], "sides": 6},
       {"size": [0.441, 0.2, 0.2755], "at": [0, 0, 0], "material": "cathedral_oak_loose", "radius": 0.016, "solid": false, "shape": "tube", "points": [[0, 0.2, 0], [-0.1696, 0.05, -0.106], [-0.2205, 0, -0.1378]], "sides": 6},
       {"size": [0.2883, 0.2, 0.4328], "at": [0, 0, 0], "material": "cathedral_oak_loose", "radius": 0.016, "solid": false, "shape": "tube", "points": [[0, 0.2, 0], [0.1109, 0.05, -0.1665], [0.1441, 0, -0.2164]], "sides": 6},
-      {"size": [0.01, 1.5, 0.01], "at": [0, 0, 0], "material": "cathedral_oak_loose", "radius": 0.02, "solid": false, "shape": "tube", "points": [[0, 0.12, 0], [0, 1.5, 0]], "sides": 8},
-      {"size": [0.42, 1.47, 0.01], "at": [0, 0, 0], "material": "cathedral_oak_loose", "radius": 0.02, "solid": false, "shape": "tube", "points": [[-0.21, 1.36, 0], [-0.1, 1.44, 0], [0, 1.47, 0], [0.1, 1.44, 0], [0.21, 1.36, 0]], "sides": 8},
-      {"size": [0.09, 0.11, 0.09], "at": [0, 1.48, 0], "material": "cathedral_oak_loose", "solid": false, "shape": "sphere", "sides": 12},
+      {"size": [0.056, 1.36, 0.056], "at": [0, 0.12, 0], "material": "cathedral_oak_loose", "solid": false, "shape": "lathe", "points": [[0.0224, 0], [0.028, 0.0544], [0.0168, 0.1224], [0.028, 0.2176], [0.0202, 0.476], [0.0168, 0.8432], [0.028, 0.952], [0.0196, 1.0336], [0.028, 1.088], [0.028, 1.36]], "sides": 12},
+      {"size": [0.46, 1.47, 0.01], "at": [0, 0, 0], "material": "cathedral_oak_loose", "radius": 0.02, "solid": false, "shape": "tube", "points": [[-0.23, 1.37, 0], [-0.1, 1.45, 0], [0, 1.47, 0], [0.1, 1.45, 0], [0.23, 1.37, 0]], "sides": 8},
+      {"size": [0.072, 0.112, 0.072], "at": [0, 1.48, 0], "material": "cathedral_oak_loose", "solid": false, "shape": "lathe", "points": [[0.02, 0], [0.036, 0.02], [0.02, 0.045], [0.032, 0.07], [0.022, 0.1], [0, 0.112]], "sides": 14},
       {"size": [0.45, 1.5, 0.35], "at": [0, 0, 0], "material": "none"}
     ]},
     "cathedral_cloister_censer": {"merge": true, "lods": true, "script": "res://game/props/cathedral/cloister_thurible.gd", "boxes": [
@@ -354,8 +337,8 @@
       {"size": [0.94, 0.05, 0.04], "at": [0, 0.12, 0], "material": "cathedral_oak", "solid": false},
       {"size": [1, 0.012, 0.36], "at": [0, 0.86, 0], "material": "#4b5058 r0.8", "radius": 0.003, "solid": false},
       {"size": [0.84, 1.95, 0.24], "at": [0, 0, 0], "material": "#25272a r0.55 m0.7", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0.42, 0.86, -0.12], [0.42, 1.86, -0.12], [0.36, 1.95, -0.07], [0.2, 1.95, 0.03], [0.17, 1.9, 0.05], [0.2, 1.87, 0.05]], "sides": 8},
-      {"size": [0.15, 0.12, 0.15], "at": [-0.42, 0.872, -0.04], "material": "#8b9094 r0.45 m0.8", "solid": false, "shape": "cylinder"},
-      {"size": [0.156, 0.018, 0.156], "at": [-0.42, 0.985, -0.04], "material": "#8b9094 r0.45 m0.8", "solid": false, "shape": "cylinder"}
+      {"size": [0.15, 0.12, 0.15], "at": [-0.42, 0.872, -0.04], "material": "#9b978e r0.48 m0.5", "solid": false, "shape": "cylinder"},
+      {"size": [0.156, 0.018, 0.156], "at": [-0.42, 0.985, -0.04], "material": "#9b978e r0.48 m0.5", "solid": false, "shape": "cylinder"}
     ]},
     "cathedral_cloister_keys": {"script": "res://game/props/cathedral/cloister_keys.gd", "boxes": [
       {"size": [0.86, 0.56, 0.022], "at": [0, 0, 0.011], "material": "cathedral_oak", "solid": false},
@@ -371,12 +354,12 @@
       {"size": [0.012, 1.17, 0.46], "at": [0.476, 0.08, 0.24], "material": "#1d1814 r1", "solid": false},
       {"size": [1.56, 0.2, 0.62], "at": [0, 1.33, 0.31], "material": "cathedral_carved", "radius": 0.02},
       {"size": [1.64, 0.05, 0.68], "at": [0, 1.53, 0.34], "material": "cathedral_carved", "radius": 0.012, "solid": false},
-      {"size": [1.4, 0.56, 0.5], "at": [0, 1.58, 0.25], "material": "cathedral_ashlar", "solid": false},
-      {"size": [1.28, 0.56, 0.445], "at": [0, 2.12, 0.2225], "material": "cathedral_ashlar", "solid": false},
-      {"size": [1.16, 0.56, 0.39], "at": [0, 2.66, 0.195], "material": "cathedral_ashlar", "solid": false},
-      {"size": [1.04, 0.56, 0.335], "at": [0, 3.2, 0.1675], "material": "cathedral_ashlar", "solid": false},
-      {"size": [0.92, 0.56, 0.28], "at": [0, 3.74, 0.14], "material": "cathedral_ashlar", "solid": false},
-      {"size": [0.8, 0.56, 0.225], "at": [0, 4.28, 0.1125], "material": "cathedral_ashlar", "solid": false},
+      {"size": [1.4, 0.56, 0.28], "at": [0, 1.58, 0.14], "material": "cathedral_ashlar", "solid": false},
+      {"size": [1.28, 0.56, 0.25], "at": [0, 2.12, 0.125], "material": "cathedral_ashlar", "solid": false},
+      {"size": [1.16, 0.56, 0.22], "at": [0, 2.66, 0.11], "material": "cathedral_ashlar", "solid": false},
+      {"size": [1.04, 0.56, 0.19], "at": [0, 3.2, 0.095], "material": "cathedral_ashlar", "solid": false},
+      {"size": [0.92, 0.56, 0.16], "at": [0, 3.74, 0.08], "material": "cathedral_ashlar", "solid": false},
+      {"size": [0.8, 0.56, 0.13], "at": [0, 4.28, 0.065], "material": "cathedral_ashlar", "solid": false},
       {"size": [0.6, 0.02, 0.36], "at": [0, 0.17, 0.26], "material": "#25272a r0.55 m0.7", "solid": false},
       {"size": [0.02, 0.1, 0.34], "at": [-0.25, 0.08, 0.26], "material": "#25272a r0.55 m0.7", "solid": false},
       {"size": [0.02, 0.1, 0.34], "at": [0.25, 0.08, 0.26], "material": "#25272a r0.55 m0.7", "solid": false},
@@ -388,31 +371,84 @@
       {"size": [0.1, 0.46, 0.1], "at": [0, 0, 0.22], "material": "#2a1d14 r1", "turn": [0, 4, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.05, 0], [0.05, 0.46], [0, 0.46]], "sides": 18},
       {"size": [0.09, 0.46, 0.09], "at": [0.02, 0, 0.33], "material": "#33241a r1", "turn": [0, -7, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.045, 0], [0.045, 0.46], [0, 0.46]], "sides": 12},
       {"size": [0.08, 0.46, 0.08], "at": [-0.02, 0.08, 0.27], "material": "#241911 r1", "turn": [0, 12, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.04, 0], [0.04, 0.46], [0, 0.46]], "sides": 12},
-      {"size": [0.3, 0.05, 0.18], "at": [0, 0.18, 0.27], "material": "#ff7a2a g1.6", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.16, 0.05, 0.1], "at": [0.12, 0.185, 0.24], "material": "#ffa040 g2", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.14, 0.17, 0.14], "at": [-0.6, 1.58, 0.42], "material": "#cfc6ae r0.35", "solid": false, "shape": "lathe", "points": [[0, 0], [0.055, 0], [0.07, 0.05], [0.06, 0.12], [0.045, 0.15], [0.055, 0.17], [0.047, 0.17], [0.038, 0.15], [0, 0.14]], "sides": 18},
-      {"size": [1.42, 1.7, 0.84], "at": [0, 0, 0], "material": "#cfc6ae r0.35", "radius": 0.008, "solid": false, "shape": "tube", "points": [[-0.655, 1.7, 0.42], [-0.71, 1.68, 0.42], [-0.71, 1.62, 0.42], [-0.665, 1.61, 0.42]], "sides": 8}
+      {"size": [0.0355, 0.0214, 0.0306], "at": [-0.1236, 0.19, 0.204], "material": "#ff6a1c g1.5", "turn": [13.61392482090671, 69.83627106921452, -10.037893757529691], "solid": false},
+      {"size": [0.0262, 0.0207, 0.0245], "at": [0.075, 0.19, 0.2839], "material": "#ff6a1c g1.5", "turn": [2.9576475171240304, 1.1802770630011983, -11.330807981446075], "solid": false},
+      {"size": [0.0348, 0.0136, 0.0316], "at": [-0.0351, 0.19, 0.3735], "material": "#c93a0c g0.9", "turn": [4.7170473985232455, 40.03521175237693, -14.710365831323013], "solid": false},
+      {"size": [0.035, 0.0216, 0.0208], "at": [0.0144, 0.19, 0.2686], "material": "#c93a0c g0.9", "turn": [-8.42779329012294, 86.53301900550751, 1.5689387548324234], "solid": false},
+      {"size": [0.0387, 0.0189, 0.0344], "at": [-0.0398, 0.19, 0.2253], "material": "#6b635c r1", "turn": [-8.04844408584529, 32.507094125014575, -13.361757714810176], "solid": false},
+      {"size": [0.0246, 0.018, 0.0181], "at": [0.0311, 0.19, 0.2923], "material": "#2a201b r1", "turn": [-17.359101977956914, 31.981622156997222, -7.7574296353026675], "solid": false},
+      {"size": [0.0284, 0.0138, 0.0224], "at": [-0.0286, 0.19, 0.2254], "material": "#ff6a1c g1.5", "turn": [17.96881906682104, 32.187965855295054, -3.8282367533244113], "solid": false},
+      {"size": [0.0263, 0.0204, 0.0257], "at": [-0.1234, 0.19, 0.2485], "material": "#c93a0c g0.9", "turn": [4.948521243089402, 85.89550284808092, -15.239177717049], "solid": false},
+      {"size": [0.0282, 0.0171, 0.0332], "at": [0.0046, 0.19, 0.3695], "material": "#2a201b r1", "turn": [11.02412058795981, 9.724758215834962, 9.935922259386523], "solid": false},
+      {"size": [0.0188, 0.0215, 0.0196], "at": [0.0538, 0.19, 0.1724], "material": "#2a201b r1", "turn": [0.5152021678768222, 32.636293788461735, -14.072174626600887], "solid": false},
+      {"size": [0.02, 0.0189, 0.0232], "at": [-0.0268, 0.19, 0.361], "material": "#ff6a1c g1.5", "turn": [5.072230741044294, 64.90215362627589, -7.627856732390281], "solid": false},
+      {"size": [0.0198, 0.018, 0.0337], "at": [-0.1688, 0.19, 0.2796], "material": "#ff6a1c g1.5", "turn": [-10.506535845828505, 53.45641986239672, 13.051820471945064], "solid": false},
+      {"size": [0.0192, 0.0212, 0.0186], "at": [-0.1248, 0.19, 0.2897], "material": "#6b635c r1", "turn": [-6.632588255873539, 18.635390190418534, 19.252019444604045], "solid": false},
+      {"size": [0.0377, 0.0161, 0.0209], "at": [-0.0671, 0.19, 0.2544], "material": "#2a201b r1", "turn": [-14.030186218389687, 76.02605073048267, -8.207482951521158], "solid": false},
+      {"size": [0.0367, 0.0218, 0.0257], "at": [-0.1912, 0.19, 0.3021], "material": "#6b635c r1", "turn": [7.553561845274274, 28.593202703549114, -9.038578781180796], "solid": false},
+      {"size": [0.0205, 0.0202, 0.027], "at": [-0.1865, 0.19, 0.2897], "material": "#c93a0c g0.9", "turn": [5.078598838193564, 44.93902055995094, -6.460849589073572], "solid": false},
+      {"size": [0.0352, 0.0207, 0.0241], "at": [0.0884, 0.19, 0.3005], "material": "#2a201b r1", "turn": [7.783869978035778, 59.7616600475361, 10.385549457579579], "solid": false},
+      {"size": [0.0242, 0.0169, 0.0311], "at": [-0.1096, 0.19, 0.3399], "material": "#2a201b r1", "turn": [18.275417073234188, 30.606605026664536, -12.854024296802038], "solid": false},
+      {"size": [0.035, 0.0153, 0.0227], "at": [0.0819, 0.19, 0.2091], "material": "#2a201b r1", "turn": [12.66718670736227, 58.269324977900325, 11.905037867000885], "solid": false},
+      {"size": [0.0342, 0.0203, 0.024], "at": [-0.0925, 0.19, 0.3422], "material": "#c93a0c g0.9", "turn": [14.79645009844645, 61.95032611847345, 19.044887532077638], "solid": false},
+      {"size": [0.0296, 0.0137, 0.0322], "at": [0.1385, 0.19, 0.2484], "material": "#6b635c r1", "turn": [-8.685672077111729, 7.095305657176537, 6.83433196853203], "solid": false},
+      {"size": [0.0386, 0.0172, 0.0339], "at": [-0.1359, 0.19, 0.3133], "material": "#2a201b r1", "turn": [4.9494837383055135, 69.72342713208148, 5.474666735740321], "solid": false},
+      {"size": [0.0215, 0.0164, 0.0291], "at": [-0.0062, 0.19, 0.252], "material": "#c93a0c g0.9", "turn": [10.35988619505084, 16.24798310382563, 8.73849333580187], "solid": false},
+      {"size": [0.0216, 0.0209, 0.0199], "at": [0.1972, 0.19, 0.2604], "material": "#c93a0c g0.9", "turn": [-0.693525316309902, 49.3488666654317, -3.3804090424388207], "solid": false},
+      {"size": [0.0196, 0.014, 0.0302], "at": [-0.0964, 0.19, 0.3421], "material": "#2a201b r1", "turn": [-19.973575368368515, 36.483817366433094, -8.858877165360832], "solid": false},
+      {"size": [0.0363, 0.0157, 0.0186], "at": [-0.0572, 0.19, 0.29], "material": "#2a201b r1", "turn": [-16.207133443569745, 49.06987768514672, -6.425067498951286], "solid": false},
+      {"size": [0.036, 0.0162, 0.0318], "at": [-0.1712, 0.19, 0.2178], "material": "#2a201b r1", "turn": [-1.3011091524027343, 14.109790426748898, -4.6901453841152385], "solid": false},
+      {"size": [0.0209, 0.0129, 0.032], "at": [-0.0883, 0.19, 0.2771], "material": "#ff6a1c g1.5", "turn": [-4.7258472121005255, 29.34379548522145, 16.659045104732527], "solid": false},
+      {"size": [0.0373, 0.0176, 0.0253], "at": [-0.1107, 0.19, 0.2547], "material": "#c93a0c g0.9", "turn": [-0.2635919179038453, 43.161729928261906, 8.331941479379097], "solid": false},
+      {"size": [0.0215, 0.0179, 0.0306], "at": [-0.1377, 0.19, 0.3379], "material": "#2a201b r1", "turn": [-0.14777980713001426, 37.39425436981333, -7.233898059971317], "solid": false},
+      {"size": [0.0243, 0.0168, 0.0201], "at": [0.1395, 0.19, 0.2622], "material": "#6b635c r1", "turn": [-10.179987760453493, 3.5978855219004, -14.542390755771013], "solid": false},
+      {"size": [0.0303, 0.0144, 0.0261], "at": [-0.108, 0.19, 0.3178], "material": "#ff6a1c g1.5", "turn": [-10.173592719400286, 24.091966047527325, -13.809373759789384], "solid": false},
+      {"size": [0.0314, 0.0167, 0.029], "at": [0.108, 0.19, 0.2656], "material": "#ff6a1c g1.5", "turn": [-19.353089403987326, 11.342911251351818, -8.706102212221051], "solid": false},
+      {"size": [0.0341, 0.0123, 0.0239], "at": [-0.0412, 0.19, 0.1869], "material": "#c93a0c g0.9", "turn": [-18.54284346019145, 22.7180653049837, -1.775451098164062], "solid": false},
+      {"size": [0.14, 0.17, 0.14], "at": [-0.6, 1.58, 0.47], "material": "#cfc6ae r0.35", "solid": false, "shape": "lathe", "points": [[0, 0], [0.055, 0], [0.07, 0.05], [0.06, 0.12], [0.045, 0.15], [0.055, 0.17], [0.047, 0.17], [0.038, 0.15], [0, 0.14]], "sides": 18},
+      {"size": [1.42, 1.7, 0.94], "at": [0, 0, 0], "material": "#cfc6ae r0.35", "radius": 0.008, "solid": false, "shape": "tube", "points": [[-0.655, 1.7, 0.47], [-0.71, 1.68, 0.47], [-0.71, 1.62, 0.47], [-0.665, 1.61, 0.47]], "sides": 8}
     ]},
-    "cathedral_cloister_bread": {"merge": true, "lods": true, "script": "res://game/props/cathedral/cloister_bread.gd", "models": [{"scene": "res://art/models/cathedral_things/sack.glb", "at": [0.2, 0.15, 0.19], "turn": [0, 4, 0]}], "boxes": [
-      {"size": [0.04, 1.6, 0.36], "at": [-0.625, 0, 0.19], "material": "cathedral_oak"},
-      {"size": [0.04, 1.6, 0.36], "at": [0.625, 0, 0.19], "material": "cathedral_oak"},
-      {"size": [1.25, 0.03, 0.36], "at": [0, 0.12, 0.19], "material": "cathedral_oak", "solid": false},
-      {"size": [1.25, 0.03, 0.36], "at": [0, 0.5, 0.19], "material": "cathedral_oak", "solid": false},
-      {"size": [1.25, 0.03, 0.36], "at": [0, 0.88, 0.19], "material": "cathedral_oak", "solid": false},
-      {"size": [1.25, 0.03, 0.36], "at": [0, 1.26, 0.19], "material": "cathedral_oak", "solid": false},
-      {"size": [1.35, 0.04, 0.42], "at": [0, 1.6, 0.2], "material": "cathedral_oak", "radius": 0.01, "solid": false},
-      {"size": [1.25, 1.5, 0.015], "at": [0, 0.1, 0.015], "material": "cathedral_oak", "solid": false},
-      {"size": [1.25, 1.6, 0.34], "at": [0, 0, 0.18], "material": "none"},
-      {"size": [0.231, 0.1265, 0.231], "at": [-0.45, 0.53, 0.2], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/cathedral_things/loaves.glb", "only": "Cob"},
-      {"size": [0.27, 0.1134, 0.1836], "at": [-0.16, 0.53, 0.19], "material": "none", "turn": [0, 20, 0], "solid": false, "shape": "model", "scene": "res://art/models/cathedral_things/loaves.glb", "only": "Farmhouse"},
-      {"size": [0.2436, 0.1334, 0.2436], "at": [0.38, 0.53, 0.2], "material": "none", "turn": [0, 70, 0], "solid": false, "shape": "model", "scene": "res://art/models/cathedral_things/loaves.glb", "only": "Cob"},
-      {"size": [0.2625, 0.1103, 0.1785], "at": [0.1, 0.53, 0.2], "material": "none", "turn": [0, -65, 0], "solid": false, "shape": "model", "scene": "res://art/models/cathedral_things/loaves.glb", "only": "Farmhouse"},
-      {"size": [0.3, 0.126, 0.204], "at": [-0.42, 0.15, 0.2], "material": "none", "turn": [0, -12, 0], "solid": false, "shape": "model", "scene": "res://art/models/cathedral_things/loaves.glb", "only": "Farmhouse"},
-      {"size": [0.22, 0.22, 0.22], "at": [-0.45, 1.29, 0.19], "material": "#7a6250 r0.4", "solid": false, "shape": "lathe", "points": [[0, 0], [0.09, 0], [0.11, 0.14], [0.09, 0.2], [0.1, 0.22], [0, 0.22]], "sides": 18},
-      {"size": [0.22, 0.22, 0.22], "at": [-0.2, 1.29, 0.19], "material": "#8a7a66 r0.4", "solid": false, "shape": "lathe", "points": [[0, 0], [0.09, 0], [0.11, 0.14], [0.09, 0.2], [0.1, 0.22], [0, 0.22]], "sides": 18},
-      {"size": [0.18, 0.09, 0.18], "at": [0.12, 1.29, 0.19], "material": "#8b9094 r0.45 m0.8", "solid": false, "shape": "cylinder"},
-      {"size": [0.186, 0.014, 0.186], "at": [0.12, 1.375, 0.19], "material": "#8b9094 r0.45 m0.8", "solid": false, "shape": "cylinder"},
-      {"size": [1.1, 1.33, 0.4], "at": [0, 0, 0], "material": "#8a6a45 r0.7", "radius": 0.024, "solid": false, "shape": "tube", "points": [[0.32, 1.33, 0.2], [0.55, 1.33, 0.2]], "sides": 8}
+    "cathedral_cloister_cupboard": {"merge": true, "lods": true, "script": "res://game/props/cathedral/cloister_cupboard.gd", "models": [{"scene": "res://art/models/GothicCabinet_01/GothicCabinet_01.gltf", "at": [0, 0, 0.37], "scale": 0.8, "only": ["GothicCabinet_01_cabinet"]}, {"scene": "res://art/models/cathedral_things/linen.glb", "at": [-0.32, 1.058, 0.4], "turn": [0, 3, 0]}, {"scene": "res://art/models/cathedral_treasury_pyx/cathedral_treasury_pyx.gltf", "at": [0.22, 1.058, 0.42]}, {"scene": "res://art/models/cathedral_treasury_paten/cathedral_treasury_paten.gltf", "at": [0.42, 1.058, 0.45]}, {"scene": "res://art/models/wine_bottles_01/wine_bottles_01.gltf", "at": [0.1, 0.258, 0.42], "only": ["wine_bottles_01_alsace", "wine_bottles_01_bordeaux", "wine_bottles_01_burgundy"]}], "boxes": [
+      {"size": [1.36, 1.86, 0.62], "at": [0, 0, 0.33], "material": "none"},
+      {"size": [0.36, 0.012, 0.3], "at": [-0.34, 0.258, 0.42], "material": "#8a6a45 r0.7", "solid": false},
+      {"size": [0.36, 0.07, 0.01], "at": [-0.34, 0.258, 0.275], "material": "#8a6a45 r0.7", "solid": false},
+      {"size": [0.36, 0.07, 0.01], "at": [-0.34, 0.258, 0.565], "material": "#8a6a45 r0.7", "solid": false},
+      {"size": [0.01, 0.07, 0.3], "at": [-0.515, 0.258, 0.42], "material": "#8a6a45 r0.7", "solid": false},
+      {"size": [0.01, 0.07, 0.3], "at": [-0.165, 0.258, 0.42], "material": "#8a6a45 r0.7", "solid": false},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.27, 0.305], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.27, 0.3325], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.27, 0.36], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.27, 0.3875], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.27, 0.415], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.27, 0.4425], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.27, 0.47], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.27, 0.4975], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.27, 0.525], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.2925, 0.3185], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.2925, 0.346], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.2925, 0.3735], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.2925, 0.401], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.2925, 0.4285], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.2925, 0.456], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.2925, 0.4835], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.2925, 0.511], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.315, 0.305], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.315, 0.3325], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.315, 0.36], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.315, 0.3875], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.315, 0.415], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.315, 0.4425], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.315, 0.47], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.315, 0.4975], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.315, 0.525], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.3375, 0.3185], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.3375, 0.346], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.3375, 0.3735], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.3375, 0.401], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.3375, 0.4285], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.3375, 0.456], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.3375, 0.4835], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12},
+      {"size": [0.026, 0.33, 0.026], "at": [-0.34, 0.3375, 0.511], "material": "#e8dcbd r0.55", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.013, 0], [0.013, 0.33], [0, 0.33]], "sides": 12}
     ]},
     "cathedral_cloister_flowers": {"merge": true, "lods": true, "script": "res://game/props/cathedral/cloister_flowers.gd", "boxes": [
       {"size": [1.9, 0.045, 0.58], "at": [0, 0.835, 0], "material": "cathedral_oak", "radius": 0.01},
@@ -455,6 +491,22 @@
       {"size": [4.4, 0.2, 0.18], "at": [0, -0.2, 0], "material": "cathedral_oak", "solid": false},
       {"size": [0.16, 0.3, 0.14], "at": [-2.12, -0.48, 0], "material": "cathedral_oak", "solid": false},
       {"size": [0.16, 0.3, 0.14], "at": [2.12, -0.48, 0], "material": "cathedral_oak", "solid": false}
+    ]},
+    "cathedral_cloister_cruets": {"script": "res://game/props/cathedral/cloister_cruets.gd", "models": [{"scene": "res://art/models/cathedral/cloister_cruets.glb", "at": [0, 0, 0], "only": ["tray"]}], "boxes": [
+    ]},
+    "cathedral_cloister_crucifix": {"script": "res://game/props/cathedral/cloister_look.gd", "models": [{"scene": "res://art/models/cathedral_cloister_crucifix/cathedral_cloister_crucifix.gltf", "at": [0, 0, 0.075], "scale": 0.53}], "boxes": [
+    ]},
+    "cathedral_cloister_lavabo": {"merge": true, "lods": true, "script": "res://game/props/cathedral/cloister_lavabo.gd", "models": [{"scene": "res://art/models/cathedral_cloister_lavabo/cathedral_cloister_lavabo.gltf", "at": [0, 0.85, 0.235]}], "boxes": [
+      {"size": [0.62, 0.05, 0.46], "at": [0, 0.8, 0.23], "material": "cathedral_carved", "radius": 0.01},
+      {"size": [0.68, 0.34, 0.07], "at": [-0.2, 0.46, 0], "material": "cathedral_carved", "turn": [0, -90, 0], "solid": false, "shape": "prism", "points": [[0, 0], [0.34, 0.3], [0.34, 0.34], [0, 0.34]]},
+      {"size": [0.68, 0.34, 0.07], "at": [0.2, 0.46, 0], "material": "cathedral_carved", "turn": [0, -90, 0], "solid": false, "shape": "prism", "points": [[0, 0], [0.34, 0.3], [0.34, 0.34], [0, 0.34]]},
+      {"size": [0.5, 0.5, 0.44], "at": [0, 0.5, 0.22], "material": "none"}
+    ]},
+    "cathedral_cloister_annunciation": {"script": "res://game/props/cathedral/cloister_look.gd", "models": [{"scene": "res://art/models/cathedral/cloister_prints.glb", "at": [0, 0, 0], "only": ["annunciation"]}], "boxes": [
+    ]},
+    "cathedral_cloister_nativity": {"script": "res://game/props/cathedral/cloister_look.gd", "models": [{"scene": "res://art/models/cathedral/cloister_prints.glb", "at": [0, 0, 0], "only": ["nativity"]}], "boxes": [
+    ]},
+    "cathedral_cloister_censer_print": {"script": "res://game/props/cathedral/cloister_look.gd", "models": [{"scene": "res://art/models/cathedral/cloister_prints.glb", "at": [0, 0, 0], "only": ["censer"]}], "boxes": [
     ]},
     "cathedral_cloister_stool": {"models": [{"scene": "res://art/models/cathedral_things/stool_plain.glb", "at": [0, 0, 0]}], "seats": [{"at": [0, 0.48, 0], "size": [0.4, 0.6, 0.4]}], "boxes": [
       {"size": [0.3, 0.46, 0.3], "at": [0, 0, 0], "material": "none"}

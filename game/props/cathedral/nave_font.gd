@@ -1,8 +1,11 @@
 class_name CathedralNaveFont
 extends Prop
-## The font. Its cover is a spire of oak as heavy as two people, hung on a chain over two pulleys,
-## with a weight at the other end that makes it light enough for one hand.
+## The font. Its oak cover hangs on a chain over two pulleys, with a lead dove at the other end that
+## makes it light enough for one hand. The bowl and the cover are made by tools/cathedral/nave_stone.py.
 
+const DOVE := "res://art/models/cathedral_nave_dove/cathedral_nave_dove.gltf"
+const CARVINGS := "res://art/models/cathedral_choir_carvings/cathedral_choir_carvings.gltf"
+const EVANGELISTS: Array[StringName] = [&"angel", &"lion", &"ox", &"eagle"] ## Matthew, Mark, Luke and John.
 const SHUT := 1.17 ## The underside of the cover, on the rim.
 const LIFT := 1.0
 const PULLEY := 4.21
@@ -29,49 +32,48 @@ func _ready() -> void:
 	_water = ShaderMaterial.new()
 	_water.shader = load("res://game/props/cathedral/nave_water.gdshader") as Shader
 	part(Shapes.lathe(PackedVector2Array([Vector2(0.356, 0), Vector2(0, 0.0001)]), _water, 28), Vector3(0, WATER, 0))
+	for i: int in EVANGELISTS.size():
+		var turn := TAU * i / 4.0
+		var carved := (load(CARVINGS) as PackedScene).instantiate() as Node3D
+		for one: Node in carved.find_children("*", "MeshInstance3D", true, false):
+			if one.name == EVANGELISTS[i]:
+				var shown := part((one as MeshInstance3D).mesh, Vector3(sin(turn), 0, cos(turn)) * 0.444 + Vector3(0, 0.952, 0))
+				shown.rotation.y = turn
+				shown.scale = Vector3.ONE * 0.95
+				shown.material_override = load("res://art/materials/cathedral_carved.tres") as Material
+		carved.free()
 	_cover = pivot(Vector3(0, SHUT, 0))
-	part(_spire(), Vector3.ZERO, _cover)
+	part(LibThings.mesh("cathedral_nave_stone", "cover", "cathedral_nave_stone"), Vector3.ZERO, _cover)
 	_weight = pivot(WEIGHT)
-	var gull := BowlingAssembly.new() # A lead sea bird, polished where it is pulled.
-	gull.ball(Vector3(0.13, 0.26, 0.13), Vector3(0, -0.20, 0), "#5b6068 r0.45 m0.6")
-	gull.ball(Vector3(0.075, 0.085, 0.10), Vector3(0, -0.055, 0.02), "#6d737c r0.35 m0.6")
-	gull.lathe([Vector2(0.012, 0), Vector2(0, 0.05)], Vector3(0, -0.06, 0.06), "#a8843f r0.32 m0.9", Vector3(90, 0, 0), 6)
-	for side: float in [-1.0, 1.0]:
-		gull.ball(Vector3(0.035, 0.23, 0.10), Vector3(side * 0.06, -0.22, -0.012), "#4c5057 r0.5 m0.6", Vector3(6, 0, side * 5.0))
-	gull.lathe([Vector2(0.008, 0), Vector2(0.018, 0.01), Vector2(0.018, 0.02), Vector2(0.008, 0.03)], Vector3(0, -0.02, 0), "#25272a r0.55 m0.7", Vector3.ZERO, 8)
-	gull.tube([Vector3(0, -0.32, 0), Vector3(0, -0.62, 0)], 0.007, "#27468f r0.9", 6)
-	gull.ball(Vector3(0.05, 0.07, 0.05), Vector3(0, -0.65, 0), "#27468f r0.95")
-	part(gull.build(), Vector3.ZERO, _weight)
+	_add_dove()
 	_chain = _link()
 	_other_chain = _link()
-	_pull = handle("", Vector3(0.24, 0.75, 0.24), Vector3(0, -0.35, 0), func(_player: Player) -> void: move(not is_open), _weight)
+	_pull = handle("", Vector3(0.24, 0.85, 0.24), Vector3(0, -0.40, 0), func(_player: Player) -> void: move(not is_open), _weight)
 	handle("Lift the cover", Vector3(0.7, 0.5, 0.7), Vector3(0, 0.27, 0), func(_player: Player) -> void:
 		if not is_open:
 			sound("cathedral_nave_cover", Vector3(0, SHUT, 0), -10.0, 1.3)
-			Captions.say(self, "The cover is too heavy to lift by hand. Pull down the lead gull by the wall.", 4.0), _cover)
+			Captions.say(self, "The cover is too heavy to lift by hand. Pull down the dove by the wall.", 4.0), _cover)
 	_dip = handle("Touch the water", Vector3(0.62, 0.10, 0.62), Vector3(0, 1.13, 0), _touch)
 	_carry(0.0)
 	_name_things()
 	set_process(false)
 
 
-func _spire() -> Mesh:
+## A white dove on a lead weight, in an iron stirrup, with a rope to pull it by.
+func _add_dove() -> void:
 	var made := BowlingAssembly.new()
-	var oak := "#5a3d28 r0.6"
-	made.lathe([Vector2(0, 0), Vector2(0.53, 0), Vector2(0.55, 0.03), Vector2(0.55, 0.07), Vector2(0.48, 0.10), Vector2(0.44, 0.24), Vector2(0.46, 0.27), Vector2(0.40, 0.30), Vector2(0.26, 0.50), Vector2(0.15, 0.80), Vector2(0.085, 1.10), Vector2(0.10, 1.13), Vector2(0.05, 1.17), Vector2(0, 1.17)], Vector3.ZERO, oak, Vector3(0, 22.5, 0), 8)
-	for i: int in 8:
-		var turn := TAU * i / 8.0
-		var way := Vector3(sin(turn), 0, cos(turn))
-		made.box(Vector3(0.24, 0.11, 0.012), way * 0.432 + Vector3(0, 0.165, 0), "#33231a r0.6", Vector3(-12, rad_to_deg(turn), 0))
-		made.prism(PackedVector2Array([Vector2(-0.02, -0.03), Vector2(0.02, -0.03), Vector2(0.035, 0.01), Vector2(0, 0.06), Vector2(-0.035, 0.01)]), 0.012, way * 0.440 + Vector3(0, 0.16, 0), "#c79a45 r0.35 m0.9", Vector3(-12, rad_to_deg(turn), 0))
-		var edge := Vector3(sin(turn + PI / 8.0), 0, cos(turn + PI / 8.0))
-		for step: int in 5: # Leaves up the ridges
-			var up := 0.36 + step * 0.16
-			var out: float = [0.355, 0.25, 0.185, 0.135, 0.10][step]
-			made.ball(Vector3(0.045, 0.06, 0.035), edge * out + Vector3(0, up, 0), "#6b4a30 r0.6", Vector3(20, rad_to_deg(turn + PI / 8.0), 0), 6)
-	made.lathe([Vector2(0, 0), Vector2(0.03, 0.01), Vector2(0.05, 0.05), Vector2(0.03, 0.10), Vector2(0.045, 0.12), Vector2(0, 0.17)], Vector3(0, 1.17, 0), "#c79a45 r0.35 m0.9", Vector3.ZERO, 10)
-	made.tube([Vector3(0, 1.33, 0), Vector3(0.03, 1.36, 0), Vector3(0, 1.40, 0), Vector3(-0.03, 1.36, 0), Vector3(0, 1.33, 0)], 0.006, "#25272a r0.55 m0.7", 5)
-	return made.build()
+	made.lathe([Vector2(0, -0.40), Vector2(0.050, -0.40), Vector2(0.066, -0.385), Vector2(0.066, -0.305), Vector2(0.058, -0.292), Vector2(0.058, -0.284), Vector2(0.070, -0.276), Vector2(0.070, -0.266), Vector2(0, -0.264)], Vector3.ZERO, "#5b6068 r0.45 m0.6", Vector3.ZERO, 20)
+	for side: float in [-1.0, 1.0]:
+		made.tube([Vector3(side * 0.062, -0.29, 0), Vector3(side * 0.082, -0.24, 0), Vector3(side * 0.082, -0.09, 0), Vector3(side * 0.058, -0.030, 0), Vector3(0, 0.0, 0)], 0.0045, "#25272a r0.55 m0.7", 6)
+	made.lathe([Vector2(0.004, -0.012), Vector2(0.012, -0.008), Vector2(0.012, 0.010), Vector2(0.004, 0.014)], Vector3.ZERO, "#25272a r0.55 m0.7", Vector3.ZERO, 10)
+	made.tube([Vector3(0, -0.40, 0), Vector3(0, -0.70, 0)], 0.007, "#27468f r0.9", 6)
+	made.lathe([Vector2(0, -0.80), Vector2(0.022, -0.795), Vector2(0.017, -0.725), Vector2(0.021, -0.715), Vector2(0.021, -0.700), Vector2(0.010, -0.690), Vector2(0, -0.690)], Vector3.ZERO, "#27468f r0.95", Vector3.ZERO, 12)
+	part(made.build(), Vector3.ZERO, _weight)
+	var dove := (load(DOVE) as PackedScene).instantiate() as Node3D
+	dove.position = Vector3(0, -0.266, 0)
+	_weight.add_child(dove)
+	for shown: Node in dove.find_children("*", "GeometryInstance3D", true, false):
+		(shown as GeometryInstance3D).gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 
 
 func _link() -> MeshInstance3D:
@@ -120,7 +122,7 @@ func _process(delta: float) -> void:
 
 
 func _name_things() -> void:
-	_pull.prompt = "Let the cover down" if is_open else "Pull the gull down"
+	_pull.prompt = "Let the cover down" if is_open else "Pull the dove down"
 	_dip.enabled = is_open
 	_dip.collision_layer = Interactable.LAYER if is_open else 0
 

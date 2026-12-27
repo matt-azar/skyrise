@@ -12,7 +12,7 @@ const ABOUT: Dictionary[String, String] = {
 	"inside": "The inside of a large organ, seen from behind the pipes. Paris, 1849.",
 	"case": "An organ case in the French style.",
 	"tools": "An organ builder's tools, with compasses and tuning cones.",
-	"gothic": "A Gothic organ case. In pencil: \"Leave room for the window.\"",
+	"gothic": "A Gothic organ case with pointed towers.",
 	"small": "Small organs, and an early one with two men standing on the bellows.",
 }
 

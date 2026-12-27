@@ -1,6 +1,6 @@
 extends Prop
-## A sundial that has not seen the sun since 1911. A lantern on an iron arm can be swung round it, and
-## then it tells whatever time the player likes.
+## A sundial. The garden is under a roof, so a lantern on an iron arm stands in for the sun. It can be
+## swung round to any hour.
 
 const FIRST := 6
 const HOURS := 13
@@ -37,8 +37,8 @@ func _ready() -> void:
 	part(Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.008, 0.01), Vector2(0.006, 0.02), Vector2(0, 0.04)]), Blocks.material("#ffc477 g3"), 8), Vector3(0, 1.195, 0.33), _arm)
 	_light = lamp(Vector3(0, 1.22, 0.33), Color("ffb56b"), 0.5, 2.6, _arm)
 	handle("Move the lantern", Vector3(0.6, 0.85, 0.6), Vector3(0, 1.0, 0), _move)
-	handle("Read the motto", Vector3(0.42, 0.42, 0.42), Vector3(0, 0.3, 0), func(_player: Player) -> void:
-		Captions.say(self, "Cut round the foot: SUND, 1702."))
+	handle("Read the verse", Vector3(0.42, 0.42, 0.42), Vector3(0, 0.3, 0), func(_player: Player) -> void:
+		Captions.say(self, "“My times are in thy hand.” Psalm 31:15."))
 	_show(true)
 
 

@@ -1,0 +1,17 @@
+[gd_scene format=3]
+; built from 1ccec33a53b6addfcab20a1897e9ffa2 as 15462db04698a861909b6026721b2457
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral_crypt/font.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/cathedral/crypt_font.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.02, 1, 1.02)
+
+[node name="CathedralCryptFont" type="StaticBody3D" unique_id=156247237]
+script = ExtResource("ext_2")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("box_1")
+
+[node name="Font1" parent="." unique_id=1267364362 instance=ExtResource("ext_1")]

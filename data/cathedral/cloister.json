@@ -1,61 +1,26 @@
 {
-  "news": {
-    "arrived": "A visitor has come.",
-    "organ": "The great organ has been played.",
-    "wind": "The organ has its wind.",
-    "tune": "The organ pipe is back in tune.",
-    "candle": "A candle has been lit.",
-    "labyrinth": "The labyrinth has been walked.",
-    "font": "The names in the font book are mended.",
-    "evensong": "The choir has sung evensong.",
-    "altar": "The high altar is dressed.",
-    "pendulum": "The pendulum is swinging.",
-    "clock": "The boats have been round the clock.",
-    "brass": "A rubbing has been taken of a brass.",
-    "garden": "The garden has been watered.",
-    "incense": "The thurible is lit.",
-    "crypt": "There is rosemary on the founders’ tombs.",
-    "lamp": "Maren’s lamp has been seen to.",
-    "spring": "The spring is running.",
-    "echo": "The echo organ has been played.",
-    "bells": "The last change has been rung.",
-    "clockwork": "The great clock is wound.",
-    "carillon": "The carillon has been played.",
-    "window": "There is a new window.",
-    "scribe": "The scribe’s page is finished.",
-    "handbells": "The handbells have been rung.",
-    "carving": "There is a new stone in the roof."
-  },
   "motions": [
     {
-      "year": "1911",
-      "text": "That the cathedral be taken down and put up again in New York.",
-      "white": 38,
-      "black": 1,
-      "for": "Carried. Work starts in April.",
-      "against": ""
-    },
-    {
-      "year": "1911",
-      "text": "That every stone be numbered.",
-      "white": 38,
-      "black": 1,
-      "for": "Carried. The mason will buy the paint.",
-      "against": ""
-    },
-    {
-      "year": "1913",
-      "text": "That the harbor pilots be given a seat in the chapter.",
-      "white": 20,
-      "black": 19,
-      "for": "Carried by two votes. The pilots will be told by letter.",
-      "against": "Tied, so not carried."
-    },
-    {
       "year": "1931",
-      "text": "That the elevator be open to visitors on weekdays.",
-      "white": 29,
-      "black": 10,
+      "text": "That the Reverend Henry Wray be elected Dean of this cathedral.",
+      "white": 37,
+      "black": 2,
+      "for": "Elected. Henry Wray was Dean until he became Bishop in 1934.",
+      "against": ""
+    },
+    {
+      "year": "1938",
+      "text": "That the seats in the nave be free to everyone, at every service.",
+      "white": 31,
+      "black": 8,
+      "for": "Carried. The rented pews were given up that Easter.",
+      "against": ""
+    },
+    {
+      "year": "1943",
+      "text": "That the crypt be opened as a shelter during air raid drills.",
+      "white": 39,
+      "black": 0,
       "for": "Carried.",
       "against": ""
     },
@@ -68,8 +33,16 @@
       "against": "Tied, so not carried."
     },
     {
+      "year": "1964",
+      "text": "That girls be admitted to the choir school.",
+      "white": 20,
+      "black": 19,
+      "for": "Carried by two votes. The first six girls came in September.",
+      "against": "Tied, so not carried."
+    },
+    {
       "year": "1972",
-      "text": "That the garden be kept open until sunset.",
+      "text": "That the cloister garden be kept open until sunset.",
       "white": 36,
       "black": 3,
       "for": "Carried.",

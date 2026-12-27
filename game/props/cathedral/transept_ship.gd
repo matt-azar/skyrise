@@ -3,8 +3,8 @@ extends Prop
 ## A votive ship on its cord. A pull on the tassel sets it sailing over the chairs. The
 ## origin is on the floor under it.
 
-@export var model := "tall_ship"
-@export var height := 2.55
+@export var model := "great" ## The folder art/models/cathedral_transept_ship_<model>.
+@export var height := 2.55 ## Of its keel.
 @export var ceiling := 4.3
 @export var scale_up := 1.0
 
@@ -16,13 +16,20 @@ var _swing := 0.0
 
 func _ready() -> void:
 	_ship = pivot(Vector3(0, ceiling, 0))
-	var mesh := part(CathedralTransept.model("ships", model), Vector3(0, height - ceiling, 0), _ship)
-	mesh.scale = Vector3.ONE * scale_up
-	mesh.visibility_range_end = 26.0
-	var top := height - ceiling + mesh.mesh.get_aabb().end.y * scale_up
-	var long := mesh.mesh.get_aabb().size.x * scale_up * 0.33
+	var hull := (load("res://art/models/cathedral_transept_ship_%s/cathedral_transept_ship_%s.gltf" % [model, model]) as PackedScene).instantiate() as Node3D
+	hull.position.y = height - ceiling
+	hull.scale = Vector3.ONE * scale_up
+	_ship.add_child(hull)
+	var room := AABB()
+	for node: Node in hull.find_children("*", "MeshInstance3D", true, false):
+		var mesh := node as MeshInstance3D
+		mesh.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+		mesh.visibility_range_end = 26.0
+		room = room.merge(mesh.transform * mesh.get_aabb())
+	var top := height - ceiling + room.end.y * scale_up
+	var long := room.size.z * scale_up * 0.3
 	for side: float in [-1.0, 1.0]:
-		tube([Vector3(side * long, height - ceiling + 0.18 * scale_up, 0), Vector3(0, top + 0.16, 0)], 0.0028, "#8f7f5c r1", _ship).visibility_range_end = 12.0
+		tube([Vector3(0, height - ceiling + room.end.y * scale_up * 0.24, side * long), Vector3(0, top + 0.16, 0)], 0.0028, "#8f7f5c r1", _ship).visibility_range_end = 12.0
 	tube([Vector3(0, top + 0.16, 0), Vector3.ZERO], 0.0038, "#8f7f5c r1", _ship).visibility_range_end = 18.0
 	_tassel = pivot(Vector3(0, height - ceiling + 0.02, 0), _ship)
 	var low := 1.72 - height

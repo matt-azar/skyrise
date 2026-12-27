@@ -1,0 +1,9 @@
+[gd_scene format=3]
+; built from ac0509e3726a791a180db4b6acf7af51 as 55714baa14ede77910817dd83e918c68
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral_crypt_crucifix/cathedral_crypt_crucifix.gltf" id="ext_1"]
+
+[node name="CathedralCryptCrucifix" type="StaticBody3D" unique_id=2083784299]
+
+[node name="CathedralCryptCrucifix0" parent="." unique_id=1479163593 instance=ExtResource("ext_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.17)

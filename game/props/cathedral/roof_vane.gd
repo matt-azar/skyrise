@@ -1,77 +1,96 @@
 class_name CathedralRoofVane
 extends Prop
-## The weathercock, which is a gull in gilt, with a crank to oil its bearing. The wind on this roof goes where
-## it points, and not the other way about: the kite and the live gulls ask `wind()`.
+## The weathercock: a gilded cockerel, for Saint Peter, on an iron post. Its bearing is dry, so it sticks and
+## squeals. Once it has oil it follows the wind.
 
-const TOP := 4.35
-const GROUP := &"cathedral_vane"
+const TOP := 3.42
+const GILT := "#c79a45 r0.3 m0.9"
 
-var heading := 0.7 ## Radians about +Y. It points into the wind.
+const COCK: Array[Vector2] = [Vector2(-0.02, 0.0), Vector2(0.06, 0.0), Vector2(0.03, 0.03), Vector2(0.035, 0.1), Vector2(0.12, 0.14), Vector2(0.2, 0.22), Vector2(0.225, 0.32), Vector2(0.24, 0.39), Vector2(0.27, 0.42), Vector2(0.335, 0.435), Vector2(0.275, 0.465),
+	Vector2(0.24, 0.5), Vector2(0.18, 0.49), Vector2(0.14, 0.42), Vector2(0.08, 0.33), Vector2(-0.02, 0.3), Vector2(-0.12, 0.33), Vector2(-0.18, 0.42), Vector2(-0.2, 0.52), Vector2(-0.27, 0.6), Vector2(-0.37, 0.6), Vector2(-0.45, 0.52), Vector2(-0.49, 0.38), Vector2(-0.43, 0.46), Vector2(-0.37, 0.48),
+	Vector2(-0.42, 0.38), Vector2(-0.43, 0.24), Vector2(-0.37, 0.34), Vector2(-0.31, 0.37), Vector2(-0.33, 0.25), Vector2(-0.31, 0.15), Vector2(-0.25, 0.23), Vector2(-0.19, 0.2), Vector2(-0.12, 0.14), Vector2(-0.03, 0.1)]
+const WING: Array[Vector2] = [Vector2(0.09, 0.25), Vector2(-0.02, 0.265), Vector2(-0.12, 0.25), Vector2(-0.21, 0.27), Vector2(-0.16, 0.215), Vector2(-0.18, 0.195), Vector2(-0.1, 0.185), Vector2(-0.1, 0.165), Vector2(0.0, 0.16), Vector2(0.075, 0.195)]
+const COMB: Array[Vector2] = [Vector2(0.27, 0.46), Vector2(0.285, 0.52), Vector2(0.25, 0.505), Vector2(0.245, 0.56), Vector2(0.215, 0.515), Vector2(0.195, 0.555), Vector2(0.18, 0.505), Vector2(0.145, 0.52), Vector2(0.165, 0.46), Vector2(0.24, 0.48)]
+
+var oiled := false
 
 var _cock: Node3D
-var _crank: Node3D
-var _station: PropStation
-var _speed := 0.0
+var _can: Node3D
+var _handle: Interactable
 var _squeal: AudioStreamPlayer3D
-
-
-## Which way the wind blows, along the ground.
-static func wind(from: Node) -> Vector3:
-	var vane := from.get_tree().get_first_node_in_group(GROUP) as CathedralRoofVane if from.is_inside_tree() else null
-	return Vector3(1, 0, 0) if vane == null else -(vane.global_basis * Basis(Vector3.UP, vane.heading) * Vector3(0, 0, 1))
+var _time := 0.0
 
 
 func _ready() -> void:
-	add_to_group(GROUP)
 	remember()
 	_cock = pivot(Vector3(0, TOP, 0))
-	var gilt := "#c79a45 r0.3 m0.9"
-	var bird := BowlingAssembly.new()
-	bird.tube([Vector3(0, 0, -0.62), Vector3(0, 0, 0.62)], 0.012, CathedralRoof.IRON, 6)
-	bird.prism(PackedVector2Array([Vector2(0, -0.05), Vector2(0.12, 0), Vector2(0, 0.05)]), 0.012, Vector3(0, 0, 0.6), gilt, Vector3(0, -90, 0))
-	# Seen from the side: X here is toward the wind.
-	bird.prism(PackedVector2Array([Vector2(-0.55, 0.3), Vector2(-0.34, 0.2), Vector2(-0.12, 0.12), Vector2(0.06, 0.12), Vector2(0.2, 0.2), Vector2(0.27, 0.36), Vector2(0.36, 0.4), Vector2(0.48, 0.39), Vector2(0.37, 0.45),
-			Vector2(0.3, 0.5), Vector2(0.21, 0.5), Vector2(0.14, 0.42), Vector2(0.06, 0.33), Vector2(-0.12, 0.31), Vector2(-0.3, 0.3)]), 0.03, Vector3.ZERO, gilt, Vector3(0, -90, 0))
-	bird.prism(PackedVector2Array([Vector2(0.08, 0.27), Vector2(-0.14, 0.6), Vector2(-0.42, 0.78), Vector2(-0.3, 0.52), Vector2(-0.2, 0.24)]), 0.05, Vector3.ZERO, gilt, Vector3(0, -90, 0))
-	bird.cylinder(0.012, 0.14, Vector3(0, 0.07, 0), CathedralRoof.IRON)
-	bird.ball(Vector3.ONE * 0.09, Vector3(0, -0.04, 0), gilt)
+	_cock.rotation.y = 1.9
+	var arrow := BowlingAssembly.new()
+	arrow.tube([Vector3(0, 0, -0.5), Vector3(0, 0, 0.5)], 0.012, CathedralRoof.IRON, 8)
+	arrow.prism(PackedVector2Array([Vector2(0, -0.055), Vector2(0.13, 0), Vector2(0, 0.055)]), 0.014, Vector3(0, 0, 0.48), GILT, Vector3(0, -90, 0))
+	arrow.prism(PackedVector2Array([Vector2(-0.16, -0.075), Vector2(0, -0.012), Vector2(0, 0.012), Vector2(-0.16, 0.075), Vector2(-0.12, 0)]), 0.01, Vector3(0, 0, -0.42), GILT, Vector3(0, -90, 0))
+	arrow.lathe([Vector2(0, -0.13), Vector2(0.045, -0.12), Vector2(0.07, -0.07), Vector2(0.045, -0.02), Vector2(0.018, 0.0), Vector2(0.018, 0.05), Vector2(0, 0.05)], Vector3.ZERO, GILT, Vector3.ZERO, 16)
+	part(arrow.build(), Vector3.ZERO, _cock)
+	var bird := BowlingAssembly.new() # Cut from sheet copper in layers, as weathercocks are. X is the way it looks.
+	bird.prism(PackedVector2Array(COCK), 0.02, Vector3(0, 0.02, 0), GILT, Vector3(0, -90, 0))
+	bird.prism(PackedVector2Array(WING), 0.05, Vector3(0, 0.02, 0), GILT, Vector3(0, -90, 0))
+	bird.prism(PackedVector2Array(COMB), 0.024, Vector3(0, 0.02, 0), "#8c2a24 r0.45 m0.3", Vector3(0, -90, 0))
+	bird.prism(PackedVector2Array([Vector2(0.255, 0.4), Vector2(0.275, 0.35), Vector2(0.262, 0.31), Vector2(0.235, 0.33), Vector2(0.23, 0.38)]), 0.026, Vector3(0, 0.02, 0), "#8c2a24 r0.45 m0.3", Vector3(0, -90, 0))
+	bird.ball(Vector3(0.03, 0.016, 0.016), Vector3(0, 0.455, 0.222), CathedralRoof.IRON)
 	part(bird.build(), Vector3.ZERO, _cock)
-	_crank = pivot(Vector3(0, 0.98, 0.2))
-	var handle_ := BowlingAssembly.new()
-	handle_.cylinder(0.03, 0.05, Vector3.ZERO, CathedralRoof.BRASS, Vector3(90, 0, 0))
-	handle_.box(Vector3(0.03, 0.22, 0.014), Vector3(0, 0.1, 0.03), CathedralRoof.IRON)
-	handle_.cylinder(0.014, 0.11, Vector3(0, 0.2, 0.09), CathedralRoof.ASH, Vector3(90, 0, 0), 10)
-	part(handle_.build(), Vector3.ZERO, _crank)
-	_squeal = loop("loop_cathedral_roof_vane", Vector3(0, 1.0, 0), -8.0, 14.0)
-	_station = station("Turn the weathercock", "[A] [D]  Turn the crank      [Esc]  Let go", Vector3(0.42, 0.55, 0.5), Vector3(0, 0.95, 0.1), Vector3(0.55, 1.62, 1.75), Vector3(0, 2.75, 0))
-	_station.field_of_view = 82.0
-	_station.finished.connect(func() -> void: _squeal.stop())
-	_station.began.connect(func() -> void: set_process(true))
+	_can = pivot(Vector3(0.2, 0.43, 0.1))
+	var can := BowlingAssembly.new()
+	can.lathe([Vector2(0, 0), Vector2(0.045, 0), Vector2(0.045, 0.05), Vector2(0.02, 0.085), Vector2(0.012, 0.1), Vector2(0, 0.1)], Vector3.ZERO, "#8b8d8a r0.4 m0.7", Vector3.ZERO, 16)
+	can.tube([Vector3(0, 0.09, 0), Vector3(-0.02, 0.15, 0), Vector3(-0.09, 0.2, 0)], 0.005, "#8b8d8a r0.4 m0.7", 6)
+	part(can.build(), Vector3.ZERO, _can)
+	_squeal = loop("loop_cathedral_roof_vane", Vector3(0, TOP, 0), -14.0, 14.0)
+	_handle = handle("Oil the weathercock", Vector3(0.46, 0.8, 0.5), Vector3(0, 0.75, 0.06), func(_player: Player) -> void: _oil())
+	var timer := Timer.new()
+	timer.wait_time = 0.5
+	timer.autostart = true
+	timer.timeout.connect(func() -> void:
+		var here := CathedralRoof.near(self, 30.0)
+		set_process(here)
+		var squeals := here and not oiled
+		if _squeal.playing != squeals:
+			_squeal.playing = squeals)
+	add_child(timer)
 	set_process(false)
 	_show()
 
 
 func capture() -> Variant:
-	return heading
+	return oiled
 
 
 func restore(state: Variant) -> void:
-	heading = float(state)
+	oiled = bool(state)
 	_show()
 
 
 func _show() -> void:
-	_cock.rotation.y = heading
-	_crank.rotation.z = -heading * 7.0
+	_handle.enabled = not oiled
+
+
+func _oil() -> void:
+	oiled = true
+	_squeal.stop()
+	sound("cathedral_roof_puff", Vector3(0, 1.0, 0), -12.0, 1.3)
+	Captions.say(self, "The weathercock turns freely.", 3.0)
+	_show()
+	var way := create_tween()
+	way.tween_property(_can, "rotation:z", 0.7, 0.4).set_trans(Tween.TRANS_SINE)
+	way.tween_interval(0.5)
+	way.tween_property(_can, "rotation:z", 0.0, 0.4).set_trans(Tween.TRANS_SINE)
+
+
+## Where it points, about +Y. The wind is from the southwest and shifts a little.
+func heading() -> float:
+	if oiled:
+		return -0.7 + 0.5 * sin(_time * 0.31) + 0.16 * sin(_time * 1.13)
+	return 1.9 + 0.05 * sin(_time * 1.6)
 
 
 func _process(delta: float) -> void:
-	_speed = move_toward(_speed, -_station.stick().x * 0.9, delta * 2.4)
-	heading = wrapf(heading + _speed * delta, -PI, PI)
-	_show()
-	var moving := absf(_speed) > 0.05
-	if moving != _squeal.playing:
-		_squeal.playing = moving
-	_squeal.pitch_scale = 0.75 + 0.3 * absf(_speed)
-	if not _station.in_use() and not moving:
-		set_process(false)
+	_time = fmod(_time + delta, 1000.0)
+	_cock.rotation.y = lerp_angle(_cock.rotation.y, heading(), 1.0 - exp(-delta * 1.4))

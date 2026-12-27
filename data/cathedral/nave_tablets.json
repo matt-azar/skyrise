@@ -1,9 +1,51 @@
 {
-  "eleven": [[0.052, "THE BOATS OF SUND"], [0.02, ""], [0.034, "Eleven came home."], [0.034, "One was lost at sea."]],
-  "marrow": [[0.052, "AGNES MARROW"], [0.032, "1866 – 1949"], [0.016, ""], [0.034, "Numbered the stones"], [0.034, "of this church and packed"], [0.034, "them in 11,214 crates"]],
-  "odalisque": [[0.034, "THE STEAMER"], [0.056, "HALCYON"], [0.016, ""], [0.034, "carried this church"], [0.034, "to New York"], [0.034, "in nineteen voyages"]],
-  "lisk": [[0.046, "JUNO LISK"], [0.030, "1902 – 1988"], [0.014, ""], [0.031, "Sang alto"], [0.031, "in this choir"], [0.031, "for seventy years"]],
-  "pye": [[0.038, "BARTHOLOMEW PYE"], [0.030, "Clerk of Works"], [0.016, ""], [0.034, "Directed the"], [0.034, "rebuilding of"], [0.034, "this church"]],
-  "crane": [[0.044, "WILMOT CRANE"], [0.030, "Bell hanger"], [0.014, ""], [0.032, "Cared for the"], [0.032, "eight bells"], [0.032, "for forty years"]],
-  "cat": [[0.056, "PYEWACKET"], [0.030, "Cathedral cat"], [0.014, ""], [0.031, "1951 – 1967"]]
+  "dedication": [
+    [1, "TO THE GLORY OF GOD"],
+    [0.8, "This cathedral of Saint Peter"],
+    [0.8, "was consecrated on"],
+    [1, "June 29, 1931"],
+    [0.72, "“Mine house shall be called"],
+    [0.72, "an house of prayer for all people.”"],
+    [0.56, "Isaiah 56:7"]
+  ],
+  "arden": [
+    [1, "THOMAS ARDEN"],
+    [0.7, "First Bishop of this cathedral"],
+    [0.86, "1841 – 1912"],
+    [0.68, "He began the building in 1908."],
+    [0.74, "“Well done, thou good"],
+    [0.74, "and faithful servant.”"],
+    [0.6, "Matthew 25:21"]
+  ],
+  "war": [
+    [1, "IN MEMORY OF THE MEN"],
+    [0.79, "of this parish who died in the World War"],
+    [0.9, "1917 – 1918"],
+    [0.14, ""],
+    [0.64, "Walter Abbott", "Joseph Lindqvist"],
+    [0.64, "Henry Carver", "Daniel O’Shea"],
+    [0.64, "Samuel Dunn", "Frank Pellegrino"],
+    [0.64, "George Ellery", "William Radford"],
+    [0.64, "Albert Hayes", "Thomas Weller"],
+    [0.14, ""],
+    [0.66, "“Greater love hath no man than this,"],
+    [0.66, "that a man lay down his life for his friends.”"],
+    [0.54, "John 15:13"]
+  ],
+  "hallam": [
+    [1, "JOHN HALLAM"],
+    [0.7, "Architect of this cathedral"],
+    [0.88, "1866 – 1949"],
+    [0.65, "“Except the LORD build the house,"],
+    [0.65, "they labour in vain that build it.”"],
+    [0.56, "Psalm 127:1"]
+  ],
+  "margaret": [
+    [1, "MARGARET ARDEN"],
+    [0.74, "Founder of the choir school"],
+    [0.95, "1846 – 1920"],
+    [0.78, "“Let her own works"],
+    [0.78, "praise her in the gates.”"],
+    [0.66, "Proverbs 31:31"]
+  ]
 }

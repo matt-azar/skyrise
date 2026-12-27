@@ -1,0 +1,54 @@
+{
+ "antwerp": {
+  "about": "Antwerp Cathedral. Wenceslaus Hollar, 1649.",
+  "ratio": 0.6889
+ },
+ "salisbury": {
+  "about": "Salisbury Cathedral. David Lucas, after John Constable.",
+  "ratio": 1.5152
+ },
+ "paris": {
+  "about": "Notre-Dame de Paris, from the east. Charles Meryon, 1854.",
+  "ratio": 1.8947
+ },
+ "reims": {
+  "about": "Reims Cathedral. Auguste Lepère, 1911.",
+  "ratio": 0.7711
+ },
+ "vienna": {
+  "about": "Saint Stephen's Cathedral, Vienna. Karl Friedrich Schinkel.",
+  "ratio": 0.6667
+ },
+ "wells": {
+  "about": "Wells Cathedral. Herbert Gordon Warlow.",
+  "ratio": 0.6589
+ },
+ "canterbury": {
+  "about": "Canterbury Cathedral. Herbert Gordon Warlow.",
+  "ratio": 0.6778
+ },
+ "lincoln": {
+  "about": "Lincoln Cathedral. Herbert Gordon Warlow.",
+  "ratio": 0.7367
+ },
+ "jerome": {
+  "about": "Saint Jerome in His Study. Albrecht Dürer, 1514.",
+  "ratio": 0.76
+ },
+ "david": {
+  "about": "David Playing the Harp before Saul. Lucas van Leyden, about 1508.",
+  "ratio": 0.7244
+ },
+ "cecilia": {
+  "about": "Saint Cecilia, the patron saint of church music, with an angel. Orazio Gentileschi and Giovanni Lanfranco, about 1620.",
+  "ratio": 1.2295
+ },
+ "rome": {
+  "about": "The inside of Saint Peter's Basilica, Rome. Giovanni Paolo Panini, about 1754.",
+  "ratio": 1.2748
+ },
+ "neeffs": {
+  "about": "The inside of Antwerp Cathedral. Peeter Neeffs the Elder, about 1650.",
+  "ratio": 1.528
+ }
+}

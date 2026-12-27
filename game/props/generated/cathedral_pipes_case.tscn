@@ -1,7 +1,8 @@
 [gd_scene format=3]
-; built from 2efcb29852ed18659b0a57a5641bb70f as 82d57c8a894c3b626b7c699b0bc58263
+; built from c1e89e1b8da9dfe43c1bf26de91338a4 as d5e8e792a5535f831e8a0122f9e58f3f
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral_pipes/case.glb" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/cathedral_pipes_angel/cathedral_pipes_angel.gltf" id="ext_2"]
 
 [sub_resource type="BoxShape3D" id="box_1"]
 size = Vector3(6, 3.2, 1.9)
@@ -24,3 +25,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.45, 5.5, -0.1)
 shape = SubResource("box_2")
 
 [node name="Case3" parent="." unique_id=1263308433 instance=ExtResource("ext_1")]
+
+[node name="CathedralPipesAngel4" parent="." unique_id=836692550 instance=ExtResource("ext_2")]
+transform = Transform3D(0.92178094, 0, 0.22982581, 0, 0.95, 0, -0.22982581, 0, 0.92178094, -2.45, 7.74, 0)
+
+[node name="CathedralPipesAngel5" parent="." unique_id=836692551 instance=ExtResource("ext_2")]
+transform = Transform3D(0.92178094, 0, -0.22982581, 0, 0.95, 0, 0.22982581, 0, 0.92178094, 2.45, 7.74, 0)

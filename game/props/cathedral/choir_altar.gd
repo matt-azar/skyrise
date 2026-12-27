@@ -1,7 +1,8 @@
 class_name CathedralChoirAltar
 extends Prop
-## The high altar. It is bare until somebody brings what is in the vestry chest, in
-## the order the verger's card gives: frontal, fair linen, candles, flowers.
+## The high altar. Its cross and its tabernacle are always there. The rest is brought
+## from the vestry chest in the order the verger's card gives: frontal, fair linen, six
+## candles, flowers.
 ## The origin is on the floor under its middle, and it faces +Z.
 
 const GROUP := &"cathedral_choir_altar"
@@ -11,9 +12,10 @@ const DOES: Dictionary[String, String] = {"frontal": "Hang the frontal", "linen"
 const FIRST: Dictionary[String, String] = {
 	"frontal": "The frontal goes on first.",
 	"linen": "The fair linen goes on next.",
-	"candles": "The candles go on next.",
+	"candles": "The six candles go on next.",
 }
 const TOP := 1.0
+const STICKS: Array[float] = [-0.98, -0.69, -0.40, 0.40, 0.69, 0.98]
 
 var laid := 0 ## How many of ORDER are in place.
 var is_lit := false
@@ -33,22 +35,23 @@ func _ready() -> void:
 		_parts[id].hide()
 	_make_frontal(_parts.frontal)
 	_make_linen(_parts.linen)
-	for side: float in [-1.0, 1.0]:
+	for x: float in STICKS:
 		var stick := (load("res://art/models/cathedral/choir_candlestick.glb") as PackedScene).instantiate() as Node3D
-		stick.position = Vector3(side * 0.86, TOP + 0.004, -0.14)
+		stick.position = Vector3(x, TOP + 0.004, -0.24)
 		_parts.candles.add_child(stick)
 		var flame := part(CathedralChoirFlames.mesh(), stick.position + Vector3(0, 0.655, 0), _parts.candles)
 		flame.scale = Vector3.ONE * 1.35
 		flame.visibility_range_end = 0.0
 		_flames.append(flame)
+	for side: float in [-1.0, 1.0]:
 		var jar := (load("res://art/models/cathedral/choir_flowers.glb") as PackedScene).instantiate() as Node3D
-		jar.position = Vector3(side * 0.42, TOP + 0.004, -0.2)
+		jar.position = Vector3(side * 1.19, TOP + 0.004, -0.1)
 		jar.rotation.y = side * 1.1
 		_parts.flowers.add_child(jar)
 	Blocks.light_from_probes(self)
 	_light = lamp(Vector3(0, 1.85, 0.1), Color("ffb56b"), 0.0, 6.0)
 	_place = handle("", Vector3(2.5, 0.5, 0.86), Vector3(0, 0.86, 0.02), _bring)
-	_snuff = handle("", Vector3(2.1, 0.75, 0.3), Vector3(0, TOP + 0.4, -0.12), func(_player: Player) -> void: _burn(not is_lit, true))
+	_snuff = handle("", Vector3(2.2, 0.75, 0.3), Vector3(0, TOP + 0.4, -0.2), func(_player: Player) -> void: _burn(not is_lit, true))
 	_show()
 
 
@@ -57,7 +60,7 @@ func _make_frontal(home: Node3D) -> void:
 	cloth.albedo_texture = load("res://art/textures/cathedral_choir/frontal.webp") as Texture2D
 	cloth.roughness = 0.85
 	cloth.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
-	# Shallow folds, so that it hangs and is not a board.
+	# Shallow folds, because it is cloth and hangs.
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var across := 72

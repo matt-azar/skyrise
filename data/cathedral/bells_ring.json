@@ -1,0 +1,13 @@
+{
+ "cast": "1930",
+ "bells": [
+  {"name": "Gabriel", "cast": "HAIL THOU THAT ART HIGHLY FAVOURED", "line": "Hail, thou that art highly favoured.", "from": "Luke 1:28", "note": "F", "weight": "5 hundredweight"},
+  {"name": "Michael", "cast": "WHO IS LIKE UNTO THE LORD OUR GOD", "line": "Who is like unto the Lord our God.", "from": "Psalm 113:5", "note": "E", "weight": "5 hundredweight"},
+  {"name": "John", "cast": "GOD IS LOVE", "line": "God is love.", "from": "1 John 4:8", "note": "D", "weight": "6 hundredweight"},
+  {"name": "Andrew", "cast": "WE HAVE FOUND THE MESSIAS", "line": "We have found the Messias.", "from": "John 1:41", "note": "C", "weight": "7 hundredweight"},
+  {"name": "Paul", "cast": "REJOICE IN THE LORD ALWAY", "line": "Rejoice in the Lord alway.", "from": "Philippians 4:4", "note": "B flat", "weight": "9 hundredweight"},
+  {"name": "Mary", "cast": "MY SOUL DOTH MAGNIFY THE LORD", "line": "My soul doth magnify the Lord.", "from": "Luke 1:46", "note": "A", "weight": "10 hundredweight"},
+  {"name": "Peter", "cast": "THOU ART THE CHRIST THE SON OF THE LIVING GOD", "line": "Thou art the Christ, the Son of the living God.", "from": "Matthew 16:16", "note": "G", "weight": "14 hundredweight"},
+  {"name": "Emmanuel", "cast": "LAUDO DEUM VERUM PLEBEM VOCO CONGREGO CLERUM", "line": "Laudo Deum verum, plebem voco, congrego clerum. I praise the true God, I call the people, I assemble the clergy.", "from": "An old bell verse", "note": "F", "weight": "19 hundredweight"}
+ ]
+}

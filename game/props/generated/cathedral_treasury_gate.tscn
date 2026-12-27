@@ -1,0 +1,32 @@
+[gd_scene format=3]
+; built from 68a21522a881a7df4936d6ec94f3f89f as b49c08da40da828f5ddda1effa6c2f41
+
+[ext_resource type="Material" path="res://art/materials/cathedral_iron.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/cathedral/treasury_leaf.gd" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(5, 58)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.06, 2.6, 0.099999994)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(23, 25)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(1.8, 0.06, 0.099999994)
+
+[node name="CathedralTreasuryGate" type="StaticBody3D" unique_id=887341404]
+script = ExtResource("ext_2")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.88, 1.3, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88, 1.3, 0)
+mesh = SubResource("box_1")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.57, 0)
+mesh = SubResource("box_2")

@@ -1,0 +1,80 @@
+[gd_scene format=4]
+; built from 9174c8ee6ccaddf83c2f69ad39dfd6de as 4c51f14cd5b4daf2436225feb8a55bf9
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral_crypt/altar.glb" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/cathedral_crypt/altar_cloth.glb" id="ext_2"]
+[ext_resource type="PackedScene" path="res://art/models/cathedral_crypt_altar_cross/cathedral_crypt_altar_cross.gltf" id="ext_3"]
+
+[sub_resource type="StandardMaterial3D" id="paint_03313e7ee9"]
+resource_name = "#7a1f1c r0.95"
+albedo_color = Color(0.47843137, 0.12156863, 0.10980392, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="paint_7667b9a028"]
+resource_name = "#5a2a1c r0.8"
+albedo_color = Color(0.3529412, 0.16470589, 0.10980392, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="paint_da1d06343f"]
+resource_name = "#dccfae r0.9"
+albedo_color = Color(0.8627451, 0.8117647, 0.68235296, 1)
+roughness = 0.9
+
+[sub_resource type="ArrayMesh" id="box_1"]
+_surfaces = [{
+"aabb": AABB(-0.78, 0.095999986, 0.329, 1.56, 0.88600004, 0.00999999),
+"attribute_data": PackedByteArray("n0bYPrHcEz+fRtg+yz0NPN3TSD+x3BM/3dNIP8s9DTwJy70+yz0NPAnLvT6x3BM/yz0NPMs9DTzLPQ08sdwTP8s9DTzd00g/yz0NPO5pRD8Jy70+3dNIPwnLvT7uaUQ/3dNIP+5pRD/d00g/3dNIP59G2D7uaUQ/n0bYPt3TSD+x3BM/Iyw3P8s9DTwjLDc/sdwTPzXCMj/LPQ08NcIyP7HcEz9qhCU/yz0NPGqEJT+x3BM/fBohP8s9DTx8GiE/"),
+"format": 34359742503,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
+"material": SubResource("paint_03313e7ee9"),
+"name": "#7a1f1c r0.95",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("FK5Hv1pkez9oka0+FK5HP1pkez9oka0+FK5Hv6SbxD1oka0+FK5HP6SbxD1oka0+FK5HP1pkez+wcqg+FK5Hv1pkez+wcqg+FK5HP6SbxD2wcqg+FK5Hv6SbxD2wcqg+FK5HP1pkez9oka0+FK5HP1pkez+wcqg+FK5HP6SbxD1oka0+FK5HP6SbxD2wcqg+FK5Hv1pkez+wcqg+FK5Hv1pkez9oka0+FK5Hv6SbxD2wcqg+FK5Hv6SbxD1oka0+FK5HP1pkez9oka0+FK5Hv1pkez9oka0+FK5HP1pkez+wcqg+FK5Hv1pkez+wcqg+FK5Hv6SbxD1oka0+FK5HP6SbxD1oka0+FK5Hv6SbxD2wcqg+FK5HP6SbxD2wcqg+/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}, {
+"aabb": AABB(0.14176631, 1.012, -0.051423497, 0.4364674, 0.012000084, 0.342847),
+"attribute_data": PackedByteArray("Cct9P59G2D4Jy30/sdwTPxpheT+fRtg+GmF5P7HcEz/d00g/TyNsP3waIT9PI2w/3dNIP2G5Zz98GiE/YblnPwnLvT5PI2w/jbBcPk8jbD8Jy70+YblnP42wXD5huWc/sdwTP08jbD+fRtg+TyNsP7HcEz9huWc/n0bYPmG5Zz+oEVY/Ccu9PqgRVj+NsFw+Cct9PwnLvT4Jy30/jbBcPgnLfT/SPQ08Cct9P2G5Jz6oEVY/yz0NPKgRVj9huSc+"),
+"format": 34359742503,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
+"material": SubResource("paint_7667b9a028"),
+"name": "#5a2a1c r0.8",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("MCsRPm8Sgz+QaXE+FLIJP28Sgz92NZU+MCsRPjeJgT+QaXE+FLIJPzeJgT92NZU+IAcUP28Sgz/wH4s7YH86Pm8Sgz9yoVK9IAcUPzeJgT/wH4s7YH86PjeJgT9yoVK9FLIJP28Sgz92NZU+IAcUP28Sgz/wH4s7FLIJPzeJgT92NZU+IAcUPzeJgT/wH4s7YH86Pm8Sgz9yoVK9MCsRPm8Sgz+QaXE+YH86PjeJgT9yoVK9MCsRPjeJgT+QaXE+FLIJP28Sgz92NZU+MCsRPm8Sgz+QaXE+IAcUP28Sgz/wH4s7YH86Pm8Sgz9yoVK9MCsRPjeJgT+QaXE+FLIJPzeJgT92NZU+YH86PjeJgT9yoVK9IAcUPzeJgT/wH4s7OXD/f/9/AIA5cP9//38AgDlw/3//fwCAOXD/f/9/AID//znw/n8AgP//OfD+fwCA//858P5/AID//znw/n8AgDnw/386cP+/OfD/fzpw/7858P9/OnD/vznw/386cP+/AADFjzlw/78AAMWPOXD/vwAAxY85cP+/AADFjzlw/78AgP7/AADixwCA/v8AAOLHAID+/wAA4scAgP7/AADixwCAAAAAAOLHAIAAAAAA4scAgAAAAADixwCAAAAAAOLH")
+}, {
+"aabb": AABB(0.15470451, 1.0207772, -0.037119888, 0.41059095, 0.024445534, 0.31423977),
+"attribute_data": PackedByteArray("R1huPgnLfT+pERY+Cct9P0dYbj4aYXk/qBEWPhpheT/3NMI9Cct9P8s9DTwJy30/9zTCPRpheT/SPQ08GmF5P93TSD+We1o/fBohP5Z7Wj/d00g/qhFWP3waIT+oEVY/Cct9P5Z7Wj+oEVY/lntaPwnLfT+qEVY/qBFWP6gRVj9huSc+TyNsP2G5Jz6oEVY/yz0NPE8jbD/NPQ08qBFWP93TSD98GiE/3dNIPyMsNz98GiE/fBohP3waIT8jLDc/Cct9PyMsNz8Jy30/fBohPx1heT8jLDc/GmF5P3waIT+oEVY/YblnP08jbD9kuWc/qBFWP08jbD9PI2w/TyNsPwnLvT6We1o/jbBcPpZ7Wj8Jy70+qhFWP42wXD6oEVY/sdwTP5Z7Wj+fRtg+lntaP7HcEz+qEVY/n0bYPqgRVj9PI2w/3dNIP6gRVj/d00g/TyNsP3waIT+oEVY/fBohP6gRVj+fRtg+TyNsP59G2D6oEVY/sdwTP08jbD+x3BM/"),
+"format": 34359742503,
+"index_count": 72,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A"),
+"material": SubResource("paint_da1d06343f"),
+"name": "#dccfae r0.9",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 48,
+"vertex_data": PackedByteArray("8A0fPtzJhT8AtoA+rUStPkv2hD+o4o0+3GoePmV8gz+KqoA+JPOsPtSogj8z140+uibAPkv2hD+Q03A8CNJEPtzJhT+AwTS8MNW/PtSogj/gZG889i5EPmV8gz8wMDa8rUStPkv2hD+o4o0+uibAPkv2hD+Q03A8JPOsPtSogj8z140+MNW/PtSogj/gZG88CNJEPtzJhT+AwTS88A0fPtzJhT8AtoA+9i5EPmV8gz8wMDa83GoePmV8gz+KqoA+rUStPkv2hD+o4o0+8A0fPtzJhT8AtoA+uibAPkv2hD+Q03A8CNJEPtzJhT+AwTS83GoePmV8gz+KqoA+JPOsPtSogj8z140+9i5EPmV8gz8wMDa8MNW/PtSogj/gZG88HX2wPkv2hD9WtWY+aR0HP9zJhT9Uh4A+p86wPtSogj9CzGY+LkYHP2V8gz/JkoA+cI4QP9zJhT8Ilzq8Kl/DPkv2hD8GCxi9NLcQP2V8gz9YKDm8s7DDPtSogj9arxe9aR0HP9zJhT9Uh4A+cI4QP9zJhT8Ilzq8LkYHP2V8gz/JkoA+NLcQP2V8gz9YKDm8Kl/DPkv2hD8GCxi9HX2wPkv2hD9WtWY+s7DDPtSogj9arxe9p86wPtSogj9CzGY+aR0HP9zJhT9Uh4A+HX2wPkv2hD9WtWY+cI4QP9zJhT8Ilzq8Kl/DPkv2hD8GCxi9p86wPtSogj9CzGY+LkYHP2V8gz/JkoA+s7DDPtSogj9arxe9NLcQP2V8gz9YKDm8OXD/fyV7III5cP9/JXsggjlw/38leyCCOXD/fyV7IIL//znwJHsggv//OfAkeyCC//858CR7IIL//znwJHsggtzsKHw6cP+/3OwofDpw/7/c7Ch8OnD/v9zsKHw6cP+/1gMikzlw/7/WAyKTOXD/v9YDIpM5cP+/1gMikzlw/79BhCL71gORyUGEIvvWA5HJQYQi+9YDkclBhCL71gORySN7QATWA5HJI3tABNYDkckje0AE1gORySN7QATWA5HJOXD/f0KEbYI5cP9/QoRtgjlw/39ChG2COXD/f0KEbYL//znwQYRtgv//OfBBhG2C//858EGEbYL//znwQYRtgtzs1oM6cP+/3OzWgzpw/7/c7NaDOnD/v9zs1oM6cP+/1gPabDlw/7/WA9psOXD/v9YD2mw5cP+/1gPabDlw/78je7z71gNttiN7vPvWA222I3u8+9YDbbYje7z71gNttkGE2ATWA222QYTYBNYDbbZBhNgE1gNttkGE2ATWA222")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(1.9, 1.02, 0.8)
+
+[node name="CathedralCryptAltar" type="StaticBody3D" unique_id=855160130]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, 0)
+shape = SubResource("box_2")
+
+[node name="Altar2" parent="." unique_id=821797032 instance=ExtResource("ext_1")]
+
+[node name="AltarCloth3" parent="." unique_id=1990929379 instance=ExtResource("ext_2")]
+
+[node name="CathedralCryptAltarCross4" parent="." unique_id=2139281134 instance=ExtResource("ext_3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.006, -0.2)

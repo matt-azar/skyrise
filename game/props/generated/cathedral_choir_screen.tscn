@@ -1,7 +1,8 @@
 [gd_scene format=3]
-; built from ffb25a8abf28587bb798e8d81c4a6a57 as 51f260a4ede97e86ce20f8704050316d
+; built from 8c95be522887acc49e9c648e320d0379 as 4afce926cf1ed4e6dae3e01f35085056
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral/choir_screen.glb" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/cathedral_choir_figures/cathedral_choir_figures.gltf" id="ext_2"]
 
 [sub_resource type="BoxShape3D" id="box_1"]
 size = Vector3(1.55, 3.42, 0.12)
@@ -24,3 +25,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6950002, 0)
 shape = SubResource("box_2")
 
 [node name="ChoirScreen3" parent="." unique_id=1661381034 instance=ExtResource("ext_1")]
+
+[node name="CathedralChoirFigures4" parent="." unique_id=542671752 instance=ExtResource("ext_2")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 3.81, 0)
+
+[node name="peter" parent="CathedralChoirFigures4" index="1" unique_id=1433480154]
+visible = false
+
+[node name="paul" parent="CathedralChoirFigures4" index="2" unique_id=1019563404]
+visible = false
+
+[editable path="CathedralChoirFigures4"]

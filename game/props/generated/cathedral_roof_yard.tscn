@@ -1,5 +1,7 @@
 [gd_scene format=4]
-; built from 5fd0ad169676552941b03d9b19b16d69 as 4c00e5bd974e05ebf80be369b43a03e0
+; built from ae1f4660fcb3624c9080ae100eae1f7f as 8559b92b553363f9b9429fa4a35d0fbf
+
+[ext_resource type="Material" path="res://art/materials/cathedral_roof_deal.tres" id="ext_1"]
 
 [sub_resource type="StandardMaterial3D" id="paint_ccb10c3357"]
 resource_name = "#8b8d8a r0.5 m0.6"
@@ -17,11 +19,6 @@ roughness = 0.55
 resource_name = "#cfc7b2 r0.95"
 albedo_color = Color(0.8117647, 0.78039217, 0.69803923, 1)
 roughness = 0.95
-
-[sub_resource type="StandardMaterial3D" id="paint_6fb0973e5d"]
-resource_name = "#8a6a45 r0.7"
-albedo_color = Color(0.5411765, 0.41568628, 0.27058825, 1)
-roughness = 0.7
 
 [sub_resource type="StandardMaterial3D" id="paint_1472a0e900"]
 resource_name = "#c4a45c r0.95"
@@ -79,8 +76,8 @@ _surfaces = [{
 "index_count": 96,
 "index_data": PackedByteArray("AAABAAIAAAACAAMAAQAEAAUAAQAFAAIABgAHAAgABgAIAAkABwAKAAsABwALAAgADAANAA4ADAAOAA8ADQAQABEADQARAA4AEgATABQAEgAUABUAEwAWABcAEwAXABQAGAAZABoAGAAbABkAGAAcABsAGAAdABwAGAAeAB0AGAAfAB4AGAAgAB8AGAAaACAAIQAiACMAIQAjACQAIQAkACUAIQAlACYAIQAmACcAIQAnACgAIQAoACkAIQApACIA"),
 "lods": [0.044012688, PackedByteArray("AAAEAAIAAAACAAMABAAFAAIABgAKAAkACgALAAkADAANAA8ADQAQABEADQARAA8AEgAWABUAFgAXABUAGwAeAB0AGwAfAB4AGwAaAB8AJAAiACMAJAAmACgAJAAoACIA")],
-"material": SubResource("paint_6fb0973e5d"),
-"name": "#8a6a45 r0.7",
+"material": ExtResource("ext_1"),
+"name": "cathedral_roof_deal",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 42,

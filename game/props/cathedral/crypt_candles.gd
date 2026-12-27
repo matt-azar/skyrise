@@ -1,6 +1,6 @@
 class_name CathedralCryptCandles
 extends Prop
-## The stand of candles at the stern of the boat. Each use lights one more. When all of them burn,
+## The stand of candles beside Saint Peter's altar. Each use lights one more. When all of them burn,
 ## somebody clears the stand while nobody looks.
 
 const ROWS := 3

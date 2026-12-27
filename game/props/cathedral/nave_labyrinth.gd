@@ -2,7 +2,7 @@ class_name CathedralNaveLabyrinth
 extends Prop
 ## The labyrinth in the nave's floor. It is entered from the west, and knows how far along its
 ## one path the player has walked. Stepping over the lines doesn't count and doesn't undo anything:
-## the glow waits where it was left. In the middle a low note sounds, and the way is done.
+## the glow waits where it was left. In the middle a bell sounds once, and the way is done.
 ##
 ## The path comes from tools/cathedral/nave_labyrinth.py.
 
@@ -84,19 +84,20 @@ func _ribbon(half: float) -> ArrayMesh:
 	return mesh
 
 
-## A bell in blue stone, in a ring of twelve boats. One is only an outline.
+## Six petals round a cross, as in the labyrinth at Chartres.
 func _middle(radius: float) -> void:
 	var made := BowlingAssembly.new()
-	var flat := Vector3(-90, 0, 0)
 	made.lathe([Vector2(radius - 0.05, 0), Vector2(radius - 0.05, 0.0045), Vector2(0, 0.0046)], Vector3.ZERO, "#b7a988 r0.6", Vector3.ZERO, 36)
-	made.lathe([Vector2(0.31, 0), Vector2(0.31, 0.0052), Vector2(0, 0.0053)], Vector3.ZERO, "#223a78 r0.45", Vector3.ZERO, 28)
-	made.lathe([Vector2(0.275, 0), Vector2(0.275, 0.0058), Vector2(0, 0.0059)], Vector3.ZERO, "#c6b994 r0.6", Vector3.ZERO, 28)
-	made.prism(PackedVector2Array([Vector2(-0.17, -0.12), Vector2(0.17, -0.12), Vector2(0.115, -0.05), Vector2(0.095, 0.08), Vector2(0.03, 0.15), Vector2(-0.03, 0.15), Vector2(-0.095, 0.08), Vector2(-0.115, -0.05)]), 0.002, Vector3(0, 0.0062, 0), "#223a78 r0.45", Vector3(-90, -90, 0))
-	made.lathe([Vector2(0.032, 0), Vector2(0.032, 0.0072), Vector2(0, 0.0073)], Vector3(-0.155, 0, 0), "#223a78 r0.45", Vector3.ZERO, 14)
-	for i: int in 12:
-		var turn := TAU * i / 12.0
-		var paint := "#8f825f r0.7" if i == 11 else "#223a78 r0.45"
-		made.prism(PackedVector2Array([Vector2(-0.055, 0.022), Vector2(-0.03, -0.012), Vector2(0.03, -0.012), Vector2(0.055, 0.022)]), 0.002, Vector3(sin(turn) * 0.43, 0.005, cos(turn) * 0.43), paint, Vector3(flat.x, rad_to_deg(turn), 0))
+	for i: int in 6:
+		var turn := TAU * (i + 0.5) / 6.0
+		var at := Vector3(sin(turn), 0, cos(turn)) * radius * 0.56
+		made.lathe([Vector2(radius * 0.295, 0), Vector2(radius * 0.295, 0.0052), Vector2(0, 0.0053)], at, "#223a78 r0.45", Vector3.ZERO, 24)
+		made.lathe([Vector2(radius * 0.245, 0), Vector2(radius * 0.245, 0.0058), Vector2(0, 0.0059)], at, "#c6b994 r0.6", Vector3.ZERO, 24)
+	made.lathe([Vector2(radius * 0.36, 0), Vector2(radius * 0.36, 0.0064), Vector2(0, 0.0065)], Vector3.ZERO, "#223a78 r0.45", Vector3.ZERO, 28)
+	var long := radius * 0.30
+	var arm := radius * 0.055
+	made.prism(PackedVector2Array([Vector2(-arm, -long), Vector2(arm, -long), Vector2(arm, arm), Vector2(long * 0.68, arm), Vector2(long * 0.68, arm * 3.0), Vector2(arm, arm * 3.0), Vector2(arm, long), Vector2(-arm, long),
+			Vector2(-arm, arm * 3.0), Vector2(-long * 0.68, arm * 3.0), Vector2(-long * 0.68, arm), Vector2(-arm, arm)]), 0.002, Vector3(0, 0.0066, 0), "#d8cba6 r0.6", Vector3(-90, -90, 0))
 	part(made.build(), Vector3.ZERO)
 
 

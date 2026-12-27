@@ -1,20 +1,42 @@
 #!/usr/bin/env python3
-"""Carves the choir's woodwork and stone: the screen, the stalls' ends and misericords, the gull, the
-throne, the reredos and the altar. Run it, then import.
+"""Carves the choir's woodwork and stone: the screen, the stalls, the altar rail, the lectern, the bishop's
+throne, the altar and the frame of its altarpiece. Run it, then import.
 
-  python3 tools/cathedral/choir_models.py
+  python3 tools/cathedral/choir_models.py [NAME ...]
 
-Writes art/models/cathedral/choir_*.glb. Misericords are made upright, facing +Z, as they are seen when
-the seat is tipped up. Every carved creature is seen from behind, asleep or hooded.
+Writes art/models/cathedral/choir_*.glb. The statues, the crucifix and the carvings under the seats are scans:
+see choir_finds.py. The altarpiece is a photograph of a real one: see choir_art.py.
 """
 import sys
+
+from shapely import affinity
 
 from mesh import *
 
 OAK, OAK_FIXED, STONE, GILT = "cathedral_oak_loose", "cathedral_oak", "cathedral_carved", "cathedral_choir_gilt"
 WORN = "cathedral_choir_worn" # Oak that hands have paled, and without the planks' joints
-BLUE, SHADE = "cathedral_choir_blue", "cathedral_choir_shade" # Saint Maren's blue, and the dark in a carved recess
+BLUE, SHADE = "cathedral_choir_blue", "cathedral_choir_shade" # The painted ground in a niche, and the dark in a carved recess
+LEAF, PIECE = "cathedral_choir_gesso", "cathedral_choir_altarpiece" # Gold leaf on carved wood, and the painted panels
 R3 = np.eye(3)
+Plain = Mesh
+
+
+class Mesh(Plain):
+    """Mesh.sweep leaves its moldings inside out, so that only their far side is drawn. Here they are turned right."""
+    def sweep(self, path, profile, material, up=(0, 1, 0), closed=False, caps=False, sharp=35):
+        own = Plain().sweep(path, profile, material, up, closed, False, sharp)
+        if SWEEPS_INWARD:
+            own.parts = {key: [(p, -n, uv, t[:, ::-1]) for p, n, uv, t in parts] for key, parts in own.parts.items()}
+        if caps and not closed: # The ends are right as they are, and come last.
+            own.parts[material] += Plain().sweep(path, profile, material, up, closed, True, sharp).parts[material][-2:]
+        return self.placed(own)
+
+
+_, _n, _, _ = Plain().sweep([(0, 0, 0), (1, 0, 0)], [(-1, -1), (1, -1), (1, 1), (-1, 1)], "").parts[""][0]
+_p = Plain().sweep([(0, 0, 0), (1, 0, 0)], [(-1, -1), (1, -1), (1, 1), (-1, 1)], "").parts[""][0][0]
+SWEEPS_INWARD = (_p[0] - (0.5, 0, 0)) @ _n[0] < 0
+
+
 
 
 _foil = foil
@@ -35,22 +57,51 @@ def molded(m, shape, material, depth, z=0.0, edge=0.014):
             m.slab(outer.difference(Polygon(hole)), 0.014, material, z + side * (depth / 2 + 0.005), faces="front" if side > 0 else "back")
 
 
-def boat(m, at, material, long=0.2, basis=None, sail=True):
-    """A small open boat, seen from the side."""
-    own = Mesh()
-    rows = []
-    for t in np.linspace(-1, 1, 9):
-        wide, sheer = 0.17 * (1 - abs(t) ** 2.4) + 0.004, 0.16 + 0.10 * t * t
-        rows.append([(t * 0.5, sheer - (sheer - 0.02 * abs(t)) * (1 - math.cos(a)) * 0 - (0.2 * (1 - 0.35 * t * t)) * math.sin(a), wide * math.cos(a)) for a in np.linspace(0, math.pi, 7)])
-    own.grid(rows, material, flip=True)
-    own.grid([[(q[0][0], q[0][1] - 0.03, q[0][2] * 0.86), (q[0][0], q[0][1] - 0.03, -q[0][2] * 0.86)] for q in rows], material)
-    if sail:
-        own.tube([(0.02, 0.1, 0), (0.02, 0.86, 0)], 0.014, material, 6)
-        leaf = [[(0.02 + (0.36 * (1 - v)) * u, 0.24 + v * 0.58 - 0.02 * u, 0.09 * math.sin(math.pi * u) * (1 - v) + 0.01) for u in np.linspace(0, 1, 5)] for v in np.linspace(0, 1, 5)]
-        own.grid(leaf, material).grid(leaf, material, flip=True)
-        leaf = [[(0.0 - (0.26 * (1 - v)) * u, 0.24 + v * 0.46, 0.07 * math.sin(math.pi * u) * (1 - v)) for u in np.linspace(0, 1, 4)] for v in np.linspace(0, 1, 4)]
-        own.grid(leaf, material).grid(leaf, material, flip=True)
-    m.placed(own, at, basis, long)
+def fleur(size=1.0):
+    """The outline of a carved leaf with three points, its foot at the origin."""
+    leaf = unary_union([Polygon([(-0.022, 0), (0.022, 0), (0.030, 0.045), (0.046, 0.085), (0.026, 0.13), (0, 0.17), (-0.026, 0.13), (-0.046, 0.085), (-0.030, 0.045)]),
+        *[Polygon([(s * 0.012, 0.035), (s * 0.040, 0.050), (s * 0.075, 0.095), (s * 0.098, 0.090), (s * 0.104, 0.064), (s * 0.088, 0.042), (s * 0.070, 0.052), (s * 0.058, 0.026), (s * 0.020, 0.012)]).buffer(0) for s in (-1, 1)]])
+    return affinity.scale(leaf.simplify(0.0055), size, size, origin=(0, 0))
+
+
+def carved_leaf(m, at, size, material, basis=R3, deep=0.05):
+    """That leaf in two layers, so that its middle stands out on both faces. A small one is one layer."""
+    if size < 0.5:
+        m.slab(fleur(size).simplify(0.009 * size), deep, material, at=at, basis=basis)
+        return
+    m.slab(fleur(size), deep * 0.55, material, at=at, basis=basis)
+    vein = Polygon([(0, 0.02), (0.020, 0.055), (0.026, 0.085), (0, 0.145), (-0.026, 0.085), (-0.020, 0.055)])
+    m.slab(affinity.scale(vein, size, size, origin=(0, 0)), deep, material, at=at, basis=basis)
+
+
+def crockets(m, a, b, count, size, material, z=0.0, deep=0.03, faces="both"):
+    """Leaves climbing a straight edge from a to b, on its left."""
+    leaf = fleur(size).simplify(0.009 * size)
+    a, b = np.array(a, float), np.array(b, float)
+    way = (b - a) / np.linalg.norm(b - a)
+    lean = math.degrees(math.atan2(way[1], way[0]))
+    for i in range(count):
+        q = a + (b - a) * (i + 0.7) / (count + 0.3)
+        m.slab(leaf, deep, material, faces=faces, at=(q[0], q[1], z), basis=turn(0, 0, lean))
+
+
+def key(length):
+    """A church key as an outline: its bow at the bottom, its bit at the top turned to the right."""
+    r = length * 0.13
+    bow = unary_union([Point(r * 0.95 * math.cos(a), r * 0.95 * math.sin(a)).buffer(r * 0.80, 5) for a in (-math.pi / 2, math.pi * 5 / 6, math.pi / 6)])
+    bow = bow.difference(unary_union([Point(r * 0.95 * math.cos(a), r * 0.95 * math.sin(a)).buffer(r * 0.40, 4) for a in (-math.pi / 2, math.pi * 5 / 6, math.pi / 6)]))
+    t, top = length * 0.028, length * 0.86
+    bit = rect(0, top - length * 0.23, length * 0.17, top - length * 0.02).difference(unary_union([rect(length * 0.06, top - length * 0.145, length * 0.13, top - length * 0.105), rect(length * 0.10, top - length * 0.24, length * 0.125, top - length * 0.18), rect(length * 0.10, top - length * 0.07, length * 0.125, top)]))
+    return unary_union([bow, rect(-t, r * 1.2, t, top), rect(-t * 2, r * 1.9, t * 2, r * 2.15), rect(-t * 1.7, top - length * 0.30, t * 1.7, top - length * 0.27), bit]).buffer(0)
+
+
+def keys(m, at, size, material, deep=0.02, basis=R3):
+    """The crossed keys of Saint Peter, bits up and outward."""
+    for i, s in enumerate((1, -1)):
+        one = affinity.translate(key(size), 0, -size * 0.36)
+        if s < 0:
+            one = affinity.scale(one, -1, 1, origin=(0, 0))
+        m.slab(affinity.rotate(one, -s * 40, origin=(0, 0)), deep, material, z=i * deep * 0.8, at=at, basis=basis)
 
 
 def screen():
@@ -89,25 +140,31 @@ def screen():
     for i, (x, y) in enumerate(pointed(half - 0.05, 1.0, 10)[1:-1]): # Leaves climbing the arch
         for s in (-1, 1):
             m.ball((0.035, 0.03, 0.03), (s * (x + 0.045), 2.2 + y + 0.045, 0), OAK_FIXED, 6)
-    # The beam that is all there is of a loft: waves, and Maren's twelve boats
+    # The beam, its cresting of quatrefoils and leaves, and the block that the great crucifix stands on
     m.sweep([(-wide, 3.5, 0), (wide, 3.5, 0)], [(-0.09, -0.08), (-0.11, -0.03), (-0.08, 0.0), (-0.08, 0.05), (-0.13, 0.09), (-0.13, 0.12), (0.13, 0.12), (0.13, 0.09), (0.08, 0.05), (0.08, 0.0), (0.11, -0.03), (0.09, -0.08)], OAK_FIXED)
-    top, waves = 3.62, []
-    n = 120
-    xs = np.linspace(-wide, wide, n + 1)
-    crest = [(x, 0.05 + 0.035 * abs(math.sin(x * math.pi / 0.478)) ** 0.7) for x in xs]
-    m.slab(Polygon([(-wide, 0), *crest, (wide, 0)]), 0.05, OAK_FIXED, at=(0, top, 0))
-    for i in range(12):
-        x = (i - 5.5) * 0.478
-        if i != 9: # One mooring is empty, and has been carved that way.
-            boat(m, (x, top + 0.045, 0), OAK_FIXED, 0.33, turn(0, 180 if i % 5 == 2 else 0, [2, -3, 1, 4, -2, 3, -4, 0, 2, 0, -1, 3][i]))
+    top = 3.62
+    for i in range(18): # Gilded bosses in the hollow of the beam
+        for z in (0.083, -0.083):
+            m.slab(foil((i - 8.5) * 0.318, 3.525, 0.03, 4, 0, 1), 0.02, GILT, z, faces="front" if z > 0 else "back")
+    m.box((2 * wide, 0.03, 0.07), (0, top + 0.012, 0), OAK_FIXED)
+    for s in (-1, 1):
+        for i in range(9):
+            x = s * (0.335 + i * 0.295)
+            m.slab(Point(x, top + 0.095).buffer(0.082, 3).difference(foil(x, top + 0.095, 0.058, 4, math.pi / 4, 2)), 0.035, OAK_FIXED)
+            carved_leaf(m, (x, top + 0.165, 0), 0.62, OAK_FIXED, deep=0.035)
+            if i < 8:
+                m.box((0.022, 0.15, 0.03), (x + s * 0.1475, top + 0.09, 0), OAK_FIXED)
+    for w, y, h, d in ((0.42, 0.03, 0.06, 0.25), (0.34, 0.11, 0.10, 0.20), (0.40, 0.175, 0.035, 0.24)):
+        m.box((w, h, d), (0, top + y, 0), OAK_FIXED)
+    for z in (0.101, -0.101):
+        m.slab(foil(0, top + 0.11, 0.04, 4, math.pi / 4), 0.012, GILT, z)
     return m
 
 
 def poppyhead(m, x, y, z, material, basis=R3):
-    """The leaves on top of a bench end."""
-    leaf = unary_union([Point(0, 0.10).buffer(0.052, 5), Point(-0.062, 0.05).buffer(0.042, 5), Point(0.062, 0.05).buffer(0.042, 5), Polygon([(-0.03, -0.03), (0.03, -0.03), (0.04, 0.09), (0, 0.185), (-0.04, 0.09)])]).difference(unary_union([Point(s * 0.052, 0.055).buffer(0.012, 4) for s in (-1, 1)]))
-    m.slab(leaf, 0.055, material, at=(x, y, z), basis=basis)
-    m.ball((0.03, 0.05, 0.042), (x, y + 0.085, z), material, 8)
+    """The carved leaves on top of a bench end."""
+    m.lathe([(0.055, 0), (0.055, 0.012), (0.03, 0.03), (0.028, 0.045), (0.042, 0.055), (0.03, 0.068), (0, 0.068)], (x, y - 0.03, z), material, 10)
+    carved_leaf(m, (x, y + 0.025, z), 1.05, material, basis, 0.055)
 
 
 def stall_end():
@@ -119,8 +176,9 @@ def stall_end():
     m.slab(out, 0.07, OAK_FIXED, basis=turned)
     for s in (-1, 1):
         m.slab(ring(panel, 0.02), 0.02, OAK_FIXED, basis=turned, at=(s * 0.04, 0, 0))
-        m.slab(foil(0.26, 0.60, 0.075, 4).buffer(0), 0.018, OAK_FIXED, basis=turned, at=(s * 0.04, 0, 0))
-        boat(m, (s * 0.038, 0.24, 0.26), OAK_FIXED, 0.19, turn(0, 90))
+        m.slab(panel, 0.002, SHADE, basis=turned, at=(s * 0.0355, 0, 0))
+        tracery = panel.difference(unary_union([opening(0.052, 0.50, 0.10, 0.17, 0.26 + k * 0.064) for k in (-1, 1)] + [foil(0.26, 0.695, 0.055, 4, 0)]))
+        m.slab(tracery, 0.014, OAK_FIXED, basis=turned, at=(s * 0.042, 0, 0))
     poppyhead(m, 0, 1.36, 0.08, OAK_FIXED, turned)
     return m
 
@@ -168,17 +226,18 @@ def desk(long, bays):
     return m
 
 
-# Misericords. Each fits a space 0.34 wide, 0.17 high and 0.09 deep, over the middle of the ledge.
+# The shelf under a seat. The carving that goes below it is a scan.
 
 def ledge():
-    """What every one of them has: the small shelf for leaning on, and a leaf at each side."""
+    """The small shelf for leaning on, and a rose at each side."""
     m = Mesh()
     lip = [(-0.21, 0), (-0.19, 0.055), (-0.10, 0.10), (0, 0.115), (0.10, 0.10), (0.19, 0.055), (0.21, 0)]
     m.slab(Polygon(lip), 0.03, OAK, basis=turn(90), at=(0, 0.105, 0))
     m.slab(Polygon([(x * 0.86, y * 0.8) for x, y in lip]), 0.03, OAK, basis=turn(90), at=(0, 0.082, 0))
     for s in (-1, 1):
-        for k, (dx, dy, r) in enumerate(((0.0, 0.0, 0.032), (0.028, 0.022, 0.024), (-0.022, 0.026, 0.022), (0.022, -0.026, 0.022), (-0.02, -0.022, 0.02))):
-            m.ball((r, r, 0.016), (s * (0.232 + dx), 0.02 + dy, 0.004), OAK, 8)
+        for r, z in ((0.050, 0.004), (0.034, 0.011)): # A rose
+            m.slab(foil(s * 0.236, 0.015, r, 5, math.pi / 2 + (r < 0.04) * 0.63, 4), 0.012, OAK, z)
+        m.ball((0.012, 0.012, 0.010), (s * 0.236, 0.015, 0.018), OAK, 8)
         m.tube([(s * 0.16, 0.095, 0.02), (s * 0.20, 0.085, 0.018), (s * 0.225, 0.05, 0.012)], 0.008, OAK, 6)
     return m
 
@@ -188,172 +247,58 @@ def worn(m):
     return m
 
 
-def waves(m, y=-0.055, wide=0.15, rows=2):
-    for r in range(rows):
-        xs = np.linspace(-wide, wide, 25)
-        m.tube([(x, y - r * 0.022 + 0.008 * math.sin(x * 70 + r * 2), 0.012 + 0.01 * r) for x in xs], 0.0085, OAK, 6)
-
-
-def hooded(m, x, y, z, size=1.0, lean=0.0):
-    """A person in a hood, from behind."""
-    b = turn(0, 0, lean)
-    m.lathe([(0.0, 0), (0.044, 0), (0.046, 0.02), (0.034, 0.06), (0.026, 0.082), (0.012, 0.09), (0, 0.092)], (x, y, z), OAK, 12, basis=b, scale=(size,) * 3)
-    top = b @ np.array([0, 0.104 * size, 0]) + (x, y, z)
-    m.ball((0.021 * size, 0.026 * size, 0.023 * size), top, OAK, 10)
-
-
-def mis_boat(m, sail=True):
-    boat(m, (0, -0.035, 0.03), OAK, 0.17, turn(0, 0, -5), sail)
-    waves(m)
-def mis_empty(m): # The twelfth, with its oar shipped and nobody in it
-    boat(m, (0, -0.02, 0.03), OAK, 0.22, turn(10, 0, 4), False)
-    m.tube([(-0.09, 0.012, 0.055), (0.12, 0.038, 0.045)], 0.004, OAK, 6)
-    waves(m, -0.04, 0.16, 2)
-def mis_gull(m, flip=1):
-    m.ball((0.062, 0.030, 0.030), (0, 0.0, 0.03), OAK, 14)
-    m.ball((0.022, 0.021, 0.02), (flip * 0.062, 0.028, 0.034), OAK, 10)
-    m.lathe([(0.008, 0), (0.0065, 0.018), (0, 0.032)], (flip * 0.08, 0.028, 0.034), OAK, 8, basis=turn(0, 0, -flip * 100))
-    for s in (-1, 1): # Wings up
-        wing = [[(-flip * 0.01 + s * (0.015 + 0.125 * u), 0.012 + 0.055 * math.sin(u * 2.4) - 0.05 * v * (1 - 0.5 * u), 0.03 + 0.012 * math.sin(v * 3) - 0.01 * u) for v in np.linspace(0, 1, 5)] for u in np.linspace(0, 1, 8)]
-        m.grid(wing, OAK, flip=s > 0).grid(wing, OAK, flip=s < 0)
-        for k in range(4):
-            m.tube([(-flip * 0.01 + s * (0.05 + 0.02 * k), 0.045 - 0.006 * k, 0.042), (-flip * 0.01 + s * (0.062 + 0.026 * k), 0.012 - 0.002 * k, 0.034)], 0.0045, OAK, 5)
-    waves(m, -0.05)
-def mis_cat(m): # Asleep, nose under tail
-    t = np.linspace(0.3, 5.6, 16)
-    m.tube([(0.055 * math.cos(a), -0.012 + 0.038 * math.sin(a), 0.03) for a in t], [0.027 + 0.012 * math.sin(q) for q in np.linspace(0.2, 2.9, 16)], OAK, 12)
-    m.ball((0.028, 0.024, 0.024), (0.050, 0.004, 0.052), OAK, 12)
-    for s in (-1, 1):
-        m.lathe([(0.009, 0), (0, 0.018)], (0.052 + s * 0.014, 0.022, 0.056), OAK, 6, basis=turn(0, 0, -s * 14))
-    m.tube([(0.03, -0.052, 0.045), (0.065, -0.046, 0.058), (0.088, -0.02, 0.058), (0.078, 0.004, 0.066)], [0.012, 0.012, 0.010, 0.006], OAK, 8)
-    m.tube([(x, -0.062 + 0.004 * math.sin(x * 90), 0.02) for x in np.linspace(-0.13, 0.13, 21)], 0.011, OAK, 6) # A cushion's cord
-def mis_cook(m): # From behind, at the pot, tasting
-    hooded(m, -0.055, -0.068, 0.03, 1.15, -6)
-    m.lathe([(0, 0), (0.03, 0), (0.046, 0.018), (0.047, 0.04), (0.036, 0.055), (0.042, 0.062), (0, 0.062)], (0.055, -0.058, 0.03), OAK, 14)
-    m.tube([(-0.025, 0.01, 0.05), (0.01, 0.018, 0.055), (0.045, 0.03, 0.04), (0.052, 0.002, 0.035)], 0.0055, OAK, 6)
-    for s in (-1, 1):
-        m.tube([(0.055 + s * 0.02, -0.068, 0.04), (0.055 + s * 0.035, -0.055, 0.045)], 0.008, OAK, 6)
-    for i in range(3): # Steam
-        m.tube([(0.04 + i * 0.022 + 0.006 * math.sin(k * 1.4 + i), 0.02 + k * 0.011, 0.025) for k in range(6)], 0.003, OAK, 5)
-    m.ball((0.012, 0.018, 0.008), (-0.115, 0.01, 0.015), OAK, 8)
-    m.tube([(-0.115, 0.03, 0.015), (-0.115, 0.06, 0.012)], 0.004, OAK, 5)
-def mis_bell(m):
-    m.lathe([(0, 0), (0.058, 0), (0.056, 0.012), (0.042, 0.032), (0.032, 0.062), (0.026, 0.082), (0.012, 0.092), (0, 0.094)], (0, -0.055, 0.03), OAK, 18)
-    m.ball(0.012, (0, -0.062, 0.03), OAK, 8)
-    for s in (-1, 1):
-        m.tube([(0, 0.045, 0.03), (s * 0.05, 0.03, 0.03), (s * 0.085, 0.045, 0.028), (s * 0.115, 0.01, 0.024), (s * 0.095, -0.03, 0.02), (s * 0.115, -0.06, 0.016)], 0.007, OAK, 6)
-def mis_lamp(m):
-    m.lathe([(0, 0), (0.030, 0), (0.030, 0.008), (0.012, 0.016), (0.010, 0.03), (0.034, 0.045), (0.040, 0.06), (0.030, 0.068), (0, 0.068)], (0, -0.075, 0.03), OAK, 14)
-    m.lathe([(0.007, 0), (0.016, 0.018), (0.010, 0.04), (0, 0.062)], (0, -0.006, 0.034), OAK, 10)
-    for i in range(9):
-        a = math.radians(-20 + i * 27.5)
-        m.tube([(0.035 * math.cos(a), 0.018 + 0.035 * math.sin(a), 0.016), ((0.075 + 0.02 * (i % 2)) * math.cos(a), 0.018 + (0.062 + 0.012 * (i % 2)) * math.sin(a), 0.010)], [0.005, 0.002], OAK, 5)
-def mis_fish(m):
-    for i, (x, y, s) in enumerate(((-0.03, 0.025, 1), (0.035, -0.012, -1), (-0.025, -0.048, 1))):
-        n = np.linspace(0, 1, 9)
-        m.tube([(x + s * (0.075 - 0.13 * q), y + 0.006 * math.sin(q * 6), 0.028) for q in n], [0.004 + 0.021 * math.sin(math.pi * q ** 0.7) for q in n], OAK, 10)
-        m.slab(Polygon([(0, 0), (s * -0.034, 0.024), (s * -0.024, 0), (s * -0.034, -0.024)]), 0.010, OAK, at=(x - s * 0.052, y, 0.028))
-        m.ball(0.004, (x + s * 0.062, y + 0.006, 0.045), OAK, 6)
-def mis_owl(m): # A bird that keeps awake, seen from the back
-    m.lathe([(0, 0), (0.03, 0.004), (0.045, 0.035), (0.04, 0.072), (0.032, 0.085), (0.036, 0.10), (0.028, 0.122), (0, 0.128)], (0, -0.065, 0.028), OAK, 16, scale=(1, 1, 0.8))
-    for r in range(4):
-        for k in range(-2, 3):
-            m.ball((0.010, 0.013, 0.006), (k * 0.016 + (r % 2) * 0.008, -0.045 + r * 0.021, 0.028 + 0.034 * math.cos(k * 0.42)), OAK, 6)
-    for s in (-1, 1):
-        m.lathe([(0.009, 0), (0, 0.02)], (s * 0.022, 0.05, 0.028), OAK, 6, basis=turn(0, 0, -s * 22))
-        m.tube([(s * 0.03, -0.062, 0.03), (s * 0.13, -0.052, 0.02)], [0.012, 0.007], OAK, 7)
-        for k in range(3):
-            m.ball((0.014, 0.009, 0.006), (s * (0.07 + 0.025 * k), -0.038 + 0.014 * (k % 2), 0.02), OAK, 6)
-def mis_snail(m):
-    t = np.linspace(0, 4.6 * math.pi, 44)
-    m.tube([((0.006 + 0.0031 * a) * math.cos(a) - 0.015, 0.0 + (0.006 + 0.0031 * a) * math.sin(a), 0.045 - 0.0012 * a) for a in t], 0.0045 + 0.0007 * t, OAK, 8)
-    m.tube([(-0.085, -0.056, 0.022), (-0.03, -0.056, 0.03), (0.045, -0.052, 0.03), (0.078, -0.03, 0.032), (0.086, 0.0, 0.034)], [0.006, 0.014, 0.017, 0.013, 0.010], OAK, 10)
-    for s in (-1, 1):
-        m.tube([(0.086, 0.0, 0.034), (0.092 + s * 0.012, 0.034, 0.034 + s * 0.005)], 0.003, OAK, 5)
-def mis_loaves(m):
-    m.lathe([(0, 0), (0.05, 0), (0.064, 0.03), (0.07, 0.05), (0.066, 0.056), (0, 0.05)], (0, -0.07, 0.03), OAK, 18)
-    for y in (0.012, 0.028, 0.044):
-        t = np.linspace(-1.5, 1.5, 15)
-        m.tube([((0.055 + y * 0.28) * math.sin(a), -0.07 + y + 0.003 * math.sin(a * 14), 0.03 + (0.055 + y * 0.28) * math.cos(a)) for a in t], 0.0045, OAK, 5)
-    for x, y, a in ((-0.034, -0.004, 12), (0.030, -0.002, -10), (0.0, 0.022, 3)):
-        m.ball((0.036, 0.021, 0.026), (x, y, 0.03), OAK, 12)
-        for k in (-1, 0, 1):
-            m.tube([(x + k * 0.014 - 0.005, y + 0.010, 0.052), (x + k * 0.014 + 0.005, y + 0.018, 0.045)], 0.003, OAK, 5)
-def mis_sleeper(m): # A chorister, asleep on his book
-    hooded(m, -0.02, -0.066, 0.03, 1.1, -38)
-    m.box((0.10, 0.018, 0.05), (0.075, -0.045, 0.03), OAK, turn(0, 8, 4))
-    m.box((0.085, 0.014, 0.044), (0.075, -0.029, 0.03), OAK, turn(0, -6, 2))
-    m.tube([(-0.02, -0.01, 0.052), (0.03, -0.02, 0.058), (0.075, -0.016, 0.05)], [0.012, 0.011, 0.009], OAK, 7)
-    m.box((0.27, 0.012, 0.05), (0, -0.071, 0.028), OAK)
-def mis_mouse(m): # With a candle end it has stolen
-    m.ball((0.046, 0.030, 0.026), (-0.02, -0.035, 0.03), OAK, 12)
-    m.lathe([(0.022, 0), (0.017, 0.02), (0.005, 0.042), (0, 0.045)], (0.018, -0.028, 0.032), OAK, 10, basis=turn(0, 0, -72))
-    for s in (-1, 1):
-        m.ball((0.014, 0.016, 0.005), (0.018 + s * 0.006, -0.002 + 0.002 * s, 0.032 + s * 0.013), OAK, 8)
-    m.tube([(-0.062, -0.045, 0.03), (-0.10, -0.055, 0.032), (-0.125, -0.03, 0.03), (-0.11, 0.0, 0.026), (-0.135, 0.02, 0.02)], [0.007, 0.006, 0.005, 0.004, 0.002], OAK, 7)
-    m.lathe([(0.015, 0), (0.015, 0.055), (0.012, 0.058), (0, 0.055)], (0.088, -0.062, 0.03), OAK, 12)
-    m.lathe([(0.004, 0), (0.009, 0.012), (0, 0.032)], (0.088, 0.0, 0.03), OAK, 8)
-    m.lathe([(0, 0), (0.032, 0), (0.034, 0.008), (0, 0.006)], (0.088, -0.068, 0.03), OAK, 12)
-def mis_shoes(m): # The organist's
-    for s in (-1, 1):
-        b = turn(0, 0, s * 9)
-        at = np.array((s * 0.036, -0.05, 0.03))
-        n = np.linspace(0, 1, 9)
-        m.tube([at + b @ np.array((s * 0.004, 0.10 * q - 0.012, 0.004)) for q in n], [0.004 + 0.021 * math.sin(math.pi * min(1, 0.15 + 0.85 * q)) ** 0.6 for q in n], OAK, 10)
-        m.box((0.030, 0.022, 0.028), at + b @ np.array((0, -0.016, 0.0)), OAK, b)
-        m.tube([at + b @ np.array((-0.014, 0.035, 0.026)), at + b @ np.array((0.014, 0.035, 0.026))], 0.004, OAK, 6)
-    for s in (-1, 1): # Notes falling off the stave
-        m.ball((0.011, 0.008, 0.006), (s * 0.11, -0.03 + s * 0.02, 0.014), OAK, 8)
-        m.tube([(s * 0.11 + 0.010, -0.03 + s * 0.02, 0.014), (s * 0.11 + 0.010, 0.02 + s * 0.02, 0.014)], 0.003, OAK, 5)
-def mis_seal(m):
-    n = np.linspace(0, 1, 12)
-    m.tube([(-0.10 + 0.17 * q, -0.045 + 0.075 * q ** 2.6, 0.03) for q in n], [0.006 + 0.032 * math.sin(math.pi * (0.06 + 0.80 * q)) for q in n], OAK, 12)
-    m.ball((0.024, 0.022, 0.022), (0.076, 0.036, 0.032), OAK, 12)
-    for s in (-1, 1):
-        m.slab(Polygon([(0, 0), (-0.04, s * 0.022), (-0.046, s * 0.004)]), 0.01, OAK, at=(-0.092, -0.045, 0.03))
-    m.slab(Polygon([(0, 0), (0.028, -0.035), (0.005, -0.04), (-0.014, -0.004)]), 0.012, OAK, at=(0.025, -0.03, 0.055))
-    waves(m, -0.078, 0.14, 1)
-def mis_knot(m): # A rope tied in a figure of eight, and the hands' wear on it
-    t = np.linspace(0, 2 * math.pi, 41)
-    m.tube([(0.095 * math.sin(a), 0.004 + 0.052 * math.sin(2 * a), 0.03 + 0.012 * math.cos(3 * a)) for a in t], 0.012, OAK, 9)
-    m.tube([(0.0, -0.075, 0.02), (0.012, -0.04, 0.03), (0.0, 0.0, 0.046), (-0.01, 0.04, 0.03), (0.0, 0.078, 0.02)], 0.011, OAK, 8)
-
-
-MISERICORDS = {"boat": mis_boat, "gull": mis_gull, "cat": mis_cat, "cook": mis_cook, "bell": mis_bell, "lamp": mis_lamp, "fish": mis_fish, "owl": mis_owl, "snail": mis_snail, "loaves": mis_loaves,
-    "sleeper": mis_sleeper, "mouse": mis_mouse, "shoes": mis_shoes, "seal": mis_seal, "knot": mis_knot, "empty": mis_empty}
-
-
-def gull_lectern():
-    """A gull with its wings half open, and the book on its back. It faces -Z, away from the reader."""
+def lectern():
+    """An oak desk on a pillar, with the crossed keys on its front. It faces -Z, and the reader stands at +Z."""
     m = Mesh()
-    m.lathe([(0, 0), (0.30, 0), (0.30, 0.05), (0.26, 0.08), (0.20, 0.10), (0.12, 0.16), (0.07, 0.22), (0.055, 0.32), (0.075, 0.36), (0.055, 0.40), (0.045, 0.66), (0.07, 0.72), (0.10, 0.76), (0.06, 0.80), (0.05, 0.84), (0, 0.84)], (0, 0, 0), OAK_FIXED, 20)
-    for i in range(3):
-        a = 2 * math.pi * i / 3 + 0.5
-        m.tube([(0.20 * math.sin(a), 0.10, 0.20 * math.cos(a)), (0.32 * math.sin(a), 0.07, 0.32 * math.cos(a)), (0.37 * math.sin(a), 0.03, 0.37 * math.cos(a))], [0.03, 0.035, 0.03], OAK_FIXED, 8)
-    m.ball((0.10, 0.07, 0.10), (0, 0.87, 0), OAK_FIXED, 14) # A rock with weed on it
-    n = np.linspace(0, 1, 14)
-    body = [(0, 0.90 + 0.30 * q ** 1.1 + 0.05 * math.sin(math.pi * q), 0.17 - 0.30 * q - 0.05 * math.sin(math.pi * q)) for q in n]
-    m.tube(body, [0.02 + 0.085 * math.sin(math.pi * (0.08 + 0.72 * q)) for q in n], OAK_FIXED, 14)
-    m.ball((0.052, 0.050, 0.062), (0, 1.245, -0.150), OAK_FIXED, 14)
-    m.lathe([(0.020, 0), (0.016, 0.05), (0.010, 0.085), (0, 0.095)], (0, 1.24, -0.195), GILT, 10, basis=turn(-82))
+    for r, y, h in ((0.33, 0.0, 0.07), (0.27, 0.07, 0.055)): # Eight-sided steps with a rounded edge
+        m.lathe([(0, 0), (r, 0), (r, h - 0.02), (r - 0.008, h - 0.006), (r - 0.022, h), (0, h)], (0, y, 0), OAK_FIXED, 8, turned=22.5)
+    m.lathe([(0.17, 0), (0.17, 0.02), (0.14, 0.05), (0.095, 0.10), (0.09, 0.125), (0.105, 0.14), (0.085, 0.16), (0.075, 0.18), (0.072, 0.60), (0.09, 0.62), (0.10, 0.64), (0.085, 0.66), (0.11, 0.70), (0.17, 0.76), (0.18, 0.79), (0, 0.79)], (0, 0.12, 0), OAK_FIXED, 8, turned=22.5)
+    for i in range(4): # Small buttresses round the pillar
+        b = turn(0, 45 + 90 * i)
+        m.slab(Polygon([(0.05, 0), (0.17, 0), (0.17, 0.10), (0.12, 0.17), (0.115, 0.34), (0.05, 0.42)]), 0.035, OAK_FIXED, basis=b, at=(0, 0.16, 0))
+    # The desk: two sides pierced with quatrefoils, a front with the keys, and the slope
+    side = Polygon([(-0.21, 0.91), (0.21, 0.91), (0.24, 0.965), (0.24, 1.10), (-0.17, 1.30), (-0.24, 1.30), (-0.24, 0.965)])
+    for x in (-0.27, 0.27):
+        m.slab(side.difference(foil(0.0, 1.045, 0.075, 4, math.pi / 4)), 0.028, OAK_FIXED, basis=turn(0, -90), at=(x, 0, 0))
+        m.slab(ring(foil(0.0, 1.045, 0.075, 4, math.pi / 4), 0.014), 0.04, OAK_FIXED, basis=turn(0, -90), at=(x, 0, 0))
+    m.box((0.54, 0.40, 0.022), (0, 1.11, -0.225), OAK_FIXED)
+    m.slab(ring(rect(-0.215, 0.965, 0.215, 1.265), 0.02), 0.018, OAK_FIXED, -0.24)
+    keys(m, (0, 1.112, -0.24), 0.27, GILT, 0.014, turn(0, 180))
+    m.box((0.54, 0.03, 0.44), (0, 0.925, 0), OAK_FIXED)
+    m.sweep([(-0.29, 1.305, -0.215), (0.29, 1.305, -0.215)], [(-0.05, -0.02), (-0.03, 0.02), (0.05, 0.02), (0.05, -0.02)], OAK_FIXED, caps=True)
+    m.box((0.62, 0.022, 0.46), (0, 1.213, 0.045), OAK_FIXED, turn(26)) # The slope, facing the reader
+    m.box((0.62, 0.05, 0.026), (0, 1.125, 0.262), OAK_FIXED, turn(26))
+    return m
+
+
+def rail():
+    """Half of the altar rail, 2.06 m long, in the plane of x and y. People kneel on its -Z side."""
+    m, half = Mesh(), 1.03
+    bays = 6
+    pitch = (2 * half - 0.12) / bays
+    cuts = []
+    for i in range(bays):
+        x = (i - (bays - 1) / 2) * pitch
+        cuts += [opening(pitch / 2 - 0.045, 0.44, 0.13, 0.17, x, 4), foil(x + pitch / 2, 0.595, 0.038, 3, -math.pi / 2, 3)] if i < bays - 1 else [opening(pitch / 2 - 0.045, 0.44, 0.13, 0.17, x, 4)]
+    molded(m, rect(-half + 0.04, 0.10, half - 0.04, 0.68).difference(unary_union(cuts)), OAK_FIXED, 0.04, edge=0.012)
+    m.sweep([(-half, 0.10, 0), (half, 0.10, 0)], [(-0.06, -0.10), (-0.06, 0.0), (-0.035, 0.03), (0.035, 0.03), (0.06, 0.0), (0.06, -0.10)], OAK_FIXED, caps=True)
+    m.sweep([(-half - 0.02, 0.70, 0), (half + 0.02, 0.70, 0)], [(-0.045, -0.035), (-0.06, -0.01), (-0.10, 0.012), (-0.10, 0.030), (-0.085, 0.045), (0.085, 0.045), (0.10, 0.030), (0.10, 0.012), (0.06, -0.01), (0.045, -0.035)], OAK_FIXED, caps=True)
     for s in (-1, 1):
-        m.ball(0.007, (s * 0.044, 1.262, -0.17), GILT, 6)
-        m.tube([(s * 0.03, 0.88, 0.02), (s * 0.03, 0.96, 0.0)], 0.013, GILT, 8)
-        for layer, (long, back, drop) in enumerate(((0.44, 0.10, 0.0), (0.36, 0.05, 0.012), (0.24, 0.02, 0.022))): # Three rows of feathers
-            count = 9 - layer * 2
-            for k in range(count):
-                u = (k + 0.5) / count
-                root = np.array((s * (0.05 + 0.13 * u), 1.10 + 0.05 * u + drop, -0.06 + 0.03 * u + back * 0.3))
-                a = math.radians(8 + 66 * u)
-                way = np.array((s * math.sin(a), 0.16 + 0.06 * (1 - u), math.cos(a)))
-                tip = root + way / np.linalg.norm(way) * long * (0.72 + 0.34 * math.sin(math.pi * min(1, u + 0.1)))
-                side = np.cross(way, (0, 1, 0))
-                side = side / np.linalg.norm(side) * 0.026
-                q = np.linspace(0, 1, 6)
-                rows = [[root + (tip - root) * t - side * w - np.array((0, 0.05 * t * t, 0)), root + (tip - root) * t + np.array((0, 0.006 - 0.05 * t * t, 0)), root + (tip - root) * t + side * w - np.array((0, 0.05 * t * t, 0))] for t, w in ((t, math.sqrt(max(0, 1 - t ** 5))) for t in q)]
-                m.grid(rows, OAK_FIXED).grid(rows, OAK_FIXED, flip=True)
-    m.box((0.54, 0.022, 0.36), (0, 1.235, 0.11), OAK_FIXED, turn(28)) # The board, facing the reader at +Z
-    m.box((0.54, 0.035, 0.025), (0, 1.165, 0.272), OAK_FIXED, turn(28))
+        m.box((0.10, 0.70, 0.10), (s * (half - 0.05), 0.35, 0), OAK_FIXED)
+        for z in (0.051, -0.051):
+            m.slab(ring(opening(0.022, 0.50, 0.06, 0.18, s * (half - 0.05), 4), 0.010), 0.012, OAK_FIXED, z)
+    return m
+
+
+def speaker():
+    """An oak case for a loudspeaker, 0.52 m high, with cloth behind its tracery. It stands at z = 0 and faces +Z."""
+    m, w, h, d = Mesh(), 0.26, 0.52, 0.16
+    m.box((w - 0.02, h - 0.02, d - 0.03), (0, h / 2, 0), OAK_FIXED)
+    face = rect(-w / 2, 0, w / 2, h).difference(unary_union([lancet(s * 0.052, 0.042, 0.13, 0.36, 0.075, 4) for s in (-1, 1)] + [foil(0, 0.455, 0.034, 4, 0)]))
+    m.slab(rect(-0.10, 0.12, 0.10, 0.50), 0.004, "cathedral_choir_cloth", d / 2 - 0.013, faces="front")
+    molded(m, face, OAK_FIXED, 0.022, d / 2 - 0.002, 0.008)
+    m.sweep([(-w / 2 - 0.01, h, 0), (w / 2 + 0.01, h, 0)], [(-d / 2 - 0.012, 0), (-d / 2 - 0.022, 0.018), (-d / 2 - 0.012, 0.03), (d / 2 + 0.012, 0.03), (d / 2 + 0.022, 0.018), (d / 2 + 0.012, 0)], OAK_FIXED, caps=True)
+    m.box((w + 0.02, 0.03, d + 0.02), (0, 0.015, 0), OAK_FIXED)
     return m
 
 
@@ -372,14 +317,9 @@ def throne():
     m.slab(gable.difference(foil(0, 2.08, 0.10, 4)), 0.045, OAK_FIXED, 0.03)
     m.slab(ring(window, 0.03), 0.02, OAK_FIXED, 0.06)
     m.slab(window, 0.008, BLUE, 0.056)
-    m.lathe([(0, 0), (0.05, 0), (0.05, 0.01), (0.018, 0.022), (0.016, 0.05), (0.055, 0.075), (0.066, 0.105), (0.05, 0.118), (0, 0.118)], (0, 1.12, 0.066), GILT, 16, scale=(1, 1, 0.35))
-    m.lathe([(0.012, 0), (0.028, 0.035), (0.016, 0.075), (0, 0.12)], (0, 1.24, 0.066), GILT, 12, scale=(1, 1, 0.4))
-    for i in range(11):
-        a = math.radians(-10 + i * 20)
-        m.tube([(0.07 * math.cos(a), 1.29 + 0.07 * math.sin(a), 0.063), (0.15 * math.cos(a), 1.29 + 0.15 * math.sin(a), 0.063)], [0.006, 0.002], GILT, 5)
+    keys(m, (0, 1.40, 0.070), 0.42, GILT, 0.018)
     for s in (-1, 1):
-        for k in range(4):
-            m.ball((0.034, 0.03, 0.03), (s * (0.34 - 0.085 * k), 1.93 + 0.125 * k, 0.03), OAK_FIXED, 7)
+        crockets(m, *((( -0.38, 1.85), (0, 2.42)) if s < 0 else ((0, 2.42), (0.38, 1.85))), 4, 0.52, OAK_FIXED, 0.03, 0.035)
     m.lathe([(0.03, 0), (0.05, 0.03), (0.02, 0.06), (0.03, 0.09), (0, 0.13)], (0, 2.40, 0.03), OAK_FIXED, 10)
     m.box((0.70, 0.06, 0.50), (0, 0.43, 0.30), OAK_FIXED)
     m.slab(rect(-0.35, 0.05, 0.35, 0.40).difference(unary_union([foil(x, 0.225, 0.10, 4) for x in (-0.22, 0, 0.22)])), 0.03, OAK_FIXED, 0.53)
@@ -388,7 +328,7 @@ def throne():
 
 
 def altar():
-    """2.6 m of stone, 1 m high, its front seven arches. The top has five small crosses cut in it, worn."""
+    """2.6 m of stone, 1 m high, its front seven arches."""
     m = Mesh()
     front = unary_union([lancet((i - 3) * 0.34, 0.125, 0.20, 0.60, 0.18) for i in range(7)])
     m.slab(rect(-1.24, 0.10, 1.24, 0.88).difference(front), 0.07, STONE, 0.355)
@@ -402,53 +342,148 @@ def altar():
     return m
 
 
+def tabernacle():
+    """The small gilded cupboard in the middle of the altar, 0.44 m wide, with the altar cross on it, 0.9 m high. Its origin is under its middle, and it faces +Z."""
+    m, w, h, d = Mesh(), 0.36, 0.34, 0.28
+    for size, y in (((w + 0.08, 0.03, d + 0.08), 0.015), ((w + 0.05, 0.018, d + 0.05), 0.039)):
+        m.box(size, (0, y, 0), LEAF)
+    m.box((w, h - 0.05, d), (0, 0.048 + (h - 0.05) / 2, 0), LEAF)
+    door = opening(0.11, 0.185, 0.115, 0.07, 0, 7)
+    m.slab(ring(door, 0.022), 0.022, LEAF, d / 2 + 0.008)
+    m.slab(door, 0.006, BLUE, d / 2 + 0.002)
+    m.slab(rect(-0.003, 0.07, 0.003, 0.29), 0.012, LEAF, d / 2 + 0.004)
+    cross = unary_union([rect(-0.009, 0.095, 0.009, 0.255), rect(-0.05, 0.188, 0.05, 0.206)] + [foil(x, y, 0.019, 4, 0, 3) for x, y in ((0, 0.262), (0, 0.092), (-0.056, 0.197), (0.056, 0.197))])
+    m.slab(cross, 0.014, LEAF, d / 2 + 0.010)
+    for s in (-1, 1): # Corner shafts and their pinnacles
+        for z in (d / 2, -d / 2):
+            m.lathe([(0.026, 0), (0.026, 0.014), (0.015, 0.028), (0.014, 0.235), (0.024, 0.25), (0.026, 0.268), (0.022, 0.275), (0.022, 0.30), (0.012, 0.305), (0, 0.385)], (s * w / 2, 0.048, z), LEAF, 8)
+    for size, y in (((w + 0.03, 0.02, d + 0.03), h + 0.004), ((w + 0.06, 0.016, d + 0.06), h + 0.022)):
+        m.box(size, (0, y, 0), LEAF)
+    m.lathe([(0.25, 0), (0.17, 0.035), (0.12, 0.065), (0.11, 0.07), (0.11, 0.085), (0, 0.085)], (0, h + 0.03, 0), LEAF, 4, turned=45, scale=(0.85, 1, 0.72))
+    # The altar cross, on a turned foot
+    up = h + 0.115
+    m.lathe([(0.065, 0), (0.065, 0.010), (0.04, 0.022), (0.018, 0.045), (0.028, 0.06), (0.016, 0.075), (0, 0.08)], (0, up, 0), LEAF, 14)
+    ends = [(0, 0.415), (-0.115, 0.29), (0.115, 0.29)]
+    arms = unary_union([rect(-0.014, 0.07, 0.014, 0.40), rect(-0.105, 0.276, 0.105, 0.304)] + [foil(x, y, 0.030, 4, 0, 3) for x, y in ends])
+    m.slab(arms, 0.018, LEAF, at=(0, up, 0))
+    m.slab(affinity.scale(arms, 0.94, 0.97).buffer(-0.006), 0.026, LEAF, at=(0, up, 0))
+    m.slab(foil(0, 0.29, 0.034, 4, math.pi / 4, 3), 0.034, LEAF, at=(0, up, 0))
+    for x, y in ends + [(0, 0.29)]:
+        m.ball((0.011, 0.011, 0.02), (x, up + y, 0), "cathedral_choir_ruby", 8)
+    return m
+
+
+# The altarpiece as it is in the photograph: its outline in dots, and how many meters a dot is
+DOTS = [(20, 1008), (1582, 1008), (1582, 421), (1498, 421), (1388, 208), (1277, 421), (1240, 421), (1124, 211), (1008, 421), (998, 421), (998, 325), (974, 325), (800, 14), (634, 325), (604, 325), (604, 421), (580, 421), (466, 211), (354, 421), (322, 421), (210, 208), (100, 421), (20, 421)]
+LEFT, RIGHT, UPPER, LOWER = 20, 1582, 14, 1008
+WIDE, PIECE_UP = 3.0, 1.40
+DOT = WIDE / (RIGHT - LEFT)
+
+
+def on_piece(x, y): return ((x - (LEFT + RIGHT) / 2) * DOT, PIECE_UP + (LOWER - y) * DOT)
+
+
 def reredos():
-    """Behind the altar: seven arches, blue within, twelve boats and a lamp. 3.4 m wide and 2.7 m high, on the wall at z = 0."""
-    m, wide = Mesh(), 3.4
-    tall = [2.05, 2.05, 2.05, 2.55, 2.05, 2.05, 2.05]
-    arches = [lancet((i - 3) * 0.45, 0.19, 1.08, 1.62 if i != 3 else 1.95, 0.30 if i != 3 else 0.38) for i in range(7)]
-    top = unary_union([rect(-wide / 2, 0, wide / 2, 2.12), Polygon([(-0.40, 2.0), (0.40, 2.0), (0.30, 2.45), (0, 2.72), (-0.30, 2.45)])])
-    small = [foil((i - 3) * 0.45 + s, 1.98, 0.07, 4) for i in (0, 1, 4, 5) for s in (0.225,)]
-    molded(m, top.difference(unary_union(arches + small)), STONE, 0.10, 0.19)
-    m.slab(top.buffer(-0.03), 0.10, STONE, 0.07, faces="none")
-    m.slab(rect(-wide / 2 + 0.03, 1.04, wide / 2 - 0.03, 2.10).union(rect(-0.3, 2.0, 0.3, 2.4)), 0.01, BLUE, 0.135, faces="front")
-    m.sweep([(-wide / 2, 2.13, 0.16), (-0.42, 2.13, 0.16)], [(-0.06, -0.02), (-0.09, 0.03), (0.09, 0.03), (0.06, -0.02)], STONE)
-    m.sweep([(0.42, 2.13, 0.16), (wide / 2, 2.13, 0.16)], [(-0.06, -0.02), (-0.09, 0.03), (0.09, 0.03), (0.06, -0.02)], STONE)
-    m.sweep([(-wide / 2, 1.05, 0.24), (wide / 2, 1.05, 0.24)], [(-0.02, -0.025), (-0.02, 0.02), (0.035, 0.02), (0.02, -0.025)], STONE)
-    for s in (-1, 1): # Pinnacles
-        for x, y, h in ((wide / 2 - 0.05, 0, 2.2), (0.42, 1.05, 1.35)):
-            m.box((0.10, h, 0.13), (s * x, y + h / 2, 0.20), STONE)
-            m.lathe([(0.075, 0), (0.075, 0.03), (0.05, 0.05), (0, 0.32)], (s * x, y + h, 0.20), STONE, 4, turned=45)
-            m.ball(0.022, (s * x, y + h + 0.32, 0.20), STONE, 6)
-    spots = [(i, k) for i in (0, 1, 2, 4, 5, 6) for k in (0, 1)]
-    for n, (i, k) in enumerate(spots): # Two boats in each arch, all sailing toward the lamp
-        boat(m, ((i - 3) * 0.45, 1.17 + 0.30 * k, 0.165), GILT, 0.26, turn(0, 0 if i > 3 else 180, 0), n != 10) # One has no sail set.
-        for w in (0, 1):
-            x0 = (i - 3) * 0.45
-            m.tube([(x0 + x, 1.155 + 0.30 * k - 0.022 * w + 0.007 * math.sin(x * 60 + w * 2), 0.148) for x in np.linspace(-0.16, 0.16, 9)], 0.004, GILT, 3, False)
-    m.lathe([(0, 0), (0.07, 0), (0.07, 0.012), (0.025, 0.03), (0.022, 0.09), (0.075, 0.13), (0.09, 0.17), (0.07, 0.19), (0, 0.19)], (0, 1.18, 0.17), GILT, 18, scale=(1, 1, 0.5))
-    m.lathe([(0.015, 0), (0.042, 0.06), (0.024, 0.13), (0, 0.21)], (0, 1.39, 0.17), GILT, 14, scale=(1, 1, 0.5))
-    for i in range(16):
-        a = 2 * math.pi * i / 16
-        long = 0.15 + 0.04 * (i % 2)
-        m.tube([(0.085 * math.cos(a), 1.47 + 0.085 * math.sin(a) * 1.3, 0.15), (long * math.cos(a), 1.47 + long * 1.5 * math.sin(a), 0.15)], [0.007, 0.002], GILT, 5)
-    m.box((3.0, 0.10, 0.10), (0, 1.13 - 0.10, 0.26), STONE)
-    return m
-
-
-def piscina():
-    """A small basin in a niche, for rinsing what the altar uses. On the wall at z = 0; the bowl's rim is at 0.94."""
+    """Behind the altar: a painted altarpiece of about 1320 in a carved and gilded frame, between two niches for the
+    apostles. It is 5 m wide, on the wall at z = 0, and its origin is on the altar's step. Its foot goes down to the floor."""
     m = Mesh()
-    body = rect(-0.30, 0.72, 0.30, 1.86).union(Polygon([(-0.30, 1.86), (0.30, 1.86), (0, 2.14)]))
-    m.slab(body.difference(opening(0.20, 1.42, 0.27, 0.95, 0)).difference(foil(0, 1.86, 0.065, 3, math.pi / 2)), 0.22, STONE, 0.11)
-    m.slab(rect(-0.21, 0.9, 0.21, 1.75), 0.02, STONE, 0.012, faces="front")
-    m.lathe([(0, 0), (0.03, 0.01), (0.07, 0.10), (0.15, 0.20), (0.185, 0.28), (0.185, 0.315), (0.155, 0.32), (0.12, 0.275), (0.06, 0.245), (0, 0.24)], (0, 0.63, 0.20), STONE, 16)
+    # The stone it stands on, with blind arches at the sides, where the altar does not hide it
+    m.box((3.30, 1.50, 0.26), (0, 0.30, 0.13), STONE)
     for s in (-1, 1):
-        m.lathe([(0.03, 0), (0.03, 0.02), (0.017, 0.035), (0.017, 0.42), (0.03, 0.45), (0.03, 0.47), (0, 0.47)], (s * 0.225, 0.95, 0.225), STONE, 8)
+        x = s * 2.06
+        arches = unary_union([lancet(x + k * 0.205, 0.085, 0.02, 0.60, 0.15) for k in (-1, 0, 1)] + [foil(x + k * 0.205, 0.875, 0.06, 4, 0) for k in (-1, 0, 1)])
+        m.box((0.88, 1.50, 0.34), (x, 0.30, 0.17), STONE)
+        molded(m, rect(x - 0.44, -0.10, x + 0.44, 1.00).difference(arches), STONE, 0.05, 0.365, 0.010)
+        m.box((0.94, 0.36, 0.44), (x, -0.27, 0.22), STONE)
+        m.sweep([(x - 0.47, -0.09, 0.40), (x + 0.47, -0.09, 0.40)], [(-0.05, -0.02), (0.045, -0.02), (0.02, 0.02), (0.0, 0.035), (-0.05, 0.035)], STONE)
+        m.box((0.94, 0.035, 0.45), (x, 1.0175, 0.225), STONE)
+        m.box((0.98, 0.030, 0.48), (x, 1.05, 0.24), STONE)
+    m.box((3.34, 0.05, 0.30), (0, 1.04, 0.15), STONE)
+    # The predella, carved with quatrefoils
+    m.box((3.16, 0.35, 0.16), (0, 1.235, 0.08), LEAF)
+    row = [(i - 5) * 0.283 for i in range(11)]
+    m.slab(rect(-1.56, 1.115, 1.56, 1.365), 0.004, BLUE, 0.163, faces="front")
+    molded(m, rect(-1.58, 1.09, 1.58, 1.385).difference(unary_union([foil(x, 1.238, 0.105, 4, math.pi / 4, 2) for x in row])), LEAF, 0.022, 0.176, 0.010)
+    for i, x in enumerate(row): # A rose in each
+        m.slab(foil(x, 1.238, 0.052, 5, math.pi / 2, 2), 0.016, LEAF, 0.174, faces="front")
+        m.slab(foil(x, 1.238, 0.030, 5, -math.pi / 2, 1), 0.016, LEAF, 0.184, faces="front")
+    for y, out in ((1.075, 0.225), (1.40, 0.215)):
+        m.sweep([(-1.62, y, 0.12), (1.62, y, 0.12)], [(-0.10, -0.02), (-0.10, 0.02), (out - 0.12 + 0.02, 0.02), (out - 0.12, -0.005), (out - 0.14, -0.02)], LEAF, caps=True)
+    # The painted panels
+    shape = Polygon([on_piece(*q) for q in DOTS])
+    m.slab(shape, 0.12, LEAF, 0.06, faces="back")
+    flat = np.array(orient(shape).exterior.coords)[:-1]
+    t = mapbox_earcut.triangulate_float64(flat, np.array([len(flat)], "uint32")).reshape(-1, 3).astype(int)
+    u, v = flat[t[:, 1]] - flat[t[:, 0]], flat[t[:, 2]] - flat[t[:, 0]]
+    back = u[:, 0] * v[:, 1] - u[:, 1] * v[:, 0] < 0
+    t[back] = t[back][:, ::-1]
+    uv = np.column_stack([flat[:, 0] / WIDE + 0.5, 1 - (flat[:, 1] - PIECE_UP) / ((LOWER - UPPER) * DOT)])
+    m.add(PIECE, np.column_stack([flat, np.full(len(flat), 0.121)]), t, np.tile([0, 0, 1.0], (len(flat), 1)), uv)
+    bead = [(-0.020, 0), (-0.016, 0.018), (-0.006, 0.026), (0.006, 0.026), (0.016, 0.018), (0.020, 0)]
+    def molding(points, z=0.119, by=1.0):
+        path = [(*on_piece(*q), z) for q in points]
+        m.sweep(path, [(a * by, b * by) for a, b in bead], LEAF, up=(0, 0, 1), caps=True)
+    molding([(27, 1000), (27, 429), (596, 429)])
+    molding([(1575, 1000), (1575, 429), (1006, 429)])
+    molding([(612, 429), (612, 333), (990, 333), (990, 429)])
+    for a, top, b, base in ((104, 212, 318, 416), (358, 215, 576, 416), (1012, 215, 1236, 416), (1281, 212, 1494, 416), (640, 22, 968, 322)):
+        middle = 800 if top == 22 else (a + b) / 2
+        molding([(a, base), (middle, top), (b, base)], 0.119, 1.15 if top == 22 else 0.9)
+        points = [on_piece(a, base), on_piece(middle, top), on_piece(b, base)]
+        many, size = (6, 0.62) if top == 22 else (4, 0.45)
+        crockets(m, points[0], points[1], many, size, LEAF, 0.09, 0.05, "front")
+        crockets(m, points[1], points[2], many, size, LEAF, 0.09, 0.05, "front")
+        carved_leaf(m, (points[1][0], points[1][1] - 0.01, 0.09), 1.0 if top == 22 else 0.7, LEAF, deep=0.06)
+    for x, half, rise in ((216, 118, 132), (468, 118, 128), (800, 192, 238), (1123, 118, 128), (1380, 118, 132)): # Round each saint
+        middle = on_piece(x, 600)
+        m.sweep([(q[0], q[1], 0.119) for q in arch(half * DOT, rise * DOT, middle, 8)], [(a * 0.75, b * 0.8) for a, b in bead], LEAF, up=(0, 0, 1))
+    for x in (92, 342, 602, 996, 1251, 1506): # Shafts between them
+        at = on_piece(x, 940)
+        m.lathe([(0.030, 0), (0.030, 0.02), (0.016, 0.045), (0.014, 0.06), (0.014, 0.59), (0.018, 0.60), (0.030, 0.635), (0.032, 0.655), (0, 0.655)], (at[0], at[1], 0.128), LEAF, 10)
+    # A tall buttress on each side, and the niches
+    for s in (-1, 1):
+        for x, up in ((1.565, 2.10), (2.52, 1.95)):
+            m.box((0.085, up, 0.15), (s * x, 1.05 + up / 2, 0.11), LEAF)
+            m.box((0.06, up - 0.55, 0.08), (s * x, 1.05 + (up - 0.55) / 2, 0.20), LEAF)
+            m.lathe([(0.058, 0), (0.058, 0.02), (0.045, 0.035), (0.01, 0.30), (0.026, 0.315), (0.022, 0.335), (0, 0.36)], (s * x, 1.05 + up, 0.11), LEAF, 4, turned=45)
+            m.lathe([(0.044, 0), (0.044, 0.015), (0.034, 0.025), (0, 0.17)], (s * x, 1.05 + up - 0.55, 0.20), LEAF, 4, turned=45)
+        x = s * 2.0425
+        niche = opening(0.36, 2.36, 0.48, 1.06, x, 8)
+        m.slab(rect(x - 0.44, 1.06, x + 0.44, 3.0), 0.05, LEAF, 0.045, faces="none")
+        m.slab(rect(x - 0.44, 1.06, x + 0.44, 3.0), 0.01, BLUE, 0.07, faces="front")
+        m.slab(rect(x - 0.44, 1.06, x + 0.44, 3.0).difference(niche), 0.09, LEAF, 0.115)
+        m.sweep([(x + 0.36, 1.08, 0.16), *[(q[0], q[1], 0.16) for q in arch(0.36, 0.48, (x, 2.36), 8)], (x - 0.36, 1.08, 0.16)], bead, LEAF, up=(0, 0, 1))
+        for i in range(6): # The painted ground is sown with gold.
+            for k in range(3 - i % 2):
+                m.slab(foil(x + (k - (2 - i % 2) / 2) * 0.22, 1.30 + i * 0.215, 0.026, 4, 0, 2), 0.004, LEAF, 0.077, faces="front")
+        # The canopy: a gable over the statue's head
+        gable = Polygon([(x - 0.42, 2.80), (x + 0.42, 2.80), (x, 3.40)]).difference(foil(x, 2.99, 0.10, 3, math.pi / 2))
+        molded(m, gable, LEAF, 0.05, 0.19, 0.012)
+        m.slab(Polygon([(x - 0.40, 2.80), (x + 0.40, 2.80), (x, 3.36)]), 0.006, BLUE, 0.166, faces="front")
+        m.sweep([(x - 0.43, 2.80, 0.19), (x, 3.415, 0.19), (x + 0.43, 2.80, 0.19)], bead, LEAF, up=(0, 0, 1), caps=True)
+        crockets(m, (x - 0.42, 2.80), (x, 3.40), 5, 0.5, LEAF, 0.19, 0.045, "front")
+        crockets(m, (x, 3.40), (x + 0.42, 2.80), 5, 0.5, LEAF, 0.19, 0.045, "front")
+        carved_leaf(m, (x, 3.39, 0.19), 0.85, LEAF, deep=0.055)
+        m.lathe([(0.20, 0), (0.20, 0.016), (0.235, 0.03), (0.245, 0.045), (0, 0.045)], (x, 1.06, 0.28), LEAF, 8, turned=22.5, scale=(1.35, 1, 0.9))
     return m
 
 
-# The great candle stand: 24 candles in three rings, and a lamp over them
+def credence():
+    """The side table by the altar, 0.9 m wide, against a wall at z = 0. Its top is at 0.86 m."""
+    m = Mesh()
+    m.box((0.90, 0.035, 0.42), (0, 0.8425, 0.21), OAK_FIXED)
+    m.sweep([(-0.43, 0.815, 0.385), (0.43, 0.815, 0.385)], [(-0.03, -0.03), (0.0, -0.03), (0.012, -0.01), (0.022, 0.01), (-0.03, 0.01)], OAK_FIXED, caps=True)
+    for x in (-0.39, 0.39):
+        side = Polygon([(0.03, 0), (0.38, 0), (0.38, 0.06), (0.34, 0.10), (0.34, 0.80), (0.03, 0.80)]).difference(opening(0.095, 0.48, 0.16, 0.16, 0.185, 6))
+        m.slab(side, 0.045, OAK_FIXED, basis=turn(0, -90), at=(x, 0, 0))
+    front = rect(-0.37, 0.60, 0.37, 0.80).difference(unary_union([Polygon([*arch(0.37, 0.12, (0, 0.60), 6), (-0.37, 0.59), (0.37, 0.59)])] + [foil(k * 0.29, 0.745, 0.03, 4) for k in (-1, 1)]))
+    molded(m, front, OAK_FIXED, 0.025, 0.355, 0.008)
+    m.box((0.74, 0.025, 0.28), (0, 0.17, 0.19), OAK_FIXED)
+    m.box((0.76, 0.62, 0.02), (0, 0.49, 0.03), OAK_FIXED)
+    return m
+
+
+# The great candle stand: 24 candles in three rings, and a large one in the middle
 
 IRON, WAX, BRASS = "cathedral_iron", "cathedral_choir_wax", "cathedral_choir_gilt"
 RINGS = ((12, 0.64, 1.22), (8, 0.42, 1.62), (4, 0.20, 1.98)) # Candles, radius, height of the cups. The game has the same.
@@ -463,7 +498,7 @@ def candle(m, x, y, z, high, burnt=0.0):
 
 
 def crown():
-    """What turns. Its origin is on the floor under the middle."""
+    """The rings and their candles. Its origin is on the floor under the middle."""
     m = Mesh()
     for r, (count, radius, y) in enumerate(RINGS):
         a = np.linspace(0, 2 * math.pi, 37)
@@ -473,19 +508,16 @@ def crown():
             x, z = radius * math.sin(q), radius * math.cos(q)
             m.lathe([(0, 0), (0.012, 0.002), (0.016, 0.012), (0.045, 0.026), (0.047, 0.032), (0.02, 0.026), (0.02, 0.045), (0, 0.045)], (x, y - 0.045, z), BRASS, 10)
             candle(m, x, y, z, CANDLE, (i * 5 % 4) / 2)
-            if r == 0: # Under each candle of the lowest ring, one of the twelve boats
-                boat(m, (radius * 1.06 * math.sin(q), y - 0.155, radius * 1.06 * math.cos(q)), BRASS, 0.17, turn(0, math.degrees(q)), False)
-                m.tube([(radius * 1.06 * math.sin(q), y - 0.13, radius * 1.06 * math.cos(q)), (x, y - 0.05, z)], 0.0035, IRON, 4, False)
-                if i != 11: # Somebody in it, hooded. The last has nobody.
-                    s = Mesh()
-                    s.lathe([(0.0, 0), (0.017, 0), (0.014, 0.03), (0.006, 0.042), (0.011, 0.052), (0.009, 0.064), (0, 0.068)], (0.03, -0.008, 0), IRON, 7)
-                    m.placed(s, (radius * 1.06 * math.sin(q), y - 0.145, radius * 1.06 * math.cos(q)), turn(0, math.degrees(q)))
+            half = q + math.pi / count # A gilded leaf between each two
+            carved_leaf(m, (radius * math.sin(half), y - 0.045, radius * math.cos(half)), 0.42, BRASS, turn(0, math.degrees(half)), 0.012)
         for i in range(4): # Arms from the hub
             q = 2 * math.pi * (i + 0.5) / 4
             m.tube([(k * radius * math.sin(q), y - 0.05 - 0.10 * math.sin(math.pi * k) * (1 - 0.3 * r), k * radius * math.cos(q)) for k in np.linspace(0.04, 1, 7)], 0.008, IRON, 6, False)
         m.lathe([(0, 0), (0.03, 0), (0.038, 0.02), (0.03, 0.045), (0, 0.045)], (0, y - 0.075, 0), IRON, 12)
     m.lathe([(0.013, 0), (0.013, 1.12), (0.02, 1.13), (0.055, 1.17), (0.075, 1.20), (0.07, 1.215), (0.05, 1.20), (0, 1.19)], (0, 1.10, 0), IRON, 12)
-    m.lathe([(0.0, 0), (0.028, 0.0), (0.05, 0.035), (0.052, 0.045), (0.03, 0.04), (0, 0.04)], (0, 2.30, 0), BRASS, 14)
+    m.lathe([(0.0, 0), (0.028, 0.0), (0.05, 0.035), (0.052, 0.045), (0.034, 0.04), (0, 0.04)], (0, 2.30, 0), BRASS, 14)
+    m.lathe([(0.032, 0), (0.0315, 0.234), (0.026, 0.24), (0.006, 0.232), (0, 0.232)], (0, 2.34, 0), WAX, 14)
+    m.tube([(0, 2.572, 0), (0.001, 2.592, 0)], 0.002, IRON, 4, False)
     return m
 
 
@@ -551,29 +583,21 @@ def sanctuary_lamp():
     for i in range(3):
         q = 2 * math.pi * i / 3
         m.tube([(0.135 * math.cos(q), 0.18, 0.135 * math.sin(q)), (0.012 * math.cos(q), 0.60, 0.012 * math.sin(q))], 0.0035, BRASS, 5)
-        boat(m, (0.137 * math.cos(q), 0.10, 0.137 * math.sin(q)), BRASS, 0.09, turn(0, 90 - math.degrees(q)), False)
+        carved_leaf(m, (0.140 * math.cos(q), 0.165, 0.140 * math.sin(q)), 0.4, BRASS, turn(0, 90 - math.degrees(q)), 0.010)
     m.lathe([(0, 0), (0.03, 0.0), (0.04, 0.012), (0.012, 0.03), (0, 0.035)], (0, 0.59, 0), BRASS, 14)
     return m
 
 
+MADE = { # name: (how to make it, how finely Godot bakes it)
+    "crown": (crown, 3), "crown_foot": (crown_foot, 2), "candlestick": (candlestick, 3), "flowers": (flowers, 3), "lamp": (sanctuary_lamp, 3), "screen": (screen, 2),
+    "stall_end": (stall_end, 2), "stall_back": (lambda: stall_back(0.66, 8), 2), "stall_arm": (stall_arm, 2), "desk": (lambda: desk(5.36, 8), 2), "ledge": (lambda: worn(ledge()), 3),
+    "lectern": (lectern, 2), "rail": (rail, 2), "speaker": (speaker, 3), "throne": (throne, 2), "altar": (altar, 2), "tabernacle": (tabernacle, 3), "reredos": (reredos, 2), "credence": (credence, 2),
+}
+
+
 if __name__ == "__main__":
-    write("choir_crown", {"crown": crown()}, bake=3)
-    write("choir_crown_foot", {"foot": crown_foot()})
-    write("choir_candlestick", {"candlestick": candlestick()}, bake=3)
-    write("choir_flowers", {"flowers": flowers()}, bake=3)
-    write("choir_lamp", {"lamp": sanctuary_lamp()}, bake=3)
-    write("choir_screen", {"screen": screen()})
-    write("choir_stall_end", {"end": stall_end()})
-    write("choir_stall_back", {"back": stall_back(0.66, 8)})
-    write("choir_stall_arm", {"arm": stall_arm()})
-    write("choir_desk", {"desk": desk(5.36, 8)})
-    write("choir_ledge", {"ledge": worn(ledge())}, bake=3)
-    for name, carve in MISERICORDS.items():
-        one = Mesh()
-        carve(one)
-        write(f"choir_mis_{name}", {name: worn(one)}, bake=3)
-    write("choir_gull", {"gull": gull_lectern()})
-    write("choir_throne", {"throne": throne()})
-    write("choir_altar", {"altar": altar()})
-    write("choir_reredos", {"reredos": reredos()})
-    write("choir_piscina", {"piscina": piscina()})
+    for name in sys.argv[1:] or MADE:
+        make, bake = MADE[name]
+        made = make()
+        write("choir_" + name, {name: made}, bake=bake)
+        print(name, made.triangles())

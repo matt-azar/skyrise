@@ -127,14 +127,14 @@ func test_bench_scores_snaps_and_stretches() -> void:
 	check(bool(bench.capture().stretched), "the lead did not stretch")
 
 
-func test_lens_finds_the_mouse() -> void:
+func test_lens_finds_the_name() -> void:
 	var lens := await enter("GlassLens") as CathedralGlassLens
 	lens.found.clear()
 	await stand(lens, Vector3(0, 0, 0.9))
 	(lens.get_node(^"Station") as PropStation).use(game.player)
 	lens.move(Vector2(-5, -5))
-	lens.move(Vector2(0.345, 0.208))
-	check("mouse" in lens.found, "no mouse under the lens")
+	lens.move(Vector2(0.205, 0.075))
+	check("name" in lens.found, "no name under the lens")
 	(lens.get_node(^"Station") as PropStation).leave()
 
 

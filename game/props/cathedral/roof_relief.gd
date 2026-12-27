@@ -12,7 +12,7 @@ const FREE := "free"
 
 static var _drawings: Array = []
 
-var design := "leaf"
+var design := "cross"
 var face := PackedFloat32Array()
 var _target := PackedFloat32Array()
 var _lines: ImageTexture

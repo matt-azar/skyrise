@@ -1,0 +1,18 @@
+{
+ "aisle_1": {"what": "The Annunciation", "lights": [["batignolles_annunciation", "left"], ["batignolles_annunciation", "right"]], "text": ["ANNUNCIATION", "LUKE 1:28"], "backs": ["blue", "ruby"], "sign": "lily", "mark": "fleur"},
+ "aisle_2": {"what": "The Nativity", "lights": [["jeumont_nativity", "left"], ["jeumont_nativity", "right"]], "text": ["THE NATIVITY", "LUKE 2:7"], "backs": ["ruby", "blue"], "sign": "star", "edge": "green", "mark": "star"},
+ "aisle_3": {"what": "The Wise Men", "lights": [["batignolles_magi", "left"], ["batignolles_magi", "right"]], "text": ["THE WISE MEN", "MATTHEW 2:11"], "backs": ["blue", "ruby"], "sign": "crowns", "edge": "pale", "mark": "star"},
+ "aisle_4": {"what": "The Baptism of Christ", "lights": [["irissarry_baptism", "left"], ["irissarry_baptism", "right"]], "text": ["THE BAPTISM", "MATTHEW 3:16"], "backs": ["ruby", "blue"], "sign": "dove", "mark": "dove"},
+ "aisle_5": {"what": "The great catch of fish", "lights": [["marsilly_catch", "left"], ["marsilly_catch", "right"]], "text": ["THE CATCH OF FISH", "LUKE 5:6"], "backs": ["blue", "ruby"], "sign": "fish", "edge": "green", "mark": "fish"},
+ "aisle_6": {"what": "The feeding of the five thousand", "lights": [["jeumont_loaves", "left"], ["jeumont_loaves", "right"]], "text": ["THE FIVE THOUSAND", "JOHN 6:11"], "backs": ["ruby", "blue"], "sign": "loaves", "edge": "pale", "mark": "wheat", "pillared": true},
+ "aisle_7": {"what": "Christ walks on the water, and Christ blesses the children", "lights": [["nevern", "left"], ["nevern", "right"]], "text": ["MATTHEW 14:31", "MARK 10:14"], "backs": ["blue", "ruby"], "sign": "anchor", "mark": "cross"},
+ "aisle_8": {"what": "The Last Supper", "lights": [["jeumont_supper", "left"], ["jeumont_supper", "right"]], "text": ["THE LAST SUPPER", "LUKE 22:19"], "backs": ["ruby", "blue"], "sign": "chalice", "edge": "green", "mark": "grapes", "pillared": true},
+ "aisle_9": {"what": "The Crucifixion", "lights": [["selma_john", "left"], ["selma_cross", "right"]], "text": ["CRUCIFIXION", "LUKE 23:46"], "backs": ["ruby", "blue"], "sign": "thorns", "mark": "cross", "pillared": true},
+ "aisle_10": {"what": "The Resurrection", "lights": [["selma_garden", "left"], ["selma_garden", "right"]], "text": ["RESURRECTION", "JOHN 20:16"], "backs": ["blue", "ruby"], "sign": "tall_cross", "edge": "green", "mark": "fleur", "pillared": true},
+ "east_aisle": {"what": "The Ascension", "lights": [["orange_ascension", "left"], ["orange_ascension", "right"]], "text": ["THE ASCENSION", "ACTS 1:9"], "backs": ["ruby", "blue"], "sign": "crown", "edge": "pale", "mark": "star"},
+ "chapel_1": {"what": "Adam and Eve", "lights": [["dinant_eden", "left"], ["dinant_eden", "right"]], "text": ["ADAM AND EVE", "GENESIS 3:23"], "backs": ["blue", "ruby"], "sign": "tree", "edge": "green", "mark": "quatrefoil"},
+ "chapel_2": {"what": "Noah's ark", "lights": [["ark", "left"], ["ark", "right"]], "text": ["NOAH'S ARK", "GENESIS 7:18"], "backs": ["ruby", "blue"], "sign": "dove", "mark": "dove"},
+ "chapel_3": {"what": "Jacob returns to Canaan", "lights": [["jacob", "left"], ["jacob", "right"]], "text": ["JACOB GOES HOME", "GENESIS 31:18"], "backs": ["blue", "ruby"], "sign": "star", "edge": "green", "mark": "star"},
+ "chapel_4": {"what": "Moses and Isaiah", "lights": [["moses", "figure"], ["isaiah", "figure"]], "text": ["MOSES", "ISAIAH"], "backs": ["ruby", "blue"], "sign": "tablets", "mark": "star", "pillared": true},
+ "chapel_5": {"what": "David and Zechariah", "lights": [["david", "figure"], ["zechariah", "figure"]], "text": ["KING DAVID", "ZECHARIAH"], "backs": ["blue", "ruby"], "sign": "crown", "edge": "pale", "mark": "fleur", "pillared": true}
+}

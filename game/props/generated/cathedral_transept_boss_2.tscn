@@ -1,0 +1,129 @@
+[gd_scene format=3]
+; built from 2f4257954a255219bcd508ddce6acccc as b3c93d5a9d15b2030b76a64fee6d3a97
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/transept_bosses.glb" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/cathedral_transept_apostles/cathedral_transept_apostles.glb" id="ext_2"]
+[ext_resource type="PackedScene" path="res://art/models/moby_herring/moby_herring.gltf" id="ext_3"]
+
+[node name="CathedralTranseptBoss2" type="StaticBody3D" unique_id=107222102]
+
+[node name="TranseptBosses0" parent="." unique_id=313196818 instance=ExtResource("ext_1")]
+transform = Transform3D(-1, -8.742278e-08, 3.821371e-15, 0, -4.371139e-08, -1, 8.742278e-08, -1, 4.371139e-08, 0, 0, 0)
+
+[node name="boss_1" parent="TranseptBosses0" index="0" unique_id=1969417195]
+visible = false
+
+[node name="boss_3" parent="TranseptBosses0" index="2" unique_id=1969417197]
+visible = false
+
+[node name="boss_4" parent="TranseptBosses0" index="3" unique_id=1969417198]
+visible = false
+
+[node name="boss_5" parent="TranseptBosses0" index="4" unique_id=1969417199]
+visible = false
+
+[node name="boss_6" parent="TranseptBosses0" index="5" unique_id=1969417200]
+visible = false
+
+[node name="boss_7" parent="TranseptBosses0" index="6" unique_id=1969417201]
+visible = false
+
+[node name="CathedralTranseptApostles1" parent="." unique_id=1762404119 instance=ExtResource("ext_2")]
+transform = Transform3D(-0.2084508, 1.9165293e-08, -0.0972022, 0.0972022, -4.248843e-09, -0.2084508, -1.9165293e-08, -0.23, -4.248843e-09, 0.12, -0.1, 0.02)
+
+[node name="andrew" parent="CathedralTranseptApostles1" index="1" unique_id=1340065898]
+visible = false
+
+[node name="james" parent="CathedralTranseptApostles1" index="2" unique_id=1222178265]
+visible = false
+
+[node name="john" parent="CathedralTranseptApostles1" index="3" unique_id=557652888]
+visible = false
+
+[node name="philip" parent="CathedralTranseptApostles1" index="4" unique_id=1920154543]
+visible = false
+
+[node name="bartholomew" parent="CathedralTranseptApostles1" index="5" unique_id=1988840429]
+visible = false
+
+[node name="thomas" parent="CathedralTranseptApostles1" index="6" unique_id=2076912565]
+visible = false
+
+[node name="matthew" parent="CathedralTranseptApostles1" index="7" unique_id=1248021059]
+visible = false
+
+[node name="james_less" parent="CathedralTranseptApostles1" index="8" unique_id=282956591]
+visible = false
+
+[node name="jude" parent="CathedralTranseptApostles1" index="9" unique_id=557659281]
+visible = false
+
+[node name="simon" parent="CathedralTranseptApostles1" index="10" unique_id=1233139375]
+visible = false
+
+[node name="matthias" parent="CathedralTranseptApostles1" index="11" unique_id=382509380]
+visible = false
+
+[node name="christ" parent="CathedralTranseptApostles1" index="12" unique_id=1411714934]
+visible = false
+
+[node name="rooster" parent="CathedralTranseptApostles1" index="13" unique_id=1804852983]
+visible = false
+
+[node name="CathedralTranseptApostles2" parent="." unique_id=1762404120 instance=ExtResource("ext_2")]
+transform = Transform3D(-0.20673238, -1.8653065e-08, 0.075244434, -0.075244434, -3.2890388e-09, -0.20673238, 1.8653065e-08, -0.22, -3.2890388e-09, -0.13, -0.1, 0.02)
+
+[node name="peter" parent="CathedralTranseptApostles2" index="0" unique_id=373429482]
+visible = false
+
+[node name="andrew" parent="CathedralTranseptApostles2" index="1" unique_id=1008835915]
+visible = false
+
+[node name="james" parent="CathedralTranseptApostles2" index="2" unique_id=366162586]
+visible = false
+
+[node name="philip" parent="CathedralTranseptApostles2" index="4" unique_id=1588924560]
+visible = false
+
+[node name="bartholomew" parent="CathedralTranseptApostles2" index="5" unique_id=1172985198]
+visible = false
+
+[node name="thomas" parent="CathedralTranseptApostles2" index="6" unique_id=1745682582]
+visible = false
+
+[node name="matthew" parent="CathedralTranseptApostles2" index="7" unique_id=1054849860]
+visible = false
+
+[node name="james_less" parent="CathedralTranseptApostles2" index="8" unique_id=1104212112]
+visible = false
+
+[node name="jude" parent="CathedralTranseptApostles2" index="9" unique_id=596794674]
+visible = false
+
+[node name="simon" parent="CathedralTranseptApostles2" index="10" unique_id=377123696]
+visible = false
+
+[node name="matthias" parent="CathedralTranseptApostles2" index="11" unique_id=450310757]
+visible = false
+
+[node name="christ" parent="CathedralTranseptApostles2" index="12" unique_id=1080484951]
+visible = false
+
+[node name="rooster" parent="CathedralTranseptApostles2" index="13" unique_id=1611681784]
+visible = false
+
+[node name="MobyHerring3" parent="." unique_id=1327105691 instance=ExtResource("ext_3")]
+transform = Transform3D(-0.5312592, 4.7263345e-08, -0.1423505, 0.1423505, -6.2223378e-09, -0.5312592, -4.7263345e-08, -0.55, -6.2223378e-09, 0.06, -0.16, 0.12)
+
+[node name="MobyHerring4" parent="." unique_id=1327105692 instance=ExtResource("ext_3")]
+transform = Transform3D(-0.5168309, -4.663266e-08, 0.18811108, -0.18811108, -8.222597e-09, -0.5168309, 4.663266e-08, -0.55, -8.222597e-09, -0.04, -0.17, 0.1)
+
+[node name="MobyHerring5" parent="." unique_id=1327105693 instance=ExtResource("ext_3")]
+transform = Transform3D(-0.38302222, 3.8598127e-08, -0.32139382, 0.32139382, -1.404857e-08, -0.38302222, -3.8598127e-08, -0.5, -1.404857e-08, 0, -0.15, 0.17)
+
+[node name="MobyHerring6" parent="." unique_id=1327105694 instance=ExtResource("ext_3")]
+transform = Transform3D(-0.35355338, -3.7310002e-08, 0.35355338, -0.35355338, -1.545431e-08, -0.35355338, 3.7310002e-08, -0.5, -1.545431e-08, -0.09, -0.15, 0.16)
+
+[editable path="TranseptBosses0"]
+[editable path="CathedralTranseptApostles1"]
+[editable path="CathedralTranseptApostles2"]

@@ -1,10 +1,10 @@
 class_name CathedralRoofSpout
 extends Prop
-## The gargoyle that drains the roof. Its hopper is stopped with leaves. Once that is clear, what is
+## The lion's head that drains the roof. Its hopper is stopped with leaves. Once that is clear, what is
 ## in the gutter runs out of its mouth, and the pump beside it sends more up.
 
-const MOUTH := Vector3(0, 1.79, 0.84)
-const POOL := Vector3(0, 0.36, 0.9)
+const MOUTH := Vector3(0, 1.545, 0.36)
+const POOL := Vector3(0, 0.36, 0.62)
 const HOPPER := Vector3(0, 2.3, 0.14)
 const HANDFULS := 3
 const PUMP := Vector3(0.82, 0, 0.3)
@@ -27,14 +27,14 @@ var _depth := 0.0
 
 func _ready() -> void:
 	remember()
-	part(CathedralRoof.mesh("spout"), Vector3(0, 1.75, 0.02))
+	part(CathedralRoof.scan("saints", "lion_head"), Vector3(0, 1.25, 0.15))
 	_look = ShaderMaterial.new()
 	_look.shader = preload("res://game/props/cathedral/roof_water.gdshader")
 	var path := PackedVector3Array()
 	var steps := 9
 	for i: int in steps + 1: # What a stream does when it leaves at a walk.
 		var t := i / float(steps)
-		path.append(Vector3(0, MOUTH.y - 1.42 * t * t, MOUTH.z - 0.12 + 0.3 * t))
+		path.append(Vector3(0, MOUTH.y - 1.18 * t * t, MOUTH.z - 0.02 + 0.27 * t))
 	_stream = part(Shapes.tube(path, 0.026, null, 8), Vector3.ZERO)
 	_stream.material_override = _look
 	_stream.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

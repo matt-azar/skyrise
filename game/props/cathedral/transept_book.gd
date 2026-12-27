@@ -1,7 +1,6 @@
 class_name CathedralTranseptBook
 extends Prop
-## The book of remembrance. The player types a name and it stays there. By the
-## next visit somebody has laid a sprig of heather on the page.
+## The book of remembrance. The player types a name and it stays there.
 
 const SPREAD := Vector2(0.56, 0.38)
 const PIXELS := Vector2i(1320, 896)
@@ -11,12 +10,10 @@ const LONGEST := 44
 ## The player's own lines: [date, name].
 var written: Array = []
 var typing := ""
-var heather := false
 
 var _station: PropStation
 var _sheet: SubViewport
 var _paper: Page
-var _sprig: Node3D
 var _at := 0
 
 
@@ -80,11 +77,6 @@ func _ready() -> void:
 	pen.rotation.y = 0.25
 	tube([Vector3(0, 0, 0.09), Vector3(0, 0.004, 0), Vector3(0.012, 0.02, -0.11)], 0.0025, "#d8d2c2 r0.8", pen)
 	part(Shapes.prism(PackedVector2Array([Vector2(0, -0.02), Vector2(0.014, 0.03), Vector2(0.008, 0.11), Vector2(-0.01, 0.12), Vector2(-0.014, 0.04)]), 0.0015, Blocks.material("#cfc8b6 r0.9")), Vector3(0.006, 0.012, -0.03), pen).rotation = Vector3(-PI / 2.0 + 0.12, 0, 0)
-	_sprig = pivot(Vector3(0.05, 0.036, 0.13))
-	_sprig.rotation.y = 0.7
-	tube([Vector3(-0.09, 0, 0), Vector3(0, 0.003, 0.008), Vector3(0.09, 0.004, -0.006)], 0.0016, "#4a4630 r0.9", _sprig)
-	for i: int in 16:
-		ball(0.0048, Vector3(-0.02 + 0.0072 * i, 0.004, 0.007 * (1 if i % 2 else -1)), "#8a5f92 r0.9" if i % 4 else "#6f7a4a r0.9", _sprig)
 	_station = station("Write a name in the book", "Type a name      [Enter]  Write it      [←] [→]  Pages      [Esc]  Step away",
 			Vector3(SPREAD.x + 0.02, 0.07, SPREAD.y + 0.02), Vector3(0, 0.035, 0), Vector3(0, 0.48, 0.2), Vector3(0, 0.02, 0.0))
 	_station.field_of_view = 50.0
@@ -144,7 +136,6 @@ func _on_pressed(event: InputEvent) -> void:
 
 
 func _show() -> void:
-	_sprig.visible = heather
 	_paper.lines = lines()
 	_paper.first = _at * ROWS * 2
 	_paper.typing = typing
@@ -154,11 +145,10 @@ func _show() -> void:
 
 
 func capture() -> Dictionary:
-	return {"written": written, "heather": heather}
+	return {"written": written}
 
 
 func restore(state: Dictionary) -> void:
 	written = state.get("written", [])
-	heather = bool(state.get("heather", false)) or not written.is_empty() # Somebody has been by since.
 	_at = _last()
 	_show()

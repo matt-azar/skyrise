@@ -11,7 +11,7 @@ const BOB := "1478"
 ## Each call moves two bells: the first now follows the second. To Queens and home again.
 const CALLS: Array[Array] = [[2, 3], [4, 5], [6, 7], [2, 5], [4, 7], [2, 7], [7, 2], [5, 2], [7, 4], [3, 2], [5, 4], [7, 6]]
 const NAMES: Dictionary[String, String] = {
-	"rounds": "Rounds", "calls": "Call changes", "hunt": "Plain Hunt", "bob": "Plain Bob Triples", "last": "The last change",
+	"rounds": "Rounds", "calls": "Call changes", "hunt": "Plain Hunt", "bob": "Plain Bob Triples, with bobs", "course": "Plain Bob Triples, plain course",
 }
 
 
@@ -66,14 +66,14 @@ static func touch(id: String) -> Dictionary:
 					rows.append(change(_last(rows), LEAD[i]))
 				rows.append(change(_last(rows), BOB))
 			_rounds(rows)
-		"last": # The last lead of the peal, worked out backward from rounds.
-			from = 0
-			var back: Array[Array] = [ROUNDS]
-			back.append(change(ROUNDS, PLAIN))
-			for i: int in range(LEAD.size() - 1, 0, -1):
-				back.append(change(_last(back), LEAD[i]))
-			back.reverse()
-			rows = back
+		"course": # Six leads without a call come home in 84 changes.
+			_rounds(rows)
+			calls[0] = "go_bob"
+			for lead: int in 6:
+				for still: String in LEAD:
+					rows.append(change(_last(rows), still))
+				rows.append(change(_last(rows), PLAIN))
+			_rounds(rows)
 	calls[rows.size() - 1] = "thats_all"
 	return {"rows": rows, "calls": calls, "from": from}
 

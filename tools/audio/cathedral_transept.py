@@ -30,7 +30,12 @@ grind = 0.05 * band(noise(1.98), 80, 400)
 save("loop_" + name + "crank", mix(1.98, *teeth) + grind, 0.4)
 save(name + "doors", mix(0.9, (0, band(noise(0.5), 200, 900) * swell(0.5, 0.6), 0.25), (0.5, ring(180, WOOD, 0.3), 1), (0.6, ring(230, WOOD, 0.3), 0.6)), 0.4)
 save(name + "bell", room(ring(740, BELL, 2.2), 1.4, 0.3), 0.5)
-save(name + "bell_last", room(ring(494, [(r, l, d * 1.6) for r, l, d in BELL], 3.6), 1.8, 0.35), 0.5)
+def crow(start, end, seconds):
+    f = slide(start, end, seconds, 0.6) * (1 + 0.03 * sine(27, seconds))
+    turns = 2 * np.pi * np.cumsum(f) / RATE
+    reed = sum(np.sin(k * turns) / k ** 0.6 for k in range(1, 9))
+    return shape(sum(band(reed, q * 0.8, q * 1.25) * l for q, l in ((900, 1), (1500, 1.1), (2700, 0.7), (3900, 0.3))), 0.03, 0.06)
+save(name + "rooster", room(mix(2.4, (0, crow(520, 640, 0.18), 0.8), (0.24, crow(640, 760, 0.17), 0.9), (0.46, crow(860, 940, 0.34), 1.1), (0.84, crow(900, 480, 1.1), 1)), 1.4, 0.35), 0.4)
 
 # Rubbing a brass
 def stroke(seconds):
@@ -44,18 +49,11 @@ save(name + "match", mix(1.2, (0, band(noise(0.5), 1800, 9000) * np.exp(-times(0
 save(name + "puff", band(noise(0.35), 300, 2600) * swell(0.35, 0.25), 0.3)
 rigging = 0.4 * sum(band(noise(3.0), f, f * 1.12) * swell(3.0, p) for f, p in ((310, 0.3), (470, 0.55), (640, 0.7)))
 save(name + "creak", mix(3.0, (0, rigging, 1), (0.3, ring(1650, [(1, 1, 1.2), (2.4, 0.4, 0.6)], 1.4), 0.12), (1.5, ring(1650, [(1, 1, 1.0), (2.4, 0.4, 0.5)], 1.2), 0.07)), 0.3)
-drop = lambda f, t: decay(sine(slide(f, f * 1.9, t), t), t, 0.004)
-save(name + "float", room(mix(1.0, (0.1, drop(420, 0.12), 0.9), (0.24, drop(560, 0.1), 0.5), (0.37, drop(480, 0.09), 0.3), (0, band(noise(0.5), 600, 3000) * swell(0.5, 0.2), 0.16)), 0.6, 0.2), 0.4)
-save(name + "glass_tap", room(ring(1900, GLASS, 0.5), 0.5, 0.15), 0.35)
-save("loop_" + name + "sand", seamless(band(noise(4.0), 3500, 9000) * (0.8 + 0.2 * band(noise(4.0), None, 8) * 12).clip(0.4, 1.2), 0.6), 0.1)
 save(name + "turn", mix(0.8, (0, ring(260, WOOD, 0.2), 0.6), (0.35, ring(200, WOOD, 0.3), 1), (0.35, ring(2100, GLASS, 0.3), 0.15)), 0.4)
 save(name + "quill", mix(1.3, *[(0.13 * i + dice.uniform(0, 0.04), shape(band(noise(0.1), 2500, 8500), 0.02, 0.04), dice.uniform(0.3, 1)) for i in range(9)]), 0.22)
 
-# Stone, wood and dough
-clunk = lambda f: mix(0.4, (0, ring(f, [(1, 1, 0.1), (1.83, 0.6, 0.06), (3.4, 0.4, 0.04)], 0.3), 1), (0, decay(band(noise(0.1), 300, 2500), 0.06), 0.8))
-save(name + "dough", mix(0.4, (0, band(noise(0.3), 80, 500) * swell(0.3, 0.2), 1), (0.12, band(noise(0.15), 500, 1500) * swell(0.15, 0.3), 0.2)), 0.45)
+# Bread
 save(name + "crust", mix(0.9, *[(dice.uniform(0, 0.6), decay(band(noise(0.04), 900, 6000), 0.02), dice.uniform(0.2, 1)) for _ in range(38)]), 0.35)
 
-# The listening booth
+# The confessional
 save(name + "curtain", mix(1.0, (0, band(noise(0.9), 600, 3500) * swell(0.9, 0.4), 0.5), *[(0.06 + i * 0.075, ring(1400 + 90 * dice.random(), METAL, 0.1), 0.18) for i in range(10)]), 0.3)
-save(name + "settle", room(mix(1.8, (0.0, band(noise(0.6), 200, 1400) * swell(0.6, 0.4), 0.4), (0.55, ring(150, WOOD, 0.3), 0.8), (0.7, band(noise(0.4), 120, 700) * sine(62, 0.4) * swell(0.4, 0.5), 0.9), (1.05, band(noise(0.7), 400, 1800) * swell(0.7, 0.3), 0.16)), 0.4, 0.1), 0.3)

@@ -1,6 +1,6 @@
 class_name CathedralTranseptDole
 extends Prop
-## The bakers' bread cupboard: twelve loaves for whoever is hungry. The shelves fill up again
+## The bread cupboard: loaves for whoever is hungry, as churches have long kept. The shelves fill up again
 ## when nobody is looking.
 
 const LOAVES := 12

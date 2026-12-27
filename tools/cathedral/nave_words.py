@@ -32,6 +32,20 @@ def from_otterbein(first):
     return [[curly(re.sub(r"^\d ", "", line.strip())) for line in verse.splitlines()] for verse in otterbein[start:start + end].strip().split("\n\n")]
 
 
+def whole(first, verses):
+    """The same where the author's name follows a page break, or a quotation runs over several lines."""
+    made, opened = [], False
+    for verse in from_otterbein(first)[:verses]:
+        lines = []
+        for line in verse:
+            while '"' in line:
+                line = line.replace('"', "”" if opened else "“", 1)
+                opened = not opened
+            lines.append(line.replace("--", ""))
+        made.append(lines)
+    return made
+
+
 def from_poem(name):
     text = read(name)
     text = text[text.index("<poem>") + 6:text.index("</poem>")]
@@ -47,7 +61,7 @@ def from_page(name, first, stop):
     return lines
 
 
-bleak = from_page("bleak.html", "In the bleak mid-winter", "Give my heart.")
+bleak = [q.replace(",—", ",") for q in from_page("bleak.html", "In the bleak mid-winter", "Give my heart.")]
 day = from_page("day.html", "The day Thou gavest, Lord, is ended;", "Amen.")[:20]
 day[-1] = day[-1].removesuffix("Amen.")
 HYMNS = [
@@ -55,6 +69,9 @@ HYMNS = [
     (24, "Sun of My Soul", "John Keble, 1827", from_otterbein("Sun of my soul, thou Savior dear,")),
     (27, "Abide with Me", "Henry Francis Lyte, 1847", from_otterbein("Abide with me: fast falls the eventide;")),
     (31, "Now the Day Is Over", "Sabine Baring-Gould, 1865", from_poem("over.txt")),
+    (61, "Hark! the Herald Angels Sing", "Charles Wesley, 1739", whole("Hark! the herald angels sing,", 3)),
+    (63, "Joy to the World", "Isaac Watts, 1719", whole("Joy to the world! the Lord is come:", 4)),
+    (65, "It Came upon the Midnight Clear", "Edmund Hamilton Sears, 1849", whole("It came upon the midnight clear,", 4)),
     (67, "In the Bleak Mid-winter", "Christina Rossetti, 1872", [bleak[i:i + 8] for i in range(0, len(bleak), 8)]),
     (112, "O God, Our Help", "Isaac Watts, 1719", from_otterbein("O God! our help in ages past,")),
     (165, "God Moves in a Mysterious Way", "William Cowper, 1774", from_otterbein("God moves in a mysterious way,")),

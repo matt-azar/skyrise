@@ -13,10 +13,10 @@ const LOW := -1.3
 const HIGH := 1.12
 const LANDING := -0.85 ## The trolley's Z over the floor
 const WALK := 1.25 ## Meters a second
-const SLOTS: Array[Vector3] = [Vector3(-4.75, 0, -0.85), Vector3(-7.75, 0, -0.85), Vector3(-9.0, 0, -0.8), Vector3(-9.0, 0, -2.3)]
-const LOADS: Array[String] = ["crate", "boss", "gull", "chair"]
-const WORDS: Array[String] = ["Crate 10,902, from Sund.", "The roof boss carved with a bell.",
-		"A stone gull for the parapet.", "An armchair. The label says “Tolliver, attic.”"]
+const SLOTS: Array[Vector3] = [Vector3(-4.2, 0, -0.95), Vector3(-5.05, 0, -0.95), Vector3(-7.5, 0, -0.95), Vector3(-8.45, 0, -0.95)]
+const LOADS: Array[String] = ["stone", "lead", "boss", "angel"]
+const WORDS: Array[String] = ["A block of limestone for the masons.", "Rolls of lead for the roof.",
+		"A boss carved with the keys of Saint Peter.", "A stone angel that needs repair."]
 
 ## How many loads are up, and how high the next one hangs.
 var landed := 0
@@ -29,7 +29,6 @@ var _load: Node3D
 var _ropes: Array[MeshInstance3D] = []
 var _things: Array[Node3D] = []
 var _solids: Array[CollisionShape3D] = []
-var _seat: Seat
 var _swing: Interactable
 var _look := Vector2(1.45, -0.06)
 var _speed := 0.0
@@ -68,7 +67,7 @@ func _ready() -> void:
 		_things.append(thing)
 		var solid := CollisionShape3D.new()
 		var shape := BoxShape3D.new()
-		shape.size = Vector3(0.72, 0.75, 0.66) if i != 3 else Vector3(0.8, 0.4, 0.66)
+		shape.size = [Vector3(0.62, 0.52, 0.52), Vector3(0.66, 0.36, 0.6), Vector3(0.72, 0.4, 0.72), Vector3(0.8, 1.05, 0.6)][i]
 		solid.shape = shape
 		solid.position = SLOTS[i] + Vector3.UP * shape.size.y / 2.0
 		add_child(solid)
@@ -91,42 +90,32 @@ func _ready() -> void:
 func _make(what: String, on: Node3D) -> void:
 	var made := BowlingAssembly.new()
 	match what:
-		"crate":
-			made.box(Vector3(0.6, 0.5, 0.52), Vector3(0, 0.29, 0), "#8d6f4a r0.85")
-			for x: float in [-0.27, 0.27]:
-				made.box(Vector3(0.09, 0.56, 0.57), Vector3(x, 0.29, 0), "#7a5d3c r0.85")
-			for z: float in [-0.27, 0.27]:
-				made.box(Vector3(0.6, 0.08, 0.03), Vector3(0, 0.06, z), "#7a5d3c r0.85")
-				made.box(Vector3(0.6, 0.08, 0.03), Vector3(0, 0.52, z), "#7a5d3c r0.85")
-			made.text("10,902", 0.13, Vector3(0, 0.32, 0.263), "#231c17 r0.9", "serif_bold")
-			made.text("SUND", 0.07, Vector3(0, 0.2, 0.263), "#231c17 r0.9", "serif_bold")
+		"stone":
+			made.rounded(Vector3(0.56, 0.44, 0.46), 0.012, Vector3(0, 0.29, 0), CathedralRoof.STONE)
+			for x: float in [-0.2, 0.2]:
+				made.box(Vector3(0.09, 0.07, 0.56), Vector3(x, 0.035, 0), "#7a5d3c r0.85")
+		"lead":
+			for one: Vector3 in [Vector3(0, 0.12, -0.14), Vector3(0, 0.12, 0.14), Vector3(0, 0.335, 0)]:
+				made.lathe([Vector2(0.02, -0.3), Vector2(0.118, -0.3), Vector2(0.118, 0.3), Vector2(0.02, 0.3)], one, "cathedral_lead", Vector3(0, 0, 90), 20)
+				made.lathe([Vector2(0.075, -0.303), Vector2(0.085, -0.303), Vector2(0.085, 0.303), Vector2(0.075, 0.303)], one, CathedralRoof.IRON, Vector3(0, 0, 90), 20)
+			for x: float in [-0.2, 0.2]:
+				made.box(Vector3(0.09, 0.03, 0.62), Vector3(x, 0.0, 0), "#7a5d3c r0.85")
 		"boss":
-			var stone := part(CathedralRoof.mesh("boss_bell"), Vector3(0, 0.02, 0), on)
+			var stone := part(CathedralRoof.mesh("boss_keys"), Vector3(0, 0.03, 0), on)
 			stone.rotation.y = 0.4
 			for x: float in [-0.2, 0.2]:
-				made.box(Vector3(0.09, 0.03, 0.7), Vector3(x, 0.01, 0), "#7a5d3c r0.85")
-		"gull":
-			var stone := part(CathedralRoof.mesh("gull"), Vector3(0, 0.05, 0), on)
-			stone.scale = Vector3.ONE * 1.25
-			made.box(Vector3(0.5, 0.05, 0.45), Vector3(0, 0.025, 0), "#7a5d3c r0.85")
-		"chair":
-			made.rounded(Vector3(0.62, 0.16, 0.6), 0.05, Vector3(0, 0.34, 0.02), "cathedral_cobalt_loose")
-			made.rounded(Vector3(0.7, 0.2, 0.62), 0.03, Vector3(0, 0.18, 0), "#4a2c1e r0.6")
-			made.rounded(Vector3(0.64, 0.66, 0.15), 0.06, Vector3(0, 0.66, -0.27), "cathedral_cobalt_loose", Vector3(-9, 0, 0))
-			for x: float in [-0.35, 0.35]:
-				made.rounded(Vector3(0.13, 0.34, 0.62), 0.05, Vector3(x, 0.42, 0.0), "cathedral_cobalt_loose")
-				for z: float in [-0.24, 0.24]:
-					made.cylinder(0.02, 0.09, Vector3(x * 0.85, 0.045, z), CathedralRoof.OAK, Vector3.ZERO, 8)
-			_seat = Seat.new()
-			_seat.name = "Seat"
-			_seat.size = Vector3(0.6, 0.95, 0.6)
-			_seat.position = Vector3(0, 0.43, 0.04)
-			_seat.enabled = false
-			on.add_child(_seat)
+				made.box(Vector3(0.09, 0.03, 0.7), Vector3(x, 0.015, 0), "#7a5d3c r0.85")
+		"angel":
+			part(CathedralRoof.scan("saints", "angel"), Vector3(0, 0.09, 0), on)
+			made.box(Vector3(0.74, 0.04, 0.54), Vector3(0, 0.07, 0), "#8d6f4a r0.85")
+			for x: float in [-0.26, 0.26]:
+				made.box(Vector3(0.09, 0.05, 0.54), Vector3(x, 0.025, 0), "#7a5d3c r0.85")
 	part(made.build(), Vector3.ZERO, on)
 	var sling := BowlingAssembly.new()
-	for x: float in [-0.3, 0.3]:
-		sling.tube([Vector3(x, 0.05, 0), Vector3(x * 1.1, 0.5, 0), Vector3(0, 0.84, 0)], 0.012, CathedralRoof.ROPE, 5)
+	var wide := 0.44 if what == "angel" else 0.31
+	var top := 0.62 if what == "angel" else 0.5
+	for x: float in [-wide, wide]:
+		sling.tube([Vector3(x, 0.05, 0), Vector3(x * 1.04, top, 0), Vector3(0, 1.06 if what == "angel" else 0.84, 0)], 0.012, CathedralRoof.ROPE, 5)
 	part(sling.build(), Vector3.ZERO, on).name = "Sling"
 
 
@@ -148,8 +137,7 @@ func _show() -> void:
 		_solids[i].disabled = not up
 		(_things[i].get_node(^"Sling") as Node3D).visible = not up
 		_set_parent(_things[i], self if up else _load)
-		_things[i].transform = Transform3D(Basis(Vector3.UP, [0.0, 0.0, 0.5, 0.35][i]), SLOTS[i]) if up else Transform3D.IDENTITY
-	_seat.enabled = landed > 3
+		_things[i].transform = Transform3D(Basis(Vector3.UP, [0.06, -0.04, 0.4, 0.0][i]), SLOTS[i]) if up else Transform3D.IDENTITY
 	_trolley.position = HOOK
 	_hang()
 
@@ -229,7 +217,7 @@ func _bring_in() -> void:
 	sound("cathedral_roof_block", _load.position, -3.0, 0.8)
 	Captions.say(self, WORDS[which], 5.0)
 	fact("cathedral_crane_" + LOADS[which])
-	# Somebody tidies it to one side, and hooks the next one on, once nobody looks.
+	# It is put to one side, and the next one is hooked on, once nobody looks.
 	var here := Cathedral.of(self)
 	if here != null:
 		await here.when_unseen(self, _load.position + Vector3.UP * 0.4, func() -> void: pass)

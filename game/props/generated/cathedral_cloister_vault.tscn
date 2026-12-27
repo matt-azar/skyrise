@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from a134c7477dbed02a53b13c0a55ae0c0b as faf6e6741d727fdc0b57b18d7830ff0b
+; built from e70719c7817a25774a91dc6dd2784f3e as faf6e6741d727fdc0b57b18d7830ff0b
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral/cloister_vault.glb" id="ext_1"]
 

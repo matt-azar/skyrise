@@ -21,10 +21,10 @@ FONT = "https://raw.githubusercontent.com/google/fonts/main/ofl/unifrakturmagunt
 HIGH = 1024
 # By book: how wide a page is for its height, then its leaves
 BOOKS = {
-    "creatures": (0.80, ["2022.101.b", "2022.101.a", "1999.136.b", "1999.136.a", "2011.67.b", "2011.67.a"]),
-    "hours": (0.68, ["2011.65.b", "2011.65.a", "2006.13.b", "2006.10", "2014.21.b", "2005.205"]),
+    "bible": (0.70, ["1959.271", "2011.51", "2001.74", "2011.53"]),
+    "hours": (0.68, ["2001.80", "2005.205", "2014.22.a", "2014.22.b", "2011.66.a", "2001.79.b"]),
     "chant": (0.68, ["2022.134.b", "2022.134.a", "1999.132.b", "1953.285.b", "2014.25.b", "1927.425.2.b"]),
-    "oldest": (0.70, ["1933.446.b", "1933.446.a", "1924.429", "1952.88"]),
+    "psalter": (0.70, ["2006.8", "1999.124", "1985.82", "1999.125"]),
 }
 
 
@@ -62,7 +62,7 @@ def main():
             else:
                 cut = h - w / wide
                 picture = picture.crop((0, int(cut * 0.4), w, int(h - cut * 0.6)))
-            picture.resize((round(HIGH * wide), HIGH), Image.LANCZOS).save(OUT / f"{book}_{number}.jpg", quality=86)
+            picture.resize((round(HIGH * wide), HIGH), Image.LANCZOS).save(OUT / f"{book}_{number}.jpg", quality=78)
             facts[f"{book}_{number}"] = {"from": f"{(data.get('culture') or [''])[0]}, {data['creation_date']}", "title": data["title"], "number": leaf, "url": data["url"]}
             print(book, number, w, h, data["title"])
     (ROOT / "data/cathedral/school_leaves.json").write_text(json.dumps(facts, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

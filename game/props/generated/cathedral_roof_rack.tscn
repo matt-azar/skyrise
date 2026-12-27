@@ -1,13 +1,9 @@
 [gd_scene format=4]
-; built from 603b452d4ab19db08a01a76024551c4d as 39931b0e0f6d579f9c75820554cdd98b
+; built from c022009c12cce0170ecef02cd402345f as 78922e023ce6cb29c0f55f0395ea377b
 
 [ext_resource type="Material" path="res://art/materials/cathedral_oak_loose.tres" id="ext_1"]
-[ext_resource type="Script" path="res://game/props/cathedral/roof_tools.gd" id="ext_2"]
-
-[sub_resource type="StandardMaterial3D" id="paint_6fb0973e5d"]
-resource_name = "#8a6a45 r0.7"
-albedo_color = Color(0.5411765, 0.41568628, 0.27058825, 1)
-roughness = 0.7
+[ext_resource type="Material" path="res://art/materials/cathedral_roof_deal.tres" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/cathedral/roof_tools.gd" id="ext_3"]
 
 [sub_resource type="StandardMaterial3D" id="paint_7d8f4baf6c"]
 resource_name = "#25272a r0.55 m0.7"
@@ -34,8 +30,8 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_6fb0973e5d"),
-"name": "#8a6a45 r0.7",
+"material": ExtResource("ext_2"),
+"name": "cathedral_roof_deal",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -60,7 +56,7 @@ blend_shape_mode = 0
 size = Vector3(1.75, 0.099999994, 0.049999997)
 
 [node name="CathedralRoofRack" type="StaticBody3D" unique_id=1234592307]
-script = ExtResource("ext_2")
+script = ExtResource("ext_3")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

@@ -5,7 +5,7 @@ extends Prop
 const EYES := Vector3(0, 1.5, 0.1)
 const ZOOMS: Array[float] = [34.0, 14.0, 7.0]
 const NEAR := 3.2 ## How close to the middle of the view a boss has to be, in degrees.
-const BOSSES: Array[String] = ["lamp", "frost", "harbor", "rope", "eleven", "morning", "ringing"]
+const BOSSES := 7
 const HEIGHT := 8.45 ## Of the bosses, over the bridge.
 
 ## z of the first boss and how far apart they are, on the floor's plan. They hang over x = 12.4.
@@ -20,7 +20,7 @@ var _head: Node3D
 var _aim := Vector2(0, 22)
 var _zoom := 0
 var _mask: CanvasLayer
-var _last := ""
+var _last := -1
 
 
 func _ready() -> void:
@@ -71,7 +71,7 @@ func _begin() -> void:
 	_mask.add_child(ring)
 	_mask.hide()
 	_station.field_of_view = ZOOMS[_zoom]
-	_last = ""
+	_last = -1
 	set_process(true)
 	turn(Vector2.ZERO)
 	await get_tree().create_timer(0.4, false).timeout
@@ -94,19 +94,19 @@ func _process(delta: float) -> void:
 		turn(Vector2(-stick.x, -stick.y) * delta * _station.field_of_view)
 	if _zoom == 0:
 		return
-	for i: int in BOSSES.size():
+	for i: int in BOSSES:
 		var goal := toward(i)
 		var off := Vector2(angle_difference(deg_to_rad(_aim.x), deg_to_rad(goal.x)) * cos(deg_to_rad(goal.y)), deg_to_rad(goal.y - _aim.y))
-		if rad_to_deg(off.length()) < NEAR and _last != BOSSES[i]:
-			_find(BOSSES[i])
+		if rad_to_deg(off.length()) < NEAR and _last != i:
+			_find(i)
 
 
-func _find(boss: String) -> void:
+func _find(boss: int) -> void:
 	_last = boss
-	var words: String = (CathedralTransept.data().bosses as Dictionary)[boss]
+	var words: String = (CathedralTransept.data().bosses as Array)[boss]
 	if not boss in seen:
 		seen.append(boss)
-		if seen.size() == BOSSES.size():
+		if seen.size() == BOSSES:
 			words += " You have found all seven."
 			fact("cathedral_bosses")
 	Captions.say(self, words, 5.0)
@@ -127,4 +127,4 @@ func capture() -> Dictionary:
 
 
 func restore(state: Dictionary) -> void:
-	seen = state.get("seen", [])
+	seen = (state.get("seen", []) as Array).filter(func(one: Variant) -> bool: return one is float or one is int).map(func(one: Variant) -> int: return int(one))

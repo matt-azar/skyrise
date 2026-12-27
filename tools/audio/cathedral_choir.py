@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """The cathedral's choir: 23 singers in four parts, made from their formants.
 
-  python3 tools/audio/cathedral_choir.py [music] [things]
+  python3 tools/audio/cathedral_choir.py [music] [things] [PIECE ...]
+
+With the name of a piece, such as `adeste`, only that one is sung again.
 
 The music is in cathedral_choir_music.abc. Every note of every part is sung on its own, by each singer
 apart: they come from the note and the vowel before it, each a little early or late, with their own
@@ -66,9 +68,11 @@ SUNG = {
         Keep=k|i|p me=m|i| O=|o|w keep=k|i|p me=m|i| King=k|I|N of=|A|v kings=k|I|Nz Be-=b|I| neath=n|i|T Thine=D|a|yn own=|o|wn al-=|A|l migh-=m|a|y ty=t|i| wings=w|I|Nz""",
     "song13": """Ho-=h|o|w ly=l|i| Ghost=g|o|wst with=w|I|D light=l|a|yt di-=d|I| vine=v|a|yn Shine=S|a|yn up-=|@|p on=|A|n this=D|I|s heart=h|a|t of=|A|v mine=m|a|yn
         Chase=tS|E|ys the=D|@| shades=S|E|ydz of=|A|v night=n|a|yt a-=|@| way=w|E|y Turn=t|@|n the=D|@| _ dark-=d|a|k ness=n|E|s in-=|I|n to=t|u| day=d|E|y""",
-    "melita": """E-=|i| ter-=t|@| nal=n|@|l Fa-=f|a| ther=D|@| strong=str|A|N to=t|u| save=s|E|yv Whose=h|u|z arm=|a|m hath=h|a|T bound=b|a|wnd the=D|@| rest-=r|E|st less=l|E|s wave=w|E|yv
-        Who=h|u| bidd’st=b|I|dst the=D|@| migh-=m|a|y ty=t|i| o-=|o|w cean=S|@|n deep=d|i|p Its=|I|ts own=|o|wn ap-=|@| point-=p|A|ynt ed=|I|d lim-=l|I|m its=|I|ts keep=k|i|p
-        O=|o|w hear=h|I| us=|@|s when=w|E|n we=w|i| cry=kr|a|y to=t|u| Thee=D|i| For=f|A| those=D|o|wz in=|I|n per-=p|E| il=r|I|l on=|A|n the=D|@| sea=s|i|""",
+    "adeste": """O=|o|w come=k|@|m all=|A|l ye=y|i| faith-=f|E|yT ful=f|U|l joy-=dj|A|y ful=f|U|l and=|a|nd tri-=tr|a|y um-=|@|m phant=f|@|nt
+        O=|o|w come=k|@|m ye=y|i| O=|o|w come=k|@|m _ ye=y|i| to=t|u| Beth-=b|E|T _ le-=l|I| hem=h|E|m
+        Come=k|@|m and=|a|nd be-=b|I| hold=h|o|wld him=h|I|m born=b|A|n the=D|@| King=k|I|N of=|A|v an-=|E|yn _ gels=dj|@|lz
+        O=|o|w come=k|@|m let=l|E|t us=|@|s a-=|@| dore=d|A| him=h|I|m O=|o|w come=k|@|m let=l|E|t us=|@|s a-=|@| dore=d|A| him=h|I|m
+        O=|o|w come=k|@|m let=l|E|t us=|@|s a-=|@| dore=d|A| him=h|I|m _ Christ=kr|a|yst _ the=D|@| Lord=l|A|d""",
     "conditor": """Cre-=kr|i| a-=|E|y tor=t|A| of=|A|v the=D|@| stars=st|a|z of=|A|v night=n|a|yt Thy=D|a|y peo-=p|i| ple’s=p|U|lz ev-=|E|v er-=|@| last-=l|a|st ing=|I|N light=l|a|yt
         Je-=dj|i| su=z|u| Re-=r|I| deem-=d|i|m er=|@| save=s|E|yv us=|@|s all=|A|l And=|a|nd hear=h|I| Thy=D|a|y ser-=s|@| vants=v|@|nts when=w|E|n they=D|E|y call=k|A|l""",
 }
@@ -77,8 +81,8 @@ PIECES = {
         "lines": ["All praise to Thee, my God, this night,", "For all the blessings of the light!", "Keep me, O keep me, King of kings,", "Beneath Thine own almighty wings."]},
     "song13": {"title": "Song 13", "by": "Orlando Gibbons, 1623. Words by Andrew Reed", "pace": 60, "upbeat": 0, "ends": [8, 16, 24, 32],
         "lines": ["Holy Ghost, with light divine", "Shine upon this heart of mine;", "Chase the shades of night away,", "Turn the darkness into day."]},
-    "melita": {"title": "Melita, for those at sea", "by": "John Bacchus Dykes, 1861. Words by William Whiting", "pace": 72, "upbeat": 1, "ends": [8, 16, 24, 32, 40, 48],
-        "lines": ["Eternal Father, strong to save,", "Whose arm hath bound the restless wave,", "Who bidd’st the mighty ocean deep", "Its own appointed limits keep;", "Oh, hear us when we cry to Thee,", "For those in peril on the sea!"]},
+    "adeste": {"title": "Adeste Fideles", "by": "John Francis Wade, about 1743. Words translated by Frederick Oakeley", "pace": 96, "upbeat": 1, "ends": [16, 33, 48, 56, 64, 80],
+        "lines": ["O come, all ye faithful, joyful and triumphant,", "O come ye, O come ye to Bethlehem;", "Come and behold him, born the King of angels;", "O come, let us adore him,", "O come, let us adore him,", "O come, let us adore him, Christ the Lord."]},
     "conditor": {"title": "Conditor alme siderum", "by": "Sarum melody. Words of the 7th century, translated by J. M. Neale", "pace": 84, "upbeat": 0, "ends": [8, 16, 24, 32],
         "lines": ["Creator of the stars of night,", "Thy people’s everlasting light,", "Jesu, Redeemer, save us all,", "And hear Thy servants when they call."]},
 }
@@ -287,10 +291,12 @@ def plan(piece, notes, words, ends):
     return sung, line_ends
 
 
-def sing_all():
-    pieces = {}
+def sing(chosen):
+    file = ROOT / "data/cathedral/choir_pieces.json"
+    pieces = json.loads(file.read_text())["pieces"] if file.exists() else {}
     music = read_music()
-    for piece, about in PIECES.items():
+    for piece in chosen:
+        about = PIECES[piece]
         words = words_of(piece, music[piece]["treble"])
         ends = about["ends"]
         total = sum(n[1] for n in music[piece]["treble"])
@@ -305,6 +311,7 @@ def sing_all():
             for i, q in enumerate(strips): # Nobody can sing every vowel equally loud, but choirs try.
                 here = np.sqrt(np.mean(q[int(0.5 * RATE):] ** 2))
                 strips[i] = q * (loudest / here) ** 0.75
+            assert [e for e, _ in line_ends] == ends, (piece, part, line_ends)
             for _, last in line_ends[:-1]:
                 strips.append(everyone(singers, last, None, RELEASE))
             final = everyone(singers, line_ends[-1][1], None, TAIL)
@@ -321,31 +328,9 @@ def sing_all():
             print(piece, part, n, "notes", round(len(shelf) / RATE, 1), "s, peak", round(float(np.abs(shelf).max()), 2), flush=True)
         made["syllables"] = [[w[0], w[1]] for w in words]
         pieces[piece] = made
-    hum()
+    pieces = {k: pieces[k] for k in PIECES}
     rows = ",\n".join(f'  "{k}": ' + json.dumps(v, ensure_ascii=False) for k, v in pieces.items())
-    (ROOT / "data/cathedral/choir_pieces.json").write_text('{\n  "note": %s, "hold_at": %s, "fade": %s, "pieces": {\n%s\n  }\n}\n' % (NOTE, HOLD_AT, FADE, rows))
-
-
-def hum():
-    """The last line of the Canon, very quietly, with closed lips. Nobody conducts it."""
-    music, beat = read_music()["canon"], 1.15
-    out = np.zeros(int(16 * RATE))
-    for part, level in zip(PARTS, (0.8, 0.8, 0.9, 1.0)):
-        singers = crowd(part)
-        last = None
-        for b, long, midi in [n for n in music[part] if n[0] >= 24]:
-            seconds = long * beat + (0.12 if b < 31 else 1.6)
-            x = everyone(singers, last, (midi, "nasal", ""), seconds)
-            fade = int(0.12 * RATE)
-            x[:fade] *= np.sin(np.linspace(0, np.pi / 2, fade))
-            tail = fade if b < 31 else int(1.5 * RATE)
-            x[-tail:] *= np.cos(np.linspace(0, np.pi / 2, tail))
-            i = int((b - 24) * beat * RATE) + 2000
-            out[i:i + len(x)] += x * level
-            last = (midi, "nasal")
-    out = out * 0.6 + building(out, 4.5) * 0.7
-    out[-RATE:] *= np.linspace(1, 0, RATE)
-    save("cathedral_choir_hum", out / np.abs(out).max() * 0.5)
+    file.write_text('{\n  "note": %s, "hold_at": %s, "fade": %s, "pieces": {\n%s\n  }\n}\n' % (NOTE, HOLD_AT, FADE, rows))
 
 
 # The furniture
@@ -365,12 +350,12 @@ def things():
     keep("cathedral_choir_chain", mix(2.6, *[(i * 0.105 + 0.015 * np.sin(i * 2.1), ring(1500 + 260 * np.sin(i * 1.3), METAL, 0.12), 0.5 + 0.2 * np.sin(i)) for i in range(23)], *[(i * 0.21, ring(130, WOOD, 0.12), 0.35) for i in range(12)]), 0.4)
     keep("cathedral_choir_tin", room(mix(0.5, (0, ring(2100, METAL, 0.25), 0.7), (0.03, decay(band(noise(0.06), 2000, 9000), 0.03), 0.5), (0.2, ring(3300, WOOD, 0.1), 0.5), (0.27, ring(3700, WOOD, 0.1), 0.4)), 0.3, 0.1), 0.4)
     keep("cathedral_choir_water", mix(1.8, (0, shape(band(noise(1.6), 500, 5000) * (0.6 + 0.4 * band(noise(1.6), None, 9) * 8), 0.15, 0.5), 0.3), *[(0.1 + i * 0.09, decay(sine(slide(500 + 90 * (i % 5), 900 + 130 * (i % 4), 0.06), 0.06), 0.05), 0.4) for i in range(15)]), 0.4)
-    keep("cathedral_choir_chime", room(mix(3.0, (0, ring(1568, [(1, 1, 2.4), (2.76, 0.35, 1.0), (5.4, 0.12, 0.4)], 3.0), 1.0)), 1.5, 0.3), 0.35)
 
 
 if __name__ == "__main__":
     chosen = sys.argv[1:] or ["music", "things"]
-    if "music" in chosen:
-        sing_all()
+    sung = list(PIECES) if "music" in chosen else [q for q in chosen if q in PIECES]
+    if sung:
+        sing(sung)
     if "things" in chosen:
         things()

@@ -42,13 +42,9 @@ def hassock():
     return mix(0.7, (0.0, decay(band(noise(0.1), 1500, 6000), 0.04), 0.2), (0.28, thud(85, 0.3), 1.0), (0.28, decay(band(noise(0.35), 100, 900), 0.18, 0.01), 0.7))
 
 
-def middle(): # A low bell-like note with the fifth above, slow to come and slow to go
-    out = silence(8.0)
-    for pitch, loud, late in ((98, 1.0, 0), (147, 0.6, 0.5), (196, 0.45, 0.9), (294, 0.25, 1.4), (392, 0.12, 1.9)):
-        t = times(8.0 - late)
-        tone = (np.sin(2 * np.pi * pitch * t) + 0.5 * np.sin(2 * np.pi * pitch * 1.0035 * t + 1)) * (1 - np.exp(-t / 0.5)) * np.exp(-t / 2.4)
-        out[int(late * RATE):][: len(t)] += tone * loud
-    return shape(out + mix(8.0, (0.0, ring(196, BELL, 4.0), 0.25)), 0.02, 1.0)
+def middle(): # One stroke of a church bell, high up in its tower
+    strike = mix(6.0, (0.0, ring(220, BELL, 4.5), 1.0), (0.0, decay(band(noise(0.06), 900, 5000), 0.02), 0.25))
+    return shape(church(strike, 2.6, 0.45), 0.002, 1.5)
 
 
 def taper():
@@ -102,12 +98,8 @@ def drop():
     return church(mix(1.2, (0.0, decay(band(noise(0.12), 900, 6000), 0.05), 0.25), (0.02, plip(620), 0.8), (0.21, plip(880), 0.4), (0.45, plip(760), 0.22), (0.83, plip(990), 0.1)), 1.6, 0.3)
 
 
-def letter(): # A dry tick of a nail on parchment
-    return mix(0.14, (0.0, decay(band(noise(0.05), 1500, 7000), 0.015), 0.8), (0.0, ring(480, WOOD, 0.08), 0.5))
-
-
-def ink(): # A name settling: a breath of paper and one clear small tone
-    return mix(1.6, (0.0, shape(band(noise(0.4), 1200, 5000), 0.1, 0.25), 0.18), (0.08, ring(784, [(1, 1, 1.2), (2.01, 0.3, 0.6), (3.0, 0.1, 0.3)], 1.4), 0.7))
+def card(): # A stiff card picked up from paper, or laid on it
+    return mix(0.3, (0.0, shape(band(noise(0.12), 1500, 7000), 0.03, 0.07), 0.35), (0.11, decay(band(noise(0.06), 700, 4500), 0.018), 0.9), (0.11, ring(310, WOOD, 0.08), 0.35))
 
 
 def tile():
@@ -134,10 +126,6 @@ def wicket():
     return mix(1.6, (0.0, latch(), 0.6), (0.18, creak(1.05, 260, 820, 44), 0.55), (1.2, thud(110, 0.25), 0.4))
 
 
-def brick():
-    return shape(band(noise(0.55), 250, 2400), 0.05, 0.12) * (0.5 + 0.5 * band(noise(0.55), None, 30) / 0.05).clip(0.2, 1.4) + mix(0.55, (0.42, thud(170, 0.12), 0.7))
-
-
 def loop_wind(): # Six seconds at a gap 76 floors up
     n = int(6 * RATE)
     t = np.arange(n) / RATE
@@ -161,7 +149,7 @@ def staff():
     return church(mix(0.5, (0.0, thud(105, 0.25), 1.0), (0.0, ring(610, WOOD, 0.2), 0.9), (0.0, ring(1900, IRON, 0.2), 0.08)), 2.6, 0.5)
 
 
-ALL = [book, hassock, middle, taper, wick, snuff, loop_winch, latch, chain, cover, drop, letter, ink, tile, coin, bar, wicket, brick, loop_wind, echo, staff]
+ALL = [book, hassock, middle, taper, wick, snuff, loop_winch, latch, chain, cover, drop, card, tile, coin, bar, wicket, loop_wind, echo, staff]
 
 if __name__ == "__main__":
     for make in ALL:

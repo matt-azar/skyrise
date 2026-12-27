@@ -1,6 +1,6 @@
 extends Prop
 ## Dr. Hale's desk: a tin of peppermints, a tuning fork, a metronome, and a drawer
-## of things taken from choristers.
+## of toys taken from choristers during practice.
 
 const TOP := 0.796
 const TEMPOS: Array[int] = [0, 60, 84, 112]
@@ -71,8 +71,7 @@ func _ready() -> void:
 	part(Ironwork.join([[Blocks.box_mesh(Vector3(0.54, 0.075, 0.016), "#4a3322 r0.6"), Vector3(0, 0, -0.312)], [Blocks.box_mesh(Vector3(0.5, 0.008, 0.36), "#7a5a3a r0.8"), Vector3(0, -0.03, -0.13)], [Shapes.sphere(Vector3.ONE * 0.026, Blocks.material("#a8843f r0.32 m0.9"), 8), Vector3(0, 0, -0.33)],
 		[Shapes.sphere(Vector3(0.04, 0.034, 0.055), Blocks.material("#4d7a3d r0.6"), 10), Vector3(-0.17, -0.01, -0.2)], [Shapes.sphere(Vector3(0.03, 0.03, 0.03), Blocks.material("#b03a2a r0.3"), 10), Vector3(-0.09, -0.012, -0.23)], [Shapes.sphere(Vector3(0.024, 0.024, 0.024), Blocks.material("#2f6fb0 r0.15"), 10), Vector3(-0.05, -0.014, -0.17)],
 		[Shapes.lathe(PackedVector2Array([Vector2(0.002, 0), Vector2(0.02, 0.022), Vector2(0.022, 0.03), Vector2(0.004, 0.04), Vector2(0.004, 0.05), Vector2(0, 0.052)]), Blocks.material("#c79a45 r0.4"), 12), Transform3D(Basis(Vector3.BACK, 1.3), Vector3(0.03, -0.004, -0.2))]]), Vector3.ZERO, _drawer)
-	for i: int in 3:
-		part(CathedralSchoolDart.shape(), Vector3(0.15, 0.012 + i * 0.012, -0.17 - i * 0.02), _drawer).rotation.y = 0.5 + i * 0.4
+	part(CathedralSchoolDart.shape(), Vector3(0.15, 0.012, -0.17), _drawer).rotation.y = 0.6
 	_pull = handle("Open the drawer", Vector3(0.54, 0.09, 0.06), Vector3(0, 0, -0.32), func(_player: Player) -> void: _open(not is_open), _drawer)
 	var dart := handle("Take a paper dart", Vector3(0.2, 0.08, 0.2), Vector3(0.15, 0.03, -0.18), func(player: Player) -> void:
 		Hands.of(player).take(CathedralSchoolDart.make()), _drawer)

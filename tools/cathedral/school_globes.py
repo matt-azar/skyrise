@@ -3,9 +3,9 @@
 
   tools/cathedral/school_globes.py
 
-earth.jpg is the penthouse's globe (Natural Earth, public domain) with the island of Sund on it, and the way
-the cathedral's crates came. sky.png has the bright stars of the Yale catalogue (public domain), as seen from
-outside, and one constellation that no other globe has: the Twelve Boats.
+earth.jpg is the penthouse's globe (Natural Earth, public domain) with Jerusalem and Rome on it, and Saint Paul's
+voyage between them from Acts 27 and 28. sky.png has the bright stars of the Yale catalogue (public domain), as
+seen from outside.
 """
 import json
 import math
@@ -27,19 +27,19 @@ def earth():
     im = Image.fromarray(np.clip(a, 0, 255).astype("uint8"))
     d = ImageDraw.Draw(im)
     spot = lambda lon, lat: ((lon + 180) / 360 * 2048, (90 - lat) / 180 * 1024)
-    x, y = spot(-2.5, 65.6)
-    d.polygon([(x - 14, y + 2), (x - 6, y - 8), (x + 6, y - 6), (x + 13, y + 1), (x + 5, y + 9), (x - 5, y + 7)], fill="#d8b877", outline="#7a5426")
-    d.ellipse((x - 2, y - 3, x + 3, y + 2), fill="#a92f24")
-    d.text((x + 18, y - 20), "SUND", font=face("serif_bold", 24), fill="#f0e3c2")
-    nx, ny = spot(-74, 40.7)
-    last = None
-    for i in range(41): # The way the crates came
-        t = i / 40
-        p = (x + (nx - x) * t, y + (ny - y) * t + math.sin(t * math.pi) * 34)
-        if last and i % 2:
-            d.line([last, p], fill="#e9d9ae", width=3)
-        last = p
-    d.text((x - 175, y + 120), "11,214 crates", font=face("serif_italic", 20), fill="#e9d9ae")
+    way = [(34.9, 32.5), (35.2, 33.6), (34.2, 35.9), (30.0, 36.1), (27.4, 36.5), (26.4, 35.0), (24.8, 34.7), (20.0, 35.4), (14.5, 35.8), (15.4, 37.0), (15.5, 38.2), (14.0, 40.7), (12.5, 41.9)]
+    last, inked = spot(35.2, 31.8), True
+    for a, c in zip([(35.2, 31.8)] + way, way): # Dashes
+        n = max(2, round(math.dist(spot(*a), spot(*c)) / 5))
+        for i in range(1, n + 1):
+            p = spot(a[0] + (c[0] - a[0]) * i / n, a[1] + (c[1] - a[1]) * i / n)
+            if inked:
+                d.line([last, p], fill="#f4e6bf", width=3)
+            last, inked = p, not inked
+    for lon, lat, name, dx, dy, anchor in ((35.2, 31.8, "JERUSALEM", 12, 4, "lm"), (12.5, 41.9, "ROME", -12, -4, "rm")):
+        x, y = spot(lon, lat)
+        d.ellipse((x - 6, y - 6, x + 6, y + 6), fill="#a92f24", outline="#f4e6bf", width=2)
+        d.text((x + dx, y + dy), name, font=face("serif_bold", 24), fill="#fff3d2", stroke_width=2, stroke_fill="#2a2018", anchor=anchor)
     im.save(OUT / "earth.jpg", quality=90)
 
 
@@ -74,16 +74,6 @@ def sky():
                 d.polygon(pts, fill=gold)
             else:
                 d.ellipse((x - r * k, y - r, x + r * k, y + r), fill=pale)
-    # The Twelve Boats, in the south, where the catalogue has nothing. The last has no star in it.
-    for i in range(12):
-        x, y = at(196 + i * 8, -63 + 3.5 * math.sin(i * .8) - i * .3)
-        d.polygon([(x - 13, y), (x + 13, y), (x + 8, y + 7), (x - 8, y + 7)], outline=gold, width=2)
-        d.line([(x, y), (x, y - 17)], fill=gold, width=2)
-        d.polygon([(x, y - 17), (x + 9, y - 3), (x, y - 3)], outline=gold, width=2)
-        if i < 11:
-            d.ellipse((x - 3, y - 22, x + 3, y - 16), fill="#fff3cf")
-    x, y = at(240, -76)
-    d.text((x, y), "DVODECIM  NAVES", font=face("serif_bold", 24), fill=gold, anchor="mm")
     im.save(OUT / "sky.png")
 
 

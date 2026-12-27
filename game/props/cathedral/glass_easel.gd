@@ -1,6 +1,6 @@
 class_name CathedralGlassEasel
 extends Prop
-## Ines's own window, waxed piece by piece on plate glass so she can judge the colors
+## The glazier's next window, waxed piece by piece on plate glass so she can judge the colors
 ## against the sky. The last pieces are in the tray, for whoever comes by.
 
 const PIECES := 8

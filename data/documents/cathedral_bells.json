@@ -40,7 +40,7 @@
   ]
  },
  "methods": {
-  "name": "Hester's method sheet",
+  "name": "Method sheet",
   "style": "letter",
   "size": [
    0.21,
@@ -75,115 +75,57 @@
      "center": true
     },
     {
-     "text": "Seven bells hunt and the tenor rings last every time. When the treble leads, the others dodge. When the conductor calls \"Bob!\", the bells in second, third and fourth place change course.",
+     "text": "Seven bells hunt and the tenor rings last every time. When the treble leads, second place is made and the others dodge. When the conductor calls \"Bob!\", fourth place is made instead, and three bells change course.",
      "points": 29
     },
     {
      "gap": 8
     },
     {
-     "text": "Seven bells can be rung in 5,040 different orders. A peal rings each of them once and ends in rounds. It takes about three hours.",
+     "text": "A plain course is 84 changes and takes about five minutes. The touch with a bob at each of four leads is 56.",
      "points": 29
     },
     {
      "gap": 8
     },
     {
-     "hand": "The peal on December 21 stopped at 5,039. The last change is still to be rung.",
+     "text": "Seven bells can be rung in 5,040 different orders. A peal rings each of them once and takes about three hours.",
+     "points": 29
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "The round book needs one touch a day. Any method or call changes will do.  H. Vane",
      "points": 44
     }
    ]
   ]
  },
- "striking": {
-  "name": "Hester's striking notes",
+ "rules": {
+  "name": "Ringers' rules of 1694",
   "style": "letter",
   "size": [
-   0.18,
-   0.24
+   0.54,
+   0.74
   ],
+  "paper": "e3d6b4",
   "pages": [
    [
     {
-     "title": "Striking, Tuesday practice",
-     "points": 42,
+     "title": "Ringers' Rules",
+     "points": 56,
      "center": true
     },
     {
      "line": 1
     },
     {
-     "text": "2, Ines. Good. Late when she looks down.",
-     "points": 31
+     "text": "If that to Ring you doe come here\nYou must ring well with hand and eare.\nKeep stroak of time and goe not out;\nOr else you forfeit out of doubt.\nOur law is so concluded here\nFor every fault a jugg of beer.\nIf that you Ring with Spurr or Hat\nA jugg of beer must pay for that.\nIf that you take a Rope in hand,\nThese forfeits you must understand.\nOr if that you a Bell ou'r-throw\nIt must cost Sixpence e're you goe.\nIf in this place you sweare or curse,\nSixpence to pay, pull out your purse:\nCome pay the Clerk, it is his fee;\nFor one that Swears shall not goe free.\nThese laws are Old, and are not new;\nTherefore the Clerk must have his due.",
+     "points": 36
     },
     {
-     "text": "3, Br. Anselm. Early at handstroke.",
-     "points": 31
-    },
-    {
-     "text": "4, Dr. Hale. Good. No conducting, please.",
-     "points": 31
-    },
-    {
-     "text": "5, Ambrose. No faults.",
-     "points": 31
-    },
-    {
-     "text": "6, Tolliver. No faults.",
-     "points": 31
-    },
-    {
-     "text": "7, Hester. Late at backstroke.",
-     "points": 31
-    },
-    {
-     "text": "8, Osric. Even. A little slow.",
-     "points": 31
-    }
-   ]
-  ]
- },
- "rules": {
-  "name": "The rules of the ringing room",
-  "style": "plaque",
-  "size": [
-   0.42,
-   0.56
-  ],
-  "pages": [
-   [
-    {
-     "title": "Ringing Room Rules",
-     "points": 70,
-     "center": true
-    },
-    {
-     "line": 1
-    },
-    {
-     "gap": 6
-    },
-    {
-     "text": "Take off your hat and keep your voice low.",
-     "points": 38
-    },
-    {
-     "text": "Never touch another ringer's rope when the bells are up.",
-     "points": 38
-    },
-    {
-     "text": "If your feet leave the floor, let go.",
-     "points": 38
-    },
-    {
-     "text": "The last person out hangs up the ropes and puts out the lamp.",
-     "points": 38
-    },
-    {
-     "gap": 6
-    },
-    {
-     "small": "The Ringers of Saint Maren"
+     "small": "Copied from the board in the tower at Tong, Shropshire. Geo. Harrison, 1694."
     }
    ]
   ]
@@ -276,6 +218,67 @@
     {
      "hand": "H.V.",
      "points": 46
+    }
+   ]
+  ]
+ },
+ "service": {
+  "name": "Ringing at Christmas",
+  "style": "letter",
+  "size": [
+   0.36,
+   0.36
+  ],
+  "pages": [
+   [
+    {
+     "title": "Ringing at Christmas",
+     "points": 50,
+     "center": true
+    },
+    {
+     "line": 1
+    },
+    {
+     "columns": [
+      [
+       "December 24",
+       "11:00 p.m.",
+       "Before the midnight service"
+      ],
+      [
+       "December 25",
+       "9:30 a.m.",
+       "Before the morning service"
+      ],
+      [
+       "December 26",
+       "10:00 a.m.",
+       "Saint Stephen"
+      ],
+      [
+       "December 27",
+       "10:00 a.m.",
+       "Saint John"
+      ],
+      [
+       "December 31",
+       "11:45 p.m.",
+       "The new year"
+      ]
+     ],
+     "points": 25
+    },
+    {
+     "gap": 8
+    },
+    {
+     "text": "Please be here fifteen minutes early. Leave the sallies tied up when you go, and put out the stove.",
+     "points": 25
+    },
+    {
+     "hand": "H. Vane, captain",
+     "points": 48
     }
    ]
   ]

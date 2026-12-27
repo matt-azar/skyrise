@@ -1,0 +1,22 @@
+[gd_scene format=3]
+; built from c8974e1a507beae30bfbec5a189f7910 as 24027b07ae8d070aa24d55421f648f35
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/roof_cross.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.44, 0.5, 1.44)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.4, 2.4, 0.4)
+
+[node name="CathedralRoofCross" type="StaticBody3D" unique_id=2069676028]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+shape = SubResource("box_2")
+
+[node name="RoofCross2" parent="." unique_id=781267764 instance=ExtResource("ext_1")]

@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from a31a73febef7eec9789f17f3b519cfb4 as d20a1b9e7f46be907dcc00d782e6003d
+; built from 0b874b5200ae3805f3059105bd0f0874 as d20a1b9e7f46be907dcc00d782e6003d
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral/cloister_names.glb" id="ext_1"]
 

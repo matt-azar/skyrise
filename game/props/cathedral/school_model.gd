@@ -36,7 +36,7 @@ func _ready() -> void:
 			var at := Vector3(flame[0], height(i) + float(flame[1]), flame[2])
 			pieces.append([Shapes.sphere(Vector3(0.006, 0.013, 0.006), Blocks.material("#ffd48a g4"), 6), at])
 		# Light on the wall behind, as candles would throw it
-		pieces.append([Blocks.box_mesh(Vector3(1.95, (4.3 if i != 1 else 4.6) * SMALL_BY, 0.001), "#c98d4e r1 g0.55"), Vector3(0, height(i) + 2.3 * SMALL_BY, 0.1105)])
+		pieces.append([Blocks.box_mesh(Vector3(1.95, (4.3 if i != 1 else 4.6) * SMALL_BY, 0.001), "#c98d4e r1 g0.55"), Vector3(0, height(i) + 2.3 * SMALL_BY, 0.109)])
 		var lights := part(Ironwork.join(pieces), Vector3.ZERO)
 		_lit.append(lights)
 	_pointer = pivot(Vector3(1.055, height(storey), 0.47))

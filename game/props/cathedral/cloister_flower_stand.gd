@@ -1,7 +1,7 @@
 extends Prop
-## A stone stand beside the pillar for a vase of flowers from the sacristy.
+## An oak stand beside the Dean's chair for a vase of flowers from the sacristy.
 
-var stems: Array = []
+var stems: Array = ["lily", "rose", "fern", "lily", "rose", "rose", "fern"]
 
 var _top: Node3D
 var _touch: Interactable
@@ -11,7 +11,7 @@ func _ready() -> void:
 	remember()
 	_top = pivot(Vector3(0, 0.93, 0))
 	_touch = handle("", Vector3(0.38, 0.75, 0.38), Vector3(0, 0.95, 0), _used)
-	_ask()
+	_show()
 
 
 func _process(_delta: float) -> void:

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from f4d886b7b25eb605fdec93f32801b379 as 70f210bad702b9d07727887ef69516e1
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral_treasury_icon_nativity/cathedral_treasury_icon_nativity.gltf" id="ext_1"]
+
+[node name="CathedralTreasuryIconNativity" type="StaticBody3D" unique_id=1136492636]
+
+[node name="CathedralTreasuryIconNativity0" parent="." unique_id=442565402 instance=ExtResource("ext_1")]

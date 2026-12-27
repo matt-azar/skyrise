@@ -27,7 +27,7 @@ func _ready() -> void:
 	_coals = box(Vector3(0.5, 0.02, 0.3), Vector3(0, 0.815, 0.2), "#ff7a2a g1.6")
 	_tray = pivot(Vector3(0, 0.88, 0.2))
 	box(Vector3(0.44, 0.02, 0.3), Vector3.ZERO, "#3a3532 r0.8 m0.4", _tray)
-	_paint = CathedralGlassThings.shining(CathedralGlassThings.SHOP + "roundel.jpg", DULL)
+	_paint = CathedralGlassThings.shining(CathedralGlassThings.SHOP + "lamb.jpg", DULL)
 	_piece = part(CathedralGlassThings.quad(Vector2(0.26, 0.26), _paint), Vector3(0, 0.014, 0), _tray)
 	_piece.rotation.x = -PI / 2.0
 	_door = pivot(Vector3(-0.29, 0.98, 0.42))
@@ -88,7 +88,7 @@ func _fire() -> void:
 func _fired() -> Held:
 	var made := Held.new(&"glass_roundel", "Painted roundel", Vector3(0.26, 0.26, 0.02))
 	var pane := MeshInstance3D.new()
-	pane.mesh = CathedralGlassThings.quad(Vector2(0.24, 0.24), CathedralGlassThings.shining(CathedralGlassThings.SHOP + "roundel.jpg", 1.05))
+	pane.mesh = CathedralGlassThings.quad(Vector2(0.24, 0.24), CathedralGlassThings.shining(CathedralGlassThings.SHOP + "lamb.jpg", 1.05))
 	pane.position.y = 0.12
 	made.add_child(pane)
 	made.verb = "Hold it up"

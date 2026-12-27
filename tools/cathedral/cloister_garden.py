@@ -71,42 +71,76 @@ def lavender(made, foot, tall):
             whorl(made, tip + [0, k * 0.014 - 0.03, 0], 4, 0.013, 0.010, np.array([0.45, 0.36, 0.70]) * (0.85 + 0.1 * k), 0.8, 0.8, k)
 
 
-def sage(made, foot, tall):
+def lily(made, foot, tall):
+    """A Madonna lily: one straight stem clothed in narrow leaves, with white trumpets at the top."""
     dice = made.dice
-    for _ in range(6):
-        a, lean = dice.uniform(0, math.tau), dice.uniform(0.1, 0.6)
+    tip = foot + np.array([dice.normal(0, 0.03), tall, dice.normal(0, 0.03)])
+    stem(made, foot, tip, (0.33, 0.47, 0.22), 0.0042, 0.008)
+    whorl(made, foot, 9, 0.17, 0.030, (0.27, 0.42, 0.20), 0.7, 0.2, dice.uniform(0, 6), 0.7)
+    for t in np.linspace(0.12, 0.8, 11):
+        whorl(made, foot + (tip - foot) * t, 5, 0.085 - 0.045 * t, 0.013, np.array([0.29, 0.45, 0.21]) * dice.uniform(0.85, 1.12), 0.55, 0.3 + 0.4 * t, t * 40, 0.35)
+    count = int(dice.integers(4, 6))
+    for k in range(count):
+        a = k * 2.4 + dice.uniform(-0.3, 0.3)
+        out = np.array([math.cos(a), 0.12 + 0.12 * k, math.sin(a)])
+        out /= np.linalg.norm(out)
+        neck = tip + [0, 0.018 * k - 0.05, 0]
+        throat = neck + out * 0.045
+        made.tube([neck, throat], [0.0016, 0.004], [(0.55, 0.68, 0.40)] * 2, 4, [0.7, 0.8])
+        across = np.cross(out, UP); across /= np.linalg.norm(across)
+        other = np.cross(out, across)
+        b = np.arange(6) / 6 * math.tau + k
+        way = np.cos(b)[:, None] * across + np.sin(b)[:, None] * other + out * 1.15
+        made.leaves(np.tile(throat - out * 0.012, (6, 1)), way, np.tile(-out, (6, 1)) + way * 0.1, np.full(6, 0.082), np.where(np.arange(6) % 2, 0.046, 0.034), np.tile([0.95, 0.95, 0.90], (6, 1)), np.full(6, 0.8), -0.5, 0.2)
+        for q in range(3):
+            c = q * 2.1
+            end = throat + out * 0.048 + (across * math.cos(c) + other * math.sin(c)) * 0.013
+            made.tube([throat, end], [0.0009, 0.0009], [(0.80, 0.84, 0.55)] * 2, 3, [0.8, 0.8])
+            made.ball(end, np.array([0.0026, 0.004, 0.0026]), (0.84, 0.58, 0.12), 3, 5, 0, 0.8)
+    for k in range(2): # Buds that have not opened
+        a = dice.uniform(0, 6)
+        made.tube([tip, tip + [math.cos(a) * 0.022, 0.03, math.sin(a) * 0.022], tip + [math.cos(a) * 0.036, 0.075, math.sin(a) * 0.036]], [0.002, 0.008, 0.001], [(0.5, 0.63, 0.36), (0.75, 0.83, 0.62), (0.80, 0.86, 0.68)], 5, [0.8, 0.8, 0.8])
+
+
+def bedstraw(made, foot, tall):
+    """Our Lady's bedstraw: thin lax stems with needle leaves in rings, and a froth of small yellow flowers."""
+    dice = made.dice
+    for _ in range(7):
+        a, lean = dice.uniform(0, math.tau), dice.uniform(0.2, 0.75)
         tip = foot + np.array([math.cos(a) * lean * tall, tall * dice.uniform(0.6, 1), math.sin(a) * lean * tall])
-        middle = stem(made, foot, tip, (0.40, 0.42, 0.32), 0.0035)
-        for k, at in enumerate((middle, (middle + tip) / 2, tip)):
-            whorl(made, at, 4, 0.075 - k * 0.012, 0.030 - k * 0.004, np.array([0.47, 0.54, 0.43]) * dice.uniform(0.85, 1.12), 0.35, 0.4, dice.uniform(0, 6), 0.4, 0.2)
+        middle = stem(made, foot, tip, (0.36, 0.44, 0.22), 0.0016)
+        for t in np.linspace(0.15, 0.62, 3):
+            at = foot + (middle - foot) * t * 2 if t < 0.5 else middle + (tip - middle) * (t * 2 - 1)
+            whorl(made, at, 7, 0.026, 0.0035, (0.27, 0.40, 0.18), 0.1, 0.4, t * 30, 0.3)
+        n = 24
+        t = dice.uniform(0.62, 1.06, n)[:, None]
+        spread = (1.12 - t) * 0.11 * tall / 0.34
+        at = middle + (tip - middle) * (t * 2 - 1) + dice.normal(0, 1, (n, 3)) * spread * [1, 0.45, 1]
+        made.leaves(at, dice.normal(0, 1, (n, 3)) + [0, 0.7, 0], np.tile(UP, (n, 1)), dice.uniform(0.013, 0.020, n), dice.uniform(0.012, 0.017, n), np.array([0.92, 0.80, 0.16]) * dice.uniform(0.82, 1.06, (n, 1)), np.full(n, 0.8), 0.1, 0.2)
 
 
-def chamomile(made, foot, tall):
+def mantle(made, foot, tall):
+    """Our Lady's mantle: round pleated leaves like a spread cloak, under sprays of green-gold flowers."""
     dice = made.dice
-    whorl(made, foot, 10, 0.12, 0.008, (0.35, 0.46, 0.20), 1.0, 0.3)
-    for _ in range(6):
-        a, lean = dice.uniform(0, math.tau), dice.uniform(0.05, 0.5)
-        tip = foot + np.array([math.cos(a) * lean * tall, tall * dice.uniform(0.6, 1), math.sin(a) * lean * tall])
-        middle = stem(made, foot, tip, (0.36, 0.46, 0.22), 0.0016)
-        whorl(made, middle, 5, 0.04, 0.005, (0.35, 0.47, 0.21), 0.6, 0.4)
-        whorl(made, tip, 9, 0.017, 0.007, (0.93, 0.93, 0.88), -0.1, 0.8, 0, 0.3)
-        made.ball(tip + [0, 0.003, 0], np.array([0.006, 0.006, 0.006]), (0.87, 0.68, 0.16), 3, 6, 0, 0.8)
-
-
-def fennel(made, foot, tall):
-    dice = made.dice
-    for _ in range(3):
-        a, lean = dice.uniform(0, math.tau), dice.uniform(0.02, 0.22)
-        tip = foot + np.array([math.cos(a) * lean * tall, tall * dice.uniform(0.75, 1), math.sin(a) * lean * tall])
-        middle = stem(made, foot, tip, (0.38, 0.48, 0.24), 0.0045)
-        for at in (foot * 0.6 + middle * 0.4, middle, (middle + tip) / 2):
-            n = 13
-            made.leaves(np.tile(at, (n, 1)), dice.normal(0, 1, (n, 3)) + [0, 0.7, 0], np.tile(UP, (n, 1)), dice.uniform(0.09, 0.18, n), np.full(n, 0.004), np.array([0.40, 0.54, 0.26]) * dice.uniform(0.85, 1.15, (n, 1)), np.full(n, 0.9), 0.5, 0.05)
-        for k in range(9):
-            b = k * 2.4
-            head = tip + np.array([math.cos(b), 0.35, math.sin(b)]) * 0.055 * (0.4 + 0.6 * (k / 9) ** 0.5)
-            made.tube([tip - [0, 0.02, 0], head], [0.001, 0.0008], [(0.45, 0.52, 0.2)] * 2, 3, [0.8, 1])
-            whorl(made, head, 4, 0.013, 0.010, (0.80, 0.74, 0.22), 0.3, 1)
+    for k in range(11):
+        a, reach = k * 2.4 + dice.uniform(-0.2, 0.2), 0.03 + 0.012 * k
+        high = tall * (0.75 - 0.035 * k) * dice.uniform(0.85, 1.1)
+        at = foot + np.array([math.cos(a) * reach, high, math.sin(a) * reach])
+        made.tube([foot, at], [0.0016, 0.0013], [(0.42, 0.52, 0.28)] * 2, 3, [0, 0.4])
+        out = np.array([math.cos(a) * 0.45, 1.0, math.sin(a) * 0.45]); out /= np.linalg.norm(out)
+        across = np.cross(out, [math.sin(a), 0, -math.cos(a)]); across /= np.linalg.norm(across)
+        other = np.cross(out, across)
+        size, n = dice.uniform(0.045, 0.062), 9
+        b = np.linspace(0.35, math.tau - 0.35, n) + (0 if across[0] * math.cos(a) + across[2] * math.sin(a) < 0 else math.pi) # The notch is at the stalk
+        way = np.cos(b)[:, None] * across + np.sin(b)[:, None] * other + out * 0.22
+        made.leaves(np.tile(at, (n, 1)), way, np.tile(out, (n, 1)), np.full(n, size), np.full(n, size * 0.80), np.array([0.36, 0.50, 0.27]) * dice.uniform(0.85, 1.12) * (1 + 0.07 * (np.arange(n) % 2))[:, None], np.full(n, 0.35), 0.05, 0.16)
+    for _ in range(4):
+        a, lean = dice.uniform(0, math.tau), dice.uniform(0.1, 0.5)
+        tip = foot + np.array([math.cos(a) * lean * tall, tall * dice.uniform(0.95, 1.25), math.sin(a) * lean * tall])
+        stem(made, foot, tip, (0.44, 0.53, 0.26), 0.0014)
+        n = 26
+        at = tip + dice.normal(0, 1, (n, 3)) * [0.026, 0.018, 0.026]
+        made.leaves(at, dice.normal(0, 1, (n, 3)) + [0, 0.8, 0], np.tile(UP, (n, 1)), np.full(n, 0.010), np.full(n, 0.009), np.array([0.74, 0.78, 0.26]) * dice.uniform(0.85, 1.1, (n, 1)), np.full(n, 0.7), 0.1, 0.2)
 
 
 def marigold(made, foot, tall):
@@ -234,7 +268,7 @@ def lily_head(made, tip, way):
     for ring, n in ((0, 3), (1, 3)):
         a = ring * math.pi / 3 + np.arange(3) / 3 * math.tau
         out = np.cos(a)[:, None] * across + np.sin(a)[:, None] * other + way * 0.9
-        made.leaves(np.tile(tip, (3, 1)), out, np.tile(way, (3, 1)), np.full(3, 0.105), np.full(3, 0.040), np.tile([0.95, 0.94, 0.88], (3, 1)), np.full(3, 0.15), 0.7, 0.2)
+        made.leaves(np.tile(tip, (3, 1)), out, np.tile(way, (3, 1)), np.full(3, 0.1), np.full(3, 0.050), np.tile([0.95, 0.94, 0.88], (3, 1)), np.full(3, 0.15), 0.7, 0.2)
     for k in range(5):
         a = k * 1.257
         end = tip + way * 0.065 + (across * math.cos(a) + other * math.sin(a)) * 0.018
@@ -309,12 +343,13 @@ def moth():
 
 
 if __name__ == "__main__":
-    tufts("rosemary", 1, 9, 0.42, rosemary)
-    tufts("lavender", 2, 9, 0.44, lavender)
-    tufts("sage", 3, 9, 0.34, sage)
-    tufts("chamomile", 4, 9, 0.32, chamomile)
-    tufts("fennel", 5, 6, 0.85, fennel)
-    tufts("marigold", 6, 12, 0.36, marigold)
+    tufts("rosemary", 1, 12, 0.44, rosemary)
+    tufts("lavender", 2, 12, 0.46, lavender)
+    tufts("lily", 3, 9, 0.78, lily)
+    tufts("mantle", 4, 9, 0.24, mantle)
+    tufts("bedstraw", 5, 9, 0.34, bedstraw)
+    tufts("marigold", 6, 16, 0.36, marigold)
+    tufts("lilies", 21, 4, 0.82, lily, 0.17)
     hedge("hedge", 7)
     topiary("box_ball", 8, [(0.30, 0.27, 1.0)], 420)
     topiary("box_tiers", 9, [(0.24, 0.24, 0.9), (0.66, 0.19, 0.9), (1.0, 0.14, 0.95)], 620)

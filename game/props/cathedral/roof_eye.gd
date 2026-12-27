@@ -1,7 +1,7 @@
 class_name CathedralRoofEye
 extends Prop
 ## A hole through the vault's crown, under a lid. The view hangs just below the stone, 13 m over
-## the nave's floor, and blue petals can be let fall through it.
+## the nave's floor. At Pentecost red rose petals are let fall through it, and there are some left.
 
 const UNDER := Vector3(0.45, -1.35, 0)
 const DOWN := Vector3(0.02, -1.0, 0.0)
@@ -26,7 +26,7 @@ func _ready() -> void:
 	var petal := QuadMesh.new()
 	petal.size = Vector2(0.035, 0.05)
 	var look := StandardMaterial3D.new()
-	look.albedo_color = Color("5f78d8")
+	look.albedo_color = Color("b3202c")
 	look.cull_mode = BaseMaterial3D.CULL_DISABLED
 	petal.material = look
 	_petals.mesh = petal

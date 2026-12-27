@@ -43,7 +43,8 @@ func _ready() -> void:
 	_crank = handle("", Vector3(0.4, 0.75, 0.75), Vector3(0.88, BEAM - 0.15, 0), _wind)
 	_drink = handle("", Vector3(0.36, 0.5, 0.36), Vector3.ZERO, _use_bucket, _bucket)
 	_drink.position.y = 0.18
-	handle("Listen at the well", Vector3(1.15, 0.5, 1.15), Vector3(0, 0.55, 0), _listen)
+	handle("Read the words on the rim", Vector3(1.15, 0.5, 1.15), Vector3(0, 0.55, 0), func(_player: Player) -> void:
+		Captions.say(self, "“Whosoever drinketh of the water that I shall give him shall never thirst.” John 4:14.", 5.0))
 	_show()
 
 
@@ -103,11 +104,6 @@ func _use_bucket(player: Player) -> void:
 		Captions.say(self, "The water is very cold.")
 	_show()
 	_ask()
-
-
-func _listen(_player: Player) -> void:
-	sound("cathedral_cloister_drips", Vector3(0, 0.1, 0), -4.0, 0.7)
-	Captions.say(self, "Water is dripping a long way down.")
 
 
 func _show() -> void:

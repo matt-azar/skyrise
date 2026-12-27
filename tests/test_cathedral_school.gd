@@ -91,15 +91,15 @@ func test_cathedral_school_scribe_finishes_the_page() -> void:
 		desk.touch(next, false)
 		desk.touch(next + Vector2(6, 0), true)
 		steps += 1
-	check(page.is_inked, "the word should be written")
+	check(page.is_inked, "the words should be written")
 	check(not cathedral().has_kept("scribe"), "the gold is still missing")
 	var half := desk.capture()
 	check(not bool(half.done), "not finished yet")
-	for y: int in range(100, 380, 20):
-		desk.touch(Vector2(90, y), false)
-		desk.touch(Vector2(90, y), true)
-		desk.touch(Vector2(295, y), true)
-	check(page.is_gilded and page.signed, "the letter should be gold")
+	for y: int in range(100, 510, 20):
+		desk.touch(Vector2(70, y), false)
+		desk.touch(Vector2(70, y), true)
+		desk.touch(Vector2(395, y), true)
+	check(page.is_gilded and page.signed, "the letter's ground should be gold")
 	check(cathedral().has_kept("scribe"), "the duty should be ticked")
 	game.player.station.leave()
 	var kept: Dictionary = JSON.parse_string(JSON.stringify(desk.capture()))
@@ -108,7 +108,7 @@ func test_cathedral_school_scribe_finishes_the_page() -> void:
 
 
 func test_cathedral_school_books_open_and_turn() -> void:
-	for id: String in ["Chant", "Creatures", "Oldest", "Hours"]:
+	for id: String in ["Chant", "Bible", "Psalter", "Hours"]:
 		var book := await enter("SchoolBook" + id, 78) as CathedralSchoolBook
 		await stand(book, Vector3(0, -1.0, 0.75))
 		var station := prompted(book, "Open the book")
@@ -156,23 +156,22 @@ func test_cathedral_school_shells_carry_sound() -> void:
 	var east := west.other()
 	check(east != null and east.global_position.distance_to(west.global_position) > 20.0, "the shells should be far apart")
 	await stand(west, Vector3(0, 0, 0.9))
-	await use(prompted(west, "Tap"), "the shell")
-	await use(prompted(west, "Listen"), "the lower half of the shell")
+	await use(prompted(west, "Tap"), "the dish")
+	await use(prompted(west, "Listen"), "the dish below")
 	equal(west.heard, "the clock in the transept", "what the west shell carries")
 	cathedral().tell(&"organ_note", {"note": 60, "down": true})
 	east.listen()
 	equal(east.heard, "the organ", "what the east shell carries while the organ plays")
 
 
-func test_cathedral_school_birds_answer() -> void:
-	var first := await enter("SchoolBird1", 77) as CathedralSchoolBird
-	var heard: Array[bool] = [false]
-	first.answered.connect(func() -> void: heard[0] = true)
-	await stand(first, Vector3(0, -1.3, 1.0))
-	await use(prompted(first, "Blow in"), "the puffin")
-	for number: int in range(2, 9):
-		prompted(await enter("SchoolBird%d" % number, 77), "Blow in").use(game.player)
-	await wait_until(func() -> bool: return heard[0], 6.0, "the ninth bird")
+func test_cathedral_school_first_pipes_and_pictures() -> void:
+	var pipes := await enter("SchoolFirstPipes", 77) as CathedralPipesRack
+	await stand(pipes, Vector3(-0.3, 0, 1.0))
+	equal(pipes.find_children("*", "Interactable", true, false).size(), 8, "pipes to blow")
+	await use(prompted(pipes, "Blow"), "the first pipe")
+	for id: String in ["Cecilia", "Antwerp", "Vienna"]:
+		var picture := await enter("SchoolPicture" + id, 77) as CathedralSchoolPicture
+		check(prompted(picture, "Look at") != null, "a picture to look at")
 
 
 func test_cathedral_school_instruments_and_model() -> void:

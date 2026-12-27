@@ -36,7 +36,7 @@ func _paint(on: Control) -> void:
 	CathedralNaveLeaves.fill(on, Color("ddd2b4"), false)
 	var plan: Dictionary = _plans[storey]
 	var ink := Color("2a2f45")
-	CathedralNaveLeaves.write(on, "Saint Maren's", Vector2(56, 30), 640, "serif_bold", 50, Color("7a2a22"))
+	CathedralNaveLeaves.write(on, "Cathedral of Saint Peter", Vector2(56, 34), 660, "serif_bold", 44, Color("7a2a22"))
 	CathedralNaveLeaves.write(on, "Level %d.  %s" % [int(plan.level), plan.name], Vector2(60, 94), 640, "serif_italic", 36, ink)
 	var middle := Vector2(380, 178 + 15 * DOTS)
 	on.draw_rect(Rect2(middle - Vector2(20, 15) * DOTS, Vector2(40, 30) * DOTS), Color("cfc29f"))

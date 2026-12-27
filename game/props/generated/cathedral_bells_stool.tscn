@@ -1,7 +1,7 @@
 [gd_scene format=3]
-; built from badba08095d26a4a8fa1722e5cf05201 as cbea260fa0279da780e3d7787e0f3c5f
+; built from 2313fd0ae7324666513a193b66111ecf as 651e56d698de67f2564c6814ca08e3ce
 
-[ext_resource type="PackedScene" path="res://art/models/cathedral_things/stool_wine.glb" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/cathedral_things/stool_cobalt.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]
 
 [sub_resource type="BoxShape3D" id="box_1"]
@@ -13,7 +13,7 @@ size = Vector3(0.32, 0.45, 0.32)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
 shape = SubResource("box_1")
 
-[node name="StoolWine1" parent="." unique_id=193832695 instance=ExtResource("ext_1")]
+[node name="StoolCobalt1" parent="." unique_id=791357433 instance=ExtResource("ext_1")]
 
 [node name="Seat1" type="Area3D" parent="." unique_id=1282407808]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.505, 0)

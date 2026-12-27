@@ -1,6 +1,6 @@
 class_name CathedralGlassDaylight
 extends Prop
-## Two old lights in a cabinet, with a crank that turns the day behind them.
+## A copy of the Nativity window in a cabinet, with a crank that turns the day behind them.
 
 const TIMES: Array[Array] = [ # Name, color, brightness
 	["Noon", "fff6e4", 1.35],
@@ -18,7 +18,7 @@ var _crank: Node3D
 
 func _ready() -> void:
 	remember()
-	_paint = CathedralGlassThings.shining(CathedralGlass.FOLDER + "aisle_5.jpg", 1.0, Color.WHITE, Rect2(0.045, 0.27, 0.91, 0.71))
+	_paint = CathedralGlassThings.shining(CathedralGlass.FOLDER + "aisle_2.jpg", 1.0, Color.WHITE, Rect2(0.045, 0.27, 0.91, 0.71))
 	var pane := part(CathedralGlassThings.quad(Vector2(0.98, 1.16), _paint), Vector3(0, 1.52, 0.128))
 	pane.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	pane.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
