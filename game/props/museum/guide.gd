@@ -124,5 +124,6 @@ func _show() -> void:
 func _make_receiver(parent: Node3D) -> void:
 	rounded(Vector3(0.055, 0.24, 0.035), 0.012, Vector3(0, 0.12, 0), "#23201d r0.35", parent)
 	cylinder(0.03, 0.02, Vector3(0, 0.2, 0.02), "#15130f r0.5", parent).rotation.x = PI / 2.0
+	box(Vector3(0.04, 0.028, 0.004), Vector3(0, 0.152, 0.018), "#5f7a5a r0.15", parent)
 	for i: int in 12:
 		box(Vector3(0.009, 0.009, 0.006), Vector3((i % 3 - 1) * 0.014, 0.12 - floorf(i / 3.0) * 0.016, 0.019), "#d8c9a0", parent)
