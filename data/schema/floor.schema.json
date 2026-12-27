@@ -95,7 +95,8 @@
                 "width": { "type": "number", "minimum": 0.2 },
                 "height": { "type": "number", "minimum": 0.2 },
                 "sill": { "type": "number", "minimum": 0 },
-                "material": { "$ref": "#/$defs/material", "description": "What a door is made of. Wood unless given." }
+                "material": { "$ref": "#/$defs/material", "description": "What a door is made of. Wood unless given." },
+                "style": { "type": "string", "description": "A finished door with its frame instead of the plain one: the model art/models/door_<style>, such as moby_street. For walls 0.2 m thick." }
               }
             }
           }

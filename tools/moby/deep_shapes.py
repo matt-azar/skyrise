@@ -304,7 +304,8 @@ def save(path, shapes):
         color[:, :3] **= 0.5 # The shaders square it again, which keeps dark colors apart.
         color = (color * 255 + 0.5).astype("u1")
         big = k > 65535
-        meshes.append({"name": name, "primitives": [{"attributes": {
+        laid = {"TEXCOORD_0": put(s.uv.astype("<f4"), 34962, "VEC2", 5126, k)} if hasattr(s, "uv") else {}
+        meshes.append({"name": name, "primitives": [{"attributes": {**laid,
             "POSITION": put(p, 34962, "VEC3", 5126, k, min=p.min(0).tolist(), max=p.max(0).tolist()),
             "NORMAL": put(s.n.astype("<f4"), 34962, "VEC3", 5126, k),
             "COLOR_0": put(color, 34962, "VEC4", 5121, k, normalized=True)},

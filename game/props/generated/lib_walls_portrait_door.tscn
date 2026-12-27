@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from dbaec8e70474e8a78ee7307eacfab810 as 0797faabc3637685e1fe54947d6e2230
+; built from f0bdbb57e3075bb611fb6181d3130fa6 as 0797faabc3637685e1fe54947d6e2230
 
 [ext_resource type="Material" path="res://art/materials/lib_oak_dark.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/lib/walls_door_portrait.gd" id="ext_2"]

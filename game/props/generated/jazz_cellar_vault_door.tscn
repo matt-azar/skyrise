@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from b916cb6f45825c10d686e0863316eca6 as cb9b167a45a05759ada81958ba61ae38
+; built from 7835f644edfe85c43c2f552c4f57d3b0 as cb9b167a45a05759ada81958ba61ae38
 
 [ext_resource type="Script" path="res://game/props/jazz_club/cellar/vault_door.gd" id="ext_1"]
 

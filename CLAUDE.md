@@ -269,6 +269,8 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - Everything in the water on 53 uses `MobyDeep`'s materials, and `MobyDeepSea` hides the city down there. If a window is ever cut in 53, that has to change.
 - `MobyDeepSea.depth_at` says where the water is. It puts the diving dress on the player and sets `Player.diving`. A new dry room on 53 needs a `moby_deep_lock` in its doorway and its place in `DRY`, which keeps weeds and drifting specks out.
 - `tools/moby/book.py` prepares the novel. Then `godot --headless --path . --script res://tools/moby/pages.gd` counts its pages again.
+- Doors take a finished model by `style`, such as `moby_street`, made by `tools/assets/moby_doors.py`. Any floor can add its own as `art/models/door_<style>/`.
+- Level 54 has no white paint: see "Look" in the doc. `lining` in `moby_kit.py` boards over the inner side of a street wall.
 - If the mainmast moves, change `CLIMB`, `MAST` and `SHIP_HEAD` in `moby_masthead.py` and its scripts. If the windows change, run `tools/moby/masthead_spots.py`.
 - After `voices.py moby_chase`, run `tools/audio/moby_chase_whisper.py`.
 - `tools/assets/moby*.py` make the textures and models, and `tools/audio/moby_<area>.py` the sounds.

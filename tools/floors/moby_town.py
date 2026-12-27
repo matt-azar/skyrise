@@ -315,6 +315,12 @@ new("snuff_lamp", [lathe([[0, 0], [0.07, 0], [0.075, 0.012], [0.02, 0.03], [0.01
 LANE_W, LANE_E = 8.0, 12.0
 
 
+# Boards inside the chowder shop and the counting house, over the backs of the street's walls
+PROPS["moby_town_lining_chowder"] = lining(11.8, 3.88, [(3.0, 1.6, 0.9, 2.2), (-1.0, 0.95, 0, 2.1)])
+PROPS["moby_town_lining_office"] = lining(4.1, 3.88, [(-0.05, 0.95, 0, 2.1)])
+PROPS["moby_town_lining_counting"] = lining(7.8, 3.88, [(1.6, 1.3, 0.9, 2.2), (-1.6, 1.3, 0.9, 2.2)])
+
+
 def place():
     q = []
     def put(id, kind, x, z, yaw=0, y=None, **k): q.append(P(f"town_{id}", kind if kind == "document" else f"moby_town_{kind}", x, z, yaw, y, **k))
@@ -322,6 +328,7 @@ def place():
     def paper(id, text, x, z, yaw, y, **k): put(id, "document", x, z, yaw, y, text=f"moby_town/{text}", **k)
     # Fronts
     put("front_inn", "front_inn", -14, 1.3); put("front_core", "front_core", 0, 1.3); put("front_counting", "front_counting", 16, 1.3)
+    put("lining_chowder", "lining_chowder", LANE_E + 0.1, -9, 90); put("lining_office", "lining_office", LANE_E + 0.1, -0.85, 90); put("lining_counting", "lining_counting", 16, 1.2, 180)
     put("front_chapel", "front_chapel", LANE_W, -10, 90); put("front_chowder", "front_chowder", LANE_E, -9, -90); put("front_office", "front_office", LANE_E, -0.85, -90)
     put("eaves_east", "eaves", LANE_E, -10, -90); put("eaves_west", "eaves", LANE_W, -10, 90); put("lane_sky", "lane_sky", 10, -10)
     for i, x in enumerate((-17.4, -12.7, -5.3, 5.3, 12.7, 18.9)): put(f"post_{i + 1}", "post", x, 3.62)

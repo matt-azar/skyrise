@@ -25,6 +25,8 @@ void vertex() {
 	float size = mix(0.007, 0.015, dice(id * 5.3)) * smoothstep(0.35, 1.2, -seen.z);
 	if (outside) {
 		size *= 1.5;
+	} else if (p.y < 0.03 && abs(p.z - 9.4) < 3.9 && p.x > -17.2 && p.x < 14.3) {
+		size = 0.0; // It lies on her deck, and none falls through into the hold.
 	}
 	seen.xy += VERTEX.xy * size * 2.0;
 	POSITION = PROJECTION_MATRIX * seen;

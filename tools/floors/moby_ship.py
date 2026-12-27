@@ -60,10 +60,19 @@ def spars():
 
 S = "moby/ship_"
 SEA_FLOOR = -1.47
+
+
+def bed():
+    """The basin's bottom, under the opaque water. It leaves out the middle of the hull, where the
+    companionway goes down to the hold."""
+    box_ = lambda x0, z0, x1, z1: b(x1 - x0, 0.05, z1 - z0, (x0 + x1) / 2, SEA_FLOOR, (z0 + z1) / 2, "#050a09 r0.95")
+    return [box_(-20, -5.1, 20, -3.6), box_(-20, 3.6, 20, 5.7), box_(-20, -3.6, -13, 3.6), box_(8, -3.6, 20, 3.6)]
+
+
 PROPS = {
     "moby_ship_hull": prop(sides(), models=[glb("hull"), glb("deck"), glb("beard")], merge=False),
     "moby_ship_spars": prop(spars(), models=[glb("plank"), *[glb(f"{kind}_{m}") for m in AT for kind in ("mast", "rig")]], merge=False),
-    "moby_ship_quay": prop([b(40, 0.05, 10.8, 0, SEA_FLOOR, 0.3, "#050a09 r0.95")], models=[glb("quay")], merge=False),
+    "moby_ship_quay": prop(bed(), models=[glb("quay")], merge=False),
     "moby_ship_davits": prop([], models=[glb("davits")], script=S + "boats"),
     "moby_ship_sails": prop([], script=S + "sails"),
     "moby_ship_water": prop([], script=S + "water"),

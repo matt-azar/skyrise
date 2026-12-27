@@ -1,8 +1,8 @@
 [gd_scene format=4]
-; built from 8e7789f67be3800f5fde7ae162f8c7f2 as fc439f4e51f1aac2f024e3adfab979a0
+; built from 75d5b9e68550ce9e3be524f3b1d03d26 as 29fdd80c2ef9e6bd28e71b38414d53c4
 
 [ext_resource type="Material" path="res://art/materials/moby_beam_loose.tres" id="ext_1"]
-[ext_resource type="Material" path="res://art/materials/moby_white.tres" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/moby_board_loose.tres" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_417269c231"]
 resource_name = "#cfc7b2 r0.3"
