@@ -6729,3 +6729,5 @@ art/textures/lab_paint/,"Worn enamel, brushed metal and crackle paint for the se
 art/models/lab_hangar/,"The hangar's tractor, crane, loads, benches, desks and racks, made by tools/secret_lab/hangar_models.py",Made for Skyrise,Skyrise,Own work
 art/models/lab_physics/,"The machines, desks and instruments of the secret lab's physics rooms, made by tools/secret_lab/physics_models.py",Made for Skyrise,Skyrise,Own work
 art/models/lab_signals/,"The consoles, computer and furniture of the secret lab's signals room, made by tools/secret_lab/signals_models.py",Made for Skyrise,Skyrise,Own work
+art/models/lab_files/,"The secret lab's crate store, briefing room and colonel's office: desk, lectern, projectors, safe, racks and cabinets, made by tools/secret_lab/office_files.py",Made for Skyrise,Skyrise,Own work
+art/models/lab_front/,"The secret lab's front office, airlock and passages: counter, desks, cabinets, lockers and fittings, made by tools/secret_lab/office_front.py",Made for Skyrise,Skyrise,Own work

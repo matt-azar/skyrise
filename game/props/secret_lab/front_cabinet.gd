@@ -43,8 +43,6 @@ class CabinetDoor extends Door:
 	const AJAR := 0.15
 	const ASIDE := 1.06
 	const ROLL := 1.5
-	const FACE := "#8d8b74 r0.45 m0.2"
-	const EDGE := "#77755f r0.5 m0.2"
 	const TITLES: Array[String] = ["A – C", "D – F", "G – K", "L – N", "O – R", "S", "T – V", "OTHER"]
 
 	var was_opened := false
@@ -72,34 +70,12 @@ class CabinetDoor extends Door:
 		_show()
 
 	func _build() -> void:
-		var parts: Array = []
-		var add := func(size: Vector3, at: Vector3, paint: String, round_by := 0.0) -> void:
-			parts.append([LabFrontKit.soft(size, round_by, paint) if round_by > 0.0 else Blocks.box_mesh(size, paint), LabFrontKit.at(at.x, at.y, at.z)])
-		for side: int in 2: # Two cabinets, with transfer cases on top.
-			var x := -0.28 + side * 0.56
-			add.call(Vector3(0.548, 1.36, DEEP - 0.02), Vector3(x, 0.72, DEEP / 2.0 - 0.01), EDGE, 0.008)
-			for row: int in 4:
-				var y := 1.225 - row * 0.325
-				add.call(Vector3(0.5, 0.3, 0.02), Vector3(x, y, DEEP - 0.012), FACE, 0.007)
-				add.call(Vector3(0.12, 0.018, 0.03), Vector3(x, y - 0.05, DEEP + 0.01), "lab_aluminum", 0.006)
-				add.call(Vector3(0.13, 0.05, 0.004), Vector3(x, y + 0.04, DEEP), "lab_aluminum")
-				add.call(Vector3(0.115, 0.036, 0.005), Vector3(x, y + 0.04, DEEP + 0.0005), "#e6dfc9 r0.9")
-			for shelf: int in 2:
-				add.call(Vector3(0.53, 0.36, DEEP - 0.05), Vector3(x + 0.006 * (shelf - side), 1.59 + shelf * 0.37, DEEP / 2.0 - 0.015), ["#9b8458 r0.95", "#a48d60 r0.95"][(shelf + side) % 2], 0.004)
-				add.call(Vector3(0.16, 0.08, 0.004), Vector3(x, 1.62 + shelf * 0.37, DEEP - 0.036), "#e6dfc9 r0.9")
-				add.call(Vector3(0.09, 0.026, 0.006), Vector3(x, 1.52 + shelf * 0.37, DEEP - 0.036), "#3a3126 r0.9")
-		add.call(Vector3(width + 0.02, height, 0.02), Vector3(0, height / 2.0, 0.0), "#a58a5c r0.9") # Plywood, seen from behind.
-		for i: int in 3:
-			add.call(Vector3(width, 0.07, 0.025), Vector3(0, 0.25 + i * 0.85, -0.02), "#8f7448 r0.9")
-		for i: int in 4: # It stands on casters.
-			parts.append([Blocks.cylinder_mesh(Vector3(0.04, 0.03, 0.04), "#1a1a1b r0.8"), LabFrontKit.at(-0.48 + (i % 2) * 0.96, 0.02, 0.06 + (i / 2) * 0.3, Vector3(0, 0, PI / 2.0))])
-		add.call(Vector3(0.2, 0.03, 0.03), Vector3(0.36, 1.02, -0.05), "lab_aluminum", 0.01)
 		var body := MeshInstance3D.new()
-		body.mesh = LabFrontKit.join(parts)
+		body.mesh = LabFrontKit.model("secret_door")
 		_hinge.add_child(body)
 		var sign := MeshInstance3D.new()
 		sign.mesh = LabFrontKit.picture("behind")
-		sign.transform = LabFrontKit.at(0, 1.55, -0.012, Vector3(0, PI, 0))
+		sign.transform = LabFrontKit.at(0, 1.55, -0.036, Vector3(0, PI, 0))
 		_hinge.add_child(sign)
 		for i: int in 8:
 			var label := Label3D.new()

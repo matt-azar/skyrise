@@ -86,7 +86,7 @@ HUNG = [
 	("crates west", 12.2, POSTER, "cylinders", SPARE, {}),
 	("crates west", 12.95, BOTTLE, None, SPARE, {"y": 1.15}),
 	("briefing north", -7.6, POSTER, "careless", KEEP, {}),
-	("briefing north", -3.5, POSTER, "buddy", SPARE, {}),
+	("briefing east", 12.55, POSTER, "buddy", SPARE, {}),
 	("briefing east", 11.6, PHOTO, "rocket_control", SPARE, {"tilt": -2.0}),
 	("briefing south", -6.55, POSTER, "song", SPARE, {"fixing": "tape"}),
 	("briefing west", 10.2, CLOCK, None, KEEP, {"y": 2.6}),

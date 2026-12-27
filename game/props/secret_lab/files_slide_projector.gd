@@ -21,16 +21,8 @@ func _ready() -> void:
 	ready.connect(LabFilesKit.letters.bind(self), CONNECT_ONE_SHOT)
 	remember()
 	add_to_group(&"lab_files_slides")
+	part(LabFrontKit.model("slide_projector", "lab_files"), Vector3.ZERO)
 	var art := LabFilesArt.new()
-	art.rounded(Vector3(0.26, 0.15, 0.34), 0.03, Vector3(0, 0.1, 0), "#c9c0a6 r0.45")
-	art.rounded(Vector3(0.264, 0.05, 0.344), 0.02, Vector3(0, 0.05, 0), "#4a453b r0.5")
-	art.cylinder(0.033, 0.1, Vector3(0, 0.13, 0.19), "#1d1d1c r0.4", Vector3(90, 0, 0), 22)
-	art.cylinder(0.038, 0.02, Vector3(0, 0.13, 0.225), "#a9adae r0.35 m0.85", Vector3(90, 0, 0), 22)
-	for i: int in 7:
-		art.box(Vector3(0.09, 0.004, 0.006), Vector3(-0.06, 0.176, -0.13 + i * 0.013), "#4a453b r0.5")
-	art.box(Vector3(0.07, 0.03, 0.4), Vector3(0.09, 0.18, 0), "#4a453b r0.5")
-	for i: int in 4:
-		art.cylinder(0.012, 0.014, Vector3(0.1 if i % 2 else -0.1, 0.007, 0.13 if i < 2 else -0.13), "#1a1a1b r0.9", Vector3.ZERO, 10)
 	art.text("SIGHTINGS 1-7", 0.02, Vector3(0, 0.1, -0.1715), "#26282a r0.6", "sign", Vector3(0, 180, 0))
 	part(art.build(), Vector3.ZERO)
 	_tray = pivot(Vector3(0.09, 0.2, 0))

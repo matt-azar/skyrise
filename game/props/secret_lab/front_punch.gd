@@ -18,7 +18,6 @@ var _is_busy := false
 func _ready() -> void:
 	remember()
 	part(LabFrontKit.disc("clock", 0.52), Vector3(-0.12, 0.09, 0.1245))
-	part(Shapes.lathe(PackedVector2Array([Vector2(0.076, 0), Vector2(0.086, 0), Vector2(0.083, 0.012), Vector2(0.077, 0.008)]), Blocks.material("lab_aluminum"), 28), Vector3(-0.12, 0.09, 0.122)).rotation.x = PI / 2.0
 	_face_hands()
 	for i: int in NAMES.size():
 		var at := RACK + Vector3(-0.055 + (i % 2) * 0.11, 0.2 - (i / 2) * 0.135, 0)
