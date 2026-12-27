@@ -28,10 +28,10 @@
     {"id": "canto_29", "kind": "finale_canto", "at": [6.62, 8.785], "y": -23.2, "yaw": 37, "set": {"part": "inferno", "canto": 29, "stone": "#70757d", "key_b": 0.2}},
     {"id": "canto_30", "kind": "finale_canto", "at": [10.199, -4.1207], "y": -23.2, "yaw": 112, "set": {"part": "inferno", "canto": 30, "stone": "#70757d", "key_b": 0.0}},
     {"id": "horn", "kind": "b17_find", "at": [-2.8052, 53.5265], "y": -10.78, "yaw": 30, "set": {"what": "horn"}},
-    {"id": "loose_stone", "kind": "b17_find", "at": [1.08, 47.6], "y": -10.6, "set": {"what": "stone"}},
+    {"id": "loose_stone", "kind": "b17_find", "at": [1.08, 47.6], "y": -10.72, "set": {"what": "stone"}},
     {"id": "flake", "kind": "b17_find", "at": [18.7659, 28.3521], "y": -17.1, "yaw": 213.5, "set": {"what": "flake"}},
     {"id": "ulysses", "kind": "b17_ulysses", "at": [14.7907, 7.5362], "y": -28, "yaw": 63},
-    {"id": "bertran", "kind": "b17_lantern", "at": [11.5135, -1.4137], "y": -23.2, "yaw": 97}
+    {"id": "bertran", "kind": "b17_lantern", "at": [11.5135, -1.4137], "y": -23.29, "yaw": 97}
   ],
   "lights": [
   ]

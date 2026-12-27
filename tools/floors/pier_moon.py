@@ -292,7 +292,7 @@ def place():
     fixed = lambda id, kind, x=0, z=0, yaw=0, y=None, **k: P(f"moon_{id}", f"pier_moon_{kind}", x, z, yaw, y, **k)
     return {
         "walls": [
-            wall("moon_wall", [-8, FRONT], [8, FRONT], WALL["navy"], [door("works", 0.95, 0.85, 2.05), gap("mouth", MOON_X + 8, 1.12, 1.72), gap("sun", SUN_X + 8, 1.12, 1.62)], thickness=0.1),
+            wall("moon_wall", [-8, FRONT], [8, FRONT], WALL["navy"], [door("works", 0.95, 0.85, 2.05), gap("mouth", MOON_X + 8, 1.12, 1.72), gap("sun", SUN_X + 8, 1.12, 1.62)], thickness=0.106),
             black("0", -6.1, None), black("1", -3.7, 0.6), black("2", -1.4, 4.45), black("3", 0.4, 0.6), black("4", 2.8, 4.45), black("5", 5.15, 0.6),
             wall("moon_cloth_6", [6.45, -12.62], [7.85, -12.62], BLACK, thickness=0.05),
         ],

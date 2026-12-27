@@ -4,7 +4,7 @@
 [ext_resource type="LightmapGIData" path="res://floors/cathedral/light.lmbake" id="2_kv8d1"]
 
 [node name="Cathedral" type="Node3D" unique_id=1542357688]
-metadata/bake_key = "7d0ada6c83d5fea2eed456f122d92475"
+metadata/bake_key = "9215daa849f9d9c0c974a60dfff3349d"
 
 [node name="Floor" parent="." unique_id=1331875733 instance=ExtResource("1_5by2h")]
 

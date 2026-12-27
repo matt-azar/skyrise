@@ -42,16 +42,21 @@ def points(mesh):
     return np.frombuffer(data[:count * 12], dtype=np.float32).reshape(-1, 3), data[count * 12:]
 
 
-def move_old(old, new):
+def move_old(old, new, most):
     """The old mesh with its points where the new one has them, or nothing. For a mesh that was cut into
     other pieces when it was unwrapped again, though its shape is nearly the same."""
     if old[2] != new[2]:
         return None
     one, rest = points(old)
     two = points(new)[0]
-    away = np.linalg.norm(one[:, None] - two[None], axis=2)
-    nearest = away.argmin(axis=1)
-    if away.min(axis=1).max() > MOST or away.min(axis=0).max() > MOST or len(np.unique(two[nearest], axis=0)) < 0.99 * len(np.unique(two, axis=0)):
+    corners = np.unique(two, axis=0)
+    for shift in (corners.mean(axis=0) - np.unique(one, axis=0).mean(axis=0), np.zeros(3)): # All of it may have moved.
+        away = np.linalg.norm(one[:, None] + shift - two[None], axis=2)
+        nearest = away.argmin(axis=1)
+        if np.linalg.norm(shift) <= most and max(away.min(axis=1).max(), away.min(axis=0).max()) <= most \
+                and len(np.unique(two[nearest], axis=0)) >= 0.98 * len(corners):
+            break
+    else:
         return None
     text = old[0]
     return text.replace(old[7], base64.b64encode(two[nearest].tobytes() + rest).decode())
@@ -70,7 +75,7 @@ def keep_unwrapping(old, new, most=MOST):
             out += [new[at:b.start(1)], a[1]]
             at = b.end(1)
         else:
-            text = move_old(a, b)
+            text = move_old(a, b, min(most, 0.02))
             if text is None:
                 return new, False
             out += [new[at:b.start()], text]
@@ -97,7 +102,7 @@ def main():
     changed = set(git("diff", "--name-only", ref, "--", "game/props/generated", "floors").split())
     bad = {}
     for path in sorted(changed):
-        if not path.startswith("game/props/generated/") or not (ROOT / path).exists():
+        if not path.endswith("tscn") or path.endswith(("/lit.tscn", "/floor.tscn")) or not (ROOT / path).exists():
             continue
         try:
             old = git("show", f"{ref}:{path}")
@@ -105,7 +110,8 @@ def main():
             bad[path] = "new"
             continue
         new = (ROOT / path).read_text()
-        text, kept = keep_unwrapping(plain(old), plain(new), MOST_MOVED if moved else MOST)
+        # A floor's own meshes are its stairs and decks.
+        text, kept = keep_unwrapping(plain(old), plain(new), MOST_MOVED if moved or path.startswith("floors/") else MOST)
         if not kept:
             bad[path] = "another shape"
         elif text != plain(new) and write:
@@ -124,6 +130,8 @@ def main():
         shapes = [p for p in bad if p in used]
         places = furniture(git("show", f"{ref}:floors/{floor}/generated.tscn"), used)
         say = []
+        if f"floors/{floor}/generated.tscn" in bad:
+            say.append("its stairs or decks have another shape")
         if shapes:
             say.append(f"{len(shapes)} props have another shape: " + ", ".join(Path(p).stem for p in shapes[:8]))
         if places:

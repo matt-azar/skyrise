@@ -4,7 +4,7 @@
 [ext_resource type="LightmapGIData" path="res://floors/tv_studio/light.lmbake" id="2_nf858"]
 
 [node name="TvStudio" type="Node3D" unique_id=934871788]
-metadata/bake_key = "24fdd7df2f6ad697d31a645802e5412b"
+metadata/bake_key = "f72e15a4384e7ae2700c07927579773e"
 
 [node name="Floor" parent="." unique_id=1967050612 instance=ExtResource("1_x31y7")]
 

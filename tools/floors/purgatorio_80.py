@@ -33,7 +33,7 @@ def build():
     props = [ground, heavens(), P("shore", "p80_shore", 0, 0), P("gate", "p80_gate", x, z, 0, y), P("act", "p80_pride", 0, 0), gate(80, 1, *on_gate(), plan.HIGH),
              P("canto_1", "finale_canto", 4.1, 3.0, -25, -.08, part="purgatorio", canto=1), P("canto_2", "finale_canto", 7.4, 6.4, -62, -.2, part="purgatorio", canto=2),
              P("canto_9", "finale_canto", -10.3, 3.3, 55, 7.93, part="purgatorio", canto=9),
-             canto(10, 1.55, .55, 60), canto(11, 44.6, 4.9, 215), canto(12, 47.2, 4.9, 235)]
+             canto(10, 1.55, 1.1, 60), canto(11, 44.6, 4.9, 215), canto(12, 47.2, 4.9, 235)]
     eye = lambda y: y + 1.67
     T = lambda s, out, turn, pitch, h=1.67, **more: (on(s, out), float(np_deg(s)) + turn, pitch, plan.HIGH + h, more)
     looks(80, ("door", (0, 1.1), 180, 2), ("out", (0, 3.6), 197, 2), ("beach", (3.6, 9.4), 215, -4), ("east", (5.5, 9.0), 262, -2), ("back", (6.5, 14.5), 24, 14), ("cato", (-.4, 10.9), 150, 0, eye(.2)), ("cantos", (1.6, 6.8), -52, -6), ("wash", (-3.2, 8.4), 20, -22),

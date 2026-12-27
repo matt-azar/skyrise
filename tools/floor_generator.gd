@@ -142,10 +142,12 @@ func build_floors() -> Dictionary[String, String]:
 		_floor = data
 		var back := _set_back(data.walls, data.height)
 		if not back.is_empty():
-			inputs.append(back)
+			inputs.append([back, 2])
 		if data.has("baseboard") or data.walls.any(func(wall: Dictionary) -> bool: return _reaches_floor_above(wall, data.height) or wall.get("bottom", 0.0) < 0.0) \
 				or data.get("wells", []).any(func(well: Dictionary) -> bool: return well.material == NOTHING):
 			inputs.append([SET_BACK, 2]) # These changed after VERSION, which would build every other scene again.
+		if data.has("stairs"):
+			inputs.append(["stairs", SET_BACK, 2])
 		_build(result, floors_out + id + "/generated.tscn", inputs, _build_floor.bind(data))
 	return result
 
@@ -381,7 +383,7 @@ func _build_floor(data: Dictionary) -> Node3D:
 	var walls := _group(root, "Walls")
 	var back := _set_back(data.walls, data.height)
 	for wall: Dictionary in data.walls:
-		_build_wall(walls, wall, data.height, data.get("baseboard", ""), back.get(wall.id, 0.0))
+		_build_wall(walls, wall, data.height, data.get("baseboard", ""), back)
 	var props := _group(root, "Props")
 	for prop: Dictionary in data.get("props", []):
 		for copy: Dictionary in _copies(prop):
@@ -529,10 +531,12 @@ func _build_stairs(parent: Node3D, flight: Dictionary) -> void:
 	parent.add_child(body)
 	var zigzag := PackedVector2Array()
 	for i: int in steps:
-		zigzag.append(Vector2(i * deep, i * high))
-		zigzag.append(Vector2(i * deep, (i + 1) * high))
+		# The last riser stands just before the edge of the floor it leads to.
+		var x := i * deep - (SET_BACK if i == steps - 1 else 0.0)
+		zigzag.append(Vector2(x, i * high))
+		zigzag.append(Vector2(x, (i + 1) * high))
 	var outline := zigzag.duplicate()
-	outline.append(Vector2(run, rise - STAIR_DEPTH))
+	outline.append(Vector2(run - SET_BACK, rise - STAIR_DEPTH))
 	outline.append(Vector2(run - (rise - STAIR_DEPTH) * deep / high, 0))
 	_mesh(body, "Steps", "steps %s" % [flight], Vector3.ZERO, _unwrapped.bind(
 			Shapes.prism.bind(outline, width, Blocks.material(flight.material))))
@@ -541,8 +545,8 @@ func _build_stairs(parent: Node3D, flight: Dictionary) -> void:
 		for point: Vector2 in zigzag:
 			carpet.append(point + Vector2(-0.012, 0.012))
 		carpet[0].y = 0.0
-		carpet[-1].x = run
-		carpet.append(Vector2(run, rise))
+		carpet[-1].x = run - SET_BACK
+		carpet.append(Vector2(run - SET_BACK, rise))
 		zigzag.reverse()
 		carpet.append_array(zigzag.slice(1))
 		_mesh(body, "Runner", "runner %s" % [flight], Vector3.ZERO, _unwrapped.bind(
@@ -800,6 +804,23 @@ func _set_back(walls: Array, default_height: float) -> Dictionary[String, float]
 	return result
 
 
+## How much earlier a wall must end where it meets one that was made thinner, to stay
+## inside it.
+func _held_back(wall: Dictionary, end: Vector2, back: Dictionary[String, float]) -> float:
+	var most := 0.0
+	var along := (_point(wall.to) - _point(wall.from)).normalized()
+	for other: Dictionary in _floor.walls:
+		if other.id == wall.id or not back.has(other.id):
+			continue
+		var from := _point(other.from)
+		var to := _point(other.to)
+		if absf(along.dot((to - from).normalized())) > 0.5:
+			continue
+		if Geometry2D.get_closest_point_to_segment(end, from, to).distance_to(end) < float(other.get("thickness", 0.2)):
+			most = maxf(most, back[other.id] / 2.0)
+	return most
+
+
 ## Whether a wall's top would lie in the floor of the storey above, and flicker there.
 func _reaches_floor_above(wall: Dictionary, default_height: float) -> bool:
 	var top := _lift(wall) + float(wall.get("height", default_height))
@@ -827,14 +848,15 @@ func _faces_meet(one: Dictionary, two: Dictionary, default_height: float) -> boo
 			- maxf(_lift(one) + one.get("bottom", 0.0), _lift(two) + two.get("bottom", 0.0)) > 0.01
 
 
-func _build_wall(parent: Node3D, wall: Dictionary, default_height: float, baseboard: String, set_back := 0.0) -> void:
+func _build_wall(parent: Node3D, wall: Dictionary, default_height: float, baseboard: String, back: Dictionary[String, float]) -> void:
 	var from := _point(wall.from)
 	var along := _point(wall.to) - from
 	var length := along.length()
 	var height := float(wall.get("height", default_height))
 	if _reaches_floor_above(wall, default_height):
 		height -= SET_BACK
-	var thickness := float(wall.get("thickness", 0.2)) - set_back
+	var thinner: float = back.get(wall.id, 0.0)
+	var thickness := float(wall.get("thickness", 0.2)) - thinner
 	var material := String(wall.get("material", "plaster"))
 	var body := StaticBody3D.new()
 	body.name = String(wall.id).to_pascal_case()
@@ -842,7 +864,8 @@ func _build_wall(parent: Node3D, wall: Dictionary, default_height: float, basebo
 	body.rotation.y = -along.angle()
 	parent.add_child(body)
 	# Run past each end so corners meet, just short of the next wall's face.
-	var cursor := -thickness / 2.0 + 0.002
+	var cursor := -thickness / 2.0 + 0.002 + _held_back(wall, from, back)
+	var stop := length + thickness / 2.0 - 0.002 - _held_back(wall, _point(wall.to), back)
 	var number := 0
 	var bottom := float(wall.get("bottom", 0.0))
 	for opening: Dictionary in _openings(wall, length):
@@ -875,22 +898,23 @@ func _build_wall(parent: Node3D, wall: Dictionary, default_height: float, basebo
 			if sill > 0.0:
 				_box(body, id + "Sill", Vector3(width, SILL.x, thickness + 2.0 * SILL.y),
 						Vector3(middle, sill + SILL.x / 2.0, 0), "sill", false)
-	_span(body, "Part%d" % (number + 1), cursor, length + thickness / 2.0 - 0.002, bottom, height,
+	_span(body, "Part%d" % (number + 1), cursor, stop, bottom, height,
 			thickness, material)
 	if not baseboard.is_empty() and bottom >= 0.0:
-		_build_baseboard(body, wall, length, thickness, baseboard)
+		_build_baseboard(body, wall, thickness, baseboard, -thickness / 2.0 + 0.002 + _held_back(wall, from, back), stop)
 
 
 ## One strip along each stretch of wall that has no way through.
-func _build_baseboard(body: StaticBody3D, wall: Dictionary, length: float, thickness: float,
-		material: String) -> void:
-	var cursor := -thickness / 2.0 + 0.002 + SET_BACK # Just short of the wall's own ends.
+func _build_baseboard(body: StaticBody3D, wall: Dictionary, thickness: float, material: String,
+		start: float, stop: float) -> void:
+	var length := _point(wall.from).distance_to(_point(wall.to))
+	var cursor := start + SET_BACK # Just short of the wall's own ends.
 	var number := 0
 	var ends: Array[Vector2] = []
 	for opening: Dictionary in _openings(wall, length):
 		if opening.get("sill", 0.0) < BASEBOARD.x:
 			ends.append(Vector2(opening.at - opening.width / 2.0 - SET_BACK, opening.at + opening.width / 2.0 + SET_BACK))
-	ends.append(Vector2(length + thickness / 2.0 - 0.002 - SET_BACK, 0))
+	ends.append(Vector2(stop - SET_BACK, 0))
 	for gap: Vector2 in ends:
 		number += 1
 		if gap.x - cursor > 0.001:

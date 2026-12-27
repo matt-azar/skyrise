@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 75ff5b4b1f886f5ed61af0a71359e2ff as 01ae9a0370e40eb9ca46775cd0bf6eb5
+; built from 9899cd5eadb50f041c671be1367c7e1c as a2de776965ddee29298eaae215613d19
 
 [ext_resource type="PackedScene" path="res://game/props/generated/b16_ledge.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/b16_scene.tscn" id="ext_2"]
@@ -38,7 +38,7 @@ stone = "#5c4a40"
 [node name="Scree" parent="Props" unique_id=1274748090 instance=ExtResource("ext_3")]
 
 [node name="Canto12" parent="Props" unique_id=1655119520 instance=ExtResource("ext_5")]
-transform = Transform3D(-0.9063078, 0, -0.42261827, 0, 1, 0, 0.42261827, 0, -0.9063078, 2.9, 18, 57.6)
+transform = Transform3D(-0.57357633, 0, -0.8191521, 0, 1, 0, 0.8191521, 0, -0.57357633, 2.3, 18, 58.9)
 canto = 12
 
 [node name="Canto13" parent="Props" unique_id=1655119521 instance=ExtResource("ext_5")]
@@ -47,7 +47,7 @@ canto = 13
 key_a = 0.45
 
 [node name="Canto14" parent="Props" unique_id=1655119522 instance=ExtResource("ext_5")]
-transform = Transform3D(-0.34202012, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, -0.34202012, -1.7, -0.3, -12.4)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.3, -0.3, -12.4)
 canto = 14
 
 [node name="Canto15" parent="Props" unique_id=1655119523 instance=ExtResource("ext_5")]
@@ -55,7 +55,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.5
 canto = 15
 
 [node name="Canto16" parent="Props" unique_id=1655119524 instance=ExtResource("ext_5")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.75, -0.33, -47)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.3, -0.33, -47)
 canto = 16
 
 [node name="Canto17" parent="Props" unique_id=1655119525 instance=ExtResource("ext_5")]

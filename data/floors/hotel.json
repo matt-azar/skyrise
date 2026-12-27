@@ -2013,7 +2013,7 @@
     {"id": "stories_2407_doll_light", "at": [-15.5, 2.6], "y": 2.7, "size": [1.2, 0.3], "energy": 0.5, "range": 3, "color": "#ffc27c", "panel": false, "storey": 2}
   ],
   "wells": [
-    {"id": "atrium", "rect": [-7, 6.5, 7, 14.85], "from": 0, "to": 3, "material": "hotel_walnut"}
+    {"id": "atrium", "rect": [-7, 6.5, 7, 14.853], "from": 0, "to": 3, "material": "hotel_walnut"}
   ],
   "stairs": [
     {"id": "grand", "at": [0, 6.5], "yaw": 180, "width": 2.6, "rise": 2, "run": 3.2, "material": "hotel_marble_cream", "runner": "hotel_velvet_red", "rail": "hotel_gold"},

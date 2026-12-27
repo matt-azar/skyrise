@@ -4,7 +4,7 @@
 [ext_resource type="LightmapGIData" path="res://floors/basement_vault/light.lmbake" id="2_hhc0c"]
 
 [node name="BasementVault" type="Node3D" unique_id=980348087]
-metadata/bake_key = "eb28df5f9211f043bfe7587c0d2e7224"
+metadata/bake_key = "3bb4deecef5d4085f8b9f6e3a242bf54"
 
 [node name="Floor" parent="." unique_id=244544557 instance=ExtResource("1_gopum")]
 

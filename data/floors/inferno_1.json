@@ -251,7 +251,7 @@
     {"id": "salon_relief_w1", "kind": "salon_relief", "at": [9.1, 217.4], "y": 3.75, "yaw": 90},
     {"id": "salon_relief_w2", "kind": "salon_relief", "at": [9.1, 220.75], "y": 3.75, "yaw": 90},
     {"id": "salon_overdoor_e", "kind": "salon_overdoor", "at": [24.9, 222], "yaw": -90},
-    {"id": "salon_overdoor_w", "kind": "salon_overdoor", "at": [9.1, 224], "yaw": 90},
+    {"id": "salon_overdoor_w", "kind": "salon_bay_wide", "at": [9.1, 224], "yaw": 90},
     {"id": "salon_cornice_e", "kind": "salon_cornice_side", "at": [24.9, 220.65], "y": 7.03, "yaw": -90},
     {"id": "salon_cornice_w", "kind": "salon_cornice_side", "at": [9.1, 220.65], "y": 7.03, "yaw": 90},
     {"id": "salon_mullion_0", "kind": "salon_mullion", "at": [9.4, 225.85], "yaw": 180},

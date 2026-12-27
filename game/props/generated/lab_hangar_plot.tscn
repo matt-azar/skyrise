@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from e92a519a0aba795ba3e3b9f955dd02f0 as a2d0c8ba5222d21c3b0b4e0eedf8d1b3
+; built from e92a519a0aba795ba3e3b9f955dd02f0 as e619f3bb544257186b6e09dcd458c424
 
 [ext_resource type="Script" path="res://game/props/secret_lab/hangar_plot.gd" id="ext_1"]
 
@@ -56,7 +56,7 @@ roughness = 0.3
 lightmap_size_hint = Vector2i(142, 138)
 _surfaces = [{
 "aabb": AABB(-0.987, 0.38091844, -0.49481955, 1.974, 1.238163, 0.9796391),
-"attribute_data": PackedByteArray("C5uDPpT4mT4Lm4M+BHNtO3CX+j6U+Jk+cJf6PgRzbTu0wmY7lPiZPrTCZjsEc2071ZNxPpT4mT7Vk3E+BHNtO2X89j6U+Fk/Zfz2Pq4dWD9l/DY/lPhZP2X8Nj+uHVg/TD1ZPyV+xj7RCls/JX7GPkw9WT+uHRg+0QpbP64dGD6XerI+KfGzPpd6sj5sByY/jd+uPinxsz6N364+bAcmPxm/3T5sByY/Gb/dPinxsz4OJNo+bAcmPw4k2j4p8bM+"),
+"attribute_data": PackedByteArray("cJf6PgRzbTtwl/o+lPiZPgubgz4Ec207C5uDPpT4mT60wmY7lPiZPrTCZjsEc2071ZNxPpT4mT7Vk3E+BHNtO2X89j6U+Fk/Zfz2Pq4dWD9l/DY/lPhZP2X8Nj+uHVg/TD1ZPyV+xj7RCls/JX7GPkw9WT+uHRg+0QpbP64dGD6XerI+KfGzPpd6sj5sByY/jd+uPinxsz6N364+bAcmPxm/3T5sByY/Gb/dPinxsz4OJNo+bAcmPw4k2j4p8bM+"),
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),

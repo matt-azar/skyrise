@@ -61,6 +61,10 @@ func test_gym_scoreboard_counts_and_remembers() -> void:
 - A test over every floor needs `parts()`, so that the floors run side by side.
 - Use things through `use(thing, what)`, which looks at them and presses the key, at least once for each new kind of thing. That catches handles a player can't reach.
 
+## Layout
+
+`scripts/survey FLOOR` walks and measures a floor without a graphics card, and writes `out/survey/FLOOR/report.txt`: doorways nobody fits through, doors that hit things on both sides, props in walls or in the air, and surfaces in one plane, which flicker. `scripts/survey --rooms FLOOR` adds a plan of each storey and two pictures of every room. Take one floor at a time, because it needs about 4 GB. Doorways a script fills on purpose (hidden doors, tanks, belts) are listed too.
+
 ## Pictures
 
 Tests don't see. For anything visible, take pictures and look at each one.

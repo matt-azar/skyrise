@@ -16,7 +16,7 @@
     {"id": "act", "kind": "p82_release", "at": [0, 0]},
     {"id": "back", "kind": "finale_gate", "at": [0, 28.6], "yaw": 180, "set": {"leads_to": 81}},
     {"id": "on", "kind": "finale_gate", "at": [-12, -30], "y": 0.72, "yaw": 68, "set": {"leads_to": 83}},
-    {"id": "canto_16", "kind": "finale_canto", "at": [3.6, 21.6], "yaw": 218, "set": {"part": "purgatorio", "canto": 16}},
+    {"id": "canto_16", "kind": "finale_canto", "at": [3, 21.3], "yaw": 218, "set": {"part": "purgatorio", "canto": 16}},
     {"id": "canto_17", "kind": "finale_canto", "at": [-6.6, -31.2], "yaw": 60, "set": {"part": "purgatorio", "canto": 17}},
     {"id": "angel", "kind": "p82_angel", "at": [-10.9, -26], "yaw": 75}
   ],

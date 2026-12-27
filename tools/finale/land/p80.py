@@ -75,6 +75,7 @@ def sand(x, z):
     high = np.where(inland < 0, SEA + 0.10 * inland, high)
     q = np.column_stack([x, 0 * x, z])
     ripple = 0.035 * noise(q, 3.5, 3, 2) + 0.012 * np.sin((x + 0.4 * z) * 1.7 + 1.5 * noise(q, 4.0, 4, 1))
+    high = np.where((np.abs(x) < 1.2) & (z < 1.75), high - 0.004, high) # Just under the elevator's threshold.
     return high + ripple * step(np.hypot(x, z - 1), 3, 6) * step(inland, -4, 1) + 0.5 * step(np.abs(x + 9), 6, 3) * step(z, 20, 12) * 0
 
 

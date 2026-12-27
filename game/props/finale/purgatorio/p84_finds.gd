@@ -6,7 +6,7 @@ extends Prop
 const PURSE := Vector3(-10.9, 0, -4.3)
 const KEYS := Vector3(-1.45, 0, -5.75)
 const TIARA := Vector3(-1.5, 0, -7.05)
-const COINS: Array[Vector2] = [Vector2(-13.3, -3.5), Vector2(4.1, 4.5), Vector2(12.9, -8.7), Vector2(17.3, 1.4)]
+const COINS: Array[Vector2] = [Vector2(-13.3, -3.5), Vector2(4.1, 4.5), Vector2(12.9, -8.7), Vector2(17.8, 0.2)]
 const LASTS := 3.5 ## Seconds that gold stays gold in the hand.
 const POURS := 3.2
 

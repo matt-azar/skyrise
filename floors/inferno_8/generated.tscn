@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 86c7904b7da9458d88b06953702413eb as 0a67a44542925010ba3ccbc8e1a548f6
+; built from fe4fb5a6611bebfc016699e15a517285 as 61d87d5a4682e9b986602fd3c7c4eb73
 
 [ext_resource type="PackedScene" path="res://game/props/generated/b17_cloak.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/b17_find.tscn" id="ext_2"]
@@ -113,7 +113,7 @@ key_b = 0.0
 transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -2.8052, -10.78, 53.5265)
 
 [node name="LooseStone" parent="Props" unique_id=1405140371 instance=ExtResource("ext_2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.08, -10.6, 47.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.08, -10.72, 47.6)
 what = "stone"
 
 [node name="Flake" parent="Props" unique_id=1259636235 instance=ExtResource("ext_2")]
@@ -124,7 +124,7 @@ what = "flake"
 transform = Transform3D(0.45399052, 0, 0.8910065, 0, 1, 0, -0.8910065, 0, 0.45399052, 14.7907, -28, 7.5362)
 
 [node name="Bertran" parent="Props" unique_id=524941718 instance=ExtResource("ext_3")]
-transform = Transform3D(-0.12186929, 0, 0.99254614, 0, 1, 0, -0.99254614, 0, -0.12186929, 11.5135, -23.2, -1.4137)
+transform = Transform3D(-0.12186929, 0, 0.99254614, 0, 1, 0, -0.99254614, 0, -0.12186929, 11.5135, -23.29, -1.4137)
 
 [node name="Lights" type="Node3D" parent="." unique_id=1248269165]
 
