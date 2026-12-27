@@ -1,10 +1,9 @@
 class_name FreightPlatformScale
 extends Prop
-## A scale in the floor for whole pallets, with a dial on a post. It reads right
-## for freight. A person weighs twice what they should.
+## A scale in the floor for whole pallets, with a dial on a post. It weighs
+## whoever stands on it too.
 
 const SIDE := 1.7
-const PERSON := 164
 const MOST := 5000.0
 
 var pounds := 0
@@ -39,7 +38,7 @@ func _process(_delta: float) -> void:
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	if player == null or player.global_position.distance_squared_to(global_position) > 900.0:
 		return
-	var total := PERSON * 2 if holds(player.global_position) and player.station == null else 0
+	var total := Player.POUNDS if holds(player.global_position) and player.station == null else 0
 	for node: Node in get_tree().get_nodes_in_group(FreightPallet.GROUP):
 		var pallet := node as FreightPallet
 		if holds(pallet.global_position) and not _is_carried(pallet):

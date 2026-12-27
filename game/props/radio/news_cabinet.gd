@@ -58,9 +58,12 @@ func _make_drawer(i: int, label: String, content: String) -> void:
 		box(Vector3(0.2, 0.002, 0.25), Vector3.ZERO, RadioNews.PAPER, paper)
 		var heading := words("TOMORROW", 0.024, Vector3(0, 0.002, -0.09), RadioNews.RED, "typed", paper)
 		heading.rotation.x = -PI / 2.0
+		var seen: Array[Node3D] = []
+		seen.assign(paper.get_children())
 		_notes.append(handle("Take the advance copy", Vector3(0.24, 0.05, 0.28), Vector3.ZERO, func(player: Player) -> void:
 			sound("page", drawer.position, -8.0)
 			Hands.of(player).take(RadioNews.bulletin(17)), paper))
+		KeptPlace.of(_notes[-1], seen, "bulletin:17")
 	elif not content.is_empty():
 		var note := Document.new()
 		note.text = content

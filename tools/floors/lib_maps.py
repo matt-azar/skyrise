@@ -162,4 +162,6 @@ VIEWS = [
     {"name": "south_west", "level": 29, "at": [-1.5, 1.67, -8.6], "yaw": 125, "pitch": 2}, {"name": "plan", "level": 29, "at": [4.4, 1.67, -7.0], "yaw": 182, "pitch": 0},
     {"name": "chest", "level": 29, "at": [5.4, 1.67, -11.4], "yaw": 292, "pitch": -18}, {"name": "globe", "level": 29, "at": [4.7, 1.6, -8.9], "yaw": 0, "pitch": -18},
     {"name": "windows", "level": 29, "at": [3.3, 1.67, -12.7], "yaw": 330, "pitch": -14}, {"name": "north_west", "level": 29, "at": [-3.2, 1.67, -12.5], "yaw": 45, "pitch": -14},
+    *[{"name": "sextant_" + name, "level": 29, "at": [0, 1.67, -13.4], "yaw": 0, "pitch": 0, "fov": 26, "station": "Generated/Props/MapsSextant/Station", "use": True, "call": ["restore", [arc, light, way]]}
+      for name, arc, light, way in (("start", 20.0, -1, 0.0), ("star", 38.0, 0, -24.0), ("star_lined", 40.7625, 0, -28.9), ("roof", 0.0, 1, 50.0))],
 ]

@@ -2,6 +2,8 @@
 import numpy as np
 import trimesh
 
+from plate import crown
+
 DOWN = (0, -1, 0)
 STAND = {"leg_l": ((0.1, -1, 0.02), (0.02, -1, -0.05)), "leg_r": ((-0.1, -1, 0.16), (-0.02, -1, -0.12))}
 LAP = {"leg_l": ((0.24, -0.06, 1), (0.05, -1, 0.1)), "leg_r": ((-0.22, -0.1, 1), (-0.02, -1, -0.1)), "foot_l": (0.1, -0.1, 1), "foot_r": (-0.1, -0.1, 1)}
@@ -60,21 +62,6 @@ def halo(body):
     disc.vertices += [middle[0], top - 0.09, middle[2] - 0.135]
     disc.vertices = _placed(body, "head", disc.vertices)
     return disc
-
-
-def crown(body):
-    top, middle = _skull(body)
-    points, faces, n = [], [], 48
-    for i in range(n):
-        a = 2 * np.pi * i / n
-        high = 0.04 + 0.08 * (0.5 + 0.5 * np.cos(a * 8)) ** 2
-        for out, up in ((1.0, -0.012), (1.08, 0.0), (1.03, 0.022), (1.12, high), (1.02, high), (0.97, -0.012)):
-            points.append([middle[0] + np.sin(a) * 0.092 * out, top - 0.078 + up, middle[2] + np.cos(a) * 0.112 * out])
-    for i in range(n):
-        for k in range(6):
-            a, b, c, d = i * 6 + k, (i + 1) % n * 6 + k, (i + 1) % n * 6 + (k + 1) % 6, i * 6 + (k + 1) % 6
-            faces += [[a, b, c], [a, c, d]]
-    return trimesh.Trimesh(_placed(body, "head", np.array(points)), faces, process=False)
 
 
 def mitre(body):

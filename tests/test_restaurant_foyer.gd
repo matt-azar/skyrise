@@ -73,9 +73,29 @@ func test_restaurant_foyer_telephone_rings_and_bells_are_heard() -> void:
 		if what == &"bell":
 			bells.append(about.at))
 	await stand(desk, Vector3(0.5, 0, 0.8))
-	await wait_until(phone.is_ringing, 12.0, "the telephone to ring")
+	await get_tree().create_timer(20.0).timeout
+	check(phone.rung.is_empty() and not phone.is_ringing(), "it rang because somebody stood near")
+	await stand(desk, Vector3(0, 0, 0.95))
+	await use(desk.get_node(^"Station") as Interactable, "the plan")
+	await wait_until(phone.is_ringing, 6.0, "the telephone to ring at the plan")
+	await press(&"leave")
+	equal(phone.caller(), "colonel", "who waits when it is not answered")
+	await stand(desk, Vector3(0.5, 0, 0.8))
+	await wait_until(func() -> bool: return not phone.is_ringing(), 5.0, "the ringing to stop")
+	await get_tree().create_timer(8.0).timeout
+	check(not phone.is_ringing(), "it rings after the plan was left")
 	await use(phone._handle, "the telephone")
 	equal(phone.answered, ["colonel"] as Array[String], "the first caller")
+	await wait_until(func() -> bool: return not phone._lifted, 30.0, "the end of the call")
+	phone.expect("star")
+	await wait_until(phone.is_ringing, 6.0, "the news to ring")
+	await get_tree().create_timer(18.0).timeout
+	check(not phone.is_ringing(), "the news rings without end")
+	phone.restore(saved(phone))
+	await get_tree().create_timer(8.0).timeout
+	check(not phone.is_ringing(), "the news rings again after loading")
+	phone.answer(game.player)
+	equal(phone.waiting.size(), 0, "news left after it was told")
 	var bell := await enter("FoyerBell")
 	await stand(desk, Vector3(0.5, 0, 0.8))
 	await use(find(bell, "Ring"), "the bell")

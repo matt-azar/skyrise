@@ -8,100 +8,13 @@ import trimesh
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import body as bodies
-from b13 import _placed, _slab, crown
-
-
-def _bones(*starts):
-    """How much each point of the base mesh belongs to bones whose names start so."""
-    share = np.zeros(len(bodies.BASE))
-    for bone, rows in bodies._WEIGHTS.items():
-        if bone.startswith(starts):
-            for i, w in rows:
-                share[int(i)] += w
-    return share
-
-
-def armor(pose, arms=True, legs=True):
-    """Plates that lap over each other along the limbs and round the trunk, on the posed body."""
-    def make(body):
-        was = {name: at.copy() for name, at in body.at.items()}
-        posed = body.pose(pose)
-        posed = posed + (was["root"] - body.at["root"])
-        body.at = was
-        parts = []
-        kinds = [(_bones("spine", "root", "pelvis", "breast", "clavicle", "shoulder"), 1, 0.085, 0.016)]
-        if legs:
-            kinds += [(_bones("upperleg", "lowerleg"), 1, 0.075, 0.013), (_bones("foot", "toe"), 2, 0.045, 0.009)]
-        if arms:
-            kinds.append((_bones("upperarm", "lowerarm"), 0, 0.06, 0.011))
-        ids = bodies.triangles("body")
-        for share, axis, wide, thick in kinds:
-            mine = ids[(share[ids] > 0.5).all(1)]
-            used, back = np.unique(mine, return_inverse=True)
-            mesh = trimesh.Trimesh(posed[used], back.reshape(-1, 3), process=False)
-            rest = body.rest[used]
-            if axis == 1 and wide > 0.08: # The trunk is one smooth shell.
-                trimesh.smoothing.filter_taubin(mesh, iterations=30)
-            for _ in range(2):
-                rest = trimesh.remesh.subdivide(rest, mesh.faces)[0]
-                mesh = trimesh.Trimesh(*trimesh.remesh.subdivide(mesh.vertices, mesh.faces), process=False)
-            along = np.abs(rest[:, axis]) / wide
-            lame = along - np.floor(along)
-            lip = np.exp(-((lame - 0.12) / 0.07) ** 2) * 0.35 # A rolled edge on every plate.
-            mesh.vertices = mesh.vertices + mesh.vertex_normals * (thick * (0.55 + 0.75 * (1 - lame) + lip))[:, None]
-            parts.append(mesh)
-        return trimesh.util.concatenate(parts)
-    return make
-
-
-def shoulders(body):
-    """A domed plate on each shoulder, in three laps."""
-    parts = []
-    for mark, side in ((".L", 1), (".R", -1)):
-        for i, (r, low) in enumerate(((0.098, 0.0), (0.09, -0.045), (0.082, -0.085))):
-            ball = trimesh.creation.icosphere(4, 1.0)
-            ball.vertices[:, 1] = np.maximum(ball.vertices[:, 1], -0.1) # Closed below.
-            p = ball.vertices * [r * 1.02, r * 0.95, r * 1.2]
-            head, tail = body.head("upperarm01" + mark), body.head("lowerarm01" + mark)
-            way = (tail - head) / np.linalg.norm(tail - head)
-            p = p @ bodies._onto(np.array([0.0, 1, 0]), np.array([side * 0.55, 0.85, 0.0])).T
-            ball.vertices = _placed(body, "upperarm01" + mark, head + way * (0.02 - low * 1.0) + p + [0, 0.012, 0])
-            parts.append(ball)
-    return trimesh.util.concatenate(parts)
-
-
-def _skull(body):
-    top = body.rest[:, 1][body.rest[:, 1] < body.height + 0.001].max()
-    skull = body.rest[(body.rest[:, 1] > top - 0.1) & (body.rest[:, 1] <= top) & (np.abs(body.rest[:, 0]) < 0.1)]
-    middle = (skull.min(0) + skull.max(0)) / 2
-    return top, middle
+import plate
+from b13 import _slab
+from plate import armor, crown, helm, shoulders
 
 
 def _spun(outline, n=48, wide=(1, 1)):
-    outline = np.array(outline, float)
-    a = np.linspace(0, 2 * np.pi, n, endpoint=False)
-    p = np.stack([np.outer(np.sin(a), outline[:, 0]) * wide[0], np.tile(outline[:, 1], (n, 1)), np.outer(np.cos(a), outline[:, 0]) * wide[1]], -1).reshape(-1, 3)
-    m, faces = len(outline), []
-    for i in range(n):
-        for k in range(m - 1):
-            a_, b, c, d = i * m + k, (i + 1) % n * m + k, (i + 1) % n * m + k + 1, i * m + k + 1
-            faces += [[a_, b, c], [a_, c, d]]
-    return trimesh.Trimesh(p, faces, process=False)
-
-
-def helmet(body):
-    """A pointed helm with a band, four ribs and a plate over the nose."""
-    top, middle = _skull(body)
-    dome = _spun([(1.13, -0.115), (1.16, -0.11), (1.16, -0.085), (1.1, -0.082), (1.09, -0.05), (1.0, -0.005), (0.82, 0.03), (0.52, 0.06), (0.2, 0.083), (0.05, 0.094), (0.03, 0.115), (0.0, 0.12)], 64, (0.088, 0.108))
-    a = np.arctan2(dome.vertices[:, 0], dome.vertices[:, 2])
-    rib = np.abs(np.cos(a * 2)) ** 40 * (dome.vertices[:, 1] > -0.08)
-    dome.vertices[:, [0, 2]] *= (1 + 0.06 * rib)[:, None]
-    dome.vertices += [middle[0], top, middle[2]]
-    nose = _slab((middle[0] - 0.013, top - 0.2, middle[2] + 0.118), (middle[0] + 0.013, top - 0.09, middle[2] + 0.13), 0.004)
-    whole = trimesh.util.concatenate([dome, nose])
-    whole.vertices = _placed(body, "head", whole.vertices)
-    return whole
+    return plate.spun(outline, n, wide)
 
 
 def _sword(long=1.0, broad=0.032):
@@ -169,38 +82,19 @@ def club(body):
     at = _palm(body, ".R")
     y = np.linspace(0, 1, 30)
     r = 0.028 + 0.05 * y ** 1.6 + 0.012 * np.sin(y * 31) * y
-    log = _spun([(0, 0)] + list(zip(r, y * 1.75)) + [(0.06, 1.79), (0, 1.8)], 22)
+    log = _spun([(0, 0)] + list(zip(r, y * 1.75)) + [(0.06, 1.79), (0, 1.8)], 48)
     a = np.arctan2(log.vertices[:, 0], log.vertices[:, 2])
     log.vertices[:, [0, 2]] *= (1 + 0.1 * np.sin(a * 5 + log.vertices[:, 1] * 7))[:, None]
     for i in range(3): # Iron round the thick end.
         h = 1.3 + i * 0.17
-        log = trimesh.util.concatenate([log, _spun([(0.08, h), (0.093, h + 0.005), (0.093, h + 0.035), (0.08, h + 0.04)], 24)])
+        log = trimesh.util.concatenate([log, _spun([(0.08, h), (0.093, h + 0.005), (0.093, h + 0.035), (0.08, h + 0.04)], 48)])
     log.vertices += [at[0], 0, at[2]]
     return log
 
 
-def _shield(round_=True):
-    """Face along +Z, its middle at 0."""
-    ball = trimesh.creation.icosphere(5, 1.0)
-    ball.update_faces(ball.triangles_center[:, 2] > 0.0)
-    ball.remove_unreferenced_vertices()
-    p = ball.vertices
-    r = np.hypot(p[:, 0], p[:, 1])
-    a = np.arctan2(p[:, 1], p[:, 0])
-    if round_:
-        high = 0.09 * p[:, 2] + 0.05 * np.exp(-(r / 0.16) ** 2) + 0.018 * np.exp(-((r - 0.93) / 0.05) ** 2) + 0.01 * np.abs(np.cos(a * 4)) ** 20 * (r < 0.86)
-        ball.vertices = np.column_stack([p[:, 0] * 0.36, p[:, 1] * 0.36, high])
-    else:
-        x, y = p[:, 0], p[:, 1]
-        taper = np.where(y < 0, np.sqrt(np.clip(1 + y * 0.92, 0, 1)), 1)
-        ridge = 0.02 * np.exp(-(x / 0.05) ** 2) + 0.02 * np.exp(-((y - 0.28) / 0.06) ** 2) + 0.018 * np.exp(-((r - 0.94) / 0.05) ** 2)
-        ball.vertices = np.column_stack([x * 0.27 * taper, np.where(y < 0, y * 0.72, y * 0.3), 0.1 * p[:, 2] * (1 - x * x) + ridge])
-    return ball
-
-
 def shield_leaning(body):
     """Round, on its edge against his thigh."""
-    s = _shield()
+    s = plate.shield()
     a = np.radians(-24)
     s.vertices = s.vertices @ np.array([[1, 0, 0], [0, np.cos(a), -np.sin(a)], [0, np.sin(a), np.cos(a)]]).T
     b = np.radians(38)
@@ -210,21 +104,18 @@ def shield_leaning(body):
 
 
 def shield_planted(body):
-    s = _shield(False)
+    s = plate.shield(False)
     at = _palm(body, ".L")
     s.vertices += [at[0] + 0.02, 0.73, at[2] + 0.05]
     return s
 
 
-def small_crown(body):
-    """A crown that he holds before him and does not wear."""
-    held = crown(body)
-    held.vertices = (held.vertices - body.at["head"]) @ body.turned["head"]
-    held.vertices -= held.vertices.mean(0)
-    return trimesh.Trimesh(held.vertices * 1.05 + (_palm(body, ".L", 0.06) + _palm(body, ".R", 0.06)) / 2 + [0, 0.045, 0.02], held.faces, process=False)
+# Held before him and not worn.
+small_crown = plate.crown_held(lambda body: (_palm(body, ".L", 0.06) + _palm(body, ".R", 0.06)) / 2 + [0, 0.012, 0.03], 10)
 
 
-def horn(at, turned=0.0, big=1.0):
+def horn(at, turned=0.0, big=1.0, hand=None):
+    """At his belt, or in one hand."""
     def make(body):
         t = np.linspace(0, 1, 40)
         path = np.stack([np.sin(t * 1.9) * 0.3 - 0.15, -np.cos(t * 1.9) * 0.16, np.zeros(40)], 1) * big
@@ -240,7 +131,7 @@ def horn(at, turned=0.0, big=1.0):
                 b, c, d, e = i * 18 + k, i * 18 + (k + 1) % 18, (i + 1) * 18 + (k + 1) % 18, (i + 1) * 18 + k
                 f += [[b, c, d], [b, d, e]]
         s, c = np.sin(np.radians(turned)), np.cos(np.radians(turned))
-        return trimesh.Trimesh(p @ np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]]).T + body.at["spine04"] + at, f, process=False)
+        return trimesh.Trimesh(p @ np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]]).T + (_palm(body, hand) if hand else body.at["spine04"]) + at, f, process=False)
     return make
 
 
@@ -258,7 +149,7 @@ ON_HILT = {"arm_l": ((0.5, -0.62, 0.55), (-0.74, 0.02, 0.7)), "arm_r": ((-0.5, -
 def knight(pose, body, *add, cloak=None, hair=True, beard=None, faces=26000):
     # The drum in the game ends 0.72 from the middle, and what hangs over its edge falls to the long steps, which rise behind him.
     cloak = {"edge": (0.735, -0.25, 0.265), "kind": "cloak", "length": 1.24, "open": 0.55, "collar": 0.105, "wind": (0, 0, -2.2), **(cloak or {})}
-    return {"body": body, "hair": hair, "beard": beard, "pose": pose, "cloth": cloak, "add": [armor(pose), shoulders, *add], "faces": faces}
+    return {"body": body, "hair": hair, "beard": beard, "pose": pose, "cloth": cloak, "under": [armor(pose), shoulders], "add": list(add), "faces": faces}
 
 
 _josh = {**one_knee("r"), "bend": (-6, 0, 4), "head": (-16, 0, 0), "arm_r": ((-0.45, 0.85, 0.55), (0.0, 0.9, 0.45)), "hand_r": (0.0, 0.9, 0.1), "curl_r": 0.05, "arm_l": ((0.4, -0.85, 0.35), (-0.55, -0.05, 0.85)), "curl_l": 0.6}
@@ -272,12 +163,12 @@ _guis = {**one_knee("l"), "bend": (20, 0, 0), "head": (20, -6, 0), "arm_l": ((0.
 
 FIGURES = {
     # He bade the sun stand still.
-    "d91_joshua": knight(_josh, {"old": 0.6, "muscle": 0.3}, horn((0.05, 0.0, 0.17), 20), sword_down(-0.5, -0.05, 20), beard=0.17, cloak={"length": 1.3}),
+    "d91_joshua": knight(_josh, {"old": 0.6, "muscle": 0.3}, horn((0.02, 0.10, 0.02), 25, hand=".L"), sword_down(-0.5, -0.05, 20), beard=0.17, cloak={"length": 1.3}),
     "d91_maccabeus": knight(_macc, {"muscle": 0.7}, shield_leaning, sword_down(-0.42, -0.15, 8), beard=0.06),
-    "d91_charlemagne": knight(_char, {"old": 0.7, "weight": 0.2, "height": 1.84}, crown, sword_planted, beard=0.2, cloak={"length": 1.38, "open": 0.4}),
-    "d91_orlando": knight(_orla, {"muscle": 0.6}, sword_raised, horn((-0.12, -0.02, 0.18), -30)),
-    "d91_william": knight(_will, {"muscle": 0.5, "old": 0.3}, helmet, sword_offered, hair=False),
+    "d91_charlemagne": knight(_char, {"old": 0.7, "weight": 0.2, "height": 1.84}, crown, sword_planted, hair="cropped", beard=0.2, cloak={"length": 1.38, "open": 0.4}),
+    "d91_orlando": knight(_orla, {"muscle": 0.6}, sword_raised, horn((-0.235, 0.0, 0.05), -75)),
+    "d91_william": knight(_will, {"muscle": 0.5, "old": 0.3}, helm, sword_offered, hair=False),
     "d91_renouard": knight(_reno, {"muscle": 1.0, "weight": 0.5, "height": 1.95}, club, beard=0.08, cloak={"length": 1.2, "open": 0.8}),
     "d91_godfrey": knight(_godf, {"muscle": 0.3}, small_crown, sword_down(-0.42, 0.1, 35), cloak={"length": 1.27}),
-    "d91_guiscard": knight(_guis, {"muscle": 0.8, "weight": 0.1}, helmet, shield_planted, sword_down(-0.5, -0.2, 8), hair=False),
+    "d91_guiscard": knight(_guis, {"muscle": 0.8, "weight": 0.1}, helm, shield_planted, sword_down(-0.5, -0.2, 8), hair=False),
 }

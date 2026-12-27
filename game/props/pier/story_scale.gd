@@ -1,5 +1,5 @@
 extends Prop
-## Your weight and an opinion. It is wrong about both, and quite sure.
+## Your weight and an opinion.
 
 const DIAL := Vector3(0, 1.37, -0.016)
 const ROUND := 200.0 # Pounds in one turn of the needle.
@@ -59,10 +59,10 @@ func restore(state: Variant) -> void:
 
 
 func _step_on() -> void:
-	var opinion: Dictionary = _opinions[visits % _opinions.size()]
+	var opinion := String(_opinions[visits % _opinions.size()])
 	visits += 1
 	var mine := visits
-	_wanted = float(opinion["pounds"])
+	_wanted = Player.POUNDS
 	_slip.text = ""
 	sound("pier_story_scale", Vector3(0, 0.3, 0.1), -5.0)
 	create_tween().tween_property(_plate, "position:y", 0.114, 0.15)
@@ -70,7 +70,7 @@ func _step_on() -> void:
 	fact("pier_scale")
 	await get_tree().create_timer(2.6, false).timeout
 	if mine == visits and _station.in_use():
-		_slip.text = "%d LBS. %s" % [int(opinion["pounds"]), String(opinion["says"])]
+		_slip.text = "%d LBS. %s" % [Player.POUNDS, opinion]
 		sound("pier_story_card", Vector3(0, 1.1, 0), -8.0, 1.2)
 
 

@@ -18,3 +18,6 @@ func _ready() -> void:
 					Hands.of(player).take(Machine.held_cart(id))
 					sound("radio_ctl_cart", PLACES[i], -12.0, 1.3))
 		take.name = "Take%d" % i
+		var kept := KeptPlace.make(take, [cart], "cart:" + id)
+		kept.elsewhere = func() -> bool: return get_tree().get_nodes_in_group(&"radio_cart_machine").any(func(machine: Node) -> bool: return machine.get(&"_spare_id") == id)
+		take.add_child(kept)

@@ -1269,6 +1269,9 @@
     "res://art/sounds/loop_gym_pool_boiler.ogg",
     "res://game/props/gym/court_net.gdshader",
     "res://game/props/gym/court_bulb.gdshader",
+    "res://game/props/gym/court_floor.gdshader",
+    "res://art/textures/gym_court/court_badge.png",
+    "res://art/textures/gym_court/court_name.png",
     "res://art/materials/gym_court_ball.tres",
     "res://art/textures/gym_court/ball.jpg",
     "res://art/textures/gym_court/ball_normal.png",
@@ -1793,6 +1796,8 @@
     "res://art/textures/rome_capitol/men.png",
     "res://art/sounds/loop_rome_field_wind.ogg",
     "res://art/models/rome_field_pieces/rome_field_pieces.glb",
+    "res://art/models/rome_field_fallen/rome_field_fallen.glb",
+    "res://art/models/rome_field_fallen/rome_field_shade.glb",
     "res://game/props/rome/field_cloth.gdshader",
     "res://art/models/rome_field_raven/rome_field_raven.glb",
     "res://game/props/rome/forum_shadow.gdshader",
@@ -2183,6 +2188,9 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "school": [
+    "res://art/models/school_machines/eruption.res",
+    "res://art/models/school_gift/gift.glb",
+    "res://art/pictures/school/friends.webp",
     "res://art/textures/school_digits.png",
     "res://art/pictures/school/signs.webp",
     "res://art/materials/school_cork.tres",

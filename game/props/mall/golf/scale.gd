@@ -1,7 +1,8 @@
 extends Prop
 ## Tells you what you would weigh somewhere else.
 
-const PLACES: Array[Array] = [["THE MOON", 28], ["MARS", 64], ["JUPITER", 401], ["PLUTO", 10], ["THE SUN", 4594], ["THE EARTH", 170]]
+## Name, and gravity there compared with here.
+const PLACES: Array[Array] = [["THE MOON", 0.166], ["MARS", 0.379], ["JUPITER", 2.53], ["PLUTO", 0.063], ["THE SUN", 27.9], ["THE EARTH", 1.0]]
 const Painter := preload("res://game/props/mall/golf/painter.gd")
 
 var _which := -1
@@ -36,7 +37,7 @@ func _weigh(_player: Player) -> void:
 		return
 	_busy = true
 	_which = (_which + 1) % PLACES.size()
-	var pounds: int = PLACES[_which][1]
+	var pounds := roundi(Player.POUNDS * float(PLACES[_which][1]))
 	_place.text = PLACES[_which][0]
 	_pounds.text = ""
 	sound("mall_golf_scale", Vector3(0, 1.4, 0), -5.0)
