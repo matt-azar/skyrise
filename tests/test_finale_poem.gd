@@ -37,6 +37,24 @@ func test_the_pages_were_counted() -> void:
 	check("falls" in last.text_on(last.page_of(there)), "the last line of a canto can be found")
 
 
+func test_the_pages_of_a_stone_hold_the_whole_canto() -> void:
+	for part: String in FinalePoem.PARTS:
+		var form: Dictionary = FinaleCanto.FORMS[part]
+		for number: int in range(1, FinalePoem.PARTS[part] + 1, 4):
+			var all := FinalePoem.lines(part, number)
+			var starts := FinaleCanto.pages_of(part, number, 9)
+			var said := PackedStringArray()
+			for i: int in starts.size():
+				var count: int = (starts[i + 1] if i + 1 < starts.size() else all.size()) - starts[i]
+				check(count > 1, "a line stands alone on a page of %s %d" % [part, number])
+				var words := FinaleCantoWords.new()
+				words.lay_out(part, number, count, form.size, form.head, starts[i])
+				said.append(" ".join(words.rows.map(func(row: Dictionary) -> String: return row.text)))
+				check((words.rows[-1].at as Vector2).y + words.points * 0.3 <= words.size.y, "page %d of %s %d runs over" % [i, part, number])
+				words.free()
+			equal(" ".join(said), " ".join(all), "the pages of %s %d" % [part, number])
+
+
 func test_every_canto_fits_its_stone() -> void:
 	for part: String in FinalePoem.PARTS:
 		var form: Dictionary = FinaleCanto.FORMS[part]
@@ -61,13 +79,25 @@ func test_reading_the_stone_on_b11() -> void:
 	check(game.player.global_position.distance_to(stone.global_position) < 1.8, "there is room to stand before it")
 	equal(game.player.target, read, "what the player looks at")
 	read.use(game.player)
-	await wait_until(func() -> bool: return LibReader.is_open(game), 3.0, "the book to open")
-	equal(reader().book.id, FinalePoem.ID, "the book")
-	check("Thus I descended out of the first circle" in reader().book.text_on(reader()._reading_page()) + reader().book.text_on(reader().spread + 1), "it opens at the canto")
+	equal(game.player.station, read, "what the player does")
+	check(not LibReader.is_open(game), "no book opens where none lies")
+	var last := stone.pages().size() - 1
+	check(last > 5, "the canto has more pages")
+	await press(&"left")
+	equal(stone.page, 0, "nothing comes before the first page")
+	for i: int in last + 2:
+		await press(&"right")
+	equal(stone.page, last, "the last page")
+	await press(&"left")
+	equal(stone.page, last - 1, "one page back")
+	(read as PropStation).leave()
+	equal(stone.page, 0, "the stone shows its first lines again")
+	# A book opens where the reader stopped.
+	FinalePoem.open(game.player, "inferno", 5)
 	var opened := reader().spread
+	check("Thus I descended out of the first circle" in reader().book.text_on(reader()._reading_page()) + reader().book.text_on(reader().spread + 1), "it opens at the canto")
 	reader().close()
 	await wait_until(func() -> bool: return game.player.station == null, 3.0, "the book to close")
-	# The book itself opens again where the reader stopped, and a stone always at its canto.
 	var again := FinalePoem.open(game.player)
 	equal(again.spread, opened, "the pages where the reader stopped")
 	again.close()

@@ -60,7 +60,7 @@ func call_to_them() -> void:
 		var said: Array[String] = []
 		for line: int in range(first - 1, first + 2):
 			said.append(String(words[line]).trim_suffix("”"))
-		Captions.say(self, "\\n".join(said), 3.2)
+		Captions.say(self, "\n".join(said), 3.2)
 		await get_tree().create_timer(3.2).timeout
 		if not is_inside_tree():
 			return

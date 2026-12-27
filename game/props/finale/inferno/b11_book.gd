@@ -13,6 +13,10 @@ var _time := 0.0
 var _over := 0.0
 
 
+func prepare() -> void:
+	FinalePoem.warm()
+
+
 func _ready() -> void:
 	var paper := FinaleFigures.stone(Color("#7f786c"), 0.8, 0.0, 0.05)
 	paper.set_shader_parameter(&"seen", Vector2(0.3, 0.8))

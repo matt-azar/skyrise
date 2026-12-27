@@ -1,6 +1,7 @@
 class_name FinaleCanto
 extends StaticBody3D
-## The first lines of a canto, cut in stone. "Read" opens the whole of it in the reader.
+## The first lines of a canto, cut in stone. "Read" brings the eyes close to it. There the next
+## lines come onto the stone, one page after the other, to the end of the canto.
 ## The Inferno has a slab of dark stone, Purgatorio a marble stele, Paradiso gold on lapis.
 ## The models come from tools/finale/land/cantos.py.
 
@@ -26,6 +27,10 @@ const ROCK := preload("res://game/finale/finale_rock.gdshader")
 const ROCKS: Dictionary[String, String] = {"rock_color": "res://art/textures/moby_rock/color.jpg", "rock_normal": "res://art/textures/moby_rock/normal.jpg",
 	"second_color": "res://art/textures/moby_rock/color.jpg"}
 const GOLD := "#d99a34"
+const HINT := "[A] [D]  Back and on      [Esc]  Step back"
+const SEES := 58.0 ## Degrees that the eyes take in while reading.
+const MARGIN := 0.12 ## Round the letters then, in meters.
+const FADES := 0.45 ## Seconds for the lines to go, and again for the next to come.
 const DOTS := 1100.0 ## For each meter of the letters.
 ## The middle of the place for the letters, its width and height, how much of that is for
 ## the heading, how far it leans back, and how deep the stone is behind it.
@@ -36,11 +41,16 @@ const FORMS := {
 }
 
 var words: FinaleCantoWords
+var page := 0 ## Of the lines on the stone, from 0.
+
+var _size := Vector2.ONE
+var _cut_in: ShaderMaterial # Of the letters.
+var _turning: Tween
 
 
 ## Runs on the thread that reads the floor.
 func prepare() -> void:
-	FinalePoem.warm()
+	FinalePoem.lines(part, canto)
 
 
 func _ready() -> void:
@@ -58,15 +68,21 @@ func _ready() -> void:
 		solid.shape = shape
 		add_child(solid)
 		solid.transform = held.transform * Transform3D(Basis.IDENTITY, Vector3(0, 0.875, -float(form.deep) / 2.0))
-	var read := Interactable.new()
+	var read := PropStation.new()
 	read.name = "Read"
 	read.prompt = "Read"
+	read.hint = HINT
+	read.field_of_view = SEES
 	read.position = at
+	read.view = Marker3D.new()
+	read.view.position.z = (size.y / 2.0 + MARGIN) / tan(deg_to_rad(SEES / 2.0))
+	read.add_child(read.view)
 	Blocks.add_shape(read, "Shape", Vector3(size.x + 0.15, size.y + 0.1, 0.08), Vector3.ZERO)
-	read.used.connect(func(player: Player) -> void: FinalePoem.open(player, part, canto))
+	read.pressed.connect(_on_pressed)
+	read.finished.connect(func() -> void: turn_to(0))
 	held.add_child(read)
-	words = FinaleCantoWords.new()
-	words.lay_out(part, canto, lines, size, form.head)
+	_size = size
+	words = _lay_out()
 	_cut(held, at, size, Color(ink if not ink.is_empty() else String(form.ink)))
 
 
@@ -108,28 +124,93 @@ func _show(model: String, material: ShaderMaterial) -> void:
 	scene.free()
 
 
-## Draws the words once, and lays the picture of them on the stone.
-func _cut(under: Node3D, at: Vector3, size: Vector2, color: Color) -> void:
-	if DisplayServer.get_name() == "headless":
-		words.queue_free()
+## The first line of each page. One line that would be left alone at the end stays with those before it.
+static func pages_of(of: String, number: int, count: int) -> Array[int]:
+	var starts: Array[int] = [0]
+	var many := FinalePoem.lines(of, number).size()
+	while starts[-1] + count + 1 < many:
+		starts.append(starts[-1] + count)
+	return starts
+
+
+func pages() -> Array[int]:
+	return pages_of(part, canto, lines)
+
+
+## Lets the lines of another page come onto the stone.
+func turn_to(wanted: int) -> void:
+	wanted = clampi(wanted, 0, pages().size() - 1)
+	if wanted == page:
 		return
+	page = wanted
+	if _cut_in == null:
+		return
+	if _turning != null:
+		_turning.kill()
+	_turning = create_tween()
+	_turning.tween_method(_fade, float(_cut_in.get_shader_parameter(&"shown")), 0.0, FADES)
+	_turning.tween_callback(_change)
+
+
+func _on_pressed(event: InputEvent) -> void:
+	if event.is_action_pressed(&"right") or event.is_action_pressed(&"fire") or event.is_action_pressed(&"interact"):
+		turn_to(page + 1)
+	elif event.is_action_pressed(&"left"):
+		turn_to(page - 1)
+
+
+func _change() -> void:
+	var asked := page
+	var picture := await _draw_words(_lay_out())
+	if picture == null or asked != page: # Turned on already, which starts its own change.
+		return
+	_cut_in.set_shader_parameter(&"words", picture)
+	_turning = create_tween()
+	_turning.tween_method(_fade, 0.0, 1.0, FADES)
+
+
+func _fade(shown: float) -> void:
+	_cut_in.set_shader_parameter(&"shown", shown)
+
+
+func _lay_out() -> FinaleCantoWords:
+	var starts := pages()
+	var made := FinaleCantoWords.new()
+	var count := lines if page < starts.size() - 1 else FinalePoem.lines(part, canto).size() - starts[page]
+	made.lay_out(part, canto, count, _size, float(FORMS[part].head), starts[page])
+	return made
+
+
+## Draws the words once and gives a picture of them, or null if the stone is gone by then.
+func _draw_words(from: FinaleCantoWords) -> ImageTexture:
 	var viewport := SubViewport.new()
-	viewport.size = Vector2i(size * DOTS)
+	viewport.size = Vector2i(_size * DOTS)
 	viewport.disable_3d = true
 	viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
-	viewport.add_child(words)
+	viewport.add_child(from)
 	add_child(viewport)
 	await RenderingServer.frame_post_draw
 	await RenderingServer.frame_post_draw
 	if not is_instance_valid(viewport):
-		return
+		return null
 	var image := viewport.get_texture().get_image()
 	viewport.queue_free()
 	image.convert(Image.FORMAT_R8)
 	image.generate_mipmaps()
+	return ImageTexture.create_from_image(image)
+
+
+## Lays the words on the stone.
+func _cut(under: Node3D, at: Vector3, size: Vector2, color: Color) -> void:
+	if DisplayServer.get_name() == "headless":
+		words.queue_free()
+		return
+	var picture := await _draw_words(words)
+	if picture == null:
+		return
 	var material := ShaderMaterial.new()
 	material.shader = LETTERS
-	material.set_shader_parameter(&"words", ImageTexture.create_from_image(image))
+	material.set_shader_parameter(&"words", picture)
 	material.set_shader_parameter(&"size", size)
 	material.set_shader_parameter(&"faint", faint)
 	material.set_shader_parameter(&"color", color)
@@ -148,3 +229,6 @@ func _cut(under: Node3D, at: Vector3, size: Vector2, color: Color) -> void:
 	letters.position = at
 	letters.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	under.add_child(letters)
+	_cut_in = material
+	if page > 0: # Turned on before the first lines were drawn.
+		_change()

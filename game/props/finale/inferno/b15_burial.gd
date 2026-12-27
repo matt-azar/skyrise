@@ -229,6 +229,7 @@ func _shut_handle() -> void:
 
 
 func _climb_in() -> void:
+	Finale.of(self).bring_lamp() # Nobody can fetch it once the lid is shut.
 	state = ENTERING
 	var from := player().camera.global_transform
 	_station.aim(from)

@@ -51,6 +51,7 @@ var _throne_solid: StaticBody3D
 
 func prepare() -> void:
 	rose.prepare()
+	FinalePoem.warm()
 
 
 func focus() -> Vector3:

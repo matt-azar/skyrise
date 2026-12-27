@@ -1,6 +1,6 @@
 class_name FinaleCantoWords
 extends Control
-## Sets the name and the first lines of a canto, white on black, for FinaleCanto to cut.
+## Sets the name and some lines of a canto, white on black, for FinaleCanto to cut.
 
 const DOTS := FinaleCanto.DOTS
 const LARGEST := 0.056 ## Of the type, in meters.
@@ -23,7 +23,7 @@ func _init() -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
 
 
-func lay_out(of: String, canto: int, count: int, meters: Vector2, head: float) -> void:
+func lay_out(of: String, canto: int, count: int, meters: Vector2, head: float, from := 0) -> void:
 	part = of
 	size = meters * DOTS
 	_head = head * DOTS
@@ -32,7 +32,7 @@ func lay_out(of: String, canto: int, count: int, meters: Vector2, head: float) -
 	_type.base_font = Lettering.font("garamond")
 	_type.variation_embolden = 0.5 # A chisel is wider than a pen.
 	var all := FinalePoem.lines(part, canto)
-	var shown: Array = all.slice(0, count)
+	var shown: Array = all.slice(from, from + count)
 	var room := size - Vector2(0, _head)
 	points = int(LARGEST * DOTS)
 	while points > SMALLEST * DOTS and (_widest(shown) > room.x or _set_rows(shown, room.x) > room.y):

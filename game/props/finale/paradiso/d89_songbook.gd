@@ -11,6 +11,10 @@ var _marks: MultiMesh
 var _written := 0
 
 
+func prepare() -> void:
+	FinalePoem.warm()
+
+
 func _ready() -> void:
 	add_to_group(&"d89_listeners")
 	var hall := D89Hall.of(self)

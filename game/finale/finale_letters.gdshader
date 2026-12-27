@@ -15,6 +15,7 @@ uniform float metal : hint_range(0.0, 1.0) = 0.0;
 uniform float shine = 0.0;
 uniform float faint = 0.03; // What can be read of them without any light.
 uniform vec2 seen = vec2(1.0);
+uniform float shown : hint_range(0.0, 1.0) = 1.0; // At 0 the stone is blank.
 
 varying vec3 at;
 varying mat3 turn;
@@ -51,5 +52,5 @@ void fragment() {
 	ROUGHNESS = roughness;
 	METALLIC = metal;
 	EMISSION = color * light + color * finale_key_a_color.rgb * glint * seen.x + color * faint;
-	ALPHA = smoothstep(0.3, 0.7, ink(UV));
+	ALPHA = smoothstep(0.3, 0.7, ink(UV)) * shown;
 }

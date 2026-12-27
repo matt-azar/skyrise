@@ -31,6 +31,7 @@ const SAVE_TIME_EVERY := 10.0
 const HEAVY := 0.62 ## How fast the player walks on the first terrace, compared to usual.
 const LIGHT := 1.2 ## And once all seven marks are gone.
 const LEAP := 4.2
+const LEFT_BEHIND := 8.0 ## Meters to a lamp that comes back by itself once the act is done.
 
 const OPEN := "finale:open"
 const DONE := "finale:done"
@@ -189,6 +190,8 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if not _game.playing or not _game.floors.is_complete:
 		return
+	if _on_the_way and not is_instance_valid(_lamp) and Facts.has(LAMP) and not Facts.has(LAMP_OUT): # What it stood on is gone.
+		_show_lamp()
 	_spent += delta
 	if _spent >= SAVE_TIME_EVERY and _game.elevator.destination == 0 and not includes(_game.floors.level):
 		var id := SECONDS + String(Building.stop_at(_game.floors.level).floor)
@@ -217,6 +220,8 @@ func finish(level: int) -> void:
 		_sound("finale_mark", -12.0)
 	_carry_weight()
 	_arrange()
+	if is_instance_valid(_lamp) and _lamp.is_down() and _lamp.global_position.distance_to(_game.player.global_position) > LEFT_BEHIND:
+		bring_lamp() # Many acts take the player where they can't go back from.
 	news.emit(&"act_done")
 	_game.store()
 
@@ -235,9 +240,17 @@ func take_lamp() -> void:
 	_show_lamp()
 
 
+## Puts the lamp back in the player's hand, wherever it stands.
+func bring_lamp() -> void:
+	if is_instance_valid(_lamp) and _lamp.is_down() and not _lamp.is_going_out:
+		_lamp.queue_free()
+		_lamp = null
+		_show_lamp()
+
+
 func put_out_lamp() -> void:
 	Facts.put(LAMP_OUT, true, ["finale"])
-	if _lamp != null:
+	if is_instance_valid(_lamp):
 		_lamp.go_out()
 	news.emit(&"lamp_out")
 
@@ -374,6 +387,7 @@ func _on_floor_changed() -> void:
 	_on_the_way = includes(_game.floors.level)
 	if was or _on_the_way:
 		_carry_weight()
+		bring_lamp() # It doesn't stay behind on the level before.
 		_show_lamp()
 
 
@@ -392,10 +406,13 @@ func _carry_weight() -> void:
 
 func _show_lamp() -> void:
 	var wanted := _on_the_way and Facts.has(LAMP) and not Facts.has(LAMP_OUT)
+	if not is_instance_valid(_lamp):
+		_lamp = null
 	if wanted and _lamp == null:
 		_lamp = FinaleLamp.new()
 		_game.player.camera.add_child(_lamp)
 	elif not wanted and _lamp != null and not _lamp.is_going_out:
+		_lamp.forget()
 		_lamp.queue_free()
 		_lamp = null
 	if _lamp != null:

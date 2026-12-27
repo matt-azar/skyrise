@@ -125,3 +125,43 @@ func test_finale_is_saved() -> void:
 	equal(Finale.given_up(), "arcade", "the floor given up")
 	check(not game.elevator.visible, "an elevator on a level without one")
 	await end_finale()
+
+
+func _lamp() -> FinaleLamp:
+	return finale()._lamp
+
+
+## The lamp is put down with Q and picked up again, and nobody can leave it behind for good.
+func test_finale_lamp_is_put_down() -> void:
+	await start_finale(-12)
+	var player := game.player
+	check(not _lamp().is_down(), "the lamp isn't in the hand at first")
+	player.pitch = -0.4
+	await physics_frames(3)
+	await press(&"extra")
+	check(_lamp().is_down(), "Q doesn't put the lamp down")
+	check(player.station == null, "putting it down began something else")
+	await physics_frames(40)
+	var off := _lamp().global_position - player.global_position
+	check(absf(off.y - FinaleLamp.FOOT) < 0.5, "the lamp stands %.2f m from the player's feet" % off.y)
+	check(Vector2(off.x, off.z).length() < 1.2, "the lamp is out of reach")
+	await look_at_point(_lamp().global_position)
+	equal(player.target, _lamp().get_node(^"PickUp"), "what can be picked up")
+	await use(player.target, "the lamp")
+	await physics_frames(3)
+	check(not _lamp().is_down(), "the lamp isn't in the hand again")
+	# What the hands carry goes first.
+	var ice := Held.new()
+	ice.title = "Ice"
+	Hands.of(player).take(ice)
+	await press(&"extra")
+	check(Hands.of(player).item == null and not _lamp().is_down(), "Q put down the lamp before what was carried")
+	# Doing the act far from it, or going on, brings it back.
+	await press(&"extra")
+	check(_lamp().is_down(), "the lamp can't be put down again")
+	await go_to(-13)
+	check(is_instance_valid(_lamp()) and not _lamp().is_down(), "the lamp stayed on the level before")
+	await go_to(81)
+	await press(&"extra")
+	check(not _lamp().is_down(), "on 81 Q is for the eyes")
+	await end_finale()
