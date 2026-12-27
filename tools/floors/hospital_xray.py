@@ -153,7 +153,7 @@ KINDS = {
     "hospital_xray_bench": prop(bench, script=X + "bench", lods=True), "hospital_xray_trays": prop(trays, script=X + "trays", lods=True), "hospital_xray_line": prop(line, script=X + "line"), "hospital_xray_dark": prop([b(.20, .28, .012, 0, -.14, .006, MILK, .008), b(.21, .008, .014, 0, .10, .006, COBALT, .003)], script=X + "dark"),
     "hospital_xray_light_box_small": prop(light_box(1, 1), script=X + "light_box"), "hospital_xray_light_box_pair": prop(light_box(2, 1), script=X + "light_box"), "hospital_xray_light_bank": prop(light_box(8, 2), script=X + "light_box"),
     "hospital_xray_quiz": prop(quiz, script=X + "quiz"), "hospital_xray_files": prop(files, script=X + "files"), "hospital_xray_reading_desk": prop(reading),
-    "hospital_xray_stereo": prop([], script=X + "stereo"), "hospital_xray_recorder": prop([], script=X + "recorder"), "hospital_xray_desk_lamp": prop([cyl(.17, .016, 0, 0, 0, COBALT), tube([[0, 0, 0], [0, .24, 0], [0, .33, .05], [0, .36, .13]], .008, CHROME, 0, .01, 0)], script=X + "desk_lamp"),
+    "hospital_xray_stereo": prop([], script=X + "stereo"), "hospital_xray_recorder": prop([], script=X + "recorder"), "hospital_xray_desk_lamp": prop([cyl(.17, .016, 0, 0, 0, COBALT), tube(bent([[0, 0, 0], [0, .24, 0], [0, .33, .05], [0, .36, .13]]), .008, CHROME, 0, .01, 0)], script=X + "desk_lamp"),
     "hospital_xray_chair": prop(chair, seats=[seat(0, .5, 0)]), "hospital_xray_stool": prop(stool, seats=[seat(0, .59, 0)]),
     "hospital_xray_globe": prop(globe(0, H, 0)),
 }

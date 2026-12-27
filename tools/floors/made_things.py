@@ -119,3 +119,14 @@ def parcel(w, h, d, x, y, z, yaw=0, tone=None):
 def seat(name, x=0, y=0, z=0, yaw=0, size=None):
     """A chair, a bench or a couch from tools/assets/seat_things.py. It is only seen: give it a `hit` as well."""
     return stored(name, *(size or extent(name, "seat_things")), x, y, z, yaw, kit="seat_things")
+
+
+def bent(points, steps=4):
+    """A path for `tube` with its corners eased, as Shapes.bent does: a lamp's neck, a hose."""
+    path = []
+    for i in range(len(points) - 1):
+        before, a, c, after = points[max(i - 1, 0)], points[i], points[i + 1], points[min(i + 2, len(points) - 1)]
+        for k in range(steps):
+            t = k / steps
+            path.append([round(.5 * (2 * q + (r - p) * t + (2 * p - 5 * q + 4 * r - u) * t * t + (3 * q - p - 3 * r + u) * t ** 3), 5) for p, q, r, u in zip(before, a, c, after)])
+    return path + [list(points[-1])]

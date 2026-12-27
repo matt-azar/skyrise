@@ -28,7 +28,7 @@ TUBE, FLOOD, WARM, STRANGE = "#eef0e0", "#ffe6bd", "#ffd09a", "#b9a2ff"
 DOOR = "#a39c86 r0.45 m0.15"
 
 
-from made_things import carton, file_box, parcel, seat, standing_book, stored
+from made_things import bent, carton, file_box, parcel, seat, standing_book, stored
 
 
 def door(id, at, w=0.95, h=2.1, mat=DOOR): return {"id": id, "kind": "door", "at": at, "width": w, "height": h, "material": mat}

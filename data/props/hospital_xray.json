@@ -688,7 +688,7 @@
     ]},
     "hospital_xray_desk_lamp": {"script": "res://game/props/hospital/xray_desk_lamp.gd", "boxes": [
       {"size": [0.17, 0.016, 0.17], "at": [0, 0, 0], "material": "#17307f r0.22", "solid": false, "shape": "cylinder"},
-      {"size": [0.01, 0.36, 0.26], "at": [0, 0.01, 0], "material": "#b9bcbc r0.28 m0.85", "radius": 0.008, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.24, 0], [0, 0.33, 0.05], [0, 0.36, 0.13]], "sides": 8}
+      {"size": [0.01, 0.36, 0.26], "at": [0, 0.01, 0], "material": "#b9bcbc r0.28 m0.85", "radius": 0.008, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.0466, -0.0012], [0, 0.1144, -0.0031], [0, 0.1849, -0.0035], [0, 0.24, 0], [0, 0.2745, 0.0083], [0, 0.2981, 0.02], [0, 0.3152, 0.0342], [0, 0.33, 0.05], [0, 0.3424, 0.0698], [0, 0.3506, 0.0931], [0, 0.356, 0.1149], [0, 0.36, 0.13]], "sides": 8}
     ]},
     "hospital_xray_chair": {"merge": true, "seats": [{"at": [0, 0.5, 0], "size": [0.5, 1.0, 0.8]}], "boxes": [
       {"size": [0.46, 0.06, 0.44], "at": [0, 0.44, 0], "material": "#4c1712 r0.5", "radius": 0.026, "solid": false},
