@@ -26,7 +26,7 @@ const FITS_WITHIN := 1.75 ## Meters from the empty place. There the stone goes i
 const STONES: Array[Vector3] = [Vector3(3.3, 3.0, 0.4), Vector3(1.9, 4.7, 1.9), Vector3(3.5, 4.6, 3.3), Vector3(4.6, 4.75, 5.0)] # s, out, turn.
 const LIES: Array[Vector4] = [Vector4(0.711, -0.290, -0.641, 0.254), Vector4(0.321, -0.532, -0.783, 0.233), Vector4(-0.310, 0.950, 0.030, 0.220), Vector4(0.608, -0.778, -0.160, 0.230)] ## Which way the flat side looks that each one lies on, and how far that is from its middle.
 const SUNK := 0.05 # Meters of it in the ground.
-const BENT: Array[Vector3] = [Vector3(7.4, 5.1, 0.0), Vector3(11.7, 5.2, 0.2), Vector3(16.0, 5.05, -0.1), Vector3(20.6, 5.2, 0.1), Vector3(25.1, 5.1, 0.0), Vector3(29.4, 5.2, -0.15), Vector3(33.9, 5.05, 0.1), Vector3(38.2, 5.15, 0.0), Vector3(42.4, 5.1, 0.15)]
+const BENT: Array[Vector3] = [Vector3(7.4, 4.7, 0.0), Vector3(11.7, 4.8, 0.2), Vector3(16.0, 4.65, -0.1), Vector3(20.6, 4.8, 0.1), Vector3(25.1, 4.7, 0.0), Vector3(29.4, 4.8, -0.15), Vector3(33.9, 4.65, 0.1), Vector3(38.2, 4.75, 0.0), Vector3(42.4, 4.5, 0.15)]
 const BURDEN := 0.72 ## Walking speed under the stone, compared to without.
 const DAWN := {"high": "#11276a", "middle": "#3d62b4", "low": "#a59cc4", "band": "#ff6c30", "band_bright": 2.1, "band_high": 0.075, "bright": 0.8, "sun_way": [0.77, -0.05, 0.64], "sun_color": "#ffc27a", "sun_bright": 0.0,
 	"stars": 0.55, "four_stars": 1.0, "cirrus": 0.42, "heaps": 0.46, "heaps_high": 0.075, "cloud_light": "#ff9a7c", "cloud_shade": "#44467c", "water": "#0c2340"}

@@ -12,6 +12,7 @@
     {"id": "pit", "kind": "b17_pit", "at": [0, 0]},
     {"id": "monks", "kind": "b17_monks", "at": [0, 0]},
     {"id": "back", "kind": "finale_gate", "at": [-36.4102, 94.8518], "y": 14, "yaw": 159, "set": {"leads_to": -16, "stone": "#5f636b"}},
+    {"id": "back_footing", "kind": "finale_footing", "at": [-36.4102, 94.8518], "y": 14, "yaw": 159, "set": {"stone": "#5f636b"}},
     {"id": "on", "kind": "finale_gate", "at": [7.8938, 2.5648], "y": -23.2, "yaw": 72, "set": {"leads_to": -18, "guards": false, "stone": "#666a72"}},
     {"id": "act", "kind": "b17_cloak", "at": [0, 0]},
     {"id": "canto_18", "kind": "finale_canto", "at": [3.6057, 98.3339], "y": 0, "yaw": 350.1, "set": {"part": "inferno", "canto": 18, "stone": "#70757d"}},

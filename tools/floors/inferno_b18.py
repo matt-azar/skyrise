@@ -28,7 +28,7 @@ def build():
     script = lambda name: {"script": f"res://game/props/finale/inferno/{name}.gd", "boxes": []}
     cantos = [P("canto_31", "finale_canto", 4.6, -124.6, 235, 1.05, part="inferno", canto=31), P("canto_32", "finale_canto", 8.2, -153.5, 305, -.02, part="inferno", canto=32),
               P("canto_33", "finale_canto", -3.4, -204.5, 50, -.04, part="inferno", canto=33), P("canto_34", "finale_canto", 3.4, -220.5, 310, -.04, part="inferno", canto=34)]
-    props = [ground, P("lake", "b18_lake", 0, 0), P("cave", "b18_cave", 0, 0), P("act", "b18_climb", 0, 0), gate(-18, -1, (gx, gz), 180, gy, stone="#646c78"),
+    props = [ground, P("lake", "b18_lake", 0, 0), P("cave", "b18_cave", 0, 0), P("act", "b18_climb", 0, 0), *footed(gate(-18, -1, (gx, gz), 180, gy, stone="#646c78")),
              P("horn", "b18_horn", *mouth, 0, horn[0][1] + 1.6), P("alberigo", "b18_tears", friar[0], friar[1], 118),
              P("line", "b18_line", 0, 2.24, 0, 3.65),
              P("glass_1", "b18_glass", 3.2, -160.5, 20, which=0), P("glass_2", "b18_glass", -1.9, -189.5, 200, which=1), P("glass_3", "b18_glass", 2.4, -218.5, 100, which=2, figure="b18_supine", deep=1.0),

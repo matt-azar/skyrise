@@ -47,5 +47,5 @@ def build():
           *[(f"grow_{g}", (ring[0], ring[2]), 0, 0, 1.67, {"station": "Generated/Props/Act/Station", "use": True, "call": ["show_at", "grow", g / 100]}) for g in (6, 22, 45, 80, 90)],
           seen("done_ring", (ring[0] - 5.0, ring[2] - 10.4), (ring[0], 6.4, ring[2]), done=True), seen("done_stair", (ring[0] - 4.4, ring[2] - 4.2), (ring[0] + 0.6, 3.2, ring[2]), done=True))
     cantos = [P(f"canto_{n}", "finale_canto", x, z, yaw, y, part="purgatorio", canto=n) for n, x, y, z, yaw in data["cantos"]]
-    level(85, 30, [], [], [ground, heavens(), gate(85, -1, (back[0], back[2]), back[3], 0), gate(85, 1, (on[0], on[2]), on[3], on[1]), P("orchard", "p85_orchard", 0, 0), P("finds", "p85_finds", 0, 0), P("act", "p85_planting", 0, 0), *cantos], [],
+    level(85, 30, [], [], [ground, heavens(), gate(85, -1, (back[0], back[2]), back[3], 0), *footed(gate(85, 1, (on[0], on[2]), on[3], on[1])), P("orchard", "p85_orchard", 0, 0), P("finds", "p85_finds", 0, 0), P("act", "p85_planting", 0, 0), *cantos], [],
           kinds={"p85_orchard": {"script": "res://game/props/finale/purgatorio/p85_orchard.gd", "boxes": []}, "p85_finds": {"script": "res://game/props/finale/purgatorio/p85_finds.gd", "boxes": []}, "p85_planting": {"script": "res://game/props/finale/purgatorio/p85_planting.gd", "boxes": []}})

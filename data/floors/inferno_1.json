@@ -53,7 +53,7 @@
     {"id": "on", "kind": "finale_gate", "at": [0, 238], "yaw": 180, "set": {"leads_to": -11, "stone": "#4a5146"}},
     {"id": "canto_1", "kind": "finale_canto", "at": [-2.5, 5], "y": -0.02, "yaw": 80, "set": {"part": "inferno", "canto": 1}},
     {"id": "canto_2", "kind": "finale_canto", "at": [-3.2, 20.5], "y": -0.6, "yaw": 80, "set": {"part": "inferno", "canto": 2}},
-    {"id": "canto_3", "kind": "finale_canto", "at": [3.7, 55], "y": -3.05, "yaw": 268, "set": {"part": "inferno", "canto": 3, "key_a": 0.0, "ink": "#ffffff", "stone": "#8c8f8a"}},
+    {"id": "canto_3", "kind": "finale_canto", "at": [3.7, 55], "y": -3.2, "yaw": 268, "set": {"part": "inferno", "canto": 3, "key_a": 0.0, "ink": "#ffffff", "stone": "#8c8f8a"}},
     {"id": "canto_4", "kind": "finale_canto", "at": [3, 180.5], "y": -0.03, "yaw": 205, "set": {"part": "inferno", "canto": 4, "stone": "#a9afa4"}},
     {"id": "poets", "kind": "b10_circle", "at": [-6.2, 196.5], "y": 0.02},
     {"id": "master", "kind": "b10_figure", "at": [-11.2, 206], "y": 0.02, "yaw": 70, "set": {"figure": "b10_master", "seat": 0.42}},

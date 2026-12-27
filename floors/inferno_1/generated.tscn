@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 5077d7c144446ca3f46f0040f2840601 as 10efb6880d4c4cdedc96ce9ef2201559
+; built from ff36d95fb9a5646817ba21c191f2cde3 as 1b919af4b2c1488d426ad9679bd7ce4a
 
 [ext_resource type="Material" path="res://art/materials/cathedral_ashlar.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/cathedral_flags.tres" id="ext_2"]
@@ -2702,7 +2702,7 @@ transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.1736
 canto = 2
 
 [node name="Canto3" parent="Props" unique_id=635832496 instance=ExtResource("ext_19")]
-transform = Transform3D(-0.034899287, 0, -0.99939084, 0, 1, 0, 0.99939084, 0, -0.034899287, 3.7, -3.05, 55)
+transform = Transform3D(-0.034899287, 0, -0.99939084, 0, 1, 0, 0.99939084, 0, -0.034899287, 3.7, -3.2, 55)
 canto = 3
 stone = "#8c8f8a"
 ink = "#ffffff"

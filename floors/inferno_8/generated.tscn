@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from fe4fb5a6611bebfc016699e15a517285 as 61d87d5a4682e9b986602fd3c7c4eb73
+; built from 517c3968f99c1d29df6a31e058ae19e7 as 7c83d8280c4e1877fcb59989f3e6e979
 
 [ext_resource type="PackedScene" path="res://game/props/generated/b17_cloak.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/b17_find.tscn" id="ext_2"]
@@ -8,8 +8,9 @@
 [ext_resource type="PackedScene" path="res://game/props/generated/b17_pit.tscn" id="ext_5"]
 [ext_resource type="PackedScene" path="res://game/props/generated/b17_ulysses.tscn" id="ext_6"]
 [ext_resource type="PackedScene" path="res://game/props/generated/finale_canto.tscn" id="ext_7"]
-[ext_resource type="PackedScene" path="res://game/props/generated/finale_gate.tscn" id="ext_8"]
-[ext_resource type="PackedScene" path="res://game/props/generated/finale_ground.tscn" id="ext_9"]
+[ext_resource type="PackedScene" path="res://game/props/generated/finale_footing.tscn" id="ext_8"]
+[ext_resource type="PackedScene" path="res://game/props/generated/finale_gate.tscn" id="ext_9"]
+[ext_resource type="PackedScene" path="res://game/props/generated/finale_ground.tscn" id="ext_10"]
 
 [node name="Inferno8" type="Node3D" unique_id=1016289693]
 
@@ -19,18 +20,22 @@
 
 [node name="Props" type="Node3D" parent="." unique_id=1279332406]
 
-[node name="Ground" parent="Props" unique_id=812571767 instance=ExtResource("ext_9")]
+[node name="Ground" parent="Props" unique_id=812571767 instance=ExtResource("ext_10")]
 
 [node name="Pit" parent="Props" unique_id=2085547861 instance=ExtResource("ext_5")]
 
 [node name="Monks" parent="Props" unique_id=1268059664 instance=ExtResource("ext_4")]
 
-[node name="Back" parent="Props" unique_id=103090393 instance=ExtResource("ext_8")]
+[node name="Back" parent="Props" unique_id=103090393 instance=ExtResource("ext_9")]
 transform = Transform3D(-0.93358046, 0, 0.35836792, 0, 1, 0, -0.35836792, 0, -0.93358046, -36.4102, 14, 94.8518)
 leads_to = -16
 stone = "#5f636b"
 
-[node name="On" parent="Props" unique_id=583800485 instance=ExtResource("ext_8")]
+[node name="BackFooting" parent="Props" unique_id=1953283695 instance=ExtResource("ext_8")]
+transform = Transform3D(-0.93358046, 0, 0.35836792, 0, 1, 0, -0.35836792, 0, -0.93358046, -36.4102, 14, 94.8518)
+stone = "#5f636b"
+
+[node name="On" parent="Props" unique_id=583800485 instance=ExtResource("ext_9")]
 transform = Transform3D(0.30901697, 0, 0.95105654, 0, 1, 0, -0.95105654, 0, 0.30901697, 7.8938, -23.2, 2.5648)
 leads_to = -18
 stone = "#666a72"

@@ -1,12 +1,13 @@
 [gd_scene format=3]
-; built from cd49bb39e7d9e2d9d64a5721111c402f as 501d0dccb5d233e08d85a8f0ea572999
+; built from 9b317cb07cfe52458fd5b9261d2e9f07 as 1a15fc2aba0ae140bec8d675372c6a25
 
 [ext_resource type="PackedScene" path="res://game/props/generated/b12_feast.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/b12_feeding.tscn" id="ext_2"]
 [ext_resource type="PackedScene" path="res://game/props/generated/b12_people.tscn" id="ext_3"]
 [ext_resource type="PackedScene" path="res://game/props/generated/finale_canto.tscn" id="ext_4"]
-[ext_resource type="PackedScene" path="res://game/props/generated/finale_gate.tscn" id="ext_5"]
-[ext_resource type="PackedScene" path="res://game/props/generated/finale_ground.tscn" id="ext_6"]
+[ext_resource type="PackedScene" path="res://game/props/generated/finale_footing.tscn" id="ext_5"]
+[ext_resource type="PackedScene" path="res://game/props/generated/finale_gate.tscn" id="ext_6"]
+[ext_resource type="PackedScene" path="res://game/props/generated/finale_ground.tscn" id="ext_7"]
 
 [node name="Inferno3" type="Node3D" unique_id=1016289688]
 
@@ -16,14 +17,18 @@
 
 [node name="Props" type="Node3D" parent="." unique_id=1279332406]
 
-[node name="Ground" parent="Props" unique_id=812571767 instance=ExtResource("ext_6")]
+[node name="Ground" parent="Props" unique_id=812571767 instance=ExtResource("ext_7")]
 
-[node name="Back" parent="Props" unique_id=103090393 instance=ExtResource("ext_5")]
+[node name="Back" parent="Props" unique_id=103090393 instance=ExtResource("ext_6")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.12, 23.5)
 leads_to = -11
 stone = "#6f675c"
 
-[node name="On" parent="Props" unique_id=583800485 instance=ExtResource("ext_5")]
+[node name="BackFooting" parent="Props" unique_id=1953283695 instance=ExtResource("ext_5")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.12, 23.5)
+stone = "#6f675c"
+
+[node name="On" parent="Props" unique_id=583800485 instance=ExtResource("ext_6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -47.8)
 leads_to = -13
 stone = "#7d7058"

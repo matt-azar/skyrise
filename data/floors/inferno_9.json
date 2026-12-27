@@ -18,6 +18,7 @@
     {"id": "cave", "kind": "b18_cave", "at": [0, 0]},
     {"id": "act", "kind": "b18_climb", "at": [0, 0]},
     {"id": "back", "kind": "finale_gate", "at": [0, -120.5], "y": 1.2, "yaw": 180, "set": {"leads_to": -17, "stone": "#646c78"}},
+    {"id": "back_footing", "kind": "finale_footing", "at": [0, -120.5], "y": 1.2, "yaw": 180, "set": {"stone": "#646c78"}},
     {"id": "horn", "kind": "b18_horn", "at": [-10.8816, -125.0289], "y": 2.2},
     {"id": "alberigo", "kind": "b18_tears", "at": [3.1, -211.5], "yaw": 118},
     {"id": "line", "kind": "b18_line", "at": [0, 2.24], "y": 3.65},

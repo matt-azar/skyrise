@@ -610,6 +610,10 @@ def by_the_stone(x, z):
     return np.hypot(*(np.array([x, z]) - a - t * (b - a))) < 1.3
 
 
+ROUND = [(r * np.cos(way), r * np.sin(way)) for r in (0.16, 0.3) for way in np.linspace(0, 2 * np.pi, 8, endpoint=False)]
+UNEVEN = 0.42 # Meters between the highest and lowest ground under someone's hem.
+
+
 def settle():
     """Sets those who wait and run on the shore as it was carved, which is plainer than what `places` measured."""
     import struct
@@ -633,22 +637,34 @@ def settle():
     whole = (b[:, 0] - a[:, 0]) * (c[:, 2] - a[:, 2]) - (b[:, 2] - a[:, 2]) * (c[:, 0] - a[:, 0])
     whole[np.abs(whole) < 1e-9] = np.inf
 
-    def ground(x, y, z):
+    def ground(x, y, z, none=None): # `none` where there is nothing near that height.
         u = ((x - a[:, 0]) * (c[:, 2] - a[:, 2]) - (z - a[:, 2]) * (c[:, 0] - a[:, 0])) / whole
         w = ((b[:, 0] - a[:, 0]) * (z - a[:, 2]) - (b[:, 2] - a[:, 2]) * (x - a[:, 0])) / whole
         hit = (u >= 0) & (w >= 0) & (u + w <= 1) & np.isfinite(whole)
         up = (a[:, 1] + u * (b[:, 1] - a[:, 1]) + w * (c[:, 1] - a[:, 1]))[hit]
-        return up[np.abs(up - y).argmin()] if len(up) and np.abs(up - y).min() < 1.2 else y
+        return up[np.abs(up - y).argmin()] if len(up) and np.abs(up - y).min() < 1.2 else y if none is None else none
 
     for n, line in enumerate(lines):
         key = line.split(":")[0].strip('"')
         if key in ("waiting", "running"):
-            rows, moved = json.loads(line.rstrip(",").split(":", 1)[1]), []
+            rows, moved, left = json.loads(line.rstrip(",").split(":", 1)[1]), [], []
             for row in rows:
+                flat = lambda x, z: float(np.ptp([ground(x + i, row[2], z + k, 99.0) for i, k in ROUND] + [ground(x, row[2], z, -99.0)])) # A gap in the ground counts as very uneven.
+                if key == "waiting" and flat(row[1], row[3]) > UNEVEN: # A hem hangs beside a boulder's edge.
+                    near = [(flat(x, z), x, z) for x, z in ((row[1] + far * np.cos(way), row[3] + far * np.sin(way)) for far in (0.3, 0.5, 0.7, 0.9) for way in np.linspace(0, 2 * np.pi, 12, endpoint=False))
+                            if all(other is row or np.hypot(x - other[1], z - other[3]) > 0.62 for other in rows)]
+                    best = next((spot for spot in near if spot[0] < UNEVEN * 0.7), None)
+                    if best is None:
+                        print("no even ground for", row[0], row[1:4])
+                        continue
+                    print("moved", row[0], row[1:4], "to", np.round(best[1:], 2))
+                    row[1], row[3] = round(float(best[1]), 2), round(float(best[2]), 2)
                 under = [ground(row[1] + i, row[2], row[3] + k) for i, k in ((0, 0), (0.13, 0), (-0.13, 0), (0, 0.13), (0, -0.13))]
                 y = round(float(max(min(under), under[0] - 0.14)) - 0.02, 2) # On a slope the lower foot stands, and the other sinks in.
                 moved.append(abs(y - row[2]))
                 row[2] = y
+                left.append(row)
+            rows = left
             lines[n] = f'"{key}": {json.dumps(rows, separators=(",", ":"))}' + ("," if line.endswith(",") else "")
             print("settle", key, len(rows), "moved by up to", round(max(moved), 2))
     path.write_text("\n".join(lines))
@@ -774,7 +790,7 @@ def places():
     stands = knots([(-3.4, 94, 3, 0.9, 1.2), (8.4, 96.5, 3, 0.9, 1.0), (-2.6, 101, 4, 1.0, 1.4), (8.8, 103.5, 4, 1.0, 1.3), (-7, 98, 7, 2.2, 3.0), (13, 100, 7, 2.2, 3.0), (-9, 107, 6, 2.0, 2.0), (14, 108, 6, 2.0, 2.0)], lambda x, z: abs(x - 2.7) > 3.6)
     river = [[str(dice.choice(["b10_wait_b", "b10_hood", "b10_weep", "b10_wait_c", "b10_reach"])) + ("" if abs(x - 2.7) < 7 else "_far"), round(x, 2), round(WATER - dice.uniform(0.55, 1.15), 2), round(z, 2), round(dice.normal(0, 16), 1), round(dice.uniform(0.95, 1.1), 2)] for x, z in stands]
     made = {"way": [[float(a), float(b)] for a, b in WAY], "water": WATER, "gate": GATE, "gate_floor": GATE_FLOOR, "jetty": JETTY, "landing": LANDING, "far_landing": FAR_LANDING, "stream": STREAM, "walls": WALLS, "house": HOUSE, "on": ON,
-            "twigs": ends.round(2).tolist(), "train": [round(TRAIN[0], 2), round(float(foot(shore, [TRAIN[0]], [TRAIN[1]], -4.5, 2)[0]), 2), TRAIN[1]],
+            "twigs": ends.round(2).tolist(), "train": [round(TRAIN[0], 2), round(float(foot(shore, [TRAIN[0]], [TRAIN[1]], -4.5, 2)[0]) - 0.14, 2), TRAIN[1]],
             "waiting": crowd(shore, waiting, lambda x, z: (2.7, 66 + abs(x) * 0.2), -4.6, 1.5, rags, lambda x, z: np.hypot(x, z - 60) < 9.2, NEAR), "running": running, "river": river,
             "ghosts": crowd(land, ghosts, lambda x, z: (0, z - 7), -4, 1, quiet, lambda x, z: abs(x) < 8, FAR, 40), "grass": grow(grass) + grow(sparse, -4, -1.5), "flowers": grow(flowers) + grow(early, -4, -1.5),
             "cypresses": [[x, round(float(foot(land, [x], [z], -4, 1.5)[0]), 2), z, high] for x, z, high in CYPRESSES]}

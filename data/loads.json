@@ -4787,6 +4787,7 @@
     "res://art/models/finale_rock/purgatorio_hand.glb"
   ],
   "purgatorio_3": [
+    "res://art/models/finale_rock/gate_foot.glb",
     "res://art/models/finale_figures/p82_first.glb",
     "res://art/models/finale_figures/p82_led_a.glb",
     "res://art/models/finale_figures/p82_led_b.glb",
@@ -4915,6 +4916,7 @@
     "res://art/models/finale_rock/purgatorio_hand.glb"
   ],
   "purgatorio_6": [
+    "res://art/models/finale_rock/gate_foot.glb",
     "res://art/models/finale_rock/gate_purgatorio.glb",
     "res://art/models/finale_figures/standing_robed.glb",
     "res://art/models/finale_rock/slab_purgatorio.glb",
@@ -5160,6 +5162,7 @@
     "res://art/fonts/garamond.ttf"
   ],
   "inferno_9": [
+    "res://art/models/finale_rock/gate_foot.glb",
     "res://art/textures/finale_ice/cracks.png",
     "res://art/textures/finale_ice/frost.png",
     "res://game/props/finale/inferno/b18_titan.gdshader",
@@ -5215,6 +5218,7 @@
     "res://art/fonts/garamond.ttf"
   ],
   "inferno_8": [
+    "res://art/models/finale_rock/gate_foot.glb",
     "res://art/models/finale_rock/b17_span_whips.glb",
     "res://art/models/finale_rock/b17_span_whips_far.glb",
     "res://art/models/finale_rock/b17_span_filth.glb",
@@ -5394,6 +5398,7 @@
     "res://art/fonts/garamond.ttf"
   ],
   "inferno_5": [
+    "res://art/models/finale_rock/gate_foot.glb",
     "res://game/props/finale/inferno/b14_water.gdshader",
     "res://art/textures/greenhouse_moss/color.jpg",
     "res://game/props/finale/inferno/b14_iron.gdshader",
@@ -5482,6 +5487,7 @@
     "res://art/fonts/garamond.ttf"
   ],
   "inferno_3": [
+    "res://art/models/finale_rock/gate_foot.glb",
     "res://art/models/finale_rock/gate_inferno.glb",
     "res://art/models/finale_figures/standing_hooded.glb",
     "res://art/models/finale_rock/slab_inferno.glb",

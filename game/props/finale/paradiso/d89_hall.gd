@@ -230,10 +230,10 @@ func _add_reliefs() -> void:
 		for k: int in who.size():
 			var figure := FinaleFigures.one(who[k] as String, marble)
 			figure.scale = Vector3(1.42, 1.42, 0.62)
-			figure.position = Vector3(0.0, 0.4, -0.12)
+			figure.position = Vector3(0.0, 0.16, -0.12)
 			if who.size() == 2:
 				var he: bool = who[k] == "d89_he"
-				figure.position = Vector3(-0.36 if he else 0.34, 0.4, -0.16 if he else -0.02)
+				figure.position = Vector3(-0.36 if he else 0.34, 0.16, -0.16 if he else -0.02)
 				figure.scale = Vector3(1.12, 1.35, 0.55)
 			elif who[k] == "d89_cunizza":
 				figure.position.x = 0.52
