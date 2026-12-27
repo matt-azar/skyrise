@@ -8,6 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floor_kit import *
+from made_things import nearest_cover, standing_book
 
 LEVEL = 69
 H = 2.9 # Ceilings

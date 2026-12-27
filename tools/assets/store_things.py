@@ -14,6 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "blender"))
 from clay import *
+import bmesh
 
 CARD, OAK, LEATHER, CLOTH = "airport_card ", "lib_model_oak ", "lib_model_leather ", "lib_model_cloth "
 IRON, STEEL, BRASS = "#1c1d1d r0.5 m0.6", "#a5a9a8 r0.35 m0.85", "#b8893e r0.35 m0.85"
@@ -587,6 +588,113 @@ def paint_brush():
     return shade([*out, hair], .03, .4, 16)
 
 
+def parcel(tone, w=.3, h=.18, d=.22, seed=0):
+    """A parcel in brown paper, its ends folded in, tied both ways with string and with a label on top."""
+    out = [soft_box(w, h, d, CARD + tone, .006, seed, 3, .007)]
+    for k in (-1, 1):  # The folded ends: a triangle of paper lying on another.
+        x = k * (w / 2 + .0035)
+        out.append(cut_out([(-d * .42, h * .97), (d * .42, h * .97), (0, h * .36)], .0016, CARD + mix(tone, "#ffffff", .07), at=(x, 0, 0), turn=(0, 90, 0)))
+        out.append(cut_out([(-d * .42, h * .03), (0, h * .6), (d * .42, h * .03)], .0016, CARD + dark(tone, .06), at=(x + k * .0014, 0, 0), turn=(0, 90, 0)))
+    e, twine = .0045, "#e6dcc2 r0.95"
+    top = h - .003
+    out.append(tube([(0, top + .002, -d / 2 - e), (0, top + .003, d / 2 + e), (0, .002, d / 2 + e), (0, .002, -d / 2 - e), (0, top + .002, -d / 2 - e)], .0022, twine, sides=5))
+    out.append(tube([(-w / 2 - e - .003, top, 0), (w / 2 + e + .003, top, 0), (w / 2 + e + .003, .002, 0), (-w / 2 - e - .003, .002, 0), (-w / 2 - e - .003, top, 0)], .0022, twine, sides=5))
+    for k in (-1, 1):  # The bow.
+        out.append(tube([(0, top + .004, 0), (k * .022, top + .013, .014), (k * .034, top + .006, .022), (k * .018, top + .004, .006), (0, top + .004, 0)], .0018, twine, smooth=3, sides=5))
+    out.append(box((min(.1, w * .34), .0012, min(.066, d * .3)), (w * .25, top + .0012, d * .26), "#e6dfcd r0.8", turn=(0, -4, 0)))
+    for i in range(3):
+        out.append(box((min(.07, w * .24) * (1, .8, .6)[i], .0006, .004), (w * .24, top + .0025, d * .26 - .014 + i * .013), "#4a4640 r0.8", turn=(0, -4, 0)))
+    return shade(out, .05, .4, 16)
+
+
+def mail_sack(tone, tall=.62, seed=0):
+    """A full canvas sack tied at the neck, standing and slumped, about 0.56 across."""
+    outline = [(0, .004), (.2, .0), (.26, .05), (.285, .16), (.27, .32), (.215, tall - .16), (.12, tall - .085), (.055, tall - .055), (.05, tall - .04), (.085, tall - .012), (.115, tall + .012), (.108, tall + .012), (.04, tall - .035), (0, tall - .04)]
+    thing = lathe(outline, CLOTH + tone, sides=36)
+
+    def how(p):
+        a = math.atan2(p.z, p.x)
+        up = p.y / tall
+        neck = math.exp(-((up - .9) / .1) ** 2)
+        pull = max(0, (up - .45) / .45) if up < .92 else 1
+        r = 1 + .06 * math.sin(a * 9 + seed) * pull + .03 * math.sin(a * 17 + seed * 2) * pull + .16 * (1 - pull) * noise.noise(Vector((math.cos(a) * 1.3 + seed, up * 3, math.sin(a) * 1.3)))
+        x, z = p.x * r, p.z * r
+        slump = .05 * up * up
+        return Vector((x + slump * math.cos(seed), p.y - .05 * (1 - neck) * max(0, up - .3) * (.5 + .5 * math.cos(a - seed)) , z + slump * math.sin(seed)))
+    bend(thing, how)
+    tie = tube([(math.cos(math.tau * i / 14) * .054 + .045 * math.cos(seed), tall - .055, math.sin(math.tau * i / 14) * .054 + .045 * math.sin(seed)) for i in range(15)], .007, "#cfc3a4 r0.95", sides=6)
+    return shade([thing, tie], .12, .65, 20)
+
+
+def settee(tone, cloth, long=1.7, deep=.72):
+    """A buttoned settee with rolled arms, a carved rail and turned feet. Its seat is 0.5 high."""
+    wood, fabric = OAK + tone, CLOTH + cloth
+    out = []
+
+    def pad(size, at, bulge, turn=(0, 0, 0), r=.03, cells=4, buttons=(), sink=.02):
+        """`buttons` are pulled into the face that looks to +Z."""
+        thing = box(size, at, fabric, r=min(r, min(size) * .48), steps=2)
+        modify(thing, "SUBSURF", levels=cells, render_levels=cells, subdivision_type="SIMPLE")
+        w, h, d = size
+
+        def how(p):
+            x, y, z = p.x / w * 2, p.y / h * 2 - 1, p.z / d * 2
+            if size[1] < size[2]:
+                p.y += bulge * (1 - x ** 4) * (1 - z ** 4) * (1 if y > 0 else 0)
+            elif z > .9:
+                p.z += bulge * (1 - x ** 4) * (1 - y ** 4)
+                for bx, by in buttons:
+                    p.z -= sink * math.exp(-math.hypot(p.x - bx, p.y - by) / .035)
+            return p
+        bend(thing, how)
+        modify(thing, "DECIMATE", ratio=min(1, 2600 / max(1, triangles([thing]))) if buttons else min(1, 700 / max(1, triangles([thing]))))
+        out.append(sharpen(thing, 60))
+        return thing
+
+    pad((long - .2, .2, deep - .06), (0, .16, 0), .0, r=.02, cells=1)  # The frame, covered to the seat.
+    for k in (-1, 1):
+        pad(((long - .3) / 2 - .003, .13, deep - .12), (k * (long - .3) / 4, .36, .045), .028, r=.035)
+    spots = [((i - (n - 1) / 2) * .235, y) for y, n in ((.13, 5), (.26, 6), (.39, 5)) for i in range(n)]
+    pad((long - .26, .52, .1), (0, .44, -deep / 2 + .09), .035, (-9, 0, 0), .03, 6, spots)
+    turn = turned(-9, 0, 0)
+    for x, y in spots:
+        at = turn @ game(x, y, .072)
+        out.append(lathe([(.011, 0), (.009, .004), (0, .006)], fabric, at=(at.x, at.z + .44, -at.y - deep / 2 + .09), turn=(81, 0, 0), sides=8))
+    for k in (-1, 1):  # Rolled arms: a scroll seen from the front.
+        roll = circle(.068, k * .03, .575, 18)
+        body = [(-.058, .16), (.058, .16), (.05, .55), (-.05, .55)]
+        for shape in (body, roll):
+            out.append(cut_out(shape, deep - .08, fabric, at=(k * (long / 2 - .1), 0, .01), r=.012))
+        for r, z in ((.05, 0), (.03, .006), (.012, .011)):
+            out.append(lathe([(r, 0), (r, .005), (r - .008, .008), (0, .008)], fabric if r != .012 else wood, at=(k * (long / 2 - .07), .575, deep / 2 - .03 + z), turn=(90, 0, 0), sides=18))
+        for z in (-1, 1):
+            out.append(lathe([(0, 0), (.016, 0), (.02, .02), (.014, .035), (.03, .075), (.034, .1), (.02, .115), (.032, .13), (.032, .16), (0, .16)], wood, at=(k * (long / 2 - .13), 0, z * (deep / 2 - .09)), sides=12))
+    out.append(box((long - .22, .045, .02), (0, .15, deep / 2 - .028), wood, r=.006, steps=2))
+    crest = [(-(long - .24) / 2, 0)] + [((long - .24) / 2 * q, .045 + .05 * math.cos(q * math.pi / 2) ** 1.5) for q in (i / 12 for i in range(-12, 13))] + [((long - .24) / 2, 0)]
+    out.append(cut_out(crest[::-1], .035, wood, at=(0, .925, -deep / 2 + .03), turn=(-9, 0, 0), r=.008))
+    bpy.context.view_layer.update()
+    return shade(out, .16, .55, 20)
+
+def covered_desk():
+    """A desk with a typewriter on it under a dust sheet, 1.78 by 1.02 by 0.94."""
+    desk = box((1.66, .75, .82), (0, 0, 0), "#ffffff", r=.02)
+    machine = box((.42, .15, .36), (-.2, .75, .02), "#ffffff", r=.05)
+    carriage = box((.5, .07, .1), (-.2, .89, -.08), "#ffffff", r=.03)
+    ground = box((4, .02, 4), (0, -.02, 0), "#ffffff")
+    cloth = sheet((2.95, 2.12), CLOTH + "#d9d4c6", at=(0, 1.02, 0), parts=(66, 48))
+    grid = bmesh.new()
+    grid.from_mesh(cloth.data)  # Square corners would stick out, so they are cut off round.
+    bmesh.ops.delete(grid, geom=[v for v in grid.verts if (max(0, abs(v.co.x) - .95) / .52) ** 2 + (max(0, abs(v.co.y) - .53) / .53) ** 2 > 1], context="VERTS")
+    grid.to_mesh(cloth.data)
+    grid.free()
+    drape([cloth], [desk, machine, carriage, ground], 4.0, 1.5, thick=.008)
+    for one in (desk, machine, carriage, ground):
+        bpy.data.objects.remove(one)
+    modify(cloth, "DECIMATE", ratio=.62)
+    modify(cloth, "SOLIDIFY", thickness=.004, offset=1)
+    body = [box((.42, .68, .7), (x * .6, .03, 0), OAK + WOODS["dark"], r=.004, steps=1) for x in (-1, 1)]
+    return shade([sharpen(cloth, 70), *body], .14, .6, 20)
+
 KRAFT = "#c99f68"
 WOODS = {"walnut": "#a8754e", "dark": "#74503c", "oak": "#ffdcb0"}
 COVERS = {"brown": "#4a3022", "green": "#1f3f33", "red": "#6a231b", "blue": "#26374c", "buff": "#8f7c54", "gray": "#5c6061"}
@@ -608,6 +716,8 @@ def every():
         "pipe_coil": coil, "cloth_roll": lambda: bin_roll(.5, .26, "#8d8364"),
         "crate_gray": lambda: crate("#c9c4b4", seed=3), "chair_green": lambda: padded_chair("#6e4a36", "#2e6a50"), "towel": lambda: towel("#e4dfd1"),
         "laundry_white": lambda: crumple("#e2dccb", seed=2), "laundry_navy": lambda: crumple("#2a3850", .42, 5), "bed_cover": lambda: bed_cover("#24503c", "#e4dfd1"),
+        "parcel_brown": lambda: parcel("#b58a58", seed=1), "parcel_tan": lambda: parcel("#c9a878", seed=2), "parcel_gray": lambda: parcel("#a39d86", seed=3),
+        "sack_canvas": lambda: mail_sack("#c0b48e", seed=1), "sack_gray": lambda: mail_sack("#a7a28c", seed=4), "covered_desk": covered_desk, "settee": lambda: settee("#7a5238", "#7a2220"),
         "barrow": barrow, "ash_cart": ash_cart, "spares": spares,
     }
     for wood, tone in WOODS.items():

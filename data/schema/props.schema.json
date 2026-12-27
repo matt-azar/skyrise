@@ -74,8 +74,13 @@
                   "type": "string"
                 },
                 "fit": {
-                  "type": "boolean",
-                  "description": "Stretches a model to all of `size`, instead of keeping its proportions."
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "description": "How much a model is stretched along x, y and z, instead of keeping its proportions. `stored` in tools/floors/made_things.py works it out."
                 },
                 "points": {
                   "type": "array",

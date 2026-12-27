@@ -74,7 +74,7 @@ def stored(name, w, h, d, x, y, z, yaw=0, kit="store_things"):
     for node, a, c in parts:
         size = [round((c[i] - a[i]) * by[i], 5) for i in range(3)]
         # The middle of what is turned is the thing's own origin, so nothing moves sideways.
-        made_.append({**b(1, 1, 1, x, y, z, "none", turn=[0, yaw, 0] if yaw else None, shape="model", scene=scene, only=node, fit=True), "size": size})
+        made_.append({**b(1, 1, 1, x, y, z, "none", turn=[0, yaw, 0] if yaw else None, shape="model", scene=scene, only=node, fit=[round(k, 5) for k in by]), "size": size})
     return made_
 
 
@@ -95,3 +95,27 @@ def file_box(w, h, d, x, y, z, yaw=0, tone="tan"):
 def standing_book(w, h, d, x, y, z, cover="brown", look="bands", yaw=0):
     """A closed book with its spine to +Z. `look` is bands, plain or lying, and a lying book is w long."""
     return stored(f"book_{cover}_{look}", w, h, d, x, y, z, yaw)
+
+
+_CLOTHS = {"brown": "4a3022", "green": "1f3f33", "red": "6a231b", "blue": "26374c", "buff": "8f7c54", "gray": "5c6061"}
+
+
+def nearest_cover(paint):
+    """The binding most like a paint such as "#8a2a20 r0.6"."""
+    parts = lambda hexed: [int(hexed[i:i + 2], 16) for i in (0, 2, 4)]
+    aim = parts(paint.lstrip("#"))
+    far = lambda name: sum(((a - c) - sum(aim) / 6 + sum(parts(_CLOTHS[name])) / 6) ** 2 + (a - c) ** 2 / 4 for a, c in zip(aim, parts(_CLOTHS[name])))
+    return min(_CLOTHS, key=far)
+
+
+def parcel(w, h, d, x, y, z, yaw=0, tone=None):
+    """A parcel in paper tied with string: brown, tan or gray."""
+    tone = tone or ("brown", "tan", "gray")[int(abs(x * 71 + y * 37 + z * 13 + w * 97)) % 3]
+    if d > w * 1.15:
+        return stored("parcel_" + tone, d, h, w, x, y, z, yaw + 90)
+    return stored("parcel_" + tone, w, h, d, x, y, z, yaw)
+
+
+def seat(name, x=0, y=0, z=0, yaw=0, size=None):
+    """A chair, a bench or a couch from tools/assets/seat_things.py. It is only seen: give it a `hit` as well."""
+    return stored(name, *(size or extent(name, "seat_things")), x, y, z, yaw, kit="seat_things")

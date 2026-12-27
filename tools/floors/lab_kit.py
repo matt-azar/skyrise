@@ -28,6 +28,9 @@ TUBE, FLOOD, WARM, STRANGE = "#eef0e0", "#ffe6bd", "#ffd09a", "#b9a2ff"
 DOOR = "#a39c86 r0.45 m0.15"
 
 
+from made_things import carton, file_box, parcel, seat, standing_book, stored
+
+
 def door(id, at, w=0.95, h=2.1, mat=DOOR): return {"id": id, "kind": "door", "at": at, "width": w, "height": h, "material": mat}
 def window(id, at, w=1.1, h=1.2, sill=0.95): return {**gap(id, at, w, h), "kind": "window", "sill": sill}
 def tubes(id, x, z, y=H, e=1.0, r=6.0, rep=None, yaw=None): return Lt(id, x, z, y - 0.02, (1.25, 0.32), e, r, TUBE, rep=rep, yaw=yaw)

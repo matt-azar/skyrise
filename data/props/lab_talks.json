@@ -18,30 +18,20 @@
       {"size": [1.8, 0.02, 0.02], "at": [0, 0.16, 0.36], "material": "#7f8486 r0.4 m0.8", "solid": false},
       {"size": [0.34, 0.055, 0.012], "at": [0, 0.648, 0.392], "material": "#a8946f r0.45", "solid": false},
       {"size": [0.014, 0.012, 0.014], "at": [0, 0.67, 0.404], "material": "chrome", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.007, 0], [0.007, 0.012], [0, 0.012]], "sides": 8},
-      {"size": [0.44, 0.05, 0.42], "at": [0, 0.42, 0.95], "material": "#6f4a3a r0.55", "radius": 0.02},
-      {"size": [0.4, 0.3, 0.035], "at": [0, 0.6, 1.15], "material": "#6f4a3a r0.55", "turn": [8, 0, 0], "solid": false},
-      {"size": [0.4, 0.88, 0.5], "at": [0, 0, 0.95], "material": "#b9bcbd r0.35 m0.85", "radius": 0.011, "solid": false, "shape": "tube", "points": [[-0.2, 0, -0.2], [-0.2, 0.4, -0.17], [-0.2, 0.415, -0.1], [-0.2, 0.415, 0.16], [-0.2, 0.5, 0.2], [-0.2, 0.88, 0.25]], "sides": 8},
-      {"size": [0.4, 0.41, 0.44], "at": [0, 0, 0.95], "material": "#b9bcbd r0.35 m0.85", "radius": 0.011, "solid": false, "shape": "tube", "points": [[-0.2, 0, 0.22], [-0.2, 0.41, 0.12]], "sides": 8},
-      {"size": [0.03, 0.012, 0.03], "at": [-0.2, 0, 0.75], "material": "#1a1a1b r0.9", "solid": false, "shape": "lathe", "points": [[0, 0], [0.015, 0], [0.015, 0.012], [0, 0.012]], "sides": 8},
-      {"size": [0.03, 0.012, 0.03], "at": [-0.2, 0, 1.17], "material": "#1a1a1b r0.9", "solid": false, "shape": "lathe", "points": [[0, 0], [0.015, 0], [0.015, 0.012], [0, 0.012]], "sides": 8},
-      {"size": [0.4, 0.88, 0.5], "at": [0, 0, 0.95], "material": "#b9bcbd r0.35 m0.85", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0.2, 0, -0.2], [0.2, 0.4, -0.17], [0.2, 0.415, -0.1], [0.2, 0.415, 0.16], [0.2, 0.5, 0.2], [0.2, 0.88, 0.25]], "sides": 8},
-      {"size": [0.4, 0.41, 0.44], "at": [0, 0, 0.95], "material": "#b9bcbd r0.35 m0.85", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0.2, 0, 0.22], [0.2, 0.41, 0.12]], "sides": 8},
-      {"size": [0.03, 0.012, 0.03], "at": [0.2, 0, 0.75], "material": "#1a1a1b r0.9", "solid": false, "shape": "lathe", "points": [[0, 0], [0.015, 0], [0.015, 0.012], [0, 0.012]], "sides": 8},
-      {"size": [0.03, 0.012, 0.03], "at": [0.2, 0, 1.17], "material": "#1a1a1b r0.9", "solid": false, "shape": "lathe", "points": [[0, 0], [0.015, 0], [0.015, 0.012], [0, 0.012]], "sides": 8},
+      {"size": [0.44, 0.47, 0.42], "at": [0, 0, 0.95], "material": "none"},
+      {"size": [0.4, 0.4, 0.04], "at": [0, 0.5, 1.17], "material": "none"},
+      {"size": [0.43, 0.47866, 0.49301], "at": [0, 0, 0.95], "material": "none", "turn": [0, 180, 0], "solid": false, "shape": "model", "scene": "res://art/models/seat_things/seat_things.glb", "only": "steel_brown", "fit": [1.0, 1.0, 1.0]},
+      {"size": [0.422, 0.91193, 0.49485], "at": [0, 0, 0.95], "material": "none", "turn": [0, 180, 0], "solid": false, "shape": "model", "scene": "res://art/models/seat_things/seat_things.glb", "only": "steel_brown__2", "fit": [1.0, 1.0, 1.0]},
+      {"size": [0.432, 0.026, 0.482], "at": [0, 0, 0.95], "material": "none", "turn": [0, 180, 0], "solid": false, "shape": "model", "scene": "res://art/models/seat_things/seat_things.glb", "only": "steel_brown__3", "fit": [1.0, 1.0, 1.0]},
       {"size": [0.48, 0.65, 0.36], "at": [0, 0, 0.95], "material": "#b9bcbd r0.35 m0.85", "radius": 0.011, "solid": false, "shape": "tube", "points": [[-0.24, 0.42, 0.12], [-0.24, 0.63, 0.14], [-0.24, 0.65, 0.05], [-0.24, 0.65, -0.16], [-0.24, 0.44, -0.18]], "sides": 8},
       {"size": [0.045, 0.022, 0.26], "at": [-0.24, 0.652, 0.9], "material": "#17130f r0.35", "solid": false},
       {"size": [0.48, 0.65, 0.36], "at": [0, 0, 0.95], "material": "#b9bcbd r0.35 m0.85", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0.24, 0.42, 0.12], [0.24, 0.63, 0.14], [0.24, 0.65, 0.05], [0.24, 0.65, -0.16], [0.24, 0.44, -0.18]], "sides": 8},
       {"size": [0.045, 0.022, 0.26], "at": [0.24, 0.652, 0.9], "material": "#17130f r0.35", "solid": false},
-      {"size": [0.44, 0.05, 0.42], "at": [0, 0.42, -0.95], "material": "#4c4a40 r0.7", "radius": 0.02},
-      {"size": [0.4, 0.3, 0.035], "at": [0, 0.6, -1.15], "material": "#4c4a40 r0.7", "turn": [-8, 0, 0], "solid": false},
-      {"size": [0.4, 0.88, 0.5], "at": [0, 0, -0.95], "material": "#b9bcbd r0.35 m0.85", "radius": 0.011, "solid": false, "shape": "tube", "points": [[-0.2, 0, 0.2], [-0.2, 0.4, 0.17], [-0.2, 0.415, 0.1], [-0.2, 0.415, -0.16], [-0.2, 0.5, -0.2], [-0.2, 0.88, -0.25]], "sides": 8},
-      {"size": [0.4, 0.41, 0.44], "at": [0, 0, -0.95], "material": "#b9bcbd r0.35 m0.85", "radius": 0.011, "solid": false, "shape": "tube", "points": [[-0.2, 0, -0.22], [-0.2, 0.41, -0.12]], "sides": 8},
-      {"size": [0.03, 0.012, 0.03], "at": [-0.2, 0, -0.75], "material": "#1a1a1b r0.9", "solid": false, "shape": "lathe", "points": [[0, 0], [0.015, 0], [0.015, 0.012], [0, 0.012]], "sides": 8},
-      {"size": [0.03, 0.012, 0.03], "at": [-0.2, 0, -1.17], "material": "#1a1a1b r0.9", "solid": false, "shape": "lathe", "points": [[0, 0], [0.015, 0], [0.015, 0.012], [0, 0.012]], "sides": 8},
-      {"size": [0.4, 0.88, 0.5], "at": [0, 0, -0.95], "material": "#b9bcbd r0.35 m0.85", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0.2, 0, 0.2], [0.2, 0.4, 0.17], [0.2, 0.415, 0.1], [0.2, 0.415, -0.16], [0.2, 0.5, -0.2], [0.2, 0.88, -0.25]], "sides": 8},
-      {"size": [0.4, 0.41, 0.44], "at": [0, 0, -0.95], "material": "#b9bcbd r0.35 m0.85", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0.2, 0, -0.22], [0.2, 0.41, -0.12]], "sides": 8},
-      {"size": [0.03, 0.012, 0.03], "at": [0.2, 0, -0.75], "material": "#1a1a1b r0.9", "solid": false, "shape": "lathe", "points": [[0, 0], [0.015, 0], [0.015, 0.012], [0, 0.012]], "sides": 8},
-      {"size": [0.03, 0.012, 0.03], "at": [0.2, 0, -1.17], "material": "#1a1a1b r0.9", "solid": false, "shape": "lathe", "points": [[0, 0], [0.015, 0], [0.015, 0.012], [0, 0.012]], "sides": 8}
+      {"size": [0.44, 0.47, 0.42], "at": [0, 0, -0.95], "material": "none"},
+      {"size": [0.4, 0.4, 0.04], "at": [0, 0.5, -1.17], "material": "none"},
+      {"size": [0.43, 0.47866, 0.49301], "at": [0, 0, -0.95], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/seat_things/seat_things.glb", "only": "steel_dark", "fit": [1.0, 1.0, 1.0]},
+      {"size": [0.422, 0.91193, 0.49485], "at": [0, 0, -0.95], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/seat_things/seat_things.glb", "only": "steel_dark__2", "fit": [1.0, 1.0, 1.0]},
+      {"size": [0.432, 0.026, 0.482], "at": [0, 0, -0.95], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/seat_things/seat_things.glb", "only": "steel_dark__3", "fit": [1.0, 1.0, 1.0]}
     ]},
     "lab_talks_polygraph": {"merge": true, "script": "res://game/props/secret_lab/talks_polygraph.gd", "boxes": [
       {"size": [0.48, 0.108, 0.4], "at": [0, 0.004, 0], "material": "#b7a27c r0.45", "radius": 0.012, "solid": false},
@@ -95,11 +85,11 @@
       {"size": [0.34, 0.025, 0.05], "at": [0, 0.32, 0.19], "material": "walnut", "solid": false},
       {"size": [0.4, 0.95, 0.04], "at": [0, 0.76, -0.2], "material": "none"}
     ]},
-    "lab_talks_bench": {"merge": true, "script": "res://game/props/secret_lab/talks_chair.gd", "seats": [{"at": [-0.28, 0.48, 0], "size": [0.55, 0.6, 0.46]}, {"at": [0.28, 0.48, 0], "size": [0.55, 0.6, 0.46]}], "boxes": [
-      {"size": [1.15, 0.06, 0.4], "at": [0, 0.42, 0], "material": "#5f6f74 r0.6", "radius": 0.025},
-      {"size": [1.1, 0.03, 0.36], "at": [0, 0.395, 0], "material": "#7f8486 r0.4 m0.8", "solid": false},
-      {"size": [0.96, 0.39, 0.32], "at": [0, 0, 0], "material": "#b9bcbd r0.35 m0.85", "radius": 0.013, "solid": false, "shape": "tube", "points": [[-0.48, 0, 0.16], [-0.48, 0.39, 0.13], [-0.48, 0.39, -0.13], [-0.48, 0, -0.16]], "sides": 8},
-      {"size": [0.96, 0.39, 0.32], "at": [0, 0, 0], "material": "#b9bcbd r0.35 m0.85", "radius": 0.013, "solid": false, "shape": "tube", "points": [[0.48, 0, 0.16], [0.48, 0.39, 0.13], [0.48, 0.39, -0.13], [0.48, 0, -0.16]], "sides": 8}
+    "lab_talks_bench": {"script": "res://game/props/secret_lab/talks_chair.gd", "seats": [{"at": [-0.28, 0.48, 0], "size": [0.55, 0.6, 0.46]}, {"at": [0.28, 0.48, 0], "size": [0.55, 0.6, 0.46]}], "boxes": [
+      {"size": [1.15, 0.46, 0.4], "at": [0, 0, 0], "material": "none"},
+      {"size": [1.15096, 0.07, 0.40092], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/seat_things/seat_things.glb", "only": "bench_blue", "fit": [1.0, 1.0, 1.0]},
+      {"size": [1.05, 0.40468, 0.36396], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/seat_things/seat_things.glb", "only": "bench_blue__2", "fit": [1.0, 1.0, 1.0]},
+      {"size": [0.864, 0.024, 0.374], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/seat_things/seat_things.glb", "only": "bench_blue__3", "fit": [1.0, 1.0, 1.0]}
     ]},
     "lab_talks_label": {"script": "res://game/props/secret_lab/talks_label.gd", "boxes": [
     ]},
@@ -177,21 +167,12 @@
       {"size": [0.29, 0.02, 0.09], "at": [0, 0.004, -0.2], "material": "#e6dfc9 r0.9", "solid": false},
       {"size": [0.44, 0.17, 0.32], "at": [0, 0, 0], "material": "none"}
     ]},
-    "lab_talks_swivel": {"merge": true, "seats": [{"at": [0, 0.49, 0.02], "size": [0.5, 0.9, 0.5]}], "boxes": [
-      {"size": [0.44, 0.07, 0.42], "at": [0, 0.42, 0], "material": "#4c4a40 r0.7", "radius": 0.03},
-      {"size": [0.38, 0.24, 0.05], "at": [0, 0.62, -0.21], "material": "#4c4a40 r0.7", "radius": 0.02, "solid": false},
-      {"size": [0.01, 0.7, 0.5], "at": [0, 0, 0], "material": "#7f8486 r0.4 m0.8", "radius": 0.012, "solid": false, "shape": "tube", "points": [[0, 0.42, -0.1], [0, 0.42, -0.25], [0, 0.7, -0.24]], "sides": 8},
-      {"size": [0.045, 0.3, 0.045], "at": [0, 0.12, 0], "material": "#7f8486 r0.4 m0.8", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0225, 0], [0.0225, 0.3], [0, 0.3]], "sides": 12},
-      {"size": [0.01, 0.12, 0.48], "at": [0, 0, 0], "material": "#7f8486 r0.4 m0.8", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0, 0.12, 0], [0, 0.06, 0.24]], "sides": 8},
-      {"size": [0.05, 0.05, 0.05], "at": [0, 0, 0.24], "material": "#1a1a1b r0.9", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.4565, 0.12, 0.1483], "at": [0, 0, 0], "material": "#7f8486 r0.4 m0.8", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0, 0.12, 0], [0.2283, 0.06, 0.0742]], "sides": 8},
-      {"size": [0.05, 0.05, 0.05], "at": [0.2283, 0, 0.0742], "material": "#1a1a1b r0.9", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.2821, 0.12, 0.3883], "at": [0, 0, 0], "material": "#7f8486 r0.4 m0.8", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0, 0.12, 0], [0.1411, 0.06, -0.1942]], "sides": 8},
-      {"size": [0.05, 0.05, 0.05], "at": [0.1411, 0, -0.1942], "material": "#1a1a1b r0.9", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.2821, 0.12, 0.3883], "at": [0, 0, 0], "material": "#7f8486 r0.4 m0.8", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0, 0.12, 0], [-0.1411, 0.06, -0.1942]], "sides": 8},
-      {"size": [0.05, 0.05, 0.05], "at": [-0.1411, 0, -0.1942], "material": "#1a1a1b r0.9", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.4565, 0.12, 0.1483], "at": [0, 0, 0], "material": "#7f8486 r0.4 m0.8", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0, 0.12, 0], [-0.2283, 0.06, 0.0742]], "sides": 8},
-      {"size": [0.05, 0.05, 0.05], "at": [-0.2283, 0, 0.0742], "material": "#1a1a1b r0.9", "solid": false, "shape": "sphere", "sides": 10}
+    "lab_talks_swivel": {"seats": [{"at": [0, 0.49, 0.02], "size": [0.5, 0.9, 0.5]}], "boxes": [
+      {"size": [0.44, 0.48, 0.42], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.49953, 0.71085, 0.55115], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/seat_things/seat_things.glb", "only": "steno_dark", "fit": [1.0, 0.99944, 1.0]},
+      {"size": [0.51628, 0.64114, 0.582], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/seat_things/seat_things.glb", "only": "steno_dark__2", "fit": [1.0, 0.99944, 1.0]},
+      {"size": [0.46096, 0.49943, 0.49917], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/seat_things/seat_things.glb", "only": "steno_dark__3", "fit": [1.0, 0.99944, 1.0]},
+      {"size": [0.15235, 0.02533, 0.04177], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/seat_things/seat_things.glb", "only": "steno_dark__4", "fit": [1.0, 0.99944, 1.0]}
     ]},
     "lab_talks_tapes": {"merge": true, "script": "res://game/props/secret_lab/talks_tapes.gd", "boxes": [
       {"size": [0.86, 0.02, 0.16], "at": [0, 0, 0], "material": "walnut"},
@@ -407,17 +388,12 @@
       {"size": [0.03, 0.068, 0.03], "at": [0.115, 0.735, 0.01], "material": "chrome", "solid": false, "shape": "lathe", "points": [[0.0145, 0.05], [0.015, 0.062], [0, 0.068]], "sides": 12},
       {"size": [0.056, 0.161, 0.056], "at": [0.16, 0.735, -0.02], "material": "#b3281e r0.35", "solid": false, "shape": "lathe", "points": [[0, 0], [0.026, 0], [0.028, 0.09], [0.012, 0.12], [0.007, 0.16], [0, 0.161]], "sides": 14}
     ]},
-    "lab_talks_chair": {"merge": true, "seats": [{"at": [0, 0.47, 0.02], "size": [0.5, 0.9, 0.5]}], "boxes": [
-      {"size": [0.44, 0.05, 0.42], "at": [0, 0.42, 0], "material": "#7c6f52 r0.6", "radius": 0.02},
-      {"size": [0.4, 0.3, 0.035], "at": [0, 0.6, -0.2], "material": "#7c6f52 r0.6", "turn": [-8, 0, 0], "solid": false},
-      {"size": [0.4, 0.88, 0.5], "at": [0, 0, 0], "material": "#b9bcbd r0.35 m0.85", "radius": 0.011, "solid": false, "shape": "tube", "points": [[-0.2, 0, 0.2], [-0.2, 0.4, 0.17], [-0.2, 0.415, 0.1], [-0.2, 0.415, -0.16], [-0.2, 0.5, -0.2], [-0.2, 0.88, -0.25]], "sides": 8},
-      {"size": [0.4, 0.41, 0.44], "at": [0, 0, 0], "material": "#b9bcbd r0.35 m0.85", "radius": 0.011, "solid": false, "shape": "tube", "points": [[-0.2, 0, -0.22], [-0.2, 0.41, -0.12]], "sides": 8},
-      {"size": [0.03, 0.012, 0.03], "at": [-0.2, 0, 0.2], "material": "#1a1a1b r0.9", "solid": false, "shape": "lathe", "points": [[0, 0], [0.015, 0], [0.015, 0.012], [0, 0.012]], "sides": 8},
-      {"size": [0.03, 0.012, 0.03], "at": [-0.2, 0, -0.22], "material": "#1a1a1b r0.9", "solid": false, "shape": "lathe", "points": [[0, 0], [0.015, 0], [0.015, 0.012], [0, 0.012]], "sides": 8},
-      {"size": [0.4, 0.88, 0.5], "at": [0, 0, 0], "material": "#b9bcbd r0.35 m0.85", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0.2, 0, 0.2], [0.2, 0.4, 0.17], [0.2, 0.415, 0.1], [0.2, 0.415, -0.16], [0.2, 0.5, -0.2], [0.2, 0.88, -0.25]], "sides": 8},
-      {"size": [0.4, 0.41, 0.44], "at": [0, 0, 0], "material": "#b9bcbd r0.35 m0.85", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0.2, 0, -0.22], [0.2, 0.41, -0.12]], "sides": 8},
-      {"size": [0.03, 0.012, 0.03], "at": [0.2, 0, 0.2], "material": "#1a1a1b r0.9", "solid": false, "shape": "lathe", "points": [[0, 0], [0.015, 0], [0.015, 0.012], [0, 0.012]], "sides": 8},
-      {"size": [0.03, 0.012, 0.03], "at": [0.2, 0, -0.22], "material": "#1a1a1b r0.9", "solid": false, "shape": "lathe", "points": [[0, 0], [0.015, 0], [0.015, 0.012], [0, 0.012]], "sides": 8}
+    "lab_talks_chair": {"seats": [{"at": [0, 0.47, 0.02], "size": [0.5, 0.9, 0.5]}], "boxes": [
+      {"size": [0.44, 0.47, 0.42], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.4, 0.4, 0.04], "at": [0, 0.5, -0.22], "material": "none"},
+      {"size": [0.43, 0.47866, 0.49301], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/seat_things/seat_things.glb", "only": "steel_tan", "fit": [1.0, 1.0, 1.0]},
+      {"size": [0.422, 0.91193, 0.49485], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/seat_things/seat_things.glb", "only": "steel_tan__2", "fit": [1.0, 1.0, 1.0]},
+      {"size": [0.432, 0.026, 0.482], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/seat_things/seat_things.glb", "only": "steel_tan__3", "fit": [1.0, 1.0, 1.0]}
     ]},
     "lab_talks_cork": {"merge": true, "boxes": [
       {"size": [1.2, 0.74, 0.02], "at": [0, -0.37, 0], "material": "school_cork", "solid": false},

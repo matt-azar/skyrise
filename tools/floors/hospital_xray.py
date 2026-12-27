@@ -105,11 +105,11 @@ shelf = [  # Curiosities and lost property, two long shelves
     b(3.6, .05, .42, 0, 0, 0, IRON), *[q for y in (.06, .50) for q in (b(3.6, .03, .44, 0, y, 0, BIRCH, .006, solid=True),)], b(3.6, .035, .46, 0, .96, 0, BIRCH, .008, solid=True), b(3.62, .012, .464, 0, .966, 0, COBALT, .004), *[b(.03, .95, .42, x, .03, 0, BIRCH, .006, solid=True) for x in (-1.79, -.6, .6, 1.79)], b(3.6, .95, .02, 0, .03, -.21, BIRCH),
     b(3.5, .03, .30, 0, 1.44, -.07, BIRCH, .006), *[b(.03, .5, .28, x, .99, -.07, BIRCH, .006) for x in (-1.74, 0, 1.74)], b(3.5, .48, .012, 0, .99, -.205, "#d9cfb2 r0.7"),
     # Below: umbrellas, hats, boxes, boots
-    *[b(.30, .20, .30, -1.60 + i * .35, .09, 0, ["#a88858 r0.8", COBALT, "#8a7a5a r0.8"][i % 3], .006) for i in range(3)], *[b(.304, .03, .304, -1.60 + i * .35, .26, 0, "#cbb890 r0.7", .004) for i in range(3)], *[cyl(.26, .11, -1.45 + i * .42, .53, 0, [OXBLOOD, "#2a2522 r0.8"][i % 2]) for i in range(2)], *[cyl(.36, .012, -1.45 + i * .42, .53, 0, [OXBLOOD, "#2a2522 r0.8"][i % 2]) for i in range(2)],
-    *[b(.055, .30, .22, -.50 + i * .062, .53, -.04, [COBALT, "#8a7a5a r0.8", OXBLOOD, "#3a2a22 r0.8"][i % 4], .006) for i in range(15)], *[b(.24, .06, .30, -.40 + (i % 3) * .4, .09 + (i // 3) * .062, 0, ["#cbb890 r0.8", "#b8a47c r0.8"][i % 2], .004, [0, i * 5 % 9 - 4, 0]) for i in range(6)],
-    *[q for i in range(3) for q in (b(.10, .06, .27, .78 + i * .30, .09, .02, ["#1c1512 r0.4", "#5a3420 r0.5", OXBLOOD][i], .024), b(.10, .06, .27, .90 + i * .30, .09, .02, ["#1c1512 r0.4", "#5a3420 r0.5", OXBLOOD][i], .024), b(.095, .13, .12, .78 + i * .30, .12, -.05, ["#1c1512 r0.4", "#5a3420 r0.5", OXBLOOD][i], .024), b(.095, .13, .12, .90 + i * .30, .12, -.05, ["#1c1512 r0.4", "#5a3420 r0.5", OXBLOOD][i], .024))],
-    b(.46, .28, .30, .95, .53, 0, "#6a4a2c r0.6", .02), b(.40, .24, .28, 1.44, .53, 0, "#2f3a4a r0.7", .02), b(.12, .02, .03, .95, .815, 0, "#3a2414 r0.5", .008), b(.12, .02, .03, 1.44, .775, 0, IRON, .008),
+    *[q for i in range(3) for q in file_box(.3, .2, .3, -1.6 + i * .35, .09, 0, 0, ("tan", "green", "brown")[i])],
+    *[q for i in range(15) for q in standing_book(.057, .27 + i * 7 % 4 * .01, .22, -.5 + i * .062, .53, -.04, ("blue", "buff", "red", "brown", "green")[i * 3 % 5], ("bands", "plain")[i % 2])], *[b(.24, .06, .30, -.40 + (i % 3) * .4, .09 + (i // 3) * .062, 0, ["#cbb890 r0.8", "#b8a47c r0.8"][i % 2], .004, [0, i * 5 % 9 - 4, 0]) for i in range(6)],
 ]
+shelf_models = [model("basement_shoes_" + ("black", "brown", "black")[i], .84 + i * .3, .09, .02, 6 - i * 5) for i in range(3)] + [model("basement_fedora_gray", -1.45 + i * .42, .53, .01, 20 - i * 65) for i in range(2)] + [
+    model("basement_suitcase_tan", .95, .53, 0, 3, .75), model("basement_suitcase_blue", 1.46, .53, 0, -4, .75)]
 aprons = [b(1.1, .07, .03, 0, 1.72, .015, BIRCH, .008), *[tube([[0, 0, 0], [0, -.03, .05], [0, -.01, .09], [0, .03, .10]], .009, CHROME, (i - 1) * .36, 1.75, .03) for i in range(3)]]
 transformer = [  # High tension, humming in its corner
     b(.86, .10, .62, 0, 0, 0, IRON, .012), b(.82, 1.30, .58, 0, .10, 0, MILK, .05, solid=True), b(.84, .02, .60, 0, .22, 0, COBALT, .006), b(.84, .02, .60, 0, 1.24, 0, COBALT, .006), b(.86, .05, .62, 0, 1.40, 0, CHROME, .012),
@@ -148,7 +148,7 @@ def light_box(columns, rows):
 
 KINDS = {
     "hospital_xray_machine": prop(machine, script=X + "machine", lods=True), "hospital_xray_stand": prop(stand, script=X + "stand", lods=True), "hospital_xray_booth": prop(booth), "hospital_xray_desk": prop(desk, script=X + "desk"),
-    "hospital_xray_shelf": prop(shelf, script=X + "shelf"), "hospital_xray_rack": prop(rack, script=X + "rack"), "hospital_xray_hatch": prop(hatch, script=X + "hatch"), "hospital_xray_aprons": prop(aprons, script=X + "aprons"), "hospital_xray_transformer": prop(transformer, script=X + "transformer", lods=True),
+    "hospital_xray_shelf": prop(shelf, shelf_models, script=X + "shelf"), "hospital_xray_rack": prop(rack, script=X + "rack"), "hospital_xray_hatch": prop(hatch, script=X + "hatch"), "hospital_xray_aprons": prop(aprons, script=X + "aprons"), "hospital_xray_transformer": prop(transformer, script=X + "transformer", lods=True),
     "hospital_xray_lamp": prop([b(.46, .17, .09, 0, -.085, .045, MILK, .02), b(.47, .012, .094, 0, -.078, .045, CHROME, .004)], script=X + "lamp"),
     "hospital_xray_bench": prop(bench, script=X + "bench", lods=True), "hospital_xray_trays": prop(trays, script=X + "trays", lods=True), "hospital_xray_line": prop(line, script=X + "line"), "hospital_xray_dark": prop([b(.20, .28, .012, 0, -.14, .006, MILK, .008), b(.21, .008, .014, 0, .10, .006, COBALT, .003)], script=X + "dark"),
     "hospital_xray_light_box_small": prop(light_box(1, 1), script=X + "light_box"), "hospital_xray_light_box_pair": prop(light_box(2, 1), script=X + "light_box"), "hospital_xray_light_bank": prop(light_box(8, 2), script=X + "light_box"),

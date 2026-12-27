@@ -31,7 +31,7 @@ def mug(x, y, z, inside="#2a150a r0.1"):
 
 
 def book(w, h, d, x, y, z, mat, turn=0):
-    return [b(w, h, d, x, y, z, mat, .003, [0, turn, 0]), b(w - .008, h - .008, d + .002, x + .004, y + .004, z, PAPER, None, [0, turn, 0])]
+    return standing_book(w, h, d, x, y, z, nearest_cover(mat), "lying", turn)
 
 
 # The switchboard ------------------------------------------------------------------
@@ -122,9 +122,9 @@ def contents(i):
         [b(.13, .08, .06, x, f + .14, .05, "#23211f r0.5", .01), cyl(.055, .05, x, f + .152, .1, "chrome", turn=FLAT), cyl(.045, .052, x, f + .158, .102, "#0c1440 r0.05", turn=FLAT), b(.035, .02, .03, x, f + .22, .05, "chrome", .004), cyl(.11, .006, x + .1, f + .19, .04, "chrome", turn=FLAT), *[tube([[x, f + .14, .05], [x + dx, f, dz]], .007, BIRCH) for dx, dz in ((-.1, .1), (.1, .1), (0, -.08))], *[b(.09, .03, .06, x - .13, f + k * .031, -.1, ["#c89030 r0.6", "#8a2018 r0.6"][k % 2], .003) for k in range(4)], *coat(x, y, "brown")],
         # Lindqvist: everything labeled
         [b(.13, .15, .13, x - .08, f, .02, "#23211f r0.4", .02), b(.11, .05, .04, x - .08, f + .15, .04, IRON, .008), *[b(.09, .035, .06, x + .1, f + k * .037, .02, CREAM, .003) for k in range(5)], *[b(.05, .016, .002, x + .1, f + .01 + k * .037, .051, PAPER) for k in range(5)], b(.07, .03, .002, x - .08, f + .06, .086, PAPER), b(.08, .034, .002, x + .03, y + .52, -.033, PAPER), b(.06, .026, .002, x + .1, y + .82, -.2, PAPER), *coat(x, y, "slate")],
-        # Bell: a mouse, a jar of eyes, half a bear
+        # Bell: a mouse, a jar of eyes, a bear
         [lathe([[0, 0], [.045, 0], [.05, .01], [.05, .08], [.04, .09], [0, .09]], x + .11, f, .06, "#dfe9ee r0.05 a0.35", 16), *[cyl(.018, .005, x + .11 + .026 * math.cos(k * 2.1), f + .006 + .006 * k, .06 + .026 * math.sin(k * 2.1), ["#23211f r0.2", "#8a5a18 r0.2", "#2a6a3a r0.2", COBALT][k % 4]) for k in range(11)], sph(.05, .035, .08, x - .01, f, .09, "#8a8a90 r0.9", 12), *[sph(.022, .022, .006, x - .01 + d, f + .026, .112, "#b89a98 r0.9", 8) for d in (-.014, .014)], tube([[0, .01, 0], [.02, .008, -.05], [-.01, .006, -.09]], .0025, "#b89a98 r0.8", x - .01, f, .05), b(.014, .012, .004, x - .01, f + .032, .08, BRASS, .002),
-         sph(.12, .14, .1, x - .11, f, -.05, "#a8743c r0.95", 14), sph(.1, .095, .09, x - .11, f + .125, -.045, "#a8743c r0.95", 14), sph(.045, .035, .035, x - .11, f + .145, -.0, "#d8b080 r0.95", 10), sph(.035, .035, .02, x - .15, f + .2, -.045, "#a8743c r0.95", 8), cyl(.014, .004, x - .13, f + .178, -.002, "#2a6a3a r0.2", turn=FLAT), cyl(.014, .004, x - .09, f + .178, -.002, "#8a5a18 r0.2", turn=FLAT), *coat(x, y, "khaki")],
+         *stored("stall_bear", .17, .225, .143, x - .1, f, -.06, 12, kit="pier_toys"), *coat(x, y, "khaki")],
         # Vale: three jars
         [*[q for k, (dx, m) in enumerate(((-.12, "#c8b060 r0.5"), (0, "#8a96a8 r0.5"), (.12, "#e89aa8 r0.5"))) for q in (lathe([[0, 0], [.042, 0], [.046, .01], [.046, .1], [.038, .11], [0, .11]], x + dx, f, .05, "#dfe9ee r0.05 a0.35", 16), sph(.06 + .01 * k, .045, .06, x + dx, f + .01, .05, m, 12), cyl(.07, .016, x + dx, f + .11, .05, COBALT), b(.045, .022, .002, x + dx, f + .05, .0975, PAPER))], *coat(x, y, "white")],
         # Amsel: a photograph, folded gloves, nothing out of place
@@ -263,7 +263,7 @@ def shelf_books(x0, x1, y, high, seed):
     out, x, i = [], x0, seed
     while x < x1 - .03:
         w = .022 + .007 * (i * 7 % 4); h = high * (.78 + .05 * (i * 5 % 5)); m = [OXBLOOD, COBALT, CREAM, "#c89030 r0.6", "#3a4a3a r0.7", "#6a4a2a r0.7"][i * 11 % 6]
-        out += [b(w - .002, h, .03, x + w / 2, y, .222, m, .003), b(w - .001, .008, .031, x + w / 2, y + h * .75, .2225, BRASS)]; x += w; i += 1
+        out += standing_book(w - .001, h, .03, x + w / 2, y, .222, nearest_cover(m)); x += w; i += 1
     return out
 sideboard += [*shelf_books(-.7, -.27, .47, .25, 1), *shelf_books(-.7, -.36, .16, .26, 4), *shelf_books(.27, .6, .47, .25, 9), *shelf_books(.27, .69, .16, .26, 13), *[b(.4, .05, .03, 0, .16 + i * .052, .222, [COBALT, CREAM, OXBLOOD, "#c89030 r0.6"][i % 4], .004) for i in range(4)], *[b(.36, .045, .03, 0, .47 + i * .047, .222, [OXBLOOD, "#c89030 r0.6", COBALT][i % 3], .004) for i in range(4)]]
 notices = [b(1.1, .76, .03, 0, 0, .015, BIRCH, .01), b(1.02, .68, .012, 0, .04, .028, "#b08a58 r0.95"), *[b(w, h, .002, x, y, .0345, m, None, [0, 0, a]) for w, h, x, y, m, a in ((.12, .09, .42, .56, "#c8d0dc r0.8", 5), (.1, .1, .4, .1, "#e8d890 r0.8", -5), (.13, .1, -.42, .08, PAPER, 4))], *[sph(.014, .014, .012, x, y, .04, m, 8) for x, y, m in ((.42, .64, COBALT), (.4, .185, "#8a2018 r0.4"), (-.42, .165, BRASS))]]

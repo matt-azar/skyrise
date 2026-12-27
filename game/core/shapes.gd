@@ -232,6 +232,16 @@ static func tube(path: PackedVector3Array, radius: float, material: Material, si
 	return _mesh(surface, material)
 
 
+## A path that bends through the same points instead of turning at each.
+static func bent(points: PackedVector3Array, steps := 5) -> PackedVector3Array:
+	var path := PackedVector3Array()
+	for i: int in points.size() - 1:
+		for step: int in steps:
+			path.append(points[i].cubic_interpolate(points[i + 1], points[maxi(i - 1, 0)], points[mini(i + 2, points.size() - 1)], float(step) / steps))
+	path.append(points[-1])
+	return path
+
+
 static func _tube(path: PackedVector3Array, radius: float, sides: int) -> Array:
 	var points := PackedVector3Array()
 	var normals := PackedVector3Array()

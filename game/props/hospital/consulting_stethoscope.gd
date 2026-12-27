@@ -77,14 +77,14 @@ static func shape(hanging: bool) -> ArrayMesh:
 	var turn := Vector3(-90, 0, 0)
 	if hanging: # The hook is at the origin, on the wall behind.
 		for side: float in [-1.0, 1.0]:
-			made.tube([Vector3(side * 0.012, -0.32, 0), Vector3(side * 0.03, -0.18, 0), Vector3(side * 0.034, -0.03, 0.004), Vector3(side * 0.045, 0.06, 0.03), Vector3(side * 0.03, 0.09, 0.07)], 0.0045, steel, 7)
+			made.add(Shapes.tube(Shapes.bent(PackedVector3Array([Vector3(side * 0.012, -0.32, 0), Vector3(side * 0.03, -0.18, 0), Vector3(side * 0.034, -0.03, 0.004), Vector3(side * 0.045, 0.06, 0.03), Vector3(side * 0.03, 0.09, 0.07)])), 0.0045, null, 8), Vector3.ZERO, steel)
 			made.ball(Vector3(0.016, 0.014, 0.018), Vector3(side * 0.028, 0.093, 0.075), "#1c1a19 r0.5")
 		made.box(Vector3(0.066, 0.006, 0.01), Vector3(0, 0.0, 0.004), steel)
-		made.tube([Vector3(0, -0.32, 0), Vector3(0.01, -0.44, 0.004), Vector3(0.04, -0.5, 0.004), Vector3(0.075, -0.44, 0.004), Vector3(0.08, -0.3, 0.004), Vector3(0.078, -0.24, 0.006)], 0.0065, rubber, 8)
+		made.add(Shapes.tube(Shapes.bent(PackedVector3Array([Vector3(0, -0.32, 0), Vector3(0.01, -0.44, 0.004), Vector3(0.04, -0.5, 0.004), Vector3(0.075, -0.44, 0.004), Vector3(0.08, -0.3, 0.004), Vector3(0.078, -0.24, 0.006)])), 0.0065, null, 8), Vector3.ZERO, rubber)
 		made.cylinder(0.024, 0.012, Vector3(0.078, -0.222, 0.012), steel, Vector3(90, 0, 0), 24)
 		made.cylinder(0.019, 0.014, Vector3(0.078, -0.222, 0.013), "#ece9de r0.3", Vector3(90, 0, 0), 20)
 		return made.build()
-	made.tube([Vector3(0, 0.02, 0.0), Vector3(0.005, 0.024, 0.09), Vector3(-0.03, 0.02, 0.18), Vector3(-0.02, -0.05, 0.27), Vector3(0.05, -0.12, 0.3)], 0.0065, rubber, 9)
+	made.add(Shapes.tube(Shapes.bent(PackedVector3Array([Vector3(0, 0.02, 0.0), Vector3(0.005, 0.024, 0.09), Vector3(-0.03, 0.02, 0.18), Vector3(-0.02, -0.05, 0.27), Vector3(0.05, -0.12, 0.3)])), 0.0065, null, 8), Vector3.ZERO, rubber)
 	made.cylinder(0.026, 0.012, Vector3(0, 0.02, -0.028), steel, turn, 28)
 	made.cylinder(0.021, 0.014, Vector3(0, 0.02, -0.0285), "#ece9de r0.3", turn, 24)
 	made.lathe([Vector2(0, 0), Vector2(0.012, 0), Vector2(0.008, 0.02), Vector2(0.007, 0.034), Vector2(0, 0.034)], Vector3(0, 0.02, -0.022), steel, Vector3(90, 0, 0))

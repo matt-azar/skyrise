@@ -52,28 +52,21 @@ desk += [lathe([[0, 0], [0.036, 0], [0.04, 0.08], [0.036, 0.08], [0.033, 0.01], 
 PROPS["lab_front_desk"] = prop(desk, script=S + "drawers", merge=True)
 
 
-def chair(cushion, wheels=False, arms=False):
+def chair(kind):
     """A wooden office chair. The sitter faces +Z."""
-    c = [s(0.44, 0.045, 0.43, 0, 0.42, 0.0, WOOD, r=0.018), b(0.38, 0.03, 0.37, 0, 0.458, 0.0, cushion, r=0.014), s(0.42, 0.09, 0.028, 0, 0.8, -0.215, WOOD, r=0.012, turn=[-9, 0, 0])]
-    c += [b(0.035, 0.37, 0.02, x, 0.45, -0.195, WOOD, r=0.006, turn=[-9, 0, 0]) for x in (-0.18, -0.09, 0, 0.09, 0.18)]
-    if wheels:
-        c += [cyl(0.045, 0.3, 0, 0.12, 0, STEEL)] + [b(0.03, 0.035, 0.28, 0.13 * math.sin(math.radians(a)), 0.07, 0.13 * math.cos(math.radians(a)), WOOD, r=0.01, turn=[0, a, 0]) for a in (45, 135, 225, 315)]
-        c += [sph(0.05, 0.05, 0.05, 0.25 * math.sin(math.radians(a)), 0, 0.25 * math.cos(math.radians(a)), DARK, 10) for a in (45, 135, 225, 315)]
-    else:
-        c += [b(0.034, 0.43, 0.034, x, 0, z, WOOD, r=0.008) for x in (-0.19, 0.19) for z in (-0.18, 0.18)] + [b(0.36, 0.022, 0.018, 0, 0.18, z, WOOD) for z in (-0.18, 0.18)] + [b(0.018, 0.022, 0.34, x, 0.12, 0, WOOD) for x in (-0.19, 0.19)]
-    if arms:
-        c += [b(0.05, 0.022, 0.36, x, 0.66, -0.04, WOOD, r=0.01) for x in (-0.24, 0.24)] + [b(0.028, 0.23, 0.028, x, 0.44, 0.08, WOOD, r=0.008) for x in (-0.23, 0.23)]
-    return prop(c, seats=[{"at": [0, 0.49, 0.02], "size": [0.5, 0.95, 0.5]}])
+    return prop([hit(0.44, 0.47, 0.43, 0, 0, 0), hit(0.42, 0.45, 0.04, 0, 0.47, -0.23), *seat(kind)], merge=True, seats=[{"at": [0, 0.49, 0.02], "size": [0.5, 0.95, 0.5]}])
 
 
-PROPS["lab_front_chair"] = chair("#6d6a4d r0.95")
-PROPS["lab_front_desk_chair"] = chair("#6d6a4d r0.95", wheels=True, arms=True)
+PROPS["lab_front_chair"] = chair("office_oak")
+PROPS["lab_front_desk_chair"] = chair("banker_oak")
 # The weighing bench
 bench = [s(2.15, 0.05, 0.76, 0, 0.85, 0, WOOD, r=0.012), b(2.05, 0.1, 0.03, 0, 0.75, 0.33, WOOD), b(2.0, 0.03, 0.55, 0, 0.2, -0.05, WOOD, r=0.008), s(2.05, 0.5, 0.3, 0, 0.3, -0.2, "none")]
 bench += [s(0.07, 0.85, 0.07, x, 0, z, WOOD, r=0.01) for x in (-1.0, 1.0) for z in (-0.31, 0.31)]
 bench += [b(0.42, 0.002, 0.28, -0.56, 0.9, 0.125, "#55604a r0.95")] # Felt under the things
 bench += [b(0.46, 0.022, 0.2, 0.42, 0.9, 0.1, "walnut", r=0.005), b(0.46, 0.12, 0.012, 0.42, 0.915, -0.045, "walnut", r=0.004, turn=[-14, 0, 0])] # The weights' box and its lid
-bench += [b(0.5, 0.26, 0.34, -0.6, 0.23, -0.06, "#9b8458 r0.95", r=0.004), b(0.34, 0.2, 0.3, 0.1, 0.23, -0.06, "#a48d60 r0.95", r=0.004), b(0.4, 0.05, 0.3, 0.6, 0.23, -0.05, "#4b3a2a r0.7"), b(0.38, 0.045, 0.29, 0.61, 0.28, -0.05, "#5a3d30 r0.7"), b(0.4, 0.04, 0.3, 0.6, 0.325, -0.05, "#46503c r0.7")]
+bench += carton(0.5, 0.26, 0.34, -0.6, 0.23, -0.06, seed=2) + file_box(0.34, 0.2, 0.3, 0.1, 0.23, -0.06)
+for w, h, x, y, cover in ((0.36, 0.05, 0.6, 0.23, "brown"), (0.34, 0.045, 0.61, 0.28, "red"), (0.36, 0.04, 0.6, 0.325, "green")):
+    bench += standing_book(w, h, 0.27, x, y, -0.05, cover, "lying")
 PROPS["lab_front_balance"] = prop(bench, script=S + "balance")
 PROPS["lab_front_yardstick"] = prop([b(1.1, 0.24, 0.02, 0, -0.12, 0.01, WOOD, r=0.005)] + [b(0.02, 0.05, 0.05, x, -0.045, 0.035, "brass", r=0.004) for x in (-0.36, 0.36)] + [b(0.24, 0.024, 0.003, 0, -0.105, 0.021, "brass")], script=S + "yardstick", merge=True)
 shelf = [s(1.75, 0.9, 0.42, 0, 0, 0, PANEL, r=0.008), b(1.8, 0.03, 0.46, 0, 0.99, 0, WOOD, r=0.008), b(1.8, 0.09, 0.02, 0, 0.9, 0.2, WOOD), b(1.75, 0.09, 0.4, 0, 0.9, -0.01, WOOD), b(1.8, 0.5, 0.02, 0, 1.02, -0.215, "#a3987a r0.8", r=0.008)]
@@ -86,10 +79,7 @@ PROPS["lab_front_fan"] = prop([lathe([[0, 0], [0.09, 0], [0.092, 0.012], [0.05, 
 PROPS["lab_front_typewriter"] = prop([], script=S + "typewriter")
 # A snake plant, which asks for nothing
 plant = [s(0.26, 0.24, 0.26, 0, 0, 0, "none"), lathe([[0, 0], [0.1, 0], [0.125, 0.2], [0.135, 0.205], [0.135, 0.235], [0.12, 0.235], [0.115, 0.2], [0, 0.2]], 0, 0, 0, "#8a5a44 r0.8", 18), cyl(0.3, 0.012, 0, 0, 0, "#77756b r0.6")]
-for i, (px, pz, tall, lean, t) in enumerate(((0, 0, 0.62, 3, 10), (0.04, 0.03, 0.5, -9, 70), (-0.05, 0.02, 0.55, 8, 130), (0.03, -0.05, 0.42, -12, 200), (-0.03, -0.04, 0.47, 11, 300), (0.06, 0.0, 0.33, -16, 340), (-0.02, 0.06, 0.29, 15, 45))):
-    for w, m, d in ((0.032, "#8f9460 r0.6", 0.003), (0.024, "#4f6146 r0.6", 0.0045)):
-        plant += [prism([[-w * 0.55, 0], [w * 0.55, 0], [w, tall * 0.45], [w * 0.8, tall * 0.75], [0, tall * (1 if w > 0.03 else 0.94)], [-w * 0.8, tall * 0.75], [-w, tall * 0.45]], d, px, 0.19, pz, m, turn=[0, t, lean])]
-PROPS["lab_front_plant"] = prop(plant)
+PROPS["lab_front_plant"] = prop(plant, models=[model("snake_plant", 0, 0.185, 0, 40, 1.05)])
 # A coat stand with a raincoat and a hat
 coats = [s(0.1, 1.75, 0.1, 0, 0, 0, "none"), lathe([[0, 0], [0.19, 0], [0.19, 0.02], [0.06, 0.05], [0.022, 0.09], [0.018, 1.7], [0.03, 1.73], [0.02, 1.77], [0, 1.78]], 0, 0, 0, WOOD, 16)]
 for a in (0, 90, 180, 270):
@@ -125,10 +115,7 @@ suits = [b(2.7, 0.02, 0.3, 0, 2.02, 0.04, SAND, r=0.006), tube([[-1.3, 0, 0], [1
 suits += [b(0.36, 0.055, 0.006, (i - 2) * 0.5, 1.975, 0.193, IVORY) for i in range(5)] + [s(2.7, 2.0, 0.2, 0, 0, 0.0, "none")]
 suits += [b(2.7, 0.03, 0.34, 0, 0.1, 0.1, SAND, r=0.006)] + [b(0.03, 0.1, 0.3, x, 0, 0.1, SAND) for x in (-1.3, 0, 1.3)]
 for i in range(4): # Boots under them
-    for d in (-0.065, 0.065):
-        x = (i - 2) * 0.5 + d
-        suits += [b(0.092, 0.016, 0.27, x, 0.13, 0.12, "#3c3a34 r0.8", r=0.006), b(0.086, 0.075, 0.25, x, 0.142, 0.12, DARK, r=0.036),
-                  {**lathe([[0.047, 0], [0.045, 0.1], [0.052, 0.25], [0.056, 0.255], [0.056, 0.268], [0.047, 0.268], [0.042, 0.12]], x, 0.17, 0.045, DARK, 14)}]
+    suits += made("basement_boots_black", (i - 2) * 0.5, 0.13, 0.12, (3, -5, 8, -2)[i], kit="basement_boots_black")
 PROPS["lab_front_suits"] = prop(suits, script=S + "suits", merge=True)
 PROPS["lab_front_board"] = prop([b(0.8, 0.94, 0.055, 0, -0.47, 0.03, STONE, r=0.012), b(0.06, 0.8, 0.03, 0.2, 0.46, 0.02, STEEL), b(0.2, 0.05, 0.05, 0.2, 0.465, 0.03, STEEL, r=0.008)], script=S + "board")
 PROPS["lab_front_alarm"] = prop([b(0.32, 0.44, 0.08, 0, -0.2, 0.04, MAGENTA, r=0.012), b(0.27, 0.2, 0.01, 0, -0.14, 0.081, YELLOW, r=0.004), b(0.03, 0.8, 0.03, 0.1, 0.24, 0.02, STEEL)], script=S + "alarm")
@@ -139,9 +126,7 @@ PROPS["lab_front_punch"] = prop([s(0.26, 0.42, 0.12, -0.12, -0.2, 0.06, STONE, r
 
 
 def long_seat(wide, places):
-    c = [b(wide, 0.05, 0.4, 0, 0.42, 0.0, "#6b5a45 r0.6", r=0.022), b(wide - 0.06, 0.03, 0.34, 0, 0.4, 0, STEEL), s(wide, 0.44, 0.34, 0, 0, 0, "none")]
-    for x in (-wide / 2 + 0.16, wide / 2 - 0.16):
-        c += [b(0.035, 0.4, 0.035, x, 0, z, STEEL, r=0.008) for z in (-0.14, 0.14)] + [b(0.03, 0.03, 0.28, x, 0.12, 0, STEEL)]
+    c = [s(wide, 0.44, 0.34, 0, 0, 0, "none"), *seat("bench_brown", size=(wide, 0.475, 0.4))]
     step = wide / places
     return prop(c, seats=[{"at": [(i - (places - 1) / 2) * step, 0.47, 0.02], "size": [step - 0.06, 0.95, 0.44]} for i in range(places)])
 
