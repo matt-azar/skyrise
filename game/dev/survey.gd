@@ -364,7 +364,7 @@ func _write_solids(folder: String) -> void:
 	for node: Node in _root().find_children("*", "CollisionShape3D", true, false):
 		var solid := node as CollisionShape3D
 		var body := solid.get_parent() as PhysicsBody3D
-		if body == null or solid.disabled or body.collision_layer & 1 == 0 or solid.shape == null or solid.shape is ConcavePolygonShape3D:
+		if body == null or solid.disabled or body.collision_layer & 1 == 0 or solid.shape == null or not body.can_process() or solid.shape is ConcavePolygonShape3D:
 			continue
 		var around := solid.shape.get_debug_mesh().get_aabb()
 		var place := solid.global_transform * Transform3D(Basis.from_scale(around.size), around.get_center())

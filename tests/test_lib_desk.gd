@@ -388,7 +388,7 @@ func test_lib_desk_bell_till_and_the_rest() -> void:
 	await wait_until(func() -> bool: return bell._slip.visible and not bell._is_coming, 6.0, "an answer")
 	check(not bell.answer().is_empty(), "nothing stamped on it")
 	var till := await enter("DeskTill") as LibDeskTill
-	await stand_on(0, 2.95, 4.95)
+	await stand_on(0, 1.35, 7.05) # The keys face the librarian.
 	till.look_again()
 	await use(prompted(till, "Ring up"), "the till")
 	await wait_until(func() -> bool: return till.is_open and not till.is_busy, 4.0, "the drawer")
