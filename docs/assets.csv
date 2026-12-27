@@ -3194,6 +3194,7 @@ art/sounds/loop_moby_deep_whale.ogg,Made by tools/audio/moby_deep.py,Made for Sk
 art/sounds/moby_deep_dress.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
 art/sounds/moby_deep_flood.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
 art/sounds/moby_deep_hatch.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_knock.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
 art/sounds/moby_deep_pump.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
 art/sounds/moby_deep_bell.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
 art/sounds/moby_deep_breath.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
@@ -6721,3 +6722,20 @@ art/models/diner_flour_sacks/,"Three printed flour sacks lying in a heap, 0.9 wi
 art/models/jazz_things/,"Bedding, baskets, sacks, coal, a telephone and more for the jazz club, made by tools/assets/jazz_things.py",Made for Skyrise,Skyrise,Own work
 art/models/hospital_clothes/,"The hospital's coats, gowns, shoes and folded linen, made by tools/hospital/clothes.py",Made for Skyrise,Skyrise,Own work
 art/models/lab_things/,"The secret lab's coats, bedding, sacks and typewriter, made by tools/secret_lab/soft_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_diving_dress/,"Standard diving dress with breastplate, weights and boots, its helmet and a coil of air pipe, made by tools/assets/moby_diving_dress.py",Made for Skyrise,Skyrise,Own work
+art/textures/moby_doors_street/,"Painted and worn wood of the Moby Dick floor's doors (street), painted by tools/assets/moby_doors.py",Made for Skyrise,Skyrise,Own work
+art/textures/moby_doors_cabin/,"Painted and worn wood of the Moby Dick floor's doors (cabin), painted by tools/assets/moby_doors.py",Made for Skyrise,Skyrise,Own work
+art/textures/moby_doors_plank/,"Painted and worn wood of the Moby Dick floor's doors (plank), painted by tools/assets/moby_doors.py",Made for Skyrise,Skyrise,Own work
+art/textures/moby_doors_ship/,"Painted and worn wood of the Moby Dick floor's doors (ship), painted by tools/assets/moby_doors.py",Made for Skyrise,Skyrise,Own work
+art/textures/moby_doors_trim/,"Painted and worn wood of the Moby Dick floor's doors (trim), painted by tools/assets/moby_doors.py",Made for Skyrise,Skyrise,Own work
+art/textures/moby_doors_wood/,"Painted and worn wood of the Moby Dick floor's doors (wood), painted by tools/assets/moby_doors.py",Made for Skyrise,Skyrise,Own work
+art/textures/moby_jonah_sky/color.jpg,"Ships in Distress off a Rocky Coast, 1667, the right half of it",https://www.nga.gov/artworks/65898-ships-distress-rocky-coast,Ludolf Backhuysen; National Gallery of Art,CC0
+art/textures/moby_jonah_paints/,"Painted wood of the whale library's automaton (paints), painted by tools/assets/moby_jonah.py",Made for Skyrise,Skyrise,Own work
+art/textures/moby_jonah_waves/,"Painted wood of the whale library's automaton (waves), painted by tools/assets/moby_jonah.py",Made for Skyrise,Skyrise,Own work
+art/textures/moby_jonah_whale/,"Painted wood of the whale library's automaton (whale), painted by tools/assets/moby_jonah.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_jonah/,"Victorian automaton cabinet of Jonah and the whale, with its carved figures, made by tools/assets/moby_jonah.py",Made for Skyrise,Skyrise,Own work
+art/models/door_moby_ship/,"Ship's door of narrow boards with slats at the top and a raised sill, with its frame, made by tools/assets/moby_doors.py",Made for Skyrise,Skyrise,Own work
+art/models/door_moby_cabin/,"Cabin door with a panel below and fixed blinds above, with its frame, made by tools/assets/moby_doors.py",Made for Skyrise,Skyrise,Own work
+art/models/door_moby_street/,"Six-panel street door in worn green paint, with its frame, made by tools/assets/moby_doors.py",Made for Skyrise,Skyrise,Own work
+art/models/door_moby_chapel/,"Wide six-panel chapel door in worn green paint, with its frame, made by tools/assets/moby_doors.py",Made for Skyrise,Skyrise,Own work
+art/models/door_moby_plank/,"Ledged and braced plank door with strap hinges and a thumb latch, with its frame, made by tools/assets/moby_doors.py",Made for Skyrise,Skyrise,Own work

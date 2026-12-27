@@ -1,8 +1,8 @@
 """The Deep, level 53: the bottom of the sea, and the white whale over it.
 
 What is seen is sculpted by tools/moby/deep_models.py and drawn by scripts in game/props/moby/deep_*.gd,
-whose shaders make the water. Here are only the places, what is solid, and the seats. Three props have
-the plan's origin as their own (`sea`, `whale`, `pens`, `line`), so their scripts use the plan's coordinates.
+whose shaders make the water. Here are only the places, what is solid, and the seats. Some props have
+the plan's origin as their own (`sea`, `hull`, `whale`, `pens`, `line`), so their scripts use the plan's coordinates.
 """
 import sys
 from pathlib import Path
@@ -96,14 +96,20 @@ PROPS = {
     "moby_deep_irons": made("irons"),
     "moby_deep_board": made("board", hit(1.1, 0.72, 0.14, 0, 0, -0.03)),
     "moby_deep_things": made("things"),
+    "moby_deep_hull": made("hull"),
+    "moby_deep_pile": made("pile", hit(0.36, 3.4, 0.36, 0, 0, 0)),
 }
+
+
+PILES = [(-9.3, 6.5, 313)] # Where one stands, and the way its bracket faces. Cameras hang from them: data/cameras/moby_dick.json
 
 
 def place():
     D = "moby_deep_"
     return {
         "props": on(DEEP,
-            P("deep_sea", D + "sea", 0, 0), P("deep_whale", D + "whale", 0, 0), P("deep_pens", D + "pens", 0, 0), P("deep_line", D + "line", 0, 0),
+            P("deep_sea", D + "sea", 0, 0), P("deep_whale", D + "whale", 0, 0), P("deep_pens", D + "pens", 0, 0), P("deep_line", D + "line", 0, 0), P("deep_hull", D + "hull", 0, 0),
+            *[P(f"deep_pile_{i + 1}", D + "pile", *at) for i, at in enumerate(PILES)],
             P("deep_porch", D + "porch", 0, 1.3), P("deep_lock", D + "lock", 0, 1.3 + PORCH), P("deep_lock_nursery", D + "lock", -14, 1.3325), P("deep_lock_white", D + "lock", 15.5, -4.97),
             P("deep_rack", D + "rack", -1.96, 2.2, 90, y=STEP), P("deep_dive_sign", "document", 1.94, 2.2, -90, y=1.55, text="moby_deep/dive", standing=True),
             P("deep_bell", D + "bell", -4.9, 4.3, 24),
@@ -142,5 +148,6 @@ VIEWS = [
     view("castaway", 14.2, 8.4, 215, 8), view("chest", 14.3, 9.6, 190, -28), view("anchor", 10.4, 6.2, 215, 8), view("keel", -4, 9.0, 260, 28), view("lamp", -8.4, 5.6, 40, 8),
     view("figure", 15.6, 4.4, 315, -4), view("brit", 11.2, 0.9, 285, -4), view("stairs", 11.4, 6.6, 15, 0), view("lock", 0, 2.2, 180, -4), view("porch", -0.9, 1.75, 235, -6), view("porch_outside", 2.6, 7.2, 25, -4), view("lock_nursery", -13.2, 5.2, 12, -2), view("lock_white", 13.4, -1.6, 325, -4), view("surface", 9.1, -1.0, 180, 32, 3.2), view("helmet", 4.5, 7.5, 225, -4, as_player=True), view("rack", 9.9, -6.9, 78, -6, level=54), view("stairs_down", 9.1, -4.5, 180, -30, 6.6), view("board", 10.6, 3.6, 176, -20),
     view("irons", 1.0, 7.0, 180, -20), view("line_end", 7.4, 10.2, 235, -10), view("hat", 3.6, 7.9, 155, -45), view("back", 0.5, 9.9, 0, 2), view("east", 8, 10.2, 265, 0), view("crockery", 6.4, 7.6, 335, -30),
+    view("hull_beside", 1.5, 4.6, 200, 12, 5.1), view("hull_under", -5.4, 6.6, 240, 24, 4.3), view("hull_bow", 14.6, 6.2, 60, 18, 4.6), view("hull_stern", -18.6, 6.6, 235, 14, 4.4), view("hull_floor", 3.6, 3.4, 135, 38), view("hull_south", 6.0, 13.9, 40, 10, 5.0), view("above", -2.0, 3.0, 270, 60, 1.67), view("above_near", 13.0, 3.2, 100, 40, 5.1), view("sword", -4.0, 6.2, 165, 30, 4.0), view("chain", 9.6, 4.2, 230, 20, 3.0), view("camera_fall", -10.9, 7.4, 300, 14, 2.6), view("rack_stand", 9.9, -6.9, 60, -4, level=54, as_player=True), view("helmet_dry", 9.9, -6.9, 60, -4, level=54, as_player=True, tell=["moby_deep_rack", "put_on"]), view("camera_nursery", -14.2, -1.4, 170, 14, 2.6), view("camera_bower", 5.2, -7.2, 262, 14, 2.2), view("camera_white", 14.6, -12.2, 14, 14, 3.0), view("rack_near", 9.9, -7.0, 90, -12, level=54), view("rack_low", 0.6, 2.6, 100, -10), view("hold_stairs", -6.3, 9.4, 270, -48, level=55), view("hold_up", 0.8, 9.4, 90, 30, level=54), view("camera_wall", 3.4, 3.4, 335, 6, 4.4),
     view("pens", -8.6, 6.8, 60, -18), view("bottle", -0.8, 10.7, 10, -50),
 ]

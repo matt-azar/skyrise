@@ -337,11 +337,11 @@ CREW = (-16.6, -8.7)
 def place():
     d, u = WHARF, ALOFT
     walls = on(d,
-        wall("inn_entry_west", [-12.7, -4.6], [-12.7, 1.3], BOARD), wall("inn_supper_north", [-20, -4.6], [-15.2, -4.6], BOARD, [door("inn_supper_door", 2.5, 0.95, 2.05)]),
+        wall("inn_entry_west", [-12.7, -4.6], [-12.7, 1.3], BOARD), wall("inn_supper_north", [-20, -4.6], [-15.2, -4.6], BOARD, [door("inn_supper_door", 2.5, 0.95, 2.05, PLANK_DOOR)]),
     ) + on(u,
-        wall("inn_up_bunks_north", [-20, -12.1], [-9.9, -12.1], PLASTER, [door("inn_up_bunks_door", 5.0, 0.9, 2.0)], height=3.0), wall("inn_up_bunks_south", [-20, -7.3], [-9.9, -7.3], PLASTER, height=3.0),
+        wall("inn_up_bunks_north", [-20, -12.1], [-9.9, -12.1], PLASTER, [door("inn_up_bunks_door", 5.0, 0.9, 2.0, PLANK_DOOR)], height=3.0), wall("inn_up_bunks_south", [-20, -7.3], [-9.9, -7.3], PLASTER, height=3.0),
         wall("inn_up_bunks_east", [-13.6, -12.1], [-13.6, -7.3], PLASTER, height=3.0), wall("inn_up_passage_west", [-9.9, -12.1], [-9.9, -7.3], PLASTER, height=3.0),
-        wall("inn_up_rooms_north", [-20, -5.95], [-10.9, -5.95], PLASTER, [door("inn_up_bedroom_door", 3.3, 0.95, 2.0), door("inn_up_bulkington_door", 7.7, 0.9, 2.0)], height=3.0),
+        wall("inn_up_rooms_north", [-20, -5.95], [-10.9, -5.95], PLASTER, [door("inn_up_bedroom_door", 3.3, 0.95, 2.0, PLANK_DOOR), door("inn_up_bulkington_door", 7.7, 0.9, 2.0, PLANK_DOOR)], height=3.0),
         wall("inn_up_bedroom_east", [-15.8, -5.95], [-15.8, 1.3], PLASTER, height=3.0), wall("inn_up_bulkington_east", [-10.9, -5.95], [-10.9, 1.3], PLASTER, height=3.0),
     )
     down = [
@@ -435,5 +435,6 @@ VIEWS = [
     V("bench", 55, -17.7, -7.5, 60, -16), V("rarities", 55, -10.0, -8.0, 300, -14), V("skittles", 55, -9.4, -12.2, 88, -8), V("nook", 55, -13.6, -9.6, 145, 0), V("supper", 55, -13.4, -3.7, 125, -10), V("supper_back", 55, -19.2, 0.9, 300, -8),
     V("stairs", 55, -9.0, -10.6, 15, 2), V("landing", 56, -18.6, -12.8, 275, -4), V("passage", 56, -9.0, -12.4, 180, -2), V("middle", 56, -10.2, -6.6, 90, -2), V("front", 56, -9.7, 0.9, 5, 0),
     V("bedroom", 56, -16.4, -5.3, 128, -10), V("bed", 56, -16.4, -1.0, 62, -16), V("bedroom_hearth", 56, -17.6, -2.4, 312, -14), V("bulkington", 56, -12.0, -5.2, 145, -10), V("bunks", 56, -14.6, -11.4, 118, -10),
+    V("door_aloft", 56, -9.1, 3.1, 14, -8), V("door_aloft_inside", 56, -10.3, -0.7, 200, -8), V("door_bulkington", 56, -12.9, -4.1, 18, -8), V("door_supper", 55, -17.1, -2.7, 14, -8), V("door_wharf", 55, -10.0, 3.6, 16, -4), V("door_loft", 56, 9.6, -5.6, 60, -8), V("door_chapel", 55, 10.5, -8.0, 106, -4), V("door_counting", 55, 10.2, -0.1, 292, -6),
     V("sign", 55, -10.4, 3.6, 28, 12),
 ]

@@ -26,7 +26,8 @@ OAK, PINE, RED = "#4a3524 r0.75", "#a88d66 r0.8", "#6e2a22 r0.8" # RED is for fl
 PAPER, FLAME = "#d8caa6 r0.9", "#ffb45e g3"
 # Light: whale-oil lamps indoors, dusk and snow outside, green-black under the sea
 OIL, DUSK, BENEATH = "#ffb870", "#8fb0d8", "#5f9c98"
-DOOR, FRONT_DOOR = "moby_board_loose", "#22393a r0.55" # Planks indoors, dark green paint on the street
+# Doors, made by tools/assets/moby_doors.py. SHIP_DOOR and CABIN_DOOR belong to storey 1
+SHIP_DOOR, CABIN_DOOR, PLANK_DOOR, FRONT_DOOR, CHAPEL_DOOR = "moby_ship", "moby_cabin", "moby_plank", "moby_street", "moby_chapel"
 
 
-def door(id, at, w=0.95, h=2.1, mat=DOOR): return {"id": id, "kind": "door", "at": at, "width": w, "height": h, "material": mat}
+def door(id, at, w=0.95, h=2.1, mat=SHIP_DOOR): return {"id": id, "kind": "door", "at": at, "width": w, "height": h, "style": mat}

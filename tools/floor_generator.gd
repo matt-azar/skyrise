@@ -21,6 +21,7 @@ const FLOORS := "res://data/floors/"
 const SCHEMAS := "res://data/schema/"
 const PROP_SCENES := "res://game/props/generated/"
 const DOOR := "res://game/core/door.tscn"
+const DOOR_STYLE := "res://art/models/door_%s/door_%s.gltf"
 const SLAB := 0.2
 const GLASS := 0.03
 const LIGHT_DROP := 0.35
@@ -887,6 +888,8 @@ func _build_wall(parent: Node3D, wall: Dictionary, default_height: float, basebo
 			door.set(&"height", float(opening.height))
 			if opening.has("material"):
 				door.set(&"material", opening.material)
+			if opening.has("style"):
+				door.set(&"model", load(DOOR_STYLE % [opening.style, opening.style]))
 			door.position = Vector3(middle, 0, 0)
 			body.add_child(door)
 		elif opening.kind == "window":

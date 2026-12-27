@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from fb7ae8499f3904781088b0b13d44fb2e as bca32b26c31ebb1543f43e8793585261
+; built from 574fa99b57ec1afe7b459bc96c4d371d as bca32b26c31ebb1543f43e8793585261
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/marble_black.tres" id="ext_2"]

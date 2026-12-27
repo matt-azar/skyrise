@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 5508de654d0f1109c437e9bf6db1f6f0 as 4b26b3493c2c45cc90bcb7985de11335
+; built from b57bf59a1d64544051844bd26e3ca310 as 4b26b3493c2c45cc90bcb7985de11335
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lib_brick.tres" id="ext_2"]

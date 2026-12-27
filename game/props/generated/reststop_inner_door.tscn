@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from c692b8675e9b9f513f5c970d2b29861a as c83ec541c9025df5e52539adafc85ad1
+; built from 0087ab83f3e0d5bf8d2877d2bde2891c as c83ec541c9025df5e52539adafc85ad1
 
 [ext_resource type="Script" path="res://game/props/reststop/inner_door.gd" id="ext_1"]
 

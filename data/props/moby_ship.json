@@ -81,7 +81,10 @@
       {"size": [0.06, 1.1, 4.53], "at": [1.04, 4.4, -3.6], "material": "none", "turn": [-4.573921259900861, 0, 0]}
     ]},
     "moby_ship_quay": {"models": [{"scene": "res://art/models/moby_ship/quay.glb", "at": [0, 0, 0]}], "boxes": [
-      {"size": [40, 0.05, 10.8], "at": [0, -1.47, 0.3], "material": "#050a09 r0.95", "solid": false}
+      {"size": [40, 0.05, 1.5], "at": [0, -1.47, -4.35], "material": "#050a09 r0.95", "solid": false},
+      {"size": [40, 0.05, 2.1], "at": [0, -1.47, 4.65], "material": "#050a09 r0.95", "solid": false},
+      {"size": [7, 0.05, 7.2], "at": [-16.5, -1.47, 0], "material": "#050a09 r0.95", "solid": false},
+      {"size": [12, 0.05, 7.2], "at": [14, -1.47, 0], "material": "#050a09 r0.95", "solid": false}
     ]},
     "moby_ship_davits": {"script": "res://game/props/moby/ship_boats.gd", "models": [{"scene": "res://art/models/moby_ship/davits.glb", "at": [0, 0, 0]}], "boxes": [
     ]},

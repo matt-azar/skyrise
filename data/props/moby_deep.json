@@ -300,6 +300,11 @@
       {"size": [1.1, 0.72, 0.14], "at": [0, 0, -0.03], "material": "none"}
     ]},
     "moby_deep_things": {"script": "res://game/props/moby/deep_things.gd", "boxes": [
+    ]},
+    "moby_deep_hull": {"script": "res://game/props/moby/deep_hull.gd", "boxes": [
+    ]},
+    "moby_deep_pile": {"script": "res://game/props/moby/deep_pile.gd", "boxes": [
+      {"size": [0.36, 3.4, 0.36], "at": [0, 0, 0], "material": "none"}
     ]}
   }
 }
