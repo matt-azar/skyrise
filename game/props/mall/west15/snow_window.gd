@@ -18,6 +18,11 @@ func _ready() -> void:
 	for i: int in 4:
 		var wide := 0.44 - i * 0.09
 		lathe([Vector2(0, 0), Vector2(wide, 0.0), Vector2(wide * 0.94, 0.03), Vector2(0.05, 0.46), Vector2(0, 0.48)], Vector3(0, 0.16 + i * 0.32, 0), "#e8ecf4 r0.7", _tree)
+		for j: int in 22: # Boughs droop past each tier's edge, long and short in turn.
+			var b := j * TAU / 22.0 + i * 0.9
+			var long := 0.13 if j % 2 == 0 else 0.09
+			var bough := lathe([Vector2(0, 0), Vector2(0.032, 0.015), Vector2(0.018, long * 0.55), Vector2(0, long)], Vector3(cos(b) * (wide - 0.06), 0.2 + i * 0.32 + 0.012 * (j % 3), sin(b) * (wide - 0.06)), "#f4f7ff r0.8", _tree)
+			bough.rotation = Vector3(0, -b, -1.85)
 		for j: int in 6:
 			var a := j * TAU / 6.0 + i * 0.6
 			ball(0.034, Vector3(cos(a) * wide * 0.9, 0.17 + i * 0.32, sin(a) * wide * 0.9), ["#d86c9c r0.15 m0.4", "#f0b040 r0.15 m0.6", "#1f8a86 r0.15 m0.4"][(i + j) % 3], _tree)

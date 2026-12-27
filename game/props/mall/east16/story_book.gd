@@ -7,8 +7,8 @@ const Book := preload("res://game/props/mall/east16/story.gd")
 func _ready() -> void:
 	var book := Book.new()
 	book.name = "Story"
-	book.position = Vector3(0, 1.12, 0.06)
-	book.rotation_degrees.x = -28.0
+	book.position = Vector3(0, 1.061, 0.094) # Flat on the slope, against its lip.
+	book.rotation_degrees.x = -62.0
 	book.set_up("mall_east16/story", "The Story So Far", Vector3(0.36, 0.26, 0.14))
 	add_child(book)
 	var shown := pivot(book.position)
