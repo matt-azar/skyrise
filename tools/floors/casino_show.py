@@ -4,7 +4,7 @@ The stage is one prop, `show_stage`, whose middle stands under the proscenium at
 (game/props/casino/show_stage.gd) uses the same measures: the deck is 0.75 high and the opening 8.1 wide.
 """
 from casino_kit import *
-from made_things import stored
+from made_things import made, stored
 
 SX, SZ, DECK = -14.6, -7.2, 0.75
 TOP, OLD_CREAM, ROSE_PAPER = 5.2, "#cdbb93 r0.8", "#a85f5c r0.85"
@@ -283,8 +283,7 @@ def spot():
 
 
 def dimmer():
-    return [s(1.1, 1.85, 0.24, 0, 0, 0, "#39424a r0.4 m0.4", 0.02), b(1.0, 1.1, 0.02, 0, 0.7, 0.125, "#1c2228 r0.4", 0.008), b(1.0, 0.45, 0.02, 0, 0.12, 0.125, "#2a323a r0.5", 0.008),
-            *[b(0.028, 0.5, 0.006, -0.36 + i * 0.24, 0.96, 0.136, CHROME) for i in range(4)], *[b(0.9, 0.012, 0.008, 0, 0.2 + i * 0.06, 0.134, INK) for i in range(5)], b(1.12, 0.03, 0.26, 0, 1.85, 0, GOLD)]
+    return [s(1.1, 1.85, 0.24, 0, 0, 0, "none"), *made("dimmer_cabinet", 0, 0, 0, kit="service_things")]
 
 
 def tape():

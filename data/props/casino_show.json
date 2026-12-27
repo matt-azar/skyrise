@@ -498,20 +498,16 @@
       {"size": [0.7275, 0.45, 0.42], "at": [0, 0, 0], "material": "metal_dark", "radius": 0.017, "solid": false, "shape": "tube", "points": [[0, 0.45, 0], [-0.3637, 0, -0.21]], "sides": 6},
       {"size": [0.7275, 0.45, 0.42], "at": [0, 0, 0], "material": "metal_dark", "radius": 0.017, "solid": false, "shape": "tube", "points": [[0, 0.45, 0], [0.3637, 0, -0.21]], "sides": 6}
     ]},
-    "casino_show_dimmer": {"merge": true, "script": "res://game/props/casino/show_dimmer.gd", "boxes": [
-      {"size": [1.1, 1.85, 0.24], "at": [0, 0, 0], "material": "#39424a r0.4 m0.4", "radius": 0.02},
-      {"size": [1, 1.1, 0.02], "at": [0, 0.7, 0.125], "material": "#1c2228 r0.4", "radius": 0.008, "solid": false},
-      {"size": [1, 0.45, 0.02], "at": [0, 0.12, 0.125], "material": "#2a323a r0.5", "radius": 0.008, "solid": false},
-      {"size": [0.028, 0.5, 0.006], "at": [-0.36, 0.96, 0.136], "material": "chrome", "solid": false},
-      {"size": [0.028, 0.5, 0.006], "at": [-0.12, 0.96, 0.136], "material": "chrome", "solid": false},
-      {"size": [0.028, 0.5, 0.006], "at": [0.12, 0.96, 0.136], "material": "chrome", "solid": false},
-      {"size": [0.028, 0.5, 0.006], "at": [0.36, 0.96, 0.136], "material": "chrome", "solid": false},
-      {"size": [0.9, 0.012, 0.008], "at": [0, 0.2, 0.134], "material": "#17130f r0.6", "solid": false},
-      {"size": [0.9, 0.012, 0.008], "at": [0, 0.26, 0.134], "material": "#17130f r0.6", "solid": false},
-      {"size": [0.9, 0.012, 0.008], "at": [0, 0.32, 0.134], "material": "#17130f r0.6", "solid": false},
-      {"size": [0.9, 0.012, 0.008], "at": [0, 0.38, 0.134], "material": "#17130f r0.6", "solid": false},
-      {"size": [0.9, 0.012, 0.008], "at": [0, 0.44, 0.134], "material": "#17130f r0.6", "solid": false},
-      {"size": [1.12, 0.03, 0.26], "at": [0, 1.85, 0], "material": "#d9a441 r0.35 m0.6", "solid": false}
+    "casino_show_dimmer": {"script": "res://game/props/casino/show_dimmer.gd", "boxes": [
+      {"size": [1.1, 1.85, 0.24], "at": [0, 0, 0], "material": "none"},
+      {"size": [1.08, 1.86, 1.08], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "dimmer_cabinet"},
+      {"size": [1.1, 0.06, 1.1], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "dimmer_cabinet__2"},
+      {"size": [1.14, 1.919, 1.14], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "dimmer_cabinet__3"},
+      {"size": [1.12, 2.3, 1.12], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "dimmer_cabinet__4"},
+      {"size": [0.98, 1.79, 0.98], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "dimmer_cabinet__5"},
+      {"size": [0.98, 0.6, 0.98], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "dimmer_cabinet__6"},
+      {"size": [0.742, 1.445, 0.742], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "dimmer_cabinet__7"},
+      {"size": [0.896, 1.755, 0.896], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "dimmer_cabinet__8"}
     ]},
     "casino_show_tape": {"merge": true, "script": "res://game/props/casino/show_tape.gd", "boxes": [
       {"size": [0.8, 1.62, 0.46], "at": [0, 0, 0], "material": "#39424a r0.4 m0.4", "radius": 0.02},

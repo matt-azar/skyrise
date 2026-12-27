@@ -1461,6 +1461,7 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "mall": [
+    "res://art/models/service_things/service_things.glb",
     "res://art/models/mall_goods/mall_goods.gltf",
     "res://art/models/mall_magic_things/mall_magic_things.gltf",
     "res://art/models/gym_things/gym_things.gltf",

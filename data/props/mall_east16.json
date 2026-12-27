@@ -34,28 +34,11 @@
       {"size": [0.15, 0.06, 0.15], "at": [-0.84, 2.86, 0.14], "material": "#d86c9c r0.45", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"}
     ]},
     "mall_e16_register": {"merge": true, "script": "res://game/props/mall/east16/register.gd", "boxes": [
-      {"size": [0.42, 0.12, 0.38], "at": [0, 0, 0], "material": "#3a3438 r0.45", "radius": 0.012, "solid": false},
-      {"size": [0.38, 0.2, 0.4], "at": [0, 0.12, 0], "material": "#cfc4b0 r0.45", "turn": [0, -90, 0], "solid": false, "shape": "prism", "points": [[-0.19, 0], [0.17, 0], [0.17, 0.05], [-0.02, 0.2], [-0.19, 0.2]]},
-      {"size": [0.3, 0.13, 0.06], "at": [0, 0.32, -0.09], "material": "#1d1f24 r0.5", "radius": 0.012, "solid": false},
-      {"size": [0.034, 0.012, 0.026], "at": [-0.13, 0.2, 0.055], "material": "#d86c9c r0.45", "turn": [38, 0, 0], "solid": false},
-      {"size": [0.034, 0.012, 0.026], "at": [-0.08, 0.2, 0.055], "material": "#f4ead8 r0.7", "turn": [38, 0, 0], "solid": false},
-      {"size": [0.034, 0.012, 0.026], "at": [-0.03, 0.2, 0.055], "material": "#f4ead8 r0.7", "turn": [38, 0, 0], "solid": false},
-      {"size": [0.034, 0.012, 0.026], "at": [0.02, 0.2, 0.055], "material": "#f4ead8 r0.7", "turn": [38, 0, 0], "solid": false},
-      {"size": [0.034, 0.012, 0.026], "at": [0.07, 0.2, 0.055], "material": "#f4ead8 r0.7", "turn": [38, 0, 0], "solid": false},
-      {"size": [0.034, 0.012, 0.026], "at": [0.12, 0.2, 0.055], "material": "#d86c9c r0.45", "turn": [38, 0, 0], "solid": false},
-      {"size": [0.034, 0.012, 0.026], "at": [-0.13, 0.172, 0.1], "material": "#f4ead8 r0.7", "turn": [38, 0, 0], "solid": false},
-      {"size": [0.034, 0.012, 0.026], "at": [-0.08, 0.172, 0.1], "material": "#f4ead8 r0.7", "turn": [38, 0, 0], "solid": false},
-      {"size": [0.034, 0.012, 0.026], "at": [-0.03, 0.172, 0.1], "material": "#f4ead8 r0.7", "turn": [38, 0, 0], "solid": false},
-      {"size": [0.034, 0.012, 0.026], "at": [0.02, 0.172, 0.1], "material": "#f4ead8 r0.7", "turn": [38, 0, 0], "solid": false},
-      {"size": [0.034, 0.012, 0.026], "at": [0.07, 0.172, 0.1], "material": "#d86c9c r0.45", "turn": [38, 0, 0], "solid": false},
-      {"size": [0.034, 0.012, 0.026], "at": [0.12, 0.172, 0.1], "material": "#f4ead8 r0.7", "turn": [38, 0, 0], "solid": false},
-      {"size": [0.034, 0.012, 0.026], "at": [-0.13, 0.144, 0.145], "material": "#f4ead8 r0.7", "turn": [38, 0, 0], "solid": false},
-      {"size": [0.034, 0.012, 0.026], "at": [-0.08, 0.144, 0.145], "material": "#f4ead8 r0.7", "turn": [38, 0, 0], "solid": false},
-      {"size": [0.034, 0.012, 0.026], "at": [-0.03, 0.144, 0.145], "material": "#f4ead8 r0.7", "turn": [38, 0, 0], "solid": false},
-      {"size": [0.034, 0.012, 0.026], "at": [0.02, 0.144, 0.145], "material": "#d86c9c r0.45", "turn": [38, 0, 0], "solid": false},
-      {"size": [0.034, 0.012, 0.026], "at": [0.07, 0.144, 0.145], "material": "#f4ead8 r0.7", "turn": [38, 0, 0], "solid": false},
-      {"size": [0.034, 0.012, 0.026], "at": [0.12, 0.144, 0.145], "material": "#f4ead8 r0.7", "turn": [38, 0, 0], "solid": false},
-      {"size": [0.36, 0.012, 0.012], "at": [0, 0.105, 0.195], "material": "chrome", "solid": false}
+      {"size": [0.432, 0.36, 0.432], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "register"},
+      {"size": [0.3, 0.447, 0.3], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "register__2"},
+      {"size": [0.25, 0.421, 0.25], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "register__3"},
+      {"size": [0.07, 0.42335, 0.07], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "register__4"},
+      {"size": [0.34, 0.114, 0.34], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "register__5"}
     ]},
     "mall_e16_bell": {"merge": true, "script": "res://game/props/mall/east16/poke.gd", "boxes": [
       {"size": [0.09, 0.012, 0.09], "at": [0, 0, 0], "material": "#1d1f24 r0.5", "solid": false, "shape": "cylinder"},
@@ -625,18 +608,30 @@
     "mall_e16_hourglasses": {"script": "res://game/props/mall/east16/hourglasses.gd", "boxes": [
     ]},
     "mall_e16_alarms": {"merge": true, "script": "res://game/props/mall/east16/alarms.gd", "boxes": [
-      {"size": [0.24, 0.11, 0.15], "at": [-0.465, 0.85, 0], "material": "#d86c9c r0.45", "radius": 0.02, "solid": false},
-      {"size": [0.2, 0.07, 0.01], "at": [-0.465, 0.87, 0.072], "material": "#1d1f24 r0.5", "radius": 0.004, "solid": false},
-      {"size": [0.14, 0.012, 0.04], "at": [-0.465, 0.957, -0.01], "material": "#f0b040 r0.45", "radius": 0.004, "solid": false},
-      {"size": [0.24, 0.11, 0.15], "at": [-0.155, 0.85, 0], "material": "#1f8a86 r0.4", "radius": 0.02, "solid": false},
-      {"size": [0.2, 0.07, 0.01], "at": [-0.155, 0.87, 0.072], "material": "#1d1f24 r0.5", "radius": 0.004, "solid": false},
-      {"size": [0.14, 0.012, 0.04], "at": [-0.155, 0.957, -0.01], "material": "#f0b040 r0.45", "radius": 0.004, "solid": false},
-      {"size": [0.24, 0.11, 0.15], "at": [0.155, 0.85, 0], "material": "#e2bda4 r0.4", "radius": 0.02, "solid": false},
-      {"size": [0.2, 0.07, 0.01], "at": [0.155, 0.87, 0.072], "material": "#1d1f24 r0.5", "radius": 0.004, "solid": false},
-      {"size": [0.14, 0.012, 0.04], "at": [0.155, 0.957, -0.01], "material": "#f0b040 r0.45", "radius": 0.004, "solid": false},
-      {"size": [0.24, 0.11, 0.15], "at": [0.465, 0.85, 0], "material": "#6a3a62 r0.6", "radius": 0.02, "solid": false},
-      {"size": [0.2, 0.07, 0.01], "at": [0.465, 0.87, 0.072], "material": "#1d1f24 r0.5", "radius": 0.004, "solid": false},
-      {"size": [0.14, 0.012, 0.04], "at": [0.465, 0.957, -0.01], "material": "#f0b040 r0.45", "radius": 0.004, "solid": false}
+      {"size": [0.204, 0.128, 0.204], "at": [-0.465, 0.85, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "radio_pink"},
+      {"size": [0.202, 0.134, 0.202], "at": [-0.465, 0.85, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "radio_pink__2"},
+      {"size": [0.158, 0.095, 0.158], "at": [-0.465, 0.85, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "radio_pink__3"},
+      {"size": [0.096, 0.137, 0.096], "at": [-0.465, 0.85, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "radio_pink__4"},
+      {"size": [0.174, 0.13, 0.174], "at": [-0.465, 0.85, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "radio_pink__5"},
+      {"size": [0.052, 0.022, 0.052], "at": [-0.465, 0.85, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "radio_pink__6"},
+      {"size": [0.204, 0.128, 0.204], "at": [-0.155, 0.85, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "radio_teal"},
+      {"size": [0.202, 0.134, 0.202], "at": [-0.155, 0.85, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "radio_teal__2"},
+      {"size": [0.158, 0.095, 0.158], "at": [-0.155, 0.85, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "radio_teal__3"},
+      {"size": [0.096, 0.137, 0.096], "at": [-0.155, 0.85, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "radio_teal__4"},
+      {"size": [0.174, 0.13, 0.174], "at": [-0.155, 0.85, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "radio_teal__5"},
+      {"size": [0.052, 0.022, 0.052], "at": [-0.155, 0.85, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "radio_teal__6"},
+      {"size": [0.204, 0.128, 0.204], "at": [0.155, 0.85, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "radio_blush"},
+      {"size": [0.202, 0.134, 0.202], "at": [0.155, 0.85, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "radio_blush__2"},
+      {"size": [0.158, 0.095, 0.158], "at": [0.155, 0.85, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "radio_blush__3"},
+      {"size": [0.096, 0.137, 0.096], "at": [0.155, 0.85, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "radio_blush__4"},
+      {"size": [0.174, 0.13, 0.174], "at": [0.155, 0.85, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "radio_blush__5"},
+      {"size": [0.052, 0.022, 0.052], "at": [0.155, 0.85, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "radio_blush__6"},
+      {"size": [0.204, 0.128, 0.204], "at": [0.465, 0.85, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "radio_plum"},
+      {"size": [0.202, 0.134, 0.202], "at": [0.465, 0.85, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "radio_plum__2"},
+      {"size": [0.158, 0.095, 0.158], "at": [0.465, 0.85, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "radio_plum__3"},
+      {"size": [0.096, 0.137, 0.096], "at": [0.465, 0.85, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "radio_plum__4"},
+      {"size": [0.174, 0.13, 0.174], "at": [0.465, 0.85, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "radio_plum__5"},
+      {"size": [0.052, 0.022, 0.052], "at": [0.465, 0.85, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "radio_plum__6"}
     ]},
     "mall_e16_cuckoo": {"merge": true, "script": "res://game/props/mall/east16/cuckoo.gd", "boxes": [
       {"size": [0.34, 0.44, 0.16], "at": [0, 0, 0.02], "material": "walnut", "radius": 0.01, "solid": false},
@@ -691,9 +686,11 @@
       {"size": [0.014, 0.014, 0.035], "at": [0, 0, 0.02], "material": "brass", "solid": false}
     ]},
     "mall_e16_waitbench": {"merge": true, "seats": [{"at": [-0.62, 0.47, 0.02], "size": [1.1, 0.6, 0.55]}, {"at": [0.62, 0.47, 0.02], "size": [1.1, 0.6, 0.55]}], "boxes": [
-      {"size": [2.5, 0.4, 0.5], "at": [0, 0, 0], "material": "#1d5a58 r0.5", "radius": 0.02},
-      {"size": [1.2, 0.08, 0.5], "at": [-0.62, 0.4, 0], "material": "#eaa888 r0.6", "radius": 0.035, "solid": false},
-      {"size": [1.2, 0.08, 0.5], "at": [0.62, 0.4, 0], "material": "#eaa888 r0.6", "radius": 0.035, "solid": false}
+      {"size": [2.5, 0.4, 0.5], "at": [0, 0, 0], "material": "none", "radius": 0.02},
+      {"size": [2.46, 0.4, 2.46], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "wait_bench"},
+      {"size": [2.4, 0.06, 2.4], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "wait_bench__2"},
+      {"size": [2.5, 0.41, 2.5], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "wait_bench__3"},
+      {"size": [2.485, 0.516, 2.485], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "wait_bench__4"}
     ]},
     "mall_e16_steps": {"merge": true, "boxes": [
       {"size": [2.4, 0.4, 0.42], "at": [0, 0, 0], "material": "#1d5a58 r0.5", "radius": 0.012},
