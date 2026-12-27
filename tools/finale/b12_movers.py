@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The people of B12 who move, and the player's hands.
+"""The people of B12 who move.
 
   tools/finale/b12_movers.py [--look]
 
@@ -100,38 +100,7 @@ def move(name, how, look):
             "gray": code(np.mean([c[:, 0] for _, _, _, c, _ in parts], 0) * 255, "u1"), "triangles": code(thin.faces, "<u2")}
 
 
-def hand(look):
-    """The left hand with some of its arm, palm up, fingers toward -Z, the wrist at the origin."""
-    body = Body(muscle=0.35)
-    posed = body.pose({"arm_l": ((0.2, -1, 0.1), (0, -0.05, 1)), "curl_l": 0.38})
-    mesh = trimesh.Trimesh(posed, triangles("body"), process=False)
-    wrist, knuckle = body.at["wrist.L"], body.at["finger3-1.L"]
-    first, last = body.at["finger2-1.L"], body.at["finger5-1.L"]
-    ahead = (knuckle - wrist) / np.linalg.norm(knuckle - wrist)
-    across = last - first
-    across -= ahead * (across @ ahead)
-    across /= np.linalg.norm(across)
-    up = np.cross(across, ahead)
-    # The palm is the side to which the fingers bend.
-    if (body.at["finger3-3.L"] - knuckle) @ up < 0:
-        up = -up
-    right = np.cross(ahead, up)
-    v = (mesh.vertices - wrist) @ np.column_stack([right, up, -ahead])
-    keep = (np.linalg.norm(v, axis=1) < 0.27) & (v[:, 2] < 0.2)
-    mesh = trimesh.Trimesh(v, mesh.faces[keep[mesh.faces].all(1)], process=False)
-    mesh.remove_unreferenced_vertices()
-    mesh = max(mesh.split(only_watertight=False), key=lambda m: len(m.faces))
-    mesh = trimesh.Trimesh(*trimesh.remesh.subdivide(mesh.vertices, mesh.faces), process=True)
-    trimesh.smoothing.filter_taubin(mesh, iterations=4)
-    gray = figures.shade(mesh, [mesh])
-    figures.write("b12_hand", mesh, gray)
-    print("b12_hand:", len(mesh.faces), mesh.bounds.round(2).tolist())
-    if look:
-        figures.look("b12_hand", mesh, gray, 400)
-
-
 if __name__ == "__main__":
     look = "--look" in sys.argv
-    hand(look)
     made = {name: move(name, how, look) for name, how in MOVERS.items()}
     (figures.ROOT / "data/finale/b12_movers.json").write_text(json.dumps(made))

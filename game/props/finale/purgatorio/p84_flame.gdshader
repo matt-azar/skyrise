@@ -4,7 +4,7 @@ render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabl
 #include "p84.gdshaderinc"
 
 instance uniform float life = 1.0; // 0 is out.
-instance uniform float nervous = 0.0; // It flickers under the hand.
+instance uniform float nervous = 0.0; // It flickers as it is put out.
 instance uniform float own = 0.0;
 
 void vertex() {

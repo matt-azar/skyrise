@@ -14,8 +14,7 @@ const FRUIT_SIZE := 1.4
 const REACH := 6.4 ## They feel somebody this near to the tree.
 const RIPENS := 3.2 ## Seconds.
 const OFFERED := 3 ## The bough that pictures show.
-const HAND := "b12_hand"
-const SKIN := Color("#8f6045")
+const CLODS := 34 ## Lumps of earth that are thrown out of the hole, and roll back into it.
 const KEEP_OFF := 4.3 ## While it grows.
 const HELD_LONG := 1.3 ## Seconds that each part of the planting takes.
 
@@ -40,7 +39,8 @@ var _handles: Array[Interactable] = []
 var _earth: ShaderMaterial
 var _seed: MeshInstance3D # The fruit in the earth.
 var _shell: MeshInstance3D
-var _hands: Array[MeshInstance3D] = []
+var _clods: MultiMesh
+var _paths: Array[Dictionary] = [] # Of each: which way it is thrown, how far, when, and how large it is.
 var _stream: MeshInstance3D
 var _work := 0.0
 var _busy := false
@@ -117,7 +117,7 @@ func _hang_bough(i: int) -> void:
 	_handles.append(take)
 
 
-## The fruit of a bough goes into the player's hands.
+## The player takes the fruit of a bough.
 func take_fruit(i: int) -> void:
 	_ripe[i] = 0.0
 	sound("greenhouse_rustle", _hangs[i].global_position - global_position, -8.0, 1.1)
@@ -128,12 +128,8 @@ func take_fruit(i: int) -> void:
 func fruit_held() -> Held:
 	var held := Held.new(&"p85_fruit", "Ripe fruit", Vector3(0.1, 0.1, 0.1))
 	held.verb = "Eat"
-	held.pose = Transform3D(Basis(Vector3.RIGHT, 0.30), Vector3(0.06, -0.25, -0.44))
-	var skin := _skin()
-	var hand := P85.shown(FinaleFigures.mesh(HAND), skin, held, Transform3D(Basis(Vector3.UP, 0.25).scaled(Vector3(-1, 1, 1)), Vector3(0.0, -0.045, 0.05)))
-	hand.name = "Hand"
-	_sleeve(hand)
-	P85.shown(P85.mesh("fruit", "apple_fine"), P85.fruit(self, "dante", {"alone": true, "gold": 0.14}), held, Transform3D(Basis(Vector3.BACK, 0.25).scaled(Vector3.ONE * 0.98), Vector3(0.0, 0.035, -0.045)))
+	held.pose = Transform3D(Basis(Vector3.RIGHT, 0.30), Vector3(0.14, -0.27, -0.46))
+	P85.shown(P85.mesh("fruit", "apple_fine"), P85.fruit(self, "dante", {"alone": true, "gold": 0.14}), held, Transform3D(Basis(Vector3.BACK, 0.25).scaled(Vector3.ONE * 0.98), Vector3(0.0, 0.05, 0.0)))
 	held.on_use = func(by: Player) -> void: _eat(by)
 	return held
 
@@ -159,7 +155,7 @@ func _eat(by: Player) -> void:
 		orchard.bare("dante", low * 0.42), 1.0, 0.0, 6.0).set_trans(Tween.TRANS_SINE)
 
 
-## The nearest bough comes down to whoever stands by the tree with nothing of it in their hands.
+## The nearest bough comes down to whoever stands by the tree with nothing of it with them.
 func _bend(delta: float) -> void:
 	var at := player_at()
 	var from := at - _tree
@@ -225,13 +221,7 @@ func _open_earth() -> void:
 	_seed.hide()
 	var eye := _ring + _toward * 0.56 + Vector3.UP * 0.66
 	planting = station("Kneel at the open earth", "", Vector3(3.6, 0.9, 3.6), _ring + Vector3.UP * 0.35, eye, _ring + Vector3.UP * 0.05)
-	var skin := _skin()
-	for side: float in [-1.0, 1.0]:
-		var hand := P85.shown(FinaleFigures.mesh(HAND), skin, self)
-		hand.scale.x = -side
-		_sleeve(hand)
-		hand.hide()
-		_hands.append(hand)
+	_lay_clods()
 	_shell = P85.carved("shell", P85.marble(self, Color("#e8d5bd"), 0.35, {"weather": 0.0}), self, Transform3D.IDENTITY)
 	_shell.hide()
 	var fall := CylinderMesh.new()
@@ -244,18 +234,52 @@ func _open_earth() -> void:
 	_stream.hide()
 
 
-func _skin() -> ShaderMaterial:
-	return P85.marble(self, SKIN, 0.7, {"weather": 0.0, "veins": 0.0, "rim": 0.05})
+## The clods lie on the rim of the hole once they are out of it.
+func _lay_clods() -> void:
+	var dice := RandomNumberGenerator.new()
+	dice.seed = 85
+	var near: Array[Vector3] = []
+	for point: Vector3 in Shapes.arrays_of(P85.mesh("earth", "earth"))[Mesh.ARRAY_VERTEX] as PackedVector3Array:
+		if absf(Vector2(point.x, point.z).length() - 0.35) < 0.13:
+			near.append(point)
+	_clods = MultiMesh.new()
+	_clods.transform_format = MultiMesh.TRANSFORM_3D
+	_clods.mesh = FinaleClod.make(16, 10)
+	_clods.instance_count = CLODS
+	for i: int in CLODS:
+		var stroke := i % 3 # As the ground gives three times.
+		_paths.append({"way": TAU * (i + dice.randf_range(-0.4, 0.4)) * 0.382, "from": dice.randf_range(0.0, 0.10), "to": dice.randf_range(0.27, 0.43), "at": (stroke + dice.randf_range(0.05, 0.55)) / 3.0,
+				"size": lerpf(0.012, 0.034, pow(dice.randf(), 2.0)), "turn": Vector3(dice.randf(), dice.randf(), dice.randf()) * TAU, "high": dice.randf_range(0.07, 0.17)})
+		var goal := Vector2.from_angle(float(_paths[i].way)) * float(_paths[i].to)
+		var best := INF
+		for point: Vector3 in near: # The earth is raked in rows, so it isn't level.
+			var far := Vector2(point.x, point.z).distance_squared_to(goal)
+			if far < best:
+				best = far
+				_paths[i]["ground"] = point.y
+	var node := MultiMeshInstance3D.new()
+	node.multimesh = _clods
+	node.material_override = P85.marble(self, Color("#1d140e"), 1.0, {"weather": 0.0, "rim": -0.05, "veins": 0.0})
+	node.position = _ring
+	add_child(node)
+	_move_clods(0.0)
 
 
-## Linen from the wrist to beyond what the player sees.
-func _sleeve(hand: MeshInstance3D) -> void:
-	P85.shown(P85.mesh("sleeve", "sleeve"), P85.marble(self, Color("#7d7362"), 0.95, {"weather": 0.0, "veins": 0.0, "linen": 1.0}), hand)
+## `out` runs from 0, where they are still in the ground, to 1, where all lie around the hole. `rim` is how high it stands.
+func _move_clods(out: float, rim := 1.0) -> void:
+	for i: int in CLODS:
+		var path := _paths[i]
+		var t := clampf((out - float(path.at)) / 0.15, 0.0, 1.0)
+		var size := float(path.size) * smoothstep(0.0, 0.2, t)
+		var far := lerpf(path.from, path.to, t)
+		var off := far - 0.33
+		var lies := float(path.ground) + rim * 0.075 * exp(-off * off * 100.0) + float(path.size) * 0.35
+		var at := Vector3(cos(float(path.way)) * far, lerpf(-0.10, lies, t) + sin(t * PI) * float(path.high), sin(float(path.way)) * far)
+		var turned := Basis.from_euler((path.turn as Vector3) + Vector3(t * 5.0, 0.0, t * 3.0))
+		_clods.set_instance_transform(i, Transform3D(turned.scaled(Vector3.ONE * maxf(size, 0.0001)), at))
 
 
 func _leave() -> void:
-	for hand: MeshInstance3D in _hands:
-		hand.hide()
 	_shell.hide()
 	_stream.hide()
 
@@ -291,7 +315,7 @@ func _plant(delta: float) -> void:
 			if _worked(delta, held, "greenhouse_soil"):
 				stage = Stage.OPEN
 			_earth.set_shader_parameter(&"hole", smoothstep(0.0, 1.0, _work) if stage == Stage.CLOSED else 1.0)
-			_dig(_work, held)
+			_move_clods(_work if stage == Stage.CLOSED else 1.0)
 		Stage.OPEN:
 			if held and Hands.has(self, "p85_fruit"):
 				_lay()
@@ -302,7 +326,7 @@ func _plant(delta: float) -> void:
 			var done := smoothstep(0.0, 1.0, _work) if stage == Stage.LAID else 1.0
 			_earth.set_shader_parameter(&"hole", 1.0 - done)
 			_earth.set_shader_parameter(&"mound", done)
-			_close(_work, held)
+			_move_clods(1.0 - (_work if stage == Stage.LAID else 1.0), 1.0 - done)
 		Stage.COVERED:
 			var poured := _worked(delta, held, "finale_b12_pour")
 			_earth.set_shader_parameter(&"wet", _work if not poured else 1.0)
@@ -332,32 +356,9 @@ func _after() -> void:
 		_tell()
 
 
-## Where both hands are: `at` is from the middle of the ring, toward the player, up, and how far apart.
-func _put_hands(near: float, high: float, apart: float, tip: float, turn := 0.0, which := 2, roll := 0.0) -> void:
-	var side := Vector3.UP.cross(_toward).normalized() # To the player's right, looking at the earth.
-	var facing_ := Basis(side, Vector3.UP, _toward)
-	for i: int in 2:
-		var hand := _hands[i]
-		hand.visible = which == 2 or which == i
-		var way := -1.0 if i == 0 else 1.0
-		hand.transform = Transform3D(facing_ * Basis(Vector3.UP, way * turn) * Basis(Vector3.RIGHT, tip) * Basis(Vector3.BACK, way * roll), _ring + _toward * near + Vector3.UP * high + side * way * apart)
-		hand.scale = Vector3(-way, 1, 1)
-
-
-func _dig(done: float, held: bool) -> void:
-	var stroke := absf(sin(done * PI * 3.0)) if held or done > 0.0 else 0.0
-	_put_hands(0.20 + 0.12 * stroke, 0.10 + 0.09 * stroke, 0.06 + 0.13 * stroke, -0.55 + 0.4 * stroke, 0.48, 2, PI - 0.5)
-
-
-func _close(done: float, held: bool) -> void:
-	var stroke := absf(sin(done * PI * 3.0)) if held or done > 0.0 else 0.0
-	_put_hands(0.22, 0.13 + 0.05 * stroke, 0.29 - 0.15 * stroke, -0.25, 0.55, 2, PI - 0.9)
-
-
 func _pour(done: float, held: bool) -> void:
 	var side := Vector3.UP.cross(_toward).normalized()
 	var tip := smoothstep(0.0, 0.15, done) * (0.75 if held or done > 0.0 else 0.0)
-	_put_hands(0.30, 0.31, 0.10, 0.1 - tip * 0.3, 0.2, 1)
 	_shell.show()
 	_shell.transform = Transform3D(Basis(side, Vector3.UP, _toward) * Basis(Vector3.RIGHT, -tip), _ring + _toward * 0.17 + Vector3.UP * 0.37 + side * 0.07)
 	_stream.visible = held and done > 0.10
@@ -368,12 +369,10 @@ func _lay() -> void:
 	_busy = true
 	Hands.of(player()).discard()
 	_seed.show()
-	_put_hands(0.12, 0.20, 0.085, 0.1, 0.44)
 	var from := _ring + Vector3.UP * 0.31 + _toward * 0.06
 	var fall := create_tween()
 	fall.tween_method(func(t: float) -> void:
-		_seed.position = from.lerp(_ring + Vector3.DOWN * 0.03, t)
-		_put_hands(0.12 + 0.10 * t, 0.23 - 0.17 * t + 0.10 * maxf(0.0, t - 0.8) * 5.0, 0.085 + 0.16 * maxf(0.0, t - 0.7), 0.1, 0.44), 0.0, 1.0, 1.5).set_trans(Tween.TRANS_SINE)
+		_seed.position = from.lerp(_ring + Vector3.DOWN * 0.03, t), 0.0, 1.0, 1.5).set_trans(Tween.TRANS_SINE)
 	fall.tween_callback(func() -> void:
 		sound("greenhouse_soil", _ring, -12.0, 1.2)
 		_busy = false
@@ -381,8 +380,8 @@ func _lay() -> void:
 		_tell())
 
 
-## Nothing of the tree stays in the player's hands once the planting is over.
-func _empty_hands() -> void:
+## The player carries nothing of the tree once the planting is over.
+func _put_away() -> void:
 	if Hands.has(self, "p85_fruit"):
 		Hands.of(player()).discard()
 
@@ -390,26 +389,26 @@ func _empty_hands() -> void:
 ## For pictures: a moment of the planting, or of the growing.
 func show_at(what: String, much := 0.45) -> void:
 	_busy = true
-	_empty_hands()
+	_put_away()
 	match what:
 		"dig":
 			_earth.set_shader_parameter(&"hole", much * 1.4)
-			_dig(much, true)
+			_move_clods(much)
 		"lay":
 			_earth.set_shader_parameter(&"hole", 1.0)
 			_seed.show()
 			_seed.position = _ring + Vector3.UP * 0.17 + _toward * 0.045
-			_put_hands(0.15, 0.11, 0.085, 0.1, 0.44)
+			_move_clods(1.0)
 		"close":
 			_seed.hide()
 			_earth.set_shader_parameter(&"hole", 0.4)
 			_earth.set_shader_parameter(&"mound", 0.6)
-			_close(much, true)
+			_move_clods(1.0 - much, 0.4)
 		"pour":
 			_earth.set_shader_parameter(&"mound", 1.0)
 			_earth.set_shader_parameter(&"wet", much)
 			_pour(much, true)
-		"hand":
+		"fruit":
 			Hands.of(player()).take(fruit_held())
 			Hands.of(player()).item.reparent(planting.view, false)
 			Hands.of(player()).item.transform = Hands.of(player()).item.pose
@@ -517,7 +516,7 @@ func _grow() -> void:
 	stage = Stage.GROWING
 	planting.enabled = false
 	_seed.hide()
-	_empty_hands()
+	_put_away()
 	if planting.in_use():
 		planting.leave()
 	_keep_off()

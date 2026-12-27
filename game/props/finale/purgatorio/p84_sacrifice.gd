@@ -1,11 +1,11 @@
 class_name P84Sacrifice
 extends FinaleAct
 ## The fifth terrace. The building lies in the dust, and the floors where the player has spent the most time
-## have a flame. One of them has to be given up: held under the hand until it is out. Its windows stay
+## have a flame. One of them has to be given up: the flame sinks while the key is held, until it is out. Its windows stay
 ## dark. What is left of it rises, lights the stair and then the lamp over the way on, and the
 ## mountain shakes, as it does whenever a soul is free to go.
 
-const HOLDS := 4.2 ## Seconds under the hand.
+const HOLDS := 4.2 ## Seconds until a flame is out.
 const RETURNS := 1.6 ## And until it has come back, if the player lets go.
 const RISES := 2.6
 const FLIES := 7.5
@@ -18,11 +18,8 @@ var tower: P84Tower
 var flying: MeshInstance3D
 
 var _scenery: P84Scenery
-var _hand: Node3D
-var _palm: ShaderMaterial
 var _held: P84Tower.Lit
 var _given: P84Tower.Lit
-var _rests := 0.0
 var _hiss: AudioStreamPlayer3D
 var _shaking := 0.0
 var _falls: Array[CPUParticles3D] = []
@@ -45,7 +42,6 @@ func _build() -> void:
 	tower.set_up(_scenery, FinaleGround.of(self).material_of("p84_dust"), Finale.given_up())
 	for one: P84Tower.Lit in tower.favorites:
 		one.reach.began.connect(_kneel.bind(one))
-	_make_hand()
 	_make_falls()
 	_hiss = loop("loop_p84_flame", Vector3.ZERO, -8.0, 8.0)
 	if not is_done() and not Finale.given_up().is_empty(): # The game was closed while the light was on its way.
@@ -72,13 +68,10 @@ func _process(delta: float) -> void:
 	if _held == null:
 		return
 	if _given == _held:
-		_rests += delta
-		_hold_hand(maxf(0.0, 1.0 - maxf(0.0, _rests - 1.4) * 1.2))
 		return
 	var pressed := _held.reach.player != null and Input.is_action_pressed(&"interact")
 	var share := move_toward(_held.out, 1.0 if pressed else 0.0, delta / (HOLDS if pressed else RETURNS))
 	tower.put_out(_held, share)
-	_hold_hand(smoothstep(0.0, 0.14, share))
 	_hiss.volume_db = linear_to_db(0.12 + 0.6 * share)
 	_hiss.pitch_scale = 0.85 + 0.35 * share
 	if share >= 1.0:
@@ -88,7 +81,6 @@ func _process(delta: float) -> void:
 			_held.reach.leave()
 		if share <= 0.0:
 			_hiss.stop()
-			_hand.visible = false
 			_held = null
 
 
@@ -120,7 +112,6 @@ func _kneel(one: P84Tower.Lit) -> void:
 ## Once out it stays out.
 func _let_go_of(one: P84Tower.Lit) -> void:
 	_given = one
-	_rests = 0.0
 	Finale.give_up(one.id)
 	Finale.of(self).get_parent().call(&"store")
 	tower.close()
@@ -138,7 +129,6 @@ func _let_go_of(one: P84Tower.Lit) -> void:
 	var up := create_tween()
 	up.tween_property(flying, "position", one.at + Vector3(0, 1.75, 0), RISES).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await get_tree().create_timer(0.9, false).timeout
-	_hand.visible = false
 	one.reach.leave()
 	_held = null
 	await up.finished
@@ -191,28 +181,6 @@ func _exit_tree() -> void:
 
 func _people() -> P84People:
 	return get_parent().get_node(^"People") as P84People
-
-
-func _make_hand() -> void:
-	_hand = pivot(Vector3.ZERO)
-	_palm = _scenery.paint("hand")
-	_scenery.put("hand", _palm, Vector3.ZERO, _hand).visibility_range_end = 0.0
-	_hand.visible = false
-
-
-## Brings the hand over the flame, and down as the flame gets smaller.
-func _hold_hand(share: float) -> void:
-	_hand.visible = share > 0.01
-	var back := _held.reach.side()
-	var out := _held.out
-	var right := Vector3.UP.cross(back).normalized()
-	# It comes from the right, so that the flame is seen until the palm closes over it.
-	var there := _held.at + Vector3.UP * lerpf(0.30, 0.12, out) + back * 0.13 + right * lerpf(0.13, 0.015, smoothstep(0.1, 0.9, out))
-	var away := _held.at + back * 0.8 + Vector3.UP * 0.2 + right * 0.25
-	_hand.position = away.lerp(there, share) + Vector3(sin(Time.get_ticks_msec() * 0.004), sin(Time.get_ticks_msec() * 0.0053), 0) * 0.002
-	_hand.basis = Basis(right, Vector3.UP, back).rotated(right, -0.28).rotated(Vector3.UP, 0.22)
-	_palm.set_shader_parameter(&"fire", 1.0 - out)
-	_palm.set_shader_parameter(&"flame", to_global(_held.at + Vector3.UP * lerpf(0.2, 0.05, out)))
 
 
 func _smoke(at: Vector3) -> void:

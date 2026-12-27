@@ -1,133 +1,137 @@
 class_name PurgatorioMark
 extends Node3D
-## The seven marks that the angel's sword cut in the player's left hand, seen as lines of light.
+## The seven marks that the angel's sword cut, seen as lines of light in the air before the player.
 ##
-##   PurgatorioMark.show_on(player, Finale.marks())        The hand comes into view for a few seconds
-##   PurgatorioMark.show_on(player, 7, true)               And the marks are cut, one after another
+##   PurgatorioMark.show_on(player, Finale.marks())        They come into view for a few seconds
+##   PurgatorioMark.show_on(player, 7, true)               And are cut, one after another
 ##   PurgatorioMark.release(player, Finale.marks())        One leaves: `left` is how many stay
 ##
-## Both give the node back, whose `done` comes when the hand has gone down again. The light that leaves
-## rises from the hand, turns once round the player and goes up out of sight.
+## Both give the node back, whose `done` comes when the marks are gone from view again. The light that
+## leaves turns once round the player and goes up out of sight.
 
 signal done
 
-const HAND := "res://art/models/finale_rock/purgatorio_hand.glb" ## Not preloaded: see "Code" in CLAUDE.md.
 const LINE := preload("res://game/props/finale/purgatorio/purgatorio_mark.gdshader")
 const GLOW := preload("res://game/props/finale/purgatorio/purgatorio_glow.gdshader")
-const SKIN := Color("#c99a7c")
 const GOLD := Color(1.0, 0.86, 0.56)
-const UP := Vector3(-0.05, -0.185, -0.36) # Where the wrist is held, seen from the eye.
-const DOWN := Vector3(-0.12, -0.52, -0.26)
-const TILT := Vector3(0.62, 0.12, 0.08)
+const AMBER := Color(1.0, 0.42, 0.06) ## Where everything around is white.
+const PLACE := Vector3(0.0, -0.13, -0.6) # Of the middle one, seen from the eye.
+const APART := 0.032
+const SIZE := Vector2(0.052, 0.145)
+const RISES := 0.03 # How far each comes up as it begins to shine.
 const RISE_SECONDS := 1.1
 const HOLD_SECONDS := 2.6
 const FLIGHT_SECONDS := 7.0
 
-var _hand := Node3D.new()
 var _lines: Array[MeshInstance3D] = []
-var _lamp := OmniLight3D.new()
+var _count := 0
+var _color := GOLD
 
 
-## The hand with `count` lines on it. With `cut` they are drawn while the player looks.
+## `count` marks. With `cut` they are drawn while the player looks.
 static func show_on(player: Player, count: int, cut := false) -> PurgatorioMark:
 	var mark := _make(player, count)
-	mark._show(count, cut)
+	mark._show(cut)
 	return mark
 
 
-## The hand with one line more than `left`, and that one goes.
-static func release(player: Player, left: int) -> PurgatorioMark:
-	var mark := _make(player, mini(left + 1, 7))
+## One mark more than `left`, and that one goes.
+static func release(player: Player, left: int, color := GOLD) -> PurgatorioMark:
+	var mark := _make(player, mini(left + 1, 7), color)
 	mark._let_go(left)
 	return mark
 
 
-static func _make(player: Player, count: int) -> PurgatorioMark:
+static func _make(player: Player, count: int, color := GOLD) -> PurgatorioMark:
 	var before := player.camera.get_node_or_null(^"PurgatorioMark")
 	if before != null:
 		before.name = "Before"
 		before.queue_free()
 	var mark := PurgatorioMark.new()
 	mark.name = "PurgatorioMark"
+	mark.position = PLACE
+	mark._color = color
 	player.camera.add_child(mark)
 	mark._build(count)
 	return mark
 
 
 func _build(count: int) -> void:
-	add_child(_hand)
-	_hand.position = DOWN
-	_hand.rotation = TILT
-	var model := (load(HAND) as PackedScene).instantiate()
-	for piece: Node in model.find_children("*", "MeshInstance3D", true, false):
-		var from := piece as MeshInstance3D
-		var id := String(from.name)
+	_count = count
+	var quad := QuadMesh.new()
+	quad.size = SIZE
+	for i: int in count:
+		var light := ShaderMaterial.new()
+		light.shader = LINE
+		light.set_shader_parameter(&"color", _color)
+		light.set_shader_parameter(&"strength", 0.0) # Without a card a tween can't read the shader's own values.
+		light.set_shader_parameter(&"cut", 1.0)
+		light.set_shader_parameter(&"bend", 0.10 * sin(i * 2.3))
 		var node := MeshInstance3D.new()
-		node.mesh = from.mesh
+		node.mesh = quad
+		node.material_override = light
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		if id == "hand":
-			node.material_override = FinaleFigures.stone(SKIN, 0.6, 0.0, 0.0, Color(0.05, 0.012, 0.006))
-			(node.material_override as ShaderMaterial).set_shader_parameter(&"seen", Vector2(0.45, 0.45))
-		else:
-			if id.trim_prefix("mark_").to_int() >= count:
-				continue
-			var light := ShaderMaterial.new()
-			light.shader = LINE
-			light.set_shader_parameter(&"color", GOLD)
-			light.set_shader_parameter(&"strength", 1.0) # Without a card a tween can't read the shader's own values.
-			light.set_shader_parameter(&"cut", 1.0)
-			node.material_override = light
-			_lines.append(node)
-		_hand.add_child(node)
-	model.free()
-	_lamp.position = Vector3(0, 0.06, -0.06)
-	_lamp.light_color = GOLD
-	_lamp.light_energy = 0.05 * count
-	_lamp.omni_range = 0.6
-	_lamp.light_specular = 0.1
-	_hand.add_child(_lamp)
+		node.position = _place_of(i)
+		node.rotation.z = -(i - (count - 1) / 2.0) * 0.045 + 0.05 * sin(i * 1.9)
+		add_child(node)
+		_lines.append(node)
 
 
+## They stand in a row about the middle, however many there are.
+func _place_of(i: int) -> Vector3:
+	var off := i - (_count - 1) / 2.0
+	return Vector3(off * APART, -0.003 * off * off + 0.004 * cos(i * 1.9), 0.0)
+
+
+func _light_of(i: int) -> ShaderMaterial:
+	return _lines[i].material_override as ShaderMaterial
+
+
+## They begin to shine, one a little after another.
 func _rise() -> Tween:
-	var tween := create_tween()
-	tween.tween_property(_hand, "position", UP, RISE_SECONDS).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	return tween
+	var tween := create_tween().set_parallel()
+	var each := RISE_SECONDS * 0.6
+	for i: int in _lines.size():
+		var wait := (RISE_SECONDS - each) * i / 6.0
+		tween.tween_property(_light_of(i), "shader_parameter/strength", 1.0, each).from(0.0).set_delay(wait).set_trans(Tween.TRANS_SINE)
+		tween.tween_property(_lines[i], "position:y", _place_of(i).y, each).from(_place_of(i).y - RISES).set_delay(wait).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	return tween.chain()
 
 
-func _sink(tween: Tween) -> void:
-	tween.tween_property(_hand, "position", DOWN, RISE_SECONDS).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-	tween.tween_callback(func() -> void:
+func _sink(tween: Tween, count: int) -> void:
+	tween.set_parallel()
+	tween.chain()
+	for i: int in count:
+		tween.tween_property(_light_of(i), "shader_parameter/strength", 0.0, RISE_SECONDS).from(1.0).set_trans(Tween.TRANS_SINE)
+	tween.chain().tween_callback(func() -> void:
 		done.emit()
 		queue_free())
 
 
-func _show(_count: int, cut: bool) -> void:
+func _show(cut: bool) -> void:
+	var tween: Tween
 	if cut:
-		for line: MeshInstance3D in _lines:
-			(line.material_override as ShaderMaterial).set_shader_parameter(&"cut", 0.0)
-		_lamp.light_energy = 0.0
-	var tween := _rise()
-	if cut:
+		tween = create_tween()
+		tween.tween_interval(RISE_SECONDS)
 		for i: int in _lines.size():
-			var light := _lines[i].material_override as ShaderMaterial
-			tween.tween_property(light, "shader_parameter/cut", 1.0, 0.36).from(0.0)
-			tween.parallel().tween_property(light, "shader_parameter/strength", 1.0, 0.7).from(2.6)
-			tween.parallel().tween_property(_lamp, "light_energy", 0.05 * (i + 1), 0.36)
+			_light_of(i).set_shader_parameter(&"cut", 0.0)
+			tween.tween_property(_light_of(i), "shader_parameter/cut", 1.0, 0.36).from(0.0)
+			tween.parallel().tween_property(_light_of(i), "shader_parameter/strength", 1.0, 0.7).from(2.6)
+	else:
+		tween = _rise()
 	tween.tween_interval(HOLD_SECONDS)
-	_sink(tween)
+	_sink(tween, _lines.size())
 
 
 func _let_go(left: int) -> void:
 	var line := _lines[left]
-	var light := line.material_override as ShaderMaterial
 	var tween := _rise()
 	tween.tween_interval(0.5)
-	tween.tween_property(light, "shader_parameter/strength", 4.0, 0.9).set_trans(Tween.TRANS_SINE)
-	tween.tween_property(line, "position:y", 0.045, 1.0).set_trans(Tween.TRANS_SINE)
-	tween.tween_callback(_fly.bind(line))
-	tween.tween_property(_lamp, "light_energy", 0.05 * left, 1.2)
-	tween.tween_interval(1.3)
-	_sink(tween)
+	tween.chain().tween_property(_light_of(left), "shader_parameter/strength", 4.0, 0.9).from(1.0).set_trans(Tween.TRANS_SINE)
+	tween.chain().tween_property(line, "position:y", _place_of(left).y + 0.05, 1.0).set_trans(Tween.TRANS_SINE)
+	tween.chain().tween_callback(_fly.bind(line))
+	tween.chain().tween_interval(2.5)
+	_sink(tween, left)
 
 
 ## The line becomes a point of light that belongs to the world and not to the view.
@@ -145,14 +149,15 @@ func _fly(line: MeshInstance3D) -> void:
 	star.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var glow := ShaderMaterial.new()
 	glow.shader = GLOW
-	glow.set_shader_parameter(&"color", GOLD)
+	glow.set_shader_parameter(&"color", _color)
+	glow.set_shader_parameter(&"veil", 0.8 if _color == AMBER else 0.0)
 	glow.set_shader_parameter(&"strength", 1.0)
 	star.material_override = glow
 	floor_root.add_child(star)
 	star.global_position = from
 	star.scale = Vector3.ONE * 0.05
 	var lamp := OmniLight3D.new()
-	lamp.light_color = GOLD
+	lamp.light_color = _color
 	lamp.light_energy = 0.8
 	lamp.omni_range = 4.0
 	star.add_child(lamp)

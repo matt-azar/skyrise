@@ -24,7 +24,7 @@
 		"pitch": 6
 	},
 	{
-		"name": "purgatorio_7_hand",
+		"name": "purgatorio_7_reach",
 		"level": 86,
 		"finale": true,
 		"at": [
@@ -34,6 +34,10 @@
 		],
 		"yaw": -93.34415220445565,
 		"pitch": -4,
+		"act": [
+			"reach_in"
+		],
+		"wait": 0.1,
 		"as_player": true
 	},
 	{

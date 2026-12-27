@@ -17,7 +17,7 @@ uniform vec3 low : source_color = vec3(1.0, 0.24, 0.02);
 uniform vec3 mid : source_color = vec3(1.0, 0.60, 0.10);
 uniform vec3 high : source_color = vec3(1.0, 0.86, 0.52);
 uniform float bright = 1.0;
-uniform vec3 shade = vec3(0.0, 0.0, 0.0); // Whoever stands before it: along it, how high, how strong. The fire is redder there.
+uniform vec3 shade = vec3(0.0, 0.0, 0.0); // Whoever stands before it: along it, how high, how strong. The fire is redder there, and over 1 it draws back.
 
 varying vec2 at;
 
@@ -55,7 +55,8 @@ void fragment() {
 	}
 	hot *= heat;
 	float before = shade.z * exp(-pow(abs((at.x - shade.x) / 0.55), 2.0) - pow(abs(max(at.y - shade.y, 0.0) / 0.4), 2.0));
-	hot *= 1.0 - 0.35 * before;
+	hot *= max(1.0 - 0.35 * before, 0.0);
+	before = min(before, 1.0);
 	float edges = smoothstep(0.0, 1.5, at.x) * smoothstep(0.0, 2.5, across - at.x) * smoothstep(tall, tall * 0.8, at.y);
 	hot *= edges;
 	// Close to the eye the sheets lie over one another and would burn out, so there each is thinner in the

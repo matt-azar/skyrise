@@ -21,7 +21,6 @@ uniform vec3 second : source_color = vec3(0.75, 0.42, 0.10); // Where the paint 
 uniform vec3 wood : source_color = vec3(0.0); // Set, the rest is bark.
 
 uniform bool carved = false; // People, who have the marks of the tools on them.
-uniform float linen = 0.0; // Threads and creases, on a sleeve.
 
 varying float raised_; // How raised or hollow the carving is.
 varying vec3 carved_facing;
@@ -71,22 +70,6 @@ void fragment() {
 		float metal_ = 0.0;
 		paint = figure_carving(paint, veins, open, raised_, own, up_, distance(CAMERA_POSITION_WORLD, at), fract((place.x - own.x) * 3.7), cut, polish_, metal_);
 		n = normalize(mat3(MODEL_MATRIX) * cut);
-	}
-	if (linen > 0.0) {
-		float thread = max(abs(sin(own.z * 1900.0)), abs(sin(atan(own.x, own.y) * 170.0)));
-		float near = clamp(1.6 - fwidth(own.z) * 900.0, 0.0, 1.0);
-		float crease = cloud(vec3(own.x * 26.0, own.y * 26.0, own.z * 9.0 + soft * 2.0));
-		paint *= mix(1.0, 0.72 + 0.34 * thread, near * linen) * mix(1.0, 0.62 + 0.62 * crease, linen);
-		// A woven border at the wrist: a blue band between gold cords, with a row of leaves.
-		float from_wrist = own.z - 0.122;
-		float around = atan(own.x, own.y) * 14.0 / 6.2831853;
-		vec2 leaf = vec2(fract(around) - 0.5, (from_wrist - 0.017) / 0.026);
-		float leaves = smoothstep(0.03, -0.03, length(vec2(abs(leaf.x) + 0.13, leaf.y)) - 0.36);
-		float cords = max(smoothstep(0.0016, 0.0008, abs(from_wrist - 0.003)), smoothstep(0.0016, 0.0008, abs(from_wrist - 0.031)));
-		float band = smoothstep(0.002, 0.003, from_wrist) * smoothstep(0.032, 0.031, from_wrist);
-		paint = mix(paint, vec3(0.035, 0.07, 0.2) * (0.7 + 0.5 * thread), band * linen);
-		paint = mix(paint, vec3(0.62, 0.4, 0.12) * (0.7 + 0.5 * thread), max(cords, leaves * band) * linen);
-		n = normalize(n + (vec3(crease, soft, 1.0 - crease) - 0.5) * 0.55 * linen);
 	}
 	if (weather > 0.0) {
 		float lichen = smoothstep(0.56, 0.68, cloud(place * 7.0 + 3.0) * 0.7 + (plain ? 0.15 : cloud(place * 31.0) * 0.3) + n.y * 0.09) * weather;

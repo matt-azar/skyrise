@@ -1,5 +1,5 @@
 shader_type spatial;
-// Dust that falls from the cliff when the mountain shakes, or out of a hand.
+// Dust that falls from the cliff when the mountain shakes, or where gold turns to dust.
 render_mode unshaded, blend_mix, depth_draw_never, shadows_disabled;
 #include "p84.gdshaderinc"
 

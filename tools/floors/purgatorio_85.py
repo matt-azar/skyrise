@@ -42,7 +42,7 @@ def build():
           seen("offered", (tree[0] - 1.7, tree[2] - 4.9), (tree[0] - 0.7, 1.7, tree[2]), as_player=True),
           seen("rises", (tree[0] + 7.4, tree[2] - 6.6), (tree[0] - 0.6, 6.6, tree[2])),
           seen("south", on_(16.0, 19.5), (60, 14, 130)), seen("north", on_(-20.0, 15.5), (60, 14, -130)), seen("pool", (tree[0] + 4.6, tree[2] - 3.4), (tree[0] - 9.0, 0.6, tree[2] + 7.0)),
-          *[("plant_" + stage, (ring[0], ring[2]), 0, 0, 1.67, {"station": "Generated/Props/Act/Station", "use": True, "call": ["show_at", stage]}) for stage in ("dig", "lay", "close", "pour", "hand")],
+          *[("plant_" + stage, (ring[0], ring[2]), 0, 0, 1.67, {"station": "Generated/Props/Act/Station", "use": True, "call": ["show_at", stage]}) for stage in ("dig", "lay", "close", "pour", "fruit")],
           *[("offer_" + name, (ring[0], ring[2]), 0, 0, 1.67, {"station": "Generated/Props/Act/Station", "use": True, "call": ["show_at", "offer", much]}) for name, much in (("ripe", 1.0), ("small", 0.6))],
           *[(f"grow_{g}", (ring[0], ring[2]), 0, 0, 1.67, {"station": "Generated/Props/Act/Station", "use": True, "call": ["show_at", "grow", g / 100]}) for g in (6, 22, 45, 80, 90)],
           seen("done_ring", (ring[0] - 5.0, ring[2] - 10.4), (ring[0], 6.4, ring[2]), done=True), seen("done_stair", (ring[0] - 4.4, ring[2] - 4.2), (ring[0] + 0.6, 3.2, ring[2]), done=True))

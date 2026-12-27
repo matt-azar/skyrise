@@ -1,11 +1,11 @@
 class_name D94Recognition
 extends FinaleAct
-## The act of the Fixed Stars. The building floats at the rail, small enough to hold. Whoever holds
-## out a hand to it sees its windows light, one floor after another in the order they were visited.
+## The act of the Fixed Stars. The building floats at the rail, small enough to hold. Whoever
+## reaches for it sees its windows light, one floor after another in the order they were visited.
 ## Each lights a star, and gold lines join them. The floor given up on 84 stays dark, and its star is
 ## missing.
 ##
-## It goes on by itself once begun, faster while the hand moves, and waits for a player who
+## It goes on by itself once begun, faster while the player looks along it, and waits for a player who
 ## walks away.
 
 const THREAD := preload("res://game/props/finale/paradiso/d94_thread.gdshader")
@@ -30,7 +30,7 @@ var reached := 0
 
 var _held: Node3D
 var _use: Interactable
-var _hand: FinaleSouls
+var _touch: FinaleSouls
 var _wait := 0.6
 var _ending := false
 var _looking := 0.0
@@ -67,14 +67,14 @@ func _build() -> void:
 	_glow.value(&"energy", 0.0)
 	add_child(_glow)
 	route = FinaleTower.route()
-	_use = handle("Hold out a hand", Vector3(0.62, 2.0, 0.62), TOWER + Vector3.UP * 0.45, func(_player: Player) -> void: begin())
-	_hand = FinaleSouls.one(TOWER, Color("#ffc070"), 0.13)
-	_hand.value(&"drift", 0.0)
-	_hand.value(&"core", 0.12)
-	_hand.value(&"rays", 0.15)
-	_hand.roam(TOWER, 2.0)
-	_hand.value(&"shown", 0.0)
-	add_child(_hand)
+	_use = handle("Reach for the building", Vector3(0.62, 2.0, 0.62), TOWER + Vector3.UP * 0.45, func(_player: Player) -> void: begin())
+	_touch = FinaleSouls.one(TOWER, Color("#ffc070"), 0.13)
+	_touch.value(&"drift", 0.0)
+	_touch.value(&"core", 0.12)
+	_touch.value(&"rays", 0.15)
+	_touch.roam(TOWER, 2.0)
+	_touch.value(&"shown", 0.0)
+	add_child(_touch)
 	_reading = _label()
 	for i: int in NAMES:
 		_labels.append(_label())
@@ -85,7 +85,7 @@ func focus() -> Vector3:
 	return to_global(TOWER + Vector3.UP * 0.5)
 
 
-## The hand is held out, and the first window lights.
+## The player reaches for it, and the first window lights.
 func begin() -> void:
 	if begun or is_done():
 		return
@@ -138,7 +138,7 @@ func _process(delta: float) -> void:
 	var turned := way.angle_to(_way) / maxf(delta, 0.001)
 	_way = way
 	_speed = lerpf(_speed, minf(turned, 1.5), 1.0 - exp(-4.0 * delta))
-	_move_hand(eye, way, near, delta)
+	_move_touch(eye, way, near, delta)
 	if is_done():
 		_read_window(eye, way, near, delta)
 		return
@@ -195,8 +195,8 @@ func _end() -> void:
 	finish()
 
 
-## A small light on the tower where the player's hand would be.
-func _move_hand(eye: Camera3D, way: Vector3, near: bool, delta: float) -> void:
+## A small light on the tower where the player reaches.
+func _move_touch(eye: Camera3D, way: Vector3, near: bool, delta: float) -> void:
 	var from := to_local(eye.global_position)
 	var along := global_basis.inverse() * way
 	var out := Vector2(TOWER.x - from.x, TOWER.z - from.z)
@@ -209,10 +209,10 @@ func _move_hand(eye: Camera3D, way: Vector3, near: bool, delta: float) -> void:
 		on = side.length() < 0.42 and point.y > TOWER.y - 0.4 and point.y < TOWER.y + 1.5
 		var back := -out.normalized() * 0.17
 		point = Vector3(TOWER.x + side.x * 0.8 + back.x, clampf(point.y, TOWER.y - 0.25, TOWER.y + 1.35), TOWER.z + side.y * 0.8 + back.y)
-		_hand.put(0, _hand.places[0].lerp(point, 1.0 - exp(-9.0 * delta)))
+		_touch.put(0, _touch.places[0].lerp(point, 1.0 - exp(-9.0 * delta)))
 	D94Heaven.of(self).quiet = on
-	var shown: float = _hand.material_override.get_shader_parameter(&"shown")
-	_hand.value(&"shown", move_toward(shown, (0.55 if begun else 0.25) if on else 0.0, delta * 1.5))
+	var shown: float = _touch.material_override.get_shader_parameter(&"shown")
+	_touch.value(&"shown", move_toward(shown, (0.55 if begun else 0.25) if on else 0.0, delta * 1.5))
 
 
 ## Afterward every window can be looked at for its name.

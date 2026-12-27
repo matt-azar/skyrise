@@ -32,7 +32,7 @@ def build():
     way = lambda x: math.degrees(math.asin(x / land.TURN)) # How far the path has turned.
     along = lambda x, turn=0: -90 + way(x) + turn # Looking on along the terrace. Negative turns right, to the sea.
     looks(86,
-          ("start", on(-38), along(-38), 4), ("along", on(-27, 0.8), along(-27, 6), 6), ("hand", on(-7.6, 0.0), along(-7), -4, None, {"as_player": True}), ("near", on(-15, 0.5), along(-15), 8), ("angel", on(-12.6, 0.4), along(-12, -25), 4), ("edge", on(-7.6, 0.0), along(-7), 10),
+          ("start", on(-38), along(-38), 4), ("along", on(-27, 0.8), along(-27, 6), 6), ("reach", on(-7.6, 0.0), along(-7), -4, None, {"act": ["reach_in"], "wait": 0.1, "as_player": True}), ("near", on(-15, 0.5), along(-15), 8), ("angel", on(-12.6, 0.4), along(-12, -25), 4), ("edge", on(-7.6, 0.0), along(-7), 10),
           ("sea", on(-30, 2.2), 200, -8), ("cliff", on(-20, 1.5), along(-20, 55), 14),
           ("jets", on(-15.6, 0.6), along(-15, 42), 14), ("hall_back", on(3.6, 1.2), 62, -6), ("hall", on(-3.6), -90, 4), ("hall_faces", on(-1.0, -0.6), -150, 6), ("beyond", on(7.0), -90, 8), ("behind", on(11.2, 0.4), 78, 10), ("stair", (17.0, 18.3), -62, 14, 4.4), ("top", (30.5, 6.0), -55, 8, 11.6),
           ("stairhead", (31.5, 4.0), -55, 4, 12.6, {"done": True}), ("morning", (39.0, 0.4), -88, 6, HIGH, {"done": True}), ("dawn", (37.5, 0.8), -86, 10, HIGH), ("matelda", (47.6, 1.4), -72, -4, HIGH, {"done": True}), ("stream", (50.4, 11.2), 20, -10, HIGH, {"done": True}), ("way", (57, 18), -84, 2, HIGH, {"done": True}), ("elders", (70, 17.8), 20, 2, HIGH, {"done": True}),

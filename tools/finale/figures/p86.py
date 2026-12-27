@@ -221,8 +221,6 @@ FIGURES = {
     "p86_john": {"seed": 23, "face": "sleep", "beard": 0.1, "hair": "long", "body": {"old": 1.0, "weight": -0.4}, "pose": {**WALK, "leg_l": ((0.06, -1, 0.2), (0.02, -1, -0.08)), "leg_r": ((-0.07, -1, -0.12), (-0.02, -1, -0.32)), "bend": (6, 0, 0), "head": (24, 0, 0), "arm_l": ((0.25, -1, 0.1), (0.1, -0.7, 0.8)), "arm_r": ((-0.25, -1, 0.1), (-0.1, -0.8, 0.7))}, "cloth": LONG, "add": [roses(16)], "faces": 7000},
     "p86_paul": {"body": {"old": 0.8}, "hair": "tonsure", "pose": {"leg_l": ((0.06, -1, 0.2), (0.02, -1, -0.08)), "leg_r": ((-0.07, -1, -0.12), (-0.02, -1, -0.32)), "bend": (2, 0, 0), "head": (4, 0, 0), "arm_l": ((0.2, -1, 0.3), (-0.5, 0.05, 0.9)), "arm_r": ((-0.3, -0.9, 0.35), (-0.05, 0.15, 1)), "curl_r": 0.9}, "cloth": LONG, "add": [sword, book("L"), roses(16)], "faces": 9000},
     "p86_winged_man": {"seed": 11, "face": "calm", "beard": False, "hair": "long", "body": {"height": 1.9, "old": 0.0}, "pose": {"leg_l": ((0.06, -1, 0.2), (0.02, -1, -0.08)), "leg_r": ((-0.07, -1, -0.1), (-0.02, -1, -0.3)), "bend": (0, 0, 0), "head": (2, 0, 0), "arm_l": ((0.2, -1, 0.35), (-0.5, 0.2, 0.85)), "arm_r": ((-0.25, -0.9, 0.4), (0.1, 0.5, 0.9)), "curl_r": 0.1}, "cloth": {"kind": "cloak", "length": 1.55}, "add": [book("L")], "faces": 9000},
-    # The player's own hand, palm up, as if held out.
-    "p86_hand": {"stand": False, "pose": {"arm_r": ((0, 0, 1), (0, 0, 1)), "hand_r": (0, 0.02, 1), "curl_r": 0.16}, "cut": {"ahead": 0.36}, "faces": 5200},
     # Crowns are gilded, so they are apart from those who wear them.
     "p86_crown_a": {"like": "p86_elder_a", "add": [lilies()], "only": "add", "faces": 2600},
     "p86_crown_b": {"like": "p86_elder_b", "add": [lilies()], "only": "add", "faces": 2600},

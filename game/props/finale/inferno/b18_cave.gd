@@ -63,7 +63,7 @@ func _ready() -> void:
 		ray.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_pour()
 	var pool: Array = data.pool
-	handle("Put a hand in the water", Vector3(2.4, 0.5, 2.4), Vector3(pool[0] + 1.6, -0.1, pool[1] + 0.9), _touch)
+	handle("Touch the water", Vector3(2.4, 0.5, 2.4), Vector3(pool[0] + 1.6, -0.1, pool[1] + 0.9), _touch)
 	_water = loop("loop_b18_brook", Vector3(2, 0, 13), -5.0, 34.0)
 	_air = loop("loop_b18_stars", Vector3(3, 20, 9), -60.0, 60.0)
 	show_light(false)

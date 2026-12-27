@@ -1,7 +1,7 @@
 class_name D93Climb
 extends FinaleAct
-## The golden ladder, and the climb. Forward goes up it hand over hand, each rung a small effort.
-## Higher up every rung costs less: they stand farther apart, the hands let go, and in the end
+## The golden ladder, and the climb. Forward goes up it, each rung a small effort.
+## Higher up every rung costs less: they stand farther apart, and in the end
 ## forward does nothing any more. Then looking up is enough, and it lifts the player into the light.
 ##
 ## Nothing can go wrong. Whoever lets go hangs there. Back goes down again, and from the crown
@@ -21,10 +21,8 @@ const LOOK_UP := 0.36 ## Radians.
 const LIFT := 17.0 ## Meters a second, at most.
 const BEAMS := 0.925
 const LAST_RUNG := 150.0
-const HANDS_UP := 30.0 ## The hands are gone here.
 const HINT := "[W]  Climb     [S]  Climb down"
 const RISE := preload("res://game/props/finale/paradiso/d93_rise.gdshader")
-const HAND := preload("res://game/props/finale/paradiso/d93_hand.gdshader")
 const SHAFT := preload("res://game/props/finale/paradiso/d93_shaft.gdshader")
 
 var state := AWAY
@@ -40,9 +38,6 @@ var _sinking := false # They came down from the crown, and float on without a ke
 var _sank := 0.0
 var _leaning := 0.0 # Seconds of walking against the ladder.
 var _rungs: PackedFloat32Array = []
-var _hands: Array[MeshInstance3D] = []
-var _hand_paint: ShaderMaterial
-var _holds: Array[float] = [0.0, 0.0] # The height of each hand.
 var _last_rung := 0
 var _land_from: Vector3
 var _landed := 0.0
@@ -81,7 +76,6 @@ func _build() -> void:
 	process_priority = 50 # After the player's camera.
 	_hall = D93Hall.of(self)
 	_build_ladder()
-	_build_hands()
 	_feet.append(handle("Climb", Vector3(1.7, 2.0, 0.24), Vector3(0, 1.45, 0), _take_hold))
 	for i: int in 12: # All round the opening in the crown.
 		var a := i * 30.0
@@ -121,7 +115,7 @@ func _build_ladder() -> void:
 		if at > 32.0:
 			far.append(Transform3D(Basis.IDENTITY, Vector3(0, at, 0)))
 			continue
-		if rungs[-1].size() == 6: # A few at a time. Only those near the hands are drawn in full.
+		if rungs[-1].size() == 6: # A few at a time. Only those near the climber are drawn in full.
 			rungs.append([])
 		rungs[-1].append(Transform3D(Basis.IDENTITY, Vector3(0, at, 0)))
 	for some: Array in rungs:
@@ -197,18 +191,6 @@ func _upright() -> ArrayMesh:
 const DOME_FOOT := D93Hall.DOME - 0.02
 
 
-func _build_hands() -> void:
-	_hand_paint = ShaderMaterial.new()
-	_hand_paint.shader = HAND
-	for i: int in 2:
-		var hand := FinaleFigures.one("d93_hand", _hand_paint)
-		hand.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		hand.custom_aabb = AABB(Vector3.ONE * -0.6, Vector3.ONE * 1.2)
-		hand.hide()
-		add_child(hand)
-		_hands.append(hand)
-
-
 func _show_done() -> void:
 	pass # The gate stands open by itself. The ladder is there to climb again, or to float up at once.
 
@@ -259,8 +241,6 @@ func _begin(who: Player) -> void:
 	_land_from = player_at()
 	_landed = 0.0
 	_last_rung = int(rungs_to(player_at().y))
-	for i: int in 2:
-		_holds[i] = player_at().y + 1.2 + 0.2 * i
 
 
 func _let_go() -> void:
@@ -270,8 +250,6 @@ func _let_go() -> void:
 	who.gravity = Player.GRAVITY
 	who.velocity = Vector3.ZERO
 	_tell("")
-	for hand: MeshInstance3D in _hands:
-		hand.hide()
 
 
 func _physics_process(delta: float) -> void:
@@ -324,7 +302,7 @@ func _climb(who: Player, delta: float) -> void:
 	if press > 0.1 or (looks and who.pitch > 0.7):
 		_sinking = false
 	var goal := 0.0
-	# Hand over hand, in pulses while there is weight to pull.
+	# In pulses while there is weight to pull.
 	_effort = move_toward(_effort, press, delta * lerpf(5.0, 1.4, light))
 	var rate := lerpf(1.55, 2.25, smoothstep(2.0, 40.0, height))
 	if _effort > 0.0 and height < FLOATS:
@@ -355,7 +333,6 @@ func _climb(who: Player, delta: float) -> void:
 	height = maxf(height, FOOT - 0.05)
 	_guide(who, press, looks, delta)
 	_place(who, delta, light)
-	_move_hands(light)
 	var rung := int(rungs_to(height))
 	if rung != _last_rung:
 		if rung > _last_rung and height < 40.0:
@@ -426,40 +403,6 @@ func _be_lifted() -> void:
 	_rush = node.material_override as ShaderMaterial
 	_rush.set_shader_parameter(&"base", height)
 	finish()
-
-
-## Where each hand holds on, and how it goes from one rung to the next but one.
-func _move_hands(light: float) -> void:
-	var shown := 1.0 - smoothstep(HANDS_UP - 13.0, HANDS_UP, height)
-	_hand_paint.set_shader_parameter(&"shown", shown)
-	_hand_paint.set_shader_parameter(&"light_through", smoothstep(4.0, HANDS_UP - 4.0, height))
-	var step_ := rungs_to(height + 1.32 - DOME_FOOT) # The rung in front of the chest.
-	for i: int in 2:
-		var hand := _hands[i]
-		hand.visible = shown > 0.01 and not _sinking
-		if not hand.visible:
-			continue
-		var turn := (step_ + i) / 2.0
-		var low := floorf(turn) * 2.0 - i
-		var t := smoothstep(0.52, 1.0, turn - floorf(turn)) # It holds, and then it reaches.
-		var a := _rung_at(low + 1.0)
-		var b := _rung_at(low + 3.0)
-		var up := lerpf(a, b, t)
-		var side := -1.0 if i == 0 else 1.0
-		var loose := smoothstep(HANDS_UP - 18.0, HANDS_UP, height) # In the end they only pass over the gold.
-		var off := sin(t * PI) * 0.11 + loose * 0.09
-		hand.position = Vector3(side * _side * (0.21 + loose * 0.05), up + sin(t * PI) * 0.03 + loose * 0.05, _side * (off + 0.004))
-		# The arm hangs from the hand to the shoulder.
-		var drop := clampf((up - (height + 1.38)) / 0.55, -0.35, 1.0)
-		var lean := lerpf(-0.75, 0.42, (drop + 0.35) / 1.35)
-		hand.basis = Basis(Vector3.UP, 0.0 if _side > 0.0 else PI) * Basis(Vector3.UP, side * 0.10) * Basis(Vector3.RIGHT, lean)
-		hand.scale = Vector3(-side, 1, 1) * 0.94
-
-
-## The height of a rung by its number, which need not be whole.
-func _rung_at(number: float) -> float:
-	var i := clampi(int(number) - 1, 0, _rungs.size() - 1)
-	return _rungs[i]
 
 
 func _process(delta: float) -> void:

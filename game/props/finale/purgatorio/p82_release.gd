@@ -1,8 +1,8 @@
 class_name P82Release
 extends FinaleAct
 ## "And they the knot of anger go unloosing." The great knot at the heart of the smoke, and seven ropes to
-## draw out of it. Take hold of the loose end, and hold the key or walk backward: the rope comes out through
-## the hands, pale and clean, and falls into a coil. The next loose end lies a few steps on, round the knot
+## draw out of it. Take hold of the loose end, and hold the key or walk backward: the rope comes out
+## of the tar, pale and clean, and falls into a coil. The next loose end lies a few steps on, round the knot
 ## by the west. Each clears a part of the smoke. Between them the visions of cantos 15 and 17 come and burst.
 
 const MOSAIC := preload("res://game/props/finale/purgatorio/p82_mosaic.gdshader")
@@ -12,7 +12,6 @@ const STAND := 4.35 # From the middle of the knot to who pulls.
 const CLEARS := 3.4
 const FIRST_FREE := 7.0 # Seconds until the last smoke is over the edge.
 const FLASH := 1.9
-const GRIP := Vector3(0.108, -0.082, 0.0) ## From the wrist to the middle of the rope in the hand, for the left. See tools/finale/p82_hand.py.
 const HINT := "Hold [E] or walk backward  Pull"
 const RINGS: Array[Vector3] = [Vector3(0.24, 0.62, 6.6), Vector3(1.24, 3.5, 8.25), Vector3(2.27, 3.9, 8.1), Vector3(3.27, 0.62, 6.6), Vector3(4.27, 0.62, 6.4), Vector3(4.86, 0.62, 6.3), Vector3(5.76, 0.62, 6.6)] ## How far round, from the south by the west, how high and how far out.
 
@@ -30,7 +29,6 @@ var _turning := 0.0
 var _away := 0.0
 var _last_burst := 0.0
 var _time := 0.0
-var _hands: Node3D
 var _canto: Node3D
 var _runs: AudioStreamPlayer3D
 var _bed: AudioStreamPlayer3D
@@ -60,17 +58,12 @@ func restore(state: Dictionary) -> void:
 
 
 ## Goes to a moment of the act, for pictures and tests: 2.5 is the third rope, half drawn.
-func show_stage(moment: float, vision := -1, holding := false) -> void:
+func show_stage(moment: float, vision := -1) -> void:
 	rope = floori(moment)
 	meters = (moment - rope) * (_knot.full() + P82Knot.DROP)
 	_set_scene()
 	if vision >= 0:
 		_people.appear(vision)
-	_hands.hide()
-	if holding: # As it looks in the hand. The player of a picture has no hand free.
-		_hands.show()
-		_move_hands(true)
-		_place_end()
 
 
 func _build() -> void:
@@ -96,7 +89,6 @@ func _build() -> void:
 	_prayer = loop("loop_finale_p82_prayer", Vector3(-0.7, 1.6, 4), -13.0, 34.0)
 	_day = loop("loop_moby_masthead_wind", Vector3(8, 2, -20), -26.0, 90.0)
 	_day.play()
-	_make_hands()
 	FloorManager.when_complete(_cover_gate)
 	if not is_done():
 		_bed.play()
@@ -138,7 +130,7 @@ func _place_end() -> void:
 		return
 	var out := P82Knot.way(rope)
 	var foot := Vector3(P82Knot.MIDDLE.x, 0, P82Knot.MIDDLE.z)
-	_take.position = foot + (out * 2.8 + Vector3.UP * 0.4 if meters <= 0.0 else out * P82Knot.HAND_OUT + Vector3.UP * 0.95)
+	_take.position = foot + (out * 2.8 + Vector3.UP * 0.4 if meters <= 0.0 else out * P82Knot.HELD_OUT + Vector3.UP * 0.95)
 	_end_glow.position = foot + out * 3.0 + Vector3.UP * 0.55
 	if meters <= 0.0: # The end shows what the rope is like under the tar.
 		_knot.show_end(rope, 0.95)
@@ -154,21 +146,19 @@ func _hold() -> void:
 	_away = 0.0
 	_place_end()
 	_people.burst()
-	_hands.show()
 	say(HINT)
-	sound("finale_p82_take", _hand_at(), -6.0)
+	sound("finale_p82_take", _held_at(), -6.0)
 
 
 func _let_go() -> void:
 	is_holding = false
 	_speed = 0.0
-	_hands.hide()
 	player().rumble = 0.0
 	_place_end()
 
 
-func _hand_at() -> Vector3:
-	return P82Knot.MIDDLE + P82Knot.hand(mini(rope, 6))
+func _held_at() -> Vector3:
+	return P82Knot.MIDDLE + P82Knot.held(mini(rope, 6))
 
 
 func _physics_process(delta: float) -> void:
@@ -204,7 +194,7 @@ func _pull(delta: float) -> void:
 	var pulling := Input.is_action_pressed(&"interact") or backs
 	_pulled = _pulled + delta if pulling else 0.0
 	if pulling and _pulled > GIVES_AFTER:
-		# Hand over hand, and quicker as less of it is still in the knot.
+		# In long pulls, and quicker as less of it is still in the knot.
 		var stroke := 0.62 + 0.38 * sin(_time * 5.4)
 		var share := meters / _knot.full()
 		_speed = move_toward(_speed, SPEED * stroke * lerpf(0.75, 1.45, share), delta * 7.0)
@@ -212,13 +202,12 @@ func _pull(delta: float) -> void:
 		_speed = move_toward(_speed, 0.0, delta * 9.0)
 	who.rumble = 0.0035 + 0.004 * _speed / SPEED if pulling else 0.0
 	if pulling and _pulled - delta <= 0.0:
-		sound("finale_p82_strain", _hand_at(), -5.0, 0.9 + 0.03 * rope)
+		sound("finale_p82_strain", _held_at(), -5.0, 0.9 + 0.03 * rope)
 	if _speed > 0.0:
 		meters += _speed * delta
 		_knot.show_haul(rope, meters)
 		_smoke.set_ember(_heat())
 		_glow.light_energy = 2.2 * _heat()
-	_move_hands(pulling)
 	if meters >= _knot.full():
 		_come_free()
 
@@ -247,7 +236,7 @@ func _come_free() -> void:
 	meters = 0.0
 	_let_go()
 	P82View.of(self).stand(rope)
-	sound("finale_p82_free", _hand_at(), -2.0, 1.0 - 0.02 * gone)
+	sound("finale_p82_free", _held_at(), -2.0, 1.0 - 0.02 * gone)
 	var who := player()
 	who.rumble = 0.012
 	create_tween().tween_property(who, "rumble", 0.0, 0.7)
@@ -378,49 +367,3 @@ func _add_iron_ring(at: Vector3, through: Vector3, wide: float, thick: float) ->
 	ring.visibility_range_end = 0.0
 	ring.material_override = FinaleFigures.stone(Color("#352c28"), 0.42, 0.6, 0.0)
 	_smoke.cover(ring)
-
-
-## Two hands on the rope, and the sleeves of a pilgrim's gown.
-func _make_hands() -> void:
-	_hands = pivot(Vector3.ZERO)
-	for left: bool in [true, false]:
-		var skin := FinaleFigures.stone(Color("#d9ab8c"), 0.55, 0.0, 0.0, Color(0.075, 0.038, 0.026))
-		skin.set_shader_parameter(&"seen", Vector2(0.7, 0.5))
-		var wool := FinaleFigures.stone(Color("#8f8a80"), 1.0, 0.0, 0.0, Color(0.035, 0.031, 0.027))
-		wool.set_shader_parameter(&"seen", Vector2(0.8, 0.35))
-		var both := Node3D.new()
-		both.name = "Left" if left else "Right"
-		for made: Array in [["p82_hand", skin], ["p82_sleeve", wool]]:
-			var material := made[1] as ShaderMaterial
-			for of_stone: StringName in [&"marks", &"pits", &"wear"]: # Skin and wool have none of it.
-				material.set_shader_parameter(of_stone, 0.0)
-			material.set_shader_parameter(&"grime", 0.35)
-			material.set_shader_parameter(&"dust", Color(0.5, 0.48, 0.44, 0.0))
-			material.set_shader_parameter(&"differ", 0.0) # Both sleeves are of one gown.
-			var shape := FinaleFigures.one(made[0] if left else String(made[0]) + "_r", material)
-			shape.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			both.add_child(shape)
-		_hands.add_child(both)
-	_hands.hide()
-
-
-## Hand over hand: one draws the rope back while the other reaches ahead.
-func _move_hands(pulling: bool) -> void:
-	var out := P82Knot.way(rope)
-	_hands.position = _hand_at()
-	_hands.rotation.y = atan2(out.x, out.z) # Its -Z is toward the knot.
-	for i: int in 2:
-		var hand := _hands.get_node("Left" if i == 0 else "Right") as Node3D
-		var side := -1.0 if i == 0 else 1.0
-		var beat := sin(_time * 2.7 + PI * i) if pulling and _speed > 0.0 else -0.35 + 0.7 * i
-		var reach := clampf(beat * 1.5, -1.0, 1.0)
-		var lifted := 0.05 * maxf(cos(_time * 2.7 + PI * i), 0.0) if _speed > 0.0 else 0.0
-		var held := _hand_at() + out * (0.24 + 0.14 * reach)
-		var ahead := -out
-		if meters > 0.5:
-			# It lies along the rope, which bends behind the hands on its way to the coil.
-			var s := meters - 0.24 - 0.14 * reach
-			held = _knot.along(rope, s)
-			ahead = _knot.along(rope, s + 0.07) - _knot.along(rope, s - 0.07)
-		hand.basis = Basis.looking_at(_hands.basis.inverse() * ahead, Vector3.UP)
-		hand.position = _hands.transform.affine_inverse() * held + Vector3.UP * lifted - hand.basis * Vector3(-side * GRIP.x, GRIP.y, GRIP.z)

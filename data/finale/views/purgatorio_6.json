@@ -253,7 +253,7 @@
 		]
 	},
 	{
-		"name": "purgatorio_6_plant_hand",
+		"name": "purgatorio_6_plant_fruit",
 		"level": 85,
 		"finale": true,
 		"at": [
@@ -267,7 +267,7 @@
 		"use": true,
 		"call": [
 			"show_at",
-			"hand"
+			"fruit"
 		]
 	},
 	{

@@ -156,7 +156,7 @@
 		"pitch": 14
 	},
 	{
-		"name": "paradiso_7_hands",
+		"name": "paradiso_7_climb",
 		"level": 93,
 		"finale": true,
 		"at": [
@@ -169,7 +169,7 @@
 		"as_player": true
 	},
 	{
-		"name": "paradiso_7_hands_down",
+		"name": "paradiso_7_climb_down",
 		"level": 93,
 		"finale": true,
 		"at": [

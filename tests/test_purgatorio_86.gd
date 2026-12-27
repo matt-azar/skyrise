@@ -125,7 +125,7 @@ func test_purgatorio_86_small_things() -> void:
 	var pageant := prop("pageant") as P86Pageant
 	var garden := P86Garden.of(game)
 	await _stand(Vector3(-7.4, 0.05, P86Scene.arc(-7.4)), -PI / 2.0)
-	await use(_find(act(), "Hold out a hand"), "the fire")
+	await use(_find(act(), "Reach into the fire"), "the fire")
 	# A flower for the water.
 	var spot: Array = P86Scene.data().spots.matelda
 	await _stand(Vector3(float(spot[0]) + 1.2, 12.1, float(spot[1]) + 1.0))

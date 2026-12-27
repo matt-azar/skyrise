@@ -116,7 +116,7 @@
 		]
 	},
 	{
-		"name": "purgatorio_3_hands",
+		"name": "purgatorio_3_pulled",
 		"level": 82,
 		"finale": true,
 		"at": [
@@ -128,9 +128,7 @@
 		"pitch": -8,
 		"act": [
 			"show_stage",
-			2.4,
-			-1,
-			true
+			2.4
 		],
 		"wait": 1.5
 	},

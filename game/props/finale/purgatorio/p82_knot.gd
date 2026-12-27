@@ -2,7 +2,7 @@ class_name P82Knot
 extends Node3D
 ## The great knot, seven ropes wound through one another, and the sling that holds it to the brow of the
 ## rock. How each rope comes out was worked out ahead by tools/finale/p82_knot.py; this plays it as far as
-## the player has pulled, and lays what has been drawn past the hands in coils on the floor.
+## the player has pulled, and lays what has been drawn out of it in coils on the floor.
 ##
 ## All of it is in one picture of places, which p82_rope.gdshader reads.
 
@@ -12,10 +12,10 @@ const MIDDLE := Vector3(-2.5, 3.5, -16.0) # The same as KNOT in tools/finale/lan
 const SCALE := 1.0 / 4000.0
 const ROPES := 7
 const GUYS := 7 ## Thinner ropes that hold it to rings all round.
-const HAND_OUT := 3.3
-const HAND_HIGH := 1.2
+const HELD_OUT := 3.3
+const HELD_HIGH := 1.2
 const STEP := 0.487 ## Meters drawn from one picture to the next.
-const DROP := 2.3 ## Meters of rope between the hands and the coil.
+const DROP := 2.3 ## Meters of rope between where it is held and the coil.
 const ROUND := 18
 
 var points := 130
@@ -41,9 +41,9 @@ static func way(rope: int) -> Vector3:
 	return Vector3(-sin(a), 0, cos(a))
 
 
-## Where the hands are, from the middle of the knot.
-static func hand(rope: int) -> Vector3:
-	return way(rope) * HAND_OUT + Vector3(0, HAND_HIGH - MIDDLE.y, 0)
+## Where a rope is held up, from the middle of the knot.
+static func held(rope: int) -> Vector3:
+	return way(rope) * HELD_OUT + Vector3(0, HELD_HIGH - MIDDLE.y, 0)
 
 
 static func coil_middle(rope: int) -> Vector3:
@@ -121,7 +121,7 @@ func show_haul(rope: int, meters: float, settled := true) -> void:
 	_send()
 
 
-## The end of a rope that has left the hands, while the next one is still whole.
+## The end of a rope that has been let go, while the next one is still whole.
 func drop_end(rope: int, meters: float) -> void:
 	_lay(rope, meters, PackedVector3Array())
 	_send()
@@ -137,19 +137,19 @@ func show_free() -> void:
 	show_haul(ROPES - 1, full() + DROP)
 
 
-## A rope of which `meters` have gone through the hands: what is before them is as worked out, and what is
+## A rope of which `meters` have been drawn: what is still ahead is as worked out, and what is
 ## behind them hangs down to the coil.
 func _lay(rope: int, meters: float, path: PackedVector3Array) -> void:
 	drawn[rope] = meters
 	if path.is_empty():
 		path.resize(points)
-	var at_hand := hand(rope)
-	var over := maxf(meters - full(), 0.0) # The end has left the hands and falls.
-	at_hand = at_hand.lerp(coil_place(rope, full()) + Vector3.UP * 0.02, smoothstep(0.0, DROP, over))
+	var at_held := held(rope)
+	var over := maxf(meters - full(), 0.0) # The end has come free and falls.
+	at_held = at_held.lerp(coil_place(rope, full()) + Vector3.UP * 0.02, smoothstep(0.0, DROP, over))
 	var head := coil_place(rope, maxf(meters - DROP, 0.0))
 	var out := way(rope)
 	var side := out.cross(Vector3.UP)
-	var a := at_hand + out * 0.55 + side * 0.35 + Vector3.UP * 0.02
+	var a := at_held + out * 0.55 + side * 0.35 + Vector3.UP * 0.02
 	var b := head + Vector3.UP * minf(0.55, meters * 0.3) - out * 0.1
 	for k: int in points:
 		var behind := meters - k * space
@@ -158,7 +158,7 @@ func _lay(rope: int, meters: float, path: PackedVector3Array) -> void:
 		if behind >= DROP:
 			path[k] = coil_place(rope, k * space)
 		else:
-			path[k] = at_hand.bezier_interpolate(a, b, head, behind / DROP)
+			path[k] = at_held.bezier_interpolate(a, b, head, behind / DROP)
 	_nodes[rope].set_instance_shader_parameter(&"clean", meters + 0.9 if meters > 0.0 else 0.0)
 	_write(rope, path)
 
@@ -230,14 +230,6 @@ func _write(row: int, path: PackedVector3Array) -> void:
 		_floats[o] = side.x
 		_floats[o + 1] = side.y
 		_floats[o + 2] = side.z
-
-
-## Where a rope is, so many meters from its loose end, in the level's own places.
-func along(rope: int, s: float) -> Vector3:
-	var f := clampf(s / space, 0.0, points - 1.001)
-	var o := rope * 2 * points * 4 + int(f) * 4
-	var a := Vector3(_floats[o], _floats[o + 1], _floats[o + 2])
-	return a.lerp(Vector3(_floats[o + 4], _floats[o + 5], _floats[o + 6]), f - int(f))
 
 
 func _send() -> void:

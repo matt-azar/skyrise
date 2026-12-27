@@ -378,40 +378,6 @@ def cypress():
     PARTS.append(("cypress", np.vstack(v), n / np.linalg.norm(n, axis=1, keepdims=True), np.vstack(c), np.vstack(f)))
 
 
-def hand():
-    """The player's right hand, a little cupped. The wrist is at the origin, the fingers point to -Z and the palm is down.
-    Its blue and alpha say where on the back of the hand a point is, for the marks."""
-    from body import _WEIGHTS, Body, triangles
-    body = Body(muscle=0.2)
-    posed = body.pose({"arm_r": ((-0.1, -0.3, 1), (0.0, 0.0, 1)), "hand_r": (0.0, -0.16, 1), "curl_r": 0.3})
-    share = np.zeros(len(posed))
-    for bone, rows in _WEIGHTS.items():
-        if bone.endswith(".R") and bone.startswith(("lowerarm", "wrist", "finger", "metacarpal")):
-            for i, w in rows:
-                share[int(i)] += w
-    f = triangles("body")
-    whole = trimesh.Trimesh(posed, f[(share[f] > 0.55).all(1)], process=False)
-    whole.remove_unreferenced_vertices()
-    whole = trimesh.Trimesh(*trimesh.remesh.subdivide_loop(whole.vertices, whole.faces, iterations=1), process=False)
-    wrist, middle = body.at["wrist.R"], body.at["finger3-1.R"]
-    ahead = (middle - wrist) / np.linalg.norm(middle - wrist)
-    side = body.at["finger2-1.R"] - body.at["finger5-1.R"] # Toward the thumb, which is to the left.
-    side = side - ahead * (side @ ahead)
-    side /= np.linalg.norm(side)
-    turned = np.stack([-side, np.cross(ahead, -side) * 1.0, -ahead]) # x to the right, z backward.
-    turned[1] = np.cross(turned[2], turned[0])
-    whole.vertices = (whole.vertices - wrist) @ turned.T
-    if whole.volume < 0:
-        whole.invert()
-    v = whole.vertices
-    c = np.ones((len(v), 4))
-    c[:, 0] = shade(trimesh.Trimesh(v * 2.0, whole.faces, process=False), [trimesh.Trimesh(v * 2.0, whole.faces, process=False)])
-    c[:, 1] = np.clip(-v[:, 2] / 0.2, 0, 1) * -0.8 + 1 # The fingers let more light through.
-    c[:, 2], c[:, 3] = np.clip(v[:, 0] / 0.4 + 0.5, 0, 1), np.clip(-v[:, 2] / 0.4 + 0.5, 0, 1)
-    PARTS.append(("hand", v, whole.vertex_normals, c, whole.faces))
-    print("hand", len(whole.faces), whole.bounds.round(3).tolist())
-
-
 if __name__ == "__main__":
     kept = HERE.parents[1] / "out/p84_reliefs.pickle" # They take a minute, the rest a few seconds.
     if "--quick" in sys.argv and kept.exists():
@@ -431,5 +397,5 @@ if __name__ == "__main__":
     add("steps_up", flight(8.6, 4.7, 26, 2.05, 8), 13000, 1.5)
     add("lamp", lamp(), None, 0.6)
     add("lamp_great", lamp(2.1), None, 1.2)
-    grass(), broom(), thyme(), cypress(), hand()
+    grass(), broom(), thyme(), cypress()
     print(write("p84_things", PARTS) // 1024, "KB")

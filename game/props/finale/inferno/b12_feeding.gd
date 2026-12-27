@@ -42,6 +42,7 @@ func focus() -> Vector3:
 
 
 func _build() -> void:
+	B12Earth.prepare()
 	weather = B12Weather.new()
 	add_child(weather)
 	weather.set_up()

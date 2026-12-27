@@ -16,7 +16,6 @@ const GLASS := preload("res://game/props/finale/purgatorio/p86_glass.gdshader")
 const SOUL := preload("res://game/props/finale/purgatorio/p86_soul.gdshader")
 const JET := preload("res://game/props/finale/purgatorio/p86_jet.gdshader")
 const HEAT := preload("res://game/props/finale/purgatorio/p86_heat.gdshader")
-const HAND := preload("res://game/props/finale/purgatorio/p86_hand.gdshader")
 const FRONT := 5.6 ## Where the fire begins, on either side of x = 0.
 const DEEP := 5.0 ## Where the hall in it begins.
 const NEAR := 9.0 ## From where it can be felt.
@@ -46,9 +45,8 @@ var _paint := ShaderMaterial.new()
 var _roar: AudioStreamPlayer3D
 var _low: AudioStreamPlayer3D
 var _hush: AudioStreamPlayer3D
-var _hand: Node3D
-var _hand_paint := ShaderMaterial.new()
-var _raising: Tween
+var _drawn_back := 0.0 # How far the fire has, before whoever reaches into it.
+var _reaching: Tween
 var _time := 0.0
 var _slowed := false
 var _lost_mark := false
@@ -86,18 +84,7 @@ func _build() -> void:
 	_hush = loop("loop_p86_glass", Vector3(0.0, 2.0, 19.5), -60.0, 40.0)
 	for speaker: AudioStreamPlayer3D in [_roar, _low, _hush]:
 		speaker.play()
-	_hand_paint.shader = HAND
-	_hand_paint.set_shader_parameter(&"at", Vector3(-0.155, 1.40, 0.592))
-	_hand = pivot(Vector3.ZERO)
-	_hand.visible = false
-	var skin := MeshInstance3D.new()
-	skin.mesh = FinaleFigures.mesh("p86_hand")
-	skin.material_override = _hand_paint
-	skin.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	# It was sculpted at the end of a whole arm. Here its palm is turned up, and its fingers away.
-	skin.transform = Transform3D(Basis(Vector3.UP, PI) * Basis(Vector3.BACK, 2.25), Vector3.ZERO) * Transform3D(Basis.IDENTITY, Vector3(0.16, -1.40, -0.54))
-	_hand.add_child(skin)
-	handle("Hold out a hand", Vector3(0.3, 1.4, 3.4), Vector3(-FRONT - 0.1, 1.2, P86Scene.arc(-FRONT)), func(_player: Player) -> void: _raise_hand())
+	handle("Reach into the fire", Vector3(0.3, 1.4, 3.4), Vector3(-FRONT - 0.1, 1.2, P86Scene.arc(-FRONT)), func(_player: Player) -> void: reach_in())
 
 
 func _exit_tree() -> void:
@@ -188,29 +175,19 @@ func _feel(who: Player, at: Vector3, delta: float) -> void:
 	_hush.volume_db = lerpf(_hush.volume_db, -8.0 if here else -60.0, quiet)
 	if here and not _lost_mark and not is_done() and at.x > -2.6:
 		_lost_mark = true
-		_hand.visible = false
-		PurgatorioMark.release(player(), 0)
+		PurgatorioMark.release(player(), 0, PurgatorioMark.AMBER)
 
 
-## The hand comes up into view, and in the fire nothing happens to it.
-func _raise_hand() -> void:
-	if _raising != null and _raising.is_running():
+## The fire draws back from whoever reaches into it. The marks that are left are seen before it, and it does nothing to them.
+func reach_in() -> void:
+	if _reaching != null and _reaching.is_running():
 		return
-	if _hand.get_parent() != player().camera:
-		_hand.reparent(player().camera, false)
-		tree_exiting.connect(_hand.queue_free)
-	var low := Transform3D(Basis.from_euler(Vector3(-0.5, 0.0, 0.0)), Vector3(0.24, -0.85, -0.32))
-	_hand.visible = true
-	_hand.transform = low
-	_hand_paint.set_shader_parameter(&"white", 0.0)
-	_hand_paint.set_shader_parameter(&"mark", 1.0 if Finale.marks() > 0 else 0.0)
-	_hand_paint.set_shader_parameter(&"gone", 0.0)
-	_raising = create_tween()
-	_raising.tween_property(_hand, ^"position", Vector3(0.13, -0.20, -0.42), 1.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	_raising.parallel().tween_property(_hand, ^"rotation:x", 0.35, 1.1).set_trans(Tween.TRANS_SINE)
-	_raising.tween_interval(2.2)
-	_raising.tween_property(_hand, ^"position", low.origin, 1.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-	_raising.tween_callback(func() -> void: _hand.visible = false)
+	if Finale.marks() > 0:
+		PurgatorioMark.show_on(player(), Finale.marks())
+	_reaching = create_tween()
+	_reaching.tween_property(self, "_drawn_back", 1.0, 0.9).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_reaching.tween_interval(2.6)
+	_reaching.tween_property(self, "_drawn_back", 0.0, 1.6).set_trans(Tween.TRANS_SINE)
 
 
 func _sheet(across: float, tall: float, steps: Vector2i) -> Mesh:
@@ -377,7 +354,7 @@ func _walk(at: Vector3) -> void:
 	# "And with my shadow did I make the flame appear more red."
 	var along := middle + 1.2 + ACROSS / 2.0 - at.z
 	for paint: ShaderMaterial in _fronts:
-		paint.set_shader_parameter(&"shade", Vector3(along, 1.7, smoothstep(0.3, 0.75, close)))
+		paint.set_shader_parameter(&"shade", Vector3(along, 1.7, smoothstep(0.3, 0.75, close) + _drawn_back * 1.7))
 
 
 func _blow_hall() -> void:
