@@ -90,6 +90,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 ## Elevator
 
 - `game/core/elevator.gd` is the ride and the cab. `ElevatorPanel` makes a button for every level, the finale's included, a display for typed floor numbers and a "?" button that goes to a floor not visited yet, or to the finale once there are none. Only the "?" goes to new floors: numbers work once any storey of the floor has been visited (`Visited.has_floor`), and in the finale only where `Finale.is_served`. `ElevatorDirectory` draws the tower. All follow `data/building.json`, so a new stop needs nothing else. A floor is listed by its first stop's name, or by its entry under `directory`.
+- `ElevatorLook` dresses the doors, frames and cab in steel, bronze and brass lines, and the lobby's and office's other shafts too. `ElevatorSign` shows the level and `ElevatorCall` is the call button, both on the frame of the doorway, because props may stand anywhere beside it. Keep things above a landing's doors over 2.34 m. None of it is baked.
 - The player only learns a level's name by going there. Anything that shows the name of a stop takes it from `Visited` (`name_of`, `title_of` or `line_of`), never from `stop.name`. `Visited.whenever(node, show)` calls again when a level is entered. `tests/test_visited.gd` looks for names given away.
 - Number keys choose a floor while standing in the cab, unless `Captions` is offering numbered answers.
 
