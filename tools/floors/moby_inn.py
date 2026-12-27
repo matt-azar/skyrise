@@ -71,23 +71,12 @@ add("wainscot", [ # One meter. The front faces +Z
 STEP = 4.2 / 5.4
 
 
-def lining(name, long, high, holes, mat):
-    """Boards or plaster over the street's walls, on the side that faces the inn. Each hole is x, width, sill and top."""
-    out, at = [], -long / 2
-    for x, w, sill, top in sorted(holes):
-        a, z = x - w / 2, x + w / 2
-        out += [b(a - at, high, 0.02, (a + at) / 2, 0, 0.01, mat), b(w, high - top, 0.02, x, top, 0.01, mat)] + ([b(w, sill, 0.02, x, 0, 0.01, mat)] if sill > 0 else [])
-        at = z
-    out.append(b(long / 2 - at, high, 0.02, (long / 2 + at) / 2, 0, 0.01, mat))
-    add(name, out)
-
-
-lining("lining_east", 8.7, 2.8, [], BOARD)
-lining("lining_front", 11.7, 2.8, [(3.8, 1.60, 0.90, 2.20), (0.4, 1.60, 0.90, 2.20), (-3.4, 1.05, 0, 2.10)], BOARD)
-lining("lining_up_front", 11.7, 3.0, [(3.8, 1.10, 0.90, 2.20), (0.4, 1.10, 0.90, 2.20), (-4.4, 0.95, 0, 2.10)], PLASTER)
-lining("lining_up_west", 16.0, 3.0, [(z, 0.90, 0.90, 2.20) for z in (4.65, 1.55, -1.55, -4.65)], PLASTER)
-lining("lining_up_side", 16.0, 3.0, [], PLASTER)
-lining("lining_up_north", 11.7, 3.0, [], PLASTER)
+PROPS["moby_inn_lining_east"] = lining(8.7, 2.8, [], BOARD)
+PROPS["moby_inn_lining_front"] = lining(11.7, 2.8, [(3.8, 1.60, 0.90, 2.20), (0.4, 1.60, 0.90, 2.20), (-3.4, 1.05, 0, 2.10)], BOARD)
+PROPS["moby_inn_lining_up_front"] = lining(11.7, 3.0, [(3.8, 1.10, 0.90, 2.20), (0.4, 1.10, 0.90, 2.20), (-4.4, 0.95, 0, 2.10)], PLASTER)
+PROPS["moby_inn_lining_up_west"] = lining(16.0, 3.0, [(z, 0.90, 0.90, 2.20) for z in (4.65, 1.55, -1.55, -4.65)], PLASTER)
+PROPS["moby_inn_lining_up_side"] = lining(16.0, 3.0, [], PLASTER)
+PROPS["moby_inn_lining_up_north"] = lining(11.7, 3.0, [], PLASTER)
 add("lining_up_ceiling", [b(11.7, 0.015, 16.0, 0, 0, 0, PLASTER)])
 add("sand", script="moby/inn_sand")
 add("stair_side", [ # The origin is at the foot of the stairs, and they climb toward -X

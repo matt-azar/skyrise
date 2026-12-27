@@ -1,7 +1,7 @@
 [gd_scene format=4]
-; built from b6cd048a817b316d5428a126a162bc94 as 52ddc47db0aea10c10dc26390b39dd6f
+; built from 039f3bfc94f175d5734d746c4586e470 as e4ec95bac05ef5b679b201eddd08f771
 
-[ext_resource type="Material" path="res://art/materials/moby_white.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/moby_board_loose.tres" id="ext_1"]
 
 [sub_resource type="StandardMaterial3D" id="paint_beac83015e"]
 resource_name = "#5d7894 g0.55"

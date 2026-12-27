@@ -12,9 +12,16 @@ FELT, GREEN = "#1c1a18 r0.95", "#3c5143 r0.75"
 
 
 def bench(w=1.5, back=True):
-    q = [s(w, .05, .36, 0, .42, .02, WHARF_PLANK)] + [b(.06, .42, .34, x, 0, .02, OAK) for x in (-w/2+.12, w/2-.12)] + [b(w-.3, .07, .04, 0, .2, .02, OAK)]
-    if back: # A plank from a boat, with its paint still on.
-        q += [b(w, .2, .035, 0, .7, -.17, "#5a6f78 r0.8", turn=[-8, 0, 0])] + [b(.05, .52, .05, x, .4, -.17, OAK, turn=[-8, 0, 0]) for x in (-w/2+.2, w/2-.2)]
+    """A ship's settle: two worn planks on cut ends, a stretcher wedged through them, and a back of old boat's strakes."""
+    end = [[-.17, 0], [-.09, 0], [-.05, .09], [.05, .09], [.09, 0], [.17, 0], [.155, .4], [-.155, .4]]
+    q = [b(w, .04, .175, .004 * (i * 2 - 1), .4, .02 - .09 + .18 * i, "moby_wharf_loose", r=.008) for i in (0, 1)] + [hit(w, .44, .36, 0, 0, .02)]
+    for x in (-w/2+.16, w/2-.16):
+        q += [prism(end, .045, x, 0, .02, BEAM, turn=[0, 90, 0]), *[cyl(.018, .004, x, .439, .02 + z, IRON) for z in (-.12, -.06, .06, .12)]]
+    q += [b(w-.18, .075, .028, 0, .2, .02, BEAM, r=.006), *[b(.02, .11, .045, sx * (w/2-.115), .18, .02, OAK) for sx in (-1, 1)]]
+    if back:
+        lean = dict(turn=[-9, 0, 0])
+        q += [b(w - .02 * i, .115, .022, .006 * i, .56 + .128 * i, -.178 - .02 * i, "moby_siding_loose", r=.006, **lean) for i in range(3)]
+        q += [b(.055, .6, .035, x, .38, -.2, BEAM, r=.006, **lean) for x in (-w/2+.2, w/2-.2)] + [b(w + .02, .03, .05, 0, .945, -.238, BEAM, r=.01, **lean)]
     n = 2 if w < 1.8 else 3
     return prop(q, seats=[{"at": [rn((i-(n-1)/2)*w/n), .44, .06], "size": [.6, .75, .5]} for i in range(n)])
 

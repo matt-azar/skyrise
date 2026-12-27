@@ -4,7 +4,7 @@ Scripts are in game/props/moby/library_*.gd. The numbers of the shelves are the 
 """
 from moby_kit import *
 
-WOOD, DARK, CREAM = "moby_beam", "#3a281b r0.6", "#cfc6b0 r0.6"
+WOOD, DARK, LINING = "moby_beam", "#3a281b r0.6", "#4b3524 r0.55" # LINING is the joinery along the walls
 PROPS = {}
 
 
@@ -106,8 +106,8 @@ def panels(x0, x1, z, face, low=.16, high=.75, wide=1.05):
     n = max(1, round((x1 - x0) / wide)); w = (x1 - x0) / n; o = []
     for i in range(n):
         x = x0 + (i + .5) * w
-        o += [b(w - .16, high - low, .012, x, low, z + face * .006, CREAM, r=.004), b(w - .3, high - low - .14, .012, x, low + .07, z + face * .014, CREAM, r=.004)]
-    return o + [b(x1 - x0, .84, .008, (x0 + x1) / 2, 0, z, "#bdb49d r0.7"), b(x1 - x0, .11, .03, (x0 + x1) / 2, 0, z + face * .015, CREAM, r=.006), b(x1 - x0, .04, .035, (x0 + x1) / 2, .83, z + face * .0175, CREAM, r=.01)]
+        o += [b(w - .16, high - low, .012, x, low, z + face * .006, LINING, r=.004), b(w - .3, high - low - .14, .012, x, low + .07, z + face * .014, LINING, r=.004)]
+    return o + [b(x1 - x0, .84, .008, (x0 + x1) / 2, 0, z, WOOD), b(x1 - x0, .11, .03, (x0 + x1) / 2, 0, z + face * .015, LINING, r=.006), b(x1 - x0, .04, .035, (x0 + x1) / 2, .83, z + face * .0175, LINING, r=.01)]
 def turned(items): # From along x to along z
     out = []
     for q in items:
@@ -115,8 +115,8 @@ def turned(items): # From along x to along z
     return out
 # Its origin is the middle of the room at (0, -10): x -7.9..7.9, z -4.85..4.9
 join = panels(-7.9, 7.9, -4.85, 1) + turned(panels(-4.85, -.52, 7.9, -1)) + turned(panels(.52, 4.9, 7.9, -1)) + turned(panels(-4.85, -.05, -7.9, 1)) + turned(panels(2.05, 4.9, -7.9, 1)) + panels(-7.9, -5.1, 4.9, -1) + panels(3.5, 4.3, 4.9, -1)
-for z, f in ((-4.85, 1), (4.9, -1)): join += [b(15.8, .12, .1, 0, 3.78, z + f * .05, CREAM, r=.02), b(15.8, .05, .05, 0, 3.72, z + f * .025, CREAM, r=.01)]
-for x, f in ((-7.9, 1), (7.9, -1)): join += [b(.1, .12, 9.75, x + f * .05, 3.78, .025, CREAM, r=.02), b(.05, .05, 9.75, x + f * .025, 3.72, .025, CREAM, r=.01)]
+for z, f in ((-4.85, 1), (4.9, -1)): join += [b(15.8, .12, .1, 0, 3.78, z + f * .05, LINING, r=.02), b(15.8, .05, .05, 0, 3.72, z + f * .025, LINING, r=.01)]
+for x, f in ((-7.9, 1), (7.9, -1)): join += [b(.1, .12, 9.75, x + f * .05, 3.78, .025, LINING, r=.02), b(.05, .05, 9.75, x + f * .025, 3.72, .025, LINING, r=.01)]
 add("joinery", join)
 BEAMS = (-6, -3, 0, 3, 6)
 add("beams", [q for x in BEAMS for q in [b(.2, .2, 9.75, x, 3.7, .025, WOOD)] + [prism([[0, 0], [.1, 0], [.14, .16], [.24, .28], [.42, .36], [.42, .44], [0, .44]], .1, x, 3.27, z, WOOD, turn=[0, t, 0]) for z, t in ((-4.85, -90), (4.9, 90))]])

@@ -132,7 +132,7 @@ LEDGES = [0.13, 0.5, 0.88]
 
 def textures():
     painted("street", "2a433b", "b3a27c", 11, STREET)
-    painted("cabin", "d9d2bf", "8a7a5c", 41, CABIN, 0.86)
+    painted("cabin", "6d6a52", "3f3a2c", 41, CABIN, 0.86)
     boards("plank", PLANKS, "9a7c57", "54402b", 70, LEDGES)
     boards("ship", [0, *NARROW, 1], "8a5f3c", "44291a", 90, rails=((0, 0.115), (0.435, 0.51), (0.94, 1)))
     tile("trim", "a08a6b", "5b4a38", 130, "cfc8b4")
@@ -337,7 +337,7 @@ def slats(x0, x1, y0, y1, step, name):
     for i in range(count):
         y = y0 + (i + 0.5) * (y1 - y0) / count - 0.004
         slat = box([x1 - x0 + 0.006, 0.0065, 0.046], [(x0 + x1) / 2, y, 0], 0.002, 1, [41, 0, 0])
-        parts.append(flat(slat, ("#d3ccb9", 0.6, 0)) if name == "cabin" else along(slat, 0, "wood", "#a87a58"))
+        parts.append(flat(slat, ("#67644d", 0.65, 0)) if name == "cabin" else along(slat, 0, "wood", "#a87a58"))
     return parts
 
 

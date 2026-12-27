@@ -130,7 +130,7 @@ def place():
             P("deep_figurehead", D + "figurehead", 17.2, 2.6, 215), P("deep_scroll", D + "things", 18.4, 3.6, 120, ids=["billethead"]),
             P("deep_board_stairs", D + "board", 10.7, 5.0, 184, text="WILL I HAVE EYES AT THE BOTTOM OF THE SEA, SUPPOSING I DESCEND THOSE ENDLESS STAIRS?"),
             P("deep_board_shroud", D + "board", -9.2, 13.4, 168, text="THE GREAT SHROUD OF THE SEA ROLLED ON AS IT ROLLED FIVE THOUSAND YEARS AGO."),
-        ) + on(BELOW, P("deep_rack_upper", D + "rack", 8.06, -6.4, 90)), # At the head of the stairs
+        ) + on(BELOW, P("deep_rack_upper", D + "rack", 8.06, -7.5, 90)), # At the head of the stairs
         "lights": on(DEEP,
             Lt("deep_dim_west", -12, 8, 4.6, (0.2, 0.2), 0.35, 9, BENEATH, panel=False), Lt("deep_dim_middle", 0, 8, 4.6, (0.2, 0.2), 0.4, 9, BENEATH, panel=False),
             Lt("deep_dim_east", 14, 8, 4.6, (0.2, 0.2), 0.35, 9, BENEATH, panel=False), Lt("deep_lamp", 5.9, 5.6, 1.4, (0.1, 0.1), 0.5, 3.5, OIL, panel=False),

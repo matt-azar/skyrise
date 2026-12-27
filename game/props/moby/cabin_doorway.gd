@@ -5,7 +5,7 @@ extends Prop
 @export var width := 0.75
 @export var height := 2.05
 @export var one_way := false
-@export var paint := "moby_white_loose"
+@export var paint := "moby_board_loose"
 
 
 func _ready() -> void:
