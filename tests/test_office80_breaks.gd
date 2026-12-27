@@ -125,7 +125,7 @@ func test_cards_and_fortunes_fit() -> void:
 	var scale_script := load("res://game/props/office80/candy_scale.gd") as GDScript
 	check((scale_script.fortunes() as Array).size() >= 30, "too few fortunes")
 	for i: int in scale_script.fortunes().size():
-		sheets.append(scale_script.card(163, i))
+		sheets.append(scale_script.card(Player.POUNDS, i))
 	sheets.append((load("res://game/props/office80/vending_machine.gd") as GDScript).badge_sheet())
 	var stage := await _stage("time_clock")
 	for i: int in 20:

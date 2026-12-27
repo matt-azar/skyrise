@@ -22,7 +22,7 @@ var _wet_for := 0.0
 
 func _ready() -> void:
 	_chain = pivot(Vector3(0.27, 2.2, 0.42))
-	tube([Vector3.ZERO, Vector3(0, -0.72, 0)], 0.004, "#b9bcbd r0.35 m0.85", _chain)
+	tube([Vector3.ZERO, Vector3(0, -0.72, 0)], 0.004, "lab_aluminum", _chain)
 	var ring: Array[Vector3] = [Vector3(-0.05, -0.8, 0), Vector3(0.05, -0.8, 0), Vector3(0, -0.715, 0), Vector3(-0.05, -0.8, 0)]
 	tube(ring, 0.006, "#e0b01c r0.5", _chain)
 	_pull = handle("Pull the chain", Vector3(0.2, 0.5, 0.2), Vector3(0.27, 1.55, 0.42), func(_player: Player) -> void:

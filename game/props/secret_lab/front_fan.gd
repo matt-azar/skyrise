@@ -19,10 +19,10 @@ func _ready() -> void:
 		var path := PackedVector3Array()
 		for i: int in 21:
 			path.append(Vector3(cos(TAU * i / 20), sin(TAU * i / 20), 0) * (0.05 + ring * 0.045))
-		cage.append([Shapes.tube(path, 0.0022, Blocks.material("#b9bcbd r0.35 m0.85"), 5), LabFrontKit.at(0, 0, 0.075 - ring * 0.012)])
+		cage.append([Shapes.tube(path, 0.0022, Blocks.material("lab_aluminum"), 5), LabFrontKit.at(0, 0, 0.075 - ring * 0.012)])
 	for i: int in 12:
 		var way := Vector3(cos(TAU * i / 12), sin(TAU * i / 12), 0)
-		cage.append([Shapes.tube(PackedVector3Array([way * 0.02 + Vector3(0, 0, 0.078), way * 0.1 + Vector3(0, 0, 0.066), way * 0.143 + Vector3(0, 0, 0.03), way * 0.14 + Vector3(0, 0, -0.01), way * 0.04 + Vector3(0, 0, -0.03)]), 0.0015, Blocks.material("#b9bcbd r0.35 m0.85"), 4), Transform3D.IDENTITY])
+		cage.append([Shapes.tube(PackedVector3Array([way * 0.02 + Vector3(0, 0, 0.078), way * 0.1 + Vector3(0, 0, 0.066), way * 0.143 + Vector3(0, 0, 0.03), way * 0.14 + Vector3(0, 0, -0.01), way * 0.04 + Vector3(0, 0, -0.03)]), 0.0015, Blocks.material("lab_aluminum"), 4), Transform3D.IDENTITY])
 	part(LabFrontKit.join(cage), Vector3.ZERO, _head)
 	_blades = pivot(Vector3(0, 0, 0.02), _head)
 	var made: Array = [[Blocks.cylinder_mesh(Vector3(0.04, 0.03, 0.04), "#54584f r0.45"), LabFrontKit.at(0, 0, 0, Vector3(PI / 2.0, 0, 0))]]

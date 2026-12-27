@@ -8,7 +8,7 @@ func _ready() -> void:
 	var stood := pivot(Vector3(0.48, 0.873, 0.3))
 	stood.rotation.y = 1.9
 	_draw_can(stood)
-	handle("Take the watering can", Vector3(0.26, 0.3, 0.42), Vector3(0.48, 1.0, 0.33), func(player: Player) -> void:
+	var take := handle("Take the watering can", Vector3(0.26, 0.3, 0.42), Vector3(0.48, 1.0, 0.33), func(player: Player) -> void:
 		var can := HotelFood.held("watering_can", "Watering can", Vector3(0.22, 0.22, 0.4), Vector3(0.2, -0.38, -0.62))
 		_draw_can(can)
 		can.rotation.y = PI
@@ -18,6 +18,7 @@ func _ready() -> void:
 			Captions.say(self, "It is empty. There is a rain barrel by the window." if float(can.data.water) < 0.1 else "It is full.")
 		Hands.of(player).take(can)
 		Captions.say(self, "The can is empty. Fill it at the rain barrel or the kitchen tap."))
+	KeptPlace.of(take, [stood], "watering_can")
 	for i: int in 4:
 		var at := Vector3(-0.32 + 0.12 * i, 1.395, 0.09)
 		var packet := box(Vector3(0.085, 0.115, 0.006), at + Vector3(0, 0.057, 0), "#d8ceb0 r1")

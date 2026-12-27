@@ -146,6 +146,11 @@ func _dress(one: Thing, path: String, only := "", at := Vector3.ZERO, turn := Ve
 	one.body.add_child(model)
 
 
+## The same from the hangar's own models.
+func _shape(one: Thing, model: String) -> void:
+	LabHangarKit.model(one.body, model)
+
+
 ## Puts everything where the field would have it by now.
 func snap() -> void:
 	_lift = _console.power
@@ -286,58 +291,30 @@ func _spill() -> void:
 
 
 func _make_things() -> void:
-	var steel := LabHangarKit.STEEL
-	var made := BowlingAssembly.new()
 	# On the trolley by the gallery, 0.86 m up
-	made.lathe([Vector2(0.026, 0), Vector2(0.031, 0.004), Vector2(0.036, 0.03), Vector2(0.041, 0.09), Vector2(0.044, 0.092), Vector2(0.041, 0.092), Vector2(0.036, 0.05), Vector2(0.03, 0.012), Vector2(0, 0.01)], Vector3.ZERO, "#e9e4d2 r0.25", Vector3.ZERO, 20)
-	made.tube([Vector3(0.038, 0.075, 0), Vector3(0.066, 0.07, 0), Vector3(0.068, 0.035, 0), Vector3(0.036, 0.024, 0)], 0.006, "#e9e4d2 r0.25", 6)
-	_add("coffee cup", Vector3(-1.62, 0.862, -8.75), Vector3(0, 40, 0), Vector3(-0.7, 0.95, 0.5), 0.12, Vector3(0.16, 0.14, 0.14), "clink", made)
-	coffee = ball(0.036, Vector3(-1.62, 0.9, -8.75), "#2a160b r0.12")
-	_dress(_add("hammer", Vector3(-1.25, 0.862, -8.52), Vector3(0, -25, 0), Vector3(0.1, 1.5, -0.8), 0.34, Vector3(0.36, 0.1, 0.16), "lab_hangar_clank_0"), HAMMER, "", Vector3(0, 0.013, 0), Vector3(-90, 0, -90), 1.2)
-	_dress(_add("oil can", Vector3(-1.3, 0.862, -8.92), Vector3.ZERO, Vector3(0.5, 2.1, 0.7), 0.2, Vector3(0.14, 0.24, 0.14), "lab_hangar_clank_1"), OIL_CAN, "", Vector3.ZERO, Vector3.ZERO, 0.9)
-	_dress(_add("cap", Vector3(-3.0, 0.0, -4.95), Vector3(0, 60, 0), Vector3(0.7, 2.0, 0.3), 0.08, Vector3(0.26, 0.16, 0.3), "lab_hangar_cloth"), CAP, "", Vector3.ZERO, Vector3.ZERO, 1.05)
-	# On the floor round the hall
+	_shape(_add("coffee cup", Vector3(-1.77, 0.861, -9.43), Vector3(0, 40, 0), Vector3(-0.7, 0.95, 0.5), 0.12, Vector3(0.16, 0.14, 0.14), "clink"), "mug")
+	coffee = ball(0.036, Vector3(-1.77, 0.9, -9.43), "#2a160b r0.12")
+	_dress(_add("hammer", Vector3(-1.40, 0.866, -9.24), Vector3(0, -25, 0), Vector3(0.1, 1.5, -0.8), 0.34, Vector3(0.36, 0.1, 0.16), "lab_hangar_clank_0"), HAMMER, "", Vector3(0, 0.013, 0), Vector3(-90, 0, -90), 1.2)
+	_dress(_add("oil can", Vector3(-1.45, 0.861, -9.56), Vector3.ZERO, Vector3(0.5, 2.1, 0.7), 0.2, Vector3(0.14, 0.24, 0.14), "lab_hangar_clank_1"), OIL_CAN, "", Vector3.ZERO, Vector3.ZERO, 0.9)
+	# On the tractor's lid
+	_dress(_add("cap", Vector3(-1.62, 0.643, -4.22), Vector3(0, 60, 0), Vector3(0.7, 1.4, 0.3), 0.08, Vector3(0.26, 0.16, 0.3), "lab_hangar_cloth"), CAP, "", Vector3.ZERO, Vector3.ZERO, 1.05)
+	# About the hall, by the things they are used with
 	_dress(_add("wrench", Vector3(-3.3, 0, -10.9), Vector3(0, 35, 0), Vector3(0.6, 1.6, -0.2), 0.4, Vector3(0.6, 0.1, 0.16), "lab_hangar_clank_0"), WRENCH, "", Vector3(0, -0.002, 0), Vector3(-90, 0, -90), 1.4)
-	_dress(_add("toolbox", Vector3(-15.55, 0, -7.0), Vector3(0, 70, 0), Vector3(-0.6, 1.5, 0.5), 0.72, Vector3(0.56, 0.36, 0.3), "lab_hangar_clank_2"), STORE, "tool_box_red", Vector3.ZERO, Vector3.ZERO, 1.17)
-	made = BowlingAssembly.new()
-	made.rounded(Vector3(0.26, 0.17, 0.12), 0.01, Vector3(0, 0.085, 0), "#2e3b45 r0.4 m0.3")
-	made.cylinder(0.06, 0.26, Vector3(0, 0.17, 0), "#2e3b45 r0.4 m0.3", Vector3(0, 0, 90), 16)
-	made.tube([Vector3(-0.05, 0.228, 0), Vector3(-0.05, 0.255, 0), Vector3(0.05, 0.255, 0), Vector3(0.05, 0.228, 0)], 0.006, LabHangarKit.ALUMINUM, 6)
-	made.text("P. ROURKE", 0.024, Vector3(0, 0.09, 0.0615), "#d8cfa8 r0.8", "hand")
-	_add("lunch pail", Vector3(-2.75, 0, -7.2), Vector3(0, -120, 0), Vector3(-0.9, 1.4, -0.4), 0.3, Vector3(0.3, 0.28, 0.18), "lab_hangar_clank_1", made)
-	made = BowlingAssembly.new()
-	made.lathe([Vector2(0.1, 0), Vector2(0.105, 0.005), Vector2(0.14, 0.28), Vector2(0.148, 0.285), Vector2(0.138, 0.285), Vector2(0.125, 0.2), Vector2(0, 0.2)], Vector3.ZERO, "#8e9294 r0.45 m0.6", Vector3.ZERO, 20)
-	made.tube([Vector3(-0.142, 0.27, 0), Vector3(-0.11, 0.38, 0.04), Vector3(0, 0.42, 0.06), Vector3(0.11, 0.38, 0.04), Vector3(0.142, 0.27, 0)], 0.005, steel, 6)
-	_add("bucket", Vector3(-3.05, 0, -13.05), Vector3(0, 20, 0), Vector3(0.7, 1.9, 0.7), 0.3, Vector3(0.32, 0.42, 0.32), "lab_hangar_clank_2", made)
-	made = BowlingAssembly.new()
-	made.cylinder(0.013, 1.25, Vector3(0.1, 0.03, 0), "#a7834f r0.75", Vector3(0, 0, 90), 10)
-	made.box(Vector3(0.1, 0.05, 0.36), Vector3(-0.56, 0.03, 0), "#8a5a35 r0.8")
-	made.box(Vector3(0.1, 0.045, 0.34), Vector3(-0.64, 0.028, 0), "#c9b177 r0.95")
-	_add("push broom", Vector3(-15.0, 0, -13.75), Vector3(0, 15, 0), Vector3(0.9, 2.3, 1.6), 0.25, Vector3(1.4, 0.12, 0.4), "lab_hangar_thump", made)
-	_dress(_add("coil of rope", Vector3(-15.75, 0, -13.1), Vector3.ZERO, Vector3(-0.2, 2.6, 1.2), 0.3, Vector3(0.44, 0.18, 0.44), "lab_hangar_thump"), ROPE, "", Vector3(0, 0.008, 0), Vector3(-90, 0, 0), 1.6)
-	made = BowlingAssembly.new()
-	made.lathe([Vector2(0.2, -0.07), Vector2(0.25, -0.085), Vector2(0.285, -0.06), Vector2(0.295, 0), Vector2(0.285, 0.06), Vector2(0.25, 0.085), Vector2(0.2, 0.07), Vector2(0.17, 0.03), Vector2(0, 0.03)], Vector3(0, 0.086, 0), LabHangarKit.RUBBER, Vector3.ZERO, 24)
-	made.lathe([Vector2(0.17, 0), Vector2(0.17, 0.012), Vector2(0.09, 0.02), Vector2(0.05, 0.045), Vector2(0, 0.045)], Vector3(0, 0.115, 0), LabHangarKit.SAND, Vector3.ZERO, 20)
-	_add("spare wheel", Vector3(-0.75, 0, -3.35), Vector3.ZERO, Vector3(-0.4, 1.3, -1.3), 0.82, Vector3(0.6, 0.18, 0.6), "lab_hangar_thump", made)
-	made = BowlingAssembly.new()
-	made.box(Vector3(0.22, 0.012, 0.31), Vector3(0, 0.006, 0), "#7d5b38 r0.8")
-	made.box(Vector3(0.2, 0.004, 0.27), Vector3(0, 0.014, 0.01), "#e6dfc9 r0.9")
-	made.box(Vector3(0.09, 0.016, 0.03), Vector3(0, 0.018, -0.135), LabHangarKit.ALUMINUM)
-	for i: int in 7:
-		made.box(Vector3(0.15 - i % 3 * 0.02, 0.0006, 0.004), Vector3(-0.012, 0.0165, -0.09 + i * 0.03), "#4a4a48 r0.9")
-	_add("clipboard", Vector3(-15.25, 0, -5.05), Vector3(0, -30, 0), Vector3(-0.3, 1.45, 0.5), 0.14, Vector3(0.26, 0.06, 0.34), "lab_hangar_thump", made)
-	made = BowlingAssembly.new()
+	_dress(_add("toolbox", Vector3(-16.1, 0, -6.2), Vector3(0, 8, 0), Vector3(-0.6, 1.5, 0.5), 0.72, Vector3(0.56, 0.36, 0.3), "lab_hangar_clank_2"), STORE, "tool_box_red", Vector3.ZERO, Vector3.ZERO, 1.17)
+	_shape(_add("lunch pail", Vector3(-2.75, 0, -7.2), Vector3(0, -120, 0), Vector3(-0.9, 1.4, -0.4), 0.3, Vector3(0.3, 0.28, 0.18), "lab_hangar_clank_1"), "pail")
+	_shape(_add("bucket", Vector3(-1.05, 0, -12.6), Vector3(0, 20, 0), Vector3(0.7, 1.9, 0.7), 0.3, Vector3(0.32, 0.42, 0.32), "lab_hangar_clank_2"), "bucket")
+	_shape(_add("push broom", Vector3(-17.35, 0.64, -14.66), Vector3(0, 90, 80), Vector3(2.0, 1.6, 2.2), 0.25, Vector3(1.4, 0.12, 0.4), "lab_hangar_thump"), "broom") # It leans on the wall.
+	_dress(_add("coil of rope", Vector3(-15.6, 0, -14.35), Vector3.ZERO, Vector3(-0.2, 2.6, 1.6), 0.3, Vector3(0.44, 0.18, 0.44), "lab_hangar_thump"), ROPE, "", Vector3(0, 0.008, 0), Vector3(-90, 0, 0), 1.6)
+	_shape(_add("spare wheel", Vector3(-0.6, 0, -4.5), Vector3.ZERO, Vector3(-0.4, 1.3, -0.6), 0.82, Vector3(0.6, 0.18, 0.6), "lab_hangar_thump"), "spare_tire")
+	_shape(_add("clipboard", Vector3(-15.48, 2.05, -7.0), Vector3(0, -86, 0), Vector3(-0.3, 1.0, 0.5), 0.14, Vector3(0.26, 0.06, 0.34), "lab_hangar_thump"), "clipboard") # In the work stand's tray
+	var made := BowlingAssembly.new()
 	made.lathe([Vector2(0.075, 0), Vector2(0.08, 0.005), Vector2(0.105, 0.15), Vector2(0.115, 0.15), Vector2(0.115, 0.18), Vector2(0.1, 0.18), Vector2(0.095, 0.16), Vector2(0, 0.16)], Vector3.ZERO, "#a5603c r0.85", Vector3.ZERO, 18)
 	_dress(_add("geranium", Vector3(-19.6, 0.92, -8.68), Vector3.ZERO, Vector3(1.0, 0.95, -0.4), 0.45, Vector3(0.3, 0.45, 0.3), "office80_ceramic", made), THINGS, "geranium", Vector3(0, 0.16, 0), Vector3.ZERO, 0.95)
 	made = BowlingAssembly.new()
 	made.cylinder(0.026, 0.002, Vector3(0.092, 0.031, 0), "#fff0c8 g2", Vector3(0, 0, 90), 14)
 	_dress(_add("flashlight", Vector3(-14.6, 0, -4.1), Vector3(0, 150, 0), Vector3(0.0, 1.5, 0.35), 0.22, Vector3(0.3, 0.12, 0.13), "lab_hangar_clank_1", made), FLASHLIGHT, "", Vector3.ZERO, Vector3(0, 90, 0), 1.1)
 	_dress(_add("step stool", Vector3(-15.6, 0, -8.9), Vector3(0, 95, 0), Vector3(-0.9, 1.9, 0.3), 0.5, Vector3(0.5, 0.52, 0.4), "lab_hangar_thump"), STOOL)
-	made = BowlingAssembly.new()
-	made.lathe([Vector2(0.27, 0), Vector2(0.285, 0.01), Vector2(0.285, 0.28), Vector2(0.295, 0.29), Vector2(0.285, 0.3), Vector2(0.285, 0.58), Vector2(0.295, 0.59), Vector2(0.285, 0.6), Vector2(0.285, 0.86), Vector2(0.27, 0.87), Vector2(0.255, 0.855), Vector2(0, 0.855)], Vector3.ZERO, LabHangarKit.SAND, Vector3.ZERO, 24)
-	made.cylinder(0.03, 0.012, Vector3(0.16, 0.86, 0), steel, Vector3.ZERO, 10)
-	made.text("EMPTY", 0.1, Vector3(0, 0.44, 0.292), "#2b2a27 r0.9", "bold")
-	_add("empty drum", Vector3(-0.35, 0, -12.3), Vector3(0, -60, 0), Vector3(-1.4, 1.3, 1.3), 0.9, Vector3(0.6, 0.88, 0.6), "lab_hangar_clank_2", made)
+	_shape(_add("empty drum", Vector3(-0.35, 0, -12.3), Vector3(0, -60, 0), Vector3(-1.4, 1.3, 1.3), 0.9, Vector3(0.6, 0.88, 0.6), "lab_hangar_clank_2"), "empty_drum")
 
 
 func _make_chair() -> void:

@@ -1,9 +1,10 @@
 class_name HauntedWeighing
 extends HauntedNursery
-## A tall platform scale with a dial. After a while it reads more than it did.
+## A tall platform scale with a dial. When the visitor has stepped off, it goes on weighing Pip
+## for a few seconds.
 
-const YOU := 148.0
 const HER := 47.0
+const STAYS := 6.0 # Seconds that she stands there by herself.
 const MOST := 300.0
 const MIDDLE := Vector3(0, 1.5, 0.02)
 
@@ -14,7 +15,8 @@ var _goal := 0.0
 var _shown := 0.0
 var _swing := 0.0
 var _on := 0.0
-var _step := 0
+var _said := false
+var _alone_for := 0.0
 
 
 func _ready() -> void:
@@ -46,12 +48,12 @@ func _ready() -> void:
 	fuse(_plate)
 	_station = station("Step on the scale", "", Vector3(0.46, 1.6, 0.5), Vector3(0, 0.85, 0.05), MIDDLE + Vector3(0, 0.12, 0.62), MIDDLE)
 	_station.began.connect(func() -> void:
-		_goal = YOU
+		_goal = Player.POUNDS
 		_on = 0.0
-		_step = 0
+		_said = false
 		sound(N + "clunk", Vector3(0, 0.1, 0.1), -8.0, 0.7)
 		set_process(true))
-	_station.finished.connect(func() -> void: _goal = 0.0)
+	_station.finished.connect(_step_off)
 	set_process(false)
 	_turn()
 
@@ -60,25 +62,30 @@ func _process(delta: float) -> void:
 	_swing += ((_goal - _shown) * 60.0 - _swing * 6.0) * delta
 	_shown += _swing * delta
 	_turn()
-	_plate.position.y = 0.1 - 0.008 * clampf(_shown / YOU, 0.0, 1.5)
+	_plate.position.y = 0.1 - 0.008 * clampf(_shown / Player.POUNDS, 0.0, 1.5)
 	if not _station.in_use():
-		if absf(_shown) < 0.2 and absf(_swing) < 0.5:
+		_alone_for = maxf(_alone_for - delta, 0.0)
+		if _alone_for == 0.0:
+			_goal = 0.0
+		if _goal == 0.0 and absf(_shown) < 0.2 and absf(_swing) < 0.5:
 			set_process(false)
 		return
 	_on += delta
+	if not _said and _on > 2.0:
+		_said = true
+		say("%d pounds." % Player.POUNDS, 2.0)
+
+
+func _step_off() -> void:
+	_goal = 0.0
+	if not is_inside_tree():
+		return
 	var there := house()
-	var alone := there != null and (there.is_rested("pip") or there.is_at_peace())
-	if _step == 0 and _on > 2.0:
-		_step = 1
-		say("148 pounds.", 2.0)
-	elif _step == 1 and _on > 4.6 and not alone:
-		_step = 2
-		_goal = YOU + HER
-		if there != null:
-			there.tell(&"weighed")
-	elif _step == 2 and _on > 7.4:
-		_step = 3
-		say("195 pounds.")
+	if not _said or there == null or there.is_rested("pip") or there.is_at_peace():
+		return
+	_goal = HER
+	_alone_for = STAYS
+	there.tell(&"weighed")
 
 
 func _turn() -> void:

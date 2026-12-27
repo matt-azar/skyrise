@@ -4,7 +4,7 @@ extends Prop
 ## drawer on the left has eight small lamps, one for each stamp, and opens when they are all lit.
 
 const CALLS: Array[String] = ["crane", "rourke", "halasz"]
-const RECEIVER := Vector3(0.0, 0.095, 0.0)
+const RECEIVER := Vector3(0.0, 0.1145, 0.048)
 const PHONE := Vector3(0.6, 0.768, -0.2)
 const OUT := 0.29
 const LAST := 2 ## The bottom drawer on the left, for somebody sitting there.
@@ -131,24 +131,12 @@ func _process(delta: float) -> void:
 
 
 func _make_phone() -> void:
-	var red := "#a5261c r0.22"
-	var art := LabFilesArt.new()
-	art.lathe([Vector2(0.0, 0.0), Vector2(0.105, 0.0), Vector2(0.108, 0.012), Vector2(0.07, 0.06), Vector2(0.05, 0.075), Vector2(0.0, 0.078)], Vector3.ZERO, red, Vector3(0, 45, 0), 28)
-	art.cylinder(0.037, 0.006, Vector3(0, 0.0395, -0.0935), "#17130f r0.35", Vector3(-52, 0, 0), 28)
-	art.cylinder(0.013, 0.007, Vector3(0, 0.04, -0.094), "#e4dfcd r0.4", Vector3(-52, 0, 0), 16)
-	for i: int in 10: # No numbers. It only goes to one place.
-		var a := TAU * i / 12
-		art.cylinder(0.0055, 0.002, Vector3(0, 0.0395, -0.0935) + Basis(Vector3.RIGHT, deg_to_rad(-52.0)) * Vector3(sin(a) * 0.0265, 0.0035, cos(a) * 0.0265), "#e4dfcd r0.4", Vector3(-52, 0, 0), 10)
-	for side: float in [-1.0, 1.0]:
-		art.box(Vector3(0.02, 0.03, 0.045), Vector3(side * 0.045, 0.082, 0.0), red)
-	art.tube([Vector3(0.09, 0.015, 0.03), Vector3(0.14, 0.006, 0.06), Vector3(0.13, 0.006, 0.12), Vector3(0.05, 0.006, 0.16)], 0.004, "#5a1712 r0.6", 6)
-	part(art.build(), PHONE)
+	const RED := "#a5261c"
+	var stand := pivot(PHONE) # It has no dial. It only goes to one place.
+	stand.rotation.y = PI
+	TelephoneParts.body(stand, "plain", RED)
 	_receiver = pivot(PHONE + RECEIVER)
-	var hand := LabFilesArt.new()
-	hand.tube([Vector3(-0.085, 0.004, 0), Vector3(-0.05, 0.026, 0), Vector3(0.05, 0.026, 0), Vector3(0.085, 0.004, 0)], 0.0125, red, 12)
-	for side: float in [-1.0, 1.0]:
-		hand.cylinder(0.026, 0.028, Vector3(side * 0.088, -0.006, 0), red, Vector3(0, 0, side * 14.0), 20)
-	part(hand.build(), Vector3.ZERO, _receiver)
+	TelephoneParts.handset(_receiver, RED, Transform3D(Basis(Vector3.UP, PI)))
 	_phone = handle("", Vector3(0.24, 0.18, 0.22), PHONE + Vector3(0, 0.08, 0), _answer)
 	_phone.name = "Telephone"
 	_voice = Voice.add_to(self, PHONE + Vector3(0, 0.3, 0), 0.0)
@@ -182,8 +170,8 @@ func _make_tape() -> void:
 	art.tube([Vector3(-0.06, 0.082, 0.052), Vector3(0.0, 0.082, 0.07), Vector3(0.06, 0.082, 0.052)], 0.0012, "#3a2618 r0.4", 4)
 	art.box(Vector3(0.05, 0.02, 0.025), Vector3(0, 0.08, 0.07), "#26241f r0.4")
 	for i: int in 3:
-		art.box(Vector3(0.022, 0.01, 0.022), Vector3(-0.04 + i * 0.04, 0.076, -0.082), ["#e4dfcd r0.4", "#a5261c r0.4", "#e4dfcd r0.4"][i])
-	art.text("DICTATION", 0.012, Vector3(0, 0.04, -0.1112), "#e4dfcd r0.6", "sign", Vector3(0, 180, 0))
+		art.box(Vector3(0.022, 0.01, 0.022), Vector3(-0.04 + i * 0.04, 0.076, -0.082), ["lab_ivory", "#a5261c r0.4", "lab_ivory"][i])
+	art.text("DICTATION", 0.012, Vector3(0, 0.04, -0.1112), "#e4dfcd r0.5", "sign", Vector3(0, 180, 0))
 	part(art.build(), at)
 	for side: float in [-1.0, 1.0]:
 		var spool := pivot(at + Vector3(side * 0.066, 0.083, 0.0))
@@ -223,14 +211,12 @@ func _make_drawer(i: int) -> void:
 	var slide := pivot(Vector3(side * 0.575, y, -0.375))
 	_drawers.append(slide)
 	var art := LabFilesArt.new()
-	art.rounded(Vector3(0.405, 0.195, 0.02), 0.004, Vector3(0, 0.1, 0), "lab_files_walnut")
+	part(LabFrontKit.model("desk_last" if i == LAST else "desk_drawer", "lab_files"), Vector3(0, 0.003, 0), slide)
 	art.box(Vector3(0.37, 0.008, 0.29), Vector3(0, 0.02, 0.15), "#6b4a2e r0.7")
 	art.box(Vector3(0.37, 0.11, 0.008), Vector3(0, 0.075, 0.292), "#6b4a2e r0.7")
 	for k: float in [-1.0, 1.0]:
 		art.box(Vector3(0.008, 0.11, 0.29), Vector3(k * 0.185, 0.075, 0.15), "#6b4a2e r0.7")
-	if i != LAST:
-		art.tube([Vector3(-0.045, 0.105, -0.01), Vector3(-0.04, 0.095, -0.026), Vector3(0.04, 0.095, -0.026), Vector3(0.045, 0.105, -0.01)], 0.005, "#b08d4a r0.3 m0.85", 6)
-	else:
+	if i == LAST:
 		art.rounded(Vector3(0.22, 0.075, 0.004), 0.002, Vector3(0, 0.105, -0.011), "#b08d4a r0.35 m0.85")
 		art.text("ITEMS USED", 0.02, Vector3(0, 0.12, -0.0137), "#26241f r0.5", "sign", Vector3(0, 180, 0))
 	part(art.build(), Vector3.ZERO, slide)

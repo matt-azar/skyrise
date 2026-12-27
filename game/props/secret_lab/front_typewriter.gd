@@ -18,7 +18,7 @@ var _keys: MeshInstance3D
 func _ready() -> void:
 	remember()
 	MadeModel.add(self, THINGS, "typewriter")
-	part(Blocks.box_mesh(Vector3(0.12, 0.014, 0.002), "#b9bcbd r0.3 m0.9"), Vector3(0, 0.055, 0.178))
+	part(Blocks.box_mesh(Vector3(0.12, 0.014, 0.002), "lab_aluminum"), Vector3(0, 0.055, 0.178))
 	var keys: Array = [[LabFrontKit.soft(Vector3(0.17, 0.008, 0.013), 0.003, "#d9d3bf r0.5"), LabFrontKit.at(0, 0.099, 0.147)]]
 	for row: int in 4:
 		for i: int in 11:
@@ -33,8 +33,8 @@ func _ready() -> void:
 	part(LabFrontKit.join([[Blocks.cylinder_mesh(Vector3(0.042, 0.34, 0.042), "#1c1a17 r0.6"), LabFrontKit.at(0, 0, 0, Vector3(0, 0, PI / 2.0))],
 		[Blocks.cylinder_mesh(Vector3(0.046, 0.02, 0.046), "#26282a r0.4"), LabFrontKit.at(0.185, 0, 0, Vector3(0, 0, PI / 2.0))],
 		[Blocks.cylinder_mesh(Vector3(0.046, 0.02, 0.046), "#26282a r0.4"), LabFrontKit.at(-0.185, 0, 0, Vector3(0, 0, PI / 2.0))],
-		[Blocks.box_mesh(Vector3(0.38, 0.012, 0.05), "#b9bcbd r0.35 m0.8"), LabFrontKit.at(0, -0.02, -0.01)],
-		[Shapes.tube(PackedVector3Array([Vector3(-0.18, 0.01, 0.01), Vector3(-0.21, 0.03, 0.05), Vector3(-0.215, 0.035, 0.08)]), 0.004, Blocks.material("#b9bcbd r0.3 m0.9"), 6), Transform3D.IDENTITY]]), Vector3.ZERO, _carriage)
+		[Blocks.box_mesh(Vector3(0.38, 0.012, 0.05), "lab_aluminum"), LabFrontKit.at(0, -0.02, -0.01)],
+		[Shapes.tube(PackedVector3Array([Vector3(-0.18, 0.01, 0.01), Vector3(-0.21, 0.03, 0.05), Vector3(-0.215, 0.035, 0.08)]), 0.004, Blocks.material("lab_aluminum"), 6), Transform3D.IDENTITY]]), Vector3.ZERO, _carriage)
 	_paper = pivot(Vector3(0, 0.018, -0.004), _carriage)
 	_paper.rotation.x = -0.22
 	box(Vector3(0.216, 0.2, 0.001), Vector3(0, 0.1, 0), "#ece6d4 r0.9", _paper).visibility_range_end = 0.0

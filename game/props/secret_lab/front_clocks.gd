@@ -12,11 +12,10 @@ func _ready() -> void:
 	for i: int in 3:
 		var at := Vector3((i - 1) * 0.42, 0.04, 0.032)
 		part(LabFrontKit.disc("clock"), at)
-		part(Shapes.lathe(PackedVector2Array([Vector2(0.16, 0), Vector2(0.162, 0.02), Vector2(0.154, 0.026), Vector2(0.149, 0.012)]), Blocks.material("#7f8486 r0.4 m0.8"), 28), at - Vector3(0, 0, 0.012)).rotation.x = PI / 2.0
 		words(TITLES[i], 0.034, at + Vector3(0, -0.215, -0.0005), LabFrontKit.INK, "sign")
 		for long: float in [0.075, 0.115]:
 			var hand := pivot(at + Vector3(0, 0, 0.004 + long * 0.02))
-			box(Vector3(0.012 if long < 0.1 else 0.008, long, 0.0015), Vector3(0, long / 2.0 - 0.012, 0), "#26282a r0.5", hand).visibility_range_end = 0.0
+			box(Vector3(0.012 if long < 0.1 else 0.008, long, 0.0015), Vector3(0, long / 2.0 - 0.012, 0), "lab_black", hand).visibility_range_end = 0.0
 			_hands.append(hand)
 	var clock := Timer.new()
 	clock.wait_time = 1.0

@@ -4,12 +4,13 @@ class_name LabHangarKit
 
 const SHEETS := "res://data/secret_lab/hangar_sheets.json"
 const FOLDER := "res://art/textures/lab_hangar/"
-const IVORY := "#e4dfcd r0.5"
+const MODELS := "res://art/models/lab_hangar/lab_hangar_moving.glb" # By tools/secret_lab/hangar_models.py
+const IVORY := "lab_ivory"
 const SAND := "#b7a27c r0.45"
 const STONE := "#8d8b80 r0.55"
-const ALUMINUM := "#b9bcbd r0.35 m0.85"
-const STEEL := "#7f8486 r0.4 m0.8"
-const DARK := "#26282a r0.6"
+const ALUMINUM := "lab_aluminum"
+const STEEL := "lab_steel"
+const DARK := "lab_black"
 const RUBBER := "#1a1a1b r0.9"
 const BAKELITE := "#17130f r0.35"
 const MAGENTA := "#a81f6b r0.5"
@@ -23,10 +24,35 @@ const LAMP_GREEN := "#7dffa0 g2"
 const LAMP_RED := "#ff4a3a g2"
 
 static var _places: Dictionary = {}
+static var _models: Dictionary[String, Array] = {} # The meshes of each named model
 static var _papers: Dictionary[String, StandardMaterial3D] = {}
 
 
-## Printed faces as one mesh for each sheet. Each is [name, size, at, turn in degrees].
+## Hangs a sculpted model on something that moves. Gives its meshes, one for each finish.
+static func model(parent: Node3D, thing: String, at := Vector3.ZERO, turn := Vector3.ZERO) -> Array[MeshInstance3D]:
+	if _models.is_empty():
+		var found: Dictionary[String, Array] = {} # Given over whole, because floors are also read on other threads
+		var scene := (load(MODELS) as PackedScene).instantiate()
+		for child: Node in scene.get_children():
+			var id := String(child.name).get_slice("__", 0)
+			if not found.has(id):
+				found[id] = []
+			found[id].append((child as MeshInstance3D).mesh)
+		scene.free()
+		_models = found
+	var made: Array[MeshInstance3D] = []
+	for mesh: Mesh in _models[thing]:
+		var one := MeshInstance3D.new()
+		one.mesh = mesh
+		one.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+		one.position = at
+		one.rotation_degrees = turn
+		parent.add_child(one)
+		made.append(one)
+	return made
+
+
+## Printed faces as one mesh for each sheet. Each is [name, size, at, turn in degrees, whether to cut it round].
 static func faces(parent: Node3D, list: Array) -> Array[MeshInstance3D]:
 	var tools: Dictionary[String, SurfaceTool] = {}
 	for one: Array in list:
@@ -36,7 +62,7 @@ static func faces(parent: Node3D, list: Array) -> Array[MeshInstance3D]:
 			tools[sheet] = SurfaceTool.new()
 			tools[sheet].begin(Mesh.PRIMITIVE_TRIANGLES)
 		var turn: Vector3 = one[3] if one.size() > 3 else Vector3.ZERO
-		_quad(tools[sheet], Rect2(place[1], place[2], place[3], place[4]), one[1], Transform3D(Basis.from_euler(turn * PI / 180.0), one[2]))
+		_quad(tools[sheet], Rect2(place[1], place[2], place[3], place[4]), one[1], Transform3D(Basis.from_euler(turn * PI / 180.0), one[2]), one.size() > 4 and one[4])
 	var made: Array[MeshInstance3D] = []
 	for sheet: String in tools:
 		var mesh := MeshInstance3D.new()
@@ -122,9 +148,14 @@ static func _place(id: String) -> Array:
 	return _places[id]
 
 
-static func _quad(tool: SurfaceTool, area: Rect2, size: Vector2, where: Transform3D) -> void:
+static func _quad(tool: SurfaceTool, area: Rect2, size: Vector2, where: Transform3D, is_round := false) -> void:
 	var half := size / 2.0
-	for corner: Vector2 in [Vector2(-1, 1), Vector2(1, 1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]:
+	var corners: Array[Vector2] = [Vector2(-1, 1), Vector2(1, 1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]
+	if is_round:
+		corners.clear()
+		for i: int in 32:
+			corners.append_array([Vector2.ZERO, Vector2.from_angle(-TAU * i / 32.0), Vector2.from_angle(-TAU * (i + 1) / 32.0)])
+	for corner: Vector2 in corners:
 		tool.set_normal(where.basis.z)
 		tool.set_uv(area.position + area.size * Vector2((corner.x + 1.0) / 2.0, (1.0 - corner.y) / 2.0))
 		tool.add_vertex(where * Vector3(corner.x * half.x, corner.y * half.y, 0))

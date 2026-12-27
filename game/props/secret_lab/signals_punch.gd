@@ -4,7 +4,7 @@ extends Prop
 
 const LONGEST := 27
 const KEYS: Array[String] = ["1234567890", "QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM.?!"]
-const BED := Vector3(0, 0.98, -0.06)
+const BED := Vector3(0, 0.99, -0.01)
 
 var typing := ""
 

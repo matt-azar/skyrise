@@ -39,9 +39,6 @@
     "wrong_1": { "voice": "bf_emma", "effect": "phone", "text": "The number you have dialed is not in this building." },
     "wrong_2": { "voice": "bf_emma", "effect": "phone", "text": "The number you have dialed is not in service. Please check it and try again." },
     "scale_1": { "voice": "bf_emma", "effect": "speaker", "text": "One hundred and fifty-two pounds." },
-    "scale_2": { "voice": "bf_emma", "effect": "speaker", "text": "One at a time, please." },
-    "scale_3": { "voice": "bf_emma", "effect": "speaker", "text": "Three hundred and four pounds." },
-    "scale_4": { "voice": "bf_emma", "effect": "speaker", "text": "Please step off and try again." },
     "robot_1": { "voice": "am_michael", "effect": "radio", "speed": 1.15, "text": "Hello. I am Tumbler." },
     "robot_2": { "voice": "am_michael", "effect": "radio", "speed": 1.15, "text": "Excuse me. Please move the obstacle." },
     "robot_3": { "voice": "am_michael", "effect": "radio", "speed": 1.15, "text": "Batteries low. Please insert four batteries." }

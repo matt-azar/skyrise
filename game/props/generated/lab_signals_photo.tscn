@@ -1,12 +1,8 @@
 [gd_scene format=4]
-; built from 31e67111e4465ed8d29b1ed5696c02c3 as 6fe3dcd61f12e98adec36c159adbd87e
+; built from 6223726d81657d41fa5c198bf7b9437d as 3e471c8376857d566cd6d7efff80cfe8
 
-[ext_resource type="Script" path="res://game/props/secret_lab/signals_chart.gd" id="ext_1"]
-
-[sub_resource type="StandardMaterial3D" id="paint_ad16a38ec3"]
-resource_name = "#26282a r0.6"
-albedo_color = Color(0.14901961, 0.15686275, 0.16470589, 1)
-roughness = 0.6
+[ext_resource type="Material" path="res://art/materials/lab_black.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/secret_lab/signals_chart.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_884ca67ceb"]
 resource_name = "#5a3c22 r0.5"
@@ -21,7 +17,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_ad16a38ec3"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -43,7 +39,7 @@ _surfaces = [{
 size = Vector3(0.79999995, 0.663, 0.03)
 
 [node name="LabSignalsPhoto" type="StaticBody3D" unique_id=449262878]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

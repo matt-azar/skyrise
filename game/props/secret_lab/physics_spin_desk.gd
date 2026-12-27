@@ -26,7 +26,7 @@ func _ready() -> void:
 	_rpm = LabPhysicsKit.dial(self, "rpm", 0.075, Vector3(-0.68, 0.02, 0), top)
 	_amps = LabPhysicsKit.dial(self, "amps", 0.075, Vector3(-0.17, 0.02, 0), top)
 	_stick = pivot(Vector3(0.1, 0.86, 0.12))
-	cylinder(0.009, 0.16, Vector3(0, 0.08, 0), "#b9bcbd r0.3 m0.9", _stick)
+	cylinder(0.009, 0.16, Vector3(0, 0.08, 0), "lab_aluminum", _stick)
 	ball(0.027, Vector3(0, 0.17, 0), "#17130f r0.3", _stick)
 	LabPhysicsKit.label(self, "SLOW", 0.018, Vector3(0.18, -0.13, 0.004), top)
 	LabPhysicsKit.label(self, "FAST", 0.018, Vector3(0.18, 0.07, 0.004), top)
@@ -43,7 +43,7 @@ func _ready() -> void:
 	var trace := part(_line, Vector3(0, 0, 0.003), paper)
 	trace.material_override = ink
 	_pen = pivot(Vector3(0, 0, 0.008), paper)
-	box(Vector3(0.004, 0.06, 0.003), Vector3(0, 0.03, 0), "#b9bcbd r0.3 m0.9", _pen)
+	box(Vector3(0.004, 0.06, 0.003), Vector3(0, 0.03, 0), "lab_aluminum", _pen)
 	_best = LabPhysicsKit.label(self, "", 0.02, Vector3(0.62, -0.112, 0.004), top, Color("2c3f7a"), "hand")
 	station_at_desk = station("Run the centrifuge empty", "[W] [S]  Faster, slower      [Space]  Stop      [Esc]  Step back",
 			Vector3(1.0, 0.4, 0.5), Vector3(-0.3, 0.95, 0.08), Vector3(-0.05, 1.74, 0.8), Vector3(0.02, 1.3, -0.5))

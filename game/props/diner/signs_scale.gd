@@ -2,7 +2,6 @@ extends Prop
 ## A penny scale that tells the truth, and a fortune.
 
 const DIAL := Vector3(0, 1.34, 0.105)
-const YOU := 163.0
 const FORTUNES: Array[String] = ["You will be hungry again.", "A friend will visit.", "Look up tonight.", "Good news is near.", "Take the long way home.", "Save your dimes."]
 
 var weighed := 0
@@ -31,14 +30,10 @@ func weigh() -> void:
 		return
 	_busy = true
 	weighed += 1
-	var pounds := YOU
-	var held := Hands.carried(self)
-	if held != null:
-		pounds += held.mass * 2.2
 	sound("diner_signs_coin", Vector3(0, 1.1, 0.1), -8.0)
 	var tween := create_tween()
-	tween.tween_property(_needle, "rotation:z", _angle(pounds), 1.6).set_delay(0.5).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-	tween.tween_callback(func() -> void: Captions.say(self, "%d pounds. %s" % [roundi(pounds), FORTUNES[(weighed - 1) % FORTUNES.size()]]))
+	tween.tween_property(_needle, "rotation:z", _angle(Player.POUNDS), 1.6).set_delay(0.5).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	tween.tween_callback(func() -> void: Captions.say(self, "%d pounds. %s" % [Player.POUNDS, FORTUNES[(weighed - 1) % FORTUNES.size()]]))
 	tween.tween_interval(3.0)
 	tween.tween_property(_needle, "rotation:z", _angle(0.0), 0.8).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 	tween.tween_callback(func() -> void: _busy = false)

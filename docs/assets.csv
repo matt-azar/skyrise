@@ -2223,6 +2223,9 @@ art/sounds/loop_airport_music.ogg,Made by tools/audio/airport.py,Made for Skyris
 art/sounds/loop_airport_walkway.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_airport_water.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_airport_wind.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
+art/models/school_gift/gift.glb,Sculpted by tools/school/models/gift.py,Made for Skyrise,Skyrise,Own work
+art/models/school_machines/eruption.res,Made by tools/school/eruption.gd,Made for Skyrise,Skyrise,Own work
+art/pictures/school/friends.webp,Drawn by tools/school/pictures.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_school_buffer.ogg,Made by tools/audio/school.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_school_chalk.ogg,Made by tools/audio/school.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_school_eraser.ogg,Made by tools/audio/school.py,Made for Skyrise,Skyrise,Own work
@@ -2480,6 +2483,8 @@ art/sounds/loop_gym_training_belt.ogg,"A treadmill's motor, its belt and the sea
 art/sounds/loop_gym_training_fan.ogg,The bicycle's wheel is a fan. This is most of the wind indoors,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
 art/sounds/loop_gym_training_radio.ogg,"Lap of Honor: an upbeat tune for flutes that are not there. Original, for Skyrise",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
 art/sounds/loop_gym_training_shaker.ogg,"The belt machine, which has never helped anybody",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/textures/gym_court/court_badge.png,"The club's badge, for the middle of the basketball court",Made for Skyrise with tools/assets/gym_court_paint.py,Skyrise,Own work
+art/textures/gym_court/court_name.png,"The club's name for the ends of the court, lettered with Righteous",Made for Skyrise with tools/assets/gym_court_paint.py,Skyrise,Own work
 art/textures/gym_training/track_paint.png,"Stencils for the running track, lettered with Righteous",Made for Skyrise with tools/assets/gym_training.py,Skyrise,Own work
 art/pictures/haunted/front_josiah.jpg,"Portrait of an ""Old Sea Captain"", early 1900s",https://clevelandart.org/art/1915.87,"Samuel Isham (American, 1855–1914)",CC0
 art/pictures/haunted/front_cordelia.jpg,"Mary Walker Waugh, 1868",https://clevelandart.org/art/1984.41,"William Holman Hunt (British, 1827–1910)",CC0
@@ -3457,6 +3462,7 @@ art/textures/rome_camp/,"Brutus's map, the sea's outline and the painted shield 
 art/sounds/*rome_camp_*.ogg,"The lute, the horns, dice, drill and night sounds made by tools/audio/rome_camp.py",Made for Skyrise,Skyrise,Own work
 art/voices/rome_camp*/,"Lines from Julius Caesar and the camp, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
 art/models/rome_field_*/,"Trees, ravens, camp pieces and the ground of the field, made by tools/rome/field_models.py",Made for Skyrise,Skyrise,Own work
+art/models/rome_field_fallen/,"Lay figures in Roman dress, their arms and standards, and the shade under them, made by tools/rome/field_fallen.py and field_fallen_places.py on the CC0 body of MakeHuman",Made for Skyrise,Skyrise,Own work
 art/textures/rome_field_ground/,Where the grass is worn away. Made by tools/rome/field_models.py,Made for Skyrise,Skyrise,Own work
 art/sounds/*rome_field_*.ogg,"Wind, horns, drums, hooves and crows made by tools/audio/rome_field.py",Made for Skyrise,Skyrise,Own work
 art/voices/rome_field*/,"Lines of the play, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
@@ -6751,3 +6757,11 @@ art/textures/museum_portrait/rubens_peale.webp,"Rubens Peale with a Geranium, by
 art/textures/rome_easel/tree.webp,"The Oak Tree, by Théodore Rousseau, cut and faded at the edges by tools/rome/easel.py",https://clevelandart.org/art/1916.1052,Cleveland Museum of Art,CC0
 art/models/rome_things/,"Awnings, hides, tunics and washing, sandals, saddles, potted plants, caps, and the players' hats, beards, lute, throne and lion, made by tools/rome/things.py",Made for Skyrise,Skyrise,Own work
 art/models/rome_easel/,"The canvas on the easel, made by tools/rome/easel.py",Made for Skyrise,Skyrise,Own work
+art/textures/lab_paint/,"Worn enamel, brushed metal and crackle paint for the secret lab, made by tools/assets/lab_paint.py",Made for Skyrise,Skyrise,Own work
+art/models/lab_hangar/,"The hangar's tractor, crane, loads, benches, desks and racks, made by tools/secret_lab/hangar_models.py",Made for Skyrise,Skyrise,Own work
+art/models/lab_physics/,"The machines, desks and instruments of the secret lab's physics rooms, made by tools/secret_lab/physics_models.py",Made for Skyrise,Skyrise,Own work
+art/models/lab_signals/,"The consoles, computer and furniture of the secret lab's signals room, made by tools/secret_lab/signals_models.py",Made for Skyrise,Skyrise,Own work
+art/models/lab_files/,"The secret lab's crate store, briefing room and colonel's office: desk, lectern, projectors, safe, racks and cabinets, made by tools/secret_lab/office_files.py",Made for Skyrise,Skyrise,Own work
+art/models/lab_front/,"The secret lab's front office, airlock and passages: counter, desks, cabinets, lockers and fittings, made by tools/secret_lab/office_front.py",Made for Skyrise,Skyrise,Own work
+art/models/lab_life/,"Benches, equipment and glassware of the secret lab's life sciences rooms, made by tools/secret_lab/life_models.py",Made for Skyrise,Skyrise,Own work
+art/models/lab_talks/,"Furniture, kitchen equipment and pies of the secret lab's canteen and interview rooms, made by tools/secret_lab/talks_models.py",Made for Skyrise,Skyrise,Own work

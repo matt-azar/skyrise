@@ -69,18 +69,9 @@ func _process(delta: float) -> void:
 # --- The coffee urn
 
 func _make_urn() -> void:
-	part(LabTalksKit.join([
-		[LabTalksKit.lathe([[0, 0.05], [0.13, 0.05], [0.145, 0.07], [0.15, 0.1], [0.15, 0.4], [0.14, 0.43], [0.142, 0.44], [0.13, 0.455], [0.06, 0.49], [0.02, 0.5], [0.022, 0.51], [0.026, 0.53], [0, 0.54]], "#c4c7c6 r0.18 m0.6", 32), Vector3.ZERO],
-		[LabTalksKit.lathe([[0.151, 0.12], [0.156, 0.124], [0.156, 0.136], [0.151, 0.14]], "chrome", 32), Vector3.ZERO],
-		[LabTalksKit.lathe([[0.151, 0.37], [0.156, 0.374], [0.156, 0.386], [0.151, 0.39]], "chrome", 32), Vector3.ZERO],
-		[LabTalksKit.tube([Vector3(0, 0.12, 0.14), Vector3(0, 0.12, 0.2), Vector3(0, 0.1, 0.215)], 0.012, "chrome", 10), Transform3D.IDENTITY],
-		[LabTalksKit.pipe(0.028, 0.03, "chrome", 12), Vector3(0, 0.135, 0.185)],
-		[LabTalksKit.tube([Vector3(0.1, 0.13, 0.115), Vector3(0.108, 0.13, 0.13), Vector3(0.108, 0.35, 0.13), Vector3(0.1, 0.35, 0.115)], 0.007, "#c9dcda r0.05 a0.5", 8), Transform3D.IDENTITY],
-		[LabTalksKit.printed("urn", 0.034), Vector3(0, 0.27, 0.1525)],
-		[LabTalksKit.box(Vector3(0.24, 0.012, 0.14), LabTalksKit.STEEL), Vector3(0, 0.006, 0.2)]]), Vector3.ZERO)
+	LabTalksKit.model(self, "urn")
+	part(LabTalksKit.printed("urn", 0.034), Vector3(0, 0.27, 0.1525))
 	var feet: Array = []
-	for i: int in 4:
-		feet.append([LabTalksKit.tube([Vector3(0, 0.07, 0), Vector3(0.012, 0.03, 0), Vector3(0.02, 0.0, 0)], 0.01, LabTalksKit.BAKELITE, 8), Transform3D(Basis(Vector3.UP, i * PI / 2.0 + PI / 4.0), Basis(Vector3.UP, i * PI / 2.0 + PI / 4.0) * Vector3(0.115, 0, 0))])
 	for i: int in 6: # Mugs beside it, upside down.
 		var upside := LabTalksKit.at(-0.23 - (i % 2) * 0.088, 0.09, -0.12 + (i / 2) * 0.088, Vector3(PI, i * 0.9, 0))
 		feet.append([LabTalksFood.mug()[0], upside])
@@ -100,7 +91,7 @@ func _pour(player: Player) -> void:
 	var held := Hands.of(player).item as LabTalksFood
 	if held != null and held.kind == "coffee" and held.is_empty():
 		Hands.of(player).discard()
-	var cup := part(LabTalksFood.shape("coffee", 0.0), Vector3(0, 0.012, 0.2))
+	var cup := part(LabTalksFood.shape("coffee", 0.0), Vector3(0, 0.0125, 0.2))
 	var stream := cylinder(0.004, 0.07, Vector3(0, 0.07, 0.213), "#2a160c r0.1")
 	create_tween().tween_property(_parts[0], "rotation:x", 0.9, 0.12)
 	sound("lab_talks_pour", Vector3(0, 0.1, 0.2), -7.0)
@@ -121,17 +112,14 @@ func _show_urn() -> void:
 # --- The soup kettle
 
 func _make_soup() -> void:
-	part(LabTalksKit.join([[LabTalksKit.lathe([[0, 0], [0.16, 0], [0.165, 0.02], [0.17, 0.06], [0.165, 0.2], [0.155, 0.215], [0.13, 0.215], [0.128, 0.12]], "#17181a r0.35", 30), Vector3.ZERO],
-		[LabTalksKit.lathe([[0.155, 0.214], [0.158, 0.22], [0.13, 0.222], [0.126, 0.21]], "chrome", 30), Vector3.ZERO],
-		[LabTalksKit.printed("soup", 0.032), Vector3(0, 0.115, 0.1705)], [LabTalksKit.pipe(0.254, 0.004, "#b8401e r0.2", 28), Vector3(0, 0.185, 0)],
-		[LabTalksKit.printed("can", 0.07), Vector3(0.24, 0.056, 0.042)], [LabTalksKit.pipe(0.075, 0.11, "#c9c4b4 r0.4 m0.5", 20), Vector3(0.24, 0.055, 0)],
-		[LabTalksKit.pipe(0.075, 0.11, "#b03a26 r0.6", 20), Vector3(0.3, 0.055, -0.08)]]), Vector3.ZERO)
+	LabTalksKit.model(self, "kettle")
+	part(LabTalksKit.join([[LabTalksKit.printed("soup", 0.032), Vector3(0, 0.115, 0.1735)], [LabTalksKit.printed("can", 0.07), Vector3(0.24, 0.056, 0.042)]]), Vector3.ZERO)
 	for i: int in 4:
 		part(LabTalksFood.bowl()[0], Vector3(-0.24, 0.002 + i * 0.014, 0.02))
 	var ladle := pivot(Vector3(0.06, 0.2, 0.02))
-	part(LabTalksKit.join([[LabTalksKit.tube([Vector3(0, -0.02, 0), Vector3(0.05, 0.14, 0), Vector3(0.075, 0.2, 0), Vector3(0.095, 0.195, 0)], 0.004, "chrome", 8), Transform3D.IDENTITY], [LabTalksKit.ball(Vector3(0.07, 0.04, 0.07), "chrome", 14), Vector3(-0.012, -0.03, 0)]]), Vector3.ZERO, ladle)
+	LabTalksKit.model(ladle, "ladle")
 	var lid := pivot(Vector3(0, 0.222, -0.13))
-	part(LabTalksKit.join([[LabTalksKit.lathe([[0.158, 0], [0.156, 0.008], [0.09, 0.034], [0, 0.042]], "#c4c7c6 r0.2 m0.9", 30), Vector3(0, 0, 0.13)], [LabTalksKit.lathe([[0.008, 0.04], [0.008, 0.052], [0.02, 0.06], [0, 0.068]], LabTalksKit.BAKELITE, 12), Vector3(0, 0, 0.13)]]), Vector3.ZERO, lid)
+	LabTalksKit.model(lid, "kettle_lid")
 	_parts = [ladle, lid]
 	_handles.append(handle("", Vector3(0.32, 0.12, 0.28), Vector3(0, 0.26, 0.02), func(player: Player) -> void:
 		if is_open:
@@ -177,10 +165,7 @@ func _show_soup() -> void:
 # --- The griddle
 
 func _make_griddle() -> void:
-	part(LabTalksKit.join([[LabTalksKit.soft(Vector3(0.5, 0.1, 0.46), 0.008, "#c4c7c6 r0.25 m0.6"), Vector3(0, 0.055, 0)], [LabTalksKit.box(Vector3(0.44, 0.012, 0.36), "#1d1d1e r0.3 m0.4"), Vector3(0, 0.11, -0.02)],
-		[LabTalksKit.box(Vector3(0.46, 0.06, 0.008), "#c4c7c6 r0.25 m0.6"), Vector3(0, 0.135, -0.208)], [LabTalksKit.box(Vector3(0.4, 0.004, 0.03), "#101010 r0.8"), Vector3(0, 0.106, 0.185)],
-		[LabTalksKit.knob(0.03), Vector3(-0.15, 0.055, 0.231)], [LabTalksKit.knob(0.03), Vector3(0.15, 0.055, 0.231)],
-		[LabTalksKit.soft(Vector3(0.075, 0.003, 0.09), 0.001, "chrome"), Vector3(0.17, 0.119, -0.06)], [LabTalksKit.tube([Vector3(0.17, 0.121, -0.02), Vector3(0.17, 0.14, 0.04), Vector3(0.17, 0.14, 0.15)], 0.006, LabTalksKit.BAKELITE, 8), Transform3D.IDENTITY]]), Vector3.ZERO)
+	LabTalksKit.model(self, "griddle")
 	var stack: Array = [LabTalksFood.plate(0.2)]
 	for i: int in 6:
 		stack.append([LabTalksFood.slice(0.0), LabTalksKit.at(0.003 * (i % 2), 0.0165 + i * 0.0165, 0.002 * (i % 3), Vector3(-PI / 2.0, 0, 0))])
@@ -189,7 +174,7 @@ func _make_griddle() -> void:
 	part(LabTalksKit.join(stack), Vector3(-0.38, 0.0, 0.02))
 	var bread := pivot(Vector3(-0.03, 0.117, 0.0))
 	_parts = [bread]
-	_glow = part(LabTalksKit.ball(Vector3.ONE * 0.012, "#ff4a3a g2", 8), Vector3(0, 0.055, 0.232))
+	_glow = part(LabTalksKit.ball(Vector3.ONE * 0.012, "#ff4a3a g2", 8), Vector3(0, 0.064, 0.221))
 	_handles.append(handle("", Vector3(0.3, 0.12, 0.34), Vector3(-0.03, 0.17, 0), _use_griddle))
 	_hum = loop("loop_lab_talks_sizzle", Vector3(0, 0.15, 0), -14.0, 7.0)
 
@@ -262,20 +247,15 @@ func _show_griddle() -> void:
 # --- The toaster
 
 func _make_toaster() -> void:
-	part(LabTalksKit.join([[LabTalksKit.soft(Vector3(0.28, 0.17, 0.16), 0.03, "#cfd2d1 r0.12 m0.6"), Vector3(0, 0.1, 0)], [LabTalksKit.soft(Vector3(0.29, 0.022, 0.17), 0.006, LabTalksKit.BAKELITE), Vector3(0, 0.014, 0)],
-		[LabTalksKit.box(Vector3(0.13, 0.002, 0.024), "#151413 r0.9"), Vector3(-0.01, 0.1855, -0.03)], [LabTalksKit.box(Vector3(0.13, 0.002, 0.024), "#151413 r0.9"), Vector3(-0.01, 0.1855, 0.03)],
-		[LabTalksKit.box(Vector3(0.004, 0.09, 0.012), "#151413 r0.9"), Vector3(0.1395, 0.105, 0)],
-		[LabTalksKit.lathe([[0.0, 0.0], [0.03, 0], [0.028, 0.002], [0, 0.0025]], "#e4dfcd r0.4", 20), LabTalksKit.at(0, 0.1, 0.08, Vector3(PI / 2.0, 0, 0))]]), Vector3.ZERO)
-	# A loaf in waxed paper, open at one end.
-	part(LabTalksKit.join([[LabTalksKit.soft(Vector3(0.12, 0.115, 0.2), 0.02, "#e9e2cc r0.35"), Vector3(-0.26, 0.06, -0.02)], [LabTalksKit.box(Vector3(0.121, 0.03, 0.17), "#a03028 r0.4"), Vector3(-0.26, 0.055, -0.02)],
-		[LabTalksFood.slice(0.0), Vector3(-0.26, 0.058, 0.086)]]), Vector3.ZERO)
+	LabTalksKit.model(self, "toaster")
+	part(LabTalksFood.slice(0.0), Vector3(-0.26, 0.058, 0.084)) # The loaf is open at one end.
 	var rack := pivot(Vector3(-0.01, 0.1, 0))
 	var lever := pivot(Vector3(0.152, 0.14, 0))
 	part(LabTalksKit.soft(Vector3(0.024, 0.016, 0.05), 0.006, LabTalksKit.BAKELITE), Vector3.ZERO, lever)
 	var dial := pivot(Vector3(0, 0.1, 0.082))
 	part(LabTalksKit.knob(0.026), Vector3.ZERO, dial)
 	_parts = [rack, lever, dial]
-	_glow = box(Vector3(0.12, 0.001, 0.05), Vector3(-0.01, 0.1835, 0), "#ff5a18 r1 g3")
+	_glow = box(Vector3(0.12, 0.001, 0.05), Vector3(-0.01, 0.1225, 0), "#ff5a18 r1 g3")
 	_handles.append(handle("", Vector3(0.2, 0.13, 0.14), Vector3(-0.03, 0.22, 0), _use_slots))
 	_handles.append(handle("", Vector3(0.07, 0.15, 0.13), Vector3(0.165, 0.11, 0), func(_player: Player) -> void:
 		if down:

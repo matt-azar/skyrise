@@ -4,6 +4,7 @@ extends GreenhouseLiving
 ## the sheets in art/textures/lab_life/, and noises Specimen 9 can hear.
 
 const SHEETS := "res://art/textures/lab_life/"
+const MODELS := "res://art/models/lab_life/lab_life.glb" # From tools/secret_lab/life_models.py
 const INK := Color("33404e")
 const NINE := &"lab_life_nine"
 
@@ -21,6 +22,11 @@ func noise(id: String, at := Vector3.ZERO, volume_db := 0.0, pitch := 1.0, inter
 	var listener := nine()
 	if listener != null:
 		listener.hear(to_global(at), interest)
+
+
+## A sculpted part, for what moves or is worked by the script.
+func model(thing: String, at := Vector3.ZERO, parent: Node3D = self, turn := Vector3.ZERO) -> Node3D:
+	return MadeModel.add(parent, MODELS, thing, at, turn)
 
 
 ## A sphere with only as many sides as its size needs.

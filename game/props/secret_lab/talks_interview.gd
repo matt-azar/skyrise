@@ -112,22 +112,9 @@ func question() -> Dictionary:
 
 func _make_speaker() -> void:
 	var at := Vector3(SPEAKER.x, TOP, SPEAKER.z)
-	var parts: Array = [
-		[LabTalksKit.soft(Vector3(0.36, 0.29, 0.2), 0.018, LabTalksKit.SAND), at + Vector3(0, 0.155, 0)],
-		[LabTalksKit.soft(Vector3(0.31, 0.24, 0.012), 0.005, "#4d483d r0.95"), at + Vector3(0, 0.158, 0.098)],
-		[LabTalksKit.pipe(0.17, 0.004, "#35322b r0.95", 24), Transform3D(Basis(Vector3.RIGHT, PI / 2.0), at + Vector3(0, 0.165, 0.105))]]
-	for i: int in 9: # Bars over the cloth.
-		parts.append([LabTalksKit.box(Vector3(0.31, 0.004, 0.006), LabTalksKit.ALUMINUM), at + Vector3(0, 0.058 + i * 0.025, 0.107)])
-	for x: float in [-0.14, 0.14]:
-		for z: float in [-0.07, 0.07]:
-			parts.append([LabTalksKit.pipe(0.022, 0.012, LabTalksKit.RUBBER, 10), at + Vector3(x, 0.005, z)])
-	# The microphone, on its small heavy foot.
-	parts.append([LabTalksKit.lathe([[0, 0], [0.052, 0], [0.052, 0.008], [0.044, 0.016], [0.012, 0.021], [0.008, 0.03], [0, 0.031]], LabTalksKit.DARK, 24), MIC])
-	parts.append([LabTalksKit.tube([Vector3(0, 0.02, 0), Vector3(0, 0.13, -0.006), Vector3(0, 0.15, 0.002)], 0.005, "chrome"), MIC])
-	var head := Transform3D(Basis(Vector3.RIGHT, 1.05), MIC + Vector3(0, 0.168, 0.012))
-	parts.append([LabTalksKit.soft(Vector3(0.05, 0.075, 0.034), 0.014, "#c4c6c4 r0.3 m0.85"), head])
-	for i: int in 5:
-		parts.append([LabTalksKit.box(Vector3(0.036, 0.004, 0.0365), LabTalksKit.DARK), head * Vector3(0, -0.02 + i * 0.01, 0)])
+	LabTalksKit.model(self, "speaker", at)
+	LabTalksKit.model(self, "microphone", MIC)
+	var parts: Array = []
 	parts.append([LabTalksKit.printed("mic", 0.011), LabTalksKit.at(MIC.x, TOP + 0.014, MIC.z + 0.0495, Vector3(-0.95, 0, 0))])
 	# Its cord, and the pens' cord with a clip for a finger nobody has to use.
 	parts.append([LabTalksKit.tube([MIC + Vector3(0, 0.006, -0.05), MIC + Vector3(-0.04, 0.004, -0.13), MIC + Vector3(-0.17, 0.004, -0.14), MIC + Vector3(-0.27, 0.004, -0.1)], 0.003, LabTalksKit.RUBBER, 6), Transform3D.IDENTITY])

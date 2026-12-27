@@ -44,12 +44,12 @@ func _ready() -> void:
 	part(LabSignalsKit.quad(Vector2(0.92, 0.34), _lamps), Vector3(-0.5, -0.01, 0.004), upright)
 	for i: int in 8:
 		var x := -0.95 + i * 0.094
-		cylinder(0.013, 0.006, Vector3(x, 0.015, 0.003), "#7f8486 r0.4 m0.8", slope).rotation.x = PI / 2.0
+		cylinder(0.013, 0.006, Vector3(x, 0.015, 0.003), "lab_steel", slope).rotation.x = PI / 2.0
 		var lever := pivot(Vector3(x, 0.015, 0.004), slope)
 		lathe([Vector2(0.005, 0), Vector2(0.0075, 0.034), Vector2(0.0055, 0.039), Vector2(0, 0.04)], Vector3.ZERO, "#b9bcbd r0.25 m0.9", lever).rotation.x = PI / 2.0
 		_levers.append(lever)
 	for i: int in 3:
-		_keys.append(LabSignalsKit.button(self, Vector3(-0.85 + i * 0.23, -0.078, 0.002), 0.02, ["#8d8b80 r0.4", "#8d8b80 r0.4", "#e4dfcd r0.5"][i], slope))
+		_keys.append(LabSignalsKit.button(self, Vector3(-0.85 + i * 0.23, -0.078, 0.002), 0.02, ["lab_stone", "lab_stone", "lab_ivory"][i], slope))
 	_sum = LabSignalsKit.digits(self, "0", 0.066, Vector3(-0.05, 0.048, 0.003), slope)
 	for x: float in [0.27, 0.55, 0.83]:
 		_figures.append(LabSignalsKit.digits(self, "", 0.054, Vector3(x, 0.102, 0.003), slope))

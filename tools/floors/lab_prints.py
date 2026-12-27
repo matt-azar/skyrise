@@ -26,7 +26,7 @@ WALLS = {
 	"observation north": (SOUTHWARD, 7.4), "observation south": (NORTHWARD, 10.2),
 	"interview west": (EASTWARD, -1.4), "interview south": (NORTHWARD, 14.85), "interview east": (WESTWARD, 4.4),
 	"colonel west": (EASTWARD, 4.6), "colonel south": (NORTHWARD, 14.85), "colonel east": (WESTWARD, 8.9),
-	"canteen west": (EASTWARD, 4.6), "canteen east": (WESTWARD, 8.9), "canteen south": (NORTHWARD, 7.2),
+	"canteen north": (SOUTHWARD, 1.4), "canteen west": (EASTWARD, 4.6), "canteen east": (WESTWARD, 8.9), "canteen south": (NORTHWARD, 7.2),
 	"life north": (SOUTHWARD, 1.4), "life west": (EASTWARD, 9.1), "life east": (WESTWARD, 19.85), "life south": (NORTHWARD, 8.9),
 	"specimens west": (EASTWARD, 9.1), "specimens east": (WESTWARD, 19.85), "specimens south": (NORTHWARD, 14.85), "specimens north": (SOUTHWARD, 9.1),
 }
@@ -86,7 +86,7 @@ HUNG = [
 	("crates west", 12.2, POSTER, "cylinders", SPARE, {}),
 	("crates west", 12.95, BOTTLE, None, SPARE, {"y": 1.15}),
 	("briefing north", -7.6, POSTER, "careless", KEEP, {}),
-	("briefing north", -3.5, POSTER, "buddy", SPARE, {}),
+	("briefing east", 12.55, POSTER, "buddy", SPARE, {}),
 	("briefing east", 11.6, PHOTO, "rocket_control", SPARE, {"tilt": -2.0}),
 	("briefing south", -6.55, POSTER, "song", SPARE, {"fixing": "tape"}),
 	("briefing west", 10.2, CLOCK, None, KEEP, {"y": 2.6}),
@@ -98,7 +98,7 @@ HUNG = [
 	("colonel east", 13.15, PHOTO, "eniac", SPARE, {}),
 	("colonel east", 9.4, CLOCK, None, KEEP, {"y": 2.2, "stopped_at": [10, 47]}),
 	# Canteen
-	("canteen west", 6.6, POSTER, "orderly", KEEP, {}),
+	("canteen north", 8.0, POSTER, "orderly", KEEP, {}),
 	("canteen east", 2.7, POSTER, "censored", KEEP, {}),
 	("canteen east", 4.95, SIGN, "wash", SPARE, {}),
 	# Life sciences and specimens

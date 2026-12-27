@@ -39,7 +39,7 @@ func _ready() -> void:
 		cylinder(0.016 if x != 0.0 else 0.022, 0.03, Vector3(x, -0.155, 0.015), "#b9bcbd r0.2 m0.9", upright).rotation.x = PI / 2.0
 	tube([Vector3(-0.3, -0.03, 0.02), Vector3(-0.16, -0.16, 0.02), Vector3(-0.075, -0.173, 0.02), Vector3(0.075, -0.173, 0.02), Vector3(0.16, -0.16, 0.02), Vector3(0.3, -0.03, 0.02)], 0.0025, "#3a2620 r0.35", upright)
 	_button = LabSignalsKit.button(self, Vector3(-0.2, 0.055, 0.002), 0.024, "#a81f6b r0.35", slope)
-	_rewind = LabSignalsKit.button(self, Vector3(0, 0.055, 0.002), 0.02, "#8d8b80 r0.4", slope)
+	_rewind = LabSignalsKit.button(self, Vector3(0, 0.055, 0.002), 0.02, "lab_stone", slope)
 	_lens = ball(0.015, Vector3(0.2, 0.055, 0.004), LabSignalsKit.DARK, slope)
 	_count = LabSignalsKit.digits(self, "", 0.03, Vector3(0, 0.115, 0.004), slope)
 	_count.modulate = Color("2b2822")

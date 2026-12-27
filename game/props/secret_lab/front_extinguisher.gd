@@ -6,7 +6,7 @@ var _handle: Interactable
 
 
 func _ready() -> void:
-	_bottle = part(_make(), Vector3(0, 0, 0.11))
+	_bottle = part(LabFrontKit.model("extinguisher"), Vector3(0, 0, 0.11))
 	_handle = handle("Take the extinguisher", Vector3(0.28, 0.62, 0.26), Vector3(0, 0.28, 0.12), func(player: Player) -> void:
 		if Hands.has(self, "lab_extinguisher"):
 			Hands.of(player).discard()
@@ -61,11 +61,3 @@ func _held() -> Held:
 		puff.restart()
 		Sounds.play(player, "lab_front_powder", Vector3(0, 1.2, 0), -6.0, randf_range(0.93, 1.07))
 	return held
-
-
-func _make() -> ArrayMesh:
-	return LabFrontKit.join([[Shapes.lathe(PackedVector2Array([Vector2(0.083, 0), Vector2(0.088, 0.012), Vector2(0.086, 0.03), Vector2(0.086, 0.38), Vector2(0.075, 0.43), Vector2(0.035, 0.46), Vector2(0.03, 0.475)]), Blocks.material("#b0693c r0.25 m0.95"), 22), Transform3D.IDENTITY],
-		[Shapes.lathe(PackedVector2Array([Vector2(0.036, 0.475), Vector2(0.038, 0.5), Vector2(0.02, 0.512), Vector2(0, 0.515)]), Blocks.material("brass"), 18), Transform3D.IDENTITY],
-		[Shapes.tube(PackedVector3Array([Vector3(-0.05, 0.505, 0), Vector3(-0.055, 0.54, 0), Vector3(0.055, 0.54, 0), Vector3(0.05, 0.505, 0)]), 0.007, Blocks.material("brass"), 8), Transform3D.IDENTITY],
-		[Shapes.tube(PackedVector3Array([Vector3(0.03, 0.46, 0.02), Vector3(0.07, 0.47, 0.05), Vector3(0.1, 0.4, 0.06), Vector3(0.105, 0.22, 0.045), Vector3(0.1, 0.12, 0.04)]), 0.008, Blocks.material("#1a1a1b r0.8"), 8), Transform3D.IDENTITY],
-		[LabFrontKit.soft(Vector3(0.1, 0.13, 0.012), 0.004, "brass"), LabFrontKit.at(0, 0.24, 0.082)]])

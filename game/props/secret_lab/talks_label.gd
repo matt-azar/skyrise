@@ -11,7 +11,7 @@ extends Prop
 func _ready() -> void:
 	var face := LabTalksKit.printed(words_on, tall)
 	var wide := face.get_aabb().size.x
-	var parts: Array = [[face, Vector3(0, 0, 0.0035)], [LabTalksKit.box(Vector3(wide, tall, 0.004), "#d8d0b8 r0.9"), Vector3(0, 0, 0.001)]]
+	var parts: Array = [[face, Vector3(0, 0, 0.0055)], [LabTalksKit.box(Vector3(wide, tall, 0.004), "#d8d0b8 r0.9"), Vector3(0, 0, 0.001)]]
 	if not frame.is_empty():
 		var bar := minf(0.035, tall * 0.07)
 		for side: float in [-1.0, 1.0]:

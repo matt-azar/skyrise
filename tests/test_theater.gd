@@ -190,6 +190,23 @@ func test_the_tills_face_whoever_works_behind_the_counter() -> void:
 		equal(space.intersect_shape(body).size(), 0, "things in the way behind " + id)
 
 
+## Whoever points at the kettle can start it, and the doors below are for the scoop.
+func test_popcorn_starts_from_where_one_stands() -> void:
+	await _visit()
+	var machine := props.get_node(^"Popcorn") as PopcornMachine
+	for at: Vector3 in [Vector3(0, 0.02, 1.1), Vector3(0.3, 0.02, 1.5)]:
+		game.player.place(machine.to_global(at), 0.0)
+		await physics_frames(3)
+		for spot: Array in [[PopcornMachine.KETTLE, "Start the kettle"], [Vector3(0.05, 1.735, 0.31), "Start the kettle"], [Vector3(0, 0.95, 0), "Empty popcorn bin"]]:
+			await look_at_point(machine.to_global(spot[0]))
+			equal(game.player.target.prompt if game.player.target != null else "", spot[1], "from %s, looking at %s" % [at, spot[0]])
+	await look_at_point(machine.to_global(PopcornMachine.KETTLE))
+	await press(&"interact")
+	equal(machine.stage, PopcornMachine.Stage.WARMING, "stage after the switch")
+	await press(&"interact")
+	equal(machine.stage, PopcornMachine.Stage.OFF, "stage after the switch again")
+
+
 ## Every picture on both levels, with the doors open either way.
 func test_nothing_stands_between_the_camera_and_a_picture() -> void:
 	await _visit()

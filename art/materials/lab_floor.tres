@@ -10,3 +10,4 @@ shader = ExtResource("1")
 shader_parameter/paint = ExtResource("2")
 shader_parameter/bumps = ExtResource("3")
 shader_parameter/brown = Color(0.74, 0.71, 0.63, 1)
+shader_parameter/tile = 0.3048

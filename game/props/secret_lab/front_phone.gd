@@ -2,6 +2,7 @@ class_name LabFrontPhone
 extends Prop
 ## A wall telephone with a dial. Each line answers with its department's recorded
 ## message. Once, when some of the lamps are lit, the nearest one rings with a line test.
+## It rings for one round and then stays quiet, answered or not.
 
 const DIAL := Vector3(0, 0.02, 0.105)
 const REST := Vector3(0, 0.155, 0.085)
@@ -10,6 +11,7 @@ const CALL_AT := 4 # Stamps.
 const CORD := Vector3(-0.05, -0.135, 0.05) # Where it leaves the case.
 const LIFTED := Vector3(-0.2, 0.035, 0.17)
 const HEARD := 7.0
+const ROUND := 8.0 # Seconds: two rings.
 
 var is_lifted := false
 var is_ringing := false
@@ -24,6 +26,7 @@ var _cords: Array[ArrayMesh] = [] # Hung up, and lifted.
 var _bell: AudioStreamPlayer3D
 var _hum: AudioStreamPlayer3D
 var _tone: AudioStreamPlayer3D
+var _round: SceneTreeTimer
 var _calls := 0 # Counts what was dialed, so an old call never answers a new one.
 
 
@@ -32,15 +35,15 @@ func _ready() -> void:
 	part(LabFrontKit.picture("dial"), DIAL)
 	part(LabFrontKit.picture("directory"), Vector3(0.27, 0.0, 0.004))
 	_wheel = pivot(DIAL + Vector3(0, 0, 0.002))
-	var made: Array = [[Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.026, 0), Vector2(0.024, 0.005), Vector2(0, 0.007)]), Blocks.material("#b9bcbd r0.3 m0.9"), 20), LabFrontKit.at(0, 0, 0, Vector3(PI / 2.0, 0, 0))]]
+	var made: Array = [[Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.026, 0), Vector2(0.024, 0.005), Vector2(0, 0.007)]), Blocks.material("lab_aluminum"), 20), LabFrontKit.at(0, 0, 0, Vector3(PI / 2.0, 0, 0))]]
 	for r: float in [0.0295, 0.054]:
-		made.append([Shapes.lathe(PackedVector2Array([Vector2(r, 0), Vector2(r + 0.0015, 0.0025), Vector2(r, 0.004), Vector2(r - 0.0015, 0.0025), Vector2(r, 0)]), Blocks.material("#b9bcbd r0.3 m0.9"), 20), LabFrontKit.at(0, 0, 0, Vector3(PI / 2.0, 0, 0))])
+		made.append([Shapes.lathe(PackedVector2Array([Vector2(r, 0), Vector2(r + 0.0015, 0.0025), Vector2(r, 0.004), Vector2(r - 0.0015, 0.0025), Vector2(r, 0)]), Blocks.material("lab_aluminum"), 20), LabFrontKit.at(0, 0, 0, Vector3(PI / 2.0, 0, 0))])
 	for i: int in 10:
 		var angle := deg_to_rad(60 + i * 27)
-		made.append([Shapes.lathe(PackedVector2Array([Vector2(0.0098, 0), Vector2(0.0115, 0.002), Vector2(0.0098, 0.0035), Vector2(0.0085, 0.002), Vector2(0.0098, 0)]), Blocks.material("#b9bcbd r0.3 m0.9"), 8),
+		made.append([Shapes.lathe(PackedVector2Array([Vector2(0.0098, 0), Vector2(0.0115, 0.002), Vector2(0.0098, 0.0035), Vector2(0.0085, 0.002), Vector2(0.0098, 0)]), Blocks.material("lab_aluminum"), 8),
 			LabFrontKit.at(cos(angle) * 0.0418, sin(angle) * 0.0418, 0, Vector3(PI / 2.0, 0, 0))])
 	part(LabFrontKit.join(made), Vector3.ZERO, _wheel).visibility_range_end = 6.0
-	box(Vector3(0.012, 0.004, 0.004), DIAL + Vector3(0.046, -0.026, 0.004), "#b9bcbd r0.3 m0.9").rotation.z = 0.5
+	box(Vector3(0.012, 0.004, 0.004), DIAL + Vector3(0.046, -0.026, 0.004), "lab_aluminum").rotation.z = 0.5
 	_handset = pivot(REST)
 	var black := "#17130f r0.3"
 	part(LabFrontKit.join([[LabFrontKit.soft(Vector3(0.16, 0.024, 0.028), 0.01, black), LabFrontKit.at(0, 0.012, 0.012)],
@@ -80,7 +83,6 @@ func _ready() -> void:
 func _maybe_ring() -> void:
 	var lab := SecretLab.of(self)
 	if lab == null or is_lifted or lab.stamps().size() < CALL_AT or lab.memory.has("front_called"):
-		_ring(false)
 		return
 	var player := LabFrontKit.player(self)
 	var nearest: Node = null
@@ -90,7 +92,14 @@ func _maybe_ring() -> void:
 		if away < least:
 			least = away
 			nearest = phone
-	_ring(nearest == self and player.station == null)
+	if nearest == self and player.station == null:
+		lab.memory["front_called"] = true
+		_ring(true)
+		var round_over := get_tree().create_timer(ROUND, false)
+		_round = round_over
+		await round_over.timeout
+		if _round == round_over:
+			_ring(false)
 
 
 func _ring(now: bool) -> void:
@@ -109,9 +118,6 @@ func _lift() -> void:
 	create_tween().tween_property(_handset, "transform", Transform3D(Basis.from_euler(Vector3(0.0, 0.55, 1.5)), LIFTED), 0.3).set_trans(Tween.TRANS_SINE)
 	if is_ringing:
 		_ring(false)
-		var lab := SecretLab.of(self)
-		if lab != null:
-			lab.memory["front_called"] = true
 		_say("call")
 	else:
 		_tone.play()

@@ -6,7 +6,6 @@ const WORLDS: Array[Array] = [
 	["Earth", 1.0], ["the Moon", 0.166], ["Mars", 0.379], ["Venus", 0.905], ["Jupiter", 2.53],
 	["Ceres", 0.029], ["Neptune", 1.14], ["the Sun", 27.9],
 ]
-const WEIGHT := 160.0 # Pounds, on Earth.
 const FULL := 450.0 # The dial's last mark.
 
 var world := 0
@@ -77,14 +76,14 @@ func choose(new_world: int, quiet := false) -> void:
 		sound("museum_ratchet", Vector3(0, 1.13, 0.1), -8.0)
 		create_tween().tween_property(_wheel, "rotation:z", _wheel.rotation.z - TAU / 8.0, 0.2)
 		if _on:
-			var pounds := WEIGHT * float(WORLDS[world][1])
+			var pounds := Player.POUNDS * float(WORLDS[world][1])
 			Captions.say(self, "On %s you weigh %d pounds.%s" % [place, roundi(pounds), " That is past the end of the dial." if pounds > FULL else ""])
 	set_process(true)
 
 
 ## Settles like a real spring scale, then rests.
 func _process(delta: float) -> void:
-	var goal := minf(WEIGHT * float(WORLDS[world][1]), FULL + 12.0) if _on else 0.0
+	var goal := minf(Player.POUNDS * float(WORLDS[world][1]), FULL + 12.0) if _on else 0.0
 	_speed += ((goal - _shown) * 60.0 - _speed * 5.0) * minf(delta, 0.03)
 	_shown += _speed * minf(delta, 0.03)
 	_needle.rotation.z = -_angle(clampf(_shown, -6.0, FULL + 14.0))

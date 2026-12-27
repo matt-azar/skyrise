@@ -41,7 +41,7 @@ func fill() -> void:
 	_knob = crate.pivot(Vector3(space.x / 2 - 0.03, 0.2, space.z / 2 - 0.07), self)
 	var dial := LabFilesArt.new()
 	dial.cylinder(0.026, 0.018, Vector3.ZERO, "#17130f r0.35", Vector3(0, 0, 90), 18)
-	dial.box(Vector3(0.02, 0.022, 0.004), Vector3(-0.002, 0.014, 0), "#e4dfcd r0.5")
+	dial.box(Vector3(0.02, 0.022, 0.004), Vector3(-0.002, 0.014, 0), "lab_ivory")
 	crate.part(dial.build(), Vector3.ZERO, _knob)
 	_hiss = crate.loop("loop_greenhouse_tiny_rain", Vector3(0, 0.3, 0), -9.0, 6.0, self)
 	use("Turn the knob", Vector3(0.08, 0.1, 0.1), _knob.position + Vector3(-0.01, 0, 0.0), func(_player: Player) -> void:

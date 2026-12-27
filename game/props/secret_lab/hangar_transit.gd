@@ -11,10 +11,7 @@ var _pitch := -0.2
 
 func _ready() -> void:
 	_scope = pivot(Vector3(0, 1.42, 0))
-	var made := BowlingAssembly.new()
-	made.lathe([Vector2(0.022, 0), Vector2(0.026, 0.03), Vector2(0.02, 0.05), Vector2(0.02, 0.2), Vector2(0.034, 0.23), Vector2(0.036, 0.33), Vector2(0.03, 0.33), Vector2(0, 0.31)], Vector3(0, 0, 0.15), "#a9712e r0.3 m0.85", Vector3(-90, 0, 0), 20)
-	made.cylinder(0.05, 0.02, Vector3(-0.045, 0, 0), "#a9712e r0.3 m0.85", Vector3(0, 0, 90), 24)
-	part(made.build(), Vector3.ZERO, _scope)
+	LabHangarKit.model(_scope, "telescope")
 	_station = station("Look through the transit", "[W] [A] [S] [D]  or mouse  Look around      [Space]  Closer      [Esc]  Step back", Vector3(0.36, 0.5, 0.4), Vector3(0, 1.3, 0), Vector3(0, 1.46, 0.0), Vector3(0, 1.3, -1))
 	_station.pressed.connect(func(event: InputEvent) -> void:
 		if event is InputEventMouseMotion:

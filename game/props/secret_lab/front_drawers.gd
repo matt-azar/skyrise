@@ -6,7 +6,6 @@ extends Prop
 @export var depth := 0.5
 ## Where the faces are.
 @export var front := 0.3
-@export var paint := "#8d8b74 r0.45 m0.2"
 ## Files stand in these. Otherwise they are flat desk drawers with odds and ends.
 @export var has_files := true
 
@@ -47,18 +46,13 @@ func _make(i: int, about: Array) -> void:
 	var slide := pivot(Vector3(float(about[0]), float(about[1]), front))
 	_slides.append(slide)
 	var deep := depth - 0.05
-	var parts: Array = [[LabFrontKit.soft(Vector3(wide, tall, 0.02), 0.006, paint), LabFrontKit.at(0, 0, 0)],
-		[LabFrontKit.soft(Vector3(minf(wide * 0.4, 0.12), 0.016, 0.028), 0.005, "#b9bcbd r0.3 m0.9"), LabFrontKit.at(0, -tall * 0.16 if has_files else 0.0, 0.022)]]
-	var face := parts
-	parts = [] # The inside, drawn only while the drawer is open.
+	var parts: Array = [] # The inside, drawn only while the drawer is open.
 	var low := -tall / 2.0 + 0.02
 	parts.append([Blocks.box_mesh(Vector3(wide - 0.04, 0.008, deep), "#5d5c50 r0.6"), LabFrontKit.at(0, low, -deep / 2.0)])
 	parts.append([Blocks.box_mesh(Vector3(wide - 0.04, tall * 0.5, 0.008), "#5d5c50 r0.6"), LabFrontKit.at(0, low + tall * 0.25, -deep)])
 	for side: float in [-1.0, 1.0]:
 		parts.append([Blocks.box_mesh(Vector3(0.008, tall * 0.5, deep), "#5d5c50 r0.6"), LabFrontKit.at(side * (wide / 2.0 - 0.024), low + tall * 0.25, -deep / 2.0)])
 	if has_files:
-		face.append([Blocks.box_mesh(Vector3(0.13, 0.05, 0.004), "#b9bcbd r0.3 m0.9"), LabFrontKit.at(0, tall * 0.17, 0.011)])
-		face.append([Blocks.box_mesh(Vector3(0.115, 0.036, 0.005), "#e6dfc9 r0.9"), LabFrontKit.at(0, tall * 0.17, 0.0115)])
 		for n: int in 9:
 			var tint: String = ["#c4a566 r0.95", "#b99a5c r0.95", "#cbb07a r0.95"][(n * 5 + i) % 3]
 			parts.append([Blocks.box_mesh(Vector3(wide - 0.09, tall * 0.68, 0.012), tint), LabFrontKit.at(0, low + tall * 0.36, -0.05 - n * deep * 0.1, Vector3(-0.12 + 0.03 * ((n + i) % 3), 0, 0))])
@@ -68,7 +62,7 @@ func _make(i: int, about: Array) -> void:
 		for n: int in 3: # Pencils, a ruler and an eraser.
 			parts.append([Blocks.cylinder_mesh(Vector3(0.007, 0.16, 0.007), "#b8912e r0.5"), LabFrontKit.at(-wide * 0.2 + n * 0.014, low + 0.01, -0.13, Vector3(PI / 2.0, n * 0.1, 0))])
 		parts.append([LabFrontKit.soft(Vector3(0.05, 0.016, 0.022), 0.004, "#b77a72 r0.9"), LabFrontKit.at(-wide * 0.18, low + 0.014, -0.26)])
-	part(LabFrontKit.join(face), Vector3.ZERO, slide)
+	part(LabFrontKit.model("file_face" if has_files else "desk_face_%d" % roundi(tall * 100.0)), Vector3.ZERO, slide)
 	var inside := part(LabFrontKit.join(parts), Vector3.ZERO, slide)
 	inside.hide()
 	_insides.append(inside)

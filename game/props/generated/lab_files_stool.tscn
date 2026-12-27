@@ -1,18 +1,13 @@
 [gd_scene format=4]
-; built from e44882070d69e4eb9f19bbab68bdaaae as 208484025553edf3a09a9abdb60c920a
+; built from b96a16395ede2dbde6ed246ffdf4c493 as fddf84880a3ebc717479a07766a38152
 
-[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/lab_steel.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_ffee2dd3d5"]
 resource_name = "#4e2a20 r0.45"
 albedo_color = Color(0.30588236, 0.16470589, 0.1254902, 1)
 roughness = 0.45
-
-[sub_resource type="StandardMaterial3D" id="paint_608672b70f"]
-resource_name = "#7f8486 r0.4 m0.8"
-albedo_color = Color(0.49803922, 0.5176471, 0.5254902, 1)
-metallic = 0.8
-roughness = 0.4
 
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(54, 50)
@@ -33,7 +28,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 432,
 "index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsACQAMAA0ACQANAAoADgAPABAADgAQABEAEgAAAAMAEgADABMAFAAVABYAFAAXABUAFAAYABcAFAAZABgAFAAaABkAFAAWABoAGwAcAB0AGwAdAB4AGwAeAB8AGwAfACAAGwAgACEAGwAhABwAIgAjACQAIgAkACUAJgAnACgAJgAoACkAKgArACwAKgAsAC0ALgAvADAALgAwADEALwAyADMALwAzADAANAAiACUANAAlADUANgA3ADgANgA5ADcANgA6ADkANgA7ADoANgA8ADsANgA4ADwAPQA+AD8APQA/AEAAPQBAAEEAPQBBAEIAPQBCAEMAPQBDAD4ARABFAEYARABGAEcARQBIAEkARQBJAEYASgBLAEwASgBMAE0ASwBOAE8ASwBPAEwAUABRAFIAUABSAFMAVABVAFYAVABWAFcAWABZAFoAWABbAFkAWABcAFsAWABdAFwAWABeAF0AWABaAF4AXwBgAGEAXwBhAGIAXwBiAGMAXwBjAGQAXwBkAGUAXwBlAGAAZgBnAGgAZgBoAGkAagBrAGwAagBsAG0AawBuAG8AawBvAGwAcABxAHIAcAByAHMAcQB0AHUAcQB1AHIAdgBmAGkAdgBpAHcAeAB5AHoAeAB7AHkAeAB8AHsAeAB9AHwAeAB+AH0AeAB6AH4AfwCAAIEAfwCBAIIAfwCCAIMAfwCDAIQAfwCEAIUAfwCFAIAAhgCHAIgAhwCJAIgAigCLAIwAiwCNAIwAjgCPAJAAjwCRAJAAkgCTAJQAkwCVAJQAlgCXAJgAlwCZAJgAmgCbAJwAmwCdAJwAngCfAKAAnwChAKAAogCjAKQAowClAKQApgCnAKgApwCpAKgAqgCrAKwAqwCtAKwArgCvALAArwCxALAAsgCzALQAswC1ALQAtgC3ALgAtwC5ALgAugC7ALwAuwC9ALwAvgC/AMAAvwDBAMAAwgDDAMQAwwDFAMQAxgDHAMgAxwDJAMgAygDLAMwAywDNAMwAzgDPANAAzwDRANAA0gDTANQA0wDVANQA1gDXANgA1wDZANgA2gDbANwA2wDdANwA3gDfAOAA3wDhAOAA4gDjAOQA4wDlAOQA"),
-"material": SubResource("paint_608672b70f"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 230,
@@ -57,6 +52,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.69, 0)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 size = Vector3(0.4, 0.72, 0.4)
 prompt = "Sit down"
