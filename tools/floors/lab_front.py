@@ -138,8 +138,8 @@ PROPS["lab_front_buckets"] = prop([hit(0.9, 0.36, 0.28, 0, -0.32, 0.16), *thing(
 load = [s(1.5, 0.62, 0.44, 0, 0, 0.24, "none"), s(0.5, 0.36, 0.44, -0.46, 0.62, 0.24, "none")]
 load += stored("crate_gray", 0.72, 0.54, 0.44, -0.4, 0, 0.24, 2) + carton(0.44, 0.34, 0.36, 0.26, 0, 0.24, -4, seed=0) + carton(0.4, 0.28, 0.34, 0.27, 0.34, 0.23, 6, seed=1) + file_box(0.4, 0.28, 0.32, -0.55, 0.54, 0.24, 3, "gray") + parcel(0.3, 0.17, 0.22, -0.16, 0.54, 0.24, 15, "brown") + carton(0.34, 0.3, 0.3, 0.64, 0, 0.2, 12, seed=2)
 PROPS["lab_front_stores"] = prop(load, merge=True)
-truck = [s(0.52, 1.15, 0.5, 0, 0, 0, "none")]
-truck += carton(0.44, 0.34, 0.34, 0, 0.13, 0.1, 0, seed=0) + carton(0.42, 0.3, 0.33, 0.01, 0.47, 0.09, 3, seed=1) + parcel(0.32, 0.2, 0.24, -0.03, 0.77, 0.08, -8, "tan")
+truck = [s(0.54, 1.15, 0.62, 0, 0, 0.27, "none")]
+truck += carton(0.44, 0.34, 0.34, 0, 0.022, 0.345, 0, seed=0) + carton(0.42, 0.3, 0.33, 0.01, 0.362, 0.345, 2, seed=1) + parcel(0.32, 0.2, 0.24, -0.03, 0.662, 0.31, -6, "tan")
 PROPS["lab_front_truck"] = prop(truck, models=[model("hand_truck", 0, 0, 0)])
 PROPS["lab_front_mail"] = prop([s(0.96, 0.66, 0.03, 0, -0.29, 0.015, "none"), *thing("mail_rack")], script=S + "mail", merge=True)
 PROPS["lab_front_clocks"] = prop(thing("clock_case"), script=S + "clocks", merge=True)
@@ -242,7 +242,7 @@ def place():
         on_south("fountain", "fountain", -4.75, None, 0.96), on_south("button", "button", -3.1, 1.4, 1.17),
         P("front_west_bench", "lab_front_bench", -4.4, -1.85, 0), on_north("extinguisher_west", "extinguisher", -2.6, 0.95),
         on_north("horn_west", "horn", -11.2, 2.62), on_south("horn_west_end", "horn", -3.9, 2.62, 1.17), on_south("beacon_west", "beacon", -12.6, 2.45, 1.1), on_north("beacon_west_end", "beacon", -5.4, 2.45, -2.0),
-        on_north("cupboard_west", "cupboard_load", -15.3), on_north("buckets_west", "buckets", -14.35, 1.25), on_north("stores_west", "stores", -12.1), P("front_truck", "lab_front_truck", -19.3, -1.7, 20),
+        on_north("cupboard_west", "cupboard_load", -15.3), on_north("buckets_west", "buckets", -14.35, 1.25), on_north("stores_west", "stores", -12.1), P("front_truck", "lab_front_truck", -19.3, -1.95, 14),
         on_south("bench_signals", "bench", -13.05, None, 0.98), on_north("cupboard_west_end", "cupboard", -6.2),
         P("front_pipes_w", "lab_front_pipes", -14.6, -2.1, 0, 2.66),
     ]

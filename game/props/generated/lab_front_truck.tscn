@@ -1,11 +1,11 @@
 [gd_scene format=4]
-; built from 1033eb356006faab809e157f00629d4b as 1cdf3841b91070ee6a32bb2d37f0458a
+; built from f554b0b1c4bb5219319fbbee3e92f866 as 3dc01b7157220d0722f67b8d1e1462ba
 
 [ext_resource type="Material" path="res://art/materials/airport_card.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/hand_truck/hand_truck.gltf" id="ext_2"]
 
 [sub_resource type="BoxShape3D" id="box_11"]
-size = Vector3(0.52, 1.15, 0.5)
+size = Vector3(0.54, 1.15, 0.62)
 
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(50, 46)
@@ -184,56 +184,56 @@ _surfaces = [{
 [node name="LabFrontTruck" type="StaticBody3D" unique_id=708936853]
 
 [node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.575, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.575, 0.27)
 shape = SubResource("box_11")
 
 [node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.192, 0.345)
 mesh = SubResource("box_1")
 metadata/pictured = true
 
 [node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.169655, 0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061655, 0.345)
 mesh = SubResource("box_2")
 metadata/pictured = true
 
 [node name="Box4" type="MeshInstance3D" parent="." unique_id=1990519359]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.180985, 0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.072985, 0.345)
 mesh = SubResource("box_3")
 metadata/pictured = true
 
 [node name="Box5" type="MeshInstance3D" parent="." unique_id=1990519360]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15266, 0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.044660002, 0.345)
 mesh = SubResource("box_4")
 metadata/pictured = true
 
 [node name="Box6" type="MeshInstance3D" parent="." unique_id=1990519361]
-transform = Transform3D(0.9986295, 0, 0.05233596, 0, 1, 0, -0.05233596, 0, 0.9986295, 0.01, 0.62, 0.09)
+transform = Transform3D(0.99939084, 0, 0.034899496, 0, 1, 0, -0.034899496, 0, 0.99939084, 0.01, 0.51199996, 0.345)
 mesh = SubResource("box_5")
 metadata/pictured = true
 
 [node name="Box7" type="MeshInstance3D" parent="." unique_id=1990519362]
-transform = Transform3D(0.9986295, 0, 0.05233596, 0, 1, 0, -0.05233596, 0, 0.9986295, 0.01, 0.500875, 0.09)
+transform = Transform3D(0.99939084, 0, 0.034899496, 0, 1, 0, -0.034899496, 0, 0.99939084, 0.01, 0.392875, 0.345)
 mesh = SubResource("box_6")
 metadata/pictured = true
 
 [node name="Box8" type="MeshInstance3D" parent="." unique_id=1990519363]
-transform = Transform3D(0.9986295, 0, 0.05233596, 0, 1, 0, -0.05233596, 0, 0.9986295, 0.01, 0.481465, 0.09)
+transform = Transform3D(0.99939084, 0, 0.034899496, 0, 1, 0, -0.034899496, 0, 0.99939084, 0.01, 0.373465, 0.345)
 mesh = SubResource("box_7")
 metadata/pictured = true
 
 [node name="Box9" type="MeshInstance3D" parent="." unique_id=1990519364]
-transform = Transform3D(0.99026805, 0, -0.1391731, 0, 1, 0, 0.1391731, 0, 0.99026805, -0.03, 0.865165, 0.08)
+transform = Transform3D(0.9945219, 0, -0.104528464, 0, 1, 0, 0.104528464, 0, 0.9945219, -0.03, 0.757165, 0.31)
 mesh = SubResource("box_8")
 metadata/pictured = true
 
 [node name="Box10" type="MeshInstance3D" parent="." unique_id=1262629356]
-transform = Transform3D(0.99026805, 0, -0.1391731, 0, 1, 0, 0.1391731, 0, 0.99026805, -0.03, 0.869765, 0.08)
+transform = Transform3D(0.9945219, 0, -0.104528464, 0, 1, 0, 0.104528464, 0, 0.9945219, -0.03, 0.761765, 0.31)
 mesh = SubResource("box_9")
 metadata/pictured = true
 
 [node name="Box11" type="MeshInstance3D" parent="." unique_id=1262629357]
-transform = Transform3D(0.99026805, 0, -0.1391731, 0, 1, 0, 0.1391731, 0, 0.99026805, -0.03, 0.771005, 0.08)
+transform = Transform3D(0.9945219, 0, -0.104528464, 0, 1, 0, 0.104528464, 0, 0.9945219, -0.03, 0.663005, 0.31)
 mesh = SubResource("box_10")
 metadata/pictured = true
 

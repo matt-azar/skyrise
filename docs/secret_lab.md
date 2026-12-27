@@ -103,6 +103,7 @@ Matt wants **real vintage posters**, not invented ones. `lab_prints_poster` show
 ## Changing an area
 
 - `tools/floors/lab_<area>.py` has `PROPS`, `place()` and `VIEWS` (see `secret_lab.py`). Edit the Python, never the JSON it writes. Ids on the floor start with `<area>_`, kinds of prop with `lab_<area>_`.
+- The furniture of the offices, airlock, passages and crate store is modeled by `tools/secret_lab/office_front.py` and `office_files.py` (`--look FILE.jpg NAME` draws one). In the layouts `thing("counter")` from `tools/floors/office_furniture.py` places a piece, and in scripts `LabFrontKit.model("file_face")` gives the mesh of a part that moves.
 - Scripts are `game/props/secret_lab/<area>_*.gd` with classes `Lab<Area>...`. Documents are in `data/documents/lab_<area>.json`, voices in `data/voices/lab_<area>.json`, other data in `data/secret_lab/`. Sounds are `lab_<area>_*.ogg` (`loop_lab_<area>_*.ogg` if they repeat) from `tools/audio/lab_<area>.py`, pictures come from `tools/assets/lab_<area>.py` into `art/textures/lab_<area>/`, and tests are `tests/test_lab_<area>.gd`, based on `LabSuite`.
 - Everything with an obvious use works. Every seat can be sat on, every door, lid, tap, switch and lamp does something. Papers can be read.
 - An area may add walls and rails of its own inside its rooms. The shell is in `secret_lab.py`.

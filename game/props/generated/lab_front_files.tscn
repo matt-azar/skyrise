@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from daf61d829704d573c51791e95e3af5a6 as c7fc0cea636138ca3a2b36b6f917ba86
+; built from eac2ad2e5ce901632fa43db9888732b3 as c7fc0cea636138ca3a2b36b6f917ba86
 
 [ext_resource type="Material" path="res://art/materials/lab_model_enamel.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/secret_lab/front_drawers.gd" id="ext_2"]

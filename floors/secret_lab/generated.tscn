@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 96f02fb17c1c9263c6678f6225da9b4c as bd9fc91d9f3d7f1c371a416224fc73ce
+; built from 465e6ff4d605d8f1a0af0dbd72c0e707 as 31a0023170c0bcb41be283284fe31f5f
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lab_apron.tres" id="ext_2"]
@@ -3872,7 +3872,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.35, 1.25, -2.1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1, 0, -2.1)
 
 [node name="FrontTruck" parent="Props" unique_id=992080730 instance=ExtResource("ext_103")]
-transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -19.3, 0, -1.7)
+transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, -19.3, 0, -1.95)
 
 [node name="FrontBenchSignals" parent="Props" unique_id=837510050 instance=ExtResource("ext_60")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.05, 0, 0.98)

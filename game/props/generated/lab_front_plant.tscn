@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 72132fae1278e0f3ea951bda186ee0a3 as 76becd44852e8f736f2751160e826305
+; built from 90ceb38979005989588e46907dd9f321 as 76becd44852e8f736f2751160e826305
 
 [ext_resource type="Material" path="res://art/materials/lib_model_oak.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/snake_plant/snake_plant.gltf" id="ext_2"]

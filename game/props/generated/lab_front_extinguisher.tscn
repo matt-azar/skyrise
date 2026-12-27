@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from b29a633e16a3a7cc21557fea18ea2ab1 as 4b87b91e0a87584a33d9c0c52b6a26b8
+; built from eaca91c81ad7631760c2333ceb8c64fb as 4b87b91e0a87584a33d9c0c52b6a26b8
 
 [ext_resource type="Material" path="res://art/materials/lab_model_steel.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lib_model_oak.tres" id="ext_2"]

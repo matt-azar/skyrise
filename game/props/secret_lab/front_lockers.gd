@@ -26,7 +26,7 @@ func _ready() -> void:
 		var x := (i - (owners.size() - 1) / 2.0) * WIDE
 		var hinge := pivot(Vector3(x - WIDE / 2.0 + 0.012, 0.1, DEEP))
 		part(LabFrontKit.model("locker_door"), Vector3.ZERO, hinge)
-		words(String(owners[i]), 0.026, Vector3(WIDE / 2.0 - 0.01, 1.52, 0.0135), LabFrontKit.INK, "sign", hinge).visibility_range_end = 9.0
+		words(String(owners[i]), 0.026, Vector3(WIDE / 2.0 - 0.012, 1.5, 0.0135), LabFrontKit.INK, "sign", hinge).visibility_range_end = 9.0
 		var shape := Vector3(WIDE - 0.03, TALL - 0.06, 0.05)
 		_handles.append(handle("Open the locker", shape, Vector3(WIDE / 2.0 - 0.012, TALL / 2.0, 0.005), func(_player: Player) -> void: _swing(i, not open[i]), hinge))
 		_hinges.append(hinge)

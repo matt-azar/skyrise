@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from b72a65c0844c67ba1153993a25b24d64 as 3b75ca28856296a88c1d39aaee9c181b
+; built from 822bf7d4d7d093562d78da4d856e2ebf as 3b75ca28856296a88c1d39aaee9c181b
 
 [ext_resource type="Material" path="res://art/materials/lab_model_crackle.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lab_model_enamel.tres" id="ext_2"]

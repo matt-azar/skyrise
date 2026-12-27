@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 69b13523f3f9094a66ceff351c804e55 as aa7cf9d5c374e9d13c744aff015fe209
+; built from b078d87a5073cba1732a7be3e5780efd as aa7cf9d5c374e9d13c744aff015fe209
 
 [ext_resource type="Material" path="res://art/materials/lab_model_enamel.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lib_model_oak.tres" id="ext_2"]
