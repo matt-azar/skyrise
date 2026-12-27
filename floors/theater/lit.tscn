@@ -4,7 +4,7 @@
 [ext_resource type="LightmapGIData" path="res://floors/theater/light.lmbake" id="2_wdfav"]
 
 [node name="Theater" type="Node3D" unique_id=1113675088]
-metadata/bake_key = "ab35386def3d1e612521169c376715e0"
+metadata/bake_key = "ce3c7a7960da4eae4aeb2cad489c41d3"
 
 [node name="Floor" parent="." unique_id=1716185465 instance=ExtResource("1_phpqm")]
 

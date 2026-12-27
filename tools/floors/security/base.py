@@ -9,7 +9,7 @@ from math import cos,sin,tan,radians,pi,sqrt,degrees,atan2
 G="security_green"; C="security_cream"; F="security_floor"; IRON="security_iron"; CEIL="security_ceiling"
 H=3.75; TOP=5.2; TIERS=4; SIDES=24
 TOWER=5.0; GALLERY=10.6; FRONT=12.4; BACK=14.5
-STAIR_X=18.35; HALL=4.6
+STAIR_X=18.35; HALL=4.6; FOOT=2.9 # The flights run from z = FOOT to -FOOT, which leaves 1.6 m at both ends
 def polar(r,a): return [r*cos(radians(a)),r*sin(radians(a))]
 def side(r,i,n): # The two ends of side i of a ring with n sides, r to their middles
     c=r/cos(pi/n); return polar(c,(i-.5)*360/n),polar(c,(i+.5)*360/n)
@@ -68,10 +68,10 @@ for t in range(TIERS):
             if i!=6: RAILS+=on(t,rail(f"{n}rail_{i}",rnd(a),rnd(c),IRON))
             else: RAILS+=on(t,rail(f"{n}rail_6a",[1.0,rn(a[1])],rnd(a),IRON),rail(f"{n}rail_6b",rnd(c),[-1.0,rn(c[1])],IRON))
         for x in (-1,1): RAILS+=on(t,rail(n+("bridge_w" if x<0 else "bridge_e"),[x*.96,TOWER+.1],[x*.96,GALLERY+.07],IRON))
-        RAILS+=on(t,rail(n+"well_side",[STAIR_X-.82,2.4],[STAIR_X-.82,-3.1],IRON))
+        RAILS+=on(t,rail(n+"well_side",[STAIR_X-.82,2.4],[STAIR_X-.82,-FOOT],IRON))
         if t==TIERS-1: RAILS+=on(t,rail(n+"well_end",[STAIR_X-.82,2.4],[19.8,2.4],IRON))
-        WELLS+=[well(f"stairs_{t}",[STAIR_X-.8,-3.1,STAIR_X+.8,2.4],t-1,t,IRON)]
-        STAIRS+=on(t-1,stairs(f"stairs_{t}",STAIR_X,3.1,0,1.5,4.0,6.2,"security_iron",rail=IRON))
+        WELLS+=[well(f"stairs_{t}",[STAIR_X-.8,-FOOT,STAIR_X+.8,2.4],t-1,t,IRON)]
+        STAIRS+=on(t-1,stairs(f"stairs_{t}",STAIR_X,FOOT,0,1.5,4.0,2*FOOT,"security_iron",rail=IRON))
     # Lights: cool ones over the galleries, warmer in the tower and the wings
     for i in range(12):
         x,z=polar(11.5,i*30+7.5); LIGHTS+=on(t,Lt(f"{n}ring_{i}",x,z,h-.12,(.5,.16),1.0,6.0 if h==H else 7.5,"#cfe6df"))

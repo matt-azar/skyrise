@@ -219,7 +219,7 @@ def floor():
         P("sign_d1", "airport_sign", -16, 13.2, 180, y=2.98, front="gate_d1"), P("sign_d2", "airport_sign", -8, 13.2, 180, y=2.98, front="gate_d2"), P("sign_d3", "airport_sign", 8.6, 13.2, 180, y=2.98, front="gate_d3"),
         P("sign_d4", "airport_sign", 18.75, 1.4, 0, y=2.62, front="gate_d4"),
         P("desk_d1", "airport_gate_desk", -18.6, 13.2, 180, gate="D1"), P("desk_d2", "airport_gate_desk", -5.4, 13.2, 180, gate="D2"), P("desk_d3", "airport_gate_desk", 11.2, 13.2, 180, gate="D3"),
-        P("desk_d4", "airport_gate_desk", 17.2, 1.75, 0, gate="D4", reader=True),
+        P("desk_d4", "airport_gate_desk", 17.2, 2.4, 0, gate="D4", reader=True),
         P("bridge", "airport_bridge", 18.75, -6.6),
         # Signs that disagree.
         P("over_west", "airport_sign", -4.9, 5.0, 90, y=2.75, front="gates_west", back="rest_west", hanging=True, rods=.56),

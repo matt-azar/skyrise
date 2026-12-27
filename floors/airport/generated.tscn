@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from bc6d64d22813ff957b38f4ff56a5470b as b6865f0fa2c749297a0faaa1a5724898
+; built from 8bcc1ecc8a62bd38abcdc81c29635f0c as a51c790f271613a151464c23225aa188
 
 [ext_resource type="Material" path="res://art/materials/airport_aluminum.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/airport_bridge.tres" id="ext_2"]
@@ -2653,7 +2653,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.2
 gate = "D3"
 
 [node name="DeskD4" parent="Props" unique_id=679880039 instance=ExtResource("ext_33")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.2, 4, 1.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.2, 4, 2.4)
 gate = "D4"
 reader = true
 
