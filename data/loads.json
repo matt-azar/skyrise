@@ -649,6 +649,7 @@
     "res://art/models/rest_things/rest_things.gltf"
   ],
   "museum": [
+    "res://art/textures/museum_portrait/rubens_peale.webp",
     "res://art/models/tap/tap.glb",
     "res://game/core/sculpted.gdshader",
     "res://art/models/hung_coats/hung_coats.glb",
@@ -1739,6 +1740,7 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "julius_caesar": [
+    "res://art/models/rome_things/rome_things.glb",
     "res://game/props/rome/rome_flame.gdshader",
     "res://art/pictures/rome_brutus/cassius.webp",
     "res://art/pictures/rome_brutus/awake.webp",
@@ -2575,6 +2577,11 @@
     "res://art/sounds/lab_front_tick.ogg"
   ],
   "radio": [
+    "res://art/pictures/radio_lobby/bix.webp",
+    "res://art/pictures/radio_lobby/odette.webp",
+    "res://art/pictures/radio_lobby/del.webp",
+    "res://art/pictures/radio_lobby/marguerite.webp",
+    "res://art/pictures/radio_lobby/lund.webp",
     "res://art/models/tap/tap.glb",
     "res://art/fonts/round.ttf",
     "res://art/sounds/loop_radio_runout.ogg",

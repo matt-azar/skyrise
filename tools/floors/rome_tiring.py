@@ -58,13 +58,13 @@ def crate(w, h, d, x=0, y=0, z=0, mat=PALE):
 
 
 def basket(r, h, x=0, y=0, z=0, fill=None):
-    """A basket about `r` from its middle to its rim. `fill` is the colors of the cloth in it, or "beets"."""
+    """A basket about `r` from its middle to its rim. `fill` names the folded cloths in it, or "beets"."""
     scale = r * 2.3 / 0.44
     h, parts = 0.136 * scale, [find("basket", x, y, z, 0, scale, solid=True)]
     if fill == "beets":
         return parts + beets(7, x, y + 0.02, z, 0.36 * scale, 0.27 * scale)
-    for i, mat in enumerate(fill or []):
-        parts.append(b(r * 1.35, h * 0.5, r * 1.05, x + r * 0.16 * math.cos(i * 2.4), y + h * (0.35 + 0.3 * i), z + r * 0.1 * math.sin(i * 2.4), mat, r=h * 0.2, turn=[4 * math.sin(i * 2), 24 * i - 14, 5 * math.cos(i * 3)]))
+    for i, name in enumerate(fill or []):
+        parts += linen(name, x + r * 0.1 * math.cos(i * 2.4), y + 0.02 + 0.05 * i, z + r * 0.07 * math.sin(i * 2.4), 24 * i - 14, r * 1.45 / 0.36)
     return parts
 
 
@@ -200,7 +200,7 @@ def workbench():
     parts += [find("bowl_clay", 0.5 + 0.075 * (i % 3), 0.87, -0.12 + 0.09 * (i // 3), 60 * i, 0.42) for i in range(6)] + [cyl(0.058, 0.004, 0.5 + 0.075 * (i % 3), 0.884, -0.12 + 0.09 * (i // 3), ["#8c1f22", "#e8dcc4", "#27407a", "#d6a13a", "#2a1c16", "#3f8a5c"][i] + " r0.4") for i in range(6)]
     parts += [tube([[0, 0, 0], [0.02, 0.16, -0.03]], 0.004, OAK, 0.7, 0.88, -0.2 + 0.02 * i, sides=5) for i in range(3)] + [find("mug", 0.7, 0.87, -0.19, 0, 0.55)]
     parts += [b(0.03, 0.22, 0.012, -0.5 + 0.12 * i, 1.08, -0.275, IRON if i % 2 else OAK) for i in range(5)] + [b(0.05, 0.09, 0.03, -0.5 + 0.12 * i, 1.24, -0.27, OAK) for i in range(5)]
-    parts += [sph(0.05, 0.012, 0.03, 0.5 * math.sin(i * 2.4), 0.24, 0.2 * math.cos(i * 1.7), PALE, sides=6) for i in range(10)] + basket(0.17, 0.26, 0.45, 0.24, 0.0, [LINEN, RED, BLUE])
+    parts += [sph(0.05, 0.012, 0.03, 0.5 * math.sin(i * 2.4), 0.24, 0.2 * math.cos(i * 1.7), PALE, sides=6) for i in range(10)] + basket(0.17, 0.26, 0.45, 0.24, 0.0, ["fold_linen", "fold_red", "fold_cobalt"])
     return prop(parts, merge=True)
 
 
@@ -258,8 +258,8 @@ def rail(w, high=1.72, script=True):
         parts += [s(0.06, high + 0.12, 0.06, sx * w / 2, 0, 0, OAK), b(0.07, 0.07, 0.6, sx * w / 2, 0, 0, OAK), sph(0.09, 0.09, 0.09, sx * w / 2, high + 0.11, 0, GILT, sides=10)]
         parts += [b(0.035, 0.4, 0.035, sx * w / 2, 0.05, d * 0.13, OAK, turn=[-d * 40, 0, 0]) for d in (-1, 1)]
     parts += [b(w, 0.05, 0.04, 0, 0.16, 0, OAK)]
-    for i in range(3): # Shoes, which nobody pairs.
-        parts += [sph(0.09, 0.07, 0.24, -w / 2 + 0.35 + i * (w - 0.7) / 2 + d * 0.06, 0, 0.12 + 0.05 * math.sin(i + d), ["#4a2f1c", "#6b2a22", "#2a2420"][i] + " r0.6", sides=10) for d in (-1, 1)]
+    for i, shoes in enumerate(("Buckled", "Boots", "Kicked")):
+        parts += made(shoes, -w / 2 + 0.35 + i * (w - 0.7) / 2, 0, 0.12, (6, -14, 30)[i], kit="moby_shoes")
     return prop(parts, script="rome/tiring_rail", merge=True)
 
 
@@ -285,7 +285,7 @@ def sewing():
     parts += [b(0.9, 0.012, 0.72, 0.35, 0.89, 0.02, LINEN), b(0.9, 0.013, 0.05, 0.35, 0.8905, 0.36, "#7a2348 r0.9"), *pleats(0.0, 0.8, 0.42, 0.9, 0.46, LINEN, gap=0.09, r=0.05, flare=0.02), b(0.85, 0.05, 0.02, 0.4, 0.46, 0.495, "#7a2348 r0.9")]
     parts += [b(0.16, 0.006, 0.02, 0.0, 0.903, 0.1 + 0.012 * d, IRON, turn=[0, 12 * d, 0]) for d in (-1, 1)] + [lathe([[0.02, 0], [0.026, 0.002], [0.02, 0.006], [0.02, 0]], -0.1, 0.902, 0.1 + 0.03 * d, IRON, sides=12) for d in (-1, 1)]
     parts += [x for i in range(6) for x in (cyl(0.036, 0.05, 0.72 + 0.05 * (i % 3), 0.9, -0.32 + 0.055 * (i // 3), ["#8c1f22", "#27407a", "#d6a13a", "#3f8a5c", "#efe6cc", "#7a2348"][i] + " r0.8"), cyl(0.044, 0.006, 0.72 + 0.05 * (i % 3), 0.95, -0.32 + 0.055 * (i // 3), PALE))] + [sph(0.09, 0.05, 0.09, 0.55, 0.9, -0.3, RED, sides=12)]
-    parts += basket(0.24, 0.36, 0.3, 0.0, 0.0, [LINEN, RED, WOOL, "#b5852c r0.95"])
+    parts += basket(0.24, 0.36, 0.3, 0.0, 0.0, ["fold_linen", "fold_red", "fold_cream"])
     return prop(parts, merge=True)
 
 
@@ -336,9 +336,9 @@ def dressing():
         parts += [lathe([[0, 0], [0.09, 0], [0.09, 0.012], [0.02, 0.03], [0.014, 0.12], [0, 0.12]], x, 0.786, -0.12, BRONZE, sides=16), lathe([[0, 0], [0.17, 0], [0.18, 0.012], [0.165, 0.022], [0.16, 0.012], [0, 0.012]], x, 1.05, -0.12, BRONZE, sides=28, turn=[80, 0, 0]), lathe([[0, 0], [0.16, 0], [0, 0.004]], x, 1.052, -0.105, "#9ba0a0 r0.32 m0.8", sides=28, turn=[80, 0, 0])]
     # Beards on a line behind it.
     parts += [b(0.04, 1.75, 0.04, sx * 0.73, 0, -0.27, OAK) for sx in (-1, 1)] + [tube([[-0.73, 0.03, 0], [0, 0, 0], [0.73, 0.03, 0]], 0.004, LINEN, 0, 1.68, -0.26, sides=5)]
-    for i, mat in enumerate(("#6b4a30", "#8d8a84", "#2a1c16", "#a5532a", "#d8d0bc")):
+    for i, mat in enumerate(("brown", "gray", "black", "red", "white")):
         x = (i - 2) * 0.27
-        parts += [lathe([[0, 0], [0.02, 0.0], [0.05, 0.08], [0.075, 0.15], [0.05, 0.19], [0, 0.19]], x, 1.49, -0.255, mat + " r0.95", sides=9), b(0.012, 0.04, 0.02, x, 1.67, -0.255, PALE)]
+        parts += thing("beard_" + mat, x, 1.685, -0.262) + [b(0.012, 0.04, 0.02, x, 1.67, -0.255, PALE)]
     return prop(parts, merge=True)
 
 
@@ -387,19 +387,12 @@ def lutestand():
 
 def rock():
     """Plaster over laths. One side shows how it is done."""
-    parts = [sph(1.5, 1.0, 1.0, 0, -0.52, 0, "#8a8478 r0.95", sides=11), sph(0.95, 0.9, 0.8, -0.45, -0.5, 0.12, "#7d776b r0.95", sides=9), sph(0.8, 1.3, 0.62, 0.45, -0.62, -0.18, "#918a7c r0.95", sides=9), s(1.1, 0.44, 0.75, 0, 0, 0, "none"), b(0.56, 0.05, 0.42, -0.02, 0.44, 0.1, "#9a9384 r0.95", r=0.02)]
-    parts += [b(0.03, 0.42, 0.03, x, 0, -0.42, PALE, turn=[14, 0, 0]) for x in (-0.3, 0, 0.3)] + [b(0.9, 0.03, 0.03, 0, 0.18, -0.43, PALE)]
-    return prop(parts, merge=True, seats=[{"at": [-0.02, 0.49, 0.1], "size": [0.6, 0.1, 0.46]}])
+    return prop([s(1.1, 0.44, 0.75, 0, 0, 0, "none"), *thing("stage_rock", 0, 0, 0)], merge=True, seats=[{"at": [-0.02, 0.49, 0.1], "size": [0.6, 0.1, 0.46]}])
 
 
 def lion():
-    """A lion's skin on a pole, stuffed with straw as far as it goes, from behind. Its head is under a cloth."""
-    parts = [s(1.3, 0.09, 0.5, 0, 0, 0, OAK), *[cyl(0.12, 0.09, sx * 0.55, 0, z, DARK, turn=[90, 0, 0]) for sx in (-1, 1) for z in (-0.27, 0.27)]]
-    fur, mane = "#b98a45 r0.95", "#6d4220 r0.98"
-    parts += [sph(1.05, 0.5, 0.42, -0.05, 0.48, 0, fur), sph(0.5, 0.56, 0.44, -0.42, 0.44, 0, fur), *[lathe([[0, 0], [0.07, 0], [0.075, 0.05], [0.045, 0.1], [0.06, 0.42], [0.08, 0.5], [0, 0.5]], x, 0.09, z, fur, sides=12) for x in (-0.45, 0.36) for z in (-0.13, 0.13)]]
-    parts += [sph(0.5, 0.62, 0.56, 0.5, 0.6, 0, mane, sides=14), tube([[0, 0, 0], [-0.2, 0.1, 0], [-0.3, -0.1 + 0.3, 0.05], [-0.38, 0.05, 0.1]], 0.02, fur, -0.62, 0.72, 0), sph(0.1, 0.12, 0.1, -1.0, 0.72, 0.1, mane, sides=9)]
-    parts += [lathe([[0.3, 0], [0.33, 0.08], [0.25, 0.3], [0.2, 0.46], [0.08, 0.56], [0, 0.57]], 0.62, 0.68, 0, CANVAS, sides=9), hit(1.3, 1.1, 0.5, 0, 0.09, 0)]
-    return prop(parts, merge=True)
+    """A lion's skin stuffed with straw, on a board with wheels. Its head is under a cloth."""
+    return prop([s(1.3, 0.09, 0.5, 0, 0, 0, "none"), *thing("lion", 0, 0, 0), hit(1.3, 1.1, 0.5, 0, 0.09, 0)], merge=True)
 
 
 def flats():
@@ -420,7 +413,7 @@ def curtain(w, mat, high=2.9):
 
 
 def cornerpile():
-    parts = [*crate(0.8, 0.5, 0.55), *crate(0.55, 0.36, 0.45, -0.08, 0.5, 0.0, OAK), *basket(0.26, 0.42, 0.72, 0, 0.05, [CRIMSON, LINEN, WOOL])]
+    parts = [*crate(0.8, 0.5, 0.55), *crate(0.55, 0.36, 0.45, -0.08, 0.5, 0.0, OAK), *basket(0.26, 0.42, 0.72, 0, 0.05, ["fold_red", "fold_linen", "fold_blanket"])]
     parts += rolls(-0.05, 0.875, 0.05, 6, 3, long=0.5, r=0.035, wide=0.4)
     return prop(parts, merge=True)
 
@@ -447,12 +440,15 @@ def banner(mat, sign, w=0.95, h=1.9):
 
 def paint_table():
     """Where the scenery is painted: a wing half done, pots, brushes, a cloth on the floor."""
-    parts = [b(2.2, 0.006, 1.7, 0, 0, 0, CANVAS)] + [sph(0.1 + 0.05 * (i % 3), 0.004, 0.09 + 0.03 * (i % 2), 0.95 * math.sin(i * 2.2), 0.005, 0.7 * math.cos(i * 1.7), ["#27407a", "#8c1f22", "#d6a13a", "#3f7a5c"][i % 4] + " r0.6", sides=9) for i in range(12)]
+    dice = random.Random(8)
+    parts = [b(2.2, 0.006, 1.7, 0, 0, 0, CANVAS)]
+    for i in range(16): # Paint dropped on the cloth
+        r, x, z = dice.uniform(0.012, 0.05), dice.uniform(-0.95, 0.95), dice.uniform(-0.5, 0.75)
+        spots = [(r * (1 + 0.28 * math.sin(k * 2.1 + i) + dice.uniform(-0.12, 0.12)), math.tau * k / 14) for k in range(14)]
+        parts.append(prism([[q * math.cos(a), q * math.sin(a) * 0.8] for q, a in spots], 0.0012, x, 0.0065 - r * 0.0, z, ["#27407a", "#8c1f22", "#d6a13a", "#3f7a5c"][i % 4] + " r0.45", turn=[-90, 0, 0]))
     # A tall easel with a tree on it, sky behind.
-    parts += [s(0.07, 2.5, 0.07, sx * 0.62, 0, -0.42, OAK, turn=[-6, 0, 0]) for sx in (-1, 1)] + [b(1.5, 0.06, 0.1, 0, 0.5, -0.22, OAK), b(1.4, 1.75, 0.03, 0, 0.56, -0.3, "#9db3b5 r0.95", turn=[-6, 0, 0])]
-    lean = lambda y: -0.268 - 0.105 * (y - 1.435)
-    parts += [b(0.16, 0.8, 0.006, 0.12, 0.62, lean(1.02) , "#5a4028 r0.9", turn=[-6, 0, 3]), b(1.38, 0.26, 0.006, 0, 0.575, lean(0.7), "#7a8a4c r0.95", turn=[-6, 0, 0])]
-    parts += [sph(0.4 + 0.1 * (i % 2), 0.34, 0.012, 0.12 + 0.3 * math.cos(i * 1.25), 1.3 + 0.2 * math.sin(i * 1.25), lean(1.47 + 0.2 * math.sin(i * 1.25)) + 0.004 + i * 0.001, ["#3e5c3a r0.95", "#56743f r0.95", "#6b8a48 r0.95"][i % 3], sides=11) for i in range(6)]
+    parts += [s(0.07, 2.5, 0.07, sx * 0.62, 0, -0.42, OAK, turn=[-6, 0, 0]) for sx in (-1, 1)] + [b(1.5, 0.06, 0.1, 0, 0.5, -0.22, OAK), b(1.4, 1.75, 0.03, 0, 0.56, -0.3, CANVAS, turn=[-6, 0, 0])]
+    parts += made("tree", 0, 0.56, -0.2815, tip=(-6, 0), kit="rome_easel") # See tools/rome/easel.py
     for i, mat in enumerate(("#27407a", "#8c1f22", "#d6a13a", "#3f7a5c", "#e8dcc4")):
         x, z = 0.35 + 0.2 * (i % 3), 0.2 + 0.24 * (i // 3)
         parts += [find("pot_cooking", x, 0.006, z, 50 * i, 0.8, solid=True), cyl(0.122, 0.004, x, 0.126, z, mat + " r0.3")]
@@ -471,11 +467,8 @@ def shields():
 
 def throne():
     """Caesar's chair: gilt in front, and packing-case behind."""
-    parts = [s(0.78, 0.1, 0.72, 0, 0, 0, OAK), s(0.66, 0.34, 0.56, 0, 0.1, -0.02, "#a8822f r0.5 m0.4"), b(0.6, 0.08, 0.52, 0, 0.42, 0.0, "#6d1a18 r0.95", r=0.03), s(0.66, 1.0, 0.07, 0, 0.42, -0.28, "#a8822f r0.5 m0.4"), b(0.5, 0.6, 0.03, 0, 0.6, -0.235, "#6d1a18 r0.95", r=0.012), b(0.7, 1.35, 0.02, 0, 0.08, -0.33, PALE)]
-    for sx in (-1, 1):
-        parts += [b(0.07, 0.3, 0.07, sx * 0.31, 0.42, 0.2, GILT), b(0.09, 0.05, 0.56, sx * 0.31, 0.7, -0.02, GILT, r=0.015), sph(0.1, 0.1, 0.1, sx * 0.31, 0.7, 0.25, GILT, sides=10), sph(0.11, 0.13, 0.11, sx * 0.29, 1.42, -0.28, GILT, sides=10), b(0.05, 1.3, 0.03, sx * 0.25, 0.1, -0.35, OAK)]
-    parts += [lathe([[0.1, 0], [0.13, 0.01], [0.13, 0.03], [0.1, 0.035], [0.1, 0]], 0, 1.42, -0.27, GILT, sides=18, turn=[90, 0, 0])]
-    return prop(parts, merge=True, seats=[{"at": [0, 0.5, 0.03], "size": [0.54, 0.1, 0.46]}])
+    parts = [s(0.78, 0.1, 0.72, 0, 0, 0, "none"), s(0.66, 0.34, 0.56, 0, 0.1, -0.02, "none"), s(0.66, 1.0, 0.07, 0, 0.42, -0.28, "none")]
+    return prop(parts + thing("throne", 0, 0, 0), merge=True, seats=[{"at": [0, 0.5, 0.03], "size": [0.54, 0.1, 0.46]}])
 
 
 def makers_table():
@@ -486,7 +479,7 @@ def makers_table():
     parts += [find("bowl_clay", -0.02, 0.86, -0.18, 0, 1.5), cyl(0.225, 0.004, -0.02, 0.91, -0.18, "#5a0f28 r0.2")]
     parts += [lathe([[0.09, 0], [0.095, 0], [0.095, 0.045], [0.09, 0.045], [0.09, 0]], 0.35, 0.86, 0.1, "#d6a13a r0.4 m0.6", sides=22), b(0.4, 0.002, 0.26, 0.36, 0.86, 0.1, PAPER), *[sph(0.09, 0.05, 0.035, 0.2 + 0.055 * i, 0.862, -0.2 + 0.02 * math.sin(i * 3), "#cfa03a r0.5 m0.5", sides=7) for i in range(6)]]
     parts += [b(0.28, 0.02, 0.035, 0.78, 0.86, 0.15, "#8d8a84 r0.4 m0.7", turn=[0, 25, 0]), cyl(0.035, 0.13, 0.86, 0.87, -0.15, OAK, turn=[0, 0, 90]), b(0.05, 0.05, 0.11, 0.78, 0.86, -0.15, IRON)]
-    parts += [*basket(0.2, 0.34, -0.55, 0.24, 0, "beets"), s(0.5, 0.32, 0.4, 0.15, 0.24, 0, PALE), b(0.52, 0.03, 0.42, 0.15, 0.56, 0, OAK), find("jar_eared", 0.68, 0.24, 0, 40)]
+    parts += [*basket(0.2, 0.34, -0.55, 0.24, 0, "beets"), *stored("crate_dark", 0.5, 0.35, 0.4, 0.15, 0.24, 0), find("jar_eared", 0.68, 0.24, 0, 40)]
     return prop(parts, merge=True)
 
 
@@ -504,8 +497,7 @@ def drum():
 
 
 def rope():
-    parts = [lathe([[0.11, 0], [0.14, 0.03], [0.11, 0.06], [0.08, 0.03], [0.11, 0]], 0, 0.045 * i, 0, "#8a744a r0.95", sides=16) for i in range(4)]
-    return prop(parts, merge=True)
+    return prop(thing("rope_coil", 0, 0, 0, 40), merge=True)
 
 
 REMARK = lambda: prop([], script="rome/tiring_remark")

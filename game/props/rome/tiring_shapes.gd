@@ -2,7 +2,25 @@ class_name RomeTiringShapes
 ## Joins painted parts into one mesh that draws in one go, for the puppets, the costumes
 ## and the properties of the tiring house.
 
+const THINGS := "res://art/models/rome_things/rome_things.glb"
+
 static var _paint: StandardMaterial3D
+
+
+## A thing from tools/rome/things.py as one mesh, with a surface for each of its finishes.
+static func model(what: String) -> ArrayMesh:
+	var made := ArrayMesh.new()
+	var kit := (load(THINGS) as PackedScene).instantiate()
+	for child: Node in kit.find_children(what + "*", "MeshInstance3D", true, false):
+		var spot := String(child.name)
+		if spot != what and not spot.begins_with(what + "__"):
+			continue
+		var mesh := (child as MeshInstance3D).mesh
+		for surface: int in mesh.get_surface_count():
+			made.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, mesh.surface_get_arrays(surface))
+			made.surface_set_material(made.get_surface_count() - 1, mesh.surface_get_material(surface))
+	kit.free()
+	return made
 
 
 ## One material for everything here. The colors are in the meshes.

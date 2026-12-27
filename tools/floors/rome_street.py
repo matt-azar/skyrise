@@ -80,21 +80,11 @@ def ivy(x, y0, y1, w, z, seed, thick=1.0):
 
 
 def pot_plant(x, y, z, kind, scale=1.0, seed=0, scanned=False):
-    r = random.Random(seed)
     k = scale
     parts = [lathe([[0, 0], [0.07 * k, 0], [0.1 * k, 0.15 * k], [0.115 * k, 0.155 * k], [0.115 * k, 0.18 * k], [0.095 * k, 0.18 * k], [0.09 * k, 0.16 * k], [0, 0.16 * k]], x, y, z, CLAY, sides=14)]
     if scanned: # One that people pass close by.
         parts = [find("pot_cooking", x, y, z, seed * 50, k), cyl(0.17 * k, 0.01, x, y + 0.13 * k, z, "#33271c r1")]
-    for i in range(26):
-        a, h = r.uniform(0, 6.28), r.uniform(0.02, 0.24) * k
-        o = r.uniform(0.01, 0.1) * k
-        c = r.choice(["#46603a r0.7", "#58743f r0.7", "#39502f r0.7"])
-        parts.append(b(0.05 * k, 0.05 * k, 0.004, x + math.cos(a) * o, y + 0.16 * k + h, z + math.sin(a) * o, c, turn=[r.uniform(-60, 60), r.uniform(0, 360), 45]))
-    if kind == "red":
-        for i in range(9):
-            a, o = r.uniform(0, 6.28), r.uniform(0.02, 0.11) * k
-            parts.append(sph(0.035 * k, 0.03 * k, 0.035 * k, x + math.cos(a) * o, y + (0.26 + r.uniform(0, 0.12)) * k, z + math.sin(a) * o, "#a5281f r0.6", sides=6))
-    return parts
+    return parts + thing("bush_rose" if kind == "red" else "bush_myrtle", x, y + 0.135 * k, z, seed * 40, k)
 
 
 class Front:
@@ -330,7 +320,9 @@ LOAVES = ["loaf_round", "loaf_scored", "loaf_brown", "loaf_seeded", "loaf_round"
 
 
 def sack(x, y, z, k=1.0, mat=LINEN, turn=0):
-    return [b(0.4 * k, 0.5 * k, 0.32 * k, x, y, z, mat, shape="sphere", turn=[0, turn, 0]), b(0.3 * k, 0.4 * k, 0.26 * k, x, y, z, mat, r=0.09 * k, turn=[0, turn, 0]), lathe([[0.03 * k, 0], [0.09 * k, 0.09 * k], [0, 0.06 * k]], x, y + 0.45 * k, z, mat, sides=9), cyl(0.09 * k, 0.02, x, y + 0.45 * k, z, "#7a5a34 r0.9")]
+    """A tied flour sack, half a meter high."""
+    name = {0: "FlourA", 1: "FlourB", 2: "FlourC"}[round(x * 10 + z * 10) % 3]
+    return made(name, x, y, z, turn, k * {"FlourA": 0.86, "FlourB": 0.93, "FlourC": 1.1}[name], kit="rest_things")
 
 
 def scroll(x, y, z, long=0.26, r=0.022, turn=(0, 0, 90), mat="#dccba0 r0.95"):
@@ -350,13 +342,12 @@ def furniture():
         *[p for i in range(5) for p in lasts(-0.75 + 0.37 * i, 0.2, 0.05)], find("basket", -0.7, 1.55, 0.05, 6, 0.85), jar("jar_eared", 0.72, 1.55, 0.05, 0.25, 40), *[cyl(0.09, 0.36, x, 1.555, 0.0, m, turn=[90, 0, 0]) for x, m in ((-0.2, "#6b4226 r0.7"), (-0.08, "#a2703f r0.65"), (0.06, "#3a2a22 r0.7"))]], script=S + "shoe_rack", merge=True)
     PROPS["rome_street_rail"] = prop([b(2.3, 0.07, 0.035, 0, 0.0, 0.018, WOOD, r=0.01), *[tube([[0, 0.04, 0.02], [0, 0.03, 0.09], [0, 0.055, 0.105]], 0.008, IRON, x=(i - 2.5) * 0.34) for i in range(6)]], merge=True)
     PROPS["rome_street_boot_sign"] = prop([tube([[0, 0.55, 0], [0, 0.55, 0.62]], 0.018, IRON), tube([[0, 0.25, 0.01], [0, 0.42, 0.2], [0, 0.54, 0.4]], 0.012, IRON), *[tube([[0, 0.54, z], [0, 0.4, z]], 0.006, IRON) for z in (0.24, 0.5)],
-        b(0.05, 0.02, 0.4, 0, 0.0, 0.36, DARKWOOD, r=0.008), prism([[-0.2, 0], [-0.2, 0.1], [-0.11, 0.15], [0.02, 0.2], [0.05, 0.4], [0.2, 0.4], [0.19, 0.2], [0.2, 0]], 0.055, 0, 0.02, 0.36, "#7c2f25 r0.6", turn=[0, 90, 0])], merge=True)
+        *stored("boot", 0.16, 0.42, 0.36, 0, 0, 0.36, 0, kit="hung_coats")], merge=True)
     PROPS["rome_street_sill"] = prop([s(2.4, 0.86, 0.24, 0, 0, 0, "#b5a583 r0.9"), s(2.46, 0.05, 0.36, 0, 0.86, 0, WOOD, r=0.01), *[b(0.1, 0.09, 0.09, x, 0.77, 0.15, WOOD) for x in (-0.9, 0, 0.9)]], merge=True)
     PROPS["rome_street_hides"] = prop([b(1.9, 0.05, 0.05, 0, 1.95, 0.12, BEAM), *[b(0.05, 0.05, 0.14, x, 1.95, 0.06, BEAM) for x in (-0.85, 0.85)],
-        *[p for i, (x, m, w_, h_) in enumerate(((-0.62, "#6b4226 r0.7", 0.5, 1.15), (0.0, "#a2703f r0.65", 0.44, 0.95), (0.6, "#6d1719 r0.6", 0.42, 1.05))) for p in hide(x, 1.98, 0.13 + 0.02 * i, w_, h_, m, i)]], merge=True)
+        *thing("hide_brown", -0.62, 1.975, 0.12), *thing("hide_tan", 0, 1.975, 0.12), *thing("hide_red", 0.6, 1.975, 0.12)], merge=True)
     PROPS["rome_street_cobbler_table"] = prop([s(1.1, 0.05, 0.55, 0, 0.7, 0, WOOD, r=0.01), *[s(0.07, 0.7, 0.07, x, 0, z, WOOD) for x in (-0.46, 0.46) for z in (-0.2, 0.2)], jar("jug_clay", -0.4, 0.75, -0.12, 0.24, 200), find("bowl_clay", -0.18, 0.75, -0.13, 0, 0.8), find("loaf_brown", 0.37, 0.75, -0.08, 25), jar("mug", 0.19, 0.75, -0.16, 0.13, 70)], merge=True)
-    PROPS["rome_street_apron"] = prop([b(0.3, 0.05, 0.025, 0, 1.75, 0.012, WOOD), cyl(0.02, 0.07, 0, 1.72, 0.05, WOOD, turn=[90, 0, 0]), tube([[-0.13, 1.45, 0.05], [0, 1.76, 0.05], [0.13, 1.45, 0.05]], 0.008, "#4a2f1c r0.7"),
-        prism([[-0.14, 0.55], [0.14, 0.55], [0.17, 0.42], [0.26, 0.36], [0.24, 0.02], [0.1, 0], [-0.12, 0.012], [-0.25, 0.03], [-0.26, 0.36], [-0.17, 0.42]], 0.012, 0, 0.9, 0.05, "#5e3a20 r0.75"), b(0.2, 0.13, 0.012, 0, 1.02, 0.06, "#4a2f1c r0.75"),
+    PROPS["rome_street_apron"] = prop([b(0.3, 0.05, 0.025, 0, 1.75, 0.012, WOOD), cyl(0.02, 0.07, 0, 1.72, 0.05, WOOD, turn=[90, 0, 0]), *made("WorkApron", 0, 1.745, 0.04, kit="casino_things"),
         b(0.03, 0.6, 0.008, 0.33, 1.1, 0.02, "#b98a4a r0.6")], script=S + "apron", merge=True)
     # The cookshop
     PROPS["rome_street_counter"] = prop(counter(), script=S + "counter", merge=True)
@@ -367,7 +358,7 @@ def furniture():
     PROPS["rome_street_sausages"] = prop([b(1.6, 0.04, 0.04, 0, 0, 0, BEAM), *[p for i in range(5) for p in (tube([[0, 0.0, 0], [0.02, -0.08, 0], [0, -0.16, 0.02], [-0.03, -0.26, 0]], 0.02, "#7a3222 r0.4", x=-0.62 + 0.14 * i, y=0.02),)], tube([[0.16, -0.42, 0], [0.16, 0.0, 0]], 0.004, STRAW, sides=5), *[find("onion", 0.16 + 0.03 * (-1) ** i, -0.14 - 0.062 * i, 0.012 * (i % 3 - 1), 80 * i, 0.9, tip=(0, 38 * (-1) ** i)) for i in range(6)],
         find("strainer", 0.46, -0.21, 0, 0, 1.0, tip=(0, -90)), tube([[0.46, -0.06, 0], [0.46, 0.0, 0]], 0.004, IRON, sides=5), b(0.04, 0.3, 0.02, -0.7, 0.02, 0, IRON), b(0.04, 0.3, 0.02, 0.7, 0.02, 0, IRON)], merge=True)
     PROPS["rome_street_shrine"] = prop([b(0.7, 0.07, 0.2, 0, 0, 0.1, "#c9b896 r0.8", r=0.01), b(0.6, 0.78, 0.02, 0, 0.07, 0.01, "#5f2219 r0.8"), *[lathe([[0, 0], [0.04, 0], [0.028, 0.03], [0.026, 0.56], [0.04, 0.6], [0, 0.6]], x, 0.07, 0.14, "#d8ccb0 r0.7", sides=12) for x in (-0.28, 0.28)],
-        prism([[-0.38, 0], [0.38, 0], [0, 0.22]], 0.2, 0, 0.7, 0.1, "#d8ccb0 r0.7"), b(0.7, 0.05, 0.2, 0, 0.66, 0.1, "#d8ccb0 r0.7"), tube([[-0.2, 0.12, 0], [-0.1, 0.2, 0], [0, 0.14, 0], [0.1, 0.22, 0], [0.19, 0.16, 0]], 0.014, "#5c7a3a r0.6", y=0.07, z=0.03), sph(0.05, 0.04, 0.02, 0.2, 0.225, 0.03, "#5c7a3a r0.6", sides=8), jar("jug_round", 0.1, 0.07, 0.1, 0.08)], merge=True)
+        prism([[-0.38, 0], [0.38, 0], [0, 0.22]], 0.2, 0, 0.7, 0.1, "#d8ccb0 r0.7"), b(0.7, 0.05, 0.2, 0, 0.66, 0.1, "#d8ccb0 r0.7"), *thing("swag", 0, 0.52, 0.024), jar("jug_round", 0.1, 0.07, 0.1, 0.08)], merge=True)
     PROPS["rome_street_painted"] = prop([], script=S + "painted")
     PROPS["rome_street_shutters"] = prop([], script=S + "shutters")
     PROPS["rome_street_knocker"] = prop([], script=S + "knocker")
@@ -403,7 +394,7 @@ def furniture():
     PROPS["rome_street_fountain"] = prop(fountain(), models=[model("lion_head", 0, 0.76, -0.22, scale=0.85)], script=S + "fountain", merge=True)
     PROPS["rome_street_step"] = prop([s(1.2, 0.18, 0.62, 0, 0, 0, "#a59a84 r0.9", r=0.02), s(1.1, 0.12, 0.5, 0, 0.18, -0.04, "#b1a68f r0.9", r=0.02)], script=S + "bones", merge=True)
     PROPS["rome_street_image"] = prop([*plinth(0.46, 1.05, 0.46), b(0.3, 0.08, 0.012, 0, 0.62, 0.236, "#7a5a30 r0.42 m0.85"), hit(0.4, 0.6, 0.34, 0, 1.05, 0)], models=[{"scene": "res://art/models/rome_bust/rome_bust.glb", "at": [0, 1.05, 0]}], script=S + "image", merge=True)
-    PROPS["rome_street_washing"] = prop([s(0.11, 2.75, 0.11, x, 0, 0, BEAM) for x in (-3.86, 3.62)] + [b(0.34, 0.07, 0.07, x, 2.39, 0, BEAM) for x in (-3.75, 3.72)] + [find("basket", 4.0, 0, 0.35, 0, 1.15)] + [b(0.36, 0.13, 0.26, 4.0, 0.05, 0.35, "#e2d6ba r0.95", r=0.05, turn=[0, 20, 6]), b(0.24, 0.08, 0.2, 4.05, 0.155, 0.33, "#d8a097 r0.95", r=0.035)], script=S + "washing", merge=True)
+    PROPS["rome_street_washing"] = prop([s(0.11, 2.75, 0.11, x, 0, 0, BEAM) for x in (-3.86, 3.62)] + [b(0.34, 0.07, 0.07, x, 2.39, 0, BEAM) for x in (-3.75, 3.72)] + [find("basket", 4.0, 0, 0.35, 0, 1.15)] + [*linen("fold_linen_thick", 3.99, 0.04, 0.35, 12), *linen("fold_cream", 4.01, 0.09, 0.34, -9), *made("Red", 4.0, 0.14, 0.34, 20, 0.8, kit="moby_clothes")], script=S + "washing", merge=True)
     PROPS["rome_street_painter"] = prop([find("pot_cooking", 1.42, 0, 0.35, 0), cyl(0.175, 0.004, 1.42, 0.135, 0.35, "#8c1f17 r0.4"), tube([[0, 0.12, 0], [0.1, 0.36, 0.02]], 0.009, WOOD, x=1.42, z=0.35), find("pot_cooking", 1.72, 0, 0.3, 130, 1.1), cyl(0.19, 0.004, 1.72, 0.15, 0.3, "#e4dcc8 r0.7")], script=S + "painter", merge=True)
     PROPS["rome_street_board"] = prop([b(1.5, 1.0, 0.03, 0, 1.15, 0.015, WOOD), *[b(1.5, 0.05, 0.05, 0, y, 0.03, BEAM) for y in (1.12, 2.13)], *[b(0.05, 1.06, 0.05, x, 1.12, 0.03, BEAM) for x in (-0.75, 0.75)], *tile_roof(1.66, 0.26, 0.09, 0, 2.3, 0)], merge=True)
     PROPS["rome_street_cart"] = prop(cart(), merge=True)
@@ -415,7 +406,7 @@ def furniture():
     PROPS["rome_street_crates"] = prop([hit(0.86, 0.36, 0.44, 0, 0, 0), hit(0.5, 0.34, 0.4, 0.05, 0.36, 0), b(0.58, 0.15, 0.27, 0.02, 0.36, 0.005, STRAW), *heap(["onion"], 20, 0.02, 0.5, 0.005, 0.54, 0.25, 4, 1.15)], models=[model("wooden_crate_01", only=["wooden_crate_01"]), model("wooden_crate_01", 0.02, 0.33, 0, 8, 0.8, only=["wooden_crate_01"])], merge=True)
     PROPS["rome_street_overhead"] = prop(overhead(), merge=True)
     PROPS["rome_street_lean_to"] = prop([*[s(0.12, 2.2, 0.12, x, 0, 2.2, BEAM) for x in (-1.6, 1.6)], b(3.5, 0.12, 0.12, 0, 2.2, 2.2, BEAM), *[b(0.08, 0.08, 2.4, x, 2.42, 1.15, BEAM, turn=[8, 0, 0]) for x in (-1.5, -0.5, 0.5, 1.5)], *tile_roof(3.6, 2.5, 0.42, 0, 2.9, 0),
-        *[b(dice.uniform(0.2, 0.4), 0.004, 0.012, dice.uniform(-1.6, 1.6), 0.002 + 0.002 * (i % 4), dice.uniform(0.1, 2.0), STRAW, turn=[0, dice.uniform(0, 180), 0]) for i in range(130)], b(0.95, 0.42, 0.5, -1.05, 0, 0.35, STRAW, r=0.06, solid=True), b(0.9, 0.4, 0.46, -1.0, 0.42, 0.33, "#a88c50 r0.95", r=0.06)], merge=True)
+        *[b(dice.uniform(0.2, 0.4), 0.004, 0.012, dice.uniform(-1.6, 1.6), 0.002 + 0.002 * (i % 4), dice.uniform(0.1, 2.0), STRAW, turn=[0, dice.uniform(0, 180), 0]) for i in range(130)], s(0.95, 0.42, 0.5, -1.05, 0, 0.35, "none"), *made("basement_straw_bale", -1.05, 0, 0.35, 0, 1.0, kit="basement_straw_bale"), *made("basement_straw_bale", -1.0, 0.44, 0.33, 7, 0.96, kit="basement_straw_bale")], merge=True)
 
 
 def lathe_foot():
@@ -426,15 +417,6 @@ def lathe_foot():
 def lasts(x, y, z):
     """A pair of wooden feet."""
     return [p for side in (-0.05, 0.05) for p in (b(0.075, 0.07, 0.24, x + side, y, z, "#b98a4a r0.6", r=0.032), b(0.06, 0.13, 0.09, x + side, y + 0.02, z - 0.07, "#b98a4a r0.6", r=0.026))]
-
-
-def hide(x, y, z, w, h, mat, seed):
-    r = random.Random(seed + 70)
-    left = [[-w / 2 + r.uniform(-0.03, 0.05), -h * i / 6] for i in range(7)]
-    right = [[w / 2 - r.uniform(-0.03, 0.05), -h * i / 6] for i in range(7)]
-    left[5][0] -= 0.05; right[5][0] += 0.05
-    pts = [[p[0], p[1] + h] for p in left] + [[0, h * 0.09]] + [[p[0], p[1] + h] for p in reversed(right)]
-    return [prism(pts, 0.01, x, y - h, z, mat), b(w * 0.92, 0.03, 0.06, x, y - 0.015, z, mat, r=0.012)]
 
 
 def counter():
@@ -564,7 +546,8 @@ def fountain():
     stone, worn = "#9b917f r0.92", "#aba08b r0.85"
     parts = [s(1.5, 0.12, 1.24, 0, 0, 0.22, stone, r=0.03), *[s(0.16, 0.56, 1.0, x, 0.1, 0.22, worn, r=0.03) for x in (-0.6, 0.6)], *[s(1.36, 0.56, 0.16, 0, 0.1, z, worn, r=0.03) for z in (-0.2, 0.64)], b(1.1, 0.02, 0.8, 0, 0.12, 0.22, "#4a4f48 r0.9"), b(1.06, 0.004, 0.72, 0, 0.5, 0.22, "#4f6a70 r0.04"),
              s(0.52, 1.5, 0.24, 0, 0, -0.34, stone, r=0.025), b(0.66, 0.1, 0.36, 0, 1.46, -0.34, worn, r=0.02), prism([[-0.3, 0], [0.3, 0], [0, 0.16]], 0.3, 0, 1.56, -0.34, worn), tube([[0, 0.98, -0.12], [0, 0.985, 0.0]], 0.017, BRONZE)]
-    parts += [b(0.18, 0.12, 0.004, dice.uniform(-0.5, 0.5), dice.uniform(0.1, 0.4), 0.722, "#5d6b45 r0.95", turn=[0, 0, dice.uniform(0, 90)], shape="sphere", sides=8) for _ in range(9)]
+    [dice.uniform(0, 1) for _ in range(27)] # So that what comes later stays as it was
+    parts += thing("moss_a", -0.42, 0.1, 0.718) + thing("moss_b", 0.38, 0.09, 0.718) + thing("moss_c", 0.02, 0.0, 0.839) + thing("moss_a", 0.678, 0.12, 0.36, 90, 0.8)
     return parts + [b(0.5, 0.06, 0.14, x, 0.655, 0.64, worn, r=0.025) for x in (-0.36, 0.36)]
 
 
@@ -582,10 +565,9 @@ def cart():
 def overhead():
     """Lines of washing high across the street, out of reach. Laid from x -1.9 to 1.9."""
     parts = [tube([[-1.95, 0.1, 0], [-0.9, 0.02, 0], [0, 0, 0], [0.9, 0.02, 0], [1.95, 0.1, 0]], 0.006, "#b79a5c r0.95")]
-    for x, w, h, m in ((-1.35, 0.5, 0.62, LINEN), (-0.7, 0.6, 0.5, "#b7a27a r0.95"), (0.05, 0.62, 0.72, "#d9cba8 r0.95"), (0.75, 0.4, 0.5, "#8f9aa0 r0.95"), (1.35, 0.5, 0.6, "#cbbb94 r0.95")):
-        n = 8
-        parts += [b(w / n + 0.004, h, 0.006, x - w / 2 + w * (i + 0.5) / n, 0.02 - h, 0.018 * math.sin(i * 2.1 + x), m, turn=[0, 28 * math.cos(i * 2.1 + x), 0]) for i in range(n)]
-        parts += [b(0.014, 0.07, 0.022, x + side * w * 0.4, -0.01, 0, WOOD) for side in (-1, 1)]
+    for x, w, m in ((-1.35, 0.78, "tunic_linen"), (-0.7, 0.75, "wash_ochre"), (0.05, 0.98, "wash_linen"), (0.75, 0.8, "tunic_gray"), (1.35, 0.72, "wash_pink")):
+        parts += thing(m, x, 0.022, 0, 0, w)
+        parts += [b(0.014, 0.07, 0.022, x + side * 0.17, -0.01, 0, WOOD) for side in (-1, 1)]
     return parts
 
 
