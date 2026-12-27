@@ -179,8 +179,8 @@
     ]},
     "office80_covered_desk": {"merge": true, "boxes": [
       {"size": [1.7, 0.76, 0.86], "at": [0, 0, 0], "material": "none"},
-      {"size": [1.8, 0.93411, 0.96], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "covered_desk", "fit": [0.81505, 1.0382, 0.72579]},
-      {"size": [1.32037, 0.70598, 0.50806], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "covered_desk__2", "fit": [0.81505, 1.0382, 0.72579]}
+      {"size": [2.0, 0.86853, 1.2], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "covered_desk", "fit": [0.91931, 0.98634, 0.91132]},
+      {"size": [1.48928, 0.67071, 0.63793], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "covered_desk__2", "fit": [0.91931, 0.98634, 0.91132]}
     ]},
     "office80_rug": {"boxes": [
       {"size": [3.4, 0.018, 2.4], "at": [0, 0, 0], "material": "office80_carpet", "radius": 0.008, "solid": false}

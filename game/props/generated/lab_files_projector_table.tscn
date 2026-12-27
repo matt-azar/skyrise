@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 13f8bc4bb7a66cf28d84b9c6af647136 as e6f1c3a6f632006962a2bb98c0279b92
+; built from 1d2c6c4792a35f2dec07436e41da5c64 as ee0e07ffefdaa0dd4f1d134d819d7672
 
 [ext_resource type="Material" path="res://art/materials/airport_card.tres" id="ext_1"]
 
@@ -37,7 +37,7 @@ vertex_color_use_as_albedo = true
 metallic = 0.85
 roughness = 0.35
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u5cif"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5bra0"]
 resource_name = "finish_r90_m00"
 cull_mode = 2
 vertex_color_use_as_albedo = true
@@ -145,7 +145,7 @@ _surfaces = [{
 "format": 34359742511,
 "index_count": 312,
 "index_data": PackedByteArray("AAABAAIAAAACAAMABAAAAAMABAADAAUABgAEAAUABgAFAAcACAAGAAcACAAHAAkACgAIAAkACgAJAAsADAAKAAsADAALAA0ADgAPABAADgARAA8AEgARAA4AEgATABEAFAATABIAFAAVABMAFgAVABQAFgAXABUAGAAXABYAGAAZABcAGgAZABgAGgAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAiACMAIwAiACQAIwAkACUAJQAkACYAJQAmACcAKAApACoAKAAqACsAKwAqACwAKwAsAC0ALgAvADAALgAwADEAMQAwADIAMQAyADMAMwAyADQAMwA0ADUANgA3ADgANgA4ADkAOQA4ADoAOQA6ADsAOwA6ADwAOwA8AD0APQA8AD4APQA+AD8AQABBAB8AQAAfABwAQgBDAEQAQgBEAEUARgBCAEUARgBFAEcASABGAEcASABHAEkASgBIAEkASgBJAEsATABKAEsATABLAE0ATgBMAE0ATgBNAE8AUABRAFIAUABTAFEAVABTAFAAVABVAFMAVgBVAFQAVgBXAFUAWABXAFYAWABZAFcAWgBZAFgAWgBbAFkAXABbAFoAXABdAFsAXgBfAGAAXgBhAF8AYgBjAGQAYgBkAGUAZQBkAGYAZQBmAGcAZwBmAGgAZwBoAGkAagBrAGwAagBsAG0AbQBsAG4AbQBuAG8AcABxAHIAcAByAHMAcwByAHQAcwB0AHUAdQB0AHYAdQB2AHcAdwB2AHgAdwB4AHkAegB7AHwAegB8AH0AfQB8AH4AfQB+AH8AfwB+AIAAfwCAAIEAggCDAGEAggBhAF4A"),
-"material": SubResource("StandardMaterial3D_u5cif"),
+"material": SubResource("StandardMaterial3D_5bra0"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 132,

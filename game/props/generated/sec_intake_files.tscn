@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from e206bb84af90c71f146794b02fc728a5 as 58bd6c1faa3c7b00721a665fa34e956b
+; built from 2128fa10b7c8386f9ce278b8e9297f14 as 58bd6c1faa3c7b00721a665fa34e956b
 
 [ext_resource type="Material" path="res://art/materials/airport_card.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/security/intake/drawers.gd" id="ext_2"]

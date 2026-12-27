@@ -675,25 +675,55 @@ def settee(tone, cloth, long=1.7, deep=.72):
     bpy.context.view_layer.update()
     return shade(out, .16, .55, 20)
 
+
+def cover(over, size, at, tone, high, stiff=1.5, corner=.5, ratio=.62, parts=(66, 48)):
+    """A sheet let fall over some shapes, which are then taken away. `corner` rounds its corners, which would stick out."""
+    ground = box((5, .02, 5), (0, -.02, 0), "#ffffff")
+    cloth = sheet(size, CLOTH + tone, at=(at[0], high, at[1]), parts=parts)
+    for v in cloth.data.vertices:
+        u, w = v.co.x / size[0] * 2, v.co.y / size[1] * 2
+        v.co.x *= math.sqrt(1 - corner * w * w / 2)
+        v.co.y *= math.sqrt(1 - corner * u * u / 2)
+    drape([cloth], [*over, ground], 4.0, stiff, thick=.008)
+    for one in (*over, ground):
+        bpy.data.objects.remove(one)
+    modify(cloth, "DECIMATE", ratio=ratio)
+    modify(cloth, "SOLIDIFY", thickness=.004, offset=1)
+    return sharpen(cloth, 70)
+
+
 def covered_desk():
     """A desk with a typewriter on it under a dust sheet, 1.78 by 1.02 by 0.94."""
-    desk = box((1.66, .75, .82), (0, 0, 0), "#ffffff", r=.02)
-    machine = box((.42, .15, .36), (-.2, .75, .02), "#ffffff", r=.05)
-    carriage = box((.5, .07, .1), (-.2, .89, -.08), "#ffffff", r=.03)
-    ground = box((4, .02, 4), (0, -.02, 0), "#ffffff")
-    cloth = sheet((2.95, 2.12), CLOTH + "#d9d4c6", at=(0, 1.02, 0), parts=(66, 48))
-    grid = bmesh.new()
-    grid.from_mesh(cloth.data)  # Square corners would stick out, so they are cut off round.
-    bmesh.ops.delete(grid, geom=[v for v in grid.verts if (max(0, abs(v.co.x) - .95) / .52) ** 2 + (max(0, abs(v.co.y) - .53) / .53) ** 2 > 1], context="VERTS")
-    grid.to_mesh(cloth.data)
-    grid.free()
-    drape([cloth], [desk, machine, carriage, ground], 4.0, 1.5, thick=.008)
-    for one in (desk, machine, carriage, ground):
-        bpy.data.objects.remove(one)
-    modify(cloth, "DECIMATE", ratio=.62)
-    modify(cloth, "SOLIDIFY", thickness=.004, offset=1)
+    under = [box((1.66, .75, .82), (0, 0, 0), "#ffffff", r=.02), box((.42, .15, .36), (-.2, .75, .02), "#ffffff", r=.05), box((.5, .07, .1), (-.2, .89, -.08), "#ffffff", r=.03)]
+    cloth = cover(under, (2.95, 2.12), (0, 0), "#d9d4c6", 1.02)
     body = [box((.42, .68, .7), (x * .6, .03, 0), OAK + WOODS["dark"], r=.004, steps=1) for x in (-1, 1)]
-    return shade([sharpen(cloth, 70), *body], .14, .6, 20)
+    return shade([cloth, *body], .14, .6, 20)
+
+
+def covered_machine():
+    """A machine tool under a tarpaulin, tied round with rope, about 1.75 by 1.5 by 1.25."""
+    white = "#ffffff"
+    under = [box((1.3, .55, .8), (0, 0, 0), white, r=.03), box((.46, .85, .6), (-.4, .5, 0), white, r=.08), box((.95, .3, .42), (0, 1.1, 0), white, r=.09),
+             box((.2, .3, .22), (.3, .85, .02), white, r=.05), box((.5, .16, .5), (.35, .55, 0), white, r=.03)]
+    cloth = cover(under, (3.5, 3.2), (0, 0), "#7d8a78", 1.5, 3.0, parts=(64, 58), ratio=.6)
+    things = [cloth]
+    for high in (.36, .74):  # Two turns of rope lie on whatever the canvas does there
+        ring, places = [], [p.co for p in cloth.data.vertices]
+        where = cloth.matrix_world
+        for k in range(36):
+            a = math.tau * k / 36
+            way = (math.cos(a), math.sin(a))
+            reach = .1
+            for co in places:
+                at = where @ co
+                x, y, z = at.x, at.z, -at.y
+                along = x * way[0] + z * way[1]
+                if abs(y - high) < .06 and along > 0 and abs(x * way[1] - z * way[0]) < .15:
+                    reach = max(reach, along)
+            ring.append([way[0] * (reach + .012), high + .02 * math.sin(a * 2 + high * 9), way[1] * (reach + .012)])
+        things.append(tube(ring + [ring[0]], .011, CLOTH + "#cbbd94", sides=6, smooth=1))
+    return shade(things, .16, .6, 20)
+
 
 KRAFT = "#c99f68"
 WOODS = {"walnut": "#a8754e", "dark": "#74503c", "oak": "#ffdcb0"}
@@ -717,7 +747,7 @@ def every():
         "crate_gray": lambda: crate("#c9c4b4", seed=3), "chair_green": lambda: padded_chair("#6e4a36", "#2e6a50"), "towel": lambda: towel("#e4dfd1"),
         "laundry_white": lambda: crumple("#e2dccb", seed=2), "laundry_navy": lambda: crumple("#2a3850", .42, 5), "bed_cover": lambda: bed_cover("#24503c", "#e4dfd1"),
         "parcel_brown": lambda: parcel("#b58a58", seed=1), "parcel_tan": lambda: parcel("#c9a878", seed=2), "parcel_gray": lambda: parcel("#a39d86", seed=3),
-        "sack_canvas": lambda: mail_sack("#c0b48e", seed=1), "sack_gray": lambda: mail_sack("#a7a28c", seed=4), "covered_desk": covered_desk, "settee": lambda: settee("#7a5238", "#7a2220"),
+        "sack_canvas": lambda: mail_sack("#c0b48e", seed=1), "sack_gray": lambda: mail_sack("#a7a28c", seed=4), "covered_desk": covered_desk, "covered_machine": covered_machine, "settee": lambda: settee("#7a5238", "#7a2220"),
         "barrow": barrow, "ash_cart": ash_cart, "spares": spares,
     }
     for wood, tone in WOODS.items():

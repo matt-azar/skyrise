@@ -202,7 +202,7 @@ def shelter():
     P["vault_shaft"]=prop([*[b(.05,5.4,.05,k*.24,0,.1,"#8b938a r0.5 m0.5") for k in (-1,1)],*[b(.46,.03,.03,0,.3+i*.3,.1,"#8b938a r0.5 m0.5") for i in range(17)],hit(.6,2.4,.2,0,0,.1)],script=S+"gadget",merge=True)
     P["vault_escape_door"]=prop([hit(1.3,2.2,.2,0,0,0),b(1.3,2.2,.16,0,0,0,DARK,r=.02),b(1.06,1.96,.1,0,.12,.06,GREY,r=.03),*[b(.3,.05,.05,.36,.4+i*.55,.14,"#c23a2c r0.45",turn=[0,0,20]) for i in range(3)],*[cyl(.07,.3,-.55,.45+i*1.1,.1,DARK) for i in (0,1)],*[b(.02,1.9,.006,x,.15,.112,"#58665a r0.9",turn=[0,0,1]) for x in (-.3,.05)],b(.3,.004,.12,.3,0,.4,"wood"),b(.1,.02,.06,.46,0,.4,"#4c3a22 r1")],script=S+"hatch",merge=True)
     P["vault_scope"]=prop([],script=S+"periscope")
-    P["vault_rubble"]=prop([*[stone(i,dice.uniform(.18,.5),dice.uniform(.1,.34),dice.uniform(.18,.45),dice.uniform(-1.0,1.0)*(1-i/40),dice.uniform(-.05,.28)*(1-i/34),dice.uniform(-.6,.6)*(1-i/40),dice.choice([CREAM,"basement_concrete","basement_rock","basement_concrete"]),turn=[dice.uniform(-30,30),dice.uniform(0,90),dice.uniform(-30,30)]) for i in range(26)],hit(1.7,.45,.9,0,0,0)],merge=True)
+    P["vault_rubble"]=prop([*[stone(i,dice.uniform(.18,.5),dice.uniform(.1,.34),dice.uniform(.18,.45),dice.uniform(-1.0,1.0)*(1-i/40),dice.uniform(-.05,.28)*(1-i/34),dice.uniform(-.6,.6)*(1-i/40),dice.choice([CREAM,"basement_concrete","basement_rock","basement_concrete"]),turn=[dice.uniform(-30,30),dice.uniform(0,90),dice.uniform(-30,30)]) for i in range(26)],hit(1.7,.45,.9,0,0,0)],merge=True,lods=True)
     # The hole's ragged edge, 2.2 m wide and 2.2 high: broken marble one side, broken block the other.
     edge=[]
     for i in range(30):
@@ -211,12 +211,12 @@ def shelter():
         elif t<.64: x,y=-1.1+2.2*(t-.36)/.28,2.2
         else: x,y=1.1,2.2*(1-(t-.64)/.36)
         edge.append(stone(i,dice.uniform(.18,.38),dice.uniform(.16,.34),dice.uniform(.24,.46),x+dice.uniform(-.05,.05),max(0,y-.12+dice.uniform(-.05,.05)),dice.uniform(-.06,.06),dice.choice([CREAM,"basement_concrete","basement_concrete","vault_steel"]),turn=[dice.uniform(-25,25),dice.uniform(-25,25),dice.uniform(-35,35)]))
-    P["vault_breach"]=prop(edge,merge=True)
+    P["vault_breach"]=prop(edge,merge=True,lods=True)
     for i in range(5): dice.uniform(0,1),dice.uniform(0,1) # What the lumps in the bucket used to take from the dice.
     P["vault_digging"]=prop([sph(.27,.11,.27,-.45,.215,.15,"basement_concrete"),*[b(.07,.05,.08,-.45+x,.25,.15+z,"basement_concrete",.012,turn=[20+i*17,i*50,0]) for i,(x,z) in enumerate(((-.05,.03),(.04,-.04),(.03,.06)))]],
         [thing("pickaxe",.12,.0,.0,12,1.2,turn=[-7,0,-5]),thing("spade",.52,.0,.02,-14,turn=[-6,0,4]),thing("fire_bucket",-.45,0,.15,30)],merge=True)
     P["vault_lantern"]=prop([lathe([[.036,.09],[.047,.108],[.054,.135],[.053,.16],[.043,.19],[.036,.206]],0,0,0,"glass",16)],[thing("lantern_yellow")],script=S+"switch_lamp",merge=True)
-    P["vault_rock_wall"]=prop([*[stone(i,dice.uniform(.5,1.1),dice.uniform(.4,.9),dice.uniform(.25,.5),-3.3+(i%8)*.94,(i//8)*.62-.1,dice.uniform(-.05,.06),"basement_rock",turn=[dice.uniform(-14,14),dice.uniform(-14,14),dice.uniform(-20,20)]) for i in range(32)]],merge=True)
+    P["vault_rock_wall"]=prop([*[stone(i,dice.uniform(.5,1.1),dice.uniform(.4,.9),dice.uniform(.25,.5),-3.3+(i%8)*.94,(i//8)*.62-.1,dice.uniform(-.05,.06),"basement_rock",turn=[dice.uniform(-14,14),dice.uniform(-14,14),dice.uniform(-20,20)]) for i in range(32)]],merge=True,lods=True)
     P["vault_toys"]=prop(models=[thing("toys")],script=S+"gadget",merge=True)
     P["vault_washline"]=prop([tube([[-2.2,2.1,0],[0,2.02,0],[2.2,2.1,0]],.004,"#d9d5c4 r0.8")],[thing("washing",0,2.02)],merge=True)
     P["vault_shoe_bin"]=prop([b(1.1,.5,.6,0,0,0,"none",solid=True),*[b(1.1,.5,.03,0,0,k*.285,GREY) for k in (-1,1)],*[b(.03,.5,.6,k*.535,0,0,GREY) for k in (-1,1)],b(1.04,.1,.54,0,.02,0,DARK),],[thing("shoes_",dice.uniform(-.4,.4),.12+i*.014,dice.uniform(-.13,.13),kinds=("black","brown","brown","black"),turns=[(-25,25),(0,360),(-20,20)]) for i in range(18)],script=S+"gadget",merge=True)

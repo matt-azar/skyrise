@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from bcd0586aa18438e570b6ff4f21e6dc55 as 988a4d86ceb88d5a9097224a5b9b6340
+; built from c1be32f3d53e472e67f3c5817bfc1f8a as 988a4d86ceb88d5a9097224a5b9b6340
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/secret_lab/signals_lamp.gd" id="ext_2"]

@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from cf664006e33746b326557076da3de46f as 60202fbff063c7e00f3756c786f9ba4f
+; built from 4810cbce8f865f5aadcfdcd151784904 as 60202fbff063c7e00f3756c786f9ba4f
 
 [ext_resource type="Material" path="res://art/materials/lib_model_cloth.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/radio/break_look.gd" id="ext_2"]

@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from cf53e4c05b98b4047354f0e3cda1ed24 as 2478ccea93e53095dd32df8a924d8adf
+; built from bd42c388f716cd20dfb95d08422c88e7 as 2478ccea93e53095dd32df8a924d8adf
 
 [ext_resource type="Material" path="res://art/materials/maple.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/basement/vault/gadget.gd" id="ext_2"]

@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from e0393d649d791786c58d0655190b3fb3 as 2252af4067b3ca3f368b75f70409dd51
+; built from e8be5a37c9ec00b8d92319d9c9c25916 as 2252af4067b3ca3f368b75f70409dd51
 
 [ext_resource type="Material" path="res://art/materials/hospital_birch.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/hospital/ward_rolling.gd" id="ext_2"]

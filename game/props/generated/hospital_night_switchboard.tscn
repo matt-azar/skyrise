@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 9f1f651ebe40ea68954106f285f7e1c1 as 86925974363a025077bf0b5d3e42a018
+; built from 8ba832830ebc6357818070953a5f3a2d as 86925974363a025077bf0b5d3e42a018
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/hospital_birch.tres" id="ext_2"]

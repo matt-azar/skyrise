@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 1c9c97738054429e7cf0fcb4cbab72c3 as e8ebd8b117f45ca0e3c4b969159aab06
+; built from ffb864ded5252f413f40407066c80e2b as e8ebd8b117f45ca0e3c4b969159aab06
 
 [ext_resource type="Material" path="res://art/materials/lib_model_oak.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

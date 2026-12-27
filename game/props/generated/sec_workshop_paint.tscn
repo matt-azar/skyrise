@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 42099e857700b82e5fcfa6cf3685b6bc as 1f81677f067fddf2a7c8c1c998b65205
+; built from 58b6fc38eb4a9694a53f41f00e6038b4 as 1f81677f067fddf2a7c8c1c998b65205
 
 [ext_resource type="Material" path="res://art/materials/airport_card.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/security_iron.tres" id="ext_2"]

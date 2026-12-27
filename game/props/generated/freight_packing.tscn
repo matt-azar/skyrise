@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 2aded1a1a71828acad352eb5e319c241 as e0b540e267c5537f19f56f5862ef16ab
+; built from 7630d9e9df5d8c889035a65c19e8f01a as e0b540e267c5537f19f56f5862ef16ab
 
 [ext_resource type="Material" path="res://art/materials/airport_card.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/basement/freight/packing.gd" id="ext_2"]

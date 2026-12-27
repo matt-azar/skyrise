@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from d70a2b21f5446fae9e5b5261b161892c as 908cce9b7aca90992a3e0889b4b173eb
+; built from d2125b7e396a32d53dbe83f46ab7c7e5 as 908cce9b7aca90992a3e0889b4b173eb
 
 [ext_resource type="Script" path="res://game/props/basement/plant/cupboard.gd" id="ext_1"]
 

@@ -1385,10 +1385,7 @@
     ]},
     "freight_machine": {"merge": true, "boxes": [
       {"size": [2, 0.16, 1.4], "at": [0, 0, 0], "material": "freight_planks", "solid": false},
-      {"size": [1.44, 1.6, 1.44], "at": [-0.25, 0.16, 0], "material": "#7d8a78 r0.98", "solid": false, "shape": "lathe", "points": [[0, 0], [0.62, 0], [0.7, 0.2], [0.72, 0.9], [0.6, 1.3], [0.3, 1.55], [0, 1.6]]},
-      {"size": [0.7, 0.9, 1], "at": [0.6, 0.16, 0], "material": "#87937f r0.98", "solid": false},
-      {"size": [1.96, 1.72, 1.24], "at": [0, 0, 0], "material": "#cbbd94 r0.9", "radius": 0.014, "solid": false, "shape": "tube", "points": [[-0.95, 0.3, 0.62], [-0.3, 1.72, 0.1], [0.5, 1.1, 0.1], [0.98, 0.2, 0.62]], "sides": 8},
-      {"size": [1.96, 1.72, 1.24], "at": [0, 0, 0], "material": "#cbbd94 r0.9", "radius": 0.014, "solid": false, "shape": "tube", "points": [[-0.95, 0.3, -0.62], [-0.3, 1.72, -0.1], [0.5, 1.1, -0.1], [0.98, 0.2, -0.62]], "sides": 8},
+      {"size": [1.95, 1.54476, 1.42], "at": [0, 0.16, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "covered_machine", "fit": [0.90673, 1.0936, 0.86774]},
       {"size": [2, 1.6, 1.4], "at": [0, 0, 0], "material": "none"}
     ]},
     "freight_letter_s": {"merge": true, "boxes": [

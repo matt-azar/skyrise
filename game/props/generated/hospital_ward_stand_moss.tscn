@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from acc3dd24b5899c320a22510725b4c1cc as b934f2a56b372fb382f23047d8dbee5a
+; built from 2ba2fda99394f44d98ba61e8c3e71f16 as b934f2a56b372fb382f23047d8dbee5a
 
 [ext_resource type="Script" path="res://game/props/hospital/ward_stand.gd" id="ext_1"]
 

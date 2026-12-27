@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from b975cccfb4e5ad149ec4537f78f12454 as 88a7bfb3bff58526b582890cdbefb1f0
+; built from a2b038b7fff323d2265ac571b5653159 as bae6cdcc64e10511f36038068de038be
 
 [ext_resource type="Material" path="res://art/materials/airport_card.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/walnut.tres" id="ext_2"]
@@ -28,7 +28,7 @@ vertex_color_use_as_albedo = true
 metallic = 0.85
 roughness = 0.35
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u5cif"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5bra0"]
 resource_name = "finish_r90_m00"
 cull_mode = 2
 vertex_color_use_as_albedo = true
@@ -120,7 +120,7 @@ _surfaces = [{
 "format": 34359742511,
 "index_count": 312,
 "index_data": PackedByteArray("AAABAAIAAAACAAMABAAAAAMABAADAAUABgAEAAUABgAFAAcACAAGAAcACAAHAAkACgAIAAkACgAJAAsADAAKAAsADAALAA0ADgAPABAADgARAA8AEgARAA4AEgATABEAFAATABIAFAAVABMAFgAVABQAFgAXABUAGAAXABYAGAAZABcAGgAZABgAGgAbABkAHAAdAB4AHAAfAB0AHgAdACAAHgAgACEAIQAgACIAIQAiACMAIwAiACQAIwAkACUAJgAnACgAJgAoACkAKQAoACoAKQAqACsALAAtAC4ALAAuAC8ALwAuADAALwAwADEAMQAwADIAMQAyADMAMwAyADQAMwA0ADUANQA0ADYANQA2ADcAOAA5ADoAOAA6ADsAOwA6ADwAOwA8AD0APQA8AD4APQA+AD8AQABBAEIAQABCAEMARABAAEMARABDAEUARgBEAEUARgBFAEcASABGAEcASABHAEkASgBIAEkASgBJAEsATABKAEsATABLAE0ATgBPAFAATgBRAE8AUgBRAE4AUgBTAFEAVABTAFIAVABVAFMAVgBVAFQAVgBXAFUAWABXAFYAWABZAFcAWgBZAFgAWgBbAFkAXABdAF4AXABfAF0AXgBdAGAAXgBgAGEAYQBgAGIAYQBiAGMAYwBiAGQAYwBkAGUAZgBnAGgAZgBoAGkAaQBoAGoAaQBqAGsAawBqAGwAawBsAG0AbgBvAHAAbgBwAHEAcQBwAHIAcQByAHMAcwByAHQAcwB0AHUAdQB0AHYAdQB2AHcAeAB5AHoAeAB6AHsAewB6AHwAewB8AH0AfQB8AH4AfQB+AH8A"),
-"material": SubResource("StandardMaterial3D_u5cif"),
+"material": SubResource("StandardMaterial3D_5bra0"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 128,

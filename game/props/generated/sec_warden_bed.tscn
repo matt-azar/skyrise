@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from fa42ad983c4d5f57603412de82e841e5 as f0a76a03a385ff9cef593ae6394af662
+; built from b95adf78ba51b22c14c301fbd6827219 as f0a76a03a385ff9cef593ae6394af662
 
 [ext_resource type="Material" path="res://art/materials/hotel_brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lib_model_cloth.tres" id="ext_2"]

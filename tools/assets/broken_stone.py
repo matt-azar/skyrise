@@ -23,7 +23,7 @@ def broken(seed, finish):
     mesh = bpy.data.meshes.new("stone")
     work = bmesh.new()
     bmesh.ops.create_cube(work, size=1.0)
-    for _ in range(9):
+    for _ in range(8):
         way = Vector([chance.gauss(0, 1) for _ in range(3)]).normalized()
         reach = sum(abs(c) for c in way) / 2
         cut = bmesh.ops.bisect_plane(work, geom=[*work.verts, *work.edges, *work.faces], plane_co=way * reach * chance.uniform(.6, .84), plane_no=way, clear_outer=True)
@@ -31,7 +31,7 @@ def broken(seed, finish):
         if rim:
             bmesh.ops.edgeloop_fill(work, edges=rim)
     bmesh.ops.triangulate(work, faces=work.faces[:])
-    long = [e for e in work.edges if e.calc_length() > .3]
+    long = [e for e in work.edges if e.calc_length() > .55]
     bmesh.ops.subdivide_edges(work, edges=long, cuts=1, use_grid_fill=True)
     for v in work.verts:
         v.co += Vector([chance.uniform(-.022, .022) for _ in range(3)])
@@ -43,7 +43,7 @@ def broken(seed, finish):
     work.to_mesh(mesh)
     work.free()
     thing = kit._add("stone", mesh, finish, smooth=False)
-    return [bevel(thing, .012, 1, 25)]
+    return [bevel(thing, .012, 1, 38)]
 
 
 if __name__ == "__main__":
