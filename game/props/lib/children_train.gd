@@ -29,10 +29,7 @@ func _ready() -> void:
 		box(Vector3(0.018, 0.003, 0.075), Vector3(-0.66 + i * 0.06, TOP + 0.0015, 0), "#5a3f26 r0.7")
 	# Two tunnels made of books, one at each end of the table
 	for side: float in [-1.0, 1.0]:
-		for z: float in [-0.085, 0.085]:
-			box(Vector3(0.17, 0.14, 0.034), Vector3(side * TUNNEL, TOP + 0.07, z), ["#8e3b32 r0.7", "#22355c r0.7", "#5c7f73 r0.7", "#a8823e r0.7"][int(side + 1) + int(z > 0)])
-		box(Vector3(0.2, 0.034, 0.24), Vector3(side * TUNNEL, TOP + 0.157, 0), "#6e4a6a r0.7" if side > 0 else "#a8823e r0.7").rotation.y = side * 0.06
-		box(Vector3(0.004, 0.13, 0.13), Vector3(side * (TUNNEL + 0.08), TOP + 0.07, 0), "#14110f r1")
+		_tunnel(side)
 	_make_engine()
 	for i: int in MOST:
 		_make_wagon(i)
@@ -43,31 +40,36 @@ func _ready() -> void:
 	_place(0.0)
 
 
+## Two books on their long edges, and one across them.
+func _tunnel(side: float) -> void:
+	var sides := "Red Blue" if side < 0 else "Green Oxblood"
+	for i: int in 2:
+		var z := -0.085 if i == 0 else 0.085
+		# On its front edge, along the track, its spine up.
+		var book := part(LibThings.mesh("books", sides.get_slice(" ", i)), Vector3(side * TUNNEL, TOP, z))
+		var size := book.mesh.get_aabb()
+		book.basis = Basis(Vector3.DOWN, Vector3.FORWARD, Vector3.RIGHT)
+		book.scale = Vector3(0.14 / size.size.x, 1.0, 0.9)
+		book.position += Vector3(0, size.end.x * book.scale.x, size.size.y / 2.0)
+	var roof := part(LibThings.mesh("books", "Plum" if side > 0 else "Ochre"), Vector3(side * TUNNEL, TOP + 0.1405, 0))
+	roof.scale = Vector3(1.45, 1.1, 1.2)
+	roof.rotation.y = side * 0.06 + (PI if side > 0 else 0.0)
+	box(Vector3(0.004, 0.13, 0.13), Vector3(side * (TUNNEL + 0.08), TOP + 0.07, 0), "#14110f r1")
+
+
 func _make_engine() -> void:
 	_engine = pivot(Vector3.ZERO)
-	box(Vector3(0.085, 0.014, 0.05), Vector3(0, 0.022, 0), "#22355c r0.45", _engine)
-	cylinder(0.02, 0.05, Vector3(-0.012, 0.05, 0), "#a33a2c r0.45", _engine).rotation.z = PI / 2
-	box(Vector3(0.032, 0.05, 0.046), Vector3(0.026, 0.054, 0), "#22355c r0.45", _engine)
-	box(Vector3(0.042, 0.006, 0.054), Vector3(0.026, 0.082, 0), "#c39a4a r0.5", _engine)
-	lathe([Vector2(0.006, 0), Vector2(0.006, 0.02), Vector2(0.012, 0.032), Vector2(0, 0.032)], Vector3(-0.026, 0.066, 0), "#1b1a19 r0.5", _engine)
-	_wheels(_engine, 0.03)
-
-
-func _wheels(on: Node3D, wide: float) -> void:
-	for x: float in [-wide, wide]:
-		cylinder(0.0125, 0.058, Vector3(x, 0.0205, 0), "#c79a62 r0.6", on).rotation.x = PI / 2
+	part(LibThings.mesh("train", "Engine"), Vector3.ZERO, _engine)
 
 
 func _make_wagon(i: int) -> void:
 	var wagon := pivot(Vector3.ZERO)
-	box(Vector3(0.076, 0.01, 0.054), Vector3(0, 0.026, 0), "#c79a62 r0.6", wagon)
-	_wheels(wagon, 0.024)
-	box(Vector3(0.022, 0.004, 0.006), Vector3(-0.047, 0.024, 0), "#1b1a19 r0.5", wagon)
+	part(LibThings.mesh("train", "Wagon"), Vector3.ZERO, wagon)
 	var block := pivot(Vector3(0, 0.031 + EDGE / 2, 0), wagon)
 	block.name = "Block"
-	rounded(Vector3.ONE * EDGE, 0.004, Vector3.ZERO, "#d0b487 r0.7", block)
-	for y: float in [-1.0, 1.0]:
-		box(Vector3(EDGE * 0.84, 0.002, 0.001), Vector3(0, y * EDGE * 0.4, EDGE / 2 + 0.0003), "#%s r0.6" % INKS[i % 4], block)
+	var cube := part(LibThings.mesh("train", "Block"), Vector3.ZERO, block)
+	cube.scale = Vector3.ONE * EDGE / 0.052
+	cube.set_surface_override_material(1, Blocks.material("#%s r0.6" % INKS[i % 4]))
 	_letters.append(words("A", 0.04, Vector3(0, 0, EDGE / 2 + 0.001), Color(INKS[i % 4]), "serif_bold", block))
 	_wagons.append(wagon)
 

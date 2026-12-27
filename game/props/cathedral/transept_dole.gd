@@ -31,8 +31,8 @@ func _ready() -> void:
 	_show()
 
 
-static func loaf() -> ArrayMesh:
-	return Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.06, 0), Vector2(0.075, 0.015), Vector2(0.074, 0.035), Vector2(0.055, 0.06), Vector2(0.028, 0.072), Vector2(0, 0.075)]), Blocks.material("#a86a32 r0.85"), 14)
+static func loaf() -> Mesh:
+	return LibThings.cathedral("loaves", "Bun")
 
 
 func swing(now: bool) -> void:

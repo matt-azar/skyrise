@@ -6,13 +6,8 @@
     "jazz_band_piano": {"script": "res://game/props/jazz_club/band/lull_band_piano.gd", "boxes": [
     ]},
     "jazz_band_horn": {"merge": true, "lods": true, "script": "res://game/props/jazz_club/band/lull_band_chair.gd", "boxes": [
-      {"size": [0.31, 0.44, 0.3], "at": [0, 0, 0], "material": "jazz_wood_loose", "radius": 0.012, "solid": false, "shape": "tube", "points": [[-0.15, 0, 0.15], [-0.155, 0.44, 0.13]], "sides": 8},
-      {"size": [0.31, 0.44, 0.3], "at": [0, 0, 0], "material": "jazz_wood_loose", "radius": 0.012, "solid": false, "shape": "tube", "points": [[0.15, 0, 0.15], [0.155, 0.44, 0.13]], "sides": 8},
-      {"size": [0.34, 0.89, 0.47], "at": [0, 0, 0], "material": "jazz_wood_loose", "radius": 0.0125, "solid": false, "shape": "tube", "points": [[-0.17, 0, -0.19], [-0.165, 0.45, -0.15], [-0.17, 0.72, -0.2], [-0.135, 0.85, -0.225], [0, 0.89, -0.235], [0.135, 0.85, -0.225], [0.17, 0.72, -0.2], [0.165, 0.45, -0.15], [0.17, 0, -0.19]], "sides": 8},
-      {"size": [0.2, 0.78, 0.426], "at": [0, 0, 0], "material": "jazz_wood_loose", "radius": 0.009, "solid": false, "shape": "tube", "points": [[-0.1, 0.45, -0.155], [-0.1, 0.66, -0.19], [0, 0.78, -0.213], [0.1, 0.66, -0.19], [0.1, 0.45, -0.155]], "sides": 8},
-      {"size": [0.3, 0.01, 0.3], "at": [0, 0.22, 0], "material": "jazz_wood_loose", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0.15, 0, 0], [0.1427, 0, 0.0464], [0.1214, 0, 0.0882], [0.0882, 0, 0.1214], [0.0464, 0, 0.1427], [0, 0, 0.15], [-0.0464, 0, 0.1427], [-0.0882, 0, 0.1214], [-0.1214, 0, 0.0882], [-0.1427, 0, 0.0464], [-0.15, 0, 0], [-0.1427, 0, -0.0464], [-0.1214, 0, -0.0882], [-0.0882, 0, -0.1214], [-0.0464, 0, -0.1427], [0, 0, -0.15], [0.0464, 0, -0.1427], [0.0882, 0, -0.1214], [0.1214, 0, -0.0882], [0.1427, 0, -0.0464], [0.15, 0, 0]], "sides": 8},
-      {"size": [0.4, 0.034, 0.4], "at": [0, 0.425, 0], "material": "jazz_wood_loose", "solid": false, "shape": "lathe", "points": [[0, 0], [0.19, 0], [0.2, 0.01], [0.2, 0.026], [0.19, 0.034], [0, 0.034]], "sides": 28},
-      {"size": [0.34, 0.026, 0.34], "at": [0, 0.455, 0], "material": "#8a4330 r0.5", "solid": false, "shape": "lathe", "points": [[0, 0], [0.165, 0], [0.17, 0.01], [0.15, 0.02], [0, 0.026]], "sides": 28},
+      {"shape": "model", "scene": "res://art/models/jazz_bentwood/jazz_bentwood.gltf", "only": "Frame", "size": [0.42772, 0.91648, 0.4978], "at": [0, 0, 0], "material": "none", "solid": false},
+      {"size": [0.376, 0.045, 0.376], "at": [0, 0.446, 0], "material": "#8a4330 r0.5", "solid": false, "shape": "lathe", "points": [[0.18, 0], [0.188, 0.012], [0.182, 0.028], [0.15, 0.04], [0, 0.045]], "sides": 26},
       {"size": [0.36, 0.86, 0.4], "at": [0, 0, -0.03], "material": "none"},
       {"size": [0.62, 0.8, 0.02], "at": [0, 0.03, 0.622], "material": "jazz_lacquer"},
       {"size": [0.64, 0.03, 0.06], "at": [0, 0, 0.61], "material": "#c77a55 r0.3 m0.9", "radius": 0.006, "solid": false},
@@ -29,13 +24,8 @@
       {"size": [0.024, 0.014, 0.024], "at": [-0.16, 1.19, 0.55], "material": "#b8924e r0.32 m0.9", "solid": false, "shape": "lathe", "points": [[0, 0], [0.012, 0.002], [0.008, 0.012], [0, 0.014]], "sides": 12}
     ]},
     "jazz_band_guitar": {"merge": true, "lods": true, "script": "res://game/props/jazz_club/band/lull_band_chair.gd", "boxes": [
-      {"size": [0.31, 0.44, 0.3], "at": [0, 0, 0], "material": "jazz_wood_loose", "radius": 0.012, "solid": false, "shape": "tube", "points": [[-0.15, 0, 0.15], [-0.155, 0.44, 0.13]], "sides": 8},
-      {"size": [0.31, 0.44, 0.3], "at": [0, 0, 0], "material": "jazz_wood_loose", "radius": 0.012, "solid": false, "shape": "tube", "points": [[0.15, 0, 0.15], [0.155, 0.44, 0.13]], "sides": 8},
-      {"size": [0.34, 0.89, 0.47], "at": [0, 0, 0], "material": "jazz_wood_loose", "radius": 0.0125, "solid": false, "shape": "tube", "points": [[-0.17, 0, -0.19], [-0.165, 0.45, -0.15], [-0.17, 0.72, -0.2], [-0.135, 0.85, -0.225], [0, 0.89, -0.235], [0.135, 0.85, -0.225], [0.17, 0.72, -0.2], [0.165, 0.45, -0.15], [0.17, 0, -0.19]], "sides": 8},
-      {"size": [0.2, 0.78, 0.426], "at": [0, 0, 0], "material": "jazz_wood_loose", "radius": 0.009, "solid": false, "shape": "tube", "points": [[-0.1, 0.45, -0.155], [-0.1, 0.66, -0.19], [0, 0.78, -0.213], [0.1, 0.66, -0.19], [0.1, 0.45, -0.155]], "sides": 8},
-      {"size": [0.3, 0.01, 0.3], "at": [0, 0.22, 0], "material": "jazz_wood_loose", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0.15, 0, 0], [0.1427, 0, 0.0464], [0.1214, 0, 0.0882], [0.0882, 0, 0.1214], [0.0464, 0, 0.1427], [0, 0, 0.15], [-0.0464, 0, 0.1427], [-0.0882, 0, 0.1214], [-0.1214, 0, 0.0882], [-0.1427, 0, 0.0464], [-0.15, 0, 0], [-0.1427, 0, -0.0464], [-0.1214, 0, -0.0882], [-0.0882, 0, -0.1214], [-0.0464, 0, -0.1427], [0, 0, -0.15], [0.0464, 0, -0.1427], [0.0882, 0, -0.1214], [0.1214, 0, -0.0882], [0.1427, 0, -0.0464], [0.15, 0, 0]], "sides": 8},
-      {"size": [0.4, 0.034, 0.4], "at": [0, 0.425, 0], "material": "jazz_wood_loose", "solid": false, "shape": "lathe", "points": [[0, 0], [0.19, 0], [0.2, 0.01], [0.2, 0.026], [0.19, 0.034], [0, 0.034]], "sides": 28},
-      {"size": [0.34, 0.026, 0.34], "at": [0, 0.455, 0], "material": "#8a4330 r0.5", "solid": false, "shape": "lathe", "points": [[0, 0], [0.165, 0], [0.17, 0.01], [0.15, 0.02], [0, 0.026]], "sides": 28},
+      {"shape": "model", "scene": "res://art/models/jazz_bentwood/jazz_bentwood.gltf", "only": "Frame", "size": [0.42772, 0.91648, 0.4978], "at": [0, 0, 0], "material": "none", "solid": false},
+      {"size": [0.376, 0.045, 0.376], "at": [0, 0.446, 0], "material": "#8a4330 r0.5", "solid": false, "shape": "lathe", "points": [[0.18, 0], [0.188, 0.012], [0.182, 0.028], [0.15, 0.04], [0, 0.045]], "sides": 26},
       {"size": [0.36, 0.86, 0.4], "at": [0, 0, -0.03], "material": "none"},
       {"size": [0.01, 0.96, 0.01], "at": [0.13, 0, 0.77], "material": "#2b2a2b r0.55 m0.6", "radius": 0.009, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.96, 0]], "sides": 8},
       {"size": [0.032, 0.054, 0.032], "at": [0.13, 0.55, 0.77], "material": "#b8924e r0.32 m0.9", "solid": false, "shape": "lathe", "points": [[0.012, 0], [0.016, 0.004], [0.016, 0.05], [0.012, 0.054]], "sides": 12},

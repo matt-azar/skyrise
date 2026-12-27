@@ -129,10 +129,7 @@ PROPS["jazz_back_board"] = prop(board, script=B + "board")
 BENCH_W = 1.5
 shoe = [b(BENCH_W, 0.035, 0.34, 0, 0.415, 0, PINE, r=0.008, solid=True), b(BENCH_W, 0.02, 0.32, 0, 0.12, 0, PINE)]
 shoe += [b(0.03, 0.42, 0.32, x, 0, 0, PINE, solid=True) for x in (-0.72, 0.72)]
-for i, c in enumerate(["#3a2018 r0.4", "#17151a r0.3", "#6b3a22 r0.5", "#d9cfb4 r0.6"]): # Other people's street shoes.
-    for s_ in (-1, 1):
-        x = -0.52 + i * 0.35 + s_ * 0.05
-        shoe += [sph(0.08, 0.06, 0.17, x, 0.143, 0.05, c, sides=12), sph(0.07, 0.085, 0.13, x, 0.143, -0.06, c, sides=12), b(0.074, 0.012, 0.25, x, 0.14, 0, "#17120f r0.8", r=0.004)]
+shoe += [worn(name, -0.52 + i * 0.35, 0.14, 0.0, [4, -7, 2, 9][i]) for i, name in enumerate(["ShoesBrown", "ShoesBlack", "ShoesTan", "ShoesCream"])] # Other people's street shoes.
 PROPS["jazz_back_shoes"] = prop(shoe, script=B + "shoes")
 
 PLANKS = ["#c29a62 r0.32", "#b98f56 r0.34", "#caa46e r0.32", "#bd955c r0.36"]
@@ -199,16 +196,14 @@ PROPS["jazz_back_icebox"] = prop(ice, script=B + "icebox")
 PROPS["jazz_back_piano"] = prop([], scene="res://game/music/upright_piano.tscn")
 
 # Seats: nothing matches.
-PROPS["jazz_back_sofa"] = prop([hit(1.5, 0.42, 0.6, 0, 0, 0), b(0.7, 0.02, 0.5, 0.36, 0.42, 0.0, "#d9694f r1", r=0.008, turn=[0, 5, 0]), b(0.36, 0.3, 0.1, -0.5, 0.43, -0.12, "#c9b98f r1", r=0.045, turn=[-18, 12, 0])], [model("Sofa_01")], seats=[{"at": [-0.36, 0.42, 0.05], "size": [0.72, 0.85, 0.65]}, {"at": [0.36, 0.42, 0.05], "size": [0.72, 0.85, 0.65]}])
+PROPS["jazz_back_sofa"] = prop([hit(1.5, 0.42, 0.6, 0, 0, 0), shaped("ThrowCoral", 0.36, 0.425, 0.0, 5), shaped("CushionTan", -0.5, 0.58, -0.13, turn=[68, 12, 0], lean=True)], [model("Sofa_01")], seats=[{"at": [-0.36, 0.42, 0.05], "size": [0.72, 0.85, 0.65]}, {"at": [0.36, 0.42, 0.05], "size": [0.72, 0.85, 0.65]}])
 PROPS["jazz_back_armchair"] = prop([hit(0.78, 0.5, 0.74, 0, 0, 0)], [model("ArmChair_01")], seats=[{"at": [0, 0.46, 0.06], "size": [0.8, 1.05, 0.76]}])
 PROPS["jazz_back_chair_green"] = prop([hit(0.6, 0.45, 0.56, 0, 0, -0.03)], [model("GreenChair_01")], seats=[{"at": [0, 0.47, 0.02], "size": [0.66, 1.05, 0.64]}])
 stool = [lathe([[0.15, 0], [0.165, 0.008], [0.165, 0.024], [0.15, 0.032], [0, 0.028]], 0, 0.42, 0, "#8a5f3a r0.6", sides=24), hit(0.34, 0.43, 0.34, 0, 0, 0)]
 stool += [tube([[x, 0, z], [x * 0.72, 0.43, z * 0.72]], 0.015, "#7a5330 r0.6", sides=8) for x in (-0.15, 0.15) for z in (-0.15, 0.15)]
 stool += [tube([[-0.13, 0.16 + h, z], [0.13, 0.16 + h, z]] if h else [[z, 0.16, -0.13], [z, 0.16, 0.13]], 0.009, "#7a5330 r0.6", sides=6) for h in (0, 0.06) for z in (-0.13, 0.13)]
 PROPS["jazz_back_stool"] = prop(stool, seats=[{"at": [0, 0.45, 0], "size": [0.42, 0.5, 0.42]}])
-bent = "#3a2018 r0.35" # A bentwood chair from the hall.
-PROPS["jazz_back_chair_bent"] = prop([cyl(0.4, 0.03, 0, 0.44, 0, bent, solid=True), cyl(0.35, 0.012, 0, 0.468, 0, "#c9a26a r0.8"), tube([[-0.17, 0.46, -0.13], [-0.19, 0.8, -0.2], [-0.12, 0.95, -0.23], [0, 0.985, -0.24], [0.12, 0.95, -0.23], [0.19, 0.8, -0.2], [0.17, 0.46, -0.13]], 0.013, bent, sides=10),
-    tube([[-0.09, 0.46, -0.17], [-0.1, 0.72, -0.2], [0, 0.82, -0.215], [0.1, 0.72, -0.2], [0.09, 0.46, -0.17]], 0.009, bent), *[tube([[x, 0, z], [x * 0.78, 0.45, z * 0.78]], 0.015, bent) for x in (-0.18, 0.18) for z in (-0.18, 0.18)], lathe([[0.145, 0], [0.155, 0.006], [0.145, 0.012]], 0, 0.2, 0, bent, sides=20)], seats=[{"at": [0, 0.48, 0.02], "size": [0.44, 0.98, 0.46]}])
+PROPS["jazz_back_chair_bent"] = prop([*cafe_chair(), hit(0.4, 0.45, 0.4, 0, 0, 0), lathe([[0, 0], [0.165, 0], [0.165, 0.005], [0, 0.007]], 0, 0.446, 0, "#c9a26a r0.8", sides=26)], merge=True, seats=[{"at": [0, 0.48, 0.02], "size": [0.44, 0.98, 0.46]}]) # A chair from the hall, with a cane seat.
 PROPS["jazz_back_card_table"] = prop([s(0.8, 0.03, 0.8, 0, 0.7, 0, OAK, r=0.01), b(0.72, 0.004, 0.72, 0, 0.729, 0, "#3f5a48 r1"), *[tube([[x, 0, z], [x * 0.94, 0.7, z * 0.94]], 0.018, OAK) for x in (-0.35, 0.35) for z in (-0.35, 0.35)], hit(0.7, 0.7, 0.7, 0, 0, 0)])
 PROPS["jazz_back_checkers"] = prop([], script="basement/vault/checkers")
 low = [s(1.0, 0.035, 0.5, 0, 0.4, 0, OAK, r=0.01), b(0.9, 0.02, 0.4, 0, 0.14, 0, OAK), *[b(0.05, 0.4, 0.05, x, 0, z, OAK) for x in (-0.44, 0.44) for z in (-0.19, 0.19)], hit(0.9, 0.38, 0.4, 0, 0, 0)]
@@ -223,19 +218,19 @@ PROPS["jazz_back_stand"] = prop(stand)
 PROPS["jazz_back_lamp"] = prop([cyl(0.3, 0.025, 0, 0, 0, BRASS_PAINT, solid=True), cyl(0.022, 1.42, 0, 0.02, 0, BRASS_PAINT), lathe([[0.215, 0], [0.13, 0.24], [0.125, 0.238], [0.205, 0.002]], 0, 1.36, 0, SHADE, sides=28), lathe([[0.217, 0], [0.221, 0.006], [0.215, 0.014]], 0, 1.357, 0, CORAL, sides=28), sph(0.06, 0.08, 0.06, 0, 1.42, 0, GLASS_BULB, sides=12), tube([[0.07, 1.36, 0], [0.07, 1.24, 0]], 0.0025, BRASS_PAINT, sides=5), hit(0.12, 1.3, 0.12, 0, 0, 0)])
 # A clothesline over the ironing board: socks and an undershirt.
 LINE = [[-1.0, 0, 0], [-0.5, -0.05, 0], [0, -0.07, 0], [0.5, -0.05, 0], [1.0, 0, 0]]
+line = lambda x: -0.07 * (1 - abs(x) ** 1.6) # How far it sags at x.
+peg = lambda x: b(0.012, 0.05, 0.016, x, line(x) - 0.022, 0, PINE)
 wash = [tube(LINE, 0.003, "#d9cfb4 r0.9", sides=5)]
-for i, (x, c) in enumerate([(-0.8, "#18203f r0.95"), (-0.68, "#18203f r0.95"), (0.52, "#7a2430 r0.95"), (0.64, "#7a2430 r0.95"), (0.76, "#4f6a58 r0.95")]):
-    y = -0.03 - 0.012 * (1 - abs(x)) - 0.03
-    wash += [tube([[x, y, 0], [x + 0.004, y - 0.2, 0.004], [x + 0.012, y - 0.26, 0.012], [x + 0.085, y - 0.29, 0.018]], 0.031, c, sides=10), b(0.012, 0.05, 0.016, x, y + 0.005, 0, PINE)]
-wash += [prism([[-0.2, -0.52], [0.2, -0.52], [0.2, -0.14], [0.3, -0.2], [0.34, -0.1], [0.2, 0.0], [0.09, 0.0], [0.05, -0.08], [-0.05, -0.08], [-0.09, 0.0], [-0.2, 0.0], [-0.34, -0.1], [-0.3, -0.2], [-0.2, -0.14]], 0.02, -0.26, -0.06, 0, "#efe9da r0.95")]
-wash += [b(0.24, 0.24, 0.004, 0.24, -0.3, 0, "#d9694f r0.95", turn=[0, 0, 2])] + [b(0.012, 0.05, 0.016, x, -0.085, 0, PINE) for x in (-0.44, -0.1, 0.14, 0.34)]
+for x, name in ((-0.8, "SockNavy"), (-0.68, "SockNavy"), (0.52, "SockRed"), (0.64, "SockRed"), (0.78, "SockGreen")):
+    wash += [worn(name, x, line(x) + 0.006, 0, 4 * math.sin(x * 40), hung=True), peg(x)]
+wash += [worn("Undershirt", -0.26, line(-0.3) + 0.006, 0, hung=True), peg(-0.38), peg(-0.14), worn("Hanky", 0.24, line(0.24) + 0.008, 0, hung=True), peg(0.13), peg(0.35)]
 PROPS["jazz_back_clothesline"] = prop(wash)
 
 # --- The corridor
 
 PROPS["jazz_back_sign_in"] = prop([b(0.42, 0.5, 0.016, 0, -0.25, 0.0, OAK), b(0.36, 0.44, 0.002, -0.005, -0.215, 0.009, "#ece4cc r0.9"), *[b(0.32, 0.0008, 0.0008, -0.01, 0.155 - i * 0.0272, 0.0105, "#8a9aa8 r0.9") for i in range(14)], b(0.06, 0.02, 0.012, 0, 0.225, 0.014, NICKEL, r=0.004)], script=B + "sign_in")
 PROPS["jazz_back_hall_bench"] = prop([s(1.3, 0.04, 0.3, 0, 0.42, 0, PINE, r=0.01), *[b(0.05, 0.42, 0.26, x, 0, 0, PINE, solid=True) for x in (-0.55, 0.55)], b(1.1, 0.08, 0.02, 0, 0.3, 0, PINE), b(1.4, 0.12, 0.02, 0, 1.62, -0.135, OAK), *[tube([[x, 1.68, -0.12], [x, 1.66, -0.06], [x, 1.7, -0.045]], 0.007, BRASS_PAINT) for x in (-0.55, -0.28, 0, 0.28, 0.55)],
-    lathe([[0.13, 0], [0.135, 0.005], [0.085, 0.012], [0.08, 0.08], [0.05, 0.1], [0, 0.09]], 0.28, 1.6, -0.03, "#3a3434 r0.95", turn=[62, 0, 0], sides=22), tube([[-0.28, 1.66, -0.05], [-0.31, 1.4, -0.06], [-0.3, 1.1, -0.06], [-0.27, 0.92, -0.07]], 0.03, "#d9694f r1", sides=8), tube([[-0.28, 1.66, -0.05], [-0.24, 1.35, -0.06], [-0.23, 1.0, -0.07]], 0.028, "#d9694f r1", sides=8), tube([[0.75, 0.0, 0.02], [0.76, 0.86, -0.1], [0.76, 0.91, -0.1], [0.76, 0.93, -0.07], [0.76, 0.9, -0.04]], 0.011, "#2c1c14 r0.4")],
+    worn("HatBlack", 0.28, 1.63, -0.05, turn=[70, 0, 0], lean=True), worn("Scarf", -0.28, 1.695, -0.07, hung=True), tube([[0.75, 0.0, 0.02], [0.76, 0.86, -0.1], [0.76, 0.91, -0.1], [0.76, 0.93, -0.07], [0.76, 0.9, -0.04]], 0.011, "#2c1c14 r0.4")],
     seats=[{"at": [-0.32, 0.46, 0], "size": [0.6, 0.6, 0.4]}, {"at": [0.32, 0.46, 0], "size": [0.6, 0.6, 0.4]}])
 PROPS["jazz_back_buckets"] = prop([b(0.72, 0.09, 0.02, 0, 1.3, 0.01, "#a5382c r0.5"), *[q for x in (-0.22, 0.22) for q in (tube([[x, 1.33, 0.02], [x, 1.32, 0.08], [x, 1.35, 0.09]], 0.007, IRON), lathe([[0.09, 0], [0.13, 0.22], [0.125, 0.22], [0.086, 0.01], [0, 0.01]], x, 0.94, 0.14, "#a5382c r0.45", sides=22), cyl(0.23, 0.01, x, 1.12, 0.14, "#c9b27a r1"), tube([[x - 0.125, 1.15, 0.14], [x - 0.07, 1.29, 0.1], [x, 1.33, 0.085], [x + 0.07, 1.29, 0.1], [x + 0.125, 1.15, 0.14]], 0.004, IRON, sides=6))]])
 
@@ -258,7 +253,7 @@ PROPS["jazz_back_gramophone"] = prop(gram, script=B + "gramophone")
 shelf = [*[s(0.03, 0.8, 0.34, x, 0, 0, IV) for x in (-0.5, 0.5)], *[b(1.0, 0.025, 0.34, 0, y, 0, IV, solid=True) for y in (0.05, 0.4)], s(1.06, 0.03, 0.36, 0, 0.8, 0, "#e9dfc6 r0.25", r=0.008), b(1.0, 0.76, 0.012, 0, 0.04, -0.16, CORAL_WALL)]
 shelf += [*[b(0.035, 0.2, 0.15, -0.42 + i * 0.045, 0.425, -0.04, c) for i, c in enumerate(["#7a2430 r0.7", "#18203f r0.7", "#c9a24a r0.7", "#4f6a58 r0.7", "#e6dabd r0.8", "#7a2430 r0.7"])], b(0.36, 0.14, 0.24, 0.24, 0.425, 0, "#b08a5a r0.8", r=0.01)]
 PROPS["jazz_back_shelf"] = prop(shelf)
-PROPS["jazz_back_chaise"] = prop([s(1.96, 0.45, 0.84, 0, 0, -0.03, "none"), b(0.5, 0.12, 0.34, -0.66, 0.5, 0, "#d9694f r0.95", r=0.05), b(0.9, 0.03, 0.8, 0.42, 0.46, 0.01, "#18203f r1", r=0.012), b(0.9, 0.3, 0.02, 0.42, 0.18, 0.395, "#18203f r1")], [model("vintage_day_bed")], script=B + "chaise", seats=[{"at": [0.35, 0.5, 0.0], "size": [1.2, 0.9, 0.8]}])
+PROPS["jazz_back_chaise"] = prop([s(1.96, 0.45, 0.84, 0, 0, -0.03, "none"), shaped("PillowCoral", -0.66, 0.49, 0, 90), shaped("SpreadChaise", 0.42, 0.47, 0.0, hung=False)], [model("vintage_day_bed")], script=B + "chaise", seats=[{"at": [0.35, 0.5, 0.0], "size": [1.2, 0.9, 0.8]}])
 PROPS["jazz_back_side_table"] = prop([hit(0.34, 0.74, 0.34, 0, 0, 0)], [model("side_table_tall_01")])
 PROPS["jazz_back_nightstand"] = prop([hit(0.56, 0.7, 0.42, 0, 0, 0)], [model("ClassicNightstand_01")])
 PROPS["jazz_back_gift_table"] = prop([s(1.2, 0.03, 0.42, 0, 0.72, 0, "#e9dfc6 r0.25", r=0.01), b(1.1, 0.07, 0.36, 0, 0.655, 0, IV), *[tube([[x, 0.66, z], [x * 1.02, 0.3, z * 1.05], [x * 0.98, 0, z]], 0.016, IV) for x in (-0.52, 0.52) for z in (-0.15, 0.15)], hit(1.1, 0.7, 0.36, 0, 0, 0), b(0.24, 0.004, 0.19, 0.0, 0.75, 0.05, "#c9b98f r0.9", turn=[0, 8, 0])])

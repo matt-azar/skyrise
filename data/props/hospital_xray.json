@@ -36,7 +36,7 @@
       {"size": [3.3, 0.07, 0.11], "at": [0.35, 3.41, -0.62], "material": "#f3f1ea r0.18", "radius": 0.012, "solid": false},
       {"size": [3.3, 0.014, 0.02], "at": [0.35, 3.396, -0.655], "material": "#b9bcbc r0.28 m0.85", "radius": 0.004, "solid": false},
       {"size": [3.3, 0.014, 0.02], "at": [0.35, 3.396, -0.585], "material": "#b9bcbc r0.28 m0.85", "radius": 0.004, "solid": false},
-      {"size": [0.4, 0.07, 0.46], "at": [-0.78, 0.792, 0], "material": "#e9e5d8 r0.95", "radius": 0.034, "solid": false},
+      {"size": [0.47886, 0.125311, 0.47886], "at": [-0.78, 0.79, 0], "material": "none", "turn": [0, 90, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "pillow"},
       {"size": [0.32, 0.012, 0.5], "at": [-0.78, 0.858, 0], "material": "#dfd8c4 r0.95", "radius": 0.006, "solid": false},
       {"size": [0.3, 0.05, 0.44], "at": [0.8, 0.792, 0], "material": "#e9e5d8 r0.95", "radius": 0.012, "solid": false},
       {"size": [0.302, 0.01, 0.442], "at": [0.8, 0.808, 0], "material": "#17307f r0.22", "radius": 0.004, "solid": false},
@@ -719,7 +719,7 @@
       {"size": [0.03, 0.012, 0.03], "at": [0.19, 0, 0.19], "material": "#1c1a19 r0.8", "solid": false, "shape": "cylinder"}
     ]},
     "hospital_xray_stool": {"merge": true, "seats": [{"at": [0, 0.59, 0], "size": [0.5, 1.0, 0.8]}], "boxes": [
-      {"size": [0.34, 0.05, 0.34], "at": [0, 0.54, 0], "material": "#4c1712 r0.5", "solid": false, "shape": "cylinder"},
+      {"size": [0.344, 0.054, 0.344], "at": [0, 0.54, 0], "material": "#4c1712 r0.5", "solid": false, "shape": "lathe", "points": [[0, 0], [0.155, 0], [0.17, 0.01], [0.172, 0.026], [0.16, 0.042], [0.11, 0.05], [0, 0.054]], "sides": 32},
       {"size": [0.35, 0.014, 0.35], "at": [0, 0.53, 0], "material": "#b9bcbc r0.28 m0.85", "solid": false, "shape": "cylinder"},
       {"size": [0.3, 0.56, 0.3], "at": [0, 0, 0], "material": "none"},
       {"size": [0.04, 0.42, 0.04], "at": [0, 0.12, 0], "material": "#b9bcbc r0.28 m0.85", "solid": false, "shape": "cylinder"},

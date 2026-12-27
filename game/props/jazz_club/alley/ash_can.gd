@@ -21,9 +21,7 @@ var _busy := false
 func _ready() -> void:
 	remember()
 	_lid = pivot(Vector3.ZERO)
-	var zinc := "#6f7376 r0.5 m0.7"
-	lathe([Vector2(0.262, 0.0), Vector2(0.265, 0.03), Vector2(0.255, 0.036), Vector2(0.2, 0.05), Vector2(0.19, 0.06), Vector2(0.08, 0.078), Vector2(0, 0.08)], Vector3.ZERO, zinc, _lid)
-	tube([Vector3(-0.07, 0.075, 0), Vector3(-0.055, 0.105, 0), Vector3(0.055, 0.105, 0), Vector3(0.07, 0.075, 0)], 0.007, "#2b2a2b r0.55 m0.6", _lid)
+	part(LullShapes.mesh("AshLid"), Vector3(0, 0.014, 0), _lid)
 	_fill()
 	_use = handle("", Vector3(0.52, 0.16, 0.52), Vector3(0, 0.66, 0), func(_by: Player) -> void: _toggle())
 	_look = handle("Look inside", Vector3(0.44, 0.1, 0.44), Vector3(0, 0.6, 0), func(_by: Player) -> void: Captions.say(self, FINDS[inside], 4.0))
@@ -46,7 +44,7 @@ func _fill() -> void:
 			part(Shapes.sphere(Vector3(0.05, 0.014, 0.036), Blocks.material("#cfc6ae r0.6"), 10), Vector3(0.1, 0.004, 0), fish)
 	elif inside == "paper":
 		for k: int in 9:
-			part(Shapes.sphere(Vector3(0.09, 0.08, 0.085), Blocks.material(["#e8dfc8 r0.95", "#ddd2b6 r0.95", "#efe8d6 r0.95"][k % 3] as String), 5), Vector3(dice.randf_range(-0.13, 0.13), 0.05 + dice.randf() * 0.04, dice.randf_range(-0.13, 0.13)), heap)
+			part(LullShapes.mesh("PaperA" if k % 2 == 0 else "PaperB"), Vector3(dice.randf_range(-0.13, 0.13), 0.02 + dice.randf() * 0.03, dice.randf_range(-0.13, 0.13)), heap).rotation.y = k * 1.7
 
 
 func _toggle() -> void:

@@ -176,7 +176,10 @@ func _on_egg(player: Player) -> void:
 func _make_toaster() -> void:
 	_slices = pivot(TOASTER + Vector3(0, 0.06, 0))
 	for side: float in [-1.0, 1.0]:
-		rounded(Vector3(0.105, 0.1, 0.013), 0.006, Vector3(0, 0.05, side * 0.026), "#c08a48 r0.85", _slices)
+		var slice := (load(HospitalNightFood.BREAD) as PackedScene).instantiate() as Node3D
+		slice.position = Vector3(0, 0, side * 0.026)
+		slice.scale = Vector3.ONE * 0.95
+		_slices.add_child(slice)
 	_slices.visible = false
 	_lever = pivot(TOASTER + Vector3(0.142, 0.135, 0))
 	rounded(Vector3(0.022, 0.012, 0.035), 0.004, Vector3.ZERO, "#17307f r0.3", _lever)

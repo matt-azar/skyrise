@@ -20,20 +20,13 @@ var _latch: Interactable
 
 func _ready() -> void:
 	var at := Vector3(-0.02, 0.9, 0)
-	var tin := "#8d938c r0.4 m0.6"
-	var pieces: Array[Array] = [
-		[Ironwork.spun([Vector2(0.075, 0), Vector2(0.092, 0.012), Vector2(0.095, 0.05), Vector2(0.075, 0.1), Vector2(0.045, 0.122), Vector2(0.044, 0.128), Vector2(0.02, 0.138), Vector2(0, 0.14)], tin, 24), Vector3.ZERO],
-		[Shapes.sphere(Vector3.ONE * 0.022, Blocks.material("#1b1a19 r0.6"), 10), Vector3(0, 0.148, 0)],
-		[Shapes.tube(PackedVector3Array([Vector3(-0.08, 0.045, 0), Vector3(-0.125, 0.075, 0), Vector3(-0.145, 0.115, 0)]), 0.014, Blocks.material(tin), 8), Vector3.ZERO],
-		[Shapes.tube(PackedVector3Array([Vector3(-0.055, 0.115, 0), Vector3(-0.045, 0.19, 0), Vector3(0, 0.215, 0), Vector3(0.045, 0.19, 0), Vector3(0.055, 0.115, 0)]), 0.006, Blocks.material("#1b1a19 r0.6"), 6), Vector3.ZERO],
-	]
-	part(Ironwork.join(pieces), at)
+	part(LibThings.mesh("kettle", "Kettle"), at).rotation.y = PI
 	_flame = lathe([Vector2(0.03, 0), Vector2(0.055, 0.006), Vector2(0.06, 0.018), Vector2(0.052, 0.03), Vector2(0.046, 0.034)], Vector3(-0.02, 0.866, 0), "#5a8cff g2.4 a0.6")
 	_flame.visible = false
 	_steam = Ironwork.puffs(self, at + Vector3(-0.15, 0.13, 0), 14, 1.6, 0.07, Color(1, 1, 1, 0.16))
 	_hiss = loop("loop_lib_stacks_gas", at, -16.0, 8.0)
 	_whistle = loop("loop_lib_stacks_whistle", at, -16.0, 16.0)
-	lathe([Vector2(0.03, 0), Vector2(0.036, 0.035), Vector2(0.038, 0.08), Vector2(0.035, 0.08), Vector2(0.03, 0.008), Vector2(0, 0.007)], Vector3(0.18, 0.83, 0.1), "#e8e2d0 r0.25")
+	part(LibThings.mesh("mug", "Mug"), Vector3(0.18, 0.83, 0.1)).rotation.y = -0.7
 	_tap = pivot(Vector3(0.12, 0.845, 0.16))
 	rounded(Vector3(0.035, 0.01, 0.014), 0.004, Vector3.ZERO, "lib_brass_loose", _tap)
 	handle("Light the ring", Vector3(0.1, 0.07, 0.1), Vector3(0.12, 0.86, 0.17), _turn_tap)
@@ -91,9 +84,8 @@ func _pour(player: Player) -> void:
 	heat = BOIL * 0.6
 	sound("moby_library_pour", Vector3(0.1, 0.9, 0.1), -8.0)
 	var cup := Held.new(&"tea", "Cup of tea", Vector3(0.09, 0.08, 0.09))
-	lathe([Vector2(0.03, 0), Vector2(0.036, 0.035), Vector2(0.038, 0.08), Vector2(0.035, 0.08), Vector2(0.03, 0.008), Vector2(0, 0.007)], Vector3.ZERO, "#e8e2d0 r0.25", cup)
-	cylinder(0.0345, 0.002, Vector3(0, 0.07, 0), "#5a2f14 r0.1", cup)
-	tube([Vector3(0.036, 0.065, 0), Vector3(0.06, 0.06, 0), Vector3(0.058, 0.03, 0), Vector3(0.034, 0.022, 0)], 0.004, "#e8e2d0 r0.25", cup)
+	part(LibThings.mesh("mug", "Mug"), Vector3.ZERO, cup)
+	cylinder(0.0335, 0.002, Vector3(0, 0.07, 0), "#5a2f14 r0.1", cup)
 	cup.verb = "Drink"
 	cup.on_use = func(by: Player) -> void:
 		Sounds.play(by.camera, "slurp", Vector3(0, -0.1, -0.2), -14.0)

@@ -120,10 +120,7 @@ def brougham():
 
 
 def handcar():
-    parts = [s(2.3, 0.07, 1.5, 0, 0.72, 0, MOVING), *[b(2.4, 0.14, 0.12, 0, 0.58, z, MOVING) for z in (-0.6, 0.6)], *[cyl(0.06, 1.5, x, 0.5 - 0.75, 0, STEEL, turn=[90, 0, 0]) for x in (-0.6, 0.6)],
-             *[b(0.1, 0.72, 0.08, x, 0.79, z, MOVING, turn=[0, 0, -x * 60]) for x in (-0.18, 0.18) for z in (-0.12, 0.12)], b(0.14, 0.12, 0.36, 0, 1.38, 0, IRON), cyl(0.05, 0.7, 0.35, 0.6, 0, STEEL),
-             b(0.16, 0.24, 0.16, 1.0, 0.79, 0.55, DEEP_RED), cyl(0.1, 0.02, 1.09, 0.88, 0.55, "#ffd9a0 r0.2 g2", turn=[0, 0, 90])]
-    return prop(parts, merge=True, script=PATH + "handcar")
+    return prop([hit(2.3, 0.07, 1.5, 0, 0.72, 0)], [model("handcar", only=["handcar"])], merge=True, script=PATH + "handcar")
 
 
 def toilet():
@@ -244,7 +241,7 @@ KINDS = {
                               *[b(0.18, 0.22, 0.045, -1.35 + 0.36 * i, 2.3, 0.931, DEEP_RED) for i in range(8)], *[b(0.55, 0.05 + 0.02 * (i % 3), 0.36, -0.95 + 0.62 * i, 1.0, 0.25, PALE) for i in range(3)], *[b(2.4, 0.03, 0.14, 0, 1.4 + 0.36 * i, -0.33, WOOD) for i in range(3)],
                               *[b(0.17, 0.25, 0.012, -1.1 + 0.2 * i, 1.43 + 0.36 * r, -0.3, ["#7a2018 r0.7", "#26382f r0.7", "#d9ceb2 r0.8", "#2b344a r0.7", "#c79a45 r0.7"][(i * 3 + r) % 5], turn=[-10, 0, 0]) for i in range(12) for r in range(3) if (i + 2 * r) % 7]], merge=True),
     "subway_departures": prop([s(2.9, 1.95, 0.06, 0, -0.75, 0.03, WOOD), b(3.0, 0.1, 0.1, 0, 1.18, 0.05, "#6b4226 r0.4"), b(3.0, 0.08, 0.1, 0, -0.8, 0.05, "#6b4226 r0.4"), *[b(0.08, 1.95, 0.1, x * 1.44, -0.75, 0.05, "#6b4226 r0.4") for x in (-1, 1)], b(2.75, 0.3, 0.02, 0, 0.84, 0.062, "#26382f r0.4")], merge=True, script=PATH + "departures"),
-    "subway_megaphone": prop([cyl(0.3, 0.04, 0, 0, 0, IRON), cyl(0.04, 1.2, 0, 0.04, 0, BRASS, solid=True), lathe([[0.03, 0], [0.05, 0.1], [0.1, 0.42], [0.21, 0.66], [0.2, 0.66], [0.09, 0.42], [0.04, 0.1], [0.03, 0]], 0, 1.02, 0.22, BRASS, turn=[90, 0, 0])], merge=True, script=PATH + "megaphone"),
+    "subway_megaphone": prop([hit(0.06, 1.2, 0.06, 0, 0.04, 0)], [model("megaphone")], merge=True, script=PATH + "megaphone"),
     "subway_shoeshine": prop([s(0.9, 0.3, 0.9, 0, 0, 0, WOOD), s(0.8, 0.5, 0.7, 0, 0.3, -0.08, WOOD), b(0.6, 0.1, 0.56, 0, 0.8, -0.05, LEATHER, r=0.04), b(0.6, 0.8, 0.1, 0, 0.88, -0.36, LEATHER, r=0.04), b(0.76, 0.1, 0.12, 0, 1.68, -0.38, WOOD), *[b(0.07, 0.06, 0.6, x * 0.36, 1.08, -0.06, WOOD, r=0.02) for x in (-1, 1)], *[b(0.05, 0.28, 0.05, x * 0.36, 0.8, 0.2, WOOD) for x in (-1, 1)],
                               *[b(0.05, 2.1, 0.05, x * 0.4, 0.3, -0.42, WOOD) for x in (-1, 1)], b(0.9, 0.3, 0.05, 0, 2.05, -0.38, GREEN), s(0.4, 0.36, 0.26, 0, 0, 0.62, IRON), b(0.1, 0.06, 0.28, 0, 0.36, 0.62, BRASS, r=0.01), *[cyl(0.08, 0.03, 0.24 + 0.09 * i, 0.3, 0.36, [BLACK, DEEP_RED][i]) for i in range(2)]],
                              merge=True, script=PATH + "shoeshine", seats=[{"at": [0, 0.9, -0.05], "size": [0.6, 2.0, 0.6]}]),
@@ -252,7 +249,7 @@ KINDS = {
     "subway_regulator": prop([s(0.52, 1.5, 0.2, 0, 0.62, 0.0, WOOD), b(0.6, 0.12, 0.26, 0, 2.1, 0.02, WOOD), b(0.6, 0.1, 0.26, 0, 0.54, 0.02, WOOD), prism([[-0.28, 0], [0.28, 0], [0, 0.2]], 0.2, 0, 2.22, 0, WOOD), b(0.34, 0.74, 0.01, 0, 0.7, 0.101, "#0f0c0a r0.6"), cyl(0.46, 0.03, 0, 1.49 - 0.0, 0.115, BRASS, turn=[90, 0, 0])], merge=True, script=PATH + "clock"),
     "subway_wall_clock": prop([cyl(0.62, 0.07, 0, -0.035, 0.035, "#6b4226 r0.35", turn=[90, 0, 0])], script=PATH + "clock"),
     "subway_hall_clock": prop([cyl(0.7, 0.16, 0, -0.08, 0, IRON, turn=[90, 0, 0]), cyl(0.05, 1.6, 0, 0.33, 0, IRON), lathe([[0, 0], [0.05, 0], [0.08, 0.05], [0.03, 0.12], [0, 0.14]], 0, 0.33, 0, BRASS)], merge=True, script=PATH + "clock"),
-    "subway_telephone": prop([b(0.24, 0.42, 0.13, 0, -0.2, 0.065, WOOD), b(0.28, 0.03, 0.18, 0, 0.22, 0.08, WOOD), b(0.28, 0.03, 0.2, 0, -0.23, 0.09, WOOD), *[sph(0.08, 0.08, 0.05, x * 0.055, 0.1, 0.14, BRASS, sides=12) for x in (-1, 1)], lathe([[0, 0], [0.015, 0], [0.015, 0.08], [0.04, 0.13], [0.03, 0.13], [0, 0.1]], 0, -0.06, 0.2, BLACK, turn=[90, 0, 0]), b(0.2, 0.012, 0.012, -0.12, 0.03, 0.06, BRASS)], merge=True, script=PATH + "telephone"),
+    "subway_telephone": prop([], [model("wall_telephone", only=["wall_telephone"])], merge=True, script=PATH + "telephone"),
     "subway_call_button": prop([b(0.24, 0.34, 0.03, 0, -0.17, 0.015, BRASS, r=0.012), b(0.2, 0.3, 0.008, 0, -0.15, 0.036, "#d8c48a r0.4 m0.4")], script=PATH + "call_button"),
     "subway_telegraph": prop([*table(1.3, 0.72, 0.78, WOOD, 2), b(0.2, 0.015, 0.24, 0.16, 0.78, 0.1, "#3a2418 r0.4"), b(0.02, 0.05, 0.02, 0.16, 0.79, 0.08, BRASS), b(0.22, 0.02, 0.14, -0.2, 0.78, -0.08, "#3a2418 r0.4"), *[cyl(0.045, 0.06, -0.2 + x, 0.8, -0.1, "#4b6a3a r0.6") for x in (-0.04, 0.04)], b(0.015, 0.08, 0.015, -0.14, 0.8, -0.08, BRASS), cyl(0.18, 0.03, -0.42, 0.8, 0.17, BRASS), cyl(0.16, 0.034, -0.42, 0.797, 0.17, PALE), b(0.36, 0.01, 0.05, -0.06, 0.78, 0.17, BRASS), b(0.05, 0.3, 0.02, -0.55, 0.78, -0.3, WOOD), b(0.4, 0.3, 0.02, 0.3, 0.8, -0.3, "#d9ceb2 r0.9")], merge=True, script=PATH + "telegraph"),
     "subway_track_board": prop([], script=PATH + "track_board"),

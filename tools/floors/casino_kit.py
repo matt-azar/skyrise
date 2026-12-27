@@ -21,6 +21,20 @@ WARM, ROSE, SEA, DUSK = "#ffc88a", "#ff8f78", "#8fe0da", "#8f9cff" # Colors of l
 STOREY = 4.0
 
 
+_sizes = {}
+
+
+def shaped(part, x=0, y=0, z=0, yaw=0, scale=1.0, file="casino_things", turn=None):
+    """A part of the model from tools/assets/casino_things.py, or another file of single parts, merged with a prop's
+    boxes. Its foot is at y."""
+    if file not in _sizes:
+        model = json.loads((R / f"art/models/{file}/{file}.gltf").read_text())
+        spots = {n["name"]: model["accessors"][model["meshes"][n["mesh"]]["primitives"][0]["attributes"]["POSITION"]] for n in model["nodes"] if "mesh" in n}
+        _sizes[file] = {name: [spot["max"][0] - spot["min"][0], spot["max"][1], spot["max"][2] - spot["min"][2]] for name, spot in spots.items()}
+    made = {"shape": "model", "scene": f"res://art/models/{file}/{file}.gltf", "only": part, "size": [round(v * scale, 5) for v in _sizes[file][part]], "at": [rn(x), rn(y), rn(z)], "material": "none", "solid": False}
+    return {**made, "turn": turn or [0, yaw, 0]} if yaw or turn else made
+
+
 def starburst(radius, depth, x, y, z, mat, points=8, waist=0.16, turn=None):
     """A flat eight-pointed star, the casino's mark, standing on its lowest point at y and facing +Z."""
     shape = []

@@ -1,8 +1,9 @@
 class_name SecurityThings
 ## Small things on the security floor that can be carried. They are written as
-## boxes, like props, in "things" of data/security/<file>.json, and named
+## boxes, like props, or as the name of a "model", in "things" of data/security/<file>.json, and named
 ## "file/id". Labels on them are in "words".
 
+const Pieces := preload("res://game/props/mall/pieces.gd")
 const FOLDER := "res://data/security/"
 ## Words in a title that set off the metal detector.
 const METAL := "key|coin|flashlight|can |can of|tin|spoon|kettle|badge|whistle|clock|watch|lamp|wrench|fork|knife|razor|buckle|bell|thermos|skate|tool|pan|pot|token|medal|scissors|radio|phone|chain|lock"
@@ -30,7 +31,8 @@ static func model(id: String) -> Node3D:
 	var root := Node3D.new()
 	var about := spec(id)
 	if not _meshes.has(id):
-		_meshes[id] = weld(about.get("boxes", []))
+		var whole := String(about.get("model", ""))
+		_meshes[id] = weld(about.get("boxes", [])) if whole.is_empty() else Pieces.of(whole, whole) as ArrayMesh
 	var shown := MeshInstance3D.new()
 	shown.name = "Shown"
 	shown.mesh = _meshes[id]

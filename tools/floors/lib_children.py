@@ -27,27 +27,22 @@ PROPS["lib_children_story"] = prop([], models=[model("Rockingchair_01")], script
 PROPS["lib_children_rug"] = prop([lathe([[1.5, 0], [1.5, .006], [1.44, .01], [0, .01]], 0, 0, 0, "#22355c r0.95", 56)] + [lathe([[r, 0], [r, .0015], [0, .0015]], 0, .01 + i * .0016, 0, c, 56) for i, (r, c) in enumerate(((1.36, "#c0a263 r0.95"), (1.31, "#7c3a30 r0.95"), (.98, "#c0a263 r0.95"), (.94, "#2f4a45 r0.95"), (.42, "#c0a263 r0.95"), (.38, "#22355c r0.95")))]
     + [cyl(.1, .0012, 1.15 * math.sin(a), .0195 - .0062, 1.15 * math.cos(a), "#d9c28a r0.95") for a in (math.tau * i / 16 for i in range(16))]
     + [prism([[(.3 if k % 2 == 0 else .12) * math.sin(math.pi * k / 5), .3 + (.3 if k % 2 == 0 else .12) * math.cos(math.pi * k / 5)] for k in range(9, -1, -1)], .0015, 0, .0205, .3, "#d9c28a r0.95", turn=[-90, 0, 0])])
-for name, one, two in (("red", RED, GOLD), ("lapis", LAPIS_CLOTH, GREEN), ("gold", GOLD, PLUM), ("green", GREEN, RED)):
-    PROPS[f"lib_children_cushion_{name}"] = prop([soft(.54, .15, .54, 0, 0, 0, one), soft(.44, .1, .44, .012, .115, -.01, two, 14), sph(.03, .02, .03, .012, .208, -.01, GILT_FLAT)], seats=[{"at": [0, .2, 0], "size": [.6, .5, .6]}])
-PROPS["lib_children_basket"] = prop([b(.2, .27, .03, -.05 + i * .045, .06, .02 * (i % 2), m, turn=[0, 80 + 6 * i, -8 + 5 * i]) for i, m in enumerate((RED, LAPIS_CLOTH, GREEN, GOLD))], models=[model("wicker_basket_01", scale=.8)])
+for name in ("red", "lapis", "gold", "green"):
+    PROPS[f"lib_children_cushion_{name}"] = prop([], models=[art("floor_cushion_" + name)], seats=[{"at": [0, .2, 0], "size": [.6, .5, .6]}])
+PROPS["lib_children_basket"] = prop([book(n, x, y, z, stand=True, tip=t) for n, x, y, z, t in (("Red", -.075, .05, .0, [0, 92, 6]), ("Blue", -.03, .05, .012, [-3, 86, 3]), ("Sage", .012, .045, -.012, [2, 95, -4]), ("Ochre", .055, .05, .005, [0, 88, -9]))], models=[model("wicker_basket_01", scale=.8)])
 
 # Cases, and what has been left on top of them
 PROPS["lib_children_case"] = case(3, 3, cornice=False)
-PROPS["lib_children_toys"] = prop([b(.2, .032, .15, -.4, 0, 0, "#8e3b32 r0.7", turn=[0, 12, 0]), b(.19, .028, .14, -.4, .032, .005, "#22355c r0.7", turn=[0, -8, 0]), b(.17, .025, .13, -.41, .06, 0, "#a8823e r0.7", turn=[0, 20, 0]),
-    *[b(.05, .05, .05, .05 + (i % 3) * .056 + (i // 3) * .028, (i // 3) * .05, 0, c, r=.004, turn=[0, 5 * i, 0]) for i, c in enumerate(("#d0b487 r0.7", "#c2a477 r0.7", "#d0b487 r0.7", "#c2a477 r0.7", "#d0b487 r0.7"))],
-    lathe([[0, 0], [.008, .012], [.05, .055], [.055, .07], [.045, .082], [.012, .09], [.009, .13], [0, .132]], .5, 0, 0, "#a33a2c r0.4", turn=[0, 0, 24])])
-# Noah's ark, much handled, with whoever is still aboard
-ARK = [prism([[-.2, 0], [.2, 0], [.26, .1], [-.26, .1]], .13, 0, 0, 0, "#8a5a34 r0.7"), b(.26, .09, .1, 0, .1, 0, "#c9b07c r0.7"), prism([[-.16, 0], [.16, 0], [0, .07]], .13, 0, .19, 0, "#a33a2c r0.7"), b(.035, .05, .004, 0, .1, .051, "#3a2a1e r0.8")]
-def beast(x, z, w, h, mat, yaw=0): return [b(w, h * .5, .022, x, h * .42, z, mat, r=.004, turn=[0, yaw, 0]), b(.012, h * .45, .02, x - w * .36, 0, z, mat), b(.012, h * .45, .02, x + w * .36, 0, z, mat), b(w * .35, h * .35, .02, x + w * .55, h * .7, z, mat, r=.004)]
-PROPS["lib_children_ark"] = prop(ARK + [q for i, (w, h, m) in enumerate(((.075, .075, "#8d8f94 r0.7"), (.07, .07, "#8d8f94 r0.7"), (.05, .06, "#c99a4a r0.7"), (.05, .055, "#c99a4a r0.7"), (.035, .035, "#e4d9bd r0.8"))) for q in beast(.38 + i * .1, .02 * (-1) ** i, w, h, m)])
+PROPS["lib_children_toys"] = prop(pile(["Red", "Blue", "Ochre"], -.4, 0, 0, (100, 82, 110)), models=[art("toys")])
+PROPS["lib_children_ark"] = prop([], models=[art("ark")]) # Much handled, with whoever is still aboard
 
 # Low tables and stools
 def table(w, d, h, mat=OAKY): return [s(w, .032, d, 0, h - .032, 0, mat, r=.008), b(w - .1, .06, d - .1, 0, h - .09, 0, OAK_DARK), *[leg(sx * (w / 2 - .07), sz * (d / 2 - .07), h - .032) for sx in (-1, 1) for sz in (-1, 1)], hit(w - .06, h, d - .06, 0, 0, 0)]
 PROPS["lib_children_stamps"] = prop(table(1.2, .68, .64), script="lib/children_stamps")
 PROPS["lib_children_train"] = prop(table(1.6, .62, .52), script="lib/children_train")
 PROPS["lib_children_flip"] = prop([], script="lib/children_flip")
-for name, cloth in (("a", RED), ("b", LAPIS_CLOTH), ("c", GREEN)):
-    PROPS[f"lib_children_stool_{name}"] = prop([lathe([[.15, 0], [.17, .02], [.17, .035], [0, .036]], 0, .27, 0, OAKY), soft(.32, .07, .32, 0, .3, 0, cloth), hit(.3, .33, .3, 0, 0, 0)] + [tube([[.13 * math.sin(a), 0, .13 * math.cos(a)], [.09 * math.sin(a), .28, .09 * math.cos(a)]], .014, OAKY) for a in (.5, .5 + math.tau / 3, .5 + 2 * math.tau / 3)], seats=[{"at": [0, .37, 0], "size": [.42, .6, .42]}])
+for name, cloth in (("a", "red"), ("b", "lapis"), ("c", "green")):
+    PROPS[f"lib_children_stool_{name}"] = prop([hit(.3, .33, .3, 0, 0, 0)], models=[art("stool_" + cloth)], seats=[{"at": [0, .37, 0], "size": [.42, .6, .42]}])
 
 PROPS["lib_children_boat"] = prop([sph(2.5, .022, 3.9, 0, -.011, 0, "#2f527c r0.95", 48), sph(2.2, .022, 3.5, 0, -.009, 0, "#3f6890 r0.95", 48)]
     + [tube([[x0 + .055 * i, .0135, z0 + .03 * math.sin(i * 1.5)] for i in range(9)], .006, "#d9d2b8 r0.95", sides=5) for x0, z0 in ((-1.12, -.3), (-1.0, .9), (.62, .45), (.66, -.8), (-.95, -1.15), (.5, 1.42), (-.4, 1.68))]

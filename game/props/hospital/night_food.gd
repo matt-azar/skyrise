@@ -5,6 +5,8 @@ class_name HospitalNightFood
 const CUP := "#ece9de r0.2"
 const RIM := "#17307f r0.22"
 const KIND := "night_food:"
+const BREAD := "res://art/models/food_bread_slice/food_bread_slice.gltf"
+const THINGS := "res://art/models/hospital_things/hospital_things.glb"
 
 ## Name, what it does, and what the player finds.
 const ALL: Dictionary[String, Array] = {
@@ -33,13 +35,15 @@ static func make(id: String) -> Held:
 		"toast":
 			_plate(held)
 			for i: int in 2:
-				var slice := _add(held, Blocks.rounded_mesh(Vector3(0.095, 0.013, 0.09), 0.006, "#b87838 r0.85"), Vector3(0.01 * i - 0.005, 0.021 + i * 0.0135, 0.008 * i))
-				slice.rotation.y = 0.35 * i
-				_add(held, Blocks.rounded_mesh(Vector3(0.082, 0.004, 0.077), 0.002, "#d8a45c r0.9"), Vector3(0, 0.0055, 0), slice)
+				var slice := (load(BREAD) as PackedScene).instantiate() as Node3D
+				slice.position = Vector3(0.01 * i, 0.021 + i * 0.013, 0.045 - 0.008 * i)
+				slice.rotation = Vector3(-PI / 2.0, 0.3 * i, 0)
+				slice.scale = Vector3.ONE * 0.88
+				held.add_child(slice)
 		"spinach":
 			_bowl(held, "#24481c r0.6", 0.03)
 			for i: int in 5:
-				_add(held, Shapes.sphere(Vector3(0.045, 0.02, 0.035), Blocks.material("#2f5a22 r0.6"), 10), Vector3(sin(i * 1.3) * 0.024, 0.034, cos(i * 1.3) * 0.022))
+				MadeModel.add(held, THINGS, "spinach", Vector3(sin(i * 1.3) * 0.012, 0.027 + i * 0.0015, cos(i * 1.3) * 0.012), Vector3(8, i * 74.0 + 180.0, 0), 0.5)
 		"rice_pudding":
 			_bowl(held, "#efe4c6 r0.5", 0.034)
 			_add(held, Shapes.sphere(Vector3(0.05, 0.004, 0.05), Blocks.material("#8a5a2c r0.9"), 12), Vector3(0, 0.0365, 0))

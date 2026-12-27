@@ -101,9 +101,8 @@ add("lamp", [lathe([[0, 0], [.085, 0], [.09, .012], [.06, .025], [.025, .04], [.
 # On the counter
 def leaf(w, d, x, y, z, mat=PAPER, turn=0): return b(w, .002, d, x, y, z, mat, turn=[0, turn, 0])
 add("bell", [lathe([[0, 0], [.055, 0], [.058, .008], [.05, .014], [0, .014]], 0, 0, 0, DARK_LOOSE, sides=20), b(.13, .05, .09, .2, 0, 0, DARK_LOOSE, r=.006), b(.1, .004, .008, .2, .048, .02, BLACK), b(.11, .012, .003, .2, .022, .046, BRASS_LOOSE)], script="bell")
-add("ticket", [b(.62, .012, .42, 0, 0, 0, DARK_LOOSE, r=.004), b(.58, .004, .38, 0, .012, 0, LAPIS, r=.002), b(.62, .02, .05, 0, .01, -.2, OAK_LOOSE, r=.006), b(.05, .022, .06, .24, .012, -.19, "#1c2126 r0.2"),
-    lathe([[0, 0], [.032, 0], [.036, .01], [.034, .035], [.02, .045], [.018, .055], [0, .056]], .24, .028, -.2, "#6f8ea0 r0.1 m0.1", sides=16), b(.18, .09, .1, -.2, .01, -.15, OAK_LOOSE, r=.006), b(.15, .05, .07, -.2, .055, -.15, CARD),
-    b(.16, .018, .004, -.2, .05, -.098, BRASS_LOOSE)], script="ticket")
+add("ticket", [b(.62, .012, .42, 0, 0, 0, DARK_LOOSE, r=.004), b(.58, .004, .38, 0, .012, 0, LAPIS, r=.002), b(.62, .02, .05, 0, .01, -.2, OAK_LOOSE, r=.006), b(.066, .018, .066, .24, .012, -.19, "#1c2126 r0.2", r=.004), cyl(.029, .002, .24, .074, -.19, "#141c34 r0.2"), b(.18, .09, .1, -.2, .01, -.15, OAK_LOOSE, r=.006), b(.15, .05, .07, -.2, .055, -.15, CARD),
+    b(.16, .018, .004, -.2, .05, -.098, BRASS_LOOSE)], script="ticket", models=[art("inkwell", .24, .0295, -.19)])
 add("stamper", [b(.92, .012, .5, 0, 0, 0, DARK_LOOSE, r=.004), b(.86, .004, .44, 0, .012, 0, "#2f4b41 r0.95"), *[b(.07, .008, .5, sx * .43, .012, 0, LEATHER + "_loose", r=.002) for sx in (-1, 1)],
     b(.1, .03, .07, .3, .014, -.17, "#26201a r0.6", r=.004), b(.085, .006, .055, .3, .044, -.17, "#4a2a5e r0.9")], script="stamper")
 add("easel", [lathe([[0, 0], [.09, 0], [.095, .01], [.05, .025], [.02, .035], [0, .036]], 0, 0, 0, BRASS_LOOSE, sides=20), tube([[0, .03, 0], [0, .1, -.02]], .009, BRASS_LOOSE), b(.24, .008, .2, 0, .1, -.01, DARK_LOOSE, turn=[38, 0, 0], r=.003), b(.22, .02, .01, 0, .045, .068, BRASS_LOOSE, turn=[38, 0, 0], r=.003)], script="easel")
@@ -111,7 +110,7 @@ add("register", [b(.78, .03, .5, 0, 0, 0, DARK_LOOSE, r=.006), prism([[-.24, 0],
 add("till", [b(.44, .1, .4, 0, 0, 0, OAK_LOOSE, r=.008), b(.46, .02, .42, 0, .1, 0, BRASS_LOOSE, r=.006), prism([[-.17, 0], [.15, 0], [.13, .06], [0, .15], [-.05, .27], [-.17, .27]], .4, 0, .12, 0, BRASS_LOOSE, turn=[0, -90, 0]),
     b(.42, .03, .14, 0, .38, -.1, BRASS_LOOSE, r=.01), *[b(.02, .1, .1, sx * .19, .41, -.1, BRASS_LOOSE, r=.005) for sx in (-1, 1)], b(.4, .02, .12, 0, .5, -.1, BRASS_LOOSE, r=.008), b(.36, .09, .004, 0, .41, -.12, "#1b1a19 r0.4"),
     prism([[-.12, 0], [.12, 0], [.08, .05], [.03, .06], [0, .1], [-.03, .06], [-.08, .05]], .02, 0, .52, -.1, BRASS_LOOSE), hit(.46, .5, .42, 0, 0, 0)], script="till")
-add("inkstand", [b(.26, .014, .13, 0, 0, 0, DARK_LOOSE, r=.004), *[lathe([[0, 0], [.026, 0], [.03, .01], [.028, .03], [.016, .04], [.015, .046], [0, .047]], sx * .07, .014, -.02, "#7f98a8 r0.08 m0.1", sides=16) for sx in (-1, 1)], b(.2, .006, .012, 0, .014, .045, BRASS_LOOSE, r=.002)], script="inkstand")
+add("inkstand", [b(.26, .014, .13, 0, 0, 0, DARK_LOOSE, r=.004), b(.2, .006, .012, 0, .014, .045, BRASS_LOOSE, r=.002)], script="inkstand", models=[art("inkwell", sx * .07, .014, -.02) for sx in (-1, 1)])
 
 # The drop for returned books, set into the front of the desk
 add("drop", [b(.52, .5, .03, 0, .3, -.06, OAK_DARK, r=.006), b(.46, .22, .02, 0, .5, -.045, BRASS, r=.008), b(.38, .13, .012, 0, .545, -.036, BLACK), b(.34, .055, .008, 0, .375, -.042, LAPIS_DARK, r=.003), *[sph(.014, .014, .008, sx * .21, .5 + y, -.034, BRASS, 8) for sx in (-1, 1) for y in (.02, .19)]], script="drop")
@@ -139,13 +138,8 @@ add("stool", [hit(.36, .66, .36, 0, 0, 0), cyl(.36, .03, 0, .625, 0, OAK), sph(.
 cart = [hit(.9, .92, .44, 0, 0, 0), b(.9, .03, .44, 0, .82, 0, OAK, r=.006), *[b(.86, .02, .4, 0, y, 0, OAK, r=.004) for y in (.2, .5)]]
 cart += [b(.04, .98, .42, sx * .45, .12, 0, OAK_DARK, r=.008) for sx in (-1, 1)] + [b(.86, .1, .014, 0, y, -.2, OAK_DARK, r=.003) for y in (.22, .52, .85)] + [tube([[.47, .95, -.15], [.54, .97, -.15], [.54, .97, .15], [.47, .95, .15]], .012, BRASS)]
 cart += [q for sx in (-1, 1) for sz in (-1, 1) for q in (cyl(.11, .025, sx * .38, .043, sz * .17, "#26241f r0.6", turn=[90, 0, 0]), b(.02, .1, .05, sx * .38, .07, sz * .17, IRON))]
-def spines(x, y, z, wide, seed):
-    out, i = [], seed; end = x + wide
-    while x < end - .03:
-        w = (.026, .034, .04, .03, .046)[i % 5]; h = (.2, .23, .19, .25, .215, .24)[i % 6]
-        out.append(b(w - .002, h, .15, x + w / 2, y, z, ("#5a2a1f r0.7", "#22355c r0.7", "#34453f r0.7", "#8c7350 r0.75", "#3a2a20 r0.7", "#6e2a22 r0.7", "#a08a62 r0.8")[(i * 3) % 7], r=.003)); x += w; i += 1
-    return out
-cart += spines(-.4, .22, .08, .52, 1) + spines(-.12, .52, .08, .5, 4) + spines(-.38, .22, -.09, .7, 3)
+names = list(BOOKS)
+cart += row([names[(i * 3) % 8] for i in range(14)], -.42, .22, .1) + row([names[(i * 5 + 2) % 8] for i in range(8)], -.13, .52, .1) + [book("Brown", -.3, .52, .08, 8), book("Blue", -.3, .5625, .08, -10)]
 add("cart", cart, script="cart")
 
 # The card catalog. A bank is two cabinets wide, and its drawers are made by desk_catalog.gd.

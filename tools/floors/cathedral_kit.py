@@ -59,6 +59,9 @@ _prop = prop
 def prop(boxes=None, *more, **k):
     """A prop, made cheap to draw: thin rods get few sides, and merged props get plainer versions for far away."""
     made = _prop([_thin(q) for q in boxes or []], *more, **k)
+    if all(q["material"] == "none" and q.get("shape") != "model" for q in boxes or []):
+        made.pop("merge", None)
+        made.pop("lods", None)
     if made.get("merge"):
         made = {"merge": True, "lods": True, **made}
     return made
@@ -74,6 +77,35 @@ def _thin(q):
 def cut(name, x=0, y=0, z=0, yaw=0, **k):
     """A model from tools/cathedral, for a prop's `models`."""
     return {**model("cathedral", x, y, z, yaw, **k), "scene": f"res://art/models/cathedral/{name}.glb"}
+
+
+def made_of(name, x=0, y=0, z=0, yaw=0, only=None, turn=None, scale=None):
+    """A model from tools/cathedral/things.py, for a prop's `models`."""
+    return {**model(name, x, y, z, yaw, scale, [only] if only else None, turn), "scene": f"res://art/models/cathedral_things/{name}.glb"}
+
+
+LYING = {"Cob": (.21, .115, .21), "Farmhouse": (.25, .105, .17), "Hung": (.3, .22, .1)}
+def lying(file, only, x, y, z, yaw=0, k=1.0, turn=None):
+    """One of those among a prop's boxes, so that many cost little to draw. `k` is how large."""
+    w, h, d = LYING[only]
+    return b(w * k, h * k, d * k, x, y, z, "none", turn=turn or ([0, yaw, 0] if yaw else None), solid=False, shape="model", scene=f"res://art/models/cathedral_things/{file}.glb", only=only)
+
+
+BOOKS = {"Red": (.15, .032, .2), "Blue": (.14, .028, .19), "Ochre": (.13, .025, .17), "Green": (.13, .034, .2), "Oxblood": (.125, .03, .18), "Brown": (.15, .042, .23), "Sage": (.16, .022, .22), "Plum": (.14, .03, .21)}
+def closed(name, x, y, z, yaw=0, turn=None):
+    """A closed book from the library's, lying down with its spine to -X."""
+    w, h, d = BOOKS[name]
+    return b(w, h, d, x, y, z, "none", turn=turn or ([0, yaw, 0] if yaw else None), solid=False, shape="model", scene="res://art/models/lib_things/books.glb", only=name)
+
+
+def standing(names, x, y, z):
+    """Books side by side from x on, spines to +Z."""
+    made = []
+    for name in names:
+        w, h, d = BOOKS[name]
+        made.append(b(h, d, w, x + h / 2, y, z, "none", solid=False, shape="model", scene="res://art/models/lib_things/books.glb", only="Stand" + name))
+        x += h + .0015
+    return made
 
 
 def glow(id, x, z, y=2.4, e=1.0, r=7.0, c=CANDLE, storey=0, rep=None):

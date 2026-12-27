@@ -5,13 +5,14 @@ extends Prop
 
 const HOME := Vector3(0.12, 0.665, 0.02)
 const PATIENCE := 7.0
+const THINGS := "res://art/models/hospital_things/hospital_things.glb"
 
 var petted := 0
 var leaves := 0
 
 var _pig: Node3D
 var _head: Node3D
-var _leaf: MeshInstance3D
+var _leaf: Node3D
 var _ears: Array[Node3D] = []
 var _handle: Interactable
 var _clock := 0.0
@@ -123,45 +124,18 @@ func _process(delta: float) -> void:
 	var chew := sin(_clock * 24.0) * (0.05 if _eating > 0.0 else 0.012)
 	_head.rotation.x = chew - 0.12 * clampf(_calling, 0.0, 1.0) + 0.1 * sin(_clock * 0.7)
 	for side: int in 2:
-		_ears[side].rotation.x = 0.25 * maxf(sin(_clock * 0.9 + side * 2.0) - 0.8, 0.0) * 5.0 * sin(_clock * 21.0) * 0.3
+		_ears[side].rotation.x = 0.35 + 0.25 * maxf(sin(_clock * 0.9 + side * 2.0) - 0.8, 0.0) * 5.0 * sin(_clock * 21.0) * 0.3
 
 
 func _make_pig() -> void:
-	const CREAM := "#efe2c8 r0.95"
-	const RUSSET := "#a8582a r0.95"
-	const DARK := "#241a16 r0.9"
-	const PINK := "#e0a898 r0.7"
 	_pig = pivot(HOME)
-	part(HospitalLab.joined([
-		[Shapes.sphere(Vector3(0.105, 0.092, 0.1), Blocks.material(CREAM), 20), Vector3(0, 0.046, 0.028)],
-		[Shapes.sphere(Vector3(0.118, 0.1, 0.12), Blocks.material(RUSSET), 20), Vector3(0, 0.05, -0.035)],
-		[Shapes.sphere(Vector3(0.09, 0.07, 0.06), Blocks.material(DARK), 16), Vector3(0.018, 0.064, -0.072)],
-		[Shapes.sphere(Vector3(0.022, 0.012, 0.03), Blocks.material(PINK), 10), Vector3(-0.032, 0.005, 0.062)],
-		[Shapes.sphere(Vector3(0.022, 0.012, 0.03), Blocks.material(PINK), 10), Vector3(0.032, 0.005, 0.062)],
-		[Shapes.sphere(Vector3(0.024, 0.012, 0.036), Blocks.material(PINK), 10), Vector3(-0.044, 0.005, -0.05)],
-		[Shapes.sphere(Vector3(0.024, 0.012, 0.036), Blocks.material(PINK), 10), Vector3(0.044, 0.005, -0.05)],
-	]), Vector3.ZERO, _pig)
+	MadeModel.add(_pig, THINGS, "pig")
 	_head = pivot(Vector3(0, 0.056, 0.066), _pig)
-	part(HospitalLab.joined([
-		[Shapes.sphere(Vector3(0.078, 0.072, 0.088), Blocks.material(RUSSET), 20), Vector3(0, 0.004, 0.018)],
-		[Shapes.sphere(Vector3(0.036, 0.07, 0.08), Blocks.material(CREAM), 16), Vector3(0, 0.006, 0.026)],
-		[Shapes.sphere(Vector3(0.052, 0.044, 0.044), Blocks.material(CREAM), 16), Vector3(0, -0.008, 0.046)],
-		[Shapes.sphere(Vector3(0.015, 0.01, 0.008), Blocks.material(PINK), 10), Vector3(0, 0.0, 0.068)],
-		[Shapes.sphere(Vector3(0.013, 0.014, 0.013), Blocks.material("#0c0808 r0.05"), 12), Vector3(-0.033, 0.013, 0.036)],
-		[Shapes.sphere(Vector3(0.013, 0.014, 0.013), Blocks.material("#0c0808 r0.05"), 12), Vector3(0.033, 0.013, 0.036)],
-		[Shapes.sphere(Vector3(0.0032, 0.0032, 0.0032), Blocks.material("#ffffff r0.1 g0.8"), 6), Vector3(-0.0375, 0.0165, 0.0405)],
-		[Shapes.sphere(Vector3(0.0032, 0.0032, 0.0032), Blocks.material("#ffffff r0.1 g0.8"), 6), Vector3(0.0375, 0.0165, 0.0405)],
-		# A tuft that will not lie down
-		[Shapes.sphere(Vector3(0.012, 0.03, 0.012), Blocks.material(CREAM), 8), HospitalLab.turned(Vector3(0.002, 0.046, 0.01), Vector3(24, 0, 10))],
-		[Shapes.sphere(Vector3(0.011, 0.026, 0.011), Blocks.material(CREAM), 8), HospitalLab.turned(Vector3(-0.006, 0.043, 0.008), Vector3(10, 0, 30))],
-	]), Vector3.ZERO, _head)
+	MadeModel.add(_head, THINGS, "pig_head")
 	for side: float in [-1.0, 1.0]:
-		var ear := pivot(Vector3(side * 0.036, 0.026, 0.0), _head)
-		ear.rotation.z = -side * 0.9
-		part(HospitalLab.joined([
-			[Shapes.sphere(Vector3(0.028, 0.026, 0.007), Blocks.material(DARK if side > 0.0 else RUSSET), 12), Vector3(0, 0.008, 0)],
-			[Shapes.sphere(Vector3(0.02, 0.018, 0.004), Blocks.material(PINK), 10), Vector3(0, 0.007, 0.0028)],
-		]), Vector3.ZERO, ear)
+		var ear := pivot(Vector3(side * 0.031, 0.028, 0.004), _head)
+		ear.rotation = Vector3(0.35, side * 0.5, -side * 1.35)
+		MadeModel.add(ear, THINGS, "pig_ear_dark" if side > 0.0 else "pig_ear_red", Vector3.ZERO, Vector3.ZERO, 0.8)
 		_ears.append(ear)
-	_leaf = part(HospitalLab.joined([[Shapes.sphere(Vector3(0.07, 0.006, 0.09), Blocks.material("#8cb850 r0.7"), 12), Vector3(0, 0, 0.03)]]), Vector3(0, -0.022, 0.06), _head)
+	_leaf = MadeModel.add(_head, THINGS, "lettuce", Vector3(0, -0.034, 0.062))
 	_leaf.hide()

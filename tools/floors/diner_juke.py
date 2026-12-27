@@ -452,11 +452,7 @@ def ceiling_speaker():
 def shoe_shelf():
     """Where you leave your street shoes, so the floor stays good."""
     parts = [s(1.0, 0.03, 0.26, 0, y, 0, WALNUT, r=0.008) for y in (0.1, 0.4)] + [s(0.03, 0.46, 0.26, x, 0, 0, WALNUT, r=0.008) for x in (-0.5, 0.5)]
-    for k, (x, y, paint, sole) in enumerate(((-0.34, 0.13, "#3a2418 r0.4", INK), (-0.02, 0.13, "#17191d r0.3", "#efe4cb r0.8"), (0.3, 0.13, "#7a2430 r0.35", INK), (-0.3, 0.43, "#e8e0cc r0.6", "#b8452f r0.7"), (0.12, 0.43, "#28406e r0.6", WHITE))):
-        for side in (-1, 1):
-            sx = x + side * 0.052
-            parts += [b(0.076, 0.016, 0.23, sx, y, 0.0, sole, r=0.007), sph(0.078, 0.07, 0.13, sx, y + 0.008, 0.055, paint, 12), b(0.068, 0.062, 0.11, sx, y + 0.012, -0.055, paint, r=0.024), b(0.05, 0.004, 0.07, sx, y + 0.072, -0.058, INK, r=0.0015)]
-    return prop(parts, merge=True, lods=True)
+    return prop(parts, models=[model("diner_dance_shoes")], merge=True, lods=True)
 
 
 wprops(apart=True, name="diner_juke", props={

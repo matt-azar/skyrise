@@ -254,11 +254,11 @@
       {"size": [36.5231, 0.22, 8.4504], "at": [0, 0.8, 0], "material": "pent_brass", "radius": 0.016, "solid": false, "shape": "tube", "points": [[17.9747, 0, 4.2252], [18.1181, 0.12, 4.2037], [18.2615, 0.22, 4.1822]], "sides": 8},
       {"size": [35.9907, 0.22, 6.5114], "at": [0, 0.8, 0], "material": "pent_brass", "radius": 0.016, "solid": false, "shape": "tube", "points": [[17.7238, 0, 3.2557], [17.8596, 0.12, 3.2048], [17.9953, 0.22, 3.1538]], "sides": 8}
     ]},
-    "casino_pool_stool": {"merge": true, "seats": [{"at": [0, 0.75, 0], "size": [0.45, 1.0, 0.45]}], "boxes": [
+    "casino_pool_stool": {"seats": [{"at": [0, 0.75, 0], "size": [0.45, 1.0, 0.45]}], "boxes": [
       {"size": [0.34, 0.7, 0.34], "at": [0, 0, 0], "material": "none"},
       {"size": [0.3, 0.008, 0.3], "at": [0, 0.255, 0], "material": "pent_brass", "solid": false, "shape": "cylinder"},
       {"size": [0.4, 0.64, 0.4], "at": [0, 0, 0], "material": "pent_brass", "solid": false, "shape": "lathe", "points": [[0.19, 0], [0.2, 0.012], [0.06, 0.035], [0.028, 0.07], [0.028, 0.5], [0.05, 0.56], [0.13, 0.62], [0.13, 0.64]], "sides": 16},
-      {"size": [0.41, 0.112, 0.41], "at": [0, 0.64, 0], "material": "#16666b r0.35", "solid": false, "shape": "lathe", "points": [[0.13, 0], [0.19, 0.01], [0.205, 0.05], [0.19, 0.095], [0.1, 0.11], [0, 0.112]], "sides": 20},
+      {"shape": "model", "scene": "res://art/models/casino_things/casino_things.gltf", "only": "SeatTeal", "size": [0.4104, 0.1026, 0.4104], "at": [0, 0.64, 0], "material": "none", "solid": false},
       {"size": [0.3, 0.01, 0.3], "at": [0, 0.26, 0], "material": "pent_brass", "radius": 0.009, "solid": false, "shape": "tube", "points": [[0.15, 0, 0], [0.1386, 0, 0.0574], [0.1061, 0, 0.1061], [0.0574, 0, 0.1386], [0, 0, 0.15], [-0.0574, 0, 0.1386], [-0.1061, 0, 0.1061], [-0.1386, 0, 0.0574], [-0.15, 0, 0], [-0.1386, 0, -0.0574], [-0.1061, 0, -0.1061], [-0.0574, 0, -0.1386], [0, 0, -0.15], [0.0574, 0, -0.1386], [0.1061, 0, -0.1061], [0.1386, 0, -0.0574], [0.15, 0, 0]], "sides": 6}
     ]},
     "casino_pool_booth": {"merge": true, "seats": [{"at": [0.8829, 0.47, 0.4695], "yaw": 242, "size": [0.6, 1.0, 0.6]}, {"at": [0, 0.47, 1], "yaw": 180, "size": [0.6, 1.0, 0.6]}, {"at": [-0.8829, 0.47, 0.4695], "yaw": 118, "size": [0.6, 1.0, 0.6]}], "boxes": [
@@ -918,22 +918,22 @@
       {"size": [0.86, 0.025, 0.4], "at": [0, 0.9, 0], "material": "#c79a52 r0.6", "solid": false},
       {"size": [0.86, 0.025, 0.4], "at": [0, 1.42, 0], "material": "#c79a52 r0.6", "solid": false},
       {"size": [0.86, 1.35, 0.012], "at": [0, 0.1, -0.19], "material": "#2a8f8a r0.85", "solid": false},
-      {"size": [0.36, 0.075, 0.32], "at": [-0.2, 0.125, 0.01], "material": "#ecdcb6 r0.6", "radius": 0.03, "solid": false},
-      {"size": [0.36, 0.075, 0.32], "at": [-0.2, 0.202, 0.01], "material": "#c8452f r0.45", "radius": 0.03, "solid": false},
-      {"size": [0.36, 0.075, 0.32], "at": [-0.2, 0.279, 0.01], "material": "#2fa39b r0.95", "radius": 0.03, "solid": false},
-      {"size": [0.36, 0.075, 0.32], "at": [-0.2, 0.356, 0.01], "material": "#ecdcb6 r0.6", "radius": 0.03, "solid": false},
-      {"size": [0.36, 0.075, 0.32], "at": [0.2, 0.125, 0.01], "material": "#c8452f r0.45", "radius": 0.03, "solid": false},
-      {"size": [0.36, 0.075, 0.32], "at": [0.2, 0.202, 0.01], "material": "#2fa39b r0.95", "radius": 0.03, "solid": false},
-      {"size": [0.36, 0.075, 0.32], "at": [0.2, 0.279, 0.01], "material": "#ecdcb6 r0.6", "radius": 0.03, "solid": false},
-      {"size": [0.36, 0.075, 0.32], "at": [0.2, 0.356, 0.01], "material": "#c8452f r0.45", "radius": 0.03, "solid": false},
-      {"size": [0.36, 0.075, 0.32], "at": [-0.2, 0.525, 0.01], "material": "#2fa39b r0.95", "radius": 0.03, "solid": false},
-      {"size": [0.36, 0.075, 0.32], "at": [-0.2, 0.602, 0.01], "material": "#ecdcb6 r0.6", "radius": 0.03, "solid": false},
-      {"size": [0.36, 0.075, 0.32], "at": [-0.2, 0.679, 0.01], "material": "#c8452f r0.45", "radius": 0.03, "solid": false},
-      {"size": [0.36, 0.075, 0.32], "at": [-0.2, 0.756, 0.01], "material": "#2fa39b r0.95", "radius": 0.03, "solid": false},
-      {"size": [0.36, 0.075, 0.32], "at": [0.2, 0.525, 0.01], "material": "#ecdcb6 r0.6", "radius": 0.03, "solid": false},
-      {"size": [0.36, 0.075, 0.32], "at": [0.2, 0.602, 0.01], "material": "#c8452f r0.45", "radius": 0.03, "solid": false},
-      {"size": [0.36, 0.075, 0.32], "at": [0.2, 0.679, 0.01], "material": "#2fa39b r0.95", "radius": 0.03, "solid": false},
-      {"size": [0.36, 0.075, 0.32], "at": [0.2, 0.756, 0.01], "material": "#ecdcb6 r0.6", "radius": 0.03, "solid": false}
+      {"shape": "model", "scene": "res://art/models/casino_things/casino_things.gltf", "only": "TowelCream", "size": [0.355, 0.07742, 0.32699], "at": [-0.2, 0.125, 0.01], "material": "none", "solid": false},
+      {"shape": "model", "scene": "res://art/models/casino_things/casino_things.gltf", "only": "TowelCoral", "size": [0.355, 0.07742, 0.32699], "at": [-0.2, 0.202, 0.01], "material": "none", "solid": false, "turn": [0, 2, 0]},
+      {"shape": "model", "scene": "res://art/models/casino_things/casino_things.gltf", "only": "TowelTurquoise", "size": [0.355, 0.07742, 0.32699], "at": [-0.2, 0.279, 0.01], "material": "none", "solid": false, "turn": [0, -1.5, 0]},
+      {"shape": "model", "scene": "res://art/models/casino_things/casino_things.gltf", "only": "TowelCream", "size": [0.355, 0.07742, 0.32699], "at": [-0.2, 0.356, 0.01], "material": "none", "solid": false, "turn": [0, 1, 0]},
+      {"shape": "model", "scene": "res://art/models/casino_things/casino_things.gltf", "only": "TowelCoral", "size": [0.355, 0.07742, 0.32699], "at": [0.2, 0.125, 0.01], "material": "none", "solid": false},
+      {"shape": "model", "scene": "res://art/models/casino_things/casino_things.gltf", "only": "TowelTurquoise", "size": [0.355, 0.07742, 0.32699], "at": [0.2, 0.202, 0.01], "material": "none", "solid": false, "turn": [0, 2, 0]},
+      {"shape": "model", "scene": "res://art/models/casino_things/casino_things.gltf", "only": "TowelCream", "size": [0.355, 0.07742, 0.32699], "at": [0.2, 0.279, 0.01], "material": "none", "solid": false, "turn": [0, -1.5, 0]},
+      {"shape": "model", "scene": "res://art/models/casino_things/casino_things.gltf", "only": "TowelCoral", "size": [0.355, 0.07742, 0.32699], "at": [0.2, 0.356, 0.01], "material": "none", "solid": false, "turn": [0, 1, 0]},
+      {"shape": "model", "scene": "res://art/models/casino_things/casino_things.gltf", "only": "TowelTurquoise", "size": [0.355, 0.07742, 0.32699], "at": [-0.2, 0.525, 0.01], "material": "none", "solid": false},
+      {"shape": "model", "scene": "res://art/models/casino_things/casino_things.gltf", "only": "TowelCream", "size": [0.355, 0.07742, 0.32699], "at": [-0.2, 0.602, 0.01], "material": "none", "solid": false, "turn": [0, 2, 0]},
+      {"shape": "model", "scene": "res://art/models/casino_things/casino_things.gltf", "only": "TowelCoral", "size": [0.355, 0.07742, 0.32699], "at": [-0.2, 0.679, 0.01], "material": "none", "solid": false, "turn": [0, -1.5, 0]},
+      {"shape": "model", "scene": "res://art/models/casino_things/casino_things.gltf", "only": "TowelTurquoise", "size": [0.355, 0.07742, 0.32699], "at": [-0.2, 0.756, 0.01], "material": "none", "solid": false, "turn": [0, 1, 0]},
+      {"shape": "model", "scene": "res://art/models/casino_things/casino_things.gltf", "only": "TowelCream", "size": [0.355, 0.07742, 0.32699], "at": [0.2, 0.525, 0.01], "material": "none", "solid": false},
+      {"shape": "model", "scene": "res://art/models/casino_things/casino_things.gltf", "only": "TowelCoral", "size": [0.355, 0.07742, 0.32699], "at": [0.2, 0.602, 0.01], "material": "none", "solid": false, "turn": [0, 2, 0]},
+      {"shape": "model", "scene": "res://art/models/casino_things/casino_things.gltf", "only": "TowelTurquoise", "size": [0.355, 0.07742, 0.32699], "at": [0.2, 0.679, 0.01], "material": "none", "solid": false, "turn": [0, -1.5, 0]},
+      {"shape": "model", "scene": "res://art/models/casino_things/casino_things.gltf", "only": "TowelCream", "size": [0.355, 0.07742, 0.32699], "at": [0.2, 0.756, 0.01], "material": "none", "solid": false, "turn": [0, 1, 0]}
     ]},
     "casino_pool_ice": {"merge": true, "script": "res://game/props/casino/pool_ice.gd", "boxes": [
       {"size": [0.9, 0.95, 0.6], "at": [0, 0, 0], "material": "none"},

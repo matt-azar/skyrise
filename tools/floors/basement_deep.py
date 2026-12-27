@@ -90,11 +90,11 @@ def lamp(id, x, z, yaw=None, y=1.95, e=.8, r=9, storey=1, kind=None, c=FLAME):
     """An oil lamp on the wall, or hanging if it has no yaw, with its baked light."""
     if yaw is None:
         put(f"lamp_{id}", kind or "deep_lamp_hanging", x, z, 0, y, storey)
-        lx, lz = x, z
+        lx, lz, up = x, z, -.3  # Below the brass, or the lamp's own flame would shut the baked light in.
     else:
         put(f"lamp_{id}", kind or "deep_lamp_wall", x, z, yaw, y, storey)
-        a = math.radians(yaw); lx, lz = x + math.sin(a) * .42, z + math.cos(a) * .42
-    lights.append(on(storey, Lt(f"light_{id}", lx, lz, y + .12, (.1, .1), e * GLOW, r, c, panel=False))[0])
+        a = math.radians(yaw); lx, lz = x + math.sin(a) * .42, z + math.cos(a) * .42; up = .12
+    lights.append(on(storey, Lt(f"light_{id}", lx, lz, y + up, (.1, .1), e * GLOW, r, c, panel=False))[0])
     lamps.append([rn(lx), rn(y + .1 + (0 if storey else -4)), rn(lz), rn(e)])
 
 
@@ -227,12 +227,12 @@ slip("cistern", 47, -23.35, 0, 0, "deep_slip_deep", 4.2, 1.3); slip("inlet", 9.6
 props += basement_stairs(-8, 1)
 
 # Lamps
-for i, x in enumerate([-38, -25.5, -11.5, 12, 21, 31.5, 46.5]): lamp(f"long_n{i}", x, 8.56, 0)
-for i, x in enumerate([-44.5, -21, 2.9, 18, 32, 41.5]): lamp(f"long_s{i}", x, 15.44, 180)
-for i, z in enumerate([-13, 4.6]): lamp(f"west{i}", -41.96, z, -90)
+for i, x in enumerate([-38, -26.3, -11.5, 12, 21, 31.5, 46.5]): lamp(f"long_n{i}", x, 8.56, 0)
+for i, x in enumerate([-44.5, -20.3, 2.9, 19.1, 32, 40.7]): lamp(f"long_s{i}", x, 15.44, 180)
+for i, z in enumerate([-13.95, 4.6]): lamp(f"west{i}", -41.96, z, -90)
 for i, x in enumerate([-35, -10, 2, 15.5]): lamp(f"north{i}", x, -18.96, 180)
 for i, z in enumerate([-15, -4, 4.5]): lamp(f"mid{i}", -14.96, z, -90)
-lamp("east", 38.56, 6.4, 90)
+lamp("east", 38.56, 7.45, 90)
 lamp("quay_a", -5.4, 4.6, None, 2.9, .7); lamp("quay_b", 5.4, 4.6, None, 2.9, .7); lamp("quay_c", 0, 6.2, None, 2.9, .5)
 for i, (x, z, y, e) in enumerate([(-36, -10, 4.4, 1.1), (-26, -10, 4.4, 1.1), (-36, 0, 4.4, 1.0), (-26, 0, 4.4, 1.0)]): lamp(f"pump{i}", x, z, None, y, e, 13, kind="deep_lamp_long")
 lamp("pump_low", -22.16, -4, -90, 2.1, .6); lamp("link_s", -31.25, 6.8, None, 2.0, .3, 5); lamp("link_n", -26.5, -17, None, 2.0, .3, 5)
@@ -248,7 +248,7 @@ lamp("porch", -7.2, 18.24, 180, 1.95, .55, 7); lamp("porch_b", .1, 18.24, 180, 1
 lamp("boat_a", 5.6, 21.5, None, 2.9, .7); lamp("boat_b", 16, 21.5, None, 2.9, .7)
 lamp("patching", 17.4, 27.84, 180, 1.95, .7, 7); lamp("lock_a", 28.84, 19.6, -90, 1.95, .7); lamp("incline", 47.84, 19.5, -90, .9, .5, 7)
 lamp("sump_a", 30, 33.84, 180, -.1, .7, 11); lamp("sump_b", 47.84, 28, -90, -.1, .7, 10); lamp("cove", 34.16, 20.5, 90, .2, .9, 8); lamp("sump_c", 27, 23.76, 0, .1, .8, 9); lamp("sump_d", 22.16, 28, 90, -.2, .7, 9)
-lamp("lost_a", -38.2, 32.8, 180, 1.8, .55, 9, c="#ffb877"); lamp("lost_c", -24.16, 23, -90, 1.6, .6, 9); lamp("lost_b", -26, 32.8, 180, 1.8, .7, 9, c="#ffb877")
+lamp("lost_a", -39, 32.8, 180, 1.8, .55, 9, c="#ffb877"); lamp("lost_c", -24.16, 23, -90, 1.6, .6, 9); lamp("lost_b", -27, 32.8, 180, 1.8, .7, 9, c="#ffb877")
 
 # ---- B9, the footings
 

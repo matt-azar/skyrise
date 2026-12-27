@@ -180,7 +180,7 @@ def outside(p):
 
 STAIR, LIFT, CROSS = gap("stair_way", 13.7, 5.0, 2.9), gap("elevator", 20, 1.2, 2.2), gap("cross_way", 25.4, 3.4, 2.9)
 walls = outside("") + [
-    wall("hall_north", [-20, 1.3], [20, 1.3], HALL, [way("library_way", 6), STAIR, LIFT, CROSS, way("office_way", 30), {"id": "reception", "kind": "gap", "at": 33.8, "width": 2.2, "height": 1.15, "sill": 1.0}]),
+    wall("hall_north", [-20, 1.3], [20, 1.3], HALL, [way("library_way", 6), STAIR, LIFT, CROSS, way("office_way", 30), {"id": "reception", "kind": "gap", "at": 33.8, "width": 2.2, "height": 1.15, "sill": 1.0}], height=3.75),
     wall("hall_south", [-20, 4.9], [20, 4.9], HALL, [way("room_12_way", 9.4), way("room_11_way", 11.4), way("cafeteria_way", 25.4, 2.06), way("cafeteria_side", 36)]),
     {**wall("stairs_west", [-9, -15], [-9, 1.3], HALL), "height": 4.0}, wall("core_west", [-3.6, -4.6], [-3.6, 1.3], HALL, height=4.0), wall("core_north", [-9, -4.6], [3.6, -4.6], HALL, height=4.0),
     wall("cross_west", [3.6, -15], [3.6, 1.3], HALL, [way("music_way", 5.5)]), wall("cross_east", [7.2, -15], [7.2, 1.3], HALL, [way("nurse_way", 3)]),

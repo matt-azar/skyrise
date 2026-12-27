@@ -176,10 +176,8 @@
       {"size": [0.035, 0.05, 0.035], "at": [-0.02, 0.79, -0.09], "material": "#b9bcbc r0.28 m0.85", "solid": false, "shape": "cylinder"},
       {"size": [0.008, 0.44, 0.008], "at": [-0.02, 0.83, -0.095], "material": "glass", "solid": false, "shape": "cylinder"},
       {"size": [0.2, 0.1, 0.15], "at": [-0.22, 0.25, 0], "material": "#5a1a14 r0.6", "radius": 0.02, "solid": false},
-      {"size": [0.22, 0.015, 0.3], "at": [0.14, 0.26, 0], "material": "#e9e5d8 r0.95", "radius": 0.006, "solid": false},
-      {"size": [0.22, 0.015, 0.3], "at": [0.14, 0.276, 0], "material": "#e9e5d8 r0.95", "radius": 0.006, "solid": false},
-      {"size": [0.222, 0.017, 0.02], "at": [0.14, 0.276, 0.1], "material": "#17307f r0.22", "solid": false},
-      {"size": [0.03, 0.03, 0.03], "at": [0, 0.68, 0.21], "material": "#b9bcbc r0.28 m0.85", "solid": false, "shape": "sphere", "sides": 12}
+      {"size": [0.03, 0.03, 0.03], "at": [0, 0.68, 0.21], "material": "#b9bcbc r0.28 m0.85", "solid": false, "shape": "sphere", "sides": 12},
+      {"size": [0.3, 0.039436, 0.3], "at": [0.14, 0.26, 0], "material": "none", "turn": [0, 92.38022585397628, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_towel"}
     ]},
     "hospital_consulting_scale": {"merge": true, "script": "res://game/props/hospital/consulting_measure.gd", "lods": true, "boxes": [
       {"size": [0.46, 0.05, 0.58], "at": [0, 0.02, 0.06], "material": "#ece9de r0.22", "radius": 0.02, "solid": false},
@@ -626,12 +624,11 @@
       {"size": [1.7, 0.025, 0.5], "at": [0, 0.16, 0], "material": "hospital_birch", "radius": 0.008, "solid": false},
       {"size": [0.13, 0.03, 0.012], "at": [-1, 0.585, -0.262], "material": "#b9bcbc r0.28 m0.85", "solid": false},
       {"size": [0.13, 0.03, 0.012], "at": [-1, 0.585, 0.262], "material": "#b9bcbc r0.28 m0.85", "solid": false},
-      {"size": [0.5, 0.06, 0.36], "at": [0.5, 0.185, 0], "material": "#17307f r0.95", "radius": 0.025, "solid": false},
-      {"size": [0.5, 0.06, 0.36], "at": [0.5, 0.245, 0], "material": "#e9e5d8 r0.95", "radius": 0.025, "solid": false},
-      {"size": [0.502, 0.062, 0.04], "at": [0.5, 0.245, 0.1], "material": "#17307f r0.22", "radius": 0.02, "solid": false},
       {"size": [0.36, 0.16, 0.3], "at": [-0.4, 0.185, 0], "material": "#ece9de r0.22", "radius": 0.02, "solid": false},
-      {"size": [0.42, 0.1, 0.46], "at": [0.72, 0.69, 0], "material": "#e9e5d8 r0.95", "radius": 0.045, "turn": [0, 4, 0], "solid": false},
-      {"size": [0.09, 0.5, 0.09], "at": [-1.045, 0.35, 0], "material": "#ece4cc r0.9", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"}
+      {"size": [0.09, 0.5, 0.09], "at": [-1.045, 0.35, 0], "material": "#ece4cc r0.9", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
+      {"size": [0.49881, 0.130532, 0.49881], "at": [0.74, 0.698, 0], "material": "none", "turn": [0, 94, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "pillow"},
+      {"size": [0.48, 0.060975, 0.48], "at": [0.5, 0.185, 0], "material": "none", "turn": [0, -2.4438252941627425, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_cobalt"},
+      {"size": [0.48, 0.086827, 0.48], "at": [0.5, 0.2442, 0], "material": "none", "turn": [0, 1.2352833778465204, 0], "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "fold_blanket"}
     ]},
     "hospital_consulting_curtain": {"script": "res://game/props/hospital/consulting_curtain.gd", "boxes": [
     ]},
@@ -740,20 +737,14 @@
     "hospital_consulting_coats": {"merge": true, "script": "res://game/props/hospital/consulting_coats.gd", "lods": true, "boxes": [
       {"size": [0.05, 1.72, 0.05], "at": [0, 0.06, 0], "material": "#3c2415 r0.4", "solid": false, "shape": "cylinder"},
       {"size": [0.3, 1.7, 0.3], "at": [0, 0, 0], "material": "none"},
-      {"size": [0.12, 0.13, 0.02], "at": [-0.1, 1.02, 0.245], "material": "#ece9de r0.9", "radius": 0.008, "solid": false},
-      {"size": [0.12, 0.13, 0.02], "at": [0.1, 1.02, 0.245], "material": "#ece9de r0.9", "radius": 0.008, "solid": false},
-      {"size": [0.01, 0.75, 0.012], "at": [0, 0.72, 0.252], "material": "#b9b4a4 r0.9", "solid": false},
-      {"size": [0.186, 0.03, 0.186], "at": [0, 1.78, 0], "material": "#5a1a14 r0.45", "solid": false, "shape": "cylinder"},
       {"size": [0.4, 0.08, 0.4], "at": [0, 0, 0], "material": "#3c2415 r0.4", "solid": false, "shape": "lathe", "points": [[0, 0], [0.2, 0], [0.19, 0.03], [0.05, 0.07], [0, 0.08]]},
       {"size": [0.07, 0.07, 0.07], "at": [0, 1.76, 0], "material": "#3c2415 r0.4", "solid": false, "shape": "sphere"},
       {"size": [0.01, 0.1, 0.34], "at": [0, 1.64, 0], "material": "#3c2415 r0.4", "radius": 0.01, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.02, 0.12], [0, 0.1, 0.17]], "sides": 8},
       {"size": [0.34, 0.1, 0.01], "at": [0, 1.64, 0], "material": "#3c2415 r0.4", "radius": 0.01, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0.12, 0.02, 0], [0.17, 0.1, 0]], "sides": 8},
       {"size": [0.01, 0.1, 0.34], "at": [0, 1.64, 0], "material": "#3c2415 r0.4", "radius": 0.01, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.02, -0.12], [-0.0001, 0.1, -0.17]], "sides": 8},
       {"size": [0.34, 0.1, 0.01], "at": [0, 1.64, 0], "material": "#3c2415 r0.4", "radius": 0.01, "solid": false, "shape": "tube", "points": [[0, 0, 0], [-0.12, 0.02, 0], [-0.17, 0.1, -0.0001]], "sides": 8},
-      {"size": [0.42, 1, 0.42], "at": [0, 0.64, 0.06], "material": "#ece9de r0.9", "solid": false, "shape": "lathe", "points": [[0.2, 0], [0.21, 0.01], [0.17, 0.5], [0.13, 0.8], [0.1, 0.95], [0.04, 1], [0, 1]], "sides": 14},
-      {"size": [0.4, 0.9, 0.24], "at": [0, 0.64, 0], "material": "#ece9de r0.9", "radius": 0.048, "solid": false, "shape": "tube", "points": [[-0.13, 0.9, 0.06], [-0.2, 0.65, 0.09], [-0.19, 0.3, 0.12]], "sides": 8},
-      {"size": [0.4, 0.9, 0.24], "at": [0, 0.64, 0], "material": "#ece9de r0.9", "radius": 0.048, "solid": false, "shape": "tube", "points": [[0.13, 0.9, 0.06], [0.2, 0.65, 0.09], [0.19, 0.3, 0.12]], "sides": 8},
-      {"size": [0.33, 0.12, 0.33], "at": [0, 1.76, 0], "material": "#3a332c r0.9", "solid": false, "shape": "lathe", "points": [[0, 0], [0.165, 0], [0.16, 0.01], [0.09, 0.02], [0.085, 0.115], [0, 0.12]]}
+      {"size": [0.528, 0.028412, 0.528], "at": [0, 1.735, 0.2], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "coat_white"},
+      {"size": [0.338, 0.135303, 0.338], "at": [-0.0122, 1.7427, -0.0423], "material": "none", "turn": [-14, 25, 5], "solid": false, "shape": "model", "scene": "res://art/models/basement_fedora_gray/basement_fedora_gray.gltf", "only": "basement_fedora_gray"}
     ]},
     "hospital_consulting_radiator": {"merge": true, "script": "res://game/props/hospital/consulting_radiator.gd", "boxes": [
       {"size": [0.05, 0.5, 0.14], "at": [-0.55, 0.1, 0], "material": "#ece9de r0.22", "radius": 0.022, "solid": false},

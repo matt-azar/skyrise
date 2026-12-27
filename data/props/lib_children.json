@@ -46,31 +46,19 @@
       {"size": [0.1, 0.0012, 0.1], "at": [-0.4401, 0.0133, 1.0625], "material": "#d9c28a r0.95", "solid": false, "shape": "cylinder"},
       {"size": [0.5706, 0.6, 0.0015], "at": [0, 0.0205, 0.3], "material": "#d9c28a r0.95", "turn": [-90, 0, 0], "solid": false, "shape": "prism", "points": [[-0.0705, 0.3971], [-0.2853, 0.3927], [-0.1141, 0.2629], [-0.1763, 0.0573], [0, 0.18], [0.1763, 0.0573], [0.1141, 0.2629], [0.2853, 0.3927], [0.0705, 0.3971], [0, 0.6]]}
     ]},
-    "lib_children_cushion_red": {"seats": [{"at": [0, 0.2, 0], "size": [0.6, 0.5, 0.6]}], "boxes": [
-      {"size": [0.54, 0.15, 0.54], "at": [0, 0, 0], "material": "#8e3b32 r0.95", "radius": 0.068, "turn": [0, 0, 0], "solid": false},
-      {"size": [0.44, 0.1, 0.44], "at": [0.012, 0.115, -0.01], "material": "#b58c42 r0.95", "radius": 0.045, "turn": [0, 14, 0], "solid": false},
-      {"size": [0.03, 0.02, 0.03], "at": [0.012, 0.208, -0.01], "material": "#b08c46 r0.6", "solid": false, "shape": "sphere"}
+    "lib_children_cushion_red": {"models": [{"scene": "res://art/models/lib_things/floor_cushion_red.glb", "at": [0, 0, 0]}], "seats": [{"at": [0, 0.2, 0], "size": [0.6, 0.5, 0.6]}], "boxes": [
     ]},
-    "lib_children_cushion_lapis": {"seats": [{"at": [0, 0.2, 0], "size": [0.6, 0.5, 0.6]}], "boxes": [
-      {"size": [0.54, 0.15, 0.54], "at": [0, 0, 0], "material": "#2b4270 r0.95", "radius": 0.068, "turn": [0, 0, 0], "solid": false},
-      {"size": [0.44, 0.1, 0.44], "at": [0.012, 0.115, -0.01], "material": "#5c7f73 r0.95", "radius": 0.045, "turn": [0, 14, 0], "solid": false},
-      {"size": [0.03, 0.02, 0.03], "at": [0.012, 0.208, -0.01], "material": "#b08c46 r0.6", "solid": false, "shape": "sphere"}
+    "lib_children_cushion_lapis": {"models": [{"scene": "res://art/models/lib_things/floor_cushion_lapis.glb", "at": [0, 0, 0]}], "seats": [{"at": [0, 0.2, 0], "size": [0.6, 0.5, 0.6]}], "boxes": [
     ]},
-    "lib_children_cushion_gold": {"seats": [{"at": [0, 0.2, 0], "size": [0.6, 0.5, 0.6]}], "boxes": [
-      {"size": [0.54, 0.15, 0.54], "at": [0, 0, 0], "material": "#b58c42 r0.95", "radius": 0.068, "turn": [0, 0, 0], "solid": false},
-      {"size": [0.44, 0.1, 0.44], "at": [0.012, 0.115, -0.01], "material": "#6e4a6a r0.95", "radius": 0.045, "turn": [0, 14, 0], "solid": false},
-      {"size": [0.03, 0.02, 0.03], "at": [0.012, 0.208, -0.01], "material": "#b08c46 r0.6", "solid": false, "shape": "sphere"}
+    "lib_children_cushion_gold": {"models": [{"scene": "res://art/models/lib_things/floor_cushion_gold.glb", "at": [0, 0, 0]}], "seats": [{"at": [0, 0.2, 0], "size": [0.6, 0.5, 0.6]}], "boxes": [
     ]},
-    "lib_children_cushion_green": {"seats": [{"at": [0, 0.2, 0], "size": [0.6, 0.5, 0.6]}], "boxes": [
-      {"size": [0.54, 0.15, 0.54], "at": [0, 0, 0], "material": "#5c7f73 r0.95", "radius": 0.068, "turn": [0, 0, 0], "solid": false},
-      {"size": [0.44, 0.1, 0.44], "at": [0.012, 0.115, -0.01], "material": "#8e3b32 r0.95", "radius": 0.045, "turn": [0, 14, 0], "solid": false},
-      {"size": [0.03, 0.02, 0.03], "at": [0.012, 0.208, -0.01], "material": "#b08c46 r0.6", "solid": false, "shape": "sphere"}
+    "lib_children_cushion_green": {"models": [{"scene": "res://art/models/lib_things/floor_cushion_green.glb", "at": [0, 0, 0]}], "seats": [{"at": [0, 0.2, 0], "size": [0.6, 0.5, 0.6]}], "boxes": [
     ]},
-    "lib_children_basket": {"merge": true, "models": [{"scene": "res://art/models/wicker_basket_01/wicker_basket_01.gltf", "at": [0, 0, 0], "scale": 0.8}], "boxes": [
-      {"size": [0.2, 0.27, 0.03], "at": [-0.05, 0.06, 0], "material": "#8e3b32 r0.95", "turn": [0, 80, -8], "solid": false},
-      {"size": [0.2, 0.27, 0.03], "at": [-0.005, 0.06, 0.02], "material": "#2b4270 r0.95", "turn": [0, 86, -3], "solid": false},
-      {"size": [0.2, 0.27, 0.03], "at": [0.04, 0.06, 0], "material": "#5c7f73 r0.95", "turn": [0, 92, 2], "solid": false},
-      {"size": [0.2, 0.27, 0.03], "at": [0.085, 0.06, 0.02], "material": "#b58c42 r0.95", "turn": [0, 98, 7], "solid": false}
+    "lib_children_basket": {"models": [{"scene": "res://art/models/wicker_basket_01/wicker_basket_01.gltf", "at": [0, 0, 0], "scale": 0.8}], "boxes": [
+      {"size": [0.032, 0.2, 0.15], "at": [-0.075, 0.05, 0], "material": "none", "turn": [0, 92, 6], "solid": false, "shape": "model", "scene": "res://art/models/lib_things/books.glb", "only": "StandRed"},
+      {"size": [0.028, 0.19, 0.14], "at": [-0.03, 0.05, 0.012], "material": "none", "turn": [-3, 86, 3], "solid": false, "shape": "model", "scene": "res://art/models/lib_things/books.glb", "only": "StandBlue"},
+      {"size": [0.022, 0.22, 0.16], "at": [0.012, 0.045, -0.012], "material": "none", "turn": [2, 95, -4], "solid": false, "shape": "model", "scene": "res://art/models/lib_things/books.glb", "only": "StandSage"},
+      {"size": [0.025, 0.17, 0.13], "at": [0.055, 0.05, 0.005], "material": "none", "turn": [0, 88, -9], "solid": false, "shape": "model", "scene": "res://art/models/lib_things/books.glb", "only": "StandOchre"}
     ]},
     "lib_children_case": {"merge": true, "script": "res://game/props/lib/core_case.gd", "boxes": [
       {"size": [3.66, 1.34, 0.34], "at": [0, 0, 0], "material": "none"},
@@ -85,42 +73,12 @@
       {"size": [3.6, 0.025, 0.32], "at": [0, 0.855, 0], "material": "lib_oak", "solid": false},
       {"size": [3.65, 0.05, 0.34], "at": [0, 1.24, 0], "material": "lib_oak", "solid": false}
     ]},
-    "lib_children_toys": {"merge": true, "boxes": [
-      {"size": [0.2, 0.032, 0.15], "at": [-0.4, 0, 0], "material": "#8e3b32 r0.7", "turn": [0, 12, 0], "solid": false},
-      {"size": [0.19, 0.028, 0.14], "at": [-0.4, 0.032, 0.005], "material": "#22355c r0.7", "turn": [0, -8, 0], "solid": false},
-      {"size": [0.17, 0.025, 0.13], "at": [-0.41, 0.06, 0], "material": "#a8823e r0.7", "turn": [0, 20, 0], "solid": false},
-      {"size": [0.05, 0.05, 0.05], "at": [0.05, 0, 0], "material": "#d0b487 r0.7", "radius": 0.004, "turn": [0, 0, 0], "solid": false},
-      {"size": [0.05, 0.05, 0.05], "at": [0.106, 0, 0], "material": "#c2a477 r0.7", "radius": 0.004, "turn": [0, 5, 0], "solid": false},
-      {"size": [0.05, 0.05, 0.05], "at": [0.162, 0, 0], "material": "#d0b487 r0.7", "radius": 0.004, "turn": [0, 10, 0], "solid": false},
-      {"size": [0.05, 0.05, 0.05], "at": [0.078, 0.05, 0], "material": "#c2a477 r0.7", "radius": 0.004, "turn": [0, 15, 0], "solid": false},
-      {"size": [0.05, 0.05, 0.05], "at": [0.134, 0.05, 0], "material": "#d0b487 r0.7", "radius": 0.004, "turn": [0, 20, 0], "solid": false},
-      {"size": [0.11, 0.132, 0.11], "at": [0.5, 0, 0], "material": "#a33a2c r0.4", "turn": [0, 0, 24], "solid": false, "shape": "lathe", "points": [[0, 0], [0.008, 0.012], [0.05, 0.055], [0.055, 0.07], [0.045, 0.082], [0.012, 0.09], [0.009, 0.13], [0, 0.132]]}
+    "lib_children_toys": {"models": [{"scene": "res://art/models/lib_things/toys.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [0.15, 0.032, 0.2], "at": [-0.4, 0, 0], "material": "none", "turn": [0, 100, 0], "solid": false, "shape": "model", "scene": "res://art/models/lib_things/books.glb", "only": "Red"},
+      {"size": [0.14, 0.028, 0.19], "at": [-0.4, 0.0325, 0], "material": "none", "turn": [0, 82, 0], "solid": false, "shape": "model", "scene": "res://art/models/lib_things/books.glb", "only": "Blue"},
+      {"size": [0.13, 0.025, 0.17], "at": [-0.4, 0.061, 0], "material": "none", "turn": [0, 110, 0], "solid": false, "shape": "model", "scene": "res://art/models/lib_things/books.glb", "only": "Ochre"}
     ]},
-    "lib_children_ark": {"merge": true, "boxes": [
-      {"size": [0.52, 0.1, 0.13], "at": [0, 0, 0], "material": "#8a5a34 r0.7", "solid": false, "shape": "prism", "points": [[-0.2, 0], [0.2, 0], [0.26, 0.1], [-0.26, 0.1]]},
-      {"size": [0.26, 0.09, 0.1], "at": [0, 0.1, 0], "material": "#c9b07c r0.7", "solid": false},
-      {"size": [0.32, 0.07, 0.13], "at": [0, 0.19, 0], "material": "#a33a2c r0.7", "solid": false, "shape": "prism", "points": [[-0.16, 0], [0.16, 0], [0, 0.07]]},
-      {"size": [0.035, 0.05, 0.004], "at": [0, 0.1, 0.051], "material": "#3a2a1e r0.8", "solid": false},
-      {"size": [0.075, 0.0375, 0.022], "at": [0.38, 0.0315, 0.02], "material": "#8d8f94 r0.7", "radius": 0.004, "turn": [0, 0, 0], "solid": false},
-      {"size": [0.012, 0.0338, 0.02], "at": [0.353, 0, 0.02], "material": "#8d8f94 r0.7", "solid": false},
-      {"size": [0.012, 0.0338, 0.02], "at": [0.407, 0, 0.02], "material": "#8d8f94 r0.7", "solid": false},
-      {"size": [0.0262, 0.0262, 0.02], "at": [0.4213, 0.0525, 0.02], "material": "#8d8f94 r0.7", "radius": 0.004, "solid": false},
-      {"size": [0.07, 0.035, 0.022], "at": [0.48, 0.0294, -0.02], "material": "#8d8f94 r0.7", "radius": 0.004, "turn": [0, 0, 0], "solid": false},
-      {"size": [0.012, 0.0315, 0.02], "at": [0.4548, 0, -0.02], "material": "#8d8f94 r0.7", "solid": false},
-      {"size": [0.012, 0.0315, 0.02], "at": [0.5052, 0, -0.02], "material": "#8d8f94 r0.7", "solid": false},
-      {"size": [0.0245, 0.0245, 0.02], "at": [0.5185, 0.049, -0.02], "material": "#8d8f94 r0.7", "radius": 0.004, "solid": false},
-      {"size": [0.05, 0.03, 0.022], "at": [0.58, 0.0252, 0.02], "material": "#c99a4a r0.7", "radius": 0.004, "turn": [0, 0, 0], "solid": false},
-      {"size": [0.012, 0.027, 0.02], "at": [0.562, 0, 0.02], "material": "#c99a4a r0.7", "solid": false},
-      {"size": [0.012, 0.027, 0.02], "at": [0.598, 0, 0.02], "material": "#c99a4a r0.7", "solid": false},
-      {"size": [0.0175, 0.021, 0.02], "at": [0.6075, 0.042, 0.02], "material": "#c99a4a r0.7", "radius": 0.004, "solid": false},
-      {"size": [0.05, 0.0275, 0.022], "at": [0.68, 0.0231, -0.02], "material": "#c99a4a r0.7", "radius": 0.004, "turn": [0, 0, 0], "solid": false},
-      {"size": [0.012, 0.0248, 0.02], "at": [0.662, 0, -0.02], "material": "#c99a4a r0.7", "solid": false},
-      {"size": [0.012, 0.0248, 0.02], "at": [0.698, 0, -0.02], "material": "#c99a4a r0.7", "solid": false},
-      {"size": [0.0175, 0.0192, 0.02], "at": [0.7075, 0.0385, -0.02], "material": "#c99a4a r0.7", "radius": 0.004, "solid": false},
-      {"size": [0.035, 0.0175, 0.022], "at": [0.78, 0.0147, 0.02], "material": "#e4d9bd r0.8", "radius": 0.004, "turn": [0, 0, 0], "solid": false},
-      {"size": [0.012, 0.0158, 0.02], "at": [0.7674, 0, 0.02], "material": "#e4d9bd r0.8", "solid": false},
-      {"size": [0.012, 0.0158, 0.02], "at": [0.7926, 0, 0.02], "material": "#e4d9bd r0.8", "solid": false},
-      {"size": [0.0123, 0.0123, 0.02], "at": [0.7993, 0.0245, 0.02], "material": "#e4d9bd r0.8", "radius": 0.004, "solid": false}
+    "lib_children_ark": {"models": [{"scene": "res://art/models/lib_things/ark.glb", "at": [0, 0, 0]}], "boxes": [
     ]},
     "lib_children_stamps": {"merge": true, "script": "res://game/props/lib/children_stamps.gd", "boxes": [
       {"size": [1.2, 0.032, 0.68], "at": [0, 0.608, 0], "material": "lib_oak", "radius": 0.008},
@@ -142,29 +100,14 @@
     ]},
     "lib_children_flip": {"script": "res://game/props/lib/children_flip.gd", "boxes": [
     ]},
-    "lib_children_stool_a": {"merge": true, "seats": [{"at": [0, 0.37, 0], "size": [0.42, 0.6, 0.42]}], "boxes": [
-      {"size": [0.34, 0.036, 0.34], "at": [0, 0.27, 0], "material": "lib_oak", "solid": false, "shape": "lathe", "points": [[0.15, 0], [0.17, 0.02], [0.17, 0.035], [0, 0.036]]},
-      {"size": [0.32, 0.07, 0.32], "at": [0, 0.3, 0], "material": "#8e3b32 r0.95", "radius": 0.032, "turn": [0, 0, 0], "solid": false},
-      {"size": [0.3, 0.33, 0.3], "at": [0, 0, 0], "material": "none"},
-      {"size": [0.1247, 0.28, 0.2282], "at": [0, 0, 0], "material": "lib_oak", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0.0623, 0, 0.1141], [0.0431, 0.28, 0.079]], "sides": 8},
-      {"size": [0.1353, 0.28, 0.222], "at": [0, 0, 0], "material": "lib_oak", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0.0676, 0, -0.111], [0.0468, 0.28, -0.0769]], "sides": 8},
-      {"size": [0.2599, 0.28, 0.01], "at": [0, 0, 0], "material": "lib_oak", "radius": 0.014, "solid": false, "shape": "tube", "points": [[-0.13, 0, -0.0031], [-0.09, 0.28, -0.0021]], "sides": 8}
+    "lib_children_stool_a": {"models": [{"scene": "res://art/models/lib_things/stool_red.glb", "at": [0, 0, 0]}], "seats": [{"at": [0, 0.37, 0], "size": [0.42, 0.6, 0.42]}], "boxes": [
+      {"size": [0.3, 0.33, 0.3], "at": [0, 0, 0], "material": "none"}
     ]},
-    "lib_children_stool_b": {"merge": true, "seats": [{"at": [0, 0.37, 0], "size": [0.42, 0.6, 0.42]}], "boxes": [
-      {"size": [0.34, 0.036, 0.34], "at": [0, 0.27, 0], "material": "lib_oak", "solid": false, "shape": "lathe", "points": [[0.15, 0], [0.17, 0.02], [0.17, 0.035], [0, 0.036]]},
-      {"size": [0.32, 0.07, 0.32], "at": [0, 0.3, 0], "material": "#2b4270 r0.95", "radius": 0.032, "turn": [0, 0, 0], "solid": false},
-      {"size": [0.3, 0.33, 0.3], "at": [0, 0, 0], "material": "none"},
-      {"size": [0.1247, 0.28, 0.2282], "at": [0, 0, 0], "material": "lib_oak", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0.0623, 0, 0.1141], [0.0431, 0.28, 0.079]], "sides": 8},
-      {"size": [0.1353, 0.28, 0.222], "at": [0, 0, 0], "material": "lib_oak", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0.0676, 0, -0.111], [0.0468, 0.28, -0.0769]], "sides": 8},
-      {"size": [0.2599, 0.28, 0.01], "at": [0, 0, 0], "material": "lib_oak", "radius": 0.014, "solid": false, "shape": "tube", "points": [[-0.13, 0, -0.0031], [-0.09, 0.28, -0.0021]], "sides": 8}
+    "lib_children_stool_b": {"models": [{"scene": "res://art/models/lib_things/stool_lapis.glb", "at": [0, 0, 0]}], "seats": [{"at": [0, 0.37, 0], "size": [0.42, 0.6, 0.42]}], "boxes": [
+      {"size": [0.3, 0.33, 0.3], "at": [0, 0, 0], "material": "none"}
     ]},
-    "lib_children_stool_c": {"merge": true, "seats": [{"at": [0, 0.37, 0], "size": [0.42, 0.6, 0.42]}], "boxes": [
-      {"size": [0.34, 0.036, 0.34], "at": [0, 0.27, 0], "material": "lib_oak", "solid": false, "shape": "lathe", "points": [[0.15, 0], [0.17, 0.02], [0.17, 0.035], [0, 0.036]]},
-      {"size": [0.32, 0.07, 0.32], "at": [0, 0.3, 0], "material": "#5c7f73 r0.95", "radius": 0.032, "turn": [0, 0, 0], "solid": false},
-      {"size": [0.3, 0.33, 0.3], "at": [0, 0, 0], "material": "none"},
-      {"size": [0.1247, 0.28, 0.2282], "at": [0, 0, 0], "material": "lib_oak", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0.0623, 0, 0.1141], [0.0431, 0.28, 0.079]], "sides": 8},
-      {"size": [0.1353, 0.28, 0.222], "at": [0, 0, 0], "material": "lib_oak", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0.0676, 0, -0.111], [0.0468, 0.28, -0.0769]], "sides": 8},
-      {"size": [0.2599, 0.28, 0.01], "at": [0, 0, 0], "material": "lib_oak", "radius": 0.014, "solid": false, "shape": "tube", "points": [[-0.13, 0, -0.0031], [-0.09, 0.28, -0.0021]], "sides": 8}
+    "lib_children_stool_c": {"models": [{"scene": "res://art/models/lib_things/stool_green.glb", "at": [0, 0, 0]}], "seats": [{"at": [0, 0.37, 0], "size": [0.42, 0.6, 0.42]}], "boxes": [
+      {"size": [0.3, 0.33, 0.3], "at": [0, 0, 0], "material": "none"}
     ]},
     "lib_children_boat": {"merge": true, "script": "res://game/props/lib/children_boat.gd", "boxes": [
       {"size": [2.5, 0.022, 3.9], "at": [0, -0.011, 0], "material": "#2f527c r0.95", "solid": false, "shape": "sphere", "sides": 48},

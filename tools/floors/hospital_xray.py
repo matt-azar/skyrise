@@ -42,7 +42,7 @@ machine = [
     b(3.3, .018, .16, .35, 0, -.62, "#3a3634 r0.5 m0.4", .006), *[b(3.3, .012, .018, .35, .018, -.62 + dz, CHROME, .004) for dz in (-.045, .045)], *[b(.05, .05, .17, x, 0, -.62, OXBLOOD, .012) for x in (-1.3, 2.0)],
     b(3.3, .07, .11, .35, 3.41, -.62, MILK, .012), *[b(3.3, .014, .02, .35, 3.396, -.62 + dz, CHROME, .004) for dz in (-.035, .035)],
     # A head rest, sandbags, a folded sheet and a pillow
-    b(.40, .07, .46, -.78, .792, 0, LINEN, .034), b(.32, .012, .5, -.78, .858, 0, "#dfd8c4 r0.95", .006), b(.30, .05, .44, .80, .792, 0, LINEN, .012), b(.302, .01, .442, .80, .808, 0, COBALT, .004), b(.302, .01, .442, .80, .826, 0, COBALT, .004),
+    *cloth("pillow", -.78, .79, 0, 90, .96), b(.32, .012, .5, -.78, .858, 0, "#dfd8c4 r0.95", .006), b(.30, .05, .44, .80, .792, 0, LINEN, .012), b(.302, .01, .442, .80, .808, 0, COBALT, .004), b(.302, .01, .442, .80, .826, 0, COBALT, .004),
 ]
 # The upright stand, against the wall. Its plate faces +Z.
 stand = [
@@ -131,7 +131,7 @@ reading = [
     b(.46, .003, .32, .02, .765, .12, "#12244e r0.9"), *[b(.21, .0015, .28, .02 + .01 * i, .7685 + i * .0018, .12, [PAPER, "#e4d8b8 r0.85"][i % 2], None, [0, i * 17 % 13 - 6, 0]) for i in range(4)], cyl(.009, .15, .16, .768, .14, COBALT, turn=[90, 24, 0]),
 ]
 chair = [b(.46, .06, .44, 0, .44, 0, LEATHER, .026), hit(.44, .46, .42, 0, 0, 0), b(.40, .015, .38, 0, .43, 0, CHROME, .006), b(.42, .22, .04, 0, .70, -.215, LEATHER, .02, [-8, 0, 0]), *[tube([[0, 0, 0], [0, .43, 0], [0, .5, -.03], [0, .92, -.09]], .012, CHROME, sx * .19, 0, -.16) for sx in (-1, 1)], *[tube([[0, 0, 0], [0, .43, -.02]], .012, CHROME, sx * .19, 0, .19) for sx in (-1, 1)], *[cyl(.03, .012, sx * .19, 0, z, RUBBER) for sx in (-1, 1) for z in (-.16, .19)]]
-stool = [cyl(.34, .05, 0, .54, 0, LEATHER), cyl(.35, .014, 0, .53, 0, CHROME), hit(.3, .56, .3, 0, 0, 0), cyl(.04, .42, 0, .12, 0, CHROME), cyl(.10, .04, 0, .10, 0, CHROME), *[q for a in range(0, 360, 72) for q in (tube([[0, 0, 0], [.13 * math.cos(math.radians(a)), -.02, .13 * math.sin(math.radians(a))], [.22 * math.cos(math.radians(a)), -.055, .22 * math.sin(math.radians(a))]], .012, CHROME, 0, .115, 0), cyl(.05, .02, .22 * math.cos(math.radians(a)), .02, .22 * math.sin(math.radians(a)), RUBBER, turn=[90, a, 0]))]]
+stool = [lathe([[0, 0], [.155, 0], [.17, .01], [.172, .026], [.16, .042], [.11, .05], [0, .054]], 0, .54, 0, LEATHER, 32), cyl(.35, .014, 0, .53, 0, CHROME), hit(.3, .56, .3, 0, 0, 0), cyl(.04, .42, 0, .12, 0, CHROME), cyl(.10, .04, 0, .10, 0, CHROME), *[q for a in range(0, 360, 72) for q in (tube([[0, 0, 0], [.13 * math.cos(math.radians(a)), -.02, .13 * math.sin(math.radians(a))], [.22 * math.cos(math.radians(a)), -.055, .22 * math.sin(math.radians(a))]], .012, CHROME, 0, .115, 0), cyl(.05, .02, .22 * math.cos(math.radians(a)), .02, .22 * math.sin(math.radians(a)), RUBBER, turn=[90, a, 0]))]]
 
 
 def light_box(columns, rows):

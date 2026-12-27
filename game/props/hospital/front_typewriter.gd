@@ -55,11 +55,9 @@ func _ready() -> void:
 			made.cylinder(0.0145, 0.007, Vector3(-0.19 + (key % 11) * 0.036 + row * 0.006, 0.094 + (3 - row) * 0.011, 0.068 + row * 0.037), "#ece9de r0.35", Vector3(8, 0, 0), 14)
 		HospitalFront.still(_keys[group], made)
 	made = BowlingAssembly.new()
-	made.rounded(Vector3(0.2, 0.012, 0.022), 0.005, Vector3(0, 0.082, 0.205), "#ece9de r0.35")
-	made.text("Autograph", 0.03, Vector3(0, 0.143, 0.0545), HospitalFront.ENAMEL, "script")
+	made.rounded(Vector3(0.2, 0.01, 0.015), 0.004, Vector3(0, 0.078, 0.2), "#ece9de r0.35")
+	made.text("Autograph", 0.022, Vector3(0, 0.05, 0.2242), HospitalFront.ENAMEL, "script")
 	made.text("DISCHARGE", 0.02, Vector3(0.325, 0.055, 0.0015), HospitalFront.ENAMEL, "sign")
-	for i: int in 9:
-		made.tube([Vector3((i - 4) * 0.012, 0.125, 0.045), Vector3((i - 4) * 0.004, 0.16, -0.03)], 0.0012, HospitalFront.STEEL, 5)
 	HospitalFront.still(self, made)
 	_bar = pivot(Vector3(0, 0.13, 0.04))
 	box(Vector3(0.004, 0.075, 0.003), Vector3(0, 0.037, 0), HospitalFront.STEEL, _bar)

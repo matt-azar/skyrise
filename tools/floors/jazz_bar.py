@@ -124,7 +124,7 @@ PROPS["jazz_bar_lever"] = prop([b(0.15, 0.62, 0.012, 0, -0.14, 0.006, BRASS_PAIN
     *[cyl(0.012, 0.004, x, y, 0.014, NICKEL, turn=[90, 0, 0]) for x in (-0.048, 0.048) for y in (-0.11, 0.44)]], script=B + "lever")
 PROPS["jazz_bar_register"] = prop([hit(0.6, 0.6, 0.42, 0.07, 0, 0.04)], script=B + "register")
 PROPS["jazz_bar_phone"] = prop([
-    prism([[-0.105, 0], [-0.105, 0.018], [-0.03, 0.105], [0.06, 0.105], [0.085, 0.05], [0.09, 0]], 0.19, 0, 0, 0, BLACK, turn=[0, 90, 0]), b(0.215, 0.014, 0.215, 0, 0, 0.008, BLACK, 0.006), hit(0.2, 0.1, 0.2, 0, 0, 0)], script=B + "phone")
+    shaped("PhoneBody"), hit(0.2, 0.1, 0.2, 0, 0, 0)], script=B + "phone")
 
 STOOL = [lathe([[0, 0], [0.205, 0], [0.21, 0.01], [0.19, 0.02], [0.16, 0.024], [0.155, 0.034], [0.07, 0.045], [0.035, 0.07], [0.028, 0.12], [0.028, 0.5], [0, 0.5]], 0, 0, 0, COPPER_PAINT, sides=28),
          tube([[0.17 * math.cos(math.tau * i / 24), 0.27, 0.17 * math.sin(math.tau * i / 24)] for i in range(25)], 0.010, COPPER_PAINT)]

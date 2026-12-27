@@ -112,11 +112,9 @@ def gown_cupboard():
     q += [s(.035, 1.95, .5, x, .08, 0, ENAMEL, r=.008) for x in (-.735, .735)] + [b(.025, 1.72, .46, .04, .1, -.01, ENAMEL)]
     q += [s(.68, .022, .42, .39, y, -.01, BIRCH) for y in (.45, .84, 1.21)]
     q += [tube([[-.71, 1.75, 0], [.04, 1.75, 0]], .013, CHROME)]
-    for i in range(4):  # Folded towels, and drums below
-        q.append(b(.28, .055, .3, .21, .862 + i * .058, .0, CLOTH if i % 2 else LINEN, r=.02))
-    q += [b(.27, .05, .29, .56, .862 + i * .053, .0, LINEN if i % 2 else CLOTH, r=.018) for i in range(3)]
+    q += folds(["fold_linen", "fold_cobalt", "fold_linen", "fold_cobalt"], .21, .862, 0, .32) + folds(["fold_cobalt", "fold_linen", "fold_cobalt"], .56, .862, 0, .3)  # Folded towels, and drums below
     q += [cyl(.26, .2, x, .472, 0, CHROME) for x in (.22, .56)] + [cyl(.268, .02, x, .66, 0, CHROME) for x in (.22, .56)]
-    q += [b(.3, .1, .2, .22, .1, .03, COBALT, r=.03), b(.3, .1, .2, .56, .1, .03, COBALT, r=.03)]  # Clogs' box
+    q += cloth("clogs_blue", .22, .1, .03) + cloth("clogs_blue", .56, .1, .03)
     q += [b(.14, .11, .24, .43, 1.875, -.06, ENAMEL, r=.02), b(.24, .16, .26, -.3, 1.875, -.06, ENAMEL, r=.02), b(.243, .02, .263, -.3, 1.94, -.06, COBALT)]
     q += [b(.55, .1, .36, -.35, .1, .02, BIRCH, r=.01)]
     return q
@@ -154,18 +152,17 @@ def stretcher():
     for x in (-.78, .78):
         q += [tube([[x, .2, z], [x, .7, z]], .015, CHROME) for z in (-.24, .24)] + [tube([[x, .26, -.24], [x, .26, .24]], .012, CHROME)]
     q += [tube([[-.78, .26, z], [.78, .26, z]], .012, CHROME) for z in (-.24, .24)] + [b(1.5, .012, .46, 0, .27, 0, CHROME)]
-    q += [b(1.92, .085, .56, 0, .715, 0, LINEN, r=.035), b(.36, .09, .42, -.74, .79, 0, LINEN, r=.04)]
+    q += [b(1.92, .085, .56, 0, .715, 0, LINEN, r=.035), *cloth("pillow", -.74, .795, 0, 90, .88)]
     q += [b(.11, .1, .6, .02 + i * .11, .708, 0, CLOTH if i in (1, 7) else "#e2dcc8 r0.95", r=.018) for i in range(9)]
     for x in (-1.03, 1.03):
         q.append(tube([[x * .955, .72, -.25], [x, .82, -.25], [x, .86, -.2], [x, .86, .2], [x, .82, .25], [x * .955, .72, .25]], .013, CHROME))
-    q += [b(.3, .16, .3, -.4, .283, 0, ENAMEL, r=.03), b(.26, .1, .3, .3, .283, 0, CLOTH, r=.04)]
+    q += [b(.3, .16, .3, -.4, .283, 0, ENAMEL, r=.03), *folds(["fold_cobalt", "fold_cobalt"], .3, .283, 0, .38)]
     return q
 
 
 def bench():
     q = [s(1.0, .05, .34, 0, .42, 0, BIRCH, r=.016)] + [tube([[x, 0, -.13], [x, .42, -.1], [x, .42, .1], [x, 0, .13]], .014, CHROME) for x in (-.42, .42)] + [tube([[-.42, .13, 0], [.42, .13, 0]], .011, CHROME)]
-    for x in (-.26, -.13, .2, .33):  # Somebody's clogs
-        q += [b(.09, .035, .26, x, 0, .04, MAPLE_DARK, r=.015), b(.092, .06, .14, x, .03, .1, ENAMEL if x < 0 else COBALT, r=.028)]
+    q += cloth("clogs_white", -.2, 0, .04, 3) + cloth("clogs_blue", .26, 0, .05, -5)  # Somebody's clogs
     return q
 
 
@@ -188,7 +185,7 @@ def table_base():
 def pemberton():
     """Mr. Pemberton on his teaching table, head at -z. Doors, head, tie and what is in him are the script's."""
     q = [b(.5, .07, 1.0, 0, 0, 0, ENAMEL, r=.03), b(.3, .2, .5, 0, .06, 0, ENAMEL, r=.05), cyl(.2, .5, 0, .25, 0, CHROME), hit(.66, .86, 1.98, 0, 0, 0), hit(.44, .22, .7, 0, .9, -.1), hit(.2, .18, .3, 0, .9, -.62)]
-    q += [b(.68, .035, 2.0, 0, .79, 0, CHROME, r=.012), b(.66, .07, 1.98, 0, .825, 0, LEATHER, r=.03), b(.62, .012, 1.94, 0, .89, 0, LINEN, r=.005), b(.42, .08, .26, 0, .895, -.74, LINEN, r=.036)]
+    q += [b(.68, .035, 2.0, 0, .79, 0, CHROME, r=.012), b(.66, .07, 1.98, 0, .825, 0, LEATHER, r=.03), b(.62, .012, 1.94, 0, .89, 0, LINEN, r=.005), *cloth("pillow", 0, .9, -.74, scale=.84)]
     for side in (-1, 1):
         q.append(tube([[side * .36, .8, -.9], [side * .36, .8, .9]], .011, CHROME))
     # A maple case with openings in its chest. Outline as [half width, z].
@@ -280,7 +277,7 @@ def record_table():
     q += [b(.3, .016, .13, .24, 1.17, -.18, CHROME, r=.006), b(.26, .006, .1, .24, 1.186, -.18, CLOTH, r=.002)] + [b(.3, .03, .008, .24, 1.17, -.18 + z, CHROME, r=.003) for z in (-.064, .064)]
     q += [b(.04, .16, .04, x, .94, -.27, CHROME) for x in (-.05, .53)]
     # Below: a drum, a basin and folded linen
-    q += [cyl(.27, .2, -.5, .32, 0, CHROME), cyl(.278, .02, -.5, .5, 0, CHROME), lathe([[0, 0], [.1, .0], [.17, .1], [.185, .11], [.17, .115], [.1, .02], [0, .02]], 0, .32, 0, ENAMEL)] + [b(.34, .05, .3, .48, .32 + i * .052, 0, CLOTH if i % 2 else LINEN, r=.02) for i in range(4)]
+    q += [cyl(.27, .2, -.5, .32, 0, CHROME), cyl(.278, .02, -.5, .5, 0, CHROME), lathe([[0, 0], [.1, .0], [.17, .1], [.185, .11], [.17, .115], [.1, .02], [0, .02]], 0, .32, 0, ENAMEL)] + folds(["fold_linen", "fold_cobalt", "fold_linen", "fold_cobalt"], .48, .32, 0, .34)
     return q
 
 
@@ -320,7 +317,7 @@ def viewer():
 
 
 def stool():
-    q = [cyl(.34, .045, 0, .56, 0, LEATHER), cyl(.352, .018, 0, .55, 0, CHROME), cyl(.04, .4, 0, .16, 0, CHROME), hoop(.2, .009, .2, CHROME), hit(.34, .56, .34, 0, 0, 0)]
+    q = [lathe([[0, 0], [.155, 0], [.17, .01], [.172, .024], [.16, .038], [.11, .046], [0, .05]], 0, .56, 0, LEATHER, sides=32), cyl(.352, .018, 0, .55, 0, CHROME), cyl(.04, .4, 0, .16, 0, CHROME), hoop(.2, .009, .2, CHROME), hit(.34, .56, .34, 0, 0, 0)]
     for i in range(5):
         a = math.tau * i / 5
         q += [tube([[0, .17, 0], [.13 * math.cos(a), .13, .13 * math.sin(a)], [.22 * math.cos(a), .07, .22 * math.sin(a)]], .013, CHROME)] + caster(.22 * math.cos(a), .22 * math.sin(a), .032)

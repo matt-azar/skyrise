@@ -177,10 +177,6 @@ def shelf_unit(w=1.12, d=0.42, h=2.0, boards=(0.4, 0.81, 1.22, 1.63, 1.97)):
     return q
 
 
-def sack(x, z, w, h, d, word, turn=0, y=0):
-    return [b(w, h, d, x, y, z, "#cdb68a r1", r=min(w, h, d) * .32, turn=[0, turn, 0]), b(w * .55, h * .3, .004, x + math.sin(math.radians(turn)) * d / 2, y + h * .36, z + math.cos(math.radians(turn)) * d / 2, word, turn=[0, turn, 0])]
-
-
 def crate(w, h, d, mat=OAK, slats=3):
     q = [b(w - .02, h - .03, d - .02, 0, .01, 0, "#4a3522 r0.9")]
     for i in range(slats):
@@ -193,8 +189,8 @@ def crate(w, h, d, mat=OAK, slats=3):
 
 def stores():
     """Sacks and crates in the corner by the store room's door."""
-    q = [hit(0.9, 0.75, 0.6, 0, 0, 0)] + sack(-.2, 0, .5, .3, .5, CHERRY) + sack(.24, .02, .4, .34, .46, TURQUOISE, 12) + sack(-.12, -.03, .48, .28, .44, CHERRY, -8, .29)
-    q += move(crate(.44, .28, .4), .7, 0, 0) + [sph(.075 + .01 * (i % 3), .06, .07, .7 + .16 * math.sin(i * 2.4) * math.sqrt(i / 12), .25 + .012 * (i % 3), .14 * math.cos(i * 2.4) * math.sqrt(i / 12), "#a47a48 r0.9", 9) for i in range(13)] + [hit(.46, .3, .42, .7, 0, 0)]
+    q = [hit(0.9, 0.75, 0.6, 0, 0, 0)]
+    q += move(crate(.44, .28, .4), .7, 0, 0) + [hit(.46, .3, .42, .7, 0, 0)]
     return q
 
 
@@ -322,7 +318,7 @@ wprops(apart=True, name="diner_grill", props={
     "diner_grill_mop": prop(mop(), script="diner/grill_mop", lods=True), "diner_grill_door": prop(back_door(), script="diner/grill_door", merge=True),
     "diner_grill_fan": prop([b(.05, .2, .02, 0, -.1, .012, STEEL, r=.006), tube([[0, 0, .02], [0, 0, .09]], .014, STEEL, sides=8), b(.05, .05, .05, 0, -.025, .06, TURQUOISE, r=.012)], script="diner/grill_fan", merge=True),
     "diner_grill_tiles": prop(tiles()), "diner_grill_fridge": prop(fridge(), script="hinged", lods=True),
-    "diner_grill_stores": prop(stores(), lods=True), "diner_grill_staff_table": prop(staff_table(), lods=True),
+    "diner_grill_stores": prop(stores(), models=[model("diner_flour_sacks"), model("food_potatoes", .7, .215, 0, 40)], lods=True), "diner_grill_staff_table": prop(staff_table(), lods=True),
     "diner_grill_stool": prop(stool(), lods=True, seats=[{"at": [0, 0.47, 0], "size": [0.45, 0.6, 0.45], "yaw": 0}]),
     "diner_grill_cold": prop(cold(), script="diner/grill_cold", lods=True),
 })

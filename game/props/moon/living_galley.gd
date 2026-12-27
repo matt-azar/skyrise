@@ -265,7 +265,7 @@ func _make_oven() -> void:
 	box(Vector3(0.006, 0.03, 0.004), Vector3(0, 0.015, 0.0145), "#d2571e r0.4", _knob)
 	words("OFF           ON", 0.02, Vector3(OVEN.x - 0.05, 0.99, 0.1025), Color("22262a"), "sign")
 	_oven_dial = handle("Turn the oven on", Vector3(0.12, 0.11, 0.06), Vector3(OVEN.x + 0.13, 0.99, 0.11), func(_player: Player) -> void: _cook())
-	_dinner = part(Blocks.rounded_mesh(Vector3(0.23, 0.02, 0.17), 0.008, "#c9cdd0 r0.25 m0.8"), Vector3(OVEN.x, 1.145, -0.06))
+	_dinner = part(MoonLivingKit.Pieces.of("moon_supper", "Dinner"), Vector3(OVEN.x, 1.135, -0.06))
 	_dinner.hide()
 	_dinner_take = handle("Take the dinner", Vector3(0.3, 0.14, 0.24), Vector3(OVEN.x, 1.2, 0.0), func(player: Player) -> void: _inside(player))
 	MoonLivingKit.allow(_dinner_take, false)

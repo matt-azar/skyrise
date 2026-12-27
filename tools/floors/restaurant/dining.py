@@ -58,31 +58,6 @@ def cover(yaw, away, y=TOP, full=True):
     return parts
 
 
-def bloom(x, y, z, size, mat, turn):
-    """An open lily, looking up before it is turned."""
-    s_ = size
-    return [lathe([[0, 0], [0.08 * s_, 0.05 * s_], [0.13 * s_, 0.35 * s_], [0.3 * s_, 0.72 * s_], [0.5 * s_, 0.85 * s_], [0.3 * s_, 0.78 * s_], [0.1 * s_, 0.4 * s_], [0, 0.15 * s_]], x, y, z, mat, sides=6, turn=turn)]
-
-
-def flowers(x, y, z, r, h, seed=0, mats=("#f3ead6 r0.6", "#e6c3cf r0.6", "#8a3f6c r0.6"), n=14, size=0.17):
-    """A bouquet of lilies on stems that lean out from (x, y, z), h high and 2r wide."""
-    parts = []
-    for i in range(n):
-        a = i * 2.39996 + seed
-        lean = r * math.sqrt((i + 0.4) / n)
-        up = h * (1 - 0.55 * (lean / r) ** 2) * (0.92 + 0.08 * math.sin(i * 5.1 + seed))
-        tx, tz = lean * math.cos(a), lean * math.sin(a)
-        parts.append(tube(bend([x + tx * 0.08, y, z + tz * 0.08], [x + tx * 0.35, y + up * 0.6, z + tz * 0.35], [x + tx, y + up, z + tz], steps=4), 0.0045 + size * 0.008, "#4d6b3c r0.6", sides=4))
-        tilt = 55 * lean / r
-        parts += bloom(x + tx, y + up - size * 0.12, z + tz, size, mats[i % len(mats)], [tilt * math.sin(a), 0, -tilt * math.cos(a)])
-    for i in range(n):
-        a = i * 2.39996 + 1.3 + seed
-        lean = r * (0.55 + 0.5 * (i % 3) / 2)
-        up = h * (0.3 + 0.12 * (i % 4))
-        parts.append(b(size * 0.32, 0.004, size * 2.1, x + lean * 0.8 * math.sin(a), y + up, z + lean * 0.8 * math.cos(a), "#3f6340 r0.55" if i % 2 else "#57784a r0.55", turn=[18 - 40 * (i % 3) / 2, math.degrees(a), 12]))
-    return parts
-
-
 # --- The laylight. It stands at y 3.2 with its middle at (0, 11).
 def laylight():
     y, wide, deep = 0.14, 8.0, 3.0
@@ -201,7 +176,7 @@ URN = [[0, 0], [0.09, 0], [0.1, 0.02], [0.05, 0.05], [0.06, 0.08], [0.15, 0.18],
 def grand():
     """The arrangement by each side door, taller than a waiter."""
     parts = [*pedestal(0.8), lathe(URN, 0, 0.8, 0, "#1f6468 r0.25", sides=22), lathe([[0.153, 0.2], [0.176, 0.25], [0.176, 0.275], [0.16, 0.3]], 0, 0.8, 0, GILT, sides=22), hit(0.3, 0.4, 0.3, 0, 0.8, 0)]
-    return prop(parts + flowers(0, 1.18, 0, 0.6, 0.95, n=26, size=0.2), merge=True, lods=True)
+    return prop([*parts, shaped("LiliesGrand", 0, 1.14, 0)], merge=True, lods=True)
 
 
 def jardiniere():
@@ -236,7 +211,7 @@ def set_table(covers, away, middle=True):
     for yaw in covers:
         x, z = turned(yaw, -0.235, -0.13 + away)
         rolls.append(model("food_roll", x, TOP + 0.004, z, yaw + 25, 0.85))
-    return prop([*parts, *(flowers(-0.13, TOP + 0.09, 0.02, 0.08, 0.1, n=6, size=0.055) + [lathe([[0, 0], [0.022, 0], [0.032, 0.03], [0.022, 0.07], [0.028, 0.1], [0.024, 0.1], [0, 0.04]], -0.13, TOP, 0.02, "#1f6468 r0.2", sides=12)] if middle else [])], merge=True, lods=True, models=rolls, script="restaurant/dining/setting")
+    return prop([*parts, *([shaped("LiliesTable", -0.13, TOP + 0.05, 0.02), lathe([[0, 0], [0.022, 0], [0.032, 0.03], [0.022, 0.07], [0.028, 0.1], [0.024, 0.1], [0, 0.04]], -0.13, TOP, 0.02, "#1f6468 r0.2", sides=12)] if middle else [])], merge=True, lods=True, models=rolls, script="restaurant/dining/setting")
 
 
 STAND = [lathe([[0, 0], [0.15, 0], [0.16, 0.02], [0.04, 0.05], [0.018, 0.12], [0.016, 0.62], [0.03, 0.64], [0, 0.64]], 0, 0, 0, SILVER, sides=18)]

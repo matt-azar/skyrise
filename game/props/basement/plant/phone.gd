@@ -2,6 +2,7 @@ class_name PlantPhone
 extends Prop
 ## A wall telephone with a crank. It reaches the house exchange and three offices.
 
+const Pieces := preload("res://game/props/mall/pieces.gd")
 const CALLS: Array[Array] = [
 	["Boiler room", ["\"Boiler room. Pressure is steady at 118.\"", "It rings, and nobody picks up."]],
 	["Chief engineer", ["\"The chief is out on his rounds. Please try later.\"", "\"He is still out. I will leave him a note.\""]],
@@ -12,30 +13,18 @@ const CALLS: Array[Array] = [
 var _station: PropStation
 var _receiver: Node3D
 var _crank: Node3D
-var _home := Transform3D(Basis.IDENTITY, Vector3(-0.17, 0.06, 0.1))
+var _home := Transform3D(Basis.IDENTITY, Vector3(-0.15, 0.08, 0.06))
 var _talking := false
 var _times: Array[int] = [0, 0, 0, 0]
 
 
 func _ready() -> void:
-	var made := BowlingAssembly.new()
-	made.rounded(Vector3(0.26, 0.5, 0.14), 0.012, Vector3(0, 0, 0.07), "#5b3a22 r0.4")
-	made.box(Vector3(0.32, 0.03, 0.2), Vector3(0, -0.26, 0.09), "#4a2e1a r0.4")
-	for x: float in [-0.055, 0.055]:
-		made.ball(Vector3.ONE * 0.09, Vector3(x, 0.17, 0.155), PlantKit.BRASS)
-	made.tube([Vector3(0, 0, 0.13), Vector3(0, 0, 0.2), Vector3(0, 0.03, 0.26)], 0.013, PlantKit.BLACK)
-	made.lathe([Vector2(0.015, 0), Vector2(0.05, 0.05), Vector2(0.045, 0.05), Vector2(0, 0.02)], Vector3(0, 0.03, 0.25), PlantKit.BLACK, Vector3(80, 0, 0))
-	made.box(Vector3(0.08, 0.012, 0.012), Vector3(-0.15, 0.09, 0.08), PlantKit.BRASS)
-	part(made.build(), Vector3.ZERO)
+	part(Pieces.of("wall_telephone", "wall_telephone"), Vector3.ZERO)
 	_receiver = pivot(Vector3.ZERO)
 	_receiver.transform = _home
-	var ear := BowlingAssembly.new()
-	ear.lathe([Vector2(0, -0.1), Vector2(0.015, -0.1), Vector2(0.018, 0.02), Vector2(0.036, 0.05), Vector2(0.036, 0.065), Vector2(0, 0.065)], Vector3.ZERO, PlantKit.BLACK)
-	part(ear.build(), Vector3.ZERO, _receiver)
-	_crank = pivot(Vector3(0.14, 0, 0.07))
-	var handle_mesh := BowlingAssembly.new()
-	handle_mesh.tube([Vector3.ZERO, Vector3(0.04, 0, 0), Vector3(0.04, -0.07, 0), Vector3(0.09, -0.07, 0)], 0.008, PlantKit.STEEL, 6)
-	part(handle_mesh.build(), Vector3.ZERO, _crank)
+	part(Pieces.of("wall_telephone", "Receiver"), Vector3.ZERO, _receiver)
+	_crank = pivot(Vector3(0.115, 0.02, 0.06))
+	part(Pieces.of("wall_telephone", "Crank"), Vector3.ZERO, _crank)
 	_station = station("Use the telephone", "", Vector3(0.45, 0.6, 0.25), Vector3(0, 0, 0.12), Vector3(0.05, 0.12, 0.85), Vector3(0, 0.02, 0))
 	_station.began.connect(_begin)
 	_station.finished.connect(_end)
@@ -45,7 +34,7 @@ func _ready() -> void:
 func _begin() -> void:
 	_talking = false
 	sound("plant_receiver", Vector3.ZERO, -8.0)
-	create_tween().tween_property(_receiver, "transform", Transform3D(Basis.from_euler(Vector3(0, 0, -1.2)), Vector3(-0.26, 0.2, 0.55)), 0.4)
+	create_tween().tween_property(_receiver, "transform", Transform3D(Basis.from_euler(Vector3(0, 0, 1.94)), Vector3(-0.26, 0.2, 0.55)), 0.4)
 	_station.say_hint("[1] to [4]  Turn the crank and ask      [Esc]  Hang up")
 	_offer()
 

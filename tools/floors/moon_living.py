@@ -54,25 +54,10 @@ def _galley():
     for i in range(8): # Between the doors, lower where the sink hangs down
         x = rn(-2.78 + i * 0.694)
         out.append(b(0.02, 0.63 if abs(x) < 0.32 else 0.77, 0.6, x, 0.1, -0.02, WOOD))
-    for i, (x, w) in enumerate((rn(-2.433 + i * 0.694), 0.62) for i in range(7)): # And behind them
-        for j in range(int(w / 0.13)):
-            px = x - w / 2 + 0.09 + j * 0.135
-            tall = 0.14 + 0.05 * ((i + j * 2) % 3)
-            col = [MUSTARD, "#e9ebe5 r0.6", RUST, "#8fa392 r0.6", "#c9cdd0 r0.3 m0.7"][(i * 2 + j) % 5]
-            out += [cyl(0.105, tall, px, 0.115, -0.02, col), cyl(0.107, 0.05, px, 0.115 + tall * 0.35, -0.02, "#f2ead2 r0.8")]
-            if (i + j) % 2 == 0:
-                out.append(soft(0.12, 0.1, 0.16, px, 0.115 + tall, -0.03, ["#c89a34 r0.8", "#e9ebe5 r0.6", "#6f7a3a r0.8"][(i + j) % 3], 0.012))
     for x, w in ((1.42, 1.28), (-1.67, 2.24)): # Shelves of canisters over the counter
         out += [soft(w, 0.03, 0.3, x, 1.62, -0.2, WOOD, 0.008), soft(w, 0.03, 0.3, x, 1.98, -0.2, WOOD, 0.008), b(w - 0.1, 0.02, 0.06, x, 1.6, -0.12, "#ffe9c8 r0.5 g1.2"), b(w, 0.02, 0.008, x, 1.67, -0.056, ALUMINUM)]
-        n = int(w / 0.16)
-        for j in range(n):
-            px = x - w / 2 + 0.1 + j * (w - 0.2) / (n - 1)
-            tall, col = 0.14 + 0.045 * ((j * 5) % 4), [CREAM, MUSTARD, RUST, AVOCADO][(j * 3) % 4]
-            out += [cyl(0.115, tall, px, 1.65, -0.2, col), cyl(0.12, 0.02, px, 1.65 + tall, -0.2, WOOD), b(0.07, 0.04, 0.003, px, 1.65 + tall * 0.4, -0.142, "#f2ead2 r0.8")]
-            if j % 3 != 1:
-                out.append(soft(0.14, 0.1 + 0.04 * (j % 2), 0.2, px, 2.01, -0.2, [SAGE, "#d8c8a0 r0.8", CREAM][j % 3], 0.012))
         out += [b(0.02, 0.36, 0.28, x + sx * (w / 2 - 0.01), 1.65, -0.2, WOOD) for sx in (-1, 1)]
-    return prop(out, script=S + "galley")
+    return prop(out, models=[model("moon_galley_goods")], script=S + "galley")
 
 
 def _lettuce():

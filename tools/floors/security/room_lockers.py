@@ -38,7 +38,7 @@ things = {
     "notebook": thing("Guard's notebook", [.1, .02, .15], [b(.09, .014, .14, 0, 0, 0, BLACK, .003), b(.085, .01, .136, .003, .002, 0, PAPER)], verb="Read", lines=["\"Level 16. Two doors locked. One lamp out.\"", "\"Level 22. Guest in 2204 asked for more towels.\"", "\"Level 10. Side door does not close by itself.\""], sound="page", metal=False),
     "photo": thing("Framed photograph", [.16, .2, .04], [b(.15, .19, .012, 0, 0, 0, OAK, .003, [-8, 0, 0]), b(.12, .16, .002, 0, .015, .007, "#c8b88a r0.5", None, [-8, 0, 0]), b(.12, .05, .002, 0, .016, .0085, "#6a5a3c r0.6", None, [-8, 0, 0]), *[b(.012, .04, .002, -.04 + i * .02, .04, .0095 - .001, "#3a3428 r0.7", None, [-8, 0, 0]) for i in (0, 1, 3, 4)]], verb="Look closer", lines=["The photograph shows the night watch standing in a row."], sound="clink", metal=False),
     "orange": thing("Orange", [.08, .08, .08], [sph(.078, .074, .078, 0, 0, 0, "#d87a20 r0.6"), b(.008, .006, .008, 0, .072, 0, "#3f5a2a r0.8")], verb="Peel", gone=True, lines=["The orange is sweet."], sound="bite", metal=False),
-    "boots": thing("Pair of boots", [.26, .2, .3], [q for x in (-.065, .065) for q in (b(.09, .015, .27, x, 0, .01, BLACK, .005), b(.085, .06, .25, x, .015, .015, "#1c1815 r0.2", .025), b(.085, .14, .1, x, .055, -.06, "#1c1815 r0.2", .025))], verb="Look", lines=["The boots have been polished."], sound="thud", metal=False),
+    "boots": thing("Pair of boots", [.26, .2, .3], [], model="laced_boots", verb="Look", lines=["The boots have been polished."], sound="thud", metal=False),
     "umbrella": thing("Wet umbrella", [.07, .07, .5], [cyl(.05, .36, 0, -.145, .03, "#2a4a40 r0.7", turn=flat), cyl(.012, .5, 0, -.215, 0, STEEL, turn=flat), cyl(.03, .08, 0, -.005, .22, OAK, turn=flat)], verb="Shake", lines=["Water drips off the umbrella."], sound="rustle"),
     "keys_cells": ring("Ring of cell keys", "1-88", ["The ring has the keys to the cells on it."]),
     "keys_roof": ring("Roof keys", "ROOF", ["The ring has two keys to the roof on it."]),
@@ -81,13 +81,13 @@ clock = [s(.36, .46, .24, 0, 0, 0, OAK, .015), cyl(.25, .012, 0, .284, .124, "#e
 hamper = [lathe([[0, 0], [.22, 0], [.26, .62], [.27, .66], [.25, .66], [.21, .03], [0, .03]], 0, 0, 0, "#a8905c r0.95"), b(.34, .12, .3, 0, .55, 0, "#e6dfc8 r0.95", .05, [0, 20, 6]), b(.2, .08, .2, .08, .62, .06, NAVY, .035, [0, 45, 0]), hit(.44, .62, .44, 0, 0, 0)]
 feet = [q for x, m in ((-.12, 1), (.12, -1)) for q in (sph(.1, .004, .2, x, .0, -.02, AMBER), sph(.07, .004, .08, x, .0, .14, AMBER))] + [b(1.0, .003, .05, 0, 0, .28, AMBER)]
 # Boots waiting for their guards, with folded towels on top.
-rack = [*[s(1.9, .025, .36, 0, y, 0, OAK, .006) for y in (.115, .535, .955)], *[b(.04, 1.4, .04, x, 0, z, IRON) for x in (-.95, .95) for z in (-.16, .16)], hit(1.9, 1.3, .04, 0, 0, -.17), b(1.86, .03, .02, 0, 1.36, -.16, IRON),
-    *[b(.34, .045, .28, x, .98 + i * .046, 0, m, .014, [0, (i * 5 + n * 3) % 7 - 3, 0]) for n, (x, c) in enumerate(((-.7, 4), (-.3, 6), (.12, 3), (.68, 5))) for i, m in enumerate(["#e6dfc8 r0.95", "#c9d6cc r0.95", "#e6dfc8 r0.95", "#c8702c r0.95", "#e6dfc8 r0.95", "#c9d6cc r0.95"][:c])]]
+rack = [*[s(1.9, .025, .36, 0, y, 0, OAK, .006) for y in (.115, .535, .955)], *[b(.04, 1.4, .04, x, 0, z, IRON) for x in (-.95, .95) for z in (-.16, .16)], hit(1.9, 1.3, .04, 0, 0, -.17), b(1.86, .03, .02, 0, 1.36, -.16, IRON)]
+towels = [model("gym_towels", x + [0, .008, -.006][i % 3], .982 + i * [.106, .0495][m], 0, (i * 5 + n * 3) % 7 - 3, None, [["Plain", "Yellow"][m]]) for n, (x, c, m) in enumerate(((-.7, 2, 0), (-.3, 5, 1), (.12, 2, 0), (.68, 3, 0))) for i in range(c)]
 S_ = "security/intake/"
 PROPS = {
     "sec_lockers_locker": prop(shell, script=S_ + "cabinet"), "sec_lockers_bench": prop(bench, seats=bench_seats), "sec_lockers_rail": prop(rail, script=S_ + "shelf_prop"), "sec_lockers_mirror": prop(mirror, script="radio/break_look"),
     "sec_lockers_polisher": prop(polisher, script="security/lockers/polisher"), "sec_lockers_lights": prop(lamps, script=S_ + "shelf_prop"), "sec_lockers_table": prop(table, script=S_ + "shelf_prop"), "sec_lockers_keys": prop(keybox, script=S_ + "cabinet"),
-    "sec_lockers_clock": prop(clock, script="security/lockers/punch_clock"), "sec_lockers_hamper": prop(hamper, script="radio/break_look"), "sec_lockers_feet": prop(feet), "sec_lockers_rack": prop(rack, script=S_ + "shelf_prop"),
+    "sec_lockers_clock": prop(clock, script="security/lockers/punch_clock"), "sec_lockers_hamper": prop(hamper, script="radio/break_look"), "sec_lockers_feet": prop(feet), "sec_lockers_rack": prop(rack, towels, script=S_ + "shelf_prop"),
 }
 SP = "sec_intake_print"
 row = [("okoro", "OKORO"), ("bell", "BELL"), ("finch", "FINCH"), ("marsh", "MARSH"), ("dunn", "DUNN"), ("vance", "VANCE"), ("vacant", "VACANT"), ("you", "YOU"), ("spare", "SPARE"), ("ivy", "IVY")]

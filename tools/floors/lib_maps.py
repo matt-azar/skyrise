@@ -119,14 +119,10 @@ PROPS["lib_maps_plan"] = prop([], script="lib/maps_plan")
 PROPS["lib_maps_rollers"] = prop([b(3.16, .17, .14, 0, 3.05, .08, OAK, r=.02), b(3.2, .03, .17, 0, 3.22, .085, DARK, r=.008), b(3.0, .012, .05, 0, 3.044, .085, "#17110c r0.9"), *[b(.04, .22, .16, x, 3.03, .08, BRASS, r=.006) for x in (-1.56, -.5, .5, 1.56)]], script="lib/maps_rollers")
 
 # Seats
-q = [hit(.42, .62, .42, 0, 0, 0), cyl(.38, .035, 0, .6, 0, OAK), lathe([[0, 0], [.165, 0], [.178, .015], [.17, .035], [.1, .045], [0, .046]], 0, .632, 0, LEATHER, sides=24)]
-q += [tube([[.1 * math.sin(a), .6, .1 * math.cos(a)], [.19 * math.sin(a), 0, .19 * math.cos(a)]], .016, OAK) for a in (math.radians(45 + 90 * i) for i in range(4))] + [tube([[.155 * math.sin(math.radians(i * 15)), .24, .155 * math.cos(math.radians(i * 15))] for i in range(25)], .008, BRASS)]
-PROPS["lib_maps_stool"] = prop(q, seats=[{"at": [0, .68, 0], "size": [.44, .8, .44]}])
-q = [hit(.78, .46, .8, 0, 0, 0), hit(.78, 1.08, .18, 0, 0, -.32), b(.56, .14, .6, 0, .3, .07, LEATHER, r=.05), b(.72, .16, .72, 0, .15, 0, LEATHER, r=.03), b(.7, .76, .15, 0, .33, -.31, LEATHER, r=.06, turn=[-9, 0, 0]), *[b(.13, .42, .66, s_ * .345, .18, .02, LEATHER, r=.055) for s_ in (-1, 1)], *[sph(.018, .018, .01, x, y, -.226 - (y - .5) * .02, BRASS, 8) for x in (-.18, 0, .18) for y in (.6, .78)]]
-q += [lathe([[0, 0], [.022, 0], [.026, .03], [.034, .1], [.036, .15], [0, .15]], x * .29, 0, z * .29, DARK, sides=12) for x in (-1, 1) for z in (-1, 1)]
-PROPS["lib_maps_armchair"] = prop(q, seats=[{"at": [0, .45, .08], "size": [.7, 1.1, .7]}])
+PROPS["lib_maps_stool"] = prop([hit(.42, .62, .42, 0, 0, 0)], models=[art("maps_stool")], seats=[{"at": [0, .68, 0], "size": [.44, .8, .44]}])
+PROPS["lib_maps_armchair"] = prop([hit(.78, .46, .8, 0, 0, 0), hit(.78, 1.08, .18, 0, 0, -.32)], models=[art("maps_armchair")], seats=[{"at": [0, .45, .08], "size": [.7, 1.1, .7]}])
 q = [hit(.5, .6, .5, 0, 0, 0), cyl(.52, .03, 0, .57, 0, OAK), lathe([[0, 0], [.18, 0], [.19, .03], [.06, .07], [.035, .12], [.05, .25], [.03, .4], [.06, .55], [.1, .57], [0, .57]], 0, 0, 0, OAK, sides=20)] + lamp(.0, .6, -.12, 0, .16)
-q += [b(.2, .03, .27, -.12, .6, .08, LAPIS, r=.004, turn=[0, 14, 0]), b(.19, .024, .26, -.12, .603, .083, PAPER, turn=[0, 14, 0])]
+q += [book("Blue", -.12, .6, .08, 14)]
 PROPS["lib_maps_side_table"] = prop(q)
 PROPS["lib_maps_case"] = case(4, 9, rail_at=2.6)
 

@@ -27,7 +27,7 @@ func _ready() -> void:
 		cylinder(0.05, 0.03, at + Vector3(0, -0.008, 0), "#e9ebe5 r0.5")
 		var head := MeshInstance3D.new()
 		head.mesh = MoonLivingKit.lettuce()
-		head.material_override = MoonLivingKit.thin(["#7fae3c", "#93b84a", "#6a9c3c", "#8a4a48"][(i * 3) % 4], 0.65)
+		head.material_override = MoonLivingKit.leaf(["#7fae3c", "#93b84a", "#6a9c3c", "#8a4a48"][(i * 3) % 4])
 		head.position = at
 		head.rotation.y = i * 1.9
 		head.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC

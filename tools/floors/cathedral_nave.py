@@ -50,7 +50,7 @@ def pew_back(L, z=-.24):
     q += [b(L - .08, .020, .17, 0, .735, z - .105, OAK), b(L - .08, .045, .012, 0, .735, z - .19, OLDOAK)] # The ledge for books
     q += book(-.62, z - .10, .756, 4) + book(-.05, z - .10, .756, -7) + book(.52, z - .10, .756, 3, "#4a2c1e r0.7") + book(.53, z - .098, .780, -9)
     for x in (-.60, .60): # Hassocks on their hooks
-        q += [b(.30, .21, .085, x, .30, z - .075, COBALT_CLOTH, turn=[-5, 0, 0]), b(.30, .02, .088, x, .395, z - .076, "#c9b27a r0.9", turn=[-5, 0, 0]), b(.012, .20, .012, x, .50, z - .03, LEATHER)]
+        q += [lying("hassock", "Hung", x, .29, z - .078, turn=[-5, 0, 0]), b(.012, .20, .012, x, .50, z - .03, LEATHER)]
     return q
 
 
@@ -292,7 +292,7 @@ PROPS = {
     C + "labyrinth": prop([], script=SCRIPTS + "labyrinth"),
     C + "winch": prop([b(.16, .95, .22, 0, 0, .0, DARKOAK), hit(.2, 1.1, .24, 0, 0, 0), b(.20, .06, .26, 0, 0, 0, IRON), b(.05, .34, .025, -.0, .92, -.11, IRON), b(.05, .34, .025, -.0, .92, .11, IRON), b(.03, .03, .03, 0, 3.52, 0, BRASS), lathe([[.02, 0], [.04, 0], [.04, .03], [.02, .03]], 0, 3.50, 0, BRASS, 12)], script=SCRIPTS + "winch"),
     C + "votives": votives(),
-    C + "prie_dieu": prop([b(.56, .05, .52, 0, .14, .0, OAK), b(.50, .055, .24, 0, .19, .10, COBALT_CLOTH, r=.02), b(.56, .14, .04, 0, 0, .24, DARKOAK), s(.56, .88, .05, 0, 0, -.24, OAK), b(.60, .03, .26, 0, .86, -.18, OAK, turn=[12, 0, 0]), b(.56, .03, .02, 0, .85, -.06, OLDOAK), prism(pointed_outline(.14, .34, .20, 0, 5), .014, 0, .24, -.208, DARKOAK)] + [b(.04, .86, .20, side * .26, 0, -.16, DARKOAK) for side in (-1, 1)] + [hit(.54, .2, .5, 0, 0, 0)],
+    C + "prie_dieu": prop([b(.56, .05, .52, 0, .14, .0, OAK), b(.56, .14, .04, 0, 0, .24, DARKOAK), s(.56, .88, .05, 0, 0, -.24, OAK), b(.60, .03, .26, 0, .86, -.18, OAK, turn=[12, 0, 0]), b(.56, .03, .02, 0, .85, -.06, OLDOAK), prism(pointed_outline(.14, .34, .20, 0, 5), .014, 0, .24, -.208, DARKOAK)] + [b(.04, .86, .20, side * .26, 0, -.16, DARKOAK) for side in (-1, 1)] + [hit(.54, .2, .5, 0, 0, 0)], models=[made_of("kneeling_pad_nave", 0, .189, .1)],
         seats=[{"at": [0, .30, .10], "yaw": 180, "size": [.55, .9, .5]}]),
     C + "font": font(), C + "font_book": prop(book_stand() , script=SCRIPTS + "font_book"),
     C + "west_doors": west_doors(), C + "pulpit": pulpit(),
@@ -304,11 +304,11 @@ PROPS = {
     C + "guide": prop(book_stand(.70, 1.06, False), script=SCRIPTS + "guide"),
     C + "alms": prop([b(.30, .05, .30, 0, 0, 0, DARKOAK), s(.16, .78, .16, 0, .05, 0, OAK), s(.28, .26, .24, 0, .83, 0, OAK), b(.31, .03, .27, 0, 1.09, 0, OLDOAK), b(.09, .004, .012, 0, 1.119, 0, "#0d0b0a r1"), b(.12, .003, .035, 0, 1.118, 0, BRASS)] + [b(.03, .27, .012, x, .83, .122, IRON) for x in (-.09, .09)] + [b(.05, .06, .03, 0, .88, .13, BRASS), b(.29, .02, .25, 0, .84, 0, IRON)], script=SCRIPTS + "alms"),
     C + "staff": prop([b(.40, .10, .03, 0, 1.30, .015, OAK), b(.40, .06, .14, 0, 0, .07, OAK), b(.40, .02, .02, 0, 1.40, .02, OLDOAK), hit(.4, 1.2, .1, 0, 0, .05)] + [tube([[x - .03, 1.34, .03], [x - .03, 1.33, .10], [x + .03, 1.33, .10], [x + .03, 1.34, .03]], .006, IRON, sides=5) for x in (-.10, .10)], script=SCRIPTS + "staff"),
-    C + "chair": prop([s(.50, .045, .46, 0, .425, 0, OAK), b(.44, .05, .40, 0, .465, .01, COBALT_CLOTH, r=.02), s(.50, .72, .035, 0, .47, -.215, OAK), prism([[-.27, 0], [.27, 0], [.20, .08], [.05, .10], [0, .18], [-.05, .10], [-.20, .08]], .045, 0, 1.18, -.215, OLDOAK), prism(pointed_outline(.13, .28, .18, 0, 5), .012, 0, .62, -.192, DARKOAK)] + [b(.05, .43, .05, x, 0, z, DARKOAK) for x in (-.22, .22) for z in (-.20, .20)] + [b(.05, .24, .05, x, .47, .18, DARKOAK) for x in (-.23, .23)] + [b(.07, .035, .46, x, .70, .0, OLDOAK) for x in (-.23, .23)], seats=[{"at": [0, .515, .02], "size": [.5, 1.1, .5]}]),
+    C + "chair": prop([s(.50, .045, .46, 0, .425, 0, OAK), s(.50, .72, .035, 0, .47, -.215, OAK), prism([[-.27, 0], [.27, 0], [.20, .08], [.05, .10], [0, .18], [-.05, .10], [-.20, .08]], .045, 0, 1.18, -.215, OLDOAK), prism(pointed_outline(.13, .28, .18, 0, 5), .012, 0, .62, -.192, DARKOAK)] + [b(.05, .43, .05, x, 0, z, DARKOAK) for x in (-.22, .22) for z in (-.20, .20)] + [b(.05, .24, .05, x, .47, .18, DARKOAK) for x in (-.23, .23)] + [b(.07, .035, .46, x, .70, .0, OLDOAK) for x in (-.23, .23)], models=[made_of("pad_nave_chair", 0, .469, .01)], seats=[{"at": [0, .515, .02], "size": [.5, 1.1, .5]}]),
     C + "board": prop([b(1.30, .92, .03, 0, 0, .015, "#26406e r0.98"), b(1.40, .06, .06, 0, .92, .03, OAK), b(1.40, .05, .06, 0, -.05, .03, OAK), prism([[-.62, 0], [.62, 0], [0, .24]], .04, 0, .98, .02, OAK)] + [b(.06, .92, .05, side * .67, 0, .025, OAK) for side in (-1, 1)]),
     C + "table": prop(table(1.30, .42, .78) + [b(.44, .05, .30, .36, .78, 0, "#cfc4a6 r0.95")]),
-    C + "bench": prop([s(1.7, .05, .36, 0, .41, 0, OAK), b(1.6, .08, .03, 0, .33, .12, DARKOAK), b(1.4, .04, .04, 0, .14, 0, DARKOAK)] + [prism([[-.17, 0], [-.06, 0], [0, .08], [.06, 0], [.17, 0], [.14, .20], [.16, .41], [-.16, .41], [-.14, .20]], .06, x, 0, 0, OAK, turn=[0, 90, 0]) for x in (-.70, .70)] + [b(1.64, .035, .32, 0, .46, 0, COBALT_CLOTH, r=.015)], seats=[{"at": [x, .495, 0], "size": [.6, 1.0, .5]} for x in (-.45, .45)]),
-    C + "cat_bed": prop([lathe([[0, 0], [.24, 0], [.28, .05], [.27, .11], [.22, .12], [.17, .06], [0, .045]], 0, 0, 0, COBALT_CLOTH, 20), lathe([[0, 0], [.055, 0], [.075, .025], [.068, .025], [.05, .008], [0, .008]], .42, 0, .06, "#d9d3c4 r0.4", 14)], script=SCRIPTS + "cat_bed", merge=True),
+    C + "bench": prop([s(1.7, .05, .36, 0, .41, 0, OAK), b(1.6, .08, .03, 0, .33, .12, DARKOAK), b(1.4, .04, .04, 0, .14, 0, DARKOAK)] + [prism([[-.17, 0], [-.06, 0], [0, .08], [.06, 0], [.17, 0], [.14, .20], [.16, .41], [-.16, .41], [-.14, .20]], .06, x, 0, 0, OAK, turn=[0, 90, 0]) for x in (-.70, .70)], models=[made_of("pad_nave_bench", 0, .459, 0)], seats=[{"at": [x, .495, 0], "size": [.6, 1.0, .5]} for x in (-.45, .45)]),
+    C + "cat_bed": prop([lathe([[0, 0], [.055, 0], [.075, .025], [.068, .025], [.05, .008], [0, .008]], .42, 0, .06, "#d9d3c4 r0.4", 14)], models=[made_of("cat_cushion")], script=SCRIPTS + "cat_bed", merge=True),
     C + "tablet_wide": tablet(1.05, .66, mat=SLATE), C + "tablet_gable": tablet(.80, .86, "gable"), C + "tablet_arch": tablet(.74, .74, "arch"),
 }
 

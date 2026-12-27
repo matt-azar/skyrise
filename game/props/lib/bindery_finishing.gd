@@ -23,7 +23,7 @@ func _ready() -> void:
 		[Ironwork.box(Vector3(0.05, 0.05, 0.014), 0.004, "lib_brass_loose"), Vector3(0, 0.03, 0)],
 	] as Array[Array]), Vector3.ZERO, _tool)
 	_tip = part(Ironwork.box(Vector3(0.046, 0.006, 0.01), 0.001, "#ff8a3a g1.2"), Vector3(0, 0.003, 0), _tool)
-	_rag = part(Ironwork.box(Vector3(0.07, 0.02, 0.05), 0.009, "#c9bfa6 r1"), AT + Vector3(0.2, -0.06, 0.12))
+	_rag = part(LibThings.mesh("rag", "Rag"), AT + Vector3(0.2, -0.06, 0.12))
 	bench("Stamp the title in gold", Vector3(1.0, 0.36, 0.8), Vector3(0.68, 1.02, 0.02), AT + Vector3(0.02, 0.42, 0.36), AT + Vector3(0.01, 0, -0.02))
 	steps = [
 		{"say": "Hold [E]: lay on the gold leaf", "seconds": 1.1, "sound": "brush", "move": _lay},

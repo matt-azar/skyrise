@@ -190,7 +190,7 @@
       {"size": [0.36, 0.58, 0.02], "at": [0.4, 0.88, 0.08], "material": "#dfe2dc r0.45", "radius": 0.01, "solid": false},
       {"size": [0.34, 0.03, 0.06], "at": [0.4, 1, 0.09], "material": "#101112 r0.5", "radius": 0.008, "solid": false}
     ]},
-    "moon_lab_glove_box": {"merge": true, "script": "res://game/props/moon/lab_glove_box.gd", "boxes": [
+    "moon_lab_glove_box": {"merge": true, "script": "res://game/props/moon/lab_glove_box.gd", "models": [{"scene": "res://art/models/moon_glove_box/moon_glove_box.gltf", "at": [0, 0, 0], "only": ["Below"]}], "boxes": [
       {"size": [1.2, 0.08, 0.72], "at": [0, 0.8, 0], "material": "#dfe2dc r0.45", "radius": 0.02},
       {"size": [0.05, 0.8, 0.05], "at": [-0.54, 0, -0.3], "material": "#8b9194 r0.4 m0.7"},
       {"size": [0.05, 0.8, 0.05], "at": [-0.54, 0, 0.3], "material": "#8b9194 r0.4 m0.7"},
@@ -203,9 +203,7 @@
       {"size": [1.16, 0.05, 0.5], "at": [0, 1.48, -0.08], "material": "#e9ebe5 r0.5", "radius": 0.012},
       {"size": [1.16, 0.2, 0.05], "at": [0, 0.88, 0.32], "material": "#e9ebe5 r0.5", "radius": 0.012},
       {"size": [1.06, 0.012, 0.6], "at": [0, 0.88, 0], "material": "#8b9194 r0.4 m0.7", "solid": false},
-      {"size": [1.16, 0.45, 0.05], "at": [0, 1.06, 0.22], "material": "none"},
-      {"size": [0.26, 0.4, 0.26], "at": [0.1, 0.3, 0], "material": "#4f6256 r0.55", "solid": false, "shape": "cylinder"},
-      {"size": [0.14, 0.3, 0.14], "at": [-0.3, 0.24, 0], "material": "#d2571e r0.5", "solid": false, "shape": "cylinder"}
+      {"size": [1.16, 0.45, 0.05], "at": [0, 1.06, 0.22], "material": "none"}
     ]},
     "moon_lab_drawers": {"merge": true, "script": "res://game/props/moon/lab_drawers.gd", "boxes": [
       {"size": [1.4, 0.1, 0.55], "at": [0, 0, 0], "material": "#2a2d2e r0.7"},
@@ -225,25 +223,13 @@
       {"size": [0.54, 0.02, 0.44], "at": [0, 1.52, 0], "material": "#8fa392 r0.5", "solid": false},
       {"size": [0.6, 1.9, 0.46], "at": [0, 0, -0.02], "material": "none"}
     ]},
-    "moon_lab_locker_coat": {"merge": true, "boxes": [
-      {"size": [0.46, 0.012, 0.012], "at": [0, 1.46, 0], "material": "#8b9194 r0.4 m0.7", "solid": false},
-      {"size": [0.34, 0.9, 0.34], "at": [0, 0.54, -0.02], "material": "#eceee8 r0.9", "solid": false, "shape": "lathe", "points": [[0, 0], [0.17, 0], [0.165, 0.3], [0.14, 0.62], [0.15, 0.76], [0.09, 0.86], [0.04, 0.9], [0, 0.9]]},
-      {"size": [0.38, 0.62, 0.08], "at": [0, 0.7, -0.02], "material": "#e4e6e0 r0.9", "radius": 0.045, "solid": false, "shape": "tube", "points": [[-0.13, 0.62, 0], [-0.19, 0.4, 0.02], [-0.19, 0.12, 0.04]], "sides": 8},
-      {"size": [0.38, 0.62, 0.08], "at": [0, 0.7, -0.02], "material": "#e4e6e0 r0.9", "radius": 0.045, "solid": false, "shape": "tube", "points": [[0.13, 0.62, 0], [0.19, 0.4, 0.02], [0.19, 0.12, 0.04]], "sides": 8},
-      {"size": [0.09, 0.03, 0.02], "at": [0.06, 1.16, 0.11], "material": "#d2571e r0.5", "solid": false},
-      {"size": [0.2, 0.09, 0.28], "at": [-0.12, 0.08, 0.03], "material": "#33302c r0.6", "radius": 0.03, "solid": false},
-      {"size": [0.2, 0.09, 0.28], "at": [0.12, 0.08, 0.03], "material": "#33302c r0.6", "radius": 0.03, "solid": false},
-      {"size": [0.3, 0.16, 0.24], "at": [0, 1.54, 0], "material": "#b98a4a r0.85", "radius": 0.01, "solid": false}
+    "moon_lab_locker_coat": {"merge": true, "models": [{"scene": "res://art/models/haunted_coats/haunted_coats.gltf", "at": [0, 1.45, -0.01], "scale": 0.84, "only": ["Laboratory"]}, {"scene": "res://art/models/clothes_oxfords/clothes_oxfords.gltf", "at": [0, 0.08, 0.04]}], "boxes": [
+      {"size": [0.52, 0.012, 0.012], "at": [0, 1.46, 0], "material": "#8b9194 r0.4 m0.7", "solid": false},
+      {"size": [0.3, 0.13, 0.24], "at": [0, 1.54, 0], "material": "#b98a4a r0.85", "radius": 0.006, "solid": false},
+      {"size": [0.302, 0.035, 0.242], "at": [0, 1.655, 0], "material": "#a87a3c r0.85", "radius": 0.006, "solid": false},
+      {"size": [0.12, 0.05, 0.002], "at": [0, 1.58, 0.121], "material": "#f2ead2 r0.8", "solid": false}
     ]},
-    "moon_lab_locker_things": {"merge": true, "boxes": [
-      {"size": [0.24, 0.3, 0.2], "at": [-0.1, 0.08, 0], "material": "#d2571e r0.5", "radius": 0.03, "solid": false},
-      {"size": [0.12, 0.26, 0.12], "at": [0.15, 0.08, 0.05], "material": "#b4b9bb r0.38 m0.75", "solid": false, "shape": "cylinder"},
-      {"size": [0.4, 0.05, 0.3], "at": [0, 1.54, 0], "material": "#7a3b2c r0.8", "radius": 0.01, "solid": false},
-      {"size": [0.38, 0.05, 0.28], "at": [0.01, 1.59, 0], "material": "#d9d2bd r0.8", "radius": 0.01, "solid": false},
-      {"size": [0.035, 1.1, 0.035], "at": [0.2, 0.3, -0.12], "material": "#b08a5c r0.6", "solid": false, "shape": "cylinder"},
-      {"size": [0.26, 0.04, 0.18], "at": [0.12, 0.3, -0.12], "material": "#8b9194 r0.4 m0.7", "radius": 0.01, "solid": false},
-      {"size": [0.05, 0.9, 0.05], "at": [-0.2, 0.4, -0.1], "material": "#e8e2d0 r0.9", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.8, 0.05], "at": [-0.14, 0.4, -0.12], "material": "#d9ceb0 r0.9", "solid": false, "shape": "cylinder"}
+    "moon_lab_locker_things": {"models": [{"scene": "res://art/models/moon_lab_stores/moon_lab_stores.gltf", "at": [0, 0, 0]}], "boxes": [
     ]},
     "moon_lab_centrifuge": {"script": "res://game/props/moon/lab_centrifuge.gd", "boxes": [
       {"size": [0.68, 0.88, 0.68], "at": [0, 0, 0], "material": "#dfe2dc r0.45", "solid": false, "shape": "lathe", "points": [[0, 0], [0.3, 0], [0.33, 0.03], [0.33, 0.1], [0.3, 0.14], [0.3, 0.7], [0.34, 0.76], [0.34, 0.86], [0.31, 0.88], [0.28, 0.87], [0.27, 0.6], [0, 0.6]], "sides": 32},

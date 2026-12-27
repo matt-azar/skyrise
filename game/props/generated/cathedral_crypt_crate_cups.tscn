@@ -1,12 +1,8 @@
 [gd_scene format=4]
-; built from ac1a8bd5fada2f69c8cd30a1aa14f646 as 959f7f1594c7557196413b22dfdf5d14
+; built from 6d22eb4608084df8347354291a23c1fd as 1bfc832a97fa22bd699f5b1143562889
 
-[ext_resource type="Script" path="res://game/props/cathedral/crypt_leaf.gd" id="ext_1"]
-
-[sub_resource type="StandardMaterial3D" id="paint_53b2ba8fa0"]
-resource_name = "#8b6f4b r0.85"
-albedo_color = Color(0.54509807, 0.43529412, 0.29411766, 1)
-roughness = 0.85
+[ext_resource type="Material" path="res://art/materials/cathedral_deal.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/cathedral/crypt_leaf.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_82ba072af0"]
 resource_name = "#a08a4c r1"
@@ -30,8 +26,8 @@ _surfaces = [{
 "index_count": 288,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4AYABhAGIAYQBjAGIAZABlAGYAZQBnAGYAaABpAGoAaQBrAGoAbABtAG4AbQBvAG4AcABxAHIAcQBzAHIAdAB1AHYAdQB3AHYAeAB5AHoAeQB7AHoAfAB9AH4AfQB/AH4AgACBAIIAgQCDAIIAhACFAIYAhQCHAIYAiACJAIoAiQCLAIoAjACNAI4AjQCPAI4AkACRAJIAkQCTAJIAlACVAJYAlQCXAJYAmACZAJoAmQCbAJoAnACdAJ4AnQCfAJ4AoAChAKIAoQCjAKIApAClAKYApQCnAKYAqACpAKoAqQCrAKoArACtAK4ArQCvAK4AsACxALIAsQCzALIAtAC1ALYAtQC3ALYAuAC5ALoAuQC7ALoAvAC9AL4AvQC/AL4A"),
 "lods": [0.43165383, PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A")],
-"material": SubResource("paint_53b2ba8fa0"),
-"name": "#8b6f4b r0.85",
+"material": ExtResource("ext_1"),
+"name": "cathedral_deal",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 192,
@@ -88,7 +84,7 @@ size = Vector3(0.03, 0.62, 0.59999996)
 size = Vector3(0.89, 0.35999998, 0.59999996)
 
 [node name="CathedralCryptCrateCups" type="StaticBody3D" unique_id=645162648]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

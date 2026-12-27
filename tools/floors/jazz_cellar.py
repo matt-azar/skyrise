@@ -158,7 +158,7 @@ def still():
            s(1.55, 0.035, 0.26, 0, 1.55, 0.0, WOOD), b(1.55, 0.03, 0.4, 0, 1.92, 0, WOOD), b(1.7, 0.07, 0.5, 0, 1.95, 0.0, WOOD, r=0.02), b(1.55, 0.035, 0.42, 0, 0.32, 0, WOOD), hit(1.5, 0.3, 0.4, 0, 0.6, 0)]
     cab += [b(0.02, 0.2, 0.42, -0.725 + i * 0.29, 0.66, 0, WOOD) for i in range(6)]
     for i in range(3): # Sacks of grain, and crocks.
-        cab += [b(0.36, 0.26, 0.32, -0.5 + i * 0.42, 0.06, 0.02, "#b49a6a r0.98", r=0.09), b(0.1, 0.07, 0.1, -0.5 + i * 0.42, 0.29, 0.04, "#a68c5c r0.98", r=0.04)]
+        cab.append(shaped(["SackA", "SackB"][i % 2], -0.5 + i * 0.42, 0.06, 0.03, [10, -25, 60][i], 0.82))
     for i in range(5):
         x = -0.58 + i * 0.29
         cab.append(lathe([[0, 0], [0.07, 0], [0.085, 0.03], [0.085, 0.15], [0.06, 0.19], [0.065, 0.2], [0, 0.2]], x, 0.355, 0.02, ["#8a5a38 r0.4", "#c9bfa4 r0.35", "#6f6a5c r0.4"][i % 3], sides=18))
@@ -238,11 +238,8 @@ def hall():
     fur += [tube([[0.4, 1.35, -0.1], [0.62, 1.5, -0.2], [0.62, 2.7, -0.38]], 0.045, "#cfc7b2 r0.95", sides=10), tube([[-0.4, 1.35, -0.1], [-0.62, 1.5, -0.2], [-0.62, 2.7, -0.38]], 0.045, "#cfc7b2 r0.95", sides=10)]
     bx = -1.08
     fur += [s(0.04, 0.62, 0.86, bx - 0.45, 0, 0, OAK), s(0.04, 0.62, 0.86, bx + 0.45, 0, 0, OAK), s(0.9, 0.62, 0.04, bx, 0, -0.42, OAK), s(0.9, 0.34, 0.04, bx, 0, 0.42, OAK), hit(0.86, 0.4, 0.8, bx, 0, 0)]
-    for i in range(130): # Coal, higher at the back.
-        x, z = dice.uniform(-0.4, 0.4), dice.uniform(-0.37, 0.37)
-        q = dice.uniform(0.06, 0.12)
-        fur.append(sph(q, q * 0.8, q, bx + x, 0.36 - z * 0.3 + dice.uniform(-0.03, 0.02) - abs(x) * 0.1, z, ["#17161a r0.35", "#1f1d22 r0.5"][i % 2], sides=6))
-    fur.append(b(0.84, 0.3, 0.8, bx, 0.03, 0, "#121114 r0.9"))
+    fur.append(shaped("Coal", bx, 0, 0))
+    fur.append(b(0.84, 0.12, 0.8, bx, 0.03, 0, "#121114 r0.9"))
     PROPS["jazz_cellar_furnace"] = prop(fur, script=S + "furnace", merge=True)
     PROPS["jazz_cellar_saucer"] = prop([], script=S + "saucer")
     box = [s(0.84, 0.72, 0.06, 0, 1.08, 0.0, "#3a3c3a r0.6 m0.3"), b(0.78, 0.66, 0.02, 0, 1.11, 0.03, "#e6dfca r0.7"), *[b(0.12, 0.045, 0.004, -0.27 + i * 0.18, 1.228, 0.041, "#e6dabd r0.9") for i in range(4)]]
@@ -256,9 +253,7 @@ def hall():
     case = [[-0.15, 0], [0.15, 0], [0.15, 0.2]] + [[math.cos(math.pi * i / 14) * 0.15, 0.2 + math.sin(math.pi * i / 14) * 0.16] for i in range(1, 14)] + [[-0.15, 0.2]]
     small = [[p[0] * 0.86, p[1] * 0.92 + 0.012] for p in case]
     PROPS["jazz_cellar_radio"] = prop([prism(case, 0.18, 0, 0, 0, WOOD, solid=True), prism(small, 0.006, 0, 0, 0.091, "#a88a5c r0.95"), b(0.34, 0.025, 0.21, 0, 0, 0, LACQUER, r=0.006), *[b(0.012, 0.3 - abs(k) * 0.02, 0.012, k * 0.05, 0.03, 0.094, WOOD) for k in (-2, -1, 1, 2)], b(0.17, 0.075, 0.008, 0, 0.196, 0.0925, BRASS_PAINT, r=0.004)], script=S + "radio", merge=True)
-    PROPS["jazz_cellar_chair"] = prop([lathe([[0, 0], [0.19, 0], [0.2, 0.012], [0.195, 0.03], [0, 0.022]], 0, 0.43, 0, WOOD, sides=24), *[tube([[i * 0.13, 0.43, j * 0.13], [i * 0.18, 0, j * 0.18]], 0.015, WOOD) for i in (-1, 1) for j in (-1, 1)],
-                                       tube([[math.cos(math.pi * 2 * i / 16) * 0.155, 0.24, math.sin(math.pi * 2 * i / 16) * 0.155] for i in range(17)], 0.008, WOOD, sides=6), tube([[-0.17, 0.44, -0.12], [-0.185, 0.72, -0.19], [-0.14, 0.88, -0.225], [0, 0.93, -0.235], [0.14, 0.88, -0.225], [0.185, 0.72, -0.19], [0.17, 0.44, -0.12]], 0.014, WOOD), tube([[-0.09, 0.45, -0.16], [-0.1, 0.68, -0.2], [0, 0.78, -0.22], [0.1, 0.68, -0.2], [0.09, 0.45, -0.16]], 0.01, WOOD),
-                                       hit(0.38, 0.46, 0.38, 0, 0, 0), hit(0.36, 0.5, 0.05, 0, 0.45, -0.2)], seats=[{"at": [0, 0.46, 0.02], "size": [0.42, 0.95, 0.42]}])
+    PROPS["jazz_cellar_chair"] = prop([*cafe_chair(), hit(0.38, 0.46, 0.38, 0, 0, 0), hit(0.36, 0.5, 0.05, 0, 0.45, -0.2)], merge=True, seats=[{"at": [0, 0.46, 0.02], "size": [0.42, 0.95, 0.42]}])
     PROPS["jazz_cellar_skewer"] = prop([b(1.16, 0.09, 0.03, 0, 1.63, 0.015, OAK), *[b(0.016, 0.016, 0.09, x, 1.655, 0.055, LEAD) for x in (-0.42, -0.15, 0.12)], b(0.012, 0.012, 0.09, 0.42, 1.5, 0.05, LEAD), b(0.06, 0.13, 0.016, 0.42, 1.5, 0.008, OAK)], script=S + "skewer", merge=True)
     PROPS["jazz_cellar_vault_door"] = prop([], script=S + "vault_door")
     PROPS["jazz_cellar_iron_door"] = prop([], script=S + "iron_door")

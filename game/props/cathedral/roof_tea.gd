@@ -26,9 +26,7 @@ func _ready() -> void:
 		var a := TAU * i / 3.0
 		made.tube([stove + Vector3(sin(a) * 0.095, 0, cos(a) * 0.095), stove + Vector3(sin(a) * 0.085, 0.13, cos(a) * 0.085), stove + Vector3(sin(a) * 0.03, 0.135, cos(a) * 0.03)], 0.005, CathedralRoof.IRON, 6)
 	var pot := stove + Vector3(0, 0.138, 0)
-	made.lathe([Vector2(0, 0), Vector2(0.09, 0), Vector2(0.1, 0.02), Vector2(0.095, 0.09), Vector2(0.05, 0.14), Vector2(0.045, 0.142), Vector2(0.01, 0.155), Vector2(0.012, 0.175), Vector2(0, 0.18)], pot, "#1f3f94 r0.35")
-	made.tube([pot + Vector3(0.085, 0.05, 0), pot + Vector3(0.13, 0.07, 0), pot + Vector3(0.15, 0.13, 0)], 0.013, "#1f3f94 r0.35")
-	made.tube([pot + Vector3(-0.07, 0.11, 0), pot + Vector3(-0.06, 0.21, 0), pot + Vector3(0.0, 0.235, 0), pot + Vector3(0.06, 0.21, 0), pot + Vector3(0.05, 0.12, 0)], 0.007, CathedralRoof.IRON)
+	part(LibThings.cathedral("kettle_blue", "Kettle"), pot)
 	part(made.build(), Vector3.ZERO)
 	_flame = MobyCraft.flame(self, stove + Vector3(0, 0.068, 0), 1.1)
 	_steam = MobyCraft.steam(self, pot + Vector3(0.16, 0.13, 0), 0.12, 0.34)

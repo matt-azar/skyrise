@@ -330,11 +330,8 @@ def air_plant():
 def workbench():
     out = [s(2.3, 0.05, 0.72, 0, 0.86, 0.38, OAK, r=0.012), b(2.3, 0.05, 0.02, 0, 0.855, 0.74, ALUMINUM), *[s(0.05, 0.86, 0.05, sx * 1.1, 0, z, SAGE_DARK) for sx in (-1, 1) for z in (0.08, 0.68)], s(0.52, 0.62, 0.62, 0.78, 0.22, 0.38, SAGE, r=0.012), b(1.5, 0.03, 0.5, -0.3, 0.2, 0.36, SAGE_DARK)]
     # A tin case, spools and jars underneath and at the back
-    out += [b(0.42, 0.2, 0.3, -0.85, 0.23, 0.36, "#7f3a24 r0.5 m0.3", r=0.015), tube([(-0.08, 0, 0), (-0.08, 0.04, 0), (0.08, 0.04, 0), (0.08, 0, 0)], 0.008, STEEL, -0.85, 0.43, 0.36), *[lathe([(0, 0), (0.08, 0), (0.08, 0.01), (0.03, 0.012), (0.03, 0.088), (0.08, 0.09), (0.08, 0.10), (0, 0.10)], -0.42 + 0.19 * i, 0.23, 0.36, c) for i, c in enumerate((BRASS, "#a84e2a r0.4 m0.5", STEEL))]]
     for i in range(5):
         out += [cyl(0.06, 0.075, -1.02 + 0.075 * i, 0.91, 0.12, "#dfe8e2 r0.08 a0.3"), cyl(0.055, 0.02 + 0.012 * (i * 3 % 4), -1.02 + 0.075 * i, 0.912, 0.12, (BRASS, STEEL, ORANGE, INK, ALUMINUM)[i]), cyl(0.063, 0.014, -1.02 + 0.075 * i, 0.985, 0.12, SAGE_DARK)]
-    # The vise
-    out += [b(0.14, 0.05, 0.16, -0.95, 0.91, 0.62, SAGE_DARK, r=0.01), b(0.12, 0.09, 0.05, -0.95, 0.95, 0.58, SAGE_DARK, r=0.012), b(0.12, 0.025, 0.012, -0.95, 1.02, 0.607, STEEL)]
     # What is being mended: a brass plate on feet, standing up, with four pins
     out += [b(0.62, 0.02, 0.24, -0.1, 0.91, 0.34, WALNUT, r=0.008), b(0.60, 0.36, 0.012, -0.1, 0.93, 0.26, BRASS, r=0.006), *[cyl(0.022, 0.05, -0.1 + sx * 0.28, 0.965, 0.265, STEEL, turn=[90, 0, 0]) for sx in (-1, 1)]]
     return out
@@ -349,7 +346,6 @@ def pegboard():
             shade.pop("radius", None)
             if q.get("shape") in (None,):
                 out.append(shade)
-            out.append(q)
     z = 0.035
     for i, l in enumerate((0.30, 0.26, 0.22, 0.18)): # Wrenches
         x = -0.68 + 0.075 * i
@@ -359,8 +355,7 @@ def pegboard():
         tool([b(0.026, 0.09, 0.026, x, 0.43, z, c, r=0.009), b(0.007, l, 0.007, x, 0.43 - l, z, STEEL)])
     tool([b(0.024, 0.30, 0.02, 0.06, 0.16, z, OAK, r=0.007), b(0.12, 0.04, 0.035, 0.06, 0.45, z, STEEL, r=0.008)])
     tool([b(0.016, 0.17, 0.01, 0.20, 0.2, z, ORANGE, r=0.004, turn=[0, 0, 9]), b(0.016, 0.17, 0.01, 0.245, 0.2, z, ORANGE, r=0.004, turn=[0, 0, -9]), b(0.03, 0.08, 0.012, 0.222, 0.36, z, STEEL, r=0.004)])
-    out += [b(0.18, 0.012, 0.012, 0.40, 0.44, z, STEEL), lathe([(0.055, 0), (0.075, 0), (0.075, 0.03), (0.055, 0.03)], 0.40, 0.28, z, MUSTARD, turn=[90, 0, 0]), lathe([(0.045, 0), (0.062, 0), (0.062, 0.03), (0.045, 0.03)], 0.56, 0.3, z, BLACK, turn=[90, 0, 0])]
-    # One shape is painted with nothing over it.
+    # The last shape is painted with nothing over it.
     out += [b(0.09, 0.09, 0.003, 0.70, 0.40, 0.0212, DARK_SAGE, r=0.001), b(0.022, 0.2, 0.003, 0.70, 0.2, 0.0212, DARK_SAGE)]
     return out
 
@@ -400,8 +395,8 @@ PROPS = {
     "moon_suits_scrubber": prop(scrubber(), script=SCRIPT + "scrubber"),
     "moon_suits_oxygen": prop(oxygen(), script=SCRIPT + "oxygen"),
     "moon_suits_air": prop(air_plant(), script=SCRIPT + "air"),
-    "moon_suits_workbench": prop(workbench(), script=SCRIPT + "bench"),
-    "moon_suits_pegboard": prop(pegboard()),
+    "moon_suits_workbench": prop(workbench(), models=[model("moon_bench_things")], script=SCRIPT + "bench"),
+    "moon_suits_pegboard": prop(pegboard(), models=[model("moon_pegboard_tools")]),
     "moon_suits_stool": stool(),
 }
 EAST, WEST, SOUTH, NORTH = 5.92, -5.92, 6.85, 1.405 # The suit room's walls, inside

@@ -1,6 +1,7 @@
 extends Prop
 ## Miss Crane's typewriter. It types whatever the player types.
 
+const THINGS := "res://art/models/lab_things/lab_things.glb"
 const LINES := 5
 const ACROSS := 30
 const LETTER := 0.0066
@@ -16,13 +17,8 @@ var _keys: MeshInstance3D
 
 func _ready() -> void:
 	remember()
-	var body: Array = [[LabFrontKit.soft(Vector3(0.36, 0.08, 0.32), 0.02, "#54584f r0.45"), LabFrontKit.at(0, 0.055, 0)],
-		[LabFrontKit.soft(Vector3(0.34, 0.1, 0.13), 0.025, "#54584f r0.45"), LabFrontKit.at(0, 0.115, -0.07)],
-		[Blocks.box_mesh(Vector3(0.12, 0.018, 0.002), "#b9bcbd r0.3 m0.9"), LabFrontKit.at(0, 0.125, -0.004)]]
-	for x: float in [-0.15, 0.15]:
-		body.append([Blocks.cylinder_mesh(Vector3(0.03, 0.016, 0.03), "#1a1a1b r0.9"), LabFrontKit.at(x, 0.008, 0.12)])
-		body.append([Blocks.cylinder_mesh(Vector3(0.03, 0.016, 0.03), "#1a1a1b r0.9"), LabFrontKit.at(x, 0.008, -0.12)])
-	part(LabFrontKit.join(body), Vector3.ZERO)
+	MadeModel.add(self, THINGS, "typewriter")
+	part(Blocks.box_mesh(Vector3(0.12, 0.014, 0.002), "#b9bcbd r0.3 m0.9"), Vector3(0, 0.055, 0.178))
 	var keys: Array = [[LabFrontKit.soft(Vector3(0.17, 0.008, 0.013), 0.003, "#d9d3bf r0.5"), LabFrontKit.at(0, 0.099, 0.147)]]
 	for row: int in 4:
 		for i: int in 11:

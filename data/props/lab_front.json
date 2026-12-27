@@ -214,11 +214,8 @@
       {"size": [0.026, 0.026, 0.026], "at": [-0.14, 1.66, 0], "material": "#7d5f3c r0.5", "solid": false, "shape": "sphere", "sides": 8},
       {"size": [0.01, 0.09, 0.28], "at": [0, 1.58, 0], "material": "#7d5f3c r0.5", "radius": 0.008, "solid": false, "shape": "tube", "points": [[0, 0, -0.012], [0, 0.02, -0.1], [0, 0.09, -0.14]], "sides": 7},
       {"size": [0.026, 0.026, 0.026], "at": [0, 1.66, -0.14], "material": "#7d5f3c r0.5", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.34, 0.9, 0.34], "at": [0.13, 0.72, 0], "material": "#8c8063 r0.95", "solid": false, "shape": "lathe", "points": [[0.17, 0], [0.16, 0.3], [0.145, 0.62], [0.15, 0.78], [0.1, 0.87], [0.035, 0.9]], "sides": 14},
-      {"size": [0.06, 0.8, 0.36], "at": [0.13, 0.72, 0], "material": "#8c8063 r0.95", "radius": 0.045, "solid": false, "shape": "tube", "points": [[0, 0.8, 0.13], [0.03, 0.6, 0.18], [0.03, 0.26, 0.17]], "sides": 8},
-      {"size": [0.06, 0.8, 0.36], "at": [0.13, 0.72, 0], "material": "#8c8063 r0.95", "radius": 0.045, "solid": false, "shape": "tube", "points": [[0, 0.8, -0.13], [0.03, 0.6, -0.18], [0.03, 0.26, -0.17]], "sides": 8},
-      {"size": [0.31, 0.115, 0.31], "at": [-0.13, 1.7, 0], "material": "#5c564a r0.95", "turn": [0, 0, 10], "solid": false, "shape": "lathe", "points": [[0, 0], [0.15, 0], [0.155, 0.008], [0.09, 0.014], [0.085, 0.09], [0.06, 0.115], [0, 0.105]], "sides": 20},
-      {"size": [0.181, 0.028, 0.181], "at": [-0.132, 1.714, 0], "material": "#2f2b25 r0.8", "turn": [0, 0, 10], "solid": false, "shape": "lathe", "points": [[0.0905, 0], [0.0895, 0.028]], "sides": 20}
+      {"size": [0.528, 0.028412, 0.528], "at": [0.13, 1.645, 0], "material": "none", "turn": [0, 90, 0], "solid": false, "shape": "model", "scene": "res://art/models/lab_things/lab_things.glb", "only": "coat_rain"},
+      {"size": [0.338, 0.135303, 0.338], "at": [-0.0063, 1.7095, 0.0053], "material": "none", "turn": [0, 40, 7], "solid": false, "shape": "model", "scene": "res://art/models/basement_fedora_gray/basement_fedora_gray.gltf", "only": "basement_fedora_gray"}
     ]},
     "lab_front_binders": {"merge": true, "lods": true, "boxes": [
       {"size": [1.5, 0.025, 0.26], "at": [0, 0, 0.13], "material": "#7d5f3c r0.5", "solid": false},

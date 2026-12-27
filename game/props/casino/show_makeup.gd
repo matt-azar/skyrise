@@ -7,13 +7,11 @@ var _puff: GPUParticles3D
 
 
 func _ready() -> void:
-	cylinder(0.055, 0.035, Vector3(-0.2, 0.018, 0), "#f3b7b0 r0.4")
-	var pad := part(Shapes.sphere(Vector3(0.09, 0.045, 0.09), Blocks.material("#fbeee6 r0.95"), 12), Vector3(-0.2, 0.05, 0))
-	lathe([Vector2(0.03, 0.0), Vector2(0.036, 0.03), Vector2(0.012, 0.075), Vector2(0.012, 0.09)], Vector3(0.2, 0, 0.02), "#7fd0cc r0.05 a0.6")
-	var bulb := ball(0.022, Vector3(0.26, 0.085, 0.03), "#c8452f r0.7")
-	tube([Vector3(0.2, 0.09, 0.02), Vector3(0.245, 0.087, 0.028)], 0.004, "#d9a441 r0.35 m0.6")
-	cylinder(0.009, 0.05, Vector3(0.02, 0.025, 0.05), "#d9a441 r0.35 m0.6")
-	cylinder(0.007, 0.018, Vector3(0.02, 0.058, 0.05), "#c8203a r0.35")
+	part(CasinoShapes.mesh("PowderBox"), Vector3(-0.2, 0, 0))
+	var pad := part(CasinoShapes.mesh("Puff"), Vector3(-0.2, 0.05, 0))
+	part(CasinoShapes.mesh("ScentBottle"), Vector3(0.2, 0, 0.02))
+	var bulb := part(CasinoShapes.mesh("ScentBulb"), Vector3(0.26, 0.085, 0.03))
+	part(CasinoShapes.mesh("Lipstick"), Vector3(0.02, 0, 0.05))
 	var dust := ParticleProcessMaterial.new()
 	dust.direction = Vector3(0, 1, 0.4)
 	dust.spread = 50.0

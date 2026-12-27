@@ -1,17 +1,9 @@
 [gd_scene format=4]
-; built from 7c61240f565dc77a6a37c1912ef3a527 as d3780843e5fefed8786151ba7f31abad
+; built from 626d7b123fa67dc0818895edf037ae43 as 7ad69cf0b7bf3267ff9c9d345dcb2fcb
 
-[ext_resource type="Script" path="res://game/props/cathedral/pipes_reservoir.gd" id="ext_1"]
-
-[sub_resource type="StandardMaterial3D" id="paint_6fb0973e5d"]
-resource_name = "#8a6a45 r0.7"
-albedo_color = Color(0.5411765, 0.41568628, 0.27058825, 1)
-roughness = 0.7
-
-[sub_resource type="StandardMaterial3D" id="paint_d2e5d9cbbe"]
-resource_name = "#6f5335 r0.7"
-albedo_color = Color(0.43529412, 0.3254902, 0.20784314, 1)
-roughness = 0.7
+[ext_resource type="Material" path="res://art/materials/cathedral_deal.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/cathedral_deal_old.tres" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/cathedral/pipes_reservoir.gd" id="ext_3"]
 
 [sub_resource type="StandardMaterial3D" id="paint_f396a590a2"]
 resource_name = "#a8843f r0.32 m0.9"
@@ -26,8 +18,8 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_6fb0973e5d"),
-"name": "#8a6a45 r0.7",
+"material": ExtResource("ext_1"),
+"name": "cathedral_deal",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -39,8 +31,8 @@ _surfaces = [{
 "index_count": 324,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4AYABhAGIAYQBjAGIAZABlAGYAZQBnAGYAaABpAGoAaQBrAGoAbABtAG4AbQBvAG4AcABxAHIAcQBzAHIAdAB1AHYAdQB3AHYAeAB5AHoAeQB7AHoAfAB9AH4AfQB/AH4AgACBAIIAgQCDAIIAhACFAIYAhQCHAIYAiACJAIoAiQCLAIoAjACNAI4AjQCPAI4AkACRAJIAkQCTAJIAlACVAJYAlQCXAJYAmACZAJoAmQCbAJoAnACdAJ4AnQCfAJ4AoAChAKIAoQCjAKIApAClAKYApQCnAKYAqACpAKoAqQCrAKoArACtAK4ArQCvAK4AsACxALIAsQCzALIAtAC1ALYAtQC3ALYAuAC5ALoAuQC7ALoAvAC9AL4AvQC/AL4AwADBAMIAwQDDAMIAxADFAMYAxQDHAMYAyADJAMoAyQDLAMoAzADNAM4AzQDPAM4A0ADRANIA0QDTANIA1ADVANYA1QDXANYA"),
 "lods": [0.15644494, PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4A"), 0.9280356, PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4A")],
-"material": SubResource("paint_d2e5d9cbbe"),
-"name": "#6f5335 r0.7",
+"material": ExtResource("ext_2"),
+"name": "cathedral_deal_old",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 216,
@@ -67,7 +59,7 @@ size = Vector3(3.1499999, 0.29999998, 1.75)
 size = Vector3(3.1, 1.6, 1.7)
 
 [node name="CathedralPipesReservoir" type="StaticBody3D" unique_id=39856670]
-script = ExtResource("ext_1")
+script = ExtResource("ext_3")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

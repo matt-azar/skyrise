@@ -66,10 +66,7 @@ def define(g):
     cup = lambda x, z: lathe([[0, 0], [.03, 0], [.042, .07], [.037, .07], [.027, .008], [0, .008]], x, .77, z, "#b9b7a6 r0.3", 14)
     add("deep_table_laid", [s(1.7, .05, .95, 0, .72, 0, WOOD), *[s(.08, .72, .08, x, 0, z, WOOD) for x in (-.75, .75) for z in (-.38, .38)], b(1.5, .1, .03, 0, .62, .4, WOOD), plate(-.4, .2), plate(.4, -.2), cup(-.15, .28), cup(.15, -.28), cup(.62, .25), lathe([[0, 0], [.09, 0], [.1, .08], [.06, .15], [.02, .17], [.02, .19]], 0, .77, 0, "#2f4550 r0.25", 16),
         ], [thing("loaf", -.62, .77, -.2, 12)], merge=True)
-    add("deep_dresser", [s(1.6, .85, .48, 0, 0, 0, WOOD), b(1.66, .04, .52, 0, .85, 0, WOOD), s(1.6, 1.15, .04, 0, .89, -.2, WOOD), *[b(1.56, .03, .24, 0, .89 + h, -.08, WOOD) for h in (.38, .74, 1.1)], *[b(.04, 1.15, .26, x, .89, -.08, WOOD) for x in (-.78, .78)],
-        *[b(.48, .7, .02, x, .08, .245, "deep_wood") for x in (-.52, 0, .52)], *[sph(.02, .02, .02, x + .18, .45, .27, IRON, 8) for x in (-.52, 0, .52)],
-        *[lathe([[0, 0], [.07, .004], [.12, .02], [.12, .026], [0, .008]], -.6 + i * .24, 1.42 + r * .36, -.13, "#cdc8ba r0.3" if i != 3 or r else "#4a6a78 r0.3", 16, turn=[76, 0, 0]) for r in range(2) for i in range(6)], *[lathe([[0, 0], [.03, 0], [.042, .07], [.037, .07], [0, .01]], -.5 + i * .2, .89, .05, "#b9b7a6 r0.3", 12) for i in range(3)],
-        lathe([[0, 0], [.1, 0], [.12, .12], [.07, .2], [.05, .22]], .45, .89, .02, "#5a4632 r0.4", 14)], merge=True)
+    add("deep_dresser", [hit(1.6, .89, .48, 0, 0, 0), hit(1.6, 1.15, .04, 0, .89, -.2)], [model("cellar_dresser")], merge=True)
     ring_ = lambda n, r, y, z=0: [[math.cos(math.tau * i / n) * r, y, z + math.sin(math.tau * i / n) * r] for i in range(n + 1)]
     pipe = [cyl(.42, 4.0, 0, .62 - 2.0, 0, IRON, turn=[0, 0, 90]), cyl(.56, .07, -1.96, .62 - .035, 0, IRON, turn=[0, 0, 90]), cyl(.56, .07, 1.96, .62 - .035, 0, IRON, turn=[0, 0, 90]), s(.3, .42, .6, -1.2, 0, 0, STONE), s(.3, .42, .6, 1.2, 0, 0, STONE), *[{**cyl(.03, .16, x, .62 + math.sin(a) * .245 - .08, math.cos(a) * .245, "#6d6f68 r0.4 m0.7"), "turn": [0, 0, 90]} for x in (-1.96, 1.96) for a in [math.tau * i / 8 for i in range(8)]]]
     add("deep_main_pipe", pipe, merge=True)

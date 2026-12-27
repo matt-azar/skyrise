@@ -9,7 +9,7 @@ from cathedral_kit import *
 K, S = "cathedral_crypt_", "cathedral/crypt_"
 WORN, SILVER, KELP = "cathedral_crypt_worn", "cathedral_crypt_silver", "cathedral_crypt_kelp"
 STRAW, PLASTERED, GLASS = "#a08a4c r1", "#d8d2c3 r0.9", "#b9cdd0 r0.05 a0.13"
-DEAL, DEAL2, DEAL3 = "#8b6f4b r0.85", "#7b6040 r0.9", "#96794f r0.85" # Crates
+DEAL, DEAL2, DEAL3 = "cathedral_deal", "cathedral_deal_old", "cathedral_deal_pale" # Crates
 SPAN_Z = (6.5, 9.9) # Where stone arches cross the founders' room and the spring
 SHRINE = (0, 8.15)
 
@@ -39,11 +39,11 @@ def oak_bench(long, seats):
 
 
 def kneeler():
-    q = [s(.62, .1, .5, 0, 0, -.12, OAK_LOOSE), b(.56, .07, .3, 0, .1, -.2, COBALT_LOOSE, r=.03)]
+    q = [s(.62, .1, .5, 0, 0, -.12, OAK_LOOSE)]
     q += [s(.05, .86, .3, x, 0, .24, OAK_LOOSE) for x in (-.29, .29)] + [b(.54, .5, .025, 0, .26, .36, OAK_LOOSE), s(.68, .035, .36, 0, .84, .22, OAK_LOOSE, turn=[14, 0, 0]), b(.68, .03, .025, 0, .8, .045, OAK_LOOSE)]
     q += [prism(pointed_outline(.1, .2, .13, 0, 6), .012, 0, .36, .342, DARKOAK)]
-    q += [b(.13, .024, .18, .1, .888, .2, "#1f3f94 r0.7", turn=[14, -8, 0]), b(.122, .016, .172, .1, .893, .2, PAPER, turn=[14, -8, 0])]
-    return prop(q, script=S + "kneeler", seats=[{"at": [0, .36, -.26], "size": [.56, 1.1, .4]}])
+    q += [closed("Blue", .1, .884, .2, turn=[14, 82, 0])]
+    return prop(q, models=[made_of("kneeling_pad_crypt", 0, .099, -.2)], script=S + "kneeler", seats=[{"at": [0, .36, -.26], "size": [.56, 1.1, .4]}])
 
 
 def sconce(candles=1):
@@ -133,8 +133,7 @@ def organ():
 
 
 def stool():
-    q = [cyl(.34, .04, 0, .45, 0, OAK_LOOSE), cyl(.3, .025, 0, .49, 0, COBALT_LOOSE)] + [tube([[.1 * math.cos(a), .45, .1 * math.sin(a)], [.16 * math.cos(a), .01, .16 * math.sin(a)]], .016, OAK_LOOSE) for a in (.5, 2.6, 4.7)]
-    return prop(q + [hit(.28, .45, .28, 0, 0, 0)], seats=[{"at": [0, .515, 0], "size": [.42, .9, .42]}])
+    return prop([hit(.28, .45, .28, 0, 0, 0)], models=[made_of("stool_cobalt")], seats=[{"at": [0, .515, 0], "size": [.42, .9, .42]}])
 
 
 # --- The founders ----------------------------------------------------------------------------------------------
@@ -211,9 +210,7 @@ def sea_pink():
 
 
 def mop():
-    q = [lathe([[0, 0], [.11, 0], [.14, .24], [.145, .25], [.13, .25], [.1, .02], [0, .02]], 0, 0, .2, "#6c6d6c r0.5 m0.7", 18), cyl(.25, .004, 0, .17, .2, "#20282a r0.1"), tube([[-.13, .24, .2], [-.09, .36, .2], [0, .41, .2], [.09, .36, .2], [.13, .24, .2]], .004, IRON)]
-    q += [cyl(.028, 1.35, .3, .1, .08, PALEOAK, turn=[-6, 0, 0]), b(.26, .1, .1, .3, 0, .14, "#cfc7b4 r1", r=.04)]
-    return prop(q + [hit(.3, .3, .3, 0, 0, .2)])
+    return prop([hit(.3, .3, .3, 0, 0, .2)], models=[made_of("mop")])
 
 
 # --- The treasury -----------------------------------------------------------------------------------------------------
@@ -238,9 +235,7 @@ def glass_box():
 def cushion_table():
     """Three crowns on cushions. The middle one can be lifted: see crypt_crown.gd."""
     q = [s(1.7, .05, .62, 0, .8, 0, OAK_LOOSE, r=.01), b(1.6, .1, .52, 0, .7, 0, OAK_LOOSE)] + [s(.07, .7, .07, x, 0, z, OAK_LOOSE) for x in (-.74, .74) for z in (-.22, .22)] + [b(1.4, .05, .05, 0, .16, 0, OAK_LOOSE)]
-    q += [b(.36, .075, .36, x, .85, 0, m, r=.034) for x, m in ((-.52, "#6b2530 r0.95"), (0, COBALT_LOOSE), (.52, "#6b2530 r0.95"))]
-    q += [sph(.03, .03, .03, x + dx, .875, dz, GILT, 8) for x in (-.52, 0, .52) for dx in (-.175, .175) for dz in (-.175, .175)]
-    return prop(q + [hit(1.6, .7, .5, 0, 0, 0)], models=[cm("kelp_crown", -.52, .925, 0, 40), cm("kelp_crown", .52, .925, 0, 170, scale=.86)])
+    return prop(q + [hit(1.6, .7, .5, 0, 0, 0)], models=[made_of("crown_cushions", 0, .849, 0), cm("kelp_crown", -.52, .925, 0, 40), cm("kelp_crown", .52, .925, 0, 170, scale=.86)])
 
 
 def relic_shelf():
@@ -347,24 +342,12 @@ def procession():
 
 # --- The ossuary ---------------------------------------------------------------------------------------------------------
 
-def crate_boxes(w, h, d, x, y, z, paint, turn=0):
-    """One packing case. Boards, battens and corner irons are close enough to see from the walk."""
-    c, sn = math.cos(math.radians(turn)), math.sin(math.radians(turn))
-    at = lambda px, py, pz: (x + px * c + pz * sn, y + py, z - px * sn + pz * c)
-    def one(sw, sh, sd, px, py, pz, m, solid=False):
-        return b(sw, sh, sd, *at(px, py, pz), m, turn=[0, turn, 0] if turn else None, solid=solid)
-    q = [one(w - .04, h - .02, d - .04, 0, .01, 0, paint, True)]
-    for side in (-1, 1):
-        q += [one(.09, h, .022, px, 0, side * (d / 2 - .012), paint) for px in (-w / 2 + .045, w / 2 - .045)] + [one(w - .18, .09, .022, 0, py, side * (d / 2 - .012), paint) for py in (0, h - .09)]
-        q += [one(.022, h, .09, side * (w / 2 - .012), 0, pz, paint) for pz in (-d / 2 + .067, d / 2 - .067)]
-    return q
-
-
-def stack(*crates):
+def stack(node, *cases, **k):
+    """Packing cases: how large each is, where, and how far it is turned. tools/cathedral/things.py makes them of the same numbers."""
     q = []
-    for crate in crates:
-        q += crate_boxes(*crate)
-    return prop(q)
+    for w, h, d, x, y, z, *turn in cases:
+        q.append(b(w - .04, h - .02, d - .04, x, y + .01, z, "none", turn=[0, turn[0], 0] if turn else None, solid=True))
+    return prop(q, models=[made_of("crates", only=node)], **k)
 
 
 def open_crate(paint, inside):
@@ -445,12 +428,12 @@ PROPS = {
     K + "showcase": showcase(), K + "glass": glass_box(), K + "crowns": cushion_table(), K + "crown": prop(script=S + "crown"), K + "relic_shelf": relic_shelf(), **{K + f"relic_{n}": reliquary(n) for n in ("rope", "oil", "pin")},
     K + "bell": bell_frame(), K + "lectern": lectern(), K + "banner": banner(), K + "procession": procession(), K + "boats": boats(), K + "chest": chest(), K + "print_coast": picture("coast", 1.02, .8), K + "print_wind": picture("wind", 1.01, .8),
     # The ossuary
-    K + "stack_a": stack((1.2, .7, .8, -.62, 0, 0, DEAL), (1.1, .62, .74, .66, 0, .03, DEAL2, 3), (1.15, .66, .76, -.56, .7, -.02, DEAL3, -3), (.8, .55, .66, .56, .62, 0, DEAL, 6), (.74, .5, .6, -.5, 1.36, 0, DEAL2, 5)),
-    K + "stack_b": stack((1.3, .8, .8, 0, 0, 0, DEAL2), (1.0, .6, .7, -.1, .8, 0, DEAL, 4), (.7, .5, .6, .1, 1.4, 0, DEAL3, -7)),
-    K + "stack_c": stack((.95, .62, .7, -.5, 0, 0, DEAL3, 2), (1.0, .7, .74, .55, 0, 0, DEAL), (1.05, .6, .7, .0, .7, 0, DEAL2, -4)),
-    **{K + f"crate_{n}": open_crate(p, n) for n, p in (("bird", DEAL3), ("cups", DEAL), ("boss", DEAL2))}, K + "crate_seat": prop(crate_boxes(.6, .45, .5, 0, 0, 0, DEAL3), seats=[{"at": [0, .455, 0], "size": [.55, 1.0, .5]}]),
+    K + "stack_a": stack("A", (1.2, .7, .8, -.62, 0, 0), (1.1, .62, .74, .66, 0, .03, 3), (1.15, .66, .76, -.56, .7, -.02, -3), (.8, .55, .66, .56, .62, 0, 6), (.74, .5, .6, -.5, 1.36, 0, 5)),
+    K + "stack_b": stack("B", (1.3, .8, .8, 0, 0, 0), (1.0, .6, .7, -.1, .8, 0, 4), (.7, .5, .6, .1, 1.4, 0, -7)),
+    K + "stack_c": stack("C", (.95, .62, .7, -.5, 0, 0, 2), (1.0, .7, .74, .55, 0, 0), (1.05, .6, .7, .0, .7, 0, -4)),
+    **{K + f"crate_{n}": open_crate(p, n) for n, p in (("bird", DEAL3), ("cups", DEAL), ("boss", DEAL2))}, K + "crate_seat": stack("Seat", (.6, .45, .5, 0, 0, 0), seats=[{"at": [0, .455, 0], "size": [.55, 1.0, .5]}]),
     K + "casts": cast_shelf(), K + "arch": arch(), K + "easel": easel(),
-    K + "rubble": prop([b(.34, .2, .3, -.3, 0, 0, WORN, r=.03, turn=[4, 20, 0]), b(.26, .24, .22, .08, 0, .1, WORN, r=.03, turn=[0, -30, 6]), b(.2, .14, .2, .35, 0, -.06, WORN, r=.03, turn=[0, 50, 0]), b(.24, .16, .2, -.12, .2, .02, WORN, r=.03, turn=[8, 70, 3]), hit(.9, .3, .4, 0, 0, 0)]),
+    K + "rubble": prop([hit(.9, .3, .4, 0, 0, 0)], models=[made_of("rubble")]),
     # The foot of the stairs
     K + "shelf": prop([b(.7, .04, .24, 0, 0, .12, OAK_LOOSE, r=.006)] + [prism([[0, 0], [.03, 0], [.2, .2], [0, .2]], .04, x, -.2, 0, OAK_LOOSE, turn=[0, -90, 0]) for x in (-.25, .25)]),
     K + "sign": prop([b(1.1, .5, .035, 0, -.25, .0175, OAK_LOOSE, r=.006)] + [b(1.16, .04, .06, 0, y, .03, OAK_LOOSE, r=.006) for y in (-.28, .24)]),

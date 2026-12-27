@@ -253,16 +253,11 @@ hung_skins = [model("moby_oilskins", -0.76 + i * 0.38, 1.69, 0.03, (4, -6, 3, -3
 hung_skins += [model("moby_oilskins", x, 1.75, 0.09, 6, 0.95, ["Hat"]) for x in (-0.38, 0.38)]
 bowl = [lathe([[0.05, 0], [0.085, 0.035], [0.08, 0.035], [0.045, 0.008], [0, 0.008]], 0, 0, 0, "#8a4630 r0.7", 18), cyl(0.13, 0.002, 0, 0.022, 0, "#d9d6cc r0.3"), b(0.5, 0.006, 0.3, 0.05, 0, -0.02, "#5b3029 r1", turn=[0, 9, 0])]
 ditty = [q for x, c in ((-0.17, "#7a5a3c r0.6"), (0.17, "#54402f r0.55")) for q in (b(0.26, 0.11, 0.17, x, 0, 0, c, r=0.006), b(0.268, 0.025, 0.178, x, 0.112, 0, c, r=0.006), b(0.03, 0.03, 0.004, x, 0.095, 0.087, BRASS))] + [lathe([[0.02, 0], [0.028, 0.02], [0.02, 0.04], [0, 0.042]], 0.17, 0.137, 0, BONE, 10)]
-half = [[0.0, 0.0], [0.07, 0.004], [0.1, 0.04], [0.098, 0.09], [0.066, 0.13], [0.06, 0.17], [0.078, 0.205], [0.078, 0.26], [0.05, 0.3], [0.022, 0.31]]
-fiddle = [prism(half + [[-x, y] for x, y in reversed(half[1:])], 0.04, 0, 0, 0, "#4a2415 r0.35"), prism([[x * 1.03, y] for x, y in half] + [[-x * 1.03, y] for x, y in reversed(half[1:])], 0.005, 0, 0, 0.022, "#5e3019 r0.3"),
-    b(0.026, 0.3, 0.012, 0, 0.2, 0.034, "#15110d r0.35"), b(0.022, 0.13, 0.02, 0, 0.3, 0.018, "#4a2415 r0.35"), lathe([[0.0, 0], [0.016, 0.006], [0.016, 0.022], [0, 0.026]], 0, 0.5, 0.02, "#4a2415 r0.35", 10, turn=[0, 0, 90]), b(0.04, 0.03, 0.005, 0, 0.12, 0.034, PINE), b(0.022, 0.08, 0.006, 0, 0.015, 0.032, "#15110d r0.35"),
-    *[b(0.0012, 0.36, 0.0012, x, 0.1, 0.045, BONE) for x in (-0.0075, -0.0025, 0.0025, 0.0075)], *[b(0.04, 0.006, 0.006, s0, 0.455 + 0.016 * i, 0.02, "#15110d r0.4") for i, s0 in enumerate((-0.022, 0.022, -0.022))],
-    tube([[0, 0, 0], [0.0, 0.35, 0.012], [0, 0.7, 0]], 0.004, "#3a2115 r0.4", 0.17, -0.08, 0.0, 5), b(0.009, 0.66, 0.0015, 0.17, -0.06, 0.018, BONE)]
 PROPS.update({
     "moby_hold_bows": prop(bows, merge=True), "moby_hold_bunks": prop(bunk, merge=True, script=SCRIPT + "bunks"), "moby_hold_stem": prop(stem, merge=True), "moby_hold_pip": prop([{**q, "at": [q["at"][0], rn(q["at"][1] - 0.5), q["at"][2]]} for q in pip], merge=True, script=SCRIPT + "pip"),
     "moby_hold_forecastle": frame(16, 8, fbeams + fposts), "moby_hold_table": prop(table, merge=True), "moby_hold_settle": prop(settle, merge=True, seats=[{"at": [x, 0.45, 0], "yaw": 0, "size": [0.6, 0.6, 0.34]} for x in (-0.4, 0.4)]),
     "moby_hold_barge": prop(barge, merge=True, models=[model("moby_biscuits", 0, 0.012, 0, only=["Heap"])], script=SCRIPT + "thing"), "moby_hold_boots": prop([], models=boots, merge=True, script=SCRIPT + "thing"), "moby_hold_oilskins": prop(skins, models=hung_skins, merge=True, script=SCRIPT + "thing"),
-    "moby_hold_bowl": prop(bowl, merge=True, script=SCRIPT + "thing"), "moby_hold_ditty": prop(ditty, merge=True, script=SCRIPT + "thing"), "moby_hold_fiddle": prop(fiddle, merge=True, script=SCRIPT + "thing"),
+    "moby_hold_bowl": prop(bowl, merge=True, script=SCRIPT + "thing"), "moby_hold_ditty": prop(ditty, merge=True, script=SCRIPT + "thing"), "moby_hold_fiddle": prop([], models=[model("sailors_fiddle")], merge=True, script=SCRIPT + "thing"),
     "moby_hold_shelf": prop([b(1.2, 0.03, 0.2, 0, 0, 0, OAK), *[prism([[0, 0], [0.16, 0.14], [0, 0.14]], 0.025, x, -0.14, -0.09, OAK, turn=[0, -90, 0]) for x in (-0.45, 0.45)]], merge=True),
     "moby_hold_rod": prop([tube([[0, 0, 0], [0, 1.9, -0.12]], 0.009, IRON, 0, 0, 0.1, 6), tube([[0, 0, 0], [0.05, -0.2, 0.02], [0.02, -0.5, 0.03], [0.08, -0.8, 0.02]], 0.006, ROPE, 0, 1.9, -0.02, 5)], merge=True, script=SCRIPT + "thing"),
 })

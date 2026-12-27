@@ -32,8 +32,7 @@ def table(w, d, h, mat=OAK_LOOSE):
 
 
 def stool(h=.46):
-    legs_ = [tube([[x*.17, 0, z*.17], [x*.1, h-.04, z*.1]], .016, OAK_LOOSE, sides=7) for x in (-1, 1) for z in (-1, 1)]
-    return prop([lathe([[0, 0], [.17, 0], [.18, .012], [.175, .035], [0, .03]], 0, h-.035, 0, OAK_LOOSE, 18), *legs_, hit(.3, h-.04, .3, 0, 0, 0)], seats=[{"at": [0, h, 0], "size": [.5, .8, .5]}], merge=True)
+    return prop([hit(.3, h-.04, .3, 0, 0, 0)], models=[made_of("stool_plain", scale=rn(h / .478))], seats=[{"at": [0, h, 0], "size": [.5, .8, .5]}], merge=True)
 
 
 def bench():
@@ -255,9 +254,7 @@ def desk():
 
 
 def chair():
-    q = [s(.44, .04, .42, 0, .43, 0, OAK_LOOSE, r=.012), *legs(.42, .4, .43, t=.045), b(.045, .5, .045, -.19, .45, -.19, OAK_LOOSE, turn=[-5, 0, 0]), b(.045, .5, .045, .19, .45, -.19, OAK_LOOSE, turn=[-5, 0, 0])]
-    q += [b(.38, .09, .025, 0, y, z, OAK_LOOSE, turn=[-5, 0, 0]) for y, z in ((.62, -.205), (.82, -.222))] + [b(.4, .035, .38, 0, .465, .01, COBALT_LOOSE, r=.015), b(.36, .03, .03, 0, .2, .17, OAK_LOOSE)]
-    return prop(q, seats=[{"at": [0, .5, .02], "size": [.5, .95, .5]}], merge=True)
+    return prop([hit(.42, .44, .4, 0, 0, 0), hit(.42, .5, .06, 0, .44, -.2)], models=[made_of("chair_oak")], seats=[{"at": [0, .5, .02], "size": [.5, .95, .5]}], merge=True)
 
 
 def tea_table(): return scripted("tea", table(.8, .5, .74), merge=True)
@@ -273,12 +270,8 @@ def chess_table(): return scripted("chess", [lathe([[0, 0], [.2, 0], [.21, .03],
 
 def shelf():
     q = [b(.03, 1.5, .26, x, 0, 0, OAK_LOOSE) for x in (-.55, .55)] + [b(1.1, .03, .26, 0, y, 0, OAK_LOOSE) for y in (.08, .5, .92, 1.34)] + [b(1.1, 1.5, .015, 0, 0, -.13, OAK_LOOSE), hit(1.13, 1.5, .28, 0, 0, 0)]
-    x, colors = -.5, ["#1f3f94 r0.8", "#4a2c1e r0.8", "#7d1d2a r0.8", "#2c5c46 r0.8", "#8a6a45 r0.8", "#25272a r0.8"]
-    for i in range(34):
-        row = i//13
-        if i % 13 == 0: x = -.5
-        w = .025+.012*((i*5) % 4)
-        q.append(b(w-.003, .2+.03*((i*7) % 4), .15+.01*((i*3) % 4), x+w/2, .53+.42*row if row < 2 else .11, 0, colors[(i*5) % 6])); x += w+.004
+    q += standing(["Blue", "Brown", "Red", "Ochre", "Plum", "Sage", "Oxblood", "Blue", "Red", "Sage", "Ochre"], -.5, .95, .02) + [closed("Green", .24, .95, .0, 97), closed("Ochre", .24, .985, .0, 84)]
+    q += standing(["Sage", "Ochre", "Plum", "Green", "Blue", "Red", "Sage", "Brown", "Plum", "Blue"], -.1, .53, .02) + standing(["Plum", "Red", "Blue", "Ochre", "Brown", "Sage", "Red"], -.5, .11, .02) + [closed("Brown", -.34, .53, .0, 92), closed("Red", -.34, .573, .0, 80)]
     q += [lathe([[0, 0], [.05, 0], [.055, .02], [.05, .12], [.04, .14], [.04, .15], [0, .15]], .36, 1.37, 0, "#1f3f94 r0.35", 16), b(.2, .1, .14, -.32, 1.37, 0, "#b9ab8b r0.9"), lathe([[0, 0], [.04, 0], [.04, .09], [0, .09]], .02, 1.37, 0, "#7d1d2a r0.6", 14)]
     return prop(q, merge=True)
 

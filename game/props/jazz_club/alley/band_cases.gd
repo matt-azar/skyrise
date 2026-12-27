@@ -32,7 +32,7 @@ func _ready() -> void:
 	for x: float in [-0.17, 0.17]:
 		rounded(Vector3(0.03, 0.035, 0.008), 0.003, Vector3(x, 0.01, 0.246), "#b8924e r0.32 m0.9", _lid)
 	words("HATCH", 0.09, Vector3(0.83, 0.33, 0.4065), Color("e6dabd"), "sign")
-	words("FRAGILE", 0.034, Vector3(-0.98, 0.42, 0.3), Color("e6dabd"), "hand")
+	words("FRAGILE", 0.034, Vector3(-0.98, 0.42, 0.318), Color("e6dabd"), "hand")
 	_use = handle("", Vector3(0.54, 0.16, 0.28), at + Vector3(0, 0.07, 0.01), func(_by: Player) -> void:
 		opened = not opened
 		_show(false))

@@ -111,31 +111,18 @@ func _supper() -> void:
 			shape.box(Vector3(0.4, 0.014, 0.36), spot + Vector3(0, 0.012, 0), ["#a8402a r0.95", "#c9745a r0.95", "#e8e2d0 r0.95"][(i % 2) + (k % 2)])
 	var hamper: Vector3 = at.call(-0.25, 2.2)
 	hamper.y += 0.02
-	const WICKER := "#b08a5c r0.85"
-	const DARKER := "#8a673e r0.9"
-	for side: float in [-1.0, 1.0]:
-		shape.box(Vector3(0.62, 0.28, 0.02), hamper + Vector3(0, 0.14, side * 0.2), WICKER)
-		shape.box(Vector3(0.02, 0.28, 0.4), hamper + Vector3(side * 0.31, 0.14, 0), WICKER)
-		for k: int in 5:
-			shape.box(Vector3(0.65, 0.016, 0.03), hamper + Vector3(0, 0.03 + 0.055 * k, side * 0.202), DARKER)
-			shape.box(Vector3(0.03, 0.016, 0.43), hamper + Vector3(side * 0.312, 0.03 + 0.055 * k, 0), DARKER)
-	shape.box(Vector3(0.6, 0.02, 0.38), hamper + Vector3(0, 0.05, 0), "#e8e2d0 r0.95")
+	shape.model("moon_hamper", "Basket", Transform3D(Basis.IDENTITY, hamper))
 	for k: int in 7: # Seven cups
 		shape.lathe([Vector2(0.03, 0), Vector2(0.036, 0.07), Vector2(0.031, 0.07), Vector2(0.026, 0.01), Vector2(0, 0.01)], hamper + Vector3(-0.22 + 0.085 * (k % 4) + 0.04 * (k / 4), 0.06, -0.09 + 0.1 * (k / 4)), "#e8e8e0 r0.4", Vector3.ZERO, 12)
 	for k: int in 3:
 		shape.rounded(Vector3(0.13, 0.07, 0.11), 0.02, hamper + Vector3(0.2, 0.1, -0.11 + 0.115 * k), "#d8d4c4 r0.6")
 	for thermos: Vector3 in [Vector3(0.36, 0, 1.95), Vector3(0.5, 0, 2.12), Vector3(-2.25, 0, 1.45)]:
 		var foot: Vector3 = at.call(thermos.x, thermos.z)
-		shape.lathe([Vector2(0, 0), Vector2(0.05, 0), Vector2(0.052, 0.03), Vector2(0.052, 0.24), Vector2(0.04, 0.27), Vector2(0.04, 0.29), Vector2(0.043, 0.29), Vector2(0.038, 0.35), Vector2(0, 0.355)], foot, "#8fa392 r0.45", Vector3.ZERO, 16)
-		shape.cylinder(0.0535, 0.05, foot + Vector3(0, 0.16, 0), "#e8e2d0 r0.6")
-		shape.lathe([Vector2(0.041, 0.285), Vector2(0.0445, 0.285), Vector2(0.039, 0.352), Vector2(0, 0.357)], foot, "#d2571e r0.4", Vector3.ZERO, 16)
+		shape.model("moon_hamper", "Thermos", Transform3D(Basis.from_euler(Vector3(0, thermos.x * 3.0, 0)), foot))
 	MoonSurfaceKit.show_mesh(self, shape.finish(MoonSurfaceKit.paint(false, 0.12)))
 	_lid = pivot(hamper + Vector3(0, 0.285, -0.21))
 	var lid := MoonSurfaceShape.new()
-	lid.box(Vector3(0.66, 0.025, 0.44), Vector3(0, 0.0125, 0.215), WICKER)
-	for k: int in 6:
-		lid.box(Vector3(0.67, 0.012, 0.03), Vector3(0, 0.028, 0.03 + 0.076 * k), DARKER)
-	lid.tube([Vector3(-0.09, 0.02, 0.43), Vector3(-0.07, 0.02, 0.47), Vector3(0.07, 0.02, 0.47), Vector3(0.09, 0.02, 0.43)], 0.012, "#5c3d28 r0.6")
+	lid.model("moon_hamper", "Lid", Transform3D.IDENTITY)
 	MoonSurfaceKit.show_mesh(self, lid.finish(MoonSurfaceKit.paint()), Vector3.ZERO, _lid)
 	var open_it := handle("Open the hamper", Vector3(0.7, 0.36, 0.5), hamper + Vector3(0, 0.18, 0), func(_who: Player) -> void: pass)
 	open_it.used.connect(func(_who: Player) -> void:

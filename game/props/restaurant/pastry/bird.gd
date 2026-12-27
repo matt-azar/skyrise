@@ -23,21 +23,22 @@ func _ready() -> void:
 	tube([Vector3(0, 0.355, 0), Vector3(0.016, 0.37, 0), Vector3(0, 0.386, 0), Vector3(-0.016, 0.37, 0), Vector3(0, 0.355, 0)], 0.0025, GOLD)
 	tube([Vector3(-0.09, 0.15, 0), Vector3(0.09, 0.15, 0)], 0.004, GOLD)
 	_bird = pivot(PERCH)
-	const BLUE := "#1f6f78 r0.35 m0.2"
-	part(Shapes.sphere(Vector3(0.04, 0.046, 0.066), Blocks.material(BLUE), 16), Vector3.ZERO, _bird).rotation.x = -0.5
-	part(Shapes.sphere(Vector3(0.03, 0.034, 0.03), Blocks.material("#c9702e r0.5"), 12), Vector3(0, -0.002, 0.015), _bird)
-	var head := pivot(Vector3(0, 0.032, 0.02), _bird)
-	ball(0.0155, Vector3.ZERO, BLUE, head)
+	const SIZE := 0.78 # Of the nightingale upstairs
+	part(RestShapes.mesh("BirdBody"), Vector3.ZERO, _bird).scale = Vector3.ONE * SIZE
 	for side: float in [-1.0, 1.0]:
-		ball(0.0026, Vector3(side * 0.011, 0.004, 0.009), "#0c0b0a r0.1", head)
+		tube([Vector3(side * 0.007, -0.027, 0.0), Vector3(side * 0.008, -0.012, -0.002)], 0.0014, GOLD, _bird)
+	var head := pivot(Vector3(0, 0.032, 0.02), _bird)
+	part(RestShapes.mesh("BirdHead"), Vector3.ZERO, head).scale = Vector3.ONE * SIZE
+	for side: float in [-1.0, 1.0]:
+		ball(0.003, Vector3(side * 0.0115, 0.0039, 0.0062), "#0c0b0a r0.1", head)
 		var wing := pivot(Vector3(side * 0.018, 0.006, 0.002), _bird)
-		part(Shapes.sphere(Vector3(0.007, 0.03, 0.056), Blocks.material("#2c8f8c r0.35 m0.3"), 12), Vector3(side * 0.003, -0.006, -0.012), wing)
+		part(RestShapes.mesh("BirdWing"), Vector3.ZERO, wing).scale = Vector3(-side, 1, 1) * SIZE
 		_wings.append(wing)
 	_beak = pivot(Vector3(0, 0, 0.013), head)
 	var bill := lathe([Vector2(0.0045, 0), Vector2(0.002, 0.008), Vector2(0, 0.012)], Vector3.ZERO, "#b8924a r0.3 m0.85", _beak)
 	bill.rotation.x = PI / 2.0
 	_tail = pivot(Vector3(0, -0.012, -0.028), _bird)
-	part(Shapes.sphere(Vector3(0.014, 0.005, 0.06), Blocks.material("#2c8f8c r0.35 m0.3"), 10), Vector3(0, 0, -0.022), _tail)
+	part(RestShapes.mesh("BirdTail"), Vector3.ZERO, _tail).scale = Vector3.ONE * SIZE
 	_key = pivot(Vector3(0, 0.028, 0.122))
 	cylinder(0.003, 0.03, Vector3.ZERO, GOLD, _key).rotation.x = PI / 2.0
 	for side: float in [-1.0, 1.0]:

@@ -79,13 +79,13 @@ def console():
 
 def settle():
     """Where the listeners sit, and the page turner between pieces."""
-    q = [b(1.66, 0.045, 0.42, 0, 0.415, 0.22, OAK_LOOSE, r=0.012), b(1.66, 0.62, 0.03, 0, 0.44, 0.015, OAK_LOOSE, r=0.008), b(1.74, 0.05, 0.07, 0, 1.05, 0.02, DARKOAK, r=0.015), b(1.60, 0.03, 0.36, 0, 0.455, 0.225, "cathedral_cobalt_loose", r=0.014), b(1.6, 0.30, 0.02, 0, 0.10, 0.08, OAK_LOOSE)]
+    q = [b(1.66, 0.045, 0.42, 0, 0.415, 0.22, OAK_LOOSE, r=0.012), b(1.66, 0.62, 0.03, 0, 0.44, 0.015, OAK_LOOSE, r=0.008), b(1.74, 0.05, 0.07, 0, 1.05, 0.02, DARKOAK, r=0.015), b(1.6, 0.30, 0.02, 0, 0.10, 0.08, OAK_LOOSE)]
     for i in range(3):
         q += frame(0.50, 0.50, (i - 1) * 0.53, 0.52, 0.034, t=0.03, deep=0.012)
     for side in (-1, 1):
         q += [b(0.05, 1.08, 0.06, side * 0.845, 0, 0.03, OAK_LOOSE, r=0.008), b(0.05, 0.66, 0.06, side * 0.845, 0, 0.41, OAK_LOOSE, r=0.008), b(0.065, 0.04, 0.46, side * 0.845, 0.66, 0.22, DARKOAK, r=0.014)]
     q += [hit(1.74, 1.05, 0.06, 0, 0, 0.0), hit(1.66, 0.46, 0.42, 0, 0, 0.22)]
-    return prop(q, seats=[{"at": [rn((i - 1) * 0.54), 0.485, 0.24], "size": [0.50, 0.92, 0.42]} for i in range(3)])
+    return prop(q, models=[made_of("pad_organ_settle", 0, 0.454, 0.225)], seats=[{"at": [rn((i - 1) * 0.54), 0.485, 0.24], "size": [0.50, 0.92, 0.42]} for i in range(3)])
 
 
 def cabinet():

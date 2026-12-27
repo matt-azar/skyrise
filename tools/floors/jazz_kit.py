@@ -2,6 +2,7 @@
 
   from jazz_kit import *      (which brings in all of floor_kit too)
 """
+import json
 import sys
 from pathlib import Path
 
@@ -38,6 +39,34 @@ def _thin(q):
         return q
     r, h = q["size"][0] / 2, q["size"][1]
     return {**{a: c for a, c in q.items()}, "shape": "lathe", "points": [[0, 0], [rn(r), 0], [rn(r), h], [0, h]], "sides": 8 if r < 0.012 else 12 if r < 0.05 else 18}
+
+
+_sizes = {}
+
+
+def shaped(part, x=0, y=0, z=0, yaw=0, scale=1.0, turn=None, file="jazz_things", hung=False, lean=False):
+    """A part of a model from tools/assets/jazz_things.py, merged with a prop's boxes. Its foot is at y. If it is
+    `hung`, its top is. With `lean`, its middle is, for one that `turn` tips over."""
+    if file not in _sizes:
+        model = json.loads((R / f"art/models/{file}/{file}.gltf").read_text())
+        spots = {n["name"]: model["accessors"][model["meshes"][n["mesh"]]["primitives"][0]["attributes"]["POSITION"]] for n in model["nodes"] if "mesh" in n}
+        _sizes[file] = {name: [spot["max"][0] - spot["min"][0], spot["max"][1], spot["max"][2] - spot["min"][2]] for name, spot in spots.items()}
+    size = [round(v * scale, 5) for v in _sizes[file][part]]
+    made = {"shape": "model", "scene": f"res://art/models/{file}/{file}.gltf", "only": part, "size": size, "at": [rn(x), rn(y - size[1] * (1 if hung else 0.5 if lean else 0)), rn(z)], "material": "none", "solid": False}
+    if yaw or turn:
+        made["turn"] = turn or [0, yaw, 0]
+    return made
+
+
+def worn(part, *at, **k):
+    """The same for clothes, hats and shoes."""
+    return shaped(part, *at, file="jazz_wear", **k)
+
+
+def cafe_chair(seat=None):
+    """A bentwood chair facing +Z, its seat 0.45 high, with a cushion of the material `seat` or none."""
+    pad = [lathe([[0.18, 0], [0.188, 0.012], [0.182, 0.028], [0.15, 0.04], [0, 0.045]], 0, 0.446, 0, seat, sides=26)] if seat else []
+    return [shaped("Frame", file="jazz_bentwood"), *pad]
 
 
 def glow(id, x, z, y=2.3, e=0.8, r=6.0, c=LAMP, rep=None):

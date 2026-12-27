@@ -3,6 +3,7 @@ extends HospitalConsultingProp
 ## The doctor's desk. Choose a patient's card and write them a prescription in his hand,
 ## which is terrible until his glasses are found. The drawers are his own business.
 
+const CLOTHES := "res://art/models/hospital_clothes/hospital_clothes.glb"
 const TOP := 0.7625
 const PAD := Vector3(0.02, TOP + 0.004, 0.13)
 const PAD_SIZE := Vector2(0.17, 0.23)
@@ -100,12 +101,7 @@ func _cases(tray: Node3D) -> void:
 
 
 func _slippers(tray: Node3D) -> void:
-	var made := BowlingAssembly.new()
-	for i: int in 2:
-		var color := "#24345f r0.95" if i == 0 else "#7a2a20 r0.95"
-		made.rounded(Vector3(0.09, 0.018, 0.25), 0.008, Vector3(-0.07 + i * 0.14, 0.01, 0.06), "#7d6a45 r0.95", Vector3(0, i * 9 - 4, 0))
-		made.ball(Vector3(0.096, 0.085, 0.13), Vector3(-0.07 + i * 0.14, 0.03, 0.12 - 0.01 * i), color)
-	part(made.build(), Vector3.ZERO, tray)
+	MadeModel.add(tray, CLOTHES, "slippers_blue", Vector3(0, 0.004, 0.06), Vector3(0, -4, 0))
 
 
 func _letters(tray: Node3D) -> void:

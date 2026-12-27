@@ -41,10 +41,9 @@ func _ready() -> void:
 		tag.shaded = true
 		tag.visibility_range_end = 6.0
 		var inside := pivot(Vector3(0, 0.018, 0), drawer)
-		var folds := part(Blocks.rounded_mesh(Vector3(1.6, 0.075, 0.66), 0.03, "#ffffff r0.9"), Vector3(0, 0.038, 0), inside)
+		var folds := part(LibThings.cathedral("folded_cope", "Cloth"), Vector3.ZERO, inside)
 		folds.material_override = cloth(COLORS[i][0])
-		for x: float in [-0.35, 0.35]:
-			box(Vector3(0.16, 0.004, 0.67), Vector3(x, 0.0765, 0), "cathedral_cloister_gold", inside)
+		part(LibThings.cathedral("folded_cope", "Bands"), Vector3.ZERO, inside)
 		inside.hide()
 		_drawers.append(drawer)
 		_folded.append(inside)

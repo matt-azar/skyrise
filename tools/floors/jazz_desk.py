@@ -114,7 +114,7 @@ def cot():
     w, d = 1.95, 0.74
     parts = [hit(w, 0.42, d, 0, 0, 0), *[tube([[k * 0.86, 0, -0.33], [k * 0.86, 0.36, 0.33]], 0.015, WOOD_LOOSE, sides=6) for k in (-1, 0, 1)], *[tube([[k * 0.86, 0, 0.33], [k * 0.86, 0.36, -0.33]], 0.015, WOOD_LOOSE, sides=6) for k in (-1, 0, 1)]]
     parts += [*[rodx(0.034, w, 0, 0.365, k * 0.34, WOOD_LOOSE) for k in (-1, 1)], b(w - 0.04, 0.02, d - 0.06, 0, 0.35, 0, "#8b8a72 r0.95"), b(w - 0.1, 0.07, d - 0.08, 0, 0.37, 0, IVORY, r=0.03)]
-    parts += [b(1.2, 0.03, d - 0.02, 0.32, 0.435, 0, NAVY, r=0.014), b(1.2, 0.16, 0.02, 0.32, 0.3, d / 2 - 0.02, NAVY, r=0.008), b(0.09, 0.034, d - 0.02, -0.2, 0.435, 0, CORAL, r=0.014), b(0.4, 0.1, 0.5, -0.72, 0.43, 0, "#ece4d0 r0.95", r=0.045), b(0.19, 0.006, 0.26, 0.4, 0.468, 0.05, SHEET, turn=[0, 24, 0]), b(0.19, 0.003, 0.26, 0.43, 0.474, 0.02, SHEETS[1], turn=[0, 9, 0])]
+    parts += [shaped("SpreadCot", 0.32, 0.44, 0), shaped("PillowCot", -0.73, 0.436, 0, 4, 1.15), b(0.19, 0.006, 0.26, 0.4, 0.459, 0.05, SHEET, turn=[0, 24, 0]), b(0.19, 0.003, 0.26, 0.43, 0.465, 0.02, SHEETS[1], turn=[0, 9, 0])]
     return prop(parts, seats=[{"at": [x, 0.47, 0.1], "size": [0.6, 0.9, 0.72]} for x in (-0.4, 0.35)])
 
 
@@ -124,27 +124,23 @@ def coat_stand():
         a = math.tau * i / 4 + 0.4
         x, z = math.cos(a), math.sin(a)
         parts += [tube([[0, 0.16, 0], [x * 0.1, 0.15, z * 0.1], [x * 0.2, 0.02, z * 0.2], [x * 0.23, 0.02, z * 0.23]], 0.013, WOOD_LOOSE, sides=7), tube([[0, 1.6, 0], [x * 0.1, 1.6, z * 0.1], [x * 0.15, 1.68, z * 0.15]], 0.009, WOOD_LOOSE, sides=6), sph(0.024, 0.024, 0.024, x * 0.15, 1.675, z * 0.15, COPPER_PAINT, sides=8)]
-    # A gray coat with a scarf in its sleeve, and a hat.
-    a = 0.4
-    cx, cz = math.cos(a) * 0.16, math.sin(a) * 0.16
-    gray = "#5a5f6a r0.95"
-    parts += [lathe([[0.17, 0], [0.165, 0.3], [0.13, 0.7], [0.14, 0.86], [0.1, 0.95], [0.04, 1.0], [0, 1.0]], cx, 0.62, cz, gray, sides=16), *[tube([[k * 0.11, 0.9, 0], [k * 0.17, 0.6, 0.03], [k * 0.15, 0.3, 0.05]], 0.045, gray, x=cx, y=0.62, z=cz, sides=9) for k in (-1, 1)], b(0.1, 0.4, 0.02, cx, 1.06, cz + 0.15, CORAL, r=0.008, turn=[-4, 0, 3]),
-              *[sph(0.02, 0.02, 0.01, cx, 0.85 + i * 0.12, cz + 0.152 - i * 0.012, BAKELITE, sides=8) for i in range(3)]]
-    hx, hz = math.cos(a + math.tau / 2) * 0.13, math.sin(a + math.tau / 2) * 0.13
-    parts += [lathe([[0.0, 0], [0.15, 0.004], [0.155, 0.012], [0.09, 0.012], [0.082, 0.1], [0.05, 0.112], [0, 0.1]], hx, 1.68, hz, "#3b4358 r0.95", sides=22, turn=[8, 0, 6]), lathe([[0.0915, 0], [0.0905, 0.022]], hx, 1.692, hz, BAKELITE, sides=22, turn=[8, 0, 6])]
+    # A gray coat, a scarf and a hat, each on its own peg.
+    peg = lambda i, out: (math.cos(math.tau * i / 4 + 0.4) * out, math.sin(math.tau * i / 4 + 0.4) * out)
+    facing = lambda i: 90 - math.degrees(math.tau * i / 4 + 0.4)
+    (cx, cz), (sx, sz), (hx, hz) = peg(0, 0.155), peg(1, 0.148), peg(2, 0.12)
+    parts += [worn("CoatGray", cx, 1.69, cz, facing(0), hung=True), worn("Scarf", sx, 1.7, sz, facing(1), hung=True), worn("HatGray", hx, 1.7, hz, turn=[8, 40, 6])]
     return prop(parts, script=S + "coat")
 
 
 def bin_():
     r = random.Random(5)
     parts = [hit(0.3, 0.36, 0.3, 0, 0, 0), lathe([[0.11, 0], [0.145, 0.34], [0.15, 0.35], [0.143, 0.35], [0.105, 0.012], [0, 0.012]], 0, 0, 0, "#8a6a48 r0.9", sides=20), *[lathe([[q, 0], [q + 0.005, 0.005], [q, 0.01]], 0, y, 0, WOOD_LOOSE, sides=20) for y, q in ((0.04, 0.115), (0.18, 0.129), (0.33, 0.1445))]]
-    for i in range(17):
-        a, q = r.uniform(0, math.tau), r.uniform(0, 0.095)
-        t = r.uniform(0.055, 0.08)
-        x, y, z = q * math.cos(a), 0.24 + r.uniform(0, 0.12), q * math.sin(a)
-        if i > 13: # Three that missed.
-            x, y, z = ((0.24, 0, 0.08), (0.2, 0, -0.16), (-0.13, 0, 0.23))[i - 14]
-        parts.append(sph(t, t * 0.85, t, x, y, z, r.choice(SHEETS), sides=6))
+    for i in range(12):
+        ring, a = (0.082, 0.24) if i < 5 else (0.05, 0.295), i * 1.3 # Five below and four on top
+        x, y, z = ring[0] * math.cos(a), ring[1], ring[0] * math.sin(a)
+        if i > 8: # Three that missed.
+            x, y, z = ((0.24, 0, 0.08), (0.2, 0, -0.16), (-0.13, 0, 0.23))[i - 9]
+        parts.append(shaped(["PaperA", "PaperB"][i % 2], x, y, z, turn=[0 if i > 8 else r.uniform(0, 360), r.uniform(0, 360), 0], scale=r.uniform(0.8, 1.05)))
     return prop(parts, script=S + "bin")
 
 
@@ -154,10 +150,8 @@ def wheel():
 
 
 def bentwood():
-    parts = [hit(0.4, 0.45, 0.4, 0, 0, 0), lathe([[0, 0], [0.2, 0], [0.21, 0.014], [0.2, 0.03], [0, 0.026]], 0, 0.435, 0, WOOD_LOOSE, sides=24), lathe([[0.16, 0], [0.17, 0.008], [0.16, 0.016]], 0, 0.2, 0, WOOD_LOOSE, sides=22)]
-    parts += [tube([[k * 0.13, 0.44, z * 0.13], [k * 0.155, 0.2, z * 0.155], [k * 0.19, 0, z * 0.19]], 0.014, WOOD_LOOSE, sides=8) for k in (-1, 1) for z in (-1, 1)]
-    parts += [tube([[-0.17, 0.44, -0.12], [-0.19, 0.7, -0.19], [-0.14, 0.88, -0.23], [0, 0.93, -0.24], [0.14, 0.88, -0.23], [0.19, 0.7, -0.19], [0.17, 0.44, -0.12]], 0.013, WOOD_LOOSE, sides=8), tube([[-0.09, 0.45, -0.15], [-0.1, 0.65, -0.2], [0, 0.78, -0.225], [0.1, 0.65, -0.2], [0.09, 0.45, -0.15]], 0.01, WOOD_LOOSE, sides=7)]
-    return prop(parts, seats=[{"at": [0, 0.465, 0], "size": [0.42, 0.9, 0.42]}])
+    parts = [hit(0.4, 0.45, 0.4, 0, 0, 0), *cafe_chair()]
+    return prop(parts, merge=True, seats=[{"at": [0, 0.465, 0], "size": [0.42, 0.9, 0.42]}])
 
 
 def metronome():
