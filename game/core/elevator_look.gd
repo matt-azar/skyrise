@@ -122,7 +122,7 @@ func cab() -> void:
 	# Around the doorway.
 	for side: float in [-1.0, 1.0]:
 		made.block(Vector3(side * 0.612, TALL / 2.0, INSIDE), Vector3(0.012, TALL, 0.012), GLINT, Basis(Vector3.UP, PI))
-	made.block(Vector3(0, TALL + 0.006, INSIDE), Vector3(1.236, 0.012, 0.012), GLINT, Basis(Vector3.UP, PI))
+	made.block(Vector3(0, TALL + 0.005, INSIDE), Vector3(1.236, 0.012, 0.012), GLINT, Basis(Vector3.UP, PI))
 	_floor(made)
 	_ceiling(made)
 	_trim(made)

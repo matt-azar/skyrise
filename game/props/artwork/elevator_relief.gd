@@ -28,8 +28,10 @@ func _ready() -> void:
 			Blocks.material("#e9cd92 r0.26 m0.5"), 48), Vector3(middle.x, middle.y, 0.008))
 	disc.rotation.x = PI / 2.0
 	# Neighbors, then the tower in front.
+	# The two tall ones overlap those beside them, so they stand 3 mm further back.
 	for low: Array in [[-0.262, 0.1, 0.3], [-0.165, 0.09, 0.44], [0.17, 0.1, 0.4], [0.27, 0.085, 0.26], [-0.215, 0.06, 0.52], [0.222, 0.05, 0.5]]:
-		made.block(Vector3(low[0], -SIZE.y / 2.0 + 0.03 + low[2] / 2.0, 0.013), Vector3(low[1] - 0.006, low[2], 0.01), DARK if low[1] > 0.07 else "#a37b3c r0.36 m0.6")
+		var is_back: bool = low[1] < 0.07
+		made.block(Vector3(low[0], -SIZE.y / 2.0 + 0.03 + low[2] / 2.0, 0.0115 if is_back else 0.013), Vector3(low[1] - 0.006, low[2], 0.007 if is_back else 0.01), "#a37b3c r0.36 m0.6" if is_back else DARK)
 	var foot := -SIZE.y / 2.0 + 0.03
 	var up := foot
 	# One straight shaft, then the crown.

@@ -26,7 +26,9 @@
     "greenhouse": "Conservatory",
     "amusement_park": "Amusement Park",
     "haunted_house": "Haunted House",
-    "julius_caesar": "Julius Caesar"
+    "julius_caesar": "Julius Caesar",
+    "airport": "Airport",
+    "cathedral": "Cathedral"
   },
   "stops": [
     { "level": -9, "label": "B9", "name": "The footings", "floor": "basement_deep" },
