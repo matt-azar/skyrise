@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 828e26be11b468de85f33704e882e238 as c6dc5ec3185f57842d64b500b19fd3d2
+; built from 4ae7979abee9303bbd9159575aaefdf3 as c6dc5ec3185f57842d64b500b19fd3d2
 
 [ext_resource type="Material" path="res://art/materials/lab_life_enamel.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lib_model_cloth.tres" id="ext_2"]

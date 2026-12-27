@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from c26964f7cfcc975aa489efa097bdafdc as b6aa57b684fb3a922199d0986e576a05
+; built from 585e12a8f65ea6deed6580fff8f03070 as b6aa57b684fb3a922199d0986e576a05
 
 [ext_resource type="Material" path="res://art/materials/airport_card.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lab_life_enamel.tres" id="ext_2"]

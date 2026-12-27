@@ -291,6 +291,42 @@ def pebbles():
     return finish(out, .07, .6)
 
 
+SAND_SPOTS = [(-2.5, -.03, .48), (-2.05, -.1, .48), (-1.6, -.22, .52), (-1.0, -.3, .6), (-.3, -.32, .7), (.4, -.15, .6), (.95, .2, .5), (1.35, .6, .42), (-2.35, -.9, .45), (.45, -.95, .62)]
+
+
+def path():
+    """The sand Specimen 9 walks on, trodden into one patch with a thin uneven edge. Its places are those of the enclosure."""
+    step = .09
+
+    def away(x, z):
+        near = -.1 * math.log(sum(math.exp(-(math.hypot(x - a, z - b) - r) / .1) for a, b, r in SAND_SPOTS))
+        return near + .05 + .07 * noise.noise(Vector((x * 2.3, z * 2.3, 4))) + .025 * noise.noise(Vector((x * 9, z * 9, 1)))
+    cells = {(i, j) for i in range(-34, 24) for j in range(-22, 14) if away((i + .5) * step, (j + .5) * step) < 0}
+    dots, faces, known = [], [], {}
+    for i, j in sorted(cells):
+        ring = []
+        for u, v in ((i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)):
+            if (u, v) not in known:
+                x, z = u * step, v * step
+                rim = any((u - a, v - b) not in cells for a in (0, 1) for b in (0, 1))
+                if rim:
+                    for _ in range(6):
+                        d = away(x, z)
+                        gx, gz = (away(x + .01, z) - d) / .01, (away(x, z + .01) - d) / .01
+                        long = max(gx * gx + gz * gz, .2)
+                        x, z = x - d * gx / long, z - d * gz / long
+                known[(u, v)] = len(dots)
+                dots.append(tuple(game(x, -.004 if rim else .006 + .006 * noise.noise(Vector((x * 3, z * 3, 0))), z)))
+            ring.append(known[(u, v)])
+        faces.append(ring)
+    mesh = bpy.data.meshes.new("path")
+    mesh.from_pydata(dots, [], faces)
+    thing = kit._add("path", mesh, "greenhouse_sand")
+    if thing.data.polygons[0].normal.z < 0:
+        thing.data.flip_normals()
+    return [thing]
+
+
 def boulder(w, h, d, seed):
     """A rock half in the ground, with moss where rain would stand."""
     stone = rubble((w, h * 1.5, d), (0, h * .28, 0), "lab_life_rock #b9b2a4", seed, .3, 3)
@@ -812,7 +848,7 @@ def centrifuge_lid():
 
 MODELS = {n: f for n, f in {
     "tent": tent, "mirror": mirror, "hatch": hatch, "stove": stove, "hotplate": hotplate, "pail": pail, "pantry": pantry, "tape_stand": tape_stand, "tape_recorder": tape_recorder, "chimes": chimes,
-    "drawers": specimen_drawers, "world": world, "pond": pebbles, "log": log, "rock_a": lambda: boulder(.62, .42, .5, 3), "rock_b": lambda: boulder(.42, .3, .4, 8), "island": island, "reagents": reagents, "tube_rack": tube_rack, "pencils": pencils, "wet_bench": wet_bench, "balance": balance, "slides": slides, "burette": burette,
+    "drawers": specimen_drawers, "world": world, "pond": pebbles, "log": log, "path": path, "rock_a": lambda: boulder(.62, .42, .5, 3), "rock_b": lambda: boulder(.42, .3, .4, 8), "island": island, "reagents": reagents, "tube_rack": tube_rack, "pencils": pencils, "wet_bench": wet_bench, "balance": balance, "slides": slides, "burette": burette,
     "glove_box": glove_box, "xray": xray, "garden": garden, "pot": pot, "watering_can": watering_can, "wash": wash, "soap": soap, "towels": towels, "cupboard": cupboard, "cupboard_door": cupboard_door, "tanks": tanks,
     "incubator": incubator, "incubator_door": incubator_door, "desk": lab_desk, "desk_lamp": desk_lamp, "lamp_shade": lamp_shade, "dictation": dictation, "bin": bin_, "stool": stool, "sun_stand": sun_stand, "sun_head": sun_head,
     "scale": scale, "shower": shower, "bookcase": bookcase, "burner": burner, "centrifuge": centrifuge, "centrifuge_lid": centrifuge_lid}.items()}

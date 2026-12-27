@@ -64,9 +64,7 @@ def glass_wall():
 def ground():
     """Moss, a path of sand, a pond with stones around it, a log and some rocks."""
     out = [b(2 * W - 0.08, 0.014, 2 * D - 0.08, 0, 0.001, 0, "greenhouse_moss")]
-    sand = [(-2.5, -0.03, 0.48), (-2.05, -0.1, 0.48), (-1.6, -0.22, 0.52), (-1.0, -0.3, 0.6), (-0.3, -0.32, 0.7), (0.4, -0.15, 0.6), (0.95, 0.2, 0.5), (1.35, 0.6, 0.42), (-2.35, -0.9, 0.45), (0.45, -0.95, 0.62)]
-    out += [lathe([[r * 1.1, 0], [r, 0.006 + 0.0006 * i], [0, 0.007 + 0.0006 * i]], x, 0.012, z, "greenhouse_sand", sides=30) for i, (x, z, r) in enumerate(sand)]
-    out += shown("pond", -0.35, 0.004, 1.4)
+    out += [*shown("path", 0, 0.0155, 0), *shown("pond", -0.35, 0.012, 1.4)]
     for name, x, z, yaw, q in (("rock_a", -1.78, 1.78, 20, 1.0), ("rock_b", -1.42, 1.93, 100, 0.8), ("rock_b", -2.12, 1.62, 200, 0.75), ("rock_b", 2.75, -0.35, 60, 1.0), ("rock_a", 2.78, -1.93, 160, 0.72)):
         out += shown(name, x, 0, z, yaw, q)
     out += [hit(0.62, 0.34, 0.5, -1.78, 0, 1.78), *shown("log", 0.98, 0, 1.95, -12)]

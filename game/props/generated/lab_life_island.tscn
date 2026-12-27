@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from d6f4f2fa878627f43f25869b14ef127a as da25ec1b931beaeb602dfef3a2965104
+; built from 9426a75cfc518662e18df876882f770a as da25ec1b931beaeb602dfef3a2965104
 
 [ext_resource type="Material" path="res://art/materials/airport_card.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_2"]

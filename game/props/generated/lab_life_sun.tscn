@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from e63ba3b6bd3cee9920f98251ee92195b as 6541de9c8a752c469019c3effa4b999b
+; built from 1bacb6e940099de11aba38eaa2a7a363 as 6541de9c8a752c469019c3effa4b999b
 
 [ext_resource type="Material" path="res://art/materials/lab_life_enamel.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/secret_lab/life_sun.gd" id="ext_2"]
