@@ -72,7 +72,7 @@ PLACES=on(1,W("board","sec_watch_board",*polar(14.61,315),90-315),W("cot","sec_w
   W("armchair","sec_tapes_armchair",19.3,-6.4,-70),W("rug","sec_watch_rug",16.9,-9.4,90),W("side","sec_tapes_side_table",19.55,-7.35,0),W("crossword","document",19.42,-7.3,-80,.508,text="security_watch/crossword"),
   W("calendar","sec_tapes_print",19.84,-10.3,-90,1.35,picture="security/watch_calendar",width=.42,height=.56),
   W("poster","sec_tapes_print",*polar(14.64,297),90-300,1.1,picture="security/watch_poster",width=.75,height=1.05),
-  W("files","sec_tapes_files",*behind(303.3,.6)),W("crates","sec_tapes_crates",6.1,-14.0,98),W("clock","wall_clock",16.4,NORTH,0,2.35),W("bin","waste_bin",*ondesk(-1.05,.15),dy))
+  W("files","sec_tapes_files",*behind(303.3,.6)),W("crates","sec_tapes_crates",6.9,-14.0,90),W("clock","wall_clock",16.4,NORTH,0,2.35),W("bin","waste_bin",*ondesk(-1.05,.15),dy))
 ROUND=((0,82.5),(0,262.5),(1,187.5),(2,7.5),(2,277.5),(3,97.5)) # Storey, and the angle of the wall's end
 for i,(t,a) in enumerate(ROUND): PLACES+=on(t,W(f"key_{i+1}","sec_watch_key",*polar(12.42,a),facing(a),1.3,number=i+1))
 LIGHTS=on(1,Lt("watch_nook_light",10.6,-13.4,H-.03,(1.2,.3),.6,5,"#ffeccc"),Lt("watch_board_light",11.2,-11.2,2.9,(.2,.2),.5,3.2,"#ffd9a0",panel=False))

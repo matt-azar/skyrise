@@ -159,8 +159,8 @@ func _make_books() -> void:
 		paint.albedo_texture = picture
 		paint.roughness = 0.8
 		quad.material = paint
-		part(quad, Vector3(0, 0.125, 0.0116), book)
-		var label := words(String(tale.title), 0.019, Vector3(0, 0.265, 0.0118), Color("f0e2bd"), "serif_bold", book)
+		part(quad, Vector3(0, 0.125, 0.0125), book)
+		var label := words(String(tale.title), 0.019, Vector3(0, 0.265, 0.0127), Color("f0e2bd"), "serif_bold", book)
 		label.width = 0.21 / label.pixel_size
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		label.line_spacing = -14

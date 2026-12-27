@@ -250,7 +250,7 @@ def porch():
 
 def plot():
     tilt = dict(turn=[-38, 0, 0])
-    p = [b(1.98, 1.54, .04, 0, 1.0 - .77, -.005, WOOD, **tilt)]
+    p = [b(1.974, 1.54, .04, 0, 1.0 - .77, -.005, WOOD, **tilt)]
     c, sn = math.cos(math.radians(38)), math.sin(math.radians(38))
     for y in (-.75, .75): p.append(b(1.98, .06, .06, 0, 1.0 + y * c - .03, .02 - y * sn + .02, OLDWOOD, turn=[-38, 0, 0]))
     for x in (-.96, .96): p.append(b(.06, 1.54, .06, x, 1.0 - .77, .0 + .02, OLDWOOD, **tilt))
@@ -310,7 +310,7 @@ def place():
             P("hangar_table", "lab_hangar_table", 3.55, -8.9, -90, y=UP), P("hangar_tape", "lab_hangar_tape", 3.55, -9.0, -90, y=UP + .76), P("hangar_binders", "lab_hangar_binders", 3.72, -6.9, -90, y=UP), P("hangar_transit", "lab_hangar_transit", .85, -12.85, 90, y=UP),
             doc("checklist", "checklist", 3.45, -8.45, -90, UP + .765),
             # Along the west wall
-            P("hangar_scrap", "lab_hangar_scrap", west + .42, -5.9, 90), P("hangar_chest", "lab_hangar_chest", west + .31, -7.78, 90), P("hangar_workbench", "lab_hangar_workbench", west + .4, -9.6, 90),
+            P("hangar_scrap", "lab_hangar_scrap", west + .42, -5.9, 90), P("hangar_chest", "lab_hangar_chest", west + .31, -8.01, 90), P("hangar_workbench", "lab_hangar_workbench", west + .4, -9.6, 90),
             P("hangar_locker_a", "lab_hangar_locker_0", west + .25, -11.1, 90, title="Rourke's locker", **locks), P("hangar_locker_b", "lab_hangar_locker_1", west + .25, -11.55, 90, title="the spare bulbs", **locks),
             P("hangar_tarp", "lab_hangar_tarp", -18.55, -13.5), P("hangar_scale", "lab_hangar_scale", -16.6, -10.6), doc("scrap_log", "scrap_log", west + .5, -5.12, 90, .925),
             # South wall

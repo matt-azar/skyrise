@@ -77,7 +77,7 @@ func _lay_dust() -> void:
 	_dust.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_dust.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	court.add_child(_dust)
-	_dust.position = Vector3(-0.02, 0.011, 0)
+	_dust.position = Vector3(-0.02, 0.022, 0)
 
 
 func _take(player: Player) -> void:

@@ -312,7 +312,7 @@
       {"size": [0.024, 0.024, 0.024], "at": [0, 0.6175, 0.34], "material": "lib_brass", "solid": false, "shape": "sphere", "sides": 10},
       {"size": [0.4967, 0.085, 0.012], "at": [0.5167, 0.5875, 0.32], "material": "lib_oak", "solid": false},
       {"size": [0.024, 0.024, 0.024], "at": [0.5167, 0.6175, 0.34], "material": "lib_brass", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.6, 0.8227, 0.98], "at": [0, 0, 0], "material": "#33473f r0.95", "turn": [0, 90, 0], "solid": false, "shape": "prism", "points": [[0.22, 0.78], [-0.3, 0.7], [-0.3, 0.7497], [0.22, 0.8227]]},
+      {"size": [0.605, 0.8227, 0.98], "at": [0, 0, 0], "material": "#33473f r0.95", "turn": [0, 90, 0], "solid": false, "shape": "prism", "points": [[0.22, 0.78], [-0.3025, 0.7], [-0.3025, 0.7497], [0.22, 0.8227]]},
       {"size": [0.156, 0.29, 0.156], "at": [-0.74, 0.76, -0.18], "material": "lib_brass", "solid": false, "shape": "lathe", "points": [[0, 0], [0.075, 0], [0.078, 0.012], [0.03, 0.03], [0.011, 0.05], [0.011, 0.26], [0.02, 0.28], [0, 0.29]], "sides": 20},
       {"size": [0.244, 0.1, 0.244], "at": [-0.74, 0.995, -0.18], "material": "#2f56b0 r0.2 g0.7", "solid": false, "shape": "lathe", "points": [[0.118, 0], [0.122, 0.004], [0.1, 0.055], [0.05, 0.09], [0.022, 0.1], [0, 0.1]]},
       {"size": [0.05, 0.06, 0.05], "at": [-0.74, 0.995, -0.18], "material": "#ffd9a0 g2.6", "solid": false, "shape": "sphere", "sides": 10},
@@ -484,7 +484,7 @@
     ]},
     "lib_rare_beam": {"boxes": [
       {"size": [11.9, 0.16, 0.18], "at": [0, 0, 0], "material": "lib_oak_dark", "solid": false},
-      {"size": [11.9, 0.03, 0.22], "at": [0.0015, 0, 0], "material": "lib_oak", "solid": false}
+      {"size": [11.9, 0.03, 0.22], "at": [0.0015, -0.003, 0], "material": "lib_oak", "solid": false}
     ]}
   }
 }

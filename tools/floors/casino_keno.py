@@ -177,7 +177,7 @@ PROPS = {
         lathe([[0.05, 0], [0.065, 0.025], [0.055, 0.025], [0.045, 0.008], [0.0001, 0.008]], 0.13, 0.525, 0.1, "#2fa39b r0.2", sides=16), hit(0.46, 0.52, 0.46, 0, 0, 0)]),
     "casino_keno_dado": dado(), "casino_keno_screen": screen(),
     "casino_keno_plant": prop([lathe([[0.16, 0], [0.2, 0.3], [0.185, 0.3], [0.17, 0.26], [0.0001, 0.26]], 0, 0.14, 0, TURQUOISE), *[tube([[0.13 * math.cos(a), 0.2, 0.13 * math.sin(a)], [0.17 * math.cos(a), 0, 0.17 * math.sin(a)]], 0.012, WALNUT, sides=6) for a in (0.4, 2.5, 4.6)], hit(0.36, 0.9, 0.36, 0, 0, 0)],
-        models=[{"scene": "res://art/models/fern_02/fern_02.gltf", "at": [0, 0.42, 0], "scale": 1.1}]),
+        models=[{"scene": "res://art/models/fern_02/fern_02.gltf", "at": [0, 0.42, 0], "scale": 1.1, "only": ["fern_02_b"]}]),
     "casino_keno_spike": prop([cyl(0.12, 0.025, 0, 0, 0, "metal_dark"), cyl(0.005, 0.2, 0, 0.02, 0, CHROME)], script="casino/keno_things", merge=True),
     "casino_keno_radio": prop([b(0.34, 0.2, 0.14, 0, 0.01, 0, CORAL, r=0.03), b(0.14, 0.13, 0.01, -0.075, 0.045, 0.069, CREAM, r=0.004), *[b(0.13, 0.004, 0.006, -0.075, 0.055 + i * 0.014, 0.076, "#6a5a40 r0.6") for i in range(8)], cyl(0.035, 0.02, 0.05, 0.05, 0.075, CREAM, turn=[90, 0, 0]), cyl(0.035, 0.02, 0.11, 0.05, 0.075, CREAM, turn=[90, 0, 0]), *[cyl(0.02, 0.015, x, 0, z, INK) for x in (-0.13, 0.13) for z in (-0.04, 0.04)]], script="casino/keno_things"),
     "casino_keno_pencils": prop([cyl(0.075, 0.09, 0, 0, 0, VINYL["teal"])], script="casino/keno_things"),

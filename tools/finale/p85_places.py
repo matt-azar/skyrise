@@ -30,7 +30,7 @@ TREES = [
 # Round Dante's tree: who, the angle from the way on toward the sea, how far, a turn away from the tree, size.
 BEGGING = [
     ("p85_stretch", 121, 4.05, 0, 1.0), ("p85_child", 96, 4.45, 8, 1.0), ("p85_kneels", 143, 4.35, -6, 1.0), ("p85_one_knee", 219, 4.25, 5, 1.0), ("p85_points", 240, 4.75, -10, 1.0),
-    ("p85_leans", 262, 3.98, 0, 1.0), ("p85_stretch", 246, 4.05, 14, 0.96), ("p85_kneels", 66, 4.15, 10, 0.97), ("p85_child", 284, 4.5, -10, 1.03), ("p85_one_knee", 80, 5.1, -12, 1.02), ("p85_leans", 40, 3.98, 0, 1.0), ("p85_points", 52, 5.0, 12, 1.02),
+    ("p85_leans", 262, 3.98, 0, 1.0), ("p85_stretch", 246, 4.05, 14, 0.96), ("p85_kneels", 78, 4.15, 10, 0.97), ("p85_child", 284, 4.5, -10, 1.03), ("p85_one_knee", 80, 5.1, -12, 1.02), ("p85_leans", 40, 3.98, 0, 1.0), ("p85_points", 52, 5.0, 12, 1.02),
 ]
 FORESE = (-9.9, 9.0) # He stands before the tree and faces whoever comes.
 CANTOS = [(22, -25.8, 6.6, 150), (23, -12.4, 7.0, 172), (24, 7.4, 13.8, 190)] # Turned from the way on.

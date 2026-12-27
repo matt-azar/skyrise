@@ -39,7 +39,7 @@ func _build() -> void:
 	_hand = _moving(2, 0.2)
 	var half := length / 2.0
 	var line := PackedVector3Array([Vector3(-half + 0.35, 0, 0), Vector3(half - 0.35, 0, 0)])
-	part(AirportKit.sweep(PackedVector2Array([Vector2(-WIDTH / 2, 0.012), Vector2(WIDTH / 2, 0.012)]), line, _belt), Vector3.ZERO).name = "Belt"
+	part(AirportKit.sweep(PackedVector2Array([Vector2(-WIDTH / 2, 0.0095), Vector2(WIDTH / 2, 0.0095)]), line, _belt), Vector3.ZERO).name = "Belt"
 	part(AirportKit.mesh("walkway/walkway", "frame"), Vector3.ZERO).name = "Frame"
 	var panes := Office80Weld.new()
 	var reach := half - 0.36

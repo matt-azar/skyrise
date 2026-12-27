@@ -39,7 +39,7 @@ def cage():
         p.append(tube([[x, 0.16, 0.25], [x, 0.16, 0.42]], 0.012, BRASS, sides=6))
     for x in (-4.4, -1.5, 1.5, 4.4):
         p += [s(0.2, 1.66, 0.22, x, 1.08, 0, WALNUT), b(0.24, 0.05, 0.26, x, 1.08, 0, BRASS), b(0.24, 0.05, 0.26, x, 2.62, 0, BRASS)]
-    p += [s(9.0, 1.05, 0.3, 0, 2.69, 0, WALNUT), b(9.02, 0.035, 0.34, 0, 2.69, 0, BRASS), b(9.02, 0.035, 0.34, 0, 3.6, 0, BRASS)]
+    p += [s(9.0, 1.05, 0.3, 0, 2.69, 0, WALNUT), b(9.02, 0.035, 0.34, 0, 2.687, 0, BRASS), b(9.02, 0.035, 0.34, 0, 3.6, 0, BRASS)]
     for w in BAYS: # Panels of the front, and brass bars that leave room for a hand
         for side in (-1, 1):
             p += [b(1.24, 0.66, 0.02, w + side * 0.68, 0.2, 0.25, "#5a1c22 r0.5"), b(1.28, 0.012, 0.03, w + side * 0.68, 0.19, 0.25, BRASS), b(1.28, 0.012, 0.03, w + side * 0.68, 0.86, 0.25, BRASS)]

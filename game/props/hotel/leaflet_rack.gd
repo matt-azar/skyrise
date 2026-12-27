@@ -34,8 +34,8 @@ func _ready() -> void:
 		root.rotation.x = -0.12
 		for copy: int in 4:
 			box(Vector3(0.16, 0.11, 0.0015), Vector3(0.002 * copy, 0.002 * copy, -0.005 * copy), "#efe6d0 r0.6", root)
-		box(Vector3(0.148, 0.098, 0.001), Vector3(0, 0, 0.001), POSTCARDS[i][2], root)
-		words(POSTCARDS[i][1], 0.022, Vector3(0, 0.01, 0.003), Color("f4e6c0"), "script", root)
+		box(Vector3(0.148, 0.098, 0.001), Vector3(0, 0, 0.0018), POSTCARDS[i][2], root)
+		words(POSTCARDS[i][1], 0.022, Vector3(0, 0.01, 0.0035), Color("f4e6c0"), "script", root)
 		HotelPaper.merge(root)
 		_add(root, "Read the postcard", POSTCARDS[i][0], Vector3(0.2, 0.15, 0.05))
 

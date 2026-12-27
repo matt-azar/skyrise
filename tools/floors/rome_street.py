@@ -165,7 +165,7 @@ class Front:
     def shut_door(self, along, w=0.95, h=2.1, paint=GREEN):
         x = self.u(along)
         self.frame(along, w, h)
-        self.parts += [b(w, h, 0.02, x, 0, 0.005, DARK), *planks(w - 0.03, h - 0.04, x, 0.035, 0.03, paint, 5)]
+        self.parts += [b(w, h, 0.02, x, 0, 0.0085, DARK), *planks(w - 0.03, h - 0.04, x, 0.035, 0.03, paint, 5)]
         for y in (0.35, 1.72):
             self.parts += [b(w - 0.06, 0.06, 0.012, x, y, 0.05, IRON)] + [sph(0.03, 0.03, 0.02, x + (i - 2) * w / 5.2, y + 0.015, 0.055, IRON, sides=6) for i in range(5)]
         return self
@@ -389,7 +389,7 @@ def furniture():
     PROPS["rome_street_bed"] = prop([s(1.95, 0.07, 0.86, 0, 0.3, 0, WOOD), *[b(0.08, h, 0.08, x, 0, z, WOOD, r=0.01) for x, h in ((-0.95, 0.85), (0.95, 0.5)) for z in (-0.4, 0.4)], b(0.04, 0.35, 0.76, -0.95, 0.42, 0, WOOD), b(1.84, 0.12, 0.8, 0, 0.37, 0, LINEN, r=0.05), b(1.2, 0.05, 0.86, 0.32, 0.455, 0, "#6d6650 r0.95", r=0.022), b(0.34, 0.24, 0.02, 0.4, 0.27, 0.425, "#6d6650 r0.95"), b(0.4, 0.13, 0.6, -0.68, 0.46, 0, "#d9cba8 r0.95", r=0.06, turn=[0, 6, 8]),
         *[b(0.21, 0.002, 0.28, x, 0.507, z, "#e4d6b2 r0.95", turn=[0, a, 0]) for x, z, a in ((0.3, 0.1, 20), (0.6, -0.15, 75), (0.05, -0.2, -30))]], script=S + "bed", merge=True)
     PROPS["rome_street_feast"] = prop([s(1.6, 0.05, 0.7, 0, 0.71, 0, WOOD, r=0.012), *[s(0.07, 0.71, 0.07, x, 0, z, WOOD) for x in (-0.7, 0.7) for z in (-0.26, 0.26)], b(1.4, 0.07, 0.03, 0, 0.58, 0.28, WOOD)], script=S + "feast", merge=True)
-    PROPS["rome_street_door"] = prop([b(1.1, 0.06, 0.2, 0, 2.13, 0, BEAM)], script=S + "door")
+    PROPS["rome_street_door"] = prop([b(1.1, 0.06, 0.206, 0, 2.13, 0, BEAM)], script=S + "door")
     PROPS["rome_street_papers"] = prop(papers(), merge=True)
     PROPS["rome_street_pinned"] = prop(pinned(), merge=True)
     PROPS["rome_street_scrolls"] = prop([*[b(0.03, 1.9, 0.3, x, 0, 0.15, WOOD) for x in (-0.6, 0, 0.6)], *[b(1.2, 0.03, 0.3, 0, y, 0.15, WOOD) for y in (0.05, 0.5, 0.95, 1.4, 1.87)], b(1.2, 1.9, 0.015, 0, 0, 0.008, DARKWOOD), hit(1.24, 1.9, 0.3, 0, 0, 0.15),
@@ -409,7 +409,7 @@ def furniture():
     PROPS["rome_street_cart"] = prop(cart(), merge=True)
     PROPS["rome_street_arch"] = prop([prism([[-1.3, 0], [-1.3, 1.5], [1.3, 1.5], [1.3, 0], *[[1.2 * math.cos(math.pi * i / 16), 0.95 * math.sin(math.pi * i / 16)] for i in range(17)]], 0.6, 0, 2.2, 0, "#b8a07c r0.9"),
         *[b(0.16, 0.19, 0.66, 1.275 * math.cos(math.pi * (i + 0.5) / 11), 2.16 + 1.03 * math.sin(math.pi * (i + 0.5) / 11), 0, ["#a89a82 r0.9", "#b9ab90 r0.9"][i % 2], turn=[0, 0, math.degrees(math.atan2(0.98 * math.sin(math.pi * (i + 0.5) / 11), 1.2 * math.cos(math.pi * (i + 0.5) / 11))) - 90], r=0.01) for i in range(11)],
-        *[b(0.2, 0.1, 0.7, x, 2.12, 0, "#b9ab90 r0.9", r=0.01) for x in (-1.2, 1.2)], *[b(0.12, 2.12, 0.6, x, 0, 0, "#a89a82 r0.9", solid=True) for x in (-1.24, 1.24)], *ivy(0.75, 2.6, 3.7, 0.7, 0.29, 51, 0.8)], merge=True)
+        *[b(0.2, 0.1, 0.7, x, 2.12, 0, "#b9ab90 r0.9", r=0.01) for x in (-1.2, 1.2)], *[b(0.12, 2.12, 0.606, x, 0, 0, "#a89a82 r0.9", solid=True) for x in (-1.243, 1.243)], *ivy(0.75, 2.6, 3.7, 0.7, 0.29, 51, 0.8)], merge=True)
     PROPS["rome_street_stones"] = prop([p for i in range(4) for p in (b(0.55, 0.055, 0.34, -1.05 + 0.7 * i, 0, dice.uniform(-0.05, 0.05), "#8f8676 r0.95", r=0.02, turn=[0, dice.uniform(-6, 6), 0]),)], merge=True)
     PROPS["rome_street_pots"] = prop([*pot_plant(0, 0, 0, "red", 1.7, 61, True), *pot_plant(0.42, 0, 0.1, "green", 1.3, 62, True), hit(0.7, 0.4, 0.4, 0.2, 0, 0.05)], merge=True)
     PROPS["rome_street_crates"] = prop([hit(0.86, 0.36, 0.44, 0, 0, 0), hit(0.5, 0.34, 0.4, 0.05, 0.36, 0), b(0.58, 0.15, 0.27, 0.02, 0.36, 0.005, STRAW), *heap(["onion"], 20, 0.02, 0.5, 0.005, 0.54, 0.25, 4, 1.15)], models=[model("wooden_crate_01", only=["wooden_crate_01"]), model("wooden_crate_01", 0.02, 0.33, 0, 8, 0.8, only=["wooden_crate_01"])], merge=True)
@@ -616,7 +616,7 @@ def place():
     # The bakery
     props += [
         P("street_oven", "rome_street_oven", -19.05, 0.8, 90), P("street_dough", "rome_street_dough_table", -17.3, -2.93, 0), P("street_mill", "rome_street_mill", -19.1, -2.5), P("street_hatch", "rome_street_hatch", -15.4, 0.6, 90),
-        P("street_bread_shelf", "rome_street_bread_shelf", -16.9, 2.49, 180), P("street_sacks", "rome_street_sacks", -19.4, 2.1, 90), P("street_peel", "rome_street_peel", -18.55, 2.44, 180), P("street_baker_note", "document", -16.35, -3.285, 0, 1.55, text="rome_street/baker", standing=True),
+        P("street_bread_shelf", "rome_street_bread_shelf", -16.9, 2.49, 180), P("street_sacks", "rome_street_sacks", -19.5, 2.0), P("street_peel", "rome_street_peel", -18.22, 2.44, 180), P("street_baker_note", "document", -16.35, -3.285, 0, 1.55, text="rome_street/baker", standing=True),
         torch("street_baker_torch", -17.6, -3.29, 0),
     ]
     # Cinna's room

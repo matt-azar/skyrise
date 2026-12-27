@@ -42,6 +42,6 @@ def build():
     level(-17, 60, [], [], [ground, P("pit", "b17_pit", 0, 0), P("monks", "b17_monks", 0, 0), gate(-17, -1, (gx, gz), 159, 14, stone="#5f636b"), gate(-17, 1, (ex, ez), 72, -23.2, guards=False, stone="#666a72"), P("act", "b17_cloak", 0, 0),
                             stone(18, 2.1, 98.4, 0, -12), stone(19, 2.5, 74.9, -4.8, -14), stone(20, -3.0, 63.2, -7.8, 14), stone(21, 3.3, 52.9, -10.8, -14), stone(22, -4.2, 38.4, -13.6, 14), stone(23, 27, 35.6, -18.5, -40), stone(24, 58, 35.4, -18.5, -40),
                             stone(25, 79.5, 20.2, -20.6, -8, key_b=0.3), stone(26, 64.5, 20.2, -20.6, 8, key_b=0.3), stone(27, 56, 11.0, -23.2, key_b=0.2), stone(28, 88, 11.0, -23.2, key_b=0.2), stone(29, 37, 11.0, -23.2, key_b=0.2), stone(30, 112, 11.0, -23.2, key_b=0.0),
-                            P("horn", "b17_find", *horn, 30, -10.78, what="horn"), P("loose_stone", "b17_find", *loose, 0, -10.6, what="stone"), P("flake", "b17_find", *flake, (33.5 + 180) % 360, -17.1, what="flake"),
-                            P("ulysses", "b17_ulysses", ux, uz, 63, -28.0), P("bertran", "b17_lantern", *bertran, 97, -23.2)], [],
+                            P("horn", "b17_find", *horn, 30, -10.78, what="horn"), P("loose_stone", "b17_find", *loose, 0, -10.72, what="stone"), P("flake", "b17_find", *flake, (33.5 + 180) % 360, -17.1, what="flake"),
+                            P("ulysses", "b17_ulysses", ux, uz, 63, -28.0), P("bertran", "b17_lantern", *bertran, 97, -23.29)], [],
           kinds={"b17_find": {"script": HERE + "b17_finds.gd", "boxes": []}, **{f"b17_{kind}": {"script": HERE + f"b17_{kind}.gd", "boxes": []} for kind in ("pit", "monks", "cloak", "ulysses", "lantern")}})

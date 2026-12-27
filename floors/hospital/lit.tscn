@@ -4,7 +4,7 @@
 [ext_resource type="LightmapGIData" path="res://floors/hospital/light.lmbake" id="2_mww7g"]
 
 [node name="Hospital" type="Node3D" unique_id=1173708943]
-metadata/bake_key = "2572231fe43873f38193371a206e5560"
+metadata/bake_key = "4d60bf3d415570f6785163513e28b88d"
 
 [node name="Floor" parent="." unique_id=1120906493 instance=ExtResource("1_toojf")]
 

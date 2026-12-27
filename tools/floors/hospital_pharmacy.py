@@ -75,7 +75,7 @@ drawer_parts = [
 drawer_parts += [b(.03, 1.25, .485, e * (DW / 2 - .012), .1, .0, BIRCH) for e in (-1, 1)]
 add("drawers", drawer_parts, script=S + "drawers")
 add("jars", script=S + "jars")
-case = [b(DW, .035, .28, 0, 1.96, 0, BIRCH), b(DW, .03, .26, 0, 2.5, 0, BIRCH), b(DW, 1.34, .015, 0, 1.96, -.135, BACK), b(DW + .06, .07, .34, 0, 3.24, .02, BIRCH), b(DW + .1, .03, .38, 0, 3.31, .03, BIRCH),
+case = [b(DW, .035, .28, 0, 1.96, 0, BIRCH), b(DW, .03, .26, 0, 2.5, 0, BIRCH), b(DW, 1.338, .015, 0, 1.963, -.135, BACK), b(DW + .06, .07, .34, 0, 3.24, .02, BIRCH), b(DW + .1, .03, .38, 0, 3.31, .03, BIRCH),
         b(DW + .02, .016, .31, 0, 3.225, .01, INLAY), hit(DW, 1.38, .3, 0, 1.96, 0)]
 for i in range(6):
     x = (i - 2.5) * (DW - .07) / 5

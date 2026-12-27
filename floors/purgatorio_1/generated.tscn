@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from f66c2bb934f02271fdf7b075a049bad7 as f3eba49863c1224ad30e8614f26906f8
+; built from 4d91062415a4298f532aeceb24dfdd2d as ea78d18edf99c63c5e1eee16bdcf0120
 
 [ext_resource type="Material" path="res://art/materials/hotel_marble_cream.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/finale_canto.tscn" id="ext_2"]
@@ -144,7 +144,7 @@ part = "purgatorio"
 canto = 9
 
 [node name="Canto10" parent="Props" unique_id=1655119518 instance=ExtResource("ext_2")]
-transform = Transform3D(-0.8737722, 0, 0.48633543, 0, 1, 0, -0.48633543, 0, -0.8737722, -8.4627, 12, -11.0589)
+transform = Transform3D(-0.8737722, 0, 0.48633543, 0, 1, 0, -0.48633543, 0, -0.8737722, -7.9128, 12, -11.0679)
 part = "purgatorio"
 canto = 10
 

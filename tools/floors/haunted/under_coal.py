@@ -89,7 +89,7 @@ PLACED = [
     P("under_coal_scuttle_1", "haunted_under_coal_scuttle", 18.1, 0.95), P("under_coal_scuttle_2", "haunted_under_coal_scuttle", 18.55, 0.9),
     P("under_coal_basket", "haunted_under_coal_basket", 16.3, -4.5), P("under_coal_sieve", "haunted_under_coal_sieve", 13.3, NORTH + 0.02, 0),
     P("under_coal_crate", "haunted_under_coal_crate", 14.6, 0.95, 180),
-    P("under_coal_bill", "document", EAST, -2.0, -90, y=1.5, text="haunted_under/coal_bill", standing=True),
+    P("under_coal_bill", "document", EAST - 0.003, -2.0, -90, y=1.5, text="haunted_under/coal_bill", standing=True),
     P("under_coal_candle", "haunted_house_candle", 14.85, 1.0, y=0.345, shines=False),
     P("under_coal_bracket", "haunted_house_bracket", 14.9, SOUTH, 180, y=1.8, shines=True, energy=0.6),
     P("under_coal_web", "haunted_under_mark", 19.6, SOUTH - 0.2, -135, y=2.6, picture="cobweb", wide=0.7, high=0.7, color="b8b4aa60"),

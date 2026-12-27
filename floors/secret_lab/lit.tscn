@@ -4,7 +4,7 @@
 [ext_resource type="LightmapGIData" path="res://floors/secret_lab/light.lmbake" id="2_ceprb"]
 
 [node name="SecretLab" type="Node3D" unique_id=1546532550]
-metadata/bake_key = "4f42ec30dbd57706371be8628b99c8f8"
+metadata/bake_key = "4e987812b01ca629b0220fabda19cf38"
 
 [node name="Floor" parent="." unique_id=1963525875 instance=ExtResource("1_xwfcp")]
 

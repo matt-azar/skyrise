@@ -488,7 +488,7 @@
       {"size": [1, 0.16, 0.012], "at": [0.24, 0.79, 0.285], "material": "#1d3a94 r0.95", "radius": 0.004, "solid": false},
       {"size": [1.02, 0.01, 0.02], "at": [0.24, 0.941, -0.19], "material": "#e9e5d8 r0.95", "radius": 0.002, "solid": false},
       {"size": [1.02, 0.01, 0.02], "at": [0.24, 0.941, 0.25], "material": "#e9e5d8 r0.95", "radius": 0.002, "solid": false},
-      {"size": [0.44, 0.05, 0.42], "at": [-0.58, 0.938, 0], "material": "#5a1a14 r0.45", "radius": 0.02, "solid": false},
+      {"size": [0.44, 0.04, 0.42], "at": [-0.58, 0.938, 0], "material": "#5a1a14 r0.45", "radius": 0.02, "solid": false},
       {"size": [0.28, 0.012, 0.28], "at": [-0.58, 0.972, 0], "material": "#c6cacb r0.24 m0.7", "solid": false, "shape": "cylinder"},
       {"size": [0.44, 0.3, 0.02], "at": [-0.58, 0.97, -0.225], "material": "#5a1a14 r0.45", "radius": 0.01, "turn": [-14, 0, 0], "solid": false},
       {"size": [0.02, 0.02, 0.02], "at": [-0.42, 0.975, 0.16], "material": "#c6cacb r0.24 m0.7", "solid": false, "shape": "sphere"},

@@ -115,7 +115,7 @@ func _gases() -> void:
 		var line := PackedVector2Array()
 		for k: int in 23: # A little coil, to show the color.
 			line.append(Vector2(x + sin(k * 1.1) * 0.055, 1.42 + k * 0.012))
-		glass.add(line, 0.13, CasinoNeonPiece.color_of({"gas": gas, "glass": "clear"}), 1048575, 0.0, 0.03, 0.007, 0.1)
+		glass.add(line, 0.13, CasinoNeonPiece.color_of({"gas": gas, "glass": "clear"}), 1048575, 0.0, 0.028, 0.007, 0.1)
 		glass.build(self)
 		_samples.append(glass)
 		var tag := words(["NEON", "ARGON", "HELIUM", "KRYPTON"][i], 0.036, Vector3(x, 1.33, 0.125), Color("ecdcb6"), "sign")

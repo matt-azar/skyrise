@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 93c2b279224f1237b06e06ced3ee7e37 as 8f49884b5fff982f724e904d0f9e71ea
+; built from 0b72bf2edfa7e00be0217ece54656a79 as ab47c1b341da3966795c7aecece06c4d
 
 [ext_resource type="PackedScene" path="res://game/props/generated/d90_basin.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/d90_bell.tscn" id="ext_2"]
@@ -89,7 +89,7 @@ part = "paradiso"
 canto = 13
 
 [node name="Canto14" parent="Props" unique_id=1655119522 instance=ExtResource("ext_9")]
-transform = Transform3D(-0.46947157, 0, 0.88294756, 0, 1, 0, -0.88294756, 0, -0.46947157, -30.0202, 1.8, 15.962)
+transform = Transform3D(-0.24192187, 0, 0.9702957, 0, 1, 0, -0.9702957, 0, -0.24192187, -32.9901, 1.8, 8.2253)
 part = "paradiso"
 canto = 14
 

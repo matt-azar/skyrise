@@ -206,7 +206,7 @@ def awning():
     for i in range(7): # The roof, in strips
         x = -1.62 + i * 0.54
         cloth = CRIMSON if i % 2 else CANVAS
-        parts += [b(0.545, 0.014, 1.02, x, 2.355, 0.55, cloth, turn=[17, 0, 0]), b(0.545, 0.014, 1.18, x, 2.23, -0.49, cloth, turn=[-27.5, 0, 0])]
+        parts += [b(0.54, 0.014, 1.02, x, 2.355, 0.55, cloth, turn=[17, 0, 0]), b(0.54, 0.014, 1.18, x, 2.23, -0.49, cloth, turn=[-27.5, 0, 0])]
         parts += [b(0.535, 0.2 + 0.02 * (i % 3), 0.012, x, 2.0, 1.035, cloth, turn=[-3, 0, 0]), prism([[-0.267, 0.12], [0.267, 0.12], [0, 0]], 0.012, x, 1.885, 1.042, cloth)]
         parts += [b(0.56, 1.95, 0.012, x, 0.02, -1.03 + 0.012 * (i % 2), CANVAS, turn=[0, (i % 2 * 2 - 1) * 4, 0])]
     for s_ in (-1, 1):
@@ -331,13 +331,13 @@ def place():
         *[stand(f"field_stone_{i}", "rome_field_stone", 15.35 + i * 0.95, 4.55 + 0.12 * (i % 2), 0, 0, at=[0, 0.12, 0.196], height=0.07, lit=False, energy=0.0, hold=[0.3, 0.3, 0.3]) for i in range(5)],
         *[on_land({**carve(f"field_name_{i}", 15.35 + i * 0.95, 4.53 + 0.12 * (i % 2), 0, 0.33, name, 0.058, spacing=0.02, material="#4a1c16 r0.8")}) for i, name in enumerate(FALLEN)],
         # The eagles' perch, and what an augur wrote
-        stand("field_perch", "rome_field_perch", -5.4, 7.0, 60), stand("field_augur_stone", "rome_field_boulders", -6.5, 8.6, 30), on_land(paper("field_augury", -6.45, 8.5, 70, 0.36, "rome_field/augury")),
+        stand("field_perch", "rome_field_perch", -5.4, 7.0, 60), stand("field_augur_stone", "rome_field_boulders", -6.5, 8.6, 30, 0.2), on_land(paper("field_augury", -6.45, 8.5, 70, 0.56, "rome_field/augury")),
         # Standards, still up
         stand("field_banner_a", "rome_field_banner", -1.75, 13.0, 200, side=1, lean=3), stand("field_banner_b", "rome_field_banner", -6.5, 13.2, 160, side=1, lean=-2), stand("field_banner_c", "rome_field_banner", 6.7, 8.3, 250, side=0, lean=-14, torn=0.3), stand("field_banner_d", "rome_field_banner", 12.9, 2.6, 215, side=0, lean=6),
         stand("field_banner_e", "rome_field_banner", 17.7, -12.7, 230, side=0, lean=-5, torn=0.25), stand("field_banner_f", "rome_field_banner", 19.1, 13.3, 215, side=1, lean=4), stand("field_banner_g", "rome_field_banner", 9.4, 7.7, 200, side=1, lean=11, torn=0.35), stand("field_banner_h", "rome_field_banner", 9.95, -6.75, 160, side=1, lean=-9, torn=0.4),
         # Trees and rocks
-        stand("field_tree_a", "rome_field_tree_tall", 7.0, 12.9, 40), stand("field_tree_b", "rome_field_tree_broken", 12.6, -8.9, 200), stand("field_tree_c", "rome_field_tree_tall", 19.0, 7.3, 260), stand("field_tree_d", "rome_field_tree_leaning", 9.3, 14.0, 80), stand("field_tree_e", "rome_field_tree_broken", -6.9, 5.3, 20),
-        stand("field_boulder_a", "rome_field_boulder", 13.3, -13.7, 20), stand("field_boulder_b", "rome_field_boulders", 19.0, -6.3, 70), stand("field_boulder_c", "rome_field_boulder", 4.2, 14.2, 130),
+        stand("field_tree_a", "rome_field_tree_tall", 7.0, 12.9, 40), stand("field_tree_b", "rome_field_tree_broken", 12.6, -8.9, 200), stand("field_tree_c", "rome_field_tree_tall", 19.0, 7.3, 260), stand("field_tree_d", "rome_field_tree_leaning", 9.3, 14.0, 80), stand("field_tree_e", "rome_field_tree_broken", -6.9, 5.5, 200),
+        stand("field_boulder_a", "rome_field_boulder", 13.3, -13.7, 20, 0.32), stand("field_boulder_b", "rome_field_boulders", 19.0, -6.3, 70, 0.22), stand("field_boulder_c", "rome_field_boulder", 4.2, 14.2, 130, 0.32),
         # What was dropped
         stand("field_shields", "rome_field_shields", 6.9, 6.0, -60), stand("field_wheel", "rome_field_wheel", 3.4, 12.8, 25), stand("field_spears_a", "rome_field_spears", 12.5, 7.0, 40), stand("field_spears_b", "rome_field_spears", 13.6, -4.0, 200), stand("field_spears_c", "rome_field_spears", 18.6, 9.7, 100),
         stand("field_shield_a", "rome_field_shield_pale", 12.9, 5.0, 35), stand("field_shield_b", "rome_field_shield_crimson", 10.3, 9.4, 120), stand("field_shield_c", "rome_field_shield_crimson", 5.0, 9.6, 250), stand("field_shield_d", "rome_field_shield_pale", 14.2, -5.4, 310), stand("field_shield_e", "rome_field_shield_pale", 17.6, 13.7, 20), stand("field_shield_f", "rome_field_shield_crimson", 12.2, -12.6, 75),

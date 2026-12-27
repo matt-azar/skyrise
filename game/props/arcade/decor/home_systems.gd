@@ -187,7 +187,7 @@ static func cartridge(kit: ModelKit, id: String) -> void:
 	for side: float in [-1.0, 1.0]: # Finger grips.
 		for i: int in 5:
 			kit.box(Vector3(0.0045, 0.0025, CART.z + 0.001), Vector3(side * (CART.x / 2.0 - 0.004), 0.034 + i * 0.006, 0), "#101112")
-	kit.art("label/" + id, 0.072, Vector3(0, 0.071, CART.z / 2.0 + 0.0006))
+	kit.art("label/" + id, 0.072, Vector3(0, 0.071, CART.z / 2.0 + 0.0015))
 
 
 ## The makers cast their cartridges in different plastic.
@@ -205,6 +205,6 @@ static func shell_of(id: String) -> String:
 ## A box from the shop, its front to +Z.
 static func game_box(kit: ModelKit, id: String) -> void:
 	kit.box(Vector3(0.193, 0.258, 0.044), Vector3(0, 0.13, 0), shell_of(id), 0.002)
-	kit.art("box/" + id, 0.254, Vector3(0, 0.13, 0.0226))
+	kit.art("box/" + id, 0.254, Vector3(0, 0.13, 0.0235))
 	kit.box(Vector3(0.0008, 0.2, 0.026), Vector3(-0.0968, 0.13, 0), "#d9d2c0")
 	kit.box(Vector3(0.0008, 0.2, 0.026), Vector3(0.0968, 0.13, 0), "#d9d2c0")

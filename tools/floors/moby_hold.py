@@ -77,7 +77,7 @@ def post(x=0, z=0, high=2.55, wide=0.2):
         n += [[h, y], [h - 0.045, y + 0.02], [h - 0.045, y + 0.075], [h, y + 0.13]]
     pts = [[h, 0], *n, [h, high]]
     pts += [[-q[0], q[1]] for q in reversed(pts)]
-    return [prism(pts, wide, x, 0, z, TAR), hit(wide, high, wide, x, 0, z), b(wide + 0.12, 0.07, wide + 0.12, x, 0, z, BEAM), b(wide + 0.5, 0.1, wide, x, high - 0.1, z, BEAM),
+    return [prism(pts, wide, x, 0, z, TAR), hit(wide, high, wide, x, 0, z), b(wide + 0.12, 0.07, wide + 0.12, x, 0, z, BEAM), b(wide + 0.5, 0.1, wide + 0.004, x, high - 0.1, z, BEAM),
             *[b(wide + 0.012, 0.045, wide + 0.012, x, y, z, IRON) for y in (0.2, 2.3)]]
 
 

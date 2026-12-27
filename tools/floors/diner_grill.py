@@ -346,7 +346,7 @@ PROPS = [
     P("grill_sink", "diner_grill_sink", 17.4, 1.45), P("grill_tap", "diner_grill_tap", 17.03, 1.35, y=0, fall=.42), P("grill_tap_two", "diner_grill_tap", 17.78, 1.35, y=0, fall=.42),
     P("grill_washer", "diner_grill_washer", 12.9, 4.4, 90), P("grill_clock", "diner_grill_clock", 12.51, 12.35, 90, y=1.5), P("grill_hooks", "diner_grill_hooks", 12.51, 10.6, 90, y=1.62),
     P("grill_mop", "diner_grill_mop", 19.35, 1.6, 160), P("grill_door", "diner_grill_door", 18.3, 14.81, 180), P("grill_fan", "diner_grill_fan", 19.84, 9.05, -90, y=2.35),
-    P("grill_stores", "diner_grill_stores", 12.95, 1.5), P("grill_staff_table", "diner_grill_staff_table", 17.6, 12.2), P("grill_stool", "diner_grill_stool", 17.6, 11.45), P("grill_stool_two", "diner_grill_stool", 16.85, 12.35, 90), P("grill_stool_three", "diner_grill_stool", 17.9, 12.92, 200),
+    P("grill_stores", "diner_grill_stores", 12.8, 2.1, 90), P("grill_staff_table", "diner_grill_staff_table", 17.6, 12.2), P("grill_stool", "diner_grill_stool", 17.6, 11.45), P("grill_stool_two", "diner_grill_stool", 16.85, 12.35, 90), P("grill_stool_three", "diner_grill_stool", 17.9, 12.92, 200),
     paper("grill_tonight", 17.45, 12.25, 24, .754, "diner_grill/tonight"), paper("grill_door_note", 17.4, 14.835, 180, 1.5, "diner_grill/door", standing=True, fixed=True), paper("grill_stock", 19.835, 14.0, -90, 1.5, "diner_grill/stock", standing=True, fixed=True),
     paper("grill_hands", 16.0, 1.115, 0, 1.6, "diner_grill/hands", standing=True, fixed=True),
     P("grill_tiles", "diner_grill_tiles", 12.5, 1.1), *[P(f"grill_fridge_{n}", "diner_grill_fridge", 12.52, 6.35 + i * .665, 90, door=[.64, 1.7, .05], at=[0, 1.0, .675], material=WHITE, title="icebox", right=i == 0) for i, n in enumerate(("a", "b"))],

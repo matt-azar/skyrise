@@ -33,7 +33,7 @@ class Glass:
 	var paints: Array[ShaderMaterial] = []
 
 	## `line` is in x and y. `behind` is how far back the glow lies, and 0 leaves it out.
-	func add(line: PackedVector2Array, z: float, gas: Color, mask := 1048575, nervous := 0.0, behind := 0.03, radius := RADIUS, wide := 0.15) -> void:
+	func add(line: PackedVector2Array, z: float, gas: Color, mask := 1048575, nervous := 0.0, behind := 0.028, radius := RADIUS, wide := 0.15) -> void:
 		var path := PackedVector3Array()
 		for point: Vector2 in line:
 			path.append(Vector3(point.x, point.y, z))

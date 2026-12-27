@@ -214,7 +214,7 @@ props = [
     P("clock_hall", "school_clock", 0, 1.4, 0, 2.62), P("clock_hall_far", "school_clock", -9.6, 4.8, 180, 2.7),
     P("bell_hall", "school_bell", 1.4, 1.4, 0, 2.62), P("bell_hall_west", "school_bell", -14.6, 4.8, 180, 2.55), P("bell_hall_east", "school_bell", 12.0, 1.4, 0, 2.62),
     P("exit_west", "school_exit", -17.2, 3.1, 90, 3.3), P("exit_middle", "school_exit", 2.2, 3.1, 90, 3.3), P("exit_east", "school_exit", 17.0, 3.1, 90, 3.3),
-    papers("welcome", ["note_school", "note_bells"], 1.1, 1.41, 0, 1.55, columns=1, tall=0.36, gap=0.05),
+    papers("welcome", ["note_school", "note_bells"], -2.1, 4.79, 180, 1.55, columns=1, tall=0.36, gap=0.05),
     papers("hall_drawings", ["draw_tree", "draw_moon", "draw_bus"], -11.85, 4.79, 180, 1.55, columns=1, tall=0.3),
     P("fire_alarm_hall", "fire_alarm", 14.35, 4.79, 180, 1.35), P("tone_hall_west", "school_tone", -10, 3.1, 0, 3.0), P("tone_hall_east", "school_tone", 10, 3.1, 0, 3.0),
     D("door_library", "LIBRARY", -14, 1.3, 0), D("door_12", "12", -10.6, 4.9, 180), D("door_11", "11", -8.6, 4.9, 180),
@@ -232,11 +232,11 @@ props = [
     *[P(f"library_window_{i + 1}", "school_window_tall", WALL_W, z, 90, 1.35) for i, z in enumerate((-11.5, -7, -2.5))], P("library_window_north", "school_window_tall", -11.6, WALL_N, 0, 1.35),
     P("shelves_west", "school_shelves", -19.62, -13, 90, rep=(1, 7, 0, 1.68)),
     P("shelves_north", "school_shelves", -17.8, -14.62, 0, rep=(3, 1, 1.68, 0)),
-    *[P(f"stack_{i + 1}{side}", "school_shelves", -13.1, z + (0.19 if side == "a" else -0.19), 0 if side == "a" else 180, rep=(3, 1, 1.68, 0)) for i, z in enumerate((-10.6, -7.8)) for side in "ab"],
-    P("checkout_counter", "school_counter", -11.4, -2.6, 180), P("checkout", "school_checkout", -11.2, -2.65, 180, 0.94), P("library_chair", "chair", -11.4, -1.6, 180),
+    *[P(f"stack_{i + 1}{side}", "school_shelves", -13.32, z + (0.19 if side == "a" else -0.19), 0 if side == "a" else 180, rep=(3, 1, 1.68, 0)) for i, z in enumerate((-10.6, -7.8)) for side in "ab"],
+    P("checkout_counter", "school_counter", -11.4, -2.6, 180), P("checkout", "school_checkout", -11.2, -2.65, 180, 0.94), P("library_chair", "chair", -11.4, -1.6, 0),
     P("story_rug", "school_rug", -16.9, -4.4), *[P(f"cushion_{i + 1}", "school_cushion", -16.9 + x, -4.4 + z, yaw) for i, (x, z, yaw) in enumerate(((-1.0, 0.4, 110), (-0.5, 1.05, 155), (0.45, 1.05, 205), (1.0, 0.35, 250)))],
     P("book_stand", "school_table_low", -16.9, -5.6, 0), P("picture_book", "school_picture_book", -16.9, -5.55, 0, 0.67),
-    P("library_table", "round_table", -13.4, -4.9), P("library_table_chair_a", "chair", -14.2, -4.9, 90), P("library_table_chair_b", "chair", -12.6, -4.9, -90),
+    P("library_table", "round_table", -13.4, -4.9), P("library_table_chair_a", "chair", -14.2, -4.9, -90), P("library_table_chair_b", "chair", -12.6, -4.9, 90),
     taped("library_read", "note_read", -9.12, -6.5, -90, 1.6, 0.6), P("clock_library", "school_clock", -12, 1.2, 180, 2.5), P("tone_library", "school_tone", -14.5, -7, 0, 3, tone="loop_school_room", volume=-26.0),
     # Music
     P("risers", "school_risers", -6.9, -9.6, 90), P("piano", "school_piano", -1.6, -14.45, 0), P("music_table", "school_table", -1.2, -8.4, 180), P("music_table_two", "school_table", 0.5, -8.4, 180),
@@ -248,27 +248,27 @@ props = [
     # Office
     P("reception", "school_counter", 13.8, 0.75, 0), doc("sign_in", "sign_in", 14.4, 0.95, 0.945, 0), P("master_clock", "school_master", 12.4, -5.9, 0),
     P("office_desk", "school_desk", 13.6, -2.1, 180), P("office_desk_chair", "office_chair", 13.6, -1.2, 0), P("lost_found", "school_lost_found", 7.65, -4.3, 90),
-    P("office_chairs", "chair", 7.75, -2.4, 90, rep=(1, 3, 0, 0.75)), P("office_cabinets", "cabinet", 18.3, -5.6, 0), P("office_plant", "tall_plant", 19.2, 0.4),
+    P("office_chairs", "chair", 7.75, -2.4, -90, rep=(1, 3, 0, 0.75)), P("office_cabinets", "cabinet", 18.3, -5.6, 0), P("office_plant", "tall_plant", 19.2, 0.4),
     P("office_window", "school_window_tall", WALL_E, -2.4, -90, 1.35), P("office_radiator", "school_radiator", WALL_E, -2.4, -90), P("bell_office", "school_bell", 7.31, -0.3, 90, 2.4), D("door_principal", "PRINCIPAL", 16.5, -6, 0),
     P("office_bin", "waste_bin", 14.9, -2.1), taped("office_fire", "note_fire", 9.0, 1.19, 180, 1.55, 0.4),
     # Nurse
     P("cot", "school_cot", 12.8, -13.7, 0), papers("eye_chart", ["eye_chart"], 9.6, WALL_N, 0, 1.6, columns=1, tall=0.8, cork=False, eyes=0.75), P("height_chart", "school_height", 11.2, -6.11, 180),
-    P("nurse_desk", "school_desk", 9.4, -8.4, 180), P("nurse_chair", "chair", 9.4, -7.6, 180), doc("nurse_card", "nurse_card", 9.7, -8.45, 0.763, 0), taped("nurse_wash", "note_wash", 7.31, -9.6, 90, 1.5, 0.42),
+    P("nurse_desk", "school_desk", 9.4, -8.4, 180), P("nurse_chair", "chair", 9.4, -7.6, 0), doc("nurse_card", "nurse_card", 9.7, -8.45, 0.763, 0), taped("nurse_wash", "note_wash", 7.31, -9.6, 90, 1.5, 0.42),
     P("nurse_window", "school_window_tall", 12.1, WALL_N, 0, 1.45), P("nurse_scale_bench", "school_bench_wall", 13.3, -9.2, -90),
     # Principal
     P("principal_desk", "school_desk", 16.8, -11.2, 0), P("principal_chair", "office_chair", 16.8, -12.3, 180), P("microphone", "school_pa", 16.8, -11.25, 180, 0.76), doc("principal_letter", "principal", 17.3, -11.2, 0.763, 180),
-    doc("tape_slip", "tape_locker", 16.3, -11.3, 0.763, 188), P("principal_guests", "chair", 16.2, -9.6, 180, rep=(2, 1, 1.2, 0)), P("principal_books", "bookcase", 13.9, -11.6, 90), P("principal_plant", "tall_plant", 19.2, -6.9),
+    doc("tape_slip", "tape_locker", 16.3, -11.3, 0.763, 188), P("principal_guests", "chair", 16.2, -9.6, 0, rep=(2, 1, 1.2, 0)), P("principal_books", "bookcase", 13.9, -11.6, 90), P("principal_plant", "tall_plant", 19.2, -6.9),
     P("principal_window", "school_window_tall", WALL_E, -11, -90, 1.35), P("principal_window_north", "school_window_tall", 16.8, WALL_N, 0, 1.35),
     # Room 12
     P("board_12", "school_board", WALL_W, 9.6, 90, words_on_it="12"), P("erasers_12", "school_erasers", WALL_W + 0.07, 10.4, 90, 0.92), P("clock_12", "school_clock", WALL_W, 9.6, 90, 2.75),
-    P("desks_12", "school_desks", -16.45, 10.0, 90, columns=6, rows=4, extra=3, gap=[1.3, 1.25], down=[26], yours=26), P("teacher_12", "school_desk", -18.2, 13.2, 90), P("teacher_chair_12", "office_chair", -19.0, 13.2, 90),
+    P("desks_12", "school_desks", -16.45, 10.0, 90, columns=6, rows=4, extra=3, gap=[1.3, 1.25], down=[26], yours=26), P("teacher_12", "school_desk", -18.2, 13.2, 90), P("teacher_chair_12", "office_chair", -19.0, 13.2, -90),
     P("roll_book", "school_roll_book", -18.15, 13.0, 90, 0.76), doc("sub_plans", "sub_plans", -18.1, 13.5, 0.763, 90), P("hall_pass", "school_hall_pass", -9.71, 6.1, -90, 1.62), taped("pass_rules", "note_rules", -9.71, 6.75, -90, 1.55, 0.36),
     papers("board_drawings_12", ["draw_class", "draw_beach", "draw_nurse", "draw_dream", "draw_count", "draw_family", "draw_house", "draw_bus"], -9.71, 10.4, -90, 1.55, columns=4, tall=0.36),
     P("windows_12", "school_window_tall", -17.2, WALL_S, 180, 1.35, rep=(3, 1, 2.8, 0)), P("radiators_12", "school_radiator", -15.8, WALL_S, 180, rep=(2, 1, 2.8, 0)), P("tone_12", "school_tone", -14, 10, 0, 3, tone="loop_school_room", volume=-27.0),
     # Room 11
     P("board_11", "school_board", 0.89, 11.6, -90, words_on_it="11"), P("erasers_11", "school_erasers", 0.82, 10.6, -90, 0.92), P("screen_11", "school_screen", 0.89, 7.3, -90, 1.05),
     P("overhead_cart", "school_cart", -1.35, 7.3, -90), P("overhead", "school_overhead", -1.35, 7.3, -90, 0.75, screen=[0, 1.22, -2.2], screen_size=1.75),
-    P("desks_11", "school_desks", -3.0, 10.7, -90, columns=5, rows=4, gap=[1.35, 1.25], shell=1), P("teacher_11", "school_desk", -0.9, 13.9, -90), P("teacher_chair_11", "office_chair", -0.1, 13.9, -90),
+    P("desks_11", "school_desks", -3.0, 10.7, -90, columns=5, rows=4, gap=[1.35, 1.25], shell=1), P("teacher_11", "school_desk", -0.9, 13.9, -90), P("teacher_chair_11", "office_chair", -0.1, 13.9, 90),
     papers("board_notices_11", ["note_spelling", "note_questions", "draw_moon", "draw_cake", "draw_boat", "draw_tree"], -9.49, 10, 90, 1.55, columns=3, tall=0.4),
     P("windows_11", "school_window_tall", -7.2, WALL_S, 180, 1.35, rep=(3, 1, 2.8, 0)), P("radiators_11", "school_radiator", -5.8, WALL_S, 180, rep=(2, 1, 2.8, 0)), P("clock_11", "school_clock", 0.89, 9.4, -90, 2.7),
     # Cafeteria
@@ -284,7 +284,7 @@ props += on(1,
     P("up_window_west", "school_window_end", WALL_W, 3.1, 90, 0.8), P("up_window_east", "school_window_end", WALL_E, 3.1, -90, 0.8), P("up_clock", "school_clock", 0, 1.4, 0, 2.62), P("up_clock_far", "school_clock", -12.3, 4.8, 180, 2.5),
     P("up_bell", "school_bell", 1.4, 1.4, 0, 2.62), P("up_bell_west", "school_bell", -17.4, 4.8, 180, 2.55), P("up_bell_east", "school_bell", 17.0, 1.4, 0, 2.62),
     P("up_exit_west", "school_exit", -17.2, 3.1, 90, 3.3), P("up_exit_middle", "school_exit", 2.2, 3.1, 90, 3.3), P("up_exit_east", "school_exit", 17.0, 3.1, 90, 3.3), P("up_tone_west", "school_tone", -10, 3.1, 0, 3), P("up_tone_east", "school_tone", 10, 3.1, 0, 3),
-    P("up_fire_alarm", "fire_alarm", 1.6, 4.79, 180, 1.35), papers("up_welcome", ["note_stars", "note_field"], 1.1, 1.41, 0, 1.55, columns=1, tall=0.36, gap=0.05), papers("up_drawings", ["draw_count", "draw_class", "draw_dog"], -4.4, 4.79, 180, 1.55, columns=3, tall=0.3),
+    P("up_fire_alarm", "fire_alarm", 1.6, 4.79, 180, 1.35), papers("up_welcome", ["note_stars", "note_field"], -2.1, 4.79, 180, 1.55, columns=1, tall=0.36, gap=0.05), papers("up_drawings", ["draw_count", "draw_class", "draw_dog"], -4.15, 4.79, 180, 1.55, columns=3, tall=0.3),
     D("door_26", "26", -14, 1.3, 0), D("door_20", "20", 11, 1.3, 0), D("door_21", "21", -11, 4.9, 180), D("door_22", "22", 0, 4.9, 180), D("door_23", "23", 11, 4.9, 180, class_inside=True), taped("knock", "note_knock", 9.95, 4.79, 180, 1.5, 0.34),
     P("stair_head_tone", "school_tone", -6.3, 0.5, 0, 3, volume=-24.0),
     # Cross hall and North Hall
@@ -309,18 +309,18 @@ props += on(1,
     P("art_window", "school_window_tall", WALL_E, -4.6, -90, 1.35, rep=(1, 2, 0, 3.0)), P("art_clock", "school_clock", 8.4, 1.2, 180, 2.5), P("art_bin", "waste_bin", 8.0, 0.7),
     # Lounge
     P("lounge_counter", "school_counter", 10.4, -14.5, 0), P("ditto", "school_ditto", 9.8, -14.5, 0, 0.94), P("lounge_coffee", "kitchen_coffee_machine", 11.4, -14.55, 0, 0.94), P("lounge_sofa", "sofa", 16.2, -13.6, 0), P("lounge_armchair", "armchair", 18.6, -11.4, -90),
-    P("lounge_table", "low_table", 16.2, -11.6), P("lounge_magazine", "magazine_vantage", 16.0, -11.6, 14, 0.415), P("lounge_round", "round_table", 10.6, -10.6), P("lounge_chair_a", "chair", 9.8, -10.6, 90), P("lounge_chair_b", "chair", 11.4, -10.6, -90), doc("lounge_sign", "lounge", 12.6, WALL_N, 1.6, 0, True),
+    P("lounge_table", "low_table", 16.2, -11.6), P("lounge_magazine", "magazine_vantage", 16.0, -11.6, 14, 0.392), P("lounge_round", "round_table", 10.6, -10.6), P("lounge_chair_a", "chair", 9.8, -10.6, -90), P("lounge_chair_b", "chair", 11.4, -10.6, 90), doc("lounge_sign", "lounge", 12.6, WALL_N, 1.6, 0, True),
     P("lounge_window", "school_window_tall", WALL_E, -11, -90, 1.35), P("lounge_window_north", "school_window_tall", 16.2, WALL_N, 0, 1.35), P("lounge_plant", "tall_plant", 19.1, -8.3), P("lounge_clock", "school_clock", 14, -7.61, 180, 2.5), taped("lounge_days", "note_days", 7.31, -12.0, 90, 1.55, 0.42),
     # Room 21
     P("board_21", "school_board", WALL_W, 9.0, 90, words_on_it="21"), P("erasers_21", "school_erasers", WALL_W + 0.07, 8.1, 90, 0.92), P("map", "school_map", WALL_W, 12.4, 90, 2.5), P("desks_21", "school_desks", -15.4, 10.0, 90, columns=5, rows=5, gap=[1.4, 1.35], shell=2, down=[7]),
-    P("teacher_21", "school_desk", -18.0, 6.4, 90), P("teacher_chair_21", "office_chair", -18.8, 6.4, 90), P("globe", "school_globe", -18.0, 6.0, 90, 0.76), P("plane_table", "school_table_low", -8.0, 6.6, 90), P("planes", "school_planes", -8.1, 6.6, 90, 0.56),
+    P("teacher_21", "school_desk", -18.0, 6.4, 90), P("teacher_chair_21", "office_chair", -18.8, 6.4, -90), P("globe", "school_globe", -18.0, 6.0, 90, 0.76), P("plane_table", "school_table_low", -8.0, 6.6, 90), P("planes", "school_planes", -8.1, 6.6, 90, 0.56),
     papers("board_21_work", ["draw_boat", "note_spelling", "draw_fish", "draw_family", "note_stars", "draw_tree"], -7.11, 10.6, -90, 1.55, columns=3, tall=0.4), P("windows_21", "school_window_tall", -17.4, WALL_S, 180, 1.35, rep=(4, 1, 2.8, 0)), P("radiators_21", "school_radiator", -16, WALL_S, 180, rep=(3, 1, 2.8, 0)), P("clock_21", "school_clock", WALL_W, 9.0, 90, 2.75),
     # Room 22
     P("screen_22", "school_screen", 6.89, 9.9, -90, 1.05), P("film_cart", "school_cart", 3.0, 9.9, -90, scale=1.25), P("filmstrip", "school_filmstrip", 3.0, 9.9, -90, 0.9375, screen=[0, 1.06, -3.84], screen_height=1.45),
     P("desks_22", "school_desks", 1.0, 9.9, -90, columns=5, rows=4, gap=[1.4, 1.35], shell=1, down=[2, 12]), P("board_22", "school_board", -6.89, 10, 90, words_on_it="22"), P("erasers_22", "school_erasers", -6.82, 9, 90, 0.92), P("windows_22", "school_window_tall", -4.4, WALL_S, 180, 1.35, rep=(2, 1, 2.8, 0)),
     P("clock_22", "school_clock", -6.89, 10, 90, 2.75), taped("film_note", "note_questions", 6.89, 7.6, -90, 1.55, 0.44),
     # Room 23
-    P("board_23", "school_board", WALL_E, 10, -90, words_on_it="23"), P("erasers_23", "school_erasers", WALL_E - 0.07, 9, -90, 0.92), P("desks_23", "school_desks", 15.6, 10, -90, columns=5, rows=5, gap=[1.35, 1.35], down=[12], restless=True), P("teacher_23", "school_desk", 18.0, 13.6, -90), P("teacher_chair_23", "office_chair", 18.8, 13.6, -90),
+    P("board_23", "school_board", WALL_E, 10, -90, words_on_it="23"), P("erasers_23", "school_erasers", WALL_E - 0.07, 9, -90, 0.92), P("desks_23", "school_desks", 15.6, 10, -90, columns=5, rows=5, gap=[1.35, 1.35], down=[12], restless=True), P("teacher_23", "school_desk", 18.0, 13.6, -90), P("teacher_chair_23", "office_chair", 18.8, 13.6, 90),
     papers("board_23_work", ["note_helpers", "draw_nurse", "draw_dream", "draw_beach", "draw_cake", "draw_count"], 7.11, 10.6, 90, 1.55, columns=3, tall=0.4), P("windows_23", "school_window_tall", 9.6, WALL_S, 180, 1.35, rep=(3, 1, 2.8, 0)), P("clock_23", "school_clock", WALL_E, 10, -90, 2.75),
 )
 

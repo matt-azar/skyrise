@@ -386,7 +386,7 @@
     {"id": "xray_line", "kind": "hospital_xray_line", "at": [19.8, 12.8], "yaw": -90},
     {"id": "xray_dark_stool", "kind": "hospital_xray_stool", "at": [19.1, 12.1], "yaw": 40},
     {"id": "xray_dark_speaker", "kind": "hospital_speaker", "at": [15.1, 12], "y": 2.9, "yaw": 90},
-    {"id": "xray_dark_note", "kind": "document", "at": [15.1, 14.45], "y": 1.42, "yaw": 90, "set": {"text": "hospital_xray/dark", "standing": true}},
+    {"id": "xray_dark_note", "kind": "document", "at": [15.103, 14.45], "y": 1.42, "yaw": 90, "set": {"text": "hospital_xray/dark", "standing": true}},
     {"id": "consulting_speaker", "kind": "hospital_speaker", "at": [14.6, -2.4], "y": 2.9},
     {"id": "consulting_clock", "kind": "hospital_clock", "at": [8.1, 0.2], "y": 2.6, "yaw": 90},
     {"id": "consulting_sign_lab", "kind": "hospital_sign", "at": [10.2, -2.4], "y": 2.42, "set": {"text": "LABORATORY"}},

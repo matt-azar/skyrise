@@ -63,7 +63,7 @@
       {"size": [0.04, 0.54, 0.84], "at": [2.1, -0.02, 0], "material": "#6a6e6a r0.5 m0.5", "solid": false}
     ]},
     "garage_puddle": {"boxes": [
-      {"size": [2.6, 0.002, 2], "at": [0, 0.004, 0], "material": "garage_puddle", "solid": false}
+      {"size": [2.6, 0.002, 2], "at": [0, 0.0085, 0], "material": "garage_puddle", "solid": false}
     ]},
     "garage_mirror": {"boxes": [
       {"size": [0.01, 0.1, 0.44], "at": [0, 0, 0], "material": "steel", "radius": 0.018, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.1, 0.22]], "sides": 8},
@@ -126,7 +126,7 @@
     ]},
     "garage_keep_clear": {"script": "res://game/props/basement/garage/keep_clear.gd", "boxes": [
     ]},
-    "garage_covered_car": {"models": [{"scene": "res://art/models/covered_car/covered_car.gltf", "at": [0, 0.3, 0]}], "boxes": [
+    "garage_covered_car": {"models": [{"scene": "res://art/models/covered_car/covered_car.gltf", "at": [0, 0, 0]}], "boxes": [
       {"size": [1.72, 1.35, 4.3], "at": [0, 0, 0], "material": "none"}
     ]},
     "garage_old_tire": {"models": [{"scene": "res://art/models/old_tyre/old_tyre.gltf", "at": [0, 0.08, 0], "turn": [90, 0, 0]}], "boxes": [
@@ -153,7 +153,7 @@
     "garage_jerrycan": {"models": [{"scene": "res://art/models/metal_jerrycan/metal_jerrycan.gltf", "at": [0, 0, 0]}], "boxes": [
       {"size": [0.34, 0.46, 0.16], "at": [0, 0, 0], "material": "none"}
     ]},
-    "garage_tool_chest": {"models": [{"scene": "res://art/models/metal_tool_chest/metal_tool_chest.gltf", "at": [0, 0.19, 0]}], "boxes": [
+    "garage_tool_chest": {"models": [{"scene": "res://art/models/metal_tool_chest/metal_tool_chest.gltf", "at": [0, 0, 0]}], "boxes": [
       {"size": [0.68, 0.5, 0.3], "at": [0, 0, 0], "material": "none"}
     ]},
     "garage_booth": {"boxes": [
@@ -230,7 +230,7 @@
       {"size": [0.06, 0.44, 0.4], "at": [0.8, 0, 0], "material": "steel", "solid": false}
     ]},
     "garage_locker": {"merge": true, "boxes": [
-      {"size": [1.2, 1.9, 0.5], "at": [0, 0.06, 0], "material": "#5a7a78 r0.5 m0.2"},
+      {"size": [1.2, 1.96, 0.5], "at": [0, 0, 0], "material": "#5a7a78 r0.5 m0.2"},
       {"size": [0.285, 1.82, 0.02], "at": [-0.45, 0.1, 0.25], "material": "#66898a r0.45 m0.2", "solid": false},
       {"size": [0.16, 0.012, 0.01], "at": [-0.45, 1.7, 0.262], "material": "#22302f r0.8", "solid": false},
       {"size": [0.16, 0.012, 0.01], "at": [-0.45, 1.66, 0.262], "material": "#22302f r0.8", "solid": false},

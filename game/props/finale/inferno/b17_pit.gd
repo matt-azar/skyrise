@@ -474,6 +474,6 @@ func _add_others() -> void:
 	var gray := stone(Color("#8d8c8c"), 0.0, Vector2(0.8, 0.4))
 	for row: Array in [["b17_leaning", 46.0, 11.4, 100.0], ["b17_leaning", 43.9, 11.4, 280.0]]:
 		var one := FinaleFigures.one(row[0], gray)
-		one.position = on(row[1], row[2], -23.22)
+		one.position = on(row[1], row[2], -23.32)
 		one.rotation.y = deg_to_rad(row[3])
 		add_child(one)

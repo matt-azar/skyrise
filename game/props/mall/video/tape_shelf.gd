@@ -46,7 +46,7 @@ func _ready() -> void:
 			if gone:
 				_shown[-1] = -1
 				continue
-			fronts.append([Tapes.cell(pick), COVER, place.translated_local(Vector3(0, 0, 0.0135))])
+			fronts.append([Tapes.cell(pick), COVER, place.translated_local(Vector3(0, 0, 0.0155))])
 			cases.append([Vector3(COVER.x, COVER.y, 0.026), place.origin, "#17161c r0.4", place.basis])
 			if random.randf() < 0.5: # Another behind it.
 				cases.append([Vector3(COVER.x, COVER.y, 0.026), place.origin - place.basis.z * 0.03, "#17161c r0.4", place.basis])

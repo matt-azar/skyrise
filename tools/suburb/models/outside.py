@@ -296,6 +296,9 @@ if __name__ == "__main__":
     start()
     trim_four = placed(eaves, 9.2, 7.5, 5.55, 1.6, .32, -.85, at=(2.6, 0, 0))
     trim_garage = eaves(5.0, 5.9, 2.85, 1.35, .25, -2.95)
+    for one in trim_garage:  # The roof ends inside the wall of the house beside it, and not in the room behind.
+        for point in one.data.vertices:
+            point.co = one.matrix_world.inverted() @ Vector((min((one.matrix_world @ point.co).x, 2.65), *(one.matrix_world @ point.co).yz))
     export(WHERE + "shell.glb", {"house": shade(shell(), .2, .4) + porch(), "porch": porch(), "four": shade(trim_four, .2, .4) + four_porch(), "garage": shade(trim_garage, .2, .4)})
     start()
     plain, glazed, pull, track = garage()

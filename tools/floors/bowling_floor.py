@@ -152,7 +152,7 @@ props = [
     P("poster_lounge", "bowling_poster_lounge", -19.84, 7.4, 90, 1.15),
     P("speaker_billiards", "bowling_pa_speaker", -19.84, 11, 90, 2.8),
     # League room
-    P("lockers", "bowling_lockers", -12.6, -5.35, 180),
+    P("lockers", "bowling_lockers", -13.12, -5.35, 180),
     P("trophy_case", "bowling_trophy_case", -5.4, -5.35, 180),
     P("standings", "bowling_standings", -9.6, -14.82, 0, 0.9),
     P("league_table", "bowling_coffee_table_boomerang", -8.2, -10),
@@ -163,7 +163,7 @@ props = [
     P("league_round_west", "chair", -5.3, -13.2, -90, rep=(1, 2, 0, 3.0)),
     P("league_round_east", "chair", -3.5, -13.2, 90, rep=(1, 2, 0, 3.0)),
     P("league_plant", "tall_plant", -2.7, -5.8),
-    P("league_racks", "bowling_ball_rack", -14.1, -8.7 + 3.0, 90),
+    P("league_racks", "bowling_ball_rack", -11.55, -14.55),
     P("league_bench", "bench", -12.4, -8.2),
     P("speaker_league", "bowling_pa_speaker", -2.12, -9, -90, 2.8),
     # Office
@@ -190,7 +190,7 @@ props = [
     P("work_shelf", "shelf", -0.8, -5.45, 180),
     P("parts", "bowling_parts_shelves", 7.6, -10.6, -90),
     P("assembly_table", "workbench", 2.8, -10.4),
-    P("workshop_stool", "bowling_bar_stool", 2.8, -11.3),
+    P("workshop_stool", "bowling_bar_stool", 2.8, -11.3, 180),
 ]
 
 FELT = {"Pin Pals": "#d4622a", "Third Shift": "#1d6b6e", "Late Elevator": "#5c1a1c", "Gutter Balls": "#4a4a2c", "Eleventh Frame": "#23211f"}

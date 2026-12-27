@@ -38,7 +38,7 @@ func _ready() -> void:
 	edge.material_override = _room.paint("foot", {"flat_color": 0.75}) if _room != null else white
 	var sheet := QuadMesh.new()
 	sheet.size = SIZE
-	var canvas := part(sheet, MIDDLE)
+	var canvas := part(sheet, MIDDLE + _lean * Vector3(0, 0, 0.0015)) # In front of the edge
 	canvas.basis = _lean
 	canvas.material_override = _skin
 	# Four pots, all of them white, on the ledge

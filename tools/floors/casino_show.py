@@ -33,7 +33,7 @@ def slab(x0, z0, x1, z1, y0, y1, mat, solid=True):
 # --- The stage
 
 def stage():
-    parts = [slab(-5.25, -7.64, 4.2, 0.2, 0, DECK, FLOOR), slab(-4.05, 0.2, 4.05, 1.3, 0, DECK, FLOOR), slab(4.2, -7.64, 6.45, -2.3, 0, DECK, FLOOR),
+    parts = [slab(-5.25, -7.64, 4.2, 0.197, 0, DECK, FLOOR), slab(-4.05, 0.19, 4.05, 1.3, 0, DECK, FLOOR), slab(4.2, -7.64, 6.45, -2.3, 0, DECK, FLOOR),
              slab(-4.07, 1.3, 4.07, 1.33, 0, DECK - 0.06, "#7c1e26 r0.6", False), slab(-4.1, 1.28, 4.1, 1.36, DECK - 0.07, DECK + 0.005, GOLD, False),
              slab(-4.0, 1.1, 4.0, 1.28, DECK, DECK + 0.02, INK, False)]
     for i in range(9): # Stars along the front of the stage, and hoods over the footlights.
@@ -68,14 +68,14 @@ def arch():
         w, h = 4.05 + out, top + out
         for x in (-1, 1):
             parts.append(slab(min(x * 4.05, x * w), 0.19, max(x * 4.05, x * w), z, 0, h, mat, False))
-        parts.append(slab(-w, 0.19, w, z, top, h, mat, False))
+        parts.append(slab(-w, 0.19, w, z, top - 0.002 * (i + 1), h, mat, False)) # Their undersides are seen from the stage.
     for i in range(13): # Rays over the arch.
         a = math.radians(14 + i * 152 / 12)
         r = 2.9 if i % 2 == 0 else 2.2
         n = [math.cos(a + math.pi / 2) * 0.09, math.sin(a + math.pi / 2) * 0.09]
         parts.append(b(2 * r, r, 0.03, 0, 5.6, 0.215, GOLD if i % 2 == 0 else CORAL, shape="prism", points=[[rn(0.9 * math.cos(a) - n[0]), rn(max(0, 0.9 * math.sin(a) - n[1]))], [rn(r * math.cos(a)), rn(r * math.sin(a))], [rn(0.9 * math.cos(a) + n[0]), rn(max(0, 0.9 * math.sin(a) + n[1]))]]))
     parts += [starburst(0.3, 0.03, x, 7.3 - abs(x) * 0.12, 0.22, "#e8b04a r0.3 m0.6") for x in (-4.6, 5.6)]
-    parts += [slab(5.24, -0.24, 5.32, 0.24, 0, 2.36, GOLD, False), slab(6.33, -0.24, 6.41, 0.24, 0, 2.36, GOLD, False), slab(5.24, -0.24, 6.41, 0.24, 2.3, 2.38, GOLD, False)]
+    parts += [slab(5.24, -0.24, 5.32, 0.24, 0, 2.36, GOLD, False), slab(6.33, -0.24, 6.41, 0.24, 0, 2.36, GOLD, False), slab(5.24, -0.24, 6.41, 0.24, 2.297, 2.38, GOLD, False)]
     for i in range(9): # The valance
         x = -3.6 + i * 0.9
         half = [[0.47 * math.cos(a), 0.62 - 0.62 * math.sin(a)] for a in (math.pi * k / 10 for k in range(11))]

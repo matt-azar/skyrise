@@ -83,7 +83,7 @@ func _ready() -> void:
 	var quad := QuadMesh.new()
 	quad.size = SPREAD
 	quad.material = material
-	part(quad, Vector3(0, 0.0195, 0)).rotation.x = -PI / 2.0
+	part(quad, Vector3(0, 0.0205, 0)).rotation.x = -PI / 2.0
 	_pen = pivot(Vector3(0.26, 0.006, 0.02))
 	_pen.rotation.y = 0.2
 	cylinder(0.0045, 0.12, Vector3.ZERO, Lobby.BLACK, _pen).rotation.x = PI / 2.0

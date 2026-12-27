@@ -230,7 +230,7 @@ def place():
         P("living_lettuce", "moon_living_lettuce", -12.5, 6.62, 180), P("living_records", "moon_living_records", -8.7, -0.68), P("living_sofa", "moon_living_sofa", -6.55, 3.95, -90), P("living_low_table", "moon_living_low_table", -7.72, 3.95),
         P("living_cards", "moon_living_cards", -7.72, 4.1, -80, y=0.38), P("living_checkers", "moon_living_checkers", -7.95, 6.2, 180), P("living_stool_1", "moon_living_stool", -8.75, 6.2), P("living_stool_2", "moon_living_stool", -7.15, 6.2),
         P("living_darts", "moon_living_darts", -15.4, north, y=1.73), P("living_throw_line", "moon_living_line", -15.4, 1.45), P("living_board", "moon_living_board", -10.35, north, y=1.55),
-        paper("where", -10.5, north + 0.026, 0, 1.55, "where", standing=True), paper("menu", -10.2, north + 0.026, 0, 1.56, "menu", standing=True), paper("lettuce", -12.9, 6.965, 180, 1.86, "lettuce", standing=True),
+        paper("where", -10.5, north + 0.026, 0, 1.55, "where", standing=True), paper("menu", -10.2, north + 0.026, 0, 1.56, "menu", standing=True), paper("lettuce", -12.9, 6.785, 180, 1.86, "lettuce", standing=True),
         pic("america", -16.75, north, 0, 1.72, "america", 0.5, hung=TAPE), pic("yellowstone", -13.65, north, 0, 1.68, "yellowstone", 0.52), pic("troublesome", -9.2, north, 0, 1.72, "troublesome_moon", 0.36), pic("mister", -8.7, north, 0, 1.72, "mister_moon", 0.36), pic("southern", -8.2, north, 0, 1.72, "southern_moon", 0.36),
         pic("melies", east, 3.95, -90, 1.72, "melies", 0.8), pic("alabama", east, 2.75, -90, 1.7, "alabama_moon", 0.4, hung=TAPE, tilt=1.5), pic("canyon", east, 5.35, -90, 1.7, "canyon", 0.52), pic("eat", west, -0.35, 90, 1.65, "eat", 0.52, hung=TAPE, tilt=-1),
     ]
@@ -243,7 +243,7 @@ def place():
     n, w = -1.1, -17.85
     props += [
         P("living_shower", "moon_living_shower", -17.28, -10.3), P("living_washstand", "moon_living_washstand", -17.6, -6.0, 90), P("living_lockers", "moon_living_lockers", -15.6, -1.3, 180), P("living_laundry", "moon_living_laundry", -16.1, -3.7),
-        P("living_desk", "moon_living_desk", -9.3, -1.42, 180), P("living_chair_8", "moon_living_chair", -9.3, -2.15, 180, color="#a84e2a", cushion=MUSTARD), P("living_lamp", "moon_living_lamp", -9.8, -1.3, 200, y=0.75),
+        P("living_desk", "moon_living_desk", -9.3, -1.42, 180), P("living_chair_8", "moon_living_chair", -9.3, -2.15, 0, color="#a84e2a", cushion=MUSTARD), P("living_lamp", "moon_living_lamp", -9.8, -1.3, 200, y=0.75),
         paper("lamb", -9.2, -1.5, 176, 0.754, "lamb"), P("living_bicycle", "moon_living_bicycle", -7.3, -5.4, -90), P("living_cords", "moon_living_cords", east, -4.2, -90, y=1.72),
         P("living_medicine", "moon_living_medicine", east, -9.3, -90, y=1.55), P("living_scale", "moon_living_scale", -6.5, -8.45, -90), paper("eyes", east - 0.004, -7.3, -90, 1.72, "eyes", standing=True), P("living_eye_line", "moon_living_line", -9.4, -7.3, 90),
         P("living_rug", "moon_living_rug", -12.2, -5.9), P("living_chair_9", "moon_living_chair", -12.9, -5.5, 110, color="#6f7a3a", cushion=RUST), P("living_chair_10", "moon_living_chair", -11.4, -5.7, -80, color="#c89a34", cushion=AVOCADO),

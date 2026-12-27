@@ -27,7 +27,7 @@
     {"id": "canto_11", "kind": "finale_canto", "at": [32.9901, 8.2253], "y": 1.8, "yaw": 256, "set": {"part": "paradiso", "canto": 11}},
     {"id": "canto_12", "kind": "finale_canto", "at": [23.7382, -22.9237], "y": 1.8, "yaw": 314, "set": {"part": "paradiso", "canto": 12}},
     {"id": "canto_13", "kind": "finale_canto", "at": [-28.5788, -16.5], "y": 1.8, "yaw": 60, "set": {"part": "paradiso", "canto": 13}},
-    {"id": "canto_14", "kind": "finale_canto", "at": [-30.0202, 15.962], "y": 1.8, "yaw": 118, "set": {"part": "paradiso", "canto": 14}}
+    {"id": "canto_14", "kind": "finale_canto", "at": [-32.9901, 8.2253], "y": 1.8, "yaw": 104, "set": {"part": "paradiso", "canto": 14}}
   ],
   "lights": [
   ]

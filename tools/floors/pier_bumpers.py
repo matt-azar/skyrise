@@ -333,9 +333,9 @@ def place():
         P("bumpers_table_c", "pier_bumpers_tea_table", 6.5, -13.5, 90), P("bumpers_set_c", "pier_bumpers_tea_set", 6.5, -13.5, 90, 0.74, pattern=0),
         P("bumpers_table_d", "pier_bumpers_tea_small", -6.6, -13.4), P("bumpers_set_d", "pier_bumpers_tea_set", -6.57, -13.5, 0, 0.56, pattern=4, warm=True),
         P("bumpers_place_card", "document", -6.72, -13.27, 25, 0.59, text="pier_bumpers/place", standing=True),
-        P("bumpers_shelf", "pier_bumpers_tea_shelf", 0, -5.08, 180, 1.85), P("bumpers_cake", "pier_bumpers_cake", 7.5, -11.4, -90),
+        P("bumpers_shelf", "pier_bumpers_tea_shelf", 0, -5.1, 180, 1.85), P("bumpers_cake", "pier_bumpers_cake", 7.5, -11.4, -90),
         P("bumpers_tea_rules", "pier_sign", -7.9, -11.6, 90, 1.5, text="DO NOT POUR\\nFOR YOURSELF".replace("\\n", "\n"), small="THE POT WILL COME ROUND", width=1.5, height=0.8, bulbs=False, board="pier_wall_teal"),
-        P("bumpers_tea_note", "document", 7.9, -12.75, -90, 1.5, text="pier_bumpers/cups", standing=True),
+        P("bumpers_tea_note", "document", 7.89, -12.75, -90, 1.5, text="pier_bumpers/cups", standing=True),
     ]
     lights = on(1, Lt("bumpers_arena", -3.3, z, 2.8, (0.3, 0.3), 1.5, 6.5, WARM, panel=False, rep=(2, 1, 6.6, 0)), Lt("bumpers_walk", -3.6, -6.5, 3.2, (0.2, 0.2), 0.9, 5.5, WARM, panel=False, rep=(2, 1, 7.2, 0)))
     lights += on(3, Lt("bumpers_tea_pot", 0, tz, 3.8, (0.4, 0.4), 1.5, 6.0, WARM, panel=False), Lt("bumpers_tea_corners", -6.4, -13.2, 3.3, (0.3, 0.3), 1.2, 5.5, WARM, panel=False, rep=(2, 2, 12.8, 7.0)), Lt("bumpers_tea_walk", 0, -5.9, 3.7, (0.3, 0.3), 0.9, 5.0, ROSE, panel=False))

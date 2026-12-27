@@ -193,13 +193,13 @@
       {"size": [37, 0.003, 0.4], "at": [0, 0, 5.1], "material": "marble_green", "solid": false},
       {"size": [0.4, 0.003, 9.8], "at": [-18.3, 0, 0], "material": "marble_green", "solid": false},
       {"size": [0.4, 0.003, 9.8], "at": [18.3, 0, 0], "material": "marble_green", "solid": false},
-      {"size": [36.1, 0.003, 0.04], "at": [0, 0.0005, -4.83], "material": "#a9854a r0.32 m1", "solid": false},
-      {"size": [36.1, 0.003, 0.04], "at": [0, 0.0005, 4.83], "material": "#a9854a r0.32 m1", "solid": false},
-      {"size": [0.04, 0.003, 9.62], "at": [-18.03, 0.0005, 0], "material": "#a9854a r0.32 m1", "solid": false},
-      {"size": [0.04, 0.003, 9.62], "at": [18.03, 0.0005, 0], "material": "#a9854a r0.32 m1", "solid": false},
+      {"size": [36.1, 0.003, 0.04], "at": [0, 0.0015, -4.83], "material": "#a9854a r0.32 m1", "solid": false},
+      {"size": [36.1, 0.003, 0.04], "at": [0, 0.0015, 4.83], "material": "#a9854a r0.32 m1", "solid": false},
+      {"size": [0.04, 0.003, 9.62], "at": [-18.03, 0.0015, 0], "material": "#a9854a r0.32 m1", "solid": false},
+      {"size": [0.04, 0.003, 9.62], "at": [18.03, 0.0015, 0], "material": "#a9854a r0.32 m1", "solid": false},
       {"size": [1.5, 0.003, 9.8], "at": [0, 0, 0], "material": "marble_green", "solid": false},
-      {"size": [0.04, 0.0035, 9.7], "at": [-0.85, 0, 0], "material": "#a9854a r0.32 m1", "solid": false},
-      {"size": [0.04, 0.0035, 9.7], "at": [0.85, 0, 0], "material": "#a9854a r0.32 m1", "solid": false}
+      {"size": [0.04, 0.0045, 9.7], "at": [-0.85, 0, 0], "material": "#a9854a r0.32 m1", "solid": false},
+      {"size": [0.04, 0.0045, 9.7], "at": [0.85, 0, 0], "material": "#a9854a r0.32 m1", "solid": false}
     ]},
     "raised_letters": {"script": "res://game/props/raised_letters.gd", "boxes": [
     ]}

@@ -86,9 +86,9 @@ def define(g):
     add("deep_sail", [tube([[-1.6, 0, .08], [1.6, .05, .08]], .035, WOOD, sides=8), *[b(3.0, .13, .16 - i * .02, 0, -.12 - i * .1, .08, "#8d8468 r0.98", .05) for i in range(3)], *[tube([[x, .06, .03], [x, .06, .16], [x, -.36, .17], [x, -.36, .02]], .01, "#7d6a48 r0.95", sides=5) for x in (-1.1, -.3, .5, 1.2)]], merge=True)
 
 
-SIGNS = [("quay_a", 7.86, 6.2, -90, "LODGE  ↓  bridge\nBOATS  →\nCISTERN  ←\nPUMPS  →"), ("long_a", 38.2, 8.56, 0, "CISTERN  ←\nFAR STAIR  ←"), ("long_b", 30.4, 15.44, 180, "LOCK No. 1  →\nSUMP  ←"), ("pumps", -28.4, 8.56, 0, "PUMPS"),
-         ("mid", -14.96, -7.6, -90, "PASSAGE →\nto CISTERN"), ("north", -23.8, -18.96, 180, "PUMPS"), ("well", -5.1, -11.84, 0, "OLD CELLARS\nmind the stair"), ("lodge", -8.0, 18.24, 180, "KEEPER"), ("boat", 4.0, 15.44, 180, "BOATHOUSE"),
-         ("sump", 44.4, 15.44, 180, "SUMP  →"), ("cistern", 38.0, 4.24, 180, "QUAY  ←"), ("passage", 19.6, -9.36, 180, "LODGE and QUAY\nstraight on, left, left")]
+SIGNS = [("quay_a", 7.86, 6.2, -90, "LODGE  ↓  bridge\nBOATS  →\nCISTERN  ←\nPUMPS  →"), ("long_a", 36.9, 8.56, 0, "CISTERN  →\nFAR STAIR  →"), ("long_b", 30.75, 15.44, 180, "LOCK No. 1  →\nSUMP  ←"), ("pumps", -28.4, 8.56, 0, "PUMPS"),
+         ("mid", -14.96, -7.6, -90, "← PASSAGE\nto CISTERN"), ("north", -23.8, -18.96, 180, "PUMPS"), ("well", -5.1, -11.84, 0, "OLD CELLARS\nmind the stair"), ("lodge", -8.0, 18.24, 180, "KEEPER"), ("boat", 4.0, 15.44, 180, "BOATHOUSE"),
+         ("sump", 44.4, 15.44, 180, "SUMP  ←"), ("cistern", 38.0, 4.24, 180, "QUAY  ←"), ("passage", 19.6, -9.36, 180, "LODGE and QUAY\nstraight on, left, left")]
 DOCS = {
     "log": {"name": "keeper's log", "style": "letter", "size": [.24, .31], "pages": [
         [{"title": "Log of the Waterworks"}, {"small": "E. Hale, keeper"}, {"line": True}, {"text": "Mar. 3. Level good. Trimmed sixty lamps. Greased Sluice No. 2."}, {"text": "Mar. 9. The power failed in the whole city. The lamps here burn oil and stayed lit."}, {"text": "Mar. 10. Trimmed sixty-one lamps."}],

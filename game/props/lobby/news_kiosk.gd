@@ -62,7 +62,7 @@ func _build_shell() -> void:
 		cylinder(0.022, 1.3, Vector3(x, TOP + 0.65, 0.34), Lobby.BRASS)
 		box(Vector3(0.04, 2.3, 0.3), Vector3(x, 1.15, BACK), "wood")
 	# A green canopy, scalloped by its stripes.
-	box(Vector3(2.76, 0.05, 2.06), Vector3(0, 2.34, -0.55), "wood")
+	box(Vector3(2.752, 0.05, 2.052), Vector3(0, 2.34, -0.55), "wood")
 	box(Vector3(2.76, 0.3, 0.04), Vector3(0, 2.2, 0.46), Lobby.GREEN)
 	for x: float in [-1.36, 1.36]:
 		box(Vector3(0.04, 0.3, 2.0), Vector3(x, 2.2, -0.55), Lobby.GREEN)
@@ -127,13 +127,13 @@ func _build_rack() -> void:
 func _card_face(look: Array, parent: Node3D) -> Node3D:
 	var card := pivot(Vector3.ZERO, parent)
 	box(Vector3(0.15, 0.1, 0.0016), Vector3.ZERO, "#efe8d4 r0.8", card)
-	box(Vector3(0.14, 0.09, 0.0004), Vector3(0, 0, 0.0009), look[1], card)
-	box(Vector3(0.14, 0.022, 0.0004), Vector3(0, -0.034, 0.0011), look[2], card)
+	box(Vector3(0.14, 0.09, 0.0004), Vector3(0, 0, 0.0013), look[1], card)
+	box(Vector3(0.14, 0.022, 0.0004), Vector3(0, -0.034, 0.0021), look[2], card)
 	for i: int in 5:
 		var tall: float = [0.028, 0.045, 0.074, 0.04, 0.033][(i + int(look[4])) % 5]
-		box(Vector3(0.017, tall, 0.0004), Vector3((i - 2) * 0.026, -0.023 + tall / 2.0, 0.0013), look[3], card)
+		box(Vector3(0.017, tall, 0.0004), Vector3((i - 2) * 0.026, -0.023 + tall / 2.0, 0.0029), look[3], card)
 	Lobby.merge(card)
-	words(look[0], 0.0115, Vector3(0, -0.034, 0.0018), Color("f4ecd4"), "script", card)
+	words(look[0], 0.0115, Vector3(0, -0.034, 0.0034), Color("f4ecd4"), "script", card)
 	return card
 
 

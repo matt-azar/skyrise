@@ -244,9 +244,9 @@ def build(props, lights):
         ghost.add(prism(arch(2.75, 2.75, 3.9, 0.02), 0.3, x, -1.5, FAR - 0.7, "subway_brick", turn=[0, 90, 0]))
     for i in range(5):
         x = 173 + 6 * i
-        ghost.add(b(0.3, 0.4, 10.3, x, 0.6, 42.25, IRON), prism(arch(2.85, 1.0, 1.3, 0.15), 10.3, x + 3 if i < 4 else 171.4, 1.0, 42.25, GRIMY) if i < 4 else b(3, 0.1, 10.3, 171.4, 1.8, 42.25, GRIMY))
+        ghost.add(b(0.3, 0.4, 10.3, x, 0.6, 42.25, IRON), prism(arch(2.85, 1.0, 1.3, 0.15), 10.3, x + 3 if i < 4 else 171.4, 1.0, 42.25, GRIMY) if i < 4 else b(3, 0.1, 10.3, 171.403, 1.8, 42.25, GRIMY))
         add(P(f"ghost_column_{i}", "subway_column", x, 43.1, scale=0.92))
-    ghost.add(b(3, 0.1, 10.3, 198.6, 1.8, 42.25, GRIMY))
+    ghost.add(b(3, 0.1, 10.3, 198.597, 1.8, 42.25, GRIMY))
     # The black water.
     cross = Area("crossing", 213, 50)
     cross.add(s(26, 1.1, 2.0, 213, BED, FAR_EDGE - 1.0, "subway_platform"), b(26, 0.02, 0.12, 213, PLATFORM, FAR_EDGE - 0.06, STONE),
@@ -257,7 +257,7 @@ def build(props, lights):
         cross.add(cyl(0.5, 5.2, x, BED - 1.2, 55.5, IRON), b(0.4, 0.5, 17, x, 4.3, 56, IRON))
     cross.add(b(27, 0.2, 19, 213, 4.9, 57, "subway_brick"), b(0.3, 11, 19, 200, BED - 1.2, 57, "subway_brick"), b(0.3, 11, 19, 226, BED - 1.2, 57, "subway_brick"), b(27, 11, 0.3, 213, BED - 1.2, 66, "#1c1815 r0.95"),
               s(0.3, 9.9, 3.5, 226.1, BED, 49, "subway_brick"), s(0.3, 9.9, 3.5, 199.9, BED, 49, "subway_brick"),
-              b(0.4, 7.5, 5.9, 199.85, 1.8, 44.7, "subway_brick"), prism(arch(2.75, 2.75, 7.0, 0.02), 0.4, 226.1, -1.5, FAR - 0.7, "subway_brick", turn=[0, 90, 0]))
+              b(0.4, 7.5, 5.9, 199.85, 1.803, 44.7, "subway_brick"), prism(arch(2.75, 2.75, 7.0, 0.02), 0.4, 226.1, -1.5, FAR - 0.7, "subway_brick", turn=[0, 90, 0]))
     add(P("black_water", "subway_water", 213, 57, y=-4.75))
     # The terminus.
     end = Area("terminus", 267, 40)
@@ -321,11 +321,11 @@ def build(props, lights):
         shop.add(b(0.3, 0.5, 23.8, x, 2.6, 25, IRON), b(5.7, 0.1, 23.8, x - 3 if i < 5 else -76.4, 3.0, 25, "subway_brick"))
         if i in (1, 3, 5):
             shop.add(s(0.35, 6.7, 0.35, x, BED, 22.0, IRON), s(0.35, 6.7, 0.35, x, BED, 33.0, IRON))
-    for z in (27.12, 28.78): # The pit's lining, with the rails on its edges.
-        shop.add(b(19, 1.3, 0.16, -66.5, -5.4, z, GRIMY, solid=True))
+    for z in (27.123, 28.777): # The pit's lining, 3 mm out of the floor's edge, with the rails on its edges.
+        shop.add(b(19, 1.297, 0.16, -66.5, -5.4, z, GRIMY, solid=True))
     for z in (TRACK2 - 0.75, TRACK2 + 0.75):
         shop.add(b(21, 0.16, 0.075, -67.5, BED, z, STEEL), b(21, 0.05, 0.16, -67.5, BED, z, STEEL))
-    for x in (-76.08, -56.92):
+    for x in (-76.077, -56.923):
         shop.add(b(0.16, 1.28, 1.5, x, -5.4, TRACK2, GRIMY, solid=False))
     shop.add(s(0.12, 0.05, 0.05, -46.2, -0.3, 15, IRON), s(0.14, 3.9, 0.14, -46.1, BED, 17.4, IRON), s(0.14, 3.9, 0.14, -42.4, BED, 17.4, IRON))
     # Lamps.

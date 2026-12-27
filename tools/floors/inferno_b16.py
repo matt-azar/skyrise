@@ -24,7 +24,7 @@ def build():
     data = json.loads((R / "data/finale/b16.json").read_text())
     twig = data["twig"]
     scripts = {id: {"script": f"{HERE}{id}.gd", "boxes": []} for id in ("b16_scene", "b16_ledge", "b16_thorn", "b16_scree")}
-    stones = [(12, 2.9, 57.6, 205, 18.0, {}), (13, -2.5, 8.2, 115, 0.0, {"key_a": 0.45}), (14, -1.7, -12.4, 110, -0.3, {}), (15, -0.55, -24.0, 90, -0.33, {}), (16, -0.75, -47.0, 90, -0.33, {}), (17, -10.6, -69.6, 150, -128.05, {})]
+    stones = [(12, 2.3, 58.9, 235, 18.0, {}), (13, -2.5, 8.2, 115, 0.0, {"key_a": 0.45}), (14, -0.3, -12.4, 90, -0.3, {}), (15, -0.55, -24.0, 90, -0.33, {}), (16, -0.3, -47.0, 90, -0.33, {}), (17, -10.6, -69.6, 150, -128.05, {})]
     cantos = [P(f"canto_{n}", "finale_canto", x, z, yaw, y, part="inferno", canto=n, **more) for n, x, z, yaw, y, more in stones]
     level(-16, 40, [], [], [ground, P("scene", "b16_scene", 0, 0), gate(-16, -1, (0, 60.4), 180, 18.0, stone="#5c4a40"), gate(-16, 1, (-6.0, -66.0), 180, -128.0, stone="#5c4a40"),
                             P("act", "b16_ledge", 0, 0), P("thorn", "b16_thorn", 0, 0), P("scree", "b16_scree", 0, 0), *cantos], [], kinds=scripts)

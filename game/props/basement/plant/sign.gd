@@ -16,7 +16,7 @@ func _ready() -> void:
 	var tall := 0.34 if under.is_empty() else 0.46
 	var made := BowlingAssembly.new()
 	made.rounded(Vector3(wide + 0.05, tall + 0.05, 0.02), 0.008, Vector3(0, 0, 0.012), PlantKit.BRASS)
-	made.rounded(Vector3(wide, tall, 0.024), 0.01, Vector3(0, 0, 0.014), paint[0])
+	made.rounded(Vector3(wide, tall, 0.022), 0.01, Vector3(0, 0, 0.015), paint[0]) # Its back stays inside the brass: some hang free.
 	made.box(Vector3(wide - 0.07, 0.008, 0.002), Vector3(0, tall / 2.0 - 0.035, 0.027), paint[1])
 	made.box(Vector3(wide - 0.07, 0.008, 0.002), Vector3(0, 0.035 - tall / 2.0, 0.027), paint[1])
 	var room := (wide - 0.2) / Lettering.font("deco").get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 64).x * 64.0

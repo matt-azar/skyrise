@@ -145,7 +145,7 @@ PLACES=[T("player_1","sec_tapes_player",-19.4,-1.3,90),T("player_2","sec_tapes_p
   T("labeler","sec_tapes_labeler",-19.42,-4.3,90),T("splicer","sec_tapes_splicer",-19.42,-6.7,90),T("machines","sec_tapes_machines",-19.42,-9.3,90),
   T("lamp_splicer","sec_tapes_lamp",-19.5,-7.35,90,.8),T("lamp_index","sec_tapes_lamp",*polar(14.86,163.6),-74,1.16),
   T("sorting","sec_tapes_sorting",-15.9,-7.6,80),T("sort_stool","sec_tapes_stool",-15.0,-8.0,90),
-  T("crates_s","sec_tapes_crates",-6.1,14.0,-82),T("crates_n","sec_tapes_crates",-6.1,-14.0,-98),
+  T("crates_s","sec_tapes_crates",-6.9,14.0,-90),T("crates_n","sec_tapes_crates",-6.9,-14.0,-90),
   T("files_1","sec_tapes_files",*behind(148.2-3.3,.6)),T("files_2","sec_tapes_files",*behind(148.2-5.2,.6)),T("files_3","sec_tapes_files",*behind(148.2-7.1,.6)),
   T("clock","wall_clock",-14.6,0,-90,2.65),
   T("trolley","sec_tapes_trolley",-16.6,-11.2,70),

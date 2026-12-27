@@ -579,7 +579,7 @@ def place():
     props += [P("tiring_book", T + "desk", 5.4, -12.9), P("tiring_book_candle_0", T + "candle", 5.12, -13.17, 0, 1.27), P("tiring_book_candle_1", T + "candle", 5.7, -13.17, 0, 1.27),
               P("tiring_pigeonholes", T + "pigeonholes", 6.6, -14.55), P("tiring_prompter_stool", "rome_stool", 6.5, -12.6, 70), notice("tiring_rules", 7.72, -11.55, -90, 1.62, "rules"), P("tiring_prompt_rope", T + "rope", 4.3, -14.3)]
     # On the wall that backs onto the elevator: the board, more parts, and a bench under it.
-    props += [P("tiring_parts", T + "pigeonholes", 4.6, -5.45, 180), P("tiring_wall_bench", T + "bench", 0.7, -5.4, 180), notice("tiring_cast_wall", 0.35, -5.24, 180, 1.62, "cast"), notice("tiring_rules_two", 1.35, -5.24, 180, 1.62, "rules"),
+    props += [P("tiring_parts", T + "pigeonholes", 4.6, -5.45, 180), P("tiring_wall_bench", T + "bench", 0.7, -5.4, 180), notice("tiring_cast_wall", 0.35, -5.24, 180, 1.62, "cast"), notice("tiring_rules_two", 1.02, -5.24, 180, 1.62, "rules"),
               P("tiring_wall_curtain", T + "curtain_canvas", -1.5, -5.3, 180)]
     props += [paper("tiring_roll_casca", 4.25, -5.5, 172, 1.99, "rome_tiring/roll_casca")]
     props.pop() # Too high to read there: the rolls are on the players' table.
@@ -614,7 +614,7 @@ def place():
               small("tiring_drum_sign", 17.0, 5.6, 0, 0.765, "Strike the great drum", "The drum gives the signal for the battle.", noise="rome_tiring_drum", pitch=0.7, size=[0.9, 0.9, 0.1], at=[0, 0, 0.38]),
               small("tiring_beets", 12.6, 9.0, 90, 0.87, "Smell the beets", "The beets smell of earth. They are boiled for the stage blood.", noise="rome_tiring_cloth", pitch=1.8, size=[0.36, 0.2, 0.26], at=[-0.27, 0.07, 0.14]), P("tiring_makers_stool", "rome_stool", 13.4, 9.3, 90), P("tiring_makers_candle", T + "candle", 12.42, 8.3, 90, 0.87),
               P("tiring_banner_2", T + "banner_sun", 11.6, 4.6, 0, 4.4), P("tiring_banner_3", T + "banner_laurel", 11.6, -6.5, 0, 4.4), P("tiring_banner_4", T + "banner_sun", 11.0, 10.6, 0, 4.4), P("tiring_rug_players", T + "rug", 16.2, 1.6), P("tiring_shields_wardrobe", T + "shields", 19.68, -8.6, -90, 1.9), P("tiring_prop_flats", T + "flats", 19.8, 7.3, -90),
-              P("tiring_trunk", T + "pile", 18.9, -14.2, 180), P("tiring_wardrobe_flats", T + "flats", 9.3, -14.78, 0)]
+              P("tiring_trunk", T + "pile", 19.32, -14.2, 180), P("tiring_wardrobe_flats", T + "flats", 9.3, -14.78, 0)]
     # Names on the beams.
     props += [carve("tiring_sign_wardrobe", 14.6, -6.36, 0, 4.57, "WARDROBE", 0.2, material=GILT), carve("tiring_sign_players", 14.6, 4.46, 180, 4.57, "PLAYERS", 0.2, material=GILT), carve("tiring_sign_properties", 14.6, 4.74, 0, 4.57, "PROPERTIES", 0.2, material=GILT),
               carve("tiring_sign_players_north", 14.6, -6.64, 180, 4.57, "WARDROBE", 0.2, material=GILT)]

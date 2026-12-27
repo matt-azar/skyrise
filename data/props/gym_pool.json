@@ -235,7 +235,7 @@
       {"size": [0.2, 3.94, 0.012], "at": [10.5, 0, -12.706], "material": "gym_tile_cobalt", "solid": false},
       {"size": [0.2, 3.94, 0.012], "at": [18.2, 0, -12.706], "material": "gym_tile_cobalt", "solid": false},
       {"size": [7.5, 0.08, 9.5], "at": [14.35, 2.6, 7.75], "material": "gym_pool_tile", "solid": false},
-      {"size": [7.9, 0.2, 8.5], "at": [14.35, 2.4, 8.4515], "material": "#9a9d9f r0.9", "solid": false},
+      {"size": [7.9, 0.2, 8.5], "at": [14.35, 2.398, 8.4515], "material": "#9a9d9f r0.9", "solid": false},
       {"size": [7.9, 0.28, 9.6], "at": [14.35, 2.4, 7.8], "material": "none"},
       {"size": [7.5, 0.1, 9.5], "at": [14.35, 0.18, -7.75], "material": "gym_pool_tile", "solid": false},
       {"size": [7.9, 0.28, 9.6], "at": [14.35, 0, -7.8], "material": "none"},
@@ -413,7 +413,7 @@
       {"size": [0.6, 0.9, 0.01], "at": [0, 0, 0.78], "material": "chrome", "radius": 0.03, "solid": false, "shape": "tube", "points": [[-0.3, 0.9, 0], [0.3, 0.9, 0]], "sides": 8}
     ]},
     "gym_pool_platform": {"merge": true, "script": "res://game/props/gym/pool_platform.gd", "boxes": [
-      {"size": [1.5, 0.18, 2.5], "at": [0, -0.18, -1.15], "material": "#f1ece0 r0.35"},
+      {"size": [1.5, 0.18, 2.5], "at": [0, -0.182, -1.15], "material": "#f1ece0 r0.35"},
       {"size": [1.52, 0.09, 2.42], "at": [0, -0.135, -1.21], "material": "#1f57b8 r0.5", "solid": false},
       {"size": [1.36, 0.012, 2.3], "at": [0, 0, -1.2], "material": "#12336e r0.95", "solid": false},
       {"size": [1.36, 0.004, 0.1], "at": [0, 0.0125, -2.26], "material": "#f1ece0 r0.35", "solid": false},

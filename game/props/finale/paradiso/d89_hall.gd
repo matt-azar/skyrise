@@ -211,6 +211,10 @@ func _add_reliefs() -> void:
 	marble.set_shader_parameter(&"rim", 0.35)
 	var frame_mesh := mesh("d89_things", "niche")
 	var field_mesh := mesh("d89_things", "field")
+	var skirt := CylinderMesh.new() # The floor is a bowl, so it falls away in front of a niche.
+	skirt.top_radius = 1.66
+	skirt.bottom_radius = 1.66
+	skirt.height = 0.4
 	var n := 0
 	for i: int in 12:
 		if i % 6 == 0:
@@ -220,6 +224,7 @@ func _add_reliefs() -> void:
 		niche.rotation.y = -turn
 		niche.scale = Vector3.ONE * 1.12
 		part(frame_mesh, Vector3.ZERO, niche).material_override = frame
+		part(skirt, Vector3.DOWN * skirt.height / 2.0, niche).material_override = frame
 		part(field_mesh, Vector3.ZERO, niche).material_override = lapis
 		var who: Array = RELIEFS[n]
 		for k: int in who.size():

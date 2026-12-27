@@ -33,7 +33,7 @@ func _ready() -> void:
 	var frame: Array = []
 	for side: float in [-1.0, 1.0]:
 		frame.append([LabTalksKit.box(Vector3(SIZE.x + 0.12, 0.05, 0.03), LabTalksKit.ALUMINUM), MIDDLE + Vector3(0, side * (SIZE.y / 2.0 + 0.02), 0.082)])
-		frame.append([LabTalksKit.box(Vector3(0.05, SIZE.y, 0.03), LabTalksKit.ALUMINUM), MIDDLE + Vector3(side * (SIZE.x / 2.0 + 0.025), 0, 0.082)])
+		frame.append([LabTalksKit.box(Vector3(0.05, SIZE.y, 0.03), LabTalksKit.ALUMINUM), MIDDLE + Vector3(side * (SIZE.x / 2.0 + 0.023), 0, 0.082)])
 		for i: int in 6:
 			frame.append([LabTalksKit.pipe(0.012, 0.004, LabTalksKit.STEEL, 8), LabTalksKit.at((i - 2.5) * 0.48, MIDDLE.y + side * (SIZE.y / 2.0 + 0.02), 0.099, Vector3(PI / 2.0, 0, 0))])
 	# The blind's roller and brackets.

@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/props.schema.json",
   "props": {
-    "lab_life_habitat": {"merge": true, "script": "res://game/props/secret_lab/life_front.gd", "models": [{"scene": "res://art/models/fern_02/fern_02.gltf", "at": [-2.75, 0, 1.95], "turn": [0, 20, 0], "scale": 1.1, "only": ["fern_02_a"]}, {"scene": "res://art/models/fern_02/fern_02.gltf", "at": [2.75, 0, 0.1], "turn": [0, 140, 0], "scale": 0.95, "only": ["fern_02_a"]}, {"scene": "res://art/models/fern_02/fern_02.gltf", "at": [-0.95, 0, 2], "turn": [0, 75, 0], "scale": 0.8, "only": ["fern_02_d"]}, {"scene": "res://art/models/fern_02/fern_02.gltf", "at": [0.35, 0, 1.9], "turn": [0, 210, 0], "scale": 0.75, "only": ["fern_02_a"]}, {"scene": "res://art/models/fern_02/fern_02.gltf", "at": [2.35, 0, -1.95], "turn": [0, 300, 0], "scale": 0.85, "only": ["fern_02_a"]}, {"scene": "res://art/models/fern_02/fern_02.gltf", "at": [-1.05, 0, -1.95], "turn": [0, 45, 0], "scale": 0.6, "only": ["fern_02_d"]}], "boxes": [
+    "lab_life_habitat": {"merge": true, "script": "res://game/props/secret_lab/life_front.gd", "models": [{"scene": "res://art/models/fern_02/fern_02.gltf", "at": [-3.1262, 0, 0.9163], "turn": [0, 20, 0], "scale": 1.1, "only": ["fern_02_a"]}, {"scene": "res://art/models/fern_02/fern_02.gltf", "at": [2.1394, 0, 0.8277], "turn": [0, 140, 0], "scale": 0.95, "only": ["fern_02_a"]}, {"scene": "res://art/models/fern_02/fern_02.gltf", "at": [-1.9298, 0, 2.5657], "turn": [0, 75, 0], "scale": 0.8, "only": ["fern_02_d"]}, {"scene": "res://art/models/fern_02/fern_02.gltf", "at": [0.725, 0, 2.5495], "turn": [0, 210, 0], "scale": 0.75, "only": ["fern_02_a"]}, {"scene": "res://art/models/fern_02/fern_02.gltf", "at": [3.0861, 0, -2.375], "turn": [0, 300, 0], "scale": 0.85, "only": ["fern_02_a"]}, {"scene": "res://art/models/fern_02/fern_02.gltf", "at": [-1.8985, 0, -1.95], "turn": [0, 45, 0], "scale": 0.6, "only": ["fern_02_d"]}], "boxes": [
       {"size": [6.2, 0.12, 0.1], "at": [0, 0, -2.2], "material": "#e4dfcd r0.4"},
       {"size": [6.2, 0.09, 0.09], "at": [0, 2.45, -2.2], "material": "#b9bcbd r0.35 m0.85"},
       {"size": [0.1, 0.12, 1.65], "at": [-3.05, 0, -1.375], "material": "#e4dfcd r0.4"},
@@ -94,13 +94,13 @@
     ]},
     "lab_life_tent": {"merge": true, "boxes": [
       {"size": [0.012, 1.0102, 1.25], "at": [-0.265, -0.0751, 0], "material": "#6d6c4c r0.95", "turn": [0, 0, -31.644659037092563], "solid": false},
-      {"size": [0.016, 1.0001, 0.02], "at": [-0.265, -0.0751, 0.02], "material": "#5c5b40 r0.95", "turn": [0, 0, -31.644659037092563], "solid": false},
+      {"size": [0.016, 1.0001, 0.02], "at": [-0.265, -0.07, 0.02], "material": "#5c5b40 r0.95", "turn": [0, 0, -31.644659037092563], "solid": false},
       {"size": [0.03, 0.9597, 0.16], "at": [-0.305, -0.0851, 0.675], "material": "#77765a r0.95", "turn": [0, 38, -31.644659037092563], "solid": false},
       {"size": [0.014, 0.11, 0.014], "at": [-0.56, 0, -0.625], "material": "#8a6440 r0.6", "turn": [0, 0, -18], "solid": false, "shape": "lathe", "points": [[0, 0], [0.007, 0], [0.007, 0.11], [0, 0.11]], "sides": 8},
       {"size": [0.014, 0.11, 0.014], "at": [-0.56, 0, 0], "material": "#8a6440 r0.6", "turn": [0, 0, -18], "solid": false, "shape": "lathe", "points": [[0, 0], [0.007, 0], [0.007, 0.11], [0, 0.11]], "sides": 8},
       {"size": [0.014, 0.11, 0.014], "at": [-0.56, 0, 0.625], "material": "#8a6440 r0.6", "turn": [0, 0, -18], "solid": false, "shape": "lathe", "points": [[0, 0], [0.007, 0], [0.007, 0.11], [0, 0.11]], "sides": 8},
       {"size": [0.012, 1.0102, 1.25], "at": [0.265, -0.0751, 0], "material": "#6d6c4c r0.95", "turn": [0, 0, 31.644659037092563], "solid": false},
-      {"size": [0.016, 1.0001, 0.02], "at": [0.265, -0.0751, 0.02], "material": "#5c5b40 r0.95", "turn": [0, 0, 31.644659037092563], "solid": false},
+      {"size": [0.016, 1.0001, 0.02], "at": [0.265, -0.07, 0.02], "material": "#5c5b40 r0.95", "turn": [0, 0, 31.644659037092563], "solid": false},
       {"size": [0.03, 0.9597, 0.16], "at": [0.305, -0.0851, 0.675], "material": "#77765a r0.95", "turn": [0, -38, 31.644659037092563], "solid": false},
       {"size": [0.014, 0.11, 0.014], "at": [0.56, 0, -0.625], "material": "#8a6440 r0.6", "turn": [0, 0, 18], "solid": false, "shape": "lathe", "points": [[0, 0], [0.007, 0], [0.007, 0.11], [0, 0.11]], "sides": 8},
       {"size": [0.014, 0.11, 0.014], "at": [0.56, 0, 0], "material": "#8a6440 r0.6", "turn": [0, 0, 18], "solid": false, "shape": "lathe", "points": [[0, 0], [0.007, 0], [0.007, 0.11], [0, 0.11]], "sides": 8},

@@ -121,7 +121,7 @@ def place():
         loft.append({**P(f"glass_round_{i}", "cathedral_glass_round", 19.62, z, -90, high, picture=SHOP + "roundel" if i % 2 else ("rose", "rose", "north", "north")[i], at=[0, .22, 0], width=.42, height=.42, cell=[0, 0, 1, 1] if i % 2 else [.395, .395, .21, .21] if i == 0 else [.335, .115, .33, .202], glow=1.1, open=True, round=True), "storey": GALLERIES})
     y = .762
     loft += [paper("glass_letter_a", 19.12, 4.24, 176, y, "cathedral_glass/letter_cobalt", GALLERIES), paper("glass_letter_b", 18.86, 4.3, 190, y, "cathedral_glass/letter_ruby", GALLERIES), paper("glass_letter_c", 19.42, 4.36, 168, y + .001, "cathedral_glass/reply", GALLERIES),
-             paper("glass_order", 19.72, -5.62, -90, 1.62, "cathedral_glass/how", GALLERIES, standing=True, fixed=True)]
+             paper("glass_order", 19.838, -6.3, -90, 1.62, "cathedral_glass/how", GALLERIES, standing=True, fixed=True)]
     wall = SOUTH_FACE - .1
     museum = on(GALLERIES,
         *[P(f"glass_settle_{i}", "cathedral_glass_settle", x, 14.58, 180) for i, x in enumerate((-11.0, -7.6, -3.8, 0, 3.8, 7.6, 17.9))],

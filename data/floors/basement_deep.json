@@ -207,7 +207,7 @@
     {"id": "ring3_e_1", "from": [20, -0.8], "to": [20, 15], "material": "deep_ashlar", "thickness": 0.8, "height": 2.8},
     {"id": "foot_w_0", "from": [-9, -18.8], "to": [-9, -15], "material": "deep_ashlar", "thickness": 0.3, "height": 3.7},
     {"id": "foot_e_0", "from": [3, -18.8], "to": [3, -15], "material": "deep_ashlar", "thickness": 0.3, "height": 3.7},
-    {"id": "foot_n_0", "from": [-9, -18.8], "to": [3, -18.8], "material": "deep_ashlar", "thickness": 0.3, "height": 3.7},
+    {"id": "foot_n_0", "from": [-9, -18.8], "to": [3, -18.8], "material": "deep_ashlar", "thickness": 0.304, "height": 3.7},
     {"id": "glass_n_0", "from": [20, -7], "to": [22.05, -7], "material": "deep_brick", "thickness": 0.3, "height": 2.8},
     {"id": "glass_s_0", "from": [20, 3], "to": [22.05, 3], "material": "deep_brick", "thickness": 0.3, "height": 2.8},
     {"id": "squeeze_n_0", "from": [-26, -3.8], "to": [-20, -3.8], "material": "deep_rock", "thickness": 0.3, "height": 2.4},
@@ -708,15 +708,15 @@
     {"id": "bottle_4", "kind": "deep_bottle", "at": [31, 24.6], "set": {"note": "bottle_4"}, "y": 0.6, "storey": 1},
     {"id": "bottle_5", "kind": "deep_bottle", "at": [-37.8, 20.4], "set": {"note": "bottle_5"}, "y": 0.6, "storey": 1},
     {"id": "sign_quay_a", "kind": "deep_sign", "at": [7.86, 6.2], "yaw": -90, "set": {"text": "LODGE  \u2193  bridge\nBOATS  \u2192\nCISTERN  \u2190\nPUMPS  \u2192"}, "y": 2.05, "storey": 1},
-    {"id": "sign_long_a", "kind": "deep_sign", "at": [38.2, 8.56], "set": {"text": "CISTERN  \u2190\nFAR STAIR  \u2190"}, "y": 2.05, "storey": 1},
-    {"id": "sign_long_b", "kind": "deep_sign", "at": [30.4, 15.44], "yaw": 180, "set": {"text": "LOCK No. 1  \u2192\nSUMP  \u2190"}, "y": 2.05, "storey": 1},
+    {"id": "sign_long_a", "kind": "deep_sign", "at": [36.9, 8.56], "set": {"text": "CISTERN  \u2192\nFAR STAIR  \u2192"}, "y": 2.05, "storey": 1},
+    {"id": "sign_long_b", "kind": "deep_sign", "at": [30.75, 15.44], "yaw": 180, "set": {"text": "LOCK No. 1  \u2192\nSUMP  \u2190"}, "y": 2.05, "storey": 1},
     {"id": "sign_pumps", "kind": "deep_sign", "at": [-28.4, 8.56], "set": {"text": "PUMPS"}, "y": 2.05, "storey": 1},
-    {"id": "sign_mid", "kind": "deep_sign", "at": [-14.96, -7.6], "yaw": -90, "set": {"text": "PASSAGE \u2192\nto CISTERN"}, "y": 2.05, "storey": 1},
+    {"id": "sign_mid", "kind": "deep_sign", "at": [-14.96, -7.6], "yaw": -90, "set": {"text": "\u2190 PASSAGE\nto CISTERN"}, "y": 2.05, "storey": 1},
     {"id": "sign_north", "kind": "deep_sign", "at": [-23.8, -18.96], "yaw": 180, "set": {"text": "PUMPS"}, "y": 2.05, "storey": 1},
     {"id": "sign_well", "kind": "deep_sign", "at": [-5.1, -11.84], "set": {"text": "OLD CELLARS\nmind the stair"}, "y": 1.7, "storey": 1},
     {"id": "sign_lodge", "kind": "deep_sign", "at": [-8, 18.24], "yaw": 180, "set": {"text": "KEEPER"}, "y": 2.05, "storey": 1},
     {"id": "sign_boat", "kind": "deep_sign", "at": [4, 15.44], "yaw": 180, "set": {"text": "BOATHOUSE"}, "y": 2.05, "storey": 1},
-    {"id": "sign_sump", "kind": "deep_sign", "at": [44.4, 15.44], "yaw": 180, "set": {"text": "SUMP  \u2192"}, "y": 2.05, "storey": 1},
+    {"id": "sign_sump", "kind": "deep_sign", "at": [44.4, 15.44], "yaw": 180, "set": {"text": "SUMP  \u2190"}, "y": 2.05, "storey": 1},
     {"id": "sign_cistern", "kind": "deep_sign", "at": [38, 4.24], "yaw": 180, "set": {"text": "QUAY  \u2190"}, "y": 2.05, "storey": 1},
     {"id": "sign_passage", "kind": "deep_sign", "at": [19.6, -9.36], "yaw": 180, "set": {"text": "LODGE and QUAY\nstraight on, left, left"}, "y": 1.7, "storey": 1},
     {"id": "sign_old", "kind": "deep_sign", "at": [0, 4.72], "yaw": 180, "set": {"text": "OLD FOOTINGS\nlow ceiling", "high": 0.13}, "y": 1.75},
@@ -1033,10 +1033,10 @@
     {"id": "stair_north", "at": [1, -17.75], "yaw": 90, "width": 1.7, "rise": 4, "run": 6.4, "material": "deep_ashlar", "rail": "metal_dark"},
     {"id": "stair_pump", "at": [-38.5, 3.6], "yaw": -90, "width": 2, "rise": 4, "run": 6.4, "material": "deep_ashlar", "rail": "metal_dark"},
     {"id": "stair_lost", "at": [-38.5, 31.3], "yaw": -90, "width": 2, "rise": 4, "run": 6.4, "material": "deep_ashlar", "rail": "metal_dark"},
-    {"id": "stair_last", "at": [2.6, 17.1], "yaw": -90, "width": 2.2, "rise": 6, "run": 9.4, "material": "deep_ashlar", "y": -6.0, "rails": "none"}
+    {"id": "stair_last", "at": [2.597, 17.1], "yaw": -90, "width": 2.2, "rise": 6, "run": 9.4, "material": "deep_ashlar", "y": -6.0, "rails": "none"}
   ],
   "landings": [
-    {"id": "last_landing", "rect": [-2.4, 14.6, 2.62, 18.4], "y": -6.0, "material": "deep_ashlar"}
+    {"id": "last_landing", "rect": [-2.4, 14.6, 2.62, 18.4], "y": -5.998, "material": "deep_ashlar"}
   ],
   "rails": [
     {"id": "rail_north_a", "from": [-5.4, -18.65], "to": [1.2, -18.65], "material": "metal_dark", "storey": 1},

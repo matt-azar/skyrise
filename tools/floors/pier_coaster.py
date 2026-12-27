@@ -144,7 +144,8 @@ def timber():
                     knee = foot + (top - foot) * max(0, 1 - 0.8 / top[1])
                     parts.append(member(knee, top - way * 0.8, 0.09, 0.12, PAINT, np.cross(way, [0, 1, 0])))
             odd = dice.random()
-            parts.append(member(foot, top, 0.15, 0.15, BARE if odd < 0.07 else PAINT, out))
+            aside = np.array([1.0, 0, 1.0]) * (side * 0.0012 + (k % 2) * 0.0035) # Legs that stand together must not share a plane.
+            parts.append(member(foot + aside, top + aside, 0.15, 0.15, BARE if odd < 0.07 else PAINT, out))
             f = foot - MID
             parts.append(b(0.34, 0.16, 0.34, f[0], 0, f[2], BARE))
             x, y, z = (foot + (top - foot) * min(1, 1.1 / top[1])) - MID
@@ -171,11 +172,12 @@ def brace(parts, fa, ta, fc, tc, flat, own, cross):
     levels = [y for y in LEVELS if y < top - 0.7] + [top]
     if top < 1.0:
         return
-    def nail(p, q, deep, material):
+    def nail(p, q, deep, material, proud=0.0): # `proud` keeps crossing boards out of one plane.
         points = line(p, q)
         walks = (points[:, 1] < 2.5) & ~fenced(points)
         if not walks.any() and clear(points, own) and stands_high(points):
-            parts.append(member(p, q, 0.05, deep, material, flat, stretch=0.24))
+            face = np.array([flat[0], 0, flat[2]]) / math.hypot(flat[0], flat[2]) * proud
+            parts.append(member(p + face, q + face, 0.05, deep, material, flat, stretch=0.24))
     for n, y in enumerate(levels):
         odd = dice.random()
         if n and odd > 0.03:
@@ -183,8 +185,8 @@ def brace(parts, fa, ta, fc, tc, flat, own, cross):
         if n:
             lo = levels[n - 1]
             ways = [((fa, ta), (fc, tc)), ((fc, tc), (fa, ta))]
-            for (f1, t1), (f2, t2) in ways if cross else ways[(own // 9 + n) % 2:][:1]:
-                nail(on_(f1, t1, lo), on_(f2, t2, y), 0.12, BARE if dice.random() < 0.08 else PAINT)
+            for proud, ((f1, t1), (f2, t2)) in zip((0.002, -0.002), ways if cross else ways[(own // 9 + n) % 2:][:1]):
+                nail(on_(f1, t1, lo), on_(f2, t2, y), 0.12, BARE if dice.random() < 0.08 else PAINT, proud)
 
 
 def stands_high(points):
@@ -319,7 +321,7 @@ def car(first, last):
     """One car, on top of the rails and facing -Z. The bars that hold people in are made by the script."""
     side = [[-0.92, 0.2], [0.9, 0.2], [0.94, 0.5], [0.72, 0.72], [0.45, 0.6], [0.12, 0.56], [-0.02, 0.86], [-0.14, 0.9], [-0.3, 0.6], [-0.74, 0.56], [-0.86, 0.9], [-0.95, 0.88]]
     out = [prism(side, 0.05, x, 0, 0, CAR["teal"], turn=[0, 90, 0]) for x in (-0.56, 0.56)]
-    out += [prism([[z * 0.985, y + 0.012] for z, y in side], 0.02, x, 0, 0, CAR["cream"], turn=[0, 90, 0]) for x in (-0.545, 0.545)]
+    out += [prism([[z * 0.985, y + 0.012] for z, y in side], 0.02, x, 0, 0, CAR["cream"], turn=[0, 90, 0]) for x in (-0.5475, 0.5475)] # Its inner face stays inside the teal, or the two flicker.
     out += [b(1.12, 0.05, 1.84, 0, 0.2, 0, DARK), b(1.07, 0.42, 0.05, 0, 0.24, -0.9, CAR["teal"])]
     for z in SEATROWS:
         out += [b(1.04, 0.12, 0.44, 0, 0.42, z, LEATHER, r=0.045), b(1.04, 0.5, 0.11, 0, 0.5, z + 0.25, LEATHER, r=0.045, turn=[9, 0, 0]), b(1.04, 0.2, 0.36, 0, 0.23, z + 0.02, DARK),
@@ -395,7 +397,7 @@ def write_line():
 
 def place():
     write_line()
-    whole = [P(f"coaster_{k.removeprefix('pier_coaster_')}", k, MID[0], MID[2], 0, 0) for k in PROPS if any(w in k for w in ("timber", "catwalk", "fence", "platform", "ride"))]
+    whole = [P(f"coaster_{k.removeprefix('pier_coaster_')}", k, *(MID[[0, 2]] + (0.002 if k.endswith("fence_south") else 0)), 0, 0) for k in PROPS if any(w in k for w in ("timber", "catwalk", "fence", "platform", "ride"))]
     props = whole + [
         P("coaster_levers", "pier_coaster_levers", -10.75, 5.0, -90, DECK),
         P("coaster_photo", "pier_coaster_photo", -12.2, 9.95, 90),

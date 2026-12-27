@@ -162,7 +162,7 @@ def climb():
         z = z0 + tread * (i + 0.5)
         tall = steps - i
         for k in range(tall): # Only the ends of the lower ones show.
-            parts += book(0.86 + 0.05 * math.sin(i * 3 + k * 5), up, 0.42, 0.02 * math.sin(i + k * 4), k * up, z - 0.04, i * 2 + k, 2.5 * math.sin(i * 2.3 + k * 1.7))
+            parts += book(0.86 + 0.05 * math.sin(i * 3 + k * 5), up, 0.42, 0.02 * math.sin(i + k * 4), k * up + (i + 1) % 2 * 0.002, z - 0.04, i * 2 + k, 2.5 * math.sin(i * 2.3 + k * 1.7))
         if tall > 1:
             parts.append(hit(0.84, (tall - 1) * up, tread, 0, 0, z))
     return parts + [ramp(0.9, rise, steps * tread, z0)]

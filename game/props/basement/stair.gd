@@ -123,11 +123,11 @@ func _front(y: float) -> void:
 	for side: float in [-1.0, 1.0]:
 		_solid_box("Front", Vector3(wide, TALL, THICK), Vector3(side * (0.5 + wide / 2.0), y + TALL / 2.0, -THICK / 2.0), wall)
 	_solid_box("Lintel", Vector3(1.0, TALL - 2.1, THICK), Vector3(0, y + 2.1 + (TALL - 2.1) / 2.0, -THICK / 2.0), wall)
-	if y < 0.0: # Between the lower door's wall and the upper landing.
-		_solid_box("Over", Vector3((HALF + THICK) * 2.0, DROP - TALL, THICK), Vector3(0, y + (DROP + TALL) / 2.0, -THICK / 2.0), wall)
+	if y < 0.0: # Between the lower door's wall and the upper landing, a little under its floor.
+		_solid_box("Over", Vector3((HALF + THICK) * 2.0, DROP - TALL - 0.004, THICK - 0.002), Vector3(0, y + (DROP + TALL) / 2.0 - 0.002, -THICK / 2.0 - 0.001), wall)
 	for side: float in [-1.0, 1.0]:
 		box(Vector3(0.06, 2.16, THICK + 0.05), Vector3(side * 0.52, y + 1.08, -THICK / 2.0), trim)
-	box(Vector3(1.1, 0.06, THICK + 0.05), Vector3(0, y + 2.13, -THICK / 2.0), trim)
+	box(Vector3(1.1, 0.06, THICK + 0.05), Vector3(0, y + 2.127, -THICK / 2.0), trim)
 
 
 ## A flight down or up from `at`, the edge of a landing, going toward -Z.

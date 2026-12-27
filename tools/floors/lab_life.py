@@ -118,7 +118,7 @@ def tent():
     out = []
     for k in (-1, 1):
         out += [b(0.012, side, d, k * w / 4, h / 2 - side / 2, 0, CANVAS, turn=[0, 0, k * slope]),
-                b(0.016, side * 0.99, 0.02, k * w / 4, h / 2 - side / 2, 0.02, "#5c5b40 r0.95", turn=[0, 0, k * slope]),
+                b(0.016, side * 0.99, 0.02, k * w / 4, h / 2 - side * 0.495, 0.02, "#5c5b40 r0.95", turn=[0, 0, k * slope]),
                 b(0.03, side * 0.95, 0.16, k * (w / 4 + 0.04), h / 2 - side / 2 - 0.01, d / 2 + 0.05, "#77765a r0.95", turn=[0, k * -38, k * slope])] # Flaps tied back
         for z in (-d / 2, 0, d / 2):
             out += [cyl(0.014, 0.11, k * (w / 2 + 0.03), 0, z, OAK, turn=[0, 0, k * 18])]
@@ -344,6 +344,12 @@ def drawings():
     return out
 
 
+def fern(x, z, yaw, size, part):
+    """One fern of the four in the model, which stand 1 m apart there, set down at x, z."""
+    away, a = {"fern_02_a": (0, 1), "fern_02_b": (0, 0), "fern_02_c": (1, 0), "fern_02_d": (1, 1)}[part], math.radians(yaw)
+    return model("fern_02", x - size * (away[0] * math.cos(a) + away[1] * math.sin(a)), 0, z - size * (away[1] * math.cos(a) - away[0] * math.sin(a)), yaw, scale=size, only=[part])
+
+
 def pipes():
     """Ducts and pipes under the laboratory's ceiling, hung on rods. Its origin is the middle of the room."""
     duct = "#b9b3a0 r0.6"
@@ -360,7 +366,7 @@ def pipes():
 PROPS = {
     # Next door: the habitat
     "lab_life_habitat": prop(glass_wall() + ground(), script=S_ + "life_front",
-        models=[model("fern_02", x, 0, z, yaw, scale=q, only=[part]) for x, z, yaw, q, part in ((-2.75, 1.95, 20, 1.1, "fern_02_a"), (2.75, 0.1, 140, 0.95, "fern_02_a"), (-0.95, 2.0, 75, 0.8, "fern_02_d"), (0.35, 1.9, 210, 0.75, "fern_02_a"), (2.35, -1.95, 300, 0.85, "fern_02_a"), (-1.05, -1.95, 45, 0.6, "fern_02_d"))]),
+        models=[fern(x, z, yaw, q, part) for x, z, yaw, q, part in ((-2.75, 1.95, 20, 1.1, "fern_02_a"), (2.75, 0.1, 140, 0.95, "fern_02_a"), (-0.95, 2.0, 75, 0.8, "fern_02_d"), (0.35, 1.9, 210, 0.75, "fern_02_a"), (2.35, -1.95, 300, 0.85, "fern_02_a"), (-1.05, -1.95, 45, 0.6, "fern_02_d"))]),
     "lab_life_tent": prop(tent()),
     "lab_life_nine": prop([], script=S_ + "life_nine"),
     "lab_life_ball": prop([], script=S_ + "life_ball"),

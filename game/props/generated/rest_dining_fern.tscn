@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from b620c9f5449cd653824957205e905539 as 2eff751be54b0fc771deb380ff1813a2
+; built from 50f37ec6ed1a8c53e6d0042880ea2977 as 30b55fabf9c25368b4ba5bec2cb52e43
 
 [ext_resource type="PackedScene" path="res://art/models/fern_02/fern_02.gltf" id="ext_1"]
 
@@ -54,3 +54,14 @@ shape = SubResource("box_2")
 
 [node name="Fern022" parent="." unique_id=1088462945 instance=ExtResource("ext_1")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0.02, 0.69, 0)
+
+[node name="fern_02_c" parent="Fern022" index="1" unique_id=1157342049]
+visible = false
+
+[node name="fern_02_a" parent="Fern022" index="2" unique_id=1157342047]
+visible = false
+
+[node name="fern_02_d" parent="Fern022" index="3" unique_id=1157342050]
+visible = false
+
+[editable path="Fern022"]

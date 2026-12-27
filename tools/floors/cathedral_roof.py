@@ -365,7 +365,7 @@ def attic():
     a += [K("crane", "crane", *CRANE), K("eye", "eye", -3.8, MIDDLE), K("bosses", "bosses", -3.8, 4.62, 180), K("peg", "peg", 1.9, POST, 180), K("bats_west", "bats", -7.6, POST, 0, 3.24), K("bats_east", "bats", 17.6, POST, 0, 3.24, count=5, spread=.6)]
     a += [K(f"lantern_{i}", "lantern", x, 3.6, 0, 2.4) for i, x in enumerate((-9.5, 5.7, 15.3))] + [K("lantern_den", "lantern", -16.65, 8.2, 0, 2.4, real=True)]
     a += [K("hammock", "hammock", -14.975, POST), K("rug", "rug", -17.6, 8.5), K("trunk", "trunk", -19.35, 6.2, 90, high=.47), K("den_tea", "tea", -19.4, 7.9, 90), K("shelf", "shelf", -19.62, 9.7, 90), K("chess", "chess", -17.6, 10.2, high=.7), K("stool_1", "stool", -17.6, 9.35), K("stool_2", "stool", -18.4, 10.3)]
-    a += [paper("roof_den_note", -19.3, 6.62, 75, .478, "cathedral_roof/den", ROOF), paper("roof_chess_card", -17.37, 10.43, 20, .705, "cathedral_roof/chess", ROOF), paper("roof_bosses_list", -1.55, 4.72, 180, 1.5, "cathedral_roof/bosses", ROOF, standing=True)]
+    a += [paper("roof_den_note", -19.3, 6.62, 75, .478, "cathedral_roof/den", ROOF), paper("roof_chess_card", -17.37, 10.43, 20, .705, "cathedral_roof/chess", ROOF), paper("roof_bosses_list", -1.9, 4.72, 180, 1.5, "cathedral_roof/bosses", ROOF, standing=True)]
     a += [paper("roof_eye_note", -4.5, 7.75, 20, .004, "cathedral_roof/eye", ROOF), paper("roof_wheel_card", 10.93, 6.87, 0, 1.18, "cathedral_roof/wheel", ROOF, standing=True)]
     a += [K("horse", "horse", 18.2, 9.4, 200), K("planks_east", "planks", 17.9, 6.6, 90), K("yard_east", "yard", 16.4, 10.5), K("wind_attic", "wind", 0, LANE, spots=[[-10, 3.8, 0], [10, 3.8, 0]], noise="loop_cathedral_roof_attic", loudness=-12.0, extent=[20.5, 4.0, 5.5])]
     return a
@@ -374,8 +374,8 @@ def attic():
 def transept_attic():
     a = [K("timbers_transept", "timbers_transept", 14, -6.85, 90)] + [K(f"truss_transept_{i}", "truss_transept", 14, z, 90) for i, z in enumerate((-11.02, -7.04, -3.06))]
     a += [K("scaffold", "scaffold", 17.7, -13.65), K("ladder", "ladder", 17.0, -12.36), K("owl", "owl", 18.55, -14.62, 0, 3.12), K("hoist", "hoist", 14, -7.04)]
-    a += [K("crates", "crates", 8.75, -4.3, 90, marks=[["2,204", .1, 0, .28, .3, 0, 0, 0], ["2,205", .1, .9, .28, .36, 0, 0, 0], ["9,411", .1, .42, .86, .28, 0, 0, 180], ["40", .16, -.94, .28, .275, 0, 0, 0], ["SUND", .13, -1.9, .3, .325, 0, 0, 0]]), K("crate", "crate", 10.9, -1.9, 70), K("nowhere", "nowhere", 19.83, -2.0, -90)]
-    a += [K("centering", "centering", 19.5, -7.9, -90), K("planks", "planks", 11.4, -14.2), K("yard_store", "yard", 13.6, -14.3), K("lantern_store", "lantern", 12.0, -3.06, 0, 2.4), paper("roof_scaffold_tag", 17.7, -12.58, 0, 1.5, "cathedral_roof/scaffold", ROOF, standing=True)]
+    a += [K("crates", "crates", 8.9, -4.3, 90, marks=[["2,204", .1, 0, .28, .3, 0, 0, 0], ["2,205", .1, .9, .28, .36, 0, 0, 0], ["9,411", .1, .42, .86, .28, 0, 0, 180], ["40", .16, -.94, .28, .275, 0, 0, 0], ["SUND", .13, -1.9, .3, .325, 0, 0, 0]]), K("crate", "crate", 10.9, -1.9, 70), K("nowhere", "nowhere", 19.83, -2.0, -90)]
+    a += [K("centering", "centering", 19.41, -7.9, -90), K("planks", "planks", 11.4, -14.2), K("yard_store", "yard", 13.6, -14.3), K("lantern_store", "lantern", 12.0, -3.06, 0, 2.4), paper("roof_scaffold_tag", 17.7, -12.645, 0, 1.5, "cathedral_roof/scaffold", ROOF, standing=True)]
     return a
 
 

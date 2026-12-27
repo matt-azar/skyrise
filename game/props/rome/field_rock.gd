@@ -15,6 +15,8 @@ const SLAB_SIZE := Vector3(1.95, 0.5, 0.72)
 const EARTH := Vector3(-1.42, 0, -2.75)
 const FIRE := Vector3(0, 0.05, 1.25)
 const SWORD := Vector3(0.05, 0.5, -0.5)
+const STONE_TOP := 0.52
+const FLATTER := 0.75
 const PALE := "#d6cab0 r0.95"
 const CLOTHS := Vector3(1.75, 0.44, -1.5)
 ## Who, where to ask them, and what is said there without the sword.
@@ -44,6 +46,7 @@ var _wait := 0.0
 
 
 func _ready() -> void:
+	_flatten()
 	_sword = pivot(SWORD)
 	_build_sword(_sword)
 	_take = handle("Take up Brutus’s sword", Vector3(0.95, 0.3, 0.4), SWORD, _on_take)
@@ -68,6 +71,17 @@ func _ready() -> void:
 	remember()
 	_show()
 	set_process(false)
+
+
+## The big stone reaches so far down that it hung through the ceiling of Caesar's study, below.
+## It is pressed flatter from its top, so what lies on it stays where it is.
+func _flatten() -> void:
+	for child: Node in get_children():
+		if child.name.begins_with("RockMoss"):
+			var stone := child as Node3D # The first is the big one.
+			stone.position.y = STONE_TOP - (STONE_TOP - stone.position.y) * FLATTER
+			stone.scale.y *= FLATTER
+			return
 
 
 static func _build(prop: Prop, to: Node3D) -> void:

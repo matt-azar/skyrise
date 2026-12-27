@@ -4,7 +4,7 @@
 [ext_resource type="LightmapGIData" path="res://floors/radio/light.lmbake" id="2_gb5bv"]
 
 [node name="Radio" type="Node3D" unique_id=1956947222]
-metadata/bake_key = "a28686f692938e97328f4b9e457e1bb9"
+metadata/bake_key = "20a4b2969b6c5060f1818f203d7ae813"
 
 [node name="Floor" parent="." unique_id=455074760 instance=ExtResource("1_asgul")]
 

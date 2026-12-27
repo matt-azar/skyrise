@@ -210,7 +210,7 @@ def jardiniere():
     for k in range(3):
         c, s_ = math.cos(k * 2.094 + 0.5), math.sin(k * 2.094 + 0.5)
         parts.append(tube(bend([0.2 * c, 0, 0.2 * s_], [0.14 * c, 0.1, 0.14 * s_], [0.07 * c, 0.3, 0.07 * s_], [0.15 * c, 0.52, 0.15 * s_], [0.2 * c, 0.68, 0.2 * s_], [0.17 * c, 0.74, 0.17 * s_]), 0.012, BRONZE, sides=6))
-    return prop(parts, models=[{"scene": "res://art/models/fern_02/fern_02.gltf", "at": [0.02, 0.69, 0], "scale": 0.8}], merge=True)
+    return prop(parts, models=[{"scene": "res://art/models/fern_02/fern_02.gltf", "at": [0.02, 0.69, 0], "scale": 0.8, "only": ["fern_02_b"]}], merge=True)
 
 
 def buffet():

@@ -81,7 +81,7 @@
     {"id": "control_talk_magazine", "kind": "magazine_idle_hour", "at": [-10.42, -1.1], "y": 0.537, "yaw": 25},
     {"id": "control_plant", "kind": "tall_plant", "at": [-8.75, -4.35]},
     {"id": "control_plant_w", "kind": "tall_plant", "at": [-19.3, 3.2], "yaw": 40},
-    {"id": "control_note_start", "kind": "document", "at": [-15.35, 1.24], "y": 0.745, "yaw": 172, "set": {"text": "radio_control/sign_on"}},
+    {"id": "control_note_start", "kind": "document", "at": [-15.35, 1.24], "y": 0.7485, "yaw": 172, "set": {"text": "radio_control/sign_on"}},
     {"id": "control_note_deck", "kind": "document", "at": [-12.62, 0.02], "y": 0.742, "yaw": -100, "set": {"text": "radio_control/deck_b"}},
     {"id": "control_note_ring", "kind": "document", "at": [-13.75, 1.27], "y": 0.745, "yaw": 196, "set": {"text": "radio_control/silence"}},
     {"id": "control_note_license", "kind": "document", "at": [-8.17, -1.45], "y": 1.55, "yaw": -90, "set": {"text": "radio_control/license", "standing": true, "fixed": true}},

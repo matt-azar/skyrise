@@ -43,7 +43,7 @@ def house(color):
     # Two bands on the end that faces the yards; the rest of the trim is in the model.
     parts = gable(9.8, 8.4, 5.55, 1.75, "suburb_siding_" + color, 0.32, -4.2) + [b(0.05, 0.2, 8.5, 4.995, 2.86, -4.2, TRIM), b(0.05, 0.16, 8.5, 4.995, 5.38, -4.2, TRIM)]
     # The stoop's roof, over its beam.
-    parts += [prism([[-1.12, 0], [1.12, 0], [0, 0.42]], 1.36, 0.5, 2.58, 0.68, SHINGLE), prism([[-0.94, 0], [0.94, 0], [0, 0.35]], 0.03, 0.5, 2.58, 1.36, TRIM)]
+    parts += [prism([[-1.12, 0], [1.12, 0], [0, 0.42]], 1.36, 0.5, 2.58, 0.68, SHINGLE), prism([[-0.94, 0], [0.94, 0], [0, 0.35]], 0.03, 0.5, 2.5785, 1.36, TRIM)]
     return prop(parts, [m("outside/shell", "house"), m("outside/windows", "front_" + color)])
 
 
@@ -52,7 +52,7 @@ def four():
     parts = gable(9.2, 7.5, 5.55, 1.6, "suburb_siding_blue", 0.32, -0.85)
     parts = [{**q, "at": [rn(q["at"][0] + 2.6), q["at"][1], q["at"][2]]} for q in parts]
     parts += [b(0.13, 2.55, 0.13, x, 3.0, 2.935, TRIM) for x in (-2.0, 7.2)]
-    parts += [b(9.3, 0.3, 0.12, 2.6, 2.6, 2.92, TRIM), b(9.3, 0.18, 0.05, 2.6, 2.88, 3.0, TRIM), b(9.3, 0.16, 0.05, 2.6, 5.38, 3.0, TRIM)]
+    parts += [b(9.3, 0.302, 0.12, 2.6, 2.598, 2.92, TRIM), b(9.3, 0.18, 0.05, 2.6, 2.88, 3.0, TRIM), b(9.3, 0.16, 0.05, 2.6, 5.38, 3.0, TRIM)]
     parts += [b(0.09, 2.2, 0.03, 4.0 + side * 0.53, 0, 1.41, TRIM, r=0.004) for side in (-1, 1)] + [b(1.15, 0.1, 0.04, 4.0, 2.1, 1.415, TRIM, r=0.004), b(1.22, 0.025, 0.07, 4.0, 2.2, 1.43, TRIM, r=0.006)]
     # Around the elevator, the house pretends to have a front door.
     parts += [b(0.14, 2.42, 0.05, side * 0.8, 0, 1.42, TRIM, r=0.006) for side in (-1, 1)] + [b(0.18, 0.2, 0.07, side * 0.8, 0, 1.43, TRIM, r=0.008) for side in (-1, 1)]
@@ -63,6 +63,8 @@ def four():
 def garage_shell():
     """x = 0 is the middle of the garage, z = 0 its front."""
     parts = gable(5.0, 5.9, 2.85, 1.35, "suburb_siding_blue", 0.25, -2.95)
+    for q in parts: # The roof ends inside the wall of the house, and not in the room behind.
+        if q["size"][0] == 5.5: q["size"][0], q["at"][0] = 5.4, -0.05
     parts += [corner(-2.5, 2.9), b(5.2, 0.16, 0.05, 0, 2.72, 0.095, TRIM)]
     parts += [b(0.12, 2.3, 0.05, side * 1.41, 0, 0.1, TRIM, r=0.006) for side in (-1, 1)] + [b(2.94, 0.12, 0.05, 0, 2.2, 0.1, TRIM, r=0.006), b(3.0, 0.025, 0.08, 0, 2.32, 0.115, TRIM, r=0.006)]
     return prop(parts, [m("outside/shell", "garage"), m("outside/windows", "garage_window", -2.6, 1.1, -2.9, 270)])
@@ -98,7 +100,7 @@ def false_front():
     """Number 10: the front of the same house, a hand's width deep, with props behind."""
     parts = panel(9.8, 5.55, FRONT_HOLES, 0.04, 0.08, PINK) + panel(9.8, 5.55, FRONT_HOLES, -0.015, 0.03, "suburb_ply")
     parts += [corner(-4.9, 5.55), corner(4.9, 5.55), b(9.9, 0.2, 0.05, 0, 2.86, 0.095, TRIM), b(9.9, 0.16, 0.05, 0, 5.38, 0.095, TRIM), b(9.86, 0.14, 0.03, 0, 0, 0.09, "suburb_concrete")]
-    parts += [prism([[-1.12, 0], [1.12, 0], [0, 0.42]], 1.36, 0.5, 2.58, 0.68, SHINGLE), prism([[-0.94, 0], [0.94, 0], [0, 0.35]], 0.03, 0.5, 2.58, 1.36, TRIM)]
+    parts += [prism([[-1.12, 0], [1.12, 0], [0, 0.42]], 1.36, 0.5, 2.58, 0.68, SHINGLE), prism([[-0.94, 0], [0.94, 0], [0, 0.35]], 0.03, 0.5, 2.5785, 1.36, TRIM)]
     parts += [slab(10.44, 0.09, 1.0, 0, 5.88, 0.03, SHINGLE, 22.6), b(10.44, 0.17, 0.03, 0, 5.3, 0.46, TRIM)]
     made = [m("outside/shell", "porch"), m("outside/windows", "front_pink")]
     for x in (-4.6, -2.0, 1.4, 4.6): # Studs, and the braces that keep it up, each on a board laid flat.
@@ -391,7 +393,7 @@ def street(props, on):
         P("closing_table", "suburb_table", 3.9, -2.3, 0), P("closing_chair", "suburb_chair", 3.9, -3.0, 0), P("closing_chair_b", "suburb_chair", 3.9, -1.6, 180),
         P("contract", "document", 3.85, -2.3, 3, 0.756, text="suburb/contract"), P("chimes", "suburb_chimes", 5.99, -1.6, 270), P("paint", "suburb_paint", 2.01, -1.2, 90),
         P("design_light", "suburb_light", 3.9, -1.8, 0, lamp_id="four_design", kept=True, height=UP, switch_at=[0.8, 1.2, 2.98], switch_yaw=180),
-        P("sample_bed", "suburb_bed", -0.95, -3.75, 90, wide=0.95, cover="#c9b27a"), P("sample_light", "suburb_light", 0.4, -3.4, 0, lamp_id="four_samples", kept=True, height=UP, energy=0.7, switch_at=[1.5, 1.2, 1.08], switch_yaw=180),
+        P("sample_bed", "suburb_bed", -0.85, -3.75, 90, wide=0.95, cover="#c9b27a"), P("sample_light", "suburb_light", 0.4, -3.4, 0, lamp_id="four_samples", kept=True, height=UP, energy=0.7, switch_at=[1.5, 1.2, 1.08], switch_yaw=180),
         P("sample_curtain", "suburb_curtain", 4.6, -4.5, 0, lamp_id="four_design", width=1.7, bottom=0.58, top=2.12, drawn=False),
         # Behind the sky.
         P("sky_desk", "suburb_sky_desk", 0.9, 14.85, 180), P("sky_notes", "document", -0.35, 14.83, 180, 1.55, text="suburb/schedule", standing=True), P("sky_chair", "suburb_chair", 19.3, 14.25, 270),

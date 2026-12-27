@@ -136,7 +136,7 @@ def platform():
             continue
         parts.append(b(1.5, 0.035, 0.128, -1.6 + (0.02 if i % 5 == 2 else 0), 0.165, z, "pier_boards" if i % 6 else "pier_boards_dark"))
     parts += [b(0.05, 0.165, 2.8, x, 0, 0, KI) for x in (-2.33, -0.88)] + [b(0.03, 0.05, 2.8, -0.86, 0.15, 0, "#c9a05a r0.8")]
-    parts += [b(0.028, 0.052, 0.2, -0.858, 0.15, -1.2 + i * 0.4, DARK) for i in range(7)] # Hazard marks.
+    parts += [b(0.028, 0.054, 0.2, -0.858, 0.15, -1.2 + i * 0.4, DARK) for i in range(7)] # Hazard marks.
     return parts
 
 
@@ -371,7 +371,7 @@ def chute():
         # The bend goes to the left, so the tower is on the +side of the board and the drop on the other.
         parts.append(on_bed(p, q, 0.025, 0.2, CHUTE, -0.03, WALL["teal"], 1.04))
         if i != 47:
-            parts.append(on_bed(p, q, 0.025, 0.42, -CHUTE, -0.03, BARE if i in (22, 23, 61) else WALL["coral" if i % 4 < 2 else "cream"], long))
+            parts.append(on_bed(p, q, 0.025, 0.42, -CHUTE - (0 if i % 4 < 2 else 0.002), -0.03, BARE if i in (22, 23, 61) else WALL["coral" if i % 4 < 2 else "cream"], long))
     lip = []
     for i, p in enumerate(path):
         a, c = path[max(i - 1, 0)], path[min(i + 1, len(path) - 1)]

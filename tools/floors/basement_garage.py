@@ -210,7 +210,7 @@ def car(id, model, no=None, at=None, storey=None, back=False, y=None, off=(0, 0)
     long = SPECS[model]["length"]
     if no is not None:
         bay = bays[no]; storey = bay.st; taken[no] = id
-        a = math.radians(bay.yaw); pull = max(0, long / 2 - 2.35)
+        a = math.radians(bay.yaw); pull = max(0, long / 2 - 2) # The bumpers stick out past "length".
         x, z = bay.x - math.sin(a) * pull + off[0], bay.z - math.cos(a) * pull + off[1]
         yaw = (bay.yaw + (180 if back else 0) + 180) % 360 - 180
     else: x, z, yaw = at
@@ -237,6 +237,7 @@ wanted = {
 KEYED = {4, 9, 17, 28, 35}
 KINDS = ["boxy"] * 5 + ["coupe"] * 4 + ["fins"] * 3 + ["wagon"] * 4 + ["pickup"] * 3 + ["van"] * 2 + ["pico"] * 3
 gloves = GLOVES[:]; rng.shuffle(gloves); last = None
+BESIDE = {80: 81, 112: 111} # A column stands in the middle of these bays, so the car is in the next one.
 for st in (1, 0):
     for no in wanted[st]:
         if no in taken or no not in bays: continue
@@ -245,10 +246,11 @@ for st in (1, 0):
         if gloves and rng.random() < .55: more["glove"] = gloves.pop()
         if no in KEYED: more.update(bay=str(no), key="board")
         a = rng.uniform(-.12, .12)
-        car(f"car_{no}", kind, no, back=rng.random() < .3 and kind != "pickup", off=(a, rng.uniform(-.1, .1)), paint=rng.choice(PAINTS), second=rng.choice(SECONDS), dust=round(rng.uniform(.35, .75) + (0 if st else .2), 2),
+        aside = .42 if no in (84, 93, 284, 293) else 0 # A column stands at the north side of these.
+        car(f"car_{no}", kind, BESIDE.get(no, no), back=rng.random() < .3 and kind != "pickup", off=(a, rng.uniform(-.1, .1) + aside), paint=rng.choice(PAINTS), second=rng.choice(SECONDS), dust=round(rng.uniform(.35, .75) + (0 if st else .2), 2),
             rust=round(rng.uniform(.05, .5), 2), plate=plate(rng), battery=rng.choice(["good", "good", "weak", "dead"]), tuned=rng.randrange(5), **more)
 car("hoist_car", "boxy", at=(-22, 45, 0), storey=0, paint="35506b", second="d9c9a0", dust=.35, rust=.4, plate="2H-1177", lifted=True)
-car("nobodys_car", "boxy", at=(48.2, 35.0, 180), storey=0, paint="060606", second="060606", dust=0, plate="", only_on_camera=True)
+car("nobodys_car", "boxy", at=(48.2, 34.75, 180), storey=0, paint="060606", second="060606", dust=0, plate="", only_on_camera=True)
 for i, (no, says) in enumerate([(218, None), (287, None), (322, None), (20, None), (60, None), (95, None)]):
     if no in taken: continue
     q = bays[no]; put(q.st, P(f"sheet_{no}", "garage_covered_car", q.x, q.z, q.yaw), P(f"peek_{no}", "garage_cover", q.x, q.z, q.yaw, says=[["A two-door. It is dusty."], ["A sedan. The tires are flat."]][i % 2])); taken[no] = "sheet"
@@ -301,14 +303,14 @@ B1.word("STOP", 44, 14.6, 1.1, -90, "white"); B1.line(45, 13.3, 45, 16, .35, "wh
 # The attendants' lounge.
 put(1, P("lounge_table", "garage_table", -12.4, 35), *[P(f"lounge_chair{i}", "garage_chair", -12.4 + dx, 35 + dz, yaw) for i, (dx, dz, yaw) in enumerate([(-.45, .75, 180), (.5, .8, 172), (.4, -.78, 8), (-1.15, 0, 90)])], P("lounge_locker", "garage_locker", -15.9, 37.6, 180), P("lounge_locker2", "garage_locker", -14.65, 37.6, 180),
     P("lounge_bench", "garage_bench", -8.2, 37.4, 180), P("lounge_poster", "garage_poster_van", -10.6, 37.9, 180, y=1.2), P("lounge_poster2", "garage_poster_tires", -16.7, 34.4, 90, y=1.2), P("lounge_note", "document", -12.2, 35.1, 24, y=.765, text="basement_garage/lounge"), P("lounge_radio", "garage_little_radio", -12.9, 34.75, 20, y=.765),
-    P("lounge_trash", "garage_trash_can", -4.5, 37.52), P("lounge_rota", "document", -4.1, 33.0, -90, y=1.5, text="basement_garage/rota", standing=True), P("lounge_torch", "basement_torch", -7.6, 31.6, y=1.4),
+    P("lounge_trash", "garage_trash_can", -4.5, 37.52), P("lounge_rota", "document", -4.112, 33.0, -90, y=1.5, text="basement_garage/rota", standing=True), P("lounge_torch", "basement_torch", -7.6, 31.6, y=1.4),
     P("lounge_fridge", "fridge", -13.0, 37.5, 180),
-    P("lounge_low", "low_table", -8.2, 34.9), P("lounge_mag1", "magazine_idle_hour", -8.4, 34.8, 20, y=.43), P("lounge_arm1", "armchair", -9.9, 34.6, 90), P("lounge_arm2", "armchair", -7.6, 33.4, 0), P("lounge_clock", "wall_clock", -8.2, 37.9, 180, y=2.3), P("lounge_tires", "garage_tire_stack", -16.3, 33.4),
+    P("lounge_low", "low_table", -8.2, 34.9), P("lounge_mag1", "magazine_idle_hour", -8.4, 34.8, 20, y=.392), P("lounge_arm1", "armchair", -9.9, 34.6, 90), P("lounge_arm2", "armchair", -7.6, 33.4, 0), P("lounge_clock", "wall_clock", -8.2, 37.9, 180, y=2.3), P("lounge_tires", "garage_tire_stack", -16.3, 33.4),
     P("lounge_bike", "garage_bike", -15.6, 32.3, 86))
 put(1, P("watch_desk", "garage_desk", .4, 37.4, 180), P("monitors", "garage_monitors", .1, 37.45, 180, y=.79, cameras=[]), P("watch_chair", "garage_chair", .3, 36.3, 0), P("watch_log", "document", 1.0, 37.25, 170, y=.8, text="basement_garage/watch"), P("watch_phone", "garage_phone", -.36, 37.24, 180, y=.79),
     P("watch_calendar", "garage_calendar", 2.6, 37.9, 180, y=1.3), P("watch_locker", "garage_locker", 4.6, 35, -90), P("watch_lamp", "basement_emergency", -2.6, 31.6, y=2.4))
 put(1, P("lost_desk", "garage_desk", 13.4, 36.0, 180), P("lost_chair", "garage_chair", 13.4, 37.0, 180), P("lost_form", "document", 13.2, 35.95, 0, y=.795, text="basement_garage/lost"), P("lost_phone", "garage_phone", 14.0, 36.05, y=.79), P("lost_boxes", "garage_boxes", 15.8, 33.2, -90), P("lost_boxes2", "garage_boxes", 9, 37.5, 180),
-    P("lost_tires", "garage_poster_tires", 16.7, 35.4, -90, y=1.2), P("lost_bench", "garage_bench", 10.4, 32.0), P("lost_locker", "garage_locker", 5.5, 35.4, 90), P("lost_notice", "document", 12, 37.9, 180, y=1.5, text="basement_garage/notice", standing=True), P("lost_shelf", "garage_hubcaps", 5.1, 33.6, 90, y=1.25), P("lost_wheel", "garage_old_tire", 9.8, 34.4), P("lost_bike", "garage_bike", 15.6, 37.2, 80), P("lost_can", "garage_trash_can", 7, 37.4))
+    P("lost_tires", "garage_poster_tires", 16.7, 35.4, -90, y=1.2), P("lost_bench", "garage_bench", 10.4, 32.0), P("lost_locker", "garage_locker", 5.5, 35.4, 90), P("lost_notice", "document", 12, 37.888, 180, y=1.5, text="basement_garage/notice", standing=True), P("lost_shelf", "garage_hubcaps", 5.1, 33.6, 90, y=1.25), P("lost_wheel", "garage_old_tire", 9.8, 34.4), P("lost_bike", "garage_bike", 15.6, 37.2, 80), P("lost_can", "garage_trash_can", 7, 37.4))
 for n, x, t, sm in (("lounge", -6.2, "ATTENDANTS", ""), ("watch", 2.6, "WATCHMAN", ""), ("lost", 7.2, "LOST CARS", "Ask inside")):
     put(1, P(f"door_sign_{n}", "garage_sign", x, 31.36, 180, y=2.45, text=t, small=sm, wide=1.5, tall=.3, hangs=0, back="7d3b1c"))
 
@@ -338,10 +340,10 @@ put(0, P("nook_chair", "armchair", -39.6, 1.4), P("nook_crate", "garage_crate", 
 # The stable.
 for i in range(4): put(0, P(f"stall{i}", "garage_stall", -53.0 + 2.6 * i, 48.7, 180), P(f"ring{i}", "garage_ring", -54.2 + 2.6 * i + .6, 49.9, 180, y=1.5))
 put(0, P("carriage", "garage_carriage", -42.0, 42.6, -140), P("old_arch", "garage_arch", -54.9, 43, 90), P("trough", "garage_trough", -39, 47.6, 90), *[P(f"straw{i}", "garage_straw", x, z, yaw, y=y) for i, (x, z, yaw, y) in enumerate([(-52.2, 49.2, 4, None), (-51.2, 49.1, -6, None), (-51.7, 49.15, 0, .46), (-46.8, 49.2, 90, None)])],
-    P("arch_listen", "garage_cover", -54.85, 43, 90, prompt="Knock on the bricks", size=[2.6, 2.3, .3], hears="garage_thud", says=["It sounds hollow."]), P("stable_ledger", "document", -44.7, 37.9 + .2, 0, y=1.5, text="basement_garage/stable", standing=True), P("stable_drain", "garage_drain", -46.4, 45.6, says="Running water."),
+    P("arch_listen", "garage_cover", -54.85, 43, 90, prompt="Knock on the bricks", size=[2.6, 2.3, .3], hears="garage_thud", says=["It sounds hollow."]), P("stable_ledger", "document", -44.7, 38.112, 0, y=1.5, text="basement_garage/stable", standing=True), P("stable_drain", "garage_drain", -46.4, 45.6, says="Running water."),
     P("stable_lamp", "basement_emergency", -48.6, 38.1, y=2.5))
 # The fan, and the bay that is spoken for.
-put(0, P("fan", "garage_fan", 44, 48.9, 180), P("fan_utility", "garage_utility", 38.4, 42, 90), P("fan_bench", "garage_bench", 49.6, 43, -90), P("fan_note", "document", 38.1, 44, 90, y=1.5, text="basement_garage/fan", standing=True), P("fan_drain", "garage_drain", 44, 42.4, says="Air moving in the pipe."), P("fan_lamp", "basement_emergency", 49.9, 40, -90, y=2.5))
+put(0, P("fan", "garage_fan", 44, 48.9, 180), P("fan_utility", "garage_utility", 38.4, 42, 90), P("fan_bench", "garage_bench", 49.6, 43, -90), P("fan_note", "document", 38.112, 44, 90, y=1.5, text="basement_garage/fan", standing=True), P("fan_drain", "garage_drain", 44, 42.4, says="Air moving in the pipe."), P("fan_lamp", "basement_emergency", 49.9, 40, -90, y=2.5))
 B2.line(46.4, 33.4, 46.4, 37.8, .12, "fresh"); B2.line(50.0, 33.4, 50.0, 37.8, .12, "fresh"); B2.line(46.4, 33.4, 50.0, 33.4, .12, "fresh")
 put(0, P("reserved_sign", "garage_reserved", 48.2, 37.9, 180, y=1.35), P("reserved_stop", "garage_stop", 48.2, 37.5))
 

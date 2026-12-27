@@ -37,7 +37,7 @@ func _ready() -> void:
 	_cranks = pivot(CRANK)
 	var arms := BowlingAssembly.new()
 	arms.cylinder(0.085, 0.006, Vector3(0.05, 0, 0), "#cfd2d6 r0.26 m0.5", Vector3(0, 0, 90), 28)
-	arms.cylinder(0.06, 0.007, Vector3(0.05, 0, 0), "#1c2b4a r0.5", Vector3(0, 0, 90), 24)
+	arms.cylinder(0.06, 0.009, Vector3(0.05, 0, 0), "#1c2b4a r0.5", Vector3(0, 0, 90), 24)
 	arms.cylinder(0.014, 0.2, Vector3.ZERO, "#cfd2d6 r0.26 m0.5", Vector3(0, 0, 90))
 	for side: float in [-1.0, 1.0]:
 		arms.rounded(Vector3(0.014, 0.18, 0.026), 0.006, Vector3(side * 0.1, side * 0.08, 0), "#cfd2d6 r0.26 m0.5")
@@ -46,7 +46,7 @@ func _ready() -> void:
 		var pedal := pivot(Vector3.ZERO)
 		var tread := BowlingAssembly.new()
 		tread.rounded(Vector3(0.09, 0.022, 0.08), 0.008, Vector3(side * 0.055, 0, 0), "#1d1f24 r0.8")
-		tread.box(Vector3(0.014, 0.05, 0.1), Vector3(side * 0.06, 0.03, -0.01), "#f1ece0 r0.7")
+		tread.box(Vector3(0.014, 0.05, 0.1), Vector3(side * 0.06, 0.03, -0.012), "#f1ece0 r0.7")
 		part(tread.build(), Vector3.ZERO, pedal)
 		_pedals.append(pedal)
 	_board = GymBulbs.new(Vector2i(34, 17), 0.24)

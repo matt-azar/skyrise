@@ -570,7 +570,7 @@
     {"id": "pool_prints", "kind": "casino_pool_prints", "at": [0, 0], "storey": 3},
     {"id": "pool_palm_1", "kind": "casino_pool_palm", "at": [-6.9, 2.6], "set": {"size": 3.9}, "storey": 3},
     {"id": "pool_palm_2", "kind": "casino_pool_palm", "at": [6.9, 9.6], "yaw": 130, "set": {"size": 4.1}, "storey": 3},
-    {"id": "pool_palm_3", "kind": "casino_pool_palm", "at": [19, 11.6], "yaw": 60, "set": {"size": 4.2}, "storey": 3},
+    {"id": "pool_palm_3", "kind": "casino_pool_palm", "at": [18.75, 11.6], "yaw": 60, "set": {"size": 4.2}, "storey": 3},
     {"id": "pool_palm_4", "kind": "casino_pool_palm", "at": [19, 1], "yaw": 200, "set": {"size": 3.8}, "storey": 3},
     {"id": "pool_palm_5", "kind": "casino_pool_palm", "at": [7, 13.4], "yaw": 300, "set": {"size": 3.7}, "storey": 3},
     {"id": "pool_palm_6", "kind": "casino_pool_palm", "at": [12.2, -3.9], "yaw": 90, "set": {"size": 4.0}, "storey": 3},
@@ -946,11 +946,11 @@
     {"id": "l63_stair_edge", "from": [10.100000000000001, -4.9], "to": [10.100000000000001, 1.3], "material": "pent_brass", "storey": 2},
     {"id": "l64_stair_edge", "from": [10.100000000000001, -4.9], "to": [10.100000000000001, 1.3], "material": "pent_brass", "storey": 3},
     {"id": "l64_stair_end", "from": [8.15, 1.35], "to": [10.100000000000001, 1.35], "material": "pent_brass", "storey": 3},
-    {"id": "l64_balcony_front", "from": [-19.85, 4.05], "to": [-8.1, 4.05], "material": "pent_brass", "storey": 3}
+    {"id": "l64_balcony_front", "from": [-19.85, 4.05], "to": [-8.095, 4.05], "material": "pent_brass", "storey": 3}
   ],
   "stairs": [
-    {"id": "l61_stairs", "at": [9.1, 1.3], "yaw": 0, "width": 1.7, "rise": 4.0, "run": 6.2, "material": "terrazzo", "rail": "pent_brass"},
-    {"id": "l62_stairs", "at": [9.1, 1.3], "yaw": 0, "width": 1.7, "rise": 4.0, "run": 6.2, "material": "terrazzo", "rail": "pent_brass", "storey": 1},
-    {"id": "l63_stairs", "at": [9.1, 1.3], "yaw": 0, "width": 1.7, "rise": 4.0, "run": 6.2, "material": "terrazzo", "rail": "pent_brass", "storey": 2}
+    {"id": "l61_stairs", "at": [9.1, 1.303], "yaw": 0, "width": 1.7, "rise": 4.0, "run": 6.2, "material": "terrazzo", "rail": "pent_brass"},
+    {"id": "l62_stairs", "at": [9.1, 1.303], "yaw": 0, "width": 1.7, "rise": 4.0, "run": 6.2, "material": "terrazzo", "rail": "pent_brass", "storey": 1},
+    {"id": "l63_stairs", "at": [9.1, 1.303], "yaw": 0, "width": 1.7, "rise": 4.0, "run": 6.2, "material": "terrazzo", "rail": "pent_brass", "storey": 2}
   ]
 }

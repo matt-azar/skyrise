@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 8b3c3563df6a3480c313df0c3f36c49a as 5a0b98c9f2c81d050c70dc11fe5b8089
+; built from df04c9f8cb2e2ad99b35f9d1fd87f2a8 as bd7fd1a1f4731b47eb1ba28fd81f185e
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/greenhouse_moss.tres" id="ext_2"]
@@ -484,7 +484,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.78, 0.17, 1.78)
 shape = SubResource("box_17")
 
 [node name="Fern0224" parent="." unique_id=1559538869 instance=ExtResource("ext_4")]
-transform = Transform3D(1.0336618, 0, 0.37622213, 0, 1.1, 0, -0.37622213, 0, 1.0336618, -2.75, 0, 1.95)
+transform = Transform3D(1.0336618, 0, 0.37622213, 0, 1.1, 0, -0.37622213, 0, 1.0336618, -3.1262, 0, 0.9163)
 
 [node name="fern_02_b" parent="Fern0224" index="0" unique_id=1884686612]
 visible = false
@@ -496,7 +496,7 @@ visible = false
 visible = false
 
 [node name="Fern0225" parent="." unique_id=1559538870 instance=ExtResource("ext_4")]
-transform = Transform3D(-0.7277422, 0, 0.6106483, 0, 0.95, 0, -0.6106483, 0, -0.7277422, 2.75, 0, 0.1)
+transform = Transform3D(-0.7277422, 0, 0.6106483, 0, 0.95, 0, -0.6106483, 0, -0.7277422, 2.1394, 0, 0.8277)
 
 [node name="fern_02_b" parent="Fern0225" index="0" unique_id=1974648405]
 visible = false
@@ -508,7 +508,7 @@ visible = false
 visible = false
 
 [node name="Fern0226" parent="." unique_id=1559538871 instance=ExtResource("ext_4")]
-transform = Transform3D(0.20705526, 0, 0.77274066, 0, 0.8, 0, -0.77274066, 0, 0.20705526, -0.95, 0, 2)
+transform = Transform3D(0.20705526, 0, 0.77274066, 0, 0.8, 0, -0.77274066, 0, 0.20705526, -1.9298, 0, 2.5657)
 
 [node name="fern_02_b" parent="Fern0226" index="0" unique_id=2064610198]
 visible = false
@@ -520,7 +520,7 @@ visible = false
 visible = false
 
 [node name="Fern0227" parent="." unique_id=1559538872 instance=ExtResource("ext_4")]
-transform = Transform3D(-0.649519, 0, -0.37499997, 0, 0.75, 0, 0.37499997, 0, -0.649519, 0.35, 0, 1.9)
+transform = Transform3D(-0.649519, 0, -0.37499997, 0, 0.75, 0, 0.37499997, 0, -0.649519, 0.725, 0, 2.5495)
 
 [node name="fern_02_b" parent="Fern0227" index="0" unique_id=7088343]
 visible = false
@@ -532,7 +532,7 @@ visible = false
 visible = false
 
 [node name="Fern0228" parent="." unique_id=1559538873 instance=ExtResource("ext_4")]
-transform = Transform3D(0.42499992, 0, -0.73612165, 0, 0.85, 0, 0.73612165, 0, 0.42499992, 2.35, 0, -1.95)
+transform = Transform3D(0.42499992, 0, -0.73612165, 0, 0.85, 0, 0.73612165, 0, 0.42499992, 3.0861, 0, -2.375)
 
 [node name="fern_02_b" parent="Fern0228" index="0" unique_id=97050136]
 visible = false
@@ -544,7 +544,7 @@ visible = false
 visible = false
 
 [node name="Fern0229" parent="." unique_id=1559538874 instance=ExtResource("ext_4")]
-transform = Transform3D(0.42426407, 0, 0.42426407, 0, 0.6, 0, -0.42426407, 0, 0.42426407, -1.05, 0, -1.95)
+transform = Transform3D(0.42426407, 0, 0.42426407, 0, 0.6, 0, -0.42426407, 0, 0.42426407, -1.8985, 0, -1.95)
 
 [node name="fern_02_b" parent="Fern0229" index="0" unique_id=187011929]
 visible = false

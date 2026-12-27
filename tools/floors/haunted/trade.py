@@ -274,7 +274,7 @@ def note(id, x, z, y, text, yaw=0, **k): return P(id, "document", x, z, yaw, y=y
 PLACED = on(1,
     *[P(f"trade_pew_{row + 1}{side_}", K + "pew", x, -10.55 + row * 1.15, 180, row=row + 1) for row in range(4) for side_, x in (("w", -2.95), ("e", 2.95))],
     P("trade_congregation", K + "congregation", 0, -10.55),
-    P("trade_runner", K + "runner", 0, -8.9), P("trade_rug", K + "rug", 0, -12.75),
+    P("trade_runner", K + "runner", 0, -8.9, y=0.004), P("trade_rug", K + "rug", 0, -12.75),
     P("trade_bier", K + "bier", 0, -13.0),
     P("trade_candelabrum_w", K + "candelabrum", -1.45, -12.9), P("trade_candelabrum_e", K + "candelabrum", 1.45, -12.9),
     P("trade_lilies_w", K + "lilies", -2.3, -14.3), P("trade_lilies_e", K + "lilies_old", 2.3, -14.3),

@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from e7b5cf5e596ff1a9fe1530abaa0cf24f as c15c85b4b284c7d19a13f78fee69e61a
+; built from e16df8e84015b347972f84d4adf9efb3 as 1ff57ea228a46571188c98010ec53047
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/light_panel.tres" id="ext_2"]
@@ -2669,7 +2669,7 @@ text = "moon_living/menu"
 standing = true
 
 [node name="LivingPaperLettuce" parent="Props" unique_id=22184511 instance=ExtResource("ext_7")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12.9, 1.86, 6.965)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12.9, 1.86, 6.785)
 text = "moon_living/lettuce"
 standing = true
 
@@ -2771,7 +2771,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1, 0, -3.7)
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9.3, 0, -1.42)
 
 [node name="LivingChair8" parent="Props" unique_id=355632208 instance=ExtResource("ext_71")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9.3, 0, -2.15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.3, 0, -2.15)
 color = "#a84e2a"
 cushion = "#c89a34 r0.85"
 
@@ -3009,7 +3009,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -9.75)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.9, 1.25, -10.84)
 
 [node name="SuitsWorksRestart" parent="Props" unique_id=1259753115 instance=ExtResource("ext_7")]
-transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 11.9, 1.45, -6.95)
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 11.885, 1.45, -6.95)
 text = "moon_suits/restart"
 standing = true
 
@@ -3019,7 +3019,7 @@ text = "moon_suits/water"
 standing = true
 
 [node name="SuitsWorksScrubberCard" parent="Props" unique_id=491287592 instance=ExtResource("ext_7")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.095, 1.45, -5.4)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.108, 1.45, -5.4)
 text = "moon_suits/scrubber"
 standing = true
 

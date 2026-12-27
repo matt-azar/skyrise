@@ -26,7 +26,7 @@ var _run := 0
 func _ready() -> void:
 	for side: float in [-1.0, 1.0]:
 		rounded(Vector3(LEAF.x, 0.014, LEAF.y), 0.004, Vector3(side * 0.109, TOP + 0.004, 0.02), "#7a5532 r0.6")
-		box(Vector3(LEAF.x - 0.028, 0.004, LEAF.y - 0.028), Vector3(side * 0.109, TOP + 0.0095, 0.02), "#1d1613 r0.35")
+		box(Vector3(LEAF.x - 0.028, 0.004, LEAF.y - 0.028), Vector3(side * 0.109, TOP + 0.0102, 0.02), "#1d1613 r0.35")
 	for z: float in [-0.06, 0.02, 0.1]:
 		tube([Vector3(-0.008, TOP + 0.01, z), Vector3(0, TOP + 0.018, z), Vector3(0.008, TOP + 0.01, z)], 0.0015, "#8a7550 r1")
 	_letters(BEGUN, -0.196)
@@ -48,7 +48,7 @@ func _ready() -> void:
 
 
 func _letters(text: String, x: float) -> Label3D:
-	var label := words(text, 0.0155, Vector3(x, TOP + 0.0125, -0.093), Color("b79a74"), "hand")
+	var label := words(text, 0.0155, Vector3(x, TOP + 0.0135, -0.093), Color("b79a74"), "hand")
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	label.offset = Vector2.ZERO

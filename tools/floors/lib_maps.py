@@ -85,7 +85,7 @@ PROPS["lib_maps_star_globe"] = prop(stand(.36, 1.0), script="lib/maps_globe")
 
 # Tables under the windows
 def table(w, d, h, thick=.8, leather=True):
-    return [hit(w, h, d, 0, 0, 0), b(w, .035, d, 0, h - .035, 0, OAK, r=.012), *([b(w - .08, .003, d - .08, 0, h - .0025, 0, LEATHER)] if leather else []), b(w - .1, .09, d - .1, 0, h - .125, 0, DARK, r=.004), *[leg(x * (w / 2 - .07), z * (d / 2 - .07), h - .1, thick) for x in (-1, 1) for z in (-1, 1)],
+    return [hit(w, h, d, 0, 0, 0), b(w, .035, d, 0, h - .035, 0, OAK, r=.012), *([b(w - .08, .003, d - .08, 0, h - .001, 0, LEATHER)] if leather else []), b(w - .1, .09, d - .1, 0, h - .125, 0, DARK, r=.004), *[leg(x * (w / 2 - .07), z * (d / 2 - .07), h - .1, thick) for x in (-1, 1) for z in (-1, 1)],
             *[b(.04, .035, d - .14, x * (w / 2 - .07), .12, 0, OAK, r=.008) for x in (-1, 1)], b(w - .14, .035, .04, 0, .12, 0, OAK, r=.008)]
 PROPS["lib_maps_pantograph"] = prop(table(1.0, .68, .78, leather=False) + lamp(-.4, .78, -.27, 35, .2), script="lib/maps_pantograph")
 q = table(1.05, .6, .78) + lamp(-.42, .78, -.2, 80, .24)

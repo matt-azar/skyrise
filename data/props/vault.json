@@ -277,9 +277,9 @@
       {"size": [0.7, 0.2, 0.24], "at": [0, 4.4, 0.12], "material": "hotel_plaster", "solid": false}
     ]},
     "vault_way": {"merge": true, "boxes": [
-      {"size": [0.24, 3.5, 0.34], "at": [-2.02, 0, 0], "material": "vault_bronze"},
-      {"size": [0.24, 3.5, 0.34], "at": [2.02, 0, 0], "material": "vault_bronze"},
-      {"size": [4.7, 0.42, 0.36], "at": [0, 3.4, 0], "material": "vault_bronze", "solid": false},
+      {"size": [0.246, 3.5, 0.34], "at": [-2.02, 0, 0], "material": "vault_bronze"},
+      {"size": [0.246, 3.5, 0.34], "at": [2.02, 0, 0], "material": "vault_bronze"},
+      {"size": [4.7, 0.424, 0.36], "at": [0, 3.397, 0], "material": "vault_bronze", "solid": false},
       {"size": [4.9, 0.08, 0.46], "at": [0, 3.82, 0], "material": "vault_bronze", "solid": false},
       {"size": [0.12, 3.1, 0.38], "at": [-2.02, 0.2, 0], "material": "#4a3320 r0.4 m0.6", "solid": false},
       {"size": [0.12, 3.1, 0.38], "at": [2.02, 0.2, 0], "material": "#4a3320 r0.4 m0.6", "solid": false}

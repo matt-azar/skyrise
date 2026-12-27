@@ -168,12 +168,12 @@ basement_floor(
         stairs("bridge_east", 6.0, 33.9, 90, 1.8, 3.0, 4.8, "subway_planks", y=-3, rail=IRON, rails="left"),
         stairs("shop_steps_north", -43.68, 20, -90, 1.8, 1.1, 1.58, STONE, y=-4.1, rail=IRON),
         stairs("shop_steps_south", -43.68, 32, -90, 1.8, 1.1, 1.58, STONE, y=-4.1, rail=IRON),
-        stairs("pit_steps_east", -59.0, 27.95, -90, 1.3, 1.3, 2.0, STONE, y=-5.4, rails="none"),
-        stairs("pit_steps_west", -74.0, 27.95, 90, 1.3, 1.3, 2.0, STONE, y=-5.4, rails="none"),
+        stairs("pit_steps_east", -59.005, 27.95, -90, 1.3, 1.3, 2.0, STONE, y=-5.4, rails="none"),
+        stairs("pit_steps_west", -73.995, 27.95, 90, 1.3, 1.3, 2.0, STONE, y=-5.4, rails="none"),
         stairs("catwalk_flight", -52.1, 14.3, -90, 1.4, 4.1, 5.9, "basement_plate", y=-4.1, rail=IRON, rails="left"),
     ],
     landings=[
-        landing("bridge", [-1.2, 16.9, 1.2, 34.8], 0, "subway_planks"),
+        landing("bridge", [-1.2, 16.9, 1.2, 34.8], 0.002, "subway_planks"),
         landing("catwalk", [-46.2, 13.1, -42.1, 17.5], 0, "basement_plate"),
     ],
     rails=[

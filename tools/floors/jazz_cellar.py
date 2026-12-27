@@ -223,7 +223,7 @@ def hall():
         stack += [s(0.76, 0.42, 0.5, x, y, z, [PINE, PINE2][i % 2], turn=[0, t, 0])]
         for k in range(3):
             stack.append(b(0.78, 0.012, 0.52, x, y + 0.11 + k * 0.13, z, "#6d5434 r0.95", turn=[0, t, 0]))
-        stack += [b(0.06, 0.42, 0.53, x + math.cos(math.radians(t)) * k * 0.33, y, z - math.sin(math.radians(t)) * k * 0.33, PINE, turn=[0, t, 0]) for k in (-1, 1)]
+        stack += [b(0.06, 0.4235, 0.53, x + math.cos(math.radians(t)) * k * 0.33, y, z - math.sin(math.radians(t)) * k * 0.33, PINE, turn=[0, t, 0]) for k in (-1, 1)]
     PROPS["jazz_cellar_stack"] = prop(stack, merge=True)
     PROPS["jazz_cellar_barrel"] = prop([hit(0.62, 0.87, 0.62, 0, 0, 0)], models=[model("wine_barrel_01")])
     # The furnace, with a cast-iron front, its flue and the coal beside it.
@@ -262,7 +262,7 @@ def hall():
     PROPS["jazz_cellar_skewer"] = prop([b(1.16, 0.09, 0.03, 0, 1.63, 0.015, OAK), *[b(0.016, 0.016, 0.09, x, 1.655, 0.055, LEAD) for x in (-0.42, -0.15, 0.12)], b(0.012, 0.012, 0.09, 0.42, 1.5, 0.05, LEAD), b(0.06, 0.13, 0.016, 0.42, 1.5, 0.008, OAK)], script=S + "skewer", merge=True)
     PROPS["jazz_cellar_vault_door"] = prop([], script=S + "vault_door")
     PROPS["jazz_cellar_iron_door"] = prop([], script=S + "iron_door")
-    PROPS["jazz_cellar_iron_frame"] = prop([s(0.05, 2.14, 0.3, -0.53, 0, 0, IRON), s(0.05, 2.14, 0.3, 0.53, 0, 0, IRON), b(1.11, 0.05, 0.3, 0, 2.1, 0, IRON), b(1.0, 0.012, 0.3, 0, 0, 0, IRON)], merge=True)
+    PROPS["jazz_cellar_iron_frame"] = prop([s(0.05, 2.14, 0.3, -0.53, 0, 0, IRON), s(0.05, 2.14, 0.3, 0.53, 0, 0, IRON), b(1.11, 0.05, 0.3, 0, 2.0975, 0, IRON), b(1.0, 0.012, 0.3, 0, 0, 0, IRON)], merge=True)
 
 
 # --- The vault
@@ -325,7 +325,7 @@ def place():
         P("cellar_corner", "jazz_cellar_corner", 8, -5.5), P("cellar_pipes", "jazz_cellar_pipes", 0, -5.2, 180), P("cellar_drain", "jazz_cellar_drain", 0.6, -9.3), P("cellar_puddle", "jazz_cellar_puddle", 0.9, -9.0), P("cellar_puddle_vault", "jazz_cellar_puddle", -1.0, -6.75, 200, scale=0.7),
         P("cellar_still", "jazz_cellar_still", 0.25, -14.0), P("cellar_botanicals", "jazz_cellar_botanicals", -1.82, -12.2, 90), P("cellar_cutting", "jazz_cellar_cutting", 3.12, -13.75, -90), paper("cellar_method", 2.45, -14.84, 0, 1.62, "jazz_cellar/method", standing=True, fixed=True),
         P("cellar_press", "jazz_cellar_press", 5.2, -14.45), P("cellar_typecase", "jazz_cellar_typecase", 6.95, -14.55), P("cellar_aging", "jazz_cellar_aging", 7.5, -12.75, -90), P("cellar_board", "jazz_cellar_board", 7.835, -12.9, -90, 1.85), P("cellar_stool", "jazz_cellar_stool", 6.85, -12.75, 90),
-        paper("cellar_prices", 7.84, -12.0, -90, 1.55, "jazz_cellar/forger", standing=True), P("cellar_shop_stack", "jazz_cellar_stack", 4.25, -11.75, 90, scale=0.85),
+        paper("cellar_prices", 7.84, -12.0, -90, 1.55, "jazz_cellar/forger", standing=True), P("cellar_shop_stack", "jazz_cellar_stack", 4.0, -13.35, 90, scale=0.85),
         P("cellar_vault_door", "jazz_cellar_vault_door", -4.6, -10.5, width=1.3, height=2.05), P("cellar_skewer", "jazz_cellar_skewer", -6.95, -10.365), paper("cellar_wall_note", -2.62, -10.36, 0, 1.55, "jazz_cellar/wall", standing=True),
         P("cellar_iron_door", "jazz_cellar_iron_door", 8, -10, 90, width=1.0, height=2.1), P("cellar_iron_frame", "jazz_cellar_iron_frame", 8, -10, 90),
         P("cellar_chute", "jazz_cellar_chute", -7.35, -5.48, 180), paper("cellar_raid_note", -6.72, -5.11, 180, 1.6, "jazz_cellar/chute", standing=True), P("cellar_broom", "hotel_barber_broom", -6.45, -5.22, 180),

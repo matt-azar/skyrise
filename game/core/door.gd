@@ -43,11 +43,14 @@ func _ready() -> void:
 	_show()
 
 
-## Opens away from `from`, or toward +Z if it is not given.
+## Opens away from `from`, or toward +Z if it is not given. If something stands in
+## the way there and the other side is free, it opens to that side.
 func open(from: Variant = null, instant := false) -> void:
 	var angle := -OPEN_ANGLE
 	if from is Vector3 and to_local(from).z > 0.0:
 		angle = OPEN_ANGLE
+	if _hits_something(angle) and not _hits_something(-angle):
+		angle = -angle
 	_swing(true, angle, instant)
 
 
@@ -62,6 +65,28 @@ func capture() -> Variant:
 func restore(state: Variant) -> void:
 	var angle := float(state)
 	_swing(not is_zero_approx(angle), signf(angle) * OPEN_ANGLE, true)
+
+
+## Whether the leaf would meet furniture or a wall on its way to an angle.
+func _hits_something(angle: float) -> bool:
+	if not is_inside_tree():
+		return false
+	var leaf := BoxShape3D.new()
+	leaf.size = Vector3(width - 0.16, height - 0.16, 0.03) # Clear of the frame and the floor.
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = leaf
+	query.collision_mask = 1
+	query.exclude = [_hinge.get_rid()]
+	var player := get_tree().get_first_node_in_group(&"player") as CollisionObject3D
+	if player != null: # The leaf passes through the player.
+		query.exclude += [player.get_rid()]
+	var hinge := global_transform.translated_local(Vector3(-width / 2.0, 0, 0))
+	for part: float in [0.2, 0.4, 0.6, 0.8, 1.0]:
+		query.transform = hinge * Transform3D(Basis(Vector3.UP, angle * part), Vector3.ZERO)
+		query.transform = query.transform.translated_local(Vector3(width / 2.0 + 0.02, height / 2.0 + 0.03, 0))
+		if not get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty():
+			return true
+	return false
 
 
 func _on_used(player: Player) -> void:

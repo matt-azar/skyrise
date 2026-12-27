@@ -66,7 +66,7 @@ func _physics_process(delta: float) -> void:
 
 func _lay_steps() -> void:
 	for i: int in 3:
-		var step := part(P80Shore.thing("step_%d" % i), Vector3(0, -0.65 + STEP_HIGH * i, STEP_DEEP * (2 - i)))
+		var step := part(P80Shore.thing("step_%d" % i), Vector3(0, -0.65 + STEP_HIGH * i + (0.003 if i == 2 else 0.0), STEP_DEEP * (2 - i))) # The top one lies just above the rock.
 		var paint := ShaderMaterial.new()
 		paint.shader = STEP
 		paint.set_shader_parameter(&"marble", load(MARBLE))

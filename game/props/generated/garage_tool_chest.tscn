@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 6c04c5e4473f2642e6467aa6e5774123 as 39485bc49d31467b2bb11c0f198eedb7
+; built from 9cc5d203e29431d2211a12d032192506 as df10567a1702aeb244805a06771eb06e
 
 [ext_resource type="PackedScene" path="res://art/models/metal_tool_chest/metal_tool_chest.gltf" id="ext_1"]
 
@@ -13,4 +13,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 shape = SubResource("box_1")
 
 [node name="MetalToolChest1" parent="." unique_id=1052792251 instance=ExtResource("ext_1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0)

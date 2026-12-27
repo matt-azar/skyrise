@@ -103,7 +103,7 @@ PLACES=on(1,S("patch","sec_switch_patch",19.58,9.2,-90),*[S(f"rack_{i+1}","sec_s
   S("desk","sec_switch_desk",dx,dz,dy),S("phone","sec_switch_phone",*ondesk(-.42,-.05),dy+12,.76),S("lamp","sec_tapes_lamp",*ondesk(.6,-.18),dy,.76),
   S("numbers","document",*ondesk(-.08,.05),dy+6,.763,text="security_switch/numbers"),S("log","document",*ondesk(.25,.08),dy-5,.763,text="security_switch/log"),
   S("stool","sec_tapes_stool",*ondesk(-.1,.85),dy),S("scope","sec_switch_scope",19.55,6.75,-90),S("trays","sec_switch_trays",0,0),
-  S("loom","sec_switch_loom",15.9,9.9,75),S("loom_stool","sec_tapes_stool",14.95,10.2,-105),S("poster","sec_tapes_print",19.84,13.4,-90,1.2,picture="security/tapes_poster_looking",width=.7,height=.97),S("drums","sec_switch_drums",9.0,14.3,180),S("steps","sec_switch_steps",14.2,14.35,180),S("crates","sec_tapes_crates",6.1,14.0,82),
+  S("loom","sec_switch_loom",15.9,9.9,75),S("loom_stool","sec_tapes_stool",14.95,10.2,-105),S("poster","sec_tapes_print",19.84,13.4,-90,1.2,picture="security/tapes_poster_looking",width=.7,height=.97),S("drums","sec_switch_drums",9.0,14.3,180),S("steps","sec_switch_steps",14.2,14.35,180),S("crates","sec_tapes_crates",6.9,14.0,90),
   S("chart","sec_tapes_print",*polar(14.62,45),45,1.15,picture="security/switch_chart",width=1.1,height=.8),
   S("warning","sec_tapes_print",17.2,4.69,0,1.35,picture="security/switch_warning",width=.42,height=.56),
   S("files","sec_tapes_files",*behind(52,.6)),S("bin","waste_bin",*ondesk(-1.05,.1),dy),S("clock","wall_clock",19.84,12.3,-90,2.3))

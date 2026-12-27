@@ -51,7 +51,7 @@ PROPS = [
     P("cars_lot", "diner_cars_lot", -11.3, -2.7),
     P("cars_posts_forecourt", "diner_cars_posts_forecourt", EAST, 0), P("cars_posts_yard", "diner_cars_posts_yard", EAST, 0), P("cars_posts_corners", "diner_cars_posts_corners", 0, 11.4),
     *[P(f"cars_stop_{n}", "diner_cars_wheel_stop", spot(n)[0], spot(n)[1] + HUMP - .66) for n in (1, 4, 6, 9, 10)],
-    P("cars_bin_tower", "diner_cars_bin", -2.92, -.4, -90, slot=[0, .92, .225]), P("cars_bin_booth", "diner_cars_bin", -15.2, 11.1, 180, slot=[0, .92, .225]), P("cars_bin_west", "diner_cars_bin", -19.7, 1.9, 90, slot=[0, .92, .225]),
+    P("cars_bin_tower", "diner_cars_bin", -2.92, -.4, -90, slot=[0, .92, .225]), P("cars_bin_booth", "diner_cars_bin", -15.2, 11.1, 180, slot=[0, .92, .225]), P("cars_bin_west", "diner_cars_bin", -19.6, 1.9, 90, slot=[0, .92, .225]),
     # The car the player may drive.
     car(3, "star57", "yours", "2f9f98", "efe5cd", "CMT-057", .06, "The registration and the owner's manual.", drives=True, tuned=0),
     car(1, "woodie49", "family", "5a2020", "e6dcc4", "4H-7721", .22, "A road map and a box of crayons. The Comet is circled on the map.", tuned=2),

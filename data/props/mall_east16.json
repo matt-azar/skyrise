@@ -646,7 +646,7 @@
       {"size": [0.72, 0.2, 0.72], "at": [0, 0.7, 0], "material": "brass", "solid": false, "shape": "cylinder"},
       {"size": [0.7, 0.22, 0.7], "at": [0, 0.7, 0], "material": "#eaa888 r0.6", "solid": false, "shape": "cylinder"},
       {"size": [0.4, 0.24, 0.4], "at": [0, 0.9, 0], "material": "#1d5a58 r0.5", "solid": false, "shape": "cylinder"},
-      {"size": [0.42, 0.02, 0.42], "at": [0, 1.12, 0], "material": "brass", "solid": false, "shape": "cylinder"},
+      {"size": [0.42, 0.022, 0.42], "at": [0, 1.12, 0], "material": "brass", "solid": false, "shape": "cylinder"},
       {"size": [0.8, 0.9, 0.8], "at": [0, 0, 0], "material": "none"},
       {"size": [0.1725, 0.1725, 0.07], "at": [0, 0.92, 0.27], "material": "#4a2246 r0.6", "radius": 0.02, "turn": [0, 0, 0], "solid": false},
       {"size": [0.1725, 0.1725, 0.07], "at": [0.2338, 0.92, 0.135], "material": "#1f8a86 r0.4", "radius": 0.02, "turn": [0, 60, 0], "solid": false},

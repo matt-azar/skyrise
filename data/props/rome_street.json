@@ -706,7 +706,7 @@
       {"size": [1.4, 0.07, 0.03], "at": [0, 0.58, 0.28], "material": "rome_timber_moving", "solid": false}
     ]},
     "rome_street_door": {"script": "res://game/props/rome/street_door.gd", "boxes": [
-      {"size": [1.1, 0.06, 0.2], "at": [0, 2.13, 0], "material": "rome_oak", "solid": false}
+      {"size": [1.1, 0.06, 0.206], "at": [0, 2.13, 0], "material": "rome_oak", "solid": false}
     ]},
     "rome_street_papers": {"merge": true, "lods": true, "boxes": [
       {"size": [0.2, 0.002, 0.27], "at": [1.2563, 0.002, -0.9749], "material": "#e4d6b2 r0.95", "turn": [0, 86.57766542976245, 0], "solid": false},
@@ -1543,8 +1543,8 @@
       {"size": [0.16, 0.19, 0.66], "at": [-1.262, 2.3066, 0], "material": "#a89a82 r0.9", "radius": 0.01, "turn": [0, 0, 83.30305534030143], "solid": false},
       {"size": [0.2, 0.1, 0.7], "at": [-1.2, 2.12, 0], "material": "#b9ab90 r0.9", "radius": 0.01, "solid": false},
       {"size": [0.2, 0.1, 0.7], "at": [1.2, 2.12, 0], "material": "#b9ab90 r0.9", "radius": 0.01, "solid": false},
-      {"size": [0.12, 2.12, 0.6], "at": [-1.24, 0, 0], "material": "#a89a82 r0.9"},
-      {"size": [0.12, 2.12, 0.6], "at": [1.24, 0, 0], "material": "#a89a82 r0.9"},
+      {"size": [0.12, 2.12, 0.606], "at": [-1.243, 0, 0], "material": "#a89a82 r0.9"},
+      {"size": [0.12, 2.12, 0.606], "at": [1.243, 0, 0], "material": "#a89a82 r0.9"},
       {"size": [1.38, 3.7, 0.02], "at": [0, 0, 0.29], "material": "#4a3a28 r0.9", "radius": 0.008, "solid": false, "shape": "tube", "points": [[0.6306, 2.6, 0.01], [0.583, 2.7833, 0.01], [0.6753, 2.9667, 0.01], [0.5927, 3.15, 0.01], [0.6376, 3.3333, 0.01], [0.69, 3.5167, 0.01], [0.6159, 3.7, 0.01]], "sides": 5},
       {"size": [2.0758, 3.7, 0.02], "at": [0, 0, 0.29], "material": "#4a3a28 r0.9", "radius": 0.008, "solid": false, "shape": "tube", "points": [[1.0007, 2.6, 0.01], [0.9751, 2.7833, 0.01], [0.9864, 2.9667, 0.01], [0.9804, 3.15, 0.01], [0.9488, 3.3333, 0.01], [1.0379, 3.5167, 0.01], [0.9549, 3.7, 0.01]], "sides": 5},
       {"size": [2.0503, 3.7, 0.02], "at": [0, 0, 0.29], "material": "#4a3a28 r0.9", "radius": 0.008, "solid": false, "shape": "tube", "points": [[1.0252, 2.6, 0.01], [0.9098, 2.7833, 0.01], [0.9419, 2.9667, 0.01], [0.9727, 3.15, 0.01], [1.0198, 3.3333, 0.01], [0.9307, 3.5167, 0.01], [0.992, 3.7, 0.01]], "sides": 5},
@@ -3646,7 +3646,7 @@
       {"size": [0.5, 0.018, 0.018], "at": [0.3, 1.725, 0.02], "material": "#34322f r0.6 m0.6", "solid": false}
     ]},
     "rome_street_front_east": {"merge": true, "lods": true, "boxes": [
-      {"size": [3.6, 1.12, 0.016], "at": [0, 0, 0.0065], "material": "#7a2e24 r0.8", "solid": false},
+      {"size": [3.6, 1.12, 0.016], "at": [0, 0, 0.005], "material": "#7a2e24 r0.8", "solid": false},
       {"size": [3.6, 0.03, 0.02], "at": [0, 1.12, 0.01], "material": "#d8c49a r0.8", "solid": false},
       {"size": [3.6, 0.24, 0.05], "at": [0, 0, 0.025], "material": "#8f8371 r0.95", "radius": 0.012, "solid": false},
       {"size": [3.6, 0.07, 0.09], "at": [0, 2.62, 0.045], "material": "#c9b896 r0.9", "radius": 0.01, "solid": false},
@@ -3698,7 +3698,7 @@
       {"size": [1.39, 0.17, 0.1], "at": [0.3, 2.1, 0.045], "material": "#b9ab90 r0.9", "radius": 0.014, "solid": false},
       {"size": [1.45, 0.05, 0.14], "at": [0.3, 2.27, 0.06], "material": "#b9ab90 r0.9", "radius": 0.012, "solid": false},
       {"size": [1.15, 0.035, 0.36], "at": [0.3, 0, 0.08], "material": "#a59a84 r0.9", "radius": 0.015, "solid": false},
-      {"size": [0.95, 2.1, 0.02], "at": [0.3, 0, 0.005], "material": "#17110e r1", "solid": false},
+      {"size": [0.95, 2.1, 0.02], "at": [0.3, 0, 0.0085], "material": "#17110e r1", "solid": false},
       {"size": [0.178, 2.06, 0.03], "at": [-0.068, 0.035, 0.03], "material": "#4c6476 r0.8", "solid": false},
       {"size": [0.178, 2.06, 0.03], "at": [0.116, 0.035, 0.03], "material": "#4c6476 r0.8", "solid": false},
       {"size": [0.178, 2.06, 0.03], "at": [0.3, 0.035, 0.03], "material": "#4c6476 r0.8", "solid": false},
@@ -3902,7 +3902,7 @@
       {"size": [0.141, 0.06, 0.014], "at": [-0.062, 1.7325, 0.018], "material": "#8e4a33 r0.9", "solid": false}
     ]},
     "rome_street_front_east_neck": {"merge": true, "lods": true, "boxes": [
-      {"size": [4.2, 1.12, 0.016], "at": [0, 0, 0.0065], "material": "#8a7a58 r0.85", "solid": false},
+      {"size": [4.2, 1.12, 0.016], "at": [0, 0, 0.005], "material": "#8a7a58 r0.85", "solid": false},
       {"size": [4.2, 0.03, 0.02], "at": [0, 1.12, 0.01], "material": "#d8c49a r0.8", "solid": false},
       {"size": [4.2, 0.24, 0.05], "at": [0, 0, 0.025], "material": "#8f8371 r0.95", "radius": 0.012, "solid": false},
       {"size": [4.2, 0.07, 0.09], "at": [0, 2.62, 0.045], "material": "#c9b896 r0.9", "radius": 0.01, "solid": false},
@@ -3941,7 +3941,7 @@
       {"size": [1.39, 0.17, 0.1], "at": [1.1, 2.1, 0.045], "material": "#b9ab90 r0.9", "radius": 0.014, "solid": false},
       {"size": [1.45, 0.05, 0.14], "at": [1.1, 2.27, 0.06], "material": "#b9ab90 r0.9", "radius": 0.012, "solid": false},
       {"size": [1.15, 0.035, 0.36], "at": [1.1, 0, 0.08], "material": "#a59a84 r0.9", "radius": 0.015, "solid": false},
-      {"size": [0.95, 2.1, 0.02], "at": [1.1, 0, 0.005], "material": "#17110e r1", "solid": false},
+      {"size": [0.95, 2.1, 0.02], "at": [1.1, 0, 0.0085], "material": "#17110e r1", "solid": false},
       {"size": [0.178, 2.06, 0.03], "at": [0.732, 0.035, 0.03], "material": "#6b3a2c r0.8", "solid": false},
       {"size": [0.178, 2.06, 0.03], "at": [0.916, 0.035, 0.03], "material": "#6b3a2c r0.8", "solid": false},
       {"size": [0.178, 2.06, 0.03], "at": [1.1, 0.035, 0.03], "material": "#6b3a2c r0.8", "solid": false},
@@ -4064,7 +4064,7 @@
       {"size": [1.39, 0.17, 0.1], "at": [0, 2.1, 0.045], "material": "#b9ab90 r0.9", "radius": 0.014, "solid": false},
       {"size": [1.45, 0.05, 0.14], "at": [0, 2.27, 0.06], "material": "#b9ab90 r0.9", "radius": 0.012, "solid": false},
       {"size": [1.15, 0.035, 0.36], "at": [0, 0, 0.08], "material": "#a59a84 r0.9", "radius": 0.015, "solid": false},
-      {"size": [0.95, 2.1, 0.02], "at": [0, 0, 0.005], "material": "#17110e r1", "solid": false},
+      {"size": [0.95, 2.1, 0.02], "at": [0, 0, 0.0085], "material": "#17110e r1", "solid": false},
       {"size": [0.178, 2.06, 0.03], "at": [-0.368, 0.035, 0.03], "material": "#4f6250 r0.8", "solid": false},
       {"size": [0.178, 2.06, 0.03], "at": [-0.184, 0.035, 0.03], "material": "#4f6250 r0.8", "solid": false},
       {"size": [0.178, 2.06, 0.03], "at": [0, 0.035, 0.03], "material": "#4f6250 r0.8", "solid": false},
@@ -4096,7 +4096,7 @@
       {"size": [4.5, 1.12, 0.016], "at": [-3.75, 0, 0.0065], "material": "#7a2e24 r0.8", "solid": false},
       {"size": [4.5, 0.03, 0.02], "at": [-3.75, 1.12, 0.01], "material": "#d8c49a r0.8", "solid": false},
       {"size": [4.5, 0.24, 0.05], "at": [-3.75, 0, 0.025], "material": "#8f8371 r0.95", "radius": 0.012, "solid": false},
-      {"size": [4.5, 1.12, 0.016], "at": [3.75, 0, 0.0065], "material": "#7a2e24 r0.8", "solid": false},
+      {"size": [4.5, 1.12, 0.016], "at": [3.75, 0, 0.005], "material": "#7a2e24 r0.8", "solid": false},
       {"size": [4.5, 0.03, 0.02], "at": [3.75, 1.12, 0.01], "material": "#d8c49a r0.8", "solid": false},
       {"size": [4.5, 0.24, 0.05], "at": [3.75, 0, 0.025], "material": "#8f8371 r0.95", "radius": 0.012, "solid": false},
       {"size": [12, 0.07, 0.09], "at": [0, 2.7, 0.045], "material": "#c9b896 r0.9", "radius": 0.01, "solid": false},
@@ -4243,7 +4243,7 @@
       {"size": [1.39, 0.17, 0.1], "at": [3.6, 2.1, 0.045], "material": "#b9ab90 r0.9", "radius": 0.014, "solid": false},
       {"size": [1.45, 0.05, 0.14], "at": [3.6, 2.27, 0.06], "material": "#b9ab90 r0.9", "radius": 0.012, "solid": false},
       {"size": [1.15, 0.035, 0.36], "at": [3.6, 0, 0.08], "material": "#a59a84 r0.9", "radius": 0.015, "solid": false},
-      {"size": [0.95, 2.1, 0.02], "at": [3.6, 0, 0.005], "material": "#17110e r1", "solid": false},
+      {"size": [0.95, 2.1, 0.02], "at": [3.6, 0, 0.0085], "material": "#17110e r1", "solid": false},
       {"size": [0.178, 2.06, 0.03], "at": [3.232, 0.035, 0.03], "material": "#6b3a2c r0.8", "solid": false},
       {"size": [0.178, 2.06, 0.03], "at": [3.416, 0.035, 0.03], "material": "#6b3a2c r0.8", "solid": false},
       {"size": [0.178, 2.06, 0.03], "at": [3.6, 0.035, 0.03], "material": "#6b3a2c r0.8", "solid": false},

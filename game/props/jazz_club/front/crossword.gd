@@ -47,7 +47,7 @@ func _ready() -> void:
 	var mesh := QuadMesh.new()
 	mesh.size = PAGE
 	mesh.material = material
-	part(mesh, Vector3(0, 0.003, 0)).rotation.x = -PI / 2.0
+	part(mesh, Vector3(0, 0.005, 0)).rotation.x = -PI / 2.0
 	tube([Vector3(0.135, 0.006, 0.09), Vector3(0.15, 0.006, -0.07)], 0.0035, "#c7a052 r0.5")
 	_station = station("Finish the crossword", "Type      Arrows  Move      [Space]  Across or down", Vector3(PAGE.x, 0.05, PAGE.y), Vector3(0, 0.02, 0), Vector3(0, 0.4, 0.04), Vector3(0, 0, 0.0))
 	_station.field_of_view = 50.0

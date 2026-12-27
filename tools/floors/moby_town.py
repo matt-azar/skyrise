@@ -81,8 +81,8 @@ def surround(x, w=0.95, h=2.1, paint=PAINT, snowed=True, lamp=False):
 
 def casing(x, w, h, sill, paint=PAINT, shutters=True, bars=(3, 3), snowed=True):
     """A window's trim, bars and shutters."""
-    out = [b(0.09, h + 0.08, 0.05, x + s * (w / 2 + 0.045), sill - 0.02, F + 0.025, paint) for s in (-1, 1)]
-    out += [b(w + 0.26, 0.11, 0.07, x, sill + h, F + 0.035, paint), b(w + 0.32, 0.03, 0.12, x, sill + h + 0.11, F + 0.06, paint), b(w + 0.26, 0.06, 0.14, x, sill - 0.07, F + 0.07, paint)]
+    out = [b(0.09, h + 0.08, 0.05, x + s * (w / 2 + 0.0435), sill - 0.02, F + 0.025, paint) for s in (-1, 1)]
+    out += [b(w + 0.26, 0.11, 0.07, x, sill + h - 0.0015, F + 0.035, paint), b(w + 0.32, 0.03, 0.12, x, sill + h + 0.11, F + 0.06, paint), b(w + 0.26, 0.06, 0.14, x, sill - 0.07, F + 0.07, paint)]
     out += [b(0.028, h, 0.03, x - w / 2 + w * i / bars[0], sill, 0.045, paint) for i in range(1, bars[0])] + [b(w, 0.028, 0.03, x, sill + h * i / bars[1], 0.045, paint) for i in range(1, bars[1])]
     if shutters:
         for s in (-1, 1):
@@ -348,7 +348,7 @@ def place():
     look("shells_look", 11.0, -8.4, 0.04, "Look at the tracks", "A cow went by, with each foot in a cod’s head.", [0.9, 0.1, 1.2])
     put("icicle", "icicle", -13.45, 1.47, 0, 2.3)
     # The lane
-    put("top_mast", "top_mast", 11.62, -6.35, 180); put("pots_sign", "sign", 10.95, -6.35, 0, 3.14, what="pots"); put("red_lamp", "sign", LANE_E - 0.42, -8, 0, 2.64, what="lamp")
+    put("top_mast", "top_mast", 11.62, -6.35, 180, -0.003); put("pots_sign", "sign", 10.95, -6.35, 0, 3.14, what="pots"); put("red_lamp", "sign", LANE_E - 0.42, -8, 0, 2.64, what="lamp")
     put("shells", "shells", 11.1, -7.8); put("sword_fish", "door", LANE_W, -13.35, 90, what="sword_fish"); put("sword_fish_sign", "sign_board", LANE_W + 0.12, -13.35, 90, 2.62, picture="sword_fish", width=1.0)
     put("firewood", "firewood", 11.55, -14.55); put("casks_lane", "casks_two", 11.45, -10.35, -90); put("bench_lane", "bench", 8.42, -11.3, 90); paper("chapel_notice", "chapel_notice", LANE_W + 0.106, -7.35, 90, 1.6, standing=True, fixed=True)
     put("plate", "print", LANE_E - 0.115, -1.8, -90, 1.56, picture="counting", width=0.3)

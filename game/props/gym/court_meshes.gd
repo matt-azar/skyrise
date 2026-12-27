@@ -62,7 +62,7 @@ static func hoop_board() -> Mesh:
 			parts.append([Blocks.box_mesh(Vector3(0.61, 0.05, 0.002), "#f4f2ea r0.5"), Vector3(0, y + 0.0, face - 0.0005)])
 			parts.append([Blocks.box_mesh(Vector3(1.24, 0.05, 0.045), WHITE_IRON), Vector3(0, y + 0.02, face - 0.055)])
 		# Pads along the bottom edge.
-		parts.append([Blocks.rounded_mesh(Vector3(half * 2.0 + 0.06, 0.055, 0.075), 0.02, ORANGE), Vector3(0, low - 0.01, face - 0.02)])
+		parts.append([Blocks.rounded_mesh(Vector3(half * 2.0 + 0.06, 0.055, 0.075), 0.02, ORANGE), Vector3(0, low - 0.013, face - 0.02)])
 		_kept["board"] = merge(parts)
 	return _kept["board"]
 

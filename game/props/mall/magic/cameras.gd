@@ -15,7 +15,7 @@ const CAMERAS: Array[Array] = [
 	["CAM 8  LEVEL 17  THIS ROOM", 3, Vector3(-1.9, 3.3, -8.0), Vector3(-7.5, 0.6, -13.5)],
 	["CAM 9  LEVEL 18  GALLERY", 9, Vector3.ZERO, Vector3.ZERO]]
 const EVERY := 0.12
-const MIDDLE := Vector3(0, 1.36, 0.13)
+const MIDDLE := Vector3(0, 1.36, 0.133)
 
 var which := 0
 

@@ -104,7 +104,7 @@ def place():
     return {
         "props": on(DEEP,
             P("deep_sea", D + "sea", 0, 0), P("deep_whale", D + "whale", 0, 0), P("deep_pens", D + "pens", 0, 0), P("deep_line", D + "line", 0, 0),
-            P("deep_porch", D + "porch", 0, 1.3), P("deep_lock", D + "lock", 0, 1.3 + PORCH), P("deep_lock_nursery", D + "lock", -14, 1.33), P("deep_lock_white", D + "lock", 15.5, -4.97),
+            P("deep_porch", D + "porch", 0, 1.3), P("deep_lock", D + "lock", 0, 1.3 + PORCH), P("deep_lock_nursery", D + "lock", -14, 1.3325), P("deep_lock_white", D + "lock", 15.5, -4.97),
             P("deep_rack", D + "rack", -1.96, 2.2, 90, y=STEP), P("deep_dive_sign", "document", 1.94, 2.2, -90, y=1.55, text="moby_deep/dive", standing=True),
             P("deep_bell", D + "bell", -4.9, 4.3, 24),
             P("deep_table", D + "table", 5.5, 5.5, -8), P("deep_chart", "document", 5.36, 5.42, 176, y=0.746, text="moby_deep/chart"),

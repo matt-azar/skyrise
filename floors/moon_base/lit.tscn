@@ -4,7 +4,7 @@
 [ext_resource type="LightmapGIData" path="res://floors/moon_base/light.lmbake" id="2_lii8o"]
 
 [node name="MoonBase" type="Node3D" unique_id=1163353466]
-metadata/bake_key = "21386d5db630a8cb993c007fecd5f349"
+metadata/bake_key = "1811dd3629b7af1ea662e40e32e5c528"
 
 [node name="Floor" parent="." unique_id=974865789 instance=ExtResource("1_dxgtr")]
 

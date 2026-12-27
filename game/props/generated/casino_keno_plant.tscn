@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from ef9b36182a09f609af939ad051bea203 as baa36d71c105492b947da2c99708abb3
+; built from 240c511d4a6356b57a912fab373ef2f7 as bc77b67fc8b0976e5a1ebe4e54f887f0
 
 [ext_resource type="Material" path="res://art/materials/walnut.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/fern_02/fern_02.gltf" id="ext_2"]
@@ -49,3 +49,14 @@ shape = SubResource("box_2")
 
 [node name="Fern022" parent="." unique_id=1088462945 instance=ExtResource("ext_2")]
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0.42, 0)
+
+[node name="fern_02_c" parent="Fern022" index="1" unique_id=1157342049]
+visible = false
+
+[node name="fern_02_a" parent="Fern022" index="2" unique_id=1157342047]
+visible = false
+
+[node name="fern_02_d" parent="Fern022" index="3" unique_id=1157342050]
+visible = false
+
+[editable path="Fern022"]

@@ -399,7 +399,7 @@ PLACES = [
     P("salon_swing", "rest_salon_swing", 13.95, 13.35, 135),
     P("salon_wicker_table", "rest_salon_wicker_table", 18.35, 13.35), P("salon_sweets", "rest_salon_sweets", 18.44, 13.42, 0, 0.725), P("salon_wicker_1", "rest_salon_wicker_chair", 17.5, 13.62, 105), P("salon_wicker_2", "rest_salon_wicker_chair", 18.72, 12.5, -20),
     P("salon_garden_place", "rest_dish_stand", 18.18, 13.22, 0, 0.725),
-    palm("salon_palm_nw", 12.6, 8.5, 0, 2.4, 0), palm("salon_palm_sw", 12.6, 14.35, 40, 2.4, 1), palm("salon_palm_se", 19.3, 14.3, 80, 2.4, 2), palm("salon_palm_door", 16.0, 14.35, 20, 1.6, 1),
+    palm("salon_palm_nw", 13.2, 8.5, 0, 2.4, 0), palm("salon_palm_sw", 12.92, 14.3, 40, 2.4, 1), palm("salon_palm_se", 19.3, 14.3, 80, 2.4, 2), palm("salon_palm_door", 16.0, 14.35, 20, 1.6, 1),
     plant("salon_paradise", "bird_of_paradise", 19.35, 7.75, glaze="plum"), plant("salon_fern_arch", "boston_fern", 12.55, 13.25, glaze="cream"), plant("salon_calathea", "calathea", 19.45, 11.0, glaze="cream"),
     P("salon_pedestal_1", "rest_salon_pedestal", 14.8, 14.55), P("salon_pedestal_2", "rest_salon_pedestal", 17.2, 14.55), P("salon_pedestal_3", "rest_salon_pedestal", 19.5, 12.2),
     plant("salon_fern_1", "boston_fern", 14.8, 14.55, 0.745, "gilt", seed=2), plant("salon_fern_2", "maidenhair", 17.2, 14.55, 0.745, "gilt", 1.1), plant("salon_fern_3", "philodendron", 19.5, 12.2, 0.745, "gilt", 0.8),

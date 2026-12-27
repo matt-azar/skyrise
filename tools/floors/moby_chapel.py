@@ -58,7 +58,7 @@ def window():
     for side in (-1, 1): # What makes the opening round
         q.append(prism([[side * x, y] for x, y in arc(0, 0, .5, 0, 90, 10)] + [[side * .001, .52], [side * .52, .52], [side * .52, 0]], .24, 0, spring, -.14, PAINT))
     q += [b(1.02, mid * 0 + high - mid + .06, .06, 0, mid - .03, .0, PAINT), b(.78, .74, .025, 0, mid + .18, .035, PAINT, r=.008), b(1.0, .05, .05, 0, mid - .03, .03, PAINT), b(1.0, .05, .05, 0, high - .02, .03, PAINT)]
-    q += [b(1.42, .045, .17, 0, low - .045, .06, PAINT, r=.012), b(1.28, .09, .03, 0, low - .135, .015, PAINT)]
+    q += [b(1.42, .045, .17, 0, low - .0435, .06, PAINT, r=.012), b(1.28, .09, .03, 0, low - .135, .015, PAINT)]
     for base, top in ((low, mid), (high, 7.6)):
         n = 6
         for i in range(n + 1):

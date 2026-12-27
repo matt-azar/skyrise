@@ -68,11 +68,11 @@ func _build_machine() -> void:
 	var paper := pivot(Vector3(0, 0.01, 0.018), _carriage)
 	paper.rotation.x = -0.24
 	box(Vector3(0.27, 0.23, 0.0015), Vector3(0, 0.115, 0), "#f4ecd6 r0.95", paper)
-	box(Vector3(0.25, 0.21, 0.001), Vector3(0, 0.115, 0.0006), "#e7a99a r0.95", paper)
-	box(Vector3(0.246, 0.206, 0.001), Vector3(0, 0.115, 0.0009), "#f4ecd6 r0.95", paper)
+	box(Vector3(0.25, 0.21, 0.001), Vector3(0, 0.115, 0.0012), "#e7a99a r0.95", paper)
+	box(Vector3(0.246, 0.206, 0.001), Vector3(0, 0.115, 0.0021), "#f4ecd6 r0.95", paper)
 	for row: Array in [["LICENSE TO WED", 0.019, 0.197, "sign", "c8452f"], ["", 0.0095, 0.176, "typed", "26241f"], ["", 0.0155, 0.147, "typed", "26241f"], ["and", 0.013, 0.122, "script", "c8452f"], ["", 0.0155, 0.097, "typed", "26241f"], ["Clark County, State of Nevada", 0.009, 0.066, "serif_italic", "26241f"], ["Rev. Bev Lark", 0.016, 0.04, "hand", "22305c"]]:
-		_lines.append(words(row[0], row[1], Vector3(0, row[2], 0.0018), Color(row[4] as String), row[3], paper))
-	_stamp = words("MARRIED", 0.034, Vector3(0.05, 0.06, 0.0022), Color(0.78, 0.16, 0.14, 0.8), "sign", paper)
+		_lines.append(words(row[0], row[1], Vector3(0, row[2], 0.0032), Color(row[4] as String), row[3], paper))
+	_stamp = words("MARRIED", 0.034, Vector3(0.05, 0.06, 0.0037), Color(0.78, 0.16, 0.14, 0.8), "sign", paper)
 	_stamp.rotation.z = 0.28
 	_station = station("Type the license", "", Vector3(0.44, 0.22, 0.34), at + Vector3(0, 0.12, 0.05), at + Vector3(0, 0.46, 0.5), at + Vector3(0, 0.24, -0.06))
 	_station.field_of_view = 50.0

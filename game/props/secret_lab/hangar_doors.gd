@@ -218,7 +218,7 @@ func _build_leaf(i: int) -> ArrayMesh:
 	for x: float in [-1.0, 1.0]: # Wheels
 		made.cylinder(0.11, 0.06, Vector3(x, 0.05, 0.05), LabHangarKit.STEEL, Vector3(90, 0, 0), 16)
 	# The street sees an ordinary office here, with its blinds down.
-	made.box(Vector3(wide, high, 0.01), Vector3(0, high / 2.0 - 0.04, -0.031), "#39434a r0.25 m0.4")
+	made.box(Vector3(wide - 0.006, high, 0.01), Vector3(0, high / 2.0 - 0.04, -0.031), "#39434a r0.25 m0.4")
 	for k: int in 4:
 		made.box(Vector3(0.05, high, 0.03), Vector3(-wide / 2.0 + 0.03 + k * 0.963, high / 2.0 - 0.04, -0.045), "#8d9296 r0.4 m0.6")
 	for k: int in 3:

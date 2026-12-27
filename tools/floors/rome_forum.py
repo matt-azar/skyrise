@@ -144,7 +144,7 @@ def stall():
     for i in range(8): # A striped awning, sagging, with a corner loose
         x = -0.875 + i * 0.25
         mat = ("#8a6a34 r1", "#c9b68c r1")[i % 2]
-        parts += [b(0.252, 0.012, 0.62, x, 2.4, -0.18, mat, turn=[10, 0, 0]), b(0.252, 0.012, 0.66, x, 2.27, 0.42, mat, turn=[16, 0, 0]), prism([[-0.125, 0.18], [0.125, 0.18], *arc(0, 0.09, 0.125, 0, -180, 6)], 0.01, x, 2.02 - (0.12 if i == 7 else 0), 0.745, mat, turn=[0, 0, 14 if i == 7 else 0])]
+        parts += [b(0.25, 0.012, 0.62, x, 2.4, -0.18, mat, turn=[10, 0, 0]), b(0.25, 0.012, 0.66, x, 2.27, 0.42, mat, turn=[16, 0, 0]), prism([[-0.125, 0.18], [0.125, 0.18], *arc(0, 0.09, 0.125, 0, -180, 6)], 0.01, x, 2.02 - (0.12 if i == 7 else 0), 0.745, mat, turn=[0, 0, 14 if i == 7 else 0])]
     parts += [find("basket", -0.62, 0.87, 0.02, 4), *heap(["apple_red", "apple_gold", "apple_red"], 17, -0.62, 0.9, 0.02, 0.36, 0.27, 3), find("basket", -0.1, 0.87, -0.02, -3), *heap(["onion"], 19, -0.1, 0.9, -0.02, 0.36, 0.27, 5)]
     parts += [*heap(["pear_ripe", "pear_green"], 9, 0.32, 0.875, 0.14, 0.26, 0.24, 8), *heap(["pomegranate"], 6, 0.36, 0.87, -0.17, 0.3, 0.2, 9, layers=2)]
     parts += [find("jug_clay", 0.68, 0.87, -0.16, 200), find("jug_round", 0.84, 0.87, 0.05, 100), find("bowl_red", 0.62, 0.87, 0.16), *[find("fig", 0.62 + 0.035 * math.cos(q), 0.9, 0.16 + 0.035 * math.sin(q), q * 80, tip=(70, 20 * q)) for q in (0, 1.6, 3.1, 4.7)], find("mug", 0.83, 0.87, 0.26, 40)]
@@ -171,7 +171,7 @@ def notice_wall(long, seed):
 
 def beams(long, across, n):
     """Timber under a gallery, `long` along x and `across` along z. Put it at y = 3.45."""
-    return prop([b(0.16, 0.22, across, -long / 2 + long * (i + 0.5) / n, 0.07, 0, TIMBER) for i in range(n)] + [b(long, 0.07, 0.1, 0, 0.0, z, TIMBER) for z in (-across / 2 + 0.08,)], merge=True)
+    return prop([b(0.16, 0.22, across, -long / 2 + long * (i + 0.5) / n, 0.07, 0, TIMBER) for i in range(n)] + [b(long, 0.07, 0.1, 0, 0.005, z, TIMBER) for z in (-across / 2 + 0.08,)], merge=True)
 
 
 def beam_course(long):
@@ -182,7 +182,7 @@ def beam_course(long):
 
 def door_frame():
     """Round one of the openings in the side walls, 2.2 wide and 2.9 high. The wall is z = 0."""
-    return prop([*[b(0.26, 2.9, 0.09, side * 1.23, 0, 0.045, MARBLE) for side in (-1, 1)], *[b(0.32, 0.2, 0.13, side * 1.23, 0, 0.06, MARBLE, r=0.015) for side in (-1, 1)], b(2.74, 0.24, 0.1, 0, 2.9, 0.05, MARBLE), b(2.92, 0.08, 0.18, 0, 3.14, 0.09, MARBLE, r=0.02),
+    return prop([*[b(0.27, 2.9, 0.09, side * 1.23, 0, 0.045, MARBLE) for side in (-1, 1)], *[b(0.32, 0.2, 0.13, side * 1.23, 0, 0.06, MARBLE, r=0.015) for side in (-1, 1)], b(2.74, 0.24, 0.1, 0, 2.895, 0.05, MARBLE), b(2.92, 0.08, 0.18, 0, 3.14, 0.09, MARBLE, r=0.02),
                  *[b(0.12, 0.18, 0.13, side * 1.23, 2.93, 0.09, CARVED, r=0.02) for side in (-1, 1)]], merge=True)
 
 
@@ -329,7 +329,7 @@ def place():
         lights.append(glow(f"forum_colonnade_fire_{i}", x, 4.7, 2.3, 0.6, 5.5))
     props += [torch("forum_west_torch", -7.9, 9.2, 90), torch("forum_east_torch", 7.9, 9.2, -90)]
     lights += [glow("forum_west_fire", -7.4, 8.6, 2.2, 0.55, 4.5), glow("forum_east_fire", 7.4, 8.6, 2.2, 0.55, 4.5)]
-    put("fountain", mine("fountain"), -7.92, 7.2, 90)
+    put("fountain", mine("fountain"), -7.9, 7.2, 90)
     props += [paper("forum_notice_vote", 7.86, 6.3, -90, 1.95, "rome_forum/vote", standing=True, fixed=True), paper("forum_notice_senate", 7.86, 7.4, -90, 1.9, "rome_forum/senate", standing=True, fixed=True), paper("forum_notice_rain", -5.4, 1.45, 0, 1.85, "rome_forum/sky", standing=True, fixed=True)]
 
     # --- The south wall, two storeys of it
@@ -361,7 +361,7 @@ def place():
 
     # --- The playbill, by the elevator on every level
     for n in range(4):
-        put(f"playbill_{31 + n}", mine("playbill"), 3.25, (1.425, 1.39, 1.39, 1.39)[n], 0, 1.12, n, which="playbill")
+        put(f"playbill_{31 + n}", mine("playbill"), 3.65 if n == 2 else 3.25, (1.425, 1.39, 1.39, 1.39)[n], 0, 1.12, n, which="playbill")
 
     rooms = [room("forum_square", [-6.2, 4.4, 6.2, 15], PAVING, SKY, 3.75), room("forum_north_walk", [-8, 1.3, 8, 4.4], PAVING, LIME, 3.75), room("forum_west_walk", [-8, 4.4, -6.2, 15], PAVING, LIME, 3.75), room("forum_east_walk", [6.2, 4.4, 8, 15], PAVING, LIME, 3.75),
              {**room("forum_gallery", [-8, 1.3, 8, 15], SLABS, SKY, 3.75), "storey": 1}]

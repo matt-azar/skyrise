@@ -26,7 +26,7 @@ func _ready() -> void:
 		if WAITING[i] == "tuesday":
 			box(Vector3(0.08, 0.002, 0.03), Vector3(0, 0.0135, -0.03), "#e8e2d0 r0.9", one)
 		else:
-			part(cards([[Tapes.cell(Tapes.find(WAITING[i])), Vector2(Tapes.SIZE.x, Tapes.SIZE.z), Transform3D(Basis(Vector3.RIGHT, -PI / 2.0), Vector3(0, 0.0135, 0))]], paper("video_covers", 0.16, 0.35)), Vector3.ZERO, one)
+			part(cards([[Tapes.cell(Tapes.find(WAITING[i])), Vector2(Tapes.SIZE.x, Tapes.SIZE.z), Transform3D(Basis(Vector3.RIGHT, -PI / 2.0), Vector3(0, 0.0155, 0))]], paper("video_covers", 0.16, 0.35)), Vector3.ZERO, one)
 		_pile.append(one)
 	_bin = handle("", Vector3(0.56, 0.3, 0.42), Vector3(0, 0.48, 0.06), _take)
 	_slot = handle("Return a tape", Vector3(0.5, 0.3, 0.1), Vector3(0, 0.82, 0.24), _return)

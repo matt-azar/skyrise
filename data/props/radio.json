@@ -5003,7 +5003,7 @@
       {"size": [0.165, 0.17, 0.198], "at": [0.6125, 2.172, 0.129], "material": "radio_walnut", "solid": false}
     ]},
     "radio_slats": {"merge": true, "boxes": [
-      {"size": [1.8, 3.3, 0.012], "at": [0, 0.05, 0.006], "material": "#120d0a r0.9", "solid": false},
+      {"size": [1.8, 3.3, 0.014], "at": [0, 0.05, 0.007], "material": "#120d0a r0.9", "solid": false},
       {"size": [0.05, 3.3, 0.03], "at": [-0.855, 0.05, 0.027], "material": "radio_walnut", "solid": false},
       {"size": [0.05, 3.3, 0.03], "at": [-0.765, 0.05, 0.027], "material": "radio_walnut", "solid": false},
       {"size": [0.05, 3.3, 0.03], "at": [-0.675, 0.05, 0.027], "material": "radio_walnut", "solid": false},

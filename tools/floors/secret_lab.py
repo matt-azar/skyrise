@@ -75,7 +75,7 @@ walls = [
     wall("cell_west", [12.5, -15], [12.5, -8], CONCRETE),
 ]
 # The control gallery looks down on the craft from the hangar's east end.
-flights = [stairs("gallery_stairs", -3.7, -14.1, -90, 1.2, GALLERY, 3.9, STEEL, rail=YELLOW)]
+flights = [stairs("gallery_stairs", -3.703, -14.1, -90, 1.2, GALLERY, 3.9, STEEL, rail=YELLOW)]
 landings = [landing("gallery", [0.2, -14.85, 3.95, -5.6], GALLERY, "plant_plate")]
 rails = [rail("gallery_edge", [0.25, -13.45], [0.25, -5.65], YELLOW, y=GALLERY), rail("gallery_end", [0.25, -5.65], [3.9, -5.65], YELLOW, y=GALLERY)]
 

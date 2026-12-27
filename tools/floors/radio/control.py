@@ -219,7 +219,7 @@ PLACES=[
  P("control_talk_chair_a","radio_guest_chair",-10.75,-2.25,24), P("control_talk_chair_b","radio_guest_chair",-9.15,-1.05,-98), P("control_talk_chair_c","radio_guest_chair",-11.1,-.35,137),
  P("control_talk_magazine","magazine_idle_hour",-10.42,-1.1,25,.537),
  P("control_plant","tall_plant",-8.75,-4.35), P("control_plant_w","tall_plant",-19.3,3.2,40),
- P("control_note_start","document",-15.35,1.24,172,.745,text="radio_control/sign_on"),
+ P("control_note_start","document",-15.35,1.24,172,.7485,text="radio_control/sign_on"),
  P("control_note_deck","document",-12.62,.02,-100,.742,text="radio_control/deck_b"),
  P("control_note_ring","document",-13.75,1.27,196,.745,text="radio_control/silence"),
  P("control_note_license","document",-8.17,-1.45,-90,1.55,text="radio_control/license",standing=True,fixed=True),

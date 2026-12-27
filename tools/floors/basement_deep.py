@@ -268,7 +268,7 @@ run("ring3_w", [-20, -15], [-20, 15], [(-3.6, -2), (11.2, 12.8)], 2.8, mat=STONE
 for i, (at, w, yaw, h, t, m) in enumerate([((6, 5.2), 1.6, 0, 3.6, .9, DRY), ((-11, -6), 1.6, 90, 3.6, .9, DRY), ((-7, 9), 1.6, 0, 3.2, .7, BRICK), ((15, -7), 1.6, 90, 3.2, .7, BRICK), ((18, 15), 1.6, 0, 2.8, .8, STONE), ((-3, -15), 1.6, 0, 2.8, .8, STONE), ((-20, -2.8), 1.6, 90, 2.8, .8, STONE), ((-20, 12), 1.6, 90, 2.8, .8, STONE), ((20, -2), 1.6, 90, 2.8, .8, STONE)]):
     portal(f"q_ring{i}", at, w, yaw, h, False, 1.45, .7, 0, t, m)
 hall("stair_foot", [-9, -18.8, 3, -15], 3.7, SOIL, STONE, 0)
-run("foot_w", [-9, -18.8], [-9, -15], h=3.7, mat=STONE, **S0); run("foot_e", [3, -18.8], [3, -15], h=3.7, mat=STONE, **S0); run("foot_n", [-9, -18.8], [3, -18.8], h=3.7, mat=STONE, **S0)
+run("foot_w", [-9, -18.8], [-9, -15], h=3.7, mat=STONE, **S0); run("foot_e", [3, -18.8], [3, -15], h=3.7, mat=STONE, **S0); run("foot_n", [-9, -18.8], [3, -18.8], h=3.7, mat=STONE, thick=.304, **S0)
 # Glass into the cistern
 hall("glass_room", [20, -7, 22.05, 3], 2.8, "deep_flags", VAULT, 0)
 run("glass_n", [20, -7], [22.05, -7], h=2.8, **S0); run("glass_s", [20, 3], [22.05, 3], h=2.8, **S0)
@@ -303,8 +303,8 @@ for n, x, z, yaw, w_, r in [("north", 1, -17.75, 90, 1.7, [-5.4, -18.65, 1.2, -1
     foot = r[2] if yaw == 90 else r[0]
     rails += on(1, rail(f"rail_{n}_a", [r[0], r[1]], [r[2], r[1]], "metal_dark"), rail(f"rail_{n}_b", [r[0], r[3]], [r[2], r[3]], "metal_dark"), rail(f"rail_{n}_c", [foot, r[1]], [foot, r[3]], "metal_dark"))
 DEEP = -6.0
-flights.append(stairs("stair_last", 2.6, 17.1, -90, 2.2, 6, 9.4, STONE, DEEP, rails="none"))
-landings = [landing("last_landing", [-2.4, 14.6, 2.62, 18.4], DEEP, STONE)]
+flights.append(stairs("stair_last", 2.597, 17.1, -90, 2.2, 6, 9.4, STONE, DEEP, rails="none"))
+landings = [landing("last_landing", [-2.4, 14.6, 2.62, 18.4], DEEP + .002, STONE)]  # Just above the chamber's floor.
 put("last_shaft", "deep_shaft", 0, 0, 0, 0, 0)
 
 # Lamps on B9 are small and far apart.

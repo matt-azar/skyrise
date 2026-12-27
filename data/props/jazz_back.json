@@ -660,23 +660,23 @@
     ]},
     "jazz_back_rug": {"merge": true, "lods": true, "boxes": [
       {"size": [2.4, 0.008, 2], "at": [0, 0.001, 0], "material": "#7a3a30 r1", "solid": false},
-      {"size": [2.2, 0.0085, 1.8], "at": [0, 0.001, 0], "material": "#2a3350 r1", "solid": false},
-      {"size": [1.95, 0.009, 1.55], "at": [0, 0.001, 0], "material": "#7a3a30 r1", "solid": false},
-      {"size": [0.36, 0.0095, 0.36], "at": [-0.7, 0.001, -0.5], "material": "#2a3350 r1", "turn": [0, 45, 0], "solid": false},
-      {"size": [0.36, 0.0095, 0.36], "at": [-0.35, 0.001, -0.5], "material": "#c08a5a r1", "turn": [0, 45, 0], "solid": false},
-      {"size": [0.36, 0.0095, 0.36], "at": [0, 0.001, -0.5], "material": "#2a3350 r1", "turn": [0, 45, 0], "solid": false},
-      {"size": [0.36, 0.0095, 0.36], "at": [0.35, 0.001, -0.5], "material": "#c08a5a r1", "turn": [0, 45, 0], "solid": false},
-      {"size": [0.36, 0.0095, 0.36], "at": [0.7, 0.001, -0.5], "material": "#2a3350 r1", "turn": [0, 45, 0], "solid": false},
-      {"size": [0.36, 0.0095, 0.36], "at": [-0.7, 0.001, 0], "material": "#c08a5a r1", "turn": [0, 45, 0], "solid": false},
-      {"size": [0.36, 0.0095, 0.36], "at": [-0.35, 0.001, 0], "material": "#2a3350 r1", "turn": [0, 45, 0], "solid": false},
-      {"size": [0.36, 0.0095, 0.36], "at": [0, 0.001, 0], "material": "#c08a5a r1", "turn": [0, 45, 0], "solid": false},
-      {"size": [0.36, 0.0095, 0.36], "at": [0.35, 0.001, 0], "material": "#2a3350 r1", "turn": [0, 45, 0], "solid": false},
-      {"size": [0.36, 0.0095, 0.36], "at": [0.7, 0.001, 0], "material": "#c08a5a r1", "turn": [0, 45, 0], "solid": false},
-      {"size": [0.36, 0.0095, 0.36], "at": [-0.7, 0.001, 0.5], "material": "#2a3350 r1", "turn": [0, 45, 0], "solid": false},
-      {"size": [0.36, 0.0095, 0.36], "at": [-0.35, 0.001, 0.5], "material": "#c08a5a r1", "turn": [0, 45, 0], "solid": false},
-      {"size": [0.36, 0.0095, 0.36], "at": [0, 0.001, 0.5], "material": "#2a3350 r1", "turn": [0, 45, 0], "solid": false},
-      {"size": [0.36, 0.0095, 0.36], "at": [0.35, 0.001, 0.5], "material": "#c08a5a r1", "turn": [0, 45, 0], "solid": false},
-      {"size": [0.36, 0.0095, 0.36], "at": [0.7, 0.001, 0.5], "material": "#2a3350 r1", "turn": [0, 45, 0], "solid": false}
+      {"size": [2.2, 0.0098, 1.8], "at": [0, 0.001, 0], "material": "#2a3350 r1", "solid": false},
+      {"size": [1.95, 0.0116, 1.55], "at": [0, 0.001, 0], "material": "#7a3a30 r1", "solid": false},
+      {"size": [0.36, 0.0134, 0.36], "at": [-0.7, 0.001, -0.5], "material": "#2a3350 r1", "turn": [0, 45, 0], "solid": false},
+      {"size": [0.36, 0.0152, 0.36], "at": [-0.35, 0.001, -0.5], "material": "#c08a5a r1", "turn": [0, 45, 0], "solid": false},
+      {"size": [0.36, 0.0134, 0.36], "at": [0, 0.001, -0.5], "material": "#2a3350 r1", "turn": [0, 45, 0], "solid": false},
+      {"size": [0.36, 0.0152, 0.36], "at": [0.35, 0.001, -0.5], "material": "#c08a5a r1", "turn": [0, 45, 0], "solid": false},
+      {"size": [0.36, 0.0134, 0.36], "at": [0.7, 0.001, -0.5], "material": "#2a3350 r1", "turn": [0, 45, 0], "solid": false},
+      {"size": [0.36, 0.0152, 0.36], "at": [-0.7, 0.001, 0], "material": "#c08a5a r1", "turn": [0, 45, 0], "solid": false},
+      {"size": [0.36, 0.0134, 0.36], "at": [-0.35, 0.001, 0], "material": "#2a3350 r1", "turn": [0, 45, 0], "solid": false},
+      {"size": [0.36, 0.0152, 0.36], "at": [0, 0.001, 0], "material": "#c08a5a r1", "turn": [0, 45, 0], "solid": false},
+      {"size": [0.36, 0.0134, 0.36], "at": [0.35, 0.001, 0], "material": "#2a3350 r1", "turn": [0, 45, 0], "solid": false},
+      {"size": [0.36, 0.0152, 0.36], "at": [0.7, 0.001, 0], "material": "#c08a5a r1", "turn": [0, 45, 0], "solid": false},
+      {"size": [0.36, 0.0134, 0.36], "at": [-0.7, 0.001, 0.5], "material": "#2a3350 r1", "turn": [0, 45, 0], "solid": false},
+      {"size": [0.36, 0.0152, 0.36], "at": [-0.35, 0.001, 0.5], "material": "#c08a5a r1", "turn": [0, 45, 0], "solid": false},
+      {"size": [0.36, 0.0134, 0.36], "at": [0, 0.001, 0.5], "material": "#2a3350 r1", "turn": [0, 45, 0], "solid": false},
+      {"size": [0.36, 0.0152, 0.36], "at": [0.35, 0.001, 0.5], "material": "#c08a5a r1", "turn": [0, 45, 0], "solid": false},
+      {"size": [0.36, 0.0134, 0.36], "at": [0.7, 0.001, 0.5], "material": "#2a3350 r1", "turn": [0, 45, 0], "solid": false}
     ]},
     "jazz_back_pad": {"merge": true, "lods": true, "script": "res://game/props/jazz_club/back/practice.gd", "boxes": [
       {"size": [0.4212, 0.3, 0.2301], "at": [0, 0, 0], "material": "#c9c8c4 r0.25 m1", "radius": 0.009, "solid": false, "shape": "tube", "points": [[0, 0.3, 0], [0.2106, 0, 0.1151]], "sides": 8},
@@ -939,9 +939,9 @@
     ]},
     "jazz_back_dress_rug": {"merge": true, "lods": true, "boxes": [
       {"size": [2.3, 0.008, 2.3], "at": [0, 0.001, 0], "material": "#c98f78 r1", "solid": false, "shape": "cylinder"},
-      {"size": [2.12, 0.0085, 2.12], "at": [0, 0.001, 0], "material": "#e3d2b4 r1", "solid": false, "shape": "cylinder"},
-      {"size": [1.6, 0.009, 1.6], "at": [0, 0.001, 0], "material": "#c98f78 r1", "solid": false, "shape": "cylinder"},
-      {"size": [1.5, 0.0095, 1.5], "at": [0, 0.001, 0], "material": "#e3d2b4 r1", "solid": false, "shape": "cylinder"}
+      {"size": [2.12, 0.0098, 2.12], "at": [0, 0.001, 0], "material": "#e3d2b4 r1", "solid": false, "shape": "cylinder"},
+      {"size": [1.6, 0.0116, 1.6], "at": [0, 0.001, 0], "material": "#c98f78 r1", "solid": false, "shape": "cylinder"},
+      {"size": [1.5, 0.0134, 1.5], "at": [0, 0.001, 0], "material": "#e3d2b4 r1", "solid": false, "shape": "cylinder"}
     ]}
   }
 }

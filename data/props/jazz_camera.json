@@ -555,8 +555,8 @@
     ]},
     "jazz_camera_rug": {"merge": true, "lods": true, "boxes": [
       {"size": [2.3, 0.008, 1.5], "at": [0, 0, 0], "material": "#18203f r0.6", "solid": false},
-      {"size": [2.1, 0.0085, 1.3], "at": [0, 0, 0], "material": "#c77a55 r0.95", "solid": false},
-      {"size": [2.04, 0.009, 1.24], "at": [0, 0, 0], "material": "#18203f r0.6", "solid": false},
+      {"size": [2.1, 0.0098, 1.3], "at": [0, 0, 0], "material": "#c77a55 r0.95", "solid": false},
+      {"size": [2.04, 0.0116, 1.24], "at": [0, 0, 0], "material": "#18203f r0.6", "solid": false},
       {"size": [0.02, 0.01, 0.07], "at": [-1.1, 0, -0.77], "material": "#e6dabd r0.6", "solid": false},
       {"size": [0.02, 0.01, 0.07], "at": [-1.1, 0, 0.77], "material": "#e6dabd r0.6", "solid": false},
       {"size": [0.02, 0.01, 0.07], "at": [-1, 0, -0.77], "material": "#e6dabd r0.6", "solid": false},

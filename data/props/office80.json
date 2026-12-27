@@ -14,13 +14,13 @@
       {"size": [0.03, 0.7, 0.66], "at": [-0.72, 0, 0], "material": "#a89c80 r0.6", "radius": 0.005},
       {"size": [1.2, 0.42, 0.02], "at": [-0.1, 0.27, -0.3], "material": "#a89c80 r0.6"}
     ]},
-    "office80_chair_rust": {"seats": [{"at": [0, 0.53, 0], "yaw": 180, "size": [0.62, 1.05, 0.66]}], "models": [{"scene": "res://art/models/office80_task_chair/office80_task_chair.gltf", "at": [0, 0, 0], "only": ["Rust"]}], "boxes": [
+    "office80_chair_rust": {"seats": [{"at": [0, 0.53, 0], "yaw": 180, "size": [0.62, 1.05, 0.66]}], "models": [{"scene": "res://art/models/office80_task_chair/office80_task_chair.gltf", "at": [-2, 0, 0], "only": ["Rust"]}], "boxes": [
       {"size": [0.46, 0.5, 0.46], "at": [0, 0, 0.02], "material": "none"}
     ]},
     "office80_chair_mustard": {"seats": [{"at": [0, 0.53, 0], "yaw": 180, "size": [0.62, 1.05, 0.66]}], "models": [{"scene": "res://art/models/office80_task_chair/office80_task_chair.gltf", "at": [0, 0, 0], "only": ["Mustard"]}], "boxes": [
       {"size": [0.46, 0.5, 0.46], "at": [0, 0, 0.02], "material": "none"}
     ]},
-    "office80_chair_brown": {"seats": [{"at": [0, 0.53, 0], "yaw": 180, "size": [0.62, 1.05, 0.66]}], "models": [{"scene": "res://art/models/office80_task_chair/office80_task_chair.gltf", "at": [0, 0, 0], "only": ["Brown"]}], "boxes": [
+    "office80_chair_brown": {"seats": [{"at": [0, 0.53, 0], "yaw": 180, "size": [0.62, 1.05, 0.66]}], "models": [{"scene": "res://art/models/office80_task_chair/office80_task_chair.gltf", "at": [-4, 0, 0], "only": ["Brown"]}], "boxes": [
       {"size": [0.46, 0.5, 0.46], "at": [0, 0, 0.02], "material": "none"}
     ]},
     "office80_boss_chair": {"seats": [{"at": [0, 0.55, 0], "yaw": 180, "size": [0.78, 1.3, 0.76]}], "models": [{"scene": "res://art/models/office80_boss_chair/office80_boss_chair.gltf", "at": [0, 0, 0]}], "boxes": [

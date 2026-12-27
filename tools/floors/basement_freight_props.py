@@ -147,7 +147,7 @@ def desk():
         for i in range(3):
             p += [b(0.37, 0.18, 0.012, x, 0.09 + i * 0.2, 0.352, "#69776a r0.5 m0.2"), b(0.12, 0.015, 0.02, x, 0.2 + i * 0.2, 0.365, CHROME)]
     p += [b(0.6, 0.5, 0.02, 0, 0.2, -0.3, GREEN)]
-    return prop(p + [hit(1.5, 0.76, 0.76, 0, 0, 0)], merge=True)
+    return prop(p + [hit(1.5, 0.76, 0.76, 0, 0, 0)], script=S + "desk", merge=True)
 
 
 def chair():
@@ -196,7 +196,7 @@ def carton_stack(seed):
         for j in range(n):
             w, h, dd = d.uniform(0.4, 0.54), d.uniform(0.26, 0.4), d.uniform(0.36, 0.46)
             t = [0, d.uniform(-9, 9), 0]
-            p += [b(w, h, dd, x, y, z, d.choice(["#9a7a52 r0.9", "#a38259 r0.9", "#8c6d47 r0.9"]), turn=t), b(w + 0.002, 0.003, 0.05, x, y + h - 0.002, z, "#b89a68 r0.6", turn=t), b(0.13, 0.08, dd + 0.004, x + 0.04, y + h * 0.4, z, PAPER, turn=t)]
+            p += [b(w, h, dd, x, y, z, d.choice(["#9a7a52 r0.9", "#a38259 r0.9", "#8c6d47 r0.9"]), turn=t), b(w + 0.002, 0.003, 0.05, x, y + h - 0.002, z, "#b89a68 r0.6", turn=t), b(0.13, 0.08, dd + 0.004, x + 0.04, y + h * 0.4, z - 0.036 * math.sin(math.radians(t[1])), PAPER, turn=t)]
             y += h
         p.append(hit(0.5, y, 0.44, x, 0, z))
     return prop(p, merge=True)
@@ -215,7 +215,7 @@ def pipes(n=3):
 def window_counter():
     """The lost and found's window: a counter through the wall, and a frame around it. Faces +Z."""
     p = [b(2.7, 0.045, 0.85, 0, 1.02, 0.02, OAK), b(2.7, 0.08, 0.03, 0, 0.95, 0.42, OAK), b(2.6, 1.02, 0.1, 0, 0, 0.1, "#33543f r0.35"),
-         b(0.12, 1.4, 0.24, -1.24, 1.0, 0, GREEN), b(0.12, 1.4, 0.24, 1.24, 1.0, 0, GREEN), b(2.7, 0.34, 0.36, 0, 2.17, 0, GREEN, r=0.02), hit(2.6, 1.06, 0.6, 0, 0, 0.1)]
+         b(0.126, 1.4, 0.24, -1.24, 1.0, 0, GREEN), b(0.126, 1.4, 0.24, 1.24, 1.0, 0, GREEN), b(2.7, 0.342, 0.366, 0, 2.167, 0, GREEN, r=0.02), hit(2.6, 1.06, 0.6, 0, 0, 0.1)]
     p += [b(0.4, 0.012, 0.3, 0.95, 1.065, 0.18, BLACK), cyl(0.012, 0.14, 0.85, 1.075, 0.16, BRASS, turn=[0, 0, 60])]
     p += [hit(2.5, 1.2, 0.03, 0, 1.0, -0.2)]
     return prop(p, script=S + "counter", merge=True)
@@ -374,9 +374,9 @@ def hazard(w, d):
     """A striped border around a place to keep clear or set a pallet."""
     p = []
     for z in (-d / 2, d / 2):
-        p += [b(0.2, 0.003, 0.09, -w / 2 + 0.1 + i * 0.4, 0.002, z, ORANGE) for i in range(int(w / 0.4) + 1) if -w / 2 + 0.1 + i * 0.4 < w / 2]
+        p += [b(0.2, 0.003, 0.09, -w / 2 + 0.1 + i * 0.4, 0.0035, z, ORANGE) for i in range(int(w / 0.4) + 1) if -w / 2 + 0.1 + i * 0.4 < w / 2]
     for x in (-w / 2, w / 2):
-        p += [b(0.09, 0.003, 0.2, x, 0.002, -d / 2 + 0.1 + i * 0.4, ORANGE) for i in range(int(d / 0.4) + 1) if -d / 2 + 0.1 + i * 0.4 < d / 2]
+        p += [b(0.09, 0.003, 0.2, x, 0.0035, -d / 2 + 0.1 + i * 0.4, ORANGE) for i in range(int(d / 0.4) + 1) if -d / 2 + 0.1 + i * 0.4 < d / 2]
     return prop(p, merge=True)
 
 
@@ -429,7 +429,7 @@ def props():
         "freight_sign": prop([], script=S + "sign"), "freight_loose": prop([], script=S + "loose"), "freight_claim": prop([], script=S + "claim"),
         "freight_belt_panel": prop([b(.06, 1.35, .06, x, -1.35, -.02, GREEN) for x in (-.5, .5)], script=S + "belt_panel"),
         "freight_rocking_horse": prop([], script=S + "rocker"), "freight_mannequin": prop([], script=S + "mannequin"),
-        "freight_old_clock": prop([hit(.6, 2.2, .4, 0, 0, 0)], [model("vintage_grandfather_clock_01", 0, .12, 0)], S + "old_clock"),
+        "freight_old_clock": prop([hit(.6, 2.2, .4, 0, 0, 0)], [model("vintage_grandfather_clock_01", 0, 0, 0)], S + "old_clock"),
         "freight_barber_chair": prop([hit(.7, .6, .7, 0, 0, 0)], [model("BarberShopChair_01")], seats=[{"at": [0, .62, .1], "size": [.7, 1.4, .8]}]),
         "freight_rocking_chair": prop([hit(.6, .4, .6, 0, 0, 0)], [model("Rockingchair_01", 0, -.1)], seats=[{"at": [0, .42, .04], "size": [.6, 1.0, .7]}]),
         "freight_wheelchair": prop([hit(.6, .5, .7, 0, 0, 0)], [model("wheelchair_01")], seats=[{"at": [0, .52, .0], "size": [.6, 1.0, .8]}]),
@@ -439,7 +439,7 @@ def props():
         "freight_piano": prop(scene="res://game/music/upright_piano.tscn"),
         "freight_coats": coat_rail(), "freight_bicycle": bicycle(), "freight_canoe": canoe(), "freight_truck_side": truck_side(), "freight_fire_point": fire_point(), "freight_fan": cage_drum_fan(),
         "freight_spot": hazard(1.5, 1.5), "freight_keep_clear": hazard(5.0, 3.8), "freight_bay_lines": hazard(2.2, 3.8),
-        "freight_urn_table": prop([b(1.5, .04, .55, 0, .86, 0, OAK), b(1.46, .82, .5, 0, .04, 0, GREEN), *[b(.7, .7, .012, x, .1, .256, "#69776a r0.5 m0.2") for x in (-.36, .36)], b(.3, .1, .22, .5, .9, 0, "#d8d0bc r0.4"), hit(1.5, .9, .55, 0, 0, 0)], merge=True),
+        "freight_urn_table": prop([b(1.5, .04, .55, 0, .86, 0, OAK), b(1.46, .82, .5, 0, .04, 0, GREEN), *[b(.7, .7, .012, x, .1, .256, "#69776a r0.5 m0.2") for x in (-.36, .36)], b(.3, .1, .22, .5, .9, 0, "#d8d0bc r0.4"), hit(1.5, .9, .55, 0, 0, 0)], script=S + "urn_table", merge=True),
         "freight_end_table": prop([b(.62, .03, 1.2, 0, .75, 0, SHELF), *[b(.04, .75, .04, x, 0, z, SHELF) for x in (-.28, .28) for z in (-.56, .56)], lathe([[.07, 0], [.075, .015], [.015, .03], [.012, .34], [0, .34]], .05, .78, -.35, BRASS), lathe([[.13, 0], [.05, .13], [.045, .13], [.125, 0]], .05, 1.08, -.35, "#2f5a44 r0.4"), b(.06, .02, .06, .05, 1.1, -.35, "#ffe0a8 r0.4 g1.5"), hit(.62, .78, 1.2, 0, 0, 0)], merge=True),
         "freight_tube_run": prop([cyl(.13, 6.0, 0, -3.0, 0, BRASS, turn=[0, 0, 90]), *[b(.03, .3, .16, x, -.02, 0, DARK) for x in (-2.6, .4)]], merge=True),
         "freight_moving_blankets": prop([hit(.9, .5, .6, 0, 0, 0)], [thing("blanket_" + ["gray", "rust", "olive"][i % 3], 0, i * .1, 0, yaw=i * 3 - 4 + 180 * (i % 2)) for i in range(5)], merge=True),

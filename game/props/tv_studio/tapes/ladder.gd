@@ -3,7 +3,7 @@ extends Prop
 ## One tape up there has no business being up there.
 
 const REACH := 3.6 # How far it rolls either way.
-const PRIZE := 2.55
+const PRIZE := 2.09
 const TAPE := "blank"
 
 var along := -2.4
