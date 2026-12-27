@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 4e9b21083a310a59e24c33de8e4f1485 as 3be2c8fcdd279127d2a3008200467d42
+; built from 884a8cbb420d1f2d0a4545a02941123e as 3be2c8fcdd279127d2a3008200467d42
 
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/pier/story_still.gd" id="ext_2"]

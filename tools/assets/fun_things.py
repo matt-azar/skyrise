@@ -775,12 +775,12 @@ def tin_box():
         near = max(abs(p.x) / 0.12, abs(p.z) / 0.085)
         rust = ease(0.62, 0.72, speck((p.x, p.y, p.z), 0.02, 3)) * (0.4 + 0.6 * ease(0.93, 1.0, near))
         return mix(mix("#3b5a78", "#2a4258", 1 - speck(p, 0.05)), "#7a5236", rust)
-    made = [tint(box([0.236, 0.092, 0.166], [0, 0.046, 0], 0.012, 3), paint, 0.45)]
-    lid = box([0.243, 0.03, 0.173], [0, 0.0985, 0], 0.012, 3)
+    made = [tint(box([0.236, 0.092, 0.166], [0, 0, 0], 0.012, 3), paint, 0.45)]
+    lid = box([0.243, 0.03, 0.173], [0, 0.083, 0], 0.012, 3)
     finer(lid, 1)
     bend(lid, lambda x, y, z: [x, y + (0.004 * max(0, 1 - (x / 0.12) ** 2) * max(0, 1 - (z / 0.085) ** 2) if y > 0.1 else 0), z])
     made.append(tint(lid, paint, 0.45))
-    for y, high in ((0.09, 0.022), (0.072, 0.012)):
+    for y, high in ((0.083, 0.02), (0.066, 0.012)):
         made.append(tint(box([0.026, high, 0.003], [0, y, 0.0885], 0.001, 1), worn("#a89468", 0.4, 0.004), 0.45))
     part("MittenBox", *made)
 
@@ -1147,7 +1147,7 @@ def arcade():
         base = mix("#949186", "#7f7c70", speck(p, 0.12))
         base = mix(base, "#a8a59a", 0.6 * ease(0.5, 1.0, n.y))
         return mix(base, "#57544a", 0.55 * ease(0.35, 0.0, p.y) * (0.6 + 0.4 * speck(p, 0.05)))
-    part("Covered", tint(cloth, dust, 0.95), tint(box([0.66, 0.12, 0.7], [0, 0.06, 0], 0.01, 1), "#131210", 0.8))
+    part("Covered", tint(cloth, dust, 0.95), tint(box([0.66, 0.12, 0.7], [0, 0, 0], 0.01, 1), "#131210", 0.8))
 
 
 SETS = {

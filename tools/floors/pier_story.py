@@ -4,7 +4,7 @@ machines, posters and litter. The still parts are here; what moves is in game/pr
 import random
 
 from pier_kit import *
-from made_things import carton, made, stored
+from made_things import bent, carton, made, stored
 
 BRASS, STEEL, PAPER = GOLD, "#6d6f6c r0.5 m0.7", "#cdbd96 r0.95"
 OAK = "#5f4429 r0.8"
@@ -110,7 +110,7 @@ PROPS["pier_story_shelf"] = prop([
     *carton(0.35, 0.18, 0.23, -0.55, 0.09, 0.17, 4, seed=1), cyl(0.28, 0.012, 0.32, 0.906, 0.17, DARK), cyl(0.18, 0.12, 0.32, 0.91, 0.17, DARK), cyl(0.184, 0.03, 0.32, 0.918, 0.17, CORAL),
     # Seven mittens
     *[part for i, c in enumerate(("Coral", "Teal", "Buff", "Coral", "Navy", "Teal", "Buff")) for part in made("Mitten" + c, 0.16 + i * 0.088, 0.486, 0.17 + (i % 2) * 0.02, (i * 47) % 40 - 26, 0.68, kit="pier_fun_things")]], script="pier/story_shelf")
-PROPS["pier_story_blue_lamp"] = prop([b(0.1, 0.24, 0.02, 0, 0, 0.01, IRON), tube([[0, 0.16, 0.02], [0, 0.22, 0.1], [0, 0.2, 0.18]], 0.012, IRON), cyl(0.15, 0.02, 0, 0.0, 0.18, IRON), cyl(0.11, 0.15, 0, 0.02, 0.18, "#78b4e8 g1.6"), lathe([[0.09, 0], [0.06, 0.04], [0.015, 0.07]], 0, 0.17, 0.18, IRON, sides=12)])
+PROPS["pier_story_blue_lamp"] = prop([b(0.1, 0.24, 0.02, 0, 0, 0.01, IRON), tube(bent([[0, 0.17, 0.02], [0, 0.225, 0.06], [0, 0.25, 0.11], [0, 0.248, 0.16], [0, 0.23, 0.18]]), 0.011, IRON, sides=8), cyl(0.15, 0.02, 0, 0.0, 0.18, IRON), cyl(0.11, 0.15, 0, 0.02, 0.18, "#78b4e8 g1.6"), lathe([[0.074, 0.006], [0.092, 0], [0.096, 0.004], [0.086, 0.02], [0.062, 0.042], [0.034, 0.058], [0.015, 0.066], [0, 0.068]], 0, 0.17, 0.18, IRON, sides=28)])
 PROPS["pier_story_jack"] = prop([], script="pier/story_jack")
 PROPS["pier_story_top"] = prop([], script="pier/story_top")
 PROPS["pier_story_blocks"] = prop([], script="pier/story_blocks")
