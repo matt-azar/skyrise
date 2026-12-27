@@ -1,8 +1,8 @@
 extends Prop
-## A porcelain and leather barber's chair. Its lever pumps it up, and the pedal
-## lets it down. Whoever sits in it goes along.
+## A porcelain and leather barber's chair. Its lever pumps it up, and then lets
+## it down. Whoever sits in it goes along.
 
-const HIGH := 0.26
+const HIGH := 0.18
 
 var raised := 0.0
 
@@ -12,25 +12,17 @@ var _lever: Node3D
 
 
 func _ready() -> void:
+	part(SubwayModels.mesh("barber_chair", "Base"), Vector3.ZERO)
 	_top = pivot(Vector3.ZERO)
-	rounded(Vector3(0.62, 0.14, 0.58), 0.05, Vector3(0, 0.56, 0), "#5a1c18 r0.35", _top)
-	rounded(Vector3(0.58, 0.66, 0.12), 0.05, Vector3(0, 0.98, -0.31), "#5a1c18 r0.35", _top).rotation.x = -0.16
-	rounded(Vector3(0.3, 0.16, 0.1), 0.04, Vector3(0, 1.42, -0.4), "#5a1c18 r0.35", _top)
-	for x: float in [-0.36, 0.36]:
-		rounded(Vector3(0.09, 0.05, 0.5), 0.02, Vector3(x, 0.82, 0.0), "#5a1c18 r0.35", _top)
-		rounded(Vector3(0.07, 0.28, 0.44), 0.03, Vector3(x, 0.66, 0.0), "#efe9dc r0.15", _top)
-	rounded(Vector3(0.46, 0.03, 0.3), 0.01, Vector3(0, 0.22, 0.56), "#b9b4a8 r0.25 m0.9", _top)
-	tube([Vector3(-0.18, 0.5, 0.26), Vector3(-0.18, 0.24, 0.5)], 0.016, "#b9b4a8 r0.25 m0.9", _top)
-	tube([Vector3(0.18, 0.5, 0.26), Vector3(0.18, 0.24, 0.5)], 0.016, "#b9b4a8 r0.25 m0.9", _top)
-	cylinder(0.097, 0.5, Vector3(0, 0.3, 0), "#b9b4a8 r0.2 m0.9", _top)
+	part(SubwayModels.mesh("barber_chair", "Top"), Vector3.ZERO, _top)
 	_seat = Seat.new()
 	_seat.position = Vector3(0, 0.63, 0)
 	_seat.size = Vector3(0.7, 1.5, 0.6)
 	_top.add_child(_seat)
-	_lever = pivot(Vector3(0.42, 0.3, 0.05))
-	tube([Vector3.ZERO, Vector3(0.05, 0.24, 0.04), Vector3(0.06, 0.4, 0.06)], 0.012, "#b9b4a8 r0.25 m0.9", _lever)
-	ball(0.026, Vector3(0.06, 0.41, 0.06), "#efe9dc r0.2", _lever)
-	handle("Pump the chair", Vector3(0.16, 0.5, 0.3), Vector3(0.48, 0.52, 0.08), func(_player: Player) -> void: _pump())
+	_lever = pivot(Vector3(0.2, 0.2, 0.0))
+	part(SubwayModels.mesh("barber_chair", "Lever"), Vector3.ZERO, _lever)
+	_lever.rotation.z = -0.5
+	handle("Pump the chair", Vector3(0.18, 0.5, 0.3), Vector3(0.45, 0.42, 0.06), func(_player: Player) -> void: _pump())
 	Blocks.light_from_probes(self)
 
 

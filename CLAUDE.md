@@ -187,7 +187,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - `tools/assets/basement_things.py` makes the small models of the basement and the security floor: coats, bedding, tins, tools, lanterns. `thing("mug_blue", x, y, z)` in `basement_kit.py` places one.
 - Machine halls: `PlantWorks.of(node)` holds generator speed, steam and the hall-by-hall lights. Workshop machines ask `PlantLineShaft.turning(self)`. `PlantSqueak.ALL` must match the number of dry bearings. `PlantStoker.of(node).add(tons)` sends coal to all five boilers.
 - Vault: box stories are in `data/basement_vault/boxes.json`. Each needs one `vault_key` on the floor and its number in a `vault_boxes` wall. `VaultDynamo` lights the shelter apart from the building's power. `vault_gadget` makes a small thing usable.
-- Subway: the track's path is in both `basement_subway_kit.py` and `line.gd`, so change them together. Only scripts use the `subway_car_*` props, so run the whole `scripts/generate` after changing the car.
+- Subway: the track's path is in both `basement_subway_kit.py` and `line.gd`, so change them together. Only scripts use the `subway_car_*` props, so run the whole `scripts/generate` after changing the car. Straight stairs are all in `FLIGHTS` in `basement_subway_shapes.py`, and `tests/test_basement_subway_places.gd` walks them. `tools/subway/models.py` makes the sculpted models and `model.json` for the company's model.
 - Waterworks: `deep_waters` must stay the first prop. `DeepWaters.of(node)` holds levels, gates and ripples, from `data/basement/deep_waters.json`, which the layout script writes.
 
 ## Arcade

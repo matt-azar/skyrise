@@ -6725,3 +6725,10 @@ art/models/dig_brush/,"Soft brush for dusting finds, made by tools/assets/store_
 art/models/store_things/,"Cartons, file boxes, books, tool boxes, wooden chairs and benches, a barrow, an ash cart and spare parts, made by tools/assets/store_things.py",Made for Skyrise,Skyrise,Own work
 art/models/seat_things/,"Office chairs, steel and folding chairs, padded benches, armchairs and a couch of the 1950s, made by tools/assets/seat_things.py",Made for Skyrise,Skyrise,Own work
 art/models/broken_stone/,"Broken blocks of rock, concrete and marble, made by tools/assets/broken_stone.py",Made for Skyrise,Skyrise,Own work
+art/models/subway_wheelset/,"Pair of subway wheels on an axle, made by tools/subway/models.py",Made for Skyrise,Skyrise,Own work
+art/models/subway_river_column/,"Riveted column on a granite footing, made by tools/subway/models.py",Made for Skyrise,Skyrise,Own work
+art/models/subway_larkspur/,"Brass urn of larkspur, made by tools/subway/models.py",Made for Skyrise,Skyrise,Own work
+art/models/subway_backbar/,"Barber's back bar with a basin, made by tools/subway/models.py",Made for Skyrise,Skyrise,Own work
+art/models/subway_barber_chair/,"Barber's chair of 1904, made by tools/subway/models.py",Made for Skyrise,Skyrise,Own work
+art/models/subway_inspection_lamp/,"Arc lamp on a wall arm, made by tools/subway/models.py",Made for Skyrise,Skyrise,Own work
+art/models/subway_company_model/,"Model of the towns and the line on a table, made by tools/subway/models.py",Made for Skyrise,Skyrise,Own work

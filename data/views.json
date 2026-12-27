@@ -1166,7 +1166,7 @@
     { "name": "basement_subway_ghost", "level": -7, "at": [172, -1.33, 39.5], "yaw": 258, "pitch": 0 },
     { "name": "basement_subway_crossing", "level": -7, "at": [201.5, -1.33, 43], "yaw": 218, "pitch": -6 },
     { "name": "basement_subway_terminus", "level": -7, "at": [246, -1.33, 37], "yaw": 262, "pitch": 3 },
-    { "name": "basement_subway_rotunda", "level": -7, "at": [267, -1.33, 33], "yaw": 0, "pitch": 6 },
+    { "name": "basement_subway_rotunda", "level": -7, "at": [267, -1.33, 33.4], "yaw": 0, "pitch": 4 },
     { "name": "basement_subway_track_end", "level": -7, "at": [280, -1.33, 42], "yaw": 240, "pitch": -4 },
     { "name": "basement_subway_bed", "level": -7, "at": [-30, -2.4, 26.2], "yaw": 270, "pitch": 5 },
     { "name": "basement_deep_arrival", "level": -8, "at": [0, 1.67, 2.2], "yaw": 180, "pitch": -4 },
