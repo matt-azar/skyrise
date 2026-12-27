@@ -245,6 +245,11 @@ def lounge():
     add("low_table", q)
     q = [cyl(1.1, 0.08, 0, 0, 0, INK), lathe([[0, 0.08], [0.66, 0.08], [0.72, 0.14], [0.73, 0.3], [0.68, 0.4], [0.4, 0.42], [0, 0.42]], 0, 0, 0, VINYL_BLUE, sides=44), lathe([[0.731, 0], [0.733, 0.02], [0.731, 0.04]], 0, 0.2, 0, WHITE, sides=44)]
     q += [lathe([[0.27, 0], [0.31, 0.05], [0.31, 0.2], [0.26, 0.28], [0, 0.3]], 0, 0.41, 0, "#7fb9e0 r0.4", sides=36), hit(1.1, 0.42, 1.1, 0, 0, 0), hit(0.4, 0.7, 0.4, 0, 0, 0)]
+    q += [ring(0.695, 0.008, 0.402, WHITE), ring(0.41, 0.01, 0.425, WHITE), ring(0.265, 0.008, 0.695, WHITE), sph(0.07, 0.045, 0.07, 0, 0.69, 0, WHITE)]
+    for i in range(8):
+        c, sn = math.cos(math.tau * (i + 0.5) / 8), math.sin(math.tau * (i + 0.5) / 8)
+        q.append(tube([[0.42 * c, 0.424, 0.42 * sn], [0.675 * c, 0.404, 0.675 * sn], [0.722 * c, 0.34, 0.722 * sn], [0.737 * c, 0.24, 0.737 * sn]], 0.006, "#173f8a r0.5"))
+        q.append(sph(0.045, 0.045, 0.045, 0.312 * c, 0.515, 0.312 * sn, WHITE, 10))
     add("pouf", q, seats=[{"at": [round(0.42 * math.sin(math.radians(a)), 3), 0.43, round(0.42 * math.cos(math.radians(a)), 3)], "yaw": a, "size": [0.7, 0.6, 0.5]} for a in (0, 90, 180, 270)])
     edges = [(0, 0.55, WHITE), (0.55, 0.85, ORANGE), (0.85, 1.12, YELLOW), (1.12, 1.4, WHITE), (1.4, 1.68, SKY), (1.68, 2.05, COBALT)]
     q = [lathe([[outer, 0], [outer, 0.01], [outer - 0.004, 0.012], [inner, 0.012]], 0, 0, 0, c.split()[0] + " r0.98", sides=56) for inner, outer, c in edges]
