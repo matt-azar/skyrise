@@ -40,6 +40,8 @@ Every section's machines and games work, and none of them blocks the way.
 
 The ground of B9 is one material, `deep_ground`, in every room: worn earth, gravel along the walls, and mud and puddles between the piles. A painted map (`art/textures/deep_ground/map.png`) says what lies where, so nothing changes at a doorway. After moving a wall, a doorway or a lamp down there, run `tools/assets/deep_ground.py --map`, and `tools/assets/deep_rock.py` for the rooms cut in rock. The stones come from `tools/assets/deep_stone.py` and the six cornerstones from `deep_cornerstone.py`. Each of these files says at its top how to run it.
 
+The vaults over B8 get an arch on two pillars about every 4 m. `raise_vaults()` in `basement_deep.py` moves each one clear of openings, lamps and furniture, or leaves it out, so run the script again after moving any of these.
+
 ## The chamber
 
 Six meters under B9 is the tower's lobby again, cut in stone. It opens once the six cornerstones are read, so it has to be worth the search.
