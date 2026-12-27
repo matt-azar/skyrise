@@ -457,14 +457,14 @@ func _decorate_cab() -> void:
 	picture.room = 1.5
 	picture.position = Vector3(0, 1.74, -0.979)
 	add_child(picture)
-	var camera := (load("res://game/props/security_camera.tscn") as PackedScene).instantiate() as SecurityCamera
+	# Small enough for the corner of the ceiling, between the trim and a lamp.
+	var camera := SecurityCamera.make_dome(ElevatorLook.BRASS, false)
 	camera.name = "Camera"
 	camera.feed = "Elevator car"
 	camera.order = 90
-	camera.tilt = 34.0
 	camera.field = 82.0
-	camera.position = Vector3(0.86, 2.2, -0.99)
-	camera.rotation.y = -0.5
+	camera.position = Vector3(0.825, 2.4965, -0.73)
+	camera.aim_at(Vector3(-0.15, 1.0, 0.2))
 	add_child(camera)
 
 
