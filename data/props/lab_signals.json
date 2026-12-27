@@ -821,25 +821,11 @@
       {"size": [0.045, 0.02, 0.012], "at": [0.2754, 0.91, -0.159], "material": "#8a6238 r0.55", "turn": [0, -420, 0], "solid": false},
       {"size": [0.045, 0.02, 0.012], "at": [0.3072, 0.91, -0.0823], "material": "#8a6238 r0.55", "turn": [0, -435, 0], "solid": false}
     ]},
-    "lab_signals_armchair": {"merge": true, "seats": [{"at": [0, 0.44, 0.04], "yaw": 0, "size": [0.75, 1.0, 0.75]}], "lods": true, "boxes": [
-      {"size": [0.72, 0.16, 0.7], "at": [0, 0.16, 0], "material": "#7a4526 r0.5", "radius": 0.05, "solid": false},
+    "lab_signals_armchair": {"seats": [{"at": [0, 0.44, 0.04], "yaw": 0, "size": [0.75, 1.0, 0.75]}], "lods": true, "boxes": [
       {"size": [0.84, 0.42, 0.78], "at": [0, 0, 0], "material": "none"},
       {"size": [0.84, 1, 0.16], "at": [0, 0, -0.36], "material": "none"},
-      {"size": [0.56, 0.13, 0.58], "at": [0, 0.31, 0.05], "material": "#85502d r0.5", "radius": 0.055, "solid": false},
-      {"size": [0.62, 0.68, 0.17], "at": [0, 0.36, -0.31], "material": "#7a4526 r0.5", "radius": 0.075, "turn": [-11, 0, 0], "solid": false},
-      {"size": [0.5, 0.5, 0.07], "at": [0, 0.45, -0.225], "material": "#85502d r0.5", "radius": 0.034, "turn": [-11, 0, 0], "solid": false},
-      {"size": [0.13, 0.32, 0.72], "at": [-0.36, 0.24, 0], "material": "#7a4526 r0.5", "radius": 0.06, "solid": false},
-      {"size": [0.13, 0.32, 0.72], "at": [0.36, 0.24, 0], "material": "#7a4526 r0.5", "radius": 0.06, "solid": false},
-      {"size": [0.12, 0.035, 0.6], "at": [-0.36, 0.55, 0.03], "material": "#85502d r0.5", "radius": 0.017, "solid": false},
-      {"size": [0.12, 0.035, 0.6], "at": [0.36, 0.55, 0.03], "material": "#85502d r0.5", "radius": 0.017, "solid": false},
-      {"size": [0.05, 0.13, 0.05], "at": [-0.32, 0, -0.3], "material": "#5a3c22 r0.5", "solid": false, "shape": "lathe", "points": [[0.025, 0], [0.025, 0.13], [0, 0.13]], "sides": 14},
-      {"size": [0.05, 0.13, 0.05], "at": [-0.32, 0, 0.3], "material": "#5a3c22 r0.5", "solid": false, "shape": "lathe", "points": [[0.025, 0], [0.025, 0.13], [0, 0.13]], "sides": 14},
-      {"size": [0.05, 0.13, 0.05], "at": [0.32, 0, -0.3], "material": "#5a3c22 r0.5", "solid": false, "shape": "lathe", "points": [[0.025, 0], [0.025, 0.13], [0, 0.13]], "sides": 14},
-      {"size": [0.05, 0.13, 0.05], "at": [0.32, 0, 0.3], "material": "#5a3c22 r0.5", "solid": false, "shape": "lathe", "points": [[0.025, 0], [0.025, 0.13], [0, 0.13]], "sides": 14},
-      {"size": [0.018, 0.018, 0.012], "at": [-0.12, 0.6, -0.1955], "material": "#5a3c22 r0.5", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.018, 0.018, 0.012], "at": [-0.12, 0.76, -0.2259], "material": "#5a3c22 r0.5", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.018, 0.018, 0.012], "at": [0.12, 0.6, -0.1955], "material": "#5a3c22 r0.5", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.018, 0.018, 0.012], "at": [0.12, 0.76, -0.2259], "material": "#5a3c22 r0.5", "solid": false, "shape": "sphere", "sides": 8},
+      {"size": [0.88667, 0.88581, 0.87383], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/seat_things/seat_things.glb", "only": "club_tan", "fit": [1.0, 1.0, 1.0]},
+      {"size": [0.728, 0.13, 0.66565], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/seat_things/seat_things.glb", "only": "club_tan__2", "fit": [1.0, 1.0, 1.0]},
       {"size": [0.48283, 0.054384, 0.48283], "at": [0.0391, 1.0246, -0.3797], "material": "none", "turn": [-10, 0, 2], "solid": false, "shape": "model", "scene": "res://art/models/lab_things/lab_things.glb", "only": "cardigan"},
       {"size": [0.2674, 0.05533, 0.2674], "at": [-0.05, 0, 0.63], "material": "none", "turn": [0, 6, 0], "solid": false, "shape": "model", "scene": "res://art/models/lab_things/lab_things.glb", "only": "slippers"}
     ]},
@@ -851,8 +837,8 @@
       {"size": [0.03, 0.54, 0.03], "at": [-0.1457, 0, 0.0876], "material": "#5a3c22 r0.5", "solid": false, "shape": "lathe", "points": [[0.015, 0], [0.015, 0.54], [0, 0.54]], "sides": 14},
       {"size": [0.03, 0.54, 0.03], "at": [-0.0021, 0, -0.17], "material": "#5a3c22 r0.5", "solid": false, "shape": "lathe", "points": [[0.015, 0], [0.015, 0.54], [0, 0.54]], "sides": 14},
       {"size": [0.15, 0.34, 0.15], "at": [-0.13, 0.565, -0.1], "material": "brass", "solid": false, "shape": "lathe", "points": [[0.075, 0], [0.075, 0.012], [0.03, 0.025], [0.014, 0.06], [0.012, 0.34], [0, 0.34]]},
-      {"size": [0.17, 0.035, 0.24], "at": [0.02, 0.22, 0.02], "material": "#5b6a5a r0.8", "solid": false},
-      {"size": [0.16, 0.03, 0.22], "at": [0.03, 0.255, 0], "material": "#7a4526 r0.8", "turn": [0, 14, 0], "solid": false}
+      {"size": [0.24, 0.035, 0.18], "at": [0.02, 0.22, 0.02], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_green_lying", "fit": [0.96, 0.86044, 1.05572]},
+      {"size": [0.22, 0.03, 0.16], "at": [0.03, 0.255, 0], "material": "none", "turn": [0, 14, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_red_lying", "fit": [0.88, 0.73752, 0.93842]}
     ]},
     "lab_signals_low": {"merge": true, "boxes": [
       {"size": [1, 0.56, 0.4], "at": [0, 0.12, 0], "material": "#8a6238 r0.55"},
@@ -888,23 +874,12 @@
       {"size": [2.1, 0.011, 0.05], "at": [0, 0, 0.82], "material": "#6b4a30 r0.95", "solid": false},
       {"size": [2.1, 0.011, 0.05], "at": [0, 0, -0.82], "material": "#6b4a30 r0.95", "solid": false}
     ]},
-    "lab_signals_chair": {"merge": true, "seats": [{"at": [0, 0.48, 0.0], "yaw": 0, "size": [0.5, 0.95, 0.5]}], "lods": true, "boxes": [
-      {"size": [0.09, 0.21, 0.09], "at": [0, 0.1, 0], "material": "#7f8486 r0.4 m0.8", "solid": false, "shape": "lathe", "points": [[0.03, 0], [0.03, 0.2], [0.045, 0.21], [0, 0.21]], "sides": 16},
-      {"size": [0.05, 0.12, 0.05], "at": [0, 0.29, 0], "material": "#26282a r0.6", "solid": false, "shape": "lathe", "points": [[0.025, 0], [0.025, 0.12], [0, 0.12]], "sides": 14},
+    "lab_signals_chair": {"seats": [{"at": [0, 0.48, 0.0], "yaw": 0, "size": [0.5, 0.95, 0.5]}], "lods": true, "boxes": [
       {"size": [0.42, 0.45, 0.42], "at": [0, 0, 0], "material": "none"},
-      {"size": [0.46, 0.07, 0.44], "at": [0, 0.41, 0], "material": "#9c8a62 r0.6", "radius": 0.032, "solid": false},
-      {"size": [0.4, 0.27, 0.055], "at": [0, 0.66, -0.22], "material": "#9c8a62 r0.6", "radius": 0.026, "turn": [-8, 0, 0], "solid": false},
-      {"size": [0.01, 0.78, 0.55], "at": [0, 0, 0], "material": "#7f8486 r0.4 m0.8", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0, 0.38, -0.05], [0, 0.4, -0.24], [0, 0.55, -0.275], [0, 0.78, -0.26]], "sides": 6},
-      {"size": [0.5074, 0.12, 0.1847], "at": [0, 0, 0], "material": "#7f8486 r0.4 m0.8", "radius": 0.015, "solid": false, "shape": "tube", "points": [[0, 0.12, 0], [0.1222, 0.1, 0.0445], [0.2537, 0.065, 0.0923]], "sides": 6},
-      {"size": [0.05, 0.05, 0.05], "at": [0.2537, 0, 0.0923], "material": "#1a1a1b r0.9", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.0188, 0.12, 0.5397], "at": [0, 0, 0], "material": "#7f8486 r0.4 m0.8", "radius": 0.015, "solid": false, "shape": "tube", "points": [[0, 0.12, 0], [-0.0045, 0.1, 0.1299], [-0.0094, 0.065, 0.2698]], "sides": 6},
-      {"size": [0.05, 0.05, 0.05], "at": [-0.0094, 0, 0.2698], "material": "#1a1a1b r0.9", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.5191, 0.12, 0.1488], "at": [0, 0, 0], "material": "#7f8486 r0.4 m0.8", "radius": 0.015, "solid": false, "shape": "tube", "points": [[0, 0.12, 0], [-0.125, 0.1, 0.0358], [-0.2595, 0.065, 0.0744]], "sides": 6},
-      {"size": [0.05, 0.05, 0.05], "at": [-0.2595, 0, 0.0744], "material": "#1a1a1b r0.9", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.302, 0.12, 0.4477], "at": [0, 0, 0], "material": "#7f8486 r0.4 m0.8", "radius": 0.015, "solid": false, "shape": "tube", "points": [[0, 0.12, 0], [-0.0727, 0.1, -0.1078], [-0.151, 0.065, -0.2238]], "sides": 6},
-      {"size": [0.05, 0.05, 0.05], "at": [-0.151, 0, -0.2238], "material": "#1a1a1b r0.9", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.3325, 0.12, 0.4255], "at": [0, 0, 0], "material": "#7f8486 r0.4 m0.8", "radius": 0.015, "solid": false, "shape": "tube", "points": [[0, 0.12, 0], [0.08, 0.1, -0.1024], [0.1662, 0.065, -0.2128]], "sides": 6},
-      {"size": [0.05, 0.05, 0.05], "at": [0.1662, 0, -0.2128], "material": "#1a1a1b r0.9", "solid": false, "shape": "sphere", "sides": 10}
+      {"size": [0.49953, 0.71085, 0.55115], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/seat_things/seat_things.glb", "only": "steno_tan", "fit": [1.0, 0.99944, 1.0]},
+      {"size": [0.51628, 0.64114, 0.582], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/seat_things/seat_things.glb", "only": "steno_tan__2", "fit": [1.0, 0.99944, 1.0]},
+      {"size": [0.46096, 0.49943, 0.49917], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/seat_things/seat_things.glb", "only": "steno_tan__3", "fit": [1.0, 0.99944, 1.0]},
+      {"size": [0.15235, 0.02533, 0.04177], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/seat_things/seat_things.glb", "only": "steno_tan__4", "fit": [1.0, 0.99944, 1.0]}
     ]},
     "lab_signals_work": {"merge": true, "script": "res://game/props/secret_lab/signals_plates.gd", "lods": true, "boxes": [
       {"size": [1.6, 0.035, 0.86], "at": [0, 0.75, 0], "material": "#8a6238 r0.55"},
@@ -949,9 +924,10 @@
       {"size": [0.296, 0.012, 0.296], "at": [-0.12, 0.368, -0.03], "material": "#a9abaa r0.35 m0.7", "solid": false, "shape": "lathe", "points": [[0.148, 0], [0.148, 0.012], [0, 0.012]], "sides": 20},
       {"size": [0.29, 0.034, 0.29], "at": [-0.12, 0.38, -0.03], "material": "#a9abaa r0.35 m0.7", "solid": false, "shape": "lathe", "points": [[0.145, 0], [0.145, 0.034], [0, 0.034]], "sides": 20},
       {"size": [0.296, 0.012, 0.296], "at": [-0.12, 0.404, -0.03], "material": "#a9abaa r0.35 m0.7", "solid": false, "shape": "lathe", "points": [[0.148, 0], [0.148, 0.012], [0, 0.012]], "sides": 20},
-      {"size": [0.4, 0.22, 0.3], "at": [0.42, 0.2, 0], "material": "#a08a5e r0.9", "solid": false},
-      {"size": [0.41, 0.03, 0.31], "at": [0.42, 0.42, 0], "material": "#8d7850 r0.9", "solid": false},
-      {"size": [0.12, 0.07, 0.002], "at": [0.42, 0.29, 0.151], "material": "#e6dfc9 r0.9", "solid": false}
+      {"size": [0.41, 0.25, 0.31], "at": [0.42, 0.2, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_tan", "fit": [1.02143, 0.89286, 0.96453]},
+      {"size": [0.40019, 0.12679, 0.30171], "at": [0.42, 0.2, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_tan__2", "fit": [1.02143, 0.89286, 0.96453]},
+      {"size": [0.39938, 0.02089, 0.02315], "at": [0.42, 0.2, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_tan__3", "fit": [1.02143, 0.89286, 0.96453]},
+      {"size": [0.10214, 0.04464, 0.00048], "at": [0.42, 0.2, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_tan__4", "fit": [1.02143, 0.89286, 0.96453]}
     ]},
     "lab_signals_cart": {"merge": true, "lods": true, "boxes": [
       {"size": [0.66, 0.025, 0.4], "at": [0, 0.16, 0], "material": "#7f8486 r0.4 m0.8", "solid": false},
@@ -1005,8 +981,11 @@
       {"size": [0.296, 0.012, 0.296], "at": [0.16, 0.657, 0.02], "material": "#a9abaa r0.35 m0.7", "solid": false, "shape": "lathe", "points": [[0.148, 0], [0.148, 0.012], [0, 0.012]], "sides": 20},
       {"size": [0.29, 0.034, 0.29], "at": [0.16, 0.669, 0.02], "material": "#a9abaa r0.35 m0.7", "solid": false, "shape": "lathe", "points": [[0.145, 0], [0.145, 0.034], [0, 0.034]], "sides": 20},
       {"size": [0.296, 0.012, 0.296], "at": [0.16, 0.693, 0.02], "material": "#a9abaa r0.35 m0.7", "solid": false, "shape": "lathe", "points": [[0.148, 0], [0.148, 0.012], [0, 0.012]], "sides": 20},
-      {"size": [0.28, 0.24, 0.3], "at": [-0.15, 0.185, 0], "material": "#a08a5e r0.9", "solid": false},
-      {"size": [0.24, 0.17, 0.28], "at": [0.17, 0.185, 0], "material": "#8d7850 r0.9", "solid": false},
+      {"size": [0.28, 0.24, 0.3], "at": [-0.15, 0.185, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "carton_folded", "fit": [0.70707, 0.76031, 0.94937]},
+      {"size": [0.27, 0.19, 0.29], "at": [0.17, 0.185, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_tan", "fit": [0.67265, 0.67857, 0.9023]},
+      {"size": [0.26354, 0.09636, 0.28224], "at": [0.17, 0.185, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_tan__2", "fit": [0.67265, 0.67857, 0.9023]},
+      {"size": [0.263, 0.01588, 0.02166], "at": [0.17, 0.185, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_tan__3", "fit": [0.67265, 0.67857, 0.9023]},
+      {"size": [0.06726, 0.03393, 0.00045], "at": [0.17, 0.185, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_tan__4", "fit": [0.67265, 0.67857, 0.9023]},
       {"size": [0.72, 1, 0.44], "at": [0, 0, 0], "material": "none"}
     ]},
     "lab_signals_poster": {"script": "res://game/props/secret_lab/signals_chart.gd", "boxes": [

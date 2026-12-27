@@ -47,6 +47,10 @@ func _ready() -> void:
 			(prop as Node3D).hide()
 	game.elevator.hide()
 	await get_tree().create_timer(2.0).timeout # The loading screen fades out over the first pictures.
+	# The floor stands still, and only the frames of a picture are drawn. Without this a large floor takes ten times as long.
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	get_tree().paused = true
+	RenderingServer.render_loop_enabled = false
 	var taken := {}
 	for prop: Node in props.get_children():
 		var kind := String(kinds.get(String(prop.name), ""))
@@ -62,13 +66,15 @@ func _ready() -> void:
 			var middle := thing.global_transform * box.get_center()
 			var reach := box.size.length() * 0.5 / sin(deg_to_rad(camera.fov * 0.5))
 			camera.look_at_from_position(middle + (thing.global_basis.orthonormalized() * FROM.normalized()) * reach, middle)
-			for i: int in 3:
-				await get_tree().process_frame
-			await RenderingServer.frame_post_draw
+			await get_tree().process_frame
+			for i: int in 2: # The first may lack a shadow.
+				RenderingServer.force_draw(false)
 			var drawn := RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)
 			get_viewport().get_texture().get_image().save_jpg(folder.path_join(kind + ".jpg"), 0.85)
 			print("prop %s %.2f %.2f %.2f %d" % [kind, box.size.x, box.size.y, box.size.z, drawn])
 		thing.hide()
+	RenderingServer.render_loop_enabled = true
+	get_tree().paused = false
 	printerr("shots saved")
 	game.quit()
 

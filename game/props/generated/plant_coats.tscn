@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from c17ab2e05bf37c875fcdeedf7ceefdc9 as 9be58cb082bbb1ad6ee1b4c808fbfa24
+; built from 6b093d0b6c4279cffb040dac4a3e5f16 as 9be58cb082bbb1ad6ee1b4c808fbfa24
 
 [ext_resource type="PackedScene" path="res://art/models/basement_boots_black/basement_boots_black.gltf" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/basement_coat_black/basement_coat_black.gltf" id="ext_2"]

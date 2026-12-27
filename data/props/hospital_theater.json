@@ -851,12 +851,18 @@
       {"size": [1.6, 0.1, 0.4], "at": [0, 0.7, 0], "material": "hospital_oak", "solid": false},
       {"size": [1.72, 0.85, 0.5], "at": [0, 0, 0], "material": "none"},
       {"size": [1.5, 0.03, 0.36], "at": [0, 0.2, 0], "material": "hospital_oak", "solid": false},
-      {"size": [0.34, 0.24, 0.26], "at": [-0.5, 0.23, 0], "material": "#5a4632 r0.8", "radius": 0.006, "solid": false},
-      {"size": [0.3, 0.2, 0.26], "at": [-0.12, 0.23, 0], "material": "#4a5a78 r0.8", "radius": 0.006, "solid": false},
-      {"size": [0.4, 0.28, 0.26], "at": [0.36, 0.23, 0], "material": "#6a3a2a r0.8", "radius": 0.006, "solid": false},
-      {"size": [0.14, 0.06, 0.004], "at": [-0.5, 0.3, 0.133], "material": "#e8dfc6 r0.95", "solid": false},
-      {"size": [0.14, 0.06, 0.004], "at": [-0.12, 0.3, 0.133], "material": "#e8dfc6 r0.95", "solid": false},
-      {"size": [0.14, 0.06, 0.004], "at": [0.36, 0.3, 0.133], "material": "#e8dfc6 r0.95", "solid": false}
+      {"size": [0.34, 0.24, 0.26], "at": [-0.5, 0.23, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_brown", "fit": [0.84704, 0.85714, 0.80896]},
+      {"size": [0.33187, 0.12171, 0.25304], "at": [-0.5, 0.23, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_brown__2", "fit": [0.84704, 0.85714, 0.80896]},
+      {"size": [0.33119, 0.02006, 0.01942], "at": [-0.5, 0.23, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_brown__3", "fit": [0.84704, 0.85714, 0.80896]},
+      {"size": [0.0847, 0.04286, 0.0004], "at": [-0.5, 0.23, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_brown__4", "fit": [0.84704, 0.85714, 0.80896]},
+      {"size": [0.3, 0.2, 0.26], "at": [-0.12, 0.23, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_gray", "fit": [0.74738, 0.71429, 0.80896]},
+      {"size": [0.29283, 0.10143, 0.25304], "at": [-0.12, 0.23, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_gray__2", "fit": [0.74738, 0.71429, 0.80896]},
+      {"size": [0.29223, 0.01671, 0.01942], "at": [-0.12, 0.23, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_gray__3", "fit": [0.74738, 0.71429, 0.80896]},
+      {"size": [0.07474, 0.03571, 0.0004], "at": [-0.12, 0.23, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_gray__4", "fit": [0.74738, 0.71429, 0.80896]},
+      {"size": [0.4, 0.28, 0.26], "at": [0.36, 0.23, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_rust", "fit": [0.99651, 1.0, 0.80896]},
+      {"size": [0.39043, 0.142, 0.25304], "at": [0.36, 0.23, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_rust__2", "fit": [0.99651, 1.0, 0.80896]},
+      {"size": [0.38964, 0.0234, 0.01942], "at": [0.36, 0.23, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_rust__3", "fit": [0.99651, 1.0, 0.80896]},
+      {"size": [0.09965, 0.05, 0.0004], "at": [0.36, 0.23, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_rust__4", "fit": [0.99651, 1.0, 0.80896]}
     ]},
     "hospital_theater_model_eye": {"script": "res://game/props/hospital/theater_model.gd", "boxes": [
       {"size": [0.23, 0.122, 0.23], "at": [0, 0, 0], "material": "#2a1710 r0.3", "solid": false, "shape": "lathe", "points": [[0, 0], [0.11, 0], [0.115, 0.012], [0.105, 0.024], [0.04, 0.034], [0.018, 0.06], [0.014, 0.12], [0, 0.122]]}

@@ -4,6 +4,7 @@ import math, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from basement_kit import *
+from made_things import carton, parcel, stored
 
 SHELF, GREEN, DARK = "#707b69 r0.55 m0.2", "#5f6d5c r0.5 m0.2", "#2b2f2d r0.6 m0.3"
 CREAM, ORANGE, WOODY = "#cfc6a6 r0.7", "#c2862a r0.5 m0.1", "#8a6238 r0.7"
@@ -66,13 +67,12 @@ def sort_table(w=2.6):
     for i in range(16):
         a = i * 2.39996
         p.append(b(0.21, 0.004, 0.11, math.cos(a) * w * 0.026 * i, 0.916 + 0.0016 * i, math.sin(a) * 0.022 * i, ["#e4dac0 r0.9", "#d3c6a4 r0.9", "#b8c4c0 r0.9"][i % 3], turn=[0, i * 47 % 90 - 45, 0]))
-    p += [b(0.36, 0.1, 0.27, w / 2 - 0.3, 0.915, -0.2, "#9a7a52 r0.9"), b(0.3, 0.16, 0.24, -w / 2 + 0.3, 0.915, -0.22, "#8f744c r0.9")]
+    p += parcel(0.36, 0.1, 0.27, w / 2 - 0.3, 0.915, -0.2, tone="tan") + parcel(0.3, 0.16, 0.24, -w / 2 + 0.3, 0.915, -0.22, tone="brown")
     return prop(p + [hit(w, 0.92, 0.95, 0, 0, 0)], merge=True)
 
 
-def sack(x, z, tall=0.62, lean=0, tone="freight_canvas"):
-    t = [0, 0, lean]
-    return [lathe([[0.0, 0.0], [0.24, 0.02], [0.29, 0.14], [0.27, 0.34], [0.19, tall - 0.12], [0.06, tall - 0.05], [0.11, tall + 0.03], [0.0, tall]], x, 0, z, tone, sides=14, turn=t)]
+def sack(x, z, tall=0.62, yaw=0, tone="canvas"):
+    return stored("sack_" + tone, 0.58, tall, 0.57, x, 0, z, yaw)
 
 
 def sack_rack():
@@ -196,7 +196,7 @@ def carton_stack(seed):
         for j in range(n):
             w, h, dd = d.uniform(0.4, 0.54), d.uniform(0.26, 0.4), d.uniform(0.36, 0.46)
             t = [0, d.uniform(-9, 9), 0]
-            p += [b(w, h, dd, x, y, z, d.choice(["#9a7a52 r0.9", "#a38259 r0.9", "#8c6d47 r0.9"]), turn=t), b(w + 0.002, 0.003, 0.05, x, y + h - 0.002, z, "#b89a68 r0.6", turn=t), b(0.13, 0.08, dd + 0.004, x + 0.04, y + h * 0.4, z - 0.036 * math.sin(math.radians(t[1])), PAPER, turn=t)]
+            p += carton(w, h, dd, x, y, z, t[1], seed=d.choice([0, 2, 1]) + i)
             y += h
         p.append(hit(0.5, y, 0.44, x, 0, z))
     return prop(p, merge=True)
@@ -237,7 +237,7 @@ def packing_table():
     p = [b(2.4, 0.05, 0.95, 0, 0.87, 0, OAK), b(2.2, 0.03, 0.8, 0, 0.3, 0, WOODY), b(2.4, 0.04, 0.3, 0, 1.75, -0.34, WOODY)]
     p += [b(0.07, 0.87, 0.07, x, 0, z, GREEN) for x in (-1.14, 1.14) for z in (-0.42, 0.42)] + [b(0.05, 1.0, 0.05, x, 0.9, -0.44, GREEN) for x in (-1.14, 1.14)]
     p += [b(0.42, 0.04 + 0.02 * i, 0.32, -0.8 + 0.06 * i, 0.33 + 0.07 * i, 0.05, "#a38259 r0.9", turn=[0, 6 * i, 0]) for i in range(4)]
-    p += [cyl(0.24, 0.6, 0.62, 0.33, 0.0, "#b28f62 r0.9", turn=[0, 0, 90]), cyl(0.1, 0.1, 0.86, 0.92, -0.28, "#e2d6b8 r0.95"), cyl(0.1, 0.1, 0.98, 0.92, -0.22, "#c9b98a r0.95"), b(0.3, 0.24, 0.24, -0.7, 1.79, -0.34, "#9a7a52 r0.9"), b(0.42, 0.18, 0.24, -0.2, 1.79, -0.34, "#a38259 r0.9"), b(0.36, 0.3, 0.24, 0.5, 1.79, -0.34, "#8c6d47 r0.9")]
+    p += [cyl(0.24, 0.6, 0.62, 0.33, 0.0, "#b28f62 r0.9", turn=[0, 0, 90]), cyl(0.1, 0.1, 0.86, 0.92, -0.28, "#e2d6b8 r0.95"), cyl(0.1, 0.1, 0.98, 0.92, -0.22, "#c9b98a r0.95"), *carton(0.3, 0.24, 0.24, -0.7, 1.79, -0.34, seed=1), *carton(0.42, 0.18, 0.24, -0.2, 1.79, -0.34, seed=0), *carton(0.36, 0.3, 0.24, 0.5, 1.79, -0.34, seed=3)]
     p += [cyl(0.05, 1.9, 0, 1.38, -0.42, DARK, turn=[0, 0, 90]), cyl(0.2, 0.9, 0.1, 1.31, -0.42, "#b28f62 r0.9", turn=[0, 0, 90])]
     p[-2]["at"][1] = 0.45; p[-1]["at"][1] = 0.98
     return prop(p + [hit(2.4, 0.92, 0.95, 0, 0, 0)], script=S + "packing", merge=True)
@@ -386,7 +386,7 @@ def cage_drum_fan():
 def crate_pile():
     p = []
     for i, (w, h, d, x, y, z, t) in enumerate([(1.0, .7, .8, -.5, 0, 0, 4), (.8, .8, .8, .55, 0, .05, -7), (.8, .5, .6, -.45, .7, 0, -11), (.6, .5, .5, .5, .8, 0, 13)]):
-        p += [b(w, h, d, x, y, z, "freight_planks", turn=[0, t, 0])] + [b(w + .03, .07, d + .03, x, y + .004 + k * (h - .085), z, "#84643c r0.85", turn=[0, t, 0]) for k in (0, 1)]
+        p += stored(("crate_pine", "crate_dark", "crate_dark", "crate_pine")[i], w, h, d, x, y, z, t)
         p.append(hit(w, h, d, x, y, z))
     return prop(p, merge=True)
 
@@ -396,7 +396,7 @@ def props():
         "freight_floor": prop([], script=S + "floor"), "freight_aisle": prop([], script=S + "aisle"),
         "freight_shelf": shelf(), "freight_rack": rack(), "freight_pallet": prop([], script=S + "pallet"),
         "freight_case_a": case(6, 7, 1), "freight_case_b": case(6, 7, 2), "freight_case_small": case(4, 5, 3),
-        "freight_sort_table": sort_table(), "freight_sack_rack": sack_rack(), "freight_sacks": prop(sack(-.4, 0, .66, 6) + sack(.16, -.14, .6, -4) + sack(.05, .38, .5, 60) + sack(.62, .1, .64, -9) + [hit(1.4, .6, .8, .1, 0, .05)], merge=True),
+        "freight_sort_table": sort_table(), "freight_sack_rack": sack_rack(), "freight_sacks": prop(sack(-.4, 0, .66, 6) + sack(.16, -.14, .6, 95, "gray") + sack(.05, .38, .5, 60) + sack(.62, .1, .64, 200, "gray") + [hit(1.4, .6, .8, .1, 0, .05)], merge=True),
         "freight_fence": fence(), "freight_column": dado_column(4.4), "freight_column_tall": steel_column(7.6), "freight_column_dock": steel_column(5.0),
         "freight_bulb": bulb_lamp(0.3), "freight_bulb_long": bulb_lamp(1.0), "freight_bell": bell_lamp(1.3), "freight_bell_short": bell_lamp(0.7),
         "freight_forklift": forklift(), "freight_mail_cart": mail_cart(),
@@ -446,7 +446,7 @@ def props():
         "freight_showcase_glass": prop([b(1.84, .88, .008, 0, .78, .235, "#b8ccc4 r0.05 a0.12")]),
         "freight_queue": prop([cyl(.3, .03, x, 0, 0, BRASS) for x in (-.9, .9)] + [cyl(.045, .92, x, .03, 0, BRASS) for x in (-.9, .9)] + [sph(.07, .07, .07, x, .94, 0, BRASS, sides=12) for x in (-.9, .9)] + [tube([[-.9, .86, 0], [-.6, .7, 0], [-.3, .61, 0], [0, .58, 0], [.3, .61, 0], [.6, .7, 0], [.9, .86, 0]], .018, "#6e2a22 r0.95"), hit(1.9, .9, .1, 0, 0, 0)], merge=True),
         "freight_lumber": prop([b(3.6, .1, .22, 0, .1 + .11 * (i // 4), -.36 + .24 * (i % 4), ["#a98a5e r0.85", "#b3966b r0.85", "#9b7c50 r0.85"][(i * 5) % 3], turn=[0, (i * 7) % 5 * .3 - .6, 0]) for i in range(18)] + [b(.1, .1, 1.0, x, 0, 0, "#6d5534 r0.9") for x in (-1.3, 1.3)] + [hit(3.6, .6, 1.0, 0, 0, 0)], merge=True),
-        "freight_machine": prop([b(2.0, .16, 1.4, 0, 0, 0, "freight_planks"), lathe([[0, 0], [.62, 0], [.7, .2], [.72, .9], [.6, 1.3], [.3, 1.55], [0, 1.6]], -.25, .16, 0, "#7d8a78 r0.98"), b(.7, .9, 1.0, .6, .16, 0, "#87937f r0.98"), tube([[-.95, .3, .62], [-.3, 1.72, .1], [.5, 1.1, .1], [.98, .2, .62]], .014, "#cbbd94 r0.9"), tube([[-.95, .3, -.62], [-.3, 1.72, -.1], [.5, 1.1, -.1], [.98, .2, -.62]], .014, "#cbbd94 r0.9"), hit(2.0, 1.6, 1.4, 0, 0, 0)], merge=True),
+        "freight_machine": prop([b(2.0, .16, 1.4, 0, 0, 0, "freight_planks"), *stored("covered_machine", 1.95, 1.56, 1.42, 0, .16, 0), hit(2.0, 1.6, 1.4, 0, 0, 0)], merge=True),
     }
     for k, v in LETTERS.items():
         out["freight_letter_" + k] = prop(big_letter(v) + [hit(.9, 1.6, .22, 0, 0, 0)], merge=True)

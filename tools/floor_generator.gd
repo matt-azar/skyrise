@@ -1039,7 +1039,7 @@ func _part(root: Node3D, id: String, part: Dictionary) -> void:
 	var first := root.get_child_count()
 	var shape: String = part.get("shape", "box")
 	if shape == "model":
-		_mesh(root, id, "model %s %s %s" % [part.scene, part.only, size], at, _model_mesh.bind(part, size))
+		_mesh(root, id, "model %s %s %s%s" % [part.scene, part.only, size, " fit %s" % [part.fit] if part.has("fit") else ""], at, _model_mesh.bind(part, size))
 		root.get_child(-1).set_meta(&"pictured", true)
 	elif part.material == NOTHING:
 		pass
@@ -1087,7 +1087,8 @@ func _turned_mesh(shape: String, part: Dictionary, size: Vector3) -> Mesh:
 	return _with_light_uvs(mesh)
 
 
-## One mesh of a downloaded model, as large as the part is wide. Its foot is on y = 0 in its file.
+## One mesh of a downloaded model, as high as the part, or stretched by its `fit` along each axis.
+## Its foot is on y = 0 in its file.
 func _model_mesh(part: Dictionary, size: Vector3) -> Mesh:
 	var scene := _instance(part.scene)
 	var found := scene.get_node_or_null(NodePath(String(part.only))) as MeshInstance3D
@@ -1097,7 +1098,14 @@ func _model_mesh(part: Dictionary, size: Vector3) -> Mesh:
 		return BoxMesh.new()
 	var arrays := found.mesh.surface_get_arrays(0)
 	var points := arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array
-	var scale := size.y / found.mesh.get_aabb().end.y
+	var bounds := found.mesh.get_aabb()
+	var scale := Vector3.ONE * (size.y / bounds.end.y)
+	if part.has("fit"):
+		scale = _vector(part.fit)
+		var normals := arrays[Mesh.ARRAY_NORMAL] as PackedVector3Array
+		for i: int in normals.size():
+			normals[i] = (normals[i] / scale).normalized()
+		arrays[Mesh.ARRAY_NORMAL] = normals
 	for i: int in points.size():
 		points[i] = points[i] * scale + Vector3.DOWN * size.y / 2.0
 	arrays[Mesh.ARRAY_VERTEX] = points

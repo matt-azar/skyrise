@@ -7,6 +7,7 @@ import sys,random
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from floor_kit import *
+from made_things import carton,file_box,seat,standing_book,stored
 
 BRONZE,STEEL,BRASS="vault_bronze","vault_steel","hotel_brass"
 CREAM,BLACK,GREEN="hotel_marble_cream","marble_black","marble_green"
@@ -20,6 +21,13 @@ def thing(name,x=0,y=0,z=0,yaw=0,scale=None,kinds=None,turns=None,turn=None):
     """A model from tools/assets/basement_things.py. `kinds` lets the dice choose, and `turns` throws it."""
     if kinds: name+=dice.choice(kinds)
     return model("basement_"+name,x,y,z,yaw,scale,turn=[dice.uniform(*r) for r in turns] if turns else turn)
+
+def stone(i,w,h,d,x,y,z,material,turn):
+    """A broken block. Its corners reach a little further than a box of the same size would."""
+    if material=="vault_steel": return b(w,h,d,x,y,z,material,turn=turn)
+    kind={"basement_rock":"rock","basement_concrete":"concrete"}.get(material,"marble")
+    part,=stored(f"{kind}_{'abcd'[i%4]}",w*1.12,h*1.12,d*1.12,x,y,z,kit="broken_stone")
+    return {**part,"turn":[round(t,1) for t in turn]}
 
 def half_ring(side,r,cy,w,h,n=28):
     """One side of a wall with a round hole, as an outline."""
@@ -93,15 +101,15 @@ def bank():
     for sh in range(6):
         x=-1.05
         while x<1.0:
-            w=dice.uniform(.05,.1); h=dice.uniform(.26,.36); books.append(b(w-.005,h,.26,x+w/2,.14+sh*.42,.0,dice.choice(["#6a2a22 r0.7","#2f4034 r0.7","#5a4630 r0.7","#2a2f42 r0.7"]))); x+=w
+            w=dice.uniform(.05,.1); h=dice.uniform(.26,.36); books+=standing_book(w-.005,h,.26,x+w/2,.14+sh*.42,.0,dice.choice(["red","green","brown","blue"]),"bands"); x+=w
             if dice.random()<.06: x+=.12
-    P["vault_ledger_shelf"]=prop([hit(2.2,2.7,.36,0,0,0),b(2.2,2.7,.03,0,0,-.17,WALNUT),*[b(.04,2.7,.36,k*1.09,0,0,WALNUT) for k in (-1,1)],*[b(2.2,.03,.34,0,.11+i*.42,0,WALNUT) for i in range(7)],b(2.24,.1,.4,0,2.68,0,WALNUT),*books],merge=True)
+    P["vault_ledger_shelf"]=prop([hit(2.2,2.7,.36,0,0,0),b(2.2,2.7,.03,0,0,-.17,WALNUT),*[b(.04,2.7,.36,k*1.09,0,0,WALNUT) for k in (-1,1)],*[b(2.2,.03,.34,0,.11+i*.42,0,WALNUT) for i in range(7)],b(2.24,.1,.4,0,2.68,0,WALNUT),*books],merge=True,lods=True)
     P["vault_high_desk"]=prop([b(1.6,.04,.7,0,1.05,0,WALNUT,turn=[14,0,0],solid=True),*[b(.06,1.0,.06,x,0,z,WALNUT,solid=True) for x in (-.72,.72) for z in (-.28,.28)],b(1.5,.04,.04,0,.25,.28,BRASS),b(1.6,.04,.16,0,1.17,-.36,WALNUT),b(.7,.03,.42,0,1.09,.02,"#e9dfc4 r0.9",turn=[14,0,0]),b(.72,.015,.44,0,1.075,.02,"#6a2a22 r0.7",turn=[14,0,0])],merge=True)
     P["vault_view_table"]=prop([b(1.9,.06,.9,0,.98,0,BLACK,solid=True),b(1.96,.05,.96,0,.94,0,BRONZE),*[b(.12,.94,.6,k*.7,0,0,BRONZE,solid=True) for k in (-1,1)],b(1.3,.05,.05,0,.2,0,BRONZE),*[b(.03,.22,.9,x,1.04,0,"#cfe0e0 r0.1 a0.25") for x in (0,)]],merge=True)
     grille=[b(.03,2.4,.03,-2.2+i*.2,.1,0,BRONZE) for i in range(23) if not 1.45<-2.2+i*.2+2.2<2.95]
     P["vault_day_gate"]=prop([hit(1.42,2.6,.08,-1.51,0,0),hit(1.42,2.6,.08,1.51,0,0),*grille,*[b(1.42,.08,.06,k*1.51,y,0,BRONZE) for k in (-1,1) for y in (.04,1.2,2.45)],b(4.44,.1,.08,0,2.5,0,BRONZE),*[b(.07,2.55,.08,k*.8,0,0,BRONZE) for k in (-1,1)],*[b(.07,2.55,.08,k*2.2,0,0,BRONZE) for k in (-1,1)]],merge=True)
     P["vault_strong_shelf"]=prop([hit(2.4,2.1,.6,0,0,0),*[b(2.4,.04,.6,0,.1+i*.62,0,"vault_steel") for i in range(4)],*[b(.05,2.1,.05,x,0,z,"vault_steel") for x in (-1.17,1.17) for z in (-.27,.27)],
-        *[b(.42,.2,.32,-.9+(i%4)*.6,.14+(i//4)*.62,0,m) for i,m in enumerate(["#2c3a30 r0.5 m0.4","#2c3a30 r0.5 m0.4","#4a3a28 r0.6","#2c3a30 r0.5 m0.4","#4a3a28 r0.6","#2c3a30 r0.5 m0.4"])],*[b(.18,.08,.09,-1.0+i*.21,1.38,.08*(i%2),"#9aa487 r0.9") for i in range(9)],*[b(.18,.08,.09,-.9+i*.21,1.46,.06*(i%2),"#8a9478 r0.9") for i in range(5)]],merge=True)
+        *[q for i,m in enumerate(("","","brown","","brown","")) for q in (file_box(.42,.2,.32,-.9+(i%4)*.6,.14+(i//4)*.62,0,tone=m) if m else stored("strong_box",.42,.2,.32,-.9+(i%4)*.6,.14+(i//4)*.62,0))],*[b(.18,.08,.09,-1.0+i*.21,1.38,.08*(i%2),"#9aa487 r0.9") for i in range(9)],*[b(.18,.08,.09,-.9+i*.21,1.46,.06*(i%2),"#8a9478 r0.9") for i in range(5)]],merge=True)
     P["vault_coin_table"]=prop([b(1.8,.05,.8,0,.86,0,"vault_steel",solid=True),*[b(.06,.86,.06,x,0,z,"vault_steel",solid=True) for x in (-.82,.82) for z in (-.34,.34)],b(1.7,.03,.7,0,.25,0,"vault_steel")],merge=True)
     P["vault_two_dollars"]=prop([b(.3,.02,.2,0,0,0,"hotel_velvet_green",r=.004),*[cyl(.038,.003,k*.03,.021,0,"#d8dad6 r0.25 m1") for k in (-1,1)]],script=S+"gadget",merge=True)
     P["vault_key_board"]=prop([b(1.3,.62,.03,0,0,.015,WALNUT),b(1.36,.04,.05,0,.6,.025,BRASS),b(1.36,.04,.05,0,-.02,.025,BRASS),*[b(.05,.02,.004,-.5+i*.2,.14+j*.26,.032,"#e8dfc4 r0.6") for i in range(6) for j in (0,1)]],merge=True)
@@ -162,11 +170,11 @@ def shelter():
     P["vault_crib"]=prop([hit(.62,.9,1.1,0,0,0)],[model("hospital_crib")],merge=True)
     P["vault_curtain"]=prop([tube([[-1.3,2.2,0],[1.3,2.2,0]],.015,"chrome"),*[b(.16,1.85,.03,-1.2+i*.15,.34,.02*(-1)**i,"#7d8a78 r0.95",r=.01) for i in range(9)],hit(1.4,1.9,.05,-.6,.3,0)],merge=True)
     P["vault_locker_row"]=prop([b(1.8,1.85,.45,0,0,0,GREY,solid=True),*[b(.42,.84,.012,-.675+i*.45,.06+j*.9,.227,"#76846f r0.45 m0.2") for i in range(4) for j in range(2)],*[b(.05,.05,.02,-.53+i*.45,.45+j*.9,.24,"chrome") for i in range(4) for j in range(2)],*[b(.12,.05,.004,-.7+i*.45,.75+j*.9,.235,YELLOW) for i in range(4) for j in range(2)]],merge=True)
-    P["vault_folding_chair"]=prop([b(.42,.03,.4,0,.43,0,GREY,solid=True),b(.42,.2,.02,0,.68,-.2,GREY,turn=[-10,0,0],solid=True),*[tube([[x,0,.2],[x,.45,.02],[x,.9,-.22]],.012,DARK) for x in (-.21,.21)],*[tube([[x,0,-.24],[x,.43,.14]],.012,DARK) for x in (-.19,.19)]],merge=True,seats=[{"at":[0,.46,0],"size":[.46,.95,.46]}])
+    P["vault_folding_chair"]=prop([hit(.42,.46,.4,0,0,0),hit(.42,.2,.04,0,.68,-.22),*seat("folding_gray")],merge=True,seats=[{"at":[0,.46,0],"size":[.46,.95,.46]}])
     P["vault_hot_chair"]=prop(P["vault_folding_chair"]["boxes"],script=S+"hot_chair",merge=True,seats=[{"at":[0,.46,0],"size":[.46,.95,.46]}])
     P["vault_school_desk"]=prop([b(.6,.03,.44,0,.68,.0,"maple",solid=True),b(.56,.12,.4,0,.56,0,GREY),*[tube([[x,0,-.18],[x,.56,-.14]],.013,DARK) for x in (-.26,.26)],*[tube([[x,0,.2],[x,.56,.14]],.013,DARK) for x in (-.26,.26)],b(.16,.004,.21,.1,.711,.02,"#efe6cc r0.8",turn=[0,8,0]),tube([[0,0,0],[.12,0,.03]],.004,YELLOW,-.2,.714,.08)],merge=True)
     P["vault_mess_table"]=prop([b(2.4,.04,.8,0,.71,0,"#a9b09c r0.4",solid=True),b(2.44,.03,.84,0,.695,0,DARK),*[b(.05,.7,.6,k*.95,0,0,DARK,solid=True) for k in (-1,1)],b(1.9,.05,.05,0,.2,0,DARK)],[*[thing("mess_tray",x,.75,z,yaw=0 if z>0 else 180) for x in (-.8,0,.8) for z in (-.24,.24)],*[thing("mug_"+c,x+.26,.75,z*.8,yaw=i*70) for i,(x,z,c) in enumerate(((-.8,-.22,"white"),(-.8,.22,"green"),(0,-.22,"white"),(0,.22,"white"),(.8,-.22,"green"),(.8,.22,"white")))]],merge=True)
-    P["vault_mess_bench"]=prop([b(2.3,.04,.28,0,.42,0,"#a9b09c r0.4",solid=True),*[b(.05,.42,.24,k*.9,0,0,DARK,solid=True) for k in (-1,1)]],merge=True,seats=[{"at":[x,.46,0],"size":[.7,.9,.3]} for x in (-.78,0,.78)])
+    P["vault_mess_bench"]=prop([hit(2.3,.46,.28,0,0,0),*stored("bench_blue",2.3,.46,.3,0,0,0,kit="seat_things")],merge=True,seats=[{"at":[x,.46,0],"size":[.7,.9,.3]} for x in (-.78,0,.78)])
     P["vault_steel_desk"]=prop([b(1.6,.04,.75,0,.72,0,"#8b9484 r0.4 m0.1",solid=True),*[b(.42,.72,.68,k*.56,0,0,GREY,solid=True) for k in (-1,1)],*[b(.36,.19,.012,k*.56,.08+i*.21,.345,"#76846f r0.45 m0.2") for k in (-1,1) for i in range(3)],*[b(.1,.015,.02,k*.56,.18+i*.21,.36,"chrome") for k in (-1,1) for i in range(3)],b(.7,.5,.02,0,.2,-.3,GREY)],merge=True)
     P["vault_plot"]=prop([hit(3.1,.9,2.1,0,0,0),b(3.1,.06,2.1,0,.84,0,DARK),*[b(.1,.84,.1,x,0,z,DARK) for x in (-1.4,1.4) for z in (-.9,.9)],b(3.0,.03,.06,0,.9,1.02,YELLOW),b(3.0,.03,.06,0,.9,-1.02,YELLOW)],merge=True)
     P["vault_plot_map"]=prop([],script=S+"picture")
@@ -179,7 +187,7 @@ def shelter():
     hazard=lambda x:[*[b(.1,.14,.004,x,.12+i*.3,z,"#1c1e1e r0.6",turn=[0,0,35]) for i in range(8) for z in ()]]
     P["vault_gallery_bay"]=prop([s(.24,2.5,.14,0,0,-1.23,DARK),s(.24,2.5,.14,0,0,1.23,DARK),b(.24,.18,2.5,0,2.32,0,DARK),*[b(.26,.1,.15,0,.5+i*.34,k*1.23,YELLOW) for i in range(3) for k in (-1,1)],
         tube([[-3,2.2,-.86],[3,2.2,-.86]],.07,"#8f8a72 r0.6"),tube([[-3,2.26,-.64],[3,2.26,-.64]],.045,"#7a3a30 r0.6"),tube([[-3,2.24,.9],[3,2.24,.9]],.055,GREY),tube([[-3,2.3,.74],[3,2.3,.74]],.02,DARK),*[b(.05,.2,.5,x,2.3,-.75,DARK) for x in (-1.5,1.5)],b(6.0,.003,.09,0,0,.0,YELLOW)],merge=True)
-    P["vault_long_bench"]=prop([b(2.0,.05,.32,0,.42,0,"maple",solid=True),*[b(.05,.42,.28,k*.8,0,0,DARK,solid=True) for k in (-1,1)]],merge=True,seats=[{"at":[x,.47,0],"size":[.85,.9,.36]} for x in (-.5,.5)])
+    P["vault_long_bench"]=prop([hit(2.0,.47,.32,0,0,0),*stored("bench_oak",2.0,.47,.34,0,0,0)],merge=True,seats=[{"at":[x,.47,0],"size":[.85,.9,.36]} for x in (-.5,.5)])
     P["vault_cage_lamp"]=prop([b(.34,.05,1.36,0,-.05,0,DARK),*[tube([[-.15,-.05,z],[-.12,-.16,z],[.12,-.16,z],[.15,-.05,z]],.006,DARK) for z in (-.6,-.3,0,.3,.6)]],merge=True)
     P["vault_range"]=prop([hit(.9,.9,.7,0,0,0)],[model("shelter_range",only=["shelter_range"])],script=S+"range",merge=True)
     P["vault_sink"]=prop([b(1.2,.9,.62,0,0,0,"#c9ccc4 r0.3 m0.1",solid=True),b(.7,.02,.42,0,.901,.02,"#7e877c r0.3 m0.5"),b(1.2,.24,.03,0,.9,-.3,"#c9ccc4 r0.3 m0.1"),b(1.24,.03,.66,0,.885,0,"chrome")],script="tap",merge=True)
@@ -194,7 +202,7 @@ def shelter():
     P["vault_shaft"]=prop([*[b(.05,5.4,.05,k*.24,0,.1,"#8b938a r0.5 m0.5") for k in (-1,1)],*[b(.46,.03,.03,0,.3+i*.3,.1,"#8b938a r0.5 m0.5") for i in range(17)],hit(.6,2.4,.2,0,0,.1)],script=S+"gadget",merge=True)
     P["vault_escape_door"]=prop([hit(1.3,2.2,.2,0,0,0),b(1.3,2.2,.16,0,0,0,DARK,r=.02),b(1.06,1.96,.1,0,.12,.06,GREY,r=.03),*[b(.3,.05,.05,.36,.4+i*.55,.14,"#c23a2c r0.45",turn=[0,0,20]) for i in range(3)],*[cyl(.07,.3,-.55,.45+i*1.1,.1,DARK) for i in (0,1)],*[b(.02,1.9,.006,x,.15,.112,"#58665a r0.9",turn=[0,0,1]) for x in (-.3,.05)],b(.3,.004,.12,.3,0,.4,"wood"),b(.1,.02,.06,.46,0,.4,"#4c3a22 r1")],script=S+"hatch",merge=True)
     P["vault_scope"]=prop([],script=S+"periscope")
-    P["vault_rubble"]=prop([*[b(dice.uniform(.18,.5),dice.uniform(.1,.34),dice.uniform(.18,.45),dice.uniform(-1.0,1.0)*(1-i/40),dice.uniform(-.05,.28)*(1-i/34),dice.uniform(-.6,.6)*(1-i/40),dice.choice([CREAM,"basement_concrete","basement_rock","basement_concrete"]),turn=[dice.uniform(-30,30),dice.uniform(0,90),dice.uniform(-30,30)]) for i in range(26)],hit(1.7,.45,.9,0,0,0)],merge=True)
+    P["vault_rubble"]=prop([*[stone(i,dice.uniform(.18,.5),dice.uniform(.1,.34),dice.uniform(.18,.45),dice.uniform(-1.0,1.0)*(1-i/40),dice.uniform(-.05,.28)*(1-i/34),dice.uniform(-.6,.6)*(1-i/40),dice.choice([CREAM,"basement_concrete","basement_rock","basement_concrete"]),turn=[dice.uniform(-30,30),dice.uniform(0,90),dice.uniform(-30,30)]) for i in range(26)],hit(1.7,.45,.9,0,0,0)],merge=True,lods=True)
     # The hole's ragged edge, 2.2 m wide and 2.2 high: broken marble one side, broken block the other.
     edge=[]
     for i in range(30):
@@ -202,18 +210,18 @@ def shelter():
         if t<.36: x,y=-1.1,2.2*t/.36
         elif t<.64: x,y=-1.1+2.2*(t-.36)/.28,2.2
         else: x,y=1.1,2.2*(1-(t-.64)/.36)
-        edge.append(b(dice.uniform(.18,.38),dice.uniform(.16,.34),dice.uniform(.24,.46),x+dice.uniform(-.05,.05),max(0,y-.12+dice.uniform(-.05,.05)),dice.uniform(-.06,.06),dice.choice([CREAM,"basement_concrete","basement_concrete","vault_steel"]),turn=[dice.uniform(-25,25),dice.uniform(-25,25),dice.uniform(-35,35)]))
-    P["vault_breach"]=prop(edge,merge=True)
+        edge.append(stone(i,dice.uniform(.18,.38),dice.uniform(.16,.34),dice.uniform(.24,.46),x+dice.uniform(-.05,.05),max(0,y-.12+dice.uniform(-.05,.05)),dice.uniform(-.06,.06),dice.choice([CREAM,"basement_concrete","basement_concrete","vault_steel"]),turn=[dice.uniform(-25,25),dice.uniform(-25,25),dice.uniform(-35,35)]))
+    P["vault_breach"]=prop(edge,merge=True,lods=True)
     for i in range(5): dice.uniform(0,1),dice.uniform(0,1) # What the lumps in the bucket used to take from the dice.
     P["vault_digging"]=prop([sph(.27,.11,.27,-.45,.215,.15,"basement_concrete"),*[b(.07,.05,.08,-.45+x,.25,.15+z,"basement_concrete",.012,turn=[20+i*17,i*50,0]) for i,(x,z) in enumerate(((-.05,.03),(.04,-.04),(.03,.06)))]],
         [thing("pickaxe",.12,.0,.0,12,1.2,turn=[-7,0,-5]),thing("spade",.52,.0,.02,-14,turn=[-6,0,4]),thing("fire_bucket",-.45,0,.15,30)],merge=True)
     P["vault_lantern"]=prop([lathe([[.036,.09],[.047,.108],[.054,.135],[.053,.16],[.043,.19],[.036,.206]],0,0,0,"glass",16)],[thing("lantern_yellow")],script=S+"switch_lamp",merge=True)
-    P["vault_rock_wall"]=prop([*[b(dice.uniform(.5,1.1),dice.uniform(.4,.9),dice.uniform(.25,.5),-3.3+(i%8)*.94,(i//8)*.62-.1,dice.uniform(-.05,.06),"basement_rock",turn=[dice.uniform(-14,14),dice.uniform(-14,14),dice.uniform(-20,20)]) for i in range(32)]],merge=True)
+    P["vault_rock_wall"]=prop([*[stone(i,dice.uniform(.5,1.1),dice.uniform(.4,.9),dice.uniform(.25,.5),-3.3+(i%8)*.94,(i//8)*.62-.1,dice.uniform(-.05,.06),"basement_rock",turn=[dice.uniform(-14,14),dice.uniform(-14,14),dice.uniform(-20,20)]) for i in range(32)]],merge=True,lods=True)
     P["vault_toys"]=prop(models=[thing("toys")],script=S+"gadget",merge=True)
     P["vault_washline"]=prop([tube([[-2.2,2.1,0],[0,2.02,0],[2.2,2.1,0]],.004,"#d9d5c4 r0.8")],[thing("washing",0,2.02)],merge=True)
     P["vault_shoe_bin"]=prop([b(1.1,.5,.6,0,0,0,"none",solid=True),*[b(1.1,.5,.03,0,0,k*.285,GREY) for k in (-1,1)],*[b(.03,.5,.6,k*.535,0,0,GREY) for k in (-1,1)],b(1.04,.1,.54,0,.02,0,DARK),],[thing("shoes_",dice.uniform(-.4,.4),.12+i*.014,dice.uniform(-.13,.13),kinds=("black","brown","brown","black"),turns=[(-25,25),(0,360),(-20,20)]) for i in range(18)],script=S+"gadget",merge=True)
     P["vault_checkers_table"]=prop([b(.8,.04,.8,0,.7,0,"maple",solid=True),*[b(.05,.7,.05,x,0,z,DARK,solid=True) for x in (-.34,.34) for z in (-.34,.34)]],merge=True)
-    P["vault_book_rack"]=prop([hit(1.2,1.3,.32,0,0,0),*[b(1.2,.03,.3,0,.08+i*.4,0,"maple") for i in range(4)],*[b(.03,1.32,.32,k*.6,0,0,"maple") for k in (-1,1)],*[b(.035,dice.uniform(.18,.27),.2,-.54+(i%26)*.041,.11+(i//26)*.4,0,dice.choice(["book_green","book_red","book_tan"])) for i in range(70) if dice.random()>.08]],script=S+"gadget",merge=True)
+    P["vault_book_rack"]=prop([hit(1.2,1.3,.32,0,0,0),*[b(1.2,.03,.3,0,.08+i*.4,0,"maple") for i in range(4)],*[b(.03,1.32,.32,k*.6,0,0,"maple") for k in (-1,1)],*[q for i in range(70) if dice.random()>.08 for q in standing_book(.037,dice.uniform(.18,.27),.2,-.54+(i%26)*.041,.11+(i//26)*.4,0,dice.choice(["green","red","buff"]),("plain","bands")[i%3==0])]],script=S+"gadget",merge=True,lods=True)
     P["vault_urinal_partition"]=prop([s(.04,1.7,1.4,0,.2,0,"#a9b09c r0.4")],merge=False)
     P["vault_plank_shelf"]=prop([b(1.2,.03,.3,0,0,.15,GREY),*[b(.03,.2,.24,k*.5,-.2,.12,DARK) for k in (-1,1)]],merge=True)
     P["vault_level_sign"]=prop([],script=S+"sign")

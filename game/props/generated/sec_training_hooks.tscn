@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from acb82380b36fd4bf98350539997a433f as 41e86bce3bcf077fc4298f44da6468ab
+; built from dea42d6e54ffba0195b6e4e49b295d0c as 41e86bce3bcf077fc4298f44da6468ab
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/basement_coat_green/basement_coat_green.gltf" id="ext_2"]

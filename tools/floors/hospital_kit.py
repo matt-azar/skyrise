@@ -57,7 +57,7 @@ def seat(x, y, z, yaw=None, w=.5, d=.8):
 
 
 # Models ---------------------------------------------------------------------------
-from made_things import extent, made
+from made_things import bent, carton, extent, file_box, made, nearest_cover, standing_book, stored
 
 
 def cloth(name, *at, **more):

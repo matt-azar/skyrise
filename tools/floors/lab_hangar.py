@@ -94,10 +94,7 @@ def console():
 
 
 def chair():
-    p = [b(.036, .03, .28, math.sin(a) * .14, .06, math.cos(a) * .14, STEEL, turn=[0, math.degrees(a), 0]) for a in (math.tau * i / 5 for i in range(5))]
-    p += [cyl(.054, .054, math.sin(a) * .27, 0, math.cos(a) * .27, RUBBER) for a in (math.tau * i / 5 for i in range(5))]
-    p += [cyl(.044, .34, 0, .08, 0, STEEL), b(.44, .07, .42, 0, .41, .02, "#6d7a5c r0.7", r=.028), b(.05, .34, .012, 0, .39, -.23, STEEL, turn=[6, 0, 0]), b(.4, .26, .05, 0, .66, -.215, "#6d7a5c r0.7", r=.022, turn=[-6, 0, 0]), hit(.44, .45, .44, 0, 0, 0)]
-    return prop(p, merge=True, seats=[{"at": [0, .48, .02], "size": [.52, .95, .52]}])
+    return prop([hit(.44, .45, .44, 0, 0, 0), *seat("steno_olive")], merge=True, seats=[{"at": [0, .48, .02], "size": [.52, .95, .52]}])
 
 
 def racks():
@@ -116,7 +113,7 @@ def racks():
 
 def table():
     return prop([b(1.5, .04, .62, 0, .72, 0, "#8a7a5c r0.45", r=.008), b(1.44, .1, .56, 0, .62, 0, STONE)] + [b(.04, .62, .04, x, 0, z, STEEL) for x in (-.7, .7) for z in (-.25, .25)]
-                + [b(1.4, .02, .02, 0, .2, -.25, STEEL), b(.3, .022, .22, .5, .762, -.12, "#5a3626 r0.7", turn=[0, 8, 0]), b(.28, .02, .2, .5, .784, -.12, "#3c5a44 r0.7", turn=[0, -5, 0]), b(.2, .05, .1, -.6, .76, -.18, STONE, r=.01)] + [cyl(.012, .15, -.62 + k * .03, .8, -.18, m) for k, m in enumerate(("#e0b01c r0.5", "#7a2b22 r0.5", "#26282a r0.6"))] + [hit(1.5, .76, .62, 0, 0, 0)], merge=True)
+                + [b(1.4, .02, .02, 0, .2, -.25, STEEL), *standing_book(.28, .024, .21, .5, .761, -.12, "brown", "lying", 8), *standing_book(.26, .022, .2, .5, .785, -.12, "green", "lying", -5), b(.2, .05, .1, -.6, .76, -.18, STONE, r=.01)] + [cyl(.012, .15, -.62 + k * .03, .8, -.18, m) for k, m in enumerate(("#e0b01c r0.5", "#7a2b22 r0.5", "#26282a r0.6"))] + [hit(1.5, .76, .62, 0, 0, 0)], merge=True)
 
 
 def binders():
@@ -160,12 +157,12 @@ def workbench():
     # Hot plate, percolator and mugs
     p += [b(.24, .05, .24, -.52, .92, .02, IVORY, r=.012), cyl(.17, .012, -.52, .97, .02, DARK), cyl(.13, .004, -.52, .981, .02, "#ff7a3a g1.2"), cyl(.02, .014, -.44, .94, .142, BAKELITE, turn=[90, 0, 0])]
     p += [lathe([[.07, 0], [.075, .01], [.06, .16], [.056, .2], [.05, .22], [.02, .235], [.018, .25], [0, .25]], -.52, .986, .02, ALUMINUM, sides=22), tube([[-.45, 1.03, .02], [-.41, 1.1, .02], [-.39, 1.17, .02]], .012, ALUMINUM), tube([[-.58, 1.16, .02], [-.65, 1.15, .02], [-.65, 1.03, .02], [-.595, 1.01, .02]], .01, BAKELITE), cyl(.034, .045, -.52, 1.235, .02, "#d8d2c0 r0.1")]
-    p += [q for k in range(3) for q in (cyl(.08, .09, -.86 + k * .095, .92, -.22, "#e9e4d2 r0.3"),)]
+    for k in range(3): p += made("basement_mug_white", -.88 + k * .11, .92, -.22, 60 + k * 70, .9, kit="basement_mug_white")
     # Pegboard with the tools' shapes painted on it
     p += [b(2.2, .9, .03, 0, 1.0, -.345, "#b9a889 r0.85"), hit(2.2, .9, .06, 0, .95, -.34)]
     for x, w, h in ((-.95, .05, .26), (-.84, .04, .3), (-.74, .045, .22), (-.2, .06, .3), (-.08, .05, .24), (.98, .05, .3)): p += [b(w, h, .004, x, 1.45, -.329, "#7d6d51 r0.9"), b(w * .6, h * .94, .014, x, 1.455, -.32, STEEL), b(w * .8, h * .35, .022, x, 1.44, -.32, "#7a2b22 r0.6")]
     p += [b(.3, .02, .15, -.45, 1.5, -.27, STEEL)] + [cyl(.06, .1, -.55 + k * .075, 1.52, -.27, m) for k, m in enumerate(("#a9712e r0.5", ALUMINUM, "#3c5a44 r0.6"))]
-    p += [b(.3, .16, .24, -.5 + k * .4, .25, 0, m, r=.01) for k, m in enumerate((SAND, STONE, "#5d4a3a r0.7", SAND))]
+    p += stored("tool_box_green", .36, .2, .2, -.52, .25, 0) + file_box(.3, .16, .24, -.1, .25, 0, tone="gray") + stored("crate_dark", .32, .18, .26, .3, .25, 0) + stored("tool_box_red", .36, .2, .2, .7, .25, 0)
     return prop(p, merge=True, lods=True, script=script("workbench"))
 
 
@@ -187,7 +184,7 @@ def locker(n):
 def trolley():
     p = [b(.95, .03, .55, 0, y, 0, STONE, r=.006) for y in (.35, .83)] + [b(.95, .05, .012, 0, y, z, STONE) for y in (.35, .81) for z in (-.27, .27)] + [cyl(.028, .84, x, .06, z, STEEL) for x in (-.45, .45) for z in (-.25, .25)]
     p += [cyl(.1, .035, x, .0, z, RUBBER, turn=[0, 0, 90]) for x in (-.45, .45) for z in (-.25, .25)] + [tube([[-.47, .84, -.22], [-.58, .95, -.22], [-.58, .95, .22], [-.47, .84, .22]], .012, STEEL, sides=6), hit(.95, .86, .55, 0, 0, 0)]
-    p += [b(.36, .16, .24, .15, .38, 0, "#7d5b38 r0.85"), b(.2, .1, .2, -.25, .38, .05, "#7a2b22 r0.5", r=.01), b(.3, .004, .24, .3, .86, .05, "#7a7468 r0.95", turn=[0, 12, 0])]
+    p += [*carton(.36, .16, .24, .15, .38, 0), b(.2, .1, .2, -.25, .38, .05, "#7a2b22 r0.5", r=.01), b(.3, .004, .24, .3, .86, .05, "#7a7468 r0.95", turn=[0, 12, 0])]
     return prop(p, merge=True)
 
 
@@ -270,7 +267,7 @@ def cartons():
     p = [b(1.6, .03, .5, 0, y, 0, STEEL) for y in (.15, .75, 1.35)] + [b(.04, 1.9, .04, x, 0, z, STEEL) for x in (-.78, .78) for z in (-.23, .23)] + [hit(1.6, 1.9, .5, 0, 0, 0)]
     for y in (.18, .78, 1.38):
         for k in range(5):
-            if (k + int(y * 10)) % 5: p += [b(.27, .3 + (k % 2) * .06, .36, -.62 + k * .31, y, 0, ("#c9b18a r0.9", "#bfa67c r0.9")[k % 2]), b(.27, .05, .004, -.62 + k * .31, y + .16, .181, "#a81f6b r0.8"), b(.12, .08, .004, -.62 + k * .31, y + .05, .181, PAPER)]
+            if (k + int(y * 10)) % 5: p += carton(.28, .3 + (k % 2) * .06, .36, -.62 + k * .31, y, 0, tone=(None, "white", None)[(k + int(y * 3)) % 3], seed=(2, 0, 1)[(k + int(y * 10)) % 3] * 2)
     return prop(p, merge=True)
 
 

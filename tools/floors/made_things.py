@@ -54,3 +54,79 @@ def made(name, x, y, z, yaw=0, scale=1.0, tip=None, kit="hospital_things"):
             turn = [0, yaw, 0]
         parts.append({**b(wide, tall, wide, x + dx, y + dy, z + dz, "none", turn=turn, shape="model", scene=scene, only=node), "size": [round(wide, 5), round(tall, 6), round(wide, 5)]})
     return parts
+
+
+# --- Stock from tools/assets/store_things.py, stretched to the room it fills
+
+KRAFT = ("carton_label", "carton_print", "carton_plain", "carton_folded")
+COVERS = ("brown", "green", "red", "blue", "buff", "gray")
+
+
+def stored(name, w, h, d, x, y, z, yaw=0, kit="store_things"):
+    """A thing stretched to w by h by d, its foot at x, y, z. Good for a third more or less than its own size."""
+    scene, found = _nodes(kit)
+    parts = found[name]
+    low = [min(p[1][i] for p in parts) for i in range(3)]
+    high = [max(p[2][i] for p in parts) for i in range(3)]
+    # What hangs below its own origin, such as a towel over a rail, is h from top to bottom.
+    by = [w / (high[0] - low[0]), h / (high[1] - low[1] if low[1] < -.02 else high[1]), d / (high[2] - low[2])]
+    made_ = []
+    for node, a, c in parts:
+        size = [round((c[i] - a[i]) * by[i], 5) for i in range(3)]
+        # The middle of what is turned is the thing's own origin, so nothing moves sideways.
+        made_.append({**b(1, 1, 1, x, y, z, "none", turn=[0, yaw, 0] if yaw else None, shape="model", scene=scene, only=node, fit=[round(k, 5) for k in by]), "size": size})
+    return made_
+
+
+def carton(w, h, d, x, y, z, yaw=0, tone=None, seed=None):
+    """A packed carton of any size: brown card, or `white`, `gray` or `rust`. Boxes that are long from front to back are turned."""
+    pick = int(abs(x * 71 + y * 37 + z * 13 + w * 97)) if seed is None else seed
+    name = f"carton_{tone}" if tone else KRAFT[pick % (4 if h > .15 else 3)]
+    if d > w * 1.15:
+        return stored(name, d, h, w, x, y, z, yaw + (90 if pick % 2 else -90))
+    return stored(name, w, h, d, x, y, z, yaw)
+
+
+def file_box(w, h, d, x, y, z, yaw=0, tone="tan"):
+    """A box for papers with a lid: tan, green, brown, gray or rust. Its card faces +Z."""
+    return stored("file_" + tone, w, h, d, x, y, z, yaw)
+
+
+def standing_book(w, h, d, x, y, z, cover="brown", look="bands", yaw=0):
+    """A closed book with its spine to +Z. `look` is bands, plain or lying, and a lying book is w long."""
+    return stored(f"book_{cover}_{look}", w, h, d, x, y, z, yaw)
+
+
+_CLOTHS = {"brown": "4a3022", "green": "1f3f33", "red": "6a231b", "blue": "26374c", "buff": "8f7c54", "gray": "5c6061"}
+
+
+def nearest_cover(paint):
+    """The binding most like a paint such as "#8a2a20 r0.6"."""
+    parts = lambda hexed: [int(hexed[i:i + 2], 16) for i in (0, 2, 4)]
+    aim = parts(paint.lstrip("#"))
+    far = lambda name: sum(((a - c) - sum(aim) / 6 + sum(parts(_CLOTHS[name])) / 6) ** 2 + (a - c) ** 2 / 4 for a, c in zip(aim, parts(_CLOTHS[name])))
+    return min(_CLOTHS, key=far)
+
+
+def parcel(w, h, d, x, y, z, yaw=0, tone=None):
+    """A parcel in paper tied with string: brown, tan or gray."""
+    tone = tone or ("brown", "tan", "gray")[int(abs(x * 71 + y * 37 + z * 13 + w * 97)) % 3]
+    if d > w * 1.15:
+        return stored("parcel_" + tone, d, h, w, x, y, z, yaw + 90)
+    return stored("parcel_" + tone, w, h, d, x, y, z, yaw)
+
+
+def seat(name, x=0, y=0, z=0, yaw=0, size=None):
+    """A chair, a bench or a couch from tools/assets/seat_things.py. It is only seen: give it a `hit` as well."""
+    return stored(name, *(size or extent(name, "seat_things")), x, y, z, yaw, kit="seat_things")
+
+
+def bent(points, steps=4):
+    """A path for `tube` with its corners eased, as Shapes.bent does: a lamp's neck, a hose."""
+    path = []
+    for i in range(len(points) - 1):
+        before, a, c, after = points[max(i - 1, 0)], points[i], points[i + 1], points[min(i + 2, len(points) - 1)]
+        for k in range(steps):
+            t = k / steps
+            path.append([round(.5 * (2 * q + (r - p) * t + (2 * p - 5 * q + 4 * r - u) * t * t + (3 * q - p - 3 * r + u) * t ** 3), 5) for p, q, r, u in zip(before, a, c, after)])
+    return path + [list(points[-1])]

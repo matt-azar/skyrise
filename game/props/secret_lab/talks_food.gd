@@ -22,6 +22,12 @@ const FOODS: Dictionary[String, Dictionary] = {
 }
 const TOASTED: Array[Color] = [Color("e9d7b0"), Color("c98f4a"), Color("6b3a1c"), Color("231710")]
 
+const PIES: Dictionary[String, String] = {
+	"cherry": "res://art/models/food_pie/food_pie.gltf", "apple": "res://art/models/food_pie/food_pie.gltf",
+	"lemon": "res://art/models/food_pie_lemon/food_pie_lemon.gltf"}
+
+static var _slices: Dictionary[String, ArrayMesh] = {}
+
 var kind := ""
 
 
@@ -105,24 +111,45 @@ static func slice(brown: float) -> Mesh:
 	return Shapes.prism(outline, 0.013, Blocks.material("#%s r0.95" % toasted(snappedf(brown, 0.1)).to_html(false)))
 
 
-## A wedge of pie with its point toward the eater, or the whole filling of one.
+## A slice of pie with its point toward the eater, smaller once some of it is eaten.
 static func wedge(what: String, share := 1.0) -> ArrayMesh:
-	var filling: String = {"cherry": "#8a1a1e r0.2", "apple": "#c98a3c r0.35", "lemon": "#e6c13a r0.25"}[what]
-	var long := 0.1 * lerpf(0.35, 1.0, share)
-	var across := 0.052 * long / 0.1
-	var top := PackedVector2Array([Vector2(0, 0.0), Vector2(-across, long), Vector2(-across * 0.5, long * 1.05), Vector2(across * 0.5, long * 1.05), Vector2(across, long)])
-	var parts: Array = [
-		[Shapes.prism(top, 0.005, Blocks.material("#c9995a r0.9")), LabTalksKit.at(0, 0.0025, 0.05, Vector3(-PI / 2.0, 0, 0))],
-		[Shapes.prism(top, 0.022, Blocks.material(filling)), LabTalksKit.at(0, 0.016, 0.05, Vector3(-PI / 2.0, 0, 0))],
-		[LabTalksKit.soft(Vector3(across * 1.9, 0.036, 0.014), 0.005, "#c08f50 r0.9"), Vector3(0, 0.018, 0.05 - long * 1.02)]]
-	if what == "lemon":
-		for i: int in 3:
-			parts.append([LabTalksKit.ball(Vector3(across * (1.6 - i * 0.45), 0.026, 0.036), "#f4e6c4 r0.8", 9), Vector3(0, 0.034, 0.05 - long * (0.85 - i * 0.27))])
-	else:
-		parts.append([Shapes.prism(top, 0.004, Blocks.material("#cf9f5c r0.9")), LabTalksKit.at(0, 0.029, 0.05, Vector3(-PI / 2.0, 0, 0))])
-		for i: int in 2:
-			parts.append([LabTalksKit.box(Vector3(across * (1.3 - i * 0.55), 0.003, 0.008), "#b17f3e r0.9"), LabTalksKit.at(0, 0.032, 0.05 - long * (0.75 - i * 0.28), Vector3(0, 0.25 - i * 0.5, 0))])
-	return LabTalksKit.join(parts)
+	var long := 0.1 * lerpf(0.35, 1.0, share) / 0.15
+	var turn := Basis(Vector3.UP, PI / 2.0) * Basis.from_scale(Vector3(long, 0.95, long * 0.84))
+	return LabTalksKit.join([[_slice_of(what), Transform3D(turn, Vector3(0, 0, 0.05 - long * 0.073))]])
+
+
+## The model of a slice in two finishes, crust and filling, so that a pie of them costs little to draw.
+static func _slice_of(what: String) -> ArrayMesh:
+	if _slices.has(what):
+		return _slices[what]
+	var scene := (load(PIES[what]) as PackedScene).instantiate()
+	var from := (scene.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).mesh
+	var finishes: Array[SurfaceTool] = [SurfaceTool.new(), SurfaceTool.new()]
+	for i: int in 2:
+		finishes[i].begin(Mesh.PRIMITIVE_TRIANGLES)
+		finishes[i].set_material(from.surface_get_material(i))
+	for surface: int in from.get_surface_count():
+		var arrays := Shapes.arrays_of(from, surface)
+		var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+		var colors: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
+		var is_wet := (from.surface_get_material(surface) as BaseMaterial3D).roughness < 0.4
+		var tool := finishes[1 if is_wet else 0]
+		for i: int in arrays[Mesh.ARRAY_INDEX] as PackedInt32Array:
+			var color := colors[i]
+			if what == "apple" and is_wet: # The slice of cherry pie with another filling.
+				color = Color(0.62, 0.33, 0.09) * lerpf(0.55, 1.1, clampf(color.r * 2.0, 0.0, 1.0))
+				color.a = 1.0
+			tool.set_color(color)
+			tool.set_normal(normals[i])
+			tool.add_vertex(points[i])
+	scene.free()
+	var made := ArrayMesh.new()
+	for tool: SurfaceTool in finishes:
+		tool.index()
+		tool.commit(made)
+	_slices[what] = made
+	return made
 
 
 static func plate(across := 0.17) -> Array:

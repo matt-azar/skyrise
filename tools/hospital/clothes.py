@@ -268,7 +268,7 @@ def striped(wide, deep, layers, thick, base, seed, bands, count=420):
     return [thing]
 
 
-def tailored(cloth, dark, long, button, pocket="", belt=False, wide=1.0):
+def tailored(cloth, dark, long, button, pocket="", belt=False, wide=1.0, double=False, rough=.95):
     """A long coat of thin cloth on a hook. The hook is at 0. `pocket` is the color of what is clipped to the breast pocket."""
     k = (long - .2) / .9
     down = lambda y: y if y > -.24 else -.24 + (y + .24) * k
@@ -295,11 +295,11 @@ def tailored(cloth, dark, long, button, pocket="", belt=False, wide=1.0):
         made.append(front.strip([[.5, -.41], [.5, -.36], [.5, -.315]], [.042] * 3, .007, .004, f"#{cloth}", 2))
         made.append(front.strip([[.5, -.322], [.5, -.308]], [.044] * 2, .011, .004, pale, 2))
         made.append(front.strip([[.5, -.3], [.5, -.282]], [.03] * 2, .012, .004, f"#{pocket}", 1))
-    for i in range(4):
-        x, y, z = front.at(.1, -.53 - .115 * i, .008)
+    for i in range(8 if double else 4):  # `double` has two rows.
+        x, y, z = front.at(.1 if not double else (.34, -.24)[i // 4], -.53 - .115 * (i % 4), .008)
         made.append(dye(button_of([[0, 0], [.01, 0], [.011, .003], [.007, .004], [0, .003]], [x, y, z], 8, [90, 0, 0]), f"#{button}", .95))
     made.append(dye(tube_of([[-.02, -.012, -.02], [-.012, .02, -.012], [.012, .02, -.012], [.02, -.012, -.02]], .0045, 5, steps=2), seam, .95)) # The loop it hangs by
-    return [joined(made)]
+    return [joined(made, rough)]
 
 
 def band(rows):
@@ -307,7 +307,7 @@ def band(rows):
     return skin_of([p for row in rows for p in row], [(i, i + 1, n + i + 1, n + i) for i in range(n - 1)], "belt", 60)
 
 
-def joined(made):
+def joined(made, rough=.95):
     """The garment kit's things as one thing of kit.py, their colors kept."""
     spots, faces, colors = [], [], []
     for thing in made:
@@ -319,7 +319,7 @@ def joined(made):
         bpy.data.objects.remove(thing)
     data = bpy.data.meshes.new("coat")
     data.from_pydata(spots, [], faces)
-    one = kit._add("coat", data, "#ffffff r0.95", (0, 0, 0), (0, 0, 0))
+    one = kit._add("coat", data, f"#ffffff r{rough}", (0, 0, 0), (0, 0, 0))
     layer = one.data.color_attributes["Color"]
     for loop_, color in zip(one.data.loops, colors):
         layer.data[loop_.index].color = color

@@ -4,6 +4,7 @@ Playback desks stand at the windows across from the door, last night's tapes bes
 door, the old stacks fill the south and a rolling ladder serves the long south wall.
 """
 from base import *
+from made_things import carton,file_box,made,standing_book,stored
 from floor_kit import *
 from math import cos,sin,radians,degrees,atan2
 import random
@@ -124,7 +125,7 @@ q+=[b(.32,.02,.24,.6,.795,.24,"#33433e r0.5",.004),b(.21,.004,.16,.6,.815,.24,IV
 PROPS["sec_tapes_sorting"]=prop(q,script="security/tapes/stack")
 q=[] # Shipping cases, piled where the rooms run out.
 for x,y,z,w,h,c in ((-.42,0,-.1,.8,.6,STEEL),(.42,0,0,.78,.5,"#5c4a35 r0.6"),(-.36,.6,-.12,.7,.5,"#5c4a35 r0.6"),(.4,.5,-.04,.72,.62,"#33433e r0.5"),(0,1.13,-.12,.8,.45,STEEL)):
-    q+=[s(w,h,.6,x,y,z,c,.01),b(w-.06,.03,.61,x,y+h*.2,z,BLACK),b(w-.06,.03,.61,x,y+h*.76,z,BLACK),b(.3,.12,.004,x,y+h*.42,z+.303,IVORY)]
+    q+=[hit(w,h,.6,x,y,z),*file_box(w,h,.6,x,y+.0005,z,0,"brown" if c.startswith("#5c") else "green" if c==STEEL else "gray")]
 PROPS["sec_tapes_crates"]=prop(q)
 PROPS["sec_tapes_files"]=prop([s(.46,1.32,.6,0,0,0,STEEL,.008),*[z for i in range(4) for z in (b(.42,.3,.012,0,.05+i*.315,.302,PALE,.004),b(.12,.014,.024,0,.25+i*.315,.315,BR,.004),b(.09,.035,.004,0,.29+i*.315,.309,IVORY))]],script="security/tapes/files")
 PROPS["sec_tapes_armchair"]=prop([hit(.74,.4,.7,0,0,0),hit(.7,.5,.14,0,.4,-.3),b(.62,.16,.6,0,.24,.04,"#5a6b45 r0.9",.05),b(.62,.56,.14,0,.36,-.27,"#5a6b45 r0.9",.05,turn=[-10,0,0]),

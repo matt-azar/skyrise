@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from d649b73d884c1c611ea9c73abcb4114f as 91400e031e2e0647f8b5cebc33e1cdc3
+; built from 0a0b78074c2bfa02cc8febd3db3ed386 as 91400e031e2e0647f8b5cebc33e1cdc3
 
 [ext_resource type="Material" path="res://art/materials/hotel_brass.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/basement_coat_navy/basement_coat_navy.gltf" id="ext_2"]

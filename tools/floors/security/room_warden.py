@@ -5,6 +5,7 @@ apartment is the south end. Things on the curved inner wall are placed with
 `hung(i, along)`, where i counts the wall's sides as base.py does.
 """
 from base import *
+from made_things import carton,file_box,made,standing_book,stored
 W="pent_walnut"; DARK="#2e1d13 r0.5"; HIDE="#1d4a36 r0.4"; BR="hotel_brass"; LINEN="#e8e0cc r0.9"; PAPER="#ece6d4 r0.9"; BLACK="#161817 r0.35"
 S3="security/warden/"
 FACE=14.6 # The room's side of the curved wall.
@@ -93,15 +94,14 @@ CHESS=[lathe([[0,0],[.24,0],[.24,.03],[.05,.08],[.05,.6],[.2,.66],[0,.66]],0,0,0
 STAND=[lathe([[0,0],[.2,0],[.2,.02],[.03,.06],[.018,.1],[.018,1.02],[.2,1.05],[.2,1.07],[0,1.07]],0,0,0,BR,28),hit(.34,1.6,.34,0,0,0),
  *[tube([[.17*cos(i*pi/9),1.07,.17*sin(i*pi/9)],[.17*cos(i*pi/9),1.36,.17*sin(i*pi/9)],[.13*cos(i*pi/9),1.48,.13*sin(i*pi/9)],[0,1.54,0]],.0028,BR,sides=5) for i in range(18)],
  *[lathe([[.168,0],[.174,0],[.174,.008],[.168,.008]],0,y,0,BR,28) for y in (1.07,1.22,1.36)],lathe([[0,0],[.012,0],[.02,.02],[.008,.05],[0,.055]],0,1.53,0,BR),b(.11,.05,.004,0,1.085,.178,BR)]
-BED=[s(1.24,.3,2.05,0,.1,0,W,.01),s(1.16,.16,1.98,0,.4,0,LINEN,.06),b(1.2,.05,1.45,0,.53,.27,"hotel_velvet_green",.02),b(1.22,.04,.3,0,.56,-.42,LINEN,.018),b(.62,.12,.38,.05,.55,-.76,LINEN,.055),
- *[b(.012,.32,1.45,x*.606,.24,.27,"hotel_velvet_green") for x in (-1,1)],
+BED=[s(1.24,.3,2.05,0,.1,0,W,.01),s(1.16,.16,1.98,0,.4,0,LINEN,.06),*stored("bed_cover",1.24,.3,1.52,0,.555,.25),*stored("pillow",.62,.14,.38,.05,.55,-.76,0,"hospital_clothes"),
  *[s(1.24,h,.05,0,.1,z,W,.02) for h,z in ((.95,-1.03),(.6,1.03))],*[lathe([[0,0],[.035,0],[.035,h],[.02,h+.02],[.04,h+.05],[0,h+.09]],x*.61,0,z,BR,14) for x in (-1,1) for h,z in ((1.1,-1.03),(.74,1.03))]]
 NIGHT=[s(.44,.5,.38,0,.1,0,W,.01),b(.48,.03,.42,0,.6,0,W,.01),*feet(.42,.36,.1),*drawer_fronts(.38,((.12,.24),),.192)]
 BASIN=[s(.6,.74,.42,0,0,-.02,W,.01),b(.52,.6,.016,0,.08,.195,W,.005),sph(.03,.03,.03,.2,.4,.21,BR,10),s(.7,.05,.52,0,.74,0,"museum_marble",.012),b(.7,.22,.02,0,.79,-.25,"museum_marble"),
  lathe([[.19,.03],[.2,.05],[.17,.052],[.1,.012],[0,.008]],0,.772,.04,"white_gloss",28),cyl(.03,.006,0,.782,.04,"chrome"),
  lathe([[.29,0],[.31,0],[.31,.02],[.29,.02]],0,1.62,-.22,BR,36,turn=[90,0,0]),cyl(.58,.012,0,1.625,-.225,"chrome",turn=[90,0,0]),
  b(.09,.03,.06,.26,.79,.0,"#dcd2b0 r0.6",.012),cyl(.06,.1,-.27,.79,-.1,"#dfeaea r0.05 a0.4"),b(.012,.17,.01,-.27,.79,-.1,"#3f6b4a r0.5",turn=[0,0,9]),
- b(.4,.34,.02,.0,.32,.225,LINEN),tube([[-.24,.67,.21],[-.24,.67,.25],[.24,.67,.25],[.24,.67,.21]],.007,BR)]
+ *stored("towel",.4,.4,.07,0,.67,.25),tube([[-.24,.67,.21],[-.24,.67,.25],[.24,.67,.25],[.24,.67,.21]],.007,BR)]
 WARDROBE=[s(.04,2.05,.58,-.73,.05,0,W),s(.04,2.05,.58,.73,.05,0,W),s(1.5,2.05,.02,0,.05,-.28,DARK),s(1.5,.12,.58,0,0,0,W),s(1.56,.08,.64,0,2.1,0,W,.015),b(1.565,.01,.645,0,2.175,0,BR),b(1.44,.02,.5,0,1.86,0,W),cyl(.026,1.44,0,.99,0,BR,turn=[0,0,90]),
  b(.42,.18,.32,-.4,1.88,-.02,"#6a4a30 r0.7",.02),cyl(.32,.1,.38,1.88,0,"#2b3a34 r0.8"),*[b(.1,.09,.27,-.5+.13*i,.12,.05,BLACK,.03) for i in range(4)]]
 SCREEN=[q for i in range(4) for q in (lambda x,t:[s(.6,1.72,.03,x,.06,0 if i%2 else .09,W,.006),b(.5,1.5,.034,x,.17,0 if i%2 else .09,"hotel_velvet_green"),b(.6,.02,.045,x,1.78,0 if i%2 else .09,BR),b(.05,.06,.05,x,0,0 if i%2 else .09,DARK)])(-.93+.62*i,0)]
@@ -118,7 +118,7 @@ PROPS={
  "sec_warden_desk":prop(DESK),"sec_warden_drawer":prop([],script=S3+"drawer"),
  "sec_warden_chair":prop(chair(.6,.78,.5)+star(.34),seats=seat(.51)),"sec_warden_low_chair":prop(chair(.54,.42,.38)+feet(.54,.5,.26),seats=seat(.39)),
  "sec_warden_armchair":prop(chair(.66,.62,.44)+feet(.66,.56,.32),seats=seat(.45,.62)),"sec_warden_sofa":prop(SOFA,seats=[{"at":[x,.45,.02],"size":[.8,1.0,.62]} for x in (-.42,.42)]),
- "sec_warden_side_chair":prop([s(.44,.07,.44,0,.4,0,HIDE,.03),*legs(.44,.44,.4,W,.04),b(.42,.12,.03,0,.78,-.2,W,.012),b(.04,.5,.03,-.18,.42,-.2,W,.01),b(.04,.5,.03,.18,.42,-.2,W,.01),b(.3,.26,.02,0,.48,-.2,HIDE,.008)],seats=seat(.47,.5)),
+ "sec_warden_side_chair":prop([s(.44,.07,.44,0,.4,0,"none"),*stored("chair_green",.44,.95,.47,0,0,0)],seats=seat(.47,.5)),
  "sec_warden_safe":prop([],script=S3+"safe"),"sec_warden_portrait":prop([],script=S3+"portrait"),
  "sec_warden_model":prop(MODEL,script=S3+"model"),"sec_warden_screens":prop(CONSOLE,script=S3+"screens"),"sec_warden_typewriter":prop([],script=S3+"typewriter"),
  "sec_warden_dictation":prop([b(.26,.07,.3,0,0,0,"#4a5a50 r0.4 m0.4",.012),b(.24,.03,.12,0,.07,-.07,BLACK,.008),cyl(.05,.08,-.09,.07,.09,BLACK),b(.1,.012,.06,.05,.07,.09,PAPER),b(.2,.03,.16,.27,0,.02,W,.006)],script=S3+"dictation"),

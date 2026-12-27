@@ -30,15 +30,10 @@ def legs(w, d, h, mat=STEEL, dia=0.028):
     return [cyl(dia, h, x * w / 2, 0, z * d / 2, mat) for x in (-1, 1) for z in (-1, 1)] + [cyl(0.036, 0.015, x * w / 2, 0, z * d / 2, RUBBER) for x in (-1, 1) for z in (-1, 1)]
 
 
-def side_chair(mat=SEAT, z=0.0, turn=0):
+def side_chair(kind="steel_tan", z=0.0, turn=0):
     """A steel-tube chair with a padded seat and back, facing +Z, around its seat's middle."""
     flip = -1 if turn else 1
-    parts = [s(0.44, 0.05, 0.42, 0, 0.42, z, mat, r=0.02), b(0.4, 0.3, 0.035, 0, 0.6, z - 0.2 * flip, mat, r=0.015, turn=[-8 * flip, 0, 0])]
-    for x in (-0.2, 0.2):
-        parts.append(tube([[x, 0.0, 0.2 * flip], [x, 0.4, 0.17 * flip], [x, 0.415, 0.1 * flip], [x, 0.415, -0.16 * flip], [x, 0.5, -0.2 * flip], [x, 0.88, -0.25 * flip]], 0.011, ALUMINUM, z=z))
-        parts.append(tube([[x, 0.0, -0.22 * flip], [x, 0.41, -0.12 * flip]], 0.011, ALUMINUM, z=z))
-        parts += [cyl(0.03, 0.012, x, 0, z + 0.2 * flip, RUBBER), cyl(0.03, 0.012, x, 0, z - 0.22 * flip, RUBBER)]
-    return parts
+    return [hit(0.44, 0.47, 0.42, 0, 0, z), hit(0.4, 0.4, 0.04, 0, 0.5, z - 0.22 * flip), *seat(kind, 0, 0, z, turn)]
 
 
 def interview_table():
@@ -49,8 +44,8 @@ def interview_table():
     # A drawer.
     parts += [b(0.34, 0.055, 0.012, 0, 0.648, 0.392, "#a8946f r0.45", r=0.003), cyl(0.014, 0.012, 0, 0.67, 0.404, "chrome", turn=[90, 0, 0])]
     # The visitor's chair faces the glass. The colonel's faces the visitor.
-    visitor = side_chair("#6f4a3a r0.55", 0.95, 180)
-    colonel = side_chair(SEAT_DARK, -0.95)
+    visitor = side_chair("steel_brown", 0.95, 180)
+    colonel = side_chair("steel_dark", -0.95)
     for x in (-0.24, 0.24):
         visitor += [tube([[x, 0.42, 0.12], [x, 0.63, 0.14], [x, 0.65, 0.05], [x, 0.65, -0.16], [x, 0.44, -0.18]], 0.011, ALUMINUM, z=0.95), b(0.045, 0.022, 0.26, x, 0.652, 0.9, BAKELITE, r=0.01)]
     return prop(parts + visitor + colonel, script=S + "interview", seats=[
@@ -88,10 +83,8 @@ def tall_chair():
 
 
 def bench():
-    parts = [s(1.15, 0.06, 0.4, 0, 0.42, 0, "#5f6f74 r0.6", r=0.025), b(1.1, 0.03, 0.36, 0, 0.395, 0, STEEL)]
-    for x in (-0.48, 0.48):
-        parts.append(tube([[x, 0, 0.16], [x, 0.39, 0.13], [x, 0.39, -0.13], [x, 0, -0.16]], 0.013, ALUMINUM))
-    return prop(parts, script=S + "chair", seats=[{"at": [-0.28, 0.48, 0], "size": [0.55, 0.6, 0.46]}, {"at": [0.28, 0.48, 0], "size": [0.55, 0.6, 0.46]}])
+    return prop([hit(1.15, 0.46, 0.4, 0, 0, 0), *seat("bench_blue")],
+                script=S + "chair", seats=[{"at": [-0.28, 0.48, 0], "size": [0.55, 0.6, 0.46]}, {"at": [0.28, 0.48, 0], "size": [0.55, 0.6, 0.46]}])
 
 
 # --- The observers' room
@@ -120,11 +113,7 @@ def typist():
 
 
 def swivel():
-    parts = [s(0.44, 0.07, 0.42, 0, 0.42, 0, SEAT_DARK, r=0.03), b(0.38, 0.24, 0.05, 0, 0.62, -0.21, SEAT_DARK, r=0.02), tube([[0, 0.42, -0.1], [0, 0.42, -0.25], [0, 0.7, -0.24]], 0.012, STEEL), cyl(0.045, 0.3, 0, 0.12, 0, STEEL)]
-    for i in range(5):
-        a = math.tau * i / 5
-        parts += [tube([[0, 0.12, 0], [math.sin(a) * 0.24, 0.06, math.cos(a) * 0.24]], 0.014, STEEL), sph(0.05, 0.05, 0.05, math.sin(a) * 0.24, 0, math.cos(a) * 0.24, RUBBER, 10)]
-    return prop(parts, seats=[{"at": [0, 0.49, 0.02], "size": [0.5, 0.9, 0.5]}])
+    return prop([hit(0.44, 0.48, 0.42, 0, 0, 0), *seat("steno_dark")], seats=[{"at": [0, 0.49, 0.02], "size": [0.5, 0.9, 0.5]}])
 
 
 def tape_rack():

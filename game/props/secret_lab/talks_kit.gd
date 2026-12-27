@@ -86,9 +86,12 @@ static func join(parts: Array) -> ArrayMesh:
 			var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
 			var spots: Variant = arrays[Mesh.ARRAY_TEX_UV] if material == Blocks.material(SHEET) else null
 			var order: Variant = arrays[Mesh.ARRAY_INDEX]
+			var colors: Variant = arrays[Mesh.ARRAY_COLOR] # Only models have them.
 			var tool := tools[material]
 			for i: int in (order as PackedInt32Array).size() if order != null else points.size():
 				var point: int = (order as PackedInt32Array)[i] if order != null else i
+				if colors != null:
+					tool.set_color((colors as PackedColorArray)[point])
 				tool.set_normal((place.basis * normals[point]).normalized())
 				tool.set_uv((spots as PackedVector2Array)[point] if spots != null else Vector2.ZERO)
 				tool.add_vertex(place * points[point])

@@ -138,7 +138,7 @@ def study():
     books = [(.05, .24, "#4f6256 r0.7"), (.035, .21, "#a84e2a r0.7"), (.06, .26, "#2f3a4a r0.7"), (.04, .22, "#c8b88a r0.8"), (.05, .25, "#6a2a24 r0.7"), (.03, .2, "#8fa392 r0.7")]
     row, x = [], -.68
     for w, h, m in books:
-        row += [b(w - .003, h, .17, x + w / 2, .74, -.2, m), b(w - .001, .02, .172, x + w / 2, .74 + h * .75, -.2, "#c9a55a r0.5")]
+        row += standing_book(w - .001, h, .17, x + w / 2, .74, -.2, nearest_cover(m))
         x += w
     return prop([*desk(1.5, .64, .74, OAK), *row, b(.02, .14, .16, x + .012, .74, -.2, ALUMINUM), *cup(.6, .742, -.12, SAGE), *papers(.08, .742, .04, 5),
                  # A lamp with a jointed arm

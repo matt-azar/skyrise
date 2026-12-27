@@ -75,7 +75,7 @@ T = .76
 
 
 def book(x, y, z, w, h, d, color, yaw=0):
-    return [b(w, h, d, x, y, z, color, turn=[0, yaw, 0]), b(w - .008, h - .008, d + .001, x + .003, y + .004, z, PAPER, turn=[0, yaw, 0])]
+    return standing_book(d, h, w, x, y, z, nearest_cover(color), "lying", yaw + 90)
 
 
 def cup(x, z, y=T, color=ENAMEL):

@@ -62,8 +62,8 @@ static func _build(parent: Node3D) -> void:
 		[Vector3(0.055, 0.02, 0), Vector3(0.06, -0.06, 0.005), Vector3(0.03, -0.14, 0.01), Vector3(0, -0.18, 0.01)]]
 	for path: Array in paths:
 		var node := MeshInstance3D.new()
-		var points: PackedVector3Array = PackedVector3Array(path)
-		node.mesh = Shapes.tube(points, 0.0045, rubber, 6)
+		var points: PackedVector3Array = Shapes.bent(PackedVector3Array(path))
+		node.mesh = Shapes.tube(points, 0.0045, rubber, 8)
 		parent.add_child(node)
 	for part: Array in [[0.02, 0.012, Vector3(-0.012, -0.345, 0.014)], [0.007, 0.012, Vector3(-0.05, 0.028, 0)], [0.007, 0.012, Vector3(0.05, 0.028, 0)]]:
 		var bell := MeshInstance3D.new()

@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from basement_kit import *
+from made_things import carton, standing_book, stored
 
 GREEN, CREAM, BLACK, RED = "#1d4537 r0.32", "#d6c9a2 r0.45", "#151716 r0.42", "#8a2d1c r0.55"
 BRASS, STEEL, DULL, WOOD = "#b8893e r0.28 m0.85", "#a5a9a8 r0.3 m0.8", "#54585a r0.5 m0.6", "#5b3a22 r0.6"
@@ -63,12 +64,12 @@ def lamp_shade(stem):
 
 
 def books(count, wide, y, z, deep=.2, seed=0):
+    """A shelf of bound books with their backs to the front."""
     out, x, i = [], -wide / 2, seed
-    colors = ["#3d2a20 r0.7", "#1f3a30 r0.7", "#5a1f18 r0.7", "#22303f r0.7", "#8a7a55 r0.8"]
     while x < wide / 2 - .06 and count > 0:
         i += 1; count -= 1
         w = .035 + (i * 7 % 5) * .008
-        out.append(b(w - .003, .24 + (i * 5 % 4) * .02, deep, x + w / 2, y, z, colors[i * 3 % 5]))
+        out += standing_book(w - .003, .24 + (i * 5 % 4) * .02, deep, x + w / 2, y, z, ("brown", "green", "red", "blue", "buff")[i * 3 % 5], "plain" if i // 6 % 3 == 1 else "bands")
         x += w + (.05 if i % 9 == 0 else 0)
     return out
 
@@ -130,15 +131,13 @@ P1["plant_boiler"] = prop([
     cyl(.16, .5, .6, 4.45, -1.5, BRASS), cyl(.24, .1, .6, 4.7, -1.5, BRASS), b(.05, .05, .8, .6, 4.86, -1.2, STEEL),
     b(2.4, .9, 1.1, 0, 4.2, -5.6, "plant_iron"), *pipe([[0, 5, -5.6], [0, 6.2, -5.6]], 1.1, "plant_iron", DULL)], script=SCRIPT + "boiler", merge=True)
 P1["plant_flue"] = prop([b(1.5, 1.5, 6.4, 0, 0, 0, "plant_iron"), *[b(1.62, 1.62, .1, 0, -.06, z, DULL) for z in (-3.1, -1, 1, 3.1)]], merge=True)
-P1["plant_ash_cart"] = prop([s(.9, .5, 1.3, 0, .42, 0, "plant_iron"), b(.8, .04, 1.2, 0, .9, 0, ASH), *[sph(.3, .14, .35, x, .88, z, ASH, sides=8) for x, z in ((.1, .2), (-.2, -.3), (.2, -.2))],
-                             *[rod("x", .4, .06, x, .22, z, BLACK) for x in (-.36, .36) for z in (-.4, .4)], tube([[-.35, .7, .65], [-.35, 1.0, 1.0], [.35, 1.0, 1.0], [.35, .7, .65]], .018, STEEL)], merge=True)
+P1["plant_ash_cart"] = prop([s(.9, .5, 1.3, 0, .42, 0, "none"), *stored("ash_cart", .96, 1.02, 1.67, 0, 0, 0)], merge=True)
 P1["plant_draft_fan"] = prop([s(1.6, 2.2, 1.5, 0, 0, 0, "none"), b(1.8, .3, 1.9, 0, 0, 0, "basement_concrete"), rod("z", 1.8, .7, 0, 1.25, -.1, "plant_enamel"), rod("z", 1.0, .1, 0, 1.25, .3, BLACK), rod("z", 1.96, .06, 0, 1.25, .223, DULL),
                               rod("z", 1.96, .06, 0, 1.25, -.423, DULL), b(.8, 1.6, .66, .5, 1.7, -.1, "plant_enamel"), b(.96, .08, .82, .5, 3.25, -.1, DULL), b(.5, .5, .5, -.0, .3, .75, BLACK), rod("z", .5, .6, 0, .9, .75, GREEN)],
                              script=SCRIPT + "hum", merge=True)
-P1["plant_stoker_bench"] = prop([s(1.7, .06, .4, 0, .42, 0, WOOD), b(1.7, .3, .04, 0, .6, -.2, WOOD), *[b(.05, .9 if z < 0 else .42, .05, x, 0, z, BLACK) for x in (-.75, .75) for z in (-.2, .16)]],
-                                seats=[{"at": [x, .48, .02], "size": [.55, .95, .5]} for x in (-.55, 0, .55)])
-P1["plant_barrow"] = prop([prism([[-.45, .1], [.4, .3], [.5, .62], [-.62, .62]], .56, 0, .22, 0, "plant_iron"), rod("z", .36, .06, .58, .18, 0, BLACK), *[tube([[.6, .2, z * .5], [-.4, .36, z], [-1.0, .56, z]], .018, WOOD) for z in (-.26, .26)],
-                           *[b(.04, .34, .04, -.35, 0, z, BLACK) for z in (-.22, .22)], s(1.0, .7, .55, 0, 0, 0, "none"), sph(.8, .3, .5, -.02, .68, 0, "plant_coal", sides=10)], merge=True)
+P1["plant_stoker_bench"] = prop([s(1.7, .06, .4, 0, .42, 0, "none"), *stored("settle_walnut", 1.7, .9, .46, 0, 0, 0)],
+                                seats=[{"at": [x, .48, .02], "size": [.55, .95, .5]} for x in (-.55, 0, .55)], merge=True)
+P1["plant_barrow"] = prop([s(1.0, .7, .55, 0, 0, 0, "none"), *stored("barrow", 1.86, .94, .6, 0, 0, 0)], merge=True)
 P1["plant_rake_rack"] = prop([b(1.8, .1, .05, 0, 1.75, .03, WOOD), b(1.8, .1, .05, 0, .5, .03, WOOD), *[q for i, x in enumerate((-.7, -.35, .35)) for q in (cyl(.03, 2.3, x, .05, .11, STEEL), b(.3, .12, .02, x, .03, .13, DULL) if i % 2 else b(.05, .25, .1, x, 0, .13, DULL))]], merge=True)
 
 # --- Generator hall
@@ -211,7 +210,7 @@ P1["plant_hoist"] = prop([s(2.0, 1.9, 2.6, 0, 0, 0, "none"), b(2.2, .3, 3.0, 0, 
                           *[rod("x", .36, .2, x, 1.35, .4, BRASS) for x in (-.62, .62)], rod("x", .9, 1.1, 0, 1.0, -.8, "plant_enamel"), *[rod("x", .94, .04, x, 1.0, -.8, GREEN) for x in (-.4, -.2, 0, .2, .4)], b(1.2, .2, .8, 0, .42, -.8, GREEN),
                           rod("x", .7, .14, .82, 1.0, -.8, DULL), b(.5, .36, .04, 0, .5, 1.4, BRASS), b(.45, .3, .05, 0, .53, 1.4, BLACK), b(.1, 1.0, .1, -.95, .3, 1.35, BLACK)], script=SCRIPT + "hoist", merge=True)
 P1["plant_workbench"] = prop([s(2.4, .08, .8, 0, .84, 0, WOOD), b(2.4, .12, .06, 0, .74, .36, WOOD), *[s(.1, .84, .1, x, 0, z, "plant_enamel") for x in (-1.1, 1.1) for z in (-.32, .32)], b(2.2, .05, .6, 0, .2, 0, WOOD), b(.5, .2, .5, .6, .62, .05, "plant_enamel"), b(.14, .03, .03, .6, .7, .32, BRASS),
-                              b(.4, .2, .3, -.6, .25, 0, "plant_red"), cyl(.22, .26, .1, .25, .05, DULL)], merge=True)
+                              *stored("tool_box_red", .44, .23, .22, -.6, .251, .05, 8), *stored("strong_box", .32, .23, .26, .02, .251, .02, -5)], merge=True)
 P1["plant_tag_bench"] = prop([dict(q) for q in P1["plant_workbench"]["boxes"]], script=SCRIPT + "tags", merge=True)
 P1["plant_grinder"] = prop([s(.5, .9, .4, 0, 0, 0, "plant_enamel"), b(.7, .06, .5, 0, 0, 0, DULL), rod("x", .26, .5, 0, 1.08, 0, "plant_enamel"), *[b(.12, .05, .2, x, .92, .22, STEEL) for x in (-.38, .38)], *[rod("x", .36, .1, x, 1.1, -.03, GREEN) for x in (-.38, .38)], b(.2, .16, .2, 0, .88, 0, GREEN)], script=SCRIPT + "grinder", merge=True)
 P1["plant_drill"] = prop([s(.6, .1, .8, 0, 0, 0, DULL), s(.18, 2.1, .18, 0, .1, -.25, "none"), cyl(.16, 2.0, 0, .1, -.25, STEEL), s(.5, .06, .5, 0, .92, .05, STEEL), b(.2, .14, .3, 0, .82, -.12, GREEN), b(.26, .34, .62, 0, 1.75, -.05, "plant_enamel", r=.05), cyl(.34, .2, 0, 2.08, .1, GREEN), cyl(.3, .16, 0, 2.08, -.3, DULL)], script=SCRIPT + "drill", merge=True)
@@ -222,9 +221,9 @@ P1["plant_toolboard"] = prop([b(2.4, 1.2, .03, 0, 0, .015, "#30473c r0.7"), b(2.
                              [*[thing("wrench", -1.05 + i * .15, .98 - (.75 + i * .1) * .2, .03, scale=.75 + i * .1) for i in range(7)], *[model("cross_pein_hammer", .05 + i * .17, .62, .055, scale=[1.1, 1.25, 1.4, 1.55][i]) for i in range(4)], model("handsaw_wood", .45, .17, .055, turn=[0, 90, 0])], merge=True)
 P1["plant_line_shaft"] = prop([*[q for x in (-6, -2, 2, 6) for q in (b(.12, .75, .12, x, -.05, 0, GREEN), b(.24, .22, .2, x, -.12, 0, "plant_enamel"), b(.4, .04, .3, x, .68, 0, GREEN))]], script=SCRIPT + "line_shaft", merge=True)
 P1["plant_shelves"] = prop([s(2.0, 2.2, .5, 0, 0, 0, "none"), *[b(.05, 2.2, .05, x, 0, z, "plant_enamel") for x in (-.98, .98) for z in (-.22, .22)], *[b(2.0, .03, .5, 0, y, 0, "plant_plate") for y in (.15, .7, 1.25, 1.8)],
-                            b(.5, .34, .36, -.65, .18, 0, "#6b4a2c r0.8"), b(.4, .24, .36, 0, .18, 0, "plant_red"), rod("x", .3, .3, .6, .34, 0, DULL), *[rod("z", .3, .08, -.75 + i * .1, .89, 0, STEEL) for i in range(4)], b(.5, .3, .34, .1, .73, 0, "#7d6038 r0.8"), b(.34, .22, .3, .7, .73, 0, BLACK),
-                            b(.6, .28, .32, .6, 1.28, 0, "#6b4a2c r0.8"), b(.9, .16, .3, -.4, 1.83, 0, "#8d8364 r0.9"), rod("z", .34, .1, .55, 2.0, 0, COPPER), rod("z", .24, .1, .8, 1.95, 0, COPPER)], [thing("can_" + ["green", "red", "iron", "ochre"][i % 4], -.8 + i * .2, 1.28, .05, yaw=i * 23 - 40) for i in range(5)], merge=True)
-P1["plant_crate"] = prop([s(1.0, .8, .8, 0, 0, 0, "#6f5230 r0.85"), *[b(1.04, .1, .84, 0, y, 0, "#584022 r0.85") for y in (0, .35, .7)], *[b(.1, .8, .86, x, 0, 0, "#584022 r0.85") for x in (-.44, .44)]], merge=True)
+                            *stored("crate_pine", .5, .34, .38, -.65, .181, 0, 4), *stored("tool_box_red", .44, .24, .22, 0, .181, .06, -6), *stored("cloth_roll", .4, .29, .29, .6, .181, 0), *stored("pipe_coil", .4, .4, .07, -.68, .731, -.08), *stored("pipe_coil", .32, .32, .06, -.5, .731, .06), *carton(.5, .3, .34, .1, .731, 0, 3), *stored("strong_box", .34, .25, .3, .7, .731, .02, -7),
+                            *carton(.6, .28, .34, .6, 1.281, 0, -3, seed=0), *stored("cloth_roll", .9, .2, .2, -.4, 1.831, 0), *carton(.46, .24, .34, .5, 1.831, 0, 5, seed=3)], [thing("can_" + ["green", "red", "iron", "ochre"][i % 4], -.8 + i * .2, 1.28, .05, yaw=i * 23 - 40) for i in range(5)], merge=True)
+P1["plant_crate"] = prop([s(1.0, .8, .8, 0, 0, 0, "none"), *stored("crate_dark", 1.04, .8, .86, 0, 0, 0)], merge=True)
 P1["plant_drum"] = prop([s(.58, .88, .58, 0, 0, 0, "none"), cyl(.58, .88, 0, 0, 0, "#23382f r0.45 m0.2"), *[cyl(.61, .03, 0, y, 0, DULL) for y in (0, .28, .57, .853)], cyl(.06, .02, .16, .88, 0, BRASS)])
 P1["plant_battery"] = prop([s(3.0, 1.55, .62, 0, 0, 0, "none"), *[b(3.0, .06, .5, 0, y, 0, WOOD) for y in (.3, 1.0)], *[b(.08, 1.0, .5, x, 0, 0, WOOD) for x in (-1.46, -.5, .5, 1.46)],
                             *[q for y in (.36, 1.06) for i in range(9) for x in [-1.32 + i * .33] for q in (b(.28, .42, .38, x, y, 0, "#8fb8a6 r0.08 a0.28"), b(.25, .27, .34, x, y + .02, 0, "#4f7f74 r0.1 a0.5"), *[b(.012, .3, .3, x + d, y + .03, 0, "#3c3833 r0.7") for d in (-.08, -.03, .03, .08)], cyl(.035, .1, x - .07, y + .38, 0, DULL), cyl(.035, .1, x + .07, y + .38, 0, "#8c3a22 r0.5"))],
@@ -232,8 +231,8 @@ P1["plant_battery"] = prop([s(3.0, 1.55, .62, 0, 0, 0, "none"), *[b(3.0, .06, .5
 
 # --- Rooms for people
 P1["plant_lockers"] = prop([s(2.4, 1.9, .5, 0, .1, 0, "none"), b(2.4, .1, .46, 0, 0, 0, BLACK), b(2.4, 1.86, .02, 0, .1, -.24, GREEN), *[b(.02, 1.86, .5, -1.19 + i * .397, .1, 0, GREEN) for i in range(7)], b(2.42, .04, .52, 0, 1.94, 0, GREEN), b(2.4, .02, .48, 0, 1.6, 0, GREEN)], script=SCRIPT + "lockers", merge=True)
-P1["plant_bench"] = prop([s(1.8, .05, .36, 0, .42, 0, WOOD), *[b(.06, .42, .3, x, 0, 0, BLACK) for x in (-.75, .75)], b(1.5, .05, .05, 0, .2, 0, BLACK)], seats=[{"at": [x, .47, 0], "size": [.58, .95, .45]} for x in (-.58, 0, .58)])
-P1["plant_chair"] = prop([s(.42, .04, .42, 0, .44, 0, WOOD), *[b(.04, .44, .04, x, 0, .18, WOOD) for x in (-.18, .18)], *[b(.04, .95, .04, x, 0, -.19, WOOD) for x in (-.18, .18)], b(.36, .08, .025, 0, .82, -.19, WOOD), b(.36, .06, .025, 0, .64, -.19, WOOD), *[b(.02, .02, .34, x, .2, 0, WOOD) for x in (-.18, .18)]], seats=[{"at": [0, .48, 0], "size": [.5, 1.0, .5]}], merge=True)
+P1["plant_bench"] = prop([s(1.8, .05, .36, 0, .42, 0, "none"), *stored("bench_walnut", 1.8, .47, .36, 0, 0, 0)], seats=[{"at": [x, .47, 0], "size": [.58, .95, .45]} for x in (-.58, 0, .58)], merge=True)
+P1["plant_chair"] = prop([s(.42, .04, .42, 0, .44, 0, "none"), *stored("chair_walnut", .43, .95, .46, 0, 0, 0)], seats=[{"at": [0, .48, 0], "size": [.5, 1.0, .5]}], merge=True)
 P1["plant_swivel_chair"] = prop([b(.48, .07, .46, 0, .43, 0, "#3a2016 r0.45", r=.025), s(.46, .44, .44, 0, 0, 0, "none"), cyl(.05, .32, 0, .12, 0, STEEL), *[b(.5, .05, .06, 0, .06, 0, BLACK, turn=[0, a, 0]) for a in (0, 90)], *[sph(.06, .06, .06, x, 0, z, BLACK, sides=8) for x, z in ((.24, 0), (-.24, 0), (0, .24), (0, -.24))],
                                  b(.44, .34, .05, 0, .62, -.22, "#3a2016 r0.45", r=.02), *[b(.04, .24, .03, x, .46, -.24, STEEL) for x in (-.12, .12)]], seats=[{"at": [0, .5, 0], "size": [.55, 1.0, .55]}], merge=True)
 P1["plant_table"] = prop([s(2.2, .05, .9, 0, .72, 0, "plant_enamel"), b(2.24, .02, .94, 0, .745, 0, "#a88a5c r0.6"), *[s(.07, .72, .07, x, 0, z, BLACK) for x in (-1.0, 1.0) for z in (-.36, .36)]], merge=True)
@@ -245,7 +244,7 @@ P1["plant_counter"] = prop([s(2.4, .86, .6, 0, 0, 0, "plant_enamel"), b(2.46, .0
 P1["plant_bunk"] = prop([*[s(.05, 1.75, .05, x, 0, z, "plant_enamel") for x in (-1.0, 1.0) for z in (-.42, .42)], *[q for y in (.4, 1.3) for q in (s(2.0, .06, .84, 0, y, 0, "plant_enamel"),)],
                          *[b(2.0, .03, .03, 0, y, z, GREEN) for y in (1.7,) for z in (-.42, .42)]], [thing("bedding_olive", 0, .455), thing("bedding_gray", 0, 1.355)], script=SCRIPT + "bunk", seats=[{"at": [.3, .42, .2], "size": [1.2, 1.1, .5]}], merge=True)
 P1["plant_footlocker"] = prop([s(.8, .4, .44, 0, 0, 0, "#3c4a35 r0.7"), *[b(.03, .4, .46, x, 0, 0, BRASS) for x in (-.3, .3)], b(.1, .08, .02, 0, .28, .225, BRASS)], script=SCRIPT + "cupboard")
-P1["plant_desk"] = prop([s(1.8, .05, .9, 0, .74, 0, WOOD), *[s(.44, .72, .82, x, .02, 0, WOOD) for x in (-.65, .65)], *[q for x in (-.65, .65) for y in (.08,) for q in (b(.38, .19, .02, x, y, .415, "#6d482a r0.5"), b(.1, .02, .02, x, y + .09, .43, BRASS))], b(.7, .006, .5, 0, .79, .1, "#24382e r0.8"), b(.24, .08, .32, -.6, .79, -.1, "#8d8364 r0.9"), cyl(.08, .1, .3, .79, -.3, BRASS)], script=SCRIPT + "cupboard", merge=True)
+P1["plant_desk"] = prop([s(1.8, .05, .9, 0, .74, 0, WOOD), *[s(.44, .72, .82, x, .02, 0, WOOD) for x in (-.65, .65)], *[q for x in (-.65, .65) for y in (.08,) for q in (b(.38, .19, .02, x, y, .415, "#6d482a r0.5"), b(.1, .02, .02, x, y + .09, .43, BRASS))], b(.7, .006, .5, 0, .79, .1, "#24382e r0.8"), *standing_book(.32, .045, .24, -.6, .791, -.1, "buff", "lying", 78), *standing_book(.27, .035, .2, -.6, .836, -.1, "green", "lying", 99), cyl(.08, .1, .3, .79, -.3, BRASS)], script=SCRIPT + "cupboard", merge=True)
 P1["plant_drafting"] = prop([b(1.7, .04, 1.1, 0, .98, 0, "#a88a5c r0.6", turn=[18, 0, 0]), s(1.6, .9, .7, 0, 0, 0, "none"), *[b(.07, .95, .07, x, 0, z, BLACK) for x in (-.7, .7) for z in (-.25, .25)], b(1.7, .05, .05, 0, .84, .54, WOOD), b(1.4, .02, .04, 0, 1.02, .1, STEEL, turn=[18, 0, 0])], merge=True)
 P1["plant_plan_chest"] = prop([s(1.3, .9, .9, 0, 0, 0, WOOD), *[q for i in (0, 2, 4, 6) for q in (b(1.2, .1, .02, 0, .06 + i * .118, .455, "#6d482a r0.5"), *[b(.1, .02, .02, x, .1 + i * .118, .47, BRASS) for x in (-.35, .35)])], *[rod("x", .06, .9, 0, .93, z, "#dcd6c4 r0.9") for z in (-.2, -.1, .05)]], script=SCRIPT + "cupboard", merge=True)
 P1["plant_bookcase"] = prop([s(1.4, 2.1, .34, 0, 0, 0, "none"), b(1.4, 2.1, .03, 0, 0, -.155, WOOD), *[b(.04, 2.1, .34, x, 0, 0, WOOD) for x in (-.68, .68)], *[b(1.36, .03, .32, 0, y, 0, WOOD) for y in (.06, .5, .94, 1.38, 1.82)], b(1.46, .06, .38, 0, 2.08, 0, WOOD), *[q for i, y in enumerate((.09, .53, .97, 1.41)) for q in books(26 - i * 3, 1.3, y, 0, seed=i * 5)]], merge=True)
@@ -276,9 +275,8 @@ P1["plant_forge"] = prop([s(1.7, .84, 1.2, 0, 0, 0, "basement_brick"), b(1.8, .0
                           s(.34, .5, .34, 1.45, 0, 1.0, "#4a3220 r0.9"), b(.42, .08, .22, 1.45, .5, 1.0, BLACK), b(.16, .14, .14, 1.45, .56, 1.0, BLACK), b(.62, .16, .16, 1.45, .69, 1.0, DULL), lathe([[.08, 0], [.03, .22], [0, .26]], 1.89, .64, 1.0, DULL, sides=12, turn=[0, 0, -90]),
                           prism([[-.4, -.02], [.3, -.16], [.3, .16], [-.4, .02]], .5, -.85, .95, -.1, "#3a2016 r0.7", turn=[0, 90, 0]), b(.06, 1.35, .06, -.85, 0, .35, BLACK), cyl(.5, .5, 1.45, 0, -.1, DULL), cyl(.45, .02, 1.45, .46, -.1, "#1c2a2c r0.05")], script=SCRIPT + "forge", merge=True)
 P1["plant_spares"] = prop([s(2.6, .08, 1.3, 0, .74, 0, "plant_plate"), *[s(.14, .74, .14, x, 0, z, "plant_enamel") for x in (-1.15, 1.15) for z in (-.5, .5)], b(2.4, .05, 1.1, 0, .18, 0, "plant_plate"),
-                           cyl(.7, .1, -.75, .82, .05, DULL), *[b(.09, .1, .09, -.75 + math.cos(i * math.tau / 18) * .37, .82, .05 + math.sin(i * math.tau / 18) * .37, DULL, turn=[0, -i * 20, 0]) for i in range(18)], cyl(.2, .16, -.75, .82, .05, BRASS),
-                           rod("x", .1, 1.1, .55, .9, -.25, STEEL), rod("z", .3, .14, .02, .9, -.25, BRASS), rod("z", .22, .14, 1.08, .9, -.25, BRASS), cyl(.3, .24, .3, .82, .35, STEEL), *[cyl(.31, .015, .3, y, .35, BLACK) for y in (.88, .93, .98)], cyl(.24, .05, .85, .82, .3, BRASS), cyl(.18, .05, 1.1, .82, .42, BRASS),
-                           b(.7, .3, .5, -.6, .23, 0, "#6b4a2c r0.8"), rod("x", .34, .6, .4, .4, .1, DULL), b(.5, .002, .36, .55, .822, .0, "#dbe3e6 r0.9", turn=[0, 12, 0])], merge=True)
+                           *stored("spares", 2.1, .175, .9, .02, .821, 0), *stored("crate_dark", .7, .34, .5, -.6, .231, 0, 3), *stored("cloth_roll", .6, .34, .34, .4, .231, .1, -4),
+                           b(.5, .002, .36, .55, .822, .0, "#dbe3e6 r0.9", turn=[0, 12, 0])], merge=True)
 P1["plant_wheel_rack"] = prop([s(3.0, .1, .7, 0, 0, 0, BLACK), *[b(.07, 1.1, .07, x, .1, z, BLACK) for x in (-1.45, 0, 1.45) for z in (-.3, .3)], s(3.0, 1.2, .6, 0, 0, 0, "none"),
                                *[q for i, (x, d) in enumerate(((-1.1, 1.5), (-.7, 1.2), (-.35, 1.35), (.35, 1.0), (.75, 1.5), (1.15, .9))) for q in (rod("x", d, .06, x, d / 2 + .1, 0, ["#8a2d1c r0.55", GREEN, DULL][i % 3]), rod("x", d * .82, .065, x, d / 2 + .1, 0, BLACK), rod("x", .2, .12, x, d / 2 + .1, 0, BRASS), *[b(.075, d * .84, .07, x, .1 + d * .08, 0, ["#8a2d1c r0.55", GREEN, DULL][i % 3], turn=[a, 0, 0]) for a in (0, 60, 120)])]], merge=True)
 
@@ -294,7 +292,7 @@ P1["plant_coal_bucket"] = prop([hit(.7, 1.8, .34, 0, 0, -.03)], script=SCRIPT + 
 P1["plant_stoker"] = prop([], script=SCRIPT + "stoker") | {"moves": True}
 P1["plant_ice_lane"] = prop([], script=SCRIPT + "ice_lane") | {"moves": True}
 P1["plant_tap"] = {"boxes": [], "script": "res://game/props/tap.gd"}
-P1["plant_old_chair"] = P1["plant_chair"] | {"boxes": [{**q, "material": "#2d2119 r0.9"} if q["material"] == WOOD else q for q in P1["plant_chair"]["boxes"]]}
+P1["plant_old_chair"] = P1["plant_chair"] | {"boxes": [{**q, "only": q["only"].replace("walnut", "dark")} if "only" in q else q for q in P1["plant_chair"]["boxes"]]}
 
 
 def write():

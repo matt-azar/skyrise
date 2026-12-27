@@ -73,6 +73,15 @@
                 "only": {
                   "type": "string"
                 },
+                "fit": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "description": "How much a model is stretched along x, y and z, instead of keeping its proportions. `stored` in tools/floors/made_things.py works it out."
+                },
                 "points": {
                   "type": "array",
                   "items": {

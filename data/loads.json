@@ -237,6 +237,7 @@
     "res://art/textures/greenhouse_copper/roughness.jpg",
     "res://art/textures/greenhouse_copper/metalness.jpg",
     "res://art/sounds/loop_deep_pitch.ogg",
+    "res://art/models/dig_brush/dig_brush.glb",
     "res://art/models/trowel_01/trowel_01.gltf",
     "res://art/models/trowel_01/textures/trowel_01_diff_1k.jpg",
     "res://art/models/trowel_01/textures/trowel_01_arm_1k.jpg",
@@ -394,6 +395,7 @@
     "res://art/models/wall_telephone/wall_telephone.gltf"
   ],
   "basement_freight": [
+    "res://art/models/store_things/store_things.glb",
     "res://art/models/basement_extinguisher/basement_extinguisher.gltf",
     "res://art/models/basement_flashlight/basement_flashlight.gltf",
     "res://art/models/basement_mannequin/basement_mannequin.gltf",
@@ -1640,6 +1642,7 @@
     "res://art/models/barber_bottles/barber_bottles.gltf"
   ],
   "office80": [
+    "res://art/models/food_pie/food_pie.gltf",
     "res://art/models/tap/tap.glb",
     "res://art/textures/office80_posters/evening_star.webp",
     "res://art/textures/office80_posters/staff.webp",
@@ -2339,6 +2342,8 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "security": [
+    "res://art/models/telephone_plain/telephone_plain.gltf",
+    "res://art/models/telephone_handset/telephone_handset.gltf",
     "res://art/models/tap/tap.glb",
     "res://art/models/basement_extinguisher/basement_extinguisher.gltf",
     "res://art/models/basement_flashlight/basement_flashlight.gltf",
@@ -2401,6 +2406,17 @@
     "res://art/models/laced_boots/laced_boots.gltf"
   ],
   "secret_lab": [
+    "res://art/models/cross_pein_hammer/cross_pein_hammer.gltf",
+    "res://art/models/basement_oil_can_copper/basement_oil_can_copper.gltf",
+    "res://art/models/basement_flat_cap_brown/basement_flat_cap_brown.gltf",
+    "res://art/models/basement_wrench/basement_wrench.gltf",
+    "res://art/models/basement_rope_coil/basement_rope_coil.gltf",
+    "res://art/models/basement_flashlight/basement_flashlight.gltf",
+    "res://art/models/cathedral_things/stool_plain.glb",
+    "res://art/models/store_things/store_things.glb",
+    "res://art/models/seat_things/seat_things.glb",
+    "res://art/models/food_pie/food_pie.gltf",
+    "res://art/models/food_pie_lemon/food_pie_lemon.gltf",
     "res://art/models/lab_things/lab_things.glb",
     "res://art/models/tap/tap.glb",
     "res://game/props/secret_lab/files_marks.gdshader",

@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 47fd0fc58a4dfbdae70a409a63f05cdf as eb402460130e726f95064c0945edeb1c
+; built from 37a74e3258c3535134c591ea6ecd52d5 as 5500ac01b6a8591ed99d28d4fb29cb1f
 
 [ext_resource type="Material" path="res://art/materials/subway_oak.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/basement_can_green/basement_can_green.gltf" id="ext_2"]
@@ -13,7 +13,6 @@ albedo_color = Color(0.22745098, 0.14117648, 0.09411765, 1)
 roughness = 0.7
 
 [sub_resource type="ArrayMesh" id="box_1"]
-lightmap_size_hint = Vector2i(114, 114)
 _surfaces = [{
 "aabb": AABB(-0.9, 0, -0.21, 1.8, 1.9, 0.42),
 "attribute_data": PackedByteArray("i+lsPwnuYz+rqmo/Ce5jP4vpbD8S3Ac/q6pqPxLcBz+rqmo/z2K6PovpbD/PYro+q6pqPyS4jzuL6Ww/JLiPO/wILj8kuI87FtMZPyS4jzv8CC4/z2K6PhbTGT/PYro+EtzHPgAAQD/cR/A+AABAPxLcxz4S3Mc+3EfwPhLcxz6Q4H4/BPdRP6+hfD8E91E/kOB+Px/BPT+voXw/H8E9P5Dgfj+L6Ww/r6F8P4vpbD+Q4H4/prNYP6+hfD+ms1g/gvtIP4vpbD+C+0g/q6pqPxbT2T6L6Ww/FtPZPquqaj/TWcw+q6pqP9NZzD6L6Ww/KK8hPauqaj8oryE9i+lsP9xH8D4kuI87EtzHPiS4jzvcR/A+z2K6PhLcxz7PYro+H8H9Ps9iuj51FhM/z2K6Ph/B/T4kuI87dRYTPyS4jzuL6Ww/2FDePovpbD8W09k+prNYP9hQ3j6ms1g/FtPZPofyWj8J7mM/prNYPwnuYz+H8lo/JLhPP6azWD8kuE8/kOB+P34ENz+Q4H4/EtzHPq+hfD9+BDc/r6F8PxLcxz6Q4H4/JLiPO5Dgfj/Ka6g+r6F8PyS4jzuvoXw/ymuoPhLcxz6voXw/3EfwPq+hfD8S3Mc+kOB+P9xH8D6Q4H4/dRYTP9NZzD4fwf0+01nMPnUWEz8S3Mc+H8H9PhLcxz4kuE8/gvtIPyS4Tz8byus+Ce5jP4L7SD8J7mM/G8rrPiS4Tz/PYro+JLhPPyivIT0J7mM/z2K6PgnuYz8oryE9ymuoPofyWj8kuI87h/JaP8prqD6ms1g/JLiPO6azWD+U1xA/kOB+PwnuYz+Q4H4/lNcQP6+hfD8J7mM/r6F8P6K8Rj8S3Mc+h/JaPxLcxz6ivEY/01nMPofyWj/TWcw+i+lsPw3ldT+ms1g/DeV1P4vpbD8tpnM/prNYPy2mcz/8CC4/orxGPw3ltT6ivEY//AguP4fyWj8N5bU+h/JaP53FND+C+0g/ncU0PxvK6z6C+0g/gvtIP4L7SD8byus+z2K6PpDgfj8oryE9kOB+P89iuj6voXw/KK8hPa+hfD8kuI87BPdRP8prqD4E91E/JLiPOyS4Tz/Ka6g+JLhPP6azWD+rqmo/i+lsP6uqaj+ms1g/i+lsP4vpbD+L6Ww/BPdRPwT3UT8fwT0/BPdRPwT3UT8kuE8/H8E9PyS4Tz+dxTQ/ymuoPp3FND8kuI87gvtIP8prqD6C+0g/JLiPO8prqD6dxTQ/JLiPO53FND/Ka6g+gvtIPyS4jzuC+0g/DeV1P4fyWj8N5XU/EtwHPy2mcz+H8lo/LaZzPxLcBz8N5XU/KK8hPQ3ldT/PYro+LaZzPyivIT0tpnM/z2K6Pp3FND8W09k+gvtIPxbT2T6dxTQ/2FDePoL7SD/YUN4+Ce5jPwnuYz8J7mM/JLhPPyivYT8J7mM/KK9hPyS4Tz8fwf0+AABAPx/B/T4W09k+dRYTPwAAQD91FhM/FtPZPhbTGT9+BDc/FtMZPxLcxz78CC4/fgQ3P/wILj8S3Mc+"),
@@ -21,6 +20,7 @@ _surfaces = [{
 "index_count": 216,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4AYABhAGIAYQBjAGIAZABlAGYAZQBnAGYAaABpAGoAaQBrAGoAbABtAG4AbQBvAG4AcABxAHIAcQBzAHIAdAB1AHYAdQB3AHYAeAB5AHoAeQB7AHoAfAB9AH4AfQB/AH4AgACBAIIAgQCDAIIAhACFAIYAhQCHAIYAiACJAIoAiQCLAIoAjACNAI4AjQCPAI4A"),
 "material": ExtResource("ext_1"),
+"name": "subway_oak",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 144,
@@ -32,11 +32,13 @@ _surfaces = [{
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
 "material": SubResource("paint_8f6d313c07"),
+"name": "#3a2418 r0.7",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
 "vertex_data": PackedByteArray("fT9lv1pk8z8CK0e+T41nP1pk8z8CK0e+fT9lvwCcxDoCK0e+T41nPwCcxDoCK0e+T41nP1pk8z/kpVu+fT9lv1pk8z/kpVu+T41nPwCcxDrkpVu+fT9lvwCcxDrkpVu+T41nP1pk8z8CK0e+T41nP1pk8z/kpVu+T41nPwCcxDoCK0e+T41nPwCcxDrkpVu+fT9lv1pk8z/kpVu+fT9lv1pk8z8CK0e+fT9lvwCcxDrkpVu+fT9lvwCcxDoCK0e+T41nP1pk8z8CK0e+fT9lv1pk8z8CK0e+T41nP1pk8z/kpVu+fT9lv1pk8z/kpVu+fT9lvwCcxDoCK0e+T41nPwCcxDoCK0e+fT9lvwCcxDrkpVu+T41nPwCcxDrkpVu+/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
 }]
+blend_shape_mode = 0
 
 [sub_resource type="BoxShape3D" id="box_2"]
 size = Vector3(0.04, 1.9, 0.42)

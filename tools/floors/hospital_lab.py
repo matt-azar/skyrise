@@ -173,7 +173,7 @@ icebox = [
     b(.7, 1.18, .01, 0, .29, -.275, "#f6f3ea r0.35"), *[b(.01, 1.18, .54, x, .29, -.01, "#f6f3ea r0.35") for x in (-.338, .338)], b(.68, .01, .54, 0, .295, -.01, "#f6f3ea r0.35"), b(.68, .01, .54, 0, 1.462, -.01, "#f6f3ea r0.35"),
     *[b(.67, .008, .46, 0, y, -.02, "#cfe0e4 r0.1 a0.5") for y in (.512, .812, 1.12)], *[b(.67, .012, .008, 0, y - .002, .21, STEEL, .003) for y in (.512, .812, 1.12)],
     b(.2, .1, .1, 0, 1.36, -.2, "#eef2f4 r0.3", .02), sph(.04, .04, .04, .24, 1.41, -.2, "#fff0d0 r0.3 g1.2", 10), b(.24, .06, .18, .1, .3, 0, "#dfe8ee r0.2 a0.6", .01),
-    b(.34, .16, .26, -.1, 1.6, 0, "#b08a58 r0.9", .008), *vessel(JAR, .24, 1.6, .05, 1.2, fill="#c8501c r0.2", up_to=.8),
+    *carton(.34, .16, .26, -.1, 1.6, 0), *vessel(JAR, .24, 1.6, .05, 1.2, fill="#c8501c r0.2", up_to=.8),
 ]
 autoclave = [
     hit(.62, 1.3, .54, 0, 0, 0), *[tube([[x, .8, z * .6], [x * 1.08, .4, z * .9], [x * 1.12, .02, z]], .018, STEEL) for x in (-.24, .24) for z in (-.22, .22)], *[cyl(.06, .02, x * 1.12, 0, z, DARK) for x in (-.24, .24) for z in (-.22, .22)],
@@ -191,8 +191,8 @@ jars, jar_words = [
     hit(1.1, 2.0, .36, 0, 0, 0), *[b(.03, 2.0, .34, x, 0, 0, BIRCH, .006) for x in (-.535, .535)], b(1.06, 1.94, .014, 0, .04, -.16, BIRCH), b(1.12, .035, .37, 0, 2.0, 0, BIRCH, .01), b(1.06, .08, .3, 0, 0, 0, DARK),
     *[b(1.05, .022, .32, 0, y, 0, BIRCH, .005) for y in (.08, .5, .86, 1.22, 1.6)],
     # Books and boxes below
-    *[b(.05, .28 + .02 * (i % 3), .2, -.47 + i * .055, .522, .02, [COBALT, "#6a3a22 r0.6", OXBLOOD, CREAM, "#8a6a34 r0.6"][i % 5], .005) for i in range(9)], b(.4, .22, .26, .27, .522, 0, "#b08a58 r0.9", .008), b(.41, .03, .27, .27, .7, 0, "#d8c49a r0.6", .006),
-    b(.44, .3, .28, -.26, .102, 0, "#b08a58 r0.9", .01), b(.44, .3, .28, .26, .102, 0, "#a07a48 r0.9", .01),
+    *[q for i in range(9) for q in standing_book(.05, .28 + .02 * (i % 3), .2, -.47 + i * .055, .522, .02, ["blue", "brown", "red", "gray", "buff"][i % 5], ["bands", "plain"][i % 2])], *file_box(.41, .22, .27, .27, .522, 0, tone="tan"),
+    *carton(.44, .3, .28, -.26, .102, 0), *carton(.44, .3, .28, .26, .102, 0),
 ], []
 for i, (label, inside) in enumerate(JARS):
     jx, jy = -.4 + (i % 4) * .267, 1.622 - .36 * (i // 4) - (.02 if i // 4 else 0)
@@ -270,16 +270,16 @@ hutch = [
     lathe([[0, 0], [.045, 0], [.055, .03], [.048, .03], [.04, .008], [0, .008]], .33, .66, .12, COBALT), *[sph(.014, .01, .012, .33 + .02 * math.sin(i * 2), .668, .12 + .02 * math.cos(i * 2), "#8a6a34 r0.9", 6) for i in range(7)],
     *vessel(BOTTLE, .4, .74, -.16, 1.2, fill="#bcd8e8 r0.05", up_to=.6), b(.2, .006, .14, .1, .659, -.1, COBALT, .002), b(.2, .0065, .02, .1, .659, -.1, CREAM, .002),
     # His plate, and hay below
-    b(.34, .07, .008, 0, .535, .262, COBALT, .003), b(.5, .16, .3, -.1, .22, 0, "#d8b45c r1", .04), b(.24, .14, .26, .27, .22, 0, "#b08a58 r0.9", .008),
+    b(.34, .07, .008, 0, .535, .262, COBALT, .003), *carton(.24, .14, .26, .27, .22, 0),
 ]
 desk_things = [
     # A blotter, a cup of pencils, books against the wall, a framed certificate
     b(.52, .005, .36, -.2, .9, .1, "#1c2a5c r0.9", .002), *vessel(BEAKER, .12, .9, -.16, .9, BLUE), *[cyl(.007, .15, .105 + i * .015, .905, -.16, ["#d8a020 r0.5", OXBLOOD, "#d8a020 r0.5"][i], turn=[5 - 6 * i, 0, 9 * i - 9]) for i in range(3)],
-    *[b(.036 + .008 * (i % 2), .22 + .02 * (i % 3), .16, -.6 + i * .044, .9, -.17, [OXBLOOD, "#6a5a34 r0.6", COBALT, CREAM][i % 4], .004) for i in range(5)],
+    *[q for i in range(5) for q in standing_book(.036 + .008 * (i % 2), .22 + .02 * (i % 3), .16, -.6 + i * .044, .9, -.17, ["red", "buff", "blue", "gray"][i % 4], ["bands", "plain"][i % 2])],
     lathe([[0, 0], [.03, 0], [.038, .06], [.038, .07], [.034, .07], [.028, .008], [0, .008]], .12, .9, .16, ENAMEL), cyl(.066, .002, .12, .955, .16, "#5a2c14 r0.1"),
 ]
-lamp = [cyl(.15, .016, 0, 0, 0, COBALT), tube([[0, .01, 0], [0, .24, 0], [.02, .36, .01], [.06, .4, .035], [.1, .385, .06]], .007, BRASS), lathe([[0, .1], [.024, .1], [.03, .08], [.084, 0], [.08, 0], [.026, .07], [0, .075]], .1, .305, .06, COBALT, 28)]
-gooseneck = [cyl(.13, .02, 0, 0, 0, ENAMEL), tube([[0, .01, 0], [0, .26, -.02], [.05, .4, 0], [.16, .44, .05], [.25, .4, .09]], .008, STEEL), lathe([[0, .09], [.02, .09], [.03, .07], [.075, 0], [.07, 0], [.025, .06], [0, .065]], .25, .315, .09, ENAMEL, 24), sph(.06, .05, .06, .25, .312, .09, OPAL, 12)]
+lamp = [cyl(.15, .016, 0, 0, 0, COBALT), tube(bent([[0, .01, 0], [0, .24, 0], [.02, .36, .01], [.06, .4, .035], [.1, .385, .06]]), .007, BRASS), lathe([[0, .1], [.024, .1], [.03, .08], [.084, 0], [.08, 0], [.026, .07], [0, .075]], .1, .305, .06, COBALT, 28)]
+gooseneck = [cyl(.13, .02, 0, 0, 0, ENAMEL), tube(bent([[0, .01, 0], [0, .26, -.02], [.05, .4, 0], [.16, .44, .05], [.25, .4, .09]]), .008, STEEL), lathe([[0, .09], [.02, .09], [.03, .07], [.075, 0], [.07, 0], [.025, .06], [0, .065]], .25, .315, .09, ENAMEL, 24), sph(.06, .05, .06, .25, .312, .09, OPAL, 12)]
 chair = [
     # The cardiogram's chair: buttoned leather on a birch frame
     hit(.7, 1.2, .1, 0, 0, -.33), hit(.62, .46, .6, 0, 0, 0), *[hit(.08, .66, .5, x, 0, .02) for x in (-.31, .31)],
@@ -300,7 +300,7 @@ KINDS = {
     "hospital_lab_blood": prop([], script="hospital/lab_blood"), "hospital_lab_microscope": prop([], script="hospital/lab_microscope"), "hospital_lab_cabbage": prop([], script="hospital/lab_cabbage"),
     "hospital_lab_still": prop([], script="hospital/lab_still"), "hospital_lab_centrifuge": prop([], script="hospital/lab_centrifuge"), "hospital_lab_chroma": prop([], script="hospital/lab_chroma"), "hospital_lab_balance": prop([], script="hospital/lab_balance"),
     "hospital_lab_heart": prop(chair, script="hospital/lab_heart"), "hospital_lab_incubator": prop(incubator, script="hospital/lab_incubator"), "hospital_lab_icebox": prop(icebox, script="hospital/lab_icebox"), "hospital_lab_autoclave": prop(autoclave, script="hospital/lab_autoclave"),
-    "hospital_lab_jars": prop(jars, script="hospital/lab_words", lods=True), "hospital_lab_reagents": prop(reagents, lods=True), "hospital_lab_hutch": prop(hutch, script="hospital/lab_guinea_pig"),
+    "hospital_lab_jars": prop(jars, script="hospital/lab_words", lods=True), "hospital_lab_reagents": prop(reagents, lods=True), "hospital_lab_hutch": prop(hutch, script="hospital/lab_guinea_pig", models=[{"scene": "res://art/models/basement_straw_bale/basement_straw_bale.gltf", "at": [-.13, .22, 0], "scale": .56}]),
     "hospital_lab_blackboard": prop(blackboard, script="hospital/lab_blackboard"), "hospital_lab_recorder": prop([], script="hospital/lab_recorder"), "hospital_lab_desk_things": prop(desk_things), "hospital_lab_lamp": prop(lamp, script="hospital/lab_lamp", merge=True),
     "hospital_lab_gooseneck": prop(gooseneck, merge=True), "hospital_lab_globe": prop(globe(0, H, 0, .62, .38), merge=True), "hospital_lab_stool": prop(stool, seats=[seat(0, .62, 0, w=.42, d=.42)]), "hospital_lab_rug": prop(rug, merge=True), "hospital_lab_words": prop([], script="hospital/lab_words"),
 }

@@ -166,25 +166,19 @@ globe = [cyl(0.42, 0.03, 0, 0, 0, OAK_DARK), lathe([[0.07, 0], [0.05, 0.03], [0.
 globe += [tube([[0.3 * math.sin(math.radians(a)), 0.92 - 0.3 * math.cos(math.radians(a)), 0] for a in range(-90, 91, 15)], 0.009, OAK_DARK), cyl(0.03, 0.08, 0, 0.53, 0, OAK_DARK)]
 globe += [b(0.045, 0.02, 0.012, 0.318 * math.cos(math.radians(a)), 0.91, 0.318 * math.sin(math.radians(a)), OAK, turn=[0, -a - 90, 0]) for a in range(0, 360, 15)]
 PROPS["lab_signals_globe"] = prop(globe, script=SCRIPT + "globe")
-arm = [b(0.72, 0.16, 0.7, 0, 0.16, 0, LEATHER, 0.05), hit(0.84, 0.42, 0.78, 0, 0, 0), hit(0.84, 1.0, 0.16, 0, 0, -0.36), b(0.56, 0.13, 0.58, 0, 0.31, 0.05, "#85502d r0.5", 0.055), b(0.62, 0.68, 0.17, 0, 0.36, -0.31, LEATHER, 0.075, [-11, 0, 0]), b(0.5, 0.5, 0.07, 0, 0.45, -0.225, "#85502d r0.5", 0.034, [-11, 0, 0])]
-arm += [b(0.13, 0.32, 0.72, x, 0.24, 0, LEATHER, 0.06) for x in (-0.36, 0.36)] + [b(0.12, 0.035, 0.6, x, 0.55, 0.03, "#85502d r0.5", 0.017) for x in (-0.36, 0.36)] + [cyl(0.05, 0.13, x, 0, z, OAK_DARK) for x in (-0.32, 0.32) for z in (-0.3, 0.3)]
-arm += [sph(0.018, 0.018, 0.012, x, y, -0.186 - (y - 0.55) * 0.19, OAK_DARK, 8) for x in (-0.12, 0.12) for y in (0.6, 0.76)]
+arm = [hit(0.84, 0.42, 0.78, 0, 0, 0), hit(0.84, 1.0, 0.16, 0, 0, -0.36), *seat("club_tan")]
 arm += made("cardigan", 0.04, 1.025, -0.375, 0, 1.0, tip=(-10, 2)) # A cardigan over its back
 arm += made("slippers", -0.05, 0, 0.63, 6) # Slippers
 PROPS["lab_signals_armchair"] = prop(arm, seats=[{"at": [0, 0.44, 0.04], "yaw": 0, "size": [0.75, 1.0, 0.75]}])
 side = [cyl(0.5, 0.025, 0, 0.54, 0, OAK), cyl(0.44, 0.02, 0, 0.2, 0, OAK), hit(0.42, 0.56, 0.42, 0, 0, 0)] + [cyl(0.03, 0.54, 0.17 * math.cos(a), 0, 0.17 * math.sin(a), OAK_DARK) for a in (0.5, 2.6, 4.7)]
-side += [lathe([[0.075, 0], [0.075, 0.012], [0.03, 0.025], [0.014, 0.06], [0.012, 0.34], [0, 0.34]], -0.13, 0.565, -0.1, "brass"), b(0.17, 0.035, 0.24, 0.02, 0.22, 0.02, "#5b6a5a r0.8", 0.006), b(0.16, 0.03, 0.22, 0.03, 0.255, 0.0, "#7a4526 r0.8", 0.006, [0, 14, 0])]
+side += [lathe([[0.075, 0], [0.075, 0.012], [0.03, 0.025], [0.014, 0.06], [0.012, 0.34], [0, 0.34]], -0.13, 0.565, -0.1, "brass"), *standing_book(0.24, 0.035, 0.18, 0.02, 0.22, 0.02, "green", "lying"), *standing_book(0.22, 0.03, 0.16, 0.03, 0.255, 0.0, "red", "lying", 14)]
 PROPS["lab_signals_side"] = prop(side, script=SCRIPT + "lamp")
 low = [s(1.0, 0.56, 0.4, 0, 0.12, 0, OAK, 0.012), b(1.04, 0.022, 0.44, 0, 0.68, 0, OAK, 0.006)] + [b(0.48, 0.5, 0.012, x, 0.15, 0.2, OAK_DARK, 0.005) for x in (-0.247, 0.247)] + [cyl(0.02, 0.018, x, 0.41, 0.215, "brass", turn=[90, 0, 0]) for x in (-0.04, 0.04)] + [cyl(0.035, 0.12, x, 0, z, OAK_DARK) for x in (-0.45, 0.45) for z in (-0.15, 0.15)]
 PROPS["lab_signals_low"] = prop(low)
 radio = [b(0.5, 0.29, 0.21, 0, 0.012, 0, "#6b3d20 r0.3", 0.05), b(0.48, 0.02, 0.19, 0, 0, 0, OAK_DARK, 0.006), b(0.25, 0.22, 0.008, -0.12, 0.045, 0.104, "#c9b98a r0.95", 0.003)] + [b(0.005, 0.22, 0.008, -0.225 + i * 0.03, 0.045, 0.109, "#5a2f1c r0.3") for i in range(8)]
 PROPS["lab_signals_radio"] = prop(radio + bezel(0.115, 0.185, 0.24, 0.1, 0.106, "brass", 0.006), script=SCRIPT + "radio")
 PROPS["lab_signals_rug"] = prop([b(2.1, 0.01, 1.7, 0, 0, 0, "rug_tan"), b(2.1, 0.011, 0.05, 0, 0, 0.82, "#6b4a30 r0.95"), b(2.1, 0.011, 0.05, 0, 0, -0.82, "#6b4a30 r0.95")])
-chair = [lathe([[0.03, 0], [0.03, 0.2], [0.045, 0.21], [0, 0.21]], 0, 0.1, 0, STEEL, 16), cyl(0.05, 0.12, 0, 0.29, 0, DARK), hit(0.42, 0.45, 0.42, 0, 0, 0), b(0.46, 0.07, 0.44, 0, 0.41, 0, "#9c8a62 r0.6", 0.032), b(0.4, 0.27, 0.055, 0, 0.66, -0.22, "#9c8a62 r0.6", 0.026, [-8, 0, 0]),
-         tube([[0, 0.38, -0.05], [0, 0.4, -0.24], [0, 0.55, -0.275], [0, 0.78, -0.26]], 0.014, STEEL)]
-for i in range(5):
-    a = math.radians(i * 72 + 20)
-    chair += [tube([[0, 0.12, 0], [0.13 * math.cos(a), 0.1, 0.13 * math.sin(a)], [0.27 * math.cos(a), 0.065, 0.27 * math.sin(a)]], 0.015, STEEL), sph(0.05, 0.05, 0.05, 0.27 * math.cos(a), 0, 0.27 * math.sin(a), RUBBER, 10)]
+chair = [hit(0.42, 0.45, 0.42, 0, 0, 0), *seat("steno_tan")]
 PROPS["lab_signals_chair"] = prop(chair, seats=[{"at": [0, 0.48, 0.0], "yaw": 0, "size": [0.5, 0.95, 0.5]}])
 def can(x, y, z, d=0.29, h=0.034, mat="#a9abaa r0.35 m0.7"): return [cyl(d, h, x, y, z, mat), cyl(d + 0.006, 0.012, x, y + h - 0.01, z, mat)]
 # A table to work at, with a light box that shows two plates of the same stars in turn
@@ -194,12 +188,11 @@ work += [profile([(0.3, 0.785), (0.3, 0.83), (-0.22, 1.0), (-0.26, 1.0), (-0.26,
 work += [cyl(0.05, 0.88, 0.32, 0.37, -0.3, "#ece6d2 r0.9", turn=[0, 0, 90]), cyl(0.045, 0.7, 0.36, 0.458, -0.235, "#dcd4ba r0.9", turn=[0, 0, 90]), cyl(0.05, 0.75, 0.33, 0.478, -0.27, "#e6dfc6 r0.9", turn=[0, 0, 90])]
 work += [b(0.38, 0.005, 0.3, 0.42, 0.786, 0.1, "#e9e5d3 r0.95", turn=[0, 7, 0]), b(0.3, 0.005, 0.22, 0.52, 0.792, 0.16, "#f0ead8 r0.95", turn=[0, -12, 0]), b(0.42, 0.003, 0.035, 0.4, 0.799, 0.24, "#c9a227 r0.5", turn=[0, 4, 0]), cyl(0.007, 0.16, 0.6, 0.724, 0.06, "#a81f6b r0.5", turn=[90, 40, 0])]
 work += [lathe([[0.038, 0], [0.042, 0.004], [0.042, 0.014], [0.036, 0.014], [0.034, 0.004]], 0.25, 0.788, 0.33, STEEL, 20), b(0.09, 0.01, 0.014, 0.33, 0.79, 0.33, OAK_DARK, 0.004)] # A reading glass
-work += [q for i in range(4) for q in can(-0.5, 0.2 + i * 0.036, 0.05)] + [q for i in range(6) for q in can(-0.12, 0.2 + i * 0.036, -0.03)] + [b(0.4, 0.22, 0.3, 0.42, 0.2, 0, "#a08a5e r0.9", 0.006), b(0.41, 0.03, 0.31, 0.42, 0.42, 0, "#8d7850 r0.9", 0.006), b(0.12, 0.07, 0.002, 0.42, 0.29, 0.151, PAPER)]
+work += [q for i in range(4) for q in can(-0.5, 0.2 + i * 0.036, 0.05)] + [q for i in range(6) for q in can(-0.12, 0.2 + i * 0.036, -0.03)] + file_box(0.41, 0.25, 0.31, 0.42, 0.2, 0)
 PROPS["lab_signals_work"] = prop(work, script=SCRIPT + "plates")
 cart = [b(0.66, 0.025, 0.4, 0, y, 0, STEEL, 0.006) for y in (0.16, 0.5, 0.84)] + [b(0.66, 0.03, 0.008, 0, y + 0.02, z, STEEL) for y in (0.16, 0.5, 0.84) for z in (-0.2, 0.2)]
 cart += [b(0.022, 0.94, 0.022, x, 0.08, z, ALUMINUM) for x in (-0.33, 0.33) for z in (-0.19, 0.19)] + [tube([[x, 0.98, -0.19], [x * 1.12, 1.0, -0.1], [x * 1.12, 1.0, 0.1], [x, 0.98, 0.19]], 0.011, ALUMINUM) for x in (-0.33, 0.33)] + [cyl(0.075, 0.025, x, 0.035, z, RUBBER, turn=[0, 0, 90]) for x in (-0.33, 0.33) for z in (-0.19, 0.19)]
-cart += [q for i in range(3) for q in can(-0.15, 0.865 + i * 0.036, 0.02)] + can(0.17, 0.865, -0.02) + [q for i in range(7) for q in can(-0.15, 0.525 + i * 0.036, 0)] + [q for i in range(5) for q in can(0.16, 0.525 + i * 0.036, 0.02)] + [
-    b(0.28, 0.24, 0.3, -0.15, 0.185, 0, "#a08a5e r0.9", 0.006), b(0.24, 0.17, 0.28, 0.17, 0.185, 0, "#8d7850 r0.9", 0.006)] + [hit(0.72, 1.0, 0.44, 0, 0, 0)]
+cart += [q for i in range(3) for q in can(-0.15, 0.865 + i * 0.036, 0.02)] + can(0.17, 0.865, -0.02) + [q for i in range(7) for q in can(-0.15, 0.525 + i * 0.036, 0)] + [q for i in range(5) for q in can(0.16, 0.525 + i * 0.036, 0.02)] + carton(0.28, 0.24, 0.3, -0.15, 0.185, 0) + file_box(0.27, 0.19, 0.29, 0.17, 0.185, 0) + [hit(0.72, 1.0, 0.44, 0, 0, 0)]
 PROPS["lab_signals_cart"] = prop(cart)
 PROPS["lab_signals_poster"] = prop([b(1.32, 0.02, 0.02, 0, y, 0.03, OAK_DARK, 0.006) for y in (0.47, -0.49)], script=SCRIPT + "chart")
 PROPS["lab_signals_photo"] = prop(frame(0.78, 0.643, OAK_DARK, 0.028), script=SCRIPT + "chart")

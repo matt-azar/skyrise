@@ -24,7 +24,7 @@ SHARED = "art/textures/basement_things"
 WOOLS = {"black": "#2a2a2c", "navy": "#2c3a44", "rust": "#5a2f2a", "green": "#38442f", "tan": "#6e624a", "brown": "#4a3a2c", "olive": "#4e4a30"}
 RED = "#8f2417"
 # The most triangles, by the name or its start, or 1000. 9999 leaves it as it is, for things with thin labels. There are dozens of some of these in a room.
-FACES = {"barrel": 9999, "glove": 600, "shoes": 700, "candy_tin": 9999, "paper_cups": 9999, "bedding": 1100, "coat": 1300, "suit": 2200, "extinguisher": 9999, "lantern": 1200, "flashlight": 1100, "crate": 9999, "cracker_tin": 500, "money_bag": 700, "ration": 400, "mug": 9999, "plate": 320, "can": 9999, "boots": 800,
+FACES = {"barrel": 9999, "glove": 600, "shoes": 700, "candy_tin": 9999, "paper_cups": 9999, "bedding": 1100, "coat": 1900, "suit": 2200, "extinguisher": 9999, "lantern": 1200, "flashlight": 1100, "crate": 9999, "cracker_tin": 500, "money_bag": 700, "ration": 400, "mug": 9999, "plate": 320, "can": 9999, "boots": 800,
          "medicine": 9999, "mess_tray": 600, "pan": 600, "oil_can": 700, "wrench": 420, "trunk": 1500, "suitcase": 1100, "cello": 1300, "telephone": 1300, "straw_bale": 1600, "toys": 2000, "washing": 2400, "tree": 6000, "rocking_horse": 3000,
          "canoe": 2400, "rowboat": 2600, "coal_heap": 3000, "boulders": 1800, "mannequin": 2000}
 things: dict = {}
@@ -54,29 +54,31 @@ def oval(wide: float, deep: float, y: float, sides: int = 24, square: float = 1.
 # Clothes.
 
 @thing("Overcoat on a hook", **WOOLS)
-def coat(): # Hangs from the origin and is 1.02 m long.
+def coat(): # Hangs from the origin and is 1.02 m long. Cut as the hospital's coats are, in tweed.
+    from garment_kit import Garment
     wool = dict(cloth="tweed", rough=0.95, tile=0.11)
-    rows = [oval(w, d, y, 30, 0.85, (0, z), wave, 6, p) for y, w, d, z, wave, p in [
-        (-1.02, 0.205, 0.088, 0.0, 0.13, 0.3), (-1.0, 0.207, 0.09, 0.0, 0.13, 0.3), (-0.8, 0.19, 0.082, 0, 0.12, 0.5), (-0.6, 0.176, 0.076, 0, 0.08, 0.8), (-0.45, 0.17, 0.076, 0, 0.05, 1.1),
-        (-0.3, 0.182, 0.083, 0, 0.03, 1.2), (-0.17, 0.2, 0.08, 0, 0.015, 1), (-0.105, 0.198, 0.066, -0.004, 0, 0), (-0.07, 0.16, 0.052, -0.008, 0, 0), (-0.045, 0.092, 0.042, -0.01, 0, 0), (-0.028, 0.06, 0.036, -0.01, 0, 0)]]
-    body = loft(rows, smooth=70)
-    look(rough_up(body, 0.004, 0.09, 1), **wool)
-    for side in (-1, 1):
-        arm = tube([(side * 0.168, -0.105, 0), (side * 0.215, -0.16, 0.003), (side * 0.232, -0.32, 0.012), (side * 0.228, -0.48, 0.03), (side * 0.218, -0.66, 0.045)], [0.045, 0.06, 0.056, 0.05, 0.049], 12, steps=3)
-        look(rough_up(arm, 0.006, 0.05, side + 3), **wool)
-        look(tube([(side * 0.2185, -0.63, 0.044), (side * 0.2175, -0.664, 0.0455)], [0.0525, 0.0525], 12, steps=1), "t0.8", "tweed", 0.95, tile=0.11)
-        look(place(box([0.1, 0.035, 0.009], [0, 0, 0], 0.004, 1), [side * 0.105, -0.56, 0.068], [4, side * 24, side * 4]), "t0.85", "tweed", 0.95, tile=0.11)
-        lapel = slab([(0, 0), (0.012, 0.0), (0.082, 0.15), (0.06, 0.18), (0.088, 0.205), (0.05, 0.275), (0.022, 0.275), (0.006, 0.15)], 0.008, round=0.003, steps=1)
-        bend(lapel, lambda x, y, z: [x, y, z - max(0, y - 0.17) * 0.42 - x * 0.35])
-        if side < 0:
-            bend(lapel, lambda x, y, z: [-x, y, z])
-            lapel.data.flip_normals()
-        look(place(lapel, [0, -0.32, 0.091]), "t0.75", "tweed", 0.95, tile=0.11)
-    look(tube([(-0.066, -0.05, 0.022), (-0.066, -0.03, -0.02), (-0.03, -0.012, -0.05), (0.03, -0.012, -0.05), (0.066, -0.03, -0.02), (0.066, -0.05, 0.022)], [0.012, 0.017, 0.018, 0.018, 0.017, 0.012], 7, steps=2), "t0.75", "tweed", 0.95, tile=0.11)
-    look(tube([(0.004, -0.32, 0.092), (0.01, -0.45, 0.083), (0.012, -0.7, 0.086), (0.014, -1.0, 0.096)], 0.0028, 3, steps=2), "t0.45", "cloth", 0.95)
+    front = Garment([[-1.02, 0.225, 0.108], [-0.82, 0.2, 0.098], [-0.57, 0.18, 0.09], [-0.36, 0.182, 0.09], [-0.24, 0.182, 0.085], [-0.18, 0.152, 0.074], [-0.11, 0.1, 0.06], [-0.05, 0.05, 0.045], [-0.012, 0.03, 0.036]],
+                    folds=0.017, waves=5, dark="#9a9a9a", seed=4, count=28)
+    made = [front.body(12)]
+    tints = made[0].data.attributes["tint"].data
+    for v in made[0].data.vertices: # Between the lapels its back shows, in shade.
+        if v.co.y > -0.48 and v.co.z > 0 and abs(v.co.x) < 0.012 + (v.co.y + 0.5) * 0.24:
+            tints[v.index].vector = [c * 0.3 for c in tints[v.index].vector]
+    for s in (1, -1):
+        made.append(front.sleeve(s, [[0.194, -0.8, 0.05], [0.206, -0.68, 0.042], [0.211, -0.52, 0.02], [0.203, -0.38, 0], [0.185, -0.27, -0.004], [0.16, -0.2, -0.005], [0.132, -0.15, -0.005]], [0.05, 0.05, 0.053, 0.056, 0.055, 0.044, 0.012]))
+        made.append(front.sleeve(s, [[0.194, -0.803, 0.05], [0.203, -0.74, 0.047]], [0.053, 0.053])) # A cuff
+        made.append(front.strip([[s * 0.06, -0.5], [s * 0.22, -0.39], [s * 0.42, -0.29], [s * 0.56, -0.2], [s * 0.7, -0.12]], [0.005, 0.03, 0.042, 0.048, 0.034], 0.011, 0.004, "#ffffff", 2)) # A lapel
+        made.append(front.strip([[s * 0.5, -0.15], [s * 0.9, -0.085], [s * 1.7, -0.05], [s * 3.12, -0.045]], [0.022, 0.028, 0.03, 0.03], 0.012, 0.005, "#ffffff", 2)) # The collar
+        made.append(front.strip([[s * 0.62, -0.652], [s * 0.62, -0.612]], [0.068, 0.068], 0.012, 0.004, "#e8e8e8", 2)) # A flap over the pocket
+    made.append(front.strip([[0.05, -1.0], [0.05, -0.75], [0.05, -0.5]], [0.003] * 3, 0.004, 0.004, "#808080", 1)) # Where it closes
+    for one in made:
+        look(one, **wool)
     for i in range(4):
-        look(cylinder(0.0105, 0.005, [-0.024, -0.37 - i * 0.095, 0.086 - 0.004 * (i == 1)], 0.0015, 8, [90, 0, 0]), "#1c1613", rough=0.35)
-    look(tube([(-0.014, -0.024, -0.035), (0, 0.004, -0.032), (0.014, -0.024, -0.035)], 0.0022, 4, steps=2), "t0.5", "cloth", 0.9)
+        x, y, z = front.at(0.1, -0.53 - 0.11 * i, 0.006)
+        made.append(look(cylinder(0.0115, 0.005, [x, y, z], 0.0015, 8, [90, 0, 0]), "#1c1613", rough=0.95))
+    made.append(look(tube([(-0.02, -0.012, -0.02), (-0.012, 0.02, -0.012), (0.012, 0.02, -0.012), (0.02, -0.012, -0.02)], 0.0035, 5, steps=2), "t0.5", rough=0.95)) # The loop it hangs by
+    for one in made:
+        one["open"] = 1
 
 
 @thing("Protective suit with a hood, on a hook", yellow="#d9ae38", ochre="#c89c34")

@@ -6,6 +6,7 @@
 Coats hang from their origin and face +Z. Everything else stands on y = 0, but the cardigan's origin is the
 upper edge of the chair's back.
 """
+import random
 import sys
 from pathlib import Path
 
@@ -80,14 +81,55 @@ def cap():
     return t.out
 
 
+def geranium():
+    """A geranium for a pot 0.2 across: round scalloped leaves on long stalks and three heads of red flowers. Stands on the soil."""
+    dice = random.Random(12)
+    m = toys.Mesh()
+    for i in range(19):  # Leaves, the oldest lowest and furthest out
+        a, u = i * 2.4, i / 18
+        out, high = 1.35 - .8 * u + dice.uniform(-.1, .1), .55 + 1.45 * u + dice.uniform(-.12, .12)
+        head = np.array([math.sin(a) * out, high, math.cos(a) * out])
+        m.tube(things.curve([(0, .1 + .5 * u, 0), (head[0] * .55, high * .75, head[2] * .55), tuple(head)], 4), [.035, .022], tone("6f8a44"), .75, 5)
+        up = np.array([math.sin(a) * .5, 1, math.cos(a) * .5])
+        up /= np.linalg.norm(up)
+        side = np.cross(up, [math.sin(a + 1.6), 0, math.cos(a + 1.6)])
+        side /= np.linalg.norm(side)
+        basis, wide = np.stack([side, up, np.cross(side, up)], 1), dice.uniform(.36, .5) * (1.15 - .3 * u)
+        rings = []
+        for r, lift in ((.02, .0), (.5, .05), (.75, .07), (1.0, .03)):
+            row = []
+            for k in range(14):
+                b = .25 + (math.tau - .5) * k / 13
+                edge = r * wide * (1 + (.09 * abs(math.sin(k * math.pi / 2)) if r > .9 else 0))
+                row.append(head + basis @ np.array([math.sin(b) * edge, lift * wide * 2 + .035 * math.cos(b * 7) * r, math.cos(b) * edge]))
+            rings.append(row)
+        green = tone(("4d7338", "557d3c", "5f8842")[i % 3])
+        for (one, two), color in zip(zip(rings, rings[1:]), (green, green * .72, green * 1.08)):  # The darker ring that the leaf has
+            m.grid([one, two], color, .75)
+            m.grid([one, two], color * .8, .75, flip=True)
+    for a, out, high in ((.6, .35, 2.75), (2.8, .55, 2.5), (4.7, .5, 2.95)):
+        head = np.array([math.sin(a) * out, high, math.cos(a) * out])
+        m.tube(things.curve([(0, .7, 0), (head[0] * .7, high * .6, head[2] * .7), tuple(head - (0, .22, 0))], 5), [.035, .028], tone("6f8a44"), .75, 5)
+        for k in range(11):
+            y = 1 - 1.35 * (k + .5) / 11
+            r, b = math.sqrt(1 - y * y), k * 2.4
+            up = np.array([math.sin(b) * r, y, math.cos(b) * r])
+            side = np.cross(up, [0, 0, 1.0] if abs(up[2]) < .9 else [1.0, 0, 0])
+            side /= np.linalg.norm(side)
+            at = head + up * .27
+            m.tube([head - (0, .2, 0), at], [.012], tone("6f8a44"), .75, 4)
+            things.petal_ring(m, at, np.stack([side, up, np.cross(side, up)], 1), 5, .01, .17, .15, .03, ("b8301e", "c43a26", "a82a1c")[k % 3], k)
+    return m
+
+
 def lettered(row): return [-.125 + i * .0225 + row * .006 for i in range(11)]
 
 
 MAKE = {
     "coat_rain": lambda: tailored("8c8063", "4e4434", 1.0, "3a2c1c", belt=True),
-    "coat_officer": lambda: soft(coat("5a5a48", "3a3a2c", "b08d4a", long=11.0, double=True, big_collar=True, lapel=2.8, trim="4e4e3e", faces=1600), rough=.95),
+    "coat_officer": lambda: tailored("5a5a48", "3a3a2c", 1.08, "b08d4a", belt=True, double=True),
     "coat_lab": lambda: tailored("e6e3d9", "a5a398", 1.0, "f4f2ea", pocket="31506b"),
-    "coat_yellow": lambda: soft(coat("d8a81c", "8a6a14", "4a3a14", long=9.0, wide=2.4, lapel=.8, big_collar=True, faces=1400), rough=.35),
+    "coat_yellow": lambda: tailored("d8a81c", "8a6a14", 1.0, "4a3a14", wide=1.08, rough=.4),
     "cardigan": lambda: soft(over_chair("5d6d5c", seed=1.0, half=1.02)),
     "slippers": lambda: soft(mules("8a3a2a", "3a2a1c", "cdbb98", .1, .03, .5)),
     "blanket": lambda: striped(.4, .3, 3, .022, "7c7a70", 7, [(.8, .88, "e0dccf")]),
@@ -95,6 +137,7 @@ MAKE = {
     "nest": lambda: soft(nest(), scale=2.9),
     "sack": lambda: soft(sack()),
     "cap": lambda: soft(cap()),
+    "geranium": lambda: soft(geranium()),
     "typewriter": lambda: things.typewriter(.36, .175, -.15, .142, ((.045, .118), (.1155, .1)), DRAB, (-.063, .17), lettered, .046),
 }
 

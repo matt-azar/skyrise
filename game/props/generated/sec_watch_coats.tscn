@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 55461e02da8da1341c2d29ba2e9a5835 as 6b2f3c47624c573adddde6c791cb1f72
+; built from a2be6ed516ab4d1249743122f0d9ba4c as 6b2f3c47624c573adddde6c791cb1f72
 
 [ext_resource type="Material" path="res://art/materials/office80_oak.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/basement_boots_black/basement_boots_black.gltf" id="ext_2"]
