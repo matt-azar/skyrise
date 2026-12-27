@@ -1066,8 +1066,8 @@
       {"size": [1.3, 0.14, 0.03], "at": [0, 0.58, 0.3], "material": "deep_wood_own", "solid": false},
       {"size": [0.4, 0.02, 0.02], "at": [0, 0.64, 0.32], "material": "#7d6a45 r0.38 m0.7", "solid": false},
       {"size": [0.07, 0.06, 0.07], "at": [0.55, 0.77, -0.15], "material": "#1a2430 r0.2", "solid": false, "shape": "lathe", "points": [[0, 0], [0.03, 0], [0.035, 0.04], [0.015, 0.05], [0.015, 0.06]], "sides": 12},
-      {"size": [0.27, 0.035, 0.2], "at": [-0.52, 0.771, -0.1], "material": "none", "turn": [0, 82, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_red_lying", "fit": [1.08, 0.86044, 1.17302]},
-      {"size": [0.25, 0.028, 0.18], "at": [-0.51, 0.806, -0.1], "material": "none", "turn": [0, 101, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_green_lying", "fit": [1.0, 0.68835, 1.05572]}
+      {"size": [0.27, 0.035, 0.2], "at": [-0.5388, 0.771, 0.0337], "material": "none", "turn": [0, 82, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_red_lying", "fit": [1.08, 0.86044, 1.17302]},
+      {"size": [0.25, 0.028, 0.18], "at": [-0.4861, 0.806, 0.0227], "material": "none", "turn": [0, 101, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_green_lying", "fit": [1.0, 0.68835, 1.05572]}
     ]},
     "deep_bed": {"merge": true, "models": [{"scene": "res://art/models/basement_bedding_rust/basement_bedding_rust.gltf", "at": [0, 0.34, 0.02], "turn": [0, -90, 0]}], "seats": [{"at": [0.1, 0.5, 0.2], "yaw": 90, "size": [1.6, 1.0, 0.6]}], "boxes": [
       {"size": [0.95, 0.34, 2], "at": [0, 0, 0], "material": "deep_wood_own"},

@@ -183,9 +183,9 @@
       {"size": [0.33187, 0.10143, 0.29197], "at": [0.1, 0.23, -0.06], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_tan__2", "fit": [0.84704, 0.71429, 0.93342]},
       {"size": [0.33119, 0.01671, 0.0224], "at": [0.1, 0.23, -0.06], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_tan__3", "fit": [0.84704, 0.71429, 0.93342]},
       {"size": [0.0847, 0.03571, 0.00047], "at": [0.1, 0.23, -0.06], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_tan__4", "fit": [0.84704, 0.71429, 0.93342]},
-      {"size": [0.36, 0.05, 0.27], "at": [0.6, 0.23, -0.05], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_brown_lying", "fit": [1.44, 1.2292, 1.58358]},
-      {"size": [0.34, 0.045, 0.27], "at": [0.61, 0.28, -0.05], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_red_lying", "fit": [1.36, 1.10628, 1.58358]},
-      {"size": [0.36, 0.04, 0.27], "at": [0.6, 0.325, -0.05], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_green_lying", "fit": [1.44, 0.98336, 1.58358]}
+      {"size": [0.36, 0.05, 0.27], "at": [0.42, 0.23, -0.05], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_brown_lying", "fit": [1.44, 1.2292, 1.58358]},
+      {"size": [0.34, 0.045, 0.27], "at": [0.44, 0.28, -0.05], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_red_lying", "fit": [1.36, 1.10628, 1.58358]},
+      {"size": [0.36, 0.04, 0.27], "at": [0.42, 0.325, -0.05], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_green_lying", "fit": [1.44, 0.98336, 1.58358]}
     ]},
     "lab_front_weights": {"merge": true, "lods": true, "boxes": [
       {"size": [0.92, 0.2, 0.18], "at": [0.02, 0, 0], "material": "none"},
@@ -340,8 +340,8 @@
       {"size": [0.39043, 0.142, 0.27251], "at": [-0.42, 0.863, 0.16], "material": "none", "turn": [0, 4, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_green__2", "fit": [0.99651, 1.0, 0.87119]},
       {"size": [0.38964, 0.0234, 0.02091], "at": [-0.42, 0.863, 0.16], "material": "none", "turn": [0, 4, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_green__3", "fit": [0.99651, 1.0, 0.87119]},
       {"size": [0.09965, 0.05, 0.00044], "at": [-0.42, 0.863, 0.16], "material": "none", "turn": [0, 4, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_green__4", "fit": [0.99651, 1.0, 0.87119]},
-      {"size": [0.32, 0.05, 0.22], "at": [0.28, 0.863, 0.16], "material": "none", "turn": [0, 8, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_red_lying", "fit": [1.28, 1.2292, 1.29032]},
-      {"size": [0.3, 0.045, 0.21], "at": [0.29, 0.913, 0.16], "material": "none", "turn": [0, -5, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_gray_lying", "fit": [1.2, 1.10628, 1.23167]},
+      {"size": [0.32, 0.05, 0.22], "at": [0.1216, 0.863, 0.1823], "material": "none", "turn": [0, 8, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_red_lying", "fit": [1.28, 1.2292, 1.29032]},
+      {"size": [0.3, 0.045, 0.21], "at": [0.1406, 0.913, 0.1469], "material": "none", "turn": [0, -5, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_gray_lying", "fit": [1.2, 1.10628, 1.23167]},
       {"size": [0.26523, 0.263091, 0.26523], "at": [0.55, 0.863, 0.15], "material": "none", "turn": [0, 30, 0], "solid": false, "shape": "model", "scene": "res://art/models/lab_things/lab_things.glb", "only": "geranium"}
     ]},
     "lab_front_mat": {"merge": true, "boxes": [
