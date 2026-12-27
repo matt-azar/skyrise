@@ -66,7 +66,7 @@ func _ready() -> void:
 func _add_board() -> void:
 	box(Vector3(0.24, 0.2, 0.012), BOARD + Vector3(0, 0, -0.03), "#0a0808 r1")
 	var gift := pivot(BOARD + Vector3(0, -0.09, -0.012))
-	HotelFood.turned(gift, [0.0, 0.0, 0.005, 0.0, 0.005, 0.07, 0.0, 0.07], Vector3(0.04, 0.0, 0), "#c8a0a8 r0.5", 8)
+	var hidden := HotelFood.turned(gift, [0.0, 0.0, 0.005, 0.0, 0.005, 0.07, 0.0, 0.07], Vector3(0.04, 0.0, 0), "#c8a0a8 r0.5", 8)
 	box(Vector3(0.09, 0.055, 0.002), Vector3(-0.045, 0.03, 0), "#d8ceb0 r1", gift)
 	words("P.  8", 0.028, Vector3(-0.045, 0.03, 0.0015), Color("5a1f34"), "hand", gift)
 	var take := handle("Take the birthday candle", Vector3(0.22, 0.16, 0.05), Vector3(0, 0.08, 0.13), func(player: Player) -> void:
@@ -76,6 +76,9 @@ func _add_board() -> void:
 		candle.verb = "Look"
 		candle.on_use = func(_by: Player) -> void: Captions.say(self, "The wick has never been lit. There is a cake in the dining room.")
 		Hands.of(player).take(candle), gift)
+	var kept := KeptPlace.make(take, [hidden], "birthday_candle")
+	kept.elsewhere = func() -> bool: return get_tree().get_nodes_in_group(&"haunted_cake").any(func(cake: Node) -> bool: return cake.call(&"has_candle"))
+	take.add_child(kept)
 	# Both are in front of the shelves' solid back, and the candle in front of the board.
 	_board = pivot(BOARD + Vector3(-0.11, 0.09, 0))
 	box(Vector3(0.26, 0.21, 0.012), Vector3(0.11, -0.09, 0), "haunted_boards", _board)

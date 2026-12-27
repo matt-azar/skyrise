@@ -138,35 +138,24 @@ func lay() -> void:
 	_lay_bread()
 	_lay_glass()
 	_lay_salt()
-	var napkin := part(WhiteRoomMeshes.gather([[Blocks.rounded_mesh(Vector3(0.09, 0.008, 0.17), 0.003, "#f7f8f4 r0.9"), Vector3(0, 0.004, 0)], [Blocks.rounded_mesh(Vector3(0.088, 0.007, 0.085), 0.003, "#f7f8f4 r0.9"), Vector3(0.001, 0.011, 0.04)]]), Vector3(0.245, 0.004, -0.4), _set)
+	var napkin := part(WhiteRoomMeshes.made("napkin"), Vector3(0.245, 0.004, -0.4), _set)
 	handle("Use the napkin", Vector3(0.09, 0.03, 0.17), Vector3(0, 0.012, 0), func(_player: Player) -> void:
 		sound("museum_cloth", Vector3(0.24, 0, -0.4), -18.0, 1.3), napkin)
 	_show()
 
 
 func _lay_cloth() -> void:
-	var parts: Array = [[Shapes.lathe(PackedVector2Array([Vector2(0, 0.004), Vector2(RADIUS, 0.004), Vector2(RADIUS + 0.008, 0)]), Blocks.material(CLOTH), 56), Vector3.ZERO]]
+	var parts: Array = [[Shapes.lathe(PackedVector2Array([Vector2(RADIUS + 0.008, 0), Vector2(RADIUS, 0.004), Vector2(0, 0.004)]), Blocks.material(CLOTH), 56), Vector3.ZERO]]
 	part(WhiteRoomMeshes.gather(parts), Vector3.ZERO, _set)
 	part(WhiteRoomMeshes.sheet(120, 5, CLOTH, func(around: float, down: float) -> Vector3:
 		var angle := -around * TAU
 		var out := RADIUS + 0.007 + down * (0.014 + 0.022 * sin(angle * 14.0) + 0.01 * sin(angle * 5.0))
 		return Vector3(sin(angle) * out, -down * 0.2, cos(angle) * out)), Vector3.ZERO, _set)
 	# A fork and a spoon on the left, a knife on the right.
-	var cutlery: Array = []
-	for one: Array in [[0.165, "fork"], [-0.16, "knife"], [-0.185, "spoon"]]:
-		var x: float = one[0]
-		cutlery.append([Blocks.rounded_mesh(Vector3(0.011, 0.004, 0.1), 0.0019, SILVER), Vector3(x, 0.007, -0.41)])
-		match String(one[1]):
-			"fork":
-				cutlery.append([Blocks.rounded_mesh(Vector3(0.02, 0.003, 0.028), 0.0014, SILVER), Vector3(x, 0.008, -0.346)])
-				for tine: int in 4:
-					cutlery.append([Blocks.box_mesh(Vector3(0.0025, 0.002, 0.04), SILVER), Vector3(x - 0.0078 + tine * 0.0052, 0.009, -0.315)])
-			"knife":
-				cutlery.append([Blocks.rounded_mesh(Vector3(0.016, 0.002, 0.1), 0.0009, SILVER), Vector3(x + 0.002, 0.007, -0.312)])
-			"spoon":
-				cutlery.append([Blocks.box_mesh(Vector3(0.005, 0.003, 0.05), SILVER), Vector3(x, 0.007, -0.345)])
-				cutlery.append([Shapes.sphere(Vector3(0.027, 0.008, 0.042), Blocks.material(SILVER), 14), Vector3(x, 0.008, -0.305)])
-	part(WhiteRoomMeshes.gather(cutlery), Vector3.ZERO, _set)
+	part(WhiteRoomMeshes.gather([
+		[WhiteRoomMeshes.made("fork"), Vector3(0.168, 0.004, -0.37)],
+		[WhiteRoomMeshes.made("knife"), Vector3(-0.162, 0.004, -0.37)],
+		[WhiteRoomMeshes.made("spoon"), Vector3(-0.2, 0.004, -0.37)]]), Vector3.ZERO, _set)
 
 
 func _plate(wide: float) -> Mesh:
@@ -194,9 +183,7 @@ func _lay_dish(i: int) -> void:
 func _lay_bread() -> void:
 	var plate := part(_plate(0.075), Vector3(0.4, 0.004, -0.29), _set)
 	for i: int in 3:
-		var slice := part(WhiteRoomMeshes.gather([
-			[Blocks.rounded_mesh(Vector3(0.062, 0.05, 0.013), 0.006, "#b98246 r0.8"), Vector3.ZERO],
-			[Blocks.rounded_mesh(Vector3(0.054, 0.042, 0.0142), 0.006, "#efe0bd r0.95"), Vector3.ZERO]]), Vector3(-0.006 + i * 0.003, 0.018 + i * 0.009, -0.014 + i * 0.012), plate)
+		var slice := part(WhiteRoomMeshes.made("bread"), Vector3(-0.006 + i * 0.003, 0.018 + i * 0.009, -0.014 + i * 0.012), plate)
 		slice.rotation = Vector3(-1.2, 0.2 - i * 0.14, 0)
 		_loaves.append(slice)
 	_bread_handle = handle("Eat the bread", Vector3(0.14, 0.07, 0.14), Vector3(0, 0.035, 0), func(player: Player) -> void:
@@ -207,7 +194,7 @@ func _lay_bread() -> void:
 
 func _lay_glass() -> void:
 	_glass = pivot(GLASS_AT, _set)
-	part(Shapes.lathe(PackedVector2Array([Vector2(0, 0.003), Vector2(0.034, 0), Vector2(0.034, 0.002), Vector2(0.006, 0.006), Vector2(0.004, 0.02), Vector2(0.004, 0.085), Vector2(0.018, 0.096), Vector2(0.035, 0.122), Vector2(0.038, 0.148), Vector2(0.032, 0.19), Vector2(0.0305, 0.19), Vector2(0.036, 0.148), Vector2(0.033, 0.123), Vector2(0.016, 0.099), Vector2(0, 0.096)]), Blocks.material(GLASS), 28), Vector3.ZERO, _glass)
+	part(Shapes.lathe(PackedVector2Array([Vector2(0, 0.003), Vector2(0.034, 0), Vector2(0.034, 0.002), Vector2(0.006, 0.006), Vector2(0.004, 0.02), Vector2(0.004, 0.085), Vector2(0.018, 0.096), Vector2(0.035, 0.122), Vector2(0.038, 0.148), Vector2(0.032, 0.19), Vector2(0.0305, 0.19), Vector2(0.036, 0.148), Vector2(0.033, 0.123), Vector2(0.016, 0.099), Vector2(0, 0.096)]), Blocks.material(GLASS), 48), Vector3.ZERO, _glass)
 	_wine = part(Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.016, 0.002), Vector2(0.0325, 0.026), Vector2(0.0354, 0.048), Vector2(0, 0.048)]), Blocks.material(WINE), 24), Vector3(0, 0.098, 0), _glass)
 	_drink = handle("Drink the wine", Vector3(0.08, 0.19, 0.08), Vector3(0, 0.1, 0), _sip, _glass)
 	var carafe := pivot(Vector3(-0.13, 0.004, 0.27), _set)
@@ -231,40 +218,31 @@ func _lay_salt() -> void:
 func _make_food(i: int, food: Node3D) -> void:
 	match dishes[i]:
 		"roast":
-			part(Blocks.cylinder_mesh(Vector3(0.15, 0.002, 0.13), "#5a2f18 r0.2"), Vector3(0.0, 0.001, 0), food)
+			part(WhiteRoomMeshes.made("gravy"), Vector3.ZERO, food)
 			for slice: int in 4:
-				_morsel(i, WhiteRoomMeshes.gather([
-					[Blocks.rounded_mesh(Vector3(0.085, 0.012, 0.055), 0.0055, "#5e3220 r0.55"), Vector3.ZERO],
-					[Blocks.rounded_mesh(Vector3(0.075, 0.0128, 0.046), 0.005, "#a9605a r0.5"), Vector3.ZERO]]), Transform3D(Basis.from_euler(Vector3(0.24, 0.08 * slice, 0)), Vector3(-0.02, 0.011 + slice * 0.004, 0.033 - slice * 0.02)), food)
+				_morsel(i, WhiteRoomMeshes.made("beef"), Transform3D(Basis.from_euler(Vector3(0.24, 0.12 * slice, 0)), Vector3(-0.022, 0.009 + slice * 0.004, 0.036 - slice * 0.021)), food)
 			for lump: int in 4:
-				_morsel(i, Shapes.sphere(Vector3(0.04, 0.03, 0.032), Blocks.material("#d9b060 r0.6"), 14), Transform3D(Basis(Vector3.UP, lump * 1.1), Vector3(0.048 + 0.01 * (lump % 2), 0.013, -0.045 + lump * 0.029)), food)
+				_morsel(i, WhiteRoomMeshes.made("potato"), Transform3D(Basis(Vector3.UP, lump * 1.9), Vector3(0.05 + 0.012 * (lump % 2), 0.0, -0.045 + lump * 0.03)), food)
 		"peas", "loose_peas":
 			var stuck := dishes[i] == "peas"
 			for stick: int in 4:
-				_morsel(i, Shapes.tube(PackedVector3Array([Vector3(-0.03, 0, 0), Vector3(0.03, 0.001, 0)]), 0.0065, Blocks.material("#dd7a2c r0.5"), 10), Transform3D(Basis(Vector3.UP, 0.2 * stick - 0.3), Vector3(0.015, 0.007 + 0.006 * (stick % 2), 0.022 + 0.009 * stick)), food)
-			var heap: Array = []
-			for pea: int in 34:
-				var out := 0.0072 * sqrt(pea)
-				var at := Vector3(sin(pea * 2.4) * out - 0.008, 0.006 + maxf(0.0, 0.022 - out * 0.62), cos(pea * 2.4) * out * 0.75 - 0.027)
-				var ball_mesh := Shapes.sphere(Vector3.ONE * 0.0105, Blocks.material("#6f9a3c r0.45"), 8)
-				if stuck:
-					heap.append([ball_mesh, at])
-				elif pea % 3 == 0:
-					_morsel(i, WhiteRoomMeshes.gather([[ball_mesh, Vector3.ZERO], [ball_mesh, Vector3(0.0095, -0.001, 0.004)], [ball_mesh, Vector3(0.002, -0.002, 0.0098)]]), Transform3D(Basis.IDENTITY, at), food)
+				_morsel(i, WhiteRoomMeshes.made("carrot"), Transform3D(Basis(Vector3.UP, 0.2 * stick - 0.3), Vector3(0.012, 0.006 * (stick % 2), 0.02 + 0.0095 * stick)), food)
 			if stuck:
-				heap.append([Shapes.sphere(Vector3(0.075, 0.03, 0.056), Blocks.material("#64903a r0.5"), 16), Vector3(-0.008, 0.008, -0.027)])
-				(_pieces[i] as Array).push_front(part(WhiteRoomMeshes.gather(heap), Vector3.ZERO, food))
+				(_pieces[i] as Array).push_front(part(WhiteRoomMeshes.made("peas_stuck"), Vector3(-0.008, 0, -0.027), food))
+			else:
+				for pea: int in range(0, 34, 2):
+					var out := 0.0076 * sqrt(pea)
+					var at := Vector3(sin(pea * 2.4) * out - 0.008, maxf(0.0, 0.02 - out * 0.62), cos(pea * 2.4) * out * 0.75 - 0.027)
+					_morsel(i, WhiteRoomMeshes.made("peas"), Transform3D(Basis(Vector3.UP, pea * 1.3), at), food)
 		"tart":
 			for slice: int in 4:
-				var angle := slice * PI / 2.0
-				_morsel(i, WhiteRoomMeshes.gather([
-					[Shapes.prism(PackedVector2Array([Vector2(0.001, 0.001), Vector2(0.044, 0.001), Vector2(0.04, 0.018), Vector2(0.031, 0.031), Vector2(0.018, 0.04), Vector2(0.001, 0.044)]), 0.014, Blocks.material("#c98f4a r0.7")), Transform3D(Basis(Vector3.RIGHT, -PI / 2.0), Vector3(0, 0.007, 0))],
-					[Shapes.sphere(Vector3(0.034, 0.012, 0.018), Blocks.material("#eed79a r0.3"), 12), Transform3D(Basis(Vector3.UP, PI / 4.0), Vector3(0.02, 0.015, -0.02))]]), Transform3D(Basis(Vector3.UP, angle), Vector3.ZERO), food)
+				_morsel(i, WhiteRoomMeshes.made("tart"), Transform3D(Basis(Vector3.UP, slice * PI / 2.0), Vector3.ZERO), food)
 		_: # In a bowl, for somebody without much of an appetite.
 			var wide := WIDE[i] * 0.72
 			part(Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(wide * 0.5, 0), Vector2(wide * 0.92, 0.026), Vector2(wide, 0.044), Vector2(wide * 0.965, 0.044), Vector2(wide * 0.88, 0.028), Vector2(wide * 0.48, 0.004), Vector2(0, 0.004)]), Blocks.material(CHINA), 32), Vector3.ZERO, food)
-			var tint: String = {"broth": "#c69a4a r0.08", "mash": "#efe4c0 r0.8", "custard": "#ecc95e r0.25"}[dishes[i]]
-			_liquids[i] = part(Shapes.sphere(Vector3(wide * 1.84, 0.006 if dishes[i] == "broth" else 0.026, wide * 1.84), Blocks.material(tint), 28), Vector3(0, 0.03, 0), food)
+			var holder := pivot(Vector3.ZERO, food)
+			holder.scale = Vector3(wide * 0.92 / 0.06, 1, wide * 0.92 / 0.06)
+			_liquids[i] = part(WhiteRoomMeshes.made(dishes[i]), Vector3(0, 0.03, 0), holder)
 
 
 func _morsel(i: int, mesh: Mesh, at: Transform3D, food: Node3D) -> void:

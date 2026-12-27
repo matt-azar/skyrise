@@ -28,17 +28,9 @@ func _ready() -> void:
 	ready.connect(LabFilesKit.letters.bind(self), CONNECT_ONE_SHOT)
 	remember()
 	_door = pivot(Vector3(-0.255, 0.0, 0.265))
-	var drab := "#68675a r0.45 m0.35"
+	part(LabFrontKit.model("safe_door", "lab_files"), Vector3.ZERO, _door)
 	var art := LabFilesArt.new()
-	art.rounded(Vector3(0.51, 0.76, 0.05), 0.008, Vector3(0.255, 0.45, 0.0), drab)
-	art.rounded(Vector3(0.43, 0.68, 0.03), 0.006, Vector3(0.255, 0.45, -0.035), "#4d4c42 r0.5 m0.4")
-	for y: float in [0.2, 0.7]:
-		art.cylinder(0.017, 0.1, Vector3(-0.004, y, 0.012), "#a9adae r0.3 m0.85", Vector3.ZERO, 14)
-	for y: float in [0.25, 0.45, 0.65]: # The bolts
-		art.cylinder(0.016, 0.05, Vector3(0.485, y, -0.036), "#c3c7c8 r0.2 m0.9", Vector3(0, 0, 90), 14)
-	art.lathe([Vector2(0.074, 0.0), Vector2(0.08, 0.0), Vector2(0.08, 0.006), Vector2(0.074, 0.006)], Vector3(0.3, 0.56, 0.025), "#b08d4a r0.3 m0.85", Vector3(90, 0, 0), 40)
 	art.prism(PackedVector2Array([Vector2(-0.007, 0.014), Vector2(0.007, 0.014), Vector2(0, 0)]), 0.004, Vector3(0.3, 0.633, 0.03), "#b32a20 r0.5")
-	art.rounded(Vector3(0.17, 0.042, 0.012), 0.003, Vector3(0.3, 0.705, 0.028), "#26231d r0.4")
 	art.text("HOLLIS SAFE CO.  MODEL 12", 0.0125, Vector3(0.255, 0.79, 0.0262), "#d9b766 r0.4", "typed")
 	part(art.build(), Vector3.ZERO, _door)
 	for i: int in 3:
@@ -82,7 +74,7 @@ func _inside() -> void:
 	art.rounded(Vector3(0.09, 0.05, 0.06), 0.008, Vector3(0.18, 0.49, 0.05), "#4d2a1c r0.5") # A ring box, empty. It held the porch light's first bulb.
 	part(art.build(), Vector3.ZERO)
 	var plate := LabFilesArt.new() # The switch is on the inside of the door.
-	plate.rounded(Vector3(0.12, 0.17, 0.02), 0.005, Vector3(0.24, 0.6, -0.058), "#e4dfcd r0.4")
+	plate.rounded(Vector3(0.12, 0.17, 0.02), 0.005, Vector3(0.24, 0.6, -0.058), "lab_ivory")
 	plate.text("LANTERN", 0.02, Vector3(0.24, 0.66, -0.0685), "#26241f r0.6", "sign", Vector3(0, 180, 0))
 	plate.text("ON", 0.016, Vector3(0.24, 0.633, -0.0685), "#26241f r0.6", "sign", Vector3(0, 180, 0))
 	plate.text("OFF", 0.016, Vector3(0.24, 0.542, -0.0685), "#26241f r0.6", "sign", Vector3(0, 180, 0))

@@ -155,7 +155,7 @@ func test_bowling_concourse_scale_and_popcorn() -> void:
 	var scale := await _place("penny_scale", 1.0)
 	await use(_find(scale, "Step on the scale"), "the scale")
 	await wait_until(func() -> bool: return scale.get(&"_card") != null, 9.0, "the fortune")
-	check(absf(float(scale.get(&"_shown")) - 151.0) < 3.0, "the needle stopped at %s" % scale.get(&"_shown"))
+	check(absf(float(scale.get(&"_shown")) - Player.POUNDS) < 3.0, "the needle stopped at %s" % scale.get(&"_shown"))
 	await press(&"fire")
 	equal(_id(), "fortune", "in hand after the scale")
 	scale.queue_free()
@@ -175,6 +175,26 @@ func test_bowling_concourse_scale_and_popcorn() -> void:
 	machine.set(&"_heat", 100.0)
 	await physics_frames(3)
 	check(not machine.get(&"running"), "the kettle never stops")
+
+
+## On the floor itself, among its neighbors: whoever points at the kettle can start it.
+func test_bowling_concourse_popcorn_starts_from_where_one_stands() -> void:
+	await start_on(8)
+	var machine := game.floors.floor_root.get_node(^"Generated/Props/Popcorn") as Prop
+	for at: Vector3 in [Vector3(0, 0.02, 1.0), Vector3(0.35, 0.02, 1.5), Vector3(-0.4, 0.02, 0.8)]:
+		game.player.place(machine.to_global(at), 0.0, 0.0)
+		await _settle()
+		for spot: Array in [[Vector3(0, 1.25, -0.02), "Start the kettle"], [Vector3(0.05, 1.43, 0.25), "Start the kettle"], [Vector3(0, 1.62, 0.23), "Start the kettle"], [Vector3(0, 0.94, 0.05), "Scoop a bag"]]:
+			await look_at_point(machine.to_global(spot[0]))
+			equal(game.player.target.prompt if game.player.target != null else "", spot[1], "from %s, looking at %s" % [at, spot[0]])
+	await look_at_point(machine.to_global(Vector3(0, 1.25, -0.02)))
+	await press(&"interact")
+	check(machine.get(&"running"), "the kettle did not start")
+	check((machine.get(&"_lit") as Node3D).visible, "the switch's lamp is out")
+	await physics_frames(2)
+	equal(game.player.target.prompt, "Stop the kettle", "looking at the kettle while it runs")
+	await press(&"interact")
+	check(not machine.get(&"running"), "the kettle did not stop")
 
 
 func test_bowling_concourse_drills_a_ball() -> void:

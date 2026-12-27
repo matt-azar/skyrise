@@ -16,9 +16,9 @@ var _handle: Interactable
 
 func _ready() -> void:
 	_tray = pivot(OUT)
-	rounded(Vector3(0.3, 0.014, 0.3), 0.005, Vector3(0, -0.007, 0), "#b9bcbd r0.35 m0.85", _tray)
+	rounded(Vector3(0.3, 0.014, 0.3), 0.005, Vector3(0, -0.007, 0), "lab_aluminum", _tray)
 	for side: float in [-1.0, 1.0]:
-		rounded(Vector3(0.012, 0.035, 0.3), 0.004, Vector3(side * 0.15, 0.008, 0), "#b9bcbd r0.35 m0.85", _tray)
+		rounded(Vector3(0.012, 0.035, 0.3), 0.004, Vector3(side * 0.15, 0.008, 0), "lab_aluminum", _tray)
 	rounded(Vector3(0.12, 0.018, 0.016), 0.006, Vector3(0, 0.01, 0.158), "#17130f r0.35", _tray)
 	_handle = handle("Put the dish in the tray", Vector3(0.42, 0.62, 0.36), Vector3(0, 0.36, 0.26), _use)
 	_handle.name = "Tray"

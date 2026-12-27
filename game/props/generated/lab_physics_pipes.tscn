@@ -1,5 +1,8 @@
 [gd_scene format=4]
-; built from 0a001fcc984e4feda0d945b625135d9c as 4afde4077d20a0b098beee5916a10d07
+; built from d9112e7375344937815e54c90fe2512b as b626a09797996c3a0e7deab2fa122303
+
+[ext_resource type="Material" path="res://art/materials/lab_aluminum.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/lab_steel.tres" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_91c3782900"]
 resource_name = "#8f8d80 r0.5"
@@ -11,18 +14,6 @@ resource_name = "#b0713c r0.3 m0.95"
 albedo_color = Color(0.6901961, 0.44313726, 0.23529412, 1)
 metallic = 0.95
 roughness = 0.3
-
-[sub_resource type="StandardMaterial3D" id="paint_7a8054ce47"]
-resource_name = "#b9bcbd r0.35 m0.85"
-albedo_color = Color(0.7254902, 0.7372549, 0.7411765, 1)
-metallic = 0.85
-roughness = 0.35
-
-[sub_resource type="StandardMaterial3D" id="paint_608672b70f"]
-resource_name = "#7f8486 r0.4 m0.8"
-albedo_color = Color(0.49803922, 0.5176471, 0.5254902, 1)
-metallic = 0.8
-roughness = 0.4
 
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(110, 58)
@@ -54,7 +45,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 96,
 "index_data": PackedByteArray("AAABAAIAAAACAAMAAAADAAQAAAAEAAUAAAAFAAYAAAAGAAcAAAAHAAgAAAAIAAEACQAKAAsACQAMAAoACwANAA4ACwAKAA0ADwAQABEADwASABAAEQATABQAEQAQABMAFQAWABcAFQAYABYAFwAZABoAFwAWABkAGgAbABwAGgAZABsAHQAeAB8AHQAgAB4AIQAiACMAIwAiACQAJAAiACUAJQAiACYAJgAiACcAJwAiACgAKAAiACkAKQAiACEA"),
-"material": SubResource("paint_7a8054ce47"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 42,
@@ -65,7 +56,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 144,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4A"),
-"material": SubResource("paint_608672b70f"),
+"material": ExtResource("ext_2"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 96,

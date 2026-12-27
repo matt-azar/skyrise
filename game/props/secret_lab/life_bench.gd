@@ -26,12 +26,7 @@ var _warm := 0.0
 
 func _ready() -> void:
 	remember()
-	lathe([Vector2(0, 0), Vector2(0.045, 0), Vector2(0.046, 0.008), Vector2(0.014, 0.018), Vector2(0.009, 0.022), Vector2(0.009, 0.075), Vector2(0.011, 0.077), Vector2(0.011, 0.095), Vector2(0, 0.095)], BURNER, "#8f9496 r0.35 m0.8")
-	tube([BURNER + Vector3(-0.01, 0.014, 0), BURNER + Vector3(-0.08, 0.01, 0.0), BURNER + Vector3(-0.16, 0.008, -0.06), BURNER + Vector3(-0.2, 0.01, -0.2)], 0.006, "#a8553a r0.8")
-	for leg: int in 3:
-		var way := Vector3(sin(TAU * leg / 3.0), 0, cos(TAU * leg / 3.0))
-		tube([BURNER + way * 0.085, BURNER + way * 0.055 + Vector3(0, 0.17, 0)], 0.004, "#26282a r0.5 m0.4")
-	cylinder(0.062, 0.004, BURNER + Vector3(0, 0.172, 0), "#5a5c5c r0.6 m0.5")
+	model("burner", BURNER)
 	_paint = StandardMaterial3D.new()
 	_paint.roughness = 0.08
 	_paint.albedo_color = COLORS[0]
@@ -42,16 +37,15 @@ func _ready() -> void:
 	_flame_handle = handle("", Vector3(0.16, 0.14, 0.16), BURNER + Vector3(0, 0.07, 0.02), func(_player: Player) -> void: _light(not is_lit))
 	handle("Swirl the flask", Vector3(0.15, 0.17, 0.15), BURNER + Vector3(0, 0.25, 0), func(_player: Player) -> void: _swirl())
 	# The centrifuge, for test tubes
-	lathe([Vector2(0, 0), Vector2(0.12, 0), Vector2(0.125, 0.01), Vector2(0.125, 0.11), Vector2(0.118, 0.12), Vector2(0.105, 0.12), Vector2(0.102, 0.05), Vector2(0, 0.05)], SPINNER, "#8d8b80 r0.45")
+	model("centrifuge", SPINNER)
 	_head = pivot(SPINNER + Vector3(0, 0.07, 0))
-	cylinder(0.03, 0.03, Vector3.ZERO, "#b9bcbd r0.3 m0.9", _head)
+	cylinder(0.03, 0.03, Vector3.ZERO, "lab_aluminum", _head)
 	for i: int in 4:
 		var holder := pivot(Vector3.ZERO, _head)
 		holder.rotation.y = PI / 2.0 * i
-		tube([Vector3(0, 0.01, 0.025), Vector3(0, -0.005, 0.085)], 0.011, "#b9bcbd r0.3 m0.9" if i % 2 else "#a8553a r0.4", holder)
+		tube([Vector3(0, 0.01, 0.025), Vector3(0, -0.005, 0.085)], 0.011, "lab_aluminum" if i % 2 else "#a8553a r0.4", holder)
 	_lid = pivot(SPINNER + Vector3(0, 0.122, -0.115))
-	lathe([Vector2(0.12, 0), Vector2(0.122, 0.006), Vector2(0.11, 0.022), Vector2(0, 0.03)], Vector3(0, 0, 0.115), "#8d8b80 r0.45", _lid)
-	ball(0.014, Vector3(0, 0.036, 0.115), "#17130f r0.35", _lid)
+	model("centrifuge_lid", Vector3(0, 0, 0.115), _lid)
 	_whir = loop("loop_office80_motor", SPINNER, -16.0, 7.0)
 	_spin_handle = handle("", Vector3(0.28, 0.2, 0.28), SPINNER + Vector3(0, 0.09, 0), func(_player: Player) -> void: _spin(not is_spinning))
 	_light(false, true)

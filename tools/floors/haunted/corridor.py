@@ -5,6 +5,7 @@ It repeats itself every 10 m between x = -14 and x = 9.6, because the long walk
 So anything hung or stood there needs a twin 10 m away, or a place in walk.gd's HIDDEN list.
 """
 from floor_kit import *
+from made_things import bent, evening, nearest_cover, standing_book, umbrella
 
 WOOD, BRASS, IRON, FLOOR = "haunted_wood", "haunted_brass", "haunted_iron", "haunted_floor"
 GREEN, PLUM = "haunted_paper_green", "haunted_velvet_plum"
@@ -28,8 +29,7 @@ def round_table(r=0.2, h=0.72):
 
 
 def book(x, y, z, yaw=0, mat="book_red", w=.13, d=.19, h=.028):
-    return [b(w, h - .006, d - .008, x, y + .003, z, "#d8ccb0 r0.9", turn=[0, yaw, 0]), b(w + .004, .003, d, x, y, z, mat, turn=[0, yaw, 0]), b(w + .004, .003, d, x, y + h - .003, z, mat, turn=[0, yaw, 0]),
-        b(.004, h, d, x - w / 2 * math.cos(math.radians(yaw)), y, z + w / 2 * math.sin(math.radians(yaw)), mat, turn=[0, yaw, 0])]
+    return standing_book(d, h, w, x, y, z, nearest_cover(mat), "lying", yaw - 90)
 
 
 def lily(x, y, z, lean, turn, h=.34):
@@ -104,16 +104,13 @@ def window_seat(w=1.7):
 
 def fern_stand():
     p = [lathe([[0, 0], [.14, 0], [.15, .02], [.05, .05], [.03, .12], [.045, .3], [.028, .5], [.04, .74], [.13, .78], [.14, .8], [0, .8]], 0, 0, 0, WOOD, sides=16), lathe([[0, 0], [.08, 0], [.12, .15], [.125, .16], [.11, .16], [.1, .13], [0, .13]], 0, .8, 0, "#5a6a72 r0.3", sides=20), hit(.26, .95, .26, 0, 0, 0)]
-    for k in range(13):
-        a, h, out = k * 2.4, .16 + .1 * ((k * 7) % 5) / 5, .2 + .1 * ((k * 3) % 4) / 4
-        p.append(tube([[0, 0, 0], [math.cos(a) * out * .5, h, math.sin(a) * out * .5], [math.cos(a) * out, h * .7, math.sin(a) * out], [math.cos(a) * out * 1.2, h * .2 - .05, math.sin(a) * out * 1.2]], .007, "#6b5a32 r0.95" if k % 3 else "#544a26 r0.95", y=.93, sides=5))
+    p += evening("dead_fern", y=.935, scale=1.05)
     return p
 
 
 def umbrella_stand():
     p = [lathe([[0, 0], [.13, 0], [.135, .02], [.11, .05], [.105, .45], [.125, .52], [.115, .52], [.095, .45], [.095, .03], [0, .03]], 0, 0, 0, BRASS, sides=20), hit(.25, .55, .25, 0, 0, 0)]
-    for x, z, lx, lz, mat in ((-.03, .02, -.05, .02, "#141218 r0.8"), (.04, -.02, .06, -.03, "#1d2a24 r0.8")):
-        p += [tube([[x, .05, z], [x + lx * .8, .5, z + lz * .8], [x + lx, .62, z + lz]], .022, mat), tube([[x + lx, .6, z + lz], [x + lx * 1.4, .84, z + lz * 1.4], [x + lx * 1.4 + .03, .9, z + lz * 1.4], [x + lx * 1.4 + .07, .87, z + lz * 1.4], [x + lx * 1.4 + .075, .84, z + lz * 1.4]], .009, WOOD)]
+    p += umbrella("black", -.04, .035, .03, 200, -3) + umbrella("green", .045, .035, -.03, 60, -3)
     p.append(tube([[-.05, .05, -.05], [.02, .7, .03], [.03, .86, .04]], .01, "#6b4a2a r0.5"))
     p.append(sph(.05, .05, .05, .03, .85, .04, "haunted_bone", sides=12))
     return p
@@ -128,17 +125,16 @@ def pegs(n=5):
 
 
 def broom():
-    return [tube([[0, .2, .08], [0, 1.35, .02]], .012, "#8a6a42 r0.7"), lathe([[0, 0], [.14, 0], [.1, .16], [.03, .24], [0, .24]], 0, 0, .09, "#a5894e r0.95", sides=12), tube([[-.11, .13, .09], [0, .135, .2], [.11, .13, .09]], .004, "#5a2a20 r0.8")]
+    return [tube([[0, .3, .085], [0, 1.35, .02]], .012, "#8a6a42 r0.7"), *evening("corn_broom", 0, 0, .09, tip=(-3, 0))]
 
 
 def bucket():
-    return [lathe([[0, 0], [.1, 0], [.135, .24], [.14, .25], [.128, .25], [.094, .02], [0, .02]], 0, 0, 0, "#6a7072 r0.45 m1", sides=20), tube([[-.135, .24, 0], [-.12, .17, .09], [0, .1, .15], [.12, .17, .09], [.135, .24, 0]], .004, IRON), hit(.24, .24, .24, 0, 0, 0)]
+    return [lathe([[0, 0], [.1, 0], [.135, .24], [.14, .25], [.128, .25], [.094, .02], [0, .02]], 0, 0, 0, "#6a7072 r0.45 m1", sides=20), tube(bent([[-.135, .24, 0], [-.12, .17, .09], [0, .1, .15], [.12, .17, .09], [.135, .24, 0]], 5), .004, IRON), hit(.24, .24, .24, 0, 0, 0)]
 
 
 def sheeted():
     """A tall something under a sheet. Best left."""
-    return [lathe([[0, 1.72], [.06, 1.7], [.12, 1.6], [.13, 1.48], [.24, 1.36], [.29, 1.2], [.31, .8], [.37, .3], [.45, .01], [0, .01]][::-1], 0, 0, 0, "dust_sheet", sides=26)] + [
-        tube([[math.cos(a) * .27, 1.2, math.sin(a) * .27], [math.cos(a) * .33, .6, math.sin(a) * .33], [math.cos(a + .1) * .45, .02, math.sin(a + .1) * .45]], .022, "dust_sheet") for a in [k * math.tau / 11 for k in range(11)]] + [hit(.6, 1.7, .6, 0, 0, 0)]
+    return [*evening("sheeted"), hit(.6, 1.7, .6, 0, 0, 0)]
 
 
 PROPS = {

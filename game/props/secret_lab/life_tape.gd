@@ -23,7 +23,7 @@ func _ready() -> void:
 		for spoke: int in 3:
 			var hole := cylinder(0.018, 0.0008, Vector3(cos(TAU * spoke / 3.0), 0, sin(TAU * spoke / 3.0)) * 0.05 + Vector3(0, 0.0138, 0), "#6a5548 r0.5", reel)
 			hole.name = "Hole%d" % spoke
-		cylinder(0.012, 0.012, Vector3(0, 0.017, 0), "#7f8486 r0.4 m0.8", reel)
+		cylinder(0.012, 0.012, Vector3(0, 0.017, 0), "lab_steel", reel)
 		_spin.append(reel)
 	_voice = Voice.add_to(self, Vector3(0, 0.95, 0.1), -2.0)
 	_voice.said.connect(func(_id: String) -> void: _next())

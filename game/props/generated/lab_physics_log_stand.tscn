@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from 07857138ee4a28dbaee04d3587d55d4f as c37cac04dc79e386c3c656102947c921
+
+[ext_resource type="PackedScene" path="res://art/models/lab_physics/log_stand.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.62, 0.9, 0.44)
+
+[node name="LabPhysicsLogStand" type="StaticBody3D" unique_id=1446864002]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("box_1")
+
+[node name="LogStand1" parent="." unique_id=1748279951 instance=ExtResource("ext_1")]

@@ -108,7 +108,7 @@ def basin():
     q += basin_wall("z", E, 4.2, 12.7, 2.4, [], 1, CONCRETE)
     q += basin_wall("x", N, W, E, 0, NORTH_HOLES, -1, "gym_tile_cobalt")
     q += basin_wall("x", S, W, E, 2.4, [], 1, CONCRETE)
-    q += [hit(t, 4, 25.4, W - t / 2, 0, 0), hit(t, 4, 25.4, E + t / 2, 0, 0), hit(7.5, 4, t, 14.35, 0, N - t / 2), hit(7.5, 1.6, t, 14.35, 2.4, S + t / 2)]
+    q += [hit(t, 4, 16.9, W - t / 2, 0, -4.25), hit(t, 4, 16.9, E + t / 2, 0, -4.25), hit(7.5, 4, t, 14.35, 0, N - t / 2), hit(7.5, 1.6, t, 14.35, 2.4, S + t / 2)]
     q += [b(0.2, 4 - 0.06, 0.012, x, 0, -12.706, "gym_tile_cobalt") for x in (W - 0.1, E + 0.1)] # The corners seen from the gallery
     # The bottom: shallow, falling, deep.
     long, tilt = math.hypot(6, 2.4), math.degrees(math.atan2(2.4, 6))
@@ -147,6 +147,8 @@ def basin():
         q += [ring(0.09, 0.09, 0.045, E, 3.3 if z > 2 else 2.0, z, "x", 0.012, STEEL), sph(0.06, 0.09, 0.09, E, (3.3 if z > 2 else 2.0) - 0.045, z, RUBBER)]
     for x, z in ((12.4, -9.5), (16.3, -9.5)): # Drains
         q += [b(0.45, 0.012, 0.45, x, 0.28, z, DARK, r=0.005)] + [b(0.4, 0.006, 0.02, x, 0.291, z - 0.17 + i * 0.057, STEEL) for i in range(7)]
+    # In the pump room the sides hang under the deck, and people walk beneath them.
+    q += [hit(t, 1.6, 8.5, x, 2.4, 8.45) for x in (W - t / 2, E + t / 2)]
     return q
 
 
@@ -390,11 +392,11 @@ add("filters", filters(), script="gym/pool_filters")
 def lining():
     """Dark tile on the dry side of the gallery, in the floor's own coordinates. Doors stay clear."""
     q = []
-    for a, c in ((-14.85, -7.93), (-6.87, 4.1)):
+    for a, c in ((-14.85, -7.93), (-6.87, 2.15), (3.65, 4.1)):
         q += [b(0.02, 3.72, c - a, 8.11, 0.02, (a + c) / 2, "gym_tile_cobalt")]
-    q += [b(0.02, 1.57, 1.06, 8.11, 2.17, -7.4, "gym_tile_cobalt")]
+    q += [b(0.02, 1.57, 1.06, 8.11, 2.17, -7.4, "gym_tile_cobalt"), b(0.02, 1.34, 1.5, 8.11, 2.4, 2.9, "gym_tile_cobalt")] # Over the locker rooms' door and the lobby's
     q += [b(0.55, 3.72, 0.02, 8.39, 0.02, 4.09, "gym_tile_cobalt"), b(0.65, 3.72, 0.02, 10.06, 0.02, 4.09, "gym_tile_cobalt"), b(1.07, 1.57, 0.02, 9.2, 2.17, 4.09, "gym_tile_cobalt")]
-    for a, c in ((-14.8, -8.1), (-6.7, 4.0)): # A white line to walk along in the dark
+    for a, c in ((-14.8, -8.1), (-6.7, 2.05), (3.75, 4.0)): # A white line to walk along in the dark
         q += [b(0.012, 0.07, c - a, 8.125, 1.0, (a + c) / 2, WHITE_PAINT)]
     return q
 

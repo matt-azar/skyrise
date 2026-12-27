@@ -8,6 +8,7 @@ tools/jazz_club/alley_art.py. The sign's tubes are in data/jazz_club/alley_sign.
 import random
 
 from jazz_kit import *
+from made_things import bound, evening
 
 S = "jazz_club/alley/"
 FRONT, SKY, COBBLES = "jazz_alley_brick", "jazz_alley_sky", "jazz_alley_cobbles"
@@ -106,10 +107,10 @@ front += [tube([[0, 2.9, 0.0], [0, 3.12, 0.04], [0, 3.2, 0.22], [0, 3.14, 0.42]]
 PROPS["jazz_alley_stage_front"] = prop(front, script=S + "stage_bell")
 
 shelf = [s(0.86, 0.035, 0.36, 0, 0.92, 0.18, "#5a4430 r0.7", 0.006), s(0.86, 0.02, 0.32, 0, 0.45, 0.17, "#5a4430 r0.75", 0.004)] + [s(0.045, 0.92, 0.045, x, 0, z, "#4a3828 r0.75") for x in (-0.4, 0.4) for z in (0.03, 0.32)]
-shelf += [lathe([[0, 0], [0.04, 0], [0.045, 0.09], [0.04, 0.09], [0.036, 0.008], [0, 0.008]], x, y, z, c, 16) for x, y, z, c in ((0.18, 0.955, 0.12, "#e6dabd r0.3"), (0.27, 0.955, 0.2, "#7f9a92 r0.3"), (0.33, 0.955, 0.1, "#c98a5a r0.3"))] # Cups that don't match
+shelf += [q for name, x, z, turn in (("mug", 0.18, 0.12, 200), ("mug_gray", 0.27, 0.2, 70), ("cup", 0.335, 0.1, 320)) for q in evening(name, x, 0.955, z, turn)] # Cups that don't match
 shelf += [b(0.17, 0.24, 0.13, -0.3, 0.47, 0.17, "#a03a28 r0.4", 0.01), b(0.13, 0.1, 0.002, -0.3, 0.54, 0.236, "#ead9b0 r0.6"), lathe([[0, 0], [0.05, 0], [0.05, 0.1], [0.045, 0.1], [0.045, 0.01], [0, 0.01]], -0.12, 0.47, 0.16, TIN, 16), b(0.22, 0.05, 0.16, 0.16, 0.47, 0.17, "#2a3f5a r0.7", 0.004), b(0.2, 0.045, 0.15, 0.17, 0.52, 0.17, "#7a3428 r0.7", 0.004, turn=[0, 9, 0])]
 shelf += [b(0.32, 0.4, 0.012, -0.02, 1.4, 0.02, "#8a7350 r0.8", 0.004)] # The mirror's board
-PROPS["jazz_alley_doorman"] = prop(shelf, script=S + "hot_plate")
+PROPS["jazz_alley_doorman"] = prop(bound(shelf, only=lambda q: q["at"][0] > 0), script=S + "hot_plate")
 
 stool = [lathe([[0, 0], [0.17, 0], [0.18, 0.015], [0.18, 0.03], [0, 0.036]], 0, 0.6, 0, "#7a4a30 r0.5", 26, solid=True)]
 for a in range(4):

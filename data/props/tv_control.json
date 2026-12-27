@@ -416,14 +416,9 @@
       {"size": [0.024, 0.01, 0.048], "at": [0, 0.008, -0.044], "material": "chrome", "radius": 0.0018, "solid": false, "shape": "tube", "points": [[-0.01, 0, 0], [-0.012, 0, -0.016], [0, 0, -0.024], [0.012, 0, -0.016], [0.01, 0, 0]], "sides": 8}
     ]},
     "tv_headset": {"merge": true, "script": "res://game/props/tv_studio/control/small_things.gd", "boxes": [
-      {"size": [0.18, 0.185, 0.02], "at": [0, 0, 0], "material": "chrome", "radius": 0.0065, "solid": false, "shape": "tube", "points": [[-0.085, 0.03, 0], [-0.09, 0.1, -0.005], [-0.06, 0.165, -0.008], [0, 0.185, -0.01], [0.06, 0.165, -0.008], [0.09, 0.1, -0.005], [0.085, 0.03, 0]], "sides": 8},
-      {"size": [0.075, 0.03, 0.075], "at": [-0.083, 0.012, 0], "material": "#121316 r0.8", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
-      {"size": [0.075, 0.03, 0.075], "at": [0.083, 0.012, 0], "material": "#121316 r0.8", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.034, 0.05], "at": [-0.092, 0.01, 0], "material": "#c9652a r0.6", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.034, 0.05], "at": [0.092, 0.01, 0], "material": "#c9652a r0.6", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
-      {"size": [0.18, 0.03, 0.2], "at": [0, 0, 0], "material": "#1b1c20 r0.55", "radius": 0.003, "solid": false, "shape": "tube", "points": [[0.09, 0.03, 0.02], [0.085, 0.01, 0.07], [0.05, 0.004, 0.1]], "sides": 8},
-      {"size": [0.018, 0.014, 0.018], "at": [0.045, 0, 0.102], "material": "#121316 r0.8", "solid": false, "shape": "sphere"},
-      {"size": [0.4, 0.02, 0.24], "at": [0, 0, 0], "material": "#1b1c20 r0.55", "radius": 0.0035, "solid": false, "shape": "tube", "points": [[-0.09, 0.02, 0], [-0.13, 0.004, -0.05], [-0.18, 0.004, -0.02], [-0.2, 0.004, -0.12]], "sides": 8}
+      {"size": [0.31469, 0.1905, 0.31469], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/studio_things/studio_things.glb", "only": "headset"},
+      {"size": [0.1987, 0.1923, 0.1987], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/studio_things/studio_things.glb", "only": "headset__2"},
+      {"size": [0.165, 0.06672, 0.165], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/studio_things/studio_things.glb", "only": "headset__3"}
     ]},
     "tv_label_tapes": {"merge": true, "script": "res://game/props/tv_studio/control/small_things.gd", "boxes": [
       {"size": [0.2, 0.03, 0.13], "at": [0.004, 0, 0], "material": "#14213d r0.7", "radius": 0.004, "solid": false},
@@ -438,11 +433,7 @@
       {"size": [0.14, 0.02, 0.002], "at": [0.004, 0.143, 0.0695], "material": "#d9cfb8 r0.75", "solid": false}
     ]},
     "tv_pencil_pot": {"merge": true, "boxes": [
-      {"size": [0.076, 0.09, 0.076], "at": [0, 0, 0], "material": "#2f6f73 r0.6", "solid": false, "shape": "lathe", "points": [[0, 0], [0.036, 0], [0.038, 0.09], [0.033, 0.09], [0.032, 0.008], [0, 0.008]]},
-      {"size": [0.007, 0.17, 0.007], "at": [-0.018, 0.01, -0.008], "material": "#c79a3a r0.6", "turn": [-3, 0, -12.0], "solid": false},
-      {"size": [0.007, 0.17, 0.007], "at": [-0.006, 0.01, 0.008], "material": "#c9652a r0.6", "turn": [3, 20, -4.0], "solid": false},
-      {"size": [0.007, 0.17, 0.007], "at": [0.006, 0.01, 0], "material": "#d9cfb8 r0.75", "turn": [-3, 40, 4.0], "solid": false},
-      {"size": [0.007, 0.17, 0.007], "at": [0.018, 0.01, -0.008], "material": "#14213d r0.7", "turn": [3, 60, 12.0], "solid": false}
+      {"size": [0.08204, 0.186838, 0.08204], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/studio_things/studio_things.glb", "only": "pot_teal"}
     ]},
     "tv_control_rack": {"merge": true, "boxes": [
       {"size": [0.62, 2.05, 0.6], "at": [0, 0, 0], "material": "none"},

@@ -23,7 +23,7 @@ var _busy := false
 
 func _ready() -> void:
 	remember()
-	var parts: Array = [[LabTalksKit.printed("snax", 0.34), Vector3(0, 1.5, FRONT + 0.002)],
+	var parts: Array = [[LabTalksKit.printed("snax", 0.27), Vector3(0, 1.5, FRONT + 0.002)],
 		[LabTalksKit.box(Vector3(0.68, 0.36, 0.012), "#2b2016 r0.5"), Vector3(-0.02, 1.08, FRONT - 0.004)],
 		[LabTalksKit.box(Vector3(0.72, 0.014, 0.02), "chrome"), Vector3(-0.02, 1.27, FRONT)], [LabTalksKit.box(Vector3(0.72, 0.014, 0.02), "chrome"), Vector3(-0.02, 0.89, FRONT)],
 		[LabTalksKit.box(Vector3(0.42, 0.17, 0.006), "#191512 r0.8"), Vector3(-0.02, 0.5, FRONT)],

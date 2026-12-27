@@ -4,6 +4,7 @@ The stage is one prop, `show_stage`, whose middle stands under the proscenium at
 (game/props/casino/show_stage.gd) uses the same measures: the deck is 0.75 high and the opening 8.1 wide.
 """
 from casino_kit import *
+from made_things import stored
 
 SX, SZ, DECK = -14.6, -7.2, 0.75
 TOP, OLD_CREAM, ROSE_PAPER = 5.2, "#cdbb93 r0.8", "#a85f5c r0.85"
@@ -205,7 +206,7 @@ def rail_():
 
 def prop_table():
     """A trestle table with a white cloth, and the outline of each thing in tape."""
-    top = [s(2.2, 0.04, 0.8, 0, 0.8, 0, "wood"), b(2.24, 0.01, 0.84, 0, 0.84, 0, CLOTH), b(2.24, 0.2, 0.005, 0, 0.65, 0.42, CLOTH)]
+    top = [s(2.2, 0.04, 0.8, 0, 0.8, 0, "wood"), *stored("cloth_short", 2.32, 0.85, 0.93, 0, 0, 0, kit="evening_things")]
     for x in (-0.9, 0.9):
         top += [tube([[x, 0.8, 0], [x, 0.0, -0.33]], 0.02, "wood", sides=5), tube([[x, 0.8, 0], [x, 0.0, 0.33]], 0.02, "wood", sides=5)]
     return top
@@ -234,7 +235,7 @@ def vanity():
     """Dinah Vale's dressing table: kidney-shaped, skirted in satin, with a tray and roses."""
     outline = [[0.72 * math.cos(a), 0.3 * math.sin(a) + 0.3] for a in (2 * math.pi * k / 24 for k in range(24))]
     parts = [s(1.4, 0.72, 0.45, 0, 0, 0, "#e9a9a0 r0.5", 0.12), b(1.5, 0.03, 0.62, 0, 0.72, 0, "#ecdcb6 r0.25", 0.014), b(1.5, 0.05, 0.04, 0, 0.68, 0.29, GOLD, 0.01)]
-    parts += [cyl(0.05, 0.68, -0.66 + i * 0.12, 0.0, 0.235, "#f0b8ae r0.45") for i in range(12)]
+    parts += stored("skirt", 1.48, 0.69, 0.31, 0, 0, -0.02, kit="evening_things")
     parts += [lathe([[0.05, 0.0], [0.07, 0.08], [0.045, 0.2], [0.06, 0.24]], 0.62, 0.75, -0.16, TURQUOISE, 14)]
     return parts
 

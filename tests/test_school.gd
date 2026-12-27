@@ -337,3 +337,83 @@ func test_school_survives_leaving() -> void:
 	check(desks.is_down[0], "a chair went up by itself")
 	equal((await _enter("Volcano")).get("times"), 3, "the volcano's count")
 	equal((await _enter("LostFound")).get("taken"), 2, "the lost and found's count")
+
+
+func test_school_volcano_erupts() -> void:
+	var volcano := await _enter("Volcano")
+	check(not volcano.is_processing(), "it works before anybody used it")
+	volcano.call(&"use")
+	check(volcano.get(&"soda"), "no soda")
+	volcano.call(&"use")
+	await wait_until(func() -> bool: return volcano.is_processing(), 3.0, "the foam")
+	var foam := volcano.get(&"_foam") as MeshInstance3D
+	check(foam != null and foam.mesh != null and foam.visible, "nothing to see")
+	await wait_until(func() -> bool: return volcano.get(&"_spray") != null, 1.0, "the drops")
+	volcano.call(&"_process", 60.0)
+	check(not volcano.is_processing(), "it goes on once it is dry")
+	check(volcano.get(&"_spray") == null, "drops from a dry volcano")
+	check(foam.visible, "no stain")
+	check(not volcano.get(&"_busy"), "it can't be used again")
+	equal(volcano.call(&"capture"), [false, 1], "saved state")
+	await game.floors.load_floor(1)
+	await game.floors.load_floor(43)
+	volcano = await _enter("Volcano")
+	check(volcano.get(&"_foam") != null, "the stain is gone after a return")
+	check(not volcano.is_processing(), "a stain that works")
+
+
+func test_school_present_in_room_27() -> void:
+	var gift := await _enter("Gift27") as SchoolGift
+	var hands := Hands.of(game.player)
+	await _stand_by(gift, Vector3(-0.2, 0, 1.0))
+	await use(_handle(gift, "Open the box"), "the box")
+	check(gift.opened, "still shut")
+	await get_tree().create_timer(1.2).timeout
+	check(gift.get_node_or_null(^"Card") != null, "no card")
+	await use(gift._take, "the lamp")
+	check(Hands.has(gift, "school_star_lamp"), "no lamp in hand")
+	check(not gift._can.visible, "a second lamp in the box")
+	await use(gift._take, "the lamp's place")
+	check(hands.item == null and gift._can.visible, "it can't be put back")
+	await use(gift._take, "the lamp again")
+	check(not gift.together, "the chairs came too soon")
+	await press(Hands.USE)
+	var lamp := hands.item as SchoolStarLamp
+	check(lamp.is_on, "the lamp is off")
+	await wait_until(func() -> bool: return gift.lit, 3.0, "the stars in the room")
+	# Nothing comes while the player stands in the room looking.
+	await look_at_point(gift.to_global(SchoolGift.CHAIRS[0]))
+	await get_tree().create_timer(SchoolGift.UNSEEN * 1.5).timeout
+	check(not gift.together, "the chairs came in plain sight")
+	# It is a lamp anywhere.
+	var lying := hands.put_down()
+	await physics_frames(5)
+	check(lamp.is_on and lamp.is_processing(), "it went out when it was put down")
+	check(gift.is_out(), "the box is full again while the lamp lies about")
+	lamp.switch(false)
+	await wait_until(func() -> bool: return not lamp.is_processing(), 3.0, "the lamp to rest")
+	hands.take(lamp)
+	lying.queue_free()
+	await _stand_by(await _enter("Volcano"), Vector3(0, 0, 0.8))
+	await wait_until(func() -> bool: return gift.together, 15.0, "the chairs")
+	var seats := gift.find_children("*", "Seat", true, false)
+	equal(seats.size(), 2, "chairs beside hers")
+	check(gift.get_node_or_null(^"Drawing") != null, "no drawing")
+	var wall := game.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(
+			gift.to_global(SchoolGift.DRAWING - Vector3(0, 0, 0.6)), gift.to_global(SchoolGift.DRAWING + Vector3(0, 0, 0.12)), 1))
+	check(not wall.is_empty() and gift.to_local(wall.position).z > SchoolGift.DRAWING.z - 0.005, "the drawing is not on the wall")
+	await game.floors.load_floor(1)
+	check(Hands.has(game, "school_star_lamp"), "the lamp stayed behind")
+	hands.discard()
+	await game.floors.load_floor(43)
+	gift = await _enter("Gift27") as SchoolGift
+	check(gift.opened and gift.lit and gift.together, "the room forgot")
+	await get_tree().create_timer(0.6).timeout
+	check(gift._can.visible, "the box is empty though nobody has the lamp")
+
+
+func test_school_trail_leads_to_the_present() -> void:
+	await _enter()
+	var letters := JSON.parse_string(FileAccess.get_file_as_string("res://data/documents/school.json")) as Dictionary
+	check("Room 27" in JSON.stringify(letters.note_last), "the last note doesn't name the room")
+	check("present" in JSON.stringify(letters.note_last), "the last note doesn't name the present")

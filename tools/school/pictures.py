@@ -288,6 +288,24 @@ def drawings():
     sheet("drawings", cells, (512, 384), 4)
 
 
+def friends():
+    """The one drawing that isn't of the hall. It is taped up in Room 27 at the end."""
+    k = Kid("friends", shaky=5.5)
+    k.shape([(40, 480), (984, 480), (984, 650), (40, 650)], "#c9a25c", 12, dense=0.7)
+    k.line([(40, 480), (984, 480)], "#3b332b", 8)
+    k.shape([(90, 120), (330, 120), (330, 330), (90, 330)], "#f2b84a", 11, "#4b3a26")
+    k.line([(210, 120), (210, 330)], "#4b3a26", 7); k.line([(90, 225), (330, 225)], "#4b3a26", 7)
+    k.shape([(690, 170), (930, 170), (930, 320), (690, 320)], "#3f6f58", 11, "#7a5230")
+    for i, (x, y) in enumerate(((420, 90), (520, 170), (610, 80), (400, 260), (640, 240), (760, 90), (880, 110), (500, 300), (60, 70), (590, 370), (960, 400), (240, 400), (760, 400), (90, 420), (330, 60))):
+        spikes = [(x + (30 if n % 2 == 0 else 12) * math.sin(n / 10 * math.tau), y - (30 if n % 2 == 0 else 12) * math.cos(n / 10 * math.tau)) for n in range(10)]
+        k.shape(spikes, ("#c93c31", "#3a70b5", "#e0a030", "#4f9a52", "#75489a")[i % 5], 8, dense=1.4)
+    k.person(330, 640, 200, "#3f6fae", "#20180f"); k.person(500, 640, 200, "#e0a030", long_hair=True); k.person(670, 640, 210, "#c0503f", "#b0742c")
+    k.shape([(480, 652), (544, 652), (544, 600), (480, 600)], "#8a8a92", 7, "#3b332b")
+    k.words("Us", 60, 672, 58)
+    k.words("Marisol", 1024 - 60 - 24 * 7, 684, 44, "#7a4a3a")
+    sheet("friends", {"draw_us": (k.page, "\"Us,\" by Marisol.")}, (512, 384), 1)
+
+
 # --- Notices
 
 def lines(pen, x, y, rows, face, color, gap=1.25, center=None):
@@ -919,7 +937,7 @@ def chalk():
     board("27", [(330, 60, "Room 27", 110), (300, 220, "Have a good summer.", 50)])
 
 
-ALL = {"drawings": drawings, "notices": notices, "film": film, "clears": clears, "maps": maps, "slides": slides, "book": book, "signs": signs, "chalk": chalk}
+ALL = {"drawings": drawings, "friends": friends, "notices": notices, "film": film, "clears": clears, "maps": maps, "slides": slides, "book": book, "signs": signs, "chalk": chalk}
 for name, make in ALL.items():
     if len(sys.argv) < 2 or name in sys.argv[1:]:
         make()

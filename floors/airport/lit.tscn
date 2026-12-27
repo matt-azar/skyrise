@@ -4,7 +4,7 @@
 [ext_resource type="LightmapGIData" path="res://floors/airport/light.lmbake" id="2_hy77o"]
 
 [node name="Airport" type="Node3D" unique_id=1177474283]
-metadata/bake_key = "865067d13c27126637e0b7bc6d0cb83f"
+metadata/bake_key = "77d5a592d9c296361061312c9a927b03"
 
 [node name="Floor" parent="." unique_id=915280045 instance=ExtResource("1_lnowl")]
 

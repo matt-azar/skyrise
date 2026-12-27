@@ -1,6 +1,7 @@
 extends Prop
 ## The doorman's shelf: a hot plate, a pot of coffee, and a cup for whoever is waiting.
 
+const THINGS := "res://art/models/evening_things/evening_things.glb"
 const PLATE := Vector3(-0.22, 0.957, 0.17)
 
 var on := false
@@ -27,11 +28,7 @@ func _ready() -> void:
 	cap.rotation.x = PI / 2.0
 	box(Vector3(0.002, 0.01, 0.002), Vector3(0, 0.005, 0.007), "#e6dabd r0.6", _knob)
 	var pot := pivot(PLATE + Vector3(0, 0.054, 0))
-	var tin := "#aeb3b4 r0.3 m0.85"
-	lathe([Vector2(0, 0), Vector2(0.07, 0), Vector2(0.074, 0.01), Vector2(0.052, 0.17), Vector2(0.055, 0.175), Vector2(0.05, 0.19), Vector2(0.02, 0.2), Vector2(0, 0.2)], Vector3.ZERO, tin, pot)
-	ball(0.014, Vector3(0, 0.212, 0), "#6fa08a r0.05 a0.7", pot)
-	tube([Vector3(-0.058, 0.09, 0), Vector3(-0.085, 0.13, 0), Vector3(-0.09, 0.165, 0)], 0.009, tin, pot)
-	tube([Vector3(0.055, 0.155, 0), Vector3(0.1, 0.15, 0), Vector3(0.105, 0.08, 0), Vector3(0.068, 0.05, 0)], 0.008, "#17140f r0.5", pot)
+	MadeModel.add(pot, THINGS, "pot_white")
 	tube([PLATE + Vector3(-0.1, 0.02, -0.09), Vector3(-0.38, 0.99, 0.03), Vector3(-0.41, 1.3, 0.012)], 0.005, "#17140f r0.7")
 	rounded(Vector3(0.07, 0.1, 0.03), 0.006, Vector3(-0.41, 1.33, 0.015), "#e6dabd r0.4")
 	box(Vector3(0.29, 0.37, 0.004), Vector3(-0.02, 1.6, 0.034), "#c5cccd r0.06 m1") # A shaving mirror
@@ -83,7 +80,7 @@ func _pour(player: Player) -> void:
 		Captions.say(self, "The coffee is cold. Turn on the hot plate." if not on else "The coffee is not hot yet.")
 		return
 	var cup := Held.new(&"jazz_coffee", "Cup of coffee", Vector3(0.1, 0.1, 0.1))
-	Blocks.add_mesh(cup, "Cup", Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.04, 0), Vector2(0.045, 0.09), Vector2(0.04, 0.09), Vector2(0.036, 0.074)]), Blocks.material("#7f9a92 r0.3"), 18), Vector3.ZERO)
+	MadeModel.add(cup, THINGS, "mug_gray", Vector3.ZERO, Vector3.ZERO, 1.05)
 	Blocks.add_mesh(cup, "Coffee", Shapes.lathe(PackedVector2Array([Vector2(0.038, 0.0), Vector2(0, 0.0005)]), Blocks.material("#1f100a r0.1"), 18), Vector3(0, 0.074, 0))
 	cup.verb = "Drink"
 	cup.data["sips"] = 3

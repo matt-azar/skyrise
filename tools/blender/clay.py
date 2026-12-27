@@ -58,14 +58,15 @@ def soft(mesh, at=(0, 0, 0), turn=(0, 0, 0), scale=1.0, dark=.42, rough=None, mo
     return made
 
 
-def drop_uvs(path):
-    """Takes the texture coordinates out of a file, which nothing here uses."""
+def drop_uvs(path, plain=False):
+    """Takes the texture coordinates out of a file, which nothing here uses. `plain` leaves those of real materials."""
     data = Path(path).read_bytes()
     size = struct.unpack_from("<I", data, 12)[0]
     model, rest = json.loads(data[20:20 + size]), data[20 + size + 8:]
     for mesh in model["meshes"]:
         for part in mesh["primitives"]:
-            part["attributes"].pop("TEXCOORD_0", None)
+            if not plain or model["materials"][part["material"]]["name"].startswith("finish_"):
+                part["attributes"].pop("TEXCOORD_0", None)
     used = sorted({a for m in model["meshes"] for p in m["primitives"] for a in [*p["attributes"].values(), p["indices"]]})
     accessors, views, blob = [], [], b""
     for old in used:
@@ -112,7 +113,7 @@ def pack(folder, nodes, description, maker):
 def sheet_of(nodes, out, columns=6, size=300):
     """Draws every thing alone, on one picture."""
     from PIL import Image, ImageDraw
-    every = [t for things in nodes.values() for t in things]
+    every = [t for t in bpy.context.scene.objects if t.type == "MESH"]
     shots = []
     for name, things in nodes.items():
         for t in every:

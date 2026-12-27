@@ -23,20 +23,9 @@ func _ready() -> void:
 		_needles.append(LabHangarKit.needle(face, Vector2(x, 0), 0.068))
 	for i: int in 20:
 		_relays.append(LabHangarKit.bead(self, self, Vector3(0.7 - 0.21 + i % 5 * 0.105, 1.66 - i / 5 % 2 * 0.08 - i / 10 * 0.26, 0.293), 0.009))
-	var made := BowlingAssembly.new()
-	for i: int in 6:
-		made.lathe([Vector2(0.03, 0), Vector2(0.055, 0.04), Vector2(0.06, 0.12), Vector2(0.03, 0.2), Vector2(0.02, 0.26), Vector2(0, 0.27)], Vector3(-0.15 + i % 3 * 0.15, 0.62 + i / 3 * 0.5, 0.08), "#6a5a44 r0.1", Vector3.ZERO, 14)
-	_tubes = part(made.build(), Vector3.ZERO)
+	_tubes = LabHangarKit.model(self, "rectifier_tubes")[0]
 	_door = pivot(Vector3(-0.31, 1.02, 0.285))
-	made = BowlingAssembly.new()
-	made.rounded(Vector3(0.62, 1.7, 0.02), 0.006, Vector3(0.31, 0, 0), LabHangarKit.IVORY)
-	for k: int in 9:
-		made.box(Vector3(0.4, 0.012, 0.006), Vector3(0.31, 0.45 + k * 0.035, 0.012), LabHangarKit.DARK)
-	made.box(Vector3(0.02, 0.14, 0.03), Vector3(0.57, 0, 0.022), LabHangarKit.ALUMINUM)
-	made.box(Vector3(0.36, 0.12, 0.004), Vector3(0.31, 0.16, 0.012), LabHangarKit.YELLOW)
-	made.text("6000 VOLTS", 0.05, Vector3(0.31, 0.178, 0.0146), LabHangarKit.MAGENTA, "sign")
-	made.text("OPEN BREAKER FIRST", 0.028, Vector3(0.31, 0.13, 0.0146), LabHangarKit.MAGENTA, "sign")
-	part(made.build(), Vector3.ZERO, _door)
+	LabHangarKit.model(_door, "rack_door")
 	_handle = handle("", Vector3(0.62, 1.7, 0.07), Vector3(0.31, 0, 0), func(_player: Player) -> void:
 		_swing(not is_open)
 		sound("cupboard_open" if is_open else "cupboard_close", Vector3(0, 1, 0.3), -8.0), _door)

@@ -564,13 +564,10 @@
       {"size": [0.01, 0.55, 0.7999], "at": [0, 0, 0], "material": "#34322f r0.6 m0.6", "radius": 0.02, "solid": false, "shape": "tube", "points": [[-0.0035, 0.55, -0.28], [-0.005, 0, -0.4]], "sides": 8},
       {"size": [0.8, 0.76, 0.1], "at": [0, 0, 0], "material": "#34322f r0.6 m0.6", "radius": 0.012, "solid": false, "shape": "tube", "points": [[-0.33, 0.72, -0.05], [-0.4, 0.76, 0], [-0.33, 0.72, 0.05]], "sides": 8},
       {"size": [0.8, 0.76, 0.1], "at": [0, 0, 0], "material": "#34322f r0.6 m0.6", "radius": 0.012, "solid": false, "shape": "tube", "points": [[0.33, 0.72, -0.05], [0.4, 0.76, 0], [0.33, 0.72, 0.05]], "sides": 8},
-      {"size": [0.92, 0.09, 0.92], "at": [0, 0, 0], "material": "#a5613c r0.85", "solid": false, "shape": "lathe", "points": [[0.42, 0], [0.46, 0.02], [0.46, 0.09], [0.4, 0.09], [0.38, 0.03], [0, 0.03]], "sides": 20},
-      {"size": [0.13, 0.08, 0.13], "at": [0.17, 0.05, 0], "material": "#2b211d r0.9", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.13, 0.08, 0.13], "at": [0.0919, 0.05, 0.1431], "material": "#ff5a1c g1.4", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.13, 0.08, 0.13], "at": [-0.0858, 0.05, 0.1467], "material": "#2b211d r0.9", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.13, 0.08, 0.13], "at": [-0.1697, 0.05, -0.0099], "material": "#ff5a1c g1.4", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.13, 0.08, 0.13], "at": [-0.0833, 0.05, -0.1482], "material": "#2b211d r0.9", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.13, 0.08, 0.13], "at": [0.0942, 0.05, -0.1415], "material": "#ff5a1c g1.4", "solid": false, "shape": "sphere", "sides": 8},
+      {"size": [0.93, 0.097, 0.93], "at": [0, 0, 0], "material": "#a5613c r0.85", "solid": false, "shape": "lathe", "points": [[0, 0], [0.42, 0], [0.45, 0.012], [0.462, 0.05], [0.465, 0.085], [0.455, 0.097], [0.42, 0.097], [0.4, 0.085], [0.375, 0.035], [0, 0.03]], "sides": 36},
+      {"size": [0.66, 0.012, 0.66], "at": [0, 0.03, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/rome_things/rome_things.glb", "only": "embers"},
+      {"size": [0.64401, 0.100662, 0.64401], "at": [0, 0.03, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/rome_things/rome_things.glb", "only": "embers__2"},
+      {"size": [0.51141, 0.086859, 0.51141], "at": [0, 0.03, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/rome_things/rome_things.glb", "only": "embers__3"},
       {"size": [0.75, 0.85, 0.75], "at": [0, 0, 0], "material": "none"}
     ]},
     "rome_heavens_desk": {"merge": true, "lods": true, "script": "res://game/props/rome/heavens_desk.gd", "boxes": [
@@ -1117,17 +1114,7 @@
       {"size": [0.035, 0.035, 0.4472], "at": [-0.1114, 0.2025, 0.067], "material": "rome_timber_moving", "turn": [-79.69515353123398, 121.03097326598595, 0], "solid": false},
       {"size": [0.035, 0.035, 0.4472], "at": [-0.0016, 0.2025, -0.13], "material": "rome_timber_moving", "turn": [-79.69515353123398, 0.7098362885130818, 0], "solid": false},
       {"size": [0.32, 0.45, 0.32], "at": [0, 0, 0], "material": "none"},
-      {"size": [0.36, 0.014, 0.24], "at": [0, 0.49, -0.04], "material": "#56704f r0.98", "radius": 0.006, "solid": false},
-      {"size": [0.36, 0.3, 0.014], "at": [0, 0.2, -0.17], "material": "#56704f r0.98", "radius": 0.006, "solid": false},
-      {"size": [0.006, 0.05, 0.006], "at": [-0.16, 0.155, -0.17], "material": "#7d9a70 r0.98", "solid": false},
-      {"size": [0.006, 0.05, 0.006], "at": [-0.12, 0.155, -0.17], "material": "#7d9a70 r0.98", "solid": false},
-      {"size": [0.006, 0.05, 0.006], "at": [-0.08, 0.155, -0.17], "material": "#7d9a70 r0.98", "solid": false},
-      {"size": [0.006, 0.05, 0.006], "at": [-0.04, 0.155, -0.17], "material": "#7d9a70 r0.98", "solid": false},
-      {"size": [0.006, 0.05, 0.006], "at": [0, 0.155, -0.17], "material": "#7d9a70 r0.98", "solid": false},
-      {"size": [0.006, 0.05, 0.006], "at": [0.04, 0.155, -0.17], "material": "#7d9a70 r0.98", "solid": false},
-      {"size": [0.006, 0.05, 0.006], "at": [0.08, 0.155, -0.17], "material": "#7d9a70 r0.98", "solid": false},
-      {"size": [0.006, 0.05, 0.006], "at": [0.12, 0.155, -0.17], "material": "#7d9a70 r0.98", "solid": false},
-      {"size": [0.006, 0.05, 0.006], "at": [0.16, 0.155, -0.17], "material": "#7d9a70 r0.98", "solid": false}
+      {"size": [0.36666, 0.015988, 0.36666], "at": [0, 0.49, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/rome_things/rome_things.glb", "only": "shawl"}
     ]},
     "rome_heavens_easel": {"merge": true, "lods": true, "boxes": [
       {"size": [0.035, 0.035, 1.5153], "at": [-0.143, 0.7325, 0.045], "material": "rome_timber_moving", "turn": [-81.84394482128019, 134.24615166692922, 0], "solid": false},

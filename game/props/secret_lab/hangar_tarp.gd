@@ -108,7 +108,9 @@ func _build_hull() -> ArrayMesh:
 	for i: int in 4:
 		var way := TAU * (i + 0.4) / 4.0
 		made.cylinder(0.07, 0.012, Vector3(sin(way) * 0.62, 0.392, cos(way) * 0.62), "#2f3a40 r0.2", Vector3(16 * cos(way), 0, -16 * sin(way)), 18)
-	made.text("MOCK-UP", 0.075, Vector3(0, 0.362, 0.71), "#6b2a1f r0.8", "sign", Vector3(-70, 0, 0))
+	for i: int in 7: # Letter by letter, so that they follow the hull
+		var way := (i - 3) * 0.088
+		made.text("MOCK-UP"[i], 0.012 if i == 4 else 0.075, Vector3(sin(way) * 0.71, 0.3585, cos(way) * 0.71), "#6b2a1f r0.8", "sign", Vector3(-68.6, rad_to_deg(way), 0))
 	made.tube([Vector3(0.45, 0.36, 0.48), Vector3(0.52, 0.32, 0.68), Vector3(0.52, 0.2, 0.74)], 0.004, "#b39a63 r0.9", 5)
 	made.cylinder(0.014, 0.09, Vector3(0.52, 0.18, 0.74), LabHangarKit.WOOD, Vector3(0, 0, 90), 10)
 	return made.build()

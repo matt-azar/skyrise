@@ -131,9 +131,9 @@ def hive():
 def stall():
     """A stall of eggs and onions under the gutter. Its front is +Z, with the wall at z = 0."""
     parts = [s(1.7, 0.05, 0.62, 0, 0.82, 0.36, WOOD, r=0.01), *[b(0.06, 0.82, 0.06, x, 0, z, DARKWOOD) for x in (-0.8, 0.8) for z in (0.09, 0.62)], b(1.7, 0.03, 0.5, 0, 0.3, 0.36, WOOD), b(1.62, 0.36, 0.02, 0, 0.45, 0.66, "rome_canvas"), hit(1.7, 0.8, 0.5, 0, 0, 0.36),
-             *[tube([[x, 0.8, 0.62], [x, 1.86, 0.66]], 0.018, WOOD) for x in (-0.8, 0.8)], b(1.9, 0.025, 0.72, 0, 1.94, 0.36, "rome_canvas", turn=[13, 0, 0])]
+             *[tube([[x, 0.8, 0.62], [x, 1.86, 0.66]], 0.018, WOOD) for x in (-0.8, 0.8)], *thing("awning_brutus", 0, 0, 0)]
     # The awning has a hole where the drip goes through. Onions, eggs and a wet cloth.
-    parts += heap(["onion"], 9, -0.52, 0.87, 0.38, 0.26, 0.18, 4)
+    parts += [find("basket", -0.53, 0.87, 0.35, 6), *heap(["onion"], 18, -0.53, 0.895, 0.35, 0.34, 0.25, 4)]
     parts += [find("bowl_clay", 0.55, 0.87, 0.36)] + [sph(0.045, 0.043, 0.058, 0.55 + 0.043 * math.cos(a), 0.886, 0.36 + 0.043 * math.sin(a), "#d9cfba r0.6", sides=9) for a in (0, 1.26, 2.51, 3.77, 5.03)]
     # The gutter along the wall over it
     parts += [b(2.5, 0.03, 0.14, 0, 2.5, 0.09, "#6f6a5c r0.6 m0.5"), b(2.5, 0.1, 0.02, 0, 2.5, 0.165, "#6f6a5c r0.6 m0.5"), *[b(0.03, 0.13, 0.17, x, 2.48, 0.09, IRON) for x in (-1.1, -0.4, 0.4, 1.1)], tube([[1.2, 0, 0.09], [1.2, 2.5, 0.09]], 0.04, "#6f6a5c r0.6 m0.5"),
@@ -187,7 +187,7 @@ PROPS = {
         s(2.0, 0.1, 0.78, 0, 0.27, 0, WOOD, r=0.02), b(1.9, 0.14, 0.7, 0, 0.37, 0, "#8c7a56 r1", r=0.05), *[lathe([[0.03, 0], [0.045, 0.03], [0.028, 0.06], [0.05, 0.12], [0.03, 0.2], [0.04, 0.27]], x, 0, z, WOOD, sides=12) for x in (-0.92, 0.92) for z in (-0.32, 0.32)],
         b(0.1, 0.42, 0.78, -0.97, 0.3, 0, WOOD, turn=[0, 0, 12], r=0.03), b(0.24, 0.2, 0.62, -0.76, 0.5, 0, "#a08a5e r1", turn=[0, 0, 20], r=0.07),
         b(0.75, 0.02, 0.8, 0.5, 0.508, 0.01, CRIMSON, r=0.01), b(0.75, 0.24, 0.02, 0.5, 0.28, 0.4, CRIMSON, r=0.01)], merge=True, seats=[{"at": [x, 0.52, 0.05], "size": [0.6, 0.12, 0.7]} for x in (-0.3, 0.4)]),
-    "rome_brutus_side_table": prop([cyl(0.62, 0.035, 0, 0.6, 0, WOOD), *[tube([[0.25 * math.cos(a), 0.6, 0.25 * math.sin(a)], [0.14 * math.cos(a), 0.3, 0.14 * math.sin(a)], [0.24 * math.cos(a), 0, 0.24 * math.sin(a)]], 0.016, WOOD) for a in (0.5, 2.6, 4.7)], hit(0.55, 0.63, 0.55, 0, 0, 0)], merge=True),
+    "rome_brutus_side_table": prop([cyl(0.62, 0.035, 0, 0.6, 0, WOOD), *[tube(bent([[0.25 * math.cos(a), 0.6, 0.25 * math.sin(a)], [0.14 * math.cos(a), 0.3, 0.14 * math.sin(a)], [0.24 * math.cos(a), 0, 0.24 * math.sin(a)]], 5), 0.016, WOOD) for a in (0.5, 2.6, 4.7)], hit(0.55, 0.63, 0.55, 0, 0, 0)], merge=True),
     "rome_brutus_bowl": prop([find("bowl_red", 0, 0, 0, scale=1.65)], script="rome/brutus_fruit"),
     # --- The hall
     "rome_brutus_ancestor": statue("standing", 0.95, 1.0, 1.0),
@@ -207,7 +207,7 @@ PROPS = {
         find("mug", -0.14, 0.73, 0.18, 120, 0.55), find("mug", 0.17, 0.73, -0.2, 30, 0.55), find("loaf_scored", 0.02, 0.73, 0.0, 25, 0.95), find("loaf_seeded", -0.35, 0.737, 0.12, 70, 0.28), find("jug_round", -0.5, 0.73, -0.2, 160, 0.9),
         b(0.02, 0.004, 0.17, -0.2, 0.733, 0.02, STEELY, turn=[0, 30, 0]), b(0.24, 0.006, 0.2, 0.4, 0.73, 0.2, LINEN, turn=[0, 25, 0]),
         # Pushed over in a hurry
-        b(0.42, 0.045, 0.3, 0.98, 0.14, 0.32, WOOD, turn=[90, 40, 0], r=0.012), *[b(0.04, 0.4, 0.04, 0.98 + dx, 0.06 + dy, 0.12, WOOD, turn=[84, 40, 0]) for dx in (-0.12, 0.12) for dy in (-0.04, 0.14)]],
+        *thing("stool_down", 1.02, 0, 0.24, 40)],
         script="rome/brutus_look", merge=True),
     "rome_brutus_larder": prop([*[b(1.9, 0.04, 0.3, 0, y, 0.16, WOOD, r=0.008) for y in (0.95, 1.45)], *[b(0.04, 0.2, 0.26, x, y, 0.14, WOOD) for x in (-0.8, 0.8) for y in (0.75, 1.25)],
                                 find("jar_eared", -0.75, 0.99, 0.16, 20, 0.9), find("jug_round", -0.46, 0.99, 0.16, -60), find("pot_cooking", -0.2, 0.99, 0.16, 40), find("jug_spouted", 0.37, 1.49, 0.16, -20), find("jug_clay", 0.65, 1.49, 0.16, 150, 0.95),
@@ -231,7 +231,7 @@ PROPS = {
     "rome_brutus_loom": prop([*[s(0.08, 2.1, 0.08, x, 0, 0, WOOD) for x in (-0.6, 0.6)], b(1.4, 0.09, 0.09, 0, 1.87, 0, WOOD, r=0.02), b(1.2, 0.05, 0.05, 0, 0.6, 0.05, WOOD), *[b(0.05, 0.05, 0.5, x, 0, 0.14, WOOD) for x in (-0.6, 0.6)],
                               *[tube([[-0.42 + i * 0.035, 0.36, 0.0], [-0.42 + i * 0.035, 1.87, 0.0]], 0.0018, "#cbb98f r1", sides=3) for i in range(25)], *[lathe([[0.008, 0], [0.032, 0.015], [0.024, 0.07], [0.006, 0.08]], -0.4 + i * 0.1, 0.29, 0.0, CLAY, sides=8) for i in range(9)], hit(1.2, 1.9, 0.1, 0, 0, 0)], script="rome/brutus_loom", merge=True),
     "rome_brutus_chest": prop([s(0.95, 0.42, 0.5, 0, 0.05, 0, WOOD, r=0.015), b(1.0, 0.07, 0.54, 0, 0.47, 0, WOOD, r=0.025), *[b(0.05, 0.5, 0.52, x, 0.05, 0.005, IRON) for x in (-0.34, 0.34)], b(1.0, 0.05, 0.54, 0, 0, 0, DARKWOOD), b(0.09, 0.1, 0.02, 0, 0.36, 0.26, IRON),
-                               *[b(0.4, 0.045, 0.34, -0.18 + 0.01 * i, 0.54 + i * 0.045, 0, c, r=0.015) for i, c in enumerate(("#6e7a82 r1", LINEN, "#7d5a44 r1"))]], script="rome/brutus_look", merge=True),
+                               *[q for i, name in enumerate(("fold_cream", "fold_linen_thick", "fold_cream")) for q in linen(name, -0.18 + 0.01 * i, 0.54 + i * 0.05, 0, 4 * i - 3)]], script="rome/brutus_look", merge=True),
     # --- The street
     "rome_brutus_stall": stall(),
     "rome_brutus_shop": prop([b(1.9, 2.3, 0.06, 0, 0.1, 0.03, DARKWOOD), *[b(0.28, 2.1, 0.05, -0.75 + i * 0.3, 0.14, 0.075, "rome_timber_moving") for i in range(6)], b(1.86, 0.07, 0.05, 0, 0.7, 0.11, IRON), b(1.86, 0.07, 0.05, 0, 1.7, 0.11, IRON), b(2.1, 0.16, 0.2, 0, 2.36, 0.08, "rome_timber"), b(2.1, 0.12, 0.24, 0, 0, 0.1, "rome_blocks", r=0.02),
@@ -271,9 +271,9 @@ PROPS = {
     "rome_brutus_plaster_short": prop([b(2.7, 3.75, 0.03, 0, 0, 0.015, LIME), b(2.7, 0.8, 0.036, 0, 0, 0.018, DADO), b(2.7, 0.03, 0.044, 0, 0.8, 0.02, LINE_)], merge=True),
     # Lucius' things: a tunic on a nail, a wooden sword, a top and a ball
     "rome_brutus_boy_things": prop([b(1.5, 0.07, 0.03, 0, 1.55, 0.02, WOOD), *[tube([[x, 1.6, 0.03], [x, 1.62, 0.1]], 0.011, WOOD) for x in (-0.55, 0, 0.55)],
-                                    prism([[-0.2, 0], [0.2, 0], [0.17, 0.5], [0.3, 0.42], [0.35, 0.52], [0.12, 0.72], [0.05, 0.69], [-0.05, 0.69], [-0.12, 0.72], [-0.35, 0.52], [-0.3, 0.42], [-0.17, 0.5]], 0.035, -0.55, 0.92, 0.07, "#a08a63 r1"), b(0.36, 0.035, 0.045, -0.55, 1.22, 0.07, "#5a3a24 r0.8"),
+                                    *thing("tunic_peg", -0.55, 1.628, 0.068),
                                     b(0.05, 0.55, 0.014, 0.0, 0.95, 0.06, WOOD, turn=[0, 0, 4]), b(0.16, 0.03, 0.03, 0.02, 1.49, 0.06, WOOD, turn=[0, 0, 4]), b(0.03, 0.12, 0.025, 0.025, 1.51, 0.06, WOOD, turn=[0, 0, 4]),
-                                    *[tube([[0.55 + 0.1 * math.cos(a / 10 * math.tau), 1.42 + 0.16 * math.sin(a / 10 * math.tau), 0.07 + 0.01 * i] for a in range(11)], 0.012, STRAW) for i in range(2)], sph(0.11, 0.11, 0.11, 0.4, 0, 0.2, "#7a4a2c r0.8")], merge=True),
+                                    *[tube([[0.55 + 0.165 * math.cos(a / 28 * math.tau), 1.455 + 0.165 * math.sin(a / 28 * math.tau), 0.07 + 0.016 * i] for a in range(29)], 0.009, STRAW, sides=6) for i in range(1)], sph(0.11, 0.11, 0.11, 0.4, 0, 0.2, "#7a4a2c r0.8")], merge=True),
     "rome_brutus_rug": prop([b(2.6, 0.012, 1.7, 0, 0, 0, "#4a2a22 r1", r=0.004), b(2.44, 0.014, 1.54, 0, 0, 0, "#a58a5a r1", r=0.004), b(2.36, 0.016, 1.46, 0, 0, 0, "#5a3328 r1", r=0.004), *[b(0.36, 0.018, 0.36, x, 0, 0, c, turn=[0, 45, 0]) for x, c in ((-0.75, "#a58a5a r1"), (0, "#33453f r1"), (0.75, "#a58a5a r1"))], *[b(0.2, 0.02, 0.2, x, 0, 0, c, turn=[0, 45, 0]) for x, c in ((-0.75, "#33453f r1"), (0, "#a58a5a r1"), (0.75, "#33453f r1"))],
                              *[b(0.012, 0.006, 0.06, k * 1.32, 0, -0.8 + i * 0.1, "#a58a5a r1") for k in (-1, 1) for i in range(17)]], merge=True),
     # The praetor's folding chair

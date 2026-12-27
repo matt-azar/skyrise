@@ -138,38 +138,14 @@
   }
  ],
  "opinions": [
-  {
-   "pounds": 48,
-   "says": "UNDERWEIGHT. EAT MORE"
-  },
-  {
-   "pounds": 322,
-   "says": "ONE PERSON AT A TIME, PLEASE"
-  },
-  {
-   "pounds": 611,
-   "says": "PLEASE STEP OFF AND TRY AGAIN"
-  },
-  {
-   "pounds": 9,
-   "says": "PLEASE STAND STILL"
-  },
-  {
-   "pounds": 4,
-   "says": "PLEASE STAND ON THE PLATE"
-  },
-  {
-   "pounds": 155,
-   "says": "JUST RIGHT"
-  },
-  {
-   "pounds": 49,
-   "says": "UNDERWEIGHT. SEE A DOCTOR"
-  },
-  {
-   "pounds": 207,
-   "says": "STRONG AND WELL BUILT"
-  }
+  "JUST RIGHT",
+  "STRONG AND WELL BUILT",
+  "PLEASE STAND STILL",
+  "A GOOD WEIGHT FOR A SAILOR",
+  "EAT A GOOD SUPPER",
+  "FIT TO RIDE THE COASTER",
+  "COME BACK AFTER LUNCH",
+  "IN GOOD HEALTH"
  ],
  "grip": [
   "COLD",

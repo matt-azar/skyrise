@@ -32,7 +32,7 @@ func _ready() -> void:
 	_sheet.position = Vector3(0, 1.06, -0.03)
 	_sheet.rotation.x = -0.35
 	add_child(_sheet)
-	_head = rounded(Vector3(0.024, 0.02, 0.026), 0.004, Vector3(0, 1.062, -0.005), "#b9bcbd r0.3 m0.85")
+	_head = rounded(Vector3(0.024, 0.02, 0.026), 0.004, Vector3(0, 1.062, -0.005), "lab_aluminum")
 	_keys = MultiMesh.new()
 	_keys.transform_format = MultiMesh.TRANSFORM_3D
 	_keys.mesh = Shapes.lathe(PackedVector2Array([Vector2(0.003, -0.02), Vector2(0.003, 0), Vector2(0.0085, 0), Vector2(0.009, 0.004), Vector2(0, 0.005)]), Blocks.material("#1c1a18 r0.3"), 10)

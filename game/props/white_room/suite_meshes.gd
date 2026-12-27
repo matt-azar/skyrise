@@ -1,6 +1,35 @@
 class_name WhiteRoomMeshes
 ## Joins small meshes into one, with a surface for each material.
 
+const TABLE := "res://art/models/white_room_table/white_room_table.glb"
+
+static var _made: Dictionary[String, Mesh] = {}
+static var _open: Dictionary[String, StandardMaterial3D] = {} ## Paints seen from both sides.
+
+
+## One thing from tools/assets/white_room_table.py, such as "potato". Everyone gets the same mesh.
+static func made(thing: String) -> Mesh:
+	if _made.is_empty():
+		var found: Dictionary[String, Array] = {}
+		var scene := (load(TABLE) as PackedScene).instantiate()
+		for node: Node in scene.find_children("*", "MeshInstance3D", true, false):
+			var id := String(node.name).get_slice("__", 0)
+			if not found.has(id):
+				found[id] = []
+			found[id].append([(node as MeshInstance3D).mesh, Vector3.ZERO])
+		scene.free()
+		for id: String in found:
+			_made[id] = gather(found[id])
+	return _made[thing]
+
+
+## A petal that stands on its foot and opens toward +Z. `cup` rounds it from side to side, and `curl` bends its edge out.
+static func petal(long: float, wide: float, cup: float, curl: float, paint: String) -> ArrayMesh:
+	return sheet(4, 5, paint, func(across: float, up: float) -> Vector3:
+		var x := (across - 0.5) * 2.0
+		var broad := wide * 0.5 * sqrt(maxf(0.0, 1.0 - pow(absf(up * 1.7 - 1.0) / 1.02 if up > 0.588 else (1.0 - up / 0.62) * 0.86, 2.0)))
+		return Vector3(x * broad, up * long * (1.0 - 0.08 * x * x), long * (curl * up * up - cup * sin(up * PI) * (1.0 - x * x) - 0.25 * curl * x * x * up)))
+
 
 ## Each part is [mesh, place], and the place is a Transform3D or a Vector3.
 static func gather(parts: Array) -> ArrayMesh:
@@ -56,9 +85,10 @@ static func frame(size: Vector2, outline: Array[Vector2], material: String) -> A
 static func sheet(across: int, along: int, material: String, at: Callable) -> ArrayMesh:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var paint := Blocks.material(material).duplicate() as StandardMaterial3D
-	paint.cull_mode = BaseMaterial3D.CULL_DISABLED
-	tool.set_material(paint)
+	if not _open.has(material):
+		_open[material] = Blocks.material(material).duplicate() as StandardMaterial3D
+		_open[material].cull_mode = BaseMaterial3D.CULL_DISABLED
+	tool.set_material(_open[material])
 	for j: int in along + 1:
 		for i: int in across + 1:
 			tool.add_vertex(at.call(float(i) / across, float(j) / along) as Vector3)

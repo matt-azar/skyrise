@@ -75,9 +75,9 @@ func _make_suit() -> ArrayMesh:
 		made.append([LabFrontKit.soft(Vector3(0.1, 0.13, 0.19), 0.03, dark), LabFrontKit.at(side * 0.097, -1.33, 0.035)])
 		made.append([Shapes.tube(PackedVector3Array([Vector3(side * 0.13, -0.13, 0), Vector3(side * 0.21, -0.32, 0.01), Vector3(side * 0.225, -0.62, 0.03)]), 0.05, Blocks.material(cloth), 8), Transform3D.IDENTITY])
 		made.append([LabFrontKit.soft(Vector3(0.06, 0.15, 0.09), 0.025, dark), LabFrontKit.at(side * 0.226, -0.69, 0.035)])
-	made.append([Blocks.box_mesh(Vector3(0.012, 0.5, 0.004), "#b9bcbd r0.3 m0.9"), LabFrontKit.at(0, -0.42, 0.112)])
+	made.append([Blocks.box_mesh(Vector3(0.012, 0.5, 0.004), "lab_aluminum"), LabFrontKit.at(0, -0.42, 0.112)])
 	made.append([Blocks.box_mesh(Vector3(0.08, 0.08, 0.004), "#e0b01c r0.6"), LabFrontKit.at(0.08, -0.26, 0.113, Vector3(0, 0.25, 0))])
-	made.append([Shapes.tube(PackedVector3Array([Vector3(0, 0.03, 0), Vector3(0, 0.0, -0.03), Vector3(0, 0.05, -0.035), Vector3(0, 0.075, 0)]), 0.004, Blocks.material("#7f8486 r0.4 m0.8"), 6), Transform3D.IDENTITY])
+	made.append([Shapes.tube(PackedVector3Array([Vector3(0, 0.03, 0), Vector3(0, 0.0, -0.03), Vector3(0, 0.05, -0.035), Vector3(0, 0.075, 0)]), 0.004, Blocks.material("lab_steel"), 6), Transform3D.IDENTITY])
 	return LabFrontKit.join(made)
 
 

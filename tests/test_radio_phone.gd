@@ -44,6 +44,20 @@ func test_radio_phone_book() -> void:
 	equal(again.next("weather", []).after.has("weather"), true, "the weather brings the right people")
 
 
+func test_radio_phone_rings_only_for_whoever_sits_down() -> void:
+	var desk := await _go()
+	desk._ring.paused = false
+	desk._on_aired(&"record", "")
+	check(desk._ring.is_stopped(), "a call is on its way to an empty desk")
+	await get_tree().create_timer(45.0).timeout
+	for line: int in RadioCallDesk.LINES:
+		check(not desk.is_ringing(line), "line %d rings with nobody at the desk" % line)
+	(desk.get_node(^"Station") as PropStation).use(game.player)
+	await wait_until(func() -> bool: return desk.is_ringing(0) or desk.is_ringing(1) or desk.is_ringing(2), 6.0, "a call at the desk")
+	await press(&"leave")
+	check(desk._ring.is_stopped(), "more calls are on their way after leaving")
+
+
 func test_radio_phone_call() -> void:
 	var desk := await _go()
 	var station := desk.get_node(^"Station") as PropStation

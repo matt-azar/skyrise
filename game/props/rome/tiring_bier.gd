@@ -30,10 +30,7 @@ func _ready() -> void:
 	parts.append([RomeTiringShapes.sheet(30, 26, cloth), Vector3.ZERO, "#9c1219"])
 	part(RomeTiringShapes.joined(parts), Vector3.ZERO, _top)
 	_leg = part(RomeTiringGoods.item("leg"), CORNER)
-	var books: Array = []
-	for i: int in 9:
-		books.append([RomeTiringShapes.block(0.24 - 0.02 * (i % 3), 0.05, 0.17 + 0.01 * (i % 2)), RomeTiringShapes.at(CORNER.x, 0.025 + i * 0.0505, CORNER.z, Vector3(0, i * 37.0, 0)), ["#6b1f1c", "#3d4a34", "#3b3550", "#7a5a2a"][i % 4]])
-	_books = part(RomeTiringShapes.joined(books), Vector3.ZERO)
+	_books = part(RomeTiringShapes.model("lying_books"), Vector3(CORNER.x, 0, CORNER.z))
 	_use = handle("", Vector3(2.0, 0.55, 0.7), Vector3(0, 0.36, 0), _try)
 	remember()
 	_show()

@@ -198,4 +198,4 @@ func test_moon_living_darts_and_scale() -> void:
 	check((board.get(&"_card") as Label3D).text.contains("60 + 60 + 60"), "the card doesn't say what each dart is worth")
 	var scale := await enter("LivingScale")
 	await stand_on(-6.56, -8.45)
-	await wait_until(func() -> bool: return absf(float(scale.call(&"pounds_here")) - 170.0 / 6.0) < 1.0, 6.0, "the needle")
+	await wait_until(func() -> bool: return absf(float(scale.call(&"pounds_here")) - Player.POUNDS / 6.0) < 1.0, 6.0, "the needle")

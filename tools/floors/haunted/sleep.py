@@ -3,6 +3,7 @@ Moving parts are in game/props/haunted/sleep/. This file has the furniture and w
 import math
 
 from floor_kit import *
+from made_things import bent, evening
 
 WOOD, IRON, BRASS, SILVER = "haunted_wood", "haunted_iron", "haunted_brass", "haunted_silver"
 PLUM, BLACK, GREEN = "haunted_velvet_plum", "haunted_velvet_black", "haunted_velvet_green"
@@ -213,7 +214,7 @@ def desk():
 
 def pot():
     china = "#c9c6ba r0.2"
-    return [lathe([[0, 0], [.07, 0], [.1, .03], [.12, .09], [.11, .13], [.125, .14], [.113, .135], [.1, .09], [0, .03]], 0, 0, 0, china), lathe([[.115, 0], [.118, .006], [.04, .022], [0, .024]], 0, .138, 0, china), sph(.03, .024, .03, 0, .158, 0, china), tube([[.118, .115, 0], [.165, .11, 0], [.16, .05, 0], [.105, .045, 0]], .009, china)]
+    return [lathe([[0, 0], [.07, 0], [.1, .03], [.12, .09], [.11, .13], [.125, .14], [.113, .135], [.1, .09], [0, .03]], 0, 0, 0, china), lathe([[.115, 0], [.118, .006], [.04, .022], [0, .024]], 0, .138, 0, china), sph(.03, .024, .03, 0, .158, 0, china), tube(bent([[.108, .112, 0], [.15, .118, 0], [.166, .085, 0], [.15, .052, 0], [.104, .05, 0]], 5), .008, china)]
 
 
 def cage_stand():
@@ -344,7 +345,7 @@ def ironing():
     return p
 
 
-def goose(): return [prism([[-.04, -.07], [.04, -.07], [.045, .02], [0, .1], [-.045, .02]], .035, 0, .02, 0, IRON, turn=[-90, 0, 0]), tube([[0, .035, .05], [0, .09, .06], [.0, .11, .02], [0, .1, -.05], [0, .04, -.05]], .008, IRON), tube([[0, .11, .04], [0, .105, -.04]], .013, WOOD)]
+def goose(): return evening("iron", scale=1.12)
 def patterns():
     """Paper patterns pinned over one another on the wall."""
     p, paper = [], ["#a58c66 r1", "#b59b72 r1", "#96805c r1"]

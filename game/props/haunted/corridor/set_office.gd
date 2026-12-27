@@ -4,10 +4,8 @@ extends HauntedProp
 
 const PROPS := "res://game/props/generated/%s.tscn"
 
-var _bell: AudioStreamPlayer3D
 var _voice: Voice
 var _calls := 0
-var _left := 6.0
 
 
 func _ready() -> void:
@@ -24,7 +22,6 @@ func _ready() -> void:
 	for i: int in 12:
 		rounded(Vector3(0.02, 0.008, 0.016), 0.003, Vector3(0.012 + (i % 3) * 0.027, 0.047, -0.03 + i / 3 * 0.024), "#d8d4c8 r0.6", phone)
 	handle("Pick up the phone", Vector3(0.24, 0.14, 0.26), Vector3(0, 0.05, 0), _on_answered, phone)
-	_bell = loop("loop_phone_ring", phone.position, -8.0, 14.0)
 	_voice = Voice.add_to(self, phone.position, -4.0)
 	var note := Document.new()
 	note.text = "haunted_corridor/moved"
@@ -37,21 +34,9 @@ func _ready() -> void:
 	Blocks.light_from_probes(self)
 
 
-## Rings once the player is well inside, and goes on until it is picked up.
-func _process(delta: float) -> void:
-	var room := get_parent() as HauntedChangingRoom
-	if _calls > 0 or room == null or not room.is_player_inside():
-		_bell.stop()
-		return
-	_left -= delta
-	if _left < 0.0 and not _bell.playing:
-		_bell.play()
-
-
 func _on_answered(_player: Player) -> void:
 	if _voice.is_speaking():
 		return
-	_bell.stop()
 	_calls += 1
 	sound("phone_lift", Vector3(0.42, 0.85, -2.6), -8.0)
 	_voice.speak("haunted_corridor/office_%d" % (1 + (_calls - 1) % 3))

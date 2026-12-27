@@ -270,7 +270,7 @@ func test_diner_hop_street_things() -> void:
 	DinerHop.add(self, "pocket", 5)
 	await use(scale.find_children("*", "Interactable", true, false)[0] as Interactable, "the scale")
 	equal(DinerHop.count(self, "pocket"), 4, "a penny was paid")
-	await wait_until(func() -> bool: return Captions.showing(self).contains("Just right"), 8.0, "a fortune")
+	await wait_until(func() -> bool: return Captions.showing(self).contains("%d pounds" % Player.POUNDS), 8.0, "a weight")
 
 
 func test_diner_hop_snack_bar() -> void:

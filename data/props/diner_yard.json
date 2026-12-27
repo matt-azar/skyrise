@@ -441,10 +441,16 @@
       {"size": [0.05, 0.7, 0.05], "at": [0.62, 0, 0.24], "material": "#8a6a48 r0.75", "radius": 0.008, "solid": false},
       {"size": [1.2, 0.08, 0.02], "at": [0, 0.62, 0.26], "material": "#8a6a48 r0.75", "solid": false},
       {"size": [1.24, 0.02, 0.5], "at": [0, 0.2, 0], "material": "#8a6a48 r0.75", "solid": false},
-      {"size": [0.26, 0.19, 0.3], "at": [-0.4, 0.22, 0], "material": "#5a2a20 r0.8", "radius": 0.01, "solid": false},
-      {"size": [0.2, 0.24, 0.16], "at": [0.05, 0.22, 0.05], "material": "#33524e r0.8", "radius": 0.008, "solid": false},
-      {"size": [0.04, 0.23, 0.16], "at": [0.19, 0.22, 0.05], "material": "#c9b58c r0.8", "radius": 0.004, "solid": false},
-      {"size": [0.05, 0.21, 0.16], "at": [0.24, 0.22, 0.05], "material": "#8a2c30 r0.8", "radius": 0.004, "solid": false}
+      {"size": [0.26, 0.19, 0.3], "at": [-0.4, 0.22, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_rust", "fit": [0.64773, 0.67857, 0.93342]},
+      {"size": [0.25378, 0.09636, 0.29197], "at": [-0.4, 0.22, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_rust__2", "fit": [0.64773, 0.67857, 0.93342]},
+      {"size": [0.25326, 0.01588, 0.0224], "at": [-0.4, 0.22, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_rust__3", "fit": [0.64773, 0.67857, 0.93342]},
+      {"size": [0.06477, 0.03393, 0.00047], "at": [-0.4, 0.22, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_rust__4", "fit": [0.64773, 0.67857, 0.93342]},
+      {"size": [0.2, 0.24, 0.16], "at": [0.05, 0.22, 0.05], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_green", "fit": [0.49826, 0.85714, 0.49782]},
+      {"size": [0.19522, 0.12171, 0.15572], "at": [0.05, 0.22, 0.05], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_green__2", "fit": [0.49826, 0.85714, 0.49782]},
+      {"size": [0.19482, 0.02006, 0.01195], "at": [0.05, 0.22, 0.05], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_green__3", "fit": [0.49826, 0.85714, 0.49782]},
+      {"size": [0.04983, 0.04286, 0.00025], "at": [0.05, 0.22, 0.05], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_green__4", "fit": [0.49826, 0.85714, 0.49782]},
+      {"size": [0.04, 0.23, 0.16], "at": [0.19, 0.22, 0.05], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_buff_bands", "fit": [0.94201, 0.92, 0.93349]},
+      {"size": [0.05, 0.21, 0.16], "at": [0.24, 0.22, 0.05], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_red_bands", "fit": [1.17751, 0.84, 0.93349]}
     ]},
     "diner_yard_radio": {"merge": true, "script": "res://game/props/diner/yard_radio.gd", "lods": false, "boxes": [
       {"size": [0.62, 0.32, 0.29], "at": [0, 0.035, 0], "material": "#4a5052 r0.75 m0.2", "radius": 0.012},

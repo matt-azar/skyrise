@@ -11,6 +11,7 @@ const NEST_AT := Vector3(2.1, 3.33, -0.09)
 const NEST_HOME := Vector3(0.35, 4.36, -0.07)
 const DRUM := Vector3(0.2, 0.5, 0.0)
 const CAM := 0.062
+const FIXTURES := "res://art/models/casino_fixtures/casino_fixtures.glb"
 const SPARE := "casino_neon_transformer"
 const STAR := 1 << 6
 const DESERT := 1 << 5
@@ -116,9 +117,8 @@ func _build_o() -> void:
 
 func _build_box() -> void:
 	_door = pivot(Vector3(-0.46, 0.0, 0.3))
-	rounded(Vector3(0.92, 0.74, 0.02), 0.008, Vector3(0.46, 0.5, 0), "#1d5a5e r0.6 m0.3", _door)
-	box(Vector3(0.03, 0.12, 0.03), Vector3(0.86, 0.5, 0.02), "#8b8579 r0.4 m0.6", _door)
-	var plate := words("SERVICE\nH. PICKETT ONLY", 0.055, Vector3(0.46, 0.55, 0.012), Color("d8c9a0"), "sign_light", _door)
+	MadeModel.add(_door, FIXTURES, "service_door")
+	var plate := words("SERVICE\nH. PICKETT ONLY", 0.055, Vector3(0.44, 0.48, 0.019), Color("d8c9a0"), "sign_light", _door)
 	plate.shaded = true
 	_door_handle = handle("Open the service box", Vector3(0.92, 0.74, 0.05), Vector3(0.46, 0.5, 0.0), func(_player: Player) -> void:
 		door_open = not door_open
@@ -127,8 +127,8 @@ func _build_box() -> void:
 		swing.tween_property(_door, "rotation:y", -2.0 if door_open else 0.0, 0.5).set_trans(Tween.TRANS_SINE)
 		_label(), _door)
 	_iron = pivot(Vector3(-0.27, 0.2, 0.03))
-	_transformer(_iron, "#30363c r0.5 m0.3")
-	_dead = part(Shapes.sphere(Vector3(0.24, 0.16, 0.02), Blocks.material("#120d0a r0.95")), Vector3(0, 0.16, 0.107), _iron)
+	MadeModel.add(_iron, FIXTURES, "transformer")
+	_dead = part(Shapes.sphere(Vector3(0.25, 0.2, 0.012), Blocks.material("#120d0a r0.95")), Vector3(0.03, 0.17, 0.088), _iron)
 	_iron_handle = handle("Pull the dead transformer", Vector3(0.36, 0.42, 0.2), Vector3(-0.27, 0.38, 0.1), _use_transformer)
 	# The flasher: a drum with six brass tabs, each closing a contact once a turn.
 	_drum = pivot(DRUM)
@@ -157,12 +157,6 @@ func _build_box() -> void:
 		Captions.say(self, "The six lamps should come on from left to right.", 5.0))
 	_flasher.finished.connect(func() -> void: _mark.visible = false)
 	_flasher.pressed.connect(_on_flasher)
-
-
-func _transformer(parent: Node3D, paint: String) -> void:
-	rounded(Vector3(0.34, 0.32, 0.2), 0.02, Vector3(0, 0.16, 0), paint, parent)
-	for x: float in [-0.11, 0.11]:
-		cylinder(0.026, 0.07, Vector3(x, 0.35, 0), "#d9d2c0 r0.3", parent)
 
 
 func _use_transformer(player: Player) -> void:

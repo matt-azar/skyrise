@@ -301,3 +301,29 @@ func test_rome_field_birds_lamps_and_ghost() -> void:
 	game.player.yaw += PI
 	await wait_until(func() -> bool: return not ghost.is_here(), 12.0, "it to go")
 	check(ghost.gone, "the ghost is still about")
+
+
+func test_rome_field_fallen_lie_on_the_ground_and_off_the_ways() -> void:
+	await _enter()
+	var fallen := _prop("FieldFallen") as RomeFieldFallen
+	check(fallen.figures > 45, "only %d figures on the field" % fallen.figures)
+	var space := game.get_world_3d().direct_space_state
+	for node: Node in fallen.get_children():
+		var mesh := node as MeshInstance3D
+		if mesh == null or not String(mesh.name).contains("Far"):
+			continue
+		var at := mesh.global_position
+		var query := PhysicsRayQueryParameters3D.create(at + Vector3.UP * 1.5, at + Vector3.DOWN * 2.0, 1, [fallen.get_rid()])
+		var hit := space.intersect_ray(query)
+		check(not hit.is_empty() and absf((hit.position as Vector3).y - at.y) < 0.3, "%s doesn't lie on the ground" % mesh.name)
+	# Somebody can walk along the ways and stand where there is something to do.
+	var body := CylinderShape3D.new()
+	body.radius = 0.35
+	body.height = 1.2
+	var room := PhysicsShapeQueryParameters3D.new()
+	room.shape = body
+	room.collision_mask = 1
+	for at: Vector2 in [Vector2(1.2, 6.2), Vector2(4.6, 6.3), Vector2(8.6, 5.4), Vector2(11.0, 3.2), Vector2(11.7, 0.0), Vector2(11.6, -4.2), Vector2(12.2, -6.0), Vector2(14.2, -7.4), Vector2(15.9, -10.0), Vector2(6.0, 11.4), Vector2(10.2, 11.9), Vector2(14.0, 12.9), Vector2(14.0, 9.0), Vector2(15.6, 6.8), Vector2(13.4, 1.8), Vector2(10.9, -7.6)]:
+		room.transform.origin = Vector3(at.x, Building.elevation(33) + 1.0, at.y)
+		for found: Dictionary in space.intersect_shape(room):
+			check(found.collider != fallen, "somebody lies in the way at %s" % at)

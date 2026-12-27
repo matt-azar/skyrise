@@ -75,9 +75,10 @@ walls = [
     wall("cell_west", [12.5, -15], [12.5, -8], CONCRETE),
 ]
 # The control gallery looks down on the craft from the hangar's east end.
-flights = [stairs("gallery_stairs", -3.703, -14.1, -90, 1.2, GALLERY, 3.9, STEEL, rail=YELLOW)]
-landings = [landing("gallery", [0.2, -14.85, 3.95, -5.6], GALLERY, "plant_plate")]
-rails = [rail("gallery_edge", [0.25, -13.45], [0.25, -5.65], YELLOW, y=GALLERY), rail("gallery_end", [0.25, -5.65], [3.9, -5.65], YELLOW, y=GALLERY)]
+# Its stairs come down beside the big doors, clear of the opening, so the gallery steps back where they arrive.
+flights = [stairs("gallery_stairs", -3.103, -14.1, -90, 1.2, GALLERY, 3.9, STEEL, rail=YELLOW)]
+landings = [landing("gallery", [0.2, -13.45, 3.95, -5.6], GALLERY, "plant_plate"), landing("gallery_head", [0.8, -14.85, 3.95, -13.45], GALLERY, "plant_plate")]
+rails = [rail("gallery_corner", [0.25, -13.45], [0.8, -13.45], YELLOW, y=GALLERY), rail("gallery_edge", [0.25, -13.45], [0.25, -5.65], YELLOW, y=GALLERY), rail("gallery_end", [0.25, -5.65], [3.9, -5.65], YELLOW, y=GALLERY)]
 
 lights = [
     tubes("office_light", 0, 3.0, 2.9, 1.0, 6.5), tubes("office_light_south", 0, 5.8, 2.9, 0.8, 5.5),
@@ -97,7 +98,7 @@ parts = {"rooms": rooms, "walls": walls, "props": [], "lights": lights, "stairs"
 shots = [{"name": f"secret_lab_{id}", "level": 51, "at": [x, 1.67, z], "yaw": yaw, "pitch": pitch} for id, x, z, yaw, pitch in (
     ("office", 0, 2.0, 180, -4), ("way_in", 2.5, 3, 125, -6), ("airlock", -5.2, 6.6, 50, -4), ("west_passage", -19, -0.5, 270, 0), ("east_passage", 19, -0.5, 90, 0), ("arrival", -9, 0.6, 0, 8),
     ("hangar_west", -18.8, -3.4, 315, 8), ("hangar_east", 0, -3.2, 60, 10), ("under_gallery", -1, -7, 290, 0), ("physics", 4.8, -2.9, 290, -4), ("physics_east", 19.2, -2.9, 65, -4),
-    ("centrifuge", 11.7, -8.7, 40, -4), ("test_cell", 13.2, -8.7, 320, -4), ("signals", -10.2, 2, 125, -4), ("signals_back", -19.2, 8.6, 305, -4), ("crates", -10.2, 14.3, 65, -4),
+    ("centrifuge", 11.7, -8.7, 40, -4), ("test_cell", 13.2, -8.7, 320, -4), ("signals", -10.2, 2, 125, -4), ("signals_back", -19.0, 7.4, 290, -4), ("crates", -10.2, 14.3, 65, -4),
     ("briefing", -2.2, 14.2, 45, -4), ("observation", 3.9, 7.9, 120, -4), ("interview", 3.8, 14.4, 45, -4), ("colonel", 8.4, 7.9, 155, -4), ("canteen", 8.4, 6.7, 35, -4),
     ("life", 9.7, 2, 235, -4), ("life_back", 19.3, 8.3, 50, -4), ("specimens", 9.7, 9.7, 235, -4))]
 shots.append({"name": "secret_lab_gallery", "level": 51, "at": [2.6, GALLERY + 1.67, -7], "yaw": 80, "pitch": -12})
@@ -119,7 +120,7 @@ for area, props in kits.items():
     if props:
         wprops(f"lab_{area}", props, apart=True)
 stop(51, "Weights and Measures Annex", FLOOR_ID)
-wfloor(FLOOR_ID, H, *(parts.pop(key) for key in ("rooms", "walls", "props", "lights")), baseboard=None, faint_light={"color": "#c9c3b4", "energy": 0.12}, **parts)
+wfloor(FLOOR_ID, H, *(parts.pop(key) for key in ("rooms", "walls", "props", "lights")), baseboard="#25231f r0.55", faint_light={"color": "#c9c3b4", "energy": 0.12}, **parts)
 path = R / f"data/floors/{FLOOR_ID}.json" # Many busy rooms, so nothing behind a wall is drawn.
 path.write_text(path.read_text().replace(f'  "height": {H},\n', f'  "height": {H},\n  "walls_hide": true,\n', 1))
 views(sorted(shots, key=lambda view: "use" in view), "secret_lab_") # Stations left in use would spoil later pictures.

@@ -1,7 +1,5 @@
 extends GymRingProp
-## A doctor's scale. It weighs whoever steps on it, and what they carry.
-
-const POUNDS := 167.0
+## A doctor's scale. It weighs whoever steps on it.
 
 var _beam: Node3D
 var _big: Node3D
@@ -19,12 +17,11 @@ func _ready() -> void:
 	_small = pivot(Vector3(-0.15, 0.022, 0.034), _beam)
 	rounded(Vector3(0.018, 0.024, 0.026), 0.004, Vector3.ZERO, "chrome", _small)
 	_beam.rotation.z = 0.06
-	handle("Weigh yourself", Vector3(0.5, 0.9, 0.3), Vector3(0, 1.1, 0.02), func(by: Player) -> void: weigh(by))
+	handle("Weigh yourself", Vector3(0.5, 0.9, 0.3), Vector3(0, 1.1, 0.02), func(_player: Player) -> void: weigh())
 
 
-func weigh(by: Player) -> void:
-	var held := Hands.of(by).item
-	var pounds := POUNDS + (held.mass * 2.2 if held != null else 0.0)
+func weigh() -> void:
+	var pounds := Player.POUNDS
 	Facts.put("gym.weight", pounds)
 	sound(S + "scale", Vector3(0, 1.4, 0), -4.0)
 	var tween := create_tween().set_trans(Tween.TRANS_SINE)
@@ -33,10 +30,7 @@ func weigh(by: Player) -> void:
 	for swing: float in [-0.05, 0.03, -0.015, 0.0]:
 		tween.tween_property(_beam, "rotation:z", swing, 0.28)
 	await tween.finished
-	var words_now := "%d pounds, with shoes." % roundi(pounds)
-	if held != null:
-		words_now = "%d pounds, with shoes and the %s." % [roundi(pounds), held.title.to_lower()]
-	tell(words_now, 4.0)
+	tell("%d pounds, with shoes." % pounds, 4.0)
 	GymClub.tell(self, &"weighed", {"pounds": pounds})
 	await get_tree().create_timer(3.0).timeout
 	var back := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)

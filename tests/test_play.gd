@@ -12,7 +12,7 @@ func test_walk_call_and_ride() -> void:
 	Input.action_release(&"forward")
 	check(absf(player.global_position.x - start.x) < 0.2, "drifted while walking forward")
 	check(game.elevator.is_shut(), "the elevator should wait for a call")
-	await _use_button("Call elevator")
+	await use(game.elevator.get_node(^"CallButton/Button") as Interactable, "the call button")
 	await wait_until(game.elevator.is_open, 5.0, "the doors")
 	await look_at_point(game.elevator.global_position + Vector3.UP * 1.67)
 	Input.action_press(&"forward")
@@ -269,9 +269,24 @@ func test_pause_stops_the_player() -> void:
 	check(not get_tree().paused, "Esc should resume")
 
 
-func _use_button(prompt: String) -> void:
-	for node: Node in game.elevator.get_children():
-		if node is Interactable and (node as Interactable).prompt == prompt:
-			await use(node as Interactable, prompt)
-			return
-	check(false, "no button: " + prompt)
+## The panel says where the elevator goes from the press of the button. Only the sign over
+## the door counts the floors on the way.
+func test_panel_shows_where_it_goes() -> void:
+	await start_game()
+	game.player.place(Vector3(0, 0.02, -0.2), PI, 0.0)
+	await physics_frames(3)
+	var panel := game.elevator.get_node(^"Panel") as ElevatorPanel
+	panel.go_somewhere_new()
+	var goal := game.elevator.destination
+	var wanted := Building.label_of(goal)
+	var big := panel.get(&"_big") as Label3D
+	var over_door := game.elevator.get_node(^"CabSign/Label") as Label3D
+	equal(big.text, wanted, "the panel at once")
+	equal(over_door.text, "L", "the sign over the door at once")
+	var seen := {}
+	while game.elevator.destination != 0:
+		seen[big.text] = true
+		await get_tree().process_frame
+	equal(seen.keys(), [wanted], "what the panel showed on the way")
+	equal(game.elevator.level, goal, "level after the ride")
+	equal(over_door.text, wanted, "the sign over the door at the end")

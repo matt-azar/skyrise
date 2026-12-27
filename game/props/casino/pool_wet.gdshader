@@ -8,12 +8,10 @@ uniform float scales = 0.0; // Fish scales, for the mermaid's tail
 
 varying vec3 world;
 varying vec3 way;
-varying vec3 own;
 
 void vertex() {
 	world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	way = normalize(MODEL_NORMAL_MATRIX * NORMAL);
-	own = VERTEX;
 }
 
 void fragment() {
@@ -21,8 +19,8 @@ void fragment() {
 	vec3 eye = CAMERA_POSITION_WORLD - vec3(0.0, ground, 0.0);
 	vec3 normal = normalize(way);
 	vec3 color = COLOR.rgb;
-	if (scales > 0.0 && COLOR.a < 0.05) {
-		vec2 p = vec2(atan(own.x, own.z) * 4.5, own.y * 42.0);
+	if (scales > 0.0 && UV.x > -0.5) { // UV counts scales around and along. What has none is below zero.
+		vec2 p = UV;
 		p.x += step(1.0, mod(p.y, 2.0)) * 0.5;
 		vec2 in_scale = vec2(fract(p.x) - 0.5, fract(p.y));
 		color *= 0.65 + 0.6 * smoothstep(0.55, 0.40, length(in_scale * vec2(1.0, 0.75)));

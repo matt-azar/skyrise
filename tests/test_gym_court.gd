@@ -25,6 +25,27 @@ func test_gym_court_shots_go_in() -> void:
 		court.remove(ball)
 
 
+## The painted lines and what the score calls them.
+func test_gym_court_lines() -> void:
+	var court := await _enter()
+	var hoop := court.hoops[0]
+	for spot: Array in [[Vector2(0, 6.4), true], [Vector2(0, 6.0), false], [Vector2(3.6, 1.0), false], [Vector2(4.1, 0.0), true], [Vector2(-4.1, 3.0), true], [Vector2(3.0, 5.6), true]]:
+		equal(court.is_three(hoop, hoop.in_world(Vector3(spot[0].x, -hoop.height, spot[0].y))), spot[1], "three points from %s" % spot[0])
+	for spot: Vector2 in GymCourt.SPOTS:
+		check(absf(spot.x) < 4.45, "VISITOR shoots from outside the lines")
+	var maple := game.floors.floor_root.get_node(^"Generated/Rooms/S1Court/Floor") as MeshInstance3D
+	var paint := maple.get_surface_override_material(0) as ShaderMaterial
+	check(paint != null, "the court is not painted")
+	if paint == null:
+		return
+	var code := paint.shader.code # The shader's own numbers must be the script's.
+	check(code.contains("const float THREE = %s;" % GymCourt.THREE) and code.contains("const float CORNER = %s;" % GymCourt.CORNER), "the three-point line is painted elsewhere")
+	check(absf(11.215 - 7.0 - GymCourt.FREE_THROW) < 0.03 and code.contains("const float FREE = 7.0;"), "the free throw line is painted elsewhere")
+	for end: GymHoop in court.hoops:
+		check(absf(absf(court.to_local(end.rim()).z) - 11.215) < 0.01, "the arcs are not round the hoop")
+	check(not (game.floors.floor_root.get_node(^"Generated/Props/S1CourtMarkings/Model") as Node3D).visible, "the old lines show through")
+
+
 func test_gym_court_misses() -> void:
 	var court := await _enter()
 	var hoop := court.hoops[0]

@@ -345,9 +345,8 @@
       {"size": [0.02, 0.02, 0.02], "at": [0, 1.3, 0.02], "material": "none"}
     ]},
     "haunted_trade_back_apples": {"script": "res://game/props/haunted/trade/apples.gd", "boxes": [
-      {"size": [0.33, 0.3, 0.33], "at": [0, 0, 0], "material": "#a8845a r0.75", "solid": false, "shape": "lathe", "points": [[0, 0], [0.13, 0], [0.165, 0.3], [0.155, 0.3], [0.125, 0.02], [0, 0.02]]},
-      {"size": [0.316, 0.025, 0.316], "at": [0, 0.14, 0], "material": "haunted_iron", "solid": false, "shape": "lathe", "points": [[0.148, 0], [0.153, 0], [0.158, 0.025], [0.15, 0.025]]},
-      {"size": [0.286, 0.025, 0.286], "at": [0, 0.03, 0], "material": "haunted_iron", "solid": false, "shape": "lathe", "points": [[0.135, 0], [0.14, 0], [0.143, 0.025], [0.136, 0.025]]},
+      {"size": [0.33536, 0.3, 0.336], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/evening_things/evening_things.glb", "only": "barrel_open", "fit": [0.52901, 0.34091, 0.53001]},
+      {"size": [0.336, 0.28664, 0.33418], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/evening_things/evening_things.glb", "only": "barrel_open__2", "fit": [0.52901, 0.34091, 0.53001]},
       {"size": [0.28, 0.3, 0.28], "at": [0, 0, 0], "material": "none"}
     ]},
     "haunted_trade_back_lantern": {"models": [{"scene": "res://art/models/wooden_lantern_01/wooden_lantern_01.gltf", "at": [0, 2.1, 0]}], "boxes": [

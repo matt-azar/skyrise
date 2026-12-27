@@ -1,7 +1,7 @@
 class_name LabHangarScale
 extends Prop
 ## The floor scale. It weighs what the crane sets on it, and shows how much of that
-## weight the lifting field has taken away. It hardly notices the player.
+## weight the lifting field has taken away. A person moves its needle a little.
 
 const HEIGHT := 0.045
 const PLATFORM := Rect2(-17.35, -11.35, 1.5, 1.5) # On the plan
@@ -16,10 +16,7 @@ var _rest := 0.0
 func _ready() -> void:
 	var face := pivot(Vector3(-0.98, 1.36, 0))
 	face.rotation_degrees = Vector3(0, 90, 0)
-	var made := BowlingAssembly.new()
-	made.lathe([Vector2(0.27, 0), Vector2(0.27, 0.1), Vector2(0.25, 0.12), Vector2(0.235, 0.12), Vector2(0.235, 0.105), Vector2(0, 0.105)], Vector3(0, 0, -0.105), LabHangarKit.SAND, Vector3(90, 0, 0), 32)
-	part(made.build(), Vector3.ZERO, face)
-	LabHangarKit.faces(face, [["scale", Vector2(0.33, 0.33), Vector3(0, 0, 0.004)]])
+	LabHangarKit.faces(face, [["scale", Vector2(0.33, 0.33), Vector3(0, 0, 0.004), Vector3.ZERO, true]])
 	_needle = LabHangarKit.needle(face, Vector2.ZERO, 0.165, 0.0)
 	handle("Tap the dial", Vector3(0.5, 0.5, 0.2), Vector3(0, 0, 0.04), func(_player: Player) -> void:
 		sound("plant_gauge_tap", Vector3(-0.9, 1.4, 0), -8.0)
@@ -40,7 +37,7 @@ func _process(delta: float) -> void:
 		return
 	var goal := wanted()
 	if goal == 0.0 and _is_stood_on():
-		goal = 0.004
+		goal = Player.POUNDS / 2000.0
 	if absf(goal - shown) < 0.0005:
 		_rest = 0.25
 		return

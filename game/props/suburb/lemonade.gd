@@ -11,7 +11,6 @@ var paid := false
 var _jar: Node3D
 var _pile: Node3D
 var _count: Label3D
-var _juice: MeshInstance3D
 var _pitcher: Interactable
 var _pour: AudioStreamPlayer3D
 
@@ -25,10 +24,7 @@ func _ready() -> void:
 	_count = words("", 0.05, Vector3(0.0, 1.33, 0.312), Color("#b3322c"), "hand")
 	# The pitcher, and what is left in it.
 	part(SuburbKit.mesh("street/lemonade", "pitcher"), Vector3(-0.02, 0.78, 0)).rotation.y = PI
-	_juice = lathe([Vector2(0, 0), Vector2(0.056, 0), Vector2(0.068, 0.03), Vector2(0.069, 0.055), Vector2(0.063, 0.115), Vector2(0.06, 0.13), Vector2(0, 0.13)], Vector3(-0.02, 0.785, 0), "#ecd66a r0.1 a0.8")
-	for i: int in 3:
-		var slice := part(SuburbKit.mesh("street/lemonade", "slice"), Vector3(-0.04 + 0.03 * i, 0.905 - 0.012 * i, 0.02 * (i % 2)))
-		slice.rotation = Vector3(0.4 * i, 0, 0.5)
+	part(SuburbKit.mesh("street/lemonade", "full"), Vector3(-0.02, 0.78, 0))
 	for i: int in 6:
 		part(SuburbKit.mesh("street/lemonade", "cup"), Vector3(-0.4, 0.78 + 0.014 * i, 0.06))
 	_pitcher = handle("Pour a cup of lemonade", Vector3(0.62, 0.3, 0.26), Vector3(-0.18, 0.9, 0.02), _serve)

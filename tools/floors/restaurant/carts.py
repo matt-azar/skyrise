@@ -185,7 +185,7 @@ def at(prop_, **k):
 
 VIEWS = [
     {"name": "west", "at": [-6.6, 1.67, 9.0], "yaw": 18, "pitch": -8}, {"name": "east", "at": [6.2, 1.67, 9.2], "yaw": 0, "pitch": -8},
-    {"name": "duck_front", "at": [-9.3, 1.67, 7.75], "yaw": 5, "pitch": -14}, {"name": "sweets_front", "at": [7.35, 1.67, 7.35], "yaw": 0, "pitch": -28},
+    {"name": "duck_front", "at": [-9.3, 1.67, 7.45], "yaw": 5, "pitch": -14}, {"name": "sweets_front", "at": [7.35, 1.67, 7.35], "yaw": 0, "pitch": -28},
     {"name": "sweets_close", "at": [7.35, 1.6, 6.95], "yaw": 0, "pitch": -40},
     {"name": "book", **at("CartsBook")},
     {"name": "book_far", "at": [-7.6, 1.67, 7.3], "yaw": 5, "pitch": -16},

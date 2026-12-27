@@ -935,14 +935,13 @@
       {"shape": "model", "scene": "res://art/models/casino_things/casino_things.gltf", "only": "TowelTurquoise", "size": [0.355, 0.07742, 0.32699], "at": [0.2, 0.679, 0.01], "material": "none", "solid": false, "turn": [0, -1.5, 0]},
       {"shape": "model", "scene": "res://art/models/casino_things/casino_things.gltf", "only": "TowelCream", "size": [0.355, 0.07742, 0.32699], "at": [0.2, 0.756, 0.01], "material": "none", "solid": false, "turn": [0, 1, 0]}
     ]},
-    "casino_pool_ice": {"merge": true, "script": "res://game/props/casino/pool_ice.gd", "boxes": [
+    "casino_pool_ice": {"script": "res://game/props/casino/pool_ice.gd", "boxes": [
       {"size": [0.9, 0.95, 0.6], "at": [0, 0, 0], "material": "none"},
       {"size": [0.86, 0.6, 0.3], "at": [0, 0.92, -0.13], "material": "none"},
-      {"size": [0.86, 0.9, 0.56], "at": [0, 0, 0], "material": "#ecdcb6 r0.35", "radius": 0.05, "solid": false},
-      {"size": [0.9, 0.05, 0.6], "at": [0, 0.9, 0], "material": "chrome", "radius": 0.02, "solid": false},
-      {"size": [0.86, 0.55, 0.3], "at": [0, 0.95, -0.13], "material": "#2fa39b r0.35", "radius": 0.05, "solid": false},
-      {"size": [0.3, 0.3, 0.02], "at": [-0.2, 1.08, 0.025], "material": "#bfe6ea r0.1 g0.5", "solid": false},
-      {"size": [0.7, 0.1, 0.02], "at": [0, 0.72, 0.285], "material": "#c8452f r0.45", "solid": false}
+      {"size": [0.865, 1.472, 0.865], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/casino_fixtures/casino_fixtures.glb", "only": "ice_machine"},
+      {"size": [0.78, 1.322953, 0.78], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/casino_fixtures/casino_fixtures.glb", "only": "ice_machine__2"},
+      {"size": [0.9, 1.478, 0.9], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/casino_fixtures/casino_fixtures.glb", "only": "ice_machine__3"},
+      {"size": [0.256, 1.433741, 0.256], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/casino_fixtures/casino_fixtures.glb", "only": "ice_machine__4"}
     ]},
     "casino_pool_radio": {"script": "res://game/props/casino/pool_radio.gd", "boxes": [
       {"size": [0.24, 0.15, 0.07], "at": [0, 0, 0], "material": "#d8573c r0.35", "radius": 0.02, "solid": false},

@@ -36,16 +36,10 @@ func restore(state: Variant) -> void:
 	fortunes = int(state[1] if state is Array else state) # Older saves keep a list.
 
 
-## What the scale says now, with whatever the player carries.
-func pounds() -> int:
-	var held := Hands.carried(self)
-	return int(Lobby.data().weight) + (roundi(held.mass * 2.2046) if held != null else 0)
-
-
 func _step_on() -> void:
 	sound("scale_drop", Vector3(0, 0.1, 0.2), -4.0, 0.8)
 	create_tween().tween_property(_tread, "position:y", -0.008, 0.1)
-	_swing(float(pounds()))
+	_swing(Player.POUNDS)
 
 
 func print_fortune() -> void:
@@ -75,7 +69,7 @@ func _slip() -> Held:
 	var slip := Held.new(&"fortune", "Fortune", Vector3(0.085, 0.004, 0.13))
 	box(Vector3(0.085, 0.0008, 0.13), Vector3(0, 0.0004, 0), "#efe6cc r0.9", slip)
 	box(Vector3(0.079, 0.0002, 0.0012), Vector3(0, 0.0009, -0.03), Lobby.GREEN, slip)
-	for line: Array in [["YOUR WEIGHT", 0.0065, -0.056, "sign"], ["%d lb" % pounds(), 0.018, -0.042, "bold"], [said[fortunes % said.size()], 0.0098, 0.014, "serif"], [Lobby.today(), 0.0055, 0.058, "typed"]]:
+	for line: Array in [["YOUR WEIGHT", 0.0065, -0.056, "sign"], ["%d lb" % Player.POUNDS, 0.018, -0.042, "bold"], [said[fortunes % said.size()], 0.0098, 0.014, "serif"], [Lobby.today(), 0.0055, 0.058, "typed"]]:
 		var label := words(line[0], line[1], Vector3(0, 0.0012, line[2]), Color("1b3a2c"), line[3], slip)
 		label.rotation.x = -PI / 2.0
 		label.width = 0.074 / label.pixel_size

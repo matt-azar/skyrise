@@ -11,18 +11,7 @@ func _ready() -> void:
 	_bottle = Held.new(&"lab_extinguisher", "Fire extinguisher", Vector3(0.2, 0.55, 0.2))
 	_bottle.verb = "Squeeze"
 	_bottle.pose = Transform3D(Basis(Vector3.UP, -PI / 2.0), Vector3(0.26, -0.62, -0.55))
-	var made := BowlingAssembly.new()
-	made.lathe([Vector2(0.07, 0), Vector2(0.08, 0.01), Vector2(0.08, 0.4), Vector2(0.06, 0.46), Vector2(0.025, 0.48), Vector2(0.025, 0.52), Vector2(0, 0.52)], Vector3.ZERO, "#8c2a20 r0.35", Vector3.ZERO, 22)
-	made.box(Vector3(0.02, 0.012, 0.14), Vector3(0, 0.55, 0.03), LabHangarKit.STEEL, Vector3(-12, 0, 0))
-	made.box(Vector3(0.02, 0.012, 0.12), Vector3(0, 0.525, 0.03), LabHangarKit.STEEL)
-	made.tube([Vector3(0.02, 0.5, 0), Vector3(0.1, 0.48, 0), Vector3(0.115, 0.3, 0.02), Vector3(0.1, 0.16, 0.02)], 0.011, LabHangarKit.RUBBER, 7)
-	made.lathe([Vector2(0.01, 0), Vector2(0.026, 0.1), Vector2(0.022, 0.1), Vector2(0, 0.02)], Vector3(0.1, 0.16, 0.02), LabHangarKit.BAKELITE, Vector3(180, 0, 0), 12)
-	made.rounded(Vector3(0.1, 0.13, 0.006), 0.002, Vector3(0, 0.25, 0.078), "#e6dfc9 r0.9")
-	made.text("FIRE", 0.05, Vector3(0, 0.27, 0.082), "#8c2a20 r0.9", "bold")
-	made.text("10 LB", 0.03, Vector3(0, 0.22, 0.082), "#8c2a20 r0.9", "bold")
-	var mesh := MeshInstance3D.new()
-	mesh.mesh = made.build()
-	_bottle.add_child(mesh)
+	LabHangarKit.model(_bottle, "bottle")
 	_cloud = CPUParticles3D.new()
 	_cloud.emitting = false
 	_cloud.amount = 24

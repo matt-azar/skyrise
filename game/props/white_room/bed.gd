@@ -10,7 +10,7 @@ const BREATH := 4.6 # Seconds.
 var asleep := false
 
 var _bed: WhiteRoomLying
-var _cover: MeshInstance3D
+var _cover: Node3D
 var _shape: MeshInstance3D
 var _slept_in := false
 var _time := 0.0
@@ -19,13 +19,9 @@ var _dark: CanvasLayer
 
 func _ready() -> void:
 	middle = Vector3(0, TOP, 0)
-	var quilt := "#6f8f78 r0.8"
-	_cover = rounded(Vector3(1.98, 0.09, 1.42), 0.04, Vector3(0, TOP + 0.02, 0.32), quilt)
-	for side: float in [-1.0, 1.0]:
-		rounded(Vector3(0.03, 0.34, 1.42), 0.012, Vector3(side * 0.99, TOP - 0.13, 0.32), quilt)
-	rounded(Vector3(1.99, 0.03, 0.26), 0.014, Vector3(0, TOP + 0.075, -0.3), "#eef0ec r0.85")
+	_cover = part(WhiteRoomMeshes.made("cover"), Vector3.ZERO)
 	# Whoever lies here is only a shape under the cover.
-	_shape = part(_sleeper(Blocks.material(quilt)), Vector3(-0.42, TOP + 0.03, 0.28))
+	_shape = part(WhiteRoomMeshes.made("sleeper"), Vector3(-0.42, TOP + 0.03, 0.28))
 	_bed = WhiteRoomLying.new()
 	_bed.name = "Station"
 	_bed.prompt = "Lie down"
@@ -70,15 +66,6 @@ func _process(delta: float) -> void:
 
 func _show_sleeper(now: bool) -> void:
 	_shape.visible = now
-
-
-func _sleeper(material: Material) -> Mesh:
-	var tool := SurfaceTool.new()
-	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	tool.set_material(material)
-	for lump: Array in [[Vector3(0.52, 0.4, 0.66), Vector3(0, 0.03, -0.3)], [Vector3(0.44, 0.32, 0.8), Vector3(0.02, 0.03, 0.12)], [Vector3(0.34, 0.24, 0.8), Vector3(0.0, 0.02, 0.42)], [Vector3(0.24, 0.3, 0.2), Vector3(0.0, 0.02, 0.62)]]:
-		tool.append_from(Shapes.sphere(lump[0], material, 20), 0, Transform3D(Basis.IDENTITY, lump[1]))
-	return tool.commit()
 
 
 func _lie_down() -> void:

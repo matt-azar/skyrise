@@ -1,6 +1,7 @@
 """The cold larder, Old Gaspard's: white tile, zinc, marble and oak, ice in sawdust, and what
 a sailor keeps. Scripts are in game/props/restaurant/larder/."""
 from kit import *
+from made_things import oak_barrel, stored
 
 NICKEL, BRASS, MARBLE = "#c9c8c2 r0.22 m0.95", "#b08a45 r0.34 m0.85", "hotel_marble_white"
 ICE, SAWDUST, COLD = "#d2e8ef r0.06 a0.62", "#c79a5e r0.95", "#7fb0ac r0.45"
@@ -23,11 +24,7 @@ def apron(w, y, z, mat=BRASS):
 
 def crate(w, d, h, x=0, y=0, z=0):
     """An open crate of slats."""
-    each = h / 3
-    parts = [b(w, 0.012, d, x, y, z, CRATE)]
-    for k in range(3):
-        parts += [b(w, each - 0.012, 0.012, x, y + 0.006 + k * each, z + j * d / 2, CRATE) for j in (-1, 1)] + [b(0.012, each - 0.012, d, x + i * w / 2, y + 0.006 + k * each, z, CRATE) for i in (-1, 1)]
-    return parts + [b(0.03, h, 0.03, x + i * (w / 2 - 0.018), y, z + j * (d / 2 - 0.018), CRATE) for i in (-1, 1) for j in (-1, 1)]
+    return stored("slat_crate", w, h, d, x, y, z, kit="evening_things")
 
 
 def oyster_bench():
@@ -298,8 +295,7 @@ def drain():
 
 
 def cask():
-    parts = [lathe([[0, 0], [0.2, 0], [0.235, 0.14], [0.25, 0.32], [0.235, 0.5], [0.2, 0.64], [0.185, 0.64], [0.185, 0.6], [0, 0.6]], 0, 0, 0, "#7a4f2a r0.8")]
-    parts += [lathe([[r, 0], [r + 0.006, 0.003], [r + 0.006, 0.032], [r, 0.035]], 0, y, 0, IRON) for y, r in ((0.06, 0.216), (0.18, 0.242), (0.42, 0.242), (0.54, 0.222))]
+    parts = oak_barrel(0.25, 0.64, open_top=True)
     return prop(parts + [hit(0.46, 0.62, 0.46, 0, 0, 0)], merge=True, script="restaurant/larder/pile")
 
 

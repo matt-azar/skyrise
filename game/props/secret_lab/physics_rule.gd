@@ -25,13 +25,13 @@ func _ready() -> void:
 	rounded(Vector3(WIDE + 0.03, 0.037, 0.02), 0.004, Vector3(0, 0.0435, 0.001), "#d9cfae r0.5", top)
 	rounded(Vector3(WIDE + 0.03, 0.037, 0.02), 0.004, Vector3(0, -0.0435, 0.001), "#d9cfae r0.5", top)
 	for side: float in [-1.0, 1.0]:
-		rounded(Vector3(0.022, 0.128, 0.026), 0.003, Vector3(side * (WIDE / 2.0 + 0.014), 0, 0.001), "#b9bcbd r0.3 m0.9", top)
+		rounded(Vector3(0.022, 0.128, 0.026), 0.003, Vector3(side * (WIDE / 2.0 + 0.014), 0, 0.001), "lab_aluminum", top)
 	_slide = pivot(Vector3.ZERO, top)
 	rounded(Vector3(WIDE, 0.05, 0.016), 0.002, Vector3.ZERO, "#e4dabb r0.5", _slide)
 	LabPhysicsKit.panel(self, "rule_slide", WIDE, Vector3(0, 0, 0.0095), _slide)
 	_glass = pivot(Vector3(0, 0, 0.018), top)
 	for y: float in [-0.07, 0.07]:
-		rounded(Vector3(0.075, 0.012, 0.012), 0.003, Vector3(0, y, -0.002), "#b9bcbd r0.3 m0.9", _glass)
+		rounded(Vector3(0.075, 0.012, 0.012), 0.003, Vector3(0, y, -0.002), "lab_aluminum", _glass)
 	box(Vector3(0.0009, 0.132, 0.0006), Vector3.ZERO, "#c0281e r0.5", _glass)
 	box(Vector3(0.07, 0.13, 0.001), Vector3(0, 0, -0.001), "#dfe8e6 r0.05 a0.12", _glass)
 	_station = station("Use the slide rule", "[A] [D]  Slide      [W] [S]  Move the glass      Hold [Space]  Slowly      [Esc]  Step back",

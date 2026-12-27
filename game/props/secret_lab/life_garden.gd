@@ -34,7 +34,7 @@ func _ready() -> void:
 	remember()
 	for i: int in POTS:
 		var at := _pot_at(i)
-		part(_pot_mesh(), at)
+		model("pot", at)
 		_soil.append(cylinder(0.082, 0.006, at + Vector3(0, 0.128, 0), "#4a3426 r1.0"))
 		_plants.append(pivot(at + Vector3(0, 0.13, 0)))
 		_unseen.append(0.0)
@@ -46,7 +46,7 @@ func _ready() -> void:
 		packet.visibility_range_end = 0.0
 		handle("Take seeds: packet %d" % (i + 1), Vector3(0.14, 0.13, 0.1), PACKETS + Vector3(i * 0.16, 0, 0.02), func(player: Player) -> void: _take_seeds(player, i))
 	_can = pivot(CAN)
-	part(_can_mesh(), Vector3.ZERO, _can)
+	model("watering_can", Vector3.ZERO, _can)
 	handle("Take the watering can", Vector3(0.3, 0.26, 0.24), CAN + Vector3(0, 0.12, 0), _take_can)
 	_stream = Ironwork.puffs(self, Vector3.ZERO, 26, 0.45, 0.012, Color(0.75, 0.87, 0.95, 0.8))
 	pots[1] = [3, 2, 0.6, 1.2] # Somebody has begun.
@@ -58,26 +58,6 @@ func _ready() -> void:
 
 static func _pot_at(i: int) -> Vector3:
 	return Vector3(-1.05 + i * STEP, TOP, 0.12)
-
-
-static func _pot_mesh() -> ArrayMesh:
-	const KEY := "lab life pot"
-	if Ironwork.has(KEY):
-		return Ironwork.kept(KEY)
-	return Ironwork.join([[Ironwork.spun([Vector2(0, 0.004), Vector2(0.062, 0), Vector2(0.066, 0.004), Vector2(0.085, 0.11), Vector2(0.094, 0.112), Vector2(0.096, 0.14), Vector2(0.09, 0.143), Vector2(0.086, 0.13)], "#a8644a r0.9", 16), Vector3.ZERO],
-			[Ironwork.spun([Vector2(0, 0), Vector2(0.09, 0), Vector2(0.104, 0.014), Vector2(0.1, 0.015), Vector2(0.088, 0.004), Vector2(0, 0.004)], "#a8644a r0.9", 16), Vector3.ZERO],
-			[Ironwork.box(Vector3(0.05, 0.035, 0.002), 0.0, "#e6dfc9 r0.9"), Transform3D(Basis(Vector3.RIGHT, -0.18), Vector3(0, 0.07, 0.081))]], KEY)
-
-
-static func _can_mesh() -> ArrayMesh:
-	const KEY := "lab life can"
-	if Ironwork.has(KEY):
-		return Ironwork.kept(KEY)
-	var tin := "#31506b r0.4 m0.2"
-	return Ironwork.join([[Ironwork.spun([Vector2(0, 0), Vector2(0.075, 0), Vector2(0.078, 0.006), Vector2(0.07, 0.14), Vector2(0.06, 0.15), Vector2(0.056, 0.15), Vector2(0.066, 0.135), Vector2(0, 0.12)], tin, 22), Vector3.ZERO],
-			[Shapes.tube(PackedVector3Array([Vector3(-0.06, 0.03, 0), Vector3(-0.12, 0.09, 0), Vector3(-0.17, 0.17, 0)]), 0.011, Blocks.material(tin), 9), Vector3.ZERO],
-			[Ironwork.spun([Vector2(0, 0), Vector2(0.012, 0), Vector2(0.03, 0.03), Vector2(0, 0.034)], tin, 14), Transform3D(Basis(Vector3.BACK, 0.55), Vector3(-0.168, 0.165, 0))],
-			[Shapes.tube(PackedVector3Array([Vector3(0.066, 0.03, 0), Vector3(0.125, 0.05, 0), Vector3(0.135, 0.11, 0), Vector3(0.1, 0.17, 0), Vector3(0.02, 0.19, 0), Vector3(-0.04, 0.15, 0)]), 0.007, Blocks.material(tin), 8), Vector3.ZERO]], KEY)
 
 
 func capture() -> Variant:
@@ -109,9 +89,7 @@ func _take_can(player: Player) -> void:
 		return
 	var held := Held.new(&"lab_life_can", "Watering can", Vector3(0.2, 0.2, 0.16))
 	held.pose = Transform3D(Basis(Vector3.UP, -1.1), Vector3(0.22, -0.34, -0.5))
-	var mesh := MeshInstance3D.new()
-	mesh.mesh = _can_mesh()
-	held.add_child(mesh)
+	model("watering_can", Vector3.ZERO, held)
 	Hands.of(player).take(held)
 	_can.hide()
 	sound("lab_life_can", CAN, -12.0, 0.8)

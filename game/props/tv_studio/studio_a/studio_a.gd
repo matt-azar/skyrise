@@ -2,6 +2,7 @@ class_name StudioA
 ## The small things people carry around the news studio, and what they share.
 
 const CHROMA := Color("#18b03a")
+const STUDIO := "res://art/models/studio_things/studio_things.glb"
 const TEA := "res://art/models/tea_set_01/tea_set_01.gltf"
 ## Things close in front of the news cameras draw on this layer only, so the
 ## cameras can shoot through them. The player sees every layer.
@@ -116,11 +117,7 @@ void fragment() {
 
 static func sandbag() -> Node3D:
 	var root := Node3D.new()
-	for side: float in [-1.0, 1.0]:
-		var bag := _part(root, Shapes.sphere(Vector3(0.22, 0.13, 0.25), Blocks.material("#c9652a r0.95"), 14), Vector3(side * 0.095, 0.062, 0))
-		bag.rotation.z = side * -0.12
-	_part(root, Blocks.rounded_mesh(Vector3(0.07, 0.03, 0.2), 0.012, "#a85220 r0.95"), Vector3(0, 0.09, 0))
-	_part(root, Shapes.tube(PackedVector3Array([Vector3(-0.07, 0.11, 0), Vector3(-0.05, 0.16, 0), Vector3(0.05, 0.16, 0), Vector3(0.07, 0.11, 0)]), 0.009, Blocks.material("#121316 r0.9")), Vector3.ZERO)
+	MadeModel.add(root, STUDIO, "sandbag", Vector3.ZERO, Vector3.ZERO, 0.92)
 	return root
 
 
@@ -249,16 +246,7 @@ static func _headset() -> Held:
 	var held := Held.new(&"tv_headset", "Headset", Vector3(0.18, 0.1, 0.2))
 	held.verb = "Listen"
 	held.data = {"heard": 0}
-	var band := PackedVector3Array()
-	for i: int in 13:
-		var angle := PI * i / 12.0
-		band.append(Vector3(cos(angle) * 0.078, 0.03, -sin(angle) * 0.1))
-	_part(held, Shapes.tube(band, 0.006, Blocks.material("#121316 r0.5")), Vector3.ZERO)
-	for side: float in [-1.0, 1.0]:
-		_part(held, Blocks.rounded_mesh(Vector3(0.028, 0.06, 0.072), 0.012, "#121316 r0.9"), Vector3(side * 0.066, 0.03, 0.012))
-		_part(held, Blocks.rounded_mesh(Vector3(0.016, 0.05, 0.06), 0.007, "#c9652a r0.4"), Vector3(side * 0.086, 0.03, 0.012))
-	_part(held, Shapes.tube(PackedVector3Array([Vector3(-0.09, 0.03, 0.03), Vector3(-0.08, 0.022, 0.09), Vector3(-0.03, 0.018, 0.12)]), 0.0035, Blocks.material("#8a8f94 r0.4 m1")), Vector3.ZERO)
-	_part(held, Shapes.sphere(Vector3(0.026, 0.018, 0.02), Blocks.material("#121316 r0.95")), Vector3(-0.025, 0.018, 0.121))
+	MadeModel.add(held, STUDIO, "headset_flat")
 	held.pose = Transform3D(Basis.from_euler(Vector3(0.7, 0.3, 0)), Vector3(0.18, -0.26, -0.45))
 	held.on_use = func(_player: Player) -> void:
 		var voice := held.get_node_or_null(^"Voice") as Voice

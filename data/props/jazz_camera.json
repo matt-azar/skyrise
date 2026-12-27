@@ -243,8 +243,7 @@
       {"size": [0.5, 0.05, 0.36], "at": [-0.6, 0.298, 0], "material": "#e6dabd r0.8", "radius": 0.004, "turn": [0, -1, 0], "solid": false},
       {"size": [0.5, 0.05, 0.36], "at": [-0.6, 0.351, 0], "material": "#18203f r0.8", "radius": 0.004, "turn": [0, 1, 0], "solid": false},
       {"size": [0.5, 0.05, 0.36], "at": [-0.6, 0.404, 0], "material": "#8f7a52 r0.9", "radius": 0.004, "turn": [0, 3, 0], "solid": false},
-      {"size": [0.36, 0.24, 0.34], "at": [0.1, 0.245, 0], "material": "#8f7a52 r0.9", "radius": 0.005, "solid": false},
-      {"size": [0.34, 0.002, 0.004], "at": [0.1, 0.42, 0.171], "material": "#1b1613 r0.8", "solid": false},
+      {"size": [0.36, 0.24, 0.34], "at": [0.1, 0.245, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "carton_folded", "fit": [0.90909, 0.76031, 1.07595]},
       {"size": [0.12, 0.6, 0.12], "at": [0.65, 0.02, 0.02], "material": "#d9d2be r0.9", "turn": [0, 0, 90], "solid": false, "shape": "lathe", "points": [[0, 0], [0.06, 0], [0.06, 0.6], [0, 0.6]], "sides": 18},
       {"size": [0.012, 0.004, 0.3], "at": [-0.27, 0.78, 0], "material": "#c9c8c4 r0.25 m1", "turn": [0, 8, 0], "solid": false}
     ]},

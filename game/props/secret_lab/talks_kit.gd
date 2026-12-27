@@ -3,15 +3,16 @@ class_name LabTalksKit
 ## labels from one sheet, joined meshes, tape reels and a few turned shapes.
 
 const PRINTS := "res://data/secret_lab/talks_prints.json"
+const MODELS := "res://art/models/lab_talks/lab_talks.glb" # From tools/secret_lab/talks_models.py
 const WORDS := "res://data/secret_lab/talks_interview.json"
 const SHEET := "lab_talks_prints"
 
-const IVORY := "#e4dfcd r0.5"
+const IVORY := "lab_ivory"
 const SAND := "#b7a27c r0.45"
 const STONE := "#8d8b80 r0.55"
-const ALUMINUM := "#b9bcbd r0.35 m0.85"
-const STEEL := "#7f8486 r0.4 m0.8"
-const DARK := "#26282a r0.6"
+const ALUMINUM := "lab_aluminum"
+const STEEL := "lab_steel"
+const DARK := "lab_black"
 const BAKELITE := "#17130f r0.35"
 const RUBBER := "#1a1a1b r0.9"
 const CHINA := "#e9e4d4 r0.25"
@@ -26,6 +27,22 @@ static func words() -> Dictionary:
 	if _words.is_empty():
 		_words = Building.read_json(WORDS)
 	return _words
+
+
+## A sculpted part, for what moves or is worked by a script.
+static func model(parent: Node3D, thing: String, place := Vector3.ZERO) -> Node3D:
+	return MadeModel.add(parent, MODELS, thing, place)
+
+
+## The same as one mesh, to join with others or draw many times.
+static func model_mesh(thing: String) -> ArrayMesh:
+	var made := Node3D.new()
+	MadeModel.add(made, MODELS, thing)
+	var parts: Array = []
+	for node: Node in made.get_child(0).get_children():
+		parts.append([(node as MeshInstance3D).mesh, Vector3.ZERO])
+	made.free()
+	return join(parts)
 
 
 static func player(near: Node) -> Player:
@@ -57,6 +74,36 @@ static func printed(id: String, height: float) -> ArrayMesh:
 	surface[Mesh.ARRAY_NORMAL] = PackedVector3Array([Vector3.BACK, Vector3.BACK, Vector3.BACK, Vector3.BACK])
 	surface[Mesh.ARRAY_TEX_UV] = PackedVector2Array([from, Vector2(to.x, from.y), to, Vector2(from.x, to.y)])
 	surface[Mesh.ARRAY_INDEX] = PackedInt32Array([0, 1, 2, 0, 2, 3])
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, surface)
+	mesh.surface_set_material(0, Blocks.material(SHEET))
+	Shapes.know(mesh, surface)
+	return mesh
+
+
+## The middle of something printed, cut out round.
+static func printed_round(id: String, across: float, sides := 32) -> ArrayMesh:
+	if _prints.is_empty():
+		_prints = Building.read_json(PRINTS)
+	var place: Array = _prints.places[id]
+	var sheet := Vector2(_prints.size[0], _prints.size[1])
+	var middle := Vector2(place[0] + place[2] / 2.0, place[1] + place[3] / 2.0)
+	var points := PackedVector3Array([Vector3.ZERO])
+	var normals := PackedVector3Array([Vector3.BACK])
+	var spots := PackedVector2Array([middle / sheet])
+	var order := PackedInt32Array()
+	for i: int in sides:
+		var way := Vector2.from_angle(TAU * i / sides)
+		points.append(Vector3(way.x, way.y, 0) * across / 2.0)
+		normals.append(Vector3.BACK)
+		spots.append((middle + Vector2(way.x, -way.y) * (minf(place[2], place[3]) / 2.0 - 1.0)) / sheet)
+		order.append_array(PackedInt32Array([0, 1 + (i + 1) % sides, 1 + i]))
+	var surface := []
+	surface.resize(Mesh.ARRAY_MAX)
+	surface[Mesh.ARRAY_VERTEX] = points
+	surface[Mesh.ARRAY_NORMAL] = normals
+	surface[Mesh.ARRAY_TEX_UV] = spots
+	surface[Mesh.ARRAY_INDEX] = order
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, surface)
 	mesh.surface_set_material(0, Blocks.material(SHEET))

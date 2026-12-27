@@ -104,7 +104,7 @@ func test_moon_suits_lockers_open_and_remember() -> void:
 func test_moon_suits_scale_and_dust() -> void:
 	var scale := await _start("SuitsScale") as MoonSuitsScale
 	await stand_on(-5.5, 6.15)
-	await wait_until(func() -> bool: return absf(scale.pounds - 29.0) < 1.0, 6.0, "a sixth of 174")
+	await wait_until(func() -> bool: return absf(scale.pounds - Player.POUNDS) < 3.0, 6.0, "the weight on the Earth")
 	await stand_on(0, 4)
 	await wait_until(func() -> bool: return scale.pounds < 0.5, 6.0, "the scale to come back")
 	var dust := await enter("SuitsDust") as MoonSuitsDust

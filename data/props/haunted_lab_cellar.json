@@ -223,20 +223,17 @@
       {"size": [0.7, 1.36, 0.42], "at": [0, 0, 0], "material": "#e8e4d8 r0.9", "radius": 0.004, "solid": false, "shape": "tube", "points": [[0.28, 1.18, -0.21], [0.31, 1.27, -0.2], [0.35, 1.36, -0.21]], "sides": 5}
     ]},
     "haunted_lab_cellar_crates": {"merge": true, "boxes": [
-      {"size": [0.7, 0.46, 0.5], "at": [0, 0, 0], "material": "#4a3a26 r0.95", "turn": [0, 0, 0], "solid": false},
-      {"size": [0.72, 0.1383, 0.52], "at": [0, 0.007, 0], "material": "#6a5436 r0.9", "radius": 0.004, "turn": [0, 0, 0], "solid": false},
-      {"size": [0.72, 0.1383, 0.52], "at": [0, 0.1603, 0], "material": "#6a5436 r0.9", "radius": 0.004, "turn": [0, 0, 0], "solid": false},
-      {"size": [0.72, 0.1383, 0.52], "at": [0, 0.3137, 0], "material": "#6a5436 r0.9", "radius": 0.004, "turn": [0, 0, 0], "solid": false},
+      {"size": [0.66893, 0.437, 0.47385], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "crate_pine", "fit": [0.71928, 0.575, 0.61538]},
+      {"size": [0.72, 0.46, 0.51754], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "crate_pine__2", "fit": [0.71928, 0.575, 0.61538]},
+      {"size": [0.66824, 0.33753, 0.52], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "crate_pine__3", "fit": [0.71928, 0.575, 0.61538]},
       {"size": [0.7, 0.46, 0.5], "at": [0, 0, 0], "material": "none"},
-      {"size": [0.5, 0.36, 0.4], "at": [-0.1, 0.46, 0], "material": "#4a3a26 r0.95", "turn": [0, 9, 0], "solid": false},
-      {"size": [0.52, 0.105, 0.42], "at": [-0.1, 0.467, 0], "material": "#6a5436 r0.9", "radius": 0.004, "turn": [0, 9, 0], "solid": false},
-      {"size": [0.52, 0.105, 0.42], "at": [-0.1, 0.587, 0], "material": "#6a5436 r0.9", "radius": 0.004, "turn": [0, 9, 0], "solid": false},
-      {"size": [0.52, 0.105, 0.42], "at": [-0.1, 0.707, 0], "material": "#6a5436 r0.9", "radius": 0.004, "turn": [0, 9, 0], "solid": false},
+      {"size": [0.48312, 0.342, 0.38272], "at": [-0.1, 0.46, 0], "material": "none", "turn": [0, 9, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "crate_pine", "fit": [0.51948, 0.45, 0.49704]},
+      {"size": [0.52, 0.36, 0.41801], "at": [-0.1, 0.46, 0], "material": "none", "turn": [0, 9, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "crate_pine__2", "fit": [0.51948, 0.45, 0.49704]},
+      {"size": [0.48262, 0.26415, 0.42], "at": [-0.1, 0.46, 0], "material": "none", "turn": [0, 9, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "crate_pine__3", "fit": [0.51948, 0.45, 0.49704]},
       {"size": [0.5, 0.36, 0.4], "at": [-0.1, 0.46, 0], "material": "none"},
-      {"size": [0.44, 0.34, 0.42], "at": [0.62, 0, 0.04], "material": "#4a3a26 r0.95", "turn": [0, 0, 0], "solid": false},
-      {"size": [0.46, 0.0983, 0.44], "at": [0.62, 0.007, 0.04], "material": "#6a5436 r0.9", "radius": 0.004, "turn": [0, 0, 0], "solid": false},
-      {"size": [0.46, 0.0983, 0.44], "at": [0.62, 0.1203, 0.04], "material": "#6a5436 r0.9", "radius": 0.004, "turn": [0, 0, 0], "solid": false},
-      {"size": [0.46, 0.0983, 0.44], "at": [0.62, 0.2337, 0.04], "material": "#6a5436 r0.9", "radius": 0.004, "turn": [0, 0, 0], "solid": false},
+      {"size": [0.42737, 0.323, 0.40095], "at": [0.62, 0, 0.04], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "crate_pine", "fit": [0.45954, 0.425, 0.52071]},
+      {"size": [0.46, 0.34, 0.43792], "at": [0.62, 0, 0.04], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "crate_pine__2", "fit": [0.45954, 0.425, 0.52071]},
+      {"size": [0.42693, 0.24948, 0.44], "at": [0.62, 0, 0.04], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "crate_pine__3", "fit": [0.45954, 0.425, 0.52071]},
       {"size": [0.44, 0.34, 0.42], "at": [0.62, 0, 0.04], "material": "none"},
       {"size": [0.2, 0.06, 0.003], "at": [0, 0.2, 0.264], "material": "#a04030 r0.9", "solid": false},
       {"size": [1.4, 0.38, 0.36], "at": [0, 0, 0], "material": "#a08a5c r1", "radius": 0.012, "solid": false, "shape": "tube", "points": [[0.5, 0.36, 0.1], [0.6, 0.38, 0], [0.7, 0.36, 0.1], [0.6, 0.37, 0.18], [0.5, 0.36, 0.1]], "sides": 8}
@@ -251,14 +248,14 @@
     "haunted_lab_cellar_shovels": {"merge": true, "boxes": [
       {"size": [0.8, 0.08, 0.03], "at": [0, 1.3, 0.015], "material": "haunted_wood", "radius": 0.008, "solid": false},
       {"size": [0.48, 1.42, 0.2], "at": [0, 0, 0], "material": "#8a6a40 r0.85", "radius": 0.014, "solid": false, "shape": "tube", "points": [[-0.24, 0.28, 0.1], [-0.24, 1.42, 0.05]], "sides": 8},
+      {"size": [0.21, 0.3, 0.02], "at": [-0.24, 0, 0.105], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/basement_spade/basement_spade.gltf", "only": "basement_spade", "fit": [0.99057, 1.0, 1.11111]},
       {"size": [0.58, 1.46, 0.1], "at": [0, 0, 0], "material": "#8a6a40 r0.85", "radius": 0.013, "solid": false, "shape": "tube", "points": [[-0.29, 1.46, 0.05], [-0.19, 1.46, 0.05]], "sides": 8},
-      {"size": [0.21, 0.3, 0.006], "at": [-0.24, 0, 0.1], "material": "#5a5650 r0.6 m0.7", "solid": false, "shape": "prism", "points": [[-0.1, 0.3], [-0.105, 0.1], [-0.05, 0.02], [0, 0], [0.05, 0.02], [0.105, 0.1], [0.1, 0.3]]},
       {"size": [0.04, 1.42, 0.2], "at": [0, 0, 0], "material": "#8a6a40 r0.85", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0.02, 0.28, 0.1], [0.02, 1.42, 0.05]], "sides": 8},
+      {"size": [0.21, 0.3, 0.02], "at": [0.02, 0, 0.105], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/basement_spade/basement_spade.gltf", "only": "basement_spade", "fit": [0.99057, 1.0, 1.11111]},
       {"size": [0.03, 0.03, 0.03], "at": [0.02, 1.42, 0.05], "material": "#8a6a40 r0.85", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.2, 0.3, 0.006], "at": [0.02, 0, 0.1], "material": "#5a5650 r0.6 m0.7", "solid": false, "shape": "prism", "points": [[-0.09, 0.1], [0.09, 0.1], [0.1, 0.3], [-0.1, 0.3]]},
       {"size": [0.52, 1.42, 0.2], "at": [0, 0, 0], "material": "#8a6a40 r0.85", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0.26, 0.28, 0.1], [0.26, 1.42, 0.05]], "sides": 8},
-      {"size": [0.62, 1.46, 0.1], "at": [0, 0, 0], "material": "#8a6a40 r0.85", "radius": 0.013, "solid": false, "shape": "tube", "points": [[0.21, 1.46, 0.05], [0.31, 1.46, 0.05]], "sides": 8},
-      {"size": [0.21, 0.3, 0.006], "at": [0.26, 0, 0.1], "material": "#5a5650 r0.6 m0.7", "solid": false, "shape": "prism", "points": [[-0.1, 0.3], [-0.105, 0.1], [-0.05, 0.02], [0, 0], [0.05, 0.02], [0.105, 0.1], [0.1, 0.3]]}
+      {"size": [0.21, 0.3, 0.02], "at": [0.26, 0, 0.105], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/basement_spade/basement_spade.gltf", "only": "basement_spade", "fit": [0.99057, 1.0, 1.11111]},
+      {"size": [0.62, 1.46, 0.1], "at": [0, 0, 0], "material": "#8a6a40 r0.85", "radius": 0.013, "solid": false, "shape": "tube", "points": [[0.21, 1.46, 0.05], [0.31, 1.46, 0.05]], "sides": 8}
     ]}
   }
 }

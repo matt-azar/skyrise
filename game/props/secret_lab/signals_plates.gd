@@ -20,8 +20,8 @@ func _ready() -> void:
 	for i: int in 2:
 		_plates.append(part(LabSignalsKit.quad(SIZE, LabSignalsKit.picture("plates", 0.12), Rect2(i * 0.5, 0, 0.5, 1)), Vector3.ZERO, glass))
 	for x: float in [-1.0, 1.0]:
-		box(Vector3(0.012, SIZE.y + 0.02, 0.01), Vector3(x * SIZE.x / 2.0, 0, 0), "#b9bcbd r0.3 m0.85", glass)
-		box(Vector3(SIZE.x + 0.02, 0.012, 0.01), Vector3(0, x * SIZE.y / 2.0, 0), "#b9bcbd r0.3 m0.85", glass)
+		box(Vector3(0.012, SIZE.y + 0.02, 0.01), Vector3(x * SIZE.x / 2.0, 0, 0), "lab_aluminum", glass)
+		box(Vector3(SIZE.x + 0.02, 0.012, 0.01), Vector3(0, x * SIZE.y / 2.0, 0), "lab_aluminum", glass)
 	var blink := handle("Compare the plates", Vector3(0.6, 0.3, 0.5), Vector3(-0.36, 0.95, 0.04), func(_player: Player) -> void: start())
 	blink.name = "Blink"
 	_light(0)

@@ -3,6 +3,7 @@ extends Prop
 ## A pulling machine. Hang a batch on the hooks and throw the lever: two geared arms
 ## stretch the taffy and fold it over until it is pale and full of air.
 
+const Pieces := preload("res://game/props/mall/pieces.gd")
 const FLAVORS: Array[Array] = [["strawberry", "#dc7f88"], ["peppermint", "#8fc0a4"], ["molasses", "#b07a42"], ["vanilla", "#e2cf9c"]]
 const AXLES := 0.15 # From the middle to each arm.
 const FRONT := -0.545
@@ -64,10 +65,8 @@ func _ready() -> void:
 	for i: int in FLAVORS.size():
 		var at := Vector3(-0.24 + 0.145 * i, 0.985, -0.14)
 		var batch := pivot(at)
-		var made := BowlingAssembly.new()
-		made.rounded(Vector3(0.115, 0.045, 0.13), 0.02, Vector3.ZERO, String(FLAVORS[i][1]) + " r0.35")
-		made.rounded(Vector3(0.09, 0.03, 0.1), 0.014, Vector3(0.004, 0.026, -0.004), String(FLAVORS[i][1]) + " r0.35", Vector3(0, 9, 0))
-		part(made.build(), Vector3.ZERO, batch)
+		var lump := part(Pieces.of("pier_fun_things", "Batch"), Vector3.ZERO, batch)
+		lump.material_override = Pieces.paint(Color(String(FLAVORS[i][1])), 0.35)
 		_batches.append(batch)
 		_uses.append(handle("Hang up the " + String(FLAVORS[i][0]) + " taffy", Vector3(0.13, 0.09, 0.15), at + Vector3.UP * 0.02, func(_player: Player) -> void: hang(i)))
 	_motor = loop("loop_pier_food_puller", Vector3(0, 1.4, -0.6), -9.0, 13.0)

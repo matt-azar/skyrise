@@ -1,5 +1,6 @@
 """The staff's side: the gallery behind the mirror, the stores and the drawing office."""
 from floor_kit import *
+from made_things import carton, file_box, nearest_cover, standing_book
 
 DARK, MID, PALE, GOLD = "#3a464e r0.55", "#56656e r0.5", "#98a5a8 r0.6", "#b89c62 r0.35 m0.35"
 WHITE, TOP, WARM, COOL = "#e6e8e0 r0.45", "#b7c1c1 r0.55", "#ffdcae", "#cfe2f2"
@@ -22,6 +23,20 @@ def table(w, d, h, mat=TOP, extra=(0.12, 0.0)):
 
 def shelves(w, h, d, heights, mat=MID):
     return [s(0.04, h, d, x, 0, 0, mat, r=0.008) for x in (-w / 2, w / 2)] + [s(w, 0.03, d, 0, y - 0.03, 0, mat, r=0.006) for y in heights] + [b(w, h, 0.02, 0, 0, -d / 2 + 0.01, DARK)]
+
+
+# The script puts a title on each spine, in this order.
+TITLES = ["#7a2f2a", "#2f4a66", "#4b5a3a", "#4b5a3a", "#23272c", "#a8402c", "#b59a68", "#3f7a86", "#5a4a66", "#7d7a6c", "#8a5a34", "#39424a"]
+
+
+def stock():
+    """Two rows of books. Their sizes and places are also in behind_books.gd."""
+    parts = []
+    for row in range(2):
+        for i in range(len(TITLES) * 2):
+            k = (i * 5 + row * 7) % len(TITLES)
+            parts += standing_book(0.041, round(0.22 + 0.05 * (k * 0.37 % 1.0), 4), 0.17, (i - len(TITLES) + 0.5) * 0.043, (0.92, 1.38)[row], 0.03, nearest_cover(TITLES[k]), "plain" if k % 3 else "bands")
+    return parts
 
 
 def crate(x, y, z, w=0.64, h=0.3, d=0.48):
@@ -90,7 +105,7 @@ KINDS = {
     "wr_behind_busts": prop(shelves(4.0, 2.55, 0.4, [0.14 + i * 0.585 for i in range(4)] + [2.55]), script=script("busts"), merge=True),
     "wr_behind_pears": prop([*crate(0, 0.0, 0), *crate(0, 0.31, 0), *crate(0, 0.62, 0), *crate(-0.72, 0, 0.06), *crate(-0.72, 0.31, 0.06), *crate(0.72, 0, -0.04), *crate(0.72, 0.31, -0.04)], script=script("pears"), merge=True),
     "wr_behind_packets": prop(shelves(2.34, 1.9, 0.36, [0.08, 0.46, 0.92, 1.38, 1.9]) + [b(0.34, 0.3, 0.3, x, 0.08, 0, "#7d8c92 r0.9") for x in (-0.95, -0.55, -0.1, 0.3, 0.8)], script=script("packets"), merge=True),
-    "wr_behind_books": prop(shelves(1.12, 1.9, 0.28, [0.08, 0.46, 0.92, 1.38, 1.9]) + [b(0.9, 0.2, 0.16, 0, y, 0.02, c) for y, c in ((0.08, "#6b6458 r0.9"), (0.46, "#54626a r0.9"))], script=script("books"), merge=True),
+    "wr_behind_books": prop(shelves(1.12, 1.9, 0.28, [0.08, 0.46, 0.92, 1.38, 1.9]) + [p for x, y, tone in ((-0.28, 0.08, "brown"), (0.14, 0.08, "gray"), (-0.1, 0.46, "gray"), (0.32, 0.46, "tan")) for p in file_box(0.38, 0.27, 0.24, x, y, 0.01, tone=tone)] + stock(), script=script("books"), merge=True),
     "wr_behind_lamps": prop(shelves(1.16, 1.9, 0.34, [0.08, 0.46, 0.92, 1.38, 1.9]), script=script("lamps"), merge=True),
     "wr_behind_doors": prop([hit(4.12, 2.2, 0.06, 0, 0, 0.03), b(4.12, 0.03, 0.16, 0, 0, 0.08, DARK), *[b(0.09, 2.14, 0.1, x * 1.02, 0, 0.06, WHITE, r=0.008) for x in (-2, -1, 0, 1, 2)], b(4.17, 0.1, 0.1, 0, 2.06, 0.06, WHITE, r=0.008),
                              *[b(0.93, 2.06, 0.01, (i - 1.5) * 1.02, 0, 0.005, "#8f9a94 r0.9") for i in range(4)]], script=script("doors"), merge=True),
@@ -99,8 +114,8 @@ KINDS = {
                               *[b(0.44, 0.012, 0.44, x, 0.98, 0.06, PALE, r=0.005) for x in (-0.42, 0.42)], *[b(0.46, 0.05, 0.012, x, 0.98, z, DARK) for x in (-0.42, 0.42) for z in (-0.17, 0.29)], *[b(0.012, 0.05, 0.46, x + dx, 0.98, 0.06, DARK) for x in (-0.42, 0.42) for dx in (-0.23, 0.23)],
                               *[b(0.5, 0.02, 0.01, 0, 0.3 + i * 0.05, 0.312, DARK) for i in range(8)]], script=script("copier"), merge=True),
     "wr_behind_ladder": prop([*[b(0.05, 2.5, 0.07, x, 0, 0.0, PALE, r=0.01, turn=[-7, 0, 0]) for x in (-0.24, 0.24)], *[b(0.46, 0.03, 0.06, 0, 0.25 + i * 0.27, 0.155 - 0.033 * i - 0.0, PALE, r=0.008) for i in range(8)], b(0.46, 0.03, 0.06, 0, 0.36, 0.14, PALE, r=0.008)], merge=True),
-    "wr_behind_boxes": prop([s(0.7, 0.45, 0.5, 0, 0, 0, "#7d8c92 r0.9"), s(0.55, 0.4, 0.45, 0.04, 0.45, -0.02, "#71828a r0.9"), b(0.7, 0.006, 0.06, 0, 0.448, 0, "#c9d3d6 r0.6"), b(0.55, 0.006, 0.05, 0.04, 0.848, -0.02, "#c9d3d6 r0.6"),
-                             s(0.4, 0.32, 0.4, 0.62, 0, 0.05, "#84949a r0.9"), b(0.2, 0.12, 0.004, 0, 0.18, 0.252, "#e6e3d6 r0.9"), b(0.2, 0.12, 0.004, 0.04, 0.6, 0.207, "#e6e3d6 r0.9")], merge=True),
+    "wr_behind_boxes": prop([hit(0.7, 0.45, 0.5, 0, 0, 0), hit(0.55, 0.4, 0.45, 0.04, 0.45, -0.02), hit(0.4, 0.32, 0.4, 0.62, 0, 0.05), *carton(0.7, 0.45, 0.5, 0, 0, 0, tone="gray"), *carton(0.55, 0.4, 0.45, 0.04, 0.45, -0.02, seed=0),
+                             *file_box(0.4, 0.32, 0.4, 0.62, 0, 0.05, tone="gray")], merge=True),
 }
 
 SHEETS = {"bed": (-4.6, -11.9), "chair": (-2.0, -11.9), "suite": (-4.6, -9.0), "supper": (-2.0, -9.0)}
