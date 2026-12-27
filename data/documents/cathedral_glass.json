@@ -38,8 +38,8 @@
     {"text": "Turn the crank to change the time of day.", "center": true, "points": 40}
   ]]},
   "stages": {"name": "the card", "style": "plain", "size": [0.5, 0.16], "pages": [[
-    {"title": "The Lamb of God", "center": true, "points": 70},
-    {"text": "It is drawn, cut, painted and leaded.", "center": true, "points": 52}
+    {"title": "The Lamb of God", "center": true, "points": 40},
+    {"text": "It is drawn, cut, painted and leaded.", "center": true, "points": 30}
   ]]},
   "roundel": {"name": "the card", "style": "plain", "size": [0.2, 0.26], "pages": [[
     {"title": "The Apostles", "points": 60},
@@ -47,8 +47,8 @@
     {"text": "Turn them to restore the picture."}
   ]]},
   "faces": {"name": "the card", "style": "plain", "size": [0.42, 0.13], "pages": [[
-    {"title": "The Annunciation and the Wise Men", "center": true, "points": 50},
-    {"text": "Austria, about 1415", "center": true, "points": 44}
+    {"title": "The Annunciation and the Wise Men", "center": true, "points": 33},
+    {"text": "Austria, about 1415", "center": true, "points": 31}
   ]]},
   "fragments": {"name": "the card", "style": "plain", "size": [0.2, 0.26], "pages": [[
     {"title": "Fragments", "points": 60},
