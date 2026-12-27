@@ -106,7 +106,7 @@ func _horn(space: int) -> void:
 	if _cars[space].has_method(&"honk"):
 		_cars[space].call(&"honk")
 	else:
-		windows[space].sound("diner_hop_horn")
+		windows[space].sound("garage_horn")
 
 
 ## The car's lights go off and on, or on and off.
