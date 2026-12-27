@@ -122,9 +122,8 @@
       {"size": [1.7, 0.43, 0.42], "at": [0, 0, 0], "material": "none"},
       {"size": [1.7, 0.85, 0.05], "at": [0, 0, -0.22], "material": "none"}
     ]},
-    "pier_story_small_chair": {"seats": [{"at": [0, 0.33, 0], "size": [0.34, 0.65, 0.34]}], "script": "res://game/props/pier/story_still.gd", "boxes": [
-      {"size": [0.3, 0.325, 0.29], "at": [0, 0, 0], "material": "none"},
-      {"size": [0.3175, 0.644, 0.3175], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/pier_fun_things/pier_fun_things.gltf", "only": "SmallChair"}
+    "pier_story_small_chair": {"seats": [{"at": [0, 0.33, 0], "size": [0.34, 0.65, 0.34]}], "models": [{"scene": "res://art/models/pier_fun_things/pier_fun_things.gltf", "at": [0.0, 0.0, 0.0], "turn": [0, 0, 0], "scale": 1.0, "only": ["SmallChair"]}], "script": "res://game/props/pier/story_still.gd", "boxes": [
+      {"size": [0.3, 0.325, 0.29], "at": [0, 0, 0], "material": "none"}
     ]},
     "pier_story_desk_chair": {"seats": [{"at": [0, 0.5, 0], "size": [0.5, 0.95, 0.5]}], "script": "res://game/props/pier/story_still.gd", "boxes": [
       {"size": [0.42, 0.475, 0.4], "at": [0, 0, 0], "material": "none"},

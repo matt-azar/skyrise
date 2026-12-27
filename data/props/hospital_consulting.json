@@ -865,7 +865,7 @@
       {"size": [0.72, 0.02, 0.03], "at": [0, 0.07, 0.105], "material": "#b9bcbc r0.28 m0.85", "radius": 0.006, "solid": false},
       {"size": [0.03, 0.02, 0.03], "at": [0.33, 0.025, 0.105], "material": "#5a1a14 r0.45", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"}
     ]},
-    "hospital_consulting_coats": {"merge": true, "script": "res://game/props/hospital/consulting_coats.gd", "lods": true, "boxes": [
+    "hospital_consulting_coats": {"merge": true, "script": "res://game/props/hospital/consulting_coats.gd", "lods": true, "models": [{"scene": "res://art/models/basement_fedora_gray/basement_fedora_gray.gltf", "at": [3e-05, 1.74496, -0.03002], "turn": [-14, 25, 5], "scale": 1.0, "only": ["basement_fedora_gray"]}], "boxes": [
       {"size": [0.05, 1.72, 0.05], "at": [0, 0.06, 0], "material": "#3c2415 r0.4", "solid": false, "shape": "cylinder"},
       {"size": [0.3, 1.7, 0.3], "at": [0, 0, 0], "material": "none"},
       {"size": [0.4, 0.08, 0.4], "at": [0, 0, 0], "material": "#3c2415 r0.4", "solid": false, "shape": "lathe", "points": [[0, 0], [0.2, 0], [0.19, 0.03], [0.05, 0.07], [0, 0.08]]},
@@ -874,8 +874,7 @@
       {"size": [0.34, 0.1, 0.01], "at": [0, 1.64, 0], "material": "#3c2415 r0.4", "radius": 0.01, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0.12, 0.02, 0], [0.17, 0.1, 0]], "sides": 8},
       {"size": [0.01, 0.1, 0.34], "at": [0, 1.64, 0], "material": "#3c2415 r0.4", "radius": 0.01, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.02, -0.12], [-0.0001, 0.1, -0.17]], "sides": 8},
       {"size": [0.34, 0.1, 0.01], "at": [0, 1.64, 0], "material": "#3c2415 r0.4", "radius": 0.01, "solid": false, "shape": "tube", "points": [[0, 0, 0], [-0.12, 0.02, 0], [-0.17, 0.1, -0.0001]], "sides": 8},
-      {"size": [0.528, 0.028412, 0.528], "at": [0, 1.735, 0.2], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "coat_white"},
-      {"size": [0.338, 0.135303, 0.338], "at": [-0.0122, 1.7427, -0.0423], "material": "none", "turn": [-14, 25, 5], "solid": false, "shape": "model", "scene": "res://art/models/basement_fedora_gray/basement_fedora_gray.gltf", "only": "basement_fedora_gray"}
+      {"size": [0.528, 0.028412, 0.528], "at": [0, 1.735, 0.2], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/hospital_clothes/hospital_clothes.glb", "only": "coat_white"}
     ]},
     "hospital_consulting_radiator": {"merge": true, "script": "res://game/props/hospital/consulting_radiator.gd", "boxes": [
       {"size": [0.05, 0.5, 0.14], "at": [-0.55, 0.1, 0], "material": "#ece9de r0.22", "radius": 0.022, "solid": false},

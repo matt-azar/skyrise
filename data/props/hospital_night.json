@@ -423,7 +423,7 @@
       {"size": [0.0015, 0.018, 0.002], "at": [0.12, 0.58, -0.119], "material": "#23211f r0.55 m0.3", "solid": false},
       {"size": [0.56, 0.02, 0.28], "at": [0, 0.5, 0], "material": "none"}
     ]},
-    "hospital_night_counter": {"merge": true, "script": "res://game/props/hospital/night_kitchen.gd", "lods": true, "boxes": [
+    "hospital_night_counter": {"merge": true, "script": "res://game/props/hospital/night_kitchen.gd", "lods": true, "models": [{"scene": "res://art/models/food_cut_loaf/food_cut_loaf.gltf", "at": [-0.4308, 0.918, 0.19], "turn": [0, 0, 0], "scale": 0.82, "only": ["Loaf"]}, {"scene": "res://art/models/food_cut_loaf/food_cut_loaf.gltf", "at": [-0.43084, 0.918, 0.19246], "turn": [0, 0, 0], "scale": 0.82, "only": ["Slices"]}], "boxes": [
       {"size": [2.66, 0.1, 0.52], "at": [0, 0, -0.02], "material": "#23211f r0.55 m0.3"},
       {"size": [2.66, 0.015, 0.58], "at": [0, 0.1, 0], "material": "#ece9de r0.22"},
       {"size": [2.66, 0.8, 0.015], "at": [0, 0.1, -0.29], "material": "#ece9de r0.22"},
@@ -537,8 +537,6 @@
       {"size": [0.055, 0.03, 0.0953], "at": [-0.42, 1.19, 0], "material": "hospital_birch", "radius": 0.004, "solid": false, "shape": "tube", "points": [[0, 0, 0], [-0.0275, 0.03, 0.0476]], "sides": 5},
       {"size": [0.076, 0.07, 0.076], "at": [-0.461, 1.13, 0.071], "material": "#ece9de r0.2", "turn": [12.124355652982137, 0, 7.000000000000006], "solid": false, "shape": "lathe", "points": [[0, 0], [0.028, 0], [0.036, 0.03], [0.038, 0.07], [0.034, 0.07], [0.032, 0.02], [0, 0.01]], "sides": 14},
       {"size": [0.26, 0.018, 0.18], "at": [-0.44, 0.9, 0.19], "material": "hospital_birch", "radius": 0.006, "solid": false},
-      {"size": [0.164, 0.087664, 0.164], "at": [-0.48, 0.918, 0.19], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/food_cut_loaf/food_cut_loaf.gltf", "only": "Loaf"},
-      {"size": [0.09767, 0.084466, 0.09767], "at": [-0.38, 0.918, 0.19], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/food_cut_loaf/food_cut_loaf.gltf", "only": "Slices"},
       {"size": [0.22, 0.3, 0.012], "at": [-1, 0.6, 0.3265], "material": "#e9e5d8 r0.95", "radius": 0.005, "solid": false},
       {"size": [0.222, 0.014, 0.0125], "at": [-1, 0.64, 0.325], "material": "#17307f r0.22", "solid": false},
       {"size": [0.222, 0.014, 0.0125], "at": [-1, 0.67, 0.325], "material": "#17307f r0.22", "solid": false},

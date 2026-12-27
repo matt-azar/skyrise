@@ -224,6 +224,7 @@ def walls_():
     q += [tube([[0, 0, 0], [.12 * math.sin(a), .02, .12 * math.cos(a)], [.17 * math.sin(a), .1, .17 * math.cos(a)]], .01, "#3c2415 r0.4", 0, 1.64, 0) for a in (0, 1.571, 3.142, 4.712)]
     q += cloth("coat_white", 0, 1.735, .2) + made("basement_fedora_gray", 0, 1.745, -.03, 25, tip=(-14, 5), kit="basement_fedora_gray")
     add("coats", q, "coats", lods=True)
+    whole(kinds["hospital_consulting_coats"], "basement_fedora_gray")
     q = [q2 for i in range(12) for q2 in (b(.05, .5, .14, -.55 + i * .1, .1, 0, ENAMEL, r=.022),)] + [cyl(.045, 1.24, 0, .13, 0, ENAMEL, turn=[0, 0, 90]), b(.05, .1, .1, -.5, 0, 0, ENAMEL, r=.01), b(.05, .1, .1, .5, 0, 0, ENAMEL, r=.01), cyl(.03, .3, .67, 0, 0, STEEL), cyl(.06, .03, .67, .3, 0, COBALT), hit(1.3, .62, .16, 0, 0, 0)]
     add("radiator", q, "radiator")
     q = [lathe([[0, 0], [.11, 0], [.13, .3], [.135, .3], [.125, .3], [.105, .01], [0, .01]], 0, 0, 0, ENAMEL), hit(.24, .3, .24, 0, 0, 0), sph(.08, .07, .08, .02, .02, .01, PAPER, 6)]

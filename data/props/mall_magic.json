@@ -672,8 +672,7 @@
     "mall_magic_coffee": {"script": "res://game/props/mall/magic/coffee.gd", "boxes": [
       {"size": [0.24, 0.4, 0.3], "at": [0, 0, 0], "material": "none"}
     ]},
-    "mall_magic_swivel": {"merge": true, "script": "res://game/props/mall/magic/swivel.gd", "seats": [{"at": [0, 0.52, 0], "yaw": 0, "size": [0.62, 1.1, 0.62]}], "boxes": [
-      {"size": [0.54729, 0.38, 0.54729], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/mall_magic_things/mall_magic_things.gltf", "only": "SwivelBase"},
+    "mall_magic_swivel": {"merge": true, "script": "res://game/props/mall/magic/swivel.gd", "seats": [{"at": [0, 0.52, 0], "yaw": 0, "size": [0.62, 1.1, 0.62]}], "models": [{"scene": "res://art/models/mall_magic_things/mall_magic_things.gltf", "at": [0, 0, 0], "only": ["SwivelBase"]}], "boxes": [
       {"size": [0.4, 0.45, 0.4], "at": [0, 0, 0], "material": "none"}
     ]},
     "mall_magic_lost_shelf": {"merge": true, "boxes": [

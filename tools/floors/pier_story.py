@@ -4,7 +4,7 @@ machines, posters and litter. The still parts are here; what moves is in game/pr
 import random
 
 from pier_kit import *
-from made_things import bent, carton, made, stored
+from made_things import bent, carton, made, stored, whole
 
 BRASS, STEEL, PAPER = GOLD, "#6d6f6c r0.5 m0.7", "#cdbd96 r0.95"
 OAK = "#5f4429 r0.8"
@@ -82,8 +82,8 @@ def bench(long=1.7):
 
 
 PROPS["pier_story_bench"] = bench()
-PROPS["pier_story_small_chair"] = prop([hit(0.3, 0.325, 0.29, 0, 0, 0), *made("SmallChair", 0, 0, 0, kit="pier_fun_things")],
-    seats=[{"at": [0, 0.33, 0], "size": [0.34, 0.65, 0.34]}])
+PROPS["pier_story_small_chair"] = whole(prop([hit(0.3, 0.325, 0.29, 0, 0, 0), *made("SmallChair", 0, 0, 0, kit="pier_fun_things")],
+    seats=[{"at": [0, 0.33, 0], "size": [0.34, 0.65, 0.34]}]), "SmallChair")
 PROPS["pier_story_desk_chair"] = prop([hit(0.42, 0.475, 0.4, 0, 0, 0), *stored("chair_walnut", 0.44, 0.93, 0.46, 0, 0, 0), b(0.36, 0.03, 0.34, 0, 0.472, 0.01, "#3f5f5c r1", r=0.014)],
     seats=[{"at": [0, 0.5, 0], "size": [0.5, 0.95, 0.5]}])
 

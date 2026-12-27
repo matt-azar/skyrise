@@ -224,3 +224,42 @@ def umbrella(color, x, y, z, yaw=0, lean=0, scale=1.0):
 def pillow(w, h, d, x, y, z, yaw=0):
     """A slept-on pillow with its underside at y."""
     return stored("Pillow", w, h, d, x, y + h / 2, z, yaw, kit="haunted_cushions")
+
+
+def whole(spec, *names):
+    """The generator keeps only the first surface of a model shape. This moves these parts of a prop
+    to its models, which keep every surface."""
+    keep = []
+    for part in spec["boxes"]:
+        if part.get("shape") != "model" or part["only"] not in names:
+            keep.append(part)
+            continue
+        kit = part["scene"].split("/")[-2]
+        _, found = _nodes(kit)
+        high = next(q[2] for q in found[part["only"].split("__")[0]] if q[0] == part["only"])
+        scale = part["size"][1] / high[1]
+        turn = part.get("turn", [0, 0, 0])
+        a, b_, c = (math.radians(q) for q in turn)
+        # A shape turns about its middle, and a model about its origin. Turns go about z, then x, then y.
+        def turned(x, y, z):
+            x, y = x * math.cos(c) - y * math.sin(c), x * math.sin(c) + y * math.cos(c)
+            y, z = y * math.cos(a) - z * math.sin(a), y * math.sin(a) + z * math.cos(a)
+            return x * math.cos(b_) + z * math.sin(b_), y, z * math.cos(b_) - x * math.sin(b_)
+        half = part["size"][1] / 2
+        moved = turned(0, -half, 0)
+        own = turned(*[q * scale for q in _offset(kit, part["only"])])
+        at = [round(part["at"][0] + moved[0] - own[0], 5), round(part["at"][1] + half + moved[1] - own[1], 5),
+              round(part["at"][2] + moved[2] - own[2], 5)]
+        spec.setdefault("models", []).append({"scene": part["scene"], "at": at, "turn": turn,
+                                              "scale": round(scale, 5), "only": [part["only"]]})
+    spec["boxes"] = keep
+    return spec
+
+
+def _offset(kit, name):
+    """Where a node stands in its file."""
+    path = next((Path(__file__).resolve().parents[2] / "art/models" / kit).glob(kit + ".gl*[bf]"))
+    data = path.read_bytes()
+    if path.suffix == ".glb":
+        data = data[20:20 + int.from_bytes(data[12:16], "little")]
+    return next(n for n in json.loads(data)["nodes"] if n.get("name") == name).get("translation", [0, 0, 0])

@@ -285,7 +285,7 @@ KINDS = {
     A + "chair": prop(staff_chair, seats=[seat(0, .48, 0)]),
     A + "lockers": prop(lockers, script="hospital/night_lockers", lods=True),
     A + "master_clock": prop(master_clock, script="hospital/night_clock", lods=True),
-    A + "counter": prop(counter, script="hospital/night_kitchen", lods=True),
+    A + "counter": whole(prop(counter, script="hospital/night_kitchen", lods=True), "Loaf", "Slices"),
     A + "tap": prop([], script="tap"),
     A + "icebox": prop(icebox, script="hospital/night_doors", lods=True),
     A + "tray_cart": prop(tray_cart, script="hospital/night_tray", lods=True),
