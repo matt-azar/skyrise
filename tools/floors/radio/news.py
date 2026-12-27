@@ -1,5 +1,6 @@
 """The newsroom, [-20,-15,-4,-5]: wire machines, clocks, weather, scanner, tape bench and desks."""
 from floor_kit import *
+from made_things import made, carton, parcel, standing_book, nearest_cover
 
 W = "radio_walnut"; CREAM = "#e0d2b0 r0.45"; ORANGE = "#b8532a r0.4"; TEAL = "#1f4a4c r0.45"; INK = "#2a2420 r0.5"
 AMBER = "#ffb04a g1.6"; BRASS = "#c89a50 r0.35 m0.8"; PAPER = "#ece2c6 r0.85"; ALU = "#b4b4ac r0.35 m0.7"
@@ -35,11 +36,11 @@ paper_shelf = [
     *[s(.035, .8, .36, x, 0, 0, W, .008) for x in (-.95, -.32, .32, .95)],
     *[cyl(.15, .24, -.8 + i * .165, .41, .02, PAPER, turn=[90, 0, 0]) for i in range(3)], *[cyl(.15, .24, -.72 + i * .165, .545, .02, PAPER, turn=[90, 0, 0]) for i in range(2)],
     *[cyl(.045, .245, -.8 + i * .165, .4625, .02, "#6a4a2a r0.8", turn=[90, 0, 0]) for i in range(3)],
-    b(.44, .24, .28, 0, .39, 0, "#b08a58 r0.9", .008), b(.445, .02, .285, 0, .5, 0, "#d8c49a r0.6"),
-    b(.24, .2, .28, .5, .39, 0, "#b08a58 r0.9", .008), b(.24, .15, .28, .78, .39, 0, "#a07a48 r0.9", .008),
+    *carton(.44, .24, .28, 0, .39, 0, seed=0),
+    *carton(.24, .2, .26, .5, .39, 0, seed=1), *carton(.24, .15, .26, .78, .39, 0, seed=2),
     *[b(.05, .26 + .02 * (i % 3), .24, -.86 + i * .056, .1, 0, [ORANGE, TEAL, CREAM, "#c89030 r0.6"][i % 4], .004) for i in range(9)],
     *[b(.05, .27 - .02 * (i % 2), .24, .4 + i * .056, .1, 0, [TEAL, CREAM, TEAL, ORANGE][i % 4], .004) for i in range(9)],
-    b(.5, .1, .28, 0, .1, 0, "#b08a58 r0.9", .008),
+    *parcel(.5, .1, .28, 0, .1, 0),
     b(.3, .06, .22, -.6, .81, 0, PAPER, .004), b(.3, .02, .22, -.6, .87, .004, "#d8c49a r0.8", .004, [0, 4, 0]),
     b(.32, .03, .24, -.6, .81, 0, "metal_dark", .006),
     cyl(.07, .12, .1, .81, .04, TEAL), *[cyl(.007, .1, .085 + i * .012, .86, .03 + .012 * (i % 2), ["#c89030 r0.5", ORANGE, INK][i], turn=[6 * (i - 1), 0, 8 * (i - 1)]) for i in range(3)],
@@ -167,11 +168,10 @@ phone = [
 ]
 cabinet = [s(.48, 1.3, .52, 0, 0, 0, TEAL, .01), b(.5, .02, .54, 0, 1.3, 0, W, .006), b(.46, .05, .02, 0, .01, .25, "plastic_black")]
 cabinet_tops = {
-    "a": cabinet + [b(.34, .2, .26, 0, 1.32, 0, "#b08a58 r0.9", .008), b(.345, .02, .265, 0, 1.44, 0, "#d8c49a r0.6")],
+    "a": cabinet + [*carton(.34, .2, .26, 0, 1.32, 0, seed=1)],
     "b": cabinet + [b(.3, .05, .22, -.03, 1.32, 0, ORANGE, .005), b(.28, .04, .22, -.02, 1.37, .01, CREAM, .005, [0, 7, 0]), b(.29, .045, .21, -.03, 1.41, 0, "#6a3a22 r0.6", .005, [0, -4, 0])],
     "c": cabinet + [lathe([[0, 0], [.07, 0], [.1, .06], [.105, .15], [.095, .15], [.09, .06], [0, .05]], 0, 1.32, 0, ORANGE), cyl(.18, .01, 0, 1.44, 0, "#2a1c12 r0.95"),
-                    *[tube([[0, 0, 0], [.07 * math.sin(a), .12 + .03 * (i % 3), .07 * math.cos(a)], [.19 * math.sin(a), .13 + .04 * (i % 2), .19 * math.cos(a)], [.26 * math.sin(a), .02 + .05 * (i % 3), .26 * math.cos(a)]], .006, "plant", 0, 1.45, 0, 5) for i, a in enumerate(math.radians(q * 40) for q in range(9))],
-                    *[sph(.07, .012, .035, (.21) * math.sin(a), 1.55 + .02 * (i % 2), .21 * math.cos(a), "plant", 8) for i, a in enumerate(math.radians(q * 40) for q in range(9))]],
+                    *made("fern", 0, 1.445, 0, 30, .95)],
 }
 dead_sign = [b(.72, .7, .03, 0, -.35, -.005, W, .014), b(.66, .64, .008, 0, -.32, .016, "#1a3c3e r0.5", .003), b(.56, .3, .014, 0, -.13, .02, INK, .005),
              *[tube([[(i - 1) * .17 + dx, 0, 0], [(i - 1) * .17 + dx, .016, .012], [(i - 1) * .17 + dx, 0, .024]], .003, "chrome", 0, .148, .026, 6) for i in range(3) for dx in (-.04, .04)], b(.6, .006, .004, 0, .27, .021, ORANGE)]

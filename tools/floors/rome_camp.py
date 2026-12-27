@@ -289,9 +289,7 @@ PROPS["rome_camp_picket"] = prop([*[cyl(0.08, 1.95, x, 0, -0.08, BARK) for x in 
                                   *[b(0.012, 0.012, 0.3, 0.3 + 0.13 * k, 0.004, 0.75 + 0.04 * (k % 3), HAY, turn=[0, k * 50, 0]) for k in range(7)]], models=[cloth("screen"), model("wooden_bucket_01", -0.75, 0, 0.42, 20)], script="rome/camp_horses")
 PROPS["rome_camp_saddles"] = prop([tube([[-0.75, 0.95, 0], [0.75, 0.95, 0]], 0.045, WOOD), *[tube([[x, 0, z], [x, 0.95, 0]], 0.03, WOOD, sides=6) for x in (-0.68, 0.68) for z in (-0.24, 0.24)], hit(1.5, 1.05, 0.4, 0, 0, 0),
                                    # Four-horned saddles over crimson and gray cloths
-                                   *[q for x, c in ((-0.34, "#4a1110 r1"), (0.36, "#5a5648 r1")) for q in (
-                                       *[b(0.5, 0.42, 0.02, x, 0.58, i * 0.2, c, turn=[i * -13, 0, 0], r=0.008) for i in (-1, 1)], tube([[x - 0.23, 0.98, 0], [x + 0.23, 0.98, 0]], 0.09, LEATHER), *[b(0.36, 0.3, 0.035, x, 0.72, i * 0.16, LEATHER, turn=[i * -20, 0, 0], r=0.015) for i in (-1, 1)],
-                                       *[lathe([[0.03, 0], [0.026, 0.09], [0, 0.13]], x + 0.17 * k, 1.03, 0.07 * j, LEATHER, sides=8, turn=[j * 20, 0, -k * 12]) for k in (-1, 1) for j in (-1, 1)])]], script="rome/camp_remark")
+                                   *thing("saddle_crimson", -0.34, 0.95, 0), *thing("saddle_gray", 0.36, 0.95, 0)], script="rome/camp_remark")
 
 
 # --- Where it all stands

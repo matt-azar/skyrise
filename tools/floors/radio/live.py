@@ -1,5 +1,6 @@
 """The live room and the lobby of Halflight 108.3."""
 from floor_kit import *
+from made_things import made, carton, parcel, standing_book, nearest_cover
 import random
 from math import cos, sin, radians, atan2, degrees, pi
 
@@ -281,7 +282,7 @@ q=[]
 for i,(r,m) in enumerate(((2.3,"#7c3418 r0.95"),(1.45,"#e8dcc0 r0.95"),(1.38,"#d8843c r0.95"),(1.18,"#e8dcc0 r0.95"),(1.11,"#1f4a4c r0.95"))): q.append(lathe([[r,0],[r-.01,.006+.002*i],[0,.006+.002*i]],0,0,0,m,sides=56))
 PROPS["radio_lobby_rug"]=prop(q)
 q=[lathe([[0,0],[.46,0],[.46,.04],[.4,.06],[.4,.3],[.7,.335],[.72,.35],[.72,.385],[.7,.4],[0,.4]],0,0,0,WAL,48),lathe([[.655,0],[.68,0],[.68,.003],[.655,.003]],0,.3995,0,BRASS,48),
-   lathe([[0,0],[.1,0],[.15,.05],[.16,.055],[.145,.05],[.1,.012],[0,.012]],.0,.4,-.02,"#b8532a r0.2",28),sph(.075,.075,.075,-.03,.41,-.03,"#c8a030 r0.4",12),sph(.07,.07,.07,.045,.41,.01,"#8a3018 r0.35",12),sph(.07,.07,.07,.0,.415,.04,"#a8542a r0.4",12)]
+   lathe([[0,0],[.1,0],[.15,.05],[.16,.055],[.145,.05],[.1,.012],[0,.012]],.0,.4,-.02,"#b8532a r0.2",28),*made("apple_gold",-.05,.41,-.045,20,.85,kit="rome_food"),*made("apple_red",.05,.41,-.03,130,.85,kit="rome_food"),*made("pear_ripe",0,.412,.045,60,.8,(14,-20),kit="rome_food")]
 q+=[s(1.2,.39,1.2,0,0,0,"none")]
 PROPS["radio_lobby_table"]=prop(q)
 q=[]
@@ -292,37 +293,12 @@ PROPS["radio_globes"]=prop(q)
 PROPS["radio_ceiling_disc"]=prop([lathe([[0,0],[.3,.0],[.3,.02],[0,.02]],0,-.075,0,GLOW,36),lathe([[.3,0],[.37,.0],[.4,.03],[.4,.09],[.3,.09]],0,-.09,0,ORANGE,40)])
 PROPS["radio_can_lights"]=prop([hc(.03,3.0,0,-.05,0,DARK,"x")]+[p_ for x in (-1.2,-.4,.4,1.2) for p_ in (lathe([[0,0],[.055,0],[.055,.16],[.03,.18],[0,.18]],x,-.24,.05,BROWN,18,turn=[-55,0,0]),lathe([[0,0],[.045,0],[.045,.01],[0,.01]],x,-.21,.118,GLOW,18,turn=[-55,0,0]))])
 
-# Portraits in flat geometry.
-def clip(pts,x0=-.25,x1=.25,y0=.07,y1=.85):
-    for ax,lim,sg in ((0,x0,1),(0,x1,-1),(1,y0,1),(1,y1,-1)):
-        out=[]
-        for i in range(len(pts)):
-            p,q_=pts[i-1],pts[i]; ip=(p[ax]-lim)*sg>=0; iq=(q_[ax]-lim)*sg>=0
-            if ip!=iq:
-                t=(lim-p[ax])/(q_[ax]-p[ax]); out.append([p[k]+(q_[k]-p[k])*t for k in (0,1)])
-            if iq: out.append(list(q_))
-        pts=out
-    return pts
-def frame(mat="#4a2a18 r0.35",art=()):
+# The hosts' frames. Each holds a real poster, which the script hangs. See lobby_posters.py.
+def frame(mat="#4a2a18 r0.35"):
     o=[b(.64,.05,.045,0,0,.0325,mat,.01),b(.64,.05,.045,0,.87,.0325,mat,.01),b(.05,.92,.045,-.295,0,.0325,mat,.01),b(.05,.92,.045,.295,0,.0325,mat,.01),b(.56,.84,.01,0,.04,.012,CREAM),b(.2,.045,.006,0,-.075,.01,BRASS,.002),
        tube([[0,.92,.03],[0,1.0,.05],[0,1.06,.1],[0,1.065,.14]],.006,BRASS),hc(.03,.3,0,1.07,.142,BRASS,"x",14)]
-    for i,(pts,mat_) in enumerate(art):
-        c=clip(pts)
-        if len(c)>2: o.append(prism(c,.004,0,0,.018+.0011*i,mat_))
     return prop(o,script="radio/lobby_portrait")
-def cir(cx,cy,r,n=30,sx=1,a0=0,a1=360): return [[cx+r*sx*cos(radians(a0+(a1-a0)*i/n)),cy+r*sin(radians(a0+(a1-a0)*i/n))] for i in range(n+(a1-a0<360))]
-def rect(x0,y0,x1,y1): return [[x0,y0],[x1,y0],[x1,y1],[x0,y1]]
-def neck(c): return [[-.045,.25],[.045,.25],[.05,.42],[-.05,.42]],c
-bg=lambda c:(rect(-.25,.07,.25,.85),c)
-O,Cc,Te,Am,Br,Dk="#b8532a r0.6","#e8dcc0 r0.6","#1f4a4c r0.6","#d89a3c r0.6","#7c3418 r0.6","#2a1810 r0.6"
-SK=["#c8895a r0.6","#e0b088 r0.6","#6a3c22 r0.6","#d8a078 r0.6","#a86a40 r0.6"]
-del_=[bg(O)]+[([[0,.5]]+[[pol(1,a)[0],.5+pol(1,a)[1]] for a in (k,k+15)],Am if k%60 else Cc) for k in range(0,360,30)]+[(cir(0,.52,.215),Br),(cir(0,.12,.27,30,1.05,0,180),Te),([[-.1,.36],[0,.17],[.1,.36],[.17,.33],[.0,.1],[-.17,.33]],Cc),neck(SK[0]),(cir(0,.52,.125,30,.86),SK[0]),(cir(0,.55,.135,30,.9,10,170)+[[-.1,.62],[.02,.585]],Dk),(cir(0,.535,.165,24,.95,0,180)+[[-.14,.535]]+[[.14*cos(radians(a)),.535+.145*sin(radians(a))] for a in range(180,-1,-12)],Dk),(cir(-.135,.52,.045,18,.7),Cc),(cir(.135,.52,.045,18,.7),Cc)]
-ode=[bg(Te)]+[(cir(.05,.3,r,40),c) for r,c in ((.5,"#5a8a8a r0.6"),(.42,Cc),(.36,Am),(.3,O),(.24,Te))]+[(cir(0,.1,.24,30,1,0,180),Cc),(cir(0,.5,.19,36,.92),"#efe6d4 r0.6"),([[-.175,.5],[.175,.5],[.19,.33],[.1,.3],[-.1,.3],[-.19,.33]],"#efe6d4 r0.6"),neck(SK[1]),(cir(0,.5,.115,30,.85),SK[1]),(cir(-.03,.585,.12,24,1.05,0,180),"#efe6d4 r0.6"),(cir(-.12,.41,.026,16),O),(cir(.12,.41,.026,16),O)]
-mar=[bg(Am)]+[([[x-.02,.85],[x+.03,.85],[x*3+.1,.07],[x*3-.1,.07]],Dk) for x in (-.09,.07)]+[(rect(-.01,.07+.12*i,.01,.13+.12*i),Cc) for i in range(7)]+[(cir(0,.58,.225,36),Dk),(cir(0,.58,.2,36),"#3a2014 r0.6"),(cir(0,.09,.25,30,1,0,180),O),(cir(0,.09,.19,30,1,0,180),Cc),(cir(0,.09,.14,30,1,0,180),O),neck(SK[2]),(cir(0,.52,.12,30,.86),SK[2]),(rect(-.105,.56,.105,.585),Te),(cir(-.13,.45,.035,18),Am),(cir(.13,.45,.035,18),Am)]
-lun=[bg(Cc)]+[(rect(-.22+.035*i,.07,.22-.035*i,.82-.05*i),c) for i,c in enumerate((Br,Am,O,Cc,Te))]+[(cir(0,.1,.23,30,1,0,180),Dk),([[-.04,.34],[.04,.34],[.02,.1],[-.02,.1]],Cc),neck(SK[3]),(cir(0,.53,.13,30,.84),SK[3]),(cir(0,.48,.115,24,.92,180,360),"#8a8478 r0.6"),(rect(-.1,.51,-.015,.57),Dk),(rect(.015,.51,.1,.57),Dk),(rect(-.02,.54,.02,.55),Dk),(rect(-.088,.522,-.027,.558),Am),(rect(.027,.522,.088,.558),Am)]
-bix=[bg(Cc),(rect(-.25,.07,.25,.42),O),(cir(0,.42,.34,40,1,0,180),"#f0e6d0 r0.6"),(cir(0,.42,.23,40,1,0,180),Am)]+[(cir(0,.08,.235,30,1,0,180),Br)]+[(rect(-.2+.08*i,.07,-.17+.08*i,.24),Cc) for i in range(6)]+[neck(SK[4]),(cir(0,.5,.12,30,.85),SK[4]),([[-.11,.56],[-.12,.64],[-.03,.72],[.1,.7],[.145,.62],[.105,.55],[.03,.6]],Dk),([[0,.29],[-.07,.33],[-.07,.25],[0,.28],[.07,.25],[.07,.33]],Te)]
-emp=[bg("#cfc0a0 r0.8"),(rect(-.2,.13,.2,.79),"#d8caac r0.8"),([[-.2,.13],[.2,.13],[.2,.79]],"#d4c5a6 r0.8")]
-for k,a in (("del",del_),("odette",ode),("marguerite",mar),("lund",lun),("bix",bix),("empty",emp)): PROPS["radio_portrait_"+k]=frame(art=a)
+for k in ("del","odette","marguerite","lund","bix","empty"): PROPS["radio_portrait_"+k]=frame()
 
 q=[b(1.9,.8,.42,0,.02,0,WAL,.01),b(1.94,.05,.46,0,.81,0,"#2c160a r0.4",.01),b(1.9,1.24,.025,0,.84,-.2,TEAL),b(.04,1.24,.4,-.93,.84,-.005,WAL),b(.04,1.24,.4,.93,.84,-.005,WAL),b(1.94,.06,.46,0,2.05,0,"#2c160a r0.4",.012),b(1.8,.02,.32,0,1.42,-.02,"#4a2a18 r0.4"),b(1.6,.012,.02,0,2.035,.12,GLOW)]
 q+=[b(.05,.66,.02,-.85+i*.1,.09,.215,"#3a2014 r0.45",.005) for i in range(18)]
@@ -404,14 +380,15 @@ O_("pit_rug","radio_lobby_rug",0,11.75); O_("pit","radio_lounge_pit",0,11.75); O
 O_("guide_a","document",-.38,11.35,20,.405,text="radio_lobby/guide"); O_("guide_b","document",.42,11.95,-155,.405,text="radio_lobby/guide")
 O_("magazine_a","magazine_idle_hour",-.34,11.98,150,.405); O_("magazine_b","magazine_vantage",.4,11.35,-25,.405)
 x,z=pol(2.64,35); O_("ledge_plant_a","small_plant",x,11.75+z,10,.56); x,z=pol(2.64,90); O_("ledge_plant_b","small_plant",x,11.75+z,70,.56); x,z=pol(2.64,145); O_("ledge_plant_c","small_plant",x,11.75+z,200,.56)
-says={"del":("DEL MARROW","Del Marrow, Overnight."),
- "odette":("ODETTE CRANE","Odette Crane, The Late Weather."),
- "marguerite":("M. TOLL","Marguerite Toll, Evening Traffic."),
- "lund":("PROF. LUND","Professor Lund, Rooms I Have Been In."),
- "bix":("BIX HALLORAN","Bix Halloran, Early Breakfast."),
+says={"del":("DEL MARROW","Del Marrow, Overnight. The poster is for the Adler Planetarium, from 1939."),
+ "odette":("ODETTE CRANE","Odette Crane, The Late Weather. The poster was made for a library in Illinois in the 1930s."),
+ "marguerite":("M. TOLL","Marguerite Toll, Evening Traffic. The poster is from Pennsylvania, about 1937."),
+ "lund":("PROF. LUND","Professor Lund, Rooms I Have Been In. The poster is from Chicago, about 1938."),
+ "bix":("BIX HALLORAN","Bix Halloran, Early Breakfast. The poster is from New York, about 1942."),
  "empty":("NEWS","An empty frame.")}
 for i,k in enumerate(("bix","odette","del","empty","marguerite","lund")):
     extra={"shining":True} if k=="del" else {}
+    if k!="empty": extra["picture"]=k
     O_("portrait_"+k,"radio_portrait_"+k,-7.9,4.4+i*.93,90,1.22,plate=says[k][0],says=says[k][1],**extra)
 O_("bench","radio_bench",-7.45,6.75,90)
 O_("awards","radio_trophy_case",4.4,1.68); O_("mail","radio_mail_rack",-4.3,1.4)

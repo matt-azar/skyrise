@@ -1,4 +1,5 @@
 from floor_kit import *
+from made_things import made, carton, parcel, standing_book, nearest_cover
 W="radio_walnut"; O="radio_orange"; T="radio_teal"; BR="#b08a42 r0.3 m0.9"; IN="#1a1614 r0.7"; CR="#efe4c8 r0.7"; ST="steel"; BK="metal_dark"
 PROPS={}; PLACES=[]; LIGHTS=[]; VIEWS=[]
 PX,PZ=4.0,-8.26 # The performer.
@@ -207,15 +208,9 @@ B=[]
 for x in (-.72,.72): B+=[cyl(.03,1.66,x,.06,0,BR),b(.05,.04,.5,x,.05,0,BK,.012)]+[cyl(.05,.025,x,.0,z,IN,turn=[0,0,90]) for z in (-.21,.21)]+[sph(.045,.045,.045,x,1.71,0,BR,12)]
 B+=[cyl(.028,1.44,0,1.62-.72+.014,0,BR,turn=[0,0,90]),b(1.4,.03,.05,0,.08,0,BK,.01),b(.44,.02,.34,.42,1.712,0,W,.008)]
 for x in (.25,.6): B.append(tube([[x,1.64,0],[x,1.715,0]],.008,BR))
-def garment(x,color,long,turn,trim=None,wide=.23,flare=.0):
-    y=1.52; out=[[-.05,0],[.05,0],[wide,-.07],[wide+.05,-.34],[wide+.03,-.62],[wide-.03,-.62],[wide-.05,-.3],[wide-.06+flare,-long],[-wide+.06-flare,-long],[-wide+.05,-.3],[-wide+.03,-.62],[-wide-.03,-.62],[-wide-.05,-.34],[-wide,-.07]]
-    r=[prism([[p,q+long] for p,q in out],.06,x,y-long,0,color,turn=[0,turn,0]),prism([[p*.9,(q+long)*.985] for p,q in out],.1,x,y-long+.01,0,color,turn=[0,turn,0]),tube([[x,1.52,0],[x,1.6,0],[x,1.66,.02],[x,1.65,-.02],[x,1.635,-.022]],.004,"chrome")]
-    if trim:
-        a=math.radians(turn)
-        for s_ in (-1,1): r.append(b(.035,long*.8,.012,x+s_*.052*math.sin(a),y-long*.88,s_*.052*math.cos(a),trim,.004,turn=[0,turn,0]))
-    return r
-for g in ((-.58,"#a8794a r0.95",1.05,72,"#5a3a20 r0.8"),(-.43,"#23364a r0.95",1.2,80,BR,.2,.08),(-.28,"#7c2618 r0.9",.98,68,"#d9a84a r0.6"),(-.12,"#d8cdb4 r0.95",.8,84,None),(.05,"#2d5a52 r0.9",1.15,74,"#d8cdb4 r0.8",.21,.06),(.2,"#4a4440 r0.95",1.02,78,"#201c1a r0.8")): B+=garment(*g)
-B+=[b(.09,.12,.25,-.4,.11,.0,"#2c1c12 r0.4",.03),b(.09,.12,.25,-.28,.11,.02,"#2c1c12 r0.4",.03),b(.4,.26,.3,.36,.11,0,"#8a5a36 r0.6",.02),b(.42,.03,.32,.36,.35,0,"#5a3420 r0.5",.01),b(.03,.27,.31,.25,.11,0,BR,.004),b(.03,.27,.31,.47,.11,0,BR,.004),hit(1.5,1.55,.4,0,0,0)]
+for x,name,kit,turn in ((-.58,"raincoat","hung_coats",72),(-.43,"coat_blue","hospital_clothes",80),(-.28,"cape","hospital_clothes",68),(-.12,"coat_tan","hospital_clothes",84),(.05,"coat_frock","hospital_clothes",74),(.2,"Jacket","jazz_wear",78)):
+    B+=made(name,x,1.55,0,turn,kit=kit)+[tube([[x,1.55,0],[x,1.6,0],[x,1.66,.02],[x,1.65,-.02],[x,1.635,-.022]],.004,"chrome")]
+B+=[*made("ShoesBrown",-.36,.11,.01,12,kit="jazz_wear"),*made("Hamper",.36,.11,0,0,.8,kit="jazz_things"),hit(1.5,1.55,.4,0,0,0)]
 PROPS["radio_drama_rack"]=prop(B,script="radio/drama_rack")
 
 # --- Organ
