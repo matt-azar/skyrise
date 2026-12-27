@@ -8,7 +8,7 @@ func _ready() -> void:
 	var still := pivot(Vector3.ZERO)
 	still.rotation.x = PI / 2.0
 	lathe([Vector2(0, 0), Vector2(0.27, 0), Vector2(0.27, 0.03), Vector2(0.255, 0.05), Vector2(0.24, 0.05), Vector2(0.235, 0.034), Vector2(0, 0.034)], Vector3.ZERO, COPPER, still)
-	lathe([Vector2(0, 0.0345), Vector2(0.236, 0.0345)], Vector3.ZERO, "#efe2c6 r0.5 g0.25", still)
+	lathe([Vector2(0.236, 0.0345), Vector2(0, 0.0345)], Vector3.ZERO, "#efe2c6 r0.5 g0.25", still)
 	BarMesh.merge(still)
 	var marks := pivot(Vector3(0, 0, 0.0355))
 	for i: int in 12:

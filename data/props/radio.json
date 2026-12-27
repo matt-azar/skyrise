@@ -7,7 +7,17 @@
       {"size": [0.3, 0.44, 0.26], "at": [0, 0, 0], "material": "radio_walnut", "radius": 0.012, "solid": false},
       {"size": [0.19, 0.02, 0.19], "at": [0, 0.1, 0.13], "material": "#1a1614 r0.8", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
       {"size": [0.07, 0.02, 0.07], "at": [0, 0.33, 0.13], "material": "#c9b48a r0.4 m0.4", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.12, 0.12], "at": [0, 0.16, -0.17], "material": "metal_dark", "solid": false}
+      {"size": [0.05, 0.12, 0.12], "at": [0, 0.16, -0.17], "material": "metal_dark", "solid": false},
+      {"size": [0.216, 0.014, 0.216], "at": [0, 0.103, 0.14], "material": "chrome", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0.094, 0], [0.108, 0], [0.104, 0.014], [0.097, 0.014], [0.094, 0]], "sides": 32},
+      {"size": [0.092, 0.014, 0.092], "at": [0, 0.333, 0.14], "material": "chrome", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0.032, 0], [0.046, 0], [0.042, 0.014], [0.035, 0.014], [0.032, 0]], "sides": 32},
+      {"size": [0.06, 0.012, 0.06], "at": [0, 0.104, 0.15], "material": "#2c2826 r0.5", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0.012], [0.022, 0.008], [0.03, 0], [0, 0]]},
+      {"size": [0.004, 0.004, 0.004], "at": [-0.125, 0.015, 0.132], "material": "chrome", "radius": 0.001, "solid": false},
+      {"size": [0.004, 0.004, 0.004], "at": [-0.125, 0.42, 0.132], "material": "chrome", "radius": 0.001, "solid": false},
+      {"size": [0.004, 0.004, 0.004], "at": [0.125, 0.015, 0.132], "material": "chrome", "radius": 0.001, "solid": false},
+      {"size": [0.004, 0.004, 0.004], "at": [0.125, 0.42, 0.132], "material": "chrome", "radius": 0.001, "solid": false},
+      {"size": [0.07, 0.016, 0.004], "at": [0, 0.045, 0.132], "material": "#c9b48a r0.4 m0.4", "radius": 0.001, "solid": false},
+      {"size": [0.035, 0.012, 0.035], "at": [-0.11, -0.012, 0], "material": "#1a1614 r0.8", "solid": false, "shape": "cylinder"},
+      {"size": [0.035, 0.012, 0.035], "at": [0.11, -0.012, 0], "material": "#1a1614 r0.8", "solid": false, "shape": "cylinder"}
     ]},
     "radio_desk": {"merge": true, "script": "res://game/props/radio/control_desk.gd", "boxes": [
       {"size": [4.1, 0.045, 0.85], "at": [0, 0.695, 0], "material": "radio_walnut", "radius": 0.012},
@@ -331,8 +341,17 @@
     ]},
     "radio_guest_mic": {"merge": true, "boxes": [
       {"size": [0.12, 0.018, 0.12], "at": [0, 0, 0], "material": "#1a1816 r0.5", "solid": false, "shape": "cylinder"},
-      {"size": [0.01, 0.26, 0.14], "at": [0, 0.015, 0], "material": "chrome", "radius": 0.006, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.16, -0.02], [0, 0.24, 0.02], [0, 0.26, 0.07]], "sides": 8},
-      {"size": [0.045, 0.055, 0.045], "at": [0, 0.252, 0.08], "material": "#1c1a18 r0.95", "solid": false, "shape": "sphere"}
+      {"size": [0.075, 0.012, 0.075], "at": [0, 0.018, 0], "material": "chrome", "solid": false, "shape": "cylinder"},
+      {"size": [0.01, 0.21, 0.04], "at": [0, 0.015, 0], "material": "chrome", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.14, -0.02], [0, 0.21, -0.01]], "sides": 8},
+      {"size": [0.068, 0.035, 0.04], "at": [0, 0.232, 0], "material": "chrome", "radius": 0.004, "solid": false, "shape": "tube", "points": [[-0.034, 0.035, 0.02], [-0.034, 0, 0], [0, -0.012, -0.012], [0.034, 0, 0], [0.034, 0.035, 0.02]], "sides": 8},
+      {"size": [0.06, 0.106, 0.06], "at": [0, 0.215, 0], "material": "chrome", "turn": [55, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.02, 0], [0.028, 0.012], [0.028, 0.07], [0.03, 0.074], [0.03, 0.085], [0.022, 0.1], [0, 0.106]]},
+      {"size": [0.061, 0.004, 0.061], "at": [0, 0.243, 0.0035], "material": "#1c1a18 r0.6", "turn": [55, 0, 0], "solid": false, "shape": "lathe", "points": [[0.0282, 0], [0.0305, 0], [0.0305, 0.004], [0.0282, 0.004]]},
+      {"size": [0.061, 0.004, 0.061], "at": [0, 0.2498, 0.0133], "material": "#1c1a18 r0.6", "turn": [55, 0, 0], "solid": false, "shape": "lathe", "points": [[0.0282, 0], [0.0305, 0], [0.0305, 0.004], [0.0282, 0.004]]},
+      {"size": [0.061, 0.004, 0.061], "at": [0, 0.2566, 0.0231], "material": "#1c1a18 r0.6", "turn": [55, 0, 0], "solid": false, "shape": "lathe", "points": [[0.0282, 0], [0.0305, 0], [0.0305, 0.004], [0.0282, 0.004]]},
+      {"size": [0.061, 0.004, 0.061], "at": [0, 0.2634, 0.0329], "material": "#1c1a18 r0.6", "turn": [55, 0, 0], "solid": false, "shape": "lathe", "points": [[0.0282, 0], [0.0305, 0], [0.0305, 0.004], [0.0282, 0.004]]},
+      {"size": [0.061, 0.004, 0.061], "at": [0, 0.2702, 0.0427], "material": "#1c1a18 r0.6", "turn": [55, 0, 0], "solid": false, "shape": "lathe", "points": [[0.0282, 0], [0.0305, 0], [0.0305, 0.004], [0.0282, 0.004]]},
+      {"size": [0.014, 0.014, 0.014], "at": [-0.033, 0.265, 0.018], "material": "#1a1816 r0.5", "solid": false, "shape": "sphere", "sides": 10},
+      {"size": [0.014, 0.014, 0.014], "at": [0.033, 0.265, 0.018], "material": "#1a1816 r0.5", "solid": false, "shape": "sphere", "sides": 10}
     ]},
     "radio_operator_chair": {"merge": true, "script": "res://game/props/radio/control_chair.gd", "seats": [{"at": [0, 0.53, 0], "yaw": 0, "size": [0.62, 1.1, 0.6]}], "boxes": [
       {"size": [0.05, 0.3, 0.05], "at": [0, 0.09, 0], "material": "chrome", "solid": false, "shape": "cylinder"},

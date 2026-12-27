@@ -21,6 +21,12 @@ func _ready() -> void:
 	title = "the refrigerator"
 	angle = 115.0
 	super()
+	dress_door("chrome", 0.04)
+	var face := door.z / 2.0 + 0.008
+	var across := -(1.0 if right else -1.0) * door.x / 2.0
+	rounded(Vector3(door.x - 0.08, 0.022, 0.014), 0.006, Vector3(across, 1.1 - at.y, face), "chrome", _hinge)
+	rounded(Vector3(0.16, 0.045, 0.008), 0.003, Vector3(across, 1.45 - at.y, face), "#efe6d2 r0.3", _hinge)
+	rounded(Vector3(0.11, 0.014, 0.004), 0.002, Vector3(across, 1.45 - at.y, face + 0.005), "chrome", _hinge)
 	for i: int in LUNCHES.size():
 		_eaten.append(false)
 		var place := pivot(LUNCHES[i].at)

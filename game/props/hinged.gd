@@ -51,3 +51,18 @@ func _swing(now: bool, instant := false) -> void:
 		return
 	sound("door_open" if now else "door_close", at, -14.0, 1.3)
 	create_tween().tween_property(_hinge, axis, turn, 0.45).set_trans(Tween.TRANS_SINE)
+
+
+## A framed panel and two hinges on a door that swings sideways, for cupboards
+## that would be a plain slab without them.
+func dress_door(trim: String, inset := 0.05) -> void:
+	var side := 1.0 if right else -1.0
+	var middle := Vector3(-side * door.x / 2.0, 0, door.z / 2.0 + 0.004)
+	var wide := door.x - inset * 2.0
+	var high := door.y - inset * 2.0
+	for y: float in [-high / 2.0, high / 2.0]:
+		rounded(Vector3(wide + 0.016, 0.016, 0.01), 0.004, middle + Vector3(0, y, 0), trim, _hinge)
+	for x: float in [-wide / 2.0, wide / 2.0]:
+		rounded(Vector3(0.016, high - 0.016, 0.01), 0.004, middle + Vector3(x, 0, 0), trim, _hinge)
+	for y: float in [-0.34, 0.34]:
+		cylinder(0.008, 0.07, Vector3(-side * 0.004, door.y * y, door.z / 2.0), "chrome", _hinge)

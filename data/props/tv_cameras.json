@@ -430,9 +430,14 @@
     ]},
     "tv_wall_shelf": {"merge": true, "boxes": [
       {"size": [0.7, 0.03, 0.3], "at": [0, 0.885, 0], "material": "wood", "radius": 0.006, "solid": false},
-      {"size": [0.02, 0.2, 0.24], "at": [-0.28, 0.69, -0.01], "material": "#34373c r0.55", "solid": false},
-      {"size": [0.02, 0.2, 0.24], "at": [0.28, 0.69, -0.01], "material": "#34373c r0.55", "solid": false},
-      {"size": [0.7, 0.05, 0.3], "at": [0, 0.87, 0], "material": "none"}
+      {"size": [0.7, 0.05, 0.3], "at": [0, 0.87, 0], "material": "none"},
+      {"size": [0.7, 0.022, 0.014], "at": [0, 0.913, 0.143], "material": "#34373c r0.55", "solid": false, "radius": 0.004},
+      {"size": [0.03, 0.24, 0.012], "at": [-0.28, 0.645, -0.144], "material": "#34373c r0.55", "solid": false},
+      {"size": [0.582, 0.881, 0.282], "at": [0, 0, 0], "material": "#34373c r0.55", "radius": 0.011, "solid": false, "shape": "tube", "points": [[-0.28, 0.66, -0.13], [-0.28, 0.87, 0.11]], "sides": 6},
+      {"size": [0.024, 0.014, 0.27], "at": [-0.28, 0.871, -0.01], "material": "#34373c r0.55", "solid": false},
+      {"size": [0.03, 0.24, 0.012], "at": [0.28, 0.645, -0.144], "material": "#34373c r0.55", "solid": false},
+      {"size": [0.582, 0.881, 0.282], "at": [0, 0, 0], "material": "#34373c r0.55", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0.28, 0.66, -0.13], [0.28, 0.87, 0.11]], "sides": 6},
+      {"size": [0.024, 0.014, 0.27], "at": [0.28, 0.871, -0.01], "material": "#34373c r0.55", "solid": false}
     ]},
     "tv_light_cart": {"merge": true, "script": "res://game/props/tv_studio/cameras/light_cart.gd", "boxes": [
       {"size": [0.66, 0.02, 0.42], "at": [0, 0.15, 0], "material": "#14213d r0.7", "radius": 0.006, "solid": false},
