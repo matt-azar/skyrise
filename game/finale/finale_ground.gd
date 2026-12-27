@@ -122,6 +122,12 @@ func _light() -> void:
 		shine(which, Color(String(light[0])), light[1])
 
 
+## Low leaves out the glow. It hardly shows there, and costs Intel graphics 3 ms.
+func _set_glow() -> void:
+	if air != null:
+		air.glow_enabled = float(Settings.in_use().finale_detail) > 0.0
+
+
 func _in_world(at: Vector3, reach: float) -> Vector4:
 	var there := to_global(at)
 	return Vector4(there.x, there.y, there.z, reach)
@@ -149,7 +155,9 @@ func _breathe_air() -> void:
 	air.reflected_light_source = Environment.REFLECTION_SOURCE_BG
 	air.tonemap_mode = Environment.TONE_MAPPER_AGX
 	air.tonemap_exposure = look.get("exposure", 1.0)
-	air.glow_enabled = true
+	_set_glow()
+	if not Settings.graphics_changed.is_connected(_set_glow):
+		Settings.graphics_changed.connect(_set_glow)
 	air.glow_intensity = look.get("glow", 0.5)
 	air.glow_hdr_threshold = 1.1
 	var fog: Dictionary = look.get("fog", {})

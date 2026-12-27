@@ -9,6 +9,12 @@ uniform float calm = 0.0;
 varying vec3 at;
 varying vec3 facing;
 varying flat vec4 one;
+varying vec3 lit; // On Low, worked out for each point.
+
+// Light also comes through them from behind.
+vec3 light_on(vec3 there, vec3 n, vec4 mine) {
+	return finale_light(there, n, 1.0, mine.rg, 0.6) + finale_light(there, -n, 0.0, mine.rg, 0.2) * 0.5 + b14_flames(there, n, mine.b, 0.7);
+}
 
 void vertex() {
 	one = INSTANCE_CUSTOM;
@@ -26,6 +32,10 @@ void vertex() {
 		at.y = 2.0 * base - at.y;
 		facing.y = -facing.y;
 	}
+	lit = vec3(0.0);
+	if (finale_detail < 0.25) {
+		lit = light_on(at, dot(facing, CAMERA_POSITION_WORLD - at) < 0.0 ? -facing : facing, one);
+	}
 }
 
 void fragment() {
@@ -37,8 +47,7 @@ void fragment() {
 	n = dot(n, view) < 0.0 ? -n : n;
 	vec3 straw = mix(vec3(0.056, 0.066, 0.038), vec3(0.030, 0.022, 0.014), COLOR.g) * mix(0.5, 1.3, COLOR.r) * mix(0.7, 1.25, one.a);
 	float open = COLOR.r * smoothstep(-0.2, 0.7, at.y - base);
-	// Light comes through them from behind.
-	vec3 light = finale_light(at, n, 1.0, one.rg, 0.6) + finale_light(at, -n, 0.0, one.rg, 0.2) * 0.5 + b14_flames(at, n, one.b, 0.7);
+	vec3 light = finale_detail < 0.25 ? lit : light_on(at, n, one);
 	ALBEDO = straw;
 	ROUGHNESS = 0.8;
 	SPECULAR = 0.1;

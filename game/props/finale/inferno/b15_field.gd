@@ -9,6 +9,7 @@ extends Prop
 const FIRE := preload("res://game/props/finale/inferno/b15_flame.gdshader")
 const STONE := preload("res://game/props/finale/inferno/b15_stone.gdshader")
 const HAZE := preload("res://game/props/finale/inferno/b15_haze.gdshader")
+const HAZE_LOW := preload("res://game/props/finale/inferno/b15_haze_low.gdshader")
 const SPARKS := preload("res://game/props/finale/inferno/b15_sparks.gdshader")
 const THINGS := "res://art/models/finale_rock/b15_things.glb"
 const PLACES := "res://data/finale/b15.json"
@@ -33,6 +34,7 @@ var places: Dictionary = {}
 
 var _lit: Array[ShaderMaterial] = []
 var _lumps: ImageTexture3D
+var _haze: ShaderMaterial
 var _furies: Array[Node3D] = []
 var _fine: Array[GeometryInstance3D] = []
 var _time := 0.0
@@ -76,6 +78,9 @@ func _set_detail() -> void:
 	var low := float(Settings.in_use().finale_detail) == 0.0
 	for shape: GeometryInstance3D in _fine:
 		shape.lod_bias = 1.0 if low else 2.0
+	var haze := HAZE_LOW if low else HAZE
+	if _haze.shader != haze:
+		_haze.shader = haze
 	var ground := FinaleGround.of(self)
 	var far: Array[Material] = [ground.material_of("b15_walls"), ground.material_of("b15_vault")]
 	for shape: MeshInstance3D in ground.find_children("*", "MeshInstance3D", true, false):
@@ -314,6 +319,7 @@ func _add_air() -> void:
 	material.set_shader_parameter(&"lumps", _lumps)
 	material.render_priority = -100
 	light(material)
+	_haze = material
 	air.material_override = material
 	air.extra_cull_margin = 16000.0
 	air.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
