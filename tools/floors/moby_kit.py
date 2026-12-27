@@ -42,3 +42,11 @@ def lining(long, high, holes, mat=BOARD):
         out += [b(a - at, high, 0.02, (a + at) / 2, 0, 0.01, mat), b(w, high - top, 0.02, x, top, 0.01, mat)] + ([b(w, sill, 0.02, x, 0, 0.01, mat)] if sill > 0 else [])
         at = z
     return prop([*out, b(long / 2 - at, high, 0.02, (long / 2 + at) / 2, 0, 0.01, mat)])
+
+
+def trestles(long, high, deep, mat, rail=0.2):
+    """A plank bench's legs: two boards with their feet cut apart, and a rail wedged through them."""
+    foot = [[-deep / 2, 0], [-deep * 0.24, 0], [-deep * 0.1, rail * 0.6], [deep * 0.1, rail * 0.6], [deep * 0.24, 0], [deep / 2, 0], [deep * 0.38, high], [-deep * 0.38, high]]
+    x = long / 2
+    return [*[prism(foot, 0.05, side * x, 0, 0, mat, turn=[0, -90, 0]) for side in (-1, 1)], b(long + 0.16, 0.075, 0.032, 0, rail, 0, mat),
+            *[b(0.022, 0.12, 0.022, side * (x + 0.05), rail - 0.025, 0, mat, turn=[0, 0, side * 8]) for side in (-1, 1)]]

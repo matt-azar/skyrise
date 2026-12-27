@@ -746,9 +746,11 @@
     ]},
     "moby_hold_settle": {"merge": true, "seats": [{"at": [-0.4, 0.45, 0], "yaw": 0, "size": [0.6, 0.6, 0.34]}, {"at": [0.4, 0.45, 0], "yaw": 0, "size": [0.6, 0.6, 0.34]}], "boxes": [
       {"size": [1.5, 0.05, 0.28], "at": [0, 0.4, 0], "material": "moby_timber"},
-      {"size": [0.05, 0.4, 0.24], "at": [-0.6, 0, 0], "material": "moby_beam", "solid": false},
-      {"size": [0.05, 0.4, 0.24], "at": [0.6, 0, 0], "material": "moby_beam", "solid": false},
-      {"size": [1.2, 0.05, 0.04], "at": [0, 0.16, 0], "material": "moby_beam", "solid": false},
+      {"size": [0.26, 0.4, 0.05], "at": [-0.6, 0, 0], "material": "moby_beam", "turn": [0, -90, 0], "solid": false, "shape": "prism", "points": [[-0.13, 0], [-0.0624, 0], [-0.026, 0.102], [0.026, 0.102], [0.0624, 0], [0.13, 0], [0.0988, 0.4], [-0.0988, 0.4]]},
+      {"size": [0.26, 0.4, 0.05], "at": [0.6, 0, 0], "material": "moby_beam", "turn": [0, -90, 0], "solid": false, "shape": "prism", "points": [[-0.13, 0], [-0.0624, 0], [-0.026, 0.102], [0.026, 0.102], [0.0624, 0], [0.13, 0], [0.0988, 0.4], [-0.0988, 0.4]]},
+      {"size": [1.36, 0.075, 0.032], "at": [0, 0.17, 0], "material": "moby_beam", "solid": false},
+      {"size": [0.022, 0.12, 0.022], "at": [-0.65, 0.145, 0], "material": "moby_beam", "turn": [0, 0, -8], "solid": false},
+      {"size": [0.022, 0.12, 0.022], "at": [0.65, 0.145, 0], "material": "moby_beam", "turn": [0, 0, 8], "solid": false},
       {"size": [1.4, 0.4, 0.24], "at": [0, 0, 0], "material": "none"}
     ]},
     "moby_hold_barge": {"merge": true, "script": "res://game/props/moby/hold_thing.gd", "models": [{"scene": "res://art/models/moby_biscuits/moby_biscuits.gltf", "at": [0, 0.012, 0], "only": ["Heap"]}], "boxes": [
