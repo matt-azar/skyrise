@@ -823,10 +823,7 @@
       {"size": [0.16, 0.13, 0.002], "at": [1.73, 3.354, 4.4], "material": "#8b7f69 r0.95", "turn": [12, 20, 30], "solid": false},
       {"size": [0.012, 0.15, 0.01], "at": [1.7, 3.264, 4.3], "material": "#8f4a3c r0.95", "radius": 0.0056, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0.006, 0.07, 0], [0, 0.15, 0]], "sides": 5}
     ]},
-    "pier_bumpers_tea_table": {"merge": true, "seats": [{"at": [-0.5369, 0.475, 0.31], "yaw": 120, "size": [0.42, 0.9, 0.42]}, {"at": [0.5638, 0.475, -0.2052], "yaw": 290, "size": [0.42, 0.9, 0.42]}], "boxes": [
-      {"size": [0.87, 0.24, 0.87], "at": [0, 0.5, 0], "material": "#c9bda0 r0.98", "solid": false, "shape": "lathe", "points": [[0.435, 0], [0.41, 0.108], [0.382, 0.22], [0.368, 0.236], [0.35, 0.24], [0, 0.24]], "sides": 15},
-      {"size": [0.869, 0.034, 0.869], "at": [0, 0.5, 0], "material": "#9c5a4c r0.98", "solid": false, "shape": "lathe", "points": [[0.4345, 0.018], [0.431, 0.034]], "sides": 15},
-      {"size": [0.855, 0.05, 0.855], "at": [0, 0.5, 0], "material": "#9c5a4c r0.98", "solid": false, "shape": "lathe", "points": [[0.4275, 0.044], [0.4255, 0.05]], "sides": 15},
+    "pier_bumpers_tea_table": {"merge": true, "models": [{"scene": "res://art/models/pier_cloth_36/pier_cloth_36.gltf", "at": [0, 0, 0]}], "seats": [{"at": [-0.5369, 0.475, 0.31], "yaw": 120, "size": [0.42, 0.9, 0.42]}, {"at": [0.5638, 0.475, -0.2052], "yaw": 290, "size": [0.42, 0.9, 0.42]}], "boxes": [
       {"size": [0.684, 0.02, 0.684], "at": [0, 0.705, 0], "material": "#7d7264 r0.9", "solid": false, "shape": "cylinder"},
       {"size": [0.05, 0.71, 0.05], "at": [0, 0, 0], "material": "pier_iron_cream", "solid": false, "shape": "cylinder"},
       {"size": [0.54, 0.74, 0.54], "at": [0, 0, 0], "material": "none"},
@@ -856,10 +853,7 @@
       {"size": [0.36, 0.46, 0.36], "at": [0.5638, 0, -0.2052], "material": "none"},
       {"size": [0.36, 0.45, 0.05], "at": [0.7424, 0.45, -0.2702], "material": "none", "turn": [0, 290, 0]}
     ]},
-    "pier_bumpers_tea_small": {"merge": true, "seats": [{"at": [0.3, 0.3705, -0.5196], "yaw": 330, "size": [0.42, 0.9, 0.42]}], "boxes": [
-      {"size": [0.75, 0.1872, 0.75], "at": [0, 0.3728, 0], "material": "#c9bda0 r0.98", "solid": false, "shape": "lathe", "points": [[0.375, 0], [0.35, 0.0842], [0.322, 0.1672], [0.308, 0.1832], [0.29, 0.1872], [0, 0.1872]], "sides": 15},
-      {"size": [0.749, 0.034, 0.749], "at": [0, 0.3728, 0], "material": "#9c5a4c r0.98", "solid": false, "shape": "lathe", "points": [[0.3745, 0.018], [0.371, 0.034]], "sides": 15},
-      {"size": [0.735, 0.05, 0.735], "at": [0, 0.3728, 0], "material": "#9c5a4c r0.98", "solid": false, "shape": "lathe", "points": [[0.3675, 0.044], [0.3655, 0.05]], "sides": 15},
+    "pier_bumpers_tea_small": {"merge": true, "models": [{"scene": "res://art/models/pier_cloth_30/pier_cloth_30.gltf", "at": [0, 0, 0]}], "seats": [{"at": [0.3, 0.3705, -0.5196], "yaw": 330, "size": [0.42, 0.9, 0.42]}], "boxes": [
       {"size": [0.57, 0.02, 0.57], "at": [0, 0.525, 0], "material": "#7d7264 r0.9", "solid": false, "shape": "cylinder"},
       {"size": [0.05, 0.53, 0.05], "at": [0, 0, 0], "material": "pier_iron_cream", "solid": false, "shape": "cylinder"},
       {"size": [0.45, 0.56, 0.45], "at": [0, 0, 0], "material": "none"},
