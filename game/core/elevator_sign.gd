@@ -5,7 +5,7 @@ extends Prop
 
 const AMBER := Color(1.0, 0.72, 0.3)
 const LIT := "#ffb84d g2.2"
-const UNLIT := "#2e2417 r0.4"
+const UNLIT := "#4a3a22 r0.7"
 
 @export var size := Vector2(0.3, 0.09)
 @export var wings := 0.0
@@ -16,7 +16,7 @@ var _arrows: Dictionary[int, MeshInstance3D] = {}
 
 func _ready() -> void:
 	var made := ArtMesh.new()
-	made.block(Vector3(0, 0, 0.002), Vector3(size.x, size.y, 0.004), "#0b0908 r0.12")
+	made.block(Vector3(0, 0, 0.002), Vector3(size.x, size.y, 0.004), "#050403 r0.95") # Matte, or it mirrors the ceiling and hides the number.
 	made.frame("brass", size, 0.55)
 	for side: float in [-1.0, 1.0] if wings > 0.0 else []:
 		for i: int in 3:

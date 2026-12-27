@@ -114,7 +114,7 @@ func cab() -> void:
 	for x: float in [-1.075, 1.075]:
 		made.block(Vector3(x, 1.27, -0.97), Vector3(0.07, 2.36, 0.07), BRONZE)
 		made.block(Vector3(x - signf(x) * 0.0355, 1.27, -0.9345), Vector3(0.006, 2.36, 0.006), GLINT)
-		made.block(Vector3(x, 1.27, 0.925), Vector3(0.07, 2.36, 0.05), BRONZE)
+		made.block(Vector3(signf(x) * 1.09, 1.27, 0.927), Vector3(0.014, 2.36, 0.046), BRONZE) # Thin, beside the buttons.
 	# Between the upper and lower wood.
 	for side: float in [-1.0, 1.0]:
 		made.block(Vector3(side * 1.082, 1.03, -0.03), Vector3(0.012, 0.014, 1.86), BRASS)
