@@ -37,6 +37,23 @@ static func panel(id: String) -> ArrayMesh:
 			Rect2(about.from[0], about.from[1], about.to[0] - about.from[0], about.to[1] - about.from[1]))
 
 
+## The same cut round, for a dial.
+static func disc(id: String) -> ArrayMesh:
+	panel(id) # Reads the table.
+	var about: Dictionary = _table[id]
+	var from := Vector2(about.from[0], about.from[1])
+	var middle := (from + Vector2(about.to[0], about.to[1])) / 2.0
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_material(picture("panels"))
+	tool.set_normal(Vector3.BACK)
+	for i: int in 48:
+		for spot: Vector2 in [Vector2.ZERO, Vector2.from_angle(TAU * i / 48.0), Vector2.from_angle(TAU * (i + 1) / 48.0)]:
+			tool.set_uv(middle + spot * (middle - from))
+			tool.add_vertex(Vector3(spot.x * about.size[0], -spot.y * about.size[1], 0) / 2.0)
+	return tool.commit()
+
+
 static func quad(size: Vector2, material: Material, part := Rect2(0, 0, 1, 1)) -> ArrayMesh:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
