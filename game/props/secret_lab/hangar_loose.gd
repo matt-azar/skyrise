@@ -305,7 +305,7 @@ func _make_things() -> void:
 	_shape(_add("bucket", Vector3(-1.05, 0, -12.6), Vector3(0, 20, 0), Vector3(0.7, 1.9, 0.7), 0.3, Vector3(0.32, 0.42, 0.32), "lab_hangar_clank_2"), "bucket")
 	_shape(_add("push broom", Vector3(-17.35, 0.64, -14.66), Vector3(0, 90, 80), Vector3(2.0, 1.6, 2.2), 0.25, Vector3(1.4, 0.12, 0.4), "lab_hangar_thump"), "broom") # It leans on the wall.
 	_dress(_add("coil of rope", Vector3(-15.6, 0, -14.35), Vector3.ZERO, Vector3(-0.2, 2.6, 1.6), 0.3, Vector3(0.44, 0.18, 0.44), "lab_hangar_thump"), ROPE, "", Vector3(0, 0.008, 0), Vector3(-90, 0, 0), 1.6)
-	_shape(_add("spare wheel", Vector3(-0.6, 0, -4.5), Vector3.ZERO, Vector3(-0.4, 1.3, -0.6), 0.82, Vector3(0.6, 0.18, 0.6), "lab_hangar_thump"), "spare_wheel")
+	_shape(_add("spare wheel", Vector3(-0.6, 0, -4.5), Vector3.ZERO, Vector3(-0.4, 1.3, -0.6), 0.82, Vector3(0.6, 0.18, 0.6), "lab_hangar_thump"), "spare_tire")
 	_shape(_add("clipboard", Vector3(-15.48, 2.05, -7.0), Vector3(0, -86, 0), Vector3(-0.3, 1.0, 0.5), 0.14, Vector3(0.26, 0.06, 0.34), "lab_hangar_thump"), "clipboard") # In the work stand's tray
 	var made := BowlingAssembly.new()
 	made.lathe([Vector2(0.075, 0), Vector2(0.08, 0.005), Vector2(0.105, 0.15), Vector2(0.115, 0.15), Vector2(0.115, 0.18), Vector2(0.1, 0.18), Vector2(0.095, 0.16), Vector2(0, 0.16)], Vector3.ZERO, "#a5603c r0.85", Vector3.ZERO, 18)

@@ -266,4 +266,4 @@ def bracket():
 
 THINGS = ({"cable_ramp": cable_ramp, "stand": stand, "flood_stand": flood_stand, "bracket": bracket},
           {"weight": weight, "bulb_crate": bulb_crate, "coffee": coffee, "empty_drum": empty_drum, "hook": hook, "hoist": hoist, "pendant": pendant, "pail": pail, "bucket": bucket, "broom": broom, "clipboard": clipboard, "mug": mug,
-           "spare_wheel": spare_wheel, "flood_head": flood_head, "bottle": bottle})
+           "spare_tire": spare_wheel, "flood_head": flood_head, "bottle": bottle})

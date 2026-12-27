@@ -20,7 +20,8 @@ PINE, PLANK, MAPLE = OAK + "#e8c08a", OAK + "#b98a58", OAK + "#f2c78e"
 
 
 def bx(w, h, d, x, y, z, finish, r=.005, turn=(0, 0, 0)):
-    """A box with one small bevel: 44 triangles. `y` is its underside."""
+    """A box with one small bevel: 44 triangles, or 12 where the bevel would be too fine to see. `y` is its underside."""
+    if min(r, min(w, h, d) * .45) <= .003: return flat(w, h, d, x, y, z, finish, turn)
     return box((w, h, d), (x, y, z), finish, r=min(r, min(w, h, d) * .45), turn=turn, steps=1)
 
 
