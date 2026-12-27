@@ -4,6 +4,7 @@ extends Prop
 ## to weigh. The thing goes on the left pan and weights on the right until the beam
 ## comes to rest level, and then it can be written in the ledger.
 
+const KEYS := "[A] [D]  Choose     [E]  Put on or take off     [R]  Write it down     [Esc]  Leave"
 const TOP := 0.9 # The bench's surface.
 const MIDDLE := Vector3(-0.1, 1.32, -0.12) # The knife edge the beam rocks on.
 const ARM := 0.17
@@ -79,11 +80,12 @@ func _ready() -> void:
 	_tag.outline_size = 14
 	_tag.outline_modulate = Color("26282a")
 	_tag.hide()
-	_station = station("Weigh something", "[A] [D]  Choose     [E]  Put on or take off     [R]  Write it down     [Esc]  Leave",
+	_station = station("Weigh something", KEYS,
 			Vector3(1.1, 0.5, 0.24), Vector3(-0.1, 1.24, -0.12), Vector3(-0.045, 1.5, 0.92), Vector3(-0.045, 1.06, 0.0))
 	_station.field_of_view = 48.0
 	_station.wants_mouse = true
 	_station.began.connect(func() -> void:
+		_station.say_hint(KEYS)
 		set_process(true)
 		_pick(_picked))
 	_station.finished.connect(func() -> void: _tag.hide())
@@ -158,7 +160,8 @@ func write_down() -> bool:
 	if thing_on().is_empty():
 		_station.say_hint("There is nothing on the left pan.")
 	elif not is_level:
-		_station.say_hint("Wait until it rests level." if load_on(false) == load_on(true) else "It does not balance yet.")
+		var short := load_on(false) - load_on(true)
+		_station.say_hint("Wait until it rests level." if short == 0 else "The weights are too %s. It has to balance first." % ("light" if short > 0 else "heavy"))
 	else:
 		var item := _items[index_of(thing_on())]
 		ledger.write(item.title, item.grams)

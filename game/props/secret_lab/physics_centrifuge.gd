@@ -249,6 +249,8 @@ func _get_in() -> void:
 
 
 func _get_out() -> void:
+	if _lamp >= 0: # They got out before they could report it.
+		lamps_lit -= 1
 	if _peak > 1.5:
 		rides += 1
 		best = maxf(best, _peak)

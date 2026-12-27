@@ -16,8 +16,11 @@ func test_haunted_nursery_hide_and_seek() -> void:
 	await get_tree().create_timer(1.3).timeout
 	post.peek()
 	check(post._count < 0.0, "peeking did not start the count again")
+	for one: HauntedHideaway in post.places(): # As they are left after a search.
+		one.look()
 	post.start_search()
 	equal(post.state, HauntedHideSeek.State.SEEKING, "state after counting")
+	check(not post.places().any(func(one: HauntedHideaway) -> bool: return one.is_open), "she hides somewhere that stands open")
 	await get_tree().create_timer(0.6).timeout
 	equal(game.player.station, null, "station after counting")
 	equal(post.hidden.room, "nursery", "where she hides first")
@@ -29,8 +32,6 @@ func test_haunted_nursery_hide_and_seek() -> void:
 			post.start_search()
 			equal(post.hidden.room, ["nursery", "bathroom", "dolls"][turn], "where she hides")
 		var place := post.hidden
-		if place.is_open:
-			place.look()
 		place.look()
 		equal(post.found, turn + 1, "times found")
 	check(not there.is_rested("pip"), "Pip left before saying goodbye")

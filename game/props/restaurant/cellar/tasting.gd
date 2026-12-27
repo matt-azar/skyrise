@@ -163,7 +163,7 @@ func restore(state: Dictionary) -> void:
 
 
 func _begin() -> void:
-	_station.say_hint(DONE if revealed else HINT)
+	_station.say_hint(_done() if revealed else HINT)
 	_ring.visible = true
 	_mark.visible = not revealed
 	_choose(selected, true)
@@ -256,6 +256,8 @@ func _choose(which: int, quietly := false) -> void:
 	selected = which
 	if not quietly:
 		sound("hotel_clink", _glasses[which].position, -20.0, 1.0 + which * 0.04)
+		if not revealed:
+			_station.say_hint(HINT)
 	_show()
 
 
@@ -349,6 +351,7 @@ func pin() -> void:
 		if placed[(selected + 1 + i) % COUNT] < 0:
 			selected = (selected + 1 + i) % COUNT
 			break
+	_station.say_hint(HINT)
 	_show()
 
 
@@ -360,6 +363,10 @@ func right() -> int:
 	return total
 
 
+func _done() -> String:
+	return "%d of %d are right. Best: %d      %s" % [right(), COUNT, best, DONE]
+
+
 func _reveal() -> void:
 	_put_down()
 	revealed = true
@@ -368,7 +375,7 @@ func _reveal() -> void:
 	fact("restaurant_blind_tasting")
 	sound("curtain", Vector3(0, 1.0, -0.17), -10.0, 1.5)
 	_show()
-	_station.say_hint(DONE)
+	_station.say_hint(_done())
 	RestCellarLucien.say(self, "tasting_five" if score == COUNT else "tasting_none" if score == 0 else "tasting_some")
 	if score == COUNT and _station.player != null:
 		Hands.of(_station.player).take(_certificate())

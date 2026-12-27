@@ -72,6 +72,7 @@ func test_restaurant_cellar_tasting() -> void:
 		await key(KEY_SPACE)
 	check(table.revealed, "nothing was revealed")
 	equal(table.right(), 5, "right answers")
+	check((table.get_node(^"Station") as PropStation).hint.contains("5 of 5 are right"), "the score is not shown")
 	check(Hands.has(table, "tasting_certificate"), "no certificate")
 	var state := saved(table)
 	var before := table.mix.duplicate()

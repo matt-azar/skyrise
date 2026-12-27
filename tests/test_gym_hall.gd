@@ -258,3 +258,26 @@ func test_small_things() -> void:
 	await get_tree().create_timer(6.0).timeout
 	check((tape.get("_speaker") as AudioStreamPlayer3D).playing, "no music")
 	tape.call(&"stop")
+
+
+func test_wall_bars_count_whole_lifts() -> void:
+	await _enter()
+	var bars: GymHallRig
+	for node: Node in game.floors.floor_root.get_node(^"Generated/Props").get_children():
+		if node is GymHallRig and (node.get_script() as Script).resource_path.ends_with("hall_wall_bars.gd"):
+			bars = node as GymHallRig
+			break
+	check(bars != null, "no wall bars")
+	bars.desk.use(game.player)
+	var keys := bars.desk.hint
+	await physics_frames(5)
+	for i: int in 5:
+		await press(&"fire")
+	equal(bars.get(&"lifts"), 1, "lifts from pressing while the legs are up")
+	await wait_until(func() -> bool: return float(bars.get(&"_legs")) < 0.05, 5.0, "the legs to come down")
+	await press(&"fire")
+	equal(bars.get(&"lifts"), 2, "lifts")
+	bars.desk.leave()
+	bars.desk.use(game.player)
+	equal(bars.desk.hint, keys, "the keys the next time")
+	bars.desk.leave()

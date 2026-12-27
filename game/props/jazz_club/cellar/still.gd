@@ -22,7 +22,7 @@ const SAFE := Vector3(1.25, 0.66, 0)
 const SPOUT := Vector3(1.25, 0.965, -0.1)
 const VESSELS: Array[Vector3] = [Vector3(0.95, 0.12, 0.02), Vector3(1.25, 0.12, 0.05), Vector3(1.56, 0.12, 0.02)]
 const NAMES: Array[String] = ["heads", "hearts", "tails"]
-const HINT := "[A] [D]  Gas down, up      [Space]  Move the spout      [Esc]  Step back"
+const HINT := "[A] [D]  Gas down, up, to keep the needle in the green      [Space]  Move the spout      [Esc]  Step back"
 
 var filled := false
 var botanicals: Array = []
@@ -37,6 +37,7 @@ var batch: Dictionary = {} ## What was run off last, until the table has it.
 
 var _station: PropStation
 var _needle: Node3D
+var _band: Node3D # The green part of the dial, which moves up as the run goes on.
 var _arm: Node3D
 var _stream: MeshInstance3D
 var _fire: Node3D
@@ -256,6 +257,9 @@ func step(delta: float) -> void:
 	var now := flow()
 	if now > 0.0:
 		_run_off(now, delta)
+	elif filled and run > 0.0 and not _said in ["", "cold"]:
+		_said = "cold"
+		Captions.say(self, "The spirit has stopped. It needs more heat.", 4.0)
 	_show_heat()
 	if gas <= 0.0 and temp < COLD + 1.0:
 		set_process(false)
@@ -317,6 +321,7 @@ func _show() -> void:
 
 func _show_heat() -> void:
 	_needle.rotation.z = deg_to_rad(lerpf(135.0, -135.0, clampf((temp - 60.0) / 180.0, 0.0, 1.0)))
+	_band.rotation.z = -deg_to_rad(270.0 * run * 26.0 / 180.0)
 	_cock.rotation.z = -gas * 1.4
 	_gas_handle.prompt = "Turn out the gas" if gas > 0.0 else "Light the gas"
 	_fire.visible = gas > 0.0
@@ -369,10 +374,13 @@ func _make_pot() -> void:
 		var a := deg_to_rad(lerpf(135.0, -135.0, (f - 60.0) / 180.0))
 		var long := 0.016 if i % 2 == 0 else 0.009
 		face.box(Vector3(0.0022, long, 0.001), Vector3(-sin(a), cos(a), 0) * (0.107 - long / 2.0) + Vector3(0, 0, 0.012), "#26221e r0.7", Vector3(0, 0, rad_to_deg(a)))
-	for i: int in 9: # The good part is painted green.
-		var a := deg_to_rad(lerpf(135.0, -135.0, (178.0 + i * 3.7 - 60.0) / 180.0))
-		face.box(Vector3(0.0085, 0.009, 0.001), Vector3(-sin(a), cos(a), 0) * 0.082 + Vector3(0, 0, 0.0122), "#5f8a5a r0.7", Vector3(0, 0, rad_to_deg(a)))
+	_band = pivot(Vector3.ZERO, dial)
+	var green := BowlingAssembly.new()
+	for i: int in 4: # The heat for a good run. The pot boils higher as it empties, so this follows.
+		var a := deg_to_rad(lerpf(135.0, -135.0, (BOILS + 7.0 + i * 2.8 - 60.0) / 180.0))
+		green.box(Vector3(0.0085, 0.009, 0.001), Vector3(-sin(a), cos(a), 0) * 0.082 + Vector3(0, 0, 0.0122), "#5f8a5a r0.7", Vector3(0, 0, rad_to_deg(a)))
 	part(face.build(), Vector3.ZERO, dial)
+	part(green.build(), Vector3.ZERO, _band)
 	for f: int in [60, 100, 140, 180, 220]:
 		var a := deg_to_rad(lerpf(135.0, -135.0, (f - 60.0) / 180.0))
 		RomeStreet.paint(words(str(f), 0.019, Vector3(-sin(a) * 0.064, cos(a) * 0.064, 0.014), Color("26221e"), "serif_bold", dial))
@@ -381,7 +389,7 @@ func _make_pot() -> void:
 	box(Vector3(0.004, 0.09, 0.0015), Vector3(0, 0.032, 0), "#a5281f r0.5", _needle)
 	cylinder(0.009, 0.006, Vector3.ZERO, brass, _needle).rotation.x = PI / 2.0
 	handle("Read the thermometer", Vector3(0.26, 0.26, 0.08), DIAL, func(_by: Player) -> void:
-		Captions.say(self, "It reads %d degrees. %s" % [roundi(temp), "The spirit starts to come over at 173." if flow() <= 0.0 else "The spirit is running well." if flow() < 1.2 else "That is too hot."]))
+		Captions.say(self, "It reads %d degrees. %s" % [roundi(temp), "The spirit comes over at %d." % ceili(BOILS + run * 26.0) if flow() <= 0.0 else "The spirit is running well." if flow() < 1.2 else "That is too hot."]))
 	# The hatch on the shoulder.
 	var shoulder := pivot(POT + Vector3(0, 0.665, 0.39))
 	shoulder.rotation.x = 0.9

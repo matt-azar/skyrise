@@ -105,6 +105,7 @@ func test_jazz_alley_cornet() -> void:
 		await physics_frames(4)
 		horn._let_go()
 	equal(horn.times, 1, "the whole tune")
+	check(Captions.showing(horn).contains("whole tune"), "the end of the tune is not marked")
 	var kept: Variant = horn.capture()
 	horn.restore(0)
 	horn.restore(JSON.parse_string(JSON.stringify(kept)))

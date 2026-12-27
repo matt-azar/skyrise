@@ -13,7 +13,7 @@ const COLUMNS := 7
 const PAIRS := 4
 const PATIENCE := 75.0
 const IDLE_HINT := "Click a lit lamp, or [WASD] and [E], to answer it      [Q]  Leave the board"
-const HELD_HINT := "[E]  Plug into the jack they want      [Q]  Put the cord back"
+const HELD_HINT := "[E]  Plug into the jack they want, or into the caller's to hear it again      [Q]  Put the cord back"
 const RING_HINT := "[R]  Ring them      [Q]  Take the cord out"
 const OVER_HINT := "[E]  Pull the cords of a finished call"
 const MIDDLE := Vector3(0, 1.28, -0.074)
@@ -268,11 +268,15 @@ func _end_shift() -> void:
 		remark = "Please check the line number before you ring."
 	elif long_way > 0:
 		remark = "Good work. A few calls went to the wrong line first."
-	_card_words.text = "THE EVENHOLM\nHouse Exchange\n\nCalls put through   %d\nWrong connections   %d\nCalls missed   %d\n\n%s\n\nEnd of shift" % [put_through, long_way, rang_off, remark]
+	var hotel := Hotel.of(self)
+	var fewest := long_way + rang_off
+	if hotel != null:
+		fewest = mini(fewest, int(hotel.memory.get("exchange_best", fewest)))
+		hotel.memory.exchange_best = fewest
+	_card_words.text = "THE EVENHOLM\nHouse Exchange\n\nCalls put through   %d\nWrong connections   %d\nCalls missed   %d\nFewest mistakes in a shift   %d\n\n%s\n\nEnd of shift" % [put_through, long_way, rang_off, fewest, remark]
 	_card.visible = true
 	sound("hotel_flag", _card.position, -8.0)
 	_station.say_hint("[E]  Work another shift      [Q]  Leave the board")
-	var hotel := Hotel.of(self)
 	if hotel != null:
 		hotel.memory.exchange_shifts = shifts
 
@@ -435,7 +439,7 @@ func _clear(one: Call) -> void:
 
 
 func _hint() -> void:
-	var text := IDLE_HINT
+	var text := IDLE_HINT + "      Calls put through: %d of %d" % [put_through, (HotelLine.data().calls as Array).size()]
 	if _held != null:
 		text = HELD_HINT
 	elif calls.any(func(one: Call) -> bool: return one.state == PLUGGED):

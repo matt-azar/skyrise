@@ -7,6 +7,7 @@ extends Prop
 const IDS: Array[String] = ["retractor", "towel_clip", "needle_holder", "mallet", "forceps", "scissors", "mirror", "spoon"]
 const ASKS := 14
 const CARDS_UNTIL := 5
+const HINT := "Mouse, or 1 to 8: choose     Click: hand it over     [Esc]  Step back"
 const BEAT := 0.625 ## Seconds, at the record's own speed.
 const CRADLE := Vector3(0.24, 1.19, -0.2)
 const PLATTER := Vector3(-0.58, 0.985, 0.0)
@@ -33,6 +34,7 @@ var _long := 1.0
 var _pause := 0.0
 var _order: Array[String] = []
 var _music_on := false
+var _missed := "" # The one she wanted, shown until she asks again.
 
 
 func _ready() -> void:
@@ -70,7 +72,7 @@ func _ready() -> void:
 	_score = words("", 0.034, Vector3(0.24, 1.7, -0.1955), HospitalSurgery.INK, "typed")
 	_music = loop("loop_hospital_surgery_record", PLATTER, -8.0, 16.0)
 	_voice = Voice.add_to(self, Vector3(0.24, 1.52, -0.15), 2.0)
-	_station = station("Hand Dr. Amsel the instruments", "Mouse, or 1 to 8: choose     Click: hand it over     [Esc]  Step back", Vector3(0.96, 0.14, 0.42), Vector3(0.25, 0.99, 0.05), Vector3(0.24, 1.72, 0.66), Vector3(0.24, 1.09, -0.02))
+	_station = station("Hand Dr. Amsel the instruments", HINT, Vector3(0.96, 0.14, 0.42), Vector3(0.25, 0.99, 0.05), Vector3(0.24, 1.72, 0.66), Vector3(0.24, 1.09, -0.02))
 	_station.field_of_view = 58.0
 	_station.began.connect(_begin)
 	_station.finished.connect(_end)
@@ -111,7 +113,20 @@ func hand_over(id: String) -> void:
 	else:
 		sound("clink", CRADLE, -10.0, 0.6)
 		_speak("not_quite")
+		_point_out(wanted)
 		_next(2.7)
+	_show()
+
+
+## Lifts the instrument she asked for and turns its card back up.
+func _point_out(id: String) -> void:
+	_missed = id
+	var spot := _tools[IDS.find(id)]
+	var home := _place(IDS.find(id))
+	var tween := create_tween().set_trans(Tween.TRANS_SINE)
+	tween.tween_property(spot, "position", home + Vector3(0, 0.045, 0), 0.2)
+	tween.tween_interval(1.3)
+	tween.tween_property(spot, "position", home, 0.25)
 	_show()
 
 
@@ -120,9 +135,11 @@ func _place(i: int) -> Vector3:
 
 
 func _begin() -> void:
+	_station.say_hint(HINT)
 	asked = 0
 	right = 0
 	wanted = ""
+	_missed = ""
 	is_playing = true
 	_hand = Vector2(0.24, 0.05)
 	_order.clear()
@@ -182,6 +199,7 @@ func _process(delta: float) -> void:
 	_glow()
 	if _left <= 0.0:
 		_speak("late")
+		_point_out(wanted)
 		_next(2.3)
 
 
@@ -189,6 +207,7 @@ func _ask() -> void:
 	if asked >= ASKS:
 		_finish()
 		return
+	_missed = ""
 	wanted = _order[asked]
 	asked += 1
 	_music.pitch_scale = lerpf(0.88, 1.34, float(asked - 1) / (ASKS - 1))
@@ -211,7 +230,7 @@ func _finish() -> void:
 	is_playing = false
 	best = maxi(best, right)
 	_speak("tray_perfect" if right == ASKS else "tray_good" if right >= ASKS * 0.6 else "tray_fair")
-	_station.say_hint("%d of %d in time." % [right, ASKS])
+	_station.say_hint("%d of %d in time. Best: %d     [Space]  Again     [Esc]  Step back" % [right, ASKS, best])
 	var hospital := Hospital.of(self)
 	if hospital != null and right >= ASKS * 0.6:
 		hospital.remark("Instrument drill: %d of %d." % [right, ASKS])
@@ -223,6 +242,8 @@ func _finish() -> void:
 
 func _on_event(event: InputEvent) -> void:
 	if not is_playing:
+		if event.is_action_pressed(&"fire") and not event.is_echo():
+			_begin()
 		return
 	var motion := event as InputEventMouseMotion
 	var click := event as InputEventMouseButton
@@ -267,6 +288,6 @@ func _glow() -> void:
 func _show() -> void:
 	_reach(Vector2.ZERO)
 	_glow()
-	for card: Node3D in _cards:
-		card.visible = not is_playing or asked <= CARDS_UNTIL
+	for i: int in _cards.size():
+		_cards[i].visible = not is_playing or asked <= CARDS_UNTIL or IDS[i] == _missed
 	_score.text = "%d OF %d" % [right, ASKS] if is_playing or asked >= ASKS else "BEST  %d OF %d" % [best, ASKS] if best > 0 else "FOR TEACHING"

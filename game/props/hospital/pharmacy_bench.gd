@@ -75,6 +75,7 @@ var _side := 0
 var _pouring: AudioStreamPlayer3D
 var _grinding: AudioStreamPlayer3D
 var _busy := false # Between two steps.
+var _enough := false # The visitor has been told that this is the right amount.
 
 
 func _ready() -> void:
@@ -231,6 +232,7 @@ func _begin_step() -> void:
 	_count = 0
 	_folded = 0
 	_side = 0
+	_enough = false
 	_is_on = [false, false, false]
 	_set_out()
 	var step: Array = steps()[at]
@@ -363,6 +365,9 @@ func _weigh(delta: float, held: bool, back: bool) -> void:
 	if signf(before) != signf(_tilt) and absf(_swing) > 0.12:
 		sound("hospital_pharmacy_tick", BALANCE + Vector3(0, 0.3, 0), -18.0)
 	_hang()
+	if is_level() and not _enough and is_equal_approx(_on_pan(), float(steps()[at][2])):
+		_enough = true
+		_station.say_hint("The pans are level.     [W]  Tip it into the mortar")
 	_heap.visible = _load > 0.02
 	_heap.scale = Vector3.ONE * pow(_load / 4.0, 0.34) if _load > 0.02 else Vector3.ONE * 0.01
 
@@ -404,6 +409,9 @@ func _fill(delta: float, held: bool, back: bool) -> void:
 		_load += POUR * 0.9 * delta
 	elif back:
 		_load = maxf(0.0, _load - POUR * delta)
+	if not _enough and _load >= float(steps()[at][2]) - 0.08:
+		_enough = true
+		_station.say_hint("It is at line %d.     [W]  Go on" % roundi(_poured() + float(steps()[at][2])))
 	var surface := GLASS + Vector3(0, 0.03 + (_poured() + _load) * MARK, 0)
 	_flow(held and _load < room, GLASS + Vector3(0, 0.33, 0), surface, String(steps()[at][1]))
 	_show_layers()

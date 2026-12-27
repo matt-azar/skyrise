@@ -189,9 +189,26 @@ func _guide() -> void:
 		"ladle": "Hold over the cloth to pour.  Let it drain before it runs over",
 		"done": "Look for the date on the coin.  Then send it out",
 	}[stage]
+	if stage == "heat":
+		text = _guide_heat(text)
 	if text != _told:
 		_told = text
 		work.say_hint(text + "      [Q]  Step back")
+
+
+## What the pot needs now, while it heats.
+func _guide_heat(first: String) -> String:
+	if heat > BOILS:
+		return "It is boiling, and the broth turns cloudy.  [A]  Turn the gas down"
+	if clear >= 1.0:
+		return "The broth is clear.  Make a hole in the raft"
+	if heat > TREMBLES:
+		return "It trembles.  Keep it like this until the broth clears"
+	if (gas * 1.15 - heat) * 0.11 > 0.066 and heat > 0.3 and heat < 0.75:
+		return "It is heating too fast.  [A]  Turn the gas down a little"
+	if gas * 1.15 < TREMBLES + 0.02 and heat > gas * 1.15 - 0.06:
+		return "This is not hot enough.  [D]  Turn the gas up a little"
+	return first
 
 
 func _offers(id: String) -> String:

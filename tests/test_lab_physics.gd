@@ -52,9 +52,12 @@ func test_lab_physics_ride_the_centrifuge() -> void:
 	var seen := arm.lamps_seen
 	await press(&"fire")
 	equal(arm.lamps_seen, seen + 1, "lamps answered")
-	# Out at full speed
+	# Out at full speed, with a lamp still lit
+	arm._light_lamp(1)
+	var lit := arm.lamps_lit
 	await _step_back()
 	check(game.player.station == null, "cannot get out")
+	equal(arm.lamps_lit, lit - 1, "a lamp they had no time for should not count")
 	check(game.player.camera.global_position.distance_to(arm.to_global(Vector3(3.6, 1.67, 0))) < 0.5, "left somewhere strange")
 	check(arm._tunnel == null, "the gray stayed")
 	check(not arm.seat.enabled, "the cab can be boarded while it moves")
