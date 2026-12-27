@@ -6725,11 +6725,11 @@ art/models/dig_brush/,"Soft brush for dusting finds, made by tools/assets/store_
 art/models/store_things/,"Cartons, file boxes, books, tool boxes, wooden chairs and benches, a barrow, an ash cart and spare parts, made by tools/assets/store_things.py",Made for Skyrise,Skyrise,Own work
 art/models/seat_things/,"Office chairs, steel and folding chairs, padded benches, armchairs and a couch of the 1950s, made by tools/assets/seat_things.py",Made for Skyrise,Skyrise,Own work
 art/models/broken_stone/,"Broken blocks of rock, concrete and marble, made by tools/assets/broken_stone.py",Made for Skyrise,Skyrise,Own work
-art/models/evening_gowns/,"Evening gowns on hangers and mourning gowns of about 1890, made by tools/assets/evening_things.py",Made for Skyrise,Skyrise,Own work
 art/models/casino_mermaid/,"The clockwork mermaid of the casino's pool and her clam, on the body of MakeHuman (CC0), made by tools/casino/mermaid.py",Made for Skyrise,Skyrise,Own work
-art/models/evening_things/,"Table linen, cups and pots, a siphon, cameras, a wooden cat and small things of an old house, made by tools/assets/evening_things.py",Made for Skyrise,Skyrise,Own work
 art/models/casino_fixtures/,"The old sign's service door and transformer, and the snow cone machine with its syrups and cones, made by tools/casino/fixtures.py",Made for Skyrise,Skyrise,Own work
 art/pictures/hotel/marquand.jpg,"Henry G. Marquand, 1897",https://www.metmuseum.org/art/collection/search/12108,John Singer Sargent,CC0
 art/pictures/hotel/kennedy.jpg,"Edward Guthrie Kennedy, ca. 1895",https://www.metmuseum.org/art/collection/search/10466,William Merritt Chase,CC0
 art/pictures/hotel/whistler.jpg,"James Abbott McNeill Whistler, 1885",https://www.metmuseum.org/art/collection/search/10469,William Merritt Chase,CC0
 art/pictures/hotel/lady_in_black.jpg,"Lady in Black, 1888",https://www.metmuseum.org/art/collection/search/10470,William Merritt Chase,CC0
+art/models/evening_gowns/,"Evening gowns on hangers and mourning gowns of about 1890, made by tools/assets/evening_things.py",Made for Skyrise,Skyrise,Own work
+art/models/evening_things/,"Table linen, cups and pots, a siphon, cameras, a wooden cat and small things of an old house, made by tools/assets/evening_things.py",Made for Skyrise,Skyrise,Own work

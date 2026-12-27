@@ -229,6 +229,17 @@ def cloth_square(w=1.2, d=.9, fall=.3, y=.75, finish=LINEN, seed=1, amount=.016,
     return shade([cloth], .05, .6) or [cloth]
 
 
+def bed_cover(finish, seed):
+    """A blanket over a bed 1.0 by 1.5, its top at 0.56."""
+    return cloth_square(1.0, 1.5, .28, .56, finish, seed, .014, .12, 120)
+
+
+def sheeted():
+    """Something as tall as a person under a dust sheet, 1.72 high."""
+    keys = [(1.72, .03, .03, 0, 0), (1.69, .085, .08, 0, 0), (1.60, .118, .110, 0, .01), (1.48, .125, .115, 0, .03), (1.36, .235, .165, 0, .03), (1.2, .285, .215, 0, .05), (.8, .31, .27, 0, .08), (.3, .37, .34, 0, .10), (.012, .45, .42, 0, .11)]
+    return [frock(keys, "#c9c3b2 r0.95", rows=34, columns=72, folds=8, seed=4)]
+
+
 def cloth_round(r=.5, fall=.42, y=.75, finish=LINEN, folds=9, seed=0, amount=.045):
     """A cloth over a round table."""
     count = 108
@@ -737,11 +748,12 @@ if __name__ == "__main__":
         nodes = {f"evening_{k}": evening_gown(*v) for k, v in GOWNS.items()}
         nodes |= {f"mourning_{k}": mourning_gown(*v) for k, v in MOURNING.items() if k in ("black", "gray", "ivory")}
         nodes |= {f"hung_{k}": mourning_gown(*v, stand=False) for k, v in MOURNING.items() if k != "ivory"}
+        nodes |= {f"small_{k}": mourning_gown(*v, stand=False) for k, v in MOURNING.items() if k != "red"} # The same, for a crowded rail of small dresses.
         for name, things in nodes.items():
-            most = 5200 if name.startswith("mourning") else 3000
+            most = 5200 if name.startswith("mourning") else 900 if name.startswith("small") else 3000
             if triangles(things) > most:
                 for thing in things:
-                    if triangles([thing]) > 300:
+                    if triangles([thing]) > (60 if name.startswith("small") else 300):
                         modify(thing, "DECIMATE", ratio=most / triangles(things))
             print(name, triangles(things))
         if look_:
@@ -750,6 +762,7 @@ if __name__ == "__main__":
         start()
     nodes = {
         "cloth_square": cloth_square(), "cloth_short": cloth_square(2.2, .82, .2, .85, seed=4), "cloth_long": cloth_square(1.74, .66, .5, .78, seed=6, amount=.022, hang=.3), "cloth_banquet": cloth_square(4.2, 1.2, .72, .765, seed=3, amount=.030, hang=.12, count=230), "cloth_round": cloth_round(), "cloth_round_long": cloth_round(.53, .70, .74, folds=8, amount=.05), "skirt": skirt(),
+        "cover_plum": bed_cover("#5a2f4c r0.9", 3), "cover_green": bed_cover("#2f4a38 r0.85", 5), "sheeted": sheeted(),
         "cup": cup(), "cup_tea": cup(tea="#5a2a10 r0.2"), "cup_gold": cup(rim=BRASS), "saucer": saucer(), "saucer_gold": saucer(rim=BRASS), "pot_blue": tall_pot(), "pot_white": tall_pot("#e4dfd0 r0.35", "#26406a r0.35"), "jug": jug(), "siphon": siphon(),
         "mug": mug(), "mug_gray": mug("7f8a8e", "2a2c30"), "milk_bottle": milk_bottle(), "tall_cat": tall_cat(), "barrel": barrel(), "barrel_open": barrel(True), "slat_crate": slat_crate(), "open_sack": open_sack(), "toque": toque(), "folding_camera": folding_camera(), "chapel_camera": chapel_camera(), "iron": box_iron(), "lunch_pail": lunch_pail(),
         "hard_hat": hard_hat(), "dead_fern": dead_fern(), "dead_plant": dead_plant(), "scrub_head": scrub_head(), "corn_broom": corn_broom(), "tomato": tomato()}

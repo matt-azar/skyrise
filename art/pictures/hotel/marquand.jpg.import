@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b1dao24mgl3ki"
-path="res://.godot/imported/marquand.jpg-6696daffa6bdc0dd1e3a6722b8ecaf2f.ctex"
+path.s3tc="res://.godot/imported/marquand.jpg-6696daffa6bdc0dd1e3a6722b8ecaf2f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/hotel/marquand.jpg"
-dest_files=["res://.godot/imported/marquand.jpg-6696daffa6bdc0dd1e3a6722b8ecaf2f.ctex"]
+dest_files=["res://.godot/imported/marquand.jpg-6696daffa6bdc0dd1e3a6722b8ecaf2f.s3tc.ctex"]
 
 [params]
 

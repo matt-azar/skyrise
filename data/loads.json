@@ -3157,6 +3157,9 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "haunted_house": [
+    "res://art/models/evening_gowns/evening_gowns.glb",
+    "res://art/models/evening_things/evening_things.glb",
+    "res://art/models/casino_things/casino_things.gltf",
     "res://art/models/tap/tap.glb",
     "res://game/props/generated/haunted_corridor_rooms_cabin.tscn",
     "res://game/props/generated/haunted_corridor_rooms_child.tscn",

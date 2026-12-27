@@ -91,9 +91,8 @@ static func shelved() -> ArrayMesh:
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	tool.set_material(cloth)
 	_round(tool, 0.0, 1.0, 0.0, 1.0)
-	for low: float in [0.2, 0.4, 0.62, 0.8]: # Darker below each band, where dust and shadow lie.
-		_round(tool, low - 0.012, low, 0.0008, 0.45)
-		_round(tool, low, low + 0.02, 0.014, 1.0)
+	for low: float in [0.2, 0.4, 0.62, 0.8]:
+		_round(tool, low, low + 0.02, 0.014, 0.72)
 	for side: float in [-1.0, 1.0]: # The boards stand a little above and before the pages.
 		_quad(tool, Vector3(side * 0.5, 0, -0.06 if side > 0 else -1.0), Vector3(0, 0, -0.94 * side), Vector3.UP, Vector3(side, 0, 0))
 		_quad(tool, Vector3(side * 0.45 - 0.05, 1, -0.06), Vector3(0.1, 0, 0), Vector3(0, 0, -0.94), Vector3.UP)
@@ -103,7 +102,7 @@ static func shelved() -> ArrayMesh:
 	tool.commit(_new_shelved())
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	tool.set_material(Blocks.material("#a98646 r0.4 m0.6"))
-	for low: float in [0.06, 0.225, 0.785, 0.94]:
+	for low: float in [0.06, 0.225, 0.94]:
 		_round(tool, low, low + 0.009, 0.003, 1.0)
 	tool.commit(_shelved)
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -121,7 +120,7 @@ static func _new_shelved() -> ArrayMesh:
 
 ## A strip round the spine between two heights, standing out by `out`.
 static func _round(tool: SurfaceTool, low: float, high: float, out: float, light: float) -> void:
-	const STEPS := 5
+	const STEPS := 4
 	tool.set_color(Color(light, light, light))
 	for i: int in STEPS:
 		var from := PI * i / STEPS

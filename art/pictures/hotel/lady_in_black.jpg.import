@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://t4e5roxj088p"
-path="res://.godot/imported/lady_in_black.jpg-fc2c716be91904b1686dc4e1969408ab.ctex"
+path.s3tc="res://.godot/imported/lady_in_black.jpg-fc2c716be91904b1686dc4e1969408ab.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/hotel/lady_in_black.jpg"
-dest_files=["res://.godot/imported/lady_in_black.jpg-fc2c716be91904b1686dc4e1969408ab.ctex"]
+dest_files=["res://.godot/imported/lady_in_black.jpg-fc2c716be91904b1686dc4e1969408ab.s3tc.ctex"]
 
 [params]
 

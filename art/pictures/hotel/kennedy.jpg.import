@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c18erk0c0r42x"
-path="res://.godot/imported/kennedy.jpg-f27ee0f78dcca79f252344d2782ee619.ctex"
+path.s3tc="res://.godot/imported/kennedy.jpg-f27ee0f78dcca79f252344d2782ee619.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/hotel/kennedy.jpg"
-dest_files=["res://.godot/imported/kennedy.jpg-f27ee0f78dcca79f252344d2782ee619.ctex"]
+dest_files=["res://.godot/imported/kennedy.jpg-f27ee0f78dcca79f252344d2782ee619.s3tc.ctex"]
 
 [params]
 
