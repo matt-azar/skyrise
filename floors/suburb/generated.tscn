@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from cbcbc89790c618b084581c4ea9f56956 as b6cd358ea06217a5393be72a2ee8c6c7
+; built from 1a95e1572cbe9a6abce6f597235ca384 as b6cd358ea06217a5393be72a2ee8c6c7
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/metal_dark.tres" id="ext_2"]
