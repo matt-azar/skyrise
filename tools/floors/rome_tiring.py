@@ -448,7 +448,7 @@ def paint_table():
         parts.append(prism([[q * math.cos(a), q * math.sin(a) * 0.8] for q, a in spots], 0.0012, x, 0.0065 - r * 0.0, z, ["#27407a", "#8c1f22", "#d6a13a", "#3f7a5c"][i % 4] + " r0.45", turn=[-90, 0, 0]))
     # A tall easel with a tree on it, sky behind.
     parts += [s(0.07, 2.5, 0.07, sx * 0.62, 0, -0.42, OAK, turn=[-6, 0, 0]) for sx in (-1, 1)] + [b(1.5, 0.06, 0.1, 0, 0.5, -0.22, OAK), b(1.4, 1.75, 0.03, 0, 0.56, -0.3, CANVAS, turn=[-6, 0, 0])]
-    parts += made("tree", 0, 0.56, -0.2815, tip=(-6, 0), kit="rome_easel") # See tools/rome/easel.py
+    parts += made("tree", 0, 0.5647, -0.1905, tip=(-6, 0), kit="rome_easel") # See tools/rome/easel.py
     for i, mat in enumerate(("#27407a", "#8c1f22", "#d6a13a", "#3f7a5c", "#e8dcc4")):
         x, z = 0.35 + 0.2 * (i % 3), 0.2 + 0.24 * (i // 3)
         parts += [find("pot_cooking", x, 0.006, z, 50 * i, 0.8, solid=True), cyl(0.122, 0.004, x, 0.126, z, mat + " r0.3")]

@@ -1585,7 +1585,7 @@
       {"size": [0.07, 2.5, 0.07], "at": [0.62, 0, -0.42], "material": "rome_oak", "turn": [-6, 0, 0]},
       {"size": [1.5, 0.06, 0.1], "at": [0, 0.5, -0.22], "material": "rome_oak", "solid": false},
       {"size": [1.4, 1.75, 0.03], "at": [0, 0.56, -0.3], "material": "rome_canvas", "turn": [-6, 0, 0], "solid": false},
-      {"size": [1.38, 1.74, 1.38], "at": [0, 0.5552, -0.3724], "material": "none", "turn": [-6, 0, 0], "solid": false, "shape": "model", "scene": "res://art/models/rome_easel/rome_easel.glb", "only": "tree"},
+      {"size": [1.38, 1.74, 1.38], "at": [0, 0.5599, -0.2814], "material": "none", "turn": [-6, 0, 0], "solid": false, "shape": "model", "scene": "res://art/models/rome_easel/rome_easel.glb", "only": "tree"},
       {"size": [0.176, 0.1463, 0.176], "at": [0.35, 0.006, 0.2], "material": "none", "shape": "model", "scene": "res://art/models/rome_pots/rome_pots.gltf", "only": "pot_cooking"},
       {"size": [0.122, 0.004, 0.122], "at": [0.35, 0.126, 0.2], "material": "#27407a r0.3", "solid": false, "shape": "lathe", "points": [[0, 0], [0.061, 0], [0.061, 0.004], [0, 0.004]], "sides": 18},
       {"size": [0.176, 0.1463, 0.176], "at": [0.55, 0.006, 0.2], "material": "none", "turn": [0, 50, 0], "shape": "model", "scene": "res://art/models/rome_pots/rome_pots.gltf", "only": "pot_cooking"},
