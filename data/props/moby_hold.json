@@ -367,7 +367,24 @@
       {"size": [0.34, 0.19, 0.01], "at": [0, 0.5, 0], "material": "#26282a r0.6 m0.6", "radius": 0.007, "solid": false, "shape": "tube", "points": [[-0.17, 0, 0], [-0.13, 0.13, 0], [0, 0.19, 0], [0.13, 0.13, 0], [0.17, 0, 0]], "sides": 5}
     ]},
     "moby_hold_oakum": {"merge": true, "models": [{"scene": "res://art/models/moby_oakum/moby_oakum.gltf", "at": [0, 0.19, 0], "scale": 0.85}], "boxes": [
-      {"size": [0.34, 0.2, 0.26], "at": [0, 0, 0], "material": "#4a3524 r0.75"}
+      {"size": [0.34, 0.2, 0.26], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.3, 0.02, 0.22], "at": [0, 0, 0], "material": "#4a3524 r0.75", "solid": false},
+      {"size": [0.34, 0.058, 0.018], "at": [0, 0.004, -0.121], "material": "#4a3524 r0.75", "solid": false},
+      {"size": [0.34, 0.058, 0.018], "at": [0, 0.004, 0.121], "material": "#4a3524 r0.75", "solid": false},
+      {"size": [0.34, 0.058, 0.018], "at": [0, 0.072, -0.121], "material": "#4a3524 r0.75", "solid": false},
+      {"size": [0.34, 0.058, 0.018], "at": [0, 0.072, 0.121], "material": "#4a3524 r0.75", "solid": false},
+      {"size": [0.34, 0.058, 0.018], "at": [0, 0.14, -0.121], "material": "#4a3524 r0.75", "solid": false},
+      {"size": [0.34, 0.058, 0.018], "at": [0, 0.14, 0.121], "material": "#4a3524 r0.75", "solid": false},
+      {"size": [0.018, 0.058, 0.22], "at": [-0.161, 0.004, 0], "material": "#4a3524 r0.75", "solid": false},
+      {"size": [0.018, 0.058, 0.22], "at": [0.161, 0.004, 0], "material": "#4a3524 r0.75", "solid": false},
+      {"size": [0.018, 0.058, 0.22], "at": [-0.161, 0.072, 0], "material": "#4a3524 r0.75", "solid": false},
+      {"size": [0.018, 0.058, 0.22], "at": [0.161, 0.072, 0], "material": "#4a3524 r0.75", "solid": false},
+      {"size": [0.018, 0.058, 0.22], "at": [-0.161, 0.14, 0], "material": "#4a3524 r0.75", "solid": false},
+      {"size": [0.018, 0.058, 0.22], "at": [0.161, 0.14, 0], "material": "#4a3524 r0.75", "solid": false},
+      {"size": [0.03, 0.2, 0.01], "at": [-0.13, 0, -0.133], "material": "#4a3524 r0.75", "solid": false},
+      {"size": [0.03, 0.2, 0.01], "at": [-0.13, 0, 0.133], "material": "#4a3524 r0.75", "solid": false},
+      {"size": [0.03, 0.2, 0.01], "at": [0.13, 0, -0.133], "material": "#4a3524 r0.75", "solid": false},
+      {"size": [0.03, 0.2, 0.01], "at": [0.13, 0, 0.133], "material": "#4a3524 r0.75", "solid": false}
     ]},
     "moby_hold_tools": {"merge": true, "boxes": [
       {"size": [0.8, 0.34, 0.38], "at": [0, 0, 0], "material": "moby_beam", "radius": 0.01},
@@ -774,13 +791,27 @@
       {"size": [0.5, 0.006, 0.3], "at": [0.05, 0, -0.02], "material": "#5b3029 r1", "turn": [0, 9, 0], "solid": false}
     ]},
     "moby_hold_ditty": {"merge": true, "script": "res://game/props/moby/hold_thing.gd", "boxes": [
-      {"size": [0.26, 0.11, 0.17], "at": [-0.17, 0, 0], "material": "#7a5a3c r0.6", "radius": 0.006, "solid": false},
-      {"size": [0.268, 0.025, 0.178], "at": [-0.17, 0.112, 0], "material": "#7a5a3c r0.6", "radius": 0.006, "solid": false},
-      {"size": [0.03, 0.03, 0.004], "at": [-0.17, 0.095, 0.087], "material": "#9a7a3e r0.4 m0.85", "solid": false},
-      {"size": [0.26, 0.11, 0.17], "at": [0.17, 0, 0], "material": "#54402f r0.55", "radius": 0.006, "solid": false},
-      {"size": [0.268, 0.025, 0.178], "at": [0.17, 0.112, 0], "material": "#54402f r0.55", "radius": 0.006, "solid": false},
-      {"size": [0.03, 0.03, 0.004], "at": [0.17, 0.095, 0.087], "material": "#9a7a3e r0.4 m0.85", "solid": false},
-      {"size": [0.056, 0.042, 0.056], "at": [0.17, 0.137, 0], "material": "#ddd2b8 r0.5", "solid": false, "shape": "lathe", "points": [[0.02, 0], [0.028, 0.02], [0.02, 0.04], [0, 0.042]], "sides": 10}
+      {"size": [0.26, 0.11, 0.17], "at": [-0.17, 0, 0], "material": "#7a5a3c r0.6", "solid": false},
+      {"size": [0.272, 0.012, 0.182], "at": [-0.17, 0, 0], "material": "#7a5a3c r0.6", "solid": false},
+      {"size": [0.268, 0.022, 0.178], "at": [-0.17, 0.112, 0], "material": "#7a5a3c r0.6", "solid": false},
+      {"size": [0.24, 0.006, 0.15], "at": [-0.17, 0.134, 0], "material": "#7a5a3c r0.6", "solid": false},
+      {"size": [0.03, 0.03, 0.004], "at": [-0.17, 0.092, 0.087], "material": "#9a7a3e r0.4 m0.85", "solid": false},
+      {"size": [0.006, 0.012, 0.004], "at": [-0.17, 0.078, 0.088], "material": "#9a7a3e r0.4 m0.85", "solid": false},
+      {"size": [0.022, 0.022, 0.003], "at": [-0.285, 0.004, 0.092], "material": "#9a7a3e r0.4 m0.85", "solid": false},
+      {"size": [0.022, 0.022, 0.003], "at": [-0.055, 0.004, 0.092], "material": "#9a7a3e r0.4 m0.85", "solid": false},
+      {"size": [0.032, 0.078, 0.07], "at": [-0.302, 0, 0], "material": "#8f7a55 r0.95", "radius": 0.0045, "solid": false, "shape": "tube", "points": [[0, 0.078, -0.035], [-0.016, 0.055, -0.022], [-0.016, 0.055, 0.022], [0, 0.078, 0.035]], "sides": 5},
+      {"size": [0.032, 0.078, 0.07], "at": [-0.038, 0, 0], "material": "#8f7a55 r0.95", "radius": 0.0045, "solid": false, "shape": "tube", "points": [[0, 0.078, -0.035], [0.016, 0.055, -0.022], [0.016, 0.055, 0.022], [0, 0.078, 0.035]], "sides": 5},
+      {"size": [0.26, 0.11, 0.17], "at": [0.17, 0, 0], "material": "#54402f r0.55", "solid": false},
+      {"size": [0.272, 0.012, 0.182], "at": [0.17, 0, 0], "material": "#54402f r0.55", "solid": false},
+      {"size": [0.268, 0.022, 0.178], "at": [0.17, 0.112, 0], "material": "#54402f r0.55", "solid": false},
+      {"size": [0.24, 0.006, 0.15], "at": [0.17, 0.134, 0], "material": "#54402f r0.55", "solid": false},
+      {"size": [0.03, 0.03, 0.004], "at": [0.17, 0.092, 0.087], "material": "#9a7a3e r0.4 m0.85", "solid": false},
+      {"size": [0.006, 0.012, 0.004], "at": [0.17, 0.078, 0.088], "material": "#9a7a3e r0.4 m0.85", "solid": false},
+      {"size": [0.022, 0.022, 0.003], "at": [0.055, 0.004, 0.092], "material": "#9a7a3e r0.4 m0.85", "solid": false},
+      {"size": [0.022, 0.022, 0.003], "at": [0.285, 0.004, 0.092], "material": "#9a7a3e r0.4 m0.85", "solid": false},
+      {"size": [0.032, 0.078, 0.07], "at": [0.038, 0, 0], "material": "#8f7a55 r0.95", "radius": 0.0045, "solid": false, "shape": "tube", "points": [[0, 0.078, -0.035], [-0.016, 0.055, -0.022], [-0.016, 0.055, 0.022], [0, 0.078, 0.035]], "sides": 5},
+      {"size": [0.032, 0.078, 0.07], "at": [0.302, 0, 0], "material": "#8f7a55 r0.95", "radius": 0.0045, "solid": false, "shape": "tube", "points": [[0, 0.078, -0.035], [0.016, 0.055, -0.022], [0.016, 0.055, 0.022], [0, 0.078, 0.035]], "sides": 5},
+      {"size": [0.056, 0.042, 0.056], "at": [0.17, 0.14, 0], "material": "#ddd2b8 r0.5", "solid": false, "shape": "lathe", "points": [[0.02, 0], [0.028, 0.02], [0.02, 0.04], [0, 0.042]], "sides": 10}
     ]},
     "moby_hold_fiddle": {"merge": true, "script": "res://game/props/moby/hold_thing.gd", "models": [{"scene": "res://art/models/sailors_fiddle/sailors_fiddle.gltf", "at": [0, 0, 0]}], "boxes": [
     ]},
