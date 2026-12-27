@@ -265,6 +265,7 @@ lamp("quay_a", -5.4, 4.6, None, 2.9, .7); lamp("quay_b", 5.4, 4.6, None, 2.9, .7
 for i, (x, z, y, e) in enumerate([(-36, -10, 4.4, 1.1), (-26, -10, 4.4, 1.1), (-36, 0, 4.4, 1.0), (-26, 0, 4.4, 1.0)]): lamp(f"pump{i}", x, z, None, y, e, 13, kind="deep_lamp_long")
 lamp("pump_low", -22.16, -4, -90, 2.1, .6); lamp("link_s", -31.25, 6.8, None, 2.0, .3, 5); lamp("link_n", -26.5, -17, None, 2.0, .3, 5)
 for i, x in enumerate([-12, 0, 14.5]): lamp(f"passage{i}", x, -9.36, 180, 1.75, .42, 7)
+lamp("passage_end", 18.3, -11.84, 0, 1.75, .3, 6)  # The end at the cistern lies beyond the others.
 lamp("store", -12, -15.4, None, 2.1, .55, 7); lamp("stairwell", -8.84, -14, 90, 2.0, .6); lamp("fallen", 3.16, -15.4, 90, 2.0, .5, 8); lamp("fallen_b", 14, -15.6, None, 2.2, .45, 9)
 for i, z in enumerate([-15.5, -4.5]): lamp(f"cis_w{i}", 20.66, z, 90, 2.1, .7, 11)
 for i, x in enumerate([26.5, 49]): lamp(f"cis_n{i}", x, -25.84, 0, 2.1, .7, 11)

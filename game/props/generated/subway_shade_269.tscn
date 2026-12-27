@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 7ada6945d167a73f48e2a55756a19094 as 700030e6e54c8998ccd4e13e1415bf50
+; built from e2962f09b8dc320fa1035d04db36f857 as 1a2a550c82648a220e6bfff03f8743d2
 
 [ext_resource type="Script" path="res://game/props/basement/subway/lamp.gd" id="ext_1"]
 
@@ -43,4 +43,5 @@ _surfaces = [{
 script = ExtResource("ext_1")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
+gi_mode = 2
 mesh = SubResource("box_1")

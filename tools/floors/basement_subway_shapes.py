@@ -129,6 +129,9 @@ KINDS = {
     "subway_shade": lamp_base([cyl(0.012, 1.4, 0, 0.16, 0, "#1b1714 r0.8"), lathe([[0.04, 0.16], [0.07, 0.13], [0.2, 0.0], [0.195, 0.0], [0.05, 0.13]], 0, 0, 0, "#1f4a36 r0.25")]),
 }
 
+for kind in ("subway_chandelier", "subway_shade"):
+    KINDS[kind]["moves"] = True # Kept out of the bake, or its brass throws a dark smudge on the ceiling.
+
 
 def ceiling(x, z):
     """The height of what a lamp at this place hangs from."""

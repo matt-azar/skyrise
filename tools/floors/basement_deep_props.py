@@ -109,6 +109,7 @@ add("deep_lamp_hanging", [lathe([[0, -.09], [.09, -.09], [.11, -.05], [.1, 0], [
 K["deep_lamp_hanging"]["boxes"][-1]["size"][1] = 1.35
 K["deep_lamp_long"] = copy.deepcopy(K["deep_lamp_hanging"])  # For the pump hall, whose vault is higher.
 K["deep_lamp_long"]["boxes"][-1]["size"][1] = 2.6
+for kind in ("deep_lamp_hanging", "deep_lamp_long"): K[kind]["moves"] = True  # Kept out of the bake, or its cap throws a dark smudge on the ceiling.
 
 # ---- Quay and slips
 add("deep_quay_beam", [cyl(.2, 2.2, 0, 0, 0, IRON, True), lathe([[.22, 0], [.22, .12], [.13, .2], [.1, .3]], 0, 0, 0, IRON, 16), lathe([[.1, 0], [.14, .1], [.24, .22], [.24, .3]], 0, 1.95, 0, IRON, 16), b(.3, .24, 7.1, 0, 2.24, 0, IRON), b(.42, .05, 7.1, 0, 2.2, 0, IRON), b(.55, .1, 7.1, 0, 2.4, 0, STONE)], merge=True)

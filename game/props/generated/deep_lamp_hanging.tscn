@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 281dddf245996e00137162fda674a8a0 as 6632ad75650642070c35092490aba215
+; built from 44b8d0731737e38d0552d47238a8fa7c as ede7d8f8568c29ebcff2a21ebc268adf
 
 [sub_resource type="StandardMaterial3D" id="paint_0211d5f5ad"]
 resource_name = "#7d6a45 r0.38 m0.7"
@@ -77,4 +77,5 @@ _surfaces = [{
 [node name="DeepLampHanging" type="StaticBody3D" unique_id=466307352]
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
+gi_mode = 2
 mesh = SubResource("box_1")

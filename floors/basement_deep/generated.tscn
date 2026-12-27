@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 561335aa2d72fe1396d864602193aa02 as 7294fb0ff77589d128500b986e211525
+; built from 344eb913b2c37e1ccfbc5b2e9fc414d3 as 20f0ef75a1af10f9086c8a799ecb9d76
 
 [ext_resource type="Material" path="res://art/materials/deep_ashlar.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/deep_bed.tres" id="ext_2"]
@@ -7363,6 +7363,9 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 5
 [node name="LampPassage2" parent="Props" unique_id=1753160136 instance=ExtResource("ext_65")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 14.5, 5.75, -9.36)
 
+[node name="LampPassageEnd" parent="Props" unique_id=78449453 instance=ExtResource("ext_65")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.3, 5.75, -11.84)
+
 [node name="LampStore" parent="Props" unique_id=1764065855 instance=ExtResource("ext_63")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 6.1, -15.4)
 
@@ -9481,6 +9484,16 @@ light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
 omni_range = 7.0
+omni_attenuation = 0.8
+
+[node name="LightPassageEnd" type="OmniLight3D" parent="Lights" unique_id=965739890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.3, 5.87, -11.42)
+light_color = Color(1, 0.79607844, 0.5803922, 1)
+light_energy = 1.482
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 6.0
 omni_attenuation = 0.8
 
 [node name="LightStore" type="OmniLight3D" parent="Lights" unique_id=687652196]

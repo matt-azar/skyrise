@@ -211,7 +211,7 @@
       {"size": [1.5, 0.16, 0.16], "at": [0.7, 0.3, 0.75], "material": "#2a211a r0.9", "turn": [0, 0, -34], "solid": false},
       {"size": [0.16, 0.05, 0.16], "at": [-0.27, 0.86, 0], "material": "#d9b04a r0.4", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"}
     ]},
-    "subway_chandelier": {"merge": true, "script": "res://game/props/basement/subway/lamp.gd", "boxes": [
+    "subway_chandelier": {"merge": true, "script": "res://game/props/basement/subway/lamp.gd", "moves": true, "boxes": [
       {"size": [0.025, 1.5, 0.025], "at": [0, 0.42, 0], "material": "brass", "solid": false, "shape": "cylinder"},
       {"size": [0.2, 0.42, 0.2], "at": [0, 0.05, 0], "material": "brass", "solid": false, "shape": "lathe", "points": [[0, 0], [0.04, 0.02], [0.1, 0.1], [0.05, 0.2], [0.09, 0.28], [0.03, 0.42], [0, 0.42]]},
       {"size": [0.94, 0.07, 0.94], "at": [0, 0.08, 0], "material": "brass", "solid": false, "shape": "lathe", "points": [[0.43, 0], [0.47, 0], [0.47, 0.07], [0.43, 0.07], [0.43, 0]], "sides": 32},
@@ -243,11 +243,11 @@
       {"size": [0.01, 0.12, 0.52], "at": [0, 0, 0], "material": "brass", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0, 0.07, 0], [0, 0, 0.14], [0, 0.05, 0.24], [0, 0.12, 0.26]], "sides": 8},
       {"size": [0.1, 0.03, 0.1], "at": [0, 0.12, 0.26], "material": "brass", "solid": false, "shape": "cylinder"}
     ]},
-    "subway_shade": {"merge": true, "script": "res://game/props/basement/subway/lamp.gd", "boxes": [
+    "subway_shade": {"merge": true, "script": "res://game/props/basement/subway/lamp.gd", "moves": true, "boxes": [
       {"size": [0.012, 1.4, 0.012], "at": [0, 0.16, 0], "material": "#1b1714 r0.8", "solid": false, "shape": "cylinder"},
       {"size": [0.4, 0.16, 0.4], "at": [0, 0, 0], "material": "#1f4a36 r0.25", "solid": false, "shape": "lathe", "points": [[0.05, 0.13], [0.195, 0], [0.2, 0], [0.07, 0.13], [0.04, 0.16]]}
     ]},
-    "subway_chandelier_238": {"merge": true, "script": "res://game/props/basement/subway/lamp.gd", "boxes": [
+    "subway_chandelier_238": {"merge": true, "script": "res://game/props/basement/subway/lamp.gd", "moves": true, "boxes": [
       {"size": [0.025, 2.38, 0.025], "at": [0, 0.42, 0], "material": "brass", "solid": false, "shape": "cylinder"},
       {"size": [0.2, 0.42, 0.2], "at": [0, 0.05, 0], "material": "brass", "solid": false, "shape": "lathe", "points": [[0, 0], [0.04, 0.02], [0.1, 0.1], [0.05, 0.2], [0.09, 0.28], [0.03, 0.42], [0, 0.42]]},
       {"size": [0.94, 0.07, 0.94], "at": [0, 0.08, 0], "material": "brass", "solid": false, "shape": "lathe", "points": [[0.43, 0], [0.47, 0], [0.47, 0.07], [0.43, 0.07], [0.43, 0]], "sides": 32},
@@ -268,31 +268,31 @@
       {"size": [0.05, 0.06, 0.05], "at": [0, 0.02, -0.45], "material": "brass", "solid": false, "shape": "cylinder"},
       {"size": [0.05, 0.06, 0.05], "at": [0.3182, 0.02, -0.3182], "material": "brass", "solid": false, "shape": "cylinder"}
     ]},
-    "subway_shade_149": {"merge": true, "script": "res://game/props/basement/subway/lamp.gd", "boxes": [
+    "subway_shade_149": {"merge": true, "script": "res://game/props/basement/subway/lamp.gd", "moves": true, "boxes": [
       {"size": [0.012, 1.49, 0.012], "at": [0, 0.16, 0], "material": "#1b1714 r0.8", "solid": false, "shape": "cylinder"},
       {"size": [0.4, 0.16, 0.4], "at": [0, 0, 0], "material": "#1f4a36 r0.25", "solid": false, "shape": "lathe", "points": [[0.05, 0.13], [0.195, 0], [0.2, 0], [0.07, 0.13], [0.04, 0.16]]}
     ]},
-    "subway_shade_309": {"merge": true, "script": "res://game/props/basement/subway/lamp.gd", "boxes": [
+    "subway_shade_309": {"merge": true, "script": "res://game/props/basement/subway/lamp.gd", "moves": true, "boxes": [
       {"size": [0.012, 3.09, 0.012], "at": [0, 0.16, 0], "material": "#1b1714 r0.8", "solid": false, "shape": "cylinder"},
       {"size": [0.4, 0.16, 0.4], "at": [0, 0, 0], "material": "#1f4a36 r0.25", "solid": false, "shape": "lathe", "points": [[0.05, 0.13], [0.195, 0], [0.2, 0], [0.07, 0.13], [0.04, 0.16]]}
     ]},
-    "subway_shade_319": {"merge": true, "script": "res://game/props/basement/subway/lamp.gd", "boxes": [
+    "subway_shade_319": {"merge": true, "script": "res://game/props/basement/subway/lamp.gd", "moves": true, "boxes": [
       {"size": [0.012, 3.19, 0.012], "at": [0, 0.16, 0], "material": "#1b1714 r0.8", "solid": false, "shape": "cylinder"},
       {"size": [0.4, 0.16, 0.4], "at": [0, 0, 0], "material": "#1f4a36 r0.25", "solid": false, "shape": "lathe", "points": [[0.05, 0.13], [0.195, 0], [0.2, 0], [0.07, 0.13], [0.04, 0.16]]}
     ]},
-    "subway_shade_389": {"merge": true, "script": "res://game/props/basement/subway/lamp.gd", "boxes": [
+    "subway_shade_389": {"merge": true, "script": "res://game/props/basement/subway/lamp.gd", "moves": true, "boxes": [
       {"size": [0.012, 3.89, 0.012], "at": [0, 0.16, 0], "material": "#1b1714 r0.8", "solid": false, "shape": "cylinder"},
       {"size": [0.4, 0.16, 0.4], "at": [0, 0, 0], "material": "#1f4a36 r0.25", "solid": false, "shape": "lathe", "points": [[0.05, 0.13], [0.195, 0], [0.2, 0], [0.07, 0.13], [0.04, 0.16]]}
     ]},
-    "subway_shade_269": {"merge": true, "script": "res://game/props/basement/subway/lamp.gd", "boxes": [
+    "subway_shade_269": {"merge": true, "script": "res://game/props/basement/subway/lamp.gd", "moves": true, "boxes": [
       {"size": [0.012, 2.69, 0.012], "at": [0, 0.16, 0], "material": "#1b1714 r0.8", "solid": false, "shape": "cylinder"},
       {"size": [0.4, 0.16, 0.4], "at": [0, 0, 0], "material": "#1f4a36 r0.25", "solid": false, "shape": "lathe", "points": [[0.05, 0.13], [0.195, 0], [0.2, 0], [0.07, 0.13], [0.04, 0.16]]}
     ]},
-    "subway_shade_209": {"merge": true, "script": "res://game/props/basement/subway/lamp.gd", "boxes": [
+    "subway_shade_209": {"merge": true, "script": "res://game/props/basement/subway/lamp.gd", "moves": true, "boxes": [
       {"size": [0.012, 2.09, 0.012], "at": [0, 0.16, 0], "material": "#1b1714 r0.8", "solid": false, "shape": "cylinder"},
       {"size": [0.4, 0.16, 0.4], "at": [0, 0, 0], "material": "#1f4a36 r0.25", "solid": false, "shape": "lathe", "points": [[0.05, 0.13], [0.195, 0], [0.2, 0], [0.07, 0.13], [0.04, 0.16]]}
     ]},
-    "subway_shade_289": {"merge": true, "script": "res://game/props/basement/subway/lamp.gd", "boxes": [
+    "subway_shade_289": {"merge": true, "script": "res://game/props/basement/subway/lamp.gd", "moves": true, "boxes": [
       {"size": [0.012, 2.89, 0.012], "at": [0, 0.16, 0], "material": "#1b1714 r0.8", "solid": false, "shape": "cylinder"},
       {"size": [0.4, 0.16, 0.4], "at": [0, 0, 0], "material": "#1f4a36 r0.25", "solid": false, "shape": "lathe", "points": [[0.05, 0.13], [0.195, 0], [0.2, 0], [0.07, 0.13], [0.04, 0.16]]}
     ]},
