@@ -77,7 +77,7 @@
       {"size": [0.01, 0.54, 0.8], "at": [0, 0, 0], "material": "#34322f r0.6 m0.6", "radius": 0.012, "solid": false, "shape": "tube", "points": [[0, 0.25, 0.01], [0, 0.42, 0.2], [0, 0.54, 0.4]], "sides": 8},
       {"size": [0.01, 0.54, 0.48], "at": [0, 0, 0], "material": "#34322f r0.6 m0.6", "radius": 0.006, "solid": false, "shape": "tube", "points": [[0, 0.54, 0.24], [0, 0.4, 0.24]], "sides": 8},
       {"size": [0.01, 0.54, 1], "at": [0, 0, 0], "material": "#34322f r0.6 m0.6", "radius": 0.006, "solid": false, "shape": "tube", "points": [[0, 0.54, 0.5], [0, 0.4, 0.5]], "sides": 8},
-      {"size": [0.16, 0.42, 0.36], "at": [0, 0, 0.36], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/hung_coats/hung_coats.glb", "only": "boot", "fit": [1.51677, 1.48825, 1.53717]}
+      {"size": [0.17, 0.42, 0.36], "at": [0, 0, 0.36], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/moby_shoes/moby_shoes.gltf", "only": "Boot", "fit": [1.46083, 1.35813, 1.40078]}
     ]},
     "rome_street_sill": {"merge": true, "lods": true, "boxes": [
       {"size": [2.4, 0.86, 0.24], "at": [0, 0, 0], "material": "#b5a583 r0.9"},

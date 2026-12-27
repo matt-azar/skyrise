@@ -269,7 +269,7 @@ def nightstand():
 
 
 def chest():
-    return prop([s(1.0, 0.42, 0.46, 0, 0.06, 0, WOOD), b(1.06, 0.07, 0.52, 0, 0.48, 0, WOOD, r=0.02), b(1.04, 0.06, 0.5, 0, 0, 0, DARKWOOD), *[b(0.05, 0.42, 0.48, x, 0.06, 0, BRONZE) for x in (-0.36, 0.36)], *[b(0.36, 0.2, 0.012, x * 0.0, 0.16, 0.232, "#7e2b20 r0.8") for x in (1,)], *[q for i in range(2) for q in made("fold_blanket", 0.01 - 0.2 * (1 - 2 * i), 0.55, 0, 3 - 5 * i, 0.98, kit="hospital_clothes")]], merge=True, seats=[{"at": [0, 0.62, 0], "size": [0.8, 0.12, 0.45]}])
+    return prop([s(1.0, 0.42, 0.46, 0, 0.06, 0, WOOD), b(1.06, 0.07, 0.52, 0, 0.48, 0, WOOD, r=0.02), b(1.04, 0.06, 0.5, 0, 0, 0, DARKWOOD), *[b(0.05, 0.42, 0.48, x, 0.06, 0, BRONZE) for x in (-0.36, 0.36)], *[b(0.36, 0.2, 0.012, x * 0.0, 0.16, 0.232, "#7e2b20 r0.8") for x in (1,)], *[q for i in range(2) for q in made("fold_linen_thick", 0.01 - 0.2 * (1 - 2 * i), 0.55, 0, 3 - 5 * i, 0.98, kit="hospital_clothes")]], merge=True, seats=[{"at": [0, 0.62, 0], "size": [0.8, 0.12, 0.45]}])
 
 
 def sideboard():

@@ -342,7 +342,7 @@ def furniture():
         *[p for i in range(5) for p in lasts(-0.75 + 0.37 * i, 0.2, 0.05)], find("basket", -0.7, 1.55, 0.05, 6, 0.85), jar("jar_eared", 0.72, 1.55, 0.05, 0.25, 40), *[cyl(0.09, 0.36, x, 1.555, 0.0, m, turn=[90, 0, 0]) for x, m in ((-0.2, "#6b4226 r0.7"), (-0.08, "#a2703f r0.65"), (0.06, "#3a2a22 r0.7"))]], script=S + "shoe_rack", merge=True)
     PROPS["rome_street_rail"] = prop([b(2.3, 0.07, 0.035, 0, 0.0, 0.018, WOOD, r=0.01), *[tube([[0, 0.04, 0.02], [0, 0.03, 0.09], [0, 0.055, 0.105]], 0.008, IRON, x=(i - 2.5) * 0.34) for i in range(6)]], merge=True)
     PROPS["rome_street_boot_sign"] = prop([tube([[0, 0.55, 0], [0, 0.55, 0.62]], 0.018, IRON), tube([[0, 0.25, 0.01], [0, 0.42, 0.2], [0, 0.54, 0.4]], 0.012, IRON), *[tube([[0, 0.54, z], [0, 0.4, z]], 0.006, IRON) for z in (0.24, 0.5)],
-        *stored("boot", 0.16, 0.42, 0.36, 0, 0, 0.36, 0, kit="hung_coats")], merge=True)
+        *stored("Boot", 0.17, 0.42, 0.36, 0, 0, 0.36, 0, kit="moby_shoes")], merge=True)
     PROPS["rome_street_sill"] = prop([s(2.4, 0.86, 0.24, 0, 0, 0, "#b5a583 r0.9"), s(2.46, 0.05, 0.36, 0, 0.86, 0, WOOD, r=0.01), *[b(0.1, 0.09, 0.09, x, 0.77, 0.15, WOOD) for x in (-0.9, 0, 0.9)]], merge=True)
     PROPS["rome_street_hides"] = prop([b(1.9, 0.05, 0.05, 0, 1.95, 0.12, BEAM), *[b(0.05, 0.05, 0.14, x, 1.95, 0.06, BEAM) for x in (-0.85, 0.85)],
         *thing("hide_brown", -0.62, 1.975, 0.12), *thing("hide_tan", 0, 1.975, 0.12), *thing("hide_red", 0.6, 1.975, 0.12)], merge=True)
