@@ -3,7 +3,6 @@ extends Prop
 ## Dr. Calloway's tray case: fourteen places with a name on each. A rock goes only in its own.
 
 const CELL := Vector2(0.355, 0.27)
-const PAPER := "#e8e2d0 r0.9"
 
 var _rocks: MoonLabRocks
 var _bed: Node3D
@@ -16,13 +15,8 @@ var _count: Label3D
 func _ready() -> void:
 	_bed = pivot(Vector3(0, 0.99, 0.0))
 	_bed.rotation.x = deg_to_rad(25)
-	box(Vector3(2.54, 0.02, 0.66), Vector3(0, -0.03, 0), "#33413a r0.9", _bed)
-	for i: int in 8:
-		box(Vector3(0.012, 0.05, 0.62), Vector3((i - 3.5) * CELL.x, 0, -0.01), "#b4b9bb r0.38 m0.75", _bed)
-	for z: float in [-0.31, 0.0, 0.31]:
-		box(Vector3(CELL.x * 7 + 0.012, 0.05, 0.012), Vector3(0, 0, z - 0.01), "#b4b9bb r0.38 m0.75", _bed)
-	_count = words("", 0.034, Vector3(0.9, 0.83, 0.309), Color("f4efe2"), "sign")
-	words("LUNAR SAMPLES     DR. I. CALLOWAY", 0.03, Vector3(-0.52, 0.827, 0.309), Color("2a2d2e"), "sign").horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_count = words("", 0.032, Vector3(0.9, 0.8575, 0.2995), Color("a8371f"), "sign")
+	words("LUNAR SAMPLES     DR. I. CALLOWAY", 0.028, Vector3(-0.7, 0.8565, 0.2995), Color("2a2d2e"), "sign")
 	FloorManager.when_complete(_join)
 
 
@@ -33,14 +27,14 @@ func _join() -> void:
 	for i: int in _rocks.ids.size():
 		var id := _rocks.ids[i]
 		var cell := pivot(Vector3((i % 7 - 3) * CELL.x, 0, -0.165 + 0.31 * (i / 7)), _bed)
-		box(Vector3(0.32, 0.006, 0.062), Vector3(0, -0.012, 0.106), PAPER, cell)
-		var label := words(String(_rocks.kinds[id].name), 0.024, Vector3(0, -0.0085, 0.098), Color("26241f"), "typed", cell)
+		var label := words(String(_rocks.kinds[id].name), 0.024, Vector3(0, -0.0082, 0.098), Color("26241f"), "typed", cell)
 		label.rotation.x = -PI / 2.0
 		_names.append(label)
-		var number := words("S-%d" % (i + 1), 0.017, Vector3(0, -0.0085, 0.124), Color("a8371f"), "typed", cell)
+		var number := words("S-%d" % (i + 1), 0.017, Vector3(0, -0.0082, 0.124), Color("a8371f"), "typed", cell)
 		number.rotation.x = -PI / 2.0
 		_handles.append(handle("", Vector3(CELL.x - 0.02, 0.1, 0.29), Vector3(0, 0.03, 0), func(player: Player) -> void: _use(player, id), cell))
 		_shown.append(null)
+	MoonLabParts.print_nearby(self)
 	_rocks.changed.connect(_show)
 	_rocks.hands_changed.connect(_describe)
 	_show()

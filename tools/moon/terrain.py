@@ -57,6 +57,14 @@ CRATERS = {
     "well": (150, 72, 24, 10.5), "bowl": (-70, 122, 42, 9.0), "set": (-118, -72, 34, 5.5), "probe": (100, 44, 20, 3.6),
     "twin_a": (62, 14, 11, 2.2), "twin_b": (78, -8, 9, 1.8), "north": (-30, -140, 38, 7.0), "gate": (10, -84, 14, 2.6), "east": (228, -30, 46, 9.0),
 }
+# Where people walk and drive every day: how wide, and [x, z] along the way. The dust there is trodden dark.
+# ROUNDS in game/props/moon/surface_trail.gd puts boot prints on the same ways.
+TRODDEN = [
+    (3.0, [(0, 13), (0, 17)]), (1.5, [(0, 14.6), (-3.5, 17.2), (-7.6, 17.4), (-10.6, 18.6)]), (1.6, [(.3, 14.8), (6, 16.6), (12, 16.5), (21, 16.5)]),
+    (1.3, [(.5, 15.2), (6, 19.5), (12.6, 21.6), (14.6, 22.2)]), (1.1, [(16, 22.4), (18.5, 23.4), (22, 24.4), (28, 22.6)]), (1.4, [(-3.5, 16.4), (-14, 11.8), (-20.4, 8.4), (-20.2, 5.8)]),
+    (1.2, [(-20.6, 7.8), (-24.5, 0), (-28, -7.4), (-29.6, -8.8)]), (1.1, [(-24.4, -4), (-23.4, -15.6), (-14, -18.4), (6, -18.6), (14, -17.8)]), (1.1, [(14.6, -17.9), (21.6, -13), (22, 2), (20.6, 12.4)]),
+    (3.4, [(-14, 20), (-15, 20)]), (2.4, [(15, 21.8), (15.2, 21.8)]), (1.3, [(0, 16.5), (3.5, 30), (9, 48), (14, 66), (21, 84), (28, 99), (33, 110)]),
+]
 
 
 def grid(n, cell):
@@ -253,6 +261,13 @@ def main():
     pale = 0.5 + noise(N, 120, dice, 4) * 0.13 + np.clip(hollow, -1, 1) * 0.16
     for x, z, r, _ in list(CRATERS.values()):
         pale += 0.10 * np.exp(-(np.hypot(X - x, Z - z) / r - 1) ** 2 * 4)
+    luck = noise(N, 9, np.random.default_rng(70), 3)
+    for wide, way in TRODDEN:
+        away = np.full((N, N), 99.0)
+        for (a, b), (c, e) in zip(way, way[1:]):
+            t = np.clip(((X - a) * (c - a) + (Z - b) * (e - b)) / ((c - a) ** 2 + (e - b) ** 2), 0, 1)
+            away = np.minimum(away, np.hypot(X - a - t * (c - a), Z - b - t * (e - b)))
+        pale -= (0.24 + 0.08 * luck) * (1 - ease(away, wide * 0.4, wide * 0.9)) * np.clip((pale - 0.12) * 4, 0, 1)
     picture(near, CELL, dark, pale, R / "art/textures/moon/near.png")
     fpale = 0.5 + noise(FN, 40, dice, 4) * 0.22 + np.clip(far / 900, -0.1, 0.22)
     picture(far, FCELL, sunlight(far, FCELL, 0, 5000), fpale, R / "art/textures/moon/far.png")

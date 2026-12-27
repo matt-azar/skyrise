@@ -10,7 +10,9 @@ var _busy := false
 
 
 func _ready() -> void:
-	tube([Vector3(0, 0.86, -0.17), Vector3(0, 1.05, -0.17), Vector3(0, 1.09, -0.14), Vector3(0, 1.08, -0.08), TAP], 0.012, "#b4b9bb r0.25 m0.85")
+	part(MoonLivingKit.piece("parts_bunks", "wash_tap"), Vector3.ZERO)
+	part(MoonLivingKit.piece("parts_bunks", "brushes"), Vector3.ZERO)
+	part(MoonLivingKit.piece("parts_bunks", "soap_dish"), Vector3.ZERO)
 	_drops = MoonLivingDrops.new(Color(0.82, 0.88, 0.88, 0.75), TAP, 0.79 - TAP.y)
 	_drops.blob = 0.01
 	_drops.spread = 0.006
@@ -31,9 +33,6 @@ func _ready() -> void:
 	silver.metallic = 0.55
 	glass.material = silver
 	part(glass, MIRROR)
-	for side: float in [-1.0, 1.0]:
-		rounded(Vector3(0.025, 0.67, 0.025), 0.009, MIRROR + Vector3(side * 0.257, 0, 0), "#b4b9bb r0.3 m0.8")
-		rounded(Vector3(0.53, 0.025, 0.025), 0.009, MIRROR + Vector3(0, side * 0.32, 0), "#b4b9bb r0.3 m0.8")
 	var mist := QuadMesh.new()
 	mist.size = Vector2(0.44, 0.4)
 	_fog = StandardMaterial3D.new()
@@ -60,14 +59,6 @@ func _ready() -> void:
 		haze.tween_method(_mist, 1.0, 0.0, 3.0)
 		await haze.finished
 		_busy = false)
-	# Seven toothbrushes in a rack.
-	rounded(Vector3(0.34, 0.014, 0.05), 0.005, Vector3(0, 1.21, -0.2), "#e9ebe5 r0.4")
-	var colors: Array[String] = ["#23303e", "#a84e2a", "#8fa392", "#c89a34", "#6f7a3a", "#d2571e", "#e9ebe5"]
-	for i: int in 7:
-		var x := (i - 3) * 0.045
-		rounded(Vector3(0.008, 0.15, 0.006), 0.002, Vector3(x, 1.2, -0.185), colors[i] + " r0.35")
-		rounded(Vector3(0.009, 0.026, 0.014), 0.003, Vector3(x, 1.265, -0.178), "#f4f4ee r0.9")
-	MoonLivingKit.Squash.parts(self)
 
 
 func _mist(amount: float) -> void:

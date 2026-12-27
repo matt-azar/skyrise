@@ -1,14 +1,11 @@
 [gd_scene format=3]
-; built from 3d682480d497ca4c803facba3b0eb019 as 77928b876bf4756f26ef1ca43b52bfe3
+; built from d6c522ee701441cf4dc4fe68f5e1ca10 as 69ab4c61f2a28171c8b9a98a4db69849
 
-[sub_resource type="StandardMaterial3D" id="paint_01f2f34dd8"]
-resource_name = "#d2571e r0.5"
-albedo_color = Color(0.8235294, 0.34117648, 0.11764706, 1)
-roughness = 0.5
+[ext_resource type="Material" path="res://art/materials/moon_enamel_orange.tres" id="ext_1"]
 
 [sub_resource type="BoxMesh" id="box_1"]
 lightmap_size_hint = Vector2i(11, 13)
-material = SubResource("paint_01f2f34dd8")
+material = ExtResource("ext_1")
 add_uv2 = true
 size = Vector3(0.7, 0.003, 0.049999997)
 

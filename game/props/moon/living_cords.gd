@@ -10,18 +10,14 @@ var _busy := false
 
 
 func _ready() -> void:
-	rounded(Vector3(0.62, 0.12, 0.03), 0.012, Vector3(0, 0, 0.015), "#8fa392 r0.5")
-	words("20 REPETITIONS DAILY", 0.026, Vector3(0, 0.0, 0.0315), Color("23302a"), "sign")
+	words("20 REPETITIONS DAILY", 0.022, Vector3(0, 0.02, 0.0288), Color("23302a"), "sign")
 	for side: float in [-1.0, 1.0]:
 		var at := Vector3(side * 0.22, -0.08, 0.05)
-		tube([Vector3(at.x, 0.0, 0.03), Vector3(at.x, -0.05, 0.05), at, Vector3(at.x, -0.07, 0.03)], 0.007, "#b4b9bb r0.3 m0.8")
 		var cord := pivot(at)
 		tube([Vector3.ZERO, Vector3(0, -0.5, 0)], 0.008, "#a84e2a r0.7", cord)
 		_cords.append(cord)
 		var grip := pivot(at + Vector3(0, -0.5, 0))
-		rounded(Vector3(0.12, 0.03, 0.03), 0.013, Vector3(0, -0.075, 0), "#2a2d2e r0.8", grip)
-		for edge: float in [-1.0, 1.0]:
-			tube([Vector3.ZERO, Vector3(edge * 0.055, -0.07, 0)], 0.005, "#e9ebe5 r0.6", grip)
+		part(MoonLivingKit.piece("parts_bunks", "cord_grip"), Vector3.ZERO, grip)
 		_grips.append(grip)
 	handle("Pull the cords", Vector3(0.62, 0.68, 0.12), Vector3(0, -0.4, 0.06), func(_player: Player) -> void: _pull())
 

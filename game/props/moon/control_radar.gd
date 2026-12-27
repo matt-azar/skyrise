@@ -22,23 +22,17 @@ var _said := 0
 
 func _make() -> void:
 	remember()
-	cylinder(0.19, 0.03, Vector3(-0.2, 0.0, 0.006), "#2a2d2e r0.7", panel).rotation.x = PI / 2.0
-	var glass := QuadMesh.new()
-	glass.size = Vector2.ONE * 0.34
 	_scope = ShaderMaterial.new()
 	_scope.shader = load("res://game/props/moon/control_scope.gdshader")
 	_scope.set_shader_parameter(&"land", load("res://art/textures/moon_control/radar.webp"))
-	glass.material = _scope
-	part(glass, Vector3(-0.2, 0.0, 0.0225), panel)
-	plate("SURFACE RADAR", Vector2(0.24, 0.0), Vector2(0.4, 0.32))
+	MoonControlParts.add(self, "scope_glass", Vector3(-0.2, 0.0, 0.007), panel).material_override = _scope
 	_knob = pivot(Vector3(0.14, 0.0, 0.006), panel)
-	cylinder(0.034, 0.03, Vector3(0, 0, 0.015), "#101112 r0.5", _knob).rotation.x = PI / 2.0
-	box(Vector3(0.006, 0.03, 0.004), Vector3(0, 0.018, 0.031), "#eef0ea r0.5", _knob)
+	MoonControlParts.add(self, "knob", Vector3(0, 0, -0.004), _knob, 1.5)
 	words("RANGE", 0.0175, Vector3(0.14, 0.075, 0.008), Color("eef0ea"), "sign", panel)
 	handle("Change the range", Vector3(0.1, 0.12, 0.08), Vector3(0.14, 0, 0.035), func(_who: Player) -> void:
 		set_reach((reach + 1) % REACHES.size())
 		sound("moon_control_detent", PANEL_AT), panel).name = "Range"
-	cylinder(0.02, 0.02, Vector3(0.33, 0.0, 0.012), "#d2571e r0.5", panel).rotation.x = PI / 2.0
+	MoonControlParts.add(self, "press", Vector3(0.33, 0.0, 0.002), panel)
 	words("LOCATE", 0.0175, Vector3(0.33, 0.055, 0.008), Color("eef0ea"), "sign", panel)
 	handle("Locate the vehicles", Vector3(0.1, 0.1, 0.07), Vector3(0.33, 0, 0.03), func(_who: Player) -> void: count(), panel).name = "Count"
 	rounded(Vector3(0.34, 0.045, 0.008), 0.003, Vector3(0.24, -0.105, 0.008), "#101112 r0.5", panel)

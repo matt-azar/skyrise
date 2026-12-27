@@ -13,10 +13,18 @@ const CANYON := Vector2(0, -177)
 const CAIRN := Vector2(44, -47)
 const WRENCH := Vector2(-22.4, -15.2)
 
+var _things: Dictionary[String, Mesh] = {}
 var _wrench: Interactable
 
 
+## Runs on the reading thread.
+func prepare() -> void:
+	_things = MoonSurfaceKit.meshes("things")
+
+
 func _ready() -> void:
+	if _things.is_empty():
+		prepare()
 	_markers()
 	_cairn()
 	_drop_wrench()
@@ -29,7 +37,7 @@ func _at(spot: Vector2) -> Vector3:
 
 
 func _markers() -> void:
-	var shape := MoonSurfaceShape.new()
+	var spots: Array[Transform3D] = []
 	for one: Array in MARKERS:
 		var spot: Vector2 = one[0]
 		var at := _at(spot)
@@ -39,46 +47,26 @@ func _markers() -> void:
 			goal = Vector2(there.x, there.z)
 		var way := (goal - spot).normalized()
 		var yaw := atan2(way.x, way.y) - PI / 2.0 # The board's +X points there.
-		shape.tube([at - Vector3(0, 0.2, 0), at + Vector3(0, 1.5, 0)], 0.022, "#e6e8e2 r0.5")
-		shape.lathe([Vector2(0.024, 1.0), Vector2(0.024, 1.08)], at, "#d2571e r0.5", Vector3.ZERO, 10)
-		shape.frame = Transform3D(Basis(Vector3.UP, yaw), at + Vector3(0, 1.32, 0))
-		shape.prism([Vector2(-0.38, -0.09), Vector2(0.34, -0.09), Vector2(0.46, 0), Vector2(0.34, 0.09), Vector2(-0.38, 0.09)], 0.018, Vector3(0.1, 0, 0), "#d2571e r0.5")
-		shape.frame = Transform3D.IDENTITY
+		spots.append(Transform3D(Basis(Vector3.UP, yaw), at))
 		var words_on := "%s   %d m" % [one[2], roundi(spot.distance_to(goal) / 5.0) * 5]
 		for face: float in [0.0, PI]:
 			var turn := Basis(Vector3.UP, yaw + face)
-			var label := MoonSurfaceKit.lettering(self, words_on, 0.075, at + Vector3(0, 1.318, 0) + Basis(Vector3.UP, yaw) * Vector3(0.1, 0, 0) + turn * Vector3(0, 0, 0.0105), Color("f4f2ea"))
+			var label := MoonSurfaceKit.lettering(self, words_on, 0.075, at + Vector3(0, 1.32, 0) + Basis(Vector3.UP, yaw) * Vector3(0.1, 0, 0) + turn * Vector3(0, 0, 0.0415), Color("f4f2ea"))
 			label.basis = turn
 			label.visibility_range_end = 30.0
-	MoonSurfaceKit.show_mesh(self, shape.finish(MoonSurfaceKit.paint(false, 0.3))).name = "Markers"
+	MoonSurfaceKit.show_many(self, _things["Marker"], MoonSurfaceKit.paint(false, 0.3), spots).name = "Markers"
 
 
 func _cairn() -> void:
 	var at := _at(CAIRN)
-	var shape := MoonSurfaceShape.new()
-	var dice := RandomNumberGenerator.new()
-	dice.seed = 1204
-	for row: int in 5:
-		var count := 6 - row
-		for i: int in count:
-			var a := TAU * i / count + row * 0.7
-			var out := 0.36 - 0.085 * row if count > 1 else 0.0
-			shape.ball(Vector3(dice.randf_range(0.3, 0.42), dice.randf_range(0.2, 0.28), dice.randf_range(0.26, 0.34)) * (1.0 - 0.09 * row), at + Vector3(sin(a) * out, 0.08 + 0.18 * row, cos(a) * out), ["#77736b r1", "#5b5852 r1", "#8a857b r1"][dice.randi() % 3], Vector3(dice.randf_range(-15, 15), dice.randf_range(0, 180), dice.randf_range(-15, 15)), 8)
-	shape.ball(Vector3(0.2, 0.24, 0.17), at + Vector3(0.02, 0.98, 0), "#8a857b r1", Vector3(0, 30, 12), 7)
-	MoonSurfaceKit.show_mesh(self, shape.finish(MoonSurfaceKit.paint(false, 0.2))).name = "Cairn"
+	MoonSurfaceKit.show_painted(self, _things["Cairn"], MoonSurfaceKit.paint(false, 0.2), at - Vector3(0, 0.03, 0)).name = "Cairn"
 	Blocks.add_shape(self, "Cairn", Vector3(0.75, 0.95, 0.75), at + Vector3(0, 0.45, 0))
 
 
 func _drop_wrench() -> void:
 	var at := _at(WRENCH) + Vector3(0, 0.02, 0)
 	var held := Held.new(&"wrench:pokorny", "Wrench", Vector3(0.28, 0.03, 0.08))
-	var shape := MoonSurfaceShape.new()
-	shape.rounded(Vector3(0.2, 0.014, 0.026), 0.006, Vector3(0, 0.01, 0), "#b9bec0 r0.3 m0.6")
-	for hand: float in [-1.0, 1.0]:
-		for z: float in [-0.018, 0.018]:
-			shape.rounded(Vector3(0.05, 0.016, 0.018), 0.006, Vector3(hand * 0.115, 0.01, z), "#b9bec0 r0.3 m0.6", Vector3(0, -hand * signf(z) * 16, 0))
-	shape.rounded(Vector3(0.05, 0.015, 0.028), 0.006, Vector3(0.03, 0.01, 0), "#d2571e r0.6")
-	MoonSurfaceKit.show_mesh(self, shape.finish(MoonSurfaceKit.paint()), Vector3.ZERO, held)
+	MoonSurfaceKit.show_painted(self, _things["Wrench"], MoonSurfaceKit.paint(), Vector3.ZERO, held)
 	add_child(held)
 	held.position = at
 	held.rotation.y = 0.7

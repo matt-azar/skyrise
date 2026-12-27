@@ -22,23 +22,16 @@ var _whir: AudioStreamPlayer3D
 func _ready() -> void:
 	remember()
 	_cranks = pivot(CRANK)
-	cylinder(0.075, 0.012, Vector3(0.05, 0, 0), "#b4b9bb r0.3 m0.8", _cranks).rotation.z = PI / 2.0
+	part(MoonLivingKit.piece("parts_bunks", "cranks"), Vector3.ZERO, _cranks)
 	for side: float in [-1.0, 1.0]:
-		tube([Vector3(side * 0.05, 0, 0), Vector3(side * 0.09, side * 0.17, 0)], 0.01, "#b4b9bb r0.3 m0.8", _cranks)
 		var pedal := pivot(Vector3(side * 0.14, side * 0.17, 0), _cranks)
 		pedal.name = "Pedal%d" % (1 if side > 0.0 else 0)
-		rounded(Vector3(0.1, 0.022, 0.08), 0.008, Vector3.ZERO, "#2a2d2e r0.8", pedal)
+		part(MoonLivingKit.piece("parts_bunks", "pedal"), Vector3.ZERO, pedal)
 	_wheel = pivot(FLY)
-	lathe([Vector2(0.18, 0), Vector2(0.24, 0.003), Vector2(0.245, 0.012), Vector2(0.245, 0.034), Vector2(0.24, 0.043), Vector2(0.18, 0.046)], Vector3(0.023, 0, 0), "#e9ebe5 r0.3", _wheel).rotation.z = PI / 2.0
-	for i: int in 5:
-		var spoke := pivot(Vector3.ZERO, _wheel)
-		spoke.rotation.x = i * TAU / 5.0
-		box(Vector3(0.02, 0.2, 0.03), Vector3(0, 0.1, 0), "#d2571e r0.4", spoke)
-	cylinder(0.04, 0.06, Vector3.ZERO, "#b4b9bb r0.3 m0.8", _wheel).rotation.z = PI / 2.0
+	part(MoonLivingKit.piece("parts_bunks", "flywheel"), Vector3.ZERO, _wheel)
 	var face := pivot(DIAL)
 	face.rotation = Vector3(-0.9, PI, 0)
-	cylinder(0.09, 0.05, Vector3(0, 0, -0.026), "#8fa392 r0.45", face).rotation.x = PI / 2.0
-	cylinder(0.08, 0.002, Vector3(0, 0, 0.0005), "#f0ece0 r0.6", face).rotation.x = PI / 2.0
+	part(MoonLivingKit.piece("parts_bunks", "bike_dial"), Vector3.ZERO, face)
 	for i: int in 7:
 		var angle := lerpf(2.1, -2.1, i / 6.0)
 		words(str(i * 5), 0.013, Vector3(-sin(angle), cos(angle), 0) * 0.062 + Vector3(0, 0, 0.003), Color("22262a"), "sign", face)
@@ -46,7 +39,7 @@ func _ready() -> void:
 	_count = words("", 0.013, Vector3(0, -0.03, 0.003), Color("a8321e"), "typed", face)
 	_needle = pivot(Vector3(0, 0, 0.004), face)
 	box(Vector3(0.0025, 0.055, 0.001), Vector3(0, 0.022, 0), "#d2571e r0.4", _needle)
-	ball(0.011, Vector3(0.15, 1.1, 0.4), "#b4b9bb r0.2 m0.9")
+	part(MoonLivingKit.piece("parts_bunks", "bike_bell"), Vector3(0.15, 1.09, 0.4))
 	handle("Ring the bell", Vector3(0.08, 0.08, 0.08), Vector3(0.15, 1.1, 0.4), func(_player: Player) -> void: _ring())
 	_whir = loop("loop_moon_living_wheel", FLY, -30.0, 8.0)
 	_station = station("Ride the bicycle", "[W]  Pedal   [Q]  Ring the bell   [Esc]  Get off", Vector3(0.36, 0.3, 0.5), Vector3(0, 0.98, -0.18), Vector3(0, 1.6, -0.14), Vector3(0, 1.02, 0.9))

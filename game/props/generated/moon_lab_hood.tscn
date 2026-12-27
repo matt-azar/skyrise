@@ -1,0 +1,39 @@
+[gd_scene format=3]
+; built from 869b5348c7247b6e06bf907ba3478b23 as eacf7075cbc41efccfe267ceea24d9c6
+
+[ext_resource type="Script" path="res://game/props/moon/lab_hood.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.6, 0.93, 0.8)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(1.6, 1.38, 0.3)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.14, 1.38, 0.75)
+
+[sub_resource type="BoxShape3D" id="box_4"]
+size = Vector3(1.6, 0.32, 0.75)
+
+[node name="MoonLabHood" type="StaticBody3D" unique_id=2091648294]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.465, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, -0.25)
+shape = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.73, 1.62, 0)
+shape = SubResource("box_3")
+
+[node name="Box4Shape" type="CollisionShape3D" parent="." unique_id=760532560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.73, 1.62, 0)
+shape = SubResource("box_3")
+
+[node name="Box5Shape" type="CollisionShape3D" parent="." unique_id=799667953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.16, 0)
+shape = SubResource("box_4")

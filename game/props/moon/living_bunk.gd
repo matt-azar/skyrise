@@ -1,11 +1,13 @@
 extends Prop
 ## One bunk behind its curtain, with what one person keeps there. The shell is in the data, and its
-## origin is at the front of the bunk's floor. The visitor lies with their head to the west.
+## origin is at the front of the bunk's floor. The visitor lies with their head at the ladder.
 
 const TOP := 0.42 # Of the mattress
 const HALF := 0.95
 const DEEP := 0.92
 const HIGH := 1.09
+const END := 0.988 # The inner faces of the ends.
+const BACK := -0.898 # The face of the padding behind.
 ## The one it belongs to, in MoonLivingKit.CREW, or 7 for the linen.
 @export var who := 0
 @export var closed := false
@@ -30,13 +32,14 @@ var _ball: Node3D
 
 func _ready() -> void:
 	remember()
+	_make_drawers()
 	if who == 7:
 		_make_linen()
 		return
 	_make_bed()
 	_make_lamp()
 	_make_curtain()
-	words(MoonLivingKit.CREW[who], 0.036, Vector3(-0.62, 0.225, 0.0225), Color("23302a"), "sign")
+	words(MoonLivingKit.CREW[who], 0.036, Vector3(-0.62, 0.2255, 0.0222), Color("23302a"), "sign")
 	match who:
 		0: _make_brandywine()
 		1: _make_calloway()
@@ -78,7 +81,7 @@ func _make_bed() -> void:
 	var blanket: String = ["#4f6256", "#a84e2a", "#6f7a3a", "#c89a34", "#8fa392", "#3f4a52", "#8a4a2c"][who]
 	var neat := who == 0
 	var bed := pivot(Vector3(0, TOP, 0))
-	part(MoonLivingKit.Pieces.of("moon_bedding", "Bed"), Vector3.ZERO, bed)
+	part(MoonLivingKit.Pieces.of("moon_bedding", "Bed"), Vector3(0, -0.1, -0.46), bed) # Where it is in its file.
 	bed.add_child(MoonLivingKit.dyed("moon_bedding", "Neat" if neat else "Slept", blanket + " r0.95"))
 	_bed = station("Lie down", "", Vector3(1.5, 0.06, 0.7), Vector3(-0.05, TOP + 0.045, -0.42), Vector3(-0.62, TOP + 0.24, -0.46), Vector3(0.9, TOP + 0.34, -0.3))
 	_bed.field_of_view = 78.0
@@ -125,16 +128,13 @@ func _sleep() -> void:
 
 
 func _make_lamp() -> void:
-	var at := Vector3(-HALF + 0.05, TOP + 0.44, -0.78)
-	cylinder(0.022, 0.02, at + Vector3(-0.03, 0, 0), "#e9ebe5 r0.4").rotation.z = PI / 2.0
-	tube([at + Vector3(-0.03, 0, 0), at + Vector3(0.03, 0.02, 0), at + Vector3(0.06, 0.0, 0.01)], 0.005, "#b4b9bb r0.3 m0.8")
-	var cone := lathe([Vector2(0.045, 0), Vector2(0.046, 0.004), Vector2(0.022, 0.07), Vector2(0, 0.075)], at + Vector3(0.075, -0.075, 0.02), "#d2571e r0.4")
-	cone.rotation.z = 0.25
-	_shade = ball(0.026, at + Vector3(0.075, -0.068, 0.02), "#ffe0b0 g3")
-	_light = lamp(at + Vector3(0.1, -0.12, 0.08), Color("ffd29a"), 0.55, 1.7)
+	var at := Vector3(-END, TOP + 0.44, -0.78)
+	part(MoonLivingKit.piece("parts_bunks", "bunk_lamp"), at)
+	_shade = ball(0.024, at + Vector3(0.1, -0.044, 0.02), "#ffe0b0 g3")
+	_light = lamp(at + Vector3(0.14, -0.12, 0.08), Color("ffd29a"), 0.55, 1.7)
 	_light.distance_fade_begin = 4.5
 	_light.distance_fade_length = 1.5
-	_lamp_use = handle("", Vector3(0.14, 0.16, 0.14), at + Vector3(0.06, -0.03, 0.02), func(_player: Player) -> void: _switch())
+	_lamp_use = handle("", Vector3(0.14, 0.16, 0.14), at + Vector3(0.08, -0.03, 0.02), func(_player: Player) -> void: _switch())
 
 
 func _switch() -> void:
@@ -144,13 +144,11 @@ func _switch() -> void:
 
 
 func _make_curtain() -> void:
-	var cloth: String = ["#4f6256", "#a84e2a", "#6f7a3a", "#c89a34", "#b8a878", "#23364a", "#8fa392"][who]
-	tube([Vector3(-HALF, HIGH - 0.06, -0.012), Vector3(HALF, HIGH - 0.06, -0.012)], 0.006, "#b4b9bb r0.3 m0.8")
-	_curtain = pivot(Vector3(HALF - 0.01, 0, -0.03))
+	var cloth: String = ["#4f6256", "#a84e2a", "#6f7a3a", "#c89a34", "#b8a878", "#8a4a2c", "#8fa392"][who]
+	tube([Vector3(-HALF, HIGH - 0.03, -0.045), Vector3(HALF, HIGH - 0.03, -0.045)], 0.006, "#b4b9bb r0.3 m0.8")
+	_curtain = pivot(Vector3(END - 0.004, HIGH - 0.035, -0.045))
 	var hang := MeshInstance3D.new()
-	hang.mesh = MoonLivingKit.sheet(func(u: float, v: float) -> Vector3:
-		var fold := sin(u * TAU * 11.0 + v * 0.8) * 0.02 * (0.75 + 0.35 * v)
-		return Vector3(-u * (HALF * 2.0 - 0.02), HIGH - 0.075 - v * (HIGH - 0.075 - 0.424), fold), 88, 4, MoonLivingKit.thin(cloth, 0.95))
+	hang.mesh = MoonLivingKit.curtain(-END * 2.0 + 0.012, HIGH - 0.035 - 0.432, 13.0, 0.014, MoonLivingKit.drape(cloth))
 	hang.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	_curtain.add_child(hang)
 	_curtain_use = handle("Draw the curtain", Vector3(0.3, 0.6, 0.06), Vector3(HALF - 0.16, 0.68, 0.0), func(_player: Player) -> void: _draw(true))
@@ -162,7 +160,7 @@ func _draw(shut: bool, at_once := false) -> void:
 	if who == 7:
 		return
 	closed = shut
-	var to := 1.0 if shut else 0.14
+	var to := 1.0 if shut else 0.12
 	if at_once:
 		_curtain.scale.x = to
 	else:
@@ -199,47 +197,41 @@ func _paper(text: String, at: Vector3, turn: float, counts := false) -> void:
 
 
 func _shelf(from: float, to: float, y := TOP + 0.34) -> void:
-	rounded(Vector3(to - from, 0.014, 0.15), 0.005, Vector3((from + to) / 2.0, y, -DEEP + 0.075), "#5c3d28 r0.55")
-	box(Vector3(to - from, 0.022, 0.006), Vector3((from + to) / 2.0, y + 0.014, -DEEP + 0.148), "#b4b9bb r0.3 m0.8") # So nothing walks off it.
+	var made := part(MoonLivingKit.piece("parts_bunk_things", "shelf"), Vector3((from + to) / 2.0, y + 0.007, BACK - 0.004))
+	made.scale.x = (to - from) / 0.9
 
 
-func _books(from: float, colors: Array[String], y := TOP + 0.347) -> float:
-	var x := from
-	for i: int in colors.size():
-		var thick := 0.018 + 0.008 * ((i * 7) % 3)
-		var tall := 0.15 + 0.018 * ((i * 5) % 3)
-		rounded(Vector3(thick, tall, 0.105), 0.003, Vector3(x + thick / 2.0, y + tall / 2.0, -DEEP + 0.07), colors[i] + " r0.8")
-		box(Vector3(thick * 0.7, 0.02, 0.001), Vector3(x + thick / 2.0, y + tall * 0.72, -DEEP + 0.1232), "#e2cf9a r0.6")
-		x += thick + 0.001
-	return x
+## Two rows of books from `from`. Says where they end.
+func _books(from: float, first: int, y := TOP + 0.347) -> float:
+	part(MoonLivingKit.piece("parts_bunk_things", "books_%d" % first), Vector3(from, y, BACK - 0.004))
+	part(MoonLivingKit.piece("parts_bunk_things", "books_%d" % ((first + 1) % 3)), Vector3(from + 0.22, y, BACK - 0.004))
+	return from + 0.43
 
 
 # What each keeps
 
 func _make_brandywine() -> void:
-	_pin("adler", 0.4, Vector3(HALF - 0.012, TOP + 0.37, -0.47), true)
+	_pin("adler", 0.4, Vector3(END - 0.002, TOP + 0.37, -0.47), true)
 	_shelf(-0.3, 0.7)
-	_books(-0.27, ["#4a2a22", "#23364a", "#4a2a22", "#3a4a34"])
+	_books(-0.27, 0)
 	_paper("brandywine", Vector3(0.3, TOP + 0.032, -0.42), 0.2, true)
 	# A travel clock that folds.
-	var clock := pivot(Vector3(0.45, TOP + 0.347, -DEEP + 0.075))
-	rounded(Vector3(0.11, 0.1, 0.03), 0.012, Vector3(0, 0.055, 0), "#4a2a22 r0.6", clock)
-	cylinder(0.04, 0.004, Vector3(0, 0.055, 0.0155), "#f4efe0 r0.5", clock).rotation.x = PI / 2.0
-	for i: int in 12:
-		box(Vector3(0.002, 0.007, 0.001), Vector3(sin(i * TAU / 12.0), cos(i * TAU / 12.0), 0) * 0.034 + Vector3(0, 0.055, 0.018), "#22262a r0.5", clock).rotation.z = -i * TAU / 12.0
+	var clock := pivot(Vector3(0.45, TOP + 0.347, BACK + 0.045))
+	part(MoonLivingKit.piece("parts_bunk_things", "travel_clock"), Vector3.ZERO, clock)
+	var face := pivot(Vector3(0, 0.052, 0.0172), clock)
+	face.rotation.x = -deg_to_rad(8.0)
 	for hand: Array in [[6.13 / 12.0, 0.02, 0.003], [8.0 / 60.0, 0.03, 0.002]]: # Eight minutes past six.
-		var arm := pivot(Vector3(0, 0.055, 0.0185), clock)
+		var arm := pivot(Vector3(0, 0, 0.0004), face)
 		arm.rotation.z = -float(hand[0]) * TAU
 		box(Vector3(float(hand[2]), float(hand[1]), 0.001), Vector3(0, float(hand[1]) / 2.0, 0), "#22262a r0.5", arm)
-	MoonLivingKit.Squash.parts(clock)
 	handle("Wind the clock", Vector3(0.13, 0.13, 0.08), clock.position + Vector3(0, 0.06, 0.01), func(_player: Player) -> void:
 		sound("moon_living_wind", clock.position, -8.0))
 
 
 func _make_calloway() -> void:
-	_pin("chart", 0.72, Vector3(0.36, TOP + 0.4, -DEEP + 0.004))
-	_pin("card_luna", 0.2, Vector3(HALF - 0.012, TOP + 0.44, -0.56), true, 0.04)
-	_pin("ranger", 0.22, Vector3(HALF - 0.012, TOP + 0.42, -0.28), true, -0.05)
+	_pin("chart", 0.72, Vector3(0.36, TOP + 0.4, BACK))
+	_pin("card_luna", 0.2, Vector3(END - 0.002, TOP + 0.44, -0.56), true, 0.04)
+	_pin("ranger", 0.22, Vector3(END - 0.002, TOP + 0.42, -0.28), true, -0.05)
 	_paper("calloway", Vector3(0.38, TOP + 0.064, -0.4), -0.25, true)
 	# Rocks, along the foot of the bed.
 	var rocks := pivot(Vector3(0.84, TOP + 0.03, -0.5))
@@ -249,24 +241,20 @@ func _make_calloway() -> void:
 
 
 func _make_pokorny() -> void:
-	_pin("still_shell", 0.34, Vector3(0.0, TOP + 0.42, -DEEP + 0.004), false, 0.02)
-	_pin("still_cannon", 0.34, Vector3(0.38, TOP + 0.41, -DEEP + 0.004), false, -0.03)
-	_pin("still_mushrooms", 0.34, Vector3(HALF - 0.012, TOP + 0.4, -0.46), true)
+	_pin("still_shell", 0.34, Vector3(0.0, TOP + 0.42, BACK), false, 0.02)
+	_pin("still_cannon", 0.34, Vector3(0.38, TOP + 0.41, BACK), false, -0.03)
+	_pin("still_mushrooms", 0.34, Vector3(END - 0.002, TOP + 0.4, -0.46), true)
 
 
 func _make_sorrell() -> void:
-	_pin("troublesome_moon", 0.36, Vector3(HALF - 0.012, TOP + 0.35, -0.47), true)
-	_pin("card_moonrise", 0.2, Vector3(0.0, TOP + 0.5, -DEEP + 0.004), false, 0.05)
-	_pin("card_windsor", 0.2, Vector3(0.24, TOP + 0.47, -DEEP + 0.004), false, -0.06)
+	_pin("troublesome_moon", 0.36, Vector3(END - 0.002, TOP + 0.35, -0.47), true)
+	_pin("card_moonrise", 0.2, Vector3(0.0, TOP + 0.5, BACK), false, 0.05)
+	_pin("card_windsor", 0.2, Vector3(0.24, TOP + 0.47, BACK), false, -0.06)
 	_shelf(-0.35, 0.5, TOP + 0.24)
-	_books(-0.32, ["#c89a34", "#a84e2a", "#e2dcc4", "#6f7a3a", "#a84e2a"], TOP + 0.247)
+	_books(-0.32, 1, TOP + 0.247)
 	# A transistor radio.
-	var at := Vector3(0.12, TOP + 0.302, -DEEP + 0.075)
-	rounded(Vector3(0.17, 0.11, 0.045), 0.012, at, "#d2571e r0.4")
-	for i: int in 6:
-		box(Vector3(0.08, 0.004, 0.002), at + Vector3(-0.032, -0.03 + i * 0.011, 0.0225), "#2a2d2e r0.6")
-	cylinder(0.022, 0.012, at + Vector3(0.05, 0.015, 0.025), "#e9ebe5 r0.4").rotation.x = PI / 2.0
-	tube([at + Vector3(0.07, 0.05, 0), at + Vector3(0.12, 0.23, 0.01)], 0.0015, "#b4b9bb r0.2 m0.9")
+	var at := Vector3(0.24, TOP + 0.302, BACK + 0.07)
+	part(MoonLivingKit.piece("parts_bunk_things", "radio"), at - Vector3(0, 0.055, 0))
 	_radio = AudioStreamPlayer3D.new()
 	Sounds.set_up()
 	_radio.bus = Sounds.ROOM_BUS
@@ -288,23 +276,20 @@ func _make_sorrell() -> void:
 
 
 func _make_achterberg() -> void:
-	_pin("zion", 0.38, Vector3(HALF - 0.012, TOP + 0.36, -0.47), true)
+	_pin("zion", 0.38, Vector3(END - 0.002, TOP + 0.36, -0.47), true)
 	_shelf(-0.3, 0.75)
-	var end := _books(-0.27, ["#6a1f1a", "#22303a", "#6a1f1a", "#5a5a3a", "#c8b88a"])
+	var end := _books(-0.27, 2)
 	for i: int in 3:
-		var at := Vector3(end + 0.09 + i * 0.1, TOP + 0.347, -DEEP + 0.075)
-		cylinder(0.026, 0.05, at + Vector3(0, 0.025, 0), "#e9ebe5 r0.4")
+		var at := Vector3(end + 0.05 + i * 0.1, TOP + 0.347, BACK + 0.07)
+		part(MoonLivingKit.piece("parts_galley", "cup"), at).scale = Vector3(0.8, 0.65, 0.8)
 		var sprout := MeshInstance3D.new()
 		sprout.mesh = MoonLivingKit.lettuce()
 		sprout.material_override = MoonLivingKit.leaf("#93b84a")
 		sprout.scale = Vector3.ONE * (0.3 + 0.08 * i)
 		sprout.rotation.y = i * 2.0
 		pivot(at + Vector3(0, 0.048, 0)).add_child(sprout)
-	var hook := Vector3(-0.42, TOP + 0.52, -DEEP + 0.012)
-	ball(0.012, hook, "#b4b9bb r0.3 m0.8")
-	tube([hook + Vector3(0, 0, 0.01), hook + Vector3(-0.06, -0.12, 0.012), hook + Vector3(-0.05, -0.26, 0.012), hook + Vector3(0.0, -0.3, 0.012)], 0.004, "#2a2d2e r0.5")
-	tube([hook + Vector3(0, 0, 0.01), hook + Vector3(0.05, -0.12, 0.012), hook + Vector3(0.045, -0.17, 0.012)], 0.004, "#2a2d2e r0.5")
-	cylinder(0.02, 0.01, hook + Vector3(0.0, -0.31, 0.014), "#b4b9bb r0.25 m0.85").rotation.x = PI / 2.0
+	var hook := Vector3(-0.42, TOP + 0.52, BACK)
+	part(MoonLivingKit.piece("parts_bunk_things", "stethoscope"), hook)
 	handle("Listen with the stethoscope", Vector3(0.16, 0.36, 0.06), hook + Vector3(0, -0.16, 0.02), func(_player: Player) -> void:
 		for i: int in 4:
 			sound("moon_living_heart", hook, 0.0)
@@ -312,20 +297,12 @@ func _make_achterberg() -> void:
 
 
 func _make_lamb() -> void:
-	_pin("spacewalk", 0.4, Vector3(HALF - 0.012, TOP + 0.4, -0.47), true)
-	_pin("lassen", 0.3, Vector3(0.36, TOP + 0.38, -DEEP + 0.004), false, 0.02)
-	_pin("agena", 0.28, Vector3(-0.02, TOP + 0.44, -DEEP + 0.004), false, -0.04)
-	rounded(Vector3(0.2, 0.02, 0.15), 0.008, Vector3(0.62, TOP + 0.05, -0.62), "#e2c98c r0.8")
-	lathe([Vector2(0.09, 0), Vector2(0.088, 0.045), Vector2(0.05, 0.085), Vector2(0, 0.095)], Vector3(0.62, TOP + 0.055, -0.7), "#d2571e r0.85")
+	_pin("spacewalk", 0.4, Vector3(END - 0.002, TOP + 0.4, -0.47), true)
+	_pin("lassen", 0.3, Vector3(0.36, TOP + 0.38, BACK), false, 0.02)
+	_pin("agena", 0.28, Vector3(-0.02, TOP + 0.44, BACK), false, -0.04)
+	part(MoonLivingKit.piece("parts_bunk_things", "cap"), Vector3(0.62, TOP + 0.05, -0.66)).rotation.y = 0.5
 	_ball = pivot(Vector3(-0.2, TOP + 0.075, -0.1))
-	ball(0.036, Vector3.ZERO, "#efeadb r0.7", _ball)
-	for side: float in [-1.0, 1.0]:
-		var stitch: Array[Vector3] = []
-		for i: int in 13:
-			var turn := -1.2 + 2.4 * i / 12.0
-			stitch.append(Vector3(side * (0.036 * cos(turn) * 0.62 + 0.002), 0.0365 * sin(turn), 0.036 * cos(turn) * 0.79))
-		tube(stitch, 0.0012, "#a8321e r0.6", _ball)
-	MoonLivingKit.Squash.parts(_ball)
+	part(MoonLivingKit.piece("parts_bunk_things", "baseball"), Vector3.ZERO, _ball)
 	var toss := handle("Toss the baseball", Vector3(0.12, 0.12, 0.14), _ball.position, func(_player: Player) -> void:
 		var low := _ball.position
 		if low.y > TOP + 0.08:
@@ -351,20 +328,33 @@ func _make_lamb() -> void:
 
 
 func _make_ivy() -> void:
-	_pin("canyon", 0.36, Vector3(HALF - 0.012, TOP + 0.36, -0.47), true)
-	_pin("yellowstone", 0.28, Vector3(-0.45, TOP + 0.4, -DEEP + 0.004), false, 0.02)
+	_pin("canyon", 0.36, Vector3(END - 0.002, TOP + 0.36, -0.47), true)
+	_pin("yellowstone", 0.28, Vector3(-0.45, TOP + 0.4, BACK), false, 0.02)
 	_shelf(-0.2, 0.6)
-	var end := _books(-0.17, ["#3a4a34", "#c8b88a", "#4a2a22", "#23364a"])
-	part(MoonLivingKit.Pieces.of("moon_supper", "Mug"), Vector3.ZERO, pivot(Vector3(end + 0.12, TOP + 0.348, -DEEP + 0.075)))
+	var end := _books(-0.17, 0)
+	part(MoonLivingKit.Pieces.of("moon_supper", "Mug"), Vector3.ZERO, pivot(Vector3(end + 0.12, TOP + 0.348, BACK + 0.07)))
+
+
+## Two drawers under the mattress.
+func _make_drawers() -> void:
+	for side: float in [-1.0, 1.0]:
+		var home := Vector3(side * 0.47, 0.1105, 0.0165)
+		var drawer := pivot(home)
+		part(MoonLivingKit.piece("parts_bunks", "bunk_drawer"), Vector3.ZERO, drawer)
+		var pull := handle("Open the drawer", Vector3(0.84, 0.13, 0.06), Vector3(0, 0, 0.01), func(_player: Player) -> void: pass, drawer)
+		pull.used.connect(func(_player: Player) -> void:
+			var out := is_equal_approx(drawer.position.z, home.z)
+			sound("drawer_open" if out else "drawer_close", home, -10.0)
+			pull.prompt = "Close the drawer" if out else "Open the drawer"
+			create_tween().tween_property(drawer, "position:z", home.z + (0.34 if out else 0.0), 0.4).set_trans(Tween.TRANS_SINE))
 
 
 func _make_linen() -> void:
 	for level: int in 2:
 		var y := 0.34 + level * 0.36
-		rounded(Vector3(1.86, 0.016, 0.7), 0.005, Vector3(0, y, -0.5), "#b4b9bb r0.38 m0.75")
-		for i: int in 6:
-			var color: String = ["#e9ebe5", "#c89a34", "#8fa392", "#a84e2a"][(i * 3 + level) % 4]
-			for fold: int in 2 + (i + level) % 3:
-				rounded(Vector3(0.26, 0.05, 0.42), 0.02, Vector3(-0.76 + i * 0.3, y + 0.035 + fold * 0.052, -0.42), color + " r0.95")
-	words("LINEN", 0.036, Vector3(-0.79, 0.225, 0.0225), Color("23302a"), "sign")
+		rounded(Vector3(1.94, 0.016, 0.76), 0.005, Vector3(0, y, -0.52), "#5c3d28 r0.55")
+		for i: int in 5:
+			var pile: String = ["sheets_cream", "sheets_warm", "sheets_sage"][(i * 2 + level) % 3]
+			part(MoonLivingKit.piece("parts_bunk_things", pile), Vector3(-0.76 + i * 0.38, y + 0.009, -0.36)).rotation.y = 0.03 * (i % 3 - 1)
+	words("LINEN", 0.036, Vector3(-0.62, 0.2255, 0.0222), Color("23302a"), "sign")
 	MoonLivingKit.Squash.parts(self)

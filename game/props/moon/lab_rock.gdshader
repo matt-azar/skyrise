@@ -11,6 +11,10 @@ uniform float metal = 0.0;
 uniform float iron = 0.0;   // The crossed bands of a slowly cooled meteorite, on the sawn face.
 uniform float sawn = 9.0;   // Where along x the flat face is.
 uniform float dusty = 0.0;
+uniform sampler2D photo : source_color, hint_default_white, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform float real = 0.0;   // 1 where the rock is a scan with a photograph,
+uniform float tint = 0.3;   // how far its color goes to the base color,
+uniform float mean = 0.3;   // and how light the photograph is on average.
 
 varying vec3 p;
 varying vec3 way;
@@ -61,12 +65,19 @@ void fragment() {
 	color *= mix(1.0, smoothstep(0.0, 0.16, g.z - g.x) * 0.35 + 0.65, 0.8);
 	float rough = mix(0.95, 0.35, gloss * (0.4 + 0.6 * other));
 	float shine = metal;
-	vec3 n = normalize(way);
-	n += (vec3(noise(p * 70.0), noise(p * 70.0 + 9.0), noise(p * 70.0 + 21.0)) - 0.5) * (flat_face ? 0.0 : 0.9);
+	vec3 n = flat_face ? vec3(1.0, 0.0, 0.0) : normalize(way);
+	n += (vec3(noise(p * 70.0), noise(p * 70.0 + 9.0), noise(p * 70.0 + 21.0)) - 0.5) * (flat_face ? 0.0 : mix(0.9, 0.35, real));
 	if (holes > 0.0) {
 		vec3 h = grains(p * 34.0);
 		float hole = step(h.y, holes) * smoothstep(0.42, 0.34, h.x);
 		color *= 1.0 - 0.75 * hole;
+	}
+	if (real > 0.5 && !flat_face) {
+		vec3 seen = texture(photo, UV).rgb;
+		float light = dot(seen, vec3(0.3, 0.6, 0.1)) / mean;
+		vec3 own = seen / max(dot(seen, vec3(0.3, 0.6, 0.1)), 0.001) * dot(base, vec3(0.3, 0.6, 0.1));
+		color = mix(own, base, tint) * light * (0.86 + 0.28 * mottle) + (second - base) * other * 0.12;
+		color = clamp(color, vec3(0.0), vec3(0.95));
 	}
 	if (flat_face) {
 		rough = mix(0.3, 0.18, gloss);

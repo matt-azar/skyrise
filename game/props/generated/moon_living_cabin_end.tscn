@@ -1,0 +1,22 @@
+[gd_scene format=3]
+; built from 970badf23ce278bd1c0797aef295d036 as e912fe5bff1d80a92b8e9941976bf3ec
+
+[ext_resource type="PackedScene" path="res://art/models/moon_living/cabin_end.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.16, 0.76, 0.34)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(1.16, 0.3, 0.2)
+
+[node name="MoonLivingCabinEnd" type="StaticBody3D" unique_id=1471319722]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0.18)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0.11)
+shape = SubResource("box_2")
+
+[node name="CabinEnd2" parent="." unique_id=372073896 instance=ExtResource("ext_1")]

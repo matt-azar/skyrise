@@ -1,0 +1,10 @@
+[gd_scene format=3]
+; built from a723599a50ea1be5a4a0ef079bd54112 as d320826743bfa5e67a0abbf0ef7ec459
+
+[ext_resource type="PackedScene" path="res://art/models/moon_suitroom/hoist.glb" id="ext_1"]
+
+[node name="MoonSuitsHoist" type="StaticBody3D" unique_id=1030457260]
+
+[node name="Hoist0" parent="." unique_id=1098926905 instance=ExtResource("ext_1")]
+
+[editable path="Hoist0"]

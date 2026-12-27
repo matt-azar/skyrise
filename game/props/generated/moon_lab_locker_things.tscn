@@ -1,8 +1,9 @@
 [gd_scene format=3]
-; built from 9176388311db28fab08630e3a03701b8 as dd8ad2a3386ad726098f4317773c8f0e
+; built from 5a0e78f0c313e3c4461ab5c71526037a as d3754d80eb7a2d4a7aca0f86e869a94c
 
 [ext_resource type="PackedScene" path="res://art/models/moon_lab_stores/moon_lab_stores.gltf" id="ext_1"]
 
 [node name="MoonLabLockerThings" type="StaticBody3D" unique_id=754865033]
 
 [node name="MoonLabStores0" parent="." unique_id=10856410 instance=ExtResource("ext_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)

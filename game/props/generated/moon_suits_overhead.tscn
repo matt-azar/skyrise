@@ -1,0 +1,10 @@
+[gd_scene format=3]
+; built from 5ea0a14b7976af4d63c9dc17ebc27c39 as 5104ed151762cc14e04c0ba1161659c4
+
+[ext_resource type="PackedScene" path="res://art/models/moon_works/overhead.glb" id="ext_1"]
+
+[node name="MoonSuitsOverhead" type="StaticBody3D" unique_id=455696019]
+
+[node name="Overhead0" parent="." unique_id=1761283552 instance=ExtResource("ext_1")]
+
+[editable path="Overhead0"]

@@ -91,6 +91,16 @@ func test_moon_suits_helmet_lamp_and_shadow() -> void:
 	equal(helmet.capture(), {"knows_lamp": true}, "what is remembered")
 
 
+func test_moon_suits_lockers_open_and_remember() -> void:
+	var lockers := await _start("SuitsLockers")
+	await stand_on(-4.7, 3.0)
+	await use(_handle(lockers, "Open the locker"), "a locker")
+	await physics_frames(40)
+	equal(lockers.capture() as Array, [true, false, true, false], "which lockers are open")
+	lockers.restore([false, false, true, false])
+	check(not (lockers._clothes[0] as Node3D).visible, "clothes are drawn behind a shut door")
+
+
 func test_moon_suits_scale_and_dust() -> void:
 	var scale := await _start("SuitsScale") as MoonSuitsScale
 	await stand_on(-5.5, 6.15)

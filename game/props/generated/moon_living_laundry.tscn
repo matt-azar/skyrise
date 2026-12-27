@@ -1,7 +1,21 @@
 [gd_scene format=3]
-; built from 2ed99d2b2f57f56d1a1f06ab9c44b66e as 43e79f114bdb233bbb82cc4dd085501a
+; built from 19f11afe953758e7a0fdbbe4fff47d83 as 7ea62da38dd310ea6257b9f04097d7db
 
-[ext_resource type="Script" path="res://game/props/moon/living_laundry.gd" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/moon_living/line_posts.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/moon/living_laundry.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.05, 2.9, 0.05)
 
 [node name="MoonLivingLaundry" type="StaticBody3D" unique_id=1929210645]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.45, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.45, 0)
+shape = SubResource("box_1")
+
+[node name="LinePosts2" parent="." unique_id=1078595893 instance=ExtResource("ext_1")]

@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from b239657b1713c8f3a0d2a5e9f885c4ba as 64556b0f7b0f0c9f68521941218aefc2
+
+[ext_resource type="PackedScene" path="res://art/models/moon_living/bookcase.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.15, 1.5, 0.3)
+
+[node name="MoonLivingBookcase" type="StaticBody3D" unique_id=1066515741]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("box_1")
+
+[node name="Bookcase1" parent="." unique_id=2045928058 instance=ExtResource("ext_1")]

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 290a98a6968c13f810b33e75b3ffa3b3 as 026328d37c2d047ec6d685129b2de979
+
+[ext_resource type="Script" path="res://game/props/moon/living_stall.gd" id="ext_1"]
+
+[node name="MoonLivingStallDoor" type="StaticBody3D" unique_id=1485751946]
+script = ExtResource("ext_1")

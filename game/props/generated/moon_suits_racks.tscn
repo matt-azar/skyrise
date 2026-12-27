@@ -1,0 +1,17 @@
+[gd_scene format=3]
+; built from b23da6d961d0237a39ecfe6fd599af64 as 61f12ff73e04b38c4f4a3a6031c8f9e8
+
+[ext_resource type="PackedScene" path="res://art/models/moon_works/racks.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.06, 1.95, 1.58)
+
+[node name="MoonSuitsRacks" type="StaticBody3D" unique_id=1041806553]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.975, 0)
+shape = SubResource("box_1")
+
+[node name="Racks1" parent="." unique_id=1473453575 instance=ExtResource("ext_1")]
+
+[editable path="Racks1"]

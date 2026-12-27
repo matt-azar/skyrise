@@ -22,9 +22,9 @@ var _red: MeshInstance3D
 func _ready() -> void:
 	remember()
 	for i: int in 3:
-		words(["DEVELOP", "STOP", "FIX"][i], 0.024, TRAYS[i] + Vector3(0, -0.03, 0.185), Color("2a2d2e"), "sign")
+		words(["DEVELOP", "STOP", "FIX"][i], 0.024, TRAYS[i] + Vector3(0, -0.012, 0.166), Color("2a2d2e"), "sign")
 	tube([Vector3(-1.05, LINE_Y, -0.1), Vector3(0, LINE_Y - 0.025, -0.1), Vector3(1.05, LINE_Y, -0.1)], 0.003, "#dfe2dc r0.4")
-	_red = ball(0.06, Vector3(0.86, 1.36, -0.13), "#ff2a14 g1.6")
+	_red = ball(0.05, Vector3(0.86, 1.385, -0.13), "#ff2a14 g1.6")
 	lamp(Vector3(0.7, 1.4, 0.15), Color("ff4a2a"), 0.35, 2.4)
 	_use = handle("", Vector3(1.5, 0.3, 0.5), Vector3(-0.24, 0.98, 0.08), func(_who: Player) -> void: develop())
 	_use.name = "Trays"
@@ -112,7 +112,7 @@ func _hang(values: Dictionary, developed: float) -> void:
 	plate.position = Vector3(_place(_plates.size()), LINE_Y - 0.145, -0.094)
 	(plate.get_meta(&"look") as ShaderMaterial).set_shader_parameter(&"developed", developed)
 	for x: float in [-0.07, 0.07]:
-		box(Vector3(0.012, 0.045, 0.014), Vector3(x, PLATE / 2.0 + 0.012, 0), "#b08a5c r0.6", plate)
+		MoonControlParts.add(self, "clip", Vector3(x, PLATE / 2.0 + 0.012, 0), plate)
 	_plates.append(plate)
 
 

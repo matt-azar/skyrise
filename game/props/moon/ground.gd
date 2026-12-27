@@ -16,6 +16,7 @@ const STEPS: Array[int] = [1, 2, 4, 8, 16] # Coarser with distance.
 const REACHES: Array[float] = [34.0, 70.0, 130.0, 230.0]
 const ART := "res://art/textures/moon/"
 const DATA := "res://data/moon/"
+const BOULDER := 1.1 # Larger ones have a finer shape.
 const ROCK_BLOCKS := 0.45 # Smaller rocks are stepped over.
 
 static var _heights := PackedFloat32Array()
@@ -47,8 +48,10 @@ func prepare() -> void:
 	for step: int in STEPS:
 		_meshes.append(_tile(step))
 	_rim = _far_land()
-	for kind: int in 4:
-		_rocks.append(_rock(kind))
+	var shapes := MoonSurfaceKit.meshes("rocks")
+	for id: String in ["Rock", "Boulder"]:
+		for kind: int in 4:
+			_rocks.append(shapes["%s%d" % [id, kind + 1]])
 
 
 static func _read_land() -> void:
@@ -269,37 +272,6 @@ static func _mesh(points: PackedVector3Array, order: PackedInt32Array) -> Mesh:
 	return made
 
 
-## A lump a meter across with its corners knocked off.
-static func _rock(kind: int) -> Mesh:
-	var dice := RandomNumberGenerator.new()
-	dice.seed = 40 + kind
-	var ball := SphereMesh.new()
-	ball.radius = 0.5
-	ball.height = 1.0
-	ball.radial_segments = 11
-	ball.rings = 6
-	var source := ball.get_mesh_arrays()
-	var points: PackedVector3Array = source[Mesh.ARRAY_VERTEX]
-	var cuts: Array[Plane] = []
-	for i: int in 11:
-		cuts.append(Plane(Vector3(dice.randfn(), dice.randfn() * 0.8, dice.randfn()).normalized(), dice.randf_range(0.26, 0.44)))
-	var squash := Vector3(dice.randf_range(0.85, 1.15), dice.randf_range(0.6, 0.9), dice.randf_range(0.75, 1.0))
-	for i: int in points.size():
-		var p := points[i]
-		for cut: Plane in cuts:
-			var over := cut.distance_to(p)
-			if over > 0.0:
-				p -= cut.normal * over
-		points[i] = p * squash
-	var tool := SurfaceTool.new()
-	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	tool.set_smooth_group(-1)
-	for index: int in source[Mesh.ARRAY_INDEX] as PackedInt32Array:
-		tool.add_vertex(points[index])
-	tool.generate_normals()
-	return tool.commit()
-
-
 func _scatter() -> void:
 	var look := ShaderMaterial.new()
 	look.shader = load("res://game/props/moon/rock.gdshader")
@@ -314,7 +286,7 @@ func _scatter() -> void:
 		var at := Vector3(rock[0], 0, rock[1])
 		at.y = height(global_position + at) - global_position.y
 		var turn := Basis(Vector3.UP, deg_to_rad(rock[3]))
-		groups.get_or_add(Vector3i(rock[4], floori(rock[0] / 100.0), floori(rock[1] / 100.0)), []).append(Transform3D(turn.scaled(Vector3.ONE * size), at + Vector3.UP * size * 0.16))
+		groups.get_or_add(Vector3i(int(rock[4]) + (4 if size >= BOULDER else 0), floori(rock[0] / 100.0), floori(rock[1] / 100.0)), []).append(Transform3D(turn.scaled(Vector3.ONE * size), at + Vector3.UP * size * 0.16))
 		if size >= ROCK_BLOCKS:
 			var shape := CollisionShape3D.new()
 			var ball := SphereShape3D.new()

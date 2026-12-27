@@ -9,8 +9,14 @@ signal moved_on(from: Vector3, to: Vector3) ## Each step while driven, for the c
 
 const PASSENGER := Vector3(-0.42, 0.81, -0.28)
 const PANEL := Vector3(0.12, 1.14, 0.70)
-const DISH := Vector3(-0.46, 2.28, 1.42)
-const LAMPS: Array[Vector3] = [Vector3(0.36, 0.80, 1.66), Vector3(-0.30, 0.80, 1.66)]
+# Made by tools/moon/models/rover.py, which has the same places.
+const MODEL := "res://art/models/moon_rover/rover.glb"
+const LOOKS: Array[String] = ["paint", "foil", "wire", "web", "quilt"] ## Materials moon_rover_... that only she has.
+const DISH := Vector3(-0.34, 2.28, 1.44)
+const STICK := Vector3(0.01, 0.905, -0.135)
+const DOG := Vector3(0.36, 1.362, 0.86)
+const HINGE := Vector3(0.52, 0.50, 0.355) ## Of the arms, on the frame: how far out, and how high the upper and the lower one.
+const HUB_IN := 0.13 # Where an arm ends, inside the hub's middle.
 ## What the direction finder can listen for: a name on the panel, and a place on the ground.
 const BEACONS: Array[Array] = [["ROVER PARK", "rover_park"], ["AIRLOCK", "porch"], ["SUPPER HILL", "chairs"], ["HOUSE ROCK", "house_rock"], ["THE WELL", "well"],
 	["PROSPECTOR 4", "probe"], ["FAR PAD", "far_pad"], ["RIM PAD", "rim_pad"], ["NW CRATER", "earth_set"]]
@@ -44,8 +50,11 @@ var _doors: Array[Interactable] = []
 var _handles: Array[Interactable] = []
 var _beam: SpotLight3D
 var _lenses: StandardMaterial3D
-var _figure: Node3D
+var _figure: MeshInstance3D
+var _parts: Dictionary[StringName, MeshInstance3D] = {}
+var _coats: Array[ShaderMaterial] = []
 var _in_sun := true
+var _shine := -1.0
 var _shown: Array[GeometryInstance3D] = []
 var _look := 0.0
 var _motor: AudioStreamPlayer
@@ -66,22 +75,24 @@ func _ready() -> void:
 	remember()
 	home = global_transform
 	visual = pivot(Vector3.ZERO)
-	var model := get_node_or_null(^"Model") as MeshInstance3D
-	if model != null:
-		model.reparent(visual, false)
-		for i: int in model.mesh.get_surface_count():
-			var paint := model.mesh.surface_get_material(i)
-			if paint != null and paint.resource_name.begins_with("#d09a34"):
-				var foil := ShaderMaterial.new()
-				foil.shader = load("res://game/props/moon/rover_foil.gdshader")
-				model.set_surface_override_material(i, foil)
+	var model := (load(MODEL) as PackedScene).instantiate()
+	for made: Node in model.find_children("*", "MeshInstance3D", true, false):
+		_parts[made.name] = made as MeshInstance3D
+	_place(&"Body", visual)
+	for look: String in LOOKS:
+		_coats.append(load("res://art/materials/moon_rover_%s.tres" % look) as ShaderMaterial)
 	_build_wheels()
 	_build_dish()
 	_build_dog()
 	_build_panel()
 	_build_seats()
 	_build_lamps()
-	words("BUTTERCUP", 0.085, Vector3(0, 0.665, 1.611), Color("1b1f1e"), "sign", visual)
+	for side: float in [1.0, -1.0]:
+		words("BUTTERCUP", 0.038, Vector3(side * 0.6835, 0.446, 0.10), Color("1b1f1e"), "sign", visual).rotation.y = side * PI / 2.0
+	_figure = _place(&"Driver", visual, Vector3(0.40, 0.70, -0.20))
+	_figure.visible = false
+	_parts.clear()
+	model.free()
 	MoonBase.outdoors(self)
 	for quiet: Node3D in [_panel, _dog, _dog.get_parent() as Node3D]: # Too small for shadows of their own.
 		for node: Node in quiet.find_children("*", "GeometryInstance3D", true, false):
@@ -102,133 +113,56 @@ func _start() -> void:
 	_course = get_parent().get_node_or_null(^"RoverCourse") as MoonRoverCourse
 	motion.setup(self, get_parent().get_node_or_null(^"Ground") as MoonGround, null)
 	_see_sun()
+	_show_shine()
 	_show_panel(1.0)
+	var watch := Timer.new() # The sun may set while she stands far away.
+	watch.wait_time = 0.5
+	watch.timeout.connect(_show_shine)
+	add_child(watch)
+	watch.start()
 
 
 # Building --------------------------------------------------------------------------------
 
 
+## Takes a part out of the model and puts it where it belongs.
+func _place(id: StringName, parent: Node3D, at := Vector3.ZERO) -> MeshInstance3D:
+	var piece := _parts[id]
+	_parts.erase(id)
+	piece.get_parent().remove_child(piece)
+	piece.owner = null
+	parent.add_child(piece)
+	piece.position = at
+	return piece
+
+
 func _build_wheels() -> void:
-	var weave := ShaderMaterial.new()
-	weave.shader = load("res://game/props/moon/rover_wheel.gdshader")
-	var tire := Shapes.lathe(PackedVector2Array([Vector2(0.300, -0.095), Vector2(0.345, -0.118), Vector2(0.380, -0.112), Vector2(0.402, -0.075), Vector2(0.41, 0.0),
-			Vector2(0.402, 0.075), Vector2(0.380, 0.112), Vector2(0.345, 0.118), Vector2(0.300, 0.095)]), weave, 36)
-	var metal := Blocks.material("#90979a r0.42 m0.45")
-	var dish := Shapes.lathe(PackedVector2Array([Vector2(0.0, -0.035), Vector2(0.10, -0.035), Vector2(0.27, -0.075), Vector2(0.305, -0.10), Vector2(0.312, -0.09), Vector2(0.312, 0.09),
-			Vector2(0.305, 0.10), Vector2(0.27, 0.075), Vector2(0.10, 0.035), Vector2(0.0, 0.035)]), metal, 28)
-	var arc := PackedVector2Array()
-	for i: int in 25:
-		var a := lerpf(0.16, PI - 0.16, i / 24.0)
-		arc.append(Vector2(cos(a), sin(a)) * 0.485)
-	for i: int in range(24, -1, -1):
-		var a := lerpf(0.16, PI - 0.16, i / 24.0)
-		arc.append(Vector2(cos(a), sin(a)) * 0.473)
-	var fender := Shapes.prism(arc, 0.33, Blocks.material("#d2571e r0.5"))
-	var wheel: Mesh = null
+	var tire := _place(&"Wheel", visual)
 	for i: int in 4:
 		var spot := MoonRoverMotion.WHEELS[i]
 		var side := signf(spot.x)
 		var hub := pivot(Vector3(spot.x, MoonRoverMotion.RADIUS, spot.z), visual)
+		_place(StringName("Fender%d" % i), hub)
 		var turning := pivot(Vector3.ZERO, hub)
-		var axle := pivot(Vector3.ZERO, turning)
-		axle.rotation.z = -PI / 2.0 * side # The hub's own +Y points out.
-		if wheel != null:
-			part(wheel, Vector3.ZERO, axle)
-		else:
-			part(tire, Vector3.ZERO, axle)
-			part(dish, Vector3.ZERO, axle)
-			for k: int in 6: # Holes, which show that it turns.
-				var a := TAU * k / 6.0
-				cylinder(0.032, 0.012, Vector3(sin(a) * 0.19, 0.050, cos(a) * 0.19), "#2a2d2e r0.7", axle)
-			cylinder(0.062, 0.05, Vector3(0, 0.05, 0), "#d2571e r0.5", axle)
-			cylinder(0.075, 0.11, Vector3(0, -0.07, 0), "#2a2d2e r0.7", axle)
-			wheel = _melt(axle)
-		part(fender, Vector3(side * -0.01, 0, 0), hub).rotation.y = PI / 2.0
-		box(Vector3(0.012, 0.50, 0.03), Vector3(side * -0.165, 0.235, 0), "#c4c9ca r0.38 m0.45", hub)
-		_melt(hub)
+		var wheel := tire if i == 0 else tire.duplicate() as MeshInstance3D
+		if i == 0:
+			visual.remove_child(wheel)
+		turning.add_child(wheel)
+		wheel.position = Vector3.ZERO
+		wheel.rotation.y = 0.0 if side > 0.0 else PI # Its outside is out.
 		_hubs.append(hub)
 		_spins.append(turning)
-		for high: float in [0.0, 0.11]: # Two arms to each wheel.
-			var arm := pivot(Vector3(side * 0.52, 0.45 + high, spot.z), visual)
-			arm.set_meta(&"high", high - 0.03)
-			box(Vector3(0.025, 0.025, 1.0), Vector3(0, 0, 0.5), "#b4b9bb r0.38 m0.5", arm)
-			_arms.append(arm)
-
-
-## Joins the plain parts right under a node, so that each material is drawn once.
-func _melt(root: Node3D) -> Mesh:
-	var tools: Dictionary[Material, SurfaceTool] = {}
-	for node: Node in root.get_children():
-		var piece := node as MeshInstance3D
-		if piece == null or piece.material_override != null:
-			continue
-		var look := piece.mesh.surface_get_material(0)
-		if not tools.has(look):
-			tools[look] = SurfaceTool.new()
-			tools[look].begin(Mesh.PRIMITIVE_TRIANGLES)
-			tools[look].set_material(look)
-		var arrays := Shapes.arrays_of(piece.mesh)
-		var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
-		var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
-		var order := PackedInt32Array(range(points.size())) if arrays[Mesh.ARRAY_INDEX] == null else arrays[Mesh.ARRAY_INDEX] as PackedInt32Array
-		for i: int in order:
-			tools[look].set_normal((piece.basis * normals[i]).normalized())
-			tools[look].add_vertex(piece.transform * points[i])
-		root.remove_child(piece)
-		piece.free()
-	var joined := ArrayMesh.new()
-	for look: Material in tools:
-		tools[look].index()
-		tools[look].commit(joined)
-	part(joined, Vector3.ZERO, root)
-	return joined
+		_arms.append(_place(StringName("Upper%d" % i), visual, Vector3(side * HINGE.x, HINGE.y, spot.z)))
+		_arms.append(_place(StringName("Lower%d" % i), visual, Vector3(side * HINGE.x, HINGE.z, spot.z)))
 
 
 func _build_dish() -> void:
-	_dish = pivot(DISH, visual)
-	ball(0.03, Vector3.ZERO, "#3c4140 r0.6", _dish)
-	var cloth := StandardMaterial3D.new()
-	cloth.albedo_color = Color(0.86, 0.63, 0.26, 0.92)
-	cloth.metallic = 0.3
-	cloth.roughness = 0.4
-	cloth.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	cloth.cull_mode = BaseMaterial3D.CULL_DISABLED
-	var outline := PackedVector2Array()
-	for i: int in 9:
-		var r := 0.03 + 0.46 * i / 8.0
-		outline.append(Vector2(r, 0.05 + r * r * 0.75))
-	var bowl := part(Shapes.lathe(outline, cloth, 16), Vector3.ZERO, _dish)
-	bowl.rotation.x = PI / 2.0 # Opens along +Z.
-	for i: int in 8:
-		var a := TAU * i / 8.0
-		var way := Vector3(sin(a), cos(a), 0)
-		var rib: Array[Vector3] = []
-		for k: int in 5:
-			var r := 0.03 + 0.47 * k / 4.0
-			rib.append(way * r + Vector3(0, 0, 0.047 + r * r * 0.75))
-		tube(rib, 0.0045, "#c4c9ca r0.38 m0.45", _dish)
-	tube([Vector3.ZERO, Vector3(0, 0, 0.36)], 0.012, "#c4c9ca r0.38 m0.45", _dish)
-	cylinder(0.045, 0.02, Vector3(0, 0, 0.35), "#e3e4de r0.5", _dish).rotation.x = PI / 2.0
-	_melt(_dish)
+	_dish = _place(&"Dish", visual, DISH)
 
 
 func _build_dog() -> void:
-	var ledge := pivot(Vector3(0.36, 1.325, 0.86), visual)
-	const FUR := "#8f5a2c r0.75"
-	rounded(Vector3(0.09, 0.012, 0.13), 0.005, Vector3(0, -0.006, 0), "#4f6256 r0.55", ledge)
-	part(Shapes.sphere(Vector3(0.052, 0.050, 0.10), Blocks.material(FUR)), Vector3(0, 0.022, 0.012), ledge)
-	for x: float in [-0.017, 0.017]:
-		for z: float in [-0.022, 0.045]:
-			cylinder(0.008, 0.022, Vector3(x, 0.011, z), FUR, ledge)
-	_dog = pivot(Vector3(0, 0.056, -0.034), ledge)
-	part(Shapes.sphere(Vector3(0.044, 0.040, 0.05), Blocks.material(FUR)), Vector3(0, 0.006, -0.010), _dog)
-	part(Shapes.sphere(Vector3(0.024, 0.022, 0.040), Blocks.material(FUR)), Vector3(0, -0.002, -0.040), _dog)
-	ball(0.0062, Vector3(0, 0.003, -0.060), "#14110f r0.3", _dog)
-	for x: float in [-1.0, 1.0]:
-		ball(0.004, Vector3(x * 0.012, 0.015, -0.031), "#14110f r0.2", _dog)
-		part(Shapes.sphere(Vector3(0.010, 0.036, 0.022), Blocks.material("#6d401d r0.8")), Vector3(x * 0.023, -0.002, -0.006), _dog)
-	_melt(ledge)
-	_melt(_dog)
+	var ledge := _place(&"Ledge", visual, DOG)
+	_dog = _place(&"Dog", ledge, Vector3(0, 0.056, -0.034))
 
 
 func _build_panel() -> void:
@@ -241,12 +175,8 @@ func _build_panel() -> void:
 	_reach("Switch the headlamps", Vector3(0.06, 0.05, 0.05), _panel.spot(800, 728), func(_who: Player) -> void: toggle_lamps(), _panel)
 	_reach("Select the next beacon", Vector3(0.07, 0.05, 0.05), _panel.spot(980, 728), func(_who: Player) -> void: next_beacon(), _panel)
 	_reach("Change the map scale", Vector3(0.07, 0.05, 0.05), _panel.spot(1150, 728), func(_who: Player) -> void: zoom_chart(), _panel)
-	_reach("Tap the dog", Vector3(0.09, 0.11, 0.13), Vector3(0.36, 1.37, 0.85), func(_who: Player) -> void: _dog_going += Vector2(7.0, 2.0), visual)
-	_stick = pivot(Vector3(0, 0.915, -0.03), visual)
-	tube([Vector3.ZERO, Vector3(0, 0.075, 0)], 0.008, "#c4c9ca r0.38 m0.45", _stick)
-	var grip := cylinder(0.016, 0.12, Vector3(0, 0.08, 0), "#d2571e r0.5", _stick) # A T, to hold in a thick glove.
-	grip.rotation.z = PI / 2.0
-	lathe([Vector2(0.032, 0.0), Vector2(0.026, 0.012), Vector2(0.018, 0.022), Vector2(0.009, 0.028)], Vector3(0, -0.004, 0), "#1b1f1e r0.7", _stick)
+	_reach("Tap the dog", Vector3(0.09, 0.11, 0.13), DOG + Vector3(0, 0.045, 0), func(_who: Player) -> void: _dog_going += Vector2(7.0, 2.0), visual)
+	_stick = _place(&"Stick", visual, STICK)
 
 
 func _build_seats() -> void:
@@ -291,45 +221,12 @@ func _build_lamps() -> void:
 	_lenses.albedo_color = Color("e9ecec")
 	_lenses.roughness = 0.2
 	_lenses.emission = Color("fff0cf")
-	for at: Vector3 in LAMPS:
-		lathe([Vector2(0.0, 0.0), Vector2(0.05, 0.01), Vector2(0.078, 0.05), Vector2(0.084, 0.09), Vector2(0.076, 0.09)], at - Vector3(0, 0, 0.09), "#e3e4de r0.5", visual).rotation.x = PI / 2.0
-		var lens := cylinder(0.074, 0.008, at - Vector3(0, 0, 0.006), "#e9ecec r0.2", visual)
-		lens.rotation.x = PI / 2.0
-		lens.material_override = _lenses
+	_place(&"Lens", visual).material_override = _lenses
 
 
 ## The driver as seen from behind: nobody sees themselves from the seat.
 func show_figure(on: bool) -> void:
-	if _figure == null:
-		if not on:
-			return
-		_build_figure()
 	_figure.visible = on
-
-
-func _build_figure() -> void:
-	const SUIT := "#dfe0da r0.85"
-	const TRIM := "#d2571e r0.5"
-	_figure = pivot(Vector3(0.42, 0.82, -0.12), visual)
-	rounded(Vector3(0.40, 0.52, 0.28), 0.10, Vector3(0, 0.30, -0.06), SUIT, _figure)
-	rounded(Vector3(0.40, 0.56, 0.17), 0.05, Vector3(0, 0.34, -0.27), "#e9ebe5 r0.6", _figure)
-	box(Vector3(0.41, 0.05, 0.175), Vector3(0, 0.50, -0.27), TRIM, _figure)
-	ball(0.165, Vector3(0, 0.72, -0.04), "#eceee8 r0.35", _figure)
-	part(Shapes.sphere(Vector3(0.27, 0.23, 0.20), Blocks.material("#c98f2e r0.15 m0.6")), Vector3(0, 0.72, 0.045), _figure)
-	for side: float in [-1.0, 1.0]:
-		tube([Vector3(side * 0.10, 0.09, -0.04), Vector3(side * 0.12, 0.11, 0.34), Vector3(side * 0.12, 0.02, 0.44), Vector3(side * 0.12, -0.24, 0.50)], 0.085, SUIT, _figure)
-		rounded(Vector3(0.12, 0.10, 0.28), 0.04, Vector3(side * 0.12, -0.27, 0.56), "#8b9194 r0.7", _figure)
-	tube([Vector3(-0.20, 0.47, -0.05), Vector3(-0.30, 0.26, -0.08), Vector3(-0.38, 0.19, 0.08)], 0.062, SUIT, _figure) # To the stick
-	tube([Vector3(0.20, 0.47, -0.05), Vector3(0.29, 0.26, 0.02), Vector3(0.26, 0.20, 0.24)], 0.062, SUIT, _figure)
-	ball(0.055, Vector3(-0.40, 0.18, 0.10), "#8b9194 r0.7", _figure)
-	ball(0.055, Vector3(0.25, 0.19, 0.29), "#8b9194 r0.7", _figure)
-	_melt(_figure)
-	for node: Node in _figure.find_children("*", "GeometryInstance3D", true, false):
-		var piece := node as GeometryInstance3D
-		piece.visibility_range_end = 0.0
-		piece.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-		piece.layers = City.OUTDOORS if _in_sun else 1
-		_shown.append(piece)
 
 
 # Getting in and out ----------------------------------------------------------------------
@@ -588,11 +485,11 @@ func _pose(delta: float) -> void:
 		hub.position.y = MoonRoverMotion.RADIUS - MoonRoverMotion.SAG + motion.squeeze[i]
 		hub.rotation.y = motion.angle_of(i)
 		_spins[i].rotation.x = motion.rolled[i]
-		for k: int in 2:
-			var arm := _arms[i * 2 + k]
-			var end := hub.position + Vector3(signf(hub.position.x) * -0.13, float(arm.get_meta(&"high")), 0)
-			var way := end - arm.position
-			arm.basis = Basis.looking_at(way, Vector3.UP, true) * Basis.from_scale(Vector3(1, 1, way.length()))
+		# Both arms swing as far as the wheel is up or down.
+		var side := signf(hub.position.x)
+		var swing := atan2(hub.position.y - MoonRoverMotion.RADIUS, absf(hub.position.x) - HINGE.x - HUB_IN) * side
+		_arms[i * 2].rotation.z = swing
+		_arms[i * 2 + 1].rotation.z = swing
 	var turned := visual.global_basis.transposed() * MoonBase.EARTH_AT.normalized() if visual.is_inside_tree() else Vector3.BACK
 	_dish.basis = Basis.looking_at(turned, Vector3.UP, true) # It keeps the Earth in sight.
 	var goal := Vector3(motion.pedal * 0.3, 0, -motion.steer * 0.8)
@@ -688,11 +585,22 @@ func _see_sun() -> void:
 	if lit == _in_sun:
 		return
 	_in_sun = lit
+	_show_shine()
 	for piece: GeometryInstance3D in _shown:
 		piece.layers = City.OUTDOORS if lit else 1
 	if not lit and not lamps_on and driven() and not _told_dark:
 		_told_dark = true
 		driver.player.hint_changed.emit("F  Lamps")
+
+
+## What her metal mirrors is only as bright as the ground around her.
+func _show_shine() -> void:
+	var bright := (1.0 if _in_sun else 0.0) * (_base.daylight if _base != null else 1.0)
+	if is_equal_approx(bright, _shine):
+		return
+	_shine = bright
+	for coat: ShaderMaterial in _coats:
+		coat.set_shader_parameter(&"sunlit", bright)
 
 
 # Calling her back --------------------------------------------------------------------------

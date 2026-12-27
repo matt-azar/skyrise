@@ -71,21 +71,13 @@ func _ready() -> void:
 	_needle = pivot(HUB)
 	box(Vector3(0.003, NEEDLE, 0.002), Vector3(0, NEEDLE / 2.0, 0), "#d2571e r0.4 g0.4", _needle)
 	_knob = pivot(Vector3(-0.17, 0.845, FRONT))
-	_turning(_knob, 0.052)
-	_meter = MoonControlMeter.add(self, self, "SIGNAL", Vector3(0.24, 1.06, FRONT + 0.004), 0.058)
-	words("STILLWATER  RECEIVER  NO. 1", 0.014, Vector3(-0.17, 1.172, FRONT + 0.006), Color("2a2d2e"), "sign")
+	MoonControlParts.add(self, "big_knob", Vector3(0, 0, 0.004), _knob, 1.13)
+	_meter = MoonControlMeter.add(self, self, "SIGNAL", Vector3(0.27, 1.085, FRONT + 0.002), 0.055)
 	for i: int in 2: # The tape deck beside it.
-		var reel := pivot(Vector3(0.62 + i * 0.27, 1.02, FRONT - 0.002))
-		cylinder(0.115, 0.008, Vector3(0, 0, 0.004), "#b4b9bb r0.38 m0.75", reel).rotation.x = PI / 2.0
-		cylinder(0.092 if i == 0 else 0.066, 0.012, Vector3(0, 0, 0.014), "#4a2f22 r0.5", reel).rotation.x = PI / 2.0
-		for k: int in 3:
-			var hole := pivot(Vector3(0, 0, 0.0215), reel)
-			hole.rotation.z = TAU * k / 3.0
-			rounded(Vector3(0.03, 0.085, 0.003), 0.0014, Vector3(0, 0.062, 0), "#dfe2dc r0.4 m0.4", hole)
-		cylinder(0.021, 0.028, Vector3(0, 0, 0.014), "#dfe2dc r0.4 m0.4", reel).rotation.x = PI / 2.0
+		var reel := pivot(Vector3(0.625 + i * 0.27, 1.035, FRONT - 0.005))
+		MoonControlParts.add(self, "reel_%d" % (1 + i), Vector3.ZERO, reel, 0.88)
 		_reels.append(reel)
-	box(Vector3(0.22, 0.0022, 0.012), Vector3(0.755, 0.86, FRONT + 0.012), "#4a2f22 r0.5")
-	words("The landing, 3:17 PM. Keep this tape.", 0.026, Vector3(0.755, 1.165, FRONT + 0.008), Color("25356b"), "hand")
+	words("The landing, 3:17 PM. Keep this tape.", 0.026, Vector3(0.755, 1.172, FRONT - 0.003), Color("25356b"), "hand")
 	_make_key()
 	_static = loop("loop_radio_static", DIAL, -60.0, NEAR)
 	_whistle = loop("loop_radio_whistle", DIAL, -60.0, NEAR)
@@ -122,14 +114,14 @@ func use_key() -> void:
 	sent += 1
 	sound("moon_control_key", _guard.position)
 	_button.position.y -= 0.008
-	_on_air.mesh.surface_set_material(0, Blocks.material("#ff3018 g3"))
+	_on_air.mesh = MoonControlParts.mesh("red_on")
 	_carrier.play()
 	var tween := create_tween()
 	tween.tween_interval(1.5)
 	tween.tween_callback(func() -> void:
 		_carrier.stop()
 		_button.position.y += 0.008
-		_on_air.mesh.surface_set_material(0, Blocks.material("#4a1a12 r0.35"))
+		_on_air.mesh = MoonControlParts.mesh("red_off")
 		sound("moon_control_key", _guard.position, -6.0, 1.2))
 	tween.tween_interval(DELAY) # As long as it takes.
 	tween.tween_callback(_be_answered)
@@ -260,27 +252,14 @@ func _place_needle() -> void:
 	_knob.rotation.z = -tuned / 100.0 * TAU * 4.0
 
 
-func _turning(knob: Node3D, radius: float) -> void:
-	cylinder(radius * 1.12, 0.008, Vector3(0, 0, 0.004), "#b4b9bb r0.38 m0.75", knob).rotation.x = PI / 2.0
-	cylinder(radius, 0.034, Vector3(0, 0, 0.02), "#2a2d2e r0.6", knob).rotation.x = PI / 2.0
-	for i: int in 14:
-		var rib := pivot(Vector3(0, 0, 0.02), knob)
-		rib.rotation.z = TAU * i / 14.0
-		box(Vector3(0.006, 0.006, 0.033), Vector3(0, radius, 0), "#2a2d2e r0.6", rib)
-	cylinder(radius * 0.66, 0.002, Vector3(0, 0, 0.038), "#b4b9bb r0.38 m0.75", knob).rotation.x = PI / 2.0
-	box(Vector3(0.005, radius * 0.5, 0.003), Vector3(0, radius * 0.72, 0.0385), "#d2571e r0.5", knob)
-
-
 func _make_key() -> void:
 	var at := Vector3(-0.72, 0.745, 0.26)
-	rounded(Vector3(0.17, 0.05, 0.17), 0.012, at + Vector3(0, 0.025, 0), "#4f6256 r0.55")
-	_button = cylinder(0.03, 0.03, at + Vector3(0, 0.06, 0.01), "#c22a1a r0.35")
-	_guard = pivot(at + Vector3(0, 0.05, -0.05))
-	for side: float in [-1.0, 1.0]:
-		box(Vector3(0.006, 0.04, 0.11), Vector3(side * 0.045, 0.025, 0.055), "#d2571e r0.5", _guard)
-	box(Vector3(0.096, 0.006, 0.11), Vector3(0, 0.046, 0.055), "#d2571e r0.5", _guard)
-	box(Vector3(0.096, 0.046, 0.006), Vector3(0, 0.024, 0.11), "#d2571e r0.5", _guard)
-	_on_air = ball(0.013, at + Vector3(0.058, 0.053, -0.05), "#4a1a12 r0.35")
+	MoonControlParts.add(self, "transmit_base", at)
+	_button = MoonControlParts.add(self, "transmit_button", at + Vector3(0, 0.06, 0.01))
+	_guard = pivot(at + Vector3(0, 0.052, -0.05))
+	MoonControlParts.add(self, "transmit_guard", Vector3.ZERO, _guard)
+	_on_air = MoonControlParts.add(self, "red_off", at + Vector3(0.066, 0.05, -0.066))
+	_on_air.rotation.x = -PI / 2.0
 	_key = handle("Lift the guard", Vector3(0.18, 0.16, 0.18), at + Vector3(0, 0.07, 0), func(_who: Player) -> void: use_key())
 	_key.name = "Key"
 	# The notice leans on the wall behind it.

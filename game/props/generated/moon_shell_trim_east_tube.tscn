@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from f7a27ad4f101166573d61f93e52292ae as a97a6071afb57458f9c51846484ad056
+
+[ext_resource type="PackedScene" path="res://art/models/moon_shell/east_tube.glb" id="ext_1"]
+
+[node name="MoonShellTrimEastTube" type="StaticBody3D" unique_id=1494232734]
+
+[node name="EastTube0" parent="." unique_id=867217807 instance=ExtResource("ext_1")]

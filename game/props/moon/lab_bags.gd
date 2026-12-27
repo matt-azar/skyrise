@@ -13,7 +13,6 @@ func _ready() -> void:
 	_handle = handle("Take a sample bag and tongs", Vector3(0.6, 0.55, 0.3) if not outside else Vector3(0.8, 0.5, 0.46), Vector3(0, 1.35, 0.1) if not outside else Vector3(0, 0.95, 0), _use)
 	FloorManager.when_complete(_join)
 	if outside:
-		words("SAMPLES", 0.05, Vector3(0, 0.38, 0.223), Color("2a2d2e"), "sign")
 		MoonBase.outdoors(self)
 
 
@@ -23,7 +22,7 @@ func _join() -> void:
 		return
 	for i: int in 2:
 		var bag := _rocks.new_bag()
-		bag.position = Vector3(-0.2 + i * 0.4, 1.3, 0.08) if not outside else Vector3(-0.2 + i * 0.4, 0.72, 0)
+		bag.position = Vector3(-0.2 + i * 0.4, 1.25, 0.095) if not outside else Vector3(-0.2 + i * 0.4, 0.713, 0)
 		add_child(bag)
 		_bags.append(bag)
 	if outside:

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 987d7a39c635f9a6bb5014252bda8258 as 05739a1e323a4d71be0bcdfa0335a532
+
+[ext_resource type="Script" path="res://game/props/suburb/cupboard.gd" id="ext_1"]
+
+[node name="MoonLivingCookerOven" type="StaticBody3D" unique_id=1959433073]
+script = ExtResource("ext_1")

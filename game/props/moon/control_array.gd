@@ -14,7 +14,6 @@ var _motor: AudioStreamPlayer3D
 
 
 func _ready() -> void:
-	const METAL := "#b4b9bb r0.38 m0.75"
 	var glass := StandardMaterial3D.new()
 	glass.albedo_texture = _cells()
 	glass.uv1_scale = Vector3(3, 2, 1) # A box shows its texture in thirds and halves.
@@ -23,29 +22,17 @@ func _ready() -> void:
 	glass.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	for side: float in [-1.0, 1.0]:
 		var wing := pivot(Vector3(side * 3.1, HIGH, 0))
-		var back := box(Vector3(WING.x, 0.05, WING.y), Vector3.ZERO, "#c9cdd0 r0.3 m0.8", wing)
-		back.position.y = -0.03
+		MoonControlParts.add(self, "wing", Vector3.ZERO, wing, 1.0, "array")
 		var face := PlaneMesh.new()
-		face.size = WING - Vector2.ONE * 0.08
+		face.size = WING - Vector2.ONE * 0.06
 		var look := glass
 		look.uv1_scale = Vector3(1, 1, 1)
 		face.material = look
-		part(face, Vector3(0, 0.0, 0), wing)
-		for z: float in [-0.75, 0.75]:
-			cylinder(0.03, WING.x, Vector3(0, -0.085, z), METAL, wing).rotation.z = PI / 2.0
-		cylinder(0.07, WING.x + 0.2, Vector3(0, -0.12, 0), "#8fa392 r0.5", wing).rotation.z = PI / 2.0
+		part(face, Vector3(0, -0.004, 0), wing)
 		_wings.append(wing)
-	rounded(Vector3(0.36, 0.46, 0.26), 0.03, Vector3(0, 1.05, 0.2), "#e4e6e0 r0.55")
-	_dial = MoonControlMeter.add(self, self, "KW", Vector3(0, 1.17, 0.332), 0.07)
-	_wheel = pivot(Vector3(0, 0.92, 0.36))
-	var rim: Array[Vector3] = []
-	for i: int in 17:
-		rim.append(Vector3(cos(TAU * i / 16.0), sin(TAU * i / 16.0), 0) * 0.13)
-	tube(rim, 0.013, "#d2571e r0.5", _wheel)
-	for i: int in 3:
-		var spoke := pivot(Vector3.ZERO, _wheel)
-		spoke.rotation.z = TAU * i / 3.0
-		box(Vector3(0.014, 0.13, 0.01), Vector3(0, 0.065, 0), METAL, spoke)
+	_dial = MoonControlMeter.add(self, self, "KW", Vector3(0, 1.19, 0.336), 0.07)
+	_wheel = pivot(Vector3(0, 0.95, 0.345))
+	MoonControlParts.add(self, "wheel", Vector3.ZERO, _wheel, 1.0, "array")
 	handle("Tilt the panels", Vector3(0.44, 0.56, 0.4), Vector3(0, 1.0, 0.42), func(_who: Player) -> void:
 		if net != null:
 			net.tilt(fposmod(net.array_goal + 12.0, 96.0))
@@ -77,10 +64,10 @@ func _cells() -> ImageTexture:
 	var image := Image.create(size.x, size.y, true, Image.FORMAT_RGB8)
 	var dice := RandomNumberGenerator.new()
 	dice.seed = 11
-	image.fill(Color("c9cdd0"))
+	image.fill(Color("8f959c"))
 	for x: int in 26:
 		for y: int in 11:
-			image.fill_rect(Rect2i(x * 20 + 1, y * 20 + 1, 18, 18), Color("23262f").lerp(Color("15161d"), dice.randf()))
+			image.fill_rect(Rect2i(x * 20 + 1, y * 20 + 1, 18, 18), Color("1c2433").lerp(Color("0e1220"), dice.randf()))
 			for k: int in 3:
 				image.fill_rect(Rect2i(x * 20 + 5 + k * 5, y * 20 + 1, 1, 18), Color("5b5f68"))
 	image.generate_mipmaps()

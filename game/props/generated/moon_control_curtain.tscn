@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from 390b990de5cf89db30976a879c08e205 as e8318bcdfef36458f2f710ab852ab8c3
+
+[ext_resource type="PackedScene" path="res://art/models/moon_control/curtain.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/moon/control_curtain.gd" id="ext_2"]
+
+[node name="MoonControlCurtain" type="StaticBody3D" unique_id=71960324]
+script = ExtResource("ext_2")
+
+[node name="Curtain0" parent="." unique_id=1750818152 instance=ExtResource("ext_1")]
+
+[node name="cloth" parent="Curtain0" index="0" unique_id=1176854836]
+visible = false
+
+[editable path="Curtain0"]

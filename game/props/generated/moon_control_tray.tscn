@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from 17a64703ee73092e4f3cf565bf595b7c as bc01d57de6ed6c2a8b4301c5971d996a
+
+[ext_resource type="PackedScene" path="res://art/models/moon_control/tray.glb" id="ext_1"]
+
+[node name="MoonControlTray" type="StaticBody3D" unique_id=1358763886]
+
+[node name="Tray0" parent="." unique_id=1284061074 instance=ExtResource("ext_1")]

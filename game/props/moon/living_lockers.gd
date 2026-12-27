@@ -24,13 +24,8 @@ func _ready() -> void:
 	for i: int in 7:
 		var x := (3 - i) * WIDE
 		var hinge := pivot(Vector3(x - WIDE / 2.0 + 0.012, 1.02, 0.2))
-		rounded(Vector3(WIDE - 0.024, 1.8, 0.02), 0.008, Vector3(WIDE / 2.0 - 0.012, 0, 0), "#8fa392 r0.5", hinge)
-		for slot: int in 4:
-			box(Vector3(0.22, 0.008, 0.002), Vector3(WIDE / 2.0 - 0.012, 0.76 - slot * 0.024, 0.0105), "#2a2d2e r0.8", hinge)
-		rounded(Vector3(0.022, 0.13, 0.024), 0.008, Vector3(WIDE - 0.07, 0.0, 0.02), "#d2571e r0.4", hinge)
-		box(Vector3(0.27, 0.045, 0.002), Vector3(WIDE / 2.0 - 0.012, 0.56, 0.0105), "#e9ebe5 r0.5", hinge)
-		words(MoonLivingKit.CREW[i] if i < 6 else "SPARE", 0.026, Vector3(WIDE / 2.0 - 0.012, 0.56, 0.0125), Color("23302a"), "sign", hinge)
-		MoonLivingKit.Squash.parts(hinge)
+		part(MoonLivingKit.piece("parts_bunks", "locker_door"), Vector3.ZERO, hinge)
+		words(MoonLivingKit.CREW[i] if i < 6 else "SPARE", 0.026, Vector3(WIDE / 2.0 - 0.012, 0.56, 0.0128), Color("23302a"), "sign", hinge)
 		_doors.append(hinge)
 		_open.append(false)
 		_uses.append(handle("Open the locker", Vector3(WIDE - 0.03, 1.75, 0.04), Vector3(WIDE / 2.0 - 0.012, 0, 0), func(_player: Player) -> void: _turn(i), hinge))
@@ -69,7 +64,6 @@ func _place(what: String, at: Vector3, turn := 0.0) -> void:
 
 
 func _fill(i: int, x: float) -> void:
-	cylinder(0.009, WIDE - 0.03, Vector3(x, 1.7, 0), "#b4b9bb r0.3 m0.8").rotation.z = PI / 2.0
 	match i:
 		0:
 			_garment(x, "jacket", "#23303e")

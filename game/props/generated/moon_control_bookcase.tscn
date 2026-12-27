@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from 560aa679d3ca50d3fa578cb36842e971 as 2eddc5247c839ace66e2f09c82e9ba7c
+
+[ext_resource type="PackedScene" path="res://art/models/moon_control/bookcase.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(2.1, 0.98, 0.3)
+
+[node name="MoonControlBookcase" type="StaticBody3D" unique_id=1271547765]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, 0)
+shape = SubResource("box_1")
+
+[node name="Bookcase1" parent="." unique_id=2045928058 instance=ExtResource("ext_1")]

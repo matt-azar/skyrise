@@ -1,8 +1,9 @@
 class_name MoonSuitsHelmet
 extends MoonSuitsProp
-## What it is like inside the suit: the helmet's rim, breathing, a fan, a small readout, a lamp,
+## What it is like inside the suit: the edge of its visor, breathing, a fan, a small readout, a lamp,
 ## and the wearer's own shadow on the ground. Nothing here runs out.
 
+const VISOR := "res://art/textures/moon_suit/visor.webp" # Made by tools/moon/models/suits_visor.py
 const LAMP := &"helmet_lamp"
 const CALM := 4.6 # Seconds for one breath at rest, and after running.
 const HARD := 1.9
@@ -15,7 +16,7 @@ var effort := 0.0
 var _base: MoonBase
 var _player: Player
 var _glass: CanvasLayer
-var _rim: MeshInstance2D
+var _rim: TextureRect
 var _panel: Control
 var _heat: Label
 var _air: Label
@@ -103,7 +104,11 @@ func _make_glass() -> void:
 	_glass.layer = 0
 	_glass.hide()
 	add_child(_glass)
-	_rim = MeshInstance2D.new()
+	_rim = TextureRect.new()
+	_rim.texture = load(VISOR) as Texture2D
+	_rim.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_rim.stretch_mode = TextureRect.STRETCH_SCALE
+	_rim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_glass.add_child(_rim)
 	_panel = Control.new()
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -125,39 +130,11 @@ func _word(row: int, text: String) -> Label:
 	return label
 
 
-## A frame that covers the corners and lets the rest be. It is only drawn where it is.
+## The picture of the visor's edge covers the corners and lets the rest be.
 func _shape_rim() -> void:
 	var size := get_viewport().get_visible_rect().size
-	var middle := size / 2.0
-	var bands: Array[Array] = [ # How far out, and its color
-		[0.93, Color(0, 0, 0, 0.0)], [0.99, Color(0, 0, 0, 0.34)], [1.0, Color("4a5150")], [1.008, Color("aeb5b4")], [1.02, Color("727a78")], [1.032, Color("2c3130")], [1.07, Color("151817")], [1.7, Color("0a0c0c")]]
-	const AROUND := 72
-	var points := PackedVector2Array()
-	var colors := PackedColorArray()
-	var order := PackedInt32Array()
-	for band: Array in bands:
-		for i: int in AROUND:
-			var a := TAU * i / AROUND
-			var way := Vector2(cos(a), sin(a))
-			var reach := pow(pow(absf(way.x), 3.0) + pow(absf(way.y), 3.0), -1.0 / 3.0) # Between an oval and a box
-			points.append(middle + way * reach * Vector2(middle.x * 1.045, middle.y * 1.07) * float(band[0]))
-			var tint: Color = band[1]
-			if tint.a == 1.0:
-				tint = tint.darkened(0.35 * maxf(way.y, 0.0)) # Lit from above
-			colors.append(tint)
-	for b: int in bands.size() - 1:
-		for i: int in AROUND:
-			var p := b * AROUND + i
-			var q := b * AROUND + (i + 1) % AROUND
-			order.append_array([p, q, p + AROUND, q, q + AROUND, p + AROUND])
-	var surface := []
-	surface.resize(Mesh.ARRAY_MAX)
-	surface[Mesh.ARRAY_VERTEX] = points
-	surface[Mesh.ARRAY_COLOR] = colors
-	surface[Mesh.ARRAY_INDEX] = order
-	var made := ArrayMesh.new()
-	made.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, surface)
-	_rim.mesh = made
+	_rim.position = -size * 0.004
+	_rim.size = size * 1.008
 	_panel.position = Vector2(size.x * 0.075, size.y * 0.80)
 
 

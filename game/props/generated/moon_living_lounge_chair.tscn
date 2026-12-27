@@ -1,0 +1,32 @@
+[gd_scene format=3]
+; built from 64a70fed753a562e2e462d7013d6bf24 as 4bb6c22d5400ce4372e5f5da6295f9b8
+
+[ext_resource type="PackedScene" path="res://art/models/moon_living/lounge_chair.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.7, 0.4, 0.6)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.62, 0.9, 0.14)
+
+[node name="MoonLivingLoungeChair" type="StaticBody3D" unique_id=953158215]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -0.4)
+shape = SubResource("box_2")
+
+[node name="LoungeChair2" parent="." unique_id=389249381 instance=ExtResource("ext_1")]
+
+[node name="Seat1" type="Area3D" parent="." unique_id=1282407808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0.06)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(0.6, 0.86, 0.66)
+prompt = "Sit down"

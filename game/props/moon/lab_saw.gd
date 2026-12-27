@@ -19,24 +19,9 @@ var _is_busy := false
 
 func _ready() -> void:
 	_blade = pivot(BLADE)
-	cylinder(0.15, 0.004, Vector3.ZERO, "#c3c8ca r0.2 m0.9", _blade).rotation.z = PI / 2.0
-	cylinder(0.04, 0.02, Vector3.ZERO, "#8b9194 r0.4 m0.7", _blade).rotation.z = PI / 2.0
-	for i: int in 6: # Seen turning only by these.
-		var hole := cylinder(0.012, 0.006, Vector3(0, cos(TAU * i / 6.0), sin(TAU * i / 6.0)) * 0.095, "#2a2d2e r0.7", _blade)
-		hole.rotation.z = PI / 2.0
-	tube([Vector3(-0.13, 0.29, -0.02), Vector3(0.05, 0.29, -0.02)], 0.014, "#8b9194 r0.4 m0.7")
-	# The guard over the top of the blade.
-	for side: float in [-1.0, 1.0]:
-		var half := PackedVector2Array([Vector2(-0.175, 0.02), Vector2(-0.16, 0.09), Vector2(-0.11, 0.145), Vector2(0, 0.175), Vector2(0.11, 0.145), Vector2(0.16, 0.09), Vector2(0.175, 0.02)])
-		var guard := part(Shapes.prism(half, 0.006, Blocks.material("#d2571e r0.5")), BLADE + Vector3(side * 0.022, 0, 0))
-		guard.rotation.y = PI / 2.0
+	part(MoonLabParts.of("saw", "Blade"), Vector3.ZERO, _blade)
 	_carriage = pivot(CARRIAGE)
-	rounded(Vector3(0.26, 0.022, 0.2), 0.005, Vector3(0.0, 0, 0), "#8b9194 r0.4 m0.7", _carriage)
-	rounded(Vector3(0.03, 0.09, 0.14), 0.006, Vector3(0.115, 0.05, 0), "#8b9194 r0.4 m0.7", _carriage)
-	cylinder(0.009, 0.1, Vector3(0.15, 0.06, 0), "#b4b9bb r0.38 m0.75", _carriage).rotation.z = PI / 2.0
-	cylinder(0.026, 0.018, Vector3(0.2, 0.06, 0), "#101112 r0.5", _carriage).rotation.z = PI / 2.0
-	words("DIAMOND SAW", 0.028, Vector3(-0.22, 0.05, 0.262), Color("2a2d2e"), "sign")
-	words("KEEP HANDS CLEAR", 0.013, Vector3(-0.22, 0.022, 0.262), Color("a8371f"), "typed")
+	part(MoonLabParts.of("saw", "Carriage"), Vector3.ZERO, _carriage)
 	_spray = CPUParticles3D.new()
 	_spray.emitting = false
 	_spray.amount = 40

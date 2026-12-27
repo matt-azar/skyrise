@@ -2,6 +2,7 @@ class_name MoonLabRocks
 extends Prop
 ## The fourteen special rocks: where each lies, who has it, whether it is cut, and what it looks like.
 ## The bench, the case and the machines all ask here. The rocks are listed in tools/floors/moon_lab.py.
+## Most of them are scans of real lunar samples, art/models/moon_sample_<id>.
 ##
 ## Whatever was found and left lying about is on the sorting table the next time the floor is entered.
 
@@ -12,6 +13,8 @@ signal hands_changed
 
 const GROUP := &"moon_lab_rocks"
 const DATA := "res://data/moon/moon_lab.json"
+const SCAN := "res://art/models/moon_sample_%s/moon_sample_%s.gltf"
+const STONES: Array[String] = ["basalt", "breccia", "bubbles", "anorthosite", "melt", "ilmenite", "troctolite", "hot"]
 const BAG := &"moon_sample_bag"
 const BAG_HOLDS := 6
 const SIZE := 0.24 # How big a rock is across.
@@ -30,6 +33,7 @@ var slides: Array[String] = []
 
 var _lying: Dictionary[String, Node3D] = {}
 var _meshes: Dictionary[String, Mesh] = {}
+var _photos: Dictionary[String, Texture2D] = {}
 var _looks: Dictionary[String, ShaderMaterial] = {}
 var _wait := 0.0
 var _carried := ""
@@ -46,8 +50,12 @@ func prepare() -> void:
 		kinds[rock.id] = rock
 		where[rock.id] = OUT
 		is_cut[rock.id] = bool((rock.look as Dictionary).get("cut", false))
+		var shape := String((rock.look as Dictionary).shape)
+		if shape == "jar":
+			continue
+		var scan: Array = [] if shape == "drop" else _scan(rock.id)
 		for sawn: bool in [false, true]:
-			_meshes["%s/%s" % [rock.id, sawn]] = _shape(rock.id, sawn)
+			_meshes["%s/%s" % [rock.id, sawn]] = _drop(sawn) if shape == "drop" else _rock(scan, sawn)
 
 
 func _enter_tree() -> void:
@@ -183,11 +191,8 @@ func give(player: Player, id: String) -> bool:
 func new_bag() -> Held:
 	var item := Held.new(BAG, "Sample bag and tongs", Vector3(0.3, 0.3, 0.16))
 	item.data["rocks"] = []
-	var bag := Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.1, 0), Vector2(0.12, 0.02), Vector2(0.125, 0.16), Vector2(0.115, 0.25), Vector2(0.105, 0.25), Vector2(0.1, 0.12)]), Blocks.material("#d8dad4 r0.85"), 20, Vector2(1.0, 0.62))
-	_part(item, bag, 0.0)
-	_part(item, Shapes.lathe(PackedVector2Array([Vector2(0.118, 0), Vector2(0.124, 0.005), Vector2(0.124, 0.025), Vector2(0.118, 0.03)]), Blocks.material("#d2571e r0.5"), 20, Vector2(1.0, 0.62)), 0.222)
-	for side: float in [-1.0, 1.0]:
-		_part(item, Shapes.tube(PackedVector3Array([Vector3(0.17, 0.44, 0), Vector3(0.17 + side * 0.012, 0.2, -0.04), Vector3(0.17 + side * 0.028, -0.02, -0.1), Vector3(0.17 + side * 0.006, -0.1, -0.13)]), 0.005, Blocks.material("#b4b9bb r0.38 m0.75"), 6), 0.0)
+	_part(item, MoonLabParts.of("sample_bags", "Bag"), 0.0)
+	_part(item, MoonLabParts.of("sample_bags", "Tongs"), 0.0)
 	var inside := Node3D.new()
 	inside.name = "Inside"
 	item.add_child(inside)
@@ -322,6 +327,11 @@ func _look(id: String) -> ShaderMaterial:
 		made.shader = preload("lab_rock.gdshader")
 		made.set_shader_parameter(&"base", Color(String(look.base)))
 		made.set_shader_parameter(&"second", Color(String(look.second)))
+		if _photos.has(id):
+			made.set_shader_parameter(&"photo", _photos[id])
+			made.set_shader_parameter(&"real", 1.0)
+			made.set_shader_parameter(&"tint", float(look.get("tint", 0.3)))
+			made.set_shader_parameter(&"mean", float(look.get("mean", 0.3)))
 		for key: String in ["clasts", "size", "holes", "gloss", "metal", "iron"]:
 			made.set_shader_parameter(key, float(look.get(key, 0.0)))
 		made.set_shader_parameter(&"sawn", SAWN)
@@ -338,62 +348,83 @@ func _part(parent: Node3D, mesh: Mesh, y: float) -> MeshInstance3D:
 	return made
 
 
-## A stone with corners knocked off, or with a slice sawn off at +X.
-func _shape(id: String, sawn: bool) -> Mesh:
-	var look: Dictionary = kinds[id].look
-	var shape: String = look.shape
-	if shape == "jar":
-		return null
-	var dice := RandomNumberGenerator.new()
-	dice.seed = hash(id)
-	var rough := FastNoiseLite.new()
-	rough.seed = dice.randi() % 1000
-	rough.frequency = 1.6
-	rough.fractal_octaves = 4
-	var squash := Vector3(1.0, 0.72, 0.84)
-	var cuts: Array[Plane] = []
-	match shape:
-		"slab":
-			squash = Vector3(1.05, 0.4, 0.9)
-			cuts.append(Plane(Vector3.UP, 0.62))
-		"drop":
-			squash = Vector3(0.62, 0.62, 0.62)
-	if shape != "drop":
-		for i: int in 9:
-			cuts.append(Plane(Vector3(dice.randfn(), dice.randfn() * 0.6, dice.randfn()).normalized(), dice.randf_range(0.6, 0.92)))
-	const ROWS := 18
-	const SIDES := 30
+## Reads a scan: its points with the middle at zero and the longest side along x, and keeps its photograph.
+func _scan(id: String) -> Array:
+	var whole := (load(SCAN % [id, id]) as PackedScene).instantiate()
+	var found_in := (whole.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).mesh
+	var arrays := Shapes.arrays_of(found_in)
+	_photos[id] = (found_in.surface_get_material(0) as BaseMaterial3D).albedo_texture
+	whole.free()
+	var box := found_in.get_aabb()
+	var turn := Basis.IDENTITY
+	if box.size.y > maxf(box.size.x, box.size.z): # Lay it down.
+		turn = Basis(Vector3.FORWARD, PI / 2.0)
+	elif box.size.z > box.size.x:
+		turn = Basis(Vector3.UP, PI / 2.0)
+	var points := arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array
+	var normals := arrays[Mesh.ARRAY_NORMAL] as PackedVector3Array
+	var by := SIZE / box.get_longest_axis_size()
+	for i: int in points.size():
+		points[i] = turn * (points[i] - box.get_center()) * by
+		normals[i] = turn * normals[i]
+	var made: Array = []
+	made.resize(Mesh.ARRAY_MAX)
+	made[Mesh.ARRAY_VERTEX] = points
+	made[Mesh.ARRAY_NORMAL] = normals
+	made[Mesh.ARRAY_TEX_UV] = arrays[Mesh.ARRAY_TEX_UV]
+	made[Mesh.ARRAY_INDEX] = arrays[Mesh.ARRAY_INDEX]
+	return made
+
+
+## The scan, whole or with a slice sawn off at +X. The shader makes the cut face flat.
+func _rock(scan: Array, sawn: bool) -> Mesh:
+	var arrays := scan.duplicate()
+	if sawn:
+		var points := (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).duplicate()
+		for i: int in points.size():
+			points[i].x = minf(points[i].x, SAWN)
+		arrays[Mesh.ARRAY_VERTEX] = points
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return mesh
+
+
+## A small stone for a drawer or a tray, `across` meters big, standing on its origin.
+func stone(n: int, across: float) -> Node3D:
+	var id := STONES[n % STONES.size()]
+	var holder := Node3D.new()
+	var mesh := _meshes[id + "/false"]
+	_part(holder, mesh, -mesh.get_aabb().position.y).material_override = _look(id)
+	holder.scale = Vector3.ONE * across / SIZE
+	return holder
+
+
+## The teardrop of glass, lying down.
+func _drop(sawn: bool) -> Mesh:
+	const ROWS := 24
+	const SIDES := 32
 	var points: Array[PackedVector3Array] = []
 	for r: int in ROWS + 1:
 		var ring := PackedVector3Array()
 		var up := PI * r / ROWS
 		for s: int in SIDES:
 			var way := Vector3(sin(up) * cos(TAU * s / SIDES), cos(up), sin(up) * sin(TAU * s / SIDES))
-			var q := way
-			if shape == "drop":
-				q = Vector3(way.x * (1.0 - 0.75 * smoothstep(-0.2, 1.0, way.y)), way.y * (1.0 + 0.9 * maxf(way.y, 0.0)), way.z * (1.0 - 0.75 * smoothstep(-0.2, 1.0, way.y)))
-				q = Vector3(q.y, q.x, q.z) # Lying down.
-			else:
-				q *= 1.0 + 0.32 * rough.get_noise_3dv(way) + 0.12 * rough.get_noise_3dv(way * 3.5)
-				for plane: Plane in cuts:
-					var over := plane.distance_to(q)
-					if over > 0.0:
-						q -= plane.normal * over * 0.92
-			q = q * squash * SIZE / 2.0
+			var thin := 1.0 - 0.75 * smoothstep(-0.2, 1.0, way.y)
+			var q := Vector3(way.y * (1.0 + 0.9 * maxf(way.y, 0.0)), way.x * thin, way.z * thin) * 0.62 * SIZE / 2.0
 			if sawn:
 				q.x = minf(q.x, SAWN)
 			ring.append(q)
 		points.append(ring)
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	tool.set_smooth_group(0 if shape == "drop" and not sawn else -1)
+	tool.set_smooth_group(0 if not sawn else -1)
 	for r: int in ROWS:
 		for s: int in SIDES:
 			var a := points[r][s]
 			var b := points[r][(s + 1) % SIDES]
 			var c := points[r + 1][s]
 			var d := points[r + 1][(s + 1) % SIDES]
-			for corner: Vector3 in [a, c, b, b, c, d]:
+			for corner: Vector3 in [a, b, c, b, d, c]:
 				tool.add_vertex(corner)
 	tool.generate_normals()
 	return tool.commit()

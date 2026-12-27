@@ -65,10 +65,10 @@ func _ready() -> void:
 	_red_look = StandardMaterial3D.new()
 	_red_look.emission_enabled = true
 	_red_look.emission = Color("ff5a20")
-	for x: float in [-0.1, 5.4]:
-		rounded(Vector3(0.36, 0.06, 1.3), 0.02, Vector3(x, 2.87, 2.92), ALUMINUM)
-		box(Vector3(0.30, 0.012, 1.22), Vector3(x, 2.836, 2.92), PANEL).material_override = _panel
-		var light := lamp(Vector3(x, 2.5, 2.92), Color("f0f5ee"), 1.5, 7.0)
+	for z: float in [1.52, 4.32]:
+		rounded(Vector3(1.3, 0.06, 0.36), 0.02, Vector3(2.85, 2.87, z), ALUMINUM)
+		box(Vector3(1.22, 0.012, 0.30), Vector3(2.85, 2.836, z), PANEL).material_override = _panel
+		var light := lamp(Vector3(2.85, 2.5, z), Color("f0f5ee"), 1.5, 7.0)
 		_lamps.append(light)
 	rounded(Vector3(0.2, 0.1, 0.12), 0.03, Vector3(-1.2, 2.3, 0.06), ALUMINUM)
 	ball(0.055, Vector3(-1.2, 2.25, 0.12), PANEL).material_override = _red_look

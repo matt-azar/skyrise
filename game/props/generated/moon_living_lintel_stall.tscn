@@ -1,0 +1,23 @@
+[gd_scene format=3]
+; built from 0915ba1b19b47a1fa089281be5889489 as 7fd441c608f2c0f9cd1fe7c74f96c9d5
+
+[ext_resource type="Material" path="res://art/materials/moon_wall.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(14, 35)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(1, 0.95, 0.078)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(1, 0.95, 0.078)
+
+[node name="MoonLivingLintelStall" type="StaticBody3D" unique_id=1916553630]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.425, 0)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.425, 0)
+shape = SubResource("box_2")

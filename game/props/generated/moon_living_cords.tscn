@@ -1,7 +1,10 @@
 [gd_scene format=3]
-; built from c3a52cde0886b78c0872142e8efd47e6 as 2628981dd87954ead8ec34075948a829
+; built from c2a33a041488e90f34002ba74953a070 as 6c2a0642d0aca897683851c08b5a1db3
 
-[ext_resource type="Script" path="res://game/props/moon/living_cords.gd" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/moon_living/cords.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/moon/living_cords.gd" id="ext_2"]
 
 [node name="MoonLivingCords" type="StaticBody3D" unique_id=480648241]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
+
+[node name="Cords0" parent="." unique_id=903557005 instance=ExtResource("ext_1")]

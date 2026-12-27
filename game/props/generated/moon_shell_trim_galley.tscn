@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from fb451f76b065aa42a8bb4a8ce33ca8de as 30c4105c30a7881285931f36bb91e29f
+
+[ext_resource type="PackedScene" path="res://art/models/moon_shell/galley.glb" id="ext_1"]
+
+[node name="MoonShellTrimGalley" type="StaticBody3D" unique_id=1128475295]
+
+[node name="Galley0" parent="." unique_id=68778352 instance=ExtResource("ext_1")]

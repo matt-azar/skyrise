@@ -1,7 +1,10 @@
 [gd_scene format=3]
-; built from 4d3eca879082a590508c0314ee2a4105 as cc8d75dc5d3e09cf227299c1d09837db
+; built from 58beaf33b39cd6c105bba19178b4b199 as 1d2b197853246628040e1e6a6d02e2c1
 
-[ext_resource type="Script" path="res://game/props/moon/control_clocks.gd" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/moon_control/clocks.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/moon/control_clocks.gd" id="ext_2"]
 
 [node name="MoonControlClocks" type="StaticBody3D" unique_id=1553187629]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
+
+[node name="Clocks0" parent="." unique_id=1779087409 instance=ExtResource("ext_1")]

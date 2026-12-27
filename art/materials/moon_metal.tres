@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/moon_shell/metal_color.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/moon_shell/metal_normal.png" id="2"]
+[ext_resource type="Texture2D" path="res://art/textures/moon_shell/metal_rough.png" id="3"]
+
+[resource]
+resource_name = "moon_metal"
+albedo_color = Color(1.000, 1.000, 1.000, 1)
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1")
+metallic = 0.55
+roughness = 0.5
+roughness_texture = ExtResource("3")
+roughness_texture_channel = 0
+normal_enabled = true
+normal_scale = 0.3
+normal_texture = ExtResource("2")
+uv1_scale = Vector3(2.5, 2.5, 2.5)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 6.0

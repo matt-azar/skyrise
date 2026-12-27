@@ -2,7 +2,7 @@ extends Prop
 ## Dr. Achterberg's scale, with one dial for the weight here and one for the weight on Earth. Stand on it.
 ## The base and post are in the data.
 
-const DIAL := Vector3(0, 1.34, -0.2)
+const DIAL := Vector3(0, 1.34, -0.185) # Its faces are 25 mm in front of this.
 const POUNDS := 170.0
 
 var _needles: Array[Node3D] = []
@@ -14,11 +14,9 @@ var _plate: MeshInstance3D
 
 
 func _ready() -> void:
-	_plate = rounded(Vector3(0.36, 0.03, 0.36), 0.012, Vector3(0, 0.085, 0.06), "#2a2d2e r0.9")
+	_plate = part(MoonLivingKit.piece("scale_plate", "plate"), Vector3(0, 0.085, 0.06))
 	for i: int in 2:
 		var at := DIAL + Vector3(-0.115 + i * 0.23, 0, 0)
-		cylinder(0.105, 0.05, at, "#e9ebe5 r0.4").rotation.x = PI / 2.0
-		cylinder(0.094, 0.002, at + Vector3(0, 0, 0.0255), "#f4f0e2 r0.6").rotation.x = PI / 2.0
 		for tick: int in 11:
 			var angle := lerpf(2.3, -2.3, tick / 10.0)
 			var mark := box(Vector3(0.0025, 0.012, 0.001), at + Vector3(-sin(angle), cos(angle), 0) * 0.083 + Vector3(0, 0, 0.027), "#22262a r0.6")
@@ -31,7 +29,7 @@ func _ready() -> void:
 		box(Vector3(0.003, 0.075, 0.001), Vector3(0, 0.03, 0), "#d2571e r0.4", needle)
 		cylinder(0.008, 0.004, Vector3.ZERO, "#2a2d2e r0.4", needle).rotation.x = PI / 2.0
 		_needles.append(needle)
-	MoonLivingKit.Squash.parts(self, [_plate, $Box1, $Box2]) # The boxes have baked light.
+	MoonLivingKit.Squash.parts(self, [_plate])
 	var feet := Area3D.new()
 	feet.collision_layer = 0
 	feet.collision_mask = 4 # The player's.

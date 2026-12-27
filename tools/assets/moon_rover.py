@@ -5,7 +5,8 @@
 
 It writes art/textures/moon_rover/chart.png, from the heights that tools/moon/terrain.py made, panel.png,
 the face of the instrument panel, whose dots MoonRoverPanel counts in, and
-data/moon/moon_rover.json: the course's gates, each [x, z, x and z of the way through].
+wear.png, wire.png, web_normal.png and quilt_normal.png for the
+materials in art/materials/moon_rover_*.tres, and data/moon/moon_rover.json: the course's gates, each [x, z, x and z of the way through].
 """
 import json
 import math
@@ -134,6 +135,57 @@ def panel():
     img.resize((w, h), Image.LANCZOS).save(R / "art/textures/moon_rover/panel.png")
 
 
+def leaning(high, strength):
+    """A normal map of a repeating height, as red and green from 0 to 1."""
+    dx = (np.roll(high, -1, 1) - np.roll(high, 1, 1)) * strength
+    dy = (np.roll(high, -1, 0) - np.roll(high, 1, 0)) * strength
+    long = np.sqrt(dx * dx + dy * dy + 1)
+    return -dx / long * 0.5 + 0.5, dy / long * 0.5 + 0.5, 1 / long * 0.5 + 0.5
+
+
+def surfaces():
+    """Smudged paint, woven wire, webbing and quilted cloth. All repeat."""
+    n = 512
+    dice = np.random.default_rng(69)
+    y, x = np.mgrid[0:n, 0:n] / n
+    out = R / "art/textures/moon_rover"
+    save = lambda name, *parts: Image.fromarray((np.clip(np.stack(parts, -1), 0, 1) * 255).astype(np.uint8)).save(out / name, optimize=True)
+    def cloudy(size):
+        q = ndimage.gaussian_filter(dice.standard_normal((n, n)), size, mode="wrap")
+        return q / q.std()
+    smudge = 0.5 + 0.13 * cloudy(28) + 0.10 * cloudy(9) + 0.05 * cloudy(2.5)
+    grain = 0.5 + 0.12 * cloudy(1.0) + 0.14 * cloudy(16)
+    scratches = np.zeros((n, n))
+    for _ in range(150):
+        a, long = dice.uniform(0, 2 * np.pi), int(dice.uniform(12, 90))
+        at = dice.uniform(0, n, 2)[:, None] + np.outer((np.sin(a), np.cos(a)), np.arange(0, long, 0.5)) + np.sin(np.arange(0, long, 0.5) / 30) * 2
+        scratches[at[0].astype(int) % n, at[1].astype(int) % n] = dice.uniform(0.3, 1)
+    save("wear.png", smudge, grain, ndimage.gaussian_filter(scratches, 0.6, mode="wrap") * 1.6)
+    # Wire at 45 degrees both ways, over and under. A repeat is 8 wires.
+    k = 8
+    a, b = (x + y) * k, (x - y) * k
+    da, db = np.abs((a + 0.5) % 1 - 0.5), np.abs((b + 0.5) % 1 - 0.5)
+    wide = 0.17
+    over = np.where((np.floor(a + 0.5) + np.floor(b + 0.5)) % 2 == 0, 1, -1)
+    round_ = lambda d: np.sqrt(np.clip(1 - (d / wide) ** 2, 0, 1))
+    high_a, high_b = np.where(da < wide, round_(da) + 0.35 * over * np.cos(np.pi * db), 0), np.where(db < wide, round_(db) - 0.35 * over * np.cos(np.pi * db * 0), 0)
+    high = np.maximum(high_a, high_b)
+    near = np.clip(1 - np.minimum(da, db) / wide * 0.55, 0, 1)
+    red, green, _ = leaning(ndimage.gaussian_filter(high, 0.8, mode="wrap"), 4.0)
+    save("wire.png", red, green, near)
+    # Webbing: a herringbone of thick thread.
+    zig = np.abs((x * 4) % 1 - 0.5) * 2
+    thread = 0.5 + 0.5 * np.sin(2 * np.pi * (y * 24 + zig * 3))
+    save("web_normal.png", *leaning(ndimage.gaussian_filter(thread, 1.2, mode="wrap") + 0.05 * cloudy(1.2), 2.2))
+    # Quilting: squares sewn through, with cloth between that never lies quite flat.
+    u, v = np.abs((x * 4) % 1 - 0.5) * 2, np.abs((y * 4) % 1 - 0.5) * 2
+    puff = (1 - u ** 6) ** 0.5 * (1 - v ** 6) ** 0.5
+    stitch = np.where((np.maximum(u, v) > 0.965) & ((np.sin((x + y) * 2 * np.pi * 40)) > -0.3), -0.10, 0)
+    creased = 0.045 * cloudy(5) * (0.4 + np.maximum(u, v)) + 0.02 * cloudy(2)
+    knit = 0.012 * np.sin(2 * np.pi * x * 128) * np.sin(2 * np.pi * y * 128)
+    save("quilt_normal.png", *leaning(ndimage.gaussian_filter(puff + stitch + creased, 1.0, mode="wrap") + knit, 6.5))
+
+
 def main():
     h = np.frombuffer(zlib.decompress((R / "data/moon/near.bin").read_bytes()), "<f4").reshape(N, N)
     path = course()
@@ -147,6 +199,7 @@ def main():
     (R / "data/moon/moon_rover.json").write_text('{\n  "meters": %d,\n  "gates": [\n    %s\n  ]\n}\n' % (len(path), ",\n    ".join(map(json.dumps, gates))))
     chart(h, path, gates)
     panel()
+    surfaces()
     rocks = json.loads((R / "data/moon/rocks.json").read_text())["rocks"]
     near = [(q[:3], round(float(np.min(np.hypot(*(path - q[:2]).T))), 1)) for q in rocks if q[2] > 0.45 and np.min(np.hypot(*(path - q[:2]).T)) < 3]
     y = ndimage.map_coordinates(h, [path[:, 1] / CELL + N // 2, path[:, 0] / CELL + N // 2], order=1)

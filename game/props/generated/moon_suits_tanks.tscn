@@ -1,0 +1,17 @@
+[gd_scene format=3]
+; built from 5de9b5abf9a6596dcfdce82493467066 as ba635f968104a53af5e070beb729f294
+
+[ext_resource type="PackedScene" path="res://art/models/moon_works/tanks.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.15, 1.9, 0.55)
+
+[node name="MoonSuitsTanks" type="StaticBody3D" unique_id=1044190374]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.32)
+shape = SubResource("box_1")
+
+[node name="Tanks1" parent="." unique_id=1552119668 instance=ExtResource("ext_1")]
+
+[editable path="Tanks1"]

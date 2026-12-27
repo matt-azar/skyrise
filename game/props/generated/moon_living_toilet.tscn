@@ -1,0 +1,60 @@
+[gd_scene format=3]
+; built from 0445dbca839df236bc0ccee1622d8033 as b0faedbf271b101031bf4a1956732754
+
+[ext_resource type="PackedScene" path="res://art/models/suburb_bathroom/bathroom.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/toilet.gd" id="ext_3"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.4, 0.4, 0.7)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.44, 0.8, 0.2)
+
+[node name="MoonLivingToilet" type="StaticBody3D" unique_id=1493993031]
+script = ExtResource("ext_3")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -0.2)
+shape = SubResource("box_2")
+
+[node name="Bathroom2" parent="." unique_id=156467440 instance=ExtResource("ext_1")]
+
+[node name="basin" parent="Bathroom2" index="0" unique_id=978630159]
+visible = false
+
+[node name="bath" parent="Bathroom2" index="1" unique_id=1070859681]
+visible = false
+
+[node name="cabinet" parent="Bathroom2" index="2" unique_id=1847664504]
+visible = false
+
+[node name="cabinet_door" parent="Bathroom2" index="3" unique_id=1502043947]
+visible = false
+
+[node name="cabinet_mirror" parent="Bathroom2" index="4" unique_id=1836016754]
+visible = false
+
+[node name="kitchen_tap" parent="Bathroom2" index="5" unique_id=1953453612]
+visible = false
+
+[node name="linen" parent="Bathroom2" index="6" unique_id=990771288]
+visible = false
+
+[node name="tap" parent="Bathroom2" index="7" unique_id=878448295]
+visible = false
+
+[node name="Seat1" type="Area3D" parent="." unique_id=1282407808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0.14)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(0.42, 0.45, 0.45)
+prompt = "Sit down"
+
+[editable path="Bathroom2"]

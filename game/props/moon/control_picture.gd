@@ -11,7 +11,7 @@ extends Prop
 func _ready() -> void:
 	for side: Array in [[Vector3(width + 0.05, 0.022, 0.028), Vector3(0, height / 2.0 + 0.012, 0.014)], [Vector3(width + 0.05, 0.022, 0.028), Vector3(0, -height / 2.0 - 0.012, 0.014)],
 			[Vector3(0.022, height + 0.004, 0.028), Vector3(width / 2.0 + 0.012, 0, 0.014)], [Vector3(0.022, height + 0.004, 0.028), Vector3(-width / 2.0 - 0.012, 0, 0.014)]]:
-		box(side[0], side[1], "#b4b9bb r0.38 m0.75")
+		rounded(side[0], 0.004, side[1], "moon_aluminum")
 	var sheet := QuadMesh.new()
 	sheet.size = Vector2(width, height)
 	var look := StandardMaterial3D.new()

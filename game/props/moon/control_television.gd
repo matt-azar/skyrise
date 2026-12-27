@@ -3,7 +3,7 @@ extends Prop
 ## They came in upside down at first, as they really did, so there is a switch.
 
 const FILM := "res://art/textures/moon_control/moonwalk.ogv"
-const GLASS := Vector3(-0.09, 1.09, 0.262)
+const GLASS := Vector3(-0.09, 1.09, 0.238)
 const NEAR := 7.0
 const WATCHED := 6.0 # Seconds.
 
@@ -28,18 +28,17 @@ func _ready() -> void:
 	_screen.shader = load("res://game/props/moon/control_screen.gdshader")
 	glass.material = _screen
 	part(glass, GLASS)
-	_knob = pivot(Vector3(0.29, 1.2, 0.262))
-	cylinder(0.026, 0.024, Vector3(0, 0, 0.012), "#b4b9bb r0.38 m0.75", _knob).rotation.x = PI / 2.0
-	box(Vector3(0.005, 0.022, 0.003), Vector3(0, 0.012, 0.025), "#2a2d2e r0.7", _knob)
+	_knob = pivot(Vector3(0.29, 1.195, 0.2345))
+	MoonControlParts.add(self, "knob", Vector3.ZERO, _knob, 1.1)
 	_power = handle("", Vector3(0.12, 0.14, 0.08), Vector3(0.29, 1.2, 0.28), func(_who: Player) -> void:
 		on = not on
 		sound("moon_control_detent", GLASS)
 		_show())
 	_power.name = "Power"
-	_flip = MoonControlToggle.add(self, self, "FLIP", Vector3(0.29, 1.03, 0.262), false, func(now: bool) -> void:
+	_flip = MoonControlToggle.add(self, self, "FLIP", Vector3(0.29, 1.03, 0.2345), false, func(now: bool) -> void:
 		upright = now
 		_show())
-	words("PICTURE\nUPSIDE DOWN", 0.015, Vector3(0.292, 0.94, 0.2645), Color("2a2d2e"), "sign")
+	words("PICTURE\nUPSIDE DOWN", 0.013, Vector3(0.31, 0.945, 0.2355), Color("2a2d2e"), "sign")
 	_film = VideoStreamPlayer.new()
 	_film.stream = load(FILM) as VideoStream
 	_film.loop = true

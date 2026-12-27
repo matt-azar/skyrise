@@ -6,6 +6,7 @@ const SPEED := 5.2 # Harder than this and they'd be through the wall.
 const G := 1.62
 const ORDER: Array[int] = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5]
 const RADIUS := 0.17
+const SLATE := Vector3(0.455, 0, 0.0305) ## The face of the slate in the right door. The case is in the data.
 
 var best := 100
 var score := 0
@@ -30,10 +31,9 @@ func _ready() -> void:
 		_darts.append(_make_dart())
 	_mark = tube(_ring(0.006, 20), 0.0009, "#ffe2b0 g1.5")
 	_mark.hide()
-	rounded(Vector3(0.2, 0.26, 0.006), 0.003, Vector3(0.4, -0.02, 0.006), "#2a2d2e r0.8")
-	words("THREE DARTS", 0.02, Vector3(0.4, 0.085, 0.0105), Color("e8e2d0"), "hand")
-	words("Aim directly\nat the target.", 0.02, Vector3(0.4, -0.105, 0.0105), Color("e8e2d0"), "hand")
-	_card = words("", 0.022, Vector3(0.4, 0.01, 0.0105), Color("e8e2d0"), "hand")
+	words("THREE DARTS", 0.026, Vector3(SLATE.x, 0.17, SLATE.z), Color("e8e2d0"), "hand")
+	words("Aim directly\nat the target.", 0.024, Vector3(SLATE.x, -0.14, SLATE.z), Color("e8e2d0"), "hand")
+	_card = words("", 0.028, Vector3(SLATE.x, 0.03, SLATE.z), Color("e8e2d0"), "hand")
 	_station = station("Play darts", "", Vector3(0.44, 0.44, 0.1), Vector3(0, 0, 0.06), FROM, Vector3.ZERO)
 	_station.field_of_view = 30.0
 	_station.began.connect(func() -> void:
@@ -101,6 +101,17 @@ func _make_board() -> void:
 		part(tool.commit(), Vector3(0, 0, 0.0345))
 	cylinder(0.016, 0.002, Vector3(0, 0, 0.035), "#3c6a3a r0.85").rotation.x = PI / 2.0
 	cylinder(0.0065, 0.003, Vector3(0, 0, 0.0355), "#a8351f r0.85").rotation.x = PI / 2.0
+	# Wires between the beds.
+	var wires := SurfaceTool.new()
+	wires.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for radius: float in [0.0065, 0.016, 0.097, 0.108, 0.159, 0.17]:
+		wires.append_from(Shapes.tube(PackedVector3Array(_ring(radius, 40)), 0.0006, null, 4), 0, Transform3D(Basis.IDENTITY, Vector3(0, 0, 0.0355)))
+	for i: int in 20:
+		var turn := (i + 0.5) * TAU / 20.0
+		var way := Vector3(sin(turn), cos(turn), 0)
+		wires.append_from(Shapes.tube(PackedVector3Array([way * 0.016, way * 0.172]), 0.0006, null, 4), 0, Transform3D(Basis.IDENTITY, Vector3(0, 0, 0.0355)))
+	wires.set_material(Blocks.material("#b4b9bb r0.3 m0.8"))
+	part(wires.commit(), Vector3.ZERO)
 	for i: int in 20:
 		var angle := i * TAU / 20.0
 		words(str(ORDER[i]), 0.026, Vector3(sin(angle), cos(angle), 0) * 0.197 + Vector3(0, 0, 0.034), Color("e8e2d0"), "sign")

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from b9ec1b13725e5d5573089e6056777ccc as bca32f9557cc91600a958763bd113179
+
+[ext_resource type="PackedScene" path="res://art/models/moon_living/round_rug_wide.glb" id="ext_1"]
+
+[node name="MoonLivingRugWide" type="StaticBody3D" unique_id=1853367245]
+
+[node name="RoundRugWide0" parent="." unique_id=2035960465 instance=ExtResource("ext_1")]

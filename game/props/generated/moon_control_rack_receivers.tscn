@@ -1,0 +1,23 @@
+[gd_scene format=3]
+; built from e2239b6a64d2bc9723eb77e89c46169a as 4b142aa817a06f8aa25f0b6293676ab7
+
+[ext_resource type="PackedScene" path="res://art/models/moon_control/racks.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.56, 2, 0.58)
+
+[node name="MoonControlRackReceivers" type="StaticBody3D" unique_id=508672791]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("box_1")
+
+[node name="Racks1" parent="." unique_id=1473453575 instance=ExtResource("ext_1")]
+
+[node name="telemetry" parent="Racks1" index="1" unique_id=1223191156]
+visible = false
+
+[node name="transmitter" parent="Racks1" index="2" unique_id=99519478]
+visible = false
+
+[editable path="Racks1"]

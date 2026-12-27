@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from bbd458f171cfc251c8d02d70e4524b4a as 711fbac531f5db3b193e3eceeac64e0b
+
+[ext_resource type="PackedScene" path="res://art/models/moon_shell/suit_room.glb" id="ext_1"]
+
+[node name="MoonShellTrimSuitRoom" type="StaticBody3D" unique_id=820103971]
+
+[node name="SuitRoom0" parent="." unique_id=95805108 instance=ExtResource("ext_1")]

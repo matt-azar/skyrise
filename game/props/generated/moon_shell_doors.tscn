@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 6214845df7c6e772181373f2a889c998 as f259e1607e5efe742ff77c212fee8013
+
+[ext_resource type="Script" path="res://game/props/moon/shell_doors.gd" id="ext_1"]
+
+[node name="MoonShellDoors" type="StaticBody3D" unique_id=698625036]
+script = ExtResource("ext_1")

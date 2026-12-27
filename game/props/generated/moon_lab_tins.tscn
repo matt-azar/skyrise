@@ -1,0 +1,11 @@
+[gd_scene format=3]
+; built from fc18be0c50b476b0ff5948555e9f329c as 95290834a629c803264626d48bdac42a
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.12, 2.05, 0.4)
+
+[node name="MoonLabTins" type="StaticBody3D" unique_id=2092072986]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, 0)
+shape = SubResource("box_1")

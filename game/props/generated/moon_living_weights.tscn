@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from c60259a98d4b495ba7bb3c91e633fabe as 7bdc0ca7abfc65ff978df0d9514d155f
+
+[ext_resource type="PackedScene" path="res://art/models/moon_living/weights.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.1, 0.3, 0.3)
+
+[node name="MoonLivingWeights" type="StaticBody3D" unique_id=1245036145]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.15, 0)
+shape = SubResource("box_1")
+
+[node name="Weights1" parent="." unique_id=2012646606 instance=ExtResource("ext_1")]

@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from dfdd53097dc445c02d98cf02b09b8e04 as 864400c240d3eedf8ee0ccb229e8d7fb
+
+[ext_resource type="PackedScene" path="res://art/models/moon_control/counter.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(3, 0.82, 0.44)
+
+[node name="MoonControlCounter" type="StaticBody3D" unique_id=1987994318]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0)
+shape = SubResource("box_1")
+
+[node name="Counter1" parent="." unique_id=555430515 instance=ExtResource("ext_1")]

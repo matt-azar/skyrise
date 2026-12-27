@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from d93f11f88957192cffdb736479f59b77 as 4ef9932a228ca579c1139798d1b4e976
+
+[ext_resource type="PackedScene" path="res://art/models/moon_control/optics.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.9, 0.88, 0.6)
+
+[node name="MoonControlOptics" type="StaticBody3D" unique_id=2027741984]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+shape = SubResource("box_1")
+
+[node name="Optics1" parent="." unique_id=259511941 instance=ExtResource("ext_1")]

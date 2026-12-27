@@ -1,0 +1,13 @@
+[gd_scene format=3]
+; built from 5d753eb80088dfea605ac522b30beea7 as 647e52257e9fd50f8c3500d8b2726514
+
+[ext_resource type="PackedScene" path="res://art/models/moon_lab/glassware.glb" id="ext_1"]
+
+[node name="MoonLabGlasswareReady" type="StaticBody3D" unique_id=223459226]
+
+[node name="Glassware0" parent="." unique_id=302873243 instance=ExtResource("ext_1")]
+
+[node name="Work" parent="Glassware0" index="1" unique_id=1704898992]
+visible = false
+
+[editable path="Glassware0"]

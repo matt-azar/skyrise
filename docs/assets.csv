@@ -3806,7 +3806,9 @@ art/voices/hospital_xray/*.ogg,"The X-ray technician's wire recordings, a synthe
 art/textures/jazz_carpet/color.jpg,"The club's carpet, drawn by tools/jazz_club/carpet.py",Made for Skyrise,Skyrise,Own work
 art/textures/moon/earth.jpg,"The Earth: NASA's Blue Marble with clouds painted on by tools/moon/earth.py",https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/,NASA Earth Observatory,Public domain
 art/textures/moon/,"The Moon's light, slopes and grit, made by tools/moon/terrain.py",Made for Skyrise,Skyrise,Own work
-art/textures/moon_rover/,"The rover's chart and panel, drawn by tools/assets/moon_rover.py",Made for Skyrise,Skyrise,Own work
+art/models/moon_rover/rover.glb,"The rover: most of the chassis, seats, antennas, tools and suspension from a model of the Lunar Roving Vehicle, without its pictures, emblems and flags (tools/moon/models/rover_source.py). Wheels, fenders, instruments, driver and the rest sculpted by tools/moon/models/rover.py",https://blenderartists.org/t/nasa-lunar-rover-scene-file/1610886,Hameed (OldSchool3D) and Skyrise,CC0 (the mesh)
+art/models/moon_rover/course.glb,"Flags, arrow boards, start sign, chalkboard, planks and charger, made by tools/moon/models/course.py",Made for Skyrise,Skyrise,Own work
+art/textures/moon_rover/,"The rover's chart and panel, worn paint, wire, webbing and quilting, drawn by tools/assets/moon_rover.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_moon_rover_motor.ogg,Made by tools/audio/moon_rover.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_moon_rover_roll.ogg,Made by tools/audio/moon_rover.py,Made for Skyrise,Skyrise,Own work
 art/sounds/moon_rover_thud.ogg,Made by tools/audio/moon_rover.py,Made for Skyrise,Skyrise,Own work
@@ -3814,8 +3816,12 @@ art/sounds/moon_rover_creak.ogg,Made by tools/audio/moon_rover.py,Made for Skyri
 art/sounds/moon_rover_switch.ogg,Made by tools/audio/moon_rover.py,Made for Skyrise,Skyrise,Own work
 art/sounds/moon_rover_gate.ogg,Made by tools/audio/moon_rover.py,Made for Skyrise,Skyrise,Own work
 art/sounds/moon_rover_finish.ogg,Made by tools/audio/moon_rover.py,Made for Skyrise,Skyrise,Own work
-art/models/moon_lander/,"Katydid the lander and her pads, made by tools/assets/moon_lander.py",Made for Skyrise,Skyrise,Own work
-art/textures/moon_lander/,"Foil, dust and instrument faces drawn by tools/assets/moon_lander.py",Made for Skyrise,Skyrise,Own work
+art/models/moon_suit/,"The space suit: cloth settled over a body, with its pack, helmets and connectors, made by tools/moon/models/suits_cloth.py",Made for Skyrise,Skyrise,Own work
+art/textures/moon_suit/,"The suit's cloth, painted by tools/moon/models/suits_cloth.py, and the edge of its visor, by suits_visor.py",Made for Skyrise,Skyrise,Own work
+art/models/moon_suitroom/,"The suit room's furniture, made by tools/moon/models/suits_room.py",Made for Skyrise,Skyrise,Own work
+art/models/moon_works/,"The machines, pipes and workshop of the moon base's works, made by tools/moon/models/suits_works.py",Made for Skyrise,Skyrise,Own work
+art/models/moon_lander/,"Katydid the lander, made by tools/moon/models/lander.py, and her pads, by tools/assets/moon_lander.py",Made for Skyrise,Skyrise,Own work
+art/textures/moon_lander/,"Foil, dust, instrument faces and panels drawn by tools/assets/moon_lander.py",Made for Skyrise,Skyrise,Own work
 art/sounds/moon_lander_alarm.ogg,Made by tools/audio/moon_lander.py,Made for Skyrise,Skyrise,Own work
 art/sounds/moon_lander_contact.ogg,Made by tools/audio/moon_lander.py,Made for Skyrise,Skyrise,Own work
 art/sounds/moon_lander_hatch.ogg,Made by tools/audio/moon_lander.py,Made for Skyrise,Skyrise,Own work
@@ -6725,3 +6731,27 @@ art/models/dig_brush/,"Soft brush for dusting finds, made by tools/assets/store_
 art/models/store_things/,"Cartons, file boxes, books, tool boxes, wooden chairs and benches, a barrow, an ash cart and spare parts, made by tools/assets/store_things.py",Made for Skyrise,Skyrise,Own work
 art/models/seat_things/,"Office chairs, steel and folding chairs, padded benches, armchairs and a couch of the 1950s, made by tools/assets/seat_things.py",Made for Skyrise,Skyrise,Own work
 art/models/broken_stone/,"Broken blocks of rock, concrete and marble, made by tools/assets/broken_stone.py",Made for Skyrise,Skyrise,Own work
+art/models/moon_sample_basalt/,"Apollo Lunar Sample 10017,15",https://sketchfab.com/3d-models/0fb3731474d6445dae7ad1ab8e13f046,NASA Astromaterials 3D,CC0
+art/models/moon_sample_bubbles/,"Apollo Lunar Sample 15016,0",https://sketchfab.com/3d-models/73c4fa8c048e46638f9f19d5b2785624,NASA Astromaterials 3D,CC0
+art/models/moon_sample_breccia/,"Apollo Lunar Sample 14321,1404",https://sketchfab.com/3d-models/f26186952d794c9db1f27225e0346246,NASA Astromaterials 3D,CC0
+art/models/moon_sample_anorthosite/,"Apollo Lunar Sample 60025,241",https://sketchfab.com/3d-models/5fa65b7e7f3b47f28c56938ebc52014d,NASA Astromaterials 3D,CC0
+art/models/moon_sample_green/,"Apollo Lunar Sample 14305,18",https://sketchfab.com/3d-models/b49dae6b5c4f4c10aaa5d624c564ce42,NASA Astromaterials 3D,CC0
+art/models/moon_sample_olivine/,"Apollo Lunar Sample 60019,4",https://sketchfab.com/3d-models/80aa0f226b2a43b5bb9b74096beb7a29,NASA Astromaterials 3D,CC0
+art/models/moon_sample_ilmenite/,"Apollo Lunar Sample 10021,79",https://sketchfab.com/3d-models/f5b439064cf144d680af8a6d3412cd5a,NASA Astromaterials 3D,CC0
+art/models/moon_sample_iron/,"Apollo Lunar Sample 70175,0",https://sketchfab.com/3d-models/9fe0833c2b3a4dd3b26844c1dd09f441,NASA Astromaterials 3D,CC0
+art/models/moon_sample_melt/,"Apollo Lunar Sample 79115,0",https://sketchfab.com/3d-models/2486e6eb1c4a497d8468fbf72c67dafc,NASA Astromaterials 3D,CC0
+art/models/moon_sample_hot/,"Apollo Lunar Sample 12019,0",https://sketchfab.com/3d-models/83174f6e838a40afa1b4bf0b2718676f,NASA Astromaterials 3D,CC0
+art/models/moon_sample_troctolite/,"Apollo Lunar Sample 76535,0",https://sketchfab.com/3d-models/b73427dee0c44743a1f5a3653b5df959,NASA Astromaterials 3D,CC0
+art/models/moon_sample_cut/,"Apollo Lunar Sample 70017,8",https://sketchfab.com/3d-models/ae78ca29b23446f798ecf357a5203a2f,NASA Astromaterials 3D,CC0
+art/models/moon_lab_polarizing/,Industrial Microscope,https://polyhaven.com/a/industrial_microscope,Lukas Walzer,CC0
+art/models/moon_lab/,"The laboratory's furniture, machines and outdoor instruments, sculpted by tools/moon/models/lab_furniture.py, lab_machines.py and lab_outside.py",Made for Skyrise,Skyrise,Own work
+art/textures/moon_lab_models/,"Labels, dials and foil for the laboratory's models, drawn by tools/moon/lab_labels.py",Made for Skyrise,Skyrise,Own work
+art/textures/moon_foil/,Foil002,https://ambientcg.com/view?id=Foil002,Lennart Demes,CC0
+art/models/moon_control/,"The control room's and observatory's furniture and machines, the dish and the array, sculpted by tools/moon/models/control_room.py and control_observatory.py",Made for Skyrise,Skyrise,Own work
+art/textures/moon_control/*.png,"Labels, lit buttons, dials and traces for the control room and observatory, drawn by tools/moon/models/control_sheet.py",Made for Skyrise,Skyrise,Own work
+art/textures/moon_control/paper.jpg,"Papers and book spines for the control room and observatory, drawn by tools/moon/models/control_sheet.py",Made for Skyrise,Skyrise,Own work
+art/textures/moon_shell/,"Enamel, metal, vinyl, canvas and wear for the moon base, drawn by tools/moon/shell.py",Made for Skyrise,Skyrise,Own work
+art/models/moon_shell/,"The moon base's coves, frames, ducts, lamps, doors and airlock, made by tools/moon/models/shell.py and airlock.py",Made for Skyrise,Skyrise,Own work
+art/models/moon_outside/,"The moon base's hull, yard, chairs, markers and rocks, sculpted by tools/moon/models/outside_*.py",Made for Skyrise,Skyrise,Own work
+art/textures/moon_outside/,"Hull panels, quilted blankets, foil and stencils, drawn by tools/moon/models/outside_skins.py",Made for Skyrise,Skyrise,Own work
+art/models/moon_living/,"Kitchen, table, lounge, bunk bay, washroom, laundry and personal things for the moon base's living quarters, made by tools/moon/models/living_*.py",Made for Skyrise,Skyrise,Own work

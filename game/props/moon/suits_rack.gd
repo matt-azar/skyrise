@@ -3,7 +3,7 @@ extends MoonSuitsProp
 ## Seven hooks. Six people are out, and what they left hangs there. On the seventh hang a suit,
 ## a helmet and a pair of boots, and those are what the visitor goes out in.
 
-const WIDE := 0.77
+const WIDE := 0.76 # As in tools/floors/moon_suits.py
 const NAMES: Array[String] = ["BRANDYWINE", "CALLOWAY", "POKORNY", "SORRELL", "ACHTERBERG", "LAMB", "IVY"]
 const LEFT: Array[Array] = [["liner", "f2efe4"], ["jacket", "8d9c86"], ["liner", "e6e2d2"], ["jacket", "c98a35"], ["liner", "f2efe4"], ["jacket", "6b4326"]]
 const SHOES: Array[String] = ["3a2418", "7a5a3a", "2a2826", "a5482a", "5c4a3a", "d8d2c2"]
@@ -30,9 +30,9 @@ func _ready() -> void:
 			var worn: Array = LEFT[i]
 			MoonSuitsModels.add(self, worn[0], Vector3(x, 1.86, 0.20), null, Color(worn[1] as String))
 			MoonSuitsModels.add(self, "shoes", Vector3(x, 0.106, 0.22), null, Color(SHOES[i])).rotation.y = [0.0, 0.12, 0.0, -0.3, 0.05, 0.5][i]
-			tube([Vector3(x - 0.17, 1.79, 0.20), Vector3(x, 1.875, 0.20), Vector3(x + 0.17, 1.79, 0.20)], 0.007, STEEL)
-	MoonSuitsModels.add(self, "cap", Vector3(2 * WIDE + 0.12, 2.117, 0.20), null, Color("d2571e")).rotation.y = 0.35
-	_suit = pivot(Vector3(3 * WIDE, 0.106, 0.42))
+			MoonSuitsModels.piece(self, MoonSuitsModels.ROOM % "hanger", "Body", Vector3(x, 1.862, 0.20))
+	MoonSuitsModels.add(self, "cap", Vector3(2 * WIDE + 0.12, 2.112, 0.20), null, Color("d2571e")).rotation.y = 0.35
+	_suit = pivot(Vector3(3 * WIDE - 0.02, 0.104, 0.56))
 	MoonSuitsModels.add_suit(self, Vector3.ZERO, _suit)
 	MoonSuitsModels.add_helmet(self, Vector3.ZERO, _suit)
 	# Small things over the hooks

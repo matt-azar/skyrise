@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from 56f36f9e36a33f9c389968196afc782b as 39b00157b0d61d81b9fccb3fa8358310
+
+[ext_resource type="PackedScene" path="res://art/models/moon_control/tea_table.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.56, 0.46, 0.56)
+
+[node name="MoonControlTeaTable" type="StaticBody3D" unique_id=1146838512]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
+shape = SubResource("box_1")
+
+[node name="TeaTable1" parent="." unique_id=78006357 instance=ExtResource("ext_1")]

@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from b4bece0f9eedb51861a73356fc69d170 as db5aa912a24b53b89c74379ecaeba294
+
+[ext_resource type="PackedScene" path="res://art/models/moon_control/charts.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.98, 0.87, 0.66)
+
+[node name="MoonControlCharts" type="StaticBody3D" unique_id=1547957459]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.435, 0)
+shape = SubResource("box_1")
+
+[node name="Charts1" parent="." unique_id=1606491800 instance=ExtResource("ext_1")]

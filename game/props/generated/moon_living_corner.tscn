@@ -1,0 +1,43 @@
+[gd_scene format=3]
+; built from 60940d3a7d952b001d2ead1a85c4ea67 as c4fcf9802bc9d9043c224408213b3f68
+
+[ext_resource type="PackedScene" path="res://art/models/moon_living/corner.glb" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/suburb_kitchen/kitchen.glb" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/moon/living_cooker.gd" id="ext_3"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.24, 0.92, 0.66)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.12, 0.92, 0.66)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.62, 0.92, 0.6)
+
+[node name="MoonLivingCorner" type="StaticBody3D" unique_id=829016959]
+script = ExtResource("ext_3")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 0.46, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.94, 0.46, 0)
+shape = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.46, 0)
+shape = SubResource("box_3")
+
+[node name="Corner3" parent="." unique_id=1900440094 instance=ExtResource("ext_1")]
+
+[node name="Kitchen4" parent="." unique_id=841589180 instance=ExtResource("ext_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86, 0, 0)
+
+[node name="counter" parent="Kitchen4" index="0" unique_id=1796397486]
+visible = false
+
+[node name="fridge" parent="Kitchen4" index="1" unique_id=174957663]
+visible = false
+
+[editable path="Kitchen4"]

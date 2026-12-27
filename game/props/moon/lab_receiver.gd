@@ -31,21 +31,14 @@ func _ready() -> void:
 	glass.size = Vector2(0.56, 0.42)
 	glass.material = _tube
 	part(glass, Vector3(-0.24, 1.19, 0.093))
-	for y: float in [-1.0, 1.0]:
-		rounded(Vector3(0.64, 0.04, 0.03), 0.012, Vector3(-0.24, 1.19 + y * 0.23, 0.1), "#b4b9bb r0.38 m0.75")
-	for x: float in [-1.0, 1.0]:
-		rounded(Vector3(0.04, 0.5, 0.03), 0.012, Vector3(-0.24 + x * 0.3, 1.19, 0.1), "#b4b9bb r0.38 m0.75")
-	words("PROSPECTOR 4", 0.034, Vector3(0.4, 1.4, 0.092), Color("2a2d2e"), "sign")
-	words("PICTURE RECEIVER", 0.02, Vector3(0.4, 1.36, 0.092), Color("2a2d2e"), "sign")
-	for i: int in 3:
-		cylinder(0.02, 0.025, Vector3(0.3 + i * 0.1, 1.24, 0.1), "#2a2d2e r0.5").rotation.x = PI / 2.0
-		box(Vector3(0.004, 0.018, 0.004), Vector3(0.3 + i * 0.1, 1.247, 0.114), "#f4efe2 r0.5").rotation.z = [0.5, -0.9, 0.2][i]
-	_lamp = ball(0.014, Vector3(0.3, 1.13, 0.095), "#4a1410 r0.4")
-	cylinder(0.034, 0.03, Vector3(0.42, 1.13, 0.1), "#d2571e r0.5").rotation.x = PI / 2.0
-	words("REQUEST", 0.018, Vector3(0.515, 1.13, 0.092), Color("2a2d2e"), "sign")
+	words("PROSPECTOR 4", 0.03, Vector3(0.41, 1.42, 0.0975), Color("2a2d2e"), "sign")
+	words("PICTURE RECEIVER", 0.02, Vector3(0.41, 1.385, 0.0975), Color("2a2d2e"), "sign")
+	_lamp = ball(0.012, Vector3(0.3, 1.13, 0.097), "#4a1410 r0.4")
+	words("REQUEST", 0.018, Vector3(0.515, 1.13, 0.0975), Color("2a2d2e"), "sign")
 	_handle = handle("Request a picture", Vector3(1.3, 0.6, 0.1), Vector3(0, 1.2, 0.09), func(_player: Player) -> void: ask())
 	_hiss = loop("loop_moon_lab_picture", Vector3(-0.2, 1.2, 0.1), -16.0, 9.0)
 	remember()
+	MoonLabParts.print_nearby(self)
 
 
 ## Asks for a picture, waits for it and prints it.

@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from 867326b824d1b8798f01866b1306af6e as 3fc1397e20eea09a26c64c85206d7ba6
+
+[ext_resource type="PackedScene" path="res://art/models/examination_couch/examination_couch.gltf" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.68, 0.7, 1.95)
+
+[node name="MoonLivingCouch" type="StaticBody3D" unique_id=480651464]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, -0.03)
+shape = SubResource("box_1")
+
+[node name="ExaminationCouch1" parent="." unique_id=2045026626 instance=ExtResource("ext_1")]

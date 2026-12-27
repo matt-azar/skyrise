@@ -4,8 +4,7 @@ extends Node3D
 
 signal flipped(on: bool)
 
-const LIT := "#ffb13d g2.2"
-const DARK := "#4a3a22 r0.4"
+const SIZE := 1.5 # Beside a real one, for a finger in a glove.
 
 var on := false
 var prompt := ""
@@ -21,12 +20,10 @@ static func add(to: Prop, panel: Node3D, label: String, at: Vector3, now: bool, 
 	made.prompt = label.capitalize()
 	made.position = at
 	panel.add_child(made)
-	to.cylinder(0.017, 0.012, Vector3(0, 0, 0.005), "#b4b9bb r0.38 m0.75", made).rotation.x = PI / 2.0
-	made._bat = to.pivot(Vector3(0, 0, 0.01), made)
-	var bat := to.cylinder(0.0065, 0.05, Vector3(0, 0, 0.026), "#dfe2dc r0.3 m0.6", made._bat)
-	bat.rotation.x = PI / 2.0
-	to.ball(0.0095, Vector3(0, 0, 0.05), "#dfe2dc r0.3 m0.6", made._bat)
-	made._bulb = to.ball(0.009, Vector3(0, 0.043, 0.004), DARK, made)
+	MoonControlParts.add(to, "nut", Vector3.ZERO, made, SIZE)
+	made._bat = to.pivot(Vector3(0, 0, 0.007), made)
+	MoonControlParts.add(to, "bat", Vector3.ZERO, made._bat, SIZE)
+	made._bulb = MoonControlParts.add(to, "jewel_off", Vector3(0, 0.043, 0), made)
 	to.words(label, 0.0165, Vector3(0, 0.066, 0.004), Color("eef0ea"), "sign", made)
 	made._use = to.handle("", Vector3(0.085, 0.13, 0.08), Vector3(0, 0.012, 0.03), func(_who: Player) -> void:
 		to.sound("moon_control_toggle", to.to_local(made.global_position), -5.0, randf_range(0.95, 1.06))
@@ -41,5 +38,5 @@ static func add(to: Prop, panel: Node3D, label: String, at: Vector3, now: bool, 
 func flip(now: bool) -> void:
 	on = now
 	_bat.rotation.x = -0.45 if on else 0.45
-	_bulb.mesh.surface_set_material(0, Blocks.material(LIT if on else DARK))
+	_bulb.mesh = MoonControlParts.mesh("jewel_on" if on else "jewel_off")
 	_use.prompt = "%s: turn %s" % [prompt, "off" if on else "on"]

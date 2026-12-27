@@ -3,19 +3,23 @@ extends MoonSuitsProp
 ## The way out: a chamber with two hatches, of which only one opens at a time.
 ## A suit goes on on the way out and comes off on the way in. The origin is the
 ## middle of the chamber's floor, with the outer hatch at +Z. What lines the walls
-## is in tools/floors/moon_suits.py.
+## is the prop moon_suits_chamber.
 ##
 ## It can't keep anybody: a hatch waits while somebody stands in it, and there is
 ## a lever inside and a button on either side.
 
 const LONG := 3.5 # From one hatch to the other.
-const HATCH := Vector2(1.24, 2.25)
-const SLIDE := 1.22
+const HATCH := Vector2(1.34, 2.29)
+const IN := 0.25 # How far a hatch stands inside the end of the chamber.
+const SLIDE := 1.30
 const PUMP := 3.4 # Seconds to let the air out or in.
 const MOVE := 1.3
-const PORT := Vector2(1.56, 0.32) # How high the hatch's little window is, and how wide its frame.
+const WHEEL := 1.02 # How high the wheel is.
+const THROW := 0.045 # How far its bars draw back.
+const TURN := TAU * 1.5
 const RED := Color("ff3010")
 const GREEN := Color("30e060")
+const MODELS := "res://art/models/moon_shell/" # From tools/moon/models/airlock.py
 
 ## Which hatch is open: 0 the inner, 1 the outer.
 var side := 0
@@ -25,6 +29,8 @@ var _leaves: Array[AnimatableBody3D] = []
 var _homes: Array[Vector3] = []
 var _lamps: Array[StandardMaterial3D] = []
 var _wheels: Array[Node3D] = []
+var _bars: Array[Array] = [] # Of each face: the two at the sides and the one at the foot.
+var _model: PackedScene
 var _needle: Node3D
 var _lever: Interactable
 var _arm: Node3D
@@ -34,21 +40,19 @@ var _part := 0.0
 
 
 func _ready() -> void:
+	_model = load(MODELS + "hatch.glb") as PackedScene
 	_lever = handle("Cycle the airlock", Vector3(0.3, 0.8, 0.6), Vector3(1.4, 1.35, 0), func(_who: Player) -> void: cycle())
 	for i: int in 2:
 		_make_hatch(i)
 	for i: int in 2: # A lamp over each hatch: green may be opened.
-		var look := bead(Vector3(0.0, 2.33, -1.45 if i == 0 else 1.45), 0.028)
-		_lamps.append(look)
-		var face := pivot(Vector3(0, 2.43, -1.462 if i == 0 else 1.462))
-		face.rotation.y = 0.0 if i == 0 else PI
-		sign_words("STATION" if i == 0 else "OUTSIDE", 0.05, Vector3.ZERO, PALE, "sign", face)
-	# The lever and gauge on the east wall of the chamber.
+		var out := -1.0 if i == 0 else 1.0
+		var face := pivot(Vector3(0, 2.485, out * (LONG / 2.0 - 0.212)))
+		face.rotation.y = PI if i == 1 else 0.0
+		_lamps.append(bead(Vector3(-0.165, 0, 0.004), 0.018, face))
+		sign_words("STATION" if i == 0 else "OUTSIDE", 0.066, Vector3(0.03, 0, 0.003), PALE, "sign", face)
+	# The lever and gauge on the east wall of the chamber. Their case is part of the chamber's model.
 	var desk := pivot(Vector3(1.5, 0, 0))
 	desk.rotation.y = -PI / 2.0
-	rounded(Vector3(0.56, 0.74, 0.1), 0.02, Vector3(0, 1.36, 0), PANEL, desk)
-	cylinder(0.15, 0.014, Vector3(-0.08, 1.55, 0.054), "#f2f0e4 r0.5", desk).rotation.x = PI / 2.0
-	cylinder(0.162, 0.01, Vector3(-0.08, 1.55, 0.051), ALUMINUM, desk).rotation.x = PI / 2.0
 	for i: int in 9:
 		var a := deg_to_rad(SWEEP / 2.0 - SWEEP * i / 8.0)
 		var mark := box(Vector3(0.004, 0.022, 0.002), Vector3(-0.08 - sin(a) * 0.13, 1.55 + cos(a) * 0.13, 0.062), BLACK, desk)
@@ -56,7 +60,6 @@ func _ready() -> void:
 	sign_words("0", 0.022, Vector3(-0.14, 1.45, 0.063), Color("c22a1a"), "sign", desk)
 	sign_words("5", 0.022, Vector3(-0.02, 1.45, 0.063), Color("3f7a44"), "sign", desk)
 	_needle = needle(Vector3(-0.08, 1.55, 0.054), 0.15, "PSI", desk)
-	box(Vector3(0.04, 0.34, 0.012), Vector3(0.18, 1.42, 0.052), BLACK, desk)
 	_arm = pivot(Vector3(0.18, 1.42, 0.05), desk)
 	tube([Vector3.ZERO, Vector3(0, 0, 0.13)], 0.011, STEEL, _arm)
 	ball(0.032, Vector3(0, 0, 0.14), ORANGE, _arm)
@@ -66,9 +69,12 @@ func _ready() -> void:
 	# Buttons to call it from either side.
 	for i: int in 2:
 		var out := -1.0 if i == 0 else 1.0
-		var spot := Vector3(0.95, 1.25, -1.915 if i == 0 else 2.09) # The hull outside is thicker.
-		rounded(Vector3(0.14, 0.2, 0.05), 0.012, spot, PANEL)
-		cylinder(0.035, 0.03, spot + Vector3(0, 0, out * 0.025), ORANGE).rotation.x = PI / 2.0
+		var spot := Vector3(0.95, 1.25, -1.90 if i == 0 else 2.072) # The hull outside is thicker.
+		var call_box := (load(MODELS + "call.glb") as PackedScene).instantiate() as Node3D
+		call_box.position = spot
+		call_box.rotation.y = 0.0 if i == 1 else PI
+		add_child(call_box)
+		Blocks.light_from_probes(call_box)
 		handle("Open the airlock", Vector3(0.24, 0.3, 0.14), spot, func(_who: Player) -> void:
 			if side != i:
 				cycle()
@@ -79,37 +85,57 @@ func _ready() -> void:
 
 
 func _make_hatch(i: int) -> void:
-	var at := Vector3(0, 0, -LONG / 2.0 + 0.16 if i == 0 else LONG / 2.0 - 0.16)
+	var at := Vector3(0, 0, -LONG / 2.0 + IN if i == 0 else LONG / 2.0 - IN)
 	var leaf := AnimatableBody3D.new()
 	leaf.sync_to_physics = false
 	leaf.position = at
 	add_child(leaf)
 	Blocks.add_shape(leaf, "Shape", Vector3(HATCH.x, HATCH.y, 0.09), Vector3(0, HATCH.y / 2.0, 0))
-	var hole := PORT.y
-	var low := PORT.x - hole / 2.0
-	var beside := (HATCH.x - hole) / 2.0
-	box(Vector3(HATCH.x, low, 0.08), Vector3(0, low / 2.0, 0), PANEL, leaf)
-	box(Vector3(HATCH.x, HATCH.y - low - hole, 0.08), Vector3(0, (HATCH.y + low + hole) / 2.0, 0), PANEL, leaf)
-	for x: float in [-1.0, 1.0]:
-		box(Vector3(beside, hole, 0.08), Vector3(x * (hole + beside) / 2.0, PORT.x, 0), PANEL, leaf)
-	var glass := cylinder(0.17, 0.012, Vector3(0, PORT.x, 0), "#dfe8e2 r0.05 a0.18", leaf)
-	glass.rotation.x = PI / 2.0
-	for face: float in [-1.0, 1.0]:
+	var parts := _model.instantiate() as Node3D
+	for id: String in ["leaf", "glass"]:
+		_take(parts, id, leaf)
+	for face: float in [1.0, -1.0]:
 		var skin := pivot(Vector3.ZERO, leaf)
 		skin.rotation.y = 0.0 if face > 0.0 else PI
-		var rim := lathe([Vector2(0.15, 0.0), Vector2(0.235, 0.0), Vector2(0.235, 0.012), Vector2(0.21, 0.024), Vector2(0.15, 0.024), Vector2(0.15, 0.0)], Vector3(0, PORT.x, 0.034), ALUMINUM, skin)
-		rim.rotation.x = PI / 2.0
-		for y: float in [0.28, 0.62]:
-			box(Vector3(HATCH.x - 0.12, 0.05, 0.02), Vector3(0, y, 0.045), STEEL, skin)
-		box(Vector3(HATCH.x, 0.17, 0.004), Vector3(0, 1.98, 0.042), ORANGE, skin)
-		sign_words("INNER HATCH" if i == 0 else "OUTER HATCH", 0.085, Vector3(0, 1.98, 0.046), PALE, "sign", skin)
-		_wheels.append(wheel(Vector3(0, 1.02, 0.085), 0.15, ORANGE, skin))
+		sign_words("INNER HATCH" if i == 0 else "OUTER HATCH", 0.095, Vector3(0, 2.048, 0.0525), PALE, "sign", skin)
+		var hub := pivot(Vector3(0, WHEEL, 0.112), skin)
+		_take(parts, "wheel", hub)
+		_wheels.append(hub)
+		var bars: Array[Node3D] = []
+		for k: int in 3:
+			var bar := pivot(Vector3(0, WHEEL, 0.058), skin)
+			_take(parts, "bar" if k < 2 else "foot", bar)
+			if k == 1:
+				bar.rotation.z = PI
+			bars.append(bar)
+		_bars.append(bars)
+	parts.free()
 	var plate := handle("Open the hatch", Vector3(HATCH.x - 0.1, 1.9, 0.2), Vector3(0, 1.0, 0), func(_who: Player) -> void:
 		if side != i:
 			cycle(), leaf)
 	plate.name = "Hatch%d" % i
 	_leaves.append(leaf)
 	_homes.append(at)
+
+
+## Puts a copy of one part of the hatch's model on a parent.
+func _take(parts: Node3D, id: String, parent: Node3D) -> void:
+	var from := parts.get_node(id) as MeshInstance3D
+	var copy := MeshInstance3D.new()
+	copy.mesh = from.mesh
+	copy.transform = from.transform
+	copy.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+	parent.add_child(copy)
+
+
+## Turns the wheels of a hatch, which draws its bars in. 0 is locked and 1 is free.
+func _unlock(which: int, share: float) -> void:
+	for i: int in 2:
+		_wheels[which * 2 + i].rotation.z = share * TURN
+		var bars := _bars[which * 2 + i]
+		(bars[0] as Node3D).position.x = -THROW * share
+		(bars[1] as Node3D).position.x = THROW * share
+		(bars[2] as Node3D).position.y = WHEEL + THROW * share
 
 
 ## Shuts the open hatch, changes the air and opens the other.
@@ -152,8 +178,8 @@ func _physics_process(delta: float) -> void:
 		2:
 			_part = minf(_part + delta / PUMP, 1.0)
 			point(_needle, _part if to == 0 else 1.0 - _part)
-			for i: int in 2: # Both faces of the hatch about to open
-				_wheels[to * 2 + i].rotation.z = smoothstep(0.5, 1.0, _part) * TAU * 1.5
+			_unlock(side, 1.0 - smoothstep(0.0, 0.35, _part))
+			_unlock(to, smoothstep(0.5, 1.0, _part))
 			if _part >= 1.0:
 				_phase = 3
 				_part = 0.0
@@ -196,7 +222,7 @@ func _is_in_the_way(which: int) -> bool:
 	if who == null:
 		return false
 	var at := to_local(who.global_position) - _homes[which]
-	return absf(at.z) < Player.RADIUS + 0.07 and at.x > -0.95 and at.x < 1.6 and absf(at.y) < 2.4
+	return absf(at.z) < Player.RADIUS + 0.09 and at.x > -1.02 and at.x < 1.7 and absf(at.y) < 2.4
 
 
 func _slide(which: int, open: float) -> void:
@@ -207,5 +233,6 @@ func _show(out: float) -> void:
 	_slide(0, 1.0 - out)
 	_slide(1, out)
 	for i: int in 2:
+		_unlock(i, 1.0 if side == i else 0.0)
 		light_up(_lamps[i], GREEN if side == i else RED)
 	point(_needle, 1.0 - out)

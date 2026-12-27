@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from 7b51e2f0d8c958eb1132978927f75933 as 7cafd8434da7bd5efc13d5e13be14ceb
+
+[ext_resource type="PackedScene" path="res://art/models/moon_living/mat.glb" id="ext_1"]
+
+[node name="MoonLivingMat" type="StaticBody3D" unique_id=172013848]
+
+[node name="Mat0" parent="." unique_id=1990899284 instance=ExtResource("ext_1")]

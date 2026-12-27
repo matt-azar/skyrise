@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from 18468baa11c8fd54468b62c2c2806287 as 27ae354e29eea49045b2242b76f62eed
+
+[ext_resource type="PackedScene" path="res://art/models/moon_living/towels.glb" id="ext_1"]
+
+[node name="MoonLivingTowels" type="StaticBody3D" unique_id=1494488756]
+
+[node name="Towels0" parent="." unique_id=238689264 instance=ExtResource("ext_1")]

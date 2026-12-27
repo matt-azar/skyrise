@@ -12,19 +12,18 @@ var _light: SpotLight3D
 func _ready() -> void:
 	var head := pivot(HEAD)
 	head.rotation.x = 0.62
-	rounded(Vector3(0.62, 0.36, 0.2), 0.05, Vector3.ZERO, "#e4e6e0 r0.55", head)
+	MoonControlParts.add(self, "head", Vector3.ZERO, head, 1.0, "flood")
 	_glass.albedo_color = Color("d8dcd4")
 	_glass.emission = Color("fff4dc")
 	_glass.emission_enabled = true
 	_glass.roughness = 0.2
-	for x: float in [-0.145, 0.145]:
+	for x: float in [-0.147, 0.147]:
 		var lens := CylinderMesh.new()
-		lens.top_radius = 0.12
-		lens.bottom_radius = 0.12
+		lens.top_radius = 0.108
+		lens.bottom_radius = 0.108
 		lens.height = 0.03
 		lens.material = _glass
-		part(lens, Vector3(x, 0, 0.105), head).rotation.x = PI / 2.0
-	box(Vector3(0.66, 0.02, 0.24), Vector3(0, 0.19, 0.06), "#d2571e r0.5", head)
+		part(lens, Vector3(x, 0, 0.036), head).rotation.x = PI / 2.0
 	if lit_by_lamp:
 		_light = SpotLight3D.new()
 		_light.light_color = Color("fff1d6")

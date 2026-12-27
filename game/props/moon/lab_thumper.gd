@@ -16,15 +16,9 @@ var _is_busy := false
 
 func _ready() -> void:
 	_weight = pivot(Vector3(0, LOW, 0))
-	rounded(Vector3(0.34, 0.34, 0.22), 0.04, Vector3.ZERO, "#3a3e40 r0.45 m0.6", _weight)
-	box(Vector3(0.345, 0.05, 0.225), Vector3(0, 0.06, 0), "#d2571e r0.5", _weight)
-	words("30 KG", 0.07, Vector3(0, -0.05, 0.113), Color("e8e2d0"), "sign", _weight)
-	cylinder(0.02, 0.08, Vector3(0, 0.2, 0), "#b4b9bb r0.38 m0.75", _weight)
-	# The box with the button, on a post to one side.
-	rounded(Vector3(0.05, 0.95, 0.05), 0.01, Vector3(0.95, 0.475, 0.7), "#b4b9bb r0.38 m0.75")
-	rounded(Vector3(0.24, 0.2, 0.1), 0.02, Vector3(0.95, 1.0, 0.7), "#d2571e r0.5")
-	cylinder(0.04, 0.03, Vector3(0.95, 0.99, 0.755), "#c22a1a r0.4").rotation.x = PI / 2.0
-	words("THUMPER", 0.03, Vector3(0.95, 1.065, 0.752), Color("f4efe2"), "sign")
+	part(MoonLabParts.of("thumper", "Weight"), Vector3.ZERO, _weight)
+	words("30 KG", 0.06, Vector3(0.1, 0.09, 0.1115), Color("f4efe2"), "sign", _weight)
+	words("THUMPER", 0.03, Vector3(0.95, 1.055, 0.7535), Color("2a2d2e"), "sign")
 	_handle = handle("Raise the weight", Vector3(0.34, 0.32, 0.24), Vector3(0.95, 1.0, 0.72), func(_player: Player) -> void: _press())
 	Blocks.add_shape(self, "Post", Vector3(0.1, 1.0, 0.1), Vector3(0.95, 0.5, 0.7))
 	_dust = make_dust(90, 1.7, 2.6)

@@ -28,7 +28,6 @@ var _switches: Array[Node3D] = []
 
 ## `prop` makes the parts, as any prop does.
 func build(prop: Prop) -> void:
-	prop.rounded(Vector3(0.70, 0.46, 0.09), 0.02, Vector3(0, 0, -0.05), "#e3e4de r0.5", self)
 	_face.albedo_texture = load(ART + "panel.png")
 	_face.roughness = 0.55
 	_face.emission_enabled = true

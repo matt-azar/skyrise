@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from 70374ce8080864d57fbbc0ab756f39a7 as 96e0e2e65a0a1c7a5a5000490943f77a
+
+[ext_resource type="PackedScene" path="res://art/models/moon_lab/islands.glb" id="ext_1"]
+
+[node name="MoonLabGantry" type="StaticBody3D" unique_id=1416572369]
+
+[node name="Islands0" parent="." unique_id=1218586656 instance=ExtResource("ext_1")]

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from f7cae406e85410a286fc29cddc4c8313 as 98fe3d3641457acba2c83203e9ec2f46
+
+[ext_resource type="PackedScene" path="res://art/models/moon_shell/laboratory.glb" id="ext_1"]
+
+[node name="MoonShellTrimLaboratory" type="StaticBody3D" unique_id=226026656]
+
+[node name="Laboratory0" parent="." unique_id=110619665 instance=ExtResource("ext_1")]

@@ -14,14 +14,22 @@ LEVEL = 69
 H = 2.9 # Ceilings
 GROUND = -0.5 # The ground outside, from the base's floor. Elsewhere, ask ground(x, z)
 
-# The base, 1969: white enamel, sage, bare aluminum, one orange.
-ENAMEL, PANEL = "#dfe2dc r0.45", "#e9ebe5 r0.5"         # Walls and equipment cases
-SAGE, SAGE_DARK = "#8fa392 r0.5", "#4f6256 r0.55"       # Lower walls, consoles
-ORANGE = "#d2571e r0.5"                                  # The accent: handles, hatches, what matters in an emergency
-ALUMINUM, STEEL = "#b4b9bb r0.38 m0.75", "#8b9194 r0.4 m0.7"
+# The base, 1969: white enamel, sage, bare aluminum, one orange. These are real surfaces with their own
+# relief, drawn by tools/moon/shell.py, and look best on rounded shapes. Plain paint for the same tones,
+# where something needs one: "#dfe2dc", "#e9ebe5", "#8fa392", "#4f6256", "#d2571e", "#b4b9bb", "#8b9194".
+ENAMEL, PANEL = "moon_enamel_white", "moon_enamel_panel" # Equipment cases
+SAGE, SAGE_DARK = "moon_enamel_sage", "moon_enamel_dark"
+ORANGE = "moon_enamel_orange"                            # The accent: handles, hatches, what matters in an emergency
+ALUMINUM, STEEL = "moon_aluminum", "moon_steel"
 CHARCOAL, BLACK = "#2a2d2e r0.7", "#101112 r0.5"
-LINO, DECK = "moon_lino", "#6d7571 r0.6"                 # Floors: living rooms, and working rooms
-CEILING_WHITE = "#e4e6e0 r0.8"
+DARK = "#26292b r0.8"                                    # Plugs, feet and housings
+GASKET, BLANKET, SEAT = "moon_gasket", "moon_blanket", "moon_seat_orange" # Rubber, beta cloth, orange vinyl
+# In the sculpting kit a finish takes a color: "moon_enamel #8fa392", "moon_metal #b4b9bb", "moon_vinyl #c4521f", "moon_canvas #d9d6c8".
+
+# The shell. Walls, floors and ceilings find their room by where they stand, and their seams meet its corners.
+# Partitions of an area's own should use WALL too: wall(id, a, c, WALL).
+WALL, CEILING, COVE = "moon_wall", "moon_ceiling", "moon_cove"
+TILE, DECK, CARPET, CORK, RUBBER_FLOOR, GRATING = "moon_tile", "moon_deck", "moon_carpet", "moon_cork", "moon_rubber_floor", "moon_grating"
 WALNUT, OAK = "#5c3d28 r0.55", "#b08a5c r0.6"            # A little wood, in the galley and bunks only
 MUSTARD, AVOCADO, RUST = "#c89a34 r0.85", "#6f7a3a r0.85", "#a84e2a r0.9" # Cloth and plastic, living rooms only
 GOLD_FOIL, SILVER_FOIL = "#c98f2e r0.28 m0.9", "#c9cdd0 r0.22 m0.95" # Outdoors

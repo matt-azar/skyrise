@@ -1,6 +1,6 @@
 shader_type spatial;
 // Boot prints, bare feet and writing, pressed into the dust. Each copy says which picture it takes.
-render_mode ambient_light_disabled, specular_disabled, depth_draw_never, shadows_disabled;
+render_mode ambient_light_disabled, specular_disabled, depth_draw_never;
 
 #include "res://game/props/moon/moon.gdshaderinc"
 

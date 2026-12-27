@@ -1,0 +1,18 @@
+[gd_scene format=3]
+; built from 27b6a363e40db8f01131f038c42cd22d as 7a5e2b3214863a064b26facb147c2f97
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(2.6, 0.9, 0.66)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(2.6, 0.12, 0.12)
+
+[node name="MoonLabBenchEast" type="StaticBody3D" unique_id=223364905]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, -0.3)
+shape = SubResource("box_2")

@@ -15,20 +15,10 @@ var _tween: Tween
 
 func _ready() -> void:
 	_pan = pivot(PAN)
-	lathe([Vector2(0, 0), Vector2(0.09, 0), Vector2(0.14, 0.018), Vector2(0.138, 0.022), Vector2(0.088, 0.005), Vector2(0, 0.005)], Vector3(0, -0.015, 0), "#b4b9bb r0.3 m0.8", _pan)
-	var dial := pivot(Vector3(0, 0.25, -0.072))
-	cylinder(0.105, 0.006, Vector3.ZERO, "#f2f0e4 r0.5", dial).rotation.x = PI / 2.0
-	for i: int in 20:
-		var turn := -TAU * i / 20.0
-		var tick := box(Vector3(0.002, 0.014 if i % 5 == 0 else 0.007, 0.002), Vector3(-sin(turn), cos(turn), 0) * 0.092 + Vector3(0, 0, 0.004), "#222222 r0.6", dial)
-		tick.rotation.z = turn
-	for i: int in 4:
-		var turn := -TAU * i / 4.0
-		words(["0", ".5", "1", "1.5"][i], 0.02, Vector3(-sin(turn), cos(turn), 0) * 0.071 + Vector3(0, 0, 0.005), Color("222222"), "sign", dial)
-	words("KILOGRAMS", 0.0105, Vector3(0, -0.035, 0.005), Color("222222"), "sign", dial)
-	words("MASS = READING X 6", 0.0085, Vector3(0, -0.05, 0.005), Color("a8371f"), "sign", dial)
-	_needle = pivot(Vector3(0, 0, 0.009), dial)
-	box(Vector3(0.004, 0.09, 0.002), Vector3(0, 0.035, 0), "#c22a1a r0.5", _needle)
+	part(MoonLabParts.of("scale", "Pan"), Vector3.ZERO, _pan)
+	_needle = pivot(Vector3(0, 0.25, -0.06))
+	box(Vector3(0.004, 0.105, 0.0015), Vector3(0, 0.034, 0), "#c22a1a r0.5", _needle)
+	cylinder(0.009, 0.004, Vector3.ZERO, "#2a2d2e r0.5", _needle).rotation.x = PI / 2.0
 	_handle = handle("Weigh a rock", Vector3(0.32, 0.42, 0.34), Vector3(0, 0.24, 0), _use)
 	FloorManager.when_complete(func() -> void:
 		_rocks = MoonLabRocks.of(self)

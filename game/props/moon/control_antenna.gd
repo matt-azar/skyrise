@@ -18,17 +18,15 @@ var _was_locked := false
 
 
 func _make() -> void:
-	plate("DISH", Vector2(-0.33, 0.0), Vector2(0.6, 0.32))
 	_wheel = pivot(Vector3(-0.51, 0.0, 0.006), panel)
-	cylinder(0.055, 0.016, Vector3(0, 0, 0.008), "#4f6256 r0.55", _wheel).rotation.x = PI / 2.0
+	MoonControlParts.add(self, "stick_base", Vector3(0, 0, -0.004), _wheel, 1.15)
 	var stick := pivot(Vector3(0, 0, 0.012), _wheel)
 	stick.name = "Stick"
-	cylinder(0.008, 0.07, Vector3(0, 0, 0.035), "#b4b9bb r0.38 m0.75", stick).rotation.x = PI / 2.0
-	ball(0.02, Vector3(0, 0, 0.075), "#d2571e r0.5", stick)
+	MoonControlParts.add(self, "stick", Vector3(0, 0, -0.014), stick, 1.15)
 	_hearing = MoonControlMeter.add(self, panel, "EARTH", Vector3(-0.32, 0.02, 0.006), 0.062)
 	rounded(Vector3(0.17, 0.045, 0.008), 0.003, Vector3(-0.14, 0.045, 0.008), "#101112 r0.5", panel)
 	_where = words("", 0.016, Vector3(-0.14, 0.045, 0.0135), Color("ffc070"), "terminal", panel)
-	_lock = ball(0.012, Vector3(-0.19, -0.035, 0.008), MoonControlToggle.DARK, panel)
+	_lock = MoonControlParts.add(self, "jewel_off", Vector3(-0.19, -0.035, 0.002), panel)
 	words("ON THE EARTH", 0.0165, Vector3(-0.115, -0.035, 0.008), Color("eef0ea"), "sign", panel)
 	words("EARTH:  174 DEGREES, 10 UP", 0.0165, Vector3(-0.32, -0.118, 0.009), Color("eef0ea"), "sign", panel)
 	_station = station("Steer the dish", HINT, Vector3(0.34, 0.26, 0.16), PANEL_AT + Vector3(-0.42, 0.02, 0.04), Vector3(-0.2, 1.42, 0.5), PANEL_AT + Vector3(-0.2, 0.02, 0.0))
@@ -36,11 +34,8 @@ func _make() -> void:
 	_station.pressed.connect(func(event: InputEvent) -> void:
 		if event.is_action_pressed(&"fire") and _station.is_processing():
 			_station.leave())
-	plate("SOLAR ARRAY", Vector2(0.33, 0.0), Vector2(0.6, 0.32))
 	_lever = pivot(Vector3(0.14, -0.02, 0.006), panel)
-	box(Vector3(0.012, 0.09, 0.012), Vector3(0, 0.04, 0.02), "#b4b9bb r0.38 m0.75", _lever)
-	ball(0.017, Vector3(0, 0.088, 0.02), "#d2571e r0.5", _lever)
-	cylinder(0.026, 0.02, Vector3.ZERO, "#101112 r0.5", _lever).rotation.x = PI / 2.0
+	MoonControlParts.add(self, "lever", Vector3(0, 0, -0.004), _lever)
 	words("FLAT       UP", 0.0165, Vector3(0.14, -0.06, 0.008), Color("eef0ea"), "sign", panel)
 	handle("Tilt the solar array", Vector3(0.2, 0.2, 0.1), Vector3(0.14, 0.02, 0.04), func(_who: Player) -> void: tilt_on(), panel).name = "Lever"
 	_kilowatts = MoonControlMeter.add(self, panel, "KILOWATTS", Vector3(0.36, 0.02, 0.006), 0.062)
@@ -69,7 +64,7 @@ func _on_changed(_what: StringName) -> void:
 	var locked := good > LOCK
 	if locked != _was_locked:
 		_was_locked = locked
-		_lock.mesh.surface_set_material(0, Blocks.material("#7dff9a g2.2" if locked else MoonControlToggle.DARK))
+		_lock.mesh = MoonControlParts.mesh("jewel_green" if locked else "jewel_off")
 		if locked and net.is_processing():
 			sound("moon_control_tone", PANEL_AT, -8.0)
 			MoonBase.enter(self, "dish")

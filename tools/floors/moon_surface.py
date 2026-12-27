@@ -9,16 +9,8 @@ def scripted(name, **k): return prop([], script=f"moon/surface_{name}", **k)
 
 
 def director():
-    """A folding chair of canvas and wood. The name goes on the back in place()."""
-    wood, canvas = "#b8894f r0.6", "#24282b r0.95"
-    boxes = [hit(.56, .46, .44, 0, 0, 0)]
-    for z in (-.18, .18):
-        boxes += [tube([[-.27, .02, z], [.27, .47, z]], .014, wood), tube([[.27, .02, z], [-.27, .47, z]], .014, wood)]
-    for x in (-.29, .29):
-        boxes += [b(.035, .03, .46, x, 0, 0, wood, .008), b(.03, .5, .03, x, .46, -.19, wood, .006), b(.03, .2, .03, x, .46, .19, wood, .006),
-                  b(.055, .022, .46, x, .66, 0, wood, .008), b(.03, .03, .42, x, .45, 0, wood, .006)]
-    boxes += [b(.56, .012, .4, 0, .455, 0, canvas), b(.6, .2, .014, 0, .74, -.19, canvas, .005)]
-    return prop(boxes, script="moon/surface_dark", seats=[{"at": [0, .47, .02], "size": [.6, .9, .6]}])
+    """A folding chair of canvas and wood, from tools/moon/models/outside_things.py."""
+    return prop([hit(.6, .46, .46, 0, 0, 0), hit(.6, .5, .06, 0, .45, -.21)], script="moon/surface_director", seats=[{"at": [0, .47, .02], "size": [.6, .9, .6]}])
 
 
 PROPS = {
@@ -81,7 +73,9 @@ def moment(t):
 
 VIEWS = [
     v("base_south", -3, 25, 0, 6), v("base_southwest", -31, 22, -55, 4), v("base_west", -34, -4, -90, 4), v("base_north", 4, -30, 180, 5), v("base_northwest", -28, -24, -130, 5),
-    v("base_east", 32, -6, 90, 4), v("base_high", -30, 38, -38, -22, 22), v("base_port", -13, 11.5, 15, 8), v("base_inside", 0, 0, 180, 0),
+    v("base_east", 32, -6, 90, 4), v("base_high", -30, 38, -38, -22, 22), v("yard_porch", .5, 21, 0, 0), v("yard_porch_near", 2.8, 15.6, 35, -6), v("yard_from_porch", 0, 11, 180, -6, 2.2), v("yard_supply", 14, 22.6, -25, -6), v("yard_supply_in", 12.6, 16.5, -90, -10), v("yard_aerials", 17.5, 27.5, -115, -2), v("yard_tanks", 8.5, -19.5, -130, 0), v("yard_bank", -23, -16.5, -125, 0), v("yard_dish", 7, 27, -110, 2), v("yard_array", -24, -6, 62, -4), v("yard_ladder", -22.5, 8.5, -45, 0),
+    v("yard_paths", -6.5, 11, 115, -14, 2.4), v("yard_pads", -34, 28, 125, -6), v("yard_boulder", 6.8, -92.2, -54, -14), v("base_hull", -12, 10, 20, 14), v("base_30", -4, 41, 0, 0), v("base_30_west", -48, 8, -85, 0), v("base_30_east", 48, 4, 85, 0),
+    v("base_port", -13, 11.5, 15, 8), v("base_inside", 0, 0, 180, 0),
     {"name": "port_out", "at": [-10, 1.6, 5.2], "yaw": 180, "pitch": 2}, {"name": "port_lab", "at": [0.6, 1.6, -10], "yaw": 5, "pitch": 0},
     v("hill_up", 26, 96, 200, 6), v("hill_chairs", 30.5, 121.5, -40, -10), v("hill_behind", 34, 113.5, 180, -8), v("hill_near", 35.4, 120.3, 25, -18), v("hill_seventh", 37.9, 120.2, 25, -20, 1.4),
     v("trail", 1, 19, 190, -8),

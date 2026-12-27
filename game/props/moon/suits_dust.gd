@@ -29,11 +29,9 @@ var _player: Player
 
 func _ready() -> void:
 	_needle = needle(Vector3(0.46, 1.0, 0.074), 0.085, "DUST")
-	tape("BRUSH SUIT HERE", 0.02, Vector3(0.0, 1.045, 0.02))
+	tape("BRUSH SUIT HERE", 0.02, Vector3(-0.17, 1.085, 0.0155))
 	_brush = pivot(Vector3(-0.36, 0.80, 0.045))
-	rounded(Vector3(0.026, 0.28, 0.018), 0.008, Vector3(0, 0.10, 0), "#b08a5c r0.6", _brush)
-	rounded(Vector3(0.055, 0.15, 0.02), 0.008, Vector3(0, -0.02, 0), "#b08a5c r0.6", _brush)
-	box(Vector3(0.047, 0.14, 0.035), Vector3(0, -0.02, 0.027), "#cfc7b0 r1", _brush)
+	MoonSuitsModels.piece(self, MoonSuitsModels.ROOM % "brush", "Body", Vector3.ZERO, _brush)
 	handle("Brush off the dust", Vector3(0.75, 0.42, 0.16), Vector3(-0.12, 0.86, 0.06), func(player: Player) -> void: _use(player))
 	_prints = _many(PRINTS, Vector3(0.11, 0.004, 0.27), "#8d8a84 r1 a0.42")
 	_grains = _many(GRAINS, Vector3(0.007, 0.007, 0.007), "#a5a29b r1")

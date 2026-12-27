@@ -57,20 +57,14 @@ func _ready() -> void:
 	paper.material = _look
 	part(paper, Vector3.ZERO, _drum)
 	for y: float in [-1.0, 1.0]:
-		cylinder(RADIUS + 0.004, 0.014, Vector3(0, y * (LONG / 2.0 + 0.003), 0), "#b4b9bb r0.3 m0.8", _drum)
-		cylinder(0.018, 0.08, Vector3(0, y * (LONG / 2.0 + 0.04), 0), "#8b9194 r0.4 m0.7", _drum)
-		for i: int in 3: # So that it can be seen to turn.
-			cylinder(0.02, 0.004, Vector3(sin(TAU * i / 3.0) * 0.1, y * (LONG / 2.0 + 0.012), cos(TAU * i / 3.0) * 0.1), "#2a2d2e r0.7", _drum)
+		part(MoonLabParts.of("seismograph", "DrumEnd"), Vector3(0, y * (LONG / 2.0 + 0.003), 0), _drum).rotation.x = 0.0 if y > 0.0 else PI
 	# The pen rides on a rail in front.
 	var touch := Vector3(0, 1.0 + sin(PEN_TURN) * RADIUS, -0.08 + cos(PEN_TURN) * RADIUS)
-	cylinder(0.008, 0.86, Vector3(0, 1.0 + 0.16, 0.13), "#8b9194 r0.3 m0.8").rotation.z = PI / 2.0
-	for x: float in [-0.42, 0.42]:
-		rounded(Vector3(0.03, 0.4, 0.03), 0.008, Vector3(x, 0.97, 0.13), "#dfe2dc r0.45")
 	_arm = pivot(Vector3(0, touch.y, touch.z))
-	rounded(Vector3(0.05, 0.045, 0.045), 0.01, Vector3(0, 1.16 - touch.y, 0.13 - touch.z), "#d2571e r0.5", _arm)
+	part(MoonLabParts.of("seismograph", "Pen"), Vector3(0, 1.16 - touch.y, 0.13 - touch.z), _arm)
 	tube([Vector3(0, 1.16 - touch.y, 0.13 - touch.z), Vector3(0, 0.035, 0.035), Vector3(0, 0.001, 0.001)], 0.003, "#b4b9bb r0.38 m0.75", _arm)
 	ball(0.006, Vector3(0, 0.006, 0.006), "#16204a r0.4", _arm)
-	words("GROUND MOTION     INSTRUMENTS, 60 M SOUTH", 0.022, Vector3(0, 0.81, 0.105), Color("2a2d2e"), "sign").rotation.x = -0.3
+	words("GROUND MOTION     INSTRUMENTS, 60 M SOUTH", 0.022, Vector3(0, 0.812, 0.1238), Color("e8e2d0"), "sign")
 	var close := station("Look at the paper", "[Esc]  Step back", Vector3(0.8, 0.36, 0.4), Vector3(0, 1.0, -0.06), Vector3(0, 1.42, 0.36), Vector3(0, 1.04, 0.0))
 	close.field_of_view = 58.0
 	var stamp := handle("Hit the desk", Vector3(1.4, 0.06, 0.2), Vector3(0, 0.76, 0.26), func(_who: Player) -> void:
@@ -81,6 +75,7 @@ func _ready() -> void:
 	remember()
 	_new_sheet()
 	FloorManager.when_complete(_join)
+	MoonLabParts.print_nearby(self)
 
 
 func _join() -> void:

@@ -13,6 +13,7 @@ var _is_lit := true
 
 
 func _ready() -> void:
+	MoonSurfaceKit.show_painted(self, MoonSurfaceKit.meshes("yard")["Porch"], MoonSurfaceKit.paint(false, 0.45, -0.5))
 	var name_words := words("STILLWATER", 0.085, Vector3(-1.32, 1.66, 0.488), INK, "sign")
 	name_words.visibility_range_end = 30.0
 	var under := words("STATION", 0.045, Vector3(-1.32, 1.55, 0.488), INK, "sign")

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from 71170e445d10751f56f0d77545f1deff as 27168208a905896c113711b9095b4b9d
+
+[ext_resource type="Script" path="res://game/props/moon/lab_carousel.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.8, 1.85, 0.8)
+
+[node name="MoonLabCarousel" type="StaticBody3D" unique_id=82203546]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.925, 0)
+shape = SubResource("box_1")

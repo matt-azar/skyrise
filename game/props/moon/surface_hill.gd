@@ -25,8 +25,6 @@ const DAY: Dictionary[String, float] = {
 	"turn": 0.0, "wheel": 0.0, "blue": 0.0, "stars": 0.0,
 }
 const LINES: Array[Array] = [[49.0, "rise"]]
-const WEBBING := ["#3f6f5a r0.8", "#e8e2d0 r0.8"]
-const SILVER := "#b9bec0 r0.3 m0.6"
 
 var time := -1.0 ## Seconds into the Earthrise, or -1.
 var seats: Array[Seat] = []
@@ -44,6 +42,7 @@ var _lid: Node3D
 var _is_open := false
 var _radio_lamp: MeshInstance3D
 var _radio_on := false
+var _things: Dictionary[String, Mesh] = {}
 
 
 ## Where a chair stands, from the middle of the row on the ground. 6 is the last.
@@ -52,7 +51,14 @@ static func chair_at(i: int) -> Vector3:
 	return Vector3(RADIUS * sin(a), 0, RADIUS * (1.0 - cos(a)))
 
 
+## Runs on the reading thread.
+func prepare() -> void:
+	_things = MoonSurfaceKit.meshes("things")
+
+
 func _ready() -> void:
+	if _things.is_empty():
+		prepare()
 	for i: int in 7:
 		_chair(i)
 	_supper()
@@ -86,13 +92,7 @@ func _chair(i: int) -> void:
 	at.y = MoonSurfaceKit.ground(self, at.x, at.z)
 	var holder := pivot(at)
 	holder.rotation.y = -deg_to_rad((i - 3) * APART)
-	var shape := MoonSurfaceShape.new()
-	MoonSurfaceKit.folding_chair(shape, WEBBING[0], WEBBING[1])
-	if i in [1, 4]: # A blanket over the back
-		shape.rounded(Vector3(0.5, 0.05, 0.13), 0.02, Vector3(0, 0.93, -0.37), "#39465a r0.95")
-		shape.rounded(Vector3(0.5, 0.36, 0.035), 0.015, Vector3(0, 0.75, -0.42), "#39465a r0.95", Vector3(-10, 0, 0))
-		shape.box(Vector3(0.5, 0.03, 0.037), Vector3(0, 0.66, -0.437), "#d8d2c0 r0.95", Vector3(-10, 0, 0))
-	MoonSurfaceKit.show_mesh(self, shape.finish(MoonSurfaceKit.paint(false, 0.12)), Vector3.ZERO, holder)
+	MoonSurfaceKit.show_painted(self, _things["ChairBlanket" if i in [1, 4] else "ChairGreen"], MoonSurfaceKit.paint(false, 0.12), Vector3.ZERO, holder)
 	var seat := MoonSurfaceKit.seat(self, at + holder.basis * Vector3(0, 0.455, 0.02), holder.rotation.y)
 	seat.name = "Seat%d" % (i + 1)
 	seats.append(seat)
@@ -105,10 +105,7 @@ func _chair(i: int) -> void:
 func _supper() -> void:
 	var shape := MoonSurfaceShape.new()
 	var at := func(x: float, z: float) -> Vector3: return Vector3(x, MoonSurfaceKit.ground(self, x, z), z)
-	for i: int in 4: # A checked blanket, spread out
-		for k: int in 4:
-			var spot: Vector3 = at.call(-0.6 + 0.4 * i, 1.75 + 0.36 * k)
-			shape.box(Vector3(0.4, 0.014, 0.36), spot + Vector3(0, 0.012, 0), ["#a8402a r0.95", "#c9745a r0.95", "#e8e2d0 r0.95"][(i % 2) + (k % 2)])
+	MoonSurfaceKit.show_painted(self, _things["Blanket"], MoonSurfaceKit.paint(false, 0.12), at.call(0.0, 2.29) as Vector3)
 	var hamper: Vector3 = at.call(-0.25, 2.2)
 	hamper.y += 0.02
 	shape.model("moon_hamper", "Basket", Transform3D(Basis.IDENTITY, hamper))
@@ -137,17 +134,7 @@ func _radio() -> void:
 	var foot := Vector3(0.95, MoonSurfaceKit.ground(self, 0.95, 1.35), 1.35)
 	var set_at := pivot(foot)
 	set_at.rotation.y = 0.5 + PI # Its face to the chairs
-	var shape := MoonSurfaceShape.new()
-	shape.rounded(Vector3(0.34, 0.2, 0.1), 0.02, Vector3(0, 0.1, 0), "#8fa392 r0.5")
-	shape.rounded(Vector3(0.16, 0.13, 0.012), 0.005, Vector3(-0.07, 0.095, 0.051), "#c9cdd0 r0.4 m0.4")
-	for k: int in 6:
-		shape.box(Vector3(0.14, 0.006, 0.006), Vector3(-0.07, 0.05 + 0.018 * k, 0.058), "#26292b r0.6")
-	shape.box(Vector3(0.11, 0.04, 0.006), Vector3(0.09, 0.14, 0.05), "#f0e6c0 r0.4 g0.15")
-	for x: float in [0.055, 0.125]:
-		shape.cylinder(0.02, 0.02, Vector3(x, 0.07, 0.056), "#26292b r0.4", Vector3(90, 0, 0))
-	shape.tube([Vector3(-0.14, 0.2, 0), Vector3(-0.13, 0.25, 0), Vector3(0.13, 0.25, 0), Vector3(0.14, 0.2, 0)], 0.009, SILVER)
-	shape.tube([Vector3(0.15, 0.19, -0.02), Vector3(0.33, 0.78, -0.05)], 0.004, SILVER, 5)
-	MoonSurfaceKit.show_mesh(self, shape.finish(MoonSurfaceKit.paint()), Vector3.ZERO, set_at)
+	MoonSurfaceKit.show_painted(self, _things["Radio"], MoonSurfaceKit.paint(), Vector3.ZERO, set_at)
 	_radio_lamp = ball(0.007, Vector3(0.09, 0.105, 0.052), "#ff5a28 r0.3 g3", set_at)
 	_radio_lamp.hide()
 	handle("Turn the radio on or off", Vector3(0.4, 0.32, 0.22), Vector3(0, 0.15, 0), func(_who: Player) -> void: _play_radio(not _radio_on), set_at)

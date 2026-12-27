@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from da55546a5f0bf5dfa041aa0f3e373744 as e2d1fad2f0f6560c4fc4d24bb6919e6c
+
+[ext_resource type="PackedScene" path="res://art/models/moon_lab/west.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.16, 2, 0.5)
+
+[node name="MoonLabDry" type="StaticBody3D" unique_id=1560110059]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("box_1")
+
+[node name="West1" parent="." unique_id=1287171094 instance=ExtResource("ext_1")]

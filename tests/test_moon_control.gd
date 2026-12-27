@@ -1,11 +1,19 @@
 extends MoonSuite
 ## The control room and the observatory of the moon base.
 
+const STEP := 0.14 # How high the radio desk stands.
+
+
+## Puts the player on the step the radio desk stands on.
+func stand_on_step(x: float, z: float) -> void:
+	game.player.place(MoonBase.middle + Vector3(x, STEP + 0.02, z))
+	await physics_frames(3)
+
 
 func test_moon_control_radio_plays_the_landing_and_gets_an_answer() -> void:
 	var radio := await enter("ControlRadio") as MoonControlRadio
 	var paper := game.floors.floor_root.get_node(^"Generated/Props/ControlTeletype") as MoonControlTeletype
-	await stand_on(12.1, 5.0)
+	await stand_on_step(12.45, 5.45)
 	radio.tuned = 61.0
 	var knob := radio.get_node(^"Station") as PropStation
 	await use(knob, "the radio")
@@ -32,7 +40,7 @@ func test_moon_control_radio_plays_the_landing_and_gets_an_answer() -> void:
 
 func test_moon_control_teletype_answers_what_is_typed() -> void:
 	var paper := await enter("ControlTeletype") as MoonControlTeletype
-	await stand_on(7.5, 2.3)
+	await stand_on_step(10.45, 5.45)
 	await use(paper.get_node(^"Station") as PropStation, "the teletype")
 	for letter: String in "visitors".split(""):
 		var event := InputEventKey.new()
@@ -58,7 +66,7 @@ func test_moon_control_dish_makes_the_picture_better() -> void:
 	var desk := await enter("ControlConsoleAntenna") as MoonControlDeck
 	var net := MoonControl.of(desk)
 	var dish := game.floors.floor_root.get_node(^"Generated/Props/ControlDish") as Prop
-	await stand_on(13.55, 4.6)
+	await stand_on(14.0, 3.25)
 	var before := net.hearing()
 	var station := desk.get_node(^"Station") as PropStation
 	await use(station, "the dish's stick")
@@ -131,6 +139,19 @@ func test_moon_control_plates_are_taken_and_developed() -> void:
 	bench.call(&"restore", [])
 	bench.call(&"restore", kept)
 	equal((bench.get(&"hung") as Array).size(), 1, "plates on the line after a save")
+
+
+func test_moon_control_step_and_curtain_let_the_player_by() -> void:
+	var curtain := await enter("ControlCurtain") as Prop
+	await stand_on(11.3, 3.9)
+	await look_at_point(MoonBase.middle + Vector3(11.3, 1.6, 5.4))
+	Input.action_press(&"forward")
+	await physics_frames(50)
+	Input.action_release(&"forward")
+	check(game.player.global_position.y > MoonBase.middle.y + STEP - 0.03 and game.player.global_position.z > MoonBase.middle.z + 4.7, "the step can be walked up: %s" % (game.player.global_position - MoonBase.middle))
+	await stand_on(14.6, -8.5)
+	await use(curtain.find_child("Curtain", true, false) as Interactable, "the curtain")
+	check(curtain.capture() == true, "it is drawn")
 
 
 func test_moon_control_log_and_lights() -> void:
