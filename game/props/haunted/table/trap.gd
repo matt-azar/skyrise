@@ -21,6 +21,13 @@ func _ready() -> void:
 	HotelFood.bar(_bar, [Vector3(-0.034, 0, 0), Vector3(-0.034, 0.002, -0.07), Vector3(0.034, 0.002, -0.07), Vector3(0.034, 0, 0)], 0.002, "haunted_iron")
 	HotelFood.bar(self, [Vector3(-0.036, 0.016, 0), Vector3(0.036, 0.016, 0)], 0.005, "haunted_iron")
 	box(Vector3(0.03, 0.003, 0.03), Vector3(0, 0.015, 0.045), "haunted_brass")
+	for i: int in 12:
+		var coil := cylinder(0.0085, 0.0022, Vector3(-0.029 + 0.0053 * i + (0.006 if i > 5 else 0.0), 0.016, 0), "haunted_iron")
+		coil.rotation.z = PI / 2.0
+	HotelFood.bar(self, [Vector3(0.018, 0.015, -0.082), Vector3(0.018, 0.022, -0.03), Vector3(0.006, 0.02, 0.028)], 0.0016, "haunted_iron")
+	for x: float in [-0.036, 0.036]:
+		cylinder(0.0035, 0.004, Vector3(x, 0.014, 0.0), "haunted_brass")
+	box(Vector3(0.05, 0.0006, 0.012), Vector3(0, 0.0123, 0.072), "#8a2a20 r0.8")
 	_cheese = part(HauntedShapes.prism(PackedVector2Array([Vector2(-0.015, 0), Vector2(0.015, 0), Vector2(0.015, 0.016)]), 0.02, Blocks.material("#c89a38 r0.6")), Vector3(0, 0.017, 0.045))
 	_gift = cylinder(0.008, 0.003, Vector3(0, 0.019, 0.045), "#3a5a6a r0.3")
 	_gift.hide()

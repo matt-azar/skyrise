@@ -352,6 +352,9 @@ def patterns():
     for i, (x, y, k, t) in enumerate(((-.5, .1, 1.0, 4), (-.1, 0, 1.2, -5), (.35, .12, .9, 8), (-.3, .5, .8, -12), (.2, .55, 1.0, 3))):
         shape = [[-.13, 0], [.13, 0], [.17, .3], [.11, .5], [.05, .46], [-.05, .46], [-.11, .5], [-.17, .3]] if i % 2 else [[-.16, 0], [.18, .03], [.1, .4], [.03, .52], [-.06, .4]]
         p += [prism([[a * k, c * k] for a, c in shape], .0015, x, y, .004 + .002 * i, paper[i % 3], turn=[0, 0, t]), sph(.008, .008, .008, x, y + .4 * k, .008 + .002 * i, "#a02028 r0.2", sides=6)]
+        c_, s_ = math.cos(math.radians(t)), math.sin(math.radians(t))
+        for u, v in [(u_ * .05 - .05, .07) for u_ in range(3)] + [(0, .13 + .055 * j) for j in range(4)]:
+            p.append(b(.022 if v < .1 else .003, .003 if v < .1 else .026, .0008, x + (u * c_ - v * s_) * k, y + (u * s_ + v * c_) * k - .012, .0052 + .002 * i, "#5a4a34 r1", turn=[0, 0, t]))
     return p
 
 
@@ -486,7 +489,8 @@ PROPS = {
     K + "pendant": prop([lathe([[.0, 0], [.07, 0], [.05, .03], [.012, .05], [0, .05]], 0, -.05, 0, BRASS, sides=18), tube([[0, 0, 0], [0, -.95, 0]], .008, BRASS), sph(.05, .07, .05, 0, -.9, 0, BRASS), tube([[0, -.87, 0], [-.12, -.82, 0], [-.27, -.92, 0], [-.3, -.9, 0], [-.3, -.88, 0]], .007, BRASS), tube([[0, -.87, 0], [.12, -.82, 0], [.27, -.92, 0], [.3, -.9, 0], [.3, -.88, 0]], .007, BRASS)], script=AT + "pendant"),
     K + "shelves_a": prop(shelves(seed=0)), K + "shelves_b": prop(shelves(seed=1)), K + "shelves_c": prop(shelves(seed=2)), K + "shelves_d": prop(shelves(seed=3)),
     K + "breathing_stack": prop([], script=AT + "breathing_stack"),
-    K + "linen_stack": prop([b(.42, .031, .33, .004 * math.sin(i * 2), .034 * i, .003 * math.cos(i * 3), [LINEN, "#d8d0be r0.95"][i % 2], r=.013) for i in range(8)], script=AT + "linen_stack"),
+    K + "linen_stack": prop([b(.42, .031, .33, .004 * math.sin(i * 2), .034 * i, .003 * math.cos(i * 3), [LINEN, "#d8d0be r0.95"][i % 2], r=.013) for i in range(8)] + [b(.42, .004, .002, .004 * math.sin(i * 2), .034 * i + .011 + j * .008, .003 * math.cos(i * 3) + .1652, "#4a5a7a r0.95") for i in (1, 3, 5) for j in (0, 1)]
+        + [b(.03, .004, .34, x, .27, 0, "#8a2a30 r0.9") for x in (-.1,)] + [b(.03, .27, .003, -.1, 0, z, "#8a2a30 r0.9") for z in (.171,)] + [b(.07, .045, .002, -.1, .11, .173, "#e8dcc0 r0.9"), b(.045, .004, .001, -.1, .133, .1745, "#2a2420 r0.9")], script=AT + "linen_stack"),
     K + "polite_ghost": prop(hamper(), script=AT + "polite_ghost"),
     K + "chute": prop(chute(), script=AT + "linen_chute"),
     K + "string_light": prop([], script=AT + "string_light"),

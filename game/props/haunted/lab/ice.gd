@@ -7,7 +7,7 @@ const HITS := 9
 
 var left := HITS
 
-var _ice: MeshInstance3D
+var _ice: Node3D
 var _watch: Node3D
 var _hand: Node3D
 var _pick: Node3D
@@ -17,7 +17,14 @@ var _tick := 0.0
 
 func _ready() -> void:
 	remember()
-	_ice = rounded(Vector3(0.44, 0.34, 0.3), 0.03, Vector3(0, 0.17, 0), "#bfe0f0 r0.03 a0.5")
+	_ice = pivot(Vector3(0, 0.17, 0))
+	rounded(Vector3(0.43, 0.33, 0.29), 0.035, Vector3.ZERO, "#bfe0f0 r0.03 a0.45", _ice)
+	for lump: Array in [[Vector3(-0.19, 0.13, 0.11), 0.4], [Vector3(0.18, 0.14, -0.1), -0.6], [Vector3(0.2, -0.08, 0.12), 0.9], [Vector3(-0.17, -0.1, -0.11), 0.2], [Vector3(0.02, 0.155, 0.1), -0.3]]:
+		var chunk := rounded(Vector3(0.1, 0.07, 0.085), 0.02, lump[0], "#cfe8f4 r0.08 a0.4", _ice)
+		chunk.rotation = Vector3(lump[1] * 0.4, lump[1], lump[1] * 0.3)
+	for crack: Array in [[Vector3(-0.08, 0.05, 0.02), 0.6], [Vector3(0.09, -0.03, -0.04), -0.9], [Vector3(0.1, 0.08, 0.06), 0.2], [Vector3(-0.11, -0.08, 0.04), -0.4]]:
+		var seam := box(Vector3(0.002, 0.12, 0.05), crack[0], "#eef8fc r0.2 a0.5", _ice)
+		seam.rotation = Vector3(0.3, crack[1], crack[1] * 0.7)
 	_watch = pivot(Vector3(0.02, 0.1, 0.02))
 	_watch.rotation = Vector3(-0.5, 0.3, 0.2)
 	cylinder(0.034, 0.012, Vector3.ZERO, "#c8a050 r0.25 m1", _watch).rotation.x = PI / 2.0
