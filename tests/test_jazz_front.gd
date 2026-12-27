@@ -248,6 +248,24 @@ func test_jazz_front_small_stations() -> void:
 	equal(page.letters.size(), 2, "letters written")
 	again(page)
 	equal(page.letters.size(), 2, "letters after a save")
+	page._at = Vector2i(1, 3)
+	page._down = false
+	page._move(Vector2i.DOWN)
+	page._turn_to_word()
+	check(page._down, "writing across where only a word down runs")
+	for cell: Vector2i in page._cells:
+		page.letters[cell] = page._cells[cell]
+	page._at = Vector2i(0, 3)
+	page.write("X")
+	check(not page.done and Captions.showing(page).contains("One letter"), "a full page with a mistake says nothing")
+	page._at = Vector2i(0, 3)
+	page.write("S")
+	check(page.done, "the crossword is not finished")
+	var rub := InputEventKey.new()
+	rub.physical_keycode = KEY_BACKSPACE
+	rub.pressed = true
+	page._pressed(rub)
+	equal(page.letters.size(), page._cells.size(), "letters after rubbing out a finished page")
 	station.leave()
 	var mirror := await enter("FrontMirror") as LullFrontHatMirror
 	await stand(-6.55, 2.4)

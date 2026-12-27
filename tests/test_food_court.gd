@@ -33,6 +33,7 @@ func test_stations_work() -> void:
 	Input.action_release(&"fire")
 	ice_cream.leave()
 	_carries(&"cone")
+	check(Captions.showing(self).contains(" turns."), "the cone's height was not told")
 	var burgers := await _enter("BurgerLine")
 	await _number(1)
 	burgers.leave()

@@ -14,8 +14,10 @@ func test_radio_transmitter_starts_in_order() -> void:
 	check(not transmitter.get(&"plate") and not transmitter.get(&"filaments"), "it should shut down")
 	transmitter.call(&"throw_plate") # Far too early.
 	check(transmitter.get(&"tripped"), "plate volts on cold tubes should trip the breaker")
+	check(Captions.showing(transmitter).contains("filaments were not warm"), "it does not say why it tripped")
 	transmitter.call(&"throw_filaments")
 	check(not transmitter.get(&"filaments"), "nothing works until the breaker is reset")
+	check(Captions.showing(transmitter).contains("Reset the main breaker"), "it does not say what to do")
 	transmitter.call(&"throw_breaker")
 	await wait_until(func() -> bool: return float(transmitter.get(&"_heat")) < 0.5, 4.0, "the tubes to cool")
 	transmitter.call(&"throw_filaments")
@@ -70,6 +72,7 @@ func test_radio_transmitter_shortwave_finds_signals() -> void:
 	await wait_until(func() -> bool: return radio.clarity > 0.7, 3.0, "the code to come in")
 	equal(radio.signal_id, "morse", "signal")
 	await wait_until(func() -> bool: return "morse" in radio.found, 5.0, "the log to be written")
+	check(station.hint.begins_with("Written in the log."), "nothing says that it was written down")
 	Input.action_press(&"left")
 	await wait_until(func() -> bool: return radio.clarity < 0.05, 3.0, "tuning away")
 	Input.action_release(&"left")

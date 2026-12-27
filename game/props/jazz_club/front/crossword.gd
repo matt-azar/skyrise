@@ -71,13 +71,32 @@ func _pressed(event: InputEvent) -> void:
 		KEY_DOWN: _move(Vector2i.DOWN)
 		KEY_SPACE: _down = not _down
 		KEY_BACKSPACE:
+			if done:
+				return
 			letters.erase(_at)
 			_move(-_way())
 		_:
 			var code := key.physical_keycode if key.unicode == 0 else String.chr(key.unicode).to_upper().unicode_at(0)
 			if code >= KEY_A and code <= KEY_Z:
 				write(char(code))
+	_turn_to_word()
 	_redraw()
+
+
+## Which of WORDS runs through a square that way, or -1.
+func _word_at(cell: Vector2i, down: bool) -> int:
+	for i: int in WORDS.size():
+		if bool(WORDS[i][3]) == down:
+			for j: int in String(WORDS[i][0]).length():
+				if _cell(WORDS[i], j) == cell:
+					return i
+	return -1
+
+
+## Writes the other way where no word runs this way.
+func _turn_to_word() -> void:
+	if _word_at(_at, _down) < 0:
+		_down = not _down
 
 
 func _way() -> Vector2i:
@@ -99,9 +118,15 @@ func write(letter: String) -> void:
 	sound("page", Vector3.ZERO, -20.0, 2.0)
 	if _cells.has(_at + _way()):
 		_at += _way()
+	var wrong := 0
 	for cell: Vector2i in _cells:
-		if letters.get(cell, "") != _cells[cell]:
+		if not letters.has(cell):
 			return
+		if letters[cell] != _cells[cell]:
+			wrong += 1
+	if wrong > 0:
+		Captions.say(self, "One letter is wrong." if wrong == 1 else "%d letters are wrong." % wrong)
+		return
 	done = true
 	Captions.say(self, "The crossword is finished.")
 	fact("jazz_front_crossword")
@@ -119,10 +144,11 @@ func _draw_page() -> void:
 	_board.draw_line(Vector2(40, 92), Vector2(680, 92), print_ink, 3)
 	var corner := Vector2(60, 20)
 	var hand := Lettering.font("hand")
+	var word_here := _word_at(_at, _down) if _station != null and _station.in_use() else -1
 	for cell: Vector2i in _cells:
 		var square := Rect2(corner + Vector2(cell) * CELL, Vector2.ONE * CELL)
 		var here := _station != null and _station.in_use() and cell == _at
-		_board.draw_rect(square, Color("e9c9b4") if here else Color("f0e9d6"))
+		_board.draw_rect(square, Color("e0895a") if here else Color("e6bf82") if word_here >= 0 and _word_at(cell, _down) == word_here else Color("f0e9d6"))
 		_board.draw_rect(square, print_ink, false, 3)
 		if letters.has(cell):
 			_board.draw_string(hand, square.position + Vector2(0, CELL * 0.8), letters[cell], HORIZONTAL_ALIGNMENT_CENTER, CELL, 52, INK if letters[cell] == _cells[cell] or not done else print_ink)
@@ -134,6 +160,8 @@ func _draw_page() -> void:
 		var first := _cell(word, 0)
 		var shift := Vector2(4, 16) if not word[3] else Vector2(CELL - 18, 16)
 		_board.draw_string(small, corner + Vector2(first) * CELL + shift, str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, print_ink)
+		if i == word_here:
+			_board.draw_rect(Rect2(40, 562 + across * 44, 656, 40), Color("e6bf82"))
 		_board.draw_string(text, Vector2(48, 590 + across * 44), "%d %s. %s" % [i + 1, "Down" if word[3] else "Across", word[4]], HORIZONTAL_ALIGNMENT_LEFT, 640, 28, print_ink)
 		across += 1
 	_board.draw_string(hand, Vector2(330, 160), "ask Hatch", HORIZONTAL_ALIGNMENT_LEFT, -1, 40, INK)

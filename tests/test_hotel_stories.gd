@@ -141,8 +141,9 @@ func test_hotel_stories_pictures_are_taken_and_kept() -> void:
 	await _stand(room, Vector3(0.1, 0, 0.75))
 	await use(room.find_children("*", "PropStation", true, false)[0] as PropStation, "the trays")
 	await wait_until(func() -> bool: return room._tray == 0 and not room._busy, 4.0, "the first tray")
-	room._bath = 1.0
+	room._bath = 1.15
 	room._show_bath()
+	check(room._image.albedo_color.r > 0.99, "the print darkens as soon as it is ready")
 	for i: int in 3:
 		await room._next_tray()
 	equal((room.kept.prints as Array).size(), 1, "prints on the line")

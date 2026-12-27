@@ -110,7 +110,20 @@ func _offer() -> void:
 	if not _station.in_use():
 		return
 	Captions.offer(self, _choices())
-	_station.say_hint("Mark 1 to 10 numbers with the mouse, or [W] [A] [S] [D] and [Space]      Chips: %d" % Casino.chips(self))
+	var marked := paper.strokes.size() if paper != null else 0
+	if marked == 0:
+		_station.say_hint("Mark 1 to 10 numbers with the mouse, or [W] [A] [S] [D] and [Space]      Chips: %d" % Casino.chips(self))
+	else:
+		_station.say_hint("%s      Chips: %d" % [pays_line(marked, paper.price), Casino.chips(self)])
+
+
+## What a ticket with so many numbers pays, in words.
+static func pays_line(marked: int, price: int) -> String:
+	var pays: Dictionary = CasinoKenoPaper.PAYS.get(marked, {})
+	var parts := PackedStringArray()
+	for caught: int in pays:
+		parts.append("%d pays %d" % [caught, CasinoKenoPaper.pays(marked, caught, price)])
+	return "%d marked. Catching %s." % [marked, ", ".join(parts)]
 
 
 func _on_pressed(event: InputEvent) -> void:

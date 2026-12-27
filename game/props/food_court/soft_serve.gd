@@ -4,6 +4,8 @@ extends Prop
 const FLAVORS: Array[Array] = [["Vanilla", "#f8eed8"], ["Chocolate", "#6a3c22"], ["Twist", ""]]
 const RING := 0.03
 const RISE := 0.016 # For one turn.
+const SWAYS := 8.5 # Turns from which it begins to sway.
+const FALLS := 11.0
 
 var _station: PropStation
 var _cone: Node3D
@@ -56,7 +58,8 @@ func _process(delta: float) -> void:
 	if _redraw <= 0.0 and _path.size() > 2:
 		_redraw = 0.05
 		_swirl.mesh = _swirl_mesh(_path)
-	if turns > 11.0:
+	_cone.rotation.z = 0.13 * smoothstep(SWAYS, FALLS, turns) * sin(_angle * 1.7)
+	if turns > FALLS:
 		_collapse()
 
 
@@ -65,6 +68,7 @@ func _collapse() -> void:
 	_angle = 0.0
 	_swirl.mesh = ArrayMesh.new()
 	_cone.position.y = 1.08
+	_cone.rotation.z = 0.0
 	sound("splat", Vector3(0, 1.1, 0.2), -4.0)
 	Captions.say(self, "That was too tall. It fell over.")
 
@@ -116,6 +120,8 @@ func _stop() -> void:
 		if turns > best:
 			Facts.put("food_court.tallest_cone", turns)
 			Captions.say(self, "%.1f turns. Your tallest yet." % turns)
+		else:
+			Captions.say(self, "%.1f turns. Your tallest is %.1f." % [turns, best])
 	if _cone != null:
 		_cone.queue_free()
 		_cone = null

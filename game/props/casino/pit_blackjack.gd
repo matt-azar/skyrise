@@ -35,6 +35,7 @@ var _wager: Array[HotelChipStack] = []
 var _side: HotelChipStack
 var _frame: CasinoPitFrame
 var _counts: Label3D
+var _mine: Array[Label3D] = [] # What each of the player's hands comes to.
 var _done: MeshInstance3D
 var _gone := 0 # Cards in the discard tray.
 
@@ -50,9 +51,9 @@ func _ready() -> void:
 	_frame = CasinoPitFrame.new()
 	_frame.position.y = TOP
 	add_child(_frame)
-	_counts = words("", 0.032, Vector3(0, TOP + 0.09, -0.04), Color("ffe2a4"), "sign")
-	_counts.rotation.x = -0.9
-	_counts.outline_size = 12
+	_counts = _count_label()
+	for i: int in 4:
+		_mine.append(_count_label())
 	_done = box(Vector3(0.075, 0.001, 0.104), DISCARDS, "#efe6d0 r0.6")
 	_done.hide()
 	_lena = CasinoPitHouse.at(self, Vector3(0, TOP + 0.05, -0.42))
@@ -66,6 +67,13 @@ func _ready() -> void:
 		if house != null:
 			house.changed.connect(count_again)
 		count_again())
+
+
+func _count_label() -> Label3D:
+	var label := words("", 0.032, Vector3(0, TOP + 0.09, -0.04), Color("ffe2a4"), "sign")
+	label.rotation.x = -0.9
+	label.outline_size = 12
+	return label
 
 
 ## The cloth's edge: straight for the dealer and round for the players.
@@ -203,6 +211,7 @@ func _hit() -> void:
 	phase = Phase.BUSY
 	_draw(active)
 	await _pause(BEAT + 0.12)
+	_show_counts()
 	phase = Phase.PLAY
 	if value(_codes(active)) >= 21:
 		_stand()
@@ -230,6 +239,7 @@ func _double() -> void:
 	phase = Phase.BUSY
 	_draw(active)
 	await _pause(BEAT + 0.2)
+	_show_counts()
 	phase = Phase.PLAY
 	_stand()
 
@@ -243,6 +253,7 @@ func _split() -> void:
 	hands.insert(active + 1, {"cards": [moved], "bet": hand.bet, "done": aces})
 	sound("hotel_chips", _pile.position, -10.0)
 	_lay_hands()
+	_show_counts()
 	_show_bets()
 	await _pause(BEAT)
 	_draw(active)
@@ -424,6 +435,8 @@ func _clear() -> void:
 	dealer.clear()
 	hands.clear()
 	_counts.text = ""
+	for label: Label3D in _mine:
+		label.text = ""
 	_frame.outline([] as Array[Rect2])
 	for card: HotelPlayingCard in old:
 		card.slide(DISCARDS + Vector3.UP * _gone * HotelPlayingCard.THICK, false, 0.0, 0.0, card != old[0])
@@ -442,6 +455,11 @@ func _show_discards() -> void:
 
 
 func _show_counts() -> void:
+	for i: int in _mine.size():
+		var held := (hands[i].cards as Array).size() if i < hands.size() else 0
+		_mine[i].text = "%s%d" % ["Soft " if is_soft(_codes(i)) and value(_codes(i)) < 21 else "", value(_codes(i))] if held > 1 else ""
+		if held > 1:
+			_mine[i].position = _hand_at(i) + Vector3(0.062 + held * 0.016 + _mine[i].text.length() * 0.007, 0.03, 0.0)
 	if dealer.is_empty() or hands.is_empty():
 		return
 	_counts.text = "%d" % value(_dealer_codes()) if dealer[0].face_up else ""

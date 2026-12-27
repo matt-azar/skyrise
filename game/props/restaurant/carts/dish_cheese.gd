@@ -108,4 +108,19 @@ static func taste(data: Dictionary) -> String:
 		var facts: Dictionary = cheeses()[picks[gone - 1]]
 		return "%s. %s" % [facts.name, facts.about + "."]
 	var good := float(data.get("quality", 1.0))
-	return "The cheeses go well together, from mild to strong." if good > 0.85 else "It is a good plate, but the choice could be better." if good > 0.5 else "The strong cheeses came too early and hid the mild ones."
+	if good > 0.85:
+		return "The cheeses go well together, from mild to strong."
+	return ("It is a good plate, but %s." if good > 0.5 else "It is a poor plate, because %s.") % _fault(picks)
+
+
+## What was wrong with a plate, the worst first.
+static func _fault(picks: Array) -> String:
+	var all := cheeses()
+	var families: Dictionary = {}
+	for i: int in picks.size():
+		if i > 0 and int(all[picks[i]].strength) < int(all[picks[i - 1]].strength):
+			return "a strong cheese came before a milder one"
+		families[all[picks[i]].family] = true
+	if families.size() < mini(picks.size(), 4):
+		return "some of the cheeses are too much alike"
+	return "some pieces were cut with the wrong knife"

@@ -93,6 +93,12 @@ func look() -> void:
 			_open(false)
 
 
+## Closes it if it was left open, so that she can hide here again.
+func shut() -> void:
+	if is_open:
+		_open(false)
+
+
 ## She is here, or no longer is.
 func hide_her(now: bool) -> void:
 	_told = now

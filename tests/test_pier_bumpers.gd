@@ -82,6 +82,7 @@ func test_pier_bumpers_driving_scoring_and_leaving() -> void:
 	await use(ride.seat, "the gate")
 	check(ride.mine >= 0 and ride.mine != PierBumpersRide.SHY, "no car for the player")
 	check(ride.is_running(), "getting in should start a round")
+	check(Captions.showing(ride).contains("hits you make count"), "nothing says what counts")
 	var own := ride.rink.cars[ride.mine]
 	var start := own.at
 	Input.action_press(&"forward")
@@ -111,6 +112,10 @@ func test_pier_bumpers_driving_scoring_and_leaving() -> void:
 	equal(ride.best, ride.hits, "the best")
 	var board := game.floors.floor_root.get_node("Generated/Props/BumpersBoard")
 	equal(board.call(&"reading", "hits"), "%03d" % ride.hits, "hits on the board")
+	ride.time_left = PierBumpersRide.LAST_CALL + 0.01
+	ride._process(STEP)
+	check(Captions.showing(ride).contains("seconds left"), "the round would end without a warning")
+	ride.time_left = 60.0
 	var other := ride.mine
 	await press(&"extra")
 	check(ride.mine != other and ride.mine != PierBumpersRide.SHY, "Q should give another car")

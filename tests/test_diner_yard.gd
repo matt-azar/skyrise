@@ -85,6 +85,8 @@ func test_diner_yard_satellite_is_timed() -> void:
 	_stand(scopes, Vector3(0, 0, 0.75))
 	await use(scopes.get_node(^"Scope2") as Interactable, "telescope B")
 	check(watch.mark().is_empty(), "timed a satellite that isn't there")
+	scopes.call_time()
+	check(scopes._said.contains("It rises in about"), "no word on when it comes")
 	for i: int in 3:
 		watch.call_it()
 		check(watch.is_up, "it does not rise")

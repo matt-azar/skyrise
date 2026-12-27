@@ -168,3 +168,25 @@ func test_a_thing_from_a_floor_that_is_gone_is_thrown_like_any_other() -> void:
 	check(Hands.of(game.player).throw(0.5) != null, "it stays in the hand")
 	equal(Hands.of(game.player).item, null, "in hand after it")
 	gone.free()
+
+
+func test_a_station_shows_its_keys_again_the_next_time() -> void:
+	await _stand()
+	var desk := PropStation.new()
+	desk.view = Marker3D.new()
+	desk.add_child(desk.view)
+	desk.hint = "[Space]  Throw"
+	game.floors.floor_root.add_child(desk)
+	desk.use(game.player)
+	desk.say_hint("You missed.")
+	desk.leave()
+	equal(desk.hint, "[Space]  Throw", "after a passing word")
+	desk.use(game.player)
+	desk.hint = "[Space]  Next"
+	desk.leave()
+	equal(desk.hint, "[Space]  Next", "after a script set it for good")
+	desk.say_hint("[Space]  Again")
+	desk.use(game.player)
+	desk.leave()
+	equal(desk.hint, "[Space]  Again", "after a word while nobody was there")
+	desk.queue_free()

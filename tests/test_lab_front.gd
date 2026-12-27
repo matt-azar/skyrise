@@ -34,6 +34,7 @@ func test_lab_front_weighing_from_empty_pan_to_stamp() -> void:
 	await wait_until(func() -> bool: return bench.load_on(false) == 57, 3.0, "the duck to land")
 	await wait_until(func() -> bool: return bench.angle > deg_to_rad(6.0), 6.0, "the left pan to sink")
 	check(not bench.write_down(), "wrote down a thing that does not balance")
+	check((_find(bench, "Weigh") as PropStation).hint.contains("too light"), "it does not say which way it is off")
 	for grams: String in ["50", "5", "2"]:
 		bench.toggle(bench.index_of(grams))
 	await wait_until(func() -> bool: return bench.is_level, 30.0, "57 grams to settle")

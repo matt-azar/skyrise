@@ -52,6 +52,7 @@ func _on_began() -> void:
 	_on_board = true
 	_best = 0.0
 	_bend_speed += 1.2
+	GymPoolDive.explain(self)
 	set_process(true)
 
 

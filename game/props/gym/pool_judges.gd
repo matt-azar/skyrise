@@ -28,7 +28,10 @@ func _on_judged(marks: Array[float], name_of_dive: String) -> void:
 		return
 	for i: int in 3:
 		_flip(i, marks[i], 0.35 * i + randf_range(0.0, 0.2))
-	Captions.say(self, "%s:  %.1f   %.1f   %.1f" % [name_of_dive, marks[0], marks[1], marks[2]], 5.0)
+	var line := "%s:  %.1f   %.1f   %.1f" % [name_of_dive, marks[0], marks[1], marks[2]]
+	if name_of_dive == GymPoolDive.FLOP:
+		line += "\nYou landed flat. Enter the water head first or feet first."
+	Captions.say(self, line, 5.0)
 
 
 func _on_card(_player: Player, i: int) -> void:

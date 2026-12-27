@@ -13,6 +13,7 @@ const ROUND := 90.0
 const FAIR_RIDE := 30.0 # Leaving after this long still gets the card punched.
 const WARM_UP := 1.4
 const HIT_REST := 0.35 # Seconds before another hit on the same car counts.
+const LAST_CALL := 10 # Seconds left when the bell rings.
 const SHY := 7 # Number 44.
 const COLORS: Array[Array] = [
 	["8f4a3c", "c4b694"], ["47746f", "c4b694"], ["b8954f", "a05244"], ["31435f", "b9ac8c"],
@@ -162,6 +163,7 @@ func _get_in() -> void:
 	seat._turn(Vector2(0, -0.14)) # A little down, to see the wheel
 	start()
 	seat.say_hint("[W] [S]  Drive      [A] [D]  Steer      Mouse  Look      [Q]  Another car      [Esc]  Get out")
+	Captions.say(self, "Drive into the other cars. Only the hits you make count.", 5.0)
 
 
 func _take_seat() -> void:
@@ -221,6 +223,9 @@ func _process(delta: float) -> void:
 		else:
 			time_left -= delta
 			if ceili(time_left) != before:
+				if before == LAST_CALL + 1 and mine >= 0:
+					sound("pier_bell", Vector3(5.2, 2.2, 5.6), -8.0, 1.15)
+					Captions.say(self, "%d seconds left." % LAST_CALL, 2.5)
 				changed.emit()
 	var live := is_running() and _warming == 0.0
 	for i: int in cars.size():
@@ -283,6 +288,7 @@ func _on_bumped(a: int, b: int, speed: float, at: Vector2, by_a: bool, by_b: boo
 		if _counted[other] == 0.0 and is_running():
 			hits += 1
 			_show_hits()
+			sound("pier_bumpers_flip", cars[mine].position + Vector3.UP, -4.0) # The counter on the dash
 			if hits > best:
 				best = hits
 			changed.emit()

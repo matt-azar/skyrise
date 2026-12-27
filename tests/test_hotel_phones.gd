@@ -73,6 +73,8 @@ func test_hotel_phones_switchboard_shift() -> void:
 	check(not board.on_shift, "the shift never ended, %d through" % board.put_through)
 	equal(board.put_through, (HotelLine.data().calls as Array).size(), "calls put through")
 	equal(board.long_way, 1, "calls sent the long way round")
+	equal(int(Hotel.of(board).memory.exchange_best), board.long_way + board.rang_off, "the fewest mistakes")
+	check((board.get(&"_card_words") as Label3D).text.contains("Fewest mistakes"), "the card doesn't name the best shift")
 	check(rang[0], "the exchange's own telephone did not ring for the last call")
 	await press(&"extra")
 	equal(game.player.station, null, "station after leaving")

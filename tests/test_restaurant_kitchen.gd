@@ -46,6 +46,17 @@ func test_restaurant_kitchen_consomme_clears() -> void:
 	equal(job.stage, "whisk", "after the whites")
 	await _rub(job, RestKitchenConsomme.POT, Vector2(0.08, 0.08), func() -> bool: return job.stage == "heat", "the whites to be whisked in")
 	job.hand = Vector3(-1.6, 1.08, 0.5)
+	job.gas = 0.5
+	job.heat = 0.55
+	await physics_frames(4)
+	check(job.work.hint.contains("not hot enough"), "no word that the gas is too low: " + job.work.hint)
+	job.gas = 1.0
+	await physics_frames(4)
+	job.heat = 0.35
+	await physics_frames(4)
+	check(job.work.hint.contains("too fast"), "no word that it heats too fast: " + job.work.hint)
+	job.rushed = 0.0
+	job.heat = 0.0
 	job.gas = 0.76
 	await wait_until(func() -> bool: return job.clear >= 1.0, 70.0, "the broth to clear")
 	check(job.heat < RestKitchenConsomme.BOILS, "a patient pot must not boil")
@@ -86,6 +97,7 @@ func test_restaurant_kitchen_consomme_forgives_a_boil() -> void:
 	await _start(job, Vector3(-1.7, 0, 1.45))
 	job.hand = Vector3(-1.6, 1.08, 0.5)
 	await wait_until(func() -> bool: return job.boiled > 0.25, 30.0, "the pot to boil")
+	check(job.work.hint.contains("boiling"), "no word that it boils")
 	check(job.clear < 0.8, "boiling should cloud it")
 	check(job.quality() >= 0.2, "nothing can fail")
 	job.work.leave()

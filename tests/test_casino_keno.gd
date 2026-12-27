@@ -90,6 +90,7 @@ func test_casino_keno_a_game_at_the_counter() -> void:
 	equal(desk.paper.marks(), wanted, "numbers marked with the keys")
 	await press(&"fire")
 	equal(desk.paper.marks().size(), 3, "marking 5 again takes it back")
+	check((desk.get_node(^"Station") as PropStation).hint.contains("3 marked. Catching 2 pays 5, 3 pays 210."), "the desk doesn't say what a ticket pays")
 	# By hand, with the mouse: a scribble over 5.
 	var from := CasinoKenoPaper.corner(5)
 	var click := InputEventMouseButton.new()

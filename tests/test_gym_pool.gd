@@ -245,3 +245,20 @@ func test_everything_can_be_used() -> void:
 		await physics_frames(2)
 	Hands.of(game.player).discard()
 	await physics_frames(5)
+
+
+func test_board_tells_the_keys_again_and_why_a_dive_failed() -> void:
+	var pool: GymPool = await _enter()
+	var station := _prop("S1PoolSpringboard").get_node(^"Station") as PropStation
+	var keys := station.hint
+	_put(13.1, 4.02, -14.5, PI)
+	station.use(game.player)
+	check(Captions.showing(game).contains("[Space] to spin"), "nothing says how to spin")
+	await physics_frames(10)
+	await press(&"forward")
+	await wait_until(func() -> bool: return game.player.station == null, 8.0, "the dive")
+	equal(station.hint, keys, "the board's keys after a dive")
+	await get_tree().create_timer(2.0).timeout
+	check(not Captions.showing(game).contains("flat"), "a good dive was called flat")
+	pool.judge(3.0, GymPoolDive.FLOP)
+	await wait_until(func() -> bool: return Captions.showing(game).contains("You landed flat."), 4.0, "the reason for the low marks")
