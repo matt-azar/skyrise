@@ -3,9 +3,11 @@
 
   tools/finale/b13_things.py          art/models/finale_rock/b13_things.glb, one node for each thing
   tools/finale/b13_things.py --treads Only the paving over the stair. The rest stays as it is in the file
+  tools/finale/b13_things.py --chests Only the chests and what is in them
   tools/finale/b13_things.py --coins  Also art/textures/finale_coins/, the ground of trodden coins
 
 The points' red is how open they are, and their alpha is 0 where they are gold.
+On a chest their green is 1 where it is wood and 0 where it is iron.
 """
 import json
 import struct
@@ -167,44 +169,254 @@ def chain(top, bottom, link=0.09):
     return trimesh.util.concatenate(parts)
 
 
-def chest(parts=("base", "lid")):
-    """1.1 m wide, with a round lid whose hinge is at the origin of the lid."""
-    made = []
-    if "base" in parts:
-        walls = [_slab((-0.55, 0.0, -0.32), (0.55, 0.07, 0.32), 0.02), _slab((-0.55, 0.05, 0.25), (0.55, 0.5, 0.32), 0.02), _slab((-0.55, 0.05, -0.32), (0.55, 0.5, -0.25), 0.02),
-                 _slab((-0.55, 0.05, -0.32), (-0.48, 0.5, 0.32), 0.02), _slab((0.48, 0.05, -0.32), (0.55, 0.5, 0.32), 0.02)]
-        for x in (-0.36, 0.0, 0.36):
-            walls.append(_slab((x - 0.045, -0.01, 0.3), (x + 0.045, 0.5, 0.345), 0.012))
-        walls += [_slab((-0.57, 0.0, -0.34), (0.57, 0.06, 0.345), 0.015), _slab((-0.09, 0.32, 0.31), (0.09, 0.5, 0.37), 0.015)]
-        made += walls
-    if "lid" in parts:
-        t = np.linspace(0, np.pi, 17)
-        arc = np.column_stack([np.cos(t) * 0.33, np.sin(t) * 0.24])
-        for low, high, more in ((-0.55, 0.55, 0.0), (-0.41, -0.31, 0.025), (-0.05, 0.05, 0.025), (0.31, 0.41, 0.025), (-0.575, -0.5, 0.02), (0.5, 0.575, 0.02)):
-            outer, inner = arc * (1 + more * 3), arc * 0.82
-            loop = np.concatenate([outer, inner[::-1]])
-            k = len(loop)
-            p = np.concatenate([np.column_stack([np.full(k, x), loop[:, 1], loop[:, 0]]) for x in (low, high)])
-            faces = []
-            for i in range(k):
-                j = (i + 1) % k
-                faces += [[i, j, k + j], [i, k + j, k + i]]
-            for i in range(16):
-                a, b, c, d = i, i + 1, k - 2 - i, k - 1 - i
-                faces += [[a, c, b], [a, d, c], [k + a, k + b, k + c], [k + a, k + c, k + d]]
-            made.append(creased(trimesh.Trimesh(p, faces, process=False)))
-        for x in (-0.53, 0.53): # The ends of the barrel.
-            n = 16
-            p = np.concatenate([[[x, 0, 0]], np.column_stack([np.full(17, x), arc[:, 1] * 0.95, arc[:, 0] * 0.95])])
-            faces = [[0, i + 1, i + 2] for i in range(n)] + [[0, i + 2, i + 1] for i in range(n)]
-            made.append(trimesh.Trimesh(p, faces, process=False))
-        made.append(_slab((-0.08, -0.1, 0.32), (0.08, 0.1, 0.39), 0.02))
-        for m in made[-(9):]:
-            m.vertices = m.vertices + [0, 0, 0.32]
-        if "base" in parts:
-            for m in made[-9:]:
-                m.vertices = m.vertices + [0, 0.5, -0.32]
-    return trimesh.util.concatenate(made)
+class Joinery:
+    """Boards, iron and nails, each with its own way of the grain. Kept beside the points are where they lie in the
+    picture of planks (art/textures/moby_timber) and whether they are wood (1) or iron (0)."""
+
+    # The planks in that picture, from top to bottom, without the joints between them.
+    ROWS = [(0.065, 0.155), (0.172, 0.262), (0.28, 0.37), (0.39, 0.485), (0.505, 0.605), (0.622, 0.715), (0.735, 0.82), (0.84, 0.935)]
+
+    def __init__(self, longest=0.2):
+        self.longest = longest
+        self.made = []
+        self.dice = np.random.default_rng(3)
+
+    def add(self, v, n, uv, wood, f, longest=None):
+        from rock import split_long
+        # The normals and the rest are made so small that they don't count as length.
+        row, f = split_long(np.column_stack([v, n * 1e-4, uv * 1e-4]).astype(np.float32), np.asarray(f, np.int32), longest or self.longest) if longest or self.longest else (np.column_stack([v, n * 1e-4, uv * 1e-4]), np.asarray(f))
+        v, n, uv = row[:, :3].astype(float), row[:, 3:6].astype(float) * 1e4, row[:, 6:].astype(float) * 1e4
+        self.made.append([v, n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9), uv, np.full(len(v), float(wood)), f])
+
+    def board(self, low, high, grain=0, wood=True, soft=0.005, longest=None):
+        """A block with its edges taken off. `grain` is the axis that the wood runs along."""
+        low, high = np.array(low, float), np.array(high, float)
+        middle, half = (low + high) / 2, (high - low) / 2
+        soft = min(soft, half.min() * 0.6)
+        v, n, ids = [], [], {}
+        for corner in np.ndindex(2, 2, 2):
+            way = np.array(corner) * 2 - 1
+            for axis in range(3):
+                ids[(*corner, axis)] = len(v)
+                v.append(middle + way * (half - soft * (np.arange(3) != axis)))
+                n.append(way * (np.arange(3) == axis))
+        v, n = np.array(v), np.array(n, float)
+        f = []
+        for axis in range(3):
+            b, c = (axis + 1) % 3, (axis + 2) % 3
+
+            def at(which, **turned):
+                corner = [0, 0, 0]
+                corner[axis], corner[b], corner[c] = turned["a"], turned["b"], turned["c"]
+                return ids[(*corner, which)]
+            for a in (0, 1):
+                f += self._square([at(axis, a=a, b=i, c=j) for i, j in ((0, 0), (1, 0), (1, 1), (0, 1))])
+            for i in (0, 1): # The edges that run along this axis.
+                for j in (0, 1):
+                    f += self._square([at(b, a=0, b=i, c=j), at(b, a=1, b=i, c=j), at(c, a=1, b=i, c=j), at(c, a=0, b=i, c=j)])
+        f += [[ids[(*corner, k)] for k in range(3)] for corner in np.ndindex(2, 2, 2)]
+        f = np.array(f)
+        q = v[f]
+        wrong = (np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]) * (q.mean(1) - middle)).sum(1) < 0
+        f[wrong] = f[wrong][:, ::-1]
+        top, bottom = self.ROWS[self.dice.integers(len(self.ROWS))]
+        start = self.dice.uniform()
+        across = [k for k in range(3) if k != grain]
+        wide = across[int(half[across[1]] > half[across[0]])]
+        # On the narrow sides the grain goes on round the edge.
+        other = across[0] if wide == across[1] else across[1]
+        t = (v[:, wide] - low[wide] + np.where(np.abs(n[:, wide]) > 0.5, v[:, other] - middle[other], 0)) / (high[wide] - low[wide])
+        self.add(v, n, np.column_stack([start + v[:, grain] / 1.5, top + (bottom - top) * np.clip(t, 0, 1)]), wood, f, longest)
+
+    def _square(self, q):
+        return [[q[0], q[1], q[2]], [q[0], q[2], q[3]]]
+
+    def nail(self, at, way, r=0.011):
+        way = np.array(way, float)
+        side = np.cross(way, (1, 0, 0) if abs(way[0]) < 0.8 else (0, 1, 0))
+        up = np.cross(way, side)
+        a = np.arange(6) * np.pi / 3
+        ring_ = np.outer(np.cos(a), side) + np.outer(np.sin(a), up)
+        v = np.concatenate([ring_ * r, ring_ * r * 0.7 + way * r * 0.45, [way * r * 0.62]]) + at
+        n = np.concatenate([ring_ + way * 0.3, ring_ * 0.6 + way, [way]])
+        f = []
+        for i in range(6):
+            j = (i + 1) % 6
+            f += [[i, j, 6 + j], [i, 6 + j, 6 + i], [6 + i, 6 + j, 12]]
+        self.add(v, n / np.linalg.norm(n, axis=1, keepdims=True), np.zeros((13, 2)), False, f)
+
+    def bar(self, path, radius, sides=6):
+        mesh = tube(path, radius, sides)
+        if mesh.volume < 0:
+            mesh.invert()
+        self.add(np.array(mesh.vertices), np.array(mesh.vertex_normals), np.zeros((len(mesh.vertices), 2)), False, np.array(mesh.faces))
+
+    def moved(self, move, since=0, turned=False):
+        """Puts what was made since then elsewhere. `move` takes points and normals and gives both, and `turned` says that it mirrors."""
+        for part in self.made[since:]:
+            part[0], part[1] = move(part[0], part[1])
+            if turned:
+                part[4] = part[4][:, ::-1]
+
+    def whole(self):
+        at = np.cumsum([0] + [len(p[0]) for p in self.made])
+        v, n, uv, wood = (np.concatenate([p[k] for p in self.made]) for k in range(4))
+        return v, n, uv, wood, np.concatenate([p[4] + a for p, a in zip(self.made, at)])
+
+
+WIDE, DEEP, TALL, THICK = 0.55, 0.32, 0.5, 0.036 # Half of a chest's width and depth, the height of its box, its boards.
+ROUND = (DEEP + 0.004, 0.245) # Of the lid: half its depth, and how high it is.
+BANDS = (-0.29, 0.29)
+
+
+def chest_box(made):
+    """Of oak boards and iron, open at the top."""
+    rows = np.linspace(0, TALL, 4) # Three boards high.
+    for low, high in zip(rows[:-1], rows[1:]):
+        for side in (-1, 1):
+            z = np.sort([side * DEEP, side * (DEEP - THICK)])
+            made.board((-WIDE, low, z[0]), (WIDE, high, z[1]), 0)
+            x = np.sort([side * WIDE, side * (WIDE - THICK)])
+            made.board((x[0], low, -DEEP + THICK), (x[1], high, DEEP - THICK), 2)
+    for low, high in zip(*(lambda k: (k[:-1], k[1:]))(np.linspace(-DEEP + THICK, DEEP - THICK, 4))):
+        made.board((-WIDE + THICK, 0.03, low), (WIDE - THICK, 0.065, high), 0) # The bottom.
+    out = 0.009
+    for side in (-1, 1):
+        face = np.sort([side * (DEEP - 0.003), side * (DEEP + out)])
+        for x in BANDS:
+            made.board((x - 0.036, 0.0, face[0]), (x + 0.036, TALL - 0.002, face[1]), 1, False, 0.003)
+            for y in (0.05, 0.17, 0.29, 0.41):
+                made.nail((x, y, side * (DEEP + out)), (0, 0, side))
+        for end in (-1, 1): # Angle irons on the corners.
+            x = np.sort([end * (WIDE + out), end * (WIDE - 0.06)])
+            made.board((x[0], 0.0, face[0]), (x[1], TALL - 0.002, face[1]), 1, False, 0.003)
+            x = np.sort([end * (WIDE - 0.003), end * (WIDE + out)])
+            z = np.sort([side * (DEEP - 0.003), side * (DEEP - 0.06)])
+            made.board((x[0], 0.0, z[0]), (x[1], TALL - 0.002, z[1]), 1, False, 0.003)
+            for y in (0.05, 0.25, 0.45):
+                made.nail((end * (WIDE - 0.026), y, side * (DEEP + out)), (0, 0, side))
+                made.nail((end * (WIDE + out), y, side * (DEEP - 0.03)), (end, 0, 0))
+    # The lock, with its keyhole, a drop handle on each end and the hinges.
+    front = DEEP + 0.012
+    made.board((-0.085, 0.3, DEEP - 0.003), (0.085, 0.47, front), 0, False, 0.004)
+    for x, y in ((-0.066, 0.32), (0.066, 0.32), (-0.066, 0.45), (0.066, 0.45)):
+        made.nail((x, y, front), (0, 0, 1), 0.008)
+    for end in (-1, 1):
+        x = end * WIDE
+        for z in (-0.085, 0.085):
+            made.board((min(x, x + end * 0.022), 0.31, z - 0.022), (max(x, x + end * 0.022), 0.36, z + 0.022), 1, False, 0.004)
+        t = np.linspace(0, np.pi, 11)
+        made.bar(np.column_stack([np.full(11, x + end * 0.02) + end * 0.014 * np.sin(t), 0.33 - 0.085 * np.sin(t) ** 0.7, -0.085 * np.cos(t)]), 0.0085)
+    for x in BANDS:
+        made.bar([(x - 0.045, TALL, -DEEP - 0.012), (x, TALL, -DEEP - 0.012), (x + 0.045, TALL, -DEEP - 0.012)], 0.013, 8)
+
+
+def chest_lid(made):
+    """A barrel of staves with a board at each end, hollow. The hinge is at its origin."""
+    since = len(made.made)
+    long = 1.0 # From the front over the top to the back, as the staves are laid out flat.
+    staves = np.linspace(0, long, 8)
+    for low, high in zip(staves[:-1], staves[1:]):
+        made.board((-WIDE, -THICK * 0.8, low), (WIDE, 0.0, high), 0)
+    for x, half in [(x, 0.036) for x in BANDS] + [(side * (WIDE - 0.026), 0.034) for side in (-1, 1)]:
+        made.board((x - half, -0.003, 0.0), (x + half, 0.009, long), 2, False, 0.003, 0.16)
+        for s in np.linspace(0.05, 0.95, 7):
+            made.nail((x, 0.009, s), (0, 1, 0))
+
+    def bend(p, n):
+        a = np.pi * p[:, 2] / long
+        z, y = np.cos(a) * ROUND[0], np.sin(a) * ROUND[1]
+        out = np.column_stack([np.cos(a) * ROUND[1], np.sin(a) * ROUND[0]])
+        out /= np.linalg.norm(out, axis=1, keepdims=True)
+        on = np.column_stack([-out[:, 1], out[:, 0]]) # Toward the back, as the flat z.
+        moved = np.column_stack([p[:, 0], y + out[:, 1] * p[:, 1], z + out[:, 0] * p[:, 1]])
+        return moved, np.column_stack([n[:, 0], out[:, 1] * n[:, 1] + on[:, 1] * n[:, 2], out[:, 0] * n[:, 1] + on[:, 0] * n[:, 2]])
+    made.moved(bend, since, True)
+    a = np.linspace(0, np.pi, 15)
+    outline = np.column_stack([np.cos(a) * (ROUND[0] - 0.02), np.sin(a) * (ROUND[1] - 0.02)])
+    for side in (-1, 1):
+        for x, way in ((WIDE - 0.008, side), (WIDE - 0.008 - THICK, -side)):
+            v = np.column_stack([np.full(16, x * side), np.append(outline[:, 1], 0.0), np.append(outline[:, 0], 0.0)])
+            f = np.array([[15, i, i + 1] for i in range(14)])
+            q = v[f]
+            wrong = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0])[:, 0] * way < 0
+            f[wrong] = f[wrong][:, ::-1]
+            row = Joinery.ROWS[2 if side > 0 else 5]
+            made.add(v, np.tile((float(way), 0, 0), (16, 1)), np.column_stack([v[:, 2] / 1.5 + 0.4, row[0] + (row[1] - row[0]) * v[:, 1] / ROUND[1]]), True, f)
+        edge = np.sort([side * (WIDE - 0.008), side * (WIDE - 0.008 - THICK)])
+        v = np.array([(x, 0.0, z) for x in edge for z in (outline[0, 0], outline[-1, 0])])
+        made.add(v, np.tile((0.0, -1.0, 0.0), (4, 1)), np.column_stack([v[:, 2] / 1.5, np.full(4, 0.2)]), True, [[0, 1, 2], [1, 3, 2]])
+    # The hasp, which comes down over the lock.
+    made.board((-0.032, -0.09, ROUND[0] + 0.012), (0.032, 0.05, ROUND[0] + 0.022), 1, False, 0.004)
+    made.board((-0.032, 0.01, ROUND[0] - 0.02), (0.032, 0.05, ROUND[0] + 0.018), 1, False, 0.004)
+    made.bar([(-0.012, -0.06, ROUND[0] + 0.02), (-0.012, -0.06, ROUND[0] + 0.036), (0.012, -0.06, ROUND[0] + 0.036), (0.012, -0.06, ROUND[0] + 0.02)], 0.005, 5)
+    made.moved(lambda p, n: (p + [0, 0, DEEP], n), since)
+
+
+def add_wood(name, made, hidden=None):
+    """Keeps something of Joinery: the points' green is 1 where they are wood. `hidden` leaves out what nobody sees."""
+    v, n, uv, wood, f = made.whole()
+    mesh = trimesh.Trimesh(v, f, vertex_normals=n, process=False)
+    tone = shade(mesh, [mesh])[:, 0]
+    if hidden is not None:
+        f = f[~hidden(v[f].mean(1), n[f].mean(1), tone[f].max(1))]
+        used, back = np.unique(f, return_inverse=True)
+        v, n, uv, wood, tone, f = v[used], n[used], uv[used], wood[used], tone[used], back.reshape(-1, 3)
+    color = np.ones((len(v), 4))
+    color[:, 0], color[:, 1] = tone, wood
+    PARTS.append((name, v, n, color, f, uv))
+
+
+def chests():
+    """1.1 m wide. One to open, in two parts, and one that stays shut, without its inside."""
+    made = Joinery()
+    chest_box(made)
+    add_wood("chest_base", made)
+    made = Joinery(0.3)
+    chest_lid(made)
+    add_wood("chest_lid", made)
+    made = Joinery(None)
+    chest_lid(made)
+    made.moved(lambda p, n: (p + [0, TALL, -DEEP], n))
+    chest_box(made)
+    inside = lambda p, n, tone: (np.abs(p[:, 0]) < WIDE - 0.02) & (np.abs(p[:, 2]) < DEEP - 0.02) & (p[:, 1] < TALL + 0.01) | (tone < 0.06) | (p[:, 1] < 0.01)
+    add_wood("chest", made, inside)
+    # What is in them: a heap up to the brim with loose coins on it, or a few on the boards.
+    add("hoard", hoard(), lit=0.7, gold=lambda p, n: np.ones(len(p)))
+    dice = np.random.default_rng(5)
+    x, z = dice.uniform(-0.47, 0.47, 130), dice.uniform(-0.25, 0.25, 130)
+    lay_coins("hoard_coins", x, hoard_height(x, z), z, dice, 0.35)
+    x, z = np.concatenate([dice.normal(0.36, 0.09, 26), dice.uniform(-0.45, 0.45, 12)]), np.concatenate([dice.normal(-0.2, 0.07, 26), dice.uniform(-0.24, 0.24, 12)])
+    keep = (np.abs(x) < 0.47) & (np.abs(z) < 0.25)
+    x, z = x[keep], z[keep]
+    # Those in the corner lie on one another.
+    near = np.array([sum(np.hypot(x[i] - x[:i], z[i] - z[:i]) < 0.045) for i in range(len(x))])
+    lay_coins("few_coins", x, 0.066 + near * 0.007, z, dice, 0.05 + 0.25 * (near > 0))
+
+
+def lay_coins(name, x, y, z, dice, lean):
+    """Coins of twelve sides, lying about as they fell."""
+    a = np.arange(12) * np.pi / 6
+    edge = np.column_stack([np.sin(a), np.zeros(12), np.cos(a)])
+    r, thick = 0.029, 0.0032
+    v = np.concatenate([edge * r + [0, thick, 0], edge * r * 0.86 + [0, thick * 1.35, 0], [[0, thick, 0]], edge * r - [0, thick, 0]])
+    n = np.concatenate([edge * 0.7 + [0, 0.7, 0], edge * -0.35 + [0, 0.94, 0], [[0, 1, 0]], edge])
+    f = []
+    for i in range(12):
+        j = (i + 1) % 12
+        f += [[i, j, 12 + j], [i, 12 + j, 12 + i], [12 + i, 12 + j, 24], [25 + i, 25 + j, j], [25 + i, j, i]]
+    points, normals, faces = [], [], []
+    lean = np.broadcast_to(lean, len(x))
+    for i in range(len(x)):
+        turn = trimesh.transformations.euler_matrix(dice.normal() * lean[i], dice.uniform(0, 6.28), dice.normal() * lean[i])[:3, :3]
+        size = dice.uniform(0.85, 1.1)
+        faces.append(np.array(f) + len(v) * i)
+        points.append(v @ turn.T * size + [x[i], y[i] + 0.003, z[i]])
+        normals.append(n @ turn.T)
+    points, normals = np.concatenate(points), np.concatenate(normals)
+    color = np.ones((len(points), 4))
+    color[:, 0] = np.tile(np.concatenate([np.full(12, 0.95), np.full(12, 0.75), [0.9], np.full(12, 0.35)]), len(x))
+    PARTS.append((name, points, normals, color, np.concatenate(faces)))
 
 
 def scale_parts():
@@ -245,12 +457,16 @@ def spill():
     return mesh
 
 
+def hoard_height(x, z):
+    p = np.column_stack([x, np.zeros(len(x)), z])
+    return 0.36 + 0.13 * np.cos(x * 2.8) * np.cos(z * 4.6) + 0.025 * noise(p, 0.12, 4, 2)
+
+
 def hoard():
     """What a full chest holds."""
     n = 26
-    u, v = np.meshgrid(np.linspace(-0.5, 0.5, n), np.linspace(-0.27, 0.27, n), indexing="ij")
-    p = np.column_stack([u.ravel(), np.zeros(n * n), v.ravel()])
-    p[:, 1] = 0.40 + 0.16 * np.cos(u.ravel() * 2.8) * np.cos(v.ravel() * 4.6) + 0.02 * noise(p, 0.12, 4, 2)
+    u, v = np.meshgrid(np.linspace(-WIDE + 0.02, WIDE - 0.02, n), np.linspace(-DEEP + 0.02, DEEP - 0.02, n), indexing="ij")
+    p = np.column_stack([u.ravel(), hoard_height(u.ravel(), v.ravel()), v.ravel()])
     ids = np.arange(n * n).reshape(n, n)
     a, b, c, d = ids[:-1, :-1].ravel(), ids[1:, :-1].ravel(), ids[1:, 1:].ravel(), ids[:-1, 1:].ravel()
     return trimesh.Trimesh(p, np.concatenate([np.stack([a, c, b], -1), np.stack([a, d, c], -1)]), process=False)
@@ -374,26 +590,32 @@ def coins_texture():
     Image.fromarray(((normal * 0.5 + 0.5) * 255).astype(np.uint8)).save(folder / "normal.jpg", quality=94)
 
 
-def kept(path):
-    """The things in the file as they are, but for the treads."""
+def kept(path, but):
+    """The things in the file as they are, but for those whose names begin with one of these."""
     data = path.read_bytes()
     long = struct.unpack("<I", data[12:16])[0]
     head, start = json.loads(data[20:20 + long]), 28 + long
 
     def get(index):
         a = head["accessors"][index]
-        kind, wide = {5126: "<f4", 5123: "<u2", 5125: "<u4"}[a["componentType"]], {"VEC3": 3, "VEC4": 4, "SCALAR": 3}[a["type"]]
+        kind, wide = {5126: "<f4", 5123: "<u2", 5125: "<u4"}[a["componentType"]], {"VEC2": 2, "VEC3": 3, "VEC4": 4, "SCALAR": 3}[a["type"]]
         return np.frombuffer(data, kind, a["count"] * (1 if a["type"] == "SCALAR" else wide), start + head["bufferViews"][a["bufferView"]]["byteOffset"]).reshape(-1, wide)
 
     for mesh in head["meshes"]:
-        if not mesh["name"].startswith("tread_"):
+        if not mesh["name"].startswith(but):
             part = mesh["primitives"][0]
-            yield mesh["name"], get(part["attributes"]["POSITION"]), get(part["attributes"]["NORMAL"]), get(part["attributes"]["COLOR_0"]) / 65535, get(part["indices"])
+            yield mesh["name"], get(part["attributes"]["POSITION"]), get(part["attributes"]["NORMAL"]), get(part["attributes"]["COLOR_0"]) / 65535, get(part["indices"]), *([get(part["attributes"]["TEXCOORD_0"])] if "TEXCOORD_0" in part["attributes"] else [])
 
 
 if __name__ == "__main__":
     if "--treads" in sys.argv:
-        everything = [*kept(ROOT / "art/models/finale_rock/b13_things.glb"), *treads()]
+        everything = [*kept(ROOT / "art/models/finale_rock/b13_things.glb", "tread_"), *treads()]
+        print(write("b13_things", everything) // 1024, "KB")
+        sys.exit()
+    if "--chests" in sys.argv:
+        chests()
+        print([(p[0], len(p[4])) for p in PARTS])
+        everything = [*kept(ROOT / "art/models/finale_rock/b13_things.glb", ("chest", "hoard", "few_coins")), *PARTS]
         print(write("b13_things", everything) // 1024, "KB")
         sys.exit()
     if "--coins" in sys.argv:
@@ -408,9 +630,7 @@ if __name__ == "__main__":
     add("weight", boulder(31, 5), 9000, 2.0)
     for side, name in ((1, "shell_a"), (-1, "shell_b")):
         add(name, broken(31, side), 5000, 2.0, lambda p, n: (np.linalg.norm(p, axis=1) < 0.80) * 1.0, lit=0.5)
-    add("chest", chest(), 2400)
-    add("chest_base", chest(("base",)), 3600)
-    add("chest_lid", chest(("lid",)))
+    chests()
     scale_parts()
     add("coin", coin())
     add("coin_big", trimesh.Trimesh(coin().vertices * 1.6, coin().faces, process=False))
@@ -418,7 +638,6 @@ if __name__ == "__main__":
         add(f"step_{'abc'[i]}", step(i), 900)
     PARTS += treads()
     add("spill", spill(), lit=0.4, gold=lambda p, n: np.ones(len(p)))
-    add("hoard", hoard(), lit=0.7, gold=lambda p, n: np.ones(len(p)))
     add("wheel", wheel(), size=3.0)
     add("corbel", trimesh.util.concatenate([creased(lathe([(0, -2.2), (0.25, -2.1), (0.3, -1.8), (0.55, -1.5), (0.6, -1.2), (0.95, -0.8), (1.0, -0.5), (1.35, -0.25), (1.4, 0.0), (0, 0.0)], 16))]), size=3.0)
     add("hanger", trimesh.util.concatenate([creased(lathe([(0.62, 0.0), (0.7, 0.3), (0.5, 0.6), (0.34, 1.0), (0.3, 5.0), (0.44, 5.3), (0.44, 5.6), (0.3, 5.9), (0.34, 11.0), (0.44, 11.3), (0.44, 11.6), (0.3, 11.9), (0.3, 15.5)], 14))]), size=3.0)

@@ -5455,6 +5455,8 @@
   ],
   "inferno_4": [
     "res://art/models/finale_rock/b13_things.glb",
+    "res://art/textures/moby_timber/color.jpg",
+    "res://art/textures/moby_timber/normal.jpg",
     "res://art/models/finale_figures/b13_king.glb",
     "res://art/models/finale_figures/b13_climber.glb",
     "res://art/models/finale_figures/b13_hanging.glb",
