@@ -145,7 +145,7 @@ func lay() -> void:
 
 
 func _lay_cloth() -> void:
-	var parts: Array = [[Shapes.lathe(PackedVector2Array([Vector2(0, 0.004), Vector2(RADIUS, 0.004), Vector2(RADIUS + 0.008, 0)]), Blocks.material(CLOTH), 56), Vector3.ZERO]]
+	var parts: Array = [[Shapes.lathe(PackedVector2Array([Vector2(RADIUS + 0.008, 0), Vector2(RADIUS, 0.004), Vector2(0, 0.004)]), Blocks.material(CLOTH), 56), Vector3.ZERO]]
 	part(WhiteRoomMeshes.gather(parts), Vector3.ZERO, _set)
 	part(WhiteRoomMeshes.sheet(120, 5, CLOTH, func(around: float, down: float) -> Vector3:
 		var angle := -around * TAU

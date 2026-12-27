@@ -137,7 +137,7 @@ func _build() -> void:
 			for side: float in [-1.0, 1.0]:
 				var half := pivot(Vector3(side * 0.085, 0, 0), _move)
 				MadeModel.add(half, "res://art/models/studio_things/studio_things.glb", "coconut", Vector3.ZERO, Vector3(0, 70.0 * side, 0))
-				tube([Vector3(-0.03, 0.075, 0), Vector3(0, 0.1, 0), Vector3(0.03, 0.075, 0)], 0.007, "#c9652a r0.6", half)
+				part(Shapes.tube(Shapes.bent(PackedVector3Array([Vector3(-0.034, 0.066, 0), Vector3(-0.022, 0.091, 0), Vector3(0, 0.1, 0), Vector3(0.022, 0.091, 0), Vector3(0.034, 0.066, 0)])), 0.007, Blocks.material("#c9652a r0.6")), Vector3.ZERO, half)
 		"washboard":
 			_board(Vector3(0.3, 0.56, 0.026))
 			_middle = Vector3(0, 0.29, 0.02)
