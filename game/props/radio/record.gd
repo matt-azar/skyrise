@@ -99,11 +99,11 @@ static func sleeve(slug: String) -> Node3D:
 	var front := QuadMesh.new()
 	front.size = Vector2.ONE * wide
 	front.material = SleeveArt.front(slug)
-	_add(made, front, middle + Vector3(0, 0, 0.0022)).name = "Front"
+	_add(made, front, middle + Vector3(0, 0, 0.0035)).name = "Front"
 	var back := QuadMesh.new()
 	back.size = Vector2.ONE * wide
 	back.material = SleeveArt.back(slug)
-	var behind := _add(made, back, middle - Vector3(0, 0, 0.0022))
+	var behind := _add(made, back, middle - Vector3(0, 0, 0.0035))
 	behind.rotation.y = PI
 	return made
 

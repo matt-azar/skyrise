@@ -434,8 +434,8 @@ def place():
         P("suits_works_battery", "moon_suits_battery", 7.35, -1.08, 180), P("suits_works_water", "moon_suits_water", 6.08, -4.3, 90), P("suits_works_scrubber", "moon_suits_scrubber", 6.08, -6.25, 90),
         P("suits_works_oxygen", "moon_suits_oxygen", 6.08, -8.4, 90), P("suits_works_air", "moon_suits_air", 9.0, -5.9), P("suits_works_bench", "moon_suits_workbench", 9.0, -10.85, 0),
         P("suits_works_stool", "moon_suits_stool", 9.0, -9.75), P("suits_works_pegboard", "moon_suits_pegboard", 10.9, -10.84, 0, y=1.25),
-        paper("suits_works_restart", "restart", 11.90, 1.45, -6.95, 270), paper("suits_works_water_label", "water", 6.115, 1.50, -4.83, 90),
-        paper("suits_works_scrubber_card", "scrubber", 6.095, 1.45, -5.4, 90), P("suits_works_bench_note", "document", 9.75, -10.4, 8, y=0.915, text="moon_suits/bench"),
+        paper("suits_works_restart", "restart", 11.885, 1.45, -6.95, 270), paper("suits_works_water_label", "water", 6.115, 1.50, -4.83, 90),
+        paper("suits_works_scrubber_card", "scrubber", 6.108, 1.45, -5.4, 90), P("suits_works_bench_note", "document", 9.75, -10.4, 8, y=0.915, text="moon_suits/bench"),
     ]
     lights = [Lt("suits_light_rack", 4.7, 5.6, H, (0.3, 1.2), 0.6, 5, TUBE), Lt("suits_light_hard", -2.15, 5.3, H, (0.3, 0.3), 0.7, 4, TUBE),
               Lt("suits_works_light", 7.6, -5.5, H, (0.3, 1.2), 0.35, 6, TUBE, panel=False), Lt("suits_works_light_east", 10.4, -5.5, H, (0.3, 1.2), 0.35, 6, TUBE, panel=False), Lt("suits_works_lamp", 9.0, -10.3, 1.9, (0.3, 0.2), 0.5, 3, LAMP, panel=False)]

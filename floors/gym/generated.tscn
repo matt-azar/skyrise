@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from cee4374bc48941c4d3ce76df3039de6d as 9ea7435d3198605ec2e1bed781d165d2
+; built from 931037446f338d8be98f837265851f18 as 1bcc049ae1c3da48635049d7b2293b05
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_2"]
@@ -8132,7 +8132,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.8, 0, 14.85)
 
 [node name="S1GraphicsCourtBadge" parent="Props" unique_id=1157898781 instance=ExtResource("ext_93")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.3, 4.006, 0)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.3, 4.0025, 0)
 
 [node name="GraphicsBadge" parent="Props" unique_id=1731791820 instance=ExtResource("ext_92")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.47, 9.6)
@@ -9323,6 +9323,7 @@ color = "#3f8f5f r0.5"
 
 [node name="BathsArrowShowers" parent="Props" unique_id=90084976 instance=ExtResource("ext_19")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -15.5, 2.4, -1.703)
+left = true
 
 [node name="BathsTable" parent="Props" unique_id=1002512098 instance=ExtResource("ext_63")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.9, 0, -9)
@@ -9827,7 +9828,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 4, -12.65)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 4, -12.65)
 
 [node name="S1HallRingsMat" parent="Props" unique_id=2023391378 instance=ExtResource("ext_153")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 4, -10.35)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 4.003, -10.35)
 
 [node name="S1HallRings" parent="Props" unique_id=1845110288 instance=ExtResource("ext_152")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 4, -10.35)

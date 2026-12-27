@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from f6aa5abfac60aada96be0d0752ce0b0b as 06c5e688573a725e33ca42443204bd5b
+; built from 6f7c30aaeb5a533e190e91526038c206 as 68641de9a3c0af8913c10dee3a93e588
 
 [ext_resource type="Material" path="res://art/materials/deep_flags.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_2"]
@@ -6546,11 +6546,11 @@ transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.939
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.18, 0.725, 13.22)
 
 [node name="SalonPalmNw" parent="Props" unique_id=1455684052 instance=ExtResource("ext_311")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 0, 8.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 0, 8.5)
 kind = 0
 
 [node name="SalonPalmSw" parent="Props" unique_id=1455684217 instance=ExtResource("ext_311")]
-transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 12.6, 0, 14.35)
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 12.92, 0, 14.3)
 kind = 1
 
 [node name="SalonPalmSe" parent="Props" unique_id=1455684199 instance=ExtResource("ext_311")]

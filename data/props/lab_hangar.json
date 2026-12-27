@@ -1073,7 +1073,7 @@
       {"size": [0.3, 0.56, 0.3], "at": [-0.35, 0, 1], "material": "none"}
     ]},
     "lab_hangar_plot": {"merge": true, "script": "res://game/props/secret_lab/hangar_plot.gd", "boxes": [
-      {"size": [1.98, 1.54, 0.04], "at": [0, 0.23, -0.005], "material": "#8a6a45 r0.8", "turn": [-38, 0, 0], "solid": false},
+      {"size": [1.974, 1.54, 0.04], "at": [0, 0.23, -0.005], "material": "#8a6a45 r0.8", "turn": [-38, 0, 0], "solid": false},
       {"size": [1.98, 0.06, 0.06], "at": [0, 0.379, 0.5017], "material": "#6f5233 r0.85", "turn": [-38, 0, 0], "solid": false},
       {"size": [1.98, 0.06, 0.06], "at": [0, 1.561, -0.4217], "material": "#6f5233 r0.85", "turn": [-38, 0, 0], "solid": false},
       {"size": [0.06, 1.54, 0.06], "at": [-0.96, 0.23, 0.02], "material": "#6f5233 r0.85", "turn": [-38, 0, 0], "solid": false},

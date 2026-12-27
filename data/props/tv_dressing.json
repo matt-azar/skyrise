@@ -299,9 +299,9 @@
     ]},
     "tv_star_rug": {"merge": true, "boxes": [
       {"size": [3.4, 0.013, 3.4], "at": [0, 0, 0], "material": "#14213d r0.7", "solid": false, "shape": "lathe", "points": [[1.7, 0], [1.7, 0.012], [0, 0.013], [0, 0]], "sides": 48},
-      {"size": [3, 0.015, 3], "at": [0, 0, 0], "material": "#c9652a r0.6", "solid": false, "shape": "lathe", "points": [[1.5, 0], [1.5, 0.015], [1.36, 0.015], [1.36, 0]], "sides": 48},
-      {"size": [2.56, 0.015, 2.56], "at": [0, 0, 0], "material": "#c79a3a r0.6", "solid": false, "shape": "lathe", "points": [[1.28, 0], [1.28, 0.015], [1.14, 0.015], [1.14, 0]], "sides": 48},
-      {"size": [2.12, 0.015, 2.12], "at": [0, 0, 0], "material": "#2f6f73 r0.6", "solid": false, "shape": "lathe", "points": [[1.06, 0], [1.06, 0.015], [0.92, 0.015], [0.92, 0]], "sides": 48}
+      {"size": [3, 0.017, 3], "at": [0, 0, 0], "material": "#c9652a r0.6", "solid": false, "shape": "lathe", "points": [[1.5, 0], [1.5, 0.017], [1.36, 0.017], [1.36, 0]], "sides": 48},
+      {"size": [2.56, 0.017, 2.56], "at": [0, 0, 0], "material": "#c79a3a r0.6", "solid": false, "shape": "lathe", "points": [[1.28, 0], [1.28, 0.017], [1.14, 0.017], [1.14, 0]], "sides": 48},
+      {"size": [2.12, 0.017, 2.12], "at": [0, 0, 0], "material": "#2f6f73 r0.6", "solid": false, "shape": "lathe", "points": [[1.06, 0], [1.06, 0.017], [0.92, 0.017], [0.92, 0]], "sides": 48}
     ]},
     "tv_side_table_dressing": {"boxes": [
       {"size": [0.34, 0.5, 0.34], "at": [0, 0, 0], "material": "#b08a45 r0.3 m1", "solid": false, "shape": "lathe", "points": [[0, 0], [0.17, 0], [0.17, 0.015], [0.03, 0.04], [0.016, 0.08], [0.016, 0.48], [0.05, 0.5]]},

@@ -130,7 +130,7 @@ class Side:
     def cove(self, u0, u1):
         curve = [[0.6 - 0.5 * math.cos(math.radians(a)), 0.17 + 0.526 * math.sin(math.radians(a))] for a in range(0, 91, 15)]
         return [self.profile(u0, u1, 4.5, [[0, 0], [0.1, 0], [0.1, 0.17], *curve[1:], [0.6, 0.7], [0, 0.7]], SKY),
-                self.box(u0, u1, 4.33, 4.5, 0.03, LACQUER), self.box(u0, u1, 4.48, 4.52, 0.16, COPPER), self.box(u0, u1, 4.33, 4.35, 0.05, COPPER),
+                self.box(u0, u1, 4.33, 4.5, 0.03, LACQUER), self.box(u0, u1, 4.48, 4.52, 0.16, COPPER), self.box(u0, u1, 4.3275, 4.35, 0.05, COPPER),
                 self.box(u0, u1, 4.52, 4.55, 0.05, WARM, start=0.105)] + \
                [self.box(u - 0.05, u + 0.05, 4.375, 4.46, 0.02, COPPER, start=0.02) for u in [u0 + 0.3 + 0.6 * i for i in range(int((u1 - u0) / 0.6))]]
 
@@ -168,7 +168,7 @@ PROPS["jazz_hall_south"] = prop([
     *[q for u in SOUTH_PILASTERS for q in south.pilaster(u)],
     *[q for w in WINDOWS for q in (
         south.box(w - 0.85, w + 0.85, 0, 0.33, 0.02, LACQUER), south.box(w - 1.07, w + 1.07, 3.44, 3.74, 0.17, LACQUER), south.box(w - 0.9, w + 0.9, 3.74, 3.84, 0.14, LACQUER), south.box(w - 0.6, w + 0.6, 3.84, 3.92, 0.11, LACQUER),
-        south.box(w - 1.08, w + 1.08, 3.44, 3.46, 0.185, COPPER), south.box(w - 1.08, w + 1.08, 3.72, 3.745, 0.185, COPPER), south.box(w - 0.91, w + 0.91, 3.825, 3.845, 0.152, COPPER), south.box(w - 0.61, w + 0.61, 3.905, 3.925, 0.122, COPPER))],
+        south.box(w - 1.08, w + 1.08, 3.4375, 3.46, 0.185, COPPER), south.box(w - 1.08, w + 1.08, 3.72, 3.745, 0.185, COPPER), south.box(w - 0.91, w + 0.91, 3.825, 3.845, 0.152, COPPER), south.box(w - 0.61, w + 0.61, 3.905, 3.925, 0.122, COPPER))],
     *[q for w in WINDOWS for q in fan(w, 3.47, SOUTH - 0.176, 0.24, COPPER, 7, 0.012)],
 ])
 PROPS["jazz_hall_west"] = prop([*west.wainscot([(5.7, 14.85)]), *west.cove(5.7, 14.85), *[q for u in WEST_PILASTERS for q in west.pilaster(u, sconce=False)]])
@@ -186,11 +186,11 @@ PROPS["jazz_hall_dome"] = prop([
 PZ, HALF, TOP = 11.025, 3.525, 4.25
 left, right = -3.975, 3.825
 frame = [s(0.45, 5.2, 0.3, left + 0.225, 0, 0, LACQUER), s(0.3, 5.2, 0.3, HALF + 0.15, 0, 0, LACQUER), s(right - left, 5.2 - TOP, 0.3, (left + right) / 2, TOP, 0, LACQUER),
-         s(1.35, 2.6, 0.24, left - 0.675, 2.6, 0, PAPER_WALL), b(1.35, 0.1, 0.3, left - 0.675, 2.6, 0, COPPER), b(1.35, 0.06, 0.3, left - 0.675, 2.78, 0, COPPER),
+         s(1.35, 2.6, 0.24, left - 0.675, 2.6, 0, PAPER_WALL), b(1.35, 0.1, 0.3, left - 0.675, 2.5975, 0, COPPER), b(1.35, 0.06, 0.3, left - 0.675, 2.78, 0, COPPER),
          s(2 * HALF, 0.585, 0.06, 0, 0, 0.06, LACQUER)]
 for k, (inset, out, mat) in enumerate(((0.0, 0.16, COPPER), (0.035, 0.185, CREAM), (0.12, 0.2, COPPER))): # Steps round the opening.
     wide = (0.035, 0.085, 0.03)[k]
-    frame += [b(wide, TOP + inset + wide, 0.05, -HALF - inset - wide / 2, 0, out, mat), b(2 * (HALF + inset + wide), wide, 0.05, 0, TOP + inset, out, mat), b(wide, TOP + inset + wide, 0.05, HALF + inset + wide / 2, 0, out, mat)]
+    frame += [b(wide, TOP + inset + wide, 0.05, -HALF - inset - wide / 2, 0, out, mat), b(2 * (HALF + inset + wide), wide, 0.05, 0, TOP + inset - 0.002, out, mat), b(wide, TOP + inset + wide, 0.05, HALF + inset + wide / 2, 0, out, mat)]
 for i in range(4): # Flutes up the north side.
     frame.append(b(0.022, 3.9, 0.02, left + 0.06 + i * 0.055, 0.3, 0.155, COPPER))
 for y, w, out in ((0.0, 0.52, 0.1), (0.12, 0.49, 0.07)):

@@ -200,11 +200,11 @@ props = [
     *[P(f"lost_{i + 1}", "waiting_lost", x, z, yaw, y, thing=t) for i, (t, x, y, z, yaw) in enumerate([
         ("umbrella", 8.6, 1.105, -14.5, 80), ("glove_left", 9.6, 1.105, -14.42, 10), ("glove_other", 12.0, 1.105, -14.42, -14), ("key", 12.9, 1.105, -14.4, 30), ("violin", 15.6, 1.105, -14.5, 90),
         ("hat", 8.7, 1.565, -14.5, 0), ("shell", 12.4, 1.565, -14.45, 40), ("page", 15.2, 1.565, -14.45, 6), ("lunchbox", 16.2, 1.565, -14.5, -10), ("shoe", 9.6, 0.645, -14.45, 20), ("clock", 13.0, 0.645, -14.45, 0), ("envelope", 15.4, 0.645, -14.45, 0)])],
-    P("lost_desk", "waiting_desk", 17.6, -12.3, 180), P("lost_chair", "waiting_chair_brown", 17.6, -13.2, 180), P("lost_ledger", "document", 17.75, -12.35, 180, 0.75, text="waiting/ledger"), P("lost_lamp", "waiting_lamp", 17.1, -12.45, 180, 0.75),
+    P("lost_desk", "waiting_desk", 17.6, -12.3), P("lost_chair", "waiting_chair_brown", 17.6, -13.2, 180), P("lost_ledger", "document", 17.75, -12.35, 180, 0.75, text="waiting/ledger"), P("lost_lamp", "waiting_lamp", 17.1, -12.45, 180, 0.75),
     P("sign_c", "waiting_sign", 6.12, -12.7, 90, 2.2, text="C   RECORDS", size=[1.2, 0.2], points=0.09),
     # Room C
     *[P(f"files_{r + 1}_{c + 1}", "waiting_files", -4.75 + c * 0.47, z, 0 if r == 0 else 0, first=(r * 8 + c) * 4) for r, z in enumerate((-14.5,)) for c in range(8)],
-    P("record_desk", "waiting_desk", -0.4 + 0.2, -10.4, 180), P("record_chair", "waiting_chair_rust", -0.2, -11.35, 180), P("record", "waiting_record", -0.25, -10.45, 180, 0.75), P("record_lamp", "waiting_lamp", 0.35, -10.55, 180, 0.75),
+    P("record_desk", "waiting_desk", -0.4 + 0.2, -10.4), P("record_chair", "waiting_chair_rust", -0.2, -11.35, 180), P("record", "waiting_record", -0.25, -10.45, 180, 0.75), P("record_lamp", "waiting_lamp", 0.35, -10.55, 180, 0.75),
     P("record_plant", "waiting_plant", 5.4, -8.2, seed=12), P("record_seats", "waiting_beam", 3.4, -8.1, 180, seed=71), P("record_clock", "waiting_clock", -0.2, -7.77, 180, 1.95),
     # Behind the windows
     *[P(f"clerk_chair_{i + 1}", ("waiting_chair_brown", "waiting_chair_rust", "waiting_chair_mustard")[i % 3], x - 0.15, 11.95, (4, -8, 12, 0, 24, -5, 160, 3)[i]) for i, x in enumerate(WINDOWS)],
@@ -223,7 +223,7 @@ props = [
     *[P(f"drawers_w{i + 1}", "waiting_drawers", -19.85, z, 90, bank=i) for i, z in enumerate((11.34, 12.57, 13.8))],
     *[P(f"drawers_s{i + 1}", "waiting_drawers", x, 14.85, 180, bank=3 + i) for i, x in enumerate((-18.4, -17.16))],
     *[P(f"drawers_n{i + 1}", "waiting_drawers", x, 10.7, 0, bank=5 + i) for i, x in enumerate((-18.4, -17.16))],
-    P("custody_table", "waiting_low_table", -17.75, 12.75, 90), P("custody_lamp", "waiting_lamp", -17.75, 12.5, 90, 0.42), P("custody_chair", "waiting_chair_brown", -17.0, 12.75, 90),
+    P("custody_table", "waiting_low_table", -18.15, 12.75, 90), P("custody_lamp", "waiting_lamp", -18.15, 12.5, 90, 0.42), P("custody_chair", "waiting_chair_brown", -18.9, 12.75, 270),
     # What it all sounds like
     *[P(f"hum_{i + 1}", "waiting_hum", x, z, y=2.5, tone="loop_waiting_hall", volume=-13.0, reach=22.0, rests=0.75) for i, (x, z) in enumerate(((-10, 5), (10, 5)))],
     P("hum_tube", "waiting_hum", -12.0, -1.8, y=2.5, tone="loop_waiting_tube", volume=-22.0, reach=6.0, rests=1.0),

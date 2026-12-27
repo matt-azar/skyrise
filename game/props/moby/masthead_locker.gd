@@ -24,7 +24,7 @@ func _ready() -> void:
 	for i: int in DRAWERS + 1:
 		body.box(Vector3(0.84, 0.03, 0.44), Vector3(0, 0.045 + i * 0.27, 0), green)
 	body.box(Vector3(0.96, 0.03, 0.52), Vector3(0, 0.9, 0.005), worn)
-	body.box(Vector3(0.9, 0.06, 0.48), Vector3(0, 0.03, 0), "#2a3a30 r0.85")
+	body.box(Vector3(0.904, 0.057, 0.484), Vector3(0, 0.0285, 0), "#2a3a30 r0.85")
 	# On top: a cone of twine, a lump of wax and a palm for the other hand.
 	body.lathe([Vector2(0, 0), Vector2(0.05, 0), Vector2(0.046, 0.02), Vector2(0.022, 0.13), Vector2(0.012, 0.14), Vector2(0, 0.14)], Vector3(-0.3, 0.915, 0.02), "#c9bd9c r0.95", Vector3.ZERO, 14)
 	body.rounded(Vector3(0.07, 0.035, 0.05), 0.012, Vector3(-0.16, 0.932, 0.1), "#b98e3e r0.5", Vector3(0, 25, 0))

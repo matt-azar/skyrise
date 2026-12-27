@@ -52,7 +52,7 @@ func _ready() -> void:
 		var drum := BowlingAssembly.new()
 		drum.cylinder(0.039, 0.52, Vector3.ZERO, "#16181d r0.7", Vector3(0, 0, 90), 18)
 		for i: int in 3:
-			drum.box(Vector3(0.09, 0.004, 0.012), Vector3((i - 1) * 0.16, 0.038, 0), "#9a968c r0.7")
+			drum.box(Vector3(0.09, 0.004, 0.012), Vector3((i - 1) * 0.16, 0.0365, 0), "#9a968c r0.7")
 		part(drum.build(), Vector3.ZERO, roller)
 		_rollers.append(roller)
 	_board = GymBulbs.new(Vector2i(40, 17), 0.44)

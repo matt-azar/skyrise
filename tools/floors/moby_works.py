@@ -381,7 +381,7 @@ def place():
         P("works_muskets", "moby_works_muskets", -13.35, 5.72, holds="musket,musket", first=[-0.13, 0.76, 0.03], drop=0.26, tip=84.0, length=1.3),
         P("works_grindstone", "moby_works_grindstone", -3.5, 5.98),
         P("works_scuttlebutt", "moby_works_scuttlebutt", -13.5, 12.75, 180),
-        P("works_coop", "moby_works_coop", 2.35, 5.86),
+        P("works_coop", "moby_works_coop", 2.35, 5.863),
         P("works_line_tub", "moby_works_line_tub", -5.0, 12.72, 180),
         P("works_capstan", "moby_works_capstan", -8.35, 8.45),
         P("works_swab", "moby_works_swab", -12.2, 12.92, 160),

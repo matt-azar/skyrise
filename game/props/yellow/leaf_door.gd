@@ -20,7 +20,9 @@ var _tween: Tween
 
 func _ready() -> void:
 	remember()
-	piece("doors/frame_90" if width < 0.92 else "doors/frame_95")
+	var frame := piece("doors/frame_90" if width < 0.92 else "doors/frame_95")
+	if width >= 0.92: # Its inner faces would lie in those of the opening, and flicker.
+		frame.scale = Vector3(1.0 - 0.003 / width, 1.0 - 0.0015 / height, 1.0)
 	_hinge = make_leaf(Vector3(-width / 2.0, 0, 0.02 if one_way else 0.075), "yellow_oak")
 	_back = handle("Open door", Vector3(width, height, 0.05), Vector3(width / 2.0, height / 2.0, -0.045), use_door, _hinge)
 	if not one_way:

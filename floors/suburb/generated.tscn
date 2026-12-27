@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 712b1a36a11dcb664a9f55146935104b as fbff9d267c8afc695a83e965dfb77192
+; built from cfd8f5be79bdf82234a3c5f06cc00f53 as 6d437b4dd469debeb4cedd60a3e0dcc2
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/metal_dark.tres" id="ext_2"]
@@ -8168,7 +8168,7 @@ height = 2.4
 kept = true
 
 [node name="SampleBed" parent="Props" unique_id=440926997 instance=ExtResource("ext_34")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.95, 3, -3.75)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.85, 3, -3.75)
 wide = 0.95
 cover = "#c9b27a"
 

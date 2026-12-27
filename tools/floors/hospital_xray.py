@@ -179,7 +179,7 @@ PROPS = [
     # The darkroom
     P("xray_dark", "hospital_xray_dark", 15.1, 13.95, 90, 1.32), P("xray_bench", "hospital_xray_bench", 17.75, 11.02), P("xray_trays", "hospital_xray_trays", 17.75, 14.5, 180), P("xray_line", "hospital_xray_line", 19.8, 12.8, -90),
     P("xray_dark_stool", "hospital_xray_stool", 19.1, 12.1, 40),
-    P("xray_dark_speaker", "hospital_speaker", 15.1, 12.0, 90, 2.9), P("xray_dark_note", "document", 15.1, 14.45, 90, 1.42, text="hospital_xray/dark", standing=True),
+    P("xray_dark_speaker", "hospital_speaker", 15.1, 12.0, 90, 2.9), P("xray_dark_note", "document", 15.103, 14.45, 90, 1.42, text="hospital_xray/dark", standing=True),
 ]
 LIGHTS = [
     Lt("xray_a", 9.7, 9.3, 2.7, (.34, .34), 1.7, 7.5, WARM, panel=False), Lt("xray_b", 13.3, 9.5, 2.7, (.34, .34), 1.7, 7.5, WARM, panel=False), Lt("xray_c", 9.7, 13.6, 2.7, (.34, .34), 1.7, 7.5, WARM, panel=False), Lt("xray_d", 13.3, 13.3, 2.7, (.34, .34), 1.6, 7.5, WARM, panel=False), Lt("xray_e", 11.8, 6.85, 2.7, (.34, .34), 1.0, 4.5, WARM, panel=False),

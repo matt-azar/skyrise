@@ -49,11 +49,11 @@ func _ready() -> void:
 	for i: int in RECORDS.size():
 		var sleeve := pivot(Vector3(0.36, 0.8, -0.13 + i * 0.062))
 		box(Vector3(0.262, 0.262, 0.006), Vector3(0, 0.0, 0), String(RECORDS[i][3]) + " r0.8", sleeve)
-		box(Vector3(0.2, 0.055, 0.001), Vector3(0, 0.085, 0.0038), "#efe6cc r0.8", sleeve)
-		var title := words(String(RECORDS[i][1]), 0.0135, Vector3(0, 0.09, 0.0048), Color("22262a"), "serif_bold", sleeve)
+		box(Vector3(0.2, 0.055, 0.001), Vector3(0, 0.085, 0.0045), "#efe6cc r0.8", sleeve)
+		var title := words(String(RECORDS[i][1]), 0.0135, Vector3(0, 0.09, 0.0056), Color("22262a"), "serif_bold", sleeve)
 		title.width = 1500
 		title.pixel_size = minf(0.0135 / 64.0, 0.0002)
-		words(String(RECORDS[i][2]), 0.009, Vector3(0, 0.072, 0.0048), Color("6a4a2a"), "serif", sleeve)
+		words(String(RECORDS[i][2]), 0.009, Vector3(0, 0.072, 0.0056), Color("6a4a2a"), "serif", sleeve)
 		sleeve.rotation.x = -0.22
 		handle("Put on \"%s\"" % RECORDS[i][1], Vector3(0.26, 0.05, 0.03), Vector3(0, 0.104, 0.0), func(_player: Player) -> void: put_on(i), sleeve)
 		_sleeves.append(sleeve)

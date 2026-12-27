@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 3483d7421b0bab32a6d4335a31dd088d as 73de3c7c885bd3b4774b6a5e560a7008
+; built from 695e9bec074f183e282b92a28176c6a3 as 4438bb3bb1b70c7590766f5ddfb62131
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/rome_blocks.tres" id="ext_2"]
@@ -8814,13 +8814,13 @@ transform = Transform3D(0.99026805, 0, -0.1391731, 0, 1, 0, 0.1391731, 0, 0.9902
 transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -11.3, 8, -3.1)
 
 [node name="CampStack2" parent="Props" unique_id=1768866769 instance=ExtResource("ext_182")]
-transform = Transform3D(0.64278764, 0, 0.76604444, 0, 1, 0, -0.76604444, 0, 0.64278764, -17.6, 8, 4.85)
+transform = Transform3D(0.64278764, 0, 0.76604444, 0, 1, 0, -0.76604444, 0, 0.64278764, -16.7, 8, 4.85)
 
 [node name="CampBrazierGate" parent="Props" unique_id=2140005881 instance=ExtResource("ext_21")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.6, 8, -0.9)
 
 [node name="CampDrill" parent="Props" unique_id=1337255584 instance=ExtResource("ext_151")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.1, 8, 8.5)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.1, 8, 7.92)
 
 [node name="CampWatch" parent="Props" unique_id=1359188832 instance=ExtResource("ext_193")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.95, 8, 0.1)
@@ -9405,10 +9405,10 @@ spacing = 0.02
 transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, -5.4, 8.105, 7)
 
 [node name="FieldAugurStone" parent="Props" unique_id=1035364057 instance=ExtResource("ext_229")]
-transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -6.5, 8.0555, 8.6)
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -6.5, 8.2555, 8.6)
 
 [node name="FieldAugury" parent="Props" unique_id=433736393 instance=ExtResource("ext_18")]
-transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, -6.45, 8.4151, 8.5)
+transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, -6.45, 8.6151, 8.5)
 text = "rome_field/augury"
 
 [node name="FieldBannerA" parent="Props" unique_id=1945194755 instance=ExtResource("ext_227")]
@@ -9465,16 +9465,16 @@ transform = Transform3D(-0.17364813, 0, -0.9848078, 0, 1, 0, 0.9848078, 0, -0.17
 transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 9.3, 8.091, 14)
 
 [node name="FieldTreeE" parent="Props" unique_id=686318081 instance=ExtResource("ext_260")]
-transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -6.9, 8.0757, 5.3)
+transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, -6.9, 8.0712, 5.5)
 
 [node name="FieldBoulderA" parent="Props" unique_id=939127354 instance=ExtResource("ext_228")]
-transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 13.3, 8.0429, -13.7)
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 13.3, 8.3629, -13.7)
 
 [node name="FieldBoulderB" parent="Props" unique_id=939127355 instance=ExtResource("ext_229")]
-transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, 19, 8.0518, -6.3)
+transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, 19, 8.2718, -6.3)
 
 [node name="FieldBoulderC" parent="Props" unique_id=939127356 instance=ExtResource("ext_228")]
-transform = Transform3D(-0.64278764, 0, 0.76604444, 0, 1, 0, -0.76604444, 0, -0.64278764, 4.2, 8.0487, 14.2)
+transform = Transform3D(-0.64278764, 0, 0.76604444, 0, 1, 0, -0.76604444, 0, -0.64278764, 4.2, 8.3687, 14.2)
 
 [node name="FieldShields" parent="Props" unique_id=545532024 instance=ExtResource("ext_250")]
 transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, 6.9, 8.0688, 6)
@@ -9738,7 +9738,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.9, 1.95, 9.2)
 
 [node name="ForumFountain" parent="Props" unique_id=290890389 instance=ExtResource("ext_277")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.92, 0, 7.2)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 0, 7.2)
 
 [node name="ForumNoticeVote" parent="Props" unique_id=1297053681 instance=ExtResource("ext_18")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.86, 1.95, 6.3)
@@ -9894,7 +9894,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 1.12, 1.425)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 5.12, 1.39)
 
 [node name="ForumPlaybill33" parent="Props" unique_id=1018133232 instance=ExtResource("ext_287")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 9.12, 1.39)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.65, 9.12, 1.39)
 
 [node name="ForumPlaybill34" parent="Props" unique_id=1018133233 instance=ExtResource("ext_287")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 13.12, 1.39)
@@ -9948,7 +9948,7 @@ transform = Transform3D(-0.8660254, 0, 0.50000006, 0, 1, 0, -0.50000006, 0, -0.8
 transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, -1.25, 12, 10.6)
 
 [node name="HeavensSun" parent="Props" unique_id=871805960 instance=ExtResource("ext_329")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.72, 12, 1.2)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.717, 12, 1.2)
 
 [node name="HeavensBench" parent="Props" unique_id=188185746 instance=ExtResource("ext_300")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.6, 12, 9.2)
@@ -10537,10 +10537,10 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -15.
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -16.9, 0, 2.49)
 
 [node name="StreetSacks" parent="Props" unique_id=1108288084 instance=ExtResource("ext_403")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.4, 0, 2.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 0, 2)
 
 [node name="StreetPeel" parent="Props" unique_id=1204835813 instance=ExtResource("ext_399")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.55, 0, 2.44)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.22, 0, 2.44)
 
 [node name="StreetBakerNote" parent="Props" unique_id=1013592602 instance=ExtResource("ext_18")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.35, 1.55, -3.285)
@@ -10797,7 +10797,7 @@ transform = Transform3D(0.9781476, 0, -0.2079117, 0, 1, 0, 0.2079117, 0, 0.97814
 text = "rome_tiber/tears"
 
 [node name="TiberReeds0" parent="Props" unique_id=1843276577 instance=ExtResource("ext_447")]
-transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 7.3, -0.5, -12.6)
+transform = Transform3D(-0.34202012, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, -0.34202012, 7.35, -0.5, -12.6)
 
 [node name="TiberReeds1" parent="Props" unique_id=1843276578 instance=ExtResource("ext_447")]
 transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 3.2, -0.5, -12.9)
@@ -10806,7 +10806,7 @@ transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.1736
 transform = Transform3D(-0.76604444, 0, 0.64278764, 0, 1, 0, -0.64278764, 0, -0.76604444, 7, -0.4999647, -11.5)
 
 [node name="TiberReeds3" parent="Props" unique_id=1843276580 instance=ExtResource("ext_447")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, -0.5, -13.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1, -0.5, -13.6)
 
 [node name="TiberReeds4" parent="Props" unique_id=1843276581 instance=ExtResource("ext_447")]
 transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, 2.9, -0.5000295, -11.3)
@@ -11563,7 +11563,7 @@ standing = true
 fixed = true
 
 [node name="TiringRulesTwo" parent="Props" unique_id=470494970 instance=ExtResource("ext_18")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.35, 13.62, -5.24)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.02, 13.62, -5.24)
 text = "rome_tiring/rules"
 standing = true
 fixed = true
@@ -11890,7 +11890,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.6
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.8, 12, 7.3)
 
 [node name="TiringTrunk" parent="Props" unique_id=1653848361 instance=ExtResource("ext_485")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 18.9, 12, -14.2)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 19.32, 12, -14.2)
 
 [node name="TiringWardrobeFlats" parent="Props" unique_id=1495610981 instance=ExtResource("ext_472")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.3, 12, -14.78)

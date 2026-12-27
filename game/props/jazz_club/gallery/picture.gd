@@ -115,7 +115,7 @@ func _hang() -> void:
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	tool.set_material(_plain())
 	tool.set_color(CREAM)
-	flat(tool, Vector3(0, 0, 0.0115 if style[1] > 0.0 else 0.0025), inside)
+	flat(tool, Vector3(0, 0, 0.0098 if style[1] > 0.0 else 0.001), inside)
 	if style[1] > 0.0:
 		for i: int in 4:
 			_side(tool, i, inside / 2.0, out / 2.0, style[0])

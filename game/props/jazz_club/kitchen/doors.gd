@@ -63,7 +63,7 @@ static func _leaf_mesh() -> Mesh:
 	parts.append([PenthouseLarder.disc(radius, 0.004, "#dfeaea r0.04 a0.14"), PenthouseLarder.tilted(Vector3(PI / 2.0, 0, 0), Vector3(0, middle, 0))])
 	parts.append([Blocks.box_mesh(Vector3(LEAF - 0.04, 0.26, 0.041), "#c77a55 r0.35 m0.85"), Vector3(0, 0.17, 0)])
 	parts.append([PenthouseLarder.slab(Vector3(0.11, 0.34, 0.042), 0.004, "#c77a55 r0.35 m0.85"), Vector3(0, 1.08, 0)])
-	parts.append([Blocks.box_mesh(Vector3(LEAF, 0.022, 0.0365), "#d9694f r0.5"), Vector3(0, 0.62, 0)])
+	parts.append([Blocks.box_mesh(Vector3(LEAF, 0.022, 0.0395), "#d9694f r0.5"), Vector3(0, 0.62, 0)])
 	return PenthouseLarder.gather(parts)
 
 

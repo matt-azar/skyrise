@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 8525aab3532e1577e37116c307ad78bd as d79f5329f311ee4eb7de708fde928b01
+; built from 2420fcb220f0750becb08251d0853ed6 as 71d6e903dc67b25232f79e63789d0962
 
 [ext_resource type="Material" path="res://art/materials/carpet.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/ceiling.tres" id="ext_2"]
@@ -6175,18 +6175,18 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.0
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.14, 0, -3.35)
 
 [node name="TvAtGrid" parent="Props" unique_id=1331960301 instance=ExtResource("ext_66")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -15.55, 3.72, 1.4)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -14.84, 3.72, 1.4)
 
 [node name="TvAtStoryDoor" parent="Props" unique_id=1296414428 instance=ExtResource("ext_13")]
-transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, -19.6, 0.442, 0.8)
+transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, -19.6, 0.446, 0.8)
 text = "tv_attic/story_door"
 
 [node name="TvAtStoryMoth" parent="Props" unique_id=1296738016 instance=ExtResource("ext_13")]
-transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, -19.6, 0.442, 1.7)
+transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, -19.6, 0.446, 1.7)
 text = "tv_attic/story_moth"
 
 [node name="TvAtStoryMoon" parent="Props" unique_id=1296737857 instance=ExtResource("ext_13")]
-transform = Transform3D(0.10452842, 0, 0.9945219, 0, 1, 0, -0.9945219, 0, 0.10452842, -19.6, 0.442, 2.6)
+transform = Transform3D(0.10452842, 0, 0.9945219, 0, 1, 0, -0.9945219, 0, 0.10452842, -19.6, 0.446, 2.6)
 text = "tv_attic/story_moon"
 
 [node name="TvAtTune" parent="Props" unique_id=1332430915 instance=ExtResource("ext_13")]
@@ -6523,7 +6523,7 @@ text = "tv_attic/moon_tag"
 standing = true
 
 [node name="TvSdShelves" parent="Props" unique_id=1138973187 instance=ExtResource("ext_379")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -4.68)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -4.62)
 
 [node name="TvSdUnderstudies" parent="Props" unique_id=2133287592 instance=ExtResource("ext_382")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 2.42, -4.62)
@@ -6818,7 +6818,7 @@ transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9
 transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, -3.3, 4, 5.6)
 
 [node name="SignLamps" parent="Props" unique_id=663380758 instance=ExtResource("ext_96")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 6.05, 5.07)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 6.05, 5.1)
 text = "LAMPS ARE HOT"
 line = "Wear gloves"
 
@@ -7356,7 +7356,7 @@ transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.939
 text = "tv_dressing/letter_3"
 
 [node name="StarRug" parent="Props" unique_id=1571824880 instance=ExtResource("ext_389")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.6, 0, -11.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.6, 0.003, -11.9)
 
 [node name="Chaise" parent="Props" unique_id=643654965 instance=ExtResource("ext_97")]
 transform = Transform3D(-0.76604444, 0, 0.64278764, 0, 1, 0, -0.64278764, 0, -0.76604444, 17.75, 0, -12.1)
@@ -8756,7 +8756,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 18.6
 seed_value = 13
 
 [node name="LibraryLadder" parent="Props" unique_id=748409833 instance=ExtResource("ext_407")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15.93, 4, -5.1)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15.47, 4, -5.1)
 
 [node name="TapeIsland1" parent="Props" unique_id=633009310 instance=ExtResource("ext_405")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 4, -9)
@@ -11168,7 +11168,7 @@ mesh = SubResource("box_196")
 [node name="Stairs" type="Node3D" parent="." unique_id=1535047448]
 
 [node name="MainStairs" type="StaticBody3D" parent="Stairs" unique_id=937993925]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.85, 0, 3)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.85, 0, 3.003)
 
 [node name="Steps" type="MeshInstance3D" parent="Stairs/MainStairs" unique_id=2040505955]
 mesh = SubResource("box_197")

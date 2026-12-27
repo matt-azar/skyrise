@@ -47,7 +47,7 @@ func _ready() -> void:
 	add_child(_closed)
 	Blocks.add_mesh(_closed, "Pages", Blocks.box_mesh(Vector3(PAGE.x, THICKNESS, PAGE.y), "sill"),
 			Vector3(0, THICKNESS / 2.0, 0))
-	var cover := _sheet(_closed, "Cover", Vector3(0, THICKNESS + 0.0005, 0))
+	var cover := _sheet(_closed, "Cover", Vector3(0, THICKNESS + 0.0015, 0))
 	_show_page(cover, COVER)
 	_build_book()
 	view = Marker3D.new()

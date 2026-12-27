@@ -1,14 +1,14 @@
 [gd_scene format=3]
-; built from 9ba7b306dc4f40e0b90205d4797163f3 as 1300e8748923854a2bb9b1a727b97f1d
+; built from 2b96a8b18f512574ef196b7135145ed5 as 1d2e75a966ba0a5a9a37c8aef225f140
 
 [ext_resource type="Material" path="res://art/materials/rome_oak.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/rome/street_door.gd" id="ext_2"]
 
 [sub_resource type="BoxMesh" id="box_1"]
-lightmap_size_hint = Vector2i(16, 18)
+lightmap_size_hint = Vector2i(17, 18)
 material = ExtResource("ext_1")
 add_uv2 = true
-size = Vector3(1.1, 0.06, 0.19999999)
+size = Vector3(1.1, 0.06, 0.206)
 
 [node name="RomeStreetDoor" type="StaticBody3D" unique_id=218794866]
 script = ExtResource("ext_2")

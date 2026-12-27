@@ -28,13 +28,13 @@ func _ready() -> void:
 		_reels.append(spindle)
 	part(LabTalksKit.join([
 		[LabTalksKit.tube([Vector3(-0.19, TOP + 0.011, -0.09), Vector3(-0.1, TOP + 0.011, 0.075), Vector3(-0.045, TOP + 0.011, 0.088), Vector3(0.045, TOP + 0.011, 0.088), Vector3(0.1, TOP + 0.011, 0.075), Vector3(0.166, TOP + 0.011, -0.03)], 0.0016, "#4a2c1c r0.35", 5), Transform3D.IDENTITY],
-		[LabTalksKit.printed("deck", 0.03), Vector3(-0.11, 0.118, 0.2105)],
-		[LabTalksKit.printed("vu", 0.052), Vector3(0.075, 0.07, 0.2105)], [LabTalksKit.printed("vu", 0.052), Vector3(0.165, 0.07, 0.2105)]]), Vector3.ZERO).visibility_range_end = 10.0
+		[LabTalksKit.printed("deck", 0.03), Vector3(-0.11, 0.118, 0.2125)],
+		[LabTalksKit.printed("vu", 0.052), Vector3(0.075, 0.07, 0.2125)], [LabTalksKit.printed("vu", 0.052), Vector3(0.165, 0.07, 0.2125)]]), Vector3.ZERO).visibility_range_end = 10.0
 	for x: float in [0.075, 0.165]:
-		var needle := pivot(Vector3(x, 0.047, 0.2115))
+		var needle := pivot(Vector3(x, 0.047, 0.2135))
 		part(LabTalksKit.box(Vector3(0.0012, 0.036, 0.0008), "#a03028 r0.5"), Vector3(0, 0.018, 0), needle)
 		_needles.append(needle)
-	_lamp = part(LabTalksKit.ball(Vector3.ONE * 0.012, "#ff4a3a g2", 8), Vector3(0.02, 0.118, 0.212))
+	_lamp = part(LabTalksKit.ball(Vector3.ONE * 0.012, "#ff4a3a g2", 8), Vector3(0.02, 0.118, 0.213))
 	_bar = pivot(Vector3(-0.11, 0.06, 0.212))
 	part(LabTalksKit.join([[LabTalksKit.soft(Vector3(0.12, 0.026, 0.018), 0.005, LabTalksKit.IVORY), Vector3(0, 0, 0.006)], [LabTalksKit.box(Vector3(0.05, 0.003, 0.001), "#a03028 r0.5"), Vector3(0, 0, 0.0155)]]), Vector3.ZERO, _bar)
 	_key = handle("", Vector3(0.46, 0.14, 0.3), Vector3(0, TOP + 0.02, 0.07), func(_player: Player) -> void:

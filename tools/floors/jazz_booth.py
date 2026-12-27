@@ -311,7 +311,7 @@ def place():
         P("booth_photo_studio", "jazz_booth_picture", 13.9, 14.08, -90, 1.6, picture="studio", width=0.6), P("booth_photo_singers", "jazz_booth_picture", 13.9, 13.2, -90, 1.6, picture="singers", width=0.6), P("booth_photo_accordion", "jazz_booth_picture", 13.9, 12.32, -90, 1.6, picture="accordion", width=0.6),
         P("booth_hanging", "jazz_booth_hanging", 10.9, 12.2, 0, 3.55), P("booth_rug", "jazz_booth_rug", 11.1, 12.2, 90),
         paper("booth_note_lathe", 8.32, 13.47, 74, 0.8, "jazz_booth/how"), paper("booth_note_couch", 13.5, 12.55, -110, 0.475, "jazz_booth/payroll"),
-        paper("booth_note_bench", 12.92, 10.02, -8, 0.815, "jazz_booth/repairs"), paper("booth_note_door", 11.74, 9.6, 0, 1.55, "jazz_booth/rules", standing=True, fixed=True),
+        paper("booth_note_bench", 12.92, 10.02, -8, 0.815, "jazz_booth/repairs"), paper("booth_note_door", 11.74, 9.604, 0, 1.55, "jazz_booth/rules", standing=True, fixed=True),
         paper("booth_note_table", 11.1, 14.34, 170, 0.735, "jazz_booth/names"),
     ]
     lights = [glow("booth_glow_lamp", 10.9, 12.2, 2.3, 1.3, 7, LAMP), glow("booth_glow_desk", 8.9, 11.3, 1.5, 0.45, 3.5, BULB), glow("booth_glow_lathe", 8.9, 13.2, 1.6, 0.5, 3.5, BULB), glow("booth_glow_bench", 12.75, 10.2, 1.3, 0.5, 3.0, LAMP), glow("booth_glow_couch", 13.0, 12.9, 2.2, 0.4, 4.0, LAMP)]

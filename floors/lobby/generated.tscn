@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from ee7e3e1d4401ba3294a3581a60395001 as 8319cd7f45206a7430ee683d6b54c34e
+; built from 15c0dd8b7ff214d5cb2b938673a3f4c2 as 78b2414453cdf75acf177a394897cfb5
 
 [ext_resource type="Material" path="res://art/materials/carpet.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/ceiling.tres" id="ext_2"]
@@ -2819,7 +2819,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 16.4
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 1.86)
 
 [node name="WorldClocks" parent="Props" unique_id=2074018351 instance=ExtResource("ext_94")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 3.25, 1.402)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 2.83, 1.402)
 
 [node name="FireBellHall" parent="Props" unique_id=939214606 instance=ExtResource("ext_34")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 2.7, 1.402)
@@ -3212,10 +3212,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.1, 3.6, 2.02)
 transform = Transform3D(0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, 0.64278764, 18.8, 3.6, 2.7)
 
 [node name="BridgePlanters_1_1" parent="Props" unique_id=1667994526 instance=ExtResource("ext_44")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 3.6, 1.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 3.6, 3.42)
 
 [node name="BridgePlanters_2_1" parent="Props" unique_id=1667995615 instance=ExtResource("ext_44")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 3.6, 1.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 3.6, 3.42)
 
 [node name="SpotCans" parent="Props" unique_id=9415763 instance=ExtResource("ext_74")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 0)

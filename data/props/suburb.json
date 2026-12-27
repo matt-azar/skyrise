@@ -24,7 +24,7 @@
       {"size": [0.05, 0.2, 8.5], "at": [4.995, 2.86, -4.2], "material": "#f3f0e7 r0.5", "solid": false},
       {"size": [0.05, 0.16, 8.5], "at": [4.995, 5.38, -4.2], "material": "#f3f0e7 r0.5", "solid": false},
       {"size": [2.24, 0.42, 1.36], "at": [0.5, 2.58, 0.68], "material": "suburb_shingle", "solid": false, "shape": "prism", "points": [[-1.12, 0], [1.12, 0], [0, 0.42]]},
-      {"size": [1.88, 0.35, 0.03], "at": [0.5, 2.58, 1.36], "material": "#f3f0e7 r0.5", "solid": false, "shape": "prism", "points": [[-0.94, 0], [0.94, 0], [0, 0.35]]}
+      {"size": [1.88, 0.35, 0.03], "at": [0.5, 2.5785, 1.36], "material": "#f3f0e7 r0.5", "solid": false, "shape": "prism", "points": [[-0.94, 0], [0.94, 0], [0, 0.35]]}
     ]},
     "suburb_house_mint": {"merge": true, "models": [{"scene": "res://art/models/suburb_outside/shell.glb", "at": [0, 0, 0], "only": ["house"]}, {"scene": "res://art/models/suburb_outside/windows.glb", "at": [0, 0, 0], "only": ["front_mint"]}], "boxes": [
       {"size": [10.44, 0.09, 5.005], "at": [0, 6.3175, -6.51], "material": "suburb_shingle", "turn": [-22.619864948040426, 0, 0], "solid": false},
@@ -35,7 +35,7 @@
       {"size": [0.05, 0.2, 8.5], "at": [4.995, 2.86, -4.2], "material": "#f3f0e7 r0.5", "solid": false},
       {"size": [0.05, 0.16, 8.5], "at": [4.995, 5.38, -4.2], "material": "#f3f0e7 r0.5", "solid": false},
       {"size": [2.24, 0.42, 1.36], "at": [0.5, 2.58, 0.68], "material": "suburb_shingle", "solid": false, "shape": "prism", "points": [[-1.12, 0], [1.12, 0], [0, 0.42]]},
-      {"size": [1.88, 0.35, 0.03], "at": [0.5, 2.58, 1.36], "material": "#f3f0e7 r0.5", "solid": false, "shape": "prism", "points": [[-0.94, 0], [0.94, 0], [0, 0.35]]}
+      {"size": [1.88, 0.35, 0.03], "at": [0.5, 2.5785, 1.36], "material": "#f3f0e7 r0.5", "solid": false, "shape": "prism", "points": [[-0.94, 0], [0.94, 0], [0, 0.35]]}
     ]},
     "suburb_house_four": {"merge": true, "models": [{"scene": "res://art/models/suburb_outside/shell.glb", "at": [0, 0, 0], "only": ["four"]}, {"scene": "res://art/models/suburb_outside/windows.glb", "at": [0, 0, 0], "only": ["four_windows"]}], "boxes": [
       {"size": [9.84, 0.09, 4.5337], "at": [2.6, 6.2404, -2.935], "material": "suburb_shingle", "turn": [-23.106326858271576, 0, 0], "solid": false},
@@ -45,7 +45,7 @@
       {"size": [9.84, 0.05, 0.22], "at": [2.6, 7.155, -0.85], "material": "suburb_shingle", "solid": false},
       {"size": [0.13, 2.55, 0.13], "at": [-2, 3, 2.935], "material": "#f3f0e7 r0.5", "solid": false},
       {"size": [0.13, 2.55, 0.13], "at": [7.2, 3, 2.935], "material": "#f3f0e7 r0.5", "solid": false},
-      {"size": [9.3, 0.3, 0.12], "at": [2.6, 2.6, 2.92], "material": "#f3f0e7 r0.5", "solid": false},
+      {"size": [9.3, 0.302, 0.12], "at": [2.6, 2.598, 2.92], "material": "#f3f0e7 r0.5", "solid": false},
       {"size": [9.3, 0.18, 0.05], "at": [2.6, 2.88, 3], "material": "#f3f0e7 r0.5", "solid": false},
       {"size": [9.3, 0.16, 0.05], "at": [2.6, 5.38, 3], "material": "#f3f0e7 r0.5", "solid": false},
       {"size": [0.09, 2.2, 0.03], "at": [3.47, 0, 1.41], "material": "#f3f0e7 r0.5", "radius": 0.004, "solid": false},
@@ -60,11 +60,11 @@
       {"size": [2.04, 0.03, 0.12], "at": [0, 2.55, 1.45], "material": "#f3f0e7 r0.5", "radius": 0.008, "solid": false}
     ]},
     "suburb_garage_shell": {"merge": true, "models": [{"scene": "res://art/models/suburb_outside/shell.glb", "at": [0, 0, 0], "only": ["garage"]}, {"scene": "res://art/models/suburb_outside/windows.glb", "at": [-2.6, 1.1, -2.9], "only": ["garage_window"], "turn": [0, 270, 0]}], "boxes": [
-      {"size": [5.5, 0.09, 3.7061], "at": [0, 3.4089, -4.635], "material": "suburb_shingle", "turn": [-24.59011716619601, 0, 0], "solid": false},
+      {"size": [5.4, 0.09, 3.7061], "at": [-0.05, 3.4089, -4.635], "material": "suburb_shingle", "turn": [-24.59011716619601, 0, 0], "solid": false},
       {"size": [5.9, 1.35, 0.08], "at": [-2.54, 2.8, -2.95], "material": "suburb_siding_blue", "turn": [0, 90, 0], "solid": false, "shape": "prism", "points": [[-2.95, 0], [2.95, 0], [0, 1.35]]},
-      {"size": [5.5, 0.09, 3.7061], "at": [0, 3.4089, -1.265], "material": "suburb_shingle", "turn": [24.59011716619601, 0, 0], "solid": false},
+      {"size": [5.4, 0.09, 3.7061], "at": [-0.05, 3.4089, -1.265], "material": "suburb_shingle", "turn": [24.59011716619601, 0, 0], "solid": false},
       {"size": [5.9, 1.35, 0.08], "at": [2.54, 2.8, -2.95], "material": "suburb_siding_blue", "turn": [0, 90, 0], "solid": false, "shape": "prism", "points": [[-2.95, 0], [2.95, 0], [0, 1.35]]},
-      {"size": [5.5, 0.05, 0.22], "at": [0, 4.205, -2.95], "material": "suburb_shingle", "solid": false},
+      {"size": [5.4, 0.05, 0.22], "at": [-0.05, 4.205, -2.95], "material": "suburb_shingle", "solid": false},
       {"size": [0.13, 2.9, 0.13], "at": [-2.5, 0, -0.045], "material": "#f3f0e7 r0.5", "solid": false},
       {"size": [5.2, 0.16, 0.05], "at": [0, 2.72, 0.095], "material": "#f3f0e7 r0.5", "solid": false},
       {"size": [0.12, 2.3, 0.05], "at": [-1.41, 0, 0.1], "material": "#f3f0e7 r0.5", "radius": 0.006, "solid": false},
@@ -115,7 +115,7 @@
       {"size": [9.9, 0.16, 0.05], "at": [0, 5.38, 0.095], "material": "#f3f0e7 r0.5", "solid": false},
       {"size": [9.86, 0.14, 0.03], "at": [0, 0, 0.09], "material": "suburb_concrete", "solid": false},
       {"size": [2.24, 0.42, 1.36], "at": [0.5, 2.58, 0.68], "material": "suburb_shingle", "solid": false, "shape": "prism", "points": [[-1.12, 0], [1.12, 0], [0, 0.42]]},
-      {"size": [1.88, 0.35, 0.03], "at": [0.5, 2.58, 1.36], "material": "#f3f0e7 r0.5", "solid": false, "shape": "prism", "points": [[-0.94, 0], [0.94, 0], [0, 0.35]]},
+      {"size": [1.88, 0.35, 0.03], "at": [0.5, 2.5785, 1.36], "material": "#f3f0e7 r0.5", "solid": false, "shape": "prism", "points": [[-0.94, 0], [0.94, 0], [0, 0.35]]},
       {"size": [10.44, 0.09, 1], "at": [0, 5.88, 0.03], "material": "suburb_shingle", "turn": [22.6, 0, 0], "solid": false},
       {"size": [10.44, 0.17, 0.03], "at": [0, 5.3, 0.46], "material": "#f3f0e7 r0.5", "solid": false},
       {"size": [0.05, 5.5, 0.09], "at": [-4.6, 0, -0.075], "material": "suburb_stud", "solid": false},

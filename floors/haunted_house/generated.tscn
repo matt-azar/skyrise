@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 9ac82aae69ee1947568e061a6dec0e10 as 4e05232c942772b52d8b04e79e84160e
+; built from 1b0ad973b1ed64db248f4bea70b22635 as 6d1d915eed9ce110c1741c0615201300
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/haunted_boards.tres" id="ext_2"]
@@ -14571,7 +14571,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.6,
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 8.75)
 
 [node name="FrontGallerySettee" parent="Props" unique_id=821232779 instance=ExtResource("ext_164")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 8, 7.95)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.15, 8, 8.08)
 
 [node name="FrontGalleryCradle" parent="Props" unique_id=209783468 instance=ExtResource("ext_153")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.45, 8, 8.05)
@@ -18158,7 +18158,7 @@ row = 4
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -10.55)
 
 [node name="TradeRunner" parent="Props" unique_id=1240500754 instance=ExtResource("ext_620")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -8.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.004, -8.9)
 
 [node name="TradeRug" parent="Props" unique_id=1695457222 instance=ExtResource("ext_619")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -12.75)
@@ -19043,7 +19043,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.3, 0, -4.905)
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 14.6, 0, 0.95)
 
 [node name="UnderCoalBill" parent="Props" unique_id=1308354664 instance=ExtResource("ext_26")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.85, 1.5, -2)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.847, 1.5, -2)
 text = "haunted_under/coal_bill"
 standing = true
 

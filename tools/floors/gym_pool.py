@@ -112,7 +112,7 @@ def basin():
     q += [b(0.2, 4 - 0.06, 0.012, x, 0, -12.706, "gym_tile_cobalt") for x in (W - 0.1, E + 0.1)] # The corners seen from the gallery
     # The bottom: shallow, falling, deep.
     long, tilt = math.hypot(6, 2.4), math.degrees(math.atan2(2.4, 6))
-    q += [b(7.5, 0.08, 9.5, 14.35, 2.6, 7.75, POOL_TILE), b(7.9, 0.2, 8.5, 14.35, 2.4, 8.45, CONCRETE), hit(7.9, 0.28, 9.6, 14.35, 2.4, 7.8)]
+    q += [b(7.5, 0.08, 9.5, 14.35, 2.6, 7.75, POOL_TILE), b(7.9, 0.2, 8.5, 14.35, 2.398, 8.45, CONCRETE), hit(7.9, 0.28, 9.6, 14.35, 2.4, 7.8)]
     q += [b(7.5, 0.1, 9.5, 14.35, 0.18, -7.75, POOL_TILE), hit(7.9, 0.28, 9.6, 14.35, 0, -7.8)]
     down = 0.05
     q += [b(7.5, 0.1, long, 14.35, 1.48 - down * math.cos(math.radians(tilt)) - 0.05, down * math.sin(math.radians(tilt)), POOL_TILE, turn=[-tilt, 0, 0])]
@@ -187,7 +187,7 @@ add("springboard", springboard(), script="gym/pool_springboard")
 
 def platform():
     """The four-meter platform, off the edge of the track. +Z is the track; the pool is at -Z."""
-    q = [b(1.5, 0.18, 2.5, 0, -0.18, -1.15, WHITE_PAINT, solid=True), b(1.52, 0.09, 2.42, 0, -0.135, -1.21, COBALT), b(1.36, 0.012, 2.3, 0, 0.0, -1.2, "#12336e r0.95"),
+    q = [b(1.5, 0.18, 2.5, 0, -0.182, -1.15, WHITE_PAINT, solid=True), b(1.52, 0.09, 2.42, 0, -0.135, -1.21, COBALT), b(1.36, 0.012, 2.3, 0, 0.0, -1.2, "#12336e r0.95"),
          b(1.36, 0.004, 0.1, 0, 0.0125, -2.26, WHITE_PAINT)]
     for x in (-0.5, 0.5): # Arms that carry it, under the track
         q += [prism([[-1.0, 0], [1.0, 0.0], [1.0, 0.05], [-1.0, 0.30]], 0.1, x, -0.48, -0.95, WHITE_PAINT, turn=[0, 90, 0])]

@@ -168,7 +168,7 @@ def night(z0, z1, y0=0.0, y1=3.75):
 
 NIGHTS = [("north", -14.85, 1.9, 0, 3.75), ("middle", 4.1, 10.4, 0, 3.75), ("south", 12.6, 14.85, 0, 3.75), ("over_road", 1.9, 4.1, 2.9, 3.75), ("over_lane", 10.4, 12.6, 2.9, 3.75)]
 PROPS |= {f"rome_camp_night_{id}": night(*k) for id, *k in NIGHTS}
-PROPS["rome_camp_gateway"] = prop([*[s(0.24, 3.3, 0.26, x, 0, 0.02, BARK, r=0.03) for x in (-1.22, 1.22)], b(3.1, 0.22, 0.24, 0, 2.86, 0.02, BARK, r=0.03, turn=[0, 0, 1]), b(2.9, 0.12, 0.1, 0, 3.12, 0.02, BARK, turn=[0, 0, -1.2]),
+PROPS["rome_camp_gateway"] = prop([*[s(0.25, 3.3, 0.26, x, 0, 0.02, BARK, r=0.03) for x in (-1.22, 1.22)], b(3.1, 0.22, 0.24, 0, 2.86, 0.02, BARK, r=0.03, turn=[0, 0, 1]), b(2.9, 0.12, 0.1, 0, 3.12, 0.02, BARK, turn=[0, 0, -1.2]),
                                   *[tube([[x, 2.35, 0.03], [x * 0.62, 2.9, 0.03]], 0.05, BARK, sides=6) for x in (-1.16, 1.16)], *[tube([[x + 0.14 * math.cos(a), 2.88 + 0.13 * math.sin(a), 0.1 - 0.06 * math.cos(a * 2)] for a in (0, 1.2, 2.4, 3.6, 4.8, 6.0)], 0.014, ROPE, sides=5) for x in (-1.22, 1.22)]])
 
 
@@ -324,10 +324,10 @@ def place():
         c("puddle_1", "puddle_2", -12.6, 0.4, 10), c("puddle_2", "puddle_0", -17.2, 1.1, 80), c("puddle_3", "puddle_0", -14.2, 5.6, 20), c("puddle_4", "puddle_1", -9.9, -5.6, 0), c("puddle_5", "puddle_1", -13.0, 10.6, 50),
         # Before the tent
         c("guard_1", "guard", TX - 2.3, -4.72, -4), c("guard_2", "guard", TX + 2.3, -4.72, 3, answer="calls"),
-        c("eagle", "eagle", TX - 3.35, -4.5, 8), c("vexillum", "vexillum", TX + 3.3, -4.55, -8), c("stack_1", "stack", -11.3, -3.1, 20), c("stack_2", "stack", -17.6, 5.0 - 0.15, 50),
+        c("eagle", "eagle", TX - 3.35, -4.5, 8), c("vexillum", "vexillum", TX + 3.3, -4.55, -8), c("stack_1", "stack", -11.3, -3.1, 20), c("stack_2", "stack", -16.7, 5.0 - 0.15, 50),
         c("brazier_gate", "rome_brazier", -17.6, -0.9),
         # The yard
-        c("drill", "drill", -18.1, 8.5, 90),
+        c("drill", "drill", -18.1, 7.92, 90),
         c("watch", "watch", -18.95, 0.1, 90), c("cornu", "cornu", -18.55, -2.7, 90),
         c("post_1", "post", -18.55, 1.25, 90, number=1), c("post_2", "post", -14.3, 12.0, 180, number=2), c("post_3", "post", -8.95, 9.75, -90, number=3), c("post_4", "post", -10.2, -11.7, 90, number=4),
         paper("camp_orders", -18.82, -0.22, 90, 1.36, "rome_camp/orders", standing=True),

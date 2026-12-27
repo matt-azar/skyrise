@@ -29,7 +29,7 @@ def crate(w, h, d, x, y, z, faces=(1,), marks=True, front=None):
     brace = SPREAD.random() < 0.45
     for f in faces:
         face = z + f * (d / 2 - 0.008)
-        parts += [b(w, 0.075, 0.022, x, q, face, trim) for q in (y, y + h - 0.085)]
+        parts += [b(w, 0.075, 0.022, x, q, face, trim) for q in (y, y + h - 0.082)]
         parts += [b(0.075, h - 0.15, 0.02, x + k * (w / 2 - 0.0375), y + 0.07, face, trim) for k in (-1, 1)]
         if brace:
             long = math.hypot(w - 0.15, h - 0.15)
@@ -40,7 +40,7 @@ def crate(w, h, d, x, y, z, faces=(1,), marks=True, front=None):
             MARKS.append([x, y + h * 0.62, z + f * (d / 2 + 0.006), yaw, wide, SPREAD.randrange(64)])
             if SPREAD.random() < 0.7:
                 MARKS.append([x, y + h * 0.62 - wide * 0.3, z + f * (d / 2 + 0.006), yaw, wide, WORDS + SPREAD.randrange(64)])
-    parts += [b(0.02, 0.075, d, x + k * (w / 2 - 0.008), q, z, trim) for k in (-1, 1) for q in (y, y + h - 0.085)]
+    parts += [b(0.02, 0.075, d, x + k * (w / 2 - 0.008), q, z, trim) for k in (-1, 1) for q in (y, y + h - 0.083)]
     return parts
 
 

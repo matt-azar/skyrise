@@ -484,8 +484,8 @@
       {"size": [0.02, 0.85, 2.2], "at": [0, 2.9, 0], "material": "rome_horizon", "solid": false}
     ]},
     "rome_camp_gateway": {"merge": true, "lods": true, "boxes": [
-      {"size": [0.24, 3.3, 0.26], "at": [-1.22, 0, 0.02], "material": "rome_bark", "radius": 0.03},
-      {"size": [0.24, 3.3, 0.26], "at": [1.22, 0, 0.02], "material": "rome_bark", "radius": 0.03},
+      {"size": [0.25, 3.3, 0.26], "at": [-1.22, 0, 0.02], "material": "rome_bark", "radius": 0.03},
+      {"size": [0.25, 3.3, 0.26], "at": [1.22, 0, 0.02], "material": "rome_bark", "radius": 0.03},
       {"size": [3.1, 0.22, 0.24], "at": [0, 2.86, 0.02], "material": "rome_bark", "radius": 0.03, "turn": [0, 0, 1], "solid": false},
       {"size": [2.9, 0.12, 0.1], "at": [0, 3.12, 0.02], "material": "rome_bark", "turn": [0, 0, -1.2], "solid": false},
       {"size": [2.32, 2.9, 0.06], "at": [0, 0, 0], "material": "rome_bark", "radius": 0.05, "solid": false, "shape": "tube", "points": [[-1.16, 2.35, 0.03], [-0.7192, 2.9, 0.03]], "sides": 6},

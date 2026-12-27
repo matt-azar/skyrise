@@ -175,7 +175,7 @@ PROPS = {
         + [b(.07, .06, .06, math.cos(k * 2.4) * .02 * k ** .6, .2 + .012 * (k % 4), math.sin(k * 2.4) * .024 * k ** .6, "#0d0d0e r0.35", r=.01, turn=[k * 40, k * 25, 0]) for k in range(12)] + [hit(.3, .3, .3, 0, 0, 0)], merge=True),
     "haunted_table_kitchen_settle": prop([b(1.2, .04, .4, 0, .43, .2, WOOD, r=.01), hit(1.2, .43, .4, 0, 0, .2), s(1.2, .7, .03, 0, .43, .02, WOOD)] + [q for x in (-.4, 0, .4) for q in panel(.38, .6, x, .5, .04)]
         + [b(.04, 1.13, .42, x, 0, .2, WOOD, r=.01) for x in (-.6, .6)] + [b(1.14, .4, .02, 0, .03, .38, WOOD)], merge=True, seats=[dict(at=[x, .47, .22], size=[.55, 1.1, .45]) for x in (-.3, .3)]),
-    "haunted_table_kitchen_mat": prop([b(1.3, .012, .75, 0, 0, 0, "#3a2c2c r1", r=.005)] + [b(1.22 - i * .16, .0135, .67 - i * .16, 0, 0, 0, c, r=.005) for i, c in enumerate(("#6a4436 r1", "#3c4436 r1", "#7a6a48 r1", "#4a2c34 r1"))], merge=True),
+    "haunted_table_kitchen_mat": prop([b(1.3, .012, .75, 0, 0, 0, "#3a2c2c r1", r=.005)] + [b(1.22 - i * .16, .0135 + i * .0015, .67 - i * .16, 0, 0, 0, c, r=.005) for i, c in enumerate(("#6a4436 r1", "#3c4436 r1", "#7a6a48 r1", "#4a2c34 r1"))], merge=True),
     "haunted_table_kitchen_crates": prop([hit(.8, .32, .42, 0, 0, 0), hit(.36, .5, .34, -.62, 0, .05)], models=[model("wooden_crate_01", 0, 0, 0, only=["wooden_crate_01"]), model("haunted_sack", -.62, 0, .05, 40, .68),
         *[model("food_potatoes", x, .19, z, yaw) for x, z, yaw in ((-.21, .01, 20), (.02, -.02, 140), (.23, .01, 260))]], merge=True),
     "haunted_table_kitchen_churn": prop([lathe([[0, 0], [.17, 0], [.175, .02], [.135, .62], [.14, .64], [.1, .67], [0, .67]], 0, 0, 0, "haunted_boards", sides=18), hit(.3, .7, .3, 0, 0, 0), cyl(.03, .5, 0, .66, 0, "#7a5c3c r0.8")]

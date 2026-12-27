@@ -362,7 +362,7 @@ def graphics():
         q.append(prism([[p[0] + 10, p[1] - low] for p in pts], 0.003, 0, 0.0016 - tall / 2, 4.4 - (low + high) / 2, color, turn=[-90, 0, 0]))
     add("floor_lines", q)
     q = [prism(arc(0, 0.3, 0.3, 0, 360, 36)[:-1], 0.006, 0, 0, 0.003, GREEN), b(0.3, 0.06, 0.004, -0.03, 0.27, 0.007, WHITE), prism([[0.0, 0.0], [0.17, 0.13], [0.0, 0.26], [0.0, 0.18], [0.06, 0.13], [0.0, 0.08]], 0.004, 0.0, 0.17, 0.007, WHITE)]
-    add("arrow", q)
+    add("arrow", q, script="arrow")
 
 
 for make in (lockers, benches, wash, towels, cart, stalls, showers, plunges, sauna, steam_room, rest, graphics):
@@ -432,7 +432,7 @@ PROPS += [
     P("baths_sauna", K + "sauna", -10, -13.075), P("baths_sauna_door", K + "door", -11.0, -11.2, style="maple", width=0.85), paper("sauna", -10.35, -11.09, 1.55, 0),
     P("baths_steam_room", K + "steam_room", -18.075, -13.075), P("baths_steam_door", K + "door", -17.1, -11.2, style="glass", width=0.85),
     sign("sauna", "Sauna", -10, -11.094, 2.72, 0, 0.42, ORANGE), sign("steam", "Steam", -18.2, -11.094, 2.72, 0, 0.42, WHITE), sign("cold", "Cold  50°", -14.1, -14.844, 1.55, 0, 0.3, COBALT),
-    sign("showers", "Showers", -17.6, -1.706, 2.62, 180, 0.42, GREEN), P("baths_arrow_showers", K + "arrow", -15.5, -1.703, 180, y=2.4),
+    sign("showers", "Showers", -17.6, -1.706, 2.62, 180, 0.42, GREEN), P("baths_arrow_showers", K + "arrow", -15.5, -1.703, 180, y=2.4, left=True),
     P("baths_table", K + "table", -18.9, -9.0, 90), P("baths_heat_lamp", K + "heat_lamp", -19.6, -9.6, 90),
     *[P(f"baths_lounger_{i + 1}", K + "lounger", -18.95, -6.6 + 1.3 * i, 90) for i in range(3)],
     P("baths_tile_bench_a", K + "tile_bench", -18.4, -2.0, 180), P("baths_tile_bench_b", K + "tile_bench", -15.6, -2.0, 180), P("baths_tile_bench_c", K + "tile_bench", -8.4, -9.6, -90), P("baths_tile_bench_d", K + "tile_bench", -8.4, -4.4, -90),

@@ -142,7 +142,7 @@
       {"size": [5.26, 2.3, 0.05], "at": [0.0045, 0.0015, -0.75], "material": "#6a3a62 r0.6"},
       {"size": [5.26, 0.05, 0.05], "at": [0, 2.08, 0.72], "material": "brass", "solid": false},
       {"size": [5.32, 0.34, 0.08], "at": [0, 2.3, 0.72], "material": "#4a2246 r0.55", "solid": false},
-      {"size": [5.34, 0.03, 0.1], "at": [0, 2.3, 0.72], "material": "brass", "solid": false},
+      {"size": [5.34, 0.03, 0.1], "at": [0, 2.2985, 0.72], "material": "brass", "solid": false},
       {"size": [5.34, 0.03, 0.1], "at": [0, 2.6115, 0.72], "material": "brass", "solid": false},
       {"size": [0.1, 2.6, 0.06], "at": [-2.68, 0, 0.72], "material": "#4a2246 r0.55", "solid": false},
       {"size": [0.1, 2.6, 0.06], "at": [2.6, 0, 0.72], "material": "#4a2246 r0.55", "solid": false},

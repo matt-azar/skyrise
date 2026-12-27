@@ -84,18 +84,18 @@ HUNG = [
 	# Crates and briefing room
 	("crates north", -16.6, POSTER, "pickup", KEEP, {}),
 	("crates west", 12.2, POSTER, "cylinders", SPARE, {}),
-	("crates west", 10.2, BOTTLE, None, SPARE, {"y": 1.15}),
+	("crates west", 12.95, BOTTLE, None, SPARE, {"y": 1.15}),
 	("briefing north", -7.6, POSTER, "careless", KEEP, {}),
 	("briefing north", -3.5, POSTER, "buddy", SPARE, {}),
 	("briefing east", 11.6, PHOTO, "rocket_control", SPARE, {"tilt": -2.0}),
-	("briefing south", -3.4, POSTER, "song", SPARE, {"fixing": "tape"}),
+	("briefing south", -6.55, POSTER, "song", SPARE, {"fixing": "tape"}),
 	("briefing west", 10.2, CLOCK, None, KEEP, {"y": 2.6}),
 	# Observation. The interview room's walls are padded, so nothing hangs there.
 	("observation north", 3.2, POSTER, "what_i_know", KEEP, {}),
 	("observation north", -0.2, POSTER, "serve", SPARE, {}),
 	# Colonel's office
 	("colonel south", 6.75, PHOTO, "avrocar_tunnel", KEEP, {}),
-	("colonel east", 12.6, PHOTO, "eniac", SPARE, {}),
+	("colonel east", 13.15, PHOTO, "eniac", SPARE, {}),
 	("colonel east", 9.4, CLOCK, None, KEEP, {"y": 2.2, "stopped_at": [10, 47]}),
 	# Canteen
 	("canteen west", 6.6, POSTER, "orderly", KEEP, {}),

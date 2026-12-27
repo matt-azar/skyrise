@@ -98,9 +98,9 @@ func _make_board() -> void:
 					for corner: Vector3 in [p * float(band[0]), p * float(band[1]), q * float(band[1]), p * float(band[0]), q * float(band[1]), q * float(band[0])]:
 						tool.add_vertex(corner)
 		tool.set_material(Blocks.material(paints[paint]))
-		part(tool.commit(), Vector3(0, 0, 0.0335))
-	cylinder(0.016, 0.002, Vector3(0, 0, 0.0335), "#3c6a3a r0.85").rotation.x = PI / 2.0
-	cylinder(0.0065, 0.003, Vector3(0, 0, 0.034), "#a8351f r0.85").rotation.x = PI / 2.0
+		part(tool.commit(), Vector3(0, 0, 0.0345))
+	cylinder(0.016, 0.002, Vector3(0, 0, 0.035), "#3c6a3a r0.85").rotation.x = PI / 2.0
+	cylinder(0.0065, 0.003, Vector3(0, 0, 0.0355), "#a8351f r0.85").rotation.x = PI / 2.0
 	for i: int in 20:
 		var angle := i * TAU / 20.0
 		words(str(ORDER[i]), 0.026, Vector3(sin(angle), cos(angle), 0) * 0.197 + Vector3(0, 0, 0.034), Color("e8e2d0"), "sign")

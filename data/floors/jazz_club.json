@@ -355,7 +355,7 @@
     {"id": "booth_note_lathe", "kind": "document", "at": [8.32, 13.47], "y": 0.8, "yaw": 74, "set": {"text": "jazz_booth/how"}},
     {"id": "booth_note_couch", "kind": "document", "at": [13.5, 12.55], "y": 0.475, "yaw": -110, "set": {"text": "jazz_booth/payroll"}},
     {"id": "booth_note_bench", "kind": "document", "at": [12.92, 10.02], "y": 0.815, "yaw": -8, "set": {"text": "jazz_booth/repairs"}},
-    {"id": "booth_note_door", "kind": "document", "at": [11.74, 9.6], "y": 1.55, "set": {"text": "jazz_booth/rules", "standing": true, "fixed": true}},
+    {"id": "booth_note_door", "kind": "document", "at": [11.74, 9.604], "y": 1.55, "set": {"text": "jazz_booth/rules", "standing": true, "fixed": true}},
     {"id": "booth_note_table", "kind": "document", "at": [11.1, 14.34], "y": 0.735, "yaw": 170, "set": {"text": "jazz_booth/names"}},
     {"id": "camera_basket", "kind": "jazz_camera_basket", "at": [-14.72, -14.5], "y": 0.78},
     {"id": "camera_bench", "kind": "jazz_camera_bench", "at": [-18.1, -14.48]},

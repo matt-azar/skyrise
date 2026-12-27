@@ -61,7 +61,7 @@ for t in range(TIERS):
         elif t<3: WALLS+=on(t,wall(f"{n}tower_{i}",rnd(a),rnd(c),G if t==1 else "#40504a r0.5 m0.2",way or [window("glass",mid,2.3,2.3 if t==2 else 1.5,.85 if t==2 else 1.2)],thickness=.12,height=h))
         elif i!=3: RAILS+=on(t,rail(f"{n}tower_rail_{i}",rnd(a),rnd(c),IRON))
     if t:
-        DECKS+=on(t,deck(n+"tower",F,ring=(3.3,TOWER+.12,12),y=.004,thickness=.3),deck(n+"gallery",F,ring=(GALLERY,BACK+.1,SIDES),y=.004,thickness=.3),
+        DECKS+=on(t,deck(n+"tower",F,ring=(3.3,TOWER+.117,12),y=.004,thickness=.3),deck(n+"gallery",F,ring=(GALLERY,BACK+.097,SIDES),y=.004,thickness=.3),
           deck(n+"bridge",F,[[-1,TOWER+.05],[1,TOWER+.05],[1,GALLERY+.03],[-1,GALLERY+.03]],y=.002,thickness=.22))
         for i in range(SIDES):
             a,c=side(GALLERY+.07,i,SIDES)

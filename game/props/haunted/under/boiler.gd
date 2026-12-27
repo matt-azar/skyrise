@@ -264,7 +264,7 @@ func _make_eyes() -> void:
 func _make_gauge() -> void:
 	var dial := pivot(GAUGE)
 	cylinder(0.15, 0.06, Vector3.ZERO, "haunted_brass", dial).rotation.x = PI / 2.0
-	cylinder(0.13, 0.064, Vector3(0, 0, 0.002), "#e8dfc6 r0.4", dial).rotation.x = PI / 2.0
+	cylinder(0.13, 0.06, Vector3(0, 0, 0.004), "#e8dfc6 r0.4", dial).rotation.x = PI / 2.0
 	var marks: Array[String] = ["OUT", "COLD", "WARM", "HOT", "DANGER"]
 	for i: int in 5:
 		var a := lerpf(2.1, -2.1, i / 4.0)

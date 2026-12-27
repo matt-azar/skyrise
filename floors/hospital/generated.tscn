@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from a39e019bfa9783f266e05ee462c62cbf as 66f64495fc2d581b2b3270d03f82473c
+; built from 3f41ba14138fb835951401bfdc70e2fb as 18be091ac74d4815f0f720d06d734ee9
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/hospital_hex.tres" id="ext_2"]
@@ -4582,7 +4582,7 @@ transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.7660
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.1, 2.9, 12)
 
 [node name="XrayDarkNote" parent="Props" unique_id=1625981156 instance=ExtResource("ext_12")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.1, 1.42, 14.45)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.103, 1.42, 14.45)
 text = "hospital_xray/dark"
 standing = true
 

@@ -230,7 +230,7 @@ def vice_bench():
         for z in (-0.27, 0.27):
             parts.append(b(0.13, 0.76, 0.13, x, 0, z, BEAM))
     # On the shelf underneath: planks, a glue pot, a box of tree-nails
-    parts += [b(1.0, 0.05, 0.2, -0.65, 0.24 + 0.05 * i, -0.1 + 0.03 * i, (PINE, DECK, PINE)[i]) for i in range(3)] + moved(bucket(0.13, 0.2), 0.35, 0.24, 0) + [b(0.42, 0.14, 0.26, 0.85, 0.24, 0, OAK), b(0.38, 0.02, 0.22, 0.85, 0.36, 0, PINE)]
+    parts += [b(1.0, 0.05, 0.2, -0.65, 0.24 + 0.05 * i, -0.1 + 0.03 * i, (PINE, DECK, PINE)[i]) for i in range(3)] + moved(bucket(0.13, 0.2), 0.35, 0.24, 0) + [b(0.42, 0.14, 0.26, 0.85, 0.24, 0, OAK), b(0.38, 0.02, 0.22, 0.85, 0.363, 0, PINE)]
     # On top: chips of ivory, leather straps, pads and screws
     for i in range(5):
         parts.append(b(0.1 + 0.03 * (i % 3), 0.022, 0.06, 0.1 + 0.1 * (i % 2), 0.86 + 0.022 * i, 0.12 - 0.01 * i, BONE, turn=[0, i * 31, 0]))
@@ -567,7 +567,7 @@ HOLDERS = [ # id, x, z, y, yaw, kind
 ]
 LIT = ("mess", "post", "bench") # Candles that are burning when the player first comes.
 PAPERS = [ # id, text, x, z, y, yaw, standing
-    ("order", "ahab_order", 16.97, -4.9, 1.5, 0, True), ("perth", "perth_note", 19.86, -1.32, 1.02, -90, True), ("leg", "leg_drawing", 16.45, 1.21, 1.55, 180, True), ("jobs", "carpenter_jobs", 13.1, 0.95, 0.865, 175, False),
+    ("order", "ahab_order", 16.97, -4.897, 1.5, 0, True), ("perth", "perth_note", 19.86, -1.32, 1.02, -90, True), ("leg", "leg_drawing", 16.45, 1.21, 1.55, 180, True), ("jobs", "carpenter_jobs", 13.1, 0.95, 0.865, 175, False),
     ("steps", "candle_steps", 14.44, -11.98, 1.45, 90, True), ("fare", "bill_of_fare", 9.55, -14.86, 1.5, 0, True), ("sermon", "fleece_sermon", 11.85, -14.22, 1.5, 0, True), ("rule", "cooper_rule", 17.2, -9.88, 1.5, 0, True),
     ("lamp_card", "lamp_card", 12.72, -7.86, 0.805, 8, False),
 ]

@@ -296,7 +296,7 @@ def coat():
     return prop(parts, script=S + "notice", merge=True)
 
 
-RUG = lambda: prop([b(2.3, 0.008, 1.5, 0, 0, 0, NAVY), b(2.1, 0.0085, 1.3, 0, 0, 0, "#c77a55 r0.95"), b(2.04, 0.009, 1.24, 0, 0, 0, NAVY), *[b(0.02, 0.01, 0.07, x, 0, z, IVORY) for x in [-1.1 + i * 0.1 for i in range(23)] for z in (-0.77, 0.77)]], merge=True)
+RUG = lambda: prop([b(2.3, 0.008, 1.5, 0, 0, 0, NAVY), b(2.1, 0.0098, 1.3, 0, 0, 0, "#c77a55 r0.95"), b(2.04, 0.0116, 1.24, 0, 0, 0, NAVY), *[b(0.02, 0.01, 0.07, x, 0, z, IVORY) for x in [-1.1 + i * 0.1 for i in range(23)] for z in (-0.77, 0.77)]], merge=True)
 PROPS = {
     "jazz_camera_bench": bench(), "jazz_camera_counter": counter(), "jazz_camera_tank": prop([], script=S + "tank"), "jazz_camera_line": prop([], script=S + "drying_line"),
     "jazz_camera_lights": prop([], script=S + "darkroom_lights"), "jazz_camera_blackout": prop([], script=S + "blackout"), "jazz_camera_tap": prop([b(0.3, 0.05, 0.05, 0, 0.94, -0.03, "chrome", r=0.012), b(0.36, 0.09, 0.012, 0, 0.92, -0.055, "chrome", r=0.004), *[tube([[x - 0.028, 1.005, 0], [x + 0.028, 1.005, 0]], 0.007, "chrome", z=-0.03) for x in (-0.1, 0.1)], *[cyl(0.018, 0.03, x, 0.98, -0.03, "chrome") for x in (-0.1, 0.1)]], script="tap"),

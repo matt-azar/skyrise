@@ -149,7 +149,7 @@ func _make_shelf(holder: Node3D, index: int, wide: float) -> void:
 	for end: float in [-1.0, 1.0]:
 		batch.box(Vector3(wide, TALL - 0.06, 0.03), Vector3(0, TALL / 2.0 + 0.03, end * (DEPTH / 2.0 - 0.015)), steel)
 	batch.box(Vector3(0.02, TALL - 0.1, DEPTH - 0.06), Vector3(-wide / 2.0 + 0.01 if index == 0 else (wide / 2.0 - 0.01 if index == 4 else 0.0), TALL / 2.0 + 0.03, 0), steel)
-	batch.box(Vector3(wide, 0.1, DEPTH - 0.06), Vector3(0, 0.05, 0), "#26332c r0.5")
+	batch.box(Vector3(wide - 0.004, 0.1, DEPTH - 0.06), Vector3(0, 0.05, 0), "#26332c r0.5")
 	for level: int in LEVELS + 1:
 		batch.box(Vector3(wide - 0.02, 0.02, DEPTH - 0.06), Vector3(0, 0.12 + level * 0.472, 0), steel)
 	for divider: float in [-0.48, 0.48]:

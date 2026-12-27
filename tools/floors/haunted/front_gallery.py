@@ -120,7 +120,7 @@ PROPS = {
 
 PLACED = on(2,
     # The gallery.
-    P("front_gallery_runner", G + "runner", 0, 8.75), P("front_gallery_settee", G + "settee", 2.45, 7.95), P("front_gallery_cradle", G + "cradle", -2.45, 8.05, 90),
+    P("front_gallery_runner", G + "runner", 0, 8.75), P("front_gallery_settee", G + "settee", 2.15, 8.08), P("front_gallery_cradle", G + "cradle", -2.45, 8.05, 90),
     P("front_gallery_bust", G + "bust", 3.6, 9.36, 200, rooms=["gallery"], face=[0, 1.38, 0], every=150), P("front_gallery_windlass", G + "windlass", 1.2, 9.42, 180),
     P("front_gallery_swag", G + "swag", 0.6, 9.71, y=0.93),
     P("front_gallery_list", "document", -3.91, 9.4, 90, y=1.5, text="haunted_front/gallery_card", standing=True, fixed=True),

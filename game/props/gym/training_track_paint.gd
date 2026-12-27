@@ -43,7 +43,11 @@ static func paint() -> ArrayMesh:
 	for corner: float in GymTrackPath.STARTS: # Bright corners, with arrowheads pointing round them.
 		_stroke(tool, corner - 0.9, corner + GymTrackPath.CORNER + 0.9, 0.0, 0.05, YELLOW)
 		for i: int in 5:
-			_chevron(tool, corner - 1.3 + i * 0.8, YELLOW)
+			var along := corner - 1.3 + i * 0.8
+			var mark := roundf(along / 10.0) * 10.0
+			if along > mark - 0.5 and along < mark + 0.5: # Past a distance painted there, not over it.
+				along = mark + 0.65
+			_chevron(tool, along, YELLOW)
 	for i: int in 2: # Two rows of squares across the start.
 		for j: int in 10:
 			var from := 0.115 + j * 0.142
@@ -111,19 +115,26 @@ static func _patch(tool: SurfaceTool, from: float, to: float, near: float, far: 
 				tool.add_vertex(corners[index])
 
 
+## An arrowhead, cut small enough to follow the banking. In one piece it sinks into it.
 static func _chevron(tool: SurfaceTool, along: float, color: Color) -> void:
+	const PIECES := Vector2i(6, 3) # Along an arm, and across it.
+	var patch: Array = _places.solid
+	var paint_at := Vector2(patch[0] + patch[2] / 2.0, patch[1] + patch[3] / 2.0)
 	for side: int in 2:
 		var middle := 1.19
 		var edge := middle + (0.27 if side == 1 else -0.27)
-		var points: Array[Vector3] = []
-		for spot: Vector2 in [Vector2(along, edge), Vector2(along + 0.26, middle), Vector2(along + 0.42, middle), Vector2(along + 0.16, edge)]:
-			points.append(GymTrackPath.at(spot.x, spot.y) + Vector3.UP * ABOVE)
-		var patch: Array = _places.solid
-		for index: int in ([0, 1, 2, 0, 2, 3] if side == 1 else [0, 2, 1, 0, 3, 2]):
-			tool.set_color(color)
-			tool.set_uv(Vector2(patch[0] + patch[2] / 2.0, patch[1] + patch[3] / 2.0))
-			tool.set_normal(_normal(points[index]))
-			tool.add_vertex(points[index])
+		for i: int in PIECES.x:
+			for j: int in PIECES.y:
+				var points: Array[Vector3] = []
+				for step: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1)]:
+					var share := float(i + step.x) / PIECES.x
+					var ahead := along + 0.26 * share + 0.16 * (j + step.y) / PIECES.y
+					points.append(GymTrackPath.at(ahead, lerpf(edge, middle, share)) + Vector3.UP * ABOVE)
+				for index: int in ([0, 1, 2, 0, 2, 3] if side == 1 else [0, 2, 1, 0, 3, 2]):
+					tool.set_color(color)
+					tool.set_uv(paint_at)
+					tool.set_normal(_normal(points[index]))
+					tool.add_vertex(points[index])
 
 
 static func _normal(at: Vector3) -> Vector3:

@@ -6,7 +6,7 @@ extends Prop
 ## The desk is made in tools/floors/rome_tiring.py. The words are in play.json.
 
 const PAGE := Vector2(0.27, 0.3726)
-const MIDDLE := Vector3(0, 1.075, 0.02) ## The spine, halfway down.
+const MIDDLE := Vector3(0, 1.088, 0.02) ## The spine, halfway down.
 const SLOPE := deg_to_rad(28.0)
 const TURN_SECONDS := 0.5
 const HINT := "[A] [D]  Turn the page      [W] [S]  Scene      [1]-[5]  Act      [Space]  Lay the ribbon here      [Q]  Go to the ribbon      [Esc]  Step away"
@@ -43,7 +43,7 @@ func _ready() -> void:
 		_sheets.append(sheet)
 	for side: float in [-1.0, 1.0]:
 		_thick.append(part(Blocks.box_mesh(Vector3(PAGE.x, 0.02, PAGE.y), "#d8c79c r0.9"), Vector3(side * PAGE.x / 2.0, -0.012, 0), _book))
-	part(Blocks.box_mesh(Vector3(PAGE.x * 2.06, 0.008, PAGE.y + 0.02), "#4a1c18 r0.6"), Vector3(0, -0.028, 0), _book)
+	part(Blocks.box_mesh(Vector3(PAGE.x * 2.06, 0.008, PAGE.y + 0.02), "#4a1c18 r0.6"), Vector3(0, -0.026, 0), _book)
 	for i: int in 3:
 		_paint.append(_leaf_paint())
 	_sheet_mesh(0).position = Vector3(0, 0.0, 0) # The right page lies at 0, the left at 1.

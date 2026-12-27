@@ -122,7 +122,7 @@ func _blank_sleeve(blank: Dictionary) -> Node3D:
 	var quad := QuadMesh.new()
 	quad.size = Vector2.ONE * RadioRecord.LP
 	quad.material = material
-	part(quad, Vector3(0, RadioRecord.LP / 2.0, 0.0022), card)
+	part(quad, Vector3(0, RadioRecord.LP / 2.0, 0.0032), card)
 	return card
 
 

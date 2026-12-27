@@ -223,7 +223,7 @@ def hall():
         stack += [s(0.76, 0.42, 0.5, x, y, z, [PINE, PINE2][i % 2], turn=[0, t, 0])]
         for k in range(3):
             stack.append(b(0.78, 0.012, 0.52, x, y + 0.11 + k * 0.13, z, "#6d5434 r0.95", turn=[0, t, 0]))
-        stack += [b(0.06, 0.42, 0.53, x + math.cos(math.radians(t)) * k * 0.33, y, z - math.sin(math.radians(t)) * k * 0.33, PINE, turn=[0, t, 0]) for k in (-1, 1)]
+        stack += [b(0.06, 0.4235, 0.53, x + math.cos(math.radians(t)) * k * 0.33, y, z - math.sin(math.radians(t)) * k * 0.33, PINE, turn=[0, t, 0]) for k in (-1, 1)]
     PROPS["jazz_cellar_stack"] = prop(stack, merge=True)
     PROPS["jazz_cellar_barrel"] = prop([hit(0.62, 0.87, 0.62, 0, 0, 0)], models=[model("wine_barrel_01")])
     # The furnace, with a cast-iron front, its flue and the coal beside it.
@@ -262,7 +262,7 @@ def hall():
     PROPS["jazz_cellar_skewer"] = prop([b(1.16, 0.09, 0.03, 0, 1.63, 0.015, OAK), *[b(0.016, 0.016, 0.09, x, 1.655, 0.055, LEAD) for x in (-0.42, -0.15, 0.12)], b(0.012, 0.012, 0.09, 0.42, 1.5, 0.05, LEAD), b(0.06, 0.13, 0.016, 0.42, 1.5, 0.008, OAK)], script=S + "skewer", merge=True)
     PROPS["jazz_cellar_vault_door"] = prop([], script=S + "vault_door")
     PROPS["jazz_cellar_iron_door"] = prop([], script=S + "iron_door")
-    PROPS["jazz_cellar_iron_frame"] = prop([s(0.05, 2.14, 0.3, -0.53, 0, 0, IRON), s(0.05, 2.14, 0.3, 0.53, 0, 0, IRON), b(1.11, 0.05, 0.3, 0, 2.1, 0, IRON), b(1.0, 0.012, 0.3, 0, 0, 0, IRON)], merge=True)
+    PROPS["jazz_cellar_iron_frame"] = prop([s(0.05, 2.14, 0.3, -0.53, 0, 0, IRON), s(0.05, 2.14, 0.3, 0.53, 0, 0, IRON), b(1.11, 0.05, 0.3, 0, 2.0975, 0, IRON), b(1.0, 0.012, 0.3, 0, 0, 0, IRON)], merge=True)
 
 
 # --- The vault

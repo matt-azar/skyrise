@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 300adb665cdd6057fc7aee9e9210f054 as a6791fffc17f904e04769756a49bf469
+; built from 1cb5d14e8e1228379fa302fa83b7acfa as 5b8ab16c9c033d9f93e2284e69d45f08
 
 [ext_resource type="Material" path="res://art/materials/deep_flags.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_2"]
@@ -5008,7 +5008,7 @@ transform = Transform3D(0.99026805, 0, -0.1391731, 0, 1, 0, 0.1391731, 0, 0.9902
 text = "jazz_booth/repairs"
 
 [node name="BoothNoteDoor" parent="Props" unique_id=1481122478 instance=ExtResource("ext_23")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.74, 1.55, 9.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.74, 1.55, 9.604)
 text = "jazz_booth/rules"
 standing = true
 fixed = true

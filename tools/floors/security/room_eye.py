@@ -34,7 +34,7 @@ PLACES=[*on(2,P("eye_desk","sec_eye_desk",0,-3.95),P("eye_chair_1","office_chair
   P("eye_microphone","sec_eye_microphone",.68,-3.72,y=TOPY),doc("orders",-.46,-3.69,TOPY+.007,9,"orders"),P("eye_lamp","desk_lamp",-.72,-3.95,30,y=TOPY)),
  *on(1,P("eye_cork","sec_eye_cork",0,-1.68,180),P("eye_line","sec_eye_line",0,-3.95),P("eye_table_1","sec_eye_table",3.3,-1.2,-90),P("eye_printer","sec_eye_printer",3.3,-1.5,-90,y=.76),
   P("eye_table_2","sec_eye_table",-3.3,-1.2,90),P("eye_lightbox","sec_eye_lightbox",-3.3,-1.0,90,y=.76),doc("unexplained",-3.2,-1.62,.767,80,"unexplained"),P("eye_stool_1","office_chair",-2.55,-1.1,-90),P("eye_lamp_2","desk_lamp",-3.45,-.62,90,y=.76),
-  doc("notice",1.61,-.5,1.55,90,"prints",True),P("eye_plant","tall_plant",3.4,2.0))]
+  doc("notice",1.703,-.5,1.55,90,"prints",True),P("eye_plant","tall_plant",3.4,2.0))]
 LIGHTS=[]
 VIEWS=[V("eye_desk",49,.0,-2.0,0,-8),V("eye_side",49,3.4,-2.2,60,-10),V("eye_switches",49,0,-2.9,180,-6),V("eye_prints",48,2.9,-3.2,55,-6),V("eye_cork",48,0,-3.6,180,-4),V("eye_table",48,2.0,.9,-60,-14),
  {**V("eye_use",49,0,-2.2,0,0),"station":"Generated/Props/EyeDesk/Station","use":True}]

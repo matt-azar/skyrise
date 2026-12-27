@@ -283,7 +283,7 @@
     ]},
     "mall_magic_sign_board": {"merge": true, "boxes": [
       {"size": [3.2, 0.62, 0.09], "at": [0, 0, 0], "material": "#2a1230 r0.5", "radius": 0.03, "solid": false},
-      {"size": [3.26, 0.03, 0.1], "at": [0, 0, 0], "material": "#d8a848 r0.35 m0.5", "solid": false},
+      {"size": [3.26, 0.03, 0.1], "at": [0, -0.0015, 0], "material": "#d8a848 r0.35 m0.5", "solid": false},
       {"size": [3.26, 0.03, 0.1], "at": [0, 0.5915, 0], "material": "#d8a848 r0.35 m0.5", "solid": false}
     ]},
     "mall_magic_wand_rack": {"merge": true, "boxes": [

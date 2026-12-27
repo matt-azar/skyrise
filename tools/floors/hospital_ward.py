@@ -54,7 +54,7 @@ def bed():
         for x in (-.46, .46):
             q += castor(x, z, .038)
     q += [b(.03, .06, 1.94, x, .4, 0, ENAMEL) for x in (-.46, .46)] + [b(.9, .02, 1.9, 0, .44, 0, "#8f918e r0.5 m0.5")]
-    q += [b(.9, .13, 1.08, 0, .47, .39, LINEN, r=.035)]
+    q += [b(.9, .13, 1.072, 0, .47, .39, LINEN, r=.035)]
     # The crank's works under the foot, and the screw that lifts the backrest
     q += [b(.09, .09, .1, 0, .315, .95, STEEL, r=.01), cyl(.022, 1.0, 0, -.14, .42, STEEL, turn=FLAT)]
     # A number, a chart on its board, and the frame the round's card goes in

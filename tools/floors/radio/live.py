@@ -197,7 +197,7 @@ for i in range(8):
     for j in range(13):
         h=.03+.028*((i*i*3+j*j*5+i*j)%7); q.append(b(.165,.17,h,-.6125+i*.175,.06+j*.176,.03+h/2,WAL if (i+j)%4 else "#7a4a28 r0.5"))
 PROPS["radio_diffuser"]=prop(q)
-PROPS["radio_slats"]=prop([b(1.8,3.3,.012,0,.05,.006,"#120d0a r0.9")]+slats(1.8,3.3,.05,.027))
+PROPS["radio_slats"]=prop([b(1.8,3.3,.014,0,.05,.007,"#120d0a r0.9")]+slats(1.8,3.3,.05,.027))
 def cloud(r,m1,m2,m3):
     return prop([lathe([[0,0],[r*.35,0],[r*.35,.06],[0,.06]],0,-.03,0,m3,40),lathe([[r*.35,0],[r*.68,0],[r*.68,.07],[r*.35,.07]],0,-.015,0,m2,48),lathe([[0,0],[r-.03,0],[r,.03],[r,.07],[r-.03,.1],[0,.1]],0,0,0,m1,56)]+[post(.008,.4,x*r*.6,.08,z*r*.6,"chrome",6) for x,z in ((1,0),(-.5,.87),(-.5,-.87))])
 PROPS["radio_cloud_a"]=cloud(1.35,"#e8dcc0 r0.9","#b8532a r0.9","#d89a3c r0.9"); PROPS["radio_cloud_b"]=cloud(.8,"#1f4a4c r0.9","#e8dcc0 r0.9","#1f4a4c r0.9"); PROPS["radio_cloud_c"]=cloud(.95,"#8a3c1c r0.9","#d89a3c r0.9","#e8dcc0 r0.9")

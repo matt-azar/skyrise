@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 084f7d4cb3c752c9a09dbe5e9ec1ba36 as cbb3e5956a374c1886dfb9ca4540e516
+; built from 7772cd703c2c5584211ee22556a28515 as 21b577ec53103630227d8175cb394c3f
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/ceiling.tres" id="ext_2"]
@@ -5236,7 +5236,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 4, -14.85)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.2, 4, -14.85)
 
 [node name="SeatingChart" parent="Props" unique_id=1372623365 instance=ExtResource("ext_70")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.07, 4, -11)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.1, 4, -11)
 
 [node name="DrinkingFountain" parent="Props" unique_id=1041580482 instance=ExtResource("ext_35")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.5, 4, 14.85)
@@ -5266,15 +5266,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.4, 4, -14.3)
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.55, 4, -3.6)
 
 [node name="StarKey" parent="Props" unique_id=1571816747 instance=ExtResource("ext_74")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.93, 5.4, 9.2)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.9, 5.4, 9.2)
 
 [node name="ShowTimes" parent="Props" unique_id=950929291 instance=ExtResource("ext_14")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.08, 5.55, -4.2)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.103, 5.55, -4.2)
 text = "theater/show_times"
 standing = true
 
 [node name="ShowTimesHall" parent="Props" unique_id=1750465356 instance=ExtResource("ext_14")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4, 1.55, 8.57)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4, 1.55, 8.603)
 text = "theater/show_times"
 standing = true
 
@@ -5297,7 +5297,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12.
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.2, 4, -3.5)
 
 [node name="OfficeTableVase" parent="Props" unique_id=1093353675 instance=ExtResource("ext_102")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -11.2, 4.55, -4.9)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -11.2, 4.72, -4.9)
 
 [node name="OfficeSconce1" parent="Props" unique_id=739775968 instance=ExtResource("ext_27")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.4, 6, -14.84)
@@ -5386,7 +5386,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.0
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.09, 6.2, 10.4)
 
 [node name="MuseumSconce4" parent="Props" unique_id=871761011 instance=ExtResource("ext_27")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.84, 6.2, -0.2)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.84, 6.2, -0.8)
 
 [node name="MuseumSconce5" parent="Props" unique_id=871761012 instance=ExtResource("ext_27")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.84, 6.2, 9.2)

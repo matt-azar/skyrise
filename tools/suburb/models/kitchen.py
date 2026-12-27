@@ -33,7 +33,7 @@ def counter():
     made += [lathe([(.004, 0), (.004, .0008), (0, .001)], GAP, (-.38 + .022 * math.cos(a), .7312, .022 * math.sin(a)), sides=6) for a in (math.tau * i / 6 for i in range(6))]
     # The cupboards below: sides, a frame at the front, and the space for feet.
     made += [box((.018, .845, .58), (x, 0, -.005), WHITE) for x in (LO + .009, .011 - .02, .631, HI - .009)]
-    made += [box((HI - LO - .62, .02, .57), (-.6, .08, -.01), WHITE), box((.458, .02, .57), (.851, .08, -.01), WHITE), box((1.2, .075, .02), (-.6, 0, .22), "#4a4640 r0.7"), box((.458, .075, .02), (.851, 0, .22), "#4a4640 r0.7")]
+    made += [box((1.2, .02, .57), (-.6, .08, -.01), WHITE), box((.458, .02, .57), (.851, .08, -.01), WHITE), box((1.2, .075, .02), (-.6, 0, .22), "#4a4640 r0.7"), box((.458, .075, .02), (.851, 0, .22), "#4a4640 r0.7")]
     for left, right in ((LO, 0.0), (.622, HI)):
         made += [box((right - left, .045, .02), ((left + right) / 2, .8, .285), WHITE, r=.002, steps=1), box((right - left, .035, .02), ((left + right) / 2, .078, .285), WHITE, r=.002, steps=1)]
     made += [box((.04, .7, .02), (x, .105, .285), WHITE, r=.002, steps=1) for x in (LO + .02, -.61, -.02, .642, HI - .02)]

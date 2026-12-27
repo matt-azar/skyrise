@@ -66,7 +66,7 @@ class Wall:
         if len(shape) < 3:
             return
         self.count += 1
-        self.boxes.append(cut(shape, color, 0.004, 0.004 + layer * 0.002 + self.count % 8 * 0.00015))
+        self.boxes.append(cut(shape, color, 0.004, 0.004 + layer * 0.002 + self.count % 12 * 0.00015))
 
     def stripe(self, color, path, wide=WIDE, radius=0.8, aside=0.0, layer=0):
         self.add(color, fig.stripe([(self.u(a), y) for a, y in path], wide, radius, aside * self.sign), layer)
@@ -249,10 +249,10 @@ w.figure("shower", -14.0, 0.13, 1.8, c_ink, c_green)
 w.done()
 
 # --- The badge. ---
-KINDS["gym_graphics_court_badge"] = prop([{**cut([(x, y) for x, y in shape], color, 0.003, 0.004 + i * 0.0004, True)} for i, (color, shape) in enumerate(fig.moved(fig.badge(), 0, 2, 1.6))], merge=True)
+KINDS["gym_graphics_court_badge"] = prop([{**cut([(x, y) for x, y in shape], color, 0.003, 0.004 + i * 0.0006, True)} for i, (color, shape) in enumerate(fig.moved(fig.badge(), 0, 2, 1.6))], merge=True)
 for piece in KINDS["gym_graphics_court_badge"]["boxes"]: # Drawn 2 m up so every height is above 0, then moved back.
     piece["at"][2] = rn(piece["at"][2] + 2)
-PROPS += up(1, P("graphics_court_badge", "gym_graphics_court_badge", -13.3, 0, 90, 0.006))
+PROPS += up(1, P("graphics_court_badge", "gym_graphics_court_badge", -13.3, 0, 90, 0.0025))
 KINDS["gym_graphics_badge"] = prop([cut(shape, color, 0.03, 0.03 + i * 0.0015) for i, (color, shape) in enumerate(fig.moved(fig.badge(), 0, 1.1, 1.1))], merge=True)
 PROPS.append(P("graphics_badge", "gym_graphics_badge", 0, 9.6, 180, 1.47)) # On the screen wall behind the front desk.
 KINDS["gym_graphics_pool_badge"] = prop(script="gym/graphics_mosaic")

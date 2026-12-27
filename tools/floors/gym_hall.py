@@ -322,7 +322,7 @@ PROPS = up(1,
     # The middle and the east.
     P("hall_rope_mat", "gym_hall_rope_mat", 0.75, -12.65),
     P("hall_rope", "gym_hall_rope", 0.75, -12.65),
-    P("hall_rings_mat", "gym_hall_rings_mat", 1.75, -10.35),
+    P("hall_rings_mat", "gym_hall_rings_mat", 1.75, -10.35, 0, 0.003),
     P("hall_rings", "gym_hall_rings", 1.75, -10.35),
     P("hall_bar_mat", "gym_hall_bar_mat", 5.25, -10.1, -90),
     P("hall_high_bar", "gym_hall_high_bar", 3.85, -10.1, -90),

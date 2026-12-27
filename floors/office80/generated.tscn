@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 1c739adaa3c2c0bcc87447c7b66fbc2e as 91ba39962e2d809104e0ddfb26269dba
+; built from 1c1a860969a28be9a52ecee2514f334d as c8ab250fcbf2215663184696dd39a832
 
 [ext_resource type="Material" path="res://art/materials/ceiling.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_2"]
@@ -4769,7 +4769,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.9, 0.74, 3.95)
 lit = false
 
 [node name="Desk12Pap" parent="Props" unique_id=904984307 instance=ExtResource("ext_18")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.95, 0.74, 4.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.95, 0.742, 4.1)
 
 [node name="Desk13" parent="Props" unique_id=679879411 instance=ExtResource("ext_50")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.4, 0, 6.8)
@@ -4791,7 +4791,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.4, 0, 9.5)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.4, 0, 10.16)
 
 [node name="Desk14Pap" parent="Props" unique_id=905056181 instance=ExtResource("ext_18")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.4, 0.74, 9.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.4, 0.742, 9.5)
 
 [node name="Desk15" parent="Props" unique_id=679879413 instance=ExtResource("ext_50")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.4, 0, 12.2)
@@ -4860,7 +4860,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.3, 0, 12.2)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.3, 0, 12.86)
 
 [node name="Desk25Pap" parent="Props" unique_id=906278039 instance=ExtResource("ext_18")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.74, 12.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.742, 12.2)
 
 [node name="Desk25Lamp" parent="Props" unique_id=1989744128 instance=ExtResource("ext_27")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.8, 0.74, 12.05)
@@ -4885,7 +4885,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.2, 0, 4.1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.2, 0, 4.76)
 
 [node name="Desk32Pap" parent="Props" unique_id=907356149 instance=ExtResource("ext_18")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.9, 0.74, 4.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.9, 0.742, 4.1)
 
 [node name="Desk32Radio" parent="Props" unique_id=270730531 instance=ExtResource("ext_30")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.55, 0.74, 3.92)
@@ -5229,7 +5229,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.7, 0, -8.64)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8, 0.74, -9.25)
 
 [node name="Claims4Pap" parent="Props" unique_id=2035614710 instance=ExtResource("ext_18")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.35, 0.74, -9.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.35, 0.742, -9.3)
 
 [node name="Claims4Lamp" parent="Props" unique_id=603148607 instance=ExtResource("ext_27")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 0.74, -9.45)
@@ -5264,7 +5264,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.7, 0, -9.3)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.7, 0, -8.64)
 
 [node name="Claims6Pap" parent="Props" unique_id=2035686584 instance=ExtResource("ext_18")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.8, 0.74, -9.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.8, 0.742, -9.3)
 
 [node name="Claims6Fan" parent="Props" unique_id=2035675692 instance=ExtResource("ext_51")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.2, 0.74, -9.4)
@@ -5724,13 +5724,13 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.5
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.5, 4, -6.6)
 
 [node name="WorkTall" parent="Props" unique_id=1795338904 instance=ExtResource("ext_37")]
-transform = Transform3D(0.9945219, 0, -0.104528464, 0, 1, 0, 0.104528464, 0, 0.9945219, -7.3, 4, 14.4)
+transform = Transform3D(0.9945219, 0, -0.104528464, 0, 1, 0, 0.104528464, 0, 0.9945219, -7.08, 4, 14.5)
 
 [node name="WorkLow" parent="Props" unique_id=119471229 instance=ExtResource("ext_36")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.2, 4, 14.4)
 
 [node name="WorkLowB" parent="Props" unique_id=1795066975 instance=ExtResource("ext_36")]
-transform = Transform3D(0.9961947, 0, 0.08715574, 0, 1, 0, -0.08715574, 0, 0.9961947, -2.7, 4.21, 12.1)
+transform = Transform3D(0.9961947, 0, 0.08715574, 0, 1, 0, -0.08715574, 0, 0.9961947, -4.4, 4, 14.4)
 
 [node name="WorkLowC" parent="Props" unique_id=1795066976 instance=ExtResource("ext_36")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 4, 9.5)
@@ -5752,10 +5752,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.3, 4.75, -3)
 lit = false
 
 [node name="WestLow" parent="Props" unique_id=1877110301 instance=ExtResource("ext_36")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.4, 4, -4.5)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.4, 4, -4.33)
 
 [node name="WestTall" parent="Props" unique_id=1815369784 instance=ExtResource("ext_37")]
-transform = Transform3D(0.06975651, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975651, -19.4, 4, -3.6)
+transform = Transform3D(0.06975651, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975651, -19.4, 4, -3.4)
 
 [node name="FilmSide" parent="Props" unique_id=1592456437 instance=ExtResource("ext_80")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 13.3, 4, 9.4)

@@ -17,7 +17,7 @@ func _ready() -> void:
 	var parts := pivot(Vector3.ZERO, whole)
 	for step: int in 3: # Wings of stepped brass to each side.
 		for side: float in [-1.0, 1.0]:
-			rounded(Vector3(0.16, r * (0.62 - step * 0.17), 0.03), 0.006, Vector3(side * (r * 1.06 + 0.05 + step * 0.12), 0, 0.02), "walnut" if step % 2 == 0 else "brass", parts)
+			rounded(Vector3(0.16, r * (0.62 - step * 0.17), 0.03), 0.006, Vector3(side * (r * 1.06 + 0.05 + step * 0.12), 0, 0.02 - step * 0.002), "walnut" if step % 2 == 0 else "brass", parts)
 	_turned([Vector2(0, 0.0), Vector2(r * 1.12, 0.0), Vector2(r * 1.12, 0.05), Vector2(r * 1.06, 0.075), Vector2(r * 0.99, 0.06), Vector2(r * 0.99, 0.045), Vector2(0, 0.045)],
 			"walnut", parts)
 	_turned([Vector2(r * 1.065, 0.07), Vector2(r * 1.05, 0.084), Vector2(r * 1.0, 0.08), Vector2(r * 0.975, 0.05)], "brass", parts)

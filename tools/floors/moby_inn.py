@@ -392,7 +392,7 @@ def place():
         I("bedroom_hammock", "things", -19.55, -0.55, 82, things=[T_("hammock", (0, 0, 0))], hit=[[1.3, 0.3, 0.35], [0, 0.15, 0]], look="Try the hammock", say=["“There was a hammock lashed up, and thrown upon the floor in one corner.”"]),
         I("bedroom_book", "book", -17.88, -0.30, 0, 0.49), I("bedroom_wallet", "wallet", -18.12, -0.22, 0, 0.49), I("bedroom_pipe", "pipe", -18.05, -0.50, 0, 0.49), I("bedroom_rug", "rug", -17.2, Z, 90),
         I("bedroom_white", "white", -20.15, -2.2, 0), I("bedroom_lantern", "sconce", -17.95, -5.85, 0, 1.8),
-        P("inn_bedroom_note", "document", -17.48, -5.85, 0, 1.52, text="moby_inn/room", standing=True),
+        P("inn_bedroom_note", "document", -17.48, -5.847, 0, 1.52, text="moby_inn/room", standing=True),
         # Bulkington's, who has gone
         I("bulkington_cot", "cot", -15.35, -1.9, 0), I("bulkington_stand", "wash_stand", -11.25, -3.2, -90), I("bulkington_chair", "chair", -13.2, 0.75, 200), I("bulkington_bag", "things", -14.5, 0.75, 0, things=[T_("bag", (0, 0, 0), (0, 40, 0), "#b9a98a")], hit=[[0.5, 0.9, 0.5], [0, 0.45, 0]], look="Look at the bag", say=["A seaman's bag, packed and tied shut.", "“The land seemed scorching to his feet.”"]),
         P("inn_bulkington_note", "document", -15.35, -0.95, 0, 0.505, text="moby_inn/bulkington"), I("bulkington_lantern", "sconce", -13.35, -5.85, 0, 1.8), I("bulkington_flue", "flue", -15.45, Z, 0),
@@ -404,7 +404,7 @@ def place():
         I("bunks_boots", "things", -18.9, -10.75, 0, things=[T_("boot", (0, 0, 0), (0, 170, 0)), T_("boot", (0.16, 0, 0.05), (0, 200, 0))]),
         # The passage
         I("up_locked", "false_door", -9.80, -10.6, 90), I("up_boots", "things", -9.55, -11.45, 90, things=[T_("boot", (0, 0, 0), (0, 175, 0)), T_("boot", (0.16, 0, 0.02), (0, 188, 0))], hit=[[0.4, 0.45, 0.35], [0.08, 0.22, 0]], look="Look at the boots", say=["The boots have been put out to be cleaned. There is a penny in the left one."]),
-        I("up_press", "press", -8.40, -9.6, -90), I("up_flue", "flue_wide", -8.45, -5.0, 0), I("up_chest", "sea_chest_linen", -19.4, -13.7, 90, line="Blankets and sheets for the rooms."), P("inn_up_rules", "document", -12.0, -12.20, 180, 1.55, text="moby_inn/rules", standing=True),
+        I("up_press", "press", -8.40, -9.6, -90), I("up_flue", "flue_wide", -8.45, -5.0, 0), I("up_chest", "sea_chest_linen", -19.4, -13.7, 90, line="Blankets and sheets for the rooms."), P("inn_up_rules", "document", -12.0, -12.203, 180, 1.55, text="moby_inn/rules", standing=True),
         I("up_mat", "rug", -9.65, 0.55), I("up_dresser_lamp", "glims", -8.12, -2.6, -90),
     ]
     lights = [Lt("inn_entry", -10.3, -2.6, 1.9, e=0.8, r=5, c=OIL, panel=False), Lt("inn_entry_front", -9.0, 0.2, 1.9, e=0.7, r=4.5, c=OIL, panel=False), Lt("inn_bar", -18.0, -13.3, 2.55, e=1.0, r=5.5, c=OIL, panel=False), Lt("inn_bar_front", -16.6, -11.4, 2.6, e=0.45, r=5, c=OIL, panel=False),

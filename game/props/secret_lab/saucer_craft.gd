@@ -135,7 +135,7 @@ func _make_shadow() -> void:
 	var plane := PlaneMesh.new()
 	plane.size = Vector2.ONE * 12.4
 	plane.material = _shade
-	_shadow = part(plane, Vector3(0, 0.012, 0))
+	_shadow = part(plane, Vector3(0, 0.014, 0))
 	_shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 

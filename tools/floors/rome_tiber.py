@@ -389,7 +389,7 @@ PROPS["rome_tiber_stall"] = prop([
     # The laurel seller's
     s(1.7, 0.05, 0.7, 0, 0.88, 0.05, WOOD, r=0.01), *[s(0.07, 0.88, 0.07, x, 0, z, DARKWOOD) for x in (-0.78, 0.78) for z in (-0.24, 0.34)], b(1.6, 0.03, 0.5, 0, 0.28, 0.05, WOOD), *[b(1.62, 0.13, 0.02, 0, 0.75, 0.39, "#5e6d3a r0.9")],
     *[b(0.06, 2.5, 0.06, x, 0, -0.38, DARKWOOD, solid=True) for x in (-0.86, 0.86)], b(1.8, 0.05, 0.05, 0, 2.0, -0.38, DARKWOOD), b(1.8, 0.05, 0.05, 0, 2.46, -0.38, DARKWOOD), hit(1.7, 0.85, 0.6, 0, 0, 0.05),
-    b(1.95, 0.02, 1.2, 0, 2.36, 0.16, CANVAS, turn=[12, 0, 0]), *[prism([[-0.12, 0.16], [0.12, 0.16], [0.12, 0.05], [0, 0], [-0.12, 0.05]], 0.012, -0.86 + 0.215 * i, 2.09, 0.74, ("#5e6d3a r0.9", "#cfc6b0 r1")[i % 2]) for i in range(9)],
+    b(1.95, 0.02, 1.2, 0, 2.36, 0.16, CANVAS, turn=[12, 0, 0]), *[prism([[-0.12, 0.16], [0.12, 0.16], [0.12, 0.05], [0, 0], [-0.12, 0.05]], 0.012, -0.86 + 0.215 * i, 2.09, 0.74 + 0.002 * (i % 2), ("#5e6d3a r0.9", "#cfc6b0 r1")[i % 2]) for i in range(9)],
     *[b(0.045, 0.045, 0.9, x, 2.33, 0.05, DARKWOOD, turn=[12, 0, 0]) for x in (-0.86, 0.86)],
     # Sheets of green paper, shears and paste
     b(0.32, 0.03, 0.24, 0.42, 0.93, 0.02, "#55703a r0.95", turn=[0, 9, 0]), b(0.32, 0.012, 0.24, 0.43, 0.96, 0.03, "#64804a r0.95", turn=[0, -5, 0]), find("bowl_clay", 0.70, 0.93, 0.16, 0, 0.75), cyl(0.1, 0.004, 0.70, 0.952, 0.16, "#d9d0b8 r0.6"),
@@ -431,7 +431,7 @@ def place():
         W("tiber_stones", "rome_tiber_stones", 5.2, -11.45), W("tiber_altar", "rome_tiber_altar", 5.35, -13.75, 0, -0.09), W("tiber_tears", "rome_tiber_tears", 5.90, -14.08, 0, 0.75),
         carve("tiber_high_mark", 6.82, -13.205, 0, 0, "EXALTED", 0.042), carve("tiber_low_mark", 6.82, -13.205, 0, 0, "LOWEST", 0.042),
         W("tiber_tears_note", "document", 6.17, -13.99, -12, 0.755, text="rome_tiber/tears"),
-        *[W(f"tiber_reeds_{i}", "rome_tiber_reeds", x, z, yaw, -0.5) for i, (x, z, yaw) in enumerate(((7.3, -12.6, 20), (3.2, -12.9, 80), (7.0, -11.5, 140), (-7.4, -13.6, 0), (2.9, -11.3, 200), (-0.9, -13.9, 60)))],
+        *[W(f"tiber_reeds_{i}", "rome_tiber_reeds", x, z, yaw, -0.5) for i, (x, z, yaw) in enumerate(((7.35, -12.6, 110), (3.2, -12.9, 80), (7.0, -11.5, 140), (-7.1, -13.6, 0), (2.9, -11.3, 200), (-0.9, -13.9, 60)))],
         # Behind the quay
         P("tiber_boathouse", "rome_tiber_boathouse", -3.6, -5.10, 180), P("tiber_cargo", "rome_tiber_cargo", 1.6, -5.62), P("tiber_amphora_0", "rome_amphora", 0.05, -5.42, 20), P("tiber_amphora_1", "rome_amphora", 3.62, -5.45, 70),
         P("tiber_bench_quay", "rome_bench", 5.3, -5.62), P("tiber_notice_post", "rome_tiber_notice", -1.55, -9.45, 0), paper("tiber_bathing", -1.55, -9.375, 0, 1.37, "rome_tiber/bathing", standing=True, fixed=True),

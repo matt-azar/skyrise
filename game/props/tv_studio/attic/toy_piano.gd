@@ -19,7 +19,7 @@ var _station: PropStation
 
 func _ready() -> void:
 	for i: int in WHITE.size():
-		var key := pivot(Vector3(-0.245 + i * 0.07, TOP - 0.03, -0.02))
+		var key := pivot(Vector3(-0.245 + i * 0.07, TOP - 0.028, -0.02))
 		rounded(Vector3(0.066, 0.02, 0.19), 0.004, Vector3(0, 0, 0.095), "#efe8d6 r0.25", key)
 		box(Vector3(0.03, 0.0015, 0.03), Vector3(0, 0.0105, 0.15), TINTS[i], key)
 		_keys[WHITE[i]] = key
@@ -27,7 +27,7 @@ func _ready() -> void:
 		if i in WHITE:
 			continue
 		var left := WHITE.find(i - 1)
-		var key := pivot(Vector3(-0.21 + left * 0.07, TOP - 0.018, -0.02))
+		var key := pivot(Vector3(-0.21 + left * 0.07, TOP - 0.016, -0.02))
 		rounded(Vector3(0.036, 0.026, 0.11), 0.005, Vector3(0, 0, 0.055), "#17161a r0.25", key)
 		_keys[i] = key
 	_station = station("Play the toy piano", "[A] to [K]  Play     [W] [E] [T] [Y] [U]  Black keys     Or click the keys     [Esc]  Stop",

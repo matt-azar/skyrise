@@ -202,7 +202,7 @@ func _open_up() -> void:
 	add_child(_book)
 	Blocks.add_mesh(_book, "Boards", Blocks.rounded_mesh(Vector3(page.x * 2.0 + 0.014, 0.003, page.y + 0.01), 0.0012, cloth + " r0.65"), Vector3(0, -0.0045, 0))
 	for side: float in [-1.0, 1.0]:
-		Blocks.add_mesh(_book, "Block", Blocks.box_mesh(Vector3(page.x - 0.001, 0.0056, page.y), "#cdbd97 r0.9"), Vector3(side * page.x / 2.0, -0.0002 - 0.0028, 0))
+		Blocks.add_mesh(_book, "Block", Blocks.box_mesh(Vector3(page.x - 0.001, 0.004, page.y), "#cdbd97 r0.9"), Vector3(side * page.x / 2.0, -0.0035, 0))
 	_face(&"left", _book, Vector3(-page.x / 2.0, 0, 0))
 	_face(&"right", _book, Vector3(page.x / 2.0, 0, 0))
 	_turner = Node3D.new()

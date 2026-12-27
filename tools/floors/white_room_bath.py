@@ -41,7 +41,7 @@ def lining(rect, openings, sheet, dado, blank={}, frames=True):
         for m, w, h in doors:
             runs.append((at, m - w / 2))
             at = m + w / 2
-            put(side, m, w, h, TOP - h, JOINED, sheet)
+            put(side, m, w, h + 0.003, TOP - h - 0.003, JOINED, sheet) # Its edge stays above the frame's.
             for u in (m - w / 2 - 0.055, m + w / 2 + 0.055):
                 put(side, u, 0.11, 0, h + 0.11, 0.045, WHITE)
                 put(side, u, 0.012, 0.2, h - 0.1, 0.052, GOLD)
@@ -131,7 +131,7 @@ KINDS = {
         b(2.52, 0.012, 0.52, 0, 0.838, 0.27, GOLD), *[b(0.72, 0.008, 0.006, x, y, 0.522, GOLD) for x in (-0.8, 0, 0.8) for y in (0.75, 0.81)],
         *[b(0.008, 0.068, 0.006, x + dx, 0.75, 0.522, GOLD) for x in (-0.8, 0, 0.8) for dx in (-0.356, 0.356)],
         *[q for x in (-1.2, -0.4, 0.4, 1.2) for q in leg(0.73, x, 0.47, r=0.034)], *[q for x in (-1.2, 1.2) for q in leg(0.73, x, 0.07, r=0.034)],
-        b(2.36, 0.025, 0.36, 0, 0.2, 0.27, PALE, r=0.008), b(2.6, 0.1, 0.02, 0, 0.9, 0.01, PALE),
+        b(2.36, 0.025, 0.36, 0, 0.2, 0.27, PALE, r=0.008), b(2.6, 0.1, 0.02, 0, 0.9, 0.013, PALE),
         *basin(-0.66, 0.33), *basin(0.66, 0.33), *spout(-0.66), *spout(0.66),
         *[lathe([[0.05, 0], [0.09, 0.05], [0.1, 0.14], [0.06, 0.22], [0.045, 0.26], [0.055, 0.28], [0, 0.27]], x, 0.225, 0.27, CHINA) for x in (-0.8, 0.8)],
         *[q for x in (-0.4, 0, 0.4) for q in [cyl(0.075, 0.3, x, 0.262, 0.27, LINEN, turn=[90, 0, 0])]],
@@ -166,7 +166,7 @@ KINDS = {
     "wr_bath_cabinet": prop([
         s(0.9, 0.2, 0.33, 0, 0, 0.165, WHITE), s(0.9, 0.06, 0.34, 0, 2.0, 0.17, WHITE), b(0.98, 0.05, 0.38, 0, 2.06, 0.19, WHITE, r=0.012), b(0.94, 0.012, 0.36, 0, 2.05, 0.18, GOLD),
         s(0.02, 1.8, 0.31, -0.44, 0.2, 0.155, WHITE), s(0.02, 1.8, 0.31, 0.44, 0.2, 0.155, WHITE), s(0.86, 1.8, 0.02, 0, 0.2, 0.01, CLOTH),
-        *[s(0.86, 0.02, 0.26, 0, y, 0.15, WHITE) for y in (0.46, 0.73, 1.0, 1.3, 1.62)], b(0.86, 0.01, 0.01, 0, 0.19, 0.333, GOLD),
+        *[s(0.86, 0.02, 0.26, 0, y, 0.15, WHITE) for y in (0.46, 0.73, 1.0, 1.3, 1.62)], b(0.86, 0.01, 0.01, 0, 0.188, 0.333, GOLD),
     ], models=[*[model("white_room_linen", x, 0.48, 0.15, only=["Folded"]) for x in (-0.2, 0.2)],
                *[model("white_room_linen", x, 1.64 + y, 0.15, only=["Roll"]) for x, y in ((-0.25, 0), (-0.145, 0), (-0.198, 0.083), (0.2, 0), (0.31, 0))]], script="white_room/bath_cabinet", merge=True),
     "wr_bath_robes": prop([], script="white_room/bath_robes"),

@@ -4,6 +4,7 @@
 #                                      walls or in the air, and surfaces in one plane, which flicker
 #   scripts/survey --plans FLOOR...    Plans of each storey seen from above, with and without names
 #   scripts/survey --rooms FLOOR...    The same, and two pictures of every room
+# The pictures use the plainest renderer, which needs 4 GB instead of 8. They show layout, not light.
 # Everything goes to out/survey/FLOOR/. What it lists is where to look, not always a fault.
 set -euo pipefail
 source "$(dirname "$(readlink -f "$0")")/common.sh"
@@ -28,7 +29,7 @@ print(next(s["level"] for s in data["stops"] + data["finale"] if s["floor"] == s
 		python3 "$root/tools/survey.py" report "$out" | tee "$out/report.txt"
 	else
 		size=320x200
-		timeout -k 5 "${SKYRISE_PICTURE_LIMIT:-1800}" xvfb-run -a -s "-screen 0 ${size}x24" "${run[@]}" --resolution "$size" "${to[@]}" "$what" >"$out/log$what.txt" 2>&1 || true
+		timeout -k 5 "${SKYRISE_PICTURE_LIMIT:-1800}" xvfb-run -a -s "-screen 0 ${size}x24" "${run[@]}" --rendering-method gl_compatibility --resolution "$size" "${to[@]}" --graphics=low "$what" >"$out/log$what.txt" 2>&1 || true
 		python3 "$root/tools/survey.py" plan "$out" "$floor"
 		echo "$floor: $(ls "$out" | grep -c jpg) pictures in $out"
 	fi

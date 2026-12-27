@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 4666bc24cc806d78d8bf5679170faf7e as bbe5450b55eb89d7d0a7c503899414b5
+; built from 4f527bf676ee1f60a2ee6225af23bee9 as e1d94f42e4426dbdee35cd1a634f36e0
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/light_panel.tres" id="ext_2"]
@@ -2662,7 +2662,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4, 0.645, -14.45)
 thing = "envelope"
 
 [node name="LostDesk" parent="Props" unique_id=1193139697 instance=ExtResource("ext_41")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17.6, 0, -12.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.6, 0, -12.3)
 
 [node name="LostChair" parent="Props" unique_id=717806673 instance=ExtResource("ext_20")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17.6, 0, -13.2)
@@ -2711,7 +2711,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.46, 0, -14.5)
 first = 28
 
 [node name="RecordDesk" parent="Props" unique_id=932249966 instance=ExtResource("ext_41")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.2, 0, -10.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0, -10.4)
 
 [node name="RecordChair" parent="Props" unique_id=698380142 instance=ExtResource("ext_22")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.2, 0, -11.35)
@@ -2891,13 +2891,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.16, 0, 10.7)
 bank = 6
 
 [node name="CustodyTable" parent="Props" unique_id=336956091 instance=ExtResource("ext_52")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -17.75, 0, 12.75)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.15, 0, 12.75)
 
 [node name="CustodyLamp" parent="Props" unique_id=465450493 instance=ExtResource("ext_48")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -17.75, 0.42, 12.5)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.15, 0.42, 12.5)
 
 [node name="CustodyChair" parent="Props" unique_id=317045818 instance=ExtResource("ext_20")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -17, 0, 12.75)
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -18.9, 0, 12.75)
 
 [node name="Hum1" parent="Props" unique_id=103328067 instance=ExtResource("ext_47")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2.5, 5)

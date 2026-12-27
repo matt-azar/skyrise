@@ -70,7 +70,7 @@ PLACES=on(2,
  poster("poster_blink",3,*out(22,0,.11)[:2],out(22)[2]),poster("poster_slogan_b",0,*out(21,.0,.11)[:2],out(21)[2]),
  P("training_name","sec_training_sign",18.2,S,180,2.2,text="QUIET, PLEASE.  LESSON IN PROGRESS.",width=1.7,height=.17,letters=.085),P("training_course","sec_training_sign",12.6,N,0,2.62,text="TRAINING OFFICE",width=1.5,height=.2,letters=.12),
  P("training_vig_name","sec_training_sign",E,-12.6,-90,1.98,text="VIGILANCE TESTER",width=.9,height=.12,letters=.06),
- doc("syllabus","syllabus",12.66,-12.42,.832,8),doc("notice","notice",14.4,S,1.6,180,True,True),doc("roll_note","roll_note",15.42,-12.12,.974,-12),doc("eye_card","eye_card",10.4,N+.01,1.62,0,True,True),
+ doc("syllabus","syllabus",12.66,-12.42,.832,8),doc("notice","notice",14.4,S-.003,1.6,180,True,True),doc("roll_note","roll_note",15.42,-12.12,.974,-12),doc("eye_card","eye_card",10.4,N+.01,1.62,0,True,True),
 )
 LIGHTS=on(2,Lt("training_board_light",12.6,-13.6,3.3,(1.6,.06),.6,3.2,"#ffeccc",panel=False),Lt("training_front_light",10.2,-13.4,3.72,(1.2,.3),.7,5,"#ffeccc"),Lt("training_back_light",18.6,-6.2,3.72,(1.2,.3),.6,5,"#ffeccc"))
 G_="Generated/Props/Training"

@@ -645,26 +645,26 @@
       {"size": [0.78, 0.012, 0.52], "at": [-0.4, 0.11, 0], "material": "#6d5434 r0.95", "turn": [0, 2, 0], "solid": false},
       {"size": [0.78, 0.012, 0.52], "at": [-0.4, 0.24, 0], "material": "#6d5434 r0.95", "turn": [0, 2, 0], "solid": false},
       {"size": [0.78, 0.012, 0.52], "at": [-0.4, 0.37, 0], "material": "#6d5434 r0.95", "turn": [0, 2, 0], "solid": false},
-      {"size": [0.06, 0.42, 0.53], "at": [-0.7298, 0, 0.0115], "material": "#a5845a r0.85", "turn": [0, 2, 0], "solid": false},
-      {"size": [0.06, 0.42, 0.53], "at": [-0.0702, 0, -0.0115], "material": "#a5845a r0.85", "turn": [0, 2, 0], "solid": false},
+      {"size": [0.06, 0.4235, 0.53], "at": [-0.7298, 0, 0.0115], "material": "#a5845a r0.85", "turn": [0, 2, 0], "solid": false},
+      {"size": [0.06, 0.4235, 0.53], "at": [-0.0702, 0, -0.0115], "material": "#a5845a r0.85", "turn": [0, 2, 0], "solid": false},
       {"size": [0.76, 0.42, 0.5], "at": [0.42, 0, 0.03], "material": "#967549 r0.88", "turn": [0, -3, 0]},
       {"size": [0.78, 0.012, 0.52], "at": [0.42, 0.11, 0.03], "material": "#6d5434 r0.95", "turn": [0, -3, 0], "solid": false},
       {"size": [0.78, 0.012, 0.52], "at": [0.42, 0.24, 0.03], "material": "#6d5434 r0.95", "turn": [0, -3, 0], "solid": false},
       {"size": [0.78, 0.012, 0.52], "at": [0.42, 0.37, 0.03], "material": "#6d5434 r0.95", "turn": [0, -3, 0], "solid": false},
-      {"size": [0.06, 0.42, 0.53], "at": [0.0905, 0, 0.0127], "material": "#a5845a r0.85", "turn": [0, -3, 0], "solid": false},
-      {"size": [0.06, 0.42, 0.53], "at": [0.7495, 0, 0.0473], "material": "#a5845a r0.85", "turn": [0, -3, 0], "solid": false},
+      {"size": [0.06, 0.4235, 0.53], "at": [0.0905, 0, 0.0127], "material": "#a5845a r0.85", "turn": [0, -3, 0], "solid": false},
+      {"size": [0.06, 0.4235, 0.53], "at": [0.7495, 0, 0.0473], "material": "#a5845a r0.85", "turn": [0, -3, 0], "solid": false},
       {"size": [0.76, 0.42, 0.5], "at": [-0.02, 0.43, 0], "material": "#a5845a r0.85", "turn": [0, 4, 0]},
       {"size": [0.78, 0.012, 0.52], "at": [-0.02, 0.54, 0], "material": "#6d5434 r0.95", "turn": [0, 4, 0], "solid": false},
       {"size": [0.78, 0.012, 0.52], "at": [-0.02, 0.67, 0], "material": "#6d5434 r0.95", "turn": [0, 4, 0], "solid": false},
       {"size": [0.78, 0.012, 0.52], "at": [-0.02, 0.8, 0], "material": "#6d5434 r0.95", "turn": [0, 4, 0], "solid": false},
-      {"size": [0.06, 0.42, 0.53], "at": [-0.3492, 0.43, 0.023], "material": "#a5845a r0.85", "turn": [0, 4, 0], "solid": false},
-      {"size": [0.06, 0.42, 0.53], "at": [0.3092, 0.43, -0.023], "material": "#a5845a r0.85", "turn": [0, 4, 0], "solid": false},
+      {"size": [0.06, 0.4235, 0.53], "at": [-0.3492, 0.43, 0.023], "material": "#a5845a r0.85", "turn": [0, 4, 0], "solid": false},
+      {"size": [0.06, 0.4235, 0.53], "at": [0.3092, 0.43, -0.023], "material": "#a5845a r0.85", "turn": [0, 4, 0], "solid": false},
       {"size": [0.76, 0.42, 0.5], "at": [-0.38, 0.86, 0.02], "material": "#967549 r0.88", "turn": [0, -2, 0]},
       {"size": [0.78, 0.012, 0.52], "at": [-0.38, 0.97, 0.02], "material": "#6d5434 r0.95", "turn": [0, -2, 0], "solid": false},
       {"size": [0.78, 0.012, 0.52], "at": [-0.38, 1.1, 0.02], "material": "#6d5434 r0.95", "turn": [0, -2, 0], "solid": false},
       {"size": [0.78, 0.012, 0.52], "at": [-0.38, 1.23, 0.02], "material": "#6d5434 r0.95", "turn": [0, -2, 0], "solid": false},
-      {"size": [0.06, 0.42, 0.53], "at": [-0.7098, 0.86, 0.0085], "material": "#a5845a r0.85", "turn": [0, -2, 0], "solid": false},
-      {"size": [0.06, 0.42, 0.53], "at": [-0.0502, 0.86, 0.0315], "material": "#a5845a r0.85", "turn": [0, -2, 0], "solid": false}
+      {"size": [0.06, 0.4235, 0.53], "at": [-0.7098, 0.86, 0.0085], "material": "#a5845a r0.85", "turn": [0, -2, 0], "solid": false},
+      {"size": [0.06, 0.4235, 0.53], "at": [-0.0502, 0.86, 0.0315], "material": "#a5845a r0.85", "turn": [0, -2, 0], "solid": false}
     ]},
     "jazz_cellar_barrel": {"models": [{"scene": "res://art/models/wine_barrel_01/wine_barrel_01.gltf", "at": [0, 0, 0]}], "boxes": [
       {"size": [0.62, 0.87, 0.62], "at": [0, 0, 0], "material": "none"}
@@ -924,7 +924,7 @@
     "jazz_cellar_iron_frame": {"merge": true, "lods": true, "boxes": [
       {"size": [0.05, 2.14, 0.3], "at": [-0.53, 0, 0], "material": "#2b2a2b r0.55 m0.6"},
       {"size": [0.05, 2.14, 0.3], "at": [0.53, 0, 0], "material": "#2b2a2b r0.55 m0.6"},
-      {"size": [1.11, 0.05, 0.3], "at": [0, 2.1, 0], "material": "#2b2a2b r0.55 m0.6", "solid": false},
+      {"size": [1.11, 0.05, 0.3], "at": [0, 2.0975, 0], "material": "#2b2a2b r0.55 m0.6", "solid": false},
       {"size": [1, 0.012, 0.3], "at": [0, 0, 0], "material": "#2b2a2b r0.55 m0.6", "solid": false}
     ]},
     "jazz_cellar_rack_a": {"merge": true, "lods": true, "script": "res://game/props/jazz_club/cellar/rack.gd", "boxes": [

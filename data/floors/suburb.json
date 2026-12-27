@@ -374,7 +374,7 @@
     {"id": "chimes", "kind": "suburb_chimes", "at": [5.99, -1.6], "yaw": 270, "storey": 1},
     {"id": "paint", "kind": "suburb_paint", "at": [2.01, -1.2], "yaw": 90, "storey": 1},
     {"id": "design_light", "kind": "suburb_light", "at": [3.9, -1.8], "set": {"lamp_id": "four_design", "kept": true, "height": 2.4, "switch_at": [0.8, 1.2, 2.98], "switch_yaw": 180}, "storey": 1},
-    {"id": "sample_bed", "kind": "suburb_bed", "at": [-0.95, -3.75], "yaw": 90, "set": {"wide": 0.95, "cover": "#c9b27a"}, "storey": 1},
+    {"id": "sample_bed", "kind": "suburb_bed", "at": [-0.85, -3.75], "yaw": 90, "set": {"wide": 0.95, "cover": "#c9b27a"}, "storey": 1},
     {"id": "sample_light", "kind": "suburb_light", "at": [0.4, -3.4], "set": {"lamp_id": "four_samples", "kept": true, "height": 2.4, "energy": 0.7, "switch_at": [1.5, 1.2, 1.08], "switch_yaw": 180}, "storey": 1},
     {"id": "sample_curtain", "kind": "suburb_curtain", "at": [4.6, -4.5], "set": {"lamp_id": "four_design", "width": 1.7, "bottom": 0.58, "top": 2.12, "drawn": false}, "storey": 1},
     {"id": "sky_desk", "kind": "suburb_sky_desk", "at": [0.9, 14.85], "yaw": 180, "storey": 1},

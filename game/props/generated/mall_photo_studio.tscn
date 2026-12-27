@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 0213928eaba528108c0fbfb763276430 as 82d4458b99523138db38e9a003b0f16b
+; built from dcc2874afa4f9d0e7297128e22e20858 as 8380fd31bbad1ef12db45063098b7232
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_2"]
@@ -267,6 +267,15 @@ shape = SubResource("box_7")
 [node name="Fern0210" parent="." unique_id=1559538832 instance=ExtResource("ext_5")]
 transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, -0.86, 0.88, -0.3)
 
+[node name="fern_02_c" parent="Fern0210" index="1" unique_id=703583920]
+visible = false
+
+[node name="fern_02_a" parent="Fern0210" index="2" unique_id=703583918]
+visible = false
+
+[node name="fern_02_d" parent="Fern0210" index="3" unique_id=703583921]
+visible = false
+
 [node name="Seat1" type="Area3D" parent="." unique_id=1282407808]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53, 0)
 collision_layer = 4
@@ -275,3 +284,5 @@ monitoring = false
 script = ExtResource("ext_6")
 size = Vector3(0.42, 0.6, 0.42)
 prompt = "Sit down"
+
+[editable path="Fern0210"]

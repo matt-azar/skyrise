@@ -440,7 +440,7 @@ func _make_meter(id: String) -> void:
 	var words: String = {"line": "LINE", "plate": "PLATE", "output": "OUTPUT", "antenna": "ANTENNA", "four": "4"}[id]
 	var radius := 0.085 if id in ["line", "four"] else 0.15
 	var at: Vector3 = METERS[id]
-	BackRoomArt.add(self, Vector2i(320, 320), Vector2.ONE * radius * 2.0, at + Vector3(0, 0, 0.004), func(canvas: Control) -> void:
+	BackRoomArt.add(self, Vector2i(320, 320), Vector2.ONE * radius * 2.0, at + Vector3(0, 0, 0.0055), func(canvas: Control) -> void:
 		canvas.draw_rect(Rect2(0, 0, 320, 320), Color("26201a"))
 		canvas.draw_circle(Vector2(160, 160), 156, Color("f0dfae"))
 		var hub := Vector2(160, 214)

@@ -42,9 +42,9 @@ func _ready() -> void:
 	cylinder(0.135, 0.01, Vector3(0, 0.005, 0), "#d9694f r1", _disc)
 	cylinder(0.127, 0.004, Vector3(0, 0.012, 0), "#0c0c0f r0.18", _disc)
 	for r: float in [0.06, 0.085, 0.11]:
-		cylinder(r, 0.0043, Vector3(0, 0.012, 0), "#15151a r0.3", _disc)
-	_label = cylinder(0.045, 0.0046, Vector3(0, 0.0122, 0), "#7a2430 r0.5", _disc)
-	box(Vector3(0.05, 0.0006, 0.007), Vector3(0, 0.0148, 0.02), "#d9b86a r0.5", _disc)
+		cylinder(r, 0.006, Vector3(0, 0.012, 0), "#15151a r0.3", _disc)
+	_label = cylinder(0.045, 0.0085, Vector3(0, 0.0122, 0), "#7a2430 r0.5", _disc)
+	box(Vector3(0.05, 0.0006, 0.007), Vector3(0, 0.0168, 0.02), "#d9b86a r0.5", _disc)
 	cylinder(0.003, 0.02, Vector3(0, 0.018, 0), "#c9c8c4 r0.25 m1", _disc)
 	_arm = pivot(Vector3(0.17, 1.025, -0.13))
 	tube([Vector3(0, -0.03, 0), Vector3(0, 0, 0), Vector3(-0.02, 0.02, 0.06), Vector3(-0.055, 0.012, 0.16)], 0.008, BRASS, _arm)

@@ -56,7 +56,7 @@ func _ready() -> void:
 	var dial := pivot(GAUGE)
 	var face := BowlingAssembly.new()
 	face.cylinder(0.12, 0.05, Vector3.ZERO, "#b8924e r0.32 m0.9", Vector3(90, 0, 0), 28)
-	face.cylinder(0.104, 0.053, Vector3(0, 0, 0.001), "#ece2c8 r0.6", Vector3(90, 0, 0), 28)
+	face.cylinder(0.104, 0.05, Vector3(0, 0, 0.003), "#ece2c8 r0.6", Vector3(90, 0, 0), 28)
 	part(face.build(), Vector3.ZERO, dial)
 	for i: int in 5:
 		var a := lerpf(2.1, -2.1, i / 4.0)
