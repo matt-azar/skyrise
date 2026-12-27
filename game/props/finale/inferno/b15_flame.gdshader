@@ -10,6 +10,8 @@ uniform sampler3D lumps : repeat_enable, filter_linear;
 uniform float fires : hint_range(0.0, 1.0) = 1.0;
 uniform float haze = 0.012;
 
+const float FLAME_TOP = 1.3; // How far up its height a flame can reach.
+
 varying flat vec3 eye;
 varying vec3 at;
 varying flat vec3 size;
@@ -28,7 +30,11 @@ void fragment() {
 	float wall = length(behind.xyz / behind.w);
 	vec3 way = normalize(at - eye);
 	vec3 low = vec3(-0.5, 0.0, -0.5) * size;
+	float tall = mine.z * mix(0.4, 1.0, fires);
 	vec3 high = vec3(0.5, 1.0, 0.5) * size;
+	if (mine.w <= 0.0) {
+		high.y = min(high.y, tall * FLAME_TOP); // Nothing is above it without smoke.
+	}
 	vec3 a = (low - eye) / way;
 	vec3 b = (high - eye) / way;
 	vec3 first = min(a, b);
@@ -38,11 +44,10 @@ void fragment() {
 	vec3 total = vec3(0.0);
 	float clear = 1.0;
 	if (to > from && fires > 0.0) {
-		float steps = floor(mix(mix(11.0, 26.0, finale_detail), mix(4.0, 7.0, finale_detail), smoothstep(4.0, mix(20.0, 34.0, finale_detail), from)));
+		float steps = floor(mix(mix(8.0, 26.0, finale_detail), mix(3.0, 7.0, finale_detail), smoothstep(mix(3.0, 4.0, finale_detail), mix(16.0, 34.0, finale_detail), from)));
 		float pace = (to - from) / steps;
 		float start = fract(52.98 * fract(dot(floor(FRAGCOORD.xy), vec2(0.0671, 0.00584))));
 		float seed = mine.y * 13.0;
-		float tall = mine.z * mix(0.4, 1.0, fires);
 		float time = TIME;
 		for (float i = 0.0; i < steps && clear > 0.03; i++) {
 			vec3 p = eye + way * (from + pace * (i + start));
@@ -53,9 +58,13 @@ void fragment() {
 			vec3 bend = finale_detail > 0.0 ? texture(lumps, vec3(p.x * 0.42, p.y * 0.3 - time * 0.42, p.z * 0.42) + seed).gbr - 0.5
 					: 0.3 * sin(p.yzx * vec3(1.9, 2.3, 1.7) + vec3(-time * 2.6, 0.0, -time * 2.1) + seed);
 			vec3 q = p + bend * vec3(0.42, 0.25, 0.42) * (0.3 + h);
-			float n = texture(lumps, vec3(q.x * 0.62, q.y * 0.26 - time * 0.62, q.z * 0.62) + seed * 1.7).r;
 			// Narrower toward the top, where it parts into tongues.
-			float body = n * 1.05 + 0.42 - h * 1.05 - (1.0 - smoothstep(0.0, mix(0.8, 0.25, smoothstep(0.8, 1.4, tall)) + 0.55 * h, edge)) * mix(1.2, 0.75, smoothstep(0.8, 1.4, tall));
+			float body = 0.42 - h * 1.05 - (1.0 - smoothstep(0.0, mix(0.8, 0.25, smoothstep(0.8, 1.4, tall)) + 0.55 * h, edge)) * mix(1.2, 0.75, smoothstep(0.8, 1.4, tall));
+			float n = 0.0;
+			if (body > -0.93) { // Below that nothing burns, whatever the picture says.
+				n = texture(lumps, vec3(q.x * 0.62, q.y * 0.26 - time * 0.62, q.z * 0.62) + seed * 1.7).r;
+			}
+			body += n * 1.05;
 			float d = smoothstep(0.12, 0.62, body);
 			if (d > 0.001) {
 				float heat = d * (1.15 - 0.62 * h) * (0.55 + 0.6 * n);

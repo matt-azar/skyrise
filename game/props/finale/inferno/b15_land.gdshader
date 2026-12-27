@@ -18,7 +18,7 @@ uniform float iron = 0.0; // Plates and rivets, on the walls and the vault.
 uniform float keyed = 1.0; // How much of the key lights it takes.
 uniform float gray = 0.0; // Takes the color out of the rock.
 
-const float LOW_ROUGH = 16.0; // How far off the picture of bumps is read on Low, in meters.
+const float LOW_ROUGH = 11.0; // How far off the picture of bumps is read on Low, in meters.
 
 varying vec3 place;
 varying vec3 facing;

@@ -62,6 +62,9 @@ vec3 b14_veil(vec3 color, vec3 camera, vec3 at) {
 vec3 b14_flames(vec3 at, vec3 normal, float reaches, float wrap) {
 	vec3 light = vec3(0.0);
 	for (int i = 0; i < 4; i++) {
+		if (flames[i].w < 0.001) {
+			continue;
+		}
 		vec3 way = flames[i].xyz - at;
 		float far = length(way);
 		float lit = clamp((dot(normal, way / max(far, 0.01)) + wrap) / (1.0 + wrap), 0.0, 1.0);

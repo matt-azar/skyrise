@@ -21,7 +21,7 @@ uniform bool many = false;
 uniform vec2 seen = vec2(0.6, 0.0);
 uniform float shut : hint_range(0.0, 1.0) = 0.0; // Nothing reaches it any more.
 
-const float LOW_ROUGH = 9.0; // How far off the picture of bumps is read on Low, in meters.
+const float LOW_ROUGH = 7.0; // How far off the picture of bumps is read on Low, in meters.
 
 varying vec3 at;
 varying vec3 facing;

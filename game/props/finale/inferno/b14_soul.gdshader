@@ -91,11 +91,13 @@ void fragment() {
 	vec3 back = reflect(-view, bent);
 	float edge = pow(1.0 - clamp(dot(bent, view), 0.0, 1.0), 3.5);
 	float film = gloss * mix(0.5, 1.0, dirt) * COLOR.r;
-	vec3 shine = b14_air(back) * (0.1 + 1.6 * edge)
-			+ finale_key_a_color.rgb * reaches.x * (0.07 * pow(max(dot(back, normalize(finale_key_a.xyz - at)), 0.0), 22.0) + 0.035 * edge)
-			+ finale_key_b_color.rgb * reaches.y * (0.05 * pow(max(dot(back, normalize(finale_key_b.xyz - at)), 0.0), 9.0) + 0.02 * edge)
-			+ FLAME * reaches.z * flames[0].w * pow(max(dot(back, normalize(flames[0].xyz - at)), 0.0), 16.0) * 7.0 / (distance(flames[0].xyz, at) + 4.0)
-			+ FLAME * vec3(0.5, 1.3, 1.6) * flames[2].w * pow(max(dot(back, normalize(flames[2].xyz - at)), 0.0), 16.0) * 1.2 / (distance(flames[2].xyz, at) + 0.5);
+	vec3 shine = b14_air(back) * (0.1 + 1.6 * edge) + finale_key_a_color.rgb * reaches.x * 0.035 * edge + finale_key_b_color.rgb * reaches.y * 0.02 * edge;
+	if (!plainly) {
+		shine += finale_key_a_color.rgb * reaches.x * 0.07 * pow(max(dot(back, normalize(finale_key_a.xyz - at)), 0.0), 22.0)
+				+ finale_key_b_color.rgb * reaches.y * 0.05 * pow(max(dot(back, normalize(finale_key_b.xyz - at)), 0.0), 9.0)
+				+ FLAME * reaches.z * flames[0].w * pow(max(dot(back, normalize(flames[0].xyz - at)), 0.0), 16.0) * 7.0 / (distance(flames[0].xyz, at) + 4.0)
+				+ FLAME * vec3(0.5, 1.3, 1.6) * flames[2].w * pow(max(dot(back, normalize(flames[2].xyz - at)), 0.0), 16.0) * 1.2 / (distance(flames[2].xyz, at) + 0.5);
+	}
 	ALBEDO = stone;
 	NORMAL = normalize((VIEW_MATRIX * vec4(bent, 0.0)).xyz);
 	ROUGHNESS = 0.7;
