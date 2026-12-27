@@ -37,3 +37,5 @@ Every section's machines and games work, and none of them blocks the way.
 | Waterworks | A rowboat, sluices, a beam engine, fishing, stones to skip and a dig. Floating lights on the lost pool (`deep_pool_lights`) and a row of sounding stones with one missing (`deep_stone_row`) |
 
 `tools/floors/basement_<section>.py` lays out each section, with scripts in `game/props/basement/<section>/` and tests in `tests/test_basement_<section>*.gd`.
+
+The ground of B9 is one material, `deep_ground`, in every room: worn earth, gravel along the walls, and mud and puddles between the piles. A painted map (`art/textures/deep_ground/map.png`) says what lies where, so nothing changes at a doorway. After moving a wall, a doorway or a lamp down there, run `tools/assets/deep_ground.py --map`, and `tools/assets/deep_rock.py` for the rooms cut in rock. The stones come from `tools/assets/deep_stone.py` and the six cornerstones from `deep_cornerstone.py`. Each of these files says at its top how to run it.

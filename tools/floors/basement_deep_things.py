@@ -9,6 +9,7 @@ IRON = "#2b3131 r0.5 m0.35"
 def define(g):
     add, scripted, b, s, cyl, sph, lathe, tube, model, hit = (g[n] for n in ("add", "scripted", "b", "s", "cyl", "sph", "lathe", "tube", "model", "hit"))
     WOOD, STONE, VAULT, ROCK = "deep_wood_own", "deep_ashlar", "deep_vault", "deep_rock"
+    stone = lambda name, x=0, y=0, z=0, scale=None: {**model(name, x, y, z, 0, scale), "scene": f"res://art/models/deep_stone/{name}.glb"}  # From tools/assets/deep_stone.py.
     for name in ("waters", "boat", "sluice", "mooring", "matches", "lantern", "engine", "pebbles", "echo", "thing", "bell", "sounding", "fishing", "chalk", "bottle", "patch", "coin_well", "dig", "kit", "table", "cornerstone", "map", "sign"):
         scripted(name, name)
     # Added after the light was baked, so they are lit by probes.
@@ -37,30 +38,23 @@ def define(g):
         *[lathe([[0, 0], [.07, 0], [.09, .05], [.07, .1], [.04, .12], [.055, .2], [.035, .32], [.03, .32]], -1.0 + i * .27, .39 + r * .55, 0, "#7d6a45 r0.38 m0.7" if (i + r) % 3 else "#3a4a44 r0.4 m0.5", 10) for r in range(3) for i in range(8) if (i * 5 + r * 3) % 7 != 0 and i != 4]], merge=True)
     add("deep_cask", [s(.6, .3, .12, 0, 0, -.3, WOOD), s(.6, .3, .12, 0, 0, .3, WOOD), tube([[0, .42, .5], [0, .42, .6], [0, .36, .6]], .016, "#7d6a45 r0.38 m0.7"), hit(.55, .8, 1.0, 0, 0, 0)], [thing("barrel_oak", 0, .6, -.46, 0, 1.1, turn=[90, 0, 0])], merge=True)
     # Fallen vault: broken stone and brick from wall to wall.
-    chunk = lambda i, w, d, h: (((i * 73) % 100 / 100 - .5) * w, ((i * 37) % 100 / 100 - .5) * d, h)
-    rubble = []
-    for i in range(64):
-        x, z, _ = chunk(i, 4.6, 3.2, 0); top = 2.0 * math.exp(-(z + .6) ** 2 * .5) * (1 - (x / 3.4) ** 2 * .5); r = .42 + (i * 29 % 10) * .05
-        rubble.append({**b(r * 1.5, r * .8, r, x, max(0, top * ((i * 17) % 10 / 10) - .15), z, "deep_brick" if i % 3 else STONE), "turn": [i * 31 % 60 - 30, i * 67 % 360, i * 43 % 60 - 30]})
-    rubble += [{**b(.24, .11, .36, *(lambda c: (c[0], .02 + (i % 4) * .05, c[1] + .4))(chunk(i + 90, 5.4, 4.2, 0)), "deep_brick"), "turn": [0, i * 53 % 180, i * 7 % 20]} for i in range(44)]
-    add("deep_rubble", rubble + [hit(4.6, 1.9, 1.8, 0, 0, -.6), hit(4.0, .8, 1.0, 0, 0, .8), b(.22, .22, 3.0, .6, 1.1, .2, WOOD, turn=[35, 20, 0]), b(.2, .2, 2.6, -1.2, .8, .3, WOOD, turn=[-28, -30, 10])], merge=True)
-    add("deep_boulders", [hit(1.2, .6, .9, 0, 0, 0)], [thing("boulders")], merge=True)
+    add("deep_rubble", [hit(4.6, 1.5, 1.4, 0, 0, -.8), hit(4.2, 1.0, .7, 0, 0, .25), hit(3.6, .5, .5, 0, 0, .85), b(.22, .22, 3.0, .6, 1.1, .2, WOOD, turn=[35, 20, 0]), b(.2, .2, 2.6, -1.2, .8, .3, WOOD, turn=[-28, -30, 10])], [stone("fallen_vault")], merge=True)
+    add("deep_boulders", [hit(1.0, .7, .8, 0, 0, 0), hit(.5, .4, .5, .7, 0, .26)], [stone("boulders_a")]); add("deep_boulders_b", [hit(1.1, .5, .6, .05, 0, -.05), hit(.5, .4, .5, -.42, 0, .3), hit(.4, .3, .4, .72, 0, .22)], [stone("boulders_b")])
+    for name in ("edge_a", "edge_b", "edge_c", "edge_brick", "sill"): add("deep_" + name, models=[stone(name)])
+    for wide in (1.6, 2.0): add(f"deep_sill_timber_{int(wide * 10)}", [b(wide + .1, .12, .2, 0, -.075, z, "deep_wood", r=.03, turn=[0, a, 0]) for z, a in ((-.105, .6), (.105, -.5))], [stone("sill_litter")], merge=True)
     # Lying on the bed of the canals
     add("deep_sunk_wheel", [tube([[math.cos(a) * .55, .05 + .04 * math.sin(a), math.sin(a) * .55] for a in [math.tau * i / 24 for i in range(25)]], .035, WOOD), *[b(1.05, .04, .05, 0, .04, 0, WOOD, turn=[0, i * 30, 0]) for i in range(6)], cyl(.18, .14, 0, 0, 0, WOOD)], merge=True)
     add("deep_sunk_anchor", [b(.09, .09, 1.5, 0, .1, 0, IRON), tube([[-.5, .1, .45], [-.32, .1, .7], [0, .1, .78], [.32, .1, .7], [.5, .1, .45]], .05, IRON), b(.8, .07, .07, 0, .12, -.55, IRON), tube([[math.cos(a) * .12, .1, -.85 + math.sin(a) * .12] for a in [math.tau * i / 12 for i in range(13)]], .02, IRON)], merge=True)
     add("deep_sunk_clock", [cyl(1.1, .07, 0, .03, 0, "#cfc8b2 r0.5", turn=[6, 0, 4]), *[b(.03, .02, .14, math.sin(a) * .42, .095 + .042 * math.cos(a) * -.42 * 2.4 * .1, math.cos(a) * .42, "#1c1a18 r0.6", turn=[0, math.degrees(a), 0]) for a in [math.tau * i / 12 for i in range(12)]], b(.04, .025, .34, .06, .1, .14, IRON, turn=[0, 24, 0]), b(.03, .025, .42, -.1, .1, .14, IRON, turn=[0, -35, 0])], merge=True)
     add("deep_sunk_plates", [lathe([[0, 0], [.07, .005], [.13, .025], [.13, .03], [.07, .012], [0, .008]], x, .01, z, "#cdc8ba r0.25", 14, turn=[x * 40, 0, z * 50]) for x, z in ((0, 0), (.3, .2), (-.25, .3), (.1, -.35), (-.4, -.1), (.5, -.2))], merge=True)
     add("deep_chains", [tube([[0, 1.6, .05], [0, .1, .07]], .02, IRON), tube([[.18, 1.6, .05], [.18, .5, .07]], .02, IRON), b(.5, .08, .06, .08, 1.6, .03, IRON), tube([[-.12, 1.6, .06], [-.05, .7, .1], [.05, .45, .12], [.18, .5, .07]], .016, "#54493c r0.6 m0.6")], merge=True)
-    # Streets on top of streets, in the side of the dig
-    layers = [("#2a2a2b r0.9", .22), ("deep_flags", .3), ("#5d4a34 r1", .28), ("deep_wood", .16), ("#3f3022 r1", .34), ("#b0a68f r0.95", .2), ("#4b3a2a r1", .4), ("#6b5a40 r1", .22), ("#241d17 r1", .58)]
-    parts, y = [], 2.75
-    for mat, h in layers:
-        y -= h; parts.append(b(5.6, h + .004, .16 + (int(h * 100) % 5) * .012, 0, y, .02, mat))
-    parts += [sph(.1, .03, .07, -2.6 + i * .24, 1.31 + (i % 3) * .05, .11, "#d5cfbf r0.5", 7) for i in range(22)] + [hit(5.6, 2.7, .2, 0, 0, 0)]
-    add("deep_strata", parts, merge=True)
+    # Streets on top of streets, in the side of the dig, and the rock of the ways round it. See tools/assets/deep_strata.py and deep_rock.py.
+    rock = lambda name: {**model(name), "scene": f"res://art/models/deep_rock/{name}.glb"}
+    add("deep_strata", [hit(5.6, 2.7, .2, 0, 0, 0)], [rock("strata")])
+    for name in ("long_low", "squeeze", "dig", "lost_foot"): add("deep_rock_" + name, models=[rock(name)])
     add("deep_finds_bench", [s(2.0, .05, .8, 0, .78, 0, WOOD), *[s(.08, .78, .08, x, 0, z, WOOD) for x in (-.9, .9) for z in (-.32, .32)], b(1.8, .04, .7, 0, .3, 0, WOOD), *stored("crate_pine", .42, .24, .34, -.5, .341, 0, -4), *stored("crate_dark", .34, .2, .3, .3, .341, .05, 7)], merge=True)
-    add("deep_barrow", [b(.6, .05, .8, 0, .34, 0, WOOD), *[b(.04, .28, .8, x, .36, 0, WOOD, turn=[0, 0, a]) for x, a in ((-.33, 12), (.33, -12))], b(.6, .28, .04, 0, .36, -.4, WOOD), *[b(.05, .05, 1.7, x, .3, .25, WOOD) for x in (-.24, .24)], tube([[0, .2 + .2 * math.cos(a), -.62 + .2 * math.sin(a)] for a in [math.tau * i / 16 for i in range(17)]], .025, IRON), *[b(.05, .34, .05, x, 0, .45, WOOD) for x in (-.24, .24)], {**sph(.5, .3, .6, 0, .36, 0, "deep_earth", 9)}, hit(.6, .6, 1.4, 0, 0, .1)], [model("rusted_spade_01", .5, .55, .3, 0, turn=[12, 0, 0])], merge=True)
-    add("deep_lintel_stone", [s(1.6, .45, .5, 0, 0, 0, STONE), s(.5, .45, .5, 1.3, 0, .2, STONE), b(1.1, .4, .5, .2, .45, .02, STONE)], merge=True)
+    add("deep_barrow", [b(.6, .05, .8, 0, .34, 0, WOOD), *[b(.04, .28, .8, x, .36, 0, WOOD, turn=[0, 0, a]) for x, a in ((-.33, 12), (.33, -12))], b(.6, .28, .04, 0, .36, -.4, WOOD), *[b(.05, .05, 1.7, x, .3, .25, WOOD) for x in (-.24, .24)], tube([[0, .2 + .2 * math.cos(a), -.62 + .2 * math.sin(a)] for a in [math.tau * i / 16 for i in range(17)]], .025, IRON), *[b(.05, .34, .05, x, 0, .45, WOOD) for x in (-.24, .24)], hit(.6, .6, 1.4, 0, 0, .1)], [stone("mound", 0, .4, 0, .56), model("rusted_spade_01", .5, .55, .3, 0, turn=[12, 0, 0])], merge=True)
+    add("deep_lintel_stone", [hit(1.05, .46, .52, -.27, 0, .02), hit(.6, .42, .54, 1.25, 0, .12), hit(.8, .7, .5, .55, 0, 0)], [stone("fallen_blocks")])
 
 
     plate = lambda x, z, c="#cdc8ba r0.3": lathe([[0, 0], [.07, .005], [.12, .022], [.12, .028], [.07, .012], [0, .008]], x, .77, z, c, 16)
@@ -165,12 +159,23 @@ def fill(g):
     for i, (k, x, z, yaw) in enumerate([("deep_barrel", 13.6, 8.95, 0), ("deep_crate", 27.6, 8.8, 0), ("deep_rope", 28.6, 8.95, 0), ("deep_bench", 51.2, 12, -90), ("deep_chains", -35.9, 8.56, 0), ("deep_chains", 24.5, 8.56, 0), ("deep_barrel", -42.2, 2.4, 0), ("deep_crate", -42.1, -7.4, 90), ("deep_bench", 1.2, -19.1, 180), ("deep_rope", -12.4, -19.3, 0), ("deep_barrel", 12.8, -19.3, 0),
                                        ("deep_bench", 20.95, -17.2, 90), ("deep_bench", 52.05, -8, -90), ("deep_bench", 30.6, 4.0, 180), ("deep_crate", 51.9, 3.7, 0), ("deep_rope", 24.4, -25.4, 0), ("deep_barrel", 51.9, -25.4, 0), ("deep_bench", 32.5, -28, 90), ("deep_bench", 45.5, -28, -90), ("deep_bench", 28.5, 20.5, -90)]): put(f"bank_{i}", k, x, z, yaw)
     put("sump_bench", "deep_bench", 38.4, 33.5, 180, -2); put("sump_barrel", "deep_barrel", 47.5, 33.4, 0, -2); put("sump_crate", "deep_crate", 47.5, 32.4, 90, -2)
-    for i, (x, z) in enumerate([(-26, 32), (-38.9, 29.6), (-24.8, 30)]): put(f"pool_boulders_{i}", "deep_boulders", x, z, i * 70)
+    for i, (x, z) in enumerate([(-26, 32), (-38.9, 29.6), (-24.8, 30)]): put(f"pool_boulders_{i}", "deep_boulders_b" if i == 1 else "deep_boulders", x, z, i * 70)
     for n, x, z, yaw, y in [("wheel", -8.5, 11.6, 0, -.95), ("anchor", 17, 11.4, 60, -.95), ("clock", -34.6, 25.4, 20, -.95), ("plates", 2, 12.7, 0, -.95), ("wheel", 30, 29, 0, -2.95), ("plates", -36.5, 12.6, 0, -.95), ("anchor", -30, -22.8, 100, -.95), ("clock", -45.4, 0, 0, -.95), ("plates", -28.8, 24.6, 0, -.95)]: put(f"sunk_{n}_{int(x) % 97}", f"deep_sunk_{n}", x, z, yaw, y)
     # Footings
     put("strata", "deep_strata", -33.5, -8.75, 0, 0, 0); put("barrow", "deep_barrow", -28.8, -4.6, 150, 0, 0); put("dig_stool", "deep_stool", -28.6, -6.6, 0, 0, 0); put("dig_bench", "deep_bench", -27.3, 1.4, -90, 0, 0)
     put("doc_glass", "document", 20.62, -6.86, 0, 1.55, 0, text="basement_deep/glass", standing=True, fixed=True); put("glass_bench", "deep_bench", 20.75, 1.6, 90, 0, 0)
-    for i, (k, x, z, yaw) in enumerate([("deep_lintel_stone", -17, -13.6, 0), ("deep_boulders", 17.4, 5.6, 0), ("deep_lintel_stone", 11.4, 14.0, 5), ("deep_boulders", -13.2, 7.8, 60), ("deep_lintel_stone", -13.2, -10.6, 90), ("deep_boulders", -40.2, 33, 0), ("deep_crate", -30.6, 28, 90), ("deep_barrel", -40.4, 4.9, 0), ("deep_bench", 0, 14.2, 180), ("deep_bench", 0, -6.0, 180), ("deep_bench", 16, 20.6, 180), ("deep_boulders", -18.6, 13.6, 20), ("deep_barrel", 2.4, -15.5, 0)]): put(f"old_{i}", k, x, z, yaw, 0, 0)
+    for i, (k, x, z, yaw) in enumerate([("deep_lintel_stone", -18.75, -14.2, 0), ("deep_boulders", 17.4, 5.6, 0), ("deep_lintel_stone", 11.4, 14.0, 5), ("deep_boulders_b", -13.2, 7.8, 60), ("deep_lintel_stone", -13.2, -10.6, 90), ("deep_boulders", -40.2, 33, 0), ("deep_crate", -30.6, 28, 90), ("deep_barrel", -40.4, 4.9, 0), ("deep_bench", 0, 14.2, 180), ("deep_bench", 0, -6.0, 180), ("deep_bench", 16, 20.6, 180), ("deep_boulders_b", -18.6, 13.6, 20), ("deep_barrel", 2.4, -15.5, 0)]): put(f"old_{i}", k, x, z, yaw, 0, 0)
+    # Stones in the doorways, timber where the way is cut in rock, and what gathers at the foot of the walls.
+    for i, (x, z, yaw) in enumerate([(6, 5.2, 0), (-11, -6, 90), (-7, 9, 0), (15, -7, 90), (18, 15, 0), (-3, -15, 180), (-20, -2.8, 90), (-20, 12, -90), (20, -2, 90)]): put(f"sill_{i}", "deep_sill", x, z, yaw, 0, 0)
+    for i, (x, z, yaw, wide) in enumerate([(-26, -2.8, 90, 20), (-36.7, 6, 0, 16), (-35.4, 13, 90, 16), (-35.4, 19, -90, 16), (-36.7, 27, 180, 16)]): put(f"sill_timber_{i}", f"deep_sill_timber_{wide}", x, z, yaw, 0, 0)
+    for name, x, z in [("long_low", -36.7, 16.5), ("squeeze", -23.125, -2.8), ("dig", -33.5, -1.5), ("lost_foot", -35.5, 30.5)]: put("rock_" + name, "deep_rock_" + name, x, z, 0, 0, 0)
+    foot = lambda name, yaw, at, spots, across, brick=False: [put(f"{name}_{i}", "deep_edge_brick" if brick and i % 2 == 0 else "deep_edge_" + "abc"[(i + int(abs(at))) % 3], v if across else at, at if across else v, yaw, 0, 0) for i, v in enumerate(spots)]
+    foot("edge_3n", 0, -14.6, (-13.6, -7, 1, 7.5, 14), True); foot("edge_3n_in", 180, -12.55, (-10, 3.5, 12), True, True); foot("edge_3s", 180, 14.6, (-14.5, -6.5, 4.6), True); foot("edge_3s_in", 0, 9.35, (-10.8, -1.5, 5, 14), True, True)
+    foot("edge_3w", 90, -19.6, (-9, 1.4, 7.4), False); foot("edge_3w_in", -90, -15.35, (-4.6, 4), False, True); foot("edge_3e", -90, 19.6, (-10, -4.8, 8.6, 12.6), False); foot("edge_3e_in", 90, 15.35, (-2.5, 6.8), False, True)
+    foot("edge_2n", 0, -11.85, (-10, 9.4), True, True); foot("edge_2n_in", 180, -9.05, (-7.5, 4), True); foot("edge_2s", 180, 8.65, (-3, 5.2), True, True); foot("edge_2s_in", 0, 5.65, (-3, 2.6), True)
+    foot("edge_2w", 90, -14.65, (-7.4, 2.5), False, True); foot("edge_2w_in", -90, -11.45, (-2.6,), False); foot("edge_2e", -90, 14.65, (-2.5, 5.8), False, True); foot("edge_2e_in", 90, 11.45, (-4.5, 3), False)
+    foot("edge_low", 90, -37.85, (10.05, 16.65, 23.25), False); foot("edge_low_in", -90, -35.55, (10, 16.2, 23.25), False); foot("edge_dig", 90, -40.85, (-6.6, 1.2), False); foot("edge_dig_s", 180, 5.85, (-32, -28.6), True); foot("edge_dig_n", 0, -8.85, (-39,), True)
+    foot("edge_piles", 0, 9.15, (-31.5, -25), True); foot("edge_piles_s", 180, 21.85, (-31, -27.6), True); foot("edge_foot", 180, 33.85, (-37, -33), True); foot("edge_foot_e", -90, -30.15, (30.6,), False)
     put("doc_last", "document", 16.5, 20.62, 180, .47, 0, text="basement_deep/last")
     # Things to do in the lost pool and the second ring. LAMP_STONES also keep the boat off.
     put("pool_lights", "deep_pool_lights", 0, 0, stones=[list(at) for at in LAMP_STONES]); put("pool_stones", "deep_pool_stones", -28.2, 32.4, 180)

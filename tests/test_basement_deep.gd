@@ -378,6 +378,26 @@ func test_basement_deep_digging() -> void:
 	equal((_prop("Finds") as DeepTable).laid.size(), 6, "finds afterwards")
 
 
+func test_basement_deep_cornerstones_are_rubbed_clean() -> void:
+	await _arrive(-9)
+	equal(DeepCornerstone.YEARS.size(), DeepCornerstone.ALL, "letters cut")
+	for year: String in DeepChamber.YEARS:
+		check(year in DeepCornerstone.YEARS, "no letters for " + year)
+	var stone := _prop("Stone2091") as DeepCornerstone
+	check(stone._lime.visible and not stone._crumbs.visible, "the stone is clean at first")
+	var face := _handle(stone, "Rub the stone clean")
+	await _stand_by(face)
+	await use(face, "the stone")
+	check(stone.clean and stone._lime.visible, "the lime went at once")
+	check(stone._rubbing.is_running(), "nothing is rubbed")
+	equal(waters.count("stone:"), 1, "stones read")
+	await wait_until(func() -> bool: return not stone._lime.visible, 6.0, "the lime to come off")
+	check(stone._crumbs.visible, "no crumbs are left")
+	equal(face.prompt, "Read the cornerstone", "the prompt")
+	stone.restore({"clean": false})
+	check(stone._lime.visible and not stone._crumbs.visible, "the lime didn't come back")
+
+
 func test_basement_deep_cornerstones_open_the_chamber() -> void:
 	await _arrive(-9)
 	var chamber := _prop("ChamberDoorway") as DeepChamber

@@ -6732,3 +6732,30 @@ art/models/subway_backbar/,"Barber's back bar with a basin, made by tools/subway
 art/models/subway_barber_chair/,"Barber's chair of 1904, made by tools/subway/models.py",Made for Skyrise,Skyrise,Own work
 art/models/subway_inspection_lamp/,"Arc lamp on a wall arm, made by tools/subway/models.py",Made for Skyrise,Skyrise,Own work
 art/models/subway_company_model/,"Model of the towns and the line on a table, made by tools/subway/models.py",Made for Skyrise,Skyrise,Own work
+art/textures/deep_ground/earth*.webp,"dry_ground_rocks, toned by tools/assets/deep_ground.py",https://polyhaven.com/a/dry_ground_rocks,Rob Tuytel,CC0
+art/textures/deep_ground/stony*.webp,"rocky_trail, toned by tools/assets/deep_ground.py",https://polyhaven.com/a/rocky_trail,Amal Kumar,CC0
+art/textures/deep_ground/mud*.webp,"brown_mud_03, toned by tools/assets/deep_ground.py",https://polyhaven.com/a/brown_mud_03,Rob Tuytel,CC0
+art/models/deep_stone/,"namaqualand_boulder_03, a scan made smaller by tools/assets/deep_stone.py",https://polyhaven.com/a/namaqualand_boulder_03,Jenelle van Heerden and Dario Barresi,CC0
+art/textures/deep_stone/,"namaqualand_boulder_03, a scan made smaller by tools/assets/deep_stone.py",https://polyhaven.com/a/namaqualand_boulder_03,Jenelle van Heerden and Dario Barresi,CC0
+art/models/deep_stone/,"namaqualand_boulder_04, a scan made smaller by tools/assets/deep_stone.py",https://polyhaven.com/a/namaqualand_boulder_04,Jenelle van Heerden,CC0
+art/textures/deep_stone/,"namaqualand_boulder_04, a scan made smaller by tools/assets/deep_stone.py",https://polyhaven.com/a/namaqualand_boulder_04,Jenelle van Heerden,CC0
+art/models/deep_stone/,"namaqualand_boulder_05, a scan made smaller by tools/assets/deep_stone.py",https://polyhaven.com/a/namaqualand_boulder_05,Jenelle van Heerden and Dario Barresi,CC0
+art/textures/deep_stone/,"namaqualand_boulder_05, a scan made smaller by tools/assets/deep_stone.py",https://polyhaven.com/a/namaqualand_boulder_05,Jenelle van Heerden and Dario Barresi,CC0
+art/models/deep_stone/,"namaqualand_boulder_06, a scan made smaller by tools/assets/deep_stone.py",https://polyhaven.com/a/namaqualand_boulder_06,Jenelle van Heerden and Greg Zaal,CC0
+art/textures/deep_stone/,"namaqualand_boulder_06, a scan made smaller by tools/assets/deep_stone.py",https://polyhaven.com/a/namaqualand_boulder_06,Jenelle van Heerden and Greg Zaal,CC0
+art/models/deep_stone/,"namaqualand_boulders_01, a scan made smaller by tools/assets/deep_stone.py",https://polyhaven.com/a/namaqualand_boulders_01,Jenelle van Heerden and Greg Zaal,CC0
+art/textures/deep_stone/,"namaqualand_boulders_01, a scan made smaller by tools/assets/deep_stone.py",https://polyhaven.com/a/namaqualand_boulders_01,Jenelle van Heerden and Greg Zaal,CC0
+art/models/deep_stone/,"namaqualand_rocks_01, a scan made smaller by tools/assets/deep_stone.py",https://polyhaven.com/a/namaqualand_rocks_01,Jenelle van Heerden and Greg Zaal,CC0
+art/textures/deep_stone/,"namaqualand_rocks_01, a scan made smaller by tools/assets/deep_stone.py",https://polyhaven.com/a/namaqualand_rocks_01,Jenelle van Heerden and Greg Zaal,CC0
+art/models/deep_stone/,"namaqualand_stones_01, a scan made smaller by tools/assets/deep_stone.py",https://polyhaven.com/a/namaqualand_stones_01,Jenelle van Heerden and Greg Zaal,CC0
+art/textures/deep_stone/,"namaqualand_stones_01, a scan made smaller by tools/assets/deep_stone.py",https://polyhaven.com/a/namaqualand_stones_01,Jenelle van Heerden and Greg Zaal,CC0
+art/models/deep_stone/,"Blocks, bricks, broken brickwork and pebbles, sculpted by tools/assets/deep_stone.py",Made for Skyrise,Skyrise,Own work
+art/textures/deep_stone/,"worn_rock_natural_01, the grain of the blocks",https://polyhaven.com/a/worn_rock_natural_01,Rob Tuytel and Dimitrios Savva,CC0
+art/textures/deep_ground/map.png,"What the ground is where, painted by tools/assets/deep_ground.py",Made for Skyrise,Skyrise,Own work
+art/models/deep_cornerstone/,"The cornerstones, their lime and crumbs, sculpted by tools/assets/deep_cornerstone.py",Made for Skyrise,Skyrise,Own work
+art/textures/deep_cornerstone/,"Letters, lime and baked relief, made by tools/assets/deep_cornerstone.py",Made for Skyrise,Skyrise,Own work
+art/textures/deep_cornerstone/block*.webp,"worn_rock_natural_01, the grain of the stone",https://polyhaven.com/a/worn_rock_natural_01,Rob Tuytel and Dimitrios Savva,CC0
+art/models/deep_rock/,"Rock walls and the cut bank, sculpted by tools/assets/deep_rock.py and deep_strata.py",Made for Skyrise,Skyrise,Own work
+art/textures/deep_strata/,"Layers of the ground, made by tools/assets/deep_strata.py",Made for Skyrise,Skyrise,Own work
+art/textures/deep_strata/,"excavated_soil_wall, the grain of the earth",https://polyhaven.com/a/excavated_soil_wall,Amal Kumar,CC0
+art/textures/deep_cornerstone/baulks*.webp,"oak_veneer_01, the grain of the timber",https://polyhaven.com/a/oak_veneer_01,Jenelle van Heerden,CC0

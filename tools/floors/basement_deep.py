@@ -253,7 +253,7 @@ lamp("lost_a", -39, 32.8, 180, 1.8, .55, 9, c="#ffb877"); lamp("lost_c", -24.16,
 # ---- B9, the footings
 
 S0 = dict(storey=0)
-SOIL = "deep_earth"
+SOIL = "deep_ground"  # Earth, stones, mud and rock, as tools/assets/deep_ground.py maps them.
 hall("oldest_s", [-11, 1.3, 11, 5.2], 3.6, "deep_flags", "deep_wood", 0)
 hall("oldest_w", [-11, -8.6, -8, 1.3], 3.6, "deep_flags", "deep_wood", 0); hall("oldest_e", [8, -8.6, 11, 1.3], 3.6, "deep_flags", "deep_wood", 0); hall("oldest_n", [-8, -8.6, 8, -5.5], 3.6, "deep_flags", "deep_wood", 0)
 for n, r in {"second_s": [-15, 5.2, 15, 9], "second_n": [-15, -12.2, 15, -8.6], "second_w": [-15, -8.6, -11, 5.2], "second_e": [11, -8.6, 15, 5.2]}.items(): hall(n, r, 3.2, SOIL, VAULT, 0)
@@ -274,22 +274,22 @@ hall("glass_room", [20, -7, 22.05, 3], 2.8, "deep_flags", VAULT, 0)
 run("glass_n", [20, -7], [22.05, -7], h=2.8, **S0); run("glass_s", [20, 3], [22.05, 3], h=2.8, **S0)
 put("glass", "deep_porthole", 22.05, -2, -90, 0, 0)
 # West: the dig, the long low passage, the piles
-hall("squeeze", [-26, -3.8, -20, -1.8], 2.4, ROCK, ROCK, 0); run("squeeze_n", [-26, -3.8], [-20, -3.8], h=2.4, mat=ROCK, **S0); run("squeeze_s", [-26, -1.8], [-20, -1.8], h=2.4, mat=ROCK, **S0)
+hall("squeeze", [-26, -3.8, -20, -1.8], 2.4, SOIL, ROCK, 0); run("squeeze_n", [-26, -3.8], [-20, -3.8], h=2.4, mat=ROCK, **S0); run("squeeze_s", [-26, -1.8], [-20, -1.8], h=2.4, mat=ROCK, **S0)
 hall("dig", [-41, -9, -26, 6], 3.7, SOIL, STONE, 0)
 run("dig_e", [-26, -9], [-26, 6], [(-3.8, -1.8)], 3.7, mat=ROCK, **S0); run("dig_n", [-41, -9], [-26, -9], h=3.7, mat=ROCK, **S0); run("dig_w", [-41, -9], [-41, 6], h=3.7, mat=ROCK, **S0)
 run("dig_s", [-41, 6], [-26, 6], [(-37.5, -35.9)], 3.7, mat=ROCK, **S0)
 put("q_dig_e", kit.shore(2.0, 2.4, 3.7), -26, -2.8, 90, 0, 0); put("q_dig_s", kit.shore(1.6, 2.2, 3.7), -36.7, 6, 0, 0, 0)
-hall("long_low", [-38, 6, -35.4, 27], 2.3, ROCK, ROCK, 0)
+hall("long_low", [-38, 6, -35.4, 27], 2.3, SOIL, ROCK, 0)
 run("low_w", [-38, 6], [-38, 27], h=2.4, mat=ROCK, **S0); run("low_e", [-35.4, 6], [-35.4, 27], [(12.2, 13.8), (18.2, 19.8)], 2.8, mat=ROCK, **S0)
 put("q_low_a", kit.shore(1.6, 2.1, 2.8), -35.4, 13, 90, 0, 0); put("q_low_b", kit.shore(1.6, 2.1, 2.8), -35.4, 19, 90, 0, 0)
 for i in range(6): put(f"shore_{i}", "deep_shoring", -36.7, 8.4 + i * 3.3, 0, 0, 0)
-hall("piles", [-35.4, 9, -20, 22], 2.7, "deep_bed", "deep_wood", 0)
+hall("piles", [-35.4, 9, -20, 22], 2.7, SOIL, "deep_wood", 0)
 run("piles_n", [-35.4, 9], [-20, 9], h=2.8, mat=DRY, **S0); run("piles_s", [-35.4, 22], [-20, 22], h=2.8, mat=DRY, **S0); run("piles_e", [-20, 15], [-20, 22], h=2.8, mat=DRY, **S0)
 for i in range(7):
     for j in range(6):
         if (i, j) in ((3, 2), (3, 3), (6, 1), (0, 1), (0, 4)): continue
         put(f"pile_{i}_{j}", "deep_pile" if (i * 7 + j * 3) % 5 else "deep_pile_b", -34 + i * 2.15 + ((i * 13 + j * 7) % 5 - 2) * .12, 10.3 + j * 2.1 + ((i * 5 + j * 11) % 5 - 2) * .1, (i * 47 + j * 83) % 360, 0, 0)
-hall("lost_foot", [-41, 27, -30, 34], 2.75, ROCK, ROCK, 0)
+hall("lost_foot", [-41, 27, -30, 34], 2.75, SOIL, ROCK, 0)
 run("foot2_n", [-41, 27], [-30, 27], [(-37.5, -35.9)], 2.8, mat=ROCK, **S0); run("foot2_s", [-41, 34], [-30, 34], h=2.8, mat=ROCK, **S0); run("foot2_w", [-41, 27], [-41, 34], h=2.8, mat=ROCK, **S0); run("foot2_e", [-30, 27], [-30, 34], h=2.8, mat=ROCK, **S0)
 put("q_lost", kit.shore(1.6, 2.1, 2.8), -36.7, 27, 0, 0, 0)
 # The last room, and the stair out of it

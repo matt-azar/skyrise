@@ -204,6 +204,16 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "basement_deep": [
+    "res://art/models/deep_cornerstone/deep_cornerstone.glb",
+    "res://art/textures/deep_cornerstone/block_color.webp",
+    "res://art/textures/deep_cornerstone/block_normal.webp",
+    "res://art/textures/deep_cornerstone/baulks_color.webp",
+    "res://art/textures/deep_cornerstone/baulks_normal.webp",
+    "res://art/textures/deep_cornerstone/letters.webp",
+    "res://art/textures/deep_cornerstone/lime.webp",
+    "res://art/models/deep_stone/pebbles.glb",
+    "res://art/models/deep_stone/pebble.glb",
+    "res://art/models/deep_stone/mound.glb",
     "res://art/models/basement_flashlight/basement_flashlight.gltf",
     "res://art/materials/metal.tres",
     "res://game/props/basement/deep/water.gdshader",

@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/deep_ground/stony.webp" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/deep_ground/stony_normal.webp" id="2"]
+
+[resource]
+resource_name = "deep_rubble"
+albedo_color = Color(0.62, 0.58, 0.55, 1)
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_scale = 1.4
+normal_texture = ExtResource("2")
+roughness = 1.0
+uv1_scale = Vector3(0.7, 0.7, 0.7)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 6.0
+uv1_world_triplanar = true

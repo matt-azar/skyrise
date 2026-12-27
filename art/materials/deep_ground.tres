@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/props/basement/deep/ground.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/deep_ground/map.png" id="2"]
+[ext_resource type="Texture2D" path="res://art/textures/deep_ground/earth.webp" id="3"]
+[ext_resource type="Texture2D" path="res://art/textures/deep_ground/earth_normal.webp" id="4"]
+[ext_resource type="Texture2D" path="res://art/textures/deep_ground/stony.webp" id="5"]
+[ext_resource type="Texture2D" path="res://art/textures/deep_ground/stony_normal.webp" id="6"]
+[ext_resource type="Texture2D" path="res://art/textures/deep_ground/mud.webp" id="7"]
+[ext_resource type="Texture2D" path="res://art/textures/deep_ground/mud_normal.webp" id="8"]
+[ext_resource type="Texture2D" path="res://art/textures/deep_rock/color.jpg" id="9"]
+[ext_resource type="Texture2D" path="res://art/textures/deep_rock/normal.jpg" id="10"]
+
+[resource]
+resource_name = "deep_ground"
+shader = ExtResource("1")
+shader_parameter/map = ExtResource("2")
+shader_parameter/earth = ExtResource("3")
+shader_parameter/earth_normal = ExtResource("4")
+shader_parameter/stony = ExtResource("5")
+shader_parameter/stony_normal = ExtResource("6")
+shader_parameter/mud = ExtResource("7")
+shader_parameter/mud_normal = ExtResource("8")
+shader_parameter/rock = ExtResource("9")
+shader_parameter/rock_normal = ExtResource("10")
+shader_parameter/rock_tint = Vector3(0.95, 1.1, 1.25)

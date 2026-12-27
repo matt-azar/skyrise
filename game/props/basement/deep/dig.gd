@@ -5,6 +5,8 @@ extends Prop
 
 const DONE := 4 # Two scoops, brushed, taken.
 
+const SOIL := "res://art/models/deep_stone/mound.glb" ## From tools/assets/deep_stone.py.
+
 @export var find := "pipe"
 
 var step := 0
@@ -16,10 +18,15 @@ var _handle: Interactable
 
 func _ready() -> void:
 	remember()
+	var scene := (load(SOIL) as PackedScene).instantiate()
+	var soil := (scene.get_child(0) as MeshInstance3D).mesh
+	scene.free()
 	for i: int in 2:
-		var heap := part(Shapes.sphere(Vector3(0.8 - i * 0.2, 0.22 - i * 0.05, 0.75 - i * 0.2), Blocks.material("deep_earth"), 11), Vector3(0.05 * i, 0.02 + i * 0.03, 0))
+		var heap := part(soil, Vector3(0.03 * i, 0.012, 0))
+		heap.scale = [Vector3(0.88, 0.62, 0.84), Vector3(0.6, 0.4, 0.55)][i]
+		heap.rotation.y = position.x + i * 2.0
 		_soil.append(heap)
-	box(Vector3(0.95, 0.012, 0.95), Vector3(0, 0.006, 0), "#1d150f r0.95")
+	box(Vector3(0.95, 0.012, 0.95), Vector3(0, 0.006, 0), "deep_mud")
 	for x: float in [-0.6, 0.6]:
 		for z: float in [-0.6, 0.6]:
 			cylinder(0.012, 0.3, Vector3(x, 0.13, z), "#c9b98c r0.9")
@@ -27,7 +34,8 @@ func _ready() -> void:
 	_thing = pivot(Vector3(0, 0.014, 0))
 	_thing.rotation.y = position.x * 3.0
 	DeepFinds.build(self, find, _thing)
-	_dirt = part(Shapes.sphere(Vector3(0.17, 0.05, 0.15), Blocks.material("deep_earth"), 9), Vector3(0, 0.02, 0))
+	_dirt = part(soil, Vector3(0, 0.01, 0))
+	_dirt.scale = Vector3(0.19, 0.16, 0.17)
 	_handle = handle("", Vector3(1.0, 0.4, 1.0), Vector3(0, 0.15, 0), _on_used)
 	_show()
 
