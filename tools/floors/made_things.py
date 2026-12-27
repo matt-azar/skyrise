@@ -130,3 +130,70 @@ def bent(points, steps=4):
             t = k / steps
             path.append([round(.5 * (2 * q + (r - p) * t + (2 * p - 5 * q + 4 * r - u) * t * t + (3 * q - p - 3 * r + u) * t ** 3), 5) for p, q, r, u in zip(before, a, c, after)])
     return path + [list(points[-1])]
+
+
+def bound(parts, yaw=0, only=None):
+    """Puts bound books where a list of boxes has plain blocks for them, and leaves the rest. Spines face +Z, or as
+    `yaw` turns them. Strips that marked a block's title are dropped. `only(part)` can leave blocks out."""
+    kept, books, rooms = [], [], []
+    for part in parts:
+        w, h, d = part["size"]
+        turn = part.get("turn") or [0, 0, 0]
+        plain = part.get("shape", "box") == "box" and not part.get("solid", True) and part["material"].startswith("#") and " g" not in part["material"] and (only is None or only(part))
+        standing = plain and .1 <= h <= .42 and min(w, d) <= .085 and .07 <= max(w, d) <= .3 and min(w, d) >= .008
+        lying = plain and .008 <= h <= .085 and .1 <= w <= .42 and .1 <= d <= .42
+        if not (standing or lying):
+            kept.append(part)
+            continue
+        x, y, z = part["at"]
+        cover = nearest_cover(part["material"].split()[0])
+        look = "lying" if lying else ("bands", "bands", "plain")[len(books) % 3]
+        if lying:
+            made_ = standing_book(max(w, d), h, min(w, d), x, y, z, cover, look, turn[1] + (90 if d > w else 0))
+        else:
+            sides = w > d # Thin from front to back: it stands with its spine to the side.
+            made_ = standing_book(min(w, d), h, max(w, d), x, y, z, cover, look, turn[1] + (90 if sides and not yaw else yaw))
+            if turn[0] or turn[2]:
+                for one in made_: # Boxes lean about their middles, as models do.
+                    one["turn"] = [turn[0], (one.get("turn") or [0, 0, 0])[1], turn[2]]
+        rooms.append((x - w / 2 - .008, x + w / 2 + .008, y - .004, y + h + .004, z - d / 2 - .008, z + d / 2 + .008))
+        books += made_
+    inside = lambda q: any(r[0] <= q["at"][0] - q["size"][0] / 2 and q["at"][0] + q["size"][0] / 2 <= r[1] and r[2] <= q["at"][1] and q["at"][1] + q["size"][1] <= r[3] and r[4] <= q["at"][2] - q["size"][2] / 2 and q["at"][2] + q["size"][2] / 2 <= r[5] for r in rooms)
+    return [q for q in kept if q.get("solid") or q["material"] == "none" or not inside(q)] + books
+
+
+# --- Things from tools/assets/evening_things.py
+
+EVENING = "evening_things"
+
+
+def turned_thing(name, w, h, d, x, y, z, turn, kit=EVENING):
+    """A thing stretched to w by h by d and turned about its middle, as a box is. Its foot was at x, y, z before the turn."""
+    parts = stored(name, w, h, d, x, y, z, kit=kit)
+    for part in parts:
+        part["size"][1] = round(h, 5) # All parts turn about one place.
+        part["turn"] = list(turn)
+    return parts
+
+
+def oak_barrel(r, high, x=0, y=0, z=0, yaw=0, open_top=False):
+    """A barrel on its foot, r at its widest."""
+    return stored("barrel_open" if open_top else "barrel", 2 * r, high, 2 * r, x, y, z, yaw, kit=EVENING)
+
+
+def lying_barrel(r, long, x, y, z, along="z", roll=0):
+    """A barrel on its side with its middle at x, y, z, along x or z."""
+    return turned_thing("barrel", 2 * r, long, 2 * r, x, y - long / 2, z, [90, 0, roll] if along == "z" else [roll, 0, 90])
+
+
+def evening(name, x=0, y=0, z=0, yaw=0, scale=1.0, tip=None):
+    return made(name, x, y, z, yaw, scale, tip, kit=EVENING)
+
+
+def umbrella(color, x, y, z, yaw=0, lean=0, scale=1.0):
+    """A furled umbrella (black, green or red) standing on its tip at x, y, z, 0.91 high. Its handle hooks toward `yaw`."""
+    scene = f"res://art/models/basement_umbrella_{color}/basement_umbrella_{color}.gltf"
+    tall, half = .1 * scale, .44 * scale
+    a, c = math.radians(yaw), math.radians(lean)
+    at = [x - math.sin(c) * half * math.cos(a), y + math.cos(c) * half - tall / 2, z + math.sin(c) * half * math.sin(a)]
+    return [{**b(tall, tall, tall, *at, "none", turn=[0, yaw, 90 + lean], shape="model", scene=scene, only=f"basement_umbrella_{color}"), "size": [round(tall, 5)] * 3}]

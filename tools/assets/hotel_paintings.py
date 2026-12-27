@@ -25,6 +25,7 @@ PAINTINGS = {
 	"flowers": ("met", 436634), "moon_gazers": ("met", 438417), "moonlight": ("met", 441933), "gulf_stream": ("met", 11122),
 	"northeaster": ("met", 11130), "berceuse": ("met", 437984), "straw_hat": ("met", 436532), "orion": ("met", 437326),
 	"saddle_horse": ("met", 11135), "beeches": ("met", 10786), "delaware": ("met", 11417),
+	"marquand": ("met", 12108), "kennedy": ("met", 10466), "whistler": ("met", 10469), "lady_in_black": ("met", 10470),
 	"harvesters": ("met", 435809), "venice": ("met", 437853), "boulevard": ("met", 437310),
 	"twilight": ("cma", 141639), "race_track": ("cma", 110180), "tiger": ("cma", 126769), "schroon": ("cma", 93014), "redon_flowers": ("cma", 115067),
 	"paris_street": ("aic", 20684), "moulin_rouge": ("aic", 61128), "bedroom": ("aic", 28560), "nocturne": ("aic", 56905),
