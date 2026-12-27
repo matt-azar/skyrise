@@ -168,7 +168,9 @@ def shelves():
                 for _ in range(n):
                     if x + w > stop_:
                         break
-                    q += [b(w - .002, h, d, x + w / 2, y, D / 2 - .03 - d / 2, c), b(w - .001, .012, .003, x + w / 2, y + h * .78, D / 2 - .0295, BRASS)]
+                    front, cx = D / 2 - .03, x + w / 2 # A spine standing over the pages, which show from above, and a gilt band
+                    q += [b(w - .002, h, .006, cx, y, front - .003, c), b(w - .005, h - .009, d - .012, cx, y, front - .006 - (d - .012) / 2, "#e4d8bc r0.9"),
+                          b(w - .001, .012, .003, cx, y + h * .78, front - .0005, BRASS)]
                     x += w
             if end - stop_ > .2:
                 q += [b(.17, .03, .22, end - .12, y + i * .03, 0, pick.choice(colors), r=.004) for i in range(3)]
