@@ -170,7 +170,14 @@ func test_moon_surface_only_what_is_seen_is_drawn() -> void:
 	await stand_on(-12, 3)
 	await physics_frames(10)
 	check(sight.shown.get("galley", true) and sight.shown.get("outside", true), "no view from the galley")
+	check(base().sun.shadow_enabled, "no shadows in the galley's port")
 	await stand_on(9, -6)
 	await physics_frames(10)
 	check(sight.shown.get("works", true) and drawn.call("SuitsWorksAir"), "the works is gone")
 	check(not sight.shown.get("bunks", true), "the bunks are drawn from the works")
+	game.player.yaw = PI # Away from the port in the north wall
+	await physics_frames(10)
+	check(base().sun.visible and not base().sun.shadow_enabled, "the sun's shadow is drawn behind the player")
+	game.player.yaw = 0.0
+	await physics_frames(10)
+	check(base().sun.shadow_enabled, "no shadows in the works' port")

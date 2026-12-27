@@ -23,6 +23,7 @@ const SHADOWS := 0.5 # Smaller things outside throw no shadow.
 const TINY := 0.15 # Knobs and labels are left out sooner than Prop leaves them out.
 const BLIND := Color("8f8c82")
 const LINING := "Trim" # The props that line a room are named after it.
+const SIDEWAYS := 1.35 # Half of how wide the player sees, in radians, with room for a quick turn.
 const HIGH := 3.1 # How much of a room hides what is behind it.
 
 var base: MoonBase
@@ -125,6 +126,8 @@ func look() -> void:
 	else:
 		seen[here] = true
 		_through(eye, here, 0.0, PI, seen, -1, 0, here == OUT)
+	if is_instance_valid(base.sun):
+		base.sun.shadow_enabled = _all or here in [OUT, CAB] or _faces_port(camera, eye, here)
 	if is_instance_valid(_ground):
 		_ground.draw_far(here == OUT)
 	for wall: Array in _walls:
@@ -143,6 +146,16 @@ func look() -> void:
 			for prop: Variant in _props[place]:
 				if is_instance_valid(prop):
 					(prop as Node3D).visible = shown[place]
+
+
+## Whether the camera is turned toward a port. The sun's shadow is drawn anew in every frame, so
+## it is left out behind the player's back. The sunshine stays, as the rooms' reflections show it.
+func _faces_port(camera: Camera3D, eye: Vector2, here: String) -> bool:
+	var ahead := -camera.global_basis.z
+	var faced: Dictionary[String, bool] = {}
+	var half := PI if absf(ahead.y) > 0.6 else SIDEWAYS # Looking far up or down shows more on both sides.
+	_through(eye, here, Vector2(ahead.x, ahead.z).angle(), half, faced, -1, 0, false)
+	return faced.has(OUT)
 
 
 ## Everything beyond the openings of a place, within `half` to each side of the direction `mid`.
