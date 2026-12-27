@@ -1,7 +1,7 @@
 """What stands in the waterworks and the footings: furniture, signs, papers and the
 places of everything that does something. define() makes the props, fill() places them."""
 from basement_kit import *
-from made_things import standing_book, stored
+from made_things import fixed, standing_book, stored
 
 IRON = "#2b3131 r0.5 m0.35"
 
@@ -29,7 +29,7 @@ def define(g):
     add("deep_bed", [s(.95, .34, 2.0, 0, 0, 0, WOOD), s(.95, .8, .06, 0, 0, -1.0, WOOD)], [thing("bedding_rust", 0, .34, .02, -90)], merge=True, seats=[seat(.1, .5, .2, 90, 1.6)])
     add("deep_rug", [b(2.0, .012, 1.4, 0, 0, 0, "#5a2c26 r1"), b(1.7, .014, 1.1, 0, 0, 0, "#79523a r1"), b(1.4, .016, .8, 0, 0, 0, "#3a3f3a r1")], merge=True)
     add("deep_oilskins", [b(1.2, .1, .03, 0, 0, .015, WOOD), *[tube([[x, .04, .03], [x, .02, .1], [x, .06, .12]], .008, IRON, sides=5) for x in (-.45, -.15, .15, .45)]], [thing("flat_cap_brown", .45, -.07, .1, turn=[-20, 0, 0]), thing("coat_olive", -.45, .05, .1), thing("coat_black", .15, .05, .1)], merge=True)
-    add("deep_rope", [tube([[math.cos(math.tau * i / 14) * (.26 - (i // 14) * .02), .025 + (i // 14) * .045, math.sin(math.tau * i / 14) * (.26 - (i // 14) * .02)] for i in range(71)], .022, "#7d6a48 r0.95", sides=6)], merge=True)
+    add("deep_rope", [*fixed("rope_coil", 0, 0, 0)], merge=True)
     add("deep_oars", [b(2.6, .06, .05, 0, .5, .03, WOOD), b(2.6, .06, .05, 0, 0, .03, WOOD), *[tube([[-1.4, .2 + i * .14, .1], [1.0, .24 + i * .14, .1]], .02, WOOD, sides=8) for i in range(3)], *[b(.55, .13, .015, 1.25, .18 + i * .14, .1, WOOD) for i in range(3)]], merge=True)
     add("deep_workbench", [s(2.2, .09, .75, 0, .78, 0, WOOD), *[s(.1, .78, .1, x, 0, z, WOOD) for x in (-1, 1) for z in (-.3, .3)], b(1.9, .04, .6, 0, .22, 0, WOOD), b(.5, .06, .09, -.6, .87, .1, "#5a4028 r0.7", turn=[0, 20, 0]), cyl(.05, .3, .2, .87, -.1, "#8a6a40 r0.8", turn=[0, 0, 90]), b(.1, .12, .12, .36, .84, -.1, "#6a4a2c r0.8"),
         sph(.24, .1, .2, .75, .87, .05, "#a08a5c r1", 9), *stored("crate_dark", .4, .28, .32, -.4, .261, 0, 5)], [model("bench_vice_01", .95, .87, .2)], merge=True)
@@ -45,7 +45,7 @@ def define(g):
     # Lying on the bed of the canals
     add("deep_sunk_wheel", [tube([[math.cos(a) * .55, .05 + .04 * math.sin(a), math.sin(a) * .55] for a in [math.tau * i / 24 for i in range(25)]], .035, WOOD), *[b(1.05, .04, .05, 0, .04, 0, WOOD, turn=[0, i * 30, 0]) for i in range(6)], cyl(.18, .14, 0, 0, 0, WOOD)], merge=True)
     add("deep_sunk_anchor", [b(.09, .09, 1.5, 0, .1, 0, IRON), tube([[-.5, .1, .45], [-.32, .1, .7], [0, .1, .78], [.32, .1, .7], [.5, .1, .45]], .05, IRON), b(.8, .07, .07, 0, .12, -.55, IRON), tube([[math.cos(a) * .12, .1, -.85 + math.sin(a) * .12] for a in [math.tau * i / 12 for i in range(13)]], .02, IRON)], merge=True)
-    add("deep_sunk_clock", [cyl(1.1, .07, 0, .03, 0, "#cfc8b2 r0.5", turn=[6, 0, 4]), *[b(.03, .02, .14, math.sin(a) * .42, .095 + .042 * math.cos(a) * -.42 * 2.4 * .1, math.cos(a) * .42, "#1c1a18 r0.6", turn=[0, math.degrees(a), 0]) for a in [math.tau * i / 12 for i in range(12)]], b(.04, .025, .34, .06, .1, .14, IRON, turn=[0, 24, 0]), b(.03, .025, .42, -.1, .1, .14, IRON, turn=[0, -35, 0])], merge=True)
+    add("deep_sunk_clock", [*fixed("sunk_clock", 0, .03, 0, turn=[6, 0, 4])], merge=True)
     add("deep_sunk_plates", [lathe([[0, 0], [.07, .005], [.13, .025], [.13, .03], [.07, .012], [0, .008]], x, .01, z, "#cdc8ba r0.25", 14, turn=[x * 40, 0, z * 50]) for x, z in ((0, 0), (.3, .2), (-.25, .3), (.1, -.35), (-.4, -.1), (.5, -.2))], merge=True)
     add("deep_chains", [tube([[0, 1.6, .05], [0, .1, .07]], .02, IRON), tube([[.18, 1.6, .05], [.18, .5, .07]], .02, IRON), b(.5, .08, .06, .08, 1.6, .03, IRON), tube([[-.12, 1.6, .06], [-.05, .7, .1], [.05, .45, .12], [.18, .5, .07]], .016, "#54493c r0.6 m0.6")], merge=True)
     # Streets on top of streets, in the side of the dig, and the rock of the ways round it. See tools/assets/deep_strata.py and deep_rock.py.

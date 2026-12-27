@@ -224,10 +224,12 @@
       {"size": [0.03, 1.3, 0.03], "at": [-2.765, 0.6, -2.765], "material": "steel", "solid": false}
     ]},
     "garage_bench": {"merge": true, "seats": [{"at": [-0.66, 0.48, 0.02], "size": [0.62, 0.9, 0.5]}, {"at": [0, 0.48, 0.02], "size": [0.62, 0.9, 0.5]}, {"at": [0.66, 0.48, 0.02], "size": [0.62, 0.9, 0.5]}], "boxes": [
-      {"size": [2, 0.06, 0.42], "at": [0, 0.42, 0], "material": "#d8782a r0.5", "radius": 0.02},
-      {"size": [2, 0.34, 0.05], "at": [0, 0.56, -0.2], "material": "#d8782a r0.5", "radius": 0.02, "solid": false},
-      {"size": [0.06, 0.44, 0.4], "at": [-0.8, 0, 0], "material": "steel", "solid": false},
-      {"size": [0.06, 0.44, 0.4], "at": [0.8, 0, 0], "material": "steel", "solid": false}
+      {"size": [2, 0.06, 0.42], "at": [0, 0.42, 0], "material": "none"},
+      {"size": [2, 0.34, 0.08], "at": [0, 0.56, -0.22], "material": "none"},
+      {"size": [1.965, 0.50278, 0.51149], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "padded_bench", "fit": [1.0, 1.0, 1.0]},
+      {"size": [1.64773, 0.00773, 0.37], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "padded_bench__2", "fit": [1.0, 1.0, 1.0]},
+      {"size": [2.0, 0.395, 0.472], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "padded_bench__3", "fit": [1.0, 1.0, 1.0]},
+      {"size": [1.89303, 0.86645, 0.50325], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "padded_bench__4", "fit": [1.0, 1.0, 1.0]}
     ]},
     "garage_locker": {"merge": true, "boxes": [
       {"size": [1.2, 1.96, 0.5], "at": [0, 0, 0], "material": "#5a7a78 r0.5 m0.2"},
@@ -257,36 +259,39 @@
       {"size": [0.04, 0.72, 0.04], "at": [0.68, 0, 0.33], "material": "steel", "solid": false}
     ]},
     "garage_desk": {"merge": true, "boxes": [
-      {"size": [1.8, 0.05, 0.8], "at": [0, 0.74, 0], "material": "#8b8d86 r0.5 m0.2"},
-      {"size": [0.45, 0.7, 0.74], "at": [-0.62, 0.03, 0], "material": "#6c716c r0.5 m0.3", "solid": false},
-      {"size": [0.45, 0.7, 0.74], "at": [0.62, 0.03, 0], "material": "#6c716c r0.5 m0.3", "solid": false},
+      {"size": [1.8, 0.05, 0.8], "at": [0, 0.74, 0], "material": "none"},
       {"size": [1.8, 0.74, 0.7], "at": [0, 0, 0], "material": "none"},
-      {"size": [0.41, 0.215, 0.012], "at": [-0.62, 0.05, 0.374], "material": "#747a74 r0.45 m0.3", "radius": 0.004, "solid": false},
-      {"size": [0.13, 0.012, 0.018], "at": [-0.62, 0.2, 0.388], "material": "chrome", "radius": 0.004, "solid": false},
-      {"size": [0.41, 0.215, 0.012], "at": [-0.62, 0.275, 0.374], "material": "#747a74 r0.45 m0.3", "radius": 0.004, "solid": false},
-      {"size": [0.13, 0.012, 0.018], "at": [-0.62, 0.425, 0.388], "material": "chrome", "radius": 0.004, "solid": false},
-      {"size": [0.41, 0.215, 0.012], "at": [-0.62, 0.5, 0.374], "material": "#747a74 r0.45 m0.3", "radius": 0.004, "solid": false},
-      {"size": [0.13, 0.012, 0.018], "at": [-0.62, 0.65, 0.388], "material": "chrome", "radius": 0.004, "solid": false},
-      {"size": [0.41, 0.215, 0.012], "at": [0.62, 0.05, 0.374], "material": "#747a74 r0.45 m0.3", "radius": 0.004, "solid": false},
-      {"size": [0.13, 0.012, 0.018], "at": [0.62, 0.2, 0.388], "material": "chrome", "radius": 0.004, "solid": false},
-      {"size": [0.41, 0.215, 0.012], "at": [0.62, 0.275, 0.374], "material": "#747a74 r0.45 m0.3", "radius": 0.004, "solid": false},
-      {"size": [0.13, 0.012, 0.018], "at": [0.62, 0.425, 0.388], "material": "chrome", "radius": 0.004, "solid": false},
-      {"size": [0.41, 0.215, 0.012], "at": [0.62, 0.5, 0.374], "material": "#747a74 r0.45 m0.3", "radius": 0.004, "solid": false},
-      {"size": [0.13, 0.012, 0.018], "at": [0.62, 0.65, 0.388], "material": "chrome", "radius": 0.004, "solid": false}
+      {"size": [1.8, 0.028, 0.8], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "steel_desk", "fit": [1.0, 1.0, 1.0]},
+      {"size": [1.80883, 0.43863, 0.82002], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "steel_desk__2", "fit": [1.0, 1.0, 1.0]},
+      {"size": [1.7, 0.66, 0.72], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "steel_desk__3", "fit": [1.0, 1.0, 1.0]},
+      {"size": [1.67, 0.07, 0.65], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "steel_desk__4", "fit": [1.0, 1.0, 1.0]},
+      {"size": [1.66, 0.625, 0.016], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "steel_desk__5", "fit": [1.0, 1.0, 1.0]},
+      {"size": [1.31, 0.458, 0.004], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "steel_desk__6", "fit": [1.0, 1.0, 1.0]}
     ]},
-    "garage_workbench": {"merge": true, "models": [{"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [-1.25, 1.46, -0.395], "scale": 0.68}, {"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [-1.06, 1.44, -0.395], "scale": 0.76}, {"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [-0.87, 1.42, -0.395], "scale": 0.8400000000000001}, {"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [-0.68, 1.46, -0.395], "scale": 0.92}, {"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [-0.49, 1.44, -0.395], "scale": 0.68}, {"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [-0.3, 1.42, -0.395], "scale": 0.76}, {"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [-0.11, 1.46, -0.395], "scale": 0.8400000000000001}, {"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [0.08, 1.44, -0.395], "scale": 0.92}, {"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [0.27, 1.42, -0.395], "scale": 0.68}, {"scene": "res://art/models/basement_can_ochre/basement_can_ochre.gltf", "at": [0.5, 0.9, -0.2], "turn": [0, 20, 0], "scale": 0.75}, {"scene": "res://art/models/basement_can_red/basement_can_red.gltf", "at": [0.62, 0.9, -0.25], "turn": [0, -15, 0], "scale": 0.75}, {"scene": "res://art/models/basement_can_iron/basement_can_iron.gltf", "at": [0.75, 0.9, -0.17], "turn": [0, 40, 0], "scale": 0.62}], "boxes": [
-      {"size": [3, 0.08, 0.8], "at": [0, 0.82, 0], "material": "#6b4322 r0.75"},
-      {"size": [0.1, 0.82, 0.7], "at": [-1.4, 0, 0], "material": "#3b4a50 r0.6", "solid": false},
-      {"size": [0.1, 0.82, 0.7], "at": [1.4, 0, 0], "material": "#3b4a50 r0.6", "solid": false},
-      {"size": [2.7, 0.04, 0.65], "at": [0, 0.25, 0], "material": "#3b4a50 r0.6", "solid": false},
+    "garage_workbench": {"merge": true, "models": [{"scene": "res://art/models/basement_can_ochre/basement_can_ochre.gltf", "at": [0.95, 0.9, -0.2], "turn": [0, 20, 0], "scale": 0.75}, {"scene": "res://art/models/basement_can_red/basement_can_red.gltf", "at": [1.07, 0.9, -0.25], "turn": [0, -15, 0], "scale": 0.75}, {"scene": "res://art/models/basement_can_iron/basement_can_iron.gltf", "at": [1.2, 0.9, -0.17], "turn": [0, 40, 0], "scale": 0.62}], "boxes": [
+      {"size": [3, 0.08, 0.8], "at": [0, 0.82, 0], "material": "none"},
       {"size": [3, 0.82, 0.7], "at": [0, 0, 0], "material": "none"},
-      {"size": [3, 1, 0.03], "at": [0, 1, -0.41], "material": "#4b5f6a r0.8", "solid": false},
-      {"size": [0.3, 0.03, 0.16], "at": [0.95, 1.5, -0.38], "material": "#6b4322 r0.6", "solid": false},
-      {"size": [0.42, 0.18462, 0.19429], "at": [-0.9, 0.901, -0.1], "material": "none", "turn": [0, 6, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "tool_box_green", "fit": [0.94595, 1.02564, 0.95238]},
-      {"size": [0.27811, 0.09436, 0.11238], "at": [-0.9, 0.901, -0.1], "material": "none", "turn": [0, 6, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "tool_box_green__2", "fit": [0.94595, 1.02564, 0.95238]},
-      {"size": [0.15363, 0.03327, 0.01238], "at": [-0.9, 0.901, -0.1], "material": "none", "turn": [0, 6, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "tool_box_green__3", "fit": [0.94595, 1.02564, 0.95238]},
-      {"size": [0.3, 0.16, 0.22], "at": [0.1, 0.901, -0.08], "material": "none", "turn": [0, -8, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "carton_plain", "fit": [0.68807, 0.72694, 0.6962]},
-      {"size": [0.29064, 0.05089, 0.03481], "at": [0.1, 0.901, -0.08], "material": "none", "turn": [0, -8, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "carton_plain__2", "fit": [0.68807, 0.72694, 0.6962]}
+      {"size": [2.775, 0.68656, 0.794], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "workbench", "fit": [1.25, 0.978, 1.0]},
+      {"size": [3.0, 0.90269, 0.8], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "workbench__2", "fit": [1.25, 0.978, 1.0]},
+      {"size": [2.9225, 1.01712, 0.8425], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "workbench__3", "fit": [1.25, 0.978, 1.0]},
+      {"size": [0.21854, 0.02494, 0.03988], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "workbench__4", "fit": [1.25, 0.978, 1.0]},
+      {"size": [0.27, 0.10562, 0.205], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "workbench__5", "fit": [1.25, 0.978, 1.0]},
+      {"size": [3.0, 1.02, 0.022], "at": [0, 1.02, -0.425], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "toolboard", "fit": [1.25, 0.85, 1.0]},
+      {"size": [3.125, 1.10925, 0.0975], "at": [0, 1.02, -0.425], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "toolboard__2", "fit": [1.25, 0.85, 1.0]},
+      {"size": [2.94232, 0.9826, 0.049], "at": [0, 1.02, -0.425], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "toolboard__3", "fit": [1.25, 0.85, 1.0]},
+      {"size": [2.94, 0.9709, 0.0283], "at": [0, 1.02, -0.425], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "toolboard__4", "fit": [1.25, 0.85, 1.0]},
+      {"size": [1.0625, 0.4335, 0.001], "at": [0, 1.02, -0.425], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "toolboard__5", "fit": [1.25, 0.85, 1.0]},
+      {"size": [2.40041, 0.81005, 0.0688], "at": [0, 1.02, -0.425], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "toolboard__6", "fit": [1.25, 0.85, 1.0]},
+      {"size": [2.73858, 0.57177, 0.04548], "at": [0, 1.02, -0.425], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "toolboard__7", "fit": [1.25, 0.85, 1.0]},
+      {"size": [0.10531, 0.16433, 0.02064], "at": [0, 1.02, -0.425], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "toolboard__8", "fit": [1.25, 0.85, 1.0]},
+      {"size": [0.22723, 0.15463, 0.03559], "at": [0, 1.02, -0.425], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "toolboard__9", "fit": [1.25, 0.85, 1.0]},
+      {"size": [0.4825, 0.0952, 0.026], "at": [0, 1.02, -0.425], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "toolboard__10", "fit": [1.25, 0.85, 1.0]},
+      {"size": [0.3, 0.03, 0.16], "at": [1.32, 2.05, -0.34], "material": "#6b4322 r0.6", "solid": false},
+      {"size": [0.42, 0.18462, 0.19429], "at": [0.15, 0.901, -0.12], "material": "none", "turn": [0, 6, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "tool_box_green", "fit": [0.94595, 1.02564, 0.95238]},
+      {"size": [0.27811, 0.09436, 0.11238], "at": [0.15, 0.901, -0.12], "material": "none", "turn": [0, 6, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "tool_box_green__2", "fit": [0.94595, 1.02564, 0.95238]},
+      {"size": [0.15363, 0.03327, 0.01238], "at": [0.15, 0.901, -0.12], "material": "none", "turn": [0, 6, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "tool_box_green__3", "fit": [0.94595, 1.02564, 0.95238]},
+      {"size": [0.3, 0.16, 0.22], "at": [0.6, 0.901, -0.08], "material": "none", "turn": [0, -8, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "carton_plain", "fit": [0.68807, 0.72694, 0.6962]},
+      {"size": [0.29064, 0.05089, 0.03481], "at": [0.6, 0.901, -0.08], "material": "none", "turn": [0, -8, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "carton_plain__2", "fit": [0.68807, 0.72694, 0.6962]}
     ]},
     "garage_stand": {"merge": true, "boxes": [
       {"size": [0.05, 0.42, 0.05], "at": [0, 0, 0], "material": "#8f1c12 r0.5", "solid": false, "shape": "cylinder"},
@@ -297,14 +302,15 @@
       {"size": [0.03, 0.34, 0.03], "at": [0.08, 0, 0.08], "material": "#8f1c12 r0.5", "solid": false, "turn": [-24, 0, 24]}
     ]},
     "garage_battery_charger": {"merge": true, "boxes": [
-      {"size": [0.4, 0.5, 0.3], "at": [0, 0.16, 0], "material": "#c79a28 r0.5", "radius": 0.03, "solid": false},
-      {"size": [0.12, 0.04, 0.12], "at": [0, 0.5, 0.15], "material": "#efe9d8 r0.5", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.42, 0.04, 0.32], "at": [0, 0.12, 0], "material": "metal_dark", "solid": false},
-      {"size": [1.4, 0.4, 0.8], "at": [0, 0, 0], "material": "#b3230f r0.6", "radius": 0.012, "solid": false, "shape": "tube", "points": [[-0.1, 0.4, 0.16], [-0.2, 0.1, 0.3], [-0.5, 0.02, 0.4], [-0.7, 0.02, 0.2]], "sides": 8},
-      {"size": [1.2, 0.4, 1.1], "at": [0, 0, 0], "material": "#131313 r0.6", "radius": 0.012, "solid": false, "shape": "tube", "points": [[0.1, 0.4, 0.16], [0.2, 0.1, 0.34], [0, 0.02, 0.55], [-0.6, 0.02, 0.45]], "sides": 8},
-      {"size": [0.12, 0.05, 0.12], "at": [-0.18, 0, 0], "material": "#1b1b1b r0.8", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
-      {"size": [0.12, 0.05, 0.12], "at": [0.18, 0, 0], "material": "#1b1b1b r0.8", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
-      {"size": [0.42, 0.66, 0.32], "at": [0, 0, 0], "material": "none"}
+      {"size": [0.42, 0.66, 0.32], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.4, 0.46, 0.4], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "charger", "fit": [1.0, 1.0, 1.0]},
+      {"size": [0.43, 0.17, 0.42], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "charger__2", "fit": [1.0, 1.0, 1.0]},
+      {"size": [0.805, 0.34, 0.78419], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "charger__3", "fit": [1.0, 1.0, 1.0]},
+      {"size": [0.542, 0.79932, 0.49696], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "charger__4", "fit": [1.0, 1.0, 1.0]},
+      {"size": [0.224, 0.215, 0.029], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "charger__5", "fit": [1.0, 1.0, 1.0]},
+      {"size": [0.24, 0.313, 0.015], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "charger__6", "fit": [1.0, 1.0, 1.0]},
+      {"size": [0.70617, 0.51144, 0.15529], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "charger__7", "fit": [1.0, 1.0, 1.0]},
+      {"size": [0.2121, 0.04932, 0.228], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/works_things/works_things.gltf", "only": "charger__8", "fit": [1.0, 1.0, 1.0]}
     ]},
     "garage_crate": {"merge": true, "boxes": [
       {"size": [0.6, 0.4, 0.4], "at": [0, 0, 0], "material": "none"},

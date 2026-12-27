@@ -1,6 +1,6 @@
 """The garage's still props, for basement_garage.py: columns, beams, ramps and furniture."""
 from basement_kit import *
-from made_things import carton, stored
+from made_things import carton, fixed, stored
 
 CONC, DECK = "basement_concrete", "garage_deck"
 YEL, RED, STEEL = "#c79a28 r0.6", "#8f1c12 r0.5", "steel"
@@ -104,16 +104,16 @@ def build(ramp):
                               + [lathe([[r, 0], [r + .16, 0], [r + .16, .12], [r, .12]], 0, .55 + .25 * i, 0, m, 40) for i, (r, m) in enumerate(((3.9, "#e0a53a r0.6"), (3.3, "#d8782a r0.6"), (2.7, "#b3482a r0.6")))]
                               + [lathe([[3.72, 0], [3.86, 0]], 0, .56, 0, "#ffe2ae r0.5 g2.2", 40)]
                               + [b(.03, 1.3, .03, x * 3.95, .6, z * 3.95, "steel") for x, z in ((.7, .7), (-.7, .7), (.7, -.7), (-.7, -.7))], merge=True),
-        "garage_bench": prop([s(2.0, .06, .42, 0, .42, 0, "#d8782a r0.5", r=.02), b(2.0, .34, .05, 0, .56, -.2, "#d8782a r0.5", r=.02), b(.06, .44, .4, -.8, 0, 0, STEEL), b(.06, .44, .4, .8, 0, 0, STEEL)], merge=True,
+        "garage_bench": prop([s(2.0, .06, .42, 0, .42, 0, "none"), s(2.0, .34, .08, 0, .56, -.22, "none"), *fixed("padded_bench", 0, 0, 0)], merge=True,
                              seats=[{"at": [x, .48, .02], "size": [.62, .9, .5]} for x in (-.66, 0, .66)]),
         "garage_locker": prop([s(1.2, 1.96, .5, 0, 0, 0, "#5a7a78 r0.5 m0.2")] + [q for i in range(4) for q in (b(.285, 1.82, .02, -.45 + .3 * i, .1, .25, "#66898a r0.45 m0.2"), b(.16, .012, .01, -.45 + .3 * i, 1.7, .262, "#22302f r0.8"), b(.16, .012, .01, -.45 + .3 * i, 1.66, .262, "#22302f r0.8"), b(.02, .08, .02, -.35 + .3 * i, 1.05, .266, "chrome"))], merge=True),
         "garage_table": prop([s(1.5, .04, .8, 0, .72, 0, "#d8c9a8 r0.4", r=.015), b(1.52, .035, .82, 0, .7, 0, "chrome", r=.015)] + [b(.04, .72, .04, x, 0, z, STEEL) for x in (-.68, .68) for z in (-.33, .33)], merge=True),
-        "garage_desk": prop([s(1.8, .05, .8, 0, .74, 0, "#8b8d86 r0.5 m0.2"), b(.45, .7, .74, -.62, .03, 0, "#6c716c r0.5 m0.3"), b(.45, .7, .74, .62, .03, 0, "#6c716c r0.5 m0.3"), hit(1.8, .74, .7, 0, 0, 0)] + [q for x in (-.62, .62) for y in (.05, .275, .5) for q in (b(.41, .215, .012, x, y, .374, "#747a74 r0.45 m0.3", r=.004), b(.13, .012, .018, x, y + .15, .388, "chrome", r=.004))], merge=True),
-        "garage_workbench": prop([s(3.0, .08, .8, 0, .82, 0, "#6b4322 r0.75"), b(.1, .82, .7, -1.4, 0, 0, "#3b4a50 r0.6"), b(.1, .82, .7, 1.4, 0, 0, "#3b4a50 r0.6"), b(2.7, .04, .65, 0, .25, 0, "#3b4a50 r0.6"), hit(3, .82, .7, 0, 0, 0),
-                                  b(3.0, 1.0, .03, 0, 1.0, -.41, "#4b5f6a r0.8")] + [b(.3, .03, .16, .95, 1.5, -.38, "#6b4322 r0.6"), *stored("tool_box_green", .42, .22, .2, -.9, .901, -.1, 6), *carton(.3, .16, .22, .1, .901, -.08, -8, seed=2)],
-                                 [*[thing("wrench", -1.25 + .19 * i, 1.46 - .02 * (i % 3), -.395, yaw=0, scale=.68 + .08 * (i % 4)) for i in range(9)], thing("can_ochre", .5, .9, -.2, 20, .75), thing("can_red", .62, .9, -.25, -15, .75), thing("can_iron", .75, .9, -.17, 40, .62)], merge=True),
+        "garage_desk": prop([s(1.8, .05, .8, 0, .74, 0, "none"), hit(1.8, .74, .7, 0, 0, 0), *fixed("steel_desk", 0, 0, 0)], merge=True),
+        "garage_workbench": prop([s(3.0, .08, .8, 0, .82, 0, "none"), hit(3, .82, .7, 0, 0, 0), *fixed("workbench", 0, 0, 0, scale=[1.25, .978, 1.0]),
+                                  *fixed("toolboard", 0, 1.02, -.425, scale=[1.25, .85, 1.0]), b(.3, .03, .16, 1.32, 2.05, -.34, "#6b4322 r0.6"), *stored("tool_box_green", .42, .22, .2, .15, .901, -.12, 6), *carton(.3, .16, .22, .6, .901, -.08, -8, seed=2)],
+                                 [thing("can_ochre", .95, .9, -.2, 20, .75), thing("can_red", 1.07, .9, -.25, -15, .75), thing("can_iron", 1.2, .9, -.17, 40, .62)], merge=True),
         "garage_stand": prop([cyl(.05, .42, 0, 0, 0, "#8f1c12 r0.5"), b(.12, .03, .06, 0, .42, 0, STEEL)] + [{**b(.03, .34, .03, x, 0, z, "#8f1c12 r0.5"), "turn": [-24 * (1 if z > 0 else -1), 0, 24 * (1 if x > 0 else -1)]} for x in (-.08, .08) for z in (-.08, .08)], merge=True),
-        "garage_battery_charger": prop([b(.4, .5, .3, 0, .16, 0, "#c79a28 r0.5", r=.03), cyl(.12, .04, .0, .5, .15, "#efe9d8 r0.5", turn=[90, 0, 0]), b(.42, .04, .32, 0, .12, 0, "metal_dark"), tube([[-.1, .4, .16], [-.2, .1, .3], [-.5, .02, .4], [-.7, .02, .2]], .012, "#b3230f r0.6"), tube([[.1, .4, .16], [.2, .1, .34], [.0, .02, .55], [-.6, .02, .45]], .012, "#131313 r0.6"), cyl(.12, .05, -.18, .0, 0, "#1b1b1b r0.8", turn=[0, 0, 90]), cyl(.12, .05, .18, .0, 0, "#1b1b1b r0.8", turn=[0, 0, 90]), hit(.42, .66, .32, 0, 0, 0)], merge=True),
+        "garage_battery_charger": prop([hit(.42, .66, .32, 0, 0, 0), *fixed("charger", 0, 0, 0)], merge=True),
         "garage_crate": prop([s(.6, .4, .4, 0, 0, 0, "none"), *stored("crate_pine", .62, .4, .42, 0, 0, 0)], merge=True),
         "garage_boxes": prop([s(.6, .45, .5, 0, 0, 0, "none"), {**s(.5, .4, .45, .08, .45, 0, "none"), "turn": [0, 14, 0]}, s(.55, .5, .5, -.68, 0, .05, "none"), *carton(.6, .45, .5, 0, 0, 0, seed=0), *carton(.5, .4, .45, .08, .451, 0, 14, seed=3), *carton(.55, .5, .5, -.68, 0, .05, seed=1)], merge=True),
         "garage_blanket": prop(models=[thing("blanket_olive", scale=.95), thing("blanket_rust", -.1, .09, 0, 12, .55)], merge=True),

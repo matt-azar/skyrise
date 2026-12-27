@@ -576,6 +576,112 @@ def grinder():
     part("grinder", out)
 
 
+def steel_desk():
+    """An office desk of pressed steel, 1.8 by 0.8, the top at 0.79."""
+    body, front = dict(color="#66706a", rough=0.42, metal=0.35), dict(color="#76817a", rough=0.38, metal=0.35)
+    out = [put(box([1.8, 0.028, 0.8], [0, 0.758, 0], round=0.01, steps=2), dict(color="#3f4d42", rough=0.55)),
+           put(box([1.76, 0.03, 0.76], [0, 0.728, 0], round=0.004), STEEL),
+           put(box([0.78, 0.32, 0.02], [0, 0.4, -0.33]), body)]
+    out.append(put(tube([[-0.9, 0.772, -0.4], [0.9, 0.772, -0.4], [0.9, 0.772, 0.4], [-0.9, 0.772, 0.4]], 0.011, closed=True, steps=1), STEEL))
+    for x in (-0.62, 0.62):
+        out.append(put(box([0.46, 0.66, 0.72], [x, 0.07, 0], round=0.014), body))
+        out += [put(box([0.05, 0.07, 0.05], [x + s * 0.19, 0, z], round=0.006), IRON) for s in (-1, 1) for z in (-0.3, 0.3)]
+        for y, high in ((0.09, 0.3), (0.4, 0.15), (0.565, 0.15)):
+            out.append(put(box([0.42, high, 0.016], [x, y, 0.364], round=0.006), front))
+            out.append(put(tube([[x - 0.08, y + high - 0.04, 0.372], [x - 0.07, y + high - 0.04, 0.39], [x + 0.07, y + high - 0.04, 0.39], [x + 0.08, y + high - 0.04, 0.372]], 0.006, steps=1), STEEL))
+            out.append(put(box([0.07, 0.028, 0.004], [x, y + high * 0.3, 0.374], round=0), FACE))
+    part("steel_desk", out)
+
+
+def padded_bench():
+    """A waiting bench of orange vinyl rolls on a tube frame, 2 m, the seat at 0.48."""
+    vinyl = dict(color="#c96a24", rough=0.42)
+    out = []
+    for x in (-0.66, 0, 0.66):
+        out.append(put(box([0.645, 0.085, 0.42], [x, 0.395, 0.015], round=0.035, steps=3), vinyl))
+        out.append(put(box([0.645, 0.3, 0.08], [x, 0.6, -0.21], round=0.035, steps=3, turn=[-8, 0, 0]), vinyl))
+        for k in (-0.16, 0.0, 0.16):
+            out.append(put(tube([[x + k, 0.482, -0.17], [x + k, 0.482, 0.2]], 0.004, steps=1), dict(color="#8e4515", rough=0.5)))
+    out.append(put(box([2.0, 0.02, 0.4], [0, 0.375, 0.01]), BLACK))
+    for x in (-0.93, -0.33, 0.33, 0.93):
+        out.append(put(tube([[x, 0, 0.19], [x, 0.36, 0.17], [x, 0.37, -0.14], [x, 0.56, -0.25], [x, 0.86, -0.28]], 0.017, steps=1), STEEL))
+        out.append(put(tube([[x, 0.36, -0.12], [x, 0, -0.23]], 0.017, steps=1), STEEL))
+        out += [put(lathe([[0.026, 0], [0.022, 0.016], [0, 0.018]], [x, 0, z], 8), BLACK) for z in (0.19, -0.23)]
+    out.append(put(tube([[-0.93, 0.16, 0.18], [0.93, 0.16, 0.18]], 0.012, steps=1), STEEL))
+    part("padded_bench", out)
+
+
+def charger():
+    """A garage battery charger on two wheels, with a meter, knobs and clamps."""
+    yellow = dict(color="#c4941f", rough=0.4, metal=0.2)
+    out = [put(slab([[-0.2, 0], [0.2, 0], [0.2, 0.34], [0.13, 0.46], [-0.2, 0.46]], 0.4, [0, 0.17, 0], round=0.014, turn=[0, -90, 0], steps=2), yellow),
+           put(box([0.43, 0.03, 0.42], [0, 0.14, 0]), IRON)]
+    for x in (-0.23, 0.23):
+        out.append(put(lying([[0, 0], [0.105, 0], [0.12, 0.012], [0.12, 0.038], [0.105, 0.05], [0, 0.05]], [x - 0.025, 0.12, -0.13], 16), BLACK))
+        out.append(put(lying([[0.045, 0], [0.035, 0.012], [0, 0.016]], [x + (0.025 if x > 0 else -0.041), 0.12, -0.13], 10), STEEL))
+        out.append(put(box([0.03, 0.15, 0.03], [x * 0.7, 0, 0.16]), IRON))
+    out.append(put(tube([[-0.17, 0.5, -0.19], [-0.17, 0.82, -0.25], [0.17, 0.82, -0.25], [0.17, 0.5, -0.19]], 0.016, steps=2), STEEL))
+    out.append(put(facing([[0.09, 0], [0.092, 0.018], [0.078, 0.024], [0.074, 0.01]], [0, 0.45, 0.2], 24), STEEL))
+    out.append(put(facing([[0.075, 0.008], [0, 0.011]], [0, 0.45, 0.2], 24), FACE))
+    for i in range(9):
+        a = 1.2 - i * 0.3
+        out.append(put(box([0.004, 0.014, 0.002], [-math.sin(a) * 0.056, 0.443 + math.cos(a) * 0.056, 0.212], round=0), INK))
+    out.append(put(box([0.005, 0.072, 0.003], [0.018, 0.448, 0.215], round=0, turn=[0, 0, -30]), RED))
+    for x in (-0.11, 0.11):
+        out.append(put(facing([[0.032, 0], [0.028, 0.028], [0.02, 0.034], [0, 0.035]], [x, 0.31, 0.2], 12), BLACK))
+        out.append(put(box([0.004, 0.03, 0.002], [x, 0.31, 0.236], round=0), FACE))
+    out += [put(box([0.24, 0.008, 0.006], [0, y, 0.201], round=0), INK) for y in (0.2, 0.218, 0.236)]
+    for side, look, path in ((-1, RED, [[-0.13, 0.26, 0.2], [-0.22, 0.12, 0.28], [-0.36, 0.016, 0.34], [-0.5, 0.016, 0.22], [-0.62, 0.022, 0.22]]), (1, BLACK, [[0.13, 0.26, 0.2], [0.18, 0.08, 0.34], [0.0, 0.016, 0.5], [-0.32, 0.016, 0.52], [-0.52, 0.022, 0.42]])):
+        out.append(put(tube(path, 0.009, steps=2), look))
+        end = path[-1]
+        for up, lean in ((0.012, -7), (-0.012, 7)):
+            out.append(put(box([0.11, 0.012, 0.028], [end[0] - 0.05, 0.016 + up, end[2]], round=0.003, turn=[0, 0, lean]), COPPER))
+        out.append(put(box([0.06, 0.04, 0.034], [end[0], 0.002, end[2]], round=0.008), look))
+    part("charger", out)
+
+
+def rope_coil():
+    """A coil of laid rope on a floor, 0.56 across."""
+    hemp = dict(color="#8a744c", rough=0.95)
+    turns, per = 6.0, 18
+    out = []
+    for strand in range(2):
+        path = []
+        for i in range(int(turns * per) + 1):
+            t = i / per
+            a = math.tau * t
+            r = 0.255 - 0.014 * (t % 3) - 0.008 * math.sin(a * 2.3)
+            y = 0.03 + 0.034 * (t // 3) + 0.008 * (t % 3) / 3 + 0.004 * math.sin(a * 3.1)
+            if t >= 3:
+                r -= 0.028
+            twist = a * 7 + math.pi * strand
+            path.append([(r + 0.009 * math.cos(twist)) * math.cos(a), y + 0.009 * math.sin(twist), (r + 0.009 * math.cos(twist)) * math.sin(a)])
+        out.append(put(tube(path, 0.015, 5, steps=1), hemp))
+    out.append(put(tube([[0.24, 0.09, 0], [0.31, 0.05, 0.1], [0.34, 0.022, 0.26], [0.27, 0.02, 0.38]], 0.02, steps=3), hemp))
+    part("rope_coil", out)
+
+
+def sunk_clock():
+    """A great clock face lying on its back, 2.2 across."""
+    out = [put(lathe([[0, 0], [1.04, 0], [1.1, 0.03], [1.11, 0.07], [1.06, 0.095], [1.0, 0.08], [0.98, 0.055]], [0, 0, 0], 40), dict(color="#55684f", rough=0.6, metal=0.5)),
+           put(lathe([[0.99, 0.055], [0, 0.058]], [0, 0, 0], 40), dict(color="#b9b49a", rough=0.55))]
+    out.append(put(ring(0.72, 0.008, [0, 0.062, 0], INK, around="y"), INK))
+    for i in range(12):
+        a = math.tau * i / 12
+        strokes = (2, 1, 2, 3, 2, 1, 2, 3, 3, 2, 1, 2)[i]
+        for k in range(strokes):
+            off = (k - (strokes - 1) / 2) * 0.042
+            x = math.sin(a) * 0.85 + math.cos(a) * off
+            z = -math.cos(a) * 0.85 + math.sin(a) * off
+            out.append(put(box([0.02, 0.006, 0.16], [x, 0.058, z], round=0, turn=[0, -math.degrees(a), 0]), INK))
+    for a, long, wide in ((-1.0, 0.52, 0.06), (1.9, 0.82, 0.036)):
+        hand = [put(box([wide, 0.012, long], [math.sin(a) * long * 0.4, 0.07, -math.cos(a) * long * 0.4], round=0, turn=[0, -math.degrees(a), 0]), IRON)]
+        hand.append(put(ring(wide * 1.3, wide * 0.3, [math.sin(a) * long * 0.72, 0.078, -math.cos(a) * long * 0.72], IRON, 14, around="y"), IRON))
+        out += hand
+    out.append(put(lathe([[0.09, 0.06], [0.07, 0.1], [0, 0.11]], [0, 0, 0], 14), BRASS))
+    part("sunk_clock", out)
+
+
 start(7)
 handwheel()
 gauge()
@@ -595,4 +701,9 @@ buildings()
 lathe_machine()
 drill_press()
 grinder()
+steel_desk()
+padded_bench()
+charger()
+rope_coil()
+sunk_clock()
 save("works_things", "Handwheel, gauge, knife switches, tool board, lathe, drill press and grinder", shade=0.5, parts=PARTS)

@@ -82,17 +82,18 @@ def fixed(name, x, y, z, turn=None, scale=1.0, kit="works_things"):
     """A thing at its own size times `scale`, with its origin at x, y, z, turned any way about that origin.
     For things that hang below or before their origin, which `made` can't size."""
     scene, found = _nodes(kit)
+    s = list(scale) if isinstance(scale, (list, tuple)) else [scale] * 3
     a, b_, c = (math.radians(q) for q in (turn or (0, 0, 0)))
     parts = []
     for node, low, high in found[name]:
-        size = [round((high[i] - low[i]) * scale, 5) for i in range(3)]
+        size = [round((high[i] - low[i]) * s[i], 5) for i in range(3)]
         # A part turns about the middle of its box, half its height above where its origin goes.
         half = size[1] / 2
         px, py, pz = 0.0, -half, 0.0
         px, py = px * math.cos(c) - py * math.sin(c), px * math.sin(c) + py * math.cos(c)
         py, pz = py * math.cos(a) - pz * math.sin(a), py * math.sin(a) + pz * math.cos(a)
         px, pz = px * math.cos(b_) + pz * math.sin(b_), pz * math.cos(b_) - px * math.sin(b_)
-        parts.append({**b(1, 1, 1, x - px, y - py - half, z - pz, "none", turn=list(turn) if turn else None, shape="model", scene=scene, only=node, fit=[scale] * 3), "size": size})
+        parts.append({**b(1, 1, 1, x - px, y - py - half, z - pz, "none", turn=list(turn) if turn else None, shape="model", scene=scene, only=node, fit=s), "size": size})
     return parts
 
 

@@ -552,6 +552,7 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "basement_deep": [
+    "res://art/models/works_things/works_things.gltf",
     "res://art/models/deep_cornerstone/deep_cornerstone.glb",
     "res://art/textures/deep_cornerstone/block_color.webp",
     "res://art/textures/deep_cornerstone/block_normal.webp",
@@ -809,6 +810,7 @@
     "res://art/models/horn_gramophone/horn_gramophone.gltf"
   ],
   "basement_garage": [
+    "res://art/models/works_things/works_things.gltf",
     "res://art/models/basement_extinguisher/basement_extinguisher.gltf",
     "res://art/models/basement_flashlight/basement_flashlight.gltf",
     "res://art/materials/basement_floor.tres",
