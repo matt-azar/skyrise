@@ -281,55 +281,6 @@ def hard_helmet(): # Its origin is the hinge at the back of the collar, so that 
     skin("hard_visor", lambda p: np.maximum(np.maximum(dome(p, 0.004), ball(p, (0, 0.13, 0.33), (0.155, 0.12, 0.2))), 0.05 - p[:, 1]), (-0.2, 0.03, 0.1), (0.2, 0.31, 0.36), 0.005, 3000, "#ffffff")
 
 
-def hung():
-    """What the six left on their hooks. They hang from y = 0."""
-    def liner(p):
-        q = side(p)
-        wave = np.array([0, 0, 0.02])
-        d = bar(p, (0, -0.16, 0), (0, -0.52, 0), 0.165, 0.15, (1, 1, 0.34))
-        d = smin(d, chain(q, [(0.10, -0.075, 0), (0.20, -0.14, 0), (0.245, -0.40, 0.015), (0.235, -0.60, 0.03)], [0.055, 0.058, 0.048, 0.036], 0.02, (1, 1, 0.55)), 0.03)
-        d = smin(d, chain(q, [(0.075, -0.56, 0), (0.085, -0.85, 0.012), (0.09, -1.18, 0.0)], [0.078, 0.066, 0.046], 0.02, (1, 1, 0.5)), 0.03)
-        d = cut(d, bar(p, (0, -0.06, 0.05), (0, 0.1, 0.03), 0.07, 0.09), 0.02)
-        return d - 0.005 * np.sin(q[:, 0] * 70 + 2.5 * speckle(p, 7, 2)) * np.clip(-p[:, 1], 0, 1) - 0.004 * speckle(p, 24, 5) + wave[0]
-
-    def tubes(p, n):
-        c = np.tile(linear("#d9d6c8"), (len(p), 1))
-        q = side(p)
-        c *= (0.9 + 0.1 * np.sin(p[:, 1] * 260))[:, None]
-        c[(p[:, 1] < -1.15) | ((p[:, 1] < -0.575) & (p[:, 1] > -0.63) & (q[:, 0] > 0.19))] = linear("#9aa697")
-        return c
-    skin("liner", liner, (-0.33, -1.25, -0.1), (0.33, 0.02, 0.12), 0.0068, 8500, tubes)
-
-    def jacket(p):
-        q = side(p)
-        d = bar(p, (0, -0.17, 0), (0, -0.50, 0), 0.20, 0.205, (1, 1, 0.42))
-        d = smin(d, chain(q, [(0.12, -0.08, 0), (0.235, -0.15, 0), (0.29, -0.38, 0.02), (0.275, -0.62, 0.045)], [0.07, 0.078, 0.07, 0.055], 0.02, (1, 1, 0.7)), 0.03)
-        d = np.maximum(d, -0.66 - p[:, 1])
-        d = smin(d, np.maximum(bar(p, (0, -0.60, 0), (0, -0.66, 0), 0.19, 0.185, (1, 1, 0.45)), -0.67 - p[:, 1]), 0.006)
-        d = smin(d, ringed(p, (0, -0.045, 0.0), (0, 1, 0.25), 0.082, 0.014, 0.022), 0.012)
-        d = cut(d, bar(p, (0, -0.10, 0.02), (0, 0.1, 0.02), 0.06, 0.08), 0.01)
-        gap = np.maximum(np.abs(p[:, 0]) - 0.004 - 0.05 * np.clip(-0.12 - p[:, 1], 0, 0.12), 0.03 - p[:, 2])
-        d = cut(d, gap, 0.008)
-        return d - 0.005 * speckle(p, 22, 7) - 0.004 * np.sin(p[:, 1] * 60 + 2 * speckle(p, 9, 3)) * (q[:, 0] > 0.2)
-
-    def lining(p, n):
-        c = np.ones((len(p), 3)) * 0.86
-        q = side(p)
-        c[(np.abs(p[:, 0]) < 0.03) & (p[:, 1] > -0.3) & (n[:, 2] < 0.45)] = 0.35
-        knit = (p[:, 1] < -0.62) | (p[:, 1] > -0.07)
-        c[knit] *= (0.6 + 0.15 * np.sin(p[knit, 0] * 420))[:, None]
-        c[(q[:, 0] > 0.10) & (q[:, 0] < 0.17) & (np.abs(p[:, 1] + 0.47) < 0.005) & (p[:, 2] > 0)] = 0.2
-        return c
-    skin("jacket", jacket, (-0.38, -0.72, -0.13), (0.38, 0.01, 0.15), 0.0068, 8500, lining)
-
-    def cap(p):
-        d = np.maximum(np.abs(ball(p, (0, 0.0, 0), (0.092, 0.115, 0.105))) - 0.003, -p[:, 1])
-        bill = np.maximum(np.maximum(np.abs(p[:, 1] - 0.012 + 0.9 * p[:, 0] ** 2 + 0.12 * (p[:, 2] - 0.09)) - 0.003, np.hypot(p[:, 0] * 0.95, p[:, 2] - 0.09) - 0.085), 0.075 - p[:, 2])
-        d = np.minimum(d, bill)
-        return np.minimum(d, ball(p, (0, 0.116, 0), 0.008))
-    skin("cap", cap, (-0.11, -0.02, -0.12), (0.11, 0.13, 0.19), 0.0042, 3500, lambda p, n: np.where((p[:, 2] > 0.092)[:, None] & (p[:, 1] < 0.04)[:, None], 0.55, 1.0) * np.ones((len(p), 3)))
-
-
 def shoes(): # Everybody's own, where their boots go.
     def field(p):
         q = side(p)
@@ -362,6 +313,6 @@ def shadow():
 
 
 if __name__ == "__main__":
-    for make in (cloth, suit_metal, gloves, boots, helmet, pack, hard, hard_helmet, hung, shoes, shadow):
+    for make in (cloth, suit_metal, gloves, boots, helmet, pack, hard, hard_helmet, shoes, shadow):
         make()
     kit.write()

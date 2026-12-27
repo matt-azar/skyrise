@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 8ed4af5a03fecfbcb928bf6197c8a054 as 0813e0fe2164eef3da6da7aaad1c916d
+; built from 1df57804d5fd48dca4c7158ac9e1e6fe as 0813e0fe2164eef3da6da7aaad1c916d
 
 [ext_resource type="PackedScene" path="res://art/models/moon_living/round_rug.glb" id="ext_1"]
 

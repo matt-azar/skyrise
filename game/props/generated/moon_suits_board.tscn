@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 10c898ab2be7d0453538bfe65f05d1da as 8f7ea6bd4fc55b86b480f16f5e12f482
+; built from af1291ceea692acae46394815bc4aae1 as 8f7ea6bd4fc55b86b480f16f5e12f482
 
 [ext_resource type="PackedScene" path="res://art/models/moon_works/board.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/suits_board.gd" id="ext_2"]

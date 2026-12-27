@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from d6ae60dfc836564466c38be50252429d as 3ca78e676deded054ebdf8897b679fc0
+; built from f0d5aea9d1d8d6617ae66a14a63b82a4 as 3ca78e676deded054ebdf8897b679fc0
 
 [ext_resource type="PackedScene" path="res://art/models/moon_control/plot.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/control_plot.gd" id="ext_2"]

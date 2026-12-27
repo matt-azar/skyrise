@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 56f36f9e36a33f9c389968196afc782b as 39b00157b0d61d81b9fccb3fa8358310
+; built from 78b33d45c59caf027abaaa8de8defb8d as 39b00157b0d61d81b9fccb3fa8358310
 
 [ext_resource type="PackedScene" path="res://art/models/moon_control/tea_table.glb" id="ext_1"]
 

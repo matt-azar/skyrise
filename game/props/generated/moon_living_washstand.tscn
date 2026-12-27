@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 6112bd24d0999092c84a4f984acf122d as 44d311215bf2cfc2fef9d413f41070c8
+; built from 587103605c6581983c204c89e6cfbfe1 as 44d311215bf2cfc2fef9d413f41070c8
 
 [ext_resource type="PackedScene" path="res://art/models/moon_living/washstand.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/living_washstand.gd" id="ext_2"]

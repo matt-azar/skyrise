@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 0e0a3f2b75a53b9c354e33fd2807815a as e0cc370181f775f2d990c12a3da0bf24
+; built from 1440cb496037ed6cbd9d8aebdd215a57 as e0cc370181f775f2d990c12a3da0bf24
 
 [ext_resource type="PackedScene" path="res://art/models/moon_living/sofa.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

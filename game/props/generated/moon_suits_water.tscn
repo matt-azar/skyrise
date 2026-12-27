@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 8e7eb3ee532c957733ca91b77f6873ab as bc52426124ed53b80e95533333d50e7e
+; built from 4722d8061bbd505d8bcfee3650c4c12f as bc52426124ed53b80e95533333d50e7e
 
 [ext_resource type="PackedScene" path="res://art/models/moon_works/water.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/suits_water.gd" id="ext_2"]

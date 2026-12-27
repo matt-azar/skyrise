@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 0085e7546efad4dda3bd7d2dd8f5f1aa as 1e913805b13c3b880f13225ea770f45b
+; built from e5fcfe81038ab0347b53464099df4cd1 as 1e913805b13c3b880f13225ea770f45b
 
 [ext_resource type="PackedScene" path="res://art/models/moon_suitroom/rack.glb" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/moon_suitroom/shelf_things.glb" id="ext_2"]

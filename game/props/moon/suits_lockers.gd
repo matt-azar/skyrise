@@ -2,7 +2,7 @@ extends MoonSuitsProp
 ## Four lockers for what is worn under a suit. The third was left open.
 
 const WIDE := 0.32
-const WORN: Array[Array] = [["liner", "f2efe4"], ["jacket", "8d9c86"], ["liner", "e6e2d2"], ["jacket", "6b4326"]]
+const WORN: Array[Array] = [["liner", "f2efe4"], ["jacket", "8d9c86"], ["liner_2", "e6e2d2"], ["jacket_2", "6b4326"]]
 const OPEN := deg_to_rad(-112.0)
 
 var is_open: Array[bool] = [false, false, true, false]

@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from c60259a98d4b495ba7bb3c91e633fabe as 7bdc0ca7abfc65ff978df0d9514d155f
+; built from ef0f6220a72d4393a1a1685452e86403 as 7bdc0ca7abfc65ff978df0d9514d155f
 
 [ext_resource type="PackedScene" path="res://art/models/moon_living/weights.glb" id="ext_1"]
 

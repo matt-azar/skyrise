@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from df2f741f5e62373750091fc38073be5a as eb67c47c52d823f159b99d4beb26aeda
+; built from 6e098297644919676691199d8eb96eea as eb67c47c52d823f159b99d4beb26aeda
 
 [ext_resource type="PackedScene" path="res://art/models/moon_living/laundry_shelf.glb" id="ext_1"]
 

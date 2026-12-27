@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 02406838915116f82d54a914d764f0e8 as 4608f98d4559206470d39378c9499ace
+; built from e31e5efdef0605cb8af185b786270684 as 4608f98d4559206470d39378c9499ace
 
 [ext_resource type="PackedScene" path="res://art/models/moon_control/computer.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/control_computer.gd" id="ext_2"]

@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 5de9b5abf9a6596dcfdce82493467066 as ba635f968104a53af5e070beb729f294
+; built from e61c24dc8d75810409176b2327c2ce91 as ba635f968104a53af5e070beb729f294
 
 [ext_resource type="PackedScene" path="res://art/models/moon_works/tanks.glb" id="ext_1"]
 

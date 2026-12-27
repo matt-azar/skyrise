@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 076f4f30435f4b6d37ca23dfc75daa16 as 26008661e32d5d9877dfb7b2708d1bff
+; built from cbccebc9853effff8fc9c74e3e581c00 as 26008661e32d5d9877dfb7b2708d1bff
 
 [ext_resource type="PackedScene" path="res://art/models/moon_suitroom/toss.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/suits_toss.gd" id="ext_2"]

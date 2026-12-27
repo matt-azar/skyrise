@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from c4f3752fb5e2cdf33526c48ef082468c as 66e262e3712c0175583b82c80f3ed3c3
+; built from ddce24b63a32ac5007a5390355206f1a as 66e262e3712c0175583b82c80f3ed3c3
 
 [ext_resource type="PackedScene" path="res://art/models/moon_control/plate_cabinet.glb" id="ext_1"]
 

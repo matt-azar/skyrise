@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from dcc229e1e8bd8838ec1378e429d47d08 as 66714f59834776f36ec2d32ad2784234
+; built from ab99a1976a88743653ceaa21e4576ac4 as 66714f59834776f36ec2d32ad2784234
 
 [ext_resource type="PackedScene" path="res://art/models/moon_living/bicycle.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/living_bicycle.gd" id="ext_2"]

@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 144b5291b21402ae273fd93fe02091ab as 8d2ad42d9cfc026de0d918f2c7c24086
+; built from 2037e46568e9a0193f0c414f992d4d2a as 8d2ad42d9cfc026de0d918f2c7c24086
 
 [ext_resource type="PackedScene" path="res://art/models/moon_living/bunk.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/living_bunk.gd" id="ext_2"]

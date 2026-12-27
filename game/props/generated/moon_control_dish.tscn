@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from fbd4aed6b3214b7d206ccb8920b410fb as 5f7bece411a8689e4cdc5ddb640e238a
+; built from 805f17151e53ca49da8461f2f4b8dd2e as 5f7bece411a8689e4cdc5ddb640e238a
 
 [ext_resource type="PackedScene" path="res://art/models/moon_control/dish.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/control_dish.gd" id="ext_2"]

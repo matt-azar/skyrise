@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from f08aa1321e121b71bf4ae34d6ebe380b as e6ed3cb579d7241267930c2a96c43bb6
+; built from b60d659ba0302f468aee956e18bda920 as e6ed3cb579d7241267930c2a96c43bb6
 
 [ext_resource type="PackedScene" path="res://art/models/moon_living/lockers.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/living_lockers.gd" id="ext_2"]

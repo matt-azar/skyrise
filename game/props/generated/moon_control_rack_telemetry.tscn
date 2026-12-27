@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from f66ffbe9c3087d272c822cb1797bff8d as 4c9899fc7334126c2a9b7bdb21eb96d6
+; built from 326d10f831ebde3d2ab69060db41bf94 as 4c9899fc7334126c2a9b7bdb21eb96d6
 
 [ext_resource type="PackedScene" path="res://art/models/moon_control/racks.glb" id="ext_1"]
 

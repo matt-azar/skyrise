@@ -26,6 +26,8 @@ static var _places: Dictionary = {}
 
 var _tiles: Array[MeshInstance3D] = []
 var _middles: Array[Vector2] = []
+var _scattered: Array[MultiMeshInstance3D] = []
+var _is_far := true # Whether rocks are drawn as far as they are outdoors.
 var _meshes: Array[Mesh] = []
 var _rim: Mesh
 var _rocks: Array[Mesh] = []
@@ -179,6 +181,18 @@ func _make_solid() -> void:
 	add_child(fence)
 
 
+## Through a port, only the rocks nearby are drawn.
+func draw_far(on: bool) -> void:
+	if on == _is_far and not _scattered.is_empty() and _scattered[0].visibility_range_end > 0.0:
+		return
+	_is_far = on
+	for rocks: MultiMeshInstance3D in _scattered: # The range counts from the middle of a piece 100 m wide.
+		if rocks.get_meta(&"boulders"):
+			rocks.visibility_range_end = 260.0 if on else 160.0
+		else:
+			rocks.visibility_range_end = 140.0 if on else 85.0
+
+
 ## Each tile as fine as it needs to be from where the camera is.
 func _choose(eye: Vector3) -> void:
 	for i: int in _tiles.size():
@@ -307,5 +321,6 @@ func _scatter() -> void:
 		shown.material_override = look
 		_outside(shown)
 		shown.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-		shown.visibility_range_end = 260.0
+		shown.set_meta(&"boulders", key.x >= 4)
+		_scattered.append(shown)
 		add_child(shown)

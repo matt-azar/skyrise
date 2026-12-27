@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 29d63f64a8483470a2639fd012fc3fb7 as b0b2ebaad27edb89f1c9a55482df3c69
+; built from 67b20e0d5e245a9d68836c6b5ac4ccbb as b0b2ebaad27edb89f1c9a55482df3c69
 
 [ext_resource type="PackedScene" path="res://art/models/moon_suitroom/hard.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/suits_hard.gd" id="ext_2"]

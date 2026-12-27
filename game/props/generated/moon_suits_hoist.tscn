@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from a723599a50ea1be5a4a0ef079bd54112 as d320826743bfa5e67a0abbf0ef7ec459
+; built from 216eb97dc5bde717cd90f83d2c3ac626 as d320826743bfa5e67a0abbf0ef7ec459
 
 [ext_resource type="PackedScene" path="res://art/models/moon_suitroom/hoist.glb" id="ext_1"]
 

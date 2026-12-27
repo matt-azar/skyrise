@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 5fea2743243b7daaf778555c5d8f8976 as 883bdad2af186337098dfbff4939090a
+; built from 06eab604cd19e7c158726e8cf5ad3817 as 883bdad2af186337098dfbff4939090a
 
 [ext_resource type="PackedScene" path="res://art/models/moon_control/teletype.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/control_teletype.gd" id="ext_2"]

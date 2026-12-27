@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from dfdd53097dc445c02d98cf02b09b8e04 as 864400c240d3eedf8ee0ccb229e8d7fb
+; built from 371d502437413784291df9771c5578e0 as 864400c240d3eedf8ee0ccb229e8d7fb
 
 [ext_resource type="PackedScene" path="res://art/models/moon_control/counter.glb" id="ext_1"]
 

@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 88b51362e54ffbd3bf8119800ca4d34b as b2a3550d4fb22ea0de2fdfb1857de170
+; built from e6f8c05926ca1f1ea3f0a5c98d99b815 as b2a3550d4fb22ea0de2fdfb1857de170
 
 [ext_resource type="PackedScene" path="res://art/models/moon_living/scale.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/living_scale.gd" id="ext_2"]

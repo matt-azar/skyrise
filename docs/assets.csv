@@ -3824,6 +3824,7 @@ art/sounds/moon_rover_gate.ogg,Made by tools/audio/moon_rover.py,Made for Skyris
 art/sounds/moon_rover_finish.ogg,Made by tools/audio/moon_rover.py,Made for Skyrise,Skyrise,Own work
 art/models/moon_suit/,"The space suit: cloth settled over a body, with its pack, helmets and connectors, made by tools/moon/models/suits_cloth.py",Made for Skyrise,Skyrise,Own work
 art/textures/moon_suit/,"The suit's cloth, painted by tools/moon/models/suits_cloth.py, and the edge of its visor, by suits_visor.py",Made for Skyrise,Skyrise,Own work
+art/models/moon_suitroom/clothes.glb,"The crew's flight jackets and coveralls, made by tools/moon/models/suits_clothes.py",Made for Skyrise,Skyrise,Own work
 art/models/moon_suitroom/,"The suit room's furniture, made by tools/moon/models/suits_room.py",Made for Skyrise,Skyrise,Own work
 art/models/moon_works/,"The machines, pipes and workshop of the moon base's works, made by tools/moon/models/suits_works.py",Made for Skyrise,Skyrise,Own work
 art/models/moon_lander/,"Katydid the lander, made by tools/moon/models/lander.py, and her pads, by tools/assets/moon_lander.py",Made for Skyrise,Skyrise,Own work

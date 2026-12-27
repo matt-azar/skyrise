@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 9962e6baf531698dafb1c5e2ea0e9373 as 6a176f8ec61c19067bc535959fb7d0d8
+; built from 1ffd12899c9d8db958102258ed675261 as 6a176f8ec61c19067bc535959fb7d0d8
 
 [ext_resource type="PackedScene" path="res://art/models/moon_control/enlarger.glb" id="ext_1"]
 

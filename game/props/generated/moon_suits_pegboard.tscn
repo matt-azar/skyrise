@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from f26b22d566f497add6120cd2c12f1b6f as 0566fac65bd6bda124ff9b7f326daeed
+; built from 4185547c265a47f7631abad1113fcc02 as 0566fac65bd6bda124ff9b7f326daeed
 
 [ext_resource type="PackedScene" path="res://art/models/moon_works/pegboard.glb" id="ext_1"]
 

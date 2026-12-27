@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 3b9001543525add797bacbff7e37a167 as 8b664d70439e76c1831b79e594009283
+; built from 27c6af1f9600ddab2a920477dbcc0cda as 8b664d70439e76c1831b79e594009283
 
 [ext_resource type="PackedScene" path="res://art/models/moon_galley_goods/moon_galley_goods.gltf" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/moon_living/counter.glb" id="ext_2"]

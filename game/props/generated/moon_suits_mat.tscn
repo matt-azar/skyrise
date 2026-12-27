@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 9689bb65207b11c3d4a3f17967a0a07d as 859a7a9b5838d0a9d0d781af4cef97b4
+; built from 18eddb6421d8f8ec27ed3bf293cf4898 as 859a7a9b5838d0a9d0d781af4cef97b4
 
 [ext_resource type="PackedScene" path="res://art/models/moon_suitroom/mat.glb" id="ext_1"]
 

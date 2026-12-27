@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 5ea0a14b7976af4d63c9dc17ebc27c39 as 5104ed151762cc14e04c0ba1161659c4
+; built from 1caa4798816c8d5420e06cef0b72da53 as 5104ed151762cc14e04c0ba1161659c4
 
 [ext_resource type="PackedScene" path="res://art/models/moon_works/overhead.glb" id="ext_1"]
 

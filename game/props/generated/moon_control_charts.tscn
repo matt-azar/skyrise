@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from b4bece0f9eedb51861a73356fc69d170 as db5aa912a24b53b89c74379ecaeba294
+; built from ac572a4845fa2682ee82aa1495b0c46b as db5aa912a24b53b89c74379ecaeba294
 
 [ext_resource type="PackedScene" path="res://art/models/moon_control/charts.glb" id="ext_1"]
 

@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 90f591125b844d741ad7940b384351ff as e1f600a3c61e8aa0b973f0c2654ac095
+; built from 1e7399426a29a648432849d5dbcc493a as e1f600a3c61e8aa0b973f0c2654ac095
 
 [ext_resource type="PackedScene" path="res://art/models/moon_shell/airlock.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/suits_chamber.gd" id="ext_2"]

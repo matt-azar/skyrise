@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 70374ce8080864d57fbbc0ab756f39a7 as 96e0e2e65a0a1c7a5a5000490943f77a
+; built from 09965aa8f912b47ecf1e3f98d97abace as 96e0e2e65a0a1c7a5a5000490943f77a
 
 [ext_resource type="PackedScene" path="res://art/models/moon_lab/islands.glb" id="ext_1"]
 

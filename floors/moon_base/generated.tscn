@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from c1d7052f3862746418ba6f25667771df as 602b08a22f29304f585f4573c63fecbc
+; built from 0ebdcea71ca1c417540e2e9a34772d21 as 91ae7b75311950e016fe47a64aa4faf5
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/light_panel.tres" id="ext_2"]
@@ -3624,7 +3624,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.35, 0, 1.405)
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.92, 0, 3.18)
 
 [node name="SuitsSlate" parent="Props" unique_id=252196345 instance=ExtResource("ext_242")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.92, 0, 4.68)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.898, 0, 4.68)
 
 [node name="SuitsBenchWest" parent="Props" unique_id=857298371 instance=ExtResource("ext_209")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.92, 0, 4.68)

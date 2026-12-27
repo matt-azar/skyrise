@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from c5907934321ea06ccf26bb473001e64e as ccc8d86a3eab4ad278982274c2f5562a
+; built from 7452aed6488c636bcab6477babd98f45 as ccc8d86a3eab4ad278982274c2f5562a
 
 [ext_resource type="PackedScene" path="res://art/models/moon_lab/recorder.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/lab_recorder.gd" id="ext_2"]

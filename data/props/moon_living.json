@@ -88,7 +88,7 @@
       {"size": [0.032, 0.302, 0.032], "at": [0.1751, 0, -0.1751], "material": "office80_walnut", "solid": false, "shape": "lathe", "points": [[0.009, 0], [0.016, 0.3], [0, 0.302]], "sides": 12},
       {"size": [0.032, 0.302, 0.032], "at": [0.1751, 0, 0.1751], "material": "office80_walnut", "solid": false, "shape": "lathe", "points": [[0.009, 0], [0.016, 0.3], [0, 0.302]], "sides": 12},
       {"size": [0.4, 0.36, 0.4], "at": [0, 0.12, 0], "material": "#e9e2d0 r0.3", "solid": false, "shape": "lathe", "points": [[0, 0], [0.14, 0], [0.148, 0.008], [0.196, 0.33], [0.2, 0.34], [0.2, 0.36], [0.186, 0.36], [0.18, 0.31], [0, 0.31]], "sides": 36},
-      {"size": [0.356, 0.012, 0.356], "at": [0, 0.418, 0], "material": "#33271c r0.95", "solid": false, "shape": "cylinder"},
+      {"size": [0.356, 0.012, 0.356], "at": [0, 0.422, 0], "material": "#33271c r0.95", "solid": false, "shape": "cylinder"},
       {"size": [0.36, 0.5, 0.36], "at": [0, 0, 0], "material": "none"}
     ]},
     "moon_living_plant_low": {"merge": true, "models": [{"scene": "res://art/models/pachira_aquatica_01/pachira_aquatica_01.gltf", "at": [2, 0.42, 0], "scale": 1.0, "only": ["pachira_aquatica_01_bark_a", "pachira_aquatica_01_leaves_a"]}], "boxes": [
@@ -99,7 +99,7 @@
       {"size": [0.032, 0.302, 0.032], "at": [0.1751, 0, -0.1751], "material": "office80_walnut", "solid": false, "shape": "lathe", "points": [[0.009, 0], [0.016, 0.3], [0, 0.302]], "sides": 12},
       {"size": [0.032, 0.302, 0.032], "at": [0.1751, 0, 0.1751], "material": "office80_walnut", "solid": false, "shape": "lathe", "points": [[0.009, 0], [0.016, 0.3], [0, 0.302]], "sides": 12},
       {"size": [0.4, 0.36, 0.4], "at": [0, 0.12, 0], "material": "#a84e2a r0.4", "solid": false, "shape": "lathe", "points": [[0, 0], [0.14, 0], [0.148, 0.008], [0.196, 0.33], [0.2, 0.34], [0.2, 0.36], [0.186, 0.36], [0.18, 0.31], [0, 0.31]], "sides": 36},
-      {"size": [0.356, 0.012, 0.356], "at": [0, 0.418, 0], "material": "#33271c r0.95", "solid": false, "shape": "cylinder"},
+      {"size": [0.356, 0.012, 0.356], "at": [0, 0.422, 0], "material": "#33271c r0.95", "solid": false, "shape": "cylinder"},
       {"size": [0.36, 0.5, 0.36], "at": [0, 0, 0], "material": "none"}
     ]},
     "moon_living_sideboard": {"script": "res://game/props/suburb/drawers.gd", "models": [{"scene": "res://art/models/suburb_furniture/chests.glb", "at": [0, 0, 0], "only": ["sideboard"]}, {"scene": "res://art/models/suburb_kitchen/things.glb", "at": [0.45, 0.82, 0], "only": ["fruit", "apple"]}, {"scene": "res://art/models/plant_kentia/plant_kentia.gltf", "at": [-0.5, 0.95, 0], "turn": [0, 30, 0], "scale": 0.6}], "boxes": [

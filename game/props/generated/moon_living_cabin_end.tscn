@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 970badf23ce278bd1c0797aef295d036 as e912fe5bff1d80a92b8e9941976bf3ec
+; built from 86de03c4341bd966070967de404b3d00 as e912fe5bff1d80a92b8e9941976bf3ec
 
 [ext_resource type="PackedScene" path="res://art/models/moon_living/cabin_end.glb" id="ext_1"]
 

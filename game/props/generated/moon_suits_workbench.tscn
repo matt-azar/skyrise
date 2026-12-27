@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 7e2e8116d7ad4f01a6cc0ad2d179f9fb as b0728739ce66c98461f0569b5671a82b
+; built from c8eb11d29a80b7d8bbcc5c8a35578c8a as b0728739ce66c98461f0569b5671a82b
 
 [ext_resource type="PackedScene" path="res://art/models/moon_works/workbench.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/suits_bench.gd" id="ext_2"]

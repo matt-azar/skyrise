@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from e4ec0eea73bb3b1f88e8a85ffb485e97 as 88b841c4efaad4a2081d13824f66afe9
+; built from 98eed5df7b99ed389b256087a8af6f2a as 88b841c4efaad4a2081d13824f66afe9
 
 [ext_resource type="PackedScene" path="res://art/models/moon_works/battery.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/suits_battery.gd" id="ext_2"]

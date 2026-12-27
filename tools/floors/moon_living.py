@@ -39,7 +39,7 @@ def _pachira(which, x, y, z, yaw=0, scale=1.0):
 
 
 def _pot(r, h, mat, y=0.0): # A turned pot with soil in it.
-    return [lathe([(0, 0), (r * 0.7, 0), (r * 0.74, 0.008), (r * 0.98, h - 0.03), (r, h - 0.02), (r, h), (r * 0.93, h), (r * 0.9, h - 0.05), (0, h - 0.05)], 0, y, 0, mat, sides=36), cyl(r * 1.78, 0.012, 0, y + h - 0.062, 0, "#33271c r0.95")]
+    return [lathe([(0, 0), (r * 0.7, 0), (r * 0.74, 0.008), (r * 0.98, h - 0.03), (r, h - 0.02), (r, h), (r * 0.93, h), (r * 0.9, h - 0.05), (0, h - 0.05)], 0, y, 0, mat, sides=36), cyl(r * 1.78, 0.012, 0, y + h - 0.058, 0, "#33271c r0.95")]
 
 
 def _plant(which, scale=1.0, mat="#e9e2d0 r0.3"):

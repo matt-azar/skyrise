@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 22712d625b6f3ab703c8c30d8047af27 as 5f75fb74d7bc1e05c7f54f31d4c187fa
+; built from 37d8b4be4438b4a91316c48a38cd0351 as 5f75fb74d7bc1e05c7f54f31d4c187fa
 
 [ext_resource type="PackedScene" path="res://art/models/moon_living/doctor_desk.glb" id="ext_1"]
 

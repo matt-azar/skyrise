@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 52daeea2fe28e442f1cf6324dc7b0e29 as 3bb0b657d1ae18df447e1bee768f3b4f
+; built from cf33225e6eeb5fba4cef26b721b750f8 as 3bb0b657d1ae18df447e1bee768f3b4f
 
 [ext_resource type="PackedScene" path="res://art/models/moon_lab/saw.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/lab_saw.gd" id="ext_2"]

@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from bee730b0fed56039f618c66a342f5653 as 9f1d5afbe6bb92031b746422744a4ee1
+; built from 5b8ff8811b6e550cd144f415e4ead769 as 9f1d5afbe6bb92031b746422744a4ee1
 
 [ext_resource type="PackedScene" path="res://art/models/moon_lab/seismometer.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/lab_seismometer.gd" id="ext_2"]

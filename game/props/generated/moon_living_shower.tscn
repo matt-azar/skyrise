@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 1ad41eefe26b96d11b7da1fc02cbc087 as 7197838ad35caf8644b31bf3aa157c3c
+; built from 21379ba92fe7055537d9dd10d031c6c5 as 7197838ad35caf8644b31bf3aa157c3c
 
 [ext_resource type="PackedScene" path="res://art/models/moon_living/shower.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/living_shower.gd" id="ext_2"]

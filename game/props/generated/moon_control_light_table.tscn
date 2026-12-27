@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from bbe4adef2033289d8b7e3384a0bb0e2e as 40193dbb767ca09dac857fda9f844625
+; built from 4906068bbac832773914bdbbf7b0203e as 40193dbb767ca09dac857fda9f844625
 
 [ext_resource type="PackedScene" path="res://art/models/moon_control/light_table.glb" id="ext_1"]
 

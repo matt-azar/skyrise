@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 076479a15628d0895fc59ab3f0276aef as aeefcaf6cb4c3934d6710b15da29631a
+; built from 76bd7ab03a17aea99b6ff4a8cd900972 as aeefcaf6cb4c3934d6710b15da29631a
 
 [ext_resource type="PackedScene" path="res://art/models/moon_control/printer.glb" id="ext_1"]
 

@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 8a917847dd7d73166e33d4d9ca886184 as b59d2a32469a2b626f4ed7d813288168
+; built from 8eecb0d677a32dd11bc3679e0a93106b as b59d2a32469a2b626f4ed7d813288168
 
 [ext_resource type="PackedScene" path="res://art/models/moon_control/bench.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/control_bench.gd" id="ext_2"]

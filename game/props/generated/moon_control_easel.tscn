@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from b0d54b3cde477bfb428fff4e69f87a12 as 06e0c856b33e089cf9bd648ced3c6d60
+; built from 55ebd2acd6f951af81f042513b94dec2 as 06e0c856b33e089cf9bd648ced3c6d60
 
 [ext_resource type="PackedScene" path="res://art/models/moon_control/lectern.glb" id="ext_1"]
 

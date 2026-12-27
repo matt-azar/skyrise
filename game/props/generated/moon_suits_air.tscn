@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from cfd48fb0b80b44b596110202343e384c as 5cfd7b26ce215ec970507236460e47b2
+; built from 9f16cfdc2b667384a6ad0fe8ea9e01c2 as 5cfd7b26ce215ec970507236460e47b2
 
 [ext_resource type="PackedScene" path="res://art/models/moon_works/air.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/suits_air.gd" id="ext_2"]

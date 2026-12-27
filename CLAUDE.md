@@ -356,6 +356,8 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - `MoonBase.of(node)` holds `memory`, `news`, the suit, and the sky and gravity, which end when the player leaves. Physics of your own uses `MoonBase.GRAVITY`.
 - Props outdoors stand with `O(...)` and call `MoonBase.outdoors(self)`, or they stay dark. `MoonGround.height(at)` is the ground. The land is made by `tools/moon/terrain.py`.
 - `MoonSight` hides whatever the camera can't see, by room. A new opening between rooms has to be in the floor's data for it to be looked through.
+- Models are sculpted by `tools/moon/models/`, a file or more for each area. Afterwards run `lighter.py`, which leaves out needless triangles, and `apart.py`, which keeps surfaces of a model from flickering, then `moon_base.py` and `scripts/generate`. The rover's motion doesn't follow its looks: Matt likes how it drives.
+- `moon_*` wall, floor and ceiling materials are laid by where a point is in the world. What lines a room is a prop named `trim_<room>`, and `MoonSight` goes by that name.
 
 ## Secret lab
 

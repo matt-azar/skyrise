@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 51bef97025178eb5148021790a67a9ae as b9295be563bdd926e2d943549c3a2a8a
+; built from 0f8d104c3bbf0c4618508c5497921fef as b9295be563bdd926e2d943549c3a2a8a
 
 [ext_resource type="PackedScene" path="res://art/models/moon_control/dome_desk.glb" id="ext_1"]
 

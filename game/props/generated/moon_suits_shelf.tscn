@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 7f5f42547e60c503363240e28d15b2f8 as 4bc6e9869bcd61d9d3094dccf56b6385
+; built from b56540819d4175b1e36d9375f85b09d5 as 4bc6e9869bcd61d9d3094dccf56b6385
 
 [ext_resource type="PackedScene" path="res://art/models/moon_suit/suit.glb" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/moon_suitroom/shelf.glb" id="ext_2"]

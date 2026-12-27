@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from b23da6d961d0237a39ecfe6fd599af64 as 61f12ff73e04b38c4f4a3a6031c8f9e8
+; built from a76452311b7889d4f4e737a2f45ee708 as 61f12ff73e04b38c4f4a3a6031c8f9e8
 
 [ext_resource type="PackedScene" path="res://art/models/moon_works/racks.glb" id="ext_1"]
 

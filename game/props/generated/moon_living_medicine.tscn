@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 22336699865643dbbbb37647fa775987 as 0da7ba99251cf70d19dacc4f4b4acd89
+; built from d5661b1abe1322bbe827f0a5f34db649 as 0da7ba99251cf70d19dacc4f4b4acd89
 
 [ext_resource type="PackedScene" path="res://art/models/moon_living/medicine.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/living_medicine.gd" id="ext_2"]

@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from c2330b4487735f4e000cb77ecd70ad4f as 2ba485cd802eb00282b02e2c63c6b921
+; built from 8997c23649a839624b567531f9040532 as 2ba485cd802eb00282b02e2c63c6b921
 
 [ext_resource type="PackedScene" path="res://art/models/moon_shell/observatory.glb" id="ext_1"]
 

@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 7ba3e340d8aed18fe29f3282e56ce4cf as be6d8be613a2c8c99d7b09e0ef26c369
+; built from 96df155c0277bc334474861677b21c86 as be6d8be613a2c8c99d7b09e0ef26c369
 
 [ext_resource type="PackedScene" path="res://art/models/moon_suitroom/island.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

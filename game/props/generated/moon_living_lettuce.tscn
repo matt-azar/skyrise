@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 60f75ae3b3b3d4f5ea4939577f438e25 as ba1bbff6bf210ff2db28c322126fd1db
+; built from 249b6b2b84570ac72d9fb87685ef0af0 as ba1bbff6bf210ff2db28c322126fd1db
 
 [ext_resource type="PackedScene" path="res://art/models/fern_02/fern_02.gltf" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/moon_living/lettuce.glb" id="ext_2"]

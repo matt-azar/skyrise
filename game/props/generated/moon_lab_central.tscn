@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 20500accfc55c49bbbcd837c75b84d2f as 8aeee31828d1e8d7850b66b87052b8cd
+; built from 41a4d1f9d48db6c383bd9b629754f5d9 as 8aeee31828d1e8d7850b66b87052b8cd
 
 [ext_resource type="PackedScene" path="res://art/models/moon_lab/central.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/lab_outdoors.gd" id="ext_2"]

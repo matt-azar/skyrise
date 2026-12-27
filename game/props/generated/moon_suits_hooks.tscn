@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from ff6a70603da6505635fa2961be3ba179 as c7686508ab09ea3c3e9f59bae3f49ac9
+; built from 6b778d9b88905c165c9ee0f2aed2666f as c7686508ab09ea3c3e9f59bae3f49ac9
 
 [ext_resource type="PackedScene" path="res://art/models/moon_suitroom/hooks.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/suits_hooks.gd" id="ext_2"]

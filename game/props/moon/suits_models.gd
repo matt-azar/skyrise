@@ -1,8 +1,10 @@
 class_name MoonSuitsModels
 ## The clothes in suits_models.glb, which tools/assets/moon_suits.py makes, with their colors in the
-## points and `tint` over them, and parts of the models that tools/moon/models/suits_*.py sculpt.
+## points and `tint` over them, what tools/moon/models/suits_clothes.py sews, and parts of the models that tools/moon/models/suits_*.py sculpt.
 
 const FILE := "res://game/props/moon/suits_models.glb"
+const CLOTHES := "res://art/models/moon_suitroom/clothes.glb"
+const WORN: Array[String] = ["jacket", "jacket_2", "liner", "liner_2"]
 const SUIT := "res://art/models/moon_suit/suit.glb"
 const ROOM := "res://art/models/moon_suitroom/%s.glb"
 const CLOTH := "res://art/materials/moon_canvas.tres"
@@ -13,7 +15,7 @@ static var _paints: Dictionary[String, StandardMaterial3D] = {}
 
 static func mesh(id: String) -> Mesh:
 	if not _meshes.has(id):
-		var scene := (load(FILE) as PackedScene).instantiate()
+		var scene := (load(CLOTHES if id in WORN else FILE) as PackedScene).instantiate()
 		for node: Node in scene.find_children("*", "MeshInstance3D", true, false):
 			_meshes[String(node.name)] = (node as MeshInstance3D).mesh
 		scene.free()
@@ -49,7 +51,7 @@ static func add_helmet(to: Prop, at: Vector3, parent: Node3D = null) -> void:
 
 
 static func _paint(id: String, tint: Color) -> StandardMaterial3D:
-	var is_worn := id in ["jacket", "liner", "cap"]
+	var is_worn := id == "cap" or id in WORN
 	var key := ("woven" if is_worn else "plain") + tint.to_html()
 	if not _paints.has(key):
 		var made := (load(CLOTH) as StandardMaterial3D).duplicate() as StandardMaterial3D if is_worn else StandardMaterial3D.new()

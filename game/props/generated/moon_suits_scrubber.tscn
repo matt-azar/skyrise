@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from a25ffa5c87ac7368c075c524eb64c020 as a39b69681323b6140cab2ffe2b096632
+; built from 6cf77ebf0b913433a7f329b980de833a as a39b69681323b6140cab2ffe2b096632
 
 [ext_resource type="PackedScene" path="res://art/models/moon_works/scrubber.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/suits_scrubber.gd" id="ext_2"]

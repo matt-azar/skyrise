@@ -145,7 +145,7 @@ def place():
         P("suits_hoist", "moon_suits_hoist", 3.2, 4.95), P("suits_bench_north", "moon_suits_bench", 2.7, NORTH, 0),
         # West of it, where they are mended and the crew keeps its things
         P("suits_shop", "moon_suits_shop", -2.15, 3.62, 90), P("suits_drying", "moon_suits_drying", -2.35, NORTH, 0), P("suits_lockers", "moon_suits_lockers", WEST, 3.18, 90),
-        P("suits_slate", "moon_suits_slate", WEST, 4.68, 90), P("suits_bench_west", "moon_suits_bench", WEST, 4.68, 90), P("suits_scale", "moon_suits_scale", WEST, 6.15, 90), P("suits_toss", "moon_suits_toss", -3.75, NORTH + 0.04, 0),
+        P("suits_slate", "moon_suits_slate", WEST + 0.022, 4.68, 90), P("suits_bench_west", "moon_suits_bench", WEST, 4.68, 90), P("suits_scale", "moon_suits_scale", WEST, 6.15, 90), P("suits_toss", "moon_suits_toss", -3.75, NORTH + 0.04, 0),
         # Beside the airlock, where dust stops
         P("suits_mat", "moon_suits_mat", 1.0, 6.15), P("suits_sign", "moon_suits_sign", 0, SOUTH - 0.56, 180, y=2.33), P("suits_hard", "moon_suits_hard", -2.15, SOUTH, 180),
         P("suits_hooks", "moon_suits_hooks", 2.45, SOUTH, 180), P("suits_dust", "moon_suits_dust", 2.35, SOUTH, 180), P("suits_boot_tray", "moon_suits_boot_tray", -1.17, SOUTH, 180),

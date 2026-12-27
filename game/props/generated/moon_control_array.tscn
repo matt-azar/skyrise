@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 7e355dbd739d7582951c8aeb9804e5de as 2d2edae8987aaf023c0ae04d3c97059c
+; built from 2ad8ddbf60fa536b4cf5446e60c858e2 as 2d2edae8987aaf023c0ae04d3c97059c
 
 [ext_resource type="PackedScene" path="res://art/models/moon_control/array.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/control_array.gd" id="ext_2"]

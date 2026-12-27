@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 281911e23e777f2f4c58f2416d50e26b as e44773329851727e26fffc37cea89385
+; built from 266d23bcb2b34bc63a9d21f497ca339c as e44773329851727e26fffc37cea89385
 
 [ext_resource type="PackedScene" path="res://art/models/moon_lab/probe.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/lab_probe.gd" id="ext_2"]

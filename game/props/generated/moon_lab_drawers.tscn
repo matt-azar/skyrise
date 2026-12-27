@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 7a8dfbc33c1b228ce6a130075bb789d1 as eb7a35530f19dcd3fdb3f6adb0ef1288
+; built from 94052acb22c27cafcd53904a763946b8 as eb7a35530f19dcd3fdb3f6adb0ef1288
 
 [ext_resource type="PackedScene" path="res://art/models/moon_lab/east.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/lab_drawers.gd" id="ext_2"]

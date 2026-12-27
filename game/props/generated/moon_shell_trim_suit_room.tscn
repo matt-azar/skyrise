@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from bbd458f171cfc251c8d02d70e4524b4a as 711fbac531f5db3b193e3eceeac64e0b
+; built from 90122d6dfb1dec6c164dc479efeccbea as 711fbac531f5db3b193e3eceeac64e0b
 
 [ext_resource type="PackedScene" path="res://art/models/moon_shell/suit_room.glb" id="ext_1"]
 

@@ -5,7 +5,7 @@ extends MoonSuitsProp
 
 const WIDE := 0.76 # As in tools/floors/moon_suits.py
 const NAMES: Array[String] = ["BRANDYWINE", "CALLOWAY", "POKORNY", "SORRELL", "ACHTERBERG", "LAMB", "IVY"]
-const LEFT: Array[Array] = [["liner", "f2efe4"], ["jacket", "8d9c86"], ["liner", "e6e2d2"], ["jacket", "c98a35"], ["liner", "f2efe4"], ["jacket", "6b4326"]]
+const LEFT: Array[Array] = [["liner", "f2efe4"], ["jacket", "8d9c86"], ["liner_2", "e6e2d2"], ["jacket_2", "c98a35"], ["liner", "f2efe4"], ["jacket", "6b4326"]]
 const SHOES: Array[String] = ["3a2418", "7a5a3a", "2a2826", "a5482a", "5c4a3a", "d8d2c2"]
 const LABELS: Array[String] = ["HOOK", "SHELF", "BOOTS", "HELMET", "GLOVES", "TOOLS", "SAMPLES", "TAPE"]
 

@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from e4f42acaabb6c56e87dff68568ba41aa as c69651fac36c11d54d57f5c35ef4d73b
+; built from 9bc875a736a511aeeac4bb5752684555 as c69651fac36c11d54d57f5c35ef4d73b
 
 [ext_resource type="PackedScene" path="res://art/models/moon_living/records.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/living_records.gd" id="ext_2"]

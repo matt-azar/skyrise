@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 73f5f8a6b126e1e8bf3c4ecdde613821 as 88d8c9ef1ae1865fc0122f2679034721
+; built from 604eb4bd27de2aecf21aba862f463ffc as 88d8c9ef1ae1865fc0122f2679034721
 
 [ext_resource type="PackedScene" path="res://art/models/moon_control/stool.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from aab7ebc6431b0ed3aabd1ed1a48e9ebd as 3cb9287717e6ff5c9e10dc74abaeb766
+; built from ec9f9c09471472b719d9179103e3fe4f as 3cb9287717e6ff5c9e10dc74abaeb766
 
 [ext_resource type="PackedScene" path="res://art/models/moon_control/television.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/control_television.gd" id="ext_2"]

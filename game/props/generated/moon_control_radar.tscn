@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 74fe610beaef811c8ff72678e0073dcd as e811120db0784cbde216e4b8c321f11a
+; built from f7acc82a6fba290560084cd0aba14e13 as e811120db0784cbde216e4b8c321f11a
 
 [ext_resource type="PackedScene" path="res://art/models/moon_control/consoles.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/control_radar.gd" id="ext_2"]

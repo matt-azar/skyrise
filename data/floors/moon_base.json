@@ -364,7 +364,7 @@
     {"id": "suits_shop", "kind": "moon_suits_shop", "at": [-2.15, 3.62], "yaw": 90},
     {"id": "suits_drying", "kind": "moon_suits_drying", "at": [-2.35, 1.405]},
     {"id": "suits_lockers", "kind": "moon_suits_lockers", "at": [-5.92, 3.18], "yaw": 90},
-    {"id": "suits_slate", "kind": "moon_suits_slate", "at": [-5.92, 4.68], "yaw": 90},
+    {"id": "suits_slate", "kind": "moon_suits_slate", "at": [-5.898, 4.68], "yaw": 90},
     {"id": "suits_bench_west", "kind": "moon_suits_bench", "at": [-5.92, 4.68], "yaw": 90},
     {"id": "suits_scale", "kind": "moon_suits_scale", "at": [-5.92, 6.15], "yaw": 90},
     {"id": "suits_toss", "kind": "moon_suits_toss", "at": [-3.75, 1.445]},

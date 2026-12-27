@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 7c3a3694110ce8c75fa161d04f3def39 as 76e3454a8b993aaa88a86f404ea7848e
+; built from b1f68630cc667f4972ded0b6afbf9a60 as 76e3454a8b993aaa88a86f404ea7848e
 
 [ext_resource type="PackedScene" path="res://art/models/moon_control/observer.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

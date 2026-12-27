@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 3480280106f858a73acdc9068e27cb0d as 2b5b8cb2b43611326325be145745ff55
+; built from 805c679bb15d6e08602651d32330ac40 as 2b5b8cb2b43611326325be145745ff55
 
 [ext_resource type="PackedScene" path="res://art/models/moon_works/stool.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

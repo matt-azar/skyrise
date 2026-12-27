@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 2a988d8165b020bdc72a808d1920156f as 2c3cebfbf35b37fb11bddf8d2e741a2c
+; built from 2db43ad4670d5e3b07c20d674eb1e2a3 as 2c3cebfbf35b37fb11bddf8d2e741a2c
 
 [ext_resource type="Material" path="res://art/materials/moon_enamel_orange.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/moon_control/telescope.glb" id="ext_2"]

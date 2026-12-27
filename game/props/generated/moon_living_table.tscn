@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 30bce84f97afad9f31985072e565f863 as b5c299ce5ec6ce89f109be0e3eb5bd31
+; built from a945d79378555a59cd00be63798424e9 as b5c299ce5ec6ce89f109be0e3eb5bd31
 
 [ext_resource type="PackedScene" path="res://art/models/moon_living/table.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/living_table.gd" id="ext_2"]

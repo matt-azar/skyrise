@@ -22,6 +22,7 @@ const REACH := 65.0
 const SHADOWS := 0.5 # Smaller things outside throw no shadow.
 const TINY := 0.15 # Knobs and labels are left out sooner than Prop leaves them out.
 const BLIND := Color("8f8c82")
+const LINING := "Trim" # The props that line a room are named after it.
 const HIGH := 3.1 # How much of a room hides what is behind it.
 
 var base: MoonBase
@@ -32,6 +33,7 @@ var _props: Dictionary[String, Array] = {}
 var _walls: Array[Array] = [] # [the wall, the place on one side, the place on the other]
 var _blinds: Dictionary[String, Array] = {}
 var _boxes: Dictionary[String, OccluderInstance3D] = {}
+var _ground: MoonGround
 var _count := 0
 var _all := false
 var _elevator: Elevator
@@ -71,11 +73,15 @@ func _start() -> void:
 			_trim(prop)
 		else:
 			place = base.place_of(prop.global_position + Vector3.UP * 0.1)
-			if place in [OUT, CAB] or not _fits(prop, place):
+			if String(prop.name).begins_with(LINING):
+				place = String(prop.name).trim_prefix(LINING).to_snake_case()
+			elif place in [OUT, CAB] or not _fits(prop, place):
 				continue
 		if not _props.has(place):
 			_props[place] = []
 		_props[place].append(prop)
+		if prop is MoonGround:
+			_ground = prop as MoonGround
 	for wall: Dictionary in plan.walls: # Those of the airlock stay, as one can look through its hatches.
 		var middle := Vector2(wall.from[0] + wall.to[0], wall.from[1] + wall.to[1]) / 2.0
 		var side := (Vector2(wall.to[0], wall.to[1]) - Vector2(wall.from[0], wall.from[1])).normalized().orthogonal() * 0.4
@@ -119,8 +125,10 @@ func look() -> void:
 	else:
 		seen[here] = true
 		_through(eye, here, 0.0, PI, seen, -1, 0, here == OUT)
+	if is_instance_valid(_ground):
+		_ground.draw_far(here == OUT)
 	for wall: Array in _walls:
-		(wall[0] as Node3D).visible = _all or here != OUT or seen.has(wall[1] if wall[1] != OUT else wall[2]) or (wall[2] != OUT and seen.has(wall[2]))
+		(wall[0] as Node3D).visible = _all or seen.has(wall[1] if wall[1] != OUT else wall[2]) or (wall[2] != OUT and seen.has(wall[2]))
 	for place: String in _boxes:
 		_boxes[place].visible = not seen.has(place)
 	for place: String in _blinds:

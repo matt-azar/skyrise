@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from fb451f76b065aa42a8bb4a8ce33ca8de as 30c4105c30a7881285931f36bb91e29f
+; built from 629d7f689af6cd30aa7e1c83dcab6d9e as 30c4105c30a7881285931f36bb91e29f
 
 [ext_resource type="PackedScene" path="res://art/models/moon_shell/galley.glb" id="ext_1"]
 

@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 5dec49238e90ab27fa0a33809bd11bdd as eb1ee700eec3a34b356e8dcefd0fcaa2
+; built from bc547aeb813f44f046ab09046d0b7e9c as eb1ee700eec3a34b356e8dcefd0fcaa2
 
 [ext_resource type="PackedScene" path="res://art/models/moon_control/flood.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/control_flood.gd" id="ext_2"]

@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from d93f11f88957192cffdb736479f59b77 as 4ef9932a228ca579c1139798d1b4e976
+; built from e76d9c1f9d70265be8b7e068e9e4ffd2 as 4ef9932a228ca579c1139798d1b4e976
 
 [ext_resource type="PackedScene" path="res://art/models/moon_control/optics.glb" id="ext_1"]
 

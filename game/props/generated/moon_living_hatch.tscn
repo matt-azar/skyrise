@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 9558d34f34ee479fc71b410973815c64 as 07fc4c03c30bcc3d1d7347b5c06acd84
+; built from 2c9fcdb484b6360718e69493a3e767d5 as 07fc4c03c30bcc3d1d7347b5c06acd84
 
 [ext_resource type="PackedScene" path="res://art/models/moon_living/hatch.glb" id="ext_1"]
 

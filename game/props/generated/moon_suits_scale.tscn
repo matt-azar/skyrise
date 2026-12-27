@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from d7d7d469f5806637ab810cd60aca61b9 as 449d8b9bf90b13ca91f14972a2402303
+; built from 973f24e7173243adde25438ff1b7a707 as 449d8b9bf90b13ca91f14972a2402303
 
 [ext_resource type="PackedScene" path="res://art/models/moon_suitroom/scale.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/suits_scale.gd" id="ext_2"]

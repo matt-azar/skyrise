@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 9f3e509a34477f2ee85e9ebf5336b946 as 1e82e4d8e170eea4216df09667dc8fe7
+; built from 328bc714ef95c7f4bf3c2f5b0b8c2c6c as 1e82e4d8e170eea4216df09667dc8fe7
 
 [ext_resource type="PackedScene" path="res://art/models/moon_living/low_table.glb" id="ext_1"]
 

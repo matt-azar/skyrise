@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from cddbb41aa01e94ceec1fed5d3a93c65f as 2fdc0e15080faffb21264e756643b47f
+; built from 08967915530e6fe5939abd102e2daebb as 2fdc0e15080faffb21264e756643b47f
 
 [ext_resource type="PackedScene" path="res://art/models/moon_control/radio.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moon/control_radio.gd" id="ext_2"]

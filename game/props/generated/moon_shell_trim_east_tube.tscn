@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from f7a27ad4f101166573d61f93e52292ae as a97a6071afb57458f9c51846484ad056
+; built from d6f567b474227eb96e284b5b1b285126 as a97a6071afb57458f9c51846484ad056
 
 [ext_resource type="PackedScene" path="res://art/models/moon_shell/east_tube.glb" id="ext_1"]
 

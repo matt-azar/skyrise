@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from da55546a5f0bf5dfa041aa0f3e373744 as e2d1fad2f0f6560c4fc4d24bb6919e6c
+; built from 79e82317e532d2fde1db8ec6adf119e1 as e2d1fad2f0f6560c4fc4d24bb6919e6c
 
 [ext_resource type="PackedScene" path="res://art/models/moon_lab/west.glb" id="ext_1"]
 
