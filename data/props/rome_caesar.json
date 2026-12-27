@@ -109,8 +109,9 @@
       {"size": [0.1, 0.33, 0.1], "at": [1.135, 0, 0.585], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "lathe", "points": [[0.03, 0], [0.045, 0.02], [0.028, 0.06], [0.05, 0.13], [0.024, 0.2], [0.042, 0.29], [0.035, 0.33]], "sides": 12},
       {"size": [2.45, 0.1, 1.35], "at": [0, 0.32, 0], "material": "rome_timber_moving", "radius": 0.02, "solid": false},
       {"size": [2.43, 0.012, 1.362], "at": [0, 0.36, 0], "material": "#b8923f r0.35 m0.9", "solid": false},
-      {"size": [2.39, 0.16, 1.27], "at": [0, 0.4, 0], "material": "#c9b78f r0.95", "radius": 0.06},
-      {"size": [2.4, 0.02, 0.5], "at": [0, 0.548, -0.38], "material": "rome_crimson", "radius": 0.008, "solid": false},
+      {"size": [2.39, 0.16, 1.27], "at": [0, 0.4, 0], "material": "none"},
+      {"size": [2.40003, 0.201952, 2.40003], "at": [0, 0.4, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/soft_things/soft_things.glb", "only": "couch_long"},
+      {"size": [2.35, 0.200196, 2.35], "at": [0, 0.4, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/soft_things/soft_things.glb", "only": "couch_long__2"},
       {"size": [0.9, 0.24, 0.02], "at": [0, 0.32, 0.679], "material": "rome_timber_moving", "solid": false},
       {"size": [2.45, 0.05, 0.17], "at": [0, 0.52, 0.585], "material": "rome_timber_moving", "radius": 0.012, "solid": false},
       {"size": [2.45, 0.5, 1.35], "at": [0, 0, 0], "material": "none"}
@@ -122,16 +123,16 @@
       {"size": [0.1, 0.33, 0.1], "at": [1.06, 0, 0.585], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "lathe", "points": [[0.03, 0], [0.045, 0.02], [0.028, 0.06], [0.05, 0.13], [0.024, 0.2], [0.042, 0.29], [0.035, 0.33]], "sides": 12},
       {"size": [2.3, 0.1, 1.35], "at": [0, 0.32, 0], "material": "rome_timber_moving", "radius": 0.02, "solid": false},
       {"size": [2.28, 0.012, 1.362], "at": [0, 0.36, 0], "material": "#b8923f r0.35 m0.9", "solid": false},
-      {"size": [2.24, 0.16, 1.27], "at": [0, 0.4, 0], "material": "#c9b78f r0.95", "radius": 0.06},
-      {"size": [2.25, 0.02, 0.5], "at": [0, 0.548, -0.38], "material": "rome_crimson", "radius": 0.008, "solid": false},
+      {"size": [2.24, 0.16, 1.27], "at": [0, 0.4, 0], "material": "none"},
+      {"size": [2.25002, 0.201948, 2.25002], "at": [0, 0.4, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/soft_things/soft_things.glb", "only": "couch_short"},
+      {"size": [2.2, 0.200196, 2.2], "at": [0, 0.4, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/soft_things/soft_things.glb", "only": "couch_short__2"},
       {"size": [0.9, 0.24, 0.02], "at": [0, 0.32, 0.679], "material": "rome_timber_moving", "solid": false},
       {"size": [2.3, 0.05, 0.17], "at": [0, 0.52, 0.585], "material": "rome_timber_moving", "radius": 0.012, "solid": false},
       {"size": [2.3, 0.5, 1.35], "at": [0, 0, 0], "material": "none"}
     ]},
     "rome_caesar_pillow": {"merge": true, "lods": true, "boxes": [
-      {"size": [0.62, 0.17, 0.3], "at": [0, 0.0015, 0], "material": "#d8c9a6 r0.95", "radius": 0.08, "solid": false},
-      {"size": [0.03, 0.17, 0.302], "at": [-0.1984, 0, 0], "material": "#7a1216 r0.95", "radius": 0.012, "solid": false},
-      {"size": [0.03, 0.17, 0.302], "at": [0.1984, 0, 0], "material": "#7a1216 r0.95", "radius": 0.012, "solid": false}
+      {"size": [0.62, 0.17, 0.3], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.62296, 0.220887, 0.62296], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/soft_things/soft_things.glb", "only": "pillow_striped"}
     ]},
     "rome_caesar_rack": {"merge": true, "lods": true, "boxes": [
       {"size": [0.04, 1.95, 0.34], "at": [-0.41, 0, 0], "material": "rome_timber_moving", "solid": false},
@@ -665,13 +666,8 @@
       {"size": [0.11, 0.32, 0.11], "at": [0.7, 0, 0.95], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "lathe", "points": [[0.04, 0], [0.055, 0.03], [0.03, 0.08], [0.055, 0.17], [0.03, 0.26], [0.05, 0.32]], "sides": 12},
       {"size": [1.56, 0.11, 2.1], "at": [0, 0.29, 0], "material": "rome_timber_moving", "radius": 0.02, "solid": false},
       {"size": [1.572, 0.014, 2.04], "at": [0, 0.34, 0], "material": "#b8923f r0.35 m0.9", "solid": false},
-      {"size": [1.5, 0.17, 1.98], "at": [0, 0.39, 0], "material": "#e2d8c0 r0.95", "radius": 0.07, "solid": false},
-      {"size": [1.59, 0.05, 1.32], "at": [0, 0.545, 0.36], "material": "rome_crimson", "radius": 0.024, "solid": false},
-      {"size": [0.035, 0.24, 1.32], "at": [-0.788, 0.34, 0.36], "material": "rome_crimson", "radius": 0.014, "solid": false},
-      {"size": [0.035, 0.24, 1.32], "at": [0.788, 0.34, 0.36], "material": "rome_crimson", "radius": 0.014, "solid": false},
-      {"size": [1.595, 0.055, 0.2], "at": [0, 0.545, -0.32], "material": "#e9e2d2 r0.95", "radius": 0.024, "solid": false},
-      {"size": [0.62, 0.14, 0.38], "at": [-0.36, 0.55, -0.72], "material": "#ece5d4 r0.95", "radius": 0.065, "turn": [8, -1.44, 0], "solid": false},
-      {"size": [0.62, 0.14, 0.38], "at": [0.36, 0.55, -0.72], "material": "#ece5d4 r0.95", "radius": 0.065, "turn": [8, 1.44, 0], "solid": false},
+      {"size": [1.5, 0.17, 1.98], "at": [0, 0.39, 0], "material": "none"},
+      {"size": [1.998, 0.314371, 1.998], "at": [0, 0.39, 0], "material": "none", "turn": [0, 90, 0], "solid": false, "shape": "model", "scene": "res://art/models/soft_things/soft_things.glb", "only": "caesar_bed"},
       {"size": [1.6, 0.62, 0.07], "at": [0, 0.32, -1.03], "material": "rome_timber_moving", "radius": 0.025, "solid": false},
       {"size": [1.56, 0.16, 0.01], "at": [0, 0.9, -1.03], "material": "#7a5a30 r0.42 m0.85", "radius": 0.035, "solid": false, "shape": "tube", "points": [[-0.78, 0.02, 0], [-0.39, 0.12, 0], [0, 0.16, 0], [0.39, 0.12, 0], [0.78, 0.02, 0]], "sides": 8},
       {"size": [1.56, 0.5, 2.1], "at": [0, 0, 0], "material": "none"}

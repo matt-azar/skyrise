@@ -101,19 +101,18 @@ PROPS["rome_camp_stool"] = prop(camp_stool(), seats=[{"at": [0, 0.45, 0], "size"
 PROPS["rome_camp_map"] = prop([*table(1.62, 1.08, high=0.8), *[lathe([[0, 0], [0.035, 0], [0.035, 0.012], [0.012, 0.03], [0.014, 0.05], [0, 0.056]], x, 0.8, z, IRON, sides=12) for x, z in ((-0.72, -0.44), (0.72, -0.44), (-0.72, 0.45), (0.72, 0.45))]], script="rome/camp_map")
 PROPS["rome_camp_book"] = prop([*table(0.86, 0.5, DARKWOOD, 0.72), *camp_stool(0, -0.68)], script="rome/camp_book")
 PROPS["rome_camp_gown"] = prop([tube([[0, 1.96, 0.05], [0, 1.94, 0.13], [0, 1.99, 0.15]], 0.01, IRON, sides=6)], models=[cloth("gown", 0, 1.95, 0.2)], script="rome/camp_gown")
-PROPS["rome_camp_lute"] = prop([*camp_stool(0, -0.45, "#56482f r0.95"), b(0.62, 0.16, 0.6, 0.55, 0.02, 0.05, "#5a5138 r1", r=0.07, turn=[0, 10, 0]), b(0.6, 0.15, 0.58, 0.58, 0.15, -0.02, "#6b2a22 r1", r=0.07, turn=[0, -14, 0]),
-                                b(0.75, 0.07, 1.25, -0.72, 0.02, -0.1, WOOL, r=0.03)], script="rome/camp_lute")
+PROPS["rome_camp_lute"] = prop([*camp_stool(0, -0.45, "#56482f r0.95"), hit(0.62, 0.16, 0.6, 0.55, 0.02, 0.05), *soft("cushion_tan", 0.55, 0.02, 0.05, 10), *soft("cushion_red", 0.58, 0.16, -0.02, -14),
+                                *soft("mat_roll", -0.72, 0.02, -0.1, 90)], script="rome/camp_lute")
 
 
 def camp_bed():
-    parts = [*[s(0.06, 0.4, 0.06, x, 0, z, DARKWOOD) for x in (-0.42, 0.42) for z in (-0.95, 0.95)], b(0.9, 0.07, 2.0, 0, 0.32, 0, DARKWOOD), b(0.84, 0.14, 1.94, 0, 0.38, 0, UNDYED, r=0.06),
-             b(0.92, 0.06, 1.3, 0, 0.49, 0.32, "#4a1110 r1", r=0.03), b(0.94, 0.26, 0.05, 0, 0.27, 0.99, "#4a1110 r1", r=0.02), *[b(0.03, 0.24, 1.28, x, 0.28, 0.32, "#4a1110 r1", r=0.012) for x in (-0.46, 0.46)],
-             b(0.62, 0.13, 0.32, 0, 0.5, -0.74, UNDYED, r=0.06), tube([[-0.46, 0.4, -1.0], [-0.46, 0.62, -1.02], [0, 0.72, -1.03], [0.46, 0.62, -1.02], [0.46, 0.4, -1.0]], 0.022, DARKWOOD), hit(0.92, 0.5, 2.0, 0, 0, 0)]
+    parts = [*[s(0.06, 0.4, 0.06, x, 0, z, DARKWOOD) for x in (-0.42, 0.42) for z in (-0.95, 0.95)], b(0.9, 0.07, 2.0, 0, 0.32, 0, DARKWOOD), hit(0.84, 0.14, 1.94, 0, 0.38, 0), *soft("camp_bed", 0, 0.38, 0, 90),
+             tube([[-0.46, 0.4, -1.0], [-0.46, 0.62, -1.02], [0, 0.72, -1.03], [0.46, 0.62, -1.02], [0.46, 0.4, -1.0]], 0.022, DARKWOOD), hit(0.92, 0.5, 2.0, 0, 0, 0)]
     return prop(parts, seats=[{"at": [0.1, 0.55, z], "yaw": 90, "size": [0.95, 0.12, 0.6]} for z in (0.0, 0.65)])
 
 
 PROPS["rome_camp_bed"] = camp_bed()
-PROPS["rome_camp_cushions"] = prop([b(0.7, 0.09, 1.7, 0, 0.02, 0, WOOL, r=0.04), b(0.66, 0.05, 1.0, 0.02, 0.1, 0.3, "#4d3f33 r1", r=0.025, turn=[0, 4, 0]), b(0.5, 0.13, 0.34, 0, 0.1, -0.62, "#6b2a22 r1", r=0.06, turn=[0, 8, 0])],
+PROPS["rome_camp_cushions"] = prop([hit(0.7, 0.09, 1.7, 0, 0.02, 0), *soft("bedroll", 0, 0.02, 0, 90)],
                                    seats=[{"at": [0, 0.16, 0.1], "size": [0.7, 0.2, 1.0]}])
 PROPS["rome_camp_trunk"] = prop([s(0.95, 0.42, 0.5, 0, 0.04, 0, WOOD, r=0.01), b(0.99, 0.1, 0.54, 0, 0.44, 0, WOOD, r=0.03), *[b(0.05, 0.5, 0.545, x, 0.04, 0, IRON) for x in (-0.36, 0.36)], b(0.1, 0.12, 0.02, 0, 0.36, 0.26, BRONZE),
                                 *[b(0.09, 0.04, 0.09, x, 0, z, DARKWOOD) for x in (-0.4, 0.4) for z in (-0.18, 0.18)], tube([[-0.49, 0.3, -0.07], [-0.55, 0.25, 0], [-0.49, 0.3, 0.07]], 0.01, IRON, sides=6),
@@ -273,7 +272,7 @@ PROPS["rome_camp_wood"] = prop([*[tube([[-0.45, 0.07 + 0.125 * r, -0.26 + 0.135 
 
 # The soldiers' tent
 PROPS["rome_camp_cot"] = prop([*[tube([[x, 0, z], [-x, 0.36, z]], 0.018, DARKWOOD, sides=6) for x in (-0.3, 0.3) for z in (-0.75, 0, 0.75)], *[tube([[x, 0.36, -0.95], [x, 0.36, 0.95]], 0.022, DARKWOOD, sides=6) for x in (-0.32, 0.32)], b(0.64, 0.03, 1.86, 0, 0.335, 0, HIDE, r=0.012),
-                              b(0.62, 0.05, 1.2, 0, 0.365, 0.3, WOOL, r=0.024, turn=[0, 1, 0]), b(0.42, 0.11, 0.28, 0, 0.365, -0.75, "#7a6a4c r1", r=0.05), hit(0.68, 0.38, 1.9, 0, 0, 0)], script="rome/camp_cot")
+                              *soft("camp_cot", 0, 0.362, 0, 90), hit(0.68, 0.38, 1.9, 0, 0, 0)], script="rome/camp_cot")
 PROPS["rome_camp_wax"] = prop([s(0.6, 0.46, 0.44, 0, 0, 0, WOOD, r=0.006), *[b(0.62, 0.07, 0.01, 0, y, 0.223, "#5b4027 r0.8") for y in (0.05, 0.2, 0.35)], b(0.62, 0.02, 0.46, 0, 0.46, 0, "#5b4027 r0.8")], script="rome/camp_wax")
 
 # Pay
