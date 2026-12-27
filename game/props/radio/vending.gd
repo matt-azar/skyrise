@@ -198,7 +198,7 @@ func _fronts() -> ArrayMesh:
 			if snack_at(Vector2i(column, row)) == 8:
 				continue
 			for deep: int in 2:
-				tool.append_from(_front(snack_at(Vector2i(column, row))), 0, Transform3D(Basis.IDENTITY, _at(Vector2i(column, row)) + Vector3(0, 0, -0.07 * deep)))
+				tool.append_from(Shapes.loose(_front(snack_at(Vector2i(column, row)))), 0, Transform3D(Basis.IDENTITY, _at(Vector2i(column, row)) + Vector3(0, 0, -0.07 * deep)))
 	tool.set_material(_paper())
 	return tool.commit()
 

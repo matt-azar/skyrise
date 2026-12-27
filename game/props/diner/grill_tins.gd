@@ -28,7 +28,7 @@ func _ready() -> void:
 		for column: int in COLUMNS:
 			var kind := _kind(row, column)
 			for deep: int in 2 if (row + column) % 3 else 1:
-				back.append_from(_tin(kind), 0, Transform3D(Basis(Vector3.UP, sin(row * 5.0 + column * 3.0 + deep) * 0.35), _at(row, column) + Vector3(0.006 * sin(column * 9.0 + deep), 0, -0.115 * (deep + 1))))
+				back.append_from(Shapes.loose(_tin(kind)), 0, Transform3D(Basis(Vector3.UP, sin(row * 5.0 + column * 3.0 + deep) * 0.35), _at(row, column) + Vector3(0.006 * sin(column * 9.0 + deep), 0, -0.115 * (deep + 1))))
 			if row in [1, 2]:
 				var tin := part(_tin(kind), _at(row, column))
 				tin.rotation.y = sin(column * 2.0 + row) * 0.3

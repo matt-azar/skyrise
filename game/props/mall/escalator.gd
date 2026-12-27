@@ -121,11 +121,11 @@ func _step_mesh() -> ArrayMesh:
 	tool.set_material(Blocks.material("#3c4048 r0.45 m0.7"))
 	var body := BoxMesh.new()
 	body.size = Vector3(STEP.x, STEP.y - 0.012, STEP.z)
-	tool.append_from(body, 0, Transform3D(Basis.IDENTITY, Vector3.DOWN * 0.006))
+	tool.append_from(Shapes.loose(body), 0, Transform3D(Basis.IDENTITY, Vector3.DOWN * 0.006))
 	var rib := BoxMesh.new()
 	rib.size = Vector3(0.022, 0.014, STEP.z)
 	for i: int in 24:
-		tool.append_from(rib, 0, Transform3D(Basis.IDENTITY, Vector3((i - 11.5) * 0.0415, STEP.y / 2.0 - 0.007, 0)))
+		tool.append_from(Shapes.loose(rib), 0, Transform3D(Basis.IDENTITY, Vector3((i - 11.5) * 0.0415, STEP.y / 2.0 - 0.007, 0)))
 	var mesh := tool.commit()
 	var edge := SurfaceTool.new()
 	edge.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -133,7 +133,7 @@ func _step_mesh() -> ArrayMesh:
 	var line := BoxMesh.new()
 	line.size = Vector3(STEP.x, 0.004, 0.022)
 	for z: float in [-1.0, 1.0]:
-		edge.append_from(line, 0, Transform3D(Basis.IDENTITY, Vector3(0, STEP.y / 2.0, z * (STEP.z / 2.0 - 0.012))))
+		edge.append_from(Shapes.loose(line), 0, Transform3D(Basis.IDENTITY, Vector3(0, STEP.y / 2.0, z * (STEP.z / 2.0 - 0.012))))
 	return edge.commit(mesh)
 
 
@@ -155,7 +155,7 @@ func _build_sides() -> void:
 			tools[material] = SurfaceTool.new()
 			tools[material].begin(Mesh.PRIMITIVE_TRIANGLES)
 			tools[material].set_material(Blocks.material(material))
-		tools[material].append_from(mesh, 0, at)
+		tools[material].append_from(Shapes.loose(mesh), 0, at)
 	var ends := PackedVector2Array([Vector2(FOOT, 0), Vector2(0, 0), Vector2(-RUN, RISE), Vector2(-RUN - LANDING - 0.4, RISE)])
 	for side: float in [-1.0, 1.0]:
 		var x := side * 0.62

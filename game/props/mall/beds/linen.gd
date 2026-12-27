@@ -122,5 +122,5 @@ static func pillow(size: Vector3, paint: Material, dent := 0.0, tool: SurfaceToo
 	piece.generate_normals()
 	var mesh := piece.commit()
 	if tool != null:
-		tool.append_from(mesh, 0, at)
+		tool.append_from(Shapes.loose(mesh), 0, at)
 	return mesh

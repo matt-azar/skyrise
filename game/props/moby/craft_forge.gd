@@ -194,7 +194,7 @@ static func _rod_mesh(middles: Array[Vector2], radius: float) -> Mesh:
 		var path := PackedVector3Array()
 		for i: int in 33:
 			path.append(Vector3(lerpf(-0.25, 0.25, i / 32.0), middle.x, middle.y))
-		tool.append_from(Shapes.tube(path, radius, null, 7), 0, Transform3D.IDENTITY)
+		tool.append_from(Shapes.loose(Shapes.tube(path, radius, null, 7)), 0, Transform3D.IDENTITY)
 	return tool.commit()
 
 

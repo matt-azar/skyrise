@@ -327,7 +327,7 @@ func _dome() -> Mesh:
 	ball.radial_segments = 48
 	ball.rings = 24
 	var tool := SurfaceTool.new()
-	tool.append_from(ball, 0, Transform3D(Basis.IDENTITY, MIDDLE))
+	tool.append_from(Shapes.loose(ball), 0, Transform3D(Basis.IDENTITY, MIDDLE))
 	return tool.commit()
 
 

@@ -222,7 +222,7 @@ func _brick(tools: Dictionary[String, SurfaceTool], paint: String, at: Vector3, 
 		tools[paint].set_material(Blocks.material("#%s r0.8" % paint.get_slice(" ", 0) + (" " + paint.get_slice(" ", 1) if " " in paint else "")))
 	var mesh := BoxMesh.new()
 	mesh.size = size
-	tools[paint].append_from(mesh, 0, Transform3D(Basis(Vector3.UP, turn), at + Vector3(0, size.y / 2.0, 0)))
+	tools[paint].append_from(Shapes.loose(mesh), 0, Transform3D(Basis(Vector3.UP, turn), at + Vector3(0, size.y / 2.0, 0)))
 
 
 func _commit(tools: Dictionary[String, SurfaceTool], parent: Node3D) -> void:
