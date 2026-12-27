@@ -46,13 +46,7 @@ func pour(player: Player) -> void:
 	var mug := Held.new(&"lab_mug", "Mug of coffee", Vector3(0.1, 0.1, 0.09))
 	mug.verb = "Drink"
 	mug.data["sips"] = 4
-	var made := BowlingAssembly.new()
-	made.lathe([Vector2(0.03, 0), Vector2(0.038, 0.004), Vector2(0.04, 0.09), Vector2(0.036, 0.09), Vector2(0.035, 0.01), Vector2(0, 0.01)], Vector3.ZERO, "#e9e4d2 r0.25", Vector3.ZERO, 20)
-	made.tube([Vector3(0.038, 0.075, 0), Vector3(0.062, 0.07, 0), Vector3(0.064, 0.03, 0), Vector3(0.038, 0.022, 0)], 0.006, "#e9e4d2 r0.25", 6)
-	made.text("ANNEX", 0.018, Vector3(0, 0.05, 0.0405), LabHangarKit.MAGENTA, "bold")
-	var cup := MeshInstance3D.new()
-	cup.mesh = made.build()
-	mug.add_child(cup)
+	LabHangarKit.model(mug, "mug_annex")
 	var coffee := cylinder(0.0345, 0.002, Vector3(0, 0.08, 0), "#2a160b r0.12", mug)
 	mug.on_use = func(_player: Player) -> void:
 		var left := int(mug.data.sips) - 1

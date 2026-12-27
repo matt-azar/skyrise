@@ -62,7 +62,7 @@ Coordinates are `[x, z]`: +x east, +z south. The elevator is at `[0, 0]` and ope
 | `west_passage` (3.0) | -20, -2.2, -2, 1.3 | Wide gap north to the hangar at x -9 (4.4 wide). Door south to signals at x -14.5 |
 | `east_passage` (3.0) | 2, -2.2, 20, 1.3 | Gap north to the hangar at x 3. Doors to physics at x 12.5, canteen at x 6.8, life sciences at x 13.5 |
 | `hangar` (7.2) | -20, -15, 4, -2.2 | The gaps above, a door in the east wall at z -3.7. Bay doors in the north wall, x -14.7 to -3.3, 6.2 high |
-| control gallery | 0.2, -14.85, 3.95, -5.6 at height 3.0 | Stairs along the north wall, foot at x -3.7, z -14.1, climbing east |
+| control gallery | 0.2, -14.85, 3.95, -5.6 at height 3.0 | Stairs along the north wall, foot at x -3.1, z -14.1, climbing east. Its steelwork is `lab_hangar_steelwork` |
 | `physics` | 4, -8, 20, -2.2 | Doors north to the centrifuge at x 10.4 and the test cell at x 14.6, with windows at x 6.6 and x 17.6 |
 | `centrifuge` | 4, -15, 12.5, -8 | From physics |
 | `test_cell` | 12.5, -15, 20, -8 | From physics |
@@ -78,6 +78,8 @@ Coordinates are `[x, z]`: +x east, +z south. The elevator is at `[0, 0]` and ope
 
 The craft stands in the hangar with its middle at `[-9, -8.6]`: 9.6 m across, on three legs, its hatch and ramp toward the south (+z), the way people arrive. Keep 1.2 m clear all round it, and nothing but the craft within 5 m of its middle. Keep the way from the passage gap to the ramp clear, and the space inside the bay doors.
 
+The hangar's things are sculpted by `tools/secret_lab/hangar_models.py`: `lab_hangar.glb` holds what stands still, placed by `lab_hangar.py`, and `lab_hangar_moving.glb` what the scripts move, hung with `LabHangarKit.model`. End no name there in `wheel` or another word that Godot turns into a node of its own kind. When something big moves, change `TAKEN` in `hangar_crane.gd` and the homes in `hangar_loose.gd` with it.
+
 Leave 1.3 m clear in front of the elevator, 1 m on both sides of every door and gap, and 1.2 m along the passages. At least 40% of every room must stay walkable.
 
 ## Areas
@@ -87,7 +89,7 @@ Each has one owner file, `tools/floors/lab_<area>.py`.
 | Area | Where | What it holds | Stamp |
 |---|---|---|---|
 | `front` | office, airlock, both passages | The cover office, where weighing things is a real job: balances, a set of brass weights, a yardstick of record, a counter bell, forms, Miss Crane's desk. The false cabinet, slightly ajar with light behind it, which opens by itself if nobody tries it. Decontamination: a shower of air and light, suits to put on, the clearance card and its board of eight lamps, the test alarm. The passages: colored lines on the floor that lead to each room, wall telephones that reach the staff's recorded voices, lockers, a drinking fountain, a public address system, door signs | `weights` |
-| `hangar` | hangar, gallery | The bay doors, floodlights, the lifting field and its consoles in the gallery, things on the floor that rise when it is on, a crane to drive, workbenches where the scrap heals after it is cut, a tow tractor to sit in, tool chests, a floor scale, a surveyor's transit, tape round the craft, the flight recorder's plot, the front porch the crew built under the gallery | `field` |
+| `hangar` | hangar, gallery | The bay doors, floodlights, the lifting field and its consoles in the gallery, things on the floor that rise when it is on, a crane to drive, workbenches where the scrap heals after it is cut, a tow tractor to sit in, a rolling work stand, tool chests, a floor scale, a surveyor's transit, tape round the craft, the flight recorder's plot, the front porch the crew built under the gallery | `field` |
 | `saucer` | the craft at -9, -8.6, and the city | The craft inside and out: hatch, ramp, a room that is a little too large, a seat that fits, controls that answer to hands. **Flying it out over Manhattan** and back is the floor's main activity | `flight` |
 | `physics` | physics, centrifuge, test_cell | Ride the centrifuge. Raise the sample's power in the test cell until things in there float and fall sideways. A cloud chamber, a wind tunnel with smoke over a model of the craft, a great spark generator, pendulums, magnets and a gyroscope, a spectroscope, a Geiger counter to carry, blackboards, an element that isn't on the periodic table on the wall | `spin` |
 | `signals` | signals | The receiver: turn the dish, find the signal among the noise, decode its picture, write an answer and send it. A room-sized computer with tapes and punched cards that runs, chart recorders, oscilloscopes, a teleprinter, headphones, a tape library, Dr. Halasz's dictation, a star map | `signal` |

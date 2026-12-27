@@ -201,7 +201,7 @@ def cartons():
     p = [*sculpted("shelving"), hit(1.6, 1.95, .5, 0, 0, 0)]
     for y in (.18, .78, 1.38):
         for k in range(5):
-            if (k + int(y * 10)) % 5: p += carton(.28, .3 + (k % 2) * .06, .36, -.62 + k * .31, y, 0, (k * 7 + int(y * 10)) % 5 - 2, tone=(None, "white", None)[(k + int(y * 3)) % 3], seed=(2, 0, 1)[(k + int(y * 10)) % 3] * 2)
+            if (k + int(y * 10)) % 5: p += carton(.28, .3 + (k % 2) * .06, .36, -.62 + k * .31, y, (k * 3 % 5) * .007 - .014, (k * 7 + int(y * 10)) % 5 - 2, tone=(None, "white", None)[(k + int(y * 3)) % 3], seed=(2, 0, 1)[(k + int(y * 10)) % 3] * 2)
     return prop(p, merge=True, lods=True)
 
 

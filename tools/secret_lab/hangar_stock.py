@@ -8,12 +8,12 @@ def eye(y, r=.075, thick=.017, finish=IRON):
 
 
 def weight():
-    """The one-ton weight: cast iron, with its words raised in the casting on three sides."""
+    """The one-ton weight: cast iron, with its words raised in the casting on two sides."""
     cast, bright = ENAMEL + "#3b3d3d", ENAMEL + "#d6cba4"
     p = [lathe([(0, 0), (.33, 0), (.355, .012), (.365, .035), (.365, .07), (.350, .085), (.350, .49), (.365, .505), (.365, .535), (.352, .56), (.30, .60), (.19, .632), (.145, .655), (.128, .69), (.130, .725), (.15, .75), (.152, .775), (.135, .795), (0, .80)], cast, sides=44, crease=28)]
-    for side in (0, 120, 240):
-        p += [letters("1 TON", .15, bright, (0, .335, 0), (0, side, 0), .007, "serif_bold", .3495), letters("PROPERTY OF THE FRONT OFFICE", .024, bright, (0, .175, 0), (0, side, 0), .002, "sign", .3495)]
-        p.append(lathe([(.03, 0), (.028, .005), (0, .005)], IRON, at=(.3495 * math.sin(math.radians(side + 60)), .29, .3495 * math.cos(math.radians(side + 60))), turn=(90, side + 60, 0), sides=14))  # Lead plugs, for setting it right
+    for side in (0, 180):
+        p += [letters("1 TON", .13, bright, (0, .335, 0), (0, side, 0), .007, "serif_bold", .3495), letters("PROPERTY OF THE FRONT OFFICE", .024, bright, (0, .175, 0), (0, side, 0), .002, "sign", .3495)]
+        p.append(lathe([(.03, 0), (.028, .005), (0, .005)], IRON, at=(.3495 * math.sin(math.radians(side + 90)), .29, .3495 * math.cos(math.radians(side + 90))), turn=(90, side + 90, 0), sides=14))  # Lead plugs, for setting it right
     return shade(p + eye(.80), .1, .5, 20)
 
 
@@ -170,6 +170,9 @@ def mug():
     return shade(p, .05, .3, 16)
 
 
+def mug_annex(): return mug() + [letters("ANNEX", .014, INK, (0, .05, 0), (0, 0, 0), .0006, "bold", .0388)]
+
+
 def spare_wheel():
     return shade(tire(.29, .17, .17, (0, .086, 0)), .08, .5, 16)
 
@@ -265,5 +268,5 @@ def bracket():
 
 
 THINGS = ({"cable_ramp": cable_ramp, "stand": stand, "flood_stand": flood_stand, "bracket": bracket},
-          {"weight": weight, "bulb_crate": bulb_crate, "coffee": coffee, "empty_drum": empty_drum, "hook": hook, "hoist": hoist, "pendant": pendant, "pail": pail, "bucket": bucket, "broom": broom, "clipboard": clipboard, "mug": mug,
+          {"weight": weight, "bulb_crate": bulb_crate, "coffee": coffee, "empty_drum": empty_drum, "hook": hook, "hoist": hoist, "pendant": pendant, "pail": pail, "bucket": bucket, "broom": broom, "clipboard": clipboard, "mug": mug, "mug_annex": mug_annex,
            "spare_tire": spare_wheel, "flood_head": flood_head, "bottle": bottle})

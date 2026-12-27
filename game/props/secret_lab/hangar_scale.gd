@@ -16,7 +16,7 @@ var _rest := 0.0
 func _ready() -> void:
 	var face := pivot(Vector3(-0.98, 1.36, 0))
 	face.rotation_degrees = Vector3(0, 90, 0)
-	LabHangarKit.faces(face, [["scale", Vector2(0.33, 0.33), Vector3(0, 0, 0.004)]])
+	LabHangarKit.faces(face, [["scale", Vector2(0.33, 0.33), Vector3(0, 0, 0.004), Vector3.ZERO, true]])
 	_needle = LabHangarKit.needle(face, Vector2.ZERO, 0.165, 0.0)
 	handle("Tap the dial", Vector3(0.5, 0.5, 0.2), Vector3(0, 0, 0.04), func(_player: Player) -> void:
 		sound("plant_gauge_tap", Vector3(-0.9, 1.4, 0), -8.0)

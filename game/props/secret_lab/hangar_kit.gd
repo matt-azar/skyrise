@@ -52,7 +52,7 @@ static func model(parent: Node3D, thing: String, at := Vector3.ZERO, turn := Vec
 	return made
 
 
-## Printed faces as one mesh for each sheet. Each is [name, size, at, turn in degrees].
+## Printed faces as one mesh for each sheet. Each is [name, size, at, turn in degrees, whether to cut it round].
 static func faces(parent: Node3D, list: Array) -> Array[MeshInstance3D]:
 	var tools: Dictionary[String, SurfaceTool] = {}
 	for one: Array in list:
@@ -62,7 +62,7 @@ static func faces(parent: Node3D, list: Array) -> Array[MeshInstance3D]:
 			tools[sheet] = SurfaceTool.new()
 			tools[sheet].begin(Mesh.PRIMITIVE_TRIANGLES)
 		var turn: Vector3 = one[3] if one.size() > 3 else Vector3.ZERO
-		_quad(tools[sheet], Rect2(place[1], place[2], place[3], place[4]), one[1], Transform3D(Basis.from_euler(turn * PI / 180.0), one[2]))
+		_quad(tools[sheet], Rect2(place[1], place[2], place[3], place[4]), one[1], Transform3D(Basis.from_euler(turn * PI / 180.0), one[2]), one.size() > 4 and one[4])
 	var made: Array[MeshInstance3D] = []
 	for sheet: String in tools:
 		var mesh := MeshInstance3D.new()
@@ -148,9 +148,14 @@ static func _place(id: String) -> Array:
 	return _places[id]
 
 
-static func _quad(tool: SurfaceTool, area: Rect2, size: Vector2, where: Transform3D) -> void:
+static func _quad(tool: SurfaceTool, area: Rect2, size: Vector2, where: Transform3D, is_round := false) -> void:
 	var half := size / 2.0
-	for corner: Vector2 in [Vector2(-1, 1), Vector2(1, 1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]:
+	var corners: Array[Vector2] = [Vector2(-1, 1), Vector2(1, 1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]
+	if is_round:
+		corners.clear()
+		for i: int in 32:
+			corners.append_array([Vector2.ZERO, Vector2.from_angle(-TAU * i / 32.0), Vector2.from_angle(-TAU * (i + 1) / 32.0)])
+	for corner: Vector2 in corners:
 		tool.set_normal(where.basis.z)
 		tool.set_uv(area.position + area.size * Vector2((corner.x + 1.0) / 2.0, (1.0 - corner.y) / 2.0))
 		tool.add_vertex(where * Vector3(corner.x * half.x, corner.y * half.y, 0))
