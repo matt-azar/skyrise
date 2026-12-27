@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Puts the pictures from scripts/gallery on sheets of 24, with each prop's name and numbers.
+"""Puts the pictures from scripts/gallery on sheets of 35, with each prop's name and numbers.
 
 A name in yellow has a downloaded or modeled shape already. White is made of plain shapes only.
 """
@@ -11,7 +11,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-ACROSS, DOWN, SIZE, LINE = 6, 4, 300, 34
+ACROSS, DOWN, SIZE, LINE = 7, 5, 256, 30
 
 if sys.argv[1] == "--models":
     taken = sorted(Path(sys.argv[2]).glob("*.png"))
@@ -36,7 +36,7 @@ taken = [line.split()[1:] for line in (folder / "log.txt").read_text(errors="rep
 if not taken:
     sys.exit(f"No pictures. See {folder}/log.txt")
 taken.sort()
-font = ImageFont.load_default(13)
+font = ImageFont.load_default(12)
 for old in folder.glob("sheet_*.jpg"):
     old.unlink()
 for start in range(0, len(taken), ACROSS * DOWN):
@@ -48,7 +48,7 @@ for start in range(0, len(taken), ACROSS * DOWN):
         sheet.paste(Image.open(folder / f"{kind}.jpg").resize((SIZE - 4, SIZE - 4)), at)
         shaped = known.get(kind, {}).get("models") or known.get(kind, {}).get("scene")
         draw.text((at[0] + 4, at[1] + SIZE - 3), kind, "#ffd860" if shaped else "white", font)
-        draw.text((at[0] + 4, at[1] + SIZE + 13), f"x{count[kind]}  {x}x{y}x{z} m  {int(triangles) / 1000:.1f}k tri", "#a0a0a0", font)
+        draw.text((at[0] + 4, at[1] + SIZE + 11), f"x{count[kind]}  {x}x{y}x{z} m  {int(triangles) / 1000:.1f}k tri", "#a0a0a0", font)
     path = folder / f"sheet_{start // (ACROSS * DOWN) + 1:02}.jpg"
     sheet.save(path, quality=85)
     print(path)

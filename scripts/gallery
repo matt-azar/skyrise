@@ -9,10 +9,10 @@ source "$(dirname "$(readlink -f "$0")")/common.sh"
 isolate
 import_project
 mkdir -p "$root/out" && touch "$root/out/.gdignore"
-draw() { # Size, then what to tell Godot. A game stuck for five minutes is ended.
+draw() { # Size, then what to tell Godot. A game that takes over 25 minutes is ended.
 	local size="$1"
 	shift
-	timeout -k 5 "${SKYRISE_PICTURE_LIMIT:-300}" xvfb-run -a -s "-screen 0 ${size}x24" "$godot" --path "$root" --audio-driver Dummy --resolution "$size" "$@"
+	timeout -k 5 "${SKYRISE_PICTURE_LIMIT:-1500}" xvfb-run -a -s "-screen 0 ${size}x24" "$godot" --path "$root" --audio-driver Dummy --resolution "$size" "$@"
 }
 if [[ "$1" == --models ]]; then
 	shift
@@ -31,6 +31,7 @@ fi
 out="$root/out/gallery/$1"
 mkdir -p "$out"
 level="$(python3 -c 'import json, sys
-print(next(s["level"] for s in json.load(open(sys.argv[1]))["stops"] if s["floor"] == sys.argv[2]))' "$root/data/building.json" "$1")"
+building = json.load(open(sys.argv[1]))
+print(next(s["level"] for s in building["stops"] + building["finale"] if s["floor"] == sys.argv[2]))' "$root/data/building.json" "$1")"
 draw 360x360 -- --new --level="$level" --quick --gallery="$out" ${2:+--only="$2"} >"$out/log.txt" 2>&1 || true
 python3 "$root/tools/gallery_sheets.py" "$1" "$out"
