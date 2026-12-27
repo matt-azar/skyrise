@@ -41,11 +41,6 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"cathedral_choir_berry": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://art/materials/cathedral_choir_berry.tres",
-"use_external/path": "res://art/materials/cathedral_choir_berry.tres"
-},
 "cathedral_choir_gilt": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://art/materials/cathedral_choir_gilt.tres",
@@ -60,6 +55,11 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://art/materials/cathedral_choir_petal.tres",
 "use_external/path": "res://art/materials/cathedral_choir_petal.tres"
+},
+"cathedral_choir_berry": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://art/materials/cathedral_choir_berry.tres",
+"use_external/path": "res://art/materials/cathedral_choir_berry.tres"
 }
 }
 }

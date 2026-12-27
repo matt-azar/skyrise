@@ -368,11 +368,12 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 ## Cathedral
 
 - Levels 75 to 79, floor `cathedral`. Read `docs/cathedral.md` before changing it: it has the look, story, plan, areas and the news between them.
-- `python3 tools/floors/cathedral.py` lays out the shell and puts in `tools/floors/cathedral_<area>.py`: `organ`, `pipes`, `nave`, `choir`, `transept`, `cloister`, `crypt`, `bells`, `glass`, `school`, `roof` and `bible`. Edit those, not the JSON, then run `scripts/generate`. It also writes the floor's views. Scripts are in `game/props/cathedral/` and start with their area.
+- `python3 tools/floors/cathedral.py` lays out the shell and puts in `tools/floors/cathedral_<area>.py`: `organ`, `pipes`, `nave`, `choir`, `transept`, `cloister`, `crypt`, `treasury`, `bells`, `glass`, `school`, `roof` and `bible`. Edit those, not the JSON, then run `scripts/generate`. It also writes the floor's views. Scripts are in `game/props/cathedral/` and start with their area.
 - `Cathedral.of(node)` holds `memory`, `tell` and `news`. `Cathedral.keep(self, "candle")` ticks a duty from `ROUND`, and lights a candle at the crossing.
 - The stonework is cut by `tools/cathedral/stone.py`, with `tools/cathedral/mesh.py`. `cathedral_*` materials are fixed to the world; anything that moves uses the one ending in `_loose`.
 - The organ's pipes are made by `tools/audio/cathedral_organ.py` (`--check` measures them), its pieces by `tools/cathedral/organ_music.py` and its printed book by `organ_pages.py`.
-- Windows are painted by `tools/cathedral/glass_windows.py`. Then run `glass_workshop.py light` and `tools/assets/compress.py art/pictures/cathedral_glass`, and set `shop/easel_kept.png.import` back to uncompressed without mipmaps.
+- It is the Cathedral of Saint Peter, a Christian church and nothing else: Matt wants no pagan, occult or exorcism-like content there.
+- Windows are painted by `tools/cathedral/glass_windows.py`, which sets old glass (`glass_photos.py`, listed in `glass_sources.json`) into drawn frames by the plan in `glass_program.json`. Then run `glass_workshop.py light` and `tools/assets/compress.py art/pictures/cathedral_glass`, and set `shop/easel_kept.png.import` back to uncompressed without mipmaps.
 - The choir's stalls and desk are also listed in `PLACES` in `choir_desk.gd`.
 - The Bible's text comes from `tools/cathedral/bible_text.py`. It opens in the library's reader, `game/props/lib/`. When that sets pages differently, raise `LibPages.VERSION` and run `tools/cathedral/bible_pages.gd`.
 

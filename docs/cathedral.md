@@ -26,7 +26,7 @@ Levels 75 to 79, floor id `cathedral`: the Cathedral of Saint Peter, a whole Chr
 
 ## Saint Peter
 
-A fisherman of Galilee, called with his brother Andrew to follow Jesus and named the rock on which the church is built. His signs are the **crossed keys**, the **boat and net**, the **rooster** and the **upside-down cross**. His story in the King James Version: the calling (Matthew 4:18-20), the great catch (Luke 5:1-11), walking on the water (Matthew 14:24-33), the keys (Matthew 16:13-19), the denial (Luke 22:54-62), "Feed my sheep" (John 21:1-17), the angel in the prison (Acts 12:1-11).
+A fisherman of Galilee, called with his brother Andrew to follow Jesus and named the rock on which the church is built. His signs are the **crossed keys**, the **boat and net** and the **rooster**. His story in the King James Version: the calling (Matthew 4:18-20), the great catch (Luke 5:1-11), walking on the water (Matthew 14:24-33), the keys (Matthew 16:13-19), the denial (Luke 22:54-62), "Feed my sheep" (John 21:1-17), the angel in the prison (Acts 12:1-11).
 
 ## People of the cathedral
 
@@ -36,7 +36,7 @@ They write about their work: dates, materials, repairs and requests. Use these n
 |---|---|
 | Bishop Thomas Arden, 1841 to 1912 | The first bishop. Began the building in 1908. Buried in the crypt |
 | Bishop Edward Lisle, 1858 to 1934 | Consecrated it in 1931. Buried in the crypt |
-| Bishop Henry Wray, 1879 to 1952 | Gave the great Bible and the treasury. Buried in the crypt |
+| Bishop Henry Wray, 1879 to 1952 | Dean from 1931, bishop from 1934. Gave the great Bible and the treasury. Buried in the crypt |
 | Margaret Arden, 1846 to 1920 | The bishop's wife. Founded the choir school. Buried in the crypt |
 | John Hallam, 1866 to 1949 | The architect |
 | Ambrose Quill | Organist for 41 years. Notes on fingering, pedaling and stops |
@@ -63,7 +63,7 @@ They write about their work: dates, materials, repairs and requests. Use these n
 | `organ_swell` | organ | `{"open"}`, how far the swell shutters stand open |
 | `wind` | pipes | `{"on": bool}`, the blower. Without it the bellows can be pumped by hand |
 | `rang` | bells | `{"bell"}`, 1 (treble) to 8 (tenor) |
-| `bells_home` | bells | the player finished a peal |
+| `bells_home` | bells | the player rang a whole touch |
 | `hour` | bells | `{"hour"}`, the clock strikes |
 | `sung` | choir | `{"piece"}`, the choir finished |
 | `window` | glass | `{"cartoon"}`, the player's own window was put in |

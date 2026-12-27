@@ -49,7 +49,7 @@ The tower has 113 levels, from B18 to 95, and 66 floors. A floor can take up sev
 | 70, 71 | Evening Acres | A street of model homes: doorbells, mail, lemonade, mowing, telephones between houses, and the switches behind the sky |
 | 72, 73 | Exit 72, a rest stop | A car and its radio, a store, laundry, motel rooms and keys, a phone booth, a road that comes back |
 | 74 | Bureau of Pending Matters | Take a number and see your matter through forms, stamps and windows; clerks' offices, an endless corridor |
-| 75 to 79 | Cathedral of Saint Maren | Play a great pipe organ with three manuals, 41 stops and pedals, or let it play itself; tune, voice and cast its pipes. Conduct a choir, ring changes, wind the great clock, play a carillon, read the whole King James Bible at an eagle lectern, set a pendulum swinging, walk a labyrinth, design a stained glass window and carve a stone that are both put up |
+| 75 to 79 | Cathedral of Saint Peter | Play a great pipe organ with three manuals, 41 stops and pedals, or let it play itself; tune, voice and cast its pipes. Conduct a choir, ring changes, wind the great clock, play a carillon, read the whole King James Bible at an eagle lectern, set a pendulum swinging, walk a labyrinth, design a stained glass window and carve a stone that are both put up |
 | B10 to B18, 80 to 95 | The Divine Comedy | The end of the game, open once every other floor was visited. One act on each level, down through the Inferno, up Mount Purgatory and through the heavens. The best rooms of the old penthouse stand in Limbo |
 
 ## Look
@@ -97,7 +97,7 @@ Each floor has one look, and new things on it keep to that. The looks of the aqu
 | The Desert Comet | Las Vegas in 1962, looked after ever since: turquoise star paper, deep red comet carpet, walnut and brass, coral enamel, chasing amber bulbs and a midnight ceiling. No clocks, and no windows but the suite's |
 | The Lanthorn Library | A Beaux-Arts library of 1911: cream limestone, honey oak, verdigris iron and brass, with lapis blue lamps, leather and carpet as the accent |
 | Stillwater Station | What the 1960s thought the future was, after three years of use: white enamel, sage green, bare aluminum and one orange, with walnut and mustard where the crew eats. Outside, gray dust under a black sky, and nothing blue but the Earth |
-| Cathedral | English Gothic of about 1390 inside the tower: pale limestone, dark oak, beeswax candles and jewel glass at blue dusk, with deep cobalt as the accent |
+| Cathedral | A Christian cathedral in the English Gothic style inside the tower: pale limestone, dark oak, beeswax candles and jewel glass at blue dusk, with deep cobalt as the accent |
 | Hospital | A city hospital on a December night of 1951: cream tile with a cobalt band, marbled oxblood linoleum, birch, white enamel and opal globes. The old operating theater keeps its dark brick, oak and stained glass |
 | Building security | A watch house of the 1950s kept up ever since: pale green plaster, black iron bars, concrete, brass, small gray pictures, amber lamps |
 | Secret lab | A government laboratory of November 1962: sand and ivory enamel, brushed aluminum, waxed tile and concrete in even light, with magenta and yellow for warnings and a rare pale violet for the craft |
@@ -165,7 +165,7 @@ Each floor has one look, and new things on it keep to that. The looks of the aqu
 
 **The Desert Comet.** Levels 61 to 64 are a casino of 1962 with nobody in it. `Casino` holds the player's chips and sixteen stars, one for each game or job, which light the comet hanging over the well. Every table settles its bet when a round ends, so leaving halfway costs nothing. The look, story and plan are in [casino.md](casino.md).
 
-**The cathedral.** Levels 75 to 79 are one Gothic church, 40 m long and 14 m to the vault, whose stones were shipped from an island and put up again indoors: a crypt, the nave, galleries with the organ loft, a roof walk under flying buttresses, and the belfry and attic. `Cathedral` keeps the verger's round of 24 duties and passes news between areas, so a note played on the organ moves the trackers in the next room. The Bible opens in the grand library's reader (`game/props/lib/`). The look, story and plan are in [cathedral.md](cathedral.md).
+**The cathedral.** Levels 75 to 79 are one Gothic church, 40 m long and 14 m to the vault, the Cathedral of Saint Peter: a crypt with chapels, a baptistery and a treasury, the nave with Stations of the Cross, galleries with the organ loft, a roof walk under flying buttresses, and the belfry and attic. `Cathedral` keeps the verger's round of 24 duties and passes news between areas, so a note played on the organ moves the trackers in the next room. The Bible opens in the grand library's reader (`game/props/lib/`). The look, story and plan are in [cathedral.md](cathedral.md).
 
 **The hospital.** Level 39 is Hale Memorial at a few minutes after four in the morning, with nobody in sight and the night staff heard only over telephones and recordings. `Hospital` keeps the visitor's chart of ten tests, and the ten patients of the ward, who mean the same thing in every room. The operating theater was moved here brick by brick from the hospital's first building. [hospital.md](hospital.md) has the plan and the rules.
 

@@ -118,7 +118,7 @@ func _ready() -> void:
 		pistons.append((piston[1] as Array).duplicate())
 	engine = CathedralOrganEngine.new()
 	engine.name = "Engine"
-	engine.places[CathedralOrganEngine.ECHO] = Vector3(6.7, -7.7, 21.8) # The echo organ, in the crypt.
+	engine.places[CathedralOrganEngine.ECHO] = Vector3(13.35, -7.7, 15.9) # The echo organ, in the chapel below.
 	add_child(engine)
 	roll = CathedralOrganRoll.new(self)
 	for d: int in 4:

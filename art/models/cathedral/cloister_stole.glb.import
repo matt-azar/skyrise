@@ -41,15 +41,15 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"cathedral_cloister_gold": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://art/materials/cathedral_cloister_gold.tres",
-"use_external/path": "res://art/materials/cathedral_cloister_gold.tres"
-},
 "cathedral_cobalt_loose": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://art/materials/cathedral_cobalt_loose.tres",
 "use_external/path": "res://art/materials/cathedral_cobalt_loose.tres"
+},
+"cathedral_cloister_gold": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://art/materials/cathedral_cloister_gold.tres",
+"use_external/path": "res://art/materials/cathedral_cloister_gold.tres"
 }
 }
 }

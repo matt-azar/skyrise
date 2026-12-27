@@ -41,15 +41,15 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"cathedral_cloister_brass": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://art/materials/cathedral_cloister_brass.tres",
-"use_external/path": "res://art/materials/cathedral_cloister_brass.tres"
-},
 "cathedral_oak_loose": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://art/materials/cathedral_oak_loose.tres",
 "use_external/path": "res://art/materials/cathedral_oak_loose.tres"
+},
+"cathedral_cloister_brass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://art/materials/cathedral_cloister_brass.tres",
+"use_external/path": "res://art/materials/cathedral_cloister_brass.tres"
 }
 }
 }

@@ -186,7 +186,7 @@ class Mesh:
             i = (first + k) % m
             run.append(i)
             if k == m or not smooth[i]:
-                self.grid(rows[:, run], material, flip=True)
+                self.grid(rows[:, run], material)
                 run = [i]
         if caps and not closed:
             shape = orient(Polygon(q))

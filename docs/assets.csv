@@ -5264,70 +5264,21 @@ art/sounds/*cathedral_bells_*.ogg,"Eight ringing bells near and through a floor,
 art/voices/cathedral_bells/,"The conductor's calls, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
 data/cathedral/bells_tunes.json,"Tunes for the carillon: Westminster Quarters (1793), Brother John (about 1780), Old Hundredth (1551), Ode to Joy (1824), Joy to the World (1839), Good King Wenceslas (1582), set by hand",Made for Skyrise,Composers dead over 100 years; Skyrise,Public domain tunes; own work
 art/sounds/cathedral_choir_*_*.ogg,"The choir's four parts in each of four hymns, sung by made-up voices, by tools/audio/cathedral_choir.py from the public domain tunes in cathedral_choir_music.abc",Made for Skyrise,Skyrise,Own work
-art/sounds/cathedral_choir_*.ogg,"The choir's seats, pages, bell, water, cloth and candles, and the choir humming, made by tools/audio/cathedral_choir.py",Made for Skyrise,Skyrise,Own work
-tools/audio/cathedral_choir_music.abc,"Four hymn tunes in four parts: Tallis's Canon, Song 13, Melita and Conditor alme siderum",https://openhymnal.org,"Thomas Tallis, Orlando Gibbons, John B. Dykes and others; Open Hymnal Project",Public domain
-data/cathedral/choir_pieces.json,"The words of the hymns the choir sings and when each note falls, written by tools/audio/cathedral_choir.py. Melita's words are from Hymns Ancient and Modern (1861)",https://openhymnal.org https://en.wikisource.org,William Whiting and others,Public domain
-data/documents/cathedral_choir.json,"Psalms 107 and 134 from the King James Bible (Project Gutenberg 10), and the choir's own notes, written for Skyrise",https://www.gutenberg.org/ebooks/10,King James translators; Skyrise,Public domain; Own work
-art/models/cathedral/choir_*.glb,"Stalls, misericords, screen, throne, altar, reredos, candle stand and lamp, carved by tools/cathedral/choir_models.py",Made for Skyrise,Skyrise,Own work
 art/textures/cathedral_choir/,"The altar frontal and the pages of the part books, drawn by tools/cathedral/choir_art.py",Made for Skyrise,Skyrise,Own work
-art/materials/cathedral_choir_*.tres,"Gilt, wax, leaf, petal, berry, ruby, blue and worn oak for the choir",Made for Skyrise,Skyrise,Own work
-art/models/cathedral/cloister_*.glb,"The cloister's walks and roof, well, chapter house stalls and vault, sacristy screen and cope, by tools/cathedral/cloister_stone.py",Made for Skyrise,Skyrise,Own work
 art/models/cathedral_cloister_garden/,"Herbs, roses, clipped box, medlar, grass, cut flowers, birds and moths, grown by tools/cathedral/cloister_garden.py",Made for Skyrise,Skyrise,Own work
-art/textures/cathedral_cloister/herbal.webp,"Three hand-colored plates of herbals, cropped by tools/cathedral/cloister_art.py: objects 343820, 343821 and 357167",https://www.metmuseum.org/art/collection/search/343820 https://www.metmuseum.org/art/collection/search/343821 https://www.metmuseum.org/art/collection/search/357167,"Peter Schöffer; Hans Schönsperger (printers, 1485)",CC0 (Metropolitan Museum of Art)
 art/textures/cathedral_cloister/tiles*.jpg,"Painted floor tiles, drawn by tools/cathedral/cloister_art.py",Made for Skyrise,Skyrise,Own work
 art/textures/cathedral_cloister/names.webp,"Names over the forty seats, drawn by tools/cathedral/cloister_art.py",Made for Skyrise,Skyrise,Own work
 art/materials/cathedral_cloister_*.tres,"Tiles, names, turf, sky and gold; the turf and gold use textures listed elsewhere in this file",Made for Skyrise,Skyrise,Own work
 art/sounds/*cathedral_cloister_*.ogg,"Well, birds, handbell, pebbles, thurible and evening air, made by tools/audio/cathedral_cloister.py",Made for Skyrise,Skyrise,Own work
 art/voices/cathedral_cloister/,"The clerk's dictated minutes, spoken by kokoro voices with tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
-art/models/cathedral_crypt/,"The crypt's shrine, tombs, carvings, arch, bell and reliquaries, cut by tools/cathedral/crypt_models.py",Made for Skyrise,Skyrise,Own work
-art/materials/cathedral_crypt_bronze.tres,Material settings,Made for Skyrise,Skyrise,Own work
-art/materials/cathedral_crypt_ground.tres,Material settings,Made for Skyrise,Skyrise,Own work
-art/materials/cathedral_crypt_kelp.tres,Material settings,Made for Skyrise,Skyrise,Own work
-art/materials/cathedral_crypt_silver.tres,Material settings,Made for Skyrise,Skyrise,Own work
-art/materials/cathedral_crypt_worn.tres,Material settings,Made for Skyrise,Skyrise,Own work
-art/sounds/cathedral_crypt_bell.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/sounds/cathedral_crypt_bloom.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/sounds/cathedral_crypt_casket.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/sounds/cathedral_crypt_chiff.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/sounds/cathedral_crypt_coin.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/sounds/cathedral_crypt_coins.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_crypt_crate.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/sounds/cathedral_crypt_dip.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/sounds/cathedral_crypt_drip.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/sounds/cathedral_crypt_gate.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/sounds/cathedral_crypt_knock.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_crypt_lift.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_crypt_light.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_crypt_oil.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/sounds/cathedral_crypt_page.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_crypt_pour.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/sounds/cathedral_crypt_pump.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_crypt_rock.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/sounds/cathedral_crypt_settle.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_crypt_silver.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/sounds/cathedral_crypt_sprig.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_crypt_stone.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/sounds/cathedral_crypt_stop.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/sounds/cathedral_crypt_straw.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/sounds/cathedral_crypt_swallow.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/sounds/cathedral_crypt_tap.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/sounds/cathedral_crypt_trim.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/sounds/loop_cathedral_crypt_flute_36.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/sounds/loop_cathedral_crypt_flute_42.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/sounds/loop_cathedral_crypt_flute_48.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/sounds/loop_cathedral_crypt_flute_54.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/sounds/loop_cathedral_crypt_flute_60.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/sounds/loop_cathedral_crypt_flute_66.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/sounds/loop_cathedral_crypt_flute_72.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/sounds/loop_cathedral_crypt_flute_78.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/sounds/loop_cathedral_crypt_flute_84.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/sounds/loop_cathedral_crypt_flute_90.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/sounds/loop_cathedral_crypt_flute_96.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/sounds/loop_cathedral_crypt_trickle.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
-art/textures/cathedral_crypt_prints/coast.jpg,"Norwegian Seacoast During a Storm (1819), trimmed",https://www.clevelandart.org/art/2022.249,Johan Christian Clausen Dahl,CC0
-art/textures/cathedral_crypt_prints/wind.jpg,"Seashore with a High Sea (1620), trimmed",https://www.clevelandart.org/art/2024.151,Magdalena van de Passe,CC0
-art/pictures/cathedral_glass/*.jpg,"The cathedral's painted windows and the light they throw, drawn by tools/cathedral/glass_windows.py and glass_workshop.py",Made for Skyrise,Skyrise,Own work
-art/pictures/cathedral_glass/shop/,"Panels, fragments, cartoons and sheet glass for the glazier's workshop and gallery, drawn by tools/cathedral/glass_workshop.py",Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_glass_*.ogg,"Cutting, painting, leading and setting glass, made by tools/audio/cathedral_glass.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_cathedral_glass_kiln.ogg,"The glazier's kiln, made by tools/audio/cathedral_glass.py",Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_nave_*.ogg,Sounds of the cathedral's nave made by tools/audio/cathedral_nave.py,Made for Skyrise,Skyrise,Own work
@@ -5383,18 +5334,10 @@ art/sounds/loop_cathedral_pipes_cast.ogg,Made by tools/audio/cathedral_pipes.py,
 art/sounds/loop_cathedral_pipes_fire.ogg,Made by tools/audio/cathedral_pipes.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_cathedral_pipes_principal.ogg,Made by tools/audio/cathedral_pipes.py,Made for Skyrise,Skyrise,Own work
 art/models/cathedral/roof_*.glb,"Roof timbers, treadwheel, niche, bosses, carved beasts, gulls, bat and owl, modeled by tools/cathedral/roof_models.py",Made for Skyrise,Skyrise,Own work
-art/materials/cathedral_roof_bat.tres,Plain material for the cathedral roof and attic,Made for Skyrise,Skyrise,Own work
 art/materials/cathedral_roof_boards.tres,Plain material for the cathedral roof and attic,Made for Skyrise,Skyrise,Own work
 art/materials/cathedral_roof_chalk.tres,Plain material for the cathedral roof and attic,Made for Skyrise,Skyrise,Own work
-art/materials/cathedral_roof_dark.tres,Plain material for the cathedral roof and attic,Made for Skyrise,Skyrise,Own work
-art/materials/cathedral_roof_gray.tres,Plain material for the cathedral roof and attic,Made for Skyrise,Skyrise,Own work
-art/materials/cathedral_roof_owl.tres,Plain material for the cathedral roof and attic,Made for Skyrise,Skyrise,Own work
-art/materials/cathedral_roof_pale.tres,Plain material for the cathedral roof and attic,Made for Skyrise,Skyrise,Own work
 art/materials/cathedral_roof_rope.tres,Plain material for the cathedral roof and attic,Made for Skyrise,Skyrise,Own work
-art/materials/cathedral_roof_white.tres,Plain material for the cathedral roof and attic,Made for Skyrise,Skyrise,Own work
-art/materials/cathedral_roof_yellow.tres,Plain material for the cathedral roof and attic,Made for Skyrise,Skyrise,Own work
 art/materials/cathedral_roof_zinc.tres,Plain material for the cathedral roof and attic,Made for Skyrise,Skyrise,Own work
-art/sounds/cathedral_roof_bat.ogg,"Bat, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_roof_block.ogg,"Block, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_roof_brush.ogg,"Brush, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_roof_chain.ogg,"Chain, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
@@ -5403,18 +5346,10 @@ art/sounds/cathedral_roof_chisel_0.ogg,"Chisel, made by tools/audio/cathedral_ro
 art/sounds/cathedral_roof_chisel_1.ogg,"Chisel, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_roof_chisel_2.ogg,"Chisel, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_roof_done.ogg,"Done, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
-art/sounds/cathedral_roof_door.ogg,"Door, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
-art/sounds/cathedral_roof_gull_0.ogg,"Gull, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
-art/sounds/cathedral_roof_gull_1.ogg,"Gull, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
-art/sounds/cathedral_roof_gull_feet.ogg,"Gull feet, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_roof_gurgle.ogg,"Gurgle, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
-art/sounds/cathedral_roof_gust.ogg,"Gust, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
-art/sounds/cathedral_roof_knock.ogg,"Knock, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_roof_leaves.ogg,"Leaves, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_roof_lid.ogg,"Lid, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_roof_match.ogg,"Match, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
-art/sounds/cathedral_roof_owl.ogg,"Owl, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
-art/sounds/cathedral_roof_pat.ogg,"Pat, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_roof_pawl.ogg,"Pawl, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_roof_peg.ogg,"Peg, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_roof_petals.ogg,"Petals, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
@@ -5426,66 +5361,36 @@ art/sounds/cathedral_roof_pump.ogg,"Pump, made by tools/audio/cathedral_roof.py"
 art/sounds/cathedral_roof_scratch.ogg,"Scratch, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_roof_set.ogg,"Set, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_roof_sip.ogg,"Sip, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
-art/sounds/cathedral_roof_string.ogg,"String, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_roof_tool.ogg,"Tool, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_roof_tread.ogg,"Tread, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_roof_trolley.ogg,"Trolley, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_cathedral_roof_attic.ogg,"Attic, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_cathedral_roof_draft.ogg,"Draft, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_cathedral_roof_grind.ogg,"Grind, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
-art/sounds/loop_cathedral_roof_hammock.ogg,"Hammock, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_cathedral_roof_kettle.ogg,"Kettle, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
-art/sounds/loop_cathedral_roof_kite.ogg,"Kite, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_cathedral_roof_rasp.ogg,"Rasp, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_cathedral_roof_scribe.ogg,"Scribe, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_cathedral_roof_spout.ogg,"Spout, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_cathedral_roof_static.ogg,"Static, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_cathedral_roof_stone.ogg,"Stone, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
-art/sounds/loop_cathedral_roof_tolling.ogg,"Tolling, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_cathedral_roof_vane.ogg,"Vane, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_cathedral_roof_waltz.ogg,"Waltz, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_cathedral_roof_wheel.ogg,"Wheel, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_cathedral_roof_wind.ogg,"Wind, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
 art/voices/cathedral_roof/,"Sea forecast on the attic radio, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
-art/pictures/cathedral_school_leaves/creatures_0.jpg,"Leaf from a Psalter and Prayerbook: Putto Picking Strawberries (verso), Germany, Hildesheim (?), 16th century, c. 1524",https://clevelandart.org/art/2022.101.b,Cleveland Museum of Art,CC0
-art/pictures/cathedral_school_leaves/creatures_1.jpg,"Leaf from a Psalter and Prayerbook: Rabbits Dancing (recto), Germany, Hildesheim (?), 16th century, c. 1524",https://clevelandart.org/art/2022.101.a,Cleveland Museum of Art,CC0
-art/pictures/cathedral_school_leaves/creatures_2.jpg,"Leaf from a Psalter and Prayerbook: Ornamental Border with Carnations, a Thistle, and a Cook Ladling Soup (verso), Germany, Hildesheim(?), 16th century, c. 1524",https://clevelandart.org/art/1999.136.b,Cleveland Museum of Art,CC0
-art/pictures/cathedral_school_leaves/creatures_3.jpg,"Leaf from a Psalter and Prayerbook: Ornamental Border with Pea Vines and a Girl Kneading Bread (recto), Germany, Hildesheim(?), 16th century, c. 1524",https://clevelandart.org/art/1999.136.a,Cleveland Museum of Art,CC0
-art/pictures/cathedral_school_leaves/creatures_4.jpg,"Leaf from a Psalter and Prayerbook: Calendar Page with Peasant (verso), Germany, Hildesheim (?), 16th century, c. 1524",https://clevelandart.org/art/2011.67.b,Cleveland Museum of Art,CC0
-art/pictures/cathedral_school_leaves/creatures_5.jpg,"Leaf from a Psalter and Prayerbook: Calendar Page with Labors (recto), Germany, Hildesheim (?), 16th century, c. 1524",https://clevelandart.org/art/2011.67.a,Cleveland Museum of Art,CC0
-art/pictures/cathedral_school_leaves/hours_0.jpg,"Leaf from a Book of Hours: Calendar Page for June (verso), France, Rouen, c. 1510",https://clevelandart.org/art/2011.65.b,Cleveland Museum of Art,CC0
-art/pictures/cathedral_school_leaves/hours_1.jpg,"Leaf from a Book of Hours: Calendar Page for May (recto), France, Rouen, c. 1510",https://clevelandart.org/art/2011.65.a,Cleveland Museum of Art,CC0
-art/pictures/cathedral_school_leaves/hours_2.jpg,"Leaf from a Book of Hours: Ape Fishing (verso), France, Paris or Rouen, 16th century, c. 1500–1510",https://clevelandart.org/art/2006.13.b,Cleveland Museum of Art,CC0
-art/pictures/cathedral_school_leaves/hours_3.jpg,"Leaf from a Book of Hours: Initial D, England, early 15th century, c. 1400",https://clevelandart.org/art/2006.10,Cleveland Museum of Art,CC0
-art/pictures/cathedral_school_leaves/hours_4.jpg,"Leaf from a Book of Hours: Text (verso), France, Paris, c. 1415",https://clevelandart.org/art/2014.21.b,Cleveland Museum of Art,CC0
-art/pictures/cathedral_school_leaves/hours_5.jpg,"Leaf from a Book of Hours: Decorated Initial D[eus] with Foliated Border (Opening of Terce: Hours of the Holy Spirit), Flanders, Ghent?, 15th century, 1430s",https://clevelandart.org/art/2005.205,Cleveland Museum of Art,CC0
 art/pictures/cathedral_school_leaves/chant_0.jpg,"Leaf from an Antiphonary: Text (verso), Italy, c. 1475",https://clevelandart.org/art/2022.134.b,Cleveland Museum of Art,CC0
 art/pictures/cathedral_school_leaves/chant_1.jpg,"Leaf from an Antiphonary: Floral Initial (recto), Italy, c. 1475",https://clevelandart.org/art/2022.134.a,Cleveland Museum of Art,CC0
 art/pictures/cathedral_school_leaves/chant_2.jpg,"Leaf from a Gradual with Music (verso), Northern Italy, 15th century, c. 1420–1450",https://clevelandart.org/art/1999.132.b,Cleveland Museum of Art,CC0
 art/pictures/cathedral_school_leaves/chant_3.jpg,"Leaf from an Antiphonary: Music (verso), Italy, Tuscany, early 1300s",https://clevelandart.org/art/1953.285.b,Cleveland Museum of Art,CC0
 art/pictures/cathedral_school_leaves/chant_4.jpg,"Leaf from an Antiphonary: Text (verso), Germany, possibly Augsburg, c. 1480",https://clevelandart.org/art/2014.25.b,Cleveland Museum of Art,CC0
 art/pictures/cathedral_school_leaves/chant_5.jpg,"Leaf from a Gradual: Decorated Initial (verso), Italy, Ferrara, 15th century, c. 1480",https://clevelandart.org/art/1927.425.2.b,Cleveland Museum of Art,CC0
-art/pictures/cathedral_school_leaves/oldest_0.jpg,"Bifolium Excised from a Carolingian Gradual (verso), Germany or Northeastern France, 9th century, c. 830–860",https://clevelandart.org/art/1933.446.b,Cleveland Museum of Art,CC0
-art/pictures/cathedral_school_leaves/oldest_1.jpg,"Bifolium Excised from a Carolingian Gradual (recto), Germany or Northeastern France, 9th century, c. 830–60",https://clevelandart.org/art/1933.446.a,Cleveland Museum of Art,CC0
-art/pictures/cathedral_school_leaves/oldest_2.jpg,"Single Leaf: Table of Consanguinity, England, c. 1200",https://clevelandart.org/art/1924.429,Cleveland Museum of Art,CC0
-art/pictures/cathedral_school_leaves/oldest_3.jpg,"Title Page of Abbot Berno's ""Tonarius:""  Initial D[omino], Germany, Abbey of Reichenau, 11th century, c.1030",https://clevelandart.org/art/1952.88,Cleveland Museum of Art,CC0
 art/fonts/cathedral_school_black.ttf,UnifrakturMaguntia,https://fonts.google.com/specimen/UnifrakturMaguntia,"j. ""mach"" wust and Peter Wiegel",SIL OFL 1.1
 art/textures/cathedral_school_sky/earth.jpg,An old globe drawn by tools/cathedral/school_globes.py over the penthouse globe's map,https://www.naturalearthdata.com/,Natural Earth and Skyrise,Public domain
 art/textures/cathedral_school_sky/sky.png,A globe of the stars drawn by tools/cathedral/school_globes.py,http://tdc-www.harvard.edu/catalogs/bsc5.html,Yale Bright Star Catalogue and Skyrise,Public domain
 art/models/cathedral_school/,Sea birds and old instruments made by tools/cathedral/school_models.py,Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_school_*.ogg,"Bells, voices of the choir, paper, chalk and other small sounds made by tools/audio/cathedral_school.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_cathedral_school_*.ogg,"Serpent, viol, hurdy-gurdy, fire and other steady sounds made by tools/audio/cathedral_school.py",Made for Skyrise,Skyrise,Own work
-art/models/cathedral/transept_*.glb,"Parclose screen, listening booth, altar, Maren's seven emblems, her statue, votive ships and the clock's case and boats, from tools/cathedral/transept_models.py",Made for Skyrise,Skyrise,Own work
-art/pictures/cathedral_transept/brass_*.png,"Six brasses, drawn by tools/cathedral/transept_art.py",Made for Skyrise,Skyrise,Own work
-art/pictures/cathedral_transept/clock_*.jpg,"The astronomical clock's dials and harbor, drawn by tools/cathedral/transept_art.py",Made for Skyrise,Skyrise,Own work
 art/pictures/cathedral_transept/dais.jpg,"The ring under the pendulum, drawn by tools/cathedral/transept_art.py",Made for Skyrise,Skyrise,Own work
-art/pictures/cathedral_transept/plan_1.jpg,"The island of Sund, drawn by tools/cathedral/transept_art.py",Made for Skyrise,Skyrise,Own work
-art/pictures/cathedral_transept/plan_2.jpg,"A pier taken apart. The engraving is from Dictionnaire raisonné de l'architecture française volume 4 (1859), with notes added by tools/cathedral/transept_art.py",https://www.gutenberg.org/ebooks/30784,Eugène Viollet-le-Duc,Public domain
-art/pictures/cathedral_transept/plan_3.jpg,"The crates, drawn by tools/cathedral/transept_art.py",Made for Skyrise,Skyrise,Own work
-art/pictures/cathedral_transept/plan_4.jpg,"The steamer, drawn by tools/cathedral/transept_art.py",Made for Skyrise,Skyrise,Own work
-art/pictures/cathedral_transept/plan_5.jpg,"A lifting engine. The engraving is from Dictionnaire raisonné de l'architecture française volume 5 (1861), with notes added by tools/cathedral/transept_art.py",https://www.gutenberg.org/ebooks/30785,Eugène Viollet-le-Duc,Public domain
-art/pictures/cathedral_transept/plan_6.jpg,"Vault ribs. The engravings are from Dictionnaire raisonné de l'architecture française volume 4 (1859), with notes added by tools/cathedral/transept_art.py",https://www.gutenberg.org/ebooks/30784,Eugène Viollet-le-Duc,Public domain
-art/pictures/cathedral_transept/plan_7.jpg,"One bay of the transept, drawn by tools/cathedral/transept_art.py",Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_transept_*.ogg,"The transept's sounds, from tools/audio/cathedral_transept.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_cathedral_transept_*.ogg,"The transept's repeating sounds, from tools/audio/cathedral_transept.py",Made for Skyrise,Skyrise,Own work
 art/voices/cathedral_transept/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
@@ -6774,3 +6679,257 @@ art/models/cathedral_transept_ship_great/,Dutch Ship Large 02,https://polyhaven.
 art/models/cathedral_transept_ship_small/,Ship Pinnace,https://polyhaven.com/a/ship_pinnace,James Ray Cock and Rico Cilliers and Nicolò Zubbini and Yann Kervran,CC0
 art/models/cathedral_treasury_paul/,Saint Paul the Apostle,https://sketchfab.com/3d-models/2195c3c0b9a140628e938ddb146d00ca,Virtual Museums of Małopolska,CC0
 art/models/cathedral_nave_dove/,Голубь римский белый | Dove Roman white,https://sketchfab.com/3d-models/cc36e7c5445a4270b301f7ef938e671a,darwinmuseum.ru,CC0
+art/pictures/cathedral_bells/chime.jpg,"Winslow Homer, “Chime of Thirteen Bells for Christ Church, Cambridge”, 1860",https://clevelandart.org/art/1942.1460,Winslow Homer; Cleveland Museum of Art,CC0
+art/pictures/cathedral_bells/shepherds.jpg,"Rembrandt, “The Angel Appearing to the Shepherds”, 1634",https://www.artic.edu/artworks/29062,Rembrandt van Rijn; Art Institute of Chicago,CC0
+art/models/cathedral_choir_figures/#crucifix,“Crucified Christ” from St. Jadwiga’s hospital,https://sketchfab.com/3d-models/d2404e52b2d144e18f0621903c98c06a,Virtual Museums of Małopolska,CC0
+art/models/cathedral_choir_figures/#peter,Saint Peter,https://sketchfab.com/3d-models/9e6b4da152f64fa1b4b0613a57318751,Virtual Museums of Małopolska,CC0
+art/models/cathedral_choir_figures/#paul,Saint Paul the Apostle,https://sketchfab.com/3d-models/2195c3c0b9a140628e938ddb146d00ca,Virtual Museums of Małopolska,CC0
+art/models/cathedral_choir_carvings/#pelican,Pelikan,https://sketchfab.com/3d-models/2dacd4859d1541a298b8e2ec0f227fbc,noe-3d.at,CC0
+art/models/cathedral_choir_carvings/#dove,Голубь римский белый | Dove Roman white,https://sketchfab.com/3d-models/cc36e7c5445a4270b301f7ef938e671a,darwinmuseum.ru,CC0
+art/models/cathedral_choir_carvings/#raven,Common raven,https://sketchfab.com/3d-models/ec9c0ac738fd4495af334ea2092e8d89,Virtual Museums of Małopolska,CC0
+art/models/cathedral_choir_carvings/#eagle,Golden eagle,https://sketchfab.com/3d-models/dd0552b1f93b441cbdd626a5b2abebbf,Virtual Museums of Małopolska,CC0
+art/models/cathedral_choir_carvings/#lion,"Lion Statuette, c. 1200",https://sketchfab.com/3d-models/96becab79a604f3a97cbb0a70e55f9b1,Minneapolis Institute of Art,CC0
+art/models/cathedral_choir_carvings/#ox,A lying ox with a wreath of flowers,https://sketchfab.com/3d-models/6433df4aee6944b68769f8f407683205,Virtual Museums of Małopolska,CC0
+art/models/cathedral_choir_carvings/#angel,"Carving, Ivory Putto",https://sketchfab.com/3d-models/090a6b6300d54fb688814c1c4ed04d75,The Hunt Museum,CC0
+art/models/cathedral_choir_carvings/#whale,bronze_whale_statue,https://polyhaven.com/a/bronze_whale_statue,Tina,CC0
+art/models/cathedral_choir_carvings/#fish,Fish-shaped besamin box,https://sketchfab.com/3d-models/e1c73c6804604c19bb5de01a0d8cec62,Virtual Museums of Małopolska,CC0
+art/models/cathedral_choir_carvings/#hart,Stag Table Ornament,https://sketchfab.com/3d-models/41f0bbfbb0e34b9e853239a6d2d16716,The Hunt Museum,CC0
+art/models/cathedral_choir_carvings/#elephant,carved_wooden_elephant,https://polyhaven.com/a/carved_wooden_elephant,Greg Zaal,CC0
+art/models/cathedral_choir_carvings/#cherub,Putto head,https://sketchfab.com/3d-models/a4d8226a7bb24dffa1a8cabff861068a,Virtual Museums of Małopolska,CC0
+art/models/cathedral_choir_carvings/#cherub_wings,Putto head,https://sketchfab.com/3d-models/9f856f8c2b06423d8d4f7313dbb856b1,Virtual Museums of Małopolska,CC0
+art/models/cathedral_choir_carvings/#david,Sculpture “King David”?,https://sketchfab.com/3d-models/8d1cdd7ef6c04732ba5596cc06375939,Virtual Museums of Małopolska,CC0
+art/models/cathedral_choir_carvings/#leaves,"Relief with a Floral Decoration, c. 1700",https://sketchfab.com/3d-models/f00af376b5214281b66b848fc4978d5f,Minneapolis Institute of Art,CC0
+art/models/cathedral_choir_carvings/#baptist,Abbeyknockmoy - Carved Head - John the Baptist,https://sketchfab.com/3d-models/7e47e2cff08f48ef95dd36bde2f1d812,galway3d,CC0
+art/textures/cathedral_choir/altarpiece.webp,"Virgin and Child with Saints, about 1320 (1961.40), the high altar's altarpiece, cropped by tools/cathedral/choir_art.py",https://clevelandart.org/art/1961.40,Ugolino di Nerio; Cleveland Museum of Art,CC0
+art/textures/cathedral_choir/frontal.webp,"Embroidered Front of an Altar, 1600s-1700s (1916.901), the high altar's frontal, lengthened by tools/cathedral/choir_art.py",https://clevelandart.org/art/1916.901,"Italy or Spain, unknown; Cleveland Museum of Art",CC0
+art/textures/cathedral_choir/page.webp,"The pages of the part books, drawn by tools/cathedral/choir_art.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_choir_*.ogg,"The choir's seats, pages, water, cloth and candles, made by tools/audio/cathedral_choir.py",Made for Skyrise,Skyrise,Own work
+tools/audio/cathedral_choir_music.abc,"Four hymn tunes in four parts: Tallis's Canon, Song 13, Adeste Fideles and Conditor alme siderum",https://openhymnal.org,"Thomas Tallis, Orlando Gibbons, John F. Wade and others; Open Hymnal Project",Public domain
+data/cathedral/choir_pieces.json,"The words of the hymns the choir sings and when each note falls, written by tools/audio/cathedral_choir.py",https://openhymnal.org,"Thomas Ken, Andrew Reed, John F. Wade, Frederick Oakeley, J. M. Neale",Public domain
+data/documents/cathedral_choir.json,"Psalms 100, 121 and 134 from the King James Bible (Project Gutenberg 10), and the choir's own notes, written for Skyrise",https://www.gutenberg.org/ebooks/10,King James Bible; Skyrise,Public domain; own work
+data/documents/cathedral_choir.json#evensong,"Magnificat and Nunc dimittis from the Book of Common Prayer, 1662",https://www.eskimo.com/~lhowell/bcp1662/daily/evening.html,Book of Common Prayer,Public domain
+art/models/cathedral/choir_*.glb,"Stalls, screen, lectern, altar rail, throne, altar, tabernacle, frame of the altarpiece, credence table, loudspeakers, candle stand and lamp, carved by tools/cathedral/choir_models.py",Made for Skyrise,Skyrise,Own work
+art/materials/cathedral_choir_*.tres,"Gilt, gold leaf, wax, leaf, petal, berry, ruby, blue, cloth, the altarpiece's panels and worn oak for the choir",Made for Skyrise,Skyrise,Own work
+art/textures/cathedral_cloister/apostles.webp,"Christ and the twelve apostles, thirteen hand-colored woodcuts after Lucas Cranach the Elder, 1563 or 1564 (2017.277.1 and .3 to .14)",https://www.clevelandart.org/art/2017.277,"After Lucas Cranach the Elder, Cleveland Museum of Art",CC0
+art/textures/cathedral_cloister/prints.webp,"Three engravings: The Annunciation, The Nativity and The Censer",https://www.artic.edu/artworks/62567 https://www.artic.edu/artworks/82190 https://www.artic.edu/artworks/86268,"Martin Schongauer, Art Institute of Chicago",CC0
+art/textures/cathedral_cloister/hours.webp,"Eight pages of the Hours of Queen Isabella the Catholic, about 1500 (folios 14v, 15r, 126v, 127r, 131v, 132r, 257v and 258r)",https://www.clevelandart.org/art/1963.256,"Master of the First Prayerbook of Maximilian, Cleveland Museum of Art",CC0
+art/models/cathedral/cloister_*.glb,"Arcades, stalls, vault, screen, well, pedestal, lectern, thurible, cruets, altar bread irons, stoles and picture frames, made by tools/cathedral/cloister_stone.py and cloister_things.py",Made for Skyrise,Skyrise,Own work
+art/models/cathedral_crypt_arden/,"Tomb figure of a bishop, from a scan of a statue of Saint Nicholas, laid down by tools/cathedral/crypt_scans.py",https://sketchfab.com/3d-models/064ebb4ccf0a4a22b09a63c93ce9925d,Virtual Museums of Małopolska,CC0
+art/models/cathedral_crypt_arden/,"The figure's praying hands, from a scan of Our Lady of Sorrows",https://sketchfab.com/3d-models/e601c914626e422c83ca161bb300b0f0,Virtual Museums of Małopolska,CC0
+art/models/cathedral_crypt_wray/,"Tomb figure of a bishop, from a scan of a statue of Saint Ulrich of Augsburg",https://sketchfab.com/3d-models/7060550e6640460aa1b525f411acee7e,noe-3d.at,CC0
+art/models/cathedral_crypt_lisle/,"Tomb figure of a bishop, from a scan of a statue of Saint Stanislaus",https://sketchfab.com/3d-models/b558c99bb6c442dfb1cf23419d45a73c,Virtual Museums of Małopolska,CC0
+art/models/cathedral_crypt_margaret/,"Tomb figure of a woman at prayer, from a scan of Our Lady of Sorrows",https://sketchfab.com/3d-models/e601c914626e422c83ca161bb300b0f0,Virtual Museums of Małopolska,CC0
+art/models/cathedral_crypt_peter/,"Statue of Saint Peter, thinned from a scan",https://sketchfab.com/3d-models/9e6b4da152f64fa1b4b0613a57318751,Virtual Museums of Małopolska,CC0
+art/models/cathedral_crypt_crucifix/,"Crucifix from Saint Jadwiga's hospital, thinned from a scan",https://sketchfab.com/3d-models/d2404e52b2d144e18f0621903c98c06a,Virtual Museums of Małopolska,CC0
+art/models/cathedral_crypt_saints/,"Panel of six saints from the Kilconnell tomb, thinned from a scan",https://sketchfab.com/3d-models/7101a4527e6747c0b05c057460d8c4be,galway3d,CC0
+art/models/cathedral_crypt_altar_cross/,"Altar cross, thinned from a scan and gilded",https://sketchfab.com/3d-models/c394785cdb6f4a01b4e804bd7c307ec9,Virtual Museums of Małopolska,CC0
+art/models/cathedral_crypt_shell/,"Scallop shell (Argopecten gibbus, PRI 50125), thinned from a scan",https://sketchfab.com/3d-models/cc6dd7a13bda448e842a8d801fc3a759,Digital Atlas of Ancient Life,CC0
+art/models/cathedral_crypt_ewer/,"brass_vase_04, with smaller textures",https://polyhaven.com/a/brass_vase_04,Rico Cilliers,CC0
+art/models/cathedral_crypt/,"The crypt's vault ends, tomb chests, altar, niche, font, basin and frames, cut by tools/cathedral/crypt_models.py",Made for Skyrise,Skyrise,Own work
+art/materials/cathedral_crypt_linen.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/pictures/cathedral_crypt/baptism.jpg,The Baptism of Christ (about 1508 to 1519),https://www.nga.gov/artworks/46124,Juan de Flandes,CC0
+art/pictures/cathedral_crypt/calling.jpg,The Calling of the Apostles Peter and Andrew (1308 to 1311),https://www.nga.gov/artworks/282,Duccio di Buoninsegna,CC0
+art/pictures/cathedral_crypt/draught.jpg,The Miraculous Draught of Fishes (1545),https://www.nga.gov/artworks/96688,Jacopo Bassano,CC0
+art/pictures/cathedral_crypt/keys.jpg,Christ Making Saint Peter Head of the Church (about 1567),https://www.nga.gov/artworks/7357,Diana Scultori after Raphael,CC0
+art/pictures/cathedral_crypt/prison.jpg,Saint Peter Delivered from Prison by an Angel,https://www.nga.gov/artworks/54323,Philip Galle after Jan van der Straet,CC0
+art/pictures/cathedral_crypt/water.jpg,Saint Peter Walking on the Water (1525),https://www.nga.gov/artworks/30616,Dirk Jacobsz Vellert,CC0
+art/pictures/cathedral_crypt/peter.jpg,Saint Peter (about 1616 to 1618),https://www.nga.gov/artworks/46056,Studio of Peter Paul Rubens,CC0
+art/pictures/cathedral_crypt/lazarus.jpg,The Raising of Lazarus (mid 1490s),https://www.nga.gov/artworks/1163,Benozzo Gozzoli,CC0
+art/pictures/cathedral_crypt/frontal.jpg,"Altar Frontal, brocade of silk and metal (1700s), trimmed",https://www.clevelandart.org/art/1916.1447,"Unknown weaver, Russia",CC0
+art/sounds/cathedral_crypt_chain.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_crypt_out.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/pictures/cathedral_glass/aisle_1.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Sainte-Marie-des-Batignolles Vitrail Annonciation 1 29102018",https://commons.wikimedia.org/wiki/File:Sainte-Marie-des-Batignolles_Vitrail_Annonciation_1_29102018.jpg,Vassil,CC0
+art/pictures/cathedral_glass/aisle_2.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Jeumont (Nord, Fr) Église St.Martin, vitrail 01 La nativité","https://commons.wikimedia.org/wiki/File:Jeumont_(Nord,_Fr)_Église_St.Martin,_vitrail_01_La_nativité.JPG",Havang(nl),CC0
+art/pictures/cathedral_glass/aisle_3.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Sainte-Marie-des-Batignolles Vitrail Adoration des Mages 1 29102018",https://commons.wikimedia.org/wiki/File:Sainte-Marie-des-Batignolles_Vitrail_Adoration_des_Mages_1_29102018.jpg,Vassil,CC0
+art/pictures/cathedral_glass/aisle_4.jpg and shop/fragments.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Irissarry (Pyr-Atl, Fr) vitrail, baptême du Christ","https://commons.wikimedia.org/wiki/File:Irissarry_(Pyr-Atl,_Fr)_vitrail,_baptême_du_Christ.JPG",Havang(nl),CC0
+art/pictures/cathedral_glass/aisle_5.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Vitrail peche miraculeuse Saint-Pierre Marsilly Charente-Maritime-2",https://commons.wikimedia.org/wiki/File:Vitrail_peche_miraculeuse_Saint-Pierre_Marsilly_Charente-Maritime-2.jpg,Jebulon,CC0
+art/pictures/cathedral_glass/aisle_6.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Jeumont (Nord, Fr) Église St.Martin, vitrail 11 Multiplication des pains","https://commons.wikimedia.org/wiki/File:Jeumont_(Nord,_Fr)_Église_St.Martin,_vitrail_11_Multiplication_des_pains.JPG",Havang(nl),CC0
+art/pictures/cathedral_glass/aisle_7.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: NevernChurchStainedGlassH1b",https://commons.wikimedia.org/wiki/File:NevernChurchStainedGlassH1b.jpg,Helge Klaus Rieder,CC0
+art/pictures/cathedral_glass/aisle_8.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Jeumont (Nord, Fr) Église St.Martin, vitrail 08 La cène","https://commons.wikimedia.org/wiki/File:Jeumont_(Nord,_Fr)_Église_St.Martin,_vitrail_08_La_cène.JPG",Havang(nl),CC0
+art/pictures/cathedral_glass/aisle_9.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Mary and John at the cross, St. Paul's Episcopal Church, Selma, Alabama",https://tile.loc.gov/storage-services/service/pnp/highsm/07200/07279v.jpg,"Carol M. Highsmith, Library of Congress",No known restrictions on publication (Library of Congress)
+art/pictures/cathedral_glass/aisle_9.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Christ on the cross, St. Paul's Episcopal Church, Selma, Alabama",https://tile.loc.gov/storage-services/service/pnp/highsm/07200/07280v.jpg,"Carol M. Highsmith, Library of Congress",No known restrictions on publication (Library of Congress)
+art/pictures/cathedral_glass/aisle_10.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Christ and Mary Magdalene in the garden, by Tiffany, St. Paul's Episcopal Church, Selma, Alabama",https://tile.loc.gov/storage-services/service/pnp/highsm/07200/07263v.jpg,"Carol M. Highsmith, Library of Congress",No known restrictions on publication (Library of Congress)
+art/pictures/cathedral_glass/east_aisle.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: The Ascension, by J. & R. Lamb Studios, First Presbyterian Church, Orange, Texas",https://tile.loc.gov/storage-services/service/pnp/highsm/26500/26594v.jpg,"Carol M. Highsmith, Library of Congress",No known restrictions on publication (Library of Congress)
+art/pictures/cathedral_glass/chapel_1.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Dinant Collegiale 270510 Vitrail 01",https://commons.wikimedia.org/wiki/File:Dinant_Collegiale_270510_Vitrail_01.jpg,Vassil,CC0
+art/pictures/cathedral_glass/chapel_2.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Arche Noé Vaisseau Eglise",https://commons.wikimedia.org/wiki/File:Arche_Noé_Vaisseau_Eglise.jpg,Jebulon,CC0
+art/pictures/cathedral_glass/chapel_3.jpg and shop/fragments.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Jacob Returning to Canaan, North Netherlands, about 1525",https://openaccess-cdn.clevelandart.org/1951.336/1951.336_print.jpg,Cleveland Museum of Art,CC0
+art/pictures/cathedral_glass/chapel_4.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Moses, St. Luke's Church, Smithfield, Virginia",https://tile.loc.gov/storage-services/service/pnp/highsm/61500/61532v.jpg,"Carol M. Highsmith, Library of Congress",No known restrictions on publication (Library of Congress)
+art/pictures/cathedral_glass/chapel_4.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Isaiah, St. Luke's Church, Smithfield, Virginia",https://tile.loc.gov/storage-services/service/pnp/highsm/61500/61526v.jpg,"Carol M. Highsmith, Library of Congress",No known restrictions on publication (Library of Congress)
+art/pictures/cathedral_glass/chapel_5.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: David, St. Luke's Church, Smithfield, Virginia",https://tile.loc.gov/storage-services/service/pnp/highsm/61500/61527v.jpg,"Carol M. Highsmith, Library of Congress",No known restrictions on publication (Library of Congress)
+art/pictures/cathedral_glass/chapel_5.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Zechariah, St. Luke's Church, Smithfield, Virginia",https://tile.loc.gov/storage-services/service/pnp/highsm/61500/61525v.jpg,"Carol M. Highsmith, Library of Congress",No known restrictions on publication (Library of Congress)
+art/pictures/cathedral_glass/high_5.jpg and rose.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Maroilles (Nord, Fr) église vitrail 12 apôtres 09","https://commons.wikimedia.org/wiki/File:Maroilles_(Nord,_Fr)_église_vitrail_12_apôtres_09.JPG",Havang(nl),CC0
+art/pictures/cathedral_glass/high_8.jpg and rose.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Maroilles (Nord, Fr) église vitrail 12 apôtres 08","https://commons.wikimedia.org/wiki/File:Maroilles_(Nord,_Fr)_église_vitrail_12_apôtres_08.jpg",Havang(nl),CC0
+art/pictures/cathedral_glass/high_6.jpg and rose.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Maroilles (Nord, Fr) église vitrail 12 apôtres 10","https://commons.wikimedia.org/wiki/File:Maroilles_(Nord,_Fr)_église_vitrail_12_apôtres_10.jpg",Havang(nl),CC0
+art/pictures/cathedral_glass/high_1.jpg and rose.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Maroilles (Nord, Fr) église vitrail 12 apôtres 12","https://commons.wikimedia.org/wiki/File:Maroilles_(Nord,_Fr)_église_vitrail_12_apôtres_12.jpg",Havang(nl),CC0
+art/pictures/cathedral_glass/high_10.jpg and rose.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Maroilles (Nord, Fr) église vitrail 12 apôtres 01","https://commons.wikimedia.org/wiki/File:Maroilles_(Nord,_Fr)_église_vitrail_12_apôtres_01.jpg",Havang(nl),CC0
+art/pictures/cathedral_glass/high_3.jpg and rose.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Maroilles (Nord, Fr) église vitrail 12 apôtres 11","https://commons.wikimedia.org/wiki/File:Maroilles_(Nord,_Fr)_église_vitrail_12_apôtres_11.jpg",Havang(nl),CC0
+art/pictures/cathedral_glass/rose.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Maroilles (Nord, Fr) église vitrail 12 apôtres 04","https://commons.wikimedia.org/wiki/File:Maroilles_(Nord,_Fr)_église_vitrail_12_apôtres_04.jpg",Havang(nl),CC0
+art/pictures/cathedral_glass/high_9.jpg and rose.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Maroilles (Nord, Fr) église vitrail 12 apôtres 05","https://commons.wikimedia.org/wiki/File:Maroilles_(Nord,_Fr)_église_vitrail_12_apôtres_05.jpg",Havang(nl),CC0
+art/pictures/cathedral_glass/high_2.jpg and rose.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Maroilles (Nord, Fr) église vitrail 12 apôtres 02","https://commons.wikimedia.org/wiki/File:Maroilles_(Nord,_Fr)_église_vitrail_12_apôtres_02.jpg",Havang(nl),CC0
+art/pictures/cathedral_glass/east.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Vitrail Rochefort Belgique St Matthieu 18082013",https://commons.wikimedia.org/wiki/File:Vitrail_Rochefort_Belgique_St_Matthieu_18082013.jpg,Vassil,CC0
+art/pictures/cathedral_glass/high_7.jpg and rose.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Maroilles (Nord, Fr) église vitrail 12 apôtres 06","https://commons.wikimedia.org/wiki/File:Maroilles_(Nord,_Fr)_église_vitrail_12_apôtres_06.jpg",Havang(nl),CC0
+art/pictures/cathedral_glass/east.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Vitrail Rochefort Belgique St Marc 18082013",https://commons.wikimedia.org/wiki/File:Vitrail_Rochefort_Belgique_St_Marc_18082013.jpg,Vassil,CC0
+art/pictures/cathedral_glass/rose.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Maroilles (Nord, Fr) église vitrail 12 apôtres 07","https://commons.wikimedia.org/wiki/File:Maroilles_(Nord,_Fr)_église_vitrail_12_apôtres_07.jpg",Havang(nl),CC0
+art/pictures/cathedral_glass/east.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Vitrail Rochefort Belgique St Luc 18082013",https://commons.wikimedia.org/wiki/File:Vitrail_Rochefort_Belgique_St_Luc_18082013.jpg,Vassil,CC0
+art/pictures/cathedral_glass/east.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Vitrail Rochefort Belgique St Jean 18082013",https://commons.wikimedia.org/wiki/File:Vitrail_Rochefort_Belgique_St_Jean_18082013.jpg,Vassil,CC0
+art/pictures/cathedral_glass/high_4.jpg and rose.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Maroilles (Nord, Fr) église vitrail 12 apôtres 03","https://commons.wikimedia.org/wiki/File:Maroilles_(Nord,_Fr)_église_vitrail_12_apôtres_03.jpg",Havang(nl),CC0
+art/pictures/cathedral_glass/east.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Église de Toury, vitraux par Lorin 08","https://commons.wikimedia.org/wiki/File:Église_de_Toury,_vitraux_par_Lorin_08.JPG",Havang(nl),CC0
+art/pictures/cathedral_glass/east.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Dammarie-sur-Saulx (Meuse) église, vitrail 03","https://commons.wikimedia.org/wiki/File:Dammarie-sur-Saulx_(Meuse)_église,_vitrail_03.jpg",Havang(nl),CC0
+art/pictures/cathedral_glass/east.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Saint Thomas, Saint Matthew and Saint James, church in Bretton Woods, New Hampshire",https://tile.loc.gov/storage-services/service/pnp/highsm/18200/18269v.jpg,"Carol M. Highsmith, Library of Congress",No known restrictions on publication (Library of Congress)
+art/pictures/cathedral_glass/east.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Riville (Seine-Mar.) église, vitrail (03)","https://commons.wikimedia.org/wiki/File:Riville_(Seine-Mar.)_église,_vitrail_(03).jpg",Havang(nl),CC0
+art/pictures/cathedral_glass/east.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Christ, St. Paul's Episcopal Church, Selma, Alabama",https://tile.loc.gov/storage-services/service/pnp/highsm/07200/07275v.jpg,"Carol M. Highsmith, Library of Congress",No known restrictions on publication (Library of Congress)
+art/pictures/cathedral_glass/east.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Christ, Neptune Society Columbarium, San Francisco, California",https://tile.loc.gov/storage-services/service/pnp/highsm/16400/16482v.jpg,"Carol M. Highsmith, Library of Congress",No known restrictions on publication (Library of Congress)
+art/pictures/cathedral_glass/north.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Vitraux de l'église de Bressuire 10",https://commons.wikimedia.org/wiki/File:Vitraux_de_l'église_de_Bressuire_10.jpg,FredSeiller,CC0
+art/pictures/cathedral_glass/rose.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Angel, by J. & R. Lamb Studios, First Presbyterian Church, Orange, Texas",https://tile.loc.gov/storage-services/service/pnp/highsm/26500/26572v.jpg,"Carol M. Highsmith, Library of Congress",No known restrictions on publication (Library of Congress)
+art/pictures/cathedral_glass/rose.jpg and shop/hang_angel.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Angel, by J. & R. Lamb Studios, First Presbyterian Church, Orange, Texas",https://tile.loc.gov/storage-services/service/pnp/highsm/26500/26583v.jpg,"Carol M. Highsmith, Library of Congress",No known restrictions on publication (Library of Congress)
+art/pictures/cathedral_glass/rose.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Angel, by J. & R. Lamb Studios, First Presbyterian Church, Orange, Texas",https://tile.loc.gov/storage-services/service/pnp/highsm/26500/26585v.jpg,"Carol M. Highsmith, Library of Congress",No known restrictions on publication (Library of Congress)
+art/pictures/cathedral_glass/shop/roundel.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Chapelle Ste Marie de l'Assomption (Obersteigen) 13",https://commons.wikimedia.org/wiki/File:Chapelle_Ste_Marie_de_l'Assomption_(Obersteigen)_13.jpg,Paralacre,CC0
+art/pictures/cathedral_glass/shop/cartoon_nativity.jpg,"A glazier's drawing: Projet de vitrail pour Granville (fenêtre à deux travées) nativité, D.16211","https://commons.wikimedia.org/wiki/File:Projet_de_vitrail_pour_Granville_(fenêtre_à_deux_travées)_nativité,_D.16211.jpg","Gsell-Laurent, peintre-verrier",CC0
+art/pictures/cathedral_glass/shop/cartoon_supper.jpg,"A glazier's drawing: La Cène, projet de vitrail, D.14638(260)","https://commons.wikimedia.org/wiki/File:La_Cène,_projet_de_vitrail,_D.14638(260).jpg","Gsell, Jean Gaspard Jules ou Johann Caspar Julius (Saint-Gall, 01–08–1814 - Meudon, 04–02–1904), dessinateur",CC0
+art/pictures/cathedral_glass/shop/hang_augustine.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Église Saint-Pierre-Apôtre (6)",https://commons.wikimedia.org/wiki/File:Église_Saint-Pierre-Apôtre_(6).jpg,Guerinf,CC0
+art/pictures/cathedral_glass/shop/hang_family.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Église Saint-Pierre-Apôtre (19)",https://commons.wikimedia.org/wiki/File:Église_Saint-Pierre-Apôtre_(19).jpg,Guerinf,CC0
+art/pictures/cathedral_glass/shop/hang_mary.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Église Saint-Pierre-Apôtre (22)",https://commons.wikimedia.org/wiki/File:Église_Saint-Pierre-Apôtre_(22).jpg,Guerinf,CC0
+art/pictures/cathedral_glass/shop/hang_baptist.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Église Saint-Pierre-Apôtre (20)",https://commons.wikimedia.org/wiki/File:Église_Saint-Pierre-Apôtre_(20).jpg,Guerinf,CC0
+art/pictures/cathedral_glass/shop/fragments.jpg and shop/leoben.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: The Annunciation, from Maria am Waasen in Leoben, Austria, about 1410-20",https://openaccess-cdn.clevelandart.org/2024.171.1/2024.171.1_print.jpg,Cleveland Museum of Art,CC0
+art/pictures/cathedral_glass/shop/fragments.jpg and shop/leoben.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: The Adoration of the Magi, from Maria am Waasen in Leoben, Austria, about 1410-20",https://openaccess-cdn.clevelandart.org/2024.171.2/2024.171.2_print.jpg,Cleveland Museum of Art,CC0
+art/pictures/cathedral_glass/shop/fragments.jpg and shop/round_angel.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Roundel with an Angel Holding a Scroll, France, about 1425-50",https://openaccess-cdn.clevelandart.org/1921.105/1921.105_print.jpg,Cleveland Museum of Art,CC0
+art/pictures/cathedral_glass/shop/fragments.jpg and shop/round_george.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Saint George, England, about 1440-50",https://openaccess-cdn.clevelandart.org/1948.135/1948.135_print.jpg,Cleveland Museum of Art,CC0
+art/pictures/cathedral_glass/shop/fragments.jpg and shop/round_jeremiah.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Jeremiah, England, about 1440-50",https://openaccess-cdn.clevelandart.org/1948.136/1948.136_print.jpg,Cleveland Museum of Art,CC0
+art/pictures/cathedral_glass/shop/fragments.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Saint Catherine with a Kneeling Male Donor, 1400s",https://openaccess-cdn.clevelandart.org/1921.106/1921.106_print.jpg,Cleveland Museum of Art,CC0
+art/pictures/cathedral_glass/shop/fragments.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Crucified Christ, England, about 1480-1500",https://openaccess-cdn.clevelandart.org/1948.131/1948.131_print.jpg,Cleveland Museum of Art,CC0
+art/pictures/cathedral_glass/shop/fragments.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Elijah and the Widow of Zarephath, about 1525",https://openaccess-cdn.clevelandart.org/1951.337/1951.337_print.jpg,Cleveland Museum of Art,CC0
+art/pictures/cathedral_glass/shop/fragments.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: The Judgment of Solomon, about 1530",https://openaccess-cdn.clevelandart.org/1968.188.1/1968.188.1_print.jpg,Cleveland Museum of Art,CC0
+art/pictures/cathedral_glass/shop/fragments.jpg,"Old stained glass, set in by tools/cathedral/glass_photos.py: Christ in the Garden of Gethsemane and The Kiss of Judas, 1522-26",https://openaccess-cdn.clevelandart.org/1940.340/1940.340_print.jpg,Cleveland Museum of Art,CC0
+art/pictures/cathedral_glass/,"The frames, canopies, signs and lattice of the windows, the cartoons and the light they throw, drawn by tools/cathedral/glass_windows.py and glass_workshop.py",Made for Skyrise,Skyrise,Own work
+art/models/cathedral_nave_marble/#madonna,Statue of the Cloister Mother Mary,https://sketchfab.com/3d-models/ff801815f0b2497ab0ca475a2ba273cc,cineg,CC0
+art/models/cathedral_nave_marble/#pieta,Pietà,https://sketchfab.com/3d-models/1e3b55b9180a4cc0873978c4a45f7e33,The Hunt Museum,CC0
+art/models/cathedral_nave_painted/#nativity,Presépio de Estremoz | Merry Christmas,https://sketchfab.com/3d-models/52d0a8d7107f45dd998749d344a2ddeb,Morbase | Museu Virtual,CC0
+art/models/cathedral_nave_painted/#anne,Sculpture “St. Anna” from 16th century,https://sketchfab.com/3d-models/09420c027ba24b9084de7631a39941f8,Virtual Museums of Małopolska,CC0
+art/models/cathedral_nave_painted/#veronica,Saint Veronica,https://sketchfab.com/3d-models/404e75841ed3456aacae757a9fcd085e,Virtual Museums of Małopolska,CC0
+art/pictures/cathedral_nave_stations/01.jpg,"Via Crucis, station 1: Jesus is condemned to death, etching, 1749",https://www.rijksmuseum.nl/en/collection/RP-P-1950-500,Giovanni Domenico Tiepolo,Public domain
+art/pictures/cathedral_nave_stations/02.jpg,"Via Crucis, station 2: Jesus takes up his cross, etching, 1749",https://www.rijksmuseum.nl/en/collection/RP-P-1950-501,Giovanni Domenico Tiepolo,Public domain
+art/pictures/cathedral_nave_stations/03.jpg,"Via Crucis, station 3: Jesus falls the first time, etching, 1749",https://www.rijksmuseum.nl/en/collection/RP-P-1950-502,Giovanni Domenico Tiepolo,Public domain
+art/pictures/cathedral_nave_stations/04.jpg,"Via Crucis, station 4: Jesus meets his mother, etching, 1749",https://www.rijksmuseum.nl/en/collection/RP-P-1950-503,Giovanni Domenico Tiepolo,Public domain
+art/pictures/cathedral_nave_stations/05.jpg,"Via Crucis, station 5: Simon of Cyrene helps to carry the cross, etching, 1749",https://www.rijksmuseum.nl/en/collection/RP-P-1950-504,Giovanni Domenico Tiepolo,Public domain
+art/pictures/cathedral_nave_stations/06.jpg,"Via Crucis, station 6: Veronica wipes the face of Jesus, etching, 1749",https://www.rijksmuseum.nl/en/collection/RP-P-1950-505,Giovanni Domenico Tiepolo,Public domain
+art/pictures/cathedral_nave_stations/07.jpg,"Via Crucis, station 7: Jesus falls the second time, etching, 1749",https://www.rijksmuseum.nl/en/collection/RP-P-1950-506,Giovanni Domenico Tiepolo,Public domain
+art/pictures/cathedral_nave_stations/08.jpg,"Via Crucis, station 8: Jesus speaks to the women of Jerusalem, etching, 1749",https://www.rijksmuseum.nl/en/collection/RP-P-1950-507,Giovanni Domenico Tiepolo,Public domain
+art/pictures/cathedral_nave_stations/09.jpg,"Via Crucis, station 9: Jesus falls the third time, etching, 1749",https://www.rijksmuseum.nl/en/collection/RP-P-1950-508,Giovanni Domenico Tiepolo,Public domain
+art/pictures/cathedral_nave_stations/10.jpg,"Via Crucis, station 10: Jesus is stripped of his garments, etching, 1749",https://www.rijksmuseum.nl/en/collection/RP-P-1950-509,Giovanni Domenico Tiepolo,Public domain
+art/pictures/cathedral_nave_stations/11.jpg,"Via Crucis, station 11: Jesus is nailed to the cross, etching, 1749",https://www.rijksmuseum.nl/en/collection/RP-P-1950-510,Giovanni Domenico Tiepolo,Public domain
+art/pictures/cathedral_nave_stations/12.jpg,"Via Crucis, station 12: Jesus dies on the cross, etching, 1749",https://www.rijksmuseum.nl/en/collection/RP-P-1950-511,Giovanni Domenico Tiepolo,Public domain
+art/pictures/cathedral_nave_stations/13.jpg,"Via Crucis, station 13: Jesus is taken down from the cross, etching, 1749",https://www.rijksmuseum.nl/en/collection/RP-P-1950-512,Giovanni Domenico Tiepolo,Public domain
+art/pictures/cathedral_nave_stations/14.jpg,"Via Crucis, station 14: Jesus is laid in the tomb, etching, 1749",https://www.rijksmuseum.nl/en/collection/RP-P-1950-513,Giovanni Domenico Tiepolo,Public domain
+art/textures/cathedral_nave_marble/,"White marble for the nave's tablets, made paler from art/textures/hotel_marble_white",https://ambientcg.com/view?id=Marble012,Lennart Demes,CC0
+art/models/cathedral_roof_casts/#capital_heart,Half of a twin capital with a motif of hearts,https://sketchfab.com/3d-models/0cadda3714d647939769cd222e53542f,Virtual Museums of Małopolska,CC0
+art/models/cathedral_roof_casts/#capital_knot,Half of a twin capital with interlace,https://sketchfab.com/3d-models/f6091e541dc742d19b2c6401b39fa7bd,Virtual Museums of Małopolska,CC0
+art/models/cathedral_roof_casts/#capital_rose,Half of a twin capital with a rosette motif,https://sketchfab.com/3d-models/489d18a58e0a47d7b17f5d6be2e3ea53,Virtual Museums of Małopolska,CC0
+art/models/cathedral_roof_casts/#capital_tall,Corinthian capital,https://sketchfab.com/3d-models/1b61fd199e744afa9bdb8f46cf843e31,Virtual Museums of Małopolska,CC0
+art/models/cathedral_roof_casts/#cross_head,GA029-179007- Market Cross (B),https://sketchfab.com/3d-models/8a0a8a57c2214b10afc1868c1275cd01,galway3d,CC0
+art/models/cathedral_roof_casts/#david,Sculpture “King David”?,https://sketchfab.com/3d-models/8d1cdd7ef6c04732ba5596cc06375939,Virtual Museums of Małopolska,CC0
+art/models/cathedral_roof_casts/#head_john,Abbeyknockmoy - Carved Head - John the Baptist,https://sketchfab.com/3d-models/7e47e2cff08f48ef95dd36bde2f1d812,galway3d,CC0
+art/models/cathedral_roof_casts/#lady,Attikafigur Alt,https://sketchfab.com/3d-models/e428ca260d614a04b295c50b0d43fee3,noe-3d.at,CC0
+art/models/cathedral_roof_casts/#leaves,"Relief with a Floral Decoration, c. 1700",https://sketchfab.com/3d-models/f00af376b5214281b66b848fc4978d5f,Minneapolis Institute of Art,CC0
+art/models/cathedral_roof_casts/#madonna,Athenry - Medieval Walled Town - Madonna Child,https://sketchfab.com/3d-models/1b19a613767b4cfbb72f1c1b8f2bb32e,galway3d,CC0
+art/models/cathedral_roof_casts/#putto,Putto head,https://sketchfab.com/3d-models/a4d8226a7bb24dffa1a8cabff861068a,Virtual Museums of Małopolska,CC0
+art/models/cathedral_roof_saints/#angel,Grab Albrechtsdorfer,https://sketchfab.com/3d-models/35da9b9d876d4db584ee9b1c472ab5a8,noe-3d.at,CC0
+art/models/cathedral_roof_saints/#benedict,Hl. Benedikt von Nursia,https://sketchfab.com/3d-models/96eadf67a4244051a3115c04149d5951,noe-3d.at,CC0
+art/models/cathedral_roof_saints/#bishop,Hl. Ulrich von Augsburg,https://sketchfab.com/3d-models/7060550e6640460aa1b525f411acee7e,noe-3d.at,CC0
+art/models/cathedral_roof_saints/#lion,Löwe,https://sketchfab.com/3d-models/46eea1a922bd433a935351e7c2eff652,noe-3d.at,CC0
+art/models/cathedral_roof_saints/#lion_head,Löwenkopf,https://sketchfab.com/3d-models/19f2b4025f6c4c4db47214ce0605b866,noe-3d.at,CC0
+art/models/cathedral_roof_saints/#lion_old,Löwe,https://sketchfab.com/3d-models/7b10b7a75d654f9693f68769585b5881,noe-3d.at,CC0
+art/models/cathedral_roof_saints/#paul,Saint Paul the Apostle,https://sketchfab.com/3d-models/2195c3c0b9a140628e938ddb146d00ca,Virtual Museums of Małopolska,CC0
+art/models/cathedral_roof_saints/#peter,Saint Peter,https://sketchfab.com/3d-models/9e6b4da152f64fa1b4b0613a57318751,Virtual Museums of Małopolska,CC0
+art/models/cathedral_roof_store/#candlestick,Candlestick for five candles,https://sketchfab.com/3d-models/922dbb78547c4c7291a1b8674761d71b,Virtual Museums of Małopolska,CC0
+art/models/cathedral_roof_store/#chest,Furriers' guild chest in Myślenice,https://sketchfab.com/3d-models/097a56d1796b40dca05f4c8f14066635,Virtual Museums of Małopolska,CC0
+art/models/cathedral_roof_store/#float,Procession float,https://sketchfab.com/3d-models/4877b3ffcf9843228c8aea340546d081,Virtual Museums of Małopolska,CC0
+art/models/cathedral_roof_store/#nicholas,Sculpture “St. Nicholas”,https://sketchfab.com/3d-models/064ebb4ccf0a4a22b09a63c93ce9925d,Virtual Museums of Małopolska,CC0
+art/models/cathedral_roof_store/#risen,Sculpture “Christ Resurrected”,https://sketchfab.com/3d-models/f12646e4e84c4647b9da2b04a4dd931f,Virtual Museums of Małopolska,CC0
+art/models/cathedral_roof_store/#sorrows,Sculpture “Our Lady of Sorrows”,https://sketchfab.com/3d-models/e601c914626e422c83ca161bb300b0f0,Virtual Museums of Małopolska,CC0
+art/models/cathedral/roof_cross.glb,"The roof walk's stone cross, cut by tools/cathedral/roof_models.py",Made for Skyrise,Skyrise,Own work
+art/pictures/cathedral_roof/banners.jpg,"Church banners, painted by tools/cathedral/roof_pictures.py",Made for Skyrise,Skyrise,Own work
+art/pictures/cathedral_roof/drawings.jpg,"Masons' drawings, drawn by tools/cathedral/roof_pictures.py",Made for Skyrise,Skyrise,Own work
+art/materials/cathedral_roof_deal.tres,Sawn deal for the attic and lodge; uses art/textures/airport/oak.jpg,Made for Skyrise,Skyrise,Own work
+art/materials/cathedral_roof_deal_old.tres,Old deal for the attic and lodge; uses art/textures/airport/oak.jpg,Made for Skyrise,Skyrise,Own work
+art/pictures/cathedral_school_prints/antwerp.jpg,"Antwerp Cathedral, 1649",https://clevelandart.org/art/1965.67,"Wenceslaus Hollar (Bohemian, 1607–1677), Cleveland Museum of Art",CC0
+art/pictures/cathedral_school_prints/salisbury.jpg,"Salisbury Cathedral from the Meadows (Small Plate), 1855",https://clevelandart.org/art/2014.226,"David Lucas (British, 1802–1881), Cleveland Museum of Art",CC0
+art/pictures/cathedral_school_prints/paris.jpg,"Etchings of Paris:  The Apse of the Cathedral of Notre Dame, 1854",https://clevelandart.org/art/1954.895,"Charles Meryon (French, 1821–1868), Cleveland Museum of Art",CC0
+art/pictures/cathedral_school_prints/reims.jpg,"Reims Cathedral, 1911",https://clevelandart.org/art/1942.746,"Auguste Louis Lepère (French, 1849–1918), Cleveland Museum of Art",CC0
+art/pictures/cathedral_school_prints/vienna.jpg,"Interior of St. Stephen's Cathedral in Vienna, c. 1810",https://clevelandart.org/art/1998.8,"Karl Friedrich Schinkel (German, 1781–1841), Cleveland Museum of Art",CC0
+art/pictures/cathedral_school_prints/wells.jpg,"Wells Cathedral , c. 1930",https://clevelandart.org/art/2014.268,"Herbert Gordon Warlow (British, 1885–1942), Cleveland Museum of Art",CC0
+art/pictures/cathedral_school_prints/canterbury.jpg,"Canterbury Cathedral, c. 1930",https://clevelandart.org/art/2014.266,"Herbert Gordon Warlow (British, 1885–1942), Cleveland Museum of Art",CC0
+art/pictures/cathedral_school_prints/lincoln.jpg,"Lincoln Cathedral, Interior, 1900–1942",https://clevelandart.org/art/1958.153,"Herbert Gordon Warlow (British, 1885–1942), Cleveland Museum of Art",CC0
+art/pictures/cathedral_school_prints/jerome.jpg,"St. Jerome in his Study, 1514",https://clevelandart.org/art/1972.29,"Albrecht Dürer (German, 1471–1528), Cleveland Museum of Art",CC0
+art/pictures/cathedral_school_prints/david.jpg,"David Playing the Harp before Saul, c. 1508",https://clevelandart.org/art/1923.774,"Lucas van Leyden (Netherlandish, 1494–about 1533), Cleveland Museum of Art",CC0
+art/pictures/cathedral_school_prints/cecilia.jpg,"Saint Cecilia and an Angel, c. 1617/1618 and c. 1621/1627",https://www.nga.gov/artworks/46172-saint-cecilia-and-angel,"Orazio Gentileschi and Giovanni Lanfranco, National Gallery of Art 1961.9.73",CC0
+art/pictures/cathedral_school_prints/rome.jpg,"Interior of Saint Peter's, Rome, c. 1754",https://www.nga.gov/artworks/50884-interior-saint-peters-rome,"Giovanni Paolo Panini, National Gallery of Art 1968.13.2",CC0
+art/pictures/cathedral_school_prints/neeffs.jpg,"Antwerp Cathedral, c. 1650/1655",https://www.nga.gov/artworks/46053-antwerp-cathedral,"Peeter Neeffs the Elder, National Gallery of Art 1960.6.29",CC0
+art/pictures/cathedral_school_leaves/bible_0.jpg,"Single Leaf from a Bible: Initial E[t factum est] with Jonah Swallowed by the Whale, France, Paris, c. 1290",https://clevelandart.org/art/1959.271,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/bible_1.jpg,"Leaf with Initial from a Latin Bible: Initial M: St. Paul with a Sword and a Book, France, Paris, c. 1220",https://clevelandart.org/art/2011.51,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/bible_2.jpg,"Leaf from a Latin Bible: Initial P with St. Paul Holding a Sword (St. Paul's Epistle to the Ephesians), France, Paris, c. 1250",https://clevelandart.org/art/2001.74,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/bible_3.jpg,"Leaf from a Latin Bible: Initial P: St. Paul with a Sword and a Book, England, Oxford, 13th century, c. 1230–40",https://clevelandart.org/art/2011.53,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/hours_0.jpg,"The Annunciation (Matins, Office of the Virgin): Leaf from a Book of Hours (1 of 3 Excised Leaves), France, Paris, c. 1530–35",https://clevelandart.org/art/2001.80,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/hours_1.jpg,"Leaf from a Book of Hours: Decorated Initial D[eus] with Foliated Border (Opening of Terce: Hours of the Holy Spirit), Flanders, Ghent?, 15th century, 1430s",https://clevelandart.org/art/2005.205,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/hours_2.jpg,"Leaf from a Book of Hours: Annunciation to the Shepherds (recto), France, Paris (?), 15th century, c. 1410–20",https://clevelandart.org/art/2014.22.a,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/hours_3.jpg,"Leaf from a Book of Hours: Text (verso), France, Paris (?), 15th century, c. 1410–20",https://clevelandart.org/art/2014.22.b,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/hours_4.jpg,"Leaf from a Book of Hours: Adoration of the Magi (recto), France, Rouen, c. 1510",https://clevelandart.org/art/2011.66.a,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/hours_5.jpg,"Leaf from a Book of Hours: Text with Illustrated Border (verso), France, Rouen, c. 1510",https://clevelandart.org/art/2001.79.b,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/psalter_0.jpg,"Leaf from a Psalter: Initial D: David at the Altar on the Threshing Floor of Ornan, England, Oxford(?), c. 1270–80",https://clevelandart.org/art/2006.8,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/psalter_1.jpg,"Leaf from a Psalter: Initial C: David Seated with a Book (1 of 2 Excised Leaves), England, Oxford(?), 13th century, c. 1270–1280",https://clevelandart.org/art/1999.124,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/psalter_2.jpg,"Single Leaf Excised from a Psalter: Initial D[ominus illuminatio mea] with Samuel Anointing David, Northeastern France, c. 1270–1290",https://clevelandart.org/art/1985.82,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/psalter_3.jpg,"Leaf from a Psalter: Historiated Initial D with The Trinity, England, East Anglia, early 14th Century, c.1310",https://clevelandart.org/art/1999.125,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_page/,"Leaf from a Choir Psalter: Initial B with King David in Prayer, c. 1460-70, prepared by tools/cathedral/school_page.py",https://clevelandart.org/art/2011.70,Cleveland Museum of Art,CC0
+art/models/cathedral_transept_apostles/,"The twelve apostles and Christ for the clock and the roof bosses, and the rooster, sculpted by tools/cathedral/transept_apostles.py with tools/finale/figures.py",Made for Skyrise,Skyrise,Own work
+art/models/cathedral/transept_*.glb,"Parclose screen, confessional, altar, roof bosses and the clock's case, from tools/cathedral/transept_models.py",Made for Skyrise,Skyrise,Own work
+art/pictures/cathedral_transept/brass_*.png,"Six monumental brasses (Trumpington, Cowfold, Cobham, Wensley, Salisbury and Stoke Fleming), cut by tools/cathedral/transept_brasses.py from A Series of Monumental Brasses, 1840 to 1864",https://archive.org/details/gri_33125008701571,John Green Waller and Lionel Askew Bedingfield Waller,Public domain
+art/pictures/cathedral_transept/clock_*.jpg,"The astronomical clock's dials, stars and painted heaven, drawn by tools/cathedral/transept_art.py. The stars are from the Yale Bright Star Catalogue (public domain)",Made for Skyrise,Skyrise,Own work
+art/pictures/cathedral_transept/gabriel.jpg,"The Archangel Gabriel, about 1430",https://www.nga.gov/artworks/366,Masolino da Panicale,CC0 (National Gallery of Art)
+art/pictures/cathedral_transept/annunciate.jpg,"The Virgin Annunciate, about 1430",https://www.nga.gov/artworks/367,Masolino da Panicale,CC0 (National Gallery of Art)
+art/pictures/cathedral_transept/nicholas.jpg,"The Saint Anne Altarpiece: Saint Nicholas, about 1500 to 1520",https://www.nga.gov/artworks/1154,Gerard David and workshop,CC0 (National Gallery of Art)
+art/pictures/cathedral_transept/anthony.jpg,"The Saint Anne Altarpiece: Saint Anthony of Padua, about 1500 to 1520",https://www.nga.gov/artworks/1156,Gerard David and workshop,CC0 (National Gallery of Art)
+art/pictures/cathedral_transept/galilee.jpg,"Christ at the Sea of Galilee, about 1570s",https://www.nga.gov/artworks/41637,Circle of Jacopo Tintoretto (probably Lambert Sustris),CC0 (National Gallery of Art)
+art/pictures/cathedral_transept/perugino_l.jpg,"The Crucifixion altarpiece: Saint Jerome, about 1482 to 1485",https://www.nga.gov/artworks/29,Pietro Perugino,CC0 (National Gallery of Art)
+art/pictures/cathedral_transept/perugino_m.jpg,"The Crucifixion altarpiece: the Virgin and Saint John, about 1482 to 1485",https://www.nga.gov/artworks/30,Pietro Perugino,CC0 (National Gallery of Art)
+art/pictures/cathedral_transept/perugino_r.jpg,"The Crucifixion altarpiece: Saint Mary Magdalene, about 1482 to 1485",https://www.nga.gov/artworks/31,Pietro Perugino,CC0 (National Gallery of Art)
+art/pictures/cathedral_transept/egypt.jpg,"The Flight into Egypt, about 1515",https://www.nga.gov/artworks/32,Vittore Carpaccio,CC0 (National Gallery of Art)
+art/pictures/cathedral_transept/calling.jpg,"The Calling of the Apostles Peter and Andrew, 1308 to 1311",https://www.nga.gov/artworks/282,Duccio di Buoninsegna,CC0 (National Gallery of Art)
+art/pictures/cathedral_transept/catch.jpg,"The Miraculous Draught of Fishes, 1545",https://www.nga.gov/artworks/96688,Jacopo Bassano,CC0 (National Gallery of Art)
+art/pictures/cathedral_transept/water.jpg,"Christ Walking on the Waters, etching",https://www.clevelandart.org/art/2007.286,Henry Ossawa Tanner,CC0 (Cleveland Museum of Art)
+art/pictures/cathedral_transept/keys.jpg,"Christ Giving the Keys to Saint Peter, 1481 to 1482",https://commons.wikimedia.org/wiki/File:Perugino_-_Entrega_de_las_llaves_a_San_Pedro_(Capilla_Sixtina%2C_1481-82).jpg,Pietro Perugino,Public domain
+art/pictures/cathedral_transept/denial.jpg,The Denial of Saint Peter (lightened),https://www.artic.edu/artworks/30901,Hendrick ter Brugghen,CC0 (Art Institute of Chicago)
+art/pictures/cathedral_transept/sheep.jpg,"Christ's Charge to Peter, 1515 to 1516",https://commons.wikimedia.org/wiki/File:V%26A_-_Raphael%2C_Christ%27s_Charge_to_Peter_(1515).jpg,Raphael,Public domain
+art/pictures/cathedral_transept/prison.jpg,Liberation of Saint Peter from Prison (lightened),https://www.artic.edu/artworks/36495,Netherlandish,CC0 (Art Institute of Chicago)
+art/pictures/cathedral_transept/family.jpg,"The Holy Family on the Steps, 1648",https://www.nga.gov/artworks/41664,Follower of Nicolas Poussin,CC0 (National Gallery of Art)
+art/pictures/cathedral_treasury/resurrection.jpg,The Resurrection (probably 1491),https://www.nga.gov/collection/art-object-page.41670.html,Benvenuto di Giovanni,CC0
+art/pictures/cathedral_treasury/disciples.jpg,The Two Disciples at the Tomb (about 1906),https://www.artic.edu/artworks/87643,Henry Ossawa Tanner,CC0
+art/pictures/cathedral_treasury/magdalene.jpg,"Noli Me Tangere (1500 to 1505), trimmed",https://www.artic.edu/artworks/16207,Perugino,CC0
+art/pictures/cathedral_treasury/emmaus.jpg,The Supper at Emmaus (about 1720),https://www.clevelandart.org/art/1931.245,Giovanni Battista Piazzetta,CC0
+art/pictures/cathedral_treasury/galilee.jpg,Christ at the Sea of Galilee (about 1570s),https://www.nga.gov/collection/art-object-page.41637.html,Circle of Jacopo Tintoretto,CC0
+art/pictures/cathedral_treasury/easter_introit.jpg,"Leaf from a Gradual: Initial R: The Resurrection (middle 1300s), trimmed",https://www.clevelandart.org/art/1954.145.a,"Italy, Naples",CC0
+art/pictures/cathedral_treasury/easter_marys.jpg,Leaf from a Gradual: Initial R with the Three Marys at the Tomb (about 1270 to 1300),https://www.clevelandart.org/art/1955.78,Italy,CC0
+art/pictures/cathedral_treasury/embroidery.jpg,"The Resurrection, from an Altar Frontal (1375 to 1400), trimmed",https://www.clevelandart.org/art/1929.904,"Italy, Florence",CC0
+art/pictures/cathedral_treasury/psalter_choir.jpg,Leaf from a Choir Psalter: King David in Prayer (about 1460 to 1470),https://www.clevelandart.org/art/2011.70,Maestro del Messale Barbo,CC0
+art/pictures/cathedral_treasury/hours_nativity.jpg,"The Nativity: Leaf from a Book of Hours (about 1420 to 1430), trimmed",https://www.clevelandart.org/art/2001.75,Workshop of Henri d'Orquevaulx,CC0
+art/pictures/cathedral_treasury/hours_visitation.jpg,"Leaf from a Book of Hours: The Visitation (about 1415), trimmed",https://www.clevelandart.org/art/1953.366.1,Boucicaut Master,CC0
+art/pictures/cathedral_treasury/bible_paul.jpg,"Leaf from a Latin Bible: Saint Paul (about 1230 to 1240), trimmed",https://www.clevelandart.org/art/2011.53,William de Brailes,CC0
+art/sounds/cathedral_treasury_casket.ogg,Made by tools/audio/cathedral_treasury.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_treasury_chiff.ogg,Made by tools/audio/cathedral_treasury.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_treasury_gate.ogg,Made by tools/audio/cathedral_treasury.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_treasury_lift.ogg,Made by tools/audio/cathedral_treasury.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_treasury_light.ogg,Made by tools/audio/cathedral_treasury.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_treasury_pump.ogg,Made by tools/audio/cathedral_treasury.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_treasury_silver.ogg,Made by tools/audio/cathedral_treasury.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_treasury_sprig.ogg,Made by tools/audio/cathedral_treasury.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_treasury_stop.ogg,Made by tools/audio/cathedral_treasury.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_treasury_flute_36.ogg,Made by tools/audio/cathedral_treasury.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_treasury_flute_42.ogg,Made by tools/audio/cathedral_treasury.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_treasury_flute_48.ogg,Made by tools/audio/cathedral_treasury.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_treasury_flute_54.ogg,Made by tools/audio/cathedral_treasury.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_treasury_flute_60.ogg,Made by tools/audio/cathedral_treasury.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_treasury_flute_66.ogg,Made by tools/audio/cathedral_treasury.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_treasury_flute_72.ogg,Made by tools/audio/cathedral_treasury.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_treasury_flute_78.ogg,Made by tools/audio/cathedral_treasury.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_treasury_flute_84.ogg,Made by tools/audio/cathedral_treasury.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_treasury_flute_90.ogg,Made by tools/audio/cathedral_treasury.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_treasury_flute_96.ogg,Made by tools/audio/cathedral_treasury.py,Made for Skyrise,Skyrise,Own work
+art/models/cathedral_nave_stone/,"Memorial slabs, font, Stations' frames and other cut stone and joinery for the nave, made by tools/cathedral/nave_stone.py",Made for Skyrise,Skyrise,Own work
