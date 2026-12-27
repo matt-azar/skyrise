@@ -65,13 +65,13 @@ def fruit():
 
     def berry(way):
         return (1.06 if way.y > 0 else 1) * (1 - 0.2 * max(0, -way.y) ** 1.5 * (1 - way.y * way.y) ** 0.5 * 1.6) * (1 - 0.12 * max(0, way.y - 0.85) * 6)
-    made = [tint(ball([0.036, 0.044, 0.036], (0, 0, 0), 14, 11, change=berry), lambda p, n: mix(mix("#b3101f", "#dc2b34", speck(p, 0.008)), "#f0a08c", 0.6 * ease(0.013, 0.02, p.y)), 0.35)]
-    for i in range(26):
-        y = 0.72 - 1.55 * (i + 0.5) / 26
+    made = [tint(ball([0.036, 0.044, 0.036], (0, 0, 0), 10, 8, change=berry), lambda p, n: mix(mix("#b3101f", "#dc2b34", speck(p, 0.008)), "#f0a08c", 0.6 * ease(0.013, 0.02, p.y)), 0.35)]
+    for i in range(16):
+        y = 0.72 - 1.55 * (i + 0.5) / 16
         a = i * 2.39996
         way = Vector((math.sqrt(1 - y * y) * math.cos(a), y, math.sqrt(1 - y * y) * math.sin(a)))
         far = berry(way) * 0.985
-        made.append(tint(ball([0.0022, 0.0034, 0.0022], [way.x * 0.018 * far, way.y * 0.022 * far, way.z * 0.018 * far], 4, 3), "#e9c65c", 0.35))
+        made.append(tint(ball([0.0022, 0.0034, 0.0022], [way.x * 0.018 * far, way.y * 0.022 * far, way.z * 0.018 * far], 3, 2), "#e9c65c", 0.35))
     for i in range(7):
         a = math.tau * i / 7
         s, c = math.sin(a), math.cos(a)
@@ -82,8 +82,8 @@ def fruit():
         made.append(tint(leaf_, "#4f8c34", 0.35))
     made.append(tint(tube([[0, 0.02, 0], [0.002, 0.027, 0.001], [0.005, 0.031, 0.001]], 0.0012, 5), "#6a9a48", 0.35))
     part("Strawberry", *made)
-    part("Blueberry", tint(ball(0.018, (0, 0, 0), 10, 7), lambda p, n: mix("#2f3d74", "#6c7cb4", speck(p, 0.006)), 0.6),
-         tint(lathe([[0.0015, -0.001], [0.004, 0.0002], [0.0042, 0.0014], [0.003, 0.0012], [0.001, 0.0]], (0, 0.0082, 0), 7), "#28305a", 0.6))
+    part("Blueberry", tint(ball(0.018, (0, 0, 0), 8, 5), lambda p, n: mix("#2f3d74", "#6c7cb4", speck(p, 0.006)), 0.6),
+         tint(lathe([[0.0015, -0.001], [0.004, 0.0002], [0.0042, 0.0014], [0.003, 0.0012], [0.001, 0.0]], (0, 0.0082, 0), 5), "#28305a", 0.6))
 
 
 # --- What people leave in lockers
@@ -313,6 +313,7 @@ def sandwich():
     def slab_of(shape, thick, y, color, rough_=0.004, seed=0, grow=1.0):
         thing = slab([[x * grow, z * grow] for x, z in shape], thick, [0, y, 0], min(0.004, thick * 0.4), [-90, 0, 0], 2)
         rough_up(finer(thing, 1), rough_ * 0.3, 0.02, seed)
+        thin(thing, 300 if thick > 0.01 else 160)
         return tint(thing, color, 0.8)
     outline = []
     for (x, z), (nx, nz) in zip([(-0.066, -0.055), (0.066, -0.055), (-0.066, 0.066)], [(0.066, -0.055), (-0.066, 0.066), (-0.066, -0.055)]):

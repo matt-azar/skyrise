@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 41a288e82c87eb993387e77835f370f4 as 841c721be469072212830e82493ec7e3
+; built from fd0338df560f20ae62aea4d01c76cf6e as 841c721be469072212830e82493ec7e3
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lib_model_oak.tres" id="ext_2"]
