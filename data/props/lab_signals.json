@@ -924,9 +924,10 @@
       {"size": [0.296, 0.012, 0.296], "at": [-0.12, 0.368, -0.03], "material": "#a9abaa r0.35 m0.7", "solid": false, "shape": "lathe", "points": [[0.148, 0], [0.148, 0.012], [0, 0.012]], "sides": 20},
       {"size": [0.29, 0.034, 0.29], "at": [-0.12, 0.38, -0.03], "material": "#a9abaa r0.35 m0.7", "solid": false, "shape": "lathe", "points": [[0.145, 0], [0.145, 0.034], [0, 0.034]], "sides": 20},
       {"size": [0.296, 0.012, 0.296], "at": [-0.12, 0.404, -0.03], "material": "#a9abaa r0.35 m0.7", "solid": false, "shape": "lathe", "points": [[0.148, 0], [0.148, 0.012], [0, 0.012]], "sides": 20},
-      {"size": [0.4, 0.22, 0.3], "at": [0.42, 0.2, 0], "material": "#a08a5e r0.9", "solid": false},
-      {"size": [0.41, 0.03, 0.31], "at": [0.42, 0.42, 0], "material": "#8d7850 r0.9", "solid": false},
-      {"size": [0.12, 0.07, 0.002], "at": [0.42, 0.29, 0.151], "material": "#e6dfc9 r0.9", "solid": false}
+      {"size": [0.41, 0.25, 0.31], "at": [0.42, 0.2, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_tan", "fit": [1.02143, 0.89286, 0.96453]},
+      {"size": [0.40019, 0.12679, 0.30171], "at": [0.42, 0.2, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_tan__2", "fit": [1.02143, 0.89286, 0.96453]},
+      {"size": [0.39938, 0.02089, 0.02315], "at": [0.42, 0.2, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_tan__3", "fit": [1.02143, 0.89286, 0.96453]},
+      {"size": [0.10214, 0.04464, 0.00048], "at": [0.42, 0.2, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_tan__4", "fit": [1.02143, 0.89286, 0.96453]}
     ]},
     "lab_signals_cart": {"merge": true, "lods": true, "boxes": [
       {"size": [0.66, 0.025, 0.4], "at": [0, 0.16, 0], "material": "#7f8486 r0.4 m0.8", "solid": false},
@@ -980,8 +981,11 @@
       {"size": [0.296, 0.012, 0.296], "at": [0.16, 0.657, 0.02], "material": "#a9abaa r0.35 m0.7", "solid": false, "shape": "lathe", "points": [[0.148, 0], [0.148, 0.012], [0, 0.012]], "sides": 20},
       {"size": [0.29, 0.034, 0.29], "at": [0.16, 0.669, 0.02], "material": "#a9abaa r0.35 m0.7", "solid": false, "shape": "lathe", "points": [[0.145, 0], [0.145, 0.034], [0, 0.034]], "sides": 20},
       {"size": [0.296, 0.012, 0.296], "at": [0.16, 0.693, 0.02], "material": "#a9abaa r0.35 m0.7", "solid": false, "shape": "lathe", "points": [[0.148, 0], [0.148, 0.012], [0, 0.012]], "sides": 20},
-      {"size": [0.28, 0.24, 0.3], "at": [-0.15, 0.185, 0], "material": "#a08a5e r0.9", "solid": false},
-      {"size": [0.24, 0.17, 0.28], "at": [0.17, 0.185, 0], "material": "#8d7850 r0.9", "solid": false},
+      {"size": [0.28, 0.24, 0.3], "at": [-0.15, 0.185, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "carton_folded", "fit": [0.70707, 0.76031, 0.94937]},
+      {"size": [0.27, 0.19, 0.29], "at": [0.17, 0.185, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_tan", "fit": [0.67265, 0.67857, 0.9023]},
+      {"size": [0.26354, 0.09636, 0.28224], "at": [0.17, 0.185, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_tan__2", "fit": [0.67265, 0.67857, 0.9023]},
+      {"size": [0.263, 0.01588, 0.02166], "at": [0.17, 0.185, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_tan__3", "fit": [0.67265, 0.67857, 0.9023]},
+      {"size": [0.06726, 0.03393, 0.00045], "at": [0.17, 0.185, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_tan__4", "fit": [0.67265, 0.67857, 0.9023]},
       {"size": [0.72, 1, 0.44], "at": [0, 0, 0], "material": "none"}
     ]},
     "lab_signals_poster": {"script": "res://game/props/secret_lab/signals_chart.gd", "boxes": [

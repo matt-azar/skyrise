@@ -22,6 +22,9 @@ const LOADS: Dictionary[String, Dictionary] = {
 ## Stenciled on the side.
 @export var number := 100
 
+## The sheet over "tarp", made by tools/assets/store_things.py for something longer.
+const SHEET := "res://art/models/store_things/store_things.glb"
+
 static var _meshes: Dictionary[String, ArrayMesh] = {}
 
 
@@ -37,6 +40,8 @@ func _ready() -> void:
 		_meshes[cargo] = made.mesh()
 	part(_meshes[cargo], Vector3.ZERO)
 	Blocks.add_shape(self, "Deck", Vector3(SIDE, DECK, SIDE), Vector3(0, DECK / 2.0, 0))
+	if cargo == "tarp": # Whatever it is, it is not square.
+		MadeModel.add(self, SHEET, "covered_machine", Vector3(0, DECK, 0), Vector3.ZERO).scale = Vector3(0.5, 0.8, 0.66)
 	if tall() > DECK:
 		Blocks.add_shape(self, "Load", Vector3(1.04, tall() - DECK, 1.04), Vector3(0, (tall() + DECK) / 2.0, 0))
 	for side: int in 4:
@@ -117,11 +122,6 @@ func _build(m: FreightMesh) -> void:
 					m.box(Vector3(size.x + 0.002, 0.004, 0.05), at + Vector3(0, size.y - 0.003, 0), "#b89a68")
 					for side: float in [-1.0, 1.0]:
 						m.box(Vector3(0.13, 0.08, 0.003), at + Vector3(0.09, 0.18, side * size.z / 2.0), "#e0d8c0").box(Vector3(0.003, 0.08, 0.12), at + Vector3(side * size.x / 2.0, 0.18, 0.05), "#e0d8c0")
-		"tarp": # Whatever it is, it is not square.
-			m.look(0.0, 0.8).prism([[-0.52, 0.0], [0.52, 0.0], [0.46, 0.55], [0.2, 0.72], [0.12, 1.12], [-0.12, 1.15], [-0.22, 0.8], [-0.47, 0.6]], 0.72, Vector3(0, top, 0), "#4f5a45")
-			m.prism([[-0.52, 0.0], [0.52, 0.0], [0.42, 0.4], [-0.42, 0.45]], 1.02, Vector3(0, top, 0), "#48523f")
-			for z: float in [-0.25, 0.22]:
-				m.tube([Vector3(-0.53, top + 0.02, z), Vector3(-0.48, top + 0.62, z), Vector3(-0.23, top + 0.82, z), Vector3(-0.12, top + 1.16, z), Vector3(0.13, top + 1.13, z), Vector3(0.21, top + 0.73, z), Vector3(0.47, top + 0.56, z), Vector3(0.53, top + 0.02, z)], 0.008, "#c9b98a", 4)
 		"reels":
 			for i: int in 2:
 				var at := Vector3(-0.27 + 0.54 * i, top + 0.33, 0)

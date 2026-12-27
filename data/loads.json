@@ -395,6 +395,7 @@
     "res://art/models/wall_telephone/wall_telephone.gltf"
   ],
   "basement_freight": [
+    "res://art/models/store_things/store_things.glb",
     "res://art/models/basement_extinguisher/basement_extinguisher.gltf",
     "res://art/models/basement_flashlight/basement_flashlight.gltf",
     "res://art/models/basement_mannequin/basement_mannequin.gltf",

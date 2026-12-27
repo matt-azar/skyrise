@@ -846,7 +846,7 @@
       {"size": [0.1, 0.035, 0.1], "at": [0.45, 0, 0.25], "material": "#1a1a1b r0.9", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
       {"size": [1.16, 0.95, 0.44], "at": [0, 0, 0], "material": "#7f8486 r0.4 m0.8", "radius": 0.012, "solid": false, "shape": "tube", "points": [[-0.47, 0.84, -0.22], [-0.58, 0.95, -0.22], [-0.58, 0.95, 0.22], [-0.47, 0.84, 0.22]], "sides": 6},
       {"size": [0.95, 0.86, 0.55], "at": [0, 0, 0], "material": "none"},
-      {"size": [0.36, 0.16, 0.24], "at": [0.15, 0.38, 0], "material": "#7d5b38 r0.85", "solid": false},
+      {"size": [0.36, 0.16, 0.24], "at": [0.15, 0.38, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "carton_folded", "fit": [0.90909, 0.50687, 0.75949]},
       {"size": [0.2, 0.1, 0.2], "at": [-0.25, 0.38, 0.05], "material": "#7a2b22 r0.5", "radius": 0.01, "solid": false},
       {"size": [0.3, 0.004, 0.24], "at": [0.3, 0.86, 0.05], "material": "#7a7468 r0.95", "turn": [0, 12, 0], "solid": false}
     ]},
