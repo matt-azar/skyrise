@@ -12,7 +12,6 @@ func _ready() -> void:
 	for i: int in 3:
 		var at := Vector3((i - 1) * 0.42, 0.04, 0.032)
 		part(LabFrontKit.disc("clock"), at)
-		part(Shapes.lathe(PackedVector2Array([Vector2(0.16, 0), Vector2(0.162, 0.02), Vector2(0.154, 0.026), Vector2(0.149, 0.012)]), Blocks.material("lab_steel"), 28), at - Vector3(0, 0, 0.012)).rotation.x = PI / 2.0
 		words(TITLES[i], 0.034, at + Vector3(0, -0.215, -0.0005), LabFrontKit.INK, "sign")
 		for long: float in [0.075, 0.115]:
 			var hand := pivot(at + Vector3(0, 0, 0.004 + long * 0.02))

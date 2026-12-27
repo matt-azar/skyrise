@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 99bd7173163e8dafdee8aad350b40ccd as 94e5eb8901828a2769a3c2b4434b780b
+; built from 9a45e74a4d724852b7505a467df97851 as 94e5eb8901828a2769a3c2b4434b780b
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/haunted_boards.tres" id="ext_2"]

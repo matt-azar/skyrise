@@ -12,7 +12,11 @@ var _dome: MeshInstance3D
 
 func _ready() -> void:
 	add_to_group(&"lab_front_beacons")
-	_dome = part(Shapes.lathe(PackedVector2Array([Vector2(0.062, 0), Vector2(0.062, 0.07), Vector2(0.045, 0.105), Vector2(0, 0.118)]), Blocks.material("#8a6a14 r0.25"), 14), Vector3(0, 0.03, 0))
+	var glass := PackedVector2Array() # Pressed in rings, as a lens is.
+	for i: int in 9:
+		glass.append(Vector2(0.062 - 0.003 * (i % 2), i * 0.0085))
+	glass.append_array([Vector2(0.057, 0.082), Vector2(0.047, 0.1), Vector2(0.027, 0.113), Vector2(0, 0.118)])
+	_dome = part(Shapes.lathe(glass, Blocks.material("#8a6a14 r0.25"), 18), Vector3(0, 0.03, 0))
 	_spin = pivot(Vector3(0, 0.085, 0))
 	for side: float in [-1.0, 1.0]:
 		var face := box(Vector3(0.075, 0.07, 0.004), Vector3(0, 0, side * 0.0605), "#fff2b0 r0.4 g4", _spin)

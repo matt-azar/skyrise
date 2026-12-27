@@ -354,37 +354,11 @@ func _wind() -> void:
 
 
 func _build() -> void:
+	part(LabFrontKit.model("projector", "lab_files"), Vector3.ZERO)
 	var art := LabFilesArt.new()
-	art.rounded(Vector3(0.2, 0.05, 0.46), 0.012, Vector3(0, 0.03, -0.02), BODY)
-	art.rounded(Vector3(0.17, 0.33, 0.34), 0.03, Vector3(-0.0, 0.22, 0.0), BODY)
-	art.rounded(Vector3(0.02, 0.3, 0.3), 0.008, Vector3(0.09, 0.24, 0.03), TRIM)
-	art.rounded(Vector3(0.15, 0.2, 0.17), 0.04, Vector3(-0.02, 0.29, -0.12), "#5d6256 r0.45 m0.3") # Lamp house
-	for i: int in 6:
-		art.box(Vector3(0.1, 0.006, 0.09), Vector3(-0.02, 0.394, -0.16 + i * 0.016), DARK)
-		art.box(Vector3(0.004, 0.006, 0.12), Vector3(-0.0965, 0.22 + i * 0.022, -0.12), DARK)
-	# Lens barrel and gate
-	art.cylinder(0.034, 0.1, Vector3(0.02, 0.27, 0.215), DARK, Vector3(90, 0, 0), 24)
-	art.cylinder(0.041, 0.03, Vector3(0.02, 0.27, 0.275), TRIM, Vector3(90, 0, 0), 24)
-	art.box(Vector3(0.03, 0.17, 0.022), Vector3(0.112, 0.27, 0.178), DARK)
-	art.box(Vector3(0.034, 0.03, 0.026), Vector3(0.113, 0.27, 0.18), TRIM)
-	# Sprockets, rollers and the sound drum
-	for wheel: Array in [[0.36, 0.1, 0.022], [0.19, 0.1, 0.022], [0.125, 0.02, 0.03], [0.155, 0.065, 0.011], [0.2, -0.11, 0.011], [0.42, 0.18, 0.011]]:
-		art.cylinder(wheel[2], 0.034, Vector3(SIDE, wheel[0], wheel[1]), TRIM, Vector3(0, 0, 90), 18)
-		art.cylinder(wheel[2] * 0.4, 0.04, Vector3(SIDE, wheel[0], wheel[1]), DARK, Vector3(0, 0, 90), 10)
-	# Arms to the reels
-	art.tube([Vector3(0.09, 0.36, 0.06), Vector3(0.1, 0.46, 0.11), FEED + Vector3(-0.045, 0, 0)], 0.014, BODY)
-	art.tube([Vector3(0.09, 0.32, -0.1), Vector3(0.1, 0.42, -0.18), TAKE + Vector3(-0.045, 0, 0)], 0.014, BODY)
-	for hub: Vector3 in [FEED, TAKE]:
-		art.cylinder(0.007, 0.075, hub + Vector3(-0.01, 0, 0), TRIM, Vector3(0, 0, 90), 10)
-	# Its back, with the switches, and a dimmer for the room on a cord
-	art.rounded(Vector3(0.17, 0.07, 0.03), 0.008, Vector3(0.0, 0.095, -0.175), DARK)
 	art.text("MOTOR", 0.014, Vector3(-0.045, 0.121, -0.1915), "#e4dfcd r0.5", "sign", Vector3(0, 180, 0))
 	art.text("LAMP", 0.014, Vector3(0.055, 0.121, -0.1915), "#e4dfcd r0.5", "sign", Vector3(0, 180, 0))
-	art.rounded(Vector3(0.07, 0.045, 0.1), 0.01, Vector3(-0.25, 0.0225, -0.17), DARK)
 	art.text("ROOM", 0.014, Vector3(-0.25, 0.0456, -0.2), "#e4dfcd r0.5", "sign", Vector3(-90, 180, 0))
-	art.cylinder(0.014, 0.014, Vector3(-0.25, 0.05, -0.16), TRIM, Vector3.ZERO, 14)
-	art.tube([Vector3(-0.25, 0.015, -0.12), Vector3(-0.2, 0.008, 0.0), Vector3(-0.12, 0.008, 0.05), Vector3(-0.08, 0.02, 0.06)], 0.005, DARK)
-	art.rounded(Vector3(0.12, 0.045, 0.004), 0.002, Vector3(-0.0865, 0.12, 0.06), "lab_ivory", Vector3(0, 90, 0))
 	part(art.build(), Vector3.ZERO)
 	for x: float in [-0.045, 0.055]:
 		var lever := LabFilesArt.new()
