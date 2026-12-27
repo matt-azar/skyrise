@@ -3733,7 +3733,7 @@
     { "name": "secret_lab_centrifuge", "level": 51, "at": [11.7, 1.67, -8.7], "yaw": 40, "pitch": -4 },
     { "name": "secret_lab_test_cell", "level": 51, "at": [13.2, 1.67, -8.7], "yaw": 320, "pitch": -4 },
     { "name": "secret_lab_signals", "level": 51, "at": [-10.2, 1.67, 2], "yaw": 125, "pitch": -4 },
-    { "name": "secret_lab_signals_back", "level": 51, "at": [-19.2, 1.67, 8.6], "yaw": 305, "pitch": -4 },
+    { "name": "secret_lab_signals_back", "level": 51, "at": [-19.0, 1.67, 7.4], "yaw": 290, "pitch": -4 },
     { "name": "secret_lab_crates", "level": 51, "at": [-10.2, 1.67, 14.3], "yaw": 65, "pitch": -4 },
     { "name": "secret_lab_briefing", "level": 51, "at": [-2.2, 1.67, 14.2], "yaw": 45, "pitch": -4 },
     { "name": "secret_lab_observation", "level": 51, "at": [3.9, 1.67, 7.9], "yaw": 120, "pitch": -4 },

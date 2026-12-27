@@ -98,7 +98,7 @@ parts = {"rooms": rooms, "walls": walls, "props": [], "lights": lights, "stairs"
 shots = [{"name": f"secret_lab_{id}", "level": 51, "at": [x, 1.67, z], "yaw": yaw, "pitch": pitch} for id, x, z, yaw, pitch in (
     ("office", 0, 2.0, 180, -4), ("way_in", 2.5, 3, 125, -6), ("airlock", -5.2, 6.6, 50, -4), ("west_passage", -19, -0.5, 270, 0), ("east_passage", 19, -0.5, 90, 0), ("arrival", -9, 0.6, 0, 8),
     ("hangar_west", -18.8, -3.4, 315, 8), ("hangar_east", 0, -3.2, 60, 10), ("under_gallery", -1, -7, 290, 0), ("physics", 4.8, -2.9, 290, -4), ("physics_east", 19.2, -2.9, 65, -4),
-    ("centrifuge", 11.7, -8.7, 40, -4), ("test_cell", 13.2, -8.7, 320, -4), ("signals", -10.2, 2, 125, -4), ("signals_back", -19.2, 8.6, 305, -4), ("crates", -10.2, 14.3, 65, -4),
+    ("centrifuge", 11.7, -8.7, 40, -4), ("test_cell", 13.2, -8.7, 320, -4), ("signals", -10.2, 2, 125, -4), ("signals_back", -19.0, 7.4, 290, -4), ("crates", -10.2, 14.3, 65, -4),
     ("briefing", -2.2, 14.2, 45, -4), ("observation", 3.9, 7.9, 120, -4), ("interview", 3.8, 14.4, 45, -4), ("colonel", 8.4, 7.9, 155, -4), ("canteen", 8.4, 6.7, 35, -4),
     ("life", 9.7, 2, 235, -4), ("life_back", 19.3, 8.3, 50, -4), ("specimens", 9.7, 9.7, 235, -4))]
 shots.append({"name": "secret_lab_gallery", "level": 51, "at": [2.6, GALLERY + 1.67, -7], "yaw": 80, "pitch": -12})
