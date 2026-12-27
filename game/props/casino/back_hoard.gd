@@ -24,6 +24,10 @@ func _ready() -> void:
 	art.box(Vector3(0.62, 0.12, 0.006), Vector3(0, -0.025, -0.37), wood)
 	for side: float in [-1.0, 1.0]:
 		art.box(Vector3(0.006, 0.12, 0.36), Vector3(side * 0.307, -0.025, -0.19), wood)
+	for y: float in [-0.082, 0.082]:
+		art.rounded(Vector3(0.63, 0.012, 0.008), 0.003, Vector3(0, y, 0.011), wood)
+	for x: float in [-0.309, 0.309]:
+		art.rounded(Vector3(0.012, 0.152, 0.008), 0.003, Vector3(x, 0, 0.011), wood)
 	art.rounded(Vector3(0.14, 0.05, 0.004), 0.002, Vector3(0, 0.045, 0.011), "#ecdcb6 r0.6")
 	art.text("IVY", 0.03, Vector3(0, 0.045, 0.0135), "#2a211a r0.6", "typed")
 	art.rounded(Vector3(0.12, 0.014, 0.02), 0.005, Vector3(0, -0.03, 0.018), "#d9a441 r0.35 m0.6")

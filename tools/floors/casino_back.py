@@ -189,7 +189,14 @@ def hoard():
                     for i in range(6):
                         p.append(b(0.17, 0.05, 0.075, x, y + (i // 3) * 0.052, z + (i % 3) * 0.085, dice.choice(("#c9d2b4 r0.8", "#d8cfae r0.8", "#c5d3d6 r0.8"))))
                     z += 0.38
-    p += [s(0.9, 0.86, 0.46, 0, 0, -1.75, WALNUT), b(0.96, 0.03, 0.52, 0, 0.86, -1.75, BRASS)]
+    p += [s(0.9, 0.86, 0.46, 0, 0, -1.75, WALNUT), b(0.96, 0.02, 0.52, 0, 0.872, -1.75, BRASS, .006), b(0.93, 0.012, 0.49, 0, 0.86, -1.75, WALNUT)]
+    # The cabinet's moldings: a plinth, two posts, rails about the drawer and two paneled doors.
+    front = -1.52
+    p += [b(0.94, 0.06, 0.03, 0, 0, front + 0.004, WALNUT, .006), *[b(0.06, 0.8, 0.014, x, 0.06, front + 0.007, WALNUT, .005) for x in (-0.415, 0.415)],
+          *[b(0.77, 0.022, 0.012, 0, y, front + 0.006, BRASS if y > 0.7 else WALNUT, .004) for y in (0.795, 0.525)]]
+    for x in (-0.19, 0.19):
+        p += [b(0.34, 0.4, 0.008, x, 0.09, front + 0.004, WALNUT, .003), b(0.24, 0.3, 0.01, x, 0.14, front + 0.012, "#4a2c1a r0.5", .006),
+              sph(0.026, 0.026, 0.026, x - x / abs(x) * 0.135, 0.33, front + 0.02, "#d9a441 r0.35 m0.6")]
     # A tub of loose coin by the way in
     p += [lathe([[0.18, 0], [0.24, 0.03], [0.27, 0.5], [0.25, 0.5], [0.23, 0.4], [0.001, 0.44]], 1.42, 0, 1.55, "#5b3a24 r0.6", sides=16), sph(0.47, 0.16, 0.47, 1.42, 0.38, 1.55, coin, sides=14), hit(0.5, 0.5, 0.5, 1.42, 0, 1.55)]
     return whole(prop(p, script="casino/back_hoard"), "basement_money_bag_pale", "basement_money_bag_dark")
