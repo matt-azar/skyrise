@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from d83b0bb03405d6ed14d15dcf34d2b62c as ed03a72b7f854cf7eab7fe3126ebaf10
+; built from 290728d1e45ff7da84c897fde754c86f as 889f977a7fe787cda37de9fa0fb99cc3
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/metal_dark.tres" id="ext_2"]
@@ -13800,13 +13800,13 @@ standing = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 10.4, 9.4)
 
 [node name="MastheadBench0" parent="Props" unique_id=1179284383 instance=ExtResource("ext_416")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1, 14.6, 1.66)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1, 14.6, 1.7)
 
 [node name="MastheadBench1" parent="Props" unique_id=1179284384 instance=ExtResource("ext_416")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.9, 14.6, 1.66)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.9, 14.6, 1.7)
 
 [node name="MastheadBench2" parent="Props" unique_id=1179284385 instance=ExtResource("ext_416")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 14.6, 1.66)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 14.6, 1.7)
 
 [node name="MastheadHat" parent="Props" unique_id=1717691500 instance=ExtResource("ext_405")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 16.25, 1.4)

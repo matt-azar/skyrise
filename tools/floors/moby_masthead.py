@@ -182,7 +182,7 @@ def place():
     doc = lambda id, text, x, z, yaw=0, y=1.5, **k: P("masthead_"+id, "document", x, z, yaw, y, text="moby_masthead/"+text, **k)
     up = {"standing": True, "fixed": True}
     gallery = [
-        *[m(f"bench_{i}", "settle", x, 1.66) for i, x in enumerate((-16.1, -11.9, 5.6))],
+        *[m(f"bench_{i}", "settle", x, 1.7) for i, x in enumerate((-16.1, -11.9, 5.6))],
         m("hat", "hat", 2.6, WALL, y=1.65), m("feather", "feather", 2.98, WALL, y=1.62), doc("hat_card", "hat", 2.6, WALL+.02, y=1.32, **up),
         m("halyards", "halyards", 3.4, 3.43), m("corpusants", "corpusants", -2.6, 3.42), m("tally", "tally", -2.9, WALL, y=1.55),
         doc("orders", "orders", -1.9, WALL+.02, **up), doc("tides", "tides", -5.4, WALL+.02, **up),

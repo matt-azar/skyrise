@@ -93,7 +93,10 @@ def file_box(w, h, d, x, y, z, yaw=0, tone="tan"):
 
 
 def standing_book(w, h, d, x, y, z, cover="brown", look="bands", yaw=0):
-    """A closed book with its spine to +Z. `look` is bands, plain or lying, and a lying book is w long."""
+    """A closed book with its spine to +Z. `look` is bands, plain or lying, and a lying book is w long.
+    x and z are its middle."""
+    if look == "lying": # The lying ones begin at their own origin.
+        x, z = x - w / 2 * math.cos(math.radians(yaw)), z + w / 2 * math.sin(math.radians(yaw))
     return stored(f"book_{cover}_{look}", w, h, d, x, y, z, yaw)
 
 

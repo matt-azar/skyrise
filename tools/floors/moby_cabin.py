@@ -53,7 +53,7 @@ def bulkhead(L, gaps=(), skip=(), dado=False, gear=()):
         for i in range(n + 1):
             q = min(max(a + i * w / n, a + .055), c - .055)
             if not any(u < q < v for u, v in skip): parts.append(b(.11, 2.28, .05, q, .13, .025, BEAM, r=.008))
-        if dado: parts += [b(w, .055, .06, m, .88, .03, MAHOGANY, r=.012), b(w, .74, .012, m, .14, .006, BEAM)]
+        if dado: parts += [b(w, .055, .06, m, .88, .03, MAHOGANY, r=.012), b(w, .74, .018, m, .14, .009, BEAM)]
     return prop([*parts, *gear], merge=True)
 
 

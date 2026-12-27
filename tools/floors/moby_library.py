@@ -2,6 +2,7 @@
 
 Scripts are in game/props/moby/library_*.gd. The numbers of the shelves are the same as in library_shelf.gd.
 """
+from made_things import COVERS, standing_book
 from moby_kit import *
 
 WOOD, DARK, LINING = "moby_beam", "#3a281b r0.6", "#4b3524 r0.55" # LINING is the joinery along the walls
@@ -154,13 +155,15 @@ add("white", script="white")
 add("hammock", [*[hit(.12, 1.4, .12, sx * 1.36, 0, 0) for sx in (-1, 1)], *[b(.12, 3.7, .12, sx * 1.36, 0, 0, WOOD) for sx in (-1, 1)], *[tube([[sx * 1.3, 1.08, 0], [sx * 1.27, 1.08, 0]], .012, IRON) for sx in (-1, 1)]], script="hammock", seats=[{"at": [0, .55, .0], "size": [1.7, .9, .7]}])
 add("fossil", [hit(.6, .62, .5, 0, 0, 0), b(.6, .08, .5, 0, 0, 0, DARK), b(.5, .5, .4, 0, .08, 0, WOOD), b(.6, .04, .5, 0, .58, 0, DARK, r=.01)], models=[model("moby_vertebra", 0, .62, 0, 6, .95)])
 add("lectern_shelf", [b(1.2, .03, .2, 0, 0, .1, WOOD, r=.008, turn=[18, 0, 0]), b(1.2, .025, .02, 0, -.03, .2, DARK, r=.004), b(1.2, .12, .02, 0, -.06, .01, DARK)])
-add("trunk", [hit(.8, .42, .46, 0, 0, 0), b(.8, .3, .46, 0, 0, 0, "#54402c r0.8", r=.01), b(.82, .1, .48, 0, .3, 0, "#54402c r0.8", r=.03), *[b(.05, .4, .49, x, .005, 0, IRON, r=.004) for x in (-.28, .28)], b(.09, .09, .02, 0, .24, .24, BRASS), b(.3, .06, .2, -.15, .4, 0, "#26323c r0.8", r=.005), b(.26, .05, .18, -.14, .46, .01, "#6e2a22 r0.8", r=.005)])
+add("trunk", [hit(.8, .42, .46, 0, 0, 0), b(.8, .3, .46, 0, 0, 0, "#54402c r0.8", r=.01), b(.82, .1, .48, 0, .3, 0, "#54402c r0.8", r=.03), *[b(.05, .4, .49, x, .005, 0, IRON, r=.004) for x in (-.28, .28)], b(.09, .09, .02, 0, .24, .24, BRASS), *standing_book(.3, .06, .2, -.15, .4, 0, "blue", "lying"), *standing_book(.26, .05, .18, -.14, .46, .01, "red", "lying", 9)])
 pile = []
 for k, (x, z, n) in enumerate(((0, 0, 5), (.3, .06, 3))):
     y = 0
     for i in range(n):
-        t = .035 + .01 * ((i * 7 + k) % 4); pile.append(b(.2 + .012 * ((i * 5) % 3), t, .27, x, y, z, ("#5a2a1f", "#34453f", "#7a5a3a", "#26323c", "#8c7350")[(i + k * 2) % 5] + " r0.8", r=.004, turn=[0, (i * 37) % 23 - 11, 0])); pile.append(b(.19, t * .7, .262, x + .006, y + t * .15, z, PAPER, turn=[0, (i * 37) % 23 - 11, 0])); y += t
-add("pile", pile)
+        thick = .035 + .01 * ((i * 7 + k) % 4)
+        pile += standing_book(.27, thick, .2 + .012 * ((i * 5) % 3), x, y, z, COVERS[(i + k * 2) % 5], "lying", (i * 37) % 23 - 11 + (90 if i % 2 else -90))
+        y += thick
+add("pile", pile, merge=True)
 
 PRINTS_WEST = [("angel", 0, 0), ("initial", 1, 0), ("storm", 2, 0), ("leviathan", 3, 0), ("greenland", 4, 0), ("zandvoort", 0, 1), ("wijk", 1, 1), ("berkhey", 2, 1), ("common", 3, 1), ("large", 4, 1)]
 PRINTS_NOOK = [("flat", 0), ("fountain", 1), ("blunt", 2)]
