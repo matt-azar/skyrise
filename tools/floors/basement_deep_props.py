@@ -167,12 +167,46 @@ def chamber():
     # The core: a solid block with a hollow where the elevator would stand.
     o += [s(6.8, H, 6.8, sx * 4.6, 0, -2.1, PALE) for sx in (-1, 1)] + [s(2.4, H, 4.2, 0, 0, -3.4, PALE), s(.6, 2.2, .35, -.9, 0, 1.125, PALE), s(.6, 2.2, .35, .9, 0, 1.125, PALE), s(2.4, H - 2.6, 2.6, 0, 2.6, 0, PALE), s(2.4, .4, .35, 0, 2.2, 1.125, PALE)]
     o += [b(1.6, .16, .1, 0, 2.24, 1.34, PALE), b(.16, 2.24, .1, -.72, 0, 1.34, PALE), b(.16, 2.24, .1, .72, 0, 1.34, PALE)]
-    o += [b(16.3, .3, .15, 0, 0, 1.36, PALE)][:0]
-    # A bench along the north wall and steps under the windows.
-    o += [s(18, .44, .6, 0, 0, -14.25, PALE)]
+    # A bench along the north wall.
+    return o + [s(17.8, .36, .5, 0, 0, -14.3, PALE), s(18, .085, .64, 0, .355, -14.27, PALE)]
+SMOOTH = "deep_smooth"  # What was carved and rubbed down.
+def chamber_trim():
+    # A plinth, a cornice, and flat pillars between the windows, which the beams rest on.
+    o = []; plinth = [[-.05, 0], [.055, 0], [.055, .11], [.03, .15], [.012, .17], [-.05, .17]]
+    cornice = [[-.05, 4.02], [.03, 4.02], [.045, 4.08], [.045, 4.14], [.10, 4.20], [.17, 4.27], [.19, 4.33], [.19, 4.42], [.24, 4.46], [.24, 4.58], [-.05, 4.58]]
+    def run_(line, a, c, at, yaw):  # Along x where the wall faces north or south, else along z.
+        along = (a + c) / 2; o.append(prism(line, c - a, *((along, 0, at) if abs(yaw) == 90 else (at, 0, along)), SMOOTH, turn=[0, yaw, 0]))
+    for line in (plinth, cornice):
+        for a, c in ((-19.6, -2.05), (2.05, 19.6)) if line is plinth else ((-19.6, 19.6),): run_(line, a, c, 14.6, 90)
+        run_(line, -19.6, 19.6, -14.6, -90); run_(line, -14.6, 14.6, -19.6, 0); run_(line, -14.6, 14.6, 19.6, 180)
+        for a, c in ((-8.05, -.82), (.82, 8.05)) if line is plinth else ((-8.2, 8.2),): run_(line, a, c, 1.3, -90)
+        run_(line, -8.2, 8.2, -5.5, 90); run_(line, -5.6, 1.4, -8, 180); run_(line, -5.6, 1.4, 8, 0)
+    def pillar(x, z, across, w=.27):
+        """A flat pillar with its foot and head. `across` runs along x."""
+        for w_, h, d, y in ((w, 3.7, .16, .34), (w + .07, .12, .22, .22), (w + .03, .06, .19, .335), (w + .05, .07, .20, 3.86), (w + .10, .10, .26, 3.93)): o.append(b(w_ if across else d, h, d if across else w_, x, y, z, SMOOTH))
+        o.append(b(w + .1 if across else .24, .21, .24 if across else w + .1, x, .012, z, SMOOTH))
+    for sx in (-1, 1):
+        for x in (9.7, 13.8): pillar(sx * x, 14.6, True)
+        for z in (.9, 5, 9.1): pillar(sx * 19.6, z, False)
+        for x in (2.55, 5.25, 7.8): pillar(sx * x, 1.3, True, .34)
+    for x0, x1 in SOUTH:  # Frames around the windows and the way in.
+        door_ = x0 == -2; h, foot = (3.4, 0) if door_ else (3.5, .2)
+        o += [b(.10, h, .06, x, foot, 14.59, SMOOTH) for x in (x0 - .045, x1 + .045)] + [b(x1 - x0 + .19, .12, .08, (x0 + x1) / 2, foot + h - .005, 14.59, SMOOTH)]
+    for sx in (-1, 1):
+        for z0, z1 in SIDE: o += [b(.06, 3.5, .10, sx * 19.59, .2, z, SMOOTH) for z in (z0 - .045, z1 + .045)] + [b(.08, .12, z1 - z0 + .19, sx * 19.59, 3.695, (z0 + z1) / 2, SMOOTH)]
+    return o
+def chamber_roof():
+    o = [s(40.8, .3, 30.8, 0, 4.6, 0, PALE)] + [b(.6, .35, 30, x, 4.25, 0, SMOOTH) for x in (-13.8, -9.7, 9.7, 13.8)] + [b(40, .352, .6, 0, 4.252, z, SMOOTH) for z in (-10, 5, 9.1)]
+    o += [b(.44, .30, 13.2, x, 4.3, 7.95, SMOOTH) for x in (-5.7, -2, 2, 5.7)]
+    across, along = [-19.4, -13.8, -9.7, -5.7, -2, 2, 5.7, 9.7, 13.8, 19.4], [1.5, 5, 9.1, 14.4]
+    for x0, x1 in zip(across, across[1:]):  # Each field of the ceiling steps up twice.
+        for z0, z1 in zip(along, along[1:]):
+            x, z, w, d = (x0 + x1) / 2, (z0 + z1) / 2, x1 - x0 - .55, z1 - z0 - .55
+            for k, (t, y) in enumerate(((.16, 4.41), (.30, 4.50))): o += [b(w, 4.62 - y, t, x, y, z + e * (d - t) / 2, SMOOTH) for e in (-1, 1)] + [b(t, 4.621 - y, d - .01, x + e * (w - t) / 2, y - .002, z, SMOOTH) for e in (-1, 1)]
     return o
 add("deep_hall_shell", chamber(), merge=False, seats=[{"at": [x, .44, -14.2], "yaw": 0, "size": [1.2, 1.0, .8]} for x in (-6, -3, 0, 3, 6)])
-add("deep_hall_roof", [s(40.8, .3, 30.8, 0, 4.6, 0, PALE)] + [b(.6, .35, 30, x, 4.25, 0, PALE) for x in (-13.8, -9.7, 9.7, 13.8)] + [b(40, .35, .6, 0, 4.25, z, PALE) for z in (-10, 5, 9.1)])
+add("deep_hall_trim", chamber_trim(), merge=True)
+add("deep_hall_roof", chamber_roof(), merge=True)
 
 # ---- Scripted things, whose still parts are often here too
 scripted("lock", "lock"); scripted("weir", "weir", [s(3.0, .2, 3.2, 0, -.75, 1.6, "deep_bed"), s(.3, .95, 3.2, -1.647, -.953, 1.597, BRICK), s(.3, .95, 3.2, 1.647, -.953, 1.597, BRICK), s(3.0, 2.6, .3, 0, -3.15, 3.2, BRICK), b(3.0, .14, .5, 0, -.62, 3.2, STONE),

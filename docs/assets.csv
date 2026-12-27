@@ -6759,3 +6759,12 @@ art/models/deep_rock/,"Rock walls and the cut bank, sculpted by tools/assets/dee
 art/textures/deep_strata/,"Layers of the ground, made by tools/assets/deep_strata.py",Made for Skyrise,Skyrise,Own work
 art/textures/deep_strata/,"excavated_soil_wall, the grain of the earth",https://polyhaven.com/a/excavated_soil_wall,Amal Kumar,CC0
 art/textures/deep_cornerstone/baulks*.webp,"oak_veneer_01, the grain of the timber",https://polyhaven.com/a/oak_veneer_01,Jenelle van Heerden,CC0
+art/pictures/deep_views/,"Manhattan in six years, modeled and rendered by tools/deep/views.py, with skies and plants from Poly Haven (kloppenheim_06, kloofendal_48d_partly_cloudy, evening_road_01, belfast_sunset, qwantani_dusk_2 and qwantani_moonrise skies; jacaranda_tree, tree_small_02, fir_sapling_medium, searsia_lucida, grass_medium_02, namaqualand_boulder_02, rock_moss_set_01, dead_tree_trunk_02)",https://polyhaven.com,"Skyrise; Greg Zaal, Jarod Guest, Sergej Majboroda, Dimitrios Savva, Rob Tuytel, Rico Cilliers, James Ray Cock, Jenelle van Heerden and Kless Gyzen",Own work with CC0 parts
+art/models/deep_chamber/,"The stone slab, panel, cab and table of the lowest chamber, and what lies on the table, made by tools/deep/chamber_models.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_deep_year_1609.ogg,"Waves, reeds and geese at dawn, made by tools/audio/basement_chamber.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_deep_year_1664.ogg,"Gulls, a mallet and a mill, made by tools/audio/basement_chamber.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_deep_year_1791.ogg,"Carts, a church bell and rigging, made by tools/audio/basement_chamber.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_deep_year_1846.ogg,"Carts and a paddle steamer, made by tools/audio/basement_chamber.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_deep_year_1931.ogg,"Traffic, horns and rivets, made by tools/audio/basement_chamber.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_deep_year_2091.ogg,"Still water and a buoy, made by tools/audio/basement_chamber.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_elevated.ogg,"A train on the elevated railway, made by tools/audio/basement_chamber.py",Made for Skyrise,Skyrise,Own work

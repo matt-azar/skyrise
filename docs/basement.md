@@ -39,3 +39,14 @@ Every section's machines and games work, and none of them blocks the way.
 `tools/floors/basement_<section>.py` lays out each section, with scripts in `game/props/basement/<section>/` and tests in `tests/test_basement_<section>*.gd`.
 
 The ground of B9 is one material, `deep_ground`, in every room: worn earth, gravel along the walls, and mud and puddles between the piles. A painted map (`art/textures/deep_ground/map.png`) says what lies where, so nothing changes at a doorway. After moving a wall, a doorway or a lamp down there, run `tools/assets/deep_ground.py --map`, and `tools/assets/deep_rock.py` for the rooms cut in rock. The stones come from `tools/assets/deep_stone.py` and the six cornerstones from `deep_cornerstone.py`. Each of these files says at its top how to run it.
+
+## The chamber
+
+Six meters under B9 is the tower's lobby again, cut in stone. It opens once the six cornerstones are read, so it has to be worth the search.
+
+- The stone cab has a button for each cornerstone's year: 1609, 1664, 1791, 1846, 1931 and 2091. The slab closes, the cab rumbles, and when it opens the windows look out on Manhattan in that year. The worn button leads back to today, with the dark lake behind the glass.
+- Each year leaves one thing on the table, which can be carried off. After all six, a small stone tower stands in the middle. Turned, it runs the windows through the years. Nothing down there is explained in words.
+- `DeepChamber` (`chamber.gd`) is the room and the ride. `DeepYears` (`years.gd`) has each year's light, birds, smoke and what passes by. `DeepKeepsake` is a thing from the table.
+- `panes.gdshader` puts three round pictures at 46, 170 and 1300 m, so the view shifts as the player walks. Only the current year's pictures are in memory.
+- The pictures are rendered from models: `tools/deep/views_fetch.py` gets the skies and plants, `views.py YEAR` renders and `views_grade.py YEAR` makes the game's pictures. Then run `tools/assets/compress.py art/pictures/deep_views`. A place or size of something that moves is in both `views.py` and `years.gd`.
+- `tools/deep/chamber_models.py` carves the slab, panel, cab, table and keepsakes. `tools/audio/basement_chamber.py` makes the sounds.

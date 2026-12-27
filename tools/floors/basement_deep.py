@@ -324,7 +324,7 @@ import basement_deep_things
 basement_deep_things.fill(globals())
 
 # ---- The chamber
-put("chamber", "deep_hall_shell", 0, 0, 0, DEEP, 0); put("chamber_roof", "deep_hall_roof", 0, 0, 0, DEEP, 0); put("chamber_doorway", "deep_chamber", 0, 0, 0, DEEP, 0)
+put("chamber", "deep_hall_shell", 0, 0, 0, DEEP, 0); put("chamber_trim", "deep_hall_trim", 0, 0, 0, DEEP, 0); put("chamber_roof", "deep_hall_roof", 0, 0, 0, DEEP, 0); put("chamber_doorway", "deep_chamber", 0, 0, 0, DEEP, 0)
 
 # ---- Heights, quays and water
 
