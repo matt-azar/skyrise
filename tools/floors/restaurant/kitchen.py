@@ -5,6 +5,7 @@ Tops are at 0.9. The great range is an island, and the two dishes cooked on it a
 their own that share its origin (RANGE), so their scripts count from the same place.
 """
 from kit import *
+from made_things import bound, evening, oak_barrel, stored
 
 rounded = b
 
@@ -271,12 +272,10 @@ def ice_box():
 def larder_heap():
     """Sacks, crates and strings of onions by the wall."""
     out = [hit(1.7, 0.6, 0.55, 0, 0, 0)]
-    for x, r, m in ((-0.6, 0.24, "#cbb894 r0.95"), (-0.12, 0.21, "#d6c7a6 r0.95")):
-        out += [lathe([[0, 0], [r * 0.85, 0], [r, 0.08], [r * 0.98, 0.3], [r * 0.8, 0.44], [r * 0.95, 0.52], [r * 1.0, 0.55], [r * 0.85, 0.54], [r * 0.7, 0.45]], x, 0, 0, m, sides=16)]
-    out += [sph(0.34, 0.12, 0.34, -0.12, 0.4, 0, "#f3eee2 r0.95", sides=14)]
-    for z in (-0.13, 0.13): # A crate of apples on another.
-        out += [b(0.62, 0.06, 0.012, 0.48, y, z * 2, OAK) for y in (0.02, 0.1, 0.18, 0.28, 0.36)]
-    out += [b(0.012, 0.44, 0.5, 0.48 + i * 0.31, 0, 0, OAK) for i in (-1, 1)] + [b(0.6, 0.02, 0.5, 0.48, y, 0, OAK) for y in (0.02, 0.26)]
+    out += stored("open_sack", 0.5, 0.52, 0.5, -0.6, 0, 0, 20, kit="evening_things") + stored("open_sack", 0.44, 0.5, 0.44, -0.12, 0, 0, 130, kit="evening_things")
+    out += [sph(0.34, 0.12, 0.34, -0.12, 0.38, 0, "#f3eee2 r0.95", sides=14)]
+    for y in (0, 0.235): # A crate of apples on another.
+        out += stored("slat_crate", 0.63, 0.23, 0.5, 0.48, y, 0, kit="evening_things")
     out += [b(1.3, 0.035, 0.03, 0, 1.94, -0.25, OAK, r=0.008)]
     return out
 
@@ -331,7 +330,7 @@ def desk():
     out += [lathe([[0, 0], [0.028, 0], [0.03, 0.03], [0.012, 0.045], [0.014, 0.05], [0, 0.05]], 0.24, 1.095, -0.2, "#1c2b40 r0.1", sides=12), tube([[0, 0.04, 0], [0.03, 0.2, 0.02]], 0.0035, "#e8e2d0 r0.6", 0.24, 1.09, -0.2, sides=5)]
     for k, m in enumerate((PEACOCK, "#6a2c24 r0.7", "#b79a5a r0.7", "#26342a r0.7", PLUM)):
         out.append(b(0.24, 0.045, 0.32, -0.25 + 0.012 * (k % 3), 0.32 + 0.046 * k, 0, m, r=0.004, turn=[0, 5 * (k % 3) - 4, 0]))
-    return out
+    return bound(out)
 
 
 def staff_table():
@@ -431,16 +430,9 @@ def pass_counter():
 
 # --- What fills the corners
 
-SLAT = "#b08a58 r0.85"
-
-
 def slats(w, h, d, x, y, z):
     """An open crate."""
-    out = [b(w, 0.015, d, x, y, z, SLAT)] + [b(0.03, h, 0.03, x + i * (w / 2 - 0.02), y, z + j * (d / 2 - 0.02), SLAT) for i in (-1, 1) for j in (-1, 1)]
-    for k in range(3):
-        at = y + 0.01 + k * h / 3
-        out += [b(w, h / 3 - 0.02, 0.012, x, at, z + j * d / 2, SLAT) for j in (-1, 1)] + [b(0.012, h / 3 - 0.02, d, x + i * w / 2, at, z, SLAT) for i in (-1, 1)]
-    return out
+    return stored("slat_crate", w, h, d, x, y, z, kit="evening_things")
 
 
 def crate_stack():
@@ -467,9 +459,7 @@ def bins():
     """Oak barrels of flour and salt, with a scoop, and a basket of loaves."""
     out = [hit(1.6, 0.68, 0.5, 0, 0, 0)]
     for x, r, h, m in ((-0.52, 0.25, 0.68, "#f3eee2 r0.95"), (0.02, 0.22, 0.58, "#e3ded6 r0.7")):
-        out += [lathe([[0, 0], [r * 0.82, 0], [r, h * 0.5], [r * 0.84, h], [r * 0.78, h], [r * 0.78, h - 0.05], [0, h - 0.03]], x, 0, 0, "#8a6238 r0.8", sides=18), cyl(r * 1.54, 0.012, x, h - 0.05, 0, m)]
-        out += [lathe([[r * q, 0], [r * q + 0.006, 0.004], [r * q + 0.006, 0.03], [r * q, 0.034]], x, h * y - 0.017, 0, IRON, sides=18) for y, q in ((0.12, 0.88), (0.3, 0.955), (0.7, 0.955), (0.88, 0.89))]
-        out += [sph(r * 1.1, 0.09, r * 1.1, x, h - 0.075, 0, m, sides=14)]
+        out += oak_barrel(r, h, x, 0, 0, 40 * x, open_top=True) + [cyl(r * 1.6, 0.012, x, h - 0.08, 0, m), sph(r * 1.3, 0.1, r * 1.3, x, h - 0.115, 0, m, sides=16)]
     out += [cyl(0.02, 0.16, 0.06, 0.62, 0.03, OAK, turn=[52, 25, 0]), lathe([[0, 0], [0.04, 0.005], [0.045, 0.1], [0.04, 0.1], [0, 0.01]], 0.03, 0.55, -0.04, TIN, sides=12, turn=[52, 25, 0])]
     out += basket(0.52, 0, 0, 0.22, 0.42)
     return out
@@ -519,8 +509,8 @@ def lid_rail():
 def brooms():
     """A rail of brooms, a mop in its pail, and a dustpan. The origin is on the wall."""
     out = [b(1.0, 0.07, 0.025, 0, 1.42, 0.02, WOOD_, r=0.008), hit(0.95, 0.4, 0.25, 0, 0, 0.15)]
-    for x, m, wide in ((-0.38, "#b98f4c r0.95", 0.26), (-0.06, "#3a2c22 r0.95", 0.32)):
-        out += [cyl(0.024, 1.35, x, 0.17, 0.1, OAK), b(wide, 0.05, 0.07, x, 0.15, 0.1, WOOD_, r=0.012), b(wide - 0.02, 0.15, 0.055, x, 0.003, 0.1, m, r=0.01), b(0.05, 0.05, 0.07, x, 1.43, 0.06, BRASS, r=0.01)]
+    for x, wide in ((-0.38, 0.26), (-0.06, 0.32)):
+        out += [cyl(0.024, 1.33, x, 0.13, 0.1, OAK), b(0.05, 0.05, 0.07, x, 1.43, 0.06, BRASS, r=0.01), *stored("scrub_head", wide, 0.15, 0.085, x, 0.003, 0.1, kit="evening_things")]
     out += [lathe([[0, 0], [0.12, 0], [0.155, 0.26], [0.16, 0.265], [0.146, 0.26], [0.115, 0.012], [0, 0.012]], 0.32, 0, 0.18, ZINC, sides=18), cyl(0.024, 1.3, 0.32, 0.18, 0.15, OAK, turn=[-3, 0, 0]), *[tube(bend([0, 0.34, 0], [0.05 * math.cos(a), 0.3, 0.05 * math.sin(a)], [0.09 * math.cos(a), 0.12, 0.09 * math.sin(a)], steps=3), 0.012, "#d8d0bd r0.95", 0.32, 0, 0.17, sides=5) for a in (k * math.tau / 11 for k in range(11))]]
     return out + [b(0.22, 0.2, 0.012, 0.13, 1.08, 0.03, "#8c2f24 r0.4", r=0.004), b(0.03, 0.14, 0.02, 0.13, 1.28, 0.03, "#8c2f24 r0.4", r=0.008)]
 
