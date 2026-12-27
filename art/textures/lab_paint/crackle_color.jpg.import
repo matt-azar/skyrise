@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://xlam3b3qqbhv"
-path="res://.godot/imported/crackle_color.jpg-cd5347ec279a54c55817108dcbd86c38.ctex"
+path.s3tc="res://.godot/imported/crackle_color.jpg-cd5347ec279a54c55817108dcbd86c38.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/lab_paint/crackle_color.jpg"
-dest_files=["res://.godot/imported/crackle_color.jpg-cd5347ec279a54c55817108dcbd86c38.ctex"]
+dest_files=["res://.godot/imported/crackle_color.jpg-cd5347ec279a54c55817108dcbd86c38.s3tc.ctex"]
 
 [params]
 

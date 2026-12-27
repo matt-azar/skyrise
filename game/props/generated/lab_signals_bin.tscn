@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from 48a458b6a397308f1f88beb4b39e0f63 as 3bffd421c1e9f847a290488bda9d40a2
+
+[ext_resource type="PackedScene" path="res://art/models/lab_signals/bin.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.26, 0.31, 0.26)
+
+[node name="LabSignalsBin" type="StaticBody3D" unique_id=968638349]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.155, 0)
+shape = SubResource("box_1")
+
+[node name="Bin1" parent="." unique_id=1990512492 instance=ExtResource("ext_1")]

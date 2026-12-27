@@ -2547,6 +2547,7 @@
     "res://art/textures/lab_signals/board.webp",
     "res://art/sounds/loop_lab_signals_drive.ogg",
     "res://game/props/secret_lab/signals_lamps.gdshader",
+    "res://game/props/generated/lab_signals_frame_door.tscn",
     "res://game/props/secret_lab/signals_tube.gdshader",
     "res://art/sounds/loop_lab_signals_printer.ogg",
     "res://art/textures/lab_signals/plates.webp",

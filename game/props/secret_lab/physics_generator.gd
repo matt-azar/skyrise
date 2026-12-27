@@ -58,9 +58,9 @@ func _ready() -> void:
 	_tube.emission_enabled = true
 	_tube.emission = Color("c8dcff")
 	_tube.emission_energy_multiplier = 0.0
-	var glass := cylinder(0.019, 0.88, Vector3(-0.62, 0.62, 0.56), "#dfe3dc r0.2")
+	var glass := cylinder(0.019, 0.88, Vector3(-0.87, 0.6, 0.0), "#dfe3dc r0.2")
 	glass.material_override = _tube
-	glass.rotation = Vector3(0.12, 0, 0.1)
+	glass.rotation = Vector3(0, 0, 0.12)
 	var panel := pivot(Vector3(0, 1.0, 1.0))
 	panel.rotation.x = -0.75
 	_needle = LabPhysicsKit.dial(self, "kilovolts", 0.09, Vector3(-0.13, 0.0, 0.028), panel)
