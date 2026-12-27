@@ -36,8 +36,6 @@ var _small: Label3D
 var _typed := ""
 var _wait := 0.0
 var _level := 1
-var _ring: Mesh
-var _face: Mesh
 var _only := 0
 var _single: Node3D
 var _question: Interactable
@@ -45,15 +43,22 @@ var _question: Interactable
 
 func _ready() -> void:
 	set_process(false)
-	# Turned lathes point up, so buttons are pivots that point out of the wall.
-	_ring = Shapes.lathe([Vector2(0.0255, 0), Vector2(0.034, 0), Vector2(0.0355, 0.003), Vector2(0.034, 0.008),
-			Vector2(0.0295, 0.0095), Vector2(0.0265, 0.0075), Vector2(0.0255, 0.003)], Blocks.material(BRASS), 32)
-	_face = Shapes.lathe([Vector2(0, 0.001), Vector2(0.0258, 0.001), Vector2(0.0252, 0.005), Vector2(0.018, 0.0072),
-			Vector2(0, 0.008)], Blocks.material(ONYX), 32)
 	_build_stops()
 	_build_question()
 	show_level(_level)
 	Visited.whenever(self, _show_names)
+
+
+## A button's rim and its cap. Turned lathes point up, so buttons are pivots that point
+## out of the wall.
+static func ring_mesh() -> Mesh:
+	return Shapes.lathe([Vector2(0.0255, 0), Vector2(0.034, 0), Vector2(0.0355, 0.003), Vector2(0.034, 0.008),
+			Vector2(0.0295, 0.0095), Vector2(0.0265, 0.0075), Vector2(0.0255, 0.003)], Blocks.material(BRASS), 32)
+
+
+static func face_mesh() -> Mesh:
+	return Shapes.lathe([Vector2(0, 0.001), Vector2(0.0258, 0.001), Vector2(0.0252, 0.005), Vector2(0.018, 0.0072),
+			Vector2(0, 0.008)], Blocks.material(ONYX), 32)
 
 
 ## One large button instead of all the others, for an elevator with one stop. 0 brings
@@ -100,8 +105,9 @@ func show_level(level: int) -> void:
 		_display(Building.label_of(level), "")
 
 
-## What a stop is called on the way there.
+## Where the elevator is going, from the press of the button until it is there.
 func show_ride(stop: Dictionary) -> void:
+	_big.text = String(stop.label)
 	_small.text = Visited.name_of(stop).to_upper()
 
 
@@ -136,8 +142,6 @@ func _choose(stop: Dictionary) -> void:
 	_typed = ""
 	set_process(false)
 	if can_choose(stop):
-		show_level(_level)
-		show_ride(stop)
 		chosen.emit(int(stop.level))
 		return
 	if Visited.has_floor(stop.floor):
@@ -204,8 +208,6 @@ func go_somewhere_new() -> void:
 	_typed = "" # Or a number typed just before would still count.
 	set_process(false)
 	var stop := somewhere_new(_level)
-	show_level(_level)
-	show_ride(stop)
 	chosen.emit(int(stop.level))
 
 
@@ -338,8 +340,8 @@ func _button(text: String, prompt: String, at: Vector3, size: float, action: Cal
 	cap.name = "Cap"
 	cap.scale = Vector3.ONE * size
 	cap.rotation.x = PI / 2.0
-	part(_ring, Vector3.ZERO, cap)
-	part(_face, Vector3.ZERO, cap)
+	part(ring_mesh(), Vector3.ZERO, cap)
+	part(face_mesh(), Vector3.ZERO, cap)
 	_press_in(button, cap)
 	var label := words(text, (0.03 if text.length() < 3 else 0.022) * size, Vector3(0, 0, 0.0105 * size), IVORY, "sign", button)
 	label.name = "Label"

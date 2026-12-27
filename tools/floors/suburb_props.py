@@ -214,6 +214,7 @@ wprops("suburb", {
     "suburb_workbench": prop([hit(1.8, 0.89, 0.6, 0, 0, 0)], [m("things/bench", "bench"), {"scene": "res://art/models/bench_vice_01/bench_vice_01.gltf", "at": [0.72, 0.89, 0.16]}]), "suburb_bench_drawers": script("drawers"),
     "suburb_board_sign": script("label", models=[m("street/signs", "board")]),
     "suburb_easel": script("label", [hit(0.62, 1.0, 0.4, 0, 0, 0)], models=[m("street/signs", "easel")]),
+    "suburb_trestle_top": prop([b(1.6, 0.02, 0.9, 0, 0.751, 0, "suburb_ply", solid=True)]),
     "suburb_sawhorse": prop([hit(1.1, 0.75, 0.4, 0, 0, 0)], [m("street/lawn", "sawhorse")]),
     "suburb_cartons": prop([hit(1.1, 0.78, 0.46, 0.27, 0, 0)], [m("things/boxes", "cartons")]),
 }, apart=True)
@@ -379,11 +380,11 @@ def street(props, on):
     put("front_ten_lantern", "suburb_lantern", 1.86, -10.8, 0, 1.85, lamp_id="porch_10", porch=True, energy=1.0, reach=4.5)
     put("front_ten_words", "suburb_label", 0.6, -10.95, 180, lines=[["No. 10", 0.3, 1.0, 1.5, 0.02, "#1d1d1f"], ["FRONT", 0.3, 1.0, 1.1, 0.02, "#1d1d1f"]])
     put("bones", "suburb_bones", 11.0, -2.1, 270)
-    put("bones_door", "suburb_front_door", 11.0, -1.6, 270, address="12", paint="#b9b6ae")
+    put("bones_door", "suburb_front_door", 11.0, -1.6, 270, address="12", paint="#b9b6ae", bell_at=[0.65, 1.15, 0.075])
     put("sawhorse_a", "suburb_sawhorse", 13.4, -0.4, 90)
     put("sawhorse_b", "suburb_sawhorse", 14.5, -0.4, 90)
-    put("sawhorse_top", "suburb_label", 13.95, -0.4, 0, lines=[])
-    put("plan", "document", 13.95, -0.4, 90, 0.8, text="suburb/plan")
+    put("sawhorse_top", "suburb_trestle_top", 13.95, -0.4)
+    put("plan", "document", 13.95, -0.4, 90, 0.774, text="suburb/plan")
     put("bones_chair", "suburb_chair", 13.2, 1.6, 200)
     for i, z in enumerate((-3.4, -1.0)): put(f"side_fence_{i + 1}", "suburb_fence", -11.0, z, 90)
     # Upstairs at number four.

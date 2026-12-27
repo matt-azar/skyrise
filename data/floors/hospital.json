@@ -76,7 +76,7 @@
     {"id": "front_umbrellas", "kind": "hospital_front_umbrellas", "at": [3.55, 1.68]},
     {"id": "front_wheelchair", "kind": "hospital_front_wheelchair", "at": [2.35, 2.05]},
     {"id": "front_wheelchair_card", "kind": "hospital_front_rolling_place", "at": [2.35, 1.4], "y": 1.5, "set": {"text": "WHEELCHAIR\nPLEASE RETURN HERE", "height": 0.032}},
-    {"id": "front_plant_east", "kind": "hospital_front_plant", "at": [6.35, 1.8], "yaw": 80},
+    {"id": "front_plant_east", "kind": "hospital_front_plant", "at": [5.35, 1.7], "yaw": 80},
     {"id": "front_bench_1", "kind": "hospital_front_bench", "at": [-4.85, 1.72]},
     {"id": "front_bench_2", "kind": "hospital_front_bench", "at": [-2.65, 1.72]},
     {"id": "front_rug", "kind": "hospital_front_rug", "at": [-3.75, 3.15]},
