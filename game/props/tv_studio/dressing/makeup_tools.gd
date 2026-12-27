@@ -16,7 +16,7 @@ func _ready() -> void:
 			handle("Dust with powder", Vector3(0.14, 0.12, 0.14), Vector3(0, 0.05, 0), func(_player: Player) -> void: _dust())
 		"spray":
 			_can(_part_for(Vector3.ZERO))
-			handle("Take the hairspray", Vector3(0.08, 0.2, 0.08), Vector3(0, 0.1, 0), _take_spray)
+			KeptPlace.of(handle("Take the hairspray", Vector3(0.08, 0.2, 0.08), Vector3(0, 0.1, 0), _take_spray), [_part], "hairspray")
 		"brushes":
 			_part = pivot(Vector3(0, 0.02, 0))
 			for i: int in 7:
@@ -127,10 +127,6 @@ func _take_spray(player: Player) -> void:
 		mist.damping_min = 0.5
 		mist.damping_max = 0.9
 	Hands.of(player).take(held)
-	_part.hide()
-	held.tree_exited.connect(func() -> void:
-		if is_inside_tree():
-			_part.show())
 
 
 func _sheet(parent: Node3D) -> void:

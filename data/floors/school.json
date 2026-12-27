@@ -313,6 +313,7 @@
     {"id": "desk_27", "kind": "school_desks", "at": [-17.2, -11.6], "yaw": 90, "set": {"columns": 1, "rows": 1, "down": [0], "yours": 0}, "storey": 1},
     {"id": "window_27", "kind": "school_window_end", "at": [-16.6, -14.85], "y": 1, "storey": 1},
     {"id": "clock_27", "kind": "school_clock", "at": [-19.85, -11.6], "y": 2.75, "yaw": 90, "storey": 1},
+    {"id": "gift_27", "kind": "school_gift", "at": [-17.2, -12.35], "yaw": 90, "storey": 1},
     {"id": "drawing_27", "kind": "school_papers", "at": [-13.11, -10.4], "y": 1.5, "yaw": -90, "set": {"pictures": ["draw_me"], "columns": 1, "tall": 0.3, "cork": false}, "storey": 1},
     {"id": "tone_27", "kind": "school_tone", "at": [-16.5, -11.5], "y": 3, "set": {"tone": "loop_school_room", "volume": -22.0}, "storey": 1},
     {"id": "board_26", "kind": "school_board", "at": [-14.6, -7.89], "storey": 1},

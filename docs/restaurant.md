@@ -55,7 +55,7 @@ Seven courses, in any order, each made by hand somewhere on the floor. A finishe
 | Dining room | `dining` | Lay a table to Anselme's ruler, fold napkins, order a course at the lectern, ring for service, eat the seven courses |
 | on wheels there | `carts` | Duck press, crêpes Suzette in flames, cheese trolley, dessert trolley |
 | Bar | `bar` | The absinthe ritual, bottles and beer at a zinc counter, dominoes against an empty chair, a machine that plays three violins |
-| Foyer, cloakroom, washroom | `foyer` | The reservation book, seating plan, telephone, coats and tickets, hats to try on, a shoe-shine, perfume |
+| Foyer, cloakroom, washroom | `foyer` | The reservation book, seating plan, telephone, coats and tickets, hats to try on, a shoe-shine, perfume. The telephone rings for the parties while the player works on the plan, and once for each piece of news |
 | Kitchen and passage | `kitchen` | The great range, consommé, sole, order tickets, the pass, sauces, chopping, washing up, silver polishing |
 | Pastry kitchen | `pastry` | Soufflé, pulled sugar, a tower of cream puffs, tempering chocolate, a cake to write on, dough to roll |
 | Cold larder | `larder` | Oysters, ice carving, the sorbet churn, the lobster tank, a ham slicer, Gaspard's knots and cylinders |

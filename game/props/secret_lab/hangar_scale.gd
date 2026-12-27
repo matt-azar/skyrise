@@ -1,7 +1,7 @@
 class_name LabHangarScale
 extends Prop
 ## The floor scale. It weighs what the crane sets on it, and shows how much of that
-## weight the lifting field has taken away. It hardly notices the player.
+## weight the lifting field has taken away. A person moves its needle a little.
 
 const HEIGHT := 0.045
 const PLATFORM := Rect2(-17.35, -11.35, 1.5, 1.5) # On the plan
@@ -37,7 +37,7 @@ func _process(delta: float) -> void:
 		return
 	var goal := wanted()
 	if goal == 0.0 and _is_stood_on():
-		goal = 0.004
+		goal = Player.POUNDS / 2000.0
 	if absf(goal - shown) < 0.0005:
 		_rest = 0.25
 		return

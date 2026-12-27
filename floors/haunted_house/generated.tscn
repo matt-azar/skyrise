@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 99bd7173163e8dafdee8aad350b40ccd as 94e5eb8901828a2769a3c2b4434b780b
+; built from edd8ff1658fd2bdb46bf7b27f847a4db as 19112685e223047eb21346ad45b8b291
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/haunted_boards.tres" id="ext_2"]
@@ -18506,7 +18506,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 4, -14.75)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.35, 4, -11.6)
 
 [node name="TradeBackLid" parent="Props" unique_id=149796322 instance=ExtResource("ext_596")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 13, 4, -13.95)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15, 4, -13.9)
 
 [node name="TradeBackClock" parent="Props" unique_id=2056370933 instance=ExtResource("ext_590")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.09, 5.5, -8.3)

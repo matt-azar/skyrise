@@ -22,6 +22,8 @@ var _mound: Node3D
 var _kettle: Node3D
 var _lid: Node3D
 var _switch: Interactable
+var _toggle_part: Node3D
+var _lit: MeshInstance3D # The switch's lamp, burning.
 var _door: Interactable
 var _left := 0.0
 var _until_pop := 0.0
@@ -61,11 +63,28 @@ func _ready() -> void:
 	add_child(_flying)
 	_light = lamp(Vector3(0, 1.72, 0.08), Color(1.0, 0.76, 0.42), 0.9, 1.7)
 	_heat = loop("loop_warmer", KETTLE, -14.0, 7.0)
-	_switch = handle("Start the kettle", Vector3(0.2, 0.18, 0.1), Vector3(0.33, 0.72, 0.36), func(_by: Player) -> void: _toggle())
-	box(Vector3(0.05, 0.075, 0.012), Vector3(0.33, 0.72, 0.335), "brass")
+	_make_switch()
 	_door = handle("", Vector3(0.78, 0.5, 0.06), Vector3(0, 1.16, 0.33), _scoop)
 	Blocks.light_from_probes(self)
 	_update()
+
+
+## A plate at the top of the glass. The kettle hangs behind it, and pointing at the kettle
+## works it too. The doors below are for the scoop.
+func _make_switch() -> void:
+	rounded(Vector3(0.5, 0.075, 0.014), 0.005, Vector3(0, 1.735, 0.302), "brass")
+	rounded(Vector3(0.48, 0.058, 0.004), 0.002, Vector3(0, 1.735, 0.3095), "#2a0609 r0.4")
+	words("KETTLE", 0.046, Vector3(-0.12, 1.735, 0.3125), Color(1.0, 0.86, 0.55), "deco")
+	words("ON", 0.02, Vector3(0.1, 1.75, 0.3125), Color(1.0, 0.86, 0.55), "deco")
+	words("OFF", 0.02, Vector3(0.1, 1.722, 0.3125), Color(1.0, 0.86, 0.55), "deco")
+	var collar := cylinder(0.02, 0.008, Vector3(0.055, 1.735, 0.314), "brass")
+	collar.rotation.x = PI / 2.0
+	_toggle_part = pivot(Vector3(0.055, 1.735, 0.314))
+	tube([Vector3.ZERO, Vector3(0, 0, 0.03)], 0.006, "brass", _toggle_part)
+	ball(0.009, Vector3(0, 0, 0.032), "brass", _toggle_part)
+	ball(0.014, Vector3(0.18, 1.735, 0.312), "#5a2a12 r0.25")
+	_lit = ball(0.015, Vector3(0.18, 1.735, 0.312), "#ffa030 r0.3 g3")
+	_switch = handle("Start the kettle", Vector3(0.84, 0.62, 0.06), Vector3(0, 1.73, 0.33), func(_by: Player) -> void: _toggle())
 
 
 ## Kernels over a smooth mound. The whole heap rises as the bin fills.
@@ -114,7 +133,7 @@ func _toggle() -> void:
 
 func _set_stage(new_stage: Stage) -> void:
 	if (stage == Stage.OFF) != (new_stage == Stage.OFF):
-		sound("switch", Vector3(0.33, 0.72, 0.36), -8.0)
+		sound("switch", _toggle_part.position, -8.0)
 	stage = new_stage
 	if stage == Stage.OFF:
 		_heat.stop()
@@ -149,6 +168,8 @@ func _update() -> void:
 	var wide := lerpf(0.35, 1.0, pow(full, 0.3))
 	_mound.scale = Vector3(wide, lerpf(0.14, 1.0, full), wide)
 	_mound.visible = corn >= 1.0
+	_lit.visible = stage != Stage.OFF
+	_toggle_part.rotation.x = 0.5 if stage == Stage.OFF else -0.5
 	_switch.prompt = "Start the kettle" if stage == Stage.OFF else "Stop the kettle"
 	_door.prompt = "Scoop a tub of popcorn" if corn >= TUB else ("Warming up" if stage == Stage.WARMING else "Popping" if stage == Stage.POPPING else "Empty popcorn bin")
 

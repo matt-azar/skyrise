@@ -1,23 +1,31 @@
 class_name RestFoyerPhone
 extends Prop
-## The candlestick telephone on Anselme's stand. Three parties ring for a table, and
-## Anselme himself when there is news.
+## The candlestick telephone on Anselme's stand. Three parties ring for a table
+## while the player seats the evening, and Anselme once when there is news. After one
+## round of ringing they wait on the line until somebody picks up.
+
+## It began to ring, or stopped.
+signal rang
 
 const GROUP := &"rest_foyer_phone"
 const CALLERS: Array[String] = ["colonel", "blanc", "finch"]
-const HEARD := 7.5 # Meters. It waits until there is somebody to hear it.
+const HEARD := 7.5 # Meters. News waits until there is somebody to hear it.
 const RINGS := 4
 
 ## Parties whose call was taken.
 var answered: Array[String] = []
 ## News that Anselme has not told yet: "plan" or "star".
 var waiting: Array[String] = []
+## Whoever has had a round of ringing, and only waits now.
+var rung: Array[String] = []
+## Somebody is at the plan.
+var seating := false
 
 var _voice: Voice
 var _receiver: Node3D
 var _handle: Interactable
 var _next := 6.0
-var _rung := 0
+var _rings_left := 0
 var _ringing := 0.0
 var _lifted := false
 
@@ -44,12 +52,13 @@ func _ready() -> void:
 
 
 func capture() -> Dictionary:
-	return {"answered": answered, "waiting": waiting}
+	return {"answered": answered, "waiting": waiting, "rung": rung}
 
 
 func restore(state: Dictionary) -> void:
 	answered.assign(state.get("answered", []))
 	waiting.assign(state.get("waiting", []))
+	rung.assign(state.get("rung", []))
 	_name_it()
 
 
@@ -70,14 +79,18 @@ func is_ringing() -> bool:
 func expect(news: String) -> void:
 	if not waiting.has(news):
 		waiting.append(news)
-	_rung = 0
 	_next = 3.0
 
 
-## Somebody is at the plan, so the next call comes soon.
-func hurry() -> void:
-	_rung = 0
-	_next = minf(_next, 2.0)
+## Somebody sits down to the plan, or leaves it. The parties ring while they are there.
+func seat(now: bool) -> void:
+	seating = now
+	if now:
+		_next = 2.0
+		for id: String in CALLERS:
+			rung.erase(id)
+	elif CALLERS.has(caller()):
+		_rings_left = 0
 
 
 func _wait() -> void:
@@ -85,20 +98,32 @@ func _wait() -> void:
 		_ringing -= 0.5
 		if _ringing <= 0.0:
 			_name_it()
-	if _lifted or caller().is_empty() or not HotelPaper.is_near(self, HEARD):
+			rang.emit()
+	if _lifted or (_rings_left <= 0 and not _may_ring()):
 		return
 	_next -= 0.5
 	if _next > 0.0:
 		return
-	_rung += 1
-	_next = 4.0 if _rung % RINGS != 0 else 45.0 # It gives up for a while.
+	if _rings_left <= 0:
+		_rings_left = RINGS
+		rung.append(caller())
+	_rings_left -= 1
+	_next = 4.0
 	_ringing = 3.5
 	sound("hotel_ring", Vector3(0, 0.1, 0), -9.0)
 	_name_it()
+	rang.emit()
 	var shake := create_tween()
 	for i: int in 8:
 		shake.tween_property(_receiver, "rotation:z", 0.05 * (1 if i % 2 == 0 else -1), 0.05)
 	shake.tween_property(_receiver, "rotation:z", 0.0, 0.05)
+
+
+func _may_ring() -> bool:
+	var who := caller()
+	if who.is_empty() or rung.has(who):
+		return false
+	return seating if CALLERS.has(who) else HotelPaper.is_near(self, HEARD)
 
 
 func answer(_player: Player) -> void:
@@ -108,6 +133,8 @@ func answer(_player: Player) -> void:
 		return
 	_lifted = true
 	_ringing = 0.0
+	_rings_left = 0
+	rang.emit()
 	sound("hotel_receiver_up", Vector3(0, 0.2, 0), -6.0)
 	var lift := create_tween().set_trans(Tween.TRANS_SINE)
 	lift.tween_property(_receiver, "transform", Transform3D(Basis(Vector3.BACK, 0.5), Vector3(-0.09, 0.27, 0.05)), 0.3)
@@ -128,7 +155,6 @@ func answer(_player: Player) -> void:
 	else:
 		waiting.erase(who)
 		_voice.speak("restaurant_foyer/anselme_" + who)
-	_rung = 0
 	_name_it()
 
 
@@ -137,6 +163,7 @@ func _hang_up() -> void:
 		return
 	_lifted = false
 	_next = 5.0
+	rang.emit()
 	sound("hotel_receiver_down", Vector3(0, 0.2, 0), -6.0)
 	create_tween().tween_property(_receiver, "transform", Transform3D(Basis.IDENTITY, Vector3(-0.036, 0.185, 0)), 0.25).set_trans(Tween.TRANS_SINE)
 	_name_it()

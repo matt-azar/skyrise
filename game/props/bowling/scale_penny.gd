@@ -29,7 +29,6 @@ const FORTUNES: Array[String] = [
 ]
 const DIAL := Vector3(0, 1.436, -0.09)
 const FULL := 300.0
-const OWN_WEIGHT := 151.0
 
 var visits := 0
 
@@ -102,11 +101,7 @@ func _turn() -> void:
 func _step_on() -> void:
 	visits += 1
 	_dropped = _card != null
-	var carried := Hands.carried(self)
-	var extra := 0.0
-	if carried != null:
-		extra = float(String(carried.id).get_slice(":", 1).to_int()) if String(carried.id).begins_with("bowling_ball:") else carried.mass * 2.2
-	_load = OWN_WEIGHT + [0, 0, 1, 0, -1][visits % 5] + extra
+	_load = Player.POUNDS
 	sound("bowling_scale_spring", Vector3(0, 0.2, 0), -7.0)
 	set_process(true)
 
@@ -161,7 +156,7 @@ func _take(player: Player) -> void:
 	print_.width = 0.084 / print_.pixel_size
 	print_.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	print_.line_spacing = -8.0
-	var weight := words("%d LB" % roundi(OWN_WEIGHT + [0, 0, 1, 0, -1][visits % 5]), 0.0075, Vector3(0.033, 0.0022, 0.022), Color("d4622a"), "bold", card)
+	var weight := words("%d LB" % Player.POUNDS, 0.0075, Vector3(0.033, 0.0022, 0.022), Color("d4622a"), "bold", card)
 	weight.rotation.x = -PI / 2.0
 	card.verb = "Read again"
 	card.on_use = func(by: Player) -> void: Captions.say(by, line)

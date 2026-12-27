@@ -104,7 +104,7 @@ func _weigh() -> void:
 	tween.tween_property(_slide, ^"position:x", 0.1, 0.5)
 	tween.tween_property(_slide, ^"position:x", 0.04, 0.9)
 	tween.parallel().tween_property(_beam, ^"rotation:z", 0.0, 1.4).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-	tween.tween_callback(func() -> void: say("The scale reads 158 pounds."))
+	tween.tween_callback(func() -> void: say("The scale reads %d pounds." % Player.POUNDS))
 
 
 func _measure(player: Player) -> void:

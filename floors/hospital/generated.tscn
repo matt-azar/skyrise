@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 8790be281363e93d3aa43088001f4fe7 as ff571b73ddf1d262bf42380fbd226010
+; built from 63e9688f356b188ded66f329cc795e36 as cf94f0c871608585fbb7498e03815a13
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/hospital_hex.tres" id="ext_2"]
@@ -3440,7 +3440,7 @@ PLEASE RETURN HERE"
 height = 0.032
 
 [node name="FrontPlantEast" parent="Props" unique_id=1386851709 instance=ExtResource("ext_105")]
-transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 6.35, 0, 1.8)
+transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 5.35, 0, 1.7)
 
 [node name="FrontBench1" parent="Props" unique_id=1953787362 instance=ExtResource("ext_81")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.85, 0, 1.72)

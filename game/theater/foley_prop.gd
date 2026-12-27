@@ -79,8 +79,8 @@ func _build() -> void:
 		"foley_steps":
 			part(Pieces.of("theater_foley_gear", "Shoes"), Vector3.ZERO, _moving)
 		"foley_door":
-			box(Vector3(0.5, 0.85, 0.04), Vector3.ZERO, "walnut", _moving)
-			ball(0.028, Vector3(0.19, -0.02, 0.05), "brass", _moving)
+			box(Vector3(0.71, 1.24, 0.04), Vector3(0, -0.06, 0), "walnut", _moving)
+			ball(0.028, Vector3(0.29, -0.02, 0.05), "brass", _moving)
 		"foley_bell":
 			lathe([Vector2(0.075, 0), Vector2(0.065, 0.02), Vector2(0.045, 0.075), Vector2(0.02, 0.095), Vector2(0, 0.1)], Vector3.ZERO, "brass", _moving)
 			cylinder(0.014, 0.1, Vector3(0, 0.14, 0), "walnut", _moving)

@@ -20,7 +20,7 @@ func test_stairs_and_calls_join_storeys() -> void:
 	check(Facts.has("floor_entered:%d" % (low + 1)), "arriving by stairs was not announced")
 	equal(game.elevator.level, low, "the elevator should stay where it was")
 	# Call it up here.
-	var button := game.elevator.find_child("Landing%d" % (low + 1), false, false).get_node(^"CallButton") as Interactable
+	var button := game.elevator.find_child("Landing%d" % (low + 1), false, false).get_node(^"CallButton/Button") as Interactable
 	player.place(up + Vector3(0.6, 0, 0), 0.0, 0.0)
 	await physics_frames(3)
 	await use(button, "the call button")
