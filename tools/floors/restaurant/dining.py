@@ -287,7 +287,7 @@ PLACES += [P("dining_seven_table", "rest_table_90", 0, 13.0), P("dining_seven", 
            P("dining_bucket", "rest_dining_bucket", 0.82, 13.55), P("dining_gueridon", "rest_dining_gueridon", -0.95, 13.6)]
 PLACES += [P("dining_laying", "rest_dining_laying", -2.05, 10.3, FLIP), P("dining_folding", "rest_dining_folding", 2.15, 10.3, FLIP)]
 PLACES += [P("dining_lectern", "rest_dining_lectern", -2.95, 6.75, FLIP - 20), P("dining_violin", "rest_dining_violin", 2.65, 6.75, 0)]
-PLACES += [P("dining_grand_west", "rest_dining_grand", -9.55, 10.5), P("dining_grand_east", "rest_dining_grand", 9.55, 11.0, 60)]
+PLACES += [P("dining_grand_west", "rest_dining_grand", -9.6, 8.4), P("dining_grand_east", "rest_dining_grand", 9.6, 8.4, 60)]
 PLACES += [P("dining_buffet_west", "rest_dining_buffet", WEST + 0.29, 7.2, 90), P("dining_buffet_east", "rest_dining_buffet", EAST - 0.29, 7.9, -90)]
 PLACES += [P(f"dining_fern_{k}", "rest_dining_fern", x, z, 50 * k) for k, (x, z) in enumerate(((-8, 14.5), (8, 14.5), (-11.4, 6.15), (11.4, 6.15)))]
 # Walls.

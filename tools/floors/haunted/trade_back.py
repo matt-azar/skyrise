@@ -169,7 +169,7 @@ R = "trade_back_"
 PLACED = on(1,
     P(R + "hearse", B + "hearse", 15.6, -10.9), P(R + "bishop", B + "bishop", 15.6, -8.25), P(R + "straw", B + "straw", 15.6, -8.2),
     P(R + "bench", B + "bench", 8.5, -11.5, 90), P(R + "tools", B + "tools", 8.09, -11.5, 90, y=1.65), P(R + "boards", B + "boards", 8.6, -14.75), P(R + "shavings", B + "shavings", 9.35, -11.6),
-    P(R + "lid", B + "sawhorse_lid", 13.0, -13.95, 90),
+    P(R + "lid", B + "sawhorse_lid", 15.0, -13.9, 90),
     P(R + "clock", B + "clock", 8.09, -8.3, 90, y=1.5), P(R + "broom", B + "broom", 8.1, -9.55, 90),
     P(R + "boots", B + "boots", 10.6, -5.28, 180), P(R + "harness", B + "harness", 15.9, -5.09, 180, y=1.85), P(R + "apples", B + "apples", 14.5, -5.4), P(R + "crate", B + "crate", 17.4, -5.45, 180), P(R + "crates", B + "crates", 17.1, -14.5, 4),
     note(R + "crate_note", 17.02, -14.38, .705, "crate_note", 20),

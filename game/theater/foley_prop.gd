@@ -78,8 +78,8 @@ func _build() -> void:
 		"foley_steps":
 			part(Pieces.of("theater_foley_gear", "Shoes"), Vector3.ZERO, _moving)
 		"foley_door":
-			part(Pieces.of("theater_noisemakers", "Door"), Vector3.ZERO, _moving)
-			part(Pieces.of("theater_noisemakers", "DoorBrass"), Vector3.ZERO, _moving)
+			for piece in ["Door", "DoorBrass"] as Array[String]: # The model is 0.5 by 0.85.
+				part(Pieces.of("theater_noisemakers", piece), Vector3(0, -0.06, 0), _moving).scale = Vector3(1.42, 1.46, 1)
 		"foley_bell":
 			lathe([Vector2(0.075, 0), Vector2(0.065, 0.02), Vector2(0.045, 0.075), Vector2(0.02, 0.095), Vector2(0, 0.1)], Vector3.ZERO, "brass", _moving)
 			cylinder(0.014, 0.1, Vector3(0, 0.14, 0), "walnut", _moving)

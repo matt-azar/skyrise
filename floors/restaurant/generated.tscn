@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 6955335b7d848a75a26446799b308401 as cbbc6b4889f22b394ce1296a51e7bcfc
+; built from f8093341275ee0d8df4f7348c2372b12 as cb361fc7db3ed1a0027ee943525ab0de
 
 [ext_resource type="Material" path="res://art/materials/deep_flags.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_2"]
@@ -5038,10 +5038,10 @@ transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.939
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 0, 6.75)
 
 [node name="DiningGrandWest" parent="Props" unique_id=714042832 instance=ExtResource("ext_124")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.55, 0, 10.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6, 0, 8.4)
 
 [node name="DiningGrandEast" parent="Props" unique_id=713391610 instance=ExtResource("ext_124")]
-transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 9.55, 0, 11)
+transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 9.6, 0, 8.4)
 
 [node name="DiningBuffetWest" parent="Props" unique_id=2140073536 instance=ExtResource("ext_117")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11.6, 0, 7.2)

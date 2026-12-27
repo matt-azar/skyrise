@@ -152,7 +152,7 @@ for part_, kind in (("ring", "freight_belt_ring"), ("lost", "freight_belt_lost")
     add(P("belt_" + part_, kind, 0, 0))
 
 # ---- Dispatch: the first room ----
-RED_LINE = [[-0.35, 2.4], [-0.35, 6.4], [-9.6, 6.4], [-9.6, -4], [-14.9, -4], [-14.9, -15.4], [-15.6, -15.4], [-15.6, -26.6], [-25.6, -26.6], [-25.6, -29.0], [-57.5, -29.0], [-57.5, -15.55], [-121, -15.55]]
+RED_LINE = [[-0.35, 2.4], [-0.35, 6.4], [-9.6, 6.4], [-9.6, -4], [-14.9, -4], [-14.9, -15.4], [-15.6, -15.4], [-15.6, -22.8], [-21.0, -22.8], [-21.0, -26.6], [-25.6, -26.6], [-25.6, -29.0], [-57.5, -29.0], [-57.5, -15.55], [-121, -15.55]]
 GREEN_LINE = [[-0.2, 2.4], [-0.2, 6.55], [-24.0, 6.55], [-24.0, 3.2]]
 YELLOW_LANES = [[[18.4, -13.6], [57, -13.6]], [[18.4, -10.4], [42, -10.4]], [[18.4, -26.2], [57, -26.2]], [[18.4, -20.6], [57, -20.6]], [[18.4, -18.8], [57, -18.8]]]
 YELLOW_LINE = [[0.35, 2.4], [0.35, 6.4], [9.9, 6.4], [9.9, 4.0], [18.5, 4.0], [18.5, 9.4], [18.5, 15.6], [22, 15.6]]
@@ -198,7 +198,7 @@ for i, x in enumerate((-33.8, -26.2, -18.6)):
     sign(f"sign_zone_{i}", x + 0.87, 12.4, 0, 2.9, ["OUT OF TOWN", "TOWER, 1 TO 60", "TOWER, 61 AND UP"][i], width=1.9, height=0.34, hangs=1.3)
 add(P("sort_table_front", "freight_sort_table", -30.2, 5.2, 90), P("sort_table_front_b", "freight_sort_table", -17.6, 4.7), P("sort_stool_front", "freight_stool", -29.2, 5.0), P("sorting_stool", "freight_stool", -26.2, 3.0),
     P("sack_racks", "freight_sack_rack", -35.4, 21.4, 180, rep=(3, 1, 2.5, 0)), P("sacks_a", "freight_sacks", -36.9, 18.6, 70), P("sacks_b", "freight_sacks", -27.2, 21.2, 200), P("sacks_c", "freight_sacks", -36.6, 2.6, 20),
-    P("mail_cart_a", "freight_mail_cart", -14.2, 8.6, 60), P("mail_cart_b", "freight_mail_cart", -21.5, 18.2, -30), P("mail_cart_c", "freight_mail_cart", -33.2, 7.4, 15),
+    P("mail_cart_a", "freight_mail_cart", -13.6, 9.2, 60), P("mail_cart_b", "freight_mail_cart", -21.5, 18.2, -30), P("mail_cart_c", "freight_mail_cart", -33.2, 7.4, 15),
     P("mail_phone", "freight_telephone", -18.6, 4.6, 30, y=0.915), P("mail_fan", "freight_fan", -8.2, 20.2, -90, y=2.6), P("mail_clock", "wall_clock", -30, 1.42, 0, y=3.3),
     P("mail_parcel_a", "freight_loose", -16.8, 4.5, 20, y=0.915, goods="evenholm"), P("mail_parcel_b", "freight_loose", -30.2, 6.1, 70, y=0.915, goods="temp"), P("ticket_mail", "freight_claim", -30.35, 4.4, 100, y=0.925, number="0417"))
 # Registered mail, in its cage
@@ -236,7 +236,7 @@ def poster(id, x, z, yaw, y=1.72): add(P("poster_" + id, "document", x, z, yaw, 
 add(P("canceler", "freight_canceler", -23.2, 7.4, 0), P("canceler_sacks", "freight_sacks", -25.4, 7.0, 40), P("canceler_stool", "freight_stool", -22.2, 8.4))
 for i, x in enumerate((-33.8, -26.2)):
     add(P(f"cases_{i}_far", "freight_case_b", x, 18.35, 180, rep=(2, 1, 1.75, 0)), P(f"sort_table_{i}_b", "freight_sort_table", x + 0.8, 16.7), P(f"sort_stool_{i}_c", "freight_stool", x + 1.7, 15.9))
-add(P("mail_table_east", "freight_sort_table", -11.6, 13.9), P("mail_table_east_b", "freight_sort_table", -11.6, 17.4), P("mail_stool_east", "freight_stool", -11.0, 14.8), P("mail_cartons", "freight_cartons_a", -9.2, 4.0, -80), P("mail_cartons_b", "freight_cartons_b", -37.3, 9.6, 90), P("mail_cabinets", "freight_cabinet", -37.4, 3.9, 90), P("mail_cabinets_b", "freight_cabinet", -37.4, 8.0, 90, papers=1), P("mail_bench", "freight_bench", -12.6, 1.75, 0))
+add(P("mail_table_east", "freight_sort_table", -11.6, 13.9), P("mail_table_east_b", "freight_sort_table", -11.6, 17.4), P("mail_stool_east", "freight_stool", -11.0, 14.8), P("mail_cartons", "freight_cartons_a", -11.2, 4.4, -80), P("mail_cartons_b", "freight_cartons_b", -37.3, 9.6, 90), P("mail_cabinets", "freight_cabinet", -37.4, 3.9, 90), P("mail_cabinets_b", "freight_cabinet", -37.4, 8.0, 90, papers=1), P("mail_bench", "freight_bench", -12.6, 1.75, 0))
 poster("wrap", -20.8, 1.42, 0); poster("tag", -27.6, 1.42, 0); poster("speed", -8.12, 14.6, -90); poster("late", -8.12, 17.0, -90)
 add(P("dead_cabinets", "freight_cabinet", -55.4, 9.6, 90, papers=2), P("dead_rug", "freight_rug", -47.2, 4.2, 90), P("dead_cases_mid", "freight_case_a", -50.6, 7.9, 0, rep=(2, 1, 1.75, 0)), P("dead_cartons", "freight_cartons_b", -53.0, 2.4, 0)); poster("address", -44.0, 1.42, 0)
 add(P("office_cabinets", "freight_cabinet", -47.55, 14.4, 90, papers=3), P("office_cabinets_b", "freight_cabinet", -47.55, 14.9, 90, papers=4), P("office_bench", "freight_bench", -39.0, 18.2, -90), P("office_mannequin", "freight_mannequin", -46.9, 19.8, 70, hat="fedora"), P("office_table", "freight_sort_table", -44.2, 19.2), P("office_parcel", "freight_loose", -44.9, 19.1, 8, y=0.915, goods="pell")); poster("quiet", -42.0, 21.88, 180)
@@ -249,7 +249,7 @@ add(P("west_cabinets", "freight_cabinet", -8.45, -16.4, -90, rep=(1, 3, 0, 0.5))
 add(P("lanes", "freight_lanes", 0, 0), P("lumber", "freight_lumber", 50.2, -28.9, 0), P("lumber_b", "freight_lumber", 24.6, -28.8, 2), P("machine_a", "freight_machine", 54.8, -10.8, 20), P("machine_b", "freight_machine", 51.4, -10.6, -8), P("machine_c", "freight_machine", 20.4, -4.2, 74),
     P("ware_cabinets", "freight_cabinet", 26.9, 8.55, 180, papers=2), P("under_lumber", "freight_lumber", 48.8, 4.6, 88), P("under_machine", "freight_machine", 53.2, -2.4, 100), P("under_fence", "freight_fence", 54.3, -5.9, 0, rep=(2, 1, 2.4, 0)), P("under_cartons_b", "freight_cartons_a", 54.0, 4.6, 200), P("under_crates_b", "freight_crate_pile", 46.6, 1.0, 80), P("under_drums_b", "freight_drum_blue", 48.4, 1.9, rep=(2, 2, 0.6, 0.6)), P("under_sacks", "freight_sacks", 51.0, -4.4, 30),
     *[P(f"pallet_{n}", "freight_pallet", x, z, a, cargo=c, number=n) for n, x, z, a, c in ((908, 19.6, 2.6, 4, "drums"), (909, 21.0, 2.5, -3, "sacks"), (910, 36.4, 4.6, 90, "reels"), (911, 38.0, 4.7, 86, "crates"), (912, 47.2, -9.2, 12, "cartons"), (913, 14.0, 1.0, 0, "crates"), (914, 46.4, 14.0, 10, "drums"), (915, 34.4, 12.2, 3, "tarp"))],
-    P("dock_machine", "freight_machine", 18.2, 11.4, 100), P("dock_lumber", "freight_lumber", 24.6, 10.0, 0)); poster("forks", 12.14, -8.2, 90); poster("dock", 38.6, 9.14, 0)
+    P("dock_machine", "freight_machine", 16.6, 10.3, 94), P("dock_lumber", "freight_lumber", 24.6, 10.0, 0)); poster("forks", 12.14, -8.2, 90); poster("dock", 38.6, 9.14, 0)
 add(P("dockoff_cabinets", "freight_cabinet", 57.55, 10.6 + 1.6, -90, papers=5), P("dockoff_bench", "freight_bench", 51.6, 9.55), P("wait_scale", "bowling_penny_scale", 57.5, 16.0, -90), P("wait_low", "freight_lunch_table", 54.0, 18.7, 0), P("wait_chair_a", "freight_chair", 53.4, 19.5, 170), P("wait_chair_b", "freight_chair", 54.6, 17.9, 10)); poster("wait", 50.14, 18.9, 90)
 
 # ---- Corridors ----
@@ -289,7 +289,7 @@ bulb("bulb_intake", -22, -10, 3.2, 0.7, 6, rep=(1, 2, 0, 7))
 add(P("arrivals_table", "freight_sort_table", -19.0, -21.6, 0), P("old_clock", "freight_old_clock", -23.5, -20.4, 90), P("piano", "freight_piano", -13.0, -15.0 + 0.2, -90), P("barber", "freight_barber_chair", -21.8, -17.6, 60), P("rocking_chair", "freight_rocking_chair", -20.0, -16.0, 20),
     P("wheelchair", "freight_wheelchair", -22.2, -14.6, 130), P("gramophone_table", "freight_drum_blue", -18.6, -17.8), P("gramophone", "freight_gramophone", -18.6, -17.8, 40, y=0.89), P("oversize_coats", "freight_coats", -17.0, -29.4, 0), P("oversize_coats_b", "freight_coats", -14.6, -28.6, 8), P("canoe", "freight_canoe", -20.6, -28.9, 90), P("bicycle", "freight_bicycle", -12.8, -24.6, 5), P("bicycle_b", "freight_bicycle", -12.75, -26.6, -4),
     P("horse", "freight_rocking_horse", -17.4, -19.9, 200), P("mannequin_a", "freight_mannequin", -22.9, -23.8, 40, hat="fedora"), P("mannequin_b", "freight_mannequin", -13.3, -21.0, -60, hat="boater"), P("mannequin_c", "freight_mannequin", -22.7, -25.0, 60, hat="bowler"), P("oversize_mirror", "freight_oversize_mirror", -23.84, -18.8, 90),
-    P("oversize_bust", "freight_oversize_bust", -13.0, -22.5, -90), P("oversize_suitcases", "freight_suitcases", -20.9, -26.6, 20), P("cellos", "freight_cellos", -23.3, -22.2, 90), P("ticket_coat", "freight_claim", -20.92, -26.6, 30, y=0.74, number="2266"))
+    P("oversize_bust", "freight_oversize_bust", -13.0, -22.5, -90), P("oversize_suitcases", "freight_suitcases", -18.6, -25.3, 20), P("cellos", "freight_cellos", -23.3, -22.2, 90), P("ticket_coat", "freight_claim", -18.62, -25.3, 30, y=0.74, number="2266"))
 sign("sign_oversize", -18, -13.14, 180, 3.1, "OVERSIZE", small="LARGE ITEMS", width=2.4, height=0.5); sign("sign_to_stacks", -23.86, -26.6, 90, 2.76, "STACKS", small="AISLES 1 TO 11", width=1.7, height=0.4)
 note("note_piano", "piano_tag", -18.4, -21.5, 10, 0.917)
 bulb("bulb_over", -18, -27, 3.75, 0.9, 8, long=True, rep=(1, 2, 0, 10)); bulb("bulb_over_b", -21.6, -21.4, 3.75, 0.7, 7, long=True); bulb("bulb_over_c", -13.8, -21.6, 3.75, 0.6, 7, long=True)
