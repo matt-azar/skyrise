@@ -32,7 +32,11 @@ def ice_stack():
     ice, dust = "#b8dcec r0.05 a0.55", "#b89a68 r1"
     p = [b(1.1, .06, .62, 0, 0, 0, "haunted_boards"), b(1.0, .03, .54, 0, .06, 0, dust, .01)]
     for x, y, z, t in ((-.25, .09, 0, 2), (.25, .09, .01, -3), (0, .43, 0, 5)):
-        p += [b(.46, .32, .5, x, y, z, ice, .02, turn=[0, t, 0]), b(.3, .01, .3, x, y + .32, z, dust, .004, turn=[0, t * 3, 0])]
+        p += [b(.46, .32, .5, x, y, z, ice, .055, turn=[0, t, 0])]
+        # Sawdust in a thin uneven scatter, and the white flaws frozen inside.
+        p += [sph(.05 + .02 * (i % 3), .008, .04, x - .14 + .07 * (i % 5) + .01 * i % .03, y + .317, z - .15 + .1 * (i // 5) + .013 * (i % 4), dust, sides=6) for i in range(20)]
+        p += [tube([[x - .1 + .09 * i, y + .05, z + .23], [x - .06 + .08 * i, y + .15 + .03 * i, z + .254], [x - .09 + .09 * i, y + .26, z + .235]], .0025, "#e8f4f8 r0.2", sides=4) for i in range(3)]
+    p += [sph(.05, .012, .06, -.5 + .2 * i, .09, .24 if i % 2 else -.23, ice, sides=8) for i in range(6)]
     return p + [hit(1.1, .75, .6, 0, 0, 0)]
 
 

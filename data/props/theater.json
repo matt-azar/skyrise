@@ -136,12 +136,14 @@
         {"size": [1.02, 0.06, 0.34], "at": [0, 1.88, 0], "material": "walnut", "solid": false}
       ]
     },
-    "booth_panel": {
-      "script": "res://game/theater/booth_panel.gd",
-      "boxes": [
-        {"size": [0.58, 0.3, 0.03], "at": [0, -0.15, 0], "material": "brass", "radius": 0.008, "solid": false}
-      ]
-    },
+    "booth_panel": {"script": "res://game/theater/booth_panel.gd", "boxes": [
+      {"size": [0.58, 0.3, 0.03], "at": [0, -0.15, 0], "material": "brass", "radius": 0.008, "solid": false},
+      {"size": [0.54, 0.266, 0.012], "at": [0, 0, 0], "material": "brass", "radius": 0.006, "solid": false, "shape": "tube", "points": [[-0.27, -0.133, 0.017], [0.27, -0.133, 0.017], [0.27, 0.133, 0.017], [-0.27, 0.133, 0.017], [-0.27, -0.133, 0.017]], "sides": 6},
+      {"size": [0.014, 0.005, 0.014], "at": [-0.25, -0.1125, 0.018], "material": "brass", "solid": false, "shape": "cylinder", "turn": [90, 0, 0]},
+      {"size": [0.014, 0.005, 0.014], "at": [-0.25, 0.1075, 0.018], "material": "brass", "solid": false, "shape": "cylinder", "turn": [90, 0, 0]},
+      {"size": [0.014, 0.005, 0.014], "at": [0.25, -0.1125, 0.018], "material": "brass", "solid": false, "shape": "cylinder", "turn": [90, 0, 0]},
+      {"size": [0.014, 0.005, 0.014], "at": [0.25, 0.1075, 0.018], "material": "brass", "solid": false, "shape": "cylinder", "turn": [90, 0, 0]}
+    ]},
     "focus_port": {
       "boxes": [],
       "node": {"scene": "res://game/theater/focus_station.tscn", "at": [0, 0, 0]}
@@ -273,13 +275,20 @@
         {"size": [0.42, 0.07, 0.18], "at": [0.75, 1.1, 0.01], "material": "brass", "radius": 0.03, "solid": false}
       ]
     },
-    "aisle_light": {
-      "merge": true,
-      "boxes": [
-        {"size": [0.02, 0.12, 0.18], "at": [0, 0, 0], "material": "brass", "solid": false},
-        {"size": [0.012, 0.05, 0.12], "at": [0.012, 0.03, 0], "material": "#ffb060 g1.6", "solid": false}
-      ]
-    },
+    "aisle_light": {"merge": true, "boxes": [
+      {"size": [0.02, 0.12, 0.18], "at": [0, 0, 0], "material": "brass", "solid": false},
+      {"size": [0.012, 0.05, 0.12], "at": [0.012, 0.03, 0], "material": "#ffb060 g1.6", "solid": false},
+      {"size": [0.004, 0.006, 0.132], "at": [0.02, 0.037, 0], "material": "brass", "solid": false},
+      {"size": [0.004, 0.006, 0.132], "at": [0.02, 0.055, 0], "material": "brass", "solid": false},
+      {"size": [0.004, 0.006, 0.132], "at": [0.02, 0.073, 0], "material": "brass", "solid": false},
+      {"size": [0.006, 0.064, 0.006], "at": [0.019, 0.023, -0.066], "material": "brass", "solid": false},
+      {"size": [0.006, 0.064, 0.006], "at": [0.019, 0.023, 0], "material": "brass", "solid": false},
+      {"size": [0.006, 0.064, 0.006], "at": [0.019, 0.023, 0.066], "material": "brass", "solid": false},
+      {"size": [0.014, 0.005, 0.014], "at": [0.012, 0.012, -0.075], "material": "brass", "solid": false, "shape": "cylinder", "turn": [0, 0, 90]},
+      {"size": [0.014, 0.005, 0.014], "at": [0.012, 0.012, 0.075], "material": "brass", "solid": false, "shape": "cylinder", "turn": [0, 0, 90]},
+      {"size": [0.014, 0.005, 0.014], "at": [0.012, 0.103, -0.075], "material": "brass", "solid": false, "shape": "cylinder", "turn": [0, 0, 90]},
+      {"size": [0.014, 0.005, 0.014], "at": [0.012, 0.103, 0.075], "material": "brass", "solid": false, "shape": "cylinder", "turn": [0, 0, 90]}
+    ]},
     "film_shelves": {
       "merge": true,
       "boxes": [

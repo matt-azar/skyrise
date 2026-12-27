@@ -141,7 +141,17 @@ def stone(kind):
         line = [[-.26, 0], [.26, 0], [.26, .7], [.18, .76], [.12, .9], [-.12, .9], [-.18, .76], [-.26, .7]]
     else:
         line = [[-.34, 0], [.34, 0], [.34, .62]] + [[.34 * math.cos(math.pi * i / 10), .62 + .3 * math.sin(math.pi * i / 10)] for i in range(1, 10)] + [[-.34, .62]]
-    return [prism(line, .1, 0, 0, 0, c), hit(.6, .9, .14, 0, 0, 0)]
+    wide, high = max(x for x, _ in line), max(y for _, y in line)
+
+    def inner(by, z, mat, r):
+        ring = [[x * (1 - by / wide), by + y * (1 - 2 * by / high), z] for x, y in line]
+        return tube(ring + [ring[0]], r, mat, sides=5)
+
+    # A moulded edge, a fine line cut inside it, and a rough foot.
+    parts = [prism(line, .1, 0, 0, 0, c), inner(.012, .05, c, .014), inner(.05, .05, "#5a584e r0.95", .004), hit(.6, .9, .14, 0, 0, 0)]
+    parts += [b(wide * 2 + .08, .09, .17, 0, 0, 0, "#6a665c r0.98", .02)]
+    parts += [sph(.05, .03, .04, x * wide, .09, .065, "#4c5a3a r1", sides=7) for x in (-.85, -.6, .7)]
+    return parts
 
 
 def dumbwaiter():
