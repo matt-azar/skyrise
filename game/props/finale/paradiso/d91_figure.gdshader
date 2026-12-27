@@ -43,15 +43,18 @@ void vertex() {
 }
 
 void fragment() {
-	float openness = COLOR.r;
-	vec3 normal = normalize(FRONT_FACING ? facing : -facing);
+	float openness = clamp(COLOR.r, 0.0, 1.0);
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
+	// Between the locks and the toes are small folds whose back is seen though they face the eye. Turned
+	// round like the inside of a cloak they would be dark dots.
+	bool turn_round = !FRONT_FACING && dot(facing, view) < 0.0;
+	vec3 normal = normalize(turn_round ? -facing : facing);
 	vec3 way = normalize(cross_at.xyz - at);
 	float soft = cloud(place * 4.0) * 0.4 + cloud(place * 21.0) * 0.3 + cloud(place * 83.0) * 0.3;
 	float vein = smoothstep(0.05, 0.0, abs(cloud(place * 3.6 + soft * 0.8) - 0.5)) * 0.35;
 	vec3 stone = mix(deep, color, 0.55 + 0.45 * smoothstep(0.28, 0.7, soft)) + vec3(0.35, 0.12, 0.12) * vein * 0.35;
 	vec3 up_ = normalize(vec3(MODEL_MATRIX[0].y, MODEL_MATRIX[1].y, MODEL_MATRIX[2].y));
-	vec3 cut = normalize(FRONT_FACING ? carved_facing : -carved_facing);
+	vec3 cut = normalize(turn_round ? -carved_facing : carved_facing);
 	float polish_ = 1.0;
 	float metal_ = 0.0;
 	stone = figure_carving(stone, 0.5, openness, raised_, place, up_, distance(CAMERA_POSITION_WORLD, at), 0.0, cut, polish_, metal_);
@@ -75,4 +78,5 @@ void fragment() {
 			+ shadow * turned * openness * (0.10 + 0.5 * pow(abs(side), 2.0)) + stone * finale_sky.rgb * 0.4
 			+ (stone * 3.0 + cross_light * (rim + 0.06)) * ran * openness + (color * 1.6 + cross_light * rim * 0.8) * named * openness
 			+ (stone * 1.7 + cross_light * pow(abs(side), 3.0) * 0.5) * together * openness;
+	EMISSION = max(EMISSION, deep * 0.12); // The deepest hollows stay wine red, not black.
 }

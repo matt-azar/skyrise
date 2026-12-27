@@ -10,9 +10,11 @@ extends FinaleAct
 ## The other props of the level come after this one and find it with `D91Mars.of(self)`.
 
 const BEAM := preload("res://game/props/finale/paradiso/d91_beam.gdshader")
+const BEAM_LOW := preload("res://game/props/finale/paradiso/d91_beam_low.gdshader")
 const SPARK := preload("res://game/props/finale/paradiso/d91_spark.gdshader")
 const THREAD := preload("res://game/props/finale/paradiso/d91_thread.gdshader")
 const HALO := preload("res://game/props/finale/paradiso/d91_halo.gdshader")
+const HALO_LOW := preload("res://game/props/finale/paradiso/d91_halo_low.gdshader")
 const LAND := preload("res://game/props/finale/paradiso/d91_land.gdshader")
 const DUST := preload("res://art/textures/d91/dust.webp")
 const MEET := Vector3(0, 19.4, -4) # These are the same as in tools/finale/land/d91.py.
@@ -129,7 +131,7 @@ func _build() -> void:
 	var halo := part(QuadMesh.new(), MEET)
 	(halo.mesh as QuadMesh).size = Vector2(2, 2)
 	_halo = ShaderMaterial.new()
-	_halo.shader = HALO
+	_halo.shader = HALO_LOW if _is_low() else HALO
 	halo.material_override = _halo
 	halo.custom_aabb = AABB(Vector3.ONE * -60.0, Vector3.ONE * 120.0)
 	halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -399,6 +401,11 @@ func _shine() -> void:
 		worn.set_shader_parameter(&"cross_energy", glow)
 		worn.set_shader_parameter(&"wave", _wave)
 		worn.set_shader_parameter(&"together", _burst)
+	var beam_shader := BEAM_LOW if _is_low() else BEAM
+	if _beams[0].shader != beam_shader:
+		for beam: ShaderMaterial in _beams:
+			beam.shader = beam_shader
+		_halo.shader = HALO_LOW if _is_low() else HALO
 	for beam: ShaderMaterial in _beams:
 		beam.set_shader_parameter(&"energy", (glow - 0.75 * _burst) * (1.0 - 0.6 * _gather)) # The sparks have left them, or make room.
 		beam.set_shader_parameter(&"own", mine)
@@ -412,6 +419,11 @@ func _shine() -> void:
 	_sparks.set_shader_parameter(&"who", who)
 	_halo.set_shader_parameter(&"energy", (glow + 1.6 * exp(-absf(_pulse) * 0.3) * float(_pulse >= 0.0)) * (1.0 - 0.5 * _gather))
 	_thread.set_shader_parameter(&"energy", 0.95 + 0.35 * _dusk + 0.8 * _burst)
+
+
+## Low has shaders of its own for the beams and the brightness where they meet. The choice can change at any time.
+func _is_low() -> bool:
+	return float(Settings.in_use().finale_detail) < 0.25
 
 
 func _dress(material: ShaderMaterial) -> void:
@@ -440,7 +452,7 @@ func _add_beam(from: Vector3, to: Vector3, begin: float, whole: float, goes_on :
 	node.sorting_offset = -20.0
 	add_child(node)
 	var paint := ShaderMaterial.new()
-	paint.shader = BEAM
+	paint.shader = BEAM_LOW if _is_low() else BEAM
 	paint.set_shader_parameter(&"dust", DUST)
 	paint.set_shader_parameter(&"half_long", size / 2.0)
 	paint.set_shader_parameter(&"begin", begin)
