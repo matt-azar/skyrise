@@ -2,6 +2,7 @@
 and what the lamp watch keeps up there. Everything stands along the railing.
 """
 from base import *
+from made_things import carton,file_box,made,standing_book,stored
 BR="hotel_brass"; GRAY="#5d6b66 r0.5 m0.3"; WOOD="#8a8272 r0.95"; CANVAS="#7c8a7c r0.98"
 S4="security/lamp/"; RING=3.9; HIGH=3.5
 def out(a,r=4.3): # At angle `a`, with +Z toward the middle
@@ -24,7 +25,7 @@ SIREN=[s(.34,.05,.34,0,0,0,"security_iron"),*[tube([[sx*.15,.04,sz*.15],[sx*.05,
 GLASSES=[lathe([[0,0],[.2,0],[.2,.02],[.05,.06],[.032,.1],[.028,1.3],[.045,1.34],[0,1.36]],0,0,0,GRAY,20),hit(.28,1.36,.28,0,0,0)]
 CHAIR=[*[b(.045,.42,.05,x,0,z,WOOD,.008) for x in (-.3,.3) for z in (-.24,.26)],*[b(.05,.66,.05,x,0,-.24,WOOD,.008) for x in (-.3,.3)],*[b(.07,.03,.62,x,.62,.0,WOOD,.01) for x in (-.31,.31)],*[b(.045,.22,.045,x,.41,.24,WOOD,.008) for x in (-.3,.3)],
  *[b(.56,.022,.075,0,.4-.01*i,-.2+.09*i*1,WOOD,.006) for i in range(6)][::-1],*[b(.085,.66,.02,-.21+.105*i,.42,-.3,WOOD,.006,turn=[-14,0,0]) for i in range(5)],b(.52,.035,.5,.0,.425,.02,CANVAS,.015,turn=[2,0,1.5]),b(.6,.04,.03,0,1.0,-.36,WOOD,.008),hit(.6,.44,.56,0,0,0)]
-CRATE=[s(.56,.44,.4,0,0,0,WOOD,.006),*[b(.57,.015,.41,0,y,0,"#4a463c r0.95") for y in (.14,.28)],b(.58,.02,.42,0,.44,0,WOOD,.006)]
+CRATE=[hit(.58,.46,.42,0,0,0),*stored("crate_gray",.58,.46,.42,0,0,0)]
 BOARD=[*[s(.05,1.25,.05,x,0,0,GRAY,.01) for x in (-.36,.36)],*[b(.05,.03,.34,x,0,0,GRAY) for x in (-.36,.36)],s(.84,.5,.1,0,.82,0,GRAY,.015),b(.78,.44,.012,0,.85,.05,"#17302a r0.6"),
  *[cyl(.05,.72,x,1.3,-.02,"security_iron") for x in (-.24,0,.24)][:0],b(.84,.05,.12,0,1.32,0,"security_iron",.01),*[cyl(.13,.05,x,1.37,0,"security_iron") for x in (-.27,0,.27)],hit(.84,1.3,.12,0,0,0),b(.2,.05,.004,0,1.245,.058,BR)]
 LOCKER=[s(.72,.03,.42,0,.06,0,GRAY),s(.03,.86,.42,-.345,.06,0,GRAY),s(.03,.86,.42,.345,.06,0,GRAY),s(.72,.86,.02,0,.06,-.2,GRAY),s(.76,.03,.46,0,.92,0,GRAY,.006),b(.66,.02,.36,0,.48,0,GRAY),*[b(.05,.06,.05,x,0,z,"security_iron") for x in (-.33,.33) for z in (-.17,.17)],

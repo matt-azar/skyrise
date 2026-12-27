@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 7181ac9aaa496c74b120ad5f48d72a09 as afa39ba48740615fccff372d945ed185
+; built from fbaa0eae60e07fcc0a8b4d4309d74603 as afa39ba48740615fccff372d945ed185
 
 [ext_resource type="PackedScene" path="res://art/models/basement_coat_black/basement_coat_black.gltf" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/basement_coat_brown/basement_coat_brown.gltf" id="ext_2"]

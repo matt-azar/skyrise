@@ -54,3 +54,44 @@ def made(name, x, y, z, yaw=0, scale=1.0, tip=None, kit="hospital_things"):
             turn = [0, yaw, 0]
         parts.append({**b(wide, tall, wide, x + dx, y + dy, z + dz, "none", turn=turn, shape="model", scene=scene, only=node), "size": [round(wide, 5), round(tall, 6), round(wide, 5)]})
     return parts
+
+
+# --- Stock from tools/assets/store_things.py, stretched to the room it fills
+
+KRAFT = ("carton_label", "carton_print", "carton_plain", "carton_folded")
+COVERS = ("brown", "green", "red", "blue", "buff", "gray")
+
+
+def stored(name, w, h, d, x, y, z, yaw=0, kit="store_things"):
+    """A thing stretched to w by h by d, its foot at x, y, z. Good for a third more or less than its own size."""
+    scene, found = _nodes(kit)
+    parts = found[name]
+    low = [min(p[1][i] for p in parts) for i in range(3)]
+    high = [max(p[2][i] for p in parts) for i in range(3)]
+    # What hangs below its own origin, such as a towel over a rail, is h from top to bottom.
+    by = [w / (high[0] - low[0]), h / (high[1] - low[1] if low[1] < -.02 else high[1]), d / (high[2] - low[2])]
+    made_ = []
+    for node, a, c in parts:
+        size = [round((c[i] - a[i]) * by[i], 5) for i in range(3)]
+        # The middle of what is turned is the thing's own origin, so nothing moves sideways.
+        made_.append({**b(1, 1, 1, x, y, z, "none", turn=[0, yaw, 0] if yaw else None, shape="model", scene=scene, only=node, fit=True), "size": size})
+    return made_
+
+
+def carton(w, h, d, x, y, z, yaw=0, tone=None, seed=None):
+    """A packed carton of any size: brown card, or `white`, `gray` or `rust`. Boxes that are long from front to back are turned."""
+    pick = int(abs(x * 71 + y * 37 + z * 13 + w * 97)) if seed is None else seed
+    name = f"carton_{tone}" if tone else KRAFT[pick % (4 if h > .15 else 3)]
+    if d > w * 1.15:
+        return stored(name, d, h, w, x, y, z, yaw + (90 if pick % 2 else -90))
+    return stored(name, w, h, d, x, y, z, yaw)
+
+
+def file_box(w, h, d, x, y, z, yaw=0, tone="tan"):
+    """A box for papers with a lid: tan, green, brown, gray or rust. Its card faces +Z."""
+    return stored("file_" + tone, w, h, d, x, y, z, yaw)
+
+
+def standing_book(w, h, d, x, y, z, cover="brown", look="bands", yaw=0):
+    """A closed book with its spine to +Z. `look` is bands, plain or lying, and a lying book is w long."""
+    return stored(f"book_{cover}_{look}", w, h, d, x, y, z, yaw)

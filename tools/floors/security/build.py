@@ -6,7 +6,7 @@
 import sys,importlib,subprocess
 from pathlib import Path
 here=Path(__file__).parent; repo=Path(__file__).resolve().parents[3]
-sys.path[:0]=[str(repo/'tools'),str(here)]; sys.dont_write_bytecode=True
+sys.path[:0]=[str(repo/'tools'),str(repo/'tools/floors'),str(here)]; sys.dont_write_bytecode=True
 import floor_kit as k, base
 props=dict(base.PROPS); places=list(base.PLACES); lights=list(base.LIGHTS); views=list(base.VIEWS)
 for file in sorted(here.glob("room_*.py")):

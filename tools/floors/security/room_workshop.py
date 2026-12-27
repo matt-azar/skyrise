@@ -2,6 +2,7 @@
 bench opposite the door, old cameras and the paint corner to the north, electronics,
 the test rig and the drill to the south."""
 from base import *
+from made_things import carton,file_box,made,standing_book,stored
 GRN="#3f6b5c r0.45"; DGRN="#24423a r0.4"; TOPM="#8a6a44 r0.6"; STEEL="#9aa09c r0.4 m0.7"; CRM="#d8cfb4 r0.5"; BLK="#1a1c1b r0.45"; AMB="#e0a040 r0.45"; CARD="#b08a58 r0.9"; WHITE="#e8e4d4 r0.5"
 W="security/workshop/"
 def disc(d,t,x,y,z,mat): return cyl(d,t,x,y-t/2,z,mat,turn=[90,0,0])
@@ -11,8 +12,12 @@ def bench(w,d=.74,drawers=()):
     o=[s(w,.05,d,0,.87,0,TOPM,.008),b(w,.03,.012,0,.88,d/2,STEEL),s(w-.1,.03,d-.16,0,.2,-.03,GRN),b(w-.1,.1,.03,0,.76,-d/2+.04,GRN)]
     o+=[s(.06,.87,.06,x,0,z,DGRN) for x in (-w/2+.05,w/2-.05) for z in (-d/2+.05,d/2-.05)]
     return o
+TONES={"#7f8f84":"green","#a5604a":"rust","#6d7478":"gray"}
 def crate(w,h,d,x,y,z,mat=CARD,turn=None):
-    return [b(w,h,d,x,y,z,mat,.006,turn=turn,solid=True),b(w*.5,h*.4,.004,x,y+h*.3,z+d/2+.001,"#e6dcbc r0.8")] if not turn else [b(w,h,d,x,y,z,mat,.006,turn=turn,solid=True)]
+    return [b(w,h,d,x,y,z,"none",turn=turn,solid=True),*packed(w,h,d,x,y,z,mat)]
+def packed(w,h,d,x,y,z,mat): # A carton, or a colored box for papers
+    tone=TONES.get(mat[:7])
+    return file_box(w,h,d,x,y+.0005,z,0,tone) if tone else carton(w,h,d,x,y+.0005,z)
 STOOL=[hit(.36,.6,.36,0,0,0),lathe([[0,0],[.17,0],[.18,.02],[.18,.045],[.15,.065],[0,.07]],0,.585,0,"#5a3a26 r0.5",28),cyl(.05,.58,0,.02,0,STEEL),ring(.0,.0,0,0,0,STEEL)][:3]
 STOOL+=[tube([[0,.16,0],[.12*c,.1,.12*q],[.2*c,.0,.2*q]],.013,STEEL) for c,q in ((1,1),(1,-1),(-1,1),(-1,-1))]+[tube([[.15*cos(i*pi/12),0,.15*sin(i*pi/12)] for i in range(25)],.008,STEEL,0,.24,0,sides=6)]
 
@@ -100,7 +105,7 @@ def loose(x,y,z,turn,col="#8f9c92 r0.45"): # a camera waiting its turn
 WAITING=[*TABLE,*loose(-.72,.84,.1,30),*loose(-.4,.84,-.14,-15,"#b9b198 r0.45"),*loose(-.08,.84,.16,70,"#4f6b60 r0.45"),*crate(.5,.3,.4,.55,.84,-.1),*loose(.5,1.14,-.1,10,"#6d7478 r0.45"),*crate(.5,.36,.5,-.5,.19,0),*crate(.44,.3,.5,.3,.19,0,"#7f8f84 r0.8")]
 RACKS=[*[s(.05,2.1,.05,x,0,z,DGRN) for x in (-1.0,1.0) for z in (-.24,.24)],*[b(2.04,.03,.52,0,y,0,GRN,solid=True) for y in (.1,.72,1.34,2.0)],hit(2.0,2.0,.46,0,.05,0)]
 for y,row in ((.13,((-.7,.5,.44,CARD),(-.1,.56,.38,"#7f8f84 r0.8"),(.6,.6,.5,CARD))),(.75,((-.66,.56,.34,"#a5604a r0.8"),(0,.5,.46,CARD),(.66,.46,.3,"#7f8f84 r0.8"))),(1.37,((-.7,.44,.36,CARD),(-.16,.46,.28,CARD),(.55,.66,.42,"#6d7478 r0.8")))):
-    for x,w,h,m in row: RACKS+=[b(w,h,.42,x,y,0,m,.008),b(w*.5,h*.35,.004,x,y+h*.3,.211,"#e6dcbc r0.8")]
+    for x,w,h,m in row: RACKS+=packed(w,h,.42,x,y,0,m)
 LINES=[b(.07,.003,l,x,.002,z,"#c8963a r0.7") for x,z,l in ((-1.1,0,8.6),(1.1,-6.1,7.4))]
 CART=[s(.8,.04,.5,0,.78,0,GRN,.008),b(.8,.04,.5,0,.3,0,GRN,.008),*[s(.03,.78,.03,x,.08,z,STEEL) for x in (-.37,.37) for z in (-.22,.22)],*[q for x in (-.37,.37) for z in (-.22,.22) for q in (cyl(.09,.03,x-.015,.045,z,BLK,turn=[0,0,90]),)],b(.03,.03,.5,-.43,.9,0,STEEL,.01),
  *loose(-.14,.82,0,40,"#b9b198 r0.45"),*loose(.2,.82,.05,-60),*crate(.5,.26,.4,0,.34,0)]

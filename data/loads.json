@@ -237,6 +237,7 @@
     "res://art/textures/greenhouse_copper/roughness.jpg",
     "res://art/textures/greenhouse_copper/metalness.jpg",
     "res://art/sounds/loop_deep_pitch.ogg",
+    "res://art/models/dig_brush/dig_brush.glb",
     "res://art/models/trowel_01/trowel_01.gltf",
     "res://art/models/trowel_01/textures/trowel_01_diff_1k.jpg",
     "res://art/models/trowel_01/textures/trowel_01_arm_1k.jpg",
@@ -2339,6 +2340,8 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "security": [
+    "res://art/models/telephone_plain/telephone_plain.gltf",
+    "res://art/models/telephone_handset/telephone_handset.gltf",
     "res://art/models/tap/tap.glb",
     "res://art/models/basement_extinguisher/basement_extinguisher.gltf",
     "res://art/models/basement_flashlight/basement_flashlight.gltf",

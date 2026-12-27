@@ -2,7 +2,8 @@ extends Prop
 ## The line-test telephone. Keys 1 to 9 dial a number. The first six answer.
 
 const LISTED := {1: "time", 2: "line_test", 3: "ringback", 4: "the_watch", 5: "supplies", 6: "roof"}
-const REST := Vector3(0, 0.118, -0.03)
+const SHELL := "#17191a"
+const REST := Vector3(0, 0.1145, -0.048) # TelephoneParts.REST
 const HINT := "[1] - [9]  Dial     [Esc]  Hang up"
 
 var dialed := 0
@@ -20,11 +21,10 @@ var _ringing := false
 func _ready() -> void:
 	add_to_group(&"security_switch_power")
 	_handset = pivot(REST)
-	rounded(Vector3(0.19, 0.022, 0.026), 0.01, Vector3(0, 0.012, 0), "#17191a r0.25", _handset)
-	for x: float in [-0.09, 0.09]:
-		cylinder(0.027, 0.03, Vector3(x, -0.002, 0), "#17191a r0.25", _handset)
-	_dial = pivot(Vector3(0, 0.074, 0.055))
-	_dial.rotation.x = 0.85
+	TelephoneParts.handset(_handset, SHELL)
+	TelephoneParts.body(self, "plain", SHELL)
+	_dial = pivot(Vector3(0, 0.0605, 0.043))
+	_dial.rotation.x = 0.437
 	cylinder(0.047, 0.006, Vector3.ZERO, "#d9d0b6 r0.35", _dial)
 	cylinder(0.018, 0.009, Vector3.ZERO, "#17191a r0.3", _dial)
 	for i: int in 10:

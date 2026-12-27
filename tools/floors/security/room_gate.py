@@ -2,6 +2,7 @@
 elevator, with a door to the south and one to the north. Both stay clear.
 """
 from base import *
+from made_things import carton,file_box,made,standing_book,stored
 BR="hotel_brass"; W="office80_oak"; DW="#3a2a1e r0.5"; BAKE="#1c1a18 r0.22"
 S1="security/gate/"; INSIDE=TOWER-.12
 def wall_at(i,along=0,off=.0): # On side i of the tower's wall, `along` metres to the viewer's right
@@ -25,8 +26,9 @@ DADO=[b(SIDE,1.12,.008,0,0,.004,"#2f5446 r0.5"),b(SIDE,.03,.011,0,1.12,.0055,"#c
 BUCKETS=[b(1.0,.08,.03,0,1.3,.015,DW,.006),*[q for x in (-.3,0,.3) for q in (tube([[x,1.34,.02],[x,1.33,.1],[x,1.36,.12]],.007,"security_iron"),tube([[x-.1,1.12,.12],[x-.07,1.27,.12],[x,1.335,.12],[x+.07,1.27,.12],[x+.1,1.12,.12]],.004,"security_iron"),
  lathe([[0,0],[.075,0],[.108,.22],[.1,.22],[.098,.19],[0,.19]],x,.9,.12,"#9a2f22 r0.4",20),cyl(.19,.004,x,1.088,.12,"#c8b07c r1"))]]
 PIGEON=[b(1.3,.9,.02,0,.95,.01,DW),*[b(.02,.9,.26,-.64+.32*i,.95,.13,W) for i in range(5)],*[b(1.3,.02,.26,0,.95+.29*i,.13,W) for i in range(4)],
- *[b(w,h,.18,x,y,.13,c,.006) for x,y,w,h,c in ((-.48,.97,.2,.14,"#a8865a r0.9"),(-.16,1.26,.24,.05,"#e8e0cc r0.9"),(-.16,1.31,.2,.04,"#c8b48a r0.9"),(.16,1.55,.16,.18,"#8a6a44 r0.9"),(.48,.97,.26,.03,"#dcd2b8 r0.9"),(.48,1.26,.14,.2,"#3f5a4c r0.8"),(-.48,1.55,.24,.03,"#efe8d6 r0.9"))],
- *[b(.09,.13,.035,.1+.1*i,.98,.2,c,.016) for i,c in enumerate(("#6a3a2a r0.9","#2a3a5a r0.9","#5a5a52 r0.9"))][:3]]
+ *carton(.2,.14,.18,-.48,.971,.13,seed=2),*stored("carton_print",.16,.18,.18,.16,1.551,.13),*file_box(.2,.14,.18,.48,1.261,.13,0,"green"),
+ *[b(w,h,.18,x,y,.13,c,.006) for x,y,w,h,c in ((-.16,1.26,.24,.05,"#e8e0cc r0.9"),(-.16,1.31,.2,.04,"#c8b48a r0.9"),(.48,.97,.26,.03,"#dcd2b8 r0.9"),(-.48,1.55,.24,.03,"#efe8d6 r0.9"))],
+ *[q for i,c in enumerate(("red","blue","gray","brown","green")) for q in standing_book(.034+.006*(i%3),.2+.013*(i*2%3),.16,.06+.043*i,.981,.16,c,"plain" if i%2 else "bands")]]
 SCALE=[s(.42,.07,.5,0,0,.05,"#d8d2c0 r0.35",.02),b(.3,.012,.34,0,.07,.1,"#1c1a18 r0.9"),lathe([[0,0],[.06,0],[.04,.05],[.035,1.1],[0,1.1]],0,.06,-.14,"#d8d2c0 r0.35",20),hit(.12,1.3,.12,0,0,-.14),
  cyl(.34,.09,0,1.17,-.14,"#d8d2c0 r0.35",turn=[90,0,0]),cyl(.3,.012,0,1.21+.0,-.094,"#f4efe0 r0.4",turn=[90,0,0]),*[b(.004,.02,.002,.125*sin(i*pi/12),1.33+.125*cos(i*pi/12)-.01-.116+.0,-.086,BAKE,turn=[0,0,-15*i]) for i in ()]]
 PROPS={"sec_gate_dado":prop(DADO),"sec_gate_buckets":prop(BUCKETS),"sec_gate_pigeonholes":prop(PIGEON),"sec_gate_scale":prop(SCALE,script=S1+"scale"),

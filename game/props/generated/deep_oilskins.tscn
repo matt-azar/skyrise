@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from b1636b21c072348899fff00fc37bdf52 as 0828bc4bd93a1552b03691cd348156ea
+; built from cde61ed58d6406c05299a46598393c71 as 0828bc4bd93a1552b03691cd348156ea
 
 [ext_resource type="Material" path="res://art/materials/deep_wood_own.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/basement_coat_black/basement_coat_black.gltf" id="ext_2"]

@@ -73,6 +73,10 @@
                 "only": {
                   "type": "string"
                 },
+                "fit": {
+                  "type": "boolean",
+                  "description": "Stretches a model to all of `size`, instead of keeping its proportions."
+                },
                 "points": {
                   "type": "array",
                   "items": {
