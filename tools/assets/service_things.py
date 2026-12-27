@@ -273,6 +273,39 @@ def cake_box():
     return shade(out, .03, .35, 16)
 
 
+def camera_box():
+    """The control box on the back of a studio camera, 0.42 by 0.26, its face at z = 0.074: four knobs' collars."""
+    case, edge = "#34373c r0.5", "#23252a r0.55"
+    out = [box((.42, .26, .07), (0, 0, .035), case, r=.016, steps=3)]
+    out += frame(.4, .24, .01, .07, .008, .012, edge)
+    out.append(box((.37, .05, .006), (0, .19, .072), "#d9cfb8 r0.75", r=.004))
+    for x in (-.135, -.045, .045, .135):
+        out.append(lathe([(.03, 0), (.033, .004), (.03, .007), (.028, .008)], "#c9ccce r0.3 m0.8", at=(x, .095, .071), turn=(90, 0, 0), sides=28))
+        out.append(lathe([(0, 0), (.022, 0), (.02, .03), (.016, .034), (0, .034)], "#121316 r0.6", at=(x, .095, .071), turn=(90, 0, 0), sides=20))
+        out.append(box((.004, .018, .002), (x, .096, .1055), "#e9e2cf r0.5"))
+        out += [box((.003, .008, .002), (x + math.sin(a) * .04, .091 + math.cos(a) * .04, .0712), "#e9e2cf r0.5") for a in (-1.9, -.95, 0, .95, 1.9)]
+    for x in (-.19, .19):
+        for y in (.018, .242):
+            out.append(screw(x, y, .07, .007))
+    out.append(box((.052, .42, .05), (.12, .24, .03), case, r=.01))
+    out += [box((.06, .014, .058), (.12, y, .03), edge, r=.004) for y in (.34, .48, .62)]
+    return shade(out, .03, .45, 16)
+
+
+def long_bench():
+    """A waiting bench, 1.72 by 0.37, seat 0.6 up: a stitched pad on a tube frame."""
+    steel = "#98a5a8 r0.4 m0.5"
+    out = [box((1.68, .025, .33), (0, .535, 0), "#56656e r0.5", r=.006)]
+    out += [pad((.56, .06, .36), (x, .556, 0), LEATHER + "#4b6a72", .012, .022, cells=3, most=700) for x in (-.567, 0, .567)]
+    for x in (-.78, -.26, .26, .78):
+        for z in (-.13, .13):
+            out.append(tube([(x, .53, z), (x, .015, z)], .017, steel, sides=10))
+            out.append(lathe([(0, 0), (.024, 0), (.021, .018), (0, .02)], BLACK, at=(x, 0, z), sides=12))
+        out.append(tube([(x, .22, -.13), (x, .22, .13)], .01, steel, sides=8))
+    out += [tube([(-.78, .22, z), (.78, .22, z)], .01, steel, sides=8) for z in (-.13, .13)]
+    return shade(out, .06, .4, 16)
+
+
 RADIOS = {"radio_walnut": "#6a4630", "radio_black": "#202227", "radio_cream": "#f2e6d6", "radio_pink": "#d86c9c",
           "radio_teal": "#1f8a86", "radio_blush": "#e2bda4", "radio_plum": "#6a3a62"}
 
@@ -280,7 +313,7 @@ RADIOS = {"radio_walnut": "#6a4630", "radio_black": "#202227", "radio_cream": "#
 def every():
     made = {"breaker_box": breaker_box, "dimmer_cabinet": dimmer_cabinet, "hand_dryer": hand_dryer, "wall_radio": wall_radio,
             "golf_bench": golf_bench, "wait_bench": wait_bench, "griddle": griddle,
-            "monitor": monitor, "intercom_base": intercom_base, "register": register, "stand_table": stand_table, "cake_box": cake_box}
+            "monitor": monitor, "intercom_base": intercom_base, "register": register, "stand_table": stand_table, "cake_box": cake_box, "camera_box": camera_box, "long_bench": long_bench}
     made.update({name: (lambda tone=tone: clock_radio(tone)) for name, tone in RADIOS.items()})
     return made
 

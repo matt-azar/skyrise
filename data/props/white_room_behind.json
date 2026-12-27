@@ -64,16 +64,11 @@
       {"size": [0.02, 0.1, 0.03], "at": [-0.17, 0.95, 0.226], "material": "#b89c62 r0.35 m0.35", "radius": 0.006, "solid": false},
       {"size": [0.02, 0.1, 0.03], "at": [0.17, 0.95, 0.226], "material": "#b89c62 r0.35 m0.35", "radius": 0.006, "solid": false}
     ]},
-    "wr_behind_bench": {"merge": true, "seats": [{"at": [-0.5, 0.6, 0], "size": [0.6, 1.0, 0.5]}, {"at": [0.5, 0.6, 0], "size": [0.6, 1.0, 0.5]}], "boxes": [
-      {"size": [1.7, 0.05, 0.36], "at": [0, 0.55, 0], "material": "#4b6a72 r0.85", "radius": 0.02},
-      {"size": [0.035, 0.55, 0.035], "at": [-0.78, 0, -0.13], "material": "#98a5a8 r0.6", "radius": 0.012, "solid": false},
-      {"size": [0.035, 0.55, 0.035], "at": [-0.78, 0, 0.13], "material": "#98a5a8 r0.6", "radius": 0.012, "solid": false},
-      {"size": [0.035, 0.55, 0.035], "at": [-0.26, 0, -0.13], "material": "#98a5a8 r0.6", "radius": 0.012, "solid": false},
-      {"size": [0.035, 0.55, 0.035], "at": [-0.26, 0, 0.13], "material": "#98a5a8 r0.6", "radius": 0.012, "solid": false},
-      {"size": [0.035, 0.55, 0.035], "at": [0.26, 0, -0.13], "material": "#98a5a8 r0.6", "radius": 0.012, "solid": false},
-      {"size": [0.035, 0.55, 0.035], "at": [0.26, 0, 0.13], "material": "#98a5a8 r0.6", "radius": 0.012, "solid": false},
-      {"size": [0.035, 0.55, 0.035], "at": [0.78, 0, -0.13], "material": "#98a5a8 r0.6", "radius": 0.012, "solid": false},
-      {"size": [0.035, 0.55, 0.035], "at": [0.78, 0, 0.13], "material": "#98a5a8 r0.6", "radius": 0.012, "solid": false}
+    "wr_behind_bench": {"seats": [{"at": [-0.5, 0.6, 0], "size": [0.6, 1.0, 0.5]}, {"at": [0.5, 0.6, 0], "size": [0.6, 1.0, 0.5]}], "boxes": [
+      {"size": [1.7, 0.05, 0.36], "at": [0, 0.55, 0], "material": "none"},
+      {"size": [1.68, 0.56, 1.68], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "long_bench"},
+      {"size": [1.694, 0.628, 1.694], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "long_bench__2"},
+      {"size": [1.594, 0.53, 1.594], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/service_things/service_things.glb", "only": "long_bench__3"}
     ]},
     "wr_behind_drafting": {"merge": true, "boxes": [
       {"size": [1.5, 0.035, 0.92], "at": [0, 0.89, 0], "material": "#b7c1c1 r0.55", "radius": 0.01, "turn": [11.46, 0, 0]},
