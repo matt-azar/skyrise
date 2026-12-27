@@ -6,6 +6,7 @@ and the bolt that opens them is the one that is clean. Scripts are in game/props
 import random
 
 from jazz_kit import *
+from made_things import bound
 
 S = "jazz_club/front/"
 dice = random.Random(44)
@@ -180,9 +181,9 @@ PROPS["jazz_front_dress_form"] = prop([lathe([[0, 0], [0.05, 0], [0.05, 0.03], [
     *[tube([[0, 0.17, 0], [math.sin(a) * 0.12, 0.13, math.cos(a) * 0.12], [math.sin(a) * 0.2, 0.03, math.cos(a) * 0.2], [math.sin(a) * 0.25, 0.015, math.cos(a) * 0.25]], 0.016, OAK) for a in (0.3, 2.4, 4.5)]], script=S + "dress_form")
 
 LEAN = 14
-PROPS["jazz_front_pattern_desk"] = prop([hit(0.72, 0.95, 0.4, 0, 0, 0), *[b(0.05, 0.86, 0.05, x, 0, z, OAK) for x in (-0.32, 0.32) for z in (-0.17, 0.17)], b(0.64, 0.12, 0.34, 0, 0.8, 0, OAK), b(0.74, 0.024, 0.5, 0, 0.94, 0.02, OAK, turn=[LEAN, 0, 0]), b(0.74, 0.04, 0.02, 0, 0.885, 0.262, OAK, turn=[LEAN, 0, 0]),
+PROPS["jazz_front_pattern_desk"] = prop(bound([hit(0.72, 0.95, 0.4, 0, 0, 0), *[b(0.05, 0.86, 0.05, x, 0, z, OAK) for x in (-0.32, 0.32) for z in (-0.17, 0.17)], b(0.64, 0.12, 0.34, 0, 0.8, 0, OAK), b(0.74, 0.024, 0.5, 0, 0.94, 0.02, OAK, turn=[LEAN, 0, 0]), b(0.74, 0.04, 0.02, 0, 0.885, 0.262, OAK, turn=[LEAN, 0, 0]),
     b(0.6, 0.02, 0.3, 0, 0.3, 0, OAK), *[b(0.2, 0.03 + 0.01 * (i % 2), 0.26, -0.18 + 0.02 * (i % 3), 0.32 + i * 0.036, 0, ["#7a3a2c r0.8", "#2b3a63 r0.8", "#6f7a58 r0.8", "#a98a58 r0.8"][i % 4]) for i in range(5)],
-    *[b(0.16, 0.2, 0.012, 0.13 + (i % 3) * 0.012, 0.32, -0.1 + i * 0.022, ["#e2d3ae r0.9", "#d8c49a r0.9"][i % 2], turn=[-8, 0, 0]) for i in range(8)]])
+    *[b(0.16, 0.2, 0.012, 0.13 + (i % 3) * 0.012, 0.32, -0.1 + i * 0.022, ["#e2d3ae r0.9", "#d8c49a r0.9"][i % 2], turn=[-8, 0, 0]) for i in range(8)]], only=lambda q: q["size"][0] > 0.17))
 PROPS["jazz_front_pattern_book"] = prop([], script=S + "pattern_book")
 PROPS["jazz_front_remnants"] = prop([s(0.95, 0.02, 0.4, 0, 0.3, 0, OAK), hit(0.95, 0.78, 0.4, 0, 0, 0), *[b(0.95, 0.12, 0.018, 0, 0.66, z, OAK) for z in (-0.19, 0.19)], *[b(0.018, 0.12, 0.38, x, 0.66, 0, OAK) for x in (-0.466, 0.466)], b(0.93, 0.02, 0.36, 0, 0.6, 0, OAK),
     *[b(0.045, 0.78, 0.045, x, 0, z, OAK) for x in (-0.45, 0.45) for z in (-0.17, 0.17)],

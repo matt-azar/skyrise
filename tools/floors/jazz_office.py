@@ -8,6 +8,7 @@ import math
 import random
 
 from jazz_kit import *
+from made_things import bound, carton
 
 S = "jazz_club/office/"
 W, N, E, SOUTH = 15.1, -5.9, 19.85, 1.2 # Faces of the walls
@@ -80,7 +81,7 @@ PROPS["jazz_office_couch"] = prop(couch, script=S + "couch", seats=[{"at": [-0.2
 
 side = [s(0.4, 0.025, 0.4, 0, 0.55, 0, OAK, 0.008), b(0.36, 0.02, 0.36, 0, 0.2, 0, OAK, 0.006), *[s(0.03, 0.55, 0.03, x, 0, z, OAK_DARK, 0.006) for x in (-0.17, 0.17) for z in (-0.17, 0.17)], b(0.22, 0.03, 0.15, 0.02, 0.22, 0, "#7a2a24 r0.8", 0.003), b(0.2, 0.025, 0.14, 0.0, 0.25, 0.01, "#2a3f5a r0.8", 0.003, turn=[0, 12, 0])]
 memo = [b(0.3, 0.09, 0.22, 0, 0.575, -0.03, "#2b2622 r0.35", 0.02), b(0.28, 0.006, 0.2, 0, 0.664, -0.03, NICKEL, 0.003), b(0.12, 0.03, 0.012, 0.05, 0.6, 0.083, "#8a6a3a r0.9")]
-PROPS["jazz_office_recorder"] = prop(side + memo, script=S + "recorder")
+PROPS["jazz_office_recorder"] = prop(bound(side) + memo, script=S + "recorder")
 PROPS["jazz_office_periscope"] = prop([lathe([[0, 0], [0.16, 0], [0.165, 0.015], [0.1, 0.03], [0.05, 0.05], [0, 0.05]], 0, 0, 0, IRON, 24), s(0.05, 1.3, 0.05, 0, 0.04, 0, "none"), lathe([[0, 0], [0.024, 0], [0.024, 1.3], [0, 1.3]], 0, 0.04, 0, IRON, 14), lathe([[0.056, 0], [0.11, 0], [0.115, 0.012], [0.056, 0.02]], 0, 3.58, 0, BRASS_PAINT, 24)], script=S + "periscope")
 
 typing = [s(0.86, 0.03, 0.46, 0, 0.66, 0, OAK, 0.008), *[s(0.04, 0.66, 0.04, x, 0, z, OAK_DARK, 0.006) for x in (-0.39, 0.39) for z in (-0.18, 0.18)], b(0.78, 0.06, 0.02, 0, 0.6, 0.19, OAK_DARK), *[b(0.105, 0.002, 0.065, 0.32 + dice.uniform(-0.004, 0.004), 0.69 + 0.0021 * k, 0.05, "#efe6cc r0.8", turn=[0, dice.uniform(-6, 6), 0]) for k in range(12)]]
@@ -93,7 +94,7 @@ x = -0.44
 while x < 0.4: # Books of accounts
     w_ = dice.uniform(0.028, 0.05); h_ = dice.uniform(0.24, 0.31)
     shelf.append(b(w_, h_, 0.19, x + w_ / 2, 0.53, 0.13, dice.choice(["#5a1f1c r0.7", "#22324a r0.7", "#2c3d2c r0.7", "#4a3420 r0.7", "#1d1b1c r0.6"]), 0.004)); x += w_ + 0.002
-PROPS["jazz_office_shelf"] = prop(shelf, script=S + "jars")
+PROPS["jazz_office_shelf"] = prop(bound(shelf), script=S + "jars")
 
 bar_ = [s(0.94, 0.03, 0.42, 0, 0.82, 0.22, OAK, 0.008), s(0.88, 0.76, 0.38, 0, 0.06, 0.21, WOOD, 0.006), b(0.9, 0.06, 0.4, 0, 0, 0.21, OAK_DARK, 0.004), *[b(0.41, 0.66, 0.014, side_ * 0.215, 0.11, 0.405, WOOD, 0.006) for side_ in (-1, 1)], *[b(0.34, 0.58, 0.006, side_ * 0.215, 0.15, 0.413, TRIM, 0.004) for side_ in (-1, 1)], *[sph(0.022, 0.022, 0.02, side_ * 0.035, 0.47, 0.418, BRASS_PAINT, 10) for side_ in (-1, 1)]]
 bar_ += [b(0.44, 0.012, 0.28, -0.2, 0.85, 0.22, NICKEL, 0.02), b(0.42, 0.003, 0.26, -0.2, 0.861, 0.22, "#3a1f24 r0.4")]
@@ -114,20 +115,15 @@ PROPS["jazz_office_basket"] = prop(basket, script=S + "basket")
 
 # --- Too much of everything
 
-def carton(w_, h_, d_, x_, y_, z_, turn=0):
-    c = dice.choice(["#8a6a42 r0.95", "#7d6040 r0.95", "#94734a r0.95"])
-    return [b(w_, h_, d_, x_, y_, z_, c, 0.004, turn=[0, turn, 0]), b(w_ + 0.012, 0.05, d_ + 0.012, x_, y_ + h_ - 0.045, z_, "#6e5236 r0.95", 0.004, turn=[0, turn, 0]), b(0.15, 0.075, d_ + 0.004, x_, y_ + h_ * 0.35, z_, PAPER, turn=[0, turn, 0])]
-
-
 def books(x_, y_, z_, count, turn=0.0):
     made = []
     for k in range(count):
         h_ = dice.uniform(0.028, 0.05)
         made.append(b(dice.uniform(0.25, 0.31), h_, dice.uniform(0.2, 0.24), x_, y_, z_, dice.choice(["#5a1f1c r0.7", "#22324a r0.7", "#2c3d2c r0.7", "#4a3420 r0.7"]), 0.004, turn=[0, turn + dice.uniform(-9, 9), 0])); y_ += h_
-    return made
+    return bound(made)
 
 
-PROPS["jazz_office_cartons"] = prop([*carton(0.42, 0.3, 0.32, -0.02, 0, 0, 3), *carton(0.4, 0.27, 0.31, 0.02, 0.3, 0, -5), *books(0.0, 0.57, 0.0, 3), hit(0.46, 0.65, 0.36, 0, 0, 0)])
+PROPS["jazz_office_cartons"] = prop([*carton(0.42, 0.3, 0.32, -0.02, 0, 0, 3, seed=0), *carton(0.4, 0.27, 0.31, 0.02, 0.3, 0, -5, seed=2), *books(0.0, 0.57, 0.0, 3), hit(0.46, 0.65, 0.36, 0, 0, 0)])
 PROPS["jazz_office_ledgers"] = prop([*books(-0.16, 0, 0, 11, 4), *books(0.18, 0, 0.02, 7, -8), hit(0.66, 0.42, 0.28, 0, 0, 0), lathe([[0, 0], [0.036, 0], [0.04, 0.085], [0.036, 0.085], [0.033, 0.01], [0, 0.01]], 0.18, 0.29, 0.0, "#efe6cc r0.3", 18)])
 PROPS["jazz_office_hatbox"] = prop([lathe([[0, 0], [0.16, 0], [0.16, 0.14], [0.166, 0.14], [0.166, 0.18], [0, 0.182]], 0, 0, 0, "#c9b48a r0.8", 28), lathe([[0.1605, 0.05], [0.1615, 0.055], [0.1615, 0.075], [0.1605, 0.08]], 0, 0, 0, "#7a2a24 r0.7", 28), *books(0.02, 0.182, 0, 2, 20)])
 radiator = [*[b(0.045, 0.6, 0.13, -0.42 + 0.07 * k, 0.09, 0.09, "#6b6a5c r0.45 m0.4", 0.02) for k in range(13)], *[tube([[-0.44, y_, 0.09], [0.44, y_, 0.09]], 0.02, "#6b6a5c r0.45 m0.4") for y_ in (0.16, 0.62)], *[b(0.03, 0.1, 0.1, x_, 0, 0.09, "#6b6a5c r0.45 m0.4", 0.006) for x_ in (-0.42, 0.42)], tube([[0.44, 0.16, 0.09], [0.53, 0.16, 0.09], [0.55, 0.12, 0.09], [0.55, 0, 0.09]], 0.015, COPPER_PAINT), lathe([[0, 0], [0.03, 0], [0.034, 0.012], [0, 0.02]], 0.55, 0.2, 0.09, "#2a1a12 r0.4", 14), hit(1.0, 0.7, 0.17, 0, 0, 0.09)]

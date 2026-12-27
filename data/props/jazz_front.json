@@ -724,11 +724,6 @@
       {"size": [0.74, 0.024, 0.5], "at": [0, 0.94, 0.02], "material": "jazz_front_oak", "turn": [14, 0, 0], "solid": false},
       {"size": [0.74, 0.04, 0.02], "at": [0, 0.885, 0.262], "material": "jazz_front_oak", "turn": [14, 0, 0], "solid": false},
       {"size": [0.6, 0.02, 0.3], "at": [0, 0.3, 0], "material": "jazz_front_oak", "solid": false},
-      {"size": [0.2, 0.03, 0.26], "at": [-0.18, 0.32, 0], "material": "#7a3a2c r0.8", "solid": false},
-      {"size": [0.2, 0.04, 0.26], "at": [-0.16, 0.356, 0], "material": "#2b3a63 r0.8", "solid": false},
-      {"size": [0.2, 0.03, 0.26], "at": [-0.14, 0.392, 0], "material": "#6f7a58 r0.8", "solid": false},
-      {"size": [0.2, 0.04, 0.26], "at": [-0.18, 0.428, 0], "material": "#a98a58 r0.8", "solid": false},
-      {"size": [0.2, 0.03, 0.26], "at": [-0.16, 0.464, 0], "material": "#7a3a2c r0.8", "solid": false},
       {"size": [0.16, 0.2, 0.012], "at": [0.13, 0.32, -0.1], "material": "#e2d3ae r0.9", "turn": [-8, 0, 0], "solid": false},
       {"size": [0.16, 0.2, 0.012], "at": [0.142, 0.32, -0.078], "material": "#d8c49a r0.9", "turn": [-8, 0, 0], "solid": false},
       {"size": [0.16, 0.2, 0.012], "at": [0.154, 0.32, -0.056], "material": "#e2d3ae r0.9", "turn": [-8, 0, 0], "solid": false},
@@ -736,7 +731,12 @@
       {"size": [0.16, 0.2, 0.012], "at": [0.142, 0.32, -0.012], "material": "#e2d3ae r0.9", "turn": [-8, 0, 0], "solid": false},
       {"size": [0.16, 0.2, 0.012], "at": [0.154, 0.32, 0.01], "material": "#d8c49a r0.9", "turn": [-8, 0, 0], "solid": false},
       {"size": [0.16, 0.2, 0.012], "at": [0.13, 0.32, 0.032], "material": "#e2d3ae r0.9", "turn": [-8, 0, 0], "solid": false},
-      {"size": [0.16, 0.2, 0.012], "at": [0.142, 0.32, 0.054], "material": "#d8c49a r0.9", "turn": [-8, 0, 0], "solid": false}
+      {"size": [0.16, 0.2, 0.012], "at": [0.142, 0.32, 0.054], "material": "#d8c49a r0.9", "turn": [-8, 0, 0], "solid": false},
+      {"size": [0.26, 0.03, 0.2], "at": [-0.18, 0.32, 0.13], "material": "none", "turn": [0, 90, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_red_lying", "fit": [1.04, 0.73752, 1.17302]},
+      {"size": [0.26, 0.04, 0.2], "at": [-0.16, 0.356, 0.13], "material": "none", "turn": [0, 90, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_blue_lying", "fit": [1.04, 0.98336, 1.17302]},
+      {"size": [0.26, 0.03, 0.2], "at": [-0.14, 0.392, 0.13], "material": "none", "turn": [0, 90, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_gray_lying", "fit": [1.04, 0.73752, 1.17302]},
+      {"size": [0.26, 0.04, 0.2], "at": [-0.18, 0.428, 0.13], "material": "none", "turn": [0, 90, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_buff_lying", "fit": [1.04, 0.98336, 1.17302]},
+      {"size": [0.26, 0.03, 0.2], "at": [-0.16, 0.464, 0.13], "material": "none", "turn": [0, 90, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_red_lying", "fit": [1.04, 0.73752, 1.17302]}
     ]},
     "jazz_front_pattern_book": {"script": "res://game/props/jazz_club/front/pattern_book.gd", "boxes": [
     ]},

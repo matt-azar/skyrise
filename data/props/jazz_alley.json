@@ -101,15 +101,15 @@
       {"size": [0.045, 0.92, 0.045], "at": [-0.4, 0, 0.32], "material": "#4a3828 r0.75"},
       {"size": [0.045, 0.92, 0.045], "at": [0.4, 0, 0.03], "material": "#4a3828 r0.75"},
       {"size": [0.045, 0.92, 0.045], "at": [0.4, 0, 0.32], "material": "#4a3828 r0.75"},
-      {"size": [0.09, 0.09, 0.09], "at": [0.18, 0.955, 0.12], "material": "#e6dabd r0.3", "solid": false, "shape": "lathe", "points": [[0, 0], [0.04, 0], [0.045, 0.09], [0.04, 0.09], [0.036, 0.008], [0, 0.008]], "sides": 16},
-      {"size": [0.09, 0.09, 0.09], "at": [0.27, 0.955, 0.2], "material": "#7f9a92 r0.3", "solid": false, "shape": "lathe", "points": [[0, 0], [0.04, 0], [0.045, 0.09], [0.04, 0.09], [0.036, 0.008], [0, 0.008]], "sides": 16},
-      {"size": [0.09, 0.09, 0.09], "at": [0.33, 0.955, 0.1], "material": "#c98a5a r0.3", "solid": false, "shape": "lathe", "points": [[0, 0], [0.04, 0], [0.045, 0.09], [0.04, 0.09], [0.036, 0.008], [0, 0.008]], "sides": 16},
+      {"size": [0.11188, 0.081, 0.11188], "at": [0.18, 0.955, 0.12], "material": "none", "turn": [0, 200, 0], "solid": false, "shape": "model", "scene": "res://art/models/evening_things/evening_things.glb", "only": "mug"},
+      {"size": [0.11188, 0.081, 0.11188], "at": [0.27, 0.955, 0.2], "material": "none", "turn": [0, 70, 0], "solid": false, "shape": "model", "scene": "res://art/models/evening_things/evening_things.glb", "only": "mug_gray"},
+      {"size": [0.1045, 0.058, 0.1045], "at": [0.335, 0.955, 0.1], "material": "none", "turn": [0, 320, 0], "solid": false, "shape": "model", "scene": "res://art/models/evening_things/evening_things.glb", "only": "cup"},
       {"size": [0.17, 0.24, 0.13], "at": [-0.3, 0.47, 0.17], "material": "#a03a28 r0.4", "radius": 0.01, "solid": false},
       {"size": [0.13, 0.1, 0.002], "at": [-0.3, 0.54, 0.236], "material": "#ead9b0 r0.6", "solid": false},
       {"size": [0.1, 0.1, 0.1], "at": [-0.12, 0.47, 0.16], "material": "#80868a r0.42 m0.8", "solid": false, "shape": "lathe", "points": [[0, 0], [0.05, 0], [0.05, 0.1], [0.045, 0.1], [0.045, 0.01], [0, 0.01]], "sides": 16},
-      {"size": [0.22, 0.05, 0.16], "at": [0.16, 0.47, 0.17], "material": "#2a3f5a r0.7", "radius": 0.004, "solid": false},
-      {"size": [0.2, 0.045, 0.15], "at": [0.17, 0.52, 0.17], "material": "#7a3428 r0.7", "radius": 0.004, "turn": [0, 9, 0], "solid": false},
-      {"size": [0.32, 0.4, 0.012], "at": [-0.02, 1.4, 0.02], "material": "#8a7350 r0.8", "radius": 0.004, "solid": false}
+      {"size": [0.32, 0.4, 0.012], "at": [-0.02, 1.4, 0.02], "material": "#8a7350 r0.8", "radius": 0.004, "solid": false},
+      {"size": [0.22, 0.05, 0.16], "at": [0.05, 0.47, 0.17], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_blue_lying", "fit": [0.88, 1.2292, 0.93842]},
+      {"size": [0.2, 0.045, 0.15], "at": [0.0712, 0.52, 0.1856], "material": "none", "turn": [0, 9, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_red_lying", "fit": [0.8, 1.10628, 0.87977]}
     ]},
     "jazz_alley_stool": {"merge": true, "lods": true, "seats": [{"at": [0, 0.66, 0], "size": [0.4, 0.75, 0.4]}], "boxes": [
       {"size": [0.36, 0.036, 0.36], "at": [0, 0.6, 0], "material": "#7a4a30 r0.5", "shape": "lathe", "points": [[0, 0], [0.17, 0], [0.18, 0.015], [0.18, 0.03], [0, 0.036]], "sides": 26},
