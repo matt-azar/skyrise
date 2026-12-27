@@ -211,7 +211,7 @@ def banker():
 
 
 def chips(w, d, n, x=0, z=0):
-    return [b(.012+.02*((i*7) % 5)/5, .006+.006*(i % 3), .012+.014*((i*3) % 4)/4, x+w*(((i*37) % 101)/101-.5), 0, z+d*(((i*61) % 97)/97-.5), ["#d8cdb4 r0.95", "#c4b89c r0.95"][i % 2], turn=[0, 41*i, 0]) for i in range(n)]
+    return [b(.012+.02*((i*7) % 5)/5, .006+.006*(i % 3), .012+.014*((i*3) % 4)/4, x+w*((i*.7548777) % 1-.5)*(.45+.55*((i*.31) % 1)), 0, z+d*((i*.5698403) % 1-.5)*(.45+.55*((i*.47) % 1)), ["#d8cdb4 r0.95", "#c4b89c r0.95"][i % 2], turn=[0, 41*i, 0]) for i in range(n)]
 
 
 def old_banker():
@@ -519,7 +519,7 @@ def transept_attic():
 def lodge():
     """The masons' lodge: benches along the north light, the tracing floor and desk to the south, and the casts in the southeast."""
     a = [K(f"beam_{i}", "beam", x, -10) for i, x in enumerate((-6, -2, 2, 6))]
-    a += [K("banker", "banker", -1.6, -14.2), K("old_banker", "old_banker", -4.4, -14.2), K("rack", "rack", 1.7, -14.83), K("grindstone", "grindstone", 3.9, -13.7), K("tracing", "tracing", -.7, -6.8, 180), K("profiles", "profiles", -7.88, -13.0, 90), K("blocks", "blocks", 6.5, -14.4), K("copy_bench", "copy_bench", 5.2, -11.9, 90)]
+    a += [K("banker", "banker", -1.6, -14.2), K("old_banker", "old_banker", -3.6, -12.3), K("rack", "rack", 1.7, -14.83), K("grindstone", "grindstone", 3.9, -13.7), K("tracing", "tracing", -.7, -6.8, 180), K("profiles", "profiles", -7.88, -13.0, 90), K("blocks", "blocks", 6.5, -14.4), K("copy_bench", "copy_bench", 2.6, -11.7, 90)]
     a += [K("desk", "desk", -5.6, -5.55, 180), K("desk_chair", "chair", -5.6, -6.3, 0), K("lodge_shelf", "shelf", -7.72, -7.3, 90), K("lodge_yard", "yard", -7.0, -14.4), K("ribs", "ribs", 7.88, -12.3, -90)]
     a += [K("casts", "casts", 5.0, -5.62, 180), K("cast_lady", "cast_lady", 7.45, -7.3, -90), K("cast_david", "cast_david", 2.45, -5.45, 180), K("cast_cross", "cast_cross", 7.86, -10.75, -90, 1.5)]
     a += [K("drawing_rose", "drawing", -6.35, -5.12, 180, 1.35, picture="drawings", which=0, down=1, width=.7, height=.98, cloth=False, pole=0.0), K("drawing_arches", "drawing", 1.35, -5.12, 180, 1.35, picture="drawings", which=1, down=1, width=.7, height=.98, cloth=False, pole=0.0), K("drawing_pier", "drawing", -5.5, -5.12, 180, 1.35, picture="drawings", which=2, down=1, width=.7, height=.98, cloth=False, pole=0.0)]

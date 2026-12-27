@@ -82,7 +82,7 @@ def lily(made, foot, tall):
     count = int(dice.integers(4, 6))
     for k in range(count):
         a = k * 2.4 + dice.uniform(-0.3, 0.3)
-        out = np.array([math.cos(a), 0.12 + 0.12 * k, math.sin(a)])
+        out = np.array([math.cos(a), 0.25 + 0.2 * k, math.sin(a)])
         out /= np.linalg.norm(out)
         neck = tip + [0, 0.018 * k - 0.05, 0]
         throat = neck + out * 0.045
@@ -90,8 +90,8 @@ def lily(made, foot, tall):
         across = np.cross(out, UP); across /= np.linalg.norm(across)
         other = np.cross(out, across)
         b = np.arange(6) / 6 * math.tau + k
-        way = np.cos(b)[:, None] * across + np.sin(b)[:, None] * other + out * 1.15
-        made.leaves(np.tile(throat - out * 0.012, (6, 1)), way, np.tile(-out, (6, 1)) + way * 0.1, np.full(6, 0.082), np.where(np.arange(6) % 2, 0.046, 0.034), np.tile([0.95, 0.95, 0.90], (6, 1)), np.full(6, 0.8), -0.5, 0.2)
+        way = np.cos(b)[:, None] * across + np.sin(b)[:, None] * other + out * 1.9
+        made.leaves(np.tile(throat - out * 0.012, (6, 1)), way, np.tile(-out, (6, 1)) + way * 0.1, np.full(6, 0.068), np.where(np.arange(6) % 2, 0.044, 0.036), np.tile([0.95, 0.95, 0.90], (6, 1)), np.full(6, 0.8), -0.5, 0.2)
         for q in range(3):
             c = q * 2.1
             end = throat + out * 0.048 + (across * math.cos(c) + other * math.sin(c)) * 0.013

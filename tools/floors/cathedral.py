@@ -104,7 +104,7 @@ walls += on(GALLERIES,
 )
 walls += on(CLERESTORY,
     wall("ringing_east", [HALL, NORTH], [HALL, 1.3], ASHLAR, [oak_door("hall_to_ringing", 5.6, 1.1), oak_door("hall_to_clock", 13.0, 1.0)], height=4.72), wall("ringing_south", [WEST, -5], [HALL, -5], OAK, [oak_door("ringing_to_clock", 6.4)]),
-    out("west_78", [WEST, NORTH], [WEST, 1.3], windows=(1.0, 1.6, 1.0, 2.6), height=5.0), out("northwest_78", [WEST, NORTH], [HALL, NORTH], windows=(1.0, 1.4, 1.0, 2.6), height=5.0), out("west_passage", [WEST, 1.3], [WEST, NORTH_LINE], height=5.0),
+    out("west_78", [WEST, NORTH], [WEST, 1.3], openings=[{**hole(f"tower_window_{i + 1}", at, 1.0, 1.0, 2.6), "kind": "window"} for i, at in enumerate((3.1, 5.7, 8.3, 10.9))], height=5.0), out("northwest_78", [WEST, NORTH], [HALL, NORTH], windows=(1.0, 1.4, 1.0, 2.6), height=5.0), out("west_passage", [WEST, 1.3], [WEST, NORTH_LINE], height=5.0),
     wall("clock_south", [WEST, 1.3], [HALL, 1.3], ASHLAR, [oak_door("passage_to_clock", 4.6)], height=5.0),
 )
 walls += on(ROOF,
