@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from b57bf59a1d64544051844bd26e3ca310 as 4b26b3493c2c45cc90bcb7985de11335
+; built from 22798796e188420175a4c812afb626b6 as f8c7d31365d4a3da4d2d4fb0f846bf4d
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lib_brick.tres" id="ext_2"]
@@ -5323,7 +5323,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.4
 transform = Transform3D(-0.7071068, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, -0.7071068, -2.13, 1.04, 6.27)
 
 [node name="DeskTill" parent="Props" unique_id=1655623940 instance=ExtResource("ext_98")]
-transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, 2.12, 1.04, 6.28)
+transform = Transform3D(0.70710665, 0, -0.7071069, 0, 1, 0, 0.7071069, 0, 0.70710665, 2.12, 1.04, 6.28)
 
 [node name="DeskLift" parent="Props" unique_id=1655336254 instance=ExtResource("ext_89")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 2.59, 1.04, 7.5)
@@ -6929,7 +6929,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.45, 0, -1.86)
 words_on_it = "MEMORY"
 
 [node name="StairsOwlReason" parent="Props" unique_id=1414801272 instance=ExtResource("ext_221")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 0, -1.86)
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 19.45, 0, 0.72)
 words_on_it = "REASON"
 bird = "pat"
 

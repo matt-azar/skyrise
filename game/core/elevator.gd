@@ -39,7 +39,9 @@ var _opening := 0.0
 var _wanted := 0.0
 var _idle := 0.0
 var _leaves: Array[AnimatableBody3D] = []
-var _signs: Array[Label3D] = []
+var _signs: Array[ElevatorSign] = []
+var _calls: Array[ElevatorCall] = []
+var _way := 0 # 1 on the way up, -1 on the way down.
 var _panel: ElevatorPanel
 var _directory: ElevatorDirectory
 var _motor: AudioStreamPlayer3D
@@ -56,6 +58,7 @@ func _ready() -> void:
 	_decorate_cab()
 	Blocks.light_from_probes(self)
 	_update_signs(level)
+	_panel.show_level(level)
 	_motor = AudioStreamPlayer3D.new()
 	_motor.name = "Motor"
 	_motor.stream = Sounds.stream("loop_elevator")
@@ -137,6 +140,7 @@ func place_at(new_level: int) -> void:
 	level = new_level
 	position.y = Building.elevation(level)
 	_update_signs(level)
+	_panel.show_level(level)
 	_show_landings()
 
 
@@ -148,11 +152,13 @@ func call_to(new_level: int) -> void:
 		open_doors()
 		return
 	destination = new_level
+	_light_calls(true)
 	_wanted = 0.0
 	while not is_shut():
 		await get_tree().physics_frame
 	await _travel(level, new_level, false)
 	Sounds.play(self, "elevator_ding", Vector3(0, 2.3, 1.0), -8.0)
+	_light_calls(false)
 	destination = 0
 	open_doors()
 
@@ -166,12 +172,15 @@ func record_floor(patience := CctvRecorder.PATIENCE) -> void:
 ## Rides to a level. Stays put if the passenger steps out as the doors close.
 func ride_to(new_level: int) -> void:
 	if destination != 0:
+		_panel.show_ride(Building.stop_at(destination))
 		return
 	if new_level == level:
+		_panel.show_level(level)
 		open_doors()
 		return
 	destination = new_level
 	_light_button(new_level, true)
+	_panel.show_ride(Building.stop_at(new_level))
 	_wanted = 0.0
 	while not is_shut():
 		await get_tree().physics_frame
@@ -216,6 +225,7 @@ func _travel(from: int, to: int, with_player := true) -> void:
 	if Finale.is_ascent(from, to):
 		seconds = Finale.ASCENT_SECONDS
 	var elapsed := 0.0
+	_way = signi(to - from)
 	while elapsed < seconds or _is_preparing:
 		await get_tree().process_frame
 		if not get_tree().paused:
@@ -223,6 +233,7 @@ func _travel(from: int, to: int, with_player := true) -> void:
 			var pace := 1.0 if not _is_preparing else clampf((seconds - elapsed) / seconds * 4.0 - 0.4, 0.0, 1.0)
 			elapsed += get_process_delta_time() * pace
 		_update_signs(roundi(lerpf(from, to, smoothstep(0.0, 1.0, elapsed / seconds))))
+	_way = 0
 	var before := position.y
 	place_at(to)
 	if with_player:
@@ -242,8 +253,14 @@ func _run_motor(running: bool) -> void:
 
 func _cancel_ride() -> void:
 	_light_button(destination, false)
+	_panel.show_level(level)
 	destination = 0
 	open_doors()
+
+
+func _light_calls(on: bool) -> void:
+	for call_plate: ElevatorCall in _calls:
+		call_plate.light(on)
 
 
 func _light_button(for_level: int, lit: bool) -> void:
@@ -256,8 +273,10 @@ func _build_landings() -> void:
 		landing.queue_free()
 	_landings.clear()
 	_signs = _signs.slice(0, 2) # The rig's own.
+	_calls = _calls.slice(0, 1)
 	if floors.floor_root == null:
 		return
+	_dress_neighbors()
 	var stops := Building.storeys(Building.stop_at(floors.level).floor)
 	if stops.size() < 2:
 		return
@@ -268,16 +287,9 @@ func _build_landings() -> void:
 		landing.top_level = true
 		add_child(landing)
 		landing.global_position = Vector3(global_position.x, Building.elevation(at_level), global_position.z)
-		_build_frame(landing)
 		Blocks.add_box(landing, "Doors", Vector3(_door_width, _door_height + 0.04, 0.04),
-				Vector3(0, _door_height / 2.0 + 0.02, 1.14), "steel")
-		for side: float in [-1.0, 1.0]:
-			_add_door_panel(landing, Vector3(side * _door_width / 4.0, 0, 1.14))
-		_add_sign(Vector3(0, _door_height + 0.28, 1.42), false, landing)
-		var button := _add_button("▲▼", Vector3(_door_width / 2 + 0.35, 1.1, 1.42), landing)
-		button.name = "CallButton"
-		button.prompt = "Call elevator"
-		button.used.connect(func(_by: Player) -> void: call_to(at_level))
+				Vector3(0, _door_height / 2.0 + 0.02, 1.14), "elevator_door")
+		_build_landing(landing, true, func() -> void: call_to(at_level))
 		Blocks.light_from_probes(landing)
 		_landings[at_level] = landing
 	_update_signs(level)
@@ -293,9 +305,8 @@ func _show_landings() -> void:
 
 
 func _update_signs(shown: int) -> void:
-	for sign_label: Label3D in _signs:
-		sign_label.text = Building.label_of(shown)
-	_panel.show_level(shown)
+	for shown_on: ElevatorSign in _signs:
+		shown_on.show_level(Building.label_of(shown), _way)
 	_directory.show_level(shown)
 
 
@@ -305,7 +316,7 @@ func _build_cab() -> void:
 	add_child(body)
 	var deep := 2.0
 	Blocks.add_box(body, "Floor", Vector3(2.3, 0.1, deep + 0.05), Vector3(0, -0.05, -0.025), "stone_dark")
-	Blocks.add_box(body, "Sill", Vector3(_door_width, 0.1, 0.35), Vector3(0, -0.05, 1.175), "steel")
+	Blocks.add_box(body, "Sill", Vector3(_door_width, 0.1, 0.3), Vector3(0, -0.052, 1.15), "metal_dark")
 	Blocks.add_box(body, "Ceiling", Vector3(2.3, 0.1, deep), Vector3(0, CAB_HEIGHT + 0.05, 0), "steel")
 	Blocks.add_box(body, "Back", Vector3(2.3, CAB_HEIGHT, 0.1), Vector3(0, CAB_HEIGHT / 2, -1.05), "metal_dark")
 	_add_panels(body, "Back", Vector3(0, 0, -0.99), 0.0)
@@ -313,11 +324,6 @@ func _build_cab() -> void:
 		Blocks.add_box(body, "Side%d" % int(side), Vector3(0.1, CAB_HEIGHT, deep),
 				Vector3(side * 1.15, CAB_HEIGHT / 2, 0), "metal_dark")
 		_add_panels(body, "Side%d" % int(side), Vector3(side * 1.09, 0, -0.03), -side * PI / 2.0)
-		Blocks.add_mesh(body, "Rail%d" % int(side), Blocks.rounded_mesh(Vector3(0.035, 0.035, 1.7), 0.017, "steel"),
-				Vector3(side * 1.02, 0.95, -0.05))
-		for z: float in [-0.7, 0.6]:
-			Blocks.add_mesh(body, "Bracket", Blocks.box_mesh(Vector3(0.07, 0.015, 0.03), "steel"),
-					Vector3(side * 1.06, 0.945, z))
 		var return_width := (2.3 - _door_width) / 2.0
 		Blocks.add_box(body, "Front%d" % int(side), Vector3(return_width, CAB_HEIGHT, 0.05),
 				Vector3(side * (_door_width / 2 + return_width / 2), CAB_HEIGHT / 2, CAB_FRONT + 0.025),
@@ -333,15 +339,10 @@ func _build_cab() -> void:
 	reflections.blend_distance = 0.05
 	reflections.ambient_mode = ReflectionProbe.AMBIENT_DISABLED
 	add_child(reflections)
-	# A steel panel hung below a glowing one, so light spills out around its edge.
+	# Light spills out around the edge of the ceiling that hangs below this.
 	Blocks.add_mesh(body, "Light", Blocks.box_mesh(Vector3(2.0, 0.02, 1.75), "light_panel"),
 			Vector3(0, CAB_HEIGHT - 0.01, -0.03))
-	Blocks.add_mesh(body, "Canopy", Blocks.rounded_mesh(Vector3(1.86, 0.03, 1.61), 0.012, "steel"),
-			Vector3(0, CAB_HEIGHT - 0.085, -0.03))
-	for x: float in [-0.55, 0.55]:
-		for z: float in [-0.5, 0.44]:
-			Blocks.add_mesh(body, "Downlight", Blocks.cylinder_mesh(Vector3(0.11, 0.01, 0.11), "light_panel"),
-					Vector3(x, CAB_HEIGHT - 0.101, z))
+	_look("CabTrim", body).cab()
 	var light := OmniLight3D.new()
 	light.position = Vector3(0, CAB_HEIGHT - 0.4, -0.05)
 	light.omni_range = 3.2
@@ -366,26 +367,39 @@ func _add_panels(body: Node, id: String, at: Vector3, turn: float) -> void:
 				Vector3(across, 0.57, 0))
 
 
-## Goes around the landing, to match the shafts beside it.
-func _build_frame(parent: Node3D) -> void:
-	var frame := Node3D.new()
-	frame.name = "Frame"
-	frame.position.z = 1.43
-	parent.add_child(frame)
-	for side: float in [-1.0, 1.0]:
-		Blocks.add_mesh(frame, "Jamb", Blocks.rounded_mesh(Vector3(0.12, _door_height + 0.12, 0.1), 0.012, "steel"),
-				Vector3(side * (_door_width / 2.0 + 0.06), _door_height / 2.0 + 0.06, 0))
-	Blocks.add_mesh(frame, "Header", Blocks.rounded_mesh(Vector3(_door_width + 0.24, 0.12, 0.1), 0.012, "steel"),
-			Vector3(0, _door_height + 0.06, 0))
+func _look(id: String, parent: Node3D) -> ElevatorLook:
+	var look := ElevatorLook.new()
+	look.name = id
+	parent.add_child(look)
+	return look
 
 
-func _add_door_panel(parent: Node3D, at: Vector3) -> void:
-	Blocks.add_mesh(parent, "Panel", Blocks.rounded_mesh(Vector3(0.45, _door_height - 0.24, 0.054), 0.005, "steel"),
-			at + Vector3(0, _door_height / 2.0 + 0.01, 0))
+## What the doorway of a floor has: a frame with the sign and the buttons, a sill and
+## the shaft behind. Where the elevator isn't, also lines on the shut doors.
+func _build_landing(parent: Node3D, shut: bool, when_called: Callable) -> void:
+	var look := _look("Frame", parent)
+	look.frame()
+	look.sill(1.1 if shut else 0.99)
+	look.shaft(1.08 if shut else 1.0, shut)
+	if shut:
+		look.lines([-1.0, 1.0], Vector3(0, 0, 1.1605))
+	_add_sign("LandingSign", Vector3(0, _door_height + ElevatorLook.HEAD / 2.0 + 0.002, ElevatorLook.FRONT), Vector2(0.3, 0.084), parent)
+	var plate := ElevatorCall.new()
+	plate.name = "CallButton"
+	plate.position = Vector3(_door_width / 2.0 + 0.0565, 1.1, ElevatorLook.FRONT)
+	parent.add_child(plate)
+	plate.called.connect(when_called)
+	_calls.append(plate)
+
+
+## The shafts beside this one, on floors that have them, get the same doors.
+func _dress_neighbors() -> void:
+	for node: Node in floors.floor_root.find_children("Elevators*", "Node3D", true, false):
+		if node.scene_file_path.get_file() == "elevator_doors.tscn" and not node.has_node(^"Lines"):
+			_look("Lines", node as Node3D).lines([-1.0, 1.0], Vector3(0, 0, 0.031), 0.014)
 
 
 func _build_doors() -> void:
-	_build_frame(self)
 	for z: float in [1.04, 1.14]: # Cab doors, then landing doors.
 		for i: int in 2:
 			var leaf := AnimatableBody3D.new()
@@ -394,18 +408,18 @@ func _build_doors() -> void:
 			leaf.position = Vector3(0, 0, z)
 			add_child(leaf)
 			Blocks.add_box(leaf, "Leaf", Vector3(_door_width / 2.0, _door_height + 0.04, 0.04),
-					Vector3(0, _door_height / 2.0 + 0.02, 0), "steel")
-			_add_door_panel(leaf, Vector3.ZERO)
+					Vector3(0, _door_height / 2.0 + 0.02, 0), "elevator_door")
+			var half := -1.0 if i == 0 else 1.0
+			var middle := Vector3(-half * _door_width / 4.0, 0, 0)
+			_look("Lines", leaf).lines([half], middle + Vector3(0, 0, 0.0205))
+			if z < 1.1:
+				_look("LinesInside", leaf).lines([-half], middle - Vector3(0, 0, 0.0205), 0.005, PI)
 			_leaves.append(leaf)
 
 
 func _build_controls() -> void:
-	_add_sign(Vector3(0, _door_height + 0.2, CAB_FRONT - 0.01), true)
-	_add_sign(Vector3(0, _door_height + 0.28, 1.42), false)
-	var call_button := _add_button("▲▼", Vector3(_door_width / 2 + 0.35, 1.1, 1.42))
-	call_button.name = "CallButton"
-	call_button.prompt = "Call elevator"
-	call_button.used.connect(func(_by: Player) -> void: open_doors())
+	_add_sign("CabSign", Vector3(0, _door_height + 0.125, CAB_FRONT), Vector2(0.36, 0.13), self, 0.42)
+	_build_landing(self, false, open_doors)
 	_panel = ElevatorPanel.new()
 	_panel.name = "Panel"
 	_panel.position.z = CAB_FRONT
@@ -454,39 +468,13 @@ func _decorate_cab() -> void:
 	add_child(camera)
 
 
-func _add_button(text: String, at: Vector3, parent: Node3D = self) -> Interactable:
-	var button := Interactable.new()
-	button.position = at
-	parent.add_child(button)
-	button.used.connect(func(_by: Player) -> void: Sounds.play(button, "button", Vector3.ZERO, -14.0))
-	Blocks.add_mesh(button, "Plate", Blocks.box_mesh(Vector3(0.1, 0.1, 0.02), "metal_dark"), Vector3.ZERO)
-	Blocks.add_shape(button, "Shape", Vector3(0.15, 0.12, 0.05), Vector3.ZERO)
-	var label := _label(text, 40)
-	label.name = "Label"
-	label.position.z = 0.012
-	button.add_child(label)
-	return button
-
-
-func _add_sign(at: Vector3, inside: bool, parent: Node3D = self) -> void:
-	var plate := Node3D.new()
-	plate.name = "CabSign" if inside else "LandingSign"
-	plate.position = at
-	if inside:
-		plate.rotation.y = PI
-	parent.add_child(plate)
-	Blocks.add_mesh(plate, "Plate", Blocks.box_mesh(Vector3(0.34, 0.16, 0.02), "metal_dark"), Vector3.ZERO)
-	var label := _label("", 90)
-	label.modulate = Color(1.0, 0.72, 0.3)
-	label.position.z = 0.012
-	plate.add_child(label)
-	_signs.append(label)
-
-
-func _label(text: String, size: int) -> Label3D:
-	var label := Label3D.new()
-	label.text = text
-	label.font_size = size
-	label.pixel_size = 0.001
-	label.outline_size = 0
-	return label
+func _add_sign(id: String, at: Vector3, size: Vector2, parent: Node3D, wings := 0.0) -> void:
+	var made := ElevatorSign.new()
+	made.name = id
+	made.size = size
+	made.wings = wings
+	made.position = at
+	if id == "CabSign":
+		made.rotation.y = PI
+	parent.add_child(made)
+	_signs.append(made)

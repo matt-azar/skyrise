@@ -14,7 +14,8 @@ const PICTURE := Vector2(4096, 2304)
 const LENS := 0.1
 const STRENGTH := 2.1
 const EYE := Vector3(0, 1.02, 0.42) ## From the lens.
-const DIAL := Vector3(0, TOP + 0.02, 1.27)
+const DIAL := Vector3(0, TOP + 0.108, 1.27)
+const DIAL_LEAN := 0.5
 const SWEEP := 0.42 ## Radians of the dial between two maps.
 const HINT := "[Mouse] or [W A S D]  Move the glass      [Q] [E] or [Wheel]  Turn the dial      [Space]  Map wheel      [Esc]  Step back"
 const HINT_WHEEL := "[Mouse] or [W A S D]  Roll the wheel along a street      [Space]  Read it      [Esc]  Step back"
@@ -86,7 +87,11 @@ func _make_sheet() -> void:
 
 func _make_dial() -> void:
 	var plate := pivot(DIAL)
-	plate.rotation.x = 0.5
+	plate.rotation.x = DIAL_LEAN
+	# It leans back on a block of wood, with its lower edge on the shelf.
+	var low := TOP - DIAL.y + 0.001
+	var foot := Shapes.prism(PackedVector2Array([Vector2(-0.12, low), Vector2(0.1, low), Vector2(0.1, 0.1 * tan(DIAL_LEAN) - 0.024), Vector2(-0.12, -0.12 * tan(DIAL_LEAN) - 0.024)]), 0.16, Blocks.material("lib_oak_dark_loose"))
+	part(foot, DIAL).rotation.y = PI / 2.0
 	var pieces: Array[Array] = [
 		[Ironwork.spun([Vector2(0.0, -0.02), Vector2(0.17, -0.02), Vector2(0.18, -0.012), Vector2(0.178, 0.0), Vector2(0.165, 0.006), Vector2(0.158, 0.003), Vector2(0, 0.003)], "#c8a866 r0.5 m0.25", 40), Vector3.ZERO]]
 	for i: int in _maps.size() * 4 - 3:

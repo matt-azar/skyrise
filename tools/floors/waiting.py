@@ -155,7 +155,7 @@ props = [
     # The hall
     P("skylight", "waiting_skylight", 0, 4.6, y=2.54),
     P("display", "waiting_display", 0, 9.0, 180, 2.03),
-    P("placard", "waiting_placard", 1.0, 2.0, 180),
+    P("placard", "waiting_placard", 1.45, 3.1, 180),
     P("dispenser", "waiting_dispenser", -3.32, 0.0, -90),
     P("clock", "waiting_clock", 16.75, 10.5, 180, 2.1),
     P("clock_back", "waiting_clock", 5.2, -5.1, 0, 2.1),
