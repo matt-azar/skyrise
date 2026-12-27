@@ -7,6 +7,7 @@ and the drawer with the ivy leaf.
 import random
 
 from casino_kit import *
+from made_things import made, whole
 
 NORTH = -10.2            # The line of the cage and the count room's walls
 CAGE = -0.9              # Middle of the cage's counter
@@ -87,12 +88,9 @@ def pendant():
 # --- The count room
 
 def sack(x, y, z, mat, size=1.0, lean=0.0):
-    """A coin bag: slumped, tied at the neck, with the mouth gathered above the string."""
-    profile = [[0.095, 0], [0.13, 0.03], [0.128, 0.085], [0.09, 0.15], [0.042, 0.19], [0.03, 0.205], [0.032, 0.22], [0.068, 0.262], [0.05, 0.268], [0.02, 0.24], [0.001, 0.238]]
-    turn = [0, lean * 57, 0]
-    return [lathe([[r * size, h * size] for r, h in profile], x, y, z, mat, sides=11, turn=turn),
-            cyl(0.078 * size, 0.014 * size, x, y + 0.202 * size, z, "#d8c48a r0.8"),
-            tube([[0, 0.21, 0.036], [0.022, 0.17, 0.07], [0.028, 0.12, 0.115]], 0.0045, "#d8c48a r0.8", x, y, z, sides=4)]
+    """A canvas coin bag, tied at the neck. `mat` picks the pale canvas or the darker."""
+    name = "basement_money_bag_" + ("dark" if mat.startswith("#9c") else "pale")
+    return made(name, x, y, z, round(lean * 57), 0.8 * size, kit=name)
 
 
 def long_bench():
@@ -107,7 +105,7 @@ def long_bench():
             p += [tube([[dx, 0.43, -0.06], [dx * 1.18, 0.415, 0], [dx, 0.43, 0.06]], 0.008, STEEL, x, 0, 0) for dx in (-0.155, 0.155)]
         else:
             p += sack(x, 0.32, 0.02, ["#b7a178 r0.95", "#9c8560 r0.95"][i % 2], 1.05, i * 1.3)
-    return prop(p)
+    return whole(prop(p), "basement_money_bag_pale", "basement_money_bag_dark")
 
 
 def count_table():
@@ -194,7 +192,7 @@ def hoard():
     p += [s(0.9, 0.86, 0.46, 0, 0, -1.75, WALNUT), b(0.96, 0.03, 0.52, 0, 0.86, -1.75, BRASS)]
     # A tub of loose coin by the way in
     p += [lathe([[0.18, 0], [0.24, 0.03], [0.27, 0.5], [0.25, 0.5], [0.23, 0.4], [0.001, 0.44]], 1.42, 0, 1.55, "#5b3a24 r0.6", sides=16), sph(0.47, 0.16, 0.47, 1.42, 0.38, 1.55, coin, sides=14), hit(0.5, 0.5, 0.5, 1.42, 0, 1.55)]
-    return prop(p, script="casino/back_hoard")
+    return whole(prop(p, script="casino/back_hoard"), "basement_money_bag_pale", "basement_money_bag_dark")
 
 
 # --- The Eye
