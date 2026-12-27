@@ -1,6 +1,7 @@
 extends Prop
 ## One thing from the lost and found: umbrella, globe, bear or radio.
 
+const Pieces := preload("res://game/props/mall/pieces.gd")
 const Kit := preload("res://game/props/mall/magic/kit.gd")
 
 @export var what := "umbrella"
@@ -39,15 +40,16 @@ func make() -> Held:
 
 func _umbrella() -> Held:
 	var held := Held.new(&"mall_umbrella", "Green umbrella", Vector3(0.1, 0.1, 0.8))
-	var stick := Kit.Join.new()
-	stick.cylinder(0.007, 0.74, Vector3(0, 0.03, 0), "#1d1f24 r0.4", Vector3(PI / 2.0, 0, 0))
-	stick.tube([Vector3(0, 0.03, 0.36), Vector3(0, 0.03, 0.42), Vector3(0, 0.0, 0.44), Vector3(0, -0.03, 0.42)], 0.012, "walnut")
-	part(stick.done(), Vector3.ZERO, held)
-	var shut := part(Kit.Join.new().lathe([Vector2(0.008, 0.0), Vector2(0.034, 0.06), Vector2(0.026, 0.4), Vector2(0.01, 0.46)], Vector3(0, 0.03, 0.12), "#2c6a48 r0.8", 8, Vector3(-PI / 2.0, 0, 0)).done(), Vector3.ZERO, held)
-	var wide := Kit.Join.new()
-	wide.lathe([Vector2(0.46, 0.0), Vector2(0.34, 0.13), Vector2(0.18, 0.21), Vector2(0.0, 0.24)], Vector3(0, 0.03, -0.12), "#2c6a48 r0.8", 8, Vector3(-PI / 2.0, 0, 0))
-	wide.lathe([Vector2(0.0, 0.236), Vector2(0.18, 0.206), Vector2(0.338, 0.126), Vector2(0.458, 0.0)], Vector3(0, 0.03, -0.12), "#1f4c34 r0.8", 8, Vector3(-PI / 2.0, 0, 0))
-	var canopy := part(wide.done(), Vector3.ZERO, held)
+	# Its handle is toward the player, its point away.
+	var shut := pivot(Vector3(0, 0.03, -0.42), held)
+	shut.rotation.x = PI / 2.0
+	part(Pieces.of("gym_things", "UmbrellaShut"), Vector3.ZERO, shut).material_override = Pieces.paint(Color("2c6a48"), 0.8)
+	part(Pieces.of("gym_things", "UmbrellaRod"), Vector3.ZERO, shut)
+	var canopy := pivot(Vector3(0, 0.03, 0.44), held)
+	canopy.rotation.x = -PI / 2.0
+	for panels: String in ["CanopyA", "CanopyB"]:
+		part(Pieces.of("gym_things", panels), Vector3.ZERO, canopy).material_override = Pieces.paint(Color("2c6a48"), 0.8)
+	part(Pieces.of("gym_things", "UmbrellaFrame"), Vector3.ZERO, canopy)
 	canopy.visible = false
 	var closed := Transform3D(Basis.from_euler(Vector3(0.6, 0.5, 0)), Vector3(0.25, -0.3, -0.6))
 	held.pose = closed
@@ -115,19 +117,7 @@ func _globe() -> Held:
 
 func _bear() -> Held:
 	var held := Held.new(&"mall_bear", "Bear", Vector3(0.18, 0.26, 0.16))
-	var fur := "#a8703c r1"
-	var join := Kit.Join.new()
-	join.ball(Vector3(0.15, 0.17, 0.13), Vector3(0, 0.09, 0), fur)
-	join.ball(Vector3(0.13, 0.12, 0.12), Vector3(0, 0.2, 0.01), fur)
-	join.ball(Vector3(0.06, 0.045, 0.05), Vector3(0, 0.185, 0.062), "#dcb078 r1")
-	join.ball(Vector3(0.02, 0.014, 0.012), Vector3(0, 0.196, 0.086), "#1d1410 r0.4")
-	for side: float in [-1.0, 1.0]:
-		join.ball(Vector3(0.05, 0.05, 0.025), Vector3(side * 0.05, 0.255, 0.0), fur)
-		join.ball(Vector3.ONE * 0.013, Vector3(side * 0.028, 0.215, 0.064), "#1d1410 r0.1")
-		join.ball(Vector3(0.05, 0.11, 0.055), Vector3(side * 0.085, 0.12, 0.02), fur, Vector3(0, 0, side * 0.5))
-		join.ball(Vector3(0.06, 0.055, 0.12), Vector3(side * 0.05, 0.03, 0.07), fur)
-	join.box(Vector3(0.05, 0.028, 0.003), Vector3(0.045, 0.1, 0.066), "#f6ead0 r0.9")
-	part(join.done(), Vector3.ZERO, held)
+	part(Pieces.of("mall_magic_things", "Bear"), Vector3.ZERO, held)
 	held.pose = Transform3D(Basis.from_euler(Vector3(0.1, -0.35, 0)), Vector3(0.17, -0.36, -0.48))
 	held.verb = "Squeeze"
 	held.on_use = func(_player: Player) -> void:

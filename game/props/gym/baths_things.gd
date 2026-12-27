@@ -86,6 +86,16 @@ static func _wire_radio(owner: GymBathsLockers, spot: Node3D) -> void:
 		button.prompt = "Press stop" if tune.playing else "Press play")
 
 
+## One part of a model. White parts are dyed with `color`.
+static func _model(to: Node3D, piece: String, color := "", rough := 0.6, file := "gym_things") -> void:
+	var node := MeshInstance3D.new()
+	node.mesh = Pieces.of(file, piece)
+	if not color.is_empty():
+		node.material_override = Pieces.paint(Color(color), rough)
+	node.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+	to.add_child(node)
+
+
 ## Draws a thing and returns how big it is.
 static func _draw(look: String, to: Node3D, color: String) -> Vector3:
 	var made := BowlingAssembly.new()
@@ -97,49 +107,22 @@ static func _draw(look: String, to: Node3D, color: String) -> Vector3:
 	match look:
 		"shoes":
 			size = Vector3(0.24, 0.12, 0.3)
-			for side: float in [-1.0, 1.0]:
-				var at := Vector3(side * 0.058, 0, 0)
-				made.rounded(Vector3(0.09, 0.024, 0.285), 0.011, at + Vector3(0, 0.012, 0), white)
-				made.rounded(Vector3(0.082, 0.055, 0.16), 0.026, at + Vector3(0, 0.044, 0.055), main)
-				made.rounded(Vector3(0.08, 0.092, 0.12), 0.026, at + Vector3(0, 0.062, -0.075), main)
-				made.ball(Vector3(0.058, 0.01, 0.085), at + Vector3(0, 0.107, -0.078), "#26282a r0.9")
-				made.box(Vector3(0.086, 0.012, 0.03), at + Vector3(0, 0.05, 0.0), white, Vector3(18, 0, 0))
-				for i: int in 4:
-					made.box(Vector3(0.042, 0.004, 0.007), at + Vector3(0, 0.084 - i * 0.0055, -0.012 + i * 0.02), white, Vector3(16, 0, 0))
+			_model(to, "Sneakers", color, 0.7)
+			_model(to, "SneakersTrim")
 		"dress_shoes":
 			size = Vector3(0.22, 0.09, 0.29)
-			for side: float in [-1.0, 1.0]:
-				var at := Vector3(side * 0.056, 0, 0)
-				made.rounded(Vector3(0.076, 0.012, 0.28), 0.005, at + Vector3(0, 0.012, 0), "#17130f r0.5")
-				made.rounded(Vector3(0.064, 0.02, 0.06), 0.004, at + Vector3(0, 0.01, -0.1), "#17130f r0.5")
-				made.rounded(Vector3(0.074, 0.045, 0.17), 0.022, at + Vector3(0, 0.038, 0.05), color + " r0.15")
-				made.rounded(Vector3(0.07, 0.06, 0.12), 0.02, at + Vector3(0, 0.05, -0.075), color + " r0.15")
-				made.ball(Vector3(0.05, 0.01, 0.08), at + Vector3(0, 0.08, -0.075), "#c8a878 r0.8")
+			_model(to, "DressShoes", color, 0.2)
 		"towel":
 			size = Vector3(0.27, 0.12, 0.2)
-			var folded := MeshInstance3D.new()
-			folded.mesh = Pieces.of("gym_towels", "Plain")
-			folded.material_override = Pieces.paint(Color(color), 0.95)
-			folded.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
-			to.add_child(folded)
+			_model(to, "Plain", color, 0.95, "gym_towels")
 		"robe":
-			size = Vector3(0.28, 0.78, 0.12)
-			made.tube([Vector3(-0.13, -0.075, 0), Vector3(0, -0.015, 0), Vector3(0.13, -0.075, 0)], 0.008, "maple", 6)
-			made.prism(PackedVector2Array([Vector2(-0.04, -0.02), Vector2(-0.135, -0.075), Vector2(-0.165, -0.4), Vector2(-0.11, -0.41), Vector2(-0.105, -0.2), Vector2(-0.125, -0.78), Vector2(0.125, -0.78), Vector2(0.105, -0.2), Vector2(0.11, -0.41), Vector2(0.165, -0.4), Vector2(0.135, -0.075), Vector2(0.04, -0.02)]), 0.07, Vector3.ZERO, cloth)
-			made.box(Vector3(0.024, 0.52, 0.01), Vector3(-0.022, -0.27, 0.037), white, Vector3(0, 0, -7))
-			made.box(Vector3(0.024, 0.52, 0.01), Vector3(0.026, -0.27, 0.039), white, Vector3(0, 0, 7))
-			made.rounded(Vector3(0.235, 0.032, 0.085), 0.01, Vector3(0, -0.36, 0), white)
-			made.box(Vector3(0.022, 0.16, 0.008), Vector3(0.02, -0.44, 0.045), white, Vector3(0, 0, 6))
+			size = Vector3(0.28, 0.6, 0.12)
+			_model(to, "Robe", color, 0.95)
+			_model(to, "RobeTrim")
 		"jacket":
 			size = Vector3(0.3, 0.52, 0.1)
-			made.tube([Vector3(-0.13, -0.06, 0), Vector3(0, -0.012, 0), Vector3(0.13, -0.06, 0)], 0.008, "maple", 6)
-			made.prism(PackedVector2Array([Vector2(-0.045, -0.02), Vector2(-0.14, -0.06), Vector2(-0.165, -0.46), Vector2(-0.115, -0.47), Vector2(-0.105, -0.2), Vector2(-0.112, -0.5), Vector2(0.112, -0.5), Vector2(0.105, -0.2), Vector2(0.115, -0.47), Vector2(0.165, -0.46), Vector2(0.14, -0.06), Vector2(0.045, -0.02)]), 0.06, Vector3.ZERO, main)
-			made.box(Vector3(0.006, 0.45, 0.002), Vector3(0, -0.27, 0.031), "chrome")
-			for side: float in [-1.0, 1.0]:
-				made.box(Vector3(0.012, 0.36, 0.064), Vector3(side * 0.143, -0.26, 0), white, Vector3(0, 0, side * 3.5))
-				made.rounded(Vector3(0.05, 0.022, 0.064), 0.006, Vector3(side * 0.14, -0.46, 0), white)
-			made.rounded(Vector3(0.23, 0.03, 0.064), 0.01, Vector3(0, -0.5, 0), white)
-			made.box(Vector3(0.09, 0.05, 0.07), Vector3(0, -0.025, 0), main)
+			_model(to, "Jacket", color, 0.7)
+			_model(to, "JacketTrim")
 		"radio":
 			size = Vector3(0.3, 0.2, 0.1)
 			made.rounded(Vector3(0.3, 0.17, 0.085), 0.012, Vector3(0, 0.085, 0), color + " r0.35")
@@ -161,10 +144,8 @@ static func _draw(look: String, to: Node3D, color: String) -> Vector3:
 			for side: float in [-1.0, 1.0]:
 				made.tube([Vector3(side * 0.054, 0.21, 0), Vector3(side * 0.08, 0.215, 0), Vector3(side * 0.082, 0.17, 0), Vector3(side * 0.045, 0.14, 0)], 0.004, "#e0b23c r0.2 m1", 6)
 		"sandwich":
-			size = Vector3(0.15, 0.075, 0.14)
-			made.box(Vector3(0.2, 0.0015, 0.19), Vector3(0, 0.001, 0), "#f4f1ea r0.5", Vector3(0, 12, 0))
-			for level: Array in [[0.013, 0.02, "#c89a5c r0.95"], [0.027, 0.006, "#4f9a3c r0.8"], [0.034, 0.008, "#d8584a r0.5"], [0.042, 0.006, "#f2c84c r0.6"], [0.057, 0.022, "#c89a5c r0.95"]]:
-				made.prism(PackedVector2Array([Vector2(-0.066, -0.055), Vector2(0.066, -0.055), Vector2(-0.066, 0.066)]), level[1], Vector3(0, level[0], 0), level[2], Vector3(-90, 0, 0))
+			size = Vector3(0.22, 0.065, 0.2)
+			_model(to, "Sandwich")
 		"thermos":
 			size = Vector3(0.09, 0.28, 0.09)
 			made.lathe([Vector2(0, 0), Vector2(0.041, 0), Vector2(0.041, 0.19), Vector2(0.034, 0.21), Vector2(0.032, 0.212), Vector2(0.032, 0.27), Vector2(0, 0.275)], Vector3.ZERO, main)
@@ -186,12 +167,8 @@ static func _draw(look: String, to: Node3D, color: String) -> Vector3:
 			made.cylinder(0.0328, 0.01, Vector3(0, 0.075, 0), "#e4572e r0.6")
 		"duck":
 			size = Vector3(0.09, 0.09, 0.1)
-			made.ball(Vector3(0.075, 0.05, 0.095), Vector3(0, 0.027, 0), color + " r0.35")
-			made.ball(Vector3(0.05, 0.048, 0.05), Vector3(0, 0.067, 0.022), color + " r0.35")
-			made.ball(Vector3(0.024, 0.01, 0.024), Vector3(0, 0.062, 0.05), "#e4572e r0.4")
-			made.ball(Vector3(0.03, 0.03, 0.03), Vector3(0, 0.046, -0.045), color + " r0.35", Vector3(30, 0, 0))
-			for side: float in [-1.0, 1.0]:
-				made.ball(Vector3(0.007, 0.008, 0.007), Vector3(side * 0.015, 0.076, 0.042), "#17130f r0.2")
+			_model(to, "Duck", color, 0.35)
+			_model(to, "DuckFace")
 		"photo":
 			size = Vector3(0.12, 0.16, 0.02)
 			made.rounded(Vector3(0.12, 0.155, 0.008), 0.002, Vector3(0, 0.078, 0), "chrome", Vector3(-10, 0, 0))
@@ -220,29 +197,19 @@ static func _draw(look: String, to: Node3D, color: String) -> Vector3:
 			for side: float in [-1.0, 1.0]:
 				made.cylinder(0.013, 0.12, Vector3(side * 0.055, -0.1, 0.03), main, Vector3(0, 0, side * 8))
 		"clock":
-			size = Vector3(0.12, 0.13, 0.06)
-			made.cylinder(0.055, 0.045, Vector3(0, 0.065, 0), main, Vector3(90, 0, 0), 28)
-			made.cylinder(0.047, 0.002, Vector3(0, 0.065, 0.0232), white, Vector3(90, 0, 0), 28)
-			made.box(Vector3(0.004, 0.026, 0.001), Vector3(0.008, 0.075, 0.0248), ink, Vector3(0, 0, -40))
-			made.box(Vector3(0.003, 0.036, 0.001), Vector3(0, 0.082, 0.0248), ink)
-			for side: float in [-1.0, 1.0]:
-				made.ball(Vector3(0.042, 0.03, 0.04), Vector3(side * 0.028, 0.127, 0), "chrome", Vector3(0, 0, side * -28))
-				made.cylinder(0.005, 0.03, Vector3(side * 0.035, 0.012, 0), "chrome", Vector3(0, 0, side * 25))
+			size = Vector3(0.12, 0.17, 0.06)
+			_model(to, "ClockCase", color, 0.35)
+			_model(to, "ClockTrim")
 		"plant":
-			size = Vector3(0.14, 0.22, 0.14)
-			made.lathe([Vector2(0, 0), Vector2(0.036, 0), Vector2(0.05, 0.075), Vector2(0.044, 0.075), Vector2(0.042, 0.065), Vector2(0, 0.065)], Vector3.ZERO, "#c0603c r0.9")
-			for i: int in 9:
-				var turn := i * 2.4
-				made.ball(Vector3(0.018, 0.1 + 0.02 * (i % 3), 0.01), Vector3(cos(turn) * 0.022, 0.12 + 0.008 * (i % 4), sin(turn) * 0.022), main, Vector3(rad_to_deg(sin(turn)) * 0.45, 0, -rad_to_deg(cos(turn)) * 0.45), 8)
+			size = Vector3(0.14, 0.2, 0.14)
+			_model(to, "Palm")
 		"hat":
-			size = Vector3(0.28, 0.12, 0.3)
-			made.lathe([Vector2(0.145, 0.012), Vector2(0.13, 0.002), Vector2(0.09, 0.006), Vector2(0.086, 0.07), Vector2(0.07, 0.105), Vector2(0.03, 0.09), Vector2(0, 0.088)], Vector3.ZERO, cloth)
-			made.lathe([Vector2(0.0905, 0.01), Vector2(0.0885, 0.036)], Vector3.ZERO, ink)
+			size = Vector3(0.28, 0.12, 0.32)
+			_model(to, "Hat", color, 0.95)
 		"umbrella":
-			size = Vector3(0.1, 0.78, 0.1)
-			made.lathe([Vector2(0.004, 0), Vector2(0.018, 0.12), Vector2(0.034, 0.5), Vector2(0.02, 0.54), Vector2(0.008, 0.55)], Vector3.ZERO, main, Vector3.ZERO, 10)
-			made.cylinder(0.006, 0.12, Vector3(0, 0.6, 0), "chrome")
-			made.tube([Vector3(0, 0.64, 0), Vector3(0, 0.73, 0), Vector3(0.02, 0.765, 0), Vector3(0.05, 0.76, 0), Vector3(0.06, 0.73, 0)], 0.01, "maple", 8)
+			size = Vector3(0.1, 0.88, 0.1)
+			_model(to, "UmbrellaShut", color, 0.8)
+			_model(to, "UmbrellaRod")
 		"lunchbox":
 			size = Vector3(0.24, 0.2, 0.11)
 			made.rounded(Vector3(0.24, 0.16, 0.1), 0.012, Vector3(0, 0.08, 0), color + " r0.35")

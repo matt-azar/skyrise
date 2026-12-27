@@ -4,6 +4,7 @@ machines, posters and litter. The still parts are here; what moves is in game/pr
 import random
 
 from pier_kit import *
+from made_things import carton, made, stored
 
 BRASS, STEEL, PAPER = GOLD, "#6d6f6c r0.5 m0.7", "#cdbd96 r0.95"
 OAK = "#5f4429 r0.8"
@@ -81,14 +82,9 @@ def bench(long=1.7):
 
 
 PROPS["pier_story_bench"] = bench()
-PROPS["pier_story_small_chair"] = prop([
-    s(0.3, 0.025, 0.29, 0, 0.3, 0, CORAL, r=0.01), *[b(0.028, 0.3, 0.028, x, 0, z, WOOD) for x in (-0.125, 0.125) for z in (-0.115, 0.115)],
-    *[b(0.026, 0.3, 0.024, x, 0.31, -0.13, WOOD, turn=[-6, 0, 0]) for x in (-0.12, 0.12)], b(0.28, 0.06, 0.018, 0, 0.53, -0.15, CORAL, turn=[-6, 0, 0]), b(0.25, 0.04, 0.015, 0, 0.42, -0.14, WOOD, turn=[-6, 0, 0])],
+PROPS["pier_story_small_chair"] = prop([hit(0.3, 0.325, 0.29, 0, 0, 0), *made("SmallChair", 0, 0, 0, kit="pier_fun_things")],
     seats=[{"at": [0, 0.33, 0], "size": [0.34, 0.65, 0.34]}])
-PROPS["pier_story_desk_chair"] = prop([
-    s(0.42, 0.045, 0.4, 0, 0.43, 0, OAK, r=0.015), *[b(0.04, 0.43, 0.04, x, 0, z, OAK) for x in (-0.17, 0.17) for z in (-0.16, 0.16)],
-    *[b(0.036, 0.46, 0.03, x, 0.46, -0.19, OAK, turn=[-7, 0, 0]) for x in (-0.17, 0.17)], b(0.4, 0.1, 0.025, 0, 0.83, -0.225, OAK, turn=[-7, 0, 0], r=0.01),
-    *[b(0.02, 0.36, 0.014, x, 0.47, -0.19, OAK, turn=[-7, 0, 0]) for x in (-0.09, 0, 0.09)], b(0.36, 0.03, 0.34, 0, 0.475, 0.01, "#3f5f5c r1", r=0.014)],
+PROPS["pier_story_desk_chair"] = prop([hit(0.42, 0.475, 0.4, 0, 0, 0), *stored("chair_walnut", 0.44, 0.93, 0.46, 0, 0, 0), b(0.36, 0.03, 0.34, 0, 0.472, 0.01, "#3f5f5c r1", r=0.014)],
     seats=[{"at": [0, 0.5, 0], "size": [0.5, 0.95, 0.5]}])
 
 
@@ -100,7 +96,7 @@ PROPS["pier_story_lost_desk"] = prop([
     b(1.1, 0.12, 0.02, 0, 0.6, -0.24, OAK), hit(0.8, 0.7, 0.1, -0.16, 0.0, -0.22),
     # Her cocoa tin, a cup and the blue box of mittens
     cyl(0.1, 0.13, 0.46, 0.76, -0.17, CORAL), cyl(0.102, 0.02, 0.46, 0.88, -0.17, BRASS), lathe([[0.022, 0], [0.036, 0.03], [0.04, 0.075], [0.036, 0.075], [0.03, 0.03], [0, 0.02]], 0.36, 0.76, 0.02, "#cfc6b0 r0.4", sides=14),
-    b(0.24, 0.11, 0.17, -0.42, 0.76, -0.14, "#3b5a78 r0.85", r=0.008)], script="pier/story_lost_desk")
+    *made("MittenBox", -0.42, 0.76, -0.14, 3, kit="pier_fun_things")], script="pier/story_lost_desk")
 PROPS["pier_story_toy_table"] = prop([cyl(0.92, 0.035, 0, 0.45, 0, WALL["teal"]), hit(0.62, 0.48, 0.62, 0, 0, 0), cyl(0.09, 0.44, 0, 0, 0, WOOD), *[b(0.36, 0.03, 0.06, math.sin(a) * 0.17, 0, math.cos(a) * 0.17, WOOD, turn=[0, math.degrees(a) + 90, 0]) for a in (0.4, 2.5, 4.6)]])
 PROPS["pier_story_cot"] = prop([
     s(0.68, 0.12, 1.3, 0, 0.32, 0, "#b9b09a r1", r=0.05), b(0.7, 0.05, 1.32, 0, 0.27, 0, RUSTY["cream"]), b(0.7, 0.06, 0.84, 0, 0.42, 0.2, "#5b7f86 r1", r=0.03), b(0.7, 0.05, 0.12, 0, 0.44, -0.2, "#cdbf9f r1", r=0.025),
@@ -111,9 +107,9 @@ PROPS["pier_story_height_chart"] = prop([b(0.34, 1.95, 0.02, 0, 0, 0.01, CREAM, 
 PROPS["pier_story_shelf"] = prop([
     s(1.6, 0.03, 0.32, 0, 0.06, 0.17, OAK), *[s(1.6, 0.026, 0.32, 0, y, 0.17, OAK) for y in (0.46, 0.88, 1.3)], *[s(0.03, 1.55, 0.33, x, 0, 0.165, OAK) for x in (-0.8, 0, 0.8)], b(1.6, 1.5, 0.015, 0, 0.05, 0.01, WALL["teal"]),
     # Small odd things
-    b(0.34, 0.16, 0.22, -0.55, 0.09, 0.17, "#7b5a35 r0.95"), b(0.36, 0.03, 0.24, -0.55, 0.24, 0.17, "#8b6a43 r0.95"), cyl(0.28, 0.012, 0.32, 0.906, 0.17, DARK), cyl(0.18, 0.12, 0.32, 0.91, 0.17, DARK), cyl(0.184, 0.03, 0.32, 0.918, 0.17, CORAL),
-    tube([[-0.68, 0.51, 0.17], [-0.2, 0.52, 0.2]], 0.012, OAK), tube([[-0.62, 0.52, 0.17], [-0.5, 0.52, 0.18], [-0.26, 0.52, 0.2]], 0.032, "#26343f r1"), tube([[-0.68, 0.51, 0.17], [-0.73, 0.52, 0.17], [-0.74, 0.55, 0.17], [-0.71, 0.57, 0.17]], 0.011, OAK),
-    *[b(0.055, 0.1, 0.15, 0.2 + i * 0.075, 0.485, 0.16, c, turn=[0, 0, (i % 3 - 1) * 5], r=0.015) for i, c in enumerate((CORAL, TEAL, "#b9a878 r1", CORAL, NAVY, TEAL, "#b9a878 r1"))]], script="pier/story_shelf")
+    *carton(0.35, 0.18, 0.23, -0.55, 0.09, 0.17, 4, seed=1), cyl(0.28, 0.012, 0.32, 0.906, 0.17, DARK), cyl(0.18, 0.12, 0.32, 0.91, 0.17, DARK), cyl(0.184, 0.03, 0.32, 0.918, 0.17, CORAL),
+    # Seven mittens
+    *[part for i, c in enumerate(("Coral", "Teal", "Buff", "Coral", "Navy", "Teal", "Buff")) for part in made("Mitten" + c, 0.16 + i * 0.088, 0.486, 0.17 + (i % 2) * 0.02, (i * 47) % 40 - 26, 0.68, kit="pier_fun_things")]], script="pier/story_shelf")
 PROPS["pier_story_blue_lamp"] = prop([b(0.1, 0.24, 0.02, 0, 0, 0.01, IRON), tube([[0, 0.16, 0.02], [0, 0.22, 0.1], [0, 0.2, 0.18]], 0.012, IRON), cyl(0.15, 0.02, 0, 0.0, 0.18, IRON), cyl(0.11, 0.15, 0, 0.02, 0.18, "#78b4e8 g1.6"), lathe([[0.09, 0], [0.06, 0.04], [0.015, 0.07]], 0, 0.17, 0.18, IRON, sides=12)])
 PROPS["pier_story_jack"] = prop([], script="pier/story_jack")
 PROPS["pier_story_top"] = prop([], script="pier/story_top")

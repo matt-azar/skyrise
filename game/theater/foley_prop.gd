@@ -69,8 +69,7 @@ func _build() -> void:
 			box(Vector3(0.03, 0.16, 0.03), Vector3(0.36, 0.07, 0), "metal_dark", drum)
 			cylinder(0.018, 0.1, Vector3(0.41, 0.14, 0), "wood", drum).rotation.z = PI / 2.0
 		"foley_rain":
-			cylinder(0.3, 0.09, Vector3.ZERO, "wood", _moving).rotation.x = PI / 2.0
-			cylinder(0.28, 0.095, Vector3.ZERO, "#cdbb94 r0.8", _moving).rotation.x = PI / 2.0
+			part(Pieces.of("theater_noisemakers", "RainDrum"), Vector3.ZERO, _moving)
 		"foley_gong":
 			lathe([Vector2(0, 0.02), Vector2(0.08, 0.025), Vector2(0.1, 0.0), Vector2(0.33, 0.0), Vector2(0.36, -0.05)], Vector3.ZERO, "brass", _moving).rotation.x = PI / 2.0
 			lathe([Vector2(0.36, -0.05), Vector2(0.33, 0.0), Vector2(0.1, 0.0), Vector2(0.08, 0.025), Vector2(0, 0.02)], Vector3.ZERO, "brass", _moving).rotation.x = PI / 2.0
@@ -79,27 +78,22 @@ func _build() -> void:
 		"foley_steps":
 			part(Pieces.of("theater_foley_gear", "Shoes"), Vector3.ZERO, _moving)
 		"foley_door":
-			box(Vector3(0.5, 0.85, 0.04), Vector3.ZERO, "walnut", _moving)
-			ball(0.028, Vector3(0.19, -0.02, 0.05), "brass", _moving)
+			part(Pieces.of("theater_noisemakers", "Door"), Vector3.ZERO, _moving)
+			part(Pieces.of("theater_noisemakers", "DoorBrass"), Vector3.ZERO, _moving)
 		"foley_bell":
 			lathe([Vector2(0.075, 0), Vector2(0.065, 0.02), Vector2(0.045, 0.075), Vector2(0.02, 0.095), Vector2(0, 0.1)], Vector3.ZERO, "brass", _moving)
 			cylinder(0.014, 0.1, Vector3(0, 0.14, 0), "walnut", _moving)
 		"foley_train":
-			for x: float in [-0.03, 0.0, 0.03]:
-				box(Vector3(0.026, 0.026, 0.2 + x), Vector3(x, 0.02, 0), "wood", _moving)
+			part(Pieces.of("theater_noisemakers", "TrainWhistle"), Vector3.ZERO, _moving)
 		"foley_siren":
-			cylinder(0.035, 0.07, Vector3(0, 0.035, 0), "chrome", _moving).rotation.x = PI / 2.0
-			cylinder(0.012, 0.05, Vector3(0, 0.035, 0.06), "chrome", _moving).rotation.x = PI / 2.0
+			part(Pieces.of("theater_noisemakers", "Siren"), Vector3.ZERO, _moving)
 		"foley_slapstick":
-			for y: float in [0.0, 0.03]:
-				var board := box(Vector3(0.07, 0.012, 0.42), Vector3(0, y + 0.01, 0), "wood", _moving)
-				board.rotation.x = 0.03 if y > 0.0 else 0.0
+			part(Pieces.of("theater_noisemakers", "Slapstick"), Vector3.ZERO, _moving)
 		"foley_ratchet":
-			cylinder(0.012, 0.16, Vector3(0, 0.05, 0.06), "walnut", _moving)
-			box(Vector3(0.05, 0.045, 0.2), Vector3(0, 0.05, -0.04), "wood", _moving)
+			part(Pieces.of("theater_noisemakers", "Ratchet"), Vector3.ZERO, _moving)
 		"foley_flexatone":
-			box(Vector3(0.05, 0.002, 0.18), Vector3(0, 0.03, 0), "chrome", _moving)
-			box(Vector3(0.012, 0.012, 0.3), Vector3(0, 0.012, 0.03), "metal_dark", _moving)
+			part(Pieces.of("theater_noisemakers", "Flexatone"), Vector3.ZERO, _moving)
+			part(Pieces.of("theater_noisemakers", "FlexatoneKnobs"), Vector3.ZERO, _moving)
 		"foley_bowed":
 			lathe([Vector2(0, 0.03), Vector2(0.05, 0.03), Vector2(0.09, 0.008), Vector2(0.23, 0.0)], Vector3.ZERO, "brass", _moving)
 			lathe([Vector2(0.23, 0.0), Vector2(0.09, 0.008), Vector2(0.05, 0.03), Vector2(0, 0.03)], Vector3.ZERO, "brass", _moving)
