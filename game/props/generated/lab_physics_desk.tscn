@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 67b6c6e3fde3849b0dceaccd2c14714b as a34b1380870ee9e10db6189e9b6bcd9a
+; built from 07dba352b040bc617c9322f33e1a91ff as a34b1380870ee9e10db6189e9b6bcd9a
 
 [ext_resource type="PackedScene" path="res://art/models/lab_physics/desk_things.glb" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/lab_physics/vail_desk.glb" id="ext_2"]

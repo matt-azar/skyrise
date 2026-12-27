@@ -22,7 +22,7 @@ SLOPE = -62  # The desks' panels lean back this far, about y 0.88, z -0.02.
 
 def desk(w, fittings):
     q = block(w - .05, .08, .31, 0, 0, -.095, BLACK)
-    q += block(w - .05, .66, .372, 0, .078, -.084, SAND, .006)
+    q += block(w - .05, .66, .37, 0, .078, -.0855, SAND, .006)
     n = round(w / .55)
     each = (w - .1) / n
     for i in range(n):
@@ -104,9 +104,9 @@ def rack():
     for x in (-.13, 0, .13):
         q += spun([(.016, 0), (.016, .003), (.009, .005), (.009, 0)], CHROME, x, 1.2, .2612, "z", 12)
     q += [t for i in range(6) for t in spun([(.012, 0), (.012, .012), (.009, .015), (0, .015)], BAKELITE, -.125 + .05 * i, 1.045, .2615, "z", 10)] + slots(.3, 2, 0, 1.0, .2615, .012, .004)
-    q += bezel(.35, .22, 0, 1.455, .2612, BLACK, .012, .008, .01) + plate(.35, .22, .001, 0, 1.345, .2605, BLACK, 0)
+    q += bezel(.35, .22, 0, 1.455, .2612, BLACK, .012, .008, .01) + plate(.35, .22, .001, 0, 1.345, .2614, BLACK, 0)
     for side in (-1, 1):  # Vents in the sides, a ridge round the top, eyes to lift it by
-        q += place(louvers(.3, 9, 0, .3, 0, SAND) + louvers(.3, 9, 0, 1.55, 0, SAND), (side * .259, 0, -.01), (0, 90 * side, 0))
+        q += place(louvers(.3, 9, 0, .3, 0, SAND) + louvers(.3, 9, 0, 1.55, 0, SAND), (side * .2602, 0, -.01), (0, 90 * side, 0))
         q += [tube([(side * .2, 1.968 + .022 + .018 * math.sin(a), .018 * math.cos(a)) for a in [math.tau * k / 10 for k in range(11)]], .005, STEEL, sides=6)] + spun([(.014, 0), (.01, .006), (0, .006)], STEEL, side * .2, 1.964, 0, "y", 8)
     q += spun([(.03, 0), (.03, .012), (.024, .02), (.02, .05), (0, .05)], ALUMINUM, .06, 1.96, -.17, "y", 14) + rod((.06, 2.0, -.17), (.06, 3.5, -.17), .0165, STEEL, 10)
     return q
@@ -323,7 +323,7 @@ def desk_things():
     q += [t for i in range(4) for t in block(.05, .001, .004, x + .09, .853, z - .075 + .014 * i, SHADOW, 0)]
     q += cable([(x + .14, .79, z - .08), (x + .21, .775, z - .02), (x + .2, .766, z + .12), (x + .12, .766, z + .22), (x + .04, .775, z + .26)], .0035, RUBBER)
     q += [ease(solid([(x + .02 + a, .762 + y, z + b_) for y, k in ((0, 1), (.022, .8)) for a, b_ in ((-.024 * k, .2), (.024 * k, .2), (.02 * k, .3), (-.02 * k, .3))], [(0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], BAKELITE), .005)]
-    x, z = -.28, -.2  # A tray of papers
+    x, z = -.28, -.205  # A tray of papers
     q += block(.25, .004, .32, x, .76, z, BLACK, 0) + [t for s in (-1, 1) for t in block(.004, .05, .32, x + s * .125, .76, z, BLACK, .001)] + block(.25, .05, .004, x, .76, z - .158, BLACK, .001)
     q += [t for i in range(5) for t in block(.21, .006, .28, x + .004 * (i % 3 - 1), .764 + .0062 * i, z + .003 * (i % 2), (PAPER, "#dcd3b6 r0.9")[i % 2], 0, (0, (i * 37 % 7 - 3) * .7, 0))]
     x, z = .16, -.24

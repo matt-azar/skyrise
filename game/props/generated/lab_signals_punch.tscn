@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 630a579809686d2b8eaa6846178742bd as 605e5bb8f2d66694e6f44a1da158eece
+; built from 578dd408b27f3fcfa30be418827d8585 as 605e5bb8f2d66694e6f44a1da158eece
 
 [ext_resource type="PackedScene" path="res://art/models/lab_signals/punch.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/secret_lab/signals_punch.gd" id="ext_2"]

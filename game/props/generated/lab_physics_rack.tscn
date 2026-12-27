@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 5f9d90db144f26a940e41fc88db10743 as 30b59703ce8157e585fbbeac2fadb9c2
+; built from 43a7e29c213d0f8c9b0984d927a7d870 as 30b59703ce8157e585fbbeac2fadb9c2
 
 [ext_resource type="PackedScene" path="res://art/models/lab_physics/rack.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/secret_lab/physics_rack.gd" id="ext_2"]

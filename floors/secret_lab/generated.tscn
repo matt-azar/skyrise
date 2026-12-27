@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 1b29f1c2499577ef3d337818758c775f as 343f5a19739f884c68501e4c282e52c0
+; built from 2fdaaaa93362d430b7f6faa5520df34e as e6e66ba31eef55add47eed45818eeb2a
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lab_apron.tres" id="ext_2"]
@@ -4288,7 +4288,7 @@ transform = Transform3D(0.06975651, 0, -0.9975641, 0, 1, 0, 0.9975641, 0, 0.0697
 text = "lab_physics/notebook"
 
 [node name="PhysicsCabinet" parent="Props" unique_id=1468252897 instance=ExtResource("ext_15")]
-transform = Transform3D(-0.13917308, 0, -0.99026805, 0, 1, 0, 0.99026805, 0, -0.13917308, 19.42, 0.762, -5.86)
+transform = Transform3D(-0.13917308, 0, -0.99026805, 0, 1, 0, 0.99026805, 0, -0.13917308, 19.27, 0.762, -5.9)
 text = "lab_physics/cabinet"
 
 [node name="PhysicsTray" parent="Props" unique_id=720920171 instance=ExtResource("ext_191")]

@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from a391ea35e6c169b2543646987859f034 as 50904c1b0054afba9bd085d12c8e7ff0
+; built from ce1d93141ef00c55449d694d685a3f3c as 50904c1b0054afba9bd085d12c8e7ff0
 
 [ext_resource type="PackedScene" path="res://art/models/lab_physics/cell_desk.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/secret_lab/physics_cell_desk.gd" id="ext_2"]

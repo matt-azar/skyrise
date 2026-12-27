@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 4ce878870c5930818c85116d6f5524e7 as 77a5ba5fb5944f85d9cbba0ce4e71139
+; built from 1d5a8c6350e44818091fd1127fae72b9 as 77a5ba5fb5944f85d9cbba0ce4e71139
 
 [ext_resource type="PackedScene" path="res://art/models/lab_physics/spin_desk.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/secret_lab/physics_spin_desk.gd" id="ext_2"]

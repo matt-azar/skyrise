@@ -22,8 +22,7 @@
       {"size": [0.9336, 1.1, 0.05], "at": [-2.3623, 0, 1.7163], "material": "none", "turn": [0, 306.0, 0]},
       {"size": [0.9336, 1.1, 0.05], "at": [-1.7163, 0, 2.3623], "material": "none", "turn": [0, 324.0, 0]},
       {"size": [0.9336, 1.1, 0.05], "at": [-0.9023, 0, 2.7771], "material": "none", "turn": [0, 342.0, 0]},
-      {"size": [1, 1.1, 1], "at": [0, 0, 0], "material": "none", "shape": "cylinder"},
-      {"size": [0.16, 0.3, 0.16], "at": [3.02, 0.99, -0.72], "material": "none"}
+      {"size": [1, 1.1, 1], "at": [0, 0, 0], "material": "none", "shape": "cylinder"}
     ]},
     "lab_physics_arm": {"models": [{"scene": "res://art/models/lab_physics/arm.glb", "at": [0, 0, 0]}], "boxes": [
     ]},

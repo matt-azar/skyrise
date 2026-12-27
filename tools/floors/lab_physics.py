@@ -44,7 +44,7 @@ def own(name, boxes=(), also=(), **k):
 # --- The centrifuge
 
 def centrifuge():
-    return own("centrifuge", fence(2.92, 1.1, 20) + [cyl(1.0, 1.1, 0, 0, 0, "none", solid=True), hit(0.16, 0.3, 0.16, 3.02, 0.99, -0.72)], script=SCRIPTS + "centrifuge")
+    return own("centrifuge", fence(2.92, 1.1, 20) + [cyl(1.0, 1.1, 0, 0, 0, "none", solid=True)], script=SCRIPTS + "centrifuge")
 
 
 def arm(): return own("arm")
@@ -267,7 +267,7 @@ def place():
         # The generator, and the desk
         k("generator", "generator", *SPARK), sign("volts", "volts_sign", 0.24, *guard(-45), -45, 0.757),
         k("desk", "desk", 19.42, -5.5, -90), k("chair", "chair", 18.62, -5.4, 100), k("elements", "elements", east, -5.35, -90, 1.92), 
-        paper("notebook", "notebook", 19.3, -5.55, -86, 0.762), paper("cabinet", "cabinet", 19.42, -5.86, -98, 0.762), k("tray", "tray", 11.9, -6.9, 0, 3.12),
+        paper("notebook", "notebook", 19.3, -5.55, -86, 0.762), paper("cabinet", "cabinet", 19.27, -5.9, -98, 0.762), k("tray", "tray", 11.9, -6.9, 0, 3.12),
         # The centrifuge
         k("centrifuge", "centrifuge", *SPIN), sign("arm", "arm", 0.26, SPIN[0] + 2.958, SPIN[1], 90, 0.72), k("bottles", "bottles", 11.7, -14.62), k("tray_spin", "tray", 8.3, -14.4, 0, 3.12), k("log_stand", "log_stand", 11.86, -8.34, 180), k("clip_log", "clipboard", 11.98, -8.4, 172, 0.9), paper("ride_log", "ride_log", 11.98, -8.4, 172, 0.908),
         sign("arm_wall", "arm", 0.36, 12.395, -11.75, -90, 1.65), sign("expect_wall", "expect", 0.5, 12.395, -11.15, -90, 1.65),
