@@ -162,14 +162,10 @@ wprops("subway", {**shapes.KINDS, **things.KINDS, **{"subway_set_" + a.id: a.pro
 basement_floor(
     "basement_subway", TOP, rooms, walls, props, lights, light_detail=0.75,
     stairs=[
-        stairs("flight_west", -18.8, 15, -90, 2.9, 3.0, 4.8, STONE, y=-3, rail=IRON, rails="none"),
-        stairs("flight_east", 18.8, 15, 90, 2.9, 3.0, 4.8, STONE, y=-3, rail=IRON, rails="none"),
+        *[stairs(id, x, z, -90 if way > 0 else 90, width, rise, run, STONE, y=y, rail=IRON, rails="both" if id.startswith("shop") else "none")
+          for id, (x, y, z, width, rise, run, way) in shapes.FLIGHTS.items()],
         stairs("bridge_west", -6.0, 33.9, -90, 1.8, 3.0, 4.8, "subway_planks", y=-3, rail=IRON, rails="right"),
         stairs("bridge_east", 6.0, 33.9, 90, 1.8, 3.0, 4.8, "subway_planks", y=-3, rail=IRON, rails="left"),
-        stairs("shop_steps_north", -43.68, 20, -90, 1.8, 1.1, 1.58, STONE, y=-4.1, rail=IRON),
-        stairs("shop_steps_south", -43.68, 32, -90, 1.8, 1.1, 1.58, STONE, y=-4.1, rail=IRON),
-        stairs("pit_steps_east", -59.005, 27.95, -90, 1.3, 1.3, 2.0, STONE, y=-5.4, rails="none"),
-        stairs("pit_steps_west", -73.995, 27.95, 90, 1.3, 1.3, 2.0, STONE, y=-5.4, rails="none"),
         stairs("catwalk_flight", -52.1, 14.3, -90, 1.4, 4.1, 5.9, "basement_plate", y=-4.1, rail=IRON, rails="left"),
     ],
     landings=[

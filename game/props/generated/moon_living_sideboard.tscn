@@ -1,0 +1,76 @@
+[gd_scene format=3]
+; built from a8c6880e237af11d18815441ce233f19 as 4a7c87ad8fa2b844e6c48cdca5e9b099
+
+[ext_resource type="PackedScene" path="res://art/models/plant_kentia/plant_kentia.gltf" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/suburb_furniture/chests.glb" id="ext_2"]
+[ext_resource type="PackedScene" path="res://art/models/suburb_kitchen/things.glb" id="ext_3"]
+[ext_resource type="Script" path="res://game/props/suburb/drawers.gd" id="ext_4"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.42, 0.82, 0.42)
+
+[node name="MoonLivingSideboard" type="StaticBody3D" unique_id=129474243]
+script = ExtResource("ext_4")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0)
+shape = SubResource("box_1")
+
+[node name="Chests1" parent="." unique_id=1611271421 instance=ExtResource("ext_2")]
+
+[node name="console" parent="Chests1" index="0" unique_id=1864543106]
+visible = false
+
+[node name="console_drawer" parent="Chests1" index="1" unique_id=1240002982]
+visible = false
+
+[node name="dresser" parent="Chests1" index="2" unique_id=1115264455]
+visible = false
+
+[node name="dresser_drawer" parent="Chests1" index="3" unique_id=450034763]
+visible = false
+
+[node name="files" parent="Chests1" index="4" unique_id=519737826]
+visible = false
+
+[node name="files_drawer" parent="Chests1" index="5" unique_id=533851142]
+visible = false
+
+[node name="nightstand" parent="Chests1" index="6" unique_id=1260165059]
+visible = false
+
+[node name="nightstand_drawer" parent="Chests1" index="7" unique_id=12085959]
+visible = false
+
+[node name="sideboard_drawer" parent="Chests1" index="9" unique_id=683272192]
+visible = false
+
+[node name="Things2" parent="." unique_id=2095940257 instance=ExtResource("ext_3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.82, 0)
+
+[node name="clock" parent="Things2" index="1" unique_id=1207704223]
+visible = false
+
+[node name="kettle" parent="Things2" index="3" unique_id=1504513724]
+visible = false
+
+[node name="knob" parent="Things2" index="4" unique_id=1728843581]
+visible = false
+
+[node name="lemon" parent="Things2" index="5" unique_id=1218124174]
+visible = false
+
+[node name="mug" parent="Things2" index="6" unique_id=638068956]
+visible = false
+
+[node name="towel_blue" parent="Things2" index="7" unique_id=1710261573]
+visible = false
+
+[node name="towel_red" parent="Things2" index="8" unique_id=897821688]
+visible = false
+
+[node name="PlantKentia3" parent="." unique_id=2009824720 instance=ExtResource("ext_1")]
+transform = Transform3D(0.51961523, 0, 0.3, 0, 0.6, 0, -0.3, 0, 0.51961523, -0.5, 0.95, 0)
+
+[editable path="Chests1"]
+[editable path="Things2"]

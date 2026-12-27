@@ -1,0 +1,23 @@
+[gd_scene format=3]
+; built from 1aa4d8a3b66960b18773a60c3e2d2f0c as 2d95ab752044155d27dd0db08437482e
+
+[ext_resource type="PackedScene" path="res://art/models/moon_hamper/moon_hamper.gltf" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.62, 0.28, 0.42)
+
+[node name="MoonLivingBasket" type="StaticBody3D" unique_id=773311344]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+shape = SubResource("box_1")
+
+[node name="MoonHamper1" parent="." unique_id=554445385 instance=ExtResource("ext_1")]
+
+[node name="Lid" parent="MoonHamper1" index="1" unique_id=1163296788]
+visible = false
+
+[node name="Thermos" parent="MoonHamper1" index="2" unique_id=1942987165]
+visible = false
+
+[editable path="MoonHamper1"]

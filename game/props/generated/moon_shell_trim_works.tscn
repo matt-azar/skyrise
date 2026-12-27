@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from cef57a639f96aa4d3969e43e138b1283 as 13f08f7eb04413bb3b3363035c37199d
+
+[ext_resource type="PackedScene" path="res://art/models/moon_shell/works.glb" id="ext_1"]
+
+[node name="MoonShellTrimWorks" type="StaticBody3D" unique_id=704433207]
+
+[node name="Works0" parent="." unique_id=1686272488 instance=ExtResource("ext_1")]

@@ -141,10 +141,7 @@ def stall():
     w, d = 1.9, 0.75
     parts = [s(w, 0.05, d, 0, 0.82, 0, PLANK), *[s(0.07, 0.82, 0.07, x, 0, z, WOOD) for x in (-0.88, 0.88) for z in (-0.3, 0.3)], b(w - 0.1, 0.03, d - 0.1, 0, 0.24, 0, WOOD), hit(w, 0.8, 0.1, 0, 0, 0.25), b(w, 0.42, 0.012, 0, 0.4, 0.365, CANVAS),
              *[cyl(0.05, 2.45, x, 0, z, WOOD, solid=True) for x in (-0.98, 0.98) for z in (0.42, -0.5)]]
-    for i in range(8): # A striped awning, sagging, with a corner loose
-        x = -0.875 + i * 0.25
-        mat = ("#8a6a34 r1", "#c9b68c r1")[i % 2]
-        parts += [b(0.25, 0.012, 0.62, x, 2.4, -0.18, mat, turn=[10, 0, 0]), b(0.25, 0.012, 0.66, x, 2.27, 0.42, mat, turn=[16, 0, 0]), prism([[-0.125, 0.18], [0.125, 0.18], *arc(0, 0.09, 0.125, 0, -180, 6)], 0.01, x, 2.02 - (0.12 if i == 7 else 0), 0.745, mat, turn=[0, 0, 14 if i == 7 else 0])]
+    parts += thing("awning_forum", 0, 0, 0) # Striped, and loose at one corner
     parts += [find("basket", -0.62, 0.87, 0.02, 4), *heap(["apple_red", "apple_gold", "apple_red"], 17, -0.62, 0.9, 0.02, 0.36, 0.27, 3), find("basket", -0.1, 0.87, -0.02, -3), *heap(["onion"], 19, -0.1, 0.9, -0.02, 0.36, 0.27, 5)]
     parts += [*heap(["pear_ripe", "pear_green"], 9, 0.32, 0.875, 0.14, 0.26, 0.24, 8), *heap(["pomegranate"], 6, 0.36, 0.87, -0.17, 0.3, 0.2, 9, layers=2)]
     parts += [find("jug_clay", 0.68, 0.87, -0.16, 200), find("jug_round", 0.84, 0.87, 0.05, 100), find("bowl_red", 0.62, 0.87, 0.16), *[find("fig", 0.62 + 0.035 * math.cos(q), 0.9, 0.16 + 0.035 * math.sin(q), q * 80, tip=(70, 20 * q)) for q in (0, 1.6, 3.1, 4.7)], find("mug", 0.83, 0.87, 0.26, 40)]
@@ -240,8 +237,8 @@ def sundial():
 
 
 def cap_basket():
-    return prop([lathe([[0, 0], [0.18, 0], [0.24, 0.3], [0.25, 0.34], [0.23, 0.34], [0.17, 0.03], [0, 0.03]], 0, 0, 0, "#8d6f42 r0.95", sides=22), *[lathe([[0.19 + i * 0.012, 0], [0.198 + i * 0.012, 0.012], [0.19 + i * 0.012, 0.024]], 0, 0.06 + i * 0.07, 0, "#a5854f r0.95", sides=22) for i in range(4)], hit(0.42, 0.34, 0.42, 0, 0, 0),
-                 *[lathe([[0.1, 0], [0.105, 0.015], [0.09, 0.05], [0.055, 0.1], [0, 0.125]], x, 0.2, z, m, sides=14, turn=t) for x, z, m, t in ((0.06, 0.04, "#8c8068 r1", [20, 0, 15]), (-0.08, 0.03, "#6d5a44 r1", [-14, 0, -22]), (0, -0.09, "#a39471 r1", [-20, 0, 8]), (0.02, 0.0, "#75323a r1", [8, 0, -12]))]], script=S + "caps", merge=True)
+    caps = [q for i in range(11) for q in thing("cap_" + ("gray", "brown", "tan", "wine", "green")[i % 5], 0.115 * math.cos(i * 2.4) * (0.4 + 0.06 * i), 0.13 + 0.017 * i, 0.115 * math.sin(i * 2.4) * (0.4 + 0.06 * i), 70 * i, 0.92, (26 * math.sin(i * 1.7), 26 * math.cos(i * 2.3)))]
+    return prop([*thing("wicker_tub", 0, 0, 0), hit(0.42, 0.34, 0.42, 0, 0, 0), *caps], script=S + "caps", merge=True)
 
 
 def rubble(seed):

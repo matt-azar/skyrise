@@ -1,0 +1,17 @@
+[gd_scene format=3]
+; built from 2d819cb310f1e57efdd343db5a8e5392 as 50817838a4214ac979a188ebbb8d78eb
+
+[ext_resource type="PackedScene" path="res://art/models/moon_works/chest.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.95, 0.9, 0.48)
+
+[node name="MoonSuitsChest" type="StaticBody3D" unique_id=1024271740]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.27)
+shape = SubResource("box_1")
+
+[node name="Chest1" parent="." unique_id=894804746 instance=ExtResource("ext_1")]
+
+[editable path="Chest1"]

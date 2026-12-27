@@ -180,7 +180,7 @@ static func merge_parts(root: Node3D) -> void:
 				arrays[extra] = null
 			var plain := ArrayMesh.new()
 			plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-			tools[material].append_from(plain, 0, placed)
+			tools[material].append_from(Shapes.loose(plain), 0, placed)
 		one.get_parent().remove_child(one)
 		one.free()
 	var merged := ArrayMesh.new()

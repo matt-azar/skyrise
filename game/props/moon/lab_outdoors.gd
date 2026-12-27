@@ -3,8 +3,8 @@ extends Prop
 
 
 func _ready() -> void:
-	words("CENTRAL STATION", 0.032, Vector3(0, 0.45, 0.263), Color("2a2d2e"), "sign")
-	words("DO NOT MOVE", 0.026, Vector3(0, 0.36, 0.263), Color("a8371f"), "typed")
+	words("CENTRAL STATION", 0.032, Vector3(0, 0.44, 0.2595), Color("2a2d2e"), "sign")
+	words("DO NOT MOVE", 0.026, Vector3(0, 0.35, 0.2595), Color("a8371f"), "typed")
 	# The ribbon cables that lie about on the ground.
 	var here := global_position
 	for goal: Vector3 in [Vector3(-16.4, 0, 60.4), Vector3(-11.6, 0, 64.0), Vector3(-9.0, 0, 48.0)]:

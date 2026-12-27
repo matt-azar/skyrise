@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from e27252fbf47d32501bba20e374c84da6 as fbafe0c1fad57848134e842cb0ec60cf
+; built from 6451d2bae6e2f9dbc0ae455d1bfe81c4 as fbafe0c1fad57848134e842cb0ec60cf
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral_pipes/chair.glb" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/cathedral_pipes_david/cathedral_pipes_david.gltf" id="ext_2"]

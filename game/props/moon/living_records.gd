@@ -29,7 +29,6 @@ var _from := 12.0 # It was put on a while ago.
 
 func _ready() -> void:
 	remember()
-	cylinder(0.155, 0.018, PLATTER - Vector3(0, 0.012, 0), "#2a2d2e r0.6")
 	_disc = pivot(PLATTER)
 	cylinder(0.127, 0.004, Vector3.ZERO, "#0c0c0e r0.2", _disc)
 	for i: int in 3:
@@ -38,12 +37,11 @@ func _ready() -> void:
 	box(Vector3(0.05, 0.0012, 0.007), Vector3(0, 0.003, 0.018), "#26262a r0.6", _disc)
 	box(Vector3(0.03, 0.0012, 0.005), Vector3(0, 0.003, -0.02), "#26262a r0.6", _disc)
 	cylinder(0.003, 0.02, Vector3(0, 0.008, 0), "#b4b9bb r0.3 m0.8", _disc)
-	cylinder(0.024, 0.05, ARM - Vector3(0, 0.02, 0), "#b4b9bb r0.3 m0.8")
 	_arm = pivot(ARM)
 	tube([Vector3(0, 0, -0.05), Vector3(0, 0.004, 0.05), Vector3(0, 0, 0.17), Vector3(-0.014, -0.01, 0.215)], 0.005, "#e9ebe5 r0.3", _arm)
 	box(Vector3(0.02, 0.014, 0.035), Vector3(-0.016, -0.014, 0.222), "#d2571e r0.4", _arm)
 	_lid = pivot(Vector3(0, 0.955, -0.21))
-	rounded(Vector3(1.36, 0.022, 0.44), 0.008, Vector3(0, 0, 0.22), "office80_walnut", _lid)
+	part(MoonLivingKit.piece("records_lid", "lid"), Vector3.ZERO, _lid)
 	_lid.rotation.x = -1.35
 	_lid_use = handle("Close the lid", Vector3(1.3, 0.05, 0.42), Vector3(0, 0.0, 0.22), func(_player: Player) -> void: _open_lid(not lid_open), _lid)
 	for i: int in RECORDS.size():

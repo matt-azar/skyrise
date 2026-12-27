@@ -1,0 +1,46 @@
+[gd_scene format=3]
+; built from 5db1b977a13af6e54f7f9cc86803a239 as a7a52d4cff2aaa3ac1abcab9da472f36
+
+[ext_resource type="PackedScene" path="res://art/models/moon_control/consoles.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.53, 0.74, 0.86)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.53, 0.36, 0.29)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.53, 0.24, 0.22)
+
+[node name="MoonControlEndWest" type="StaticBody3D" unique_id=215824488]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37, 0.02)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, -0.285)
+shape = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.22, -0.32)
+shape = SubResource("box_3")
+
+[node name="Consoles3" parent="." unique_id=888983611 instance=ExtResource("ext_1")]
+
+[node name="antenna" parent="Consoles3" index="0" unique_id=1069590802]
+visible = false
+
+[node name="end_east" parent="Consoles3" index="1" unique_id=1125703120]
+visible = false
+
+[node name="outside" parent="Consoles3" index="3" unique_id=97234634]
+visible = false
+
+[node name="radar" parent="Consoles3" index="4" unique_id=133060823]
+visible = false
+
+[node name="wedge" parent="Consoles3" index="5" unique_id=139134361]
+visible = false
+
+[editable path="Consoles3"]

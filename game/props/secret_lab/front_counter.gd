@@ -26,7 +26,7 @@ func _ready() -> void:
 		[Blocks.box_mesh(Vector3(0.07, 0.004, 0.026), "#7a2a24 r0.9"), LabFrontKit.at(0, 0.002, 0)],
 		[Shapes.lathe(PackedVector2Array([Vector2(0.008, 0.02), Vector2(0.007, 0.04), Vector2(0.015, 0.06), Vector2(0.012, 0.078), Vector2(0, 0.084)]), Blocks.material("#1c1a17 r0.35"), 14), Transform3D.IDENTITY]]), Vector3.ZERO, _stamp).visibility_range_end = SMALL_REACH
 	handle("Use the stamp", Vector3(0.4, 0.12, 0.24), PAD + Vector3(0.05, 0.04, 0), func(_player: Player) -> void: _press())
-	var card := words("COUNTER CLOSED\nPLEASE RING", 0.02, Vector3(1.3, 1.053, 0.104), LabFrontKit.INK, "typed")
+	var card := words("COUNTER CLOSED\nPLEASE RING", 0.0175, Vector3(1.3, 1.053, 0.104), LabFrontKit.INK, "typed")
 	card.rotation.x = -deg_to_rad(14.0)
 	card.visibility_range_end = 7.0
 	for i: int in 6:

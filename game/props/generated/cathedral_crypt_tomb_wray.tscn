@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from c82ecd83234040e6c91433b907df4ae4 as 75eb7d273193b546f03ccf0c66c85bca
+; built from ac1e4ba6587a4a83d86b3d9facf6d3b8 as 75eb7d273193b546f03ccf0c66c85bca
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral_crypt/tomb_saints.glb" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/cathedral_crypt_saints/cathedral_crypt_saints.gltf" id="ext_2"]

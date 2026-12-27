@@ -17,18 +17,7 @@ func _ready() -> void:
 	quad.material = _view
 	part(quad, Vector3(0, HIGH / 2 + 0.005, 0.012)).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_bars = pivot(Vector3(0, 0, 0.085))
-	var art := LabFilesArt.new()
-	var steel := "#6f6a58 r0.5 m0.5"
-	for i: int in 8: # A folding gate, drawn across
-		art.box(Vector3(0.016, HIGH, 0.022), Vector3((i - 3.5) * WIDE / 7.4, HIGH / 2, 0), steel)
-	for i: int in 7:
-		for j: int in 5:
-			for way: float in [-1.0, 1.0]:
-				art.box(Vector3(0.012, 0.47, 0.005), Vector3((i - 3.0) * WIDE / 7.4, 0.24 + j * 0.435, 0.012 * way), steel, Vector3(0, 0, way * 21.0))
-	art.rounded(Vector3(0.09, 0.12, 0.05), 0.01, Vector3(0.5, 1.05, 0.03), "#b08d4a r0.35 m0.85")
-	art.cylinder(0.011, 0.004, Vector3(0.5, 1.03, 0.057), "#1a1816 r0.6", Vector3(90, 0, 0), 12)
-	art.lathe([Vector2(0.026, -0.004), Vector2(0.034, -0.004), Vector2(0.034, 0.004), Vector2(0.026, 0.004)], Vector3(0.5, 1.13, 0.03), "#a9adae r0.3 m0.85", Vector3(90, 0, 0), 18)
-	part(art.build(), Vector3.ZERO, _bars)
+	part(LabFrontKit.model("gate_bars", "lab_files"), Vector3.ZERO, _bars)
 	words("AISLES 3 TO 12", 0.105, Vector3(0, 2.57, 0.048), Color("2a231d"), "sign").shaded = true
 	handle("Shake the gate", Vector3(WIDE, 1.5, 0.1), Vector3(0, 1.1, 0.13), _shake).name = "Gate"
 	Blocks.light_from_probes(self)

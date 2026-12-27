@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from a654f813ef5f3562cb35d39945f1510d as d817696c4758845a829a1d073f2bb0ee
+
+[ext_resource type="PackedScene" path="res://art/models/moon_living/ironing.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.2, 0.9, 0.3)
+
+[node name="MoonLivingIroning" type="StaticBody3D" unique_id=860481836]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("box_1")
+
+[node name="Ironing1" parent="." unique_id=59772649 instance=ExtResource("ext_1")]

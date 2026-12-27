@@ -1,0 +1,17 @@
+[gd_scene format=3]
+; built from acaf1b8698eec650c41196b454ac90f5 as 3ccfd3a029335d3bff2bc7e17ee5957f
+
+[ext_resource type="PackedScene" path="res://art/models/moon_works/skid.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.1, 1.5, 1.6)
+
+[node name="MoonSuitsSkid" type="StaticBody3D" unique_id=2114025296]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("box_1")
+
+[node name="Skid1" parent="." unique_id=1282631614 instance=ExtResource("ext_1")]
+
+[editable path="Skid1"]

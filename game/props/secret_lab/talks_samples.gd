@@ -35,7 +35,7 @@ func _ready() -> void:
 	parts.append([LabTalksKit.printed("guest", 0.13), Transform3D(Basis(Vector3.RIGHT, -0.3), Vector3(-0.17, 0.085, -0.198))])
 	# Dell's pad, on a clip.
 	parts.append([LabTalksKit.box(Vector3(0.16, 0.2, 0.006), "walnut"), Transform3D(Basis(Vector3.RIGHT, -0.3), Vector3(0.17, 0.115, -0.205))])
-	parts.append([LabTalksKit.box(Vector3(0.14, 0.17, 0.002), "#e6dfc9 r0.9"), Transform3D(Basis(Vector3.RIGHT, -0.3), Vector3(0.17, 0.109, -0.2))])
+	parts.append([LabTalksKit.box(Vector3(0.14, 0.17, 0.002), "#e6dfc9 r0.9"), Transform3D(Basis(Vector3.RIGHT, -0.3), Vector3(0.17, 0.109, -0.198))])
 	parts.append([LabTalksKit.soft(Vector3(0.07, 0.022, 0.014), 0.004, "chrome"), Transform3D(Basis(Vector3.RIGHT, -0.3), Vector3(0.17, 0.2, -0.226))])
 	part(LabTalksKit.join(parts), Vector3.ZERO)
 	var scrawl := words("SAMPLES TAKEN", 0.016, Vector3(0.17, 0.158, -0.211), Color("28365e"), "hand")

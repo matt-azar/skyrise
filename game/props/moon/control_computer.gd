@@ -6,7 +6,7 @@ const CARDS: Array[Array] = [
 	["DISTANCE TO THE EARTH:", "244,000 MILES"], ["GRAVITY AT THIS STATION:", "ONE SIXTH OF THE EARTH'S"], ["ELEVATION OF THE SUN:", "11 DEGREES"],
 	["RADIO DELAY TO THE EARTH:", "1.3 SECONDS EACH WAY"], ["LENGTH OF A LUNAR DAY:", "29.5 EARTH DAYS"], ["DATE IN HOUSTON:", "SUNDAY, JULY 20, 1969"],
 ]
-const SLOT := Vector3(0.52, 1.0, 0.36)
+const SLOT := Vector3(0.6, 1.05, 0.325)
 const THINKS := 2.6
 
 var asked := 0
@@ -25,26 +25,17 @@ func _ready() -> void:
 	_lamps = ShaderMaterial.new()
 	_lamps.shader = load("res://game/props/moon/control_lamps.gdshader")
 	var bank := QuadMesh.new()
-	bank.size = Vector2(0.56, 0.24)
+	bank.size = Vector2(0.505, 0.226)
 	bank.material = _lamps
-	part(bank, Vector3(0.52, 1.52, 0.352))
+	part(bank, Vector3(0.645, 1.665, 0.318))
 	for i: int in 4:
-		var reel := pivot(Vector3(-0.72 + (i % 2) * 0.46 + 0.02, 1.62 - (i / 2) * 0.4, 0.345))
-		cylinder(0.145, 0.012, Vector3(0, 0, 0.006), "#dfe2dc r0.35 a0.98", reel).rotation.x = PI / 2.0
-		cylinder([0.12, 0.08, 0.1, 0.11][i], 0.018, Vector3(0, 0, 0.012), "#3a2a22 r0.5", reel).rotation.x = PI / 2.0
-		cylinder(0.04, 0.026, Vector3(0, 0, 0.014), "#d2571e r0.5" if i % 2 == 0 else "#8fa392 r0.5", reel).rotation.x = PI / 2.0
-		for k: int in 3:
-			var slot := pivot(Vector3(0, 0, 0.022), reel)
-			slot.rotation.z = TAU * k / 3.0
-			box(Vector3(0.012, 0.05, 0.002), Vector3(0, 0.082, 0), "#dfe2dc r0.35", slot)
+		var reel := pivot(Vector3([-0.788, -0.502, -0.143, 0.143][i], 1.7, 0.316))
+		MoonControlParts.add(self, "reel_%d" % [0, 2, 1, 2][i], Vector3.ZERO, reel)
 		_reels.append(reel)
-	cylinder(0.028, 0.03, Vector3(0.7, 1.22, 0.35), "#d2571e r0.45").rotation.x = PI / 2.0
-	words("PRINT", 0.022, Vector3(0.7, 1.275, 0.343), Color("2a2d2e"), "sign")
-	words("STILLWATER COMPUTING MACHINE", 0.02, Vector3(0.44, 1.275, 0.343), Color("2a2d2e"), "sign")
-	handle("Print a card", Vector3(0.16, 0.18, 0.12), Vector3(0.7, 1.23, 0.36), func(_who: Player) -> void: ask()).name = "Ask"
-	box(Vector3(0.24, 0.012, 0.02), SLOT, "#101112 r0.5")
-	_card = pivot(SLOT + Vector3(0, 0, 0.02))
-	_card.rotation.x = 0.9
+	MoonControlParts.add(self, "press", Vector3(0.835, 1.325, 0.31))
+	handle("Print a card", Vector3(0.16, 0.18, 0.12), Vector3(0.835, 1.33, 0.33), func(_who: Player) -> void: ask()).name = "Ask"
+	_card = pivot(SLOT)
+	_card.rotation.x = 0.27
 	box(Vector3(0.21, 0.002, 0.1), Vector3(0, 0, 0.05), "#ead9a4 r0.85", _card)
 	_print = words("", 0.0125, Vector3(0, 0.0018, 0.05), Color("26241f"), "typed", _card)
 	_print.rotation.x = -PI / 2.0

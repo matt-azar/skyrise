@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0acd576f578c2230c871cc1aba0ed7de as be5470482ab226a0b1c8cbf236bae843
+
+[ext_resource type="Script" path="res://game/props/rome/field_fallen.gd" id="ext_1"]
+
+[node name="RomeFieldFallen" type="StaticBody3D" unique_id=292628445]
+script = ExtResource("ext_1")

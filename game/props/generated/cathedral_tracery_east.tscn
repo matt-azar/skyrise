@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 88e88d43767e761c1cce458755197273 as 2320c051e1f13f3bd4150fad12878f15
+; built from 006c1cd40dad05691e6b105634b309ac as 2320c051e1f13f3bd4150fad12878f15
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral/tracery_east.glb" id="ext_1"]
 

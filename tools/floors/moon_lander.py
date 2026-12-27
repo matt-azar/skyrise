@@ -26,7 +26,7 @@ def eye(x, z, up=1.67): return [x, rn(ground(x, z) + up), z]
 
 
 VIEWS = [
-    {"name": "ship", "at": eye(-36, 22), "yaw": 146, "pitch": 6}, {"name": "ladder", "at": eye(-44.4, 28.6), "yaw": 176, "pitch": 24},
+    {"name": "ship", "at": eye(-52, 19), "yaw": 208, "pitch": 6}, {"name": "ladder", "at": eye(-44.4, 28.6), "yaw": 176, "pitch": 24},
     {"name": "side", "at": eye(-56, 26), "yaw": 236, "pitch": 6}, {"name": "back", "at": eye(-52, 46), "yaw": -34, "pitch": 6},
     {"name": "post", "at": eye(-35.0, 25.9), "yaw": 130, "pitch": -12}, {"name": "far", "at": eye(150, -138, 6), "yaw": 180, "pitch": -14},
     moment("cabin", ["take_place"]), moment("panel", ["take_place"], (32, -12), fov=50), moment("behind", ["take_place"], (150, 0)),

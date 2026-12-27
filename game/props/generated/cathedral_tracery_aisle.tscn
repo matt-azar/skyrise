@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from d9c05c5b22e05e967717bb117179c10b as 536126a8f02fae4ac206f6eab5049429
+; built from d76f8b0ccb95c180b779397a28690b96 as 536126a8f02fae4ac206f6eab5049429
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral/tracery_aisle.glb" id="ext_1"]
 

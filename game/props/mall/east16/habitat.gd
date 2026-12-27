@@ -38,11 +38,11 @@ func _ready() -> void:
 		var ring := PackedVector3Array()
 		for i: int in 33:
 			ring.append(Vector3(cos(TAU * i / 32.0), sin(TAU * i / 32.0), 0) * 0.15 + Vector3(0, 0, z))
-		tool.append_from(Shapes.tube(ring, 0.006, null, 6), 0, Transform3D.IDENTITY)
+		tool.append_from(Shapes.loose(Shapes.tube(ring, 0.006, null, 6)), 0, Transform3D.IDENTITY)
 	for i: int in 24:
-		tool.append_from(Stock.block(Vector3(0.012, 0.006, 0.09)), 0, Transform3D(Basis(Vector3.BACK, TAU * i / 24.0 + PI / 2), Vector3(cos(TAU * i / 24.0), sin(TAU * i / 24.0), 0) * 0.15))
+		tool.append_from(Shapes.loose(Stock.block(Vector3(0.012, 0.006, 0.09))), 0, Transform3D(Basis(Vector3.BACK, TAU * i / 24.0 + PI / 2), Vector3(cos(TAU * i / 24.0), sin(TAU * i / 24.0), 0) * 0.15))
 	for i: int in 3:
-		tool.append_from(Stock.block(Vector3(0.3, 0.012, 0.008)), 0, Transform3D(Basis(Vector3.BACK, PI * i / 3.0), Vector3(0, 0, -0.045)))
+		tool.append_from(Shapes.loose(Stock.block(Vector3(0.3, 0.012, 0.008))), 0, Transform3D(Basis(Vector3.BACK, PI * i / 3.0), Vector3(0, 0, -0.045)))
 	part(tool.commit(), Vector3.ZERO, _wheel)
 	_squeal = loop("loop_mall_wheel", wheel, -12.0, 11.0)
 	for corner: Array in path:

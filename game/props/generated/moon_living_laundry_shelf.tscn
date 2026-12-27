@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from 6e098297644919676691199d8eb96eea as eb67c47c52d823f159b99d4beb26aeda
+
+[ext_resource type="PackedScene" path="res://art/models/moon_living/laundry_shelf.glb" id="ext_1"]
+
+[node name="MoonLivingLaundryShelf" type="StaticBody3D" unique_id=674059623]
+
+[node name="LaundryShelf0" parent="." unique_id=2122246659 instance=ExtResource("ext_1")]

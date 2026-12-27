@@ -41,11 +41,6 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"cathedral_iron": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://art/materials/cathedral_iron.tres",
-"use_external/path": "res://art/materials/cathedral_iron.tres"
-},
 "cathedral_choir_gilt": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://art/materials/cathedral_choir_gilt.tres",
@@ -55,6 +50,11 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://art/materials/cathedral_choir_wax.tres",
 "use_external/path": "res://art/materials/cathedral_choir_wax.tres"
+},
+"cathedral_iron": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://art/materials/cathedral_iron.tres",
+"use_external/path": "res://art/materials/cathedral_iron.tres"
 }
 }
 }

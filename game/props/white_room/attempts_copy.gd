@@ -3,7 +3,6 @@ class_name WhiteRoomCopy
 ## yet are left out.
 
 const FOLDER := "res://game/props/generated/"
-const QUILT := "#6f8f78 r0.8"
 
 
 ## A whole prop with everything in it that can be used. Null if there is none.
@@ -63,16 +62,9 @@ static func bed(parent: Node3D, id: String, at: Vector3, yaw: float, times := 1.
 	node.rotation.y = deg_to_rad(yaw)
 	node.scale = Vector3.ONE * times
 	parent.add_child(node)
-	for piece: Array in [
-		[Vector3(1.98, 0.09, 1.42), 0.04, Vector3(0, 0.62, 0.32), QUILT],
-		[Vector3(0.03, 0.34, 1.42), 0.012, Vector3(-0.99, 0.47, 0.32), QUILT],
-		[Vector3(0.03, 0.34, 1.42), 0.012, Vector3(0.99, 0.47, 0.32), QUILT],
-		[Vector3(1.99, 0.03, 0.26), 0.014, Vector3(0, 0.675, -0.3), "#eef0ec r0.85"],
-	]:
-		var cloth := MeshInstance3D.new()
-		cloth.mesh = Blocks.rounded_mesh(piece[0], piece[1], piece[3])
-		cloth.position = piece[2]
-		node.add_child(cloth)
+	var cloth := MeshInstance3D.new()
+	cloth.mesh = WhiteRoomMeshes.made("cover")
+	node.add_child(cloth)
 	Blocks.light_from_probes(node)
 	return node
 

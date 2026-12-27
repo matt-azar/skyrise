@@ -10,12 +10,10 @@ var _handle: Interactable
 
 func _ready() -> void:
 	var at := Vector3(0, 0.06, 0.44)
-	for id: String in ["hard_shell", "hard_stripe", "hard_rings", "hard_bellows"]:
-		MoonSuitsModels.add(self, id, at)
 	_hinge = pivot(at + Vector3(0, 1.555, -0.165))
-	MoonSuitsModels.add(self, "hard_helmet", Vector3.ZERO, _hinge)
-	MoonSuitsModels.add(self, "hard_visor", Vector3.ZERO, _hinge)
-	sign_words("MARK I", 0.05, Vector3(0, 0.032, 0.881), PALE)
+	for id: String in ["Helmet", "Visor"]:
+		MoonSuitsModels.piece(self, MoonSuitsModels.ROOM % "hard_dome", id, Vector3.ZERO, _hinge)
+	sign_words("MARK I", 0.05, Vector3(0, 0.030, 0.887), PALE)
 	_brooms = pivot(at + Vector3(0, 1.0, 0))
 	for i: int in 3: # What it is good for
 		var broom := pivot(Vector3(-0.06 + 0.06 * i, 0, 0), _brooms)

@@ -349,7 +349,7 @@ func test_lab_life_desk_and_bench() -> void:
 	check(bench.is_spinning, "it should spin")
 	for id: String in ["LifeStool1", "LifeChair", "LifeDeskChair"]:
 		var seat := await enter(id)
-		await stand(seat, Vector3(0, 0, 1.0))
+		await stand(seat, Vector3(0, 0, -0.9 if id == "LifeDeskChair" else 1.0)) # The desk is before that one.
 		await use(_find(seat, "Sit"), id)
 		await _seconds(1.2)
 		check(game.player.seat != null, "not sitting on " + id)

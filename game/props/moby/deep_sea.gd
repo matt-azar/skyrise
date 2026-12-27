@@ -1,7 +1,6 @@
 class_name MobyDeepSea
 extends Prop
-## The sea on level 53: the bed, the cliffs, the dark past the walls, the ship's
-## keel overhead, weeds, snow, sound, and the air that turns to water as the
+## The sea on level 53: the bed, the cliffs, the dark past the walls, weeds, snow, sound, and the air that turns to water as the
 ## player comes down. Its origin is the plan's.
 
 const GROUP := &"moby_deep_sea"
@@ -19,7 +18,8 @@ const SQUID_AFTER := 100.0 # Seconds down here before it may show itself
 const SQUID_SECONDS := 26.0
 const SURFACE := 5.62 # In the stairwell, just above the ceiling
 const HATCH := Rect2(8.15, -4.9, 1.9, 6.2) # The stairs' hole in the ceiling
-const DIVE_TOP := 3.0 # The highest a diver's feet can go, clear of the keel
+const DIVE_TOP := 3.55 # The highest a diver's feet can go, where the ship isn't over them
+const NEAR_RACK := 4.5 # Metres from a rack within which a dress put on in a dry room stays on
 const PORCH := Rect2(-2.05, 1.0, 4.1, 2.05) # The dry room outside the elevator
 const DRY: Array[Rect2] = [Rect2(-2.05, 1.3, 4.1, 3.6), Rect2(-15.3, 1.3, 2.6, 1.9), Rect2(14.2, -5.0, 2.6, 1.9)] # That and the locks
 const KELP: Array[Vector3] = [ # Where it grows, and how much
@@ -97,7 +97,6 @@ func _make_ground() -> void:
 	MobyDeep.add(self, "sand", _sand)
 	MobyDeep.add(self, "cliffs", MobyDeep.water("thing", {&"cliff": true}))
 	MobyDeep.add(self, "rocks")
-	MobyDeep.add(self, "hull")
 
 
 ## Flat sheets that show open water. The ceiling leaves the stairs their hole.
@@ -219,7 +218,7 @@ func _dive(delta: float) -> void:
 		return
 	player.diving = depth_at(player.global_position + Vector3.UP * 0.9) > 0.5
 	var here := to_local(player.global_position)
-	player.dive_top = INF if HATCH.has_point(Vector2(here.x, here.z)) else _bed + DIVE_TOP
+	player.dive_top = INF if HATCH.has_point(Vector2(here.x, here.z)) else _bed + minf(DIVE_TOP, MobyDeepHull.room_under(Vector2(here.x, here.z)))
 	var wading := player.diving or depth_at(player.global_position + Vector3.UP * 0.3) > 0.5
 	_dry_for = 0.0 if wading else _dry_for + delta
 	if wading:
@@ -227,8 +226,18 @@ func _dive(delta: float) -> void:
 		dress.wear(true)
 		if player.diving:
 			dress.explain(player)
-	elif dress.on and not dress.chosen and _dry_for > 1.0:
+	elif dress.on and _dry_for > 1.0 and not (dress.chosen and _is_at_rack(player)):
 		dress.wear(false)
+
+
+## Someone who puts a dress on in a dry room is on their way down. It stays on beside the rack, and
+## comes off by itself if they walk away from it, sit down or go into the elevator.
+func _is_at_rack(player: Player) -> bool:
+	var here := to_local(player.global_position)
+	if player.seat != null or player.station != null or here.z < 1.1 and absf(here.x) < 1.6:
+		return false
+	return get_tree().get_nodes_in_group(MobyDeepRack.GROUP).any(func(rack: Node) -> bool:
+		return (rack as Node3D).global_position.distance_to(player.global_position) < NEAR_RACK)
 
 
 func _process(delta: float) -> void:
@@ -271,7 +280,8 @@ func _process(delta: float) -> void:
 ## No room down here has a window, so the city needn't be drawn behind the walls.
 func _hide_city(camera: Camera3D) -> void:
 	var height := camera.global_position.y - _bed
-	var shut_in := height > -1.0 and height < NO_WINDOWS
+	var here := to_local(camera.global_position)
+	var shut_in := height > -1.0 and (height < NO_WINDOWS or height < HEIGHT and not HATCH.grow(1.6).has_point(Vector2(here.x, here.z))) # From near the stairs' hole more can be seen
 	if shut_in == (_city != null) or not is_visible_in_tree(): # Out in the boat the whole floor is away.
 		return
 	if not shut_in:

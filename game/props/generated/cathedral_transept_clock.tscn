@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 7d61006230b340637c1ae8b794b919b1 as d52882609cf6e73b839cbd6c94708756
+; built from 325ee53e6072b7a6114d515c0ad6389a as d52882609cf6e73b839cbd6c94708756
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral/transept_clock.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/cathedral/transept_clock.gd" id="ext_2"]

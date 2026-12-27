@@ -41,15 +41,15 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"cathedral_lead": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://art/materials/cathedral_lead.tres",
-"use_external/path": "res://art/materials/cathedral_lead.tres"
-},
 "cathedral_boards": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://art/materials/cathedral_boards.tres",
 "use_external/path": "res://art/materials/cathedral_boards.tres"
+},
+"cathedral_lead": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://art/materials/cathedral_lead.tres",
+"use_external/path": "res://art/materials/cathedral_lead.tres"
 },
 "cathedral_oak": {
 "use_external/enabled": true,

@@ -378,6 +378,26 @@ func test_basement_deep_digging() -> void:
 	equal((_prop("Finds") as DeepTable).laid.size(), 6, "finds afterwards")
 
 
+func test_basement_deep_cornerstones_are_rubbed_clean() -> void:
+	await _arrive(-9)
+	equal(DeepCornerstone.YEARS.size(), DeepCornerstone.ALL, "letters cut")
+	for year: String in DeepChamber.YEARS:
+		check(year in DeepCornerstone.YEARS, "no letters for " + year)
+	var stone := _prop("Stone2091") as DeepCornerstone
+	check(stone._lime.visible and not stone._crumbs.visible, "the stone is clean at first")
+	var face := _handle(stone, "Rub the stone clean")
+	await _stand_by(face)
+	await use(face, "the stone")
+	check(stone.clean and stone._lime.visible, "the lime went at once")
+	check(stone._rubbing.is_running(), "nothing is rubbed")
+	equal(waters.count("stone:"), 1, "stones read")
+	await wait_until(func() -> bool: return not stone._lime.visible, 6.0, "the lime to come off")
+	check(stone._crumbs.visible, "no crumbs are left")
+	equal(face.prompt, "Read the cornerstone", "the prompt")
+	stone.restore({"clean": false})
+	check(stone._lime.visible and not stone._crumbs.visible, "the lime didn't come back")
+
+
 func test_basement_deep_cornerstones_open_the_chamber() -> void:
 	await _arrive(-9)
 	var chamber := _prop("ChamberDoorway") as DeepChamber
@@ -402,11 +422,10 @@ func test_basement_deep_cornerstones_open_the_chamber() -> void:
 	Input.action_press(&"forward")
 	await wait_until(func() -> bool: return player.global_position.z < 0.35, 8.0, "walking in")
 	Input.action_release(&"forward")
-	var button := _handle(chamber, "Press")
-	await use(button, "the worn button")
-	check(chamber.riding, "nothing moves")
-	await wait_until(func() -> bool: return chamber.rides == 1 and not chamber.riding, 25.0, "the ride")
-	check(chamber.wanted > 0.5, "nothing changed outside")
+	await use(_handle(chamber, "Press the worn"), "the worn button")
+	check(not chamber.riding, "it left for the day it is in")
+	await _ride(chamber, "1609")
+	equal(chamber.rides, 1, "rides")
 	player.yaw = 0.0
 	Input.action_press(&"back")
 	await wait_until(func() -> bool: return player.global_position.z > 3.0, 8.0, "walking out")
@@ -416,10 +435,109 @@ func test_basement_deep_cornerstones_open_the_chamber() -> void:
 	await _again()
 	await physics_frames(20)
 	check(game.player.global_position.distance_to(where) < 0.5, "came back at %s, not %s" % [game.player.global_position, where])
-	check((_prop("ChamberDoorway") as DeepChamber).open, "the doorway closed")
+	chamber = _prop("ChamberDoorway") as DeepChamber
+	check(chamber.open, "the doorway closed")
+	equal(chamber.year, "1609", "the year in the windows")
+	await wait_for_work(func() -> bool: return _view(chamber) != null, 30.0, "the pictures after a save")
+
+
+func test_basement_deep_every_year_leaves_something() -> void:
+	var chamber := await _open_chamber()
+	var player := game.player
+	for year: String in DeepChamber.YEARS:
+		player.place(chamber.global_position + Vector3(0, 0.05, 0.1), -PI / 2.0, 0.0)
+		await _ride(chamber, year)
+		check(_view(chamber) != null and _view(chamber).resource_path.contains(year), "the windows don't show " + year)
+		check(chamber._things.has(year), "%s left nothing" % year)
+		equal(chamber._tower.visible, year == "2091", "the tower, after " + year)
+	equal(chamber.been.size(), 6, "years visited")
+	# The worn button is the way back to today.
+	player.place(chamber.global_position + Vector3(0, 0.05, 0.1), -PI / 2.0, 0.0)
+	await _ride(chamber, "")
+	check(_view(chamber) == null, "a year's picture is still held")
+	# Turned, the tower runs through them all and comes back.
+	var tower := _handle(chamber, "Turn")
+	await _stand_by(tower)
+	await use(tower, "the tower")
+	var seen: Array[String] = []
+	await wait_until(func() -> bool:
+		if chamber.year not in seen:
+			seen.append(chamber.year)
+		return not chamber.running, 90.0, "the years to pass")
+	equal(seen.size(), 7, "years that passed")
+	equal(chamber.year, "", "the year afterwards")
+	await _again()
+	chamber = _prop("ChamberDoorway") as DeepChamber
+	equal(chamber.been.size(), 6, "years after a save")
+	check(chamber._tower.visible, "the tower is gone")
+
+
+func test_basement_deep_leaving_the_cab_stops_the_ride() -> void:
+	var chamber := await _open_chamber()
+	game.player.place(chamber.global_position + Vector3(0, 0.05, 0.1), -PI / 2.0, 0.0)
+	await use(_handle(chamber, "Press 1791"), "a button")
+	game.player.place(chamber.global_position + Vector3(0, 0.05, 4.0), 0.0, 0.0)
+	await wait_until(func() -> bool: return not chamber.riding, 12.0, "the slab to open again")
+	equal(chamber.rides, 0, "rides")
+	equal(chamber.year, "", "the year")
+	check(chamber._slab.position.y < 0.0, "the slab stayed shut")
+
+
+func test_basement_deep_keepsakes_can_be_carried() -> void:
+	var chamber := await _open_chamber()
+	chamber.been.assign(DeepChamber.YEARS)
+	chamber._show()
+	for year: String in DeepChamber.YEARS:
+		var place := chamber._places[year]
+		await _stand_by(place)
+		await use(place, "what %s left" % year)
+		check(Hands.has(chamber, "deep_" + year), "%s left nothing to take" % year)
+		var thing := Hands.carried(chamber) as DeepKeepsake
+		if thing.on_use.is_valid():
+			thing.on_use.call(game.player)
+			await physics_frames(40)
+			if year == "1791":
+				check(game.player.camera.fov < 25.0, "the spyglass shows nothing larger")
+				thing.on_use.call(game.player)
+				await physics_frames(40)
+				check(game.player.camera.fov > 50.0, "the spyglass stays at the eye")
+		await use(place, "the place of " + year)
+		check(chamber._things.has(year) and not Hands.has(chamber, "deep_" + year), "%s can't be put back" % year)
+
+
+func test_basement_deep_an_old_save_of_the_chamber() -> void:
+	var chamber := await _open_chamber()
+	chamber.restore({"open": true, "dawn": true, "rides": 3.0})
+	equal(chamber.rides, 3, "rides")
+	equal(chamber.year, "", "the year")
+	check(chamber.open and chamber.been.is_empty(), "an old save came back wrong")
 
 
 # ---- Helpers
+
+## The chamber with its slab down, and the stones read.
+func _open_chamber() -> DeepChamber:
+	await _arrive(-9)
+	for year: String in DeepChamber.YEARS:
+		waters.done["stone:" + year] = true
+	var chamber := _prop("ChamberDoorway") as DeepChamber
+	chamber.open = true
+	chamber._show()
+	game.player.place(chamber.global_position + Vector3(0, 0.05, 5.0), 0.0, 0.0)
+	await physics_frames(5)
+	return chamber
+
+
+func _ride(chamber: DeepChamber, year: String) -> void:
+	await use(_handle(chamber, "Press the worn" if year.is_empty() else "Press " + year), "the button of " + year)
+	check(chamber.riding, "nothing moves")
+	await wait_for_work(func() -> bool: return not chamber.riding, 90.0, "the ride to " + year)
+	equal(chamber.year, year, "the year")
+
+
+func _view(chamber: DeepChamber) -> Texture2D:
+	return chamber._panes.get_shader_parameter(&"view_far") as Texture2D
+
 
 func _arrive(level := -8) -> void:
 	await start_on(level)
@@ -548,3 +666,27 @@ func _try_sail(point: Array, seconds: float) -> bool:
 			check(false, "the boat left the water at %s" % boat.at)
 			return false
 	return false
+
+
+func test_basement_deep_openings_are_clear() -> void:
+	# Pillars of the vaults once stood in the arches, one of them at the foot of a bridge.
+	await _arrive()
+	var space := game.player.get_world_3d().direct_space_state
+	var query := PhysicsShapeQueryParameters3D.new()
+	var body := CylinderShape3D.new()
+	body.radius = 0.3
+	body.height = 0.5
+	query.shape = body
+	query.collision_mask = 1
+	var found := 0
+	for portal: Node3D in game.floors.floor_root.get_node(^"Generated/Props").get_children():
+		if not portal.scene_file_path.contains("/deep_portal_"):
+			continue
+		found += 1
+		for lane: float in [-0.4, 0.0, 0.4]:
+			for depth: float in [-0.45, 0.0, 0.45]:
+				query.transform.origin = portal.to_global(Vector3(lane, 1.75, depth))
+				for hit: Dictionary in space.intersect_shape(query, 8):
+					var thing := hit.collider as Node
+					check(not (thing.scene_file_path + thing.get_parent().scene_file_path).contains("/deep_vault_"), "%s stands in %s" % [thing.name, portal.name])
+	check(found >= 25, "only %d arches found" % found)

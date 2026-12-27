@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from a5f746f15d8098bc4dfb5f2d11c48910 as 6184f1e339da8623a9b64ec19ee6fa16
+; built from a4f40fec9b7e8040d286197bf6d383ef as 6184f1e339da8623a9b64ec19ee6fa16
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral/buttress.glb" id="ext_1"]
 

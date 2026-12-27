@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/moon_suit/cloth.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/moon_suit/cloth_normal.jpg" id="2"]
+
+[resource]
+resource_name = "moon_suit_cloth"
+albedo_texture = ExtResource("1")
+roughness = 0.9
+metallic_specular = 0.3
+normal_enabled = true
+normal_texture = ExtResource("2")

@@ -26,9 +26,8 @@ func heard(_what: StringName, _details: Dictionary) -> void:
 
 
 func fill() -> void:
-	var weight := float(Facts.value("gym.weight", NAN))
 	var spar: Array = Facts.value("gym.gerald", [])
-	var column: Array[String] = ["?" if is_nan(weight) else str(roundi(weight)), "28", GymClub.written("bag_punch", GymClub.best("bag_punch")).trim_suffix(" lb"),
+	var column: Array[String] = [str(Player.POUNDS) if Facts.value("gym.weight", null) != null else "?", "28", GymClub.written("bag_punch", GymClub.best("bag_punch")).trim_suffix(" lb"),
 			GymClub.written("speed_bag", GymClub.best("speed_bag")), "-" if spar.is_empty() else str(roundi(spar[0])), "RIGHT"]
 	for i: int in column.size():
 		_yours[i].text = column[i]

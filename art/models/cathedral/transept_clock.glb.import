@@ -46,15 +46,15 @@ _subresources={
 "use_external/fallback_path": "res://art/materials/cathedral_oak_loose.tres",
 "use_external/path": "res://art/materials/cathedral_oak_loose.tres"
 },
-"cathedral_transept_void": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://art/materials/cathedral_transept_void.tres",
-"use_external/path": "res://art/materials/cathedral_transept_void.tres"
-},
 "cathedral_transept_gilt": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://art/materials/cathedral_transept_gilt.tres",
 "use_external/path": "res://art/materials/cathedral_transept_gilt.tres"
+},
+"cathedral_transept_void": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://art/materials/cathedral_transept_void.tres",
+"use_external/path": "res://art/materials/cathedral_transept_void.tres"
 }
 }
 }

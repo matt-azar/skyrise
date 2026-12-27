@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from abb6dc49e69be9b5f79f9d688354218a as 8512bfe79c7c4f70a07bacbb595897fe
+
+[ext_resource type="Script" path="res://game/props/moby/deep_hull.gd" id="ext_1"]
+
+[node name="MobyDeepHull" type="StaticBody3D" unique_id=982808702]
+script = ExtResource("ext_1")

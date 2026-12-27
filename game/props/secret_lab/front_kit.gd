@@ -6,6 +6,34 @@ const INK := Color("26282a")
 const PEN := Color("2d3d6e")
 
 static var _places: Dictionary = {}
+static var _files: Dictionary[String, Dictionary] = {} # Each model file's meshes, by name.
+static var _models: Dictionary[String, ArrayMesh] = {}
+
+
+## A thing from art/models/`file`/, made by tools/secret_lab/office_front.py or office_files.py, with a
+## surface for each of its finishes. Every caller gets the same mesh, so don't change it.
+static func model(id: String, file := "lab_front") -> ArrayMesh:
+	var key := file + "/" + id
+	if _models.has(key):
+		return _models[key]
+	if not _files.has(file):
+		var found := {}
+		var scene := (load("res://art/models/%s/%s.glb" % [file, file]) as PackedScene).instantiate()
+		for node: Node in scene.find_children("*", "MeshInstance3D", true, false):
+			found[String(node.name)] = (node as MeshInstance3D).mesh
+		scene.free()
+		_files[file] = found
+	var made := ArrayMesh.new()
+	var next := id
+	while _files[file].has(next): # Its finishes are id, id__2, id__3.
+		var mesh := _files[file][next] as Mesh
+		made.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, mesh.surface_get_arrays(0))
+		made.surface_set_material(made.get_surface_count() - 1, mesh.surface_get_material(0))
+		next = "%s__%d" % [id, made.get_surface_count() + 1]
+	if made.get_surface_count() == 0:
+		push_error("Nothing in %s called %s" % [file, id])
+	_models[key] = made
+	return made
 
 
 static func at(x: float, y: float, z: float, turn := Vector3.ZERO) -> Transform3D:

@@ -38,13 +38,7 @@ static func item(what: String) -> ArrayMesh:
 		"staff": # Standing.
 			parts = [[RomeTiringShapes.bar([Vector3(0, 0, 0), Vector3(0.012, 0.5, 0.004), Vector3(-0.008, 1.1, 0), Vector3(0.004, 1.5, 0), Vector3(0.03, 1.62, 0), Vector3(0.09, 1.66, 0), Vector3(0.125, 1.6, 0), Vector3(0.1, 1.54, 0)], 0.017, 8), Vector3.ZERO, "#6a4a2c"], [RomeTiringShapes.rod(0.021, 0.05), Vector3(0, 0.025, 0), "#55524c"]]
 		"lute": # Standing on its belly's end, strings to the front.
-			parts = [[RomeTiringShapes.ball(0.3, 0.42, 0.17, 20), Vector3(0, 0.21, -0.03), "#8a4a20"], [RomeTiringShapes.ball(0.302, 0.422, 0.02, 20), Vector3(0, 0.21, 0.018), "#d3a463"], [RomeTiringShapes.rod(0.05, 0.006, -1.0, 20), RomeTiringShapes.at(0, 0.24, 0.028, Vector3(90, 0, 0)), "#2a1810"], [RomeTiringShapes.turned([Vector2(0.05, 0), Vector2(0.056, 0.003), Vector2(0.05, 0.006)], 20), RomeTiringShapes.at(0, 0.24, 0.028, Vector3(90, 0, 0)), "#5a3418"],
-				[RomeTiringShapes.block(0.05, 0.36, 0.024), Vector3(0, 0.56, 0.012), "#4a2c18"], [RomeTiringShapes.block(0.052, 0.16, 0.018), RomeTiringShapes.at(0, 0.755, -0.055, Vector3(-68, 0, 0)), "#4a2c18"], [RomeTiringShapes.block(0.12, 0.014, 0.012), Vector3(0, 0.09, 0.034), "#3a2010"]]
-			for i: int in 6:
-				parts.append([RomeTiringShapes.rod(0.0011, 0.65, -1.0, 4), Vector3(-0.0175 + i * 0.007, 0.415, 0.036), "#efe6cc"])
-				parts.append([RomeTiringShapes.rod(0.005, 0.1, 0.003, 6), RomeTiringShapes.at(0, 0.745 + 0.008 * i, -0.1 + i * 0.019 - 0.01, Vector3(0, 0, 90)), "#2a1810"])
-			for i: int in 7:
-				parts.append([RomeTiringShapes.block(0.052, 0.004, 0.003), Vector3(0, 0.45 + i * 0.04, 0.025), "#c8b88a"])
+			return RomeTiringShapes.model("lute")
 		"letter":
 			parts = [[RomeTiringShapes.block(0.13, 0.007, 0.085), Vector3(0, 0.004, 0), "#e6d9b4"], [RomeTiringShapes.block(0.13, 0.002, 0.03), Vector3(0, 0.0085, 0.012), "#d4c495"], [RomeTiringShapes.rod(0.013, 0.005, 0.011, 12), Vector3(0, 0.011, 0.0), "#8a1a20"]]
 		"star":

@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/moon_lab_models/labels.webp" id="1"]
+
+[resource]
+resource_name = "moon_lab_labels"
+albedo_texture = ExtResource("1")
+texture_filter = 5
+roughness = 0.5
+metallic_specular = 0.4

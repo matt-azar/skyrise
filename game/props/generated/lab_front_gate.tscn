@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 9247005fc82100b5d05c21331412b52b as 063f2e6fcb51adcdc8b9d6ff73e1da73
+
+[ext_resource type="Script" path="res://game/props/secret_lab/front_gate.gd" id="ext_1"]
+
+[node name="LabFrontGate" type="StaticBody3D" unique_id=346373517]
+script = ExtResource("ext_1")

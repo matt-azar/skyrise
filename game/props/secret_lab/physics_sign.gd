@@ -10,4 +10,4 @@ func _ready() -> void:
 	var face := LabPhysicsKit.panel(self, sign_name, width, Vector3(0, 0, 0.006))
 	if plate:
 		var size := (face.mesh as ArrayMesh).get_aabb().size
-		box(Vector3(size.x + 0.008, size.y + 0.008, 0.005), Vector3(0, 0, 0.0025), "#b9bcbd r0.35 m0.85")
+		box(Vector3(size.x + 0.008, size.y + 0.008, 0.005), Vector3(0, 0, 0.0025), "lab_aluminum")

@@ -1,8 +1,9 @@
 [gd_scene format=4]
-; built from a8048004a7a3f0ea6965757d7bfd43e5 as 86155c7b9b905dd21d1d00b0d27ce6ac
+; built from c904f6774560760617e4e7890277980d as 6e3dae0d2cb0e61798cca639f8ca5aaf
 
 [ext_resource type="Material" path="res://art/materials/subway_brick.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/subway_grimy.tres" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/subway_step.tres" id="ext_3"]
 
 [sub_resource type="StandardMaterial3D" id="paint_ac65abb564"]
 resource_name = "#2c1614 r0.55"
@@ -18,11 +19,6 @@ roughness = 0.7
 resource_name = "#2b2320 r0.4"
 albedo_color = Color(0.16862746, 0.13725491, 0.1254902, 1)
 roughness = 0.4
-
-[sub_resource type="StandardMaterial3D" id="paint_ad86ad7ca4"]
-resource_name = "#a89b84 r0.7"
-albedo_color = Color(0.65882355, 0.60784316, 0.5176471, 1)
-roughness = 0.7
 
 [sub_resource type="StandardMaterial3D" id="paint_0a14c560e3"]
 resource_name = "#33191a r0.5 m0.2"
@@ -71,7 +67,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 72,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A"),
-"material": SubResource("paint_ad86ad7ca4"),
+"material": ExtResource("ext_3"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 48,

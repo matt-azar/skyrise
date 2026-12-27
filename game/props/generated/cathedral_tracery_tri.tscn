@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from ddaf5717fa5625dbc4983a41b287cc30 as 3a2e48e7eebd15f14a2d43c8b132d194
+; built from 4605afe7042e7896d7ca3b2b1c7d43b9 as 3a2e48e7eebd15f14a2d43c8b132d194
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral/tracery_tri.glb" id="ext_1"]
 

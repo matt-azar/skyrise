@@ -1,0 +1,25 @@
+[gd_scene format=3]
+; built from ab457f1ba1813b724ef325c2ebdc38e7 as be70b2f9466ec2df8e091768a170f1b1
+
+[ext_resource type="PackedScene" path="res://art/models/moon_living/stool.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.34, 0.66, 0.34)
+
+[node name="MoonLivingBarStool" type="StaticBody3D" unique_id=255403484]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33, 0)
+shape = SubResource("box_1")
+
+[node name="Stool1" parent="." unique_id=1535556836 instance=ExtResource("ext_1")]
+
+[node name="Seat1" type="Area3D" parent="." unique_id=1282407808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.67, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(0.44, 0.7, 0.44)
+prompt = "Sit down"

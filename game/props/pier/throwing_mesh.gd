@@ -63,7 +63,7 @@ func add(shape: Mesh, color: String, at := Vector3.ZERO, turn := Vector3.ZERO, s
 	var plain := ArrayMesh.new()
 	plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	var way := Basis.from_euler(turn * (PI / 180.0)).scaled_local(size)
-	_tool.append_from(plain, 0, Transform3D(way, at))
+	_tool.append_from(Shapes.loose(plain), 0, Transform3D(way, at))
 	return self
 
 

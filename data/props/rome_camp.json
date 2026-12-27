@@ -837,24 +837,12 @@
       {"size": [1.36, 0.95, 0.48], "at": [0, 0, 0], "material": "rome_timber_moving", "radius": 0.03, "solid": false, "shape": "tube", "points": [[0.68, 0, -0.24], [0.68, 0.95, 0]], "sides": 6},
       {"size": [1.36, 0.95, 0.48], "at": [0, 0, 0], "material": "rome_timber_moving", "radius": 0.03, "solid": false, "shape": "tube", "points": [[0.68, 0, 0.24], [0.68, 0.95, 0]], "sides": 6},
       {"size": [1.5, 1.05, 0.4], "at": [0, 0, 0], "material": "none"},
-      {"size": [0.5, 0.42, 0.02], "at": [-0.34, 0.58, -0.2], "material": "#4a1110 r1", "radius": 0.008, "turn": [13, 0, 0], "solid": false},
-      {"size": [0.5, 0.42, 0.02], "at": [-0.34, 0.58, 0.2], "material": "#4a1110 r1", "radius": 0.008, "turn": [-13, 0, 0], "solid": false},
-      {"size": [1.14, 0.98, 0.01], "at": [0, 0, 0], "material": "#4a2f1e r0.7", "radius": 0.09, "solid": false, "shape": "tube", "points": [[-0.57, 0.98, 0], [-0.11, 0.98, 0]], "sides": 8},
-      {"size": [0.36, 0.3, 0.035], "at": [-0.34, 0.72, -0.16], "material": "#4a2f1e r0.7", "radius": 0.015, "turn": [20, 0, 0], "solid": false},
-      {"size": [0.36, 0.3, 0.035], "at": [-0.34, 0.72, 0.16], "material": "#4a2f1e r0.7", "radius": 0.015, "turn": [-20, 0, 0], "solid": false},
-      {"size": [0.06, 0.13, 0.06], "at": [-0.51, 1.03, -0.07], "material": "#4a2f1e r0.7", "turn": [-20, 0, 12], "solid": false, "shape": "lathe", "points": [[0.03, 0], [0.026, 0.09], [0, 0.13]], "sides": 8},
-      {"size": [0.06, 0.13, 0.06], "at": [-0.51, 1.03, 0.07], "material": "#4a2f1e r0.7", "turn": [20, 0, 12], "solid": false, "shape": "lathe", "points": [[0.03, 0], [0.026, 0.09], [0, 0.13]], "sides": 8},
-      {"size": [0.06, 0.13, 0.06], "at": [-0.17, 1.03, -0.07], "material": "#4a2f1e r0.7", "turn": [-20, 0, -12], "solid": false, "shape": "lathe", "points": [[0.03, 0], [0.026, 0.09], [0, 0.13]], "sides": 8},
-      {"size": [0.06, 0.13, 0.06], "at": [-0.17, 1.03, 0.07], "material": "#4a2f1e r0.7", "turn": [20, 0, -12], "solid": false, "shape": "lathe", "points": [[0.03, 0], [0.026, 0.09], [0, 0.13]], "sides": 8},
-      {"size": [0.5, 0.42, 0.02], "at": [0.36, 0.58, -0.2], "material": "#5a5648 r1", "radius": 0.008, "turn": [13, 0, 0], "solid": false},
-      {"size": [0.5, 0.42, 0.02], "at": [0.36, 0.58, 0.2], "material": "#5a5648 r1", "radius": 0.008, "turn": [-13, 0, 0], "solid": false},
-      {"size": [1.18, 0.98, 0.01], "at": [0, 0, 0], "material": "#4a2f1e r0.7", "radius": 0.09, "solid": false, "shape": "tube", "points": [[0.13, 0.98, 0], [0.59, 0.98, 0]], "sides": 8},
-      {"size": [0.36, 0.3, 0.035], "at": [0.36, 0.72, -0.16], "material": "#4a2f1e r0.7", "radius": 0.015, "turn": [20, 0, 0], "solid": false},
-      {"size": [0.36, 0.3, 0.035], "at": [0.36, 0.72, 0.16], "material": "#4a2f1e r0.7", "radius": 0.015, "turn": [-20, 0, 0], "solid": false},
-      {"size": [0.06, 0.13, 0.06], "at": [0.19, 1.03, -0.07], "material": "#4a2f1e r0.7", "turn": [-20, 0, 12], "solid": false, "shape": "lathe", "points": [[0.03, 0], [0.026, 0.09], [0, 0.13]], "sides": 8},
-      {"size": [0.06, 0.13, 0.06], "at": [0.19, 1.03, 0.07], "material": "#4a2f1e r0.7", "turn": [20, 0, 12], "solid": false, "shape": "lathe", "points": [[0.03, 0], [0.026, 0.09], [0, 0.13]], "sides": 8},
-      {"size": [0.06, 0.13, 0.06], "at": [0.53, 1.03, -0.07], "material": "#4a2f1e r0.7", "turn": [-20, 0, -12], "solid": false, "shape": "lathe", "points": [[0.03, 0], [0.026, 0.09], [0, 0.13]], "sides": 8},
-      {"size": [0.06, 0.13, 0.06], "at": [0.53, 1.03, 0.07], "material": "#4a2f1e r0.7", "turn": [20, 0, -12], "solid": false, "shape": "lathe", "points": [[0.03, 0], [0.026, 0.09], [0, 0.13]], "sides": 8}
+      {"size": [0.52101, 0.078999, 0.52101], "at": [-0.34, 0.95, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/rome_things/rome_things.glb", "only": "saddle_crimson"},
+      {"size": [0.47185, 0.245724, 0.47185], "at": [-0.34, 0.95, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/rome_things/rome_things.glb", "only": "saddle_crimson__2"},
+      {"size": [0.47805, 0.246613, 0.47805], "at": [-0.34, 0.95, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/rome_things/rome_things.glb", "only": "saddle_crimson__3"},
+      {"size": [0.52101, 0.078999, 0.52101], "at": [0.36, 0.95, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/rome_things/rome_things.glb", "only": "saddle_gray"},
+      {"size": [0.47185, 0.245724, 0.47185], "at": [0.36, 0.95, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/rome_things/rome_things.glb", "only": "saddle_gray__2"},
+      {"size": [0.47805, 0.246613, 0.47805], "at": [0.36, 0.95, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/rome_things/rome_things.glb", "only": "saddle_gray__3"}
     ]}
   }
 }

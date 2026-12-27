@@ -20,7 +20,7 @@ var _station: PropStation
 
 func _ready() -> void:
 	part(Blocks.box_mesh(Vector3(SIZE.x, SIZE.y, 0.012), "#a9824f r0.95"), Vector3(0, 0, 0.006))
-	part(LabPrintsMade.mesh("cork"), Vector3(0, 0, 0.0122))
+	part(LabPrintsMade.mesh("cork"), Vector3(0, 0, 0.0145))
 	for side: float in [-1.0, 1.0]:
 		part(Blocks.rounded_mesh(Vector3(SIZE.x + 0.05, 0.025, 0.024), 0.004, "#b4b1a6 r0.45 m0.3"), Vector3(0, side * (SIZE.y / 2 + 0.0125), 0.012))
 		part(Blocks.rounded_mesh(Vector3(0.025, SIZE.y, 0.024), 0.004, "#b4b1a6 r0.45 m0.3"), Vector3(side * (SIZE.x / 2 + 0.0125), 0, 0.012))
@@ -47,7 +47,7 @@ func _pin_up(entry: Array, index: int) -> Node3D:
 
 ## Later ones lie over earlier ones.
 static func _depth(order: int) -> float:
-	return 0.013 + 0.0012 * order
+	return 0.0158 + 0.0012 * order
 
 
 func _hint() -> String:

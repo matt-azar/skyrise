@@ -41,15 +41,15 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"cathedral_oak": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://art/materials/cathedral_oak.tres",
-"use_external/path": "res://art/materials/cathedral_oak.tres"
-},
 "cathedral_choir_cloth": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://art/materials/cathedral_choir_cloth.tres",
 "use_external/path": "res://art/materials/cathedral_choir_cloth.tres"
+},
+"cathedral_oak": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://art/materials/cathedral_oak.tres",
+"use_external/path": "res://art/materials/cathedral_oak.tres"
 }
 }
 }

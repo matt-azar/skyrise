@@ -54,7 +54,7 @@ func sheet(outline: PackedVector3Array, material: String) -> void:
 			raw[Mesh.ARRAY_INDEX] = PackedInt32Array([0, 1, 2])
 			var mesh := ArrayMesh.new()
 			mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, raw)
-			tool.append_from(mesh, 0, Transform3D.IDENTITY)
+			tool.append_from(Shapes.loose(mesh), 0, Transform3D.IDENTITY)
 
 
 func made() -> ArrayMesh:
@@ -66,7 +66,7 @@ func made() -> ArrayMesh:
 
 
 func _append(mesh: ArrayMesh, at: Transform3D, material: String) -> void:
-	_tool(material).append_from(mesh, 0, at)
+	_tool(material).append_from(Shapes.loose(mesh), 0, at)
 
 
 func _tool(material: String) -> SurfaceTool:

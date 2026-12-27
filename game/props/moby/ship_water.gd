@@ -14,6 +14,15 @@ const FLOES: Array[Vector4] = [
 const PASSAGES: Array[Array] = [
 	[Vector2(17.4, 21.0), Vector2(17.0, -1.0)], [Vector2(-18.6, 0.0), Vector2(-18.9, 20.0)],
 ]
+## Her side at the waterline, from the stern to the stem: along the plan, and out from z 9.4. The water
+## ends just inside her planks, so none of it shows in the hold. As side() in moby_ship_meshes.py has it.
+const HULL: Array[Vector2] = [
+	Vector2(-15.64, 0.0), Vector2(-15.64, 2.41), Vector2(-15.25, 2.86), Vector2(-14.8, 3.32), Vector2(-14.3, 3.71), Vector2(-13.75, 3.96), Vector2(-13.0, 4.11), Vector2(8.0, 4.11),
+	Vector2(9.01, 4.09), Vector2(9.98, 3.95), Vector2(10.92, 3.67), Vector2(11.65, 3.34), Vector2(12.29, 2.94), Vector2(12.83, 2.51), Vector2(13.28, 2.04), Vector2(13.64, 1.53),
+	Vector2(13.87, 1.09), Vector2(14.0, 0.69), Vector2(14.08, 0.31), Vector2(14.09, 0.0),
+]
+const INSIDE := 0.07 # How far in from there the water ends
+const KEEL := 9.4
 const LOOK_EVERY := 40.0
 const ODDS := 0.04
 const PASS_SECONDS := 17.0
@@ -29,12 +38,7 @@ func _ready() -> void:
 	_paint.shader = preload("res://game/props/moby/ship_water.gdshader")
 	_paint.set_shader_parameter(&"ripples", load("res://art/textures/moby_ship/ripples.jpg"))
 	_paint.set_shader_parameter(&"sky", load("res://art/textures/moby_ship/sky.jpg"))
-	var sheet := PlaneMesh.new()
-	sheet.size = SIZE
-	sheet.subdivide_width = 60
-	sheet.subdivide_depth = 16
-	sheet.material = _paint
-	part(sheet, Vector3(0, -1.2, 9.7 - position.z)).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	part(_make_sheet(), Vector3(0, -1.2, KEEL - position.z)).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var ice := ShaderMaterial.new()
 	ice.shader = preload("res://game/props/moby/ship_floe.gdshader")
 	ice.set_shader_parameter(&"snow", load("res://art/textures/moby_snow/color.jpg"))
@@ -49,6 +53,41 @@ func _ready() -> void:
 	watch.timeout.connect(_maybe)
 	add_child(watch)
 	FloorManager.when_complete(light_lamps)
+
+
+## The basin with her shape cut out of it: two halves that meet beyond her bow and stern, and
+## leave her side between them.
+func _make_sheet() -> ArrayMesh:
+	const ACROSS := 6
+	var along: Array[Vector2] = []
+	for i: int in 9:
+		along.append(Vector2(lerpf(-SIZE.x / 2.0, HULL[0].x, i / 8.0), 0))
+	for i: int in range(1, HULL.size()):
+		var steps := ceili((HULL[i].x - HULL[i - 1].x) / 0.7)
+		for k: int in range(1, maxi(steps, 1) + 1):
+			var at := HULL[i - 1].lerp(HULL[i], float(k) / maxi(steps, 1))
+			along.append(Vector2(at.x, maxf(at.y - INSIDE, 0.0)))
+	for i: int in range(1, 11):
+		along.append(Vector2(lerpf(HULL[-1].x, SIZE.x / 2.0, i / 10.0), 0))
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for side: float in [-1.0, 1.0]:
+		var edge := side * SIZE.y / 2.0 + 9.7 - KEEL
+		var first := along.size() * (ACROSS + 1) * (0 if side < 0.0 else 1)
+		for at: Vector2 in along:
+			for k: int in ACROSS + 1:
+				tool.set_normal(Vector3.UP)
+				tool.add_vertex(Vector3(at.x, 0, lerpf(at.y * side, edge, float(k) / ACROSS)))
+		for i: int in along.size() - 1:
+			for k: int in ACROSS:
+				var a := first + i * (ACROSS + 1) + k
+				var corners: Array[int] = [a, a + ACROSS + 1, a + ACROSS + 2, a, a + ACROSS + 2, a + 1]
+				if side < 0.0:
+					corners.reverse()
+				for corner: int in corners:
+					tool.add_index(corner)
+	tool.set_material(_paint)
+	return tool.commit()
 
 
 ## Tells the water which lamps burn, so that it can mirror them.

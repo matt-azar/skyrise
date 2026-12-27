@@ -15,6 +15,8 @@ const BOOSTER := 0.47 * TIMES + 0.32
 const GOLD := "#a88f58 r0.35 m1"
 const PAPER := "#e6e8e0 r0.45"
 const LEAN_SECONDS := 1.3
+const PEAR_TIMES := 2.94
+const MOST_BITES := 5 ## As many as there are bitten pears.
 
 ## The floor's own light is out, and the lamp is on instead.
 var dark := false
@@ -26,7 +28,7 @@ var _lamp: Node3D
 var _lamp_light: OmniLight3D
 var _floor: MeshInstance3D
 var _unlit: ShaderMaterial
-var _pear: Node3D
+var _pear: MeshInstance3D
 var _bites := 0
 var _player_held: Player
 
@@ -76,7 +78,8 @@ func _set_table() -> void:
 	var edge := at + Vector3(0, TABLE_TOP, 0)
 	WhiteRoomCopy.looks(self, "wr_attempts_big_spoon", edge + Vector3(1.05, 0, -0.72), -14.0)
 	WhiteRoomCopy.looks(self, "wr_attempts_big_glass", edge + Vector3(0.86, 0, 0.62))
-	_pear = WhiteRoomCopy.looks(self, "wr_attempts_big_pear", edge + Vector3(1.08, 0, 0.02), 35.0)
+	_pear = part(WhiteRoomMeshes.made("pear"), edge + Vector3(1.08, 0, 0.02))
+	_pear.scale = Vector3.ONE * PEAR_TIMES
 	handle("Lift the spoon", Vector3(0.16, 0.08, 0.6), edge + Vector3(1.05, 0.04, -0.72), func(_player: Player) -> void:
 		sound("white_room_attempts_spoon", edge + Vector3(1.05, 0, -0.72), -5.0)
 		Captions.say(self, "You can lift one end of it."))
@@ -101,23 +104,18 @@ func _set_chair() -> void:
 
 
 func _bite(_player: Player) -> void:
-	_bites += 1
 	sound("bite", _pear.position, -3.0, 0.75)
-	var skin := ball(0.028, _pear.position + Vector3(0.112 - 0.012 * (_bites % 3), 0.1 + 0.04 * (_bites % 4), 0.05 * ((_bites % 5) - 2) / 2.0), "#f2eccb r0.7")
-	skin.scale = Vector3(0.5, 1, 1)
+	_bites = mini(_bites + 1, MOST_BITES)
+	_pear.mesh = WhiteRoomMeshes.made("pear_%d" % _bites)
 
 
 ## The handle of a door that is not there.
 func _make_handle(at: Vector3) -> void:
 	var whole := pivot(at)
 	whole.rotation.y = -PI / 2.0
-	rounded(Vector3(0.26, 0.95, 0.04), 0.018, Vector3(0, 1.98, 0.02), PAPER, whole)
-	rounded(Vector3(0.21, 0.9, 0.04), 0.018, Vector3(0, 1.98, 0.03), GOLD, whole)
-	rounded(Vector3(0.07, 0.12, 0.05), 0.02, Vector3(0, 1.68, 0.03), "#22262a r0.6", whole) # The keyhole.
-	_lever = pivot(Vector3(0, 2.12, 0.05), whole)
-	part(Shapes.sphere(Vector3(0.17, 0.17, 0.08), Blocks.material(GOLD)), Vector3.ZERO, _lever)
-	tube([Vector3(0, 0, 0), Vector3(0, 0, 0.12), Vector3(0.03, 0, 0.16), Vector3(0.1, 0.012, 0.17), Vector3(0.24, 0.01, 0.17), Vector3(0.34, -0.02, 0.17), Vector3(0.38, -0.05, 0.17)], 0.032, GOLD, _lever)
-	ball(0.042, Vector3(0.38, -0.05, 0.17), GOLD, _lever)
+	part(WhiteRoomMeshes.made("plate"), Vector3(0, 1.98, 0), whole)
+	_lever = pivot(Vector3(0, 2.12, 0.047), whole)
+	part(WhiteRoomMeshes.made("lever"), Vector3.ZERO, _lever)
 	handle("Turn the handle, with both hands", Vector3(0.6, 0.5, 0.26), Vector3(0.12, 2.08, 0.13), _turn_handle, whole)
 
 
@@ -155,7 +153,7 @@ func _make_switch(at: Vector3) -> void:
 	_rocker = pivot(Vector3(0, 1.25, 0.04), whole)
 	rounded(Vector3(0.46, 0.8, 0.14), 0.03, Vector3.ZERO, "#f0f1ee r0.35", _rocker)
 	for side: float in [-1.0, 1.0]:
-		ball(0.035, Vector3(0, side * 0.63 + 1.25 - 0.0, 0.045), GOLD, whole).scale = Vector3(1, 1, 0.4)
+		part(WhiteRoomMeshes.made("screw"), Vector3(0, side * 0.485 + 1.25, 0.05), whole)
 	handle("Lean on the switch", Vector3(0.5, 0.84, 0.2), Vector3(0, 1.25, 0.1), _lean, whole)
 
 

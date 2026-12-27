@@ -3,6 +3,8 @@ class_name MoonSurfaceKit
 
 const ART := "res://art/textures/moon/"
 const OWN := "res://art/textures/moon_surface/"
+const SKINS := "res://art/textures/moon_outside/"
+const MODELS := "res://art/models/moon_outside/"
 
 static var _looks: Dictionary[String, ShaderMaterial] = {}
 
@@ -18,6 +20,8 @@ static func paint(dark := false, dusty := 0.0, foot := 0.0) -> ShaderMaterial:
 		made.set_shader_parameter(&"dusty", dusty)
 		made.set_shader_parameter(&"foot", foot)
 		made.set_shader_parameter(&"detail", load(ART + "detail.png"))
+		for skin: String in ["panel", "quilt", "foil", "ribbed", "worn"]:
+			made.set_shader_parameter(skin, load(SKINS + skin + ".webp"))
 		_looks[key] = made
 	return _looks[key]
 
@@ -27,7 +31,7 @@ static func look(shader: String, values := {}) -> ShaderMaterial:
 	var key := shader + str(values)
 	if not _looks.has(key):
 		var made := ShaderMaterial.new()
-		made.shader = load("res://game/props/moon/surface_%s.gdshader" % shader)
+		made.shader = load("res://game/props/moon/rock.gdshader" if shader == "rock" else "res://game/props/moon/surface_%s.gdshader" % shader)
 		made.set_shader_parameter(&"near_map", load(ART + "near.png"))
 		made.set_shader_parameter(&"detail", load(ART + "detail.png"))
 		made.set_shader_parameter(&"middle", MoonBase.middle)
@@ -48,29 +52,69 @@ static func forget() -> void:
 	_looks.clear()
 
 
+## The words painted on what tools/moon/models makes.
+static func stencil() -> ShaderMaterial:
+	return look("words", {&"stencil": load(SKINS + "stencil.webp")})
+
+
+## The meshes of one of the files in MODELS, by the names of their nodes.
+static func meshes(file: String) -> Dictionary[String, Mesh]:
+	var found: Dictionary[String, Mesh] = {}
+	var scene := (load(MODELS + file + ".glb") as PackedScene).instantiate()
+	for node: Node in scene.find_children("*", "MeshInstance3D", true, false):
+		found[String(node.name)] = (node as MeshInstance3D).mesh
+	scene.free()
+	return found
+
+
+## A mesh of tools/moon/models with its paint on.
+static func show_painted(prop: Prop, mesh: Mesh, with: Material, at := Vector3.ZERO, parent: Node3D = null) -> MeshInstance3D:
+	var node := show_mesh(prop, mesh, at, parent)
+	node.material_override = with
+	return node
+
+
+## One mesh in many places, drawn at once.
+static func show_many(prop: Prop, mesh: Mesh, with: Material, spots: Array[Transform3D], reach := 0.0) -> MultiMeshInstance3D:
+	var many := MultiMesh.new()
+	many.transform_format = MultiMesh.TRANSFORM_3D
+	many.mesh = mesh
+	many.instance_count = spots.size()
+	for i: int in spots.size():
+		many.set_instance_transform(i, spots[i])
+	var shown := MultiMeshInstance3D.new()
+	shown.multimesh = many
+	shown.material_override = with
+	shown.layers = City.OUTDOORS
+	shown.visibility_range_end = reach
+	prop.add_child(shown)
+	return shown
+
+
 static func show_mesh(prop: Prop, mesh: Mesh, at := Vector3.ZERO, parent: Node3D = null) -> MeshInstance3D:
 	var node := prop.part(mesh, at, parent if parent != null else prop)
 	node.visibility_range_end = 0.0
 	return node
 
 
-## Something solid with the form of a mesh, for what doesn't move.
+## Something solid with the form of a mesh, for what doesn't move. A large one is cut in pieces.
 static func solid(prop: Prop, mesh: Mesh, at := Transform3D.IDENTITY) -> void:
-	var shape := CollisionShape3D.new()
-	var form := ConcavePolygonShape3D.new()
-	form.backface_collision = true
+	const MOST := 9000 * 3
 	var arrays := Shapes.arrays_of(mesh)
-	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
-	if arrays[Mesh.ARRAY_INDEX] == null:
-		form.set_faces(points)
-	else:
-		var faces := PackedVector3Array()
+	var faces: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	if arrays[Mesh.ARRAY_INDEX] != null:
+		var points := faces
+		faces = PackedVector3Array()
 		for i: int in arrays[Mesh.ARRAY_INDEX] as PackedInt32Array:
 			faces.append(points[i])
-		form.set_faces(faces)
-	shape.shape = form
-	shape.transform = at
-	prop.add_child(shape)
+	for from: int in range(0, faces.size(), MOST):
+		var shape := CollisionShape3D.new()
+		var form := ConcavePolygonShape3D.new()
+		form.backface_collision = true
+		form.set_faces(faces.slice(from, from + MOST))
+		shape.shape = form
+		shape.transform = at
+		prop.add_child(shape)
 
 
 ## Runs `action` once the player comes within `reach`, looking twice a second.
@@ -106,26 +150,6 @@ static func over_radio(prop: Prop, id: String, volume_db := 0.0) -> AudioStreamP
 	speaker.volume_db = volume_db
 	prop.add_child(speaker)
 	return speaker
-
-
-## A folding chair of aluminum tube with a webbed seat, 0.45 high at the front. It faces +Z.
-static func folding_chair(shape: MoonSurfaceShape, webbing: String, other: String) -> void:
-	const TUBE := "#b9bec0 r0.3 m0.6"
-	for side: float in [-0.27, 0.27]:
-		shape.tube([Vector3(side, 0.012, 0.24), Vector3(side, 0.43, -0.2), Vector3(side, 0.46, -0.22), Vector3(side * 0.96, 0.92, -0.36)], 0.013, TUBE)
-		shape.tube([Vector3(side * 1.08, 0.012, -0.27), Vector3(side * 1.08, 0.42, 0.22), Vector3(side * 1.08, 0.455, 0.25)], 0.013, TUBE)
-		shape.tube([Vector3(side, 0.62, -0.27), Vector3(side * 1.06, 0.64, 0.2), Vector3(side * 1.08, 0.44, 0.245)], 0.011, TUBE)
-		shape.rounded(Vector3(0.05, 0.022, 0.3), 0.01, Vector3(side * 1.05, 0.655, 0.03), "#e9ebe5 r0.6")
-	for bar: Vector3 in [Vector3(0, 0.45, 0.25), Vector3(0, 0.44, -0.21), Vector3(0, 0.92, -0.36), Vector3(0, 0.03, 0.225), Vector3(0, 0.03, -0.255)]:
-		shape.tube([Vector3(-0.28, bar.y, bar.z), Vector3(0.28, bar.y, bar.z)], 0.012, TUBE)
-	for i: int in 6:
-		var x := -0.22 + 0.088 * i
-		var paint := webbing if i % 2 == 0 else other
-		shape.box(Vector3(0.066, 0.008, 0.47), Vector3(x, 0.448, 0.02), paint)
-		shape.box(Vector3(0.066, 0.44, 0.008), Vector3(x, 0.7, -0.285), paint, Vector3(-17, 0, 0))
-	for i: int in 4:
-		shape.box(Vector3(0.53, 0.008, 0.066), Vector3(0, 0.452, -0.13 + 0.1 * i), webbing if i % 2 == 1 else other)
-		shape.box(Vector3(0.53, 0.066, 0.008), Vector3(0, 0.56 + 0.095 * i, -0.236 - 0.029 * i), webbing if i % 2 == 0 else other, Vector3(-17, 0, 0))
 
 
 ## Somewhere to sit, facing `yaw` from the prop's front.

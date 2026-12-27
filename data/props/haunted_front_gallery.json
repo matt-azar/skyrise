@@ -87,42 +87,16 @@
       {"size": [0.12, 0.012, 0.02], "at": [0.12, 0.83, -0.05], "material": "#b89a4a r0.6", "solid": false}
     ]},
     "haunted_front_gallery_crate": {"merge": true, "seats": [{"at": [0, 0.475, 0], "size": [0.45, 0.7, 0.42]}], "boxes": [
-      {"size": [0.44, 0.46, 0.4], "at": [0, 0, 0], "material": "#3f3526 r1"},
-      {"size": [0.47, 0.138, 0.012], "at": [0, 0.005, -0.206], "material": "haunted_boards", "solid": false},
-      {"size": [0.47, 0.138, 0.012], "at": [0, 0.005, 0.206], "material": "haunted_boards", "solid": false},
-      {"size": [0.012, 0.138, 0.42], "at": [-0.228, 0.005, 0], "material": "haunted_boards", "solid": false},
-      {"size": [0.012, 0.138, 0.42], "at": [0.228, 0.005, 0], "material": "haunted_boards", "solid": false},
-      {"size": [0.47, 0.138, 0.012], "at": [0, 0.1614, -0.206], "material": "haunted_boards", "solid": false},
-      {"size": [0.47, 0.138, 0.012], "at": [0, 0.1614, 0.206], "material": "haunted_boards", "solid": false},
-      {"size": [0.012, 0.138, 0.42], "at": [-0.228, 0.1614, 0], "material": "haunted_boards", "solid": false},
-      {"size": [0.012, 0.138, 0.42], "at": [0.228, 0.1614, 0], "material": "haunted_boards", "solid": false},
-      {"size": [0.47, 0.138, 0.012], "at": [0, 0.3178, -0.206], "material": "haunted_boards", "solid": false},
-      {"size": [0.47, 0.138, 0.012], "at": [0, 0.3178, 0.206], "material": "haunted_boards", "solid": false},
-      {"size": [0.012, 0.138, 0.42], "at": [-0.228, 0.3178, 0], "material": "haunted_boards", "solid": false},
-      {"size": [0.012, 0.138, 0.42], "at": [0.228, 0.3178, 0], "material": "haunted_boards", "solid": false},
-      {"size": [0.11, 0.014, 0.43], "at": [-0.1785, 0.46, 0], "material": "haunted_boards", "solid": false},
-      {"size": [0.11, 0.014, 0.43], "at": [-0.0595, 0.46, 0], "material": "haunted_boards", "solid": false},
-      {"size": [0.11, 0.014, 0.43], "at": [0.0595, 0.46, 0], "material": "haunted_boards", "solid": false},
-      {"size": [0.11, 0.014, 0.43], "at": [0.1785, 0.46, 0], "material": "haunted_boards", "solid": false}
+      {"size": [0.44, 0.46, 0.4], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.43666, 0.4503, 0.38272], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "crate_dark", "fit": [0.46953, 0.5925, 0.49704]},
+      {"size": [0.47, 0.474, 0.41801], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "crate_dark__2", "fit": [0.46953, 0.5925, 0.49704]},
+      {"size": [0.43621, 0.3478, 0.42], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "crate_dark__3", "fit": [0.46953, 0.5925, 0.49704]}
     ]},
     "haunted_front_gallery_crate_low": {"merge": true, "boxes": [
-      {"size": [0.44, 0.34, 0.4], "at": [0, 0, 0], "material": "#3f3526 r1"},
-      {"size": [0.47, 0.102, 0.012], "at": [0, 0.005, -0.206], "material": "haunted_boards", "solid": false},
-      {"size": [0.47, 0.102, 0.012], "at": [0, 0.005, 0.206], "material": "haunted_boards", "solid": false},
-      {"size": [0.012, 0.102, 0.42], "at": [-0.228, 0.005, 0], "material": "haunted_boards", "solid": false},
-      {"size": [0.012, 0.102, 0.42], "at": [0.228, 0.005, 0], "material": "haunted_boards", "solid": false},
-      {"size": [0.47, 0.102, 0.012], "at": [0, 0.1206, -0.206], "material": "haunted_boards", "solid": false},
-      {"size": [0.47, 0.102, 0.012], "at": [0, 0.1206, 0.206], "material": "haunted_boards", "solid": false},
-      {"size": [0.012, 0.102, 0.42], "at": [-0.228, 0.1206, 0], "material": "haunted_boards", "solid": false},
-      {"size": [0.012, 0.102, 0.42], "at": [0.228, 0.1206, 0], "material": "haunted_boards", "solid": false},
-      {"size": [0.47, 0.102, 0.012], "at": [0, 0.2362, -0.206], "material": "haunted_boards", "solid": false},
-      {"size": [0.47, 0.102, 0.012], "at": [0, 0.2362, 0.206], "material": "haunted_boards", "solid": false},
-      {"size": [0.012, 0.102, 0.42], "at": [-0.228, 0.2362, 0], "material": "haunted_boards", "solid": false},
-      {"size": [0.012, 0.102, 0.42], "at": [0.228, 0.2362, 0], "material": "haunted_boards", "solid": false},
-      {"size": [0.11, 0.014, 0.43], "at": [-0.1785, 0.34, 0], "material": "haunted_boards", "solid": false},
-      {"size": [0.11, 0.014, 0.43], "at": [-0.0595, 0.34, 0], "material": "haunted_boards", "solid": false},
-      {"size": [0.11, 0.014, 0.43], "at": [0.0595, 0.34, 0], "material": "haunted_boards", "solid": false},
-      {"size": [0.11, 0.014, 0.43], "at": [0.1785, 0.34, 0], "material": "haunted_boards", "solid": false}
+      {"size": [0.44, 0.34, 0.4], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.43666, 0.3363, 0.38272], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "crate_dark", "fit": [0.46953, 0.4425, 0.49704]},
+      {"size": [0.47, 0.354, 0.41801], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "crate_dark__2", "fit": [0.46953, 0.4425, 0.49704]},
+      {"size": [0.43621, 0.25975, 0.42], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "crate_dark__3", "fit": [0.46953, 0.4425, 0.49704]}
     ]},
     "haunted_front_gallery_hoist": {"merge": true, "script": "res://game/props/haunted/front/front_hoist.gd", "boxes": [
       {"size": [0.09, 2.5, 0.09], "at": [0, 0, 0], "material": "#6d6250 r0.9"},
@@ -142,8 +116,9 @@
       {"size": [0.004, 0.003, 0.2], "at": [0, 0.0125, 0], "material": "#c03020 r1", "solid": false}
     ]},
     "haunted_front_gallery_hat": {"merge": true, "script": "res://game/props/haunted/front/front_say.gd", "boxes": [
-      {"size": [0.32, 0.145, 0.32], "at": [0, 0, 0], "material": "#5a4028 r0.5", "solid": false, "shape": "lathe", "points": [[0, 0], [0.155, 0], [0.16, 0.008], [0.125, 0.02], [0.122, 0.05], [0.105, 0.1], [0.06, 0.135], [0, 0.145]]},
-      {"size": [0.022, 0.012, 0.23], "at": [0, 0.128, 0], "material": "#4a3420 r0.5", "radius": 0.005, "solid": false}
+      {"size": [0.33491, 0.162184, 0.33491], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/evening_things/evening_things.glb", "only": "hard_hat"},
+      {"size": [0.27197, 0.025897, 0.27197], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/evening_things/evening_things.glb", "only": "hard_hat__2"},
+      {"size": [0.21391, 0.07323, 0.21391], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/evening_things/evening_things.glb", "only": "hard_hat__3"}
     ]},
     "haunted_front_gallery_rivets": {"merge": true, "script": "res://game/props/haunted/front/front_say.gd", "boxes": [
       {"size": [0.272, 0.245, 0.272], "at": [0, 0, 0], "material": "#4a4644 r0.6 m0.6", "solid": false, "shape": "lathe", "points": [[0, 0], [0.1, 0], [0.13, 0.24], [0.136, 0.245], [0.126, 0.24], [0.115, 0.17], [0, 0.17]]},

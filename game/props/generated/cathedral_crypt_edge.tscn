@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from a2deabc21dbd9ca063026e132f3c68bb as 4a22ec3df4c07a9be163d7a14f02da13
+; built from d5a5be393d0e0e3c6f88df0c099a1131 as 4a22ec3df4c07a9be163d7a14f02da13
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral_crypt/edge.glb" id="ext_1"]
 

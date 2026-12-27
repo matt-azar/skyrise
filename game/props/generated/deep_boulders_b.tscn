@@ -1,0 +1,29 @@
+[gd_scene format=3]
+; built from 223844f3c58d54bf689592f2fd859d22 as 1e7fa7bc558c8019b08a749aafd116b2
+
+[ext_resource type="PackedScene" path="res://art/models/deep_stone/boulders_b.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.1, 0.5, 0.6)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.5, 0.4, 0.5)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.4, 0.3, 0.4)
+
+[node name="DeepBouldersB" type="StaticBody3D" unique_id=1591487892]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.25, -0.05)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.2, 0.3)
+shape = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72, 0.15, 0.22)
+shape = SubResource("box_3")
+
+[node name="BouldersB3" parent="." unique_id=291579895 instance=ExtResource("ext_1")]

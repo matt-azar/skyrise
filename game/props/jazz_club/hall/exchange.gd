@@ -1,13 +1,14 @@
 class_name LullHallExchange
 extends Prop
-## The board behind the hostess stand: a lamp for each table's telephone. It also puts calls
-## through to the player now and then, and carries the hall's one live table light to whichever
+## The board behind the hostess stand: a lamp for each table's telephone. It keeps
+## the calls that wait for the player, and carries the hall's one live table light to whichever
 ## lit lamp is nearest.
 
 const GROUP := &"jazz_hall_exchange"
 const CALLERS: Array[String] = ["call_bar", "call_dolly", "call_gus"]
-const QUIET_SECONDS := 600.0
-const NEAR := 2.4
+const RAID := "call_raid"
+const WARNING := 5.0 # Seconds from the lever to the call about it, when the lights are up.
+const EARSHOT := 14.0 # The lever is at the bar, some way from the tables.
 const LIGHT := 0.9
 
 var _lamps: Array[MeshInstance3D] = []
@@ -15,8 +16,7 @@ var _tables: Array[LullHallTable] = []
 var _light: OmniLight3D
 var _at: LullHallTable
 var _greeted := false
-var _until_call := QUIET_SECONDS * 0.4
-var _heard: Array[String] = []
+var _apart: Dictionary = {} # Stands in for the club's memory where there is no club.
 
 
 static func of(node: Node) -> LullHallExchange:
@@ -36,11 +36,16 @@ func _ready() -> void:
 	var watch := Timer.new()
 	watch.wait_time = 0.25
 	watch.autostart = true
-	watch.timeout.connect(_look.bind(0.25))
+	watch.timeout.connect(_look)
 	add_child(watch)
 	FloorManager.when_complete(func() -> void:
 		for node: Node in get_tree().get_nodes_in_group(LullHallTable.GROUP):
 			_tables.append(node as LullHallTable))
+	var club := Lull.of(self)
+	if club != null:
+		club.raided.connect(func(hiding: bool) -> void:
+			if hiding and club._throwing: # Not when a save is loaded.
+				get_tree().create_timer(WARNING, false).timeout.connect(_warn))
 
 
 ## True the first time somebody picks up, when the operator explains herself.
@@ -54,23 +59,43 @@ func show_call(number: int, on: bool) -> void:
 	_lamps[number - 1].material_override = Blocks.material(LullHallTable.JEWEL_ON) if on else null
 
 
-## Rings the table nearest the player, with a caller they haven't heard yet.
-func call_player() -> void:
-	var nearest := _nearest(false)
-	if nearest == null:
-		return
+## Who waits on the line for whoever picks up, or "". Each says it once.
+func next_caller(hiding: bool) -> String:
+	var heard := _heard()
+	var waits: Array[String] = CALLERS
+	if hiding:
+		waits = [RAID]
+	for line: String in waits:
+		if not heard.has(line):
+			heard.append(line)
+			return line
+	return ""
+
+
+func note_heard(line: String) -> void:
+	if not _heard().has(line):
+		_heard().append(line)
+
+
+func _heard() -> Array:
 	var club := Lull.of(self)
-	if club != null and club.hiding:
-		nearest.ring("call_raid")
+	var memory := club.memory if club != null else _apart
+	if not memory.has("hall_calls"):
+		memory["hall_calls"] = []
+	return memory["hall_calls"]
+
+
+## The first time the player hides the club, the nearest telephone rings.
+func _warn() -> void:
+	var club := Lull.of(self)
+	var nearest := _nearest(false, EARSHOT)
+	if club == null or not club.hiding or nearest == null or _heard().has(RAID) or club.memory.has("hall_raid_rang"):
 		return
-	if _heard.size() >= CALLERS.size():
-		_heard.clear()
-	var line: String = CALLERS.filter(func(one: String) -> bool: return not _heard.has(one)).pick_random()
-	_heard.append(line)
-	nearest.ring(line, 6)
+	club.memory["hall_raid_rang"] = true
+	nearest.ring(RAID)
 
 
-func _look(delta: float) -> void:
+func _look() -> void:
 	var player := _player()
 	if player == null:
 		return
@@ -87,19 +112,12 @@ func _look(delta: float) -> void:
 				_light.global_position = nearest.to_global(LullHallTable.LAMP_AT + Vector3(0, 0.16, 0))
 				_light.visible = true)
 			tween.tween_property(_light, "light_energy", LIGHT, 0.25)
-	_until_call -= delta
-	if _until_call > 0.0 or player.station != null:
-		return
-	var close := _nearest(false)
-	if close != null and close.global_position.distance_to(player.global_position) < NEAR:
-		_until_call = QUIET_SECONDS * randf_range(0.8, 1.6)
-		call_player()
 
 
-func _nearest(only_lit: bool) -> LullHallTable:
+func _nearest(only_lit: bool, within := 9.0) -> LullHallTable:
 	var player := _player()
 	var best: LullHallTable = null
-	var least := 9.0
+	var least := within
 	for table: LullHallTable in _tables:
 		if player == null or (only_lit and not table.shines()):
 			continue

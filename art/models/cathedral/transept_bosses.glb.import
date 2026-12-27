@@ -46,6 +46,11 @@ _subresources={
 "use_external/fallback_path": "res://art/materials/cathedral_carved_loose.tres",
 "use_external/path": "res://art/materials/cathedral_carved_loose.tres"
 },
+"cathedral_iron": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://art/materials/cathedral_iron.tres",
+"use_external/path": "res://art/materials/cathedral_iron.tres"
+},
 "cathedral_transept_boss_blue": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://art/materials/cathedral_transept_boss_blue.tres",
@@ -56,30 +61,25 @@ _subresources={
 "use_external/fallback_path": "res://art/materials/cathedral_transept_boss_gilt.tres",
 "use_external/path": "res://art/materials/cathedral_transept_boss_gilt.tres"
 },
+"cathedral_transept_boss_green": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://art/materials/cathedral_transept_boss_green.tres",
+"use_external/path": "res://art/materials/cathedral_transept_boss_green.tres"
+},
 "cathedral_transept_boss_sea": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://art/materials/cathedral_transept_boss_sea.tres",
 "use_external/path": "res://art/materials/cathedral_transept_boss_sea.tres"
-},
-"cathedral_transept_boss_wood": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://art/materials/cathedral_transept_boss_wood.tres",
-"use_external/path": "res://art/materials/cathedral_transept_boss_wood.tres"
 },
 "cathedral_transept_boss_silver": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://art/materials/cathedral_transept_boss_silver.tres",
 "use_external/path": "res://art/materials/cathedral_transept_boss_silver.tres"
 },
-"cathedral_transept_boss_green": {
+"cathedral_transept_boss_wood": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://art/materials/cathedral_transept_boss_green.tres",
-"use_external/path": "res://art/materials/cathedral_transept_boss_green.tres"
-},
-"cathedral_iron": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://art/materials/cathedral_iron.tres",
-"use_external/path": "res://art/materials/cathedral_iron.tres"
+"use_external/fallback_path": "res://art/materials/cathedral_transept_boss_wood.tres",
+"use_external/path": "res://art/materials/cathedral_transept_boss_wood.tres"
 }
 }
 }

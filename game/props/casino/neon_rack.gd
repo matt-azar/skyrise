@@ -31,15 +31,7 @@ func _ready() -> void:
 			return
 		var item := Held.new(StringName(CasinoNeonOldSign.SPARE), "Transformer", Vector3(0.34, 0.36, 0.2))
 		item.mass = 12.0
-		var body := MeshInstance3D.new()
-		body.mesh = Blocks.rounded_mesh(Vector3(0.34, 0.32, 0.2), 0.02, "#30363c r0.5 m0.3")
-		body.position.y = 0.16
-		item.add_child(body)
-		for x: float in [-0.11, 0.11]:
-			var knob := MeshInstance3D.new()
-			knob.mesh = Blocks.cylinder_mesh(Vector3(0.05, 0.07, 0.05), "#d9d2c0 r0.3")
-			knob.position = Vector3(x, 0.35, 0)
-			item.add_child(knob)
+		MadeModel.add(item, CasinoNeonOldSign.FIXTURES, "transformer")
 		item.pose = Transform3D(Basis(Vector3.UP, -0.3), Vector3(0.12, -0.52, -0.62))
 		Hands.of(player).take(item)
 		sound("casino_neon_heave", IRON_AT))

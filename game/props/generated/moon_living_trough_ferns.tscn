@@ -1,0 +1,47 @@
+[gd_scene format=3]
+; built from e9acb4c363fb2c48aa5f1ad2cd91adcd as 1c1641558a79ccfcf34c2595d2082f3c
+
+[ext_resource type="PackedScene" path="res://art/models/fern_02/fern_02.gltf" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/moon_living/trough.glb" id="ext_2"]
+[ext_resource type="PackedScene" path="res://art/models/plant_aspidistra/plant_aspidistra.gltf" id="ext_3"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.9, 0.8, 0.36)
+
+[node name="MoonLivingTroughFerns" type="StaticBody3D" unique_id=837548813]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("box_1")
+
+[node name="Trough1" parent="." unique_id=347177260 instance=ExtResource("ext_2")]
+
+[node name="Fern022" parent="." unique_id=1088462945 instance=ExtResource("ext_1")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -0.6, 0.76, 0)
+
+[node name="fern_02_c" parent="Fern022" index="1" unique_id=1157342049]
+visible = false
+
+[node name="fern_02_a" parent="Fern022" index="2" unique_id=1157342047]
+visible = false
+
+[node name="fern_02_d" parent="Fern022" index="3" unique_id=1157342050]
+visible = false
+
+[node name="PlantAspidistra3" parent="." unique_id=631062664 instance=ExtResource("ext_3")]
+transform = Transform3D(-0.6, 0, -5.2453668e-08, 0, 0.6, 0, 5.2453668e-08, 0, -0.6, 0.05, 0.75, 0)
+
+[node name="Fern024" parent="." unique_id=1088462947 instance=ExtResource("ext_1")]
+transform = Transform3D(-0.121553734, 0, 0.6893654, 0, 0.7, 0, -0.6893654, 0, -0.121553734, 0.62, 0.76, 0)
+
+[node name="fern_02_c" parent="Fern024" index="1" unique_id=1337265635]
+visible = false
+
+[node name="fern_02_a" parent="Fern024" index="2" unique_id=1337265633]
+visible = false
+
+[node name="fern_02_d" parent="Fern024" index="3" unique_id=1337265636]
+visible = false
+
+[editable path="Fern022"]
+[editable path="Fern024"]

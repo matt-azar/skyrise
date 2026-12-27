@@ -4,6 +4,8 @@ extends Node3D
 ## player's sight, their breath, and the bubbles it leaves.
 
 const NEAR := 0.1 ## How far before the eyes the port is.
+const SECONDS := 0.5 ## For the helmet to go over the head, or off it.
+const OPENING := Vector2(0.985, 0.975) ## How much of the view the port leaves free.
 const EXHALE := 2.35 ## Seconds into the breathing sound.
 const BUBBLES := 18
 const RISES := 3.0 ## Seconds a bubble lasts.
@@ -13,6 +15,8 @@ var chosen := false
 var on := false
 
 var _port: MeshInstance3D
+var _metal: ShaderMaterial
+var _lifted := 1.0 # 0 while the helmet is down, 1 once it is off
 var _shape := Vector2.ZERO
 var _breath: AudioStreamPlayer
 var _bubbles: MultiMeshInstance3D
@@ -23,16 +27,11 @@ var _before := 0.0
 
 
 func _ready() -> void:
-	var metal := StandardMaterial3D.new()
-	metal.albedo_color = Color("8a6231")
-	metal.metallic = 0.55
-	metal.roughness = 0.42
-	metal.emission_enabled = true
-	metal.emission = Color("120c05")
-	metal.cull_mode = BaseMaterial3D.CULL_DISABLED
-	metal.disable_fog = true
+	_metal = ShaderMaterial.new()
+	_metal.shader = preload("res://game/props/moby/deep_port.gdshader")
+	_metal.set_shader_parameter(&"grain", load(MobyDeep.GRAIN))
 	_port = MeshInstance3D.new()
-	_port.material_override = metal
+	_port.material_override = _metal
 	_port.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_port.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	_port.hide()
@@ -66,8 +65,6 @@ func wear(now: bool) -> void:
 	Sounds.play(self, "moby_deep_dress", Vector3.ZERO, -8.0)
 	get_tree().call_group(MobyDeepRack.GROUP, &"show_dresses", on)
 	if on:
-		_port.position.y = 0.32
-		_port.show()
 		set_process(true)
 	else:
 		chosen = false
@@ -90,42 +87,95 @@ func _process(delta: float) -> void:
 		return
 	var camera := player.camera
 	global_transform = camera.global_transform
-	_port.position.y = move_toward(_port.position.y, 0.0 if on else 0.32, delta * 0.7)
-	_port.visible = player.station == null and (on or _port.position.y < 0.32)
-	if not on and _port.position.y >= 0.32 and _age >= RISES:
+	_lifted = move_toward(_lifted, 0.0 if on else 1.0, delta / SECONDS)
+	_port.visible = player.station == null and _lifted < 1.0
+	if not on and _lifted >= 1.0 and _age >= RISES:
 		set_process(false)
 		_bubbles.hide()
 		return
-	var room := get_viewport().get_visible_rect().size
-	var high := tan(deg_to_rad(camera.fov) / 2.0) * NEAR
-	var shape := Vector2(high * room.x / maxf(room.y, 1.0), high)
-	if shape.distance_to(_shape) > 0.0005 and player.station == null:
-		_shape = shape
-		_port.mesh = _make_port(shape)
+	if _port.visible:
+		_fit(camera)
 	_breathe(delta, player, camera)
 
 
-## A plate with a wide opening, and the short brass tube that the glass sits in.
+## Keeps the port as wide as the view, whatever the window and the field of view are, and lifts it
+## by as much as takes all of it out of sight.
+func _fit(camera: Camera3D) -> void:
+	var room := get_viewport().get_visible_rect().size
+	var high := tan(deg_to_rad(camera.fov) / 2.0) * NEAR
+	var shape := Vector2(high * room.x / maxf(room.y, 1.0), high)
+	if shape.distance_to(_shape) > 0.0005:
+		_shape = shape
+		_port.mesh = _make_port(shape)
+	_port.position.y = smoothstep(0.0, 1.0, _lifted) * high * (OUTSIDE + 1.1)
+	var sea := get_parent() as MobyDeepSea
+	_metal.set_shader_parameter(&"wet", sea.wet if sea != null else 0.0)
+
+
+## Whether any of the helmet is before the player's eyes.
+func is_in_sight() -> bool:
+	return _port.is_visible_in_tree()
+
+
+const OUTSIDE := 2.6 ## How far out the plate goes, in half heights of the view.
+
+## What the port looks like cut through: how far out from the opening, how far toward the eyes, both
+## in half heights of the view, and which stretches are smooth together.
+const CUT: Array[Vector3] = [
+	Vector3(0.0, -0.11, 0), Vector3(0.0, -0.035, 1), Vector3(0.006, 0.0, 1), Vector3(0.022, 0.016, 1), Vector3(0.042, 0.016, 1), Vector3(0.058, 0.0, 1),
+	Vector3(0.064, -0.028, 2), Vector3(0.215, -0.028, 3), Vector3(0.225, 0.01, 4), Vector3(0.40, 0.06, 4), Vector3(0.75, 0.12, 4), Vector3(OUTSIDE - 1.0, 0.14, 4),
+]
+const BOLTS := 20
+const BOLT_AT := 0.142
+const BOLT := 0.036
+
+
+## From inside: the short brass tube the glass sits in, its rim, a flange with nuts, and the
+## copper shell that curves back past the ears.
 static func _make_port(half: Vector2) -> ArrayMesh:
-	const AROUND := 72
+	const AROUND := 96
+	const POWER := 3.0
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var rings: Array[Array] = []
-	for ring: Array in [[3.0, -0.004, 2.4], [1.13, 0.0, 3.6], [1.10, -0.0015, 3.6], [1.06, -0.0015, 3.6], [1.045, -0.004, 3.6], [1.05, -0.012, 3.6]]:
-		var points: Array[Vector3] = []
-		for i: int in AROUND + 1:
-			var a := TAU * i / AROUND
-			var power: float = ring[2]
-			var out := pow(pow(absf(cos(a)), power) + pow(absf(sin(a)), power), -1.0 / power) * (ring[0] as float)
-			points.append(Vector3(cos(a) * out * half.x, sin(a) * out * half.y, -NEAR + (ring[1] as float)))
-		rings.append(points)
-	for r: int in rings.size() - 1:
+	var edge: Array[Vector2] = []
+	var out: Array[Vector2] = []
+	var free := half * OPENING
+	for i: int in AROUND:
+		# Even steps along the edge, more or less, so that the corners stay round
+		var a := TAU * i / AROUND
+		var way := Vector2(signf(cos(a)) * pow(absf(cos(a)), 2.0 / POWER), signf(sin(a)) * pow(absf(sin(a)), 2.0 / POWER))
+		edge.append(way * free)
+		var slope := Vector2(signf(way.x) * pow(absf(way.x), POWER - 1.0) / free.x, signf(way.y) * pow(absf(way.y), POWER - 1.0) / free.y)
+		out.append(slope.normalized())
+	var spot := func(i: int, k: int) -> Vector3:
+		var at := edge[i % AROUND] + out[i % AROUND] * CUT[k].x * half.y
+		return Vector3(at.x, at.y, -NEAR + CUT[k].y * half.y)
+	for k: int in CUT.size() - 1:
+		tool.set_smooth_group(int(CUT[k].z))
 		for i: int in AROUND:
-			for corner: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 0), Vector2i(1, 1), Vector2i(0, 1)]:
-				tool.set_smooth_group(r)
-				tool.add_vertex(rings[r + corner.x][i + corner.y])
+			for corner: Vector2i in [Vector2i(0, 0), Vector2i(1, 1), Vector2i(1, 0), Vector2i(0, 0), Vector2i(0, 1), Vector2i(1, 1)]:
+				# Across: 0 to 1 is the tube and rim, 1 to 2 the flange, 2 to 3 the shell
+				tool.set_uv(Vector2(float(i + corner.x) / AROUND * 9.0, [0.0, 0.4, 0.5, 0.6, 0.75, 0.9, 1.0, 1.95, 2.0, 2.3, 2.6, 3.0][k + corner.y]))
+				tool.add_vertex(spot.call(i + corner.x, k + corner.y))
+	for n: int in BOLTS:
+		var i := roundi((n + 0.5) * AROUND / BOLTS)
+		var at := edge[i % AROUND] + out[i % AROUND] * BOLT_AT * half.y
+		_add_nut(tool, Vector3(at.x, at.y, -NEAR - 0.028 * half.y), BOLT * half.y, n * 1.7)
 	tool.generate_normals()
 	return tool.commit()
+
+
+## A six-sided nut with the end of its bolt.
+static func _add_nut(tool: SurfaceTool, at: Vector3, size: float, turn: float) -> void:
+	const LAYERS: Array[Vector2] = [Vector2(1.0, 0.0), Vector2(1.0, 0.7), Vector2(0.82, 0.95), Vector2(0.5, 0.95), Vector2(0.5, 1.35), Vector2(0.36, 1.5), Vector2(0.0, 1.5)]
+	for k: int in LAYERS.size() - 1:
+		for i: int in 6:
+			tool.set_smooth_group(-1)
+			for corner: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 0), Vector2i(1, 1), Vector2i(0, 1)]:
+				var layer := LAYERS[k + corner.y]
+				var a := turn + TAU * (i + corner.x) / 6.0
+				tool.set_uv(Vector2(a, 0.7))
+				tool.add_vertex(at + Vector3(cos(a) * layer.x, sin(a) * layer.x, layer.y) * size)
 
 
 func _breathe(delta: float, player: Player, camera: Camera3D) -> void:

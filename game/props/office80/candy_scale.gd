@@ -5,7 +5,6 @@ extends Prop
 const DIAL := Vector3(0, 1.49, 0.082)
 const SLOT := Vector3(0.0, 1.115, 0.112)
 const CARD := Vector2(0.1, 0.066)
-const YOU := 163.0
 const MOST := 300.0
 
 var weighed := 0
@@ -134,26 +133,24 @@ func _press() -> void:
 		_settle()
 	elif Office80Breaks.quarters() > 0:
 		Office80Breaks.add_quarters(-1)
-		weigh(Hands.of(_station.player).item)
+		weigh()
 	else:
 		sound("office80_ratchet_tick", SLOT, -8.0)
 		_hint()
 
 
-## Runs the works. What the player carries counts too, and so do snacks.
-func weigh(carrying: Held) -> void:
+func weigh() -> void:
 	_busy = true
 	weighed += 1
-	var pounds := YOU + int(Facts.value("office80.snacks_eaten", 0)) + (carrying.mass * 2.2 if carrying != null else 0.0)
 	_station.say_hint("")
 	sound("office80_coin", SLOT, -6.0)
 	await get_tree().create_timer(0.7, false).timeout
 	sound("office80_scale", SLOT, -4.0)
 	var swing := create_tween()
 	swing.tween_interval(0.25)
-	swing.tween_property(_needle, "rotation:z", _angle(pounds), 2.0).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	swing.tween_property(_needle, "rotation:z", _angle(Player.POUNDS), 2.0).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 	await swing.finished
-	_sheet = card(roundi(pounds), int(Facts.value("office80.fortune", 0)) * 7 + 3)
+	_sheet = card(Player.POUNDS, int(Facts.value("office80.fortune", 0)) * 7 + 3)
 	Facts.put("office80.fortune", int(Facts.value("office80.fortune", 0)) + 1)
 	var mesh := QuadMesh.new()
 	mesh.size = CARD

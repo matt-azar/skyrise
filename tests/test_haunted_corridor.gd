@@ -53,6 +53,27 @@ func test_haunted_corridor_long_walk() -> void:
 
 
 ## What is seen just before the player is moved back has to match what is seen after.
+func test_haunted_corridor_phones_wait() -> void:
+	var room := await _go_to("CorridorRoomsChanging", Vector3(0, 0, 1.2)) as HauntedChangingRoom
+	if room == null:
+		return
+	var walk := _prop("CorridorWalk") as HauntedLongWalk
+	var said: Array[String] = []
+	var phone := walk._phone
+	phone.process_mode = Node.PROCESS_MODE_INHERIT # As it is while the walk goes past it.
+	phone._voice.said.connect(func(id: String) -> void: said.append(id.get_file()))
+	for turn: int in 2:
+		phone._on_answered(game.player)
+		await wait_until(func() -> bool: return said.size() == turn + 1, 10.0, "the kitchen, turn %d" % turn)
+	phone.stop()
+	phone._on_answered(game.player)
+	await wait_until(func() -> bool: return said.size() == 3, 10.0, "the kitchen on the next walk")
+	equal(said, ["phone_1", "phone_2", "phone_1"] as Array[String], "what the kitchen said")
+	for bell: Node in walk.find_children("*", "AudioStreamPlayer3D", true, false) + room.find_children("*", "AudioStreamPlayer3D", true, false):
+		var stream := (bell as AudioStreamPlayer3D).stream
+		check(stream == null or not stream.resource_path.contains("phone_ring"), "a telephone here has a bell")
+
+
 func test_haunted_corridor_matches_itself() -> void:
 	var walk := await _go_to("CorridorWalk", Vector3(0.4, 0, 1.1)) as HauntedLongWalk
 	if walk == null:

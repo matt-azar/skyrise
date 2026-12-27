@@ -15,16 +15,12 @@ func _ready() -> void:
 	for i: int in COLUMNS * ROWS:
 		var at := Vector3((i % COLUMNS - 0.5) * 0.69, 1.03 - (i / COLUMNS) * 0.173, 0.0)
 		var drawer := pivot(at)
-		rounded(Vector3(EACH.x, EACH.y, 0.018), 0.005, Vector3(0, 0, 0.268), "#8fa392 r0.5", drawer)
-		rounded(Vector3(0.14, 0.016, 0.022), 0.006, Vector3(0, -0.035, 0.284), "#b4b9bb r0.38 m0.75", drawer)
-		box(Vector3(0.2, 0.034, 0.002), Vector3(0, 0.03, 0.278), "#e8e2d0 r0.9", drawer)
-		words(LABELS[i], 0.018, Vector3(0, 0.03, 0.2795), Color("26241f"), "typed", drawer)
-		box(Vector3(EACH.x - 0.03, 0.01, EACH.z), Vector3(0, -0.07, 0.01), "#c9c6ba r0.8", drawer)
-		for x: float in [-0.315, 0.315]:
-			box(Vector3(0.008, 0.09, EACH.z), Vector3(x, -0.03, 0.01), "#b4b9bb r0.4 m0.6", drawer)
+		part(MoonLabParts.of("drawers", "Drawer"), Vector3.ZERO, drawer)
+		words(LABELS[i], 0.018, Vector3(0, 0.03, 0.2782), Color("26241f"), "typed", drawer)
 		_drawers.append(drawer)
 		_handles.append(handle("Open drawer: " + LABELS[i].to_lower(), Vector3(EACH.x, EACH.y, 0.05), Vector3(0, 0, 0.29), func(_player: Player) -> void: _pull(i), drawer))
 	remember()
+	MoonLabParts.print_nearby(self)
 
 
 func _fill(i: int) -> void:
@@ -54,9 +50,13 @@ func _fill(i: int) -> void:
 			for n: int in 12:
 				var at := Vector3(-0.24 + (n % 4) * 0.16, 0.0, 0.13 - (n / 4) * 0.13)
 				box(Vector3(0.13, 0.008, 0.1), at + Vector3(0, 0.004, 0), "#e8e2d0 r0.9", inside)
-				var gray := 0.24 + 0.05 * ((n * 7 + i * 3) % 6)
-				var stone := rounded(Vector3(0.05 + 0.006 * ((n * 5 + i) % 5), 0.034, 0.045), 0.013, at + Vector3(0, 0.024, 0), "#%s r1" % Color(gray, gray, gray * 0.97).to_html(false), inside)
-				stone.rotation = Vector3(0.2 * sin(n), n * 1.7 + i, 0.2 * cos(n * 2.0))
+				var rocks := MoonLabRocks.of(self)
+				if rocks == null:
+					continue
+				var stone := rocks.stone(n * 5 + i, 0.06 + 0.006 * ((n * 7 + i) % 4))
+				stone.position = at + Vector3(0, 0.008, 0)
+				stone.rotation.y = n * 1.7 + i
+				inside.add_child(stone)
 	Blocks.light_from_probes(inside)
 
 

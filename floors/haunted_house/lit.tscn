@@ -4,7 +4,7 @@
 [ext_resource type="LightmapGIData" path="res://floors/haunted_house/light.lmbake" id="2_nnbdv"]
 
 [node name="HauntedHouse" type="Node3D" unique_id=1019017211]
-metadata/bake_key = "43981f659196a2f7de4904ffe6fc6b51"
+metadata/bake_key = "32bd7c6448f8f2b8ab9b3e724ea26e0e"
 
 [node name="Floor" parent="." unique_id=1966792038 instance=ExtResource("1_yg36x")]
 

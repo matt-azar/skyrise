@@ -1,0 +1,22 @@
+[gd_scene format=3]
+; built from 1ffd12899c9d8db958102258ed675261 as 6a176f8ec61c19067bc535959fb7d0d8
+
+[ext_resource type="PackedScene" path="res://art/models/moon_control/enlarger.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.05, 0.84, 0.6)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.3, 0.9, 0.4)
+
+[node name="MoonControlEnlarger" type="StaticBody3D" unique_id=1005153246]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 1.29, -0.04)
+shape = SubResource("box_2")
+
+[node name="Enlarger2" parent="." unique_id=1844843524 instance=ExtResource("ext_1")]

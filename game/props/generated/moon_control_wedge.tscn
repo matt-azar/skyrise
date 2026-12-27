@@ -1,0 +1,32 @@
+[gd_scene format=3]
+; built from 6795d357748f806068d63200e71296a4 as fbe2d86a6f3e41756e4b1c36e9349c00
+
+[ext_resource type="PackedScene" path="res://art/models/moon_control/consoles.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.1, 1.32, 0.5)
+
+[node name="MoonControlWedge" type="StaticBody3D" unique_id=1892628634]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, -0.17)
+shape = SubResource("box_1")
+
+[node name="Consoles1" parent="." unique_id=888983609 instance=ExtResource("ext_1")]
+
+[node name="antenna" parent="Consoles1" index="0" unique_id=1455933200]
+visible = false
+
+[node name="end_east" parent="Consoles1" index="1" unique_id=990100366]
+visible = false
+
+[node name="end_west" parent="Consoles1" index="2" unique_id=990751588]
+visible = false
+
+[node name="outside" parent="Consoles1" index="3" unique_id=483577032]
+visible = false
+
+[node name="radar" parent="Consoles1" index="4" unique_id=1845092181]
+visible = false
+
+[editable path="Consoles1"]

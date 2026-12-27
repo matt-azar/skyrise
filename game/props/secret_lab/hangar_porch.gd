@@ -37,7 +37,7 @@ func _ready() -> void:
 		for x: float in [0.24, 0.64]:
 			made.box(Vector3(0.28, 0.6 if y < 1 else 0.8, 0.008), Vector3(x, y, 0.02), "#4a6856 r0.5")
 	made.ball(Vector3.ONE * 0.055, Vector3(0.8, 0.98, 0.05), "#b08a3a r0.3 m0.9", Vector3.ZERO, 12)
-	made.text("51", 0.13, Vector3(0.44, 1.9, 0.019), "#e6d6a0 r0.4", "serif_bold")
+	made.text("51", 0.13, Vector3(0.44, 1.86, 0.019), "#e6d6a0 r0.4", "serif_bold")
 	part(made.build(), Vector3.ZERO, _door)
 	_door_handle = handle("", Vector3(0.86, 1.9, 0.06), Vector3(0.44, 1.0, 0.0), func(_player: Player) -> void: _open_door(not is_door_open), _door)
 	_screen = pivot(Vector3(DOOR_X + 0.46, 0.03, 0.135))

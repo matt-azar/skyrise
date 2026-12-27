@@ -1,7 +1,7 @@
 class_name HospitalConsultingMeasure
 extends HospitalConsultingProp
-## The tall scale. The visitor balances the beam with two sliding weights, and what is
-## in their hands counts. Then the rod comes down on top of their head, wherever it is.
+## The tall scale. The visitor balances the beam with two sliding weights.
+## Then the rod comes down on top of their head, wherever it is.
 
 const PIVOT := Vector3(-0.17, 1.345, -0.19)
 const NOTCH := 50.0 ## Pounds for each notch of the big weight.
@@ -10,7 +10,6 @@ const LONG := 0.36 ## Meters of beam that the numbers take up.
 const START := 0.06
 const EYE := Vector3(0.02, 1.62, 0.2)
 
-var weight := 150.0 ## What the visitor weighs just now.
 var big := 0 ## Notches of the big weight.
 var small := 0.0 ## Pounds on the small one.
 var height := 0.0 ## Where the rod stopped, in meters.
@@ -79,20 +78,9 @@ func _ready() -> void:
 	Hospital.listen_to(self, "loop_hospital_consulting_heard_metal", "Metal.")
 
 
-## What the visitor weighs, with whatever is in their hands.
-func weigh() -> float:
-	var own := float(recall("weight", 0.0))
-	if own <= 0.0:
-		own = roundf(randf_range(126, 184) * 2.0) / 2.0
-		keep("weight", own)
-	var held := Hands.carried(self)
-	return own + (held.mass * 2.2046 if held != null else 0.0)
-
-
 func _begin() -> void:
 	_round += 1
 	phase = &"weigh"
-	weight = weigh()
 	big = 0
 	small = 0.0
 	height = 0.0
@@ -157,10 +145,10 @@ func _process(delta: float) -> void:
 	if phase == &"weigh":
 		var push := _station.stick().x
 		if push != 0.0:
-			var speed := 14.0 if absf(weight - reading()) > 4.0 else 4.0
+			var speed := 14.0 if absf(Player.POUNDS - reading()) > 4.0 else 4.0
 			set_small(small + push * speed * delta)
 		# Too little weight on the beam and its end floats up.
-		var goal := clampf((weight - reading()) * 0.02, -0.085, 0.085)
+		var goal := clampf((Player.POUNDS - reading()) * 0.02, -0.085, 0.085)
 		_speed += ((goal - _angle) * 60.0 - _speed * 5.0) * delta
 		var next := _angle + _speed * delta
 		if absf(next) > 0.075:
@@ -168,7 +156,7 @@ func _process(delta: float) -> void:
 				sound("hospital_consulting_beam", PIVOT + Vector3(0.45, 0, 0), -14.0, 1.2)
 			_speed *= -0.25
 		_hang(clampf(next, -0.075, 0.075))
-		_steady = _steady + delta if absf(weight - reading()) < 0.8 and absf(_angle) < 0.02 else 0.0
+		_steady = _steady + delta if absf(Player.POUNDS - reading()) < 0.8 and absf(_angle) < 0.02 else 0.0
 		if _steady > 1.0:
 			_balanced()
 	elif phase == &"rod" or phase == &"done":
@@ -216,6 +204,4 @@ func _measured(tall: float) -> void:
 
 func result() -> String:
 	var inches := roundi(height / 0.0254)
-	var held := Hands.carried(self)
-	var line := "%d ft %d in, %d lb" % [inches / 12, inches % 12, roundi(weight)]
-	return line + (", holding " + held.title.to_lower() if held != null and held.title.length() < 26 else "")
+	return "%d ft %d in, %d lb" % [inches / 12, inches % 12, Player.POUNDS]

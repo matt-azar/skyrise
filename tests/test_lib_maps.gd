@@ -181,18 +181,60 @@ func test_lib_maps_a_map_of_your_own() -> void:
 func test_lib_maps_the_sextant_finds_the_latitude() -> void:
 	var sextant := await enter("MapsSextant", 1) as LibMapsSextant
 	await use_station(sextant, "Use the sextant", Vector3(0, 0, 0.8))
+	equal(sextant.target, -1, "a light is over the middle before it is turned")
 	sextant.read()
-	check(sextant.reading.begins_with("The light is"), "it read a star that is not on the line")
-	Input.action_press(&"back")
-	await wait_until(func() -> bool: return sextant.arc >= LibMapsSextant.LATITUDE - 0.05, 12.0, "the star to come down")
-	Input.action_release(&"back")
+	check(sextant.reading.begins_with("No light"), "it read nothing: " + sextant.reading)
+	var star := sextant.spot_of(0)
+	await _turn_until(&"left", func() -> bool: return sextant.heading <= -LibMapsSextant.UPTOWN + 0.5)
+	equal(sextant.target, 0, "the star is not over the middle")
+	check(sextant.spot_of(0).x > star.x, "turning left should bring the star to the right")
+	var ahead := -game.player.camera.global_basis.z
+	check(absf(rad_to_deg(atan2(ahead.x, -ahead.z)) - sextant.heading) < 0.1, "the view did not turn with it")
+	sextant.read()
+	check(sextant.reading.begins_with("The light is above"), "it read a star that is not on the line: " + sextant.reading)
+	star = sextant.spot_of(0)
+	await _turn_until(&"back", func() -> bool: return sextant.arc >= LibMapsSextant.LATITUDE - 0.05)
+	check(sextant.spot_of(0).y > star.y, "S should bring the star down")
+	check(sextant.is_lined_up(), "the star is not on the line at %s" % sextant.arc)
 	sextant.read()
 	check(sextant.reading.contains("40° 4"), "the latitude: " + sextant.reading)
-	await press(&"right")
-	sextant.arc = sextant.true_height()
+	await _turn_until(&"right", func() -> bool: return sextant.heading >= sextant.way_to(1).x - 0.5)
+	equal(sextant.target, 1, "the roof is not over the middle")
+	check(sextant.reading.is_empty(), "the star's reading stayed for the roof")
+	await _turn_until(&"forward", func() -> bool: return sextant.arc <= sextant.true_height() + 0.05)
+	check(sextant.is_lined_up(), "the roof is not on the line at %s" % sextant.arc)
 	sextant.read()
-	check(sextant.reading.contains("719 feet") or sextant.reading.contains("720 feet"), "the roof: " + sextant.reading)
+	check(sextant.reading.contains("441 feet above") or sextant.reading.contains("440 feet above") or sextant.reading.contains("442 feet above"), "the roof: " + sextant.reading)
+	# The mouse turns it the way it moves, and pulls the light the way it moves.
+	var before := Vector2(sextant.heading, sextant.arc)
+	var motion := InputEventMouseMotion.new()
+	motion.screen_relative = Vector2(-60, 40)
+	sextant._press(motion)
+	check(sextant.heading < before.x and sextant.arc > before.y, "the mouse moves it the other way")
+	var kept: Variant = JSON.parse_string(JSON.stringify(sextant.capture()))
+	var left := sextant.heading
 	await press(&"leave")
+	sextant.restore([40.0, 1.0]) # As it was saved before it turned.
+	check(absf(sextant.heading - sextant.way_to(1).x) < 0.01, "an old save points nowhere")
+	sextant.restore(kept)
+	check(absf(sextant.heading - left) < 0.01, "where it points is forgotten")
+
+
+## The roof it measures is one the city has, and nothing stands before it.
+func test_lib_maps_the_sextant_sees_its_roof() -> void:
+	var sextant := await enter("MapsSextant", 1) as LibMapsSextant
+	var way := LibMapsSextant.ROOF - sextant._eye()
+	var city := get_tree().root.find_children("*", "City", true, false)[0] as City
+	var hit := city.pick(sextant._eye(), (way + Vector3(0, -3.0, 0)).normalized())
+	check(not hit.is_empty() and absf(float(hit.about.height) - LibMapsSextant.ROOF.y) < 0.01, "the lamp is on another building: %s" % hit)
+	check(city.pick(sextant._eye(), (way + Vector3(0, 6.0, 0)).normalized()).is_empty(), "something taller stands there")
+
+
+func _turn_until(action: StringName, done: Callable) -> void:
+	Input.action_press(action)
+	await wait_until(done, 12.0, "%s to bring it there" % action)
+	Input.action_release(action)
+	await physics_frames(2)
 
 
 func test_lib_maps_the_pantograph_draws_twice_as_large() -> void:

@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from 7d630658c821860dde9c1b9a4758ffb8 as 8f0d984a21b6a0bbc015570c442549ce
+
+[ext_resource type="PackedScene" path="res://art/models/subway_river_column/river_column.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.2, 9, 1.2)
+
+[node name="SubwayRiverColumn" type="StaticBody3D" unique_id=990767781]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
+shape = SubResource("box_1")
+
+[node name="RiverColumn1" parent="." unique_id=1559526409 instance=ExtResource("ext_1")]

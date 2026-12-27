@@ -26,6 +26,6 @@ func _ready() -> void:
 static func _can() -> Mesh:
 	var art := BowlingAssembly.new()
 	art.lathe([Vector2(0.046, 0), Vector2(0.048, 0.004), Vector2(0.046, 0.035), Vector2(0.018, 0.075), Vector2(0.012, 0.085), Vector2(0.0, 0.086)], Vector3.ZERO, "#7d3b2c r0.4 m0.5", Vector3.ZERO, 18)
-	art.tube([Vector3(0, 0.08, 0), Vector3(0.012, 0.12, 0), Vector3(0.05, 0.165, 0), Vector3(0.1, 0.19, 0)], 0.0045, "#a8874a r0.35 m0.8")
-	art.tube([Vector3(-0.044, 0.02, 0), Vector3(-0.08, 0.035, 0), Vector3(-0.075, 0.07, 0), Vector3(-0.02, 0.078, 0)], 0.004, "#7d3b2c r0.4 m0.5", 6)
+	art.add(Shapes.tube(Shapes.bent(PackedVector3Array([Vector3(0, 0.08, 0), Vector3(0.012, 0.12, 0), Vector3(0.05, 0.165, 0), Vector3(0.1, 0.19, 0)])), 0.0042, null, 8), Vector3.ZERO, "#a8874a r0.35 m0.8")
+	art.add(Shapes.tube(Shapes.bent(PackedVector3Array([Vector3(-0.044, 0.02, 0), Vector3(-0.08, 0.035, 0), Vector3(-0.075, 0.07, 0), Vector3(-0.02, 0.078, 0)])), 0.004, null, 8), Vector3.ZERO, "#7d3b2c r0.4 m0.5")
 	return art.build()

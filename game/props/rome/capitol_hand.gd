@@ -3,7 +3,7 @@ extends Prop
 ## A slave's left hand in bronze, which burns "like twenty torches join'd" and is not
 ## hot. The palm faces +Z.
 
-const TIPS: Array[Vector3] = [Vector3(-0.058, 0.4, 0.0), Vector3(-0.02, 0.43, -0.004), Vector3(0.02, 0.415, -0.004), Vector3(0.058, 0.365, 0.0), Vector3(-0.142, 0.28, 0.03)]
+const TIPS: Array[Vector3] = [Vector3(-0.082, 0.45, 0.068), Vector3(0.013, 0.47, 0.072), Vector3(0.08, 0.44, 0.062), Vector3(0.125, 0.378, 0.06), Vector3(-0.155, 0.285, 0.098)]
 
 var burning := false
 var touched := 0
@@ -17,7 +17,7 @@ var _tween: Tween
 
 
 func _ready() -> void:
-	part(_hand(), Vector3.ZERO)
+	part(RomeTiringShapes.model("bronze_hand"), Vector3.ZERO)
 	for tip: Vector3 in TIPS:
 		for k: int in 4: # Twenty torches
 			var flame := RomeFlame.add(self, tip + Vector3(0.022 * sin(k * 2.4), -0.05 * k + 0.01, 0.02 * cos(k * 1.9)), 0.3 - 0.045 * k)
@@ -76,23 +76,3 @@ func capture() -> Dictionary:
 func restore(state: Dictionary) -> void:
 	touched = int(state.get("touched", 0))
 	_show(bool(state.get("burning", false)))
-
-
-func _hand() -> Mesh:
-	var bronze := Blocks.material(RomeCapitol.BRONZE)
-	var parts: Array = []
-	var limb := func(path: PackedVector3Array, thick: float) -> void:
-		parts.append([Shapes.tube(path, thick, bronze, 12), Transform3D.IDENTITY])
-		for joint: Vector3 in path:
-			parts.append([Shapes.sphere(Vector3.ONE * thick * 2.06, bronze, 12), Transform3D(Basis.IDENTITY, joint)])
-	parts.append([Shapes.lathe(PackedVector2Array([Vector2(0.075, 0), Vector2(0.08, 0.02), Vector2(0.06, 0.03), Vector2(0.05, 0.05), Vector2(0.043, 0.11), Vector2(0.052, 0.17)]), bronze, 20, Vector2(1, 0.72)), Transform3D.IDENTITY])
-	parts.append([Shapes.sphere(Vector3(0.165, 0.19, 0.066), bronze, 20), Transform3D(Basis.IDENTITY, Vector3(0.002, 0.2, 0))])
-	parts.append([Blocks.rounded_mesh(Vector3(0.148, 0.12, 0.05), 0.024, RomeCapitol.BRONZE), Transform3D(Basis.IDENTITY, Vector3(0.002, 0.22, -0.002))])
-	parts.append([Shapes.sphere(Vector3(0.07, 0.11, 0.05), bronze, 14), Transform3D(Basis(Vector3.BACK, 0.4), Vector3(-0.045, 0.175, 0.02))])
-	for i: int in 4:
-		var foot := Vector3(-0.056 + i * 0.038, 0.265 - 0.006 * absf(i - 1.0), 0)
-		var tip := TIPS[i] - Vector3(0, 0.012, 0)
-		var curl := Vector3(0, 0, 0.012 + 0.004 * i)
-		limb.call(PackedVector3Array([foot, foot.lerp(tip, 0.42) - curl * 0.3, foot.lerp(tip, 0.74), tip + curl]), 0.0165 if i < 3 else 0.0145)
-	limb.call(PackedVector3Array([Vector3(-0.058, 0.17, 0.015), Vector3(-0.098, 0.215, 0.028), Vector3(-0.13, 0.25, 0.033), TIPS[4] - Vector3(0, 0.012, 0)]), 0.0175)
-	return RomeCapitol.joined(parts)

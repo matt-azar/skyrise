@@ -64,13 +64,10 @@ func _ready() -> void:
 	_whir = loop("loop_hospital_consulting_chronoscope", DIAL, -12.0, 8.0)
 	_hammer = part(HospitalConsultingHammer.shape(), Vector3(0.37, 0.8, -0.17))
 	_hammer.rotation = Vector3(0, 0, -0.12)
-	handle("Take the reflex hammer", Vector3(0.14, 0.34, 0.16), Vector3(0.39, 0.92, -0.17), func(player: Player) -> void:
-		if Hands.has(self, "hospital_hammer"):
-			Hands.of(player).discard()
-			sound("hospital_consulting_pat", _hammer.position, -14.0)
-			return
+	var take := handle("Take the reflex hammer", Vector3(0.14, 0.34, 0.16), Vector3(0.39, 0.92, -0.17), func(player: Player) -> void:
 		sound("hospital_consulting_pat", _hammer.position, -14.0, 1.2)
 		Hands.of(player).take(HospitalConsultingHammer.new()))
+	KeptPlace.of(take, [_hammer], "hospital_hammer")
 	Hospital.listen_to(self, "loop_hospital_consulting_chronoscope", "A clockwork motor.")
 
 

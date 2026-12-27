@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 9174c8ee6ccaddf83c2f69ad39dfd6de as 4c51f14cd5b4daf2436225feb8a55bf9
+; built from 703e4803a2f341d7069da90b3a977eae as 4c51f14cd5b4daf2436225feb8a55bf9
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral_crypt/altar.glb" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/cathedral_crypt/altar_cloth.glb" id="ext_2"]

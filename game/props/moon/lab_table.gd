@@ -11,8 +11,8 @@ var _rocks: MoonLabRocks
 
 func _ready() -> void:
 	_put = handle("Count the rocks", Vector3(2.4, 0.1, 1.0), Vector3(0, 0.86, 0), func(player: Player) -> void: _lay_down(player))
-	words("AS FOUND", 0.03, Vector3(-0.52, 0.904, 0.45), Color("33413a"), "sign").rotation.x = -PI / 2.0
-	words("CUT", 0.03, Vector3(0.52, 0.904, 0.45), Color("33413a"), "sign").rotation.x = -PI / 2.0
+	words("AS FOUND", 0.03, Vector3(-0.52, 0.9022, 0.37), Color("33413a"), "sign").rotation.x = -PI / 2.0
+	words("CUT", 0.03, Vector3(0.52, 0.9022, 0.37), Color("33413a"), "sign").rotation.x = -PI / 2.0
 	FloorManager.when_complete(_join)
 
 

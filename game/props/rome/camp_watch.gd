@@ -34,6 +34,7 @@ func _ready() -> void:
 	_station.began.connect(func() -> void: Captions.offer(self, WORDS))
 	_station.finished.connect(func() -> void: Captions.offer(self, []))
 	_take = handle("Take the lantern", Vector3(0.24, 0.36, 0.24), HOOK + Vector3(0, 0.03, 0.02), _take_lantern)
+	KeptPlace.of(_take, [_lantern], LANTERN)
 	remember()
 	_show()
 

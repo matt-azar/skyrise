@@ -19,8 +19,10 @@ func _ready() -> void:
 	await FloorManager.breathe(self)
 	for i: int in 4:
 		var at := Vector3(-0.27 + 0.18 * i, 0.03, -0.12)
-		_cutter(_drawers[0], i).position = at
+		var cutter := _cutter(_drawers[0], i)
+		cutter.position = at
 		_inside.append(handle("Take the " + SHAPES[i].to_lower(), Vector3(0.15, 0.07, 0.15), at, func(player: Player) -> void: _take_cutter(player, i), _drawers[0]))
+		KeptPlace.of(_inside[i], [cutter], "cutter:%d" % i)
 	for i: int in 7:
 		lathe([Vector2(0.014, 0), Vector2(0.015, 0.002), Vector2(0.004, 0.04), Vector2(0, 0.04)], Vector3(-0.27 + 0.09 * i, 0.014, -0.12 + 0.05 * (i % 2)), "#c9c8c2 r0.25 m0.9", _drawers[1])
 	_inside.append(handle("Look through the piping tips", Vector3(0.7, 0.07, 0.2), Vector3(0, 0.03, -0.12), func(_player: Player) -> void:

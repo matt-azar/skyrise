@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 625b332c6d5bc0c5fb0583597347f5a9 as b48f2e710754ca7fbe07787c46fc78f5
+; built from e2b0b94064ff8172393fc7a61c3ae2a8 as b48f2e710754ca7fbe07787c46fc78f5
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral/bay_gallery_398.glb" id="ext_1"]
 

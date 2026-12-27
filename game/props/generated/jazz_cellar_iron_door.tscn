@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 8b325ca9dfadbdc12f5ccb7913f5e293 as cee8f0afa62a00166545249acb2e4ae6
+; built from a8db3e5c14e876e17d575122d50c4da7 as cee8f0afa62a00166545249acb2e4ae6
 
 [ext_resource type="Script" path="res://game/props/jazz_club/cellar/iron_door.gd" id="ext_1"]
 

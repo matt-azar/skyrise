@@ -14,6 +14,7 @@ var _flame: HauntedFlame
 
 
 func _ready() -> void:
+	add_to_group(&"haunted_cake")
 	for i: int in SLICES:
 		var slice := pivot(Vector3(0, 0.116, 0))
 		slice.rotation.y = TAU * i / SLICES
@@ -29,6 +30,10 @@ func _ready() -> void:
 	lathe([Vector2(0, 0.2), Vector2(0.008, 0.2), Vector2(0.018, 0.22), Vector2(0.012, 0.236), Vector2(0, 0.24)], Vector3.ZERO, "#c8d8d8 r0.04 a0.5", _dome)
 	_handle = handle("Lift the dome", Vector3(0.32, 0.34, 0.32), Vector3(0, 0.2, 0), _use)
 	HauntedHouse.behind_back(self, 60.0, Vector3(0, 0.2, 0), _mend)
+
+
+func has_candle() -> bool:
+	return _candle.visible
 
 
 static func _draw_slice(root: Node3D) -> void:

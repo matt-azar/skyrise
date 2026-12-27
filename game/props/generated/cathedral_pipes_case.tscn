@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from c1e89e1b8da9dfe43c1bf26de91338a4 as d5e8e792a5535f831e8a0122f9e58f3f
+; built from 0b2e40ee81d297ad0b2fb35deecad800 as d5e8e792a5535f831e8a0122f9e58f3f
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral_pipes/case.glb" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/cathedral_pipes_angel/cathedral_pipes_angel.gltf" id="ext_2"]

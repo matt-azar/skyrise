@@ -1,14 +1,9 @@
 [gd_scene format=4]
-; built from 269e6432838470d9309c7ab38d55ff62 as dd662425447ed3de1dc6ec34b66e579f
+; built from 8430eed3aa7c9d9703b6d01fff78728f as 94e7afec4c9eb9e02ef42be92be7153b
 
-[ext_resource type="PackedScene" path="res://art/models/clothes_oxfords/clothes_oxfords.gltf" id="ext_1"]
-[ext_resource type="PackedScene" path="res://art/models/haunted_coats/haunted_coats.gltf" id="ext_2"]
-
-[sub_resource type="StandardMaterial3D" id="paint_e16fab68bc"]
-resource_name = "#8b9194 r0.4 m0.7"
-albedo_color = Color(0.54509807, 0.5686275, 0.5803922, 1)
-metallic = 0.7
-roughness = 0.4
+[ext_resource type="Material" path="res://art/materials/moon_steel.tres" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/clothes_oxfords/clothes_oxfords.gltf" id="ext_2"]
+[ext_resource type="PackedScene" path="res://art/models/haunted_coats/haunted_coats.gltf" id="ext_3"]
 
 [sub_resource type="StandardMaterial3D" id="paint_c422cc3b5a"]
 resource_name = "#b98a4a r0.85"
@@ -33,7 +28,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_e16fab68bc"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -78,7 +73,7 @@ _surfaces = [{
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")
 
-[node name="HauntedCoats1" parent="." unique_id=336927862 instance=ExtResource("ext_2")]
+[node name="HauntedCoats1" parent="." unique_id=336927862 instance=ExtResource("ext_3")]
 transform = Transform3D(0.84, 0, 0, 0, 0.84, 0, 0, 0, 0.84, 0, 1.45, -0.01)
 
 [node name="Black" parent="HauntedCoats1" index="0" unique_id=619344453]
@@ -90,7 +85,7 @@ visible = false
 [node name="Caped" parent="HauntedCoats1" index="2" unique_id=620151461]
 visible = false
 
-[node name="ClothesOxfords2" parent="." unique_id=2026457067 instance=ExtResource("ext_1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0.04)
+[node name="ClothesOxfords2" parent="." unique_id=2026457067 instance=ExtResource("ext_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115, 0.04)
 
 [editable path="HauntedCoats1"]

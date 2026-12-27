@@ -4,6 +4,7 @@ The signs are drawn in tools/casino/neon_art.py. This file makes their sheet met
 drawings and puts everything in its place.
 """
 from casino_kit import *
+from made_things import carton, made, standing_book, stored
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "casino"))
 import neon_art
@@ -61,7 +62,7 @@ def old_sign():
     boxes = metal(next(s for s in neon_art.SIGNS if s.id == "old_sign"))
     teal, dark = METAL("teal"), "#1b1a18 r0.8"
     boxes += [b(0.96, 0.03, 0.56, 0, 0.08, 0, teal), b(1.0, 0.04, 0.6, 0, 0.89, 0, teal), b(0.96, 0.8, 0.03, 0, 0.1, -0.27, teal), b(0.03, 0.8, 0.56, -0.48, 0.1, 0, teal), b(0.03, 0.8, 0.56, 0.48, 0.1, 0, teal),
-              b(0.92, 0.76, 0.01, 0, 0.12, -0.24, dark), b(0.05, 0.1, 0.4, -0.4, 0, 0, RUST), b(0.05, 0.1, 0.4, 0.4, 0, 0, RUST),
+              b(0.92, 0.76, 0.01, 0, 0.12, -0.24, dark), *made("service_frame", 0, 0, 0, kit="casino_fixtures"), b(0.05, 0.1, 0.4, -0.4, 0, 0, RUST), b(0.05, 0.1, 0.4, 0.4, 0, 0, RUST),
               b(0.03, 0.72, 0.3, -0.06, 0.12, -0.08, dark), hit(0.98, 0.93, 0.5, 0, 0, -0.06), hit(0.2, 4.0, 0.2, -1.45, 0, -0.22), hit(0.2, 4.0, 0.2, 1.45, 0, -0.22),
               hit(4.7, 2.7, 0.24, 0, 1.6, -0.11), b(0.5, 0.12, 0.5, -1.45, 0, -0.22, "suburb_concrete"), b(0.5, 0.12, 0.5, 1.45, 0, -0.22, "suburb_concrete"),
               tube([[-1.38, 1.15, -0.1], [-0.9, 0.95, -0.1], [-0.5, 0.75, -0.1]], 0.016, IRON, sides=6)]
@@ -88,9 +89,7 @@ def letter(c, tall, y, mat, base=None, deep=0.12):
     if base == "drum":
         boxes += [lathe([[0, 0], [.27, 0], [.28, .02], [.27, .04], [.27, y * .33], [.283, y * .34], [.27, y * .36], [.27, y * .65], [.283, y * .66], [.27, y * .68], [.27, y - .03], [.28, y - .01], [.27, y - 0.004], [0, y - .01]], 0, 0, -0.03, METAL("blue"), sides=18)]
     elif base == "crate":
-        for k in range(4):
-            boxes += [b(0.62, y / 4 - 0.02, 0.02, 0, k * y / 4 + 0.01, dz, PINE) for dz in (-0.24, 0.24)]
-        boxes += [b(0.02, y / 4 - 0.02, 0.46, dx, k * y / 4 + 0.01, 0, PINE) for k in range(4) for dx in (-0.3, 0.3)] + [b(0.62, 0.02, 0.5, 0, y - 0.022, 0, PINE)]
+        boxes += stored("crate_pine", 0.62, y, 0.5, 0, 0, 0)
     boxes.append(hit(max(0.24, w * tall), y + tall, 0.3 if y < 0.1 else 0.45, 0, 0, -0.03))
     return prop(boxes, script="casino/neon_letter", merge=True)
 
@@ -139,9 +138,9 @@ def shelf():
     """Spare glass above, transformers below."""
     x = [b(.05, 2.0, .4, dx, 0, 0, WALNUT) for dx in (-.85, .85)] + [b(1.66, .035, .4, 0, y, 0, WALNUT) for y in (.12, .55, .945, 1.245, 1.96)] + [b(1.7, 1.9, .02, 0, .1, -.2, WALNUT)]
     for i, y in ((0, .155), (1, .155), (2, .155), (0, .585), (1, .585)):
-        x += [b(.34, .3, .22, -.52 + i * .5, y, .02, IRON, r=.02)] + [cyl(.05, .06, -.52 + i * .5 + d, y + .29, .02, "#d9d2c0 r0.3") for d in (-.1, .1)]
-    x += [b(.34, .32, .2, .3, .98, 0, IRON, r=.02)] + [cyl(.05, .07, .3 + d, 1.3 - .0, 0, "#d9d2c0 r0.3") for d in (-.11, .11)]
-    x += [b(.34, .24, .28, -.5, .98, 0, "#8a6a40 r0.9"), b(.2, .1, .002, -.5, 1.04, .142, CREAM)]
+        x += made("transformer", -.52 + i * .5, y, .02, (0, 3, -2, 1, 4)[i + (y > .5) * 3], .88, kit="casino_fixtures")
+    x += made("transformer", .3, .98, 0, scale=.64, kit="casino_fixtures")
+    x += carton(.34, .24, .28, -.5, .98, 0)
     for i in range(14): # Straight stock, standing.
         x += [tube([[.14 + i * .045, 1.29, -.05 + .05 * (i % 3)], [.16 + i * .043, 1.93, -.1 + .03 * (i % 3)]], .007, ("#cfdedb r0.1", "#c4e0c2 r0.2", "#ecd0d4 r0.2")[i % 3], sides=5)]
     x += [b(.62, .1, .02, .46, 1.28, .14, WALNUT), hit(1.75, 2.0, .28, 0, 0, -.07)]
@@ -188,7 +187,7 @@ PROPS |= {
     "casino_neon_hooks": prop([b(6.7, 1.95, .03, 0, .95, .02, "#1b2030 r0.8"), b(6.8, .05, .05, 0, 2.9, .03, WALNUT), b(6.8, .05, .05, 0, .92, .03, WALNUT)]
         + [cyl(.014, .05, (i % 4 - 1.5) * 1.62 + d, (2.3, 1.45)[i // 4] + .3, .05, BRASS, turn=[90, 0, 0]) for i in range(8) for d in (-.12, .12)], script="casino/neon_hooks", merge=True),
     "casino_neon_patterns": prop([b(2.1, 1.5, .012, 0, .95, 0, "school_cork"), *[b(2.16, .04, .03, 0, y, .005, WALNUT) for y in (.92, 2.44)], *[b(.04, 1.56, .03, x, .92, .005, WALNUT) for x in (-1.07, 1.07)]], script="casino/neon_things", merge=True),
-    "casino_neon_table": prop([s(1.15, .04, .5, 0, .74, 0, WALNUT), *splayed_legs(1.15, .5, .74), b(1.05, .03, .42, 0, .3, 0, WALNUT), b(.3, .12, .22, -.3, .33, 0, "#8a6a40 r0.9"), b(.26, .04, .2, .2, .33, 0, CREAM), b(.24, .03, .19, .21, .37, .01, CORAL)], merge=True),
+    "casino_neon_table": prop([s(1.15, .04, .5, 0, .74, 0, WALNUT), *splayed_legs(1.15, .5, .74), b(1.05, .03, .42, 0, .3, 0, WALNUT), *carton(.3, .14, .22, -.3, .33, 0), *standing_book(.26, .035, .2, .2, .33, 0, "buff", "lying", 4), *standing_book(.24, .03, .19, .21, .365, .01, "red", "lying", -7)], merge=True),
     "casino_neon_radio": prop([b(.4, .22, .16, 0, .02, 0, CORAL, r=.03), b(.2, .15, .004, -.07, .055, .081, CREAM), *[b(.19, .006, .004, -.07, .07 + i * .02, .084, "#a59a78 r0.6") for i in range(6)], cyl(.07, .006, .13, .165, .081, "#ffdf9a g0.5", turn=[90, 0, 0]),
         *[tube([[x, .03, 0], [x * 1.12, 0, 0]], .008, BRASS, sides=6) for x in (-.15, .15)]], script="casino/neon_things", merge=True),
     "casino_neon_coffee": prop([b(.22, .03, .22, 0, 0, 0, INK, r=.01), lathe([[0, 0], [.075, 0], [.085, .02], [.08, .1], [.05, .17], [.045, .2], [.055, .22], [0, .225]], 0, .03, 0, "#8fb0ac r0.08 m0.3", sides=18), cyl(.03, .02, 0, .25, 0, INK), tube([[.075, .06, 0], [.1, .062, 0], [.122, .078, 0], [.132, .105, 0], [.13, .14, 0], [.115, .17, 0], [.09, .186, 0], [.055, .19, 0]], .008, INK, sides=8),

@@ -392,7 +392,7 @@ func _cradle() -> void:
 
 func _block(size: Vector3) -> ArrayMesh:
 	var tool := SurfaceTool.new()
-	tool.append_from(Blocks.box_mesh(size, "#cdbd96 r0.95"), 0, Transform3D(Basis.IDENTITY, Vector3(0, size.y / 2.0, 0)))
+	tool.append_from(Shapes.loose(Blocks.box_mesh(size, "#cdbd96 r0.95")), 0, Transform3D(Basis.IDENTITY, Vector3(0, size.y / 2.0, 0)))
 	tool.set_material(Blocks.material("#cdbd96 r0.95"))
 	return tool.commit()
 

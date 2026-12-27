@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from 8997c23649a839624b567531f9040532 as 2ba485cd802eb00282b02e2c63c6b921
+
+[ext_resource type="PackedScene" path="res://art/models/moon_shell/observatory.glb" id="ext_1"]
+
+[node name="MoonShellTrimObservatory" type="StaticBody3D" unique_id=34508321]
+
+[node name="Observatory0" parent="." unique_id=1311845842 instance=ExtResource("ext_1")]

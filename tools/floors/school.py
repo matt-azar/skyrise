@@ -111,6 +111,7 @@ PROPS = {
     "school_erasers": prop(script="school/erasers"),
     "school_long_hall": prop(script="school/long_hall"),
     "school_tone": prop(script="school/tone"),
+    "school_gift": prop([*[hit(0.36, 0.13, 0.01, 0, 0, z * 0.115) for z in (-1, 1)], *[hit(0.01, 0.13, 0.22, x * 0.175, 0, 0) for x in (-1, 1)]], script="school/gift", moves=True),
     "school_exit": prop(script="school/exit"),
     "school_tube_off": whole("walls/fixture"),
     "school_radiator": whole("walls/radiator", hit(2.2, 0.66, 0.26, 0, 0, 0.13)),
@@ -233,7 +234,7 @@ props = [
     P("shelves_west", "school_shelves", -19.62, -13, 90, rep=(1, 7, 0, 1.68)),
     P("shelves_north", "school_shelves", -17.8, -14.62, 0, rep=(3, 1, 1.68, 0)),
     *[P(f"stack_{i + 1}{side}", "school_shelves", -13.32, z + (0.19 if side == "a" else -0.19), 0 if side == "a" else 180, rep=(3, 1, 1.68, 0)) for i, z in enumerate((-10.6, -7.8)) for side in "ab"],
-    P("checkout_counter", "school_counter", -11.4, -2.6, 180), P("checkout", "school_checkout", -11.2, -2.65, 180, 0.94), P("library_chair", "chair", -11.4, -1.6, 0),
+    P("checkout_counter", "school_counter", -11.6, -2.2, -90), P("checkout", "school_checkout", -11.65, -2.4, -90, 0.94), P("library_chair", "chair", -10.6, -2.2, 90),
     P("story_rug", "school_rug", -16.9, -4.4), *[P(f"cushion_{i + 1}", "school_cushion", -16.9 + x, -4.4 + z, yaw) for i, (x, z, yaw) in enumerate(((-1.0, 0.4, 110), (-0.5, 1.05, 155), (0.45, 1.05, 205), (1.0, 0.35, 250)))],
     P("book_stand", "school_table_low", -16.9, -5.6, 0), P("picture_book", "school_picture_book", -16.9, -5.55, 0, 0.67),
     P("library_table", "round_table", -13.4, -4.9), P("library_table_chair_a", "chair", -14.2, -4.9, -90), P("library_table_chair_b", "chair", -12.6, -4.9, 90),
@@ -247,7 +248,7 @@ props = [
     P("clock_music", "school_clock", 3.5, -7.6, -90, 2.4),
     # Office
     P("reception", "school_counter", 13.8, 0.75, 0), doc("sign_in", "sign_in", 14.4, 0.95, 0.945, 0), P("master_clock", "school_master", 12.4, -5.9, 0),
-    P("office_desk", "school_desk", 13.6, -2.1, 180), P("office_desk_chair", "office_chair", 13.6, -1.2, 0), P("lost_found", "school_lost_found", 7.65, -4.3, 90),
+    P("office_desk", "school_desk", 13.6, -2.1, 0), P("office_desk_chair", "office_chair", 13.6, -3.0, 180), P("lost_found", "school_lost_found", 7.65, -4.3, 90),
     P("office_chairs", "chair", 7.75, -2.4, -90, rep=(1, 3, 0, 0.75)), P("office_cabinets", "cabinet", 18.3, -5.6, 0), P("office_plant", "tall_plant", 19.2, 0.4),
     P("office_window", "school_window_tall", WALL_E, -2.4, -90, 1.35), P("office_radiator", "school_radiator", WALL_E, -2.4, -90), P("bell_office", "school_bell", 7.31, -0.3, 90, 2.4), D("door_principal", "PRINCIPAL", 16.5, -6, 0),
     P("office_bin", "waste_bin", 14.9, -2.1), taped("office_fire", "note_fire", 9.0, 1.19, 180, 1.55, 0.4),
@@ -295,7 +296,7 @@ props += on(1,
     P("long_hall", "school_long_hall", 3.5, -13.6, 90, wide=2.55, tall=2.98), P("north_tone", "school_tone", -4, -13.6, 0, 2.8, volume=-17.0), D("door_27", "27", -13, -13.6, 90),
     # Room 27
     P("board_27", "school_board", WALL_W, -11.6, 90, words_on_it="27"), P("desk_27", "school_desks", -17.2, -11.6, 90, columns=1, rows=1, down=[0], yours=0), P("window_27", "school_window_end", -16.6, WALL_N, 0, 1.0), P("clock_27", "school_clock", WALL_W, -11.6, 90, 2.75),
-    taped("drawing_27", "draw_me", -13.11, -10.4, -90, 1.5, 0.3), P("tone_27", "school_tone", -16.5, -11.5, 0, 3, tone="loop_school_room", volume=-22.0),
+    P("gift_27", "school_gift", -17.2, -12.35, 90), taped("drawing_27", "draw_me", -13.11, -10.4, -90, 1.5, 0.3), P("tone_27", "school_tone", -16.5, -11.5, 0, 3, tone="loop_school_room", volume=-22.0),
     # Science
     P("board_26", "school_board", -14.6, -7.89, 0), P("lab_table_a", "school_table_lab", -16.4, -4.4), P("lab_table_b", "school_table_lab", -12.2, -4.4), P("lab_table_c", "school_table_lab", -16.4, -1.6), P("lab_table_d", "school_table_lab", -12.2, -1.6),
     *[P(f"lab_stools_{n}", "school_stool", x - 0.55, z, 180, rep=(2, 1, 1.1, 0)) for n, x, z in (("a", -16.4, -3.7), ("b", -12.2, -3.7), ("c", -16.4, -0.9), ("d", -12.2, -0.9))],
@@ -308,8 +309,8 @@ props += on(1,
     P("art_tables", "school_table", 10.6, -3.2, 0, rep=(2, 1, 3.0, 0)), P("art_stools_north", "school_stool", 10.2, -3.9, 0, rep=(2, 1, 0.8, 0)), P("art_stools_south", "school_stool", 13.2, -2.5, 180, rep=(2, 1, 0.8, 0)), P("art_shelves", "school_shelves", 15.4, 0.98, 180, rep=(2, 1, 1.7, 0)),
     P("art_window", "school_window_tall", WALL_E, -4.6, -90, 1.35, rep=(1, 2, 0, 3.0)), P("art_clock", "school_clock", 8.4, 1.2, 180, 2.5), P("art_bin", "waste_bin", 8.0, 0.7),
     # Lounge
-    P("lounge_counter", "school_counter", 10.4, -14.5, 0), P("ditto", "school_ditto", 9.8, -14.5, 0, 0.94), P("lounge_coffee", "kitchen_coffee_machine", 11.4, -14.55, 0, 0.94), P("lounge_sofa", "sofa", 16.2, -13.6, 0), P("lounge_armchair", "armchair", 18.6, -11.4, -90),
-    P("lounge_table", "low_table", 16.2, -11.6), P("lounge_magazine", "magazine_vantage", 16.0, -11.6, 14, 0.392), P("lounge_round", "round_table", 10.6, -10.6), P("lounge_chair_a", "chair", 9.8, -10.6, -90), P("lounge_chair_b", "chair", 11.4, -10.6, 90), doc("lounge_sign", "lounge", 12.6, WALL_N, 1.6, 0, True),
+    P("lounge_counter", "school_counter", 10.4, -14.5, 0), P("ditto", "school_ditto", 9.8, -14.5, 0, 0.94), P("lounge_coffee", "kitchen_coffee_machine", 11.4, -14.55, 0, 0.94), P("lounge_sofa", "sofa", 16.2, -14.2, 0), P("lounge_armchair", "armchair", 18.3, -13.0, -90),
+    P("lounge_table", "low_table", 16.2, -13.0), P("lounge_magazine", "magazine_vantage", 16.0, -13.0, 14, 0.392), P("lounge_round", "round_table", 10.6, -10.6), P("lounge_chair_a", "chair", 9.8, -10.6, -90), P("lounge_chair_b", "chair", 11.4, -10.6, 90), doc("lounge_sign", "lounge", 12.6, WALL_N, 1.6, 0, True),
     P("lounge_window", "school_window_tall", WALL_E, -11, -90, 1.35), P("lounge_window_north", "school_window_tall", 16.2, WALL_N, 0, 1.35), P("lounge_plant", "tall_plant", 19.1, -8.3), P("lounge_clock", "school_clock", 14, -7.61, 180, 2.5), taped("lounge_days", "note_days", 7.31, -12.0, 90, 1.55, 0.42),
     # Room 21
     P("board_21", "school_board", WALL_W, 9.0, 90, words_on_it="21"), P("erasers_21", "school_erasers", WALL_W + 0.07, 8.1, 90, 0.92), P("map", "school_map", WALL_W, 12.4, 90, 2.5), P("desks_21", "school_desks", -15.4, 10.0, 90, columns=5, rows=5, gap=[1.4, 1.35], shell=2, down=[7]),
@@ -367,4 +368,11 @@ stop(42, "Harrow Pond Elementary", "school")
 stop(43, "Harrow Pond, Upstairs", "school", 1)
 views([{"name": "school_hall", "level": 42, "at": [-14, 1.67, 3.1], "yaw": -90, "pitch": -3}, {"name": "school_room_12", "level": 42, "at": [-10.8, 1.67, 6], "yaw": 125, "pitch": -8},
        {"name": "school_cafeteria", "level": 42, "at": [2.4, 1.67, 5.8], "yaw": -125, "pitch": -8}, {"name": "school_stairs", "level": 42, "at": [-6.3, 1.67, 3.4], "yaw": 0, "pitch": 6},
-       {"name": "school_north_hall", "level": 43, "at": [4.4, 1.67, -13.6], "yaw": 90, "pitch": -3}, {"name": "school_science", "level": 43, "at": [-13.6, 1.67, 0.6], "yaw": 25, "pitch": -10}], "school_")
+       {"name": "school_north_hall", "level": 43, "at": [4.4, 1.67, -13.6], "yaw": 90, "pitch": -3}, {"name": "school_science", "level": 43, "at": [-13.6, 1.67, 0.6], "yaw": 25, "pitch": -10},
+       {"name": "school_room_27", "level": 43, "at": [-13.5, 1.67, -13.7], "yaw": 116, "pitch": -12},
+       # Moments: the volcano's after so many seconds, and the stages of what waits in Room 27.
+       *[{"name": f"school_volcano_{name}", "level": 43, "at": [-12.2, 1.52, -3.72], "yaw": 0, "pitch": -36, "fov": 55, "tell": ["persist", "show_moment", at], "wait": 0.3} for name, at in (("swell", 0.7), ("running", 2.2), ("pooling", 5.0), ("settling", 9.0), ("stain", 60.0))],
+       {"name": "school_volcano_near", "level": 43, "at": [-12.0, 1.36, -4.05], "yaw": 25, "pitch": -34, "fov": 50, "tell": ["persist", "show_moment", 2.8], "wait": 0.3},
+       {"name": "school_gift", "level": 43, "at": [-16.75, 0.62, -12.35], "yaw": 90, "pitch": -50, "tell": ["persist", "show_stage", 1], "wait": 1.5},
+       {"name": "school_chairs", "level": 43, "at": [-15.2, 1.67, -13.9], "yaw": 150, "pitch": -14, "tell": ["persist", "show_stage", 3], "wait": 1.5},
+       {"name": "school_stars", "level": 43, "at": [-13.6, 1.67, -9.2], "yaw": 70, "pitch": -6, "tell": ["persist", "show_stage", 2], "wait": 1.5}], "school_")

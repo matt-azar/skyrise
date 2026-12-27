@@ -131,7 +131,7 @@ func _on_water() -> void:
 
 func _show() -> void:
 	for i: int in _heads.size():
-		_heads[i].scale = Vector3.ONE * TALL[grown[i]] * 1.18
+		_heads[i].scale = Vector3.ONE * TALL[grown[i]] * 1.5
 		MoonLivingKit.allow(_uses[i], grown[i] >= 2)
 	for tube_light: MeshInstance3D in _tubes:
 		tube_light.visible = lamp_on

@@ -4,7 +4,7 @@ extends MoonSuitsProp
 
 func _ready() -> void:
 	for i: int in 2:
-		var face := pivot(Vector3(-1.502, 1.52, -0.5 + i))
+		var face := pivot(Vector3(-1.492, 1.53, -0.5 + i))
 		face.rotation.y = PI / 2.0
 		tape(["SPARE GLOVES, MEDIUM", "SPARE GLOVES, LARGE"][i], 0.015, Vector3.ZERO, face)
 	for z: float in [-0.5, 0.5]:

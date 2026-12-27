@@ -1,0 +1,19 @@
+[gd_scene format=3]
+; built from afa244992ec954d2cb38afe4d47eb5cb as 2b4afa9d32c881f0cf6047381dedcc11
+
+[ext_resource type="PackedScene" path="res://art/models/moon_suitroom/lockers.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/moon/suits_lockers.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.29, 1.96, 0.42)
+
+[node name="MoonSuitsLockers" type="StaticBody3D" unique_id=2044980984]
+script = ExtResource("ext_2")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0.21)
+shape = SubResource("box_1")
+
+[node name="Lockers1" parent="." unique_id=1160808262 instance=ExtResource("ext_1")]
+
+[editable path="Lockers1"]

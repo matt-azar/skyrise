@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 8183e3e62d5125b80994c62586da1846 as 9fe2a64600cbd8f9d5a09f47cb48f6ea
+; built from 5f4663093f9dadc4ee61df3a542d6a6c as 9fe2a64600cbd8f9d5a09f47cb48f6ea
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/light_panel.tres" id="ext_2"]

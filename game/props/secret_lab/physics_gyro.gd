@@ -19,7 +19,7 @@ var _whir: AudioStreamPlayer3D
 func _ready() -> void:
 	_yaw = pivot(Vector3(0, TOP, 0))
 	_droop = pivot(Vector3.ZERO, _yaw)
-	cylinder(0.005, ARM + 0.06, Vector3((ARM + 0.06) / 2.0, 0, 0), "#b9bcbd r0.3 m0.9", _droop).rotation.z = PI / 2.0
+	cylinder(0.005, ARM + 0.06, Vector3((ARM + 0.06) / 2.0, 0, 0), "lab_aluminum", _droop).rotation.z = PI / 2.0
 	ball(0.012, Vector3.ZERO, "#17130f r0.4", _droop)
 	_wheel = pivot(Vector3(ARM, 0, 0), _droop)
 	LabPhysicsKit.piece(_wheel, "lab_physics_wheel")

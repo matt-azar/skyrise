@@ -20,14 +20,14 @@ func _ready() -> void:
 	var rims: Array = []
 	for i: int in SecretLab.STAMPS.size():
 		var at := Vector3(size.x * 0.36, size.y * (0.5 - 0.2 - i * 0.077), 0.062)
-		rims.append([Shapes.lathe(PackedVector2Array([Vector2(0.021, 0), Vector2(0.021, 0.006), Vector2(0.016, 0.009), Vector2(0.015, 0.004)]), Blocks.material("#b9bcbd r0.3 m0.9"), 16), LabFrontKit.at(at.x, at.y, at.z, Vector3(PI / 2.0, 0, 0))])
+		rims.append([Shapes.lathe(PackedVector2Array([Vector2(0.021, 0), Vector2(0.021, 0.006), Vector2(0.016, 0.009), Vector2(0.015, 0.004)]), Blocks.material("lab_aluminum"), 16), LabFrontKit.at(at.x, at.y, at.z, Vector3(PI / 2.0, 0, 0))])
 		lamps.append(part(Shapes.sphere(Vector3(0.03, 0.03, 0.022), Blocks.material(DARK), 12), at + Vector3(0, 0, 0.004)))
 		lamps[i].visibility_range_end = 0.0
 	var big := Vector3(size.x * 0.27, size.y * (0.5 - 0.885), 0.064)
-	rims.append([Shapes.lathe(PackedVector2Array([Vector2(0.038, 0), Vector2(0.038, 0.008), Vector2(0.031, 0.012), Vector2(0.03, 0.004)]), Blocks.material("#b9bcbd r0.3 m0.9"), 20), LabFrontKit.at(big.x, big.y, big.z, Vector3(PI / 2.0, 0, 0))])
+	rims.append([Shapes.lathe(PackedVector2Array([Vector2(0.038, 0), Vector2(0.038, 0.008), Vector2(0.031, 0.012), Vector2(0.03, 0.004)]), Blocks.material("lab_aluminum"), 20), LabFrontKit.at(big.x, big.y, big.z, Vector3(PI / 2.0, 0, 0))])
 	_big = part(Shapes.sphere(Vector3(0.06, 0.06, 0.036), Blocks.material(DARK), 16), big + Vector3(0, 0, 0.004))
 	var ledge := Vector3(-size.x * 0.26, size.y * (0.5 - 0.915), 0.07)
-	rims.append([LabFrontKit.soft(Vector3(0.135, 0.012, 0.03), 0.004, "#b9bcbd r0.35 m0.8"), LabFrontKit.at(ledge.x, ledge.y - 0.04, ledge.z)])
+	rims.append([LabFrontKit.soft(Vector3(0.135, 0.012, 0.03), 0.004, "lab_aluminum"), LabFrontKit.at(ledge.x, ledge.y - 0.04, ledge.z)])
 	part(LabFrontKit.join(rims), Vector3.ZERO)
 	_card = LabFrontCard.new()
 	_card.position = ledge

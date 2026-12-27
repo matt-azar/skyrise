@@ -1,11 +1,11 @@
 extends Prop
 ## The coat check: a rail of numbered hangers, one coat, a bell and a roll of tickets.
 
+const Pieces := preload("res://game/props/mall/pieces.gd")
 const RAIL := Vector3(0, 1.72, -0.24)
 const HOOKS := 15
 const ITS_NUMBER := 11
 const BRASS := "#b08a3c r0.28 m1"
-const WOOL := "#5a1518 r0.95"
 const BELL := Vector3(0.42, 1.03, 0.42)
 const ROLL := Vector3(0.74, 1.03, 0.40)
 
@@ -96,26 +96,7 @@ func _hang(number: int, x: float) -> void:
 func _make_coat(hanger: Node3D) -> void:
 	hanger.rotation.y = -1.05 # Turned a little out from the row, so it can be seen.
 	_coat = pivot(Vector3.ZERO, hanger)
-	var cloth := pivot(Vector3.ZERO, _coat)
-	part(Shapes.lathe(PackedVector2Array([Vector2(0.24, -1.12), Vector2(0.235, -0.9), Vector2(0.21, -0.55), Vector2(0.205, -0.3), Vector2(0.215, -0.2), Vector2(0.19, -0.145), Vector2(0.11, -0.095), Vector2(0.062, -0.07), Vector2(0.055, -0.07)]), Blocks.material(WOOL), 28, Vector2(0.46, 1.0)), Vector3.ZERO, cloth)
-	part(Shapes.lathe(PackedVector2Array([Vector2(0.0, -1.1), Vector2(0.235, -1.12)]), Blocks.material("#2a0c0e r0.95"), 28, Vector2(0.46, 1.0)), Vector3.ZERO, cloth)
-	for side: float in [-1.0, 1.0]: # Sleeves, cuffs and lapels.
-		tube([Vector3(0, -0.17, side * 0.185), Vector3(0.012, -0.34, side * 0.245), Vector3(0.03, -0.55, side * 0.262), Vector3(0.05, -0.73, side * 0.255)], 0.057, WOOL, cloth)
-		tube([Vector3(0.043, -0.67, side * 0.257), Vector3(0.051, -0.745, side * 0.2545)], 0.062, "#46101a r0.95", cloth)
-	var collar: Array[Vector3] = []
-	for i: int in 13:
-		var angle := lerpf(-2.3, 2.3, i / 12.0)
-		collar.append(Vector3(-cos(angle) * 0.062, -0.075 - 0.05 * absf(angle / 2.3) ** 3.0, sin(angle) * 0.078))
-	tube(collar, 0.021, "#46101a r0.95", cloth)
-	for side: float in [-1.0, 1.0]:
-		tube([Vector3(0.045, -0.12, side * 0.06), Vector3(0.082, -0.2, side * 0.045), Vector3(0.0985, -0.33, side * 0.012)], 0.015, "#46101a r0.95", cloth)
-		var flap := rounded(Vector3(0.012, 0.045, 0.12), 0.005, Vector3(0.0955, -0.66, side * 0.105), "#46101a r0.95", cloth)
-		flap.rotation.y = -side * 0.22
-	for i: int in 4:
-		var button := cylinder(0.012, 0.006, Vector3(0.1 + i * 0.0022, -0.36 - i * 0.12, 0.0), BRASS, cloth)
-		button.rotation.z = PI / 2.0
-	tube([Vector3(0.0985, -0.33, 0.0), Vector3(0.1015, -0.6, 0.0), Vector3(0.11, -1.115, 0.0)], 0.0022, "#3a0c10 r0.95", cloth)
-	BarMesh.merge(cloth)
+	part(Pieces.of("jazz_wear", "CoatRed"), Vector3(0, -0.045, 0), _coat).rotation.y = PI / 2.0
 	_pocket = handle("Check the pockets", Vector3(0.24, 0.95, 0.5), Vector3(0, -0.6, 0), _search, _coat)
 
 

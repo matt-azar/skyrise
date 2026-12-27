@@ -9,7 +9,58 @@ const CREW: Array[String] = ["BRANDYWINE", "CALLOWAY", "POKORNY", "SORRELL", "AC
 
 static var _shell: ArrayMesh
 static var _plane: ArrayMesh
+static var _pieces: Dictionary[String, Mesh] = {}
 static var _cloths: Dictionary[String, StandardMaterial3D] = {}
+
+
+## One sculpted part of the files in art/models/moon_living, such as piece("parts_galley", "tap").
+static func piece(file: String, node: String) -> Mesh:
+	var key := file + " " + node
+	if not _pieces.has(key):
+		var whole := (load("res://art/models/moon_living/%s.glb" % file) as PackedScene).instantiate()
+		for found: Node in whole.find_children("*", "MeshInstance3D", true, false):
+			_pieces[file + " " + found.name] = (found as MeshInstance3D).mesh
+		whole.free()
+	if not _pieces.has(key):
+		push_error("No part called %s in moon_living/%s" % [node, file])
+	return _pieces.get(key)
+
+
+## Woven cloth in a color, seen from both sides, for curtains.
+static func drape(color: String) -> StandardMaterial3D:
+	var key := "drape " + color
+	if not _cloths.has(key):
+		var made := SuburbKit.dyed(color).duplicate() as StandardMaterial3D
+		made.cull_mode = BaseMaterial3D.CULL_DISABLED
+		made.vertex_color_use_as_albedo = false
+		_cloths[key] = made
+	return _cloths[key]
+
+
+## A curtain gathered in deep pleats, hanging from y 0 and reaching along +X. `lean` pulls its foot in.
+static func curtain(wide: float, high: float, pleats: float, deep: float, cloth: Material) -> ArrayMesh:
+	return sheet(func(u: float, v: float) -> Vector3:
+		var turn := u * TAU * pleats
+		var fall := 0.55 + 0.45 * smoothstep(0.0, 0.25, v)
+		var fold := (sin(turn + 0.5 * sin(v * 2.4 + u * 9.0)) + 0.22 * sin(turn * 2.0 + v * 3.0)) * deep * fall
+		return Vector3(u * wide + 0.35 * deep * sin(turn * 2.0), -v * high + 0.004 * sin(turn * 1.5), fold), roundi(pleats * 10.0), 8, cloth)
+
+
+## A sealed pouch lying flat: flat at its edges, `thick` each way at the middle, and a little creased.
+static func pillow(wide: float, long: float, thick: float, crease: float, material: Material) -> ArrayMesh:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var first := 0
+	for side: float in [1.0, -1.0]:
+		first = add_sheet(tool, func(u: float, v: float) -> Vector3:
+			var x := u * 2.0 - 1.0
+			var z := v * 2.0 - 1.0
+			var full := pow(maxf(1.0 - x * x, 0.0), 0.5) * pow(maxf(1.0 - z * z, 0.0), 0.45)
+			var folds := (sin(x * 9.0 + z * 4.0) + sin(z * 13.0 - x * 6.0)) * crease * full
+			return Vector3(x * side * wide / 2.0 * (1.0 - 0.05 * (1.0 - z * z)), side * (full * thick + folds), z * long / 2.0), 12, 14, first)
+	tool.generate_normals()
+	tool.set_material(material)
+	return tool.commit()
 
 
 ## Paint seen from both sides, for thin things.

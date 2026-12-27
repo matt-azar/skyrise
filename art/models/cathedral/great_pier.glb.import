@@ -41,15 +41,15 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"cathedral_carved": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://art/materials/cathedral_carved.tres",
-"use_external/path": "res://art/materials/cathedral_carved.tres"
-},
 "cathedral_ashlar": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://art/materials/cathedral_ashlar.tres",
 "use_external/path": "res://art/materials/cathedral_ashlar.tres"
+},
+"cathedral_carved": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://art/materials/cathedral_carved.tres",
+"use_external/path": "res://art/materials/cathedral_carved.tres"
 }
 }
 }

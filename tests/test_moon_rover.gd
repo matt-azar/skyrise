@@ -114,8 +114,10 @@ func test_moon_rover_course_shows_the_way() -> void:
 	await _rover()
 	var course := _course()
 	var lines := _trail().get_node_or_null(^"CourseLines") as MultiMeshInstance3D
-	check(lines != null and lines.multimesh.visible_instance_count == course.gate_count() * (MoonRoverCourse.PIECES * 2 + MoonRoverCourse.ARROWS), "no lines on the ground")
+	check(lines != null and lines.multimesh.visible_instance_count == course.gate_count() * (MoonRoverCourse.PIECES * 2 + MoonRoverCourse.ARROWS) + MoonRoverCourse.START, "no lines on the ground")
+	check(course._places.size() > course.gate_count() * 2 + 20, "too few boards at the bends")
 	course.begin_at(3)
+	equal(course._numbers[0].text, "4", "the number on the next flags")
 	var lamp := course._lamps[0].global_position
 	check(absf(Vector2(lamp.x - course.gate_at(3).x, lamp.z - course.gate_at(3).z).length() - MoonRoverCourse.HALF) < 0.1, "the lamps are not at the next gate")
 	var beyond := Vector3(sin(course.gate_yaw(4)), 0, cos(course.gate_yaw(4))) * 0.2
@@ -148,12 +150,16 @@ func test_moon_rover_is_never_stuck() -> void:
 		check(Vector2(out.x, out.z).length() < 290.0, "past the limit from %s" % spot)
 		# Back off, then forward with the wheels turned: she must get somewhere.
 		var at := rover.global_position
-		rover.pilot = func() -> Vector2: return Vector2(0.6, 1.0)
-		await physics_frames(130)
-		var moved := at.distance_to(rover.global_position)
-		rover.pilot = func() -> Vector2: return Vector2(-0.6, -1.0)
-		await physics_frames(130)
-		moved = maxf(moved, at.distance_to(rover.global_position))
+		var moved := 0.0
+		for turned: float in [0.6, -0.6]: # Beside a wall, only one way may lead out.
+			if moved > 2.5:
+				break
+			rover.pilot = func() -> Vector2: return Vector2(turned, 1.0)
+			await physics_frames(130)
+			moved = maxf(moved, at.distance_to(rover.global_position))
+			rover.pilot = func() -> Vector2: return Vector2(-turned, -1.0)
+			await physics_frames(130)
+			moved = maxf(moved, at.distance_to(rover.global_position))
 		check(moved > 2.5, "stuck near %s, moved %.1f m" % [out, moved])
 		check(rover.global_basis.y.y > 0.3, "on her side from %s" % spot)
 	# In the Well: inside what stands at the bottom, on top of it, and straight into it.
@@ -222,3 +228,18 @@ func test_moon_rover_boots_leave_prints() -> void:
 	await physics_frames(60)
 	Input.action_release(&"forward")
 	equal(trail.prints_made(), before, "prints on the suit room's floor")
+
+
+func test_moon_rover_charges() -> void:
+	var rover := await _rover()
+	var charger := game.floors.floor_root.get_node(^"Generated/Props/RoverCharger") as MoonRoverCharger
+	var front := charger.global_transform * Vector3(0.3, 0, 1.2) - MoonBase.middle
+	await stand_outside(front.x, front.z)
+	await use(charger._handle, "the cable")
+	check(charger.is_plugged and charger._plug.visible and not charger._hose.visible, "not plugged in")
+	await _climb_in(rover)
+	check(not charger.is_plugged and charger._hose.visible, "the cable came along")
+	rover.driver.leave()
+	rover._rest_at(MoonBase.middle + Vector3(40, 0, 40), 0.0)
+	charger._on_used(game.player)
+	check(not charger.is_plugged, "a very long cable")

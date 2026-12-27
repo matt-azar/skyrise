@@ -1,0 +1,26 @@
+[gd_scene format=3]
+; built from 02cb287afc5a32b27bfa80dc19e0a7c8 as cc255845d6229fff549e877e845fa572
+
+[ext_resource type="PackedScene" path="res://art/models/suburb_kitchen/kitchen.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/suburb/cupboard.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.62, 1.78, 0.58)
+
+[node name="MoonLivingFridge" type="StaticBody3D" unique_id=949646631]
+script = ExtResource("ext_2")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.89, 0)
+shape = SubResource("box_1")
+
+[node name="Kitchen1" parent="." unique_id=841589177 instance=ExtResource("ext_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.42, 0, 0)
+
+[node name="counter" parent="Kitchen1" index="0" unique_id=228427435]
+visible = false
+
+[node name="stove" parent="Kitchen1" index="2" unique_id=115984796]
+visible = false
+
+[editable path="Kitchen1"]

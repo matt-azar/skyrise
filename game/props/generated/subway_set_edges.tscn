@@ -1,13 +1,9 @@
 [gd_scene format=4]
-; built from b4304abe7135c36c4b9cff757250f92a as ada2de8e87a3a8c59d4eacd6e06d918a
+; built from 6a0bc204428e53ac13b635adb4062e8b as 132b9c9c9f1962f3a75076849a66eacd
 
 [ext_resource type="Material" path="res://art/materials/subway_cream.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/subway_grimy.tres" id="ext_2"]
-
-[sub_resource type="StandardMaterial3D" id="paint_ad86ad7ca4"]
-resource_name = "#a89b84 r0.7"
-albedo_color = Color(0.65882355, 0.60784316, 0.5176471, 1)
-roughness = 0.7
+[ext_resource type="Material" path="res://art/materials/subway_step.tres" id="ext_3"]
 
 [sub_resource type="StandardMaterial3D" id="paint_0a14c560e3"]
 resource_name = "#33191a r0.5 m0.2"
@@ -23,7 +19,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 144,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4A"),
-"material": SubResource("paint_ad86ad7ca4"),
+"material": ExtResource("ext_3"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 96,

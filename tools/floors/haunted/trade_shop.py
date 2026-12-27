@@ -2,6 +2,7 @@
 import math
 
 from floor_kit import *
+from made_things import bent, made
 from haunted.trade import BLACK, BRASS, CARD, DARK, GILT, GREEN, INK, IRON, PLUM, SILVER, STONE, WARM, WOOD, bracket, folds, note, pic, rug, turned
 
 S = "haunted_trade_shop_"
@@ -12,8 +13,8 @@ def chair():
     """A side chair with a round velvet seat."""
     parts = [s(.44, .05, .42, 0, .42, 0, WOOD, r=.02), b(.4, .05, .38, 0, .455, 0, PLUM, r=.024)]
     for way in (-1, 1):
-        parts += [turned(.42, .028, WOOD, way * .18, 0, .17), tube([[way * .17, 0, -.26], [way * .18, .25, -.2], [way * .185, .45, -.19], [way * .19, .75, -.22], [way * .13, .97, -.27], [0, 1.02, -.28]], .017, WOOD)]
-        parts += [tube([[way * .18, .2, .17], [way * .18, .2, -.2]], .01, WOOD), tube([[way * .1, .47, -.19], [way * .12, .66, -.2], [way * .03, .78, -.22], [way * .07, .94, -.25]], .012, WOOD)]
+        parts += [turned(.42, .028, WOOD, way * .18, 0, .17), tube(bent([[way * .17, 0, -.26], [way * .18, .25, -.2], [way * .185, .45, -.19], [way * .19, .75, -.22], [way * .13, .97, -.27], [0, 1.02, -.28]]), .017, WOOD)]
+        parts += [tube([[way * .18, .2, .17], [way * .18, .2, -.2]], .01, WOOD), tube(bent([[way * .1, .47, -.19], [way * .12, .66, -.2], [way * .03, .78, -.22], [way * .07, .94, -.25]]), .012, WOOD)]
     parts += [b(.34, .05, .025, 0, .74, -.225, WOOD, r=.01), tube([[-.18, .2, 0], [.18, .2, 0]], .01, WOOD), s(.36, .5, .03, 0, .47, -.22, "none")]
     return prop(parts, merge=True, seats=[{"at": [0, .505, .02], "size": [.44, 1.0, .44]}])
 
@@ -99,17 +100,8 @@ def press():
 
 def mourning_form():
     """A dressmaker's form in full mourning, with a hat that can be borrowed."""
-    dress = [[0, .16], [.42, .16], [.43, .2], [.38, .45], [.3, .75], [.2, .98], [.125, 1.08], [.12, 1.12], [.165, 1.26], [.185, 1.36], [.16, 1.45], [.08, 1.5], [.055, 1.53], [.055, 1.6], [0, 1.6]]
-    parts = [lathe(dress, 0, 0, 0, BLACK, sides=28), lathe([[0, 0], [.2, 0], [.2, .02], [.05, .05], [.02, .1], [.02, .2], [0, .2]], 0, 0, 0, WOOD), s(.5, 1.6, .5, 0, 0, 0, "none")]
-    for i in range(18): # Flounces and a train.
-        a = math.tau * i / 18
-        parts.append(sph(.16, .1, .06, .4 * math.sin(a), .15, .4 * math.cos(a), BLACK, sides=8) | {"turn": [0, rn(math.degrees(a)), 0]})
-        parts.append(sph(.11, .06, .04, .315 * math.sin(a), .68, .315 * math.cos(a), "#0c0b0d r0.6", sides=6) | {"turn": [0, rn(math.degrees(a)), 0]})
-    for way in (-1, 1):
-        parts.append(tube([[way * .15, 1.38, 0], [way * .24, 1.2, .02], [way * .22, 1.0, .1], [way * .06, .98, .2]], .05, BLACK))
-        parts.append(sph(.13, .15, .13, way * .17, 1.31, 0, BLACK, sides=12))
-    parts += [sph(.02, .02, .012, 0, 1.06 + i * .055, .135 + (.04 * math.sin(min(1, i / 5) * 1.5)), "#050505 r0.1", sides=8) for i in range(8)]
-    parts += [lathe([[.06, 0], [.075, .01], [.07, .045], [.055, .05]], 0, 1.5, 0, "#d9d2c2 r0.9"), sph(.05, .06, .02, 0, 1.5, .075, GILT, sides=12)]
+    parts = [lathe([[0, 0], [.2, 0], [.2, .02], [.05, .05], [.02, .1], [.02, .2], [0, .2]], 0, 0, 0, WOOD), s(.5, 1.6, .5, 0, 0, 0, "none"), *made("mourning_black", 0, 0, 0, kit="evening_gowns"), lathe([[0, 0], [.047, 0], [.05, .09], [.04, .115], [0, .12]], 0, 1.48, 0, BLACK, sides=18)]
+    parts += [lathe([[.052, 0], [.064, .01], [.06, .035], [.048, .04]], 0, 1.488, 0, "#d9d2c2 r0.9"), sph(.035, .045, .015, 0, 1.445, .068, GILT, sides=12)]
     return prop(parts, script=SCRIPT + "mourning", merge=True)
 
 

@@ -17,7 +17,7 @@ func _ready() -> void:
 	remember()
 	var head := pivot(HEAD)
 	head.rotation = Vector3(deg_to_rad(38), deg_to_rad(-42), 0)
-	lathe([Vector2(0.19, -0.05), Vector2(0.205, -0.055), Vector2(0.205, -0.045), Vector2(0.155, 0.035), Vector2(0.08, 0.095), Vector2(0.05, 0.12), Vector2(0, 0.122)], Vector3.ZERO, "#e4dfcd r0.4", head)
+	model("sun_head", Vector3.ZERO, head)
 	_bulb = ball(0.07, Vector3(0, -0.005, 0), "#efe8d4 r0.4", head)
 	_light = SpotLight3D.new()
 	_light.light_color = Color("ffcf8e")

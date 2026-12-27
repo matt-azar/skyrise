@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from 3755291e3f434973fedb7c6abed57fd8 as 2e9099c9ffafe17070206fdd330e90ef
+
+[ext_resource type="PackedScene" path="res://art/models/subway_larkspur/larkspur.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.4, 0.45, 0.4)
+
+[node name="SubwayLarkspur" type="StaticBody3D" unique_id=1102205027]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+shape = SubResource("box_1")
+
+[node name="Larkspur1" parent="." unique_id=55421543 instance=ExtResource("ext_1")]

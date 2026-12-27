@@ -124,6 +124,56 @@ def plan(folder, floor):
         image.save(folder / f"plan_{storey}.jpg", quality=85)
 
 
+def unseen(folder):
+    """The sides of solid shapes where nothing shows within a hand's width, and where the player can come up to them."""
+    base = json.loads((folder / "faults.json").read_text())["base"]
+    reached = json.loads((folder / "reached.json").read_text())
+    corners = np.fromfile(folder / "geometry.bin", dtype=np.float32).reshape(-1, 3, 3)
+    grid = lambda at, size: (np.floor(at / size).astype(np.int64) + 100000) @ np.array([1 << 40, 1 << 20, 1])
+    # Shown surfaces as cells of 0.12 m, from points at most that far apart.
+    long = np.linalg.norm(corners - np.roll(corners, 1, axis=1), axis=2).max(axis=1)
+    shown = []
+    for low, high in ((0, 0.12), (0.12, 0.5), (0.5, 2), (2, 8), (8, 60)):
+        some = corners[(long > low) & (long <= high)]
+        n = int(np.ceil(high / 0.12))
+        u, v = np.meshgrid(np.arange(n + 1) / n, np.arange(n + 1) / n)
+        u, v = u[u + v <= 1.0001], v[u + v <= 1.0001]
+        for i in range(0, len(some), max(1, 4_000_000 // len(u))):
+            part = some[i:i + max(1, 4_000_000 // len(u))]
+            at = part[:, None, 0] * (1 - u - v)[None, :, None] + part[:, None, 1] * u[None, :, None] + part[:, None, 2] * v[None, :, None]
+            shown.append(np.unique(grid(at.reshape(-1, 3), 0.12)))
+    shown = np.unique(np.concatenate(shown))
+    feet = np.array(reached, dtype=float).reshape(-1, 3)
+    feet[:, 1] += base
+    cells = np.unique(grid(np.concatenate([feet + [x, 0, z] for x in (-0.3, 0, 0.3) for z in (-0.3, 0, 0.3)]), 0.3))
+    near = [(x << 40) + (y << 20) + z for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1)]
+    names, points = [], []
+    for name, (right, up, back, middle) in json.loads((folder / "solids.json").read_text()):
+        right, up, back, middle = (np.array(q) for q in (right, up, back, middle))
+        for across, side in ((right, back), (back, right)):
+            wide, tall = np.linalg.norm(across), np.linalg.norm(up)
+            if wide < 0.15 or tall < 0.15:
+                continue
+            u, v = np.meshgrid(np.linspace(-0.45, 0.45, int(wide / 0.15) + 1), np.linspace(-0.45, 0.45, int(tall / 0.15) + 1))
+            for s in (-0.5, 0.5):
+                points.append(middle + side * s + u.reshape(-1, 1) * across + v.reshape(-1, 1) * up)
+                names += [name] * u.size
+    points, names = np.concatenate(points), np.array(names)
+    has = lambda keys, among: among[np.minimum(np.searchsorted(among, keys), len(among) - 1)] == keys
+    # Only what stands in the way of somebody whose feet are close by.
+    stands = np.logical_or.reduce([has(grid(points - [0, down, 0], 0.3), cells) for down in np.arange(0.3, 1.8, 0.3)])
+    points, names = points[stands], names[stands]
+    hidden = ~np.logical_or.reduce([has(grid(points, 0.12) + n, shown) for n in near])
+    out = []
+    for name in np.unique(names[hidden]):
+        mine = names == name
+        area = (mine & hidden).sum() * 0.0225
+        if area >= 0.12:
+            at = points[mine & hidden].mean(axis=0) - [0, base, 0]
+            out.append((area, hidden[mine].mean(), str(name), [round(float(q), 2) for q in at]))
+    return sorted(out, reverse=True)
+
+
 def report(folder):
     order = ["doorway", "door", "through_wall", "inside", "hangs"]
     for f in sorted(json.loads((folder / "faults.json").read_text())["faults"], key=lambda f: order.index(f["what"])):
@@ -132,6 +182,14 @@ def report(folder):
     print(f"{len(seen)} pairs of surfaces of different materials in one plane, where the player can see them:")
     for f in seen:
         print(f"{f['area']:8.3f} m2, {f['seen']} of {len(f['points'])} points seen  {f['one']}  +  {f['two']}  {f['materials'][0]} + {f['materials'][1]}  at {f['points'][0]}")
+    stairs = json.loads((folder / "faults.json").read_text()).get("stairs", [])
+    print(f"{len(stairs)} ends of stairs, with the meters free in front of the left, middle and right of each:")
+    for f in sorted(stairs, key=lambda f: min(f["free"])):
+        print(f"{'  '.join(f'{q:5.2f}' for q in f['free'])}  {f['end']} of {f['flight']}, {f['width']} wide, {f['steep']} degrees, at {f['at']}  {', '.join(f['in_way'])}")
+    hidden = unseen(folder)
+    print(f"{len(hidden)} solid shapes that show nothing where the player can walk into them:")
+    for area, share, name, at in hidden:
+        print(f"{area:8.2f} m2, {share:.0%} of what can be touched  {name}  at {at}")
 
 
 if __name__ == "__main__":

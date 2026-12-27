@@ -67,11 +67,6 @@ func _ready() -> void:
 	_racked = pivot(Vector3(1.085, 0.02, -0.02))
 	_racked.rotation = Vector3(-0.1, 0, 0.05)
 	_make_club(_racked, Vector3(0, 0.95, 0))
-	# A bucket of balls.
-	lathe([Vector2(0, 0), Vector2(0.11, 0), Vector2(0.14, 0.24), Vector2(0.15, 0.25), Vector2(0.135, 0.245), Vector2(0.12, 0.12)], Vector3(1.0, 0, -0.75), "#b4b9bb r0.38 m0.75")
-	for i: int in 11:
-		ball(BALL, Vector3(1.0 + sin(i * 2.4) * 0.08 * (0.3 + 0.07 * i), 0.2 + 0.012 * (i % 4), -0.75 + cos(i * 2.4) * 0.08 * (0.3 + 0.07 * i)), "#f2f0e8 r0.4")
-	cylinder(0.012, 0.045, TEE + Vector3(0, -0.05, 0), "#d2571e r0.5")
 	_tee_ball = ball(BALL, TEE + Vector3(0, BALL * 0.6, 0), "#f2f0e8 r0.4")
 	_frame = pivot(TEE)
 	_swing = pivot(Vector3(-0.5, 0.98, 0.0), _frame)
@@ -125,15 +120,9 @@ func _ready() -> void:
 ## The club hangs from the hands down to the ball.
 func _make_club(parent: Node3D, top: Vector3) -> void:
 	var foot := top + (Vector3(0.5, -0.98, 0) if parent == _swing else Vector3(0, -0.93, 0))
-	var along := (foot - top).normalized()
-	tube([top - along * 0.12, top + along * 0.16], 0.019, "#2a2d2e r0.9", parent)
-	tube([top + along * 0.16, foot], 0.009, "#b4b9bb r0.3 m0.8", parent)
-	# The scoop, turned to hit with its back.
-	var head := pivot(foot, parent)
-	head.rotation.y = -0.1
-	var blade := part(Shapes.prism(PackedVector2Array([Vector2(-0.03, -0.045), Vector2(0.075, -0.045), Vector2(0.085, -0.02), Vector2(0.075, 0.035), Vector2(-0.01, 0.01)]), 0.018, Blocks.material("#c9cdd0 r0.25 m0.9")), Vector3(0, 0.02, 0), head)
-	blade.rotation.x = 0.35
-	box(Vector3(0.09, 0.012, 0.045), Vector3(0.025, -0.022, 0.022), "#c9cdd0 r0.25 m0.9", head)
+	var club := part(MoonLabParts.of("golf", "Club"), top, parent)
+	club.basis = Basis(Quaternion(Vector3.DOWN, (foot - top).normalized()))
+	club.visibility_range_end = 60.0
 
 
 func _make_pins() -> void:
@@ -141,15 +130,11 @@ func _make_pins() -> void:
 		var at := MoonBase.middle + Vector3(PINS[i].x, 0, PINS[i].y)
 		at.y = MoonGround.height(at)
 		var pin := pivot(to_local(at))
-		cylinder(0.02, 2.6, Vector3(0, 1.3, 0), "#e8e2d0 r0.5", pin)
-		tube([Vector3(0, 2.58, 0), Vector3(0.7, 2.58, 0)], 0.008, "#b4b9bb r0.4 m0.6", pin) # Nothing else would hold it out.
-		box(Vector3(0.68, 0.42, 0.01), Vector3(0.35, 2.36, 0), "#d2571e r0.7", pin)
+		part(MoonLabParts.of("golf", "Flag"), Vector3.ZERO, pin)
 		for face: float in [0.0, PI]:
-			var number := words(str(i + 1), 0.34, Vector3(0.35, 2.36, 0.008 if face == 0.0 else -0.008), Color("f4efe2"), "sign", pin)
+			var number := words(str(i + 1), 0.34, Vector3(0.35, 2.36, 0.03 if face == 0.0 else -0.03), Color("f4efe2"), "sign", pin)
 			number.rotation.y = face
 			number.visibility_range_end = 90.0
-		lathe([Vector2(0.17, 0.0), Vector2(0.21, 0.02), Vector2(0.2, 0.035), Vector2(0.17, 0.03), Vector2(0.16, 0.005)], Vector3.ZERO, "#b4b9bb r0.38 m0.75", pin)
-		cylinder(0.165, 0.012, Vector3(0, 0.004, 0), "#101112 r1", pin)
 		pin.rotation.y = 0.5 + i
 	_lamps = MultiMeshInstance3D.new()
 	_lamps.name = "FlagLamps"

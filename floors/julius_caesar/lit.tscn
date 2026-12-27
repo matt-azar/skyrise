@@ -4,7 +4,7 @@
 [ext_resource type="LightmapGIData" path="res://floors/julius_caesar/light.lmbake" id="2_pc4vx"]
 
 [node name="JuliusCaesar" type="Node3D" unique_id=1295388522]
-metadata/bake_key = "98803703dce686823014c2702c73ec04"
+metadata/bake_key = "4e2854d9674ece6f1589af078aeb9e98"
 
 [node name="Floor" parent="." unique_id=1983393630 instance=ExtResource("1_sshgr")]
 

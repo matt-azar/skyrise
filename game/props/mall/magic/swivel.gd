@@ -1,7 +1,7 @@
 extends Prop
 ## An office chair that turns with whoever sits in it, and coasts when they go.
 
-const Kit := preload("res://game/props/mall/magic/kit.gd")
+const Pieces := preload("res://game/props/mall/pieces.gd")
 
 @export var color := "#1f8a86 r0.8"
 
@@ -13,14 +13,9 @@ var _last := 0.0
 
 func _ready() -> void:
 	_top = pivot(Vector3(0, 0.42, 0))
-	var join := Kit.Join.new()
-	join.rounded(Vector3(0.5, 0.09, 0.48), 0.035, Vector3(0, 0.045, 0), color)
-	join.rounded(Vector3(0.46, 0.5, 0.08), 0.035, Vector3(0, 0.42, -0.25), color, Vector3(-0.12, 0, 0))
-	join.box(Vector3(0.05, 0.3, 0.03), Vector3(0, 0.12, -0.27), "#1d1f24 r0.5")
-	for side: float in [-1.0, 1.0]:
-		join.rounded(Vector3(0.05, 0.03, 0.26), 0.012, Vector3(side * 0.28, 0.25, 0.0), "#1d1f24 r0.5")
-		join.box(Vector3(0.03, 0.22, 0.04), Vector3(side * 0.28, 0.13, -0.02), "#1d1f24 r0.5")
-	part(join.done(), Vector3.ZERO, _top).visibility_range_end = 0.0
+	var pads := part(Pieces.of("mall_magic_things", "SwivelPads"), Vector3.ZERO, _top)
+	pads.material_override = Pieces.paint(Color(color.get_slice(" ", 0)), 0.85)
+	part(Pieces.of("mall_magic_things", "SwivelFrame"), Vector3.ZERO, _top)
 	_seat = find_children("*", "Seat", true, false)[0] as Seat
 	_seat.used.connect(func(_player: Player) -> void:
 		_spin = 0.0

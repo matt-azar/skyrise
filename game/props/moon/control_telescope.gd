@@ -8,6 +8,7 @@ extends Prop
 const GROUP := &"moon_control_telescope"
 const HINT := "[W] [A] [S] [D]  Steer     [E] [Q]  Closer, farther     [1]-[6]  Set positions     [Space]  Take a plate     [F]  Control room lights"
 const MOUNT := Vector3(0, 1.8, 0)
+const LIGHTS := Vector3(0.27, 1.04, -0.12) # The switch on the pier.
 const EYE := Vector3(0, 1.38, -0.86)
 const WIDEST := 3.0 # Half the view, in degrees.
 const CLOSEST := 0.02
@@ -40,6 +41,8 @@ var _sky: ShaderMaterial
 var _glass: Node3D
 var _station: PropStation
 var _tube: Node3D
+var _fork: Node3D
+var _bat: Node3D
 var _title: Label3D
 var _read: Label3D
 var _power: Label3D
@@ -99,16 +102,15 @@ func _ready() -> void:
 		_glass.hide()
 		_motor.stop())
 	_motor = loop("loop_moon_control_turret", MOUNT, -14.0, 12.0)
-	var spare := handle("Turn the control room lights on or off", Vector3(0.12, 0.2, 0.12), Vector3(0.3, 1.1, -0.18), func(_who: Player) -> void: _switch_lights())
+	var spare := handle("Turn the control room lights on or off", Vector3(0.12, 0.22, 0.12), LIGHTS + Vector3(0, 0, -0.03), func(_who: Player) -> void: _switch_lights())
 	spare.name = "Lights"
-	rounded(Vector3(0.09, 0.14, 0.05), 0.01, Vector3(0.3, 1.1, -0.16), "#e9ebe5 r0.5")
-	box(Vector3(0.014, 0.014, 0.04), Vector3(0.3, 1.1, -0.2), "#d2571e r0.5")
-	for i: int in 2:
-		words(["LIGHTS", "CONTROL ROOM"][i], 0.012, Vector3(0.3, 1.145 - i * 0.09, -0.186), Color("2a2d2e"), "sign").rotation.y = PI
+	_bat = pivot(LIGHTS + Vector3(0, 0, -0.057))
+	MoonControlParts.add(self, "bat", Vector3.ZERO, _bat, 1.5)
 	FloorManager.when_complete(func() -> void:
 		net = MoonControl.of(self)
 		if net != null:
 			_lamp = 1.0 if net.lights else 0.0
+			_show_switch()
 			net.changed.connect(_on_changed))
 	_show()
 
@@ -200,18 +202,23 @@ func _from(at_az: float, at_alt: float) -> Array:
 func _switch_lights() -> void:
 	if net != null:
 		net.set_lights(not net.lights)
-		sound("moon_control_toggle", Vector3(0.3, 1.1, -0.2), -8.0)
+		sound("moon_control_toggle", LIGHTS, -8.0)
 
 
 func _on_changed(what: StringName) -> void:
 	if what != &"lights":
 		return
+	_show_switch()
 	var now := 1.0 if net.lights else 0.0
 	get_tree().create_timer(ECHO).timeout.connect(func() -> void:
 		if not is_inside_tree() or net == null or now != (1.0 if net.lights else 0.0):
 			return
 		_lamp = now
 		_show())
+
+
+func _show_switch() -> void:
+	_bat.rotation = Vector3(0.45 if net.lights else -0.45, PI, 0)
 
 
 func _on_pressed(event: InputEvent) -> void:
@@ -273,6 +280,7 @@ func _show() -> void:
 	_read.text = "%05.1f  +%04.1f" % [az, alt]
 	_power.text = _power_of(half)
 	var yaw := clampf(wrapf(az - 180.0, -180.0, 180.0), -34.0, 34.0)
+	_fork.rotation.y = -deg_to_rad(yaw)
 	_tube.rotation = Vector3(-deg_to_rad(33.0 + alt * 0.35), -deg_to_rad(yaw), 0)
 	_oculus.set_shader_parameter(&"tube_way", _tube.basis.z)
 
@@ -327,32 +335,10 @@ func _note(at: Vector3, tall: float, color: Color) -> Label3D:
 
 
 func _make_tube() -> void:
-	const ENAMEL := "#dfe2dc r0.4"
-	const METAL := "#b4b9bb r0.38 m0.75"
-	const ORANGE := "#d2571e r0.5"
+	_fork = pivot(Vector3.ZERO)
+	MoonControlParts.add(self, "fork", Vector3.ZERO, _fork, 1.0, "telescope")
 	_tube = pivot(MOUNT)
-	var barrel := pivot(Vector3.ZERO, _tube)
-	barrel.rotation.x = PI / 2.0 # A lathe stands up; the tube lies along +Z.
-	part(Shapes.lathe(PackedVector2Array([Vector2(0.0, -0.72), Vector2(0.10, -0.72), Vector2(0.115, -0.69), Vector2(0.115, -0.56), Vector2(0.135, -0.52), Vector2(0.135, -0.22),
-			Vector2(0.17, -0.18), Vector2(0.17, 2.0)]), Blocks.material(ENAMEL), 32), Vector3.ZERO, barrel)
-	for ring: Array in [[-0.24, 0.05, ORANGE, 0.142], [-0.13, 0.05, METAL, 0.182], [0.35, 0.06, METAL, 0.184], [1.0, 0.04, ORANGE, 0.176], [-0.70, 0.03, METAL, 0.122]]:
-		cylinder(ring[3], ring[1], Vector3(0, ring[0], 0), ring[2], barrel)
-	cylinder(0.05, 0.2, Vector3(0, -0.8, 0), METAL, barrel)
-	cylinder(0.062, 0.04, Vector3(0, -0.76, 0), "#2a2d2e r0.6", barrel)
-	# The finder on top, and the eyepiece turned up to where an eye can be.
-	var finder := pivot(Vector3(0, 0.235, -0.1), _tube)
-	cylinder(0.03, 0.6, Vector3.ZERO, "#8fa392 r0.45", finder).rotation.x = PI / 2.0
-	cylinder(0.036, 0.05, Vector3(0, 0, 0.3), METAL, finder).rotation.x = PI / 2.0
-	cylinder(0.02, 0.08, Vector3(0, 0, -0.33), "#2a2d2e r0.6", finder).rotation.x = PI / 2.0
-	for z: float in [-0.13, 0.15]:
-		box(Vector3(0.02, 0.09, 0.03), Vector3(0, -0.05, z), METAL, finder)
-	var bend := pivot(Vector3(0, 0, -0.92), _tube)
-	rounded(Vector3(0.105, 0.105, 0.12), 0.02, Vector3.ZERO, "#2a2d2e r0.6", bend)
-	cylinder(0.026, 0.11, Vector3(0, 0.1, 0), METAL, bend)
-	cylinder(0.034, 0.03, Vector3(0, 0.155, 0), "#101112 r0.5", bend)
-	for side: float in [-1.0, 1.0]: # Focus
-		cylinder(0.022, 0.03, Vector3(side * 0.135, 0, -0.62), ORANGE, _tube).rotation.z = PI / 2.0
-		cylinder(0.19, 0.035, Vector3(side * 0.215, 0, 0.08), METAL, _tube).rotation.z = PI / 2.0
+	MoonControlParts.add(self, "tube", Vector3.ZERO, _tube, 1.0, "telescope")
 	var hole := pivot(Vector3(0, 2.9 - 0.012, 0))
 	_oculus = ShaderMaterial.new()
 	_oculus.shader = load("res://game/props/moon/control_dome.gdshader")
@@ -365,7 +351,4 @@ func _make_tube() -> void:
 	disk.rings = 0
 	disk.material = _oculus
 	part(disk, Vector3.ZERO, hole)
-	part(Shapes.lathe(PackedVector2Array([Vector2(1.86, -0.05), Vector2(2.03, -0.05), Vector2(2.03, 0.012), Vector2(1.86, 0.012), Vector2(1.86, -0.05)]), Blocks.material(METAL), 48), Vector3.ZERO, hole)
-	for i: int in 24: # The rollers it turns on.
-		var turn := TAU * i / 24.0
-		box(Vector3(0.05, 0.03, 0.07), Vector3(sin(turn) * 1.945, -0.062, cos(turn) * 1.945), ORANGE if i % 6 == 0 else "#2a2d2e r0.6", hole).rotation.y = turn
+	MoonControlParts.add(self, "ring", Vector3.ZERO, hole, 1.0, "dome")

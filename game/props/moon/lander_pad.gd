@@ -23,13 +23,14 @@ func _ready() -> void:
 	_show(scene, "Ring", Vector3.ZERO, 0.0, skin)
 	_show(scene, "N%d" % number, Vector3.ZERO, 0.0, skin)
 	var facing := atan2(POST.x, POST.z) # The post's front looks away from the pad.
-	_show(scene, "Post", POST, facing, skin)
+	var things := (load("res://art/models/moon_lander/pad_things.glb") as PackedScene).instantiate()
+	_show(things, "Post", POST, facing)
 	var post := pivot(POST)
 	post.rotation.y = facing
 	Blocks.add_shape(self, "Post", Vector3(0.3, 1.3, 0.3), POST + Vector3(0, 0.65, 0))
 	_letter({"home_pad": "KATYDID", "far_pad": "FAR PAD", "rim_pad": "RIM PAD"}[pad], 0.06, Vector3(0, 1.20, 0.083), post)
 	if pad == MoonLander.HOME:
-		_show(scene, "Cart", Vector3(-9.6, 0, 3.2), 0.5, skin)
+		_show(things, "Cart", Vector3(-9.6, 0, 3.2), 0.5)
 		Blocks.add_shape(self, "Cart", Vector3(2.0, 1.3, 1.8), Vector3(-9.6, 0.65, 3.2))
 		handle("Read the fuel gauge", Vector3(0.7, 0.7, 0.7), Vector3(-9.2, 1.35, 3.0), func(_who: Player) -> void:
 			Captions.say(self, "The tank is full. Katydid refuels automatically on the ground."))
@@ -43,11 +44,12 @@ func _ready() -> void:
 		_letter("LANDING REGISTER", 0.034, Vector3(0, 1.10, 0.083), post)
 		handle("Read the landing register", Vector3(0.54, 0.44, 0.54), POST + Vector3(0, 1.14, 0), _read)
 	scene.free()
+	things.free()
 	_make_halos()
 	MoonBase.outdoors(self)
 
 
-func _show(scene: Node, id: String, at: Vector3, turned: float, look: ShaderMaterial) -> void:
+func _show(scene: Node, id: String, at: Vector3, turned: float, look: ShaderMaterial = null) -> void:
 	var shown := part((scene.find_child(id) as MeshInstance3D).mesh, at)
 	shown.rotation.y = turned
 	shown.material_override = look
@@ -62,18 +64,22 @@ func _letter(text: String, height: float, at: Vector3, to: Node3D) -> void:
 func _make_halos() -> void:
 	_lamp_look = ShaderMaterial.new()
 	_lamp_look.shader = load("res://game/props/moon/lander_halo.gdshader")
+	_lamp_look.set_shader_parameter(&"small", 1.0)
 	var many := MultiMesh.new()
 	many.transform_format = MultiMesh.TRANSFORM_3D
 	many.mesh = QuadMesh.new()
 	many.instance_count = 8
+	var stands: Array[Transform3D] = []
 	for i: int in 8:
 		var turned := TAU * (i + 0.5) / 8.0
+		stands.append(Transform3D(Basis(Vector3.UP, turned), Vector3(sin(turned) * 9.2, 0, cos(turned) * 9.2)))
 		many.set_instance_transform(i, Transform3D(Basis.IDENTITY, Vector3(sin(turned) * 9.2, 0.5, cos(turned) * 9.2)))
 	var shown := MultiMeshInstance3D.new()
 	shown.multimesh = many
 	shown.material_override = _lamp_look
 	shown.custom_aabb = AABB(Vector3(-20, -2, -20), Vector3(40, 10, 40))
 	add_child(shown)
+	MoonSurfaceKit.show_many(self, MoonSurfaceKit.meshes("things")["PadLamp"], MoonSurfaceKit.paint(false, 0.2), stands, 160.0).name = "Lamps"
 
 
 func _call_her(_who: Player) -> void:

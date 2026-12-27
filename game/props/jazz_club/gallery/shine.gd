@@ -3,6 +3,7 @@ extends Prop
 
 ## What to use, its strokes, and where it waits.
 const STEPS: Array[Array] = [["Brush off the dust", 5, Vector3(0.3, 0.34, 0.42)], ["Work in the polish", 5, Vector3(-0.3, 0.33, 0.42)], ["Brush to a shine", 8, Vector3(0.3, 0.34, 0.42)], ["Snap the cloth", 6, Vector3(-0.3, 0.36, 0.2)]]
+const OXFORD := "res://art/models/costume_oxford/costume_oxford.gltf"
 const SHOE := Vector3(0, 0.475, 0.56)
 const LEATHER: Array[String] = ["#4a3326 r0.85", "#3a261b r0.7", "#241611 r0.6", "#1f120d r0.22", "#1c100b r0.06"]
 
@@ -11,6 +12,7 @@ var shined := false
 var _station: PropStation
 var _tools: Array[Node3D] = []
 var _shoe: Node3D
+var _leather: MeshInstance3D
 var _step := 0
 var _strokes := 0
 var _side := 1.0
@@ -20,11 +22,10 @@ func _ready() -> void:
 	remember()
 	_shoe = pivot(SHOE)
 	_shoe.rotation.x = 0.18
-	for piece: Array in [[Vector3(0.09, 0.07, 0.26), Vector3(0, 0.01, 0), 0.034], [Vector3(0.076, 0.08, 0.12), Vector3(0, 0.045, -0.07), 0.03]]:
-		rounded(piece[0], piece[2], piece[1], LEATHER[0], _shoe)
-	rounded(Vector3(0.094, 0.014, 0.268), 0.006, Vector3(0, -0.028, 0), "#120c0a r0.8", _shoe)
-	for i: int in 4:
-		tube([Vector3(-0.022, 0.05 + i * 0.012, 0.03 - i * 0.02), Vector3(0.022, 0.05 + i * 0.012, 0.03 - i * 0.02)], 0.0028, "#120c0a r0.9", _shoe)
+	var model := (load(OXFORD) as PackedScene).instantiate()
+	_leather = part((model.get_child(0) as MeshInstance3D).mesh, Vector3(0, -0.034, 0), _shoe)
+	model.free()
+	_polish(LEATHER[0])
 	var brush := pivot(STEPS[0][2])
 	rounded(Vector3(0.055, 0.026, 0.16), 0.01, Vector3(0, 0.028, 0), "#7a4a2a r0.4", brush)
 	box(Vector3(0.045, 0.024, 0.145), Vector3(0, 0.006, 0), "#1a1512 r0.95", brush)
@@ -79,8 +80,7 @@ func stroke() -> void:
 
 
 func _polish(leather: String) -> void:
-	for i: int in 2:
-		(_shoe.get_child(i) as MeshInstance3D).material_override = Blocks.material(leather)
+	_leather.set_surface_override_material(0, Blocks.material(leather))
 
 
 func _rest() -> void:

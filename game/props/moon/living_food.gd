@@ -146,7 +146,7 @@ func _make(tint: String) -> void:
 		tint = String(FOODS[food][3])
 	match kind:
 		Kind.CUP:
-			_add(self, Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.03, 0), Vector2(0.037, 0.085), Vector2(0.039, 0.087), Vector2(0.036, 0.088), Vector2(0.03, 0.01), Vector2(0, 0.008)]), Blocks.material("#e9ebe5 r0.4")), Vector3.ZERO)
+			_add(self, MoonLivingKit.piece("parts_galley", "cup"), Vector3.ZERO)
 			_inside = _add(self, Shapes.lathe(PackedVector2Array([Vector2(0.034, 0.0), Vector2(0.02, 0.003), Vector2(0, 0.005)]), Blocks.material(tint + " r0.12")), Vector3(0, 0.074, 0))
 			size = Vector3(0.08, 0.09, 0.08)
 			pose = Transform3D(Basis.from_euler(Vector3(0.1, 0, 0)), Vector3(0.18, -0.26, -0.42))
@@ -158,17 +158,19 @@ func _make(tint: String) -> void:
 			pose = Transform3D(Basis.from_euler(Vector3(0.5, 0, 0)), Vector3(0.17, -0.24, -0.42))
 		Kind.CAKE:
 			_add(self, MoonLivingKit.Pieces.of("moon_cake", "Slice"), Vector3(0, 0.008, -0.07)).scale = Vector3.ONE * 0.92
-			_add(self, Blocks.cylinder_mesh(Vector3(0.16, 0.008, 0.16), "#e9ebe5 r0.4"), Vector3(0, 0.004, 0))
+			_add(self, MoonLivingKit.piece("parts_galley", "plate_a"), Vector3.ZERO)
 			pose = Transform3D(Basis.from_euler(Vector3(0.4, 0.4, 0)), Vector3(0.16, -0.25, -0.45))
 		Kind.POUCH:
-			# Clear plastic with the food in it, and a nozzle.
-			_add(self, Blocks.rounded_mesh(Vector3(0.115, 0.022, 0.15), 0.01, "#dfe6e4 r0.12 a0.35"), Vector3(0, 0.016, 0))
-			_inside = _add(self, Blocks.rounded_mesh(Vector3(0.095, 0.014, 0.1), 0.006, tint + " r0.95"), Vector3(0, 0.013, 0.012))
+			# Clear plastic with the food in it, sealed at both ends, and a nozzle.
+			_add(self, MoonLivingKit.pillow(0.12, 0.165, 0.017, 0.0012, Blocks.material("#dfe6e4 r0.1 a0.3")), Vector3(0, 0.017, 0))
+			_inside = _add(self, MoonLivingKit.pillow(0.1, 0.108, 0.009, 0.0016, Blocks.material(tint + " r0.95")), Vector3(0, 0.012, 0.014))
 			_inside.mesh = _inside.mesh.duplicate() as Mesh
-			_add(self, Blocks.box_mesh(Vector3(0.115, 0.004, 0.014), "#dfe2dc r0.4"), Vector3(0, 0.016, -0.08))
-			_add(self, Blocks.cylinder_mesh(Vector3(0.016, 0.03, 0.016), "#d2571e r0.4"), Vector3(0, 0.016, -0.098)).rotation.x = PI / 2.0
-			_label(String(FOODS[food][0]).to_upper(), Vector3(0, 0.029, 0.035), 0.0085)
-			_label("ADD %s WATER" % String(FOODS[food][2]).to_upper(), Vector3(0, 0.029, 0.052), 0.006)
+			for end: float in [-0.08, 0.08]:
+				_add(self, Blocks.rounded_mesh(Vector3(0.12, 0.0025, 0.013), 0.001, "#dfe2dc r0.4"), Vector3(0, 0.017, end))
+			_add(self, Shapes.lathe(PackedVector2Array([Vector2(0, -0.02), Vector2(0.013, -0.018), Vector2(0.013, -0.012), Vector2(0.0075, -0.01), Vector2(0.0075, 0.008), Vector2(0.0095, 0.01), Vector2(0.0095, 0.02), Vector2(0, 0.021)]), Blocks.material("#d2571e r0.4")), Vector3(0.03, 0.017, -0.094)).rotation.x = -PI / 2.0
+			_add(self, Blocks.box_mesh(Vector3(0.082, 0.0008, 0.042), "#f2ead2 r0.8"), Vector3(0, 0.0338, 0.042))
+			_label(String(FOODS[food][0]).to_upper(), Vector3(0, 0.0346, 0.036), 0.0082)
+			_label("ADD %s WATER" % String(FOODS[food][2]).to_upper(), Vector3(0, 0.0346, 0.052), 0.006)
 			pose = Transform3D(Basis.from_euler(Vector3(0.75, 0.15, 0)), Vector3(0.17, -0.2, -0.42))
 		Kind.TUBE:
 			_add(self, MoonLivingKit.Pieces.of("moon_supper", "Tube"), Vector3.ZERO)

@@ -1,0 +1,10 @@
+[gd_scene format=3]
+; built from d98882c2010bf56109e038cc382be749 as d103778ef63bd2f864cbf118c4a55142
+
+[ext_resource type="PackedScene" path="res://art/models/moon_suitroom/boot_tray.glb" id="ext_1"]
+
+[node name="MoonSuitsBootTray" type="StaticBody3D" unique_id=409398521]
+
+[node name="BootTray0" parent="." unique_id=233466118 instance=ExtResource("ext_1")]
+
+[editable path="BootTray0"]

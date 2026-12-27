@@ -1,7 +1,10 @@
 [gd_scene format=3]
-; built from af9a5fc6deb03b103a0049c6060e5ff1 as 97015d11f414e895e6707b9b63ba8a23
+; built from 1869a409816999c8b9205596b9f8a55b as 63e3e7064a1d67ebe3e704e589982f55
 
-[ext_resource type="Script" path="res://game/props/moon/living_darts.gd" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/moon_living/dart_case.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/moon/living_darts.gd" id="ext_2"]
 
 [node name="MoonLivingDarts" type="StaticBody3D" unique_id=481331572]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
+
+[node name="DartCase0" parent="." unique_id=1895543801 instance=ExtResource("ext_1")]

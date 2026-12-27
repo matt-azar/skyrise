@@ -1,0 +1,29 @@
+[gd_scene format=3]
+; built from 1c9bdc31cd6b3d34219ce623f258b1cb as 3063bdaab3db40cc9c64a52d0f62d00c
+
+[ext_resource type="PackedScene" path="res://art/models/moon_living/trough.glb" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/plant_aspidistra/plant_aspidistra.gltf" id="ext_2"]
+[ext_resource type="PackedScene" path="res://art/models/snake_plant/snake_plant.gltf" id="ext_3"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.9, 0.8, 0.36)
+
+[node name="MoonLivingTrough" type="StaticBody3D" unique_id=1497776271]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("box_1")
+
+[node name="Trough1" parent="." unique_id=347177260 instance=ExtResource("ext_1")]
+
+[node name="SnakePlant2" parent="." unique_id=707866501 instance=ExtResource("ext_3")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -0.7, 0.75, 0)
+
+[node name="SnakePlant3" parent="." unique_id=707866502 instance=ExtResource("ext_3")]
+transform = Transform3D(0.16496581, 0, 0.9355673, 0, 0.95, 0, -0.9355673, 0, 0.16496581, -0.28, 0.75, 0.02)
+
+[node name="PlantAspidistra4" parent="." unique_id=631062665 instance=ExtResource("ext_2")]
+transform = Transform3D(0.62, 0, 0, 0, 0.62, 0, 0, 0, 0.62, 0.2, 0.75, 0)
+
+[node name="SnakePlant5" parent="." unique_id=707866504 instance=ExtResource("ext_3")]
+transform = Transform3D(-0.7987387, 0, -0.29071712, 0, 0.85, 0, 0.29071712, 0, -0.7987387, 0.72, 0.75, -0.02)

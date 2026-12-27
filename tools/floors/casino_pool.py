@@ -7,6 +7,7 @@ Heights of the basin count from the floor of 63. LOW, HIGH and LAMPS in pool_wat
 follow the outline here.
 """
 from casino_kit import *
+from made_things import made
 
 PROPS = {}
 TILE, SKY_PAINT, NAVY = "casino_pool_tile", "casino_pool_sky", "#0d2140 r0.3"
@@ -394,7 +395,7 @@ add("music_box", [hit(0.86, 1.4, 0.5, 0, 0, 0), b(0.78, 0.5, 0.42, 0, 0.14, 0, W
     + [b(0.7, 0.012, 0.01, 0, 0.66 + i * 0.026, 0.25, INK) for i in range(8)] + splayed_legs(0.7, 0.36, 0.16) + [prism(arc(0, 0, 0.4, 0, 180, 18), 0.4, 0, 1.22, 0, "#ecdcb6 r0.4"), prism(arc(0, 0, 0.32, 0, 180, 18), 0.41, 0, 1.22, 0, "#ffb060 r0.4 g1.0")], script="casino/pool_music_box")
 add("towels", [hit(0.9, 1.45, 0.42, 0, 0, 0)] + [b(0.03, 1.45, 0.4, x, 0, 0, BAMBOO, r=0.012) for x in (-0.44, 0.44)] + [b(0.86, 0.025, 0.4, 0, y, 0, BAMBOO) for y in (0.1, 0.5, 0.9, 1.42)] + [b(0.86, 1.35, 0.012, 0, 0.1, -0.19, CANVAS_B)]
     + [shaped(("TowelCream", "TowelCoral", "TowelTurquoise")[(k + n) % 3], x, y + 0.025 + k * 0.077, 0.01, (0, 2, -1.5, 1)[k]) for n, (x, y) in enumerate(((-0.2, 0.1), (0.2, 0.1), (-0.2, 0.5), (0.2, 0.5))) for k in range(4)], script="casino/pool_towels")
-add("ice", [hit(0.9, 0.95, 0.6, 0, 0, 0), hit(0.86, 0.6, 0.3, 0, 0.92, -0.13), b(0.86, 0.9, 0.56, 0, 0, 0, "#ecdcb6 r0.35", r=0.05), b(0.9, 0.05, 0.6, 0, 0.9, 0, CHROME, r=0.02), b(0.86, 0.55, 0.3, 0, 0.95, -0.13, "#2fa39b r0.35", r=0.05), b(0.3, 0.3, 0.02, -0.2, 1.08, 0.025, "#bfe6ea r0.1 g0.5"), b(0.7, 0.1, 0.02, 0, 0.72, 0.285, CORAL)], script="casino/pool_ice")
+add("ice", [hit(0.9, 0.95, 0.6, 0, 0, 0), hit(0.86, 0.6, 0.3, 0, 0.92, -0.13), *made("ice_machine", 0, 0, 0, kit="casino_fixtures")], script="casino/pool_ice")
 add("radio", [b(0.24, 0.15, 0.07, 0, 0, 0, "#d8573c r0.35", r=0.02), b(0.11, 0.1, 0.01, -0.045, 0.022, 0.034, "#e6c06a r0.4 m0.6"), tube([[0.09, 0.13, 0], [0.17, 0.42, -0.02]], 0.003, CHROME, sides=5)], script="casino/pool_radio")
 add("prints", [], script="casino/pool_prints")
 add("starlight", [cyl(0.05, 1.9, 0, 0, 0, BRASS, solid=True), cyl(0.24, 0.03, 0, 0, 0, BRASS), starburst(0.2, 0.02, 0, 1.86, 0, "#ffd68a r0.4 g1.6"), starburst(0.2, 0.02, 0, 1.86, 0, "#ffd68a r0.4 g1.6", turn=[0, 90, 0])])
@@ -455,7 +456,7 @@ def v(name, level, x, z, yaw, pitch=0, y=1.67, **k):
 VIEWS = [
     v("bar_door", 63, 8.9, 3.4, 250, 2), v("bar_south", 63, 17.4, 12.0, 40, 4), v("bar_counter", 63, 11.8, -0.9, 310, 0), v("bar_behind", 63, 14.6, -3.5, 180, -20), v("bar_booth", 63, 13.6, 12.9, 0, 8, y=1.25), v("bar_east", 63, 19.0, 9.0, 40, 3),
     v("deck_arrive", 64, 0, 3.0, 215, 0), v("deck_pool", 64, 9.4, 11.0, 310, -14), v("deck_north", 64, 11.8, -0.2, 200, -10), v("deck_fire", 64, -1.8, 8.8, 45, -6), v("deck_court", 64, 5.0, 12.6, 90, -14), v("deck_cabana", 64, 13.6, 8.0, 180, -2, y=0.5),
-    v("deck_east", 64, 18.9, 12.6, 20, -4), v("deck_loungers", 64, 14.8, 0.1, 20, -8),
+    v("deck_east", 64, 18.9, 12.6, 20, -4), v("music_box", 64, 4.1, 2.95, 0, -26), v("deck_loungers", 64, 14.8, 0.1, 20, -8),
     v("under", 64, 15.3, 3.6, 150, -14, y=-1.0), v("under_up", 64, 14.6, 6.6, 20, 40, y=-1.6), v("scope", 64, 3.6, 8.2, 0, 0, station="Generated/Props/PoolTelescope/Station", use=True), v("raft", 64, 15.4, 6.6, 0, 0, station="Generated/Props/PoolRaft/Station", use=True),
     v("bar_panel", 63, 13.6, 11.2, 0, 0, station="Generated/Props/PoolConsole/Station", use=True, call=["pull", 2]),
     v("clam", 63, 13.4, 11.4, 5, 4),

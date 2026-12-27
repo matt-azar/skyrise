@@ -268,5 +268,29 @@
   "artist": "Pierre-Auguste Renoir",
   "date": "1881",
   "shape": 0.8018
+ },
+ "marquand": {
+  "title": "Henry G. Marquand",
+  "artist": "John Singer Sargent",
+  "date": "1897",
+  "shape": 0.7969
+ },
+ "kennedy": {
+  "title": "Edward Guthrie Kennedy",
+  "artist": "William Merritt Chase",
+  "date": "ca. 1895",
+  "shape": 0.8057
+ },
+ "whistler": {
+  "title": "James Abbott McNeill Whistler",
+  "artist": "William Merritt Chase",
+  "date": "1885",
+  "shape": 0.4863
+ },
+ "lady_in_black": {
+  "title": "Lady in Black",
+  "artist": "William Merritt Chase",
+  "date": "1888",
+  "shape": 0.4775
  }
 }

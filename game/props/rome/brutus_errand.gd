@@ -25,13 +25,7 @@ var _wait := 0.0
 
 func _ready() -> void:
 	_pair = pivot(Vector3.ZERO)
-	for side: float in [-1.0, 1.0]:
-		var one := pivot(Vector3(side * 0.07, 0.012, 0.02 * side), _pair)
-		one.rotation.y = side * -0.12
-		var sole := part(Shapes.prism(PackedVector2Array([Vector2(-0.028, -0.11), Vector2(0.026, -0.11), Vector2(0.038, 0.03), Vector2(0.034, 0.09), Vector2(0.004, 0.12), Vector2(-0.034, 0.085), Vector2(-0.034, 0.0)]), 0.012, Blocks.material("#6b4526 r0.85")), Vector3(0, 0.006, 0), one)
-		sole.rotation.x = -PI / 2.0
-		for z: float in [-0.06, 0.03]:
-			tube([Vector3(-0.034, 0.012, z), Vector3(-0.026, 0.05, z - 0.005), Vector3(0.026, 0.05, z - 0.005), Vector3(0.034, 0.012, z)], 0.005, "#4a2c18 r0.8", one)
+	part(RomeTiringShapes.model("sandals"), Vector3(0, 0.012, 0), _pair)
 	_dust = pivot(Vector3.ZERO)
 	for i: int in 5: # Where he came in.
 		cylinder(0.045, 0.002, Vector3(0.12 - i * 0.16, 0.001, 0.36 + 0.1 * (i % 2)), "#b9ad94 r1 a0.45", _dust).scale = Vector3(1.5, 1, 0.8)

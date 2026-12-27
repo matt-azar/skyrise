@@ -3,6 +3,7 @@ extends Prop
 ## past it, and a slice falls on the paper.
 
 const MOST := 8
+const HAM := "res://art/models/food_ham_cut/food_ham_cut.gltf"
 
 var slices := 0
 
@@ -33,15 +34,38 @@ func _ready() -> void:
 		box(Vector3(0.011, 0.02, 0.05), Vector3(0, sin(i * 2.1) * 0.06, cos(i * 2.1) * 0.06), "#8c1f1c r0.25", _blade).rotation.x = -i * 2.1
 	_carriage = pivot(Vector3(-0.1, 0.17, 0.06))
 	rounded(Vector3(0.24, 0.016, 0.2), 0.005, Vector3.ZERO, "#a9adae r0.3 m0.85", _carriage)
-	var ham := part(Shapes.sphere(Vector3(0.24, 0.13, 0.15), Blocks.material("#b0605a r0.55")), Vector3(-0.02, 0.072, 0), _carriage)
+	var whole := (load(HAM) as PackedScene).instantiate()
+	var model := whole.get_child(0) as MeshInstance3D
+	var ham := MeshInstance3D.new()
 	ham.name = "Ham"
-	part(Shapes.sphere(Vector3(0.245, 0.137, 0.156), Blocks.material("#e6d2bd r0.6")), Vector3(-0.034, 0.074, 0), _carriage)
+	ham.mesh = _without_slices(model.mesh)
+	ham.scale = Vector3.ONE * 0.56 # Its cut face is toward the blade.
+	ham.rotation.y = PI
+	ham.position = Vector3(-0.012, 0.008, 0)
+	_carriage.add_child(ham)
+	whole.free()
 	rounded(Vector3(0.012, 0.13, 0.12), 0.004, Vector3(-0.13, 0.06, 0), "#b08a45 r0.34 m0.85", _carriage)
 	_pile = pivot(Vector3(0.17, 0.047, -0.02))
 	handle("Turn the wheel", Vector3(0.14, 0.4, 0.38), Vector3(0.33, 0.27, 0.06), func(_player: Player) -> void: crank())
 	_take = handle("Take a slice of ham", Vector3(0.2, 0.09, 0.22), Vector3(0.17, 0.08, 0.02), func(player: Player) -> void: _give(player))
 	_show()
 	Blocks.light_from_probes(self)
+
+
+## The model comes with slices lying beside it, which the slicer makes itself.
+func _without_slices(whole: Mesh) -> ArrayMesh:
+	var kept := ArrayMesh.new()
+	for i: int in whole.get_surface_count():
+		var arrays := Shapes.arrays_of(whole, i)
+		var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var top := 0.0
+		for point: Vector3 in points:
+			top = maxf(top, point.y)
+		if top < 0.03:
+			continue
+		kept.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		kept.surface_set_material(kept.get_surface_count() - 1, whole.surface_get_material(i))
+	return kept
 
 
 func crank() -> void:

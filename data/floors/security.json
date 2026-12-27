@@ -1024,9 +1024,9 @@
     {"id": "workshop_south_light", "at": [-12, 12.2], "y": 3.72, "size": [1.2, 0.3], "energy": 0.8, "range": 5.5, "color": "#ffeccc", "storey": 2}
   ],
   "wells": [
-    {"id": "stairs_1", "rect": [17.55, -3.1, 19.150000000000002, 2.4], "from": 0, "to": 1, "material": "security_iron"},
-    {"id": "stairs_2", "rect": [17.55, -3.1, 19.150000000000002, 2.4], "from": 1, "to": 2, "material": "security_iron"},
-    {"id": "stairs_3", "rect": [17.55, -3.1, 19.150000000000002, 2.4], "from": 2, "to": 3, "material": "security_iron"},
+    {"id": "stairs_1", "rect": [17.55, -2.9, 19.150000000000002, 2.4], "from": 0, "to": 1, "material": "security_iron"},
+    {"id": "stairs_2", "rect": [17.55, -2.9, 19.150000000000002, 2.4], "from": 1, "to": 2, "material": "security_iron"},
+    {"id": "stairs_3", "rect": [17.55, -2.9, 19.150000000000002, 2.4], "from": 2, "to": 3, "material": "security_iron"},
     {"id": "void_e", "rect": [3.4, -3.4, 13, 3.4], "from": 0, "to": 3, "material": "none"},
     {"id": "void_w", "rect": [-13, -3.4, -3.4, 3.4], "from": 0, "to": 3, "material": "none"},
     {"id": "void_s", "rect": [-11, 3.4, 11, 8], "from": 0, "to": 3, "material": "none"},
@@ -1035,9 +1035,9 @@
     {"id": "void_n2", "rect": [-7.5, -11.5, 7.5, -8], "from": 0, "to": 3, "material": "none"}
   ],
   "stairs": [
-    {"id": "stairs_1", "at": [18.35, 3.1], "yaw": 0, "width": 1.5, "rise": 4.0, "run": 6.2, "material": "security_iron", "rail": "security_iron"},
-    {"id": "stairs_2", "at": [18.35, 3.1], "yaw": 0, "width": 1.5, "rise": 4.0, "run": 6.2, "material": "security_iron", "rail": "security_iron", "storey": 1},
-    {"id": "stairs_3", "at": [18.35, 3.1], "yaw": 0, "width": 1.5, "rise": 4.0, "run": 6.2, "material": "security_iron", "rail": "security_iron", "storey": 2}
+    {"id": "stairs_1", "at": [18.35, 2.9], "yaw": 0, "width": 1.5, "rise": 4.0, "run": 5.8, "material": "security_iron", "rail": "security_iron"},
+    {"id": "stairs_2", "at": [18.35, 2.9], "yaw": 0, "width": 1.5, "rise": 4.0, "run": 5.8, "material": "security_iron", "rail": "security_iron", "storey": 1},
+    {"id": "stairs_3", "at": [18.35, 2.9], "yaw": 0, "width": 1.5, "rise": 4.0, "run": 5.8, "material": "security_iron", "rail": "security_iron", "storey": 2}
   ],
   "decks": [
     {"id": "t1_floor_w", "material": "security_lino", "points": [[-1.9169, 14.56], [-5.62, 13.5678], [-8.94, 11.6509], [-11.6509, 8.94], [-13.5678, 5.62], [-14.56, 1.9169], [-14.56, -1.9169], [-13.5678, -5.62], [-11.6509, -8.94], [-8.94, -11.6509], [-5.62, -13.5678], [-1.9169, -14.56], [-14.62, -14.85], [-14.62, 14.85]], "y": 0.004, "thickness": 0.012},
@@ -1086,7 +1086,7 @@
     {"id": "t2_rail_23", "from": [9.9429, -4.1185], "to": [10.67, -1.4047], "material": "security_iron", "storey": 1},
     {"id": "t2_bridge_w", "from": [-0.96, 5.1], "to": [-0.96, 10.67], "material": "security_iron", "storey": 1},
     {"id": "t2_bridge_e", "from": [0.96, 5.1], "to": [0.96, 10.67], "material": "security_iron", "storey": 1},
-    {"id": "t2_well_side", "from": [17.53, 2.4], "to": [17.53, -3.1], "material": "security_iron", "storey": 1},
+    {"id": "t2_well_side", "from": [17.53, 2.4], "to": [17.53, -2.9], "material": "security_iron", "storey": 1},
     {"id": "t3_rail_0", "from": [10.67, -1.4047], "to": [10.67, 1.4047], "material": "security_iron", "storey": 2},
     {"id": "t3_rail_1", "from": [10.67, 1.4047], "to": [9.9429, 4.1185], "material": "security_iron", "storey": 2},
     {"id": "t3_rail_2", "from": [9.9429, 4.1185], "to": [8.5381, 6.5515], "material": "security_iron", "storey": 2},
@@ -1114,7 +1114,7 @@
     {"id": "t3_rail_23", "from": [9.9429, -4.1185], "to": [10.67, -1.4047], "material": "security_iron", "storey": 2},
     {"id": "t3_bridge_w", "from": [-0.96, 5.1], "to": [-0.96, 10.67], "material": "security_iron", "storey": 2},
     {"id": "t3_bridge_e", "from": [0.96, 5.1], "to": [0.96, 10.67], "material": "security_iron", "storey": 2},
-    {"id": "t3_well_side", "from": [17.53, 2.4], "to": [17.53, -3.1], "material": "security_iron", "storey": 2},
+    {"id": "t3_well_side", "from": [17.53, 2.4], "to": [17.53, -2.9], "material": "security_iron", "storey": 2},
     {"id": "t4_tower_rail_0", "from": [5, -1.3397], "to": [5, 1.3397], "material": "security_iron", "storey": 3},
     {"id": "t4_tower_rail_1", "from": [5, 1.3397], "to": [3.6603, 3.6603], "material": "security_iron", "storey": 3},
     {"id": "t4_tower_rail_2", "from": [3.6603, 3.6603], "to": [1.3397, 5], "material": "security_iron", "storey": 3},
@@ -1153,7 +1153,7 @@
     {"id": "t4_rail_23", "from": [9.9429, -4.1185], "to": [10.67, -1.4047], "material": "security_iron", "storey": 3},
     {"id": "t4_bridge_w", "from": [-0.96, 5.1], "to": [-0.96, 10.67], "material": "security_iron", "storey": 3},
     {"id": "t4_bridge_e", "from": [0.96, 5.1], "to": [0.96, 10.67], "material": "security_iron", "storey": 3},
-    {"id": "t4_well_side", "from": [17.53, 2.4], "to": [17.53, -3.1], "material": "security_iron", "storey": 3},
+    {"id": "t4_well_side", "from": [17.53, 2.4], "to": [17.53, -2.9], "material": "security_iron", "storey": 3},
     {"id": "t4_well_end", "from": [17.53, 2.4], "to": [19.8, 2.4], "material": "security_iron", "storey": 3}
   ]
 }

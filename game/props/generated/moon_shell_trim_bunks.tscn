@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from 85b49a8b0ee6b61b9b11c1727ded41dc as 74ae4e4f1cfe6181cb7bee04118ecebd
+
+[ext_resource type="PackedScene" path="res://art/models/moon_shell/bunks.glb" id="ext_1"]
+
+[node name="MoonShellTrimBunks" type="StaticBody3D" unique_id=679740132]
+
+[node name="Bunks0" parent="." unique_id=871401013 instance=ExtResource("ext_1")]

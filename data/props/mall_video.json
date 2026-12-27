@@ -391,13 +391,9 @@
     "mall_travel_plane": {"script": "res://game/props/mall/video/travel/plane.gd", "boxes": [
     ]},
     "mall_travel_suitcase": {"merge": true, "script": "res://game/props/mall/video/travel/suitcase.gd", "boxes": [
-      {"size": [0.66, 0.17, 0.42], "at": [0, 0, 0], "material": "#b8583a r0.5", "radius": 0.025},
-      {"size": [0.6, 0.004, 0.36], "at": [0, 0.17, 0], "material": "#e8b8a0 r0.9", "solid": false},
-      {"size": [0.09, 0.05, 0.22], "at": [-0.2, 0.172, -0.02], "material": "#1d1f24 r0.4", "radius": 0.02, "solid": false},
-      {"size": [0.09, 0.05, 0.22], "at": [-0.07, 0.172, 0.01], "material": "#7a3420 r0.5", "radius": 0.02, "solid": false},
-      {"size": [0.09, 0.05, 0.22], "at": [0.06, 0.172, -0.02], "material": "#f4ecd8 r0.6", "radius": 0.02, "solid": false},
-      {"size": [0.09, 0.05, 0.22], "at": [0.19, 0.172, 0.01], "material": "#1f8a86 r0.6", "radius": 0.02, "solid": false},
-      {"size": [0.05, 0.05, 0.05], "at": [0.24, 0.172, 0.05], "material": "#f0b040 r0.5", "solid": false, "shape": "cylinder"}
+      {"size": [0.66, 0.17, 0.42], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.666, 0.1695, 0.666], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/mall_goods/mall_goods.gltf", "only": "CaseTub"},
+      {"size": [0.57486, 0.21229, 0.57486], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/mall_goods/mall_goods.gltf", "only": "Packed"}
     ]},
     "mall_travel_plinth": {"merge": true, "boxes": [
       {"size": [0.8, 0.3, 2.4], "at": [0, 0, 0], "material": "#1d1f24 r0.4"},
@@ -418,10 +414,9 @@
       {"size": [0.66, 0.16, 0.05], "at": [0.0015, 1.58, -0.09], "material": "#d86c9c r0.5", "solid": false}
     ]},
     "mall_travel_stool": {"merge": true, "seats": [{"at": [0, 0.5, 0], "yaw": 0, "size": [0.55, 1, 0.55]}], "boxes": [
-      {"size": [0.4, 0.03, 0.4], "at": [0, 0, 0], "material": "chrome", "solid": false, "shape": "cylinder"},
-      {"size": [0.05, 0.42, 0.05], "at": [0, 0, 0], "material": "chrome", "solid": false, "shape": "cylinder"},
-      {"size": [0.46, 0.09, 0.46], "at": [0, 0.42, 0], "material": "#eaa888 r0.6", "radius": 0.035},
-      {"size": [0.44, 0.4, 0.06], "at": [0, 0.52, -0.2], "material": "#eaa888 r0.6", "radius": 0.025, "solid": false}
+      {"size": [0.46, 0.09, 0.46], "at": [0, 0.42, 0], "material": "none"},
+      {"size": [0.51784, 0.921824, 0.51784], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/mall_goods/mall_goods.gltf", "only": "CounterStool"},
+      {"size": [0.4969, 0.700563, 0.4969], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/mall_goods/mall_goods.gltf", "only": "CounterStool__2"}
     ]},
     "mall_salon_chair": {"script": "res://game/props/mall/video/salon/salon_chair.gd", "boxes": [
       {"size": [0.5, 0.5, 0.5], "at": [0, 0, 0], "material": "none"}

@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 723ad66ba7e602dcac784167e092613c as ef5c05b23a6500807613c9cadf7cb763
+; built from 659c5ad040faac0d2fa2a1d02a210d0c as ef5c05b23a6500807613c9cadf7cb763
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral/vault_aisle_wide.glb" id="ext_1"]
 

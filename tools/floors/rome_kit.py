@@ -8,6 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floor_kit import *
+from made_things import made, stored, bent
 
 # Materials. Keep to these, so that every level looks like one place.
 RED, OCHRE, LIME = "rome_red", "rome_ochre", "rome_cream" # Plaster walls. Red below, lime or ochre above.
@@ -56,6 +57,16 @@ def find(name, x, y, z, yaw=0, scale=1.0, tip=None, solid=False):
     w, h, d = (q * scale for q in size)
     turn = [tip[0], yaw, tip[1]] if tip else [0, yaw, 0] if yaw else None
     return b(max(w, d), h, max(w, d), x, y, z, "none", turn=turn, solid=solid, shape="model", scene=f"res://art/models/{kit}/{kit}.gltf", only=name)
+
+
+def thing(name, x, y, z, yaw=0, scale=1.0, tip=None):
+    """A thing from tools/rome/things.py, such as a saddle or an awning, with its origin at x, y, z."""
+    return made(name, x, y, z, yaw, scale, tip, "rome_things")
+
+
+def linen(name, x, y, z, yaw=0, scale=1.0):
+    """Folded cloth, 0.36 by 0.26: fold_linen, fold_cream, fold_red, fold_blanket and others of tools/hospital/clothes.py."""
+    return made(name, x, y, z, yaw, scale, None, "hospital_clothes")
 
 
 def heap(names, count, x, y, z, w, d, seed=1, scale=1.0, layers=2):

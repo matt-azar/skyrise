@@ -3,10 +3,9 @@
 Signs, dials and charts come from the sheet that tools/assets/lab_front.py draws.
 """
 from lab_kit import *
+from office_furniture import shelf_of, thing
 
 S = "secret_lab/front_"
-WOOD, DESK, PANEL = "#7d5f3c r0.5", "#9a978a r0.45 m0.15", "#8d8b74 r0.45 m0.2" # The office: varnish and gray-green steel
-COPPER = "#b0693c r0.35 m0.55"
 # Colors of the floor lines, muted so that only warnings are bright. As in tools/assets/lab_front.py.
 LINES = {"signals": "#5f7180", "files": "#6b695f", "hangar": "#9a6c49", "physics": "#875047", "life": "#69784f", "canteen": "#9f8850"}
 OFFICE_SOUTH = 7.13 # The face of the drab wall that hides the lab's
@@ -16,38 +15,23 @@ PROPS = {}
 
 # The office
 def counter():
-    b_ = [s(3.2, 0.92, 0.5, 0, 0.0, 0, "none"), b(3.3, 0.04, 0.6, 0, 0.96, 0, WOOD, r=0.012), b(3.24, 0.07, 0.03, 0, 0.885, 0.27, WOOD, r=0.006)]
-    b_ += [b(3.12, 0.1, 0.42, 0, 0, 0, "#3a372e r0.8")]
-    for i in range(4): # Steel fronts with a rolled edge
-        x = -1.2 + i * 0.8
-        b_ += [b(0.79, 0.8, 0.48, x, 0.1, 0, "#a39a7e r0.5 m0.1", r=0.008), b(0.68, 0.62, 0.012, x, 0.19, 0.243, "#aca388 r0.5 m0.1", r=0.005), b(0.68, 0.04, 0.02, x, 0.115, -0.24, "#77755f r0.5")]
-        b_ += [b(0.79, 0.36, 0.02, x, 0.5, -0.235, "#5a574a r0.8")] # Open shelf on the clerk's side
-    # A blotter, forms in a tray, a pen on its chain, a speaker and a card
-    b_ += [b(0.44, 0.006, 0.3, 0.72, 1.0, 0.02, "#55604a r0.95"), b(0.21, 0.003, 0.15, 0.71, 1.005, 0.02, PAPER)]
-    b_ += [b(0.26, 0.012, 0.34, 0.02, 1.0, 0.05, "#77755f r0.5", r=0.004), b(0.01, 0.03, 0.34, -0.11, 1.0, 0.05, "#77755f r0.5"), b(0.01, 0.03, 0.34, 0.15, 1.0, 0.05, "#77755f r0.5"), b(0.215, 0.022, 0.285, 0.02, 1.012, 0.05, PAPER)]
-    b_ += [cyl(0.05, 0.012, 0.3, 1.0, 0.17, BAKELITE), tube([[0.3, 0.02, 0.17], [0.32, 0.006, 0.1], [0.36, 0.004, 0.06], [0.33, 0.004, 0.0], [0.38, 0.006, -0.06]], 0.0025, STEEL, 0, 1.0, 0, 5), tube([[0.38, 0.008, -0.06], [0.44, 0.008, -0.13]], 0.005, "#1d2f55 r0.3", 0, 1.0, 0, 6)]
-    b_ += [b(0.16, 0.13, 0.09, -0.35, 1.0, 0.0, "#6d6a5e r0.5", r=0.015)] + [b(0.11, 0.005, 0.004, -0.35, 1.03 + i * 0.014, 0.046, "#26282a r0.8") for i in range(6)]
-    b_ += [b(0.18, 0.1, 0.004, 1.3, 1.0, 0.1, PAPER, turn=[-14, 0, 0]), b(0.16, 0.01, 0.05, 1.3, 1.0, 0.09, WOOD)]
-    return prop(b_, script=S + "counter")
+    """From the east wall, at x -3.7 here, to a free end at 1.6. The clerk's side is -Z."""
+    b_ = [s(5.3, 0.99, 0.5, -1.05, 0.0, 0, "none"), *thing("counter"), *thing("counter_things", 0, 1.0)]
+    for i, (low, high, seed) in enumerate(((0, .97, 3), (1.05, 1.7, 8), (2.1, 3.02, 5), (3.6, 4.1, 12), (4.24, 5.1, 21))): # What the clerk keeps under it
+        b_ += shelf_of(-3.62 + low, -3.62 + high, 0.142, -0.08, 0.36, seed, 0.22, 180, ("box", "carton", "carton")) + shelf_of(-3.6 + low, -3.64 + high, 0.542, -0.08, 0.34, seed + 40, 0.22, 180, ("book", "box", "book"))
+    return prop(b_, script=S + "counter", merge=True)
 
 
 PROPS["lab_front_sign"] = prop([], script=S + "sign")
 PROPS["lab_front_counter"] = counter()
+PROPS["lab_front_low_rail"] = prop([s(2.3, 0.85, 0.07, 0, 0, 0, "none"), *thing("low_rail")], merge=True)
+PROPS["lab_front_gate"] = prop([], script=S + "gate")
 PROPS["lab_front_cabinet"] = prop([b(2.3, 0.006, 0.012, -0.5, 0, 0.1, STEEL), b(2.3, 0.006, 0.012, -0.5, 0, 0.34, STEEL),
                                    b(1.1, 0.002, 0.3, -0.55, 0.0005, 0.22, "#4a3a28 r0.35")], script=S + "cabinet") # A track, and where the wax is worn
-files = [s(0.52, 1.36, 0.6, 0, 0.04, 0, PANEL, r=0.008), b(0.48, 0.05, 0.54, 0, 0, 0, "#3a372e r0.8")]
-files += [b(0.49, 0.29, 0.004, 0, 0.94 - i * 0.325 + 0.14, 0.3, "#24231e r0.9") for i in range(4)]
-PROPS["lab_front_files"] = prop(files, script=S + "drawers", merge=True)
+PROPS["lab_front_files"] = prop([s(0.52, 1.38, 0.58, 0, 0, 0, "none"), *thing("files")], script=S + "drawers", merge=True)
 PROPS["lab_front_file_top"] = prop([hit(0.42, 0.31, 0.36, 0, 0, 0), *file_box(0.42, 0.31, 0.36, 0, 0, 0)], merge=True)
-desk = [s(1.6, 0.04, 0.78, 0, 0.72, 0, "#6d6a4d r0.7", r=0.01), b(1.62, 0.022, 0.8, 0, 0.712, 0, STEEL, r=0.006)]
-for x in (-0.56, 0.56):
-    desk += [s(0.42, 0.66, 0.68, x, 0.05, 0, DESK, r=0.008), b(0.38, 0.05, 0.62, x, 0, 0, "#3a372e r0.8")] + [b(0.385, h, 0.004, x, y, 0.341, "#24231e r0.9") for y, h in ((0.52, 0.15), (0.34, 0.16), (0.09, 0.23))]
-desk += [b(0.7, 0.5, 0.02, 0, 0.2, -0.32, DESK)]
-desk += [b(0.5, 0.004, 0.36, 0.0, 0.76, 0.12, "#55604a r0.95"), b(0.24, 0.05, 0.012, 0.42, 0.762, -0.33, WOOD, turn=[14, 0, 0]), # Blotter, nameplate
-         b(0.27, 0.01, 0.34, -0.6, 0.76, 0.12, "#77755f r0.5"), b(0.27, 0.01, 0.34, -0.6, 0.85, 0.12, "#77755f r0.5"), b(0.21, 0.03, 0.28, -0.6, 0.77, 0.12, PAPER), b(0.21, 0.012, 0.28, -0.6, 0.86, 0.12, PAPER)]
-desk += [cyl(0.008, 0.1, x, 0.76, z, STEEL) for x in (-0.73, -0.47) for z in (-0.04, 0.28)]
-desk += [lathe([[0, 0], [0.034, 0], [0.036, 0.09], [0.031, 0.09], [0.03, 0.01], [0, 0.01]], 0.66, 0.76, -0.2, "#8f3328 r0.4", 16)] + [cyl(0.007, 0.16, 0.655 + i * 0.012, 0.765, -0.2 + (i % 2) * 0.014, "#b8912e r0.5", turn=[4 * i - 4, 0, 5 - 6 * i]) for i in range(3)]
-desk += [lathe([[0, 0], [0.036, 0], [0.04, 0.08], [0.036, 0.08], [0.033, 0.01], [0, 0.01]], 0.3, 0.76, 0.3, "#e4dfcd r0.3", 16), cyl(0.066, 0.004, 0.3, 0.82, 0.3, "#3a2416 r0.2")]
+desk = [s(1.62, 0.04, 0.8, 0, 0.72, 0, "none"), s(0.69, 0.5, 0.02, 0, 0.2, -0.32, "none"), *thing("desk"), *thing("desk_things", 0, 0.76)]
+desk += [s(0.42, 0.72, 0.68, x, 0, 0, "none") for x in (-0.56, 0.56)]
 PROPS["lab_front_desk"] = prop(desk, script=S + "drawers", merge=True)
 
 
@@ -59,56 +43,44 @@ def chair(kind):
 PROPS["lab_front_chair"] = chair("office_oak")
 PROPS["lab_front_desk_chair"] = chair("banker_oak")
 # The weighing bench
-bench = [s(2.15, 0.05, 0.76, 0, 0.85, 0, WOOD, r=0.012), b(2.05, 0.1, 0.03, 0, 0.75, 0.33, WOOD), b(2.0, 0.03, 0.55, 0, 0.2, -0.05, WOOD, r=0.008), s(2.05, 0.5, 0.3, 0, 0.3, -0.2, "none")]
-bench += [s(0.07, 0.85, 0.07, x, 0, z, WOOD, r=0.01) for x in (-1.0, 1.0) for z in (-0.31, 0.31)]
+bench = [s(2.15, 0.05, 0.76, 0, 0.85, 0, "none"), s(2.05, 0.6, 0.3, 0, 0.2, -0.2, "none"), *thing("table")]
+bench += [s(0.07, 0.85, 0.07, x, 0, z, "none") for x in (-1.0, 1.0) for z in (-0.31, 0.31)]
 bench += [b(0.42, 0.002, 0.28, -0.56, 0.9, 0.125, "#55604a r0.95")] # Felt under the things
 bench += [b(0.46, 0.022, 0.2, 0.42, 0.9, 0.1, "walnut", r=0.005), b(0.46, 0.12, 0.012, 0.42, 0.915, -0.045, "walnut", r=0.004, turn=[-14, 0, 0])] # The weights' box and its lid
 bench += carton(0.5, 0.26, 0.34, -0.6, 0.23, -0.06, seed=2) + file_box(0.34, 0.2, 0.3, 0.1, 0.23, -0.06)
 for w, h, x, y, cover in ((0.36, 0.05, 0.6, 0.23, "brown"), (0.34, 0.045, 0.61, 0.28, "red"), (0.36, 0.04, 0.6, 0.325, "green")):
     bench += standing_book(w, h, 0.27, x, y, -0.05, cover, "lying")
-PROPS["lab_front_balance"] = prop(bench, script=S + "balance")
-PROPS["lab_front_yardstick"] = prop([b(1.1, 0.24, 0.02, 0, -0.12, 0.01, WOOD, r=0.005)] + [b(0.02, 0.05, 0.05, x, -0.045, 0.035, "brass", r=0.004) for x in (-0.36, 0.36)] + [b(0.24, 0.024, 0.003, 0, -0.105, 0.021, "brass")], script=S + "yardstick", merge=True)
-shelf = [s(1.75, 0.9, 0.42, 0, 0, 0, PANEL, r=0.008), b(1.8, 0.03, 0.46, 0, 0.99, 0, WOOD, r=0.008), b(1.8, 0.09, 0.02, 0, 0.9, 0.2, WOOD), b(1.75, 0.09, 0.4, 0, 0.9, -0.01, WOOD), b(1.8, 0.5, 0.02, 0, 1.02, -0.215, "#a3987a r0.8", r=0.008)]
-for x in (-0.44, 0.44):
-    shelf += [b(0.83, 0.76, 0.012, x, 0.08, 0.212, "#989680 r0.45 m0.2", r=0.005), b(0.02, 0.12, 0.02, x * 0.13, 0.42, 0.224, ALUMINUM, r=0.005)]
-PROPS["lab_front_measures"] = prop(shelf, script=S + "measures")
-PROPS["lab_front_second"] = prop([b(0.34, 1.12, 0.012, 0, -0.56, 0.006, WOOD), b(0.03, 1.12, 0.1, -0.165, -0.56, 0.05, WOOD, r=0.006), b(0.03, 1.12, 0.1, 0.165, -0.56, 0.05, WOOD, r=0.006), b(0.4, 0.05, 0.13, 0, 0.55, 0.065, WOOD, r=0.01), b(0.4, 0.05, 0.13, 0, -0.6, 0.065, WOOD, r=0.01),
-                                  b(0.3, 0.3, 0.045, 0, 0.21, 0.038, WOOD, r=0.008), b(0.2, 0.04, 0.004, 0, -0.53, 0.014, "brass")], script=S + "second", merge=True)
+PROPS["lab_front_balance"] = prop(bench, script=S + "balance", merge=True)
+PROPS["lab_front_weights"] = prop([hit(0.92, 0.2, 0.18, 0.02, 0, 0), *thing("weights")], merge=True)
+PROPS["lab_front_yardstick"] = prop([b(1.1, 0.24, 0.02, 0, -0.12, 0.01, "#7d5f3c r0.5", r=0.008)] + [b(0.02, 0.05, 0.05, x, -0.045, 0.035, "brass", r=0.004) for x in (-0.36, 0.36)] + [b(0.24, 0.024, 0.003, 0, -0.105, 0.021, "brass")], script=S + "yardstick", merge=True)
+PROPS["lab_front_measures"] = prop([s(1.8, 1.02, 0.42, 0, 0, 0, "none"), *thing("measures")], script=S + "measures", merge=True)
+PROPS["lab_front_second"] = prop(thing("regulator"), script=S + "second", merge=True)
 PROPS["lab_front_fan"] = prop([lathe([[0, 0], [0.09, 0], [0.092, 0.012], [0.05, 0.03], [0.014, 0.05], [0.012, 0.2], [0, 0.21]], 0, 0, 0, "#54584f r0.45", 20), b(0.03, 0.016, 0.02, 0, 0.022, 0.07, ALUMINUM, r=0.004)], script=S + "fan")
 PROPS["lab_front_typewriter"] = prop([], script=S + "typewriter")
-# A snake plant, which asks for nothing
-plant = [s(0.26, 0.24, 0.26, 0, 0, 0, "none"), lathe([[0, 0], [0.1, 0], [0.125, 0.2], [0.135, 0.205], [0.135, 0.235], [0.12, 0.235], [0.115, 0.2], [0, 0.2]], 0, 0, 0, "#8a5a44 r0.8", 18), cyl(0.3, 0.012, 0, 0, 0, "#77756b r0.6")]
-PROPS["lab_front_plant"] = prop(plant, models=[model("snake_plant", 0, 0.185, 0, 40, 1.05)])
+# A snake plant, which asks for nothing, on a stand
+plant = [s(0.3, 0.7, 0.3, 0, 0, 0, "none"), *thing("stand"), lathe([[0, 0], [0.1, 0], [0.125, 0.2], [0.135, 0.205], [0.135, 0.235], [0.12, 0.235], [0.115, 0.2], [0, 0.2]], 0, 0.422, 0, "#8a5a44 r0.8", 22), cyl(0.3, 0.012, 0, 0.422, 0, "#77756b r0.6")]
+PROPS["lab_front_plant"] = prop(plant, models=[model("snake_plant", 0, 0.607, 0, 40, 1.05)])
 # A coat stand with a raincoat and a hat
-coats = [s(0.1, 1.75, 0.1, 0, 0, 0, "none"), lathe([[0, 0], [0.19, 0], [0.19, 0.02], [0.06, 0.05], [0.022, 0.09], [0.018, 1.7], [0.03, 1.73], [0.02, 1.77], [0, 1.78]], 0, 0, 0, WOOD, 16)]
-for a in (0, 90, 180, 270):
-    ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
-    coats += [tube([[0.012 * ca, 0, 0.012 * sa], [0.1 * ca, 0.02, 0.1 * sa], [0.14 * ca, 0.09, 0.14 * sa]], 0.008, WOOD, 0, 1.58, 0, 7), sph(0.026, 0.026, 0.026, 0.14 * ca, 1.66, 0.14 * sa, WOOD, 8)]
-coats += made("coat_rain", 0.13, 1.645, 0, 90) + made("basement_fedora_gray", 0, 1.71, 0, 40, tip=(0, 7), kit="basement_fedora_gray")
-PROPS["lab_front_coats"] = prop(coats)
+coats = [s(0.24, 1.75, 0.24, 0, 0, 0, "none"), *thing("coat_stand", kit="lab_files")]
+coats += made("coat_rain", 0.126, 1.7, 0.053, 67) + made("basement_fedora_gray", 0, 1.735, 0, 40, tip=(0, 7), kit="basement_fedora_gray")
+PROPS["lab_front_coats"] = prop(coats, merge=True)
 # A shelf of binders, all the same
-binders = [b(1.5, 0.025, 0.26, 0, 0, 0.13, WOOD, r=0.005)] + [b(0.02, 0.14, 0.2, x, -0.14, 0.1, WOOD, r=0.004) for x in (-0.6, 0.6)]
+binders = thing("bracket_shelf")
 for i in range(17):
     x = -0.68 + i * 0.076
-    lean = 0 if i < 16 else -14
-    binders += [b(0.068, 0.3, 0.23, x + (0.03 if lean else 0), 0.027, 0.13, ("#6d6a4d r0.8", "#5f5d48 r0.8", "#746f58 r0.8")[i * 7 % 3], r=0.006, turn=[0, 0, lean] if lean else None)]
-    if not lean: binders += [b(0.046, 0.07, 0.002, x, 0.17, 0.246, PAPER), b(0.034, 0.006, 0.002, x, 0.215, 0.247, "#3a372e r0.9"), b(0.026, 0.006, 0.002, x, 0.2, 0.247, "#3a372e r0.9"), cyl(0.02, 0.003, x, 0.075, 0.246, STEEL, turn=[90, 0, 0])]
-PROPS["lab_front_binders"] = prop(binders)
-PROPS["lab_front_mat"] = prop([b(1.3, 0.012, 0.8, 0, 0, 0, "#4b463b r1", r=0.005), b(1.2, 0.013, 0.7, 0, 0, 0, "#565044 r1", r=0.005)], merge=True)
-PROPS["lab_front_post"] = prop([b(0.3, 3.45, 0.016, 0, 0, 0.004, STEEL, r=0.004)] + [b(0.018, 0.018, 0.006, x, 0.3 + i * 0.7, 0.015, ALUMINUM) for i in range(5) for x in (-0.12, 0.12)])
+    binders += standing_book(0.066, 0.3, 0.23, x + (0.03 if i == 16 else 0), 0.027, 0.13, ("green", "gray", "green")[i * 7 % 3], "plain") if i < 16 else []
+    if i < 16: binders += [b(0.046, 0.07, 0.002, x, 0.17, 0.246, PAPER), b(0.034, 0.006, 0.002, x, 0.215, 0.247, "#3a372e r0.9"), b(0.026, 0.006, 0.002, x, 0.2, 0.247, "#3a372e r0.9")]
+PROPS["lab_front_binders"] = prop(binders, merge=True)
+low = [s(1.5, 0.86, 0.3, 0, 0, 0.16, "none"), *thing("low_shelf")]
+for i, (x, y) in enumerate(((-0.715, 0.09), (0.02, 0.09), (-0.715, 0.47), (0.02, 0.47))):
+    low += shelf_of(x, x + 0.69, y, 0.16, 0.34, 60 + i, 0.21, 0, (("box", "carton"), ("book", "box"), ("book",), ("book", "book", "box"))[i])
+low += file_box(0.4, 0.28, 0.28, -0.42, 0.863, 0.16, 4, "green") + standing_book(0.32, 0.05, 0.22, 0.28, 0.863, 0.16, "red", "lying", 8) + standing_book(0.3, 0.045, 0.21, 0.29, 0.913, 0.16, "gray", "lying", -5) + made("geranium", 0.55, 0.863, 0.15, 30, 0.8)
+PROPS["lab_front_low_shelf"] = prop(low, merge=True)
+PROPS["lab_front_mat"] = prop(thing("mat"), merge=True)
+PROPS["lab_front_post"] = prop(thing("post"), merge=True)
 
 # The airlock
-arch = []
-for x in (-0.74, 0.74):
-    arch += [s(0.24, 2.2, 0.72, x, 0, 0, IVORY, r=0.03), b(0.25, 0.1, 0.74, x, 0.0, 0, DARK, r=0.02), b(0.244, 0.06, 0.725, x, 1.52, 0, MAGENTA), b(0.246, 0.05, 0.726, x, 1.46, 0, YELLOW)]
-    side = 1 if x < 0 else -1
-    arch += [b(0.006, 1.66, 0.12, x + side * 0.121, 1.07 - 0.83, 0, STEEL)] # A frame for the light
-    for z in (-0.22, 0.22):
-        arch += [{**lathe([[0.015, 0], [0.015, 0.02], [0, 0.02]], x + side * 0.125, 0.45 + i * 0.35, z, ALUMINUM, 10), "turn": [0, 0, -90 * side]} for i in range(5)]
-arch += [s(1.72, 0.26, 0.72, 0, 2.2, 0, IVORY, r=0.03), b(1.1, 0.02, 0.56, 0, 2.185, 0, STEEL)] + [cyl(0.05, 0.03, x, 2.16, z, ALUMINUM) for x in (-0.36, -0.12, 0.12, 0.36) for z in (-0.16, 0.16)]
-arch += [b(1.24, 0.012, 0.8, 0, 0, 0, DARK)] + [b(1.22, 0.006, 0.014, 0, 0.012, -0.36 + i * 0.045, STEEL) for i in range(17)] # The grate
-arch += [tube([[0.6, 0, -0.25], [0.6, 0.3, -0.25], [0.55, 0.36, -0.25], [-0.3, 0.36, -0.25], [-0.36, 0.42, -0.25], [-0.36, 0.56, -0.25]], 0.035, STEEL, 0, 2.44, 0, 10), cyl(0.3, 0.2, 0.2, 2.46, 0.1, SAND), cyl(0.31, 0.02, 0.2, 2.54, 0.1, STEEL)]
-arch += [b(0.13, 0.16, 0.03, 0.78, 1.12, 0.37, STEEL, r=0.008)]
+arch = [s(0.24, 2.2, 0.72, x, 0, 0, "none") for x in (-0.74, 0.74)] + [s(1.72, 0.26, 0.72, 0, 2.2, 0, "none"), *thing("shower")]
 PROPS["lab_front_shower"] = prop(arch, script=S + "shower", merge=True)
 suits = [b(2.7, 0.02, 0.3, 0, 2.02, 0.04, SAND, r=0.006), tube([[-1.3, 0, 0], [1.3, 0, 0]], 0.014, STEEL, 0, 1.985, 0, 10)] + [b(0.03, 0.2, 0.26, x, 1.86, 0.0, SAND, r=0.005) for x in (-1.32, 1.32)]
 suits += [b(0.36, 0.055, 0.006, (i - 2) * 0.5, 1.975, 0.193, IVORY) for i in range(5)] + [s(2.7, 2.0, 0.2, 0, 0, 0.0, "none")]
@@ -116,60 +88,62 @@ suits += [b(2.7, 0.03, 0.34, 0, 0.1, 0.1, SAND, r=0.006)] + [b(0.03, 0.1, 0.3, x
 for i in range(4): # Boots under them
     suits += made("basement_boots_black", (i - 2) * 0.5, 0.13, 0.12, (3, -5, 8, -2)[i], kit="basement_boots_black")
 PROPS["lab_front_suits"] = prop(suits, script=S + "suits", merge=True)
-PROPS["lab_front_board"] = prop([b(0.8, 0.94, 0.055, 0, -0.47, 0.03, STONE, r=0.012), b(0.06, 0.8, 0.03, 0.2, 0.46, 0.02, STEEL), b(0.2, 0.05, 0.05, 0.2, 0.465, 0.03, STEEL, r=0.008)], script=S + "board")
-PROPS["lab_front_alarm"] = prop([b(0.32, 0.44, 0.08, 0, -0.2, 0.04, MAGENTA, r=0.012), b(0.27, 0.2, 0.01, 0, -0.14, 0.081, YELLOW, r=0.004), b(0.03, 0.8, 0.03, 0.1, 0.24, 0.02, STEEL)], script=S + "alarm")
-PROPS["lab_front_beacon"] = prop([b(0.16, 0.03, 0.16, 0, 0, 0, DARK, r=0.01), b(0.13, 0.03, 0.18, 0, -0.03, -0.0, STEEL, r=0.008), b(0.13, 0.12, 0.02, 0, -0.1, -0.09, STEEL)], script=S + "beacon")
-PROPS["lab_front_geiger"] = prop([b(0.5, 0.025, 0.28, 0, -0.026, 0.02, STEEL, r=0.006)] + [b(0.02, 0.14, 0.2, x, -0.16, -0.01, STEEL, r=0.005) for x in (-0.2, 0.2)] + [b(0.5, 0.26, 0.015, 0, 0, -0.11, SAND, r=0.005)], script=S + "geiger")
-PROPS["lab_front_punch"] = prop([s(0.26, 0.42, 0.12, -0.12, -0.2, 0.06, STONE, r=0.02), b(0.16, 0.03, 0.04, -0.12, -0.12, 0.125, DARK, r=0.008), b(0.09, 0.006, 0.025, -0.12, -0.105, 0.14, ALUMINUM), b(0.19, 0.19, 0.006, -0.12, -0.005, 0.119, ALUMINUM, r=0.002),
-                                 b(0.27, 0.58, 0.016, 0.3, -0.31, 0.008, SAND, r=0.005)] + [b(0.24, 0.045, 0.022, 0.3, 0.2 - 0.075 - i * 0.135, 0.028, STEEL, r=0.003) for i in range(4)], script=S + "punch", merge=True)
+PROPS["lab_front_board"] = prop(thing("board"), script=S + "board", merge=True)
+PROPS["lab_front_alarm"] = prop(thing("alarm"), script=S + "alarm", merge=True)
+PROPS["lab_front_beacon"] = prop(thing("beacon"), script=S + "beacon", merge=True)
+PROPS["lab_front_geiger"] = prop(thing("geiger_shelf"), script=S + "geiger", merge=True)
+PROPS["lab_front_punch"] = prop([s(0.28, 0.44, 0.12, -0.12, -0.2, 0.06, "none"), *thing("time_clock")], script=S + "punch", merge=True)
 
 
-def long_seat(wide, places):
-    c = [s(wide, 0.44, 0.34, 0, 0, 0, "none"), *seat("bench_brown", size=(wide, 0.475, 0.4))]
+def long_seat(wide, places, slats=False):
+    c = [s(wide, 0.44, 0.34, 0, 0, 0, "none"), *(thing("slat_bench") if slats else seat("bench_brown", size=(wide, 0.475, 0.4)))]
     step = wide / places
-    return prop(c, seats=[{"at": [(i - (places - 1) / 2) * step, 0.47, 0.02], "size": [step - 0.06, 0.95, 0.44]} for i in range(places)])
+    return prop(c, merge=True, seats=[{"at": [(i - (places - 1) / 2) * step, 0.47, 0.02], "size": [step - 0.06, 0.95, 0.44]} for i in range(places)])
 
 
-PROPS["lab_front_bench"] = long_seat(1.5, 3)
+PROPS["lab_front_bench"], PROPS["lab_front_slats"] = long_seat(1.5, 3), long_seat(1.5, 3, True)
 PROPS["lab_front_rail"] = prop([s(1.38, 1.0, 0.05, 0, 0, 0, "none"), tube([[-0.69, 0, 0], [-0.69, 0.92, 0], [-0.65, 0.98, 0], [0.65, 0.98, 0], [0.69, 0.92, 0], [0.69, 0, 0]], 0.022, YELLOW, 0, 0, 0, 10), tube([[-0.69, 0, 0], [0.69, 0, 0]], 0.016, YELLOW, 0, 0.5, 0, 8),
                                 cyl(0.09, 0.012, -0.69, 0, 0, YELLOW), cyl(0.09, 0.012, 0.69, 0, 0, YELLOW), b(0.5, 0.14, 0.012, 0, 0.66, 0, YELLOW, r=0.004)] + [tube([[-0.2 + i * 0.1, 0, 0], [-0.14 + i * 0.1, 0.12, 0]], 0.014, MAGENTA, 0, 0.67, 0.0, 5) for i in range(5)])
 
 # The passages
 PROPS["lab_front_phone"] = prop([b(0.17, 0.3, 0.08, 0, -0.14, 0.04, BAKELITE, r=0.02), b(0.15, 0.17, 0.04, 0, -0.07, 0.08, BAKELITE, r=0.018), b(0.03, 0.035, 0.05, -0.05, 0.145, 0.06, BAKELITE, r=0.01), b(0.03, 0.035, 0.05, 0.05, 0.145, 0.06, BAKELITE, r=0.01),
                                  b(0.18, 0.21, 0.003, 0.27, -0.105, 0.0015, STEEL)], script=S + "phone", merge=True)
-PROPS["lab_front_address"] = prop([b(0.38, 0.36, 0.075, 0, -0.18, 0.04, STONE, r=0.012), b(0.2, 0.06, 0.02, 0, 0.055, 0.075, DARK, r=0.006)] + [b(0.17, 0.004, 0.004, 0, 0.066 + i * 0.011, 0.086, STEEL) for i in range(4)] + [b(0.04, 1.2, 0.03, 0, 0.18, 0.02, STEEL)], script=S + "address", merge=True)
+PROPS["lab_front_address"] = prop(thing("address"), script=S + "address", merge=True)
 PROPS["lab_front_horn"] = prop([b(0.1, 0.1, 0.05, 0, -0.05, 0.025, STONE, r=0.01), {**lathe([[0, 0], [0.035, 0], [0.04, 0.08], [0.075, 0.15], [0.15, 0.2], [0.155, 0.21], [0.146, 0.21], [0.07, 0.16], [0.03, 0.1], [0, 0.1]], 0, -0.055, 0.15, STONE, 20), "turn": [115, 0, 0]}, sph(0.07, 0.07, 0.07, 0, -0.03, 0.12, DARK, 10)], script=S + "horn")
-lockers = [s(1.62, 0.1, 0.44, 0, 0, 0.22, DARK), s(1.62, 1.82, 0.02, 0, 0.1, 0.01, "#8f8872 r0.5"), s(1.62, 0.02, 0.44, 0, 1.9, 0.22, "#a39c86 r0.45 m0.15")]
-lockers += [s(0.016, 1.8, 0.42, -0.8 + i * 0.4, 0.1, 0.22, "#8f8872 r0.5") for i in range(5)] + [b(1.6, 0.012, 0.36, 0, 1.33, 0.2, "#8f8872 r0.5"), b(1.6, 0.01, 0.4, 0, 0.105, 0.21, "#77715e r0.6")]
-lockers += [b(0.02, 0.03, 0.05, -0.6 + i * 0.4, 1.16, 0.04, STEEL, r=0.004) for i in range(4)]
+lockers = [s(1.62, 0.1, 0.44, 0, 0, 0.22, "none"), s(1.62, 1.95, 0.02, 0, 0.1, 0.01, "none"), s(1.62, 0.15, 0.44, 0, 1.9, 0.22, "none")]
+lockers += [s(0.016, 1.8, 0.42, -0.8 + i * 0.4, 0.1, 0.22, "none") for i in range(5)] + thing("lockers")
 PROPS["lab_front_lockers"] = prop(lockers, script=S + "lockers", merge=True)
-PROPS["lab_front_fountain"] = prop([s(0.42, 0.78, 0.36, 0, 0, 0, IVORY, r=0.02), b(0.42, 0.04, 0.4, 0, 0.0, 0, DARK, r=0.01), b(0.46, 0.13, 0.42, 0, 0.77, 0.0, ALUMINUM, r=0.035), b(0.36, 0.006, 0.31, 0, 0.8985, 0.01, "#8f9394 r0.2 m0.9", r=0.002), cyl(0.05, 0.004, 0.03, 0.9045, 0.04, DARK),
-                                    b(0.24, 0.16, 0.004, 0, 0.36, 0.181, "#bdb8a6 r0.5")] + [b(0.2, 0.006, 0.004, 0, 0.38 + i * 0.022, 0.184, DARK) for i in range(6)] +
-                                   [tube([[-0.13, 0, 0.03], [-0.13, 0.06, 0.03], [-0.11, 0.08, 0.04], [-0.1, 0.07, 0.05]], 0.011, "chrome", 0, 0.9, 0, 9), b(0.44, 0.22, 0.02, 0, 0.88, -0.19, ALUMINUM, r=0.008)], script=S + "fountain", merge=True)
-PROPS["lab_front_days"] = prop([b(1.04, 0.56, 0.016, 0, -0.28, 0.008, STONE, r=0.006)], script=S + "days")
-PROPS["lab_front_button"] = prop([b(0.32, 0.36, 0.014, 0, -0.14, 0.007, STONE, r=0.005), b(0.15, 0.15, 0.03, 0, -0.115, 0.022, ALUMINUM, r=0.012), b(0.08, 0.006, 0.003, 0, -0.125, 0.0145, DARK)], script=S + "button")
+PROPS["lab_front_fountain"] = prop([s(0.44, 0.9, 0.38, 0, 0, 0, "none"), *thing("fountain")], script=S + "fountain", merge=True)
+PROPS["lab_front_days"] = prop(thing("day_board"), script=S + "days", merge=True)
+PROPS["lab_front_button"] = prop(thing("button_box"), script=S + "button", merge=True)
 
 
 def three_chairs():
-    c = [b(1.62, 0.5, 0.016, 0.08, 1.32, -0.455, STONE, r=0.006), b(0.66, 0.36, 0.004, 0.45, 1.39, -0.448, PAPER)]
-    seats = []
+    c, seats = thing("trial_chairs"), []
     for i, high in enumerate((0.2, 0.44, 0.78)):
         x = -0.85 + i * 0.85
-        c += [s(0.42, 0.04, 0.4, x, high - 0.04, 0, "#6b5a45 r0.6", r=0.016), s(0.4, 0.16, 0.024, x, high + 0.24, -0.2, "#6b5a45 r0.6", r=0.01, turn=[-7, 0, 0])]
-        c += [b(0.02, 0.32, 0.016, x + d, high, -0.19, STEEL, r=0.004, turn=[-7, 0, 0]) for d in (-0.15, 0.15)]
-        c += [tube([[d, 0, 0.17], [d, high - 0.03, 0.15]], 0.011, STEEL, x, 0, 0, 7) for d in (-0.17, 0.17)] + [tube([[d, 0, -0.19], [d, high - 0.03, -0.16]], 0.011, STEEL, x, 0, 0, 7) for d in (-0.17, 0.17)]
-        if i == 2:
-            c += [b(0.34, 0.02, 0.05, x, 0.3, 0.17, STEEL, r=0.006), s(0.38, 0.7, 0.36, x, 0, 0, "none")]
+        c += [s(0.42, high, 0.4, x, 0, 0, "none"), s(0.4, 0.16, 0.03, x, high + 0.24, -0.2, "none")]
         seats.append({"at": [x, high, 0.0], "size": [0.5, high + 0.5, 0.46]})
+    # Their board
+    c += [b(1.62, 0.5, 0.016, 0.08, 1.32, -0.455, STONE, r=0.006), b(0.66, 0.36, 0.004, 0.45, 1.39, -0.448, PAPER)]
+    c += [b(1.65, 0.018, 0.026, 0.08, y, -0.45, ALUMINUM) for y in (1.306, 1.815)] + [b(0.018, 0.527, 0.026, 0.08 + k * 0.816, 1.306, -0.4505, ALUMINUM) for k in (-1, 1)]
     return prop(c, script=S + "chairs", seats=seats, merge=True)
 
 
 PROPS["lab_front_chairs"] = three_chairs()
-mail = [b(0.94, 0.66, 0.012, 0, -0.27, 0.006, "#8a7350 r0.7"), b(0.96, 0.02, 0.25, 0, -0.28, 0.125, WOOD, r=0.004), b(0.96, 0.02, 0.25, 0, 0.27, 0.125, WOOD, r=0.004), b(0.96, 0.12, 0.02, 0, 0.27, 0.233, WOOD), b(0.92, 0.014, 0.24, 0, 0.0, 0.12, WOOD)]
-mail += [b(0.016, 0.55, 0.24, -0.45 + i * 0.225, -0.27, 0.12, WOOD) for i in range(5)] + [b(0.92, 0.03, 0.012, 0, y, 0.24, IVORY) for y in (-0.265, 0.0)]
-PROPS["lab_front_mail"] = prop(mail, script=S + "mail", merge=True)
-PROPS["lab_front_clocks"] = prop([b(1.34, 0.5, 0.02, 0, -0.25, 0.01, SAND, r=0.008)], script=S + "clocks")
-PROPS["lab_front_extinguisher"] = prop([b(0.2, 0.62, 0.014, 0, -0.03, 0.007, SAND, r=0.005), b(0.2, 0.03, 0.2, 0, -0.035, 0.11, STEEL, r=0.006), b(0.16, 0.012, 0.004, 0, 0.545, 0.015, MAGENTA)], script=S + "extinguisher")
+# What stands about in the passages
+PROPS["lab_front_cupboard"] = prop([s(0.92, 1.84, 0.45, 0, 0, 0.23, "none"), *thing("cupboard")], merge=True)
+PROPS["lab_front_cupboard_load"] = prop([s(0.92, 1.84, 0.45, 0, 0, 0.23, "none"), *thing("cupboard"), *carton(0.42, 0.24, 0.32, -0.2, 1.842, 0.24, 5, seed=1), *file_box(0.36, 0.25, 0.3, 0.24, 1.842, 0.23, -6, "gray")], merge=True)
+PROPS["lab_front_buckets"] = prop([hit(0.9, 0.36, 0.28, 0, -0.32, 0.16), *thing("buckets")], merge=True)
+load = [s(1.5, 0.62, 0.44, 0, 0, 0.24, "none"), s(0.5, 0.36, 0.44, -0.46, 0.62, 0.24, "none")]
+load += stored("crate_gray", 0.72, 0.54, 0.44, -0.4, 0, 0.24, 2) + carton(0.44, 0.34, 0.36, 0.26, 0, 0.24, -4, seed=0) + carton(0.4, 0.28, 0.34, 0.27, 0.34, 0.23, 6, seed=1) + file_box(0.4, 0.28, 0.32, -0.55, 0.54, 0.24, 3, "gray") + parcel(0.3, 0.17, 0.22, -0.16, 0.54, 0.24, 15, "brown") + carton(0.34, 0.3, 0.3, 0.64, 0, 0.2, 12, seed=2)
+PROPS["lab_front_stores"] = prop(load, merge=True)
+truck = [s(0.54, 1.15, 0.62, 0, 0, 0.27, "none")]
+truck += carton(0.44, 0.34, 0.34, 0, 0.022, 0.345, 0, seed=0) + carton(0.42, 0.3, 0.33, 0.01, 0.362, 0.345, 2, seed=1) + parcel(0.32, 0.2, 0.24, -0.03, 0.662, 0.31, -6, "tan")
+PROPS["lab_front_truck"] = prop(truck, models=[model("hand_truck", 0, 0, 0)])
+PROPS["lab_front_mail"] = prop([s(0.96, 0.66, 0.03, 0, -0.29, 0.015, "none"), *thing("mail_rack")], script=S + "mail", merge=True)
+PROPS["lab_front_clocks"] = prop(thing("clock_case"), script=S + "clocks", merge=True)
+PROPS["lab_front_extinguisher"] = prop(thing("extinguisher_hook"), script=S + "extinguisher", merge=True)
 # Pipes and trays under the passages' ceilings
 pipes = [tube([[-3, 0, 0], [3, 0, 0]], r, m, 0, y, z, 10) for r, m, y, z in ((0.05, IVORY, 0.12, 0.13), (0.03, SAND, 0.14, 0.24), (0.018, STEEL, 0.13, 0.31))]
 pipes += [b(0.03, 0.04, 0.36, x, 0.17, 0.18, STEEL) for x in (-2.4, -0.8, 0.8, 2.4)] + [b(0.03, 0.16, 0.03, x, 0.04, 0.02, STEEL) for x in (-2.4, -0.8, 0.8, 2.4)] + [cyl(0.116, 0.03, x, 0.112, 0.13, STEEL, turn=[0, 0, 90]) for x in (-1.6, 1.6)] + [cyl(0.104, 0.05, 2.0, 0.095, 0.13, MAGENTA, turn=[0, 0, 90])]
@@ -202,7 +176,7 @@ for about in PROPS.values(): # A fine rounded edge isn't seen in a prop of many 
         for box in about["boxes"]:
             if "shape" not in box and (box.get("radius", 1) <= 0.006 or box.get("radius", 1) <= 0.013 and max(box["size"]) < 0.5):
                 del box["radius"]
-for kind in ("chair", "desk_chair", "desk", "suits", "bench", "shower", "lockers", "counter", "measures", "files", "file_top", "plant", "coats", "binders", "chairs", "fountain", "mail"):
+for kind in ("chair", "desk_chair", "desk", "suits", "bench", "shower", "lockers", "counter", "measures", "files", "file_top", "coats", "binders", "chairs", "fountain", "mail", "balance", "second", "low_rail", "low_shelf", "weights", "clocks", "slats", "stores", "truck", "cupboard_load"):
     PROPS["lab_front_" + kind]["lods"] = True
 
 
@@ -219,12 +193,14 @@ def drawers(titles, papers={}):
 def place():
     office = [
         P("front_counter", "lab_front_counter", 0.7, 3.55, 180),
-        P("front_form", "document", 0.68, 3.5, 180, 1.036, text="lab_front/form"),
+        P("front_form", "document", 0.68, 3.5, 180, 1.0345, text="lab_front/form"),
         on_west("cabinet", "cabinet", -4.4, 5.5),
-        on_west("files_a", "files", -4.09, 3.2, drawers=drawers(["INCHES", "FEET", "YARDS", "MISC."]), front=0.31, depth=0.55),
-        on_west("files_b", "files", -4.09, 3.74, drawers=drawers(["1959–60", "1961", "1962", "COMPLAINTS"], {3: "lab_front/complaints"}), front=0.31, depth=0.55),
-        P("front_box_a", "lab_front_file_top", -4.12, 3.2, 86, 1.4), P("front_box_b", "lab_front_file_top", -4.12, 3.76, 95, 1.4),
+        P("front_low_rail", "lab_front_low_rail", -3.25, 3.55), P("front_gate", "lab_front_gate", -2.095, 3.55),
+        on_west("files_a", "files", -4.09, 4.11, drawers=drawers(["INCHES", "FEET", "YARDS", "MISC."]), front=0.31, depth=0.55),
+        on_west("files_b", "files", -4.09, 4.65, drawers=drawers(["1959–60", "1961", "1962", "COMPLAINTS"], {3: "lab_front/complaints"}), front=0.31, depth=0.55),
+        P("front_box_a", "lab_front_file_top", -4.12, 4.11, 88, 1.385), P("front_box_b", "lab_front_file_top", -4.12, 4.64, 92, 1.385), P("front_box_c", "lab_front_file_top", -4.13, 4.12, 91, 1.695), P("front_box_d", "lab_front_file_top", -4.12, 4.66, 87, 1.695),
         on_east("files_c", "files", 4.09, 6.75, drawers=drawers(["PINTS", "QUARTS", "GALLONS", "BUSHELS"]), front=0.31, depth=0.55),
+        on_east("files_d", "files", 4.09, 6.21, drawers=drawers(["OUNCES", "POUNDS", "TONS", "MISC."]), front=0.31, depth=0.55),
         P("front_desk", "lab_front_desk", 2.35, 5.2, 0, front=0.355, depth=0.5, has_files=False, plate="MISS E. CRANE",
           drawers=[[x, y, 0.37, h, "", d] for x, top in ((-0.56, "lab_front/memo"), (0.56, "")) for y, h, d in ((0.595, 0.14, top), (0.42, 0.15, ""), (0.205, 0.22, ""))]),
         P("front_desk_chair", "lab_front_desk_chair", 2.35, 6.0, 184),
@@ -232,22 +208,22 @@ def place():
         P("front_fan", "lab_front_fan", 1.75, 4.98, 20, 0.76),
         P("front_quarterly", "document", 1.75, 5.4, 12, 0.875, text="lab_front/quarterly"),
         P("front_bin", "waste_bin", 3.4, 5.7),
-        P("front_balance", "lab_front_balance", -1.35, 6.72, 180),
+        P("front_balance", "lab_front_balance", -1.35, 6.72, 180), P("front_weights", "lab_front_weights", 0.35, 6.98, 180), on_south("low_shelf", "low_shelf", 2.4, None, OFFICE_SOUTH),
         on_south("yardstick", "yardstick", 0.95, 1.62, OFFICE_SOUTH), P("front_certificate", "document", 0.95, OFFICE_SOUTH - 0.012, 180, 1.36, text="lab_front/certificate", standing=True, fixed=True),
         on_south("equivalents", "sign", -1.35, 2.0, OFFICE_SOUTH, picture="equivalents", scale_by=1.15), on_south("calendar", "sign", 0.05, 1.75, OFFICE_SOUTH, picture="calendar", is_paper=True),
         on_south("title", "sign", 2.35, 2.2, OFFICE_SOUTH, picture="office", scale_by=1.2),
         P("front_measures", "lab_front_measures", 2.55, 1.63, 0), on_north("standards", "sign", 2.55, 2.0, 1.4, picture="standards"),
-        on_east("second", "second", 4.4, 3.3, 1.5),
+        on_east("second", "second", 4.4, 2.6, 1.5),
         P("front_chair_a", "lab_front_chair", -3.5, 1.75), P("front_chair_b", "lab_front_chair", -2.85, 1.75), P("front_chair_c", "lab_front_chair", -2.2, 1.77, 5),
-        P("front_radiator", "waiting_radiator", 4.4, 4.9, -90), P("front_plant", "lab_front_plant", 4.0, 2.35), P("front_coats", "lab_front_coats", 4.05, 6.05, -80),
-        P("front_binders", "lab_front_binders", -2.85, 1.4, 0, 1.75), P("front_mat", "lab_front_mat", 0.3, 2.15),
+        P("front_radiator", "waiting_radiator", 4.4, 4.9, -90), P("front_plant", "lab_front_plant", 4.05, 1.78), P("front_coats", "lab_front_coats", 4.08, 5.62, -80),
+        P("front_binders", "lab_front_binders", -2.85, 1.4, 0, 1.75), P("front_mat", "lab_front_mat", 0.0, 1.95),
     ]
     airlock = [
         P("front_shower", "lab_front_shower", -7.0, 3.55), on_east("shower_sign", "sign", -4.655, 4.45, 1.55, picture="shower"),
         P("front_rail", "lab_front_rail", -5.42, 3.55),
         on_west("board", "board", -9.4, 3.3, 1.55), on_west("punch", "punch", -9.4, 4.55, 1.45), on_west("geiger", "geiger", -9.28, 5.6, 1.12),
         on_west("trefoil", "sign", -9.4, 5.6, 1.72, picture="trefoil"),
-        on_south("suits", "suits", -7.6, None, 7.05), P("front_airlock_bench", "lab_front_bench", -5.4, 6.95, 180),
+        on_south("suits", "suits", -7.6, None, 7.05), P("front_airlock_bench", "lab_front_slats", -5.4, 6.95, 180),
         on_south("come_in", "sign", -5.4, 1.75, 7.2, picture="come_in"), on_east("rules", "sign", -4.655, 2.0, 2.45, picture="stripes"),
         P("front_house_rules", "document", -4.667, 3.6, -90, 1.6, text="lab_front/house_rules", standing=True, fixed=True),
         on_east("alarm", "alarm", -4.655, 2.0, 1.4), on_north("horn_airlock", "horn", -9.0, 2.6, 1.4), on_north("beacon_airlock", "beacon", -5.6, 2.55, 1.5),
@@ -260,21 +236,25 @@ def place():
         on_south("address", "address", -10.35, 1.5), on_south("phone_west", "phone", -11.4, 1.45),
         on_south("door_signals", "sign", -14.5, 2.32, picture="door_signals"),
         on_south("lockers_a", "lockers", -16.3, owners=["TULL", "VAIL", "HALASZ", "OKAFOR"]), on_south("lockers_b", "lockers", -17.95, owners=["ROURKE", "CRANE", "DELL", "SPARE"]),
-        P("front_locker_bench", "lab_front_bench", -17.1, -1.85, 0),
+        P("front_locker_bench", "lab_front_slats", -17.1, -1.85, 0),
         on_north("days", "days", -13.2, 1.75), on_north("door_hangar", "sign", -11.65, 1.75, picture="door_hangar"),
         P("front_lines_notice", "document", -5.85, 1.188, 180, 1.55, text="lab_front/lines", standing=True, fixed=True),
         on_south("fountain", "fountain", -4.75, None, 0.96), on_south("button", "button", -3.1, 1.4, 1.17),
         P("front_west_bench", "lab_front_bench", -4.4, -1.85, 0), on_north("extinguisher_west", "extinguisher", -2.6, 0.95),
         on_north("horn_west", "horn", -11.2, 2.62), on_south("horn_west_end", "horn", -3.9, 2.62, 1.17), on_south("beacon_west", "beacon", -12.6, 2.45, 1.1), on_north("beacon_west_end", "beacon", -5.4, 2.45, -2.0),
+        on_north("cupboard_west", "cupboard_load", -15.3), on_north("buckets_west", "buckets", -14.35, 1.25), on_north("stores_west", "stores", -12.1), P("front_truck", "lab_front_truck", -19.3, -1.95, 14),
+        on_south("bench_signals", "bench", -13.05, None, 0.98), on_north("cupboard_west_end", "cupboard", -6.2),
         P("front_pipes_w", "lab_front_pipes", -14.6, -2.1, 0, 2.66),
     ]
     east = [
         on_south("chairs", "chairs", 4.75, None, 0.71), on_south("door_canteen", "sign", 6.8, 2.32, picture="door_canteen"),
         on_south("mail", "mail", 8.95, 1.4), on_south("phone_east", "phone", 11.6, 1.45), on_south("door_life", "sign", 13.5, 2.32, picture="door_life"),
         P("front_east_bench", "lab_front_bench", 17.2, 0.95, 180), on_north("door_physics", "sign", 12.5, 2.4, picture="door_physics"),
-        on_north("door_hangar_east", "sign", 4.6, 1.75, picture="door_hangar"), P("front_post", "lab_front_post", 4.0, -2.1),
+        on_north("door_hangar_east", "sign", 4.6, 1.75, picture="door_hangar"), P("front_post", "lab_front_post", 4.0, -2.09),
         on_north("clocks", "clocks", 6.0, 1.9), on_north("extinguisher_east", "extinguisher", 11.2, 0.95),
         on_north("horn_east", "horn", 8.0, 2.6), on_south("horn_east_end", "horn", 16.0, 2.62), on_south("beacon_east", "beacon", 10.4, 2.45, 1.1), on_north("beacon_east_end", "beacon", 15.0, 2.45, -2.0),
+        on_north("cupboard_east_a", "cupboard_load", 7.3), on_north("cupboard_east_b", "cupboard", 8.24), on_north("bench_east_north", "bench", 9.95, None, -1.88), on_north("stores_east", "stores", 15.9), on_north("buckets_east", "buckets", 17.0, 1.25),
+        on_south("cupboard_east_end", "cupboard", 19.2), on_south("slats_east", "slats", 15.2, None, 0.98),
         P("front_pipes_e", "lab_front_pipes", 16.8, -2.1, 0, 2.66), on_east("trefoil_east", "sign", 19.85, -1.4, 1.6, picture="trefoil"),
     ]
     walls = [wall("front_false_south", [-4.4, 7.16], [4.4, 7.16], DRAB, thickness=0.06, height=2.9),

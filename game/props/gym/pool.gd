@@ -223,7 +223,7 @@ func _make_windows() -> void:
 		var quad := QuadMesh.new()
 		quad.size = pane[1]
 		var turn := Basis(Vector3.UP, PI if pane[2] == "north" else -PI / 2.0)
-		tool.append_from(quad, 0, Transform3D(turn, pane[0]))
+		tool.append_from(Shapes.loose(quad), 0, Transform3D(turn, pane[0]))
 	panes.mesh = tool.commit()
 	panes.material_override = glass
 	panes.gi_mode = GeometryInstance3D.GI_MODE_DISABLED

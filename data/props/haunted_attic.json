@@ -516,17 +516,17 @@
       {"size": [0.1, 1.1, 1.2], "at": [-0.5, 0, 0], "material": "none"},
       {"size": [0.1, 1.1, 1.2], "at": [0.5, 0, 0], "material": "none"}
     ]},
-    "haunted_attic_box": {"merge": true, "boxes": [
-      {"size": [0.5, 0.36, 0.4], "at": [0, 0, 0], "material": "#8a7252 r0.95"},
-      {"size": [0.51, 0.05, 0.41], "at": [0, 0.3115, 0], "material": "#7a6448 r0.95", "solid": false},
-      {"size": [0.512, 0.362, 0.01], "at": [0, 0, 0], "material": "#c8b890 r0.9", "radius": 0.004, "solid": false, "shape": "tube", "points": [[-0.256, 0.362, 0], [0.256, 0.362, 0]], "sides": 8},
-      {"size": [0.01, 0.363, 0.412], "at": [0, 0, 0], "material": "#c8b890 r0.9", "radius": 0.004, "solid": false, "shape": "tube", "points": [[0, 0.363, -0.206], [0, 0.363, 0.206]], "sides": 8}
+    "haunted_attic_box": {"boxes": [
+      {"size": [0.5, 0.36, 0.4], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.4894, 0.3426, 0.3987], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "parcel_brown", "fit": [1.5686, 1.90334, 1.71854]},
+      {"size": [0.5, 0.35915, 0.4], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "parcel_brown__2", "fit": [1.5686, 1.90334, 1.71854]},
+      {"size": [0.1637, 0.00362, 0.12514], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "parcel_brown__3", "fit": [1.5686, 1.90334, 1.71854]}
     ]},
-    "haunted_attic_box_small": {"merge": true, "boxes": [
-      {"size": [0.34, 0.24, 0.3], "at": [0, 0, 0], "material": "#8a7252 r0.95"},
-      {"size": [0.35, 0.05, 0.31], "at": [0, 0.1915, 0], "material": "#7a6448 r0.95", "solid": false},
-      {"size": [0.352, 0.242, 0.01], "at": [0, 0, 0], "material": "#c8b890 r0.9", "radius": 0.004, "solid": false, "shape": "tube", "points": [[-0.176, 0.242, 0], [0.176, 0.242, 0]], "sides": 8},
-      {"size": [0.01, 0.243, 0.312], "at": [0, 0, 0], "material": "#c8b890 r0.9", "radius": 0.004, "solid": false, "shape": "tube", "points": [[0, 0.243, -0.156], [0, 0.243, 0.156]], "sides": 8}
+    "haunted_attic_box_small": {"boxes": [
+      {"size": [0.34, 0.24, 0.3], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.33279, 0.2284, 0.29903], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "parcel_gray", "fit": [1.06665, 1.26889, 1.28891]},
+      {"size": [0.34, 0.23944, 0.3], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "parcel_gray__2", "fit": [1.06665, 1.26889, 1.28891]},
+      {"size": [0.11132, 0.00241, 0.09385], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "parcel_gray__3", "fit": [1.06665, 1.26889, 1.28891]}
     ]},
     "haunted_attic_stack_front": {"merge": true, "models": [{"scene": "res://art/models/GothicCommode_01/GothicCommode_01.gltf", "at": [-1.35, 0, 0], "turn": [0, 180, 0]}, {"scene": "res://art/models/vintage_wooden_drawer_01/vintage_wooden_drawer_01.gltf", "at": [0.2, 0, 0.02], "turn": [0, 4, 0]}, {"scene": "res://art/models/ClassicNightstand_01/ClassicNightstand_01.gltf", "at": [1.4, 0, -0.1], "turn": [0, 175, 0]}, {"scene": "res://art/models/ClassicNightstand_01/ClassicNightstand_01.gltf", "at": [1.42, 0.7, -0.08], "turn": [0, 12, 0]}, {"scene": "res://art/models/wooden_table_02/wooden_table_02.gltf", "at": [0.15, 1.09, 0], "turn": [0, 3, 0]}, {"scene": "res://art/models/GreenChair_01/GreenChair_01.gltf", "at": [0, 1.89, 0], "turn": [0, -14, 0]}, {"scene": "res://art/models/wooden_crate_01/wooden_crate_01.gltf", "at": [-0.95, 1.21, 0.05], "turn": [0, 30, 0], "scale": 0.9}, {"scene": "res://art/models/wooden_bucket_01/wooden_bucket_01.gltf", "at": [1.42, 1.4, -0.08], "turn": [0, 40, 0]}], "boxes": [
       {"size": [1.2, 1.21, 0.58], "at": [-1.35, 0, 0], "material": "none"},

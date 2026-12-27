@@ -14,14 +14,10 @@ var _open := true
 
 
 func _ready() -> void:
-	tube([Vector3(0, 1.3, -0.44), Vector3(0, 2.1, -0.44), Vector3(0, 2.14, -0.36), Vector3(0, 2.13, -0.18), Vector3(0, 2.07, -0.12)], 0.012, "#b4b9bb r0.25 m0.85")
-	lathe([Vector2(0, 0), Vector2(0.075, 0), Vector2(0.078, 0.01), Vector2(0.03, 0.05), Vector2(0, 0.055)], HEAD, "#b4b9bb r0.25 m0.85")
-	rounded(Vector3(0.16, 0.12, 0.03), 0.012, Vector3(0, 1.24, -0.45), "#e9ebe5 r0.4")
-	words("RUNS FOR 2 MINUTES", 0.018, Vector3(0, 1.275, -0.434), Color("a8321e"), "sign")
-	_lever = pivot(Vector3(0, 1.225, -0.434))
-	cylinder(0.022, 0.024, Vector3(0, 0, 0.01), "#b4b9bb r0.3 m0.8", _lever).rotation.x = PI / 2.0
-	rounded(Vector3(0.022, 0.09, 0.016), 0.007, Vector3(0, -0.035, 0.028), "#d2571e r0.4", _lever)
-	MoonLivingKit.Squash.parts(self)
+	part(MoonLivingKit.piece("parts_bunks", "shower_pipe"), Vector3.ZERO)
+	words("RUNS FOR 2 MINUTES", 0.0125, Vector3(0, 1.285, -0.4415), Color("a8321e"), "sign")
+	_lever = pivot(Vector3(0, 1.225, -0.444))
+	part(MoonLivingKit.piece("parts_bunks", "shower_lever"), Vector3.ZERO, _lever)
 	_drops = MoonLivingDrops.new(Color(0.82, 0.88, 0.88, 0.7), HEAD, -1.86)
 	_drops.rate = 34.0
 	_drops.blob = 0.013
@@ -31,11 +27,9 @@ func _ready() -> void:
 	add_child(_drops)
 	_hiss = loop("loop_moon_living_shower", HEAD, -15.0, 9.0)
 	_use = handle("Turn on the shower", Vector3(0.2, 0.24, 0.12), Vector3(0, 1.22, -0.4), func(_player: Player) -> void: _run(not _drops.pouring))
-	tube([Vector3(-0.5, 2.02, 0.47), Vector3(0.5, 2.02, 0.47)], 0.008, "#b4b9bb r0.3 m0.8")
-	_curtain = pivot(Vector3(-0.49, 0, 0.47))
+	_curtain = pivot(Vector3(-0.49, 2.0, 0.47))
 	var hang := MeshInstance3D.new()
-	hang.mesh = MoonLivingKit.sheet(func(u: float, v: float) -> Vector3:
-		return Vector3(u * 0.98, 2.0 - v * 1.82, sin(u * TAU * 7.0 + v) * 0.025), 56, 4, MoonLivingKit.thin("#dfe2dc", 0.5))
+	hang.mesh = MoonLivingKit.curtain(0.98, 1.84, 9.0, 0.022, MoonLivingKit.thin("#e6e2d2", 0.5))
 	hang.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	_curtain.add_child(hang)
 	_curtain.scale.x = 0.2

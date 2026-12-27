@@ -3,6 +3,7 @@ extends Prop
 ## The juice bar. Fruit goes in the blender and the blender runs; oranges go
 ## under the press. Carry a glass to take any of it away.
 
+const Pieces := preload("res://game/props/mall/pieces.gd")
 const TOP := 1.05
 const FRUIT: Dictionary[String, Dictionary] = {
 	"orange": {"tint": Color("f08a1c"), "paint": "#ee8f25 r0.55", "size": Vector3(0.075, 0.075, 0.075)},
@@ -61,9 +62,9 @@ func _build_bowls() -> void:
 			var out := 0.085 * sqrt(float(j % maxi(many * 2 / 3, 1)) / many) * (1.0 - size.x * 4.0)
 			var up := 0.045 + (0.034 if j >= many * 2 / 3 else 0.0) * clampf(size.y / 0.04, 0.6, 1.5)
 			if id == "banana":
-				made.tube(_banana(Vector3(-0.045 + j * 0.03, 0.06 + 0.012 * (j % 2), 0) + at), 0.016, FRUIT[id].paint, 8)
+				made.whole(_fruit(id), Transform3D(Basis.from_euler(Vector3(0, (j % 3) * 0.12 - 0.12, (j - 1.5) * -0.24)), at + Vector3(-0.045 + j * 0.03, 0.062 + 0.012 * (j % 2), 0)))
 			else:
-				made.ball(size, at + Vector3(cos(around) * out, up, sin(around) * out), FRUIT[id].paint, Vector3(j * 40.0, j * 70.0, 0), 12 if many < 20 else 8)
+				made.whole(_fruit(id), Transform3D(Basis.from_euler(Vector3(j * 0.7, j * 1.2, 0)), at + Vector3(cos(around) * out, up, sin(around) * out)))
 		made.text(id.to_upper(), 0.036, Vector3(at.x, TOP + 0.0012, 0.21), GymClub.INK, "bold", Vector3(-90, 0, 0))
 		handle("Add " + ("an orange" if id == "orange" else "a " + id if id != "blueberry" else "blueberries"), Vector3(0.25, 0.18, 0.26), at + Vector3(0, 0.09, 0.02), func(_player: Player) -> void: add_fruit(id))
 	# The ice
@@ -76,12 +77,9 @@ func _build_bowls() -> void:
 	part(made.build(), Vector3.ZERO)
 
 
-func _banana(at: Vector3) -> Array[Vector3]:
-	var path: Array[Vector3] = []
-	for i: int in 9:
-		var along := lerpf(-1.0, 1.0, i / 8.0)
-		path.append(at + Vector3(0, 0.035 * along * along, along * 0.085))
-	return path
+## One fruit about its middle, a banana along Z.
+static func _fruit(id: String) -> Mesh:
+	return Pieces.of("gym_things", id.capitalize())
 
 
 func _build_blender() -> void:
@@ -213,11 +211,11 @@ func add_fruit(id: String) -> void:
 	var piece := pivot(from - BLENDER, _whole)
 	var many := 7 if id == "blueberry" else 1
 	for i: int in many:
-		var size: Vector3 = FRUIT[id].size
-		if id == "banana":
-			size.z = 0.075
 		var at := Vector3(cos(i * 2.4), (i % 3) * 0.5, sin(i * 2.4)) * (0.018 if many > 1 else 0.0)
-		part(Shapes.sphere(size, Blocks.material(FRUIT[id].paint), 12), at, piece)
+		var shape := part(_fruit(id), at, piece)
+		shape.rotation = Vector3(fruit.size() * 1.3 + i, fruit.size() * 2.1, 0.3)
+		if id == "banana": # Half of one
+			shape.scale = Vector3(1, 1, 0.5)
 	var hop := create_tween()
 	hop.tween_method(func(along: float) -> void:
 		piece.position = (from - BLENDER).lerp(to - BLENDER, along) + Vector3(0, sin(along * PI) * 0.3, 0), 0.0, 1.0, 0.45)

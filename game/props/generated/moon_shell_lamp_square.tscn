@@ -1,0 +1,19 @@
+[gd_scene format=3]
+; built from c44129dbcddf060ebb8dbc722d61d818 as 8f64e1fc75d3061061bec126d02dacce
+
+[ext_resource type="PackedScene" path="res://art/models/moon_shell/lamps.glb" id="ext_1"]
+
+[node name="MoonShellLampSquare" type="StaticBody3D" unique_id=465919008]
+
+[node name="Lamps0" parent="." unique_id=1239006031 instance=ExtResource("ext_1")]
+
+[node name="long" parent="Lamps0" index="0" unique_id=145382609]
+visible = false
+
+[node name="middle" parent="Lamps0" index="1" unique_id=1587015792]
+visible = false
+
+[node name="tube" parent="Lamps0" index="3" unique_id=145676241]
+visible = false
+
+[editable path="Lamps0"]

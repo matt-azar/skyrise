@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from 1e2e7f021d049deae0f5672aac5b4cf9 as c41597bd35724bdd30e7278dcf249c17
+
+[ext_resource type="PackedScene" path="res://art/models/clothes_slippers/clothes_slippers.gltf" id="ext_1"]
+
+[node name="MoonLivingSlippers" type="StaticBody3D" unique_id=2070209128]
+
+[node name="ClothesSlippers0" parent="." unique_id=971918678 instance=ExtResource("ext_1")]

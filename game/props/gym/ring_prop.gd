@@ -57,7 +57,7 @@ func joined(parts: Array[Array]) -> ArrayMesh:
 			var loose := SurfaceTool.new() # Meshes with and without an index do not mix.
 			loose.create_from(mesh, i)
 			loose.deindex()
-			tools[paint].append_from(loose.commit(), 0, place)
+			tools[paint].append_from(Shapes.loose(loose.commit()), 0, place)
 	var made := ArrayMesh.new()
 	for paint: Material in tools:
 		tools[paint].commit(made)

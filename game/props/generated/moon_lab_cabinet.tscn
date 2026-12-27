@@ -1,0 +1,28 @@
+[gd_scene format=3]
+; built from 646d16b0c2315553c19c3eb556932bd9 as ae67492d75ac95f52165da3066ba6585
+
+[ext_resource type="Script" path="res://game/props/moon/lab_cabinet.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.55, 1.24, 0.78)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(1.55, 0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.45, 1.36, 0.42)
+
+[node name="MoonLabCabinet" type="StaticBody3D" unique_id=764195730]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.275, 0.62, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.275, 1.49, -0.15)
+shape = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.68, 0)
+shape = SubResource("box_3")

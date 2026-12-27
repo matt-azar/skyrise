@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 1ccec33a53b6addfcab20a1897e9ffa2 as 15462db04698a861909b6026721b2457
+; built from 319f36b39d94609e4b926670668450d1 as 15462db04698a861909b6026721b2457
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral_crypt/font.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/cathedral/crypt_font.gd" id="ext_2"]

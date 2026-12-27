@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 73b68f1f92613bbffd9fd7df7bcd090b as 7b06a370ba3afbf0986bac3b2f636729
+; built from 29d748464280bbabd27dd703240d1cd2 as 7b06a370ba3afbf0986bac3b2f636729
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral_crypt/tomb_tracery.glb" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/cathedral_crypt_margaret/cathedral_crypt_margaret.gltf" id="ext_2"]

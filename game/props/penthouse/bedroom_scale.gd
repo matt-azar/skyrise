@@ -1,8 +1,6 @@
 extends PenthouseRoom
 ## A bathroom scale. It weighs whoever stands on it.
 
-const ONE := 148.0
-
 var times := 0
 
 var _needle: Node3D
@@ -48,7 +46,7 @@ func _look_about() -> void:
 	_goal = 0.0
 	if now:
 		times += 1
-		_goal = ONE + (times % 2)
+		_goal = Player.POUNDS
 		var said := times
 		if await pause(1.3) and _on and times == said:
 			Captions.say(self, "%d pounds." % roundi(_goal))

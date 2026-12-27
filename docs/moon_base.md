@@ -72,18 +72,41 @@ Coordinates are `[x, z]`: +x east, +z south. The floor is at 0 and the ground ou
 
 Outside, from `PLACES`: `porch` 0,14. `rover_park` -14,20. `home_pad` -44,34. `far_pad` 150,-125. `rim_pad` -165,150. `earth_set` -118,-72 in a dark crater, with the film set itself at -123,-80. `probe` 92,38. `golf_tee` 30,-24. `array` -31,-10. `dish` 15,24. `instruments` -14,62. `chairs` 34,118, on top of Supper Hill. `house_rock` 70,-96. `well` 150,72, a crater that has never seen the sun. The hatch marked 68 is at -9,-27. A canyon runs across the north at about z -205, with a lookout at 0,-177. The sun stands low in the west, the Earth low in the south.
 
+### The yard
+
+Things around the base stand in a plan. Keep to it when adding any.
+
+- **The front** (z 13 to 20): the porch's ramp, path lamps, and open ground at the ramp's foot. Leave at least 3 m free there. The rover parks to the west, and the supply yard is behind ropes to the east (x 12 to 22, z 13 to 20) with an aisle at z 16.5.
+- **The tanks**: oxygen and hydrogen behind the works (x 11 to 18, z -15), with pipes to its wall.
+- **Banks of dust** with sandbags at their feet: high over the north side of the bunks, low elsewhere, none at the airlock, the ladder or the ports.
+- **Listening**: the dish at 15,24 and three aerials east of it. Cables run on the ground to boxes at the wall.
+- `TRODDEN` in `tools/moon/terrain.py` darkens the ways people walk, and `ROUNDS` in `surface_trail.gd` puts boot prints on them. Change both together.
+
+`tools/moon/models/outside_hull.py`, `outside_yard.py` and `outside_things.py` sculpt all of it into `art/models/moon_outside/`, with `outside_kit.py`. Their paint is in the corners of the mesh, so one material, `surface_paint.gdshader`, draws everything. `outside_skins.py` draws its textures and stencils. When a wall or a port moves, change `outside_hull.py` too, and run `outside_yard.py` again after changing the land.
+
 ## Areas
 
 | Area | What it holds |
 |---|---|
 | `shell` | `moon_base.py`, the land, `MoonBase`, the airlock |
 | `suits` | `suit_room`, airlock fittings, the porch, the helmet: seven suits on hooks, visor and breathing, boots and dust brushes, a label maker, and bean bags and a hopping pole for the low gravity. **And all of `works`**: life support, power, water, batteries, the breaker board, Pokorny's bench with a music box to repair |
-| `rover` | *Buttercup* at `rover_park`: climb in, drive anywhere, tracks that stay, dust from the wheels, headlamps, map and radio direction finder, a course with a clock (orange lines on the dust, lamps on the next flags), footprints |
+| `rover` | *Buttercup* at `rover_park`: climb in, drive anywhere, tracks that stay, dust from the wheels, headlamps, map and radio direction finder, a course with a clock (orange lines on the dust, flags, arrow boards outside the bends, numbers and lamps on the next flags), a charging cable, footprints |
 | `lander` | *Katydid* at `home_pad`: climb the ladder, lift off, fly and bring her down yourself on any pad or anywhere level, or start a descent from 2,300 feet. Instruments, fuel, scoring in the log |
 | `lab` | `laboratory` and its things outdoors: rocks to collect with tongs, a case to fill and name them in, microscope, saw, vacuum bell (hammer and feather), glove box, centrifuge, seismograph, `instruments` with a weight to drop, the `probe`, golf at `golf_tee` |
 | `control` | `control` and `observatory`: radio with real recordings, television, teletype, plot board, consoles, the log, telescope with the Earth and New York in it, `dish` and `array` |
-| `living` | `galley` and `bunks`: meals, coffee, lettuce, record player, checkers, darts and cards, seven bunks, letters, lockers, exercise, posters |
+| `living` | `galley` and `bunks`: meals, coffee, lettuce, record player, checkers, darts and cards, cooker, seven bunks in curtained cabins, letters, lockers, washroom, laundry, doctor's corner, exercise, posters |
 | `surface` | The base from outside (its skin, tanks, masts), and what is out there: the chairs and the **Earthrise**, the Earth set, `well`, `house_rock`, flags, footprints that were there before, the canyon |
+
+## The inside of the station
+
+- **Walls, ceilings and floors** are shaders fixed to the world (`art/materials/moon_wall`, `_ceiling`, `_cove` and the floors `_tile`, `_deck`, `_carpet`, `_cork`, `_rubber_floor` and `_grating`), so panels and joints meet from room to room. The shaders know the rooms by their place: when a room moves, change `room_at` in `moon_shell.gdshaderinc` too.
+- **Finishes**: a part painted `moon_enamel #dfe2dc` takes its color from its points and its wear from `moon_enamel`. `moon_metal`, `moon_vinyl` and `moon_canvas` work the same way. Use the names in `moon_kit.py`. `tools/moon/shell.py` draws the textures and writes the materials.
+- **The rover** is put together by `tools/moon/models/rover.py` from a CC0 model that `rover_source.py` makes smaller, and `course.py` makes what stands along her course. `lander.py` makes Katydid. Their metal and foil (`moon_rover_*`) mirror the ground by arithmetic in `rover_shine.gdshaderinc`, because no reflection outdoors knows it: whoever wears them sets `sunlit` when the sun is gone.
+- **The suit room and the works** are sculpted by `tools/moon/models/suits_*.py`: `suits_cloth.py` settles cloth over a body and paints the space suit (it takes about 10 minutes), `suits_room.py` makes the furniture, `suits_works.py` the machines and `suits_visor.py` the edge of the visor that the wearer sees. Where a machine's gauge or handle moves, its script puts it on the model, so move both together.
+- **The control room and the observatory** are sculpted by `tools/moon/models/control_room.py` and `control_observatory.py` (add names to make only some, and `--look` for pictures), with switches, dials and papers from `control_parts.py`. Labels, lit buttons and book spines are drawn into sheets by `control_sheet.py`, which remembers what it was asked for in `control_sheet.json`. If a sheet is full, delete that file and run both scripts. The consoles stand in an arc worked out by `row()` in `moon_control.py`. A solid box must stay behind the sloping panels, or the switches can't be reached.
+- **Trim**: `tools/moon/models/shell.py` makes the coves, kick strips, frames, ports, ducts, trays, tube hoops, lamp housings and the door leaf from the floor's data. Run it again when a room, opening or port moves. `tools/moon/models/airlock.py` makes the hatches and the airlock's lining. Collisions stay in the floor's data.
+- **Keep free** for the trim: 0.55 m from a wall above 2.35 m, and 0.12 m of height and 20 mm of depth along the floor.
+- `MoonDoors` hangs the station's own leaf on every door once the floor is complete, and `housings()` in `moon_base.py` puts a housing around every ceiling light.
 
 ## Changing an area
 

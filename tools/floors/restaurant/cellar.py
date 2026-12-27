@@ -2,6 +2,7 @@
 import random
 
 from kit import *
+from made_things import bound, carton, evening, file_box, lying_barrel, oak_barrel, standing_book, stored
 
 STONE, CHALK, WAX, CORK, BLACK = "stone_dark", "#e9e6da r0.95", "#efe3c4 r0.6", "#a9824e r0.95", "#161616 r0.35"
 OAK, OAK_DARK, OLD = "#5f3f26 r0.75", "#3f2918 r0.8", "deep_wood"
@@ -72,27 +73,8 @@ def bin_(columns, rows, w=0.44, h=0.38, slate=False):
     return parts
 
 
-def barrel(x, y, z, r=0.32, long=0.86, sides=20, mat=OAK):
-    """On its side, along z, with its middle at the point."""
-    bulge = [[0, 0.03], [r - 0.055, 0.03], [r - 0.05, 0], [r - 0.03, 0]] + [[r - 0.03 + 0.03 * math.sin(math.pi * i / 6), long * i / 6] for i in range(1, 6)] + [[r - 0.03, long], [r - 0.05, long], [r - 0.055, long - 0.03], [0, long - 0.03]]
-    parts = [lathe(bulge, x, y - long / 2, z, mat, sides=sides, turn=[90, 0, 0])]
-    for at in (-0.38, -0.2, 0.2, 0.38):
-        k = r - 0.03 + 0.03 * math.sin(math.pi * (at / long + 0.5))
-        parts.append(lathe([[k - 0.004, 0], [k + 0.005, 0], [k + 0.005, 0.045], [k - 0.004, 0.045]], x, y - 0.0225, z + at, IRON, sides=sides, turn=[90, 0, 0]))
-    return parts
-
-
-def upright(r=0.32, long=0.88):
-    bulge = [[0, 0], [r - 0.03, 0]] + [[r - 0.03 + 0.03 * math.sin(math.pi * i / 6), long * i / 6] for i in range(1, 6)] + [[r - 0.03, long], [r - 0.05, long], [r - 0.055, long - 0.02], [0, long - 0.02]]
-    parts = [lathe(bulge, 0, 0, 0, OAK, sides=20)]
-    for at in (0.05, 0.24, 0.6, 0.79):
-        k = r - 0.03 + 0.03 * math.sin(math.pi * at / long)
-        parts.append(lathe([[k - 0.004, 0], [k + 0.005, 0], [k + 0.004, 0.045], [k - 0.004, 0.045]], 0, at, 0, IRON, sides=20))
-    return parts
-
-
 def casks():
-    parts = [p for x, y in ((-0.76, 0.42), (0, 0.42), (0.76, 0.42), (-0.38, 0.935), (0.38, 0.935)) for p in barrel(x, y, 0)]
+    parts = [p for x, y, roll in ((-0.76, 0.42, 20), (0, 0.42, 75), (0.76, 0.42, 140), (-0.38, 0.935, 200), (0.38, 0.935, 290)) for p in lying_barrel(0.32, 0.86, x, y, 0, roll=roll)]
     for z in (-0.28, 0.28):
         parts.append(b(2.3, 0.12, 0.12, 0, 0, z, OAK_DARK, r=0.01))
         parts += [prism([[-0.1, 0], [0.1, 0], [0, 0.13]], 0.12, x, 0.11, z, OAK_DARK) for x in (-1.12, -0.38, 0.38, 1.12)]
@@ -128,9 +110,15 @@ def sabrage():
     return prop(parts, script=S + "sabrage", merge=True)
 
 
+def tasting_cloth(y):
+    """The linen: its top at y, and its sides nearly to the floor in front."""
+    parts = stored("cloth_long", 1.80, y, 0.70, 0, 0, 0, kit="evening_things")
+    return parts
+
+
 def tasting():
     y = 0.78
-    parts = [b(1.74, 0.03, 0.66, 0, y - 0.03, 0, LINEN, r=0.012), b(1.74, 0.5, 0.012, 0, y - 0.51, 0.325, LINEN), b(0.012, 0.42, 0.65, -0.865, y - 0.43, 0, LINEN), b(0.012, 0.42, 0.65, 0.865, y - 0.43, 0, LINEN), b(1.66, 0.05, 0.6, 0, y - 0.08, 0, OAK_DARK)]
+    parts = [*tasting_cloth(y), b(1.66, 0.05, 0.6, 0, y - 0.08, 0, OAK_DARK)]
     parts += [b(0.07, y - 0.05, 0.07, x, 0, z, OAK_DARK) for x in (-0.75, 0.75) for z in (-0.22, 0.22)] + [hit(1.74, y, 0.66, 0, 0, 0)]
     # The map's frame, the paper for notes and a crachoir, for those who spit.
     parts += [b(0.92, 0.92, 0.012, 0, 0.99, -0.348, OLD)]
@@ -144,7 +132,7 @@ def tasting():
 
 def decanting():
     y = 0.92
-    parts = upright(0.32, 0.88) + [lathe([[0, 0], [0.46, 0], [0.475, 0.012], [0.465, 0.04], [0, 0.04]], 0, y - 0.04, 0, OLD, sides=30), hit(0.66, y, 0.66, 0, 0, 0), hit(0.92, 0.04, 0.92, 0, y - 0.04, 0)]
+    parts = oak_barrel(0.32, 0.88) + [lathe([[0, 0], [0.46, 0], [0.475, 0.012], [0.465, 0.04], [0, 0.04]], 0, y - 0.04, 0, OLD, sides=30), hit(0.66, y, 0.66, 0, 0, 0), hit(0.92, 0.04, 0.92, 0, y - 0.04, 0)]
     for x in (-0.2, -0.07): # The cradle that the old bottle lies in.
         parts += [tube(bend([x, y + 0.005, 0.04], [x + 0.02, y + 0.12, 0.04], [x, 1.14 + (x + 0.2) * 0.17, 0.04]), 0.006, GILT, sides=6), tube([[x, 1.19 + (x + 0.2) * 0.17, -0.005], [x, 1.143 + (x + 0.2) * 0.17, 0.02], [x, 1.143 + (x + 0.2) * 0.17, 0.06], [x, 1.19 + (x + 0.2) * 0.17, 0.085]], 0.005, GILT, sides=6)]
     parts += [lathe([[0, 0], [0.05, 0], [0.055, 0.006], [0, 0.008]], -0.135, y, 0.04, GILT, sides=16), b(0.2, 0.006, 0.13, 0.27, y, 0.2, LINEN, turn=[0, -20, 0]), cyl(0.022, 0.045, 0.24, y + 0.006, 0.18, CORK, turn=[0, 0, 80])]
@@ -159,7 +147,7 @@ def niche():
 
 
 def lectern():
-    return prop([s(0.52, 0.04, 0.44, 0, 1.0, 0, OLD, r=0.01), b(0.44, 0.1, 0.36, 0, 0.9, 0, OLD), *[tube(bend([x, 0.92, z], [x * 0.7, 0.6, z * 0.6], [x * 0.8, 0.25, z * 0.7], [x * 1.1, 0, z * 1.2]), 0.02, OLD, sides=8) for x in (-0.18, 0.18) for z in (-0.14, 0.14)], b(0.28, 0.03, 0.36, 0, 1.04, 0, "#5a1c22 r0.6", r=0.005), hit(0.46, 1.0, 0.38, 0, 0, 0)], merge=True)
+    return prop([s(0.52, 0.04, 0.44, 0, 1.0, 0, OLD, r=0.01), b(0.44, 0.1, 0.36, 0, 0.9, 0, OLD), *[tube(bend([x, 0.92, z], [x * 0.7, 0.6, z * 0.6], [x * 0.8, 0.25, z * 0.7], [x * 1.1, 0, z * 1.2]), 0.02, OLD, sides=8) for x in (-0.18, 0.18) for z in (-0.14, 0.14)], *standing_book(0.36, 0.03, 0.28, 0, 1.04, 0, "red", "lying", 90), hit(0.46, 1.0, 0.38, 0, 0, 0)], merge=True)
 
 
 def tube_():
@@ -181,7 +169,7 @@ def corks():
 
 
 def crate():
-    parts = [b(0.6, 0.02, 0.4, 0, 0, 0, OAK)] + [b(0.6, 0.09, 0.02, 0, 0.01 + i * 0.1, z, OAK) for i in range(3) for z in (-0.19, 0.19)] + [b(0.02, 0.09, 0.38, x, 0.01 + i * 0.1, 0, OAK) for i in range(3) for x in (-0.29, 0.29)]
+    parts = stored("slat_crate", 0.6, 0.31, 0.4, 0, 0, 0, kit="evening_things")
     parts += [b(0.55, 0.16, 0.35, 0, 0.02, 0, "#b89a56 r1", r=0.03)] + [lathe([[0, 0], [0.04, 0], [0.043, 0.01], [0.043, 0.15], [0.017, 0.23], [0.017, 0.29], [0, 0.3]], x, 0.12, z, "#26402a r0.3", sides=10, turn=[10 * i, 0, 14 - 9 * i]) for i, (x, z) in enumerate(((-0.18, -0.08), (-0.05, 0.09), (0.12, -0.06), (0.2, 0.1)))]
     return prop([*parts, hit(0.6, 0.31, 0.4, 0, 0, 0)], merge=True)
 
@@ -230,7 +218,7 @@ def lockers():
     wide = n * w
     parts = [b(wide, 1.7, 0.02, 0, 0.12, -0.215, PEACOCK), b(wide + 0.03, 0.03, 0.47, 0, 1.8, 0, PEACOCK, r=0.008), b(wide + 0.02, 0.12, 0.44, 0, 0, 0, "#0f4247 r0.5"), b(wide, 0.02, 0.42, 0, 0.12, 0, "#0f4247 r0.5"), hit(wide, 1.82, 0.4, 0, 0, -0.02)]
     parts += [b(0.02, 1.7, 0.42, (i - n / 2) * w, 0.12, 0, PEACOCK) for i in range(n + 1)] + [b(wide, 0.012, 0.4, 0, 1.68, 0, "#0f4247 r0.5")]
-    parts += [b(0.34, 0.12, 0.26, -0.9, 1.83, 0, "#7a5230 r0.8", r=0.02), lathe([[0, 0], [0.12, 0], [0.125, 0.09], [0.16, 0.14], [0.15, 0.2], [0, 0.22]], 0.5, 1.83, 0, "#f6f2e6 r0.95", sides=20)]
+    parts += [*carton(0.34, 0.16, 0.26, -0.9, 1.83, 0), *evening("toque", 0.5, 1.83, 0, 40, 0.9)]
     return prop(parts, script=S + "lockers", merge=True)
 
 
@@ -246,7 +234,7 @@ def bookcase():
     front = 0.385 # Below, panels with a stem carved in each.
     for x in (-0.32, 0.32):
         parts += [b(0.56, 0.72, 0.012, x, 0.13, front, WOOD, r=0.005), tube(bend([x - 0.2, 0.2, front + 0.01], [x - 0.22, 0.5, front + 0.01], [x, 0.78, front + 0.01], [x + 0.18, 0.62, front + 0.01], [x + 0.05, 0.5, front + 0.01]), 0.01, GILT, sides=5)]
-    return prop(parts, script=S + "guide", merge=True)
+    return prop(bound(parts), script=S + "guide", merge=True)
 
 
 def stove():
@@ -370,7 +358,7 @@ def cook_shelf():
     parts += [lathe([[0, 0], [0.166, 0], [0.166, 0.008], [0.03, 0.03], [0.012, 0.05], [0.02, 0.07], [0, 0.078]], 0.62, top + 0.202, 0, COPPER, sides=20)]
     parts += [b(0.24, 0.035, 0.18, 0.18, top, 0, "#5a1c22 r0.7", turn=[0, 12, 0]), b(0.2, 0.03, 0.16, 0.18, top + 0.035, 0, "#d9ceb0 r0.9", turn=[0, -8, 0]), lathe([[0, 0], [0.05, 0], [0.055, 0.09], [0.05, 0.09], [0.045, 0.01], [0, 0.01]], 0.19, top + 0.065, 0, CHINA, sides=14)]
     parts += [tube([[0.19 + 0.012 * i, top + 0.08, 0], [0.19 + 0.035 * i, top + 0.28, 0.01 * i]], 0.005, OAK, sides=5) for i in (-1, 0, 1)] + [sph(0.045, 0.06, 0.018, 0.19 + 0.037 * i, top + 0.26, 0.01 * i, OAK, sides=8) for i in (-1, 0, 1)]
-    return prop(parts, script=S + "remark", merge=True)
+    return prop(bound(parts), script=S + "remark", merge=True)
 
 
 def copper_rail():
@@ -428,7 +416,7 @@ def staff_pegs():
     """The hooks by the door. The coats are in pegs.gd."""
     parts = [b(1.16, 0.14, 0.025, 0, -0.07, 0.012, WOOD), b(1.2, 0.025, 0.16, 0, 0.09, 0.08, WOOD)]
     parts += [tube(bend([x, 0, 0.02], [x, -0.03, 0.09], [x, -0.02, 0.15], [x, 0.03, 0.17], steps=4), 0.008, GILT, sides=6) for x in (-0.48, -0.16, 0.16, 0.48)]
-    parts += [b(0.36, 0.2, 0.15, -0.3, 0.115, 0.08, "#7a5230 r0.9"), b(0.37, 0.05, 0.16, -0.3, 0.29, 0.08, "#6a4526 r0.9"), lathe([[0, 0], [0.1, 0], [0.105, 0.08], [0.14, 0.13], [0.13, 0.18], [0, 0.2]], 0.3, 0.115, 0.08, "#f6f2e6 r0.95", sides=16)]
+    parts += [*file_box(0.36, 0.225, 0.16, -0.3, 0.115, 0.08), *evening("toque", 0.3, 0.115, 0.1, -20, 0.8)]
     return prop(parts, script=S + "pegs", merge=True)
 
 
@@ -474,7 +462,7 @@ PROPS = {
     "rest_cellar_bin": prop(bin_(4, 5), script=S + "bin", merge=True), "rest_cellar_count_bin": prop(bin_(2, 4, slate=True), script=S + "bin", merge=True),
     "rest_cellar_casks": casks(), "rest_cellar_rack": rack(), "rest_cellar_sabrage": sabrage(), "rest_cellar_tasting": tasting(), "rest_cellar_decanting": decanting(),
     "rest_cellar_niche": niche(), "rest_cellar_lectern": lectern(), "rest_cellar_tube": tube_(), "rest_cellar_stool": stool(), "rest_cellar_corks": corks(), "rest_cellar_crate": crate(),
-    "rest_cellar_barrel_table": prop([*upright(), hit(0.6, 0.87, 0.6, 0, 0, 0)], merge=True, lods=True), "rest_cellar_wineglass": prop([], script=S + "wineglass"),
+    "rest_cellar_barrel_table": prop([*oak_barrel(0.32, 0.88), hit(0.6, 0.87, 0.6, 0, 0, 0)], merge=True, lods=True), "rest_cellar_wineglass": prop([], script=S + "wineglass"),
     "rest_cellar_desk": desk(), "rest_cellar_press": press(), "rest_cellar_clock": clock(), "rest_cellar_lockers": lockers(), "rest_cellar_bookcase": bookcase(), "rest_cellar_stove": stove(),
     "rest_cellar_staff_table": staff_table(), "rest_cellar_bench": bench(), "rest_cellar_cot": cot(), "rest_cellar_key_cabinet": key_cabinet(), "rest_cellar_notices": notices(),
     "rest_cellar_theories": prop(corkboard(1.36, 0.98), script=S + "theories", merge=True), "rest_cellar_star": star_frame(), "rest_cellar_pendant": pendant(), "rest_cellar_drapes": drapes(),

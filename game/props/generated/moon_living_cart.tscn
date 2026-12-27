@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from 123fbbc31a13071e0b5e08f719245256 as 55594f36d10adddc2c28ab662cf16c7c
+
+[ext_resource type="PackedScene" path="res://art/models/moon_living/cart.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.62, 0.75, 0.46)
+
+[node name="MoonLivingCart" type="StaticBody3D" unique_id=1381130368]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
+shape = SubResource("box_1")
+
+[node name="Cart1" parent="." unique_id=1263307837 instance=ExtResource("ext_1")]

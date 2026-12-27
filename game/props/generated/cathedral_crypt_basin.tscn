@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 5b13e249d113565ae5fe1cbac7b199a5 as dc3bed1a0eb9c8f9290fff110f9d6164
+; built from b83eb20130f6f91f52cafabfe7961d72 as dc3bed1a0eb9c8f9290fff110f9d6164
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral_crypt/basin.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/cathedral/crypt_tap.gd" id="ext_2"]

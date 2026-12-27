@@ -2,6 +2,7 @@ class_name LullDeskCoffee
 extends Prop
 ## Coffee on an electric ring.
 
+const THINGS := "res://art/models/evening_things/evening_things.glb"
 const POT := Vector3(-0.1, 0.041, 0)
 const CUP := Vector3(0.06, 0.012, 0.05)
 
@@ -17,14 +18,9 @@ var _drink: Interactable
 func _ready() -> void:
 	remember()
 	_pot = pivot(POT)
-	const STEEL := "#c9c8c4 r0.2 m1"
-	lathe([Vector2(0.055, 0), Vector2(0.062, 0.008), Vector2(0.05, 0.12), Vector2(0.044, 0.15), Vector2(0.046, 0.156), Vector2(0.02, 0.172), Vector2(0.008, 0.176), Vector2(0, 0.176)], Vector3.ZERO, STEEL, _pot)
-	ball(0.012, Vector3(0, 0.186, 0), "#c9d6d8 r0.05 a0.5", _pot)
-	tube([Vector3(0.052, 0.06, 0), Vector3(0.075, 0.09, 0), Vector3(0.086, 0.138, 0)], 0.009, STEEL, _pot)
-	tube([Vector3(-0.046, 0.14, 0), Vector3(-0.088, 0.136, 0), Vector3(-0.092, 0.07, 0), Vector3(-0.056, 0.036, 0)], 0.007, "#141a2e r0.25", _pot)
+	MadeModel.add(_pot, THINGS, "pot_blue", Vector3.ZERO, Vector3(0, 180, 0), 0.92)
 	_cup = pivot(CUP)
-	lathe([Vector2(0.028, 0), Vector2(0.034, 0.012), Vector2(0.04, 0.07), Vector2(0.037, 0.07), Vector2(0.03, 0.01), Vector2(0, 0.008)], Vector3.ZERO, "#e6dabd r0.25", _cup)
-	tube([Vector3(0.038, 0.058, 0), Vector3(0.058, 0.054, 0), Vector3(0.056, 0.026, 0), Vector3(0.035, 0.02, 0)], 0.004, "#e6dabd r0.25", _cup)
+	MadeModel.add(_cup, THINGS, "mug", Vector3.ZERO, Vector3.ZERO, 0.95)
 	_coffee = cylinder(0.034, 0.002, Vector3(0, 0.01, 0), "#24130a r0.1", _cup)
 	handle("Pour some coffee", Vector3(0.17, 0.2, 0.13), POT + Vector3(0, 0.09, 0), _pour)
 	_drink = handle("Drink the coffee", Vector3(0.1, 0.09, 0.1), CUP + Vector3(0, 0.035, 0), _sip)

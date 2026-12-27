@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from d05ac08053d1378402ac2d135cea5208 as 1d77f7f5388ed580653f4747e8d2e598
+; built from 31b88a2d3d6333061b0aa8c5ddb5c385 as 1d77f7f5388ed580653f4747e8d2e598
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral/transept_screen.glb" id="ext_1"]
 

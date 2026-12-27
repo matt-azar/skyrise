@@ -125,7 +125,7 @@ static func join(pieces: Array[Array]) -> ArrayMesh:
 				arrays[Mesh.ARRAY_INDEX] = PackedInt32Array(range(count))
 			var plain := ArrayMesh.new()
 			plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-			tools[material].append_from(plain, 0, piece[1])
+			tools[material].append_from(Shapes.loose(plain), 0, piece[1])
 	var result := ArrayMesh.new()
 	for material: Material in tools:
 		tools[material].commit(result)

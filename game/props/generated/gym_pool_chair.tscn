@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 16f2385536d493ae6ab97c449a558eab as fa84f73a80e20c45ac6ffe3ac207199c
+; built from b7c11b9929456b140fd79a617fd41059 as fa84f73a80e20c45ac6ffe3ac207199c
 
 [ext_resource type="PackedScene" path="res://art/models/gym_chair/gym_chair.gltf" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

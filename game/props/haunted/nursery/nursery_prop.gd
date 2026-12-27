@@ -118,7 +118,7 @@ static func fuse(root: Node3D) -> MeshInstance3D:
 				tools[material] = SurfaceTool.new()
 				tools[material].begin(Mesh.PRIMITIVE_TRIANGLES)
 				tools[material].set_material(material)
-			tools[material].append_from(plain, surface, placed)
+			tools[material].append_from(Shapes.loose(plain), surface, placed)
 		one.get_parent().remove_child(one)
 		one.free()
 	var whole := MeshInstance3D.new()

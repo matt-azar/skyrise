@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 5c19eab7522e284940149ada9079d008 as 254d1fd485e914b5daeedfec6a562d61
+; built from 6768fe4b94885e493b84a7e7ff65c9ba as 254d1fd485e914b5daeedfec6a562d61
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral/transept_booth.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 31a4f4a6627896be193a162f2031c00c as ca57e0a32e4dfef5a614336ce4b2388a
+; built from 280b66bb979c49f47079619708bd76d7 as ca57e0a32e4dfef5a614336ce4b2388a
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral_crypt/niche.glb" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/cathedral_crypt_peter/cathedral_crypt_peter.gltf" id="ext_2"]

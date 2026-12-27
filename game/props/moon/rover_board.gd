@@ -18,7 +18,10 @@ var _course: MoonRoverCourse
 
 
 func _ready() -> void:
-	const FACE := 0.028
+	const FACE := 0.019
+	var model := (load(MoonRoverCourse.MODEL) as PackedScene).instantiate()
+	part((model.get_node(^"Board") as MeshInstance3D).mesh, Vector3.ZERO)
+	model.free()
 	words("ROVER COURSE", 0.115, Vector3(0, 1.965, FACE), CHALK, "hand")
 	words("One lap through all 16 gates, 514 meters", 0.056, Vector3(0, 1.88, FACE), ORANGE, "hand")
 	for i: int in TIMES.size():
@@ -26,16 +29,16 @@ func _ready() -> void:
 		_line(-0.88, y, String(TIMES[i][0]), CHALK, HORIZONTAL_ALIGNMENT_LEFT)
 		_line(0.12, y, _clock(TIMES[i][1]), CHALK, HORIZONTAL_ALIGNMENT_RIGHT)
 		_line(0.20, y, String(TIMES[i][2]), ORANGE, HORIZONTAL_ALIGNMENT_LEFT, 0.066)
-	box(Vector3(1.76, 0.006, 0.002), Vector3(0, 1.185, 0.026), "#b9b7aa r1")
+	box(Vector3(1.76, 0.006, 0.002), Vector3(0, 1.185, 0.0175), "#b9b7aa r1")
 	_yours = _line(-0.88, 1.12, "", CHALK, HORIZONTAL_ALIGNMENT_LEFT)
 	_leaps = _line(-0.88, 1.01, "", ORANGE, HORIZONTAL_ALIGNMENT_LEFT, 0.074)
-	words("ROVER", 0.036, Vector3(1.45, 1.285, 0.083), Color("1f2726"), "sign")
-	words("RECALL", 0.034, Vector3(1.45, 1.22, 0.088), Color("e9e6da"), "sign")
-	cylinder(0.05, 0.03, Vector3(1.45, 1.07, 0.09), "#d2571e r0.5").rotation.x = PI / 2.0
+	words("ROVER", 0.030, Vector3(1.45, 1.300, 0.0725), Color("1f2726"), "sign")
+	words("RECALL", 0.040, Vector3(1.45, 1.222, 0.0765), Color("e9e6da"), "sign")
+	lathe([Vector2(0.0, 0.0), Vector2(0.05, 0.0), Vector2(0.05, 0.022), Vector2(0.046, 0.027), Vector2(0.0, 0.031)], Vector3(1.45, 1.07, 0.074), "#d2571e r0.4").rotation.x = PI / 2.0
 	_lamp = StandardMaterial3D.new()
 	_lamp.albedo_color = Color("3b2a1c")
 	_lamp.emission = Color("ff9a3a")
-	ball(0.018, Vector3(1.55, 1.0, 0.083), "#3b2a1c r0.4").material_override = _lamp
+	ball(0.018, Vector3(1.55, 1.0, 0.076), "#3b2a1c r0.4").material_override = _lamp
 	_button = handle("Call the rover back", Vector3(0.36, 0.42, 0.2), Vector3(1.45, 1.12, 0.06), _on_called)
 	MoonBase.outdoors(self)
 	_show()
@@ -55,7 +58,7 @@ func _start() -> void:
 
 
 func _line(x: float, y: float, text: String, color: Color, side: HorizontalAlignment, height := 0.088) -> Label3D:
-	var made := words(text, height, Vector3(x, y, 0.028), color, "hand")
+	var made := words(text, height, Vector3(x, y, 0.019), color, "hand")
 	made.horizontal_alignment = side
 	return made
 

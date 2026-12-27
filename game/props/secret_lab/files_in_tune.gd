@@ -33,7 +33,7 @@ func fill() -> void:
 	_crank = crate.pivot(Vector3(0.212, 0.14, 0.04), self)
 	var handle_art := LabFilesArt.new()
 	handle_art.tube([Vector3(0, 0, 0), Vector3(0.022, 0, 0), Vector3(0.022, 0.05, 0), Vector3(0.028, 0.05, 0)], 0.004, "#a9adae r0.3 m0.85")
-	handle_art.cylinder(0.009, 0.03, Vector3(0.042, 0.05, 0), "#e4dfcd r0.4", Vector3(0, 0, 90), 12)
+	handle_art.cylinder(0.009, 0.03, Vector3(0.042, 0.05, 0), "lab_ivory", Vector3(0, 0, 90), 12)
 	crate.part(handle_art.build(), Vector3.ZERO, _crank)
 	_song = crate.loop("lab_files_hum_tune", Vector3(0, 0.25, 0.05), -4.0, 14.0, self)
 	use("Wind the music box", Vector3(0.46, 0.24, 0.3), Vector3(0.01, 0.17, 0.03), func(_player: Player) -> void:

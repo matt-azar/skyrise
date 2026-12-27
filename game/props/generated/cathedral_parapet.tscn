@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from bbd8b81bbae0ba426dd2228dfa54215d as 9a3f8be5603f5e7185554a4225d66086
+; built from 0bf66711cae4edf5779fe4dd791f51a0 as 9a3f8be5603f5e7185554a4225d66086
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral/parapet.glb" id="ext_1"]
 

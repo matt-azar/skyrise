@@ -2,7 +2,6 @@ extends Prop
 ## A doctor's scale with two sliding weights. The beam has to be
 ## balanced by hand.
 
-const OWN := 151
 const BEAM := Vector3(0, 1.42, -0.16)
 const LEFT := -0.2
 const RIGHT := 0.24
@@ -45,8 +44,7 @@ func _ready() -> void:
 	_station = station("Step on the scale", "[W] [S]  Big weight      [A] [D]  Small weight      [Esc]  Step off", Vector3(0.5, 1.6, 0.6), Vector3(0, 0.85, 0.05), Vector3(0, 1.6, 0.34), BEAM)
 	_station.field_of_view = 50.0
 	_station.began.connect(func() -> void:
-		var held := Hands.carried(self)
-		_load = OWN + (roundf(held.mass / GymIron.POUND) if held != null else 0.0)
+		_load = Player.POUNDS
 		_said = false
 		sound("gym_training_plate", Vector3.ZERO, -16.0, 0.7)
 		set_process(true))
@@ -121,7 +119,7 @@ func _process(delta: float) -> void:
 	if _station.in_use():
 		if _level_for > 0.7 and not _said:
 			_said = true
-			Captions.say(self, "Level at %d pounds." % (big * 50 + small) + (" That includes what you are holding." if Hands.carried(self) != null else ""))
+			Captions.say(self, "Level at %d pounds." % (big * 50 + small))
 	elif absf(_speed) < 0.001 and absf(off) > 0.5:
 		set_process(false)
 

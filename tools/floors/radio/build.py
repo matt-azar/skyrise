@@ -6,7 +6,7 @@
 import sys,importlib,subprocess
 from pathlib import Path
 here=Path(__file__).parent; repo=Path(__file__).resolve().parents[3]
-sys.path[:0]=[str(repo/'tools'),str(here)]; sys.dont_write_bytecode=True
+sys.path[:0]=[str(repo/'tools'),str(here),str(here.parent)]; sys.dont_write_bytecode=True
 import floor_kit as k, base
 props=dict(base.PROPS); places=list(base.PLACES); lights=list(base.LIGHTS); views=list(base.VIEWS)
 for name in ("control","phone","library","news","transmitter","drama","live","decor"):

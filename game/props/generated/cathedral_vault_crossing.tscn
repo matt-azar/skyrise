@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 409dcbc4b9d6445757c1f8225ac6a3a0 as 60a6d6daf9b4b5035b5cf50b581cdee0
+; built from 996ee9b4e1bc46c15f35e376e3095303 as 60a6d6daf9b4b5035b5cf50b581cdee0
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral/vault_crossing.glb" id="ext_1"]
 

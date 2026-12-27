@@ -1,0 +1,10 @@
+[gd_scene format=3]
+; built from 05a76255e4fb65e0b5315ae87e3c2b66 as bccfe78c72b76cbee6e90fccf53d2d5b
+
+[ext_resource type="PackedScene" path="res://art/models/moon_works/runs_east.glb" id="ext_1"]
+
+[node name="MoonSuitsRunsEast" type="StaticBody3D" unique_id=670164666]
+
+[node name="RunsEast0" parent="." unique_id=248814311 instance=ExtResource("ext_1")]
+
+[editable path="RunsEast0"]

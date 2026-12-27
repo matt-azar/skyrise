@@ -101,7 +101,7 @@ func _make_cake() -> void:
 	for i: int in 7:
 		var at := Vector3(sin(i * TAU / 7.0), 0, cos(i * TAU / 7.0)) * 0.085
 		cylinder(0.0045, 0.05, at + Vector3(0, 0.02, 0), "#e9ebe5 r0.5" if i % 2 == 0 else "#d2571e r0.5", candle)
-		tool.append_from(Shapes.sphere(Vector3(0.013, 0.015, 0.013), null, 8), 0, Transform3D(Basis.IDENTITY, at + Vector3(0, 0.055, 0)))
+		tool.append_from(Shapes.loose(Shapes.sphere(Vector3(0.013, 0.015, 0.013), null, 8)), 0, Transform3D(Basis.IDENTITY, at + Vector3(0, 0.055, 0)))
 	MoonLivingKit.Squash.parts(candle)
 	tool.set_material(Blocks.material("#ffc070 g3")) # Round, as flames are where the hot air is in no hurry.
 	_flames = part(tool.commit(), Vector3.ZERO, candle)

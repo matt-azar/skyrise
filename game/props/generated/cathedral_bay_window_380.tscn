@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 0e0bf35a93dc86c139404e9589c04500 as 89904b6e47d8631b4e687288e16e3c98
+; built from 7362b04b48a52aed105268ceb1858a24 as 89904b6e47d8631b4e687288e16e3c98
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral/bay_window_380.glb" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/cathedral/tracery_clere.glb" id="ext_2"]

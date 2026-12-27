@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from d590ff6be14aab2ddae845e13e67c0c0 as c6be94c5aa1172fe29c5557a362c3e68
+; built from 452effeb0d602dc0c46240a3f1d4113c as c6be94c5aa1172fe29c5557a362c3e68
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral/vault_loft.glb" id="ext_1"]
 

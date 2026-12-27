@@ -19,6 +19,7 @@ var _speed := Vector2.ZERO
 var _landed_at := Vector2.ZERO
 var _time := 0.0
 var _needle: Node3D
+var _lever: Node3D
 var _valve: Interactable
 var _release: Interactable
 var _pump: AudioStreamPlayer3D
@@ -28,28 +29,18 @@ var _is_moving := false
 func _ready() -> void:
 	var glass: Array[Vector2] = [Vector2(0.235, 0.0), Vector2(0.24, 0.02), Vector2(0.24, 1.2), Vector2(0.225, 1.29), Vector2(0.17, 1.36), Vector2(0.06, 1.395), Vector2(0.0, 1.4)]
 	lathe(glass, Vector3(0, 0.765, 0), "#d8e8e4 r0.04 a0.2").cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	lathe([Vector2(0.236, 0), Vector2(0.252, 0.004), Vector2(0.252, 0.03), Vector2(0.236, 0.034)], Vector3(0, 0.763, 0), "#2a2d2e r0.7")
-	lathe([Vector2(0, 0), Vector2(0.03, 0), Vector2(0.035, 0.02), Vector2(0.03, 0.05), Vector2(0, 0.055)], Vector3(0, 2.16, 0), "#d2571e r0.5")
-	# The two magnets that hold them.
-	cylinder(0.006, 0.18, Vector3(0, 2.07, 0), "#8b9194 r0.4 m0.7")
-	rounded(Vector3(0.28, 0.02, 0.03), 0.006, Vector3(0, 1.975, 0), "#8b9194 r0.4 m0.7")
-	for x: float in [HAMMER_X, FEATHER_X]:
-		cylinder(0.014, 0.05, Vector3(x, 1.95, 0), "#d2571e r0.5")
+	part(MoonLabParts.of("bell", "Rig"), Vector3.ZERO)
 	_hammer = pivot(Vector3(HAMMER_X, 0, 0))
-	cylinder(0.011, 0.2, Vector3(0, 0.03, 0), "#b08a5c r0.6", _hammer).rotation.x = PI / 2.0
-	rounded(Vector3(0.09, 0.034, 0.034), 0.006, Vector3(0, 0.03, -0.09), "#8b9194 r0.3 m0.8", _hammer)
+	part(MoonLabParts.of("bell", "Hammer"), Vector3(0, 0.0, 0), _hammer)
 	_feather = pivot(Vector3(FEATHER_X, 0, 0))
 	_make_feather()
-	rounded(Vector3(0.36, 0.3, 0.03), 0.01, Vector3(0, 0.36, 0.31), "#8fa392 r0.5")
-	var dial := pivot(Vector3(-0.08, 0.41, 0.33))
-	cylinder(0.06, 0.008, Vector3.ZERO, "#f2f0e4 r0.5", dial).rotation.x = PI / 2.0
-	words("AIR", 0.018, Vector3(0, -0.028, 0.006), Color("222222"), "sign", dial)
-	_needle = pivot(Vector3(0, 0, 0.007), dial)
-	box(Vector3(0.004, 0.05, 0.002), Vector3(0, 0.02, 0), "#c22a1a r0.5", _needle)
-	cylinder(0.03, 0.03, Vector3(-0.08, 0.29, 0.335), "#d2571e r0.5").rotation.x = PI / 2.0
-	words("PUMP", 0.016, Vector3(-0.08, 0.245, 0.327), Color("222222"), "sign")
-	rounded(Vector3(0.05, 0.09, 0.03), 0.008, Vector3(0.09, 0.37, 0.335), "#d2571e r0.5")
-	words("DROP", 0.016, Vector3(0.09, 0.3, 0.327), Color("222222"), "sign")
+	_needle = pivot(Vector3(-0.08, 0.41, 0.323))
+	box(Vector3(0.004, 0.05, 0.002), Vector3(0, 0.018, 0), "#c22a1a r0.5", _needle)
+	_lever = pivot(Vector3(0.09, 0.4, 0.318))
+	lathe([Vector2(0.018, 0), Vector2(0.018, 0.012), Vector2(0.012, 0.016), Vector2(0, 0.016)], Vector3.ZERO, "#8b9194 r0.4 m0.7", _lever).rotation.x = PI / 2.0
+	rounded(Vector3(0.016, 0.075, 0.012), 0.005, Vector3(0, -0.03, 0.016), "#d2571e r0.5", _lever)
+	words("PUMP", 0.014, Vector3(-0.08, 0.235, 0.3155), Color("222222"), "sign")
+	words("DROP", 0.014, Vector3(0.09, 0.325, 0.3155), Color("e8e2d0"), "sign")
 	_valve = handle("Pump out the air", Vector3(0.17, 0.3, 0.1), Vector3(-0.09, 0.36, 0.34), func(_player: Player) -> void: _turn())
 	_release = handle("Drop the hammer and feather", Vector3(0.15, 0.3, 0.1), Vector3(0.09, 0.36, 0.34), func(_player: Player) -> void: _go())
 	_pump = loop("loop_moon_lab_pump", Vector3(0, 0.3, 0), -14.0, 12.0)
@@ -57,6 +48,7 @@ func _ready() -> void:
 	_place()
 	_describe()
 	set_physics_process(false)
+	MoonLabParts.print_nearby(self)
 
 
 func _make_feather() -> void:
@@ -104,6 +96,9 @@ func _go() -> void:
 		return
 	_is_moving = true
 	sound("click", Vector3(0, 0.4, 0.3), -8.0, 0.8)
+	var pull := create_tween()
+	pull.tween_property(_lever, ^"rotation:x", 0.7, 0.1)
+	pull.tween_property(_lever, ^"rotation:x", 0.0, 0.3)
 	if is_up:
 		_speed = Vector2.ZERO
 		_landed_at = Vector2.ZERO
@@ -124,7 +119,7 @@ func _go() -> void:
 
 func _physics_process(delta: float) -> void:
 	air = move_toward(air, _wants, delta / (5.0 if _wants < 0.5 else 1.6))
-	_needle.rotation.z = lerpf(2.1, -2.1, air)
+	_needle.rotation.z = lerpf(2.356, -2.356, air)
 	if air == _wants and _pump.playing:
 		_pump.stop()
 	if not is_up and _is_moving:
@@ -175,6 +170,6 @@ func restore(state: Variant) -> void:
 	air = _wants
 	is_up = bool(state.get("up", true))
 	_high = Vector2.ONE * (HANG if is_up else 0.0)
-	_needle.rotation.z = lerpf(2.1, -2.1, air)
+	_needle.rotation.z = lerpf(2.356, -2.356, air)
 	_place()
 	_describe()

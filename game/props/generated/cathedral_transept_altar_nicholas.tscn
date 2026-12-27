@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 70bea6ca0ce914f15101f7de5a92cf26 as 91ec36bcef1f7af5e1e9899648b2f159
+; built from 06b5be574a424224679afbceb50fa88c as 91ec36bcef1f7af5e1e9899648b2f159
 
 [ext_resource type="Material" path="res://art/materials/cathedral_transept_gilt.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/cathedral/transept_altar.glb" id="ext_2"]

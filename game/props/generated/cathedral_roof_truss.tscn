@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 62a116392f45a8567e8073c6a0ff31e9 as b0d6323632a0ec7a6aeb899788c126b9
+; built from 8fdce396c4b062d7447a03ddf2c75ffc as b0d6323632a0ec7a6aeb899788c126b9
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral/roof_truss.glb" id="ext_1"]
 

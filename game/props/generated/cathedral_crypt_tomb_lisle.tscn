@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from e7cd6ffc8d867354def0e9a04ffba474 as 03d242f355fef60e8197b92272513a4c
+; built from a06809fe86ccd0cfcaa1484cda82a3cb as 03d242f355fef60e8197b92272513a4c
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral_crypt/tomb_tracery.glb" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/cathedral_crypt_lisle/cathedral_crypt_lisle.gltf" id="ext_2"]

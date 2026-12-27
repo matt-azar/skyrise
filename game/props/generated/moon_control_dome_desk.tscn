@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from 0f8d104c3bbf0c4618508c5497921fef as b9295be563bdd926e2d943549c3a2a8a
+
+[ext_resource type="PackedScene" path="res://art/models/moon_control/dome_desk.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.6, 0.86, 0.42)
+
+[node name="MoonControlDomeDesk" type="StaticBody3D" unique_id=522591802]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
+shape = SubResource("box_1")
+
+[node name="DomeDesk1" parent="." unique_id=952701407 instance=ExtResource("ext_1")]

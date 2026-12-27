@@ -29,9 +29,9 @@ func _ready() -> void:
 	_shape.shape = solid
 	add_child(_shape)
 	_book = pivot(Vector3(-WIDE / 2.0 - 0.2, 1.42, DEEP / 2.0 - 0.1))
-	rounded(Vector3(0.05, 0.25, 0.18), 0.006, Vector3(0, 0.125, 0.035), "#a02028 r0.45", _book)
-	for y: float in [0.05, 0.2]:
-		box(Vector3(0.052, 0.006, 0.182), Vector3(0, y, 0.035), "hotel_gold", _book)
+	var book := BoundBooks.new()
+	book.stand(Vector3(0.05, 0.25, 0.18), Vector3(0, 0, 0.035), "red")
+	part(book.build(), Vector3.ZERO, _book)
 	handle("Pull out \"The Smallest Room\"", Vector3(0.12, 0.32, 0.1), Vector3(-WIDE / 2.0 - 0.2, 1.55, DEEP / 2.0 + 0.08), func(_player: Player) -> void: _pull())
 	handle("Pull the cord", Vector3(0.14, 0.5, 0.14), Vector3(-WIDE / 2.0 - 0.45, 1.45, -DEEP / 2.0 - 0.08), func(_player: Player) -> void: _pull())
 	tube([Vector3(-WIDE / 2.0 - 0.45, 2.3, -DEEP / 2.0 - 0.05), Vector3(-WIDE / 2.0 - 0.45, 1.35, -DEEP / 2.0 - 0.05)], 0.006, "hotel_velvet_red")

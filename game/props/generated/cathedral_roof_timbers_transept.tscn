@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from d00f40e94632729df4c162646bdbd474 as 78919119fb6db5525382322e52cd75b2
+; built from 90ab1381d041e8b852127665ec586522 as 78919119fb6db5525382322e52cd75b2
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral/roof_roof_transept.glb" id="ext_1"]
 

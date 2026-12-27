@@ -58,7 +58,7 @@ func test_moon_living_coffee_and_oven() -> void:
 
 func test_moon_living_supper_and_cake_are_remembered() -> void:
 	var table := await enter("LivingTable")
-	await stand_on(-10.88, 5.35)
+	await stand_on(-11.68, 5.35)
 	var lid := _handle(table, "Lift the lid")
 	lid.use(game.player)
 	equal(lid.prompt, "Eat", "what an open tray offers")
@@ -88,7 +88,7 @@ func test_moon_living_lettuce_grows_between_visits() -> void:
 
 func test_moon_living_records_change() -> void:
 	var player := await enter("LivingRecords")
-	await stand_on(-8.6, 0.25)
+	await stand_on(-8.6, 3.0)
 	check(player.get(&"playing"), "no record was turning")
 	await use(_handle(player, "Put on \"Bright Moon Waltz\""), "a sleeve")
 	await wait_until(func() -> bool: return player.get(&"playing"), 4.0, "the next record")
@@ -136,7 +136,7 @@ func test_moon_living_checkers_shows_the_moves() -> void:
 
 func test_moon_living_sleep_and_read_in_the_bunks() -> void:
 	var bunk := await enter("LivingBunk1")
-	await stand_on(-15.2, -8.7)
+	await stand_on(-12.95, -9.4)
 	await use(_handle(bunk, "Draw the curtain"), "the curtain")
 	check(bunk.get(&"closed"), "the curtain is still open")
 	_handle(bunk, "Open the curtain").use(game.player)
@@ -155,18 +155,36 @@ func test_moon_living_sleep_and_read_in_the_bunks() -> void:
 
 func test_moon_living_paper_plane_flies_and_lies_there() -> void:
 	var bunk := await enter("LivingBunk2")
-	await stand_on(-15.2, -8.7)
+	await stand_on(-12.95, -9.4)
 	if bunk.get(&"closed"):
 		_handle(bunk, "Open the curtain").use(game.player)
 	await use(_handle(bunk, "Take the paper plane"), "the plane")
 	var plane := Hands.of(game.player).item
 	check(plane is MoonLivingPlane, "no plane in hand")
-	game.player.yaw = PI
+	game.player.yaw = PI # Out through the doorway.
 	game.player.pitch = 0.0
 	await settle()
 	plane.on_use.call(game.player)
 	check(Hands.of(game.player).item == null, "the plane stayed in hand")
 	await wait_until(func() -> bool: return is_instance_valid(plane) and plane.get_parent() is Hands.Dropped, 30.0, "the plane to land")
+
+
+func test_moon_living_machines_and_doors_work() -> void:
+	var washer := await enter("LivingWasher")
+	await stand_on(-9.1, -5.2)
+	await use(_handle(washer, "Start the washer"), "the washer")
+	check(float(washer.get(&"left")) > 0.0, "the washer isn't running")
+	await use(_handle(washer, "Stop the washer"), "the washer again")
+	var curtain := await enter("LivingCurtain1")
+	_handle(curtain, "Draw the curtain").use(game.player)
+	check(curtain.get(&"closed"), "the cabin's curtain is still open")
+	_handle(curtain, "Open the curtain").use(game.player)
+	var fridge := await enter("LivingFridge")
+	await stand_on(-16.3, -0.1)
+	await use(_handle(fridge, "Open fridge"), "the refrigerator")
+	var stall := await enter("LivingStallDoor")
+	await stand_on(-15.4, -8.4)
+	await use(_handle(stall, "Open the door"), "the door of the stall")
 
 
 func test_moon_living_darts_and_scale() -> void:
@@ -180,4 +198,4 @@ func test_moon_living_darts_and_scale() -> void:
 	check((board.get(&"_card") as Label3D).text.contains("60 + 60 + 60"), "the card doesn't say what each dart is worth")
 	var scale := await enter("LivingScale")
 	await stand_on(-6.56, -8.45)
-	await wait_until(func() -> bool: return absf(float(scale.call(&"pounds_here")) - 170.0 / 6.0) < 1.0, 6.0, "the needle")
+	await wait_until(func() -> bool: return absf(float(scale.call(&"pounds_here")) - Player.POUNDS / 6.0) < 1.0, 6.0, "the needle")

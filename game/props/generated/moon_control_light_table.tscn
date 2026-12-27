@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from 4906068bbac832773914bdbbf7b0203e as 40193dbb767ca09dac857fda9f844625
+
+[ext_resource type="PackedScene" path="res://art/models/moon_control/light_table.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.62, 0.82, 0.62)
+
+[node name="MoonControlLightTable" type="StaticBody3D" unique_id=850278286]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0)
+shape = SubResource("box_1")
+
+[node name="LightTable1" parent="." unique_id=1909469875 instance=ExtResource("ext_1")]

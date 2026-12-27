@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/moon_control/scope.png" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/moon_control/scope_glow.png" id="2"]
+
+[resource]
+resource_name = "moon_control_scope"
+albedo_texture = ExtResource("1")
+roughness = 0.42
+emission_enabled = true
+emission_texture = ExtResource("2")
+emission_energy_multiplier = 1.15
+texture_filter = 5

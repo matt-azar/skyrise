@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from 734f1e8b8d422035052c492a17391152 as c809f44bed7d3d480b05c524f2f0c2a5
+
+[ext_resource type="PackedScene" path="res://art/models/moon_lab/south.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.98, 0.92, 0.46)
+
+[node name="MoonLabChest" type="StaticBody3D" unique_id=298725523]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
+shape = SubResource("box_1")
+
+[node name="South1" parent="." unique_id=1529848166 instance=ExtResource("ext_1")]

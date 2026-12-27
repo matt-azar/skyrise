@@ -1,0 +1,31 @@
+[gd_scene format=3]
+; built from 722f7a47beb6480cff112c1fee1a80ea as ebe1c2a0ba4a7ef8b4f0b2945f292533
+
+[ext_resource type="PackedScene" path="res://art/models/moon_suitroom/shop.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.9, 1.95, 0.05)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(1.9, 0.92, 0.72)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(1.9, 0.75, 0.24)
+
+[node name="MoonSuitsShop" type="StaticBody3D" unique_id=2114022239]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.975, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0.4)
+shape = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.575, 0.14)
+shape = SubResource("box_3")
+
+[node name="Shop3" parent="." unique_id=1282530735 instance=ExtResource("ext_1")]
+
+[editable path="Shop3"]

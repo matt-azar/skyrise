@@ -41,30 +41,30 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"cathedral_pipes_metal": {
+"cathedral_oak_loose": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://art/materials/cathedral_pipes_metal.tres",
-"use_external/path": "res://art/materials/cathedral_pipes_metal.tres"
+"use_external/fallback_path": "res://art/materials/cathedral_oak_loose.tres",
+"use_external/path": "res://art/materials/cathedral_oak_loose.tres"
 },
 "cathedral_pipes_dark": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://art/materials/cathedral_pipes_dark.tres",
 "use_external/path": "res://art/materials/cathedral_pipes_dark.tres"
 },
-"cathedral_pipes_spotted": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://art/materials/cathedral_pipes_spotted.tres",
-"use_external/path": "res://art/materials/cathedral_pipes_spotted.tres"
-},
 "cathedral_pipes_deal": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://art/materials/cathedral_pipes_deal.tres",
 "use_external/path": "res://art/materials/cathedral_pipes_deal.tres"
 },
-"cathedral_oak_loose": {
+"cathedral_pipes_metal": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://art/materials/cathedral_oak_loose.tres",
-"use_external/path": "res://art/materials/cathedral_oak_loose.tres"
+"use_external/fallback_path": "res://art/materials/cathedral_pipes_metal.tres",
+"use_external/path": "res://art/materials/cathedral_pipes_metal.tres"
+},
+"cathedral_pipes_spotted": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://art/materials/cathedral_pipes_spotted.tres",
+"use_external/path": "res://art/materials/cathedral_pipes_spotted.tres"
 },
 "cathedral_pipes_tin": {
 "use_external/enabled": true,

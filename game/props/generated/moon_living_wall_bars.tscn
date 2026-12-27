@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from 39f426383e412919b6e88e1317e450d9 as aa984345d6ed13c865db209be33344eb
+
+[ext_resource type="PackedScene" path="res://art/models/moon_living/wall_bars.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.92, 2.2, 0.1)
+
+[node name="MoonLivingWallBars" type="StaticBody3D" unique_id=1682532110]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.16, 0.05)
+shape = SubResource("box_1")
+
+[node name="WallBars1" parent="." unique_id=899631755 instance=ExtResource("ext_1")]

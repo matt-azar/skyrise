@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/props/moon/rover_foil.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/moon_foil/normal.jpg" id="2"]
+
+[resource]
+resource_name = "moon_rover_foil"
+shader = ExtResource("1")
+shader_parameter/creases = ExtResource("2")

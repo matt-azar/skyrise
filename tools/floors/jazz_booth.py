@@ -5,6 +5,7 @@ What moves is in game/props/jazz_club/booth/.
 import random
 
 from jazz_kit import *
+from made_things import carton, file_box
 
 dice = random.Random(47)
 S = "jazz_club/booth/"
@@ -170,7 +171,7 @@ def bench():
     # Cartons of tubes below and on the bench.
     for i in range(15):
         parts.append(b(0.05, 0.1, 0.05, -0.5 + (i % 8) * 0.055, 0.21 + (i // 8) * 0.102, 0.0, ("#d8c49a r0.85", "#c25a42 r0.85", "#2b3a63 r0.85")[(i * 7) % 3], turn=[0, r_ if (r_ := (i * 37) % 9 - 4) else 1, 0]))
-    parts += [b(0.4, 0.2, 0.3, 0.3, 0.21, 0, PULP, r=0.004), b(0.42, 0.012, 0.32, 0.3, 0.41, 0, PULP, turn=[0, 3, 0])]
+    parts += [*file_box(0.4, 0.21, 0.3, 0.3, 0.21, 0, 3)]
     # The chassis being mended: sockets, transformers and knobs. Its tubes are made in the script.
     parts += [b(0.6, 0.07, 0.26, -0.22, 0.815, -0.06, "#7d8488 r0.4 m0.7", r=0.006), b(0.6, 0.006, 0.27, -0.22, 0.812, -0.06, BLACK), b(0.09, 0.1, 0.09, -0.46, 0.885, -0.08, BLACK, r=0.006), b(0.1, 0.02, 0.1, -0.46, 0.925, -0.08, "#5a4632 r0.7"), b(0.07, 0.08, 0.08, -0.36, 0.885, -0.08, BLACK, r=0.006)]
     parts += [cyl(0.036, 0.006, -0.27 + i * 0.075, 0.885, -0.07, BAKELITE) for i in range(5)]
@@ -194,7 +195,7 @@ def wire_table():
     parts += [b(0.42, 0.2, 0.03, -0.1, 0.86, -0.17, OXHIDE, r=0.01, turn=[-14, 0, 0])] # The lid, propped back.
     for i, x in enumerate((0.2, 0.28)): # Spools in their boxes.
         parts += [b(0.075, 0.03, 0.075, x, 0.73, -0.1, (CARD, CORAL)[i], turn=[0, 7 - i * 15, 0]), b(0.075, 0.03, 0.075, x + 0.005, 0.761, -0.1, ("#7f8f86 r0.85", CARD)[i], turn=[0, -9 + i * 14, 0])]
-    parts += [b(0.4, 0.26, 0.26, 0.02, 0.22, 0, "#5a4a3a r0.85", r=0.006)] + [b(0.02, 0.25, 0.22, -0.15 + i * 0.024, 0.225, 0.03, PULP) for i in range(0)]
+    parts += [*carton(0.4, 0.26, 0.26, 0.02, 0.22, 0)] + [b(0.02, 0.25, 0.22, -0.15 + i * 0.024, 0.225, 0.03, PULP) for i in range(0)]
     return prop(parts, script=S + "wire_recorder")
 
 

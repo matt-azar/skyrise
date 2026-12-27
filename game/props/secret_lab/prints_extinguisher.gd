@@ -26,8 +26,8 @@ static func _build(parent: Node3D) -> void:
 	for piece: Array in [
 		[Shapes.lathe(PackedVector2Array([Vector2(0.0, 0.0), Vector2(0.07, 0.0), Vector2(0.076, 0.012), Vector2(0.076, 0.40), Vector2(0.068, 0.44), Vector2(0.045, 0.47), Vector2(0.024, 0.485), Vector2(0.024, 0.51), Vector2(0.0, 0.51)]), Blocks.material(RED)), Vector3.ZERO, Vector3.ZERO],
 		[Blocks.rounded_mesh(Vector3(0.036, 0.04, 0.05), 0.006, "#9a8450 r0.35 m0.8"), Vector3(0, 0.528, 0), Vector3.ZERO],
-		[Blocks.rounded_mesh(Vector3(0.022, 0.012, 0.15), 0.004, "#26282a r0.5"), Vector3(0, 0.555, 0.045), Vector3.ZERO],
-		[Blocks.rounded_mesh(Vector3(0.02, 0.01, 0.13), 0.004, "#26282a r0.5"), Vector3(0, 0.585, 0.05), Vector3(-0.22, 0, 0)],
+		[Blocks.rounded_mesh(Vector3(0.022, 0.012, 0.15), 0.004, "lab_black"), Vector3(0, 0.555, 0.045), Vector3.ZERO],
+		[Blocks.rounded_mesh(Vector3(0.02, 0.01, 0.13), 0.004, "lab_black"), Vector3(0, 0.585, 0.05), Vector3(-0.22, 0, 0)],
 		[Shapes.tube(PackedVector3Array([Vector3(0.018, 0.53, 0), Vector3(0.07, 0.53, 0.01), Vector3(0.105, 0.48, 0.02), Vector3(0.108, 0.36, 0.02)]), 0.009, Blocks.material("#191919 r0.8"), 8), Vector3.ZERO, Vector3.ZERO],
 		[Shapes.lathe(PackedVector2Array([Vector2(0.044, 0.0), Vector2(0.047, 0.004), Vector2(0.03, 0.12), Vector2(0.014, 0.23), Vector2(0.012, 0.27), Vector2(0.0, 0.272)]), Blocks.material("#1b1b1b r0.5")), Vector3(0.108, 0.1, 0.02), Vector3.ZERO],
 		[LabPrintsMade.mesh("tag_extinguisher"), Vector3(0.0, 0.25, 0.0775), Vector3.ZERO],

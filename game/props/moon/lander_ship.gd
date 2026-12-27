@@ -51,7 +51,7 @@ var _lamp: OmniLight3D
 var _eyes: Node3D
 var _stick: Node3D
 var _lift: Node3D
-var _skin: ShaderMaterial
+var _skins: Array[ShaderMaterial] = [] # Her own copies, because the sun may set where she stands and not elsewhere.
 var _shadow: MeshInstance3D
 var _dust: Array[MeshInstance3D] = []
 var _jets: Array[MeshInstance3D] = []
@@ -109,24 +109,19 @@ func _ready() -> void:
 
 
 func _build() -> void:
-	_skin = skin()
 	_hull = pivot(Vector3.ZERO)
 	var scene := (load("res://art/models/moon_lander/katydid.glb") as PackedScene).instantiate()
-	var mesh_of := func(id: String) -> Mesh: return (scene.find_child(id) as MeshInstance3D).mesh
-	part(mesh_of.call("Hull"), Vector3.ZERO, _hull).material_override = _skin
-	part(mesh_of.call("Feet"), Vector3.ZERO).material_override = _skin
+	_take(scene, "Hull", _hull)
+	_take(scene, "Feet", self)
 	_dish = pivot(Vector3(-1.38, 5.66, 0.12), _hull)
-	part(mesh_of.call("Dish"), Vector3.ZERO, _dish).material_override = _skin
-	_cabin = part(mesh_of.call("Cabin"), Vector3.ZERO, _hull)
-	var inside := ShaderMaterial.new()
-	inside.shader = load("res://game/props/moon/lander_cabin.gdshader")
-	_cabin.material_override = inside
+	_take(scene, "Dish", _dish)
+	_cabin = _take(scene, "Cabin", _hull, false)
 	_cabin.visibility_range_end = 40.0
 	scene.free()
 	for i: int in 4: # On the quarters of the descent stage, below the lockers
 		var sign_at := pivot(Vector3(0, 1.66, 0), _hull)
 		sign_at.rotation.y = TAU * (i + 0.5) / 4.0
-		var label := words("KATYDID", 0.2, Vector3(0, 0, 2.215), Color("f2f4ee"), "sign", sign_at)
+		var label := words("KATYDID", 0.2, Vector3(0, 0, 2.212), Color("23282a"), "sign", sign_at)
 		label.shaded = true
 		label.alpha_cut = Label3D.ALPHA_CUT_DISCARD
 	_eyes = pivot(EYE, _hull)
@@ -154,7 +149,28 @@ func _build() -> void:
 	_fans = _player_of("loop_moon_lander_fans")
 
 
-## The look of what stands outside. The pads use it too.
+## A part of the model, with its own copy of what shines. Inside there is no ground to mirror.
+func _take(scene: Node, id: String, to: Node3D, outside := true) -> MeshInstance3D:
+	var mesh := (scene.find_child(id) as MeshInstance3D).mesh
+	var made := part(mesh, Vector3.ZERO, to)
+	for i: int in mesh.get_surface_count():
+		var look := mesh.surface_get_material(i) as ShaderMaterial
+		if look == null:
+			continue
+		look = look.duplicate() as ShaderMaterial
+		look.set_shader_parameter(&"sunlit", 1.0 if outside else 0.0)
+		made.set_surface_override_material(i, look)
+		if outside:
+			_skins.append(look)
+	return made
+
+
+func _shine(bright: float) -> void:
+	for look: ShaderMaterial in _skins:
+		look.set_shader_parameter(&"sunlit", bright)
+
+
+## The look of what stands on the pads.
 static func skin() -> ShaderMaterial:
 	var made := ShaderMaterial.new()
 	made.shader = load("res://game/props/moon/lander_hull.gdshader")
@@ -166,7 +182,7 @@ static func skin() -> ShaderMaterial:
 ## Lines on the glass. Seen from the pilot's place, the one with the computer's number on it
 ## lies over the spot she is falling toward.
 func _build_grid() -> void:
-	var a := Vector3(0.30, 5.28, 1.42) # The window, as in tools/assets/moon_lander.py
+	var a := Vector3(0.30, 5.28, 1.42) # The window, as in tools/moon/models/lander.py
 	var b := Vector3(1.23, 4.82, 0.76)
 	var c := Vector3(0.46, 3.90, 1.08)
 	var glass := Plane(a, b, c)
@@ -397,7 +413,7 @@ func stand_at(where: Vector3, facing: float) -> void:
 		jet.hide()
 	_shadow.hide()
 	_sunlit = _sun_at(global_position)
-	_skin.set_shader_parameter(&"sunlit", _sunlit)
+	_shine(_sunlit)
 
 
 func _point_dish() -> void:
@@ -959,7 +975,7 @@ func _animate(delta: float) -> void:
 		var wanted := lerpf(_sun_at(flight.at), 1.0, smoothstep(5.0, 40.0, above))
 		_sunlit = wanted if held else move_toward(_sunlit, wanted, 0.35)
 		var base := MoonBase.of(self)
-		_skin.set_shader_parameter(&"sunlit", _sunlit * (base.daylight if base != null else 1.0))
+		_shine(_sunlit * (base.daylight if base != null else 1.0))
 	_blow(delta, above)
 	_throw_shadow(above)
 	for jet: MeshInstance3D in _jets:

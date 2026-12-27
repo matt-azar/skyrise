@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 02b46aa45a0095ddaa03f9fbc25abf71 as dcf569563d978440754236b571380a2f
+; built from e4441afbc9f30943b500f84084114853 as dcf569563d978440754236b571380a2f
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral/vault_choir.glb" id="ext_1"]
 

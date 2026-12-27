@@ -52,14 +52,14 @@ func test_moon_lab_bag_holds_six_and_the_case_can_be_filled() -> void:
 	var rocks := await enter("LabRocks") as MoonLabRocks
 	var player := game.player
 	var bags := await enter("LabBags")
-	await stand_on(-3.6, -5.2)
+	await stand_on(-3.9, -5.2)
 	await use(_handle_with(bags, "Take a sample bag"), "the bags")
 	check(Hands.has(rocks, "moon_sample_bag"), "no bag")
 	for i: int in 6:
 		check(rocks.give(player, rocks.ids[i]), "the bag would not take rock %d" % i)
 	check(not rocks.give(player, rocks.ids[6]), "the bag took seven")
 	var table := await enter("LabTable")
-	await stand_on(-0.4, -7.2)
+	await stand_on(-2.35, -5.7)
 	await use(_handle_with(table, "Empty the bag"), "the table")
 	equal(rocks.where[rocks.ids[3]], MoonLabRocks.TABLE, "where a rock went")
 	equal(rocks.carried().size(), 0, "rocks left in the bag")
@@ -90,7 +90,7 @@ func test_moon_lab_every_rock_can_be_reached() -> void:
 
 func test_moon_lab_hammer_and_feather() -> void:
 	var bell := await enter("LabBell")
-	await stand_on(2.9, -7.0)
+	await stand_on(1.3, -5.6)
 	await use(_handle_with(bell, "Drop the hammer"), "the release")
 	await wait_until(func() -> bool: return not bool(bell.get(&"_is_moving")), 12.0, "the feather in air")
 	var fell: Vector2 = bell.get(&"_landed_at")
@@ -110,7 +110,7 @@ func test_moon_lab_hammer_and_feather() -> void:
 
 func test_moon_lab_drum_hears_jumps_and_the_thumper() -> void:
 	var drum := await enter("LabSeismograph") as MoonLabSeismograph
-	await stand_on(-4.6, -6.0)
+	await stand_on(-4.5, -6.85)
 	await wait_until(game.player.is_on_floor, 3.0, "standing")
 	await physics_frames(30)
 	var before := drum.swing()
@@ -184,7 +184,7 @@ func test_moon_lab_probe_sends_pictures() -> void:
 	await use(_handle_with(probe, "Wipe"), "the lens")
 	check(base().memory.has(MoonLabProbe.CLEAN), "still dusty")
 	base().set_suited(false)
-	await stand_on(-4.2, -8.45)
+	await stand_on(-4.3, -7.6)
 	var counted: Array[int] = []
 	for i: int in 3:
 		if i == 0:
@@ -214,17 +214,55 @@ func test_moon_lab_microscope_and_the_rest() -> void:
 	game.player.station.leave()
 	await physics_frames(40)
 	var drawers := await enter("LabDrawers")
-	await stand_on(4.4, -6.6)
+	await stand_on(4.4, -6.45)
 	await use(_handle_with(drawers, "1967  m"), "a drawer")
 	equal(int(drawers.call(&"capture")), 3, "the open drawer")
 	var spinner := await enter("LabCentrifuge")
-	await stand_on(4.5, -9.8)
+	await stand_on(4.6, -9.05)
 	await use(_handle_with(spinner, "Start"), "the centrifuge")
 	await wait_until(func() -> bool: return float(spinner.get(&"speed")) > 10.0, 4.0, "the rotor")
 	await use(_handle_with(spinner, "Open the lid"), "the lid")
 	check(not bool(spinner.get(&"is_open")), "the lid opened at speed")
 	var gloves := await enter("LabGloveBox")
-	await stand_on(-4.5, -10.1)
+	await stand_on(-1.15, -8.1)
 	await use(gloves.get_node(^"Station") as Interactable, "the gloves")
 	await press(&"fire")
 	game.player.station.leave()
+
+
+func test_moon_lab_doors_open_and_the_machines_turn() -> void:
+	for at: Array in [["LabChamber", "Open the vacuum", 2.5, -5.4], ["LabOven", "Open the drying", 4.5, -10.0], ["LabLocker", "Open Dr. Calloway", 4.6, -7.55], ["LabHood", "Raise the glass", 5.0, -10.5]]:
+		var prop := await enter(at[0])
+		await stand_on(at[2], at[3])
+		await use(_handle_with(prop, at[1]), at[0])
+		check(bool(prop.get(&"is_open")), "%s stayed shut" % at[0])
+		prop.call(&"restore", JSON.parse_string(JSON.stringify(prop.call(&"capture"))))
+		check(bool(prop.get(&"is_open")), "%s shut again after loading" % at[0])
+	var carousel := await enter("LabCarousel")
+	await stand_on(3.35, -7.9)
+	await use(_handle_with(carousel, "Turn"), "the carousel")
+	check(float(carousel.get(&"turned")) > 1.0, "the carousel did not turn")
+	var racks := await enter("LabRacks")
+	await stand_on(-4.5, -9.2)
+	await use(_handle_with(racks, "Stop"), "the tape recorder")
+	check(not bool(racks.get(&"is_running")), "the tape still runs")
+	var cabinet := await enter("LabCabinet")
+	await stand_on(-2.2, -7.9)
+	await use(cabinet.get_node(^"Station") as Interactable, "the gloves of the cabinet")
+	cabinet.set(&"_at", Vector2(0.1, 0.05))
+	var goal: float = cabinet.get(&"_goal")
+	await press(&"fire")
+	check(float(cabinet.get(&"_goal")) > goal, "the rock did not turn")
+	game.player.station.leave()
+
+
+func test_moon_lab_spectrometer_reads_the_rock_in_hand() -> void:
+	var rocks := await enter("LabRocks") as MoonLabRocks
+	var machine := await enter("LabSpectrometer")
+	rocks.give(game.player, "iron")
+	await stand_on(1.55, -7.9)
+	await use(_handle_with(machine, "Measure"), "the spectrometer")
+	check(bool(machine.get(&"_is_busy")), "nothing was measured")
+	await wait_until(func() -> bool: return not bool(machine.get(&"_is_busy")), 6.0, "the reading")
+	for id: String in rocks.ids:
+		check(rocks.kinds[id].has("made_of"), "nothing to read for " + id)

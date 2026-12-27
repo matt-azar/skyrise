@@ -18,10 +18,7 @@ var _pull: Interactable
 func _ready() -> void:
 	remember()
 	add_to_group(GROUP)
-	part(LabTalksKit.join([[LabTalksKit.lathe([[0.03, 0.17], [0.045, 0.15], [0.05, 0.12], [0.12, 0.09], [0.21, 0.03], [0.225, 0.0]], "#a89a78 r0.4", 28), Vector3.ZERO],
-		[LabTalksKit.lathe([[0.222, 0.0], [0.205, 0.028], [0.115, 0.085], [0.0, 0.1]], "#f0ead8 r0.5", 28), Vector3.ZERO],
-		[LabTalksKit.pipe(0.05, 0.03, LabTalksKit.BAKELITE), Vector3(0, 0.18, 0)],
-		[LabTalksKit.pipe(0.011, 0.66, LabTalksKit.ALUMINUM, 8), Vector3(0, 0.52, 0)], [LabTalksKit.pipe(0.11, 0.025, LabTalksKit.ALUMINUM, 20), Vector3(0, 0.84, 0)]]), Vector3.ZERO).visibility_range_end = 0.0
+	LabTalksKit.model(self, "pendant")
 	_glow = part(LabTalksKit.ball(Vector3(0.07, 0.09, 0.07), "#fff0d0 g3", 14), Vector3(0, 0.045, 0))
 	_light = lamp(Vector3(0, -0.03, 0), Color("ffe2b4"), 1.1, 3.2)
 	_cord = pivot(Vector3(0.12, 0.06, 0.1))

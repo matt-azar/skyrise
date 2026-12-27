@@ -6,6 +6,7 @@ render_mode unshaded, blend_mix, depth_draw_never, shadows_disabled, cull_disabl
 uniform vec3 tint : source_color = vec3(1.0, 0.62, 0.25);
 uniform float lamps = 1.0;
 uniform float least = 0.034; // How wide it stays, for each meter it is away.
+uniform float small = 0.0; // 1 where the lamp itself can be seen from close by, so its glow only grows with distance.
 uniform float steady = 0.0; // How bright it is between its turns.
 
 varying float power;
@@ -15,13 +16,13 @@ void vertex() {
 	vec3 at = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
 	vec4 seen = VIEW_MATRIX * vec4(at, 1.0);
 	float far = length(seen.xyz);
-	float wide = max(0.6, far * least);
+	float wide = max(mix(0.6, 0.24, small), far * least * mix(1.0, smoothstep(30.0, 160.0, far), small));
 	spot = VERTEX.xy * 2.0;
 	seen.xy += VERTEX.xy * wide;
 	seen.xyz *= 1.0 - min(0.4 / far, 0.5);
 	POSITION = PROJECTION_MATRIX * seen;
 	float beat = fract(TIME * 0.55 - float(INSTANCE_ID) / 8.0);
-	power = max(0.35 + 1.3 * exp(-beat * 5.0), steady);
+	power = max(0.35 + 1.3 * exp(-beat * 5.0), steady) * mix(1.0, smoothstep(14.0, 45.0, far), small);
 }
 
 void fragment() {

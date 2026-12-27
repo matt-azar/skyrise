@@ -337,12 +337,6 @@ func _make_tools() -> void:
 ## A mechanical counter on the back of the bench: how often it was cut, and how many
 ## of the cuts are still there.
 func _make_counter() -> void:
-	var made := BowlingAssembly.new()
-	made.rounded(Vector3(0.5, 0.2, 0.05), 0.012, Vector3(0, 1.5, -0.335), LabHangarKit.SAND)
-	for row: int in 2:
-		made.box(Vector3(0.2, 0.06, 0.006), Vector3(0.12, 1.54 - row * 0.08, -0.309), LabHangarKit.DARK)
-		made.text(["CUTS MADE", "CUTS FOUND"][row], 0.03, Vector3(-0.115, 1.54 - row * 0.08, -0.308), "#1c1a17 r0.9", "sign")
-	part(made.build(), Vector3.ZERO)
 	for i: int in 8:
 		_counter.append(part(LabHangarKit.digit(0, Vector2(0.036, 0.05)), Vector3(0.055 + i % 4 * 0.043, 1.54 - i / 4 * 0.08, -0.3045)))
 	_count()

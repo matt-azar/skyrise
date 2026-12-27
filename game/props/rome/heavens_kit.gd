@@ -22,7 +22,7 @@ static func merge(root: Node3D) -> MeshInstance3D:
 			arrays[Mesh.ARRAY_INDEX] = PackedInt32Array(range((arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()))
 		var plain := ArrayMesh.new()
 		plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-		tools[material].append_from(plain, 0, part.transform)
+		tools[material].append_from(Shapes.loose(plain), 0, part.transform)
 		root.remove_child(part)
 		part.free()
 	var merged := ArrayMesh.new()

@@ -4,6 +4,34 @@
     "moon_shell_ground": {"script": "res://game/props/moon/ground.gd", "boxes": [
     ]},
     "moon_shell_airlock": {"script": "res://game/props/moon/airlock.gd", "boxes": [
+    ]},
+    "moon_shell_doors": {"script": "res://game/props/moon/shell_doors.gd", "boxes": [
+    ]},
+    "moon_shell_trim_suit_room": {"models": [{"scene": "res://art/models/moon_shell/suit_room.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "moon_shell_trim_west_tube": {"models": [{"scene": "res://art/models/moon_shell/west_tube.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "moon_shell_trim_east_tube": {"models": [{"scene": "res://art/models/moon_shell/east_tube.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "moon_shell_trim_laboratory": {"models": [{"scene": "res://art/models/moon_shell/laboratory.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "moon_shell_trim_galley": {"models": [{"scene": "res://art/models/moon_shell/galley.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "moon_shell_trim_bunks": {"models": [{"scene": "res://art/models/moon_shell/bunks.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "moon_shell_trim_control": {"models": [{"scene": "res://art/models/moon_shell/control.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "moon_shell_trim_works": {"models": [{"scene": "res://art/models/moon_shell/works.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "moon_shell_trim_observatory": {"models": [{"scene": "res://art/models/moon_shell/observatory.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
+    "moon_shell_lamp_long": {"models": [{"scene": "res://art/models/moon_shell/lamps.glb", "at": [0, 0, 0], "only": ["long"]}], "boxes": [
+    ]},
+    "moon_shell_lamp_tube": {"models": [{"scene": "res://art/models/moon_shell/lamps.glb", "at": [0, 0, 0], "only": ["tube"]}], "boxes": [
+    ]},
+    "moon_shell_lamp_middle": {"models": [{"scene": "res://art/models/moon_shell/lamps.glb", "at": [0, 0, 0], "only": ["middle"]}], "boxes": [
+    ]},
+    "moon_shell_lamp_square": {"models": [{"scene": "res://art/models/moon_shell/lamps.glb", "at": [0, 0, 0], "only": ["square"]}], "boxes": [
     ]}
   }
 }

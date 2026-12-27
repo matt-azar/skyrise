@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from f467e0ccc87b15d1a6c4fc0d60fa31de as 7ff122c9a8f802a1c1a3c93bf7ad43c6
+; built from 4361937265f1a04be3af17dab90219a2 as 7ff122c9a8f802a1c1a3c93bf7ad43c6
 
 [ext_resource type="Material" path="res://art/materials/cathedral_carved_loose.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/cathedral_transept_gilt.tres" id="ext_2"]

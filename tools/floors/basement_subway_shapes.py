@@ -1,6 +1,7 @@
 """The shell of the abandoned subway: vaults, columns, track, tunnels, trim and lamps."""
 import copy
 from basement_subway_kit import *
+import basement_kit
 import basement_subway_kit as kit
 
 SPRING = 1.55
@@ -57,17 +58,39 @@ def tunnel(long, steps=False, back=0.0):
              prism(arch(2.75, 2.75, 3.1, 0.3), ends, 0, 2.6, -0.7, brick, turn=[0, 90, 0]),
              b(ends, 0.05, 0.05, 0, 2.0, -3.36, IRON), b(ends, 0.04, 0.04, 0, 2.62, -3.42, "#14110f r0.6"), b(ends, 0.04, 0.04, 0, 2.7, -3.42, "#14110f r0.6")]
     if steps:
-        parts += [s(ends, n, 1.1, 0, 0, -2.9, "subway_platform")]
-        side = (ends - 2.6) / 2
-        for x in (-1, 1):
-            parts += [s(side, n, 0.92, x * (ends - side) / 2, 0, -1.89, "subway_platform"), b(side, 0.02, 0.12, x * (ends - side) / 2, n, -1.49, STONE)]
-        for i in range(5): # Down toward the east.
-            parts.append(b(0.52, n * (5 - i) / 6, 0.92, -1.04 + i * 0.52, 0, -1.89, STONE))
-        angle = math.degrees(math.atan2(n, 2.6))
-        parts.append(b(math.hypot(2.6, n), 0.2, 0.92, -math.sin(math.radians(angle)) * 0.1, n / 2 - 0.1 * math.cos(math.radians(angle)) - 0.1, -1.89, "none", solid=True, turn=[0, 0, -angle]))
+        # A flight down to the track, let into the walkway's edge, with a landing at its foot that opens onto the track.
+        # The strip behind it stays level, and has a rail.
+        wide, run, foot, x0 = 0.94, 1.6, 0.9, 1.3
+        z = -1.43 - wide / 2
+        parts += [s(ends, n, 2.02 - wide, 0, 0, -3.45 + (2.02 - wide) / 2, "subway_platform")]
+        for a, c in ((-ends / 2, x0 - foot - run), (x0, ends / 2)):
+            parts += [s(c - a, n, wide, (a + c) / 2, 0, z, "subway_platform"), b(c - a, 0.02, 0.12, (a + c) / 2, n, -1.49, STONE)]
+        steps_ = round(n / 0.178)
+        high, deep_ = n / steps_, run / (steps_ - 1)
+        top = x0 - foot - run
+        for i in range(1, steps_):
+            parts.append(b(deep_ + 0.004, n - i * high, wide, top + (i - 0.5) * deep_, 0, z, STONE))
+        parts += treads(x0 - foot, 0, z, wide, n, run, -1)
+        angle = math.atan2(high, deep_)
+        long = math.hypot(run + deep_, n)
+        parts.append(b(long, 0.2, wide, top + (run + deep_) / 2 - 0.1 * math.sin(angle), n / 2 - 0.1 * math.cos(angle) - 0.1, z, "none", solid=True, turn=[0, 0, -math.degrees(angle)]))
+        parts += [b(foot, 0.03, wide, x0 - foot / 2, 0, z, "subway_platform")]
+        back_ = -2.41
+        for k in range(4): # The rail stands on the strip behind.
+            x = top + 0.06 + k * (run + foot - 0.12) / 3
+            parts += [cyl(0.036, 0.95, x, n, back_, IRON), sph(0.06, 0.06, 0.06, x, n + 0.93, back_, IRON, sides=8), cyl(0.09, 0.02, x, n, back_, IRON)]
+        parts += [b(run + foot - 0.12, 0.034, 0.034, (top + x0) / 2, n + h, back_, IRON) for h in (0.48, 0.92)] + [hit(run + foot, 1.0, 0.05, (top + x0) / 2, n, back_)]
     else:
         parts += [s(ends, n, 2.02 - back, 0, 0, -2.44 - back / 2, "subway_platform"), b(ends, 0.02, 0.12, 0, n, -1.49 - back, STONE)]
     return prop(parts, merge=True)
+
+
+# x and height of the foot, middle z, width, rise, run and the way up along X.
+FLIGHTS = {
+    "flight_west": (-18.9, -3, 15, 2.9, 3.0, 4.8, 1), "flight_east": (18.9, -3, 15, 2.9, 3.0, 4.8, -1),
+    "shop_steps_north": (-43.68, -4.1, 20, 1.8, 1.1, 1.58, 1), "shop_steps_south": (-43.68, -4.1, 32, 1.8, 1.1, 1.58, 1),
+    "pit_steps_east": (-58.555, -5.4, 27.95, 1.3, 1.3, 1.55, 1), "pit_steps_west": (-74.445, -5.4, 27.95, 1.3, 1.3, 1.55, -1),
+}
 
 
 def lamp_base(parts):
@@ -89,6 +112,7 @@ KINDS = {
     "subway_tunnel_bend": tunnel(ARC / BENDS + 0.12, back=SWING),
     "subway_tunnel_after": tunnel(4, back=SWING),
     "subway_tunnel_steps": tunnel(4, True),
+    "subway_river_column": prop([hit(1.2, 9.0, 1.2, 0, 0, 0)], [sculpted("river_column")]),
     "subway_buffer": prop([s(0.25, 1.1, 0.25, 0, 0, -0.75, WOODEN), s(0.25, 1.1, 0.25, 0, 0, 0.75, WOODEN), s(0.3, 0.35, 2.6, -0.1, 0.75, 0, "#7a2018 r0.6"),
                            b(1.5, 0.16, 0.16, 0.7, 0.3, -0.75, WOODEN, turn=[0, 0, -34]), b(1.5, 0.16, 0.16, 0.7, 0.3, 0.75, WOODEN, turn=[0, 0, -34]),
                            cyl(0.16, 0.05, -0.27, 0.86, 0, "#d9b04a r0.4", turn=[0, 0, 90])]),
@@ -140,8 +164,83 @@ def lamp(props, lights, id, style, x, z, y, yaw=0, on=True, e=1.0, r=6.5, c="#ff
         lights.append(Lt(id, x + math.sin(a) * out, z + math.cos(a) * out, y - drop, e=e, r=r, c=c, panel=False))
 
 
+def rotunda(add):
+    """The waiting room at Harbor End: corners cut off to make eight sides, and a tiled dome with a glass eye."""
+    cx, cz, spring = 267, 26.5, 1.85
+    room_ = Area("rotunda", cx, cz)
+    marble, cream, gold, violet = "hotel_marble_cream", "#b9ab8d r0.8", "#a3834a r0.35 m0.7", "#4a3f63 r0.5"
+    leg = 3.2
+    # Corner walls of marble, each with a niche for an urn of flowers.
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            x, z = cx + sx * (7.9 - leg / 2), cz + sz * (7.4 - leg / 2)
+            way = math.degrees(math.atan2(-sx, -sz)) # Into the room.
+            c, d = math.sin(math.radians(way)), math.cos(math.radians(way))
+
+            def on(w, h, deep_, along, y, out, mat, **k): # `out` is how far its front stands from the wall.
+                o = out - deep_ / 2
+                return b(w, h, deep_, x + along * d + c * o, y, z - along * c + d * o, mat, turn=[0, way, 0], **k)
+            long = leg * math.sqrt(2)
+            room_.add(on(long, 5.0, 0.4, 0, PLATFORM, -0.12, "subway_green_tile", solid=True))
+            room_.add(on(long, 0.3, 0.2, 0, PLATFORM, 0.08, "marble_green"), on(long, 0.26, 0.24, 0, 1.3, 0.12, marble), on(long, 0.05, 0.3, 0, 1.24, 0.16, gold))
+            ring = [[0.95 * math.cos(math.pi * i / 16), 0.95 * math.sin(math.pi * i / 16)] for i in range(17)]
+            top = 1.24 - 0.2
+            shape = [[1.95, 0]] + ring + [[-1.95, 0], [-1.95, 1.55], [1.95, 1.55]]
+            room_.add(prism(shape, 0.16, x - c * 0.04, top - 1.35, z - d * 0.04, marble, turn=[0, way, 0]), *[on(1.0, 2.35 + 0.3, 0.16, e * 1.45, PLATFORM + 0.3, 0.04, marble) for e in (-1, 1)])
+            for i in range(15): # A border of small gold and violet tiles round the arch.
+                a = math.pi * (i + 0.5) / 15
+                px, py = 1.02 * math.cos(a), 1.02 * math.sin(a)
+                room_.add(b(0.075, 0.2, 0.02, x + px * d + c * 0.05, top - 1.35 + py - 0.1, z - px * c + d * 0.05, gold if i % 2 else violet, turn=[0, way, math.degrees(a)]))
+            room_.add(on(1.7, 0.09, 0.5, 0, PLATFORM + 0.86, 0.38, marble, solid=True, r=0.02), on(1.4, 0.56, 0.36, 0, PLATFORM + 0.3, 0.28, marble, solid=True), on(1.5, 0.06, 0.42, 0, PLATFORM + 0.8, 0.32, "marble_green"))
+            add(P("urn_" + ("n" if sz < 0 else "s") + ("w" if sx < 0 else "e"), "subway_larkspur", x + c * 0.14, z + d * 0.14, way + 20 * sx, y=0.95))
+    # Pilasters beside the corners, with gilded caps.
+    for x, z, across in [(cx + sx * 4.35, 19.12, True) for sx in (-1, 1)] + [(cx + sx * 3.5, 33.88, True) for sx in (-1, 1)] + [(ex, cz + sz * 3.9, False) for ex in (259.12, 274.88) for sz in (-1, 1)]:
+        def post(w, h, deep_, y, mat, **k):
+            return b(w, h, deep_, x, y, z, mat, **k) if across else b(deep_, h, w, x, y, z, mat, **k)
+        room_.add(post(0.5, 4.3, 0.2, PLATFORM, marble), post(0.6, 0.3, 0.3, PLATFORM, "marble_green"), post(0.56, 0.05, 0.27, PLATFORM + 0.3, gold), post(0.54, 0.06, 0.26, 0.9, gold), post(0.6, 0.2, 0.32, 1.1, gold), post(0.66, 0.08, 0.38, 1.3, marble))
+    # The flat ceiling round the dome, in two halves, and the ring the dome stands on.
+    big = 6.7
+    outline = arch(big, big, 7.4, 1.2, 40)
+    room_.add(prism(outline, 0.2, cx, 1.6 - 3.7, cz + 3.7, cream, turn=[90, 0, 0]), prism(outline, 0.2, cx, 1.6 - 3.7, cz - 3.7, cream, turn=[-90, 0, 0]))
+    for w, z in ((15.8, 19.2), (15.8, 33.8)):
+        room_.add(b(w, 0.16, 0.2, cx, 1.36, z, marble), b(w, 0.04, 0.26, cx, 1.34, z, gold))
+    for x in (259.2, 274.8):
+        room_.add(b(0.2, 0.16, 14.8, x, 1.36, cz, marble), b(0.26, 0.04, 14.8, x, 1.34, cz, gold))
+    inner = lambda pts, y, mat, sides=48: room_.add(basement_kit._lathe(pts, cx, y, cz, mat, sides=sides))
+    inner([[big + 0.1, 0.46], [big - 0.02, 0.44], [big - 0.1, 0.36], [big - 0.02, 0.3], [big, 0.1], [big - 0.06, 0.06], [big - 0.06, 0]], 1.46, gold)
+    eye, rise = 1.7, 3.5
+    n, last = 14, math.acos(eye / big)
+    inner([[big * math.cos(last * i / n), rise * math.sin(last * i / n)] for i in range(n, -1, -1)], spring, "subway_vault_green")
+    high = spring + rise * math.sin(last)
+    for i in range(16): # Ribs from the ring to the eye.
+        a = math.tau * (i + 0.5) / 16
+        room_.add(tube([[(big * math.cos(last * k / 8) - 0.02) * math.cos(a), rise * math.sin(last * k / 8) - 0.01, (big * math.cos(last * k / 8) - 0.02) * math.sin(a)] for k in range(9)], 0.05, gold, x=cx, y=spring, z=cz, sides=6))
+    # The eye: violet and white glass in lead.
+    inner([[eye + 0.05, 0.16], [eye + 0.05, 0.02], [eye - 0.03, 0], [eye - 0.1, 0.04], [eye - 0.1, 0.16]], high - 0.05, gold)
+    room_.add(cyl(2 * eye - 0.1, 0.02, cx, high + 0.1, cz, "#d8d2f0 r0.4 g1.1"), cyl(2 * 1.25, 0.02, cx, high + 0.093, cz, "#8f7fd0 r0.4 g0.9"), cyl(2 * 0.95, 0.02, cx, high + 0.086, cz, "#e4ddc8 r0.4 g1.1"), cyl(2 * 0.4, 0.02, cx, high + 0.079, cz, "#8f7fd0 r0.4 g0.9"))
+    for i in range(16):
+        a = math.tau * i / 16
+        room_.add(b(0.022, 0.03, eye - 0.35, cx + (eye + 0.35) / 2 * math.sin(a), high + 0.07, cz + (eye + 0.35) / 2 * math.cos(a), "#2b2726 r0.6 m0.3", turn=[0, math.degrees(a), 0]))
+    for r in (0.4, 0.95, 1.25):
+        room_.add(tube([[r * math.cos(math.tau * i / 32), 0, r * math.sin(math.tau * i / 32)] for i in range(33)], 0.014, "#2b2726 r0.6 m0.3", x=cx, y=high + 0.085, z=cz, sides=5))
+    for i in range(32): # Bare bulbs round the foot of the dome.
+        a = math.tau * i / 32
+        x, z = cx + (big - 0.12) * math.cos(a), cz + (big - 0.12) * math.sin(a)
+        room_.add(sph(0.085, 0.11, 0.085, x, 1.5, z, "#ffd9a0 r0.3 g3", sides=8), cyl(0.06, 0.05, x, 1.6, z, BRASS))
+    # Rings and rays of marble in the floor.
+    for i, (r, mat) in enumerate(((4.7, "marble_green"), (4.5, marble), (3.4, "marble_green"), (3.3, marble))):
+        room_.add(cyl(2 * r, 0.004 + 0.002 * i, cx, PLATFORM, cz, mat))
+    for i in range(16):
+        a = math.tau * i / 16
+        room_.add(prism([[-0.24, 0], [0.24, 0], [0, 0.95]], 0.004, cx + 3.95 * math.sin(a), PLATFORM + 0.0105 - 0.475, cz + 3.95 * math.cos(a), OX if i % 2 else "marble_green", turn=[-90 if False else 90, math.degrees(a), 0]))
+
+
 def build(props, lights):
     add = props.append
+    # Lips and iron plates on the flights that floor data builds.
+    steps = Area("treads", 0, 22)
+    for x0, y0, z, width, rise, run, way in FLIGHTS.values():
+        steps.add(*treads(x0, y0, z, width - 0.02, rise, run, way))
     # The great hall.
     for i in range(13):
         add(P(f"bay_{i}", "subway_bay", -36 + 6 * i, 0, y=SPRING)) # Its own coordinates are the plan's.
@@ -160,17 +259,25 @@ def build(props, lights):
         low = 0.1 if abs(x) < 14 else PLATFORM
         for z in (17.16, 34.84):
             foot = low if z < 20 else PLATFORM
-            if z > 30 and (abs(x + 9) < 1.8 or abs(x - 15) < 1.1):
-                foot = -0.35
+            if z < 20 and abs(x) == 21: # Over the ways to the stairs.
+                part.add(b(0.5, 0.12, 0.2, x, SPRING - 0.48, z, "#8d7448 r0.5"), b(0.42, 0.3, 0.14, x, SPRING - 0.78, z, OX), b(0.3, 0.1, 0.09, x, SPRING - 0.88, z - 0.01, "#8d7448 r0.5"))
+                part.add(b(5.0, 0.3, 0.03, 22.5 if x > 0 else -22.5, 0.02, 17.115, OX), *[b(5.0, 0.04, 0.05, 22.5 if x > 0 else -22.5, y, 17.125, "#8d7448 r0.5") for y in (-0.02, 0.32)])
+                continue
+            if z > 30 and (abs(x + 9) < 1.8 or abs(x - 15) < 1.1): # A sign hangs there, over a doorway.
+                part.add(b(0.5, 0.12, 0.2, x, SPRING - 0.48, z, "#8d7448 r0.5"), b(0.42, 0.3, 0.14, x, SPRING - 0.78, z, OX), b(0.3, 0.1, 0.09, x, SPRING - 0.88, z + 0.01, "#8d7448 r0.5"))
+                wide = 3.4 if x < 0 else 2.0
+                middle = -9 if x < 0 else 15
+                part.add(b(wide, 0.3, 0.03, middle, 0.02, 34.885, OX), b(wide, 0.04, 0.05, middle, -0.02, 34.875, "#8d7448 r0.5"), b(wide, 0.04, 0.05, middle, 0.32, 34.875, "#8d7448 r0.5"))
+                continue
             part.add(b(0.42, SPRING - 0.36 - foot, 0.12, x, foot, z, OX))
             if foot == PLATFORM:
                 part.add(b(0.5, 0.25, 0.18, x, foot, z, "#2b2320 r0.4"))
-    trim(wallwork["west"], [-42, 17, -14, 35], PLATFORM, {"n": [(-22.5, 5.0)], "w": [(20, 2), (26.2, 6.4), (32, 2)]}, frieze=-0.18 + 0.2, sides="nw")
-    trim(wallwork["west"], [-42, 17, -14, 35], PLATFORM, {}, frieze=0.02, sides="s")
-    trim(wallwork["middle"], [-14, 17, 14, 35], PLATFORM, {"s": [(-9, 3.4)]}, frieze=0.02, sides="s")
-    trim(wallwork["middle"], [-14, 17, 14, 35], PLATFORM, {}, high=1.15, sides="n")
-    trim(wallwork["east"], [14, 17, 42, 35], PLATFORM, {"n": [(22.5, 5.0)], "e": [(25.2, 8.4)]}, frieze=0.02, sides="ne")
-    trim(wallwork["east"], [14, 17, 42, 35], PLATFORM, {"s": [(15, 2.0)]}, frieze=0.02, sides="s")
+    trim(wallwork["west"], [-42, 17, -13.9, 35], PLATFORM, {"n": [(-22.5, 5.0)], "w": [(20, 2), (26.2, 6.4), (32, 2)]}, frieze=-0.18 + 0.2, sides="nw")
+    trim(wallwork["west"], [-42, 17, -13.9, 35], PLATFORM, {}, frieze=0.02, sides="s")
+    trim(wallwork["middle"], [-14.1, 17, 14.1, 35], PLATFORM, {"s": [(-9, 3.4)]}, frieze=0.02, sides="s")
+    trim(wallwork["middle"], [-14.1, 17, 14.1, 35], PLATFORM, {}, high=1.15, sides="n")
+    trim(wallwork["east"], [13.9, 17, 42, 35], PLATFORM, {"n": [(22.5, 5.0)], "e": [(25.2, 8.4)]}, frieze=0.02, sides="ne")
+    trim(wallwork["east"], [13.9, 17, 42, 35], PLATFORM, {"s": [(15, 2.0)]}, frieze=0.02, sides="s")
     edge = Area("edges", 0, 26)
     for z, way in ((EDGE_N, -1), (EDGE_S, 1)): # Stone nosing, and the undercut face of each platform.
         edge.add(b(84, 0.02, 0.4, 0, PLATFORM, z + way * 0.21, STONE), b(84, 0.16, 0.05, 0, PLATFORM - 0.16, z - way * 0.02, STONE), s(83.8, 1.0, 0.16, 0, BED, z + way * 0.12, "subway_grimy"))
@@ -203,8 +310,12 @@ def build(props, lights):
     add(P("track1_last", "subway_track", 67, TRACK1))
     add(P("track2_stop", "subway_buffer", 65.4, TRACK2))
     jun = Area("junction", 56, 25.7)
-    for x, long, edge in ((52.5, 21, EDGE_N), (66.5, 7, EDGE_N - SWING)):
-        jun.add(s(long, 1.1, edge - 21.1, x, BED, (edge + 21.1) / 2, "subway_platform"), b(long, 0.02, 0.12, x, PLATFORM, edge - 0.06, STONE))
+    # The walkway draws back from the track before the bend, along one straight line.
+    near, far_ = EDGE_N, EDGE_N - SWING
+    turn_ = math.degrees(math.atan2(near - far_, 28))
+    jun.add(prism([[-14, 0], [14, 0], [14, far_ - 21.1], [-14, near - 21.1]], 1.1, 56, BED + 0.55 - (near - 21.1) / 2, 21.1 + (near - 21.1) / 2, "subway_platform", turn=[90, 0, 0]),
+            b(28.02, 0.02, 0.12, 56, PLATFORM, (near + far_) / 2 - 0.06, STONE, turn=[0, turn_, 0]), hit(28, 1.1, far_ - 21.1, 56, BED, (far_ + 21.1) / 2),
+            b(28, 1.1, 0.2, 56, BED, (near + far_) / 2 - 0.1, "none", solid=True, turn=[0, turn_, 0]))
     jun.add(
             s(0.4, 7.5, 3.9, 70.2, BED, 28.45, "subway_brick"), b(28, 0.05, 0.05, 56, -2.0, 21.2, IRON),
             s(0.4, 4.1, 0.5, 70.2, -0.7, 23.75, "none"),
@@ -251,19 +362,54 @@ def build(props, lights):
     cross = Area("crossing", 213, 50)
     cross.add(s(26, 1.1, 2.0, 213, BED, FAR_EDGE - 1.0, "subway_platform"), b(26, 0.02, 0.12, 213, PLATFORM, FAR_EDGE - 0.06, STONE),
               s(26, 0.7, 0.35, 213, BED, 47.4, "subway_platform"), b(26, 0.05, 0.05, 213, PLATFORM + 0.9, 42.2, IRON), b(26, 0.1, 0.45, 213, BED + 0.7, 47.4, STONE))
+    # Five brick arches on the far side, with stone at their feet and heads. The middle one has steps down to the water.
+    wet, ledge, face = -4.75, 64.3, 64.05
     for i in range(6):
-        x = 202 + 4.4 * i
-        cross.add(b(0.5, 9.2, 0.5, x, BED - 1.2, 64.3, "subway_brick"), prism(arch(1.95, 1.9, 6.4, 0.25), 0.5, x + 2.2, -0.9, 64.3, "subway_brick") if i < 5 else b(0.1, 0.1, 0.1, x, 0, 64.3, "subway_brick"))
-        cross.add(cyl(0.5, 5.2, x, BED - 1.2, 55.5, IRON), b(0.4, 0.5, 17, x, 4.3, 56, IRON))
-    cross.add(b(27, 0.2, 19, 213, 4.9, 57, "subway_brick"), b(0.3, 11, 19, 200, BED - 1.2, 57, "subway_brick"), b(0.3, 11, 19, 226, BED - 1.2, 57, "subway_brick"), b(27, 11, 0.3, 213, BED - 1.2, 66, "#1c1815 r0.95"),
+        x = 200 + 5.2 * i
+        wide = 0.9 if 0 < i < 5 else 0.55
+        o = 0 if 0 < i < 5 else 0.27 if i == 0 else -0.27
+        cross.add(b(wide, 6.0, 0.5, x + o, BED - 3.3, ledge, "subway_brick"), b(wide + 0.12, 0.16, 0.62, x + o, -1.46, ledge, STONE), b(wide + 0.18, 0.5, 0.68, x + o, wet - 0.12, ledge, "subway_grimy"))
+        if i < 5:
+            mid = x + 2.6
+            cross.add(prism(arch(2.15, 2.15, 6.3, 0.45), 0.5, mid, -1.4, ledge, "subway_brick"))
+            n = 21
+            for k in range(n): # Voussoirs, two rings of brick on edge.
+                a = math.pi * (k + 0.5) / n
+                for r, tone in ((2.27, "#6f3c2c r0.9"), (2.5, "#7d4835 r0.9")):
+                    cross.add(b(0.21, 0.27 if r < 2.4 else 0.3, 0.09, mid + r * math.cos(a), -1.4 + r * math.sin(a) - 0.14, face, tone if k % 2 else "#64352a r0.9", turn=[0, 0, math.degrees(a)]))
+            cross.add(b(0.34, 0.62, 0.16, mid, 0.68, face, STONE, r=0.02))
+    for i in range(3): # String courses.
+        cross.add(b(25.7, 0.1, 0.12, 213, (1.75, 2.0, 4.2)[i], face, STONE))
+    # Behind the arches: dark brick, and a landing with a door that has been bricked up.
+    cross.add(b(26, 12.4, 0.3, 213, BED - 3.3, 66.2, "subway_brick"), b(1.3, 2.2, 0.1, 211.9, PLATFORM, 66.05, "subway_grimy"), *[b(0.16, 2.3, 0.14, 211.9 + d * 0.73, PLATFORM, 66.05, STONE) for d in (-1, 1)], b(1.62, 0.2, 0.14, 211.9, PLATFORM + 2.3, 66.05, STONE),
+              s(2.1, 5.6, 1.5, 211.9, PLATFORM - 5.6, 65.3, STONE))
+    for i in range(12): # Steps from the landing down into the water, along the wall.
+        cross.add(b(0.31, 0.18 * (30 - i), 1.0, 213.1 + 0.3 * i, PLATFORM - 0.18 * 31, 65.5, STONE))
+    cross.add(*treads(213.1 + 0.3 * 6 - 0.15, PLATFORM - 7 * 0.18, 65.5, 1.0, 7 * 0.18, 6 * 0.3, -1))
+    for i in range(3): # The mooring rings.
+        x = (209.0, 214.4, 218.2)[i]
+        cross.add(tube([[0.09 * math.sin(math.tau * k / 14), 0.09 - 0.09 * math.cos(math.tau * k / 14), 0] for k in range(15)], 0.014, IRON, x=x if i != 1 else 212.6, y=-4.2, z=face - 0.05 if i != 1 else 64.52))
+    # Girders on riveted columns.
+    for i in range(4):
+        x = 205.2 + 5.2 * i
+        add(P(f"river_column_{i}", "subway_river_column", x, 55.5, y=BED - 0.65 - ground(x, 55.5)))
+        for d in (-0.13, 0.13):
+            cross.add(b(0.03, 0.62, 17.2, x + d * 0.2, 4.4, 56.4, IRON))
+        cross.add(b(0.34, 0.05, 17.2, x, 4.37, 56.4, IRON), b(0.34, 0.05, 17.2, x, 5.0, 56.4, IRON), *[b(0.3, 0.6, 0.03, x, 4.4, 48.6 + 1.3 * k, IRON) for k in range(13)])
+    cross.add(b(25.7, 0.5, 0.3, 213, 4.42, 55.5, IRON), b(27, 0.2, 19, 213, 5.05, 57, "subway_brick"), b(0.3, 12.5, 19, 200, BED - 3.4, 57, "subway_brick"), b(0.3, 12.5, 19, 226, BED - 3.4, 57, "subway_brick"),
+              b(26, 0.2, 19, 213, BED - 4.6, 57, "#28251c r1"),
+              b(26, 4.0, 0.2, 213, BED - 4.0, 47.66, "subway_brick"), b(0.4, 9, 0.5, 200.3, BED - 3.3, 47.6, "subway_grimy"), b(0.4, 9, 0.5, 225.7, BED - 3.3, 47.6, "subway_grimy"),
               s(0.3, 9.9, 3.5, 226.1, BED, 49, "subway_brick"), s(0.3, 9.9, 3.5, 199.9, BED, 49, "subway_brick"),
               b(0.4, 7.5, 5.9, 199.85, 1.803, 44.7, "subway_brick"), prism(arch(2.75, 2.75, 7.0, 0.02), 0.4, 226.1, -1.5, FAR - 0.7, "subway_brick", turn=[0, 90, 0]))
-    add(P("black_water", "subway_water", 213, 57, y=-4.75))
+    # A gauge painted on the parapet's pier, in feet.
+    add(P("black_water", "subway_water", 213, 57, y=wet, lamps=[[212.2, 63.6, -1.3, 1.0], [209, 63.2, -3.75, 0.35], [204, 42.5, -1.0, 0.5], [222, 42.5, -1.0, 0.5]]))
+    add(P("drowned_car", "subway_drowned_car", 215.2, 51.6, y=-8.55))
     # The terminus.
     end = Area("terminus", 267, 40)
     trim(end, [244, 34, 290, 47.5], PLATFORM, {"n": [(267, 6)], "e": [(45.4, 2.9)]}, frieze=0.02, sides="ne")
     trim(end, [244, 34, 290, 47.5], BED, {}, high=2.25, frieze=0.02, sides="s")
-    trim(end, [259, 19, 275, 34], PLATFORM, {"s": [(267, 6)]}, high=1.3, frieze=1.6)
+    trim(end, [259, 19, 275, 34], PLATFORM, {"s": [(267, 6)]}, high=1.3, frieze=0.95)
+    rotunda(add)
     end.add(b(46, 0.02, 0.4, 267, PLATFORM, FAR_EDGE - 0.21, STONE), b(46, 0.16, 0.05, 267, PLATFORM - 0.16, FAR_EDGE + 0.02, STONE), s(46, 1.0, 0.16, 267, BED, FAR_EDGE - 0.12, GRIMY),
             prism(arch(2.75, 2.75, 4.9, 0.02), 0.3, 244.0, -1.5, FAR - 0.7, "subway_brick", turn=[0, 90, 0]))
     for i in range(8):
@@ -365,7 +511,7 @@ def build(props, lights):
         n += 1
     lit("ghost_lamp", "bracket", 176, 37.12, -0.9, e=0.7, r=6, out=0.4)
     lit("ghost_lamp_b", "bracket", 194, 37.12, -0.9, on=False)
-    for i, x in enumerate((204, 213, 222)):
+    for i, x in enumerate((204, 217, 222)):
         lit(f"crossing_lamp_{i}", "bracket", x, 42.12, -0.9, e=1.1, r=8, out=0.5, on=i != 1)
     lights.append(Lt("cavern", 215, 59, 0.5, e=0.7, r=12, c="#8fb7b0", panel=False))
     for i, x in enumerate((230, 240)):
@@ -373,4 +519,7 @@ def build(props, lights):
     for i in range(7):
         x = 249.75 + 5.75 * i
         lit(f"terminus_lamp_{i}", "chandelier", x, 38.4, 0.35, e=1.3, r=7, c="#ffc277")
-    lit("rotunda_lamp", "chandelier", 267, 26.5, 2.2, e=1.8, r=10, c="#ffc277")
+    lights.append(Lt("rotunda_eye", 267, 26.5, 4.2, e=1.5, r=10, c="#d9d2ff", panel=False))
+    for i in range(6): # From the bulbs round the dome.
+        a = math.tau * (i + 0.5) / 6
+        lights.append(Lt(f"rotunda_ring_{i}", 267 + 5.6 * math.cos(a), 26.5 + 5.6 * math.sin(a), 0.9, e=0.95, r=7.5, c="#ffcf98", panel=False))

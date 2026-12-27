@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/moon_shell/vinyl_normal.png" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/moon_shell/vinyl_rough.png" id="2"]
+
+[resource]
+resource_name = "moon_gasket"
+albedo_color = Color(0.110, 0.118, 0.118, 1)
+metallic = 0.0
+roughness = 0.9
+roughness_texture = ExtResource("2")
+roughness_texture_channel = 0
+normal_enabled = true
+normal_scale = 0.5
+normal_texture = ExtResource("1")
+uv1_scale = Vector3(5.0, 5.0, 5.0)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 6.0

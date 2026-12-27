@@ -24,7 +24,7 @@ vec2 turned(vec2 p) { // Into the boat's own space: x across, y ahead.
 float height(vec2 p, vec4 about, float fine) {
 	float move = mix(1.0, 0.22, calm);
 	float h = (b14_cloud(p * 0.31 + vec2(TIME * 0.05, TIME * 0.035)) * 1.5 + b14_cloud(p * 0.9 + vec2(-TIME * 0.09, TIME * 0.06)) * 0.55) * move;
-	h += (b14_cloud(p * vec2(3.1, 2.3) + vec2(TIME * 0.16, TIME * 0.21)) * 0.16 + b14_cloud(p * 7.3 - TIME * 0.2) * 0.05) * move * fine;
+	h += (b14_cloud(p * vec2(3.1, 2.3) + vec2(TIME * 0.16, TIME * 0.21)) * 0.16 + (finale_detail > 0.0 ? b14_cloud(p * 7.3 - TIME * 0.2) : 0.5) * 0.05) * move * fine;
 	// Slow rings round whatever stands there, and along the land.
 	float near = about.g * 4.0;
 	h += sin(near * 9.0 - TIME * 1.5) * exp(-near * 1.15) * step(near, 3.9) * 0.16 * fine * mix(1.0, 0.6, calm);
@@ -58,6 +58,8 @@ void fragment() {
 	if (boat.z > -0.5 && abs(hull.x) < 0.72 * sqrt(max(1.0 - pow(abs(hull.y / 2.9), 2.4), 0.0))) {
 		discard;
 	}
+	vec2 along_x = dFdx(at.xz); // Taken here, because not every pixel comes to where they are used.
+	vec2 along_y = dFdy(at.xz);
 	float far = distance(CAMERA_POSITION_WORLD, at);
 	vec3 view = (CAMERA_POSITION_WORLD - at) / far;
 	float fine = exp(-far * 0.045);
@@ -91,6 +93,9 @@ void fragment() {
 	// Long lights of the fires, broken by the ripples.
 	vec3 back = reflect(-view, normalize(vec3(-slope.x * 0.8, 1.0, -slope.y * 0.8)));
 	for (int i = 0; i < 3; i++) {
+		if (flames[i].w < 0.001) {
+			continue;
+		}
 		vec3 way = flames[i].xyz - at;
 		float reach = length(way);
 		way /= reach;
@@ -101,20 +106,27 @@ void fragment() {
 		color += FLAME * (i == 2 ? vec3(1.0, 2.0, 2.2) : vec3(1.0, 1.3, 1.0)) * flames[i].w * streak * edge * (i == 0 ? 2.6 : i == 1 ? 1.8 : 2.2) * smoothstep(0.0, 0.12, edge);
 	}
 	// Scum, in skins that tear where something moved.
-	float torn = b14_cloud(at.xz * 0.6 + slope * 0.4) * 0.3 + b14_cloud(at.xz * 2.3 + 5.0) * 0.32 + b14_cloud(at.xz * 8.1) * 0.22 + b14_cloud(at.xz * 23.0) * 0.16;
 	float near = about.g * 4.0;
 	float skin = about.b * 0.9 + 0.16 * exp(-near * 2.0) - 0.4 * boat.w * exp(-dot(hull, hull) * 0.06);
-	float scum = smoothstep(0.0, 0.10, skin + torn - 1.0);
-	float rim = smoothstep(0.0, 0.03, skin + torn - 1.0) * (1.0 - smoothstep(0.03, 0.12, skin + torn - 1.0));
-	vec3 moss = texture(scum_color, at.xz / 1.7).rgb;
-	vec3 skin_color = (moss * vec3(0.115, 0.105, 0.07) + 0.004) * (0.35 + 0.9 * torn) + rim * vec3(0.012, 0.014, 0.008);
-	vec3 up = normalize(vec3(-slope.x + (b14_cloud(at.xz * 23.0) - 0.5) * 0.7, 1.0, -slope.y + (b14_cloud(at.zx * 23.0) - 0.5) * 0.7));
-	vec3 lit = skin_color * (finale_sky.rgb * 1.2 + finale_key(finale_key_a, finale_key_a_color.rgb, at, up, 0.1) + finale_key(finale_key_b, finale_key_b_color.rgb, at, up, 0.15) + b14_flames(at, up, 0.85, 0.15));
-	lit = mix(lit, image * vec3(0.8, 0.9, 0.7), edge * 0.55); // It is wet, too.
-	color = mix(color, lit, scum * 0.94);
-	// Near the land it is only a film over the mud, and bubbles cling to the edge.
 	float land = about.r * 8.0;
-	float froth = smoothstep(0.55, 0.0, land) * smoothstep(0.5, 0.75, b14_cloud(at.xz * 9.0 + TIME * 0.05) * 0.6 + b14_cloud(at.xz * 21.0) * 0.4);
-	color += froth * vec3(0.05, 0.062, 0.038) * (finale_sky.rgb * 2.0 + finale_key(finale_key_a, finale_key_a_color.rgb, at, up, 0.3) + b14_flames(at, up, 0.8, 0.3));
+	bool shore = land < 0.55;
+	if (skin > 0.04 || shore) { // Elsewhere there is none.
+		float grit = b14_cloud(at.xz * 23.0);
+		float torn = b14_cloud(at.xz * 0.6 + slope * 0.4) * 0.3 + b14_cloud(at.xz * 2.3 + 5.0) * 0.32 + b14_cloud(at.xz * 8.1) * 0.22 + grit * 0.16;
+		float scum = smoothstep(0.0, 0.10, skin + torn - 1.0);
+		vec3 up = normalize(vec3(-slope.x + (grit - 0.5) * 0.7, 1.0, -slope.y + (b14_cloud(at.zx * 23.0) - 0.5) * 0.7));
+		if (scum > 0.0) {
+			float rim = smoothstep(0.0, 0.03, skin + torn - 1.0) * (1.0 - smoothstep(0.03, 0.12, skin + torn - 1.0));
+			vec3 moss = textureGrad(scum_color, at.xz / 1.7, along_x / 1.7, along_y / 1.7).rgb;
+			vec3 skin_color = (moss * vec3(0.115, 0.105, 0.07) + 0.004) * (0.35 + 0.9 * torn) + rim * vec3(0.012, 0.014, 0.008);
+			vec3 lit = skin_color * (finale_sky.rgb * 1.2 + finale_key(finale_key_a, finale_key_a_color.rgb, at, up, 0.1) + finale_key(finale_key_b, finale_key_b_color.rgb, at, up, 0.15) + b14_flames(at, up, 0.85, 0.15));
+			lit = mix(lit, image * vec3(0.8, 0.9, 0.7), edge * 0.55); // It is wet, too.
+			color = mix(color, lit, scum * 0.94);
+		}
+		if (shore) { // Near the land it is only a film over the mud, and bubbles cling to the edge.
+			float froth = smoothstep(0.55, 0.0, land) * smoothstep(0.5, 0.75, b14_cloud(at.xz * 9.0 + TIME * 0.05) * 0.6 + b14_cloud(at.xz * 21.0) * 0.4);
+			color += froth * vec3(0.05, 0.062, 0.038) * (finale_sky.rgb * 2.0 + finale_key(finale_key_a, finale_key_a_color.rgb, at, up, 0.3) + b14_flames(at, up, 0.8, 0.3));
+		}
+	}
 	ALBEDO = b14_veil(color, CAMERA_POSITION_WORLD, at);
 }

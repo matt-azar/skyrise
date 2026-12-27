@@ -57,7 +57,7 @@ func _ready() -> void:
 			var blade := PackedVector3Array()
 			for step: int in 6:
 				blade.append(Vector3(sin(k * 1.3 + step * 0.9) * 0.018 + (k - 2) * 0.012 * step / 3.0, tall * (0.7 + 0.07 * k) * step / 5.0, cos(k * 2.1) * 0.02))
-			tool.append_from(Shapes.tube(blade, 0.0055, null, 5), 0, Transform3D.IDENTITY)
+			tool.append_from(Shapes.loose(Shapes.tube(blade, 0.0055, null, 5)), 0, Transform3D.IDENTITY)
 		part(tool.commit(), Vector3.ZERO, weed)
 		_weeds.append(weed)
 		_bends.append(0.0)

@@ -1,5 +1,5 @@
 shader_type spatial;
-// Katydid's outside, and what stands on the pads. Every corner carries its color, how crinkled
+// What stands on the lander's pads. Every corner carries its color, how crinkled
 // its foil is (alpha), roughness and metal (UV) and whether it glows (UV2). There is nothing to
 // reflect up here but gray ground below and a black sky above, so that is drawn in directly.
 render_mode ambient_light_disabled, specular_disabled;

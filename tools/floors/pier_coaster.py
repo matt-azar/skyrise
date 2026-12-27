@@ -12,6 +12,7 @@ from scipy.spatial.transform import Rotation
 
 from coaster_track import BRAKES, CARS, EAST, HOME, SPACING, STRIKER, UNDER, WEST, Track
 from pier_kit import *
+from made_things import stored
 
 MID = np.array([-15.125, 0.0, 0.0])
 PAINT, FLAT, BARE = "pier_coaster_paint", "pier_coaster_paint_flat", "#96856a r0.95"
@@ -376,7 +377,7 @@ PROPS = {
     "pier_coaster_ride": prop([], script="pier/coaster_ride"),
     "pier_coaster_levers": lever_box(), "pier_coaster_photo": photo_booth(), "pier_coaster_chart": chart_board(),
     # A workman's oil can, a grease tin and a folded coat, left on a crate.
-    "pier_coaster_crate": prop([s(0.5, 0.36, 0.36, 0, 0, 0, "#8a7a5e r0.95"), *[b(0.52, 0.09, 0.02, 0, 0.03 + 0.115 * i, z, "#a08c69 r0.95") for i in range(3) for z in (-0.18, 0.18)],
+    "pier_coaster_crate": prop([hit(0.5, 0.36, 0.36, 0, 0, 0), *stored("crate_pine", 0.52, 0.36, 0.38, 0, 0, 0),
                                 lathe([[0.055, 0], [0.055, 0.07], [0.02, 0.11], [0.008, 0.13], [0.004, 0.24]], -0.14, 0.36, 0.02, "#7a4a2a r0.5 m0.6", sides=14),
                                 cyl(0.12, 0.1, 0.14, 0.36, -0.06, "#33506a r0.6 m0.3"), cyl(0.1, 0.004, 0.14, 0.46, -0.06, "#1a1512 r0.25")], merge=True),
 }

@@ -2,7 +2,7 @@ class_name MobyCabinDoor
 extends Door
 ## “A thin one, with fixed blinds inserted, in place of upper panels.”
 
-var paint := "moby_white_loose"
+var paint := "moby_board_loose"
 ## Always opens toward +Z, where a door the other way would block a passage.
 var one_way := false
 

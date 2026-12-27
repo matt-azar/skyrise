@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 5ab30ed35d70c596435e9e058afb74a9 as c35e5f541db7617f06eec37b3c7a252c
+; built from 838c53e2ec9618e8b211cf5fcc4ba255 as c35e5f541db7617f06eec37b3c7a252c
 
 [ext_resource type="Material" path="res://art/materials/cathedral_oak_loose.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/cathedral_transept_gilt.tres" id="ext_2"]

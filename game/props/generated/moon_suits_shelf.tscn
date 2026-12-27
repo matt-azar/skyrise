@@ -1,0 +1,161 @@
+[gd_scene format=3]
+; built from b56540819d4175b1e36d9375f85b09d5 as 4bc6e9869bcd61d9d3094dccf56b6385
+
+[ext_resource type="PackedScene" path="res://art/models/moon_suit/suit.glb" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/moon_suitroom/shelf.glb" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(2.24, 2.02, 0.46)
+
+[node name="MoonSuitsShelf" type="StaticBody3D" unique_id=1043246231]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.01, 0)
+shape = SubResource("box_1")
+
+[node name="Shelf1" parent="." unique_id=1520962949 instance=ExtResource("ext_2")]
+
+[node name="Suit2" parent="." unique_id=1282991513 instance=ExtResource("ext_1")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.737, -0.308, -0.325)
+
+[node name="Boots" parent="Suit2" index="0" unique_id=1368856978]
+visible = false
+
+[node name="Bubble" parent="Suit2" index="1" unique_id=81752279]
+visible = false
+
+[node name="Cloth" parent="Suit2" index="2" unique_id=1369935077]
+visible = false
+
+[node name="Gloves" parent="Suit2" index="3" unique_id=267244699]
+visible = false
+
+[node name="Hard" parent="Suit2" index="4" unique_id=41680970]
+visible = false
+
+[node name="Hood" parent="Suit2" index="5" unique_id=41696117]
+visible = false
+
+[node name="HoodHard" parent="Suit2" index="6" unique_id=344986868]
+visible = false
+
+[node name="Visor" parent="Suit2" index="9" unique_id=1392363966]
+visible = false
+
+[node name="Suit3" parent="." unique_id=1282991514 instance=ExtResource("ext_1")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.737, -0.308, -0.325)
+
+[node name="Boots" parent="Suit3" index="0" unique_id=512841299]
+visible = false
+
+[node name="Bubble" parent="Suit3" index="1" unique_id=1898005944]
+visible = false
+
+[node name="Cloth" parent="Suit3" index="2" unique_id=513919398]
+visible = false
+
+[node name="Gloves" parent="Suit3" index="3" unique_id=2083498364]
+visible = false
+
+[node name="Hard" parent="Suit3" index="4" unique_id=80816363]
+visible = false
+
+[node name="Hood" parent="Suit3" index="5" unique_id=80831510]
+visible = false
+
+[node name="HoodHard" parent="Suit3" index="6" unique_id=412788245]
+visible = false
+
+[node name="Visor" parent="Suit3" index="9" unique_id=536348287]
+visible = false
+
+[node name="Suit4" parent="." unique_id=1282991515 instance=ExtResource("ext_1")]
+transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.99026805, -0.737, 1.54, -0.02)
+
+[node name="Boots" parent="Suit4" index="0" unique_id=1804309268]
+visible = false
+
+[node name="Cloth" parent="Suit4" index="2" unique_id=1805387367]
+visible = false
+
+[node name="Gloves" parent="Suit4" index="3" unique_id=1752268381]
+visible = false
+
+[node name="Hard" parent="Suit4" index="4" unique_id=119951756]
+visible = false
+
+[node name="Hood" parent="Suit4" index="5" unique_id=119966903]
+visible = false
+
+[node name="HoodHard" parent="Suit4" index="6" unique_id=480589622]
+visible = false
+
+[node name="Pack" parent="Suit4" index="7" unique_id=120238764]
+visible = false
+
+[node name="PackHard" parent="Suit4" index="8" unique_id=763711403]
+visible = false
+
+[node name="Visor" parent="Suit4" index="9" unique_id=1827816256]
+visible = false
+
+[node name="Suit5" parent="." unique_id=1282991516 instance=ExtResource("ext_1")]
+transform = Transform3D(0.9945219, 0, -0.104528464, 0, 1, 0, 0.104528464, 0, 0.9945219, 0, 0.058, -0.02)
+
+[node name="Boots" parent="Suit5" index="0" unique_id=948293589]
+visible = false
+
+[node name="Bubble" parent="Suit5" index="1" unique_id=1235545978]
+visible = false
+
+[node name="Cloth" parent="Suit5" index="2" unique_id=949371688]
+visible = false
+
+[node name="Gloves" parent="Suit5" index="3" unique_id=1421038398]
+visible = false
+
+[node name="Hard" parent="Suit5" index="4" unique_id=159087149]
+visible = false
+
+[node name="Pack" parent="Suit5" index="7" unique_id=159374157]
+visible = false
+
+[node name="PackHard" parent="Suit5" index="8" unique_id=831512780]
+visible = false
+
+[node name="Suit6" parent="." unique_id=1282991517 instance=ExtResource("ext_1")]
+transform = Transform3D(0.9848077, 0, -0.17364818, 0, 1, 0, 0.17364818, 0, 0.9848077, 0.737, 1.54, -0.02)
+
+[node name="Boots" parent="Suit6" index="0" unique_id=92277910]
+visible = false
+
+[node name="Cloth" parent="Suit6" index="2" unique_id=93356009]
+visible = false
+
+[node name="Gloves" parent="Suit6" index="3" unique_id=1089808415]
+visible = false
+
+[node name="Hard" parent="Suit6" index="4" unique_id=198222542]
+visible = false
+
+[node name="Hood" parent="Suit6" index="5" unique_id=198237689]
+visible = false
+
+[node name="HoodHard" parent="Suit6" index="6" unique_id=616192376]
+visible = false
+
+[node name="Pack" parent="Suit6" index="7" unique_id=198509550]
+visible = false
+
+[node name="PackHard" parent="Suit6" index="8" unique_id=899314157]
+visible = false
+
+[node name="Visor" parent="Suit6" index="9" unique_id=115784898]
+visible = false
+
+[editable path="Shelf1"]
+[editable path="Suit2"]
+[editable path="Suit3"]
+[editable path="Suit4"]
+[editable path="Suit5"]
+[editable path="Suit6"]

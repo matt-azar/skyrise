@@ -79,31 +79,13 @@ static func garment(id: String, deep := 0.4) -> ArrayMesh:
 static func hat(id: String) -> ArrayMesh:
 	var color := String(HATS[id][0])
 	var parts: Array = []
+	if id not in ["laurel", "pot"]:
+		return RomeTiringShapes.model("hat_" + id)
 	match id:
 		"laurel":
 			parts = RomeTiringShapes.moved(RomeTiringShapes.wreath(0.098, 0.072, color, 18), RomeTiringShapes.at(0, -0.07, 0, Vector3(-9, 0, 0)))
-		"felt":
-			parts = [[RomeTiringShapes.turned([Vector2(0.1, -0.075), Vector2(0.21, -0.1), Vector2(0.216, -0.09), Vector2(0.108, -0.055), Vector2(0.1, 0.03), Vector2(0.07, 0.055), Vector2(0, 0.045)], 24), RomeTiringShapes.at(0, 0, 0, Vector3(-6, 0, 3)), color], [RomeTiringShapes.turned([Vector2(0.107, -0.055), Vector2(0.11, -0.04), Vector2(0.105, -0.025)], 24), RomeTiringShapes.at(0, 0, 0, Vector3(-6, 0, 3)), "#7a2a22"]]
-		"feather":
-			parts = [[RomeTiringShapes.turned([Vector2(0.1, -0.07), Vector2(0.2, -0.066), Vector2(0.205, -0.055), Vector2(0.106, -0.05), Vector2(0.112, 0.02), Vector2(0.1, 0.05), Vector2(0, 0.05)], 24), RomeTiringShapes.at(0, 0, 0, Vector3(-6, 0, -8)), color],
-				[RomeTiringShapes.bar([Vector3(0.1, -0.04, 0.02), Vector3(0.17, 0.09, -0.02), Vector3(0.17, 0.2, -0.1), Vector3(0.1, 0.24, -0.2), Vector3(0.02, 0.2, -0.27)], 0.02, 8), Vector3.ZERO, "#efe6cc"]]
-		"hood":
-			parts = [[RomeTiringShapes.ball(0.25, 0.27, 0.27, 16), RomeTiringShapes.at(0, -0.1, -0.035, Vector3(-12, 0, 0)), color], [RomeTiringShapes.cloth([Vector2(0.2, -0.36), Vector2(0.15, -0.28), Vector2(0.12, -0.2)], Vector2(1, 0.9), 7, 0.1), Vector3.ZERO, color]]
-		"veil":
-			parts = [[RomeTiringShapes.ball(0.22, 0.24, 0.235, 16), RomeTiringShapes.at(0, -0.09, -0.03, Vector3(-14, 0, 0)), color], [RomeTiringShapes.cloth([Vector2(0.2, -0.62), Vector2(0.15, -0.32), Vector2(0.108, -0.06)], Vector2(1, 0.55), 8, 0.16), Vector3(0, 0, -0.05), color]]
-		"helmet":
-			var crest: Array[Vector2] = []
-			for i: int in 13:
-				crest.append(Vector2.from_angle(PI * (0.08 + 0.92 * i / 12.0)) * 0.215)
-			for i: int in 13:
-				crest.append(Vector2.from_angle(PI * (1.0 - 0.92 * i / 12.0)) * 0.12)
-			parts = [[RomeTiringShapes.turned([Vector2(0.116, -0.1), Vector2(0.15, -0.105), Vector2(0.15, -0.095), Vector2(0.12, -0.085), Vector2(0.118, -0.03), Vector2(0.09, 0.02), Vector2(0.0, 0.045)], 22), RomeTiringShapes.at(0, 0, 0, Vector3(-6, 0, 0)), color], [RomeTiringShapes.cut(crest, 0.035), RomeTiringShapes.at(0, -0.075, 0, Vector3(0, 90, 0)), "#a3201c"]]
-		"nightcap":
-			parts = [[RomeTiringShapes.ball(0.215, 0.16, 0.22, 14), Vector3(0, -0.055, -0.005), color], [RomeTiringShapes.bar([Vector3(0, 0.01, 0), Vector3(0.05, 0.05, -0.02), Vector3(0.12, 0.02, -0.04), Vector3(0.15, -0.06, -0.05)], 0.035, 8), Vector3.ZERO, color], [RomeTiringShapes.ball(0.05, 0.05, 0.05, 8), Vector3(0.155, -0.09, -0.05), "#a3201c"]]
 		"pot":
 			parts = [[RomeTiringShapes.turned([Vector2(0.17, -0.28), Vector2(0.18, -0.24), Vector2(0.15, -0.22), Vector2(0.135, 0.1), Vector2(0.16, 0.12), Vector2(0.16, 0.16), Vector2(0.12, 0.165), Vector2(0.12, 0.0), Vector2(0.14, -0.27)], 20), Vector3.ZERO, color], [RomeTiringShapes.rod(0.118, 0.004), Vector3(0, 0.02, 0), "#120c0a"]]
-		"top":
-			parts = [[RomeTiringShapes.turned([Vector2(0.1, -0.07), Vector2(0.165, -0.066), Vector2(0.168, -0.058), Vector2(0.104, -0.052), Vector2(0.1, 0.02), Vector2(0.112, 0.13), Vector2(0, 0.132)], 24), Vector3.ZERO, color], [RomeTiringShapes.turned([Vector2(0.104, -0.052), Vector2(0.107, -0.03), Vector2(0.102, -0.01)], 24), Vector3.ZERO, "#8c2320"]]
 	return RomeTiringShapes.joined(parts)
 
 

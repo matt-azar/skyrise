@@ -39,6 +39,7 @@ func _ready() -> void:
 		if _rocks != null:
 			_rocks.changed.connect(_fill)
 			_fill())
+	MoonLabParts.print_nearby(self)
 
 
 func slides() -> Array[String]:

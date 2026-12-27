@@ -47,9 +47,13 @@ void fragment() {
 		vec2 off = vec2(rim.x < 0.24 ? rim.x - 0.12 : stud.x, rim.y < 0.24 ? rim.y - 0.12 : stud.y);
 		float rivet = beside ? smoothstep(0.06, 0.03, length(off)) * near : 0.0;
 		float plate = b14_grain(vec2(floor(across), row));
-		float rust = b14_cloud3(at * vec3(0.9, 0.35, 0.9)) * 0.55 + b14_cloud3(at * vec3(4.0, 1.3, 4.0)) * 0.3 + b14_cloud3(at * 13.0) * 0.15;
+		float rust = b14_cloud3(at * vec3(0.9, 0.35, 0.9)) * 0.55 + b14_cloud3(at * vec3(4.0, 1.3, 4.0)) * 0.3 + (finale_detail > 0.0 ? b14_cloud3(at * 13.0) : 0.5) * 0.15;
 		vec3 iron = mix(vec3(0.030, 0.029, 0.031), vec3(0.060, 0.026, 0.016), smoothstep(0.42, 0.7, rust)) * (0.85 + 0.25 * plate) * (1.0 + rivet * 1.6) * (1.0 - seam * 0.7);
-		vec3 bent = normalize(n + (vec3(b14_cloud3(at * 5.0), b14_cloud3(at * 5.0 + 9.0), b14_cloud3(at * 5.0 + 17.0)) - 0.5) * 0.35 * near + vec3(-n.z * off.x + 0.0, off.y, n.x * off.x) * rivet * 9.0);
+		vec3 uneven = vec3(0.0); // On Low it is flat, and only the rivets stand out.
+		if (finale_detail > 0.0) {
+			uneven = (vec3(b14_cloud3(at * 5.0), b14_cloud3(at * 5.0 + 9.0), b14_cloud3(at * 5.0 + 17.0)) - 0.5) * 0.35 * near;
+		}
+		vec3 bent = normalize(n + uneven + vec3(-n.z * off.x + 0.0, off.y, n.x * off.x) * rivet * 9.0);
 		// Heat stands in it from below and round the openings.
 		float hot = smoothstep(0.52, 1.0, b14_cloud3(at * vec3(0.16, 0.10, 0.16) + 3.0) * 0.55 + rust * 0.4 + 0.34 * exp(-high * 0.16) - 0.12 * plate);
 		hot = max(hot * 0.7 * smoothstep(-0.4, 0.5, 1.0 - n.y), COLOR.a * 2.6) * flicker;

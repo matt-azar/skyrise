@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from 310d2d4735fd76e86f540579bcd8bda0 as 1612e4cba8d10810058aba741e7d5b82
+
+[ext_resource type="PackedScene" path="res://art/models/clothes_oxfords/clothes_oxfords.gltf" id="ext_1"]
+
+[node name="MoonLivingShoesBlack" type="StaticBody3D" unique_id=1434603509]
+
+[node name="ClothesOxfords0" parent="." unique_id=2026457065 instance=ExtResource("ext_1")]

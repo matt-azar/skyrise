@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from b0b6b4d76076c6454b4ab9706593875a as d70e7cca7296fd490359718b3e5ea660
+; built from b76b523083125d69226f785ff3bc4cbd as d70e7cca7296fd490359718b3e5ea660
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral/vault_transept.glb" id="ext_1"]
 

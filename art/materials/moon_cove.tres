@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://art/materials/moon_cove.gdshader" id="s"]
+[ext_resource type="Texture2D" path="res://art/textures/moon_shell/grain.png" id="grain"]
+[ext_resource type="Texture2D" path="res://art/textures/moon_shell/wear.png" id="wear"]
+
+[resource]
+resource_name = "moon_cove"
+shader = ExtResource("s")
+shader_parameter/grain = ExtResource("grain")
+shader_parameter/wear = ExtResource("wear")

@@ -61,15 +61,15 @@ walls = on(LOW,
     *[{**w, "height": HALL_TOP if w["id"].startswith(("core_south", "hall_north")) else HIGH_TOP} for w in inner(29, HIGH_TOP)],
 )
 
-wells = [well("hall_well", [-17, 4.1, 17, 15], 0, 1, STONE), well("stair_well", [11.2, -4.92, 18.2, -2.4], 0, 1, STONE), well("iron_well", [-9.3, -6.2, -8.08, 0.2], 0, 1, IRON), well("hidden_well", [2.0, -4.95, 7.0, -3.85], 0, 1, BRICK)]
+wells = [well("hall_well", [-17, 4.1, 17, 15], 0, 1, STONE), well("stair_well", [11.2, -4.92, 18.2, -2.4], 0, 1, STONE), well("iron_well", [-9.3, -6.2, -8.08, 0.2], 0, 1, IRON), well("hidden_well", [1.9, -4.95, 6.7, -3.85], 0, 1, BRICK)]
 flights = [
-    stairs("great_stair", 18.2, -3.65, 90, 2.3, LIFT, 7.0, STONE, runner=CARPET, rails="none"), stairs("iron_stair", -8.7, 0.2, 0, 0.95, LIFT, 6.4, IRON, rail=IRON),
-    stairs("hidden_stair", 7.0, -4.4, 90, 0.95, LIFT, 5.0, BRICK, rail=IRON, rails="left"),
+    stairs("great_stair", 18.2, -3.65, 90, 2.3, LIFT, 7.0, STONE, runner=CARPET, rails="none"), stairs("iron_stair", -8.7, -0.3, 0, 0.95, LIFT, 5.9, IRON, rail=IRON),
+    stairs("hidden_stair", 6.7, -4.4, 90, 0.95, LIFT, 4.8, BRICK, rail=IRON, rails="left"),
 ]
 rails = on(HIGH,
     rail("gallery_edge_north", [-16.95, 4.05], [16.95, 4.05], IRON), rail("gallery_edge_west", [-17.05, 4.05], [-17.05, 14.8], IRON), rail("gallery_edge_east", [17.05, 4.05], [17.05, 14.8], IRON),
     rail("iron_edge", [-9.35, -6.2], [-9.35, 0.25], IRON), rail("iron_end", [-9.35, 0.25], [-8.1, 0.25], IRON),
-    rail("hidden_edge", [2.0, -3.8], [7.05, -3.8], IRON), rail("hidden_end", [7.05, -4.9], [7.05, -3.8], IRON),
+    rail("hidden_edge", [1.9, -3.8], [6.75, -3.8], IRON), rail("hidden_end", [6.75, -4.9], [6.75, -3.8], IRON),
 )
 lights = on(LOW,
     glow("arrival_28", 0, 2.7, 3.4, 1.0, 6), glow("under_gallery_28", -13, 2.7, 3.4, 0.8, 6, rep=(2, 1, 26, 1)), glow("hall_high_28", -13.5, 9.5, 6.2, 1.4, 11, rep=(4, 1, 9, 1)),

@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 8edd2c5cf2d1fb460866b936890a7279 as 98705db14b22b425373ce3cb09aa013c
+; built from fb8c2e0b74bb364613f5fde188b7a1b7 as 98705db14b22b425373ce3cb09aa013c
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral/vault_chapel.glb" id="ext_1"]
 

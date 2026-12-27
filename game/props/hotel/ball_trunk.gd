@@ -18,8 +18,9 @@ func _ready() -> void:
 	_latch = handle("Open the trunk", Vector3(1.0, 0.2, 0.2), Vector3(0, 0.5, 0.26), func(_player: Player) -> void: _swing(not is_open))
 	var wand := pivot(Vector3(0.18, 0.4, 0.05))
 	wand.rotation.y = 0.5
-	_wand(wand)
+	var sticks := _wand(wand)
 	_inside.append(handle("Take the magic wand", Vector3(0.36, 0.1, 0.12), Vector3(0, 0.03, 0), _take_wand, wand))
+	KeptPlace.of(_inside[0], sticks, "wand")
 	var skull := pivot(Vector3(-0.28, 0.38, -0.08))
 	ball(0.075, Vector3(0, 0.08, 0), "#e2d8bc r0.7", skull)
 	rounded(Vector3(0.075, 0.05, 0.08), 0.02, Vector3(0, 0.02, 0.03), "#e2d8bc r0.7", skull)
@@ -58,10 +59,13 @@ func _nod(skull: Node3D) -> void:
 	Captions.say(self, "It is plaster. A label on the bottom says HAMLET.")
 
 
-func _wand(parent: Node3D) -> void:
+func _wand(parent: Node3D) -> Array[Node3D]:
+	var made: Array[Node3D] = []
 	for piece: Array in [[0.28, 0.0, "#141418 r0.25"], [0.04, 0.15, "#efe8d6 r0.4"], [0.04, -0.15, "#efe8d6 r0.4"]]:
 		var stick := cylinder(0.008, piece[0], Vector3(piece[1], 0.01, 0), piece[2], parent)
 		stick.rotation.z = PI / 2.0
+		made.append(stick)
+	return made
 
 
 func _take_wand(player: Player) -> void:

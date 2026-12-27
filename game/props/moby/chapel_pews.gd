@@ -75,7 +75,7 @@ func _door_mesh() -> Mesh:
 		tool.clear()
 		tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 		for piece: Array in look[1]:
-			tool.append_from(Blocks.box_mesh(piece[0], look[0]), 0, Transform3D(Basis.IDENTITY, piece[1]))
+			tool.append_from(Shapes.loose(Blocks.box_mesh(piece[0], look[0])), 0, Transform3D(Basis.IDENTITY, piece[1]))
 		tool.set_material(Blocks.material(look[0]))
 		tool.commit(mesh)
 	return mesh
@@ -123,7 +123,7 @@ func _board_mesh(long: float) -> Mesh:
 	for piece: Array in [[Vector3(long - 0.5, 0.022, 0.19), Vector3(0, 0.011, -0.095), WOOD, 0.004], [Vector3(long - 0.56, 0.04, 0.16), Vector3(0, 0.038, -0.095), "#3d2a26 r0.95", 0.018]]:
 		var tool := SurfaceTool.new()
 		tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-		tool.append_from(Blocks.rounded_mesh(piece[0], piece[3], piece[2]), 0, Transform3D(Basis.IDENTITY, piece[1]))
+		tool.append_from(Shapes.loose(Blocks.rounded_mesh(piece[0], piece[3], piece[2])), 0, Transform3D(Basis.IDENTITY, piece[1]))
 		tool.set_material(Blocks.material(piece[2]))
 		tool.commit(mesh)
 	return mesh

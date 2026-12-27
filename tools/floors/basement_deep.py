@@ -26,6 +26,8 @@ FLAME = "#ffcb94"
 GLOW = 1.9                               # Dark brick and stone soak up most of a lamp's light.
 rooms, walls, props, lights, wells, flights, rails = [], [], [], [], [], [], []
 lamps, waters, solids, circles = [], [], [], []
+openings = []                            # Holes in walls: axis the wall runs along (0 is x), where, from, to, storey.
+BESIDE = {"deep_lamp_wall": .2, "deep_waters": 0, "deep_bench": .75, "deep_crate": .55}  # Half the width of things a pillar must miss.
 
 
 # ---- helpers
@@ -53,6 +55,7 @@ def run(id, a, c, gaps=(), h=HIGH, bottom=0, mat=BRICK, thick=.3, storey=1):
     """A wall with holes that go all the way down and up. Portals fill them."""
     along = 0 if a[1] == c[1] else 1
     spots, cuts = [a[along]], sorted(gaps)
+    openings.extend((along, a[1 - along], *g, storey) for g in gaps)
     for g in cuts: spots += [g[0], g[1]]
     spots.append(c[along])
     for i in range(0, len(spots), 2):
@@ -76,14 +79,36 @@ def portal(id, at, width, yaw, h=HIGH, wet=False, spring=1.35, rise=1.0, storey=
     put(id, kit.portal(width, h, spring, rise, wet, thick, mat), at[0], at[1], yaw, y, storey)
 
 
+vaults = []
+
+
 def barrel(id, axis, r, spring, rise, step=4.0, ribs=True, mat=VAULT, y=0, storey=1, foot=-1.0):
-    long = r[2] - r[0] if axis == "x" else r[3] - r[1]
-    wide = r[3] - r[1] if axis == "x" else r[2] - r[0]
-    n = max(1, round(long / step))
-    kind = kit.barrel(wide, spring, rise, long / n, ribs, mat, foot)
-    for i in range(n):
-        s_ = (i + .5) * long / n
-        put(f"{id}_{i + 1}", kind, r[0] + s_ if axis == "x" else (r[0] + r[2]) / 2, (r[1] + r[3]) / 2 if axis == "x" else r[1] + s_, 90 if axis == "x" else 0, y, storey)
+    """A vault over a hall. raise_vaults() makes it once the walls' openings are known."""
+    vaults.append((id, axis, r, spring, rise, step, ribs, mat, y, storey, foot))
+
+
+def raise_vaults():
+    """Every length of vault has an arch on two pillars. They stand clear of openings, of what is
+    fixed to the walls and of what stands beside them, as near to the middle of the length as they can."""
+    for id, axis, r, spring, rise, step, ribs, mat, y, storey, foot in vaults:
+        long_, across = (0, 1) if axis == "x" else (1, 0)
+        long, wide = r[long_ + 2] - r[long_], r[across + 2] - r[across]
+        n = max(1, round(long / step)); part = long / n
+        taken = []
+        for side in (r[across], r[across + 2]):
+            taken += [(lo - .58, hi + .58) for ax, at, lo, hi, st in openings if ax == long_ and abs(at - side) < .01 and st == storey]
+            for p in props:
+                reach = BESIDE.get(p["kind"], .5)
+                if p.get("storey", 0) == storey and p["y"] < spring and reach and abs(p["at"][across] - side) < .85 and r[across] - .01 < p["at"][across] < r[across + 2] + .01:
+                    taken.append((p["at"][long_] - reach - .3, p["at"][long_] + reach + .3))
+        before = -99
+        for i in range(n):
+            mid = r[long_] + (i + .5) * part
+            free = [v for k in range(int(part / .05)) for v in [round(mid + (k + 1) // 2 * .05 * (-1) ** k, 2)]
+                if abs(v - mid) < part / 2 - .36 and v - before > 1.6 and not any(lo < v < hi for lo, hi in taken)] if ribs else []
+            if free: before = free[0]
+            kind = kit.barrel(wide, spring, rise, part, bool(free), mat, foot, rn(free[0] - mid) if free else 0)
+            put(f"{id}_{i + 1}", kind, mid if axis == "x" else (r[0] + r[2]) / 2, (r[1] + r[3]) / 2 if axis == "x" else mid, 90 if axis == "x" else 0, y, storey)
 
 
 def lamp(id, x, z, yaw=None, y=1.95, e=.8, r=9, storey=1, kind=None, c=FLAME):
@@ -169,10 +194,13 @@ cols, rows_ = [22.5 + 14 / 3 * i for i in range(7)], [-24 + 4.4 * j for j in ran
 for i in range(1, 6):
     for j in range(1, 6):
         put(f"column_{i}_{j}", "deep_column", cols[i], rows_[j]); circles.append([rn(cols[i]), rn(rows_[j]), .46])
+# The last arch of each row reaches over the rim to the wall, whose face is .15 m inside the cistern's edge.
 for i in range(1, 6):
-    for j in range(6): put(f"arch_z_{i}_{j}", "deep_arch_z", cols[i], rows_[j] + 2.2, 90)
+    for j in range(1, 5): put(f"arch_z_{i}_{j}", "deep_arch_z", cols[i], rows_[j] + 2.2, 90)
+    put(f"arch_z_{i}_0", "deep_arch_wall_z", cols[i], (rows_[1] - 25.85) / 2, 90); put(f"arch_z_{i}_5", "deep_arch_wall_z", cols[i], (rows_[5] + 4.25) / 2, -90)
 for j in range(1, 6):
-    for i in range(6): put(f"arch_x_{i}_{j}", "deep_arch_x", cols[i] + 7 / 3, rows_[j])
+    for i in range(1, 5): put(f"arch_x_{i}_{j}", "deep_arch_x", cols[i] + 7 / 3, rows_[j])
+    put(f"arch_x_0_{j}", "deep_arch_wall_x", (cols[1] + 20.65) / 2, rows_[j], 180); put(f"arch_x_5_{j}", "deep_arch_wall_x", (cols[5] + 52.35) / 2, rows_[j])
 put("island", "deep_island", 36.5, -10.8); solids.append([34.9, -12.4, 38.1, -9.2])
 
 # Porch, lodge and boathouse
@@ -207,10 +235,10 @@ waters.append({"id": "spill", "rect": [35, 14, 38, 17.2], "level": "main", "y": 
 # The low arch and the lost pool behind it
 water("low_arch", [-32, 14, -29, 19], "w", h=2.6, box=[-32, 14, -29, 19, 2.3]); barrel("v_arch", "z", [-32, 15.6, -29, 19], 1.3, 1.1, 3.4, False)
 run("arch_w", [-32, 15.6], [-32, 19], h=2.6, bottom=-1); run("arch_e", [-29, 15.6], [-29, 19], h=2.6, bottom=-1)
-put("low_arch", "deep_low_arch", -30.5, 17.0)
+put("low_arch", "deep_low_arch", -30.5, 17.0); portal("p_arch", (-30.5, 15.6), 3, 0, wet=True)
 LOST = [-40, 19, -24, 33]
 water("lost_pool", [-40, 19, -24, 29], "w", h=4.2, box=[*LOST, 4.0], clear=.7); hall("lost_ledge", [-40, 29, -24, 33], 4.2, ROCK, ROCK); rooms[-2]["ceiling"] = ROCK
-barrel("v_lost", "x", LOST, 1.7, 2.3, 4, mat=ROCK)
+barrel("v_lost", "x", LOST, 1.7, 2.3, 4, False, mat=ROCK)
 run("lost_w", [-40, 19], [-40, 33], h=4.2, bottom=-1, mat=ROCK); run("lost_e", [-24, 19], [-24, 33], h=4.2, bottom=-1, mat=ROCK)
 run("lost_n", [-40, 19], [-24, 19], [(-32, -29)], 4.2, -1, ROCK); run("lost_s", [-40, 33], [-24, 33], h=4.2, mat=ROCK); portal("p_lost", (-30.5, 19), 3, 0, 4.2, True, 1.3, 1.0)
 
@@ -253,7 +281,7 @@ lamp("lost_a", -39, 32.8, 180, 1.8, .55, 9, c="#ffb877"); lamp("lost_c", -24.16,
 # ---- B9, the footings
 
 S0 = dict(storey=0)
-SOIL = "deep_earth"
+SOIL = "deep_ground"  # Earth, stones, mud and rock, as tools/assets/deep_ground.py maps them.
 hall("oldest_s", [-11, 1.3, 11, 5.2], 3.6, "deep_flags", "deep_wood", 0)
 hall("oldest_w", [-11, -8.6, -8, 1.3], 3.6, "deep_flags", "deep_wood", 0); hall("oldest_e", [8, -8.6, 11, 1.3], 3.6, "deep_flags", "deep_wood", 0); hall("oldest_n", [-8, -8.6, 8, -5.5], 3.6, "deep_flags", "deep_wood", 0)
 for n, r in {"second_s": [-15, 5.2, 15, 9], "second_n": [-15, -12.2, 15, -8.6], "second_w": [-15, -8.6, -11, 5.2], "second_e": [11, -8.6, 15, 5.2]}.items(): hall(n, r, 3.2, SOIL, VAULT, 0)
@@ -274,22 +302,22 @@ hall("glass_room", [20, -7, 22.05, 3], 2.8, "deep_flags", VAULT, 0)
 run("glass_n", [20, -7], [22.05, -7], h=2.8, **S0); run("glass_s", [20, 3], [22.05, 3], h=2.8, **S0)
 put("glass", "deep_porthole", 22.05, -2, -90, 0, 0)
 # West: the dig, the long low passage, the piles
-hall("squeeze", [-26, -3.8, -20, -1.8], 2.4, ROCK, ROCK, 0); run("squeeze_n", [-26, -3.8], [-20, -3.8], h=2.4, mat=ROCK, **S0); run("squeeze_s", [-26, -1.8], [-20, -1.8], h=2.4, mat=ROCK, **S0)
+hall("squeeze", [-26, -3.8, -20, -1.8], 2.4, SOIL, ROCK, 0); run("squeeze_n", [-26, -3.8], [-20, -3.8], h=2.4, mat=ROCK, **S0); run("squeeze_s", [-26, -1.8], [-20, -1.8], h=2.4, mat=ROCK, **S0)
 hall("dig", [-41, -9, -26, 6], 3.7, SOIL, STONE, 0)
 run("dig_e", [-26, -9], [-26, 6], [(-3.8, -1.8)], 3.7, mat=ROCK, **S0); run("dig_n", [-41, -9], [-26, -9], h=3.7, mat=ROCK, **S0); run("dig_w", [-41, -9], [-41, 6], h=3.7, mat=ROCK, **S0)
 run("dig_s", [-41, 6], [-26, 6], [(-37.5, -35.9)], 3.7, mat=ROCK, **S0)
 put("q_dig_e", kit.shore(2.0, 2.4, 3.7), -26, -2.8, 90, 0, 0); put("q_dig_s", kit.shore(1.6, 2.2, 3.7), -36.7, 6, 0, 0, 0)
-hall("long_low", [-38, 6, -35.4, 27], 2.3, ROCK, ROCK, 0)
+hall("long_low", [-38, 6, -35.4, 27], 2.3, SOIL, ROCK, 0)
 run("low_w", [-38, 6], [-38, 27], h=2.4, mat=ROCK, **S0); run("low_e", [-35.4, 6], [-35.4, 27], [(12.2, 13.8), (18.2, 19.8)], 2.8, mat=ROCK, **S0)
 put("q_low_a", kit.shore(1.6, 2.1, 2.8), -35.4, 13, 90, 0, 0); put("q_low_b", kit.shore(1.6, 2.1, 2.8), -35.4, 19, 90, 0, 0)
-for i in range(6): put(f"shore_{i}", "deep_shoring", -36.7, 8.4 + i * 3.3, 0, 0, 0)
-hall("piles", [-35.4, 9, -20, 22], 2.7, "deep_bed", "deep_wood", 0)
+for i, z in enumerate((8.4, 11.5, 14.6, 17.5, 20.6, 24.4)): put(f"shore_{i}", "deep_shoring", -36.7, z, 0, 0, 0)  # Clear of the two ways east.
+hall("piles", [-35.4, 9, -20, 22], 2.7, SOIL, "deep_wood", 0)
 run("piles_n", [-35.4, 9], [-20, 9], h=2.8, mat=DRY, **S0); run("piles_s", [-35.4, 22], [-20, 22], h=2.8, mat=DRY, **S0); run("piles_e", [-20, 15], [-20, 22], h=2.8, mat=DRY, **S0)
 for i in range(7):
     for j in range(6):
         if (i, j) in ((3, 2), (3, 3), (6, 1), (0, 1), (0, 4)): continue
         put(f"pile_{i}_{j}", "deep_pile" if (i * 7 + j * 3) % 5 else "deep_pile_b", -34 + i * 2.15 + ((i * 13 + j * 7) % 5 - 2) * .12, 10.3 + j * 2.1 + ((i * 5 + j * 11) % 5 - 2) * .1, (i * 47 + j * 83) % 360, 0, 0)
-hall("lost_foot", [-41, 27, -30, 34], 2.75, ROCK, ROCK, 0)
+hall("lost_foot", [-41, 27, -30, 34], 2.75, SOIL, ROCK, 0)
 run("foot2_n", [-41, 27], [-30, 27], [(-37.5, -35.9)], 2.8, mat=ROCK, **S0); run("foot2_s", [-41, 34], [-30, 34], h=2.8, mat=ROCK, **S0); run("foot2_w", [-41, 27], [-41, 34], h=2.8, mat=ROCK, **S0); run("foot2_e", [-30, 27], [-30, 34], h=2.8, mat=ROCK, **S0)
 put("q_lost", kit.shore(1.6, 2.1, 2.8), -36.7, 27, 0, 0, 0)
 # The last room, and the stair out of it
@@ -317,14 +345,15 @@ lamp("piles_a", -27.6, 15.4, None, 1.9, .7, 9, 0); lamp("piles_b", -21.5, 11, No
 lamp("last", 19.8, 18.6, -90, 1.6, .55, 7, 0); lamp("glass", 21, 2.8, 180, 1.6, .25, 5, 0)
 lamp("last_way", 8, 16.0, 0, -.8, .5, 7, 0); lamp("last_down", -2.24, 17.2, 90, DEEP + 1.9, .8, 13, 0)
 for i, x in enumerate((-1.5, 1.5)): lamp(f"chamber{i}", x, 1.56, 0, DEEP + 1.8, .75, 18, 0)
-for i, x in enumerate((-13, 13)): lights.append(on(0, Lt(f"light_harbor{i}", x, -11.5, DEEP + 2.4, (.1, .1), .7, 13, "#6fb3ac", panel=False))[0])  # From the windows under the water.
+for i, x in enumerate((-13, 13)): lights.append(on(0, Lt(f"light_harbor{i}", x, -11.5, DEEP + 2.4, (.1, .1), .3, 11, "#a9b3a8", panel=False))[0])  # A trace of light behind the block, in every year.
 
 # ---- What stands in it all
 import basement_deep_things
 basement_deep_things.fill(globals())
+raise_vaults()
 
 # ---- The chamber
-put("chamber", "deep_hall_shell", 0, 0, 0, DEEP, 0); put("chamber_roof", "deep_hall_roof", 0, 0, 0, DEEP, 0); put("chamber_doorway", "deep_chamber", 0, 0, 0, DEEP, 0)
+put("chamber", "deep_hall_shell", 0, 0, 0, DEEP, 0); put("chamber_trim", "deep_hall_trim", 0, 0, 0, DEEP, 0); put("chamber_roof", "deep_hall_roof", 0, 0, 0, DEEP, 0); put("chamber_doorway", "deep_chamber", 0, 0, 0, DEEP, 0)
 
 # ---- Heights, quays and water
 

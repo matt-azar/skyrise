@@ -361,7 +361,7 @@ func _write_on_slats() -> void:
 		var star := PackedVector2Array()
 		for j: int in 10:
 			star.append(Vector2.from_angle(PI * j / 5.0) * (0.026 if j % 2 == 0 else 0.012))
-		tool.append_from(Shapes.prism(star, 0.003, null), 0, Transform3D(Basis(Vector3.RIGHT, PI / 2.0) * Basis(Vector3.BACK, random.randf() * TAU), Vector3(random.randf_range(-0.42, 0.42), 1.415, random.randf_range(-0.85, 0.85))))
+		tool.append_from(Shapes.loose(Shapes.prism(star, 0.003, null)), 0, Transform3D(Basis(Vector3.RIGHT, PI / 2.0) * Basis(Vector3.BACK, random.randf() * TAU), Vector3(random.randf_range(-0.42, 0.42), 1.415, random.randf_range(-0.85, 0.85))))
 	tool.set_material(Blocks.material("#c8ff9a g0.9"))
 	part(tool.commit(), Vector3.ZERO)
 

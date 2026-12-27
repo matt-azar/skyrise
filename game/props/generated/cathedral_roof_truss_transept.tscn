@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 590762a57a7ad446a2ed6f5661eeef25 as 58f4322e20575e68c91d055149a65319
+; built from f59731c16df10e0d3694e0a20cad3c86 as 58f4322e20575e68c91d055149a65319
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral/roof_truss_transept.glb" id="ext_1"]
 

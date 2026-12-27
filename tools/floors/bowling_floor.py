@@ -164,7 +164,7 @@ props = [
     P("league_round_east", "chair", -3.5, -13.2, 90, rep=(1, 2, 0, 3.0)),
     P("league_plant", "tall_plant", -2.7, -5.8),
     P("league_racks", "bowling_ball_rack", -11.55, -14.55),
-    P("league_bench", "bench", -12.4, -8.2),
+    P("league_bench", "bench", -13.12, -6.65),
     P("speaker_league", "bowling_pa_speaker", -2.12, -9, -90, 2.8),
     # Office
     P("desk", "bowling_office_desk", -17.3, -10.6),
@@ -190,7 +190,7 @@ props = [
     P("work_shelf", "shelf", -0.8, -5.45, 180),
     P("parts", "bowling_parts_shelves", 7.6, -10.6, -90),
     P("assembly_table", "workbench", 2.8, -10.4),
-    P("workshop_stool", "bowling_bar_stool", 2.8, -11.3, 180),
+    P("workshop_stool", "bowling_bar_stool", 2.8, -9.6),
 ]
 
 FELT = {"Pin Pals": "#d4622a", "Third Shift": "#1d6b6e", "Late Elevator": "#5c1a1c", "Gutter Balls": "#4a4a2c", "Eleventh Frame": "#23211f"}
@@ -381,6 +381,6 @@ views([
     view("bar", 9, -10.4, 6.8, 62, -6), view("bar_close", 9, -14.9, 1.6, 100, -8), view("ballroom", 9, -9.6, -5.6, 38, -8),
     view("card_room", 9, -1.2, -6, -40, -10), view("card_wall", 9, 6.2, -13.2, 150, -4),
     view("stair_wall", 8, -4.2, 12.6, 75, 12), view("banners", 8, 18.6, 6.5, 55, 12), view("league_wall", 8, -11.2, -12.6, -128, -2), view("ballroom_wall", 9, -10, -13.6, -138, -4),
-    view("billiards_wall", 8, -14.5, 11.2, -62, 0), view("concourse_wall", 8, 3.2, 12.2, 32, 4), view("lanes_door", 8, -2.5, 6, -92, 4),
+    view("billiards_wall", 8, -14.5, 11.2, -62, 0), view("concourse_wall", 8, 3.2, 12.2, 32, 4), view("popcorn", 8, 4.6, 3.0, 0, -14), view("lanes_door", 8, -2.5, 6, -92, 4),
     view("booths", 9, -10.4, 9.8, 128, -12),
 ], "bowling_")

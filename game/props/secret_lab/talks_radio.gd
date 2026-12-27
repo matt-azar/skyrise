@@ -19,10 +19,7 @@ var _said := 0
 
 func _ready() -> void:
 	remember()
-	part(LabTalksKit.join([[LabTalksKit.soft(Vector3(0.38, 0.23, 0.17), 0.035, "#6b3f2a r0.25"), Vector3(0, 0.12, 0)], [LabTalksKit.soft(Vector3(0.34, 0.1, 0.01), 0.004, "#b59a68 r0.95"), Vector3(0, 0.165, 0.083)],
-		[LabTalksKit.box(Vector3(0.34, 0.004, 0.006), "brass"), Vector3(0, 0.108, 0.088)], [LabTalksKit.pipe(0.02, 0.01, LabTalksKit.RUBBER, 8), Vector3(-0.14, 0.004, 0.05)], [LabTalksKit.pipe(0.02, 0.01, LabTalksKit.RUBBER, 8), Vector3(0.14, 0.004, 0.05)]]), Vector3.ZERO)
-	for i: int in 7:
-		box(Vector3(0.33, 0.003, 0.004), Vector3(0, 0.128 + i * 0.0125, 0.0895), "#8a6f44 r0.7")
+	LabTalksKit.model(self, "radio")
 	_dial = part(LabTalksKit.printed("radio", 0.056), Vector3(0, 0.068, 0.0865))
 	_needle = pivot(Vector3(0, 0.068, 0.0885))
 	box(Vector3(0.0015, 0.05, 0.001), Vector3.ZERO, "#ff5a3a g1", _needle)

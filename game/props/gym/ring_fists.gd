@@ -177,7 +177,7 @@ func _glove(color: String, side: float) -> ArrayMesh:
 				tools[paint] = SurfaceTool.new()
 				tools[paint].begin(Mesh.PRIMITIVE_TRIANGLES)
 				tools[paint].set_material(paint)
-			tools[paint].append_from(mesh, i, each[1])
+			tools[paint].append_from(Shapes.loose(mesh), i, each[1])
 	var made := ArrayMesh.new()
 	for paint: Material in tools:
 		tools[paint].commit(made)

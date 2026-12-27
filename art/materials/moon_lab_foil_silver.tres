@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/moon_lab_models/foil_normal.png" id="1"]
+
+[resource]
+resource_name = "moon_lab_foil_silver"
+albedo_color = Color(0.80, 0.81, 0.82, 1)
+metallic = 0.7
+roughness = 0.26
+normal_enabled = true
+normal_scale = 0.9
+normal_texture = ExtResource("1")
+uv1_scale = Vector3(2.6, 2.6, 2.6)

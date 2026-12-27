@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 463ed72dc9b968b847f59996d58b2289 as ebcbe91fa0aedf66d92c3f177ebef213
+; built from b8c6dd430b8d0382982f79a772f7bab2 as ebcbe91fa0aedf66d92c3f177ebef213
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral/roof_roof.glb" id="ext_1"]
 

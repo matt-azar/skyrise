@@ -1,0 +1,21 @@
+[gd_scene format=3]
+; built from cc84af6a4f27e6eb0235a6a726df34e3 as 4d8d225170f669d92fbdc48ba676aeae
+
+[ext_resource type="Script" path="res://game/props/moon/lab_spectrometer.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.75, 0.78, 0.8)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(1.6, 0.55, 0.5)
+
+[node name="MoonLabSpectrometer" type="StaticBody3D" unique_id=73618713]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.055, -0.1)
+shape = SubResource("box_2")

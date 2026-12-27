@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from f6e53d0d044b3feef355712c9cd1abd6 as 77a347cb6e59d0443498d7589dac14d5
+; built from 5ac342becb380ec621e3d205b547245c as d090bb7dcce00971a2393a8cfdcff7af
 
 [ext_resource type="Material" path="res://art/materials/basement_concrete.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/basement_floor.tres" id="ext_2"]
@@ -1559,7 +1559,7 @@ size = Vector3(0.13, 0.04, 0.13)
 lightmap_size_hint = Vector2i(158, 158)
 _surfaces = [{
 "aabb": AABB(0, 0, -0.65, 6.597, 3.8, 1.3),
-"attribute_data": PackedByteArray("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"),
+"attribute_data": PackedByteArray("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"),
 "format": 34359742503,
 "index_count": 510,
 "index_data": PackedByteArray("AAABAAIAAwAEAAUABQAGAAcABwAIAAkACQAKAAsACwAMAA0ADQAOAA8ADwAQABEAEQASABMAEwAUABUAFQAWABcAFwAYABkAGQAaABsAGwAcAB0AHQAeAB8AHwAgACEAIQAiACMAIwAkACUAJQAmACcAJwAoACkAKQAqAAAAKQAAAAIAJwApAAIAJQAnAAIAIwAlAAIAIQAjAAIAHwAhAAIAHQAfAAIAGwAdAAIAGQAbAAIAFwAZAAIAFQAXAAIAEwAVAAIAEQATAAIADwARAAIADQAPAAIACwANAAIACQALAAIABwAJAAIABQAHAAIAAwAFAAIAKwAsAC0ALgAvADAALwAxADIAMQAzADQAMwA1ADYANQA3ADgANwA5ADoAOQA7ADwAOwA9AD4APQA/AEAAPwBBAEIAQQBDAEQAQwBFAEYARQBHAEgARwBJAEoASQBLAEwASwBNAE4ATQBPAFAATwBRAFIAUQBTAFQAUwArAFUAUwAsACsAUQAsAFMATwAsAFEATQAsAE8ASwAsAE0ASQAsAEsARwAsAEkARQAsAEcAQwAsAEUAQQAsAEMAPwAsAEEAPQAsAD8AOwAsAD0AOQAsADsANwAsADkANQAsADcAMwAsADUAMQAsADMALwAsADEALgAsAC8AVgBXAFgAVgBZAFcAWgBbAFwAWgBdAFsAXgBfAGAAXgBhAF8AYgBjAGQAYgBlAGMAZgBnAGgAZgBpAGcAagBrAGwAagBtAGsAbgBvAHAAbgBxAG8AcgBzAHQAcgB1AHMAdgB3AHgAdgB5AHcAegB7AHwAegB9AHsAfgB/AIAAfgCBAH8AggCDAIQAggCFAIMAhgCHAIgAhgCJAIcAigCLAIwAigCNAIsAjgCPAJAAjgCRAI8AkgCTAJQAkgCVAJMAlgCXAJgAlgCZAJcAmgCbAJwAmgCdAJsAngCfAKAAngChAJ8AogCjAKQAogClAKMApgCnAKgApgCpAKcAqgCrAKwAqgCtAKsArgCvALAArgCxAK8AsgCzALQAsgC1ALMAtgC3ALgAtgC5ALcAugC7ALwAugC9ALsAvgC/AMAAvgDBAL8AwgDDAMQAwgDFAMMAxgDHAMgAxgDJAMcAygDLAMwAygDNAMsAzgDPANAAzgDRAM8A0gDTANQA0gDVANMA1gDXANgA1gDZANcA2gDbANwA2gDdANsA3gDfAOAA3gDhAN8A4gDjAOQA4gDlAOMA5gDnAOgA5gDpAOcA6gDrAOwA6gDtAOsA7gDvAPAA7gDxAO8A8gDzAPQA8gD1APMA9gD3APgA9gD5APcA+gD7APwA+gD9APsA/gD/AAAB/gABAf8AAgEDAQQBAgEFAQMB"),
@@ -3956,7 +3956,7 @@ transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9
 transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -36.6, 0, 2.6)
 
 [node name="MailCartA" parent="Props" unique_id=523794262 instance=ExtResource("ext_90")]
-transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, -14.2, 0, 8.6)
+transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, -13.6, 0, 9.2)
 
 [node name="MailCartB" parent="Props" unique_id=523794263 instance=ExtResource("ext_90")]
 transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, -21.5, 0, 18.2)
@@ -4303,7 +4303,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.6, 0, 17.4)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 14.8)
 
 [node name="MailCartons" parent="Props" unique_id=1328838437 instance=ExtResource("ext_40")]
-transform = Transform3D(0.17364822, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, 0.17364822, -9.2, 0, 4)
+transform = Transform3D(0.17364822, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, 0.17364822, -11.2, 0, 4.4)
 
 [node name="MailCartonsB" parent="Props" unique_id=901995527 instance=ExtResource("ext_41")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -37.3, 0, 9.6)
@@ -4623,7 +4623,7 @@ cargo = "tarp"
 number = 915
 
 [node name="DockMachine" parent="Props" unique_id=822726302 instance=ExtResource("ext_89")]
-transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, 18.2, 0, 11.4)
+transform = Transform3D(-0.06975648, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, -0.06975648, 16.6, 0, 10.3)
 
 [node name="DockLumber" parent="Props" unique_id=9866832 instance=ExtResource("ext_87")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.6, 0, 10)
@@ -5091,13 +5091,13 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -23.
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -13, 0, -22.5)
 
 [node name="OversizeSuitcases" parent="Props" unique_id=2029714995 instance=ExtResource("ext_127")]
-transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -20.9, 0, -26.6)
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -18.6, 0, -25.3)
 
 [node name="Cellos" parent="Props" unique_id=640495658 instance=ExtResource("ext_45")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -23.3, 0, -22.2)
 
 [node name="TicketCoat" parent="Props" unique_id=1081935987 instance=ExtResource("ext_48")]
-transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -20.92, 0.74, -26.6)
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -18.62, 0.74, -25.3)
 number = "2266"
 
 [node name="SignOversize" parent="Props" unique_id=745064592 instance=ExtResource("ext_118")]

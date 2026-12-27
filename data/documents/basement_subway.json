@@ -1152,5 +1152,105 @@
     }
    ]
   ]
+ },
+ "model_letter": {
+  "name": "letter",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "small": "H. DUNMORE, MODEL MAKER",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "To the Larkspur & Harbor Railway"
+    },
+    {
+     "text": "The model is ready to be collected. One turn of the lever starts the car, and another stops it."
+    },
+    {
+     "text": "You asked for the tower at its finished height. I built it from the owners' drawings. The city's permit is for fifteen floors, so I have put the rest on with one screw. It can be lifted off if the mayor visits."
+    },
+    {
+     "text": "Tallow Street is shown open, as you asked. Your pass is in the drawer there. Please send the balance of $340."
+    },
+    {
+     "hand": "H. Dunmore",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "lamp_card": {
+  "name": "notice",
+  "style": "plain",
+  "size": [
+   0.3,
+   0.4
+  ],
+  "pages": [
+   [
+    {
+     "title": "Inspection Lamp",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Stand behind the lamp. It turns with you."
+    },
+    {
+     "text": "Look at the four columns and write down the height of the water on each."
+    },
+    {
+     "text": "Car 4 went into the river on March 3, 1911. Nobody was aboard. It is not to be raised."
+    },
+    {
+     "text": "Report any change in where it lies."
+    }
+   ]
+  ],
+  "paper": "efe6cd",
+  "ink": "2a2119",
+  "accent": "7a2018"
+ },
+ "track_card": {
+  "name": "notice",
+  "style": "plain",
+  "size": [
+   0.3,
+   0.4
+  ],
+  "pages": [
+   [
+    {
+     "title": "Track Walkers",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Use the steps to reach the track. There is a landing at the foot of each flight."
+    },
+    {
+     "text": "Stand on the landing when a car passes."
+    },
+    {
+     "text": "Sign the book at Larkspur Place before you go down and after you come up."
+    }
+   ]
+  ],
+  "paper": "efe6cd",
+  "ink": "2a2119",
+  "accent": "7a2018"
  }
 }

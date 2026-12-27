@@ -1,0 +1,21 @@
+[gd_scene format=3]
+; built from 0b2d27d7d5942f5e3b97ca257d3d0e34 as 451e9dc5f46101ef8f70754798008167
+
+[ext_resource type="Script" path="res://game/props/moon/lab_rack.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.2, 2, 0.54)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.56, 0.04, 0.28)
+
+[node name="MoonLabRacks" type="StaticBody3D" unique_id=316260336]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.02)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.88, 0.36)
+shape = SubResource("box_2")

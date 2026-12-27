@@ -168,7 +168,7 @@ def shelter():
     cot=lambda:[b(.7,.34,1.9,0,.2,0,"none",solid=True),*[b(.04,.5,.04,x,0,z,"#c9ccc4 r0.4 m0.3") for x in (-.33,.33) for z in (-.92,.92)],*[tube([[-.33,.5,0],[-.33,.95,0],[.33,.95,0],[.33,.5,0]],.018,"#c9ccc4 r0.4 m0.3",0,0,z) for z in (-.92,)],b(.7,.05,1.88,0,.38,0,"#c9ccc4 r0.4 m0.3"),]
     P["vault_cot"]=prop(cot(),[thing("bedding_gray",0,.425,0,yaw=-90,scale=.93)],script=S+"lie_down",merge=True)
     P["vault_crib"]=prop([hit(.62,.9,1.1,0,0,0)],[model("hospital_crib")],merge=True)
-    P["vault_curtain"]=prop([tube([[-1.3,2.2,0],[1.3,2.2,0]],.015,"chrome"),*[b(.16,1.85,.03,-1.2+i*.15,.34,.02*(-1)**i,"#7d8a78 r0.95",r=.01) for i in range(9)],hit(1.4,1.9,.05,-.6,.3,0)],merge=True)
+    P["vault_curtain"]=prop([tube([[-1.3,2.2,0],[1.3,2.2,0]],.015,"chrome"),*[tube([[-1.27+i*.068,.34+.006*(i%3),.02*(-1)**i*(1.5-i%4*.2)],[-1.27+i*.068,1.2,.02*(-1)**i],[-1.27+i*.066,2.13,.014*(-1)**i],[-1.27+i*.066,2.185,0]],.041,"#7d8a78 r0.95",sides=8) for i in range(19)],hit(1.4,1.9,.05,-.6,.3,0)],merge=True)
     P["vault_locker_row"]=prop([b(1.8,1.85,.45,0,0,0,GREY,solid=True),*[b(.42,.84,.012,-.675+i*.45,.06+j*.9,.227,"#76846f r0.45 m0.2") for i in range(4) for j in range(2)],*[b(.05,.05,.02,-.53+i*.45,.45+j*.9,.24,"chrome") for i in range(4) for j in range(2)],*[b(.12,.05,.004,-.7+i*.45,.75+j*.9,.235,YELLOW) for i in range(4) for j in range(2)]],merge=True)
     P["vault_folding_chair"]=prop([hit(.42,.46,.4,0,0,0),hit(.42,.2,.04,0,.68,-.22),*seat("folding_gray")],merge=True,seats=[{"at":[0,.46,0],"size":[.46,.95,.46]}])
     P["vault_hot_chair"]=prop(P["vault_folding_chair"]["boxes"],script=S+"hot_chair",merge=True,seats=[{"at":[0,.46,0],"size":[.46,.95,.46]}])

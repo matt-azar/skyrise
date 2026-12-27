@@ -6,7 +6,7 @@ var _since := 10.0
 
 
 func _ready() -> void:
-	part(LabSignalsKit.panel("clock"), Vector3(0, 0, 0.031))
+	part(LabSignalsKit.disc("clock"), Vector3(0, 0, 0.031))
 	for i: int in 3:
 		var hand := pivot(Vector3(0, 0, 0.034 + i * 0.002))
 		box(Vector3([0.009, 0.006, 0.0025][i], [0.075, 0.115, 0.125][i], 0.0015), Vector3(0, [0.03, 0.045, 0.045][i], 0), "#2b2822 r0.5" if i < 2 else "#a81f6b r0.5", hand)
