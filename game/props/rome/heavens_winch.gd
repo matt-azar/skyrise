@@ -93,7 +93,18 @@ func _cloud(wide: float, number: int) -> Node3D:
 	for layer: int in 2:
 		var tall := wide * (0.3 if layer == 0 else 0.38)
 		var outline := RomeHeavensKit.billows(wide * (1.0 - 0.12 * layer), tall, 5 - layer, number * 7 + layer)
-		part(Shapes.prism(outline, 0.018, _paint), Vector3((layer - 0.5) * 0.4, layer * 0.2, -0.09 * layer), node)
+		var shift := Vector3((layer - 0.5) * 0.4, layer * 0.2, -0.09 * layer)
+		part(Shapes.prism(outline, 0.018, _paint), shift, node)
+		# The scene painter's curls, in white lead, on each swell of the board.
+		for curl: int in 3:
+			var to := 1.0 if (curl + layer) % 2 == 0 else -1.0
+			var middle := shift + Vector3(wide * (curl - 1) * 0.24, tall * (0.44 + 0.08 * (curl % 2)), 0.014)
+			var stroke := PackedVector3Array()
+			for k: int in 19:
+				var round_to := k * 0.5
+				var far := wide * 0.075 * (1.0 - k / 24.0)
+				stroke.append(middle + Vector3(cos(round_to) * far * to, sin(round_to) * far * 0.72, 0))
+			part(Shapes.tube(stroke, wide * 0.006, Blocks.material("#d8d4cc r0.9"), 4), Vector3.ZERO, node)
 	var up := 5.15 - 3.4
 	for x: float in [-0.32, 0.32]:
 		cylinder(0.007, up, Vector3(wide * x, up / 2.0, -0.04), "#9a835c r0.95", node)

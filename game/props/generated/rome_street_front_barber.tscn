@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 345c8e7037cc6fc01c73044e68ac2c33 as c60886c2c61fba3c833216cf0329a19f
+; built from fd68523288be7225609ab2dfd23acb18 as c60886c2c61fba3c833216cf0329a19f
 
 [ext_resource type="Material" path="res://art/materials/rome_crimson.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/rome_oak.tres" id="ext_2"]

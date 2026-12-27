@@ -263,11 +263,17 @@ def rail(w, high=1.72, script=True):
     return prop(parts, script="rome/tiring_rail", merge=True)
 
 
+INK_RIBBON = ["#7a2348 r0.8", "#d6c58a r0.8", "#2e4a38 r0.8", "#27407a r0.8"]
+
+
 def hatboard(w):
     parts = [b(w, 0.14, 0.03, 0, 1.68, 0.015, OAK), b(w + 0.06, 0.03, 0.34, 0, 2.04, 0.17, OAK)] + [b(0.04, 0.24, 0.2, sx * (w / 2 - 0.12), 1.82, 0.1, OAK) for sx in (-1, 1)]
     for i, mat in enumerate(("#8a6a48 r0.9", BLUE, "#7a2f2a r0.9", PALE)): # Boxes of what is out of fashion
         x = -w / 2 + 0.28 + i * (w - 0.56) / 3
-        parts += [cyl(0.32, 0.17 + 0.03 * (i % 2), x, 2.07, 0.17, mat), cyl(0.335, 0.04, x, 2.23 + 0.03 * (i % 2), 0.17, mat)]
+        high = 0.17 + 0.03 * (i % 2)
+        parts += [cyl(0.32, high, x, 2.07, 0.17, mat), cyl(0.335, 0.04, x, 2.06 + high, 0.17, mat), cyl(0.337, 0.008, x, 2.075 + high, 0.17, "#c89a3a r0.4 m0.5"), cyl(0.326, 0.006, x, 2.085, 0.17, "#c89a3a r0.4 m0.5")]
+        # A ribbon down the front, knotted over the lid, and a ticket that says what is inside.
+        parts += [b(0.028, high, 0.004, x - 0.07, 2.07, 0.3265, INK_RIBBON[i]), *[sph(0.05, 0.022, 0.028, x - 0.07 + d, 2.1 + high, 0.31, INK_RIBBON[i], sides=8) for d in (-0.022, 0.022)], b(0.075, 0.045, 0.003, x + 0.05, 2.11, 0.3285, PAPER), b(0.052, 0.004, 0.001, x + 0.05, 2.133, 0.3305, DARK), b(0.04, 0.004, 0.001, x + 0.05, 2.121, 0.3305, DARK)]
     return prop(parts, script="rome/tiring_rail", merge=True)
 
 
@@ -281,7 +287,12 @@ def sewing():
     parts = [s(1.9, 0.05, 0.9, 0, 0.84, 0, PALE, r=0.012), *[turned(sx * 0.82, z, 0.84, 0.045, OAK, solid=True) for sx in (-1, 1) for z in (-0.34, 0.34)], b(1.7, 0.05, 0.05, 0, 0.12, -0.34, OAK), b(1.7, 0.05, 0.05, 0, 0.12, 0.34, OAK), hit(1.7, 0.8, 0.8, 0, 0, 0)]
     # Bolts of cloth, a toga half hemmed, shears, thread.
     for i, mat in enumerate((LINEN, BLUE, "#b5852c r0.95", GREEN)):
-        parts += [b(0.13, 0.62, 0.13, -0.78 + 0.15 * (i % 3) + 0.075 * (i // 3), 0.895 - 0.62 / 2 + 0.065 + 0.12 * (i // 3), -0.05, mat, shape="cylinder", turn=[90, 0, 0])]
+        x, y = -0.78 + 0.15 * (i % 3) + 0.075 * (i // 3), 0.895 + 0.065 + 0.12 * (i // 3)
+        parts += [b(0.13, 0.62, 0.13, x, y - 0.62 / 2, -0.05, mat, shape="cylinder", turn=[90, 0, 0])]
+        # The end of a bolt shows its turns and the board it is wound on, and its last yard hangs loose.
+        for front, out in ((0.262, 1), (-0.362, -1)):
+            parts += [tube([[x + r * math.cos(a), y + r * math.sin(a), front + out * 0.001] for r, a in [(0.008 + 0.0022 * k, k * 0.62) for k in range(25)]], 0.0022, DARK, sides=4), b(0.04, 0.014, 0.008, x, y - 0.007, front, PALE)]
+        parts += [b(0.134, 0.004, 0.06, x, y + 0.064, 0.05, PAPER)]
     parts += [b(0.9, 0.012, 0.72, 0.35, 0.89, 0.02, LINEN), b(0.9, 0.013, 0.05, 0.35, 0.8905, 0.36, "#7a2348 r0.9"), *pleats(0.0, 0.8, 0.42, 0.9, 0.46, LINEN, gap=0.09, r=0.05, flare=0.02), b(0.85, 0.05, 0.02, 0.4, 0.46, 0.495, "#7a2348 r0.9")]
     parts += [b(0.16, 0.006, 0.02, 0.0, 0.903, 0.1 + 0.012 * d, IRON, turn=[0, 12 * d, 0]) for d in (-1, 1)] + [lathe([[0.02, 0], [0.026, 0.002], [0.02, 0.006], [0.02, 0]], -0.1, 0.902, 0.1 + 0.03 * d, IRON, sides=12) for d in (-1, 1)]
     parts += [x for i in range(6) for x in (cyl(0.036, 0.05, 0.72 + 0.05 * (i % 3), 0.9, -0.32 + 0.055 * (i // 3), ["#8c1f22", "#27407a", "#d6a13a", "#3f8a5c", "#efe6cc", "#7a2348"][i] + " r0.8"), cyl(0.044, 0.006, 0.72 + 0.05 * (i % 3), 0.95, -0.32 + 0.055 * (i // 3), PALE))] + [sph(0.09, 0.05, 0.09, 0.55, 0.9, -0.3, RED, sides=12)]
@@ -301,6 +312,8 @@ def stand():
 
 def chest():
     parts = [s(1.3, 0.56, 0.04, 0, 0, 0.312, "#6b4426 r0.7"), s(1.3, 0.56, 0.04, 0, 0, -0.312, "#5f3a20 r0.7"), *[s(0.04, 0.56, 0.6, sx * 0.63, 0, 0, "#5f3a20 r0.7") for sx in (-1, 1)], b(1.24, 0.22, 0.6, 0, 0.0, 0, DARK)]
+    parts += [sph(0.022, 0.022, 0.012, x, y, 0.342, "#8d929a r0.4 m0.8", sides=8) for x in (-0.6, 0.6) for y in (0.05, 0.17, 0.29, 0.41, 0.52)] + [sph(0.014, 0.014, 0.008, sx * 0.03, y, 0.342, "#8d929a r0.4 m0.8", sides=6) for sx in (-1, 1) for y in (0.435, 0.53)]
+    parts += [s(0.012, 0.1, 0.1, sx * 0.652, y, sz * 0.28, IRON) for sx in (-1, 1) for sz in (-1, 1) for y in (0.075, 0.45)]
     parts += [b(0.05, 0.57, 0.012, x, 0, 0.335, IRON) for x in (-0.6, 0.6)] + [b(1.34, 0.07, 0.68, 0, 0, 0, DARK), b(0.1, 0.13, 0.014, 0, 0.42, 0.334, IRON)]
     parts += [sph(0.55, 0.14, 0.42, x, 0.18, z, mat, sides=12) for x, z, mat in ((-0.3, 0.1, LINEN), (0.15, 0.02, WOOL), (0.4, 0.12, GREEN))]
     parts += [tube([[0, 0, 0], [0.05, 0.02, 0.05], [0.05, 0.02, 0.15], [0, 0, 0.2]], 0.012, IRON, sx * 0.66, 0.34, -0.1) for sx in (1,)]
@@ -377,6 +390,9 @@ def tub():
 
 def heart():
     parts = [b(0.3, 0.02, 0.2, 0, 0, 0, OAK), *[b(0.3, 0.13, 0.015, 0, 0.02, z, "#5a3a22 r0.7") for z in (-0.0925, 0.0925)], *[b(0.015, 0.13, 0.18, sx * 0.1425, 0.02, 0, "#5a3a22 r0.7") for sx in (-1, 1)], *[b(0.02, 0.152, 0.206, sx * 0.1, 0, 0, IRON) for sx in ()], b(0.26, 0.006, 0.16, 0, 0.02, 0, "#5a1c19 r0.95")]
+    parts += [b(0.03, 0.154, 0.004, x, 0.0, z, IRON) for x in (-0.136, 0.136) for z in (-0.101, 0.101)]
+    parts += [sph(0.01, 0.01, 0.006, x, y, z, "#8d929a r0.4 m0.8", sides=6) for x in (-0.136, 0.136) for z in (-0.104, 0.104) for y in (0.012, 0.072, 0.132)]
+    parts += [tube([[sx * 0.151, 0.1, -0.035], [sx * 0.17, 0.075, -0.03], [sx * 0.17, 0.075, 0.03], [sx * 0.151, 0.1, 0.035]], 0.004, IRON, sides=6) for sx in (-1, 1)]
     return prop(parts, script="rome/tiring_heart", merge=True)
 
 

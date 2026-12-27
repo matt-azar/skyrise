@@ -809,21 +809,21 @@ def stage_rock():
     out = []
     for i, (at, size) in enumerate(lumps):
         ball = bmesh.new()
-        bmesh.ops.create_icosphere(ball, subdivisions=3, radius=1)
+        bmesh.ops.create_icosphere(ball, subdivisions=4, radius=1)
         mesh = bpy.data.meshes.new("rock")
         ball.to_mesh(mesh)
         ball.free()
         one = kit._add("rock", mesh, "#8f897b r0.95", smooth=False)
         for dot in mesh.vertices:
             p = Vector((dot.co.x * size[0], dot.co.z * size[1], dot.co.y * size[2]))
-            p *= 1 + .16 * noise.noise(p * 3.1 + Vector((i, 0, 0))) + .1 * noise.cell(p * 5 + Vector((i, 2, 0)))
+            p *= 1 + .16 * noise.noise(p * 3.1 + Vector((i, 0, 0))) + .09 * noise.noise(p * 7 + Vector((i, 2, 0))) + .035 * noise.noise(p * 19)
             p += Vector(at)
             if p.y > .44 and abs(p.x + .02) < .34 and abs(p.z - .1) < .26:
                 p.y = .47 + .012 * noise.noise(p * 9)
             p.y = max(p.y, 0)
             dot.co = game(*p)
-        modify(one, "DECIMATE", ratio=.45)
-        sharpen(one, 38)
+        modify(one, "DECIMATE", ratio=.6)
+        sharpen(one, 50)
         out.append(one)
     greys = [Vector(kit._linear(c)) for c in ("#6e695e", "#a8a192", "#7f8268")]
     for one in out:

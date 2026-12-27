@@ -67,6 +67,11 @@ def soldiers_tent(kind):
     if kind == "open":
         parts += [hit(0.12, 1.2, 3.0, i * 1.68, 0, 0) for i in (-1, 1)] + [hit(3.4, 2.2, 0.1, 0, 0, -1.5)] + [hit(0.9, 2.0, 0.1, i * 1.22, 0, 1.5) for i in (-1, 1)]
         parts += [b(1.3, 0.012, 2.6, 0.1, 0, 0, HAY), b(1.1, 0.02, 2.2, 0.1, 0, 0, "#4f4433 r1", r=0.008)]
+        # The blanket's stripes and fringe, and straw that has worked out from under it.
+        parts += [b(1.104, 0.004, w, 0.1, 0.017, z, m) for z, w, m in ((-0.92, 0.09, "#7a3a2c r1"), (-0.78, 0.025, "#b09a6a r1"), (0.78, 0.025, "#b09a6a r1"), (0.92, 0.09, "#7a3a2c r1"))]
+        parts += [b(0.008, 0.006, 0.07, -0.43 + 0.035 * i, 0.012, end * 1.13, "#8a7a58 r1", turn=[0, (i * 37 % 13) - 6, 0]) for i in range(31) for end in (-1, 1)]
+        dice = random.Random(17)
+        parts += [b(0.006, 0.004, dice.uniform(0.06, 0.16), 0.1 + dice.choice((-1, 1)) * dice.uniform(0.55, 0.68), 0.011 + 0.004 * (i % 3), dice.uniform(-1.3, 1.3), "#a89058 r1", turn=[0, dice.uniform(0, 180), 0]) for i in range(70)]
         return prop(parts, models=[cloth("tent_open")])
     parts += [hit(3.3, 2.0, 3.0, 0, 0, 0)]
     # Two pairs of sandals and a wet cloak outside
@@ -206,6 +211,7 @@ def blob(rx, rz, seed, mat, h):
     for i in range(27):
         a, q = math.tau * i / 27, i / 3
         w = k[int(q) % 9] * (1 - q % 1) + k[(int(q) + 1) % 9] * (q % 1)
+        w *= 1 + 0.11 * math.sin(5 * a + seed) + 0.07 * math.sin(8 * a + 2 * seed)
         pts.append([rx * w * math.cos(a), rz * w * math.sin(a)])
     m = max(abs(c) for p in pts for c in p)
     # Lying flat: a cut-out turned onto its back about its middle.
@@ -216,7 +222,10 @@ def blob(rx, rz, seed, mat, h):
 
 
 for i, (rx, rz) in enumerate(((1.1, 0.6), (0.6, 0.45), (1.6, 0.9))):
-    PROPS[f"rome_camp_puddle_{i}"] = prop([blob(rx * 1.25, rz * 1.3, i + 3, MUD, 0.006), blob(rx, rz, i + 3, WATER, 0.01)], merge=True)
+    PROPS[f"rome_camp_puddle_{i}"] = prop([blob(rx * 1.25, rz * 1.3, i + 3, MUD, 0.006), blob(rx, rz, i + 3, WATER, 0.01),
+                                      # Stones and clods round the edge, and straw afloat.
+                                      *[sph(dice.uniform(0.04, 0.11), dice.uniform(0.02, 0.05), dice.uniform(0.04, 0.1), rx * 1.05 * dice.uniform(0.95, 1.2) * math.cos(a), -0.008, rz * 1.08 * dice.uniform(0.95, 1.2) * math.sin(a), dice.choice((MUD, "#77685a r0.9", "#4a382a r0.8")), sides=7) for dice in [random.Random(31 + i)] for a in [dice.uniform(0, math.tau) for _ in range(34)]],
+                                      *[b(0.006, 0.003, 0.12, rx * 0.55 * math.cos(k * 2.4), 0.0085, rz * 0.55 * math.sin(k * 2.4), HAY, turn=[0, k * 67, 0]) for k in range(6)]], merge=True)
 
 PROPS["rome_camp_heap_long"] = prop([b(0.72, 0.5, 0.5, -0.6, 0, 0, WOOD), hit(2.2, 1.1, 0.8, 0, 0, 0), rope([-1.3, 0.05, 0.3], [0.2, 1.17, 0.1], -0.1), rope([0.1, 1.17, -0.2], [1.3, 0.05, 0.4], -0.12)], models=[cloth("heap_long")])
 PROPS["rome_camp_heap_square"] = prop([hit(1.1, 0.9, 0.9, 0, 0, 0), rope([-0.78, 0.05, 0.1], [0.0, 0.99, 0.0], -0.1), rope([0.0, 0.98, 0], [0.8, 0.05, 0.2], -0.08)], models=[cloth("heap_square")])
@@ -284,7 +293,31 @@ PROPS["rome_camp_awning"] = prop([*[cyl(0.06, 2.34, x, 0, 1.72, WOOD) for x in (
 # The surgeon, and the horses that nobody sees
 PROPS["rome_camp_surgeon"] = prop([*table(1.45, 0.5, high=0.82), find("bowl_red", 0.57, 0.82, -0.08, scale=1.5), cyl(0.215, 0.004, 0.57, 0.882, -0.08, "#4e2323 r0.1"),
                                   *[tube([[-0.68 + 0.05 * i, 0.855, -0.18], [-0.68 + 0.05 * i, 0.855, 0.02]], 0.026, "#b4a88e r1", sides=8) for i in range(3)]], script="rome/camp_surgeon")
-PROPS["rome_camp_picket"] = prop([*[cyl(0.08, 1.95, x, 0, -0.08, BARK) for x in (-1.32, 1.32)], rope([-1.32, 1.83, -0.03], [1.32, 1.83, -0.03], 0.17, 0.012), hit(2.7, 2.3, 0.12, 0, 0, -0.06), b(0.7, 0.36, 0.42, 0.72, 0, 0.42, HAY, r=0.05, turn=[0, 7, 0]), *[tube([[0.45 + i * 0.27, 0.0, 0.2], [0.45 + i * 0.27, 0.37, 0.22], [0.47 + i * 0.27, 0.37, 0.63], [0.47 + i * 0.27, 0.0, 0.64]], 0.007, ROPE, sides=5) for i in range(2)],
+def bale(x, z, yaw):
+    """Straw pressed into a bale: the core, the cut ends of the stalks all over it and two cords."""
+    dice, turn = random.Random(23), math.radians(yaw)
+    out = [b(0.68, 0.34, 0.4, x, 0.008, z, "#7d6a3e r1", r=0.06, turn=[0, yaw, 0])]
+    def put(u, v):
+        return x + u * math.cos(turn) + v * math.sin(turn), z - u * math.sin(turn) + v * math.cos(turn)
+    for i in range(420):
+        face = dice.choice("tttfffbbb" + "lr")
+        u, y, v = dice.uniform(-0.3, 0.3), dice.uniform(0.04, 0.33), dice.uniform(-0.17, 0.17)
+        if face == "t":
+            y = 0.349
+        elif face in "fb":
+            v = 0.2 if face == "f" else -0.2
+        else:
+            u = 0.345 if face == "r" else -0.345
+        px, pz = put(u, v)
+        lean = dice.uniform(-20, 20)
+        size = (dice.uniform(0.07, 0.15), 0.006, 0.006) if face in "tfb" else (0.012, 0.006, 0.07)
+        out.append(b(*size, px, y - 0.003, pz, dice.choice(("#b79a55 r1", "#9c8246 r1", "#c9ae6a r1", "#86703c r1")), turn=[0, yaw + (lean if face == "t" else 0), lean if face in "fb" else 0]))
+    for u in (-0.17, 0.17):
+        out.append(tube([[px, y, pz] for (px, pz), y in ((put(u, 0.21), 0.01), (put(u, 0.212), 0.35), (put(u, 0.18), 0.362), (put(u, -0.18), 0.362), (put(u, -0.212), 0.35), (put(u, -0.21), 0.01))], 0.006, ROPE, sides=5))
+    return out
+
+
+PROPS["rome_camp_picket"] = prop([*[cyl(0.08, 1.95, x, 0, -0.08, BARK) for x in (-1.32, 1.32)], rope([-1.32, 1.83, -0.03], [1.32, 1.83, -0.03], 0.17, 0.012), hit(2.7, 2.3, 0.12, 0, 0, -0.06), *bale(0.72, 0.42, 7), 
                                   *[b(0.012, 0.012, 0.3, 0.3 + 0.13 * k, 0.004, 0.75 + 0.04 * (k % 3), HAY, turn=[0, k * 50, 0]) for k in range(7)]], models=[cloth("screen"), model("wooden_bucket_01", -0.75, 0, 0.42, 20)], script="rome/camp_horses")
 PROPS["rome_camp_saddles"] = prop([tube([[-0.75, 0.95, 0], [0.75, 0.95, 0]], 0.045, WOOD), *[tube([[x, 0, z], [x, 0.95, 0]], 0.03, WOOD, sides=6) for x in (-0.68, 0.68) for z in (-0.24, 0.24)], hit(1.5, 1.05, 0.4, 0, 0, 0),
                                    # Four-horned saddles over crimson and gray cloths

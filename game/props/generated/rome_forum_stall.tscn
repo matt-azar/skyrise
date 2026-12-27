@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 9ff2fcd19b7479f9cee464c0502cc424 as 6d7807fc6cc81637e035fa3666ca7c11
+; built from f8f985b2dcda801e529f611a6c416869 as 6d7807fc6cc81637e035fa3666ca7c11
 
 [ext_resource type="Material" path="res://art/materials/lib_model_cloth.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/rome_canvas.tres" id="ext_2"]

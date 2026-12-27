@@ -278,6 +278,10 @@ def sandbags(n):
         x, up = (i - (n - 1) / 2) * 0.34, (i * 37 % 11) * 0.11
         parts += [tube([[x, 1.05, 0.03], [x, 5.1, 0.03]], 0.011, ROPE), lathe([[0, 0], [0.09, 0.01], [0.115, 0.16], [0.09, 0.3], [0.03, 0.35], [0.05, 0.39], [0, 0.39]], x, 2.3 + up, 0.08, CANVAS, sides=12), cyl(0.032, 0.34, x, 0.92, 0.03, "#8a5a34 r0.5"),
                   *[tube([[x - 0.05, 1.02, 0.05], [x + 0.05, 1.12, 0.06], [x - 0.05, 1.14, 0.05], [x + 0.05, 1.0, 0.06]], 0.012, ROPE, sides=5)], tube([[x + 0.07 * math.cos(a), 0.78 + 0.1 * math.sin(a), 0.07] for a in [2 * math.pi * k / 14 for k in range(15)]], 0.022, ROPE, sides=5)]
+        # A cord round the throat with its ends hanging, the sack's two seams and a patch.
+        parts += [tube([[x + 0.042 * math.cos(a), 2.648 + up, 0.08 + 0.042 * math.sin(a)] for a in [2 * math.pi * k / 10 for k in range(11)]], 0.008, ROPE, sides=5), tube([[x, 2.648 + up, 0.125], [x + 0.03, 2.6 + up, 0.152], [x + 0.022, 2.53 + up, 0.185]], 0.006, ROPE, sides=5),
+                  *[tube([[x + d * r, 2.3 + up + y, 0.08 + 0.93 * r] for r, y in ((0.091, 0.012), (0.117, 0.16), (0.092, 0.298))], 0.004, "#6e5c40 r1", sides=4) for d in (-0.4, 0.4)],
+                  b(0.06, 0.05, 0.006, x + (0.012 if i % 2 else -0.016), 2.4 + up, 0.193, ["#7d6a4c r1", "#8a3a30 r1", "#4d5a68 r1"][i % 3], turn=[0, 0, 8 * (i % 3) - 8])]
     return [b(n * 0.34 + 0.2, 0.1, 0.1, 0, 1.03, -0.02, PLANK), *[s(0.1, 1.1, 0.1, x * (n * 0.17), 0, -0.04, PLANK) for x in (-1, 1)]] + parts
 
 

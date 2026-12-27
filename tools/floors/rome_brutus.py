@@ -100,6 +100,18 @@ def portico():
     return prop(parts, merge=True)
 
 
+def flag(luck, half_w, half_d, x, z, base, turn, mat):
+    """A flagstone as it was split and then walked round: an uneven edge, and a second, smaller layer on top."""
+    k, a, b_ = 13, luck.uniform(0, 6), luck.uniform(0, 6)
+    ragged = [1 + 0.09 * math.sin(2 * math.tau * q / k + a) + 0.06 * math.sin(3 * math.tau * q / k + b_) + luck.uniform(-0.04, 0.04) for q in range(k)]
+    out = []
+    for share, tall_, lift in ((1.0, 0.038, 0.0), (0.91, 0.02, 0.03)):
+        shape = [[rn(half_w * share * r * math.cos(math.tau * q / k)), rn(half_d * share * r * math.sin(math.tau * q / k) + half_d)] for q, r in enumerate(ragged)]
+        # Laid flat, a cut-out turns round its middle.
+        out.append(prism(shape, tall_, x, base + lift + tall_ / 2 - max(p[1] for p in shape) / 2, z, mat, turn=[90, turn, 0]))
+    return out
+
+
 def flagstones(points, every=0.52, seed=3):
     """Stepping stones along a line of [x, z], from the prop's origin."""
     luck, parts = random.Random(seed), []
@@ -109,11 +121,7 @@ def flagstones(points, every=0.52, seed=3):
             t = (i + 0.5) * every / far
             side = 0.22 if i % 2 else -0.22
             x, z = ax + (bx - ax) * t - (bz - az) / far * side, az + (bz - az) * t + (bx - ax) / far * side
-            r, k = luck.uniform(0.25, 0.33), luck.choice([6, 7, 8])
-            shape = [[rn(r * luck.uniform(0.82, 1.08) * math.cos(math.tau * q / k)), rn(r * luck.uniform(0.82, 1.08) * math.sin(math.tau * q / k) + r)] for q in range(k)]
-            # Laid flat, a cut-out turns round its middle.
-            tall = max(p[1] for p in shape)
-            parts.append(prism(shape, 0.05, x, 0.0 - tall / 2, z, "rome_blocks", turn=[90, luck.randrange(360), 0]))
+            parts += flag(luck, luck.uniform(0.25, 0.33), luck.uniform(0.21, 0.3), x, z, 0.0, luck.randrange(360), "rome_blocks")
     return prop(parts, merge=True)
 
 

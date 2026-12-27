@@ -324,7 +324,12 @@ PROPS["rome_capitol_lectern"] = prop([b(0.5, 0.1, 0.44, 0, 0, 0, MARBLE, r=0.02)
 for _book in ("register", "portents", "record"): # Paper is a scene of its own: a Document is not a solid thing.
     PROPS["rome_capitol_" + _book] = {"scene": f"res://game/props/rome/capitol_{_book}.tscn", "boxes": []}
 PROPS["rome_capitol_rest"] = prop([b(1.66, 1.02, 0.17, 0, 0, -0.045, DARKWOOD, r=0.01), b(1.76, 0.07, 0.08, 0, 1.0, 0.03, WOOD, r=0.015), b(1.76, 0.07, 0.08, 0, -0.05, 0.03, WOOD, r=0.015), *[b(1.56, 0.03, 0.05, 0, y, 0.05, WOOD, r=0.01) for y in (0.42, 0.88)]], script="rome/capitol_rest")
-PROPS["rome_capitol_capsa"] = prop([cyl(0.3, 0.36, 0, 0, 0, "#5a3a22 r0.75", solid=True), cyl(0.31, 0.03, 0, 0.02, 0, BRONZE), cyl(0.31, 0.03, 0, 0.3, 0, BRONZE), *[tube([[0.152 * math.cos(a), 0.05, 0.152 * math.sin(a)], [0.152 * math.cos(a), 0.31, 0.152 * math.sin(a)]], 0.008, DARKWOOD, sides=5) for a in (0.4, 2.7, 4.4)]], script="rome/capitol_capsa")
+PROPS["rome_capitol_capsa"] = prop([cyl(0.3, 0.36, 0, 0, 0, "#5a3a22 r0.75", solid=True), cyl(0.31, 0.03, 0, 0.02, 0, BRONZE), cyl(0.31, 0.03, 0, 0.3, 0, BRONZE), *[tube([[0.152 * math.cos(a), 0.05, 0.152 * math.sin(a)], [0.152 * math.cos(a), 0.31, 0.152 * math.sin(a)]], 0.008, DARKWOOD, sides=5) for a in (0.4, 2.7, 4.4)],
+    # Stitching round the hoops, their studs, a strap with its buckle and a loop to carry it by.
+    *[tube([[0.152 * math.cos(math.tau * i / 24), y, 0.152 * math.sin(math.tau * i / 24)] for i in range(25)], 0.0022, "#c9a870 r0.9", sides=4) for y in (0.012, 0.062, 0.292, 0.342)],
+    *[sph(0.016, 0.016, 0.016, 0.156 * math.cos(math.tau * i / 10), y, 0.156 * math.sin(math.tau * i / 10), GOLD, sides=8) for i in range(10) for y in (0.027, 0.307)],
+    b(0.04, 0.3, 0.008, 0, 0.04, 0.153, DARKWOOD), tube([[-0.024, 0.19, 0.162], [0.024, 0.19, 0.162], [0.024, 0.235, 0.162], [-0.024, 0.235, 0.162], [-0.024, 0.19, 0.162]], 0.005, GOLD, sides=6), cyl(0.006, 0.05, 0, 0.19, 0.163, GOLD),
+    tube([[-0.155, 0.3, 0], [-0.21, 0.27, 0], [-0.222, 0.19, 0], [-0.2, 0.1, 0], [-0.155, 0.07, 0]], 0.011, DARKWOOD, sides=6)], script="rome/capitol_capsa")
 
 
 # --- Portents
