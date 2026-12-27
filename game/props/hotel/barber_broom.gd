@@ -1,6 +1,8 @@
 extends Prop
 ## The broom in the corner, to borrow and put back.
 
+const THINGS := "res://art/models/evening_things/evening_things.glb"
+
 var _broom: Node3D
 var _handle: Interactable
 
@@ -34,6 +36,5 @@ func _make() -> Held:
 
 
 func _build(on: Node3D) -> void:
-	Blocks.add_mesh(on, "Stick", Blocks.cylinder_mesh(Vector3(0.026, 1.25, 0.026), "hotel_walnut"), Vector3(0, 0.76, 0))
-	Blocks.add_mesh(on, "Head", Blocks.rounded_mesh(Vector3(0.34, 0.045, 0.07), 0.015, "hotel_walnut"), Vector3(0, 0.125, 0))
-	Blocks.add_mesh(on, "Bristles", Blocks.box_mesh(Vector3(0.33, 0.1, 0.06), "#2a2018 r1"), Vector3(0, 0.055, 0))
+	Blocks.add_mesh(on, "Stick", Blocks.cylinder_mesh(Vector3(0.026, 1.3, 0.026), "hotel_walnut"), Vector3(0, 0.735, 0))
+	MadeModel.add(on, THINGS, "scrub_head", Vector3(0, 0.005, 0), Vector3.ZERO, 0.85)
