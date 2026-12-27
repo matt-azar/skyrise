@@ -26,7 +26,7 @@ func _ready() -> void:
 		taken.append([book[1], book[2], 0.045])
 	for book: Array in reads:
 		taken.append([book[2], book[3], 0.05])
-	Shelves.fill(self, number, range(Shelves.ROWS.size()), taken)
+	Shelves.fill(self, number, range(Shelves.ROWS.size()), taken).multimesh.mesh = BoundBooks.shelved()
 	for book: Array in reads:
 		var reader := HauntedStudyReader.new()
 		reader.text = book[0]
@@ -44,6 +44,7 @@ func _ready() -> void:
 func _add_slip(book: Array, i: int) -> void:
 	var size := Vector3(0.04, 0.235 + 0.012 * (i % 3), 0.17)
 	var root := Shelves.single(self, book[0], book[3], size, Vector3(book[2], Shelves.ROWS[int(book[1])], Shelves.FRONT + 0.006))
+	(root.get_child(0) as MeshInstance3D).mesh = BoundBooks.shelved()
 	_books.append(root)
 	_home.append(root.position.z)
 	_handles.append(handle("Tilt \"%s\"" % book[0], Vector3(size.x + 0.01, size.y, 0.07), Vector3(0, size.y / 2.0, 0), func(_player: Player) -> void: _touch(i), root))

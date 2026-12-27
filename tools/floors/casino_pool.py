@@ -7,6 +7,7 @@ Heights of the basin count from the floor of 63. LOW, HIGH and LAMPS in pool_wat
 follow the outline here.
 """
 from casino_kit import *
+from made_things import made
 
 PROPS = {}
 TILE, SKY_PAINT, NAVY = "casino_pool_tile", "casino_pool_sky", "#0d2140 r0.3"
@@ -394,7 +395,7 @@ add("music_box", [hit(0.86, 1.4, 0.5, 0, 0, 0), b(0.78, 0.5, 0.42, 0, 0.14, 0, W
     + [b(0.7, 0.012, 0.01, 0, 0.66 + i * 0.026, 0.25, INK) for i in range(8)] + splayed_legs(0.7, 0.36, 0.16) + [prism(arc(0, 0, 0.4, 0, 180, 18), 0.4, 0, 1.22, 0, "#ecdcb6 r0.4"), prism(arc(0, 0, 0.32, 0, 180, 18), 0.41, 0, 1.22, 0, "#ffb060 r0.4 g1.0")], script="casino/pool_music_box")
 add("towels", [hit(0.9, 1.45, 0.42, 0, 0, 0)] + [b(0.03, 1.45, 0.4, x, 0, 0, BAMBOO, r=0.012) for x in (-0.44, 0.44)] + [b(0.86, 0.025, 0.4, 0, y, 0, BAMBOO) for y in (0.1, 0.5, 0.9, 1.42)] + [b(0.86, 1.35, 0.012, 0, 0.1, -0.19, CANVAS_B)]
     + [shaped(("TowelCream", "TowelCoral", "TowelTurquoise")[(k + n) % 3], x, y + 0.025 + k * 0.077, 0.01, (0, 2, -1.5, 1)[k]) for n, (x, y) in enumerate(((-0.2, 0.1), (0.2, 0.1), (-0.2, 0.5), (0.2, 0.5))) for k in range(4)], script="casino/pool_towels")
-add("ice", [hit(0.9, 0.95, 0.6, 0, 0, 0), hit(0.86, 0.6, 0.3, 0, 0.92, -0.13), b(0.86, 0.9, 0.56, 0, 0, 0, "#ecdcb6 r0.35", r=0.05), b(0.9, 0.05, 0.6, 0, 0.9, 0, CHROME, r=0.02), b(0.86, 0.55, 0.3, 0, 0.95, -0.13, "#2fa39b r0.35", r=0.05), b(0.3, 0.3, 0.02, -0.2, 1.08, 0.025, "#bfe6ea r0.1 g0.5"), b(0.7, 0.1, 0.02, 0, 0.72, 0.285, CORAL)], script="casino/pool_ice")
+add("ice", [hit(0.9, 0.95, 0.6, 0, 0, 0), hit(0.86, 0.6, 0.3, 0, 0.92, -0.13), *made("ice_machine", 0, 0, 0, kit="casino_fixtures")], script="casino/pool_ice")
 add("radio", [b(0.24, 0.15, 0.07, 0, 0, 0, "#d8573c r0.35", r=0.02), b(0.11, 0.1, 0.01, -0.045, 0.022, 0.034, "#e6c06a r0.4 m0.6"), tube([[0.09, 0.13, 0], [0.17, 0.42, -0.02]], 0.003, CHROME, sides=5)], script="casino/pool_radio")
 add("prints", [], script="casino/pool_prints")
 add("starlight", [cyl(0.05, 1.9, 0, 0, 0, BRASS, solid=True), cyl(0.24, 0.03, 0, 0, 0, BRASS), starburst(0.2, 0.02, 0, 1.86, 0, "#ffd68a r0.4 g1.6"), starburst(0.2, 0.02, 0, 1.86, 0, "#ffd68a r0.4 g1.6", turn=[0, 90, 0])])

@@ -2,6 +2,7 @@
 import math
 
 from floor_kit import *
+from made_things import lying_barrel
 from haunted.lab import BRASS, IRON, LAB, PAPER, WARM, WOOD, leg
 from haunted.lab_cellar import BRICK, STONE, ellipse, vault
 
@@ -42,12 +43,8 @@ def housing():
 def cask():
     """The Amontillado, on its side in a cradle, end on."""
     r = .82
-    bulge = [[0, 0], [r - .12, 0], [r - .12, .03], [r - .06, .03]] + [[r - .06 + .06 * math.sin(math.pi * i / 8), .03 + 1.5 * i / 8] for i in range(1, 8)] + [[r - .06, 1.53], [r - .12, 1.53], [r - .12, 1.5], [0, 1.5]]
-    p = [lathe(bulge, 0, .99 - .765, 0, "#5a3c20 r0.6", sides=36, turn=[90, 0, 0])]
-    for z in (-.62, -.35, .35, .62):
-        k = r - .055 + .06 * math.sin(math.pi * (z + .75) / 1.5)
-        p.append(lathe([[k - .006, 0], [k + .006, 0], [k + .006, .06], [k - .006, .06]], 0, .99 - .03, z, IRON, sides=36, turn=[90, 0, 0]))
-    p += [b(.1, .012, .02, 0, 1.3, .752, "#3a2414 r0.6")] + [b(.008, 1.36, .004, x, .31, .7355, "#33200f r0.8") for x in (-.36, -.12, .12, .36)]
+    p = lying_barrel(r, 1.53, 0, .99, 0, "z", 7)
+    p += [b(.1, .012, .02, 0, 1.3, .752, "#3a2414 r0.6")]
     for z in (-.5, .5):
         p += [s(1.3, .18, .16, 0, 0, z, WOOD, .01), prism([[-.75, 0], [.75, 0], [.75, .4], [.66, .46]] + [[.66 * math.sin(math.radians(a)), .84 - .78 * math.cos(math.radians(a))] for a in range(50, -51, -10)] + [[-.66, .46], [-.75, .4]], .14, 0, .0, z, WOOD)]
     p += [b(.62, .2, .012, 0, 1.0, .757, "#d8c89a r0.8", .003), b(.58, .16, .006, 0, 1.02, .762, "#2a1810 r0.7", .002)]

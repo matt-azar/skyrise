@@ -7,6 +7,7 @@ east at z 13.6 and north at x -12.8.
 import random
 
 from kit import *
+from made_things import evening
 from shell import dado as shell_dado
 
 MARBLE, CANE, BRASS = "#d8d3c6 r0.18", "#c8a566 r0.8", "#b8923f r0.26 m0.9"
@@ -299,15 +300,13 @@ PROPS = {
     "rest_bar_tab": prop([], script="restaurant/bar/tab"), "rest_bar_last": prop([], script="restaurant/bar/last_stool"),
     "rest_bar_ashtray": prop([lathe([[0, 0], [0.05, 0], [0.062, 0.022], [0.058, 0.026], [0.045, 0.01], [0, 0.007]], 0, 0, 0, PEACOCK.replace("r0.5", "r0.15"), sides=20)], script="restaurant/bar/ashtray"),
     "rest_bar_matches": prop([lathe([[0, 0], [0.034, 0], [0.038, 0.01], [0.028, 0.045], [0.031, 0.05], [0.026, 0.048], [0.02, 0.02], [0, 0.018]], 0, 0, 0, CHINA, sides=16)], script="restaurant/bar/matches"),
-    "rest_bar_saucer": prop([lathe([[0, 0], [0.045, 0], [0.085, 0.018], [0.087, 0.021], [0.05, 0.008], [0, 0.007]], 0, 0, 0, CHINA, sides=24), lathe([[0.078, 0.0172], [0.085, 0.0212]], 0, 0.0004, 0, "#1f6468 r0.35", sides=24)], script="restaurant/bar/saucer"),
+    "rest_bar_saucer": prop(evening("saucer", scale=1.16), script="restaurant/bar/saucer"),
     "rest_bar_barometer": prop([lathe([[0, 0], [0.15, 0], [0.165, 0.012], [0.16, 0.035], [0.135, 0.045], [0.13, 0.03], [0, 0.03]], 0, 0.0, 0.03, WOOD, sides=28, turn=[90, 0, 0]), cyl(0.262, 0.004, 0, 0.0205, 0.047, "#ece2c6 r0.7", turn=[90, 0, 0]),
                                 *[tube(bend([i * 0.1, 0.13, 0.03], [i * 0.17, 0.26, 0.03], [i * 0.05, 0.36, 0.03], [0, 0.46, 0.03]), 0.02, WOOD, sides=7) for i in (-1, 1)], *[tube(bend([i * 0.1, -0.1, 0.03], [i * 0.13, -0.2, 0.03], [0, -0.3, 0.03]), 0.017, WOOD, sides=7) for i in (-1, 1)]], script="restaurant/bar/barometer", merge=True),
     "rest_bar_fern": prop([lathe([[0, 0], [0.17, 0], [0.18, 0.02], [0.05, 0.05], [0.03, 0.12], [0.03, 0.5], [0.06, 0.56], [0.19, 0.6], [0.2, 0.62], [0, 0.625]], 0, 0, 0, GILT, sides=18), lathe([[0, 0], [0.1, 0], [0.16, 0.1], [0.17, 0.2], [0.155, 0.205], [0.14, 0.17], [0, 0.17]], 0, 0.62, 0, PEACOCK.replace("r0.5", "r0.12"), sides=18), hit(0.36, 0.85, 0.36, 0, 0, 0)],
                           models=[model("fern_02", 0, 0.78, 0, scale=0.75, only=["fern_02_b"])], merge=True),
-    "rest_bar_siphon": prop([lathe([[0, 0], [0.044, 0], [0.048, 0.02], [0.048, 0.15], [0.02, 0.2], [0, 0.2]], 0, 0, 0, "#6fa8a0 r0.06 g0.08", sides=16), lathe([[0.0485, 0.05], [0.0485, 0.11]], 0, 0, 0, "#e9dfc2 r0.9", sides=16), lathe([[0, 0], [0.022, 0], [0.024, 0.04], [0.012, 0.07], [0, 0.072]], 0, 0.195, 0, SILVER, sides=14),
-                             tube(bend([0, 0.24, 0.01], [0, 0.252, 0.05], [0, 0.24, 0.082], [0, 0.22, 0.086], steps=4), 0.0055, SILVER, sides=7), tube(bend([0, 0.262, 0], [0, 0.28, -0.03], [0, 0.235, -0.066], steps=4), 0.005, SILVER, sides=6)], merge=True, script="hotel/bar_siphon"),
-    "rest_bar_coffee": prop([lathe([[0, 0], [0.03, 0], [0.065, 0.009], [0.066, 0.012], [0.03, 0.006], [0, 0.006]], 0, 0, 0, CHINA, sides=20), lathe([[0, 0], [0.02, 0], [0.034, 0.03], [0.037, 0.052], [0.035, 0.052], [0.031, 0.03], [0, 0.01]], 0, 0.006, 0, CHINA, sides=18), lathe([[0.0368, 0.044], [0.0374, 0.05]], 0, 0.006, 0, "#1f6468 r0.35", sides=18),
-                             tube([[0.034, 0.045, 0], [0.055, 0.045, 0], [0.056, 0.025, 0], [0.032, 0.02, 0]], 0.003, CHINA, sides=5), tube([[-0.05, 0.013, 0.03], [0.02, 0.013, 0.045]], 0.0018, SILVER, sides=5), sph(0.014, 0.004, 0.02, 0.026, 0.0115, 0.046, SILVER, sides=8)], script="restaurant/bar/coffee"),
+    "rest_bar_siphon": prop(evening("siphon", scale=0.84), merge=True, script="hotel/bar_siphon"),
+    "rest_bar_coffee": prop([*evening("saucer", scale=0.88), *evening("cup", 0, 0.006, 0, -20, 0.9), tube([[-0.052, 0.0135, 0.036], [0.02, 0.0125, 0.051]], 0.0018, SILVER, sides=5), sph(0.014, 0.004, 0.02, 0.026, 0.0115, 0.052, SILVER, sides=8)], script="restaurant/bar/coffee"),
     "rest_bar_dado_low": low_dado(2.06), "rest_bar_dado_70": shell_dado(0.72),
     "rest_bar_green": prop([], script="restaurant/bar/green_hour"),
 }

@@ -2,6 +2,7 @@ extends Prop
 ## A bowl of lemons, for the oysters.
 
 const COUNT := 7
+const MODEL := "res://art/models/pier_food_things/pier_food_things.glb"
 
 var left := COUNT
 
@@ -32,17 +33,20 @@ func _take(player: Player) -> void:
 	_show()
 	var lemon := Held.new("lemon", "Lemon", Vector3(0.09, 0.07, 0.07))
 	lemon.mass = 0.18
-	var shape := MeshInstance3D.new()
-	shape.mesh = _lemon()
-	shape.position.y = 0.032
-	lemon.add_child(shape)
+	_lemon(lemon, Vector3(0, 0.032, 0))
 	lemon.verb = "Smell"
 	lemon.on_use = func(_by: Player) -> void: Captions.say(lemon, "The lemon smells fresh.")
 	hands.take(lemon)
 
 
-func _lemon() -> ArrayMesh:
-	return Shapes.lathe(PackedVector2Array([Vector2(0, -0.046), Vector2(0.006, -0.043), Vector2(0.018, -0.032), Vector2(0.03, -0.012), Vector2(0.031, 0.008), Vector2(0.022, 0.027), Vector2(0.01, 0.037), Vector2(0.007, 0.044), Vector2(0, 0.047)]), Blocks.material("#e9c630 r0.45"), 14)
+## A lemon lying along X, with its middle at `at`.
+func _lemon(parent: Node3D, at: Vector3, turn := 0.0) -> void:
+	var middle := Node3D.new()
+	middle.position = at
+	middle.rotation = Vector3(turn * 0.7, turn, 0.2)
+	parent.add_child(middle)
+	for piece: Node in MadeModel.add(middle, MODEL, "lemon").get_children():
+		(piece as MeshInstance3D).material_override = Blocks.material("#e6bd22 r0.42")
 
 
 func _show() -> void:
@@ -50,7 +54,7 @@ func _show() -> void:
 		old.queue_free()
 	for i: int in left:
 		var at := Vector3(0, 0.082, 0) if i == 6 else Vector3(cos(i * 1.047) * 0.058, 0.052, sin(i * 1.047) * 0.058)
-		part(_lemon(), at, _bowl).rotation = Vector3(1.45, i * 1.9, 0.2)
+		_lemon(_bowl, at, i * 1.9)
 
 
 func capture() -> Dictionary:

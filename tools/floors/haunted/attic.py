@@ -2,6 +2,7 @@
 import math
 
 from floor_kit import *
+from made_things import parcel
 from haunted._attic_parts import *
 
 ATTIC = 3
@@ -225,7 +226,7 @@ def crates():
 
 
 def carton(w, h, d):
-    return [s(w, h, d, 0, 0, 0, "#8a7252 r0.95"), b(w + 0.01, 0.05, d + 0.01, 0, h - 0.05, 0, "#7a6448 r0.95"), tube([[-w / 2 - 0.006, h + 0.002, 0], [w / 2 + 0.006, h + 0.002, 0]], 0.004, "#c8b890 r0.9"), tube([[0, h + 0.003, -d / 2 - 0.006], [0, h + 0.003, d / 2 + 0.006]], 0.004, "#c8b890 r0.9")]
+    return [hit(w, h, d, 0, 0, 0), *parcel(w, h, d, 0, 0, 0)]
 
 
 PROPS = {

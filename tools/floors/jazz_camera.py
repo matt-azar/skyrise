@@ -5,6 +5,7 @@ cardboard folders within the hour. Scripts are in game/props/jazz_club/camera/, 
 from tools/jazz_club/camera_*.py. The prints are kept by LullCameraAlbum (`camera_basket`).
 """
 from jazz_kit import *
+from made_things import carton
 
 S = "jazz_club/camera/"
 OAK, CHERRY, TIN, ENAMEL = "#8a5a34 r0.5", "#5e2f1e r0.38", "#1b1a1d r0.45", "#e9ece8 r0.3"
@@ -98,7 +99,7 @@ def finishing():
     parts = table(2.1, 0.62, 0.78, drawers=3, shelf=0.22)
     for i in range(4): # Card stock, a box of folders and a roll of tissue.
         parts.append(b(0.5, 0.05, 0.36, -0.6, 0.245 + i * 0.053, 0, ["#18203f r0.8", CARD, "#18203f r0.8", "#8f7a52 r0.9"][i], r=0.004, turn=[0, i * 2 - 3, 0]))
-    parts += [b(0.36, 0.24, 0.34, 0.1, 0.245, 0, "#8f7a52 r0.9", r=0.005), b(0.34, 0.002, 0.004, 0.1, 0.42, 0.171, INK), cyl(0.12, 0.6, 0.65, 0.0, 0.02, "#d9d2be r0.9", turn=[0, 0, 90])]
+    parts += [*carton(0.36, 0.24, 0.34, 0.1, 0.245, 0), cyl(0.12, 0.6, 0.65, 0.0, 0.02, "#d9d2be r0.9", turn=[0, 0, 90])]
     parts[-1]["at"][1] = 0.02
     # The wire basket's tray, brushes in a jar and a steel rule.
     parts += [b(0.012, 0.004, 0.3, -0.27, 0.78, 0.0, NICKEL, turn=[0, 8, 0])]

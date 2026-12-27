@@ -15,21 +15,11 @@ func _ready() -> void:
 	var still := pivot(Vector3.ZERO)
 	for i: int in 3:
 		var turn := TAU * i / 3.0 + 0.5
-		tube([Vector3(0, 1.2, 0), Vector3(sin(turn) * 0.32, 0, cos(turn) * 0.32)], 0.014, "walnut", still)
-	cylinder(0.05, 0.08, Vector3(0, 1.23, 0), BRASS, still)
-	rounded(Vector3(0.24, 0.19, 0.16), 0.02, Vector3(0, 1.4, 0), "#ecdcb6 r0.4", still)
-	rounded(Vector3(0.246, 0.05, 0.166), 0.01, Vector3(0, 1.34, 0), "#5a2a18 r0.6", still)
-	for i: int in 3:
-		box(Vector3(0.13 - i * 0.015, 0.13 - i * 0.015, 0.025), Vector3(0, 1.42, -0.09 - i * 0.028), INK, still)
-	cylinder(0.042, 0.05, Vector3(0, 1.42, -0.185), "chrome", still).rotation.x = PI / 2.0
-	cylinder(0.03, 0.052, Vector3(0, 1.42, -0.186), "#0a1420 r0.05", still).rotation.x = PI / 2.0
-	tube([Vector3(0.12, 1.42, 0), Vector3(0.21, 1.46, 0), Vector3(0.21, 1.6, 0)], 0.009, "chrome", still)
-	var dish := lathe([Vector2(0.015, 0), Vector2(0.09, 0.05), Vector2(0.094, 0.054), Vector2(0, 0.012)], Vector3(0.21, 1.62, 0.0), "#d9d2c0 r0.25 m0.3", still)
-	dish.rotation.x = -PI / 2.0
-	box(Vector3(0.05, 0.03, 0.01), Vector3(0, 1.45, 0.082), INK, still)
+		tube([Vector3(0, 1.27, 0), Vector3(sin(turn) * 0.32, 0, cos(turn) * 0.32)], 0.014, "walnut", still)
 	merge_parts(still)
+	MadeModel.add(self, "res://art/models/evening_things/evening_things.glb", "chapel_camera", Vector3(0, 1.42, 0))
 	Blocks.add_shape(self, "Legs", Vector3(0.3, 1.5, 0.3), Vector3(0, 0.75, 0))
-	_flash = ball(0.03, Vector3(0.21, 1.62, -0.03), "#e8f0ff r0.2")
+	_flash = ball(0.03, Vector3(0.21, 1.62, -0.012), "#e8f0ff r0.2")
 	_station = station("Take a photograph", "[Space]  Take the picture      [W] [S]  Closer, farther      [Esc]  Step back", Vector3(0.3, 0.3, 0.12), Vector3(0, 1.42, 0.18), LENS, LENS + Vector3(0, -0.075, -1))
 	_station.field_of_view = 36.0
 	_station.began.connect(func() -> void: hide())

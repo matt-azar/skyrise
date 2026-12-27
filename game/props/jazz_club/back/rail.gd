@@ -12,12 +12,13 @@ const JACKETS: Array[Dictionary] = [
 	{"name": "", "said": "There is no name in the collar. It fits you."},
 ]
 const GOWNS: Array[Dictionary] = [
-	{"name": "the copper lamé", "paint": "#b56a42 r0.3 m0.7", "said": "Copper lamé. It is heavy."},
-	{"name": "the coral silk", "paint": "#d9694f r0.45", "said": "Coral silk. A safety pin holds the left strap."},
-	{"name": "the ivory satin", "paint": "#e6dabd r0.3", "said": "Ivory satin with glass beads."},
-	{"name": "the black crepe", "paint": "#131117 r0.8", "said": "Black crepe with wide straps."},
-	{"name": "the blue velvet", "paint": "jazz_velvet_loose", "said": "Blue velvet. The cleaner’s ticket is still on it."},
+	{"name": "the copper lamé", "dress": "evening_copper", "said": "Copper lamé. It is heavy."},
+	{"name": "the coral silk", "dress": "evening_coral", "said": "Coral silk. A safety pin holds the left strap."},
+	{"name": "the ivory satin", "dress": "evening_ivory", "said": "Ivory satin with glass beads."},
+	{"name": "the black crepe", "dress": "evening_black", "said": "Black crepe with wide straps."},
+	{"name": "the blue velvet", "dress": "evening_blue", "said": "Blue velvet. The cleaner’s ticket is still on it."},
 ]
+const DRESSES := "res://art/models/evening_gowns/evening_gowns.glb" # From tools/assets/evening_things.py.
 
 @export_enum("jackets", "gowns") var style := "jackets"
 @export var length := 1.6
@@ -47,7 +48,7 @@ func _ready() -> void:
 		if style == "jackets":
 			_jacket(one, String(clothes[i].name))
 		else:
-			_gown(one, String(clothes[i].paint), i)
+			_gown(one, i)
 		_hung.append(one)
 		_handles.append(handle("", Vector3(0.16, 0.95 if style == "jackets" else 1.3, 0.46), Vector3(0, -0.52 if style == "jackets" else -0.7, 0), _use.bind(i), one))
 		await FloorManager.breathe(self)
@@ -119,24 +120,10 @@ func _jacket(on: Node3D, whose: String) -> void:
 		words(whose.replace("’s", ""), 0.03, Vector3(0, -0.028, -0.05), Color("2a2f4a"), "hand", cloth)
 
 
-func _gown(on: Node3D, paint: String, i: int) -> void:
+func _gown(on: Node3D, i: int) -> void:
 	var cloth := pivot(Vector3.ZERO, on)
 	cloth.rotation.y = PI / 2.0
-	var made := BowlingAssembly.new()
-	made.tube([Vector3(0, -0.05, 0), Vector3(0, -0.01, 0), Vector3(0.016, 0.012, 0), Vector3(0, 0.024, 0), Vector3(-0.014, 0.012, 0)], 0.0028, "#c9c8c4 r0.25 m1", 5)
-	made.tube([Vector3(-0.16, -0.09, 0), Vector3(0, -0.05, 0), Vector3(0.16, -0.09, 0)], 0.012, "#e6c9c0 r0.8", 6)
-	for side: float in [-1.0, 1.0]:
-		made.tube([Vector3(side * 0.09, -0.07, 0.0), Vector3(side * 0.1, -0.2, 0.045)], 0.006 if i != 3 else 0.03, paint if paint.begins_with("#") else "#18203f r0.8", 6)
-	if i == 0: # A copper belt, and beads on the ivory.
-		made.lathe([Vector2(0.128, 0), Vector2(0.13, 0.02), Vector2(0.126, 0.04)], Vector3(0, -0.52, 0), "#8f4e2e r0.25 m0.9")
-	elif i == 2:
-		for n: int in 26:
-			var a := TAU * n / 26.0
-			made.ball(Vector3.ONE * 0.012, Vector3(sin(a) * 0.172, -0.24 - 0.02 * cos(a * 2.0), cos(a) * 0.088), "#f4efe2 r0.15", Vector3.ZERO, 6)
-	elif i == 4:
-		made.box(Vector3(0.05, 0.03, 0.001), Vector3(0.08, -0.03, 0.03), "#e9dfc4 r0.9", Vector3(0, 0, -14))
-	put(made, cloth)
-	part(LullBackCloth.skirt([Vector2(0.24, -1.42), Vector2(0.21, -1.1), Vector2(0.185, -0.82), Vector2(0.17, -0.66), Vector2(0.122, -0.5), Vector2(0.15, -0.34), Vector2(0.158, -0.24), Vector2(0.14, -0.21)], Vector2(1, 0.5), 9, 0.2, Blocks.material(paint)), Vector3.ZERO, cloth)
+	MadeModel.add(cloth, DRESSES, String(GOWNS[i].dress))
 	if i == 4:
 		words("No. 212", 0.016, Vector3(0.08, -0.03, 0.032), Color("2a2f4a"), "hand", cloth).rotation.z = deg_to_rad(-14)
 

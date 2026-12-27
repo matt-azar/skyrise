@@ -41,10 +41,11 @@ func _ready() -> void:
 	move_child(unseen, 0)
 	add_to_group(FloorManager.PERSIST)
 	add_to_group(GROUP)
-	Shelves.fill(leaf, 116, range(6), [[int(KEY_AT.y), KEY_AT.x, 0.05]])
-	Shelves.fill(self, 117, [6, 7, 8], []) # These stay where they are.
+	Shelves.fill(leaf, 116, range(6), [[int(KEY_AT.y), KEY_AT.x, 0.05]]).multimesh.mesh = BoundBooks.shelved()
+	Shelves.fill(self, 117, [6, 7, 8], []).multimesh.mesh = BoundBooks.shelved() # These stay where they are.
 	var size := Vector3(0.042, 0.24, 0.17)
 	_book = Shelves.single(leaf, KEY, "#8a6a3e", size, Vector3(KEY_AT.x, Shelves.ROWS[int(KEY_AT.y)], Shelves.FRONT + 0.03))
+	(_book.get_child(0) as MeshInstance3D).mesh = BoundBooks.shelved()
 	Blocks.add_mesh(_book, "Worn", Blocks.rounded_mesh(Vector3(0.036, 0.02, 0.012), 0.005, "#c9b080 r0.9"), Vector3(0, size.y - 0.006, -0.008))
 	_handle = Interactable.new()
 	_handle.prompt = "Pull \"%s\"" % KEY

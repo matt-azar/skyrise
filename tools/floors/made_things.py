@@ -7,7 +7,7 @@ import json
 import math
 from pathlib import Path
 
-from floor_kit import b
+from floor_kit import b, tube
 
 MODELS = {}  # Each kit's named things: the nodes of one thing, and the lowest and highest point of each.
 
@@ -93,15 +93,23 @@ def file_box(w, h, d, x, y, z, yaw=0, tone="tan"):
 
 
 def standing_book(w, h, d, x, y, z, cover="brown", look="bands", yaw=0):
-    """A closed book with its spine to +Z. `look` is bands, plain or lying, and a lying book is w long."""
+    """A closed book with its spine to +Z. `look` is bands, plain or lying, and a lying book is w long.
+    x and z are its middle."""
+    if look == "lying": # The lying ones begin at their own origin.
+        x, z = x - w / 2 * math.cos(math.radians(yaw)), z + w / 2 * math.sin(math.radians(yaw))
     return stored(f"book_{cover}_{look}", w, h, d, x, y, z, yaw)
 
 
 _CLOTHS = {"brown": "4a3022", "green": "1f3f33", "red": "6a231b", "blue": "26374c", "buff": "8f7c54", "gray": "5c6061"}
 
 
+_BINDINGS = {"book_red": "red", "book_green": "green", "book_tan": "buff"} # Materials in art/materials
+
+
 def nearest_cover(paint):
     """The binding most like a paint such as "#8a2a20 r0.6"."""
+    if paint in _BINDINGS:
+        return _BINDINGS[paint]
     parts = lambda hexed: [int(hexed[i:i + 2], 16) for i in (0, 2, 4)]
     aim = parts(paint.lstrip("#"))
     far = lambda name: sum(((a - c) - sum(aim) / 6 + sum(parts(_CLOTHS[name])) / 6) ** 2 + (a - c) ** 2 / 4 for a, c in zip(aim, parts(_CLOTHS[name])))
@@ -135,3 +143,84 @@ def bent(points, steps=4):
 def fair(outline, steps=4):
     """An outline for `lathe` with its curves eased, where a round thing is seen from close by."""
     return [[max(0, p[0]), p[1]] for p in bent([[r, y, 0] for r, y in outline], steps)]
+
+
+def bound(parts, yaw=0, only=None):
+    """Puts bound books where a list of boxes has plain blocks for them, and leaves the rest. Spines face +Z, or as
+    `yaw` turns them. Strips that marked a block's title are dropped. `only(part)` can leave blocks out."""
+    kept, books, rooms = [], [], []
+    for part in parts:
+        w, h, d = part["size"]
+        turn = part.get("turn") or [0, 0, 0]
+        plain = part.get("shape", "box") == "box" and not part.get("solid", True) and (part["material"].startswith("#") or part["material"] in _BINDINGS) and " g" not in part["material"] and (only is None or only(part))
+        standing = plain and .1 <= h <= .42 and min(w, d) <= .085 and .07 <= max(w, d) <= .3 and min(w, d) >= .008
+        lying = plain and .008 <= h <= .085 and .1 <= w <= .42 and .1 <= d <= .42
+        if not (standing or lying):
+            kept.append(part)
+            continue
+        x, y, z = part["at"]
+        cover = nearest_cover(part["material"].split()[0])
+        look = "lying" if lying else ("bands", "bands", "plain")[len(books) % 3]
+        if lying:
+            made_ = standing_book(max(w, d), h, min(w, d), x, y, z, cover, look, turn[1] + (90 if d > w else 0))
+        else:
+            sides = w > d # Thin from front to back: it stands with its spine to the side.
+            made_ = standing_book(min(w, d), h, max(w, d), x, y, z, cover, look, turn[1] + (90 if sides and not yaw else yaw))
+            if turn[0] or turn[2]:
+                for one in made_: # Boxes lean about their middles, as models do.
+                    one["turn"] = [turn[0], (one.get("turn") or [0, 0, 0])[1], turn[2]]
+        rooms.append((x - w / 2 - .008, x + w / 2 + .008, y - .004, y + h + .004, z - d / 2 - .008, z + d / 2 + .008))
+        books += made_
+    inside = lambda q: any(r[0] <= q["at"][0] - q["size"][0] / 2 and q["at"][0] + q["size"][0] / 2 <= r[1] and r[2] <= q["at"][1] and q["at"][1] + q["size"][1] <= r[3] and r[4] <= q["at"][2] - q["size"][2] / 2 and q["at"][2] + q["size"][2] / 2 <= r[5] for r in rooms)
+    return [q for q in kept if q.get("solid") or q["material"] == "none" or not inside(q)] + books
+
+
+# --- Things from tools/assets/evening_things.py
+
+EVENING = "evening_things"
+
+
+def turned_thing(name, w, h, d, x, y, z, turn, kit=EVENING):
+    """A thing stretched to w by h by d and turned about its middle, as a box is. Its foot was at x, y, z before the turn."""
+    parts = stored(name, w, h, d, x, y, z, kit=kit)
+    for part in parts:
+        part["size"][1] = round(h, 5) # All parts turn about one place.
+        part["turn"] = list(turn)
+    return parts
+
+
+def oak_barrel(r, high, x=0, y=0, z=0, yaw=0, open_top=False):
+    """A barrel on its foot, r at its widest."""
+    return stored("barrel_open" if open_top else "barrel", 2 * r, high, 2 * r, x, y, z, yaw, kit=EVENING)
+
+
+def lying_barrel(r, long, x, y, z, along="z", roll=0):
+    """A barrel on its side with its middle at x, y, z, along x or z."""
+    return turned_thing("barrel", 2 * r, long, 2 * r, x, y - long / 2, z, [90, 0, roll] if along == "z" else [roll, 0, 90])
+
+
+def evening(name, x=0, y=0, z=0, yaw=0, scale=1.0, tip=None):
+    return made(name, x, y, z, yaw, scale, tip, kit=EVENING)
+
+
+def umbrella(color, x, y, z, yaw=0, lean=0, scale=1.0):
+    """A furled umbrella (black, green or red) standing on its tip at x, y, z, 0.91 high. Its handle hooks toward `yaw`."""
+    scene = f"res://art/models/basement_umbrella_{color}/basement_umbrella_{color}.gltf"
+    tall, half = .1 * scale, .44 * scale
+    a, c = math.radians(yaw), math.radians(lean)
+    at = [x - math.sin(c) * half * math.cos(a), y + math.cos(c) * half - tall / 2, z + math.sin(c) * half * math.sin(a)]
+    cloth = [{**b(tall, tall, tall, *at, "none", turn=[0, yaw, 90 + lean], shape="model", scene=scene, only=f"basement_umbrella_{color}"), "size": [round(tall, 5)] * 3}]
+
+    def way(t, side=0.0):
+        """A point `t` along the shaft of the model, `side` toward the open end of its hook."""
+        t, side = (t + .44) * scale, side * scale
+        return [x - math.sin(c) * t * math.cos(a) + side * math.sin(a), y + math.cos(c) * t, z + math.sin(c) * t * math.sin(a) + side * math.cos(a)]
+
+    hook = [way(*p) for p in ((.28,), (.4,), (.432, .006), (.452, .024), (.458, .045), (.45, .068), (.428, .08), (.4, .082))]
+    return cloth + [tube([way(-.44), way(-.34)], .007 * scale, "#8b8d90 r0.35 m0.9", sides=6), tube([way(.22), way(.3)], .007 * scale, "#8b8d90 r0.35 m0.9", sides=6),
+                    tube(hook, .011 * scale, "#4a2c18 r0.4", sides=8)]
+
+
+def pillow(w, h, d, x, y, z, yaw=0):
+    """A slept-on pillow with its underside at y."""
+    return stored("Pillow", w, h, d, x, y + h / 2, z, yaw, kit="haunted_cushions")

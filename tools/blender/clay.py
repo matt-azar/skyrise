@@ -113,7 +113,7 @@ def pack(folder, nodes, description, maker):
 def sheet_of(nodes, out, columns=6, size=300):
     """Draws every thing alone, on one picture."""
     from PIL import Image, ImageDraw
-    every = [t for things in nodes.values() for t in things]
+    every = [t for t in bpy.context.scene.objects if t.type == "MESH"]
     shots = []
     for name, things in nodes.items():
         for t in every:

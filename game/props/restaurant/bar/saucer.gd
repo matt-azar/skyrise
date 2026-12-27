@@ -19,7 +19,7 @@ func _ready() -> void:
 	_jug = pivot(Vector3(0.19, 0, -0.03))
 	lathe([Vector2(0, 0), Vector2(0.034, 0), Vector2(0.044, 0.03), Vector2(0.036, 0.075), Vector2(0.04, 0.095), Vector2(0.036, 0.095), Vector2(0.032, 0.075), Vector2(0, 0.07)], Vector3.ZERO, RestDish.PLATE, _jug)
 	lathe([Vector2(0.0442, 0.027), Vector2(0.0442, 0.033)], Vector3.ZERO, RestDish.RIM, _jug)
-	tube([Vector3(0.036, 0.085, 0), Vector3(0.062, 0.08, 0), Vector3(0.066, 0.05, 0), Vector3(0.042, 0.025, 0)], 0.0045, RestDish.PLATE, _jug)
+	tube([Vector3(0.036, 0.085, 0), Vector3(0.049, 0.0865, 0), Vector3(0.059, 0.082, 0), Vector3(0.0645, 0.073, 0), Vector3(0.066, 0.061, 0), Vector3(0.063, 0.048, 0), Vector3(0.056, 0.036, 0), Vector3(0.048, 0.028, 0), Vector3(0.041, 0.025, 0)], 0.0045, RestDish.PLATE, _jug)
 	_prints = pivot(Vector3.ZERO)
 	for i: int in 5: # Milky paws, leaving toward the bar.
 		var paw := pivot(Vector3(-0.13 - i * 0.075, 0.001, -0.05 - i * 0.055 + (0.025 if i % 2 == 0 else -0.025)), _prints)

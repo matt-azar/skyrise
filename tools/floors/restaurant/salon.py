@@ -1,5 +1,6 @@
 """The private salon, with its table for thirteen, and the winter garden behind it."""
 from kit import *
+from made_things import stored
 from shell import chair, dado
 
 CANE, GREEN_IRON = "subway_rattan", "#1f4a48 r0.45 m0.45"
@@ -29,10 +30,7 @@ def ripple(x0, x1, z, n, deep):
 def long_table():
     """The table for thirteen, 4.2 by 1.2, with everything that is laid on it."""
     w, d = 4.2, 1.2
-    a, c = w / 2 - 0.02, d / 2 - 0.02
-    # The cloth falls in soft folds all the way round.
-    edge = ripple(-a + 0.05, a - 0.05, c, 22, 0.011) + [[x, z] for z, x in ripple(c - 0.05, -c + 0.05, a, 6, 0.011)] + [[-x, -z] for x, z in ripple(-a + 0.05, a - 0.05, c, 22, 0.011)] + [[-x, -z] for z, x in ripple(c - 0.05, -c + 0.05, a, 6, 0.011)]
-    parts = [raised(edge, 0.7, 0, 0.035, 0, LINEN), b(w, 0.035, d, 0, 0.73, 0, LINEN, r=0.015), hit(w - 0.24, 0.76, d - 0.24, 0, 0, 0)]
+    parts = [*stored("cloth_banquet", w + 0.06, 0.765, d + 0.06, 0, 0, 0, kit="evening_things"), hit(w - 0.24, 0.76, d - 0.24, 0, 0, 0)]
     parts += [b(3.4, 0.003, 0.3, 0, 0.7645, 0, VELVET_), b(3.4, 0.0035, 0.012, 0, 0.7645, 0.15, GILT), b(3.4, 0.0035, 0.012, 0, 0.7645, -0.15, GILT)]
 
     def lay(x, z, facing, full=True):

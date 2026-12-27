@@ -462,6 +462,9 @@
     "res://art/models/creeper/creeper.gltf"
   ],
   "restaurant": [
+    "res://art/models/evening_things/evening_things.glb",
+    "res://art/models/pier_food_things/pier_food_things.glb",
+    "res://art/models/food_ham_cut/food_ham_cut.gltf",
     "res://art/models/tap/tap.glb",
     "res://art/materials/metal.tres",
     "res://art/fonts/serif_italic.ttf",
@@ -1431,6 +1434,9 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "hotel": [
+    "res://art/models/evening_things/evening_things.glb",
+    "res://art/models/store_things/store_things.glb",
+    "res://art/models/basement_umbrella_green/basement_umbrella_green.gltf",
     "res://art/models/tap/tap.glb",
     "res://art/materials/metal.tres",
     "res://art/textures/hotel_phones/plate.png",
@@ -2995,6 +3001,10 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "casino": [
+    "res://art/models/evening_things/evening_things.glb",
+    "res://art/models/store_things/store_things.glb",
+    "res://art/models/casino_fixtures/casino_fixtures.glb",
+    "res://art/models/casino_mermaid/casino_mermaid.glb",
     "res://art/models/casino_things/casino_things.gltf",
     "res://art/materials/metal.tres",
     "res://art/textures/casino_back/money.jpg",
@@ -3152,6 +3162,9 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "haunted_house": [
+    "res://art/models/evening_gowns/evening_gowns.glb",
+    "res://art/models/evening_things/evening_things.glb",
+    "res://art/models/casino_things/casino_things.gltf",
     "res://art/models/tap/tap.glb",
     "res://game/props/generated/haunted_corridor_rooms_cabin.tscn",
     "res://game/props/generated/haunted_corridor_rooms_child.tscn",
@@ -4201,6 +4214,9 @@
     "res://art/models/moon_hamper/moon_hamper.gltf"
   ],
   "jazz_club": [
+    "res://art/models/evening_gowns/evening_gowns.glb",
+    "res://art/models/costume_oxford/costume_oxford.gltf",
+    "res://art/models/evening_things/evening_things.glb",
     "res://art/models/tap/tap.glb",
     "res://art/models/jazz_band_bass/bass.glb",
     "res://art/models/jazz_band_clarinet/clarinet.glb",

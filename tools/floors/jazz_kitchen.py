@@ -5,6 +5,7 @@ rope lift are to the north, and the pass is beside the swinging doors to the hal
 Scripts are in game/props/jazz_club/kitchen/. Everything stands at [x, z] in the club's own plan.
 """
 from jazz_kit import *
+from made_things import carton, evening
 
 GREEN_TILE, CREAM_TILE, OILCLOTH = "jazz_kitchen_tile_green", "jazz_kitchen_tile_cream", "jazz_kitchen_oilcloth"
 ENAMEL, SAGE, CAST, TIN = "#e9e0c8 r0.16", "#cfd6b8 r0.5", "#1b1a1b r0.5 m0.5", "#b9bab4 r0.35 m0.85"
@@ -170,7 +171,7 @@ def lift():
 
 def bench():
     p = [hit(1.5, 0.9, 0.5, 0, 0, 0), b(1.5, 0.045, 0.5, 0, 0.855, 0, MAPLE, r=0.008), b(1.46, 0.08, 0.03, 0, 0.775, 0.22, SAGE), b(1.46, 0.03, 0.44, 0, 0.2, 0, SAGE)] + [b(0.06, 0.855, 0.06, x, 0, z, SAGE, r=0.008) for x in (-0.72, 0.72) for z in (-0.22, 0.22)]
-    p += [b(0.4, 0.25, 0.32, -0.45, 0.23, 0, "#a88452 r0.85", r=0.01)]
+    p += carton(0.4, 0.25, 0.32, -0.45, 0.23, 0)
     p += [shaped("food_potatoes", -0.45, 0.42, 0, scale=1.05, file="food_potatoes")]
     p += [lathe([[0, 0], [0.13, 0], [0.135, 0.3], [0.14, 0.31], [0.14, 0.33], [0, 0.34]], 0.08, 0.23, 0, "#c23a28 r0.35 m0.2"), b(0.16, 0.09, 0.004, 0.08, 0.35, 0.137, "#f0e4c4 r0.6"), lathe([[0, 0], [0.12, 0], [0.16, 0.12], [0.16, 0.22], [0.15, 0.24], [0.14, 0.24], [0.14, 0.13], [0, 0.02]], 0.48, 0.23, 0, NAVY_ENAMEL)]
     return prop(p)
