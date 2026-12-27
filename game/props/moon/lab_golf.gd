@@ -7,7 +7,8 @@ const TEE := Vector3(0.32, 0.075, -0.1)
 const FASTEST := 20.0 # Meters a second off the club, which goes 247 meters.
 const LONGEST_BACK := 2.1 # Radians that the club goes back.
 const DOWN_SECONDS := 0.42
-const SNAP := 0.13 # How long before the ball the second press counts.
+const BACK_SECONDS := 2.2 # From the ball to the top of the backswing.
+const SNAP := 0.16 # How long before the ball the second press counts.
 const THEO := 214.0
 const PINS: Array[Vector2] = [Vector2(36, -82), Vector2(56, -124), Vector2(-4, -226)]
 const BOUNCE := 0.52
@@ -49,6 +50,9 @@ var _line: MeshInstance3D
 var _balls: MultiMeshInstance3D
 var _dust: CPUParticles3D
 var _sign: Label3D
+var _near_sign: Label3D
+var _lamps: MultiMeshInstance3D
+var _said := ""
 var _near: Interactable
 var _near_which := -1
 var _wait := 0.0
@@ -57,8 +61,9 @@ var _wait := 0.0
 func _ready() -> void:
 	words("GOLF", 0.09, Vector3(-1.7, 1.505, -0.85), Color("f4efe2"), "sign")
 	words("LONGEST DRIVE", 0.045, Vector3(-1.7, 1.37, -0.853), Color("2a2d2e"), "sign")
-	words("T. LAMB      214 M", 0.062, Vector3(-1.7, 1.2, -0.853), Color("26345e"), "hand")
-	_sign = words("", 0.062, Vector3(-1.7, 1.0, -0.853), Color("a8371f"), "hand")
+	words("T. LAMB      214 M", 0.062, Vector3(-1.7, 1.24, -0.853), Color("26345e"), "hand")
+	_sign = words("", 0.062, Vector3(-1.7, 1.1, -0.853), Color("a8371f"), "hand")
+	_near_sign = words("", 0.045, Vector3(-1.7, 0.965, -0.853), Color("a8371f"), "hand")
 	_racked = pivot(Vector3(1.085, 0.02, -0.02))
 	_racked.rotation = Vector3(-0.1, 0, 0.05)
 	_make_club(_racked, Vector3(0, 0.95, 0))
@@ -146,9 +151,62 @@ func _make_pins() -> void:
 		lathe([Vector2(0.17, 0.0), Vector2(0.21, 0.02), Vector2(0.2, 0.035), Vector2(0.17, 0.03), Vector2(0.16, 0.005)], Vector3.ZERO, "#b4b9bb r0.38 m0.75", pin)
 		cylinder(0.165, 0.012, Vector3(0, 0.004, 0), "#101112 r1", pin)
 		pin.rotation.y = 0.5 + i
+	_lamps = MultiMeshInstance3D.new()
+	_lamps.name = "FlagLamps"
+	_lamps.multimesh = MultiMesh.new()
+	_lamps.multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	_lamps.multimesh.mesh = QuadMesh.new()
+	_lamps.multimesh.instance_count = PINS.size()
+	for i: int in PINS.size():
+		_lamps.multimesh.set_instance_transform(i, Transform3D(Basis.IDENTITY, to_local(MoonBase.middle + Vector3(PINS[i].x, MoonGround.height(MoonBase.middle + Vector3(PINS[i].x, 0, PINS[i].y)) - MoonBase.middle.y + 2.75, PINS[i].y))))
+	var look := ShaderMaterial.new() # As on the landing pads: a flag this far off is only a speck.
+	look.shader = load("res://game/props/moon/lander_halo.gdshader")
+	look.set_shader_parameter(&"least", 0.075)
+	look.set_shader_parameter(&"steady", 1.2)
+	_lamps.material_override = look
+	_lamps.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_lamps.custom_aabb = AABB(Vector3.ONE * -400.0, Vector3.ONE * 800.0)
+	_lamps.hide()
+	add_child(_lamps)
+
+
+## The flag that the aim points nearest to, from 0, or -1 where there is none.
+func flag_ahead() -> int:
+	var found := -1
+	var least := 0.12
+	for i: int in PINS.size():
+		var way := global_basis.inverse() * (MoonBase.middle + Vector3(PINS[i].x, 0, PINS[i].y) - to_global(TEE))
+		var off := absf(angle_difference(atan2(-way.x, -way.z), _aim))
+		if off < least:
+			least = off
+			found = i
+	return found
+
+
+func distance_to(flag: int) -> float:
+	var tee := to_global(TEE) - MoonBase.middle
+	return PINS[flag].distance_to(Vector2(tee.x, tee.z))
+
+
+## How far from the tee a clean swing comes down first, on level ground.
+func carry(strength: float) -> float:
+	return pow(FASTEST * strength, 2.0) * sin(2.0 * _loft) / MoonBase.GRAVITY
+
+
+func _describe() -> void:
+	var flag := flag_ahead()
+	var text := "[A] [D]  Aim     [W] [S]  Loft: %d°     [Hold Space]  Swing back     [Esc]  Step back" % roundi(rad_to_deg(_loft))
+	if state == BACK:
+		text = "Release [Space] to swing. Press it again at the ball.      Lands at %d m" % (roundi(carry(power) / 5.0) * 5)
+	if flag >= 0:
+		text += "      Flag %d: %d m" % [flag + 1, roundi(distance_to(flag))]
+	if text != _said:
+		_said = text
+		_station.say_hint(text)
 
 
 func _step_up() -> void:
+	_lamps.show()
 	_swing.show()
 	_racked.hide()
 	_line.show()
@@ -156,6 +214,7 @@ func _step_up() -> void:
 
 
 func _step_down() -> void:
+	_lamps.hide()
 	_swing.hide()
 	_racked.show()
 	_line.hide()
@@ -172,8 +231,9 @@ func _tee_up() -> void:
 	_swing.basis = _pose(0.0)
 	_tee_ball.show()
 	_station.field_of_view = 0.0
-	_station.say_hint("[A] [D]  Aim     [W] [S]  Loft: %d°     [Hold Space]  Swing back     [Esc]  Step back" % roundi(rad_to_deg(_loft)))
 	_turn(0.0)
+	_said = ""
+	_describe()
 
 
 ## The club turned back by some radians, around the hands.
@@ -185,6 +245,8 @@ func _pose(back: float) -> Basis:
 func _turn(by: float) -> void:
 	_aim = clampf(_aim + by, -0.9, 1.1)
 	_frame.rotation.y = _aim
+	if state == READY and _station != null and _station.in_use():
+		_describe()
 
 
 func _on_pressed(event: InputEvent) -> void:
@@ -216,15 +278,15 @@ func _physics_process(delta: float) -> void:
 			_turn(-stick.x * delta * 0.5)
 			if stick.y != 0.0:
 				_loft = clampf(_loft - stick.y * delta * 0.4, 0.26, 1.13)
-				_station.say_hint("[A] [D]  Aim     [W] [S]  Loft: %d°     [Hold Space]  Swing back     [Esc]  Step back" % roundi(rad_to_deg(_loft)))
+				_describe()
 			if _station.is_held():
 				state = BACK
 				_time = 0.0
-				_station.say_hint("Release [Space] to swing. Press it again when the club meets the ball.")
 		BACK:
 			_time += delta
-			power = 1.0 - absf(1.0 - fmod(_time / 1.5, 2.0)) # Up to the top, and slowly down again.
+			power = 1.0 - absf(1.0 - fmod(_time / BACK_SECONDS, 2.0)) # Up to the top, and slowly down again.
 			_swing.basis = _pose(power * LONGEST_BACK)
+			_describe()
 			if not _station.is_held():
 				if power < 0.06:
 					_tee_up()
@@ -352,18 +414,36 @@ func _stop() -> void:
 		if lying.size() > MOST_BALLS:
 			lying.pop_front()
 		_show_balls()
-		if off < 12.0:
-			said += " It is %.1f meters from flag %d." % [off, pin + 1]
+		if off < 45.0:
+			said += " " + _missed_by(pin, here)
 	if flat > best:
 		best = flat
-	if not _is_clean and _station.in_use() and flat < 60.0 and not is_in:
-		said += " Press [Space] again when the club meets the ball."
+	if not _is_clean and _station.in_use() and not is_in:
+		said += " You pressed [Space] too early for a straight shot." if _pressed_at >= 0.0 else " Press [Space] again as the club meets the ball."
 	closest = minf(closest, off)
 	_write()
-	Captions.say(self, said, 5.0)
+	Captions.say(self, said, 7.0)
+
+
+## Where the ball lies from a flag, as seen from the tee.
+func _missed_by(pin: int, here: Vector3) -> String:
+	var tee := to_global(TEE) - MoonBase.middle
+	var way := (PINS[pin] - Vector2(tee.x, tee.z)).normalized()
+	var off := Vector2(here.x, here.z) - PINS[pin]
+	if off.length() < 3.0:
+		return "It is %.1f meters from flag %d." % [off.length(), pin + 1]
+	var along := roundi(off.dot(way))
+	var side := roundi(off.dot(Vector2(-way.y, way.x)))
+	var parts := PackedStringArray()
+	if along != 0:
+		parts.append("%d meters %s" % [absi(along), "past" if along > 0 else "short of"])
+	if side != 0:
+		parts.append("%d meters to the %s of" % [absi(side), "right" if side > 0 else "left"])
+	return "It is %s flag %d." % [" and ".join(parts), pin + 1]
 
 
 func _write() -> void:
+	_near_sign.text = "NEAREST A FLAG      %.1f M" % closest if closest < 1000.0 else ""
 	_sign.text = "YOU      %s" % ("%d M" % roundi(best) if best > 0.0 else "______")
 
 

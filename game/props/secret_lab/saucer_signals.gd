@@ -101,7 +101,7 @@ func find(i: int) -> void:
 		(kept.get_or_add("finds", []) as Array).append(id)
 	_burst[i] = 1.0
 	_mark(i)
-	Captions.say(self, PLACES[i].line, 6.0)
+	Captions.say(self, "%s Signals answered: %d of %d." % [PLACES[i].line, finds(_lab).size(), PLACES.size()], 6.0)
 	answered.emit(id)
 
 

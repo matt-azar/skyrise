@@ -97,7 +97,6 @@ func _ready() -> void:
 	tray = [["praline", 1.0], ["orange", 1.0], ["cherry", 1.0]]
 	_show()
 	_show_tray()
-	restore({"step": 2, "filled": ["praline", "orange", "cherry"], "tray": [["orange", 1.0], ["cherry", 1.0], ["coffee", 0.2], ["praline", 0.2], ["praline", 1.0], ["praline", 1.0], ["praline", 1.0], ["praline", 1.0], ["orange", 1.0]]}) # SAMPLE
 
 
 func capture() -> Variant:

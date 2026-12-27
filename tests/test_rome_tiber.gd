@@ -219,6 +219,57 @@ func test_rome_tiber_chariot_runs_seven_laps() -> void:
 	check(absf((await enter("TiberChariot") as RomeTiberChariot).best - best) < 0.01, "the best time was lost")
 
 
+## Seven laps with a flick whenever `when` says so. Returns the seconds they took.
+func race(chariot: RomeTiberChariot, when: Callable) -> float:
+	chariot._begin()
+	chariot.best = 0.0
+	var gone := 0.0
+	while not chariot._finished and gone < 120.0:
+		if when.call():
+			chariot.flick()
+		chariot._process(1.0 / 60.0)
+		gone += 1.0 / 60.0
+	return gone
+
+
+func test_rome_tiber_chariot_rewards_good_timing() -> void:
+	var chariot := await enter("TiberChariot") as RomeTiberChariot
+	await stand(chariot, Vector3(0, 0, 1.9))
+	await use(chariot.stand, "the reins")
+	chariot.set_process(false)
+	var on_the_beat := race(chariot, func() -> bool: return chariot.timing() > 0.85)
+	var hammered := race(chariot, func() -> bool: return chariot._since > 0.09)
+	var steady := race(chariot, func() -> bool: return chariot._since > 0.7)
+	check(on_the_beat < 30.0, "well timed flicks took %.1f s" % on_the_beat)
+	check(steady > on_the_beat + 4.0 and steady < 80.0, "flicks out of time took %.1f s, and well timed ones %.1f s" % [steady, on_the_beat])
+	check(hammered > steady, "hammering the key took %.1f s, and steady flicks %.1f s" % [hammered, steady])
+	check(chariot.stand.hint.contains("Race again"), "nothing says how to race again")
+	chariot.set_process(true)
+	await wait_until(func() -> bool: return chariot.speed < 2.9, 6.0, "the team to slow down")
+	await press(&"fire")
+	check(not chariot._finished, "the race did not start again")
+
+
+func test_rome_tiber_swim_says_which_way_and_warns_of_waves() -> void:
+	var swim := await enter("TiberJetty") as RomeTiberSwim
+	swim.at = Vector2.ZERO
+	swim.heading = 0.0
+	equal(swim._bearing(Vector2(0, -10)), "ahead", "straight on")
+	equal(swim._bearing(Vector2(-10, -1)), "to the left", "on the left")
+	equal(swim._bearing(Vector2(10, -1)), "to the right", "on the right")
+	equal(swim._bearing(Vector2(0, 10)), "behind you", "behind")
+	swim.phase = RomeTiberSwim.OUT
+	swim._hit = false
+	swim._wave_past = -10.0
+	swim._guide()
+	check(swim.seat.hint.contains("wave"), "nothing warns of the wave")
+	swim._hit = true
+	swim.phase = RomeTiberSwim.HOME
+	swim._guide()
+	check(swim.seat.hint.contains("fire"), "nothing says where to bring him")
+	swim.phase = RomeTiberSwim.IDLE
+
+
 func test_rome_tiber_river_gives_and_takes() -> void:
 	var rod := await enter("TiberFishing")
 	await go(rod, Vector3(0, 0, 0.9))

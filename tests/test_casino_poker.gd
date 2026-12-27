@@ -411,6 +411,7 @@ func test_casino_poker_hat_can_be_hit() -> void:
 	await wait_until(func() -> bool: return hat.power > 0.3, 5.0, "the arm to draw back")
 	Input.action_release(&"fire")
 	await wait_until(func() -> bool: return hat.thrown == 1 and hat.flying == null, 5.0, "a card to land")
+	check((hat.get(&"_last_pitch") as Node3D).visible, "nothing shows how hard the last card was thrown")
 	for i: int in 12:
 		hat.pitch(0.62)
 		await wait_until(func() -> bool: return hat.flying == null, 5.0, "a card to land")

@@ -78,6 +78,7 @@ var _serve_in := 0.0
 var _save := 0.0
 var _notice := ""
 var _notice_for := 0.0
+var _next_notice := "" # Follows the one on the display.
 var _ending := 0.0
 var _nudges := 0.0
 var _tilted := false
@@ -205,11 +206,13 @@ func _start() -> void:
 		target.down = false
 	_to_serve = 1
 	_say("RESTORE THE POWER")
+	_next_notice = "HIT 6 YELLOW BREAKERS"
 
 
 func _say(words: String, seconds := 2.2) -> void:
 	_notice = words
 	_notice_for = seconds
+	_next_notice = ""
 
 
 func _serve() -> void:
@@ -221,6 +224,8 @@ func _serve() -> void:
 
 func _tick() -> void:
 	_notice_for -= TICK
+	if _notice_for <= 0.0 and not _next_notice.is_empty():
+		_say(_next_notice, 2.6)
 	_save = maxf(_save - TICK, 0.0)
 	_nudges = maxf(_nudges - TICK * 0.5, 0.0)
 	_shake = _shake.lerp(Vector2.ZERO, 0.2)
@@ -453,6 +458,7 @@ func _trip(target: Target) -> void:
 		_add(100000)
 	else:
 		_say("DISTRICT %d RESTORED" % _districts)
+	_next_notice = "HIT THE SUBSTATION"
 	sound(ArcadeSound.tune([[262, 262, 0.1], [330, 330, 0.1], [392, 392, 0.1], [523, 523, 0.1], [659, 659, 0.35]],
 			ArcadeSound.Wave.SQUARE, 0.5))
 
@@ -603,6 +609,8 @@ func _paint_lane_and_apron() -> void:
 	var amber := Color("ffa63c")
 	if _notice_for > 0.0 and fmod(_notice_for, 0.3) < 0.24:
 		text(_notice, Vector2(MIDDLE, 767), amber, 2, 0.5)
+	elif _notice_for <= 0.0 and _waiting_ball() != null and _balls.size() == 1 and fmod(clock, 3.0) < 1.5:
+		text("LET GO TO LAUNCH" if _charging else "HOLD SPACE", Vector2(MIDDLE, 767), amber, 2, 0.5)
 	elif _notice_for <= 0.0:
 		text(str(score), Vector2(338, 764), amber, 3, 1.0)
 		text("BALL %d" % mini(_ball_number, 3), Vector2(36, 762), amber, 1)

@@ -78,7 +78,7 @@ Outside, from `PLACES`: `porch` 0,14. `rover_park` -14,20. `home_pad` -44,34. `f
 |---|---|
 | `shell` | `moon_base.py`, the land, `MoonBase`, the airlock |
 | `suits` | `suit_room`, airlock fittings, the porch, the helmet: seven suits on hooks, visor and breathing, boots and dust brushes, a label maker, and bean bags and a hopping pole for the low gravity. **And all of `works`**: life support, power, water, batteries, the breaker board, Pokorny's bench with a music box to repair |
-| `rover` | *Buttercup* at `rover_park`: climb in, drive anywhere, tracks that stay, dust from the wheels, headlamps, map and radio direction finder, a flagged course with a clock, footprints |
+| `rover` | *Buttercup* at `rover_park`: climb in, drive anywhere, tracks that stay, dust from the wheels, headlamps, map and radio direction finder, a course with a clock (orange lines on the dust, lamps on the next flags), footprints |
 | `lander` | *Katydid* at `home_pad`: climb the ladder, lift off, fly and bring her down yourself on any pad or anywhere level, or start a descent from 2,300 feet. Instruments, fuel, scoring in the log |
 | `lab` | `laboratory` and its things outdoors: rocks to collect with tongs, a case to fill and name them in, microscope, saw, vacuum bell (hammer and feather), glove box, centrifuge, seismograph, `instruments` with a weight to drop, the `probe`, golf at `golf_tee` |
 | `control` | `control` and `observatory`: radio with real recordings, television, teletype, plot board, consoles, the log, telescope with the Earth and New York in it, `dish` and `array` |

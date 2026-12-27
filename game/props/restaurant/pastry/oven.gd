@@ -69,7 +69,6 @@ func _ready() -> void:
 	Blocks.light_from_probes(self)
 	set_process(false)
 	_show()
-	restore({"inside": {"quality": 1.0, "baked": 45.0, "fallen": 0.0}, "lower": true}) # SAMPLE
 
 
 func _make_door(y: float, glass: bool) -> Node3D:

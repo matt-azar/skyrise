@@ -81,6 +81,23 @@ func _start() -> void:
 		_player.hopped.connect(_on_hopped)
 
 
+## Marks of another kind that lie on the ground and in its light, `count` of them at most. Null before the
+## floor is complete. Lay each with `press`.
+func marks(id: String, shader: String, count: int) -> MultiMesh:
+	if _land == null:
+		return null
+	var look := ShaderMaterial.new()
+	look.shader = load(shader)
+	for value: StringName in [&"heights", &"near_map", &"detail"]:
+		look.set_shader_parameter(value, _land.get_shader_parameter(value))
+	look.set_shader_parameter(&"middle", MoonBase.middle)
+	look.render_priority = -1 # Tracks go over them.
+	_looks.append(look)
+	var made := _many(id, _strip(), look, count)
+	MoonBase.outdoors(self, false)
+	return made
+
+
 func _look(land: ShaderMaterial, boots: bool) -> ShaderMaterial:
 	var made := ShaderMaterial.new()
 	made.shader = load("res://game/props/moon/rover_tracks.gdshader")
@@ -174,8 +191,13 @@ func _lay(piece: Vector4) -> void:
 
 
 func _press(into: MultiMesh, which: int, a: Vector2, b: Vector2, side_a: Vector2, side_b: Vector2, deep: float, along: float) -> void:
+	press(into, which, a, b, side_a, side_b, Color(deep, along, 0, 0))
+
+
+## One mark from `a` to `b`, reaching `side_a` and `side_b` to either hand there.
+static func press(into: MultiMesh, which: int, a: Vector2, b: Vector2, side_a: Vector2, side_b: Vector2, about: Color) -> void:
 	into.set_instance_transform(which, Transform3D(Vector3(a.x, a.y, b.x), Vector3(b.y, side_a.x, side_a.y), Vector3(side_b.x, side_b.y, 0), Vector3.ZERO))
-	into.set_instance_custom_data(which, Color(deep, along, 0, 0))
+	into.set_instance_custom_data(which, about)
 
 
 func tracks_laid() -> int:

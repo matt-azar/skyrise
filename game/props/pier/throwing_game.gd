@@ -99,6 +99,12 @@ func _say_best() -> void:
 	post.say_hint(_hint + ("      Best  %d" % best if best > 0 else ""))
 
 
+## Shows the points of the round so far.
+func _say_points(points: int) -> void:
+	if post.in_use():
+		post.say_hint("Points  %d      Best  %d      %s" % [points, best, _hint])
+
+
 func _start() -> void:
 	pass
 

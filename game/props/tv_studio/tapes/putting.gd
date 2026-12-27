@@ -5,6 +5,7 @@ const TEE := Vector2(-1.55, 0)
 const CUP := Vector2(1.55, 0)
 const TOP := 0.035
 const DRAG := 0.85
+const BAR := 0.6 # Length of the power bar.
 
 var holed := 0
 var best := 0
@@ -14,6 +15,10 @@ var _ball: MeshInstance3D
 var _putter: Node3D
 var _arrow: Node3D
 var _bar: Node3D
+var _track: Node3D # What the bar fills.
+var _last: MeshInstance3D # How hard the last swing was.
+var _last_power := 0.0
+var _missed := "" # Why the ball is not in the cup.
 var _station: PropStation
 var _count: Label3D
 var _angle := 0.0
@@ -37,11 +42,17 @@ func _ready() -> void:
 		box(Vector3(0.05, 0.002, 0.008), Vector3(0.12 + i * 0.1, 0, 0), "#e2d8c2 r0.7", _arrow)
 	_bar = pivot(Vector3(TEE.x - 0.12, TOP + 0.01, 0.32))
 	box(Vector3(1, 0.006, 0.03), Vector3(0.5, 0, 0), "#ffae3c g2", _bar)
+	_track = pivot(_bar.position)
+	box(Vector3(BAR + 0.012, 0.004, 0.042), Vector3(BAR / 2.0, -0.002, 0), "#2a2622 r0.8", _track)
+	_last = box(Vector3(0.008, 0.008, 0.05), Vector3.ZERO, "#f3ead3 g0.6", _track)
 	_count = words("", 0.085, Vector3(2.02, 0.2, 0.0), Color("#f3ead3"), "typed")
 	_count.rotation.y = -PI / 2.0
 	_station = station("Putt", "[A] [D]  Aim      Hold [Space]  Swing      [Esc]  Step away", Vector3(0.6, 0.5, 0.6), Vector3(TEE.x, 0.3, 0.05), Vector3(TEE.x - 0.75, 1.25, 0.16), Vector3(0.1, 0.0, 0.0))
 	_station.began.connect(_show)
-	_station.finished.connect(_show)
+	_station.finished.connect(func() -> void:
+		_charging = false
+		_power = 0.0
+		_show())
 	_reset()
 
 
@@ -69,6 +80,9 @@ func _show() -> void:
 	var using := _station.in_use()
 	_arrow.visible = using and not _rolling
 	_bar.visible = using and _charging
+	_track.visible = using and not _rolling
+	_last.visible = _last_power > 0.0
+	_last.position.x = _last_power * BAR
 	_arrow.rotation.y = -_angle
 	var swing := -0.28 * _power if _charging else 0.0
 	_putter.position = Vector3(TEE.x - 0.06 + swing, 0, 0) if using else Vector3(TEE.x - 0.5, 0, -0.3)
@@ -80,6 +94,7 @@ func _show() -> void:
 func hit(angle: float, power: float) -> void:
 	_speed = Vector2.RIGHT.rotated(angle) * lerpf(0.5, 3.2, power)
 	_rolling = true
+	_missed = "The ball stopped short."
 	_rest = 0.0
 	sound("tv_putt", Vector3(TEE.x, 0.1, 0), -6.0)
 
@@ -94,9 +109,10 @@ func _process(delta: float) -> void:
 			_power = minf(_power + delta * 0.6, 1.0)
 		elif _charging:
 			_charging = false
+			_last_power = _power
 			hit(_angle, _power)
 			_power = 0.0
-		_bar.scale.x = maxf(_power * 0.6, 0.01)
+		_bar.scale.x = maxf(_power * BAR, 0.01)
 		_show()
 
 
@@ -114,6 +130,10 @@ func _roll(delta: float) -> void:
 			_at.x = 1.86
 			_speed.x *= -0.35
 			sound("tv_putt", Vector3(1.86, 0.1, 0), -14.0, 0.7)
+		if _at.distance_to(CUP) < 0.056 and speed >= 1.5:
+			_missed = "The ball was too fast to drop."
+		elif _at.x > CUP.x + 0.06 and _missed.ends_with("short."):
+			_missed = "The ball rolled past the cup."
 		if _at.distance_to(CUP) < 0.056 and speed < 1.5:
 			holed += 1
 			_streak += 1
@@ -128,6 +148,7 @@ func _roll(delta: float) -> void:
 		if _rest > 1.2:
 			if _ball.visible:
 				_streak = 0
+				Captions.say(self, _missed, 2.0)
 			_reset()
 			return
 	_ball.position = Vector3(_at.x, TOP + 0.022, _at.y)

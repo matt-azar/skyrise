@@ -144,6 +144,9 @@ func test_basement_plant_ice_slides_and_counts() -> void:
 		if turn == 0:
 			var gap := absf(lane._set[0].position.x - PlantIceLane.TARGET)
 			check(gap < 3.0 and absf(lane._set[0].position.z) < 0.3, "the first block lies at %s" % lane._set[0].position)
+			check(lane._rider.visible and absf(lane._rider.position.x + 0.43 + 0.6 * 0.64) < 0.06, "the strip shows %s" % lane._rider.position)
+			var scored := lane.points(lane._set[0]) > 0
+			check(scored != Captions.showing(lane).contains("The block stopped"), "said: " + Captions.showing(lane))
 			check(lane.frozen.has(0.0) or lane.frozen.min() < 1.0, "the can is still full")
 	check(lane.last == lane.set_points() and lane.best == lane.last, "the set was not written down")
 	await _leave(lane._station, "the ice")

@@ -60,7 +60,6 @@ func _ready() -> void:
 	plane = 1.05
 	Blocks.light_from_probes(self)
 	_draw_all()
-	restore({"veil": 1.0, "lean": 0.5, "puffs": range(36).map(func(i: int) -> Array: return [0.6, 0.3 * sin(i)])}) # SAMPLE
 
 
 func capture() -> Variant:

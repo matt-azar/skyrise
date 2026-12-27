@@ -402,6 +402,17 @@ func test_basement_freight_sorting() -> void:
 		count += 1
 	equal(cases.right, count, "right ones")
 	equal(cases.best, count, "the best score")
+	# A letter in the wrong hole comes back with the level it was for.
+	await _tap(&"fire")
+	var level := int(cases.letter().level)
+	cases.choose(1 if level != 1 else 2)
+	await _tap(&"fire")
+	while not cases.letter().is_empty():
+		cases.choose(int(cases.letter().level))
+		await _tap(&"fire")
+	equal(cases._wrong.size(), 1, "letters sent back")
+	var stamped := cases._wrong[0].find_children("*", "Label3D", true, false).map(func(label: Node) -> String: return (label as Label3D).text)
+	check(stamped.has("NO SUCH FLOOR" if level == 0 else "LEVEL " + Building.label_of(level)), "stamped %s" % [stamped])
 	await _tap(&"leave")
 	await wait_until(func() -> bool: return game.player.station == null, 3.0, "stepping back")
 	await _reload()

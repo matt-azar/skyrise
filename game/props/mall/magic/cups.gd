@@ -88,7 +88,7 @@ func _play_round() -> void:
 		return
 	await _lift(ball_place, 0.0, 0.2)
 	_ball.visible = false
-	var each := maxf(0.13, 0.46 - streak * 0.05)
+	var each := maxf(0.2, 0.46 - streak * 0.043)
 	for i: int in 4 + mini(streak, 7):
 		if run != _run:
 			return

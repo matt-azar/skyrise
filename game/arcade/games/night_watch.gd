@@ -386,13 +386,17 @@ func _paint() -> void:
 		draw_texture(_guard_look, (guard_at - Vector2(4, 7 + bob)).round())
 	text(str(score), Vector2(6, 8))
 	text("BEST %d" % maxi(table()[0][1], score), Vector2(234, 8), Color("ff6fd0"), 1, 1.0)
-	text("FLOOR %d" % _floor, Vector2(120, 305), Color("a9b0c0"), 1, 0.5)
+	text("FLOOR %d" % _floor, Vector2(120, 301), Color("a9b0c0"), 1, 0.5)
+	text("LAMPS %d/%d" % [_lamps.values().count(true), _lamps.size()], Vector2(120, 311), Color("ffe9a0"), 1, 0.5)
 	for i: int in mini(_lives - 1, 5):
 		draw_texture(_guard_look, Vector2(6 + i * 11, 303))
 	draw_rect(Rect2(174, 305, 60, 7), Color("20243a"))
 	draw_rect(Rect2(175, 306, roundf(58 * _battery), 5), Color("6bea7a") if _battery > 0.25 else Color("ff4d5e"))
 	if _pause > 0.0 and not _caught:
-		text("FLOOR CLEAR" if _cleared else "LIGHTS OUT", Vector2(120, 156), ink, 2, 0.5)
+		draw_rect(Rect2(0, 148, 240, 42 if _floor == 1 and not _cleared else 26), Color(0.02, 0.02, 0.05, 0.75))
+		text("FLOOR CLEAR" if _cleared else "LIGHTS OUT", Vector2(120, 154), ink, 2, 0.5)
+		if _floor == 1 and not _cleared:
+			text("LIGHT EVERY LAMP", Vector2(120, 176), Color.WHITE, 1, 0.5)
 
 
 func _paint_title() -> void:

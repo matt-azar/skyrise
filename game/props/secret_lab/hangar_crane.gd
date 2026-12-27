@@ -124,6 +124,25 @@ func _foot(at: Vector3) -> float:
 	return at.y - (_rest(carried) if carried >= 0 else 0.3)
 
 
+## The spot on the floor is green where a load can be hooked or set down, and red where the
+## one on the hook has no room.
+func spot_says() -> StringName:
+	var flat := Vector2(hook.x, hook.z)
+	if carried >= 0:
+		return &"yes" if is_clear(carried, flat) else &"no"
+	for one: StaticBody3D in _loads:
+		if Vector2(one.position.x, one.position.z).distance_to(flat) < 0.42:
+			return &"yes"
+	return &"none"
+
+
+func _color_spot() -> void:
+	var paint: String = {&"yes": "#3f9a4a r0.6 g0.8", &"no": "#b8321e r0.6 g0.8", &"none": "#e0b01c r0.6 g0.6"}[spot_says()]
+	var look := Blocks.material(paint)
+	if _spot.material_override != look:
+		_spot.material_override = look
+
+
 func _on_pressed(event: InputEvent) -> void:
 	if event.is_action_pressed(&"fire") and _station.is_held():
 		grab()
@@ -134,7 +153,7 @@ func grab() -> void:
 	if carried < 0:
 		var found := under_hook()
 		if found < 0:
-			_station.say_hint("There is nothing under the hook. Line up the yellow spot, then lower the hook with [Ctrl].")
+			_station.say_hint("There is no load on the hook. Move until the spot on the floor turns green, then lower the hook with [Ctrl].")
 			sound("lab_hangar_chain", hook, -10.0)
 			return
 		carried = found
@@ -204,6 +223,7 @@ func _process(delta: float) -> void:
 	var moving := _velocity.length() > 0.12
 	if moving != _motor.playing:
 		_motor.playing = moving
+	_color_spot()
 	_motor.pitch_scale = 0.75 + 0.12 * _velocity.length()
 	_spot.position = Vector3(hook.x, 0.012 + _ground(Vector2(hook.x, hook.z)), hook.z)
 	var eye := global_transform * Vector3(minf(hook.x + 3.6, -0.5), 5.7, lerpf(hook.z, -8.6, 0.25))

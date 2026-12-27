@@ -6,6 +6,7 @@ const GROUND := 142.0
 const X := 62.0
 const FULL := 240.0
 const KEPT_STEPS := 300
+const EARLY := 7 # Ticks before landing that a press still counts.
 
 var _far := 0.0 # How far along, in dots.
 var _y := 0.0
@@ -19,6 +20,7 @@ var _made := 0.0
 var _best := 0.0
 var _winding := false
 var _picked := 0
+var _asked := 0 # Ticks left of the last press to jump.
 
 
 func _setup() -> void:
@@ -42,6 +44,7 @@ func _start() -> void:
 	_made = 260.0
 	_best = 0.0
 	_picked = 0
+	_asked = 0
 
 
 func _tick() -> void:
@@ -67,6 +70,7 @@ func _tick() -> void:
 		if _tripped == 0:
 			finish_game()
 		return
+	_asked = EARLY if fire_tapped else maxi(_asked - 1, 0)
 	_past.append(Vector3(_far, _y, _fall))
 	if _past.size() > KEPT_STEPS:
 		_past.pop_front()
@@ -75,7 +79,8 @@ func _tick() -> void:
 	if _y <= 0.0:
 		_y = 0.0
 		_fall = 0.0
-		if fire_tapped:
+		if _asked > 0:
+			_asked = 0
 			_fall = 4.1
 			sound(ArcadeSound.tone(300, 620, 0.12))
 	_y = maxf(_y + _fall, 0.0)
@@ -157,6 +162,7 @@ func _paint() -> void:
 		for side: float in [-1.0, 1.0]:
 			draw_line(at + Vector2(side * 2, 7), at + Vector2(side * 2 + sin(turn * 2 + side) * 5, 11), Color.WHITE, 2.0)
 	text(str(score), Vector2(6, 6))
+	text("BEST %d" % maxi(table()[0][1], score), Vector2(6, 17), Color("ff6fd0"))
 	text("TAPE", Vector2(208, 6), ink)
 	draw_rect(Rect2(236, 6, 78, 7), Color("3a2250"))
 	draw_rect(Rect2(237, 7, 76 * _tape / FULL, 5), ink if _tape > 60 else Color("ff4d5e"))

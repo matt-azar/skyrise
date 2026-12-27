@@ -30,6 +30,7 @@ var bat := Vector2(0, 1.0)
 var _station: PropStation
 var _bat: Node3D
 var _ball: MeshInstance3D
+var _shade: MeshInstance3D # The ball mirrored in the table, right under it. A shadow is lost on the dark green.
 var _count: Label3D
 var _best: Label3D
 var _moving := Vector2.ZERO
@@ -43,6 +44,9 @@ func _ready() -> void:
 	_bat = pivot(REST)
 	_build_bat()
 	_ball = ball(BALL, REST + Vector3(-0.2, BALL - 0.012, 0.05), "#f3efe4 r0.45")
+	_shade = cylinder(BALL * 1.25, 0.0008, Vector3.ZERO, "#a9c4b6 r0.5 a0.5")
+	_shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_shade.hide()
 	_count = words("", 0.17, Vector3(0, HIGH - 0.24, LEAF + 0.004), Color("e6e4d8"), "sign")
 	words("LONGEST RALLY", 0.1, Vector3(-0.12, HIGH + 0.115, LEAF + 0.002), Color("23281f"), "sign")
 	_best = words("0", 0.13, Vector3(0.38, HIGH + 0.115, LEAF + 0.002), Color("8c1f18"), "sign")
@@ -79,6 +83,7 @@ func _end() -> void:
 	is_live = false
 	set_physics_process(false)
 	_count.text = ""
+	_shade.hide()
 	_bat.transform = Transform3D(Basis.IDENTITY, REST)
 	_ball.position = REST + Vector3(-0.2, BALL - 0.012, 0.05)
 
@@ -130,6 +135,8 @@ func _physics_process(delta: float) -> void:
 	if _lost > 0.0:
 		_lost -= delta
 	_ball.position = ball_at
+	_shade.visible = absf(ball_at.x) < WIDE and ball_at.z < NEAR and ball_at.y > TOP
+	_shade.position = Vector3(ball_at.x, TOP + 0.0015, ball_at.z)
 	_swing = move_toward(_swing, 0.0, delta * 5.0)
 	_moving = _moving.lerp(Vector2.ZERO, 1.0 - exp(-14.0 * delta))
 	var lean := clampf(bat.x * 0.7 + _moving.x * 2.0, -0.9, 0.9)

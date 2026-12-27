@@ -6,6 +6,7 @@ enum Move { NONE, ROLL, CARTWHEEL, SPRING, HANDSTAND, TURN, RISE }
 
 const HALF := 2.9
 const HINT := "[1]  Roll     [2]  Cartwheel     [3]  Back handspring     [4]  Handstand     [Q]  Stop"
+const HINT_HAND := "[A] [D]  Balance     [Q]  Come down"
 const SECONDS: Array[float] = [0.0, 1.35, 1.2, 1.0, 0.8, 0.9, 0.7]
 const GOES: Array[float] = [0.0, 1.5, 1.9, -1.6, 0.0, 0.0, 0.0]
 
@@ -74,11 +75,11 @@ func begin(wanted: Move) -> void:
 			_lean_speed = 0.0
 			_held = 0.0
 			sound("gym_hall_grab", Vector3(0, 0, _z), -10.0)
-			desk.say_hint("[A] [D]  Balance     [Q]  Come down")
+			desk.say_hint(HINT_HAND)
 	if wanted in [Move.ROLL, Move.CARTWHEEL, Move.SPRING]:
 		pass_length = pass_length + 1 if _rested < 0.6 else 1
 		if pass_length >= 3:
-			desk.say_hint("%d in a row" % pass_length)
+			desk.say_hint("%d in a row     %s" % [pass_length, HINT])
 
 
 func _ride(delta: float) -> void:
@@ -119,7 +120,7 @@ func _ride(delta: float) -> void:
 			elif share >= 1.0 and _balance(delta):
 				over = 1.0
 			eye.y = lerpf(EYES, 0.45, over)
-			eye.x = _lean * 0.8
+			eye.x = _lean * 0.8 * _way
 			see(eye, facing * Basis(Vector3.BACK, _lean * over) * Basis(Vector3.RIGHT, -(PI - 0.35) * over))
 			if move == Move.HANDSTAND:
 				return
@@ -140,10 +141,10 @@ func _ride(delta: float) -> void:
 
 func _balance(delta: float) -> bool:
 	_held += delta
-	_lean_speed += (_lean * 2.4 + sin(_held * 2.1) * 0.35 + randf_range(-1.0, 1.0) * 1.2 - desk.stick().x * 3.4 - _lean_speed) * delta
+	_lean_speed += (_lean * 2.4 + sin(_held * 2.1) * 0.35 + randf_range(-1.0, 1.0) * 1.2 + desk.stick().x * 3.4 - _lean_speed) * delta
 	_lean += _lean_speed * delta
 	if fmod(_held, 5.0) < delta:
-		desk.say_hint("%d seconds" % roundi(_held))
+		desk.say_hint("%d seconds     %s" % [roundi(_held), HINT_HAND])
 	if absf(_lean) > 0.55 or _held > 60.0:
 		sound("gym_hall_slip", Vector3(0, 0.4, _z), -10.0)
 		if _held > 5.0:

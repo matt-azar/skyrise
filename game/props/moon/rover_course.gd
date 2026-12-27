@@ -1,7 +1,8 @@
 class_name MoonRoverCourse
 extends Prop
 ## The rover course: a loop of orange flags, two to a gate, and a clock that starts when the
-## rover passes the first. The gates come from tools/assets/moon_rover.py.
+## rover passes the first. Orange powder on the dust shows the way from gate to gate, and lamps burn on the
+## two flags to pass next. The gates come from tools/assets/moon_rover.py.
 
 signal finished(seconds: float, is_best: bool)
 signal passed(gate: int)
@@ -12,6 +13,10 @@ const FORGIVING := 2.4 # And how far outside them still counts.
 const TALL := 1.35
 const CAREFUL := 1.7 # How fast upward the guide will leave the ground.
 const GIVE_UP := 600.0 # Seconds.
+const PIECES := 32 ## Of each line, between two gates.
+const WIDE := 0.17 # Half of a line.
+const ARROWS := 3 ## Between two gates.
+const ARROW := Vector2(1.1, 4.2) # Half its width, and its length. Long, because it is seen from low down.
 
 var best := 0.0
 var last := 0.0
@@ -23,6 +28,8 @@ var _time := 0.0
 var _running := false
 var _flags: MultiMesh
 var _places: Array[Transform3D] = []
+var _lamps: Array[Node3D] = [] # On the next two flags.
+var _told := -1 # The missed gate the driver has been told of.
 var _around := false # The guide missed a gate.
 var _bent: Dictionary[int, Vector4] = {} # A flag that was run over: which way, how far, and how fast.
 
@@ -33,12 +40,51 @@ func _ready() -> void:
 		_gates.append(Vector4(gate[0], gate[1], gate[2], gate[3]))
 	_build_flags()
 	_build_banner()
+	for i: int in 2:
+		_lamps.append(ball(0.085, Vector3.ZERO, "#ffd98a r0.4 g5"))
+	_show_next()
 	MoonBase.outdoors(self)
 	set_physics_process(false)
 	FloorManager.when_complete(func() -> void:
 		var rover := get_parent().get_node_or_null(^"RoverBuggy") as MoonRover if is_inside_tree() else null
 		if rover != null:
-			rover.moved_on.connect(_on_moved))
+			rover.moved_on.connect(_on_moved)
+			_lay_lines(get_parent().get_node(^"RoverTrail") as MoonRoverTrail))
+
+
+## A line through the feet of the flags on each side, and arrows between them.
+func _lay_lines(trail: MoonRoverTrail) -> void:
+	var gates := _gates.size()
+	var lines := trail.marks("CourseLines", "res://game/props/moon/rover_line.gdshader", gates * (PIECES * 2 + ARROWS))
+	if lines == null:
+		return
+	var way: Array[Vector2] = []
+	for gate: int in gates:
+		for point: Vector3 in _line(gate, PIECES):
+			way.append(Vector2(point.x - MoonBase.middle.x, point.z - MoonBase.middle.z))
+	var sides: Array[Vector2] = []
+	for i: int in way.size():
+		var on := (way[(i + 1) % way.size()] - way[i - 1]).normalized()
+		sides.append(Vector2(on.y, -on.x))
+	var laid := 0
+	for i: int in way.size():
+		var next := (i + 1) % way.size()
+		for hand: float in [-HALF, HALF]:
+			MoonRoverTrail.press(lines, laid, way[i] + sides[i] * hand, way[next] + sides[next] * hand, sides[i] * WIDE, sides[next] * WIDE, Color(1, 0, 0))
+			laid += 1
+	for gate: int in gates:
+		for i: int in ARROWS:
+			var at := gate * PIECES + PIECES * (2 * i + 1) / (2 * ARROWS)
+			var on := Vector2(-sides[at].y, sides[at].x) * ARROW.y / 2.0
+			MoonRoverTrail.press(lines, laid, way[at] - on, way[at] + on, sides[at] * ARROW.x, sides[at] * ARROW.x, Color(1, 0, 1))
+			laid += 1
+	lines.visible_instance_count = laid
+
+
+## Puts the lamps on the flags to pass next.
+func _show_next() -> void:
+	for i: int in 2:
+		_lamps[i].position = _places[_next * 2 + i] * Vector3(0, TALL + 0.07, 0)
 
 
 func _build_flags() -> void:
@@ -157,6 +203,10 @@ func _on_moved(from: Vector3, to: Vector3) -> void:
 	if _running and _next != 0 and _crosses(0, from, to): # Back at the start: begin again.
 		_start()
 		return
+	if _running and _next != 0 and _told != _next and _crosses(_next + 1, from, to):
+		_told = _next
+		Captions.say(self, "You missed gate %d. Its flags have lamps on them." % (_next + 1))
+		return
 	if not _crosses(_next if _running else 0, from, to):
 		return
 	if not _running:
@@ -168,10 +218,11 @@ func _on_moved(from: Vector3, to: Vector3) -> void:
 	_ding("moon_rover_gate", -12.0)
 	passed.emit(_next)
 	_next = (_next + 1) % _gates.size()
+	_show_next()
 
 
 func _crosses(which: int, from: Vector3, to: Vector3) -> bool:
-	var gate := _gates[which]
+	var gate := _gates[posmod(which, _gates.size())]
 	var middle := MoonBase.middle + Vector3(gate.x, 0, gate.y)
 	var way := Vector3(gate.z, 0, gate.w)
 	return (from - middle).dot(way) < 0.0 and (to - middle).dot(way) >= 0.0 and absf((to - middle).dot(Vector3(way.z, 0, -way.x))) < HALF + FORGIVING
@@ -181,6 +232,8 @@ func _start() -> void:
 	_running = true
 	_time = 0.0
 	_next = 1
+	_told = -1
+	_show_next()
 	_ding("moon_rover_gate", -10.0)
 	set_physics_process(true)
 
@@ -202,11 +255,14 @@ func _finish() -> void:
 func begin_at(gate: int) -> void:
 	_running = true
 	_next = posmod(gate, _gates.size())
+	_show_next()
 	set_physics_process(true)
 
 
 func stop() -> void:
 	_running = false
+	_next = 0
+	_show_next()
 
 
 func _physics_process(delta: float) -> void:
@@ -287,16 +343,16 @@ func guide(rover: MoonRover) -> Vector2:
 	return Vector2(clampf(-off * 3.0, -1.0, 1.0), clampf((rover.motion.speed - fast) * 1.5, -1.0, 1.0))
 
 
-## From one gate to the next, in pieces of about two meters.
-func _line(gate: int) -> Array[Vector3]:
+## From one gate to the next. In 16 pieces, each is about two meters.
+func _line(gate: int, pieces := 16) -> Array[Vector3]:
 	var from := gate_at(gate)
 	var to := gate_at(gate + 1)
 	var long := from.distance_to(to)
 	var leave := Vector3(sin(gate_yaw(gate)), 0, cos(gate_yaw(gate))) * long * 0.33
 	var arrive := Vector3(sin(gate_yaw(gate + 1)), 0, cos(gate_yaw(gate + 1))) * long * 0.33
 	var made: Array[Vector3] = []
-	for i: int in 16:
-		made.append(from.bezier_interpolate(from + leave, to - arrive, to, i / 16.0))
+	for i: int in pieces:
+		made.append(from.bezier_interpolate(from + leave, to - arrive, to, float(i) / pieces))
 	return made
 
 

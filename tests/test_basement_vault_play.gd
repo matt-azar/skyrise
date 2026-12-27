@@ -21,6 +21,8 @@ func test_basement_vault_table_tennis_rally() -> void:
 	await _sit_at(table, Vector3(0, 0, 2.6))
 	await press(&"fire")
 	check(table.is_live, "Space should serve")
+	await physics_frames(2)
+	check(not table._shade.visible or absf(table._shade.position.x - table.ball_at.x) < 0.001, "the mark is not under the ball")
 	# A hand that follows the ball keeps it going.
 	for i: int in 60 * 30:
 		if not table.is_live or table.rally >= 25:

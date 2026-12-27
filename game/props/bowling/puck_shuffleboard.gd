@@ -14,9 +14,10 @@ const GOAL := 15
 const START := -1.86
 const FULL_PULL := 2.2 # Seconds.
 const PULL_BACK := 0.2
+const LINE := Vector2(0.4, 1.5) # The aiming line with no pull and with a full one.
 const YOURS := "#b3261e r0.3"
 const THEIRS := "#2456a0 r0.3"
-const HINT := "[A] [D]  Move     [Mouse]  Aim     Hold [Space]  Push"
+const HINT := "[A] [D]  Move     [Mouse]  Aim     Hold [Space] longer  Push harder"
 
 var sim := TableSim.shuffleboard()
 var phase := Phase.IDLE
@@ -109,7 +110,7 @@ func _sit_down() -> void:
 	if scores != ([0, 0] as Array[int]):
 		answers.push_front("Go on: you %d, the house %d" % scores)
 	Captions.offer(self, answers)
-	desk.say_hint("[1]  Choose     [Esc]  Leave")
+	desk.say_hint(("[1]-[2]" if answers.size() > 1 else "[1]") + "  Choose     [Esc]  Leave")
 
 
 func _walk_away() -> void:
@@ -128,13 +129,21 @@ func _on_pressed(event: InputEvent) -> void:
 			if pick == 1 or not going_on:
 				scores = [0, 0]
 				_show_scores()
+				Captions.say(self, "Only the side with the farthest puck scores. The deeper it lies, the more it is worth.", 6.0)
 			_start_round()
 	elif phase == Phase.AIM:
 		_aim = clampf(_aim - TableGame.steady(event).x * 0.35, -0.14, 0.14)
 	elif phase == Phase.PULL and event.is_action_pressed(&"extra"):
-		phase = Phase.AIM
-		_power = 0.0
+		_start_over()
 		disarm()
+
+
+## Puts the puck back where it was before the pull.
+func _start_over() -> void:
+	phase = Phase.AIM
+	_power = 0.0
+	desk.say_hint(_standing() + HINT)
+	look_from(Vector3(START - 0.62, TOP + 0.42, 0), Vector3(START + 1.5, TOP, 0), 3.0)
 
 
 func _start_round() -> void:
@@ -160,10 +169,18 @@ func _next() -> void:
 	if id < 5:
 		phase = Phase.AIM
 		disarm()
-		desk.say_hint(HINT)
+		desk.say_hint(_standing() + HINT)
 	else:
 		phase = Phase.HOUSE
 		_shot = _choose()
+
+
+## Who would score if the round ended now.
+func _standing() -> String:
+	var now := tally(sim)
+	if now[1] == 0:
+		return ""
+	return ("You are ahead by %d.     " if now[0] == 0 else "The house is ahead by %d.     ") % now[1]
 
 
 ## Sides take turns, and whoever scored last goes first.
@@ -197,19 +214,22 @@ func _take_aim(delta: float) -> void:
 	if phase == Phase.AIM and is_firing():
 		phase = Phase.PULL
 		_clock = 0.0
+		desk.say_hint("Let go to push     [Q]  Start over")
 	if phase == Phase.PULL:
 		_power = clampf(_clock / FULL_PULL, 0.0, 1.0)
 		if not is_firing():
 			if _power > 0.03:
 				_send(Vector3(START - PULL_BACK * _power, 0, _side), _aim, push(_power))
 				return
-			phase = Phase.AIM
-			_power = 0.0
+			_start_over()
 	var at := Vector3(START - PULL_BACK * _power, TOP, _side)
 	_pucks[_puck()].position = at
+	if phase == Phase.PULL: # Back with the puck, or it leaves the view.
+		look_from(Vector3(START - 0.62 - PULL_BACK * _power, TOP + 0.42, 0), Vector3(START + 1.5, TOP, 0), 8.0)
 	var way := Vector3(cos(_aim), 0, -sin(_aim))
 	_line.show()
-	_line.transform = Transform3D(Basis.looking_at(way, Vector3.UP), at + Vector3.UP * 0.0012 + way * (0.35 + RADIUS))
+	var long := lerpf(LINE.x, LINE.y, _power) # It grows with the pull.
+	_line.transform = Transform3D(Basis.looking_at(way, Vector3.UP) * Basis.from_scale(Vector3(1, 1, long)), at + Vector3.UP * 0.0012 + way * (long / 2.0 + RADIUS))
 
 
 ## The middle of the pull changes the speed least, because that is where the
@@ -342,7 +362,7 @@ func _make_line() -> MeshInstance3D:
 	pale.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	pale.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	var stroke := BoxMesh.new()
-	stroke.size = Vector3(0.0045, 0.0004, 0.7)
+	stroke.size = Vector3(0.0045, 0.0004, 1.0)
 	stroke.material = pale
 	var line := part(stroke, Vector3.ZERO)
 	line.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

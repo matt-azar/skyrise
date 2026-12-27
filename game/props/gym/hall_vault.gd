@@ -11,6 +11,8 @@ const LANDING := -1.9
 const FAST := 5.6
 const UP_SECONDS := 0.42
 const OVER_SECONDS := 0.86
+const FAIR := 0.6 # A jump or push timed worse than this is named after the landing.
+const LATE := 0.24 # A push this long after the hands come down does nothing.
 
 var phase := Phase.IDLE
 var takeoff := 0.0 ## How well the jump was timed, 0 to 1.
@@ -22,6 +24,8 @@ var _clock := 0.0
 var _stride := 0.0
 var _press := -1.0
 var _jumped_at := 0.0
+var _pushed_at := 0.0 # Share of the way over the horse. A late push still counts.
+var _fault := ""
 var _board: Node3D
 
 
@@ -44,6 +48,8 @@ func _mount() -> void:
 	_clock = 0.0
 	takeoff = 0.0
 	push_off = 0.0
+	_pushed_at = 0.0
+	_fault = ""
 
 
 func _dismount() -> void:
@@ -59,17 +65,24 @@ func _key(event: InputEvent) -> void:
 		match phase:
 			Phase.READY:
 				phase = Phase.RUN
-				desk.say_hint("")
+				desk.say_hint("[Space]  Jump on the springboard     [Q]  Stop")
 			Phase.RUN:
 				if _z < BOARD + 1.5:
 					jump()
 			Phase.UP:
 				_press = _clock
+			Phase.OVER:
+				if _press < 0.0 and _clock < LATE:
+					_press = 0.0
+					_push(1.3 - _clock / 0.2)
 
 
 ## Jumps now. Best with both feet on the end of the board.
 func jump() -> void:
 	takeoff = clampf(1.15 - absf(_z - BOARD - 0.1) / 0.75, 0.0, 1.0)
+	if takeoff < FAIR:
+		_fault = "You jumped too early." if _z > BOARD + 0.1 else "You jumped too late."
+	desk.say_hint("[Space]  Push off as your hands touch the horse")
 	_jumped_at = _z
 	_clock = 0.0
 	_press = -1.0
@@ -108,12 +121,12 @@ func _ride(delta: float) -> void:
 			var peak := lerpf(1.95, 2.35, takeoff)
 			see(Vector3(0, lerpf(EYES, peak, sin(share * PI / 2.0)), lerpf(_jumped_at, HORSE + 0.12, share)), Basis(Vector3.RIGHT, -0.5 * share))
 			if share >= 1.0:
-				push_off = clampf(1.3 - (_clock - _press) / 0.2, 0.0, 1.0) if _press >= 0.0 else 0.0
 				phase = Phase.OVER
+				var early := _clock - _press
 				_clock = 0.0
 				sound("gym_hall_grab", Vector3(0, 1.3, 0), -4.0, 0.85)
-				if push_off > 0.0:
-					sound("gym_hall_whoosh", Vector3(0, 2, 0), -6.0)
+				if _press >= 0.0:
+					_push(1.3 - early / 0.2)
 		Phase.OVER:
 			_fly()
 		Phase.LAND:
@@ -125,14 +138,32 @@ func _ride(delta: float) -> void:
 				desk.leave()
 
 
+## Pushes off the horse. `well` is how well it was timed, from 1 down.
+func _push(well: float) -> void:
+	push_off = clampf(well, 0.0, 1.0)
+	_pushed_at = clampf(_clock / OVER_SECONDS, 0.0, 1.0)
+	if push_off > 0.0:
+		sound("gym_hall_whoosh", Vector3(0, 2, 0), -6.0)
+
+
+## What to do better next time, or nothing after a good vault.
+func fault() -> String:
+	if not _fault.is_empty() or push_off >= FAIR:
+		return _fault
+	if _press < 0.0:
+		return "You did not push off the horse."
+	return "You pushed off too early." if _pushed_at == 0.0 else "You pushed off too late."
+
+
 func _fly() -> void:
 	var share := clampf(_clock / OVER_SECONDS, 0.0, 1.0)
 	var top := lerpf(1.95, 2.35, takeoff)
-	var arch := 0.35 + 0.75 * push_off
-	var eye := Vector3(0, lerpf(top, EYES, share) + arch * 4.0 * share * (1.0 - share) * 0.75, lerpf(HORSE + 0.12, LANDING, share))
+	var since := clampf(inverse_lerp(_pushed_at, 1.0, share), 0.0, 1.0)
+	var arch := 0.35 * share * (1.0 - share) + 0.75 * push_off * since * (1.0 - since)
+	var eye := Vector3(0, lerpf(top, EYES, share) + arch * 3.0, lerpf(HORSE + 0.12, LANDING, share))
 	eye.y = minf(eye.y, 3.45)
 	# A good push turns the player right over. A poor one straddles the horse.
-	var turned := -0.5 - (TAU - 0.5) * smoothstep(0.0, 0.92, share) if push_off > 0.25 else -0.5 * (1.0 - smoothstep(0.2, 0.9, share))
+	var turned := -0.5 - (TAU - 0.5) * smoothstep(_pushed_at, 0.92, share) if push_off > 0.25 else -0.5 * (1.0 - smoothstep(0.2, 0.9, share))
 	see(eye, Basis(Vector3.RIGHT, turned))
 	if share >= 1.0:
 		phase = Phase.LAND
@@ -141,4 +172,6 @@ func _fly() -> void:
 		sound("gym_hall_mat", Vector3(0, 0, LANDING), 0.0)
 		set_down(Vector3(0, 0.08, LANDING), Vector3.FORWARD)
 		fact("gym_vault")
+		if not fault().is_empty():
+			Captions.say(self, fault(), 2.5)
 		judged(4.6 + takeoff * 2.2 + push_off * 3.0 + randf_range(-0.1, 0.2))

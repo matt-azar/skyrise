@@ -139,12 +139,14 @@ func test_moon_lab_golf_flies_far_and_stays() -> void:
 	await stand_outside(30.2, -22.7)
 	await use(golf.get_node(^"Station") as Interactable, "the tee")
 	check(game.player.station != null, "not playing")
+	check((golf.get_node(^"FlagLamps") as Node3D).visible, "the flags have no lamps to be seen by")
 	await physics_frames(10)
 	Input.action_press(&"fire")
 	await wait_until(func() -> bool: return golf.power > 0.9, 4.0, "the backswing")
 	Input.action_release(&"fire")
 	await wait_until(func() -> bool: return golf.state == MoonLabGolf.AWAY, 2.0, "the hit")
 	await wait_until(func() -> bool: return golf.best > 0.0, 60.0, "the ball to stop")
+	check(golf.closest < 1000.0, "how near the flag it lies was not kept")
 	check(golf.best > 120.0 and golf.best < 300.0, "it went %.0f m" % golf.best)
 	check("golf" in base().entries, "nothing in the log")
 	var count := golf.lying.size()
@@ -156,6 +158,22 @@ func test_moon_lab_golf_flies_far_and_stays() -> void:
 	if count > 0:
 		var at := golf.lying[0]
 		check(absf(at.y + MoonBase.middle.y - MoonGround.height(at + MoonBase.middle)) < 0.2, "the ball does not lie on the ground")
+
+
+func test_moon_lab_golf_tells_how_far_and_where_it_missed() -> void:
+	var golf := await enter("LabGolf") as MoonLabGolf
+	for flag: int in MoonLabGolf.PINS.size():
+		var way := golf.global_basis.inverse() * (MoonBase.middle + Vector3(MoonLabGolf.PINS[flag].x, 0, MoonLabGolf.PINS[flag].y) - golf.to_global(MoonLabGolf.TEE))
+		golf._aim = atan2(-way.x, -way.z)
+		equal(golf.flag_ahead(), flag, "the flag straight ahead")
+		check(golf.distance_to(flag) < golf.carry(1.0) * 1.05, "flag %d is out of reach at %.0f m" % [flag + 1, golf.distance_to(flag)])
+	var tee := golf.to_global(MoonLabGolf.TEE) - MoonBase.middle
+	var pin := MoonLabGolf.PINS[0]
+	var ahead := (pin - Vector2(tee.x, tee.z)).normalized()
+	var short := pin - ahead * 10.0
+	equal(golf._missed_by(0, Vector3(short.x, 0, short.y)), "It is 10 meters short of flag 1.", "a short ball")
+	var right := pin + Vector2(-ahead.y, ahead.x) * 8.0 + ahead * 5.0
+	equal(golf._missed_by(0, Vector3(right.x, 0, right.y)), "It is 5 meters past and 8 meters to the right of flag 1.", "a wide ball")
 
 
 func test_moon_lab_probe_sends_pictures() -> void:

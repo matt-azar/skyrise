@@ -50,9 +50,9 @@ func catch(ball: RigidBody3D, distance: float) -> void:
 	streak += 1
 	_pile()
 	sound("paper_bin", Vector3(0, 0.2, 0), -4.0, randf_range(0.94, 1.06))
-	var said := "In, from %.1f m. That makes %d." % [distance, total]
+	var said := "You threw it in from %d feet." % maxi(roundi(distance * 3.281), 1)
 	if streak > 1:
-		said = "%d in a row, from %.1f m. That makes %d." % [streak, distance, total]
+		said += " That is %d in a row." % streak
 	Captions.say(self, said, 3.0)
 	fact("office.paper_bin")
 	_describe(Hands.carried(self))
@@ -70,7 +70,7 @@ func _use(player: Player) -> void:
 		inside = 0
 		_pile()
 		sound("paper_crumple", Vector3(0, 0.2, 0), -6.0, 0.7)
-		Captions.say(self, "Empty again. %d thrown in so far." % total, 3.0)
+		Captions.say(self, "You emptied the bin. You have thrown in %d so far." % total, 3.0)
 	_describe(hands.item)
 
 

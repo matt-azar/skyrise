@@ -194,7 +194,7 @@ func release(at: Vector3, velocity: Vector3, spin: Vector3, by := "", feet := Ve
 			start_clock()
 		if mode == Mode.HORSE and mark.is_finite() and _flat_distance(feet, mark) > 1.0:
 			ball.by = ""
-			_say("From the mark.")
+			_say("Shoot from the circle on the floor.")
 	return ball
 
 
@@ -434,7 +434,7 @@ func _horse_judged(by: String, made: bool) -> void:
 		var setting := _visitor_sets
 		if setting and made:
 			_set_mark(_spot_in_world(_visitor_spot))
-			_say("VISITOR made it. From the mark.")
+			_say("VISITOR made it. Shoot from the circle on the floor.")
 		elif not setting and not made:
 			_letter(1)
 		else:

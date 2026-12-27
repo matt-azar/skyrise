@@ -104,6 +104,55 @@ func test_pinballs_stay_on_the_table() -> void:
 	game.free()
 
 
+## A car that rolls over the line after its time is up still gets the full time.
+func test_a_late_checkpoint_costs_nothing() -> void:
+	var game := _new_game("empty_avenue")
+	game.begin()
+	game.step()
+	game.set(&"_at", 200.0 * 1500 - 50.0)
+	game.set(&"_speed", 9000.0)
+	game.set(&"_time", -2.5)
+	(game.get(&"_cars") as Array).clear()
+	var before := game.score
+	game.step()
+	equal(game.get(&"_stage"), 2, "stage")
+	check(game.score >= before, "the checkpoint took points away")
+	check(game.get(&"_time") > 30.0, "the late time was taken off the new time")
+	game.free()
+
+
+func test_pinball_says_what_to_do() -> void:
+	var game := _new_game("blackout")
+	game.begin()
+	var said: Array[String] = []
+	for tick: int in 260:
+		game.step()
+		if game.get(&"_notice") not in said:
+			said.append(game.get(&"_notice"))
+	check("HIT 6 YELLOW BREAKERS" in said, "the breakers were never named")
+	for target: RefCounted in game.get(&"_targets"):
+		game.call(&"_trip", target)
+	equal(game.get(&"_notice"), "DISTRICT 1 RESTORED", "the display")
+	for tick: int in 150:
+		game.step()
+	equal(game.get(&"_notice"), "HIT THE SUBSTATION", "the display later")
+	game.free()
+
+
+func test_a_swarm_tells_its_bonus() -> void:
+	var game := _new_game("moth_hour")
+	game.begin()
+	game.set(&"_wave", 4)
+	game.set(&"_swarm", true)
+	game.set(&"_caught", 28)
+	(game.get(&"_moths") as Array).clear()
+	var before := game.score
+	game.step()
+	equal(game.score, before + 2800, "points for the swarm")
+	check((game.get(&"_haul") as String).contains("2800"), "the bonus is not shown")
+	game.free()
+
+
 func test_playing_saves_scores_and_idle_screens_stop() -> void:
 	await start_on(12)
 	var station := _station("MothHour")

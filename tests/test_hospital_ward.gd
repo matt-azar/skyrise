@@ -228,6 +228,7 @@ func test_hospital_ward_pulse() -> void:
 		pulse.count()
 		await wait_until(func() -> bool: return pulse.felt > now, 4.0, "a beat")
 	await wait_until(func() -> bool: return not pulse.last.is_empty(), 4.0, "the result")
+	check(pulse.last.contains("of 14 beats"), "the count isn't told: " + pulse.last)
 	check(pulse.last.contains("74"), "a well counted pulse, not: " + pulse.last)
 	await leave(station)
 

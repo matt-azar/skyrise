@@ -63,6 +63,7 @@ var _needle: Node3D
 var _rod: Node3D
 var _maul: Node3D
 var _spin := 0.0
+var _peg: Node3D ## In the edge of the card, at the course that is asked for.
 var _card_off := PI # How far the card is turned from the truth.
 var _groan: AudioStreamPlayer3D
 var _rush: AudioStreamPlayer3D
@@ -77,6 +78,11 @@ func _ready() -> void:
 	_card = pivot(Vector3.ZERO, _bowl)
 	part(_disc(0.149), Vector3.ZERO, _card).visibility_range_end = 0.0
 	ball(0.007, Vector3(0, 0.004, 0), "#9a7a3e r0.35 m0.9", _card)
+	_peg = pivot(Vector3(0, 0.003, 0), _card)
+	box(Vector3(0.010, 0.006, 0.034), Vector3(0, 0, -0.128), "#c8401e r0.5 g0.5", _peg)
+	_peg.hide()
+	# The lubber's line, which shows where her bow points.
+	box(Vector3(0.036, 0.004, 0.005), Vector3(0.136, 0.010, 0), "#141210 r0.6", _bowl)
 	_old = pivot(Vector3(0, 0.003, 0), _card)
 	for x: float in [-0.022, 0.022]:
 		box(Vector3(0.005, 0.0025, 0.19), Vector3(x, 0, 0), "#39465a r0.3 m0.8", _old)
@@ -136,6 +142,8 @@ func _take() -> void:
 	_age = 0.0
 	steady = 0.0
 	_said = ""
+	_set_peg()
+	_peg.show()
 	set_process(true)
 	sound("moby_ship_tiller", PIVOT, -4.0)
 	_groan.volume_linear = 0.0
@@ -148,7 +156,14 @@ func _take() -> void:
 		Captions.say(self, "%s is the course. But the compass is turned end for end, so by the card it is %s." % [point_name(wanted()), point_name(wanted() + 180.0).to_lower()], 8.0)
 
 
+## The card carries the peg round with it. With the needles turned it is set where the card, and
+## not the ship, says the course is.
+func _set_peg() -> void:
+	_peg.rotation.y = -deg_to_rad(wanted() + (0.0 if needle_right else 180.0))
+
+
 func _let_go() -> void:
+	_peg.hide()
 	_groan.stop()
 	_rush.stop()
 	get_tree().call_group(MobyShipGear.SWAYS, &"sway", 0.0)
@@ -188,7 +203,7 @@ func _judge(delta: float) -> void:
 	var on := is_on_course()
 	steady = steady + delta if on else maxf(0.0, steady - delta * 0.5)
 	var off := rad_to_deg(angle_difference(deg_to_rad(heading), deg_to_rad(wanted())))
-	var say := "Steady. Hold her so." if on else "Bring her to starboard, %s." % ("a touch" if off < 20.0 else "and keep on") if off > 0.0 else "Bring her to larboard, %s." % ("a touch" if off > -20.0 else "and keep on")
+	var say := "Steady. Hold her so for %d seconds." % ceili(HOLD - steady) if on else "Bring her to starboard, %s." % ("a touch" if off < 20.0 else "and keep on") if off > 0.0 else "Bring her to larboard, %s." % ("a touch" if off > -20.0 else "and keep on")
 	var text := "Course %s   Card %s   %s" % [point_name(wanted() + (0.0 if needle_right else 180.0)), point_name(reading()), say]
 	if text != _said:
 		_said = text
@@ -203,6 +218,7 @@ func _keep_course() -> void:
 	Pequod.enter(self, "helm")
 	fact("moby_ship_helm")
 	course += 1
+	_set_peg()
 	get_tree().create_timer(6.0).timeout.connect(func() -> void:
 		if _steer.in_use():
 			Captions.say(self, "The course is %s now." % point_name(wanted()).to_lower(), 4.0))

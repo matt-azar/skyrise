@@ -39,6 +39,7 @@ var _swing := 0.0
 var _aim := 0.0
 var _hand: Node3D
 var _gauge: MeshInstance3D
+var _last_throw: MeshInstance3D ## Where the gauge ended for the last penny.
 var _over := 0.0
 var _dice := RandomNumberGenerator.new()
 
@@ -68,6 +69,8 @@ func _ready() -> void:
 	_hand = pivot(FROM)
 	_gauge = box(Vector3(0.012, 0.012, 0.2), Vector3(0, 0, -0.1), "#ffd08a g0.8 a0.6", _hand)
 	_gauge.visible = false
+	_last_throw = box(Vector3(0.06, 0.006, 0.006), Vector3.ZERO, "#fff0cf g0.8 a0.8", _hand)
+	_last_throw.visible = false
 	_station = station("Pitch pennies", HINT, Vector3(0.36, 0.2, 0.3), Vector3(0.62, 0.08, LINE + 0.05), Vector3(0.0, 1.45, LINE + 0.42), Vector3(0, 0.2, 0.0))
 	_station.field_of_view = 48.0
 	_station.began.connect(func() -> void:
@@ -75,6 +78,7 @@ func _ready() -> void:
 		set_process(true))
 	_station.finished.connect(func() -> void:
 		_gauge.visible = false
+		_last_throw.visible = false
 		_charging = false)
 	set_process(false)
 	_write()
@@ -101,6 +105,20 @@ func _write() -> void:
 	_marks.text = text.strip_edges()
 
 
+## Says how many pennies are thrown, where the last one lies and which is nearest.
+func _tell() -> void:
+	var line := HINT
+	var nearest := INF
+	var last := 0
+	for i: int in thrown:
+		if pennies[i].down:
+			last = i
+			nearest = minf(nearest, reach(pennies[i]))
+	if nearest < INF:
+		line += "      Penny %d of %d:  %s      Nearest:  %s" % [last + 1, COINS, inches(reach(pennies[last])), inches(nearest)]
+	_station.say_hint(line)
+
+
 func _new_round() -> void:
 	thrown = 0
 	_over = 0.0
@@ -109,6 +127,7 @@ func _new_round() -> void:
 		penny.flying = false
 		penny.down = false
 		penny.leans = false
+	_tell()
 
 
 ## Throws the next penny. `power` runs from 0 to 1 and `aim` in degrees.
@@ -168,6 +187,8 @@ func _aim_and_swing(delta: float) -> void:
 	elif _charging:
 		_charging = false
 		_gauge.visible = false
+		_last_throw.position.z = -0.2 * _gauge.scale.z
+		_last_throw.visible = true
 		throw(pingpong(_swing, 1.0), _aim)
 		_swing = 0.0
 	else:
@@ -214,6 +235,8 @@ func _settle(penny: Penny, leans: bool) -> void:
 	penny.leans = leans
 	penny.speed = Vector3.ZERO
 	sound("jazz_alley_penny_spin", penny.at, -14.0, randf_range(0.95, 1.1))
+	if _station.in_use():
+		_tell()
 
 
 func _pose(penny: Penny) -> void:

@@ -108,6 +108,20 @@ func test_membership_and_games() -> void:
 
 
 func test_every_crumb_can_be_eaten() -> void:
+	# A press just before landing still jumps.
+	var tape: ArcadeGame = Carts.game("tape_jump")
+	add_child(tape)
+	tape.begin()
+	tape.step()
+	tape.set(&"_y", 6.0)
+	tape.set(&"_fall", -2.0)
+	tape.fire_tapped = true
+	tape.step()
+	tape.fire_tapped = false
+	for tick: int in 4:
+		tape.step()
+	check(tape.get(&"_fall") > 0.0 and tape.get(&"_y") > 0.0, "the early press was lost")
+	tape.free()
 	var rat: ArcadeGame = Carts.game("mall_rat")
 	add_child(rat)
 	if rat.get(&"_floor").is_empty():

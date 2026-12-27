@@ -92,7 +92,7 @@ func _ride(delta: float) -> void:
 			var was := floori(held)
 			held += delta
 			if floori(held) > was and floori(held) in [3, 5, 10, 20, 30]:
-				desk.say_hint("Held %d seconds" % floori(held))
+				desk.say_hint("Held for %d seconds     [S]  Come down     [Q]  Let go" % floori(held))
 				if held >= 10.0:
 					fact("gym_rings_held")
 			if held > 34.0:

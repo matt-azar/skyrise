@@ -35,7 +35,7 @@ var _pictures: Dictionary[String, Texture2D] = {}
 func _setup() -> void:
 	size = Vector2i(ACROSS * TILE, DOWN * TILE + 32)
 	title = "MALL RAT"
-	controls = ["W A S D  SCURRY"]
+	controls = ["W A S D  SCURRY", "EAT EVERY CRUMB", "A PRETZEL PUTS THE GUARDS TO SLEEP"]
 	ink = Color("ffd86a")
 	paper = Color("140a1c")
 	par = 9000
@@ -204,6 +204,7 @@ func _paint() -> void:
 		_put("rat", _middle(_from, _rat, float(_step) / TICKS[mini(_storey, 4)]), _way.x > 0)
 	text(str(score), Vector2(4, 6), Color.WHITE)
 	text("FLOOR %d" % (_storey + 1), Vector2(size.x / 2.0, 6), ink, 1.0, 0.5)
+	text("BEST %d" % maxi(table()[0][1], score), Vector2(4, size.y - 10), Color("ff6fd0"))
 	for i: int in _lives - 1:
 		_put("rat", Vector2(size.x - 10 - i * 12, 10), false)
 

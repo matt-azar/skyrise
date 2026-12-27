@@ -176,7 +176,7 @@ func is_examining() -> bool:
 func describe() -> void:
 	if not is_inside_tree():
 		return
-	if item == null:
+	if item == null or _player.station != null: # Its keys do nothing at a station.
 		Captions.carry(self, "")
 		return
 	var words := item.title
@@ -219,7 +219,9 @@ func _turn(amount: Vector2) -> void:
 func _process(delta: float) -> void:
 	if item == null:
 		return
-	visible = _player.station == null
+	if visible != (_player.station == null):
+		visible = not visible
+		describe()
 	var free := _player.station == null and not _player.frozen
 	_drawn = -1.0 if not free else _drawn + delta if _drawn >= 0.0 else -1.0
 	# Lag a little behind quick turns, as hands do.

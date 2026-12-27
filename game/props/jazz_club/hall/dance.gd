@@ -50,6 +50,7 @@ var _beat := 0.0 # From the first step. The count comes before 0.
 var _last_whole := 0
 var _band_from := -INF # The band's beat when this dance starts, if it keeps the time.
 var _hit := false
+var _missed := false # The step before this one.
 var _wobble := 0.0
 var _pose := Vector3.ZERO # x, z and yaw, where the pupil is now.
 var _from_view := Transform3D.IDENTITY
@@ -101,6 +102,7 @@ func begin(which: int) -> void:
 	hits = 0
 	steps_done = 0
 	_hit = false
+	_missed = false
 	_wobble = 0.0
 	_onto = 0.0
 	_from_view = _station.view.global_transform
@@ -204,8 +206,24 @@ func _pose_after(count: int) -> Vector3:
 func _finish_step() -> void:
 	if not _hit:
 		_wobble = 1.0
+	_missed = not _hit
 	_hit = false
 	steps_done += 1
+	_count()
+
+
+## The steps in time so far, and what was wrong with the last one.
+func _count(why := "") -> void:
+	_station.say_hint("%s      %d of %d in time%s" % [DANCING, hits, steps_done, "" if why.is_empty() else "      " + why])
+
+
+## Why a step didn't count. A late one is weighed against the beat that just went by.
+func _fault(way: int) -> String:
+	var steps: Array = DANCES[dance].steps
+	var due := int(steps[steps_done % steps.size()][1])
+	if _missed and way == int(steps[(steps_done - 1) % steps.size()][1]) and (way != due or _beat - _step_beat(steps_done - 1) < _step_beat(steps_done) - _beat):
+		return "Too late"
+	return "Too early" if way == due else "Wrong step"
 
 
 func _on_beat(number: int) -> void:
@@ -267,6 +285,7 @@ func step(way: int) -> bool:
 	var off := absf(_step_beat(steps_done) - _beat) * _beat_seconds()
 	if way != int(steps[steps_done % steps.size()][1]) or off > EARLY:
 		_wobble = maxf(_wobble, 0.5)
+		_count(_fault(way))
 		return false
 	_hit = true
 	hits += 1

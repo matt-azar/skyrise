@@ -5,6 +5,7 @@ extends GymRingProp
 const MIDDLE := 1.5
 const TOP := 3.7
 const RADIUS := 0.105
+const HINT := "[A] [D] or the mouse  Hit it as it comes through the middle      [Esc]  Step away"
 const EYE := Vector3(0, 1.64, 0.88)
 
 var away := Vector2.ZERO
@@ -26,14 +27,15 @@ func _ready() -> void:
 	for y: float in [-1.0, 1.0]:
 		cylinder(0.018, 0.03, Vector3(0, y * RADIUS, 0), "chrome", _ball)
 		_cords.append(cylinder(0.007, 1.0, Vector3.ZERO, "#f1ece0 r0.8"))
-	_station = station("Hit the double-end ball", "[A] [D] or the mouse  Hit it as it comes through the middle      [Esc]  Step away",
+	_station = station("Hit the double-end ball", HINT,
 			Vector3(0.36, 0.5, 0.36), Vector3(0, MIDDLE, 0), EYE, Vector3(0, MIDDLE, 0))
 	_station.began.connect(func() -> void:
 		_fists = GymRingFists.new()
 		_station.view.add_child(_fists)
 		_fists.target = _station.view.to_local(to_global(Vector3(0, MIDDLE, RADIUS + 0.06)))
 		_fists.landed.connect(_landed)
-		streak = 0)
+		streak = 0
+		_station.say_hint(("Best: %d in a row      " % best if best > 0 else "") + HINT))
 	_station.finished.connect(func() -> void:
 		_fists.queue_free()
 		_fists = null)
@@ -74,7 +76,7 @@ func _landed(hand: int, power: float) -> void:
 	streak += 1
 	if streak > best:
 		best = streak
-	if streak % 10 == 0:
+	if streak % 5 == 0:
 		tell("%d in a row." % streak, 1.5)
 	speed += Vector2((-0.5 if hand == 1 else 0.5) * randf_range(0.6, 1.8), -2.2 - power * 3.0)
 	sound(S + "slap", Vector3(0, MIDDLE, 0), -5.0, randf_range(1.05, 1.25))
