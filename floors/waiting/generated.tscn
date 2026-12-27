@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 4f527bf676ee1f60a2ee6225af23bee9 as e1d94f42e4426dbdee35cd1a634f36e0
+; built from 8d4dc0065b2f72cea93883edd889e84f as add4aee15eefe1ce04a2d52fd79df265
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/light_panel.tres" id="ext_2"]
@@ -2127,7 +2127,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.54, 4.6)
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2.03, 9)
 
 [node name="Placard" parent="Props" unique_id=1678782303 instance=ExtResource("ext_56")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1, 0, 2)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.45, 0, 3.1)
 
 [node name="Dispenser" parent="Props" unique_id=1987087349 instance=ExtResource("ext_42")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.32, 0, 0)

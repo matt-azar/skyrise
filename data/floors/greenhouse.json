@@ -64,7 +64,7 @@
     {"id": "great_tree", "kind": "greenhouse_great_tree", "at": [0, 8.4], "yaw": 180},
     {"id": "tree_bed", "kind": "greenhouse_tree_bed", "at": [0, 8.4]},
     {"id": "pond", "kind": "greenhouse_pond", "at": [0, 8.4], "yaw": 180},
-    {"id": "welcome", "kind": "greenhouse_welcome_board", "at": [3.3, 2.75], "yaw": 180},
+    {"id": "welcome", "kind": "greenhouse_welcome_board", "at": [1.75, 3.0], "yaw": 215},
     {"id": "fountain_valve", "kind": "greenhouse_fountain_valve", "at": [-3.3, 3.3], "yaw": 180},
     {"id": "post_roots", "kind": "greenhouse_audio_post", "at": [-1.75, 3.3], "yaw": 180, "set": {"stop": 1}},
     {"id": "post_pond", "kind": "greenhouse_audio_post", "at": [5.3, 7], "yaw": 90, "set": {"stop": 2}},

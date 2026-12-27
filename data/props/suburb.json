@@ -535,6 +535,9 @@
     "suburb_easel": {"script": "res://game/props/suburb/label.gd", "models": [{"scene": "res://art/models/suburb_street/signs.glb", "at": [0, 0, 0], "only": ["easel"]}], "boxes": [
       {"size": [0.62, 1, 0.4], "at": [0, 0, 0], "material": "none"}
     ]},
+    "suburb_trestle_top": {"boxes": [
+      {"size": [1.6, 0.02, 0.9], "at": [0, 0.751, 0], "material": "suburb_ply"}
+    ]},
     "suburb_sawhorse": {"models": [{"scene": "res://art/models/suburb_street/lawn.glb", "at": [0, 0, 0], "only": ["sawhorse"]}], "boxes": [
       {"size": [1.1, 0.75, 0.4], "at": [0, 0, 0], "material": "none"}
     ]},

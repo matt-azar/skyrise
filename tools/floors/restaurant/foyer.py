@@ -190,7 +190,7 @@ def lift_frame():
 
 def hatch():
     """The counter through the hatch. +Z is the guests' side."""
-    parts = [b(1.78, 0.032, 0.62, 0, 1.0, -0.12, WOOD, r=0.012), b(1.74, 0.07, 0.03, 0, 0.93, 0.165, WOOD, r=0.01), b(1.6, 0.92, 0.36, 0, 0, -0.29, WOOD, r=0.02)]
+    parts = [b(1.78, 0.038, 0.62, 0, 1.0, -0.12, WOOD, r=0.012), b(1.74, 0.07, 0.03, 0, 0.93, 0.165, WOOD, r=0.01), b(1.6, 0.92, 0.36, 0, 0, -0.29, WOOD, r=0.02)]
     parts += [{**q, "at": [q["at"][0], rn(q["at"][1] + 1.0), rn(q["at"][2] + 0.11)]} for q in frame(1.7, 1.27, thick=0.034)]
     # A roll of tickets, a dish of pins and a jar of odd buttons.
     parts += [lathe([[0.012, 0], [0.045, 0], [0.045, 0.03], [0.012, 0.03], [0.012, 0]], 0.62, 1.05, -0.3, "#d8a24a r0.8", sides=20, turn=[90, 0, 0]), b(0.05, 0.02, 0.04, 0.62, 1.03, -0.3, BRASS, r=0.004), b(0.032, 0.0015, 0.09, 0.62, 1.031, -0.25, "#d8a24a r0.8"),
