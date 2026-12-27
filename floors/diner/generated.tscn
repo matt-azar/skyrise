@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from f5d8938acd21586e7d9344e3352b2b3b as 7ed3fd5afe7186e67d309e51310e56a2
+; built from 80508230fc96645bc97c56da7f10f715 as 7ed3fd5afe7186e67d309e51310e56a2
 
 [ext_resource type="Material" path="res://art/materials/diner_asphalt.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/diner_ceiling.tres" id="ext_2"]

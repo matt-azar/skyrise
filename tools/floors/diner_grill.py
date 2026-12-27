@@ -317,7 +317,7 @@ wprops(apart=True, name="diner_grill", props={
     "diner_grill_clock": prop(clock(), script="diner/grill_clock", lods=True), "diner_grill_hooks": prop(hooks(), script="diner/grill_hooks", merge=True),
     "diner_grill_mop": prop(mop(), script="diner/grill_mop", lods=True), "diner_grill_door": prop(back_door(), script="diner/grill_door", merge=True),
     "diner_grill_fan": prop([b(.05, .2, .02, 0, -.1, .012, STEEL, r=.006), tube([[0, 0, .02], [0, 0, .09]], .014, STEEL, sides=8), b(.05, .05, .05, 0, -.025, .06, TURQUOISE, r=.012)], script="diner/grill_fan", merge=True),
-    "diner_grill_tiles": prop(tiles()), "diner_grill_fridge": prop(fridge(), script="hinged", lods=True),
+    "diner_grill_tiles": prop(tiles()), "diner_grill_fridge": prop(fridge(), script="hinged_framed", lods=True),
     "diner_grill_stores": prop(stores(), models=[model("diner_flour_sacks"), model("food_potatoes", .7, .215, 0, 40)], lods=True), "diner_grill_staff_table": prop(staff_table(), lods=True),
     "diner_grill_stool": prop(stool(), lods=True, seats=[{"at": [0, 0.47, 0], "size": [0.45, 0.6, 0.45], "yaw": 0}]),
     "diner_grill_cold": prop(cold(), script="diner/grill_cold", lods=True),
