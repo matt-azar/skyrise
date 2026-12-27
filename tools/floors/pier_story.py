@@ -124,15 +124,9 @@ def workbench():
     parts += [s(0.08, 0.84, 0.08, x, 0, z, OAK) for x in (-1.5, 0, 1.5) for z in (-0.26, 0.26)]
     parts += [b(3.2, 0.7, 0.02, 0, 1.12, -0.325, WALL["cream"])]
     # Tools on nails, each over its painted shape
-    for x, kind in ((-0.62, 0), (-0.44, 1), (-0.24, 2), (-0.04, 0), (0.12, 3), (0.28, 3), (0.44, 3)):
-        if kind == 0:
-            parts += [b(0.022, 0.26, 0.012, x, 1.2, -0.3, STEEL), cyl(0.07, 0.014, x, 1.45, -0.3, STEEL, turn=[90, 0, 0])]
-        elif kind == 1:
-            parts += [b(0.026, 0.3, 0.024, x, 1.18, -0.3, WOOD), b(0.11, 0.035, 0.035, x, 1.46, -0.295, IRON)]
-        elif kind == 2:
-            parts += [prism([[-0.06, 0], [0.05, 0], [0.02, 0.36], [-0.03, 0.36]], 0.005, x, 1.13, -0.3, STEEL), b(0.1, 0.09, 0.025, x, 1.46, -0.3, WOOD, r=0.01)]
-        else:
-            parts += [cyl(0.026, 0.1, x, 1.4, -0.295, CORAL), cyl(0.008, 0.17, x, 1.23, -0.295, STEEL)]
+    for x, kind, y in ((-0.66, "spanner_long", 1.22), (-0.5, "hammer_hung", 1.2), (-0.28, "saw_hung", 1.14), (-0.08, "spanner_short", 1.28),
+                       (0.08, "pliers_red", 1.3), (0.2, "driver_red", 1.24), (0.3, "driver_amber", 1.28), (0.4, "driver_green", 1.3), (0.54, "coil_tan", 1.34)):
+        parts += made(kind, x, y, -0.298, kit="service_things")
     # Below: paint drums, a spare motor and rope
     parts += [cyl(0.26, 0.32, -1.1, 0.23, -0.04, IRON), cyl(0.26, 0.32, -0.8, 0.23, -0.06, TEAL), cyl(0.3, 0.42, 0.55, 0.24, -0.04, RUSTY["iron"], turn=[0, 0, 90]), cyl(0.06, 0.56, 0.55, 0.42, -0.04, STEEL, turn=[0, 0, 90]),
               *[tube([[math.cos(a / 8 * math.tau) * 0.15, 0.25 + i * 0.03, math.sin(a / 8 * math.tau) * 0.15] for a in range(9)], 0.016, "#8c7650 r1", x=1.12, z=-0.04, sides=5) for i in range(4)]]

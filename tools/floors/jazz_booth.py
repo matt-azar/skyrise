@@ -5,7 +5,7 @@ What moves is in game/props/jazz_club/booth/.
 import random
 
 from jazz_kit import *
-from made_things import carton, file_box
+from made_things import made, carton, file_box
 
 dice = random.Random(47)
 S = "jazz_club/booth/"
@@ -160,14 +160,11 @@ def bench():
     parts += [b(0.06, 0.76, 0.06, x, 0, z, WOOD) for x in (-0.58, 0.58) for z in (-0.2, 0.2)] + [b(1.16, 0.09, 0.02, 0, 0.67, 0.22, WOOD)]
     # Pegboard with tools hung where their outlines are.
     parts += [b(1.26, 0.62, 0.015, 0, 1.12, -0.262, PLY), *trim(1.28, 0.64, 0, 1.11, -0.252, WOOD_LOOSE, 0.02)]
-    for i, (x, long) in enumerate(((-0.52, 0.2), (-0.46, 0.17), (-0.4, 0.14), (-0.34, 0.12))): # Screwdrivers.
-        parts += [cyl(0.022, 0.075, x, 1.6 - 0.075, -0.235, ("#8c2f22 r0.3", "#c8953a r0.3", "#2d4a35 r0.3", "#8c2f22 r0.3")[i]), cyl(0.006, long, x, 1.525 - long, -0.235, STEEL)]
-    for x, a in ((-0.2, 9), (-0.08, 7)): # Pliers.
-        parts += [b(0.012, 0.13, 0.01, x - 0.014, 1.38, -0.235, "#7a2f26 r0.6", turn=[0, 0, -a]), b(0.012, 0.13, 0.01, x + 0.014, 1.38, -0.235, "#7a2f26 r0.6", turn=[0, 0, a]), rodz(0.022, 0.014, x, 1.51, -0.235, STEEL), b(0.02, 0.05, 0.01, x, 1.52, -0.235, STEEL, r=0.004)]
-    for i in range(3): # Coils of wire.
-        ring_ = [[0.052 * math.cos(math.tau * j / 14), 0.052 * math.sin(math.tau * j / 14) + 0.052, 0] for j in range(15)]
-        parts.append(tube(ring_, 0.011, ("#7a2f26 r0.7", "#23272f r0.7", "#b8a06a r0.7")[i], x=0.12 + i * 0.14, y=1.48, z=-0.225, sides=6))
-        parts.append(rodz(0.012, 0.05, 0.12 + i * 0.14, 1.585, -0.24, STEEL))
+    for i, (x, kind) in enumerate(((-0.52, "driver_red"), (-0.46, "driver_amber"), (-0.4, "driver_green"), (-0.34, "driver_amber"))):
+        parts += made(kind, x, 1.38 + i * 0.012, -0.238, kit="service_things")
+    parts += made("pliers_red", -0.22, 1.37, -0.243, kit="service_things") + made("pliers_blue", -0.11, 1.37, -0.243, kit="service_things") + made("spanner_short", 0.0, 1.38, -0.246, kit="service_things")
+    for i, kind in enumerate(("coil_red", "coil_black", "coil_tan")):
+        parts += made(kind, 0.14 + i * 0.14, 1.47, -0.23, kit="service_things")
     # Cartons of tubes below and on the bench.
     for i in range(15):
         parts.append(b(0.05, 0.1, 0.05, -0.5 + (i % 8) * 0.055, 0.21 + (i // 8) * 0.102, 0.0, ("#d8c49a r0.85", "#c25a42 r0.85", "#2b3a63 r0.85")[(i * 7) % 3], turn=[0, r_ if (r_ := (i * 37) % 9 - 4) else 1, 0]))

@@ -8,6 +8,7 @@ a wall radio and upholstered benches.
 All face +Z and stand on their origin.
 """
 import math
+import random
 import sys
 from pathlib import Path
 
@@ -306,6 +307,77 @@ def long_bench():
     return shade(out, .06, .4, 16)
 
 
+# --- Hand tools hung on a board: each stands on y = 0 and lies against z = 0.
+
+TOOL_STEEL = "#8f959a r0.35 m0.85"
+
+
+def screwdriver(grip, long):
+    out = [lathe([(0, 0), (.003, .001), (.0052, .012), (.0052, long - .006), (.008, long - .004), (.008, long + .008), (0, long + .008)], TOOL_STEEL, sides=10),
+           lathe([(0, long + .006), (.0105, long + .008), (.012, long + .018), (.0095, long + .028), (.0135, long + .045), (.0135, long + .07), (.01, long + .08), (.006, long + .083), (0, long + .083)], grip + " r0.3", sides=9, crease=20),
+           lathe([(.0139, 0), (.0139, .006)], "#e9e2cf r0.4", at=(0, long + .055, 0), sides=9)]
+    return shade(out, .02, .35, 12)
+
+
+def pliers(grip):
+    out = []
+    for k in (-1, 1):
+        out.append(cut_out([(k * .002, .1), (k * .016, .104), (k * .012, .14), (k * .004, .172), (k * .001, .17)][::k], .008, TOOL_STEEL, r=.0015))
+        out.append(tube([(k * .006, .104, 0), (k * .013, .08, 0), (k * .03, .04, 0), (k * .026, .006, 0)], .0062, grip + " r0.35", smooth=4, sides=8))
+    out.append(lathe([(0, 0), (.014, 0), (.014, .012), (0, .012)], TOOL_STEEL, at=(0, .106, -.006), turn=(90, 0, 0), sides=18))
+    out.append(screw(0, .106, .0062, .005))
+    return shade(out, .02, .35, 12)
+
+
+def spanner(long):
+    def jaw(y, up, r):
+        points = [(math.sin(a) * r, y + math.cos(a) * r * up) for a in [math.radians(d) for d in range(28, 333, 25)]]
+        return points + [(-r * .34, y + r * .1 * up), (r * .34, y + r * .1 * up)]
+    out = [cut_out(jaw(long - .022, 1, .022), .007, TOOL_STEEL, r=.0015),
+           cut_out(rounded(.014, long - .06, .004, steps=2), .005, TOOL_STEEL, at=(0, long / 2, 0), r=.001),
+           cut_out(circle(.018, sides=20), .007, TOOL_STEEL, at=(0, .018, 0), r=.0015, holes=[circle(.009, sides=6)[::-1]])]
+    return shade(out, .02, .35, 12)
+
+
+def hammer():
+    wood = "lib_model_oak #c08a50"
+    out = [lathe([(0, 0), (.014, .004), (.015, .03), (.01, .09), (.011, .25), (.013, .275), (0, .28)], wood, sides=12),
+           lathe([(0, -.05), (.015, -.048), (.016, -.035), (.012, -.028), (.017, -.015), (.017, .022), (.011, .03), (.014, .045), (.008, .056), (0, .058)], "#55585b r0.35 m0.85", at=(0, .262, 0), turn=(0, 0, -90), sides=16)]
+    return shade(out, .03, .4, 14)
+
+
+def saw():
+    steel = "#a5a9a8 r0.3 m0.85"
+    teeth = []
+    for i in range(22):
+        teeth += [(.034 - .0004 * i, .012 * i + .004), (.043 - .0006 * i, .012 * i + .012)]
+    out = [cut_out([(-.018, 0)] + [(.02 + x * .5, y) for x, y in teeth] + [(.045, .28), (-.04, .28)], .0016, steel)]
+    grip = [(-.048, .26), (.05, .262), (.058, .3), (.045, .375), (.018, .398), (-.03, .39), (-.05, .355), (-.028, .32), (-.052, .29)]
+    out.append(cut_out(grip, .022, "lib_model_oak #a86c3c", r=.006, holes=[rounded(.052, .045, .018, .002, .34, steps=3)[::-1]]))
+    out += [screw(x, y, .0115, .006) for x, y in ((-.025, .282), (.028, .285), (.038, .318))]
+    return shade(out, .03, .4, 14)
+
+
+def wire_coil(tone):
+    finish = tone + " r0.55"
+    out = []
+    push = random.Random(tone)
+    for i in range(4):
+        r = .05 + .004 * push.random()
+        dx, dy = push.uniform(-.004, .004), push.uniform(-.004, .004)
+        ring = [(dx + math.cos(math.tau * j / 20) * r, .058 + dy + math.sin(math.tau * j / 20) * r, (i - 1.5) * .006 + .003 * math.sin(j)) for j in range(21)]
+        out.append(tube(ring, .0038, finish, sides=6))
+    out.append(box((.016, .026, .034), (0, .095, 0), "#e9e2cf r0.6", r=.004))
+    out.append(lathe([(0, 0), (.006, 0), (.006, .03), (.009, .032), (0, .036)], TOOL_STEEL, at=(0, .106, -.016), turn=(90, 0, 0), sides=10))
+    return shade(out, .02, .35, 12)
+
+
+TOOLS = {"driver_red": lambda: screwdriver("#8c2f22", .12), "driver_amber": lambda: screwdriver("#c8953a", .09),
+         "driver_green": lambda: screwdriver("#2d4a35", .065), "pliers_red": lambda: pliers("#8a2a22"), "pliers_blue": lambda: pliers("#27406a"),
+         "spanner_long": lambda: spanner(.24), "spanner_short": lambda: spanner(.17), "hammer_hung": hammer, "saw_hung": saw,
+         "coil_red": lambda: wire_coil("#7a2f26"), "coil_black": lambda: wire_coil("#23272f"), "coil_tan": lambda: wire_coil("#b8a06a")}
+
+
 RADIOS = {"radio_walnut": "#6a4630", "radio_black": "#202227", "radio_cream": "#f2e6d6", "radio_pink": "#d86c9c",
           "radio_teal": "#1f8a86", "radio_blush": "#e2bda4", "radio_plum": "#6a3a62"}
 
@@ -314,6 +386,7 @@ def every():
     made = {"breaker_box": breaker_box, "dimmer_cabinet": dimmer_cabinet, "hand_dryer": hand_dryer, "wall_radio": wall_radio,
             "golf_bench": golf_bench, "wait_bench": wait_bench, "griddle": griddle,
             "monitor": monitor, "intercom_base": intercom_base, "register": register, "stand_table": stand_table, "cake_box": cake_box, "camera_box": camera_box, "long_bench": long_bench}
+    made.update(TOOLS)
     made.update({name: (lambda tone=tone: clock_radio(tone)) for name, tone in RADIOS.items()})
     return made
 

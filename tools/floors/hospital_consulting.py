@@ -5,6 +5,7 @@ and their numbers follow the shapes here.
 The eye test looks down the whole north side of the room, so keep z -2.1 to -1.2 clear.
 """
 from hospital_kit import *
+from made_things import bound
 
 kinds = {}
 PAINT_BIRCH = "#c39a66 r0.5"
@@ -172,7 +173,7 @@ def shelves():
                     x += w
             if end - stop_ > .2:
                 q += [b(.17, .03, .22, end - .12, y + i * .03, 0, pick.choice(colors), r=.004) for i in range(3)]
-    add("shelves", q, "shelves", lods=True)
+    add("shelves", bound(q), "shelves", lods=True)
     q = [cyl(.3, .02, 0, 0, 0, "#3c2415 r0.4"), lathe([[0, 0], [.1, 0], [.05, .03], [.02, .05], [.025, .1], [0, .1]], 0, .02, 0, "#3c2415 r0.4"), tube([[.19 * math.sin(math.radians(a)), .19 - .19 * math.cos(math.radians(a)), 0] for a in range(-23, 200, 12)], .008, BRASS, 0, .11, 0), hit(.3, .45, .3, 0, 0, 0)]
     add("globe", q, "globe")
     q = [b(.42, .03, .26, 0, 0, 0, "#2a1a10 r0.35", r=.01), b(.2, .028, .004, 0, .001, .13, BRASS), hit(.42, .68, .24, 0, 0, 0)]

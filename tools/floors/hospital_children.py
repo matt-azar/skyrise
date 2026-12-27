@@ -4,6 +4,7 @@ things, and the newborn nursery behind glass. See docs/hospital.md.
 The room is 16 by 6 m, [4, -15] to [20, -9]. The way in is at x 6 on the south side. Toys
 are modeled by tools/hospital/children_toys.py and pictures by tools/hospital/children_art.py.
 """
+from made_things import bound
 from hospital_kit import *
 
 QUILT, WHITE = "#1f3f94 r0.95", "#f1ecdf r0.95"
@@ -193,7 +194,7 @@ KINDS = {
     "hospital_children_blocks": prop([], script=S + "blocks"),
     "hospital_children_stool": prop([lathe([[0, 0], [.13, 0], [.15, .012], [.15, .03], [.14, .04], [0, .042]], 0, .28, 0, "#7a221a r0.6"), *[tube([[.08 * math.cos(a), .285, .08 * math.sin(a)], [.14 * math.cos(a), .0, .14 * math.sin(a)]], .013, BIRCH) for a in (.8, 2.9, 5.0)], hit(.26, .3, .26, 0, 0, 0)], seats=[seat(0, .32, 0, w=.36, d=.36)], lods=True),
     "hospital_children_rug": prop(rug([(1.28, "#22459c r0.98"), (1.18, "#efe4c8 r0.98"), (.98, "#7a221a r0.98"), (.9, "#efe4c8 r0.98"), (.5, "#e0b04a r0.98"), (.42, "#efe4c8 r0.98")]), lods=True),
-    "hospital_children_shelf": prop(shelf()),
+    "hospital_children_shelf": prop(bound(shelf())),
     "hospital_children_book": prop([], script=S + "book"),
     "hospital_children_bowl": prop([], script=S + "bowl"),
     "hospital_children_growth": prop([], script=S + "growth"),

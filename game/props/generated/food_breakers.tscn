@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from e0e4db5fbfa9f98068c346dc6ed6509b as 5a0cee8ae504a58d9b22b952699dbda0
+; built from 44a706758be79014c2b5ec56ca082714 as 5a0cee8ae504a58d9b22b952699dbda0
 
 [ext_resource type="Script" path="res://game/props/food_court/breaker_panel.gd" id="ext_1"]
 
