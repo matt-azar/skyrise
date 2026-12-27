@@ -77,7 +77,7 @@ PROPS = {
     "haunted_corridor_lodger_rug": prop(rug(), merge=True),
     "haunted_corridor_lodger_typewriter": json.loads((R / "data/props/hotel.json").read_text())["props"]["hotel_library_typewriter"] | {"script": "res://game/props/haunted/corridor/lodger_typewriter.gd"},
     "haunted_corridor_lodger_lamp": prop([], script="haunted/corridor/lodger_lamp", models=[model("vintage_oil_lamp", scale=.55, only=["vintage_oil_lamp", "vintage_oil_lamp_glass"])]),
-    "haunted_corridor_lodger_diary": prop([*standing_book(.18, .029, .135, 0, 0, 0, "red", "lying", -90), b(.03, .032, .035, .06, -.0015, 0, "#4a1f3a r0.6", r=.004), b(.02, .004, .022, .055, .03, 0, BRASS, r=.0015)], script="haunted/corridor/diary", merge=True),
+    "haunted_corridor_lodger_diary": prop([*standing_book(.18, .029, .135, 0, 0, 0, "red", "lying", -90), b(.03, .032, .035, .06, -.0015, 0, "#4d1812 r0.6", r=.004), b(.02, .004, .022, .055, .03, 0, BRASS, r=.0015)], script="haunted/corridor/diary", merge=True),
     "haunted_corridor_lodger_tally": prop([], script="haunted/corridor/tally"),
     "haunted_corridor_lodger_glasses": prop([lathe([[.02, 0], [.022, 0], [.017, .06], [.013, .06]], x, 0, 0, BRASS, sides=16) for x in (-.024, .024)] + [b(.03, .006, .012, 0, .045, 0, BRASS), cyl(.012, .02, 0, .035, 0, "#141216 r0.4")], script="haunted/corridor/opera_glasses", merge=True),
 }

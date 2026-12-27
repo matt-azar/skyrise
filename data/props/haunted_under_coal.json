@@ -83,7 +83,8 @@
     ]},
     "haunted_under_coal_basket": {"boxes": [
       {"size": [0.5, 0.31, 0.5], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/hospital_things/hospital_things.glb", "only": "basket", "fit": [1.32496, 1.69031, 1.31209]},
-      {"size": [0.46, 0.2, 0.46], "at": [0, 0.17, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/basement_coal_heap/basement_coal_heap.gltf", "only": "basement_coal_heap", "fit": [0.19167, 0.20827, 0.19153]},
+      {"size": [0.38, 0.02, 0.38], "at": [0, 0.19, 0], "material": "#17181a r0.9", "solid": false, "shape": "cylinder"},
+      {"size": [0.37, 0.14, 0.37], "at": [0, 0.2, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/basement_coal_heap/basement_coal_heap.gltf", "only": "basement_coal_heap", "fit": [0.15417, 0.14579, 0.15406]},
       {"size": [0.45, 0.3, 0.45], "at": [0, 0, 0], "material": "none"}
     ]},
     "haunted_under_coal_sieve": {"merge": true, "boxes": [

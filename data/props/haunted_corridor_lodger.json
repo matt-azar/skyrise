@@ -244,7 +244,7 @@
     ]},
     "haunted_corridor_lodger_diary": {"merge": true, "script": "res://game/props/haunted/corridor/diary.gd", "boxes": [
       {"size": [0.18, 0.029, 0.135], "at": [0, 0, -0.09], "material": "none", "turn": [0, -90, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "book_red_lying", "fit": [0.72, 0.71294, 0.79179]},
-      {"size": [0.03, 0.032, 0.035], "at": [0.06, -0.0015, 0], "material": "#4a1f3a r0.6", "radius": 0.004, "solid": false},
+      {"size": [0.03, 0.032, 0.035], "at": [0.06, -0.0015, 0], "material": "#4d1812 r0.6", "radius": 0.004, "solid": false},
       {"size": [0.02, 0.004, 0.022], "at": [0.055, 0.03, 0], "material": "haunted_brass", "radius": 0.0015, "solid": false}
     ]},
     "haunted_corridor_lodger_tally": {"script": "res://game/props/haunted/corridor/tally.gd", "boxes": [

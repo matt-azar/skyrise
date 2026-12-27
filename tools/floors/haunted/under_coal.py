@@ -54,7 +54,7 @@ def mine():
     return p
 
 
-def baskets(): return [*stored("basket", 0.5, 0.31, 0.5, 0, 0, 0, kit="hospital_things"), *stored("basement_coal_heap", 0.46, 0.2, 0.46, 0, 0.17, 0, kit="basement_coal_heap"), hit(0.45, 0.3, 0.45, 0, 0, 0)]
+def baskets(): return [*stored("basket", 0.5, 0.31, 0.5, 0, 0, 0, kit="hospital_things"), b(0.38, 0.02, 0.38, 0, 0.19, 0, "#17181a r0.9", shape="cylinder"), *stored("basement_coal_heap", 0.37, 0.14, 0.37, 0, 0.2, 0, kit="basement_coal_heap"), hit(0.45, 0.3, 0.45, 0, 0, 0)]
 
 
 def sieve():
