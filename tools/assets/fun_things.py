@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Shapes small things that scripts of the gym, the theater, the pier and the mall draw or hand over.
 
-  tools/assets/fun_things.py [goods] [gym] [coats] [foley] [magic] [pier]    Makes mall_goods, gym_things, gym_coats, theater_noisemakers,
-                                                                        mall_magic_things and pier_fun_things
+  tools/assets/fun_things.py [goods] [gym] [coats] [foley] [magic] [pier] [arcade]    Makes mall_goods, gym_things, gym_coats, theater_noisemakers,
+                                                                        mall_magic_things pier_fun_things and arcade_cover
   tools/assets/fun_things.py gym --look    Only draws them, to out/look/
 
 Each thing is one part of a file. `Pieces.of(file, part)` takes it, and `Pieces.paint` dyes the parts that are white.
@@ -1088,7 +1088,69 @@ def goods():
     seats()
 
 
+def arcade():
+    """An arcade machine under a cloth cover, 0.82 by 1.95 by 0.88, its front to +Z. The cloth is tight over the sign and
+    the controls, and hangs in folds below them."""
+    rows = [1.95, 1.94, 1.915, 1.87, 1.78, 1.64, 1.48, 1.3, 1.16, 1.08, 1.02, 0.95, 0.84, 0.68, 0.5, 0.32, 0.17, 0.06]
+    around = 96
+
+    def front(y): # How far out the cloth is over the sign, the glass and the controls
+        for (a, za), (b, zb) in zip(((1.95, 0.27), (1.88, 0.315), (1.7, 0.305), (1.3, 0.335), (1.08, 0.405), (1.0, 0.418), (0.9, 0.41), (0.0, 0.405)), ((1.88, 0.315), (1.7, 0.305), (1.3, 0.335), (1.08, 0.405), (1.0, 0.418), (0.9, 0.41), (0.0, 0.405), (-1, 0.4))):
+            if a >= y >= b:
+                return za + (zb - za) * ease(0, 1, (a - y) / (a - b))
+        return za
+
+    def square(wide, deep_f, deep_b, turn):
+        """Points at even steps round a square with soft corners, counterclockwise from the middle of the front."""
+        fine = []
+        for k in range(721):
+            a = -math.tau * k / 720
+            c, s_ = math.cos(a), math.sin(a)
+            fine.append(Vector((math.copysign(abs(s_) ** 0.24, s_) * wide, 0, math.copysign(abs(c) ** 0.24, c) * (deep_f if c > 0 else deep_b))))
+        far = [0.0]
+        for a, b in zip(fine, fine[1:]):
+            far.append(far[-1] + (b - a).length)
+        out, at = [], 0
+        for k in range(around):
+            want = far[-1] * k / around
+            while far[at + 1] < want:
+                at += 1
+            out.append(fine[at].lerp(fine[at + 1], (want - far[at]) / max(1e-9, far[at + 1] - far[at])))
+        return out
+
+    def ring(j, y):
+        shrink = {0: 0.0, 1: 0.9, 2: 0.975}.get(j, 1.0)
+        spots = square(0.365 * max(shrink, 0.001), front(y) * max(shrink, 0.001), 0.38 * max(shrink, 0.001), 0)
+        low = ease(1.05, 0.05, y)
+        out = []
+        for k, spot in enumerate(spots):
+            u = math.tau * k / around
+            near = min(1, abs(abs(spot.x) / 0.365 - 1) + abs(abs(spot.z) / (front(y) if spot.z > 0 else 0.38) - 1)) # 0 at a corner
+            wave = math.sin(u * 9 + 1.6 * math.sin(u * 3 + 0.7) + 0.5 * math.sin(y * 2.1 + u * 2))
+            fold = (1 - abs(wave) ** 0.8 * 1.5) * (0.45 + 0.8 * speck((spot.x, 0.3, spot.z), 0.16))
+            push = low * (0.026 * fold + 0.012 + 0.022 * (1 - ease(0, 0.4, near)))
+            if j > 2:
+                drag = math.sin((near * 1.0 + (1.95 - y) * 1.6) * 16) * ease(0.55, 0.1, near) * ease(1.2, 1.7, y) # Creases down from the top corners
+                push += 0.005 * drag + 0.012 * (speck((spot.x, y * 0.7, spot.z), 0.17, 5) - 0.5)
+                push -= 0.016 * ease(0.1, 0.9, near) * math.sin(math.pi * min(1, max(0, (1.9 - y) / 0.85))) # Slack between its edges
+            way = spot.normalized() if spot.length > 0.01 else Vector((0, 0, 0))
+            hem = 0.02 * math.sin(u * 3 + 0.5) + 0.003 * fold if j == len(rows) - 1 else 0
+            top = -0.012 * (1 - shrink) if j < 3 else 0
+            out.append([spot.x + way.x * push, y + hem + top, spot.z + way.z * push])
+        return out
+    cloth = loft([ring(j, y) for j, y in enumerate(rows)][::-1], smooth=70)
+    kit._outward(cloth)
+    thin(cloth, 2600)
+
+    def dust(p, n):
+        base = mix("#949186", "#7f7c70", speck(p, 0.12))
+        base = mix(base, "#a8a59a", 0.6 * ease(0.5, 1.0, n.y))
+        return mix(base, "#57544a", 0.55 * ease(0.35, 0.0, p.y) * (0.6 + 0.4 * speck(p, 0.05)))
+    part("Covered", tint(cloth, dust, 0.95), tint(box([0.66, 0.12, 0.7], [0, 0.06, 0], 0.01, 1), "#131210", 0.8))
+
+
 SETS = {
+    "arcade": (arcade, "arcade_cover", "An arcade machine under a cloth cover"),
     "goods": (goods, "mall_goods", "Cushions, cameras, a mitten, bags, paper cups, a suitcase with its clothes, a banquet chair and a counter stool"),
     "gym": (gym, "gym_things", "Fruit, shoes, a robe, a jacket, umbrellas, a duck, a palm, a sandwich, a hat and an alarm clock"),
     "coats": (coats, "gym_coats", "A yellow raincoat and a blue track top, hanging from hooks, and both folded"),

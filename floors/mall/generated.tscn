@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 40689bd089686af1c6308e0883a3b7ba as 05e53eacd3e0c277fe94f011628434fe
+; built from 6e72142603f52e9813d82f99524c8bea as 05e53eacd3e0c277fe94f011628434fe
 
 [ext_resource type="Material" path="res://art/materials/arcade_carpet.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/carpet.tres" id="ext_2"]

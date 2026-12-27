@@ -612,11 +612,10 @@
     "arcade_down8": {"scene": "res://game/props/arcade/down8.tscn"},
     "arcade_br8kout": {"scene": "res://game/props/arcade/br8kout.tscn"},
     "arcade_sign": {"scene": "res://game/props/arcade/arcade_sign.tscn"},
-    "covered_machine": {
-      "boxes": [
-        {"size": [0.82, 1.97, 0.88], "at": [0, 0.01, 0], "material": "dust_sheet", "radius": 0.09}
-      ]
-    },
+    "covered_machine": {"boxes": [
+      {"size": [0.82, 1.97, 0.88], "at": [0, 0.01, 0], "material": "none"},
+      {"size": [0.84507, 1.938801, 0.84507], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/arcade_cover/arcade_cover.gltf", "only": "Covered"}
+    ]},
     "neon_pink": {
       "boxes": [
         {"size": [2.4, 0.03, 0.03], "at": [0, 0, 0], "material": "neon_pink", "solid": false},

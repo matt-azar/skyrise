@@ -3,7 +3,7 @@ extends Prop
 
 ## Said in turn when there is nothing to ring up.
 @export var remarks: Array = ["No sale."]
-@export var display := Vector3(0, 0.36, 0.04)
+@export var display := Vector3(0, 0.385, -0.057)
 
 var sales := 0
 
