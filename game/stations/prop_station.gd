@@ -7,7 +7,7 @@ signal pressed(event: InputEvent)
 
 ## The button that started the station must be let go before it counts again.
 var _armed := false
-var _keys := "" # The hint they came to, which is shown again the next time.
+var _first_hint := "" # The hint they came to, which is shown again the next time.
 var _said := ""
 
 
@@ -39,13 +39,13 @@ func aim(at: Transform3D) -> void:
 
 func _begin() -> void:
 	_armed = false
-	_keys = hint
+	_first_hint = hint
 	_said = hint
 
 
 func _finish() -> void:
 	if hint == _said: # Not one that a script has set for good.
-		hint = _keys
+		hint = _first_hint
 
 
 func _process(_delta: float) -> void:
