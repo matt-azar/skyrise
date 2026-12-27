@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 09214c096adacbedf3be14a095656cd7 as 23ed784b2ce9ac3832271544d088c099
+; built from 4a2b3a84fc402958b3f200d4c09207f5 as 1e0c319bc895dda07b519e3c4372dae9
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lab_apron.tres" id="ext_2"]
@@ -5011,7 +5011,7 @@ fixed = true
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.62, 1.6, 7.195)
 
 [node name="TalksBin" parent="Props" unique_id=1654614304 instance=ExtResource("ext_272")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.62, 0, 1.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.17, 0, 7.08)
 
 [node name="TalksCards" parent="Props" unique_id=137102580 instance=ExtResource("ext_240")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8.44, 0, 1.86)

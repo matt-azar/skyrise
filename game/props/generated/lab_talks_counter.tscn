@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from fee458b964b3440fd4527cb1cb2c5c7f as f64145bf0545cf072e2a777f378cc732
+; built from 95a93b9d0ff64006399682f73e1e1b16 as f64145bf0545cf072e2a777f378cc732
 
 [ext_resource type="Material" path="res://art/materials/jazz_kitchen_tile_cream.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lab_life_enamel.tres" id="ext_2"]

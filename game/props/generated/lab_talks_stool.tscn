@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 0b39a9933dfed363291f932a079f40ef as 7e5e41a612b74eb2de60e133edf6ba7f
+; built from 57e5d8cabb8037d460cda03ec7041478 as 7e5e41a612b74eb2de60e133edf6ba7f
 
 [ext_resource type="Material" path="res://art/materials/lab_life_steel.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lib_model_leather.tres" id="ext_2"]

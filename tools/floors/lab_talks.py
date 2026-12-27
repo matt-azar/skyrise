@@ -219,7 +219,7 @@ def place():
     for id, dz, y in (("hours", -0.42, 1.715), ("roster", 0.13, 1.67), ("chess", 0.42, 1.78)):
         paper("board_" + id, 8.873, y, 4.0 + dz, -90, id, lying=False)
     put("chess", "+chess", 7.62, 7.195, 180, 1.6)
-    put("bin", "waste_bin", 7.62, 1.6)
+    put("bin", "waste_bin", 8.17, 7.08)
     put("cards", "+cards", 8.44, 1.86, -90)
     put("chair_cards", "+chair", 7.86, 1.86, 90)
     lights = [desk_glow("talks_booth_glow", 0.2, 9.7, 1.25, 0.35, 2.2, "#ff9a78"), desk_glow("talks_counter_glow", 5.0, 3.2, 1.45, 0.4, 2.4)]

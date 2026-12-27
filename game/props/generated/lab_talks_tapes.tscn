@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 429bb8b70f03e4a87f93fb8214b543dc as 329e6e8c78b04bb632a57632d648932c
+; built from 9b54c8f86e7876cac69e133d89e9c6f8 as 329e6e8c78b04bb632a57632d648932c
 
 [ext_resource type="Material" path="res://art/materials/lib_model_oak.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/secret_lab/talks_tapes.gd" id="ext_2"]

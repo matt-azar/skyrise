@@ -349,7 +349,7 @@ def vending():
     out = [swell(.8, 1.72, .57, 0, .06, 0, RED, .05, cuts=2), slab(.72, .07, .5, 0, 0, 0, DARK, .004)]
     out += [slab(.012, 1.6, .008, k * .345, .12, .286, CHROME, .003) for k in (-1, 1)]
     # A cream crown behind the sign, in a chrome bead.
-    out += [cut_out(rounded(.67, .4, .04, 0, 1.5, steps=4), .012, E + "#e5dbc0", at=(0, 0, .287), r=.004), tube([(x, y, .294) for x, y in [*rounded(.67, .4, .04, 0, 1.5, steps=3), rounded(.67, .4, .04, 0, 1.5, steps=3)[0]]], .006, CHROME, sides=6)]
+    out += [cut_out(rounded(.67, .32, .04, 0, 1.5, steps=4), .012, E + "#e5dbc0", at=(0, 0, .287), r=.004), tube([(x, y, .294) for x, y in [*rounded(.67, .32, .04, 0, 1.5, steps=3), rounded(.67, .32, .04, 0, 1.5, steps=3)[0]]], .006, CHROME, sides=6)]
     out += [slab(.7, .43, .014, -.0, .865, .284, E + "#6f2a20", .004), slab(.67, .25, .014, 0, .39, .284, E + "#6f2a20", .004)]
     for i in range(6):
         out.append(slab(.6, .009, .012, 0, .13 + i * .03, .288, CHROME if i in (0, 5) else SHADOW, .003))
