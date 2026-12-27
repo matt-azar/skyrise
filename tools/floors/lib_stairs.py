@@ -196,7 +196,7 @@ MAGAZINES = ("thanksgiving", "harper_may98", "harper_may99", "twins", "his_book"
 
 
 def place():
-    low = [P("stairs_trim", "lib_stairs_trim", OX, OZ), P("stairs_owl_memory", "lib_stairs_owl", 17.45, -1.86, words_on_it="MEMORY", bird="look"), P("stairs_owl_reason", "lib_stairs_owl", 19.5, -1.86, words_on_it="REASON", bird="pat"),
+    low = [P("stairs_trim", "lib_stairs_trim", OX, OZ), P("stairs_owl_memory", "lib_stairs_owl", 17.45, -1.86, words_on_it="MEMORY", bird="look"), P("stairs_owl_reason", "lib_stairs_owl", 19.45, .72, 270, words_on_it="REASON", bird="pat"),
            *[P(f"stairs_booth_{n + 1}", "lib_stairs_booth", 11.88 + n * 1.13, -3.1, booth=which, number=n + 1) for n, which in enumerate(("old", "night", "page"))],
            P("stairs_bench", "lib_stairs_bench", 15.75, -2.05), P("stairs_crate", "lib_stairs_crate", 8.42, -1.42, 90),
            P("stairs_carved_listen", "lib_stairs_carving", 12.35, OZ + .02, y=2.3, words_on_it="LISTENING BOOTHS", tall=.15)]

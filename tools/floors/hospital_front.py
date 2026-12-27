@@ -206,7 +206,7 @@ def crossing():
         for grow, high, mat in ((0.035, 0.002, BRASS), (0, 0.004, "#17307f r0.4")):
             arm = [[-0.24 - grow, 0.86 + grow], [-0.1 - grow, 0.1 - grow * 0], [0.1 + grow, 0.1], [0.24 + grow, 0.86 + grow]]
             q.append(flat([turn(p) for p in arm], 0, high, mat))
-    q += [cyl(0.46, 0.004, 0, 0, 0, BRASS), cyl(0.4, 0.006, 0, 0, 0, "#17307f r0.4")]
+    q += [cyl(0.46, 0.006, 0, 0, 0, BRASS), cyl(0.4, 0.008, 0, 0, 0, "#17307f r0.4")]
     add("medallion", q, script="medallion", merge=True)
     line = lambda pts, w=0.022: [strip(a, c, w) for a, c in zip(pts, pts[1:])]
     add("lines", line([[0, -1.5], [0, -3.35]]) + line([[0, 1.5], [0, 4.2]]) + line([[-1.41, 0.52], [-2.4, 1.5], [-7.9, 1.5]]) + line([[1.41, -0.52], [1.8, -0.9], [7.9, -0.9]]) + line([[-1.0, 1.12], [-2.9, 3.02], [-5.8, 3.02], [-5.8, 4.2]])
@@ -289,7 +289,7 @@ PROPS = [
     put("directory", "directory", -3.45, S, 180, 0.85), put("plant_directory", "plant_low", -4.85, 8.55, 30), put("plant_hatch", "plant", -2.05, 8.55, 200),
     put("booth", "booth", 7.42, 1.86, 270), put("telephone", "telephone", 7.82, 1.86 - 0.18, 270, 1.05), words("booth_word", 6.906, 1.86, 270, 2.213, "TELEPHONE", 0.075, material="#ece9de r0.3", depth=0.004),
     put("fountain", "fountain", 4.55, N), put("umbrellas", "umbrellas", 3.55, 1.68), put("wheelchair", "wheelchair", 2.35, 2.05), put("wheelchair_card", "rolling_place", 2.35, N, 0, 1.5, text="WHEELCHAIR\nPLEASE RETURN HERE", height=0.032),
-    put("plant_east", "plant", 6.35, 1.8, 80),
+    put("plant_east", "plant", 5.35, 1.7, 80),
     # Waiting
     put("bench_1", "bench", -4.85, 1.72), put("bench_2", "bench", -2.65, 1.72), put("rug", "rug", -3.75, 3.15), put("low_table", "low_table", -3.75, 2.95),
     put("armchair_1", "armchair", -4.45, 4.15, 172), put("armchair_2", "armchair", -3.05, 4.15, 188),
