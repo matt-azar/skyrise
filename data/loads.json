@@ -2406,6 +2406,7 @@
     "res://art/models/laced_boots/laced_boots.gltf"
   ],
   "secret_lab": [
+    "res://art/models/lab_life/lab_life.glb",
     "res://art/models/cross_pein_hammer/cross_pein_hammer.gltf",
     "res://art/models/basement_oil_can_copper/basement_oil_can_copper.gltf",
     "res://art/models/basement_flat_cap_brown/basement_flat_cap_brown.gltf",

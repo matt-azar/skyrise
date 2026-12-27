@@ -25,8 +25,7 @@ var _drawn_warm := false
 func _ready() -> void:
 	remember()
 	# The hot plate
-	rounded(Vector3(0.34, 0.075, 0.32), 0.015, PLATE + Vector3(0, -0.055, 0), "lab_ivory")
-	cylinder(0.105, 0.012, PLATE + Vector3(0, -0.012, 0), "#26282a r0.5 m0.3")
+	model("hotplate", Vector3(PLATE.x, 0.9, PLATE.z))
 	_ring = part(Shapes.tube(_coil(), 0.0055, Blocks.material("#3a3532 r0.6"), 6), PLATE + Vector3(0, -0.006, 0))
 	_knob = pivot(PLATE + Vector3(0.09, -0.055, 0.164))
 	_knob.rotation.x = PI / 2.0
@@ -61,8 +60,8 @@ func _ready() -> void:
 	# Clean dishes, and a bucket for what nobody wanted
 	for i: int in 4:
 		part(LabLifeDish._bowl(), Vector3(-0.04, 0.905 + i * 0.016, -0.12))
-	lathe([Vector2(0, 0), Vector2(0.095, 0), Vector2(0.12, 0.2), Vector2(0.126, 0.205), Vector2(0.118, 0.206), Vector2(0.094, 0.012), Vector2(0, 0.012)], BUCKET, "#b9bcbd r0.45 m0.7")
-	words("Scraps", 0.028, BUCKET + Vector3(0, 0.12, 0.112), Color("26304a"), "hand")
+	model("pail", BUCKET)
+	words("Scraps", 0.028, BUCKET + Vector3(0, 0.12, 0.119), Color("26304a"), "hand")
 	_simmer = loop("loop_lab_life_simmer", PLATE, -13.0, 8.0)
 	_bowl = handle("", Vector3(0.3, 0.16, 0.3), PLATE + Vector3(0, 0.05, 0), _use_dish)
 	_knob_handle = handle("", Vector3(0.16, 0.07, 0.08), PLATE + Vector3(0.05, -0.058, 0.2), func(_player: Player) -> void: _turn(not is_on))

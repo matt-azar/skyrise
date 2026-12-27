@@ -6726,3 +6726,4 @@ art/models/store_things/,"Cartons, file boxes, books, tool boxes, wooden chairs 
 art/models/seat_things/,"Office chairs, steel and folding chairs, padded benches, armchairs and a couch of the 1950s, made by tools/assets/seat_things.py",Made for Skyrise,Skyrise,Own work
 art/models/broken_stone/,"Broken blocks of rock, concrete and marble, made by tools/assets/broken_stone.py",Made for Skyrise,Skyrise,Own work
 art/textures/lab_paint/,"Worn enamel, brushed metal and crackle paint for the secret lab, made by tools/assets/lab_paint.py",Made for Skyrise,Skyrise,Own work
+art/models/lab_life/,"Benches, equipment and glassware of the secret lab's life sciences rooms, made by tools/secret_lab/life_models.py",Made for Skyrise,Skyrise,Own work

@@ -53,10 +53,7 @@ func _ready() -> void:
 	cylinder(0.011, 0.05, Vector3(0, 0.04, 0.08), "#17130f r0.35", _crank)
 	handle("Turn the eggs" if batch == 0 else "Turn Specimen 8", Vector3(0.16, 0.24, 0.26), Vector3(0.42, 1.05, 0.1), _turn).name = "Crank"
 	_door = pivot(DOOR)
-	for bar: Array in [[Vector3(0.62, 0.035, 0.02), Vector3(0.31, 0.21, 0)], [Vector3(0.62, 0.035, 0.02), Vector3(0.31, -0.21, 0)], [Vector3(0.035, 0.42, 0.02), Vector3(0.018, 0, 0)], [Vector3(0.035, 0.42, 0.02), Vector3(0.602, 0, 0)]]:
-		rounded(bar[0], 0.006, bar[1], "lab_ivory", _door)
-	box(Vector3(0.56, 0.39, 0.004), Vector3(0.31, 0, 0), "glass", _door)
-	rounded(Vector3(0.02, 0.1, 0.03), 0.006, Vector3(0.6, 0, 0.022), "lab_aluminum", _door)
+	model("incubator_door", Vector3.ZERO, _door)
 	_door_handle = handle("Open the incubator", Vector3(0.6, 0.44, 0.05), Vector3(0.31, 0, 0.01), func(_player: Player) -> void: _swing(not is_open), _door)
 	_door_handle.name = "Door"
 	_hum = loop("loop_lab_life_incubator", RACK, -16.0, 6.0)
