@@ -111,7 +111,7 @@ func _add_bread() -> void:
 	for i: int in 4:
 		var turn := pivot(LOAF + Vector3(0, 0.012, 0))
 		turn.rotation.y = TAU * i / 4.0
-		_put("d91_bread", {"tint": Color("#9a5522"), "second_tint": Color("#6b3212"), "gold": Color("#e8c58e"), "meters": 0.25, "depth": 0.5, "bright": 1.4}, false, turn)
+		_put("d91_bread", {"tint": Color("#c9a877"), "second_tint": Color("#b08c5c"), "gold": Color("#7a3f16"), "meters": 0.25, "depth": 0.5}, false, turn) # The crust is what is painted gold.
 		quarters.append(turn)
 	var grains: Array[Vector3] = []
 	for i: int in 26:
