@@ -397,6 +397,8 @@
       {"size": [0.72, 3.2, 0.72], "at": [0, 0, 1.3], "material": "none"},
       {"size": [0.72, 3.2, 0.72], "at": [0, 0, 3.72], "material": "none"}
     ]},
+    "rome_field_fallen": {"script": "res://game/props/rome/field_fallen.gd", "moves": true, "boxes": [
+    ]},
     "rome_field_tower": {"merge": true, "lods": true, "boxes": [
       {"size": [0.5, 3.3, 0.12], "at": [-3.45, 0, 0.06], "material": "rome_blocks", "radius": 0.02},
       {"size": [0.5, 3.75, 0.12], "at": [3, 0, 0.06], "material": "rome_blocks", "radius": 0.02},

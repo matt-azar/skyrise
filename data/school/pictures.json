@@ -75,5 +75,6 @@
   "sign_pass": {"sheet": "signs", "at": [0.75, 0.0, 0.25, 0.5], "shape": 1.0, "says": ""},
   "sign_lost": {"sheet": "signs", "at": [0.0, 0.5, 0.25, 0.5], "shape": 1.0, "says": ""},
   "sign_due": {"sheet": "signs", "at": [0.25, 0.5, 0.25, 0.5], "shape": 1.0, "says": ""},
-  "sign_heron": {"sheet": "signs", "at": [0.5, 0.5, 0.25, 0.5], "shape": 1.0, "says": ""}
+  "sign_heron": {"sheet": "signs", "at": [0.5, 0.5, 0.25, 0.5], "shape": 1.0, "says": ""},
+  "draw_us": {"sheet": "friends", "at": [0.0, 0.0, 1.0, 1.0], "shape": 1.3333, "says": "\"Us,\" by Marisol."}
 }

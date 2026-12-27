@@ -36,6 +36,7 @@ var _air: RadioAir
 
 func _ready() -> void:
 	remember()
+	add_to_group(&"radio_cart_machine")
 	for i: int in CARTS.size():
 		var at := Vector3(FIRST.x + STEP.x * (i % 4), FIRST.y - STEP.y * (i / 4), 0.145)
 		rounded(CART, 0.004, at - Vector3(0, 0, 0.045), "#e4dac0 r0.55")

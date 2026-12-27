@@ -455,7 +455,7 @@ def v(name, level, x, z, yaw, pitch=0, y=1.67, **k):
 VIEWS = [
     v("bar_door", 63, 8.9, 3.4, 250, 2), v("bar_south", 63, 17.4, 12.0, 40, 4), v("bar_counter", 63, 11.8, -0.9, 310, 0), v("bar_behind", 63, 14.6, -3.5, 180, -20), v("bar_booth", 63, 13.6, 12.9, 0, 8, y=1.25), v("bar_east", 63, 19.0, 9.0, 40, 3),
     v("deck_arrive", 64, 0, 3.0, 215, 0), v("deck_pool", 64, 9.4, 11.0, 310, -14), v("deck_north", 64, 11.8, -0.2, 200, -10), v("deck_fire", 64, -1.8, 8.8, 45, -6), v("deck_court", 64, 5.0, 12.6, 90, -14), v("deck_cabana", 64, 13.6, 8.0, 180, -2, y=0.5),
-    v("deck_east", 64, 18.9, 12.6, 20, -4), v("deck_loungers", 64, 14.8, 0.1, 20, -8),
+    v("deck_east", 64, 18.9, 12.6, 20, -4), v("music_box", 64, 4.1, 2.95, 0, -26), v("deck_loungers", 64, 14.8, 0.1, 20, -8),
     v("under", 64, 15.3, 3.6, 150, -14, y=-1.0), v("under_up", 64, 14.6, 6.6, 20, 40, y=-1.6), v("scope", 64, 3.6, 8.2, 0, 0, station="Generated/Props/PoolTelescope/Station", use=True), v("raft", 64, 15.4, 6.6, 0, 0, station="Generated/Props/PoolRaft/Station", use=True),
     v("bar_panel", 63, 13.6, 11.2, 0, 0, station="Generated/Props/PoolConsole/Station", use=True, call=["pull", 2]),
     v("clam", 63, 13.4, 11.4, 5, 4),

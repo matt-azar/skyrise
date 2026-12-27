@@ -1,20 +1,17 @@
 class_name HauntedTradePhone
 extends HauntedProp
-## A candlestick telephone on the order desk, with three places to call. It rings
-## once, with a wrong number. The caller is at +Z.
+## A candlestick telephone on the order desk, with three places to call. The
+## first time it is picked up a wrong number is on the line. The caller is at +Z.
 
 const NUMBERS: Array[Array] = [["The order desk", ["phone_order", "phone_order_2"]], ["Evergreen Hill Cemetery", ["phone_cemetery", "phone_cemetery_2"]], ["Doyle's Stable", ["phone_stable", "phone_stable_2"]]]
-const RINGS := 4
-
-var is_ringing := false
+const WRONG_NUMBER := "trade_wrong_number" # In the house's memory.
 
 var _station: PropStation
 var _voice: Voice
 var _receiver: Node3D
 var _calls := [0, 0, 0]
-var _left := 0
 var _busy := false
-var _rung := false
+var _was_heard := false
 
 
 func _ready() -> void:
@@ -30,42 +27,18 @@ func _ready() -> void:
 	_station.finished.connect(_hang_up, CONNECT_DEFERRED)
 	_station.pressed.connect(func(event: InputEvent) -> void: call_number(Captions.picked(event)))
 	_voice = Voice.add_to(self, Vector3(0, 0.3, 0.1))
-	var wait := Timer.new()
-	wait.wait_time = 240.0
-	wait.autostart = true
-	wait.timeout.connect(_maybe_ring)
-	add_child(wait)
-
-
-func _maybe_ring() -> void:
-	var house := HauntedHouse.of(self)
-	if _rung or house == null or not house.is_restless() or house.player_place() != "showroom" or house.player().station != null:
-		return
-	_rung = true
-	is_ringing = true
-	_left = RINGS
-	_station.prompt = "Answer the telephone"
-	_ring()
-
-
-func _ring() -> void:
-	if not is_ringing or _left <= 0:
-		is_ringing = false
-		_station.prompt = "Pick up the telephone"
-		return
-	_left -= 1
-	sound("hotel_ring", Vector3(0, 0.1, 0), -12.0, 0.86)
-	get_tree().create_timer(3.4).timeout.connect(_ring)
 
 
 func _lift() -> void:
 	_busy = false
 	sound("phone_lift", Vector3(0, 0.2, 0), -10.0)
 	create_tween().tween_property(_receiver, ^"position", Vector3(-0.16, 0.36, 0.2), 0.35).set_trans(Tween.TRANS_SINE)
-	if is_ringing:
-		is_ringing = false
+	var house := HauntedHouse.of(self)
+	if not _was_heard and (house == null or not house.memory.has(WRONG_NUMBER)):
+		_was_heard = true
+		if house != null:
+			house.memory[WRONG_NUMBER] = true
 		_busy = true
-		_station.prompt = "Pick up the telephone"
 		_voice.speak("haunted_trade/phone_you")
 		await _voice.said
 		_busy = false

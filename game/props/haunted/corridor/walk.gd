@@ -254,7 +254,6 @@ func _scatter(before: float) -> void:
 func _follow(there: float) -> void:
 	_far.position = Vector3(_x() + 14.5, 0, -6.25)
 	_far.visible = there < 70.0 and _far.position.x < 19.5
-	_phone.ring(there > PHONE - 9.0 and there < PHONE + 4.0)
 
 
 # --- Making it

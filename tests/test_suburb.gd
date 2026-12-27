@@ -152,6 +152,31 @@ func test_suburb_dog_bowl_fills_from_a_cup() -> void:
 	equal(float(cup.data.water), 0.0, "cup is empty")
 
 
+func test_suburb_leash_is_in_one_place() -> void:
+	var dog := await _find("Dog") as SuburbDog
+	var spot := dog.to_global(SuburbDog.LEASH + Vector3(0, 0, 0.9))
+	await _stand(spot.x, spot.z)
+	await use(dog._leash_handle, "leash")
+	check(Hands.has(dog, "suburb_leash"), "leash in hand")
+	check(not dog._leash.visible, "leash still on the ground")
+	await use(dog._leash_handle, "the place of the leash")
+	check(Hands.of(game.player).item == null, "leash still in hand")
+	check(dog._leash.visible, "leash back on the ground")
+	dog._leash_handle.use(game.player)
+	var lying := Hands.of(game.player).put_down()
+	await physics_frames(3)
+	check(not dog._leash.visible, "a second leash on the ground")
+	equal(dog._leash_handle.collision_layer, 0, "layer of the empty place")
+	check(dog._leash_is_about(), "leash lying about")
+	var state: Variant = dog.capture()
+	dog.restore(false) # An older save has only the bowl.
+	check(not dog.full and dog._leash.visible, "older save")
+	dog.restore(state)
+	check(not dog._leash.visible, "leash gone in a saved game")
+	lying.free()
+	check(not dog._leash_is_about(), "leash lost")
+
+
 func test_suburb_yard_things_work() -> void:
 	var swings := await _find("Swings") as SuburbSwings
 	var at := swings.to_global(Vector3(-0.62, 0, 1.1))

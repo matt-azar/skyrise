@@ -163,6 +163,8 @@ def aqueduct():
 
 
 PROPS["rome_field_aqueduct"] = aqueduct()
+# The fallen, and what they dropped. tools/rome/field_fallen_places.py lays them out: run it again when anything here moves.
+PROPS["rome_field_fallen"] = prop([], script="rome/field_fallen", moves=True)
 PROPS["rome_field_tower"] = prop([ # The corner the elevator comes up in, made to look like a ruined watchtower
     *[s(0.5, h, 0.12, x, 0, 0.06, BLOCKS, r=0.02) for x, h in ((-3.45, 3.3), (3.0, 3.75), (5.9, 3.75))], *[b(0.34, 0.3, 0.16, x, y, 0.06, BLOCKS, r=0.02) for x, y in ((-3.78, 0.3), (-3.85, 0.95), (-3.74, 1.6), (-3.82, 2.25))],
     *[b(w_, 0.14, 0.16, x, 2.92, 0.08, BLOCKS, r=0.02) for x, w_ in ((-2.0, 2.6), (4.4, 4.2))], *[b(0.9, 0.1, 0.2, x, 1.0, 0.1, BLOCKS, r=0.02) for x in (4.5,)], b(0.62, 1.1, 0.02, 4.5, 1.1, 0.012, "#14120f r1"), *[b(0.12, 1.2, 0.09, x, 1.1, 0.045, BLOCKS, r=0.015) for x in (4.13, 4.87)], b(0.9, 0.16, 0.1, 4.5, 2.24, 0.05, BLOCKS, r=0.015),
@@ -309,7 +311,7 @@ def stand(id, kind, x, z, yaw=0, y=0, **k):
 
 def place():
     props = [
-        P("field_ground", "rome_field_ground", 0, 0),
+        P("field_ground", "rome_field_ground", 0, 0), P("field_fallen", "rome_field_fallen", 0, 0),
         P("field_far_capitol", "rome_field_far_capitol", 8.13, -10), P("field_far_core", "rome_field_far_core", -5.75, 1.43), P("field_far_camp", "rome_field_far_camp", -7.88, 8.15),
         P("field_tower", "rome_field_tower", 0, 1.4), P("field_pier", "rome_field_pier", 7.87, 1.98), P("field_aqueduct", "rome_field_aqueduct", 8.72, -10.9),
         *[P(f"field_gate_{i}", "rome_field_gate", -7.72, z) for i, z in enumerate((3.0, 11.5))],
@@ -362,5 +364,6 @@ def used(name, node, **k):
 VIEWS = [
     view("arrival", 0, 2.3, 180, -8), view("east", 7.4, 10.5, 290, -4), view("back", 6.5, 11.5, 40, -4), view("tent", -3.6, 10.4, 172, -6), view("parley", 14, 14.3, 0, -3), view("rock", 14.4, 4.0, 318, -14), view("hill", 12.2, -4.4, 325, 2),
     view("top", 15.2, -8.8, 325, -18), view("under", 11.6, -5.6, 25, -4), view("perch", -3.2, 9.2, 48, -6), view("cart", 4.6, 5.0, 340, -14), view("stones", 17.2, 6.6, 2, -22), view("sword", 16.2, 1.6, 340, -38), view("wax", -4.1, 12.6, 180, -35), view("summit", 15.9, -10.4, 130, -30), view("table", 2.7, 10.3, 35, -26), view("slab", 14.7, -3.6, 215, -20),
+    view("fallen_edge", 6.9, 11.3, 292, -7), view("fallen_road", 11.5, 1.0, 172, -9), view("fallen_near", 8.0, 9.2, 285, -30), view("fallen_close", 9.9, 6.5, 205, -50, 1.3), view("fallen_north", 12.4, -2.6, 250, -14), view("fallen_heap", 11.0, 10.6, 25, -26),
     used("use_south", "FieldTable/South", fov=54), used("use_north", "FieldTable/North", fov=54), used("use_parley", "FieldParley/Station", fov=55), used("use_tent", "FieldTent/Station", fov=48), used("use_lookout", "FieldLookout/Station", fov=21), used("use_night", "FieldNight/Station", fov=58),
 ]
