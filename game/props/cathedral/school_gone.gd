@@ -10,7 +10,7 @@ func _ready() -> void:
 	for i: int in 13:
 		var t := i / 12.0
 		path.append(Vector3(sin(t * 9.0) * 0.02 * t - 0.1 * maxf(t - 0.6, 0.0), -minf(t * 0.42, 0.24 + (t - 0.57) * 0.1), 0.015 + maxf(t - 0.55, 0.0) * 0.4))
-	part(Shapes.tube(path, 0.005, Blocks.material("#25272a r0.55 m0.7"), 5), Vector3.ZERO, _links)
+	part(CathedralSchoolKit.chain(path), Vector3.ZERO, _links)
 	var tag := pivot(Vector3(0.0, 0.028, 0.06))
 	tag.rotation.x = deg_to_rad(24.0)
 	tag.rotation.y = 0.12

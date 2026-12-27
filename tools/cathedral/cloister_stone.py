@@ -198,8 +198,8 @@ def stalls(count, plain=False):
     m.slab(face, deep, ASHLAR, z=deep / 2, edge=CARVED, faces="front")
     m.slab(web, 0.04, CARVED, z=0.05)
     m.slab(rect(-long / 2, 0.46, long / 2, low), 0.06, ASHLAR, z=0.03, faces="front")
-    m.sweep([(-long / 2, low - 0.02, 0), (long / 2, low - 0.02, 0)], [(0, 0.05), (0.15, 0.05), (0.18, 0.03), (0.17, 0), (0.12, -0.05), (0, -0.05)], CARVED, caps=True)
-    m.sweep([(-long / 2, top, 0), (long / 2, top, 0)], [(0, 0.12), (0.18, 0.12), (0.2, 0.09), (0.19, 0.06), (0.13, 0.02), (0.12, -0.02), (0, -0.02)], CARVED, caps=True)
+    m.sweep([(-long / 2 - 0.004, low - 0.02, 0), (long / 2 + 0.004, low - 0.02, 0)], [(0, 0.05), (0.15, 0.05), (0.18, 0.03), (0.17, 0), (0.12, -0.05), (0, -0.05)], CARVED, caps=True)
+    m.sweep([(-long / 2 - 0.004, top, 0), (long / 2 + 0.004, top, 0)], [(0, 0.12), (0.18, 0.12), (0.2, 0.09), (0.19, 0.06), (0.13, 0.02), (0.12, -0.02), (0, -0.02)], CARVED, caps=True)
     for i in range(count + 1):
         x = (i - count / 2) * p
         column(m, x, deep + 0.045, low + 0.03, spring + 0.02, 0.032, 8)

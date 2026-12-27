@@ -20,7 +20,7 @@ func _ready() -> void:
 	lying.rotation = Vector3(0, 0, -PI / 2.0)
 	var mouth := part(parts["mouth"], Vector3.ZERO, lying)
 	mouth.scale = Vector3(0.25, 0.2, 0.25)
-	mouth.rotation.y = PI / 2.0 # Mouth up
+	mouth.rotation.y = -PI / 2.0 # Mouth up
 	mouth.set_surface_override_material(0, _sheen)
 	var tube_part := part(parts["tube"], Vector3(0, 0.436, 0), lying)
 	tube_part.scale = Vector3(0.25, LONG - 1.05, 0.25)

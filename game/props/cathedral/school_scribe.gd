@@ -53,8 +53,11 @@ func _ready() -> void:
 	face.size = PAGE
 	face.material = paint
 	part(face, Vector3(0, 0.0046, 0), _board)
-	part(Ironwork.join([[Blocks.box_mesh(Vector3(PAGE.x + 0.004, 0.003, PAGE.y + 0.003), "#d2c39c r0.95"), Vector3(0, 0.0015, 0)],
-		[Blocks.box_mesh(Vector3(0.4, 0.002, 0.012), "#1f3f94 r0.8"), Vector3(0, 0.0068, -0.226)]]), Vector3.ZERO, _board)
+	var pieces: Array[Array] = [[Blocks.box_mesh(Vector3(0.4, 0.002, 0.012), "#1f3f94 r0.8"), Vector3(0, 0.0068, -0.226)]]
+	for side: float in [-1.0, 1.0]: # The vellum's edge goes round the page and not under it, where the two would flicker.
+		pieces.append([Blocks.box_mesh(Vector3(0.004, 0.005, PAGE.y + 0.008), "#d2c39c r0.95"), Vector3(side * (PAGE.x / 2.0 + 0.001), 0.0025, 0)])
+		pieces.append([Blocks.box_mesh(Vector3(PAGE.x, 0.0049, 0.004), "#d2c39c r0.95"), Vector3(0, 0.00245, side * (PAGE.y / 2.0 + 0.001))])
+	part(Ironwork.join(pieces), Vector3.ZERO, _board)
 	_quill = pivot(Vector3.ZERO, _board)
 	var vane := PackedVector2Array([Vector2(0.0, 0.09), Vector2(0.012, 0.11), Vector2(0.018, 0.16), Vector2(0.015, 0.22), Vector2(0.004, 0.262), Vector2(-0.003, 0.25), Vector2(-0.007, 0.2), Vector2(-0.006, 0.13)])
 	var feather := Transform3D(Basis.from_euler(Vector3(0.55, 0.0, -0.62)), Vector3.ZERO)

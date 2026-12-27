@@ -16,12 +16,7 @@ var _draft: AudioStreamPlayer3D
 
 func _ready() -> void:
 	_lid = pivot(Vector3(0, 0.03, -0.24))
-	var board := BowlingAssembly.new()
-	board.box(Vector3(0.5, 0.03, 0.48), Vector3(0, 0, 0.24), CathedralRoof.OAK)
-	for x: float in [-0.17, 0.17]:
-		board.box(Vector3(0.05, 0.012, 0.44), Vector3(x, 0.02, 0.23), CathedralRoof.IRON)
-	board.tube([Vector3(-0.04, 0.018, 0.4), Vector3(-0.03, 0.04, 0.4), Vector3(0.03, 0.04, 0.4), Vector3(0.04, 0.018, 0.4)], 0.006, CathedralRoof.IRON, 6)
-	part(board.build(), Vector3.ZERO, _lid)
+	part(CathedralRoof.tool("lid"), Vector3.ZERO, _lid)
 	_petals = CPUParticles3D.new()
 	var petal := QuadMesh.new()
 	petal.size = Vector2(0.035, 0.05)

@@ -2,7 +2,7 @@ class_name CathedralSchoolShelf
 extends Prop
 ## Books on the shelves of the song school and the library, each prop's as one
 ## MultiMesh. Looking along a shelf slides one out to be read by its title. The
-## library's chained books stand with their leaves to the front, as such books do.
+## library's chained books have raised bands, and a few stand with their leaves out.
 
 const SHADER := "res://game/props/cathedral/school_books.gdshader"
 const LEATHERS: Array[String] = ["4a2c1e", "5c3a22", "6b4a2c", "3a2a20", "7a5a38", "55301f", "8a6f48", "2f2620", "8f7c5a", "5b1f1f"]
@@ -11,6 +11,8 @@ const PULL := 0.12
 
 @export var plan := "cases"
 @export var number := 1
+
+const BANDS: Array[float] = [0.14, 0.36, 0.58, 0.8] ## school_books.gdshader has the same.
 
 static var _shapes: Dictionary[bool, ArrayMesh] = {}
 
@@ -42,9 +44,8 @@ func _ready() -> void:
 						var from := places.size()
 						_fill(dice, places, Transform3D(facing, facing * Vector3(x, shelf.x, 0.245)), 1.36, Vector2(shelf.y, shelf.z), Vector2(0.05, 0.1), 0.215)
 						if shelf.x > 1.0:
-							for i: int in range(from, places.size(), 2):
-								var book := places[i]
-								chains.append(Transform3D(facing, book.origin + Vector3(0, minf(book.basis.y.length() * 0.8, 0.3), 0) + facing * Vector3(0, 0, 0.005)))
+							for i: int in range(from, places.size(), 3):
+								chains.append(Transform3D(facing, places[i].origin))
 						if shelf.x > 1.7:
 							_look_here(facing * Vector3(x, 1.95, 0.27), Vector3(1.3, 0.42, 0.04) if side == 0 else Vector3(1.3, 0.42, 0.04), from, places.size())
 		_:
@@ -61,10 +62,14 @@ func _ready() -> void:
 	_books.transform_format = MultiMesh.TRANSFORM_3D
 	_books.use_colors = true
 	_books.use_custom_data = true
-	_books.mesh = _book(plan == "press")
+	_books.mesh = _book(plan != "cases")
 	_books.instance_count = places.size()
 	var cloths := CLOTHS if plan == "partbooks" else LEATHERS
 	for i: int in places.size():
+		if plan == "press" and dice.randf() < 0.16: # Turned round, the leaves and the clasp to the front.
+			var deep := places[i].basis.z.length()
+			var way := places[i].basis.z / deep
+			places[i] = Transform3D(places[i].basis.rotated(Vector3.UP, PI), places[i].origin - way * deep)
 		_books.set_instance_transform(i, places[i])
 		var cloth := cloths[dice.randi() % cloths.size()]
 		if plan == "cases" and dice.randf() < 0.04:
@@ -75,8 +80,7 @@ func _ready() -> void:
 	if not chains.is_empty():
 		var links := MultiMesh.new()
 		links.transform_format = MultiMesh.TRANSFORM_3D
-		var iron := Blocks.material("#25272a r0.55 m0.7")
-		links.mesh = Ironwork.join([[Shapes.tube(PackedVector3Array([Vector3(0, 0, 0), Vector3(0.004, -0.10, 0.035), Vector3(0.012, -0.19, 0.04), Vector3(0.02, -0.12, 0.03), Vector3(0.026, -0.05, 0.026)]), 0.0035, iron, 4), Vector3.ZERO]], "cathedral_school_link")
+		links.mesh = CathedralSchoolKit.chain(PackedVector3Array([Vector3(0, 0.05, -0.004), Vector3(0.002, 0.012, 0.022), Vector3(0.008, -0.11, 0.04), Vector3(0.018, -0.14, 0.036), Vector3(0.026, -0.065, 0.027)]))
 		links.instance_count = chains.size()
 		for i: int in chains.size():
 			links.set_instance_transform(i, chains[i])
@@ -141,38 +145,69 @@ func _look(which: int) -> void:
 	_out[which] = tween
 
 
-## One book a meter each way, standing with its spine toward +Z, or its leaves.
-static func _book(leaves_out: bool) -> ArrayMesh:
-	if _shapes.has(leaves_out):
-		return _shapes[leaves_out]
+## One book a meter each way, standing with its spine toward +Z. A banded one has
+## boards, leaves set back between them and raised bands.
+static func _book(banded: bool) -> ArrayMesh:
+	if _shapes.has(banded):
+		return _shapes[banded]
 	var paint := ShaderMaterial.new()
 	paint.shader = load(SHADER) as Shader
+	paint.set_shader_parameter(&"banded", banded)
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	tool.set_material(paint)
-	# [normal, four corners, the UV of the first and of the third]
-	var faces: Array[Array] = [
-		[Vector3.LEFT, Vector3(-0.5, 1, -1), Vector3(-0.5, 1, 0), Vector3(-0.5, 0, 0), Vector3(-0.5, 0, -1), Vector2(2, 1), Vector2(2, 0)],
-		[Vector3.RIGHT, Vector3(0.5, 1, 0), Vector3(0.5, 1, -1), Vector3(0.5, 0, -1), Vector3(0.5, 0, 0), Vector2(2, 1), Vector2(2, 0)],
-	]
-	if leaves_out: # Two boards with the leaves set back between them.
-		faces.append([Vector3.BACK, Vector3(-0.38, 0.97, -0.03), Vector3(0.38, 0.97, -0.03), Vector3(0.38, 0.02, -0.03), Vector3(-0.38, 0.02, -0.03), Vector2(3, 1), Vector2(4, 0)])
-		faces.append([Vector3.UP, Vector3(-0.38, 0.97, -1), Vector3(0.38, 0.97, -1), Vector3(0.38, 0.97, -0.03), Vector3(-0.38, 0.97, -0.03), Vector2(3, 1), Vector2(4, 0)])
-		for side: float in [-1.0, 1.0]:
-			var a := minf(side * 0.5, side * 0.38)
-			var b := maxf(side * 0.5, side * 0.38)
-			faces.append([Vector3.BACK, Vector3(a, 1, 0), Vector3(b, 1, 0), Vector3(b, 0, 0), Vector3(a, 0, 0), Vector2(2, 1), Vector2(2, 0)])
-			faces.append([Vector3.UP, Vector3(a, 1, -1), Vector3(b, 1, -1), Vector3(b, 1, 0), Vector3(a, 1, 0), Vector2(2, 1), Vector2(2, 0)])
+	if banded:
+		_banded(tool)
 	else:
-		faces.append([Vector3.BACK, Vector3(-0.5, 1, 0), Vector3(0.5, 1, 0), Vector3(0.5, 0, 0), Vector3(-0.5, 0, 0), Vector2(0, 1), Vector2(1, 0)])
-		faces.append([Vector3.UP, Vector3(-0.5, 1, -1), Vector3(0.5, 1, -1), Vector3(0.5, 1, 0), Vector3(-0.5, 1, 0), Vector2(3, 1), Vector2(4, 0)])
-	for face: Array in faces:
-		var first: Vector2 = face[5]
-		var third: Vector2 = face[6]
-		var spots: Array[Vector2] = [first, Vector2(third.x, first.y), third, Vector2(first.x, third.y)]
-		for corner: int in [0, 1, 2, 0, 2, 3]:
-			tool.set_normal(face[0])
-			tool.set_uv(spots[corner])
-			tool.add_vertex(face[corner + 1])
-	_shapes[leaves_out] = tool.commit()
-	return _shapes[leaves_out]
+		for side: float in [-0.5, 0.5]:
+			_face(tool, [Vector3(side, 1, -1 if side < 0.0 else 0), Vector3(side, 1, 0 if side < 0.0 else -1), Vector3(side, 0, 0 if side < 0.0 else -1), Vector3(side, 0, -1 if side < 0.0 else 0)], Vector2(2, 1), Vector2(2, 0))
+		_face(tool, [Vector3(-0.5, 1, 0), Vector3(0.5, 1, 0), Vector3(0.5, 0, 0), Vector3(-0.5, 0, 0)], Vector2(0, 1), Vector2(1, 0))
+		_face(tool, [Vector3(-0.5, 1, -1), Vector3(0.5, 1, -1), Vector3(0.5, 1, 0), Vector3(-0.5, 1, 0)], Vector2(3, 1), Vector2(4, 0))
+	_shapes[banded] = tool.commit()
+	return _shapes[banded]
+
+
+static func _banded(tool: SurfaceTool) -> void:
+	const BOARD := 0.38 # Where a board ends and the leaves begin, out from the middle.
+	const HINGE := -0.06
+	# The rounded spine, swelling over each band: [height, how far out]
+	var levels: Array[Vector2] = [Vector2.ZERO]
+	for band: float in BANDS:
+		levels.append_array([Vector2(band - 0.026, 0), Vector2(band - 0.01, 0.026), Vector2(band + 0.01, 0.026), Vector2(band + 0.026, 0)])
+	levels.append(Vector2(1, 0))
+	var across: Array[Vector2] = [Vector2(-0.5, HINGE), Vector2(-0.27, -0.008), Vector2(0.27, -0.008), Vector2(0.5, HINGE)]
+	for i: int in levels.size() - 1:
+		for j: int in across.size() - 1:
+			var a := across[j]
+			var b := across[j + 1]
+			var low := levels[i]
+			var high := levels[i + 1]
+			var corners: Array[Vector3] = [Vector3(a.x, high.x, a.y + high.y), Vector3(b.x, high.x, b.y + high.y), Vector3(b.x, low.x, b.y + low.y), Vector3(a.x, low.x, a.y + low.y)]
+			_face(tool, corners, Vector2(a.x + 0.5, high.x), Vector2(b.x + 0.5, low.x))
+	for j: int in range(1, across.size() - 1): # The head of the spine
+		for k: int in [0, j, j + 1]:
+			tool.set_normal(Vector3.UP)
+			tool.set_uv(Vector2(2, 1))
+			tool.add_vertex(Vector3(across[k].x, 1, across[k].y))
+	for side: float in [-0.5, 0.5]: # The boards: outside, top edge and fore edge
+		var inner := signf(side) * BOARD
+		var x0 := minf(side, inner)
+		var x1 := maxf(side, inner)
+		var front := HINGE if side < 0.0 else -1.0
+		var back := -1.0 if side < 0.0 else HINGE
+		_face(tool, [Vector3(side, 1, back), Vector3(side, 1, front), Vector3(side, 0, front), Vector3(side, 0, back)], Vector2(2, 1), Vector2(2, 0))
+		_face(tool, [Vector3(x0, 1, -1), Vector3(x1, 1, -1), Vector3(x1, 1, HINGE), Vector3(x0, 1, HINGE)], Vector2(2, 1), Vector2(2, 0))
+		_face(tool, [Vector3(x1, 1, -1), Vector3(x0, 1, -1), Vector3(x0, 0, -1), Vector3(x1, 0, -1)], Vector2(2, 1), Vector2(2, 0))
+	_face(tool, [Vector3(-BOARD, 0.97, -0.96), Vector3(BOARD, 0.97, -0.96), Vector3(BOARD, 0.97, HINGE), Vector3(-BOARD, 0.97, HINGE)], Vector2(3, 1), Vector2(4, 0))
+	_face(tool, [Vector3(BOARD, 0.97, -0.96), Vector3(-BOARD, 0.97, -0.96), Vector3(-BOARD, 0.02, -0.96), Vector3(BOARD, 0.02, -0.96)], Vector2(3, 1), Vector2(4, 0))
+	_face(tool, [Vector3(0.5, 0.54, -1.012), Vector3(-0.5, 0.54, -1.012), Vector3(-0.5, 0.47, -1.012), Vector3(0.5, 0.47, -1.012)], Vector2(2, 1), Vector2(2, 0)) # The clasp
+
+
+## Four corners, clockwise as they are seen, with the UV of the first and of the third.
+static func _face(tool: SurfaceTool, corners: Array[Vector3], first: Vector2, third: Vector2) -> void:
+	var spots: Array[Vector2] = [first, Vector2(third.x, first.y), third, Vector2(first.x, third.y)]
+	var normal := (corners[2] - corners[0]).cross(corners[1] - corners[0]).normalized()
+	for corner: int in [0, 1, 2, 0, 2, 3]:
+		tool.set_normal(normal)
+		tool.set_uv(spots[corner])
+		tool.add_vertex(corners[corner])

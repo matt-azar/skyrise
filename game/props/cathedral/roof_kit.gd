@@ -8,6 +8,7 @@ const OAK := "cathedral_oak_loose"
 const ASH := "#8a6a45 r0.7" ## Handles
 const ROPE := "cathedral_roof_rope"
 const STONE := "cathedral_carved_loose"
+const TOOLS := "res://art/models/cathedral_workshop/lodge.glb"
 const MODELS := "res://art/models/cathedral/roof_%s.glb"
 
 
@@ -64,34 +65,34 @@ static func held(id: StringName, title: String, body: Mesh, pose: Transform3D) -
 
 
 static func mallet() -> Mesh:
-	var made := BowlingAssembly.new()
-	made.lathe([Vector2(0, 0), Vector2(0.013, 0), Vector2(0.016, 0.06), Vector2(0.012, 0.13), Vector2(0, 0.13)], Vector3.ZERO, ASH, Vector3.ZERO, 10)
-	made.lathe([Vector2(0, 0.125), Vector2(0.036, 0.125), Vector2(0.05, 0.17), Vector2(0.054, 0.24), Vector2(0.046, 0.265), Vector2(0, 0.27)], Vector3.ZERO, "#7a5a3a r0.65", Vector3.ZERO, 16)
-	return made.build()
+	return tool("mallet")
 
 
-## Lying along +Z with its edge at the origin. `kind` is 0 for a point, 1 for a flat, 2 for a rasp.
+## Lying along +Z with its edge at the origin. `kind` is 0 for a point, 1 for a flat, 2 for a rasp, 3 for a claw.
 static func chisel(kind: int) -> Mesh:
-	var made := BowlingAssembly.new()
-	var turned := Vector3(90, 0, 0)
-	if kind == 0:
-		made.lathe([Vector2(0, 0), Vector2(0.006, 0.03), Vector2(0.0065, 0.17), Vector2(0.009, 0.175), Vector2(0.009, 0.185), Vector2(0, 0.187)], Vector3.ZERO, STEEL, turned, 8)
-	elif kind == 1:
-		made.prism(PackedVector2Array([Vector2(-0.016, 0), Vector2(0.016, 0), Vector2(0.0065, 0.05), Vector2(-0.0065, 0.05)]), 0.004, Vector3.ZERO, STEEL, turned)
-		made.lathe([Vector2(0, 0.045), Vector2(0.0065, 0.045), Vector2(0.0065, 0.17), Vector2(0.009, 0.175), Vector2(0.009, 0.185), Vector2(0, 0.187)], Vector3.ZERO, STEEL, turned, 8)
-	else:
-		made.box(Vector3(0.024, 0.006, 0.13), Vector3(0, 0.002, 0.03), IRON)
-		made.lathe([Vector2(0, 0.09), Vector2(0.01, 0.09), Vector2(0.014, 0.13), Vector2(0.01, 0.19), Vector2(0, 0.195)], Vector3.ZERO, ASH, turned, 10)
-	return made.build()
+	return tool(["point", "flat", "rasp", "claw"][kind])
+
+
+## One of the masons' tools from tools/cathedral/workshop_models.py.
+static func tool(name: String) -> Mesh:
+	var scene := (load(TOOLS) as PackedScene).instantiate()
+	var made := (scene.find_child(name, true, false) as MeshInstance3D).mesh
+	scene.free()
+	return made
 
 
 ## A puff of chips, thrown by `restart`.
 static func chips(parent: Node3D, at: Vector3, way: Vector3, size := 0.007, count := 9, color := "#d8cdb4") -> CPUParticles3D:
 	var made := CPUParticles3D.new()
-	var bit := BoxMesh.new()
-	bit.size = Vector3(size, size * 0.5, size * 0.8)
-	bit.material = Blocks.material(color + " r0.95")
-	made.mesh = bit
+	var scale := 1.0
+	if color == "#d8cdb4": # Stone: a broken spall, 17 mm across.
+		made.mesh = tool("chip")
+		scale = size / 0.007
+	else:
+		var bit := BoxMesh.new()
+		bit.size = Vector3(size, size * 0.5, size * 0.8)
+		bit.material = Blocks.material(color + " r0.95")
+		made.mesh = bit
 	made.position = at
 	made.direction = way
 	made.spread = 40.0
@@ -105,7 +106,8 @@ static func chips(parent: Node3D, at: Vector3, way: Vector3, size := 0.007, coun
 	made.angular_velocity_min = -400.0
 	made.angular_velocity_max = 400.0
 	made.gravity = Vector3(0, -7.0, 0)
-	made.scale_amount_min = 0.4
+	made.scale_amount_min = 0.4 * scale
+	made.scale_amount_max = scale
 	made.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	parent.add_child(made)
 	return made

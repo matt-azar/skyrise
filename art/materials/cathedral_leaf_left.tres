@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/pictures/cathedral_school_leaves/bible_0.jpg" id="1"]
+
+[resource]
+resource_name = "cathedral_leaf_left"
+albedo_texture = ExtResource("1")
+roughness = 0.9

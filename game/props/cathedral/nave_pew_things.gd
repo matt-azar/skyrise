@@ -4,7 +4,7 @@ extends Prop
 ## kneel on. The pews themselves are props of their own. They face +X, and one prop does for all.
 
 const HYMNS := "res://data/cathedral/nave_hymns.json"
-const LEDGE := Vector3(-0.36, 0.80, 0) # From the middle of a pew.
+const LEDGE := Vector3(-0.31, 0.77, 0) # From the middle of a pew.
 const HUNG := Vector3(-0.33, 0.30, 0.6)
 const HELD := Transform3D(Basis(Vector3.RIGHT, 0.98), Vector3(0, -0.13, -0.46))
 
@@ -12,7 +12,7 @@ const HELD := Transform3D(Basis(Vector3.RIGHT, 0.98), Vector3(0, -0.13, -0.46))
 @export var south: Array = []
 @export var north_z := 6.48
 @export var south_z := 9.82
-@export var pitch := 0.98
+@export var pitch := 1.40
 
 var hymn := 7 ## The place in the book, counting from 0.
 var down: Dictionary[int, bool] = {} ## Hassocks on the floor, by pew. The south pews come after the north.
@@ -138,7 +138,7 @@ func _add_hassock(i: int, step: float, mesh: Mesh) -> void:
 	shown.visibility_range_end = 9.0
 	_hassocks.append(node)
 	node.set_meta(&"up", _pews[i] + Vector3(pitch - 0.29, 0.42, 0))
-	node.set_meta(&"down", _pews[i] + Vector3(0.40, 0.0, step * 0.42))
+	node.set_meta(&"down", _pews[i] + Vector3(0.58, 0.0, step * 0.42))
 	node.hide()
 	var n := _hassocks.size() - 1
 	_handles.append(handle("Take down a hassock", Vector3(0.12, 0.3, 1.5), _pews[i] + Vector3(pitch - 0.31, 0.42, 0), func(_player: Player) -> void: lay(n, not down.has(n))))

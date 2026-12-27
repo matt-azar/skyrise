@@ -28,11 +28,12 @@ func _ready() -> void:
 	var made := BowlingAssembly.new()
 	made.box(Vector3(0.42, 0.012, 0.3), Vector3(0, 0.026, 0), "#4a2c1e r0.6")
 	for side: float in [-1.0, 1.0]:
-		made.box(Vector3(0.196, 0.03, 0.28), Vector3(side * 0.099, 0.044, 0), "#cdbf9b r0.95", Vector3(0, 0, side * 3.0))
+		for i: int in 4: # The leaves, in a few loose bundles
+			made.box(Vector3(0.196 - i * 0.0016, 0.0064, 0.276 - 0.002 * (i % 2)), Vector3(side * (0.0985 - i * 0.0008), 0.0355 + i * 0.0067, 0), ["#cdbf9b r0.95", "#c2b28b r0.95"][i % 2])
 	part(made.build(), Vector3.ZERO)
-	_left = _sheet(Vector3(-0.099, 0.0625, 0), -3.0)
-	_right = _sheet(Vector3(0.099, 0.0625, 0), 3.0)
-	_leaf = _sheet(Vector3.ZERO, 0.0)
+	_left = _page(0.0, 0.5)
+	_right = _page(0.5, 1.0)
+	_leaf = _sheet()
 	_leaf.hide()
 	_station = station("Read the Book of Hours", "A and D  Turn the page     Esc  Leave it open", Vector3(0.42, 0.1, 0.3), Vector3(0, 0.05, 0), Vector3(0, 0.44, 0.15), Vector3(0, 0.05, 0.005))
 	_station.pressed.connect(_pressed)
@@ -40,9 +41,12 @@ func _ready() -> void:
 	_show()
 
 
-func _sheet(at: Vector3, tilt: float) -> MeshInstance3D:
-	var quad := QuadMesh.new()
-	quad.size = Vector2(0.19, 0.267)
+## One of the two pages that lie open.
+func _page(from: float, to: float) -> MeshInstance3D:
+	return part(CathedralNaveLeaves.leaves(Vector2(0.384, 0.27), _paper(), 0.0605, 0.8, from, to), Vector3.ZERO)
+
+
+func _paper() -> StandardMaterial3D:
 	var paper := StandardMaterial3D.new()
 	paper.roughness = 0.85
 	paper.cull_mode = BaseMaterial3D.CULL_DISABLED
@@ -51,14 +55,19 @@ func _sheet(at: Vector3, tilt: float) -> MeshInstance3D:
 	paper.emission_enabled = true
 	paper.emission_texture = paper.albedo_texture
 	paper.emission_energy_multiplier = 0.1
-	quad.material = paper
-	var node := part(quad, at)
-	node.rotation = Vector3(-PI / 2.0, 0, deg_to_rad(tilt))
-	return node
+	return paper
+
+
+## The leaf in the air.
+func _sheet() -> MeshInstance3D:
+	var quad := QuadMesh.new()
+	quad.size = Vector2(0.19, 0.267)
+	quad.material = _paper()
+	return part(quad, Vector3.ZERO)
 
 
 func _paint(on: MeshInstance3D, number: int) -> void:
-	var paper := (on.mesh as QuadMesh).material as StandardMaterial3D
+	var paper := on.mesh.surface_get_material(0) as StandardMaterial3D
 	paper.uv1_offset = Vector3(number % 4 * 0.25, number / 4 * 0.5, 0)
 
 

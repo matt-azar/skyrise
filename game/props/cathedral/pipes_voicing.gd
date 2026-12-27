@@ -9,6 +9,7 @@ const PIPE_AT := Vector3(0, 0.94, 0.02)
 const MOUTH := 0.054 # Half its width, of the model in parts.glb
 const MOUTH_Y := 0.3
 const MOUTH_Z := 0.0533
+const OPEN := 0.064 # How high the hole in the model is, for the highest mouth
 
 ## Where the pipes that were kept stand.
 @export var rack_at := Vector3(1.0, 0.98, -0.02)
@@ -24,7 +25,8 @@ var _station: PropStation
 var _pipe: MeshInstance3D
 var _plain: Mesh
 var _spotted: Mesh
-var _gap: MeshInstance3D
+var _lip: MeshInstance3D # The sheet of the upper lip, which hides as much of the hole as is not cut
+var _sheet: Mesh
 var _marks: Array[MeshInstance3D] = []
 var _needle: Node3D
 var _voice: AudioStreamPlayer3D
@@ -38,14 +40,15 @@ func _ready() -> void:
 	_plain = parts["pipe"]
 	_spotted = parts["pipe_spotted"]
 	_pipe = part(_spotted, PIPE_AT)
-	_gap = box(Vector3(MOUTH * 2.0, 1.0, 0.002), Vector3.ZERO, "#080706 r1", _pipe)
+	_sheet = CathedralPipesKit.tool("lip")
+	_lip = part(_sheet, Vector3.ZERO, _pipe)
 	for i: int in CathedralPipesTone.MOST_NICKS:
 		var x := (i - (CathedralPipesTone.MOST_NICKS - 1) / 2.0) * MOUTH * 1.85 / CathedralPipesTone.MOST_NICKS
 		var mark := box(Vector3(0.0016, 0.014, 0.003), Vector3(x, MOUTH_Y - 0.007, MOUTH_Z), "#080706 r1", _pipe)
 		mark.visibility_range_end = 5.0
 		_marks.append(mark)
-	_needle = pivot(Vector3(0.32, 1.13, 0.145))
-	box(Vector3(0.006, 0.075, 0.003), Vector3(0, 0.03, 0), "#7d1d2a r0.5", _needle)
+	_needle = pivot(Vector3(0.32, 1.13, 0.143))
+	box(Vector3(0.003, 0.078, 0.0015), Vector3(0, 0.026, 0), "#7d1d2a r0.5", _needle)
 	_rack = pivot(rack_at)
 	_voice = loop("loop_cathedral_pipes_principal", PIPE_AT + Vector3(0, 0.4, 0.1), -10.0, 10.0)
 	_station = station("Voice a pipe", "", Vector3(0.6, 1.1, 0.4), PIPE_AT + Vector3(0, 0.5, 0), PIPE_AT + Vector3(0.16, 0.5, 0.72), PIPE_AT + Vector3(0.05, 0.34, 0))
@@ -172,11 +175,16 @@ func _tell() -> void:
 func _show() -> void:
 	_pipe.mesh = _spotted if tin > 0.33 and tin < 0.68 else _plain
 	var high := cut * MOUTH * 2.0
-	_gap.scale.y = high
-	_gap.position = Vector3(0, MOUTH_Y + high / 2.0, MOUTH_Z + 0.0015)
+	_set_lip(_lip, _pipe.mesh, high)
 	for i: int in _marks.size(): # Spread along the edge as they are added
 		_marks[i].visible = (i * 5) % _marks.size() < nicks
 	_needle.rotation.z = lerpf(0.9, -0.9, (wind - WINDS.x) / (WINDS.y - WINDS.x))
+
+
+func _set_lip(lip: MeshInstance3D, pipe: Mesh, high: float) -> void:
+	lip.position = Vector3(0, MOUTH_Y + high, MOUTH_Z - 0.0026)
+	lip.scale.y = OPEN + 0.004 - high
+	lip.material_override = pipe.surface_get_material(0)
 
 
 func _fill_rack() -> void:
@@ -188,6 +196,7 @@ func _fill_rack() -> void:
 		var at := Vector3(i * 0.1, 0, 0)
 		var pipe := part(_spotted if float(one[3]) > 0.33 and float(one[3]) < 0.68 else _plain, at, _rack)
 		pipe.scale = Vector3(0.5, 0.5 - 0.02 * i, 0.5)
+		_set_lip(part(_sheet, Vector3.ZERO, pipe), pipe.mesh, float(one[0]) * MOUTH * 2.0)
 		var use := handle("Blow your pipe", Vector3(0.09, 0.6, 0.12), at + Vector3(0, 0.3, 0), func(_player: Player) -> void: _blow(one, at), _rack)
 		use.name = "Kept%d" % i
 

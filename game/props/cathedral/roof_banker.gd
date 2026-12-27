@@ -7,6 +7,8 @@ extends Prop
 const TOP := 0.62
 const LEAN := -0.2
 const DONE := 0.8
+const BIG := 1.25 ## The chisels and the mallet, against life size, so that they read from where the mason stands.
+const AIM := Vector3(-0.42, 0.95, 0) ## The chisel's turn: its butt out to the right, so that the stone shows.
 const TOOLS: Array[String] = ["the point", "the flat chisel", "the rasp"]
 const FRESH := "[A] [D]  Choose a drawing      [Mouse]  Chisel      Hold [Space] or click  Strike      [Q]  Next tool      [Esc]  Step back"
 const CUTTING := "[Mouse]  Chisel      Hold [Space] or click  Strike      [Q]  Next tool      [Esc]  Step back"
@@ -38,12 +40,12 @@ func _ready() -> void:
 	_hand = pivot(Vector3.ZERO)
 	for kind: int in 3:
 		var chisel := part(CathedralRoof.chisel(kind), Vector3.ZERO, _hand)
-		chisel.rotation = Vector3(-0.42 if kind < 2 else -0.12, 0.95, 0) # Out to the side, so that the stone shows
+		chisel.rotation = AIM if kind < 2 else Vector3(-0.12, AIM.y, 0)
+		chisel.scale = Vector3(1.7, 1.7, BIG) # Thicker than life, or it reads as a nail.
 		_chisels.append(chisel)
-	_mallet = pivot(Vector3(0.17, 0.05, 0.13), _hand)
-	_mallet.scale = Vector3.ONE * 0.78
-	var mallet := part(CathedralRoof.mallet(), Vector3(0.11, -0.06, 0.05), _mallet)
-	mallet.rotation = Vector3(0.5, 0.0, 1.0)
+	_mallet = pivot(Vector3.ZERO, _hand)
+	part(CathedralRoof.mallet(), Vector3.ZERO, _mallet)
+	_swing(0.22)
 	_chips = CathedralRoof.chips(self, Vector3.ZERO, Vector3(0, 0.5, 1))
 	_scrape = loop("loop_cathedral_roof_rasp", Vector3(0, 1, 0), -12.0, 8.0)
 	_station = station("Carve the stone", FRESH, Vector3(0.5, 0.5, 0.26), Vector3(0, TOP + 0.25, 0.02), Vector3(0, 1.36, 0.72), Vector3(0, TOP + 0.21, 0))
@@ -168,7 +170,7 @@ func _process(delta: float) -> void:
 		if striking and _wait <= 0.0:
 			_wait = 0.13
 			strike()
-		_mallet.rotation.z = -0.75 * clampf(_wait / 0.13, 0.0, 1.0) if striking else -0.9
+		_swing(0.6 * clampf(_wait / 0.13, 0.0, 1.0) if striking else 0.22)
 	else:
 		if striking and _wait <= 0.0:
 			_wait = 0.03
@@ -184,6 +186,16 @@ func _process(delta: float) -> void:
 			sound("cathedral_roof_done", _touching(), -6.0)
 			Captions.say(self, "The stone is finished. The empty niche on the roof walk is for it.", 5.0)
 			_show()
+
+
+## The mallet, held by the end of its handle, `lift` radians short of the chisel's butt. At 0 its side is on the butt.
+func _swing(lift: float) -> void:
+	var along := Basis.from_euler(AIM) * Vector3.BACK
+	var down := Vector3(0.1, -1.0, 0.25)
+	var up := -(down - along * down.dot(along)).normalized()
+	var grip := along * (0.19 + 0.056) * BIG - up * 0.215 * BIG
+	var turned := Basis(up.cross(along).normalized(), lift)
+	_mallet.transform = Transform3D(turned * Basis(along, up, along.cross(up)).scaled_local(Vector3.ONE * BIG), grip)
 
 
 ## One blow of the mallet.

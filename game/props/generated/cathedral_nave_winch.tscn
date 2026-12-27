@@ -1,12 +1,8 @@
 [gd_scene format=4]
-; built from 5ba63f32d563c2436ac6fe79114ed393 as cf4efe08b1222dc4b6c2c6223b8bee93
+; built from 04342e734cc9d42ab410ea14a79838ee as 5d04726030cc025e3547e9b859fdc37c
 
-[ext_resource type="Script" path="res://game/props/cathedral/nave_winch.gd" id="ext_1"]
-
-[sub_resource type="StandardMaterial3D" id="paint_fc56069db5"]
-resource_name = "#33231a r0.6"
-albedo_color = Color(0.2, 0.13725491, 0.101960786, 1)
-roughness = 0.6
+[ext_resource type="Material" path="res://art/materials/cathedral_oak_dark.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/cathedral/nave_winch.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_7d8f4baf6c"]
 resource_name = "#25272a r0.55 m0.7"
@@ -27,8 +23,8 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_fc56069db5"),
-"name": "#33231a r0.6",
+"material": ExtResource("ext_1"),
+"name": "cathedral_oak_dark",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -65,7 +61,7 @@ blend_shape_mode = 0
 size = Vector3(0.2, 1.1, 0.24)
 
 [node name="CathedralNaveWinch" type="StaticBody3D" unique_id=1471728799]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

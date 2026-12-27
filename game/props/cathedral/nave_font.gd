@@ -31,7 +31,7 @@ func _ready() -> void:
 	remember()
 	_water = ShaderMaterial.new()
 	_water.shader = load("res://game/props/cathedral/nave_water.gdshader") as Shader
-	part(Shapes.lathe(PackedVector2Array([Vector2(0.356, 0), Vector2(0, 0.0001)]), _water, 28), Vector3(0, WATER, 0))
+	part(Shapes.lathe(PackedVector2Array([Vector2(0.356, 0), Vector2(0, 0.0001)]), _water, 24), Vector3(0, WATER, 0))
 	for i: int in EVANGELISTS.size():
 		var turn := TAU * i / 4.0
 		var carved := (load(CARVINGS) as PackedScene).instantiate() as Node3D
@@ -62,7 +62,7 @@ func _ready() -> void:
 ## A white dove on a lead weight, in an iron stirrup, with a rope to pull it by.
 func _add_dove() -> void:
 	var made := BowlingAssembly.new()
-	made.lathe([Vector2(0, -0.40), Vector2(0.050, -0.40), Vector2(0.066, -0.385), Vector2(0.066, -0.305), Vector2(0.058, -0.292), Vector2(0.058, -0.284), Vector2(0.070, -0.276), Vector2(0.070, -0.266), Vector2(0, -0.264)], Vector3.ZERO, "#5b6068 r0.45 m0.6", Vector3.ZERO, 20)
+	made.lathe([Vector2(0, -0.40), Vector2(0.050, -0.40), Vector2(0.066, -0.385), Vector2(0.066, -0.305), Vector2(0.058, -0.292), Vector2(0.058, -0.284), Vector2(0.070, -0.276), Vector2(0.070, -0.266), Vector2(0, -0.264)], Vector3.ZERO, "#5b6068 r0.45 m0.6", Vector3.ZERO, 12)
 	for side: float in [-1.0, 1.0]:
 		made.tube([Vector3(side * 0.062, -0.29, 0), Vector3(side * 0.082, -0.24, 0), Vector3(side * 0.082, -0.09, 0), Vector3(side * 0.058, -0.030, 0), Vector3(0, 0.0, 0)], 0.0045, "#25272a r0.55 m0.7", 6)
 	made.lathe([Vector2(0.004, -0.012), Vector2(0.012, -0.008), Vector2(0.012, 0.010), Vector2(0.004, 0.014)], Vector3.ZERO, "#25272a r0.55 m0.7", Vector3.ZERO, 10)

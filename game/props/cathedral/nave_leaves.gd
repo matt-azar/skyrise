@@ -59,19 +59,26 @@ func _build(paint: Callable, cover: String, is_book: bool) -> void:
 
 ## Two leaves that rise a little out of the spine.
 func _page_mesh(material: Material, is_book: bool) -> ArrayMesh:
+	return leaves(size, material) if is_book else leaves(size, material, 0.002, 0.0)
+
+
+## Both pages of an open book as one curved sheet, `spread` wide and deep. It starts `base` high at the spine,
+## and `swell` is how far the pages bow, where 1 is a centimeter or so. `from` and `to` pick a part of the width.
+static func leaves(spread: Vector2, material: Material, base := 0.021, swell := 1.0, from := 0.0, to := 1.0) -> ArrayMesh:
 	const STEPS := 14
 	var points := PackedVector3Array()
 	var normals := PackedVector3Array()
 	var places := PackedVector2Array()
 	var order := PackedInt32Array()
 	for i: int in STEPS + 1:
-		var across := float(i) / STEPS
-		var out := absf(across - 0.5) * 2.0
-		var up := 0.021 + 0.012 * sin(minf(out * 1.6, 1.0) * PI) - 0.004 * out if is_book else 0.002
+		var part := float(i) / STEPS
+		var across := lerpf(from, to, part)
+		var up := base + swell * _rise(across)
+		var slope := swell * (_rise(across + 0.005) - _rise(across - 0.005)) / (0.01 * spread.x)
 		for end: int in 2:
-			points.append(Vector3((across - 0.5) * size.x, up, (end - 0.5) * size.y))
-			normals.append(Vector3.UP)
-			places.append(Vector2(across, end))
+			points.append(Vector3((across - 0.5) * spread.x, up, (end - 0.5) * spread.y))
+			normals.append(Vector3(-slope, 1.0, 0.0).normalized())
+			places.append(Vector2(part, end))
 		if i > 0:
 			var a := i * 2 - 2
 			order.append_array([a, a + 2, a + 1, a + 1, a + 2, a + 3])
@@ -85,6 +92,11 @@ func _page_mesh(material: Material, is_book: bool) -> ArrayMesh:
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	mesh.surface_set_material(0, material)
 	return mesh
+
+
+static func _rise(across: float) -> float:
+	var out := absf(across - 0.5) * 2.0
+	return 0.012 * sin(minf(out * 1.6, 1.0) * PI) - 0.004 * out
 
 
 func redraw() -> void:

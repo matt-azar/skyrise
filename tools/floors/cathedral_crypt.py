@@ -42,11 +42,14 @@ def oak_bench(long, seats):
     return prop(q + [hit(long, .4, .3, 0, 0, 0)], seats=[{"at": [rn((i - (seats - 1) / 2) * long / seats), .47, 0], "size": [.6, 1.0, .46]} for i in range(seats)])
 
 
+KNEELER_TOP = (.68, .035, .36, 0, .84, .22) # It slopes down to whoever kneels, at -Z.
+
+
 def kneeler():
     q = [s(.62, .1, .5, 0, 0, -.12, OAK_LOOSE)]
-    q += [s(.05, .86, .3, x, 0, .24, OAK_LOOSE) for x in (-.29, .29)] + [b(.54, .5, .025, 0, .26, .36, OAK_LOOSE), s(.68, .035, .36, 0, .84, .22, OAK_LOOSE, turn=[14, 0, 0]), b(.68, .03, .025, 0, .8, .045, OAK_LOOSE)]
-    q += [prism(pointed_outline(.1, .2, .13, 0, 6), .012, 0, .36, .342, DARKOAK)]
-    q += [closed("Blue", .1, .884, .2, turn=[14, 82, 0])]
+    q += [s(.05, .86, .3, x, 0, .24, OAK_LOOSE) for x in (-.29, .29)] + [b(.54, .5, .025, 0, .26, .36, OAK_LOOSE), b(*KNEELER_TOP, OAK_LOOSE, turn=[-14, 0, 0]), lip(KNEELER_TOP, -14, .66, OAK_LOOSE, -1), hit(.66, .06, .30, 0, .82, .22)]
+    q += recess(.12, .44, 0, .29, .3475, 180)
+    q += [rested("HymnBlue", KNEELER_TOP, -14, -.13, -.055, 184), rested("PrayerBlack", KNEELER_TOP, -14, .15, -.075, 171)]
     return prop(q, models=[made_of("kneeling_pad_crypt", 0, .099, -.2)], script=S + "kneeler", seats=[{"at": [0, .36, -.26], "size": [.56, 1.1, .4]}])
 
 
@@ -119,8 +122,7 @@ def altar():
     w, d, h = ALTAR["wide"], ALTAR["deep"], ALTAR["top"]
     q = [hit(w, h + .02, d, 0, 0, 0)]
     q += [b(1.56, .886, .010, 0, .096, d / 2 - .066, "#7a1f1c r0.95")] # What the frontal is sewn to
-    q += [b(.40, .012, .29, .36, h + .012, .12, "#5a2a1c r0.8", turn=[0, -8, 0])] + [b(.185, .018, .265, .36 + side * .095, h + .024, .12 - side * .013, PAPER, turn=[0, -8, side * 2]) for side in (-1, 1)] # A book, open
-    return prop(q, models=[cm("altar"), cm("altar_cloth"), scan("altar_cross", 0, h + .006, -.2)])
+    return prop(q, models=[cm("altar"), cm("altar_cloth"), scan("altar_cross", 0, h + .006, -.2), open_book(.36, h + .008, .12, -8)])
 
 
 def niche():
@@ -276,9 +278,11 @@ def place():
     read("lamp_note", "lamp", 7.88, 9.72, -90, 1.42, standing=True)
     put("candles", "candles", 7.45, 6.72, -90)
     put("kneeler_north", "kneeler", 4.62, AXIS - .62, 90), put("kneeler_south", "kneeler", 4.62, AXIS + .62, 90)
-    for i, x in enumerate((2.95, 1.95, .95, -1.15, -2.15, -3.15)):
+    # Pews need 1.40 m from row to row, which leaves 0.76 m to walk in. One reaches 0.27 m to its front and 0.37 m to its back.
+    # The nave pew has two sorts, `cathedral_nave_pew` and `cathedral_nave_pew_b`, whose books lie differently. Take them in turns.
+    for i, x in enumerate((3.05, 1.65, -1.45, -2.85)):
         for side, dz in (("north", -1.42), ("south", 1.42)):
-            p.append(P(f"crypt_pew_{side}_{i}", "cathedral_nave_pew", x, AXIS + dz, 90))
+            p.append(P(f"crypt_pew_{side}_{i}", "cathedral_nave_pew" + ("_b" if i % 2 else ""), x, AXIS + dz, 90))
     # Saint Peter's life, along the south wall from the east, and north of the altar
     for name, x, prompt in (("calling", 6, "Look at the painting"), ("draught", 2, "Look at the painting"), ("keys", -2, "Look at the engraving"), ("prison", -6, "Look at the engraving")):
         w, h, _ = PICTURES[name]

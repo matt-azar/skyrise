@@ -168,13 +168,12 @@ def coat(made, at, out, size=0.022):
     made.leaves(at, way, out, dice.uniform(0.8, 1.3, n) * size, np.full(n, size * 0.62), BOX * shade + dice.uniform(0, 0.03, (n, 1)), np.full(n, 0.05), 0.2, 0.2)
 
 
-def hedge(name, seed, wide=1.12, high=0.24, thick=0.14, leaves=620):
+def hedge(name, seed, wide=1.12, high=0.24, thick=0.14, leaves=2000):
     """Clipped box round a bed, with its corners a little proud."""
     made = Build(seed)
     dice, h = made.dice, wide / 2
+    clipped(made, h, high, thick)
     for ax, az, bx, bz in ((-h, -h, h, -h), (h, -h, h, h), (h, h, -h, h), (-h, h, -h, -h)):
-        x0, x1, z0, z1 = min(ax, bx) - thick / 2, max(ax, bx) + thick / 2, min(az, bz) - thick / 2, max(az, bz) + thick / 2
-        block(made, (x0, 0, z0), (x1, high, z1), BOX * 0.55)
         n = leaves // 4
         t, face = dice.random((n, 1)), dice.integers(0, 5, n)
         base = np.array([[ax, 0, az]]) + (np.array([[bx, 0, bz]]) - [[ax, 0, az]]) * t
@@ -182,15 +181,36 @@ def hedge(name, seed, wide=1.12, high=0.24, thick=0.14, leaves=620):
         v = dice.random((n, 1))
         out = np.where((face < 2)[:, None], side, np.where((face < 4)[:, None], -side, UP))
         at = base + np.where((face < 4)[:, None], out * thick / 2 + UP * v * high, UP * high + side * (v - 0.5) * thick)
-        coat(made, at, out)
+        coat(made, at + out * 0.013, out, 0.032)
     made.done(name)
 
 
-def block(made, low, high, color):
-    (x0, y0, z0), (x1, y1, z1) = low, high
-    for corners, n in (([(x0, y1, z0), (x1, y1, z0), (x1, y1, z1), (x0, y1, z1)], (0, 1, 0)), ([(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], (0, 0, 1)), ([(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0)], (0, 0, -1)),
-                       ([(x1, y0, z0), (x1, y0, z1), (x1, y1, z1), (x1, y1, z0)], (1, 0, 0)), ([(x0, y0, z0), (x0, y0, z1), (x0, y1, z1), (x0, y1, z0)], (-1, 0, 0))):
-        made.add(corners, [n] * 4, [[*color, 0]] * 4, [(0, 1, 2), (0, 2, 3)])
+def clipped(made, h, high, thick, along=22):
+    """The body of a square hedge: one skin with soft shoulders, lumpy where the shears left it, and darker in its hollows."""
+    around = [(-1.0, 0.0), (-1.06, 0.35), (-1.0, 0.78), (-0.72, 0.99), (0.0, 1.03), (0.72, 0.99), (1.0, 0.78), (1.06, 0.35), (1.0, 0.0)]
+    lump = lambda p: np.sin(p[0] * 31 + 1.3) * np.sin(p[1] * 37 + 0.4) * np.sin(p[2] * 29 + 2.1) + 0.6 * np.sin(p[0] * 67 + p[1] * 40) * np.sin(p[2] * 71 + 0.8)
+    for side in range(4):
+        c, s = [(1, 0), (0, 1), (-1, 0), (0, -1)][side]
+        points, colors, normals, faces = [], [], [], []
+        for i in range(along + 1):
+            t = i / along * 2 - 1
+            corner = (t > 0.999) - (t < -0.999) # Both sides end alike, so that no gap is left
+            for u, v in around:
+                r = h + u * thick / 2
+                x, z = r * t, -r
+                p = np.array([c * x - s * z, v * high, s * x + c * z])
+                out = np.array([c * corner * u + s * u, max(0.0, v * 2 - 1) * (1 - abs(u) * 0.5) + 0.12, s * corner * u - c * u])
+                out /= np.linalg.norm(out)
+                k = lump(p)
+                points.append(p + out * k * 0.007)
+                normals.append(out)
+                colors.append([*(BOX * (0.42 + 0.20 * k + 0.16 * v)), 0])
+        n = len(around)
+        for i in range(along):
+            for q in range(n - 1):
+                a = i * n + q
+                faces += [(a, a + 1, a + n), (a + 1, a + n + 1, a + n)]
+        made.add(points, normals, colors, faces)
 
 
 def topiary(name, seed, parts, leaves):

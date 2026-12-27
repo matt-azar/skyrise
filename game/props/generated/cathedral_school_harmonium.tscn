@@ -1,0 +1,29 @@
+[gd_scene format=3]
+; built from 1de29b0f44573c35a892ec36cad4abef as 1fd904c8362dab6d0b10eef34058ca9d
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral_school/harmonium.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/cathedral/school_harmonium.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.06, 1.05, 0.34)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(1, 0.75, 0.12)
+
+[node name="CathedralSchoolHarmonium" type="StaticBody3D" unique_id=615902740]
+script = ExtResource("ext_2")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.525, 0.17)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0.38)
+shape = SubResource("box_2")
+
+[node name="Harmonium2" parent="." unique_id=1833818340 instance=ExtResource("ext_1")]
+
+[node name="treadle" parent="Harmonium2" index="1" unique_id=217154583]
+visible = false
+
+[editable path="Harmonium2"]

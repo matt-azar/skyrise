@@ -263,9 +263,25 @@
       {"size": [0.51, 0.56, 0.008], "at": [0.71, 0.21, 0.017], "material": "cathedral_oak", "radius": 0.003, "solid": false},
       {"size": [0.51, 0.56, 0.008], "at": [1.42, 0.21, 0.017], "material": "cathedral_oak", "radius": 0.003, "solid": false}
     ]},
-    "cathedral_bells_box": {"boxes": [
-      {"size": [0.46, 0.15, 0.36], "at": [0, 0, 0], "material": "cathedral_oak_loose", "radius": 0.008},
-      {"size": [0.42, 0.02, 0.32], "at": [0, 0.148, 0], "material": "#6d5a3c r1", "solid": false}
+    "cathedral_bells_box": {"models": [{"scene": "res://art/models/cathedral_workshop/lodge.glb", "at": [0, 0, 0], "only": ["step"]}], "boxes": [
+      {"size": [0.46, 0.18, 0.36], "at": [0, 0, 0], "material": "none"}
+    ]},
+    "cathedral_bells_verse": {"merge": true, "lods": true, "boxes": [
+      {"size": [4.1, 0.178, 0.02], "at": [0, -0.27, 0.012], "material": "cathedral_oak_loose", "solid": false},
+      {"size": [4.1, 0.178, 0.02], "at": [0, -0.09, 0.012], "material": "cathedral_oak_loose", "solid": false},
+      {"size": [4.1, 0.178, 0.02], "at": [0, 0.09, 0.012], "material": "cathedral_oak_loose", "solid": false},
+      {"size": [4.2, 0.05, 0.042], "at": [0, 0.27, 0.021], "material": "#33231a r0.6", "radius": 0.008},
+      {"size": [4.2, 0.05, 0.042], "at": [0, -0.32, 0.021], "material": "#33231a r0.6", "radius": 0.008},
+      {"size": [0.05, 0.54, 0.042], "at": [-2.075, -0.27, 0.021], "material": "#33231a r0.6", "radius": 0.008},
+      {"size": [0.05, 0.54, 0.042], "at": [2.075, -0.27, 0.021], "material": "#33231a r0.6", "radius": 0.008},
+      {"size": [4.04, 0.006, 0.004], "at": [0, 0.234, 0.024], "material": "#c79a45 r0.35 m0.9", "solid": false},
+      {"size": [4.04, 0.006, 0.004], "at": [0, -0.24, 0.024], "material": "#c79a45 r0.35 m0.9", "solid": false},
+      {"size": [0.006, 0.48, 0.004], "at": [-2.017, -0.24, 0.024], "material": "#c79a45 r0.35 m0.9", "solid": false},
+      {"size": [0.006, 0.48, 0.004], "at": [2.017, -0.24, 0.024], "material": "#c79a45 r0.35 m0.9", "solid": false},
+      {"size": [0.045, 0.13, 0.006], "at": [-1.476, 0.255, 0.045], "material": "#25272a r0.55 m0.7", "radius": 0.002, "solid": false},
+      {"size": [0.045, 0.13, 0.006], "at": [-1.476, -0.385, 0.045], "material": "#25272a r0.55 m0.7", "radius": 0.002, "solid": false},
+      {"size": [0.045, 0.13, 0.006], "at": [1.476, 0.255, 0.045], "material": "#25272a r0.55 m0.7", "radius": 0.002, "solid": false},
+      {"size": [0.045, 0.13, 0.006], "at": [1.476, -0.385, 0.045], "material": "#25272a r0.55 m0.7", "radius": 0.002, "solid": false}
     ]},
     "cathedral_bells_tin": {"script": "res://game/props/cathedral/bells_tin.gd", "models": [{"scene": "res://art/models/basement_candy_tin/basement_candy_tin.gltf", "at": [0, 0.021, 0]}], "boxes": [
       {"size": [0.17, 0.13, 0.17], "at": [0, 0, 0], "material": "none"}
@@ -551,14 +567,7 @@
       {"size": [0.004, 1.807, 0.004], "at": [1.3497, 2.66, 0.03], "material": "#77797c r0.4 m0.8", "solid": false},
       {"size": [1.3, 0.012, 0.8], "at": [0, 0, 0.78], "material": "#4a3f30 r1", "solid": false}
     ]},
-    "cathedral_bells_tube": {"merge": true, "lods": true, "script": "res://game/props/cathedral/bells_tube.gd", "boxes": [
-      {"size": [0.24, 0.52, 0.022], "at": [0, 1.2, 0.011], "material": "cathedral_oak", "radius": 0.006},
-      {"size": [0.2, 0.042, 0.006], "at": [0, 1.6, 0.025], "material": "#a8843f r0.32 m0.9", "solid": false},
-      {"size": [0.01, 1.4, 0.1], "at": [0, 0, 0.042], "material": "#a8843f r0.32 m0.9", "radius": 0.017, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 1.28, 0], [0, 1.36, 0.012], [0, 1.4, 0.05]], "sides": 12},
-      {"size": [0.07, 0.025, 0.03], "at": [0, 0.3, 0.035], "material": "#25272a r0.55 m0.7", "solid": false},
-      {"size": [0.07, 0.025, 0.03], "at": [0, 0.8, 0.035], "material": "#25272a r0.55 m0.7", "solid": false},
-      {"size": [0.07, 0.025, 0.03], "at": [0, 1.22, 0.035], "material": "#25272a r0.55 m0.7", "solid": false},
-      {"size": [0.102, 0.053, 0.102], "at": [0, 1.398, 0.088], "material": "#a8843f r0.32 m0.9", "turn": [80, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.017, 0], [0.02, 0.012], [0.03, 0.03], [0.048, 0.05], [0.051, 0.053], [0.046, 0.053], [0.026, 0.032], [0.012, 0.012], [0, 0.01]]}
+    "cathedral_bells_tube": {"script": "res://game/props/cathedral/bells_tube.gd", "models": [{"scene": "res://art/models/cathedral_workshop/lodge.glb", "at": [0, 0, 0], "only": ["speaking_tube"]}], "boxes": [
     ]},
     "cathedral_bells_sign": {"merge": true, "lods": true, "script": "res://game/props/cathedral/bells_sign.gd", "boxes": [
       {"size": [0.94, 0.3, 0.02], "at": [0, -0.15, 0], "material": "#16130f r0.45", "solid": false},

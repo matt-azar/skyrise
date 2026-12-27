@@ -1,7 +1,8 @@
 class_name CathedralSchoolInstruments
 extends Prop
 ## A case of old instruments to be played: a serpent, a viol and a hurdy-gurdy. The
-## number keys are eight notes of a scale, held as long as the key is.
+## number keys are eight notes of a scale, held as long as the key is. The case and the
+## instruments are made by tools/cathedral/school_sculpt.py.
 
 const HINTS := "[1] to [8]  Hold a note      [Esc]  Hang it back"
 const SCALE: Array[int] = [0, 2, 4, 5, 7, 9, 11, 12]
@@ -12,6 +13,7 @@ const KINDS: Array[Array] = [
 	["hurdy-gurdy", Vector3(0.76, 1.37, 0.13), 62, {62: "loop_cathedral_school_hurdy_62", 69: "loop_cathedral_school_hurdy_69"}],
 ]
 const OUT := 0.16
+const BOW_AT := Vector3(0.235, 0.0, 0.02) # Beside the viol.
 
 var playing := -1
 
@@ -29,19 +31,14 @@ func _ready() -> void:
 	_notes = CathedralSchoolNotes.new()
 	_notes.position = Vector3(0, 1.4, 0.4)
 	add_child(_notes)
-	var looks := {
-		"serpent": "#231a15 r0.35", "serpent_brass": "#a8843f r0.32 m0.9", "viol": "#7a3f1c r0.3", "viol_dark": "#17110d r0.4", "bow": "#5a2f18 r0.35", "bow_hair": "#d8d0ba r0.8",
-		"hurdy": "#96642f r0.4", "hurdy_dark": "#1d1510 r0.45", "hurdy_keys": "#d9cfae r0.4", "hurdy_crank": "#2b2320 r0.4 m0.4"}
 	for kind: Array in KINDS:
 		_things.append(pivot(kind[1]))
-	for id: String in ["serpent", "serpent_brass", "viol", "viol_dark", "hurdy", "hurdy_dark", "hurdy_keys"]:
-		var home := 0 if id.begins_with("serpent") else 1 if id.begins_with("viol") else 2
-		part(CathedralSchoolKit.carved("instruments", id), Vector3.ZERO, _things[home]).material_override = Blocks.material(looks[id])
-	_bow = pivot(Vector3(0.235, 0.0, 0.02), _things[1])
-	for id: String in ["bow", "bow_hair"]:
-		part(CathedralSchoolKit.carved("instruments", id), Vector3.ZERO, _bow).material_override = Blocks.material(looks[id])
+	for i: int in KINDS.size():
+		part(CathedralSchoolKit.carved("instruments", ["serpent", "viol", "hurdy"][i]), Vector3.ZERO, _things[i])
+	_bow = pivot(BOW_AT, _things[1])
+	part(CathedralSchoolKit.carved("instruments", "bow"), Vector3.ZERO, _bow)
 	_crank = pivot(Vector3(0, -0.235, 0.0), _things[2])
-	part(CathedralSchoolKit.carved("instruments", "hurdy_crank"), Vector3.ZERO, _crank).material_override = Blocks.material(looks.hurdy_crank)
+	part(CathedralSchoolKit.carved("instruments", "hurdy_crank"), Vector3.ZERO, _crank)
 	for i: int in KINDS.size():
 		var at: Vector3 = KINDS[i][1]
 		var made := station("Play the " + String(KINDS[i][0]), HINTS, Vector3(0.6, 0.95, 0.2), at + Vector3(0, 0, 0.06), at + Vector3(0, 0.12, 0.98), at + Vector3(0, 0.02, 0.1))
@@ -78,7 +75,7 @@ func _end(i: int) -> void:
 	_things[i].rotation = Vector3.ZERO
 	if i == 1:
 		create_tween().tween_property(_bow, "rotation:z", 0.0, 0.35)
-		create_tween().tween_property(_bow, "position", Vector3(0.235, 0.0, 0.02), 0.35)
+		create_tween().tween_property(_bow, "position", BOW_AT, 0.35)
 
 
 func sounding() -> int:

@@ -14,7 +14,7 @@ const SPIN_UP := 3.2
 const NEAR := 12.0
 
 ## Where the fan's wheel turns and where the switch hangs, from the prop's origin.
-@export var wheel_at := Vector3(-0.62, 0.95, 0.34)
+@export var wheel_at := Vector3(-0.62, 0.95, 0.0)
 @export var switch_at := Vector3(1.75, 1.35, -0.55)
 
 var blower := true
@@ -138,27 +138,18 @@ func _on_news(what: StringName, about: Dictionary) -> void:
 		_set_air(air - PER_NOTE)
 
 
-func _make_wheel() -> void: # Behind the round grille, and the motor's pulley.
+func _make_wheel() -> void: # In the fan's casing, with its pulley out in front, and the motor's.
 	_wheel = pivot(wheel_at)
-	for i: int in 6:
-		var blade := box(Vector3(0.07, 0.24, 0.05), Vector3.ZERO, "#6d2f24 r0.5 m0.3", _wheel)
-		blade.rotation = Vector3(0.5, 0, TAU * i / 6.0)
-		blade.position = Vector3(0, 0.15, 0).rotated(Vector3.BACK, TAU * i / 6.0)
-	cylinder(0.06, 0.07, Vector3.ZERO, "#a8843f r0.32 m0.9", _wheel).rotation.x = PI / 2.0
+	part(CathedralPipesKit.engine("wheel"), Vector3.ZERO, _wheel)
+	part(CathedralPipesKit.engine("pulley_fan"), Vector3(0, 0, 0.45), _wheel)
 	_belt = pivot(Vector3(0.95, 0.62, 0.45))
-	cylinder(0.11, 0.09, Vector3.ZERO, "#25272a r0.4 m0.7", _belt).rotation.x = PI / 2.0
-	for i: int in 3:
-		var spoke := box(Vector3(0.17, 0.025, 0.012), Vector3(0, 0, 0.047), "#a8843f r0.32 m0.9", _belt)
-		spoke.rotation.z = PI * i / 3.0
+	part(CathedralPipesKit.engine("pulley_motor"), Vector3.ZERO, _belt)
 
 
 func _make_switch() -> void:
 	_lever = pivot(switch_at + Vector3(0, -0.06, 0.05))
-	for side: float in [-0.035, 0.035]:
-		box(Vector3(0.014, 0.17, 0.02), Vector3(side, 0.085, 0), "#b4693a r0.3 m0.9", _lever)
-	box(Vector3(0.1, 0.02, 0.025), Vector3(0, 0.17, 0), "#1b1a19 r0.4", _lever)
-	cylinder(0.014, 0.09, Vector3(0, 0.21, 0.0), "#1b1a19 r0.4", _lever)
-	_lamp = ball(0.022, switch_at + Vector3(0.0, 0.24, 0.04), "#5a1512 r0.3")
+	part(CathedralPipesKit.engine("lever"), Vector3.ZERO, _lever)
+	_lamp = ball(0.022, switch_at + Vector3(0.12, 0.06, 0.05), "#5a1512 r0.3")
 	_handle = handle("", Vector3(0.3, 0.42, 0.16), switch_at + Vector3(0, 0.03, 0.08), func(_player: Player) -> void: throw_switch())
 	_handle.name = "Switch"
 

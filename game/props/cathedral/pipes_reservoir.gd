@@ -10,6 +10,8 @@ extends Prop
 @export var weights := 6
 ## A ladder scale at the front that shows how full it is.
 @export var scale_mark := false
+## The great one in the engine room has a sculpted lid, weights and folds.
+@export var sculpted := false
 
 const LEATHER := "#c9b48c r0.85"
 const FOLD := "#8a6a45 r0.7"
@@ -23,15 +25,18 @@ var _move: Tween
 
 
 func _ready() -> void:
-	_ribs = part(_pleats(), Vector3(0, base, 0))
+	_ribs = part(CathedralPipesKit.engine("pleats") if sculpted else _pleats(), Vector3(0, base, 0))
 	_lid = pivot(Vector3.ZERO)
-	rounded(Vector3(size.x, 0.05, size.z), 0.01, Vector3(0, 0.025, 0), FOLD, _lid)
+	if sculpted:
+		part(CathedralPipesKit.engine("lid"), Vector3.ZERO, _lid)
+	else:
+		rounded(Vector3(size.x, 0.05, size.z), 0.01, Vector3(0, 0.025, 0), FOLD, _lid)
 	var iron: Array[Transform3D] = []
-	for i: int in weights:
+	for i: int in (0 if sculpted else weights):
 		var across := (float(i % maxi(1, ceili(weights / 2.0))) + 0.5) / ceilf(weights / 2.0) - 0.5
 		var deep := 0.22 if i * 2 < weights else -0.22
 		iron.append(Transform3D(Basis(Vector3.UP, 0.12 * sin(i * 5.1)), Vector3(across * size.x * 0.86, 0.05, deep * size.z)))
-	if weights > 0:
+	if not iron.is_empty():
 		var block := Shapes.prism(PackedVector2Array([Vector2(-0.17, 0), Vector2(0.17, 0), Vector2(0.15, 0.09), Vector2(-0.15, 0.09)]), 0.2, Blocks.material("#3a3c40 r0.7 m0.4"))
 		CathedralPipesKit.many(_lid, block, iron)
 	if scale_mark:

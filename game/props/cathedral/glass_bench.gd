@@ -3,6 +3,7 @@ extends Prop
 ## The cutting bench: score a sheet and snap it, and stretch a lead came in the vise.
 ## The bench itself is in the data. Its top is at 0.88.
 
+const FITTINGS := "res://art/models/cathedral_books/fittings.glb"
 const TOP := 0.895
 const PANE := Vector2(0.44, 0.34)
 const AT := Vector3(-0.55, TOP, 0.06)
@@ -34,8 +35,12 @@ func _ready() -> void:
 	_cut = handle("", Vector3(0.5, 0.12, 0.4), AT + Vector3(0, 0.05, 0), func(_player: Player) -> void: _work())
 	_cut.name = "Cut"
 	# A came of lead between the vise and the pliers.
-	for x: float in [0.12, 1.02]:
-		rounded(Vector3(0.09, 0.09, 0.1), 0.015, Vector3(x, TOP + 0.045, 0.02), "cathedral_iron")
+	var vise := (load(FITTINGS) as PackedScene).instantiate()
+	var iron := (vise.get_node(^"vise") as MeshInstance3D).mesh
+	vise.free()
+	for side: float in [-1.0, 1.0]:
+		var jaws := part(iron, Vector3(0.57 + side * 0.46, TOP - 0.015, 0.02))
+		jaws.rotation.y = 0.0 if side > 0.0 else PI
 	_came = box(Vector3(0.7, 0.012, 0.014), Vector3(0.52, TOP + 0.075, 0.02), "#767d86 r0.35 m0.8")
 	_pull = handle("", Vector3(1.0, 0.16, 0.2), Vector3(0.57, TOP + 0.07, 0.04), func(_player: Player) -> void: _stretch())
 	_pull.name = "Lead"

@@ -129,6 +129,8 @@
     ]},
     "cathedral_tracery_tri": {"models": [{"scene": "res://art/models/cathedral/tracery_tri.glb", "at": [0, 0, 0]}], "boxes": [
     ]},
+    "cathedral_tracery_hall": {"models": [{"scene": "res://art/models/cathedral/tracery_hall.glb", "at": [0, 0, 0]}], "boxes": [
+    ]},
     "cathedral_tracery_east": {"models": [{"scene": "res://art/models/cathedral/tracery_east.glb", "at": [0, 0, 0]}], "boxes": [
     ]},
     "cathedral_tracery_north": {"models": [{"scene": "res://art/models/cathedral/tracery_north.glb", "at": [0, 0, 0]}], "boxes": [

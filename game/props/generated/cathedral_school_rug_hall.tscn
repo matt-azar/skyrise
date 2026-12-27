@@ -1,0 +1,16 @@
+[gd_scene format=3]
+; built from 068644c93841bee50ca37ed0b96d2808 as 7fc6604629c95374075522810e531616
+
+[ext_resource type="Material" path="res://art/materials/cathedral_school_carpet.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(45, 31)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(2.5, 0.01, 1.6999999)
+
+[node name="CathedralSchoolRugHall" type="StaticBody3D" unique_id=633014995]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0)
+mesh = SubResource("box_1")

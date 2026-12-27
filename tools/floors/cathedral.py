@@ -69,7 +69,7 @@ def shell(n):
     walls = [w("core_south", [-8, 1.3], [8, 1.3], [gap("elevator", 8, 1.2, 2.2)], height=full), w("core_west", [-8, -5], [-8, 1.3], height=full), w("core_east", [8, -5], [8, 1.3], height=full), w("core_north", [-8, -5], [8, -5]),
              w("north_block_west", [-8, NORTH], [-8, -5], [way("hall_to_north", 5.0) if n in (CRYPT, ROOF) else oak_door("hall_to_north", 5.0, 1.2, 2.3)]), w("north_block_east", [8, NORTH], [8, -5], [way("transept_to_north", 6.0) if n in (CRYPT, ROOF) else oak_door("transept_to_north", 6.0, 1.2, 2.3)], height=full),
              w("hall_south", [HALL, 1.3], [-8, 1.3], [way("to_stairs", 2.12, 3.9, 2.8 if n == CRYPT else 3.4)], height=full),
-             o("north_block", [-8, NORTH], [8, NORTH], windows=lancets), o("hall_north", [HALL, NORTH], [-8, NORTH], [{**hole("hall_window", 2.15, 1.1, 1.1, 2.3), "kind": "window"}] if n else None)]
+             o("north_block", [-8, NORTH], [8, NORTH], windows=lancets), o("hall_north", [HALL, NORTH], [-8, NORTH], [hole("hall_window", 2.15, 1.1, 1.1, 2.3)] if n else None)]
     if n != CLERESTORY:
         walls.append(w("hall_west", [HALL, NORTH], [HALL, 1.3], [way("hall_to_west", 5.6)]))
     if n in (CRYPT, ROOF):
@@ -150,7 +150,7 @@ SHELL = {
     **{f"cathedral_bay_{kind}_{round(w * 100)}": bay(kind, w) for kind, w in (("gallery", BAY), ("window", BAY), ("gallery", LOFT_BAY), ("window", LOFT_BAY), ("gallery", TRANSEPT_BAY), ("gallery", CHOIR_BAY), ("window", CHOIR_BAY), ("window", CROSS_HALF * 2))},
     **{f"cathedral_bay_{kind}_{WAYS[way]}{round(w * 100)}": bay(kind, w, way) for kind, w, way in (("gallery", LOFT_BAY, 1), ("window", LOFT_BAY, -1), ("gallery", TRANSEPT_BAY, 1), ("gallery", TRANSEPT_BAY, -1))},
     **{f"cathedral_{name}": prop([], models=[cut(name)]) for name in ("bay_shafts", "vault_nave", "vault_loft", "vault_crossing", "vault_choir", "vault_transept", "vault_aisle", "vault_aisle_loft", "vault_porch", "vault_aisle_wide", "vault_aisle_choir", "vault_chapel", "vault_crypt",
-        "tracery_aisle", "tracery_tri", "tracery_east", "tracery_north", "rose")},
+        "tracery_aisle", "tracery_tri", "tracery_hall", "tracery_east", "tracery_north", "rose")},
     "cathedral_loft_front": prop([hit(0.3, 1.15, HALF * 2, 0, 0, 0)], models=[cut("loft_front")]),
     "cathedral_crypt_column": prop([hit(0.56, 2.0, 0.56, 0, 0, 0)], models=[cut("crypt_column")]),
     "cathedral_buttress": prop([hit(0.62, 3.4, 0.46, 0, 0, 3.37)], models=[cut("buttress")]), "cathedral_parapet": prop([hit(1.9, 1.2, 0.2, 0, 0, 0)], models=[cut("parapet")]),
@@ -210,6 +210,9 @@ def stonework():
     window("east_gallery", "tracery_tri", 20, 13.2, -90, *square(TRI_WINDOW), GALLERIES)
     window("east", "tracery_east", 20, MIDDLE, -90, *square(EAST_WINDOW))
     window("north", "tracery_north", 12.4, -15, 0, *square(NORTH_WINDOW))
+    for n in (NAVE, GALLERIES, CLERESTORY, ROOF): # The stair hall, one above another. Each shows a gallery window's glass.
+        put(f"frame_hall_{LEVEL[n]}", "tracery_hall", HALL + 2.15, -15.003, 0, None, n)
+        put(f"glass_hall_{LEVEL[n]}", "glass", HALL + 2.15, -15, 0, 1.08, n, picture="gallery_2", width=1.16, height=2.34)
     put("frame_rose", "rose", -20, MIDDLE, 90, ROSE[0])
     put("glass_rose", "glass", -20, MIDDLE, 90, ROSE[0] - ROSE[1], picture="rose", width=ROSE[1] * 2, height=ROSE[1] * 2)
     # The roof walk: buttresses on the lines of the piers, and the parapet.

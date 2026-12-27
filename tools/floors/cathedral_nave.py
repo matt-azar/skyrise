@@ -9,7 +9,7 @@ VIII to XIV back east along the south aisle. Statues stand by the south wall bet
 from cathedral_kit import *
 
 C, SCRIPTS = "cathedral_nave_", "cathedral/nave_"
-OLDOAK = "#3a281c r0.5" # Rails and caps that hands have polished
+OLDOAK = DARKOAK = "cathedral_oak_dark" # Rails and caps that hands have polished
 COBALT_CLOTH, COBALT_BOOK = "#1b3272 r0.95", "#1d3678 r0.75"
 STONE = "#bdb29c r0.85"
 CLOTH, GOLD = "#e9e3d3 r0.9", "#b98d3c r0.5 m0.4" # Christmas white, and its bands
@@ -18,9 +18,9 @@ MARBLES, PAINTED = "cathedral_nave_marble", "cathedral_nave_painted" # Scans, to
 stone_of = lambda only, x=0, y=0, z=0, yaw=0: {**model(STONEWORK, x, y, z, yaw, only=[only]), "scene": f"res://art/models/{STONEWORK}/{STONEWORK}.glb"}
 
 LABYRINTH = (-11.4, MIDDLE)
-PITCH, PEW = 0.98, 1.84
+PITCH, PEW = 1.40, 1.84 # Row to row. A pew takes 0.64 of it, so 0.76 m stays free to walk in.
 FRONT = -2.3 # x of the front pew
-NORTH_ROWS = [rn(FRONT - PITCH * i) for i in range(6)]
+NORTH_ROWS = [rn(FRONT - PITCH * i) for i in range(5)] # The last stands clear of the labyrinth.
 SOUTH_ROWS = NORTH_ROWS[2:] # The pulpit's stair stands where the first two would be.
 NORTH_PEWS, SOUTH_PEWS = 7.4 - PEW / 2, 8.9 + PEW / 2
 CORONAS, CORONA_Y, CORONA_R = [-11.4, -7.6, -3.8], 6.4, 0.92 # High enough to see the organ and the rose under them
@@ -39,40 +39,44 @@ def cross(w, h, arm, y=0.0):
 def poppyhead(x, y, k=1.0):
     """Three carved leaves on a neck, as an outline from right to left, counterclockwise."""
     leaf = lambda cx, cy, r, a0, a1, n: [[x + k * (cx + r * math.cos(math.radians(a0 + (a1 - a0) * i / n))), y + k * (cy + r * math.sin(math.radians(a0 + (a1 - a0) * i / n)))] for i in range(n + 1)]
-    return [[x + k * .055, y], [x + k * .045, y + k * .03]] + leaf(.095, .085, .055, -120, 110, 6) + leaf(.0, .19, .072, -25, 60, 3) + [[x, y + k * .305]] + leaf(.0, .19, .072, 120, 205, 3) + leaf(-.095, .085, .055, 70, 300, 6) + [[x - k * .045, y + k * .03], [x - k * .055, y]]
+    return [[x + k * .055, y], [x + k * .045, y + k * .03]] + leaf(.095, .085, .055, -120, 110, 5) + leaf(.0, .19, .072, -25, 60, 3) + [[x, y + k * .305]] + leaf(.0, .19, .072, 120, 205, 3) + leaf(-.095, .085, .055, 70, 300, 5) + [[x - k * .045, y + k * .03], [x - k * .055, y]]
 
 
 END = [[-.30, 0], [.27, 0], [.27, .07], [.235, .11], [.235, .48], [.255, .52], [.26, .57], [.24, .62], [.20, .655], [.09, .69], [.0, .74], [-.05, .81], [-.075, .90], [-.075, .97]] + poppyhead(-.13, .985) + [[-.185, .97], [-.19, .88], [-.22, .81], [-.30, .76]] # A bench end, seen from the side
 
 
 def bench_end(x, out):
-    q = [prism(END, .065, x, 0, 0, OAK, turn=[0, -90, 0]), prism(pointed_outline(.10, .34, .17, 0, 4), .012, x + out * .036, .15, .02, DARKOAK, turn=[0, -90, 0]), b(.085, .05, .60, x, 0, -.015, DARKOAK)]
-    return q + [sph(.085, .05, .05, x, 1.045, -.13, OLDOAK, 8), hit(.07, .95, .5, x, 0, -.02)]
+    q = [prism(END, .065, x, 0, 0, OAK, turn=[0, -90, 0]), *recess(.105, .50, x + out * .0325, .14, .02, 90 * out), b(.085, .05, .57, x, 0, -.015, DARKOAK)]
+    return q + [sph(.085, .05, .05, x, 1.045, -.13, OLDOAK, 6), hit(.07, .95, .5, x, 0, -.02)]
 
 
-def book(x, z, y, turn=0, mat=COBALT_BOOK):
-    return [b(.115, .024, .165, x, y, z, mat, turn=[0, turn, 0]), b(.108, .016, .160, x + .004, y + .004, z + .003, PAPER, turn=[0, turn, 0])]
+RACKS = [ # What stands in the rack behind a pew: a book, where along it, how far askew, and how far it leans
+    (("HymnBlue", -.70, 0, 7), ("HymnRed", -.545, -4, 9), ("PrayerBlack", -.20, 6, 8), ("HymnBlue", -.02, 0, 6), ("Bible", .46, 0, 8)),
+    (("HymnGreen", -.66, -3, 7), ("PrayerTan", -.44, 0, 9), ("HymnBlue", .02, 5, 7), ("HymnBlue", .50, -7, 10), ("PrayerBlack", .70, 0, 7)),
+]
 
 
-def pew_back(L, z=-.24):
+def pew_back(L, z=-.24, books=0):
     q = [s(L, .90, .034, 0, .06, z, OAK), b(L, .035, .075, 0, .95, z - .005, OLDOAK), b(L, .09, .05, 0, 0, z, DARKOAK)]
-    n = 4
-    q += [b(L / n - .12, .55, .010, -L / 2 + (i + .5) * L / n, .16, z - .021, DARKOAK) for i in range(n)]
-    q += [b(L - .08, .020, .17, 0, .735, z - .105, OAK), b(L - .08, .045, .012, 0, .735, z - .19, OLDOAK)] # The ledge for books
-    q += book(-.62, z - .10, .756, 4) + book(-.05, z - .10, .756, -7) + book(.52, z - .10, .756, 3, "#4a2c1e r0.7") + book(.53, z - .098, .780, -9)
-    for x in (-.60, .60): # Hassocks on their hooks
-        q += [lying("hassock", "Hung", x, .29, z - .078, turn=[-5, 0, 0]), b(.012, .20, .012, x, .50, z - .03, LEATHER)]
+    n, face = 4, z - .017
+    q += [b(L / n - .12, .44, .010, -L / 2 + (i + .5) * L / n, .16, z - .021, DARKOAK) for i in range(n)]
+    # The rack: a shelf, a rail along its front and a block at each end and in the middle
+    q += [b(L - .08, .020, .082, 0, .66, face - .041, OAK), b(L - .08, .040, .012, 0, .705, face - .084, OLDOAK)] + [b(.022, .085, .088, x, .662, face - .044, OAK) for x in (-L / 2 + .05, .28, L / 2 - .05)]
+    q += [racked(name, x, .681, face, askew, lean) for name, x, askew, lean in RACKS[books]]
+    for x in (-.60,) if books else (-.60, .60): # Hassocks on their hooks
+        q += [lying("hassock", "Hung", x, .29, z - .078, turn=[-5, 0, 0]), b(.012, .16, .012, x, .50, z - .03, LEATHER)]
     return q
 
 
-def pew(L=PEW):
-    q = pew_back(L) + bench_end(-L / 2, -1) + bench_end(L / 2, 1)
+def pew(L=PEW, books=0):
+    q = pew_back(L, books=books) + bench_end(-L / 2, -1) + bench_end(L / 2, 1)
     q += [b(L - .06, .035, .43, 0, .425, .0, OAK), hit(L - .06, .46, .40, 0, 0, .0), b(L - .06, .07, .024, 0, .36, .17, DARKOAK), b(L - .1, .30, .02, 0, .08, .05, DARKOAK), b(.05, .42, .30, 0, 0, .02, DARKOAK)]
+    q += [laid("HymnRed", .30, .46, -.06, 160)] if books else [] # Somebody left one on the seat.
     return prop(q, seats=[{"at": [rn((i - 1) * .58), .465, .0], "size": [.56, 1.0, .5]} for i in range(3)])
 
 
 def pew_front(L=PEW):
-    q = pew_back(L, .0) + [prism([[-.17, 0], [.17, 0], [.17, .05], [.09, .10], [.09, .92], [.06, 1.0], [-.06, 1.0], [-.09, .92], [-.09, .10], [-.17, .05]], .065, side * L / 2, 0, -.02, OAK, turn=[0, -90, 0]) for side in (-1, 1)]
+    q = pew_back(L, .0, 1) + [prism([[-.17, 0], [.17, 0], [.17, .05], [.09, .10], [.09, .92], [.06, 1.0], [-.06, 1.0], [-.09, .92], [-.09, .10], [-.17, .05]], .065, side * L / 2, 0, -.02, OAK, turn=[0, -90, 0]) for side in (-1, 1)]
     return prop(q + [sph(.08, .08, .08, side * L / 2, .985, -.02, OLDOAK, 10) for side in (-1, 1)])
 
 
@@ -94,10 +98,10 @@ CORONA_FLAMES = [(x, .285, z) for x, z in ring_of(12, CORONA_R)] + [(x, 1.005, z
 def corona(top):
     """An iron crown of candles. The origin is under its middle, and `top` is how far up its rod goes."""
     band = lambda r, h: [[r - .010, 0], [r, 0], [r, h], [r - .010, h], [r - .010, 0]]
-    q = [lathe(band(CORONA_R, .10), 0, .02, 0, IRON, 36), lathe(band(CORONA_R + .012, .014), 0, .015, 0, BRASS, 36), lathe(band(CORONA_R + .012, .014), 0, .108, 0, BRASS, 36), lathe(band(.42, .07), 0, .77, 0, IRON, 24)]
+    q = [lathe(band(CORONA_R, .10), 0, .02, 0, IRON, 28), lathe(band(CORONA_R + .012, .014), 0, .015, 0, BRASS, 28), lathe(band(CORONA_R + .012, .014), 0, .108, 0, BRASS, 28), lathe(band(.42, .07), 0, .77, 0, IRON, 20)]
     for r, y, n, turn, mat in ((CORONA_R, .12, 12, 0, IRON), (.42, .84, 6, .26, IRON)):
         for x, z in ring_of(n, r, turn):
-            q += [lathe([[0, 0], [.012, 0], [.052, .016], [.054, .028], [.044, .024], [0, .012]], x, y, z, mat, 9), lathe([[0, 0], [.018, 0], [.0165, .135], [.010, .142], [0, .137]], x, y + .014, z, WAX, 8)]
+            q += [lathe([[0, 0], [.012, 0], [.052, .016], [.054, .028], [0, .014]], x, y, z, mat, 8), lathe([[.018, 0], [.0165, .135], [0, .142]], x, y + .014, z, WAX, 6)]
     for i, (x, z) in enumerate(ring_of(12, CORONA_R + .004, math.pi / 12)): # Crosses cut in plate between the candles
         turn = [0, rn(90 - math.degrees(math.atan2(z, x))), 0]
         q.append(prism(cross(.10, .15, .026), .008, x, .115, z, GILT if i % 3 == 0 else IRON, turn=turn))
@@ -124,9 +128,10 @@ def votives():
         q += [lathe([[0, 0], [.03, 0], [.035, .02], [0, .03]], x, 0, z, IRON, 8) for z in (.30, -.28)] + [sph(.05, .05, .05, x, 1.49, -.22, BRASS, 10)]
     q += [b(wide, .014, .46, 0, .30, .0, IRON), b(wide, .05, .012, 0, .31, .235, IRON), tube([[-wide / 2, 1.42, -.24], [0, 1.50, -.24], [wide / 2, 1.42, -.24]], .010, IRON, sides=6)]
     q += [b(.34, .20, .012, 0, 1.20, -.262, DARKOAK), b(.30, .16, .006, 0, 1.22, -.254, BRASS)] # Where the words hang
-    q += [s(.42, .13, .16, -.5, .315, .02, OLDOAK), b(.38, .012, .12, -.5, .44, .02, "#1a1410 r0.9")] + [b(.36, .007, .007, -.5, .447 + (i % 2) * .005, -.02 + i * .012, WAX) for i in range(6)] # Tapers
-    q += [b(.30, .10, .20, .45, .315, .0, "#6a4d33 r0.85"), b(.27, .02, .17, .45, .40, .0, WAX)] # Fresh candles
-    q += [hit(wide + .06, 1.05, .46, 0, 0, -.0), b(wide * .6, .003, .30, .1, .001, .36, "#cbbd9b r0.8")] # Old wax on the floor
+    q += [b(.42, .014, .16, -.5, .315, .02, OLDOAK)] + [b(.42, .13, .014, -.5, .315, .02 + side * .073, OLDOAK) for side in (-1, 1)] + [b(.014, .13, .132, -.5 + side * .203, .315, .02, OLDOAK) for side in (-1, 1)] + [b(.36, .007, .007, -.5 + .006 * (i % 3 - 1), .331 + (i // 14) * .0075, -.044 + (i % 14) * .0095, WAX, turn=[0, i * 47 % 5 - 2, 0]) for i in range(26)] # Tapers
+    q += [b(.30, .012, .20, .45, .315, .0, "#6a4d33 r0.85")] + [b(.30, .10, .012, .45, .315, side * .094, "#6a4d33 r0.85") for side in (-1, 1)] + [b(.012, .10, .176, .45 + side * .144, .315, 0, "#6a4d33 r0.85") for side in (-1, 1)] + [lathe([[0, 0], [.017, 0], [.017, .052], [0, .052]], .335 + .0385 * i, .329, -.066 + .044 * k, WAX, 8) for i in range(7) for k in range(4) if (i, k) not in ((5, 3), (6, 3), (6, 2))] # Fresh candles
+    q += [hit(wide + .06, 1.05, .46, 0, 0, -.0)]
+    q += [lathe([[0, 0], [d / 2, 0], [0, .003]], x, .0005, z, "#cbbd9b r0.5", 9) for d, x, z in ((.034, -.31, .30), (.018, -.28, .318), (.026, -.06, .33), (.041, .12, .29), (.015, .16, .325), (.022, .37, .31), (.012, .40, .285))] # Drops of old wax on the floor
     return prop(q, script=SCRIPTS + "votives")
 
 
@@ -219,14 +224,14 @@ def pulpit():
     def panel(x, z, turn, wide, y=DECK, tall=1.02, carved=True, arches=1):
         t = math.radians(turn)
         out = lambda r: (x + math.sin(t) * r, z + math.cos(t) * r)
-        p = [b(wide, tall + .10, .045, x, y - .10, z, OAK, turn=[0, turn, 0]), b(wide + .03, .05, .13, *(out(.0)[0], y + tall, out(.0)[1]), OLDOAK, turn=[0, turn, 0]), b(wide + .02, .05, .075, out(.012)[0], y - .12, out(.012)[1], DARKOAK, turn=[0, turn, 0]), b(wide + .02, .035, .07, out(.012)[0], y + tall - .06, out(.012)[1], DARKOAK, turn=[0, turn, 0])]
+        p = [b(wide, tall + .10, .045, x, y - .10, z, OAK, turn=[0, turn, 0]), b(wide + .03, .05, .13, *(out(.0)[0], y + tall, out(.0)[1]), OLDOAK, turn=[0, turn, 0]), b(wide + .02, .05, .075, out(.012)[0], y - .12, out(.012)[1], DARKOAK, turn=[0, turn, 0]), b(wide + .02, .035, .068, out(.013)[0], y + tall - .06, out(.013)[1], DARKOAK, turn=[0, turn, 0])]
         if carved:
             each = wide / arches
             for i in range(arches):
                 off = -wide / 2 + (i + .5) * each
                 px, pz = out(.026)
                 px, pz = px + math.cos(t) * off, pz - math.sin(t) * off
-                p.append(prism(pointed_outline(each / 2 - .055, .52, .26, 0, 5), .016, px, y + .06, pz, DARKOAK, turn=[0, turn, 0]))
+                p += recess(each / 2 - .05, .80, px - math.sin(t) * .003, y + .05, pz - math.cos(t) * .003, turn)
                 qx, qz = px + math.sin(t) * .012, pz + math.cos(t) * .012
                 p.append(prism(cross(.13, .24, .032), .016, qx, y + .22, qz, GILT, turn=[0, turn, 0]))
         return p + [{**hit(wide, tall + .05, .05, x, y, z), "turn": [0, turn, 0]}]
@@ -254,7 +259,7 @@ def pulpit():
         q += [slab(.045, .24, dx, -.20, OAK), slab(.07, .05, dx, .80, OLDOAK)]
         for i in range(9):
             f = (i + .5) / 9
-            q.append(lathe([[0, 0], [.018, 0], [.024, .06], [.012, .12], [.020, .40], [.012, .72], [.020, .84], [.02, .97], [0, .97]], x + dx, DECK * (1 - f), z0 + run * f, DARKOAK, 6))
+            q.append(lathe([[.018, 0], [.024, .06], [.012, .12], [.020, .40], [.012, .72], [.020, .84], [.02, .97]], x + dx, DECK * (1 - f), z0 + run * f, DARKOAK, 6))
         q += [{**hit(.05, .95, long, x + dx, DECK / 2 + .0, z0 + run / 2), "turn": [rn(theta), 0, 0]}]
         q += [b(.085, 1.10, .085, x + dx, 0, z0 + run + .02, OAK), sph(.10, .10, .10, x + dx, 1.10, z0 + run + .02, OLDOAK, 10), hit(.085, 1.1, .085, x + dx, 0, z0 + run + .02)]
     # The sounding board
@@ -264,7 +269,7 @@ def pulpit():
         t = math.radians(i * 45)
         q.append(prism(cross(.10, .16, .026), .015, math.sin(t) * .70, 3.84, math.cos(t) * .70, GILT, turn=[0, i * 45, 0]))
     # The desk, on the side toward the pews: they are west and north
-    q += [b(.40, .025, .30, .0, DECK + 1.05, -.62, OAK, turn=[-14, 0, 0]), b(.36, .30, .006, 0, DECK + .74, -.652, COBALT_CLOTH), b(.36, .015, .010, 0, DECK + .74, -.655, "#c9b27a r0.9")]
+    q += [b(.40, .025, .30, .0, DECK + 1.05, -.62, OAK, turn=[-14, 0, 0]), b(.36, .30, .006, 0, DECK + .74, -.652, COBALT_CLOTH), b(.363, .015, .010, 0, DECK + .737, -.655, "#c9b27a r0.9")]
     return prop(q, script=SCRIPTS + "pulpit", merge=True)
 
 
@@ -297,27 +302,29 @@ def nativity_table():
     return prop(q, models=[model(PAINTED, 0, H + .006, -.10, 0, .92, only=["nativity"])])
 
 
+PRIE = (.60, .03, .26, 0, .86, -.18) # The sloping top of the kneeling desk
 PROPS = {
-    C + "pew": pew(), C + "pew_front": pew_front(), C + "pricket": pricket(), C + "corona": corona(13.75 - CORONA_Y), C + "corona_low": corona(1.7),
+    C + "pew": pew(), C + "pew_b": pew(books=1), C + "pew_front": pew_front(), C + "pricket": pricket(), C + "corona": corona(13.75 - CORONA_Y), C + "corona_low": corona(1.7),
     C + "pew_things": prop([], script=SCRIPTS + "pew_things"), C + "flames": prop([], script=SCRIPTS + "flame_set"), C + "station": prop([hit(.52, 1.05, .05, 0, 0, .025)], models=[stone_of("station")], script=SCRIPTS + "station"),
     C + "labyrinth": prop([], script=SCRIPTS + "labyrinth"),
     C + "winch": prop([b(.16, .95, .22, 0, 0, .0, DARKOAK), hit(.2, 1.1, .24, 0, 0, 0), b(.20, .06, .26, 0, 0, 0, IRON), b(.05, .34, .025, -.0, .92, -.11, IRON), b(.05, .34, .025, -.0, .92, .11, IRON), b(.03, .03, .03, 0, 3.52, 0, BRASS), lathe([[.02, 0], [.04, 0], [.04, .03], [.02, .03]], 0, 3.50, 0, BRASS, 12)], script=SCRIPTS + "winch"),
     C + "votives": votives(),
-    C + "prie_dieu": prop([b(.56, .05, .52, 0, .14, .0, OAK), b(.56, .14, .04, 0, 0, .24, DARKOAK), s(.56, .88, .05, 0, 0, -.24, OAK), b(.60, .03, .26, 0, .86, -.18, OAK, turn=[12, 0, 0]), b(.56, .03, .02, 0, .85, -.06, OLDOAK), prism(pointed_outline(.14, .34, .20, 0, 5), .014, 0, .24, -.208, DARKOAK)] + [b(.04, .86, .20, side * .26, 0, -.16, DARKOAK) for side in (-1, 1)] + [hit(.54, .2, .5, 0, 0, 0)], models=[made_of("kneeling_pad_nave", 0, .189, .1)],
+    C + "prie_dieu": prop([b(.60, .05, .54, 0, .115, .0, OAK, r=.010), b(.54, .115, .03, 0, 0, .235, OAK), s(.54, .84, .03, 0, .02, -.235, OAK), b(*PRIE, OAK, turn=[12, 0, 0]), lip(PRIE, 12, .58, OAK), b(.56, .035, .20, 0, .80, -.165, OAK), rested("Bible", PRIE, 12, .10, -.004, 5), rested("PrayerTan", PRIE, 12, -.13, .028, -9), *recess(.15, .60, 0, .18, -.220)]
+        + [prism([[-.255, 0], [.20, 0], [.20, .06], [.13, .12], [.04, .22], [-.01, .36], [-.02, .52], [.02, .66], [.05, .74], [.05, .835], [-.255, .835]], .038, side * .275, 0, 0, OAK, turn=[0, -90, 0]) for side in (-1, 1)] + [hit(.54, .2, .5, 0, 0, 0)], models=[made_of("kneeling_pad_nave", 0, .189, .1)],
         seats=[{"at": [0, .30, .10], "yaw": 180, "size": [.55, .9, .5]}]),
     C + "font": font(), C + "font_book": prop(book_stand() , script=SCRIPTS + "font_book"),
     C + "west_doors": west_doors(), C + "pulpit": pulpit(),
     C + "hymn_board": hymn_board(),
     C + "round_desk": prop([b(.92, .06, .50, 0, 0, 0, DARKOAK), s(.84, .92, .40, 0, .06, 0, OAK), b(.90, .035, .48, 0, 1.06, .0, OAK, turn=[20, 0, 0]), b(.90, .04, .025, 0, .985, .225, OLDOAK, turn=[20, 0, 0]), prism([[-.20, 0], [.20, 0], [.20, .15], [-.20, .02]], .80, 0, .97, 0, DARKOAK, turn=[0, 90, 0]), b(.94, .04, .13, 0, 1.145, -.20, OLDOAK)]
-        + [prism(pointed_outline(.15, .42, .22, 0, 5), .014, x, .16, .204, DARKOAK) for x in (-.20, .20)] + [b(.40, .004, .49, 0, 1.095, .0, COBALT_CLOTH, turn=[20, 0, 0])]
+        + [q for x in (-.20, .20) for q in recess(.17, .78, x, .14, .20)] + [b(.40, .004, .49, 0, 1.095, .0, COBALT_CLOTH, turn=[20, 0, 0])]
         + [lathe([[0, 0], [.045, 0], [.048, .012], [.015, .018], [.014, .05], [.022, .055], [.022, .06], [0, .06]], .37, 1.185, -.20, BRASS, 12), lathe([[0, 0], [.013, 0], [.012, .10], [.007, .105], [0, .10]], .37, 1.24, -.20, WAX, 8)]
         + [lathe([[0, 0], [.028, 0], [.032, .03], [.02, .045], [0, .045]], -.36, 1.185, -.20, "#1c2a55 r0.15", 10), tube([[0, .03, 0], [.03, .10, -.01], [.07, .17, -.01]], .003, "#e6e0d0 r0.8", -.36, 1.185, -.20, sides=4)] + [hit(.9, 1.1, .44, 0, 0, 0)], script=SCRIPTS + "round_book"),
     C + "guide": prop(book_stand(.70, 1.06, False), script=SCRIPTS + "guide"),
-    C + "alms": prop([b(.30, .05, .30, 0, 0, 0, DARKOAK), s(.16, .78, .16, 0, .05, 0, OAK), s(.28, .26, .24, 0, .83, 0, OAK), b(.31, .03, .27, 0, 1.09, 0, OLDOAK), b(.09, .004, .012, 0, 1.119, 0, "#0d0b0a r1"), b(.12, .003, .035, 0, 1.118, 0, BRASS)] + [b(.03, .27, .012, x, .83, .122, IRON) for x in (-.09, .09)] + [b(.05, .06, .03, 0, .88, .13, BRASS), b(.29, .02, .25, 0, .84, 0, IRON)], script=SCRIPTS + "alms"),
+    C + "alms": prop([hit(.30, .12, .30, 0, 0, 0), hit(.15, .7, .15, 0, .12, 0), hit(.29, .30, .25, 0, .79, 0)], models=[fitting("alms")], script=SCRIPTS + "alms"),
     C + "staff": prop([b(.40, .10, .03, 0, 1.30, .015, OAK), b(.40, .06, .14, 0, 0, .07, OAK), b(.40, .02, .02, 0, 1.40, .02, OLDOAK), hit(.4, 1.2, .1, 0, 0, .05)] + [tube([[x - .03, 1.34, .03], [x - .03, 1.33, .10], [x + .03, 1.33, .10], [x + .03, 1.34, .03]], .006, IRON, sides=5) for x in (-.10, .10)], script=SCRIPTS + "staff"),
-    C + "chair": prop([s(.50, .045, .46, 0, .425, 0, OAK), s(.50, .72, .035, 0, .47, -.215, OAK), prism([[-.27, 0], [.27, 0], [.20, .08], [.05, .10], [0, .18], [-.05, .10], [-.20, .08]], .045, 0, 1.18, -.215, OLDOAK), prism(pointed_outline(.13, .28, .18, 0, 5), .012, 0, .62, -.192, DARKOAK)] + [b(.05, .43, .05, x, 0, z, DARKOAK) for x in (-.22, .22) for z in (-.20, .20)] + [b(.05, .24, .05, x, .47, .18, DARKOAK) for x in (-.23, .23)] + [b(.07, .035, .46, x, .70, .0, OLDOAK) for x in (-.23, .23)], models=[made_of("pad_nave_chair", 0, .469, .01)], seats=[{"at": [0, .515, .02], "size": [.5, 1.1, .5]}]),
+    C + "chair": prop([s(.50, .045, .46, 0, .425, 0, OAK), s(.50, .72, .035, 0, .47, -.215, OAK), prism([[-.27, 0], [.27, 0], [.20, .08], [.05, .10], [0, .18], [-.05, .10], [-.20, .08]], .045, 0, 1.18, -.215, OLDOAK), *recess(.14, .56, 0, .56, -.1975)] + [b(.05, .43, .05, x, 0, z, DARKOAK) for x in (-.22, .22) for z in (-.20, .20)] + [prism([[-.22, 0], [.235, 0], [.225, .10], [.19, .15], [.205, .20], [.24, .225], [.24, .255], [.20, .27], [-.22, .27], [-.22, .22], [.10, .20], [.12, .15], [.05, .07], [-.22, .05]], .045, x, .46, 0, OAK, turn=[0, -90, 0]) for x in (-.235, .235)], models=[made_of("pad_nave_chair", 0, .469, .01)], seats=[{"at": [0, .515, .02], "size": [.5, 1.1, .5]}]),
     C + "board": prop([b(1.30, .92, .03, 0, 0, .015, "#26406e r0.98"), b(1.40, .06, .06, 0, .92, .03, OAK), b(1.40, .05, .06, 0, -.05, .03, OAK), prism([[-.62, 0], [.62, 0], [0, .24]], .04, 0, .98, .02, OAK)] + [b(.06, .92, .05, side * .67, 0, .025, OAK) for side in (-1, 1)]),
-    C + "table": prop(table(1.30, .42, .78) + [b(.44, .05, .30, .36, .78, 0, "#cfc4a6 r0.95")]),
+    C + "table": prop(table(1.30, .42, .78), models=[fitting("leaflets", .47, .78, .02, 6), fitting("leaflets", .24, .78, -.02, -3)]),
     C + "bench": prop([s(1.7, .05, .36, 0, .41, 0, OAK), b(1.6, .08, .03, 0, .33, .12, DARKOAK), b(1.4, .04, .04, 0, .14, 0, DARKOAK)] + [prism([[-.17, 0], [-.06, 0], [0, .08], [.06, 0], [.17, 0], [.14, .20], [.16, .41], [-.16, .41], [-.14, .20]], .06, x, 0, 0, OAK, turn=[0, 90, 0]) for x in (-.70, .70)], models=[made_of("pad_nave_bench", 0, .459, 0)], seats=[{"at": [x, .495, 0], "size": [.6, 1.0, .5]} for x in (-.45, .45)]),
     C + "tablet_keys": tablet("keys"), C + "tablet_wide": tablet("wide"), C + "tablet_tall": tablet("tall"), C + "tablet_small": tablet("small"),
     C + "virgin": prop([hit(.9, .64, .74, 0, 0, 0), hit(.6, 1.4, .46, 0, .64, 0)], models=[stone_of("pedestal_wide"), stone_of("honor", 0, .84, -.385), model(MARBLES, 0, .64, -.02, 0, only=["madonna"])], script=SCRIPTS + "plate"),
@@ -337,15 +344,16 @@ def place():
     flames = [] # x, y, z and height of every flame that always burns
 
     # Pews, the lights at their ends, and the things in them
-    put("pews_north", "pew", FRONT, NORTH_PEWS, 90, rep=(6, 1, -PITCH, 0))
-    put("pews_south", "pew", SOUTH_ROWS[0], SOUTH_PEWS, 90, rep=(4, 1, -PITCH, 0))
-    put("pew_front", "pew_front", FRONT + .80, NORTH_PEWS, 90)
+    for side, rows, z in (("north", NORTH_ROWS, NORTH_PEWS), ("south", SOUTH_ROWS, SOUTH_PEWS)):
+        for i, x in enumerate(rows):
+            put(f"pew_{side}_{i + 1}", "pew_b" if (i + (side == "south")) % 2 else "pew", x, z, 90)
+    put("pew_front", "pew_front", FRONT + PITCH - .24, NORTH_PEWS, 90)
     put("pew_things", "pew_things", 0, 0, north=NORTH_ROWS, south=SOUTH_ROWS, north_z=rn(NORTH_PEWS), south_z=rn(SOUTH_PEWS), pitch=PITCH)
     ends = [(x - .13, 7.445 + .06) for x in NORTH_ROWS[::2]] + [(x - .13, 8.855 - .06) for x in SOUTH_ROWS[::2]]
     for i, (x, z) in enumerate(ends):
-        z = 7.40 if z < MIDDLE else 8.90
-        put(f"pricket_{i + 1}", "pricket", x - .42, z)
-        flames.append((x - .42, 1.488, z, .075))
+        z = 7.49 if z < MIDDLE else 8.81 # Beside the pew's end, so that the way into the row stays free
+        put(f"pricket_{i + 1}", "pricket", x, z)
+        flames.append((x, 1.488, z, .075))
     # Coronas down the nave. The one opposite the elevator comes down on its winch.
     for i, x in enumerate(CORONAS):
         put(f"corona_{i + 1}", "corona", x, MIDDLE, y=CORONA_Y)

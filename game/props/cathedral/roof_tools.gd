@@ -10,7 +10,7 @@ var _things: Array[MeshInstance3D] = []
 func _ready() -> void:
 	for i: int in PLACES.size():
 		var is_mallet := i < 2
-		var thing := part(CathedralRoof.mallet() if is_mallet else CathedralRoof.chisel((i - 2) % 3), PLACES[i])
+		var thing := part(CathedralRoof.mallet() if is_mallet else CathedralRoof.chisel((i - 2) % 4), PLACES[i])
 		thing.rotation = Vector3(PI, 0, 0) if is_mallet else Vector3(PI / 2.0, 0, 0)
 		if is_mallet:
 			thing.position.y += 0.1

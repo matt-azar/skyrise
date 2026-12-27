@@ -82,8 +82,8 @@ PROPS = {
     "cathedral_glass_round": prop([lathe([[.21, 0], [.225, .008], [.225, .016], [.21, .024]], 0, .22, -.012, "cathedral_iron", 28, turn=[90, 0, 0]), b(.005, 1.6, .005, 0, .44, 0, "cathedral_iron")], script="cathedral/glass_panel"),
     # The museum
     "cathedral_glass_settle": prop([ # A plain bench of oak and stone under a window
-        s(1.3, .06, .42, 0, .42, 0, OAK_LOOSE, r=.015), *[s(.12, .42, .36, x, 0, 0, "cathedral_carved_loose", r=.02) for x in (-.48, .48)], b(.9, .06, .05, 0, .22, 0, OAK_LOOSE, r=.01),
-    ], models=[made_of("pad_glass_settle", x, .479, 0, yaw) for x, yaw in ((-.31, 1), (.31, -2))], seats=[{"at": [x, .515, 0], "yaw": 0, "size": [.6, 1.0, .5]} for x in (-.31, .31)]),
+        s(1.3, .06, .42, 0, .42, 0, OAK_LOOSE, r=.015), *[hit(.15, .42, .34, x, 0, 0) for x in (-.46, .46)],
+    ], models=[*[fitting("leg", x) for x in (-.46, .46)], *[made_of("pad_glass_settle", x, .479, 0, yaw) for x, yaw in ((-.31, 1), (.31, -2))]], seats=[{"at": [x, .515, 0], "yaw": 0, "size": [.6, 1.0, .5]} for x in (-.31, .31)]),
     "cathedral_glass_daylight": prop([*cabinet(1.24, .62, 2.24, .2), *framed(.98, 1.16, 1.52, .115, "#2a1d14 r0.5")], script="cathedral/glass_daylight"),
     "cathedral_glass_roundel": prop([*cabinet(1.1, .74, 2.14, .2), lathe([[.45, 0], [.5, .012], [.5, .03], [.45, .04]], 0, 1.56, .1, "#8a6a30 r0.4 m0.7", 32, turn=[90, 0, 0])], script="cathedral/glass_roundel"),
     "cathedral_glass_stages": prop([*cabinet(1.72, .86, 1.84, .16), *framed(1.52, .47, 1.42, .075, "#2a1d14 r0.5"), *[b(.012, .47, .03, x, 1.185, .08, "#2a1d14 r0.5") for x in (-.38, 0, .38)]], script="cathedral/glass_panel"),

@@ -29,17 +29,13 @@ func _ready() -> void:
 	for i: int in COUNT:
 		var x := (i - (COUNT - 1) / 2.0) * PITCH
 		var board := pivot(HINGE + Vector3(x, 0, 0))
-		rounded(Vector3(WIDE, 0.05, LONG), 0.01, Vector3(0, 0.05, LONG / 2.0), "#8a6a45 r0.7", board)
-		for rail: float in [0.35, 1.0, 1.65]:
-			box(Vector3(WIDE - 0.06, 0.04, 0.09), Vector3(0, 0.095, rail), "#6f5335 r0.7", board)
-		rounded(Vector3(0.34, 0.16, 0.24), 0.02, Vector3(0, 0.19, 1.45), "#b9b2a3 r0.9", board) # A stone for a weight
-		var number := words(["B 7,411", "B 7,412", "B 7,413"][i], 0.05, Vector3(0, 0.19, 1.572), Color("4a4238"), "hand", board)
+		part(CathedralPipesKit.engine("bellows_board"), Vector3.ZERO, board)
+		var number := words(["B 7,411", "B 7,412", "B 7,413"][i], 0.05, Vector3(0, 0.15, 1.728), Color("4a4238"), "hand", board)
 		number.rotation_degrees.z = 180.0 if i == 1 else 0.0
 		_boards.append(board)
 		_folds.append(part(fold, HINGE + Vector3(x, 0.02, 0)))
 		var lever := pivot(Vector3(x, 1.62, 0.95))
-		box(Vector3(0.06, 0.09, 2.0), Vector3(0, 0, 0.18), "#6f5335 r0.7", lever)
-		cylinder(0.022, 0.4, Vector3(0, 0, 1.1), "#8a6a45 r0.5", lever).rotation.z = PI / 2.0
+		part(CathedralPipesKit.engine("bellows_lever"), Vector3.ZERO, lever)
 		_levers.append(lever)
 		_ropes.append(cylinder(0.014, 1.0, Vector3(x, 0, HINGE.z + 1.28), "#a8926a r0.95"))
 		_up.append(0.0)

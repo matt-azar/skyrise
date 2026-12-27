@@ -12,8 +12,8 @@ func _ready() -> void:
 	var made := BowlingAssembly.new()
 	made.box(Vector3(0.45, 0.012, 0.325), Vector3(0, 0.006, 0.02), "#4d1a1c r0.6")
 	for side: float in [-1.0, 1.0]:
-		made.box(Vector3(0.206, 0.02, 0.3), Vector3(side * 0.106, 0.021, 0.02), "#d8ccac r0.95")
-	made.box(Vector3(0.012, 0.0015, 0.36), Vector3(0.012, 0.032, 0.045), "#8c2027 r0.8")
+		made.box(Vector3(0.206, 0.018, 0.3), Vector3(side * 0.106, 0.02, 0.02), "#d8ccac r0.95")
+	made.box(Vector3(0.012, 0.0015, 0.36), Vector3(0.012, 0.0335, 0.045), "#8c2027 r0.8")
 	part(made.build(), Vector3.ZERO, lie)
 	for side: int in 2:
 		var page := Document.new()

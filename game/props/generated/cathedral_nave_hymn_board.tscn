@@ -1,13 +1,9 @@
 [gd_scene format=4]
-; built from a6ee945a717417efc1037be663f0c586 as 664b063ed492aab5ff49afc7480ff37f
+; built from 36efb7ed16b72f4cc4fc724aa372957d as 667f60f8bed2873300bcda9e51bb5ff4
 
 [ext_resource type="Material" path="res://art/materials/cathedral_oak.tres" id="ext_1"]
-[ext_resource type="Script" path="res://game/props/cathedral/nave_hymn_board.gd" id="ext_2"]
-
-[sub_resource type="StandardMaterial3D" id="paint_8fb06b153f"]
-resource_name = "#3a281c r0.5"
-albedo_color = Color(0.22745098, 0.15686275, 0.10980392, 1)
-roughness = 0.5
+[ext_resource type="Material" path="res://art/materials/cathedral_oak_dark.tres" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/cathedral/nave_hymn_board.gd" id="ext_3"]
 
 [sub_resource type="StandardMaterial3D" id="paint_baeadae011"]
 resource_name = "#c79a45 r0.35 m0.9"
@@ -35,8 +31,8 @@ _surfaces = [{
 "index_count": 396,
 "index_data": PackedByteArray("AAABAAIAAgADAAQABAAFAAYABgAAAAIAAgAEAAYABwAIAAkACAAKAAsACgAMAA0ADAAIAAcACAAMAAoADgAPABAADgARAA8AEgATABQAEgAVABMAFgAXABgAFgAZABcAGgAbABwAGgAdABsAHgAfACAAHgAhAB8AIgAjACQAIgAlACMAJgAnACgAJgApACcAKgArACwAKwAtACwALgAvADAALwAxADAAMgAzADQAMwA1ADQANgA3ADgANwA5ADgAOgA7ADwAOwA9ADwAPgA/AEAAPwBBAEAAQgBDAEQAQwBFAEQARgBHAEgARwBJAEgASgBLAEwASwBNAEwATgBPAFAATwBRAFAAUgBTAFQAUwBVAFQAVgBXAFgAVwBZAFgAWgBbAFwAWwBdAFwAXgBfAGAAXwBhAGAAYgBjAGQAYwBlAGQAZgBnAGgAZwBpAGgAagBrAGwAawBtAGwAbgBvAHAAbwBxAHAAcgBzAHQAcwB1AHQAdgB3AHgAdwB5AHgAegB7AHwAewB9AHwAfgB/AIAAfwCBAIAAggCDAIQAgwCFAIQAhgCHAIgAhwCJAIgAigCLAIwAiwCNAIwAjgCPAJAAjwCRAJAAkgCTAJQAkwCVAJQAlgCXAJgAlwCZAJgAmgCbAJwAmwCdAJwAngCfAKAAnwChAKAAogCjAKQAowClAKQApgCnAKgApwCpAKgAqgCrAKwAqwCtAKwArgCvALAArwCxALAAsgCzALQAswC1ALQAtgC3ALgAtwC5ALgAugC7ALwAuwC9ALwAvgC/AMAAvwDBAMAAwgDDAMQAwwDFAMQAxgDHAMgAxwDJAMgAygDLAMwAywDNAMwAzgDPANAAzwDRANAA0gDTANQA0wDVANQA1gDXANgA1wDZANgA2gDbANwA2wDdANwA3gDfAOAA3wDhAOAA4gDjAOQA4wDlAOQA5gDnAOgA5wDpAOgA6gDrAOwA6wDtAOwA7gDvAPAA7wDxAPAA8gDzAPQA8wD1APQA9gD3APgA9wD5APgA+gD7APwA+wD9APwA/gD/AAAB/wABAQAB"),
 "lods": [0.24291208, PackedByteArray("AAABAAIAAgADAAUAAgAFAAAABwAIAAkACwAHAA0ACAAHAAsADgAPABAADgARAA8AEgATABQAEgAVABMAFgAZABwAHAAZABsAHgAjACQAHgAhACMAJgAnACgAJgApACcAQgBDAEQAQwBFAEQARgBHAEgARwBJAEgASgBLAEwASwBNAEwATgBPAFAATwBRAFAAUgBTAFQAUwBVAFQAVgBXAFgAVwBZAFgAWgBbAFwAWwBdAFwAXgBfAGAAXwBhAGAAYgBjAGQAYwBlAGQAZgBnAGgAZwBpAGgAagBrAGwAawBtAGwAbgBvAHAAbwBxAHAA")],
-"material": SubResource("paint_8fb06b153f"),
-"name": "#3a281c r0.5",
+"material": ExtResource("ext_2"),
+"name": "cathedral_oak_dark",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 258,
@@ -57,7 +53,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [node name="CathedralNaveHymnBoard" type="StaticBody3D" unique_id=629939178]
-script = ExtResource("ext_2")
+script = ExtResource("ext_3")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")
