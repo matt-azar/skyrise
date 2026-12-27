@@ -2,8 +2,7 @@ shader_type spatial;
 // One of the shafts of white light in dust. The mesh is only the box that is looked through. For each dot
 // the way through the light is worked out from how near it passes to the middle, so it is the same from
 // outside and from within, and soft everywhere: a fine bright core, streaks of dust, and a wide faint veil.
-// Rock hides only the light behind it. On Low it is instead as far away as its core, or a little nearer, and
-// ends in a hard line where it meets the rock.
+// Rock hides only the light behind it. Low has a shader of its own, d91_beam_low.gdshader: a change of the look goes in both.
 render_mode unshaded, blend_add, cull_front, depth_draw_never, shadows_disabled, fog_disabled;
 #include "res://game/finale/finale_detail.gdshaderinc"
 
@@ -52,19 +51,14 @@ float near_eye(float k) {
 void fragment() {
 	vec3 way = normalize(there - from);
 	float stop = way.z < -0.0001 ? max((-ground - from.z) / way.z, 0.0) : 100000.0;
-	bool soft = finale_detail > 0.25;
-	if (soft) {
-		vec4 rock = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, textureLod(seen_depth, SCREEN_UV, 0.0).r, 1.0);
-		stop = min(stop, length(rock.xyz) / max(abs(rock.w), 0.000001));
-	}
+	vec4 rock = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, textureLod(seen_depth, SCREEN_UV, 0.0).r, 1.0);
+	stop = min(stop, length(rock.xyz) / max(abs(rock.w), 0.000001));
 	float aslant = max(1.0 - way.y * way.y, 0.0006);
 	float middle = -dot(from.xz, way.xz) / aslant; // Where the way passes nearest to the core.
 	float slant = sqrt(max(aslant, 0.0));
 	float s_middle = clamp(from.y + way.y * max(middle, 0.0) + half_long + begin, begin, begin + half_long * 2.0);
 	float broad = mix(7.5, 3.2, sqrt(clamp(s_middle / whole, 0.0, 1.0)));
-	// Low looks in fewer places and closer to the core, and what is cut off fades out first.
-	bool is_low = finale_detail < 0.25;
-	float reach = broad * (is_low ? 1.9 : 2.4) / slant;
+	float reach = broad * 2.4 / slant;
 	float low = max(middle - reach, 0.0);
 	float high = middle + reach;
 	float ends_a = (-half_long - 2.0 - from.y) / (abs(way.y) < 0.0001 ? 0.0001 : way.y);
@@ -74,8 +68,8 @@ void fragment() {
 	vec3 light = vec3(0.0);
 	vec3 nearest = from + way * max(middle, 0.0);
 	float aside = dot(nearest.xz, nearest.xz) / (broad * broad);
-	if (high > low && low < stop && aside < (is_low ? 3.6 : 6.0)) {
-		int steps = is_low ? 5 : 6 + int(5.0 * finale_detail);
+	if (high > low && low < stop && aside < 6.0) {
+		int steps = 6 + int(5.0 * finale_detail);
 		float size = (high - low) / float(steps);
 		float t = TIME;
 		float veil = 0.0;
@@ -95,10 +89,7 @@ void fragment() {
 			float much = along(s) * near_eye(k) * seen * size;
 			float cloud = texture(dust, vec2(s * 0.017 - t * 0.0035, p.x * 0.06 + p.z * 0.045)).r;
 			float a = texture(dust, vec2(s * 0.0032 - t * 0.0016, p.x * 0.052 + p.z * 0.037)).g;
-			float both = a * 0.8 + 0.15;
-			if (!is_low) {
-				both = a * 0.55 + texture(dust, vec2(s * 0.0041 + t * 0.0021 + 0.37, p.z * 0.081 - p.x * 0.069)).g * 0.55;
-			}
+			float both = a * 0.55 + texture(dust, vec2(s * 0.0041 + t * 0.0021 + 0.37, p.z * 0.081 - p.x * 0.069)).g * 0.55;
 			float thread = pow(smoothstep(0.38, 0.95, both), 1.6);
 			veil += exp(-r2 / (wide * wide)) * (0.25 + 1.15 * cloud * cloud + 0.5 * thread) * much;
 			streaks += exp(-r2 / (inner * inner)) * (thread * (0.4 + 1.2 * cloud) + 0.03) * much * mix(0.3, 1.0, smoothstep(0.8, 3.0, distance(p, me)));
@@ -123,13 +114,8 @@ void fragment() {
 		// Thin light takes the red of the air behind it.
 		light = halo * veil * 0.95 + (mix(halo, white, smoothstep(0.08, 0.6, streaks)) * streaks * 0.6 + white * core * 1.5) * gap;
 		light += gold * warm * (exp(-off * off * 0.16) * 2.0 + exp(-off * 0.4) * 0.8);
-		if (is_low) {
-			light *= smoothstep(3.6, 2.4, aside);
-		}
 	}
-	float depth = clamp(max(middle, 0.0), low, max(high, low));
-	depth = soft ? 0.3 : max(depth - (ground < 100.0 ? 2.5 : 0.8), 0.3);
-	vec4 on_screen = PROJECTION_MATRIX * VIEW_MATRIX * vec4(CAMERA_POSITION_WORLD + mat3(MODEL_MATRIX) * way * depth, 1.0);
+	vec4 on_screen = PROJECTION_MATRIX * VIEW_MATRIX * vec4(CAMERA_POSITION_WORLD + mat3(MODEL_MATRIX) * way * 0.3, 1.0);
 	DEPTH = on_screen.z / on_screen.w;
 	ALBEDO = light * energy;
 	ALPHA = 1.0;
