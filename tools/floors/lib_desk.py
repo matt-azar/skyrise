@@ -180,7 +180,7 @@ def place():
         P("desk_counter", "lib_desk_counter", CX, CZ), on_top("sign", "sign", 0, -1.4, 180),
         on_top("ticket", "ticket", 1.18, -1.74, 180), on_top("bell", "bell", .62, -1.8, 180), on_top("easel", "easel", .1, -1.68, 180), on_top("stamper", "stamper", -.68, -1.72, 180),
         P("desk_drop", "lib_desk_drop", -1.44, CZ - HZ, 180),
-        on_top("register", "register", -2.35 + .22, -1.45 + .22, 225), on_top("till", "till", 2.35 - .23, -1.45 + .23, 135),
+        on_top("register", "register", -2.35 + .22, -1.45 + .22, 225), on_top("till", "till", 2.35 - .23, -1.45 + .23, 315),
         on_top("lift", "lift", E, 0, 270), on_top("pigeonholes", "pigeonholes", W - .02, 0, 90), on_top("back_board", "back_board", W - .22, 0, 270),
         on_top("lamp_1", "lamp", -1.42, -1.62, 180), on_top("lamp_2", "lamp", 1.62, -1.6, 180), on_top("lamp_3", "lamp", -2.12, 1.22, 45), on_top("lamp_4", "lamp", 2.12, 1.22, 315),
         on_top("inkstand", "inkstand", 1.25, 1.66, 0),

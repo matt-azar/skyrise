@@ -30,6 +30,8 @@ func test_every_stop_is_reachable(part: String) -> void:
 		check(Facts.has("floor_entered:%d" % level), "no floor_entered for level %d" % level)
 		equal(game.floors.get_child_count(), 1, "floors loaded at once")
 		check(_doorway_is_clear(level), "nobody can leave the elevator on level %d" % level)
+		var in_way := _in_the_way_of_the_call_button(level)
+		check(in_way.is_empty(), "%s stands before the call button on level %d" % [in_way, level])
 		if level == lowest:
 			_check_baked_light(stop.floor)
 			await _check_reachable(stop)
@@ -52,6 +54,18 @@ func _doorway_is_clear(level: int) -> bool:
 	query.collision_mask = 1
 	query.transform.origin = Vector3(0, Building.elevation(level) + 0.95, 2.0)
 	return game.get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()
+
+
+## What a player who stands before the elevator meets on the way to its call button.
+func _in_the_way_of_the_call_button(level: int) -> String:
+	var button := game.elevator.get_node(^"CallButton/Button") as Interactable
+	var eye := Vector3(0.45, Building.elevation(level) + 1.6, 2.4)
+	var query := PhysicsRayQueryParameters3D.create(eye, button.global_position, 1 | button.collision_layer, [game.player.get_rid()])
+	query.collide_with_areas = true
+	var hit := game.get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty():
+		return "nothing solid"
+	return "" if hit.collider == button else String((hit.collider as Node).name)
 
 
 ## Every storey of the floor has to be in reach by its stairs.
