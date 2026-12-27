@@ -1,12 +1,13 @@
 [gd_scene format=3]
-; built from c9fa81b585da193bd34f967ce4bb833e as 2266276f85482ef6d668c1518e2008b4
+; built from d838867455facf7d7409575e63f1a04e as 597d67e022c8876aa73206e04c676c8e
 
 [ext_resource type="PackedScene" path="res://game/props/generated/b14_ferry.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/b14_finds.tscn" id="ext_2"]
 [ext_resource type="PackedScene" path="res://game/props/generated/b14_marsh.tscn" id="ext_3"]
 [ext_resource type="PackedScene" path="res://game/props/generated/finale_canto.tscn" id="ext_4"]
-[ext_resource type="PackedScene" path="res://game/props/generated/finale_gate.tscn" id="ext_5"]
-[ext_resource type="PackedScene" path="res://game/props/generated/finale_ground.tscn" id="ext_6"]
+[ext_resource type="PackedScene" path="res://game/props/generated/finale_footing.tscn" id="ext_5"]
+[ext_resource type="PackedScene" path="res://game/props/generated/finale_gate.tscn" id="ext_6"]
+[ext_resource type="PackedScene" path="res://game/props/generated/finale_ground.tscn" id="ext_7"]
 
 [node name="Inferno5" type="Node3D" unique_id=1016289690]
 
@@ -16,16 +17,20 @@
 
 [node name="Props" type="Node3D" parent="." unique_id=1279332406]
 
-[node name="Ground" parent="Props" unique_id=812571767 instance=ExtResource("ext_6")]
+[node name="Ground" parent="Props" unique_id=812571767 instance=ExtResource("ext_7")]
 
 [node name="Marsh" parent="Props" unique_id=1267561155 instance=ExtResource("ext_3")]
 
-[node name="Back" parent="Props" unique_id=103090393 instance=ExtResource("ext_5")]
+[node name="Back" parent="Props" unique_id=103090393 instance=ExtResource("ext_6")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1, 36)
 leads_to = -13
 stone = "#4b4f4a"
 
-[node name="On" parent="Props" unique_id=583800485 instance=ExtResource("ext_5")]
+[node name="BackFooting" parent="Props" unique_id=1953283695 instance=ExtResource("ext_5")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1, 36)
+stone = "#4b4f4a"
+
+[node name="On" parent="Props" unique_id=583800485 instance=ExtResource("ext_6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -75.9)
 leads_to = -15
 stone = "#2b211d"

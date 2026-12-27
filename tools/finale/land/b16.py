@@ -256,6 +256,8 @@ HAND_PLACED = {
     "wheel_a": [(12.6, -31.0, 160, 1.05)], "wheel_b": [(14.6, -33.2, 40, 1.05)], "wheel_c": [(11.7, -33.8, -80, 1.05)],
     "guide": [(2.35, -60.6, 200, 1.04)],
 }
+# The ground under these is uneven, so they sit a little lower than its middle, in meters.
+LOWER = {"usurer": 0.14, "capaneus": 0.2}
 # These step back from the water, so that their front hooves are on the bank. Moving them above would plant the whole wood anew.
 BACK = {(5.8, 9.9): 0.6, (-4.9, 9.9): 0.6, (12.0, 9.2): 0.6}
 TREES = [(-3.7, 6.3, 60, 0), (0.1, 0.5, -70, 1), (-5.4, -0.4, 80, 2), (1.2, 4.6, -30, 3), (-3.9, -5.6, 40, 1), (1.3, -5.0, -60, 2), (6.6, 4.4, -80, 0), (7.4, -3.0, -90, 3), (-6.8, 4.2, 70, 3)]
@@ -319,6 +321,7 @@ def people():
     for (kind, x, z, yaw, size, sink), h, s in zip(rows, y, seen):
         if kind.startswith("boil"): # By the water, not by the bed.
             h = max(-0.72 - sink, h - 0.5)
+        h -= LOWER.get(kind, 0.0)
         result.setdefault(kind, []).append([round(float(v), 3) for v in (x, h, z, yaw, size, *s)])
     return result
 

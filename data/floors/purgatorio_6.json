@@ -11,6 +11,7 @@
     {"id": "heavens", "kind": "purgatorio_heavens", "at": [0, 0]},
     {"id": "back", "kind": "finale_gate", "at": [8.047, -30.787], "yaw": 343.2, "set": {"leads_to": 84}},
     {"id": "on", "kind": "finale_gate", "at": [13.676, 20.105], "y": 8.4, "yaw": 226.63, "set": {"leads_to": 86}},
+    {"id": "on_footing", "kind": "finale_footing", "at": [13.676, 20.105], "y": 8.4, "yaw": 226.63, "set": {"stone": ""}},
     {"id": "orchard", "kind": "p85_orchard", "at": [0, 0]},
     {"id": "finds", "kind": "p85_finds", "at": [0, 0]},
     {"id": "act", "kind": "p85_planting", "at": [0, 0]},

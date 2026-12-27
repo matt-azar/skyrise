@@ -11,6 +11,7 @@
     {"id": "ground", "kind": "finale_ground", "at": [0, 0]},
     {"id": "marsh", "kind": "b14_marsh", "at": [0, 0]},
     {"id": "back", "kind": "finale_gate", "at": [0, 36], "y": 1, "yaw": 180, "set": {"leads_to": -13, "stone": "#4b4f4a"}},
+    {"id": "back_footing", "kind": "finale_footing", "at": [0, 36], "y": 1, "yaw": 180, "set": {"stone": "#4b4f4a"}},
     {"id": "on", "kind": "finale_gate", "at": [0, -75.9], "y": 1, "set": {"leads_to": -15, "stone": "#2b211d"}},
     {"id": "act", "kind": "b14_ferry", "at": [0, 0]},
     {"id": "finds", "kind": "b14_finds", "at": [0, 0]},

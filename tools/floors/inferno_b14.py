@@ -38,6 +38,6 @@ def build():
           ("faces", (4, 7.2), 20, -48, 2.25, act("coming", 0.98)), ("bell", (5.6, 19.2), -16, -8, 2.5, act("coming", 0.98)), ("shoe", (0.9, 17.3), 8, -58, 1.7, act("dark")), ("back", (6.4, -13), 158, 6, 1.7, act("coming", 0.4)), ("people", (22.4, -27.8), -5, 1, 1.72, act("coming", 0.2)), ("fight", (20.9, -15.6), 114, -4, 1.72, act("coming", 0.2)),
           ("aboard", *aboard(0.25, 0, -3)), ("grip", *aboard(0.5, -52, -26)), ("rower", *aboard(0.5, 180, 2, z=0.9)), ("ahead", *aboard(0.68, -8, 8)), ("walls", *aboard(0.86, -30, 12)), ("quay", (0, -66.8), 0, 12, 2.25, act("crossing", 0.8)), ("gate", (0, -71), 0, 4, 2.45, {"done": True}), ("over", (0.4, -67.2), 184, 0, 2.25, {"done": True}))
     script = lambda id, **more: {"script": HERE + id + ".gd", "boxes": [], **more}
-    level(-14, 40, [], [], [ground, P("marsh", "b14_marsh", 0, 0), gate(-14, -1, (0, 36), 180, 1.0, stone="#4b4f4a"), gate(-14, 1, (0, -75.9), 0, 1.0, stone="#2b211d"), P("act", "b14_ferry", 0, 0), P("finds", "b14_finds", 0, 0),
+    level(-14, 40, [], [], [ground, P("marsh", "b14_marsh", 0, 0), *footed(gate(-14, -1, (0, 36), 180, 1.0, stone="#4b4f4a")), gate(-14, 1, (0, -75.9), 0, 1.0, stone="#2b211d"), P("act", "b14_ferry", 0, 0), P("finds", "b14_finds", 0, 0),
                             P("canto_8", "finale_canto", 3.2, 29.6, 335, 0.95, part="inferno", canto=8, stone="#a0a698", ink="#f4f8e6")], [],
           kinds={id: script(id) for id in ("b14_marsh", "b14_ferry", "b14_finds")})

@@ -34,6 +34,13 @@ def gate(level, step, at, yaw, y=0, **more):
     return P("on" if step > 0 else "back", "finale_gate", at[0], at[1], yaw, y or None, leads_to=to, **more)
 
 
+def footed(gate_):
+    """A gate with stones under both its sides and its guards, for ground that slopes away from them."""
+    foot = dict(gate_, id=gate_["id"] + "_footing", kind="finale_footing")
+    foot["set"] = {"stone": gate_["set"].get("stone", "")}
+    return [gate_, foot]
+
+
 def elevator_core(material):
     """The walls around the elevator, for WITH_ELEVATOR."""
     return [wall("core_south", [-1.9, 1.3], [1.9, 1.3], material, [gap("elevator", 1.9, 1.2, 2.2)]),

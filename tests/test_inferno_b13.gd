@@ -93,6 +93,10 @@ func test_inferno_weight_things_to_find() -> void:
 	_first_handle(chest).use(player)
 	await physics_frames(120)
 	check(chest.open and (chest.get("_lid") as Node3D).rotation.x < -1.5, "the chest doesn't open")
+	var coins := chest.get("_coins") as Interactable
+	check(coins.enabled, "the coins in the open chest can't be taken")
+	coins.use(player)
+	check(Hands.has(player, "b13_coin"), "no coin from the chest")
 	await end_finale()
 
 

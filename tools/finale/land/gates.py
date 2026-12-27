@@ -3,6 +3,7 @@
 
 One pair for each set, used by game/finale/finale_gate.gd. The opening is 1.4 m wide and 2.4 m tall.
 Paradiso's is built in gate_paradiso.py. Name a set to make only its pair: `gates.py paradiso`.
+`gates.py foot` makes the footing that finale_footing puts under one on uneven ground.
 """
 import sys
 from pathlib import Path
@@ -64,8 +65,18 @@ def slab(p, worn, rays):
     return rough(p, d, worn, 0.5, 8, 3) if worn else d
 
 
+def foot(p):
+    """What the right side of a gate and its guard stand on where the ground falls away. It is let into the ground, and only its edge is seen."""
+    d = box(p, (0.74, -1.1, -1.5), (2.5, -0.13, 0.66), 0.03)
+    d = np.minimum(d, box(p, (0.72, -0.2, -1.5), (2.42, 0.03, 0.58), 0.03))
+    joints = np.minimum(np.abs(p[:, 0] - 1.62), np.abs(p[:, 2] + 0.42)) # Four stones.
+    return rough(p, np.maximum(d, 0.028 - np.hypot(joints, d)), 0.03, 0.5, 5, 4)
+
+
 if __name__ == "__main__":
-    asked = sys.argv[1:] or ["paradiso", "inferno", "purgatorio"]
+    asked = sys.argv[1:] or ["paradiso", "inferno", "purgatorio", "foot"]
+    if "foot" in asked:
+        carve("gate_foot", foot, ((0.6, -1.0, -1.6), (2.65, 0.2, 0.8)), cell=0.035, faces=5000, solid=100, chunk=1000)
     if "paradiso" in asked:
         gate_paradiso.make("gate_paradiso", gate_paradiso.gate(), write)
         gate_paradiso.make("slab_paradiso", gate_paradiso.slab(), write)

@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 606c085ca3642bab07450dc472de1c6d as 45e37082b826c9428cd41516b6e747ca
+; built from ae9f5167378afa07b99dd6250b97ff21 as 6de9315b2ebbe365604c98b970e35c05
 
 [ext_resource type="PackedScene" path="res://game/props/generated/b13_chest.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/b13_hall.tscn" id="ext_2"]
@@ -36,17 +36,17 @@ guards = false
 [node name="Act" parent="Props" unique_id=2085531328 instance=ExtResource("ext_5")]
 
 [node name="Scale" parent="Props" unique_id=1274729808 instance=ExtResource("ext_4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, -0.009, 5.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 0, 5.6)
 
 [node name="ChestFull" parent="Props" unique_id=1744566066 instance=ExtResource("ext_1")]
-transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -7.2, 0.206, 3.2)
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -7.2, 0.213, 3.2)
 full = true
 
 [node name="ChestBare" parent="Props" unique_id=1744400729 instance=ExtResource("ext_1")]
-transform = Transform3D(-0.9063078, 0, -0.42261827, 0, 1, 0, 0.42261827, 0, -0.9063078, 4.7, 0.008, 26.3)
+transform = Transform3D(-0.9063078, 0, -0.42261827, 0, 1, 0, 0.42261827, 0, -0.9063078, 4.7, 0.002, 26.3)
 
 [node name="ChestMiddle" parent="Props" unique_id=1716325198 instance=ExtResource("ext_1")]
-transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, 3.6, 0.118, -9.6)
+transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, 3.6, 0.113, -9.6)
 
 [node name="HeapDoor" parent="Props" unique_id=1779111834 instance=ExtResource("ext_3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0.016, 25.6)

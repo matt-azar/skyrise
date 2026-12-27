@@ -94,7 +94,7 @@ def build():
 
     props = [ground, P("scene", "b10_scene", 0, 0), P("act", "b10_ferry", 0, 0), P("guide", "b10_lamp", .9, 11.2, 188, 0), gate(-10, 1, (0, PLACES["on"]), 180, stone="#4a5146"),
              P("canto_1", "finale_canto", -2.5, 5.0, 80, -.02, part="inferno", canto=1), P("canto_2", "finale_canto", -3.2, 20.5, 80, -.6, part="inferno", canto=2),
-             P("canto_3", "finale_canto", 3.7, 55.0, 268, -3.05, part="inferno", canto=3, key_a=0.0, ink="#ffffff", stone="#8c8f8a"), P("canto_4", "finale_canto", 3.0, 180.5, 205, -.03, part="inferno", canto=4, stone="#a9afa4"),
+             P("canto_3", "finale_canto", 3.7, 55.0, 268, -3.2, part="inferno", canto=3, key_a=0.0, ink="#ffffff", stone="#8c8f8a"), P("canto_4", "finale_canto", 3.0, 180.5, 205, -.03, part="inferno", canto=4, stone="#a9afa4"),
              P("poets", "b10_circle", -6.2, 196.5, 0, .02),
              P("master", "b10_figure", -11.2, 206.0, 70, .02, figure="b10_master", seat=.42), P("listener_1", "b10_figure", -9.0, 207.6, -120, .02, figure="b10_listener"),
              P("listener_2", "b10_figure", -8.8, 204.9, -75, .02, figure="b10_poet_b"), P("alone", "b10_figure", 4.6, 184.6, 205, .02, figure="b10_alone"),

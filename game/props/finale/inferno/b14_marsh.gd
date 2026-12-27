@@ -319,7 +319,7 @@ func _build_city() -> void:
 	# The three on the tower, "girt with greenest hydras".
 	for i: int in 3:
 		var fury := person("b14_fury", dark, Vector3(-7.2 + (i - 1) * 1.9, 25.4 - 1.0, -73.4 - absf(i - 1) * 0.6), (i - 1) * 0.5, 1.7)
-		fury.position.y = 24.0
+		fury.position.y = 23.85
 
 
 func _people(crowds: Dictionary) -> void:

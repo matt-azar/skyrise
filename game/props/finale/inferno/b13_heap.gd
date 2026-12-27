@@ -9,10 +9,14 @@ static var _thrown: Array[RigidBody3D] = []
 
 
 func _ready() -> void:
-	handle("Take a coin", Vector3(2.0, 0.9, 2.0), Vector3(0, 0.3, 0), func(who: Player) -> void:
-		if not Hands.has(self, "b13_coin"):
-			sound("casino_back_coin", Vector3.ZERO, -6.0)
-			Hands.of(who).take(coin(self)))
+	handle("Take a coin", Vector3(2.0, 0.9, 2.0), Vector3(0, 0.3, 0), func(who: Player) -> void: pick(self, who))
+
+
+## Puts a coin in the player's hand, unless one is there.
+static func pick(from: Prop, who: Player) -> void:
+	if not Hands.has(from, "b13_coin"):
+		from.sound("casino_back_coin", Vector3.ZERO, -6.0)
+		Hands.of(who).take(coin(from))
 
 
 static func coin(from: Node) -> Held:

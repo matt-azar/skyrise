@@ -5,11 +5,13 @@ extends Prop
 ## everybody stands, and how much light reaches them there.
 
 const STONE := preload("res://game/props/finale/inferno/b13_stone.gdshader")
+const CHEST := preload("res://game/props/finale/inferno/b13_chest.gdshader")
 const SHAFTS := preload("res://game/props/finale/inferno/b13_shafts.gdshader")
 const OPENING := preload("res://game/props/finale/inferno/b13_opening.gdshader")
 const THINGS := "res://art/models/finale_rock/b13_things.glb"
 const PLACES := "res://data/finale/b13.json"
 const ROCK := "res://art/textures/basement_rock/%s.jpg"
+const BOARDS := "res://art/textures/moby_timber/%s.jpg"
 const CENTER := Vector3(0, 18, 0)
 const LIGHT := Vector3(0, 44, -16) # As in the land.
 const ROUND := 210.0 ## Seconds for the wheel to go round once.
@@ -77,7 +79,17 @@ func stone(color: Color, rock := 0.0, gilt := 0.2, metal := 0.0, lit := Vector2(
 	return material
 
 
-## One of the things, standing in the hall.
+## For the chests: oak and iron.
+func oak(lit := Vector2(1, 0)) -> ShaderMaterial:
+	var material := ShaderMaterial.new()
+	material.shader = CHEST
+	material.set_shader_parameter(&"board_color", load(BOARDS % "color"))
+	material.set_shader_parameter(&"board_normal", load(BOARDS % "normal"))
+	material.set_shader_parameter(&"seen", lit)
+	_follow(material)
+	return material
+
+
 ## For people: chiseled, rubbed bright where they are raised, and dusty with gold.
 func flesh(color: Color, gilt := 0.2, lit := Vector2(1, 0)) -> ShaderMaterial:
 	var material := stone(color, 0.0, gilt, 0.0, lit)
@@ -85,6 +97,7 @@ func flesh(color: Color, gilt := 0.2, lit := Vector2(1, 0)) -> ShaderMaterial:
 	return material
 
 
+## One of the things, standing in the hall.
 func put(name: String, material: Material, at: Vector3, parent: Node3D = self) -> MeshInstance3D:
 	var node := part(thing(name), at, parent)
 	node.material_override = material
@@ -196,7 +209,8 @@ func _add_crowd() -> void:
 	var people := flesh(Color("#857a6b"), 0.0)
 	var weights := stone(Color("#6a625a"), 1.0, 0.0)
 	var purses := stone(Color("#6b5a42"), 0.35, 0.0)
-	for material: ShaderMaterial in [people, weights, purses]:
+	var chests := oak()
+	for material: ShaderMaterial in [people, weights, purses, chests]:
 		material.set_shader_parameter(&"many", true)
 	var crowds: Dictionary = places.crowds
 	for kind: String in crowds:
@@ -217,11 +231,11 @@ func _add_crowd() -> void:
 				var row: Array = rows[i]
 				many.set_instance_transform(i, Transform3D(Basis(Vector3.UP, deg_to_rad(row[3])).scaled(Vector3.ONE * float(row[4])), Vector3(row[0], row[1], row[2])))
 				# Clerks kept more of their gold than the rest.
-				var gilt := 0.42 if kind in ["b13_clerk", "b13_push_clerk", "b13_keeper"] else 0.5 if kind == "chest" else 0.12 if person else 0.25
+				var gilt := 0.42 if kind in ["b13_clerk", "b13_push_clerk", "b13_keeper"] else 0.12 if person else 0.25
 				many.set_instance_custom_data(i, Color(row[5], row[6], dice.randf(), gilt * dice.randf_range(0.6, 1.2)))
 			var node := MultiMeshInstance3D.new()
 			node.multimesh = many
-			node.material_override = people if person else purses if kind in ["sack", "chest"] else weights
+			node.material_override = people if person else purses if kind == "sack" else chests if kind == "chest" else weights
 			add_child(node)
 
 

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 8225b4a95a7e36777775e9e11d44f957 as 073045b70602cef672b0edbdabb1c198
+
+[ext_resource type="Script" path="res://game/props/finale/finale_footing.gd" id="ext_1"]
+
+[node name="FinaleFooting" type="StaticBody3D" unique_id=2093039801]
+script = ExtResource("ext_1")

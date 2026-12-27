@@ -12,7 +12,7 @@ func _ready() -> void:
 	stone.set_shader_parameter(&"rim", 0.1)
 	var figure := FinaleFigures.one("b11_minos", stone)
 	figure.scale = Vector3.ONE * SIZE
-	figure.position.y = -0.05
+	figure.position.y = -0.1
 	add_child(figure)
 	var solid := StaticBody3D.new()
 	add_child(solid)

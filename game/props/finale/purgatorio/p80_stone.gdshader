@@ -1,4 +1,5 @@
 shader_type spatial;
+render_mode cull_disabled; // The cloth of the bent ones is seen from inside at its hems.
 // Loose stones, and those who are bent under theirs: rough marble that moves with the thing it is.
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "res://game/finale/figure_carving.gdshaderinc"
@@ -77,7 +78,7 @@ void fragment() {
 	} else {
 		carved = figure_carving(color, 0.0, COLOR.r, shape, spot, up, far, 0.0, cut, gloss, metal);
 	}
-	vec3 n = normalize(mat3(MODEL_MATRIX) * cut);
+	vec3 n = normalize(mat3(MODEL_MATRIX) * cut) * (FRONT_FACING ? 1.0 : -1.0);
 	vec3 side = normalize(cross(n, vec3(0.31, 0.90, 0.28)) + vec3(1e-12));
 	n = normalize(n + (side * bump.x + cross(n, side) * bump.y) * depth);
 	float open = COLOR.r;
