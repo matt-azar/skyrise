@@ -6731,3 +6731,5 @@ art/models/lab_physics/,"The machines, desks and instruments of the secret lab's
 art/models/lab_signals/,"The consoles, computer and furniture of the secret lab's signals room, made by tools/secret_lab/signals_models.py",Made for Skyrise,Skyrise,Own work
 art/models/lab_files/,"The secret lab's crate store, briefing room and colonel's office: desk, lectern, projectors, safe, racks and cabinets, made by tools/secret_lab/office_files.py",Made for Skyrise,Skyrise,Own work
 art/models/lab_front/,"The secret lab's front office, airlock and passages: counter, desks, cabinets, lockers and fittings, made by tools/secret_lab/office_front.py",Made for Skyrise,Skyrise,Own work
+art/models/lab_life/,"Benches, equipment and glassware of the secret lab's life sciences rooms, made by tools/secret_lab/life_models.py",Made for Skyrise,Skyrise,Own work
+art/models/lab_talks/,"Furniture, kitchen equipment and pies of the secret lab's canteen and interview rooms, made by tools/secret_lab/talks_models.py",Made for Skyrise,Skyrise,Own work

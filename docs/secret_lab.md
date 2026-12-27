@@ -98,6 +98,10 @@ Each has one owner file, `tools/floors/lab_<area>.py`.
 | `talks` | observation, interview, canteen | The interview: sit down and be asked questions by a recorded voice, answer or don't, on the record, with a polygraph and a tape machine. Then hear it from the other side of the glass. The canteen: coffee, pie, soup, a radio, Sgt. Dell's menu for a guest whose tastes are not known, taste samples to mark, a vending machine, a chess game by mail | `interview` |
 | `prints` | the walls | Real vintage posters and photographs (see below), clocks, notice boards, a page-a-day calendar and room signs | |
 
+The furniture and equipment of `life` and `talks` are sculpted: `tools/secret_lab/life_models.py` and `talks_models.py` write `art/models/lab_life/` and `lab_talks/`, with shapes from `room_kit.py`. The layouts place them with `shown("name")` and a `hit` for each solid. Parts that move are models of their own, which the scripts take with `LabLife.model` and `LabTalksKit.model`. The sand in Specimen 9's home follows `SAND_SPOTS` in `life_models.py`.
+
+In the canteen the counter, refrigerator and vending machine stand along the west wall, the card table in the northeast corner and the cart of samples in the southeast. In the interview room the other chairs stand in a row along the south wall, each under its card.
+
 ## Pictures
 
 Matt wants **real vintage posters**, not invented ones. `lab_prints_poster` shows any from `data/secret_lab/prints.json`: American government posters on security and safety from the 1940s to 60s, and photographs of the time (disc aircraft that were really built, radio telescopes, test ranges). All are works of the US government or otherwise public domain or CC0, each with its source in `docs/assets.csv`. Only the `prints` area hangs them, by the list `HUNG` in `lab_prints.py`. Other areas make their own diagrams, maps and labels.

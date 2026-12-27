@@ -14,7 +14,6 @@ const DRAWERS: Array[Array] = [
 
 var is_lit := true
 
-var _shade: MeshInstance3D
 var _bulb: MeshInstance3D
 var _lamp_handle: Interactable
 var _voice: Voice
@@ -27,28 +26,22 @@ var _drawers: Array[Node3D] = []
 func _ready() -> void:
 	remember()
 	# The lamp
-	lathe([Vector2(0, 0), Vector2(0.085, 0), Vector2(0.088, 0.008), Vector2(0.075, 0.02), Vector2(0.02, 0.026), Vector2(0, 0.027)], LAMP, "#5d6a4c r0.35 m0.2")
-	tube([LAMP + Vector3(0, 0.02, 0), LAMP + Vector3(-0.01, 0.2, -0.01), LAMP + Vector3(0.02, 0.33, 0.02), LAMP + Vector3(0.08, 0.37, 0.06)], 0.007, "lab_aluminum")
+	model("desk_lamp", LAMP)
 	var head := pivot(LAMP + Vector3(0.1, 0.36, 0.08))
 	head.rotation = Vector3(0.35, 0, -0.35)
-	_shade = lathe([Vector2(0.09, -0.06), Vector2(0.088, -0.05), Vector2(0.062, 0.02), Vector2(0.03, 0.045), Vector2(0, 0.048)], Vector3.ZERO, "#5d6a4c r0.35 m0.2", head)
+	model("lamp_shade", Vector3.ZERO, head)
 	_bulb = ball(0.03, Vector3(0, -0.02, 0), "#ffdca0 g3", head)
 	_lamp_handle = handle("", Vector3(0.28, 0.46, 0.26), LAMP + Vector3(0.05, 0.22, 0.03), func(_player: Player) -> void:
 		noise("click", LAMP, -10.0, 1.2)
 		_light(not is_lit))
 	# The dictating machine, with a blue belt on its drum
-	rounded(Vector3(0.26, 0.075, 0.2), 0.012, MACHINE + Vector3(0, 0.0375, 0), "#8d8b80 r0.45")
-	rounded(Vector3(0.24, 0.006, 0.18), 0.003, MACHINE + Vector3(0, 0.077, 0), "lab_black")
+	model("dictation", MACHINE)
 	_drum = pivot(MACHINE + Vector3(-0.03, 0.088, -0.03))
 	var roll := cylinder(0.026, 0.13, Vector3.ZERO, "#31567a r0.25", _drum)
 	roll.rotation.z = PI / 2.0
 	for i: int in 3:
 		var stripe := box(Vector3(0.13, 0.002, 0.004), Vector3(0, 0.026, 0).rotated(Vector3.RIGHT, TAU * i / 3.0), "#23405c r0.4", _drum)
 		stripe.rotation.x = TAU * i / 3.0
-	for i: int in 4:
-		rounded(Vector3(0.022, 0.012, 0.03), 0.003, MACHINE + Vector3(-0.07 + i * 0.03, 0.084, 0.06), "lab_ivory" if i > 0 else "#b8452f r0.4")
-	for i: int in 9:
-		box(Vector3(0.002, 0.003, 0.04), MACHINE + Vector3(0.07 + i * 0.005, 0.081, 0.055), "#8d8b80 r0.45")
 	_voice = Voice.add_to(self, MACHINE + Vector3(0, 0.1, 0), -2.0)
 	_voice.said.connect(func(_id: String) -> void: set_process(false))
 	handle("Play the dictating machine", Vector3(0.3, 0.16, 0.26), MACHINE + Vector3(0, 0.07, 0), func(_player: Player) -> void:

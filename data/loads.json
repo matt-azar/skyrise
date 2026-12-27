@@ -2407,6 +2407,8 @@
   ],
   "secret_lab": [
     "res://art/models/lab_hangar/lab_hangar_moving.glb",
+    "res://art/models/lab_life/lab_life.glb",
+    "res://art/models/lab_talks/lab_talks.glb",
     "res://art/models/cross_pein_hammer/cross_pein_hammer.gltf",
     "res://art/models/basement_oil_can_copper/basement_oil_can_copper.gltf",
     "res://art/models/basement_flat_cap_brown/basement_flat_cap_brown.gltf",
@@ -2416,8 +2418,6 @@
     "res://art/models/cathedral_things/stool_plain.glb",
     "res://art/models/store_things/store_things.glb",
     "res://art/models/seat_things/seat_things.glb",
-    "res://art/models/food_pie/food_pie.gltf",
-    "res://art/models/food_pie_lemon/food_pie_lemon.gltf",
     "res://art/models/lab_things/lab_things.glb",
     "res://art/models/lab_front/lab_front.glb",
     "res://art/models/basement_shoes_black/basement_shoes_black.gltf",
