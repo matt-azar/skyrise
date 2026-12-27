@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from ca7ab7cbef694763e558b6f28125fcf0 as c1791e1efe23c139bc3b6906bdd64e6a
+; built from dfefa23f4c5de1f3d6e2dc44260efb81 as c1791e1efe23c139bc3b6906bdd64e6a
 
 [ext_resource type="PackedScene" path="res://art/models/flowers_roses/flowers_roses.gltf" id="ext_1"]
 
