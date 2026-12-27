@@ -67,20 +67,48 @@ static func sandwich() -> Office80Food:
 static func pie() -> Office80Food:
 	var food := Office80Food.new(&"office80_pie", "Slice of pie", Vector3(0.11, 0.05, 0.13))
 	food._line = "Apple pie, with cinnamon."
+	var crust := LabTalksFood.wedge("apple")
 	for i: int in 4: # From the point back to the crust.
 		var near := 0.13 * i / 4.0
 		var far := 0.13 * (i + 1) / 4.0
 		var wedge := PackedVector2Array([Vector2(-near * 0.4, near), Vector2(near * 0.4 + 0.0001, near), Vector2(far * 0.4, far), Vector2(-far * 0.4, far)])
-		var parts: Array = [[Shapes.prism(wedge, 0.022, Blocks.material("#c8842c r0.4")), Office80Breaks.at(0, 0.016, 0.065, Vector3(-PI / 2.0, 0, 0))],
-			[Shapes.prism(wedge, 0.007, Blocks.material("#d8a860 r0.8")), Office80Breaks.at(0, 0.03, 0.065, Vector3(-PI / 2.0, 0, 0))],
-			[Shapes.prism(wedge, 0.005, Blocks.material("#c89850 r0.9")), Office80Breaks.at(0, 0.003, 0.065, Vector3(-PI / 2.0, 0, 0))]]
-		if i == 3:
-			parts.append([Shapes.tube(PackedVector3Array([Vector3(-0.054, 0.03, -0.065), Vector3(0, 0.034, -0.071), Vector3(0.054, 0.03, -0.065)]), 0.009, Blocks.material("#c08a40 r0.8")), Transform3D.IDENTITY])
 		var bit := MeshInstance3D.new()
-		bit.mesh = Office80Breaks.join(parts)
+		bit.mesh = _bitten(crust, 0.065 - far if i < 3 else -1.0, 0.065 - near if i > 0 else 1.0)
+		var inside := MeshInstance3D.new()
+		inside.mesh = Office80Breaks.join([
+			[Shapes.prism(wedge, 0.02, Blocks.material("#c8842c r0.4")), Office80Breaks.at(0, 0.015, 0.063, Vector3(-PI / 2.0, 0, 0))],
+			[Shapes.prism(wedge, 0.005, Blocks.material("#c89850 r0.9")), Office80Breaks.at(0, 0.0025, 0.063, Vector3(-PI / 2.0, 0, 0))]])
+		bit.add_child(inside)
 		food.add_child(bit)
 		food._bits.append(bit)
 	return food._finish_food(Transform3D(Basis.from_euler(Vector3(0.6, 0.6, 0)), Vector3(0.16, -0.21, -0.4)))
+
+
+## The small parts of a slice of pie between two places along it, 1.27 times their size. Its long
+## sides can't be bitten off, so what is inside has sides of its own.
+static func _bitten(whole: Mesh, from: float, to: float) -> ArrayMesh:
+	var made := ArrayMesh.new()
+	for surface: int in whole.get_surface_count():
+		var arrays := Shapes.arrays_of(whole, surface)
+		var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var order: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+		var kept := PackedInt32Array()
+		for i: int in points.size():
+			points[i] *= Vector3(1.27, 1.0, 1.27)
+		for i: int in range(0, order.size(), 3):
+			var a := points[order[i]].z
+			var b := points[order[i + 1]].z
+			var c := points[order[i + 2]].z
+			var middle := (a + b + c) / 3.0
+			if middle >= from and middle < to and maxf(a, maxf(b, c)) - minf(a, minf(b, c)) < 0.035:
+				kept.append_array(order.slice(i, i + 3))
+		if kept.is_empty():
+			continue
+		arrays[Mesh.ARRAY_VERTEX] = points
+		arrays[Mesh.ARRAY_INDEX] = kept
+		made.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		made.surface_set_material(made.get_surface_count() - 1, whole.surface_get_material(surface))
+	return made
 
 
 static func can_mesh() -> ArrayMesh:

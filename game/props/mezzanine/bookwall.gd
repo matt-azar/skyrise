@@ -46,8 +46,7 @@ func _ready() -> void:
 	cloth.vertex_color_use_as_albedo = true
 	cloth.vertex_color_is_srgb = true
 	cloth.roughness = 0.75
-	var mesh := BoxMesh.new()
-	mesh.material = cloth
+	var mesh := _book(cloth)
 	var books := MultiMesh.new()
 	books.transform_format = MultiMesh.TRANSFORM_3D
 	books.use_colors = true
@@ -62,6 +61,57 @@ func _ready() -> void:
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(node)
 	handle("Take a book", Vector3(BAYS * BAY, 2.2, 0.08), Vector3(0, 1.4, 0.18), _take).name = "Shelves"
+
+
+## One book in a box of 1 by 1 by 1, its round spine to +Z: covers in the color of each copy, and paper and gilt lines of their own.
+func _book(cloth: Material) -> ArrayMesh:
+	var tools: Array[SurfaceTool] = []
+	for material: Material in [cloth, Blocks.material("#e2d8bc r0.9"), Blocks.material("#c8a254 r0.4 m0.6")]:
+		var tool := SurfaceTool.new()
+		tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+		tool.set_material(material)
+		tools.append(tool)
+	var spine: Array[Vector2] = [] # Across, and forward
+	for i: int in 5:
+		var turn := lerpf(-1.25, 1.25, i / 4.0)
+		spine.append(Vector2(sin(turn) / sin(1.25) * 0.5, 0.43 + 0.07 * (cos(turn) - cos(1.25)) / (1.0 - cos(1.25))))
+	for i: int in 4:
+		var a := spine[i]
+		var b := spine[i + 1]
+		_side(tools[0], a, b, -0.5, 0.5, a.x * 1.6, b.x * 1.6)
+		for low: float in [-0.36, 0.3]:
+			var out := Vector2(0, 0.004)
+			_side(tools[2], a + out, b + out, low, low + 0.022, a.x * 1.6, b.x * 1.6)
+		_flat(tools[0], [Vector3(a.x, 0.5, a.y), Vector3(b.x, 0.5, b.y), Vector3(b.x, 0.5, 0.4), Vector3(a.x, 0.5, 0.4)])
+	for side: float in [-1.0, 1.0]:
+		var outside := Vector2(side * 0.5, 0.43)
+		_side(tools[0], outside if side > 0.0 else Vector2(outside.x, -0.5), Vector2(outside.x, -0.5) if side > 0.0 else outside, -0.5, 0.5, side * 9.0, side * 9.0)
+		_flat(tools[0], [Vector3(side * 0.5, 0.5, 0.4), Vector3(side * 0.4, 0.5, 0.4), Vector3(side * 0.4, 0.5, -0.5), Vector3(side * 0.5, 0.5, -0.5)])
+	_flat(tools[1], [Vector3(-0.4, 0.475, 0.4), Vector3(0.4, 0.475, 0.4), Vector3(0.4, 0.475, -0.5), Vector3(-0.4, 0.475, -0.5)])
+	var made := ArrayMesh.new()
+	for tool: SurfaceTool in tools:
+		tool.index()
+		tool.commit(made)
+	return made
+
+
+## An upright strip from a to b, across and forward, that faces the side it leans to.
+func _side(tool: SurfaceTool, a: Vector2, b: Vector2, low: float, high: float, lean_a: float, lean_b: float) -> void:
+	var facing: Array[Vector3] = [Vector3(lean_a, 0, 1).normalized(), Vector3(lean_b, 0, 1).normalized()]
+	for corner: int in [0, 2, 1, 0, 3, 2]: # Low a, low b, high b, high a
+		var at := b if corner == 1 or corner == 2 else a
+		tool.set_color(Color.WHITE)
+		tool.set_normal(facing[1 if corner == 1 or corner == 2 else 0])
+		tool.add_vertex(Vector3(at.x, high if corner >= 2 else low, at.y))
+
+
+## A level face, seen from above.
+func _flat(tool: SurfaceTool, corners: Array[Vector3]) -> void:
+	var is_right := (corners[2] - corners[0]).cross(corners[1] - corners[0]).y > 0.0
+	for corner: int in [0, 1, 2, 0, 2, 3] if is_right else [0, 2, 1, 0, 3, 2]:
+		tool.set_color(Color.WHITE)
+		tool.set_normal(Vector3.UP)
+		tool.add_vertex(corners[corner])
 
 
 func _take(player: Player) -> void:

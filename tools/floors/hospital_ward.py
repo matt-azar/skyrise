@@ -233,7 +233,7 @@ def book_cart():
             x, i = -.36, int(y * 100) + side
             while x < .3:
                 w, h = .022 + (i * 7 % 5) * .006, .2 + (i * 11 % 6) * .014
-                q += standing_book(w, h, .135, x + w / 2, y + .02, side * .085, nearest_cover(colors[(i * 5 + int(y * 7)) % 8]), ("bands", "plain")[i % 2], 0 if side > 0 else 180)
+                q += [b(w - .001, h, .135, x + w / 2, y + .02, side * .085, colors[(i * 5 + int(y * 7)) % 8]), b(w - .008, h - .01, .13, x + w / 2, y + .026, side * .08, PAPER), b(w, .012, .002, x + w / 2, y + .02 + h * .75, side * .1535, BRASS)]
                 x += w + .001
                 i += 1
     q += [b(.8, .02, .42, 0, .985, 0, BIRCH, r=.006)] + book(-.2, 1.005, 0, .15, .04, .21, OXBLOOD, 8) + book(-.2, 1.045, 0, .14, .03, .2, "#17307f r0.7", -5) + [b(.13, .09, .003, .16, 1.0, 0, ENAMEL, turn=[-12, 0, 0]), b(.1, .012, .001, .16, 1.05, .004, COBALT, turn=[-12, 0, 0])]

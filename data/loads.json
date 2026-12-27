@@ -1641,6 +1641,7 @@
     "res://art/models/barber_bottles/barber_bottles.gltf"
   ],
   "office80": [
+    "res://art/models/food_pie/food_pie.gltf",
     "res://art/models/tap/tap.glb",
     "res://art/textures/office80_posters/evening_star.webp",
     "res://art/textures/office80_posters/staff.webp",
