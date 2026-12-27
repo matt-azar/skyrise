@@ -71,7 +71,7 @@ static func _clay(i: int) -> String:
 
 static func _lay(tool: SurfaceTool, spot: Array, i: int) -> void:
 	var tilt := Basis.from_euler(Vector3(0, 0.02 * sin(i * 5.0), 0.012 * sin(i * 3.0)))
-	tool.append_from(Blocks.box_mesh(Vector3(spot[1], BRICK.y, BRICK.z), _clay(i)), 0, Transform3D(tilt, (spot[0] as Vector3) + Vector3(0, 0, 0.005 * sin(i * 9.0))))
+	tool.append_from(Shapes.loose(Blocks.box_mesh(Vector3(spot[1], BRICK.y, BRICK.z), _clay(i))), 0, Transform3D(tilt, (spot[0] as Vector3) + Vector3(0, 0, 0.005 * sin(i * 9.0))))
 
 
 func lay() -> void:

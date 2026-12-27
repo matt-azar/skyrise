@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 511b6927301b86c49de26c0aecebb9df as 49c5d004e032e6491decfa150cf1c29a
+; built from dfd69505b93e96d123a1ba0d4ccaae7a as 49c5d004e032e6491decfa150cf1c29a
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uhfkb"]
 resource_name = "finish_r75_m00"

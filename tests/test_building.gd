@@ -72,6 +72,9 @@ func _in_the_way_of_the_call_button(level: int) -> String:
 func _check_reachable(stop: Dictionary) -> void:
 	for node: Node in game.floors.floor_root.find_children("*", "Door", true, false):
 		(node as Door).open(null, true)
+	for node: Node in game.floors.floor_root.find_children("*", "StaticBody3D", true, false):
+		if node is HotelSecretShelf:
+			(node as HotelSecretShelf).restore(true) # A book beside it opens it.
 	game.elevator.open_doors()
 	await wait_until(game.elevator.is_open, 5.0, "the elevator doors")
 	await physics_frames(2)

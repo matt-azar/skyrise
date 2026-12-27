@@ -209,7 +209,7 @@ func _build_screen() -> void:
 	var bulbs := SurfaceTool.new()
 	bulbs.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for i: int in 12: # Footlights, one in each reflector of the trough
-		bulbs.append_from(Shapes.sphere(Vector3(0.13, 0.13, 0.1), _foot, 12), 0, Transform3D(Basis.IDENTITY, Vector3(-3.85 + i * 0.7, 0.36, 0.6)))
+		bulbs.append_from(Shapes.loose(Shapes.sphere(Vector3(0.13, 0.13, 0.1), _foot, 12)), 0, Transform3D(Basis.IDENTITY, Vector3(-3.85 + i * 0.7, 0.36, 0.6)))
 	bulbs.set_material(_foot)
 	part(bulbs.commit(), Vector3.ZERO).name = "Footlights"
 

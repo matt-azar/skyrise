@@ -265,6 +265,6 @@ func _wheel(teeth: int, at: Vector3, material: String) -> Node3D:
 			gap.append(Vector2.from_angle(TAU * (i + 0.12 + 0.76 * step / 6.0) / spokes) * radius * 0.76)
 		gap.append(Vector2.from_angle(TAU * (i + 0.7) / spokes) * radius * 0.3)
 		gap.append(Vector2.from_angle(TAU * (i + 0.3) / spokes) * radius * 0.3)
-		shade.append_from(Shapes.prism(gap, 0.0056, null), 0, Transform3D.IDENTITY)
+		shade.append_from(Shapes.loose(Shapes.prism(gap, 0.0056, null)), 0, Transform3D.IDENTITY)
 	part(shade.commit(), Vector3.ZERO, node)
 	return node

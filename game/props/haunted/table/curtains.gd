@@ -55,7 +55,7 @@ static func _pleats() -> ArrayMesh:
 		outline.append(outline[i] + Vector2(0, -0.008))
 	var made := HauntedShapes.prism(outline, HIGH, Blocks.material("haunted_velvet_plum"))
 	var tool := SurfaceTool.new() # Stand it up.
-	tool.append_from(made, 0, Transform3D(Basis(Vector3.RIGHT, -PI / 2.0), Vector3(0, HIGH / 2.0, 0)))
+	tool.append_from(Shapes.loose(made), 0, Transform3D(Basis(Vector3.RIGHT, -PI / 2.0), Vector3(0, HIGH / 2.0, 0)))
 	tool.set_material(Blocks.material("haunted_velvet_plum"))
 	_cloth = tool.commit()
 	return _cloth

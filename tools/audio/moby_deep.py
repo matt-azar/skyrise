@@ -85,6 +85,14 @@ def moby_deep_hull():
     return wet(shape(band(creak, 60, 700), 0.3, 1.0), 800, 2.5, 0.7), 0.6
 
 
+def moby_deep_knock():
+    """Knuckles in a lead-weighted cuff on two inches of oak, with a hold behind it."""
+    long = 1.6
+    x = mix(long, (0, decay(sine(slide(118, 74, 0.4), 0.4), 0.16, 0.002), 1.3), (0, decay(band(noise(0.2), 180, 1500), 0.03, 0.001), 0.9),
+        (0.004, ring(196, WOOD, 0.3), 0.5), (0.03, decay(sine(52, 0.9), 0.5, 0.02), 0.5))
+    return wet(x, 1500, 1.4, 0.4), 0.6
+
+
 def moby_deep_rope():
     n = 0.9
     x = band(noise(n), 250, 1700) * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 9 * times(n)))) * np.hanning(int(n * RATE))

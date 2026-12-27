@@ -43,7 +43,7 @@ static func merge(parts: Array) -> ArrayMesh:
 			arrays[Mesh.ARRAY_INDEX] = PackedInt32Array(range((arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()))
 		var plain := ArrayMesh.new()
 		plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-		tools[material].append_from(plain, 0, part[1])
+		tools[material].append_from(Shapes.loose(plain), 0, part[1])
 	var made := ArrayMesh.new()
 	for material: Material in tools:
 		tools[material].commit(made)

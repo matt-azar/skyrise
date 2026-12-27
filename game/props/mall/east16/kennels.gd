@@ -56,4 +56,4 @@ func _swing(i: int, now: bool) -> void:
 func _bar(tool: SurfaceTool, at: Vector3, size: Vector3) -> void:
 	var mesh := BoxMesh.new()
 	mesh.size = size
-	tool.append_from(mesh, 0, Transform3D(Basis.IDENTITY, at))
+	tool.append_from(Shapes.loose(mesh), 0, Transform3D(Basis.IDENTITY, at))

@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 230d57903c6827a08214292e74922946 as 73588abee0352ebf93614d91b51947c4
+; built from 74a3ae21a07e7804fcc166b7d31dbbcb as 73588abee0352ebf93614d91b51947c4
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2tbk6"]
 resource_name = "finish_r50_m00"

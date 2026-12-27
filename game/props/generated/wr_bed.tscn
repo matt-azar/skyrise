@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 8a566c404342336d8850a257f637ad5d as 8a34a8758882c6341bacafecc7b285e7
+; built from c633e44d899440510d9808fb0f8fd247 as 8a34a8758882c6341bacafecc7b285e7
 
 [ext_resource type="Script" path="res://game/props/white_room/bed.gd" id="ext_1"]
 

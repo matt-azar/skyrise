@@ -29,10 +29,10 @@ func _ready() -> void:
 		tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 		tool.set_material(Blocks.material("walnut"))
 		for side: float in [-1.0, 1.0]:
-			tool.append_from(Shapes.lathe(PackedVector2Array([Vector2(0, -0.009), Vector2(wide + 0.016, -0.009), Vector2(wide + 0.016, 0.009), Vector2(0, 0.009)]), null, 24), 0, Transform3D(Basis.IDENTITY, Vector3(0, side * (tall / 2 + 0.004), 0)))
+			tool.append_from(Shapes.loose(Shapes.lathe(PackedVector2Array([Vector2(0, -0.009), Vector2(wide + 0.016, -0.009), Vector2(wide + 0.016, 0.009), Vector2(0, 0.009)]), null, 24)), 0, Transform3D(Basis.IDENTITY, Vector3(0, side * (tall / 2 + 0.004), 0)))
 		for k: int in 3:
 			var post := Vector3(cos(TAU * k / 3.0 + 0.5), 0, sin(TAU * k / 3.0 + 0.5)) * (wide + 0.006)
-			tool.append_from(Shapes.tube(PackedVector3Array([post - Vector3.UP * tall / 2, post + Vector3.UP * tall / 2]), 0.004, null, 6), 0, Transform3D.IDENTITY)
+			tool.append_from(Shapes.loose(Shapes.tube(PackedVector3Array([post - Vector3.UP * tall / 2, post + Vector3.UP * tall / 2]), 0.004, null, 6)), 0, Transform3D.IDENTITY)
 		part(tool.commit(), Vector3.ZERO, frame)
 		_frames.append(frame)
 		var cone: Array[Vector2] = [Vector2(0.004, 0), Vector2(wide * 0.56, tall * 0.16), Vector2(wide * 0.9, tall * 0.34), Vector2(0, tall * 0.35)]

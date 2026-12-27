@@ -73,7 +73,7 @@ func _make_spouts() -> void:
 	straw.cap_top = false
 	straw.cap_bottom = false
 	var tool := SurfaceTool.new()
-	tool.append_from(straw, 0, Transform3D(Basis.IDENTITY, Vector3(0, 0.5, 0)))
+	tool.append_from(Shapes.loose(straw), 0, Transform3D(Basis.IDENTITY, Vector3(0, 0.5, 0)))
 	var many := MultiMesh.new()
 	many.transform_format = MultiMesh.TRANSFORM_3D
 	many.use_custom_data = true

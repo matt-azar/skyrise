@@ -98,9 +98,9 @@ func _build(i: int, body: Node3D) -> void:
 			tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 			for tick: int in 12:
 				var turn := Basis(Vector3.BACK, TAU * tick / 12.0)
-				tool.append_from(Blocks.box_mesh(Vector3(0.004, 0.012, 0.002), "plastic_black"), 0, Transform3D(turn, face + turn * Vector3(0, 0.063, 0)))
+				tool.append_from(Shapes.loose(Blocks.box_mesh(Vector3(0.004, 0.012, 0.002), "plastic_black")), 0, Transform3D(turn, face + turn * Vector3(0, 0.063, 0)))
 			for side: float in [-1.0, 1.0]:
-				tool.append_from(Blocks.cylinder_mesh(Vector3(0.016, 0.05, 0.016), "plastic_black"), 0, Transform3D(Basis(Vector3.BACK, side * 0.4), Vector3(side * 0.07, 0.02, 0)))
+				tool.append_from(Shapes.loose(Blocks.cylinder_mesh(Vector3(0.016, 0.05, 0.016), "plastic_black")), 0, Transform3D(Basis(Vector3.BACK, side * 0.4), Vector3(side * 0.07, 0.02, 0)))
 			tool.set_material(Blocks.material("plastic_black"))
 			part(tool.commit(), Vector3.ZERO, body)
 			if i == 0:

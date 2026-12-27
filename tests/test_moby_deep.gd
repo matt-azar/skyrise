@@ -139,7 +139,7 @@ func test_moby_deep_diver_sinks_and_rises() -> void:
 	check(player.global_position.y > bed + 0.9, "the air doesn't lift the diver")
 	await physics_frames(240)
 	Input.action_release(&"rise")
-	check(player.global_position.y < bed + MobyDeepSea.DIVE_TOP + 0.3, "the diver went up into the keel")
+	check(player.global_position.y < bed + 4.95 - MobyDeepHull.HEAD + 0.15, "the diver went up into the hull")
 	var top := player.global_position.y
 	await physics_frames(48)
 	check(player.global_position.y > top - 1.2, "the diver fell as in air")
@@ -179,6 +179,176 @@ func test_moby_deep_dress_comes_off_the_rack() -> void:
 	check(sea.dress.on, "the dress came off by itself in a dry room")
 	await use(_handle(rack, "Take off"), "the rack again")
 	check(not sea.dress.on, "the dress won't come off")
+
+
+func test_moby_deep_diver_rises_beside_the_ship() -> void:
+	var sea := await _sea()
+	var player := game.player
+	await stand_on(0, 4.5, 4.4)
+	await wait_until(func() -> bool: return player.diving, 2.0, "the water")
+	Input.action_press(&"rise")
+	await physics_frames(420)
+	var top := player.camera.global_position.y - sea.global_position.y
+	check(top > 5.0 and top < 5.45, "the diver's eyes stopped at %.2f" % top)
+	# Then in under her: she presses them down, and nothing of them goes into her planks.
+	player.yaw = PI
+	Input.action_press(&"forward")
+	for i: int in 260:
+		await physics_frames(1)
+		var at := player.global_position
+		var head := at.y + 1.8
+		if head > 4.5 and not is_inf(MobyDeepHull.room_under(Vector2(at.x, at.z))):
+			var space := player.get_world_3d().direct_space_state
+			var ask := PhysicsPointQueryParameters3D.new()
+			ask.position = player.camera.global_position
+			ask.exclude = [player.get_rid()]
+			check(space.intersect_point(ask).is_empty(), "eyes inside the hull at %s" % at)
+	Input.action_release(&"forward")
+	Input.action_release(&"rise")
+	check(player.global_position.z > 8.0, "her side stopped the diver at %s" % player.global_position)
+
+
+func test_moby_deep_hull_is_as_wide_as_the_ship() -> void:
+	var hull := await enter("DeepHull") as MobyDeepHull
+	var shape := MobyDeep.mesh("hull").get_aabb()
+	var ship_side := MobyShipWater.HULL
+	check(absf(shape.size.z / 2.0 - ship_side[7].y) < 0.12, "half %.2f m wide" % (shape.size.z / 2.0))
+	check(absf(shape.end.x - ship_side[-1].x) < 0.1 and absf(shape.end.y - 9.2) < 0.02, "her stem ends at %s" % shape.end)
+	for node: Node in hull.find_children("*", "CollisionShape3D", true, false):
+		var solid := node as CollisionShape3D
+		if solid.shape is ConvexPolygonShape3D:
+			for point: Vector3 in (solid.shape as ConvexPolygonShape3D).points:
+				check(point.y < 5.9, "solid in the hold above, at %s" % point)
+
+
+func test_moby_deep_hull_knocks_back() -> void:
+	var hull := await enter("DeepHull") as MobyDeepHull
+	await stand_on(0, MobyDeepHull.KNOCKING.x, 7.2)
+	game.player.global_position.y += 2.6
+	for i: int in 2:
+		_handle(hull, "Knock").use(game.player)
+	check(not hull.is_answering(), "they didn't wait")
+	_run(hull, 3.5)
+	check(hull.is_answering(), "nobody answered")
+	_handle(hull, "Knock").use(game.player)
+	_run(hull, 6.0)
+	check(not hull.is_answering(), "they answer every time")
+
+
+func test_moby_deep_sword_comes_out() -> void:
+	var hull := await enter("DeepHull") as MobyDeepHull
+	await stand_on(0, MobyDeepHull.SWORD.x, 6.6)
+	_handle(hull, "Pull the sword").use(game.player)
+	check(Hands.has(hull, "moby_deep_sword") and not hull._sword.visible, "it is still in her planks")
+	hull.restore(JSON.parse_string(JSON.stringify(hull.capture())))
+	check(hull.sword_out, "it went back by itself")
+	_handle(hull, "Put the sword").use(game.player)
+	check(not Hands.has(hull, "moby_deep_sword") and hull._sword.visible, "it was not put back")
+
+
+## Waits until the helmet is off, and makes sure that none of it stays before the eyes.
+func _wait_for_no_helmet(sea: MobyDeepSea, why: String) -> void:
+	await wait_until(func() -> bool: return not sea.dress.on, 4.0, "the dress to come off " + why)
+	await wait_until(func() -> bool: return not sea.dress.is_in_sight(), 2.0, "the helmet to go " + why)
+	for i: int in 4:
+		await game.get_tree().process_frame
+	check(not sea.dress.is_in_sight(), "the helmet came back " + why)
+
+
+func _dive_in(sea: MobyDeepSea) -> void:
+	await stand_on(0, 9.1, 4.4)
+	await wait_until(func() -> bool: return sea.dress.on and sea.dress.is_in_sight(), 3.0, "the helmet")
+
+
+func test_moby_deep_helmet_goes_off_upstairs() -> void:
+	var sea := await _sea()
+	var was := Settings.field_of_view
+	for field: float in [60.0, 75.0, 86.0, 100.0]:
+		Settings.field_of_view = field
+		await _dive_in(sea)
+		await wait_until(func() -> bool: return sea.dress._lifted <= 0.0, 2.0, "the helmet to sit")
+		await stand_on(1, 9.1, -6.2) # The head of the stairs, by the rack
+		await _wait_for_no_helmet(sea, "at %d degrees" % field)
+	Settings.field_of_view = was
+
+
+func test_moby_deep_helmet_goes_off_on_the_stairs() -> void:
+	var sea := await _sea()
+	await _dive_in(sea)
+	await stand_on(0, 9.1, 3.4)
+	game.player.yaw = 0.0
+	Input.action_press(&"forward")
+	await wait_until(func() -> bool: return game.player.global_position.y > sea.global_position.y + 5.9, 16.0, "the climb")
+	Input.action_release(&"forward")
+	check(not game.player.diving, "still diving at the head of the stairs")
+	await _wait_for_no_helmet(sea, "after the stairs")
+
+
+func test_moby_deep_helmet_leaves_with_the_floor() -> void:
+	var sea := await _sea()
+	await _dive_in(sea)
+	await game.floors.load_floor(1)
+	check(not is_instance_valid(sea) or not sea.is_inside_tree(), "the sea came along")
+	check(not game.player.diving, "diving in the lobby")
+	for node: Node in game.find_children("*", "MeshInstance3D", true, false):
+		check(node.get_parent() is not MobyDeepDress, "the helmet came along")
+
+
+## Put on in a dry room it stays while they stand at the rack, and no longer.
+func test_moby_deep_dress_does_not_outstay() -> void:
+	var rack := await enter("DeepRackUpper", 1) as MobyDeepRack
+	var sea := MobyDeepSea.of(rack)
+	for way: String in ["walks off", "takes it off"]:
+		await stand(rack, Vector3(0, 0, 1.3))
+		await use(_handle(rack, "Put on"), "the rack")
+		await physics_frames(90)
+		check(sea.dress.on and sea.dress.is_in_sight(), "it did not stay on at the rack")
+		check(not rack._spare[0].visible and not rack._spare[1].visible, "it is still on the rack too")
+		if way == "walks off":
+			await stand_on(1, 0, 5)
+		else:
+			await use(_handle(rack, "Take off"), "the rack again")
+		await _wait_for_no_helmet(sea, "when someone " + way)
+		check(rack._spare[0].visible, "it did not go back on the rack")
+	# In the elevator
+	var lower := await enter("DeepRack") as MobyDeepRack
+	await stand(lower, Vector3(0, 0, 1.2))
+	await use(_handle(lower, "Put on"), "the rack below")
+	await stand_on(0, 0, 0.2)
+	await _wait_for_no_helmet(sea, "in the elevator")
+	# And in a chair
+	await stand(lower, Vector3(0, 0, 1.2))
+	await use(_handle(lower, "Put on"), "the rack below")
+	var chair := (await enter("DeepTable")).find_children("*", "Seat", true, false)[0] as Seat
+	await stand(lower, Vector3(0, 0, 1.2))
+	game.player.sit(chair)
+	await _wait_for_no_helmet(sea, "in a chair")
+	game.player.stand()
+
+
+func test_moby_deep_save_brings_no_helmet() -> void:
+	var sea := await _sea()
+	await _dive_in(sea)
+	await game.floors.load_floor(1) # Which keeps what the floor remembers
+	var rack := await enter("DeepRackUpper", 1)
+	await stand(rack, Vector3(0, 0, 1.3))
+	await physics_frames(12)
+	sea = MobyDeepSea.of(game)
+	check(not sea.dress.on and not sea.dress.is_in_sight(), "the floor came back with a helmet on")
+
+
+func test_moby_deep_cameras_hang_from_something() -> void:
+	await _sea()
+	var space := game.get_world_3d().direct_space_state
+	for camera: Dictionary in Cctv.on_floor("moby_dick"):
+		if camera.storey != 0:
+			continue
+		var node := game.floors.find_child("Cameras", true, false).get_node_or_null(String(camera.id).to_pascal_case()) as SecurityCamera
+		check(node != null, "no camera " + camera.id)
+		# Something is right behind an arm, or right over a dome.
+		var back := -node.global_basis.z if camera.get("look", "") == "wall" else Vector3.UP
+		var ask := PhysicsRayQueryParameters3D.create(node.global_position - back * 0.02, node.global_position + back * 0.05)
+		check(not space.intersect_ray(ask).is_empty(), String(camera.id) + " hangs in the water")
 
 
 func test_moby_deep_keel_is_logged() -> void:

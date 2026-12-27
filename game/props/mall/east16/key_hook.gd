@@ -45,7 +45,7 @@ func _shape(parent: Node3D) -> void:
 		var ring := PackedVector3Array()
 		for i: int in 13:
 			ring.append(Vector3(side * 0.021 + cos(TAU * i / 12.0) * 0.016, 0.02 + sin(TAU * i / 12.0) * 0.018, 0))
-		tool.append_from(Shapes.tube(ring, 0.004, null, 6), 0, Transform3D.IDENTITY)
-	tool.append_from(Shapes.tube(PackedVector3Array([Vector3(0, 0.02, 0), Vector3(0, -0.06, 0)]), 0.006, null, 8), 0, Transform3D.IDENTITY)
+		tool.append_from(Shapes.loose(Shapes.tube(ring, 0.004, null, 6)), 0, Transform3D.IDENTITY)
+	tool.append_from(Shapes.loose(Shapes.tube(PackedVector3Array([Vector3(0, 0.02, 0), Vector3(0, -0.06, 0)]), 0.006, null, 8)), 0, Transform3D.IDENTITY)
 	tool.commit(whole)
 	part(whole, Vector3.ZERO, parent)

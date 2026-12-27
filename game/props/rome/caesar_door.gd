@@ -76,7 +76,7 @@ func _planks(to: Node3D, side: float) -> void:
 	for y: float in [0.13, 0.98, 1.82, 2.74]:
 		for x: float in [0.1, 0.32, 0.53, 0.75, 0.96]:
 			for face: float in [-1.0, 1.0]:
-				studs.append_from(stud, 0, Transform3D(Basis.IDENTITY, Vector3(-side * x, y, face * 0.037)))
+				studs.append_from(Shapes.loose(stud), 0, Transform3D(Basis.IDENTITY, Vector3(-side * x, y, face * 0.037)))
 	studs.set_material(Blocks.material("#7a5a30 r0.42 m0.85"))
 	part(studs.commit(), Vector3.ZERO, to)
 	var ring := TorusMesh.new()

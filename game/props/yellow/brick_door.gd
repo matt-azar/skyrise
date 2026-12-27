@@ -25,7 +25,7 @@ func _bricks() -> Mesh:
 	var backing := BoxMesh.new()
 	backing.size = Vector3(width, height, 0.02)
 	var made := ArrayMesh.new()
-	tool.append_from(backing, 0, Transform3D(Basis.IDENTITY, Vector3(0, height / 2.0, -0.02)))
+	tool.append_from(Shapes.loose(backing), 0, Transform3D(Basis.IDENTITY, Vector3(0, height / 2.0, -0.02)))
 	tool.set_material(Blocks.material("#8f8a7a r1.0"))
 	tool.commit(made)
 	var tones: Array[String] = ["#7a4030 r0.95", "#8a4c38 r0.95", "#6c3a30 r0.95"]
@@ -45,7 +45,7 @@ func _bricks() -> Mesh:
 					continue
 				var one := BoxMesh.new()
 				one.size = Vector3(right - left, top - row * 0.075, 0.03)
-				bricks.append_from(one, 0, Transform3D(Basis.IDENTITY, Vector3((left + right) / 2.0, (top + row * 0.075) / 2.0, out - 0.008)))
+				bricks.append_from(Shapes.loose(one), 0, Transform3D(Basis.IDENTITY, Vector3((left + right) / 2.0, (top + row * 0.075) / 2.0, out - 0.008)))
 		bricks.set_material(Blocks.material(tones[tone]))
 		bricks.commit(made)
 	return made

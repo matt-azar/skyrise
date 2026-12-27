@@ -120,4 +120,4 @@ func _add(tools: Dictionary[String, SurfaceTool], material: String, mesh: Mesh, 
 		tools[material] = SurfaceTool.new()
 		tools[material].begin(Mesh.PRIMITIVE_TRIANGLES)
 		tools[material].set_material(Blocks.material(material))
-	tools[material].append_from(mesh, 0, Transform3D(Basis.IDENTITY, at))
+	tools[material].append_from(Shapes.loose(mesh), 0, Transform3D(Basis.IDENTITY, at))

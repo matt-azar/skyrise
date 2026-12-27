@@ -151,7 +151,7 @@ static func shell(parent: Node3D) -> void:
 		arrays[Mesh.ARRAY_TEX_UV] = null
 		arrays[Mesh.ARRAY_TEX_UV2] = null
 		plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-		tools[id].append_from(plain, 0, place)
+		tools[id].append_from(Shapes.loose(plain), 0, place)
 	var silver := "#c8ccd2 r0.35 m0.6"
 	var dark := "#1d1f24 r0.4"
 	var lying := Basis(Vector3.RIGHT, PI / 2.0)

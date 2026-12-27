@@ -461,6 +461,11 @@ def cover():
             a = s / r
             return flat + r * math.sin(a), top - r + r * math.cos(a), (math.sin(a), math.cos(a))
         return half, top - r - (s - math.pi * r / 2), (1, 0)
+    def hung(x, y, z):
+        """How far the hanging sides stand out in folds. They pass outside the bed's frame, which is 1.0 from the middle and .36 high."""
+        down = max(0, (top - r - y) / (top - r - low))
+        clear = min(1, down / .65)
+        return down * (.014 + .014 * math.sin(z * 17 + 2 * math.sin(z * 5) + (2 if x > 0 else 0))) + .036 * clear * clear * (3 - 2 * clear)
     def puff(s, z):
         """Quilted in diamonds .16 wide."""
         u, v = (s + long / 2 + z - z0) / .16, (s + long / 2 - z + z0) / .16
@@ -471,8 +476,7 @@ def cover():
         z = z0 + (z1 - z0) * v
         s = (u - .5) * long
         out = .013 * puff(s, z) + .012 * noise.noise(Vector((s, z, 0)) / .22)
-        down = max(0, (top - r - y) / (top - r - low))
-        out += down * (.014 + .014 * math.sin(z * 17 + 2 * math.sin(z * 5) + (2 if nx > 0 else 0)))
+        out += hung(x, y, z)
         end = min(1, min(v, 1 - v) * 40)
         return x + nx * (out * end), y + ny * (out * end) - .014 * (1 - end), z
     thing = field(round(long / .16 * 6), 53, spot, QUILT + " r0.75", flip=True, folds=6)
@@ -480,13 +484,13 @@ def cover():
         s = p.x if p.y > top - r else math.copysign(flat + math.pi * r / 2 + (top - r - p.y), p.x)
         return c * (.62 + .42 * min(1, puff(s, p.z) * 1.4)) * (.95 + .1 * grain(p, .012))
     made = [tint(thing, stitched)]
-    hem = lambda side: tube([(side * (half + .017 + .014 * math.sin(z * 17 + 2 * math.sin(z * 5) + (2 if side > 0 else 0))), low, z) for z in (z0 + (z1 - z0) * i / 48 for i in range(49))], .006, "#5f7d68 r0.75", sides=6)
+    hem = lambda side: tube([(side * (half + .003 + hung(side, low, z)), low, z) for z in (z0 + (z1 - z0) * i / 48 for i in range(49))], .006, "#5f7d68 r0.75", sides=6)
     made += [hem(-1), hem(1)]
     def fold(u, v):  # The sheet turned down over it.
         q = .012 + u * .976
         x, y, (nx, ny) = across(q)
         z = z0 - .045 + .27 * v
-        out = .017 + .012 * math.sin(math.pi * min(1, v * 6) / 2) * (1 if v < .5 else math.sin(math.pi * min(1, (1 - v) * 9) / 2)) + .005 * noise.noise(Vector((q * 9, v * 2, 3))) + .003 * math.sin(q * 90 + 4 * v)
+        out = .017 + .012 * math.sin(math.pi * min(1, v * 6) / 2) * (1 if v < .5 else math.sin(math.pi * min(1, (1 - v) * 9) / 2)) + .005 * noise.noise(Vector((q * 9, v * 2, 3))) + .003 * math.sin(q * 90 + 4 * v) + hung(x, y, z) * 1.15
         return x + nx * out, y + ny * out, z
     linen = field(110, 14, fold, LINEN + " r0.95", flip=True)
     modify(linen, "DECIMATE", ratio=.5)

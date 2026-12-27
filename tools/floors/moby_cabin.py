@@ -4,11 +4,12 @@ the pantry is the northwest corner of the mess. The mates' rooms are north of a 
 """
 import random
 
+import moby_hold as hold
 from moby_kit import *
 
 GOLD, STEEL, LEAD = "#a8874a r0.35 m0.9", "#54585b r0.35 m0.85", "#5d6266 r0.7 m0.4"
-WHITE_LOOSE, TIMBER_LOOSE, BEAM_LOOSE = WHITE + "_loose", TIMBER + "_loose", BEAM + "_loose"
-MAHOGANY, EBONY, LINEN, BLANKET = "#4a2416 r0.45", "#1d1512 r0.4", "#c9bd9f r0.95", "#4d5560 r0.95"
+TIMBER_LOOSE, BEAM_LOOSE, WORN = TIMBER + "_loose", BEAM + "_loose", BOARD + "_loose" # WORN is for cupboards
+MAHOGANY, EBONY, LINEN, BLANKET = "#3d2115 r0.5", "#1d1512 r0.4", "#c9bd9f r0.95", "#4d5560 r0.95"
 CUSHION, CLOTH = "moby_cabin_leather", "moby_cabin_floorcloth"
 BOOKS = ["#5b4630 r0.8", "#4a2a22 r0.8", "#6a5a40 r0.85", "#33382f r0.8"]
 HIGH = 2.75
@@ -34,77 +35,106 @@ def books(x0, x1, y, z, seed, deep=.2, tall=.27):
     return out
 
 
-# --- Paneling: white, with a chair rail, stiles and a cornice. `gaps` are doors, `cut` is where windows are.
-def paneling(L, gaps=(), low=False, mat=WHITE, back=False):
+# --- Bulkheads: upright boards between heavy posts, with a sill below and a shelf clamp under the beams.
+# `gaps` are doors, and `skip` is where something hangs that a post would run into. `dado` is for the captain.
+def bulkhead(L, gaps=(), skip=(), dado=False, gear=()):
     parts, spans, x = [], [], -L / 2
-    for a, c in gaps: # Casing around the door
-        parts += [b(.1, 2.14, .045, a - .02, 0, .022, mat), b(.1, 2.14, .045, c + .02, 0, .022, mat), b(c - a + .2, .12, .055, (a + c) / 2, 2.12, .027, mat)]
+    for a, c in gaps: # Posts and a head around the door
+        parts += [b(.13, 2.2, .07, a - .045, 0, .035, BEAM, r=.01), b(.13, 2.2, .07, c + .045, 0, .035, BEAM, r=.01), b(c - a + .3, .16, .085, (a + c) / 2, 2.13, .042, BEAM, r=.01), *[cyl(.022, .012, q, y, .07, IRON, turn=[90, 0, 0]) for q in (a - .045, c + .045) for y in (.3, 1.1, 1.9)]]
     for a, c in sorted(gaps):
-        if a - x > .05: spans.append((x, a))
-        x = c
+        if a - x > .05: spans.append((x, a - .11))
+        x = c + .11
     if L / 2 - x > .05: spans.append((x, L / 2))
     for a, c in spans:
         w, m = c - a, (a + c) / 2
-        if back: parts.append(b(w, .9 if low else HIGH, .006, m, 0, .003, mat)) # Over the ship's side
-        parts += [b(w, .16, .035, m, 0, .017, mat), b(w, .05, .05, m, .86, .025, mat), b(w, .1, .03, m, .76, .015, mat)]
-        n = max(1, round(w / .62)); step = w / n
+        if w < .06: continue
+        parts += [b(w, .14, .06, m, 0, .03, BEAM), b(w, .13, .09, m, 2.4, .045, BEAM)]
+        n = max(1, round(w / 1.15))
         for i in range(n + 1):
-            parts.append(b(.075, .62, .026, min(max(a + i * step, a + .037), c - .037), .15, .013, mat))
-            if not low: parts.append(b(.075, 1.6, .026, min(max(a + i * step, a + .037), c - .037), .9, .013, mat))
-        for i in range(n):
-            if step > .3: parts.append(b(step - .2, .46, .02, a + (i + .5) * step, .23, .01, mat))
-            if step > .3 and not low: parts.append(b(step - .2, 1.36, .016, a + (i + .5) * step, 1.0, .008, mat))
-        parts += [b(w, .09, .07, m, 2.6, .035, mat), b(w, .05, .11, m, 2.69, .055, mat)]
-    return prop(parts)
+            q = min(max(a + i * w / n, a + .055), c - .055)
+            if not any(u < q < v for u, v in skip): parts.append(b(.11, 2.28, .05, q, .13, .025, BEAM, r=.008))
+        if dado: parts += [b(w, .055, .06, m, .88, .03, MAHOGANY, r=.012), b(w, .74, .018, m, .14, .009, BEAM)]
+    return prop([*parts, *gear], merge=True)
 
 
-PROPS["moby_cabin_panel_east"] = paneling(9.8, [(1.96, 3.04)])
-PROPS["moby_cabin_panel_south"] = paneling(7.2, low=True, back=True)
-PROPS["moby_cabin_panel_north"] = paneling(3.7, [(-1.04, .04)])
-PROPS["moby_cabin_panel_state"] = paneling(3.5)
-PROPS["moby_cabin_panel_state_inside"] = paneling(3.5, low=True)
-PROPS["moby_cabin_panel_mess_east"] = paneling(9.8, [(2.36, 3.44)], back=True)
-PROPS["moby_cabin_panel_mess_west"] = paneling(6.9, [(-1.64, -.56)])
-PROPS["moby_cabin_panel_mess_south"] = paneling(6.3, low=True, back=True)
-PROPS["moby_cabin_panel_mess_north"] = paneling(3.7, [(-1.56, -.48)])
-PROPS["moby_cabin_panel_pantry"] = paneling(2.5)
+PROPS["moby_cabin_panel_east"] = bulkhead(9.8, [(1.96, 3.04)], [(-1.2, .3), (1.2, 1.5), (3.1, 4.6)], True)
+PROPS["moby_cabin_panel_north"] = bulkhead(3.7, [(-1.04, .04)], [(-1.85, -1.1)], True)
+PROPS["moby_cabin_panel_state"] = bulkhead(3.5, dado=True)
+PROPS["moby_cabin_panel_mess_east"] = bulkhead(9.8, [(2.36, 3.44)], [(-1.15, -.85)], gear=[
+    b(2.6, .09, .03, -2.75, 1.72, .065, BEAM), *hold.hung(-3.6, 1.76, .2), *hold.hung(-3.05, 1.76, .17, TAR), *hold.block(-2.5, 1.84), *hold.block(-2.15, 1.84), *hold.hung(-1.75, 1.76, .16)])
+PROPS["moby_cabin_panel_mess_west"] = bulkhead(6.9, [(-1.64, -.56)])
+PROPS["moby_cabin_panel_mess_north"] = bulkhead(3.7, [(-1.56, -.48)])
+PROPS["moby_cabin_panel_pantry"] = bulkhead(2.5, skip=[(-.5, -.2)])
 
 
-# --- Overhead: tarred beams with hanging knees, and the planks' seams between
-def beams(xs, z0, z1, knees=(True, True)):
+# --- The ship's own side: her ribs, the ceiling planked over their feet, and a knee under each beam.
+# This far aft she is full to the deck, so she comes in only a little at the foot.
+def ship_side(cx, cz, wall_z, face, x0, x1, ribs, knees, deep=.34, gaps=()):
+    parts, spans, x = [], [], x0
+    for a, c in gaps:
+        spans.append((x, a)); x = c
+    spans.append((x, x1))
+    for a, c in spans:
+        parts += hold.side(a, c, wall_z, face, deep) + [b(c - a, .16, .1, (a + c) / 2, 2.38, wall_z - face * .05, BEAM)]
+    parts += [hold.rib(x, wall_z, face, deep, 2.6, .19) for x in ribs]
+    parts += [q for x in knees for q in hold.knee(x, wall_z, face, out=.62, down=.72)]
+    return hold.frame(cx, cz, parts)
+
+
+PROPS["moby_cabin_side_cabin"] = ship_side(-16.2, 14, 14.86, 1, -19.86, -12.56, [-19.6, -18.36, -17.1, -16.35, -15.6, -14.95, -13.62, -12.95], [-16.95, -15.35, -13.75])
+PROPS["moby_cabin_side_mess"] = ship_side(-9.25, 14, 14.86, 1, -12.44, -6.06, [-11.2, -10.05, -9.25, -7.15, -6.4], [-9.45, -6.3])
+PROPS["moby_cabin_side_rooms"] = ship_side(-13, 2, 1.38, -1, -19.9, -6.1, [-19.55, -18.7, -17.75, -16.65, -15.15, -13.45, -12.25, -11.35, -10.85, -9.15, -8.4, -6.35], [-19.2, -17.9, -12.1, -10.8], gaps=[(-10.62, -9.38)])
+
+
+# --- Overhead: tarred beams from side to side, with carlings and ledges let in between them
+def beams(xs, z0, z1, along=(), between=()):
     mid = (z0 + z1) / 2; parts = []
-    for x in xs:
-        parts += [b(.2, .2, z1 - z0, x, 2.54, mid, BEAM), b(.21, .012, z1 - z0 + .01, x, 2.6, mid, TAR)]
-        for z, s_, has in ((z0, 1, knees[0]), (z1, -1, knees[1])):
-            if has: parts.append(prism([[0, 0], [.11, 0], [.12, .2], [.2, .36], [.46, .46], [.46, .55], [0, .55]], .13, x, 2.0, z, BEAM, turn=[0, -90 if s_ > 0 else 90, 0]))
-    return prop(parts)
+    for x in xs: parts += [b(.24, .22, z1 - z0, x, 2.53, mid, BEAM), b(.2, .02, z1 - z0, x, 2.512, mid, BEAM)]
+    for a, c in between:
+        parts += [b(c - a - .24, .13, .11, (a + c) / 2, 2.62, z, BEAM) for z in along]
+        if c - a > 1.2: parts.append(b(.09, .08, z1 - z0, (a + c) / 2, 2.67, mid, BEAM))
+    return prop(parts, merge=True)
 
 
-# Knees stand out from the wall along +x of the prism, so they are turned to run along z.
 PROPS["moby_cabin_beams_cabin"] = beams([-1.95], -2.92, 3.88)
-PROPS["moby_cabin_beams_cabin_long"] = beams([1.25, -.35], -5.88, 3.88, (False, True))
-PROPS["moby_cabin_beams_stern"] = beams([0, 1.4], -4.88, 4.88)
-PROPS["moby_cabin_beams_mess"] = beams([-2.45, -.2, 1.75, 2.95], -4.88, 4.88)
-PROPS["moby_cabin_beams_rooms"] = prop([b(.17, .16, 3.6, x, 2.59, 0, BEAM) for x in (-6.2, -4.9, -3.6, -2.4, -.7, .9, 2.2, 3.6, 5.0, 6.3)])
+PROPS["moby_cabin_beams_cabin_long"] = beams([1.25, -.35], -5.88, 3.88, (-4.6, -3.2, 1.9, 3.0), [(-.35, 1.25)])
+PROPS["moby_cabin_beams_stern"] = beams([0, 1.4], -4.88, 4.88, (-1.0, .5, 2.6, 4.0), [(0, 1.4)])
+PROPS["moby_cabin_beams_mess"] = beams([-2.45, -.2, 1.75, 2.95], -4.88, 4.88, (-3.4, 1.9, 3.4), [(-2.45, -.2), (-.2, 1.75), (1.75, 2.95)])
+PROPS["moby_cabin_beams_rooms"] = prop([b(.2, .19, 3.6, x, 2.56, 0, BEAM) for x in (-6.2, -4.9, -3.6, -2.4, -.7, .9, 2.2, 3.6, 5.0, 6.3)], merge=True)
+
+# --- Gear slung and stowed about the mess
+def slung(): # Spare lances and boathooks under the beams
+    out = [tube([[x, .13, -.3], [x, 0, -.27], [x, -.03, 0], [x, 0, .27], [x, .13, .3]], .012, ROPE) for x in (-2.0, 0, 1.6)]
+    for i, (z, r) in enumerate(((-.2, .02), (-.1, .018), (.02, .021), (.13, .018), (.22, .02))):
+        out.append(cyl(2 * r, 4.3, -.1 + .06 * (i % 3), -2.15 + r, z, OAK if i % 2 else PINE, turn=[0, 0, 90]))
+        out += [lathe([[r * 1.2, 0], [.008, .22], [.006, .7], [.022, .74], [.014, .82], [0, .9]], 1.98 + .06 * (i % 3), 0 + r, z, "#7d8082 r0.4 m0.8", sides=8, turn=[0, 0, -90])] if i < 4 else []
+    return prop(out, merge=True)
+
+
+PROPS["moby_cabin_slung"] = slung()
+PROPS["moby_cabin_stores_hung"] = prop([*[cyl(.016, .1, x, -.06, 0, IRON) for x in (-.42, -.2, .3)], *[tube([[x, .02, 0], [x, -.12, 0]], .006, ROPE) for x in (-.42, -.2, .3)]], models=[model("food_onion_braid", -.42, -.1, 0, 20), model("food_onion_braid", -.2, -.1, .02, 160, .85), model("food_ham", .3, -.1, 0, 40)], merge=True)
+PROPS["moby_cabin_harness_cask"] = prop([lathe([[.34, 0], [.33, .3], [.29, .62], [.27, .8], [.24, .8], [.23, .7]], 0, 0, 0, TIMBER_LOOSE, sides=22), *[lathe([[k, 0], [k + .012, .002], [k + .01, .045], [k - .002, .047]], 0, y, 0, "#8a7038 r0.45 m0.8", sides=22) for y, k in ((.06, .337), (.4, .318), (.7, .28))], cyl(.52, .035, 0, .79, 0, BEAM_LOOSE), b(.09, .03, .34, 0, .825, 0, BEAM_LOOSE, r=.008), hit(.58, .82, .58, 0, 0, 0)], script="moby/cabin_look")
+PROPS["moby_cabin_mess_oilskins"] = prop([b(1.5, .09, .03, 0, 1.72, .07, BEAM), *[cyl(.022, .1, x, 1.72, .12, BEAM, turn=[70, 0, 0]) for x in (-.55, -.05, .45)]], script="moby/cabin_look", merge=True,
+    models=[model("moby_oilskins", -.55, 1.735, .13, 5, only=["Ochre"]), model("moby_oilskins", -.05, 1.735, .13, -4, only=["Yellow"]), model("moby_oilskins", .45, 1.79, .12, only=["Hat"]), model("moby_shoes", .42, 0, .24, -14, only=["TallBoots"])])
 
 
 # --- The stern: transom lockers with tooled cushions, pilasters and a carved cove
 def transom():
     L, parts = 6.76, []
-    parts += [s(L, .4, .6, 0, 0, .3, WHITE), b(L, .05, .66, 0, .39, .33, MAHOGANY, r=.012), b(L, .1, .02, 0, 0, .605, MAHOGANY)]
+    parts += [s(L, .4, .6, 0, 0, .3, WORN), b(L, .05, .66, 0, .39, .33, MAHOGANY, r=.012), b(L, .1, .02, 0, 0, .605, MAHOGANY)]
     parts.append(b(L, .36, .03, 0, .48, .015, "#2a120e r0.6"))
     for i in range(5):
         x = (i - 2) * L / 5
         parts += [b(L / 5 - .02, .13, .6, x, .435, .34, CUSHION, r=.045), b(L / 5 - .04, .34, .13, x, .5, .075, CUSHION, r=.05, turn=[-9, 0, 0])]
         if i != 2:
-            parts += [b(1.0, .24, .02, x, .1, .605, WHITE, r=.008), b(.05, .02, .02, x, .27, .625, GOLD, r=.006)]
+            parts += [b(1.0, .24, .02, x, .1, .605, WORN, r=.008), b(.05, .02, .02, x, .27, .625, GOLD, r=.006)]
     for i in range(5):
         x = [3.32, 1.48, -.52, -2.52, -3.32][i] # Between the windows
         w = .3 if 0 < i < 4 else .12
-        parts += [b(w, 1.7, .07, x, .84, .035, WHITE, r=.01), b(w + .05, .07, .1, x, 2.13, .05, WHITE, r=.015), b(w + .05, .06, .1, x, .82, .05, WHITE, r=.015)]
+        parts += [b(w, 1.7, .07, x, .84, .035, WORN, r=.01), b(w + .05, .07, .1, x, 2.13, .05, WORN, r=.015), b(w + .05, .06, .1, x, .82, .05, WORN, r=.015)]
         if 0 < i < 4: # A sperm whale's tooth inlaid in each, and a carved rope
             parts += [b(.14, 1.1, .02, x, .96, .07, MAHOGANY, r=.008), lathe([[0, 0], [.022, .03], [.03, .1], [.026, .17], [.012, .24], [0, .27]], x, 1.4, .085, BONE, sides=10)]
-    parts += [b(L, .1, .13, 0, 2.2, .065, WHITE, r=.02), b(L, .16, .06, 0, 2.3, .03, WHITE), tube([[-L / 2 + .02, 0, 0], [L / 2 - .02, 0, 0]], .022, MAHOGANY, 0, 2.38, .07), b(L, .05, .2, 0, .8, .1, MAHOGANY, r=.012)]
+    parts += [b(L, .1, .13, 0, 2.2, .065, WORN, r=.02), b(L, .16, .06, 0, 2.3, .03, WORN), tube([[-L / 2 + .02, 0, 0], [L / 2 - .02, 0, 0]], .022, MAHOGANY, 0, 2.38, .07), b(L, .05, .2, 0, .8, .1, MAHOGANY, r=.012)]
     # What is left lying: a folded coat, a slouched hat, a rolled chart
     parts += [cyl(.05, .7, 2.6, .24, .4, PAPER, turn=[0, 0, 90]), cyl(.046, .62, 2.55, .3, .46, "#cbb98d r0.95", turn=[0, 8, 90])]
     return prop(parts, models=[model("moby_clothes", -2.6, .555, .36, 12, only=["Coat"]), model("moby_hats", -2.55, .685, .36, 40, only=["Slouched"])], seats=[{"at": [rn((i - 2) * L / 5), .565, .38], "size": [1.4, .95, .62]} for i in range(5)])
@@ -223,9 +253,9 @@ def bunk(L, D, cover, wall, lee=.16):
     return p
 
 
-PROPS["moby_cabin_bunk_starbuck"] = prop(bunk(1.9, .78, BLANKET, WHITE), script="moby/cabin_bunk")
-PROPS["moby_cabin_bunk_stubb"] = prop(bunk(1.9, .78, "#6b3a2c r0.95", WHITE) + [b(.5, .06, .3, .5, .575, .06, "#8a6a3c r0.95", r=.028, turn=[0, 22, 4]), b(.34, .05, .26, .28, .58, -.12, "#3f4a44 r0.95", r=.024, turn=[0, -31, -5])], script="moby/cabin_bunk")
-PROPS["moby_cabin_bunk_flask"] = prop(bunk(1.62, .72, "#575238 r0.95", WHITE) + [b(.02 + .012 * (i % 3), .008, .014, -.3 + .062 * i, .588, .12 + .06 * math.sin(i * 2.1), "#b99a68 r0.95", turn=[0, i * 50, 0]) for i in range(12)], script="moby/cabin_bunk")
+PROPS["moby_cabin_bunk_starbuck"] = prop(bunk(1.9, .78, BLANKET, WORN), script="moby/cabin_bunk")
+PROPS["moby_cabin_bunk_stubb"] = prop(bunk(1.9, .78, "#6b3a2c r0.95", WORN) + [b(.5, .06, .3, .5, .575, .06, "#8a6a3c r0.95", r=.028, turn=[0, 22, 4]), b(.34, .05, .26, .28, .58, -.12, "#3f4a44 r0.95", r=.024, turn=[0, -31, -5])], script="moby/cabin_bunk")
+PROPS["moby_cabin_bunk_flask"] = prop(bunk(1.62, .72, "#575238 r0.95", WORN) + [b(.02 + .012 * (i % 3), .008, .014, -.3 + .062 * i, .588, .12 + .06 * math.sin(i * 2.1), "#b99a68 r0.95", turn=[0, i * 50, 0]) for i in range(12)], script="moby/cabin_bunk")
 PROPS["moby_cabin_desk"] = prop([
     s(.95, .035, .5, 0, .72, .25, MAHOGANY, r=.008), *[turned_leg(.72, x, z, MAHOGANY, .03) for x in (-.42, .42) for z in (.06, .44)], b(.86, .1, .42, 0, .62, .25, MAHOGANY), hit(.92, .72, .46, 0, 0, .25), b(.95, .2, .02, 0, .755, .012, MAHOGANY), b(.95, .018, .13, 0, .94, .07, MAHOGANY), *books(-.4, .02, .958, .07, 7, .12, .19),
     b(.09, .012, .06, .33, .755, .14, EBONY, r=.004), lathe([[0, 0], [.03, 0], [.034, .008], [.022, .04], [0, .036]], .33, .767, .14, PEWTER, sides=12), tube([[0, 0, 0], [.03, .09, -.01], [.07, .17, -.02]], .002, "#ddd5c0 r0.8", .33, .79, .14),
@@ -236,13 +266,13 @@ PROPS["moby_cabin_boys_drawing"] = prop([b(.24, .19, .012, 0, 1.36, .008, BEAM_L
     prism([[-.02, 0], [.02, 0], [.014, -.008 + .016], [-.014, .008]], .001, -.066, 1.44, .018, INK), b(.002, .022, .001, -.066, 1.448, .018, INK), prism([[0, 0], [.013, .003], [0, .02]], .001, -.064, 1.45, .018, "#c9c2ae r0.9")], script="moby/cabin_look")
 PROPS["moby_cabin_stubbs_rack"] = prop([b(1.04, .28, .02, 0, 1.17, .01, "#b5ad98 r0.7", r=.008), b(1.04, .022, .1, 0, 1.285, .06, BEAM_LOOSE, r=.006), b(1.04, .03, .05, 0, 1.17, .035, BEAM_LOOSE), b(.05, .06, .05, .6, 1.27, .05, "#3a2418 r0.6", r=.01)], script="moby/cabin_pipes")
 PROPS["moby_cabin_nightcap"] = prop([b(.06, .1, .02, 0, 1.62, .01, BEAM_LOOSE, r=.006), cyl(.018, .09, 0, 1.6, .06, BEAM_LOOSE, turn=[70, 0, 0])], script="moby/cabin_look", models=[model("moby_nightcap", 0, 1.665, .045)])
-PROPS["moby_cabin_locker"] = prop([s(.6, .03, .4, 0, .82, .2, BEAM_LOOSE, r=.008), b(.58, .82, .02, 0, 0, .012, WHITE), b(.025, .82, .38, -.28, 0, .2, WHITE), b(.025, .82, .38, .28, 0, .2, WHITE), b(.56, .12, .37, 0, 0, .2, WHITE), b(.56, .02, .37, 0, .5, .2, WHITE), hit(.6, .84, .4, 0, 0, .2),
+PROPS["moby_cabin_locker"] = prop([s(.6, .03, .4, 0, .82, .2, BEAM_LOOSE, r=.008), b(.58, .82, .02, 0, 0, .012, WORN), b(.025, .82, .38, -.28, 0, .2, WORN), b(.025, .82, .38, .28, 0, .2, WORN), b(.56, .12, .37, 0, 0, .2, WORN), b(.56, .02, .37, 0, .5, .2, WORN), hit(.6, .84, .4, 0, 0, .2),
     lathe([[0, 0], [.04, 0], [.043, .01], [.038, .1], [.035, .1], [.036, .015], [0, .012]], .12, .85, .16, PEWTER, sides=14), b(.16, .03, .11, -.1, .85, .18, "#5b4630 r0.8", r=.004, turn=[0, 15, 0]), cyl(.08, .16, .1, .14, .2, "#2c4034 r0.12"), b(.2, .12, .2, -.12, .13, .2, "#3a2418 r0.6", r=.02)], models=[model("moby_clothes", 0, .52, .2, only=["Red"])])
-PROPS["moby_cabin_flasks_drawers"] = prop([s(.66, .04, .4, 0, .78, .2, BEAM_LOOSE, r=.008), b(.64, .78, .02, 0, 0, .012, WHITE), b(.03, .78, .38, -.305, 0, .2, WHITE), b(.03, .78, .38, .305, 0, .2, WHITE), b(.62, .5, .37, 0, 0, .2, WHITE), hit(.66, .8, .4, 0, 0, .2), b(.56, .02, .3, 0, .55, .2, WHITE),
+PROPS["moby_cabin_flasks_drawers"] = prop([s(.66, .04, .4, 0, .78, .2, BEAM_LOOSE, r=.008), b(.64, .78, .02, 0, 0, .012, WORN), b(.03, .78, .38, -.305, 0, .2, WORN), b(.03, .78, .38, .305, 0, .2, WORN), b(.62, .5, .37, 0, 0, .2, WORN), hit(.66, .8, .4, 0, 0, .2), b(.56, .02, .3, 0, .55, .2, WORN),
     lathe([[0, 0], [.045, 0], [.055, .02], [.05, .022], [0, .012]], -.06, .82, .22, "#cfc7b2 r0.3"), *[b(.012 + .008 * (i % 3), .006, .01, -.12 + .035 * i, .82, .1 + .03 * (i % 4), "#b99a68 r0.95", turn=[0, i * 40, 0]) for i in range(9)], cyl(.026, .19, .17, .75, .2, BONE, turn=[90, 30, 0])])
 PROPS["moby_cabin_shoes"] = prop([], models=[model("moby_shoes", only=["Kicked"])])
 PROPS["moby_cabin_medicine_chest"] = prop([
-    s(.72, .86, .42, 0, 0, 0, WHITE, r=.008), b(.76, .035, .46, 0, .86, 0, BEAM_LOOSE, r=.008), *[b(.32, .6, .015, x, .13, .212, WHITE, r=.006) for x in (-.175, .175)], *[cyl(.022, .02, x, .45, .225, GOLD, turn=[90, 0, 0]) for x in (-.04, .04)],
+    s(.72, .86, .42, 0, 0, 0, WORN, r=.008), b(.76, .035, .46, 0, .86, 0, BEAM_LOOSE, r=.008), *[b(.32, .6, .015, x, .13, .212, WORN, r=.006) for x in (-.175, .175)], *[cyl(.022, .02, x, .45, .225, GOLD, turn=[90, 0, 0]) for x in (-.04, .04)],
     b(.62, .008, .32, 0, .895, 0, MAHOGANY), b(.62, .13, .018, 0, .895, -.155, MAHOGANY), b(.62, .07, .018, 0, .895, .155, MAHOGANY), b(.018, .13, .32, -.305, .895, 0, MAHOGANY), b(.018, .13, .32, .305, .895, 0, MAHOGANY), b(.58, .05, .12, 0, .903, -.085, "#3b2a3c r0.95"),
     b(.62, .3, .025, 0, 1.02, -.19, MAHOGANY, r=.008, turn=[-14, 0, 0]), b(.5, .2, .006, 0, 1.07, -.176, "#3b2a3c r0.95", turn=[-14, 0, 0]), hit(.72, 1.0, .42, 0, 0, 0)], script="moby/cabin_medicine")
 PROPS["moby_cabin_slop_shelf"] = prop([*[b(1.1, .03, .28, 0, y, .14, BEAM_LOOSE) for y in (1.3, 1.72)], *[b(.03, .5, .26, x, 1.26, .13, BEAM_LOOSE) for x in (-.54, .54)]],
@@ -251,7 +281,7 @@ PROPS["moby_cabin_slop_shelf"] = prop([*[b(1.1, .03, .28, 0, y, .14, BEAM_LOOSE)
 
 # --- The mess
 def mess_table():
-    p = [s(1.06, .045, 2.5, 0, .72, 0, MAHOGANY, r=.012), b(.88, .09, 2.3, 0, .63, 0, MAHOGANY), *[turned_leg(.63, x, z, MAHOGANY, .055) for x in (-.36, .36) for z in (-1.02, 0, 1.02)], *[cyl(.16, .014, x, 0, z, GOLD) for x in (-.36, .36) for z in (-1.02, 1.02)], b(1.0, .0015, .012, 0, .765, -1.2, BONE), b(1.0, .0015, .012, 0, .765, 1.2, BONE), b(.012, .0015, 2.4, .5, .765, 0, BONE), b(.012, .0015, 2.4, -.5, .765, 0, BONE), hit(.86, .74, 2.3, 0, 0, 0)]
+    p = [s(1.06, .045, 2.5, 0, .72, 0, TIMBER_LOOSE, r=.012), b(.88, .09, 2.3, 0, .63, 0, BEAM_LOOSE), *[turned_leg(.63, x, z, BEAM_LOOSE, .055) for x in (-.36, .36) for z in (-1.02, 0, 1.02)], *[cyl(.16, .014, x, 0, z, GOLD) for x in (-.36, .36) for z in (-1.02, 1.02)], b(1.0, .0015, .012, 0, .765, -1.2, BONE), b(1.0, .0015, .012, 0, .765, 1.2, BONE), b(.012, .0015, 2.4, .5, .765, 0, BONE), b(.012, .0015, 2.4, -.5, .765, 0, BONE), hit(.86, .74, 2.3, 0, 0, 0)]
     # The cutlery and the food are the script's
     plate = lambda x, z, m=PEWTER, k=1.0: lathe([[0, 0], [.08 * k, 0], [.095 * k, .007], [.1325 * k, .0135], [.1335 * k, .0165], [.131 * k, .018], [.127 * k, .0165], [.097 * k, .0105], [.086 * k, .0045], [0, .0045]], x, .765, z, m, sides=28)
     p += [plate(0, -.98, "#a5a7a8 r0.3 m0.9", 1.1), plate(-.36, -.62), plate(.36, -.62), plate(0, .98, PEWTER, .85), plate(-.36, .5, TIMBER_LOOSE), plate(.36, .5, TIMBER_LOOSE), plate(-.3, 1.02, TIMBER_LOOSE, .9)]
@@ -278,10 +308,10 @@ PROPS["moby_cabin_mizzenmast"] = prop([s(.4, 2.75, .4, 0, 0, 0, "none"), cyl(.46
     *[tube([[.236 * math.cos(a * .5), .0 + a * .0035, .236 * math.sin(a * .5)] for a in range(76)], .011, ROPE, 0, 1.0, 0, sides=6)]])
 PROPS["moby_cabin_bell"] = prop([], script="moby/cabin_bell")
 PROPS["moby_cabin_skylight"] = prop([ # Over the table, so a sailor on deck could get a peep at Flask
-    *[b(1.5, .16, .06, 0, 2.58, z, WHITE, r=.01) for z in (-.95, .95)], *[b(.06, .16, 1.9, x, 2.58, 0, WHITE, r=.01) for x in (-.74, .74)], b(1.42, .01, 1.84, 0, 2.735, 0, "#5d7894 g0.55"), *[b(.03, .05, 1.84, x, 2.68, 0, WHITE) for x in (-.36, 0, .36)], *[b(1.42, .05, .03, 0, 2.68, z, WHITE) for z in (-.31, .31)],
+    *[b(1.5, .16, .06, 0, 2.58, z, WORN, r=.01) for z in (-.95, .95)], *[b(.06, .16, 1.9, x, 2.58, 0, WORN, r=.01) for x in (-.74, .74)], b(1.42, .01, 1.84, 0, 2.735, 0, "#5d7894 g0.55"), *[b(.03, .05, 1.84, x, 2.68, 0, WORN) for x in (-.36, 0, .36)], *[b(1.42, .05, .03, 0, 2.68, z, WORN) for z in (-.31, .31)],
     *[b(w, .02, d, x, 2.72, z, "#a9b7c4 r0.95 g0.35", r=.008) for x, z, w, d in ((-.54, -.62, .3, .5), (-.18, -.7, .3, .34), (.54, .6, .3, .56), (.18, .74, .3, .28), (-.54, .7, .3, .3), (.54, -.76, .3, .22))]])
 PROPS["moby_cabin_sideboard"] = prop([
-    s(1.5, .04, .44, 0, .86, .22, MAHOGANY, r=.01), b(1.46, .86, .4, 0, 0, .21, WHITE, r=.006), *[b(.44, .56, .015, x, .1, .415, WHITE, r=.006) for x in (-.48, 0, .48)], *[cyl(.022, .02, x, .4, .43, GOLD, turn=[90, 0, 0]) for x in (-.3, .18, .66)], *[b(1.5, .025, .16, 0, y, .08, MAHOGANY) for y in (1.3, 1.62)], *[b(.03, .85, .16, x, .9, .08, MAHOGANY) for x in (-.735, .735)], *[b(1.46, .02, .01, 0, y, .155, GOLD) for y in (1.37, 1.69)], hit(1.5, .88, .44, 0, 0, .22),
+    s(1.5, .04, .44, 0, .86, .22, MAHOGANY, r=.01), b(1.46, .86, .4, 0, 0, .21, WORN, r=.006), *[b(.44, .56, .015, x, .1, .415, WORN, r=.006) for x in (-.48, 0, .48)], *[cyl(.022, .02, x, .4, .43, GOLD, turn=[90, 0, 0]) for x in (-.3, .18, .66)], *[b(1.5, .025, .16, 0, y, .08, MAHOGANY) for y in (1.3, 1.62)], *[b(.03, .85, .16, x, .9, .08, MAHOGANY) for x in (-.735, .735)], *[b(1.46, .02, .01, 0, y, .155, GOLD) for y in (1.37, 1.69)], hit(1.5, .88, .44, 0, 0, .22),
     *[lathe([[0, 0], [.09, .002], [.125, .012], [.126, .016], [.09, .008], [0, .008]], -.56 + .28 * i, y, .06, PEWTER, sides=18, turn=[78, 0, 0]) for i in range(5) for y in (1.425, 1.745)],
     lathe([[0, 0], [.075, 0], [.1, .05], [.1, .16], [.06, .22], [.055, .28], [.07, .3], [.06, .29], [.045, .23], [0, .2]], -.5, .9, .24, PEWTER, sides=18), tube([[.09, .06, 0], [.15, .1, 0], [.14, .22, 0], [.06, .26, 0]], .01, PEWTER, -.5, .9, .24), *[lathe([[0, 0], [.04, 0], [.043, .01], [.038, .1], [.035, .1], [.036, .015], [0, .012]], -.22 + .1 * i, .9, .2 + .04 * (i % 2), PEWTER, sides=12) for i in range(4)],
     b(.34, .05, .26, .5, .9, .22, TIMBER_LOOSE, r=.01), b(.02, .004, .2, .64, .952, .24, STEEL, turn=[0, 12, 0])], models=[model("food_loaf", .47, .95, .22, 12, .72)], script="moby/cabin_look")
@@ -301,9 +331,9 @@ PROPS["moby_cabin_pegs"] = prop([b(1.2, .1, .025, 0, 1.7, .012, MAHOGANY, r=.008
 
 # --- The pantry
 PROPS["moby_cabin_crockery"] = prop([b(1.24, .05, .025, 0, 1.94, .012, BEAM_LOOSE), b(1.24, .05, .025, 0, 1.64, .012, BEAM_LOOSE)], script="moby/cabin_crockery")
-PROPS["moby_cabin_sink"] = prop([s(1.1, .04, .5, 0, .86, 0, TIMBER_LOOSE, r=.01), b(1.06, .84, .02, 0, 0, .22, WHITE), b(1.06, .84, .02, 0, 0, -.22, WHITE), b(.02, .84, .44, .52, 0, 0, WHITE), b(.02, .84, .44, -.52, 0, 0, WHITE), *[b(.46, .6, .015, x, .1, .235, WHITE, r=.006) for x in (-.26, .26)], *[cyl(.022, .02, x, .42, .25, GOLD, turn=[90, 0, 0]) for x in (-.06, .06)],
+PROPS["moby_cabin_sink"] = prop([s(1.1, .04, .5, 0, .86, 0, TIMBER_LOOSE, r=.01), b(1.06, .84, .02, 0, 0, .22, WORN), b(1.06, .84, .02, 0, 0, -.22, WORN), b(.02, .84, .44, .52, 0, 0, WORN), b(.02, .84, .44, -.52, 0, 0, WORN), *[b(.46, .6, .015, x, .1, .235, WORN, r=.006) for x in (-.26, .26)], *[cyl(.022, .02, x, .42, .25, GOLD, turn=[90, 0, 0]) for x in (-.06, .06)],
     b(.52, .012, .34, 0, .898, .04, LEAD), *[b(.54, .05, .02, 0, .89, z, LEAD, r=.008) for z in (-.13, .21)], *[b(.02, .05, .34, x, .89, .04, LEAD, r=.008) for x in (-.26, .26)], cyl(.04, .006, .05, .908, .1, EBONY), hit(1.1, .9, .48, 0, 0, 0), b(.12, .03, .08, .42, .9, .12, "#cfc6a8 r0.6", r=.012), lathe([[0, 0], [.03, 0], [.035, .05], [.02, .1], [0, .1]], -.42, .9, .1, "#6d5a46 r0.6", sides=12)], script="moby/cabin_pump")
-PROPS["moby_cabin_counter"] = prop([s(1.5, .04, .46, 0, .92, .23, TIMBER_LOOSE, r=.01), b(1.46, .92, .02, 0, 0, .012, WHITE), *[b(.025, .92, .42, x, 0, .22, WHITE) for x in (-.73, 0, .73)], b(1.46, .1, .42, 0, 0, .22, WHITE), b(1.46, .02, .4, 0, .5, .22, WHITE), hit(1.5, .94, .46, 0, 0, .23),
+PROPS["moby_cabin_counter"] = prop([s(1.5, .04, .46, 0, .92, .23, TIMBER_LOOSE, r=.01), b(1.46, .92, .02, 0, 0, .012, WORN), *[b(.025, .92, .42, x, 0, .22, WORN) for x in (-.73, 0, .73)], b(1.46, .1, .42, 0, 0, .22, WORN), b(1.46, .02, .4, 0, .5, .22, WORN), hit(1.5, .94, .46, 0, 0, .23),
     b(.42, .11, .26, -.4, .96, .24, "#6e4a2c r0.7", r=.006), b(.36, .005, .2, -.4, 1.045, .24, "#6e4a2c r0.7"), lathe([[0, 0], [.09, 0], [.1, .02], [.1, .16], [.085, .18], [.09, .2], [.1, .2], [.1, .215], [.02, .225], [.02, .245], [0, .25]], .12, .96, .22, "#a8987a r0.6", sides=18), lathe([[0, 0], [.07, 0], [.08, .02], [.08, .14], [.05, .17], [.05, .2], [0, .2]], .34, .96, .2, "#6d5a46 r0.5", sides=16), b(.24, .025, .17, .6, .96, .24, BEAM_LOOSE, r=.005), b(.022, .003, .22, .6, .987, .23, STEEL, turn=[0, 30, 0]),
     *[lathe([[0, 0], [.11, .003], [.14, .02], [.13, .022], [0, .012]], -.36, .52 + .018 * i, .2, "#c9c2ae r0.3", sides=16) for i in range(6)], *[cyl(.1, .15, .2 + .22 * i, .12, .2, ("#5d6266 r0.7 m0.4", "#6e4a2c r0.7", "#5d6266 r0.7 m0.4")[i]) for i in range(3)], *[b(.2, .14, .2, -.55 + .24 * i, .1, .2, "#8a7a52 r0.95", r=.05) for i in range(3)]], script="moby/cabin_bread")
 PROPS["moby_cabin_cupboard_door"] = prop([], script="moby/cabin_opens")
@@ -324,22 +354,23 @@ def opens(id, kind, x, z, yaw, style, size, at, title, lines=(), y=None, **k):
 
 def place():
     walls = [
-        wall("cabin_state_south", [-20, 8.0], [-16.4, 8.0], WHITE, thickness=.08, height=HIGH),
-        wall("cabin_state_east", [-16.4, 5], [-16.4, 8.04], WHITE, [gap("cabin_state_way", 1.42, .95, 2.05)], thickness=.08, height=HIGH),
-        wall("cabin_starbuck_wall", [-16.9, 1.3], [-16.9, 5], WHITE, [gap("cabin_starbuck_way", 3.1, .95, 2.05)], thickness=.08, height=HIGH),
-        wall("cabin_mates_wall", [-16.9, 3.85], [-11.7, 3.85], WHITE, [gap("cabin_stubb_way", 2.35, .95, 2.05), gap("cabin_flask_way", 4.55, .75, 2.05)], thickness=.08, height=HIGH),
-        wall("cabin_stubb_wall", [-13.9, 1.3], [-13.9, 3.85], WHITE, thickness=.08, height=HIGH), wall("cabin_flask_wall", [-11.7, 1.3], [-11.7, 3.89], WHITE, thickness=.08, height=HIGH),
-        wall("cabin_slop_wall", [-8.6, 1.3], [-8.6, 2.2], WHITE, thickness=.08, height=HIGH),
-        wall("cabin_pantry_south", [-12.5, 7.9], [-9.86, 7.9], WHITE, thickness=.08, height=HIGH), wall("cabin_pantry_east", [-9.9, 5], [-9.9, 7.9], WHITE, [gap("cabin_pantry_way", 2.15, .95, 2.05)], thickness=.08, height=HIGH),
+        wall("cabin_state_south", [-20, 8.0], [-16.4, 8.0], BOARD, thickness=.08, height=HIGH),
+        wall("cabin_state_east", [-16.4, 5], [-16.4, 8.04], BOARD, [gap("cabin_state_way", 1.42, .95, 2.05)], thickness=.08, height=HIGH),
+        wall("cabin_starbuck_wall", [-16.9, 1.3], [-16.9, 5], BOARD, [gap("cabin_starbuck_way", 3.1, .95, 2.05)], thickness=.08, height=HIGH),
+        wall("cabin_mates_wall", [-16.9, 3.85], [-11.7, 3.85], BOARD, [gap("cabin_stubb_way", 2.35, .95, 2.05), gap("cabin_flask_way", 4.55, .75, 2.05)], thickness=.08, height=HIGH),
+        wall("cabin_stubb_wall", [-13.9, 1.3], [-13.9, 3.85], BOARD, thickness=.08, height=HIGH), wall("cabin_flask_wall", [-11.7, 1.3], [-11.7, 3.89], BOARD, thickness=.08, height=HIGH),
+        wall("cabin_slop_wall", [-8.6, 1.3], [-8.6, 2.2], BOARD, thickness=.08, height=HIGH),
+        wall("cabin_pantry_south", [-12.5, 7.9], [-9.86, 7.9], BOARD, thickness=.08, height=HIGH), wall("cabin_pantry_east", [-9.9, 5], [-9.9, 7.9], BOARD, [gap("cabin_pantry_way", 2.15, .95, 2.05)], thickness=.08, height=HIGH),
     ]
     props = [
         # Overhead and around
         P("cabin_beams", "moby_cabin_beams_cabin", -15.0, 11.0), P("cabin_beams_long", "moby_cabin_beams_cabin_long", -15.0, 11.0), P("cabin_beams_stern", "moby_cabin_beams_stern", -19.0, 10.0), P("cabin_beams_mess", "moby_cabin_beams_mess", -9.25, 10.0), P("cabin_beams_rooms", "moby_cabin_beams_rooms", -13.0, 3.15),
-        P("cabin_panel_east", "moby_cabin_panel_east", -12.6, 10.0, -90), P("cabin_panel_south", "moby_cabin_panel_south", -16.2, 14.85, 180), P("cabin_panel_north", "moby_cabin_panel_north", -14.5, 5.1), P("cabin_panel_state", "moby_cabin_panel_state", -18.1, 8.04),
-        P("cabin_panel_state_inside", "moby_cabin_panel_state_inside", -18.12, 7.96, 180), P("cabin_panel_mess_east", "moby_cabin_panel_mess_east", -6.1, 10.0, -90), P("cabin_panel_mess_west", "moby_cabin_panel_mess_west", -12.4, 11.4, 90), P("cabin_panel_mess_south", "moby_cabin_panel_mess_south", -9.25, 14.85, 180), P("cabin_panel_mess_north", "moby_cabin_panel_mess_north", -7.98, 5.1), P("cabin_panel_pantry", "moby_cabin_panel_pantry", -11.15, 7.94),
+        P("cabin_panel_east", "moby_cabin_panel_east", -12.6, 10.0, -90), P("cabin_panel_north", "moby_cabin_panel_north", -14.5, 5.1), P("cabin_panel_state", "moby_cabin_panel_state", -18.1, 8.04), P("cabin_panel_mess_east", "moby_cabin_panel_mess_east", -6.1, 10.0, -90),
+        P("cabin_panel_mess_west", "moby_cabin_panel_mess_west", -12.4, 11.4, 90), P("cabin_panel_mess_north", "moby_cabin_panel_mess_north", -7.98, 5.1), P("cabin_panel_pantry", "moby_cabin_panel_pantry", -11.15, 7.94),
+        P("cabin_side_cabin", "moby_cabin_side_cabin", -16.2, 14), P("cabin_side_mess", "moby_cabin_side_mess", -9.25, 14), P("cabin_side_rooms", "moby_cabin_side_rooms", -13, 2),
         # The stern
         P("cabin_transom", "moby_cabin_transom", -19.85, 11.48, 90), *[P(f"cabin_window_{i + 1}", "moby_cabin_stern_window", -19.83, 7.0 + 2 * i, 90) for i in range(4)], P("cabin_white", "moby_cabin_white", -19.8, 11.0, -90),
-        opens("cabin_transom_locker", "moby_cabin_transom_locker", -19.25, 11.48, 90, "door", (1.1, .26, .02), (-.55, .22, .02), "transom locker", ["Three more rolls of charts, for the other oceans.", "“… a large wrinkled roll of yellowish sea charts …” The rest of the locker holds candle ends."], material=WHITE_LOOSE, trim=GOLD, angle=100),
+        opens("cabin_transom_locker", "moby_cabin_transom_locker", -19.25, 11.48, 90, "door", (1.1, .26, .02), (-.55, .22, .02), "transom locker", ["Three more rolls of charts, for the other oceans.", "“… a large wrinkled roll of yellowish sea charts …” The rest of the locker holds candle ends."], material=WORN, trim=GOLD, angle=100),
         # Table, log and what hangs over them
         P("cabin_floorcloth", "moby_cabin_floorcloth", -16.0, 11.0), P("cabin_chart_table", "moby_cabin_chart_table", -16.75, 11.0, 90), P("cabin_chair", "moby_cabin_chair", -15.55, 11.0, -90), P("cabin_lamp", "moby_cabin_lamp", -16.95, 11.0), P("cabin_telltale", "moby_cabin_telltale", -15.35, 11.0),
         P("cabin_log", "moby_cabin_log_desk", -17.75, 14.49, 180), P("cabin_quadrant", "moby_cabin_quadrant_shelf", -18.78, 14.85, 180, deck=[-.45, 0, 1.5], window=[.17, 1.42, 1.85], beyond=[12, 1.42, 1.85]), P("cabin_stool", "moby_cabin_stool", -17.45, 13.2, 0),
@@ -366,11 +397,11 @@ def place():
         # Stubb
         P("cabin_stubb_door", "moby_cabin_blind_door", -14.55, 3.85, 180, width=.95, one_way=True), P("cabin_stubb_bunk", "moby_cabin_bunk_stubb", -15.87, 1.81, 0, top=.62, size=[1.9, .78], settling="The blanket smells of pipe smoke.", pyramid=True, spoken=["dream_1", "dream_2", "dream_3"]),
         P("cabin_stubb_rack", "moby_cabin_stubbs_rack", -15.9, 1.4), look("cabin_nightcap", "moby_cabin_nightcap", -16.86, 3.15, 90, "Look at the nightcap", ["A nightcap from Aunt Charity, his sister-in-law.", "The label says: “For Stubb.” There are small burns in the wool."], (.22, .36, .2), (0, 1.56, .1), "moby_cabin_cloth"),
-        P("cabin_stubb_locker", "moby_cabin_locker", -14.5, 1.4), opens("cabin_stubb_locker_door", "moby_cabin_cupboard_door", -14.5, 1.4, 0, "door", (.53, .68, .02), (-.265, .47, .4), "locker", ["Tobacco, a fiddle string, and a bottle marked “Snuff.”", "There is more tobacco at the back."], material=WHITE_LOOSE, trim=GOLD, louvers=True, opening="cupboard_open", closing="cupboard_close"),
+        P("cabin_stubb_locker", "moby_cabin_locker", -14.5, 1.4), opens("cabin_stubb_locker_door", "moby_cabin_cupboard_door", -14.5, 1.4, 0, "door", (.53, .68, .02), (-.265, .47, .4), "locker", ["Tobacco, a fiddle string, and a bottle marked “Snuff.”", "There is more tobacco at the back."], material=WORN, trim=GOLD, louvers=True, opening="cupboard_open", closing="cupboard_close"),
         P("cabin_stubb_lamp", "moby_cabin_wall_lamp", -13.94, 2.4, -90, flame=[0, 1.785, .13]),
         # Flask
         P("cabin_flask_curtain", "moby_cabin_curtain", -12.35, 3.85, 0, width=.75), P("cabin_flask_bunk", "moby_cabin_bunk_flask", -13.03, 1.78, 0, top=.62, size=[1.62, .72], settling="There are biscuit crumbs in the blanket.", dreams=["You dream of dinner, and wake before it is served.", "You dream of bread and butter."]),
-        P("cabin_flask_drawers", "moby_cabin_flasks_drawers", -13.86, 3.2, 90), opens("cabin_flask_drawer", "moby_cabin_cupboard_door", -13.86, 3.2, 90, "drawer", (.58, .2, .3), (0, .66, .4), "drawer", ["An empty butter dish.", "A shinbone, wrapped in a clean handkerchief.", "Forty-one biscuits."], material=WHITE_LOOSE, trim=GOLD, opening="moby_cabin_latch", closing="moby_cabin_latch"),
+        P("cabin_flask_drawers", "moby_cabin_flasks_drawers", -13.86, 3.2, 90), opens("cabin_flask_drawer", "moby_cabin_cupboard_door", -13.86, 3.2, 90, "drawer", (.58, .2, .3), (0, .66, .4), "drawer", ["An empty butter dish.", "A shinbone, wrapped in a clean handkerchief.", "Forty-one biscuits."], material=WORN, trim=GOLD, opening="moby_cabin_latch", closing="moby_cabin_latch"),
         P("cabin_flask_shoes", "moby_cabin_shoes", -12.75, 2.45, 20), doc("cabin_flask_account", "flask_dinners", -13.7, .825, 3.42, 95),
         # The mess
         P("cabin_mast", "moby_cabin_mizzenmast", -11.2, 9.4), P("cabin_bell", "moby_cabin_bell", -11.2, 9.62), P("cabin_mess_table", "moby_cabin_mess_table", -8.6, 9.9), P("cabin_skylight", "moby_cabin_skylight", -8.45, 9.9),
@@ -378,11 +409,15 @@ def place():
         look("cabin_beef", "moby_cabin_beef_cask", -10.4, 14.35, 180, "Stir the beef", ["Salt beef, in brine.", "The larger joints are at the bottom.", "The mark on the cask says it was packed eleven months ago."], (.5, .3, .5), (0, .75, 0), "moby_cabin_splash"),
         look("cabin_molasses", "moby_cabin_molasses", -11.05, 14.45, 180, "Look at the molasses", ["The cask leaks a little at the tap, as Captain Bildad thought."], (.4, .5, .4), (0, .28, .05), "moby_cabin_drops"),
         P("cabin_pegs", "moby_cabin_pegs", -11.9, 14.85, 180), P("cabin_mess_lamp_east", "moby_cabin_wall_lamp", -6.1, 9.0, -90, flame=[0, 1.785, .13]), P("cabin_mess_lamp_south", "moby_cabin_wall_lamp", -6.75, 14.85, 180, flame=[0, 1.785, .13]), P("cabin_mess_lamp_west", "moby_cabin_wall_lamp", -11.5, 7.94, 0, flame=[0, 1.785, .13]),
-        P("cabin_mess_chest", "moby_cabin_mess_seat", -6.45, 6.35, -90),
+        P("cabin_mess_chest", "moby_cabin_mess_seat", -6.45, 6.35, -90), P("cabin_slung", "moby_cabin_slung", -9.2, 12.9, 0, y=2.38), P("cabin_stores_hung", "moby_cabin_stores_hung", -10.75, 14.35, 0, y=2.56),
+        look("cabin_harness", "moby_cabin_harness_cask", -6.62, 7.75, -90, "Look at the harness cask", ["The day's beef soaks in here to take out the salt.", "The lid has a hasp, and the steward has the key."], (.6, .4, .6), (0, .75, 0), "moby_cabin_splash"),
+        look("cabin_mess_oilskins", "moby_cabin_mess_oilskins", -7.3, 5.1, 0, "Go through the pockets", ["A clasp knife and a heel of tobacco.", "Two walnuts."], (1.3, 1.0, .3), (0, 1.25, .15), "moby_cabin_cloth"),
+        P("cabin_mess_lantern_south", "moby_hold_lamp", -9.45, 12.4, 0, y=2.51, drop=.5, luck=.4), P("cabin_mess_lantern_north", "moby_hold_lamp", -7.5, 6.6, 20, y=2.51, drop=.5, luck=.8), P("cabin_lobby_lantern", "moby_hold_lamp", -10.8, 3.1, -14, y=2.55, drop=.5, luck=1.3),
+        opens("cabin_mess_steward_chest", "moby_cabin_chest_red", -12.13, 13.62, 90, "lid", (.82, .035, .44), (0, .41, -.22), "steward's chest", ["Aprons, a spare ladle, and a sermon he has copied out.", "A paper of gingerbread, half gone."]),
         # The pantry
         P("cabin_pantry_door", "moby_cabin_blind_door", -9.9, 7.15, 90, width=.95), P("cabin_crockery", "moby_cabin_crockery", -11.2, 5.1, 0), P("cabin_crockery_west", "moby_cabin_crockery", -12.4, 6.75, 90), P("cabin_sink", "moby_cabin_sink", -12.12, 6.75, 90), P("cabin_counter", "moby_cabin_counter", -11.0, 5.1, 0),
-        opens("cabin_counter_left", "moby_cabin_cupboard_door", -11.0, 5.1, 0, "door", (.7, .78, .02), (-.715, .5, .445), "cupboard", ["Plates, and some broken ones, with a pot of glue.", "Three sacks of flour."], material=WHITE_LOOSE, trim=GOLD, louvers=True, opening="cupboard_open", closing="cupboard_close"),
-        opens("cabin_counter_right", "moby_cabin_cupboard_door", -11.0, 5.1, 0, "door", (.7, .78, .02), (.715, .5, .445), "cupboard", ["Tins of coffee, tea and mustard."], material=WHITE_LOOSE, trim=GOLD, louvers=True, right=True, opening="cupboard_open", closing="cupboard_close"),
+        opens("cabin_counter_left", "moby_cabin_cupboard_door", -11.0, 5.1, 0, "door", (.7, .78, .02), (-.715, .5, .445), "cupboard", ["Plates, and some broken ones, with a pot of glue.", "Three sacks of flour."], material=WORN, trim=GOLD, louvers=True, opening="cupboard_open", closing="cupboard_close"),
+        opens("cabin_counter_right", "moby_cabin_cupboard_door", -11.0, 5.1, 0, "door", (.7, .78, .02), (.715, .5, .445), "cupboard", ["Tins of coffee, tea and mustard."], material=WORN, trim=GOLD, louvers=True, right=True, opening="cupboard_open", closing="cupboard_close"),
         P("cabin_breakages", "document", -9.945, 6.0, -90, y=1.5, text="moby_cabin/breakages", standing=True), P("cabin_pantry_lamp", "moby_cabin_wall_lamp", -12.0, 7.86, 180, flame=[0, 1.785, .13]),
     ]
     g = lambda id, x, z, y, e, r, c=OIL: Lt(id, x, z, y, (.2, .2), e, r, c, panel=False)
@@ -392,11 +427,13 @@ def place():
         g("cabin_glow_mess", -8.6, 9.0, 2.3, 1.0, 5.5), g("cabin_glow_mess_south", -8.6, 13.6, 2.0, .7, 4.5), g("cabin_sky", -8.45, 10.4, 2.5, .6, 4, DUSK), g("cabin_glow_mast", -11.3, 8.6, 1.95, .5, 3.6), g("cabin_glow_pantry", -11.4, 7.1, 2.0, .8, 3.4),
         g("cabin_glow_lobby", -10.2, 2.9, 2.0, .8, 4.5), g("cabin_glow_slop", -7.3, 2.6, 2.1, .7, 3.6), g("cabin_glow_passage", -13.6, 4.4, 2.0, .6, 3.6), g("cabin_glow_starbuck", -18.4, 3.6, 1.9, .9, 4), g("cabin_glow_stubb", -14.6, 2.6, 1.9, .8, 3.4), g("cabin_glow_flask", -12.6, 2.8, 1.9, .55, 3),
     ]
+    lights += [g("cabin_glow_mess_north", -7.5, 6.6, 2.0, .8, 4.5)]
+    lights = [{**l, "energy": rn(l["energy"] * 1.35)} for l in lights] # Dark boards give little back
     return {"walls": on(BELOW, *walls), "props": on(BELOW, *props), "lights": on(BELOW, *lights)}
 
 
-PROPS["moby_cabin_medicine_stand"] = prop([s(.5, .035, .42, 0, .865, 0, BEAM_LOOSE, r=.008), b(.46, .86, .38, 0, 0, 0, WHITE, r=.006), b(.36, .62, .015, 0, .12, .192, WHITE, r=.006), hit(.5, .88, .4, 0, 0, 0), lathe([[0, 0], [.03, 0], [.032, .01], [.028, .07], [.026, .07], [.027, .014], [0, .01]], .17, .9, -.1, "#a7b0a8 r0.1 a0.45", sides=12)])
-PROPS["moby_cabin_mess_seat"] = prop([s(1.2, .4, .42, 0, 0, .0, WHITE, r=.008), b(1.24, .04, .46, 0, .4, 0, MAHOGANY, r=.01), b(1.16, .07, .4, 0, .44, 0, CUSHION, r=.03), *[b(.5, .24, .015, x, .09, .215, WHITE, r=.006) for x in (-.29, .29)]], seats=[{"at": [x, .5, .02], "size": [.58, .9, .46]} for x in (-.29, .29)])
+PROPS["moby_cabin_medicine_stand"] = prop([s(.5, .035, .42, 0, .865, 0, BEAM_LOOSE, r=.008), b(.46, .86, .38, 0, 0, 0, WORN, r=.006), b(.36, .62, .015, 0, .12, .192, WORN, r=.006), hit(.5, .88, .4, 0, 0, 0), lathe([[0, 0], [.03, 0], [.032, .01], [.028, .07], [.026, .07], [.027, .014], [0, .01]], .17, .9, -.1, "#a7b0a8 r0.1 a0.45", sides=12)])
+PROPS["moby_cabin_mess_seat"] = prop([s(1.2, .4, .42, 0, 0, .0, WORN, r=.008), b(1.24, .04, .46, 0, .4, 0, MAHOGANY, r=.01), b(1.16, .07, .4, 0, .44, 0, CUSHION, r=.03), *[b(.5, .24, .015, x, .09, .215, WORN, r=.006) for x in (-.29, .29)]], seats=[{"at": [x, .5, .02], "size": [.58, .9, .46]} for x in (-.29, .29)])
 
 VIEWS = [
     {"name": "stern", "level": 54, "at": [-13.2, 1.67, 13.4], "yaw": 74, "pitch": -6}, {"name": "table", "level": 54, "at": [-14.2, 1.67, 9.2], "yaw": 128, "pitch": -18}, {"name": "cabin_east", "level": 54, "at": [-18.6, 1.67, 9.2], "yaw": -105, "pitch": -4},

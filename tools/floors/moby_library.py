@@ -2,9 +2,10 @@
 
 Scripts are in game/props/moby/library_*.gd. The numbers of the shelves are the same as in library_shelf.gd.
 """
+from made_things import COVERS, standing_book
 from moby_kit import *
 
-WOOD, DARK, CREAM = "moby_beam", "#3a281b r0.6", "#cfc6b0 r0.6"
+WOOD, DARK, LINING = "moby_beam", "#3a281b r0.6", "#4b3524 r0.55" # LINING is the joinery along the walls
 PROPS = {}
 
 
@@ -83,9 +84,8 @@ add("heads", [hit(3.7, 1.4, .72, 0, 0, 0), b(3.72, .05, .74, 0, .67, 0, WOOD, r=
 add("handling", [hit(2.1, .87, .56, 0, 0, 0), b(2.1, .05, .56, 0, .8, 0, WOOD, r=.01), b(2.0, .16, .5, 0, .65, 0, DARK), *[leg(sx * .96, sz * .21, .68) for sx in (-1, 1) for sz in (-1, 1)], b(2.0, .008, .46, 0, .85, 0, "#3a4a42 r0.95"),
     *[b(2.1, .05, .02, 0, .84, sz * .27, WOOD, r=.004) for sz in (-1, 1)], *[b(.02, .05, .56, sx * 1.04, .84, 0, WOOD, r=.004) for sx in (-1, 1)], b(.76, .04, .16, .66, .856, -.02, DARK, r=.008), b(1.9, .03, .4, 0, .16, 0, WOOD),
     b(.5, .2, .3, -.5, .19, 0, WOOD, r=.01), b(.4, .28, .3, .45, .19, 0, "#5a2a1f r0.8", r=.02)], script="handling")
-add("jonah", [hit(.86, 1.86, .52, 0, 0, 0), b(.86, .1, .52, 0, 0, 0, DARK), b(.8, .78, .46, 0, .1, 0, WOOD), b(.88, .1, .5, 0, .87, 0, DARK, r=.006), b(.03, .74, .46, -.4, .97, 0, WOOD), b(.03, .74, .46, .4, .97, 0, WOOD), b(.8, .74, .02, 0, .97, -.21, "#5c6f7a r0.9"),
-    b(.8, .3, .012, 0, .97, -.195, "#2f4850 r0.9"), b(.9, .05, .52, 0, 1.71, 0, DARK, r=.012), prism([[-.45, 0], [.45, 0], [.3, .07], [.12, .1], [0, .15], [-.12, .1], [-.3, .07]], .05, 0, 1.76, .2, DARK), b(.76, .05, .02, 0, 1.655, .225, WOOD),
-    *[b(.05, .74, .03, sx * .385, .97, .225, WOOD, r=.008) for sx in (-1, 1)], b(.6, .5, .01, 0, .24, .232, DARK), b(.55, .45, .014, 0, .265, .233, WOOD, r=.004), sph(.2, .06, .02, .02, 1.43, -.195, "#a9b4b6 r1"), sph(.14, .05, .02, -.22, 1.5, -.195, "#a9b4b6 r1")], script="jonah")
+# The automaton. Its cabinet and figures are a model, made by tools/assets/moby_jonah.py
+add("jonah", [hit(.86, 1.87, .5, 0, 0, 0), hit(.7, .2, .08, 0, 1.87, .19)], script="jonah")
 add("chart_table", [hit(1.9, .74, 1.15, 0, 0, 0), b(1.9, .045, 1.15, 0, .705, 0, WOOD, r=.012), b(1.74, .1, 1.0, 0, .605, 0, DARK), *[leg(sx * .82, sz * .45, .62, .09) for sx in (-1, 1) for sz in (-1, 1)], b(1.6, .05, .06, 0, .14, 0, WOOD), *[b(.06, .05, .9, sx * .82, .14, 0, WOOD) for sx in (-1, 1)],
     *[b(.05, .03, .03, x, .753, z, "#4a4c4e r0.5 m0.6", r=.01) for x, z in ((-.62, -.4), (.63, -.41), (-.64, .4), (.61, .41))], cyl(.05, .1, .8, .75, -.4, "#4d4a44 r0.6"), b(.006, .2, .006, .8, .78, -.4, "#e8e0cc r0.8", turn=[12, 0, 10]),
     tube([[-.82, .757, .1], [-.75, .757, .24]], .004, BRASS), tube([[-.82, .757, .1], [-.86, .757, .25]], .004, BRASS)], script="chart")
@@ -107,8 +107,8 @@ def panels(x0, x1, z, face, low=.16, high=.75, wide=1.05):
     n = max(1, round((x1 - x0) / wide)); w = (x1 - x0) / n; o = []
     for i in range(n):
         x = x0 + (i + .5) * w
-        o += [b(w - .16, high - low, .012, x, low, z + face * .006, CREAM, r=.004), b(w - .3, high - low - .14, .012, x, low + .07, z + face * .014, CREAM, r=.004)]
-    return o + [b(x1 - x0, .84, .008, (x0 + x1) / 2, 0, z, "#bdb49d r0.7"), b(x1 - x0, .11, .03, (x0 + x1) / 2, 0, z + face * .015, CREAM, r=.006), b(x1 - x0, .04, .035, (x0 + x1) / 2, .83, z + face * .0175, CREAM, r=.01)]
+        o += [b(w - .16, high - low, .012, x, low, z + face * .006, LINING, r=.004), b(w - .3, high - low - .14, .012, x, low + .07, z + face * .014, LINING, r=.004)]
+    return o + [b(x1 - x0, .84, .008, (x0 + x1) / 2, 0, z, WOOD), b(x1 - x0, .11, .03, (x0 + x1) / 2, 0, z + face * .015, LINING, r=.006), b(x1 - x0, .04, .035, (x0 + x1) / 2, .83, z + face * .0175, LINING, r=.01)]
 def turned(items): # From along x to along z
     out = []
     for q in items:
@@ -116,8 +116,8 @@ def turned(items): # From along x to along z
     return out
 # Its origin is the middle of the room at (0, -10): x -7.9..7.9, z -4.85..4.9
 join = panels(-7.9, 7.9, -4.85, 1) + turned(panels(-4.85, -.52, 7.9, -1)) + turned(panels(.52, 4.9, 7.9, -1)) + turned(panels(-4.85, -.05, -7.9, 1)) + turned(panels(2.05, 4.9, -7.9, 1)) + panels(-7.9, -5.1, 4.9, -1) + panels(3.5, 4.3, 4.9, -1)
-for z, f in ((-4.85, 1), (4.9, -1)): join += [b(15.8, .12, .1, 0, 3.78, z + f * .05, CREAM, r=.02), b(15.8, .05, .05, 0, 3.72, z + f * .025, CREAM, r=.01)]
-for x, f in ((-7.9, 1), (7.9, -1)): join += [b(.1, .12, 9.75, x + f * .05, 3.78, .025, CREAM, r=.02), b(.05, .05, 9.75, x + f * .025, 3.72, .025, CREAM, r=.01)]
+for z, f in ((-4.85, 1), (4.9, -1)): join += [b(15.8, .12, .1, 0, 3.78, z + f * .05, LINING, r=.02), b(15.8, .05, .05, 0, 3.72, z + f * .025, LINING, r=.01)]
+for x, f in ((-7.9, 1), (7.9, -1)): join += [b(.1, .12, 9.75, x + f * .05, 3.78, .025, LINING, r=.02), b(.05, .05, 9.75, x + f * .025, 3.72, .025, LINING, r=.01)]
 add("joinery", join)
 BEAMS = (-6, -3, 0, 3, 6)
 add("beams", [q for x in BEAMS for q in [b(.2, .2, 9.75, x, 3.7, .025, WOOD)] + [prism([[0, 0], [.1, 0], [.14, .16], [.24, .28], [.42, .36], [.42, .44], [0, .44]], .1, x, 3.27, z, WOOD, turn=[0, t, 0]) for z, t in ((-4.85, -90), (4.9, 90))]])
@@ -155,13 +155,15 @@ add("white", script="white")
 add("hammock", [*[hit(.12, 1.4, .12, sx * 1.36, 0, 0) for sx in (-1, 1)], *[b(.12, 3.7, .12, sx * 1.36, 0, 0, WOOD) for sx in (-1, 1)], *[tube([[sx * 1.3, 1.08, 0], [sx * 1.27, 1.08, 0]], .012, IRON) for sx in (-1, 1)]], script="hammock", seats=[{"at": [0, .55, .0], "size": [1.7, .9, .7]}])
 add("fossil", [hit(.6, .62, .5, 0, 0, 0), b(.6, .08, .5, 0, 0, 0, DARK), b(.5, .5, .4, 0, .08, 0, WOOD), b(.6, .04, .5, 0, .58, 0, DARK, r=.01)], models=[model("moby_vertebra", 0, .62, 0, 6, .95)])
 add("lectern_shelf", [b(1.2, .03, .2, 0, 0, .1, WOOD, r=.008, turn=[18, 0, 0]), b(1.2, .025, .02, 0, -.03, .2, DARK, r=.004), b(1.2, .12, .02, 0, -.06, .01, DARK)])
-add("trunk", [hit(.8, .42, .46, 0, 0, 0), b(.8, .3, .46, 0, 0, 0, "#54402c r0.8", r=.01), b(.82, .1, .48, 0, .3, 0, "#54402c r0.8", r=.03), *[b(.05, .4, .49, x, .005, 0, IRON, r=.004) for x in (-.28, .28)], b(.09, .09, .02, 0, .24, .24, BRASS), b(.3, .06, .2, -.15, .4, 0, "#26323c r0.8", r=.005), b(.26, .05, .18, -.14, .46, .01, "#6e2a22 r0.8", r=.005)])
+add("trunk", [hit(.8, .42, .46, 0, 0, 0), b(.8, .3, .46, 0, 0, 0, "#54402c r0.8", r=.01), b(.82, .1, .48, 0, .3, 0, "#54402c r0.8", r=.03), *[b(.05, .4, .49, x, .005, 0, IRON, r=.004) for x in (-.28, .28)], b(.09, .09, .02, 0, .24, .24, BRASS), *standing_book(.3, .06, .2, -.15, .4, 0, "blue", "lying"), *standing_book(.26, .05, .18, -.14, .46, .01, "red", "lying", 9)])
 pile = []
 for k, (x, z, n) in enumerate(((0, 0, 5), (.3, .06, 3))):
     y = 0
     for i in range(n):
-        t = .035 + .01 * ((i * 7 + k) % 4); pile.append(b(.2 + .012 * ((i * 5) % 3), t, .27, x, y, z, ("#5a2a1f", "#34453f", "#7a5a3a", "#26323c", "#8c7350")[(i + k * 2) % 5] + " r0.8", r=.004, turn=[0, (i * 37) % 23 - 11, 0])); pile.append(b(.19, t * .7, .262, x + .006, y + t * .15, z, PAPER, turn=[0, (i * 37) % 23 - 11, 0])); y += t
-add("pile", pile)
+        thick = .035 + .01 * ((i * 7 + k) % 4)
+        pile += standing_book(.27, thick, .2 + .012 * ((i * 5) % 3), x, y, z, COVERS[(i + k * 2) % 5], "lying", (i * 37) % 23 - 11 + (90 if i % 2 else -90))
+        y += thick
+add("pile", pile, merge=True)
 
 PRINTS_WEST = [("angel", 0, 0), ("initial", 1, 0), ("storm", 2, 0), ("leviathan", 3, 0), ("greenland", 4, 0), ("zandvoort", 0, 1), ("wijk", 1, 1), ("berkhey", 2, 1), ("common", 3, 1), ("large", 4, 1)]
 PRINTS_NOOK = [("flat", 0), ("fountain", 1), ("blunt", 2)]
@@ -213,7 +215,7 @@ def view(name, x, z, yaw, pitch=0, y=1.67, **k): return {"name": name, "level": 
 
 VIEWS = [
     view("room", -6.6, -9.6, 285, -2), view("lectern", .9, -10.4, 20, -8), view("from_door", 7.3, -10.0, 95, 0), view("case", 1.8, -9.6, 165, 0), view("cetology", 5.6, -8.6, 180, 0), view("cetology_close", 5.95, -7.6, 180, 0, 1.55),
-    view("heads", 3.6, -10.2, 0, -5), view("west", -4.6, -11.9, 90, 2), view("east", 5.2, -11.0, 285, 2), view("handling", 6.3, -12.0, 300, -18), view("jonah", 6.2, -8.0, 270, -10), view("nook", -4.6, -7.9, 135, -12), view("globe", -3.2, -10.6, 15, -10),
+    view("heads", 3.6, -10.2, 0, -5), view("west", -4.6, -11.9, 90, 2), view("east", 5.2, -11.0, 285, 2), view("handling", 6.3, -12.0, 300, -18), view("jonah", 6.2, -8.0, 270, -10), view("jonah_close", 6.72, -8.05, 268, -14), view("door_blubber", 6.3, -9.6, 256, -8), view("door_cabin", -14.4, 7.0, 16, -8), view("door_mess", -8.4, 7.0, 16, -8), view("door_stacks", -10.6, 3.2, 340, -8), view("door_hold", -4.2, 13.4, 74, -8), view("nook", -4.6, -7.9, 135, -12), view("globe", -3.2, -10.6, 15, -10),
     view("chart", .9, -9.4, 160, -22), view("clock", -2.4, -13.1, 0, 0), view("stacks", -9.2, -.6, 40, 0), view("stacks_aisle", -10.4, -9.0, 90, 0), view("stacks_row", -11.0, -11.7, 90, -3), view("books", -13.7, -9.6, 0, -4), view("desk", -18.6, -12.0, 32, -18), view("use_side_horn", -18.7, -8.2, 57, -6),
     view("lexicons", -9.9, -12.4, 270, -3), view("use_scale", -11.0, -2.1, 270, 2), view("south", -14.6, -1.5, 185, -4), view("hammock", -16.3, -1.2, 130, -16), view("arch", -5.4, -9.0, 90, 4),
     view("ribbon", 0, -11.75, 0, -38), view("use_cetology", 5.95, -7.6, 180, 0, use=True, station="Generated/Props/LibraryCetology/Station"), view("use_card", -6.5, -12.5, 90, -8, use=True, station="Generated/Props/LibraryExtracts/Station"),

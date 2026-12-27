@@ -51,7 +51,7 @@ static func gather(parts: Array) -> ArrayMesh:
 				arrays[Mesh.ARRAY_INDEX] = PackedInt32Array(range((arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()))
 			var plain := ArrayMesh.new()
 			plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-			tools[paint].append_from(plain, 0, place)
+			tools[paint].append_from(Shapes.loose(plain), 0, place)
 	var joined := ArrayMesh.new()
 	for paint: Material in tools:
 		tools[paint].commit(joined)

@@ -105,11 +105,11 @@ func _make_board() -> void:
 	var wires := SurfaceTool.new()
 	wires.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for radius: float in [0.0065, 0.016, 0.097, 0.108, 0.159, 0.17]:
-		wires.append_from(Shapes.tube(PackedVector3Array(_ring(radius, 40)), 0.0006, null, 4), 0, Transform3D(Basis.IDENTITY, Vector3(0, 0, 0.0355)))
+		wires.append_from(Shapes.loose(Shapes.tube(PackedVector3Array(_ring(radius, 40)), 0.0006, null, 4)), 0, Transform3D(Basis.IDENTITY, Vector3(0, 0, 0.0355)))
 	for i: int in 20:
 		var turn := (i + 0.5) * TAU / 20.0
 		var way := Vector3(sin(turn), cos(turn), 0)
-		wires.append_from(Shapes.tube(PackedVector3Array([way * 0.016, way * 0.172]), 0.0006, null, 4), 0, Transform3D(Basis.IDENTITY, Vector3(0, 0, 0.0355)))
+		wires.append_from(Shapes.loose(Shapes.tube(PackedVector3Array([way * 0.016, way * 0.172]), 0.0006, null, 4)), 0, Transform3D(Basis.IDENTITY, Vector3(0, 0, 0.0355)))
 	wires.set_material(Blocks.material("#b4b9bb r0.3 m0.8"))
 	part(wires.commit(), Vector3.ZERO)
 	for i: int in 20:

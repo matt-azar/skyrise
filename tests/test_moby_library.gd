@@ -318,6 +318,9 @@ func test_moby_library_things_to_handle() -> void:
 		jonah.turn()
 		await get_tree().create_timer(1.2).timeout
 	equal(jonah.shown, 0, "account after seven turns")
+	prompted(jonah, "Put in a penny").use(game.player)
+	await wait_until(func() -> bool: return jonah.shown == 2, 12.0, "the penny to work it twice")
+	prompted(jonah, "Turn the crank").use(game.player)
 	var clock := await enter("LibraryClock", 1)
 	prompted(clock, "Wind").use(game.player)
 	check(clock.call(&"is_going"), "the clock does not go")

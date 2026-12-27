@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from faf3171a9c4f1aa70d67d81eab9b623d as 96500b84fdadb75edba917ba7e15e27a
+; built from 86d69ff06437a5216ba5f4af379f72d4 as 96500b84fdadb75edba917ba7e15e27a
 
 [ext_resource type="Material" path="res://art/materials/lib_brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lib_oak.tres" id="ext_2"]

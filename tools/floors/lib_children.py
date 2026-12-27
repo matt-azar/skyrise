@@ -18,7 +18,7 @@ def soft(w, h, d, x, y, z, mat, yaw=0, tip=0): return b(w, h, d, x, y, z, mat, r
 # The pop-up book: a round step, then the book's boards and pages. The paper is the script's.
 RIM = [hit(4.9, .07, 1.6, 0, 0, 0), hit(4.3, .07, 2.9, 0, 0, 0), hit(3.2, .07, 4.1, 0, 0, 0), hit(1.6, .07, 4.9, 0, 0, 0)]
 PROPS["lib_children_popup"] = prop(RIM + [
-    lathe([[2.62, 0], [2.64, .01], [2.64, .045], [2.6, .062], [2.52, .07], [0, .07]], 0, 0, 0, OAKY, 64), lathe([[2.44, 0], [2.44, .003], [0, .0035]], 0, .07, 0, "#22355c r0.95", 64),
+    lathe([[2.62, 0], [2.64, .01], [2.64, .045], [2.6, .062], [2.52, .07], [2.43, .07], [2.42, .063], [0, .063]], 0, 0, 0, OAKY, 64), lathe([[2.44, 0], [2.44, .003], [0, .0035]], 0, .07, 0, "#22355c r0.95", 64),
     s(4.0, .022, 3.16, 0, .072, 0, "#7c2a22 r0.75", r=.008), s(1.93, .036, 3.02, -.968, .094, 0, PAPER), s(1.93, .036, 3.02, .968, .094, 0, PAPER)]
     + [b(1.94, .0015, 3.025, sx * .968, .1 + i * .009, 0, "#b9a985 r0.95") for sx in (-1, 1) for i in range(3)], script="lib/children_popup")
 
@@ -44,8 +44,8 @@ PROPS["lib_children_flip"] = prop([], script="lib/children_flip")
 for name, cloth in (("a", "red"), ("b", "lapis"), ("c", "green")):
     PROPS[f"lib_children_stool_{name}"] = prop([hit(.3, .33, .3, 0, 0, 0)], models=[art("stool_" + cloth)], seats=[{"at": [0, .37, 0], "size": [.42, .6, .42]}])
 
-PROPS["lib_children_boat"] = prop([sph(2.5, .022, 3.9, 0, -.011, 0, "#2f527c r0.95", 48), sph(2.2, .022, 3.5, 0, -.009, 0, "#3f6890 r0.95", 48)]
-    + [tube([[x0 + .055 * i, .0135, z0 + .03 * math.sin(i * 1.5)] for i in range(9)], .006, "#d9d2b8 r0.95", sides=5) for x0, z0 in ((-1.12, -.3), (-1.0, .9), (.62, .45), (.66, -.8), (-.95, -1.15), (.5, 1.42), (-.4, 1.68))]
+PROPS["lib_children_boat"] = prop([sph(2.5, .022, 3.9, 0, -.011, 0, "#2f527c r0.95", 48), sph(2.2, .022, 3.5, 0, -.0055, 0, "#3f6890 r0.95", 48)]
+    + [tube([[x0 + .055 * i, .0165, z0 + .03 * math.sin(i * 1.5)] for i in range(9)], .006, "#d9d2b8 r0.95", sides=5) for x0, z0 in ((-1.12, -.3), (-1.0, .9), (.62, .45), (.66, -.8), (-.95, -1.15), (.5, 1.42), (-.4, 1.68))]
     + [b(.09, .14, 1.0, sx * .32, 0, .3, OAK_DARK, turn=[0, 0, sx * 14]) for sx in (-1, 1)], script="lib/children_boat")
 PROPS["lib_children_tree"] = prop([], script="lib/children_tree")
 PROPS["lib_children_moons"] = prop([], script="lib/children_moons")

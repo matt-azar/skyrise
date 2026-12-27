@@ -5,7 +5,7 @@ class_name MobyDeep
 ## Everything down here is lit by the shaders, from the few lamps in LAMPS, so it
 ## looks the same baked or not and costs no real lights.
 
-const MODELS := "res://game/props/moby/deep_models.glb"
+const MODELS: Array[String] = ["res://game/props/moby/deep_models.glb", "res://game/props/moby/deep_hull.glb"]
 const SHADERS := "res://game/props/moby/deep_%s.gdshader"
 const GRAIN := "res://art/textures/moby_deep_grain.png"
 
@@ -21,10 +21,11 @@ static var _colors := PackedVector3Array()
 
 static func mesh(id: String) -> Mesh:
 	if _meshes.is_empty():
-		var scene := (load(MODELS) as PackedScene).instantiate()
-		for node: Node in scene.find_children("*", "MeshInstance3D", true, false):
-			_meshes[String(node.name)] = (node as MeshInstance3D).mesh
-		scene.free()
+		for file: String in MODELS:
+			var scene := (load(file) as PackedScene).instantiate()
+			for node: Node in scene.find_children("*", "MeshInstance3D", true, false):
+				_meshes[String(node.name)] = (node as MeshInstance3D).mesh
+			scene.free()
 	return _meshes[id]
 
 

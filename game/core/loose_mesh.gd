@@ -3,6 +3,9 @@ extends Mesh
 ## A mesh that never goes to the graphics card, for joining shapes into one with
 ## `SurfaceTool.append_from`. Godot reads an ordinary mesh back from the card for
 ## that, which stops everything until the card has caught up.
+##
+## Its corners are always numbered. `append_from` drops a shape without numbers if
+## another one in the same surface has them, and only some of our shapes do.
 
 var _surfaces: Array[Array] = []
 
@@ -19,7 +22,11 @@ func _get_surface_count() -> int:
 
 
 func _surface_get_arrays(index: int) -> Array:
-	return _surfaces[index]
+	if _has_numbers(index):
+		return _surfaces[index]
+	var numbered := _surfaces[index].duplicate()
+	numbered[Mesh.ARRAY_INDEX] = PackedInt32Array(range(_surface_get_array_len(index)))
+	return numbered
 
 
 func _surface_get_primitive_type(_index: int) -> int:
@@ -31,8 +38,14 @@ func _surface_get_array_len(index: int) -> int:
 
 
 func _surface_get_array_index_len(index: int) -> int:
-	var indices: Variant = _surfaces[index][Mesh.ARRAY_INDEX]
-	return (indices as PackedInt32Array).size() if indices != null else 0
+	if _has_numbers(index):
+		return (_surfaces[index][Mesh.ARRAY_INDEX] as PackedInt32Array).size()
+	return _surface_get_array_len(index)
+
+
+func _has_numbers(index: int) -> bool:
+	var numbers: Variant = _surfaces[index][Mesh.ARRAY_INDEX]
+	return numbers != null and not (numbers as PackedInt32Array).is_empty()
 
 
 func _surface_get_material(_index: int) -> Material:

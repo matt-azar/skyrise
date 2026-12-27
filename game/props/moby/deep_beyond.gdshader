@@ -6,6 +6,7 @@ render_mode unshaded, cull_disabled, shadows_disabled, fog_disabled;
 #include "deep_water.gdshaderinc"
 #include "deep_sand.gdshaderinc"
 #include "deep_rock.gdshaderinc"
+#include "deep_surface.gdshaderinc"
 
 uniform vec4 squid = vec4(0.0); // Where it hangs, out past the walls, and how much of it shows
 
@@ -93,10 +94,8 @@ void fragment() {
 		vec3 lean;
 		vec3 lit = lit_by(at, vec3(0.0, 1.0, 0.0), lean);
 		color = sand_color(at, vec3(0.0, 1.0, 0.0), lit, lean, far) * kept(far) + mix(air(eye, way, far), color, smoothstep(12.0, 40.0, far));
-	} else if (way.y > 0.05) { // The surface, very far up.
-		vec2 at = eye.xz + way.xz * 26.0 / way.y;
-		vec2 off = at - SHAFT;
-		color += DAY * 0.05 * exp(-dot(off, off) / 190.0) * (0.3 + 1.6 * caustic(at * 0.4)) * smoothstep(0.05, 0.4, way.y);
+	} else if (way.y > 0.05) { // The surface
+		color = mix(color, underside(eye, way), smoothstep(0.05, 0.22, way.y));
 	}
 	vec3 face;
 	float there = cliffs(eye, way, face);
