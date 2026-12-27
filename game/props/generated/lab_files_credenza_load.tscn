@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from bcf5b7a35b815bae2c3f72b09aa09b06 as afee5a4f370dc254e3edcf6a4ee0c74a
+; built from ba342912fd9ee6c815b4aab274afffab as afee5a4f370dc254e3edcf6a4ee0c74a
 
 [ext_resource type="Material" path="res://art/materials/airport_card.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lab_model_walnut.tres" id="ext_2"]

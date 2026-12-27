@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from aa3a8c550c893068b7d845e7c0b7b3dc as 2b64d1bfb28e856089f7360e4c2f1937
+; built from 2fb65ce1e1a18d43bdf1c57873b5cac1 as 2b64d1bfb28e856089f7360e4c2f1937
 
 [ext_resource type="Material" path="res://art/materials/lab_model_walnut.tres" id="ext_1"]
 [ext_resource type="Texture2D" path="res://art/textures/basement_things/wool.webp" id="ext_2"]

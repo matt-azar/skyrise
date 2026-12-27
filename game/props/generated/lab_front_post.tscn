@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 62e18097e27194fe285b1c32b2c5a9c4 as 93bb70c01a189665f5e9f0b936463a51
+; built from 60bac6590a501a48282c6f0195ab6025 as 93bb70c01a189665f5e9f0b936463a51
 
 [ext_resource type="Material" path="res://art/materials/lab_model_steel.tres" id="ext_1"]
 

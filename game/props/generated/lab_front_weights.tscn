@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 722303b1e45a736e342214260fe562cb as 6a0047ce9cb7d2ed7c469ca33132a2b0
+; built from b4ca5561243df46bd1a821adf5bd3bba as 6a0047ce9cb7d2ed7c469ca33132a2b0
 
 [ext_resource type="Material" path="res://art/materials/lab_model_crackle.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lab_model_steel.tres" id="ext_2"]

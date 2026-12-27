@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from df7576e436ec33763ab4a21dcfa20f82 as 9e20fcfdc39a5312658b9f356d8c0910
+; built from d65eb7443a944c900f4058c3caf62009 as 9e20fcfdc39a5312658b9f356d8c0910
 
 [ext_resource type="Material" path="res://art/materials/lab_model_walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/secret_lab/front_second.gd" id="ext_2"]

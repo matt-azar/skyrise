@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from c7c52c70b5b9c0c809ff6656199d1299 as d89e2fe7126df4fe2a478d3dc7f0716c
+; built from 90abacdfcb5e61a9fbb0d9b7e61eb1d3 as d89e2fe7126df4fe2a478d3dc7f0716c
 
 [ext_resource type="Material" path="res://art/materials/lab_model_enamel.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/secret_lab/files_cabinet.gd" id="ext_2"]

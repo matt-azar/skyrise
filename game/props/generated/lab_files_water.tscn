@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from f7850eabe17c5cd75f6e8082463e0e15 as bbbe11461f35d429bb29e521ffba6a8b
+; built from c9f80392cae5dad772eeff85417b03ee as bbbe11461f35d429bb29e521ffba6a8b
 
 [ext_resource type="Material" path="res://art/materials/lab_model_walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/secret_lab/files_water.gd" id="ext_2"]

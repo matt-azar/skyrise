@@ -141,7 +141,7 @@ PROPS["lab_front_stores"] = prop(load, merge=True)
 truck = [s(0.52, 1.15, 0.5, 0, 0, 0, "none")]
 truck += carton(0.44, 0.34, 0.34, 0, 0.13, 0.1, 0, seed=0) + carton(0.42, 0.3, 0.33, 0.01, 0.47, 0.09, 3, seed=1) + parcel(0.32, 0.2, 0.24, -0.03, 0.77, 0.08, -8, "tan")
 PROPS["lab_front_truck"] = prop(truck, models=[model("hand_truck", 0, 0, 0)])
-PROPS["lab_front_mail"] = prop([s(0.96, 0.6, 0.23, 0, -0.29, 0.12, "none"), *thing("mail_rack")], script=S + "mail", merge=True)
+PROPS["lab_front_mail"] = prop([s(0.96, 0.66, 0.03, 0, -0.29, 0.015, "none"), *thing("mail_rack")], script=S + "mail", merge=True)
 PROPS["lab_front_clocks"] = prop(thing("clock_case"), script=S + "clocks", merge=True)
 PROPS["lab_front_extinguisher"] = prop(thing("extinguisher_hook"), script=S + "extinguisher", merge=True)
 # Pipes and trays under the passages' ceilings

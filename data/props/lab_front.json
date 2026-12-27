@@ -117,9 +117,9 @@
     ]},
     "lab_front_files": {"merge": true, "script": "res://game/props/secret_lab/front_drawers.gd", "lods": true, "boxes": [
       {"size": [0.52, 1.38, 0.58], "at": [0, 0, 0], "material": "none"},
-      {"size": [0.52, 1.335, 0.599], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_front/lab_front.glb", "only": "files", "fit": [1, 1, 1]},
+      {"size": [0.52, 1.335, 0.60125], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_front/lab_front.glb", "only": "files", "fit": [1, 1, 1]},
       {"size": [0.5, 0.055, 0.55], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_front/lab_front.glb", "only": "files__2", "fit": [1, 1, 1]},
-      {"size": [0.49, 1.268, 0.0016], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_front/lab_front.glb", "only": "files__3", "fit": [1, 1, 1]}
+      {"size": [0.49, 1.268, 0.005], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_front/lab_front.glb", "only": "files__3", "fit": [1, 1, 1]}
     ]},
     "lab_front_file_top": {"merge": true, "lods": true, "boxes": [
       {"size": [0.42, 0.31, 0.36], "at": [0, 0, 0], "material": "none"},
@@ -133,8 +133,8 @@
       {"size": [0.69, 0.5, 0.02], "at": [0, 0.2, -0.32], "material": "none"},
       {"size": [1.6, 0.03, 0.78], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_front/lab_front.glb", "only": "desk", "fit": [1, 1, 1]},
       {"size": [1.622, 0.03, 0.81], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_front/lab_front.glb", "only": "desk__2", "fit": [1, 1, 1]},
-      {"size": [1.55, 0.655, 0.681], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_front/lab_front.glb", "only": "desk__3", "fit": [1, 1, 1]},
-      {"size": [1.505, 0.575, 0.0016], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_front/lab_front.glb", "only": "desk__4", "fit": [1, 1, 1]},
+      {"size": [1.55, 0.655, 0.6831], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_front/lab_front.glb", "only": "desk__3", "fit": [1, 1, 1]},
+      {"size": [1.505, 0.575, 0.0048], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_front/lab_front.glb", "only": "desk__4", "fit": [1, 1, 1]},
       {"size": [1.48, 0.07, 0.6], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_front/lab_front.glb", "only": "desk__5", "fit": [1, 1, 1]},
       {"size": [1.456, 0.026, 0.55424], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_front/lab_front.glb", "only": "desk__6", "fit": [1, 1, 1]},
       {"size": [0.52, 0.003, 0.37], "at": [0, 0.76, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_front/lab_front.glb", "only": "desk_things", "fit": [1, 1, 1]},
@@ -194,7 +194,7 @@
       {"size": [0.7767, 0.08135, 0.049], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_front/lab_front.glb", "only": "weights__3", "fit": [1, 1, 1]}
     ]},
     "lab_front_yardstick": {"merge": true, "script": "res://game/props/secret_lab/front_yardstick.gd", "boxes": [
-      {"size": [1.1, 0.24, 0.02], "at": [0, -0.12, 0.01], "material": "walnut", "radius": 0.008, "solid": false},
+      {"size": [1.1, 0.24, 0.02], "at": [0, -0.12, 0.01], "material": "#7d5f3c r0.5", "radius": 0.008, "solid": false},
       {"size": [0.02, 0.05, 0.05], "at": [-0.36, -0.045, 0.035], "material": "brass", "solid": false},
       {"size": [0.02, 0.05, 0.05], "at": [0.36, -0.045, 0.035], "material": "brass", "solid": false},
       {"size": [0.24, 0.024, 0.003], "at": [0, -0.105, 0.021], "material": "brass", "solid": false}
@@ -358,11 +358,11 @@
       {"size": [0.24, 2.2, 0.72], "at": [-0.74, 0, 0], "material": "none"},
       {"size": [0.24, 2.2, 0.72], "at": [0.74, 0, 0], "material": "none"},
       {"size": [1.72, 0.26, 0.72], "at": [0, 2.2, 0], "material": "none"},
-      {"size": [1.734, 2.74, 0.705], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_front/lab_front.glb", "only": "shower", "fit": [1, 1, 1]},
+      {"size": [1.741, 2.74, 0.705], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_front/lab_front.glb", "only": "shower", "fit": [1, 1, 1]},
       {"size": [1.716, 0.1, 0.68], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_front/lab_front.glb", "only": "shower__2", "fit": [1, 1, 1]},
       {"size": [1.7225, 1.56, 0.72525], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_front/lab_front.glb", "only": "shower__3", "fit": [1, 1, 1]},
-      {"size": [1.75, 3, 0.8], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_front/lab_front.glb", "only": "shower__4", "fit": [1, 1, 1]},
-      {"size": [1.7196, 0.20064, 0.38], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_front/lab_front.glb", "only": "shower__5", "fit": [1, 1, 1]},
+      {"size": [1.757, 3, 0.8], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_front/lab_front.glb", "only": "shower__4", "fit": [1, 1, 1]},
+      {"size": [1.7266, 0.20064, 0.38], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_front/lab_front.glb", "only": "shower__5", "fit": [1, 1, 1]},
       {"size": [1.2, 0.001, 0.75], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_front/lab_front.glb", "only": "shower__6", "fit": [1, 1, 1]},
       {"size": [0.132, 0.12999, 0.17], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_front/lab_front.glb", "only": "shower__7", "fit": [1, 1, 1]},
       {"size": [0.082, 0.082, 0.001], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_front/lab_front.glb", "only": "shower__8", "fit": [1, 1, 1]},
@@ -574,7 +574,7 @@
       {"size": [0.10477, 0.00201, 0.07508], "at": [-0.03, 0.77, 0.08], "material": "none", "turn": [0, -8, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "parcel_tan__3", "fit": [1.0039, 1.05741, 1.03112]}
     ]},
     "lab_front_mail": {"merge": true, "script": "res://game/props/secret_lab/front_mail.gd", "lods": true, "boxes": [
-      {"size": [0.96, 0.6, 0.23], "at": [0, -0.29, 0.12], "material": "none"},
+      {"size": [0.96, 0.66, 0.03], "at": [0, -0.29, 0.015], "material": "none"},
       {"size": [0.98, 0.692, 0.262], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_front/lab_front.glb", "only": "mail_rack", "fit": [1, 1, 1]},
       {"size": [0.92, 0.295, 0.004], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_front/lab_front.glb", "only": "mail_rack__2", "fit": [1, 1, 1]}
     ]},

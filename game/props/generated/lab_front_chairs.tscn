@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 7f7c5d62767d694040e797e90a13029b as 4ff4bbf0fbd929e2042520fd1fa0ee58
+; built from 501bef57a4533d330c9f677ef2ba144c as 4ff4bbf0fbd929e2042520fd1fa0ee58
 
 [ext_resource type="Material" path="res://art/materials/lab_aluminum.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lab_model_steel.tres" id="ext_2"]

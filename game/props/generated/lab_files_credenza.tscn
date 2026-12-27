@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from db96d0470138722da98444b4137f1971 as c3afb9b633c11aa79b7fdd7c7e9374ef
+; built from e336ddbe141a2a65919f987c9c6434dc as c3afb9b633c11aa79b7fdd7c7e9374ef
 
 [ext_resource type="Material" path="res://art/materials/airport_card.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lab_model_walnut.tres" id="ext_2"]

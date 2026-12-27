@@ -37,7 +37,7 @@ def desk():
         out += [tube([(s * (.788 - i * .0095), .12, .3725), (s * (.788 - i * .0095), .69, .3725)], .0045, LIGHT, sides=6) for i in range(3)]
     out += [box((.71, .07, .02), (0, .645, -.37), WOOD, r=.003), lathe([(.009, 0), (.009, .002), (0, .003)], GOLD, at=(0, .682, -.38), turn=(-90, 0, 0), sides=12)]
     # A leather panel with a gilt line, let into the top
-    out += [box((1.18, .0012, .6), (0, .7645, -.03), GOLD), box((1.168, .0016, .588), (0, .7645, -.03), LEATHER_)]
+    out += [box((1.18, .0022, .6), (0, .7645, -.03), GOLD), box((1.168, .0036, .588), (0, .7645, -.03), LEATHER_)]
     return shade(out, .1, .5, 18)
 
 

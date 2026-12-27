@@ -196,7 +196,7 @@ def flag_stand():
 
 def desk():
     """The front is +Z. Its drawers are on the other side."""
-    return prop([hit(1.7, 0.045, 0.86, 0, 0.72, 0), hit(1.6, 0.72, 0.5, 0, 0, 0.12), *thing("desk"), *thing("desk_things", 0, 0.766)], script=S + "desk", merge=True)
+    return prop([hit(1.7, 0.045, 0.86, 0, 0.72, 0), hit(1.6, 0.72, 0.5, 0, 0, 0.12), *thing("desk"), *thing("desk_things", 0, 0.7678)], script=S + "desk", merge=True)
 
 
 def swivel():
@@ -264,7 +264,7 @@ PROPS = {
     "lab_files_counter": prop([b(1.0, 0.44, 0.04, 0, -0.22, 0.02, "#2b2a27 r0.6"), b(1.04, 0.48, 0.02, 0, -0.24, 0.01, WALNUT)], script=S + "counter"),
     "lab_files_water": prop([hit(0.64, 0.75, 0.39, 0, 0, 0), *thing("water_table")], script=S + "water", merge=True),
     "lab_files_table": prop(side_table(), merge=True), "lab_files_credenza": credenza(), "lab_files_credenza_load": briefing_credenza(),
-    "lab_files_easel": prop([hit(1.4, 1.85, 0.08, 0, 0, 0), hit(0.06, 0.12, 0.58, -0.7, 0, 0), hit(0.06, 0.12, 0.58, 0.7, 0, 0), *thing("easel_board")], merge=True),
+    "lab_files_easel": prop([hit(1.16, 1.7, 0.08, 0, 0, 0), hit(0.05, 0.11, 0.52, -0.56, 0, 0), hit(0.05, 0.11, 0.52, 0.56, 0, 0), *thing("easel_board", fit=(0.8, 0.92, 0.9))], merge=True),
     "lab_files_desk": desk(), "lab_files_swivel": swivel(), "lab_files_wood_chair": wood_chair(), "lab_files_couch": couch(), "lab_files_liquor": liquor(), "lab_files_model": pedestal(), "lab_files_cabinet": cabinet(), "lab_files_safe": safe(),
     "lab_files_globe": prop([lathe([[0, 0], [0.2, 0], [0.2, 0.02], [0.07, 0.06], [0.03, 0.12], [0.025, 0.62], [0, 0.62]], 0, 0, 0, WALNUT), hit(0.36, 0.6, 0.36, 0, 0, 0)], script=S + "globe"),
     "lab_files_porch": prop([b(0.14, 0.24, 0.02, 0, -0.12, 0.01, "#1d1c1a r0.5")], script=S + "porch"),
@@ -313,13 +313,13 @@ def place():
         P("files_screen", "lab_files_screen", -5.5, 7.4), P("files_table", "lab_files_projector_table", -5.5, 13.35),
         P("files_projector", "lab_files_projector", -5.82, 13.35, 180, y=0.89), P("files_slides", "lab_files_slides", -5.08, 13.35, 180, y=0.89),
 *[P(f"files_chair_{i + 1}", "lab_files_chair", x, 10.15 + r * 0.95, 180 + (r * 5 + i * 3) % 7 - 3) for i, (r, x) in enumerate([(r, x) for r in range(3) for x in (-6.85, -6.25, -4.75, -4.15)] + [(0, -3.55), (1, -3.55), (2, -3.55), (1, -7.45), (2, -7.45)])],
-        P("files_lounge", "lounge_chair", -8.8, 10.15, 145), P("files_easel", "lab_files_easel", -2.6, 7.85, -8), P("files_briefing_credenza", "lab_files_credenza_load", -1.83, 11.0, -90), P("files_cupboard", "lab_front_cupboard", -9.4, 14.3, 90),
+        P("files_lounge", "lounge_chair", -8.8, 10.15, 145), P("files_easel", "lab_files_easel", -3.12, 7.8, -4), P("files_briefing_credenza", "lab_files_credenza_load", -1.83, 11.0, -90), P("files_cupboard", "lab_front_cupboard", -9.4, 14.3, 90),
         P("files_map", "lab_files_map", -3.75, SO, 180, y=0.72), P("files_film_rack", "lab_files_film_rack", -7.7, 14.62, 180),
         P("files_lectern", "lab_files_lectern", -8.3, 8.6, 25), P("files_flag", "lab_files_flag", -8.95, 7.85, 0), P("files_dimmer", "lab_files_dimmer", -1.6, 9.65, -90, y=1.35), P("files_counter", "lab_files_counter", -9.4, 9.9, 90, y=2.0),
         P("files_water", "lab_files_water", -1.9, 13.2, -90), P("files_signin", "lab_files_table", -9.12, 11.15, 90), P("files_attendance", "document", -9.12, 11.15, 80, y=0.752, text="lab_files/attendance"),
         # The colonel's office
         P("files_rug", "lab_files_rug", 6.75, 10.65), P("files_desk", "lab_files_desk", 6.5, 12.2, 180), P("files_swivel", "lab_files_swivel", 6.5, 13.12, 176), P("files_visitor_chair", "lab_files_wood_chair", 7.0, 11.1, 8), P("files_visitor_chair_b", "lab_files_wood_chair", 6.15, 11.05, -6), P("files_credenza", "lab_files_credenza", 6.6, 14.62, 180),
-        P("files_couch", "lab_files_couch", 5.02, 10.95, 90), P("files_liquor", "lab_files_liquor", 8.66, 9.35, -90), P("files_model", "lab_files_model", 8.66, 10.7, -90),
+        P("files_couch", "lab_files_couch", 5.1, 10.95, 90), P("files_liquor", "lab_files_liquor", 8.66, 9.35, -90), P("files_model", "lab_files_model", 8.66, 10.7, -90),
         P("files_cabinet_left", "lab_files_cabinet", 8.6, 11.95, -90, which="left"), P("files_cabinet_right", "lab_files_cabinet", 8.6, 12.44, -90, which="right"), P("files_safe", "lab_files_safe", 8.5, 14.5, 180), P("files_globe", "lab_files_globe", 5.0, 14.4, 160),
         P("files_office_flag", "lab_files_flag", 7.75, 14.62, 180), P("files_porch", "lab_files_porch", 4.6, 9.55, 90, y=1.95), P("files_coat", "lab_files_coat", 8.5, 7.8, -50), P("files_barometer", "lab_files_barometer", 8.9, 8.35, -90, y=1.6),
         P("files_watch", "lab_files_watch", 8.62, 11.95, -90, y=1.36), P("files_watch_card", "document", 8.55, 12.45, -80, y=1.362, text="lab_files/watch_card"),

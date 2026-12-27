@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from b294ab1fd9a6b6755e9dbb0c3a8b27d5 as bd2a758714ba4e26e563ee22e42abb10
+; built from 69b13523f3f9094a66ceff351c804e55 as aa7cf9d5c374e9d13c744aff015fe209
 
 [ext_resource type="Material" path="res://art/materials/lab_model_enamel.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lib_model_oak.tres" id="ext_2"]
@@ -36,7 +36,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="BoxShape3D" id="box_2"]
-size = Vector3(0.96, 0.6, 0.23)
+size = Vector3(0.96, 0.66, 0.03)
 
 [node name="LabFrontMail" type="StaticBody3D" unique_id=346588783]
 script = ExtResource("ext_3")
@@ -45,5 +45,5 @@ script = ExtResource("ext_3")
 mesh = SubResource("box_1")
 
 [node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01000002, 0.12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04000002, 0.015)
 shape = SubResource("box_2")

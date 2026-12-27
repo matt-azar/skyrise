@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 8bf8a53e82180d88020b36320ddb6d9b as a6b555d37424a499fddde07b632588d5
+; built from 85ac7ea7930ebdec3ab8c7acb6665c08 as a6b555d37424a499fddde07b632588d5
 
 [ext_resource type="Material" path="res://art/materials/airport_card.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lab_model_enamel.tres" id="ext_2"]

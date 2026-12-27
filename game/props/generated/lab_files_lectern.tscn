@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from d871b131b11c07e0ab2d228c261afe75 as d1caa84377b989720bae8e619bf87543
+; built from c24b96810a5a233f985bcbd212a47362 as d1caa84377b989720bae8e619bf87543
 
 [ext_resource type="Material" path="res://art/materials/lab_model_steel.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lab_model_walnut.tres" id="ext_2"]

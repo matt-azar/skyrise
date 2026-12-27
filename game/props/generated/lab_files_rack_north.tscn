@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 56ffcdea391842e83733b8cf10e84abd as b9fb28dd2adf0bde0df0ebe5376c2350
+; built from 526ef94fe624f593d7bc5d58dd87f47a as b9fb28dd2adf0bde0df0ebe5376c2350
 
 [ext_resource type="Material" path="res://art/materials/lab_files_pine.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lab_files_pine_dark.tres" id="ext_2"]

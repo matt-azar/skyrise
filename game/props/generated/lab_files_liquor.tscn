@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from b77d034d4b89dd0989ed721d2fccc94e as 27e95baf47463369cbd64f1355bbbaf1
+; built from 21f840bcf2ce48e9c516678ea50f41a2 as 27e95baf47463369cbd64f1355bbbaf1
 
 [ext_resource type="Material" path="res://art/materials/lab_model_walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/secret_lab/files_liquor.gd" id="ext_2"]

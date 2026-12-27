@@ -60,8 +60,8 @@ def counter_things():
 def files():
     """A four-drawer cabinet without its drawers, whose faces stand at z = 0.3."""
     out = [box((.52, 1.335, .598), (0, .05, 0), GREENISH, r=.009, steps=2), box((.5, .055, .55), (0, 0, -.01), "#25241f r0.7")]
-    out += [box((.49, .293, .0016), (0, .94 - i * .325 + .1385, .2985), "#15150f r0.95") for i in range(4)]
-    out += [box((.494, .028, .003), (0, .911 + .16 - i * .325 + .0, .2985), GREENDARK) for i in range(3)]
+    out += [box((.49, .293, .005), (0, .94 - i * .325 + .1385, .2985), "#15150f r0.95") for i in range(4)]
+    out += [box((.494, .028, .0075), (0, .911 + .16 - i * .325 + .0, .2985), GREENDARK) for i in range(3)]
     return shade(out, .05, .4, 12)
 
 
@@ -84,7 +84,7 @@ def secret_door():
     for side in (-1, 1):
         x = side * .275
         whole = [box((.535, 1.335, .42), (0, .05, .21), GREENISH, r=.009, steps=2), box((.5, .055, .39), (0, .012, .2), "#25241f r0.7")]
-        whole += [box((.49, .293, .0016), (0, .94 - i * .325 + .1385, .4192), "#15150f r0.95") for i in range(4)]
+        whole += [box((.49, .293, .005), (0, .94 - i * .325 + .1385, .4192), "#15150f r0.95") for i in range(4)]
         for i in range(4):
             whole += moved_by(file_face(), (0, 1.225 - i * .325, .423))
         for k in range(2):
@@ -108,8 +108,8 @@ def desk():
     out[0].matrix_world = Matrix.Translation(game(0, .7305, 0))
     for s in (-1, 1):
         x = s * .56
-        out += [box((.43, .655, .68), (x, .065, 0), FACE, r=.016, steps=3), box((.385, .575, .0016), (x, .092, .3395), "#15150f r0.95"), box((.36, .07, .6), (x, 0, -.01), "#25241f r0.7")]
-        out += [box((.385, .022, .003), (x, y, .3395), GREENDARK) for y in (.322, .499)]
+        out += [box((.43, .655, .68), (x, .065, 0), FACE, r=.016, steps=3), box((.385, .575, .0048), (x, .092, .3395), "#15150f r0.95"), box((.36, .07, .6), (x, 0, -.01), "#25241f r0.7")]
+        out += [box((.385, .022, .0072), (x, y, .3395), GREENDARK) for y in (.322, .499)]
     out += [sunk(.69, .5, .02, (0, .2, -.31), FACE, .05, .006, .004, turn=(0, 180, 0)), box((.69, .06, .012), (0, .66, .3), FACE, r=.004), box((.69, .02, .6), (0, .7, 0), FACE)]
     out += [lathe([(.014, 0), (.018, .003), (.018, .02), (.01, .026)], SOFT, at=(s * .56 + a * .15, 0, b * .26), sides=10) for s in (-1, 1) for a in (-1, 1) for b in (-1, 1)]
     return shade(out, .1, .5, 16)
@@ -335,7 +335,7 @@ def shower():
                 out += moved_by([lathe([(.026, 0), (.026, .004), (.018, .009), (.0165, .02), (0, .022)], CHROME, sides=8)], (x - s * .117, .34 + i * .3, z), (0, 0, 90 * s))
         # The outer side opens for the filters
         door = [sunk(.58, 1.12, .012, (0, .2, 0), IVORY, .03, .004, .003, slope=.003), *louvers(0, .3, .003, .38, 9, IVORY, .024, .008), *[q for y in (.3, 1.2) for q in hinge(-.295, y, .004, .08, .006)], lathe([(.02, 0), (.02, .005), (.012, .008), (0, .008)], CHROME, at=(.24, .8, .004), turn=(90, 0, 0), sides=16), box((.012, .05, .014), (.24, .775, .012), CHROME, r=.003)]
-        out += moved_by(door, (x + s * .116, 0, 0), (0, 90 * s, 0))
+        out += moved_by(door, (x + s * .1195, 0, 0), (0, 90 * s, 0))
     out += [box((1.72, .25, .7), (0, 2.21, 0), IVORY, r=.022, steps=3), sunk(1.16, .17, .014, (0, 2.25, .348), IVORY, .016, .006, .003), *[sunk(.4, .02, .56, (k * .42 - .0, 2.196, 0), ALUMINUM, .02, .004, .002) for k in (-1, 0, 1)]]
     for k in (-1.2, -.4, .4, 1.2):
         for z in (-.16, .16):
@@ -374,7 +374,7 @@ def locker_door():
     out = [sunk(w, 1.74, .02, (w / 2, .02, 0), tone_, .018, .004, .003, slope=.003), *louvers(w / 2, 1.565, .006, .2, 6, tone_, .019, .007), *louvers(w / 2, .13, .006, .2, 6, tone_, .019, .007)]
     out += holder(w / 2, 1.5, .006, .17, .04, card=False) + [box((.17, .04, .001), (w / 2, 1.48, .006), "#e8e3d1 r0.5")]
     # A recessed handle with its latch
-    out += [sunk(.05, .16, .008, (w - .055, .84, .008), CHROME, .006, .006, .002), box((.018, .07, .014), (w - .055, .87, .012), CHROME, r=.004, steps=2), lathe([(.007, 0), (.006, .003), (0, .003)], IRONY, at=(w - .055, .965, .01), turn=(90, 0, 0), sides=10)]
+    out += [sunk(.05, .16, .008, (w - .055, .84, .0098), CHROME, .006, .006, .002), box((.018, .07, .014), (w - .055, .87, .012), CHROME, r=.004, steps=2), lathe([(.007, 0), (.006, .003), (0, .003)], IRONY, at=(w - .055, .965, .01), turn=(90, 0, 0), sides=10)]
     out += [q for y in (.2, .9, 1.6) for q in hinge(-.001, y, .006, .07, .005, STEEL)]
     return shade(out, .05, .5, 14)
 

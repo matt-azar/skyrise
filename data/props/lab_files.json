@@ -1050,15 +1050,15 @@
       {"size": [0.08969, 0.04464, 0.00045], "at": [0.48, 0.627, 0], "material": "none", "turn": [0, 3, 0], "solid": false, "shape": "model", "scene": "res://art/models/store_things/store_things.glb", "only": "file_gray__4", "fit": [0.89686, 0.89286, 0.9023]}
     ]},
     "lab_files_easel": {"merge": true, "lods": true, "boxes": [
-      {"size": [1.4, 1.85, 0.08], "at": [0, 0, 0], "material": "none"},
-      {"size": [0.06, 0.12, 0.58], "at": [-0.7, 0, 0], "material": "none"},
-      {"size": [0.06, 0.12, 0.58], "at": [0.7, 0, 0], "material": "none"},
-      {"size": [1.3, 0.86, 0.014], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "easel_board", "fit": [1, 1, 1]},
-      {"size": [1.45, 1.78, 0.6], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "easel_board__2", "fit": [1, 1, 1]},
-      {"size": [1.494, 0.06, 0.0585], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "easel_board__3", "fit": [1, 1, 1]},
-      {"size": [1.43955, 0.056, 0.57455], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "easel_board__4", "fit": [1, 1, 1]},
-      {"size": [1.43, 0.035, 0.548], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "easel_board__5", "fit": [1, 1, 1]},
-      {"size": [0.71062, 0.035, 0.05], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "easel_board__6", "fit": [1, 1, 1]}
+      {"size": [1.16, 1.7, 0.08], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.05, 0.11, 0.52], "at": [-0.56, 0, 0], "material": "none"},
+      {"size": [0.05, 0.11, 0.52], "at": [0.56, 0, 0], "material": "none"},
+      {"size": [1.04, 0.7912, 0.0126], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "easel_board", "fit": [0.8, 0.92, 0.9]},
+      {"size": [1.16, 1.6376, 0.54], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "easel_board__2", "fit": [0.8, 0.92, 0.9]},
+      {"size": [1.1952, 0.0552, 0.05265], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "easel_board__3", "fit": [0.8, 0.92, 0.9]},
+      {"size": [1.15164, 0.05152, 0.5171], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "easel_board__4", "fit": [0.8, 0.92, 0.9]},
+      {"size": [1.144, 0.0322, 0.4932], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "easel_board__5", "fit": [0.8, 0.92, 0.9]},
+      {"size": [0.5685, 0.0322, 0.045], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "easel_board__6", "fit": [0.8, 0.92, 0.9]}
     ]},
     "lab_files_desk": {"merge": true, "script": "res://game/props/secret_lab/files_desk.gd", "lods": true, "boxes": [
       {"size": [1.7, 0.045, 0.86], "at": [0, 0.72, 0], "material": "none"},
@@ -1066,15 +1066,15 @@
       {"size": [1.71, 0.765, 0.872], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "desk", "fit": [1, 1, 1]},
       {"size": [1.58, 0.06, 0.7], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "desk__2", "fit": [1, 1, 1]},
       {"size": [1.57, 0.63, 0.42], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "desk__3", "fit": [1, 1, 1]},
-      {"size": [1.18, 0.0927, 0.653], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "desk__4", "fit": [1, 1, 1]},
-      {"size": [1.168, 0.0016, 0.588], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "desk__5", "fit": [1, 1, 1]},
-      {"size": [0.7, 0.004, 0.46], "at": [0, 0.766, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "desk_things", "fit": [1, 1, 1]},
-      {"size": [0.71, 0.008, 0.462], "at": [0, 0.766, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "desk_things__2", "fit": [1, 1, 1]},
-      {"size": [0.98514, 0.0364, 0.50256], "at": [0, 0.766, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "desk_things__3", "fit": [1, 1, 1]},
-      {"size": [1.14669, 0.057, 0.3556], "at": [0, 0.766, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "desk_things__4", "fit": [1, 1, 1]},
-      {"size": [0.24, 0.02, 0.1], "at": [0, 0.766, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "desk_things__5", "fit": [1, 1, 1]},
-      {"size": [0.358, 0.038, 0.10721], "at": [0, 0.766, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "desk_things__6", "fit": [1, 1, 1]},
-      {"size": [0.44517, 0.14834, 0.06514], "at": [0, 0.766, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "desk_things__7", "fit": [1, 1, 1]}
+      {"size": [1.18, 0.0937, 0.653], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "desk__4", "fit": [1, 1, 1]},
+      {"size": [1.168, 0.0036, 0.588], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "desk__5", "fit": [1, 1, 1]},
+      {"size": [0.7, 0.004, 0.46], "at": [0, 0.7678, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "desk_things", "fit": [1, 1, 1]},
+      {"size": [0.71, 0.008, 0.462], "at": [0, 0.7678, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "desk_things__2", "fit": [1, 1, 1]},
+      {"size": [0.98514, 0.0364, 0.50256], "at": [0, 0.7678, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "desk_things__3", "fit": [1, 1, 1]},
+      {"size": [1.14669, 0.057, 0.3556], "at": [0, 0.7678, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "desk_things__4", "fit": [1, 1, 1]},
+      {"size": [0.24, 0.02, 0.1], "at": [0, 0.7678, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "desk_things__5", "fit": [1, 1, 1]},
+      {"size": [0.358, 0.038, 0.10721], "at": [0, 0.7678, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "desk_things__6", "fit": [1, 1, 1]},
+      {"size": [0.44517, 0.14834, 0.06514], "at": [0, 0.7678, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/lab_files/lab_files.glb", "only": "desk_things__7", "fit": [1, 1, 1]}
     ]},
     "lab_files_swivel": {"seats": [{"at": [0, 0.52, 0], "size": [0.6, 1.15, 0.6]}], "boxes": [
       {"size": [0.5, 0.45, 0.46], "at": [0, 0, 0], "material": "none"},
