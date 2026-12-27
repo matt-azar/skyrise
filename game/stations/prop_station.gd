@@ -7,6 +7,8 @@ signal pressed(event: InputEvent)
 
 ## The button that started the station must be let go before it counts again.
 var _armed := false
+var _first_hint := "" # The hint they came to, which is shown again the next time.
+var _said := ""
 
 
 func in_use() -> bool:
@@ -22,8 +24,10 @@ func stick() -> Vector2:
 	return Input.get_vector(&"left", &"right", &"forward", &"back") if player != null else Vector2.ZERO
 
 
+## Shows a hint until the player leaves. While nobody is here, it is what the next one sees.
 func say_hint(text: String) -> void:
 	hint = text
+	_said = text
 	if player != null:
 		player.hint_changed.emit(text)
 
@@ -35,6 +39,13 @@ func aim(at: Transform3D) -> void:
 
 func _begin() -> void:
 	_armed = false
+	_first_hint = hint
+	_said = hint
+
+
+func _finish() -> void:
+	if hint == _said: # Not one that a script has set for good.
+		hint = _first_hint
 
 
 func _process(_delta: float) -> void:

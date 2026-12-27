@@ -9,6 +9,7 @@ const LEAN := 0.32 # Seconds before a diver starts to tip.
 const TUCK := 6.9 # Radians a second.
 const TWIST := 7.5
 const GLIDE := 0.85
+const FLOP := "Belly flop"
 
 var pool: GymPool
 
@@ -25,6 +26,11 @@ var _style := ""
 var _gliding := -1.0
 var _tucked := 0.0
 var _height := 0.0
+
+
+## Said on the board, because a dive is too short to read anything in.
+static func explain(from: Node) -> void:
+	Captions.say(from, "During a dive, hold [Space] to spin and [A] or [D] to twist.", 5.0)
 
 
 ## Leaves from `at` in the basin's space with a speed. Styles: racing, forward, back, bomb.
@@ -103,7 +109,7 @@ func _enter() -> void:
 			score = clampf(3.0 + clean * 4.0 + minf(turns, 3) * 1.0 + minf(twists, 2) * 0.4 + minf(_height, 6.0) * 0.12, 1.0, 10.0)
 			if off > 0.9:
 				score = minf(score, 3.5)
-			title = "Belly flop" if off > 0.9 else ("Forward" if _style == "forward" else "Back") + " dive"
+			title = FLOP if off > 0.9 else ("Forward" if _style == "forward" else "Back") + " dive"
 			if off <= 0.9 and turns > 0:
 				title += ", " + ("one somersault" if turns == 1 else "%d somersaults" % turns)
 			if off <= 0.9 and twists > 0:

@@ -140,6 +140,7 @@ func _make(bench: HospitalPharmacyBench) -> void:
 				Input.action_release(&"fire")
 				await physics_frames(2)
 				check(absf(bench._load - want) < 0.35, "poured %s instead of %d" % [bench._load, want])
+				check(bench._station.hint.contains("pans are level"), "no word that the pans are level")
 				await press(&"forward")
 			"pour":
 				var want := float(bench.steps()[at][2])
@@ -147,6 +148,7 @@ func _make(bench: HospitalPharmacyBench) -> void:
 				await wait_until(func() -> bool: return bench._load >= want - 0.08, 12.0, "a measure in the glass")
 				Input.action_release(&"fire")
 				await physics_frames(2)
+				check(bench._enough, "no word that the line is reached")
 				await press(&"forward")
 			"grind", "stir":
 				await _hold(&"fire", 9.0)

@@ -15,7 +15,8 @@ func _ready() -> void:
 			Vector3(1.3, 1.2, 0.4), Vector3(0, 0.6, -2.2), Vector3(0, 1.67, -2.28), Vector3(0, -2.6, -6.5))
 	_station.pressed.connect(_on_pressed)
 	_station.began.connect(func() -> void:
-		_station.aim(global_transform * Transform3D(Basis(Vector3.RIGHT, -0.62), Vector3(0, 1.67, -2.28))))
+		_station.aim(global_transform * Transform3D(Basis(Vector3.RIGHT, -0.62), Vector3(0, 1.67, -2.28)))
+		GymPoolDive.explain(self))
 	_dive = GymPoolDive.new()
 	_dive.pool = GymPool.of(self)
 	add_child(_dive)

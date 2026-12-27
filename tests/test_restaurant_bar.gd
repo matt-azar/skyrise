@@ -38,6 +38,7 @@ func test_restaurant_bar_hurried_absinthe_is_murky() -> void:
 	(bar.get_node(^"Station") as PropStation).use(game.player)
 	await physics_frames(2)
 	bar.turn_tap(3)
+	await wait_until(func() -> bool: return Captions.showing(bar).contains("too fast"), 4.0, "a word about the hurry")
 	await wait_until(func() -> bool: return bar.notch == 0, 8.0, "the tap to shut itself")
 	check(bar.glass.haste > 0.8, "a stream was not a hurry")
 	bar.take(game.player)
@@ -145,6 +146,10 @@ func test_restaurant_bar_dominoes_move_only_unwatched() -> void:
 		if table.game.fits(mine[i], 0) or table.game.fits(mine[i], 1):
 			table._chosen = i
 	table._refresh()
+	await get_tree().create_timer(0.4).timeout
+	for i: int in mine.size(): # Tiles that fit stand higher than those that don't.
+		var fits := table.game.fits(mine[i], 0) or table.game.fits(mine[i], 1)
+		equal(table._tiles[table._name(mine[i])].position.y > RestBarDominoes.TOP + 0.024, fits, "tile %s stands up" % [mine[i]])
 	await press(&"fire")
 	if table.game.over or table.game.turn != RestBarDominoGame.NOBODY:
 		return # Nobody had nothing to say.
@@ -161,6 +166,7 @@ func test_restaurant_bar_dominoes_move_only_unwatched() -> void:
 		return true, 5.0, "nobody's move")
 	check(not seen[0], "it was played in plain sight")
 	await wait_until(func() -> bool: return not table._looking_away, 5.0, "looking back")
+	check(table._last.visible, "his last tile is not marked")
 	var state := saved(table)
 	table.game.deal()
 	table.restore(state)

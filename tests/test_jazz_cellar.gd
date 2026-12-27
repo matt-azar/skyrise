@@ -90,6 +90,13 @@ func test_gin() -> void:
 	check(still.caught[0] < 0.01 and still.caught[2] < 0.01, "the heads are not in the demijohn")
 	await press(&"fire")
 	equal(still.spout, LullCellarStill.To.HEARTS, "the spout over the hearts")
+	_run_to(still, 0.3)
+	check(still._band.rotation.z < -0.15, "the green on the thermometer does not follow the run")
+	var hot := still.temp
+	still.temp = 150.0
+	still.step(0.1)
+	check(Captions.showing(still).contains("needs more heat"), "nobody says why the spirit stopped")
+	still.temp = hot
 	_run_to(still, LullCellarStill.TAILS_FROM - 0.01)
 	await press(&"fire")
 	still.step(0.5)

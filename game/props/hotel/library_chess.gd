@@ -13,8 +13,8 @@ const NAMES: Array[String] = ["", "pawn", "knight", "bishop", "rook", "queen", "
 ## How far each opponent looks, how much it misjudges, and seconds to think.
 const OPPONENTS: Array[Array] = [["beginner", 1, 110, 1.0], ["club player", 3, 30, 2.0], ["expert", 6, 0, 4.0]]
 ## Seconds of being stared at before the clock starts, and before the move.
-const PATIENCE := 24.0
-const NERVE := 32.0
+const PATIENCE := 8.0
+const NERVE := 16.0
 const EYE := Vector3(0, 1.3, 0.47)
 const FOCUS := Vector3(0, 0.745, 0.0)
 
@@ -42,6 +42,7 @@ var _answer := 0
 var _stared := 0.0
 var _ticks := 0
 var _looks_up := false
+var _looked_down := 0 # When the view went back to the board by itself, in milliseconds.
 var _turn := 0.0
 var _sure := false
 var _notes := PackedStringArray()
@@ -359,6 +360,8 @@ func _process(delta: float) -> void:
 		_stared += delta
 		var ticks := floori(_stared - PATIENCE)
 		if ticks > _ticks and ticks > 0:
+			if _ticks == 0:
+				_say_keys()
 			_ticks = ticks
 			sound("hotel_lib_tick", Vector3(0.36, TOP, -0.2), -2.0)
 			_hands[0].rotate_z(-TAU / 60.0)
@@ -374,6 +377,9 @@ func _process(delta: float) -> void:
 	set_process(false)
 	_turn = 0.0
 	_play(move, seen)
+	if _looks_up and _station.in_use(): # The move is made, so back to the board.
+		_look_up(false)
+		_looked_down = Time.get_ticks_msec()
 
 
 func _is_seen() -> bool:
@@ -435,7 +441,8 @@ func _on_pressed(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed(&"extra") or event is InputEventMouseButton and event.is_pressed() \
 			and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_RIGHT:
-		_look_up(not _looks_up)
+		if Time.get_ticks_msec() - _looked_down > 700: # The view may have just come down by itself.
+			_look_up(not _looks_up)
 		return
 	if event is InputEventKey and event.is_pressed() and not event.is_echo():
 		var key := (event as InputEventKey).physical_keycode
@@ -505,6 +512,8 @@ func _choose(at: int) -> void:
 		_picked = -1 if _picked == at else at
 		sound("click", Vector3(0, TOP, 0), -20.0, 0.8)
 		_show_choices()
+		if _picked >= 0 and _dots.multimesh.visible_instance_count == 0:
+			_refuse("This piece cannot move.")
 		return
 	if _picked < 0:
 		return
@@ -518,6 +527,13 @@ func _choose(at: int) -> void:
 		_choices = found
 		Captions.offer(self, ["Queen", "Knight", "Rook", "Bishop"])
 		_say_keys()
+	else:
+		_refuse("That move is not allowed.")
+
+
+func _refuse(why: String) -> void:
+	sound("click", Vector3(0, TOP, 0), -16.0, 0.6)
+	Captions.say(self, "Your king is in check." if rules.standing() == "check" else why, 2.0)
 
 
 ## Lifts the chosen piece and marks where it may go.

@@ -206,6 +206,9 @@ func test_restaurant_carts_cheese_wants_order_and_the_right_knife() -> void:
 	_hands().discard()
 	var bad := RestCartsDishCheese.judge(["epoisses", "roquefort", "brillat"], [false, false, false])
 	check(bad < 0.4, "strong to mild with the wrong knives is %f" % bad)
+	for one: Array in [[["epoisses", "brillat", "comte"], "before a milder"], [["comte", "mimolette", "morbier"], "too much alike"], [["brillat", "comte", "roquefort"], "wrong knife"]]:
+		var said := RestCartsDishCheese.taste({"picks": one[0], "quality": 0.6})
+		check(said.contains(one[1]), "%s: %s" % [one[0], said])
 
 
 func test_restaurant_carts_sweets_one_slice_is_always_missing() -> void:

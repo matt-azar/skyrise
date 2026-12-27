@@ -4,6 +4,7 @@ extends Prop
 ## on their own time, so tuning away and back does not start them again. What it
 ## hears goes down in the log book beside it. data/radio/shortwave.json has them.
 
+const KEYS := "[A] [D]  Tune     [Shift]  Slowly     [W] [S]  Band     [Q]  Headphones"
 const FRONT := 0.21
 const DIAL := Vector3(-0.055, 0.285, FRONT)
 const DIAL_SIZE := Vector2(0.56, 0.235)
@@ -75,8 +76,9 @@ func _ready() -> void:
 	_voice.max_distance = NEAR
 	_voice.position = DIAL
 	add_child(_voice)
-	_station = station("Tune the receiver", "[A] [D]  Tune     [Shift]  Slowly     [W] [S]  Band     [Q]  Headphones",
+	_station = station("Tune the receiver", KEYS,
 			Vector3(0.84, 0.4, 0.1), Vector3(-0.02, 0.25, FRONT + 0.02), Vector3(0.0, 0.36, 0.78), Vector3(0.0, 0.225, FRONT))
+	_station.began.connect(func() -> void: _station.say_hint(KEYS))
 	_station.pressed.connect(_on_pressed)
 	_station.finished.connect(func() -> void: _wear(false))
 	_power = handle("Switch off the receiver", Vector3(0.06, 0.08, 0.06), Vector3(-0.41, 0.07, FRONT + 0.05), func(_player: Player) -> void:
@@ -236,6 +238,7 @@ func _note(nearest: Dictionary, delta: float) -> void:
 	_held_for += delta
 	if _held_for > NOTE_SECONDS and not nearest.id in found:
 		note_down(nearest.id)
+		_station.say_hint("Written in the log.     " + KEYS)
 
 
 ## Keeps the signal's program going. Returns false while it has nothing to say.

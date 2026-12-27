@@ -13,9 +13,11 @@ var wins: Array[int] = [0, 0]
 
 var _station: PropStation
 var _tiles: Dictionary[String, MeshInstance3D] = {}
+var _moves: Dictionary[MeshInstance3D, Tween] = {} # What each tile is doing.
 var _chosen := 0
 var _side := 1
 var _mark: MeshInstance3D
+var _last: MeshInstance3D # A light edge around the tile M. Personne played last.
 var _score: Label3D
 var _looking_away := false
 var _waiting := 0
@@ -36,8 +38,10 @@ func _ready() -> void:
 			tile.visibility_range_end = 9.0
 			_tiles[_name([low, high])] = tile
 	await FloorManager.breathe(self)
-	_mark = rounded(Vector3(TILE.x, 0.0012, TILE.z), 0.0005, Vector3.ZERO, "#ffcf7a r0.6 g0.7 a0.55")
+	_mark = rounded(Vector3(TILE.x, 0.0012, TILE.z), 0.0005, Vector3.ZERO, "#e8a030 r0.6 g0.3 a0.85")
 	_mark.hide()
+	_last = rounded(Vector3(TILE.x + 0.01, 0.001, TILE.z + 0.01), 0.0004, Vector3.ZERO, "#1f7a72 r0.6")
+	_last.hide()
 	# A slate for the score.
 	var slate := pivot(Vector3(-0.33, TOP, 0.06))
 	slate.rotation.y = 0.35
@@ -107,8 +111,9 @@ func _lay(moving := true) -> void:
 	var mine: Array = game.hands[RestBarDominoGame.YOU]
 	var wide := minf(0.03, 0.42 / maxf(mine.size(), 1))
 	var upright := Basis(Vector3.RIGHT, 1.05) * Basis(Vector3.UP, PI / 2.0)
-	for i: int in mine.size():
-		var lift := 0.012 if i == _chosen and _station.in_use() else 0.0
+	var choosing := _station.in_use() and not game.over and game.turn == RestBarDominoGame.YOU
+	for i: int in mine.size(): # Those that fit stand a little higher.
+		var lift := 0.014 if i == _chosen and _station.in_use() else 0.005 if choosing and (game.fits(mine[i], 0) or game.fits(mine[i], 1)) else 0.0
 		_put(mine[i], Transform3D(upright, Vector3((i - (mine.size() - 1) / 2.0) * wide, TOP + 0.0215 + lift, 0.262)), moving, mine[i])
 	var his: Array = game.hands[RestBarDominoGame.NOBODY]
 	var away := Basis(Vector3.RIGHT, -1.25) * Basis(Vector3.UP, PI / 2.0)
@@ -125,8 +130,12 @@ func _put(tile: Array, to: Transform3D, moving: bool, shown: Array) -> void:
 		return
 	var node := _tiles[_name(tile)]
 	node.set_instance_shader_parameter(&"pips", Vector2(shown[0], shown[1]))
+	if _moves.has(node): # Or it would still go to its old place.
+		_moves[node].kill()
+		_moves.erase(node)
 	if moving and node.position.distance_to(to.origin) > 0.001:
-		create_tween().set_trans(Tween.TRANS_SINE).tween_property(node, "transform", to, 0.25)
+		_moves[node] = create_tween().set_trans(Tween.TRANS_SINE)
+		_moves[node].tween_property(node, "transform", to, 0.25)
 	else:
 		node.transform = to
 
@@ -205,6 +214,7 @@ func act() -> void:
 	if game.over:
 		sound("restaurant_bar_shuffle", Vector3(0, TOP, 0), -8.0)
 		game.deal()
+		_last.hide()
 		_chosen = 0
 		if game.turn == RestBarDominoGame.NOBODY:
 			Captions.say(self, "M. Personne has the highest double and begins.")
@@ -230,6 +240,8 @@ func _after() -> void:
 		wins[game.winner] += 1
 		if game.winner == RestBarDominoGame.YOU:
 			fact("dominoes_won")
+		if not game.hands[0].is_empty() and not game.hands[1].is_empty():
+			Captions.say(self, "Neither side can play. You hold %d points and M. Personne holds %d. The lower number wins." % [game.weight(RestBarDominoGame.YOU), game.weight(RestBarDominoGame.NOBODY)], 6.0)
 	if _station.in_use():
 		_refresh()
 	else:
@@ -262,7 +274,14 @@ func _look_away() -> void:
 func nobody_moves() -> void:
 	if game.over or game.turn != RestBarDominoGame.NOBODY:
 		return
+	var before: Array[int] = [game.arms[0].size(), game.arms[1].size()]
 	game.nobody_moves()
+	_last.hide()
+	for side: int in 2:
+		if game.arms[side].size() > before[side]:
+			_last.transform = _pose_on_table(side, game.arms[side].size() - 1)
+			_last.position.y = TOP + 0.0006
+			_last.show()
 	sound("restaurant_bar_domino", Vector3(0, TOP, 0), -6.0, 0.92)
 	_after()
 	_lay(false)
@@ -291,5 +310,6 @@ func restore(state: Variant) -> void:
 		game.set_state(from.game)
 	var saved: Array = from.get("wins", [0, 0])
 	wins = [int(saved[0]), int(saved[1])]
+	_last.hide()
 	_lay(false)
 	_wait_for_nobody()

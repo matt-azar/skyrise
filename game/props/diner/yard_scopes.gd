@@ -12,7 +12,7 @@ const HOLD := 6.0 # Degrees from the middle that count as held.
 const RESTS: Array[float] = [42.0, 48.0, 54.0]
 const SPEED := 26.0 # Degrees a second.
 const TABLE := 0.92
-const HINT := "[A] [D] [W] [S]  Sweep      [Space]  Time!      [Esc]  Step away"
+const HINT := "[A] [D] [W] [S]  Sweep      [Space]  Mark the time as it crosses the red wire      [Esc]  Step away"
 
 var _stations: Array[PropStation] = []
 var _tubes: Array[Node3D] = []
@@ -173,9 +173,9 @@ func call_time() -> void:
 		return
 	sound("switch", _tubes[_using].position, -6.0, 1.6)
 	if not watch.is_up:
-		_tell("Nothing on the wire yet. %s" % _soon(watch.wait_left()))
+		_tell("The satellite is not up yet. %s" % _soon(watch.wait_left()))
 	elif _timed:
-		_tell("One mark for each pass.")
+		_tell("You can mark each pass only once.")
 	elif looking().angle_to(watch.way()) > deg_to_rad(HOLD * 1.6):
 		_tell("It isn't in the ring.")
 	else:
@@ -184,13 +184,13 @@ func call_time() -> void:
 		fact("diner_satellite_timed")
 		var beside := absf(float(result.error))
 		if result.good:
-			_tell("Time!  %.1f s off. On the chart it goes." % beside if beside > 0.05 else "Time!  Exactly on the wire.")
+			_tell("%.1f s too %s. It goes on the chart." % [beside, "early" if float(result.error) < 0.0 else "late"] if beside > 0.05 else "It was exactly on the wire. It goes on the chart.")
 		else:
-			_tell("%.1f s too %s. In the log, but not on the chart." % [beside, "early" if float(result.error) < 0.0 else "late"])
+			_tell("%.1f s too %s. It goes in the log, but not on the chart." % [beside, "early" if float(result.error) < 0.0 else "late"])
 
 
 static func _soon(seconds: float) -> String:
-	return "Any moment now." if seconds < 20.0 else "About a minute to go." if seconds < 80.0 else "A few minutes to go."
+	return "It rises in about %d seconds." % maxi(ceili(seconds / 10.0) * 10, 10)
 
 
 func _tell(text: String) -> void:

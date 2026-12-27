@@ -211,10 +211,18 @@ func test_hospital_surgery_tray() -> void:
 	await use(tray.get_node(^"Station") as PropStation, "the instruments")
 	for i: int in HospitalSurgeryTray.ASKS:
 		await wait_until(func() -> bool: return not tray.wanted.is_empty(), 12.0, "request %d" % (i + 1))
-		tray.hand_over(tray.wanted if i != 1 else ("mallet" if tray.wanted != "mallet" else "mirror"))
+		var asked := tray.wanted
+		tray.hand_over(asked if i != 7 else ("mallet" if asked != "mallet" else "mirror"))
+		if i == 7: # By now the cards are turned over.
+			var card := HospitalSurgeryTray.IDS.find(asked)
+			check(tray._cards[card].visible and not tray._cards[(card + 1) % 8].visible, "the right one is not pointed out")
 	await wait_until(func() -> bool: return not tray.is_playing, 8.0, "the end of the record")
 	equal(tray.right, HospitalSurgeryTray.ASKS - 1, "handed over rightly")
 	equal(tray.best, tray.right, "the best score")
+	await press(&"fire")
+	check(tray.is_playing and tray.right == 0, "Space does not start it again")
+	tray.is_playing = false
+	tray._finish()
 	await wait_until(func() -> bool: return game.player.station == null, 8.0, "stepping back")
 	_again(tray)
 	equal(tray.best, HospitalSurgeryTray.ASKS - 1, "the best score later")

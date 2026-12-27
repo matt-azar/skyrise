@@ -8,6 +8,8 @@ const TRAYS: Array[Vector3] = [Vector3(-0.12, 0.9, 0.06), Vector3(0.24, 0.9, 0.0
 const KEEP_PRINTS := 6
 const KEEP_FILM := 6
 const ROCK_SECONDS := 7.0
+const DARKENS := 1.25 ## Part of the bath after which a finished picture goes darker.
+const TRAY_HINTS: Array[String] = ["[D]  Next tray", "[D]  Next tray", "[D]  Hang the print up"]
 const ROCK_HINT := "[Space]  Rock the tray      [D]  Next tray"
 const GROUP := &"hotel_darkroom"
 
@@ -150,13 +152,14 @@ func _process(delta: float) -> void:
 	_show_bath()
 	if before < 1.0 and _bath >= 1.0:
 		Captions.say(self, "The picture is ready. Move it to the next tray before it goes dark.")
-	elif before < 1.6 and _bath >= 1.6:
+		_station.say_hint(TRAY_HINTS[0])
+	elif before < 1.8 and _bath >= 1.8:
 		Captions.say(self, "The print has gone black.")
 
 
 ## The picture comes up out of the white, then darkens if it is left in.
 func _show_bath() -> void:
-	var over := clampf((_bath - 1.05) / 0.55, 0.0, 1.0)
+	var over := clampf((_bath - DARKENS) / 0.55, 0.0, 1.0)
 	var tone := 1.0 - over * 0.97
 	_image.albedo_color = Color(tone, tone, tone, smoothstep(0.12, 1.0, _bath))
 
@@ -176,6 +179,7 @@ func _next_tray() -> void:
 		await tween.finished
 		sound("hotel_slosh", TRAYS[_tray], -16.0, 1.2)
 		Captions.say(self, "The print is in the stop bath." if _tray == 1 else "The print is in the fixer.")
+		_station.say_hint(TRAY_HINTS[_tray])
 	else:
 		var prints: Array = kept.get_or_add("prints", [])
 		if _latent != null:

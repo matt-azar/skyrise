@@ -105,8 +105,12 @@ func throw_carrier() -> void:
 		_shift_best()
 		_set_air(false)
 		sound("radio_spin_down", Vector3(0, 1, 0.3), -8.0)
-	elif tripped or not plate or match_quality() < TUNED:
-		trip()
+	elif tripped:
+		_flick("carrier")
+		_ask_for_reset()
+		return
+	elif not plate or match_quality() < TUNED:
+		trip("The antenna was not tuned." if plate else "The plate voltage was off.")
 		return
 	else:
 		_set_air(true)
@@ -117,9 +121,10 @@ func throw_filaments() -> void:
 	sound("radio_small_switch", _handles.filaments.position, -4.0)
 	if tripped:
 		_flick("filaments")
+		_ask_for_reset()
 		return
 	if filaments and plate:
-		trip()
+		trip("The plate voltage was still on.")
 		return
 	filaments = not filaments
 	if filaments:
@@ -130,14 +135,15 @@ func throw_filaments() -> void:
 func throw_plate() -> void:
 	sound("button", _handles.plate.position, -4.0)
 	if tripped:
+		_ask_for_reset()
 		return
 	if plate:
 		if _on:
-			trip()
+			trip("The carrier was still on.")
 			return
 		plate = false
 	elif not is_warm():
-		trip()
+		trip("The filaments were not warm.")
 		return
 	else:
 		plate = true
@@ -154,8 +160,12 @@ func throw_breaker() -> void:
 	_show()
 
 
-## Out of order. Everything lets go at once.
-func trip() -> void:
+func _ask_for_reset() -> void:
+	Captions.say(self, "Reset the main breaker first.")
+
+
+## Out of order. Everything lets go at once, and the reason is said.
+func trip(why: String) -> void:
 	var was_warm := filaments
 	tripped = true
 	filaments = false
@@ -165,7 +175,7 @@ func trip() -> void:
 	if was_warm:
 		sound("radio_spin_down", Vector3(0, 1, 0.3), -10.0)
 	_set_air(false)
-	Captions.say(self, "The breaker has tripped.")
+	Captions.say(self, "The breaker has tripped. " + why, 5.0)
 	_show()
 
 
@@ -284,7 +294,7 @@ func _tune(delta: float) -> void:
 	_wheel.rotation.z = -tuning * TAU * 2.0
 	if _on and match_quality() < 0.3:
 		_station.leave()
-		trip()
+		trip("The antenna was tuned too far off.")
 
 
 func _move_socket_glow(delta: float) -> void:

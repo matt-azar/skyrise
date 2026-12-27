@@ -31,12 +31,22 @@ func test_hotel_library_chess_is_played_unseen() -> void:
 	table.strength = 0
 	await get_tree().create_timer(0.6).timeout
 	check(not table.move_player("e2", "e5"), "a pawn went three squares")
+	table._choose(HotelChessRules.square("a1"))
+	check(Captions.showing(table).contains("cannot move"), "a rook that is shut in says nothing")
+	table._choose(HotelChessRules.square("e2"))
+	table._choose(HotelChessRules.square("e5"))
+	check(Captions.showing(table).contains("not allowed"), "a wrong move says nothing")
+	equal(table.played.size(), 0, "moves after a wrong one")
+	table._choose(HotelChessRules.square("e2"))
 	check(table.move_player("e2", "e4"), "e4 was refused")
 	check(table.is_waiting(), "it is not their move")
 	await get_tree().create_timer(2.5).timeout
 	equal(table.played.size(), 1, "moves made while being watched")
 	await press(&"extra") # Look up.
 	await wait_until(func() -> bool: return table.played.size() == 2, 6.0, "their move")
+	check(not table._looks_up, "the view stays up after their move")
+	await press(&"extra") # Pressed too late: the board stays in view.
+	check(not table._looks_up, "looking back turned into looking up")
 	await press(&"leave")
 	var saved: Variant = table.capture()
 	table.new_game(1)

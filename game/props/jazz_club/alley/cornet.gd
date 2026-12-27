@@ -120,6 +120,7 @@ func blow(which: int) -> void:
 			at = 0
 			times += 1
 			fact("jazz_alley_cornet")
+			Captions.say(self, "You played the whole tune.")
 		_show()
 	var fingers: Array = [[], [0, 2], [0, 1], [0], [], [0, 1], [1], [], [0]][which]
 	for i: int in 3:

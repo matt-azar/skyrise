@@ -163,6 +163,8 @@ func start_search(where := "") -> void:
 		_station.leave()
 		return
 	hidden = choices.pick_random()
+	for node: Node in get_tree().get_nodes_in_group(HauntedHideaway.GROUP):
+		(node as HauntedHideaway).shut()
 	hidden.hide_her(true)
 	state = State.SEEKING
 	_station.leave()

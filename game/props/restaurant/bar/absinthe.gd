@@ -357,6 +357,7 @@ func _run_tap(delta: float) -> void:
 		return
 	var amount := RATE[notch] * delta
 	var before := glass.water
+	var hurried := glass.haste
 	glass.haste = clampf(glass.haste + amount * RUSH[notch], 0.0, 1.0)
 	glass.water = minf(glass.water + amount, 1.25)
 	if sugar > 0.0: # The cube is gone when the drink is three parts done.
@@ -374,6 +375,8 @@ func _run_tap(delta: float) -> void:
 		var fall := 1.0 - _until_drop / 0.62
 		_drop.visible = fall < 0.45
 		_drop.position = SPOUT.lerp(Vector3(SPOUT.x, _landing(), SPOUT.z), pow(fall / 0.45, 2.0))
+	if hurried < 0.2 and glass.haste >= 0.2:
+		_say("The water is running in too fast. Close the tap a little.")
 	if before < 0.95 and glass.water >= 0.95:
 		_say("That is enough water. Close the tap.")
 	if glass.water >= 1.25:
