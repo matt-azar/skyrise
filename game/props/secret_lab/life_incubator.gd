@@ -23,9 +23,9 @@ var _rock := 0.0
 func _ready() -> void:
 	remember()
 	_rack = pivot(RACK)
-	rounded(Vector3(0.5, 0.012, 0.34), 0.004, Vector3(0, -0.03, 0), "#b9bcbd r0.35 m0.85", _rack)
+	rounded(Vector3(0.5, 0.012, 0.34), 0.004, Vector3(0, -0.03, 0), "lab_aluminum", _rack)
 	for i: int in 6 if batch == 0 else 0:
-		box(Vector3(0.008, 0.02, 0.34), Vector3(-0.22 + i * 0.088, -0.018, 0), "#b9bcbd r0.35 m0.85", _rack)
+		box(Vector3(0.008, 0.02, 0.34), Vector3(-0.22 + i * 0.088, -0.018, 0), "lab_aluminum", _rack)
 	var shell := _egg_mesh()
 	for i: int in 12 if batch == 0 else 1:
 		var egg := pivot(Vector3(-0.176 + (i % 4) * 0.117, 0.004, -0.1 + floori(i / 4.0) * 0.1) if batch == 0 else Vector3(0, 0.03, 0), _rack)
@@ -48,15 +48,15 @@ func _ready() -> void:
 	# The crank on the right
 	_crank = pivot(Vector3(0.36, 1.05, 0.1))
 	_crank.rotation.z = -PI / 2.0
-	cylinder(0.016, 0.03, Vector3.ZERO, "#7f8486 r0.4 m0.8", _crank)
-	rounded(Vector3(0.016, 0.008, 0.1), 0.003, Vector3(0, 0.015, 0.04), "#7f8486 r0.4 m0.8", _crank)
+	cylinder(0.016, 0.03, Vector3.ZERO, "lab_steel", _crank)
+	rounded(Vector3(0.016, 0.008, 0.1), 0.003, Vector3(0, 0.015, 0.04), "lab_steel", _crank)
 	cylinder(0.011, 0.05, Vector3(0, 0.04, 0.08), "#17130f r0.35", _crank)
 	handle("Turn the eggs" if batch == 0 else "Turn Specimen 8", Vector3(0.16, 0.24, 0.26), Vector3(0.42, 1.05, 0.1), _turn).name = "Crank"
 	_door = pivot(DOOR)
 	for bar: Array in [[Vector3(0.62, 0.035, 0.02), Vector3(0.31, 0.21, 0)], [Vector3(0.62, 0.035, 0.02), Vector3(0.31, -0.21, 0)], [Vector3(0.035, 0.42, 0.02), Vector3(0.018, 0, 0)], [Vector3(0.035, 0.42, 0.02), Vector3(0.602, 0, 0)]]:
-		rounded(bar[0], 0.006, bar[1], "#e4dfcd r0.4", _door)
+		rounded(bar[0], 0.006, bar[1], "lab_ivory", _door)
 	box(Vector3(0.56, 0.39, 0.004), Vector3(0.31, 0, 0), "glass", _door)
-	rounded(Vector3(0.02, 0.1, 0.03), 0.006, Vector3(0.6, 0, 0.022), "#b9bcbd r0.3 m0.9", _door)
+	rounded(Vector3(0.02, 0.1, 0.03), 0.006, Vector3(0.6, 0, 0.022), "lab_aluminum", _door)
 	_door_handle = handle("Open the incubator", Vector3(0.6, 0.44, 0.05), Vector3(0.31, 0, 0.01), func(_player: Player) -> void: _swing(not is_open), _door)
 	_door_handle.name = "Door"
 	_hum = loop("loop_lab_life_incubator", RACK, -16.0, 6.0)

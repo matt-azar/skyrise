@@ -18,7 +18,7 @@ var _is_busy := false
 func _ready() -> void:
 	remember()
 	part(LabFrontKit.disc("clock", 0.52), Vector3(-0.12, 0.09, 0.1245))
-	part(Shapes.lathe(PackedVector2Array([Vector2(0.076, 0), Vector2(0.086, 0), Vector2(0.083, 0.012), Vector2(0.077, 0.008)]), Blocks.material("#b9bcbd r0.3 m0.9"), 28), Vector3(-0.12, 0.09, 0.122)).rotation.x = PI / 2.0
+	part(Shapes.lathe(PackedVector2Array([Vector2(0.076, 0), Vector2(0.086, 0), Vector2(0.083, 0.012), Vector2(0.077, 0.008)]), Blocks.material("lab_aluminum"), 28), Vector3(-0.12, 0.09, 0.122)).rotation.x = PI / 2.0
 	_face_hands()
 	for i: int in NAMES.size():
 		var at := RACK + Vector3(-0.055 + (i % 2) * 0.11, 0.2 - (i / 2) * 0.135, 0)
@@ -40,7 +40,7 @@ func _ready() -> void:
 func _face_hands() -> void:
 	for hand: Array in [[0.04, 0.006, -TAU * 5.0 / 12.0], [0.058, 0.004, 0.0]]:
 		var turning := pivot(Vector3(-0.12, 0.09, 0.126 + float(hand[1]) * 0.2))
-		box(Vector3(hand[1], hand[0], 0.001), Vector3(0, float(hand[0]) / 2.0 - 0.006, 0), "#26282a r0.5", turning)
+		box(Vector3(hand[1], hand[0], 0.001), Vector3(0, float(hand[0]) / 2.0 - 0.006, 0), "lab_black", turning)
 		turning.rotation.z = hand[2]
 
 

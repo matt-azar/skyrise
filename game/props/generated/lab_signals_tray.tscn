@@ -1,13 +1,8 @@
 [gd_scene format=4]
-; built from fad1da7292878ec34b2fce357fece3dc as f3e1948490e73d8f5857272e533f6033
+; built from f02ffca9d6b1076a286d2fd8a5899c12 as d861fb44def9ba4abdc4384e6385c8b3
 
-[ext_resource type="Script" path="res://game/props/secret_lab/signals_tray.gd" id="ext_1"]
-
-[sub_resource type="StandardMaterial3D" id="paint_608672b70f"]
-resource_name = "#7f8486 r0.4 m0.8"
-albedo_color = Color(0.49803922, 0.5176471, 0.5254902, 1)
-metallic = 0.8
-roughness = 0.4
+[ext_resource type="Material" path="res://art/materials/lab_steel.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/secret_lab/signals_tray.gd" id="ext_2"]
 
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(42, 38)
@@ -17,7 +12,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 180,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4AYABhAGIAYQBjAGIAZABlAGYAZQBnAGYAaABpAGoAaQBrAGoAbABtAG4AbQBvAG4AcABxAHIAcQBzAHIAdAB1AHYAdQB3AHYA"),
-"material": SubResource("paint_608672b70f"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 120,
@@ -25,7 +20,7 @@ _surfaces = [{
 }]
 
 [node name="LabSignalsTray" type="StaticBody3D" unique_id=1900950804]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

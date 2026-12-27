@@ -9,7 +9,7 @@ func _ready() -> void:
 	ready.connect(LabFilesKit.letters.bind(self), CONNECT_ONE_SHOT)
 	var art := LabFilesArt.new()
 	art.cylinder(0.03, 0.02, Vector3(0, 0, 0.01), "#26282a r0.4", Vector3(90, 0, 0), 24)
-	art.box(Vector3(0.004, 0.024, 0.003), Vector3(0, 0.014, 0.021), "#e4dfcd r0.5")
+	art.box(Vector3(0.004, 0.024, 0.003), Vector3(0, 0.014, 0.021), "lab_ivory")
 	_knob = pivot(Vector3(0, -0.015, 0.022))
 	part(art.build(), Vector3.ZERO, _knob)
 	var marks := LabFilesArt.new()

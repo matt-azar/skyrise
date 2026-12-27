@@ -81,8 +81,8 @@ class CabinetDoor extends Door:
 			for row: int in 4:
 				var y := 1.225 - row * 0.325
 				add.call(Vector3(0.5, 0.3, 0.02), Vector3(x, y, DEEP - 0.012), FACE, 0.007)
-				add.call(Vector3(0.12, 0.018, 0.03), Vector3(x, y - 0.05, DEEP + 0.01), "#b9bcbd r0.3 m0.9", 0.006)
-				add.call(Vector3(0.13, 0.05, 0.004), Vector3(x, y + 0.04, DEEP), "#b9bcbd r0.3 m0.9")
+				add.call(Vector3(0.12, 0.018, 0.03), Vector3(x, y - 0.05, DEEP + 0.01), "lab_aluminum", 0.006)
+				add.call(Vector3(0.13, 0.05, 0.004), Vector3(x, y + 0.04, DEEP), "lab_aluminum")
 				add.call(Vector3(0.115, 0.036, 0.005), Vector3(x, y + 0.04, DEEP + 0.0005), "#e6dfc9 r0.9")
 			for shelf: int in 2:
 				add.call(Vector3(0.53, 0.36, DEEP - 0.05), Vector3(x + 0.006 * (shelf - side), 1.59 + shelf * 0.37, DEEP / 2.0 - 0.015), ["#9b8458 r0.95", "#a48d60 r0.95"][(shelf + side) % 2], 0.004)
@@ -93,7 +93,7 @@ class CabinetDoor extends Door:
 			add.call(Vector3(width, 0.07, 0.025), Vector3(0, 0.25 + i * 0.85, -0.02), "#8f7448 r0.9")
 		for i: int in 4: # It stands on casters.
 			parts.append([Blocks.cylinder_mesh(Vector3(0.04, 0.03, 0.04), "#1a1a1b r0.8"), LabFrontKit.at(-0.48 + (i % 2) * 0.96, 0.02, 0.06 + (i / 2) * 0.3, Vector3(0, 0, PI / 2.0))])
-		add.call(Vector3(0.2, 0.03, 0.03), Vector3(0.36, 1.02, -0.05), "#b9bcbd r0.3 m0.9", 0.01)
+		add.call(Vector3(0.2, 0.03, 0.03), Vector3(0.36, 1.02, -0.05), "lab_aluminum", 0.01)
 		var body := MeshInstance3D.new()
 		body.mesh = LabFrontKit.join(parts)
 		_hinge.add_child(body)

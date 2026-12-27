@@ -378,13 +378,13 @@ func _build() -> void:
 		art.cylinder(0.007, 0.075, hub + Vector3(-0.01, 0, 0), TRIM, Vector3(0, 0, 90), 10)
 	# Its back, with the switches, and a dimmer for the room on a cord
 	art.rounded(Vector3(0.17, 0.07, 0.03), 0.008, Vector3(0.0, 0.095, -0.175), DARK)
-	art.text("MOTOR", 0.014, Vector3(-0.045, 0.121, -0.1915), "#e4dfcd r0.6", "sign", Vector3(0, 180, 0))
-	art.text("LAMP", 0.014, Vector3(0.055, 0.121, -0.1915), "#e4dfcd r0.6", "sign", Vector3(0, 180, 0))
+	art.text("MOTOR", 0.014, Vector3(-0.045, 0.121, -0.1915), "#e4dfcd r0.5", "sign", Vector3(0, 180, 0))
+	art.text("LAMP", 0.014, Vector3(0.055, 0.121, -0.1915), "#e4dfcd r0.5", "sign", Vector3(0, 180, 0))
 	art.rounded(Vector3(0.07, 0.045, 0.1), 0.01, Vector3(-0.25, 0.0225, -0.17), DARK)
-	art.text("ROOM", 0.014, Vector3(-0.25, 0.0456, -0.2), "#e4dfcd r0.6", "sign", Vector3(-90, 180, 0))
+	art.text("ROOM", 0.014, Vector3(-0.25, 0.0456, -0.2), "#e4dfcd r0.5", "sign", Vector3(-90, 180, 0))
 	art.cylinder(0.014, 0.014, Vector3(-0.25, 0.05, -0.16), TRIM, Vector3.ZERO, 14)
 	art.tube([Vector3(-0.25, 0.015, -0.12), Vector3(-0.2, 0.008, 0.0), Vector3(-0.12, 0.008, 0.05), Vector3(-0.08, 0.02, 0.06)], 0.005, DARK)
-	art.rounded(Vector3(0.12, 0.045, 0.004), 0.002, Vector3(-0.0865, 0.12, 0.06), "#e4dfcd r0.5", Vector3(0, 90, 0))
+	art.rounded(Vector3(0.12, 0.045, 0.004), 0.002, Vector3(-0.0865, 0.12, 0.06), "lab_ivory", Vector3(0, 90, 0))
 	part(art.build(), Vector3.ZERO)
 	for x: float in [-0.045, 0.055]:
 		var lever := LabFilesArt.new()

@@ -62,15 +62,15 @@ func _ready() -> void:
 	_heard = ball(0.017, Vector3(0.565, -0.13, 0.002), LabSignalsKit.DARK, upright)
 	_pen = pivot(Vector3(-0.284, -0.13, 0.012), slope)
 	box(Vector3(0.012, 0.012, 0.01), Vector3.ZERO, "#1c1a18 r0.4", _pen)
-	tube([Vector3(0, 0, 0), Vector3(-0.004, 0.0, 0.004)], 0.0022, "#b9bcbd r0.3 m0.85", _pen)
-	box(Vector3(0.004, 0.27, 0.004), Vector3(-0.278, 0, 0.012), "#b9bcbd r0.3 m0.85", slope)
+	tube([Vector3(0, 0, 0), Vector3(-0.004, 0.0, 0.004)], 0.0022, "lab_aluminum", _pen)
+	box(Vector3(0.004, 0.27, 0.004), Vector3(-0.278, 0, 0.012), "lab_aluminum", slope)
 	_figures = LabSignalsKit.digits(self, "", 0.046, Vector3(0, 0.153, 0.004), slope)
 	_knob = LabSignalsKit.knob(self, Vector3(0, -0.05, 0.003), 0.072, slope)
 	_band_knob = LabSignalsKit.knob(self, Vector3(0.39, -0.005, 0.003), 0.04, slope)
 	_volume_knob = LabSignalsKit.knob(self, Vector3(0.655, 0.07, 0.003), 0.023, slope)
 	_switch = pivot(Vector3(0.655, -0.075, 0.004), slope)
 	lathe([Vector2(0.0045, 0), Vector2(0.0065, 0.03), Vector2(0.005, 0.034), Vector2(0, 0.035)], Vector3.ZERO, "#b9bcbd r0.25 m0.9", _switch).rotation.x = PI / 2.0
-	cylinder(0.012, 0.006, Vector3(0.655, -0.075, 0.003), "#7f8486 r0.4 m0.8", slope).rotation.x = PI / 2.0
+	cylinder(0.012, 0.006, Vector3(0.655, -0.075, 0.003), "lab_steel", slope).rotation.x = PI / 2.0
 	_record = LabSignalsKit.button(self, Vector3(0.418, -0.195, 0.002), 0.012, "#5a1a3c r0.35", slope)
 
 	desk = station("Tune the receiver", "[A] [D]  Tune     [W] [S]  Bandwidth     [Space]  Tape it     [Q]  Go to the antenna",

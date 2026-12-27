@@ -1,8 +1,9 @@
 [gd_scene format=4]
-; built from f297b7e57c386533f4be34f86cf4a46e as 3dd4afd6063e701ca3d0bf7f4c712512
+; built from fe923c8a627735b7fe784f1dae0c944d as 60e0ea71107a56d376ecad906f6db067
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
-[ext_resource type="Script" path="res://game/props/secret_lab/talks_deck.gd" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/lab_ivory.tres" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/secret_lab/talks_deck.gd" id="ext_3"]
 
 [sub_resource type="StandardMaterial3D" id="paint_b39418d636"]
 resource_name = "#8d8067 r0.5"
@@ -20,11 +21,6 @@ resource_name = "#d6d6cf r0.3 m0.6"
 albedo_color = Color(0.8392157, 0.8392157, 0.8117647, 1)
 metallic = 0.6
 roughness = 0.3
-
-[sub_resource type="StandardMaterial3D" id="paint_93170472c1"]
-resource_name = "#e4dfcd r0.5"
-albedo_color = Color(0.89411765, 0.8745098, 0.8039216, 1)
-roughness = 0.5
 
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(46, 46)
@@ -67,7 +63,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_93170472c1"),
+"material": ExtResource("ext_2"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -89,7 +85,7 @@ _surfaces = [{
 size = Vector3(0.48, 0.15, 0.42)
 
 [node name="LabTalksDeck" type="StaticBody3D" unique_id=1427270073]
-script = ExtResource("ext_2")
+script = ExtResource("ext_3")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

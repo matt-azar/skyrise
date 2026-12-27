@@ -1,16 +1,8 @@
 [gd_scene format=4]
-; built from b3d8282078ddd21e890969152cf0ecf0 as e59f441390441fae5f3caef965e219bd
+; built from ff50635518ed421b409b1c6fc96595ca as 854ccb9261938d728f749785d867d9f4
 
-[sub_resource type="StandardMaterial3D" id="paint_ef93fba3af"]
-resource_name = "#8d8b80 r0.55"
-albedo_color = Color(0.5529412, 0.54509807, 0.5019608, 1)
-roughness = 0.55
-
-[sub_resource type="StandardMaterial3D" id="paint_608672b70f"]
-resource_name = "#7f8486 r0.4 m0.8"
-albedo_color = Color(0.49803922, 0.5176471, 0.5254902, 1)
-metallic = 0.8
-roughness = 0.4
+[ext_resource type="Material" path="res://art/materials/lab_steel.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/lab_stone.tres" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_cc44d4ab22"]
 resource_name = "#6f7276 r0.55 m0.5"
@@ -43,7 +35,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_ef93fba3af"),
+"material": ExtResource("ext_2"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -54,7 +46,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_608672b70f"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,

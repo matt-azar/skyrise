@@ -42,7 +42,7 @@ func _ready() -> void:
 	part(slides.build(), Vector3.ZERO, _tray)
 	var button := LabFilesArt.new()
 	for i: int in 3:
-		button.cylinder(0.012, 0.01, Vector3(-0.07 + i * 0.07, 0.153, -0.14), ["#a81f6b r0.5", "#e4dfcd r0.4", "#e4dfcd r0.4"][i], Vector3.ZERO, 14)
+		button.cylinder(0.012, 0.01, Vector3(-0.07 + i * 0.07, 0.153, -0.14), ["#a81f6b r0.5", "lab_ivory", "lab_ivory"][i], Vector3.ZERO, 14)
 	part(button.build(), Vector3(0, 0.024, 0))
 	_glow = ball(0.026, LENS + Vector3(0, 0, -0.015), "#fff3da g5")
 	_switch = handle("Turn on the slides", Vector3(0.06, 0.05, 0.08), Vector3(-0.07, 0.185, -0.15), func(_player: Player) -> void: light(not is_lit))

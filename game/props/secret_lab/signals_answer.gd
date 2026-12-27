@@ -46,8 +46,8 @@ func _ready() -> void:
 	var many := MultiMeshInstance3D.new()
 	many.multimesh = _lamps
 	slope.add_child(many)
-	_buttons["hear"] = LabSignalsKit.button(self, Vector3(0.29, 0.13, 0.002), 0.03, "#8d8b80 r0.4", slope)
-	_buttons["clear"] = LabSignalsKit.button(self, Vector3(0.48, 0.13, 0.002), 0.03, "#8d8b80 r0.4", slope)
+	_buttons["hear"] = LabSignalsKit.button(self, Vector3(0.29, 0.13, 0.002), 0.03, "lab_stone", slope)
+	_buttons["clear"] = LabSignalsKit.button(self, Vector3(0.48, 0.13, 0.002), 0.03, "lab_stone", slope)
 	_buttons["send"] = LabSignalsKit.button(self, Vector3(0.385, -0.055, 0.002), 0.062, "#a81f6b r0.35", slope)
 	_frame = pivot(Vector3.ZERO, slope)
 	for side: float in [-1.0, 1.0]:

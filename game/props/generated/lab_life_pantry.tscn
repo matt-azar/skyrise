@@ -1,17 +1,10 @@
 [gd_scene format=4]
-; built from 06635766a68218b272713f904b7279f8 as 9e62d6fa1f233fc68455b7b1ba3f82fb
+; built from b04095f48cd1bf3846cd2f5dd5015aef as cc8b98f9a2c5acb95b03554c3c329872
 
-[ext_resource type="Script" path="res://game/props/secret_lab/life_pantry.gd" id="ext_1"]
-
-[sub_resource type="StandardMaterial3D" id="paint_841b3d37fc"]
-resource_name = "#b7a27c r0.45"
-albedo_color = Color(0.7176471, 0.63529414, 0.4862745, 1)
-roughness = 0.45
-
-[sub_resource type="StandardMaterial3D" id="paint_93170472c1"]
-resource_name = "#e4dfcd r0.5"
-albedo_color = Color(0.89411765, 0.8745098, 0.8039216, 1)
-roughness = 0.5
+[ext_resource type="Material" path="res://art/materials/lab_aluminum.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/lab_ivory.tres" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/lab_sand.tres" id="ext_3"]
+[ext_resource type="Script" path="res://game/props/secret_lab/life_pantry.gd" id="ext_4"]
 
 [sub_resource type="StandardMaterial3D" id="paint_b233015eca"]
 resource_name = "#8a6440 r0.6"
@@ -34,12 +27,6 @@ cull_mode = 2
 vertex_color_use_as_albedo = true
 roughness = 0.95
 
-[sub_resource type="StandardMaterial3D" id="paint_7a8054ce47"]
-resource_name = "#b9bcbd r0.35 m0.85"
-albedo_color = Color(0.7254902, 0.7372549, 0.7411765, 1)
-metallic = 0.85
-roughness = 0.35
-
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(142, 138)
 _surfaces = [{
@@ -48,7 +35,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 144,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4A"),
-"material": SubResource("paint_841b3d37fc"),
+"material": ExtResource("ext_3"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 96,
@@ -59,7 +46,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 252,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4AYABhAGIAYQBjAGIAZABlAGYAZQBnAGYAaABpAGoAaQBrAGoAbABtAG4AbQBvAG4AcABxAHIAcQBzAHIAdAB1AHYAdQB3AHYAeAB5AHoAeQB7AHoAfAB9AH4AfQB/AH4AgACBAIIAgQCDAIIAhACFAIYAhQCHAIYAiACJAIoAiQCLAIoAjACNAI4AjQCPAI4AkACRAJIAkQCTAJIAlACVAJYAlQCXAJYAmACZAJoAmQCbAJoAnACdAJ4AnQCfAJ4AoAChAKIAoQCjAKIApAClAKYApQCnAKYA"),
-"material": SubResource("paint_93170472c1"),
+"material": ExtResource("ext_2"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 168,
@@ -114,7 +101,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_7a8054ce47"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -131,7 +118,7 @@ size = Vector3(0.03, 1.8599999, 0.39999998)
 size = Vector3(1.4599999, 0.024, 0.38)
 
 [node name="LabLifePantry" type="StaticBody3D" unique_id=1408477121]
-script = ExtResource("ext_1")
+script = ExtResource("ext_4")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

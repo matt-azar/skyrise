@@ -1,23 +1,14 @@
 [gd_scene format=4]
-; built from 0fe538117ccc08ef6a1d18eff352884e as 26130d092b1f0e2802b273931c182848
+; built from 50069d4e62fdaa3c177ab6ad87fd6285 as 51d60e2978a49a5676814d398b926e34
 
-[ext_resource type="Script" path="res://game/props/secret_lab/physics_gyro.gd" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/lab_aluminum.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/lab_black.tres" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/secret_lab/physics_gyro.gd" id="ext_3"]
 
 [sub_resource type="StandardMaterial3D" id="paint_6e93b30824"]
 resource_name = "#96693c r0.55"
 albedo_color = Color(0.5882353, 0.4117647, 0.23529412, 1)
 roughness = 0.55
-
-[sub_resource type="StandardMaterial3D" id="paint_7a8054ce47"]
-resource_name = "#b9bcbd r0.35 m0.85"
-albedo_color = Color(0.7254902, 0.7372549, 0.7411765, 1)
-metallic = 0.85
-roughness = 0.35
-
-[sub_resource type="StandardMaterial3D" id="paint_ad16a38ec3"]
-resource_name = "#26282a r0.6"
-albedo_color = Color(0.14901961, 0.15686275, 0.16470589, 1)
-roughness = 0.6
 
 [sub_resource type="StandardMaterial3D" id="paint_de8a379b39"]
 resource_name = "#d8d2c0 r0.9"
@@ -43,7 +34,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 168,
 "index_data": PackedByteArray("AAABAAIAAAACAAMAAAADAAQAAAAEAAUAAAAFAAYAAAAGAAcAAAAHAAgAAAAIAAEACQAKAAsACQAMAAoADQAOAA8ADQAQAA4ADwARABIADwAOABEAEwAUABUAEwAWABQAFQAXABgAFQAUABcAGQAaABsAGQAcABoAGwAdAB4AGwAaAB0AHwAMAAkAHwAgAAwAIQAiACMAIwAiACQAJAAiACUAJQAiACYAJgAiACcAJwAiACgAKAAiACkAKQAiACEAKgArACwAKgAsAC0AKgAtAC4AKgAuAC8AKgAvADAAKgAwACsAMQAyADMAMQA0ADIANQA2ADcANQA4ADYAOQA6ADsAOQA8ADoAOwA9AD4AOwA6AD0APwBAAEEAPwBCAEAAQwA0ADEAQwBEADQARQBGAEcARwBGAEgASABGAEkASQBGAEoASgBGAEsASwBGAEUA"),
-"material": SubResource("paint_7a8054ce47"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 76,
@@ -54,7 +45,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 204,
 "index_data": PackedByteArray("AAABAAIAAAACAAMAAAADAAQAAAAEAAUAAAAFAAYAAAAGAAcAAAAHAAgAAAAIAAkAAAAJAAoAAAAKAAsAAAALAAwAAAAMAA0AAAANAA4AAAAOAAEADwAQABEADwASABAAEQATABQAEQAQABMAFQAWABcAFQAYABYAFwAZABoAFwAWABkAGgAbABwAGgAZABsAHQAeAB8AHQAgAB4AHwAhACIAHwAeACEAIgAjACQAIgAhACMAJAAlACYAJAAjACUAJwAoACkAJwAqACgAKQArACwAKQAoACsALAAtAC4ALAArAC0ALwAwADEALwAyADAAMQASAA8AMQAwABIAMwA0ADUANQA0ADYANgA0ADcANwA0ADgAOAA0ADkAOQA0ADoAOgA0ADsAOwA0ADwAPAA0AD0APQA0AD4APgA0AD8APwA0AEAAQAA0AEEAQQA0ADMAQgBDAEQAQwBFAEQARgBHAEgARwBJAEgASgBLAEwASwBNAEwATgBPAFAATwBRAFAAUgBTAFQAUwBVAFQAVgBXAFgAVwBZAFgA"),
-"material": SubResource("paint_ad16a38ec3"),
+"material": ExtResource("ext_2"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 90,
@@ -73,7 +64,7 @@ _surfaces = [{
 }]
 
 [node name="LabPhysicsGyro" type="StaticBody3D" unique_id=2114131463]
-script = ExtResource("ext_1")
+script = ExtResource("ext_3")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

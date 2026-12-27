@@ -1,18 +1,14 @@
 [gd_scene format=4]
-; built from f6a1d0579c2ffed3d0a01d24e42a5cf9 as 89b8278d5493e5ccc03bbb5459f659b3
+; built from 4d4a994a70d8094aa14d1f72005736ff as 7bd1407858c7d902bdb36822327394a4
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
-[ext_resource type="Script" path="res://game/props/secret_lab/talks_vending.gd" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/lab_black.tres" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/secret_lab/talks_vending.gd" id="ext_3"]
 
 [sub_resource type="StandardMaterial3D" id="paint_db72b9a05f"]
 resource_name = "#8f3a2c r0.4"
 albedo_color = Color(0.56078434, 0.22745098, 0.17254902, 1)
 roughness = 0.4
-
-[sub_resource type="StandardMaterial3D" id="paint_ad16a38ec3"]
-resource_name = "#26282a r0.6"
-albedo_color = Color(0.14901961, 0.15686275, 0.16470589, 1)
-roughness = 0.6
 
 [sub_resource type="StandardMaterial3D" id="paint_7c8ec3393e"]
 resource_name = "#7a3024 r0.4"
@@ -38,7 +34,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_ad16a38ec3"),
+"material": ExtResource("ext_2"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -71,7 +67,7 @@ _surfaces = [{
 size = Vector3(0.8, 1.72, 0.58)
 
 [node name="LabTalksVending" type="StaticBody3D" unique_id=942179533]
-script = ExtResource("ext_2")
+script = ExtResource("ext_3")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

@@ -1,12 +1,8 @@
 [gd_scene format=4]
-; built from 1457c01d9018217e67fe89cca119c7a0 as 5fc0ac4857baf1ef52492c826fee762c
+; built from 48b1b372dd45759bbefd1e2847a7a8da as 4b72c67ddf02427dcc30af4f953e4b68
 
-[ext_resource type="Script" path="res://game/props/hinged.gd" id="ext_1"]
-
-[sub_resource type="StandardMaterial3D" id="paint_93170472c1"]
-resource_name = "#e4dfcd r0.5"
-albedo_color = Color(0.89411765, 0.8745098, 0.8039216, 1)
-roughness = 0.5
+[ext_resource type="Material" path="res://art/materials/lab_ivory.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/hinged.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_d5ae6708c5"]
 resource_name = "#cfc7ae r0.6"
@@ -52,7 +48,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 180,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4AYABhAGIAYQBjAGIAZABlAGYAZQBnAGYAaABpAGoAaQBrAGoAbABtAG4AbQBvAG4AcABxAHIAcQBzAHIAdAB1AHYAdQB3AHYA"),
-"material": SubResource("paint_93170472c1"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 120,
@@ -143,7 +139,7 @@ size = Vector3(0.03, 0.62, 0.32)
 size = Vector3(0.59999996, 0.03, 0.32)
 
 [node name="LabLifeCupboard" type="StaticBody3D" unique_id=655632307]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

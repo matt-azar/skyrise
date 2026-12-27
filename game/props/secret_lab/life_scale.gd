@@ -25,11 +25,11 @@ var _busy := false
 func _ready() -> void:
 	remember()
 	_rod = pivot(Vector3(0.0, 2.12, 0.16))
-	rounded(Vector3(0.022, 0.012, 0.36), 0.004, Vector3(0, 0, 0.18), "#b9bcbd r0.3 m0.9", _rod)
-	box(Vector3(0.012, 0.7, 0.006), Vector3(0, -0.34, 0), "#b9bcbd r0.3 m0.9", _rod)
+	rounded(Vector3(0.022, 0.012, 0.36), 0.004, Vector3(0, 0, 0.18), "lab_aluminum", _rod)
+	box(Vector3(0.012, 0.7, 0.006), Vector3(0, -0.34, 0), "lab_aluminum", _rod)
 	_beam = pivot(BEAM)
-	rounded(Vector3(0.46, 0.022, 0.008), 0.002, Vector3(0, 0, 0.03), "#b9bcbd r0.3 m0.9", _beam)
-	rounded(Vector3(0.46, 0.014, 0.008), 0.002, Vector3(0, -0.05, 0.03), "#b9bcbd r0.3 m0.9", _beam)
+	rounded(Vector3(0.46, 0.022, 0.008), 0.002, Vector3(0, 0, 0.03), "lab_aluminum", _beam)
+	rounded(Vector3(0.46, 0.014, 0.008), 0.002, Vector3(0, -0.05, 0.03), "lab_aluminum", _beam)
 	for i: int in 24:
 		box(Vector3(0.0012, 0.009 if i % 4 == 0 else 0.005, 0.0005), Vector3(-0.2 + i * 0.0174, 0.004, 0.0345), "#1b1b1b r0.6", _beam)
 	_slide = pivot(Vector3(-0.2, 0, 0.036), _beam)

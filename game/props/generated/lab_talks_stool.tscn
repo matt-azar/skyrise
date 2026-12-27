@@ -1,20 +1,15 @@
 [gd_scene format=4]
-; built from 7112ed8f162d959879c458fb2536fa60 as 2a91191d22a875a1589c59c52fc52531
+; built from 7082c1ca5f2222a79ef840c695a9b61a as 400bff896205af84c985d9567ecf259d
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
-[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]
-[ext_resource type="Script" path="res://game/props/secret_lab/talks_chair.gd" id="ext_3"]
+[ext_resource type="Material" path="res://art/materials/lab_steel.tres" id="ext_2"]
+[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_3"]
+[ext_resource type="Script" path="res://game/props/secret_lab/talks_chair.gd" id="ext_4"]
 
 [sub_resource type="StandardMaterial3D" id="paint_72c291308d"]
 resource_name = "#7a3f34 r0.55"
 albedo_color = Color(0.47843137, 0.24705882, 0.20392157, 1)
 roughness = 0.55
-
-[sub_resource type="StandardMaterial3D" id="paint_608672b70f"]
-resource_name = "#7f8486 r0.4 m0.8"
-albedo_color = Color(0.49803922, 0.5176471, 0.5254902, 1)
-metallic = 0.8
-roughness = 0.4
 
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(46, 42)
@@ -46,7 +41,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 576,
 "index_data": PackedByteArray("AAABAAIAAAACAAMAAAADAAQAAAAEAAUAAAAFAAYAAAAGAAcAAAAHAAgAAAAIAAkAAAAJAAoAAAAKAAsAAAALAAwAAAAMAA0ADgAPABAADgARAA8AEgATABQAEgAVABMAFAAWABcAFAATABYAFwAYABkAFwAWABgAGQAaABsAGQAYABoAHAAdAB4AHAAfAB0AHgAgACEAHgAdACAAIQAiACMAIQAgACIAJAAlACYAJAAnACUAJgAoACkAJgAlACgAKQAqACsAKQAoACoALAAtAC4ALAAvAC0AMAAxADIAMgAxADMAMwAxADQANAAxADUANQAxADYANgAxADcANwAxADgAOAAxADkAOQAxADoAOgAxADsAOwAxADwAPAAxAD0APgA/AEAAPgBAAEEAPgBBAEIAPgBCAEMAPgBDAEQAPgBEAEUAPgBFAEYAPgBGAEcAPgBHAEgAPgBIAEkAPgBJAEoAPgBKAEsAPgBLAEwAPgBMAE0APgBNAE4APgBOAE8APgBPAFAAPgBQAFEAPgBRAFIAPgBSAFMAPgBTAFQAPgBUAFUAPgBVAFYAPgBWAFcAWABZAFoAWABbAFkAWgBcAF0AWgBZAFwAXQBeAF8AXQBcAF4AYABhAGIAYABjAGEAYgBkAGUAYgBhAGQAZgBnAGgAZgBpAGcAaABqAGsAaABnAGoAawBsAG0AawBqAGwAbgBvAHAAbgBxAG8AcgBzAHQAcgB1AHMAdAB2AHcAdABzAHYAdwB4AHkAdwB2AHgAegB7AHwAegB9AHsAfAB+AH8AfAB7AH4AfwCAAIEAfwB+AIAAggCDAIQAggCFAIMAhACGAIcAhACDAIYAiACJAIoAiACLAIkAigCMAI0AigCJAIwAjQCOAI8AjQCMAI4AkACRAJIAkACTAJEAlACVAJYAlACXAJUAlgCYAJkAlgCVAJgAmQCaAJsAmQCYAJoAnACdAJ4AnACfAJ0AngCgAKEAngCdAKAAoQCiAKMAoQCgAKIAowCkAKUAowCiAKQApQCmAKcApQCkAKYApwCoAKkApwCmAKgAqQCqAKsAqQCoAKoAqwCsAK0AqwCqAKwArQCuAK8ArQCsAK4ArwCwALEArwCuALAAsQCyALMAsQCwALIAswC0ALUAswCyALQAtQC2ALcAtQC0ALYAtwC4ALkAtwC2ALgAuQC6ALsAuQC4ALoAuwC8AL0AuwC6ALwAvQC+AL8AvQC8AL4AvwDAAMEAvwC+AMAAwQDCAMMAwQDAAMIAwwDEAMUAwwDCAMQAxQDGAMcAxQDEAMYAxwDIAMkAxwDGAMgAyQDKAMsAyQDIAMoAywDMAM0AywDKAMwAnwDOAJ0AnQDPAKAAoADQAKIAogDRAKQApADSAKYApgDTAKgAqADUAKoAqgDVAKwArADWAK4ArgDXALAAsADYALIAsgDZALQAtADaALYAtgDbALgAuADcALoAugDdALwAvADeAL4AvgDfAMAAwADgAMIAwgDhAMQAxADiAMYAxgDjAMgAyADkAMoAygDlAMwA"),
-"material": SubResource("paint_608672b70f"),
+"material": ExtResource("ext_2"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 230,
@@ -57,7 +52,7 @@ _surfaces = [{
 size = Vector3(0.36, 0.06, 0.36)
 
 [node name="LabTalksStool" type="StaticBody3D" unique_id=2021096979]
-script = ExtResource("ext_3")
+script = ExtResource("ext_4")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")
@@ -71,6 +66,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
-script = ExtResource("ext_2")
+script = ExtResource("ext_3")
 size = Vector3(0.42, 0.6, 0.42)
 prompt = "Sit down"

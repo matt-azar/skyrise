@@ -1,7 +1,8 @@
 [gd_scene format=4]
-; built from 7138bc202fa5f1c7d06905576a0a1243 as da187dd5b005692249105aa1a6a85949
+; built from 57dae794ff8b7fd036a827d04a5d4b6b as 6105022edd24066c81b551675b5157ec
 
-[ext_resource type="Script" path="res://game/props/secret_lab/front_counter.gd" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/lab_steel.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/secret_lab/front_counter.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_3f4e09f60a"]
 resource_name = "#7d5f3c r0.5"
@@ -49,12 +50,6 @@ roughness = 0.9
 resource_name = "#17130f r0.35"
 albedo_color = Color(0.09019608, 0.07450981, 0.05882353, 1)
 roughness = 0.35
-
-[sub_resource type="StandardMaterial3D" id="paint_608672b70f"]
-resource_name = "#7f8486 r0.4 m0.8"
-albedo_color = Color(0.49803922, 0.5176471, 0.5254902, 1)
-metallic = 0.8
-roughness = 0.4
 
 [sub_resource type="StandardMaterial3D" id="paint_44a2b00a0a"]
 resource_name = "#1d2f55 r0.3"
@@ -191,8 +186,8 @@ _surfaces = [{
 "index_count": 150,
 "index_data": PackedByteArray("AAABAAIAAAACAAMAAQAEAAUAAQAFAAIABAAGAAcABAAHAAUACAAJAAoACAAKAAsACQAMAA0ACQANAAoAAwACAA4AAwAOAA8AAgAFABAAAgAQAA4ABQAHABEAEgATABQACwAKABUACwAVABYACgANABcACgAXABUAGAAZABoAGAAaABsADgAQABwADgAcAB0AHgAWAB8AHgAfACAAFgAVACEAFgAhAB8AFQAXACIAFQAiACEAGwAaACMAGwAjACQAHQAcACUAHQAlACYAJwAoACkAJwApACoAHwAhACsAHwArACwAIQAiAC0AIQAtACsALgAvADAALgAxAC8ALgAyADEALgAzADIALgAwADMANAA1ADYANAA2ADcANAA3ADgANAA4ADkANAA5ADUA"),
 "lods": [0.19430302, PackedByteArray("AAAGAA8ABgAFAA8ABgAHAAUACAAMAAsADAAXAAsADwAFABAABQAHABEAEgATABQACwAXABYAGAAaABsADwAQABwADwAcAB0AHgAWACAAFgAXACIAFgAiACAAGwAaACMAGwAjACQAHQAcACUAHQAlACYAJwApACoAIAAiACwAIgAtACwANwA1ADYANwA4ADUA")],
-"material": SubResource("paint_608672b70f"),
-"name": "#7f8486 r0.4 m0.8",
+"material": ExtResource("ext_1"),
+"name": "lab_steel",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 58,
@@ -242,7 +237,7 @@ blend_shape_mode = 0
 size = Vector3(3.2, 0.92, 0.5)
 
 [node name="LabFrontCounter" type="StaticBody3D" unique_id=488486668]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

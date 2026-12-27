@@ -1,18 +1,13 @@
 [gd_scene format=4]
-; built from eb46163125bad1b5286ff4271a993d32 as ff30ccceb2e453e258217f91330a031b
+; built from be021da1a8544c6c91607172117ed43a as 379877b828b40112c7c3e45eadf162ab
 
-[ext_resource type="Script" path="res://game/props/secret_lab/front_phone.gd" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/lab_steel.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/secret_lab/front_phone.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_d9e3e1a997"]
 resource_name = "#17130f r0.35"
 albedo_color = Color(0.09019608, 0.07450981, 0.05882353, 1)
 roughness = 0.35
-
-[sub_resource type="StandardMaterial3D" id="paint_608672b70f"]
-resource_name = "#7f8486 r0.4 m0.8"
-albedo_color = Color(0.49803922, 0.5176471, 0.5254902, 1)
-metallic = 0.8
-roughness = 0.4
 
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(34, 34)
@@ -33,7 +28,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_608672b70f"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -41,7 +36,7 @@ _surfaces = [{
 }]
 
 [node name="LabFrontPhone" type="StaticBody3D" unique_id=703827622]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

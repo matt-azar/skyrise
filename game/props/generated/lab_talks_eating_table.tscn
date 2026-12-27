@@ -1,23 +1,13 @@
 [gd_scene format=4]
-; built from d2f1a923c72975630a905ccfbfaa9c76 as 686843cb0b46f6bd9d2c086291d1f9f9
+; built from 4e2301c1c85573c227e93e5bbd16608d as d1a286a141b9e4f8863d2f0b54857dae
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/lab_aluminum.tres" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/lab_steel.tres" id="ext_3"]
 
 [sub_resource type="StandardMaterial3D" id="paint_e58a6bf03a"]
 resource_name = "#8fa08c r0.4"
 albedo_color = Color(0.56078434, 0.627451, 0.54901963, 1)
-roughness = 0.4
-
-[sub_resource type="StandardMaterial3D" id="paint_7a8054ce47"]
-resource_name = "#b9bcbd r0.35 m0.85"
-albedo_color = Color(0.7254902, 0.7372549, 0.7411765, 1)
-metallic = 0.85
-roughness = 0.35
-
-[sub_resource type="StandardMaterial3D" id="paint_608672b70f"]
-resource_name = "#7f8486 r0.4 m0.8"
-albedo_color = Color(0.49803922, 0.5176471, 0.5254902, 1)
-metallic = 0.8
 roughness = 0.4
 
 [sub_resource type="StandardMaterial3D" id="paint_1783716e10"]
@@ -59,7 +49,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_7a8054ce47"),
+"material": ExtResource("ext_2"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -81,7 +71,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 432,
 "index_data": PackedByteArray("AAABAAIAAAACAAMAAAADAAQAAAAEAAUAAAAFAAYAAAAGAAcAAAAHAAgAAAAIAAkAAAAJAAoAAAAKAAsAAAALAAwAAAAMAA0AAAANAA4AAAAOAA8AAAAPABAAAAAQABEAAAARABIAAAASABMAAAATABQAAAAUABUAAAAVABYAAAAWABcAAAAXABgAAAAYABkAGgAbABwAGgAdABsAHAAeAB8AHAAbAB4AIAAhACIAIAAjACEAIgAkACUAIgAhACQAJQAmACcAJQAkACYAKAApACoAKAArACkAKgAsAC0AKgApACwALQAuAC8ALQAsAC4AMAAxADIAMAAzADEAMgA0ADUAMgAxADQANQA2ADcANQA0ADYAOAA5ADoAOAA7ADkAOgA8AD0AOgA5ADwAPgA/AEAAPgBBAD8AQABCAEMAQAA/AEIAQwBEAEUAQwBCAEQARgBHAEgARgBJAEcASgBLAEwASgBNAEsATABOAE8ATABLAE4ATwBQAFEATwBOAFAAUgBTAFQAUgBVAFMAVABWAFcAVABTAFYAVwBYAFkAVwBWAFgAWQBaAFsAWQBYAFoAXABdAF4AXABfAF0AXgBgAGEAXgBdAGAAYQBiAGMAYQBgAGIAYwBkAGUAYwBiAGQAZQBmAGcAZQBkAGYAZwBoAGkAZwBmAGgAaQBqAGsAaQBoAGoAawBsAG0AawBqAGwAbQBuAG8AbQBsAG4AbwBwAHEAbwBuAHAAcQByAHMAcQBwAHIAcwB0AHUAcwByAHQAdQB2AHcAdQB0AHYAdwB4AHkAdwB2AHgAeQB6AHsAeQB4AHoAewB8AH0AewB6AHwAfQB+AH8AfQB8AH4AfwCAAIEAfwB+AIAAgQCCAIMAgQCAAIIAgwCEAIUAgwCCAIQAhQCGAIcAhQCEAIYAhwCIAIkAhwCGAIgAiQCKAIsAiQCIAIoAiwCMAI0AiwCKAIwAXwCOAF0AXQCPAGAAYACQAGIAYgCRAGQAZACSAGYAZgCTAGgAaACUAGoAagCVAGwAbACWAG4AbgCXAHAAcACYAHIAcgCZAHQAdACaAHYAdgCbAHgAeACcAHoAegCdAHwAfACeAH4AfgCfAIAAgACgAIIAggChAIQAhACiAIYAhgCjAIgAiACkAIoAigClAIwA"),
-"material": SubResource("paint_608672b70f"),
+"material": ExtResource("ext_3"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 166,

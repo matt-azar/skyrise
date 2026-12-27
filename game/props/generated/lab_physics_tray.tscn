@@ -1,10 +1,8 @@
 [gd_scene format=4]
-; built from 04c2becc278de38b3a0b7c5d5075dd23 as 375d1fbfb2435c19d43c23793a743991
+; built from 79aa3a2ca3426eb61f4dab8e7a0a135f as 50df967e62810f938728768f39d449d4
 
-[sub_resource type="StandardMaterial3D" id="paint_ef93fba3af"]
-resource_name = "#8d8b80 r0.55"
-albedo_color = Color(0.5529412, 0.54509807, 0.5019608, 1)
-roughness = 0.55
+[ext_resource type="Material" path="res://art/materials/lab_steel.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/lab_stone.tres" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_6b7f57a69c"]
 resource_name = "#1a1a1b r0.9"
@@ -21,12 +19,6 @@ resource_name = "#4f5a4a r0.7"
 albedo_color = Color(0.30980393, 0.3529412, 0.2901961, 1)
 roughness = 0.7
 
-[sub_resource type="StandardMaterial3D" id="paint_608672b70f"]
-resource_name = "#7f8486 r0.4 m0.8"
-albedo_color = Color(0.49803922, 0.5176471, 0.5254902, 1)
-metallic = 0.8
-roughness = 0.4
-
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(170, 166)
 _surfaces = [{
@@ -35,7 +27,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 108,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYA"),
-"material": SubResource("paint_ef93fba3af"),
+"material": ExtResource("ext_2"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 72,
@@ -79,7 +71,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 432,
 "index_data": PackedByteArray("AAABAAIAAAACAAMAAAADAAQAAAAEAAUAAAAFAAYAAAAGAAEABwAIAAkABwAKAAgACQALAAwACQAIAAsADQAOAA8ADQAQAA4AEQASABMAEQAUABIAEwAVABYAEwASABUAFwAYABkAFwAaABgAGwAcAB0AHQAcAB4AHgAcAB8AHwAcACAAIAAcACEAIQAcABsAIgAjACQAIgAkACUAIgAlACYAIgAmACcAIgAnACgAIgAoACMAKQAqACsAKQAsACoAKwAtAC4AKwAqAC0ALwAwADEALwAyADAAMwA0ADUAMwA2ADQANQA3ADgANQA0ADcAOQA6ADsAOQA8ADoAPQA+AD8APwA+AEAAQAA+AEEAQQA+AEIAQgA+AEMAQwA+AD0ARABFAEYARABGAEcARABHAEgARABIAEkARABJAEoARABKAEsATABNAE4ATABPAE0ATgBQAFEATgBNAFAAUgBTAFQAUgBVAFMAVABWAFcAVABTAFYAWABZAFoAWABbAFkAXABdAF4AXABfAF0AYABhAGIAYgBhAGMAYwBhAGQAZABhAGUAZQBhAGYAZgBhAGcAaABpAGoAaABqAGsAaABrAGwAaABsAG0AaABtAG4AaABuAG8AcABxAHIAcABzAHEAcgB0AHUAcgBxAHQAdgB3AHgAdgB5AHcAegB7AHwAegB9AHsAfAB+AH8AfAB7AH4AgACBAIIAgACDAIEAhACFAIYAhgCFAIcAhwCFAIgAiACFAIkAiQCFAIoAigCFAIsAjACNAI4AjACOAI8AjACPAJAAjACQAJEAjACRAJIAjACSAI0AkwCUAJUAkwCWAJQAlQCXAJgAlQCUAJcAmQCaAJsAmQCcAJoAnQCeAJ8AnQCgAJ4AnwChAKIAnwCeAKEAowCkAKUAowCmAKQApwCoAKkAqQCoAKoAqgCoAKsAqwCoAKwArACoAK0ArQCoAKcArgCvALAArgCwALEArgCxALIArgCyALMArgCzALQArgC0AK8AtQC2ALcAtQC4ALYAtwC5ALoAtwC2ALkAuwC8AL0AuwC+ALwAvwDAAMEAvwDCAMAAwQDDAMQAwQDAAMMAxQDGAMcAxQDIAMYAyQDKAMsAywDKAMwAzADKAM0AzQDKAM4AzgDKAM8AzwDKAMkA"),
-"material": SubResource("paint_608672b70f"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 208,

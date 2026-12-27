@@ -1,23 +1,14 @@
 [gd_scene format=4]
-; built from 1d2c6c4792a35f2dec07436e41da5c64 as ee0e07ffefdaa0dd4f1d134d819d7672
+; built from 23c9b0d0b2b098fa6842cf0dac72f4bd as df05cf45ae0f7b01afff59e649033b49
 
 [ext_resource type="Material" path="res://art/materials/airport_card.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/lab_ivory.tres" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/lab_steel.tres" id="ext_3"]
 
 [sub_resource type="StandardMaterial3D" id="paint_a105c75b38"]
 resource_name = "#8a7c60 r0.6"
 albedo_color = Color(0.5411765, 0.4862745, 0.3764706, 1)
 roughness = 0.6
-
-[sub_resource type="StandardMaterial3D" id="paint_608672b70f"]
-resource_name = "#7f8486 r0.4 m0.8"
-albedo_color = Color(0.49803922, 0.5176471, 0.5254902, 1)
-metallic = 0.8
-roughness = 0.4
-
-[sub_resource type="StandardMaterial3D" id="paint_93170472c1"]
-resource_name = "#e4dfcd r0.5"
-albedo_color = Color(0.89411765, 0.8745098, 0.8039216, 1)
-roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="paint_6b7f57a69c"]
 resource_name = "#1a1a1b r0.9"
@@ -79,7 +70,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_608672b70f"),
+"material": ExtResource("ext_3"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -90,7 +81,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 180,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4AYABhAGIAYQBjAGIAZABlAGYAZQBnAGYAaABpAGoAaQBrAGoAbABtAG4AbQBvAG4AcABxAHIAcQBzAHIAdAB1AHYAdQB3AHYA"),
-"material": SubResource("paint_93170472c1"),
+"material": ExtResource("ext_2"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 120,

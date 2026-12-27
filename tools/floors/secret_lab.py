@@ -75,9 +75,10 @@ walls = [
     wall("cell_west", [12.5, -15], [12.5, -8], CONCRETE),
 ]
 # The control gallery looks down on the craft from the hangar's east end.
-flights = [stairs("gallery_stairs", -3.703, -14.1, -90, 1.2, GALLERY, 3.9, STEEL, rail=YELLOW)]
-landings = [landing("gallery", [0.2, -14.85, 3.95, -5.6], GALLERY, "plant_plate")]
-rails = [rail("gallery_edge", [0.25, -13.45], [0.25, -5.65], YELLOW, y=GALLERY), rail("gallery_end", [0.25, -5.65], [3.9, -5.65], YELLOW, y=GALLERY)]
+# Its stairs come down beside the big doors, clear of the opening, so the gallery steps back where they arrive.
+flights = [stairs("gallery_stairs", -3.103, -14.1, -90, 1.2, GALLERY, 3.9, STEEL, rail=YELLOW)]
+landings = [landing("gallery", [0.2, -13.45, 3.95, -5.6], GALLERY, "plant_plate"), landing("gallery_head", [0.8, -14.85, 3.95, -13.45], GALLERY, "plant_plate")]
+rails = [rail("gallery_corner", [0.25, -13.45], [0.8, -13.45], YELLOW, y=GALLERY), rail("gallery_edge", [0.25, -13.45], [0.25, -5.65], YELLOW, y=GALLERY), rail("gallery_end", [0.25, -5.65], [3.9, -5.65], YELLOW, y=GALLERY)]
 
 lights = [
     tubes("office_light", 0, 3.0, 2.9, 1.0, 6.5), tubes("office_light_south", 0, 5.8, 2.9, 0.8, 5.5),
@@ -119,7 +120,7 @@ for area, props in kits.items():
     if props:
         wprops(f"lab_{area}", props, apart=True)
 stop(51, "Weights and Measures Annex", FLOOR_ID)
-wfloor(FLOOR_ID, H, *(parts.pop(key) for key in ("rooms", "walls", "props", "lights")), baseboard=None, faint_light={"color": "#c9c3b4", "energy": 0.12}, **parts)
+wfloor(FLOOR_ID, H, *(parts.pop(key) for key in ("rooms", "walls", "props", "lights")), baseboard="#25231f r0.55", faint_light={"color": "#c9c3b4", "energy": 0.12}, **parts)
 path = R / f"data/floors/{FLOOR_ID}.json" # Many busy rooms, so nothing behind a wall is drawn.
 path.write_text(path.read_text().replace(f'  "height": {H},\n', f'  "height": {H},\n  "walls_hide": true,\n', 1))
 views(sorted(shots, key=lambda view: "use" in view), "secret_lab_") # Stations left in use would spoil later pictures.

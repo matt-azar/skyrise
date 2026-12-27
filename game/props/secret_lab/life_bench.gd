@@ -44,11 +44,11 @@ func _ready() -> void:
 	# The centrifuge, for test tubes
 	lathe([Vector2(0, 0), Vector2(0.12, 0), Vector2(0.125, 0.01), Vector2(0.125, 0.11), Vector2(0.118, 0.12), Vector2(0.105, 0.12), Vector2(0.102, 0.05), Vector2(0, 0.05)], SPINNER, "#8d8b80 r0.45")
 	_head = pivot(SPINNER + Vector3(0, 0.07, 0))
-	cylinder(0.03, 0.03, Vector3.ZERO, "#b9bcbd r0.3 m0.9", _head)
+	cylinder(0.03, 0.03, Vector3.ZERO, "lab_aluminum", _head)
 	for i: int in 4:
 		var holder := pivot(Vector3.ZERO, _head)
 		holder.rotation.y = PI / 2.0 * i
-		tube([Vector3(0, 0.01, 0.025), Vector3(0, -0.005, 0.085)], 0.011, "#b9bcbd r0.3 m0.9" if i % 2 else "#a8553a r0.4", holder)
+		tube([Vector3(0, 0.01, 0.025), Vector3(0, -0.005, 0.085)], 0.011, "lab_aluminum" if i % 2 else "#a8553a r0.4", holder)
 	_lid = pivot(SPINNER + Vector3(0, 0.122, -0.115))
 	lathe([Vector2(0.12, 0), Vector2(0.122, 0.006), Vector2(0.11, 0.022), Vector2(0, 0.03)], Vector3(0, 0, 0.115), "#8d8b80 r0.45", _lid)
 	ball(0.014, Vector3(0, 0.036, 0.115), "#17130f r0.35", _lid)

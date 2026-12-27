@@ -1,18 +1,13 @@
 [gd_scene format=4]
-; built from 893d191ddfe9a64efe439a38a5c4bad2 as 5c232affe6fcc71bdb717eb40f6651bd
+; built from 46d2565af1059daa30558e314f49e170 as f607f96d1b2ef081d379227c3a99b3af
 
-[ext_resource type="Script" path="res://game/props/secret_lab/hangar_extinguisher.gd" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/lab_steel.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/secret_lab/hangar_extinguisher.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_6c4f6708dd"]
 resource_name = "#8c2a20 r0.6"
 albedo_color = Color(0.54901963, 0.16470589, 0.1254902, 1)
 roughness = 0.6
-
-[sub_resource type="StandardMaterial3D" id="paint_608672b70f"]
-resource_name = "#7f8486 r0.4 m0.8"
-albedo_color = Color(0.49803922, 0.5176471, 0.5254902, 1)
-metallic = 0.8
-roughness = 0.4
 
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(30, 34)
@@ -33,7 +28,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 72,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A"),
-"material": SubResource("paint_608672b70f"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 48,
@@ -41,7 +36,7 @@ _surfaces = [{
 }]
 
 [node name="LabHangarExtinguisher" type="StaticBody3D" unique_id=947327731]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

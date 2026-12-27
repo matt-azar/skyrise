@@ -32,9 +32,9 @@ func _ready() -> void:
 	remember()
 	_panel = box(Vector3(1.3, 0.52, 0.004), Vector3(0, 1.52, 0.106), "#c9ccc4 r0.4")
 	for i: int in 2:
-		box(Vector3(0.02, 0.52, 0.008), Vector3((i - 0.5) * 0.42, 1.52, 0.108), "#b9bcbd r0.35 m0.85")
+		box(Vector3(0.02, 0.52, 0.008), Vector3((i - 0.5) * 0.42, 1.52, 0.108), "lab_aluminum")
 	for clip: Vector3 in CLIPS:
-		rounded(Vector3(0.3, 0.016, 0.02), 0.005, clip + Vector3(0, 0.235, 0.004), "#b9bcbd r0.3 m0.9")
+		rounded(Vector3(0.3, 0.016, 0.02), 0.005, clip + Vector3(0, 0.235, 0.004), "lab_aluminum")
 	for i: int in FILMS.size():
 		var film := part(card(SIZE, Rect2(i % 4 / 4.0, floori(i / 4.0) / 2.0, 0.25, 0.5), paper("films.webp"), true), Vector3.ZERO)
 		_films.append(film)

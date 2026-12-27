@@ -1,16 +1,12 @@
 [gd_scene format=4]
-; built from b8db6c98f0d1b98107ad0f4d09b180a1 as 723a637a440cc8a3332e862b1bb41731
+; built from 03b70127fdd905915d25dafafd30a8e2 as e1e91585281a7ff6dd5fc8188e7ee280
+
+[ext_resource type="Material" path="res://art/materials/lab_aluminum.tres" id="ext_1"]
 
 [sub_resource type="StandardMaterial3D" id="paint_6d531d3098"]
 resource_name = "#6d4a2c r0.7"
 albedo_color = Color(0.42745098, 0.2901961, 0.17254902, 1)
 roughness = 0.7
-
-[sub_resource type="StandardMaterial3D" id="paint_7a8054ce47"]
-resource_name = "#b9bcbd r0.35 m0.85"
-albedo_color = Color(0.7254902, 0.7372549, 0.7411765, 1)
-metallic = 0.85
-roughness = 0.35
 
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(22, 22)
@@ -31,7 +27,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_7a8054ce47"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,

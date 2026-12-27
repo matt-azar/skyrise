@@ -1,7 +1,8 @@
 [gd_scene format=4]
-; built from 1f4493dcca27294fa1e8f668cad9b9f7 as 3e47f03b1577404e7a7ef1d5da588ce0
+; built from ce8e80dc62a3745a2c7ddf549229d87a as 661b8d6207fe2b128def7113a2ca0e72
 
-[ext_resource type="Script" path="res://game/props/secret_lab/life_shower.gd" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/lab_aluminum.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/secret_lab/life_shower.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_6807bb0972"]
 resource_name = "#e0b01c r0.5"
@@ -13,12 +14,6 @@ resource_name = "#8b8f90 r0.4 m0.7"
 albedo_color = Color(0.54509807, 0.56078434, 0.5647059, 1)
 metallic = 0.7
 roughness = 0.4
-
-[sub_resource type="StandardMaterial3D" id="paint_7a8054ce47"]
-resource_name = "#b9bcbd r0.35 m0.85"
-albedo_color = Color(0.7254902, 0.7372549, 0.7411765, 1)
-metallic = 0.85
-roughness = 0.35
 
 [sub_resource type="StandardMaterial3D" id="paint_601c3679e9"]
 resource_name = "#c4c8ca r0.2 m0.9"
@@ -77,7 +72,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 144,
 "index_data": PackedByteArray("AAABAAIAAAACAAMAAAADAAQAAAAEAAUAAAAFAAYAAAAGAAcAAAAHAAgAAAAIAAkAAAAJAAoAAAAKAAsAAAALAAwAAAAMAAEADQAOAA8ADQAQAA4ADwARABIADwAOABEAEwAUABUAEwAWABQAFQAXABgAFQAUABcAGAAZABoAGAAXABkAGwAcAB0AGwAeABwAHQAfACAAHQAcAB8AIAAhACIAIAAfACEAIwAkACUAIwAmACQAJQAnACgAJQAkACcAKQAqACsAKQAsACoAKwAQAA0AKwAqABAALQAuAC8ALwAuADAAMAAuADEAMQAuADIAMgAuADMAMwAuADQANAAuADUANQAuADYANgAuADcANwAuADgAOAAuADkAOQAuAC0A"),
-"material": SubResource("paint_7a8054ce47"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 58,
@@ -143,7 +138,7 @@ _surfaces = [{
 size = Vector3(0.3, 0.3, 0.3)
 
 [node name="LabLifeShower" type="StaticBody3D" unique_id=1534223515]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

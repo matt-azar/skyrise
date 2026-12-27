@@ -1,23 +1,15 @@
 [gd_scene format=4]
-; built from e90aae047e26ab21b6751ab9ee23374b as 73c24cdc22619e66568ae594de35d61a
+; built from cf3b1d175a9417a1b48e609dca7150a9 as 38d7a1e2e43c98ec227340db54b0a956
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/greenhouse_moss.tres" id="ext_2"]
-[ext_resource type="Script" path="res://game/props/secret_lab/life_drawers.gd" id="ext_3"]
+[ext_resource type="Material" path="res://art/materials/lab_black.tres" id="ext_3"]
+[ext_resource type="Material" path="res://art/materials/lab_sand.tres" id="ext_4"]
+[ext_resource type="Script" path="res://game/props/secret_lab/life_drawers.gd" id="ext_5"]
 
 [sub_resource type="StandardMaterial3D" id="paint_b233015eca"]
 resource_name = "#8a6440 r0.6"
 albedo_color = Color(0.5411765, 0.39215687, 0.2509804, 1)
-roughness = 0.6
-
-[sub_resource type="StandardMaterial3D" id="paint_841b3d37fc"]
-resource_name = "#b7a27c r0.45"
-albedo_color = Color(0.7176471, 0.63529414, 0.4862745, 1)
-roughness = 0.45
-
-[sub_resource type="StandardMaterial3D" id="paint_ad16a38ec3"]
-resource_name = "#26282a r0.6"
-albedo_color = Color(0.14901961, 0.15686275, 0.16470589, 1)
 roughness = 0.6
 
 [sub_resource type="StandardMaterial3D" id="paint_6955644cbe"]
@@ -55,7 +47,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 360,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4AYABhAGIAYQBjAGIAZABlAGYAZQBnAGYAaABpAGoAaQBrAGoAbABtAG4AbQBvAG4AcABxAHIAcQBzAHIAdAB1AHYAdQB3AHYAeAB5AHoAeQB7AHoAfAB9AH4AfQB/AH4AgACBAIIAgQCDAIIAhACFAIYAhQCHAIYAiACJAIoAiQCLAIoAjACNAI4AjQCPAI4AkACRAJIAkQCTAJIAlACVAJYAlQCXAJYAmACZAJoAmQCbAJoAnACdAJ4AnQCfAJ4AoAChAKIAoQCjAKIApAClAKYApQCnAKYAqACpAKoAqQCrAKoArACtAK4ArQCvAK4AsACxALIAsQCzALIAtAC1ALYAtQC3ALYAuAC5ALoAuQC7ALoAvAC9AL4AvQC/AL4AwADBAMIAwQDDAMIAxADFAMYAxQDHAMYAyADJAMoAyQDLAMoAzADNAM4AzQDPAM4A0ADRANIA0QDTANIA1ADVANYA1QDXANYA2ADZANoA2QDbANoA3ADdAN4A3QDfAN4A4ADhAOIA4QDjAOIA5ADlAOYA5QDnAOYA6ADpAOoA6QDrAOoA7ADtAO4A7QDvAO4A"),
-"material": SubResource("paint_841b3d37fc"),
+"material": ExtResource("ext_4"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 240,
@@ -66,7 +58,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_ad16a38ec3"),
+"material": ExtResource("ext_3"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -141,7 +133,7 @@ size = Vector3(0.022, 1, 0.42)
 size = Vector3(1.26, 0.96, 0.36)
 
 [node name="LabLifeDrawers" type="StaticBody3D" unique_id=1567336539]
-script = ExtResource("ext_3")
+script = ExtResource("ext_5")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

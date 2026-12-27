@@ -1,35 +1,21 @@
 [gd_scene format=4]
-; built from 5dea8983393d49ee93eecb3c3df08ec6 as 5a059be096d7d4ae451272cb7fbef76f
+; built from 6f3f120662366d56da1dd641bf5fc8f4 as d22888deea0a5a2ec3a85444a3ffd7f9
 
 [ext_resource type="Material" path="res://art/materials/airport_card.tres" id="ext_1"]
-[ext_resource type="Script" path="res://game/props/secret_lab/signals_plates.gd" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/lab_aluminum.tres" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/lab_sand.tres" id="ext_3"]
+[ext_resource type="Material" path="res://art/materials/lab_steel.tres" id="ext_4"]
+[ext_resource type="Script" path="res://game/props/secret_lab/signals_plates.gd" id="ext_5"]
 
 [sub_resource type="StandardMaterial3D" id="paint_cfcb16e922"]
 resource_name = "#8a6238 r0.55"
 albedo_color = Color(0.5411765, 0.38431373, 0.21960784, 1)
 roughness = 0.55
 
-[sub_resource type="StandardMaterial3D" id="paint_841b3d37fc"]
-resource_name = "#b7a27c r0.45"
-albedo_color = Color(0.7176471, 0.63529414, 0.4862745, 1)
-roughness = 0.45
-
-[sub_resource type="StandardMaterial3D" id="paint_608672b70f"]
-resource_name = "#7f8486 r0.4 m0.8"
-albedo_color = Color(0.49803922, 0.5176471, 0.5254902, 1)
-metallic = 0.8
-roughness = 0.4
-
 [sub_resource type="StandardMaterial3D" id="paint_9ee588b93f"]
 resource_name = "#6d6045 r0.7"
 albedo_color = Color(0.42745098, 0.3764706, 0.27058825, 1)
 roughness = 0.7
-
-[sub_resource type="StandardMaterial3D" id="paint_7a8054ce47"]
-resource_name = "#b9bcbd r0.35 m0.85"
-albedo_color = Color(0.7254902, 0.7372549, 0.7411765, 1)
-metallic = 0.85
-roughness = 0.35
 
 [sub_resource type="StandardMaterial3D" id="paint_1e22b11838"]
 resource_name = "#57584f r0.5"
@@ -120,8 +106,8 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 72,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A"),
-"material": SubResource("paint_841b3d37fc"),
-"name": "#b7a27c r0.45",
+"material": ExtResource("ext_3"),
+"name": "lab_sand",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 48,
@@ -133,8 +119,8 @@ _surfaces = [{
 "index_count": 660,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4AYABhAGIAYQBjAGIAZABlAGYAZQBnAGYAaABpAGoAaQBrAGoAbABtAG4AbQBvAG4AcABxAHIAcQBzAHIAdAB1AHYAdQB3AHYAeAB5AHoAeAB7AHkAegB8AH0AegB5AHwAfQB+AH8AfQB8AH4AfwCAAIEAfwB+AIAAgQCCAIMAgQCAAIIAgwCEAIUAgwCCAIQAhQCGAIcAhQCEAIYAhwCIAIkAhwCGAIgAiQCKAIsAiQCIAIoAiwCMAI0AiwCKAIwAjQCOAI8AjQCMAI4AjwCQAJEAjwCOAJAAkQCSAJMAkQCQAJIAkwCUAJUAkwCSAJQAlQCWAJcAlQCUAJYAlwCYAJkAlwCWAJgAmQCaAJsAmQCYAJoAmwCcAJ0AmwCaAJwAnQCeAJ8AnQCcAJ4AnwB7AHgAnwCeAHsAoAChAKIAoACjAKEAogCkAKUAogChAKQApQCmAKcApQCkAKYApwCoAKkApwCmAKgAqQCqAKsAqQCoAKoArACtAK4ArACvAK0ArgCwALEArgCtALAAsQCyALMAsQCwALIAswC0ALUAswCyALQAtgC3ALgAtgC5ALcAuAC6ALsAuAC3ALoAuwC8AL0AuwC6ALwAvQC+AL8AvQC8AL4AwADBAMIAwADDAMEAwgDEAMUAwgDBAMQAxQDGAMcAxQDEAMYAxwDIAMkAxwDGAMgAyQDKAMsAyQDIAMoAywDMAM0AywDKAMwAzgCjAKAAzgDPAKMA0ADRANIA0ADTANEA0gDUANUA0gDRANQA1QDWANcA1QDUANYA1wDYANkA1wDWANgA2QDaANsA2QDYANoA2wDcAN0A2wDaANwA3QDeAN8A3QDcAN4A3wDgAOEA3wDeAOAA4QDiAOMA4QDgAOIA4wDkAOUA4wDiAOQA5QDmAOcA5QDkAOYA5wDoAOkA5wDmAOgA6QDqAOsA6QDoAOoA6wDsAO0A6wDqAOwA7QDuAO8A7QDsAO4A7wDwAPEA7wDuAPAA8QDyAPMA8QDwAPIA8wD0APUA8wDyAPQA9QD2APcA9QD0APYA9wDTANAA9wD2ANMA+AD5APoA+AD7APkA+gD8AP0A+gD5APwA/QD+AP8A/QD8AP4A/wAAAQEB/wD+AAABAgEDAQQBAgEFAQMBBAEGAQcBBAEDAQYBBwEIAQkBBwEGAQgBCQEKAQsBCQEIAQoBCwEMAQ0BCwEKAQwBDgEPARABDgERAQ8BEAESARMBEAEPARIBEwEUARUBEwESARQBFQEWARcBFQEUARYBFwEYARkBFwEWARgBGQEaARsBGQEYARoBHAEdAR4BHAEfAR0BHgEgASEBHgEdASABIQEiASMBIQEgASIBIwEkASUBIwEiASQBJgH7APgAJgEnAfsA"),
 "lods": [0.042523757, PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4AYABhAGIAYQBjAGIAZABlAGYAZQBnAGYAaABpAGoAaQBrAGoAbABtAG4AbQBvAG4AcABxAHIAcQBzAHIAdAB1AHYAdQB3AHYA")],
-"material": SubResource("paint_608672b70f"),
-"name": "#7f8486 r0.4 m0.8",
+"material": ExtResource("ext_4"),
+"name": "lab_steel",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 296,
@@ -157,8 +143,8 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 72,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A"),
-"material": SubResource("paint_7a8054ce47"),
-"name": "#b9bcbd r0.35 m0.85",
+"material": ExtResource("ext_2"),
+"name": "lab_aluminum",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 48,
@@ -346,7 +332,7 @@ blend_shape_mode = 0
 size = Vector3(1.5999999, 0.035, 0.85999995)
 
 [node name="LabSignalsWork" type="StaticBody3D" unique_id=1901055895]
-script = ExtResource("ext_2")
+script = ExtResource("ext_5")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

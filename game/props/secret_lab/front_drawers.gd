@@ -48,7 +48,7 @@ func _make(i: int, about: Array) -> void:
 	_slides.append(slide)
 	var deep := depth - 0.05
 	var parts: Array = [[LabFrontKit.soft(Vector3(wide, tall, 0.02), 0.006, paint), LabFrontKit.at(0, 0, 0)],
-		[LabFrontKit.soft(Vector3(minf(wide * 0.4, 0.12), 0.016, 0.028), 0.005, "#b9bcbd r0.3 m0.9"), LabFrontKit.at(0, -tall * 0.16 if has_files else 0.0, 0.022)]]
+		[LabFrontKit.soft(Vector3(minf(wide * 0.4, 0.12), 0.016, 0.028), 0.005, "lab_aluminum"), LabFrontKit.at(0, -tall * 0.16 if has_files else 0.0, 0.022)]]
 	var face := parts
 	parts = [] # The inside, drawn only while the drawer is open.
 	var low := -tall / 2.0 + 0.02
@@ -57,7 +57,7 @@ func _make(i: int, about: Array) -> void:
 	for side: float in [-1.0, 1.0]:
 		parts.append([Blocks.box_mesh(Vector3(0.008, tall * 0.5, deep), "#5d5c50 r0.6"), LabFrontKit.at(side * (wide / 2.0 - 0.024), low + tall * 0.25, -deep / 2.0)])
 	if has_files:
-		face.append([Blocks.box_mesh(Vector3(0.13, 0.05, 0.004), "#b9bcbd r0.3 m0.9"), LabFrontKit.at(0, tall * 0.17, 0.011)])
+		face.append([Blocks.box_mesh(Vector3(0.13, 0.05, 0.004), "lab_aluminum"), LabFrontKit.at(0, tall * 0.17, 0.011)])
 		face.append([Blocks.box_mesh(Vector3(0.115, 0.036, 0.005), "#e6dfc9 r0.9"), LabFrontKit.at(0, tall * 0.17, 0.0115)])
 		for n: int in 9:
 			var tint: String = ["#c4a566 r0.95", "#b99a5c r0.95", "#cbb07a r0.95"][(n * 5 + i) % 3]

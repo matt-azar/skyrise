@@ -113,7 +113,7 @@ def racks():
 
 def table():
     return prop([b(1.5, .04, .62, 0, .72, 0, "#8a7a5c r0.45", r=.008), b(1.44, .1, .56, 0, .62, 0, STONE)] + [b(.04, .62, .04, x, 0, z, STEEL) for x in (-.7, .7) for z in (-.25, .25)]
-                + [b(1.4, .02, .02, 0, .2, -.25, STEEL), *standing_book(.28, .024, .21, .5, .761, -.12, "brown", "lying", 8), *standing_book(.26, .022, .2, .5, .785, -.12, "green", "lying", -5), b(.2, .05, .1, -.6, .76, -.18, STONE, r=.01)] + [cyl(.012, .15, -.62 + k * .03, .8, -.18, m) for k, m in enumerate(("#e0b01c r0.5", "#7a2b22 r0.5", "#26282a r0.6"))] + [hit(1.5, .76, .62, 0, 0, 0)], merge=True)
+                + [b(1.4, .02, .02, 0, .2, -.25, STEEL), *standing_book(.28, .024, .21, .5, .761, -.12, "brown", "lying", 8), *standing_book(.26, .022, .2, .5, .785, -.12, "green", "lying", -5), b(.2, .05, .1, -.6, .76, -.18, STONE, r=.01)] + [cyl(.012, .15, -.62 + k * .03, .8, -.18, m) for k, m in enumerate(("#e0b01c r0.5", "#7a2b22 r0.5", "lab_black"))] + [hit(1.5, .76, .62, 0, 0, 0)], merge=True)
 
 
 def binders():

@@ -15,7 +15,7 @@ func _ready() -> void:
 		var long := 0.3 - i * 0.022
 		rounded(Vector3(0.062, 0.012, long), 0.004, Vector3.ZERO, "#b9bcbd r0.25 m0.9", bar)
 		for side: float in [-1.0, 1.0]:
-			ball(0.0055, Vector3(0, 0.007, side * long * 0.3), "#26282a r0.5", bar)
+			ball(0.0055, Vector3(0, 0.007, side * long * 0.3), "lab_black", bar)
 		_bars.append(bar)
 		words("CDEGAC"[i], 0.02, Vector3((i - 2.5) * GAP, HEIGHT - 0.03, 0.172), INK, "typed")
 		handle("Strike the bar", Vector3(0.095, 0.1, 0.32), bar.position, func(_player: Player) -> void: strike(i))

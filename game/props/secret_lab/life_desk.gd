@@ -28,7 +28,7 @@ func _ready() -> void:
 	remember()
 	# The lamp
 	lathe([Vector2(0, 0), Vector2(0.085, 0), Vector2(0.088, 0.008), Vector2(0.075, 0.02), Vector2(0.02, 0.026), Vector2(0, 0.027)], LAMP, "#5d6a4c r0.35 m0.2")
-	tube([LAMP + Vector3(0, 0.02, 0), LAMP + Vector3(-0.01, 0.2, -0.01), LAMP + Vector3(0.02, 0.33, 0.02), LAMP + Vector3(0.08, 0.37, 0.06)], 0.007, "#b9bcbd r0.3 m0.9")
+	tube([LAMP + Vector3(0, 0.02, 0), LAMP + Vector3(-0.01, 0.2, -0.01), LAMP + Vector3(0.02, 0.33, 0.02), LAMP + Vector3(0.08, 0.37, 0.06)], 0.007, "lab_aluminum")
 	var head := pivot(LAMP + Vector3(0.1, 0.36, 0.08))
 	head.rotation = Vector3(0.35, 0, -0.35)
 	_shade = lathe([Vector2(0.09, -0.06), Vector2(0.088, -0.05), Vector2(0.062, 0.02), Vector2(0.03, 0.045), Vector2(0, 0.048)], Vector3.ZERO, "#5d6a4c r0.35 m0.2", head)
@@ -38,7 +38,7 @@ func _ready() -> void:
 		_light(not is_lit))
 	# The dictating machine, with a blue belt on its drum
 	rounded(Vector3(0.26, 0.075, 0.2), 0.012, MACHINE + Vector3(0, 0.0375, 0), "#8d8b80 r0.45")
-	rounded(Vector3(0.24, 0.006, 0.18), 0.003, MACHINE + Vector3(0, 0.077, 0), "#26282a r0.6")
+	rounded(Vector3(0.24, 0.006, 0.18), 0.003, MACHINE + Vector3(0, 0.077, 0), "lab_black")
 	_drum = pivot(MACHINE + Vector3(-0.03, 0.088, -0.03))
 	var roll := cylinder(0.026, 0.13, Vector3.ZERO, "#31567a r0.25", _drum)
 	roll.rotation.z = PI / 2.0
@@ -46,7 +46,7 @@ func _ready() -> void:
 		var stripe := box(Vector3(0.13, 0.002, 0.004), Vector3(0, 0.026, 0).rotated(Vector3.RIGHT, TAU * i / 3.0), "#23405c r0.4", _drum)
 		stripe.rotation.x = TAU * i / 3.0
 	for i: int in 4:
-		rounded(Vector3(0.022, 0.012, 0.03), 0.003, MACHINE + Vector3(-0.07 + i * 0.03, 0.084, 0.06), "#e4dfcd r0.4" if i > 0 else "#b8452f r0.4")
+		rounded(Vector3(0.022, 0.012, 0.03), 0.003, MACHINE + Vector3(-0.07 + i * 0.03, 0.084, 0.06), "lab_ivory" if i > 0 else "#b8452f r0.4")
 	for i: int in 9:
 		box(Vector3(0.002, 0.003, 0.04), MACHINE + Vector3(0.07 + i * 0.005, 0.081, 0.055), "#8d8b80 r0.45")
 	_voice = Voice.add_to(self, MACHINE + Vector3(0, 0.1, 0), -2.0)
@@ -63,7 +63,7 @@ func _ready() -> void:
 	for i: int in DRAWERS.size():
 		var drawer := pivot(Vector3(0.52, DRAWERS[i][1], 0.31))
 		rounded(Vector3(0.38, 0.15 if i < 2 else 0.24, 0.02), 0.004, Vector3.ZERO, "#e4dfcd r0.45", drawer)
-		tube([Vector3(-0.05, 0.01, 0.008), Vector3(-0.045, 0.01, 0.032), Vector3(0.045, 0.01, 0.032), Vector3(0.05, 0.01, 0.008)], 0.005, "#b9bcbd r0.35 m0.85", drawer)
+		tube([Vector3(-0.05, 0.01, 0.008), Vector3(-0.045, 0.01, 0.032), Vector3(0.045, 0.01, 0.032), Vector3(0.05, 0.01, 0.008)], 0.005, "lab_aluminum", drawer)
 		box(Vector3(0.35, 0.006, 0.36), Vector3(0, -0.055, -0.19), "#c9bd9e r0.8", drawer)
 		_fill(i, drawer)
 		_drawers.append(drawer)

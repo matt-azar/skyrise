@@ -53,9 +53,9 @@ static func _front() -> ArrayMesh:
 		return Ironwork.kept(KEY)
 	var pieces: Array[Array] = [
 		[Ironwork.box(Vector3(FRONT.x, FRONT.y, 0.018), 0.0, "#e4dfcd r0.45"), Vector3.ZERO],
-		[Ironwork.box(Vector3(0.2, 0.046, 0.004), 0.0, "#b9bcbd r0.35 m0.85"), Vector3(0, 0.03, 0.0095)],
+		[Ironwork.box(Vector3(0.2, 0.046, 0.004), 0.0, "lab_aluminum"), Vector3(0, 0.03, 0.0095)],
 		[Ironwork.box(Vector3(0.186, 0.034, 0.004), 0.0, "#e6dfc9 r0.9"), Vector3(0, 0.03, 0.0105)],
-		[Shapes.tube(PackedVector3Array([Vector3(-0.05, -0.045, 0.008), Vector3(-0.045, -0.045, 0.03), Vector3(0.045, -0.045, 0.03), Vector3(0.05, -0.045, 0.008)]), 0.005, Blocks.material("#b9bcbd r0.35 m0.85"), 7), Vector3.ZERO],
+		[Shapes.tube(PackedVector3Array([Vector3(-0.05, -0.045, 0.008), Vector3(-0.045, -0.045, 0.03), Vector3(0.045, -0.045, 0.03), Vector3(0.05, -0.045, 0.008)]), 0.005, Blocks.material("lab_aluminum"), 7), Vector3.ZERO],
 		[Ironwork.box(Vector3(0.37, 0.006, 0.36), 0.0, "#c9bd9e r0.8"), Vector3(0, -0.075, -0.185)],
 		[Ironwork.box(Vector3(0.37, 0.09, 0.006), 0.0, "#c9bd9e r0.8"), Vector3(0, -0.035, -0.363)]]
 	for side: float in [-1.0, 1.0]:
@@ -103,7 +103,7 @@ func _fill(i: int, drawer: Node3D) -> void:
 	match i:
 		0:
 			part(Shapes.sphere(Vector3(0.062, 0.058, 0.062), Blocks.material("#d9ccff g1.6")), at + Vector3(-0.05, 0.03, 0), drawer)
-			tube([at + Vector3(-0.02, 0.03, 0), at + Vector3(0.03, 0.026, 0)], 0.013, "#b9bcbd r0.35 m0.85", drawer)
+			tube([at + Vector3(-0.02, 0.03, 0), at + Vector3(0.03, 0.026, 0)], 0.013, "lab_aluminum", drawer)
 		1:
 			_pebble = pivot(at + Vector3(0, 0.02, 0), drawer)
 			part(Shapes.sphere(Vector3(0.1, 0.045, 0.07), Blocks.material("#75706a r0.8")), Vector3.ZERO, _pebble)
@@ -119,7 +119,7 @@ func _fill(i: int, drawer: Node3D) -> void:
 			part(Shapes.sphere(Vector3(0.1, 0.002, 0.07), Blocks.material("#7d8a76 r0.95")), at + Vector3(-0.05, 0.003, -0.02), drawer)
 		4:
 			lathe([Vector2(0, 0), Vector2(0.04, 0), Vector2(0.043, 0.005), Vector2(0.043, 0.06), Vector2(0.036, 0.066)], at, "#9fb7b4 r0.1", drawer)
-			lathe([Vector2(0.044, 0.062), Vector2(0.046, 0.066), Vector2(0.046, 0.08), Vector2(0, 0.082)], at, "#b9bcbd r0.35 m0.85", drawer)
+			lathe([Vector2(0.044, 0.062), Vector2(0.046, 0.066), Vector2(0.046, 0.08), Vector2(0, 0.082)], at, "lab_aluminum", drawer)
 		5:
 			for k: int in 3:
 				tube([at + Vector3(-0.09 + k * 0.05, 0.012, -0.05), at + Vector3(-0.09 + k * 0.05, 0.012, 0.05)], 0.011, "#a9c4cc r0.08", drawer)

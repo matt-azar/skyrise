@@ -7,7 +7,7 @@ const FOLDER := "res://art/textures/lab_signals/"
 const SLOPE := Transform3D(Vector3.RIGHT, Vector3(0, 0.805, -0.593), Vector3(0, 0.593, 0.805), Vector3(0, 0.973, -0.057))
 const UPRIGHT := Transform3D(Basis.IDENTITY, Vector3(0, 1.385, -0.217))
 const WINDOW_INK := Color("ffb347")
-const DARK := "#26282a r0.6"
+const DARK := "lab_black"
 
 static var _table: Dictionary = {}
 static var _reels: Dictionary[String, ArrayMesh] = {}
@@ -62,7 +62,7 @@ static func knob(prop: Prop, at: Vector3, radius: float, parent: Node3D, color :
 			Vector2(radius * 0.7, radius * 0.86), Vector2(0, radius * 0.88)], Vector3.ZERO, color, turned)
 	body.rotation.x = PI / 2.0
 	prop.box(Vector3(radius * 0.09, radius * 0.72, radius * 0.06), Vector3(0, radius * 0.38, radius * 0.88), "#efe9d8 r0.5", turned)
-	var cap := prop.cylinder(radius * 0.44, radius * 0.07, Vector3(0, 0, radius * 0.9), "#b9bcbd r0.3 m0.85", turned)
+	var cap := prop.cylinder(radius * 0.44, radius * 0.07, Vector3(0, 0, radius * 0.9), "lab_aluminum", turned)
 	cap.rotation.x = PI / 2.0
 	return turned
 
@@ -75,8 +75,8 @@ static func wheel(prop: Prop, at: Vector3, radius: float, parent: Node3D) -> Nod
 		rim.append(Vector3(cos(TAU * i / 24.0) * radius, sin(TAU * i / 24.0) * radius, 0.035))
 	prop.tube(rim, 0.0085, "#1c1a18 r0.35", turned)
 	for i: int in 2:
-		prop.box(Vector3(radius * 2, 0.013, 0.008), Vector3(0, 0, 0.032), "#b9bcbd r0.35 m0.85", turned).rotation.z = PI / 4.0 + i * PI / 2.0
-	prop.cylinder(0.021, 0.045, Vector3(0, 0, 0.024), "#b9bcbd r0.35 m0.85", turned).rotation.x = PI / 2.0
+		prop.box(Vector3(radius * 2, 0.013, 0.008), Vector3(0, 0, 0.032), "lab_aluminum", turned).rotation.z = PI / 4.0 + i * PI / 2.0
+	prop.cylinder(0.021, 0.045, Vector3(0, 0, 0.024), "lab_aluminum", turned).rotation.x = PI / 2.0
 	prop.box(Vector3(0.007, 0.016, 0.004), Vector3(0, radius, 0.044), "#ffb347 g1", turned)
 	var grip := prop.lathe([Vector2(0.007, 0), Vector2(0.012, 0.012), Vector2(0.013, 0.03), Vector2(0.008, 0.044), Vector2(0, 0.046)], Vector3(radius * 0.7, radius * 0.7, 0.04), "#1c1a18 r0.3", turned)
 	grip.rotation.x = PI / 2.0

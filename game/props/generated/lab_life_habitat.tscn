@@ -1,27 +1,15 @@
 [gd_scene format=4]
-; built from df04c9f8cb2e2ad99b35f9d1fd87f2a8 as bd7fd1a1f4731b47eb1ba28fd81f185e
+; built from 8221007f0c15628bec77ca1db6af5e88 as 40b429200987dd13fb4e99a05fc6e9b5
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/greenhouse_moss.tres" id="ext_2"]
 [ext_resource type="Material" path="res://art/materials/greenhouse_sand.tres" id="ext_3"]
-[ext_resource type="PackedScene" path="res://art/models/fern_02/fern_02.gltf" id="ext_4"]
-[ext_resource type="Script" path="res://game/props/secret_lab/life_front.gd" id="ext_5"]
-
-[sub_resource type="StandardMaterial3D" id="paint_1664b56508"]
-resource_name = "#e4dfcd r0.4"
-albedo_color = Color(0.89411765, 0.8745098, 0.8039216, 1)
-roughness = 0.4
-
-[sub_resource type="StandardMaterial3D" id="paint_7a8054ce47"]
-resource_name = "#b9bcbd r0.35 m0.85"
-albedo_color = Color(0.7254902, 0.7372549, 0.7411765, 1)
-metallic = 0.85
-roughness = 0.35
-
-[sub_resource type="StandardMaterial3D" id="paint_841b3d37fc"]
-resource_name = "#b7a27c r0.45"
-albedo_color = Color(0.7176471, 0.63529414, 0.4862745, 1)
-roughness = 0.45
+[ext_resource type="Material" path="res://art/materials/lab_aluminum.tres" id="ext_4"]
+[ext_resource type="Material" path="res://art/materials/lab_ivory.tres" id="ext_5"]
+[ext_resource type="Material" path="res://art/materials/lab_sand.tres" id="ext_6"]
+[ext_resource type="Material" path="res://art/materials/lab_steel.tres" id="ext_7"]
+[ext_resource type="PackedScene" path="res://art/models/fern_02/fern_02.gltf" id="ext_8"]
+[ext_resource type="Script" path="res://game/props/secret_lab/life_front.gd" id="ext_9"]
 
 [sub_resource type="StandardMaterial3D" id="paint_6b7f57a69c"]
 resource_name = "#1a1a1b r0.9"
@@ -40,12 +28,6 @@ roughness = 0.6
 emission_enabled = true
 emission = Color(1, 0.9490196, 0.84705883, 1)
 emission_energy_multiplier = 1.2
-
-[sub_resource type="StandardMaterial3D" id="paint_608672b70f"]
-resource_name = "#7f8486 r0.4 m0.8"
-albedo_color = Color(0.49803922, 0.5176471, 0.5254902, 1)
-metallic = 0.8
-roughness = 0.4
 
 [sub_resource type="StandardMaterial3D" id="paint_8d0a58bb9e"]
 resource_name = "#c9bd9e r0.8"
@@ -110,7 +92,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 252,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4AYABhAGIAYQBjAGIAZABlAGYAZQBnAGYAaABpAGoAaQBrAGoAbABtAG4AbQBvAG4AcABxAHIAcQBzAHIAdAB1AHYAdQB3AHYAeAB5AHoAeQB7AHoAfAB9AH4AfQB/AH4AgACBAIIAgQCDAIIAhACFAIYAhQCHAIYAiACJAIoAiQCLAIoAjACNAI4AjQCPAI4AkACRAJIAkQCTAJIAlACVAJYAlQCXAJYAmACZAJoAmQCbAJoAnACdAJ4AnQCfAJ4AoAChAKIAoQCjAKIApAClAKYApQCnAKYA"),
-"material": SubResource("paint_1664b56508"),
+"material": ExtResource("ext_5"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 168,
@@ -121,7 +103,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 828,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4AYABhAGIAYQBjAGIAZABlAGYAZQBnAGYAaABpAGoAaQBrAGoAbABtAG4AbQBvAG4AcABxAHIAcQBzAHIAdAB1AHYAdQB3AHYAeAB5AHoAeQB7AHoAfAB9AH4AfQB/AH4AgACBAIIAgQCDAIIAhACFAIYAhQCHAIYAiACJAIoAiQCLAIoAjACNAI4AjQCPAI4AkACRAJIAkQCTAJIAlACVAJYAlQCXAJYAmACZAJoAmQCbAJoAnACdAJ4AnQCfAJ4AoAChAKIAoQCjAKIApAClAKYApQCnAKYAqACpAKoAqQCrAKoArACtAK4ArQCvAK4AsACxALIAsQCzALIAtAC1ALYAtQC3ALYAuAC5ALoAuQC7ALoAvAC9AL4AvQC/AL4AwADBAMIAwQDDAMIAxADFAMYAxQDHAMYAyADJAMoAyQDLAMoAzADNAM4AzQDPAM4A0ADRANIA0QDTANIA1ADVANYA1QDXANYA2ADZANoA2QDbANoA3ADdAN4A3QDfAN4A4ADhAOIA4QDjAOIA5ADlAOYA5QDnAOYA6ADpAOoA6QDrAOoA7ADtAO4A7QDvAO4A8ADxAPIA8QDzAPIA9AD1APYA9QD3APYA+AD5APoA+QD7APoA/AD9AP4A/QD/AP4AAAEBAQIBAQEDAQIBBAEFAQYBBQEHAQYBCAEJAQoBCQELAQoBDAENAQ4BDQEPAQ4BEAERARIBEQETARIBFAEVARYBFQEXARYBGAEZARoBGQEbARoBHAEdAR4BHQEfAR4BIAEhASIBIQEjASIBJAElASYBJQEnASYBKAEpASoBKQErASoBLAEtAS4BLQEvAS4BMAExATIBMQEzATIBNAE1ATYBNQE3ATYBOAE5AToBOAE7ATkBOgE8AT0BOgE5ATwBPQE+AT8BPQE8AT4BPwFAAUEBPwE+AUABQQFCAUMBQQFAAUIBQwFEAUUBQwFCAUQBRQFGAUcBRQFEAUYBRwFIAUkBRwFGAUgBSQFKAUsBSQFIAUoBSwFMAU0BSwFKAUwBTQFOAU8BTQFMAU4BTwFQAVEBTwFOAVABUQFSAVMBUQFQAVIBUwFUAVUBUwFSAVQBVQFWAVcBVQFUAVYBVwFYAVkBVwFWAVgBWQFaAVsBWQFYAVoBWwFcAV0BWwFaAVwBXQFeAV8BXQFcAV4BXwE7ATgBXwFeATsBYAFhAWIBYAFjAWEBYgFkAWUBYgFhAWQBZgFnAWgBZgFpAWcBaAFqAWsBaAFnAWoBawFsAW0BawFqAWwBbQFuAW8BbQFsAW4BbwFwAXEBbwFuAXABcgFzAXQBcgF1AXMBdAF2AXcBdAFzAXYBdwF4AXkBdwF2AXgBeQF6AXsBeQF4AXoBewF8AX0BewF6AXwBfgF/AYABfgGBAX8BgAGCAYMBgAF/AYIBgwGEAYUBgwGCAYQBhQGGAYcBhQGEAYYBhwGIAYkBhwGGAYgBigGLAYwBigGNAYsBjAGOAY8BjAGLAY4BjwFjAWABjwGOAWMBkAGRAZIBkAGTAZEBkgGUAZUBkgGRAZQBlQGWAZcBlQGUAZYBlwGYAZkBlwGWAZgBmQGaAZsBmQGYAZoBmwGcAZ0BmwGaAZwBnQGeAZ8BnQGcAZ4BnwGgAaEBnwGeAaABoQGiAaMBoQGgAaIBowGkAaUBowGiAaQBpQGmAacBpQGkAaYBpwGoAakBpwGmAagBqQGqAasBqQGoAaoBqwGsAa0BqwGqAawBrQGuAa8BrQGsAa4BrwGwAbEBrwGuAbABsQGyAbMBsQGwAbIBswG0AbUBswGyAbQBtQG2AbcBtQG0AbYBtwGTAZABtwG2AZMB"),
-"material": SubResource("paint_7a8054ce47"),
+"material": ExtResource("ext_4"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 440,
@@ -132,7 +114,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 108,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYA"),
-"material": SubResource("paint_841b3d37fc"),
+"material": ExtResource("ext_6"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 72,
@@ -187,7 +169,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 288,
 "index_data": PackedByteArray("AAABAAIAAAACAAMAAQAEAAUAAQAFAAIABgAHAAgABgAIAAkABwAKAAsABwALAAgADAANAA4ADAAOAA8ADQAQABEADQARAA4AEgATABQAEgAVABMAEgAWABUAEgAXABYAEgAYABcAEgAUABgAGQAaABsAGQAbABwAGQAcAB0AGQAdAB4AGQAeAB8AGQAfABoAIAAhACIAIAAiACMAIQAkACUAIQAlACIAJgAnACgAJgAoACkAJwAqACsAJwArACgALAAtAC4ALAAuAC8ALQAwADEALQAxAC4AMgAzADQAMgA1ADMAMgA2ADUAMgA3ADYAMgA4ADcAMgA0ADgAOQA6ADsAOQA7ADwAOQA8AD0AOQA9AD4AOQA+AD8AOQA/ADoAQABBAEIAQABCAEMARABFAEYARABGAEcASABJAEoASABKAEsASQBMAE0ASQBNAEoATgBPAFAATgBQAFEAUgBAAEMAUgBDAFMAVABVAFYAVABXAFUAVABYAFcAVABZAFgAVABaAFkAVABWAFoAWwBcAF0AWwBdAF4AWwBeAF8AWwBfAGAAWwBgAGEAWwBhAFwAYgBjAGQAYgBkAGUAZgBnAGgAZgBoAGkAagBrAGwAagBsAG0AawBuAG8AawBvAGwAcABxAHIAcAByAHMAdABiAGUAdABlAHUAdgB3AHgAdgB5AHcAdgB6AHkAdgB7AHoAdgB8AHsAdgB4AHwAfQB+AH8AfQB/AIAAfQCAAIEAfQCBAIIAfQCCAIMAfQCDAH4A"),
-"material": SubResource("paint_608672b70f"),
+"material": ExtResource("ext_7"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 132,
@@ -386,7 +368,7 @@ size = Vector3(0.03, 2.45, 4.4)
 size = Vector3(0.62, 0.34, 0.5)
 
 [node name="LabLifeHabitat" type="StaticBody3D" unique_id=1773638016]
-script = ExtResource("ext_5")
+script = ExtResource("ext_9")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")
@@ -483,7 +465,7 @@ shape = SubResource("box_16")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.78, 0.17, 1.78)
 shape = SubResource("box_17")
 
-[node name="Fern0224" parent="." unique_id=1559538869 instance=ExtResource("ext_4")]
+[node name="Fern0224" parent="." unique_id=1559538869 instance=ExtResource("ext_8")]
 transform = Transform3D(1.0336618, 0, 0.37622213, 0, 1.1, 0, -0.37622213, 0, 1.0336618, -3.1262, 0, 0.9163)
 
 [node name="fern_02_b" parent="Fern0224" index="0" unique_id=1884686612]
@@ -495,7 +477,7 @@ visible = false
 [node name="fern_02_d" parent="Fern0224" index="3" unique_id=1884686614]
 visible = false
 
-[node name="Fern0225" parent="." unique_id=1559538870 instance=ExtResource("ext_4")]
+[node name="Fern0225" parent="." unique_id=1559538870 instance=ExtResource("ext_8")]
 transform = Transform3D(-0.7277422, 0, 0.6106483, 0, 0.95, 0, -0.6106483, 0, -0.7277422, 2.1394, 0, 0.8277)
 
 [node name="fern_02_b" parent="Fern0225" index="0" unique_id=1974648405]
@@ -507,7 +489,7 @@ visible = false
 [node name="fern_02_d" parent="Fern0225" index="3" unique_id=1974648407]
 visible = false
 
-[node name="Fern0226" parent="." unique_id=1559538871 instance=ExtResource("ext_4")]
+[node name="Fern0226" parent="." unique_id=1559538871 instance=ExtResource("ext_8")]
 transform = Transform3D(0.20705526, 0, 0.77274066, 0, 0.8, 0, -0.77274066, 0, 0.20705526, -1.9298, 0, 2.5657)
 
 [node name="fern_02_b" parent="Fern0226" index="0" unique_id=2064610198]
@@ -519,7 +501,7 @@ visible = false
 [node name="fern_02_a" parent="Fern0226" index="2" unique_id=2064610197]
 visible = false
 
-[node name="Fern0227" parent="." unique_id=1559538872 instance=ExtResource("ext_4")]
+[node name="Fern0227" parent="." unique_id=1559538872 instance=ExtResource("ext_8")]
 transform = Transform3D(-0.649519, 0, -0.37499997, 0, 0.75, 0, 0.37499997, 0, -0.649519, 0.725, 0, 2.5495)
 
 [node name="fern_02_b" parent="Fern0227" index="0" unique_id=7088343]
@@ -531,7 +513,7 @@ visible = false
 [node name="fern_02_d" parent="Fern0227" index="3" unique_id=7088345]
 visible = false
 
-[node name="Fern0228" parent="." unique_id=1559538873 instance=ExtResource("ext_4")]
+[node name="Fern0228" parent="." unique_id=1559538873 instance=ExtResource("ext_8")]
 transform = Transform3D(0.42499992, 0, -0.73612165, 0, 0.85, 0, 0.73612165, 0, 0.42499992, 3.0861, 0, -2.375)
 
 [node name="fern_02_b" parent="Fern0228" index="0" unique_id=97050136]
@@ -543,7 +525,7 @@ visible = false
 [node name="fern_02_d" parent="Fern0228" index="3" unique_id=97050138]
 visible = false
 
-[node name="Fern0229" parent="." unique_id=1559538874 instance=ExtResource("ext_4")]
+[node name="Fern0229" parent="." unique_id=1559538874 instance=ExtResource("ext_8")]
 transform = Transform3D(0.42426407, 0, 0.42426407, 0, 0.6, 0, -0.42426407, 0, 0.42426407, -1.8985, 0, -1.95)
 
 [node name="fern_02_b" parent="Fern0229" index="0" unique_id=187011929]

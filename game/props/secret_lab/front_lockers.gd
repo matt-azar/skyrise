@@ -87,9 +87,9 @@ func _make_door() -> ArrayMesh:
 	for low: float in [1.6, 0.16]:
 		for i: int in 5:
 			made.append([Blocks.box_mesh(Vector3(0.2, 0.008, 0.005), "#3f3d36 r0.8"), LabFrontKit.at(WIDE / 2.0 - 0.012, low + i * 0.022, 0.0095)])
-	made.append([Blocks.box_mesh(Vector3(0.17, 0.04, 0.003), "#e4dfcd r0.6"), LabFrontKit.at(WIDE / 2.0 - 0.012, 1.52, 0.0115)])
-	made.append([LabFrontKit.soft(Vector3(0.03, 0.13, 0.012), 0.004, "#b9bcbd r0.3 m0.9"), LabFrontKit.at(WIDE - 0.065, 0.92, 0.014)])
-	made.append([LabFrontKit.soft(Vector3(0.014, 0.05, 0.024), 0.004, "#b9bcbd r0.3 m0.9"), LabFrontKit.at(WIDE - 0.065, 0.92, 0.026)])
+	made.append([Blocks.box_mesh(Vector3(0.17, 0.04, 0.003), "lab_ivory"), LabFrontKit.at(WIDE / 2.0 - 0.012, 1.52, 0.0115)])
+	made.append([LabFrontKit.soft(Vector3(0.03, 0.13, 0.012), 0.004, "lab_aluminum"), LabFrontKit.at(WIDE - 0.065, 0.92, 0.014)])
+	made.append([LabFrontKit.soft(Vector3(0.014, 0.05, 0.024), 0.004, "lab_aluminum"), LabFrontKit.at(WIDE - 0.065, 0.92, 0.026)])
 	return LabFrontKit.join(made)
 
 
@@ -115,7 +115,7 @@ func _fill(who: String, inside: Node3D) -> void:
 			add.call(Blocks.box_mesh(Vector3(0.02, 0.014, 0.1), "#c4a24c r0.4"), Vector3(0.12, shelf + 0.007, 0.0), Vector3(0, 0.2, 0))
 			_coat(add, "#e6e2d4 r0.9")
 		"HALASZ": # Headphones and a tuning fork.
-			add.call(Shapes.tube(PackedVector3Array([Vector3(-0.08, 0.03, 0), Vector3(-0.075, 0.1, 0), Vector3(-0.03, 0.15, 0), Vector3(0.03, 0.15, 0), Vector3(0.075, 0.1, 0), Vector3(0.08, 0.03, 0)]), 0.005, Blocks.material("#b9bcbd r0.3 m0.9"), 8), Vector3(-0.03, shelf, 0.02))
+			add.call(Shapes.tube(PackedVector3Array([Vector3(-0.08, 0.03, 0), Vector3(-0.075, 0.1, 0), Vector3(-0.03, 0.15, 0), Vector3(0.03, 0.15, 0), Vector3(0.075, 0.1, 0), Vector3(0.08, 0.03, 0)]), 0.005, Blocks.material("lab_aluminum"), 8), Vector3(-0.03, shelf, 0.02))
 			for side: float in [-1.0, 1.0]:
 				add.call(Blocks.cylinder_mesh(Vector3(0.065, 0.028, 0.065), "#1a1a1b r0.6"), Vector3(-0.03 + side * 0.075, shelf + 0.035, 0.02), Vector3(0, 0, PI / 2.0))
 			_coat(add, "#5a4a3a r0.95")

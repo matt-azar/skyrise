@@ -1,7 +1,8 @@
 [gd_scene format=4]
-; built from 36ff11ecaa3f83563956a03821a05c20 as 163d736ea0258bbf8658a30aaf889714
+; built from 5286b7abf82b51460d3ba7fb734f5ecb as 58915c8cdbc2f58e43c0aef0d063412f
 
-[ext_resource type="Script" path="res://game/props/secret_lab/hangar_transit.gd" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/lab_steel.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/secret_lab/hangar_transit.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_1b16c0a559"]
 resource_name = "#8a6a45 r0.8"
@@ -13,12 +14,6 @@ resource_name = "#a9712e r0.3 m0.85"
 albedo_color = Color(0.6627451, 0.44313726, 0.18039216, 1)
 metallic = 0.85
 roughness = 0.3
-
-[sub_resource type="StandardMaterial3D" id="paint_608672b70f"]
-resource_name = "#7f8486 r0.4 m0.8"
-albedo_color = Color(0.49803922, 0.5176471, 0.5254902, 1)
-metallic = 0.8
-roughness = 0.4
 
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(54, 50)
@@ -50,7 +45,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 384,
 "index_data": PackedByteArray("AAABAAIAAQADAAIAAQAEAAMABAAFAAMABgAHAAgABwAJAAgABwAKAAkACgALAAkACgAMAAsADAANAAsADAAOAA0ADgAPAA0ADgAQAA8AEAARAA8AEAASABEAEgATABEAEgAUABMAFAAVABMAFgAXABgAFwAZABgAFwAaABkAGgAbABkAGgAcABsAHAAdABsAHAAeAB0AHgAfAB0AHgAgAB8AIAAhAB8AIAAiACEAIgAjACEAIgAkACMAJAAlACMAJAAmACUAJgAnACUAJgAoACcAKAApACcAKgArACwAKwAtACwAKwAuAC0ALgAvAC0ALgAwAC8AMAAxAC8AMAAyADEAMgAzADEAMgA0ADMANAA1ADMANAA2ADUANgA3ADUANgA4ADcAOAA5ADcAOAA6ADkAOgA7ADkAOgA8ADsAPAA9ADsAPgA/AEAAPwBBAEAAPwBCAEEAQgBDAEEAQgBEAEMARABFAEMARABGAEUARgBHAEUARgAAAEcAAAACAEcASABJAEoASABLAEkASABMAEsASABNAEwASABOAE0ASABPAE4ASABQAE8ASABRAFAASABSAFEASABTAFIASABUAFMASABVAFQASABWAFUASABXAFYASABYAFcASABZAFgASABaAFkASABbAFoASABcAFsASABdAFwASABeAF0ASABfAF4ASABgAF8ASABhAGAASABiAGEASABjAGIASABkAGMASABlAGQASABmAGUASABnAGYASABoAGcASABKAGgAaQBqAGsAaQBrAGwAaQBsAG0AaQBtAG4AaQBuAG8AaQBvAHAAaQBwAHEAaQBxAHIAaQByAHMAaQBzAHQAaQB0AHUAaQB1AHYAaQB2AHcAaQB3AHgAaQB4AHkAaQB5AHoAaQB6AHsAaQB7AHwAaQB8AH0AaQB9AH4AaQB+AH8AaQB/AIAAaQCAAIEAaQCBAIIAaQCCAIMAaQCDAIQAaQCEAIUAaQCFAIYAaQCGAIcAaQCHAIgAaQCIAIkAaQCJAGoA"),
-"material": SubResource("paint_608672b70f"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 138,
@@ -61,7 +56,7 @@ _surfaces = [{
 size = Vector3(0.3, 1.2, 0.3)
 
 [node name="LabHangarTransit" type="StaticBody3D" unique_id=306859257]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

@@ -9,7 +9,7 @@ from lab_kit import *
 HABITAT = (16.78, 12.63)
 W, D, HIGH = 3.05, 2.2, 2.45 # Half its width and depth, and the height of its glass
 LINO, OAK, CHROME, CANVAS = "#5b5f52 r0.35", "#8a6440 r0.6", "#c4c8ca r0.2 m0.9", "#6d6c4c r0.95"
-ENAMEL, SOFT, TAN = "#e4dfcd r0.4", "#cfc7ae r0.6", "#c9bd9e r0.8"
+ENAMEL, SOFT, TAN = "lab_ivory", "#cfc7ae r0.6", "#c9bd9e r0.8"
 S_ = "secret_lab/"
 
 

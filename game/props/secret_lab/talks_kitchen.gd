@@ -265,7 +265,7 @@ func _make_toaster() -> void:
 	part(LabTalksKit.join([[LabTalksKit.soft(Vector3(0.28, 0.17, 0.16), 0.03, "#cfd2d1 r0.12 m0.6"), Vector3(0, 0.1, 0)], [LabTalksKit.soft(Vector3(0.29, 0.022, 0.17), 0.006, LabTalksKit.BAKELITE), Vector3(0, 0.014, 0)],
 		[LabTalksKit.box(Vector3(0.13, 0.002, 0.024), "#151413 r0.9"), Vector3(-0.01, 0.1855, -0.03)], [LabTalksKit.box(Vector3(0.13, 0.002, 0.024), "#151413 r0.9"), Vector3(-0.01, 0.1855, 0.03)],
 		[LabTalksKit.box(Vector3(0.004, 0.09, 0.012), "#151413 r0.9"), Vector3(0.1395, 0.105, 0)],
-		[LabTalksKit.lathe([[0.0, 0.0], [0.03, 0], [0.028, 0.002], [0, 0.0025]], "#e4dfcd r0.4", 20), LabTalksKit.at(0, 0.1, 0.08, Vector3(PI / 2.0, 0, 0))]]), Vector3.ZERO)
+		[LabTalksKit.lathe([[0.0, 0.0], [0.03, 0], [0.028, 0.002], [0, 0.0025]], "lab_ivory", 20), LabTalksKit.at(0, 0.1, 0.08, Vector3(PI / 2.0, 0, 0))]]), Vector3.ZERO)
 	# A loaf in waxed paper, open at one end.
 	part(LabTalksKit.join([[LabTalksKit.soft(Vector3(0.12, 0.115, 0.2), 0.02, "#e9e2cc r0.35"), Vector3(-0.26, 0.06, -0.02)], [LabTalksKit.box(Vector3(0.121, 0.03, 0.17), "#a03028 r0.4"), Vector3(-0.26, 0.055, -0.02)],
 		[LabTalksFood.slice(0.0), Vector3(-0.26, 0.058, 0.086)]]), Vector3.ZERO)

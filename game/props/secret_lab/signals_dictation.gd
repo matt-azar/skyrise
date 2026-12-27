@@ -18,10 +18,10 @@ func _ready() -> void:
 	var drum := cylinder(0.034, 0.16, Vector3.ZERO, "#7a2f55 r0.3", _belt)
 	drum.rotation.z = PI / 2.0
 	for x: float in [-0.085, 0.085]:
-		cylinder(0.038, 0.008, Vector3(x, 0, 0), "#b9bcbd r0.3 m0.85", _belt).rotation.z = PI / 2.0
+		cylinder(0.038, 0.008, Vector3(x, 0, 0), "lab_aluminum", _belt).rotation.z = PI / 2.0
 	box(Vector3(0.002, 0.012, 0.035), Vector3(0.03, 0.034, 0), "#e6dfc9 r0.9", _belt)
-	_button = LabSignalsKit.button(self, Vector3(-0.045, 0.087, 0.1245), 0.01, "#e4dfcd r0.4", self)
-	LabSignalsKit.button(self, Vector3(0.045, 0.087, 0.1245), 0.01, "#8d8b80 r0.4", self)
+	_button = LabSignalsKit.button(self, Vector3(-0.045, 0.087, 0.1245), 0.01, "lab_ivory", self)
+	LabSignalsKit.button(self, Vector3(0.045, 0.087, 0.1245), 0.01, "lab_stone", self)
 	_voice = Voice.add_to(self, Vector3(0, 0.1, 0.1), -2.0)
 	_voice.said.connect(func(_id: String) -> void: _stop())
 	_run = loop("loop_lab_signals_belt", Vector3(0, 0.1, 0), -20.0, 5.0)

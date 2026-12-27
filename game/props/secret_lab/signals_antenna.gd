@@ -51,7 +51,7 @@ func _ready() -> void:
 	_station.began.connect(func() -> void:
 		if _stow != null:
 			_stow.kill())
-	var stow_button := LabSignalsKit.button(self, Vector3(0, -0.095, 0.002), 0.021, "#8d8b80 r0.4", slope)
+	var stow_button := LabSignalsKit.button(self, Vector3(0, -0.095, 0.002), 0.021, "lab_stone", slope)
 	var stow := handle("Stow the antenna", Vector3(0.09, 0.07, 0.1), Vector3(0, -0.095, 0.15), func(_player: Player) -> void:
 		LabSignalsKit.push(stow_button)
 		sound("lab_signals_button", Vector3(0, 1, 0.1), -6.0)
@@ -83,13 +83,13 @@ func _build_top() -> void:
 	lathe(bowl, Vector3.ZERO, "#d9d6c8 r0.4 m0.3", head)
 	for i: int in 3:
 		var turn := TAU * i / 3.0
-		tube([Vector3(cos(turn) * 0.125, 0.041, sin(turn) * 0.125), Vector3(0, 0.125, 0)], 0.0018, "#7f8486 r0.4 m0.8", head)
+		tube([Vector3(cos(turn) * 0.125, 0.041, sin(turn) * 0.125), Vector3(0, 0.125, 0)], 0.0018, "lab_steel", head)
 	cylinder(0.009, 0.02, Vector3(0, 0.125, 0), "#a81f6b r0.5", head)
 	for i: int in 8:
 		var rib := pivot(Vector3.ZERO, head)
 		rib.rotation.y = TAU * i / 8.0
-		box(Vector3(0.0015, 0.0015, 0.12), Vector3(0, 0.022, 0.075), "#7f8486 r0.4 m0.8", rib).rotation.x = -0.36
-	box(Vector3(0.05, 0.05, 0.04), Vector3(0, 0, -0.005), "#7f8486 r0.4 m0.8", _dish)
+		box(Vector3(0.0015, 0.0015, 0.12), Vector3(0, 0.022, 0.075), "lab_steel", rib).rotation.x = -0.36
+	box(Vector3(0.05, 0.05, 0.04), Vector3(0, 0, -0.005), "lab_steel", _dish)
 
 
 func _build_chart() -> void:

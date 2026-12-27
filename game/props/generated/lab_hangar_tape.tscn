@@ -1,33 +1,15 @@
 [gd_scene format=4]
-; built from ab65b76e0796fffaf41aeccd59ad3f9b as b2f308769ecdd5e0b0cf6f9c0f036259
+; built from c69172b56dca48e2af9439b211417161 as 6410c6a06725694e8aafac4b1d02a47c
 
-[ext_resource type="Script" path="res://game/props/secret_lab/hangar_tape.gd" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/lab_aluminum.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/lab_black.tres" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/lab_ivory.tres" id="ext_3"]
+[ext_resource type="Material" path="res://art/materials/lab_steel.tres" id="ext_4"]
+[ext_resource type="Script" path="res://game/props/secret_lab/hangar_tape.gd" id="ext_5"]
 
 [sub_resource type="StandardMaterial3D" id="paint_8e10abdbd8"]
 resource_name = "#6b6256 r0.5"
 albedo_color = Color(0.41960785, 0.38431373, 0.3372549, 1)
-roughness = 0.5
-
-[sub_resource type="StandardMaterial3D" id="paint_7a8054ce47"]
-resource_name = "#b9bcbd r0.35 m0.85"
-albedo_color = Color(0.7254902, 0.7372549, 0.7411765, 1)
-metallic = 0.85
-roughness = 0.35
-
-[sub_resource type="StandardMaterial3D" id="paint_ad16a38ec3"]
-resource_name = "#26282a r0.6"
-albedo_color = Color(0.14901961, 0.15686275, 0.16470589, 1)
-roughness = 0.6
-
-[sub_resource type="StandardMaterial3D" id="paint_608672b70f"]
-resource_name = "#7f8486 r0.4 m0.8"
-albedo_color = Color(0.49803922, 0.5176471, 0.5254902, 1)
-metallic = 0.8
-roughness = 0.4
-
-[sub_resource type="StandardMaterial3D" id="paint_93170472c1"]
-resource_name = "#e4dfcd r0.5"
-albedo_color = Color(0.89411765, 0.8745098, 0.8039216, 1)
 roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="paint_6b7f57a69c"]
@@ -54,7 +36,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_7a8054ce47"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -65,7 +47,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_ad16a38ec3"),
+"material": ExtResource("ext_2"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -76,7 +58,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_608672b70f"),
+"material": ExtResource("ext_4"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -87,7 +69,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 768,
 "index_data": PackedByteArray("AAABAAIAAQADAAIAAQAEAAMABAAFAAMABAAGAAUABgAHAAUABgAIAAcACAAJAAcACAAKAAkACgALAAkACgAMAAsADAANAAsADgAPABAADwARABAADwASABEAEgATABEAEgAUABMAFAAVABMAFAAWABUAFgAXABUAFgAYABcAGAAZABcAGAAaABkAGgAbABkAGgAcABsAHAAdABsAHAAeAB0AHgAfAB0AIAAhACIAIQAjACIAIQAkACMAJAAlACMAJAAmACUAJgAnACUAJgAoACcAKAApACcAKAAqACkAKgArACkAKgAsACsALAAtACsALAAuAC0ALgAvAC0AMAAxADIAMQAzADIAMQA0ADMANAA1ADMANAA2ADUANgA3ADUANgA4ADcAOAA5ADcAOAA6ADkAOgA7ADkAPAA9AD4APQA/AD4APQBAAD8AQABBAD8AQABCAEEAQgBDAEEAQgBEAEMARABFAEMARABGAEUARgBHAEUARgBIAEcASABJAEcASgBLAEwASgBNAEsASgBOAE0ASgBPAE4ASgBQAE8ASgBRAFAASgBSAFEASgBTAFIASgBUAFMASgBVAFQASgBWAFUASgBXAFYASgBYAFcASgBZAFgASgBaAFkASgBbAFoASgBcAFsASgBdAFwASgBeAF0ASgBfAF4ASgBgAF8ASgBhAGAASgBiAGEASgBjAGIASgBkAGMASgBlAGQASgBmAGUASgBnAGYASgBoAGcASgBpAGgASgBqAGkASgBMAGoAawBsAG0AawBtAG4AawBuAG8AawBvAHAAawBwAHEAawBxAHIAawByAHMAawBzAHQAawB0AHUAawB1AHYAawB2AHcAawB3AHgAawB4AHkAawB5AHoAawB6AHsAawB7AHwAawB8AH0AawB9AH4AawB+AH8AawB/AIAAawCAAIEAawCBAIIAawCCAIMAawCDAIQAawCEAIUAawCFAIYAawCGAIcAawCHAIgAawCIAIkAawCJAIoAawCKAIsAawCLAGwAjACNAI4AjQCPAI4AjQCQAI8AkACRAI8AkACSAJEAkgCTAJEAkgCUAJMAlACVAJMAlACWAJUAlgCXAJUAlgCYAJcAmACZAJcAmgCbAJwAmwCdAJwAmwCeAJ0AngCfAJ0AngCgAJ8AoAChAJ8AoACiAKEAogCjAKEAogCkAKMApAClAKMApACmAKUApgCnAKUApgCoAKcAqACpAKcAqACqAKkAqgCrAKkArACtAK4ArQCvAK4ArQCwAK8AsACxAK8AsACyALEAsgCzALEAsgC0ALMAtAC1ALMAtAC2ALUAtgC3ALUAtgC4ALcAuAC5ALcAuAC6ALkAugC7ALkAvAC9AL4AvQC/AL4AvQDAAL8AwADBAL8AwADCAMEAwgDDAMEAwgDEAMMAxADFAMMAxADGAMUAxgDHAMUAyADJAMoAyQDLAMoAyQDMAMsAzADNAMsAzADOAM0AzgDPAM0AzgDQAM8A0ADRAM8A0ADSANEA0gDTANEA0gDUANMA1ADVANMA1gDXANgA1gDZANcA1gDaANkA1gDbANoA1gDcANsA1gDdANwA1gDeAN0A1gDfAN4A1gDgAN8A1gDhAOAA1gDiAOEA1gDjAOIA1gDkAOMA1gDlAOQA1gDmAOUA1gDnAOYA1gDoAOcA1gDpAOgA1gDqAOkA1gDrAOoA1gDsAOsA1gDtAOwA1gDuAO0A1gDvAO4A1gDwAO8A1gDxAPAA1gDyAPEA1gDzAPIA1gD0APMA1gD1APQA1gD2APUA1gDYAPYA9wD4APkA9wD5APoA9wD6APsA9wD7APwA9wD8AP0A9wD9AP4A9wD+AP8A9wD/AAAB9wAAAQEB9wABAQIB9wACAQMB9wADAQQB9wAEAQUB9wAFAQYB9wAGAQcB9wAHAQgB9wAIAQkB9wAJAQoB9wAKAQsB9wALAQwB9wAMAQ0B9wANAQ4B9wAOAQ8B9wAPARAB9wAQAREB9wARARIB9wASARMB9wATARQB9wAUARUB9wAVARYB9wAWARcB9wAXAfgA"),
-"material": SubResource("paint_93170472c1"),
+"material": ExtResource("ext_3"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 280,
@@ -106,7 +88,7 @@ _surfaces = [{
 }]
 
 [node name="LabHangarTape" type="StaticBody3D" unique_id=1152760830]
-script = ExtResource("ext_1")
+script = ExtResource("ext_5")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

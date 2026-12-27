@@ -1,7 +1,8 @@
 [gd_scene format=4]
-; built from 71376a322318f1792e365bdadd0183c8 as dcf394d20a2ec7a8c5a6f1a064529521
+; built from 63febc7aa7a7bb86def2c051a49207a5 as 018f397820a1393f47af51a10045df2b
 
-[ext_resource type="Script" path="res://game/props/secret_lab/front_measures.gd" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/lab_aluminum.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/secret_lab/front_measures.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_6d6cee19a5"]
 resource_name = "#8d8b74 r0.45 m0.2"
@@ -24,12 +25,6 @@ resource_name = "#989680 r0.45 m0.2"
 albedo_color = Color(0.59607846, 0.5882353, 0.5019608, 1)
 metallic = 0.2
 roughness = 0.45
-
-[sub_resource type="StandardMaterial3D" id="paint_7a8054ce47"]
-resource_name = "#b9bcbd r0.35 m0.85"
-albedo_color = Color(0.7254902, 0.7372549, 0.7411765, 1)
-metallic = 0.85
-roughness = 0.35
 
 [sub_resource type="ArrayMesh" id="box_1"]
 _surfaces = [{
@@ -89,8 +84,8 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 72,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A"),
-"material": SubResource("paint_7a8054ce47"),
-"name": "#b9bcbd r0.35 m0.85",
+"material": ExtResource("ext_1"),
+"name": "lab_aluminum",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 48,
@@ -102,7 +97,7 @@ blend_shape_mode = 0
 size = Vector3(1.75, 0.9, 0.42)
 
 [node name="LabFrontMeasures" type="StaticBody3D" unique_id=1263835697]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

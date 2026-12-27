@@ -135,10 +135,10 @@ func _make_phone() -> void:
 	var art := LabFilesArt.new()
 	art.lathe([Vector2(0.0, 0.0), Vector2(0.105, 0.0), Vector2(0.108, 0.012), Vector2(0.07, 0.06), Vector2(0.05, 0.075), Vector2(0.0, 0.078)], Vector3.ZERO, red, Vector3(0, 45, 0), 28)
 	art.cylinder(0.037, 0.006, Vector3(0, 0.0395, -0.0935), "#17130f r0.35", Vector3(-52, 0, 0), 28)
-	art.cylinder(0.013, 0.007, Vector3(0, 0.04, -0.094), "#e4dfcd r0.4", Vector3(-52, 0, 0), 16)
+	art.cylinder(0.013, 0.007, Vector3(0, 0.04, -0.094), "lab_ivory", Vector3(-52, 0, 0), 16)
 	for i: int in 10: # No numbers. It only goes to one place.
 		var a := TAU * i / 12
-		art.cylinder(0.0055, 0.002, Vector3(0, 0.0395, -0.0935) + Basis(Vector3.RIGHT, deg_to_rad(-52.0)) * Vector3(sin(a) * 0.0265, 0.0035, cos(a) * 0.0265), "#e4dfcd r0.4", Vector3(-52, 0, 0), 10)
+		art.cylinder(0.0055, 0.002, Vector3(0, 0.0395, -0.0935) + Basis(Vector3.RIGHT, deg_to_rad(-52.0)) * Vector3(sin(a) * 0.0265, 0.0035, cos(a) * 0.0265), "lab_ivory", Vector3(-52, 0, 0), 10)
 	for side: float in [-1.0, 1.0]:
 		art.box(Vector3(0.02, 0.03, 0.045), Vector3(side * 0.045, 0.082, 0.0), red)
 	art.tube([Vector3(0.09, 0.015, 0.03), Vector3(0.14, 0.006, 0.06), Vector3(0.13, 0.006, 0.12), Vector3(0.05, 0.006, 0.16)], 0.004, "#5a1712 r0.6", 6)
@@ -182,8 +182,8 @@ func _make_tape() -> void:
 	art.tube([Vector3(-0.06, 0.082, 0.052), Vector3(0.0, 0.082, 0.07), Vector3(0.06, 0.082, 0.052)], 0.0012, "#3a2618 r0.4", 4)
 	art.box(Vector3(0.05, 0.02, 0.025), Vector3(0, 0.08, 0.07), "#26241f r0.4")
 	for i: int in 3:
-		art.box(Vector3(0.022, 0.01, 0.022), Vector3(-0.04 + i * 0.04, 0.076, -0.082), ["#e4dfcd r0.4", "#a5261c r0.4", "#e4dfcd r0.4"][i])
-	art.text("DICTATION", 0.012, Vector3(0, 0.04, -0.1112), "#e4dfcd r0.6", "sign", Vector3(0, 180, 0))
+		art.box(Vector3(0.022, 0.01, 0.022), Vector3(-0.04 + i * 0.04, 0.076, -0.082), ["lab_ivory", "#a5261c r0.4", "lab_ivory"][i])
+	art.text("DICTATION", 0.012, Vector3(0, 0.04, -0.1112), "#e4dfcd r0.5", "sign", Vector3(0, 180, 0))
 	part(art.build(), at)
 	for side: float in [-1.0, 1.0]:
 		var spool := pivot(at + Vector3(side * 0.066, 0.083, 0.0))

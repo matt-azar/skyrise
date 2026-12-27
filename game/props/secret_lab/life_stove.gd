@@ -25,7 +25,7 @@ var _drawn_warm := false
 func _ready() -> void:
 	remember()
 	# The hot plate
-	rounded(Vector3(0.34, 0.075, 0.32), 0.015, PLATE + Vector3(0, -0.055, 0), "#e4dfcd r0.4")
+	rounded(Vector3(0.34, 0.075, 0.32), 0.015, PLATE + Vector3(0, -0.055, 0), "lab_ivory")
 	cylinder(0.105, 0.012, PLATE + Vector3(0, -0.012, 0), "#26282a r0.5 m0.3")
 	_ring = part(Shapes.tube(_coil(), 0.0055, Blocks.material("#3a3532 r0.6"), 6), PLATE + Vector3(0, -0.006, 0))
 	_knob = pivot(PLATE + Vector3(0.09, -0.055, 0.164))
@@ -36,11 +36,11 @@ func _ready() -> void:
 	_pilot = cylinder(0.006, 0.004, PLATE + Vector3(-0.1, -0.055, 0.162), "#4a3412 r0.3")
 	_pilot.rotation.x = PI / 2.0
 	# The thermometer: a dial on a stand, with the part that matters painted in
-	tube([Vector3(DIAL.x, 0.925, DIAL.z), DIAL], 0.008, "#7f8486 r0.4 m0.8")
-	cylinder(0.05, 0.012, Vector3(DIAL.x, 0.92, DIAL.z), "#26282a r0.6")
+	tube([Vector3(DIAL.x, 0.925, DIAL.z), DIAL], 0.008, "lab_steel")
+	cylinder(0.05, 0.012, Vector3(DIAL.x, 0.92, DIAL.z), "lab_black")
 	var face := pivot(DIAL)
 	face.rotation.y = 0.35
-	var case_ := lathe([Vector2(0, -0.02), Vector2(0.066, -0.02), Vector2(0.07, -0.01), Vector2(0.07, 0.012), Vector2(0.064, 0.014), Vector2(0.063, 0.006), Vector2(0, 0.006)], Vector3.ZERO, "#b9bcbd r0.35 m0.85", face)
+	var case_ := lathe([Vector2(0, -0.02), Vector2(0.066, -0.02), Vector2(0.07, -0.01), Vector2(0.07, 0.012), Vector2(0.064, 0.014), Vector2(0.063, 0.006), Vector2(0, 0.006)], Vector3.ZERO, "lab_aluminum", face)
 	case_.rotation.x = PI / 2.0
 	var disc := cylinder(0.063, 0.002, Vector3(0, 0, 0.007), "#efe8d4 r0.7", face)
 	disc.rotation.x = PI / 2.0

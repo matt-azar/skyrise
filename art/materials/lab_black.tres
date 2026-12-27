@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/lab_paint/crackle_color.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/lab_paint/crackle_normal.jpg" id="2"]
+
+[resource]
+resource_name = "lab_black"
+albedo_color = Color(0.1804, 0.1882, 0.1961, 1)
+albedo_texture = ExtResource("1")
+metallic = 0.0
+roughness = 0.6
+normal_enabled = true
+normal_scale = 1.6
+normal_texture = ExtResource("2")
+uv1_scale = Vector3(3.0, 3.0, 3.0)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 8.0

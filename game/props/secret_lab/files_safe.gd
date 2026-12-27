@@ -82,7 +82,7 @@ func _inside() -> void:
 	art.rounded(Vector3(0.09, 0.05, 0.06), 0.008, Vector3(0.18, 0.49, 0.05), "#4d2a1c r0.5") # A ring box, empty. It held the porch light's first bulb.
 	part(art.build(), Vector3.ZERO)
 	var plate := LabFilesArt.new() # The switch is on the inside of the door.
-	plate.rounded(Vector3(0.12, 0.17, 0.02), 0.005, Vector3(0.24, 0.6, -0.058), "#e4dfcd r0.4")
+	plate.rounded(Vector3(0.12, 0.17, 0.02), 0.005, Vector3(0.24, 0.6, -0.058), "lab_ivory")
 	plate.text("LANTERN", 0.02, Vector3(0.24, 0.66, -0.0685), "#26241f r0.6", "sign", Vector3(0, 180, 0))
 	plate.text("ON", 0.016, Vector3(0.24, 0.633, -0.0685), "#26241f r0.6", "sign", Vector3(0, 180, 0))
 	plate.text("OFF", 0.016, Vector3(0.24, 0.542, -0.0685), "#26241f r0.6", "sign", Vector3(0, 180, 0))

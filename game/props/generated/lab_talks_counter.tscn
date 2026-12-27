@@ -1,17 +1,13 @@
 [gd_scene format=4]
-; built from 25799404037379c4f08844d195cad3c9 as 387b39c24462a532aeb137806e90ab8c
+; built from aa1641f7d5a3bb114cc66dfc5fb5f141 as 9b63b5042f37c556699d0237b0b36d09
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/lab_black.tres" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_6c1ad8bdf0"]
 resource_name = "#cfc6ab r0.45"
 albedo_color = Color(0.8117647, 0.7764706, 0.67058825, 1)
 roughness = 0.45
-
-[sub_resource type="StandardMaterial3D" id="paint_ad16a38ec3"]
-resource_name = "#26282a r0.6"
-albedo_color = Color(0.14901961, 0.15686275, 0.16470589, 1)
-roughness = 0.6
 
 [sub_resource type="StandardMaterial3D" id="paint_b26941681d"]
 resource_name = "#c3c7c6 r0.28 m0.6"
@@ -55,7 +51,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 180,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGAAaABsAGAAbABwAGAAcAB0AGAAdAB4AGAAeAB8AGAAfACAAGAAgACEAGAAhACIAGAAiACMAGAAjACQAGAAkABkAJQAmACcAJQAoACYAJwApACoAJwAmACkAKgArACwAKgApACsALQAuAC8ALQAwAC4ALwAxADIALwAuADEAMwA0ADUAMwA2ADQANQA3ADgANQA0ADcAOAA5ADoAOAA3ADkAOwA8AD0AOwA+ADwAPQA/AEAAPQA8AD8AQABBAEIAQAA/AEEAQwAoACUAQwBEACgARQBGAEcARwBGAEgASABGAEkASQBGAEoASgBGAEsASwBGAEwATABGAE0ATQBGAE4ATgBGAE8ATwBGAFAAUABGAFEAUQBGAEUA"),
-"material": SubResource("paint_ad16a38ec3"),
+"material": ExtResource("ext_2"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 82,

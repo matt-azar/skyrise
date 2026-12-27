@@ -125,7 +125,7 @@ func _fit_out() -> void:
 	var coil: Array[Vector3] = []
 	for i: int in 73:
 		coil.append(Vector3(cos(i * TAU / 9.0) * 0.014, -i / 72.0, sin(i * TAU / 9.0) * 0.014))
-	tube(coil, 0.0016, "#b9bcbd r0.35 m0.85", _spring)
+	tube(coil, 0.0016, "lab_aluminum", _spring)
 	_weight = pivot(Vector3.ZERO, _cab)
 	lathe([Vector2(0, -0.06), Vector2(0.026, -0.06), Vector2(0.026, -0.018), Vector2(0.008, -0.01), Vector2(0.008, 0), Vector2(0, 0)] as Array[Vector2], Vector3.ZERO, "#b08a45 r0.28 m0.95", _weight)
 	for g: int in range(1, 7):
@@ -138,7 +138,7 @@ func _fit_out() -> void:
 	lathe([Vector2(0, -0.255), Vector2(0.013, -0.225), Vector2(0.013, -0.21), Vector2(0.004, -0.2), Vector2(0, -0.2)] as Array[Vector2], Vector3.ZERO, "#b08a45 r0.28 m0.95", _bob)
 	LabPhysicsKit.panel(self, "expect", 0.25, Vector3(0.08, -0.33, -0.565), _cab, true)
 	_stick = pivot(Vector3(0.3, -0.44, -0.26), _cab)
-	cylinder(0.009, 0.24, Vector3(0, 0.12, 0), "#b9bcbd r0.3 m0.9", _stick)
+	cylinder(0.009, 0.24, Vector3(0, 0.12, 0), "lab_aluminum", _stick)
 	ball(0.028, Vector3(0, 0.25, 0), "#17130f r0.3", _stick)
 
 

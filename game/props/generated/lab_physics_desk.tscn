@@ -1,33 +1,21 @@
 [gd_scene format=4]
-; built from 00e63f1de671dcc0741bb4609f56b019 as 11b0c88e9ee6eb01f55ddb0d37daee46
+; built from 6116f143982cd241e8c389c94c388d8f as 0cb214d7864d58673d3dc4fc54c17c30
 
-[ext_resource type="Script" path="res://game/props/secret_lab/physics_desk.gd" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/lab_aluminum.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/lab_black.tres" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/lab_ivory.tres" id="ext_3"]
+[ext_resource type="Material" path="res://art/materials/lab_stone.tres" id="ext_4"]
+[ext_resource type="Script" path="res://game/props/secret_lab/physics_desk.gd" id="ext_5"]
 
 [sub_resource type="StandardMaterial3D" id="paint_ef7ebbb322"]
 resource_name = "#5d5f58 r0.6"
 albedo_color = Color(0.3647059, 0.37254903, 0.34509805, 1)
 roughness = 0.6
 
-[sub_resource type="StandardMaterial3D" id="paint_ef93fba3af"]
-resource_name = "#8d8b80 r0.55"
-albedo_color = Color(0.5529412, 0.54509807, 0.5019608, 1)
-roughness = 0.55
-
-[sub_resource type="StandardMaterial3D" id="paint_ad16a38ec3"]
-resource_name = "#26282a r0.6"
-albedo_color = Color(0.14901961, 0.15686275, 0.16470589, 1)
-roughness = 0.6
-
 [sub_resource type="StandardMaterial3D" id="paint_ac2cfdf456"]
 resource_name = "#9a988c r0.5"
 albedo_color = Color(0.6039216, 0.59607846, 0.54901963, 1)
 roughness = 0.5
-
-[sub_resource type="StandardMaterial3D" id="paint_7a8054ce47"]
-resource_name = "#b9bcbd r0.35 m0.85"
-albedo_color = Color(0.7254902, 0.7372549, 0.7411765, 1)
-metallic = 0.85
-roughness = 0.35
 
 [sub_resource type="StandardMaterial3D" id="paint_d9e3e1a997"]
 resource_name = "#17130f r0.35"
@@ -54,11 +42,6 @@ roughness = 0.5
 resource_name = "#6d6f69 r0.45"
 albedo_color = Color(0.42745098, 0.43529412, 0.4117647, 1)
 roughness = 0.45
-
-[sub_resource type="StandardMaterial3D" id="paint_93170472c1"]
-resource_name = "#e4dfcd r0.5"
-albedo_color = Color(0.89411765, 0.8745098, 0.8039216, 1)
-roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="paint_73138e2787"]
 resource_name = "#4a463c r0.6"
@@ -99,7 +82,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 108,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYA"),
-"material": SubResource("paint_ef93fba3af"),
+"material": ExtResource("ext_4"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 72,
@@ -110,7 +93,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_ad16a38ec3"),
+"material": ExtResource("ext_2"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -132,7 +115,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 108,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYA"),
-"material": SubResource("paint_7a8054ce47"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 72,
@@ -198,7 +181,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_93170472c1"),
+"material": ExtResource("ext_3"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -256,7 +239,7 @@ size = Vector3(0.44, 0.65999997, 0.65999997)
 size = Vector3(1.62, 0.1, 0.78)
 
 [node name="LabPhysicsDesk" type="StaticBody3D" unique_id=2114001901]
-script = ExtResource("ext_1")
+script = ExtResource("ext_5")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

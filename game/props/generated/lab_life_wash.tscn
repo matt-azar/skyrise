@@ -1,33 +1,16 @@
 [gd_scene format=4]
-; built from ff01d7dfe3ab106750471754c35db2fd as e6c0ef0c8787de4fba8aa87655b27a10
+; built from 957548b980e11104932daaf665904a2d as 176b92863aeb6525704a76748ef4e9e2
 
-[ext_resource type="Script" path="res://game/props/secret_lab/life_wash.gd" id="ext_1"]
-
-[sub_resource type="StandardMaterial3D" id="paint_93170472c1"]
-resource_name = "#e4dfcd r0.5"
-albedo_color = Color(0.89411765, 0.8745098, 0.8039216, 1)
-roughness = 0.5
-
-[sub_resource type="StandardMaterial3D" id="paint_ad16a38ec3"]
-resource_name = "#26282a r0.6"
-albedo_color = Color(0.14901961, 0.15686275, 0.16470589, 1)
-roughness = 0.6
+[ext_resource type="Material" path="res://art/materials/lab_aluminum.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/lab_black.tres" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/lab_ivory.tres" id="ext_3"]
+[ext_resource type="Material" path="res://art/materials/lab_sand.tres" id="ext_4"]
+[ext_resource type="Script" path="res://game/props/secret_lab/life_wash.gd" id="ext_5"]
 
 [sub_resource type="StandardMaterial3D" id="paint_11a4bedf23"]
 resource_name = "#d5d2c4 r0.25"
 albedo_color = Color(0.8352941, 0.8235294, 0.76862746, 1)
 roughness = 0.25
-
-[sub_resource type="StandardMaterial3D" id="paint_7a8054ce47"]
-resource_name = "#b9bcbd r0.35 m0.85"
-albedo_color = Color(0.7254902, 0.7372549, 0.7411765, 1)
-metallic = 0.85
-roughness = 0.35
-
-[sub_resource type="StandardMaterial3D" id="paint_841b3d37fc"]
-resource_name = "#b7a27c r0.45"
-albedo_color = Color(0.7176471, 0.63529414, 0.4862745, 1)
-roughness = 0.45
 
 [sub_resource type="StandardMaterial3D" id="paint_601c3679e9"]
 resource_name = "#c4c8ca r0.2 m0.9"
@@ -55,7 +38,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_93170472c1"),
+"material": ExtResource("ext_3"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -66,7 +49,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 180,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGAAaABsAGAAbABwAGAAcAB0AGAAdAB4AGAAeAB8AGAAfACAAGAAgACEAGAAhACIAGAAiACMAGAAjACQAGAAkACUAJgAnACgAJgApACcAKgArACwAKgAtACsALAAuAC8ALAArAC4ALwAwADEALwAuADAAMgAzADQAMgA1ADMANAA2ADcANAAzADYAOAA5ADoAOAA7ADkAOgA8AD0AOgA5ADwAPQA+AD8APQA8AD4APwBAAEEAPwA+AEAAQgBDAEQAQgBFAEMARABGAEcARABDAEYASABJAEoASgBJAEsASwBJAEwATABJAE0ATQBJAE4ATgBJAE8ATwBJAFAAUABJAFEAUQBJAFIAUgBJAFMAUwBJAFQAVABJAFUA"),
-"material": SubResource("paint_ad16a38ec3"),
+"material": ExtResource("ext_2"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 86,
@@ -88,7 +71,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_7a8054ce47"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -99,7 +82,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 108,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYA"),
-"material": SubResource("paint_841b3d37fc"),
+"material": ExtResource("ext_4"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 72,
@@ -146,7 +129,7 @@ size = Vector3(1.6999999, 0.72999996, 0.56)
 size = Vector3(1.74, 0.04, 0.59999996)
 
 [node name="LabLifeWash" type="StaticBody3D" unique_id=938234454]
-script = ExtResource("ext_1")
+script = ExtResource("ext_5")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

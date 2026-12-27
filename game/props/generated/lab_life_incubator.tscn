@@ -1,29 +1,17 @@
 [gd_scene format=4]
-; built from 8f044d1dff994be6a84dc6ad99bf8c2f as 545a96b74168bbf8ecd41868f1583550
+; built from 4a08dc3766e2120c98804069245bf8eb as 7c8ec6108634febe2befc58090539d6b
 
-[ext_resource type="Script" path="res://game/props/secret_lab/life_incubator.gd" id="ext_1"]
-
-[sub_resource type="StandardMaterial3D" id="paint_841b3d37fc"]
-resource_name = "#b7a27c r0.45"
-albedo_color = Color(0.7176471, 0.63529414, 0.4862745, 1)
-roughness = 0.45
-
-[sub_resource type="StandardMaterial3D" id="paint_93170472c1"]
-resource_name = "#e4dfcd r0.5"
-albedo_color = Color(0.89411765, 0.8745098, 0.8039216, 1)
-roughness = 0.5
+[ext_resource type="Material" path="res://art/materials/lab_aluminum.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/lab_ivory.tres" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/lab_sand.tres" id="ext_3"]
+[ext_resource type="Material" path="res://art/materials/lab_steel.tres" id="ext_4"]
+[ext_resource type="Script" path="res://game/props/secret_lab/life_incubator.gd" id="ext_5"]
 
 [sub_resource type="StandardMaterial3D" id="paint_601c3679e9"]
 resource_name = "#c4c8ca r0.2 m0.9"
 albedo_color = Color(0.76862746, 0.78431374, 0.7921569, 1)
 metallic = 0.9
 roughness = 0.2
-
-[sub_resource type="StandardMaterial3D" id="paint_7a8054ce47"]
-resource_name = "#b9bcbd r0.35 m0.85"
-albedo_color = Color(0.7254902, 0.7372549, 0.7411765, 1)
-metallic = 0.85
-roughness = 0.35
 
 [sub_resource type="StandardMaterial3D" id="paint_7814ed60ad"]
 resource_name = "#d8cfb4 r0.8"
@@ -58,12 +46,6 @@ resource_name = "#17130f r0.35"
 albedo_color = Color(0.09019608, 0.07450981, 0.05882353, 1)
 roughness = 0.35
 
-[sub_resource type="StandardMaterial3D" id="paint_608672b70f"]
-resource_name = "#7f8486 r0.4 m0.8"
-albedo_color = Color(0.49803922, 0.5176471, 0.5254902, 1)
-metallic = 0.8
-roughness = 0.4
-
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(110, 110)
 _surfaces = [{
@@ -72,7 +54,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_841b3d37fc"),
+"material": ExtResource("ext_3"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -83,7 +65,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 252,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4AYABhAGIAYQBjAGIAZABlABwAZQAdABwAZgBnAGgAZwBpAGgAagBrAGwAawBtAGwAbgBvAHAAbwBxAHAAcgBzAHQAcwB1AHQAdgB3AHgAdwB5AHgAegB7AHwAewB9AHwAfgB/AIAAfwCBAIAAggCDAIQAgwCFAIQAhgCHAIgAhwCJAIgAigCLAIwAiwCNAIwAjgCPAJAAjwCRAJAAkgCTAJQAkwCVAJQAlgCXAJgAlwCZAJgAmgCbAJwAmwCdAJwAngCfAKAAnwChAKAAogCjAKQAowClAKQA"),
-"material": SubResource("paint_93170472c1"),
+"material": ExtResource("ext_2"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 166,
@@ -105,7 +87,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 180,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGAAaABsAGAAbABwAGAAcAB0AGAAdAB4AGAAeAB8AGAAfACAAGAAgACEAGAAhACIAGAAiACMAGAAjACQAGAAkABkAJQAmACcAJQAoACYAKQAqACsAKQAsACoAKwAtAC4AKwAqAC0ALgAvADAALgAtAC8AMQAyADMAMQA0ADIAMwA1ADYAMwAyADUANgA3ADgANgA1ADcAOQA6ADsAOQA8ADoAOwA9AD4AOwA6AD0APgA/AEAAPgA9AD8AQQBCAEMAQQBEAEIAQwAoACUAQwBCACgARQBGAEcARwBGAEgASABGAEkASQBGAEoASgBGAEsASwBGAEwATABGAE0ATQBGAE4ATgBGAE8ATwBGAFAAUABGAFEAUQBGAEUA"),
-"material": SubResource("paint_7a8054ce47"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 82,
@@ -182,7 +164,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 288,
 "index_data": PackedByteArray("AAABAAIAAAACAAMAAAADAAQAAAAEAAUAAAAFAAYAAAAGAAcAAAAHAAgAAAAIAAkAAAAJAAoAAAAKAAsAAAALAAwAAAAMAAEADQAOAA8ADQAQAA4ADwARABIADwAOABEAEgATABQAEgARABMAFQAWABcAFQAYABYAFwAZABoAFwAWABkAGgAbABwAGgAZABsAHQAeAB8AHQAgAB4AHwAhACIAHwAeACEAIgAjACQAIgAhACMAJQAmACcAJQAoACYAJwApACoAJwAmACkAKgArACwAKgApACsALQAuAC8ALwAuADAAMAAuADEAMQAuADIAMgAuADMAMwAuADQANAAuADUANQAuADYANgAuADcANwAuADgAOAAuADkAOQAuAC0AOgA7ADwAOgA8AD0AOgA9AD4AOgA+AD8AOgA/AEAAOgBAAEEAOgBBAEIAOgBCAEMAOgBDAEQAOgBEAEUAOgBFAEYAOgBGADsARwBIAEkARwBKAEgASQBLAEwASQBIAEsATABNAE4ATABLAE0ATwBQAFEATwBSAFAAUQBTAFQAUQBQAFMAVABVAFYAVABTAFUAVwBYAFkAVwBaAFgAWQBbAFwAWQBYAFsAXABdAF4AXABbAF0AXwBgAGEAXwBiAGAAYQBjAGQAYQBgAGMAZABlAGYAZABjAGUAZwBoAGkAaQBoAGoAagBoAGsAawBoAGwAbABoAG0AbQBoAG4AbgBoAG8AbwBoAHAAcABoAHEAcQBoAHIAcgBoAHMAcwBoAGcA"),
-"material": SubResource("paint_608672b70f"),
+"material": ExtResource("ext_4"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 116,
@@ -205,7 +187,7 @@ size = Vector3(0.71999997, 0.03, 0.53999996)
 size = Vector3(0.62, 0.42, 0.04)
 
 [node name="LabLifeIncubator" type="StaticBody3D" unique_id=292072426]
-script = ExtResource("ext_1")
+script = ExtResource("ext_5")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

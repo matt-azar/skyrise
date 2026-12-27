@@ -1,7 +1,8 @@
 [gd_scene format=4]
-; built from 3334f99a9bf17ff70167821df5ae71b0 as 63b18ebcab45230ddf92c5e1c98177d5
+; built from e8e9a0fe3a17a48cfd619119d63795c9 as 6c685b6c6115a4e2486b6ca4bed360e2
 
-[ext_resource type="Script" path="res://game/props/secret_lab/physics_magnet.gd" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/lab_steel.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/secret_lab/physics_magnet.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_6e93b30824"]
 resource_name = "#96693c r0.55"
@@ -12,12 +13,6 @@ roughness = 0.55
 resource_name = "#5c6b52 r0.95"
 albedo_color = Color(0.36078432, 0.41960785, 0.32156864, 1)
 roughness = 0.95
-
-[sub_resource type="StandardMaterial3D" id="paint_608672b70f"]
-resource_name = "#7f8486 r0.4 m0.8"
-albedo_color = Color(0.49803922, 0.5176471, 0.5254902, 1)
-metallic = 0.8
-roughness = 0.4
 
 [sub_resource type="StandardMaterial3D" id="paint_349d2ebc95"]
 resource_name = "#cfc8b2 r0.4"
@@ -60,7 +55,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 72,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A"),
-"material": SubResource("paint_608672b70f"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 48,
@@ -90,7 +85,7 @@ _surfaces = [{
 }]
 
 [node name="LabPhysicsMagnet" type="StaticBody3D" unique_id=392649858]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

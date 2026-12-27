@@ -1,7 +1,8 @@
 [gd_scene format=4]
-; built from 64b0d6689aa95cdff252344c33dfcfc7 as f43cce4630f8fcd91ef795c731774a7f
+; built from a9aa4b0b437961ceb4e6bb638f97d36a as 181a29e675ca4ac91f81b46ce7e6a63f
 
-[ext_resource type="Script" path="res://game/props/secret_lab/front_mail.gd" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/lab_ivory.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/secret_lab/front_mail.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_820ff503a3"]
 resource_name = "#8a7350 r0.7"
@@ -11,11 +12,6 @@ roughness = 0.7
 [sub_resource type="StandardMaterial3D" id="paint_3f4e09f60a"]
 resource_name = "#7d5f3c r0.5"
 albedo_color = Color(0.49019608, 0.37254903, 0.23529412, 1)
-roughness = 0.5
-
-[sub_resource type="StandardMaterial3D" id="paint_93170472c1"]
-resource_name = "#e4dfcd r0.5"
-albedo_color = Color(0.89411765, 0.8745098, 0.8039216, 1)
 roughness = 0.5
 
 [sub_resource type="ArrayMesh" id="box_1"]
@@ -50,8 +46,8 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 72,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A"),
-"material": SubResource("paint_93170472c1"),
-"name": "#e4dfcd r0.5",
+"material": ExtResource("ext_1"),
+"name": "lab_ivory",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 48,
@@ -60,7 +56,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [node name="LabFrontMail" type="StaticBody3D" unique_id=346588783]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

@@ -15,11 +15,11 @@ var _is_shut := false
 
 func _ready() -> void:
 	_door = pivot(HINGE)
-	var frame := "#b9bcbd r0.35 m0.85"
+	var frame := "lab_aluminum"
 	for bar: Array in [[Vector3(0.035, 2.0, 0.05), Vector3(0, 1.02, -0.025)], [Vector3(0.035, 2.0, 0.05), Vector3(0, 1.02, -1.055)],
 			[Vector3(0.035, 0.05, 1.08), Vector3(0, 0.045, -0.54)], [Vector3(0.035, 0.05, 1.08), Vector3(0, 2.0, -0.54)], [Vector3(0.035, 0.05, 1.08), Vector3(0, 0.75, -0.54)]]:
 		rounded(bar[0], 0.006, bar[1], frame, _door)
-	rounded(Vector3(0.018, 0.66, 1.0), 0.004, Vector3(0, 0.4, -0.54), "#e4dfcd r0.5", _door)
+	rounded(Vector3(0.018, 0.66, 1.0), 0.004, Vector3(0, 0.4, -0.54), "lab_ivory", _door)
 	box(Vector3(0.008, 1.2, 0.99), Vector3(0, 1.375, -0.54), "glass", _door)
 	for side: float in [-1.0, 1.0]:
 		tube([Vector3(side * 0.02, 1.0, -0.99), Vector3(side * 0.055, 1.0, -0.99), Vector3(side * 0.055, 1.18, -0.99), Vector3(side * 0.02, 1.18, -0.99)], 0.009, frame, _door)

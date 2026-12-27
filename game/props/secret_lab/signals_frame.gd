@@ -54,7 +54,7 @@ func _build_door() -> void:
 	rounded(Vector3(0.84, 1.2, 0.024), 0.006, Vector3(0.42, 0.6, 0), "#b7a27c r0.45", _door)
 	for i: int in 9:
 		box(Vector3(0.6, 0.007, 0.004), Vector3(0.42, 0.12 + i * 0.022, 0.012), "#6d6045 r0.7", _door)
-	rounded(Vector3(0.022, 0.13, 0.03), 0.008, Vector3(0.78, 0.66, 0.024), "#b9bcbd r0.3 m0.85", _door)
+	rounded(Vector3(0.022, 0.13, 0.03), 0.008, Vector3(0.78, 0.66, 0.024), "lab_aluminum", _door)
 	part(LabSignalsKit.panel("volts"), Vector3(0.42, 0.92, 0.0135), _door)
 	_handle = handle("Open the cabinet", Vector3(0.8, 0.9, 0.06), Vector3(0.42, 0.65, 0.01), func(_player: Player) -> void:
 		set_open(not is_open), _door)
