@@ -6,11 +6,33 @@
 #                  minutes, and the picture stands still for most of it
 #   --finale       Try the ending at once, with a save of its own. In dev mode,
 #                  Page Down finishes a level and goes on, and Page Up goes back
+#   --apart        Play with a save of its own, a copy of the usual one made the first time.
+#                  For trying another copy of the game that isn't finished yet
 #   --release      Leave out dev mode (press N to write a note)
 set -euo pipefail
 source "$(dirname "$(readlink -f "$0")")/scripts/common.sh"
+arguments=()
+for argument in "$@"; do
+	if [[ "$argument" == --apart ]]; then
+		usual="${XDG_DATA_HOME:-$HOME/.local/share}/godot/app_userdata/Skyrise"
+		export XDG_DATA_HOME="$root/out/apart"
+		own="$XDG_DATA_HOME/godot/app_userdata/Skyrise"
+		if [[ ! -d "$own" ]]; then
+			mkdir -p "$(dirname "$own")"
+			touch "$root/out/.gdignore"
+			# Copied beside it first, so that a copy cut short isn't taken for a whole one.
+			rm -rf "$own.part"
+			if [[ -d "$usual" ]]; then cp -a --reflink=auto "$usual" "$own.part"; else mkdir "$own.part"; fi
+			mv "$own.part" "$own"
+		fi
+		# New notes are numbered after those already here.
+		"$root/scripts/notes" sync || true
+	else
+		arguments+=("$argument")
+	fi
+done
 import_project || [[ $? -eq 2 ]] || exit 1 # An error in one file is no reason not to play.
 # After an update, makes floors quicker to read. Late and with low priority, so that the
 # game starts first, and without waiting for a turn. Whatever it hasn't done yet is read as before.
 (sleep 30; SKYRISE_HAS_TURN=1 exec nice -n 19 "$root/scripts/quicken") >/dev/null 2>&1 </dev/null &
-exec "$godot" --path "$root" -- "$@"
+exec "$godot" --path "$root" -- "${arguments[@]}"
