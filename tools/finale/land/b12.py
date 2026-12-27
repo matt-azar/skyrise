@@ -148,6 +148,8 @@ SPECIAL = [("b12_elbows", -2.4, 12.6, 20), ("b12_supine", 3.4, 9.4, -60), ("b12_
 # "He rends the spirits, flays, and quarters them." What it has left behind it, on both sides of the way to the gate.
 LEFT = [("b12_supine", -3.2, -38.0, 110), ("b12_prone_b", 3.5, -38.6, 165), ("b12_heap", -3.6, -40.2, 200), ("b12_elbows", 2.5, -41.5, 172), ("b12_side_a", 4.3, -39.7, 40), ("b12_prone_c", -4.6, -38.6, 20), ("b12_supine", 5.6, -38.6, -40), ("b12_side_b", -3.1, -42.6, -70),
         ("b12_prone_a", 3.7, -42.9, 100), ("b12_heap", 3.0, -36.2, 30), ("b12_side_b", 4.6, -36.8, 140), ("b12_prone_b", -4.4, -36.4, -20), ("b12_elbows", -3.0, -44.8, 165), ("b12_side_a", -6.6, -39.8, 250), ("b12_prone_c", 6.8, -40.6, 80), ("b12_supine", -6.0, -36.6, 30)]
+# On steep or hollow ground these lie lower than the ground around them says, in meters. By where they are.
+LOWER = {(3.5, -38.6): 0.3, (2.5, -41.5): 0.17, (-3.0, -44.8): 0.07, (4.3, -39.7): 0.29, (-9.19, -6.8): 0.12, (-9.24, -5.55): 0.12}
 # Free of them: Ciacco, the turners, the Guide and the stone with the canto. Also in the scripts.
 FREE = [(-2.7, 2.6, 1.9), (3.3, -1.6, 1.7), (-3.6, -5.2, 1.5), (-5.0, -7.6, 1.7), (3.7, 19.3, 1.8), (-6.0, 13.0, 1.6), (4.9, 6.3, 1.9), (-3.2, 6.6, 1.4)]
 
@@ -183,6 +185,7 @@ def people(seen):
         near = np.array([[x, z], [x + 0.6, z], [x - 0.6, z], [x, z + 0.6], [x, z - 0.6]])
         h = ground(near[:, 0], near[:, 1])
         y = h.mean() - SINK[pose.replace("_far", "")] - dice.uniform(-0.02, 0.07)
+        y -= next((low for (a, b), low in LOWER.items() if abs(a - x) + abs(b - z) < 0.02), 0.0)
         out.append([pose, x, y, z, yaw, (h[1] - h[2]) / 1.2, (h[3] - h[4]) / 1.2, dice.uniform(0.96, 1.1)])
     at = np.array([[m[1], m[2] + 0.35, m[3]] for m in out])
     light = np.column_stack([seen(at, key) for key in KEYS])
