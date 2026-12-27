@@ -23,6 +23,9 @@ func _ready() -> void:
 	_hinge = pivot(at + (Vector3(0, -door.y / 2.0, 0) if drops else Vector3(side * door.x / 2.0, 0, 0)))
 	var middle := Vector3(0, door.y / 2.0, 0) if drops else Vector3(-side * door.x / 2.0, 0, 0)
 	rounded(door, minf(door.z * 0.3, 0.01), middle, material, _hinge)
+	if ("wood" in material or "walnut" in material or "oak" in material) and door.x > 0.28 and door.y > 0.28:
+		# A raised field, as a joiner leaves on a wooden door.
+		rounded(Vector3(door.x - 0.12, door.y - 0.12, 0.012), 0.005, middle + Vector3(0, 0, door.z / 2.0), material, _hinge)
 	if drops:
 		rounded(Vector3(door.x * 0.7, 0.02, 0.025), 0.008, middle + Vector3(0, door.y * 0.38, door.z / 2.0 + 0.02), "chrome", _hinge)
 	else:
