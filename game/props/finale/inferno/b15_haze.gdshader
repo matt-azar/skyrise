@@ -27,7 +27,8 @@ void fragment() {
 		}
 	}
 	vec3 behind = texture(scene, uv).rgb;
-	vec4 smoke = b15_smoke(CAMERA_POSITION_WORLD, way, far, FRAGCOORD.xy, int(mix(6.0, 12.0, finale_detail)));
+	float start = fract(52.98 * fract(dot(floor(FRAGCOORD.xy), vec2(0.0671, 0.00584))));
+	vec4 smoke = b15_smoke(CAMERA_POSITION_WORLD, way, far, start, int(mix(6.0, 12.0, finale_detail)));
 	ALBEDO = behind * smoke.w + smoke.rgb;
 	ALPHA = 1.0;
 }

@@ -10,7 +10,7 @@ void vertex() {
 void fragment() {
 	vec3 way = seen_at(SCREEN_UV, INV_PROJECTION_MATRIX, INV_VIEW_MATRIX) - CAMERA_POSITION_WORLD;
 	float far = length(way);
-	vec4 smoke = b15_smoke(CAMERA_POSITION_WORLD, way / max(far, 0.001), min(far, 90.0), FRAGCOORD.xy, 5);
+	vec4 smoke = b15_smoke(CAMERA_POSITION_WORLD, way / max(far, 0.001), min(far, 90.0), 0.5, 5);
 	ALBEDO = smoke.rgb;
 	ALPHA = 1.0 - smoke.w;
 	PREMUL_ALPHA_FACTOR = 1.0;

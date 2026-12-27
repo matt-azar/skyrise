@@ -16,6 +16,8 @@ varying flat vec3 eye;
 varying vec3 at;
 varying flat vec3 size;
 varying flat vec4 mine;
+// Low takes few steps, the same for a whole flame and without chance in where they begin. Chance shows there as dots.
+varying flat float steps_low;
 
 void vertex() {
 	mat4 back = inverse(MODEL_MATRIX);
@@ -23,6 +25,8 @@ void vertex() {
 	eye = (back * vec4(CAMERA_POSITION_WORLD, 1.0)).xyz * size;
 	at = VERTEX * size;
 	mine = INSTANCE_CUSTOM;
+	float off = length(max(abs(eye - vec3(0.0, size.y * 0.5, 0.0)) - size * 0.5, vec3(0.0)));
+	steps_low = floor(mix(9.0, 4.0, smoothstep(3.0, 16.0, off)));
 }
 
 void fragment() {
@@ -44,9 +48,13 @@ void fragment() {
 	vec3 total = vec3(0.0);
 	float clear = 1.0;
 	if (to > from && fires > 0.0) {
-		float steps = floor(mix(mix(8.0, 26.0, finale_detail), mix(3.0, 7.0, finale_detail), smoothstep(mix(3.0, 4.0, finale_detail), mix(16.0, 34.0, finale_detail), from)));
+		float steps = steps_low;
+		float start = 0.5;
+		if (finale_detail > 0.0) {
+			steps = floor(mix(mix(8.0, 26.0, finale_detail), mix(3.0, 7.0, finale_detail), smoothstep(4.0, mix(16.0, 34.0, finale_detail), from)));
+			start = fract(52.98 * fract(dot(floor(FRAGCOORD.xy), vec2(0.0671, 0.00584))));
+		}
 		float pace = (to - from) / steps;
-		float start = fract(52.98 * fract(dot(floor(FRAGCOORD.xy), vec2(0.0671, 0.00584))));
 		float seed = mine.y * 13.0;
 		float time = TIME;
 		for (float i = 0.0; i < steps && clear > 0.03; i++) {

@@ -11,10 +11,9 @@ vec3 seen_at(vec2 uv, mat4 unproject, mat4 view) {
 	return (view * vec4(p.xyz / p.w, 1.0)).xyz;
 }
 
-// Its light, and in w how much of what is behind still shows.
-vec4 b15_smoke(vec3 eye, vec3 way, float far, vec2 pixel, int steps) {
+// Its light, and in w how much of what is behind still shows. `start` is how far into its first step it begins.
+vec4 b15_smoke(vec3 eye, vec3 way, float far, float start, int steps) {
 	vec3 lit = vec3(0.0);
-	float start = fract(52.98 * fract(dot(floor(pixel), vec2(0.0671, 0.00584))));
 	float before = 0.0;
 	float clear = 1.0;
 	for (int i = 0; i < steps; i++) {
