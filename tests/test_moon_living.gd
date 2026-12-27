@@ -123,6 +123,17 @@ func test_moon_living_checkers_opponent_plays_by_the_rules() -> void:
 	game.player.station.leave()
 
 
+func test_moon_living_checkers_shows_the_moves() -> void:
+	var table := await enter("LivingCheckers")
+	table.call(&"_new_game")
+	equal((table.call(&"choices") as Array).size(), 4, "pieces that can move at the start")
+	table.call(&"choose", 40)
+	var ways: Array = table.call(&"choices")
+	check(not ways.is_empty() and not 40 in ways, "the piece in hand has nowhere to go: %s" % [ways])
+	for square: int in ways:
+		equal(square / 8, 4, "the row it can go to")
+
+
 func test_moon_living_sleep_and_read_in_the_bunks() -> void:
 	var bunk := await enter("LivingBunk1")
 	await stand_on(-15.2, -8.7)
@@ -162,9 +173,11 @@ func test_moon_living_darts_and_scale() -> void:
 	var board := await enter("LivingDarts")
 	board.call(&"_collect")
 	for i: int in 3:
-		board.call(&"throw_at", Vector2(0, 0.103))
+		board.call(&"throw_at", Vector2(0, 0.1025))
 		await wait_until(func() -> bool: return (board.get(&"stuck") as Array).size() == i + 1, 4.0, "a dart to land")
 	check(int(board.get(&"score")) > 0, "three darts at the board scored nothing")
+	equal(int(board.get(&"score")), 180, "three darts thrown at the treble twenty")
+	check((board.get(&"_card") as Label3D).text.contains("60 + 60 + 60"), "the card doesn't say what each dart is worth")
 	var scale := await enter("LivingScale")
 	await stand_on(-6.56, -8.45)
 	await wait_until(func() -> bool: return absf(float(scale.call(&"pounds_here")) - 170.0 / 6.0) < 1.0, 6.0, "the needle")

@@ -1,7 +1,7 @@
 class_name HotelBallLesson
 extends Prop
 ## Six numbered footprints for the waltz. They light in turn, a beat each, and
-## the pupil dances by walking to them.
+## the pupil dances by walking to them. The print just left turns green if it was danced and red if not.
 
 const STEPS: Array[Vector3] = [ # x, z and turn in degrees.
 	Vector3(-0.35, -0.6, -6), Vector3(0.6, -0.75, 12), Vector3(0.35, -0.42, 4),
@@ -10,6 +10,7 @@ const STEPS: Array[Vector3] = [ # x, z and turn in degrees.
 const BEAT := 60.0 / 88.0
 const LAPS := 7
 const NEAR := 0.55
+const AWAY := 5.0 # The lesson ends if the pupil walks off this far.
 
 var dancing := false
 var score := 0
@@ -19,6 +20,7 @@ var _soles: Array[MeshInstance3D] = []
 var _clock := 0.0
 var _step := -4
 var _button: Interactable
+var _judged := "" # The paint of the print just danced or missed.
 
 
 func _ready() -> void:
@@ -46,12 +48,13 @@ func begin() -> void:
 	score = 0
 	_step = -4
 	_clock = 0.0
+	_judged = ""
 	_button.prompt = "End the lesson"
 	var music := HotelBallGramophone.near(self)
 	if music != null:
 		music.wind()
 		music.play_record(0)
-	Captions.say(self, "Step onto each print as it lights.", 3.0)
+	Captions.say(self, "Step onto each print as it lights." + (" Your best is %d of %d." % [best, LAPS * 6] if best > 0 else ""), 3.0)
 	set_process(true)
 
 
@@ -74,10 +77,18 @@ func _process(delta: float) -> void:
 	if _clock < BEAT:
 		return
 	_clock -= BEAT
-	if _step >= 0 and _near(_step % 6):
-		score += 1
-		sound("step_hard_%d" % randi_range(0, 7), _soles[_step % 6].position, -12.0, 0.9)
+	if _step >= 0:
+		if _distance(_step % 6) > AWAY:
+			end()
+			return
+		_judged = "#7a2a1e r0.5 g0.4"
+		if _near(_step % 6):
+			score += 1
+			_judged = "#3fae58 r0.5 g0.6"
+			sound("step_hard_%d" % randi_range(0, 7), _soles[_step % 6].position, -12.0, 0.9)
 	_step += 1
+	if _step > 0 and _step % 6 == 0 and _step < LAPS * 6:
+		Captions.say(self, "%d of %d steps." % [score, _step], 2.0)
 	if _step >= LAPS * 6:
 		_judge()
 		return
@@ -86,9 +97,13 @@ func _process(delta: float) -> void:
 
 
 func _near(which: int) -> bool:
+	return _distance(which) < NEAR
+
+
+func _distance(which: int) -> float:
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	var at := to_local(player.global_position)
-	return Vector2(at.x - STEPS[which].x, at.z - STEPS[which].y).length() < NEAR
+	return Vector2(at.x - STEPS[which].x, at.z - STEPS[which].y).length()
 
 
 func _judge() -> void:
@@ -100,7 +115,7 @@ func _judge() -> void:
 		line = "Very good."
 	elif part_ > 0.45:
 		line = "Good. Watch for the turn at step four."
-	Captions.say(self, "%s  %d of %d." % [line, score, LAPS * 6], 6.0)
+	Captions.say(self, "%s  %d of %d.%s" % [line, score, LAPS * 6, "  Your best." if score > best else ""], 6.0)
 	best = maxi(best, score)
 	fact("hotel_waltz_lesson")
 	end()
@@ -108,6 +123,9 @@ func _judge() -> void:
 
 func _show(lit: int) -> void:
 	for i: int in STEPS.size():
+		if lit >= 0 and i == (lit + 5) % 6 and not _judged.is_empty():
+			_soles[i].material_override = Blocks.material(_judged)
+			continue
 		_soles[i].material_override = Blocks.material("#ffd070 g3" if i == lit else "#ffc860 g1.1" if lit >= 0 and i == (lit + 1) % 6 else "#6a4320 r0.5")
 
 

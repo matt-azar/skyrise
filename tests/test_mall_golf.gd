@@ -76,6 +76,18 @@ func test_putting_by_hand() -> void:
 	check(lane.at.distance_to(lane.tee) > 0.3, "the ball did not go anywhere")
 	(course.get(&"_handles")[0] as Interactable).use(game.player)
 	check(game.player.station != null, "could not go back to the ball")
+	check(game.player.station.hint.contains("Stroke 2, par 2"), "the stroke is not shown")
+	# After a splash away from the tee, the next putt points at the cup.
+	var dry := lane.at as Vector2
+	course.set(&"aim", 0.0)
+	lane._putt_from = dry
+	lane.state = Lane.Now.WET
+	course.set(&"doing", 3)
+	course.set_physics_process(false)
+	lane.rate = 0.0
+	course.call(&"_roll", 0.0)
+	course.set_physics_process(true)
+	check(absf(angle_difference(course.get(&"aim"), (lane.cup - lane.at).angle())) < 0.01, "the aim after a splash")
 	game.player.station.leave()
 
 

@@ -49,6 +49,13 @@ func test_moby_ship_helm_and_needle() -> void:
 	var steer := helm.get_node(^"Station") as PropStation
 	await use(steer, "the tiller")
 	check(steer.in_use(), "nobody has the helm")
+	# The peg in the card comes to the lubber's line, over the bow, once she is on her course.
+	var berth := helm.heading
+	helm.heading = helm.wanted()
+	helm._turn_card()
+	var peg := helm._bowl.global_basis.inverse() * (helm._peg.global_basis * Vector3.FORWARD)
+	check(peg.x > 0.98, "on course the peg points %s, and not over the bow" % peg)
+	helm.heading = berth
 	for i: int in 3000:
 		var off := rad_to_deg(angle_difference(deg_to_rad(helm.heading), deg_to_rad(helm.wanted())))
 		var action := &"right" if off > 1.0 else &"left"
@@ -60,6 +67,7 @@ func test_moby_ship_helm_and_needle() -> void:
 			break
 	check(ship().has_logged("helm"), "never held her course: %.0f for %.0f" % [helm.heading, helm.wanted()])
 	equal(helm.course, 1, "the next course")
+	check(absf(angle_difference(helm._peg.rotation.y, -deg_to_rad(helm.wanted()))) < 0.01, "the peg was not moved to the next course")
 	await press(&"leave")
 	for i: int in 900:
 		helm._process(1.0 / 30.0)

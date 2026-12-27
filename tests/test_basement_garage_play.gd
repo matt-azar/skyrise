@@ -31,6 +31,36 @@ func test_basement_garage_play_a_lap_of_the_course() -> void:
 	check(_is_free(), "got out into something")
 
 
+## Whoever follows the yellow paint drives a whole lap, and hits nothing on the way.
+func test_basement_garage_play_the_painted_way_is_a_lap() -> void:
+	await _enter(LOWER)
+	var car := _car("Pico")
+	car.key_in = true
+	car.park(Transform3D(Basis(Vector3.UP, -PI / 2.0), Vector3(10.6, Building.elevation(LOWER), 29.6)))
+	await physics_frames(2)
+	var course := _prop("Course") as GarageCourse
+	check(course.get_node_or_null(^"Way") != null, "nothing is painted")
+	var times: Array[float] = []
+	course.lapped.connect(func(seconds: float) -> void: times.append(seconds))
+	await _get_in(car)
+	var route: Array[Vector3] = []
+	for way: PackedVector2Array in GarageCourse.ways():
+		for i: int in range(0, way.size(), 6):
+			route.append(Vector3(way[i].x + course.position.x, 0, way[i].y + course.position.z))
+		route.append(Vector3(way[-1].x + course.position.x, 0, way[-1].y + course.position.z))
+	route.append(Vector3(4.0, 0, 29.6))
+	await _drive(route, car, 70.0)
+	equal(times.size(), 1, "laps counted along the paint")
+	equal((_prop("CourseLoose") as GarageLoose)._bodies.filter(func(body: RigidBody3D) -> bool: return body.transform.basis.y.y < 0.5 and body.get_meta(&"pitch", 1.0) == 0.55).size(), 0, "drums knocked over")
+	# Over the hose again without the wash.
+	course.going = true
+	course.time = 10.0
+	course._washed = false
+	course._crossed()
+	equal(times.size(), 1, "laps counted without the wash")
+	check(Captions.showing(course).contains("car wash"), "nothing says why: " + Captions.showing(course))
+
+
 func test_basement_garage_play_drums_and_cones_fly_off() -> void:
 	await _enter(LOWER)
 	var car := _car("RosePickup")

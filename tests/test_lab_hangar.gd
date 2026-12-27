@@ -178,6 +178,7 @@ func test_lab_hangar_crane_carries_the_weight_to_the_scale() -> void:
 	_carry(crane, Vector3(load_now.position.x, 4.4, load_now.position.z))
 	_carry(crane, Vector3(load_now.position.x, 0.9, load_now.position.z))
 	equal(crane.under_hook(), 0, "load under the hook")
+	equal(crane.spot_says(), &"yes", "the spot over a load")
 	crane.grab()
 	equal(crane.carried, 0, "load on the hook")
 	_carry(crane, Vector3(crane.hook.x, 5.0, crane.hook.z))

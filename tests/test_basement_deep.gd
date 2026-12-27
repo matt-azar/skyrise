@@ -268,6 +268,8 @@ func test_basement_deep_cistern_things() -> void:
 		pebbles._throw(game.player)
 	await wait_until(func() -> bool: return pebbles.best > 0, 8.0, "a skip")
 	check(pebbles.best >= 2, "only %d skips from a good throw" % pebbles.best)
+	pebbles.landed(0)
+	check(Captions.showing(pebbles).contains("flatter"), "a stone that sank gives no advice: " + Captions.showing(pebbles))
 	var echo := _prop("Echo") as DeepEcho
 	var call_out := _handle(echo, "Call")
 	await _stand_by(call_out)

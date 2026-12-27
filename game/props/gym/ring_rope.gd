@@ -7,6 +7,7 @@ extends GymRingProp
 ## at the wall.
 
 const EYE := 1.67
+const HINT := "[Space]  Jump as the rope comes down in front of you      [Esc]  Hang it up"
 const GRIP := 0.98
 const SLOW := 0.62
 const FAST := 0.36
@@ -53,7 +54,7 @@ func _ready() -> void:
 				Transform3D(Basis(Vector3.BACK, PI / 2.0 * -side), Vector3(side * 0.5, 0, 0))])
 	part(joined(rope_parts), Vector3.ZERO, _arc)
 	_arc.visible = false
-	_station = station("Skip rope", "[Space]  Jump      [Esc]  Hang it up", Vector3(0.24, 0.7, 0.14), Vector3(0, 1.42, 0.07),
+	_station = station("Skip rope", HINT, Vector3(0.24, 0.7, 0.14), Vector3(0, 1.42, 0.07),
 			stand + Vector3(0, EYE, 0), Vector3(stand.x, 1.45, 0))
 	_station.began.connect(_begin)
 	_station.finished.connect(_finish)
@@ -100,7 +101,7 @@ func _pass() -> void:
 	if _air <= 0.02:
 		sound(S + "trip", stand, -4.0)
 		if jumps > 0:
-			tell("%d.%s" % [jumps, " Your best so far." if jumps > best else ""], 2.0)
+			tell("%d jumps.%s" % [jumps, " Your best so far." if jumps > best else ""], 2.0)
 		best = maxi(best, jumps)
 		jumps = 0
 		_beat = SLOW
@@ -110,8 +111,8 @@ func _pass() -> void:
 	jumps += 1
 	_beat = maxf(_beat * 0.985, FAST)
 	sound(S + "skip", stand, -8.0, 0.9 + (SLOW - _beat) * 0.8)
-	if jumps % 25 == 0:
-		tell(str(jumps), 1.0)
+	if jumps % 10 == 0:
+		tell("%d jumps." % jumps, 1.0)
 
 
 func _begin() -> void:
@@ -121,6 +122,7 @@ func _begin() -> void:
 	_air = 0.0
 	_hung.visible = false
 	_arc.visible = true
+	_station.say_hint(("Best: %d      " % best if best > 0 else "") + HINT)
 	set_process(true)
 
 

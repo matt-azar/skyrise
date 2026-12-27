@@ -6,7 +6,9 @@ extends Prop
 const LAPS := 7
 const LAP := 34.0 # Meters
 const WHEEL := 0.46
-const HINT := "[Space]  Flick the reins      [Esc]  Step down"
+const HINT := "[Space]  Flick the reins each time the horses' heads drop      [Esc]  Step down"
+const NODS := 1.15 # Of the horses' heads, in radians for each meter.
+const GOOD := 0.6 # What a flick has to be worth to count as well timed.
 
 @export var eggs_at := Vector3(2.0, 0, -3.4)
 
@@ -23,10 +25,12 @@ var _reins: Array[Node3D] = []
 var _rumble: AudioStreamPlayer3D
 var _clock := 0.0
 var _since := 9.0
+var _since_snort := 9.0
 var _snap := 0.0
 var _down := 0
-var _hoof := 0.0
 var _finished := false
+var _told := ""
+var _beat := 0
 
 
 func _ready() -> void:
@@ -53,7 +57,10 @@ func _ready() -> void:
 	stand = station("Take the reins", HINT, Vector3(1.0, 1.0, 0.3), Vector3(0, 0.95, 0.62), Vector3(0, 2.02, 0.18), Vector3(0.12, 1.45, -2.4))
 	stand.pressed.connect(func(event: InputEvent) -> void:
 		if event.is_action_pressed(&"fire") and not event.is_echo():
-			flick())
+			if _finished and speed < 3.0:
+				_begin()
+			elif not _finished:
+				flick())
 	stand.began.connect(_begin)
 	_rumble = loop("loop_rome_tiber_wheels", Vector3(0, 0.6, 0), -60.0)
 	set_process(false)
@@ -78,11 +85,14 @@ func _wheel(at: Vector3) -> Node3D:
 
 
 func _begin() -> void:
+	speed = 0.0
 	distance = 0.0
 	_clock = 0.0
 	_down = 0
 	_finished = false
 	_since = 9.0
+	_told = ""
+	_beat = 0
 	for egg: Node3D in _eggs:
 		egg.position.y = eggs_at.y + 1.72
 	stand.say_hint(HINT)
@@ -90,13 +100,31 @@ func _begin() -> void:
 	set_process(true)
 
 
-## A flick in time with the gallop is worth most. A flurry of them only annoys the team.
+## A flick as the heads drop is worth most, and more so the faster the team goes. A flurry
+## of them only annoys it.
 func flick() -> void:
-	var worth := smoothstep(0.15, 0.55, _since)
-	speed = minf(speed + 2.6 * (0.25 + 0.75 * worth), 15.0)
+	var worth := timing()
+	speed = clampf(speed + lerpf(2.6, 1.45, _pace()) * worth - (0.5 if _since < 0.15 else 0.0), 0.0, 15.0)
 	_since = 0.0
-	_snap = 1.0
-	sound("rome_tiber_reins", Vector3(0, 1.2, -0.8), -5.0, randf_range(0.9, 1.1))
+	if worth >= GOOD:
+		_snap = 1.0
+		sound("rome_tiber_reins", Vector3(0, 1.2, -0.8), -3.0, randf_range(1.0, 1.1))
+	else:
+		_snap = 0.3
+		sound("rome_tiber_reins", Vector3(0, 1.2, -0.8), -13.0, 0.75)
+		if _since_snort > 1.5 and speed > 3.0:
+			_since_snort = 0.0
+			sound("rome_camp_snort", Vector3(0, 1.3, -2.2), -8.0)
+
+
+## What a flick would be worth now, from 0 to 1. At a walk the moment hardly matters.
+func timing() -> float:
+	var on_beat := smoothstep(-0.25, 0.75, -sin(distance * NODS))
+	return smoothstep(0.1, 0.3, _since) * lerpf(1.0, on_beat, _pace())
+
+
+func _pace() -> float:
+	return clampf(speed / 9.0, 0.0, 1.0)
 
 
 func laps() -> int:
@@ -105,26 +133,28 @@ func laps() -> int:
 
 func _process(delta: float) -> void:
 	_since += delta
-	speed = move_toward(speed * exp(-0.16 * delta), 0.0, delta * (0.5 if stand.in_use() else 4.0))
+	_since_snort += delta
+	speed = move_toward(speed * exp(-0.16 * delta), 0.0, delta * (0.5 if stand.in_use() and not _finished else 4.0))
 	_snap = move_toward(_snap, 0.0, delta * 3.0)
 	if distance > 0.0 or speed > 0.0:
 		_clock += delta
 	distance += speed * delta
 	for wheel: Node3D in _wheels:
 		wheel.rotate_x(-speed * delta / WHEEL)
-	var stride := distance * 1.15
-	var pace := clampf(speed / 9.0, 0.0, 1.0)
+	var stride := distance * NODS
+	var pace := _pace()
 	for i: int in _heads.size():
-		_heads[i].rotation.x = sin(stride + i * 1.1) * 0.11 * pace - _snap * 0.06
-		_heads[i].position.y = 1.18 + cos(stride + i * 1.1) * 0.035 * pace
+		# Both drop together, because the player times the reins by them.
+		_heads[i].rotation.x = sin(stride + i * 0.25) * (0.05 + 0.13 * pace) * minf(speed, 1.0) - _snap * 0.06
+		_heads[i].position.y = 1.18 + sin(stride + i * 0.25) * 0.035 * pace
 	for strap: Node3D in _reins:
 		strap.scale.y = 1.0 + _snap * 1.3 * sin(_since * 26.0)
 	_rumble.volume_db = lerpf(-34.0, 0.0, clampf(speed / 7.0, 0.0, 1.0))
 	_rumble.pitch_scale = clampf(0.55 + speed * 0.09, 0.5, 1.9)
-	_hoof -= speed * delta
-	if _hoof <= 0.0 and speed > 1.0:
-		_hoof = 21.0
-		sound("foley_hooves", Vector3(0, 0.3, -2.2), -9.0, clampf(0.7 + speed * 0.045, 0.7, 1.3))
+	var beat := floori((stride + PI / 2.0) / TAU) # A fore hoof lands as the heads are lowest.
+	if beat != _beat and speed > 0.5:
+		_beat = beat
+		sound("haunted_trade_hoof", Vector3(0, 0.3, -2.2), -5.0, randf_range(0.92, 1.05))
 	if stand.in_use():
 		var shake := Vector3(sin(stride * 2.3), sin(stride * 3.1 + 1.0), 0) * 0.010 * pace
 		stand.view.position = Vector3(0, 2.02, 0.18) - stand.position + shake
@@ -138,6 +168,7 @@ func _process(delta: float) -> void:
 func _count() -> void:
 	if _finished:
 		return
+	_show_laps()
 	while _down < laps():
 		var egg := _eggs[_down]
 		create_tween().set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT).tween_property(egg, ^"position:y", eggs_at.y + 1.25, 0.6)
@@ -154,10 +185,22 @@ func _count() -> void:
 	if record:
 		best = _clock
 	Captions.say(self, "You finished seven laps in %d seconds%s." % [roundi(_clock), ", your best" if record else ""], 5.0)
-	stand.say_hint("[Esc]  Step down")
+	stand.say_hint("[Space]  Race again      [Esc]  Step down")
 	var rome := Rome.of(self)
 	if rome != null:
 		rome.tell(&"race", {"seconds": _clock})
+
+
+## The lap and the seconds, once the first ones are over and the keys have been read.
+func _show_laps() -> void:
+	if distance < 12.0:
+		return
+	var text := "Lap %d of %d      %d seconds" % [mini(laps() + 1, LAPS), LAPS, int(_clock)]
+	if best > 0.0:
+		text += "      Best: %d" % roundi(best)
+	if text != _told:
+		_told = text
+		stand.say_hint(text)
 
 
 func capture() -> Dictionary:

@@ -63,6 +63,26 @@ func test_checkers_moves_only_unwatched() -> void:
 	check(not board.get(&"my_turn"), "a piece moved while watched")
 	game.player.place(game.player.global_position, PI, 0.0)
 	await wait_until(func() -> bool: return board.get(&"my_turn"), 6.0, "nobody to move")
+	var last: Array = board.get(&"last_move")
+	equal(last.size(), 2, "squares of the last move")
+	equal((board.get(&"board") as Array)[last[1]], -1, "the piece that moved")
+	# Two kings that chase each other for ever end in a draw.
+	var kings: Array = []
+	kings.resize(64)
+	kings.fill(0)
+	kings[7 * 8 + 0] = 2
+	kings[0 * 8 + 7] = -2
+	board.call(&"restore", {"board": kings, "mine": true, "over": false})
+	equal(board.get(&"quiet"), 0, "an old save has no count")
+	board.set(&"quiet", 78)
+	board.set(&"_picked", 7 * 8 + 0)
+	check(board.call(&"move_to", 6 * 8 + 1), "the king was refused")
+	board.call(&"their_move")
+	check(board.get(&"over"), "the game goes on for ever")
+	var saved: Dictionary = JSON.parse_string(JSON.stringify(board.call(&"capture")))
+	board.call(&"restore", saved)
+	equal(board.get(&"quiet"), 80, "the count after loading")
+	board.call(&"set_up")
 	# A jump takes the piece, and must be taken.
 	var small: Array = []
 	small.resize(64)

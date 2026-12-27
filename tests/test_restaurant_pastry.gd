@@ -12,6 +12,34 @@ func _sit_down_to(prop: Node3D) -> RestPastryWork:
 	return bench
 
 
+## A bench nobody has used must not look as if somebody had.
+func test_restaurant_pastry_begins_at_the_beginning() -> void:
+	var tower: Dictionary = await _fresh("PastryTower")
+	check((tower.puffs as Array).is_empty() and tower.veil == 0.0 and tower.lean == 0.0, "the tower is built already: %s" % tower)
+	var souffle: Dictionary = await _fresh("PastrySouffle")
+	check(souffle.step == 0 and souffle.foam == 0.0, "the whites are whisked already: %s" % souffle)
+	var sugar: Dictionary = await _fresh("PastrySugar")
+	check(sugar.step == 0 and sugar.shine == 0.0 and (sugar.parts as Array).is_empty(), "the sugar is pulled already: %s" % sugar)
+	var chocolate: Dictionary = await _fresh("PastryChocolate")
+	check(chocolate.step == 0 and (chocolate.filled as Array).is_empty(), "the chocolate is tempered already: %s" % chocolate)
+	var oven: Dictionary = await _fresh("PastryOven")
+	check((oven.inside as Dictionary).is_empty() and not oven.lower, "a soufflé is baking already: %s" % oven)
+	var shelf: Array = await _fresh("PastryCabinet")
+	equal(shelf.filter(func(piece: Dictionary) -> bool: return not piece.is_empty()).size(), 1, "pieces on the shelf")
+
+
+## The state of another prop like one on the floor, before anybody touches it.
+func _fresh(prop: String) -> Variant:
+	var there := await enter(prop)
+	var made := (load(there.scene_file_path) as PackedScene).instantiate() as Node3D
+	made.position = Vector3(0, -40, 0)
+	there.get_parent().add_child(made)
+	await get_tree().create_timer(1.0).timeout
+	var state: Variant = (made.call(&"capture") as Variant).duplicate(true)
+	made.free()
+	return state
+
+
 func _button(bench: RestPastryWork, at: Vector3, down: bool) -> void:
 	var event := InputEventMouseButton.new()
 	event.button_index = MOUSE_BUTTON_LEFT

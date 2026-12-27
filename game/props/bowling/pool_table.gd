@@ -18,7 +18,7 @@ const RACK_MIDDLE := 0.133 # From the front ball to the middle of the rack.
 const TRAY := Vector3(-0.96, 0.627, 0.7)
 const STEP_AHEAD := 0.3 # Seconds of a trial shot worked out in each frame.
 const TRIALS := 5
-const HINT_AIM := "[Mouse]  Aim     [W] [S]  View     [Q] + mouse  Spin     Hold [Space]  Shoot"
+const HINT_AIM := "[Mouse]  Aim     [W] [S]  View     [Q] + mouse  Spin     Hold [Space] longer  Shoot harder"
 const HINT_PLACE := "[Mouse]  Move the cue ball     [Space]  Set it down"
 
 ## "racked" for a fresh game, or "left" for one that is nearly over.
@@ -202,12 +202,16 @@ func _next_turn() -> void:
 		_line_up()
 
 
+func _aim_hint() -> String:
+	return rules.duty(sim.left()) + "     " + HINT_AIM
+
+
 func _line_up() -> void:
 	phase = Phase.AIM
 	_tip = Vector2.ZERO
 	_power = 0.0
 	disarm()
-	desk.say_hint(HINT_AIM)
+	desk.say_hint(_aim_hint())
 	# Start facing something the player may shoot at.
 	var cue := sim.ball(0).at
 	var nearest := INF
@@ -238,6 +242,7 @@ func _on_pressed(event: InputEvent) -> void:
 		Phase.PULL:
 			if event.is_action_pressed(&"extra"): # Thought better of it.
 				phase = Phase.AIM
+				desk.say_hint(_aim_hint())
 				_power = 0.0
 				disarm()
 
@@ -305,12 +310,14 @@ func _take_aim(delta: float) -> void:
 	if phase == Phase.AIM and is_firing():
 		phase = Phase.PULL
 		_clock = 0.0
+		desk.say_hint("Let go to shoot     [Q]  Start over")
 	if phase == Phase.PULL:
 		_power = clampf(_clock / FULL_PULL, 0.0, 1.0)
 		if not is_firing():
 			if _power < 0.03:
 				phase = Phase.AIM
 				_power = 0.0
+				desk.say_hint(_aim_hint())
 			else:
 				_shoot(lerpf(0.35, HARDEST, pow(_power, 1.7)))
 				return

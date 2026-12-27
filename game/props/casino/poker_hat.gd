@@ -25,6 +25,7 @@ var _curl := 0.0
 var _left := 0.0
 var _cards: Array[HotelPlayingCard] = []
 var _arrow: MeshInstance3D
+var _last_pitch: MeshInstance3D ## Where the arrow ended for the last card.
 var _slate: Label3D
 var _holding := false
 
@@ -36,12 +37,15 @@ func _ready() -> void:
 	cylinder(0.1415, 0.035, Vector3(0, RIM - 0.04, 0), "#8e2630 r0.5", hat)
 	_arrow = box(Vector3(0.012, 0.003, 0.24), Vector3(0, 0.955, -0.1), "#ffb23a g1.6")
 	_arrow.visible = false
+	_last_pitch = box(Vector3(0.07, 0.003, 0.007), Vector3.ZERO, "#fff0cf g1.2")
+	_last_pitch.visible = false
 	_slate = words("", 0.05, Vector3(0, 0.62, 0.156), Color("ffe2a4"), "sign")
 	sit_down("Pitch cards into the hat", Vector3(0.46, 0.4, 0.4), Vector3(0, 0.9, 0.02), Vector3(0, 1.62, 0.62), Vector3(0, 0.55, -2.2), 58.0)
 	_station.pressed.disconnect(_look_about)
 	_station.began.connect(_sit)
 	_station.finished.connect(func() -> void:
 		_arrow.visible = false
+		_last_pitch.visible = false
 		_holding = false
 		if flying == null:
 			set_process(false))
@@ -98,10 +102,13 @@ func _process(delta: float) -> void:
 			power = move_toward(power, 1.0, delta * 0.5)
 		elif _holding:
 			_holding = false
+			_last_pitch.position = Vector3(0, 0.955, -0.1) + Vector3(sin(aim), 0, -cos(aim)) * 0.12 * _length()
+			_last_pitch.rotation.y = -aim
+			_last_pitch.visible = true
 			pitch(power)
 			power = 0.0
 		_arrow.rotation.y = -aim
-		_arrow.scale.z = 0.35 + power * 1.6
+		_arrow.scale.z = _length()
 	if flying != null:
 		_left += delta
 		while _left >= STEP and flying != null: # Even steps, so a slow computer throws as well as a fast one.
@@ -109,6 +116,11 @@ func _process(delta: float) -> void:
 			_fly(STEP)
 	elif not _station.in_use():
 		set_process(false)
+
+
+## How long the arrow is drawn.
+func _length() -> float:
+	return 0.35 + power * 1.6
 
 
 func _fly(delta: float) -> void:

@@ -32,7 +32,12 @@ func _click(prop: PierRollingGame) -> void:
 func test_gulls() -> void:
 	var gulls := await _sit("RollingGulls") as PierRollingGulls
 	var before := pier().tickets()
+	var row := gulls._lit
+	check(row > 10, "only %d bulbs to tell the time" % row)
 	_click(gulls)
+	_run(gulls, 16.0)
+	check(absi(gulls._lit * 2 - row) <= 2, "%d of %d bulbs lit halfway" % [gulls._lit, row])
+	gulls._start()
 	_run(gulls, 40.0, func() -> void:
 		for i: int in gulls.birds.size():
 			var bird := gulls.birds[i]
@@ -43,12 +48,14 @@ func test_gulls() -> void:
 	check(gulls.score > 25, "a perfect eye hit only %d" % gulls.score)
 	check(pier().tickets() - before >= 5, "paid %d for a good round" % (pier().tickets() - before))
 	equal(gulls.best, gulls.score, "best score")
+	equal(gulls._lit, 0, "bulbs lit after the round")
 	_run(gulls, 1.2)
 	_click(gulls)
 	check(gulls.clock >= 0.0, "could not play again")
 	_run(gulls, 3.0)
 	gulls.desk.leave()
 	_run(gulls, 2.0)
+	equal(gulls._lit, row, "bulbs lit for the next player")
 	check(gulls.clock < 0.0 and gulls.up_count() == 0, "gulls stayed up after leaving")
 	check(not gulls.is_processing(), "still working with nobody there")
 
@@ -134,6 +141,36 @@ func test_claw() -> void:
 	check(Hands.has(claw, "pier_toy:" + kind), "the toy is not in the hand")
 	(Hands.of(game.player).item).on_use.call(game.player)
 	Hands.of(game.player).discard()
+
+
+## The circle under the claw closes over a toy, lies on it, and a bad try says why.
+func test_claw_shows_where_it_lands() -> void:
+	var claw := await _sit("RollingClaw") as PierRollingClaw
+	await get_tree().create_timer(2.5).timeout
+	claw.set_process(false)
+	var ink := (claw._mark.mesh as QuadMesh).material as ShaderMaterial
+	for toy: PierRollingClaw.Toy in claw.toys:
+		var place := claw.to_local(toy.body.global_position)
+		claw.at = Vector2(place.x, place.z)
+		claw._mark.hide()
+		claw._show_mark(0.0)
+		check(claw._mark.visible, "no circle under the claw")
+		check(claw._mark.position.y >= place.y + 0.04, "the circle is under the toy")
+		# Another toy may lie on top of this one.
+		if claw._nearest(true) == toy:
+			check(float(ink.get_shader_parameter(&"radius")) < 0.13, "the circle is open right over a toy")
+	for toy: PierRollingClaw.Toy in claw.toys: # Nothing to take hold of.
+		toy.body.position = Vector3(0.3, 1.0, 0.3)
+	claw.at = Vector2(-0.2, -0.2)
+	claw._show_mark(0.0)
+	check(float(ink.get_shader_parameter(&"radius")) > 0.7, "the circle is closed over the bare floor")
+	claw.set_process(true)
+	claw.drop()
+	await wait_until(func() -> bool: return claw.phase == PierRollingClaw.Phase.MOVE, 25.0, "the claw to come home")
+	check(claw.desk.hint.contains("closed on nothing"), "said: " + claw.desk.hint)
+	claw.desk.leave()
+	await get_tree().process_frame
+	check(not claw._mark.visible, "the circle stayed after leaving")
 
 
 func test_alley_physics() -> void:

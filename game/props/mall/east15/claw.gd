@@ -35,6 +35,7 @@ var _carriage: Node3D
 var _beam: Node3D
 var _cable: MeshInstance3D
 var _claw: Node3D
+var _beam_down: MeshInstance3D # A thread of light that shows what is under the claw.
 var _fingers: Array[Node3D] = []
 var _stick: Node3D
 var _hatch: Node3D
@@ -64,6 +65,9 @@ func _ready() -> void:
 		var finger := pivot(Vector3(0, 0, 0.03), hub)
 		tube([Vector3.ZERO, Vector3(0, -0.03, 0.055), Vector3(0, -0.09, 0.075), Vector3(0, -0.145, 0.035)], 0.007, "chrome", finger)
 		_fingers.append(finger)
+	_beam_down = cylinder(0.004, 1.0, Vector3.ZERO, "#ff2a33 g2")
+	_beam_down.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_beam_down.hide()
 	_stick = Kit.lever(self, Vector3(-0.16, 0.92, 0.52), 0.1)
 	_hatch = pivot(Vector3(CHUTE.x, 0.5, 0.405))
 	box(Vector3(0.24, 0.24, 0.012), Vector3(0, -0.12, 0), "#58e0d8 r0.2 a0.5", _hatch)
@@ -159,6 +163,7 @@ func _process(delta: float) -> void:
 		if not _station.in_use():
 			if _motor.playing:
 				_motor.stop()
+			_beam_down.hide()
 			return
 		var push := _station.stick()
 		_at = (_at + push * SPEED * delta).clamp(-ROOM, ROOM)
@@ -276,5 +281,9 @@ func _pose() -> void:
 	var long := 1.75 - _height - 0.04
 	_cable.position = Vector3(_at.x, _height + 0.04 + long / 2.0, _at.y)
 	_cable.scale.y = long
+	_beam_down.visible = _state == STEERING and _station != null and _station.in_use()
+	var reach := _height - FLOOR
+	_beam_down.position = Vector3(_at.x, FLOOR + reach / 2.0, _at.y)
+	_beam_down.scale.y = reach
 	for finger: Node3D in _fingers:
 		finger.rotation.x = lerpf(0.3, -0.45, _open)

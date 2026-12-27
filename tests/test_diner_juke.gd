@@ -53,9 +53,17 @@ func test_diner_juke_dance_is_scored() -> void:
 	var late := DinerJukeSteps.new(0, 0.0)
 	late.follow(DinerJukeRecords.time_of(0, 6.0))
 	var first := late.steps[0]
-	equal(late.step(first.to, float(first.at) - 0.4), -1.0, "a step far too early")
+	equal(late.step(first.to, float(first.at) - 0.3), -1.0, "a step far too early")
+	equal(late.fault, "Too early", "what was wrong")
 	equal(late.step((int(first.to) + 1) % 4, first.at), -1.0, "the wrong step")
+	equal(late.fault, "", "what was wrong with another step")
 	check(late.step(first.to, float(first.at) + 0.1) > 0.4, "a step a little late")
+	var slow := DinerJukeSteps.new(0, 0.0)
+	slow.follow(float(first.at) - 1.0)
+	var went_by := slow.steps[0]
+	slow.follow(float(went_by.at) + 0.25)
+	equal(slow.step(went_by.to, float(went_by.at) + 0.25), -1.0, "a step too late")
+	equal(slow.fault, "Too late", "what was wrong")
 
 
 # At real speed: records play on the sound card's clock.

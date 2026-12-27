@@ -92,6 +92,19 @@ func test_ballroom_music_lights_and_lesson() -> void:
 	music.start()
 	check(not music.playing, "it plays unwound")
 	lesson.end()
+	lesson.set(&"_judged", "#8fd49a g1.4")
+	lesson.call(&"_show", 1)
+	var soles: Array[MeshInstance3D] = lesson.get(&"_soles")
+	check(soles[0].material_override != soles[3].material_override, "a danced print looks like any other")
+	lesson.end()
+	lesson.begin() # Dancing the first two prints, then walking off.
+	for step: int in 2:
+		await wait_until(func() -> bool: return lesson._step >= step, 6.0, "step %d" % step)
+		game.player.global_position = lesson.to_global(Vector3(HotelBallLesson.STEPS[step].x, 0.05, HotelBallLesson.STEPS[step].y))
+		await wait_until(func() -> bool: return lesson._step > step, 4.0, "the next beat")
+	equal(lesson.score, 2, "steps danced")
+	game.player.global_position += Vector3(7.0, 0, 0)
+	await wait_until(func() -> bool: return not lesson.dancing, 4.0, "the lesson to end after walking off")
 	var board := _find("HotelBallLightBoard") as HotelBallLightBoard
 	board.set_level(0, 0.0)
 	board.set_level(2, 1.0)

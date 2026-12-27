@@ -45,6 +45,17 @@ func targets(left: Array[int]) -> Array[int]:
 	return found
 
 
+## What the player whose turn it is may hit first, in words.
+func duty(left: Array[int]) -> String:
+	if game == PRACTICE:
+		return "Shoot at any ball."
+	if game == NINE:
+		return "Hit the %d first." % left.min() if not left.is_empty() else ""
+	if targets(left) == [8]:
+		return "Shoot the eight."
+	return "Shoot at solids or stripes." if groups[turn] < 0 else "Shoot at %s." % GROUPS[groups[turn]]
+
+
 ## Judges a finished shot and moves the turn on. `before` is what was on the
 ## table when it began, `first` is the first ball touched, or -1.
 func judge(before: Array[int], first: int, potted: Array[int], scratched: bool) -> Outcome:

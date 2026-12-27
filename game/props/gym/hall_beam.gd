@@ -7,6 +7,8 @@ const LENGTH := 5.0
 const TOP := 1.2
 const OVER := 0.62 # Lean past this, in radians, and off they go.
 
+const HINT := "[W]  Walk     [A] [D]  Balance     [Space]  Jump     [Q]  Hop down"
+
 enum Phase { IDLE, WALK, TURN, FALL }
 
 var phase := Phase.IDLE
@@ -27,7 +29,7 @@ var _seconds := 0.0
 func _ready() -> void:
 	look_limit = Vector2(0.9, 1.0)
 	_noise.frequency = 0.5
-	open_desk("Walk the beam", "[W]  Walk     [A] [D]  Balance     [Space]  Jump     [Q]  Hop down", Vector3(0.34, 0.5, 1.5),
+	open_desk("Walk the beam", HINT, Vector3(0.34, 0.5, 1.5),
 			Vector3(0, TOP - 0.05, LENGTH / 2.0 - 0.6), Vector3(0, TOP + EYES, 2.4), Vector3(0, TOP + 1.2, -2))
 
 
@@ -120,7 +122,7 @@ func _walk(delta: float) -> void:
 		lean *= 0.4
 		lean_speed = 0.0
 		fact("gym_beam")
-		desk.say_hint("Across.  Turn round." if crossings == 1 else "%d times across.     [Q]  Hop down" % crossings)
+		desk.say_hint("Times across: %d     %s" % [crossings, HINT])
 	along = clampf(along, 0.08, LENGTH - 0.08)
 
 

@@ -16,7 +16,9 @@ const REACH := 0.09 # From the claw's hub to the tips of its fingers.
 const GRIP := 0.075 # Farther than this from a toy's middle, it closes on nothing.
 const FIRM := 0.042 # Nearer than this, it never slips.
 const COUNT := 14
-const HINT := "[A] [D] [W] [S]  Joystick     [Click] or [Space]  Drop the claw"
+const HINT := "[A] [D] [W] [S]  Joystick     [Click] or [Space]  Drop the claw when the circle closes"
+const RING := preload("res://game/props/pier/throwing_ring.gdshader")
+const RING_SIZE := 0.26 # Of the square it is drawn on.
 
 class Toy:
 	var body: RigidBody3D
@@ -39,6 +41,8 @@ var _slip_at := 9.0 # Share of the way home at which a badly held toy falls.
 var _from := HOME
 var _offset := Transform3D.IDENTITY
 var _won_now := 0
+var _why := "" # What went wrong with this try.
+var _mark: MeshInstance3D # Where the claw would come down.
 var _awake := 0.0
 var _bridge: Node3D
 var _carriage: Node3D
@@ -69,6 +73,7 @@ func _ready() -> void:
 	desk.pressed.connect(func(event: InputEvent) -> void:
 		if is_press(event) and phase == Phase.MOVE:
 			drop())
+	_make_mark()
 	_place()
 	_wake(5.0)
 
@@ -94,12 +99,14 @@ func _begin() -> void:
 ## Left halfway, the claw finishes what it was doing by itself.
 func _stop() -> void:
 	_motor.stop()
+	_mark.hide()
 
 
 func drop() -> void:
 	phase = Phase.DROP
 	_clock = 0.0
 	_won_now = 0
+	_why = ""
 	_low = _depth_here()
 	_wake(4.0)
 	sound("pier_rolling_ratchet", _claw.position, -7.0)
@@ -139,6 +146,7 @@ func _process(delta: float) -> void:
 			if held != null and gone > _slip_at:
 				_open = 0.55
 				_release()
+				_why = "The claw held the toy off its middle, and it slipped."
 				sound("pier_rolling_creak", _claw.position, -6.0)
 			if way.length() < 0.012 and _speed.length() < 0.05:
 				_next(Phase.OPEN)
@@ -150,6 +158,7 @@ func _process(delta: float) -> void:
 				_end_try()
 	_hang(delta)
 	_place()
+	_show_mark(delta)
 	_watch_toys(delta)
 	move_camera(delta)
 	if not desk.in_use() and phase in [Phase.MOVE, Phase.REST] and _awake <= 0.0 and _swing.length() < 0.004:
@@ -168,7 +177,7 @@ func _end_try() -> void:
 	if _won_now > 0:
 		return # Said when it came down the chute.
 	Pier.pay(self, "claw", 1)
-	desk.say_hint("So close.     " + HINT)
+	desk.say_hint("%s     %s" % [_why if not _why.is_empty() else "The toy missed the chute.", HINT])
 
 
 ## The carriage takes a moment to get going and to stop.
@@ -219,14 +228,15 @@ func _depth_here() -> float:
 	return maxf(to_local(under.body.global_position).y + 0.045, FLOOR + REACH + 0.005)
 
 
-## The toy whose middle is nearest straight below the claw.
-func _nearest() -> Toy:
+## The toy whose middle is nearest straight below the claw. Once the claw is down,
+## only toys at its own height count, unless `at_any_height`.
+func _nearest(at_any_height := false) -> Toy:
 	var best_toy: Toy = null
 	var least := GRIP
 	for toy: Toy in toys:
 		var place := to_local(toy.body.global_position)
 		var away := Vector2(place.x, place.z).distance_to(at)
-		if phase != Phase.DROP and absf(place.y - (_height - 0.045)) > 0.07:
+		if not at_any_height and phase != Phase.DROP and absf(place.y - (_height - 0.045)) > 0.07:
 			continue
 		away -= (place.y - FLOOR) * 0.12 # The top one of two.
 		if away < least:
@@ -238,6 +248,7 @@ func _nearest() -> Toy:
 func _grab() -> void:
 	held = _nearest()
 	if held == null:
+		_why = "The claw closed on nothing."
 		return
 	var place := to_local(held.body.global_position)
 	var away := Vector2(place.x, place.z).distance_to(at)
@@ -247,6 +258,42 @@ func _grab() -> void:
 	_slip_at = 9.0 if away < FIRM else lerpf(0.75, 0.05, (away - FIRM) / (GRIP - FIRM)) + randf_range(-0.05, 0.05)
 	_wake(4.0)
 	sound("pier_rolling_soft", _claw.position, -8.0)
+
+
+func _make_mark() -> void:
+	var ink := ShaderMaterial.new()
+	ink.shader = RING
+	ink.render_priority = 10
+	var square := QuadMesh.new()
+	square.size = Vector2.ONE * RING_SIZE
+	square.orientation = PlaneMesh.FACE_Y
+	square.material = ink
+	_mark = part(square, Vector3.ZERO)
+	_mark.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_mark.hide()
+
+
+## A circle on whatever lies straight below, since depth is hard to judge through
+## the glass. It closes as the claw comes over the middle of a toy.
+func _show_mark(delta: float) -> void:
+	var seen := desk.in_use() and phase in [Phase.MOVE, Phase.DROP]
+	if not seen:
+		_mark.hide()
+		return
+	var height := FLOOR + 0.01
+	var off := 1.0 # Of the farthest it can still take hold.
+	var under := _nearest(true)
+	if under != null:
+		var place := to_local(under.body.global_position)
+		height = place.y + 0.05
+		off = clampf(Vector2(place.x, place.z).distance_to(at) / GRIP, 0.0, 1.0)
+	if _mark.visible:
+		height = lerpf(_mark.position.y, height, 1.0 - exp(-14.0 * delta))
+	_mark.position = Vector3(at.x, height, at.y)
+	var ink := (_mark.mesh as QuadMesh).material as ShaderMaterial
+	ink.set_shader_parameter(&"radius", lerpf(0.12, 0.72, off))
+	ink.set_shader_parameter(&"strength", 0.9 if off < FIRM / GRIP else 0.5)
+	_mark.show()
 
 
 func _release() -> void:

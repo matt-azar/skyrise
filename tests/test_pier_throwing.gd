@@ -97,6 +97,10 @@ func test_pier_throwing_rings() -> void:
 		await wait_until(func() -> bool: return game_._flying < 0, 6.0, "a ring to land")
 	equal(pier().tickets(), had + 1, "tickets for missing everything")
 	await wait_until(func() -> bool: return game_.rings_left == 6, 4.0, "another round")
+	game_.toss_at(game_.spot(24) + Vector3.UP * PierThrowingRings.TALL)
+	await wait_until(func() -> bool: return game_._flying < 0, 6.0, "a ring to land")
+	check(game_.post.hint.begins_with("Points  %d" % game_.points), "said: " + game_.post.hint)
+	game_._clear()
 	# Chance has a hand in it: a middling aim gets some and not all.
 	var held := 0
 	for i: int in 60:

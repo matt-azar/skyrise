@@ -190,6 +190,21 @@ func test_rope_beam_and_vault() -> void:
 		if good:
 			check(game.player.global_position.x < -6.0, "landed at %s" % game.player.global_position)
 			check(float(vault.get("takeoff")) > 0.4, "takeoff %.2f" % float(vault.get("takeoff")))
+	# A push just after the hands come down still counts, and a missing one is named.
+	for late: bool in [true, false]:
+		await _mount(vault, 4.4, -13.98)
+		await get_tree().create_timer(0.2).timeout
+		await press(&"fire")
+		await wait_until(func() -> bool: return float(vault.get("_z")) < 1.35, 6.0, "the springboard")
+		vault.call(&"jump")
+		if late:
+			await wait_until(func() -> bool: return float(vault.get("_clock")) < 0.1 and vault.get("phase") == 4, 3.0, "the horse")
+			await press(&"fire")
+			await get_tree().process_frame
+			check(float(vault.get("push_off")) > 0.0, "a push on the horse did nothing")
+		await wait_until(func() -> bool: return not vault.riding(), 8.0, "the vault")
+		if not late:
+			equal(vault.call(&"fault"), "You did not push off the horse.", "what went wrong")
 
 
 func test_small_things() -> void:

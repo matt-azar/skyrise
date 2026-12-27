@@ -62,6 +62,7 @@ var _dive_in := 0.0
 var _notice := 0.0
 var _swarm := false
 var _caught := 0
+var _haul := "" # What the last swarm was worth.
 var _extra_life := 20000
 
 
@@ -107,6 +108,8 @@ func _next_wave() -> void:
 	_notice = 2.0
 	_swarm = _wave % 4 == 0
 	_caught = 0
+	if _wave % 4 != 1 or _wave == 1:
+		_haul = ""
 	_moths.clear()
 	_dive_in = 4.0
 	var group := 0
@@ -189,7 +192,9 @@ func _tick() -> void:
 			_puffs.remove_at(i)
 	if _moths.is_empty() and _dust.is_empty() and _gone <= 0.0:
 		if _swarm:
-			score += _caught * 100 + (3000 if _caught == COLUMNS * ROWS else 0)
+			var bonus := _caught * 100 + (3000 if _caught == COLUMNS * ROWS else 0)
+			score += bonus
+			_haul = "CAUGHT %d OF %d  +%d" % [_caught, COLUMNS * ROWS, bonus]
 		_next_wave()
 	if score >= _extra_life:
 		_extra_life += 40000
@@ -394,6 +399,8 @@ func _paint_status() -> void:
 		text("SWARM" if _swarm else "NIGHT %d" % _wave, Vector2(120, 150), ink, 2, 0.5)
 		if _swarm:
 			text("CATCH THEM ALL", Vector2(120, 172), Color.WHITE, 1, 0.5)
+		elif not _haul.is_empty():
+			text(_haul, Vector2(120, 172), Color.WHITE, 1, 0.5)
 
 
 func _paint_sky() -> void:

@@ -141,6 +141,23 @@ func test_jazz_hall_dancing_on_the_beat() -> void:
 	check(lesson.best.has("lindy"), "the best dance was forgotten")
 
 
+func test_jazz_hall_dance_says_what_was_wrong() -> void:
+	var lesson := await _enter("HallLesson") as LullHallDance
+	lesson.dance = 0
+	lesson.hits = 1
+	lesson.steps_done = 2 # The third step is to the left, on beat 4. The second was forward, on beat 2.
+	lesson.set(&"_beat", 3.0)
+	lesson.set(&"_missed", true)
+	check(not lesson.step(1), "a step far too early was taken")
+	var station := lesson.get_node(^"Station") as PropStation
+	check(station.hint.contains("1 of 2 in time") and station.hint.contains("Too early"), station.hint)
+	lesson.step(0)
+	check(station.hint.contains("Too late"), station.hint)
+	lesson.step(3)
+	check(station.hint.contains("Wrong step"), station.hint)
+	lesson.dance = -1
+
+
 func test_jazz_hall_drapes_curtain_and_ball() -> void:
 	var drapes := await _enter("HallDrapes6") as LullHallDrapes
 	await _stand(-5.4, 13.6, 0.3)

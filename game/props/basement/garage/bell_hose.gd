@@ -58,6 +58,8 @@ func _crossed() -> void:
 		Facts.put(RUNNING, int(Facts.value(RUNNING, 0)) + 1, ["garage"])
 		Captions.say(self, "Lap time: %s" % clock(time))
 		lapped.emit(time)
+	elif going and _low and time < 120.0:
+		Captions.say(self, "That lap did not count. Drive down one ramp and up the other.")
 	going = true
 	time = 0.0
 	_low = false

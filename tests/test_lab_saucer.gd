@@ -234,7 +234,8 @@ func test_lab_saucer_signals_answer_and_come_along() -> void:
 		flight.speed = Vector3.ZERO
 		_push(craft, 0.3, Vector2.ZERO)
 		check(LabSaucerSignals.is_found(lab(), place.id), "%s does not answer" % place.id)
-		equal(Captions.showing(craft), place.line, "what it says")
+		check(Captions.showing(craft).begins_with(place.line), "it says \"%s\"" % Captions.showing(craft))
+		check(Captions.showing(craft).contains("%d of %d" % [LabSaucerSignals.finds(SecretLab.of(craft)).size(), LabSaucerSignals.PLACES.size()]), "the count is not told")
 	check(flight._escort_node.visible, "nobody came along")
 	equal(LabSaucerSignals.finds(lab()).size(), 8, "finds")
 

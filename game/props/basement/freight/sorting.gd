@@ -107,8 +107,10 @@ func post() -> void:
 	flat.rotation.x = 1.2
 	_posted.append(flat)
 	if not good:
+		flat.set_meta(&"level", int(letter().level))
 		_wrong.append(flat)
 	var fly := flat.create_tween().set_parallel()
+	flat.set_meta(&"fly", fly)
 	fly.tween_property(flat, "position", _place(_chosen) + Vector3(randf_range(-0.03, 0.03), -CELL.y / 2.0 + 0.012 + stack * 0.006, 0.03), 0.22)
 	fly.tween_property(flat, "rotation:x", 0.0, 0.22)
 	sound("freight_letter", _hand.position, -8.0, randf_range(0.9, 1.1))
@@ -148,9 +150,15 @@ func _stop() -> void:
 func _tally() -> void:
 	var time := Time.get_ticks_msec() / 1000.0 - _started
 	_hand.visible = false
-	for flat: Node3D in _wrong: # Sent back, half out of the hole, and stamped.
-		flat.position.z = 0.09
-		words("RETURNED", 0.02, Vector3(0, 0.006, 0.02), Color("a03028"), "bold", flat).rotation.x = -PI / 2.0
+	for i: int in _wrong.size(): # Sent back, upright in the hole, and stamped with where it belongs.
+		var flat := _wrong[i]
+		if flat.has_meta(&"fly"):
+			(flat.get_meta(&"fly") as Tween).kill()
+		flat.position = _place(int(flat.get_meta(&"hole"))) + Vector3(0, 0.01, 0.12 + i * 0.004)
+		flat.rotation.x = 1.3
+		var level := int(flat.get_meta(&"level"))
+		words("RETURNED", 0.02, Vector3(0, 0.006, -0.022), Color("a03028"), "bold", flat).rotation.x = -PI / 2.0
+		words("NO SUCH FLOOR" if level == NOWHERE else "LEVEL " + Building.label_of(level), 0.022, Vector3(0, 0.006, 0.014), Color("a03028"), "bold", flat).rotation.x = -PI / 2.0
 	if right > best or (right == best and (time < best_time or best_time == 0.0)):
 		best = right
 		best_time = time

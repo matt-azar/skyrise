@@ -8,6 +8,8 @@ const NONE := 0
 const MINE := 1
 const THEIRS := 2 # Kings are these plus 2.
 const EMPTY_MOVE := Vector2i(-1, -1)
+const HINT := "[W] [A] [S] [D]  Move      [Space]  Pick up, put down      [Esc]  Leave"
+const WAIT := "The other player moves while you are away.      [Esc]  Leave"
 
 ## 64 squares, row by row from the far side.
 var board: Array[int] = []
@@ -20,6 +22,7 @@ var _men: Array[Node3D] = []
 var _mark: MeshInstance3D
 var _jumping := false
 var _unseen := 0.0
+var _last: Array[Vector2i] = [] # Where the other side last moved from and to.
 
 
 func _ready() -> void:
@@ -34,8 +37,9 @@ func _ready() -> void:
 			box(Vector3(CELL, 0.001, CELL), _spot(at) + Vector3(0, 0.0125, 0), "#a5392c r0.6")
 	BarMesh.merge(self)
 	_mark = box(Vector3(CELL, 0.001, CELL), Vector3.ZERO, "#e8c860 r0.4 g0.8")
-	_station = station("Play checkers", "[W] [A] [S] [D]  Move      [Space]  Pick up, put down      [Esc]  Look away", Vector3(0.42, 0.08, 0.42), Vector3(0, 0.04, 0), Vector3(0, 0.62, 0.36), Vector3(0, 0, 0.01))
+	_station = station("Play checkers", HINT, Vector3(0.42, 0.08, 0.42), Vector3(0, 0.04, 0), Vector3(0, 0.62, 0.36), Vector3(0, 0, 0.01))
 	_station.pressed.connect(_on_pressed)
+	_station.began.connect(_show)
 	_station.finished.connect(func() -> void:
 		picked = EMPTY_MOVE if not _jumping else picked
 		_show())
@@ -43,12 +47,17 @@ func _ready() -> void:
 
 
 func capture() -> Variant:
-	return {"board": board, "mine": my_turn}
+	return {"board": board, "mine": my_turn, "last": _last.map(func(at: Vector2i) -> int: return at.y * 8 + at.x)}
 
 
 func restore(state: Variant) -> void:
 	board.assign(((state as Dictionary).board as Array).map(func(value: Variant) -> int: return int(value)))
 	my_turn = bool((state as Dictionary).mine)
+	_last.clear()
+	for square: Variant in (state as Dictionary).get("last", []) as Array:
+		@warning_ignore("integer_division")
+		_last.append(Vector2i(int(square) % 8, int(square) / 8))
+	_tell_turn()
 	_show()
 
 
@@ -62,7 +71,13 @@ func set_up() -> void:
 	my_turn = true
 	picked = EMPTY_MOVE
 	_jumping = false
+	_last.clear()
+	_tell_turn()
 	_show()
+
+
+func _tell_turn() -> void:
+	_station.say_hint(HINT if my_turn else WAIT)
 
 
 func piece(at: Vector2i) -> int:
@@ -126,15 +141,18 @@ func answer() -> void:
 				from = at
 				to = next
 	my_turn = true
+	_tell_turn()
 	if from == EMPTY_MOVE:
 		Captions.say(self, "The other side has no moves left. You win.")
 		set_up()
 		return
+	_last.assign([from, to[0]])
 	var again := move(from, to)
 	while again:
 		from = to[0]
 		to = moves(from).filter(func(next: Array) -> bool: return next[1] != EMPTY_MOVE)[0]
 		again = move(from, to)
+		_last[1] = to[0]
 	sound("penthouse_chess", _spot(to[0]), -10.0)
 	if not _has_moves():
 		Captions.say(self, "You have no moves left. The other side wins.")
@@ -182,19 +200,29 @@ func choose(at: Vector2i) -> void:
 	if piece(at) % 2 == 1 and piece(at) > 0 and not _jumping:
 		picked = at if picked != at else EMPTY_MOVE
 		sound("penthouse_chess", _spot(at), -14.0, 1.2)
+		if picked != EMPTY_MOVE and moves(picked).is_empty():
+			Captions.say(self, "That piece cannot move yet.")
+			picked = EMPTY_MOVE
 		return
 	if picked == EMPTY_MOVE:
+		if piece(at) > 0:
+			Captions.say(self, "You play the black pieces.")
 		return
 	for next: Array in moves(picked):
 		if next[0] == at and (not _jumping or next[1] != EMPTY_MOVE):
 			_jumping = move(picked, next)
 			sound("penthouse_chess", _spot(at), -8.0)
 			picked = at if _jumping else EMPTY_MOVE
-			if not _jumping:
+			_last.clear()
+			if _jumping:
+				Captions.say(self, "This piece can take another.")
+			else:
 				my_turn = false
+				_tell_turn()
 				Captions.say(self, "It is the other side's turn.")
 			_show()
 			return
+	Captions.say(self, "The piece must take another." if _jumping else "The piece cannot go there.")
 
 
 func _spot(at: Vector2i) -> Vector3:
@@ -214,5 +242,12 @@ func _show() -> void:
 		var tall := 0.008 if board[i] <= 2 else 0.016
 		var man := cylinder(0.018, tall, _spot(at) + Vector3(0, 0.013 + tall / 2.0 + (0.012 if at == picked else 0.0), 0), "#1d1c1b r0.4" if mine else "#d8b88a r0.45")
 		_men.append(man)
+	if _station.in_use():
+		for at: Vector2i in _last: # What changed since the player last looked.
+			_men.append(box(Vector3(CELL * 0.92, 0.0006, CELL * 0.92), _spot(at) + Vector3(0, 0.0131, 0), "#6a5a34 r0.6"))
+		if picked != EMPTY_MOVE and my_turn:
+			for next: Array in moves(picked):
+				if not _jumping or next[1] != EMPTY_MOVE:
+					_men.append(cylinder(0.007, 0.0012, _spot(next[0]) + Vector3(0, 0.0148, 0), "#e8c860 r0.4 g0.8"))
 	_mark.visible = _station.in_use()
 	_mark.position = _spot(cursor) + Vector3(0, 0.0135, 0)

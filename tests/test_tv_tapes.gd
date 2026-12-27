@@ -114,6 +114,28 @@ func test_tv_tapes_office() -> void:
 					sunk = true
 					break
 	check(sunk, "the cup cannot be reached")
+	for swing: Array in [[0.2, "short"], [0.95, "fast"]]:
+		green.call(&"_reset")
+		green.call(&"hit", 0.0, swing[0])
+		for i: int in 60 * 8:
+			if green.get(&"_rolling"):
+				green.call(&"_roll", 1.0 / 60.0)
+		check((green.get(&"_missed") as String).contains(swing[1]) or swing[0] > 0.9 and (green.get(&"_missed") as String).contains("past"), "a swing of %s: %s" % [swing[0], green.get(&"_missed")])
+	# Walking off with the club drawn back does not hit the ball on the way back.
+	var station := green.get_node(^"Station") as PropStation
+	station.use(game.player)
+	await get_tree().create_timer(0.2).timeout
+	Input.action_press(&"fire")
+	await get_tree().create_timer(0.4).timeout
+	check(green.get(&"_charging"), "the club stays down")
+	station.leave()
+	Input.action_release(&"fire")
+	await get_tree().process_frame
+	check(not green.get(&"_charging"), "the club is still drawn back")
+	station.use(game.player)
+	await get_tree().create_timer(0.3).timeout
+	check(not green.get(&"_rolling"), "the ball was hit by nobody")
+	station.leave()
 	_use(_prop("DrinksCart"), "Take a glass")
 	_use(_prop("DrinksCart"), "Pour rye")
 	var glass := Hands.of(game.player).item

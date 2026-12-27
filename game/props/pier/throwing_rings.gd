@@ -239,6 +239,8 @@ func _land(held: bool) -> void:
 	_flying = -1
 	if rings_left == 0 or not post.in_use():
 		_end_round()
+	else:
+		_say_points(points)
 
 
 func _end_round() -> void:
@@ -246,6 +248,7 @@ func _end_round() -> void:
 		if points >= 6:
 			sound("pier_bell", Vector3(0, 2.4, -0.5), -6.0)
 		finish(points, 15 if caught == 6 else TICKETS[mini(points, 6)])
+		_say_points(points)
 	_ending = 0.0
 	set_process(true)
 
