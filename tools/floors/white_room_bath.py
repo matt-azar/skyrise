@@ -1,5 +1,6 @@
 """The bathroom and the wardrobe of the white room, and everything in them."""
 from floor_kit import *
+from white_room_suite import smooth
 
 GOLD, WHITE = "#c2b48e r0.3 m0.6", "#e6e8e0 r0.45"
 CHINA, LINEN = "#eef1f2 r0.12", "#eef0ec r0.85"
@@ -171,7 +172,7 @@ KINDS = {
                *[model("white_room_linen", x, 1.64 + y, 0.15, only=["Roll"]) for x, y in ((-0.25, 0), (-0.145, 0), (-0.198, 0.083), (0.2, 0), (0.31, 0))]], script="white_room/bath_cabinet", merge=True),
     "wr_bath_robes": prop([], script="white_room/bath_robes"),
     "wr_bath_urn": prop([s(0.42, 0.1, 0.42, 0, 0, 0, PALE), s(0.32, 0.8, 0.32, 0, 0.1, 0, MARBLE), b(0.4, 0.05, 0.4, 0, 0.9, 0, PALE, r=0.012), b(0.35, 0.012, 0.35, 0, 0.888, 0, GOLD),
-                         lathe([[0.08, 0], [0.085, 0.02], [0.035, 0.06], [0.04, 0.09], [0.12, 0.17], [0.155, 0.28], [0.15, 0.36], [0.1, 0.43], [0.085, 0.47], [0.11, 0.5], [0.1, 0.51], [0.0, 0.46]], 0, 0.95, 0, CHINA, sides=36),
+                         lathe(smooth([[0.08, 0], [0.085, 0.02], [0.035, 0.06], [0.04, 0.09], [0.12, 0.17], [0.155, 0.28], [0.15, 0.36], [0.1, 0.43], [0.085, 0.47], [0.11, 0.5], [0.1, 0.51], [0.0, 0.46]]), 0, 0.95, 0, CHINA, sides=36),
                          *[tube([[0, 0, 0], [0.06, 0.05, 0], [0.05, 0.13, 0], [-0.02, 0.15, 0]], 0.009, GOLD, 0.145, 1.24, 0), tube([[0, 0, 0], [-0.06, 0.05, 0], [-0.05, 0.13, 0], [0.02, 0.15, 0]], 0.009, GOLD, -0.145, 1.24, 0)]], merge=True),
     # The wardrobe.
     "wr_bath_gowns": prop([
