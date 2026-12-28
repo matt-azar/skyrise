@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from a25d13cce74572d3c2151403c13d510c as 66fb48e841cfc6de2fd40e5067ccb9d6
+; built from b84c3ce05f9f451ba5296f37c9666dbf as 66fb48e841cfc6de2fd40e5067ccb9d6
 
 [ext_resource type="Material" path="res://art/materials/airport_card.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/hospital_birch.tres" id="ext_2"]
