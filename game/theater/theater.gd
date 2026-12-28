@@ -119,6 +119,7 @@ func _build_screen() -> void:
 	_viewport.size_2d_override_stretch = true
 	_viewport.disable_3d = true
 	_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	SecondView.start_dark(_viewport)
 	add_child(_viewport)
 	film = FilmPrint.new()
 	film.ended.connect(_on_film_ended)

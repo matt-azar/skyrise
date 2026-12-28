@@ -39,6 +39,7 @@ func _ready() -> void:
 	_viewport.size = Vector2i(FilmPrint.SIZE)
 	_viewport.disable_3d = true
 	_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	SecondView.start_dark(_viewport)
 	add_child(_viewport)
 	_film = FilmPrint.new()
 	_film.with_leader = false

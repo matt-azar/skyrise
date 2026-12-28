@@ -39,6 +39,7 @@ func _ready() -> void:
 	_sheet.disable_3d = true
 	_sheet.msaa_2d = Viewport.MSAA_4X
 	_sheet.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	SecondView.start_dark(_sheet)
 	var page := Node2D.new()
 	page.name = "Page"
 	page.draw.connect(func() -> void: _paint(page))

@@ -46,6 +46,7 @@ func _ready() -> void:
 	_sheet.size = Vector2i(800, 800)
 	_sheet.disable_3d = true
 	_sheet.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	SecondView.start_dark(_sheet)
 	add_child(_sheet)
 	var paper := StandardMaterial3D.new()
 	paper.roughness = 0.9

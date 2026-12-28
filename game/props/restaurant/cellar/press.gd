@@ -38,6 +38,7 @@ func _ready() -> void:
 		view.size = RestCellarCard.SIZE
 		view.disable_3d = true
 		view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		SecondView.start_dark(view)
 		add_child(view)
 		var card := RestCellarCard.new()
 		view.add_child(card)

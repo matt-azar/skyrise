@@ -35,6 +35,7 @@ func _ready() -> void:
 	_screen.size = Vector2i(256, 192)
 	_screen.disable_3d = true
 	_screen.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	SecondView.start_dark(_screen)
 	add_child(_screen)
 	_picture = HotelMotelScreen.new()
 	_picture.size = Vector2(256, 192)

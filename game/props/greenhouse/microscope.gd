@@ -284,6 +284,7 @@ func _make_view() -> void:
 	_picture.size = Vector2i.ONE * PIXELS
 	_picture.disable_3d = true
 	_picture.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	SecondView.start_dark(_picture)
 	add_child(_picture)
 	var sheet := ColorRect.new()
 	sheet.size = Vector2.ONE * PIXELS

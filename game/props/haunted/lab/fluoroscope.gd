@@ -17,6 +17,7 @@ func _ready() -> void:
 	_view.size = Vector2i(432, 528)
 	_view.disable_3d = true
 	_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	SecondView.start_dark(_view)
 	add_child(_view)
 	_hand = Hand.new()
 	_view.add_child(_hand)

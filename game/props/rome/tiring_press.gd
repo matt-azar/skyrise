@@ -28,6 +28,7 @@ func _ready() -> void:
 		view.size = RomeTiringBill.SIZE
 		view.disable_3d = true
 		view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		SecondView.start_dark(view)
 		add_child(view)
 		var bill := RomeTiringBill.new()
 		view.add_child(bill)

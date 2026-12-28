@@ -224,6 +224,7 @@ func _mount(id: String) -> void:
 		slot.view.size = pixels
 		slot.view.disable_3d = true
 		slot.view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		SecondView.start_dark(slot.view)
 		add_child(slot.view)
 		_slots.append(slot)
 		_glass.set_shader_parameter(["page_a", "page_b", "page_c"][i], slot.view.get_texture())

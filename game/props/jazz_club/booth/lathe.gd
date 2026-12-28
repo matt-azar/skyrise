@@ -612,6 +612,7 @@ func _build_scope() -> void:
 	sheet.size = Vector2i(720, 450)
 	sheet.disable_3d = true
 	sheet.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	SecondView.start_dark(sheet)
 	_scope.add_child(sheet)
 	_grooves = LullBoothGrooves.new()
 	sheet.add_child(_grooves)

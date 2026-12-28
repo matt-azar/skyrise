@@ -76,7 +76,7 @@ func _process(delta: float) -> void:
 		_is_wiped = false
 		_wiped.fill(Color.BLACK)
 		_texture.update(_wiped)
-	if not is_seen and fog <= 0.0 and not is_steaming and away() > 8.0:
+	if not _near.is_on_screen() and fog <= 0.0 and not is_steaming and away() > 8.0:
 		set_process(false)
 
 

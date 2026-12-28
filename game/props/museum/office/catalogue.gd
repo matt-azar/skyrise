@@ -181,6 +181,7 @@ func _make_card() -> void:
 	_sheet.size = PIXELS
 	_sheet.disable_3d = true
 	_sheet.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	SecondView.start_dark(_sheet)
 	add_child(_sheet)
 	_page = ColorRect.new()
 	_page.color = Color("e6dcc0")

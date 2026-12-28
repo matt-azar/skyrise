@@ -28,6 +28,7 @@ func open(new_data: Dictionary, at_place: int, color: String) -> void:
 		slot.size = DocumentPage.pixels(data)
 		slot.disable_3d = true
 		slot.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		SecondView.start_dark(slot)
 		add_child(slot)
 		_slots[id] = slot
 		var paint := StandardMaterial3D.new()

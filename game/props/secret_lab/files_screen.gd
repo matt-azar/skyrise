@@ -45,6 +45,7 @@ func _ready() -> void:
 	_view.size = Vector2i(LabFilesFilm.SIZE)
 	_view.disable_3d = true
 	_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	SecondView.start_dark(_view)
 	add_child(_view)
 	film = LabFilesFilm.new()
 	slide = LabFilesSlide.new()

@@ -83,7 +83,7 @@ func _process(delta: float) -> void:
 		_is_wiped = false
 		_wiped.fill(Color.BLACK)
 		_texture.update(_wiped)
-	if not is_seen and fog == 0.0:
+	if fog == 0.0 and not _near.is_on_screen(): # It may be on screen from too far away, and is told only when it comes on.
 		set_process(false)
 
 

@@ -18,6 +18,7 @@ func _make_page(at: Vector3, eye: Vector3, width: float) -> void:
 	_sheet.size = Vector2i(LullDeskLeaf.PIXELS)
 	_sheet.disable_3d = true
 	_sheet.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	SecondView.start_dark(_sheet)
 	_sheet.add_child(leaf)
 	add_child(_sheet)
 	var face := StandardMaterial3D.new()

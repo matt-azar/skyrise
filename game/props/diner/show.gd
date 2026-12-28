@@ -199,6 +199,7 @@ func _build_screen() -> void:
 	_cards.size = DinerShowCard.SIZE
 	_cards.disable_3d = true
 	_cards.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	SecondView.start_dark(_cards)
 	add_child(_cards)
 	_card = DinerShowCard.new()
 	_cards.add_child(_card)

@@ -246,6 +246,30 @@ func test_every_sun_says_whether_it_is_in_the_sky() -> void:
 							"%s has a sun without a sky_mode" % path)
 
 
+## Until its first picture, a viewport shows leftovers of the graphics card's memory.
+func test_every_picture_that_waits_starts_dark() -> void:
+	const NEVER_SHOWN: Array[String] = ["cctv_recorder.gd", "disposable.gd", "shop_print.gd", "light.gd"] # Read as files, or drawn at once.
+	var starts := RegEx.create_from_string("\\t([\\w.]+)(?:: SubViewport)? :?= SubViewport\\.new\\(\\)|\\tvar (\\w+) := SubViewport\\.new\\(\\)")
+	var folders: Array[String] = ["res://game", "res://floors"]
+	while not folders.is_empty():
+		var folder: String = folders.pop_back()
+		if folder == "res://game/dev":
+			continue
+		for inner: String in DirAccess.get_directories_at(folder):
+			folders.append(folder.path_join(inner))
+		for file: String in DirAccess.get_files_at(folder):
+			if file.get_extension() != "gd" or file in NEVER_SHOWN:
+				continue
+			var text := FileAccess.get_file_as_string(folder.path_join(file))
+			for made: RegExMatch in starts.search_all(text):
+				var view := made.get_string(1) + made.get_string(2)
+				var after := text.substr(made.get_end())
+				after = after.left(after.find("\n\n") if after.contains("\n\n") else after.length()) # What the same function does with it.
+				if after.contains("%s.render_target_update_mode = SubViewport.UPDATE_DISABLED" % view) and not after.contains("%s.render_target_clear_mode = SubViewport.CLEAR_MODE_NEVER" % view):
+					check(after.contains("SecondView.start_dark(%s)" % view) or after.contains("SecondView.like_the_screen(%s)" % view),
+							"%s shows %s before its first picture, without SecondView.start_dark" % [folder.path_join(file), view])
+
+
 ## A second picture of the building with other smoothing than the screen's makes the game wait
 ## while the card is made ready for everything in it. A world of its own holds only a few things.
 func test_everything_that_films_the_building_is_smoothed_like_the_screen() -> void:

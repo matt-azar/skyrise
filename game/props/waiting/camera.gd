@@ -18,6 +18,7 @@ func _ready() -> void:
 	_shot = SubViewport.new()
 	_shot.size = Vector2i(560, 560)
 	_shot.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	SecondView.start_dark(_shot)
 	_shot.msaa_3d = Viewport.MSAA_4X
 	add_child(_shot)
 	_eye = Camera3D.new()

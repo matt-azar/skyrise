@@ -201,6 +201,9 @@ func test_the_salon() -> void:
 	var player := game.player
 	var chair := _prop("SalonChair2")
 	player.place(chair.to_global(Vector3(0, 0.02, 0.9)), 0.0, 0.0)
+	await get_tree().create_timer(0.3).timeout
+	check(_prop("SalonMirror2").get(&"_view") != null, "nothing in the mirror for somebody who stands there")
+	check(_prop("SalonMirror1").get(&"_view") == null and _prop("SalonMirror3").get(&"_view") == null, "more than one mirror is drawn")
 	(chair.get(&"_seat") as Seat).use(player)
 	for i: int in 4:
 		await _key(KEY_SPACE)

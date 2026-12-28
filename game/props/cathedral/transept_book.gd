@@ -61,6 +61,7 @@ func _ready() -> void:
 	_sheet.size = PIXELS
 	_sheet.disable_3d = true
 	_sheet.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	SecondView.start_dark(_sheet)
 	add_child(_sheet)
 	_paper = Page.new()
 	_paper.size = Vector2(PIXELS)

@@ -34,6 +34,7 @@ func _init() -> void:
 	_view.size = Vector2i(WIDTH, WIDTH)
 	_view.use_hdr_2d = true # Plain light, so the player's camera can treat it like the rest.
 	_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	SecondView.start_dark(_view)
 	_view.positional_shadow_atlas_size = 512
 	_view.msaa_3d = Viewport.MSAA_2X
 	add_child(_view)

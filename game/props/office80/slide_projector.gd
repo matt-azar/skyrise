@@ -55,6 +55,7 @@ func _ready() -> void:
 	_view.size = Office80Slide.PIXELS
 	_view.disable_3d = true
 	_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	SecondView.start_dark(_view)
 	add_child(_view)
 	_power = handle("Turn on the projector", Vector3(0.3, 0.17, 0.3), Vector3(-0.12, 0.92, -0.03), func(_p: Player) -> void: switch(not on))
 	_remote = station("Pick up the remote", "", Vector3(0.14, 0.06, 0.12), Vector3(0.2, 0.86, 0.17), Vector3(0.05, 1.42, -0.55), Vector3(0, 1.4, 3.5))

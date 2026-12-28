@@ -34,6 +34,7 @@ func _ready() -> void:
 	_view.size = PIXELS
 	_view.disable_3d = true
 	_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	SecondView.start_dark(_view)
 	add_child(_view)
 	var back := ColorRect.new()
 	back.color = Color("10201c")

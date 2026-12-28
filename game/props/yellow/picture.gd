@@ -18,6 +18,7 @@ func _ready() -> void:
 	_film.size = SHOT
 	_film.msaa_3d = Viewport.MSAA_2X
 	_film.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	SecondView.start_dark(_film)
 	add_child(_film)
 	_lens = Camera3D.new()
 	_lens.fov = 68.0

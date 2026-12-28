@@ -137,6 +137,7 @@ func _build() -> void:
 	_viewport.size = SIZE
 	_viewport.msaa_3d = Viewport.MSAA_2X
 	_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	SecondView.start_dark(_viewport)
 	add_child(_viewport)
 	_lens = Camera3D.new()
 	_lens.fov = FIELD

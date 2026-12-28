@@ -36,6 +36,7 @@ func _ready() -> void:
 		view.size = RomeTiringPage.SIZE
 		view.disable_3d = true
 		view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		SecondView.start_dark(view)
 		add_child(view)
 		var sheet := RomeTiringPage.new()
 		view.add_child(sheet)

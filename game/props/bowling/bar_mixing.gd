@@ -677,6 +677,7 @@ func _make_card() -> void:
 	_sheet.size = DocumentPage.pixels(Document.find(_card_text()))
 	_sheet.disable_3d = true
 	_sheet.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	SecondView.start_dark(_sheet)
 	add_child(_sheet)
 	BarMesh.merge(lean)
 	var paper := StandardMaterial3D.new()

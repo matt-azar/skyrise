@@ -115,6 +115,7 @@ func _build_upstairs() -> void:
 	_upstairs.size = Vector2i(480, 360)
 	_upstairs.own_world_3d = true
 	_upstairs.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	SecondView.start_dark(_upstairs)
 	add_child(_upstairs)
 	var hall := Node3D.new()
 	_upstairs.add_child(hall)

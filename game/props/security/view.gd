@@ -16,6 +16,7 @@ func _ready() -> void:
 	_sheet.size = Vector2i(960, 600)
 	_sheet.disable_3d = true
 	_sheet.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	SecondView.start_dark(_sheet)
 	add_child(_sheet)
 	picture.size = Vector2(_sheet.size)
 	picture.host = self

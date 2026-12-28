@@ -33,6 +33,7 @@ func _ready() -> void:
 	_screen.size = Vector2i(320, 240)
 	_screen.disable_3d = true
 	_screen.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	SecondView.start_dark(_screen)
 	add_child(_screen)
 	_lot = SubViewport.new()
 	SecondView.like_the_screen(_lot)

@@ -53,6 +53,7 @@ func _ready() -> void:
 	_sheet.size = PIXELS
 	_sheet.disable_3d = true
 	_sheet.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	SecondView.start_dark(_sheet)
 	add_child(_sheet)
 	_make_sheet()
 	_held = pivot(Vector3.ZERO)
