@@ -369,3 +369,17 @@ func _number(key: int) -> void:
 	Input.parse_input_event(event)
 	Input.flush_buffered_events()
 	await get_tree().process_frame
+
+
+func test_mirror_sees_to_the_end_of_the_shop() -> void:
+	await _arrive(16)
+	var mirror := _prop("Mirror")
+	game.player.place(mirror.global_transform * Vector3(0.2, 0.02, 3.5), mirror.global_rotation.y, 0.0)
+	await get_tree().create_timer(0.5).timeout
+	var lens := mirror.get(&"_camera") as Camera3D
+	var from := mirror.global_transform * Vector3(0, 2.3, 0.2)
+	var query := PhysicsRayQueryParameters3D.create(from, from + mirror.global_basis.z * 100.0, 1)
+	var hit := game.get_world_3d().direct_space_state.intersect_ray(query)
+	check(not hit.is_empty(), "the shop has no far wall")
+	check(lens.global_position.distance_to(mirror.global_position) > 3.0, "the mirror didn't follow the player")
+	check(lens.is_position_in_frustum(hit.position), "the far wall, %.1f m away, is out of sight" % from.distance_to(hit.position))

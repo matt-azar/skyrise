@@ -7,6 +7,7 @@ const SIZE := Vector2(1.1, 2.0)
 const MIDDLE := 1.15
 const SPARE := 1.35 # The picture is wider than the glass, so it can bend.
 const NEAR := 5.5
+const SHOP := 21.0 # From the glass past the back wall, behind the little theater.
 const BENDS: Array[String] = ["Flat", "Long", "Wide", "Wavy", "Upside down"]
 const GLASS := "shader_type spatial;
 render_mode unshaded;
@@ -104,7 +105,7 @@ func _process(delta: float) -> void:
 		return
 	var eye := to_local(seen_by.global_position)
 	var away := eye.distance_to(Vector3(0, MIDDLE, 0))
-	if not _first and (eye.z < 0.1 or away > NEAR or seen_by.global_basis.z.dot(global_basis.z) < -0.35):
+	if not _first and (eye.z < 0.1 or away > NEAR or not SecondView.is_in_view(seen_by, self, SIZE, Vector3(0, MIDDLE, 0.05))):
 		return
 	if away > 40.0:
 		return
@@ -115,5 +116,5 @@ func _process(delta: float) -> void:
 	var deep := maxf(eye.z, 0.12) if away <= NEAR else 2.0
 	var from := Vector3(eye.x, eye.y, -deep) if away <= NEAR else Vector3(0, 1.6, -2.0)
 	_camera.global_transform = global_transform * Transform3D(Basis(Vector3.UP, PI), from + Vector3(0, 0, 0.05))
-	_camera.set_frustum(SIZE.y * SPARE, Vector2(from.x, MIDDLE - from.y), deep, 14.0)
+	_camera.set_frustum(SIZE.y * SPARE, Vector2(from.x, MIDDLE - from.y), deep, deep + SHOP)
 	_picture.render_target_update_mode = SubViewport.UPDATE_ONCE
