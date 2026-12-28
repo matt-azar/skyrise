@@ -385,7 +385,7 @@
     {"id": "b13_flight", "at": [5.85, 12], "yaw": 180, "width": 2.3, "rise": 5.0, "run": 8.4, "material": "marble_black", "rail": "hotel_brass", "storey": 4},
     {"id": "b12_flight", "at": [-5.85, 12], "yaw": 180, "width": 2.3, "rise": 5.0, "run": 8.4, "material": "marble_black", "rail": "hotel_brass", "storey": 5},
     {"id": "b11_flight", "at": [5.85, 12], "yaw": 180, "width": 2.3, "rise": 5.0, "run": 8.4, "material": "marble_black", "rail": "hotel_brass", "storey": 6},
-    {"id": "b10_flight", "at": [-5.85, 12], "yaw": 180, "width": 2.3, "rise": 5.0, "run": 8.4, "material": "marble_black", "rail": "#b78a49 r0.34 m0.5", "storey": 7}
+    {"id": "b10_flight", "at": [-5.85, 12], "yaw": 180, "width": 2.3, "rise": 5.0, "run": 8.4, "material": "marble_black", "rail": "#8f7145 r0.38 m0.6", "storey": 7}
   ],
   "landings": [
     {"id": "b17_head", "rect": [4.7, 20.4, 7, 22], "y": 0, "material": "marble_black", "storey": 1},
@@ -463,12 +463,12 @@
     {"id": "b11_head_rail", "from": [4.7, 20.4], "to": [4.7, 22], "material": "hotel_brass", "storey": 7},
     {"id": "b11_foot_side", "from": [4.7, 9.9], "to": [4.7, 12.0], "material": "hotel_brass", "storey": 6},
     {"id": "b11_foot_end", "from": [4.7, 9.9], "to": [7, 9.9], "material": "hotel_brass", "storey": 6},
-    {"id": "b10_shaft_north", "from": [-7, 8], "to": [7, 8], "material": "#b78a49 r0.34 m0.5", "storey": 8},
-    {"id": "b10_shaft_west", "from": [-7, 8], "to": [-7, 20.4], "material": "#b78a49 r0.34 m0.5", "storey": 8},
-    {"id": "b10_shaft_east", "from": [7, 8], "to": [7, 22], "material": "#b78a49 r0.34 m0.5", "storey": 8},
-    {"id": "b10_shaft_south", "from": [-4.7, 22], "to": [7, 22], "material": "#b78a49 r0.34 m0.5", "storey": 8},
-    {"id": "b10_head_rail", "from": [-4.7, 20.4], "to": [-4.7, 22], "material": "#b78a49 r0.34 m0.5", "storey": 8},
-    {"id": "b10_foot_side", "from": [-4.7, 9.9], "to": [-4.7, 12.0], "material": "#b78a49 r0.34 m0.5", "storey": 7},
-    {"id": "b10_foot_end", "from": [-7, 9.9], "to": [-4.7, 9.9], "material": "#b78a49 r0.34 m0.5", "storey": 7}
+    {"id": "b10_shaft_north", "from": [-7, 8], "to": [7, 8], "material": "#8f7145 r0.38 m0.6", "storey": 8},
+    {"id": "b10_shaft_west", "from": [-7, 8], "to": [-7, 20.4], "material": "#8f7145 r0.38 m0.6", "storey": 8},
+    {"id": "b10_shaft_east", "from": [7, 8], "to": [7, 22], "material": "#8f7145 r0.38 m0.6", "storey": 8},
+    {"id": "b10_shaft_south", "from": [-4.7, 22], "to": [7, 22], "material": "#8f7145 r0.38 m0.6", "storey": 8},
+    {"id": "b10_head_rail", "from": [-4.7, 20.4], "to": [-4.7, 22], "material": "#8f7145 r0.38 m0.6", "storey": 8},
+    {"id": "b10_foot_side", "from": [-4.7, 9.9], "to": [-4.7, 12.0], "material": "#8f7145 r0.38 m0.6", "storey": 7},
+    {"id": "b10_foot_end", "from": [-7, 9.9], "to": [-4.7, 9.9], "material": "#8f7145 r0.38 m0.6", "storey": 7}
   ]
 }

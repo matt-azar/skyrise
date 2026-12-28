@@ -34,7 +34,7 @@
   {"name": "inferno_b10_desk", "level": -10, "finale": true, "next": true, "at": [-2.6, 1.67, 3.4], "yaw": 152, "pitch": -10},
   {"name": "inferno_b10_lamp", "level": -10, "finale": true, "next": true, "at": [-4.1, 1.67, 4.7], "yaw": 157, "pitch": -16},
   {"name": "inferno_b10_music", "level": -10, "finale": true, "next": true, "at": [-9.4, 1.67, 2.6], "yaw": 48, "pitch": -3},
-  {"name": "inferno_b10_library", "level": -10, "finale": true, "next": true, "at": [8.8, 1.67, 3.6], "yaw": -44, "pitch": -3},
+  {"name": "inferno_b10_library", "level": -10, "finale": true, "next": true, "at": [10.2, 1.67, 2.6], "yaw": -34, "pitch": -3},
   {"name": "inferno_b10_aisle", "level": -10, "finale": true, "next": true, "at": [-10.4, 1.67, 3], "yaw": 180, "pitch": 1},
   {"name": "inferno_b10_aisle_east", "level": -10, "finale": true, "next": true, "at": [15.4, 1.67, 13.5], "yaw": 0, "pitch": 0},
   {"name": "inferno_b10_south", "level": -10, "finale": true, "next": true, "at": [12.4, 1.67, 25.6], "yaw": 90, "pitch": 2},

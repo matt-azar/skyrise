@@ -8,7 +8,7 @@ import lobby
 
 M, HIGH = lobby.LIMBO, 6.6
 AMBER = "#ffbe7a"
-LOOK = {"floor": "stone", "ceiling": "pent_plaster", "wall": "travertine", "outer": "travertine", "west": "pent_parquet", "east": "pent_parquet", "stairs": "marble_black", "rail": "#b78a49 r0.34 m0.5"}
+LOOK = {"floor": "stone", "ceiling": "pent_plaster", "wall": "travertine", "outer": "travertine", "west": "pent_parquet", "east": "pent_parquet", "stairs": "marble_black", "rail": "#8f7145 r0.38 m0.6"}
 MODELS = "res://art/models/"
 POETS = {"mickiewicz": 0, "aurelius": .13, "roman": .10, "potulicki": 0}
 
@@ -105,5 +105,5 @@ LIGHTS = [
     L("seats", -14.9, 10.0, 2.4, 1.5, 9.0, rep=(2, 2, 29.8, 10.2)), L("poets", 0, 27.6, 2.2, 1.2, 6.5), L("poets_west", -7.6, 26.4, 3.1, 1.1, 6.0), L("poets_east", 7.6, 26.4, 3.1, 1.1, 6.0),
     L("chandelier", 0, 15, 4.7, 1.8, 14, "#ffc98c"), L("words", 0, 19.4, 3.2, 3.0, 9, spot=66, pitch=22, yaw=180), L("head", -6.4, 24.4, 3.8, 2.0, 8.0),
 ]
-VIEWS = [("door", (0, 2.0), 180, 3), ("desk", (-2.6, 3.4), 152, -10), ("lamp", (-4.1, 4.7), 157, -16), ("music", (-9.4, 2.6), 48, -3), ("library", (8.8, 3.6), -44, -3), ("aisle", (-10.4, 3), 180, 1), ("aisle_east", (15.4, 13.5), 0, 0),
+VIEWS = [("door", (0, 2.0), 180, 3), ("desk", (-2.6, 3.4), 152, -10), ("lamp", (-4.1, 4.7), 157, -16), ("music", (-9.4, 2.6), 48, -3), ("library", (10.2, 2.6), -34, -3), ("aisle", (-10.4, 3), 180, 1), ("aisle_east", (15.4, 13.5), 0, 0),
          ("south", (12.4, 25.6), 90, 2), ("stairs", (-10, 25.2), -112, -6), ("back", (-3.4, 25.2), -6, 3), ("clock", (2.6, 7.6), 18, 12), ("down", (-5.85, 21.4), 0, -28), ("words", (-10.2, 11), 215, 8), ("poets", (-6.8, 25.2), 180, -4), ("up", (3.6, 9.4), 180, 40, -8.4)]
