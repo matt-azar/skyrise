@@ -1,0 +1,59 @@
+[gd_scene format=3]
+; built from bd67c1c05a7ba1b2277883d67e098a78 as 8cbacfde6c07ebd0fe36dc7decba2e75
+
+[ext_resource type="PackedScene" path="res://art/models/inferno_b13/things.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(2.4, 3.3, 0.7)
+
+[node name="InfernoB13Cage" type="StaticBody3D" unique_id=1262340891]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+shape = SubResource("box_1")
+
+[node name="Things1" parent="." unique_id=2095940256 instance=ExtResource("ext_1")]
+
+[node name="bullion" parent="Things1" index="0" unique_id=180595303]
+visible = false
+
+[node name="cards" parent="Things1" index="2" unique_id=2063327903]
+visible = false
+
+[node name="chair" parent="Things1" index="3" unique_id=2063561113]
+visible = false
+
+[node name="chair_red" parent="Things1" index="4" unique_id=1784062067]
+visible = false
+
+[node name="chips" parent="Things1" index="5" unique_id=2063570057]
+visible = false
+
+[node name="chute" parent="Things1" index="6" unique_id=2063583243]
+visible = false
+
+[node name="coin" parent="Things1" index="7" unique_id=1689421595]
+visible = false
+
+[node name="coin_far" parent="Things1" index="8" unique_id=2059170675]
+visible = false
+
+[node name="lamp" parent="Things1" index="9" unique_id=1689729916]
+visible = false
+
+[node name="lamp_long" parent="Things1" index="10" unique_id=933757067]
+visible = false
+
+[node name="roulette" parent="Things1" index="11" unique_id=1853172582]
+visible = false
+
+[node name="slot" parent="Things1" index="12" unique_id=1689993524]
+visible = false
+
+[node name="slot_lever" parent="Things1" index="13" unique_id=1454516241]
+visible = false
+
+[node name="slot_reel" parent="Things1" index="14" unique_id=825194459]
+visible = false
+
+[editable path="Things1"]

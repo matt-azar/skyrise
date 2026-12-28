@@ -1,0 +1,60 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "inferno_b15_walls": {"models": [{"scene": "res://art/models/inferno_b15/walls.glb", "at": [0, 0, 0], "only": ["west_a", "west_b", "west_c", "east_a", "east_b", "east_c", "west_wall_n", "west_wall_s", "east_wall_n", "east_wall_s", "south", "front", "west_room", "east_room"]}], "boxes": [
+    ]},
+    "inferno_b15_grounds": {"models": [{"scene": "res://art/models/inferno_b15/walls.glb", "at": [0, 0, 0], "only": ["floor_west", "ceiling_west", "floor_east", "ceiling_east", "floor_north", "ceiling_north", "floor_south", "ceiling_south", "floor_west_room", "ceiling_west_room", "floor_east_room", "ceiling_east_room"]}], "boxes": [
+    ]},
+    "inferno_b15_fires": {"script": "res://game/props/inferno/b15_files.gd", "boxes": [
+    ]},
+    "inferno_b15_drawers": {"script": "res://game/props/inferno/b15_drawers.gd", "boxes": [
+    ]},
+    "inferno_b15_ladder_body": {"merge": true, "boxes": [
+      {"size": [0.036, 2.74, 0.07], "at": [-0.21, 0.02, 0.44], "material": "inferno_walnut_dark", "turn": [-8.5, 0, 0], "solid": false},
+      {"size": [0.09, 0.026, 0.09], "at": [-0.21, 0.032, 0.642], "material": "inferno_iron", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
+      {"size": [0.42, 2.63, 0.55], "at": [0, 0, 0], "material": "inferno_b13_brass", "radius": 0.009, "solid": false, "shape": "tube", "points": [[-0.21, 2.55, 0.275], [-0.21, 2.63, 0.25], [-0.21, 2.6, 0.226]], "sides": 8},
+      {"size": [0.036, 2.74, 0.07], "at": [0.21, 0.02, 0.44], "material": "inferno_walnut_dark", "turn": [-8.5, 0, 0], "solid": false},
+      {"size": [0.09, 0.026, 0.09], "at": [0.21, 0.032, 0.642], "material": "inferno_iron", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
+      {"size": [0.42, 2.63, 0.55], "at": [0, 0, 0], "material": "inferno_b13_brass", "radius": 0.009, "solid": false, "shape": "tube", "points": [[0.21, 2.55, 0.275], [0.21, 2.63, 0.25], [0.21, 2.6, 0.226]], "sides": 8},
+      {"size": [0.4, 0.026, 0.09], "at": [0, 0.24, 0.6044], "material": "inferno_walnut_dark", "solid": false},
+      {"size": [0.36, 0.006, 0.03], "at": [0, 0.266, 0.6344], "material": "inferno_b13_brass", "solid": false},
+      {"size": [0.4, 0.026, 0.09], "at": [0, 0.51, 0.5644], "material": "inferno_walnut_dark", "solid": false},
+      {"size": [0.36, 0.006, 0.03], "at": [0, 0.536, 0.5944], "material": "inferno_b13_brass", "solid": false},
+      {"size": [0.4, 0.026, 0.09], "at": [0, 0.78, 0.5244], "material": "inferno_walnut_dark", "solid": false},
+      {"size": [0.36, 0.006, 0.03], "at": [0, 0.806, 0.5544], "material": "inferno_b13_brass", "solid": false},
+      {"size": [0.4, 0.026, 0.09], "at": [0, 1.05, 0.4844], "material": "inferno_walnut_dark", "solid": false},
+      {"size": [0.36, 0.006, 0.03], "at": [0, 1.076, 0.5144], "material": "inferno_b13_brass", "solid": false},
+      {"size": [0.4, 0.026, 0.09], "at": [0, 1.32, 0.4444], "material": "inferno_walnut_dark", "solid": false},
+      {"size": [0.36, 0.006, 0.03], "at": [0, 1.346, 0.4744], "material": "inferno_b13_brass", "solid": false},
+      {"size": [0.4, 0.026, 0.09], "at": [0, 1.59, 0.4044], "material": "inferno_walnut_dark", "solid": false},
+      {"size": [0.36, 0.006, 0.03], "at": [0, 1.616, 0.4344], "material": "inferno_b13_brass", "solid": false},
+      {"size": [0.4, 0.026, 0.09], "at": [0, 1.86, 0.3644], "material": "inferno_walnut_dark", "solid": false},
+      {"size": [0.36, 0.006, 0.03], "at": [0, 1.886, 0.3944], "material": "inferno_b13_brass", "solid": false},
+      {"size": [0.4, 0.026, 0.09], "at": [0, 2.13, 0.3244], "material": "inferno_walnut_dark", "solid": false},
+      {"size": [0.36, 0.006, 0.03], "at": [0, 2.156, 0.3544], "material": "inferno_b13_brass", "solid": false},
+      {"size": [0.4, 0.026, 0.09], "at": [0, 2.4, 0.2844], "material": "inferno_walnut_dark", "solid": false},
+      {"size": [0.36, 0.006, 0.03], "at": [0, 2.426, 0.3144], "material": "inferno_b13_brass", "solid": false}
+    ]},
+    "inferno_b15_ladder": {"merge": true, "script": "res://game/props/inferno/b15_ladder.gd", "boxes": [
+      {"size": [0.026, 4.5, 0.026], "at": [0, 0.35, 0.245], "material": "inferno_b13_brass", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
+      {"size": [0.018, 0.03, 0.15], "at": [-2.25, 2.585, 0.17], "material": "inferno_b13_brass", "solid": false},
+      {"size": [0.018, 0.03, 0.15], "at": [-1.125, 2.585, 0.17], "material": "inferno_b13_brass", "solid": false},
+      {"size": [0.018, 0.03, 0.15], "at": [0, 2.585, 0.17], "material": "inferno_b13_brass", "solid": false},
+      {"size": [0.018, 0.03, 0.15], "at": [1.125, 2.585, 0.17], "material": "inferno_b13_brass", "solid": false},
+      {"size": [0.018, 0.03, 0.15], "at": [2.25, 2.585, 0.17], "material": "inferno_b13_brass", "solid": false}
+    ]},
+    "inferno_b15_table": {"models": [{"scene": "res://art/models/inferno_b15/things.glb", "at": [0, 0, 0], "only": ["table"]}], "boxes": [
+      {"size": [3.6, 0.8, 1.3], "at": [0, 0, 0], "material": "none"}
+    ]},
+    "inferno_b15_chair": {"models": [{"scene": "res://art/models/inferno_b13/things.glb", "at": [0, 0, 0], "only": ["chair_red"]}], "seats": [{"at": [0, 0.49, 0.02], "yaw": 180, "size": [0.46, 0.12, 0.44]}], "boxes": [
+      {"size": [0.46, 0.45, 0.46], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.46, 0.5, 0.08], "at": [0, 0.45, -0.27], "material": "none"}
+    ]},
+    "inferno_b15_catalog": {"models": [{"scene": "res://art/models/inferno_b15/things.glb", "at": [0, 0, 0], "only": ["catalog"]}], "boxes": [
+      {"size": [2.4, 1.2, 0.92], "at": [0, 0, 0], "material": "none"}
+    ]},
+    "inferno_b15_bier": {"models": [{"scene": "res://art/models/inferno_b15/things.glb", "at": [0, 0, 0], "only": ["bier"]}], "boxes": [
+      {"size": [2.2, 0.92, 0.78], "at": [0, 0, 0], "material": "none"}
+    ]}
+  }
+}

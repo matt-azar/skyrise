@@ -1,0 +1,74 @@
+[gd_scene format=3]
+; built from c8372dae6bdf05f9797fc43cc77b6dd7 as 09c2140f0965995db5ad4c19cf2f9662
+
+[ext_resource type="PackedScene" path="res://art/models/inferno_b13/vault.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(4.1, 4.6, 0.57)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(1.9, 0.5, 0.57)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.8, 3.9, 3.9)
+
+[sub_resource type="BoxShape3D" id="box_4"]
+size = Vector3(9.8, 4, 0.1)
+
+[sub_resource type="BoxShape3D" id="box_5"]
+size = Vector3(0.1, 4, 6)
+
+[sub_resource type="BoxShape3D" id="box_6"]
+size = Vector3(1.7, 0.06, 0.5)
+
+[sub_resource type="BoxShape3D" id="box_7"]
+size = Vector3(1.7, 0.06, 0.4)
+
+[sub_resource type="BoxShape3D" id="box_8"]
+size = Vector3(1.7, 0.15, 0.72)
+
+[node name="InfernoB13Vault" type="StaticBody3D" unique_id=877608183]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.95, 2.3, 1.335)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.05, 2.3, 1.335)
+shape = SubResource("box_1")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 4.35, 1.335)
+shape = SubResource("box_2")
+
+[node name="Box4Shape" type="CollisionShape3D" parent="." unique_id=760532560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1.95, 3.75)
+shape = SubResource("box_3")
+
+[node name="Box5Shape" type="CollisionShape3D" parent="." unique_id=799667953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 2, -4.9)
+shape = SubResource("box_4")
+
+[node name="Box6Shape" type="CollisionShape3D" parent="." unique_id=838803346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.9, 2, -2)
+shape = SubResource("box_5")
+
+[node name="Box7Shape" type="CollisionShape3D" parent="." unique_id=877938739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 2, -2)
+shape = SubResource("box_5")
+
+[node name="Box8Shape" type="CollisionShape3D" parent="." unique_id=917074132]
+transform = Transform3D(1, 0, 0, 0, 0.9612617, -0.27563736, 0, 0.27563736, 0.9612617, -13, 0.085, 1.86)
+shape = SubResource("box_6")
+
+[node name="Box9Shape" type="CollisionShape3D" parent="." unique_id=956209525]
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, -13, 0.089999996, 0.95)
+shape = SubResource("box_7")
+
+[node name="Box10Shape" type="CollisionShape3D" parent="." unique_id=501410333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.075, 1.4)
+shape = SubResource("box_8")
+
+[node name="Vault10" parent="." unique_id=124132303 instance=ExtResource("ext_1")]
+
+[editable path="Vault10"]

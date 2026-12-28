@@ -1,0 +1,76 @@
+[gd_scene format=3]
+; built from af7de8ae5b121437b3bf30e8521c0e57 as a7e049a6cc0b939c5922ba72009914c5
+
+[ext_resource type="PackedScene" path="res://art/models/inferno_b13/things.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.46, 0.45, 0.46)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.46, 0.5, 0.08)
+
+[node name="InfernoB15Chair" type="StaticBody3D" unique_id=933576148]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -0.27)
+shape = SubResource("box_2")
+
+[node name="Things2" parent="." unique_id=2095940257 instance=ExtResource("ext_1")]
+
+[node name="bullion" parent="Things2" index="0" unique_id=2134907752]
+visible = false
+
+[node name="cage" parent="Things2" index="1" unique_id=1728541667]
+visible = false
+
+[node name="cards" parent="Things2" index="2" unique_id=1207312224]
+visible = false
+
+[node name="chair" parent="Things2" index="3" unique_id=1207545434]
+visible = false
+
+[node name="chips" parent="Things2" index="5" unique_id=1207554378]
+visible = false
+
+[node name="chute" parent="Things2" index="6" unique_id=1207567564]
+visible = false
+
+[node name="coin" parent="Things2" index="7" unique_id=1728556988]
+visible = false
+
+[node name="coin_far" parent="Things2" index="8" unique_id=2126972052]
+visible = false
+
+[node name="lamp" parent="Things2" index="9" unique_id=1728865309]
+visible = false
+
+[node name="lamp_long" parent="Things2" index="10" unique_id=1023718860]
+visible = false
+
+[node name="roulette" parent="Things2" index="11" unique_id=1920973959]
+visible = false
+
+[node name="slot" parent="Things2" index="12" unique_id=1729128917]
+visible = false
+
+[node name="slot_lever" parent="Things2" index="13" unique_id=128288114]
+visible = false
+
+[node name="slot_reel" parent="Things2" index="14" unique_id=915156252]
+visible = false
+
+[node name="Seat1" type="Area3D" parent="." unique_id=1282407808]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.49, 0.02)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(0.46, 0.12, 0.44)
+prompt = "Sit down"
+
+[editable path="Things2"]

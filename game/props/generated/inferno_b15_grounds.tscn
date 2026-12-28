@@ -1,0 +1,52 @@
+[gd_scene format=3]
+; built from 487095433118955f935a4ead85c1ae8f as c302559aea3f38c6abb2c29315034c1f
+
+[ext_resource type="PackedScene" path="res://art/models/inferno_b15/walls.glb" id="ext_1"]
+
+[node name="InfernoB15Grounds" type="StaticBody3D" unique_id=36467727]
+
+[node name="Walls0" parent="." unique_id=1669455061 instance=ExtResource("ext_1")]
+
+[node name="east_a" parent="Walls0" index="6" unique_id=519361076]
+visible = false
+
+[node name="east_b" parent="Walls0" index="7" unique_id=519361077]
+visible = false
+
+[node name="east_c" parent="Walls0" index="8" unique_id=519361078]
+visible = false
+
+[node name="east_room" parent="Walls0" index="9" unique_id=499339024]
+visible = false
+
+[node name="east_wall_n" parent="Walls0" index="10" unique_id=645802608]
+visible = false
+
+[node name="east_wall_s" parent="Walls0" index="11" unique_id=645802613]
+visible = false
+
+[node name="front" parent="Walls0" index="18" unique_id=1644412080]
+visible = false
+
+[node name="south" parent="Walls0" index="19" unique_id=1659727962]
+visible = false
+
+[node name="west_a" parent="Walls0" index="20" unique_id=1228541834]
+visible = false
+
+[node name="west_b" parent="Walls0" index="21" unique_id=1228541835]
+visible = false
+
+[node name="west_c" parent="Walls0" index="22" unique_id=1228541836]
+visible = false
+
+[node name="west_room" parent="Walls0" index="23" unique_id=2139788454]
+visible = false
+
+[node name="west_wall_n" parent="Walls0" index="24" unique_id=388836742]
+visible = false
+
+[node name="west_wall_s" parent="Walls0" index="25" unique_id=388836747]
+visible = false
+
+[editable path="Walls0"]

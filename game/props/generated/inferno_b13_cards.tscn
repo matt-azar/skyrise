@@ -1,0 +1,151 @@
+[gd_scene format=3]
+; built from 00099dac44decf7dbdf3a86758316280 as ea5aa64284fb34dfb5dfc28539ce8c9b
+
+[ext_resource type="PackedScene" path="res://art/models/inferno_b13/things.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.2, 0.8, 1.2)
+
+[node name="InfernoB13Cards" type="StaticBody3D" unique_id=855072152]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("box_1")
+
+[node name="Things1" parent="." unique_id=2095940256 instance=ExtResource("ext_1")]
+
+[node name="bullion" parent="Things1" index="0" unique_id=180595303]
+visible = false
+
+[node name="cage" parent="Things1" index="1" unique_id=1689406274]
+visible = false
+
+[node name="chair" parent="Things1" index="3" unique_id=2063561113]
+visible = false
+
+[node name="chair_red" parent="Things1" index="4" unique_id=1784062067]
+visible = false
+
+[node name="chips" parent="Things1" index="5" unique_id=2063570057]
+visible = false
+
+[node name="chute" parent="Things1" index="6" unique_id=2063583243]
+visible = false
+
+[node name="coin" parent="Things1" index="7" unique_id=1689421595]
+visible = false
+
+[node name="coin_far" parent="Things1" index="8" unique_id=2059170675]
+visible = false
+
+[node name="lamp" parent="Things1" index="9" unique_id=1689729916]
+visible = false
+
+[node name="lamp_long" parent="Things1" index="10" unique_id=933757067]
+visible = false
+
+[node name="roulette" parent="Things1" index="11" unique_id=1853172582]
+visible = false
+
+[node name="slot" parent="Things1" index="12" unique_id=1689993524]
+visible = false
+
+[node name="slot_lever" parent="Things1" index="13" unique_id=1454516241]
+visible = false
+
+[node name="slot_reel" parent="Things1" index="14" unique_id=825194459]
+visible = false
+
+[node name="Things2" parent="." unique_id=2095940257 instance=ExtResource("ext_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.79, 0.2)
+
+[node name="bullion" parent="Things2" index="0" unique_id=2134907752]
+visible = false
+
+[node name="cage" parent="Things2" index="1" unique_id=1728541667]
+visible = false
+
+[node name="cards" parent="Things2" index="2" unique_id=1207312224]
+visible = false
+
+[node name="chair" parent="Things2" index="3" unique_id=1207545434]
+visible = false
+
+[node name="chair_red" parent="Things2" index="4" unique_id=1874023860]
+visible = false
+
+[node name="chute" parent="Things2" index="6" unique_id=1207567564]
+visible = false
+
+[node name="coin" parent="Things2" index="7" unique_id=1728556988]
+visible = false
+
+[node name="coin_far" parent="Things2" index="8" unique_id=2126972052]
+visible = false
+
+[node name="lamp" parent="Things2" index="9" unique_id=1728865309]
+visible = false
+
+[node name="lamp_long" parent="Things2" index="10" unique_id=1023718860]
+visible = false
+
+[node name="roulette" parent="Things2" index="11" unique_id=1920973959]
+visible = false
+
+[node name="slot" parent="Things2" index="12" unique_id=1729128917]
+visible = false
+
+[node name="slot_lever" parent="Things2" index="13" unique_id=128288114]
+visible = false
+
+[node name="slot_reel" parent="Things2" index="14" unique_id=915156252]
+visible = false
+
+[node name="Things3" parent="." unique_id=2095940258 instance=ExtResource("ext_1")]
+transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, 0.32, 0.79, 0.1)
+
+[node name="bullion" parent="Things3" index="0" unique_id=1941736553]
+visible = false
+
+[node name="cage" parent="Things3" index="1" unique_id=1767677060]
+visible = false
+
+[node name="cards" parent="Things3" index="2" unique_id=351296545]
+visible = false
+
+[node name="chair" parent="Things3" index="3" unique_id=351529755]
+visible = false
+
+[node name="chair_red" parent="Things3" index="4" unique_id=1963985653]
+visible = false
+
+[node name="chute" parent="Things3" index="6" unique_id=351551885]
+visible = false
+
+[node name="coin" parent="Things3" index="7" unique_id=1767692381]
+visible = false
+
+[node name="coin_far" parent="Things3" index="8" unique_id=47289781]
+visible = false
+
+[node name="lamp" parent="Things3" index="9" unique_id=1768000702]
+visible = false
+
+[node name="lamp_long" parent="Things3" index="10" unique_id=1113680653]
+visible = false
+
+[node name="roulette" parent="Things3" index="11" unique_id=1988775336]
+visible = false
+
+[node name="slot" parent="Things3" index="12" unique_id=1768264310]
+visible = false
+
+[node name="slot_lever" parent="Things3" index="13" unique_id=949543635]
+visible = false
+
+[node name="slot_reel" parent="Things3" index="14" unique_id=1005118045]
+visible = false
+
+[editable path="Things1"]
+[editable path="Things2"]
+[editable path="Things3"]

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 20f876ec13316945604ef463c1a18a39 as 4f43a9ceb9bd32273c78ea6fe37c7744
+
+[ext_resource type="Script" path="res://game/props/inferno/b15_files.gd" id="ext_1"]
+
+[node name="InfernoB15Fires" type="StaticBody3D" unique_id=937188230]
+script = ExtResource("ext_1")

@@ -7101,3 +7101,31 @@ art/sounds/loop_inferno_b12_edge.ogg,Made by tools/audio/inferno_b12.py,Made for
 art/sounds/loop_inferno_b12_drips.ogg,Made by tools/audio/inferno_b12.py,Made for Skyrise,Skyrise,Own work
 art/sounds/inferno_b12_door.ogg,Made by tools/audio/inferno_b12.py,Made for Skyrise,Skyrise,Own work
 art/sounds/inferno_b12_bell.ogg,Made by tools/audio/inferno_b12.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_inferno_b13_stream.ogg,Made by tools/audio/inferno_b13.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_inferno_b13_hall.ogg,Made by tools/audio/inferno_b13.py,Made for Skyrise,Skyrise,Own work
+art/sounds/inferno_b13_pin.ogg,Made by tools/audio/inferno_b13.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_inferno_b15_draft.ogg,Made by tools/audio/inferno_b15.py,Made for Skyrise,Skyrise,Own work
+art/models/inferno_b13/halls.glb,Made by tools/inferno/b13_models.py,Made for Skyrise,Skyrise,Own work
+art/models/inferno_b13/vault.glb,Made by tools/inferno/b13_models.py,Made for Skyrise,Skyrise,Own work
+art/models/inferno_b13/wheel.glb,Made by tools/inferno/b13_models.py,Made for Skyrise,Skyrise,Own work
+art/models/inferno_b13/things.glb,Made by tools/inferno/b13_models.py,Made for Skyrise,Skyrise,Own work
+art/models/inferno_b13/drifts.glb,Made by tools/inferno/b13_drifts.py,Made for Skyrise,Skyrise,Own work
+art/models/inferno_b15/,Made by tools/inferno/b15_models.py,Made for Skyrise,Skyrise,Own work
+art/textures/inferno_coins/,Made by tools/inferno/coins.py,Made for Skyrise,Skyrise,Own work
+art/textures/inferno_b13/,Made by tools/inferno/b13_art.py,Made for Skyrise,Skyrise,Own work
+art/materials/inferno_b13_brass.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/materials/inferno_b13_cloth.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/materials/inferno_b13_coin.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/materials/inferno_b13_coins.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/materials/inferno_b13_floor.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/materials/inferno_b13_gilt.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/materials/inferno_b13_reels.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/materials/inferno_b13_wheel_brass.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/materials/inferno_b13_wheel_face.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/materials/inferno_b13_wheel_wood.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/materials/inferno_b15_floor.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/materials/inferno_b15_metal.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/materials/inferno_iron.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/materials/inferno_steel.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/materials/inferno_walnut.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/materials/inferno_walnut_dark.tres,Material settings,Made for Skyrise,Skyrise,Own work

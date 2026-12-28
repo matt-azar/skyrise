@@ -1,0 +1,28 @@
+[gd_scene format=3]
+; built from 6101cc70f376144d5920527fd5559c90 as e8c38f61c3b6867312f81182844ad043
+
+[ext_resource type="PackedScene" path="res://art/models/inferno_b13/halls.glb" id="ext_1"]
+
+[node name="InfernoB13Halls" type="StaticBody3D" unique_id=860995487]
+
+[node name="Halls0" parent="." unique_id=1082424166 instance=ExtResource("ext_1")]
+
+[node name="ceiling_card_room" parent="Halls0" index="1" unique_id=707395656]
+visible = false
+
+[node name="ceiling_east" parent="Halls0" index="2" unique_id=327972799]
+visible = false
+
+[node name="ceiling_north" parent="Halls0" index="3" unique_id=96859549]
+visible = false
+
+[node name="ceiling_south" parent="Halls0" index="4" unique_id=102792421]
+visible = false
+
+[node name="ceiling_west" parent="Halls0" index="5" unique_id=328624021]
+visible = false
+
+[node name="column" parent="Halls0" index="6" unique_id=1957853414]
+visible = false
+
+[editable path="Halls0"]

@@ -1,0 +1,23 @@
+[gd_scene format=3]
+; built from dbf673e5455e820235ee9bd10660aebf as bb4e6ef37015a866caccffc7426f0778
+
+[ext_resource type="PackedScene" path="res://art/models/inferno_b15/things.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(3.6, 0.8, 1.3)
+
+[node name="InfernoB15Table" type="StaticBody3D" unique_id=953486421]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("box_1")
+
+[node name="Things1" parent="." unique_id=2095940256 instance=ExtResource("ext_1")]
+
+[node name="bier" parent="Things1" index="0" unique_id=1689378996]
+visible = false
+
+[node name="catalog" parent="Things1" index="1" unique_id=698450733]
+visible = false
+
+[editable path="Things1"]

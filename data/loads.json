@@ -5812,5 +5812,27 @@
     "res://art/sounds/loop_d94_turning.ogg",
     "res://art/models/finale_rock/canto_paradiso.glb",
     "res://art/models/finale_rock/canto_paradiso_frame.glb"
+  ],
+  "inferno": [
+    "res://art/models/inferno_b13/things.glb",
+    "res://art/models/inferno_b13/wheel.glb",
+    "res://art/materials/inferno_b13_coin.tres",
+    "res://art/sounds/loop_inferno_b13_stream.ogg",
+    "res://art/sounds/loop_inferno_b13_hall.ogg",
+    "res://art/sounds/inferno_b13_pin.ogg",
+    "res://art/textures/finale_b15/noise.png",
+    "res://art/models/inferno_b15/drawers.glb",
+    "res://art/materials/inferno_b15_metal.tres",
+    "res://art/sounds/loop_b15_fires.ogg",
+    "res://art/sounds/loop_inferno_b15_draft.ogg",
+    "res://art/models/round_spectacles/round_spectacles.gltf",
+    "res://art/models/vintage_pocket_watch/vintage_pocket_watch.gltf",
+    "res://art/models/seadogs_compass/seadogs_compass.gltf",
+    "res://art/models/basement_glove_child/basement_glove_child.gltf",
+    "res://art/models/basement_glove_kid/basement_glove_kid.gltf",
+    "res://art/models/reststop_key/key.glb",
+    "res://art/models/lambis_shell/lambis_shell.gltf",
+    "res://art/models/magnifying_glass_01/magnifying_glass_01.gltf",
+    "res://game/props/generated/inferno_b15_ladder_body.tscn"
   ]
 }
