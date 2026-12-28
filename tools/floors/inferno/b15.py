@@ -43,13 +43,13 @@ PROPS = {
 }
 PLACES = [P("b15_walls", "inferno_b15_walls", 0, 0), P("b15_grounds", "inferno_b15_grounds", 0, 0), P("b15_fires", "inferno_b15_fires", 0, 0), P("b15_drawers", "inferno_b15_drawers", 0, 0),
           P("b15_ladder_1", "inferno_b15_ladder", -13.7, 5.0, reach=1.95, start=.9), P("b15_ladder_2", "inferno_b15_ladder", -13.7, 12.4, reach=1.95, start=-.4), P("b15_ladder_3", "inferno_b15_ladder", 13.7, 16.1, reach=1.95, start=1.0),
-          P("b15_table_1", "inferno_b15_table", -5.8, 26.0), P("b15_table_2", "inferno_b15_table", 5.8, 26.0),
+          P("b15_table_1", "inferno_b15_table", -5.8, 26.4), P("b15_table_2", "inferno_b15_table", 5.8, 26.4),
           P("b15_catalog_1", "inferno_b15_catalog", -13.6, 26.0), P("b15_catalog_2", "inferno_b15_catalog", 13.4, 26.0),
           P("b15_bier_1", "inferno_b15_bier", -12.6, -1.2, 78), P("b15_bier_2", "inferno_b15_bier", 12.4, -.9, 98), P("b15_bier_3", "inferno_b15_bier", 9.7, 24.9, 84)]
 for i, (x, z, yaw) in enumerate(((-6.9, 24.95, 4), (-5.6, 24.8, -12), (-4.6, 24.95, 0), (-6.6, 27.05, 180), (-4.9, 27.2, 164), (4.7, 24.95, -3), (6.1, 24.75, 20), (6.9, 24.95, 0), (5.1, 27.05, 180), (6.5, 27.25, 197))):
-    PLACES.append(P(f"b15_chair_{i + 1}", "inferno_b15_chair", x, z, yaw))
+    PLACES.append(P(f"b15_chair_{i + 1}", "inferno_b15_chair", x, z + .4, yaw))
 for i, (kind, x, z, yaw) in enumerate((("jazz_office_ledgers", -6.6, 25.7, 12), ("vault_paper_stack", -4.7, 25.6, -20), ("desk_papers", -5.3, 26.35, 175), ("study_inkstand", 5.2, 25.7, 0), ("vault_paper_stack", 6.7, 26.3, 40), ("desk_papers", 5.2, 26.4, 190), ("jazz_office_ledgers", 6.9, 25.7, -8))):
-    PLACES.append(P(f"b15_left_{i + 1}", kind, x, z, yaw, .792))
+    PLACES.append(P(f"b15_left_{i + 1}", kind, x, z + .4, yaw, .792))
 RED, ORANGE = "#ff5a22", "#ff7a34"
 LIGHTS = [
     Lt("b15_down", 5.0, 24.9, 3.9, e=2.8, r=8, c=ORANGE, panel=False), Lt("b15_arrive", -9.6, 5.6, 3.6, e=1.6, r=7.5, c=RED, panel=False), Lt("b15_elevator", 0, 4.4, 3.4, e=1.4, r=7.5, c=RED, panel=False),

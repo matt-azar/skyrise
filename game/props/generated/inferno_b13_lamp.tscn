@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 16f0d458093fd65febc1637bee931f52 as 38d9a251622c9864f5a43cec66516655
+; built from 5ccf97d5148ca392a818798d476737c5 as 38d9a251622c9864f5a43cec66516655
 
 [ext_resource type="PackedScene" path="res://art/models/inferno_b13/things.glb" id="ext_1"]
 

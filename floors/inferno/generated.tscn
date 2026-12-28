@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 3a252fd062bca51c7a86e89cf218fe27 as f1546d717f3f91b020e0447c4d69397b
+; built from 13aeae24a7443d6a56c0323c6a767976 as e107c2ffa7098da18ddf634e22d4a527
 
 [ext_resource type="Material" path="res://art/materials/basement_concrete.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/deep_ashlar.tres" id="ext_2"]
@@ -3136,10 +3136,10 @@ reach = 1.95
 start = 1.0
 
 [node name="B15Table1" parent="Props" unique_id=2027346889 instance=ExtResource("ext_39")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 20, 26)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 20, 26.4)
 
 [node name="B15Table2" parent="Props" unique_id=2027346890 instance=ExtResource("ext_39")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 20, 26)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 20, 26.4)
 
 [node name="B15Catalog1" parent="Props" unique_id=47745212 instance=ExtResource("ext_33")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.6, 20, 26)
@@ -3157,55 +3157,55 @@ transform = Transform3D(-0.13917308, 0, 0.99026805, 0, 1, 0, -0.99026805, 0, -0.
 transform = Transform3D(0.10452842, 0, 0.9945219, 0, 1, 0, -0.9945219, 0, 0.10452842, 9.7, 20, 24.9)
 
 [node name="B15Chair1" parent="Props" unique_id=1370307880 instance=ExtResource("ext_34")]
-transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, -6.9, 20, 24.95)
+transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, -6.9, 20, 25.35)
 
 [node name="B15Chair2" parent="Props" unique_id=1370307881 instance=ExtResource("ext_34")]
-transform = Transform3D(0.9781476, 0, -0.2079117, 0, 1, 0, 0.2079117, 0, 0.9781476, -5.6, 20, 24.8)
+transform = Transform3D(0.9781476, 0, -0.2079117, 0, 1, 0, 0.2079117, 0, 0.9781476, -5.6, 20, 25.2)
 
 [node name="B15Chair3" parent="Props" unique_id=1370307882 instance=ExtResource("ext_34")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 20, 24.95)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 20, 25.35)
 
 [node name="B15Chair4" parent="Props" unique_id=1370307883 instance=ExtResource("ext_34")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.6, 20, 27.05)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.6, 20, 27.45)
 
 [node name="B15Chair5" parent="Props" unique_id=1370307884 instance=ExtResource("ext_34")]
-transform = Transform3D(-0.9612617, 0, 0.27563736, 0, 1, 0, -0.27563736, 0, -0.9612617, -4.9, 20, 27.2)
+transform = Transform3D(-0.9612617, 0, 0.27563736, 0, 1, 0, -0.27563736, 0, -0.9612617, -4.9, 20, 27.6)
 
 [node name="B15Chair6" parent="Props" unique_id=1370307885 instance=ExtResource("ext_34")]
-transform = Transform3D(0.9986295, 0, -0.05233596, 0, 1, 0, 0.05233596, 0, 0.9986295, 4.7, 20, 24.95)
+transform = Transform3D(0.9986295, 0, -0.05233596, 0, 1, 0, 0.05233596, 0, 0.9986295, 4.7, 20, 25.35)
 
 [node name="B15Chair7" parent="Props" unique_id=1370307886 instance=ExtResource("ext_34")]
-transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 6.1, 20, 24.75)
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 6.1, 20, 25.15)
 
 [node name="B15Chair8" parent="Props" unique_id=1370307887 instance=ExtResource("ext_34")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 20, 24.95)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 20, 25.35)
 
 [node name="B15Chair9" parent="Props" unique_id=1370307888 instance=ExtResource("ext_34")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.1, 20, 27.05)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.1, 20, 27.45)
 
 [node name="B15Chair10" parent="Props" unique_id=123003480 instance=ExtResource("ext_34")]
-transform = Transform3D(-0.9563047, 0, -0.29237178, 0, 1, 0, 0.29237178, 0, -0.9563047, 6.5, 20, 27.25)
+transform = Transform3D(-0.9563047, 0, -0.29237178, 0, 1, 0, 0.29237178, 0, -0.9563047, 6.5, 20, 27.65)
 
 [node name="B15Left1" parent="Props" unique_id=1418676204 instance=ExtResource("ext_44")]
-transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, -6.6, 20.792, 25.7)
+transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, -6.6, 20.792, 26.1)
 
 [node name="B15Left2" parent="Props" unique_id=1418676205 instance=ExtResource("ext_46")]
-transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, -4.7, 20.792, 25.6)
+transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, -4.7, 20.792, 26)
 
 [node name="B15Left3" parent="Props" unique_id=1418676206 instance=ExtResource("ext_13")]
-transform = Transform3D(-0.9961947, 0, 0.08715564, 0, 1, 0, -0.08715564, 0, -0.9961947, -5.3, 20.792, 26.35)
+transform = Transform3D(-0.9961947, 0, 0.08715564, 0, 1, 0, -0.08715564, 0, -0.9961947, -5.3, 20.792, 26.75)
 
 [node name="B15Left4" parent="Props" unique_id=1418676207 instance=ExtResource("ext_45")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 20.792, 25.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 20.792, 26.1)
 
 [node name="B15Left5" parent="Props" unique_id=1418676208 instance=ExtResource("ext_46")]
-transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 6.7, 20.792, 26.3)
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 6.7, 20.792, 26.7)
 
 [node name="B15Left6" parent="Props" unique_id=1418676209 instance=ExtResource("ext_13")]
-transform = Transform3D(-0.9848077, 0, -0.17364822, 0, 1, 0, 0.17364822, 0, -0.9848077, 5.2, 20.792, 26.4)
+transform = Transform3D(-0.9848077, 0, -0.17364822, 0, 1, 0, 0.17364822, 0, -0.9848077, 5.2, 20.792, 26.8)
 
 [node name="B15Left7" parent="Props" unique_id=1418676210 instance=ExtResource("ext_44")]
-transform = Transform3D(0.99026805, 0, -0.1391731, 0, 1, 0, 0.1391731, 0, 0.99026805, 6.9, 20.792, 25.7)
+transform = Transform3D(0.99026805, 0, -0.1391731, 0, 1, 0, 0.1391731, 0, 0.99026805, 6.9, 20.792, 26.1)
 
 [node name="B13Halls" parent="Props" unique_id=1335524322 instance=ExtResource("ext_25")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, 0)

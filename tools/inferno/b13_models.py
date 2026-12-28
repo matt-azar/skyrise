@@ -139,7 +139,7 @@ def column():
     for k, (w, h) in enumerate(((.70, .06), (.80, .10), (.92, .10), (1.06, .12))):
         y = top - .52 + (0, .10, .24, .38)[k]
         parts.append(box((w, h, w), (0, y, 0), BRASS if k % 2 == 0 else GILT, .008))
-        parts.append(box((w - .1, .06, w - .1), (0, y + h - .01, 0), DARK))
+        parts.append(box((w - .12, .06, w - .12), (0, y + h - .01, 0), DARK))
     return parts
 
 
@@ -434,7 +434,7 @@ def things():
     for x in (-.8, 0, .8):
         parts.append(soup([(x - .33, .24, .24, x + .33, .90, .265, .008), (x - .25, .32, .265, x + .25, .82, .285, .008)], GREEN if x == 0 else WALNUT))
     for x in (-w, w):
-        half = block(x - .09, 1.09, -.10, x + .09, 3.05, .10, BRONZE, .01)
+        half = block(x - .09, 1.09, -.10, x + .09, 2.97, .10, BRONZE, .01)
         parts.append(keep(half, (x, 0, 0), (-1 if x > 0 else 1, 0, 0)))
     bars = []
     top = 2.92
