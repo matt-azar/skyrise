@@ -217,7 +217,7 @@ def edge():
     """A deep band round the shaft, under the ceiling: gold toward the shaft, and bare lead behind."""
     parts = []
     y0 = 3.90
-    for (x, z), long, yaw in (((-7, 15), 14.24, 90), ((7, 15), 14.24, -90), ((0, 8), 14, 0), ((0, 22), 14, 180)):
+    for (x, z), long, yaw in (((-6.992, 15), 14.24, 90), ((6.992, 15), 14.24, -90), ((0, 8.008), 14, 0), ((0, 21.992), 14, 180)): # 8 mm proud of the coffers, which end in the same plane.
         h = long / 2
         gold = [(-h, y0 + .06, -.10, h, HIGH - .004, 0), (-h, y0, -.12, h, y0 + .06, .03), (-h, HIGH - .10, 0, h, HIGH - .004, .035, .01), (-h, y0 + .06, 0, h, y0 + .12, .018, .006)]
         count = round(long / .7)

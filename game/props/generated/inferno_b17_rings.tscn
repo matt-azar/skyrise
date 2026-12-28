@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from ed57eba7a0323cd6892af4d18064dcac as 82abfe16cdc4029d275bad59668e907d
+; built from 0f439ef46b3dbf4381d1117832e655f0 as 82abfe16cdc4029d275bad59668e907d
 
 [ext_resource type="PackedScene" path="res://art/models/inferno_b17/halls.glb" id="ext_1"]
 
