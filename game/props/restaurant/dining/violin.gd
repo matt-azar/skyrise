@@ -40,12 +40,13 @@ func _ready() -> void:
 		tube([Vector3(0, y, 0.022), Vector3(side * 0.026, y, 0.022)], 0.0028, "#1a1614 r0.3", body)
 		ball(0.0065, Vector3(side * 0.029, y, 0.022), "#1a1614 r0.3", body)
 	rounded(Vector3(0.05, 0.035, 0.012), 0.0055, Vector3(0.048, -0.14, 0.036), "#1a1614 r0.25", body)
-	# The bow lies along the front of the case, hair down.
-	tube([Vector3(-0.3, 0.586, 0.155), Vector3(-0.1, 0.595, 0.157), Vector3(0.1, 0.595, 0.157), Vector3(0.3, 0.59, 0.155)], 0.0035, "#4a1e0c r0.25")
-	box(Vector3(0.56, 0.0015, 0.008), Vector3(0, 0.5815, 0.156), "#e8e2d2 r0.6")
-	box(Vector3(0.03, 0.018, 0.009), Vector3(-0.28, 0.585, 0.156), "#14100e r0.3")
+	# The bow lies on the velvet in front of the violin, hair down.
+	var x0 := AT.x
+	tube([Vector3(x0 - 0.3, 0.586, 0.182), Vector3(x0 - 0.1, 0.595, 0.184), Vector3(x0 + 0.1, 0.595, 0.184), Vector3(x0 + 0.3, 0.59, 0.182)], 0.0035, "#4a1e0c r0.25")
+	box(Vector3(0.56, 0.0015, 0.006), Vector3(x0, 0.585, 0.183), "#e8e2d2 r0.6")
+	box(Vector3(0.03, 0.014, 0.008), Vector3(x0 - 0.28, 0.591, 0.183), "#14100e r0.3")
 	for x: float in [-0.299, 0.299]:
-		box(Vector3(0.008, 0.015, 0.008), Vector3(x, 0.584, 0.155), "#d9d2c0 r0.25")
+		box(Vector3(0.008, 0.012, 0.008), Vector3(x0 + x, 0.59, 0.182), "#d9d2c0 r0.25")
 	box(Vector3(0.022, 0.26, 0.012), Vector3(0, 0.17, 0.038), "#1a1614 r0.3", body)
 	tube([Vector3(0, 0.29, 0.03), Vector3(0, 0.32, 0.024), Vector3(0, 0.335, 0.008), Vector3(0, 0.322, -0.002)], 0.009, "#6d3216 r0.3", body)
 	box(Vector3(0.042, 0.004, 0.024), Vector3(0, -0.03, 0.042), "#d9b27a r0.6", body)
