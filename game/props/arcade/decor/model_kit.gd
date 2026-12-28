@@ -96,6 +96,64 @@ func cable(points: Array[Vector3], radius: float, color: String, look := Look.MA
 	tube(path, radius, color, look, 5)
 
 
+## A stuffed cushion lying flat: two domed cloths that meet in a corded seam,
+## with its corners drawn out. `ribs` cords run across the top, as on corduroy.
+func puff(size: Vector3, at: Vector3, color: String, turn := Vector3.ZERO, ribs := 0) -> void:
+	var half := size / 2.0
+	var across := maxi(ribs * 4, 16)
+	var edge: Array[Vector3] = []
+	for face: float in [1.0, -1.0]:
+		var points := PackedVector3Array()
+		var colors := PackedColorArray()
+		var indices := PackedInt32Array()
+		var cord := ribs > 0 and face > 0.0
+		var columns := across if face > 0.0 else 16
+		for j: int in 17:
+			for i: int in columns + 1:
+				var u := float(i) / columns * 2.0 - 1.0
+				var v := j / 8.0 - 1.0
+				# Closer rows toward the edges, where it turns.
+				u = sin(u * PI / 2.0) * 0.5 + u * 0.5
+				v = sin(v * PI / 2.0) * 0.5 + v * 0.5
+				var dome := pow((1.0 - pow(absf(u), 4.0)) * (1.0 - pow(absf(v), 4.0)), 0.32)
+				var ridge := absf(sin((u + 1.0) / 2.0 * ribs * PI)) if cord else 1.0
+				points.append(Vector3(u * half.x * (0.93 + 0.07 * v * v),
+						face * (half.y * dome * (1.0 if face > 0.0 else 0.75) + (ridge - 1.0) * 0.007 * dome),
+						v * half.z * (0.93 + 0.07 * u * u)))
+				colors.append(Color(color).darkened(0.3 * (1.0 - ridge)))
+		for j: int in 16:
+			for i: int in columns:
+				var a := j * (columns + 1) + i
+				var b := a + columns + 1
+				if face > 0.0:
+					indices.append_array([a, a + 1, b, a + 1, b + 1, b])
+				else:
+					indices.append_array([a, b, a + 1, a + 1, b, b + 1])
+		var tool := SurfaceTool.new()
+		tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for i: int in points.size():
+			tool.set_color(colors[i])
+			tool.add_vertex(points[i])
+		for i: int in indices:
+			tool.add_index(i)
+		tool.generate_normals()
+		_tool(_material(Look.MATTE)).append_from(tool.commit(), 0, place * Transform3D(_turned(turn), at))
+		if face > 0.0:
+			for i: int in columns + 1:
+				edge.append(points[i])
+			for j: int in range(1, 17):
+				edge.append(points[j * (columns + 1) + columns])
+			for i: int in range(columns - 1, -1, -1):
+				edge.append(points[16 * (columns + 1) + i])
+			for j: int in range(15, -1, -1):
+				edge.append(points[j * (columns + 1)])
+	var welt: Array[Vector3] = []
+	for i: int in edge.size():
+		if i % 2 == 0 or i == edge.size() - 1:
+			welt.append(at + _turned(turn) * edge[i])
+	tube(welt, 0.006, Color(color).darkened(0.35).to_html(false).insert(0, "#"), Look.MATTE, 5)
+
+
 ## A flat outline in x and y with thickness along z.
 func cut(outline: Array[Vector2], depth: float, at: Vector3, color: String, turn := Vector3.ZERO, look := Look.MATTE) -> void:
 	var mesh := Shapes.prism(PackedVector2Array(outline), depth, null)

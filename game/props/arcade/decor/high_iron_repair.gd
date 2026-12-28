@@ -49,9 +49,7 @@ func _ready() -> void:
 	machine.name = "Machine"
 	machine.machine = "high_iron"
 	add_child(machine)
-	for id: String in ["Door", "Slot"]:
-		for node: Node in machine.find_children(id + "*", "MeshInstance3D", false, false):
-			(node as MeshInstance3D).hide()
+	(machine.get_node("Door") as MeshInstance3D).hide()
 	await FloorManager.breathe(self)
 	var kit := ModelKit.new()
 	_open_door(kit)
