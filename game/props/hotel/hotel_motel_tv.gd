@@ -40,6 +40,7 @@ func _ready() -> void:
 	_picture.size = Vector2(256, 192)
 	_screen.add_child(_picture)
 	_hall = SubViewport.new()
+	SecondView.like_the_screen(_hall)
 	_hall.size = Vector2i(256, 192)
 	_hall.use_occlusion_culling = true
 	_hall.render_target_update_mode = SubViewport.UPDATE_DISABLED

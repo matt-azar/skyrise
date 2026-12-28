@@ -35,6 +35,7 @@ func _ready() -> void:
 	_screen.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	add_child(_screen)
 	_lot = SubViewport.new()
+	SecondView.like_the_screen(_lot)
 	_lot.size = Vector2i(320, 240)
 	_lot.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	add_child(_lot)

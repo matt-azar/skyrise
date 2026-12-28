@@ -68,6 +68,7 @@ func _set_up() -> void:
 	_flash = _ride.lamp(CAMERA_AT + Vector3(0, 0.17, -0.1), Color("eef2ff"), 0.0, 9.0)
 	_flash.visible = false
 	_view = SubViewport.new()
+	SecondView.like_the_screen(_view)
 	_view.size = SIZE
 	_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	add_child(_view)

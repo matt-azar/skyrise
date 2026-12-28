@@ -68,6 +68,7 @@ func _shoot() -> void:
 	if seated and Hands.of(player).item != null:
 		props = _pose_item(Hands.of(player).item, player.seat)
 	var picture := SubViewport.new()
+	SecondView.like_the_screen(picture)
 	picture.size = SHOT
 	picture.render_target_update_mode = SubViewport.UPDATE_ONCE
 	add_child(picture)

@@ -27,6 +27,7 @@ var _switch: Interactable
 
 func _ready() -> void:
 	_live = SubViewport.new()
+	SecondView.like_the_screen(_live)
 	_live.size = PICTURE
 	_live.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	add_child(_live)

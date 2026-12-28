@@ -141,6 +141,7 @@ func _show() -> void:
 ## mirror would. Everything behind the glass is cut away.
 func _make_mirror() -> void:
 	_picture = SubViewport.new()
+	SecondView.like_the_screen(_picture)
 	_picture.size = Vector2i(370, 512)
 	_picture.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	add_child(_picture)

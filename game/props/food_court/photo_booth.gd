@@ -42,6 +42,7 @@ func _draw_curtain(wide: float, x: float) -> void:
 func _take_pictures() -> void:
 	_busy = true
 	_picture = SubViewport.new()
+	SecondView.like_the_screen(_picture)
 	_picture.size = SHOT
 	_picture.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	add_child(_picture)

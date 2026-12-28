@@ -28,6 +28,7 @@ var _near: VisibleOnScreenNotifier3D
 func _ready() -> void:
 	add_to_group(GROUP)
 	_view = SubViewport.new()
+	SecondView.like_the_screen(_view)
 	_view.size = Vector2i(1368, 326)
 	_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	_view.positional_shadow_atlas_size = 0

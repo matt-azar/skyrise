@@ -34,6 +34,7 @@ var _clock: Label3D
 
 func _ready() -> void:
 	_picture = SubViewport.new()
+	SecondView.like_the_screen(_picture)
 	_picture.size = Vector2i(480, 360)
 	_picture.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	add_child(_picture)

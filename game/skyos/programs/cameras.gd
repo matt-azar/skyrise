@@ -104,6 +104,7 @@ func _wake() -> void:
 	_light.glow_enabled = false
 	for i: int in cameras.size():
 		var eye := SubViewport.new()
+		SecondView.like_the_screen(eye)
 		eye.name = "Eye%d" % (i + 1)
 		eye.size = SMALL
 		eye.positional_shadow_atlas_size = 0

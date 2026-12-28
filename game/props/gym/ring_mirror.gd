@@ -78,6 +78,7 @@ func _stop() -> void:
 
 func _make() -> void:
 	_view = SubViewport.new()
+	SecondView.like_the_screen(_view)
 	_view.size = Vector2i(roundi(wide * dots), roundi(high * dots))
 	_view.positional_shadow_atlas_size = 0
 	_view.mesh_lod_threshold = 4.0

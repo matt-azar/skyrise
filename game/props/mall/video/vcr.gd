@@ -205,6 +205,7 @@ func _process(delta: float) -> void:
 func _start_live() -> void:
 	if _camera == null:
 		_picture = SubViewport.new()
+		SecondView.like_the_screen(_picture)
 		_picture.size = Vector2i(320, 240)
 		_picture.render_target_update_mode = SubViewport.UPDATE_DISABLED
 		add_child(_picture)

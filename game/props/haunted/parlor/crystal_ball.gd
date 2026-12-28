@@ -38,8 +38,8 @@ func _on_pressed(event: InputEvent) -> void:
 
 func _wake() -> void:
 	_window = SubViewport.new()
+	SecondView.like_the_screen(_window)
 	_window.size = Vector2i.ONE * PIXELS
-	_window.msaa_3d = Viewport.MSAA_DISABLED
 	_window.positional_shadow_atlas_size = 0
 	_window.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	add_child(_window)

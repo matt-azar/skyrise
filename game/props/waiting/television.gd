@@ -38,6 +38,7 @@ func _ready() -> void:
 	_panel.position = Vector3(-0.08, 0.28, 0.512)
 	add_child(_panel)
 	_hall = SubViewport.new()
+	SecondView.like_the_screen(_hall)
 	_hall.size = PIXELS / 2
 	_hall.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	add_child(_hall)

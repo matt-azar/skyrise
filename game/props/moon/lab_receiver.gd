@@ -108,6 +108,7 @@ func _look() -> void:
 	_words = "PROSPECTOR 4     JUL 20 1969  9:%02d PM     %s" % [picture_of[1], picture_of[0]]
 	_seen = people.size()
 	var window := SubViewport.new()
+	SecondView.like_the_screen(window)
 	window.size = SHOT
 	window.render_target_update_mode = SubViewport.UPDATE_ONCE
 	window.positional_shadow_atlas_size = 0

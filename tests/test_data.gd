@@ -246,6 +246,25 @@ func test_every_sun_says_whether_it_is_in_the_sky() -> void:
 							"%s has a sun without a sky_mode" % path)
 
 
+## A second picture of the building with other smoothing than the screen's makes the game wait
+## while the card is made ready for everything in it. A world of its own holds only a few things.
+func test_everything_that_films_the_building_is_smoothed_like_the_screen() -> void:
+	var folders: Array[String] = ["res://game", "res://floors"]
+	while not folders.is_empty():
+		var folder: String = folders.pop_back()
+		if folder == "res://game/dev":
+			continue
+		for inner: String in DirAccess.get_directories_at(folder):
+			folders.append(folder.path_join(inner))
+		for file: String in DirAccess.get_files_at(folder):
+			if file.get_extension() != "gd":
+				continue
+			var text := FileAccess.get_file_as_string(folder.path_join(file))
+			if text.contains("SubViewport.new()") and text.contains("Camera3D.new()"):
+				check(text.contains("SecondView.like_the_screen(") or text.contains("msaa_3d = ") or text.contains("own_world_3d = true"),
+						"%s films the building without SecondView.like_the_screen" % folder.path_join(file))
+
+
 ## Those draw themselves on the main thread while the reading thread still builds them,
 ## which crashed the game on the way to the arcade. SignWords is the way to do it.
 func test_no_scene_holds_things_that_draw_themselves_while_being_read() -> void:

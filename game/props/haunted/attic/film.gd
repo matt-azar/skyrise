@@ -16,6 +16,7 @@ static func take(host: Node, eye: Transform3D, field := 62.0) -> Image:
 		await host.get_tree().process_frame
 		return null
 	var plate := SubViewport.new()
+	SecondView.like_the_screen(plate)
 	plate.size = SHOT
 	plate.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	host.add_child(plate)

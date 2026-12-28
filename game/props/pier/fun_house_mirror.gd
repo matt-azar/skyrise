@@ -138,8 +138,8 @@ func _draw_from(camera: Camera3D, every_frame: bool) -> void:
 
 func _make_lens() -> void:
 	_picture = SubViewport.new()
+	SecondView.like_the_screen(_picture)
 	_picture.size = Vector2i(roundi(FULL.y * _window.x / _window.y), FULL.y) if _window.x < _window.y else Vector2i(FULL.y, roundi(FULL.y * _window.y / _window.x))
-	_picture.msaa_3d = Viewport.MSAA_DISABLED
 	_picture.use_occlusion_culling = get_viewport().use_occlusion_culling
 	_picture.positional_shadow_atlas_size = 0
 	_picture.mesh_lod_threshold = 3.0

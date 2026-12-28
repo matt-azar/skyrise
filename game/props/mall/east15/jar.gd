@@ -184,6 +184,7 @@ func _say(big: String, small: String) -> void:
 ## The keypad and the jar, from over the winner's shoulder. Nobody is there.
 func _picture() -> Image:
 	var view := SubViewport.new()
+	SecondView.like_the_screen(view)
 	view.size = Vector2i(400, 320)
 	view.render_target_update_mode = SubViewport.UPDATE_ONCE
 	add_child(view)

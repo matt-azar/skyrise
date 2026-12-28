@@ -15,6 +15,7 @@ var _next := 0.0
 
 func _ready() -> void:
 	_picture = SubViewport.new()
+	SecondView.like_the_screen(_picture)
 	_picture.size = Vector2i(400, 300)
 	_picture.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	add_child(_picture)

@@ -68,6 +68,7 @@ void fragment() {
 		_shown = (_shown + 1) % maxi(cameras.size(), 1)
 		_aim())
 	_view = SubViewport.new()
+	SecondView.like_the_screen(_view)
 	_view.size = SIZE
 	_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	_view.positional_shadow_atlas_size = 0

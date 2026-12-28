@@ -33,6 +33,7 @@ var _voice: Voice
 func _ready() -> void:
 	remember()
 	_view = SubViewport.new()
+	SecondView.like_the_screen(_view)
 	_view.size = HauntedFilm.SHOT
 	_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	add_child(_view)

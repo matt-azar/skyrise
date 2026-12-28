@@ -68,6 +68,7 @@ func film() -> Array:
 ## A picture of what a lens at `eye` sees now, or null without a screen.
 func take_picture(eye: Transform3D) -> Image:
 	var film_plate := SubViewport.new()
+	SecondView.like_the_screen(film_plate)
 	film_plate.size = SHOT
 	film_plate.render_target_update_mode = SubViewport.UPDATE_ONCE
 	add_child(film_plate)

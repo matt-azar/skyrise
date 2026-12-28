@@ -527,6 +527,7 @@ func _switch_on(on: bool) -> void:
 	_dragging = false
 	if on and _view == null:
 		_view = SubViewport.new()
+		SecondView.like_the_screen(_view)
 		_view.size = Vector2i(400, 300)
 		_view.positional_shadow_atlas_size = 0
 		add_child(_view)

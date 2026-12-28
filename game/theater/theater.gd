@@ -344,6 +344,7 @@ func _update_print() -> void:
 ## A lens where the screen is, looking back at the seats.
 func _build_camera() -> void:
 	_camera = SubViewport.new()
+	SecondView.like_the_screen(_camera)
 	_camera.size = Vector2i(400, 300)
 	_camera.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	add_child(_camera)

@@ -95,6 +95,7 @@ func _frame() -> void:
 
 func _open_eye(body: SecurityCamera) -> void:
 	_eye = SubViewport.new()
+	SecondView.like_the_screen(_eye)
 	_eye.size = REAL_SIZE
 	_eye.positional_shadow_atlas_size = 0
 	_eye.render_target_update_mode = SubViewport.UPDATE_ONCE

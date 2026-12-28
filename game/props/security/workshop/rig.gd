@@ -74,6 +74,7 @@ func _pose() -> void:
 
 func _open_eye() -> void:
 	_eye = SubViewport.new()
+	SecondView.like_the_screen(_eye)
 	_eye.size = PIXELS
 	_eye.positional_shadow_atlas_size = 0
 	_eye.render_target_update_mode = SubViewport.UPDATE_ONCE

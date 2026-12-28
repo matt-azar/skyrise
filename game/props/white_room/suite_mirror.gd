@@ -85,6 +85,7 @@ func _stop() -> void:
 
 func _make() -> void:
 	_view = SubViewport.new()
+	SecondView.like_the_screen(_view)
 	_view.positional_shadow_atlas_size = 0
 	add_child(_view)
 	_eye = Camera3D.new()

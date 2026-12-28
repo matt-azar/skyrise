@@ -89,6 +89,7 @@ func _take_picture() -> void:
 	if DisplayServer.get_name() == "headless": # Tests have nothing to photograph.
 		return
 	var booth := SubViewport.new()
+	SecondView.like_the_screen(booth)
 	booth.size = SHOT
 	booth.render_target_update_mode = SubViewport.UPDATE_ONCE
 	add_child(booth)

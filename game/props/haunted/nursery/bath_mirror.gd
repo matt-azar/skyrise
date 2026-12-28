@@ -26,6 +26,7 @@ var _eye := Vector3(0, 0, 1)
 
 func _ready() -> void:
 	_view = SubViewport.new()
+	SecondView.like_the_screen(_view)
 	_view.size = DOTS
 	_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	_view.positional_shadow_atlas_size = 0

@@ -67,6 +67,7 @@ func photograph() -> Texture2D:
 		return null
 	if _eye == null:
 		_eye = SubViewport.new()
+		SecondView.like_the_screen(_eye)
 		_eye.size = Vector2i(320, 213)
 		_eye.world_3d = get_world_3d()
 		_eye.positional_shadow_atlas_size = 0

@@ -48,6 +48,7 @@ func _ready() -> void:
 
 func _build_camera() -> void:
 	_viewport = SubViewport.new()
+	SecondView.like_the_screen(_viewport)
 	_viewport.size = PhotoStrip.FRAME * 2
 	_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	add_child(_viewport)

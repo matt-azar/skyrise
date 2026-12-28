@@ -102,6 +102,7 @@ func _make_camera() -> void:
 	if _view != null:
 		return
 	_view = SubViewport.new()
+	SecondView.like_the_screen(_view)
 	_view.size = SIZE
 	_view.positional_shadow_atlas_size = 0
 	_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
