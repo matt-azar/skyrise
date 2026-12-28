@@ -2119,7 +2119,14 @@
       {"size": [0.28, 0.78, 0.28], "at": [0, 0.1, 0], "material": "#7a5a30 r0.42 m0.85", "solid": false, "shape": "lathe", "points": [[0.12, 0], [0.1, 0.06], [0.065, 0.12], [0.06, 0.6], [0.09, 0.7], [0.14, 0.78], [0, 0.78]], "sides": 18},
       {"size": [0.66, 0.035, 0.5], "at": [0, 0.92, 0], "material": "rome_oak", "radius": 0.01, "turn": [24, 0, 0], "solid": false},
       {"size": [0.66, 0.04, 0.03], "at": [0, 0.83, 0.235], "material": "rome_oak", "radius": 0.008, "turn": [24, 0, 0], "solid": false},
-      {"size": [0.5, 0.8, 0.44], "at": [0, 0, 0], "material": "none"}
+      {"size": [0.5, 0.8, 0.44], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.026, 0.03, 0.48], "at": [-0.318, 0.938, 0.002], "material": "rome_timber_moving", "radius": 0.01, "turn": [24, 0, 0], "solid": false},
+      {"size": [0.026, 0.03, 0.48], "at": [0.318, 0.938, 0.002], "material": "rome_timber_moving", "radius": 0.01, "turn": [24, 0, 0], "solid": false},
+      {"size": [0.66, 0.03, 0.028], "at": [0, 1.029, -0.229], "material": "rome_timber_moving", "radius": 0.01, "turn": [24, 0, 0], "solid": false},
+      {"size": [0.6, 0.014, 0.012], "at": [0, 0.86, 0.24], "material": "#7a5a30 r0.42 m0.85", "radius": 0.004, "turn": [24, 0, 0], "solid": false},
+      {"size": [0.3, 0.05, 0.3], "at": [0, 0.87, 0], "material": "rome_oak", "radius": 0.012, "turn": [24, 0, 0], "solid": false},
+      {"size": [0.214, 0.03, 0.214], "at": [0, 0.17, 0], "material": "#b8923f r0.35 m0.9", "solid": false, "shape": "lathe", "points": [[0.085, 0], [0.107, 0.015], [0.085, 0.03]], "sides": 18},
+      {"size": [0.172, 0.03, 0.172], "at": [0, 0.66, 0], "material": "#b8923f r0.35 m0.9", "solid": false, "shape": "lathe", "points": [[0.064, 0], [0.086, 0.015], [0.064, 0.03]], "sides": 18}
     ]},
     "rome_capitol_register": {"scene": "res://game/props/rome/capitol_register.tscn", "boxes": [
     ]},

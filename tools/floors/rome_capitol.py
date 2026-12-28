@@ -320,7 +320,12 @@ PROPS["rome_capitol_desk"] = prop([
 PROPS["rome_capitol_vote"] = prop([*desk(1.8, 0.8), b(1.0, 0.03, 0.42, 0, 0.8, 0.16, DARKWOOD, r=0.01), *[b(1.0, 0.045, 0.02, 0, 0.8, 0.16 + q * 0.21, DARKWOOD) for q in (-1, 1)], *[b(0.02, 0.045, 0.42, q * 0.5, 0.8, 0.16, DARKWOOD) for q in (-1, 1)],
                                    *[lathe([[0, 0], [0.06, 0], [0.065, 0.015], [0.11, 0.05], [0.125, 0.075], [0.118, 0.075], [0.09, 0.045], [0, 0.03]], q * 0.7, 0.8, 0.12, BRONZE, sides=20) for q in (-1, 1)]], script="rome/capitol_vote")
 PROPS["rome_capitol_lectern"] = prop([b(0.5, 0.1, 0.44, 0, 0, 0, MARBLE, r=0.02), lathe([[0.12, 0], [0.1, 0.06], [0.065, 0.12], [0.06, 0.6], [0.09, 0.7], [0.14, 0.78], [0, 0.78]], 0, 0.1, 0, BRONZE, sides=18), b(0.66, 0.035, 0.5, 0, 0.92, 0.0, DARKWOOD, turn=[24, 0, 0], r=0.01),
-                                      b(0.66, 0.04, 0.03, 0, 0.83, 0.235, DARKWOOD, turn=[24, 0, 0], r=0.008), hit(0.5, 0.8, 0.44, 0, 0, 0)])
+                                      b(0.66, 0.04, 0.03, 0, 0.83, 0.235, DARKWOOD, turn=[24, 0, 0], r=0.008), hit(0.5, 0.8, 0.44, 0, 0, 0),
+                                      # A raised edge round the desk, a brass lip, a block under it and rings on the stem.
+                                      *[b(0.026, 0.03, 0.48, q * 0.318, 0.938, 0.002, WOOD, turn=[24, 0, 0], r=0.01) for q in (-1, 1)],
+                                      b(0.66, 0.03, 0.028, 0, 1.029, -0.229, WOOD, turn=[24, 0, 0], r=0.01), b(0.6, 0.014, 0.012, 0, 0.86, 0.24, BRONZE, turn=[24, 0, 0], r=0.004),
+                                      b(0.3, 0.05, 0.3, 0, 0.87, 0.0, DARKWOOD, turn=[24, 0, 0], r=0.012),
+                                      *[lathe([[w, 0], [w + 0.022, 0.015], [w, 0.03]], 0, y, 0, GOLD, sides=18) for w, y in ((0.085, 0.17), (0.064, 0.66))]])
 for _book in ("register", "portents", "record"): # Paper is a scene of its own: a Document is not a solid thing.
     PROPS["rome_capitol_" + _book] = {"scene": f"res://game/props/rome/capitol_{_book}.tscn", "boxes": []}
 PROPS["rome_capitol_rest"] = prop([b(1.66, 1.02, 0.17, 0, 0, -0.045, DARKWOOD, r=0.01), b(1.76, 0.07, 0.08, 0, 1.0, 0.03, WOOD, r=0.015), b(1.76, 0.07, 0.08, 0, -0.05, 0.03, WOOD, r=0.015), *[b(1.56, 0.03, 0.05, 0, y, 0.05, WOOD, r=0.01) for y in (0.42, 0.88)]], script="rome/capitol_rest")
